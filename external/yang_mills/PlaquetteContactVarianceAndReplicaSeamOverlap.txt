@@ -1,0 +1,170 @@
+Plaquette contact fluctuations and replica-seam overlap
+
+This computation tests a way to estimate the three-cover partition
+ratio by comparing whole Wilson histories as their seam wiring is
+changed. There is a volume-extensive cost even when the two raw
+partitions are exactly equal. All inequalities below concern the
+actual finite SU(2) Wilson integrals.
+
+1. A lower covariance bound uniform in lattice size
+
+Write u_p=Re(U_p)=Tr(U_p)/2. On a periodic four-dimensional lattice
+of sides >=4, allow arbitrary real plaquette couplings |b_p|<=B and
+write w=exp(sum_p b_p u_p), relative to product probability Haar.
+Constants independent of the field in the exponent do not affect
+the statements. For all complex plaquette coefficients a_p,
+
+ Var_w(sum_p a_p u_p) >= gamma_B sum_p |a_p|^2,
+ gamma_B=4/[264 * 52^2 * (1+B)^2].                                 (1)
+
+This applies even to signed combinations, including a difference of
+two spatially smeared energy insertions. It is a lower bound on
+equal-configuration fluctuations.
+
+For each p choose two opposite edges e,f. No other plaquette contains
+that pair. Holding its two other links fixed makes u_p a bilinear
+function x dot R y in the unit quaternions x,y at e,f, where R is
+orthogonal; conjugations can be absorbed into R. Use three orthonormal
+left-invariant unit vector fields X_e^i on the round three-sphere
+and likewise on f. Put
+
+ A_ij=X_e^i X_f^j u_p,
+ D_p=w^(-1) sum_ij X_f^j X_e^i(w A_ij).
+
+The matrix A represents the bilinear form on the two tangent spaces.
+Its operator norm is <=1. Its squared Hilbert-Schmidt norm is
+Tr[(I-xx*) R(I-yy*)R*]=2+u_p^2. Two Haar integrations by parts
+give, for any smooth F,
+
+ E[D_p F]=E sum_ij A_ij X_e^i X_f^j F.
+
+In particular E D_p=0 and E[D_p u_q]=1_(p=q) E[2+u_p^2]. This
+constructs an observable dual to each individual plaquette. The
+duality is exact at every coupling.
+
+For a link e let h_e=(X_e^i log w)_i. Given all other links the law
+of the link is proportional to exp(t z) on S^3, with z a quaternion
+scalar in a rotated frame and t<=6B. Hence |h_e|^2=t^2(1-z^2).
+Integrating the divergences of grad z and (1-z^2)grad z in that law
+gives t E(1-z^2)=3 E z and t E(1-z^2)^2=5 E[z(1-z^2)]. It follows
+that E|h_e|^2<=18B and E|h_e|^4<=15(6B)^2, including at t=0.
+Both estimates remain valid in the full measure.
+
+Left multiplication by a unit quaternion generator twice in one
+direction differentiates a linear coordinate to its negative. Thus
+direct expansion gives
+
+ D_p=9u_p-3 h_e dot grad_e u_p-3 h_f dot grad_f u_p
+       +b_p(2+u_p^2)+sum_ij h_e^i A_ij h_f^j.
+
+Using the moment estimates, Holder, and |grad_e u_p|<=1 yields
+||D_p||_2<=9+6 sqrt(18B)+3B+6 sqrt(15) B<=52(1+B).
+The same proof works conditionally with other link values fixed,
+provided the two distinguished edges are still integrated.
+
+D_p depends on no more than 44 links in the plaquettes touching e
+or f. By the duality identity with test D_p, E[D_q D_p]=0 unless
+both distinguished edges of q occur in that support. There are at
+most 44*6=264 candidate plaquettes per row. The Gram matrix of the
+D_p consequently has norm <=264*52^2*(1+B)^2 by its absolute row
+sums. Pair sum_p a_p D_p with the centered sum_p a_p u_p and apply
+Cauchy-Schwarz. Its pairing has magnitude >=2 sum |a_p|^2. This
+proves (1), independently of any estimate of infrared correlations.
+
+2. Consequences for a physical-time source and changes of measure
+
+Let F be a linear combination of spatial plaquettes on one slice,
+centered in the homogeneous Wilson law. Let C_F(d)=E[conj F_0 F_d]
+on the periodic lattice. For a nonzero temporal separation mod n
+the two plaquette index sets are disjoint. Applying (1) to F_0-F_d
+and using stationarity gives
+
+       C_F(0)-Re C_F(d) >= gamma_beta sum_p |a_p|^2.                 (2)
+
+In fact the same floor holds in every discrete temporal Fourier mode
+under unitary time normalization. It concerns the change from
+coincident to separated insertions. A large value of this difference
+does not give a decay rate as physical time increases.
+
+There is an exact contact subtraction for mixed seam covariances.
+For a linear combination on one seam take its L2 projection onto
+the span of its dual D_p. This projection accounts for variance at
+least the right side of (1), by the same pairing. It has zero
+covariance with any function independent of at least one of the
+distinguished edges of each contributing p. In particular for two
+well-separated seams one can subtract their respective projections
+without changing their mixed covariance, since the projected test
+on the other seam is local to its seam and its immediate neighbors.
+The claim is about a covariance at a specified interpolation point;
+the projection changes with the underlying Gibbs measure.
+
+For two ordinary coupling vectors b,b' bounded by B, (1) implies a
+strong convexity bound on log Z along their interpolation. The
+Hellinger affinity of the two normalized full path laws satisfies
+
+  affinity(mu_b,mu_b')=Z_((b+b')/2)/sqrt(Z_b Z_b')
+           <= exp[-gamma_B sum_p (b_p-b'_p)^2/8].                   (3)
+
+The factor 1/8 is the midpoint deficit of a quadratic of known
+second derivative. No lower estimate on an individual partition was
+used.
+
+3. Complete replica rewirings are almost distinguishable with certainty
+
+Use two copies of the Wilson torus and a seam as in
+TwoSeamWilsonCurvatureResponse.txt. There are M=3N^3 spatial links
+on a cut slice. At the seam, for each spatial link in each copy,
+include both the straight word and the word with its far spatial
+edge borrowed from the other copy. Their temporal transports stay
+in the originating copy. Interpolate the two weights by exponents
+beta(1-s) and beta s, 0<=s<=1. Other couplings are the same as on
+the original torus, or have a second such seam at distance >=3.
+Every measure lives on exactly the same original labeled link variables.
+
+For each distinguished seam plaquette use its two spatial edges,
+one at each side of the seam. Only that word contains the specified
+ordered pair. The construction in section 1 therefore applies to
+every seam word even though both straight and crossed faces appear
+in the common interpolation graph. For each spatial edge the sum of
+absolute incident couplings is still <=6 beta, by the incoming
+and outgoing permutation weights. There are at most eight possible
+incident words per spatial edge. A temporal edge belongs to at most
+twelve words. Each dual has support on at most 64 individual links,
+so the number of candidates in one Gram row is at most 64*12=768.
+Thus (1) for the chosen seam words holds with
+
+          g_beta=4/[768 * 52^2 * (1+beta)^2].
+
+Exactly 4M seam coefficients have derivative of magnitude beta.
+For phi(s)=log Z(s), phi''(s)>=4M beta^2 g_beta everywhere. If
+P_0,P_1 denote the two full normalized histories under the straight
+and crossed choices, their affinity satisfies
+
+   int sqrt(dP_0 dP_1) <= exp[-M beta^2 g_beta/2].                 (4)
+
+The same inequality holds conditional on fixed values for every link
+outside the two spatial cut slices. The undifferentiated constants
+in the conditional partition cancel. With two separated seams changed
+together the exponent in (4) doubles. At the two ends of this latter
+interpolation the RAW partitions are EXACTLY EQUAL: relabel the two
+copies on the arc between the seams. Yet in their initial common
+coordinates the total variation distance of the two full path laws
+is at least 1-exp[-M beta^2 g_beta]. For any fixed spatial period
+it tends to 1 along the accepted running trajectory.
+
+For the single-seam normalized likelihood R=dP_1/dP_0, Holder gives
+1=E_0 R <= (E_0 sqrt(R))^(2/3) (E_0 R^2)^(1/3).
+In particular Var_0(R)>=exp[M beta^2 g_beta]-1. A three-copy seam
+implementing a transposition has the same result because the
+spectator copy has no varying coefficient. This is an exponential
+lower bound on the variance of the direct whole-history likelihood
+used to measure the cover ratio. Integrating a private replica or
+temporal transports, changing the coordinate identification, or
+using only antipodal boundary slices can change that variance.
+
+The new bound explains precisely why estimating the three-cover
+physical curvature by closeness of complete unintegrated histories
+fails. It does not bound the small residual after the separate seam
+costs cancel. Neither (2) nor (4) supplies an exponential decay
+rate for the actual long-distance neutral correlation. This note
+is an analytical derivation, not a Lean verification.

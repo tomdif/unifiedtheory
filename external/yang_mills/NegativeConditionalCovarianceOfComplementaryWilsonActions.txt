@@ -1,0 +1,117 @@
+Negative conditional covariance of complementary Wilson actions
+19 November 2026
+
+1. One genuine two-edge conditional
+
+On an ordinary homogeneous periodic SU(2) Wilson four-torus of sides
+at least five, let P_ij=b sum_x (1-Re U_ij(x)), where Re is half the
+fundamental trace. Keep two links free, the positively directed
+u=U_1(0) and v=U_3(0), and condition on all other links. They have
+exactly one common plaquette, the positive 13 face based at 0.
+Fix its other two links to the identity, making its Wilson factor
+proportional to exp(b Re(u v^-1))=exp(b u dot v) in unit-quaternion
+coordinates. Every other touching face uses only one free edge.
+
+Here is one complete pinned exterior. Take a fixed imaginary unit I0,
+write z(t)=cos(t)+I0 sin(t), and start with identity links. For each
+single-edge face the opposite parallel link, in its positive lattice
+orientation, prescribes the staple direction s, so the score of that
+face is b Re(u s^-1) or b Re(v s^-1). Set those directions as follows:
+
+  free u: U_1(+e2)=U_1(-e2)=1,
+          U_1(+e4)=z(2pi/3), U_1(-e4)=z(-2pi/3), U_1(-e3)=-1;
+  free v: U_3(+e4)=U_3(-e4)=-1,
+          U_3(+e2)=z(pi/3), U_3(-e2)=z(-pi/3), U_3(-e1)=1.
+
+The ten opposite-parallel links are distinct. None occurs as a
+transverse edge in another of these ten faces, nor in the common
+13 face. The two transverse links in each single-edge face are
+therefore identity. A face based one step behind the free edge uses
+it inversely; taking its real part gives the same quaternion dot
+product. The five u staples sum to 2-1-1=0 and the five v staples
+sum to -2+1+1=0. The exact conditional law is consequently
+
+         exp(b u dot v) du dv / z_b,     z_b=int exp(b Re v) dv,
+
+with probability Haar on each link. The variable u is Haar and
+E[v|u]=m(b)u, where m(b)=partial_b log z_b>0 for b>0 and tends to
+one as b grows. The inequality follows directly by integrating the
+positive and negative real-coordinate contributions together.
+
+All but the two indicated 12 terms and the two indicated 34 terms
+in the complete spacetime orientation sums are constant in this
+conditional. Thus P_12=const-2b Re u and P_34=const+2b Re v. Using
+E[(Re u)^2]=1/4 gives the exact value
+
+                  Cov(P_12,P_34 | exterior) = -b^2 m(b).          (1)
+
+This is a regular conditional at a specified exterior. It also gives
+strictly negative values on open sets of positive original Wilson
+probability. The two-link integrals, the varying parts of the sums
+and their positive denominator are continuous in all exterior inputs.
+For b>=1 one may take a uniform multiple of 1/b as the allowed
+geodesic error in the finitely many prescribed links around the pair,
+choosing a sufficiently small fixed multiple. Indeed the conditional
+log weight changes by at most Cb times this error uniformly in (u,v),
+including the mixed face. The varying parts of P_12/b and P_34/b
+change by at most C times the error and are bounded by four up to
+additive constants. The normalized covariance divided by b^2 changes
+by at most C times the chosen small multiple. Here inf_(b>=1)m(b)>0
+since m' is a positive variance.
+
+2. An extensive example and its probability
+
+On a torus of equal sides N divisible by four, N>=8, place the same
+two-edge patch at every point of (4Z/NZ)^4. All faces touching free
+edges and all prescribed local links in a patch lie in its translate
+of [-1,1]^4. Different patches do not interact given the exterior.
+There are J=N^4/4^4 pairs. Equations (1) and conditional independence
+give conditional covariance -J b^2 m(b) for the same COMPLETE P_12
+and P_34. On the indicated open collars its upper bound is -c J b^2
+uniformly for b>=1. The original measure has strictly positive density
+relative to product Haar, so these exterior events have positive
+probability at every fixed finite regulator.
+
+The dense prescribed collars are in fact exponentially rare on the
+weak-coupling path. In each u star, a 12 staple equal to +1 and the
+oppositely assigned single 13 staple equal to -1 force their two
+prices to sum to two for every u. In the open collars this lower bound
+is 2-O(1/b), uniformly in every completion. Hence the raw total price
+is >=c J. The probability Haar partition function is at least
+exp[-C N^4 log(2+b)]: integrate all links in 1/b balls at identity and
+use the Lipschitz face bound and Haar ball mass. Thus the probability
+of the full prescribed dense pattern is <=exp[-c' b N^4] for all
+sufficiently large b. This upper bound is for that pattern only.
+
+3. Scope for the susceptibility comparison
+
+At zero spacetime momentum on the usual isotropic hypercubic torus
+write c0=Var(P_12)/N^4, c1=Cov(P_12,P_13)/N^4, and
+c2=Cov(P_12,P_34)/N^4. Axis permutations identify all same,
+one-common-index, or complementary pairs. The covariance matrix on
+the six orientations has eigenvalues s=c0+4c1+c2 on the constants,
+d=c0-c2 on the three-dimensional vectors with entries u_i+u_j,
+sum_i u_i=0, and h=c0-2c1+c2 on the remaining two dimensions.
+For example H=P_13-P_14-P_23+P_24 lies in the latter space.
+Equivalently
+
+                         d=(s+2h)/3-2c2.                            (2)
+
+A uniform lower bound on the UNCONDITIONAL c2 would suffice once s
+and h are bounded. The calculation above rules out a nonnegative,
+or b-independent per-site lower bound on this covariance conditional
+on every exterior of a separated two-edge packing.
+
+For that packing one can also localize the obstruction in the actual
+average. The conditional covariance is a sum of J pair covariances;
+each is the covariance of the varying two 12 and two 34 prices. Each
+such local sum has a bounded unconditional second moment, uniformly
+at large b on the aligned homogeneous geometries, by the one-face
+exponential moment of LocalWilsonActionDefectsAndTheTransferEnergy.txt,
+section 14. Conditional Cauchy-Schwarz followed by unconditional
+Cauchy-Schwarz gives E|Cov(P_12,P_34|exterior)|<=C J. Hence a
+negative divergence of the original c2 would have to occur also in
+the covariance per site of its two conditional means on the exterior,
+by total covariance. Neither (1) nor the open collars prove that the
+unconditional covariance is negative. They do not prove or disprove
+a physical mass gap.

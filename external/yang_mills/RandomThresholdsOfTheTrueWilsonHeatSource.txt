@@ -1,0 +1,243 @@
+Random thresholds of the actual heat source: crossing regularity and the gap
+19 November 2026. Exact finite-regulator identities and a sharp comparison.
+
+The sqrt(h) level-coverage condition in section 8 of
+SixWilsonCutsAndPositiveExchangeCouplings.txt is sufficient for a
+physical gap, but is not necessary. Two gapped processes can have
+the same vacuum, the same source, and exactly the same source heat
+at all times, while their optimal single-level coverage is of order
+h in one and sqrt(h) in the other. An exact two-threshold formula
+avoids this distinction. A Wilson Poisson-clock comparison below
+also makes the time normalization explicit without assuming that
+fractional powers of its transfer preserve positivity.
+
+1. What the best single-level certificates measure
+
+Let P_h be a positive-semidefinite reversible Markov transition,
+with stationary probability pi. Take real centered f in L2(pi), a
+median m, g_+=(f-m)_+, g_-=(m-f)_+, and D=||f-m||^2. For each
+positive-mass level A_t^sign={g_sign^2>t}, put p_t=pi(A_t)<=1/2
+and Q_h(A)=Pr(X_0 in A,X_h outside A). Let
+
+       theta_A=Q_h(A)/[pi(A)(1-pi(A))]=1-r_A,   0<=theta_A<=1.
+
+The binary table has stationary minorization theta_A. The positive
+matching construction in MatchingSixWilsonCutsFromAStationaryMinorization.txt
+therefore supplies a six-cut ratio
+
+       A(theta)=min(1,2theta-theta^2/2).
+
+Conversely its integrated triangle inequality forces every feasible
+ratio alpha/C to be <=2theta_A, and its marginal masses force that
+ratio to be <=1. Write S_h^* for the supremum of the weighted
+coverage over measurable choices of feasible level ratios, with
+weights p_t dt/D summed over the two signs. The explicit matching
+choice is measurable and gives the lower comparisons used here;
+no selection of a nonmeasurable optimizer is needed.
+
+Define the total level flow
+
+                  L_h=sum_sign int_0^infinity Q_h(A_t^sign) dt.
+
+Since theta<=A(theta) and 1<=1/(1-p_t)<=2, one has
+
+                    L_h/D <= S_h^* <= 4 L_h/D.                    (1)
+
+For u=f(x)-m and v=f(y)-m put
+ b(u,v)=|u_+^2-v_+^2|+|u_-^2-v_-^2|. Layer integration gives
+L_h=(1/2) E b(u,v). Pointwise
+
+ (u-v)^2/2 <= b(u,v) <= |u-v|(|u|+|v|).
+
+Writing d_h=<f,(I-P_h)f>, stationarity and Cauchy-Schwarz yield
+
+ d_h/2 <= L_h <= sqrt(2 d_h D),
+ d_h/(2D) <= S_h^* <= 4 sqrt(2 d_h/D).                            (2)
+
+Thus a gap only forces a linear-in-h coverage by these comparisons.
+The sufficient square-root lower bound is additional information
+about how the source crosses its level sets.
+
+2. Identical source heat, different optimal coverage
+
+Use the same standard Gaussian probability on the real line and
+the same normalized source f(x)=x in two processes. Fix m_0>0.
+
+The reset semigroup is
+ R_h=exp(-m_0 h) I+[1-exp(-m_0 h)] Pi,
+where Pi resets to an independent Gaussian sample. Its entire
+nonconstant spectrum has energy m_0. Every nontrivial event A has
+theta_A=1-exp(-m_0 h), independent of its probability. The preceding
+matching lower bound and triangle upper bound therefore give
+
+                     S_h^*=2m_0 h+O(h^2).                         (3)
+
+For the Ornstein-Uhlenbeck semigroup, let
+ X_h=rho X_0+sqrt(1-rho^2) Z, rho=exp(-m_0 h),
+with X_0,Z independent standard Gaussians. Its Hermite eigenvalues
+are rho^j, so its gap is also m_0. For both processes,
+
+           P_t f=exp(-m_0 t)f,    <f,P_t f>=exp(-m_0 t).
+
+All positive-time preparations of this source are the same scalar
+multiple of x. Such a multiple does not change normalized weighted
+level coverage, since it rescales numerator and denominator equally.
+
+For the OU process, at fixed z in a compact interval,
+
+ Pr(X_0>z,X_h<=z)/sqrt(h) -> sqrt(m_0/pi) phi(z),
+
+where phi is the standard Gaussian density. Substitute X_0=z+sqrt(h)y
+in its conditional Gaussian integral; the remaining integral is
+int_0^infinity Phi(-y/sqrt(2m_0))dy=sqrt(m_0/pi). Gaussian tails
+justify dominated convergence uniformly on compact z intervals.
+Using levels with z in [1,2] in the explicit matching lower bound
+gives S_h^*>=c sqrt(h). Equation (2), with D=1 and
+d_h=1-exp(-m_0 h), supplies the reverse bound. Hence
+
+                         S_h^*=Theta(sqrt(h))                     (4)
+
+for this second process. The comparison has an identical physical
+gap AND an identical full heat curve of the tested source. Randomly
+choosing threshold levels cannot turn (3) into (4): every level of
+the reset process has the same O(h) upper bound on its feasible ratio.
+
+The reset kernel has a diagonal atom; it is not asserted to be a
+finite Wilson kernel. The conclusion is that a shrinking-clock
+square-root gate is not characterized by the gap or by this source's
+heat. Diffusive crossing behavior is a separate input. This does not
+contradict a common-clock criterion at fixed positive h.
+
+The atom can be removed at EVERY regulator while preserving the
+obstruction on a shrinking clock. On SU(2)=S^3 with probability Haar,
+restrict to conjugation-invariant, center-even functions and put
+
+ H_epsilon=(m_0-8epsilon)(I-Pi)+epsilon(-Delta_(S^3)),
+                         0<epsilon<m_0/8.
+
+The associated Markov kernel is the convex mixture of Haar reset
+and spherical heat at time epsilon h, with reset weight
+theta_0=1-exp[-(m_0-8epsilon)h]. It is strictly positive and analytic
+at every h>0. After the conjugation and center quotient its physical
+transfer is trace class. The first nonconstant center-even spherical
+degree is two, of Laplace eigenvalue eight. Thus its gap is exactly
+m_0 for every epsilon. The bounded neutral adjoint source
+F(q)=4q_0^2-1 has Haar mean zero, norm one and -Delta F=8F;
+its heat is exactly exp(-m_0 t), independently of epsilon.
+
+For every event A its theta_A in this mixture is
+theta_0+(1-theta_0)theta_A^diff. The matching lower bound is therefore
+A(theta_0)=2m_0 h+O(epsilon h+h^2). For the upper bound average
+2theta_A over the squared levels of F about a median. Section 1
+applied to the spherical diffusion bounds the extra average by
+C sqrt(1-exp(-8epsilon h))<=C sqrt(epsilon h). Consequently
+
+ S_h^*=2m_0 h+o(h) whenever h->0 and epsilon=o(h).                (4a)
+
+All these regulators have continuous, strictly positive kernels on
+a connected compact group before quotienting, an unbounded discrete
+energy spectrum and the same exact physical source heat and gap.
+Only their higher spectral scales vary. This is a comparison kernel,
+not the four-dimensional Wilson action. It shows why finite-cutoff
+smoothness alone cannot give uniform diffusive level crossing on
+the shrinking physical clock used in the proposed gate.
+
+3. An exact comparison of two genuine Wilson clocks
+
+At a finite original Wilson regulator let P=exp(-a H_a) be its
+Perron Markov transfer on the chosen gauge/center quotient. For an
+integer n>=1 put h=na. Alongside P^n consider the actual Markov
+Poisson clock
+
+        P_h^Pois=exp[n(P-I)]=exp(-n) sum_(k>=0) n^k P^k/k!.
+
+It has the same stationary law. Its energy on an H_a eigenvector
+of energy E is [1-exp(-aE)]/a. This construction does not require
+exp(-sH_a) to be Markov for noninteger s/a.
+
+For real f in the form domain of H_a, use the same median and D
+as in section 1, and write E_f=<f,H_a f>. The respective total
+level flows obey the finite-regulator bound
+
+            |L_h-L_h^Pois| <= sqrt(2 D E_f) (a h)^(1/4).          (5)
+
+To prove it use one stationary discrete Wilson path and an independent
+N distributed as Poisson(n). Spectral calculus at integer times gives
+
+ E|f(X_N)-f(X_n)|^2
+   =2 E_N <f,(I-P^|N-n|)f>
+   <=2a E_f E|N-n| <=2 E_f sqrt(a h).
+
+The squared-level distance b is a metric after mapping f to the two
+coordinates (g_+^2,g_-^2). Its change when the second endpoint is
+replaced is at most b(f(X_N)-m,f(X_n)-m). Apply its upper bound
+in section 1 and Cauchy-Schwarz; the factor 1/2 in the definition
+of L cancels the bound 2sqrt(D) on the other factor. This proves (5).
+
+After division by sqrt(h), its right side is
+sqrt(2 D E_f)(a/h)^(1/4). Thus for the intended shrinking blocks
+h/a tending to infinity, a normalized square-root crossing estimate
+transfers between the clocks whenever E_f/D stays bounded. Equation
+(5) supplies calibration, not a positive crossing floor. In particular
+Poissonizing the fine clock does not justify a continuum diffusion
+assumption for the normalized late-prepared source.
+
+4. A positive two-threshold formula without the Cheeger square
+
+For arbitrary real f in L2(pi), use its unsquared levels and put
+p_t=pi(f>t). For r<=s define the genuine outer-bin transition
+
+       Q_h(r,s)=Pr(f(X_0)>s, f(X_h)<=r).
+
+Only the three bins (-infinity,r], (r,s], (s,infinity) are observed.
+Tonelli's theorem and reversibility give exactly
+
+ <f,(I-P_h)f> = 2 int_(r<=s) Q_h(r,s) dr ds,
+ Var_pi(f)   = 2 int_(r<=s) p_s(1-p_r) dr ds.                     (6)
+
+For fixed endpoint values u>v the area of v<=r<=s<u is (u-v)^2/2.
+This proves the first identity after averaging and using reversal
+symmetry; use independent endpoints for the second. All integrands
+are nonnegative, so unbounded L2 sources follow by Tonelli rather
+than a cancellation of divergent level integrals.
+
+Consequently the normalized heat loss is the probability-weighted
+average of Q_h(r,s)/[p_s(1-p_r)], with weight
+2p_s(1-p_r) dr ds/Var(f). Zero-denominator pairs are omitted.
+The necessary target for a shrinking block is order h, not sqrt(h).
+For reset dynamics this ratio is identically 1-exp(-m_0 h).
+For a diffusion, transitions over separated fixed thresholds are
+small; the average is supplied by a shrinking strip of neighboring
+thresholds. A uniform lower bound on every threshold pair is neither
+claimed nor required.
+
+Restricting the test to nearby levels would lose the reset signal.
+For the Gaussian reset source f=x, the fraction of the heat loss
+in the strip 0<=s-r<=delta is exactly
+
+ W_delta=2 int_(r<=s<=r+delta) p_s(1-p_r) dr ds
+                         ~ 2delta/sqrt(pi) as delta->0.
+
+Indeed int p_t(1-p_t)dt=(1/2)E|X-X'|=1/sqrt(pi) for independent
+standard Gaussians; translations and dominated convergence give
+the strip asymptotic. Thus a shrinking threshold width discards
+the leading O(h) loss in this gapped example. Another diagnostic
+is its fourth increment moment: reset gives 12(1-rho), while OU
+gives 12(1-rho)^2, although both second moments are 2(1-rho).
+Control of normalized fourth increments is genuine extra dynamical
+information, not a consequence of knowing this source heat.
+
+Equation (6) is valid on the TRUE Wilson pair law and on a true
+heat-prepared source. It needs simultaneous outer-bin transitions,
+which separate binary level certificates do not supply. The crude
+actual one-tick minorization c_a=exp(-12bV) from section 2 of
+MatchingSixWilsonCutsFromAStationaryMinorization.txt yields
+Q_(na)(r,s)>=[1-(1-c_a)^n]p_s(1-p_r). This is a genuine uniform
+finite-regulator bound, but its rate c_a/a vanishes on the physical
+weak-coupling trajectory V of order a^(-3). No present local-graph
+erasure estimate replaces it for arbitrary full-cut source levels.
+
+The two-threshold average identifies a positive dynamical input
+without demanding diffusive crossings. Establishing a common
+physical lower rate for it in the homogeneous Wilson theory remains
+open; the formulas above do not prove the mass gap.

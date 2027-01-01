@@ -1,0 +1,14 @@
+import UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks
+
+#print axioms UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks.reflected_lower
+#print axioms UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks.relative_log_loss
+#print axioms UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks.step_cost
+#print axioms UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks.clock_drop
+#print axioms UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks.clock_cap
+#print axioms UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks.geometric_recursion
+#print axioms UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks.last_drop
+#print axioms UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks.bad_row
+#print axioms UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks.min_product
+#print axioms UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks.overlap_floor
+#print axioms UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks.phase_exclusion
+#print axioms UnifiedTheory.Audit.WilsonAdaptiveFoldedClocks.index_sixteen

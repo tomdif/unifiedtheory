@@ -1,0 +1,352 @@
+Orthogonal continuum sources and counting states of the Wilson transfer
+18 November 2026
+
+1. A shortage in a single energy window is sufficient
+
+Fix a physical window I=[alpha,b], 0<alpha<b, and a positive integer k.
+On a matched spatial torus of side P with time circumference P, list
+the eigenvectors of the regulated homogeneous physical transfer with
+energies E_j and electric-center characters s_j, including all
+multiplicities. Set p_j=exp(-P E_j)/Z. Create k copies of each remote
+index j and one copy of each target i. Allow an edge if s_i=s_j and
+E_i-E_j belongs to I. Define
+
+  M_k(I) = sup over finite matchings of sum over their edges of p_j/k.
+
+No target is shared across any copies. This number lies in [0,1].
+The neutral contracted source core and compact-source convergence
+hypotheses below are those of Wave12StationaryGapAndMatchedPhaseWeight.txt
+and RemoteCutPhaseDominationAndFidelity.txt. The latter's estimate for
+real linear combinations of far densities in trace norm by the phase
+L1 norm is an analytical input. In each phase assume the stated
+positive-energy Poincare reconstruction, spatial translation
+covariance and phasewise density of a countable neutral core. Then on
+every compatible mesh-first, period-second extraction,
+
+ limsup (1-M_k(I)) <= eta{chi : 1_(0,b)(H_chi)=0}.                 (1)
+
+Here eta is the phase probability. This holds for each fixed finite k.
+In a pure limiting phase a strictly positive deficit for one window
+implies a gap at least b. In a mixture (1) lower bounds the measure
+of phases with that gap. A positive-energy witness in a selected
+phase is still needed for nontriviality.
+
+2. Counting independent output directions
+
+For a finite matrix S supported on the allowed edges, use its remote
+row space as the output and let Q be the orthogonal projection onto
+the complement of its range. Put D=I_k/k tensor diag(p_j). Then
+
+                       Tr(Q D) >= 1-M_k(I).                        (2)
+
+For a prefix of the rows sorted by decreasing weights the trace of
+the compressed range projection is at most the rank of S restricted
+to that prefix. A nonzero square minor there has a permutation of
+allowed edges. Hence this rank is at most the maximum matching size
+on the prefix. Matchable row sets form a matroid by alternating-path
+augmentation. Greedy selection achieves every successive prefix
+rank, so summation by parts bounds the weighted diagonal trace of the
+range projection by M_k(I). The same argument appears for one copy
+with the fourth-power source cost in AntipodalWilsonSourcesAndFalseRestHoles.txt,
+section 6. Formula (2) also holds when a finite S uses just part of
+the infinite trace-class basis, by extending the projection by zero
+on the unused rows for its range, or by identity for Q.
+
+Take k finite compact sources F_r. In the notation of section 1 of
+RemoteCutPhaseDominationAndFidelity.txt, A_r here is the adjoint of
+that note's half kernel divided by sqrt(Z). Its output is at the
+remote cut j and its input is at the near cut i, so that A_r A_r*
+is their far density and the squared entries give the difference-
+energy measure. Stack the matrices A_r/sqrt(k) vertically into A.
+Choose S to be its entries on the allowed graph and on a finite
+rectangle large enough to leave vanishing Hilbert--Schmidt error in
+the rectangle truncation. The rectangle can grow with each regulator.
+Neutral source kernels preserve the electric-center character exactly.
+Consequently Tr(Q AA*) is at most the mean source weight outside I
+plus the squared error on the omitted allowed entries.
+
+Write v_r(chi) for its continuum source vector, x_r=||v_r||^2 and
+g_rs=<v_s,v_r> with conjugation chosen for the row convention.
+For arbitrary regulator-varying effects 0<=U<=I the far inequality
+and the limiting trace give, in ordered upper limit, for gamma>0,
+
+  Tr[U(gamma rho-A_r A_r*)] <= integral (gamma-x_r)_+ d eta + o(1).
+
+Indeed bound by the positive part, whose trace is half the sum of
+the trace norm and the trace. Polarizing the same far inequality gives
+limsup ||A_r A_s*||_1 <= integral (|Re g_rs|+|Im g_rs|) d eta.
+Apply the first estimate to the diagonal blocks Q_rr, and bound the
+off-diagonal terms by the second since every block of Q is contractive.
+If L is the ordered upper bound on spectral leakage outside I then
+
+ gamma limsup(1-M_k(I))
+   <= L + (1/k) sum_r integral (gamma-x_r)_+ d eta
+        + (1/k) sum_(r!=s) integral (|Re g_rs|+|Im g_rs|) d eta.   (3)
+
+No small-fourth-moment cost for narrowly filtered sources occurs
+on the right. Each fixed approximating source still has to belong
+to the admitted core for all the convergence statements.
+
+3. Constructing k orthogonal packets wherever the window is occupied
+
+Use continuous heat-spectral filters supported compactly inside
+(alpha,b). Applied to a countable dense family of source vectors
+they give a countable collection v_l whose nonzero phase norms cover
+the event that the open window is occupied. One positive bump for
+each rational closed subinterval suffices. For the first d vectors
+put x=sum_l ||v_l||^2. Construct k packets, each a sum of the same d
+vectors translated to distinct far-apart spatial positions, using
+different positions in all kd terms on an aligned physical grid
+along one spatial axis.
+
+In a relativistic phase every nonvacuum vector here has decay of
+its translate overlaps along one spatial axis. For completeness, the
+spectral projection for a Lebesgue-null set of longitudinal momenta
+vanishes off zero four-momentum. For each forward p other than zero,
+the boost parameter sends p_1 to p_1 cosh u+p_0 sinh u with strictly
+positive derivative. Its preimage of a null set has measure zero.
+Integrating against the vector spectral measure and using strong
+continuity of boosts proves the projection statement. Fourier decay
+of finite absolutely continuous marginals proves the overlap limit.
+The positive energy window excludes vacuum contributions. Dominated
+convergence thus makes the k packet norms squared approach x in
+phase L1, and all their mutual inner products approach zero there.
+
+The ideal packets have zero leakage outside I. To obtain fixed
+calibrated sources, approximate each bump uniformly on the spectrum
+by polynomials in exp(-tH), for fixed t>0, extending the bump by zero
+at exp(-tE)=0. Polynomial terms are ordinary inward whole-source
+translates. Integrated norm errors can be arbitrarily small because
+the finite list of input phase norms is bounded. Fixed real-space
+translations preserve energy. For these fixed source approximants
+the ordered convergence of positive difference measures bounds
+leakage outside I by the continuum mass of the closed complement
+of its interior. That mass is bounded by the squared approximation
+error. All separations and approximation polynomials are fixed
+before the mesh and period limits.
+
+In (3) send these errors to zero and the finite spatial separations
+to infinity. This yields limsup(1-M_k)<=int(1-x/gamma)_+. Send
+gamma down to zero, then increase d. The result is the probability
+of an empty (alpha,b) energy window. In a positive-energy relativistic
+phase, any nonzero four-momentum of energy below b can be boosted
+to have energy strictly inside (alpha,b). Covariance preserves the
+closed joint spectral support. Therefore an empty (alpha,b) already
+implies an empty (0,b), which proves (1).
+
+4. A finite count that can be tested
+
+For each center character, process rows in increasing energy,
+repeating each row k times. Use the least unused target energy at
+least E_j+alpha if it is at most E_j+b. Otherwise skip the row.
+The greedy algorithm maximizes the total matched weight. To verify
+it, consider an optimal finite matching agreeing with earlier choices.
+If it matches the current row to a different target, exchange that
+target with the greedy choice. Any later row displaced from the greedy
+target can receive the original larger target, since its lower and
+upper endpoints are nondecreasing. If the current row was unmatched,
+moving the greedy target from a later row loses no weight. This proves
+the claim on finite spectra. At a trace-class regulator take finite
+energy prefixes with all their possible targets included and pass
+to their increasing suprema.
+
+A simpler certificate uses N_s(x), the count of energies <=x in
+character s, and N_s(alpha-) for strict inequality. For prefix
+energies <=x the available targets number at most
+N_s(x+b)-N_s(alpha-). Integrating the unmatched prefix counts gives
+
+ 1-M_k >= (P/Z) integral_0^infty exp(-P x)
+          sum_s [N_s(x)-(N_s(x+b)-N_s(alpha-))/k]_+ dx             (4)
+
+with Perron energy shifted to zero. This estimate can detect target
+shortages even if every remote row has an allowed edge. In particular
+if a zero-energy vacuum exhausts the thermal probability and there
+are a positive finite number h<k of targets in its window and
+character, then liminf(1-M_k)>=1-h/k.
+
+It is essential to fix k before taking the limits. Distinct targets
+and p_j<=exp(P b) p_i give M_k<=exp(P b)/k at every regulator, so
+choosing k much larger than exp(P b) would manufacture a deficit
+for every spectrum. MultipleNeutralPhotonInjectionsAndMatchedThermalCoverage.txt
+exhibits fixed-k saturation in the matched massless singlet benchmark.
+
+FinitePolynomialWilsonTransferAndThermalWindows.txt gives a controlled
+finite matrix calculation of an upper bound on the true Wilson M_k.
+A positive ordered deficit in the interacting weak-coupling continuum
+regime remains to be proved.
+
+5. Bounded numbers of upward levels are enough
+
+Let L_j(I) count all target eigenvectors in the window and character
+of row j. The counting includes multiplicity. For every k,
+
+       M_k(I) <= sum_j p_j min(1,L_j(I)/k).
+
+Thus for any fixed integer R and k>R the deficit is at least
+(1-R/k) Pr_p{L_j(I)<=R}. In (1), k can be increased after the ordered
+limits without changing its right side. In particular the measure of
+phases with a gap at least b is at least
+
+       sup_R limsup_ordered Pr_p{L_j(I)<=R}.                       (5)
+
+A positive fraction of thermal rows with a bounded number of targets
+therefore suffices in a pure phase, even if every row has an allowed
+transition. In a gapless pure phase, on every compatible extraction,
+L_j(I) must diverge in thermal probability for every such fixed I.
+There is already a conclusion for the actual regulators under the
+nontrivial mixed reconstruction inputs. If any fixed neutral source
+has positive continuum spectral weight in the interior of I, then
+the event of an occupied window has phase probability h>0. By (1),
+liminf M_k(I)>=h for every fixed k. Hence liminf E_p L_j(I)>=k h
+for every k, so the ordered expected target count diverges in that
+window. Nontriviality on the dense core ensures at least one such
+finite positive interval exists. This implication supplies neither
+its numerical location nor information below its lower endpoint.
+If these counts are tight on a compatible extraction, every phase
+except an eta-null set has gap at least b. A bounded expectation is
+one sufficient tightness estimate. If the stated source-barycenter
+measure has full support and the fixed-source continuous spectral
+test expectations are continuous in phase, an almost-everywhere gap
+passes to every character by positivity. The phase-continuity inputs
+are specified in SwarmContinuumSourceDecay.txt, section 2.
+
+One can use just the neutral sector. Denote by A_0(d) and k_I(d)>0
+the neutral three-clock contrast and interval minimum in section 1
+of CenterResolvedWilsonRemoteWindowCounts.txt. Its pair expansion
+gives E_p[1_(s_j=0) L_j(I)] <= A_0(d)/(Z(P) k_I(d)). If this ratio
+has any finite ordered upper bound C on a compatible extraction,
+the thermal probability of neutral rows with at most R targets is
+at least 1/8-C/R in the limit by Markov and the positive center
+twists. Thus a finite bound of unspecified size implies a gap in
+phases of measure at least 1/8, or in the given pure phase. No
+smallness relative to the neutral thermal weight is required.
+
+The same sufficient bounded-count test works directly on the finite
+matrix in a slightly wider window. Indeed use its counting bound
+above to upper-bound its M_k, then use (4) of
+FinitePolynomialWilsonTransferAndThermalWindows.txt before taking
+the limits and increasing k. This argument avoids comparing counts
+near a discontinuous spectral boundary by simple total-variation
+or eigenvalue error alone.
+
+6. A positive sum of ordinary heat traces cannot bound this count uniformly
+
+For unshifted Perron-normalized energies let Z_s(t) denote the
+partition function in character s, and Z(t) their sum. A natural
+upper bound on the mean count replaces the interval indicator by
+c exp(-u(E_i-E_j)), with 0<u<P and c>=exp(u b). It produces
+
+    exp(u b) sum_s Z_s(u) Z_s(P-u)/Z(P).                           (6)
+
+On the actual homogeneous transfer (6) diverges along the matched
+limits even after infimizing over u. This conclusion uses the
+fixed-physical-clock neutral heat trace divergence in section 10
+of PhysicalWilsonKernelBetweenFlatTwistedWalls.txt, under the
+nontrivial ordered Wilson source and reconstruction hypotheses there.
+At each matched integer clock the neutral fraction Z_0(P)/Z(P) is
+at least 1/8 by positivity of the eight center-twisted path integrals.
+Hence (6) is at least exp(u b) Z_0(u)/8. For u>=T this is at least
+exp(T b)/8 by the neutral vacuum. For u<=T it is at least Z_0(T)/8
+by monotonicity. One may round T upward to an aligned mesh clock.
+First send the mesh to zero and the period to infinity at fixed T,
+then let T increase. This proves the claimed uniform divergence
+even if the optimizing u varies with both regulators.
+
+More generally a nonnegative mixture integral exp(-u omega) d nu(u)
+on 0<u<P majorizing the interval indicator has value at least one
+at omega=b. Its unmarked trace cost is the integral of (6) against
+exp(-u b) d nu(u), a positive measure of mass at least one. Thus
+allowing arbitrarily many heat clocks and regulator-dependent
+positive weights cannot fix this particular count bound. A signed
+combination that vanishes at zero energy difference escapes the
+argument. CenterResolvedWilsonRemoteWindowCounts.txt, section 1,
+gives such combinations. Their required upper bound at the physical
+weak-coupling trajectory remains open.
+
+7. An algebraic estimate at logarithmic physical time would prove a gap
+
+Write u=theta log(P/P_ref) with a fixed reference length P_ref>0
+and physical theta>0. Round u to an allowed number of time steps and
+take P/2 to be a lattice clock. All traces below have the same
+spatial geometry and bare coupling. Put
+
+       C(P,u)=[Z(u)Z(P-u)-Z(P/2)^2]/Z(P).
+
+Assume its ordered mesh upper limit is O((P/P_ref)^(-s)) along a
+compatible sequence of large P for some dimensionless s>0. Then
+the reconstructed Hamiltonian has a gap at least s/theta in almost
+every phase. With the stated phase-continuity and support assumptions
+this holds in every phase. The same bound on the neutral contrast
+alone gives the measure-1/8 conclusion of section 5. The existence
+and nontriviality of the relevant continuum theory are separate inputs.
+
+Indeed the numerator expanded by unordered eigenvector pairs has
+positive contribution for an upward difference x from row j equal
+to exp(-P E_j) exp(-u x) [1-exp(-(P/2-u)x)]^2. For any fixed window
+I=[alpha,b] with 0<alpha<b<=s/theta, its value divided by exp(-P E_j)
+is at least
+
+        exp(-u b) [1-exp(-(P/2-u)alpha)]^2.
+
+This is bounded below by a positive constant times (P/P_ref)^(-theta b).
+Hence the mean number of upward targets in I is bounded. It includes
+at least the same-character count. Section 5 proves the claim. Using
+the full trace in this argument avoids any sector selection and
+requires no knowledge of the Perron eigenvalue or thermal vacuum
+probability. The ratio C is unchanged by a common energy shift.
+The three clocks in its numerator are u, P-u and P/2. Z(P) normalizes
+at a fourth clock.
+
+For b<s/theta the same pair estimate in fact makes the mean count
+tend to zero. In that case the earlier resonant-row bound already
+transfers the empty interval. The multiple-source argument in
+sections 1-5 also handles a bounded positive count or a tight count
+with divergent mean. Related logarithmic shortest-clock tests using
+a different ratio and a marked-column estimate appear in
+FractionalCoversAndMarkedColumnRecovery.txt, equation (5b).
+
+More generally, if on the matched sequence the true contrast is
+bounded above by exp(-m u) times a subexponential factor in u for
+some u(P)->infinity with P/2-u(P) bounded below by a positive
+physical constant, then b<m works by the same argument. The
+logarithmic choice makes the necessary test explicitly algebraic in P.
+
+There is a check in the homogeneous strong-coupling Wilson regime
+at fixed unit spacing. Section 2 of CenterResolvedWilsonRemoteWindowCounts.txt
+gives log Z(t)<=C P^3 t exp(-m_sc t) for Perron-normalized traces,
+uniformly in spatial side P and sufficiently large integer clocks t.
+For b<m_sc choose theta with theta(m_sc-b)>3. The estimates at
+u and P-u give Z(u)Z(P-u)-1=O(P^(-theta b)); indeed the slower
+error is O(P^(3-theta m_sc) log P). Since Z(P/2)>=1 and Z(P)>=1,
+the tested C(P,u) satisfies the required estimate. This calculation
+does not continue the strong-coupling bound to beta growing with
+the ultraviolet cutoff.
+
+As an independent check, take a free massive scalar on the spatial
+P-torus. Its vacuum-subtracted trace is the oscillator product with
+energies sqrt(mu^2+|2 pi n/P|^2). For epsilon in (0,mu), choose
+c>0 so that sqrt(mu^2+v^2)>=(mu-epsilon)+c v for v>=0 by Cauchy.
+For large u,
+
+       log Z(u) <= C_epsilon exp[-(mu-epsilon)u] (1+P/u)^3.
+
+This follows from -log(1-x)<=x/(1-x), summing the radial exponential
+over the integer lattice and bounding the denominator by its
+zero-momentum value. Every b<mu passes the logarithmic test with
+theta(mu-epsilon-b)>3. For one massless scalar omit the harmonic
+zero mode. At the matched clocks P/2 and P the traces are constants
+independent of P by rescaling. At u, the modes 0<|2 pi n/P|<=1/u
+alone give log Z(u)>=c(P/u)^3. Since Z(P-u)>=1, C(P,u) diverges.
+Thus the algebraic bound discriminates even though the test uses
+only a logarithmic auxiliary time.
+
+One may also prove the algebraic bound on the finite polynomial
+model itself. Apply its pair-count argument in a slightly widened
+window with upper endpoint below s/theta, then transfer the resulting
+upper bound on M_k by (4) of FinitePolynomialWilsonTransferAndThermalWindows.txt.
+Let k increase after the ordered limits and exhaust (0,s/theta).
+This avoids subtracting two large approximate products of traces.
+Relative partition errors alone would require further control when
+their normalized individual products grow without bound. On the
+four-dimensional weak-coupling continuum trajectory a bound of the
+required size on either signed contrast remains open.

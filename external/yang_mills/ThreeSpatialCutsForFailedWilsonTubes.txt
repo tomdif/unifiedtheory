@@ -1,0 +1,201 @@
+Removing the exact null modes of the sparse Wilson observation
+19 November 2026. Analytical result for the homogeneous Wilson transfer.
+
+1. Change to the record, with the original time separation
+
+Start with the exterior-only buffered record and the separated R^3
+packing of ShortWilsonTubeContractionFromExteriorLinksAlone.txt.
+This is its newer version where EVERY failure decision is a function
+of the initially observed guard alone. In particular there is no test
+of a pair of hidden caps. Its two central ports occur at times 0 and
+j=AR, its outer spatial cuts at l<0<j<r, and its conditional maximal
+correlation estimate for endpoint observables is
+ q_A=exp(-j theta_min)+O_A(b^(-1/80))+o(1)<1 for large b,
+with liminf R theta_min>=pi sqrt(2)/5. Use the same inputs and
+alignment as in that analytical estimate.
+
+Retain all the original guard links and decisions. For a passing tube
+retain no internal data. For a failing tube record only its spatial
+link slice at times l, u and r, where 0<u<j is any fixed integer.
+Include at the outer boundaries all its spatial port variables used
+to couple to the outside path. No internal temporal link or central
+port of the failed tube need be disclosed. The raw guard remains
+observed at every time. Denote the new record by Y_3 and the previous
+record, which included all failed histories, by Y_all.
+
+This less informative record satisfies the SAME conditional maximal
+correlation bound, on the original j ticks:
+
+ |Cov(f(X_0),g(X_j) | Y_3)|
+      <= q_A sqrt(Var(f(X_0)|Y_3) Var(g(X_j)|Y_3)).              (1)
+
+It works simultaneously for square-integrable physical endpoint
+functions; complex covariance uses conjugation. In the all-fail
+case the two endpoint interiors are conditionally independent
+because of the middle slice, while the raw guard is known.
+
+2. Why failed interiors can be integrated exactly
+
+Condition on Y_3. For each failing tube the hidden variables between
+l and u and between u and r have independent Wilson laws on those
+two intervals with fixed spatial endpoints and the prescribed guard.
+They are independent of the passing tube variables. Every action
+face involving an internal edge stays in that tube plus its fixed
+guard. A temporal face uses spatial links on two neighboring time
+cuts and temporal links in their intervening layer. No such face
+crosses a fixed spatial slice without splitting into the two
+ordinary Markov factors. The spatial plaquettes on a fixed slice
+are constants or can carry their ordinary half weights. Product
+Haar integration consequently factors. The actual Perron end
+weights can still couple different tubes at l,r, but the failed
+tubes' coordinates there are all fixed. Those end weights therefore
+cannot couple their discarded interiors to any other variables.
+The original failure decisions impose no constraint on these
+interiors, because they were made from the common guard alone.
+
+In particular the law of the passing-tube endpoints is identical
+on additionally disclosing the failed histories. The conditional
+mean of f given Y_all is a function only of Y_3 and the left bad
+endpoint values, since its passing-tube coordinates have this
+fixed distribution. The analogous conditional mean of g depends
+only on the right bad endpoint values and Y_3. These two collections
+of bad endpoint values are independent given Y_3. The covariance
+of the two conditional means is exactly zero, so the tower identity
+reduces to
+ Cov(f,g | Y_3)= E[Cov(f,g | Y_all) | Y_3].
+Apply the Y_all inequality from the earlier note to the same
+physical endpoint functions, conditional Cauchy--Schwarz, and
+the law of total variance. This proves (1), including fibers
+with zero conditional variance. No Gaussian estimate for a failed
+tube or comparison of unnormalized partition functions is used.
+
+3. Full L^2 innovation at fixed cutoff
+
+Average over a finite set of translated packings with each spatial
+edge hidden at the central cut in a fraction at least p_*>0 of these
+packings. For example uniformly translate a regular periodic packing:
+each orientation's hidden fraction tends to one with R on the stated
+guard geometry. Every non-guard central port is now hidden regardless
+of the history. At a fixed aligned finite torus, for ALL complex
+square-integrable cut functions f, even without a bound on preparation
+cost, one has
+
+  E Var(f(X_0) | Y_3, translated packing)
+                >= p_* exp(-C b N^3) Var_pi(f).                   (2)
+
+Here the expectation includes the choice of packing. An identical
+bound holds at time j. This is a positive minimum over the entire
+normalized centered space at each fixed finite b,N. On the old
+record there were exact nonconstant null vectors even after
+averaging over every translation.
+
+To prove (2), temporarily reveal all spacetime links except the
+hidden spatial links of the central cut. This larger record determines
+Y_3. Conditional on it the remaining links have a density at least
+exp(-C b N^3) against their independent product Haar: at most C N^3
+plaquettes can change, each with oscillation 2b in the exponent.
+The same argument on the entire central slice given the other times
+shows its marginal pi has density between exp(-C b N^3) and
+exp(C b N^3) against full product Haar H_0. This bound passes to
+its marginal on any subset of the links. There are no hidden Perron
+ratios here because the cut is in the interior of a stationary path.
+Variance is the infimum of centered squared errors over constants,
+so a density lower bound gives the same lower bound for variances.
+After averaging over the spatial guard values we have therefore
+bounded the left-hand side below by exp(-C' b N^3) times the
+translated average of E_H0 Var_H0(f | cut guard).
+
+For independent Haar coordinates expand f into its orthogonal
+product ANOVA components f_S, constant on coordinates outside S
+and mean-zero separately in each coordinate of S. This is the
+finite tensor product of the commuting mean and mean-zero projections
+on each L^2(SU(2)). Conditioning on a guard keeps exactly S wholly
+contained in the guard. A nonempty S contains an edge that is
+hidden with probability >=p_*. Thus the averaged variance is at
+least p_* sum_(S nonempty) ||f_S||^2 = p_* Var_H0(f).
+The opposite density comparison gives Var_pi(f)<=exp(C b N^3)
+Var_H0(f). Combining the comparisons and absorbing constants proves
+(2). In particular any cut function exactly measurable in all these
+translated records is almost surely constant. No analyticity of the
+cut function is necessary.
+
+For an explicit constant write V=N^3. The 3V spatial and 6V
+adjacent temporal faces allow the first hidden-coordinate comparison
+with exp(-18 b V). For the other two comparisons together use the
+ratio of maximum to minimum density of pi against H_0. In the
+positive product transfer w C w the Perron vector h is invariant,
+and varying its first cut changes log w by at most 3 b V and the
+log kinetic kernel by at most 6 b V. The eigenvector equation
+therefore gives osc(log h)<=9 b V, so max(pi)/min(pi)<=exp(18 b V).
+This bounds below the marginal density conversion followed by
+Var_H0(f)>=Var_pi(f)/max(pi). One may take C=36 in (2).
+
+4. A volume-independent comparison for sums of bounded-order functions
+
+For a specific unmarked cut function there is a useful alternative
+to paying exp(-36 b N^3). Suppose f is a sum of functions each
+depending on at most d spatial links (arbitrary coefficient signs
+and arbitrary total support). Write I_e(f) for its expected variance
+when all spacetime links but central e are held fixed. Then
+
+ E Var(f(X_0) | Y_3,packing) >= p_*/(K d) sum_e I_e(f),           (3)
+
+where K is an absolute constant and d>=1. Color the spatial links
+with K colors so no spatial face contains two of the same color;
+the graph of co-plaquette edges has bounded degree. At one packing
+and one color disclose everything except its hidden central links.
+This refines Y_3. The remaining links are independent conditional
+on that disclosure, since no action face contains two of them.
+In this product law the ANOVA components have order at most d:
+conditioning a term on the other coordinates cannot increase its
+support. Summing the single-link conditional variances counts each
+nonconstant component exactly its order times. That sum is at most
+d times the joint variance. Average over frozen data, sum the
+inequality over colors and average the packing to obtain (3).
+It also applies to limits which preserve that bounded product order.
+
+For example set J_e(f)=E Var(f | other CENTRAL spatial links), and
+write osc_e f for its uniform variation upon changing that one
+link. The six-staple comparison in
+BianchiPriceForASpatialInnovationAtPhysicalWilsonHeat.txt, parts
+1--2, gives at parameter 1<=t<4 with D(t)=5-t-t^2/16:
+
+ I_e(f) >= c(1+b)^(-3) exp(-2b/t)
+       [J_e(f)-C exp(-b D(t)) (osc_e f)^2].                       (4)
+
+In fact on large four-spatial-staple resultant this is the common
+cap comparison of the cited note. On small resultant the twenty
+magnetic prices sum to at least D(t). Its ordinary Wilson probability
+is <=C exp(-b D(t)) by magnetic erasure against the true vacuum;
+there the discarded one-link variance is at most (osc_e f)^2.
+This form works for bounded f without needing an inverse-heat
+domain. For weighted translates of a fixed local function,
+sum_e (osc_e f)^2 <= C_stencil sum_x |c_x|^2 ||f_local||_infty^2
+by finite overlap. Thus the error from (4) summed in (3) need not
+carry any volume factor, even for a momentum-projected source.
+
+This gives a genuine sufficient unmarked criterion if a family
+admits bounded-order approximation at the precision required by
+aR and has sufficient total spatial resampling variance. At fixed
+positive physical preparation the wavefunction M^s f need not have
+bounded order even when the input f has fixed support. The spatial
+sum in (4) relative to its late heat norm is also uncontrolled.
+
+5. Remaining quantitative issue
+
+Using (1) in the true heat-decrement identity now supplies the lower
+bound (1-q_A) p_* exp(-C bN^3) Var_pi(f) for the unmarked j-tick
+Dirichlet form of every cut observable. Local hidden-patch estimates
+such as ThermalScaleWilsonTraceFibersAndMarkedHeat.txt no longer
+lose any probability for failed tubes at the two central cuts.
+The certified local flags and inverse-probability predictor of
+LocalizedWilsonDisclosureAndSourceRecovery.txt relied on reading
+those very port values after failure and cannot be transferred to
+these central cuts by that argument.
+
+For a physical gap this route needs a lower bound on the scale
+aR ||f||^2 for a suitable centered family at late physical
+preparation. The factor in (2) is much smaller on growing physical
+tori. The change removes the exact predictor and preserves the
+short-time contraction, but it leaves the uniform singlet
+innovation bound open.

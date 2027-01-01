@@ -1,0 +1,303 @@
+GLOBAL NORMALIZED SECTOR CONTROL AT ARBITRARY TEMPORAL THICKNESS
+2026-11-16. Sixteenth swarm round. Physical continuum gap UNPROVED.
+
+1. Positive result and distinction from the earlier sign loss
+Take TWO COMPLETE one-site spatial tiles, at0 and e1, all three positive
+spatial links at each root, and T consecutive free time slices. Every
+other original spatial link and both temporal walls form the fixed
+collar. This is a complete2 by1 by1 byT rectangular conditional region,
+with6T SU2 variables, not an induced star with extra links frozen inside
+it. Let Q be the entire first tile chain and Z the entire second.
+
+For identity collar, write S_T for its exact original action and
+F_T=2S_T-min_Z S_T-min_Q S_T for its normalized conditional regret.
+A nonlinear moving-frame CHORD identity proves
+
+ F_T >= (1/25+lambda_T) sum_e(1-Re U_e),
+ lambda_T=4sin^2(pi/[2(T+1)]), for EVERY T>=1.              (1)
+
+All mutual global conditional minima are therefore classified: only the
+joint minimum I occurs. The T4 sign loss of the earlier termwise Young
+comparison is an artifact for THIS complete two-tile family. The rare
+mutual saddle in the induced octahedral region is a different geometry
+and is not transferred here.
+
+The actual normalized maximal-correlation angle k_T(beta) consequently
+has the full operator weak-coupling limit
+
+ lim_(beta->infinity) k_T(beta)=k_T^G,
+ (k_T^G)^2=3(lambda_T+4)/[(lambda_T+5)^2(lambda_T+2)],
+                    k_T^G<=sqrt6/5<1/2.                    (2)
+
+A quantitative normalized-kernel estimate below includes generic collars
+within M0/sqrt(beta) of I and permits UNBOUNDED temporal thickness:
+
+ 1<=T<=log(beta)/[8(64+14700M0^2)]
+       ==> k_T(beta,b)<=sqrt6/5+o(1)<=2/3 eventually,       (3)
+
+uniformly in that window at fixed M0. Its finite error is displayed in(14)
+and its asymptotic in(15). Both complete marginal integrals and their true normalization
+are retained. A block sampler or ordinary joint concentration is not
+substituted for this normalized operator.
+
+The spatial widths remain2,1,1. The temporal window in(3) is logarithmic,
+not a fixed positive physical time interval along a continuum limit.
+Arbitrary collars, long spatial strips, a uniform bound for all T at
+fixed beta, overlapping-update coercivity, and a continuum mass gap are
+not claimed.
+
+2. Exact complete spatial action at each time
+Set a(u)=1-Re u. At a fixed time write Q=(q1,q2,q3), Z=(r1,r2,r3).
+The16 touching ORIGINAL spatial plaquettes, with exterior I, give
+
+ S_sp=S_Q+S_Z+c2+c3,
+ S_Q=2sum_i a(qi)+(1-Re(q2 q3^-1)),
+ S_Z=2a(r1)+a(r2)+a(r3)+sum_(i<j)(1-Re(ri rj^-1)),
+ cj=1-Re(q1 rj qj^-1), j=2,3.                              (4)
+
+The two temporal wall bonds per link are NOT folded into these pins.
+For T>1 the full original temporal chains must be added separately.
+The complete action is sum_t S_sp(Q_t,Z_t)+S_time, where S_time has
+six chains of T free links and T+1 original bilinear bonds, with I at
+each end. This retains all four spatial and two temporal interactions
+of every free variable.
+
+Put p_j=1-Re(q1 qj^-1). Setting one complete block to I gives the exact
+spatial comparison
+
+ J_sp=2S_sp(Q,Z)-S_sp(Q,I)-S_sp(I,Z)
+                =S_Q+S_Z+sum_(j=2,3)(2cj-pj-a(rj)).        (5)
+
+A separate bound on each cross term discarded useful intratile
+interactions. The next identity keeps them all.
+
+3. A global nonlinear chord identity, not a measure substitution
+Introduce R4 quaternion chord vectors
+
+ x_i=q_i-I,             y_i=q1(r_i-I), i=1,2,3.             (6)
+
+Left multiplication by the unit quaternion q1 is an orthogonal map of
+R4, common to ALL right-block chords. Hence it preserves their norms
+and all pairwise chord differences. Also
+
+ cj=(1/2)|x1-xj+yj|^2,
+ pj=(1/2)|x1-xj|^2,
+ a(rj)=(1/2)|yj|^2.
+
+Let
+ P=5I_3-J_3,
+ B=[[0,1,1],[0,-1,0],[0,0,-1]],
+ H_sp=[[P,B],[B^T,P]],  K_sp=[[P,2B],[2B^T,P]].
+For v_alpha=(x1_alpha,x2_alpha,x3_alpha,y1_alpha,y2_alpha,y3_alpha),
+the COMPLETE identities are
+
+ S_sp=(1/2)sum_(alpha=0)^3 v_alpha^T H_sp v_alpha,
+ J_sp=(1/2)sum_(alpha=0)^3 v_alpha^T K_sp v_alpha.           (7)
+
+They hold at every group configuration, not just near I. All four
+real chord components are included. The time-dependent q1 rotation in
+(6) is used only to prove pointwise algebraic inequalities. It is NOT
+an independent change of the two conditional fibers and is not used
+to factor their Haar measures or replace either marginal integral.
+
+The eigenvalues of P are2,5,5. The canonical cross singular values are
+0,1/5,sqrt6/5, since P^-1 B P^-1 B^T has eigenvalues0,1/25,6/25.
+Whitening the two diagonal blocks in(7) therefore proves
+
+ H_sp>=2(1-sqrt6/5)I>I,
+ K_sp>=2(1-2sqrt6/5)I>I/25.                               (8)
+
+The last rational comparison follows from sqrt6<49/20. Since
+sum_alpha||v_alpha||^2=2sum_i[a(qi)+a(ri)], this proves the GLOBAL
+bounds S_sp>=A_sp and J_sp>=A_sp/25.
+
+4. All temporal bonds survive the comparison
+The temporal chains do not cross the spatial Q/Z cut. In
+2S_T-S_T(Q,I)-S_T(I,Z), each temporal chain energy is retained ONCE.
+For each chain, its exact R4 chord Dirichlet form gives
+S_time>=lambda_T A, with A=sum over all6T deficits. Thus
+
+ S_T>=(1+lambda_T)A>=A,
+ J_T:=2S_T-S_T(Q,I)-S_T(I,Z)>=(1/25+lambda_T)A.
+
+Each conditional minimum is at most the corresponding block-to-I
+comparison, so F_T>=J_T. This proves(1), including uniqueness of all
+mutual conditional minima, with no small-field assumption. In
+particular there is no unclassified rare mutual minimum at T4 or at
+any larger T in this complete two-tile flat-collar family.
+
+5. Exact Gaussian benchmark and its thickness dependence
+The three tangent colors at I have the same precision
+
+ H_T=I_T tensor H_sp+L_T tensor I_6,
+ L_T=Dirichlet time matrix with diagonal2 and off-diagonal-1.
+
+Equation(8) gives I<=H_T<=20I, uniformly in T. Diagonalize L_T with
+eigenvalues lambda_j=4sin^2(pi j/[2(T+1)]). The normalized Gaussian
+channel splits into three-color modes with diagonal blocks
+P_j=(lambda_j+5)I_3-J_3 and cross block B. Its nonzero canonical
+singular values are
+
+ s_1(lambda)=1/(lambda+5),
+ s_2(lambda)^2=3(lambda+4)/[(lambda+5)^2(lambda+2)].          (9)
+
+Direct inversion of P_j verifies(9). The second function is decreasing
+for lambda>=0 and dominates the first, so the full centered Gaussian
+norm is the expression in(2). Higher Hermite products cannot increase
+that norm. A mean shift changes neither the canonical singular values
+nor the normalized Gaussian operator spectrum.
+
+There are at most6T nonzero cross modes. Its full Hilbert--Schmidt norm
+is consequently bounded by
+
+ G_T=(25/19)^(3T)<exp(T).                                  (10)
+
+A sharper bound is(625/456)^(3T/2), but(10) makes the growing-T estimate
+below simpler. The increasing Hilbert--Schmidt dimension is paid
+explicitly; no fixed-rank bound is imported from a fixed temporal slab.
+
+6. Nonflat collars and global control of BOTH marginal denominators
+Let eta be the maximum chord distance of the ORIGINAL collar links from
+I. Mixed word telescoping costs at most14eta per changed free chord.
+There are6T free links. With f=1/25, the same block-to-I comparison as
+above and Young's inequality give
+
+ S_b(U)-S_b(I)>=A/2-1176T eta^2,
+ F_b(Q,Z)>=fA/2-(1176T/f)eta^2.                            (11)
+
+Indeed the absolute perturbation term is bounded by
+14eta sum|U_e-I|<=14eta sqrt(12T A). Half of the coefficient of A pays
+it. The cancellation of constants in the F comparison retains the
+same14 coefficient, not three separate global oscillation losses.
+These inequalities are global and include noncommuting collars.
+
+At ANY conditional global minimizer of a block with m free links,
+the first variation vanishes. The original-word second-derivative bound
+is20||V||^2. On the product of angular caps |V_e|<=beta^-1/2 the action
+increases by at most10m/beta, and normalized Haar cap mass is at least
+12^-m beta^(-3m/2). Therefore its FULL original conditional integral is
+
+ I_block>=12^-m exp(-10m) beta^(-3m/2)
+                                      exp(-beta min S_b). (12)
+
+This does not assume a unique conditional minimum. Apply(12) to both
+blocks, m=3T each. The true normalized kernel is
+C_beta=exp(-beta S_b)/sqrt(I_Q I_Z). The joint partition function cancels
+but both marginal prefactors remain. Under the unitary sqrt(beta)
+Haar-coordinate rescaling, their beta powers cancel, and(11) gives
+
+ |C_beta,scaled(xi)|^2
+ <=A_T exp[(1176T/f)M0^2] exp(-b||xi||^2),
+ A_T=[12exp(10)/(2pi^2)]^(6T),  b=f/pi^2,                  (13)
+
+whenever eta<=M0/sqrt(beta). This is pointwise normalized-tail control,
+not a small ordinary probability assigned to arbitrary input states.
+
+7. Explicit nonlinear upper estimate and a growing temporal window
+Here are finite formulas for an actual all-state error. Set beta>1,
+eta<=M0/sqrt(beta), and define
+
+ d=18T, c=1/pi^2, b=1/(25pi^2), V=14sqrt(6T)M0,
+ R^2=log(beta)/b,
+ U^2=[2352T M0^2+dlog(40/c)+20R^2+2VR+4log(beta)]/c,
+ t=[9M0 U^2+12U^3]/sqrt(beta)+U^2/beta,
+ nu=exp(t)-1+2beta^-2,
+ B_T=sqrt(A_T) exp[(588T/f)M0^2](2pi/b)^(d/4).
+
+Whenever U^2<=beta and nu<1, the full normalized-kernel operator error
+relative to the Gaussian with precision H_T and linear term
+v_beta=sqrt(beta)grad S_b(I) is at most
+
+ epsilon_T=2G_T nu/(1-nu)+2B_T beta^-1/4,
+               k_T(beta,b)<=k_T^G+epsilon_T.              (14)
+
+This estimate compares the whole normalized operator, whose top
+singular value1 uses its TRUE marginal vacuum vectors. Singular-value
+min--max gives the centered angle upper bound without setting those
+vectors equal to Gaussian vectors.
+
+For completeness, all normalization steps behind(14) are as follows.
+Original differentiation gives gradient norm<=14eta sqrt(6T), Hessian
+perturbation<=18eta, cubic action remainder<=12||a||^3, and Haar log
+Jacobian error<=||a||^2 on ||a||<=1. For xi=sqrt(beta)a, let w_beta be
+the exact unnormalized action weight relative to its value at I times
+the variable Haar Jacobian, and w_G the Gaussian weight with H_T,v_beta.
+On radius U, |log(w_beta/w_G)|<=t. Globally both are bounded by
+exp(1176T M0^2)exp(-c||xi||^2), using(11) and H_T>=I.
+
+For any fixed opposite coordinates of norm at most R, the Gaussian
+conditional integral in m real coordinates is at least
+(2pi/20)^(m/2)exp[-10R^2-VR], by completing its square. Integrating the
+two global weight envelopes outside radius U, dividing by this lower
+bound, and using the displayed U gives combined relative tail<=2beta^-2.
+Consequently EACH true conditional integral has relative error at most
+nu from its Gaussian counterpart. On the radius-R joint ball the
+normalized kernels then differ relatively by at most2nu/(1-nu).
+Their central Hilbert--Schmidt error is at most2G_T nu/(1-nu).
+
+For the remaining normalized tails, use(13), whose Gaussian counterpart
+also holds. The quadratic limit of J_T>=fA gives the Gaussian comparison
+at least f||xi||^2/2; including v_beta.xi and completing the square gives
+its normalized exponent at least f||xi||^2/4-V^2/f. This is stronger
+than(13), including its constant1176T M0^2/f. Its determinant prefactor
+is bounded by(20/(2pi))^(d/2)<A_T. Each exterior Hilbert--Schmidt norm
+is thus at most B_T exp(-bR^2/4)=B_T beta^-1/4. Adding these errors
+proves(14). Both complete marginal integrals, all temporal bonds, and
+all coordinate colors are present at every step.
+
+Elementary bounds on pi and logarithms give
+log B_T<(64+14700M0^2)T. In the window(3), B_T<=beta^1/8 and, by(10),
+G_T<=beta^(1/512). Also U^2=O_(M0)(log beta) and
+nu=O_(M0)((log beta)^(3/2)/sqrt(beta)). Hence
+
+ epsilon_T=O_(M0)((log beta)^(3/2)beta^(-255/512)+beta^-1/8)
+                                                   ->0   (15)
+
+uniformly in T and the stated original collars. The conditions on U
+and nu hold eventually. This proves(3) at unbounded temporal thickness.
+For fixed T at identity collar the same estimates give full normalized
+operator convergence, and therefore the equality limit in(2).
+
+8. Consequence, and remaining physical-scale obligations
+The T4 loss was a loose comparison for this family. Keeping the complete
+intratile interactions via a common orthogonal chord rotation gives a
+global normalized exponent at arbitrary T. The subsequent estimate
+controls actual full marginal kernels and rare states, rather than
+promoting a central Gaussian calculation to an operator theorem.
+
+The arbitrary-T algebraic inequality is exact. The growing-T nonlinear
+operator approximation is proved only in the explicit logarithmic
+window(3); it is not a uniform-in-T theorem at fixed beta. For each
+fixed T, continuity and the finite-beta rectangle bound tanh(2beta T)
+also imply existence of an all-beta strict angle margin, but no numerical
+such margin is supplied here.
+
+The two thin spatial tiles have substantial fixed spatial boundary pins.
+Larger spatial cross sections or long spatial strips need their own
+comparison; no angle monotonicity transfers this result to them. The
+induced octahedral saddle remains valid in its different region. Generic
+collars outside the specified near-flat family may support other channels.
+A static-Gauss restriction is not identified with the smaller generated
+physical-source space, and neither source restriction nor overlap-sum
+coercivity is inferred from this single conditional angle estimate.
+Finally the physical extent is T a, with the ORIGINAL time spacing a;
+the update's conditional clock is not a physical mass scale. The
+continuum Yang--Mills mass gap remains unproved.
+
+9. Reproduction and verification scope
+Run python3 scripts/probe_yang_mills_temporal_normalized_sectors.py.
+The diagnostic records20 high-level checks:1 exact spatial algebra,
+6 original arbitrary-time configurations,3 original nonflat bounds,
+5 full Gaussian channels and5 evaluations of the explicit normalized
+error budget. The original-action checks enumerate every touching
+spatial plaquette and temporal bond on complete two-tile rectangles.
+All four real quaternion chord components enter the exact identities.
+The error-budget evaluations use specified log(beta), not sampled
+finite-beta spectral values or claims of practical coupling thresholds.
+These diagnostics supplement the analytical proof; they are not a
+formal proof of arbitrary-T estimates or of the continuum mass gap.
+Independent parent and interacting-transfer analytical reviews passed
+the full derivation, including sections2--7.
+Verification metadata records the final review and artifact hashes.
+Prior hashed artifacts were preserved. No Lean formalization, remote
+job, commit, or push was performed.

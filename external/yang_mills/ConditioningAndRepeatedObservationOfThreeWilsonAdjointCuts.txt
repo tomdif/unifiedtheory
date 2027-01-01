@@ -1,0 +1,126 @@
+Conditioning and repeated observation of three Wilson adjoint cuts
+19 November 2026
+
+Use the original homogeneous, stationary SU(2) Wilson path. Write P for
+its one-tick Perron-normalized Markov operator on physical cuts, H for
+-log(P)/a, pi for the cut probability, and b for the coupling multiplying
+the real half-trace. On a spatial torus of V sites and sides >=4, let A
+be the three-cut observation of ThreeAdjointCutsGenerateTheFullNeutralWilsonTransfer.txt.
+It includes the spatial adjoints at ticks 0,1,2 as well as the temporal
+adjoints identifying their frames. Write R F=E[F(A)|X_0]. Its adjoint is
+R* g=E[g(X_0)|A]. That note proves surjectivity of R onto the entire
+center-neutral cut space for each regulator. The two estimates below
+distinguish its unconditional preparation cost from the cost on physical
+states of bounded energy.
+
+1. Conditioning can fail badly even with the entire adjoint history
+
+Choose m>=cV spatial links e_i at time 0 so that no spatial plaquette
+contains two selected links. One can use a fixed orientation and the
+bounded-degree independent-set bound. Choose one incident spatial
+plaquette p_i for each link. Write u_p=Tr(U_p)/2. For b>=2 take the
+central-cut event E that all four incident spatial faces at every e_i
+satisfy |u_p|<1/b. This event is measurable from adjoints since
+4u_p^2=1+Tr(Ad U_p). It is open and has positive pi probability.
+Indeed take the selected links equal to the quaternion i and all others
+equal to 1, then perturb in a neighborhood. The stationary density is
+strictly positive. The zero traces themselves have probability zero.
+
+Let g=C(Ad X_0) product_i sign(u_(p_i)), with any gauge-invariant L²
+amplitude C supported on E. These are center-neutral since all p_i
+are contractible. Enlarge the observation to the entire spacetime
+adjoint history and the fundamental links everywhere except e_1,...,e_m.
+In this oracle only the m private signs are unknown. Their conditional
+Wilson laws are independent because no plaquette contains two. This is
+the exact single-link Gibbs specification, with the two adjacent time
+layers and temporal transports included. Equivalently first condition
+on the remaining fundamental links, then disintegrate the product of
+the m tilted Haar laws over their adjoints. It applies on the stationary
+path because the remaining data include both raw neighboring cuts.
+
+At fixed private adjoint, the binary log weight, up to a constant, is
+sigma b times the sum of the six incident half-traces in a reference
+lift, with sigma in {+1,-1}. On E the four spatial terms contribute
+at most 4 in absolute value after multiplication by b. The two temporal
+terms contribute at most 2b. Hence each bias in absolute value is at
+most rho=tanh(2b+4), pointwise on E. A change of the i-th sign reverses
+precisely the selected i-th trace sign. The oracle conditional mean of
+g therefore has modulus at most |C| rho^m. Projection onto any smaller
+adjoint record, including A, gives
+
+          ||R* g|| <= rho^m ||g|| <= exp[-m exp(-4b-8)] ||g||.     (1)
+
+The second inequality uses log tanh x <= -exp(-2x) for x>0. The
+amplitudes supply an infinite-dimensional subspace, on which one can
+impose the single linear constraint pi(g)=0. The fixed positive
+measure of an open subset gives infinitely many independent bounded
+amplitudes by varying a face-trace magnitude there. If any normalized
+such g is prepared exactly by R F=g, duality gives
+1=|<R*g,F>| <= rho^m ||F||. On the fixed physical torus with Na fixed
+and b/log(1/a) tending to 11/(3 pi²), V exp(-4b) diverges as a positive
+power of 1/a. For an alternative coupling convention the criterion for
+this conclusion is V exp(-4b) tending to infinity.
+
+These particular hard directions have an exponentially small physical
+heat norm. On E the m distinct selected faces have total magnetic
+price sum_i(1-u_(p_i)) >= m(1-1/b). The single-cut moment (7) of
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt therefore gives
+
+ ||P^(1/2) 1_E P^(1/2)|| <= exp[m(C_0-(b-1)/8)],  C_0=63.
+
+Since g=1_E g, the norm of P^(1/2) 1_E is the square root of the last
+operator norm. Thus every normalized g in (1) satisfies
+
+ ||1_[0,E_0](H)g||² <= e^(a E_0) ||P^(1/2)g||²
+                    <= exp[a E_0+m(C_0-(b-1)/8)].                  (2)
+
+This applies even to normalized amplitudes concentrated on subsets of
+E of extremely small vacuum weight. Equation (1) precludes a uniform
+inverse on the full space. Equation (2) localizes this particular
+obstruction far from the fixed physical energy band.
+
+2. Repeated exact preparations allow a weaker band cost
+
+For any normalized g in the neutral cut space with <g,Hg><=E_0, let F
+be a square-integrable three-cut reading with R F=g. Put L=||F||>=1.
+For j=0,...,k-1 read the same F_j in the time window [2j,2j+2], with
+its original temporal transports. By the Markov property given the full
+physics through tick 2j, E[F_j|past]=g(X_(2j)). Thus the innovations
+D_j=F_j-g(X_(2j)) are pairwise orthogonal and ||D_j||²=L²-1.
+The windows share a cut, which is already in the past for the next
+conditional expectation. No independence of Wilson cuts is assumed.
+
+Let Fbar=k^(-1) sum_j F_j. In the stationary path norm,
+
+   ||Fbar-g(X_0)|| <= sqrt[(L²-1)/k] + sqrt[2a E_0(k-1)].         (3)
+
+The first term is the norm of the averaged innovations. For the second
+term use convexity of squared norm together with
+E|g(X_(2j))-g(X_0)|²=2<g,(I-P^(2j))g><=4jaE_0. Formula (3) also
+gives this upper bound on the minimum prediction error from all the
+adjoints in [0,2k]. In particular, for fixed positive E_0 and L²=o(1/a)
+one can choose k with L²/k->0 and ak->0. The observation duration then
+vanishes in physical units while its relative prediction error tends
+to zero. The same conclusions apply to complex g and F.
+
+There is an exactly unbiased version uniform on a band. Assume every
+unit g in 1_[0,E_0](H) can be prepared with three-cut norm <=L. For
+phi_k(P)=k^(-1)sum_(j=0)^(k-1)P^(2j) take g'=phi_k(P)^(-1)g on this
+band. Jensen on the eigenvalues gives phi_k(P)>=exp[-aE_0(k-1)] on
+the band. Write x=aE_0(k-1). Prepare g' and average the translates as
+above. This time E[Fbar|X_0]=phi_k(P)g'=g exactly. Moreover
+
+ ||Fbar-g(X_0)|| <= {e^x [sqrt((L²-1)/k)+sqrt(2x)]+e^x-1} ||g||. (4)
+
+Indeed apply (3) to the normalized g' and use ||g'-g||<=(e^x-1)||g||.
+Since the residual is orthogonal to g(X_0), its squared norm is exactly
+the excess of ||Fbar||² over ||g||². If L²=o(1/a) uniformly on the
+band, the longer adjoint preparation is thus exact with norm (1+o(1))
+times the input norm in a vanishing physical collar. The proof uses
+neither a gap nor any bound on the pointwise amplitude of a band state.
+
+The three-cut surjectivity by itself gives no such band cost as the
+regulator varies. Even a bound on this cost would concern preparation.
+An upper bound strictly below one on the centered normalized two-slab
+heat ratio at a fixed positive physical time would still need an
+infrared estimate on the original homogeneous Wilson dynamics.

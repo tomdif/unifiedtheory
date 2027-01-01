@@ -1,0 +1,175 @@
+Axial shear prediction in the original strong-coupling Wilson transfer
+20 November 2026. Lattice spacing is one. The coupling decreases to zero
+at each fixed even spatial side N>=16; the volume limit below is later.
+
+1. A real low-momentum response on two clocks
+
+Use the unmodified isotropic four-dimensional SU(2) action and its
+infinite-temporal-volume stationary vacuum. Take the single-tick
+centered diagonal stress difference D1-D2 defined with fundamental
+characters in ElasticThermalLineForTheCompactDiagonalWilsonShear.txt,
+section 1. The magnetic contributions are averaged over the endpoints
+of the tick, and the temporal plaquettes are kept. Fourier transform
+in the z direction at a lattice momentum k, with zero x,y momenta.
+The compact derivative shear on this axis is the same mark times
+the centered z second-difference multiplier and a spatial smearing
+factor, so its two-clock ratio agrees wherever these factors are
+nonzero. The primitive D1-D2 also supplies a nonvanishing rest clock.
+
+For either of two discretizations specified below, let v_b(k) be its
+marked tick applied to the Perron vacuum, using the same normalization
+at both clocks. Let P be the vacuum-normalized positive physical transfer,
+H_b(n,k)=<v_b(k),P^n v_b(k)> and
+
+ R_b(n,h;k)= [H_b(n+h,k)/H_b(n,k)]/[H_b(n+h,0)/H_b(n,0)].            (1)
+
+The clock n counts empty ticks between the reflected, disjoint source
+ticks; n=0 denotes adjacent source ticks. Fix tau>0. Put u=b/4 and
+h=floor(tau/u^4). For every entrance n=n(b)>=0, including arbitrarily
+late entrances, the actual Wilson limit at each fixed N is
+
+ lim R_b(n,h;k) = exp[-2tau(1-cos k)]
+
+ for the centered clover at all k except pi, and for a forward magnetic
+face convention at EVERY k, including pi. For the centered clover at
+k=pi the corresponding limit is zero. Absolute rest heat has been
+divided out in (1); this is the transverse motion on the split-band
+time scale after that calibration, not a measurement of a continuum
+mass in physical units.
+
+2. Why one isolated branch suffices, uniformly in the entrance time
+
+Use the homogeneous transfer calculation in TransversePlaquetteMotionInIsotropicWilsonHeat.txt,
+sections 2-3. On the elementary-face cluster its relative eigenvalues
+are, apart from a common factor independent of k,
+
+  s_N(b)+u^4 lambda[L(k)]+O_N(u^5),                  s_N(b)->1.
+
+All the other nonvacuum eigenvalues are O_N(u^6) in the original
+normalization, whereas the face eigenvalues are of order u^4. In the
+face-center convention L=d I+8(cc^T-diag(c_i^2)), c_i=cos(k_i/2)
+and d=2 sum_i cos k_i. The shared-edge Haar integrations and six-face
+cube term in that calculation use the original SU(2) action. In the
+axis fiber, exchanging x and y changes the sign of the whole mark.
+The face space of that parity is exactly one-dimensional, spanned by
+the difference of the two face orientations 13 and 23. The faces 12
+are invariant. Its L eigenvalue is
+
+  ell(k)=4+2 cos k-8=-4+2 cos k,   ell(k)-ell(0)=-2(1-cos k).        (2)
+
+The exact isolated face cluster has the same multiplicity in each
+translation and reflection sector for small b by continuity of its
+projector to the finite-dimensional face projector. This includes
+degeneracies of eigenvalues in OTHER symmetry sectors. Its single
+eigenvalue in the odd fiber is denoted lambda_b(k).
+
+For the site-centered clover the leading vacuum-to-face amplitude of
+the primitive at k is a common nonzero constant times cos(k/2) in
+this odd direction. The four incident 13 or 23 plaquettes in each
+spatial clover give this half-shift cosine. In the forward variant
+replace their spatial clover averages by the individual forward 13
+and 23 plaquette characters at the site, still averaged over the two
+time endpoints. Keep the original temporal terms, and the 12 terms
+already cancel in the primitive. The two relevant forward plaquettes
+have the SAME z half-shift, so their relative odd amplitude has a
+unit complex phase exp(+-ik/2) in place of the cosine. This variant
+preserves swap parity and time reflection, and explicitly changes the
+spatial mark at nonzero cutoff. It makes no change in the action.
+
+For both versions the temporal marked central convolution annihilates
+the constant because the opposite directional weights have zero total.
+On invariant functions its norm is O_N(b^3) by the once-differentiated
+SU(2) character series and minimum nonzero edge degree four. It acts on
+wh=constant+O_N(b) in L2, where w is the magnetic half-weight and h
+the Perron vector, so it contributes O_N(b^4) to the marked vacuum
+vector. The near magnetic end gives the face amplitude above; the far
+end's nonvacuum transfer is O_N(b^4). Thus v_b(k) converges in norm
+to a nonzero multiple of that single face mode at all indicated momenta,
+with remainder O_N(b). The eigenvector of the physical isolated face
+cluster differs from the face vector by O_N(b), as in the transfer
+calculation. Vacuum overlap vanishes exactly by swap symmetry.
+
+In those fibers the squared source weight outside the isolated branch
+relative to its weight inside is O_N(b^2). Positivity of P gives,
+uniformly for every integer n,h>=0,
+
+  H_b(n+h,k)/H_b(n,k)=lambda_b(k)^h[1+O_N(b^2(C_N u^2)^n)].          (3)
+
+Indeed the exact remainder at time n is positive and no greater
+than the tail weight times (C_N u^2 lambda_b(k))^n. Divide the two
+positive expressions. At fixed N there are finitely many k. The
+same argument applies to the rest clock. The logarithm of
+lambda_b(k)/lambda_b(0) divided by u^4 tends to (2). This proves
+(1)'s limit without requiring a particular n(b). In particular at
+the first nonzero momentum its leading exponent is
+-2tau[1-cos(2pi/N)]=-tau(2pi/N)^2+O(tau/N^4).
+
+3. The exceptional clover frequency is really missing in the true heat
+
+At k=pi the whole magnetic primitive vanishes identically: the z
+half-shifts in the site clover cancel. The remaining temporal mark
+is even under z -> -z about the original site. An odd-in-x-y face
+wave at this momentum, however, changes sign under that z reflection.
+For each 13 and 23 face it sends its base layer z to -z-1. The weight
+(-1)^z changes sign. As the original transfer commutes with both
+reflections, the clover mark has exactly zero projection on its whole
+face cluster in this fiber for every sufficiently small b at fixed N.
+
+It still has a nonzero vacuum vector. Let C be the unmarked kinetic
+convolution and C_el its normalized temporal insertion before dressing
+by w on each side. At k=pi its link weights, up to a fixed common
+normalization, are +(-1)^z on x-links, -(-1)^z on y-links and zero on
+z-links. For a 2-by-1 spatial rectangle in the xy plane at level z,
+its character chi_R is a spin network with six half-spin links. The
+once-marked multiplier on chi_R is
+
+   c_1(b)^6 [2 c_1'(b)/c_1(b)] 2(-1)^z,
+
+which is nonzero for small b>0. This uses the scalar normalizer
+cancellation described in the cited elastic-line note. To check its
+nonzero input, normalize h in Haar L2 and select its positive phase.
+With D=w^2=exp[(b/2) sum chi_p], the vacuum equation and
+||C-P_const||=O_N(b^4) imply wh=c(b)D+O_N(b^5) in L2 with c(b)->1:
+the nonconstant part of wh is O_N(b). In the Haar pairing
+
+                <chi_R,D>=b^2/8+O_N(b^3).
+
+Indeed the two distinct elementary faces tiling the rectangle give
+coefficient (b/2)^2 and Haar projection 1/2 on chi_R by integration
+on their shared edge. No other pair can match the odd-edge perimeter
+on this torus. The rectangle contribution of C_el wh is therefore
+nonzero; multiplying by the strictly positive w preserves that fact.
+The denominators in (1) exist at every n by injectivity of P.
+The clover zone-edge step is at most (C_N u^6)^h while its rest step
+is lambda_b(0)^h(1+O_N(b^2)), proving the zero in section 1.
+
+4. Real-space consequences and scope
+
+Taking b->0 first, the exact inverse discrete transform of the forward
+variant's (1) on a cycle is the periodization of
+
+             p_tau(j)=exp(-2tau) I_|j|(2tau),      j in Z.              (4)
+
+It is the difference of independent Poisson(tau) variables and hence
+has every absolute exponential moment. This gives an explicit
+positive, spatially local prediction kernel at all real axial momenta
+of the limiting strong-coupling response. The usual clover limit on an
+even cycle instead has inverse transform
+
+     sum_l p_tau(j+lN) - exp(-4tau) (-1)^j/N.                          (5)
+
+Its second term is spread over the whole cycle. At each fixed j it
+vanishes as N increases, but for every delta>0 the sum of absolute
+coefficients weighted by exp(delta dist(j,0)) diverges along large
+even N. For example at distance N/2 the periodized Poisson tail is
+o(1/N), while the removed coefficient has magnitude exp(-4tau)/N.
+A fixed initial low-momentum neighborhood sees the same (2) in both
+discretizations. Exact interpolation of the whole Brillouin zone can
+impose a spurious spatial obstruction to the low-momentum analytic
+test in SpatialAnalyticityOfTheCompactWilsonShearAtTwoFixedClocks.txt.
+
+The estimates in (2)-(3) were derived at fixed N and strong coupling.
+Neither their constants nor the errors have been controlled on the
+matched four-dimensional weak trajectory. Applying (4) there, or
+using its entire Fourier symbol to bound the physical stress mass,
+would require new interacting estimates at fixed physical separation.

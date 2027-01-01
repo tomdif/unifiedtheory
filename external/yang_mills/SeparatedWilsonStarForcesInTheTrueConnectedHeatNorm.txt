@@ -1,0 +1,344 @@
+Separated Wilson star forces in the true connected heat norm
+
+18 November 2026. We give two original-law force observables which
+survive the cancellation of a bare torque at separated times. One
+recovers every spin-network heat source exactly. The other measures
+the total connected angular signal of a physical-size Wilson loop
+with multiplicative error, even if that signal is arbitrarily small.
+All dimensional times below are tick numbers times lattice spacing a.
+
+1. An exact local force insertion for every heated spin network
+
+On an original SU(2) Wilson spacetime lattice let A=beta S be the
+complete dimensionless action. Use probability Haar and the unit
+round S3 metric, with Laplacian Delta nonpositive. For a spatial
+link e at an interior time, D_e=grad_e A uses the four magnetic and
+two temporal plaquettes of its star. It acts in a left tangent frame.
+A fixed finite spin network F on that timeslice, carrying a nonzero
+degree l=2j on e, obeys -Delta_e F=lambda_l F, lambda_l=l(l+2).
+For this source form the pointwise gauge-invariant contraction
+
+                 J_e(F)=-D_e.grad_e F/lambda_l.                    (1)
+
+For every integrable test Y independent of the link coordinate e,
+holding all the other links fixed and integrating e by parts gives
+
+                 E[J_e(F) Y]=E[F Y].                               (2)
+
+Indeed the Haar divergence of exp(-A)grad_e F integrates to zero,
+so the conditional integral of D_e.grad_e F equals that of Delta_e F.
+This uses actual normalized link conditionals and applies also with
+prescribed spatial endpoints of a slab containing the star in its
+interior. It includes complex spin networks by linearity.
+
+In particular the true centerings of J_e(F) and F agree, and the
+two centered observables have identical matrix elements against any
+untouched exterior source. Place two cuts at distance at least two
+ticks on both arcs of the matched circle, or on the stationary
+infinite time line. No action face then meets both varied links.
+Apply (2) first at one end, then at the other. This reproduces
+EXACTLY the original centered cross-correlation of F and G, with
+complex conjugation at the reflected mark when appropriate. It
+also reproduces every positive-heat norm ratio for these sources.
+The star insertion can be treated as a two-tick slab mark. No
+assumption on the size of the true denominator is involved.
+
+Every nonconstant spin network has a nontrivial edge; constants
+are removed by centering. Gauge-invariant spin networks span a
+dense subspace of physical cut functions at fixed finite regulator:
+Peter-Weyl polynomials are dense on the finite product, gauge
+averaging preserves them, and the smooth positive stationary or
+thermal marginal is equivalent to Haar with bounded density and
+inverse at that cutoff. Thus finite linear combinations of (1)
+reproduce a dense positive-heat source family in its true norm.
+Infinite sums are statements about this heat-space closure, with
+no uniform assertion about their equal-time force norms. The
+derivative of F in (1) is essential; it retains the other links in
+the original spin network and can carry their long-distance signal.
+
+2. A sharp equal-time cost for a force representation of a large loop
+
+For a fixed nonzero l take F=chi_l(U), the real unnormalized character
+of a simple nonwrapping spatial Wilson rectangle of fixed physical
+side lengths, where U denotes its ordered holonomy. Take m>=cN links
+along an isolated straight side, all occurring once in the loop and
+no two in an original action face. Choose the traversal in their
+positive edge orientation. At N=P/a and beta comparable to log N
+form Jbar=m^(-1) sum_e J_e(F). It has exactly the same centered
+heated matrix elements as F by (2). Its original equal-time variance,
+including the neighboring temporal links needed to read the force,
+is, for each fixed l,
+
+         Var Jbar = [6 beta/(m lambda_l)](1+o(1)).                 (3)
+
+Here the variance is in the matched periodic Wilson ensemble with
+the usual strict-cell bound E[beta(1-Re U_p)]<=C. The following
+argument separates its diagonal and off-diagonal terms. The single
+loop Haar density is 1+O(eps), eps=C(1+beta)^C exp[-c m/(1+beta)].
+The same uniform conditional estimate holds (also with two bounded
+group derivatives) after reserving any m-O(1) private edges and
+fixing all their other coordinates. Indeed each private edge is
+a vMF quaternion with field at most 6 beta, and their rotation
+Fourier multipliers multiply; section 2 of
+CollectiveWilsonHessianWithAClosedPhysicalReference.txt proves the
+bound. Enlarging its constants accommodates removal of O(1) edges.
+
+For the diagonal term cyclically start the trace at e. Then
+grad_e F has components L_i chi_l(U) in the frame at its first
+vertex: L_i is differentiation under U -> exp(t i)U for one of
+the three unit imaginary basis quaternions. The other m-1 private
+edges do not enter D_e. Integrating them at the fixed complement
+gives S3 Haar up to uniform relative density error O(eps). By
+conjugation invariance and the Casimir identity,
+
+   int |sum_i h_i L_i chi_l(U)|^2 dU = lambda_l |h|^2/3.
+
+Here int chi_l^2=1. Another exact single-link integration by parts
+gives E|D_e|^2=E Delta_e A=3 beta sum_(p contains e) E Re U_p
+=18 beta+O(1). Therefore E J_e(F)^2=(1+O(eps))(6 beta+O(1))/lambda_l.
+
+For distinct e,f put K_e=-Delta_e+D_e.grad_e. It is symmetric in
+the full Wilson law, with quadratic form E|grad_e F|^2. By (1),
+J_e=F-K_e F/lambda_l. The two link frames commute and no action
+face contains both e and f, so [grad_e,K_f]=0 componentwise.
+Two integrations by parts give
+
+  E[(K_e F)(K_f F)]=E||grad_e grad_f F||_F^2.
+
+At any configuration the mixed derivative norm equals
+sum_(i,j)|L_i R_j chi_l(U)|^2; R_j denotes right multiplication.
+To check this, start the word at e, so e differentiates on the
+left. Express the variation of later edge f on the right of the
+product using the inverse of the trailing word beginning at f.
+The rotated right basis is orthonormal and independent of e; it
+is thus held fixed when differentiating in e. For the single link
+gradient the analogous norm is |grad chi_l(U)|. Under Haar the
+three expectations of F^2, |grad chi_l|^2 and the mixed squared
+norm are 1,lambda_l,lambda_l^2. The latter follows by commuting the
+left Laplacian with the right derivatives and integrating. Each
+quantity depends only on U and has a bounded supremum for fixed l.
+Using the actual near-Haar density, one obtains
+
+               E[J_e J_f]=1-2+1+O_l(eps)=O_l(eps).
+
+Also E J_e=E F=O_l(eps). Summation proves (3), since eps is smaller
+than every power of N^(-1). Equivalently Var F tends to one, while
+the equal-time variance of this force representative tends to zero.
+This difference is consistent with the equality of the separated
+signals: equal-time noise does not determine the physical decay rate.
+
+3. A mixed conditional force covariance at two separated times
+
+Use the same spatial contour on both slices, or two translated copies
+with common character basis. Let d>=2 ticks with at least two ticks
+also on the other arc in a periodic ensemble. Write u,v for the two
+based holonomies, p_d(u,v) for their joint density relative to Haar
+du dv and w for their common one-point marginal. At the interior times
+the two independent base-site gauge transformations make p_d a class
+function separately in u,v. This uses the original temporal links,
+or the equivalent Gauss-projected physical construction. Fix all
+but the first link of each contour; changing those links to u,v is
+a pair of independent Haar translations. If D_i^1,D_j^2 denote
+the components of their two full action scores, differentiation gives
+
+     H_ij(u,v)=L_i^(u) L_j^(v) log p_d(u,v)
+               =Cov(D_i^1,D_j^2 | u,v).                           (4)
+
+The possible mixed second derivative of the action vanishes exactly:
+no one Wilson plaquette touches both links. Thus (4) excludes local
+contact terms while keeping both actual posterior means. A spatial
+magnetic force alone would omit temporal terms from this identity.
+
+Set C_d=p_d-w(u)w(v), whose integral in either argument vanishes,
+and let G_d be its full mixed angular derivative matrix. We claim
+
+               ||H-G_d||_2 <= C eps ||G_d||_2.                    (5)
+
+Norms are Haar L2 of the Frobenius norm. Select the two sets of
+private edges simultaneously, on the distant straight sides. Their
+conditional laws at the fixed complement factor on all the edges:
+the two slices are nonadjacent and each set has no common face.
+The conditional distribution of (u,v) is therefore a product of
+two densities, each 1+O_(C^2)(eps). Averaging gives the same C^2
+closeness for p_d to 1 and for w to 1 uniformly in d. The positive
+heat separation matters here only to allow the two independent sets.
+
+Define b(u,v)=1/[w(u)w(v)] and z=b C_d. Then log p_d is the sum
+of two single-variable logs and log(1+z). The mixed derivative of
+the last term is (1+z)^(-1) times the mixed derivative of z minus
+(1+z)^(-2) grad_u z tensor grad_v z. We have ||b-1||_(C^2),
+||z||_(C^1)<=C eps. The vanishing Haar margins and the positive
+Haar Laplacian gap imply
+
+        ||C_d||_2+||grad_u C_d||_2+||grad_v C_d||_2<=C ||G_d||_2.
+
+For example each component of grad_u C_d has zero v-mean, so one
+Poincare inequality bounds it by its v-derivative. A second use
+bounds C_d itself. Product differentiation of b C_d therefore
+yields ||mixed(z)-G_d||_2<=C eps ||G_d||_2 and
+||grad_v z||_2<=C||G_d||_2. These estimates prove (5). The same
+relative equivalence for the norms holds with the posterior joint
+density p_d in the norm of H since p_d=1+O(eps). The multiplicative
+error in (5) remains valid at arbitrarily small nonzero signal.
+
+4. Which physical spectra the mixed score measures
+
+Write C_lk(d) for the ACTUAL centered cross-correlation of chi_l(u)
+and chi_k(v). Central character orthogonality, integration by parts
+and the separate Laplacian eigenvalues give exactly
+
+    S(d)=||G_d||_2^2=sum_(l,k>=1) lambda_l lambda_k |C_lk(d)|^2.  (6)
+
+The joint density is smooth at each finite cutoff, and (6) also
+follows directly by Parseval in the mixed first-derivative norm.
+At any two allowed separations d_0,d_1 having S(d_0)>0, (5) thus
+recovers the ratio S(d_1)/S(d_0) from ||H(d_1)||_2^2/||H(d_0)||_2^2
+up to a factor 1+O(eps), uniformly. Both separations may be fixed
+positive physical times and the denominator may be exponentially
+small. This is a relative bound, unlike an estimate of the
+absolute deviation of the holonomies from independent Haar.
+
+For the stationary transfer at a fixed finite regulator, S(d) has
+an explicit positive two-copy spectral measure. Let v_l be the
+centered chi_l cut state, let H_phys be the actual Hamiltonian,
+with aE_i the one-tick exponents in a physical eigenbasis, and put
+alpha_il=<i|v_l>. Then C_lk(d)=<v_l,exp(-ad H_phys)v_k>.
+For any finite character cutoff, expanding the square in (6) gives
+the nonnegative weights
+
+        |sum_l lambda_l alpha_il conjugate(alpha_jl)|^2
+                    at physical energies E_i+E_j.                  (7)
+
+The full threshold can be checked without an unproved interchange
+of those infinite sums. Define E_loop as the least positive energy
+visible to any v_l, equivalently the bottom of their joint spectral
+supports. The finite-cutoff Wilson transfer is a compact positive
+operator on its physical space. For any d>=d_0>=2, first truncate
+the characters. The resulting positive measures (7) are supported
+in [2E_loop,infinity), so their Laplace sums obey
+
+       S_trunc(d)<=exp[-2a(d-d_0) E_loop] S_trunc(d_0).
+
+The left and right sums of squared correlations (6) increase to
+their finite values. Conversely a character seeing an eigenvalue
+E_loop has C_ll(d)>=c_l exp(-ad E_loop); if working with a support
+infimum, an interval immediately above it suffices instead.
+Consequently the large-d exponential rate of S(d) is exactly
+2E_loop at that regulator. A positive-measure representation for
+the full S after one positive buffer follows by taking weak
+subsequences of these buffered nonnegative measures on the compact
+interval of one-tick eigenvalues [0,1]; their moments at each
+positive integer lag agree with (6). Possible mass at eigenvalue
+zero does not affect any positive lag.
+
+The closed-loop score norm has this same logarithmic large-d rate
+by (5). On a matched finite circle the ratio comparison still holds,
+but the trace contains thermal energy differences: the stationary
+threshold argument cannot be imported at fixed period. Neither
+the star Ward identity nor Haar mixing on private edges shows that
+S(d+1)/S(d) is uniformly below exp(-2am) at times of fixed physical
+size. The local dipole estimate for the magnetic force only covers
+shrinking physical radii. The remaining physical question is the
+decay of the connected, neutral joint signal itself after division
+by its positive-time value. This calculation does not supply the
+required positive continuum threshold.
+
+5. A surviving two-force insertion is exactly the adjoint loop
+
+The off-diagonal calculation in section 2 has an exact local source
+version; it requires no near-Haar estimate. Take two distinct links
+e,f occurring once on the same simple loop, with no common original
+action plaquette. In the preceding convention let F=chi_l(U) for
+l>0. Allow any integrable exterior mark Y avoiding the two link
+coordinates. Both integrations by parts for K_e,K_f go through
+with Y present: neither differentiates Y. Consequently
+
+ E[Y J_e(F) J_f(F)]
+   = E[Y (F^2-2|grad F|^2/lambda_l
+              +sum_(i,j)|L_i R_j F|^2/lambda_l^2)].
+
+Here grad, L_i and R_j on the right act on the single loop-group
+argument. To simplify, use Delta F=-lambda_l F, apply the Laplacian
+to F^2, and write |grad F|^2=sum_j |R_j F|^2. The left Laplacian
+commutes with every R_j, so a second application yields
+
+ E[Y J_e(F) J_f(F)]
+     = E[Y (Delta^2 F^2)/(4 lambda_l^2)]
+     = sum_(r=2,4,...,2l) lambda_r^2/(4 lambda_l^2)
+                                            E[Y chi_r(U)].         (8)
+
+The last step uses the SU(2) character product chi_l^2=sum chi_r,
+r=0,2,...,2l. The constant disappears under Delta^2. In particular,
+for the unnormalized fundamental character, lambda_1=3, lambda_2=8,
+
+             E[Y J_e(chi_1) J_f(chi_1)]
+                       = (16/9) E[Y chi_2(U)].                    (9)
+
+Thus this gauge-invariant pair of actual fundamental star forces,
+each coupled to its own loop derivative, represents precisely the
+spin-one (adjoint) Wilson loop at separated times. Center the
+COMPOSITE J_e J_f by its full expectation. Using (9) on two
+separated cuts shows that its connected correlation is exactly
+256/81 times that of the centered adjoint loop, at every allowed
+separation in either the matched or stationary construction. Their
+normalized heat ratios agree exactly even if the common physical
+signal is very small. Centering the two factors individually would
+introduce additional lower-character terms. The result isolates a
+genuine neutral force pair which survives contact cancellation. A
+decay-rate estimate for this pair is still needed to bound the
+adjoint loop's physical spectrum.
+
+6. Why a plain open force dipole gives a different answer
+
+Take distinct oriented links e,f sharing no plaquette, with distinct
+source vertices. Let P be the holonomy of any SIMPLE path from the
+source of e to the source of f. D_e,D_f again are the full Wilson
+action scores in their left endpoint frames. For any integrable Y
+which avoids e,f as link coordinates,
+
+                  E[Y D_e.Ad(P)D_f]=0.                            (10)
+
+Integrate the score in e by parts. D_f is independent of e. If P
+avoids e, the result vanishes. If P contains e, it must start with
+e in forward orientation; a simple path cannot return to its
+starting vertex. Varying e multiplies Ad(P) on the left by the
+adjoint rotation. Thus for each column j,
+sum_i L_(e,i) Ad(P)_ij=0 by skew symmetry, since the i-th row of
+the infinitesimal rotation about axis i vanishes. Likewise, if the
+path contains f, its last step is f^(-1) and the column contraction
+at f vanishes. In particular (10) also holds with a time-directed
+path which avoids both spatial force links entirely.
+
+Write D=M+T, differentiating respectively the spatial-plaquette and
+the temporal-plaquette parts of the same dimensionless Wilson
+action (both without half-weight). The argument at e still goes
+through if D_f is replaced by M_f or T_f, and conversely at f.
+For the same Y it follows exactly that
+
+ E[Y M_e.Ad(P)M_f]=E[Y T_e.Ad(P)T_f]
+                 =-E[Y M_e.Ad(P)T_f]=-E[Y T_e.Ad(P)M_f].          (11)
+
+Thus the sign-resolved magnetic return can survive even though
+the complete action-score dipole is zero. The bounds for a magnetic
+return on microscopic Ward windows cannot be transferred to physical
+separations by interpreting the full score as the magnetic score.
+
+For (9) one can see exactly which part survives. Start the loop at
+e and split its holonomy U=P Q, with P running from the base of e
+to the base of f and ending just before traversing f. The cyclic
+holonomy based at f is Q P=P^(-1) U P. In the unit quaternion
+frames (1) for chi_1=2 Re U gives the pointwise identity
+
+ J_e(chi_1)J_f(chi_1)
+          =(4/9) D_e^T [Im U (Im U)^T] Ad(P) D_f .
+
+The scalar Haar mean of the bracket is I/4. It contributes
+zero to every exterior pairing by (10). Quaternion algebra gives
+
+  Im U (Im U)^T - I/4
+       =[Ad(U)+Ad(U)^T-chi_2(U) I]/4.
+
+This matrix is a linear combination of spin-one matrix elements.
+It is precisely this moving angular factor that retains the
+entire adjoint heat signal in (9). Keeping only the scalar Haar
+term would discard that signal at every positive physical time.

@@ -1,0 +1,22 @@
+import UnifiedTheory.Audit.WilsonBandInformationBounds
+
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.ward_minimum
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.weight_energy
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.projection_interval
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.step_estimate
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.interior_cancellation
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.two_candidates
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.profile_bound
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.determinant_square
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.determinant_bound
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.adjusted_cost
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.odds_drop
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.pressure_target
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.two_value_denominator
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.candidate_loss
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.tangent
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.threshold
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.speed_lower
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.time_lower
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.cosh_polynomial
+#print axioms UnifiedTheory.Audit.WilsonBandInformationBounds.threshold_margin

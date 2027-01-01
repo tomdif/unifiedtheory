@@ -1,0 +1,337 @@
+Typical Wilson exteriors, repeated conditional signs and the cost of a boost
+18 November 2026, on the aligned SU(2) cutoffs of
+BinaryWilsonSourcesAndConditionedCubeSigns.txt. W is its wrong-sign
+event on one spatial cube (all twelve edges resampled), sigma=beta^(-1/2),
+eta is the exterior, and q(eta) is the true local Wilson conditional
+probability of W. All claims below concern sufficiently large cutoffs
+with room for a fixed contractible patch, including time buffers.
+
+1. How often a regular common frame exists
+
+Let K(eta) be the infimum over vertex gauges of the maximum chord
+distance to I of any of the 48 oriented exterior staples, divided by
+sigma. Only the vertex frames at the eight cube vertices enter this
+infimum. Compactness gives a measurable minimum. On the original
+matched periodic Wilson law, uniformly at the permitted periods,
+
+                          Pr(K>u)<=C exp(-c u^2).                   (1)
+
+Choose a fixed, contractible rectangular neighborhood containing the
+staple paths. A spanning-tree gauge sets its tree links to identity.
+Each remaining edge in that frame is a fundamental loop with a filling
+using at most a fixed number of local plaquettes, including possible
+conjugations and inversions of their holonomies. The bi-invariant
+triangle inequality bounds each staple distance, in this frame, by
+C max_p ||U_p-I|| there. If K>u some face price is therefore at least
+c sigma^2 u^2. Use the single-plaquette exponential moment from
+RectangularWilsonCoversAndPerronSources.txt and a finite union.
+The same estimate holds in the stationary law by taking periodic
+time covers to infinity at a fixed spatial cutoff.
+
+2. The posterior moments and independent resamplings at fixed exterior
+
+For K<=beta^(1/20) and fixed constants independent of K, the true
+conditional probability satisfies
+
+ q(eta)<=C sigma^3 (1+K)^19.                                        (2)
+
+For each fixed K_0 there is also q(eta)>=c_(K_0) sigma^3 whenever
+K<=K_0, by the positive regular-chart lower bound in section 5 of
+BinaryWilsonSourcesAndConditionedCubeSigns.txt. To prove (2), use a
+minimizing frame: k_i-4I=O(K sigma). The local Wilson score on the 12
+link spheres has its unique maximum X* within C K sigma of I. It has
+a uniform global quadratic loss about X*, and a matching upper
+quadratic bound on a fixed neighborhood. Indeed at k_i=4I the
+identity is the unique mode with negative definite Hessian; uniform
+local concavity and the positive score gap on the compact complement
+persist on an open parameter neighborhood. The exterior-induced
+score uses exactly the same six face words in every such frame.
+Paying the normalizer on a sigma-ball at X* gives the density bound
+  C sigma^(-36) exp(-c sum_i ||X_i-X_i*||^2/sigma^2)
+relative to product Haar. Its constants are uniform in this regime.
+
+Switch Haar coordinates to the six spokes, g_1, and five W_i=g_i g_1^*.
+This is a product-Haar preserving global diffeomorphism with bounded
+Lipschitz constant and bounded inverse Lipschitz constant in product
+chord metric, by finite products of unit quaternions. The same
+Gaussian bound around the transformed mode holds in these coordinates.
+Integrating the first seven variables under their shifted Gaussian
+costs at most C sigma^21 independently of their centers. In the five
+scaled principal logs Y_i=log W_i/sigma, each normalized Haar Jacobian
+is bounded by C sigma^3. Chord is comparable to geodesic distance
+from I and ||W_i*-I||<=C K sigma. Hence their joint Lebesgue density
+is at most C exp(-c(max_i |Y_i|-C K)_+^2).
+
+On a shell n<=max |Y_i|<n+1 through n<=beta^(1/10), the wrong sign
+has Lebesgue volume <=C(n+1)^18 sigma^3 by
+BianchiSignSparsityAcrossPhysicalWilsonSlabs.txt. The sum of the
+weighted shell bounds is <=C (1+K)^19 sigma^3. Beyond these shells,
+the Gaussian tail pays every power of beta since K<=beta^(1/20) and
+the principal-log domain has only polynomial volume. This proves (2).
+
+Equations (1),(2) and the lower bound on {K<=K_0}, choosing K_0
+large enough that this set has probability at least one half, give
+for every fixed positive integer m
+
+         c_m sigma^(3m) <= E q(eta)^m <= C_m sigma^(3m).            (3)
+
+In the upper bound discard K>beta^(1/20) by (1), then integrate
+the fixed polynomial moment in (2). In particular if the twelve
+interior edges are drawn m times independently from their TRUE joint
+conditional Gibbs law given the SAME exterior, the probability all
+draws have wrong sign is of this order. Given one wrong draw, the
+probability the second is wrong is Theta(sigma^3). This is a
+conditional resampling statement, not a time-lagged correlation.
+Under conditioning on a wrong draw K is tight: the upper tail for
+fixed u has limsup <=C int_(u to infinity)(1+x)^20 exp(-c x^2) dx,
+adjusting constants. Thus a regular frame of thermal size is still
+typical after conditioning on the observed defect.
+
+3. The sharp probability of a macroscopic boost
+
+For each fixed 0<t<1 the actual matched and stationary exterior laws
+obey
+
+ exp(-C_t sqrt(beta)) <= Pr(q(eta)>=t) <= C exp(-c_t sqrt(beta)).    (4)
+
+For the upper bound the deterministic crossover in section 7 of
+BinaryWilsonSourcesAndConditionedCubeSigns.txt implies existence
+of c_t>0 such that q>=t requires K>=c_t beta^(1/4). Otherwise a
+sequence with K/beta^(1/4)->0 and q>=t violates the subcritical
+bound. Apply (1).
+
+For the lower bound use the explicit stable wrong-sign exterior from
+sections 4 and 7 of that note at u=k sqrt(sigma), k a large fixed
+constant. Its temporal links and exterior spatial links on the
+central slice are I; its 24 spatial copies of cube edges on slices
+-1,+1 have prescribed quaternions at chord distance O(u) from I.
+Take a fixed larger rectangular neighborhood containing these edges,
+their incident plaquettes, and all half-staple paths. Choose vertical
+columns and a spatial spanning tree at time +2 as the tree. It
+contains no copy that will be changed. With probability at least a
+half all faces of a fixed enlarged neighborhood are within K_0 sigma
+of identity, for some fixed K_0, by the proof of (1). In the tree
+frame all the required links are then within C K_0 sigma of I.
+
+In this frame multiply each of the 24 copy links on the left by its
+prescribed witness value. Return to the original frame. This is an
+invertible Haar-preserving transformation: it fixes the whole tree,
+and for fixed tree variables it acts by a fixed left translation
+on each modified link. Every other raw link is unchanged. The new
+exterior staple fields, in this frame, differ from the intended
+k_i* by at most C K_0 sigma. Uniform invertibility of the local mode
+Hessian makes the mode shift at most C' K_0 sigma. The prescribed
+mode has a strictly wrong sign throughout its interior-link ball
+of radius c u^2 = c k^2 sigma. The conditional Gaussian tail around
+the new mode gives q>=t once k is fixed sufficiently large for K_0,t.
+This uses just an inequality on a ball, not the explicit Gaussian
+limit for one special boundary.
+
+There are boundedly many affected Wilson plaquettes. Each has new
+distance to I at most C(u+K_0 sigma) by the bi-invariant triangle
+inequality; the original distance was <=K_0 sigma. Its action
+increase is at most C beta (u+K_0 sigma)^2. On the good set the total
+Gibbs density at the transformed point is consequently at least
+exp(-C_t sqrt(beta)) times its original density. Change variables
+there to prove (4). This argument uses finite supports and uniform
+constants, so it persists on arbitrarily long covers and in the
+stationary law. In the stationary setting one can instead condition
+on the complement of the changed edges and use the finite Wilson
+conditional density; the Gibbs normalizer cancels in this comparison.
+
+4. Location of wavefunction weights
+
+In the stationary law let g=psi/h with h the unit vacuum wavefunction
+and psi a unit physical vector supported on H<=E. For the exterior
+weight |g(X_D)|^2, choose D outside all the varied links and with
+fixed temporal distance from the patch. The local conditional q and
+the exact identification of m independent resamplings in (3) are
+unchanged. For a bounded mark of a plaquette price exceeding c u^2/beta,
+the two-endpoint inserted transfer norm is <=C exp(-c' u^2) by the
+two-tick exponential moment in FrustratedHiddenStaplesInPhysicalEnergyBands.txt.
+Replacing conjugate(g(X_j))g(X_i) by |g(X_D)|^2 costs at most
+C sqrt(aE) since the endpoints and D are at bounded tick separation;
+use the unit L2 increments of g as in
+LocalMagneticWilsonAlgebraInEverySlowState.txt. A union yields (1)
+with an additive O(sqrt(aE)) on this weighted law, also for the
+enlarged-patch good set used above. Deterministically K<=2/sigma.
+If aE=o(beta^(-j)) at every fixed j, this cutoff and the additive
+error still prove (3) at each fixed order. The upper bound in (4)
+now has an additive O(sqrt(aE)), negligible at its stated exponential
+scale for fixed physical E or E=a^(-1+epsilon), epsilon>0, on the
+logarithmic weak-coupling trajectory. The transformation in section 3
+leaves the far weight untouched, so the lower bound persists directly.
+
+With the central weight |g(X_0)|^2, the conditional distribution of
+the observed interior generally changes. Its full weighted path law
+differs from the far-weighted law by O(sqrt(aE)) in total variation
+by the same L2 increment. Thus (3) holds for its exterior marginal
+and the original Wilson q. If the first observed cube has this central
+weight and the next m-1 redraws use the ordinary Wilson conditional,
+their all-wrong probability is E_central[1_W q^(m-1)]. This differs
+from E_far[q^m] by o(sigma^(3m)) at each fixed order under the same
+band condition. The change of variables for (4) touches only the two
+neighbor slices, so it also preserves the central weight exactly.
+None of these local conditional conclusions supplies a bound on the
+vacuum-normalized physical gap.
+
+5. The limiting random posterior in stationary Wilson physics
+
+In the stationary law, and uniformly along the allowed sequences of
+band states above, q(eta)/sigma^3 converges in law and in every fixed
+positive integer moment to a positive NONCONSTANT random variable
+with support [0,infinity). Here the band law may use an exterior
+slice weight or its central-slice counterpart as in section 4. This
+sharper statement requires the local four-dimensional Ward law; it
+is not claimed here on a mesh-first matched periodic circle.
+
+First fix a spanning tree of the enlarged box wholly outside the
+twelve resampled central edges. Use vertical columns and a horizontal
+tree on the +2 slice. It also avoids the twelve spatial copies on
+the -1 slice. Fix its gauge at one root. In this frame each of the
+four external staple transports for each edge is a closed rooted
+loop. Let b_e=Im(k_e)/sigma, k_e the sum of the four transports in
+the vector convention H=H_faces+sum_e k_e . X_e. These are 12
+three-component fields. Their real components satisfy Re k_e -> 4
+in probability by the tree-gauge plaquette price estimate. In fact
+all individual exterior staple distances divided by sigma are tight
+in the chosen tree frame, by the same proof as (1).
+
+For each staple loop pick a fixed integer filling by oriented unit
+plaquettes; inverse orientations in the staple convention carry their
+corresponding minus signs. Let S_e be the sum of its four fillings.
+The ordered group loop, expanded near I in the common frame, has
+scaled imaginary part equal to its linear signed sum of rooted
+curvatures plus an error tending to zero in every fixed L^p. Indeed
+it has a fixed product of conjugated faces or their inverses.
+Replacing its transports by the common rooted ones costs O(sigma)
+in fixed L^p by filling their bounded-length differences and using
+the rooted face-price moments. Quadratic product terms after scaling
+cost the same. Section 3 of LocalMagneticWilsonAlgebraInEverySlowState.txt
+proves the rooted Wick recursion on all 24 faces of four-dimensional
+cells, including temporal plaquettes, and their fixed joint products.
+With a band weight use its single exterior record at D outside the
+Ward stencil, distance O(beta^(1/16)), and its O(sqrt(aE beta^(1/16)))
+comparison to a central weight. Gauge covariance leaves only a common
+root rotation, as appropriate for these isotropic Gaussian colors.
+The conclusion is b => B, a centered Gaussian with scalar covariance
+          Cov(B_e^i,B_f^j)=delta_ij <S_e,Pi S_f>,
+where Pi projects onto the closed span of lattice exact two-forms.
+
+This covariance is positive definite on the full 36 coordinates.
+For any nonzero real coefficients c_e the boundary of sum c_e S_e
+contains the -1 spatial copy of an edge with c_e!=0 with coefficient
++c_e or -c_e. This edge occurs in exactly one of the four-per-edge
+staple paths and in none of the tree paths. The boundary is thus
+nonzero. Some finitely supported one-cochain pairs nontrivially
+with it, so its exact curl pairs nontrivially with sum c_e S_e.
+The projection Pi has strictly positive squared norm on that sum.
+
+Next let F be the 6 by 12 oriented face-edge matrix and define the
+36-dimensional covariance G=(4I+F^T F)^(-1) tensor I_3. The path-edge
+matrix L has the rows of the six ordered three-edge paths on the cube.
+Let D have rows L_i-L_1, i=2,...,6, tensor I_3. These are the five
+relative branch coordinates to first order; D has rank 15 by the
+private middle edges. Set V=D G D^T, which is positive definite.
+For any exterior sequence with the chosen tree-frame staple
+distances divided by sigma bounded and b->b_0, the original 36
+scaled link logs x have limiting conditional Gaussian N(G b_0,G).
+Indeed beta[H(exp(sigma x))-H(I)] has compact-uniform expansion
+        b.x - (4|x|^2+|F x|^2)/2 + o(1).
+The scalar Haar Jacobians become constant in these coordinates. The
+uniform shifted quadratic bounds in section 2 control normalization
+and tails. In the new 7+5 tree/branch chart the scaled change of
+variables tends smoothly on compacts to its invertible linearization.
+Integrating out the seven complementary logs therefore gives local
+uniform convergence of the five-branch log density to the Gaussian
+phi_V(y-D G b_0), including its normalization as a Lebesgue density.
+For this marginal step, on a compact y-set the complementary tails
+can be discarded uniformly using the product-chord Gaussian bound
+before their integration. Thus a weak Gaussian limit alone is not
+being used on a shrinking incidence.
+
+Let nu denote the positive coarea measure on the regular part of
+C_0(y)=0 from SharpWrongSignProbabilityForAWilsonCube.txt section 2:
+       dnu=(pi/6)|E_0(y)|^3 / J_(C_0)(y) dH^12(y).
+The same scaled incidence and coarea argument now gives
+
+ q(eta)/sigma^3 -> A(D G b_0),       A(m)=int phi_V(y-m) dnu(y).      (5)
+
+The singular-region removal uses the integrable 1/j bound on
+compact sets; the shifted Gaussian shell estimate in section 2 gives
+uniform tails after division by sigma^3 for bounded exterior shifts.
+This argument works uniformly on each fixed bounded set of scaled
+staple distances, by subsequence compactness. Tightness in the fixed
+tree gauge removes that restriction, hence the limiting random variable
+is A(M_ext), with M_ext=D G B. This is a full 15-dimensional Gaussian
+shift since G is invertible, B is nondegenerate, and D is onto.
+Local uniform convergence in (5) and continuity of A suffice. The
+higher moment bounds in (3) give uniform integrability for all fixed
+moments. They also handle the central-weight comparison of section 4
+at fixed moment order; multiplication by sigma^(-3m) still leaves
+its super-polynomial weight replacement error negligible. In
+particular E A(M_ext)=c_* by the unconditioned stationary cube
+coefficient. Integrating the limiting conditional Gaussian also
+recovers the unconditional branch covariance V+Cov(M_ext).
+
+To see genuine variation, nu is nonzero and supported on the proper
+closed cone {C_0=0}. It is locally finite by the singular-region
+bound. Its mass in a centered ball of radius R scales like R^18:
+C_0 is quadratic, E_0 cubic, J_(C_0) scales cubically and the regular
+fiber has dimension 12. Therefore A is finite, continuous, positive
+everywhere, and at most polynomially growing. At any y_0 off the
+closed cone, the distance from n y_0 to the cone grows linearly in n.
+Gaussian decay against this polynomial-volume measure gives
+A(n y_0)->0 (reserve half of the Gaussian for the distance bound
+and integrate the other half on shells). Conversely take the sharp
+note's regular point y_1 with E_0(y_1)!=0. A smooth relatively open
+fiber patch near y_1 has |E_0|^3/J uniformly positive. Dilating a
+radius-c/n piece of this patch about y_1 by n gives a patch within
+fixed distance of n y_1 of 12-area bounded below. Its coarea density
+grows there by a factor n^6. Hence A(n y_1)>=c n^6. By continuity
+and connectedness the range of A has closure [0,infinity), and the
+full Gaussian support of M_ext yields the stated support in law.
+
+As a result, with W_1,W_2 two independent redraws at the same true
+exterior, their actual stationary correlation has a strict coefficient:
+
+   Pr(W_1,W_2)/Pr(W_1)^2 -> E[A(M_ext)^2]/(E[A(M_ext)])^2 > 1.       (6)
+
+The same limit holds with the first observed draw in an allowed
+central-weighted band state and the second from the original conditional,
+by section 4. This observation measures genuine shared-exterior
+information; the two draws still occur at one time. More generally,
+after m wrong conditional redraws, the limiting law of q/sigma^3 has
+expectation E[A^m f(A)]/E[A^m] on every bounded continuous test f,
+where A=A(M_ext). This follows by inserting q^m and using the fixed
+higher moments for uniform integrability.
+
+There is a physical-time distinction, also on the actual transfer.
+For fixed m let B_m be the normalized Wilson kernel of a fixed-width
+n-tick slab containing the entire patch in its strict interior, marked
+by (q/sigma^3)^m. Then ||B_m||<=C_m uniformly. Indeed (2) gives for
+any small fixed delta>0
+              q^m <= C_(delta,m) sigma^(3m) exp(delta K^2).
+For K>beta^(1/20) the right side dominates one on the fine tail.
+The deterministic tree bound gives K^2<= C beta sum of face prices
+in the fixed patch, for every field realization. The fixed-patch
+exponential marked kernel has bounded norm for sufficiently small
+delta by the rectangular chessboard argument: repeat alternating
+forward and reversed slabs q' times on a matched cover, q' even.
+The weighted Schatten trace divided by the ordinary partition is
+at most exp(C q') by the fixed spatial/time residue classes and their
+bounded multiplicities. Take q' to infinity at this finite regulator,
+choosing n q' a multiple of its period. The limiting ordinary partition
+factor has root one for the Perron-normalized transfer.
+
+Write m_0=E[A(M_ext)^m] and take P with E=a^(-1/2). Replacing the two
+actual endpoint wavefunctions in <psi,B_m psi> by the common exterior
+weight costs O(sigma^(-3m) sqrt(aE beta^(1/16)))=o(1). By the
+state-uniform moment convergence above and ||P(M^n-I)P||=o(1),
+polarization gives ||P(B_m-m_0 M^n)P||->0. With additional positive
+physical heat on its two sides this holds in full norm, since the
+uniform operator bound just proved controls the high-energy tails.
+Thus the equal-exterior variation in (6) survives as an actual
+same-time predictive correlation while two such centered slab marks
+separated by fixed positive physical time have vacuum correlation
+tending to zero. This gives no rate for centered physical excitations.

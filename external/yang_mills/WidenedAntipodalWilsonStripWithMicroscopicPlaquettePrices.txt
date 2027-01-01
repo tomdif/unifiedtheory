@@ -1,0 +1,205 @@
+19 November 2026. A widened antipodal strip and the scope of rough excision
+
+This is an actual Wilson conditional system. Its soft physical mode is
+proved below at width K=floor(sqrt(b)). Its coherent ground histories
+obey a pointwise O(1/b) bound on EVERY plaquette, including a smooth
+extension of the prescribed exterior. This does not by itself prove
+that the soft mode survives conditioning the entire random history on
+all rough-animal tests. That additional assertion is not made here.
+
+1. Geometry and a uniform pressure estimate
+
+Use distinct directions mu,x,y,t. At one mu-coordinate leave the
+parallel mu-links q_j(x,t), 1<=j<=K, free, with x periodic of length L.
+All transverse connectors are fixed to identity. The terminal parallel
+links are q_0=1 and q_n=-1, n=K+1. There are no short identifications
+in y or mu. Other parallel links do not share an elementary face with
+these free variables except the two stated terminal layers. The exact
+conditional price is
+
+ A = sum_z S_y(z) + sum_<z,z'> sum_(j=1)^K [1-q_j(z).q_j(z')],
+ S_y(z)=sum_(j=0)^(n-1) [1-q_j(z).q_(j+1)(z)],
+
+where z=(x,t). Haar measures are normalized. The minimum is
+|base| A_n(pi), where A_n(pi)=n[1-cos(pi/n)]. For n>=3 its minimizers
+are constant in z and have
+ q_j=cos(j pi/n) + sin(j pi/n) v,       v a unit imaginary quaternion.
+The sharp one-column action inequality and the equality case follow
+from the spherical triangle inequality and equalizing the n angles.
+The n=2 case is exceptional: its one internal spin is arbitrary.
+
+For every K,L,T and b>=2, caps of radius 1/b about one such common
+minimizer give
+ -C K |base| log b <= log int exp[-b(A-|base| A_n(pi))] <= 0.
+The action has zero first tangential derivative at the minimizer;
+bounded face incidence controls its excess on these caps by
+C K |base|/b^2. The convex secant estimate between b/2 and b, at
+fixed K,L,T, therefore implies
+
+ E S_y(z) <= s_b := A_n(pi)+C K log b/b.                         (1)
+
+The constants are independent of all three side lengths. In particular,
+at K=floor(sqrt(b)), s_b<=C log b/sqrt(b) tends to zero. No expansion
+about a single global orientation in an exponentially large volume is
+used. The law is translation invariant in x,t and O(3) invariant in
+the imaginary quaternion components.
+
+2. A deterministic transverse-length estimate
+
+For ANY chain from 1 to -1 with price S<=1/256,
+
+             sum_(j=1)^K |Im q_j|^2 >= c/S.                    (2)
+
+Indeed choose the first index j where a_j=Re q_j is nonpositive.
+Then |a_j|<=sqrt(2S). For |l-j|<=floor(1/(128S)), Cauchy--Schwarz
+gives |a_l-a_j|<=sqrt(2|l-j|S)<=1/8. Both boundaries are farther
+away than this range, by the same inequality and a_0=1,a_n=-1.
+Thus a fixed multiple of 1/S internal sites satisfy |a_l|<=1/4.
+Each contributes at least 15/16. Decreasing the absolute c covers
+the integer roundings.
+
+For sufficiently large b, Markov's inequality gives probability at
+least one half to S_y<=2s_b<=1/256. Hence (1),(2) imply
+
+             E sum_j |Im q_j|^2 >= c/s_b.                      (3)
+
+Let Q_r be orthogonal projection on the first r Dirichlet sine modes
+on j=1,...,K, with zero boundary values at 0,n. Their eigenvalues are
+lambda_l=4 sin^2(pi l/(2n)). Put v_j=Im q_j, componentwise. Since
+sum_j |v_(j+1)-v_j|^2<=2S_y,
+
+ E||(I-Q_r)v||^2 <= n^2 s_b/[2(r+1)^2].                       (4)
+
+Choose r=ceil(C_1 log b), with a sufficiently large fixed C_1, and
+K=floor(sqrt b). The ratio of the right side of (4) to the lower
+bound in (3) is O(log^2 b/r^2). Thus
+
+             E||Q_r v||^2 >= c sqrt(b)/log b.                  (5)
+
+This uses a growing but only logarithmic number of layer modes;
+it does not claim that a fixed geodesic profile is recovered.
+
+3. Infrared bound at the physical clock
+
+Regard S_z=(q_1(z),...,q_K(z)) as one spin in R^(4K), with common
+onsite measure exp[-b S_y(z)] product_j Haar(dq_j). Its support is
+compact, and its squared norm is K. The base interactions are exactly
+ferromagnetic nearest-neighbor dot products with coefficient b.
+Gaussian domination applies to this arbitrary common onsite measure;
+neither layer independence nor spin inversion is required.
+
+For completeness, write the shifted partition as the integral of
+ exp[-b/2 sum_<z,z'> |(S_z-h_z)-(S_z'-h_z')|^2].
+Reflection Cauchy--Schwarz for the positive-definite Gaussian crossing
+kernel gives Z(h)^2<=Z(h_+)Z(h_-). On an even rectangular base torus,
+a maximizing h modulo constants exists. Choose a maximizer with the
+fewest unequal neighboring values. Reflect across any unequal bond:
+both reflected fields remain maximizers and at least one has fewer
+unequal bonds, a contradiction. Thus Z(h)<=Z(0). Expanding the square
+and differentiating gives the covariance bound b^(-1)(-Delta)^+
+for mean-zero vector coefficient fields. This is also Theorems
+2.1--2.3 of Frohlich--Simon--Spencer (1976), section 2, pp.81--84:
+https://math.caltech.edu/SimonPapers/65.pdf .
+
+Use orthonormal sine coefficients in Q_r and all three colors. For
+the resulting 3r-component field V_z, normalized Fourier transforms
+therefore obey
+ E|Vhat(k,l)|^2 <= 3r/[b lambda(k,l)]  for (k,l) != (0,0),
+ lambda(k,l)=4 sin^2(k/2)+4 sin^2(l/2).
+
+Let G_t=L^(-1)sum_x V_(x,t). At fixed L,b first take T to infinity.
+The nonzero SPATIAL momentum Green sum is
+ I_(L,infinity)=(log L)/(2pi)+O(1).
+It has the same leading term for finite circles with T/L bounded
+below. The k=0 modes are excluded before taking the stationary limit.
+On b/log L -> c_G=11/(3pi^2), Parseval and (5) give
+
+ E|G_0|^2 >= c sqrt(b)/log b - (3r/b) I_(L,infinity)
+            >= c' sqrt(b)/log b                              (6)
+
+on the fine tail. The subtracted term is only O(log b). The exact
+cycle-resistance identity, followed by T to infinity, gives
+
+ (1/2) E|G_d-G_0|^2 <= 3r d/(2bL).                          (7)
+
+For a finite time circle replace d by d(1-d/T). At least one sine
+mode has variance at least (6)/r. Its three colors are equivalent
+by O(3), and each normalized layer profile has the one-tick bound
+in (7) with r replaced by one. Thus one may choose a deterministic
+layer mode l_b and a color component whose normalized one-tick
+Rayleigh loss is
+
+             <= C (log b)^2/[b^(3/2) L].                      (8)
+
+The stationary transfer is positive. Consequently its nonvacuum
+spectral support reaches physical energies <=C(log b)^2/(a b^(3/2)L),
+which tend to zero when aL tends to a fixed positive number. Its
+normalized heat remains 1-o(1) at every d=O(L). This is a bound on
+the bottom of spectral support, not on the mean unbounded Hamiltonian.
+
+The profile index and the normalized test may depend on the cutoff.
+For the one-strip physical reading use the i component, where i is
+the fixed axis of the smooth exterior return specified below. An
+axial detour through a noncentral return-layer link, with angle bounded
+away from both centers, reads Im(q).i after subtracting its scalar
+trace term and dividing by the fixed sine. These are contractible
+Wilson readings of path length O(K), hence of vanishing physical
+diameter in y. Other color components need not be individually
+observable with only this one-axis exterior frame; O(3) symmetry of
+the conditional law makes the i component sufficient. Two disjoint
+copies of this conditional strip give a diagonal
+O(3) singlet by taking the dot product of the same three-component
+mode in the two copies, transporting both to a common root on retained
+paths. Their exact independence squares the normalized heat correlation.
+This avoids interpreting a color-vector mode alone as an unconditional
+physical singlet.
+
+The argument also works at general widths satisfying
+ K -> infinity,     K^3 (log b)^2/b^2 -> 0.
+Take s=C(1/K+K log b/b) and r=ceil(C_1 K s), with C_1 large enough
+for (4). Then the local retained length is >=c/s, while the infrared
+subtraction on the stated trajectory is O(r). The two width conditions
+give K s^2 -> 0 and hence r s -> 0, so that subtraction is negligible.
+The resulting normalized one-tick loss is <=C r s/(bL). In particular
+K=floor(b^alpha), 1/2<alpha<2/3, still gives a soft physical mode,
+while its coherent plaquette prices are O(b^(-2alpha))=o(1/b).
+
+4. Pointwise low prices and the unproved excision step
+
+The coherent configurations above have every active vertical price
+A_n(pi)/n=1-cos(pi/n)=O(1/b); x and t prices vanish. They extend to
+an entire original lattice configuration with the same bound. For
+example take a y-period of 2n and prescribe the return from -1 to +1
+over the other n layers as exp(i pi y/n), in a fixed imaginary axis.
+Use that smooth profile at all other mu-coordinates, and keep all
+transverse connectors equal to 1. There is no mu-mu plaquette. The
+free plane can use ANY unit imaginary v on its forward semicircle;
+the central endpoints make it compatible with the fixed return path.
+All plaquette prices are at most C/b. Thus every connected animal of
+k plaquettes satisfies sum price<=Ck/b on every time slice of these
+histories. Separated copies and their returns can be placed likewise.
+
+There is an additional exact bound for random x/t plaquettes under
+the unmodified conditional strip law. Gaussian domination, followed
+by an auxiliary ordinary Gaussian integral, gives for ANY selected
+set E of such faces and 0<alpha<1,
+
+ E exp[alpha b sum_(p in E) (1-Re U_p)] <= (1-alpha)^(-2|E|).   (9)
+
+Indeed the selected vector differences have Gaussian covariance
+proxy b^(-1) d(-Delta)^+d^*, a contraction times b^(-1); there
+are four real components per selected face. This controls arbitrary
+joint large deviations of these faces without a K-dependent loss.
+
+Equations (1)--(8) are for the original pinned strip measure. Equation
+(9) does not control the y-plaquettes individually, and (1) is only a
+mean total-column bound. Neither proves that the low mode persists
+after conditioning on, or revealing, ALL spacetime rough animals.
+Such conditioning can change the law and need not preserve Gaussian
+domination. The pointwise construction shows compatibility of the
+coherent ground manifold with the proposed O(k/b) animal cap; it is
+not a probability estimate for that cap under the original measure.
+Likewise the precisely aligned rails and terminals are prescribed
+exteriors, not a typical sample of the homogeneous Wilson law.
+Unpinning those data and proving a source-weighted gluing estimate
+remain separate requirements. No unconditioned mass gap is proved.

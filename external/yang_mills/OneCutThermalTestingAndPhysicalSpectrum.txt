@@ -1,0 +1,347 @@
+The physical energy distribution from binary tests on one Wilson cut
+
+18 November 2026. Grant the pinned four-dimensional SU(2) construction
+and the original ordered Wilson source-Gram receipts, not a mass gap.
+Take a fixed buffered admissible source F with nonzero limiting norm.
+For a dense centered test family use G-tau_delta G, fixed delta>0:
+it removes the energy-zero component in every character phase. Denote
+its normalized continuum energy probability by mu. In the original
+periodic sequence this is the mixed Hilbert-space measure, with its
+actual source-dependent phase weights. No purity assumption is used.
+
+At physical time circumference P=4ra, rho=T^(4r)/Z is the thermal
+density on the gauge-invariant spatial Hilbert space. Form the exact
+positive-half kernel A=S T^(2r-b) with the source near its LEFT end
+and its full, long empty buffer on the right, as in
+RemoteCutPhaseDominationAndFidelity.txt. Set J=A/||A||_2,
+sigma=J J^*, tau=J^* J. Both are states. The alternative in the
+binary test is the actual near-boundary state sigma of the reflected
+source. The null is the original Wilson thermal state rho. A test
+is an orthogonal projection on this same physical spatial Hilbert
+space. Let
+
+  power_(a,P)(m)=sup {Tr(sigma M): M a projection,
+                                      Tr(rho M)<=exp(-mP)}.
+
+At every m>0 where mu has no atom, in the ordered upper AND lower
+limits (mesh first at fixed period, then period),
+
+               power_(a,P)(m)  ->  mu((m,infinity)).                (1)
+
+An upper or lower limit is sufficient: neither the tests nor their
+optimum need to have a fixed-period mesh limit. In particular the
+supremum of the achievable positive rates with power tending to one
+is the source's lower energy threshold, taking zero if there is no
+positive such rate. The proof follows.
+
+1. The far side contributes only a bounded log likelihood
+
+Use positive eigenvalues q_i of rho, with energy E_i, so
+q_i=exp(-P E_i)/Z. Let lambda_j>0 and v_j be the eigenvalues and
+unit eigenvectors on the support of tau. There is a uniform ordered
+bound (for each fixed nonzero source) on the collision quantity
+
+                 K=||rho^(-1/4) tau rho^(-1/4)||_2^2.              (2)
+
+In fact with a_F=||A||_2/sqrt(Z), put D=T^(r-b) S^* S T^(r-b).
+Then K=Tr(D^2)/(Z a_F^4). By the equal-interval minimization and
+the subsequent fixed-separation comparison in section 1 of the
+remote-cut note, its ordered upper limit is at most
+int x_F^2 dphase/(int x_F dphase)^2. The denominator is positive.
+The fixed empty buffers justify the indicated inverse powers as
+quadratic forms; after cancellation the expression is an ordinary
+trace of positive-time kernels.
+
+Sample (j,i) with probabilities lambda_j |<e_i,v_j>|^2, where
+e_i is the rho eigenbasis. Let Y_R=log(lambda_j/q_i). One has
+
+       E exp(-Y_R)<=1,          E exp(Y_R/2)<=sqrt(K).            (3)
+
+The first sum is bounded by sum_i q_i. For the second put
+d_j=<v_j,rho^(-1/2)v_j>. Cauchy--Schwarz bounds
+sum_j lambda_j^(3/2) d_j by (sum_j lambda_j^2 d_j^2)^(1/2).
+The sum inside the root is bounded by K, since it is just the
+diagonal part of the square trace of the positive sum
+sum_j lambda_j |rho^(-1/4)v_j><rho^(-1/4)v_j|. Positive spectral
+truncations of rho^(-1/2) and of the sums justify this also in the
+separable trace-class setting. In particular
+
+                      E Y_R^2 <= 2+8 sqrt(K)                       (4)
+
+by the two exponential tail estimates and integration. Logarithms
+of individual eigenvalues may diverge with the cutoff. It is their
+relative logarithm on the far side that has bounded moments.
+
+2. The likelihood on the near side measures the physical energy
+
+Write J v_j=sqrt(lambda_j) u_j. The u_j diagonalize sigma on its
+support. Sample (j,i) now with probabilities lambda_j |<e_i,u_j>|^2
+and put Y_L=log(lambda_j/q_i). This is the classical relative
+spectral distribution of the two density operators. The underlying
+matrices need not commute. Then in the ordered weak sense
+
+                              law(Y_L/P) -> mu.                     (5)
+
+For the proof compare characteristic functions at real z. The true
+finite-period transfer-energy difference has weights |J_ki|^2 at
+E_k-E_i. Its characteristic function is
+Tr[e^(izH) J e^(-izH) J^*]. The characteristic function of Y_L/P is
+Tr[sigma^(1+iz/P) rho^(-iz/P)]. Substituting sigma^(1+iz/P)=
+J tau^(iz/P) J^* and e^(-izH)=Z^(iz/P)rho^(iz/P), their difference
+in modulus is at most
+
+   ||J(tau^(iz/P)-rho^(iz/P))||_2
+       = [2-2 Re E exp(iz Y_R/P)]^(1/2)
+       <= |z| sqrt(2+8 sqrt(K))/P.                                 (6)
+
+When tau has a null space its imaginary power may be extended by
+identity there; J annihilates that null space. Either convention
+gives the displayed expectation. The finite-period energy-difference
+measure tends to mu in the ordered weak sense: its Laplace transforms
+are the actual translated source Grams, the spare buffers give
+tightness on both sides, and the final limiting transforms identify
+the positive physical energy measure. See section 1 of
+ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt.
+
+For clarity about varying regulators, a smooth compact test with
+integrable |z| times the absolute Fourier transform has expectation
+error at most a test constant times sqrt(2+8 sqrt(K))/P in (6).
+Such functions determine vague convergence. The limiting probability
+mu has mass one, yielding tightness in the ordered sense and convergence
+of distribution functions at its continuity points. This requires
+no uniform convergence of the spectrum on a moving period/mesh diagonal.
+
+For buffered sources the first two moments can also be recovered.
+The physical energy difference is the generator on the unit HS vector
+J of rho^(-ih) J rho^(ih), in units of P. The near likelihood generator
+is that of rho^(-ih) J tau^(ih). Their vector derivatives differ in
+norm by (E Y_R^2)^(1/2). To justify the derivative without subtracting
+two infinite bare entropies, use J tau^(ih)=sigma^(ih)J. The difference
+of the two unitary orbits equals minus rho^(-ih)sigma^(ih) times
+(sigma^(-ih)J rho^(ih)-J); the latter orbit has generator of squared
+norm E Y_R^2 by its spectral representation. Spare buffers put J in
+the domain of the physical difference generator. The translated Grams
+at both signs of a fixed small time give uniform exponential moments
+of that difference, hence convergence of its first two moments. By
+(4), the two generator vectors after division by P differ by o(1).
+In particular the near quantum relative entropy D(sigma||rho)=E Y_L
+satisfies D(sigma||rho)/P -> int E dmu(E). This positive mean for a
+single centered source does not exclude lower energies in its support.
+
+3. Dimension-independent detection of the relative spectral window
+
+Here are the finite-state inequalities used to obtain (1). They hold
+for positive trace-class states on this physical Hilbert space.
+For each j let Q_j project onto thermal eigenvalues q_i >= lambda_j
+exp(-L). Let p_L=Pr(Y_L<=L)=sum_j lambda_j ||Q_j u_j||^2. For
+any test M (even an effect, 0<=M<=I),
+
+      sqrt(p_L) <= sqrt(1-Tr(sigma M))+exp(L/2) sqrt(Tr(rho M)).   (7)
+
+Split u_j=(I-M)u_j+M u_j and take the direct-sum norm after Q_j.
+The first term is bounded by the first term on the right because
+(I-M)^2<=I-M. In the second, lambda_j Q_j<=exp(L)rho.
+Summing over the orthonormal u_j and using M^2<=M proves (7).
+
+Conversely, for any 0<eta<1 and loss epsilon>0 there exists a
+finite-rank test M with
+
+   Tr(rho M)<=exp(-L)/eta,
+   sqrt(1-Tr(sigma M))<=sqrt(p_L)+sqrt(eta)+sqrt(epsilon).        (8)
+
+Take finitely many u_j with total lambda mass >=1-epsilon. For
+each retained j let phi_j=(I-Q_j)u_j and form the positive finite
+rank operator V=sum_j |phi_j><phi_j|. It satisfies Tr(rho V)<=
+exp(-L) sum_j lambda_j. Choose M=1_[eta,infinity)(V). Since
+V>=|phi_j><phi_j|, compression to I-M shows
+||(I-M)phi_j||<=sqrt(eta) for each retained j. Splitting u_j into
+phi_j and Q_j u_j and using the direct-sum triangle inequality
+proves (8), with the omitted tail costing at most sqrt(epsilon).
+This construction does not require a bound on the rank or on the
+number of distinct thermal energies.
+
+In (7) use L=P(m-delta) for a test meeting the thermal budget in
+(1). Its last term is at most exp(-P delta/2). In (8) use
+L=P(m+delta), eta=exp(-P delta/2), epsilon tending to zero.
+The thermal cost of the constructed test is <=exp(-Pm). Apply (5)
+at continuity points approaching m from both sides and then take
+delta to zero. At an atom the two bounds give the corresponding
+one-sided tails; at continuity points they prove (1).
+
+In the constructed relativistic Hilbert spaces every m>0 is a
+continuity point. For any fixed nonzero forward momentum its energy
+after a boost is a nonconstant analytic function in an open rapidity
+ball. Its level set at m has zero Lebesgue measure; the origin cannot
+hit m. Average the spectral projection of H=m over these boosts,
+use Fubini and then strong continuity of the boost action to conclude
+that the projection vanishes also at the identity. This does not
+exclude an atom in invariant mass. It applies in every phase and
+hence after averaging the measures.
+
+4. A nearly exponential rate achieved without a mass hypothesis
+
+For the time-difference sources mu({0})=0 in the original barycenter
+as well as each vacuum phase. For every nonnegative s(P)=o(P), the
+actual finite-regulator tests can achieve
+
+              Tr(rho M)<=exp(-s(P)),       Tr(sigma M)->1           (9)
+
+in the indicated ordered sense. In (8) choose L=s(P)+sqrt(P),
+eta=exp(-sqrt(P)) and epsilon tending to zero. The probability p_L
+tends to zero: the moving threshold divided by P tends to zero,
+and for each fixed positive continuity point u it is eventually
+bounded by Pr(Y_L/P<=u). Send u to zero using (5). For example
+s(P)=P/log P works with a fixed choice of physical time units.
+These are quantum tests on one original cut; the explicit finite-
+rank construction uses both sigma and rho. No restriction to
+multiplication by a function of spatial links has been imposed.
+
+If (9) could be attained with s(P)=mP for the SAME m>0 for every
+fixed nonzero time-difference source, (7) and (5) would eliminate
+all spectral weight strictly below m. Conversely a physical gap
+above m admits tests at this rate for the family by (8) with a
+slightly larger threshold. The full-support character argument
+in SwarmContinuumSourceDecay.txt transfers exclusion of open bands
+in the barycenter to every selected phase. Equation (9) gives no
+positive linear rate. Its proof pays exactly the source's low-energy
+probability when a linear rate is requested.
+
+5. An explicit detector and a test of the straight Wilson paths
+
+One can use a canonical one-cut measurement without first computing
+mu or optimizing over projections. For any log budget L>=0 take
+
+                 M_L = 1_(0,infinity)(sigma-exp(L) rho).
+
+Its thermal false-positive probability is <=exp(-L), by positivity
+of the trace on this spectral subspace. For every stricter feasible
+test N with Tr(rho N)<=exp(-L-w),
+
+ Tr(sigma M_L)>=Tr[(sigma-exp(L)rho)_+]>=Tr(sigma N)-exp(-w).
+
+Therefore M_(mP) realizes (1) by using stricter budgets (m+delta)P,
+taking the ordered limits and then delta down to zero. For (9) choose
+w tending to infinity with s(P)+w=o(P). This gives one explicit
+sequence for EACH prescribed budget. The detector is defined wholly
+by the two original finite-cutoff density operators.
+
+As a candidate for implementing the measurement, consider ALL the
+straight blocked spatial Wilson links on the near cut with B equal
+to ceil((log N)^3). Allow every bounded nonlinear gauge-invariant
+function of them, including a cutoff-dependent decision rule. These
+observations give essentially identical outcome probabilities under
+the two hypotheses, even on rare events. Indeed the near-state law
+of these links pairs a cut multiplier g with the original Wilson
+insertion (Theta F)F divided by its original reflected mean. Given
+the full fine complement of the private stars on that cut, the
+conditional blocked density is within eta of product Haar in relative
+sup norm, uniformly in the complement. The positive buffers keep all
+stencils of (Theta F)F away from these stars, also for a rounded
+source, for sufficiently small mesh at fixed period. The absolute
+cost E|(Theta F)F| is at most a fixed inverse power of a, while eta
+is smaller than every such power. Thus both normalized cut densities
+relative to product Haar are uniformly 1+o(1) at each fixed period
+with nonzero limiting source norm. The signed Wilson integrand need
+not be pointwise positive; the error uses its absolute first moment.
+The private-star estimate is in StraightBlockedWilsonLinksAndSourceRecovery.txt.
+
+For every classical raw-path test 0<=g<=1, this proves
+Tr(sigma M_g)<=(1+o(1)) Tr(rho M_g), uniformly in g, before the
+period limit. At any budget exp(-s(P)) tending to zero, such tests
+have vanishing power in the ordered limits. At every sublinear such
+budget (9) gives power tending to one for the full cut measurement.
+This concerns the specified raw paths; local loop marks and quantum
+effects outside their multiplication algebra remain available.
+
+For a fixed integer n>=1 and a fixed G with nonzero
+v_n=(1-exp(-delta H))^n Phi(G), the limiting miss probability of
+the canonical test at the positive linear log budget mP is exactly
+
+ (1/||v_n||^2) int_(0,m] (1-exp(-delta E))^(2n) dmu_G(E),
+
+where mu_G here is the unnormalized energy measure of Phi(G).
+It is o(m^(2n)) as m decreases to zero. Bound the integrand by
+(delta m)^(2n) and use the finiteness of the measure away from
+the excluded atom. Thus tests can pass to any chosen algebraic
+order in a small trial rate on a dense time-difference core while
+a strictly positive common threshold remains unresolved.
+
+There are weaker sufficient targets than detection with probability
+one. A common lower bound c>0 on limiting power at one m>0 for all
+normalized vectors of the complex dense time-difference core would
+already suffice. Equation (1) would give ||1_(m,infinity)(H)v||^2
+>=c ||v||^2 on that core and hence by continuity on its closure.
+Any unit vector of energy strictly between zero and m would violate
+this inequality. The constant must cover linear combinations and
+cannot be replaced by a different positive number for each vector.
+
+Alternatively hold F fixed and translate its entire support an
+additional physical time t into the positive half. At the same m,
+its limiting detection probability is
+
+     int_(m,infinity) exp(-2tE) dmu(E) / int exp(-2tE) dmu(E).
+
+If any of mu lies below m, this ratio decays exponentially in t
+(or vanishes identically). Indeed the denominator includes a
+positive fixed weight below some m'<m, while the numerator is
+at most exp(-2mt). Thus even a subexponential lower bound in t
+for this ratio for each fixed nonzero source would prove the common
+threshold. Here t is varied only AFTER applying (1). No such lower
+bound has been established for the original Yang--Mills test.
+
+6. A finite-period bound before any limit or spectral inversion
+
+There is a direct estimate for the time-difference trial source at
+the ACTUAL period, including its rate of approach. Write h for the
+time shift in fine steps and S_0 for the complete primitive G kernel
+of width b_0 fine steps. For an n-fold difference let b=b_0+nh.
+In the near placement its half kernel is A_F=S_F T^(2r-b), where
+
+         S_F=sum_(j=0)^n (-1)^j choose(n,j)
+                                  T^(jh) S_0 T^((n-j)h).
+
+Any near spare buffer can be included in S_0. For a_F=||A_F||_2/sqrt(Z)
+the root fidelity of the NEAR state sigma to rho is
+||T^(2r) A_F||_1/(Z a_F). Two outside factors T^r and Schatten Holder
+bound this by ||T^r S_F T^(r-b)||_2/(sqrt(Z) a_F).
+
+This last numerator divided by sqrt(Z) is the nth forward difference
+of U(y)=T^y S_0 T^(2r-b_0-y)/sqrt(Z), evaluated at y=r and with
+step h, up to an overall sign. For r sufficiently large compared
+with b_0+nh (say b_0+nh<=r/4),
+
+             F(sigma,rho) <= (D_G/a_F) n! (4h/r)^n.                (10)
+
+Indeed on a disk of radius r/4 about any y in [r,r+nh], U is analytic
+as a Hilbert--Schmidt-valued function and has norm <=D_G. For the
+strip estimate use the fixed primitive quarter S_0 T^(r-b_0) for
+0<=Re y<=r, and T^(r-b_0)S_0 for r-b_0<=Re y<=2r-b_0. Both have
+4-norm <=D_G Z^(1/4), taking the larger of the two original
+reflected-quarter constants. For the second placement reflect and
+adjoint the fixed oriented word. Pure outside heat powers with total
+exponent r give the HS bound; the imaginary powers are unitary. The
+two ranges cover all the disks in question. The vector-valued Cauchy
+estimate bounds ||U^(n)||_2 by D_G n! (4/r)^n. Integrate that
+derivative over [0,h]^n to obtain (10). Finite spectral compression
+of T and passage in the norm bounds gives the same proof.
+
+The positive spectral projection of sigma-rho has sum of false
+positive and missed-source probabilities at most F(sigma,rho), by
+the trace-distance/fidelity inequality for two normalized states.
+Thus (10) supplies a polynomial finite-period error with the SAME
+original Wilson observable on both sides of the comparison. For
+fixed n and fixed physical delta=ah the factor (h/r)^n equals
+(4 delta/P)^n. Increasing n as P grows requires a new estimate
+on a_F and changes the source. For each fixed n the spectral
+multiplier (1-exp(-delta E))^n is strictly positive at every E>0.
+It preserves the original positive spectral threshold regardless of
+the size of the polynomial improvement in this finite-volume test.
+
+Verification scope. OneCutTestingBounds.lean checks the diagonal
+collision-sum inequality and a finite weighted form of the test-window
+bound. Both compiled with warnings treated as errors. Eighty numerical
+noncommuting density pairs checked (3), (6), (7), (8) and the canonical
+test's thermal budget. Nine separate finite transfer examples checked
+the inequalities leading to (10). These algebra checks use synthetic
+matrices. The Wilson source estimates and the limiting testing theorem
+are analytical, with no numerical Yang--Mills gap determination.

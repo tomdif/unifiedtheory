@@ -1,0 +1,282 @@
+CONNECTED SPATIAL-CUBIC COST AND THE REQUIRED GROUPED CANCELLATION
+2026-11-16. Swarm branch: interacting-transfer remainder.
+Analytical derivation and independent finite checks; not Lean formalized.
+Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Result and exact scope
+In the periodic transverse hard Gaussian at the central background,
+take the normalized radial singlet in the complete lowest nonzero
+spatial-frequency band. Let D_cubic(n) denote the contribution to its
+first excitation-energy coefficient from BOTH:
+  * the spatial-cubic mixing resolvents, and
+  * the direct cubic-square term in the transfer expansion.
+The vacuum correction and all disconnected degree-five terms are
+canceled BEFORE this coefficient is evaluated. Then
+
+ -51030 n <= D_cubic(n) <= -c n   for n>=3217,
+ c=(1/512)^3/(55296 pi^4)>0.                         (1)
+
+The upper magnitude bound holds for every n>=2. More precisely,
+
+ lim_(n->infinity) D_cubic(n)/n = -c0/(2pi),
+ c0=-32 integral_BZ sin^2(q1) f''(lambda(q)) dq/(2pi)^3 >0,
+ f(lambda)=2asinh(sqrt(lambda)/2),
+ lambda(q)=4 sum_mu sin^2(q_mu/2).                    (2)
+
+This is one grouped component of the perturbation coefficient, not
+the complete physical coefficient. Spatial quartic, temporal cubic
+square, temporal quartic, and quotient-density terms are excluded.
+More precisely, D_cubic is the cluster coefficient QUADRATIC FORM
+evaluated on the specified radial singlet; it is not asserted to be
+an eigenvalue of the complete split excitation cluster.
+The zero-momentum field coordinates also remain outside this hard
+Gaussian family; their interacting quartic dynamics is not replaced.
+No infinite-volume physical expansion is assumed by deriving (1)--(2).
+
+The point is stronger than an extensive unnormalized vacuum term:
+the cost in (1) is already attached to a soft excited singlet and
+has survived the exact same-vacuum disconnected cancellation.
+Since its energy contribution is D_cubic/beta while the hard Gaussian
+singlet gap is asymptotic to4pi/n, separately absorbing this negative
+term into that gap would require n^2/beta small. The Gaussian chamber
+window log n=O(sqrt(beta)) does not supply that condition.
+
+This does NOT demonstrate physical instability or rule out mass
+generation. It proves that a proof based on separately small absolute
+bounds for these remaining perturbation pieces loses the needed scale.
+The cancellation with the other contributions must be retained.
+
+2. Exact cubic from the original Wilson plaquettes
+Use the periodic n^3 lattice, N=n^3, and right logarithms U=exp(tA).
+For one oriented plaquette let its four signed letters be
+ a=A_mu(x), b=A_nu(x+mu), c=-A_mu(x+nu), d=-A_nu(x).
+Quaternion multiplication gives the exact third Taylor coefficient
+
+ [t^3](1-Re(exp(ta)exp(tb)exp(tc)exp(td)))
+                         =det(a+b,b+c,c+d).           (3)
+
+Let V(A) be the sum over all spatial plaquettes. This retains the
+original ordered plaquettes; a positive quartic surrogate is not used.
+Under the three independent color components of the Gaussian hard
+field, V is pure third Hermite chaos. Every monomial uses each color
+once, so its expectation and every internal Gaussian pair contraction
+vanish.
+
+For unitary spatial Fourier normalization put
+ d_mu(p)=1-exp(ip_mu), P(p)=I-d(p)d(p)^*/lambda(p),
+ sigma(p)=1/[2sqrt(lambda(p)+lambda(p)^2/4)],
+ f(p)=f(lambda(p)), and set the entire field block p=0 to zero.
+The Gaussian covariance in each color is sigma(p)P(p).
+
+For each plaquette orientation mu<nu define a3-by3 row matrix B_mu,nu(p)
+whose nonzero columns are
+ row1: e_mu^T+exp(ip_mu)e_nu^T,
+ row2: -exp(ip_nu)e_mu^T+exp(ip_mu)e_nu^T,
+ row3: -exp(ip_nu)e_mu^T-e_nu^T.
+For p+q+r=0 the color-ordered vertex is
+
+ T(p,q,r)(u,v,w)
+   =sum_(mu<nu)det(B(p)u,B(q)v,B(r)w).                (4)
+
+Thus V=N^(-1/2)sum_(p+q+r=0) T_ijk(p,q,r)
+                     A_i^1(p) A_j^2(q) A_k^3(r).
+The determinant already includes its six alternating color terms;
+there is no additional factor6 in this Fourier expression.
+
+Let C(p,q,r) be the contraction of T with the three covariances,
+equivalently sigma(p)sigma(q)sigma(r) times the squared Frobenius norm
+of T projected on the three transverse spatial legs. Then
+
+                    ||V||^2=(1/N)sum_(p,q) C(p,q,-p-q). (5)
+
+All terms in (5) are nonnegative. Any term with a zero momentum is
+zero. The full sum is over complex conjugate Fourier pairs of a REAL
+field; it does not double the number of real oscillators.
+
+3. The connected excitation coefficient, including direct cubic square
+Let M be the entire minimum-frequency spatial subspace, m=dim_R M.
+For n>=3, m=12: six momenta and two transverse polarizations. At n=2,
+m=6. Put S=P_M/sqrt(m), so tr(S^2)=1. The radial singlet is the
+normalized centered quadratic color contraction associated with S.
+Its Gaussian transfer eigenvalue is rho=exp(-2f_*).
+
+Equation(15) of TransverseGaugeTransferCorrection.txt applies to this
+finite Gaussian family. It follows by combining the direct terms of
+ exp(-gV/2) T0 exp(-gV/2)
+with both vacuum and excited mixing resolvents. It gives
+
+ D_cubic=-(1/(3m))<V,N_M coth(H0/2)V>
+          -(1/(3m))<N_M V,coth((H0-2f_*)/2)N_M V>.    (6)
+
+Here H0=-log T0, and N_M counts oscillator degree in M. The formula
+is used only on the degree-three source, where H0-2f_*>0. It is an
+algebraic perturbation coefficient, not a definition of a globally
+stable operator with an isolated cubic potential.
+
+For a triad let h be the number of its momenta in M, and
+E=f(p)+f(q)+f(r). Combining (5)--(6),
+
+ D_cubic=-(1/(3mN))sum_(p,q)
+       C(p,q,r)[h coth(E/2)+h^2 coth((E-2f_*)/2)].     (7)
+
+Permutation symmetry lets one sum only over p in M:
+
+ D_cubic=-(1/(mN))sum_(p in M,q)
+             C(p,q,r)[coth(E/2)+h coth((E-2f_*)/2)].  (8)
+
+For each ordered triad, a sum fixing its first leg to M counts a
+fraction h/3 of its appearances. This explains the compensation in
+(8), including triads with more than one soft leg.
+
+If V_touch is the orthogonal part of V containing at least one M
+oscillator, then (6), coth>=1, and h>=1 show
+
+                 D_cubic<=-2||V_touch||^2/(3m).        (9)
+
+This source is connected to the excited mode. The vacuum-disconnected
+term is absent from (6)--(9).
+
+4. A uniform linear lower magnitude bound from an explicit vertex
+Choose p=(2pi/n,0,0), soft polarization u=e2, and hard momentum near
+q0=(0,pi/2,0), with r=-p-q. At p=0,q=q0,r=-q0, use v=w=e1.
+Direct substitution in (4) gives
+
+                         T(0,q0,-q0)(e2,e1,e1)=-4i.  (10)
+
+Set delta=1/512. For |q-q0|_infinity<=delta and 2pi/n<=delta,
+use v=P(q)e1 and w=P(r)e1; their norms are <=1.
+The following explicit continuity bounds retain |T(u,v,w)|>=2:
+  ||B||<=sqrt(6), ||B(k)-B(k0)||<=2|k-k0|_infinity;
+  ||P(k)-P(k0)||<=2sqrt(3)|k-k0|_infinity
+on these hard neighborhoods, where ||d(k)||>=1.
+Each projected hard column changes by at most
+(2+6sqrt(2))|k-k0|_infinity<11|k-k0|_infinity.
+The soft column changes by <=2delta, the q column by <=11delta,
+and the r column by <=22delta. Hadamard's inequality bounds the
+total change in the three plaquette determinants by630delta<2.
+
+There are at least N(delta/(2pi))^3 q-grid points in this cube once
+n>=ceil(2pi/delta)=3217. Since all hard covariances satisfy
+ sigma(k)>=1/(8sqrt(3)), and sigma(p)>=n/(8pi),
+the positive contraction in (5) implies
+
+ ||V_touch||^2 >= sigma(p)delta^3/(384pi^3)
+                  >= n delta^3/(3072pi^4).           (11)
+
+Combining (9), (11), and m=12 proves the negative upper bound in(1).
+The small constant is deliberately conservative; no numerical
+extrapolation or fitted asymptotic enters the proof.
+
+5. A uniform upper magnitude bound
+At zero momenta the rows of B obey row3=-row1, so T(0,0,0)=0.
+The Frobenius norm of the alternating tensor is sqrt(6),
+||B||<=sqrt(6), and
+ ||B(p)-B(0)||<=sqrt(2lambda(p)).
+Telescoping each of the three legs and summing the three plaquette
+orientations gives
+
+ ||T(p,q,r)||_F^2<=11664[lambda(p)+lambda(q)+lambda(r)]. (12)
+
+For p soft set c=sqrt(lambda(p)), a=sqrt(lambda(q)), b=sqrt(lambda(r)).
+For nonzero q,r, c<=a,b and the phase triangle inequality gives
+|a-b|<=c. Consequently
+ (c^2+a^2+b^2)/(ab)<=5,
+ C(p,q,r)<=7290/c,
+ c>=4/n.                                            (13)
+
+Also f(k)>=sqrt(lambda(k))/2, and
+ E-2f_*=f(q)+f(r)-f_*>=[f(q)+f(r)]/2>0.
+Using coth x<=1+1/x and h<=3, the square bracket in(8) is bounded by
+                    4[1+8/a].                        (14)
+The centered integer-momentum shell bound yields
+ (1/N)sum_(q!=0)lambda(q)^(-1/2)<=13/8.
+For example lambda(q)>=16|j|^2/n^2 and the max-norm shell at radius
+s contains at most26s^2 points. Summing s through floor(n/2) proves
+the stated bound. Since the number of soft momenta is m/2, (8),
+(13), and (14) give
+ |D_cubic| <= (1/2)(7290/c)4(1+8*13/8)
+             <=51030 n.                              (15)
+
+6. Exact leading coefficient and a grouped Gaussian benchmark
+At zero soft momentum, after transverse projection of the hard legs,
+the original vertex has the exact identity
+
+ T(0,q,-q)(u,v,w)=-4i[sin(q).u](v.w),
+                d(q)^*v=d(-q)^*w=0.                 (16)
+
+It follows either by expanding (4) or differentiating the original
+Wilson hard Hessian in a constant color direction. For a soft
+momentum in direction1, its squared transverse tensor norm is
+                   32[sin^2(q2)+sin^2(q3)].          (17)
+
+As n grows, sigma(p)/n ->1/(4pi), f_*->0, and generically h=1.
+There are six soft momenta and m=12. Moreover
+ sigma(q)^2 coth(f(q))
+       =(lambda+2)/[lambda(lambda+4)]^(3/2)=-f''(lambda). (18)
+Equations (8), (16)--(18), and spatial symmetry prove (2).
+The passage to the limit is controlled, rather than a formal
+substitution at a singular zero mode: (12)--(14), after dividing
+out sigma(p), bound the summand by C[1+lambda(q)^(-1/2)].
+The discrete contribution of |q|<=epsilon is O(epsilon^2)+O(n^-2)
+uniformly in n by the same shell estimate. Off this ball the summands
+converge uniformly to continuous functions. This proves convergence
+of the Riemann sums and handles the finitely many multiple-soft triads.
+
+The same positive c0 appears in the exact hard Gaussian holonomy
+vacuum correction of UniformHardVacuumCorrection.txt. Its central
+Hessian is the sum
+
+ h_n = A_n+B_n,
+ A_n=(16/n^2)sum_(k!=0) cos(p1)f'(lambda(p)),
+ B_n=(32/n^2)sum_(k!=0) sin^2(p1)f''(lambda(p)).       (19)
+
+Riemann convergence and periodic integration by parts give
+              A_n/n -> c0, B_n/n -> -c0.             (20)
+The small sphere around p=0 contributes no integration-by-parts
+boundary term: grad f(lambda(p)) is bounded and its area tends to0.
+The integrable Hessian singularity behaves as1/|p|.
+
+The already-proved finite-difference bound for the COMPLETE Gaussian
+vacuum correction,
+              W_n(alpha)>=-24|alpha|^2/n,
+therefore gives the grouped estimate
+                         A_n+B_n>=-48/n.             (21)
+This controls the negative part. It does not by itself prove the
+two-sided estimate |A_n+B_n|=O(1/n).
+
+Equations (19)--(21) are a successful explicit example of preserving
+the cancellation before taking absolute bounds. The matching factor
+in(2) is the soft oscillator normalization2sigma_* /n ->1/(2pi).
+This identifies the bulk coefficient that a full comparison must
+cancel. It does NOT identify all finite-n direct, temporal, and
+Jacobian contributions for the nonzero-momentum radial singlet with
+the constant-holonomy expression (19). Establishing that grouped
+physical identity or a uniform counterpart remains the next task.
+
+7. Verification and remaining obstruction
+Reproduction:
+ python3 scripts/probe_yang_mills_swarm_interacting_remainder.py
+
+Checks include original quaternion Wilson third derivatives, direct
+real determinant versus complex Fourier vertices, independent real
+Hermite determinant coefficients for n2 and n3, the complete connected
+coefficient(8) through n64, twelve complex projected-vertex identities,
+and the grouped holonomy Hessian benchmark through n64.
+
+Representative D_cubic/n values (floating point, not physical gaps):
+ n8  -0.10092182413073457
+ n16 -0.08722984572973800
+ n32 -0.08001808253579176
+ n64 -0.07741324621064020
+
+The diagnostic is tmp/ym-swarm-interacting-remainder-diagnostic.json.
+The proof of (1)--(2) uses analytical inequalities and identities;
+these finite checks test implementation and normalization.
+
+No uniform remainder for the actual interacting transfer was obtained.
+The branch has isolated a connected term that prevents a particular
+separate-piece absorption strategy, and an exact Gaussian cancellation
+benchmark for a replacement strategy. This is not an unsurpassable
+obstruction to the physical mass gap. The interacting vacuum law,
+complete same-vacuum comparison, noncommuting soft dynamics, and
+nonperturbative continuation remain necessary.

@@ -1,0 +1,363 @@
+Two separated replica seams and the original Wilson curvature response
+
+Analytical result, 2026-11-17. The four-dimensional mass gap is open.
+The following identities use the original unnormalized Wilson integrals.
+The bounds concern genuine corner laws and a stated average of temporal
+couplings. They do not establish the required physical-purity decay.
+
+1. An exact mixed response across a macroscopic separation
+
+Take two copies of the same spatial torus with n periodic fine time
+steps. Pick distinct steps i,j with circular distance d>=3 and spatial
+side N_s>=3. Use normalized Haar variables on the same two copies in
+all terms. At each marked step, a straight temporal plaquette uses the
+spatial link on the next slice of its own copy. A crossed plaquette
+uses the corresponding spatial link on the other copy. Its two temporal
+transports and its initial spatial link come from the starting copy.
+Let V_i be the sum of crossed prices minus straight prices on that
+step, over both copies and all M=3 N_s^3 spatial links per copy.
+The spatial action and every unmarked temporal step are unchanged.
+
+Fix spatial coupling b and temporal coupling u. Interpolate the chosen
+prices linearly in the action at the two steps with respective parameters
+s,t in [0,1]. The partition function is Z(s,t). Relabeling the two
+copies in the open arc between the seams shows
+
+  Z(0,0)=Z(1,1)=Z_n^2,       Z(1,0)=Z(0,1)=Z_(2n).
+
+All terms are positive finite integrals and V_i,V_j are bounded.
+Two differentiations and the elementary rectangle identity give
+
+  2 log[Z_n^2/Z_(2n)]
+       = u^2 integral_[0,1]^2 Cov_(s,t)(V_i,V_j) ds dt.          (1)
+
+The support of the two insertions can be separated by nearly half a
+period. All single-seam contributions cancel exactly. The integral
+involves mixed seam actions as well as the original pure geometries.
+
+2. Gauge projection at the four actual Wilson corners
+
+Let alpha and delta be the seam choices in {0,1}. At any corner the
+graph consists of one or two ordinary Wilson time covers. For a
+plaquette on the unused wiring, integrate its trace over an independent
+vertex gauge transformation at one of the two target vertices of its
+borrowed spatial link. The target vertex belongs to the other copy
+than the target of the actual temporal transport. In the unused word
+this transformation acts on just one letter. Its fundamental Haar mean
+is zero, even in a product against any function on the other seam:
+the latter involves no variable touching that vertex. This also works
+if the remote insertion is itself on unused wires, since d>=3. A
+used plaquette is gauge invariant. Subtracting the constant 1 in
+the price, it follows termwise that
+
+ Cov_(alpha,delta)(V_i,V_j)
+   = (-1)^(alpha+delta) Cov_actual(E_i^tot,E_j^tot),             (2)
+
+where E^tot is the sum of the used temporal prices at both copy
+locations. For the equal choices the ordinary covariance on the right
+is 2 C_n(d), the single-copy covariance defined below. For unequal
+choices it is 2[C_(2n)(d)+C_(2n)(n-d)]. The signs in (2) matter.
+There is no all-positive expansion into original endpoint covariances
+as the seam choices are independently varied.
+
+3. An original-Wilson upper bound averaged over the temporal coupling
+
+On one n-period rectangle set E_l=sum of the M temporal plaquette
+prices at step l. At spatial coupling b and temporal coupling u let
+
+   C_(n,u)(d)=Cov_(n,u)(E_0,E_d).
+
+For 1<=d<=n/2 this is nonnegative and nonincreasing in d. In detail,
+let K be the physical one-step transfer and J its one-step insertion
+of E_0, integrating the original temporal transports and including both
+magnetic half-weights. Both are self-adjoint. K is positive semidefinite.
+With Z=Tr K^n, the two-point numerator at 1<=d<=n-1 equals
+
+   Tr [J K^(d-1) J K^(n-d-1)].
+
+Its spectral expansion has off-diagonal terms
+|J_kl|^2 lambda_k^(d-1) lambda_l^(n-d-1)/Z. Pairing k,l gives
+positive multiples of a hyperbolic cosine around n/2 for positive
+eigenvalues, decreasing up to the midpoint. If an eigenvalue is zero
+it contributes only at the touching distances 1,n-1. Subtraction
+of the squared mean converts the diagonal contribution into the
+variance of J_kk/lambda_k with weights lambda_k^n/Z on nonzero
+eigenvalues. The d=0 variance is independently nonnegative.
+
+At fixed b, differentiation of the original Wilson measure gives
+
+   -partial_u E_(n,u)[E_0] = sum_(d=0)^(n-1) C_(n,u)(d).         (3)
+
+At the isotropic point u=b on the covered rectangular geometries,
+E_(n,b)[E_0] <= C M/b. Indeed Jensen bounds E_b S_full by
+(2/b) log(Z_(b/2)/Z_b), which is O(nM/b) by the rectangular
+two-temperature estimate. S_full>=sum_l E_l and time translations
+are exact. The constant is uniform in the matched ultraviolet and
+covered periods where that two-temperature estimate holds. Costs
+are nonnegative also at temporal coupling 2b. Integrating (3),
+and using the first d summands at nonzero distance, gives
+
+    (1/b) integral_b^(2b) C_(n,u)(d) du
+                           <= C M/(b^2 d),  1<=d<=n/2.            (4)
+
+The same bound applies to the 2n-period covariances in (2). Since
+u^2<=4b^2 on the window, the original corner responses multiplied by
+u^2 are O(M/d) in this coupling average. This includes the extensive
+sum over both seams. At d comparable to N_s the resulting upper bound
+still grows as N_s^2. Nor does (4) bound (1) at fractional seam choices
+or select the original running isotropic point from the average.
+
+4. Finite time differences and their physical units
+
+For fixed integer k>=1, let Delta f(d)=f(d+1)-f(d). For 4(k+1)<=d
+and d<=n/2, the same positive spectral expansion yields
+
+  |Delta^k C_(n,u)(d)| <= C_k d^(-k) C_(n,u)(floor(d/2)).
+
+To verify the estimate, pair a positive eigenvalue ratio exp(-x)<=1
+with its inverse. Its positive contribution, with a coefficient
+independent of d, is exp(-x d)+exp[-x(n-d)]. The absolute differences
+are bounded by (1-exp(-x))^k times the sum of the first exponential
+and exp[-x(n-d-k)]. Both exponents leave at least d/4 of decay after
+factoring off exp[-x floor(d/2)], because n>=2d and k<=d/4. The
+inequality x^k exp(-xd/4)<=C_k d^(-k) proves the claim. Constant
+diagonal terms disappear and zero eigenvalues do not contribute at
+these distances. Consequently (4) implies
+
+  (1/b) integral_b^(2b) u^2 |Delta^k C_(n,u)(d)| du
+                                <= C_k M/d^(k+1).                 (5)
+
+On d comparable to N_s proportional to 1/a, high finite differences
+can therefore be small already for the unnormalized extensive seam
+at these genuine corners. Converting from unit-mesh differences to
+physical derivatives costs a^(-k), recovering the O(a^(-2)) scale
+at fixed physical size. A nearly time-independent spectral component
+is further suppressed by the differences. Thus (5) cannot be used
+as an exponential bound for the original signal.
+
+5. One weakened temporal seam with arbitrary original bulk
+
+Keep the spatial half-actions on both sides of a single seam but
+change its temporal coupling to v>=0. Write the one-step transfer as
+D C_v D after dropping a positive scalar, where D is the original
+magnetic half-weight and C_v is the original gauge-projected kinetic
+convolution, normalized so its constant eigenfunction has eigenvalue
+1. Put T=D K_b^(n-1) D for the remaining homogeneous original bulk
+(anisotropic choices of its original couplings also work). Both C_v
+and T are positive semidefinite on the physical slice Hilbert space.
+T has a positive pointwise kernel. The two-cover purity in this
+weakened geometry is exactly the normalized purity of
+
+    Q_v=T^(1/2) C_v T^(1/2).
+
+At v=0, C_0=|1><1| and Q_0 has rank one. A quantitative interval of
+this interpolation can be controlled independently of bulk coupling
+and period. Before temporal gauge integration, write each spatial
+edge factor as 1+xi_e, obtained by dividing exp(v Re q) by its
+one-bond Haar integral. Uniformly in both spatial port configurations,
+||xi_e||_infty<=C v for 0<=v<=1, and xi_e has mean zero in either
+incident temporal vertex transport at fixed value of the other.
+Expanding the product shows that any subgraph of selected edges with
+a degree-one vertex integrates to zero. Every remaining nonempty
+connected component on the simple cubic torus N_s>=4 has >=4 edges.
+The number of connected k-edge sets is <=N_s^3 6^(2k), by doubling
+their edges and encoding a closed Euler walk from a spatial root.
+An upper bound on the absolute expansion discards disjointness
+between components and divides by their ordering factorial. Thus,
+for 0<=v<=v_0 with a fixed small v_0, summing a geometric series gives
+
+  sup_(x,y) |C_v(x,y)-1| <= exp(C M v^4)-1.                     (6)
+
+The projection onto the physical slice is understood here; the port
+kernel includes the temporal gauge integrations. All nonconstant
+kinetic multipliers are nonnegative, so C_v>=|1><1| in quadratic
+form order. With g=<1,T1>, integration of the pointwise upper bound
+(6) against positive T gives Tr Q_v<=g exp(C M v^4). The positive
+rank-one summand Q_0 of Q_v has trace g. The top normalized weight
+of Q_v is consequently >=exp(-C M v^4), and its purity deficit obeys
+
+  1-Tr(Q_v^2)/(Tr Q_v)^2 <=2[1-exp(-C M v^4)].                  (7)
+
+This proves a uniform small-deficit segment v=o(M^(-1/4)) of the
+original seam coupling interpolation. The running isotropic coupling
+is beyond this segment.
+
+There is an exact physical interpretation of its first coefficient.
+Take a gauge-invariant orthonormal spin-network basis psi_i for C_v,
+with psi_0=1. Its multiplier c_i(v) is the product of
+I_(ell+1)(v)/I_1(v) over edge representation labels ell. Set
+G_ij=<psi_i,T psi_j>. All orders obey the positive formula
+
+  1-Tr(Q_v^2)/(Tr Q_v)^2
+   = [sum_ij c_i c_j (G_ii G_jj-|G_ij|^2)]/[sum_i c_i G_ii]^2. (8)
+
+Expand the two traces and use the two-by-two Gram inequality.
+For N_s>=6 the first nonconstant multipliers are q(v)=(I_2/I_1)^4,
+on the unit fundamental elementary plaquette characters chi_p.
+A nontrivial spin network must have a closed nontrivial support,
+and there are no cycles shorter than four or five-edge cycles.
+At four edges the support is one elementary square, and the labels
+are identical by gauge invariance at its degree-two vertices.
+There is no cost-five network: edges carrying odd labels form an
+even-degree subgraph, which has even size at total length <=5
+because each possible cycle at this length is a four-cycle.
+The remaining multipliers are O(v^6) in operator norm by their
+small-v Bessel bounds. At fixed regulator and bulk, expansion of
+(8) is therefore
+
+  1-Tr(Q_v^2)/(Tr Q_v)^2
+    = 2 q(v) sum_p [G_pp/g-|G_0p|^2/g^2] + O_(T,N_s)(v^6).      (9)
+
+Each bracket is the actual open-bulk connected correlation of chi_p
+on its two ends, with endpoint probability density T(x,y)/g. It is
+nonnegative by the Gram inequality. Expression (9) controls the start
+of the interpolation. Equation (8) requires all spin-network channels
+at the physical coupling. No uniform control of that sum at v=b is
+given by the small-v expansion or the curvature susceptibility (4).
+
+6. Uniform electric representation control at the physical coupling
+
+The weak-seam expansion is unnecessary for bounding the representation
+sizes that occur at an actual interacting temporal cut. Allow possibly
+different positive seam couplings v_e and use the original positive
+trace probabilities p_i=c_i G_ii/Tr Q_v. At edge e let ell_e be the
+representation label in network i. In the original Wilson path let q_e
+be the actual temporal plaquette and A_e=Re q_e its scalar quaternion
+coordinate. For any real rapidities tau_e>=0 one has the exact identity
+
+ E_p product_e sinh((ell_e+1)tau_e)/[(ell_e+1)sinh(tau_e)]
+   = E_W product_e exp[v_e A_e(cosh(tau_e)-1)]
+                  sinc[v_e sqrt(1-A_e^2) sinh(tau_e)]
+   <= exp[sum_e v_e (cosh(tau_e)-1)],                           (10)
+
+where sinc(x)=sin(x)/x, with the continuous values taken at zero.
+E_W uses the original positive Wilson endpoint law, including all
+temporal transports. The right-hand expectation can have a signed
+integrand but its value is nonnegative by the left-hand expression.
+
+To derive (10), analytically extend the one-bond kinetic weight to
+SL(2,C) as exp[(v_e/2)Tr q]. Replace its argument by h w h^(-1) q,
+w=diag(exp(tau_e),exp(-tau_e)), and average independent Haar h
+on each edge. In the character expansion of the class weight,
+each ell is multiplied by Tr_ell(w)/(ell+1), by Schur averaging
+in the degree-ell symmetric tensor representation. The convergent
+expansion can be continued termwise on this compact family since
+the fixed-v coefficients have factorial tails and the continued
+character grows at most (ell+1)exp(ell tau_e). This proves the
+left side after the same kinetic trace decomposition. Alternatively,
+hwh^(-1)=cosh(tau_e)I+sinh(tau_e) n.dot.sigma with uniform unit
+vector n. Write q=A_e I+i B.dot.sigma. Then |B|^2=1-A_e^2 and
+the Fourier average of exp(i v_e sinh(tau_e) n.dot.B) is the sinc
+factor. Dividing by the original one-bond weight gives the right side.
+Bounding its absolute value proves the inequality. No change of path
+integration contour is used.
+
+Taking the second derivative on a single edge at the origin gives
+the original finite-Wilson relation
+
+ E_p [ell_e(ell_e+2)]
+       = 3v_e E_W[A_e] - v_e^2 E_W[1-A_e^2] <= 3v_e.             (11)
+
+In particular this is a bound for every edge, with no volume or
+period factor. For example at least a quarter of the integers
+-ell,-ell+2,...,ell are >=ell/2, so
+
+ P_p(ell_e>=J) <= 4 exp[v_e(cosh tau-1)-J tau/2], tau>=0.       (12)
+
+Optimizing gives an exponent of order J^2/v_e for J<=O(v_e) and
+of order J log(J/v_e) for J much larger than v_e.
+For the original beta=O(log(1/a)), a cutoff J=C_D log(1/a) pays
+any specified mesh power a^D after union over O(a^(-3)) spatial
+links, by choosing C_D sufficiently large (even tau=1 suffices).
+A simpler independent check is E_p product_e t_e^(ell_e)
+<=exp[sum_e v_e(t_e-1)], t_e>=1: compare the original path
+partition at v_e and t_ev_e. Before scalar normalization the
+kinetic multipliers are 2 I_(ell+1)(v_e)/v_e. Their ratios are
+at least t_e^ell by the positive Bessel series; the original
+positive path-integrand ratio is at most the stated exponential.
+
+Dropping all labels outside a cutoff in the positive rank-one sum
+Q_v=sum_i c_i |T^(1/2)psi_i><T^(1/2)psi_i| removes their probability
+mass times Tr Q_v. After renormalizing, the trace distance is <=twice
+that removed probability, and the absolute purity difference is <=four
+times it. This is a finite-dimensional electric cutoff for the
+original thermal purity to any prescribed mesh accuracy. The number,
+overlaps and propagation of the surviving networks are uncontrolled
+by the individual representation bounds (10)-(12).
+
+The lost data can be exhibited on a local SU(2) gauge-invariant
+subspace. Take fundamental plaquette loops in the (+x,+y) and
+(-x,+z) planes from a common vertex, with all eight edges carrying
+label one. They share exactly this vertex and have disjoint edges.
+The invariant space of four spin-one-half legs at the vertex has
+dimension two (couple a pair to spin zero or one). All other
+vertices have a unique degree-two intertwiner. There are two bounded
+orthonormal real spin networks psi_1,psi_2 with these exact labels,
+supported on contractible loops and neutral under the electric center.
+Every edgewise kinetic probe in (10) has the same eigenvalue on both.
+For P_j=|psi_j><psi_j| and P_0=|1><1| compare the physical operators
+
+    T_1=L P_0+t(P_1+P_2),              T_2=L P_0+2t P_1.
+
+For t>0 and sufficiently large L both kernels are strictly positive
+pointwise and positive semidefinite. For every set of edgewise seam
+couplings the unnormalized label trace weights agree, but if c is the
+common kinetic multiplier then the two purities differ by
+2t^2 c^2/(L+2tc)^2. These two kernels are examples on the actual
+gauge-invariant slice space, not claimed to arise from the Wilson
+bulk. They show specifically which SU(2) information even all the
+normalized and unnormalized edge-label measurements at one cut omit.
+
+7. A coupled Wilson curvature observable sees intertwiners
+
+At a spatial vertex x choose a subset A of its incident edge ends.
+For the following formula orient each such spatial link out of x,
+inverting an incoming link. Orient and base its temporal plaquette at
+x accordingly, and write q_e=A_e I+i B_e.dot.sigma. The B_e now belong
+to the same color frame. Let j_A be the total SU(2) spin of the selected
+edge ends in the coupled representation, with the dual action on links
+whose original orientation was reversed. Use the genuine cut density
+rho_cut=C_v^(1/2) T C_v^(1/2)/Tr Q_v. Its single-label probabilities
+agree with those in section 6.
+
+Rotate the initial end of every selected spatial link by the SAME
+h diag(exp(tau),exp(-tau)) h^(-1), and average over one common Haar h.
+In the ungauged kinetic convolution this is the diagonal rotation on
+these edge ends. The kinetic multipliers commute with all such end
+rotations. Its conjugacy average commutes with the Gauss action at
+x by invariance of Haar and with gauge transformations at all other
+vertices because they act at opposite link ends. Thus one may insert
+the average directly on the physical slice. Its spectral multiplier
+on total spin j_A is R_(2j_A)(tau), with R_ell from (10). In the
+positive path representation the same uniform unit vector multiplies
+every B_e. Performing its spherical integral gives exactly
+
+ Tr[rho_cut R_(2j_A)(tau)]
+    = E_W exp[(cosh(tau)-1) sum_(e in A) v_e A_e]
+                     sinc[sinh(tau) |sum_(e in A) v_e B_e|].     (13)
+
+The factorial kinetic tails justify the analytic evaluation as in
+(10). Equivalently one can first use real compact SU(2) rotations
+and then continue the finite-cut identity in their common angle.
+Differentiation at zero yields
+
+ Tr[rho_cut 4 j_A(j_A+1)]
+    = 3 sum_(e in A) v_e E_W A_e
+               - E_W |sum_(e in A) v_e B_e|^2.                   (14)
+
+Consequently for a pair of distinct incident ends e,f, with angular
+momenta J_e,J_f in this common frame, subtracting their individual
+relations (11) from (14) gives
+
+    Tr[rho_cut J_e.dot.J_f] = -(v_e v_f/4) E_W[B_e.dot.B_f].    (15)
+
+On the two-dimensional four-fundamental invariant space in section 6,
+a pair of legs has spin zero or one; (13) distinguishes their diagonal
+weights. With A the full star, Gauss invariance forces j_A=0 and (14)
+is an exact cancellation of the two terms on its right. This explicitly
+recovers some intertwiner data missing from the separate edge probes.
+It puts no time-decay estimate on these observables.
+
+Sources in this checkout: BoundaryInformationPurityAttack.txt for the
+one-seam formula and RectangularWilsonCoversAndPerronSources.txt for
+the original two-temperature estimate. No Lean result is claimed.

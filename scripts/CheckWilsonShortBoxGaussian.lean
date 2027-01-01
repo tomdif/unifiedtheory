@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonShortBoxGaussian
+
+#print axioms UnifiedTheory.Audit.WilsonShortBoxGaussian.good_intersection
+#print axioms UnifiedTheory.Audit.WilsonShortBoxGaussian.curl_error
+#print axioms UnifiedTheory.Audit.WilsonShortBoxGaussian.price_squares
+#print axioms UnifiedTheory.Audit.WilsonShortBoxGaussian.chart_volume
+#print axioms UnifiedTheory.Audit.WilsonShortBoxGaussian.determinant_exponents
+#print axioms UnifiedTheory.Audit.WilsonShortBoxGaussian.precision_exponents
+#print axioms UnifiedTheory.Audit.WilsonShortBoxGaussian.frequency_ratio
+#print axioms UnifiedTheory.Audit.WilsonShortBoxGaussian.ratio_deviation
+#print axioms UnifiedTheory.Audit.WilsonShortBoxGaussian.gaussian_cancellation
+#print axioms UnifiedTheory.Audit.WilsonShortBoxGaussian.comparison_clock
+#print axioms UnifiedTheory.Audit.WilsonShortBoxGaussian.scale_cost

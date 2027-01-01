@@ -1,0 +1,262 @@
+ACTUAL LOW-STATE TRANSPORT DECAY AND THE SURVIVING NEUTRAL CHANNEL
+
+STATUS
+The physical continuum Yang--Mills mass gap remains UNPROVED. This
+note tries a state-weighted route after the growing-block obstruction.
+It derives the exact block-variance identities, then proves an actual
+Wilson exponential transport estimate, including a low-state error.
+The estimate does not close the physical bound: a nonconstant neutral
+channel survives, identified explicitly below.
+
+Use the same bare four-dimensional SU2 Wilson law and unit-S3 metric:
+ mu=Z^-1 exp(-beta S) Haar, S=sum_p(1-Re H_p),
+ A=-Delta+beta grad S dot grad.
+All lattice sides are at least4. A is the auxiliary gradient generator,
+NOT the physical imaginary-time Hamiltonian. No Gaussian replacement,
+RG-generated action, or auxiliary-to-physical spectrum identification
+is assumed in this note. The construction remains granted.
+
+1. EXACT BLOCK VARIANCE IDENTITIES FOR A LOW EIGENFUNCTION
+Let P=P_B be the actual conditional expectation integrating a block B,
+and write F=f+h, f=PF, Ph=0. For an exterior link e define
+
+ C_e F=grad_e PF-P grad_e F
+       =-beta Cov_B(F,grad_e S).                        (1)
+
+Only boundary links have a nonzero response. Frames on exterior
+links are fixed product frames, so differentiation of the conditional
+normalizer proves (1) componentwise. Let C collect all exterior
+responses and set
+
+ D_B=E|grad_B F|^2,
+ V_out=E sum_(e outside B) Var_B(grad_e F).
+
+If AF=lambda F, orthogonality of f,h and integration by parts give
+
+ lambda ||f||^2=||df||^2-Re<df,C>,
+ lambda ||h||^2=D_B+V_out+||C||^2-Re<df,C>.             (2)
+
+Here df has only exterior components. Indeed P grad_out h=-C and
+P grad_out F=df-C. The first line is <f,AF>=<df,dF>.
+The second is <h,AF>=<dh,dF>; expanding the conditional means and
+variances gives exactly the displayed terms. Summing verifies
+
+ lambda ||F||^2=D_B+V_out+||df-C||^2.
+
+Thus the response cross term cannot be discarded as positive.
+The existing force-tail estimate is weighted by |dF|^2. In contrast,
+the elementary conditional bound on (1) is
+
+ |C_e F|^2 <= beta^2 Var_B(F)
+                         E_B|grad_e S-P grad_e S|^2.
+
+Its weight is conditional variance, not |dF|^2, so the earlier tail
+estimate does not directly apply to it.
+
+There is an exact way to express the missing input. For each exterior
+score component g_e=grad_e S-P grad_e S solve the fiber Poisson equation
+A_B u_e=g_e, P u_e=0. For finite blocks the smooth positive conditional
+density on a compact product manifold makes this well defined. Then
+
+ C_e F=-beta P <grad_B F,grad_B u_e>,
+ sum_e ||C_e F||^2 <= beta^2 E[a_B(exterior)|grad_B F|^2],
+ a_B=sum_(e,color) P|grad_B u_e,color|^2
+     =sum_(e,color) <g_e,color,A_B^-1 g_e,color>_B.      (3)
+
+Conditional Cauchy--Schwarz proves (3); its exterior-only weight can
+be moved through P. This is a specific block-score resolvent, not a
+bound supplied by the existing force moments. Bounding A_B^-1 by a
+worst-boundary inverse gap returns to the earlier obstructed route.
+Equations (2)-(3) are a diagnosis, not a new lower spectral bound.
+Follow-up: ProductBlockScoreResponse.txt handles independent-link
+blocks by keeping the source-link covariance vectors instead of
+collapsing them to the scalar trace a_B. This removes an artificial
+block-length factor and gives a volume-independent low-state response
+budget. It does not supply the missing interacting-block resolvent
+or a collective contraction estimate.
+
+2. EXACT INDEPENDENCE ALONG ONE STRAIGHT LATTICE LINE
+Take a nonwrapping straight path W from x to y=x+L e_0, of L positive
+direction-0 links, with 1<=L<N_0. No plaquette contains two of these
+links: the parallel direction-0 sides of a plaquette differ in a
+TRANSVERSE coordinate. Let I be this set of links.
+
+Conditional on every link outside I, the ACTUAL Wilson law on I is
+therefore a product of tilted Haar laws
+
+ dnu_e(U)=Z_e^-1 exp(beta s_e.U) dHaar(U), |s_e|<=6.    (4)
+
+All boundary plaquettes are retained in the six-staple vector s_e.
+Conditional independence here follows from the action's exact
+plaquette incidence; it is not an independence approximation.
+
+Let a(U)=Im H_p(x) and b(U)=Im H_q(y) for spatial plaquettes p,q
+in directions1,2,3. They do not use I, transform in the adjoint
+representation at x,y, and have norms at most1. Then
+
+ T_L(U)=a(U) . Ad(W(U)) b(U)                            (5)
+
+is gauge invariant, with |T_L|<=1. More general endpoint vectors with
+these properties obey the same estimates.
+
+3. THE ONE-LINK ADJOINT AVERAGE AND AN ELEMENTARY STRICT FACTOR
+Write k=beta|s| and q_*=s/|s| when s!=0. In (4), U=q_* V has the
+central density proportional to exp(k Re V). Character orthogonality,
+or the SU2 class-angle integral, gives
+
+ E D^(j)(U)=[I_(2j+1)(k)/I_1(k)] D^(j)(q_*).           (6)
+
+At k=0 nontrivial coefficients are zero. For j=1 (the adjoint) put
+c_1(k)=I_3(k)/I_1(k). This is the usual exact link-integration formula;
+no novelty is claimed for (6). For primary context see Kratochvila
+and de Forcrand, section4.2.1, in
+https://arxiv.org/html/hep-lat/0306011v2 . The Bessel recurrences used
+below are recorded in https://dlmf.nist.gov/10.29 . The argument here
+uses six staples in4D; numerical results of that paper are not imported.
+
+Here is a self-contained convenient upper bound. Let R(k)=I_2/I_1.
+The Bessel recurrences yield
+
+ c_1=1-4R/k,  R'=1-3R/k-R^2.
+
+The function b(k)=k/(k+4) is a strict lower comparison solution:
+
+ [1-3b/k-b^2]-b'=5k/(k+4)^2>0.
+
+At small positive k, R=k/4+O(k^3), whereas
+b=k/4-k^2/16+O(k^3). A first-crossing argument therefore gives
+R(k)>=k/(k+4) for every k>=0. Consequently
+
+ 0<=c_1(k)<=k/(k+4)<=rho_beta:=3beta/(3beta+2)<1.       (7)
+
+For beta=0 set rho_beta=0. Nonnegativity follows from the positive
+series for I_3. We need no monotonicity assumption on the ratio.
+
+4. AN EXPONENTIAL BOUND UNDER THE ACTUAL WILSON LAW
+Let P_I be conditional expectation on the complement of the path.
+All s_e and endpoint vectors are fixed on each fiber. Independence
+in (4) and ordered matrix multiplication give exactly
+
+ P_I T_L = [product_(e in I)c_1(beta|s_e|)]
+                       a . [product_(e in I)Ad(q_*e)] b.
+
+Thus, pointwise in the exterior,
+
+ |P_I T_L|<=rho_beta^L,
+ |E_mu T_L|<=rho_beta^L=exp(-m_line(beta)*L),
+ m_line(beta)=log(1+2/(3beta))>0.                      (8)
+
+The zero-staple case is handled by c_1(0)=0; q_* can be chosen
+arbitrarily there. This is a genuine exponential estimate at every
+finite beta. Its observable contains a path whose support grows with
+L. It is not the vacuum-subtracted two-point function of two fixed
+local neutral observables. The distinction is tested below.
+
+5. THE ESTIMATE SURVIVES AN ACTUAL LOW-STATE WEIGHT, WITH AN ERROR
+Every one-link law (4) has scalar gradient Poincare gap at least3;
+MixedWardGap.txt section3 contains the direct S3 proof, valid at all k.
+Tensorization applies on this fiber because it is an actual product.
+There is no factor L in its Poincare constant. Hence for ANY smooth F,
+
+ ||F-P_I F||^2 <=(1/3) E_mu sum_(e in I)|grad_e F|^2.
+
+Define lambda_F=E|dF|^2/||F||^2 for F!=0. With f=P_I F and h=F-f,
+we have ||h||/||F||<=sqrt(lambda_F/3). Also
+
+ || |F|^2-|f|^2 ||_1
+ <=||h||_2 (||F||_2+||f||_2)<=2||h||_2||F||_2.
+
+Since |T_L|<=1 and |P_I T_L|<=rho_beta^L,
+
+ | E_mu[|F|^2 T_L] |/||F||^2
+ <=rho_beta^L+2 sqrt(lambda_F/3).                     (9)
+
+This includes any exact eigenfunction AF=lambda F with
+lambda_F=lambda and, more generally, any low scalar Rayleigh state.
+Unlike the earlier force-tail theorem, exact eigenfunction status
+is not needed for (9). The state weight is |F|^2, not |dF|^2.
+No replacement of the Wilson marginal or independence of F and the
+path has been used. Its nonzero error floor is retained explicitly.
+
+This estimate also cannot simply be reweighted by |dF|^2. For a path
+not containing link e, conditional Poincare applied to components of
+omega_e=d_e F instead uses sum_(f in I)||nabla_f omega_e||^2. The
+available low-eigenform estimate in GradientForceControl.txt bounds
+the total mixed derivative budget by (lambda-2+15beta)||omega||^2.
+This is a beta-scale bound, not a lambda-scale bound. It does not make
+the analogous gradient-weight projection error small at weak coupling.
+
+6. TESTING WHETHER THE DECAY REACHES THE NEUTRAL SECTOR
+The tensor product of two adjoint transports has a singlet component
+on which EVERY Ad(U) tensor Ad(U) acts as the identity. This local
+color singlet must not be identified with the global vacuum vector.
+
+An explicit identity makes the surviving quantity visible. For vectors
+a,b and rotation R put
+
+ A_a=a a^T-(|a|^2/3)I, A_b=b b^T-(|b|^2/3)I.
+Then
+
+ (a.Rb)^2 = |a|^2|b|^2/3 + <A_a,R A_b R^T>_HS.       (10)
+
+The second term is spin2, of absolute value at most
+(2/3)|a|^2|b|^2. Its conditional coefficient in (6) is
+c_2(k)=I_5(k)/I_1(k). The recurrence
+I_3-I_5=8I_4/k>0 gives 0<=c_2<=c_1<=rho_beta.
+
+Consequently the ACTUAL conditional formula is
+
+ P_I T_L^2 = |a|^2|b|^2/3
+    +[product_e c_2(beta|s_e|)]
+       <A_a,Ad(W_*) A_b Ad(W_*)^T>_HS,                (11)
+
+where W_*=product_e q_*e. In particular
+
+ |E_mu T_L^2-(1/3)E_mu(|a|^2|b|^2)|
+ <=(2/3)rho_beta^L.                                  (12)
+
+The same projection argument as in section5, now for the observable
+T_L^2-|a|^2|b|^2/3 whose norm is at most2/3, proves
+
+ |E_[|F|^2 mu/||F||^2](T_L^2-|a|^2|b|^2/3)|
+ <=(2/3)[rho_beta^L+2 sqrt(lambda_F/3)].               (13)
+
+Thus the surviving channel is not a hypothetical loss in our upper
+bound. It is exactly the neutral amplitude product |a|^2|b|^2/3.
+For plaquette endpoints, |a|^2=1-(Re H_p)^2 is a nonconstant local
+gauge-invariant observable. Conditional integration of the intervening
+line leaves it unchanged. Subtracting disconnected expectations in
+(12) leaves
+
+ E T_L^2-(1/3)E|a|^2 E|b|^2
+  =(1/3)Cov_mu(|a|^2,|b|^2)+O(rho_beta^L).            (14)
+
+No exponential estimate on this covariance has been proved. Vacuum
+subtraction removes a constant, not the nonconstant centered field
+|a|^2-E|a|^2. The line-only projection even fixes that centered field
+exactly, since its links lie outside I. This is not a counterexample
+to a global low-state gap; it shows why the tested line contraction
+does not establish that gap.
+
+7. WHAT HAS AND HAS NOT ADVANCED
+Equations (8),(9),(12),(13) give exact-law exponential transport
+control and a volume-independent extension to low-state weights.
+They use a genuinely independent conditional subset without imposing
+arbitrary additional pinnings on the model. They do not give the
+common-rate heat bound for a dense family of physical excited states.
+
+The attempted extension isolates an explicit remaining neutral
+covariance rather than proving it small. A next argument would have
+to control these amplitude correlations (and a sufficiently rich
+neutral observable family), or bound the score resolvent in (3)
+under its actual state weight. Inferring either from (8) alone would
+be circular or would confuse a static-line sector with the vacuum
+sector. Renormalizing a line also changes its normalization, so its
+bare rate cannot be carried into the continuum without that accounting.
+
+Verification: probe_yang_mills_low_state_transport.py checks tilted
+Haar adjoint/spin2 averages by independent quadrature, the comparison
+ODE algebra, full Wilson line factorization, ordered conditional
+transport products, the state-projection estimate, and the singlet
+identity. Those checks are supplemental to the proofs above. No
+physical mass gap, Wilson low eigenfunction, or Lean proof is claimed.

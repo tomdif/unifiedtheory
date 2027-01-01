@@ -1,0 +1,21 @@
+import UnifiedTheory.Audit.WilsonDisclosureEstimates
+
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.meet_missing
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.balanced_lower
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.residual_drops
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.early_step
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.late_step
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.residual_bound
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.charge_of_selected
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.telescope_cost
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.lift_cutoff
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.site_retained
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.copied_log
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.patch_loss
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.propagation_threshold
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.box_fit
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.local_erosion
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.zero_mass_ceiling
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.small_mass_ceiling
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.linear_deficit
+#print axioms UnifiedTheory.Audit.WilsonDisclosureEstimates.bounded_witness

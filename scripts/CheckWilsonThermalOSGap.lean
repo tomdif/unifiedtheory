@@ -1,0 +1,31 @@
+import UnifiedTheory.Clay.YangMills.WilsonThermalOSGap
+
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.weight_nonneg
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.row_nonneg
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.rest_nonneg
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.corr_nonneg
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.split
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.rest_le
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.tail_nonneg
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.part_eq
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.tail_of_part
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.eigen_le
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.extend_tail
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.weighted_sq
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.rest_sq
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.vac_sq
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.row_vac
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.flat
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.midpoint
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.Slice.comparison
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.decay_of_trace
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.diagonal_eq
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.diagonal_shift
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.antitone_diagonal
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.iterate_diagonal
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.diagonalDecay_of_trace
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.spectralRequirements_of_trace
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.cutoff_eq
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.cutoff_limit
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.gap_of_cutoffs
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalOSGap.exists_wilson_limit_with_gap

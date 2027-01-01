@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonFirstStepBounds
+
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.pure_gauge_removal
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.phase_pair
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.generator_shift
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.residual_to_solution
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.product_trace
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.alternating_lift
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.pin_interpolation
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.first_grid_totals
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.second_grid_totals
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.first_trapezoid
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.second_trapezoid
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.scalar_obstruction
+#print axioms UnifiedTheory.Audit.WilsonFirstStepBounds.first_step_transient

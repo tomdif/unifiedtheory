@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonOrderTreeBounds
+
+#print axioms UnifiedTheory.Audit.WilsonOrderTreeBounds.size_bound
+#print axioms UnifiedTheory.Audit.WilsonOrderTreeBounds.order_linear
+#print axioms UnifiedTheory.Audit.WilsonOrderTreeBounds.contraction_rank
+#print axioms UnifiedTheory.Audit.WilsonOrderTreeBounds.gauge_rank
+#print axioms UnifiedTheory.Audit.WilsonOrderTreeBounds.price_rank
+#print axioms UnifiedTheory.Audit.WilsonOrderTreeBounds.product_rank
+#print axioms UnifiedTheory.Audit.WilsonOrderTreeBounds.product_radius
+#print axioms UnifiedTheory.Audit.WilsonOrderTreeBounds.exponent_allowance
+#print axioms UnifiedTheory.Audit.WilsonOrderTreeBounds.single_mark_chain
+#print axioms UnifiedTheory.Audit.WilsonOrderTreeBounds.mark_log_budget

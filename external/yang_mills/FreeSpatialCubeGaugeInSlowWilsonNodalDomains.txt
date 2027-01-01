@@ -1,0 +1,226 @@
+Free spatial cube gauges under the actual killed Wilson law
+19 November 2026. Conditional on the quantitative local Wilson Ward and
+pressure estimates cited below. This is a finite-regulator analysis.
+
+1. Result and scope
+
+Use the homogeneous SU(2) spatial torus, stationary physical Perron
+transfer M=exp(-aH), stationary measure pi and aligned weak trajectory
+of LocalMagneticWilsonAlgebraInEverySlowState.txt. There must be room
+on the spatial torus for its microscopic Ward boxes, with its stated
+finite-volume pressure error. Let D be a gauge-invariant cut domain,
+r_D the Perron value of 1_D M 1_D and g_D its positive unit eigenvector
+in L2(pi), extended by zero off D. Write e_D=-log r_D. The one-cut law
+of the stationary killed process Q_D is g_D^2 pi. The spatial density
+in the original Haar convention is |h g_D|^2, h the ordinary Perron
+function. Assume e_D=o(b^(-k)) for each fixed k, uniformly over the
+domains being compared. This includes e_D<=C a^delta for fixed
+delta>0 and b comparable to log(1/a). Use an embedded open cubical
+graph B with ell intervals in each spatial direction, all its vertices,
+and all oriented edges joining them.
+
+There is a single measurable gauge on B, depending only on its cut
+links, such that for each preassigned set S of its edges,
+
+   b E_QD sum_(e in S) angle(U_e^g,I)^2 <= C |S|                   (1)
+
+uniformly for ell<=b^eta, eta<1/720 fixed. Section 5 gives the
+improvement eta<1/360 using the explicit compact-stencil L2 Ward
+estimate. In particular ell=floor(b^(1/1000)) is within the range
+of the elementary proof. Constants are independent of placement,
+the number of tested links and the individual bank under the stated
+uniform hypotheses. The gauge is FREE on all cube boundary vertices.
+Prescribing incompatible exterior frames can give large link angles
+even on a flat field. No gain for such prescribed frames is asserted.
+
+2. The quantitative covariance used on the killed cut
+
+Let R=floor(b^(1/16)) and delta_b=b^(-1/240)(log b)^(1/4).
+For a spatial plaquette p use P_x, the coordinate path from the
+cube root to its base x (traverse the three coordinates in order).
+Let B_p=sqrt(b) Ad(P_x) Im(U_p), with the positively oriented
+plaquette based at x. The needed estimate for each pair of faces
+and color components is
+
+ E_QD B_p^i B_q^j = delta_ij Pi(p,q)+O(delta_b).                    (2)
+
+Pi is the infinite-four-lattice l2 orthogonal projection on exact
+two-forms, restricted in both indices to the spatial cube faces in
+one slice. In particular this restricted matrix has norm at most one.
+The error is uniform entry by entry, not an error in operator norm
+for the entire cube. All fixed moments of sqrt(b) angle(U_p,I) used
+below are bounded uniformly.
+
+Here is how to apply the original input at a growing diameter. For
+e_D>0 take the spectral projection onto aH<=sqrt(e_D) and write w
+for the normalized projection of g_D. Since
+<g_D,M g_D>=r_D, spectral calculus gives
+
+ ||1_(aH>sqrt(e_D)) g_D||^2 <= (1-exp(-e_D))/(1-exp(-sqrt(e_D))).
+
+Hence ||g_D-w||=O(e_D^(1/4)). For e_D=0 take w=g_D. Comparing two
+normalized densities against any bounded multiplication mark costs
+at most twice the norm difference times the mark supremum. Every
+fixed-degree product here is bounded by a fixed power of b. All
+such transfers therefore cost less than any prescribed inverse power
+of b under the stated bank assumption.
+
+Sections 2-3 of LocalMagneticWilsonAlgebraInEverySlowState.txt give
+quantitative common-root moment estimates for any fixed-degree tuple
+in a chart of diameter O(R), uniformly over normalized states with
+aE_b superpolynomially small in b. Use E_b=sqrt(e_D)/a. In the
+notation there apply the estimates under |w(X_D')|^2 dP_stat at
+a time D' outside the Ward box, O(R) ticks away. To return to the
+actual time-zero cut against a mark bounded by b^k, the error is
+at most C b^k sqrt(R aE_b), since
+||w(X_0)-w(X_D')||_2<=sqrt(2|D'|aE_b). Single-face angle moments
+follow from the local plaquette price estimates and
+angle(U,I)^2<=C(1-Re U). The degree-two case of the Ward moment
+recursion following (5) in that note gives precisely (2). Coordinate
+paths and their detours are among the paths in this estimate, of
+length O(R) with O(R^2) filling frames. Nothing here assigns a
+quantitative rate to the separate qualitative fixed-graph total
+variation theorem. The finite collection in each use of (2) is a
+PAIR of faces; growth in the later sum is charged explicitly.
+
+3. A bounded inverse-curl row at every edge of an open cube
+
+Use unweighted real cubical cochains on B, with coboundaries d_0,d_1
+and their adjoints in counting measure. Put L=d_1^+ (Moore-Penrose
+inverse from faces to edges, zero on the orthogonal complement of
+im d_1). Contractibility gives ker d_1=im d_0. On the orthogonal
+complement of gradients the Hodge one-Laplacian
+Delta_1=d_0 d_0^*+d_1^* d_1 equals d_1^* d_1. In particular
+LL^*<=Delta_1^(-1); the cube has no harmonic one-form.
+The rows satisfy
+
+         ||L_(e,.)||_2 <= C,    ||L_(e,.)||_1 <= C ell^(3/2).      (3)
+
+For details put n=ell+1. On the one-dimensional path the vertex
+Laplacian has the orthonormal cosine eigenfunctions on the n vertices
+with eigenvalues 4 sin^2(pi k/(2n)), k=0,...,n-1. The edge Laplacian
+has the sine singular partners at k=1,...,n-1 on its n-1 edges.
+They follow by differencing cos(pi k(x+1/2)/n); the edge partners
+are proportional to sin(pi k(x+1)/n). All normalized entries are
+bounded by sqrt(2/n). The Cartesian product cochain differential
+with its usual orientation signs has Hodge Laplacian the sum of
+the three individual Laplacians: mixed summands cancel between
+dd^* and d^*d. For an edge orientation this gives the sine factor
+in that direction and cosine factors in the other two. The squared
+entry of each normalized product eigenvector is <=8/n^3 and its
+eigenvalue >=c|k|^2/n^2, with k nonzero. Thus each diagonal entry
+of Delta_1^(-1) is <=(C/n)sum_(0<|k|<=2n)|k|^(-2)<=C, by radial
+shell counting in three dimensions. This proves the first bound in
+(3); the cube has O(ell^3) faces, giving the second. The same spectrum
+gives ||d_0^+||<=C ell for the mean-zero choice of vertex potential.
+
+From (2) and (3), in each color and then summing the three colors,
+
+                 E_QD |(L B)_e|^2 <= C(1+delta_b ell^3).           (4)
+
+Indeed the main quadratic form is at most ||L_(e,.)||_2^2 and the
+entrywise absolute error sums to C delta_b ||L_(e,.)||_1^2. This
+proves (4) separately at every edge, including boundary edges.
+
+4. Returning from linear curl to the compact Wilson links
+
+First set the coordinate tree links to identity by the gauge P_x.
+Write U_e^T=P_x U_e P_y^(-1) for e=(x,y), and A_e=sqrt(b) log U_e^T
+in principal quaternion coordinates. Fix a measurable choice on the
+cut locus. Moving one edge through the later coordinate segments
+in the path from the root uses at most 2 ell elementary plaquette
+swaps; the remaining adjacent inverse links cancel. Thus each
+U_e^T is a product of at most 2 ell conjugated plaquettes or their
+inverses. Bi-invariance, triangle inequality and the moments in
+section 2 give ||A_e||_(L^k(Q_D))<=C_k ell at every fixed k needed.
+The tree-gauge plaquette based at x is P_x U_p P_x^(-1), so its
+scaled imaginary part is precisely B_p in (2).
+
+For skew quaternions v_j the path product of exp(t v_j) has second
+derivative bounded in chord norm by (sum |v_j|)^2 for 0<=t<=1,
+by unitarity and the product rule. Taylor's formula for the four
+signed edge logarithms around a face then gives
+
+          ||(d_1 A)_p - B_p||_(L^2(Q_D)) <= C ell^2/sqrt(b).
+
+There is no restriction to a high-probability chart. In particular
+||(L(d_1 A-B))_e||_2<=C ell^(7/2)/sqrt(b) by (3).
+Decompose A=L d_1 A+d_0 phi, choosing phi=d_0^+ A of mean zero.
+The SVD of d_0 and the pointwise bounds on A give
+
+   ||phi_x||_(L^4(Q_D)) <= C ell (sum_e ||A_e||_(L^4)^2)^(1/2)
+                         <= C ell^(7/2).
+
+Use the additional vertex gauge exp(phi_x/sqrt(b)). The link after
+both gauge changes is the product of exponentials with first-order
+sum (phi_x+A_e-phi_y)/sqrt(b)=(L d_1 A)_e/sqrt(b). The same global
+second-derivative bound and angle<=pi chord/2 on SU(2) give
+
+ b E_QD angle(U_e^g,I)^2 <= C [1+delta_b ell^3+ell^14/b].          (5)
+
+The ell^7/b curl error is included in ell^14/b for ell>=1. This
+calculation uses one gauge for all edges and all subsets S, and no
+independence between the bank law and the gauge choice. Equation (5)
+proves (1) when eta<1/720. Counts of vertices, edges, and intervals
+only change absolute constants. The argument works pointwise in the
+placement of the cube inside the torus.
+
+5. Optional improvement using the Ward test before summing
+
+One may use the pre-summation L2 comparison (5) from section 3 of
+LocalMagneticWilsonAlgebraInEverySlowState.txt under the shifted
+P_g law of section 2 above. For a row w_p=L_(e,p) (fixed, zero on
+all other four-lattice faces), write h=sum_p w_p h_p=d eta, with
+h_p the compact exact stencil used there and explicitly defined in
+GrowingDistanceNeutralPlaquetteEstimate.txt, section 2, (5). Working
+in one common root for the diameter-O(R) neighborhood of every
+stencil, triangle inequality gives for each color
+
+           ||B(w)-B(h)||_2 <= C delta_b ||w||_1.
+
+In Fourier space h=Pi[1-(I-Delta_4/16)^R]w is a contraction on l2
+and ||eta||_1+||h||_1<=CR||w||_1 by the explicit stencil. Apply
+the exact-form Ward identity (4) of the growing-distance note with
+f=B(h): its constant derivative yields ||h||_2^2 and its error
+is at most C R^2 ||eta||_1 ||h||_1/sqrt(b). The proof for the
+shifted P_g law uses its local moment bounds as in section 3 of the
+low-state note, with no derivative acting on the exterior state.
+Summing coefficients by triangle costs exactly the displayed l1
+factors, even with many faces. It follows that
+
+        ||B(w)||_2 <= ||w||_2+C(delta_b+R^2/b^(1/4))||w||_1.
+
+The switch back to the killed time-zero cut for B(w)^2 costs less
+than any prescribed inverse power by section 2, since its supremum
+is <=Cb||w||_1^2 and ell grows polynomially in b. Thus the term
+1+delta_b ell^3 in (5) may be replaced by
+C[1+(delta_b+R^2/b^(1/4))ell^(3/2)]^2. With R=floor(b^(1/16))
+and (3) this proves the claimed eta<1/360 range. No continuum
+scale or macroscopic box limit is asserted.
+
+6. Edges in a surface, a disjoint family, and the one-face obstruction
+
+Summing (5) over just the O(ell^2) links in a chosen face gives
+O(ell^2/b) at the same ranges. For vertex-disjoint cubes, choose the
+gauge in each and extend it by identity on the remaining vertices.
+The expected sum of angle squares over any designated edges INTERNAL
+to these cubes is then <=C times their total number divided by b.
+No conditioning on the values of the cube boundary vertices or
+spatial independence between cubes enters. Crossing edges outside
+the designated sets are uncontrolled. The expectation is over the
+bank law for deterministic subsets; a bank-adaptively selected
+subset requires a separate weighting bound.
+
+The weaker face-price estimate (2) in
+ConfinedWilsonPathsAndLocalNodalPartitions.txt alone cannot prove (1).
+On an open cube take U_2(x)=exp(i x_1/sqrt(b)), all other links I.
+All face prices are O(1/b). On each of order ell planes parallel to
+the 12-plane, take order ell concentric edge-disjoint square loops
+with sides between ell/3 and 2ell/3 (integer sides of like parity).
+For ell^2/sqrt(b)<=1 each loop has angle at least c ell^2/sqrt(b).
+In every gauge its edge-angle squares sum to at least c ell^3/b by
+the triangle inequality and Cauchy-Schwarz. Summing the disjoint
+loops forces at least c ell^5/b on the whole cube. This deterministic
+field is not claimed to be a typical low-cost killed bank. The
+quantitative Ward control in sections 2-5 is what improves the
+dependence on ell in the actual bank expectation.

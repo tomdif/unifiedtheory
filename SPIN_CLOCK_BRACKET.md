@@ -373,3 +373,117 @@ The integrated repository build passes all 8,952 jobs. The previous
 OPENBLAS_NUM_THREADS=1 python3 -W error::RuntimeWarning scripts/spin_clock_bracket_audit.py
 lake env lean UnifiedTheory/Audit/KFCausalSpinClockBracket.lean
 ```
+
+## 8. Restoring the original mobile quintet
+
+Restore the positive exchange on every neighboring pair,
+\[
+ T_{rs}=t\sum_\alpha(b^\dagger_{r\alpha}-b^\dagger_{s\alpha})
+                         (b_{r\alpha}-b_{s\alpha}).
+\]
+Its exact one-quintet restriction is \(K=\mu I+tL\), with the unscaled positive graph Laplacian \(L\). Write the traceless part of the matter coupling in (3) as \(g\sum_s N_sX_s^\alpha O_s^\alpha\), with \(O_s^\alpha=E_\alpha^{ij}(D_iQ)_s(D_jQ)_s/2\). The singlet-trace transition can also be retained. Project onto a specified quintet polarization for the following bond calculation. [Original microscopic Hamiltonian, Eq. (7)](MICROSCOPIC_SPIN_TWO_SEED.md)
+
+Let the bond lapse be \(\theta N_r+(1-\theta)N_s\). Evaluate the antisymmetrized mixed commutator on the spin vacuum, between identical real scalar wavefunctions. Write \(o_s=\langle O_s^\alpha\rangle\) and \(w_{rs}=N_rM_s-M_rN_s\). Its one-quintet output on this bond is exactly
+\[
+ g t\,w_{rs}(|s,\alpha\rangle-|r,\alpha\rangle)
+          [(1-\theta)o_r+\theta o_s].
+\]
+Indeed \(T_{rs}X_r^\alpha\Omega=t(|r,\alpha\rangle-|s,\alpha\rangle)\), while \(T_{rs}\Omega=0\). The onsite energies cancel between the two lapse orders. Gravity alone annihilates the vacuum. In the matter commutator the scalar kinetic-gradient terms have zero expectation in a real wavefunction because their anticommutators of one momentum with one coordinate are odd under time reversal. Two spin transitions have even occupation parity and cannot reach a single quintet. In particular the noncommuting components of the hard-core frame do not contribute to this matrix element. Distinct-site scalar potentials commute, and at each one site the two lapses multiply the same potential.
+
+Take \(N=1\), \(M_s=e^{iqx_s}\) and a constant anisotropic scalar stress. Sines and cosines give real lapse experiments. A spatial average of real displaced field packets with translated sinusoidal means realizes this stress on a periodic axis. For every choice of the bond-lapse fractions, the mixed output is \(t\lambda(q)\) times the vacuum-to-one matrix element of the matter port itself, with \(\lambda(q)=4\sum_j\sin^2(aq_j/2)\). Changing the scalar stress changes this result while keeping its mean canonical spatial momentum zero. A purely geometric spatial generator has the same expectation in the two scalar preparations. This rules out the sum of that generator and the usual matter momentum as the complete bracket for these microscopic ports.
+
+At fixed physical volume \(V\), with measure \(a^3\) in the matter coupling, the normalized one-particle matrix element of the port is \(g_a o\sqrt V\,a^{3/2}\). The same factor multiplies the mixed output. When \(t_a a^2\to D>0\) their ratio tends to \(D|q|^2\). An absolute continuum obstruction requires a finite nonzero normalized frame vertex. For fixed bounded \(g_a\) on these single cells both matrix elements tend to zero. This calculation supplies no finite vertex in that limit.
+
+### What can be changed by assigning a different local clock
+
+Allow arbitrary self-adjoint gravitational lapse assignments for which the spin vacuum is an eigenvector. Let \(K_M\) denote the compression onto the one-particle readout after subtracting its vacuum eigenvalue. For the onsite matter transition and \(N=1\), cancellation on all elastic stress profiles would require
+\[
+                 K_M o = K M o
+\]
+where \(M\) multiplies site amplitudes. The scalar experiments can test all real profiles on an odd periodic axis. The centered derivative has image \(\mathbf1^\perp\) there. Differences from the undisplaced real Gaussian give the squared profiles \((D\phi)^2\). Their linear span contains the squares of every \(e_i-e_j\) and hence all site profiles on at least three sites. For the six-component coframe, an axis gradient excites a fixed vector of trace and quintet components. Compress onto that same unit vector on input and output. Its hopping coefficient is \(t\) times the nonzero squared quintet fraction, and its onsite energy is a constant. The argument also permits other lapse assignments to mix polarizations before this compression.
+
+The exact minimum of \(\|KM-K_M\|\) over Hermitian matrices \(K_M\) is \(\|[K,M]\|/2\), attained at \(\{K,M\}/2\). Taking the skew-Hermitian part proves the lower bound. For the symmetrically weighted exchange, adding \(t\sum_s(LM)_s b_s^\dagger b_s\) to the normal generator cancels the *constant*-stress signal while leaving the uniform Hamiltonian fixed. Half that addition gives the norm-minimizing assignment. Either leaves a nonzero mixed signal on some profiles when \([K,M]\ne0\). This tests improvements of the gravity density while holding the onsite matter readout fixed.
+
+### A filtered frame that cancels the projected mixed bracket
+
+For \(\mu>0\) replace the one-particle readout by \(WMo\), where \(W\) is an invertible translation-invariant filter. Cancellation with a uniform first lapse for every profile forces \(K_M=KWM W^{-1}\). Self-adjointness for every real diagonal \(M\) is equivalent to \(W^\dagger K W\) commuting with every such \(M\). It must be diagonal, and translation invariance makes it a scalar. For a single polarization, a positive translation-invariant filter that preserves constant fields is consequently fixed:
+\[
+ W=\sqrt\mu\,K^{-1/2},\qquad K_N=K^{1/2} N K^{1/2},\qquad
+ K_N W M-K_M W N=0 .
+\]
+A general invertible filter retains a right unitary factor. The displayed positive choice cancels the vacuum-to-one mixed term for every pair of lapses and every stress profile, including nonuniform ones.
+
+This assignment has an explicit realization on the original spins. In each mobile polarization take \(B_y=\sum_x(K^{1/2})_{yx}b_x\), assign \(\sum_y N_y B_y^\dagger B_y\) to the gravity clock, and replace the matter transition at \(y\) by \(\sum_x W_{xy}X_x\). The uniform Hamiltonian \(\sum_y B_y^\dagger B_y=b^\dagger Kb\) is exactly the original onsite and exchange Hamiltonian in the mobile sector, including hard-core occupations. Inactive-sector penalties can retain their onsite assignments. The positive heat-kernel integral for \(K^{-1/2}\) gives entrywise nonnegative weights with each row summing to one. Thus averaging a uniformly positive bounded stiffness in this way preserves its lower bound. An immobile trace mode can retain the identity filter.
+
+The new lapse densities and matter port generally have infinite spatial support. On the infinite lattice a scalar finite-range filter would require its Laurent symbol to obey \(w^* K w=\mathrm{const}\), which would make the nonconstant nearest-neighbor Laplacian plus mass a Laurent-polynomial unit. Only nonzero monomials are units. For fixed positive gap the matrix kernels have exponential tails, as also follows from analyticity of their symbols in a strip. When \(t_a a^2\to D\), their long-wavelength length scale is \(\sqrt{D/\mu}\). At zero gap the constant mode makes the inverse singular. For the hard-core spin algebra the exact cancellation shown above is restricted to the vacuum transition. An occupied orthogonal quintet already gives a finite residual on one bond. Full spatial covariance, the matter-only bracket of the filtered coframe, and closure on a physical interacting state remain open.
+
+The independent test uses the original 256-dimensional eight-spin bond and all six coframe components, two three-dimensional scalar gradient stencils, uniform and nonuniform stress, and five choices of lapse sharing. A single quadratic field insertion on a displaced Gaussian uses at most two oscillator excitations, which suffice to evaluate its elastic product with a second insertion. The largest mixed-matrix error was \(2.8\times10^{-17}\). The matter-only and gravity-only matrix elements were below \(1.4\times10^{-17}\). [Mixed bracket and filtered-frame checks](scripts/tensor_spin_clock_mixed_hopping.py)
+
+### Occupied cells and a volume-uniform error estimate
+
+The occupied-state defect has an algebraic origin. On the two-site mobile space the dressed remote transitions have the form \(Y_2^\alpha=vX_1^\alpha+uX_2^\alpha\), where \(u,v>0\) and \(u\ne v\) for \(t>0\). For distinct polarizations \([X^\beta,[X^\beta,X^\alpha]]=X^\alpha\). The corresponding double commutator of remote transitions yields \(v^3X_1^\alpha+u^3X_2^\alpha\). These two combinations span both local transitions. If the matter experiment can vary every polarization and site's stress independently, exact mixed cancellation on all states would require each normal density to commute with all transitions at the other port. It would then commute with all local transitions on both cells. Those transitions generate the full matrix algebra on each vacuum-plus-quintet space, as is seen by multiplying transitions of distinct flavors to obtain matrix units. Both normal densities would be scalar there, contrary to the observed hopping. On the stated eight-spin test the chosen dressed generators gave a mixed norm of \(1.0\times10^{-16}\) on the vacuum and \(0.04695\) on one occupied orthogonal polarization.
+
+There is a controlled low-occupation limit. At each site use \(R\) permutation-symmetric active copies and \(b_{x\alpha}=R^{-1/2}\sum_j b^{(j)}_{x\alpha}\). For mobile flavor indices \(\alpha,\beta\) write
+\[
+ [b_{x\alpha},b^\dagger_{x\beta}]
+    =\delta_{\alpha\beta}-F_{x,\alpha\beta}/R,\qquad
+ F_{x,\alpha\beta}=\delta_{\alpha\beta}n_x+
+       \sum_j |\beta\rangle_j\langle\alpha|_j .
+\]
+Let \(P_{\le n}\) project onto at most \(n\) excitations across the graph. In each local occupation sector the matrix-unit sum has norm at most \(n_x\). Hence \(\sum_x\|F_x\psi\|^2\le4n^2\|\psi\|^2\). Also \(\sum_x b_{x\alpha}^\dagger b_{x\alpha}\le\sum_x n_x\). In the symmetric occupation basis a lowering has coefficient \(\sqrt{n_{x\alpha}(R-n_x+1)/R}\).
+
+Put \(A=K^{1/2}\), \(\ell_A=\max_x\sum_y|A_{yx}|\) and \(w_{yz}=N_yM_z-M_yN_z\). Write \(P_{\rm m}\) for a matter input domain with \(O_*=\sup_{z,\beta}\|O_z^\beta P_{\rm m}\|<\infty\); the norm retains all output states. The scalar test with prescribed elastic stress can instead use \(O_*=\sup|o_z^\beta|\). The creation part of the residual for each pair of flavors has, up to sign and \(g/R\), the form \(\sum_{s,x}b_s^\dagger D_{sx}F_x\), with
+\[
+ D_{sx}=\sum_{y,z}A_{ys}A_{yx}W_{xz}w_{yz}O_z^\beta .
+\]
+Both the row sum and column sum of \(\|D_{sx}P_{\rm m}\|\) are at most \(\ell_A^2\|w\|_\infty O_*\), since \(W\) is nonnegative and stochastic. The block Schur bound controls this middle matrix. Creation synthesis on spin-number \(\le n\) has norm at most \(\sqrt{n+1}\) by the adjoint of lowering analysis. Apply these estimates in the reverse order for the annihilation term, which lowers the total spin number before the \(F\) synthesis. For \(f\) mobile polarizations the entire antisymmetrized mixed commutator obeys
+\[
+ \|B_{\rm mix}(P_{\le n}\otimes P_{\rm m})\|
+ \le {2|g| f^2\over R}\ell_A^2\|w\|_\infty O_*
+        \big[n\sqrt{n+1}+(n-1)_+\sqrt n\big] .
+\]
+The central term cancels exactly. On a graph of maximum degree \(z\), \(\ell_A\le2\sqrt{\mu+zt}-\sqrt\mu\). Indeed \(A\) has row sum \(\sqrt\mu\) and nonpositive off-diagonals by the heat-kernel formula for the square root, and \(A_{xx}\le\sqrt{K_{xx}}\). These constants are independent of the number of vertices. For fixed \(n,\mu,g,O_*\), in the dispersive scaling \(t_a\asymp a^{-2}\), the error vanishes if \(R a^2\to\infty\).
+
+For a **globally bounded** stress port, the estimate also controls its time integral under the coupled evolution on a fixed graph. Let \(J\) be the driving lapse. Its number-raising block from spin number \(k\) has norm at most \(C\sqrt{k+1}\), where \(C=|g|f O_*\|J\|_2\). This uses the contraction of the stochastic symmetric \(W\) on site \(\ell^2\). The other terms preserve number or are the adjoint block. For \(p(k)=(k+1)^3\), \(p(k+1)-p(k)\le7(k+1)^2\). Estimating adjacent-sector inner products gives \(|d\langle p\rangle/dt|\le14 C\langle p\rangle\). Thus \(\langle p\rangle_T\le e^{14CT}\langle p\rangle_0\). Each residual output number has only two input numbers, so its norm on an evolving state is bounded by a constant times \(|g|f^2 O_*\ell_A^2\|w\|_\infty \langle p\rangle^{1/2}/R\). Integration over bounded time preserves the vanishing error along sequences for which the displayed constants and initial moment are uniformly controlled. For the original scalar gradient stress a finite input cutoff is insufficient for this argument, since the coupled dynamics can leave it. The filter also retains its physical length scale. The two-polarization, two-site check on all states with total occupation at most two gave \(R\|B_{\rm mix}\|=1.792,2.077,2.207,2.269,2.300\) at \(R=4,8,16,32,64\). [Collective two-site check](scripts/tensor_spin_clock_mixed_hopping.py)
+
+## 9. What independent local clock histories actually enforce
+
+Give every elementary clock two readings and allow a single clock to advance at each edge \(v\to w\) of the resulting graph. For a fibre gate \(U_{wv}\), the positive history Hamiltonian has quadratic form
+\[
+ \langle\Psi,H_{\rm hist}\Psi\rangle=\sum_{v\to w}
+     \|\Psi(w)-U_{wv}\Psi(v)\|^2 .
+\]
+A zero-energy state is determined by one root vector fixed by every closed-path unitary; the other values are its parallel transports. This follows by transport along a spanning tree. On a square with loop eigenangle \(\chi\) the four eigenvalues are \(2-2\cos[(\chi+2\pi j)/4]\), \(j=0,1,2,3\), by diagonalizing the twisted cyclic shift. The lowest penalty is \(\chi^2/16+O(\chi^4)\) near zero. The test is sensitive to an operator loop even when its phase expectation in a chosen vacuum vanishes. The clocks and history Hamiltonian are specified microscopic degrees of freedom in this test. [Multi-time consistency](https://arxiv.org/abs/1308.1065)
+
+**An exchange vacuum and its surviving states.** On a periodic spin-half ring take the elementary positive triplet projectors \(P_j=(1+S_{j,j+1})/2\), with \(S\) an exchange of the two spins. Advance clock \(j\) with \(U_j=e^{-i\tau P_j}\). On three neighboring sites the two neighboring gates commute on the total spin-\(3/2\) space. On the spin-\(1/2\) multiplicity doublet the two exchanges are Pauli reflections with axes of scalar product \(-1/2\): their product is a three-cycle, with eigenvalues \(e^{\pm2\pi i/3}\). The loop \(U_jU_{j+1}U_j^\dagger U_{j+1}^\dagger\) consequently has the two angles
+\[
+ \chi_\pm=\pm 2\arcsin\big[(\sqrt3/2)\sin^2(\tau/2)\big].
+\]
+This follows by multiplying the two Pauli rotations, giving half-trace \(1-3\sin^4(\tau/2)/2\). Thus for \(\tau\notin 2\pi\mathbb Z\), requiring every adjacent clock square to have zero penalty forces each consecutive triple to be symmetric. Every adjacent transposition then fixes the root state, and conversely every globally symmetric spin state defines a parallel history. On \(L\ge4\) sites the exact physical dimension is \(L+1\). All elementary clock energies are \(+1\) there. The consistency test imposed loop invariance without selecting zero scalar constraint energy.
+
+The actual infinitesimal loop operator is \(C_j=[P_j,P_{j+1}]/i\). Its square equals \(3/16\) times the spin-\(1/2\) projector on the triple. Using the sum of the three transpositions to obtain the spin-\(3/2\) projector gives
+\[
+ \sum_j C_j^2=\frac1{16}
+ \left[2\sum_j(1-S_{j,j+1})+\sum_j(1-S_{j,j+2})\right].
+\]
+The one-magnon eigenvalue is \([4(1-\cos k)+2(1-\cos 2k)]/16\sim3k^2/8\). An exact zero-penalty projection and a finite energy window therefore affect long wavelengths differently. Subtracting an arbitrary scalar reference energy from each \(P_j\) leaves every clock commutator unchanged. Adding a single common Berry phase to an adjacent loop cannot cancel both opposite nonzero eigenangles.
+
+There is an independent spatial test. With \(H[N]=\sum_j N_jP_j\), choose lapses \(N_j=\cos(qj), M_j=\sin(qj)\) at an allowed nonzero wave number. The exact clock bracket is \([H[N],H[M]]/i=\sin q\sum_j C_j\). On a one-magnon plane wave the latter sum has eigenvalue \(\sin k(1-\cos k)\). Indeed the difference between a consecutive three-cycle and its inverse summed over all triples is \(2(T-T^{-1})-(T^2-T^{-2})\), where \(T\) is the physical one-site translation. The normal clock bracket is cubic at small \(k\), whereas \( (T-T^{-1})/(2i)\) has eigenvalue \(\sin k\). A constant gain fails for two distinct arbitrarily long wavelengths. Compensating an elementary square with \(e^{i\tau^2 C_j}\) also leaves an operator error of order \(\tau^3\), as the noncommuting gates require the higher terms of their group composition.
+
+**A converse for freely chosen clock gates.** For any finite microscopic Hamiltonian \(H=\sum_x h_x\), take \(B(\mathbf t)=\sum_x t_xh_x\) and \(U(\mathbf t)=e^{-iB(\mathbf t)}\). Then
+\[
+ H_x(\mathbf t)=i(\partial_xU)U^\dagger
+   =\int_0^1 e^{-isB(\mathbf t)}h_x e^{isB(\mathbf t)}ds .
+\]
+The exact clock curvature \(\partial_xH_y-\partial_yH_x+i[H_x,H_y]\) vanishes identically. On the diagonal \(U(t,\ldots,t)=e^{-itH}\) reproduces the given dynamics, including that of the exchange model. With finite-range interactions of bounded strength and bounded clock readings, the integral has the usual exponentially small Lieb–Robinson spatial tails. Alternatively a fixed-depth ordered product of local circuit gates gives strictly local clock-dependent generators and reproduces its prescribed circuit on the diagonal. Thus clock-dependent rules can make every microscopic fibre state give a consistent history. A refoliation test needs a physical rule relating local normal advances to a separately measurable spatial relabeling. In a parametrized continuum theory the path derivatives can also contain embedding and anomaly terms. [Continuum embedding example](MICROSCOPIC_METRIC_WARD.md)
+
+**An obstruction to a finite-dimensional exact repair.** The three spatial circle descriptors \(d_0=\partial_x,\ d_s=\sin x\,\partial_x,\ d_c=\cos x\,\partial_x\) already satisfy \([d_0,d_s]=d_c,\ [d_s,d_c]=-d_0\). For any finite-dimensional anti-Hermitian candidates define \(R_1=[D_0,D_s]-D_c\) and \(R_2=[D_s,D_c]+D_0\). The positive Hilbert–Schmidt pairing satisfies \(\langle[A,B],C\rangle=\langle A,[B,C]\rangle\), hence
+\[
+ \|D_c\|_{\rm HS}^2+\|D_0\|_{\rm HS}^2
+ \le\|R_1\|_{\rm HS}\|D_c\|_{\rm HS}+\|R_2\|_{\rm HS}\|D_0\|_{\rm HS}.
+\]
+Thus the joint defect has norm at least the joint norm of \(D_0,D_c\), also with normalized traces. Removing scalar phases by taking traceless parts gives the same bound. This rules out an exact nontrivial realization of even this global spatial triple by internal unitary matrices on the entire finite Hilbert space. Embedding derivatives, an unbounded continuum representation or convergence on a restricted portion of the Hilbert space evade this hypothesis.
+
+**A positive oscillator with an operator-valued return.** One harmonic oscillator gives an explicit control for that distinction. On its finite-particle core define \(K_0=(N+1/2)/2,\ K_+=a^{\dagger2}/2,\ K_-=a^2/2,\ K_s=(K_++K_-)/2,\ K_c=(K_+-K_-)/(2i)\). Their Hermitian brackets divided by \(i\) satisfy the two displayed global identities and \([K_c,K_0]/i=K_s\). With occupation truncated at \(n=J\) the only defect of these three relations is \([K_s,K_c]/i+K_0\); it is diagonal, equal to \((n+1)(n+2)/8\) on \(n=J-1,J\), and exactly zero below them. Positive stable oscillator Hamiltonians can implement a squeeze by composing quarter periods of \( (p^2+\omega^2 q^2)/2\) at different \(\omega\), followed by an ordinary phase rotation.
+
+Two perpendicular squeezes of strengths \(u,v\) have the Bogoliubov product \(g\) with \(g_{11}=\cosh u\cosh v-i\sinh u\sinh v\). Restore the vacuum covariance by composing with the inverse of the unique positive squeeze in \(g=S R\). The remaining rotation has \(\theta=\arg g_{11}=-\arctan(\tanh u\tanh v)\). On the continuously lifted oscillator it is \(e^{i\theta(N+1/2)}\), which can be tested on distinct occupation levels against the independent phase-rotation generator. At \(u=.24,v=.32\), the predicted angle is \(-0.0727589002\); a calculation retaining \(n\le75\) reproduces the output on the first five input states with norm error \(2.6\times10^{-13}\). This realizes a global noncommutative loop. Its compact generator measures the oscillator phase, and a three-dimensional spatial diffeomorphism or gauge constraint would require additional microscopic observables. The exchange-clock history and oscillator calculations use the full gate matrices. [Reproducible loop tests](scripts/tensor_local_clock_holonomy.py)

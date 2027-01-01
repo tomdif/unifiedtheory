@@ -1,0 +1,256 @@
+ACTUAL GRADIENT-WEIGHT EXCLUSION FOR THE FULL FLUX FAMILY
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Fixed-volume analytical argument; not Lean formalized.
+
+FOLLOW-UP: DoubleFluxLowStateExclusion.txt treats a DIFFERENT family,
+with equal nonzero flux in two perpendicular planes. Its exact magnetic
+polynomial yields16 uniformly negative real Hessian directions for all
+torons, and a fixed-neighborhood bound O(exp(-c sqrt(beta))) for actual
+one-form eigenstate weight when lambda<=2. This does not provide the
+global control still missing in section9 below.
+
+1. Statement and its precise scope
+Work on the full periodic 4^4 SU(2) Wilson configuration manifold. Let M
+be the gauge-saturated four-toron unit-flux family studied in the preceding
+notes. Let AF=lambda F be an EXACT nonconstant, gauge-invariant scalar
+eigenfunction, with 0<lambda<=2, and put
+ nu=|dF|^2 mu_beta/||dF||^2, sigma=|F|^2 mu_beta/||F||^2.
+There is a fixed neighborhood O' of ALL of M and finite constants such
+that, for sufficiently large beta and r_beta=(K log(beta)/beta)^(1/3),
+ nu(O') <= C beta^(1/6)(log beta)^(1/3)
+             sqrt[sigma{dist(U,M)<=r_beta}+beta^(-1/2)]
+             +C beta^(-2).                                  (1)
+K and all geometric constants are fixed-volume constants, not computed
+numerically. Increasing K if needed pays the normal-cutoff costs.
+
+The scalar escape argument extends to all four toron circles and gives
+ sigma{dist(U,M)<=r} <=C exp(C1 beta r^2)
+                         [exp(-c1 beta)+C2 lambda].          (2)
+Consequently a sequence of such eigenstates with lambda<=exp(-sqrt(beta))
+satisfies
+                  nu(O')<=C beta^(-1/12)(log beta)^(1/3).     (3)
+This controls the ACTUAL normalized gradient weight; no 1/lambda factor
+has been introduced. It does not rule out these eigenvalues globally:
+their gradient weight could lie near other critical configurations.
+It does not prove a global auxiliary gap, physical time decay, or a
+volume/continuum-uniform Yang--Mills mass gap.
+
+2. The positive zero-section tensor and its degeneracies
+ToronMixedSignCertificate.txt closes the mixed four-toron inequality.
+On a stable cell, write x_i=alpha_i-pi/8 and
+ a_k=-rho+delta_k2+delta_k3, f=product_k a_k.
+For the candidate with base field Z_M=-f sum x_i partial_(alpha_i),
+the zero-section tensor T=2sym(nabla Z)-(div Z)I has, on the subspace
+orthogonal to the gauge orbit, the lower bounds
+ f/16 on the in-plane torons,
+ f|x|^2/1024 on spectator torons,
+ 3f/5 on normal directions.                                (4)
+The tensor is positive semidefinite at the stable boundary by smooth
+extension. Its vanishing there and at x=0 is retained, not ignored.
+
+Use a local weight
+             tau(p)=min(|x|^2,min_k a_k(p)^2).               (5)
+Near a stable center the a_k are bounded away from zero. Near a stable
+boundary at most two of them can vanish; all others have a uniform
+positive lower bound on a smaller local neighborhood. Thus compactness
+and the single/double-crossing classification imply
+             f min(1,|x|^2)>=c tau
+throughout the stable closure. For example f>=c a_min^2 near the boundary,
+and |x| is bounded below there. A stable center is a positive distance
+from the soft locus. This proves T>=c tau on the physical subspace.
+
+3. A smooth construction on the whole family, with parameter costs paid
+Choose the spectator cell cutoffs equal to one for |x_i|<=pi/16 and
+zero before |x_i| reaches pi/12. The stable closure lies strictly inside
+the inner box. Where a cutoff varies, one nearest transverse delta plus
+the maximum of the other is <3/4, whereas rho>21/25. Thus
+                         D>=9/100
+on that part of M. This is a fixed unstable region. The signed offsets
+and cutoffs can be made periodic from cell to cell; their transition
+regions have the same property. There is no in-plane toron cutoff.
+
+The normal lift can be defined locally using the fixed Fourier bundles.
+All possible soft modes form a smooth rank64 real bundle; f/a_k is a
+polynomial product and stays smooth at a_k=0. The remaining normal
+operator is uniformly positive. Functional calculus on its smooth
+blocks avoids choosing eigenvectors through an internal band crossing.
+Its toron derivatives have the symmetric part used in (4); changes of
+orthonormal frame add skew terms only.
+
+Apply the equivariant partial completion of squares from ToronVirialSign.txt.
+It has derivative identity on M, and residual U1 invariance eliminates
+the odd reduced soft terms. The resulting local fields obey
+                           ZS=O(d^4), d=dist(U,M).          (6)
+Their common restriction to M is the same prescribed Z_M. Patch them
+with a fixed smooth partition on M, extended by normal projection.
+On M, the extra first-derivative terms sum to
+sum sym(dpsi_j tensor Z_M)=0. The desired symmetric tensor is therefore
+preserved. Off M the resulting change is O(d), and the action error
+is still O(d^4). All partition derivatives are finite and beta-independent.
+Gauge averaging preserves these properties and makes the field invariant.
+Finally cut off in a fixed normal tube, outside the region of use.
+
+On the unstable side its negative tensor part is bounded by C D.
+To justify this, at any stable-boundary point the preceding common
+spectator unfolding increases all vanishing a_k by a fixed positive
+amount. A local flow therefore reaches the stable closure from a point
+with D=max_k a_k^- in distance at most C D. Finite covering makes this
+bound uniform near the boundary, including double crossings. Elsewhere
+in the compact unstable portion D is bounded below. Smoothness of T
+and its nonnegative stable-boundary value give the claimed error bound.
+Also tau<=C D on the unstable side, since min_k a_k^2<=D^2.
+
+Consequently the patched zero-section tensor satisfies, on the physical
+subspace throughout these cells,
+                         T>=c tau-C D.                     (7)
+All parameter and cell-cutoff costs have been included in (7). They are
+not assumed to cancel in regions where their derivatives are nonzero.
+
+4. Gauge directions and passage off the critical manifold
+The gauge orbit has constant rank767 on M. In finitely many charts choose
+767 independent infinitesimal gauge fields with bounded inverse Gram
+matrices. Their extensions to U near p=pi(U) differ from their parallel
+transports from p by O(d). Since F is gauge invariant, dF annihilates
+the infinitesimal gauge fields at U. Therefore its component in the
+transported gauge subspace at p is at most C d |dF|.
+This uses a fixed-rank basis on M; it does not differentiate a mechanical
+projection at irreducible nearby configurations.
+
+The full tensor is bounded, and T(U)-T(p)=O(d). Hence (7), evaluated on
+the actual covector at U, gives
+ T(U)(dF,dF)>=[c tau(pi U)-C D(pi U)-C d]|dF|^2.             (8)
+There is no claim of positivity on arbitrary gauge-direction components.
+This is where gauge invariance of the scalar state is used.
+
+5. A global position moment from the exact eigenfunction identity
+Let chi_r be a normal cutoff supported within distance r of M and equal
+to one on a comparable inner tube. The joint invariant version needed
+below is described in section6. The exact stress current identity yields
+ integral chi_r^2 T(dF,dF)/||dF||^2
+  =-integral chi_r^2 div Z d sigma
+    -beta integral chi_r^2 ZS(dnu-dsigma)+normal-cutoff current.
+The scalar term is bounded by C sigma{d<=r}. By (6) and the actual
+normal second moments of BOTH state weights, the action term is <=C r^2.
+The normal-cutoff current is bounded by C r^-1 exp(-c beta r^3).
+Equation (8), Cauchy--Schwarz and SoftNegativeCurvatureMoment.txt give
+ X_r:=integral chi_r^2 tau(pi U) dnu
+ <=C[sigma{d<=r}+beta^(-1/2)+r^2+r^-1 exp(-c beta r^3)].      (9)
+The D term is paid by the actual estimate E[chi^2D]<=C beta^-1/2.
+All cutoffs in that estimate are fixed and equal to one on the present
+shrinking support. No exponential bound on a shrinking unstable strip
+is assumed.
+
+For r=r_beta and K sufficiently large, (9) simplifies to
+               X_r<=C[sigma{d<=r_beta}+beta^(-1/2)].         (10)
+
+6. Two commuting holonomy flows and the directional energy budget
+Use the regularized noncentral01 plaquette axes of
+HolonomyTransportIdentity.txt, separately for direction2 and direction3.
+The corresponding Haar-preserving flows commute: their axes depend only
+on01 links, which both flows fix, and they rotate disjoint link sets.
+Near M both are periodic, with a common fixed period after normalization.
+They are gauge equivariant and preserve M.
+
+Define d_*(U) as the maximum of dist(Phi_2(t2)Phi_3(t3)U,M) over one
+period of each flow. Then d<=d_*<=L_* d, with a fixed Lipschitz bound.
+Choose chi_r from d_*/r. It is invariant under BOTH flows, has derivative
+<=C/r and its derivative lies in d>=r/(2L_*). Lipschitz cutoffs are
+justified by form closure; invariance is exact almost everywhere.
+
+Apply the same exact Rellich identity and paid-boundary argument as in
+SoftHolonomyConfinement.txt to each individual unit-normalized field Y_i.
+Both Y_i S and Y_i^2 S vanish quadratically on M; metric-deformation
+terms remain bounded. This gives
+ integral chi_r^2 |d(Y_i F)|^2/||dF||^2<=C beta^(1/3)(log beta)^(2/3)
+at r=r_beta. Passing to omega_beta=exp(-beta S/2)dF includes the term
+-(beta/2)(Y_i S)omega_beta. Its squared norm is paid by
+ beta^2 E_nu[chi_r^2(Y_i S)^2]<=C beta r^2.
+Also nabla_(Y_i)dF=d(Y_i F)-(nabla Y_i)^T dF. Consequently, with the
+same normalization and any additional fixed smooth chart cutoff,
+                    K_i<=C beta^(1/3)(log beta)^(2/3)        (11)
+for the unweighted Haar covariant derivative of the localized omega_beta.
+The derivative of chi_r in this direction is zero. Thus no r^-2
+normal-localization cost is hidden in (11).
+
+7. Uncertainty for the union of soft surfaces
+Cover the zero set of tau in M by finitely many fixed flow boxes. Near
+a stable center, tau=|x|^2 and one Y_i differentiates a spectator offset
+with a fixed nonzero derivative. Near a soft point, tau is the minimum
+of one or two a_k^2. The common signed spectator direction differentiates
+ALL those vanishing a_k with a positive lower bound. These derivatives
+remain positive on a sufficiently small fixed full tube, by continuity.
+All other factors are bounded away from zero in the chosen box.
+
+Along each flow line the sublevel set {tau<=epsilon^2} consequently has
+length <=C epsilon: each of at most two strictly monotone functions
+contributes an interval of length <=2epsilon/c. The same bound holds
+for large epsilon by increasing C using the fixed box length. This
+argument also covers merging roots at a double crossing.
+
+In a Haar-preserving flow box its volume density is independent of flow
+time. Trivialize covectors by parallel transport along that time. For
+a compactly supported vector-valued section u, let M0=||u||_2^2,
+K0=||partial_t u||_2^2 and X0=integral tau |u|^2. The one-dimensional
+Sobolev bound sup_t|u|^2<=2||u||_2||partial_tu||_2, followed by Fubini
+and Cauchy--Schwarz in the transverse variables, gives
+ M0<=C epsilon sqrt(M0 K0)+X0/epsilon^2.
+Choose epsilon=sqrt(2X0/M0), with the zero cases obtained by limits:
+                         M0^2<=C X0 K0.                    (12)
+No differential equation for a projected normal ground state is used.
+
+Apply (12) to fixed chart localizations of chi_r omega_beta, normalized
+by the full state norm. Their derivative costs are included in (11).
+A finite partition and Cauchy--Schwarz give a bound C sqrt(X_r K_i)
+for the weight in these boxes. Away from them tau has a fixed positive
+lower bound, so the remaining localized weight is <=C X_r. Combining
+(10)-(12) proves the localized version of (1).
+
+Finally choose a fixed smaller tube O' inside the confinement region.
+In O', points where chi_r is not one have d>=r/(2L_*), so their actual
+gradient weight is <=C exp(-c beta r^3). Increase K to make this <=C
+beta^-2. This proves (1) for the fixed neighborhood O'.
+
+8. Extending scalar escape over all four toron circles
+Cover the compact toron parameter space by finitely many fixed small
+boxes p+delta, with |delta_mu|<=1/1024 and inner half-boxes. For each
+center p choose its representative with |p_mu|<=pi. Right-rotate EVERY
+link in direction mu by exp(-k t p_mu), 0<=t<=1. This is a global product
+isometry preserving Haar measure, and every center along the path is
+stationary with the same action. Its length is16|p|<=32pi. At its end
+the field is the reference unit-flux field with torons delta.
+
+Now use exactly the charged sheet descent from StableFluxStateTransport.txt.
+Its uniform action drop <=-2v^2, speed squared<=80, full-neighborhood
+density bound exp(11544 beta r^2-beta v^2), and rank771 cap estimates
+remain unchanged. Only the preceding constant-action leg has changed.
+That leg retains rank771 because the four winding derivatives remain
+independent and the noncentral plaquette retains gauge rank767.
+
+Gauge/parameter averaging therefore cancels the same r^771 factor as
+in the earlier proof. Summing the finite source cover gives, for any
+gauge-invariant Sobolev F,
+ sigma{d<=r/2}<=C exp(11544 beta r^2)
+ [exp(-pi^2 beta/16)+(32pi+sqrt(40pi/beta))^2 R_beta(F)].      (13)
+This is the actual state-weight comparison. No link has been frozen.
+Replace r by2r and use R_beta(F)=lambda to obtain (2).
+
+If lambda<=exp(-sqrt(beta)), then beta r_beta^2 is o(sqrt(beta)). Thus
+(2) gives sigma{d<=r_beta}<=C exp(-sqrt(beta)/2) for sufficiently large
+beta. Substitution in (1) proves (3). This restriction on lambda is
+explicit: no assertion is made here for all lambda<=2 or all polynomially
+small lambda. Constants and the onset are uncomputed and fixed-volume.
+
+9. What is still required for the actual goal
+This removes this full stable/soft/unstable flux family as a possible
+location of a fixed fraction of the gradient norm of the specified
+very low eigenstates. It does not eliminate other critical families or
+show that these eigenstates cannot exist. Global control and the physical
+Hamiltonian bridge with uniform volume and cutoff scaling remain open.
+The physical continuum Yang--Mills mass gap remains unproved.
+
+The accompanying diagnostic checks the newly generalized neutral reset,
+exact uncertainty examples including coalescing roots, and the rate
+arithmetic. It does not compute a low Wilson eigenfunction, its weights,
+the global vector field or any geometric covering constant. The global
+geometric and eigenstate arguments above are analytical, not numerical
+or Lean verification.

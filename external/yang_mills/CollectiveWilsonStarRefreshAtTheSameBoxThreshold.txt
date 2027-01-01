@@ -1,0 +1,135 @@
+19 November 2026. One may bypass the seven-link conditional barrier
+by a joint update while retaining the leading physical box threshold.
+
+For every oriented positive link e let S_e contain it and its six
+parallel face neighbors. Write h_e for the single-link fluctuation
+projection and g_e=I-E[ . | outside S_e] for the exact seven-link
+fluctuation projection on the original four-dimensional Wilson law.
+Both preserve gauge invariance. On a periodic torus put
+
+                 H_t=sum_e (h_e+t g_e),      0<t<=1.
+
+For each root x in the L^4 test box weight both updates by the old
+tent w(x). The local sampler acts on the union of all updated links,
+including its one-spacing halo, and freezes links outside that union.
+Let delta_(t,L) be its common pinned Poincare gap. This is a modified
+test; the unmodified box result applies separately. The weights of
+the link and the star centered on it are w and t w, respectively.
+
+There is an absolute constant C such that the global sum H_t has
+gap at least
+
+     [S1 delta_(t,L) - T1 -(5/4)U - C sqrt(t) L^2]/c0.            (1)
+
+The notation for the overlap sums is that of
+ReflectedBoxesForTheSamePinnedWilsonGap.txt. Consequently with
+t->0 and fixed physical side aL->R, the same sufficient condition
+liminf L^2 delta_(t,L)>5/4 implies a positive physical transfer gap
+in arbitrarily large aligned spatial volumes. For instance t=1/(1+b)
+tends to zero yet t/L is much larger than L^(-2) on the logarithmic
+coupling trajectory. A joint star refresh at a given positive rate
+has conditional gap equal to that rate on the entire star, even on
+the two-well pins of SevenLinkWilsonStarWithTwoNeutralWells.txt.
+A halo link just outside a box face, parallel to it and away
+from the corners, belongs to only one boundary star and no single
+refresh. A test depending only on that link gives delta_(t,L)<=t/L
+on the full pinned space, so the choice of t cannot be arbitrarily
+small. The example above satisfies tL->infinity.
+
+1. Local square comparison
+
+Average over translated and axis-reflected boxes just as before.
+The centered star is mapped along with its central link to a star
+with the same six parallel face partners. Hence its weight has the
+same endpoint-anchor shifts as that link. Denote the averaged sum
+of squared local generators by B_t. Fiberwise pinned positivity
+gives B_t>=S1 delta_(t,L) H_t; every link in the halo is in at
+least one updated star so the common local zero space consists of
+constants within each pinned fiber.
+
+In c0 H_t^2-B_t, the single-single terms including the single
+diagonal have the same lower bound -(T1+5U/4) sum h_e as before.
+All new terms contain at least one star weight. Only pairs of
+centers within bounded distance need a lower bound: far apart,
+the actions touch no common face, the updates commute, and all
+sampled anchors are distinct giving overlap <=c0. For the
+remaining pairs the number of potential partners per center is
+bounded by an absolute D. Each possible anchor displacement r is
+of bounded size and
+ S2-C(r)=(1/2) sum_x |w(x+r)-w(x)|^2<=C' L^2
+by the 1/L-Lipschitz profile and the union of the two supports.
+Thus the absolute coefficient error against c0 is <=C'' L^2.
+The torus sides may be taken >=2L+10 throughout.
+
+Let the two projections be P_i,P_j with rate multipliers s_i,s_j
+in {1,t}. Then, on any vector f, the absolute expectation of their
+weighted anticommutator satisfies
+
+ 2s_i s_j |<P_i f,P_j f>| <= sqrt(s_i s_j)
+                        [s_i ||P_i f||^2+s_j ||P_j f||^2].
+
+Every new mixed term thus costs at most a constant times sqrt(t)L^2
+in the coefficient of H_t after summing partners. The star diagonal
+costs at most (S2-c0)t in that coefficient. This proves (1), with
+constants independent of b,t,L. Dividing by S1 of order L^4 shows
+that the added correction to the *scaled* box threshold is O(sqrt(t)).
+
+2. Check against the actual physical transfer
+
+The unweighted sum H_1 dominates H_t on the complement of constants.
+All projections in H_1 have a bounded noncommutation degree D' due
+to the finite supports and action range. Use the product-of-projections
+proof of the original box test to convert its gap gamma to a gap
+>=gamma/[4Q(D'^2+gamma)] for the random-color heat bath: include
+both kinds of updates, give the four orientations and root residues
+modulo a fixed s>=6 separate colors. On tori with aligned periods
+each color consists of disjoint blocks with no action face connecting
+them. Q is fixed, independently of the mesh and the number of sites.
+
+For a centered physical eigenmode g, ||g||=1, Mg=lambda g, form
+F_J=J^(-1/2) sum_{j=1}^J g(X_j) on the stationary path. Temporal-
+orientation stars change only temporal links and leave F_J fixed.
+For one spatial-star color, all changed spatial slices fall in
+triples r-1,r,r+1 with r in a single residue modulo s. Conditional
+on the complement, the random variables of different triples are
+independent, even though a test g can use every link on its slice.
+X_(r-2) is entirely observed. For each triple, predict each changed
+g(X_(r+k)) by g(X_(r-2)), k=-1,0,1. The mean squared error of
+their sum is <=3 sum_k 2(1-lambda^(k+2))<=36(1-lambda).
+The same bound works for a truncated end triple by omitting
+unneeded terms. There are at most J/s+2 triples per color. For
+the single-link colors the same estimate works with just their
+center slice, including temporal orientations with zero change.
+The variance of F_J tends to (1+lambda)/(1-lambda), by stationarity.
+Thus in infinite time the limiting color Rayleigh quotient is at most
+
+                 (36/s) (1-lambda)^2/(1+lambda).
+
+The finite-period lower bound passes to these cylinder tests at
+fixed spatial cutoff before taking J to infinity, just as for the
+original color test. Since 1-lambda<=aE when lambda=exp(-aE), a
+lower bound gamma>=c a^2 supplies a uniform E>0. This transfer
+argument uses no comparison of the joint star mixing time to any
+sequence of single-link moves.
+
+3. The conditional collective update
+
+With its exterior fixed, rotate each leaf to write the joint log
+density as sum_i (K_i+bq).d_i. Integrating the leaves gives the
+exact central weight F(q)=prod_i Z(|K_i+bq|), followed by independent
+leaf vMF draws conditional on q. The log of F has spherical
+Lipschitz constant <=6b since each log partition derivative is
+a mean unit-vector component. An exact-law rejection proposal for
+q has polynomial expected work in the real-arithmetic model:
+evaluate F on a chord or geodesic net of mesh c/(1+b), with
+O((1+b)^3) points, and take its maximum times a fixed safety
+factor as an envelope. Uniform Haar proposals have acceptance
+probability >=c'(1+b)^(-3) by the cap about an actual maximizer.
+The leaf draws can also use Haar rejection with vMF acceptance
+>=c(1+b)^(-3/2). This describes a conditional law and cost, not
+a finite-precision certified simulation.
+
+The extra move removes the specific local sign barrier exactly.
+It leaves a substantive open inequality for the entire pinned
+box with shared, moving exteriors. Nothing here establishes the
+positive excess over 5/4 in the interacting weak-coupling limit.

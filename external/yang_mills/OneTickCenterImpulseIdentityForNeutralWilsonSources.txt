@@ -1,0 +1,98 @@
+A one-tick identity for the neutral Wilson transfer and its two-tick loss
+
+18 November 2026. On the homogeneous SU(2) Wilson lattice let K=w C w
+be the physical transfer, lambda its largest eigenvalue, L=K/lambda,
+and H=-log L/a. The comparison uses the estimates in
+FullSpatialSliceElectricCenterParityAtPhysicalEnergy.txt, equations (1)
+and (3). The continuum mass gap remains open.
+
+1. Exactly preserving a time step
+
+Let U=U_S flip any collection S of spatial links by -I, and let B
+count the spatial plaquettes flipped by it. U commutes with the
+kinetic convolution C and the gauge projection. In the notation
+u_p=Tr(U_p)/2, introduce the positive multiplier
+ R(x)=w(Sx)/w(x)=exp(-beta sum_(p in dS) u_p(x)).
+Let J=R^(-1) U=w U w^(-1). All factors are bounded at each finite
+regulator. This is an involution, usually not self-adjoint. Directly
+
+      J L J^* = L,             ||R^(-1)|| <= exp(beta B).             (1)
+
+Consequently for ANY bounded gauge-invariant spatial multipliers f,g
+and every pair of cutoff states,
+
+               M_f J L J^* M_g = M_f L M_g.                           (2)
+
+This includes the actual adjoint 12-plaquette and its vacuum subtraction.
+It holds inside other insertions and periodic traces without any
+vacuum limit. Thus any genuine neutral matrix element with this
+placement can be carried by two compensated open center changes.
+
+2. Moving the same sources apart by one more tick
+
+Let t_beta=kappa beta-C log(2+beta), kappa=1+(5/2)(1-cos(pi/10))>1,
+as in the full-slice parity bound. Positivity of the original Wilson
+kernel gives the pointwise domination
+ |L M_f J L v| <= ||f||_infty exp(beta B) L U L |v|.
+The norm on the right for gauge-invariant |v| is estimated on the
+whole physical slice Hilbert space, including all winding sectors.
+The adjoint gives the estimate at the other end. For any integer j>=2,
+
+ || L M_f J L^j J^* M_g L ||
+    <= ||f||_infty ||g||_infty exp[-2(t_beta-beta)B].                 (3)
+
+Indeed the two sandwiches use the first and last inner L and the
+remaining L^(j-2) is a contraction. In a matrix element between bands
+of energies <=E and <=E' the outside tick on each side can be removed
+at cost exp(a(E+E')). For B>0, (3) tends to zero on the matched mesh
+for uniformly bounded f,g. In (2) the inner transfer is nonzero, even
+when f=g=1 and the state is the true Perron vector.
+
+The same distinction holds in the original periodic thermal trace for
+the CENTERED NEUTRAL ADJOINT PLAQUETTE, with no Perron substitution.
+At fixed physical period n a and n divisible by four set
+  Q=(beta/8)[3-Tr_ad U_p-E(3-Tr_ad U_p)].
+This is half the centered squared norm of sqrt(beta) Im U_p. Place
+M_Q J and J^* M_Q around j ticks, and divide the cyclic trace by
+Tr L^n, keeping total period n. For j=1 equation (2) gives the exact
+ordinary C_Q(1), which tends to (3/2) k(1)^2>0 by the original
+two- and four-field Ward estimate and the positive single-color
+Maxwell multiplier (GrowingDistanceNeutralPlaquetteEstimate.txt).
+For j=2 take absolute values in the original positive integral. The
+two R^(-1) factors cost at most exp(2 beta B), the scalar factors
+at most ||Q||^2=O(beta^2), and the remaining original normalized
+two-twist partition is <=exp(-2t_beta B) by equation (3) of the
+full-slice note. Thus the TWO-tick trace tends to zero. The same
+holds for even 2<=j<=n-2. This directly tests the neutral operator:
+the order-one contact signal can be lost across just one extra fine
+tick although both placements approach the same physical time.
+The nonzero signal established here is for the bare field at short
+distance. It says nothing about decay at large physical separation.
+
+3. The intermediate state and the unsolved step
+
+There is an exact isometry accounting for (1). On the gauge-invariant
+slice let C^(1/2)w=V K^(1/2) be its polar decomposition. V is unitary
+there: w is invertible at fixed cutoff and C has positive Fourier
+multipliers in each spin. On the natural dense domain,
+  L^(1/2) J^* L^(-1/2) = V^* U V =: T_S.
+The right side extends it to a self-adjoint unitary. For any fixed
+physical-energy vector v in the band <=E, the state T_S v has the
+same norm as v. Its normalized transfer expectation satisfies
+ <T_S v,L T_S v> <= exp(3aE) exp[-2(t_beta-beta)B] ||v||^2.
+For example insert L^(-1/2)v in (1) and apply (3) at j=2 with
+f=g=1 and the two outside ticks removed on its band. Therefore its
+squared spectral projection onto energies <=D is at most this bound
+times exp(aD). At fixed B>0 even cutoffs D increasing like
+a^(-1)[2(kappa-1)-epsilon] beta B are missed, for fixed epsilon>0.
+This is a genuine high-energy copy of the input state in the original
+singlet Hilbert space, while the paired one-step insertion recovers
+the original LOW-energy matrix element exactly.
+
+Changing a one-tick composite into a two-tick one in a proposed
+physical-time contraction therefore needs a contact estimate. Its
+error is already nonvanishing on the explicit centered adjoint source
+above. Exponential suppression of isolated impulses cannot be
+iterated across this replacement. Equation (2) retains all original
+neutral dynamics on its right side, including the still undetermined
+long-time adjoint correlation.

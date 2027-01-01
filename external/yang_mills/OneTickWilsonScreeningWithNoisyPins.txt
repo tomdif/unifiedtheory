@@ -1,0 +1,246 @@
+One-tick Wilson screening with noisy observations instead of exact pins
+
+Work at a fixed finite spatial regulator in the true stationary SU(2)
+Wilson path law; M=exp(-aH) is the physical Perron Markov transfer.
+Use beta>=1, with the quantitative one-tick screening statement on the
+fine, sufficiently large beta tail. For a separated family S of spatial
+worldlines (no elementary spatial face contains two of its links), let
+Xi contain its complete retained exterior, with all temporal links. At
+the sites selected by the hard-pin rule, supply an independent noisy
+spin readout instead of the spin itself. The one-tick endpoint maximal
+correlation bound remains below 0.363, uniformly in the family size.
+The new record has strictly positive averaged innovation for EVERY
+nonconstant L2 slice state at any fixed regulator on this trajectory.
+Its quantitative all-state floor still depends on the spatial volume.
+
+1. The observation channel and posterior chain
+
+On a deleted line let h_t be the sum of four opposite spatial staples,
+and exp(beta s_t.R_t s_(t+1)) its positive temporal coupling. Declare a
+bond good when both adjacent |h| are >=3.9 and their axes agree to 10
+degrees after their specified transport R_t. Flag BOTH endpoint times of
+each nongood bond, exactly as in OneTickWilsonScreeningWithSparseObservedSpins.
+The mask is a function of Xi, not of the deleted spins. At each flagged
+site generate Y with conditional Haar density exp(J Y.s)/z(J) on S^3,
+where J=K beta and K=20. The marks are independent given the original
+path. At unflagged sites record no Y. Write W for Xi plus these marked
+observations. Y is a covariant quaternion readout in the same root
+frames as s; conjugations and the two endpoint rotations are isometries
+of the observation kernel. The stationary path law of all ORIGINAL
+variables is unchanged on integrating out the extra draws.
+
+Given W, the posterior field at a marked site has dimensionless
+spatial part h_t+K Y, and at an unmarked site h_t. The two neighboring
+spins contribute as before. The factor z(J) is independent of s.
+At fixed beta a one-dimensional Wilson kinetic bond has log rectangle
+diameter <=4 beta irrespective of one-end weights. Its Birkhoff
+coefficient <=tanh(beta)<1 gives uniqueness and forgetting of remote
+walls both before and after inserting the noise observations. More
+explicitly the augmented finite-window conditional densities follow
+by Bayes and the ordinary Gibbs property with the endpoint spins held
+fixed. The same conditional specification holds almost surely on the
+two-sided path (the outside draws depend only on the outside parents);
+the uniform wall limit determines that posterior. Different lines
+factor given Xi and continue to factor given their own independent
+readouts. These arguments avoid treating the infinite product of
+observation densities as a single likelihood. This construction also
+shows W is a randomized postprocessing of the hard data Xi plus
+the completely revealed spins at the flagged sites. The integrated
+innovation given W is at least that of the hard record.
+
+2. Uniform one-tick maximal correlation
+
+At an unmarked site use the weighted sphere path metric of section 1
+of ExponentialTemporalScreeningOfAConditionedWilsonLink: length weight
+between one and two, equal to one within 34 degrees of h/|h| and two
+outside 40 degrees. At a marked site use constant length weight two.
+At an unmarked output the total dimensionless field H_tot has norm
+>=1.9 even with arbitrary neighbor values. For a varying unmarked
+input the incident bond is good; the cited weighted one-site
+Wasserstein influence is <=0.32 on the fine tail. For a marked input
+the input speed is twice its round speed. The output conditional spin
+is concentrated within 34 degrees of its known axis with probability
+1-O(exp(-c beta)), because its tilt direction is at most
+arcsin(2/3.9)<31 degrees away. The cited rotation and radial-derivative
+argument therefore gives a coefficient <=1/(2*1.9)+O(beta^(-1/2)).
+At a marked output the total norm is >=K-4-2=14 irrespective of all
+axes. Its whole metric is twice the round metric; the input metric
+always dominates round distance. The coefficient is at most
+2/(K-6)+O(beta^(-1/2)) in either case. The error estimates are uniform:
+rotating the normalized tilt moves points with speed <=1/|H_tot|
+per unit input speed; changing its magnitude costs O(beta^(-1/2))
+by the tilted radial second moments and Schwarz, as in that note.
+Thus every directed nearest-neighbour influence is bounded by c=0.32.
+The both-ends mask is sufficient. An arbitrary vertex cover of bad
+bonds can leave a weak-field unmarked singleton; the corresponding
+hard-pin variant does not justify these directed bounds for soft pins.
+
+Hold the spin at t+1 fixed and compare its different values in the
+normalized past half-chain, the future message canceling. The
+one-site update comparison bounds the expected distances by the
+solution with off-diagonal entries c, the same far wall, and the
+prescribed boundary distance D at t+1. Its supersolution is
+D q^(t+1-j) at j<=t, q=(1-sqrt(1-4c^2))/(2c)=0.36191420548...
+The random-site comparison proof is given in OneTickWilsonScreening-
+WithSparseObservedSpins, section 2; it uses the Neumann series since
+2c<1. Pass to infinite walls by uniqueness. This bounds the weighted
+Wasserstein Lipschitz constant of the past-endpoint conditional
+channel by q. Reversal gives the same for the opposite channel.
+Their composition is reversible, positive semidefinite, compact
+and smoothing at the fixed regulator (all one-step kernels and
+normalized marginals are smooth and positive on S^3). Every nonzero
+L2 eigenfunction of that composition is Lipschitz; its nonconstant
+eigenvalues are <=q^2 by the Lipschitz contraction. Thus the genuine
+L2 maximal correlation of the two adjacent spins given W is <=q.
+Tensorization across the independent conditional line pairs gives
+the same norm bound on all centered endpoint functions of the family.
+
+If I_soft,S(f) is half the sum of the two integrated endpoint
+variances given W, then for all physical L2 slice functions,
+
+       <f,(I-M)f> >= (1-q) I_soft,S(f).                           (1)
+
+This uses the conditional centered covariance bound and retains
+the nonnegative squared difference of conditional means in the
+Dirichlet form. No exception over many lines is taken.
+
+3. The one-spin observation with an arbitrary full-star prior
+
+For the probability mu_t(ds) proportional to exp(t e.s) ds on S^3,
+with e any unit vector and t>=0, the round-gradient Poincare constant
+satisfies C_P(mu_t)<=C/(1+t). Here are details. The polar angle
+theta and the color angle omega on S^2 are independent, with theta
+density p proportional to sin(theta)^2 exp(t cos(theta)). Write F
+for its cumulative distribution. For t>=16 and theta<=4/sqrt(t),
+F(theta)/p(theta)<=C theta<=C/sqrt(t) by the sine bounds and
+t(1-cos(theta))<=8. For theta>=4/sqrt(t) the negative logarithmic
+derivative t sin(theta)-2 cot(theta) is >=c sqrt(t). Before pi/2
+use sin(theta)>=2theta/pi and cot(theta)<=1/theta; through 3pi/4
+use sin(theta)>=1/sqrt(2); above 3pi/4 use
+-2cot(theta)>=sqrt(2)/sin(theta) and AM-GM. Integration of this
+tail gives (1-F(theta))/p(theta)<=C/sqrt(t). Consequently the
+radial Poincare constant is <=C/t: on each side of the median
+subtract the value at the median, integrate the squared function
+by parts against F or 1-F, and apply the ratio bound and Schwarz.
+
+For the angular term take the radial mean m(omega) and use the
+Poincare constant 1/2 of S^2. Weighted Schwarz gives
+Var_omega(m)<=E_theta sin^2(theta)/2 times
+E[|grad_omega f|^2/sin^2(theta)]. Integration by parts differentiating
+sin^3(theta) exp(t cos(theta)) gives E sin^2(theta)=3 E cos(theta)/t
+<=3/t. Together with the radial estimate this bounds the variance
+by C/t times the full round Dirichlet energy. For bounded t use
+Haar density comparison. Smooth approximation yields the stated
+Poincare bound for the form domain.
+
+With a prior mu_t on s, consider its channel Y|s with tilt J s.
+For T g(s)=E[g(Y)|s], differentiation of the normalized conditional
+law gives, in a unit tangent direction v,
+
+     d_v T g = J Cov(g(Y),v.Y|s).
+
+The tangent polarization variance of Y is E sin^2(theta)/3<=1/J
+by the same integral formula and symmetry. Taking the supremum
+over unit tangents after Schwarz yields
+|grad T g|^2 <= J Var(g(Y)|s), with no dimension factor. Hence
+Var(Tg)<= C J/(1+t) E Var(g(Y)|s). Total variance now bounds the
+squared L2 maximal correlation of the INPUT and the noisy readout by
+
+       1-rho(t,J)^2 >= (1+t)/(1+t+C J).                           (2)
+
+The reverse direction of the channel has the same maximal correlation.
+For an unobserved endpoint take rho=0. These bounds extend to general
+square-integrable tests by approximation at fixed parameters.
+
+4. Exact conditional ANOVA and what it controls on projected states
+
+For each cut separately condition further on every ORIGINAL spacetime
+link except the central copies of S. Call this record G_S. It determines
+Xi and the mask. All noise reports with parents outside these central
+spins provide no further information about the latter, given G_S.
+Before their central noise reports the hidden central spins have
+independent priors with tilts t_e=beta |W_e|; W_e here is the full sum
+of six oriented opposite staples, not the four-staple spatial field.
+No action face contains two central members of S. Include the two
+temporal neighbors in this conditional law, with the original Wilson
+normalizations. Write f_A, A subset of S, for the orthogonal
+Hoeffding/ANOVA components of the slice function in this product
+law, with the remaining slice variables fixed by G_S.
+
+On each nonempty component the conditionally independent observation
+channels have squared contraction <=product_(e in A) rho_e^2. The
+output components are still mutually orthogonal by independence and
+centering in each active coordinate. Integrated conditional variance
+can only decrease on adding G_S. This proves at either endpoint
+(or averaged over the two)
+
+ I_soft,S(f) >= E sum_(nonempty A)
+                       [1-product_(e in A) rho_e^2] ||f_A||^2,    (3)
+
+with the two endpoint contributions understood to be averaged if
+written without stationarity. For unflagged e take rho_e=0; for
+flagged e use (2) with J=20 beta. Any subset containing an unflagged
+link has weight one. A subset containing a link with |W_e|>=u>0
+has weight >=c(u)>0 on the fine tail. For all subsets the weight
+is >=c/(1+beta). In particular the right hand side is at least
+c/(1+beta) times the integrated full-star block heat-bath variance
+E Var(f(X_0)|G_S) in stationarity. G_S includes the adjacent entire
+time slices. This is not the conditional variance given only the
+complementary spatial links on the same slice.
+
+For any fixed partition into k separated classes covering all d
+spatial links, the averaged soft innovation has a quantitative
+all-state floor at each fixed regulator:
+
+   (1/k) sum_S I_soft,S(f) >= exp[-C(1+beta)d] Var_pi(f),          (4)
+
+for bounded k, pi the true stationary slice law. To verify, for any
+e in S the block path heat-bath variance dominates its single-link
+version by conditioning on the other hidden spins. The exact single
+spin resampling density is >=exp(-12 beta) times Haar, since |W_e|<=6.
+Using two conditionally independent resamples gives a lower bound of
+exp(-12 beta)/2 times the stationary squared difference between f(U)
+and f(U with e replaced by an independent Haar link). The stationary
+slice density pi=h^2 has inf(pi)/sup(pi)>=exp(-C beta d):
+the spatial half-weight and product kinetic integrand at arbitrary
+two initial slices differ pointwise by at most exp(C beta d), also
+after the temporal gauge integral. The positive one-tick Perron
+equation gives the same bound on the ratio of h's. Compare the
+squared difference to full product Haar using inf(pi), sum over
+all e and apply the product Efron--Stein variance inequality. Also
+Var_pi(f)<=sup(pi) Var_Haar(f) by minimizing over constants. Counting
+a given class at most d times and using (3) gives (4) after absorbing
+k d(1+beta) and the one-link factor into its exponential. Density
+equivalence at fixed volume makes these arguments valid for all L2
+functions. The kernel of the averaged innovation is therefore exactly
+the constants, even without energy projection. One class by itself
+still leaves functions of its retained links unchanged. Hard sparse
+observations had exactly readable nonconstant cube data.
+
+The bound (4) vanishes much faster than a in the matched volume.
+There is also a specific limit to using only the weakest coefficient
+in (3). Since G_S observes X_(-1),X_(+1), its heat-bath variance is
+at most <f,tanh(aH)f>. The symmetric two-neighbor linear predictor
+uses g=M(I+M^2)^(-1) f at both neighbors: stationarity gives squared
+error <f,(I-M^2)(I+M^2)^(-1)f>, and conditioning is at least as
+informative as that predictor. Thus for f in the actual H<=Lambda
+band this variance is <=a Lambda ||f||^2. Its uniform c/(1+beta)
+multiple is itself o(a)||f||^2. Proving the desired order-a lower
+bound requires stronger control of the weighted components in (3)
+or of the original larger soft-record innovation. The uniform
+one-tick screening and the fixed-regulator all-state inequality do
+not establish a positive continuum mass gap.
+
+In the original heat-correlation normalization, let
+delta_N=exp[-C(1+beta)3N^3] with C large enough for (4).
+By (1) the self-adjoint M on the centered stationary Hilbert space
+has spectrum at most 1-(1-q)delta_N, and M is nonnegative. For every
+centered f and every physical t>=0, spectral calculus therefore gives
+
+    <f,exp(-tH)f> <= ||f||^2 exp(-m_cert t),
+    m_cert=-(1/a) log(1-(1-q)delta_N)>0.
+
+This is an exponential estimate for the actual finite spatial lattice.
+Along the prescribed sequence N=P/a at fixed P with beta growing
+logarithmically, this explicit certified threshold tends to zero.
+It gives no limiting value for the true first excitation energy.

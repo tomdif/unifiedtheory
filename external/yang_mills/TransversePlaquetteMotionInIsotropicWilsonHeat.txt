@@ -1,0 +1,233 @@
+Transverse motion of the isotropic Wilson plaquette and the physical mass test
+18 November 2026
+
+1. A momentum comparison that includes every positive mass sector
+
+Assume a nontrivial positive-metric relativistic continuum theory with
+the covariance, vacuum and density properties in TwoCopyLocalCubicMassDetector.txt.
+That note constructs a positive scalar shell measure
+rho(dM)=16 pi^3 M^2 lambda_M(dM), M>0, where lambda_M is the mass
+pushforward of a finite measure. Its lower support endpoint m equals the
+full positive-energy threshold, even if there is only massless one-particle
+weight in the original soft sector. The construction uses two independent
+copies, a dense family of local words and the Lorentz average. Restricting
+this calculation to a single plaquette would give only its visible channel.
+
+Consider the spatial Fourier density of its scalar Euclidean correlation
+at time t>0. Overall Fourier constants cancel in the following ratios:
+
+   W(t,p) = int rho(dM) exp[-t sqrt(M^2+|p|^2)]/(2 sqrt(M^2+|p|^2)).
+
+In particular 0<W(t,0)<infinity, including when m=0, because
+rho(dM)/M is proportional to M lambda_M(dM). At each t these Fourier
+values can be obtained by ordinary compactly windowed position readings
+in the continuum followed by removal of the window. The radial kernel
+is nonnegative and O((t^2+|x|^2)^(-2)) by section 2 of the cited note;
+it is integrable in three spatial dimensions. Take the mesh and period
+limits of fixed compact observations before removing the window. This
+does not assume uniform convergence of the full lattice Fourier sum.
+
+Let |p|=kappa/sqrt(t), with kappa>0 in fixed physical units. Then
+
+   lim_(t->infinity) W(t,p)/W(t,0)
+      = exp[-kappa^2/(2m)] if m>0, and equals zero if m=0.          (1)
+
+Under probability proportional to exp(-tM)rho(dM)/M the integrand of
+the ratio is the bounded multiplier
+
+   (M/sqrt(M^2+kappa^2/t))
+        exp[-kappa^2/(sqrt(M^2+kappa^2/t)+M)].
+
+The probability concentrates at the lower support endpoint. This
+follows by comparing any interval above m+epsilon to the positive
+mass below m+epsilon/2, using a fixed earlier heat time to control
+the tail. If m>0 the multiplier converges locally uniformly there.
+If m=0 the exponential alone tends uniformly to zero along M->0,
+t->infinity. This proves (1) regardless of a particle pole or of how
+small the spectral weight near the threshold might be. Thus one
+lower bound q>0 on the moving-to-zero-momentum ratio at arbitrarily
+late physical times would prove m>=kappa^2/[2 log(1/q)] for 0<q<1.
+SpacelikeWilsonReadingsForThePositiveTimeHeat.txt, sections 1-2,
+also gives a one-copy realization by averaging with a finite probability
+law on ordinary boosts. It retains nonzero null momenta directly.
+
+2. The corresponding comparison on the original isotropic Wilson lattice
+
+Here lattice spacing is one. Take a fixed even spatial torus N>=16,
+isotropic SU(2) coupling b>0, and denote u=b/4. Let O_x be the sum
+over the three orientations of the four faces incident on x in that
+orientation, each fundamental character divided by four. Center O_x
+in the true stationary vacuum. Define
+
+   W_b(n,k)=sum_x exp(i k.x) <O_0 h_b, T_b^n O_x h_b>,
+
+with T_b the vacuum-normalized homogeneous transfer. Each Fourier
+value is a nonnegative momentum-sector norm by translation invariance.
+The same definition with a periodic centered correlation will also work
+below. For each fixed tau>0 take n=floor(tau/u^4) as b decreases to
+zero. At every spatial lattice momentum the actual correlation ratio is
+
+   lim_(b->0) W_b(n,k)/W_b(n,0)
+     = [v(k)^* exp(tau [L(k)-22 I]) v(k)]/3,                     (2)
+
+where v_i(k)=product_(h!=i) cos(k_h/2) and, in the face-center Fourier
+convention,
+
+ L_ii(k)=2 sum_j cos k_j,       L_ij(k)=8 cos(k_i/2)cos(k_j/2), i!=j.
+
+The time n tends to infinity even at fixed spatial size. The denominator
+is the actual source heat at n. The factor cos(k_h/2) comes from the two
+possible displacements in direction h from a vertex to its incident face
+center. It is absent at zero momentum. The value 22 is the top eigenvalue
+of L(0) on the uniform orientation vector.
+
+Muenster previously calculated the energy-momentum expansion through
+higher order, and his equation (28) and Table 1 give the same leading
+matrix up to a scalar and the same quadratic coefficient 7/3. His
+parameter is the character variable, equal to b/4+O(b^3). The argument
+below derives the two spatial contributions in (2) and controls the
+long power with the actual Wilson source. Reference: G. Muenster,
+Effective transfer matrix for low-lying glueball states in lattice gauge
+theory, Nucl. Phys. B256 (1985) 67-76,
+https://www-library.desy.de/preparch/desy/postpr/1985/desy85-007.pdf .
+
+3. Eliminating the vacuum and the first six-edge states
+
+Write C for the normalized electric convolution on the gauge-invariant
+spatial Hilbert space. Its multiplier for edge label l is I_(l+1)(b)/I_1(b).
+Let P project onto the orthonormal elementary face characters chi_p,
+0 denote the constant vector, and Q the remaining space. On P the
+multiplier is q=(I_2/I_1)^4=u^4(1+O(u^2)). On Q,
+
+          C_Q/q = u^2 P_6 + O_N(u^4)  in operator norm,             (3)
+
+where P_6 projects on simple length-six fundamental loops. To see this,
+the total edge label is even on the bipartite torus by fusion parity at
+each vertex of one sublattice. An occupied spin graph has no degree-one
+vertex. At total label <=6 a connected component of the support is a
+single cycle: two distinct cycles need at least seven distinct edges,
+since two different four-cycles share at most one edge, and a six-cycle
+with a chord already has seven. A simple cycle has constant label.
+Thus only the length-four and length-six fundamental cycles occur.
+Two components already cost at least eight. For higher labels use the
+positive Bessel factorial series uniformly in l and the fixed number of
+edges. It gives operator norm O_N(u^8) on the remainder of C. This
+argument applies on the full physical space, without inserting a center
+projection. The large even N prevents short winding exceptions.
+
+Let D=exp(t sum_p chi_p), t=b/2=2u. The transfer D^(1/2) C D^(1/2)
+has the same positive eigenvalues as X=C^(1/2) D C^(1/2). By positive
+min-max comparison of X with C times exp(+-O_N(b)), its eigenvalues
+split into one near 1, the face cluster at q(1+O_N(b)), and a tail
+below O_N(u^6). In the equation Xv=lambda v for a cluster eigenvalue,
+first eliminate the vacuum component. In the P block divided by q
+this produces
+
+   D_PP-D_P0 D_0P/(D_00-lambda)
+       = D_00 [Cov_D(chi_p,chi_p')]_(p,p') + O_N(u^6),             (4)
+
+since D_P0=O_N(u), lambda=O_N(u^4). Here Cov_D is in the genuine
+three-dimensional magnetic measure D dHaar/D_00.
+
+For distinct p,p' the off-diagonal in the covariance in (4) is
+u^4 times the number of elementary cubes containing both faces, plus
+O_N(u^5). Indeed differentiate log int exp(sum_p t_p chi_p) twice.
+Through total degree six the only mixed connected monomials are the
+six distinct faces of a cube. A surface of at most six distinct faces
+with a free edge allows that face's Haar trace to be integrated to its
+constant marginal, including all powers of its character. Repeat this
+peeling in any joint moment. To classify a set with no free edge,
+take a vertex of maximal coordinate sum in a lifted connected component.
+The three possible inward faces must all occur to close its incident
+edges. Their six remaining outside edges form a skew hexagon. Each new
+unit face can cover at most two of these edges; the only ways to cover
+two with a new face are the three other faces of this cube. Thus at least
+six faces are necessary, and equality forces a cube. With N>=16 all
+components of at most six touching faces lift without winding. On an
+oriented cube Haar orthogonality gives integral of the six fundamental
+traces 2^(8-12)=1/16: one factor 1/2 per edge and one free color index
+per vertex. Every proper subset has independent trace marginals by
+peeling. Hence its mixed log coefficient is 1/16; differentiation
+leaves t^4/16=u^4. The diagonal of (4) is a common scalar by symmetry.
+
+Next eliminate Q. The vacuum-subtracted P,Q vertex, before restoring
+the kinetic weights, is t P(sum chi_p)Q+O_N(u^2). The Q resolvent has
+relative correction O_N(u^2) to 1/lambda by (3). Equations (3)-(4)
+give the additional off-diagonal leading term
+
+   t^2 u^2 <(sum chi_r)chi_p, P_6 (sum chi_s)chi_p'>.              (5)
+
+For p!=p' the only nonzero pairing requires r=p', s=p and a common
+edge. The odd edge set of two faces must agree with the six-cycle,
+and no four distinct faces have zero mod-two boundary. A pair sharing
+an edge has length-six cycle projection of amplitude 1/2 by Haar
+orthogonality on the common link. Thus (5) gives u^4 per shared edge.
+All errors after division by q are O_N(u^5), uniformly in cluster
+eigenvalues. Diagonal contributions are common scalars. In (4) changing
+the D_00 prefactor to one for its off-diagonal changes only the error.
+
+Consequently the equation on the P component y is
+
+   (lambda/q - s_N(b)) y = u^4 L y + O_N(u^5)||y||,               (6)
+
+with s_N(b)->1 common to all cluster vectors. In real space L has zero
+diagonal and gives one for a shared edge and one for membership in the
+same unit cube (the two contributions add). Like-oriented faces hop
+one step in each signed coordinate direction. Each face has four
+neighbors of either other orientation, with weight two. Fourier
+transformation gives exactly the matrix in (2).
+
+The eliminated vacuum component in X is O_N(u^3)||y|| and its Q
+component O_N(u^2)||y|| by the same block equations. Mapping to an
+eigenvector of the physical transfer by D^(1/2) C^(1/2)/sqrt(lambda)
+therefore gives y+O_N(u)||y||. The Perron vacuum tends to the
+constant. The projections of the actual centered insertion O_x h_b
+onto the face cluster hence tend to its plain Haar face coefficients;
+it is exactly orthogonal to the Perron vector. At fixed N this cluster
+has fixed finite dimension. In any convergent subsequence of its
+projected eigenbases, (6) gives an eigenbasis of L and limits of
+u^(-4)(lambda/q-s_N). The n-th powers after division by
+(q s_N)^n converge to exp(tau L), with scalar Perron normalization
+canceling in the reported ratio. The tail contributes at most
+O_N((C_N u^2)^n) at this normalization. This proves (2), including
+at degenerate momenta without choosing an eigenvector branch.
+
+On a finite time circle of length J_time>=3n the same limit holds
+with thermal centering. For normalized transfer eigenvalues 1 and
+lambda_1>=..., the contribution from nonvacuum remote rows before
+division by the source heat is O_N(lambda_1^(J_time-n-1)). Use the
+bounded source and a uniformly bounded one-step trace at small coupling,
+which follows from the product kinetic trace and bounded D. Re-centering
+the mean costs O_N(lambda_1^(J_time-1)) or less. The denominator in
+(2) has order (q s_N/lambda_vac)^n times a strictly positive bounded
+factor at fixed tau,N, and lambda_1 is q(1+O_N(u)) when vacuum normalized.
+The extra n-1 powers suffice even on this very small denominator.
+
+4. What the spatial motion measures
+
+At k=0 the other two eigenvalues of L are -2. Expanding its simple
+upper eigenvalue around zero gives
+
+   lambda_top(L(k)) = 22 -(7/3)|k|^2+O(|k|^4).                   (7)
+
+The diagonal contributes -|k|^2, the ordered off-diagonals contribute
+-(4/3)|k|^2 in the normalized constant orientation vector. The change
+of the eigenvector first affects order four because L(k)-L(0)=O(k^2)
+and the orientation splitting is 24. For N increasing, tau->infinity,
+and allowed momenta with sqrt(tau) k -> K, take the small-b limit
+of (2) first at each fixed N,tau. The result is exp[-(7/3)|K|^2].
+The scalar centered source has unit limiting overlap in orientation
+at k->0. One can choose N/sqrt(tau)->infinity for momentum resolution.
+There is no claim of a remainder uniform in N at fixed b, or that
+the spatial and time periods are equal in this strong-coupling limit.
+
+Thus the original *isotropic* Wilson action produces a definite
+transverse diffusion coefficient on its strong-coupling plaquette
+band. Only a small fraction of ticks move the excitation; the time
+of order (4/b)^4 in (2) resolves those moves. This gives a normalized
+long-time benchmark for comparing neighboring spatial momenta.
+The continuum criterion (1) needs the corresponding nonzero ratio
+on the opposite trajectory b(a)->infinity, at increasing physical
+time with spatial cutoffs removed and with all physical sectors
+represented. Neither the expansion at zero nor its finite-volume
+remainder supplies that comparison.

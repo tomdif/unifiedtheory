@@ -1,0 +1,245 @@
+Rough reference fields and conditional prediction of Wilson plaquette angles
+
+Consider the interior R^3 spatial block, with R>=2, in the two-step
+homogeneous SU(2) Wilson bridge of WilsonBareCoreExclusionOnPhysicalBlocks.txt.
+The ambient periods are at least 4 and at least R. Let b>=0, and for each
+spatial face p write theta_p=acos(Re U_p) in [0,pi]. There is a fixed
+ordered list of K=2R^3-3R^2+1 internal faces with the following property.
+Condition on both temporal walls and on the spatial links outside the
+list of K internal pivot links defined below. A predicted angle alpha_j
+may use that information and the first j-1 entire pivot links. For u>0,
+
+  Pr{ sum_(j=1)^K |theta_j-alpha_j|^2 <= u }
+      <= min(1,[C sqrt((1+b)u/K)]^K).                                 (1)
+
+The constant is absolute and the probability bound holds on each such
+conditional fiber for normalized regular conditional laws. In particular
+the reference configuration can be rough, inhomogeneous and picked using
+both outer time cuts. No low-action assumption on its curvature is needed.
+
+1. A scalar marginal of a tilted Haar quaternion
+
+Conditional on all other central links, any one selected link has density
+proportional to exp(h dot q) relative to Haar on the unit 3-sphere, with
+t=|h|<=6b. Left and right quaternion factors and inversion are orthogonal
+maps, so the same statement holds for a face containing just this one
+unfixed link if its other factors are given. For the polar angle theta
+of that face and polar angle eta of its tilt, spherical coordinates give
+
+ p(theta)=(2/pi) sin^2(theta) exp(t cos(eta) cos(theta))
+          sinh(s)/[s Z(t)],   s=t sin(eta) sin(theta),
+ Z(t)=int exp(t q_0) dq.
+
+At s=0 use the continuous extension. The uniform bound Z(t)>=c e^t/
+(1+t)^(3/2) follows by integrating the cap 1-q_0<=1/(1+t).
+Also sinh(s)/s<=C exp(s)/(1+s). Consequently
+
+ p(theta)<=C (1+t)^(3/2) sin^2(theta)
+          exp[-t(1-cos(theta-eta))]/[1+t sin(eta) sin(theta)].
+
+For t>=1 and sin(eta)>=sin(theta)/2, the factor t sin^2(theta) is
+absorbed in the denominator. In the other case |theta-eta|>=sin(theta)/2
+since sine is 1-Lipschitz. Then 1-cos(theta-eta)>=2|theta-eta|^2/pi^2
+absorbs the same factor in the exponential. For 0<=t<=1 use the bound
+directly. Thus p(theta)<=C sqrt(1+b), uniformly in the external field
+and the previously fixed oriented face transports. The statement is a
+density bound in theta, including angles close to either central element.
+
+2. Prediction along the independent lattice link coordinates
+
+Use the tree on the open R-cube formed by all internal 1-links, internal
+2-links in x_1=0, and internal 3-links in x_1=x_2=0. Keep all these
+and the exterior fixed. There are 3(R-1)R^2-(R^3-1)=K non-tree pivots.
+In x_1=0 take the 23 faces in increasing x_2 to introduce each new
+3-link. Then, in increasing x_1, take the 12 and 13 faces extending
+to the next plane, introducing precisely one new transverse link each.
+The other links of the assigned face are all in the past of its pivot.
+This uses only open-cube faces even when R is an ambient period.
+
+Let F_j consist of the conditioning information and the first j pivots.
+Applying section 1 conditional on every link except the current pivot
+and averaging gives Pr(theta_j in I | F_(j-1))<=C sqrt(1+b) |I|
+for every Borel set I. The face rotations and any choice of alpha_j
+are already F_(j-1)-measurable. The same bound therefore holds for the
+signed residual theta_j-alpha_j given F_(j-1), and by conditioning
+again, given the earlier signed residuals alone and the original
+conditioning information. The chain rule bounds their joint law by
+[C sqrt(1+b)]^K times K-dimensional Lebesgue measure. The Euclidean
+radius sqrt(u) ball has volume <=[C sqrt(u/K)]^K, which proves (1).
+
+3. Attempting to follow a fluctuating background
+
+For any two SU(2) face variables P,Q and any conjugation of Q, the
+round S^3 distance between P and that conjugate is at least
+|theta(P)-theta(Q)|. Chord is at least 2/pi times round distance.
+Consequently, if some vertex gauge aligns a central cut U to an
+arbitrary reference field H with total squared plaquette mismatch <=u,
+the predicted angles from H meet (1) with radius squared pi^2 u/4.
+This necessity even allows a separate best conjugation at each face.
+For M reference fields determined by the allowed information, take the
+union bound M times the right side. If a reference family has an
+angular covering at radius sqrt(u) in Euclidean norm, one may use
+its covering number and enlarge the residual radius by sqrt(u).
+
+At aR approaching a fixed positive length, b comparable to log(1/a),
+and u=c/R, the log probability for any such fixed template is at most
+
+  -2K log R + (K/2) log log R + O(K).
+
+The probability still tends to zero for template families with
+log M=o(K log R). For an event defined on a single cut without dependence
+on temporal walls, the two-step kernel comparison also bounds its
+probability in every state with physical energy <=E by exp(2aE) times
+this probability bound, as in WilsonBareCoreExclusionOnPhysicalBlocks.txt.
+If references use the temporal walls, the statement instead bounds the
+two-step kernel with the path event inserted, pointwise relative to
+the unrestricted two-step kernel.
+
+This defeats one extension of the mesoscopic path argument: replacing a
+flat template by a predictable rough field whose individual bare
+plaquette conjugacy classes must match at total squared cost O(1/R).
+It allows a construction that integrates the UV fluctuations, or
+couples them using information from the current pivot itself. The
+estimate supplies no lower bound on the fraction of a late physical
+source's variance carried by these angular innovations.
+
+4. A third neighboring cut controls wall-dependent templates in every low band
+
+Let A be the event in (1), or its union over M predictors satisfying
+the same measurability conditions. The observable here is the
+probability of that original path event under density |f(X_0)|^2
+relative to the stationary Wilson path, with ||f||_pi=1. This includes
+templates chosen after inspecting both actual walls and all the allowed
+exterior data. For every f in the physical spectral band [0,E],
+
+  E_stationary[|f(X_0)|^2 1_A] <=
+       min(1,e^(2aE) M [C(1+b) sqrt(u/K)]^K).                        (2)
+
+The whole low-energy band is meant; signed superpositions are allowed.
+For a general unit normalized one-step preparation f=P chi the factor
+e^(2aE) can be replaced by ||chi||_pi^2. In particular f=P^j f_0/sqrt(G_j)
+has that factor G_(j-1)/G_j for j>=1 and G_j>0.
+
+To verify the Perron factors, use the unprojected open temporal-gauge
+chain, on which invariant readings have their physical law. With Haar
+reference dx, let K_0(x,y)=w(x) C(x,y) w(y), where w=exp(-b S_mag/2)
+and C is the mass-one product kinetic kernel. Normalize its positive
+Perron vector h by int h^2 dx=1 and write its top eigenvalue lambda.
+Then pi(dx)=h(x)^2 dx, l=w h, the Markov row density relative to dy is
+K_0(x,y)h(y)/(lambda h(x)), and h=w(C l)/lambda. These identities
+apply by restriction to invariant states without inserting any
+gauge-dependent endpoint tests.
+
+Given the original two walls x,y and middle cut z, sample an auxiliary
+neighbor v independently of all original data CONDITIONAL ON z, with
+law P(z,dv). This preserves the entire original marginal. Conditional
+on z, x,y,v are independent Markov rows by stationarity and reversibility
+for x and y, and by construction for v. For normalized f=P chi, Jensen
+therefore bounds the left side of (2) by E[|chi(v)|^2 1_A]. With x,y,v
+all fixed, the density of z relative to Haar is proportional to
+
+ h(z)^2 [w(z)/h(z)]^3 C(z,x) C(z,y) C(z,v)
+     = lambda w(z)^2 C(z,x) C(z,y) C(z,v)/(C l)(z).                  (3)
+
+The omitted constants depend only on the three outer cuts. Additional
+ordinary path data beyond x,y do not alter the middle law given x,y.
+On a single link q, with every other middle link fixed, the numerator
+in (3) has log-Lipschitz constant <=7b in round distance: four magnetic
+staples and three kinetic linear tilts. The last denominator is a
+positive mixture of exp(b q dot k) with |k|=1, by conditioning the
+positive integration in C l on the endpoint value k of this link.
+Its logarithm is b-Lipschitz because this is true termwise. Thus the
+conditional single-link log density in (3) is 8b-Lipschitz, uniformly
+in all three cuts and spatial volume.
+
+For a normalized positive density on S^3 with L-Lipschitz log, the
+density of its polar angle relative to any fixed pole is <=C(1+L).
+Indeed write that density as c sin^2(theta) A(theta), with A the
+directional average of the original density on the polar sphere.
+Along each meridian the original density ratio at two angles is
+between exp(-L|theta-theta'|) and exp(L|theta-theta'|), so A inherits
+the same bounds. From theta take an interval of length
+ell=1/[4(1+L)] in the direction of pi/2, continuing across pi/2 if
+needed. Throughout it sin(theta')>=cos(1/4) sin(theta) and
+A(theta')>=exp(-1/4) A(theta). The angle density integrates to one,
+giving the asserted pointwise upper bound. Fixed translations and
+inversion of the link preserve the metric, so the result holds for
+the assigned face. Apply the sequential conditional bound of section 2
+also fixing v and then the union bound over templates. It gives
+Pr(A | v,x,y)<=M[C(1+b)sqrt(u/K)]^K. Integrating against |chi(v)|^2
+proves (2), since v has marginal pi and ||P^(-1)f||<=exp(aE) on the
+positive finite-energy band. At b=0 that band lies in the Haar vacuum.
+
+Equation (1) retains the better sqrt(1+b) angular density for the
+ordinary two-wall bridge. Extending that constant to (3) would need
+another property of the actual Perron density. For example a general
+positive mixing law supported equally on k and -k gives denominator
+cosh(b q dot k). With zero numerator tilt the normalized density is
+proportional to 1/cosh(b q dot k). The polar angular density at pi/2
+is then of order b: its unnormalized angular integral is comparable
+to 1/b by substituting x=cos(theta). This is a test of the general
+mixture argument. No claim that the Wilson Perron mixture realizes
+that test is needed for (2).
+
+At fixed physical side aR and b comparable to log R, take u=c/R for
+fixed c>0. A family covering an amount bounded below by a positive
+constant of the middle-state weighted path law must satisfy
+
+          log M >= 2K log R - K log log R - O(K) - 2aE.              (4)
+
+For the ordinary two-wall bridge use (1); the subleading subtraction
+there is (K/2) log log R. For angle coordinates alone the leading
+coefficient 2 is sharp. A Cartesian grid of spacing sqrt(u/K) covers
+[0,pi]^K by radius sqrt(u) and has log cardinality <=2K log R+O(K)
+in this regime. If an actual reference connection is wanted for each
+grid vector, fix the tree and prescribe one quaternion of the specified
+angle for each assigned face. In the triangular order of section 2
+each such equation has a solution for its fresh pivot link, since its
+other factors are already fixed. This realizes every grid vector on
+the open block. The upper cover concerns the K pivot angles. Fitting
+all unselected holonomies, or attaining close link distance after one
+common gauge change, imposes further conditions.
+
+5. A slow mode compatible with all the preceding local density bounds
+
+To test whether uniform angular unpredictability itself forces a physical
+heat gap, take K visible unit quaternions with product Haar nu. Write
+h(q)=Re(q) and delta=1/(2+b), b>=1. Define positive normalized densities
+p_+(x)=prod_i (1+delta h(x_i)), p_-(x)=prod_i (1-delta h(x_i)),
+pi=(p_++p_-)nu/2, m=(p_+-p_-)/(p_++p_-), and the Markov transfer
+
+                 P(x,dy)=[1+m(x)m(y)] pi(dy).
+
+It is strictly positive as a kernel at each finite K and positive
+semidefinite as an operator. All variables of the state are the K
+observed quaternions. Since int m dpi=0 the only nonzero centered
+eigenvalue is q=int m^2 dpi with eigenvector m. Direct integration gives
+
+ (1-delta)^K <= 1-q = int 2p_+p_-/(p_++p_-) dnu
+       <= int sqrt(p_+p_-) dnu <= exp[-K delta^2 int h^2 dHaar/2].
+
+Here the lower bound uses the pointwise minimum. At K proportional to
+N^3 with N<=C b^(1/4), the lower bound tends to one. On the other hand
+at N proportional to exp(b)=1/a, the upper bound is o(a) and the physical
+excitation -log(q)/a tends to zero.
+
+Even on a two-wall bridge, the angular density of any one coordinate
+conditional on all the others is bounded by an absolute constant. For
+this, write m=tanh(s) with s=sum_i arctanh(delta h(x_i)). Changing one
+coordinate changes s by <=2 arctanh(delta). For any |d|<=1 the logarithmic
+derivative in s of 1+d tanh(s) has magnitude <=2. In the middle-cut
+density pi(z)[1+m(x)m(z)][1+m(z)m(y)] the first factor changes by a ratio
+at most (1+delta)/(1-delta) and each additional factor by at most
+exp[4 arctanh(delta)]. This bounds the conditional density relative to
+Haar, whence the angle density is bounded, including after fixed rotations.
+It yields the full sequential estimate of section 2 in this model even
+without the factor sqrt(1+b). The two product laws restricted to any
+fixed stencil also merge as delta tends to zero.
+
+Thus both arbitrarily strong damping on shrinking physical boxes and
+a uniform supply of unpredictable local angles can coexist with a
+collective visible observable whose physical decay rate vanishes.
+This transfer is spatially nonlocal and is an exact counterexample to
+that implication alone. The Wilson problem still has its particular
+local interactions, whose control for the collective late observable
+is the outstanding dynamical input.

@@ -1,0 +1,187 @@
+Matched homogeneous Wilson susceptibilities and magnetic orientation response
+19 November 2026
+
+1. Three spacetime variances on the original hypercube
+
+On the periodic isotropic SU(2) Wilson N^4 lattice, V=N^3, use
+S_ij=b sum_x (1-Re U_ij(x)), S=sum_(i<j) S_ij. Thus S includes the
+factor b. Define B_i=sum_(k<l, k,l distinct from i) S_kl and D=B_4-B_3
+=S_13+S_23-S_14-S_24. B_4 sums all purely magnetic plaquettes over
+the ENTIRE time circle. Write chi_S=Var(S)/N^4 and analogously for
+chi_B and chi_D. At each b and N, permutation of the four coordinates
+and sum_i B_i=2S give the exact identity
+
+                    chi_B=chi_S/4+(3/8)chi_D.                      (1)
+
+Indeed Cov(S,B_i-S/2)=0. The four centered variables B_i-S/2 sum to
+zero, have common variance, and distinct pair covariance equal to
+minus one third of that variance. The variance of their difference
+is therefore 8/3 times the common variance. The isotropic pressure
+gives chi_S directly. The additional nonnegative term is the second
+derivative at t=0 of N^-4 log Z for the real, everywhere homogeneous
+anisotropic tilt exp(tD). This pressure is even in t under the
+interchange of axes 3 and 4. Reflection symmetry alone gives no upper
+bound on its curvature at zero.
+
+In fact along the homogeneous weak-coupling trajectory, with even
+periods and the one-face estimate E b(1-Re U_p)<=C,
+
+                liminf chi_D >= 1/3,
+                liminf (chi_B-chi_S/4) >= 1/8.                     (2)
+
+Select every 3-direction link based at x with x_1+x_2+x_4 even. There
+are N^4/2. No elementary plaquette meets two, by the parity change
+across each of directions 1,2,4. Conditional on their complement the
+selected links are independent. At a selected e their density on S^3
+is proportional to exp(b v dot u), with v the six-staple sum. The
+contribution varying D is -b w dot u, w the sum of just the four
+staple directions from planes 13 and 23. Each staple is a unit vector
+in the same one-link coordinates as u. On the actual joint sample each
+is within o_P(1) of u, since the expected price of each of the six
+faces is O(1/b). Consequently |v| -> 6 and w dot vhat ->4 in probability;
+these quantities are functions of the conditional exterior alone.
+
+For t=b|v|, the variance of the longitudinal coordinate u dot vhat is
+m'(t), where m(t) is its mean under exp(t Re u). It satisfies
+t^2 m'(t) ->3/2: under this law t(1-Re u) tends in its first two
+moments to Gamma(shape 3/2, rate 1), directly by the S^3 Haar density
+proportional to sqrt(1-x^2) dx at x=Re u and exponential domination.
+The transverse-longitudinal cross covariance is zero by rotations.
+The nonnegative contribution of this one longitudinal variance to
+Var(D|exterior) is b^2(w dot vhat)^2 m'(b|v|), tending in probability
+to 2/3. Conditional variances add over the selected links. Taking
+expectations and using their translation-equivalent one-link lower
+bound proves (2). In particular the additional orientation term in
+(1) is already extensive on the unmodified interacting Wilson path.
+This lower bound prices microscopic variance and gives no long-time
+lower bound.
+
+2. Actual two-slice covariances and a finite fixed-coupling upper bound
+
+Let B(j) be b times the spatial plaquette action at just time j;
+sum_j B(j)=B_4. Set g_B(d)=Cov(B(0),B(d))/V in the true periodic law.
+For every d the thermal spectral sum of the centered multiplication
+operator is nonnegative. Pair the indices i,j in it: terms of the form
+lambda_i^(N-d) lambda_j^d plus their reverses are decreasing from
+d=0 to the center d=N/2. Thus g_B is decreasing on that half-period,
+obeys reflection, and its sum over d on the period is chi_B. It follows
+from (1), for 0<=d<=N/2, that
+
+              g_B(d) <= (chi_S/4+3 chi_D/8)/min(N,2d+1).           (3)
+
+For d>=1 there is also a mandatory contact cost with a slightly different
+denominator. Given the complement of the selected links in section 1,
+the B(j)'s are independent across time; every such spatial face with
+a selected edge lies entirely on one slice. Their conditional variances
+sum to at least (1/3-o(1))N^4, by the very same four-staple calculation.
+For the desired bound one only needs the single-slice implication
+g_B(0)>=1/3-o(1). Summing the nonnegative g_B(d) at the other
+separations gives the alternative upper bound
+
+        g_B(d) <= (chi_S/4+3 chi_D/8-1/3+o(1))/min(N-1,2d),
+                       1<=d<=N/2.                                  (4)
+
+No inequality between different orientations of individual plaquettes
+enters (1)-(4). The homogeneous specific heat and the covariance of
+the magnetic slice action are different observations even on a
+perfectly isotropic hypercube.
+
+3. A coupling selection retaining the physical period to o(1)
+
+The following improvement for the TOTAL homogeneous susceptibility
+uses the pressure and Ward inputs of SU2WeakCouplingPressureAndHarmonic-
+Removal.txt and WilsonPressureFisherBudgetAndTimeWeightedAction.txt.
+The latter's integral in b held N fixed across a multiplicative coupling
+interval. That geometry need not stay near any one physical period.
+
+Write p_N(b)=N^-4 log Z_N(b), p_infty for its thermodynamic limit.
+The variable in the raw exponent is S/b, independent of b, so
+chi_S(N,b)=b^2 p_N''(b). The elementary volume comparison gives
+
+           |p_N(b)-p_infty(b)|<=C b/N.                             (5)
+
+Indeed tile a much larger torus by N-cubes. Drop all plaquettes
+crossing between cubes and integrate the unused links with Haar:
+the result is the product of the open-box partitions. Restoring the
+faces costs at most 2b each, with density O(1/N). The same open versus
+periodic comparison in one cube, and the thermodynamic limit, prove
+(5). The pressure input gives p_infty(b)=-(9/2)log b+C+o(1).
+
+Choose any smooth nonnegative coupling averaging density W_B(b)=
+w(b/B)/B, with w supported compactly in (1,2), integral one. Cover
+its support by a smooth nonnegative partition of unity phi_j of
+bounded overlap on equally spaced intervals of size O(h). Take, for
+example, h=B^-2. Give each interval a fixed aligned even integer N_j
+nearest P/a(b_j) at its center, for a chosen physical side P>0.
+Assume the trajectory has N_j>=exp(c B) there, and that changing b
+by O(h) changes log a by o(1). A bounded logarithmic derivative for
+a suffices for the latter; more generally one can formulate the
+construction for any target increasing N(b) obeying these two bounds.
+Fixed microscopic divisibility costs only a bounded rounding error.
+Every active N_j thus has a(b)N_j=P+o(1) on the support of phi_j.
+
+Twice integrating by parts against each smooth compactly supported
+W_B phi_j shows that
+
+  sum_j int W_B phi_j b^2 p_Nj''(b) db
+              = int W_B b^2 dp_infty'' + O(C B^3/(min_j N_j h^2))
+              = 9/2+o(1).                                         (6)
+
+The second derivative of a convex pressure can be taken as a measure.
+For the first line use (5) and
+sum_j ||(W_B phi_j b^2)''||_1<=C(1+B^2/h^2), obtained by differentiating
+the partition functions of the coupling variable (the functions
+phi_j, not the gauge partition Z). For the second line the smooth
+weight without phi_j has ||(W_B b^2)''||_1<=C. Hence the uniform o(1)
+error in the thermodynamic pressure on [B,2B] costs o(1) after two
+integrations by parts. The log term gives exactly 9/2. The same
+argument permits much smaller h whenever B^3/(min N_j h^2)->0.
+
+The local Ward/Bessel lower bound in the pressure-Fisher note gives
+chi_S>=9/2-o(1) pointwise uniformly in these geometries: take the
+fixed cell width first and then let that width tend to infinity.
+Together with (6) this bounds the weighted mean absolute deviation
+of chi_S from 9/2 by o(1). One can deterministically take at each b
+the j(b) of largest phi_j(b), whose weight is bounded below because
+overlap is bounded. Thus off coupling sets of W_B measure o(1), the
+actual homogeneous model at the CURRENT coupling b and the chosen
+near-matched integer size N_j(b) has chi_S=9/2+o(1). The error
+tolerance in this full-density conclusion can tend to zero slowly.
+There is no exception-set bound at a prespecified sequence of bare
+couplings or for an arbitrary exact N(b) changing at every site step.
+
+4. A physical-clock consequence in unrenormalized per-site units
+
+For the total action use the reflection-symmetric one-tick insertion
+A(j) consisting of the temporal prices of that step plus half the
+spatial prices at either end, all multiplied by b. Define
+g(d)=Cov(A(0),A(d))/V. For d>=1 the two marked kernels are separated
+by K^(d-1),K^(N-d-1). Their centered common insertion is self-adjoint.
+Pairing positive eigenvalues as above proves nonnegativity and
+monotonicity from d=1 through N/2. The diagonal d=0 is an ordinary
+variance and need not equal that one-step insertion spectral formula.
+
+On the selected couplings of section 3 and for each fixed integer M,
+the finite-slab subtraction and Ward bound in the pressure-Fisher
+note give sum_(d=1)^(N-1) min(M,min(d,N-d)) g(d)<=3+o_M(1). Indeed
+this follows pointwise from chi_S=9/2+o(1) and its fixed-M lower bound
+9/2-3/M for the shorter slab variance per four-volume. For any
+0<tau<=1/2 and d=floor(tau N), the terms at distances M,...,d
+count at least 2(d-M)+1 times and each costs at least M g(d).
+First taking the chosen mesh limit and then M->infty proves
+
+                   N g(floor(tau N)) ->0.                          (7)
+
+The same result holds uniformly in tau on every closed subinterval of
+(0,1/2]. Both the circle and the time separation in (7) stay at their
+assigned physical scales. This is a signed spatial sum of actual
+connected correlations, made positive after the whole, reflection-
+symmetric slice insertion. It is in UNRENORMALIZED per-spatial-site
+units. For comparison the naive dimension-four conversion of two
+density insertions and one three-dimensional spatial integration
+would multiply by a^-5, apart from field normalization. There is no
+heat-normalized exponential decay estimate in (7). For magnetic
+action alone (1) identifies an additional orientation susceptibility;
+the present calculation supplies a lower, but no uniform upper,
+bound on it. No physical mass gap or fixed-coupling removal of the
+exceptional sets follows.

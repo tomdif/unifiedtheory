@@ -1,0 +1,224 @@
+A uniform finite-size pressure surplus on growing Wilson four-tori
+18 November 2026. Analytical bound for the original homogeneous SU(2) law.
+
+1. Statement
+
+Use probability Haar, the price 1−Re U_p and partition Z_n(β) on the
+periodic four-cube with side n≥4. Set V=n^4, F_β(n)=log(Z_n)/V,
+c=(2/π)^(3/2), v=2π², and
+
+    I_4=∫_(T⁴) log[Σ_(i=1)^4 (2−2cos k_i)] dk/(2π)^4 .
+
+There are absolute constants C,β_0 with, for β≥β_0 and 4≤n≤β^(1/24),
+
+    log Z_n ≥ V[log c−(9/2)log β−3 I_4]
+                         +(3/2)log β−24 log n−C.                   (1)
+
+Consequently on every homogeneous comparison torus with N≥4β²,
+
+    n^4(F_β(n)−F_β(N))
+        ≥ (3/2)log β−24 log n−C−C n^4 β^(−1/60)log β.             (2)
+
+In particular 4≤n≤β^(1/5000) gives a lower bound
+(3/2−24/5000)log β−O(1), even when n→∞. More generally any fixed
+exponent α<1/240 in place of 1/5000 gives the bound
+(3/2−24α)log β−O_α(1). This compares actual log partitions, including
+the bulk and all powers of the fine volume. No flat-orbit dominance
+or asymptotic expansion uniform in n is presumed.
+
+2. An injective off-tree integration chart with its exact Jacobian
+
+Fix a root and a spanning tree of height at most 4n, e.g. assign each
+other site its parent by reducing its first nonzero coordinate by one.
+Fix all tree links to identity by gauge transformations with root
+value one. The off-tree links are product probability Haar: the
+original tree links generate the required vertex transformations and,
+conditional on them, each independent off-tree Haar variable is
+left/right translated by two fixed elements. The action is invariant.
+Thus 3V+1 off-tree variables remain. Write them as exp(x_e) in the
+principal quaternion chart, and set x=0 on the tree.
+
+For one real color let d_0 be graph gradient, Δ=d_0* d_0 and
+W=ker d_0* with standard Euclidean edge norm. Map y∈W to the unique
+representative x=y−d_0φ vanishing on the tree, setting φ(root)=0.
+This linear map J onto off-tree coordinates is bijective: inverse
+is orthogonal projection onto W after filling the tree entries by
+zero. Its absolute determinant in Euclidean metrics is exactly
+
+                   |det J|=(det' Δ / V)^(1/2).                    (3)
+
+To verify, form the square matrix with first columns the off-tree
+unit vectors and the remaining columns the incidence gradients of
+nonroot site indicators. Its determinant has modulus one by the
+root-deleted tree incidence minor. Orthogonally split edges into W
+and im d_0. The first diagonal block is the inverse of J and the
+second has volume determinant sqrt(det Δ_ground), where Δ_ground
+is the root-deleted matrix. Every principal cofactor of a connected
+graph Laplacian is det' Δ/V (diagonalize its adjugate using the
+constant unit zero vector). The block triangular volume proves (3).
+Use (3) independently on the three quaternion coordinates. Tree
+paths also give ||x||_∞≤(1+8n)||y||_∞ in vector-valued edge norms.
+
+Write y_e=b_mu+w_e for an edge in direction mu; each b_mu∈R³
+is constant and w is mean-zero in each orientation, divergence-free.
+The product metric volume on y is V^6 db dw since the twelve constant
+coordinates have norm multiplier √V. On w, use the mean-zero Gaussian
+proportional to exp[−β||d_1w||²/2], with d_1 the plaquette curl.
+The Fourier modes of d_1* d_1 on this subspace have nonzero scalar
+Δ eigenvalues each with multiplicity nine, counting three colors.
+Its Gaussian integral is
+
+              (2π/β)^(9(V−1)/2) (det' Δ)^(−9/2).
+
+The expected ||d_1w||² is 9(V−1)/β. The smallest nonzero Δ eigenvalue
+is 4 sin²(π/n)≥c_1 n^(−2), so E||w||²≤C n^6/β. Restrict to
+
+       ||w||≤C_1 n³/√β,       ||d_1 w||≤C_1 n²/√β,
+       |b_mu|≤β^(−1/4)n^(−3)    (all four directions).
+
+For a fixed absolute C_1 the first two events together have Gaussian
+probability ≥1/2 by Markov and a union bound. The twelve soft directions
+have Lebesgue volume c_2 β^(−3)n^(−36). On this product set
+
+       ρ=||x||_∞≤C(n⁴β^(−1/2)+n^(−2)β^(−1/4))
+                   ≤C' n^(−2)β^(−1/4)
+
+by n≤β^(1/24). At β large all charts are injective. Product Haar
+density on the off-tree coordinates is at least
+v^(−(3V+1)) exp(−C Vρ²), because the chart factor is sinc(|x_e|)².
+
+For a plaquette word, quaternion multiplication gives
+U_p−1=(d_1x)_p+O(ρ²) with an absolute constant and either edge
+orientation. Also d_1x=d_1w exactly. The price equals |U_p−1|²/2.
+Thus
+
+  β S ≤ (β/2)||d_1w||²
+                +Cβ ||d_1w||√V ρ²+Cβ Vρ⁴
+      ≤ (β/2)||d_1w||²+C.
+
+The Haar correction Vρ² is bounded as well. Integration of this
+injective chart and multiplication of the three factors in (3),
+the constant-mode volume, the hard Gaussian and Haar normalization
+give an absolute c_3>0 such that
+
+  Z_n ≥ c_3 c^V β^(−9V/2+3/2) n^(−18) (det' Δ)^(−3).              (4)
+
+Indeed V^6 V^(−3/2)n^(−36)=n^(−18) and
+(2π)^(9/2)v^(−3)=c. This lower bound uses one central chart and
+does not claim the additional log β factor available at fixed n.
+
+3. Determinant correction and matched bulk normalization
+
+Let γ(k)=2 asinh(sqrt[Σ_(i=1)^3 sin²(k_i/2)]). One-dimensional
+factorization on the temporal circle gives
+
+  log det' Δ = 2log n+n Σ_(k∈A_0) γ(k)
+                      +2 Σ_(k∈A_0,k≠0) log(1−e^(−nγ(k))),
+  A_0=(2π/n)Z³ modulo 2π.
+
+The final sum is bounded uniformly, since nγ((2π/n)j)≥c_4|j| on
+the principal cube. Section 2 of ElectricTwistClockShapeAndItsThermalReversal.txt
+proves the bound |γhat_j|≤C(1+|j|)^(−4), which is summable in three
+dimensions. Sampling the Fourier series now gives
+n Σ_(A_0) γ(k)=n⁴∫γ(k)dk/(2π)³+O(1). Integrating log λ_4 in its
+fourth momentum gives exactly γ(k) by Jensen's circle formula
+applied to e^γ |1−e^(−γ+it)|², including by continuity at k=0.
+Consequently log det' Δ=V I_4+2log n+O(1). Inserting this in (4)
+proves (1).
+
+For clarity, the bulk constant in the established large-box pressure
+estimate is exactly log c−3 I_4 in these quaternion coordinates. The
+comparison in SU2WeakCouplingPressureAndHarmonicRemoval.txt, sections
+1−2, identifies the bulk constant with the open-box Gaussian with
+Haar tangent density 1/v per unfixed link, and supplies the error
+O(β^(−1/60)log β) uniformly for N≥4β². Its Hermitian coordinates
+are √2 times the present quaternion ones, and its inverse coupling
+is β/2; hence its tangent action is exactly (β/2)||d_1y||² here.
+The following direct check evaluates the open Gaussian constant.
+
+On the open one-dimensional n-path, vertex Laplacian eigenfrequencies
+are πk/n, 0≤k<n, with eigenvalues 2−2cos(πk/n). Gradient sends each
+nonconstant normalized vertex eigenvector to its normalized edge
+singular vector times sqrt(eigenvalue). Tensor these bases over four
+axes. At index k≠0 let j(k) count its nonzero entries and λ(k) be the
+sum of the four path eigenvalues. There are j(k) link components at
+this index and the gradient has rank one. Curl in this basis is wedge
+with the vector of square roots of those eigenvalues, so its Hessian
+on the transverse space is λ(k) with multiplicity j(k)−1.
+Exactly the same tree determinant (3) holds. The resulting normalized
+open Gaussian, for e_n=3n^4−4n³+1 off-tree links, is
+
+   v^(−e_n) (2π/β)^(3e_n/2) V^(−3/2)
+              exp[−(3/2)Σ_(k≠0)(j(k)−2)log λ(k)].
+
+In the sum only O(n³) indices touch a zero coordinate, with
+|log λ(k)|≤C log n there. On interior modes j=4. The normalized sum
+of log λ itself tends to I_4 by Riemann sums: the neighborhood
+|k|/n≤δ contributes O(δ⁴(1+|log δ|)) plus a vanishing
+O(n^(−4)log n), by shells and the lower quadratic bound on λ.
+Symmetry equates the open first-orthant integral to the full periodic
+one. After removing the known open term −(3e_n/2)log β, the per-site
+constant is therefore −3log v+(9/2)log(2π)−3I_4=log c−3I_4.
+The common large-period constant and its stated error now give (2).
+
+Along the matched weak-coupling trajectory β comparable to log(1/a),
+a box with n≤β^(1/5000) has physical side an→0. Its pressure surplus
+quantifies a short-distance obstruction to substituting a bulk estimate
+for the finite-volume thermal contrast. The physical infrared clock and
+the continuum Yang--Mills mass gap remain open.
+
+4. A uniform additional log β in the partition from nearly commuting soft fields
+
+For every fixed α<1/24, 4≤n≤β^α and sufficiently large β depending
+on α, (1) holds with the additional term +log log β−C_α. The same
+improvement applies to (2) for any α<1/240. The Gaussian hard event,
+tree determinant and bulk constant are unchanged in this argument.
+
+Regard the twelve soft coordinates as one matrix b=rY, with Y on the
+unit sphere in real 3-by-4 matrices. Put r_0=β^(−1/4)n^(−3). Choose
+
+     r_0≤r≤c_5 n^(−9),       dist(Y, rank-one unit matrices)
+                                   ≤ c_6 (r_0/r)^2 =: η.
+
+The rank-one unit matrices form a smooth five-dimensional submanifold
+of S^11, locally parametrized by a pair of unit vectors in R³ and R⁴.
+One fixed compact coordinate patch and its six normal coordinates give
+surface measure ≥c_7 η^6 for η small. Therefore the new soft Lebesgue
+volume is at least
+
+  c_8 ∫ r^11 (r_0/r)^12 dr
+       =c_8 β^(−3)n^(−36) log(c_5 β^(1/4)/n^6)
+       ≥c_α β^(−3)n^(−36) log β.                                 (5)
+
+It remains to control the action throughout this larger domain. Write
+x_b=Jb, x_w=Jw, filling tree entries with zero as in section 2. At
+each edge x_b is a signed linear combination of the four b_mu with
+sum of absolute coefficients ≤1+8n. Approximation by a rank-one
+matrix puts each x_b within Cnrη of a common color line and gives
+|x_b|≤Cnr. Hence the quaternion Lie bracket of any two such link
+logs has magnitude at most C n² r² η. The four signed logs in a
+soft plaquette sum exactly to zero. For skew-Hermitian matrices A,B,
+Duhamel's formula and unitarity give
+||exp(A)exp(B)−exp(A+B)||≤||[A,B]||/2: interpolate at common time
+s and integrate the bound ||exp(sA)B exp(−sA)−B||≤s||[A,B]||.
+Apply this successively to the four signed logs. Their product minus
+identity has norm at most C n² r² η ≤ C n² r_0².
+
+On the same hard event as before, ||x_w||_∞≤C n⁴/√β. The plaquette
+product of exponentials is a smooth function of four logs, with
+bounded second derivatives on a fixed small ball. Its derivative
+at zero is the oriented sum. Taylor's integral formula comparing
+its values at x_b+x_w and at x_b leaves, after subtraction of
+(d_1w)_p, an error at most C(nr+n⁴/√β)n⁴/√β. Combining the two
+errors gives
+
+   |U_p−1−(d_1w)_p|
+       ≤ C[n²r_0²+(nr+n⁴/√β)n⁴/√β] ≤ C β^(−1/2)n^(−4).
+
+Here r≤c_5 n^(−9) controls the mixed term and n≤β^(1/24) controls
+the purely hard one. In particular β S≤(β/2)||d_1w||²+C as before.
+The enlarged chart still has V||x||_∞²≤C and is injective by taking
+c_5 small. Replacing the soft ball volume by (5) in the proof of (4)
+gives the stated improvement. This lower estimate captures both
+unbounded terms (3/2)log β and log log β of the fixed-box pressure
+correction with an explicit loss at most 24 log n+C_α.

@@ -1,0 +1,168 @@
+Intrinsic spherical heat inside the original Wilson cut laws
+
+17 November 2026. Let the three paired-cut Wilson densities p_h be those
+of FourReplicaSeamBitsAndWilsonMassCriterion.txt, section 6. They come
+from unmodified isotropic SU(2) tori of respective time circumferences
+P,2P,3P, with the two genuine boundaries separated by P/2, P/2, 3P/2,
+respectively. Use the same spatial side N=P/a, M=3N^3 spatial links on
+one slice, and inverse coupling beta. Let H_t act independently on each
+of the 2M spherical link variables, with generator Delta_(S^3)/2.
+
+For every requested power k>0 there is a fixed c_k>0 such that on the
+granted running trajectory and at fixed P, there exist positive,
+gauge-invariant probability laws q_h satisfying
+
+  ||log[(H_(c_k/beta) q_h)/p_h]||_infty=O_P(a^k),       h=1,2,3.     (1)
+
+These are auxiliary latent priors constructed below from each actual
+cover. Equation (1) compares densities on the original cut variables.
+Applying extra heat to the original p_h defines a different evolution.
+The q_h admit all the spatial and boundary symmetries of their
+corresponding cut laws after common-coordinate symmetrization. Moreover
+their local spatial plaquette prices have second moments O(beta^-2).
+
+1. A positive conditional law of all links
+
+Write a normalized plaquette weight, up to a constant, as exp(beta u.v),
+where u=ab and v=de are equally oriented two-link transports from the
+same corner to the opposite one; inverse-oriented link quaternions may
+be used. Dot denotes the real Euclidean quaternion inner product. For a
+standard Gaussian Q in R^4,
+
+ exp(beta u.v)=exp(-beta) E_Q exp[sqrt(beta) Q.(u+v)].
+
+Put t=sqrt(beta)|Q|. Each term sqrt(beta)Q.(ab) equals t a.(O_Q b),
+where O_Q b=(Q/|Q|) conjugate(b) is an orthogonal real-linear map;
+the choice at Q=0 is immaterial. With another independent standard
+Gaussian R,
+
+ exp[t a.(O_Q b)]=exp(-t) E_R exp[sqrt(t) R.(a+O_Q b)].
+
+Use two R's per plaquette, one for each two-link path. All factors are
+positive. The augmented joint measure on all links U and auxiliaries
+has the original Wilson law as its link marginal. Condition on all Q,R:
+the exponent is linear separately in every link, with no multi-link
+terms. Thus the original links become independently distributed, each
+with normalized density proportional to exp(kappa v.U) for some unit
+direction v. The concentration kappa is bounded by the sum of
+sqrt(t)|R| over its at most six incident plaquettes. Inverted link
+coordinates change only an orthogonal transformation of their field.
+The normalizing factors exp(-t) belong to the auxiliary density.
+
+Given every original link U, first marginalize the R variables. Each Q
+then has Gaussian law with identity covariance and center sqrt(beta)(u+v),
+of norm <=2 sqrt(beta). Given Q,U, each R is another identity-covariance
+Gaussian centered at sqrt(t)(a+O_Q b), of norm <=2 sqrt(t). For any
+A>0 one can choose fixed cutoffs on |Q|/sqrt(beta) and |R|/sqrt(beta)
+with total probability <=C M exp(-A beta) of failure at the plaquettes
+adjacent to a cut link, uniformly conditional on every original U.
+When none fail, all the cut concentrations obey kappa<=C_A beta.
+Constants absorb the six incident plaquettes and their bounded number
+of auxiliaries. This proves conditional rarity without any lower bound
+on a probability for the specified Wilson boundary configurations.
+
+2. A deterministic angular heat time inside each conditional law
+
+For kappa>0 start Euclidean Brownian motion in R^4 at the unit vector v,
+run it for time u=1/kappa, and condition its final radius to equal one.
+Its final direction has density proportional to exp(kappa v.U) by
+polar disintegration of its Euclidean Gaussian density. Write R_s for
+its radial Bessel process. Conditional on this radial path, its angle
+is an independent spherical Brownian motion started at v and run until
+
+                     T=int_0^u R_s^(-2) ds.
+
+This skew-product can be checked directly by starting with independent
+Bessel(4) and S^3 Brownian motions. Their polar generator after this
+time change is (1/2)[partial_R^2+3/R partial_R+R^-2 Delta_(S^3)],
+the Euclidean Brownian generator away from zero. In four dimensions
+the radial process started at radius one avoids zero on every finite
+time interval. Conditioning on final radius uses the Bessel bridge;
+conditioning on final direction as well gives the ordinary Euclidean
+Brownian bridge between the two unit endpoints. These disintegrations
+can equivalently be defined by the usual positive transition densities.
+For kappa=0 use Haar directly, since it is invariant at every heat time.
+
+Choose t_0=c/beta. If T<t_0, then sups |R_s| > sqrt(u/t_0).
+Conditioning on both endpoints, the Euclidean bridge mean is their
+linear interpolation of norm at most one; its fluctuation is sqrt(u)
+times a standard four-dimensional unit-time Brownian bridge. The
+one-dimensional bridge reflection bound, or its realization B_s-s B_1
+and the Brownian maximal inequality in four coordinates, yields
+
+ Pr(T<t_0 | kappa, v, U)<=C exp[-c' (sqrt(beta/c)-sqrt(kappa))^2]
+
+whenever sqrt(beta/c)>sqrt(kappa). This is valid even for very small
+positive kappa. With kappa<=C_A beta, choose c>0 sufficiently small
+that this is <=C exp(-A beta). Introduce such a clock separately for
+each desired cut link. The angular disintegrations are independent
+conditional on the Hubbard-Stratonovich fields. The auxiliary-field
+bound and then a union bound on the clocks show that the event E of
+all good auxiliaries and all clocks >=t_0 satisfies
+
+                 Pr(E^c | all original U)<=C M exp(-A beta).       (2)
+
+One can generate the clocks in the augmented law using the radial
+bridge before sampling the final direction of each link. On E every
+angular kernel has the factorization H_T=H_(T-t_0) H_(t_0). Independent
+angular noise at time t_0 can therefore be applied LAST to the cut
+links, after drawing an intermediate configuration from a probability
+law q_h conditional on E. The full link distribution conditional on E
+has cut density p_h times Pr(E|cut)/Pr(E). By (2) this ratio is within
+1+O(M e^(-A beta)) of one multiplicatively, uniformly on each cover.
+On beta/log(1/a)->c_G>0 choose A>(k+3)/c_G with slack and then the
+corresponding c=c_k. This proves (1). One may average the q_h over
+the endpoint gauge groups, translations, coordinate permutations and
+cut exchange whenever these preserve p_h: heat commutes with the
+isometries and the same multiplicative error survives averaging. This
+removes dependence on the plaquette diagonal used for decoupling.
+
+3. The entropy integral and the size of the deterministic heat time
+
+Put q_(h,t)=H_t q_h. The true combined log likelihood
+log[p_2^2/(p_1 p_3)]=log(1+V) is constant pointwise on both cuts.
+Applying (1) and integrating against normalized q_(2,t_0) gives
+
+ log(1+V) = sum_(h=1,3) D(q_(2,t_0)||q_(h,t_0)) + O_P(a^k).
+
+In particular the additive error is independent of the size of V.
+Common spherical heat from t_0 onward and entropy dissipation on this
+compact product give, with the above symmetries and one fixed link e,
+
+ log(1+V) = M int_(c_k/beta)^infty sum_(h=1,3)
+           E_(q_(2,t)) |grad_e log[q_(2,t)/q_(h,t)]|^2 dt + O_P(a^k).
+
+For a square p made of distinct edges, its latent holonomy differs in
+chord from its output holonomy by at most the sum of four independent
+heat-kick chords (independence is unnecessary for this moment estimate).
+A single S^3 heat kick of time t has E|1-U|^4=O(t^2) for t<=1. For
+example E Re U=e^(-3t/2) and E[(Re U)^2]=(1+3e^(-4t))/4, giving
+E(1-Re U)^2=O(t^2) by Taylor expansion. Since price is half squared
+chord and the output's second price moment is O(beta^-2) by the true
+rectangular Wilson bound and (1), the latent prior satisfies the same
+second price moment estimate. The high-noise bound in section 7 of the
+four-replica note therefore applies to q_h without alteration. It
+removes t above (1/4)log(1/a)-eta log beta for any fixed eta<1/6 with
+eta>=0, with error tending to zero at fixed P. The small-noise and
+large-noise endpoints here both concern q_(h,t). No physical-period
+exponential bound is obtained for the intervening integral.
+
+The scale of t_0 cannot be increased with any positive latent law. For
+four distinct links on one square, independent spherical heat noise of
+time t multiplies E Re U_p by e^(-6t) exactly, using its action on each
+fundamental matrix coefficient. The output mean is at most e^(-6t).
+On the actual isotropic cover beta E(1-Re U_p)->3/4 by the independent
+pressure derivation in SU2WeakCouplingPressureAndHarmonicRemoval.txt.
+Thus for uniformly o(1/beta) additive moment error one must have
+limsup beta t <=1/8. The uniform Wilson bound on the first price moment
+alone yields t=O(1/beta). This concerns independent positive heat on
+every observed fine link and does not restrict other coarse variables.
+
+References. Vairinhos and de Forcrand give a Hubbard-Stratonovich
+decoupling of SU(N) and U(N) Wilson link variables in Lattice gauge
+theory without link variables, https://arxiv.org/abs/1409.8442 .
+The quaternion identities above prove the specialized factorization.
+For the isotropic skew-product method see Galmarino, Representation of
+an isotropic diffusion as a skew product, https://doi.org/10.1007/BF00533411 .
+The coordinate generator verifies the Brownian specialization used here.
+Analytical argument on finite Wilson measures. No Lean proof is claimed.

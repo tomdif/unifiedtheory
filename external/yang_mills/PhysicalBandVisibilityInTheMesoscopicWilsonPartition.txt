@@ -1,0 +1,127 @@
+How much of the physical low-energy band appears in a Wilson thermal trace
+20 November 2026
+
+1. State counting in the original interacting measure
+
+Use the homogeneous SU(2) Wilson transfer on a periodic N^3 spatial
+torus, V=N^3, b comparable to log N. Energies H=-log(K/lambda_0)
+are measured in lattice time units and the vacuum is unique at each
+finite regulator. Write Z(s)=Tr exp(-s H) and C=pi^2/15. Section 7
+of OpenWilsonSlabPerronEdgeAndTemporalAnisotropy.txt derives the
+actual periodic trace after vacuum subtraction:
+
+          (s^3/V) log Z(s) -> C   for 1<<s<=b^(1/9000).            (1)
+
+Choose 1<<s=o(b^(1/9000)), and put v=V/s^3. For every fixed u>0
+the cumulative count D satisfies
+
+    lim v^(-1) log D(H<=u V/s^4) = 4 C^(1/4) (u/3)^(3/4).         (2)
+
+In fact at time t s, t>0 fixed, the probability measure assigning
+weights exp(-t s H)/Z(ts) has X=s^4 H/V concentrated exponentially
+at x_t=3C/t^4, with speed v. For h<t the logarithmic moment
+generating function divided by v tends to
+C[(t-h)^(-3)-t^(-3)] by (1); monotonicity interpolates between
+neighboring integer clocks. Exponential Markov at small positive
+and negative h gives the concentration for each fixed open
+neighborhood of x_t. The counting upper bound is
+D<=exp(t u v) Z(ts); minimize over t to get (2)'s right side.
+For the lower bound take x_t<u and a small interval about x_t
+inside (0,u). On that interval reverse the Gibbs weight by at
+least exp(t (x_t-delta)v). Its probability tends to one, so the
+liminf is >=C t^(-3)+t(x_t-delta). Send delta to zero and then
+x_t up to u. This derivation uses positive multiplicities of
+actual gauge-invariant eigenstates. It does not count free modes
+as independent excitations of the interacting theory.
+
+2. Exponential invisibility of the entire bounded physical band
+
+Fix physical spatial side ell=aN>0 and any physical energy E>=0.
+At the above clocks the probability of H<=aE under the actual
+thermal law is
+
+                exp[-(C+o(1)) V/s^3].                             (3)
+
+The vacuum alone has this exponential rate. For the upper bound
+use log D(H<=aE)<=t s a E+log Z(ts) at any fixed t>0. Dividing
+by v gives limsup <=C/t^3. Let t tend to infinity AFTER the mesh
+limit, proving log D=o(v); the lower bound is one state. Division
+by Z(s) now gives (3). The conclusion holds also for a sequence of
+cutoffs B in tick units with B=o(V/s^4), B>=0. For all shorter clocks
+the probability of an initial energy interval is at most its value
+at s, by monotonicity of the Gibbs weights on either side of the cut.
+
+Thus deleting every nonvacuum eigenvalue corresponding to physical
+energy below a fixed candidate mass would change the positive trace
+by at most the relative error (3), simultaneously at all clocks up
+to s. This last deletion is a spectral comparison, not a new Wilson
+action. The estimate quantifies on the real Wilson measure the
+precision lost when trying to determine a lowest mass from the
+mesoscopic multi-period asymptotic. At the desired clock n=N/2,
+monotonicity at floor(b^(1/9000)) gives log Z(n)<=
+(C+o(1)) V b^(-1/3000). This is subextensive but still exceeds an
+order-one purity tolerance.
+
+3. Testing the inference with local, isotropic Euclidean dynamics
+
+There are nearest-neighbor, positive transfer examples with the
+same six-polarization leading coefficient and opposite answers
+to the physical mass question. Take six independent real Gaussian
+fields on the periodic four-dimensional hypercubic lattice with
+isotropic action (1/2) sum |Delta phi|^2 + (a mu)^2 sum phi^2/2.
+The single spatial Fourier oscillator has tick frequency
+w_mu(k)=2 asinh(sqrt(W(k)+(a mu)^2)/2), W(k)=4 sum_i sin^2(k_i/2).
+This follows by factoring the one-dimensional periodic determinant:
+at clock s each oscillator contributes (1-exp(-s w_mu))^(-1) after
+dividing by the ground eigenvalue to the power s. These examples
+have a unique vacuum at every cutoff and exact axis-permutation
+symmetry of their unnormalized periodic partition functions.
+
+Use fixed physical mass M>0 in the first model and mu_N=M/N in
+the second. Their infinite-volume continuum dispersions are
+sqrt(|p|^2+M^2) and |p|. The second statement concerns the usual
+massless scalar in infinite space; spatially smeared derivatives
+also detect arbitrarily small positive momenta and avoid the
+finite-torus scalar zero-mode issue. The physical gaps are M and
+zero. Nevertheless the two vacuum-subtracted log traces per site
+satisfy on the same ell=aN, uniformly for integer 1<=s<=N,
+
+   0 <= [log Z_(mu_N)(s)-log Z_M(s)]/V
+                    <= C_(ell,M)[a^2/s+log(2N)/V].                (4)
+
+To check (4), differentiate -log(1-exp(-s w)) in the squared
+lattice mass. For a nonzero momentum its absolute derivative is
+at most C s/[|k|(exp(c s|k|)-1)] since
+dw/d(mass^2)=1/sqrt((W+mass^2)(W+mass^2+4)). Group wavevectors
+in shells of principal integer maximum norm j with O(j^2) members.
+The normalized sum is <=C s/N^2 sum_(j>=1) j/(exp(c' sj/N)-1)
+<=C/s, by the integral comparison of the decreasing function
+x/(exp(x)-1). The squared lattice masses differ by <=M^2 a^2.
+For the zero oscillator the log ratio is at most log(w_M/w_(mu_N))
+<=log(C N), since (1-exp(-x))/x decreases. This proves (4).
+In particular every family of clocks bounded by a fixed power of
+b on b comparable to log N sees a difference in per-site pressure
+smaller than every inverse power of b. Any polynomially bounded
+linear combination of polynomially many such clocks has the same
+property.
+
+The common leading coefficient on 1<<s with (s/N)^3 log N->0
+(in particular for clocks bounded by powers of log N) follows by summing the
+six massless nonzero oscillator weights and rescaling k by s.
+The integrable logarithmic singularity is harmless: the shells
+with |ks|<epsilon have rescaled total bounded by
+C epsilon^3(1+|log epsilon|)+o(1). The remaining Riemann sum
+converges, and the normalized zero-mode contribution is negligible.
+The result is exactly -6 int log(1-exp(-|p|)) d^3p/(2pi)^3=C.
+
+At the target clock s=N/2, the difference is decisive. For the
+fixed mass the continuum oscillator arguments are
+sqrt((M ell/2)^2+pi^2|j|^2). The sum of their thermal logarithms
+tends to zero as M ell increases, by dominated convergence of the
+lattice momentum sum. This permits the one-box near-purity threshold.
+In the other family, the six nonzero unit momenta and six fields
+alone contribute at least 36 exp(-pi)+o(1) to log Z, regardless
+of the zero oscillator. These comparisons are scalar models. They
+show why accurate vacuum subtraction, reflection positivity and
+the measured mesoscopic coefficient need additional Wilson-specific
+information at a positive physical clock to yield the desired gap.

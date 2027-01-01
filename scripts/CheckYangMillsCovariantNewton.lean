@@ -1,0 +1,11 @@
+import UnifiedTheory.LayerA.YangMillsCovariantNewton
+
+#print axioms UnifiedTheory.LayerA.YangMillsCovariantNewton.rough_heat_commutator_one
+#print axioms UnifiedTheory.LayerA.YangMillsCovariantNewton.rough_heat_commutator_two
+#print axioms UnifiedTheory.LayerA.YangMillsCovariantNewton.bernstein_square_identity
+#print axioms UnifiedTheory.LayerA.YangMillsCovariantNewton.bernstein_absorption
+#print axioms UnifiedTheory.LayerA.YangMillsCovariantNewton.correction_remainder_bound
+#print axioms UnifiedTheory.LayerA.YangMillsCovariantNewton.residual_contraction
+#print axioms UnifiedTheory.LayerA.YangMillsCovariantNewton.quadratic_sequence_bound
+#print axioms UnifiedTheory.LayerA.YangMillsCovariantNewton.numerical_curvature_budget
+#print axioms UnifiedTheory.LayerA.YangMillsCovariantNewton.tube_radius_works

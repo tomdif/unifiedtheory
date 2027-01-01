@@ -1,0 +1,286 @@
+RESTORED CONSTANT-MODE PROPAGATION: EXACT TEMPORAL METRIC AND SOFT VOLUME
+2026-11-16. Construction granted. Physical mass gap UNPROVED.
+Analytical finite-dimensional identities; independent original-action checks.
+
+1. Result and scope
+At every regular point of the local moving-slice chart, the ORIGINAL
+Wilson temporal action has a quadratic metric whose soft Schur
+complement Gsoft includes all nine constant directions. Its determinant
+is precisely the volume factor left after tangent Gaussian integration
+over rooted temporal gauge and hard increments. Integrating the constant
+increments cancels this remaining volume factor exactly.
+
+At the central constant background, a second exact formula expresses
+Gsoft by nine normal covectors. It yields the quadratic identity
+
+ -log[sqrt(det Gsoft(A))/N^(9/2)]
+       = (3/2) Qextra(A) + O(||A||^3),                           (1)
+
+where Qextra is the moving-constant contribution to the augmented
+coordinate-density quadratic form. In particular, the soft-volume
+coefficient is NOT Qextra itself. These identities cannot by themselves
+cancel the conditional hard-kernel coefficient Delta_J or prove a gap.
+The O term here is a fixed-n local expansion, not a uniform remainder.
+
+2. Coordinates and exact chart differential
+Let N=n^3 and give the spatial-link manifold SU(2)^(3N) the metric
+sum_e |U_e^(-1) dU_e|^2 in the quaternion Lie-algebra convention.
+Use the local coordinates
+
+ U_(x,mu)=g_x C_mu exp(A_(x,mu)) g_(x+mu)^(-1), g_root=1,
+ A in E_C={mean(A)=0, D_C^* A=0}.
+
+For a commuting flat C, dim E_C=6(N-1). At C=I all nine constant
+directions remain; global conjugations act on these and on A. The
+rooted gauge group acts freely. Work where the complete coordinate
+differential is invertible, for example in the positive augmented
+chamber M_C(A)>0 with max_e|A_e|<1. No global injectivity is assumed.
+
+Write X=blockdiag(cross(A_e)), and
+ b=I+[(1-r cot r)/r^2] X^2 linkwise.
+The exponential-map differential in left-trivialized coordinates is
+
+ J=(b+X)^(-1),  det J=product_e sinc(|A_e|)^2.                    (2)
+
+Let D xi=Ad(C_mu^(-1))xi_x-xi_(x+mu) and
+H xi=Ad(C_mu^(-1))xi_x+xi_(x+mu). Let Q be an orthonormal hard frame.
+Choose its derivative to have zero hard component at the point in
+question. For a right constant tangent z, its transverse correction is
+
+ dot A_z=-D_h (D_h^* D_h)^(-1) dot D_C^* A,
+ -dot D_C^* A=2 sum_source Ad(C_mu^(-1))^T cross(A_(x,mu)) z_mu,    (3)
+
+where D_h uses an orthonormal mean-zero vertex basis. If Z denotes
+the unnormalized constant-link injection, the actual link tangents are
+
+ D_U,* = J (bD-XH)_root,
+ S z   = J[(b-X)Zz+dot A_z],
+ H_a   = J Q.                                                   (4)
+
+The hard-frame choice affects coordinate cross terms, but the full
+metric and the subsequent exact determinant identities transform
+covariantly. The source correction in (3) must not be discarded.
+
+3. The metric comes from the original temporal Wilson word
+Put V(t)=U exp[t(S c+H_a a)] and g_x(t)=exp(t xi_x), xi_root=0.
+For the original slab action
+
+ tau(U,V,g)=sum_(x,mu)[1-Re(g_x V_(x,mu) g_(x+mu)^(-1) U_(x,mu)^(-1))],
+
+the exact second derivative at t=0 is
+
+ tau''(0)=||D_U,* xi+S c+H_a a||^2.                              (5)
+
+This follows directly by differentiating the group word; its value is
+invariant under the harmless adjoint rotation from the word's tangent
+to the left-trivialized link tangent. Define
+
+ Gg=D_U,*^* D_U,*,  P=I-D_U,* Gg^(-1)D_U,*^*,
+ Gcc=S^*PS, Gca=S^*PH_a, Gaa=H_a^*PH_a,
+ Gsoft=Gcc-Gca Gaa^(-1)Gca^*.                                    (6)
+
+Minimizing (5) first over xi and then over a at fixed c gives
+c^*Gsoft c. All three Gram matrices are positive at a regular point.
+
+Taking the Gram determinant of the square coordinate differential
+[D_U,*, S,H_a] and eliminating its gauge and hard blocks proves
+
+ Jfull=|det[D_U,*,S,H_a]|
+      =sqrt(det Gg) sqrt(det Gaa) sqrt(det Gsoft).                (7)
+
+This agrees independently with the complete augmented Haar density
+J(C,0) product sinc^2 det M_C(A) on the positive chamber.
+
+4. What restoring the constant increments cancels
+In the tangent quadratic action, integrate rooted gauge and hard
+increments while freezing c=0. With Lebesgue tangent measures, (7)
+gives
+
+ Jfull integral exp[-beta||D_U,*xi+H_a a||^2/2] dxi da
+   =(2pi/beta)^((9N-9)/2) sqrt(det Gsoft).                       (8)
+
+The remaining effective quadratic form is beta c^*Gsoft c/2. Its
+Gaussian integral is (2pi/beta)^(9/2)/sqrt(det Gsoft), so the full
+integral equals (2pi/beta)^(9N/2), independently of U. Group-volume
+normalization constants, if included, are field independent.
+
+Equation (8) is an exact finite-dimensional Gaussian identity. For a
+fixed regular point and fixed n it also supplies the leading local
+Laplace normalization of the original temporal action. It is NOT an
+exact formula for the nonlinear Wilson transfer, nor a uniform-in-n
+Laplace error bound. In particular, the hard Mehler vacuum varies on
+the hard increment scale and cannot be replaced by a constant in a
+vacuum-projected transfer computation.
+
+5. An independent nine-normal formula at C=I
+Use the augmented notation from SwarmNonflatQuotientMeasure.txt:
+
+ T=D_h G_h^(-1/2), K=H_h G_h^(-1/2), Zbar=Z/sqrt(N),
+ M=[F,E; E^*,D0],
+ F=T^*bT-T^*XK,
+ E=T^*(b-I)Zbar+K^*X Zbar,
+ D0=Zbar^*b Zbar.
+
+All blocks are evaluated at the central background. Define
+
+ Sm=D0-E^*F^(-1)E,
+ L=Zbar-T F^(-1)E,
+ Nnormal=J^(-*)L=(b-X)L.                                        (9)
+
+The logarithmic mean-zero gauge columns satisfy
+T^*(bT-XK)=F and Zbar^*(bT-XK)=E^*, so L is orthogonal to them.
+It is also orthogonal to Q. At the center, a constant gauge generator
+psi has logarithmic tangent -2X psi, which belongs to E_0 because
+A is mean zero and transverse. Consequently rooted and mean-zero
+gauge columns have the same span AFTER including all hard columns.
+It follows that Nnormal is orthogonal to D_U,* and H_a.
+
+The block projections of the normalized logarithmic soft columns are
+E and D0. Hence
+
+ Nnormal^* S/sqrt(N)=Sm.
+
+The nine columns of Nnormal span the normal complement to the gauge
+and hard columns. Substitution of its orthogonal projector gives
+
+ Gsoft=N Sm (Nnormal^*Nnormal)^(-1) Sm,
+ sqrt(det Gsoft)/N^(9/2)=det Sm/sqrt(det(Nnormal^*Nnormal)).        (10)
+
+The rooted/mean-zero span argument used here relies on C=I. Formula
+(7) holds at general regular flat C; (9)--(10) have only been claimed
+at the center. No noncentral extension is being presumed.
+
+6. The factor3/2 and the kinetic coefficient
+Put B=K^*X Zbar and define the positive9x9 quadratic matrix
+
+ Qmat=-(1/3)Zbar^*X^2 Zbar+B^*B,
+ tr Qmat=Qextra=2||A||^2/(3N)+||B||_HS^2.                       (11)
+
+Since b=I+X^2/3+O(||A||^4), E=B+O(||A||^2), F=I+O(||A||),
+we obtain
+
+ Sm=I-Qmat+O(||A||^3).
+
+Also T^*Zbar=0, T^*T=I and
+J^(-1)J^(-*)=(b+X)(b-X)=I-X^2/3+O(||A||^4). Thus
+
+ Nnormal^*Nnormal=I+Qmat+O(||A||^3).
+
+Equations (10) prove (1), and more precisely
+
+ Gsoft/N=I-3Qmat+O(||A||^3),
+ N Gsoft^(-1)=I+3Qmat+O(||A||^3).                               (12)
+
+For a unit real lowest hard mode,
+Qextra=2/(3N)+8/(N lambda_*), lambda_*=4sin^2(pi/n).
+The conditional density contribution and the soft-volume contribution
+are therefore distinct, even at quadratic order. Other hard/gauge
+kinetic factors and off-diagonal propagation terms enter the complete
+vacuum comparison. Neither Qextra nor3Qextra/2 is by itself a
+coordinate-invariant excitation energy.
+
+The independent finite-momentum calculation in
+SwarmGroupedRemainderBound.txt gives an informative exact match.
+For sigma_*=1/sqrt(lambda_*(lambda_*+4)), c=1+lambda_*/2, put
+ Delta_J=4sigma_*[2/(3N)+8/(N lambda_*)],
+ B_n=16sigma_* c/(N lambda_*).
+Then
+ B_n-Delta_J/2=20sigma_*/(3N),
+ D_cond-(3/2)Delta_J
+   =[D_cond-Delta_J-B_n]+20sigma_*/(3N)
+   =O((1+log n)/n).
+Thus its surviving conditional limit3/pi^3 agrees with the3/2
+soft-volume factor, rather than with Delta_J alone. This is a
+matching of analytically derived coefficients, not a proof of their
+cancellation in the full propagated and vacuum-normalized operator.
+It identifies which combined term the next coupled calculation must
+track. Freezing the hard test function in (8) would not prove it.
+
+7. Exact finite-field control on the inner good set
+The preceding formula gives more than a quadratic expansion. At C=I,
+assume max|A_e|<=1/2 and M>=3I/8. Then
+
+ 0 <= N Gsoft^(-1)-I,
+ tr[N Gsoft^(-1)-I] <=256 Qextra(A).                            (13)
+
+The constant is independent of n. Here is a direct proof without a
+Taylor remainder. Set mu=3/8, a=max|A_e|, and Q_A=2||A||^2/(3N).
+Since0<=I-b<=a^2 I/2,
+
+ Ddef=I-D0>=0, tr Ddef<=||A||^2/N=(3/2)Q_A,
+ ||E||_HS^2<=2||T^*(b-I)Zbar||_HS^2+2||B||_HS^2
+            <=a^2 tr Ddef+2||B||_HS^2 <=2Qextra.                (14)
+
+We have mu I<=F and mu I<=Sm<=I; the lower Schur bound follows
+by minimizing the quadratic form of M at fixed soft component.
+Consequently
+
+ tr(I-Sm)=tr(Ddef+E^*F^(-1)E)<=(3/2+2/mu)Qextra.                 (15)
+
+The exact positive matrix Cexp=b^2-X^2-I obeys
+0<=Cexp<=X^*X/2 when max|A_e|<=1/2. On a transverse link plane
+its eigenvalue is (r/sin r)^2-1<=r^2/2; the latter follows from
+sin r>=r(1-r^2/6) and elementary multiplication for r^2<=1/4.
+Thus ||Cexp||<=a^2/2 and tr(Zbar^*Cexp Zbar)<=||A||^2/N.
+Using (9) and T^*Zbar=0 gives, exactly,
+
+ Knormal=Nnormal^*Nnormal
+        =I+E^*F^(-2)E+L^*Cexp L >=I,
+ tr(Knormal-I)<=mu^(-2)||E||_HS^2
+              +2 tr(Zbar^*Cexp Zbar)
+              +a^2 mu^(-2)||E||_HS^2
+              <=[3+(5/2)mu^(-2)]Qextra.                        (16)
+
+Finally N Gsoft^(-1)=Sm^(-1)Knormal Sm^(-1). It is at least I.
+The scalar inequality s^(-2)-1<=2mu^(-2)(1-s), mu<=s<=1,
+together with (15)--(16), implies
+
+ tr[N Gsoft^(-1)-I]
+ <=[6mu^(-2)+4mu^(-3)+(5/2)mu^(-4)]Qextra
+ <245Qextra <=256Qextra,
+
+proving (13). This is a bound on the actual finite-field temporal
+metric at the central fiber, including arbitrary hard coordinates
+inside the stated set. It does not depend on their being infinitesimal.
+Gsoft^(-1) is the soft block of the full inverse quotient metric;
+mixed soft/hard kinetic terms remain in that full form. Equation (13)
+alone is not a lower bound on the vacuum-projected kinetic energy
+after those mixed terms are allowed to act.
+
+SwarmRestoredSoftPropagation.txt proves the quadratic moment estimate
+E_nu Qextra<=13 H_floor(n/2)/beta for the normalized geometric hard
+reference, by Gaussian evaluation and convex domination. Combining
+it with (13), without changing or conditioning that measure, gives
+
+ E_nu[1_good tr(N Gsoft^(-1)-I)]
+                 <=3328 H_floor(n/2)/beta.                      (17)
+
+No contribution from the complement has been bounded by (17).
+Conditioning on good would require division by nu(good). Extending
+(17) to the full chart, noncentral fibers, or the unknown interacting
+Wilson vacuum remains necessary for a physical kinetic comparison.
+
+8. Scale and verification
+For the interacting constant-mode reference, the coordinate width
+is (beta N)^(-1/3), while a free temporal increment has width
+(beta N)^(-1/2). Their squared ratio is beta^(-1/3)/n, the same scale
+as the soft quartic reference energy. This only identifies the scale
+at which a smooth soft wavefunction changes in one step; it supplies
+no uniform error estimate for the coupled Wilson vacuum.
+
+scripts/probe_yang_mills_soft_schur_volume.py gives27 high-level
+checks:18 finite-field cases (n2,3,4; central and generic commuting
+backgrounds; three amplitudes) and9 quadratic-coefficient cases.
+It differentiates the ORIGINAL quaternion temporal action, compares
+the full rooted determinant with the independent augmented density,
+minimizes the hard metric, and verifies cancellation (8). All nine
+central finite-field cases also independently verify the normal
+covectors, their soft pairing, both formulas (10), and the exact
+good-set inverse-metric bound (13). The nine
+quadratic cases include three lowest modes and six generic hard
+vectors; their Richardson estimates agree with3Qextra/2 to2e-10.
+
+These numerical audits check finite identities and conventions; the
+proofs are the differential, Schur-complement and expansion arguments
+above. No full Wilson-vacuum comparison, uniform higher-order bound,
+or common positive exponential heat-decay rate has been established.

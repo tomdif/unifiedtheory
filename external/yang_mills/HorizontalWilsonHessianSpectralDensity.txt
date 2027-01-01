@@ -1,0 +1,184 @@
+THE LOW POSITIVE SPECTRUM OF THE HORIZONTAL SPATIAL WILSON HESSIAN
+18 November 2026. Analytical result under the matched Wilson inputs.
+
+1. Which spectrum and which scale
+
+On each spatial cut of the actual four-dimensional Wilson torus let
+H be the Hessian of the sum of the spatial plaquette prices 1-Re U_p,
+without its factor beta, in the product unit-quaternion metric.
+Let P project onto the spatial horizontal link tangents ker D^* and
+H_phys=(PHP)|_(range P). The subscript labels physical tangent
+directions; this is a random action Hessian, distinct from the
+Hamiltonian generating time evolution. Put V=N^3. Let x=x_N tend
+to zero through positive values with beta x^2/log beta -> infinity.
+Then on the matched meshes at fixed physical spatial side,
+
+  #{eigenvalues of H_phys in (0,x]} / (6 V)
+                  = (1+o(1)) x^(3/2)/(6 pi^2).                      (1)
+
+The error is uniform over the N time slices on sets of probability
+tending to one. There are six transverse coordinates per spatial site.
+In particular this bounds a positive spectrum after excising *all*
+negative and zero eigenvalues. We do not extrapolate the result to
+x of order a^2 or to eigenvalues of the physical transfer.
+
+2. Removing the vertical action-Hessian contribution
+
+Use (1) of TypicalWilsonGaugeOrbitGapAndHorizontalProjection. On all
+good cuts L=D^*D>=c/(1+beta), so the vertical space has dimension 3V.
+Let V_0=D L^(-1)D^*=I-P. For each site color field z the vector Dz
+is a Killing field of the vertex gauge action. Gauge invariance of
+the spatial price S and differentiation in a link tangent X give
+
+        <X,H Dz> = -<grad S,nabla_X(Dz)>.
+
+The derivative of this vector field at edge e involves only X_e and
+the two endpoint colors z; the bi-invariant connection and left/right
+unit rotations give norm <=C |X_e|(|z_start|+|z_end|). Thus
+(HD)^*(HD)<=C diag_x(sum_(e incident x) |grad_e S|^2) tensored with
+the identity on color. One also has
+
+             ||L^(-1)(x,x)|| <= C(1+(1+beta)/V).                    (2)
+
+Indeed L is 6I minus nearest-neighbor orthogonal transports. The heat
+series bounds the norm of each diagonal block by the return heat
+kernel of the free periodic scalar Laplacian. Fourier summation
+bounds this kernel by C[(1+t)^(-3/2)+1/V], uniformly in N: use
+2-2cos k>=c dist(k,2pi Z)^2 in each of the three momentum sums.
+The operator order e^(-tL)<=e^(-ct/[2(1+beta)]) e^(-tL/2) also
+holds. Combine the two on a diagonal block and integrate over t.
+This proves (2), including the constant free mode.
+
+By cyclic trace and (2), ||H V_0||_HS^2=Tr[(HD)^*(HD)L^(-1)]
+<=C sum_e |grad_e S|^2 <=C S on these meshes. The last inequality
+uses |grad_e Re U_p|^2<=2(1-Re U_p) and bounded incidence. Since
+H-PHP=H V_0+V_0 H P the same bound with a larger constant holds
+for ||H-PHP||_HS^2. With probability tending to one, simultaneously
+on all cuts, S<=CV/beta, as follows from the strict-cell exponential
+moment below. Hence for any h>0 this perturbation is the sum of one
+of rank <=C V/(beta h^2) and one of operator norm <=h, by its
+singular-value truncation (or real spectral theorem). The compression
+PHP viewed on the whole link space has 3V extra exact zero modes.
+
+3. Good tiles and the small-field form estimate
+
+The strict-cell moment of RectangularWilsonCoversAndPerronSources,
+(1)-(2), implies E exp(c beta sum_(p in F) price_p)<=C^|F| for
+any specified subset F of spatial plaquettes on a slice. In detail,
+group by orientation and position modulo an admitted fixed cell
+width. Translate the tiling for each class to make all those faces
+strictly internal to distinct cells. Holder over the bounded number
+of classes pays a constant factor in c. This gives the preceding
+slice action bound by Markov and a union over N times. It also
+implies Pr(all k specified faces have price>K log(beta)/beta)
+<=(C beta^(-cK))^k. In particular at most V beta^(-10) such faces
+occur per cut with probability tending to one on all cuts: take a
+union over subsets of ceil(V beta^(-10)) faces and choose fixed K
+large enough. The failure bound before the time union is exponential
+in V beta^(-10) log beta.
+
+Write w=sqrt(K log(beta)/beta), and l=floor(w^(-1/2)). Form boxes
+with side lengths between l and 2l. The total number of sites in boxes
+with any internal hot face (price>w^2) is <=C V l^3 beta^(-10).
+In the remaining boxes fix coordinate-order axial tree gauge with
+root in a corner. Each internal link is within C l w of I: commute
+one edge back past the later segments of its axial root path, using
+at most two ribbons of width one, each of length <=2l. Each swap
+costs the distance of one internal plaquette from I, at most Cw.
+The site frames in different tiles need not match.
+
+First count eigenvalues of the covariant SITE Laplacian L. At every
+positive threshold y going to zero with y/w -> infinity, one has
+simultaneously on the good cuts
+
+             count(L<=y) = (1+o(1)) 3V y^(3/2)/(6 pi^2).             (3)
+
+For the upper count, drop bonds crossing tile boundaries, which
+decreases the form. Allow three modes per site on all bad boxes.
+For a lower count restrict to trial functions supported on the
+interiors of good tiles and zero on their one-site boundary layer.
+The resulting Dirichlet forms include the bonds to their zero
+boundaries and there is no intertile cross term. Inside a good tile
+the covariant gradient differs from the ordinary gradient by an
+operator of norm <=C l w. Consequently the covariant form is between
+(1+/-delta) times the flat form plus/minus C(l w)^2/delta times
+the norm squared, for 0<delta<1/2. Choose delta tending to zero
+slowly: (l w)^2=O(w)=o(y). Flat box Neumann and Dirichlet eigenvalues
+are sums of three one-dimensional eigenvalues 2-2cos(k_i) with
+momentum spacing pi/(side+O(1)). The allowed nonnegative momentum
+octant includes or omits the zero-coordinate faces according to
+boundary conditions. Since l sqrt(y)->infinity, elementary Riemann
+sums on balls, including the boundary error O(1/(l sqrt(y))), give
+the same leading count per site for both. The discarded bad volume
+fraction O(l^3 beta^(-10)) is o(y^(3/2)). This proves (3).
+
+4. Adding back the longitudinal operator before counting
+
+Identify all link components with site colors indexed by direction.
+Let S_i be the unitary shift with the adjoint parallel transporter,
+D_i=I-S_i, so L=sum D_i^*D_i. Define the covariant curl
+(C v)_ij=D_j v_i-D_i v_j for i<j; C_c denotes only its cold face
+rows (zero on the others). All these operators have bounded norms
+independent of the lattice. Three identities give the count without
+an extensive zero-mode subtraction error:
+
+(a) H = C_c^* C_c + an operator of norm O(w) + one of rank O(B),
+where B is the number of hot faces. In fact the right logarithmic
+derivative of a face in the ordering i,j,-i,-j is the sum of its
+four oriented right generators. The first two give v_i+S_i v_j;
+the two backward generators give -Ad(U_p)(S_j v_i+v_j). Thus
+on a cold face the derivative differs from (C v)_ij by an amount
+<=C w times the local tangent size. The price Hessian is the squared
+length of this derivative times Re U_p plus a commutator term with
+absolute value <=C |Im U_p| times the sum of squared incident
+tangents. Bounded edge incidence proves the cold norm estimate.
+Hot faces involve only four edge coordinates each, giving the rank.
+
+(b) C_c^* C_c + D D^* = diag(L,L,L) + an operator of norm O(w)
++ one of rank O(B). For the untruncated curl the off-diagonal
+remainders in this identity are [D_i,D_j^*]=[S_i,S_j^*]. Each
+is the difference of two transports to the same site, hence one
+plaquette holonomy minus I, translated by a unitary path. On cold
+faces the difference has norm O(w); the exceptional rows have rank
+O(B). The diagonal remainders vanish since S_i is unitary. Omitting
+the hot curl rows is another perturbation of rank O(B).
+
+(c) ||C_c D||<=Cw, without a rank error. Indeed each retained
+component is [D_j,D_i] on that face and hence the difference of two
+forward transports bounded by the cold holonomy deviation.
+
+Set A=C_c^*C_c+DD^*, A'=P C_c^*C_c P+DD^*. The latter preserves
+the orthogonal horizontal and vertical spaces. On the orbit-floor
+event J=D L^(-1/2) is a unitary from all site colors onto the
+vertical space. Remove the subspace J 1_(0,s)(L) for s=sqrt(w x).
+Its dimension is O(Vs^(3/2))=o(Vx^(3/2)) by (3), since w<<s<<x.
+On the orthogonal complement, (c) implies
+||C_c(I-P)v||<=C w/sqrt(s) ||v||. Compare the nonnegative forms
+||C_c v||^2+||D^*v||^2 and ||C_c P v||^2+||D^*v||^2 by Young's
+inequality. They agree to relative O(eta) and additive
+O(w^2/(s eta)) times ||v||^2, where eta=w/sqrt(s x)=o(1) and the
+additive allowance is O(eta x)=o(x). This comparison only needs
+the stated complement: restriction to a subspace of codimension r
+changes each cumulative eigenvalue count by at most r by min-max.
+
+Combining (a)-(c) and the form comparison, the cumulative count
+of PHP+DD^* at x is sandwiched between those of diag(L,L,L) at
+x(1+/-o(1)), up to o(V x^(3/2)) additive error. The O(w) operator
+errors are o(x) and B<=V beta^(-10). Crucially PHP+DD^* is the
+orthogonal direct sum of H_phys and the vertical operator unitarily
+equivalent by J to L. Subtract count(L<=x) from both bounds; (3)
+leaves two copies of the site-color count, or 6V tangent degrees
+of freedom. This yields (1) for the cumulative count through x.
+Apply the same argument at y=sqrt(w x), which is still much larger
+than w but o(x), to bound the entire nonpositive horizontal count
+by O(V y^(3/2))=o(V x^(3/2)). Subtraction yields the asserted
+strictly positive interval. All estimates apply on the same event
+across the slices. The comparison uses the actual signed curvature
+term in the Wilson Hessian, retaining its possible negative modes.
+
+The window reaches curvatures just above the uniform cold-face
+error scale sqrt(log(beta)/beta). It gives no estimate for
+individual Hamiltonian eigenstates or their overlap with a physical
+source after propagation in imaginary time. The measurable negative
+horizontal directions and the geometric tangent transport are treated
+in the companion notes.

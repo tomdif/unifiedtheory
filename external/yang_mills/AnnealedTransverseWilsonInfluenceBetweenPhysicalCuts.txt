@@ -1,0 +1,187 @@
+19 November 2026. A thermal resampling of the transverse Wilson pin
+
+Section 7 of ThreeBondQuaternionExchangeAndMacroscopicWilsonLines.txt
+gives one exterior change that forces order b neutral disagreements on
+a neighboring Wilson row. For an actual conditional draw of that
+changed link, the annealed number of disagreements is bounded by an
+absolute constant, even allowing every full hidden spin as a reading.
+Its tail decays exponentially in fine lattice distance, between
+arbitrary physical source amplitudes. This statement uses conditional
+draws and does not compare two arbitrary prescribed pin values.
+
+1. Original physical kernel and the conditional experiment
+
+At the interior spatial slice of a two-tick homogeneous SU(2) slab,
+take an embedded open straight row q_i of positive spatial mu-links,
+indexed along a distinct spatial nu-axis. Its two outside longitudinal
+neighbors are retained. There are no wrap-around identifications
+creating extra face adjacencies. A source y is one retained parallel
+mu-link adjoining q_0 from the third spatial direction. It meets the
+row in a single face at site 0. All volumes are aligned for the original
+rectangular moment estimates of FrustratedHiddenStaplesInPhysicalEnergyBands.txt,
+section 1. Write b for the coupling, K for the original Haar-space
+transfer, and lambda for its Perron value. Bounds are uniform over the
+spatial torus, row length, center position, point of the stated fine
+mesh tail and bounding source amplitudes.
+
+Write W for all other links, including temporal transports and both
+outer cuts. Given W, draw y,y' independently from the marginal after
+integrating the row. For these two exteriors the row has its exact
+Wilson conditionals. Choose their center spins q_0,q'_0 independently
+given y,y',W. On either arm, conditional on its center, the subsequent
+spins have a common family of Markov transitions, independently of y:
+the only face involving y was at the center. Define the measurable
+W-mark D_i(W), for i on that arm, as the expectation over these
+initial draws of the total variation distance between its two true
+one-site marginal laws at i given q_0 and q'_0. Set D_0=1. These
+quantities are invariant under changes of gauge at the link endpoints.
+
+The following estimates use the original positive two-tick kernel with
+a path weight, denoted K^(2)[mark], in the exp(-b price) convention.
+For absolute C,c>0,
+             ||K^(2)[D_i]|| / lambda² <= C exp(-c |i|).            (1)
+The comparison is of positive integral kernels tested in operator norm.
+It does not assert a conditional bound for every pair of outer cuts.
+
+2. Thermal cost of the initiating spin and a second comparison wall
+
+At every row site choose an unchanged opposite unit staple T_i, from
+one of the four faces external to both longitudinal row bonds. Choose
+a different one from the source face at 0. Thus T_i is known given W
+and there is an actual plaquette with price |q_i-T_i|²/2. On integrating
+the conditional experiments, either replica separately has exactly
+the original Wilson probability conditional on W and hence also after
+testing the endpoints. If two copies of q_i are drawn with their correct
+one-replica marginals by ANY coupling, their expected angular difference
+is bounded by the sum of the two chord distances to T_i times pi/2.
+Its marked norm relative to lambda² is <=C/sqrt(b). Indeed section 1
+of the frustrated-staples note bounds the true exponential moment of
+alpha b times this plaquette price as a two-tick operator; the chord
+is pointwise <=C exp(alpha b price)/sqrt(b). All endpoint tests may
+first be replaced by their moduli.
+
+It is helpful that this estimate concerns both copies under the actual
+partially conditioned experiment. No uniform small change is imposed
+on y and the conditional law of the second copy need not be an
+independent unconditional Wilson path.
+
+3. Conditional comparison on short intervals
+
+On the positive arm use transport R_i in S^3 between q_i and q_(i+1)
+and let h_i be the sum of the four nonlongitudinal unit staples, without
+the b factor. These are known given W at every site i>0. The conditional
+one-site tilt is b(h_i+R_i q_(i+1)+R_(i-1)^(-1)q_(i-1)). A good interior
+site has |h_i|>=3.9. A good interior bond joins good sites whose axes
+agree to 10 degrees after the indicated transport.
+
+For distance d>=1, introduce a right comparison wall at r=2d if that
+site is inside the arm, otherwise at its fixed outside endpoint. Draw
+the two values at r from their proper conditional right-arm laws given
+q_0,q'_0, for instance independently. They are equal for the outside
+endpoint. On integrating these draws the two one-replica distributions
+are unchanged. Call the interval good when sites 1,...,r-1 and their
+internal bonds pass the tests above. Its definition does not test the
+changed center; in particular it is measurable from W alone.
+
+On this event the conditional bridges with both walls fixed obey the
+weighted Wasserstein comparison of ExponentialTemporalScreeningOfAConditionedWilsonLink.txt,
+sections 1-2, with the lattice axes permuted. Explicitly, interior
+coordinates use path-length weights between 1 and 2, and the nearest-
+neighbor update influences between them are <=0.32. Changing a wall
+has influence at its immediate neighbor <=C times its angular
+discrepancy (the norm of the tilt there before multiplication by b is
+>=1.9). Iterating random-site couplings from stationary marginals
+gives a coupling in which the expected distance at the j-th site is
+bounded by C[rho^(j-1) d_left + rho^(r-j-1) d_right], rho=0.64.
+One can take a limit of couplings by compactness. This estimate uses
+no alignment condition on either changed wall.
+
+To pass to one-site total variation at d, preserve the coupled
+neighbor values and take the two exact conditional single-spin laws.
+Along the straight interpolation of their dimensionless tilt vectors
+the norm is still >=1.9, since each vector is h_d plus two elements
+of the unit ball. The vMF centered trace covariance is <=C/b for all
+these tilts, by its Haar radial integral. Differentiation in the tilt
+and Schwarz thus bound the TV distance by C sqrt(b) times the sum of
+the neighbors' angular differences. This also works with a neighbor
+equal to a fixed wall. Disintegrating in the two comparison wall
+values and using convexity of TV proves the short-interval estimate
+on this W-event. The factor sqrt(b) is paid by the TWO thermal wall
+estimates in section 2. If r=2d each contribution decays as rho^d up
+to absolute constants; if r<2d the right discrepancy is exactly zero.
+
+Each failed site or bond is priced in the original two-tick kernel.
+Indeed put A_i=4-q_i.h_i and B_i=1-q_i.R_i q_(i+1). A small |h_i|
+costs A_i>=0.1. For a misaligned bond with large |h|'s, the triangle
+inequality between the two recorded axes through the two actual row
+spins, and weighted Schwarz, give
+ A_i+B_i+A_(i+1)>=(1-cos(10 degrees))/(1+2/3.9).
+A_i and B_i are sums of true plaquette prices. These bounds hold for
+every hidden realization. The spaced-face moment cited above therefore
+bounds the failed-good-interval mark in operator norm by C d exp(-c_0 b)
+after a union over <=C d possible failures. Thus for d<=A log(2+b),
+any fixed A, the full norm ratio in (1) is <=C(rho^d+d exp(-c_0 b))
+<=C' exp(-c' d). Central or terminal singleton cases only change C.
+
+4. Arbitrarily long distances and a simultaneous row coupling
+
+For d>=A log(2+b), take the actual conditional kernel along the first
+d bonds from the center. Reserve the first bond as arbitrary; no
+field test at 0 is needed. The good-run Hilbert-diameter estimate of
+the exponential-screening note, section 2, yields projective diameter
+<=exp(-c d) whenever the number of failed interior bonds is <=
+eta d/log(2+b), with fixed sufficiently small eta and sufficiently large
+A. All further positive right-arm messages cancel in comparisons of
+likelihood ratios. The terminal distribution's total variation for
+arbitrary centers is therefore <=C exp(-c d). The union of the other
+environments has marked norm <=C exp(-c' b d/log(2+b)): for each M
+specified bad bonds the preceding price test charges cM units, with
+bounded face multiplicities. The two-tick exponential-moment bound
+gives exp[-c'' b M+C M] in normalized norm. Sum over at most binom(d,M)
+sets for M=ceil(eta d/log(2+b)); its log per M is O(log log(3+b)).
+If necessary discard a fixed number of endpoint bonds and enlarge A.
+Small-site marks at the terminal end may also be added by the same
+argument; the positive right message introduces no boundary price.
+This proves (1) on long distances as well. Tests in any longer heat
+interval follow by inserting ordinary normalized transfer powers.
+
+For fixed center values the right-arm sequence has the same forward
+transitions under both laws. Thus the TV of an entire suffix starting
+at i equals the TV of its first site. A coupling can match these
+common suffix portions simultaneously for all i. Match the common
+part of the first suffix laws, lifting via the two proper conditional
+prefixes. For the unmatched parts move to the next shorter suffix
+and repeat. Earlier matched mass projects to the same submeasure of
+both shorter suffix laws; subtracting that common submeasure subtracts
+exactly its mass from their overlap. This constructs a coupling with
+probability of an unmatched suffix at most its original TV at every
+i. The argument uses ordinary disintegration on compact finite paths;
+the weight D_i can equivalently be defined just by TV integrals as
+above. Couple the left and right arms independently given the centers,
+which is the actual factorization of an open row. In particular (1)
+controls the probability in one coupling of ANY disagreement at or
+beyond distance d by C exp(-cd) in normalized marked norm, and the
+expected total number of unequal row links by an absolute constant.
+It applies to any local adjoint plaquette reading for which outside
+links are the same: equality of the underlying spin forces equality
+of its reading.
+
+More explicitly, the W-event max(D_d,D_(-d))>epsilon has a normalized
+operator bound <=C epsilon^(-1) exp(-c d), omitting nonexistent arms.
+In a slab with JV candidate space-time roots up to fixed multiplicities
+the union price is <=C JV epsilon^(-1) exp(-c d). For fixed physical
+time and volume a sufficiently large logarithmic d in 1/a gives any
+specified power accuracy while ad tends to zero. All these are bounds
+on bilinear heat matrix elements relative to their endpoint norms,
+including complex sources. For a unit source in a fixed physical energy
+band <=E its true diagonal normalized heat at duration T is >=exp(-TE);
+the marked bounds can be divided by that denominator. They do not imply
+a comparably priced event inside an arbitrary squared interior source.
+
+The averaged order-one count here limits the range of a transverse
+response in the true interacting law. No coefficient strictly below one
+for the sum over neighboring rows was derived. Further, the draw of the
+source pin and its new value is from the exact conditional marginal
+given all the specified W. Pairs manufactured by previous steps of a
+multirow coupling need not obey that experiment. The residual physical
+correlation of the retained variables is still open.

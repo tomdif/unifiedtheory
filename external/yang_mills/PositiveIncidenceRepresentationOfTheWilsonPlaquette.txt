@@ -1,0 +1,617 @@
+Positive auxiliary link variables for an interacting Wilson plaquette
+19 November 2026
+
+1. Exact positive factorization at every Wilson coupling
+
+Use probability Haar on SU(2), the round S^3 Casimir A=-Delta,
+and W_b(U_p)=exp(b Re U_p) for a four-edge Wilson plaquette, b>=0.
+Let theta in [0,pi] be the group class angle. There is an elementary,
+strictly positive central probability kernel k_alpha whose logarithm
+is alpha-Lipschitz in each group argument. Its density is
+
+   k_alpha(theta) = const [exp(-alpha theta)+exp(-alpha(2pi-theta))].
+
+Its degree-l spherical convolution multiplier is
+
+   k_l = alpha^2(alpha^2+4) /
+                 [(alpha^2+l^2)(alpha^2+(l+2)^2)],  l>=0.         (1)
+
+Indeed the SU(2) class character is sin((l+1)theta)/sin(theta).
+The integral of the bracket defining k_alpha against cos(n theta)
+on [0,pi] is alpha(1-exp(-2pi alpha))/(alpha^2+n^2), by elementary
+integration. The Haar class factor and the character reduce the
+multiplier to the difference of this expression at n=l,l+2 divided
+by l+1, with the overall constant fixed by k_0=1. The absolute
+derivative of log k_alpha in theta is at most alpha, including the
+one-sided limits at zero and pi. Group distance is 1-Lipschitz.
+
+Since the Casimir eigenvalue is l(l+2), convolution has the finite
+differential inverse on smooth inputs
+
+      D_alpha = I+2A/(alpha^2+4)+A^2/[alpha^2(alpha^2+4)].        (2)
+
+For alpha=C_0(1+b) with an absolute sufficiently large C_0, define
+W_hat_p by applying D_alpha in each of the four incidence arguments
+of W_b. Then
+
+           (1/2) W_b <= W_hat_p <= (3/2) W_b,                     (3)
+  W_b(q_p) = int W_hat_p(z_p) prod_(e in p) k_alpha(q_e,z_pe) dz_p. (4)
+
+Here k_alpha(q,z)=k_alpha(class_angle(q^(-1)z)); each auxiliary
+z_pe uses the globally chosen positive orientation of e, with the
+original face inversions in W_hat. On a function of the holonomy
+each of the four link Casimirs acts as the same holonomy Casimir
+by isometry. Thus W_hat_p=D_alpha^4 exp(b Re U_p). For j<=8,
+|A^j exp(b x)|<=C_j(1+b)^(2j) exp(bx), x=Re U_p. This follows
+inductively from Delta=(1-x^2) d^2/dx^2-3x d/dx on class functions:
+after conjugation the numerator is a polynomial in x and b, of
+b-degree at most 2j, bounded on |x|<=1 with fixed j. In the expansion
+of D_alpha^4 each nonidentity coefficient of A^j is <=C'_j alpha^(-2j)
+for alpha>=1. The sum of the relative errors is <=1/2 by the stated
+choice of C_0. Fourier convolution of (2) in each argument now
+recovers (4). This is an exact identity, not a finite-spin truncation.
+
+Apply (4) independently to any collection of action faces; the
+resulting joint density is positive and its marginal in all original
+links is exactly the Wilson law. It is gauge covariant, since each
+z_pe transforms at the two vertices of e, k is bi-invariant and
+the Casimir commutes with gauge rotations. If all faces incident on
+a set B of interior links are factored, then given the auxiliary
+variables and remaining original links the spins in B are independent
+with densities proportional to prod_(p contains e) k_alpha(q_e,z_pe).
+This holds also for cofacial links, any block topology, and arbitrary
+fixed spacetime boundaries. Each resulting one-link log density is
+at most 6alpha-Lipschitz in the usual four-dimensional lattice.
+No lower bound on an interacting vacuum density was used.
+
+2. Improving the block-size dependence for bounded total degree
+
+This gives a second instance of estimate (1) of
+TotalAngularDegreeOnAnInteractingWilsonBlock.txt on the ORIGINAL
+stationary cut, with the improved block-size dependence
+
+    kappa^(-1) = binom(k+d,d) [C(1+b)]^(4d).                      (5)
+
+Use the smaller of the two available inverse costs. To verify (5),
+first let w be any of the independent one-sphere densities. For
+polynomials P of degree <=j, j>=1, one has
+
+      sup |P|^2 <= [C(1+alpha)]^(4j) int |P|^2 w.                (6)
+
+Use the common-angle path G(t) from section 2 of the block note to
+reach each prescribed rotation at pi. Along it |G'(t)|<=1, so
+w(G(t)y)>=exp(-6alpha delta) w(y) on [0,delta], with
+delta=min(1,j/(1+alpha)). Apply the trigonometric inequality (3)
+from that note to P(G(t)y). Integration and Haar averaging bound
+the Haar L^2 norm by [C(1+alpha/j)]^(4j) times the w norm squared.
+The point evaluation cost in Haar norm is at most binom(4+j,j);
+this is bounded by C^j. These estimates prove (6). For j=0 the
+evaluation norm is exactly one.
+
+At each site choose a w-orthonormal polynomial basis respecting the
+nested spaces of degrees <=j. In each exact-degree part the sum of
+squared point evaluations is at most the squared evaluation norm on
+the degree-<=j space. Tensor products of these parts of degrees
+(j_e) with sum j_e<=d span exactly the full total-degree space.
+There are binom(k+d,d) such nonnegative multi-indices. By (6), each
+contributes at most [C(1+b)]^(4d) to the joint evaluation norm
+squared. This proves the inequality for the conditional PRODUCT
+density; its constant is uniform in every auxiliary variable.
+Conditioning back yields (5) in the original measure, with all
+relative approximation and adaptive-mask bounds in the block note.
+
+In particular for fixed d and k<=a^(-gamma) at logarithmic b,
+kappa>=a^(gamma d+o(1)). For gamma<1/d, a/kappa->0. On any such
+block, a bounded-energy state with nonvanishing block innovation
+cannot have relative degree-d approximation error o(sqrt(kappa)).
+For k bounded by a power of b, the earlier a^o(1) cost still holds
+through d=o(b/log b). This does not bound the innovation of a
+generic heat-prepared state from below.
+
+For affine f=a_0+sum_i v_i.q_i, with coefficients measurable on
+the retained cut, a separate sharper b-dependence holds:
+kappa>=c/[k(1+b)^2]. Color the spatial cofacial conflict graph in
+at most 13 colors. In the ordinary Wilson conditional on all links
+but one color, the selected spins are independent vMF of fields
+<=6b; each directional variance is >=c |v_i|^2/(1+b)^2 by the
+two axial/perpendicular estimates in OrderedSpatialVariationsOn-
+TheOriginalWilsonCut.txt, section 8. Sum the conditional bounds
+over colors and divide by 13. On the other hand Var_pi(f|z) is at
+most k sum_i |v_i|^2. For complex coefficients apply the real bound
+to both components. This yields the claimed estimate uniformly in
+the geometry and exterior.
+
+3. Entire cuts over a physical time interval
+
+There is a different application in which only SPATIAL plaquettes
+are factored. On a slab of n ticks keep the auxiliary variables of
+the interior spatial layers and the temporal connectors. In a
+temporal-gauge representative the latter are fixed identifications.
+No original interior spatial link is included in this record. At
+each interior time i and spatial edge e the induced weight of its
+link q is proportional to prod_(spatial p contains e) k_alpha(q,z_pe).
+The remaining bonds in time are exactly exp(b q_i.R_i q_(i+1))
+with a known orthogonal R_i. Thus each spatial link has its own
+one-dimensional chain. After integrating interior spins the joint
+endpoint kernel is the product of the one-edge chain kernels times
+positive endpoint factors. The latter may include both magnetic
+halfweights and the true nonproduct Perron messages. Holding the
+auxiliaries fixed multiplies the path density by a record-dependent
+constant from the W_hat_p factors, which cancels on conditioning.
+
+Each temporal bond has log rectangular cross-ratio diameter <=4b.
+A positive multiplication by an interior single-link factor does
+not change the projective distance. The Birkhoff contraction
+coefficient of one bond is at most tanh b. The log rectangular
+diameter of an n-tick, single-edge conditional chain is consequently
+at most 4b(tanh b)^(n-1): apply the first kernel to two endpoint
+point masses (their images have this initial diameter 4b) and
+propagate the projective distance through each subsequent bond.
+For k spatial edges the product has diameter at most
+4kb(tanh b)^(n-1); the endpoint factors cancel in every rectangle.
+Thus the conditional maximal correlation of the two COMPLETE cuts
+satisfies
+
+            rho(cuts | record) <= tanh[kb(tanh b)^(n-1)].          (7)
+
+For clarity, for a joint positive kernel of log rectangle diameter
+D, rows (and reverse rows) have total-variation distance at most
+tanh(D/4). The forward/reverse chain is reversible positive with
+oscillation contraction at most tanh(D/4)^2. Its nonconstant L^2
+eigenfunctions with nonzero eigenvalue at fixed regulator are
+bounded, by compactness and continuity of the kernel with positive
+endpoint profiles. This proves the stated maximal-correlation
+bound and applies to all centered conditional square-integrable
+observables, including gauge singlets.
+
+Take n a -> T>0, k at most a fixed power of 1/a, and
+b/log(1/a)->c_G<1/2. Since 1-tanh b=2/(exp(2b)+1), the right of
+(7) tends to zero faster than each power of a. This estimate is
+uniform in ALL values of the auxiliary record, including histories
+whose conditional spatial fields disagree. At a fixed regulator
+it is valid at all spatial volumes with k as displayed.
+
+In the stationary physical path, for original endpoint observables
+F,G, the law of total covariance and (7) imply
+
+ |Cov(F(X_0),G(X_n))-Cov(E[F(X_0)|record],E[G(X_n)|record])|
+          <= rho_bound sqrt(E Var(F|record) E Var(G|record)).      (8)
+
+For a single actual late source F=G the upper error is at most
+rho_bound Var_pi(F), even if that variance is arbitrarily small.
+This bypasses the individual-link physical-time screening problem
+for the entire spatial cut at once. The record still carries
+correlations through its positive W_hat plaquette factors and the
+shared links. No spatial independence of that record is implied.
+A common physical-time loss in its two endpoint predictions, or
+a uniform positive loss in the unobserved conditional variance,
+has not been proved. This leaves the mass gap open.
+
+The observation interval can have vanishing physical width. For
+example take m=ceil(exp(2b)log^2(1/a)) ticks in the middle of the
+physical slab; then ma->0 and the right side of (7) with n=m is
+smaller than every power of a at polynomially bounded k. Keep the
+record only in this window. Given the two cuts at its ends, the
+outer evolutions are unmodified Markov evolutions, so data processing
+passes the same maximal-correlation upper bound to the far endpoints
+conditionally on the window record. For the two *near* endpoints
+of that window, time reflection gives
+
+ (1-q) E Var(F(X_0)|record) <= <F,(I-M^m)F>,                      (9)
+
+where q is the bound in (7) for m ticks. Indeed expand
+E|F(X_0)-F(X_m)|^2 and use conditional correlation, Schwarz, and
+equality of the two averaged conditional variances by reflection.
+Every bounded-energy state can therefore be read from this noisy
+record with mean-square error <=ma E||F||^2/(1-q) on mean energy
+at most E. The signed covariance of the two record predictions is
+still needed at positive physical separation.
+
+4. Thermal-scale ports with exactly flat auxiliary plaquettes
+
+There is a second positive factorization that removes the perturbed
+face weight (3) entirely. Write c_b(g)=exp(b Re g)/z(b), b>=1, and let
+k_(b,t) be its central convolution power at time t. Its degree-l
+multiplier is [I_(l+1)(b)/I_1(b)]^t. Positivity of these fractional
+convolutions on S^3 follows by heat subordination as set out in
+ElectricLevyInterpolationOfTheTrueWilsonTick.txt, section 1:
+there is a probability law for a nonnegative time V such that
+
+   E exp(-s V)=[I_sqrt(1+s)(b)/I_1(b)]^t,  s>=0,
+   k_(b,t)(q)=E h_V(q),                                           (10)
+
+where h_v is the S^3 heat kernel at time v. The infinite divisibility
+used here is Hartman's result on the modified Bessel function,
+https://www.numdam.org/article/ASNSP_1976_4_3_2_267_0.pdf .
+Fix t=1/4 for the rest of this section.
+
+On each plaquette take four independent probability-Haar vertex
+frames a_(p,v). For each edge e define the port z_pe by the flat
+connection a_(p,tail)^(-1)a_(p,head). Reversing face traversal
+inverts this port. The induced Haar law on four ports is the uniform
+law of a flat plaquette (three independent Haar edges, then close
+the loop); a common left rotation of all four frames drops out.
+There is the exact identity
+
+       c_b(U_p)=int prod_(e in p) k_(b,1/4)(q_e^(-1) z_pe)
+                                      prod_(v in p) da_(p,v).      (11)
+
+Indeed the flat ports are averaged against four independent central
+convolution kernels. Transport each noise factor through preceding
+fixed q's; by centrality and inversion symmetry its law stays
+k_(b,1/4). Their ordered product has density k_(b,1)=c_b, which is
+exactly the density of closing the prescribed face. Equivalently
+expand the flat constraint in characters: it has coefficients
+l+1 and the four convolutions multiply them by I_(l+1)(b)/I_1(b).
+Factors z(b) cancel in normalized path laws. The vertex-frame law
+is product Haar BEFORE weighting by the kernels in (11); frames
+on different plaquettes need not be independent under the joint
+physical path law. The construction is invariant under independent
+frame rotations based at each plaquette and covariant under vertex
+gauge transformations of the original links.
+
+WilsonFlatFrameConvolution.lean verifies the four-frame Haar integral
+for any central real kernel on a group with bi-invariant probability
+measure, including the reversal of an edge with a symmetric kernel.
+The identification of the positive convolution root using (10) and
+the analytic estimates below are separate from that Lean theorem.
+
+All conditional independence and (7)-(9) hold with these flat
+ports. In the spatial-window construction there are no observed
+original spatial links, and every auxiliary plaquette has exactly
+identity holonomy. This is a statement about each face's own four
+ports: different plaquettes meeting at an edge generally have
+different ports. These mismatches can carry physical information.
+
+5. Uniform lower curvature of the thermal port density
+
+In the following estimates constants may depend on the fixed t=1/4
+but not on b. Uniformly for all q, including far-tail observations,
+
+      Hess log k_(b,t)(q) >= -C b g_round,
+      |grad log k_(b,t)(q)| <= C b.                               (12)
+
+Here is a proof. For u>0 fixed one has E V^(-u)<=C_u b^u and
+Pr(c/b<=V<=C/b)>=p>0. For the negative moments, use the positive
+Bessel recurrence and order monotonicity to obtain
+
+  I_(n+2)(b)/I_n(b) <= 1/(1+2(n+1)/b),
+  I_n(b)/I_(n+1)(b) <= 1+2(n+1)/b,         n>=1.
+
+Multiplying the first inequality in steps of two gives, using
+monotonicity between integer Casimirs in (10),
+E exp(-sV)<=C exp[-c min(s/b,sqrt(s))]; constants absorb bounded
+small indices. Integrate against s^(u-1)/Gamma(u) to get the claimed
+negative moment. For the window, the second recurrence bound through
+n comparable to sqrt(b) gives E exp(-bV)>=c'>0, hence positive mass
+on V<=C/b. Remove V<c/b by Markov and the negative moment, taking c
+small. These estimates also give smooth heat-mixture densities, by
+the normally convergent differentiated harmonic series for t>0.
+
+On the round three-sphere Hamilton's matrix Harnack inequality gives
+Hess log h_v >= -g_round/(2v). Its trace and the heat equation give
+partial_v log h_v >= -3/(2v). Therefore for w>=v,
+h_v(q)<=(w/v)^(3/2)h_w(q). These applications use the nonnegative
+sectional curvature and parallel Ricci tensor of the round sphere;
+the heat kernel follows by starting at an arbitrarily small positive
+time. See R. Hamilton, A matrix Harnack estimate for the heat equation,
+https://intlpress.com/site/pub/files/_fulltext/journals/cag/1993/0001/0001/0001-a006.pdf .
+
+Condition the mixing time V on a group position q using density
+h_V(q). Its conditional inverse mean is <=C b, uniformly in q.
+On V>=c/b this is direct. For v<c/b compare h_v(q) with h_w(q)
+averaged over c/b<=w<=C/b. That interval has prior probability
+>=p, so
+
+   h_v(q) <= p^(-1) (C/(bv))^(3/2) k_(b,t)(q).
+
+Integrating v^(-1) against the remaining prior uses
+E V^(-5/2)<=C b^(5/2), as required. The Hessian of the log mixture
+is the posterior mean of the log Hessians plus the nonnegative
+covariance of their first derivatives. This proves the first
+inequality in (12). Differentiation can first be done with the
+mixing times bounded away from zero; the finite negative moments
+and small-time heat-kernel derivative bounds from the harmonic
+series allow removal of this cutoff. To bound the gradient, follow
+a unit-speed great circle for a full period 2pi. Integration of
+the lower second-derivative bound, using periodicity at the two
+ends, bounds the initial first derivative above by C pi b; reverse
+the circle for the lower bound.
+
+This scale is genuinely thermal in the second moment. Under a free
+port draw with density k_(b,t) one has
+E(1-Re q)=1-[I_2(b)/I_1(b)]^t asymptotic to 3t/(2b). Conditioning
+one plaquette on its original links with holonomy angle <=K/sqrt(b)
+gives an upper bound C_K/b on each port's expected squared angular
+deviation from its original link. Its one-step bridge density is
+k_(b,t)(v) k_(b,1-t)(v^(-1)U_p)/c_b(U_p), up to fixed isometries.
+The numerator's second factor is <=C b^(3/2) by (10) or its harmonic
+series, and the denominator is >=c_K b^(3/2) by the elementary
+sphere normalization. Apply the free-port second moment and
+theta^2<=C(1-cos theta). No typical-plaquette hypothesis enters
+the factorization, curvature bounds or (7)-(9).
+
+6. Total degree with the optimal one-link power throughout the block
+
+In the fully factored conditional each link's density is the product
+of at most six heat-mixture ports. By (12) both the lower covariant
+Hessian and the magnitude of the gradient of its log are bounded,
+respectively below by -C b and above by C b. Along the common circle
+used in (4), the speed and covariant acceleration are bounded by
+absolute constants. Its log density thus has second derivative
+bounded below by -C b. Repeat the one-link half-interval proof with
+delta=min(1,sqrt(j/(1+b))). For degree j>=1 the squared point
+evaluation norm is at most [C(1+b/j)]^(2j); absorb the Haar point
+evaluation dimension into C^j. For j=0 the norm is exactly one.
+
+Tensorizing in the conditional law of ALL links of B, including
+adjacent links, proves (1), (6)-(8) of the companion block note with
+
+  kappa^(-1) = binom(k+d,d)
+                  [C(1+b min(k,d)/d)]^(2d),          k,d>=1.       (13)
+
+Indeed for a multi-index of total j<=d on t'<=min(k,j) active links,
+sum_e j_e log(1+b/j_e) <= j log(1+b t'/j) by concavity. The maximum
+up to j=d is bounded by d log(1+b min(k,d)/d), since the balanced
+expression increases with its total and number of components. The
+sum over degree assignments costs at most binom(k+d,d).
+This recovers the correct k(1+b)^2 order for affine sources and the
+optimal 2d power in b on a single site. It does not assert sharpness
+in k for the original homogeneous vacuum at higher degrees.
+
+7. An exact local observable in the flat-frame measure
+
+On a finite periodic lattice with distinct edges around each face,
+apply (11) to every face, including temporal faces. Define
+
+  w_e(q;a) = prod_(p contains e) k_(b,1/4)(q^(-1) z_pe),
+  Z_e(a) = int w_e(q;a) dq,       dm(a) = const prod_e Z_e(a) da.  (14)
+
+Here da is product Haar on the four vertex frames of every face.
+All factors are positive. Given a, the original q_e are independent
+with laws w_e(q;a)dq/Z_e(a). Given q, the vertex frames are independent
+in groups of four belonging to different plaquettes. These two facts
+follow by grouping the same joint density by edges or by faces.
+
+For an original local observable F define F_flat(a)=E[F(q)|a].
+It depends only on frames of faces that meet its link support.
+If F and G have disjoint link supports, conditional independence gives
+
+       Cov_Wilson(F,G) = Cov_m(F_flat,G_flat).                     (15)
+
+This uses complex conjugation in the first argument for complex
+sources. A time separation making the original link supports disjoint
+suffices, even if some frames used on the right overlap. Local
+subtractions, signed sums over spatial plaquettes, spatial volume
+normalizations and differences between two such separated correlations
+are allowed by linearity. The analogous face-disjoint identity follows
+in the reverse direction by conditioning on q. Thus (15) is an exact
+finite-volume identity for a physically signed signal.
+
+In particular let u_e(a)=int q w_e(q;a)dq/Z_e(a), a quaternion in
+the closed unit ball. For a simple loop C, its conditional real trace
+is Re prod_(e along C) u_e^(orientation), where a reversed edge uses
+quaternion conjugation of its mean. For loops visiting an edge more
+than once, integrate its joint occurrences against that edge's one
+conditional law. Products across distinct edges then still factor.
+
+Flatness of each auxiliary face leaves a measurable shear signal.
+For example on an isotropic spatial torus of side N>=3 put
+
+       F = sum_x (Re U_13(x) - Re U_23(x))
+
+on one spatial cut. Interchanging axes 1 and 2 gives expectation zero.
+It is a nonconstant continuous gauge singlet: changing just one
+direction-1 link at the identity lowers the two adjacent 13 terms
+and leaves the 23 terms fixed. At every finite b>0 the spatial
+transfer T is strictly positive as a quadratic form on singlets.
+Indeed in temporal gauge its electric convolution has strictly
+positive multipliers I_(l+1)(b)/I_1(b) for every degree on each link,
+and the two magnetic halfweights are strictly positive multipliers.
+Integrating the temporal gauge group leaves this singlet calculation
+unchanged. On a time circle of K ticks, for 1<=n<K the numerator
+of the two-point trace is
+
+   Tr(F T^n F T^(K-n)) = ||T^(n/2) F T^((K-n)/2)||_HS^2 > 0.
+
+The strict inequality uses injectivity, dense range and the nonzero
+multiplication operator F. The cut supports are disjoint, so (15)
+gives the very same strictly positive covariance between the two
+flat-frame observables. The statement persists on the stationary
+finite-spatial-volume path by the Perron representation, since F
+times the strictly positive vacuum eigenfunction is nonzero.
+
+To target the continuum tensor, a natural *candidate* on the isotropic
+lattice is the response to a diagonal traceless metric deformation.
+At one site its signed plaquettes have orientations 10 and 13 with
+one sign, and 20 and 23 with the other. These are the terms in the
+classical F_(1 rho)^2 - F_(2 rho)^2. A reflection-symmetric
+discretization can use the corresponding clovers. Formula (15)
+carries this whole candidate into an explicit local polynomial in
+the u_e and their conjugates for the individual simple plaquettes.
+A common source normalization cancels in a heat ratio. Identifying
+its separated correlations with the Ward-normalized continuum
+T11-T22, controlling the infinite-space integral at positive time,
+and bounding the late heat ratio still require additional estimates.
+In a rotation-invariant continuum, rotating the 12 plane by pi/4
+identifies (T11-T22)/2 with T12 up to sign in this two-point test.
+The single-cut magnetic example above only demonstrates retention
+of a nonconstant anisotropy under the exact change of variables.
+
+8. Free Maxwell control for the physical shear test
+
+The noncompact Abelian Gaussian plaquette provides an exact control.
+On a finite contractible box fix a maximal-tree gauge to remove the
+kernel of the curl action. Use a real Gaussian port of variance
+1/(4b), and integrate the four ports of each face over the plane
+where their oriented sum is zero, with its translation-invariant
+measure. The sum of four independent port errors has variance 1/b.
+The convolution thus gives the desired face weight exp(-b F_p^2/2)
+up to a constant. Given all ports the free edge variables are
+independent Gaussians. The two-direction observable identity (15)
+holds for this Abelian model as well.
+
+One can even screen complete conditional cuts in this control.
+For the Gaussian slab calculation choose periodic spatial directions
+with four incident spatial plaquettes per edge, fix temporal gauge,
+and use separate Gaussian endpoint weights with positive semidefinite
+precision that make the regulated finite open path normalizable.
+For example, strictly positive endpoint precisions suffice. Record
+only the flat ports of the interior SPATIAL faces. The conditional
+action of each edge worldline has bond precision b, an interior
+diagonal addition 4b s from its s=4 incident faces and a linear term
+depending on the ports. The interior tridiagonal matrix has diagonal
+2b cosh(theta), cosh(theta)=1+2s, and off-diagonal -b. Integrating
+the n-1 interior variables gives endpoint cross precision -c_n and
+diagonal precision alpha_n at each end, before the endpoint weights:
+
+  c_n = b sinh(theta)/sinh(n theta),
+  alpha_n = b [1-sinh((n-1)theta)/sinh(n theta)].                  (16)
+
+Indeed the two endpoint solutions of the homogeneous interior
+recurrence are sinh(i theta)/sinh(n theta) and its reflection.
+Completing the square with the observed ports only changes the
+linear endpoint terms and the normalization. With added endpoint
+precision matrices the two diagonal blocks are >=alpha_n I.
+Whitening these blocks in the joint precision and applying a singular
+value decomposition gives independent Gaussian pairs with correlations
+equal in magnitude to the singular values of the whitened cross
+block. The Hermite expansion bounds the full maximal correlation
+by its largest such value, hence by c_n/alpha_n=O(exp(-n theta)).
+This bound for n>=2 holds at every spatial volume, for every record.
+This calculation concerns an open Gaussian slab with the stated
+endpoints. It does not require an unregulated probability distribution
+on periodic Maxwell gauge zero modes.
+
+In continuum four-dimensional free Maxwell theory at positive time,
+the physical shear test nevertheless has the exact value
+
+   J_Maxwell(t) = 3 pi^2 C_T/(80 t^5),
+   J_Maxwell(t+T)/J_Maxwell(t) = (t/(t+T))^5 -> 1.                 (17)
+
+Here C_T>0 uses the conventional Euclidean stress normalization
+of Osborn and Petkou, https://arxiv.org/abs/hep-th/9307010 .
+With u=t^2+|x|^2 the shear integrand divided by C_T is
+(1/2)u^(-4)[1-2(x1^2+x2^2)/u+8 x1^2 x2^2/u^2]. Angular averaging
+gives (1/2)[1-4r^2/(3u)+8r^4/(15u^2)] times u^(-4).
+The integral of u^(-4) is pi^2/(8t^5), and under its normalized
+radial measure the first two moments of r^2/u are 3/8 and 3/16.
+This gives (17) without temporal contact terms. The finite-regulator
+identities above and this continuum formula concern the Gaussian
+theory in their respective settings; the SU(2) shear criterion
+requires an estimate on correlations between different frame
+records that uses the non-Abelian Wilson dynamics.
+
+9. A signed fluctuation bound for the original spatial Wilson source
+
+Let F be the single-cut sum of the 13 plaquettes minus the 23
+plaquettes in section 7. On the homogeneous isotropic Wilson lattice
+with spatial side N>=3, write A for the record of all flat frames.
+For b sufficiently large there is an absolute c>0 such that
+
+  (1/N^3) E Var(F | A) >= c/(1+b)^2.                             (18)
+
+This holds on periodic time circles of length >=3, uniformly in
+the period and spatial volume, and on the stationary infinite-time
+path at each finite spatial volume. Here F uses the bare real
+plaquette traces, without multiplying by an action coupling.
+
+First, every conditional single-link density w has at least three
+covariance eigenvalues >=c/(1+b), uniformly in the observed frames.
+Its Fisher information int |grad log w|^2 w equals -int Delta log w w
+and is <=Cb by (12) and the bounded number of incident faces. For
+the linear coordinate f(q)=v.q with |v|=1, integrate div(w grad f)
+against f-E_w f. Since Delta f=-3f and |grad f|^2=1-f^2,
+
+  1-E_w f^2 <= sqrt(Var_w(f)) sqrt(18+2 int |grad log w|^2 w).
+
+The positive matrix E_w qq^T has trace one, so on the orthogonal
+complement of a highest eigenvector one has E_w f^2<=1/2. Min-max
+gives the three eigenvalues asserted for Cov_w(q).
+
+Second, on each face p occurring in F pick one pair of opposite
+edges. Orthogonally project in the conditional product law onto
+functions of precisely those two coordinates, centered in each
+coordinate separately. The projections for different chosen pairs
+are orthogonal even if they share one edge. No other plaquette of
+F contains both edges of that pair on a torus of side >=3. In the
+resulting bilinear form the two selected variables are q_e-u_e and
+the other two are their conditional means u_f,u_g. Conjugate the
+quaternions according to orientation. The coefficient matrix of
+this real bilinear form equals |u_f||u_g| times an orthogonal matrix
+when both means are nonzero, by multiplicativity of quaternion norm.
+For any two rank-three projections in four dimensions and any
+orthogonal change of basis the squared Hilbert-Schmidt norm of
+their projected pairing is at least two (their rotated ranges have
+intersection of dimension >=2). Thus the contribution of this pair
+to the variance is >=c(1+b)^(-2)|u_f|^2|u_g|^2. Only the selected
+plaquette's coefficient occurs and its sign disappears on squaring.
+
+Third, E(1-|u_e|^2) tends to zero uniformly over the tori and edges.
+To see this write Z_rel for the partition integral with each face
+factor exp[-b(1-Re U_p)]. Restrict all links to a ball of angular
+radius b^(-1/2) at the identity. Its Haar volume per link is at least
+c b^(-3/2), and every face deficit is <=C/b there. Consequently
+-log Z_rel<=C V log(2+b), where V counts sites. Convexity of log
+Z_rel, its value zero at b=0 and translation invariance bound the
+mean deficit of any one face by C log(2+b)/b. Each orientation has V
+faces and all deficits are nonnegative, also on rectangular tori.
+
+For any fixed eps in (0,pi), a free draw X from k_(b,1/4) obeys
+Pr(angle(X)>=eps)<=C b^(3/2) exp[-b(1-cos(eps/2))] for large b.
+Indeed take an independent Y from k_(b,3/4). Its first-character
+moment gives Pr(angle(Y)<eps/2)>=1/2 for large b. On the joint
+event the triangle inequality forces angle(XY)>=eps/2, and XY has
+the ordinary normalized Wilson face density. In the plaquette bridge
+of section 5, upon angle(U_p)<=eta with fixed 0<eta<eps/2, its
+additional density relative to the free draw is at most
+C exp[b(1-cos eta)]. The preceding two estimates and the mean
+face deficit imply angle(q_e^(-1)z_pe)->0 in probability uniformly
+in the physical tori. Boundedness upgrades this to convergence
+in mean square chord distance. The optimal predictor u_e then gives
+E(1-|u_e|^2)=E|q_e-u_e|^2<=E|q_e-z_pe|^2 -> 0. This argument
+uses one face incident on e. In particular E|u_f|^2|u_g|^2>=1/2
+for all sufficiently large b uniformly in the chosen pair.
+Sum the orthogonal contributions over all 2N^3 plaquettes to get
+(18). For the stationary time limit all link means and the two
+conditional polynomial moments for F are functions of the adjacent
+frames. At fixed finite N and b their expectations therefore pass
+to the Perron limit of periodic paths. The conditional product law
+on any finite set of links given all frames follows also from its
+local specification (14).
+
+There is a signed spectral consequence for the true stationary
+Wilson transfer M=exp(-aH). For every real centered single-cut
+observable f in L^2 let sigma_f^2=E Var(f | A). Given A, the cut
+residuals f(X_i)-E[f(X_i)|A] have zero cross covariance at distinct
+ticks, and are orthogonal to all frame observables. The variance of
+an alternating sum of even length L is thus at least L sigma_f^2.
+By stationarity its original-source variance divided by L is the
+integral against the spectral measure of f for M of
+
+   (1-lambda)/(1+lambda)
+      + 2lambda(1-lambda^L)/(L(1+lambda)^2),       0<=lambda<=1.
+
+The second term is at most 1/(2L). Send L to infinity to obtain
+
+  sigma_f^2 <= <f,tanh(aH/2) f>.                                  (19)
+
+In particular (18) lower-bounds the right side of (19) for the bare
+signed source F by c N^3/(1+b)^2. Imaginary-time preparation replaces
+F by exp(-sH)F. Its dependence on all cut variables invalidates the
+isolation of one face by the opposite-edge projection. Estimate (18)
+does not propagate to this replacement. In fact (19) shows that on
+mean energy at most E the record retains all but at most aE/2 of
+relative variance. Strict positivity of the raw fluctuations only
+controls a spectral average.
+
+The same power of b already occurs in the massless Gaussian control.
+Take its finite temporal-gauge path with the initial spatial cut
+pinned to zero and periodic spatial directions. At an interior cut,
+conditional on the ports of all faces, each free spatial link has
+variance 1/(24b) from six incidences. In the signed sum of squared
+13 and 23 fluxes a chosen opposite-edge pair has mixed coefficient
+of magnitude two. Its orthogonal contribution alone is
+4/(24b)^2 per face, giving at least N^3/(72 b^2) in total for this
+normalization. Equation (17) exhibits the late-time behavior that
+the corresponding SU(2) estimate still has to exclude.

@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonSpatialDeletionBounds
+
+#print axioms UnifiedTheory.Audit.WilsonSpatialDeletionBounds.separated_probability
+#print axioms UnifiedTheory.Audit.WilsonSpatialDeletionBounds.separated_errors
+#print axioms UnifiedTheory.Audit.WilsonSpatialDeletionBounds.predictor_floor
+#print axioms UnifiedTheory.Audit.WilsonSpatialDeletionBounds.transfer_bessel
+#print axioms UnifiedTheory.Audit.WilsonSpatialDeletionBounds.spectral_window
+#print axioms UnifiedTheory.Audit.WilsonSpatialDeletionBounds.two_point_loss
+#print axioms UnifiedTheory.Audit.WilsonSpatialDeletionBounds.product_remainder
+#print axioms UnifiedTheory.Audit.WilsonSpatialDeletionBounds.thermal_loss
+#print axioms UnifiedTheory.Audit.WilsonSpatialDeletionBounds.step_loss

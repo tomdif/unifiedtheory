@@ -1,0 +1,25 @@
+import UnifiedTheory.Audit.WilsonRotationCurrentBounds
+
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.primitive_product
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.rotation_norm
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.diagonal_tangent
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.pole_diagonal
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.paired_skew_cancellation
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.ward_bound
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.young_input
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.residual_constant
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.residual_before_limit
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.symmetric_increment
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.tube_overlap
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.good_or_success
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.tube_scaling
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.capacity_ratio
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.damped_absorb
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.transverse_modes
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.edge_energy
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.row_difference
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.covariance_boundary
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.multiplier_absorb
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.green_edge_product
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.gaussian_profile
+#print axioms UnifiedTheory.Audit.WilsonRotationCurrentBounds.log_length

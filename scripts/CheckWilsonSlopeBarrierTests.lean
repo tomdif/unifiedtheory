@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonSlopeBarrierTests
+
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.slope_drop
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.slope_upper
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.pressure_margin
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.four_slopes
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.pressure_increase
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.clock_room
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.near_multipliers
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.barrier_max
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.late_bound
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.recursion
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.gap_threshold
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.swept_energy
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.correlation_factor
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.gap_to_angle
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.chebyshev_indices
+#print axioms UnifiedTheory.Audit.WilsonSlopeBarrierTests.link_heat

@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonScreenedRieszBounds
+
+#print axioms UnifiedTheory.Audit.WilsonScreenedRieszBounds.strength_identity
+#print axioms UnifiedTheory.Audit.WilsonScreenedRieszBounds.contact_sign
+#print axioms UnifiedTheory.Audit.WilsonScreenedRieszBounds.stability
+#print axioms UnifiedTheory.Audit.WilsonScreenedRieszBounds.sensitivity_sum
+#print axioms UnifiedTheory.Audit.WilsonScreenedRieszBounds.near_denominator
+#print axioms UnifiedTheory.Audit.WilsonScreenedRieszBounds.one_mark
+#print axioms UnifiedTheory.Audit.WilsonScreenedRieszBounds.spatial_loss
+#print axioms UnifiedTheory.Audit.WilsonScreenedRieszBounds.pointwise_stress
+#print axioms UnifiedTheory.Audit.WilsonScreenedRieszBounds.stress_sum

@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonSmoothedVarianceChecks
+
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.two_costs
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.split_variance
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.posterior_covariance
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.conditional_score_variance
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.kinetic_lift
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.determinant_ratio
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.real_log_cancellation
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.second_log
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.kernel_coefficient
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.posterior_marginal_cost
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.truncation_cost
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.cubic_cost
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.quartic_cost
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.variance_floor
+#print axioms UnifiedTheory.Audit.WilsonSmoothedVarianceChecks.spectral_exponents

@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonJointFutureBounds
+
+#print axioms UnifiedTheory.Audit.WilsonJointFutureBounds.current_noise
+#print axioms UnifiedTheory.Audit.WilsonJointFutureBounds.current_later
+#print axioms UnifiedTheory.Audit.WilsonJointFutureBounds.fixed_later
+#print axioms UnifiedTheory.Audit.WilsonJointFutureBounds.joint_free_cov
+#print axioms UnifiedTheory.Audit.WilsonJointFutureBounds.product_drift
+#print axioms UnifiedTheory.Audit.WilsonJointFutureBounds.force_replacement
+#print axioms UnifiedTheory.Audit.WilsonJointFutureBounds.successive_error
+#print axioms UnifiedTheory.Audit.WilsonJointFutureBounds.slot_budget
+#print axioms UnifiedTheory.Audit.WilsonJointFutureBounds.precision
+#print axioms UnifiedTheory.Audit.WilsonJointFutureBounds.grade_residual
+#print axioms UnifiedTheory.Audit.WilsonJointFutureBounds.price_budget

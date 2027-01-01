@@ -1,0 +1,10 @@
+import UnifiedTheory.Audit.WilsonPenalizedGramBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPenalizedGramBounds.variance_remainder
+#print axioms UnifiedTheory.Audit.WilsonPenalizedGramBounds.rank_with_penalty
+#print axioms UnifiedTheory.Audit.WilsonPenalizedGramBounds.total_penalty
+#print axioms UnifiedTheory.Audit.WilsonPenalizedGramBounds.odd_square_subtraction
+#print axioms UnifiedTheory.Audit.WilsonPenalizedGramBounds.reflected_penalty
+#print axioms UnifiedTheory.Audit.WilsonPenalizedGramBounds.comparison_output
+#print axioms UnifiedTheory.Audit.WilsonPenalizedGramBounds.radial_budget
+#print axioms UnifiedTheory.Audit.WilsonPenalizedGramBounds.product_angular_cost

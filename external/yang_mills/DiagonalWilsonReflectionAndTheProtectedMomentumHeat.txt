@@ -1,0 +1,134 @@
+Diagonal Wilson reflection and the heat on the protected momentum plane
+20 November 2026. Finite regulator, arbitrary homogeneous coupling b>0.
+
+1. Reflection positivity for the physical axis-exchange symmetry
+
+Write n=e_2-e_3, m=e_2+e_3 and h(x)=x_2-x_3. Impose spatial periods
+L n, K m, and an ordinary period in direction 1. Take the periods large
+enough to avoid degenerate plaquettes. This is the unmodified cubic
+Wilson action on a tilted periodic lattice; only the period vectors
+change. Time may initially be periodic. The symmetry theta_d exchanges
+coordinates 2,3 and translates by d n. It sends height h to 2d-h.
+The two planes h=d,d+L (heights modulo 2L) are fixed pointwise on this
+torus. At the second plane the displacement is -L n, an actual period.
+On an ordinary square torus the opposite plane generally comes with a
+half-period tangential displacement, so that argument does not directly
+give the same finite-regulator statement there.
+
+For any gauge-invariant reading B on one closed half of this torus,
+E[conj(B) theta_d B]>=0 under the true Wilson law. Indeed a plaquette
+meeting both open halves must have directions 2,3 and corner heights
+d,d+1,d,d-1 (or the same at the other fixed plane). Its two two-link
+transports U,V join the same fixed corners and theta_d exchanges them.
+The factor exp(b Re(U V^{-1})) is a positive Gram kernel on unit
+quaternions: expand exp(b U dot V) in tensor powers with nonnegative
+coefficients. Multiplying these kernels preserves the Gram form.
+All other plaquette factors belong to individual halves or to their
+common boundary. Reflect the integration variables from opposite halves,
+keep the shared links fixed, and integrate the resulting squared norms.
+The boundary Haar measure and boundary-only factors are positive. This
+also proves the inequality for square-integrable readings by truncation.
+At fixed finite spatial regulator take the time circumference to infinity
+to obtain the stationary Wilson vacuum. Local-in-time inequalities pass
+to this limit by the finite-volume Perron transfer.
+
+2. Spatial Fourier normalization
+
+Let F be a real one-tick gauge-invariant mark with theta_0 F=-F. The
+axis-exchange-odd compact diagonal clover shear with an exchange-even
+smear is one example. Assume its spatial link support lies in |h|<R
+(including the endpoints of the marked links), with R an integer dividing
+L. Write J=L/R>=2. W may be F or any finite real linear combination of
+its time translates. Its spatial support and oddness stay the same.
+For 1<=l<J, theta_(lR) exchanges W with minus its translate by l R n.
+The support of W is on one side of this reflection. Thus each correlation
+E[W (translate_(l R n) W)]<=0. Its mean vanishes by axis exchange.
+
+Write U for translation by n and use probability normalization for
+spatial spectral weights. Pi=L^{-1} sum_(j=0)^(L-1) U^j is the orthogonal
+projection onto k_2-k_3=0 modulo 2pi. Its range is contained in that of
+Q=J^{-1}sum_(l=0)^(J-1) U^(lR). Negativity of all the distinct correlations
+gives
+
+                   ||Pi W||^2 <= ||Q W||^2 <= ||W||^2 / J.           (1)
+
+The factor is R/L, not one: (1) bounds the mass in a finite-volume
+Fourier plane. After multiplication by L it gives a normal momentum
+density bound at the lattice momentum resolution, integrated over all
+tangential momenta. The spatial projection commutes with time translation
+and with the physical time transfer. This uses oddness under axis exchange;
+the same compact shear is even under an individual coordinate sign flip.
+
+3. A time average bounds the actual heat of a one-tick mark
+
+Assume also F is real and even under time reflection about its bond
+midpoint (as for the diagonal shear with symmetric magnetic end weights).
+Let X_t be the physical spatial cut process, P its vacuum-normalized
+Markov transfer in stationary L2, and f=E[F_0|X_1] the endpoint cut
+reading. By time reversal it is also the outgoing mark's conditional
+mean given its start, in matching coordinates. For integers l>=1 the
+Markov property of disjoint consecutive open bond intervals, including
+their original temporal links, gives
+
+  E[F_0 F_l]=G(l-1),       G(r)=<f,P^r f>,
+  E[(Pi F_0)(Pi F_l)]=G_Pi(l-1),     G_Pi(r)=<f,Pi P^r f>.
+
+Both heat sequences are nonnegative and nonincreasing since 0<=P<=I.
+Same-time variance E F_0^2 can exceed ||f||^2. For m>=2 use the temporal
+average W_m=m^{-1}sum_(t=0)^(m-1) F_t in (1). Its norm squared equals
+
+    m^{-1}[ E F_0^2 + 2 sum_(r=0)^(m-2) (1-(r+1)/m) G(r) ].
+
+The projected norm is at least [(m-1)/m]G_Pi(m-2): retain its 2 sum_l
+(m-l)=m(m-1) positive distinct-time terms and use the smallest heat on
+that interval. Therefore the original vacuum satisfies
+
+    J G_Pi(m-2) <= [ E F_0^2 + 2 sum_(r=0)^(m-2)
+                           (1-(r+1)/m) G(r) ] / (m-1).               (2)
+
+Only the coincident-time term carries the unrestricted one-bond variance;
+it enters with a price 1/(m-1). The time period has already been sent
+to infinity for the transfer formula. Uniformity in a continuum limit
+would require control of the RHS with the same source normalization and
+the appropriate conversion from a lattice to a physical momentum density.
+
+For a strictly cut-supported odd mark f there is a second identity:
+take W=f(X_0)-f(X_d). Then (1) becomes
+
+   J <f,Pi(I-P^d)f> <= <f,(I-P^d)f>.                               (3)
+
+This compares the momentum distribution of the actual d-tick loss. For
+the one-tick stress itself the corresponding ordinary variance contains
+the contact excess E F^2-||f||^2. A heat-prepared cut state P^j f can be
+spatially nonlocal. Applying (3) directly to it would require new control
+of the support or the spatial reflection estimate for that state.
+
+4. A normalized late heat can concentrate even in a gapped theory
+
+Take two independent equal-mass nearest-neighbor Gaussian lattice scalar
+fields in d>=3 spatial dimensions. The spatially local mark
+
+       A=phi_1(n)phi_2(-n)-phi_1(-n)phi_2(n)
+
+is real, centered and odd under the same axis exchange. In the infinite
+spatial-volume stationary theory the two-particle amplitude is proportional
+to sin((p-q).n). Each positive one-particle energy has the form
+E(p)=E_*+c|p|^2+O(|p|^4) at its unique minimum 0, with E_*,c>0; this
+follows from cosh E(p)=1+mass^2/2+sum_i(1-cos p_i). The factors from
+the one-particle covariance, 1/(2 sinh E(p)), are smooth positive near 0.
+The local heat integrand has the square of this sine, times the two
+covariance factors and exp[-t(E(p)+E(q))]. Its protected-plane density
+adds (p+q).n=0 modulo 2pi. The minimum on that plane is again (0,0),
+and the leading sine (p-q).n does not vanish identically on it.
+
+Rescale the 2d momenta by sqrt(t) at the minimum, using the strictly
+larger energies outside a fixed small neighborhood. The local heat is
+asymptotic to C exp(-2E_*t)t^(-d-1); the protected-plane density is
+asymptotic to C' exp(-2E_*t)t^(-d-1/2), with positive constants. Thus
+their ratio grows like sqrt(t). Fixed transfer time shifts or fixed
+nonzero polynomials in P applied to the mark cannot remove this effect.
+If the polynomial vanishes at exp(-2E_*) with order l, its squared
+amplitude adds the same power t^(-2l) to both asymptotics. This example
+has a strictly positive gap and reflection positivity. It shows why (2)
+cannot, using those principles alone, replace its susceptibility sum by
+a fixed multiple of the local heat remaining at the same late time.

@@ -1,0 +1,248 @@
+ALL HOMOGENEOUS NONFLAT CRITICAL FIELDS HAVE UNIFORM NEGATIVE DIRECTIONS
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical fixed-volume argument and full-field diagnostics; not Lean formalized.
+No novelty claim is made for the classification or localization tools.
+
+RELATED REDUCTION: ReducibleSmallCurvatureClassification.txt treats all
+critical fields preserving a parallel color axis with plaquette angles
+below pi/3. It reduces them to explicit integer constant-flux/toron
+families and proves a force-based confinement bound for nearby fields.
+Their nonzero flux members generally have no homogeneous gauge representative.
+
+1. Result and scope
+Use the actual periodic N^4 SU(2) Wilson action, N>=4,
+ S=sum_p(1-Re H_p), with the unit-S3 product metric. Let V=N^4.
+A homogeneous field means U_mu(x)=q_mu, independent of x; the four q_mu
+need not commute. Let K_h be ALL gauge copies of homogeneous NONFLAT
+critical fields. This is a compact set.
+
+Every point of K_h admits at least2N>=8 orthonormal directions on which
+the full action Hessian has diagonal entries<=-4. The whole subspace
+spanned by the explicitly constructed directions is negative definite.
+For every fixed p in K_h, EVERY one-form supported in the product-geodesic
+ball of radius R=1/128 about p satisfies the actual weighted Hodge bound
+                         Q1(eta)>=(2+2beta)||eta||^2.     (1)
+Both R and the coefficient2 are independent of N. The estimate is local
+about a fixed center, and does NOT assert volume-uniform control of a
+configurationwise union of neighborhoods.
+
+There is a finite beta_N such that exact eigenforms H1 omega=lambda omega,
+lambda<=2, omega!=0, obey
+ nu_omega{dist(U,K_h)<=R/16}
+      <=2^(-floor(R sqrt(beta)/(16sqrt(2)))), beta>=beta_N, (2)
+where nu_omega=|omega|^2 mu_beta/||omega||^2. The finite covering cost in
+beta_N may depend on N and is not computed. This includes actual gradient
+weight for an exact scalar eigenfunction AF=lambda F.
+
+Combining (2) with FlatSectorLowStateExclusion.txt treats ALL homogeneous
+fields and their gauge copies, including noncritical ones. If H denotes
+that compact gauge-saturated set, there is a fixed open neighborhood O_H
+of H such that every exact scalar eigenfunction with0<lambda<=2 satisfies
+ nu_dF(O_H)<=C_N beta^(5/4)sqrt(log beta)sqrt(lambda)
+                              +C_N exp(-c_N sqrt(beta)). (3)
+In particular the right side tends to zero for lambda<=exp(-sqrt(beta)).
+This is a fixed-volume exclusion, not a global lower spectral bound or
+a physical mass gap. Remaining low-state weight can lie near nonflat
+critical fields which have no homogeneous gauge representative.
+
+2. Exact homogeneous action and force
+Write q_mu=(s_mu,b_mu) as a unit quaternion, so s_mu^2+|b_mu|^2=1.
+The exact commutator identity from FlatQuarticSlowdown.txt gives
+ S(q)=2V Q(b), Q=sum_(mu<nu)|b_mu cross b_nu|^2.
+Let
+ C=sum_mu b_mu b_mu^T, t=tr C, A=tI-C.
+Then
+ Q=(t^2-tr(C^2))/2,
+ partial_(b_mu)Q=2 A b_mu.
+Under a unit left link variation h, the quaternion derivative is
+ delta s_mu=-h dot b_mu, delta b_mu=s_mu h+h cross b_mu.
+Translation invariance makes the force the same at every link of a
+given direction. Differentiating2VQ and dividing by V gives its EXACT
+full-lattice left-trivialized force:
+ grad_(x,mu) S=4[s_mu A b_mu+b_mu cross(A b_mu)].           (4)
+Therefore stationary under homogeneous variations is equivalent to
+stationary under ALL link variations at a homogeneous field.
+
+3. An algebraic characterization of every nonflat homogeneous critical field
+The condition Q=0 means all b_mu are collinear, possibly zero; then all
+four quaternions commute and the field is flat. Suppose Q>0. Then C has
+rank at least2, so A=tI-C is positive definite.
+
+If the force(4) vanishes, dot it with b_mu. For b_mu!=0 this gives
+s_mu b_mu dot A b_mu=0. Positivity of A implies s_mu=0, hence |b_mu|=1.
+Equation(4) then says b_mu cross(C b_mu)=0: b_mu is an eigenvector of C.
+If b_mu=0, q_mu is a central element+1 or-1.
+
+Conversely, take a noncollinear collection of unit b_mu, put s_mu=0 in
+those directions and q_mu=+/-1 in the others. If every active b_mu is
+an eigenvector of C=sum b_mu b_mu^T, (4) vanishes. This gives the complete
+characterization; it is not an enumeration inferred from a numerical scan.
+The active unit vectors may lie in a degenerate eigenspace of C, so this
+includes continuous families of nonorthogonal tight frames.
+
+Let k be the number of active directions. Then2<=k<=4 and tr C=k.
+Every nonzero eigenspace of C contains an active b_mu, since these
+eigenvectors span range C. Its eigenvalue c_mu satisfies
+ c_mu=b_mu dot C b_mu=sum_nu(b_mu dot b_nu)^2>=1.
+Since rank C>=2, its largest eigenvalue is at most k-1. Consequently
+ a_mu:=b_mu dot A b_mu=k-c_mu=sum_(nu!=mu)|b_mu cross b_nu|^2
+                           lies in[1,k-1]                (5)
+for every active mu. In particular2Q=sum_active a_mu>=k>=2, so
+                       S(q)=2VQ>=2V.                    (6)
+The nonflat homogeneous critical subset is thus closed and separated
+from the flat critical subset inside the compact homogeneous set. Its
+gauge saturation K_h is compact as well.
+
+There is a gauge-invariant separation from small-curvature fields. By(5),
+some pair of active directions has |b_mu cross b_nu|^2>=1/3, since there
+are at most three terms in a_mu>=1. That plaquette has Re H<=1/3.
+Thus a homogeneous critical field with every plaquette angle<pi/3 is
+necessarily flat. Nonzero small-curvature flux fields are not accidentally
+included in the homogeneous exclusion through a change of gauge.
+
+4. Replicate a negative radial direction on distinct lattice slices
+For each active direction mu and each s in{0,...,N-1}, define a tangent
+field E_(mu,s) by its left-trivialized link components:
+ E_(mu,s)(x,nu)=b_mu/N^(3/2) if nu=mu and x_mu=s,
+               zero otherwise.                          (7)
+There are kN such fields. Their supports are disjoint, they have norm1,
+and they are mutually orthogonal.
+
+The following calculation retains every plaquette in the FULL lattice.
+Apply a finite variation exp(b_mu theta_(mu,x_mu))q_mu to the active
+direction-mu links. Opposite sides of a mu,nu plaquette have the same
+angle because theta_mu depends only on x_mu. Its action is consequently
+the exact commutator action of its two varying factors. Since q_mu is
+pure imaginary, its varying imaginary part is b_mu cos(theta_mu).
+Thus for all slice angles,
+ S(theta)=2N^2 sum_(mu<nu, active)
+ |b_mu cross b_nu|^2
+       [sum_s cos^2(theta_(mu,s))][sum_r cos^2(theta_(nu,r))]. (8)
+No independence approximation, frozen-link Hamiltonian, or restriction
+of the one-form measure is used in (8); it evaluates an explicit curve
+in the original full configuration space.
+
+For the normalized vector(7), theta_(mu,s)=u/N^(3/2). Differentiating(8)
+at u=0 gives
+                    Hess S(E_(mu,s),E_(mu,s))=-4a_mu<=-4. (9)
+All cross Hessian entries between different vectors(7) vanish. Thus
+the quadratic form is negative on their full kN-dimensional span; by
+the min--max principle the full Hessian has at least kN negative
+eigenvalues. It is not claimed that these vectors are individual full
+Hessian eigenvectors, nor that kN is the total negative index.
+
+They need not be horizontal to the gauge orbit. Neither(9) nor the
+factor reversal below uses a mechanical gauge projection. At a fixed
+gauge copy, push the frame by that gauge isometry. Its left-frame
+coefficients remain constant numbers associated to the source vertices.
+
+There is also an explicit classical descent path for any homogeneous
+nonflat field, whether critical or not. Write
+q_mu=sigma_mu exp(n_mu theta_mu), sigma_mu=+/-1, 0<=theta_mu<=pi/2.
+The path q_mu(u)=sigma_mu exp(n_mu u theta_mu), from u=1 down to0,
+has action
+ 2V sum_(mu<nu) sin^2(u theta_mu)sin^2(u theta_nu)
+                                      |n_mu cross n_nu|^2,
+which decreases to0. This alone would not prove an eigenstate-weight
+estimate; the negative-frame bound is what supplies that estimate here.
+
+5. Full-neighborhood coercivity, without a varying frame
+Extend the kN vectors chosen at a fixed p as constant-coefficient vector
+fields in the global product left-invariant frame. They remain orthonormal,
+have zero Haar divergence, and satisfy nabla_E E=0. These properties
+are consequences of the product bi-invariant SU(2) metric.
+
+The global Wilson Hessian bound is Hess S>=-24I at EVERY configuration.
+Indeed the absolute second derivative of a plaquette word is at most
+(sum of its four tangent norms)^2; Cauchy--Schwarz and six faces per link
+give24 times the full squared norm.
+
+Changing the base field by product-geodesic distance at most d changes
+the Hessian matrix, in the same left-invariant frame, by at most96d.
+This follows by telescoping its four link factors in each plaquette
+second derivative, as in DoubleFluxLowStateExclusion.txt. Therefore on
+the ball of radius R=1/128 about p, all the fixed directions obey
+                        Hess S(E_j,E_j)<=-4+96R=-13/4.  (10)
+The global lower bound-24 continues to hold without a perturbation loss.
+
+After multiplication by exp(-beta S/2), the weighted one-form form is
+ sum_A ||Q_A psi||^2+integral[2|psi|^2+beta Hess S(psi,psi)],
+ Q_A=nabla_(X_A)+(beta/2)X_A S.
+For any of the constant, divergence-free, geodesic E_j,
+ ||Q_(E_j)psi||^2=||Q_(E_j)^*psi||^2
+                    -beta integral Hess S(E_j,E_j)|psi|^2.
+Select their kN mutually orthogonal derivative squares and reverse them.
+Equations(10) and the global lower bound give
+ Q1(eta)>=[2+beta((13/4)kN-24)]||eta||^2
+          >=[2+2beta]||eta||^2, since kN>=8.              (11)
+This proves(1) for all supported one-forms, including nonexact cutoffs.
+All remaining derivative squares have nonnegative coefficients.
+
+6. Pay the full gauge/parameter cover, then localize the exact eigenstate
+Cover the compact set K_h by J balls of radius R/8 centered on K_h.
+Smooth functions equal1 on radius R/2 and supported in radius R, with
+derivative at most4/R, give a square-normalized partition on the tube
+dist(U,K_h)<R/4. Its IMS cost is at most C_cover=16J/R^2.
+Equation(11) implies
+ Q1(eta)>=[2+2beta-C_cover]||eta||^2
+          >=[2+beta]||eta||^2, beta>=C_cover,             (12)
+for forms supported in that tube. Only finiteness of J is asserted.
+No choice of a global negative eigenbasis or constant stabilizer rank
+is required; each patch has its own frozen frame.
+
+For an exact eigenform with lambda<=2 and a common scalar cutoff h,
+ Q1(h omega)=lambda||h omega||^2+integral|dh|^2|omega|^2.
+Let M(s) be its normalized weight at distance at most s from K_h.
+Using a linear cutoff between s and s+h, with s+h<=R/8, gives
+                       M(s)<=1/(beta h^2) M(s+h).
+Take h=sqrt(2/beta), start at s=R/16 and perform
+floor(R sqrt(beta)/(16sqrt2)) steps. Each step costs at most1/2 and
+the outer weight is at most1. This proves(2), including the zero-step
+case. Distance cutoffs are legitimate by form closure.
+
+7. Extend to all fields that have a homogeneous gauge representative
+Let H be the compact image of the compact gauge group times SU(2)^4.
+Its critical part is exactly M0 union K_h: every flat field has a
+homogeneous gauge representative, and section3 classifies the nonflat
+homogeneous critical points. Choose the fixed smaller neighborhoods
+of M0 and K_h on which the flat-sector estimate and(2) hold.
+The rest of H, after these open neighborhoods are removed, is a compact
+set containing no critical point. Its action-gradient norm has a positive
+minimum, and the same is true on a small surrounding fixed tube.
+
+As in FlatSectorLowStateExclusion.txt section5, the conjugated one-form
+potential on that tube is at least c_N beta^2 for large beta. Nested
+scalar cutoffs therefore bound exact eigenform weight in a smaller tube
+by C_N exp(-c_N beta). The union of these three smaller neighborhoods
+is an open neighborhood O_H of ALL of H. Add their weight estimates.
+The flat contribution is
+ C_N beta^(5/4)sqrt(log beta)[sqrt(lambda)+exp(-c_N beta)],
+the nonflat critical contribution is O(exp(-c sqrt(beta))), and the
+remaining force contribution is O(exp(-c_N beta)). Absorb the polynomial
+times the latter exponentials to obtain(3).
+
+Thus a hypothetical sequence lambda<=exp(-sqrt(beta)) cannot keep a fixed
+fraction of its gradient weight near ANY gauge-homogeneous configuration.
+Combined with ordinary force localization, remaining concentration must
+be near genuinely inhomogeneous nonflat critical fields. This is not a
+classification or exclusion of those fields. The existing special flux
+and zero-staple exclusions cover some of them, but no covering of the
+whole remaining critical set has been established.
+
+8. Verification and open goal
+Diagnostic: scripts/probe_yang_mills_homogeneous_critical_exclusion.py.
+Record: tmp/ym-homogeneous-critical-exclusion-diagnostic.json.
+The force formula and monotone path are checked on arbitrary homogeneous
+fields. Critical examples include orthogonal/repeated axes, continuous
+planar frames, tetrahedral frames, both center signs, direction permutations,
+and arbitrary global color rotations. The negative slice frame, its
+polarized quadratic form, finite-angle action, and selected gauge copies
+are checked against original full-field quaternion derivatives on4^4
+and5^4 lattices. A nearby-field check retains the same frozen frame.
+Rational arithmetic checks the volume-independent LOCAL margin2.
+
+These diagnostics support the formulas, not a classification by samples.
+The classification, finite-cover argument, and eigenstate estimates are
+analytical. No Wilson eigenstate, full global spectrum, or covering
+constant was computed. The physical mass gap remains unproved, including
+its global and joint volume/continuum obligations.

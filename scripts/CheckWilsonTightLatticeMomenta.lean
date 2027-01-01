@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonTightLatticeMomenta
+
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.new_columns_same_diagonal
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.crossing_area
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.closing_height
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.closing_change
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.crossed_width
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.return_width
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.inner_clock
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.outer_clock
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.repeated_return
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.middle_divisor
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.closed_loop
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.four_changes
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.two_remainders
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.doubled_shift
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.small_residue
+#print axioms UnifiedTheory.Audit.WilsonTightLatticeMomenta.odd_alias

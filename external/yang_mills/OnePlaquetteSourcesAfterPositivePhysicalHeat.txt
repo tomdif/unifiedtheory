@@ -1,0 +1,327 @@
+ONE-PLAQUETTE SOURCES NORMALIZED AFTER POSITIVE PHYSICAL HEAT
+18 November 2026. Results on the original finite Wilson Hamiltonians.
+
+1. The canonical adjoint price leaves the measured mesoscopic spectrum
+
+Let H be the finite spatial SU(2) Wilson Hamiltonian above its Perron
+vacuum h, a the physical tick, and beta its matched inverse coupling.
+Take Q=(beta/8)(3-Tr_adj U_p)-3/4 on a single spatial plaquette.
+Centering by the actual vacuum mean gives the same result below.
+Write J=floor(beta^(1/2000)). From (7) of
+LocalMagneticWilsonAlgebraInEverySlowState.txt, for every fixed z>0
+and every unit psi in its physical input band, uniformly in psi,
+
+  ||1_[0,z](aJH) Q psi||^2
+      =J^(-8) [3 z^8/(2 pi^4 8!)+o(1)],      ||Q psi||<=C.          (1)
+
+For every fixed physical heat time s>0, let W_s be exp(-sH)Q psi
+divided by its own Hilbert norm. Using z/2 in (1) for the denominator
+and the norm bound for the numerator gives for every fixed z>0
+
+          ||1_[z,infty)(aJH) W_s||^2
+                         <= C_z J^8 exp[-sz/(aJ)].                  (2)
+
+In particular aJH tends to zero in probability on these ACTUALLY
+normalized heat-buffered vectors. For their normalization one also has
+
+                   -aJ log ||exp(-sH)Q psi|| ->0.
+
+For its upper bound use (1) at an arbitrarily small fixed z so that
+||exp(-sH)Q psi||>= c_z J^(-4) exp[-sz/(aJ)]; for the lower bound
+use ||Q psi||<=C. Formula (2) shows that the bounded-positive-x
+mesoscopic spectral profile of (1) cannot be used as the spectral
+law after a fixed physical heat time. The energy unit 1/(aJ) still
+diverges. These conclusions do not establish tightness in FINITE
+physical-energy windows.
+
+2. A single plaquette can also give sources entirely above any cutoff
+
+At one fixed finite spatial lattice let P_D project to energies <=D,
+for any finite D>=0. Its rank d is finite by compactness of the
+Wilson transfer on gauge-invariant spatial functions. H has real
+spectral projectors, so choose a real basis of the band. Let F be a
+real polynomial of degree <=d in a single adjoint plaquette trace.
+Orthogonality of Fh to all d basis vectors gives d homogeneous real
+linear constraints on d+1 coefficients, hence admits a nonzero
+solution. The variable has infinite support with respect to h^2
+product Haar, since h is strictly positive and continuous and the
+adjoint trace varies continuously through an interval. Thus the
+chosen Fh is a nonzero vector. It is centered since the band includes
+h. The physical heat operator is injective and preserves the energy
+complement. Consequently the normalized exp(-sH)Fh has precisely
+zero weight in [0,D] simultaneously for every s>0. One can take
+D=D(a) growing at any prescribed rate by allowing the polynomial
+degree and its coefficients to depend on the regulator. This is
+an exact single-plaquette Wilson construction; solving the finite
+linear system explicitly requires its actual spectral profiles.
+
+3. Earlier positive-time ratios cannot stably measure preparation cost
+
+At a fixed lattice choose any nonzero centered base vector v=F_0 h
+from the same single-plaquette algebra, and a physical s_0>0. Choose
+a finite E_0 with b_0=||P_(E_0) v||>0. For each M>E_0 construct a
+unit vector w_M from section 2 orthogonal to P_M and put
+
+       v_M=v+A_M w_M,
+       A_M=exp[s_0(M-E_0)/2],          A_M -> infinity.
+
+For all t>=s_0 the spectral theorem and positivity of b_0 give
+
+  ||exp(-tH)(v_M-v)|| / ||exp(-tH)v||
+       <= A_M exp[-s_0(M-E_0)]/b_0 ->0.                             (3)
+
+The convergence is uniform on the ENTIRE indicated half-line,
+including all ratios of two squared heat norms at such times
+in relative precision. For example if the error in (3) is eps<1,
+the multiplicative ratio change is between ((1-eps)/(1+eps))^2
+and its reciprocal. But ||v_M||/||exp(-sH)v_M|| diverges for any
+fixed s>=s_0. This excludes stable inference of the bare preparation
+cost from a measured band bounded away from zero even in the actual
+Wilson one-plaquette algebra. Exact equality of analytic heat curves
+on an interval is a different condition. The obstruction does not
+assert that the normalized low-energy content of v_M at positive
+times differs from that of v: (3) makes those vectors close there.
+
+A positive-time band does supply an intrinsic energy budget. With
+C_v(t)=||exp(-tH/2)v||^2, suppose 0<s_-<s_+ and
+C_v(2s_-)/C_v(2s_+)<=K^2. In the state heat-normalized at s_+
+the probability of energies above Lambda is at most
+K^2 exp[-2(s_+-s_-)Lambda]. Conversely if at s_- the normalized
+probability of [0,u] is >=eta, the same forward ratio is bounded by
+exp[2(s_+-s_-)u]/eta. Both statements follow by integrating the
+exponential weight against the same positive spectral measure.
+Thus an unbounded bare preparation cost does not prevent a bounded
+forward positive-time budget. Proving a uniform contraction inside
+such a class would still require estimates of the true Wilson ratios.
+
+There is an exact but unstable alternative. For fixed lag d>0, knowing
+R(t)=C_v(t+d)/C_v(t) exactly on any open positive interval determines
+the entire normalized spectral measure. Real analyticity extends R
+to all t>0. The limit of the ratio at infinity equals exp(-d m_v),
+where m_v is the infimum of the support: the normalized tilted energy
+law concentrates at that infimum. Also (log C_v)' tends to -m_v,
+using exponential suppression above each interval near the infimum
+to control its tilted first moment. If two measures have the same
+R, their Laplace-transform quotient is d-periodic and the lower
+edges agree. Its logarithmic derivative is periodic and tends to
+zero, so vanishes identically. The two Laplace transforms therefore
+differ by only a constant, and uniqueness gives the assertion.
+
+Even the visible lower edge is unstable on every compact positive
+band at a fixed Wilson regulator. Start with a nonzero centered
+one-plaquette w of finite visible bottom m_w. Choose D>m_w and
+one-plaquette v orthogonal to P_D from section 2. For every nonzero
+real epsilon the visible edge of v+epsilon w is m_w, because the
+components of v below D are exactly zero. Yet all its squared heat
+ratios converge uniformly on any fixed compact band to those of v
+as epsilon tends to zero, since the base has a strictly positive
+minimum heat norm there. D can be arbitrarily large. Thus exact
+analytic knowledge of a band and estimates with nonzero uncertainty
+provide very different control of the bottom of the support.
+
+4. What would suffice for low-energy preparation
+
+Write Z for the adjoint plaquette trace under the true probability
+pi=h^2 dHaar. The isometry J maps f in centered L2(law Z) to f(Z)h.
+For a fixed spatial cutoff set B_t=J*exp(-tH)J. Each positive-time
+operator is a compact positive contraction; B_t is injective on its
+record space. The best h_0-step squared heat ratio after preparation
+at physical time s is exactly
+
+      sup_(f nonzero) <f,B_(2s+h_0)f>/<f,B_(2s)f>.
+
+Polynomials of the real trace suffice for the supremum by continuity
+at each nonzero trial vector and density on its compact interval.
+The denominator can become arbitrarily small at a fixed cutoff.
+An absolute error bound for the separate matrix elements is therefore
+insufficient for a regulator-uniform conclusion for all signed sources.
+
+There is an explicit finite spectral interpolation test. Let u_i be
+an orthonormal family of real nonvacuum eigenvectors with E_i<=D.
+Its observable profiles b_i(z)=E_pi[u_i/h | Z=z] are in the centered
+record Hilbert space. To give a selected eigenvector u_1 unit overlap
+and exactly cancel every orthogonal low eigenvector up to D, project
+b_1 orthogonally off the span of all their profiles, and call the
+result b_perp. If d=||b_perp||>0 the minimum-preimage-norm interpolant
+is f=b_perp/d^2. It has ||f||=1/d and the normalized exp(-sH)Jf has
+probability on u_1 at least
+
+                [1 + exp(-2s(D-E_1))/d^2]^(-1).                     (4)
+
+Indeed its coefficient on u_1 is exp(-sE_1), the other specified
+coefficients vanish, and the higher-energy squared norm is bounded
+by exp(-2sD)/d^2. Include a full basis of any degenerate eigenspace
+if a specific vector within it is required. If d=0 such interpolation
+in this record is impossible. No lower bound for d on an actual
+finite-physical-energy Wilson eigenspace along the matched meshes
+is supplied by the local Maxwell estimates. Their common leading
+profile cancels precisely in these off-diagonal quantities.
+
+5. Uniform positive-physical-time screening at the positive source mass
+
+There is a stronger conclusion for concentrated positive marks and
+their signed differences. Use the record Y=sqrt(beta) log U_p near
+the identity, or Y=sqrt(beta) log[sgn(Tr U_p) U_p] for adjoint
+observations. The folded record is immaterial at Tr U_p=0, a Haar-null
+set. Fix a compact ball {|Y|<=K} independent of the regulator. All
+following bounds are uniform over arbitrary complex gauge-invariant
+measurable F supported in this ball with finite nonzero L1 and L2
+norms in the actual vacuum. Put P_F=E_h |F|, c_F=E_h F. For every
+fixed s>0,
+
+      ||exp(-sH) (F-c_F) h|| <= o_K(1) P_F.                         (5)
+
+In particular any nonnegative selection in this ball, including an
+arbitrarily narrow spike, satisfies exp(-sH)Fh/P_F -> h in norm,
+and hence its individually heat-normalized vector also tends to h.
+For a centered signed source, (5) forces a diverging L1-to-heat
+preparation cost if its heat output is normalized. It does not
+give its spectral distribution after division by that small output.
+
+Here are the regularity and volume factors needed for (5). Take
+D=a^(-1/2). On that band the one-link electric spin envelope in
+WeakElectricRotationsAndPhysicalAdjointPlaquetteExcitations.txt, (1),
+gives <D_e^j> <= C_j beta^j for each fixed j. Products of j normalized
+Lie derivatives on this edge have L2 norms <=C_j beta^(j/2), since
+in each representation every generator norm is at most sqrt(D_e).
+Fix the other links and change q_e to U_p by the usual sphere isometry.
+On any fixed rescaled logarithm ball, multiplied by a smooth cutoff
+supported in a slightly larger ball, the Hilbert-valued wavefunction
+including the square root of the Haar Jacobian has uniformly bounded
+Sobolev norms through degree three. Each chart derivative costs
+O(1/sqrt(beta)) on the physical wavefunction, with uniformly bounded
+smooth chart coefficients. This holds in the Hilbert space of the
+other links. The elementary Fourier Sobolev bound in dimension three
+(Cauchy-Schwarz applied to integrable
+(1+|k|)^2(1+|k|^2)^(-3)) gives bounded functions and bounded first
+derivatives there. The corresponding probability densities of Y
+are uniformly bounded and equicontinuous. The same calculation
+works on the chart about -I after multiplication by the center.
+That chart has vanishing total probability on bounded rescaled
+balls by the magnetic exponential moment, hence its equicontinuous
+density vanishes there uniformly.
+
+The common total-variation Maxwell limit in
+LocalMagneticWilsonAlgebraInEverySlowState.txt, section 4, therefore
+improves to uniform density convergence on each such ball, also
+for the folded record. Indeed fixed-height deviations of uniformly
+equicontinuous densities would occupy a fixed-volume smaller ball
+and prevent local L1 convergence. Write G for the positive Gaussian
+density. In particular the vacuum density is bounded below by a
+positive c_K there, uniformly on the fine tail. For every unit
+u in the D-band perpendicular to h, polarization gives a uniform
+o_K(1) supremum bound on the cross density between u and h there.
+Integrating F against it and using the vacuum density lower bound
+gives ||P_D (F-c_F)h||<=o_K(1) P_F. This estimate depends on the
+L1 source mass even if its L2 cost is arbitrarily large.
+
+For the remaining energies a single Wilson tick suffices to control
+the input to subsequent heat damping. In the stationary path,
+condition all links except the chosen edge of p at time zero.
+Its von Mises-Fisher density relative to Haar is at most C beta^(3/2)
+uniformly in all remaining links. Indeed its concentration k<=6 beta
+and its normalizer is >=c exp(k)(1+k)^(-3/2) by integrating an
+angular cap of radius c/sqrt(1+k). Under Haar on the selected edge,
+U_p is itself Haar, at fixed other links. In the rescaled chart
+the Haar density is at most C beta^(-3/2) dY, also for the folded
+record with its two sheets. Combine the two estimates and the
+true-vacuum density lower bound c_K to get
+
+  E_stat[|F(X_0)| | all other links] <= C_K P_F.
+
+The same inequality holds when conditioning only on the spatial
+slice X_1. The stationary slice transition consequently gives
+||L Fh||_2<=C_K P_F. Thus for small a<s,
+
+ ||exp(-sH)(1-P_D)(F-c_F)h|| <= (C_K+1) exp[-(s-a)D] P_F.
+
+Together these estimates prove (5). They use the bounded rescaled
+record region for a lower bound on the actual vacuum density;
+positivity alone supplies no such constant over all rare center
+or large-curvature configurations. The signed mean c_F provides
+a denominator in (5) only when |c_F| controls P_F.
+
+6. Unique continuation of the heat-prepared single-plaquette range
+
+At each finite regulator fix s>=a. Let A be ANY measurable subset
+of the adjoint plaquette trace with positive true vacuum probability,
+and let V_A consist of vectors Fh for functions of that trace alone,
+supported inside A and with E_h F=0. Let V be the corresponding
+centered space without the support restriction. Then there is an
+exact equality of Hilbert closures
+
+           closure[exp(-sH) V_A] = closure[exp(-sH) V].              (6)
+
+Bounded real or complex functions suffice to generate the respective
+closures. A nonzero probability of A is enough, with no lower bound
+in terms of a. Centering here is imposed on the source itself, so
+it stays supported on the chosen set. Signed functions are essential.
+
+For the proof, e^(-sH)eta=L e^(-(s-a)H)eta is real analytic on the
+finite product group for every Hilbert vector eta, as is h=Lh. The
+explicit real Wilson operator L=lambda^(-1)w C w maps invariant L2
+inputs to holomorphic functions of the complexified link variables:
+all Wilson exponentials in its output arguments are holomorphic,
+and on complex compact sets the kernel and all derivatives are
+bounded in the real integration variables. In particular products
+of h with the complex conjugates of these real-form restrictions
+are real analytic. To get the density b_eta(U) of
+conjugate(exp(-sH)eta) h over the plaquette holonomy, hold all but
+one incident link fixed, substitute U for that link by the usual
+left and right translations and possible inversion, and integrate
+over the other compact real Haar variables. This yields a real
+analytic class function with respect to dHaar(U). For a direct
+complex extension of a conjugated real restriction f use
+overline(f((U^*)^(-1))) in each link. This gives uniform domination
+on complex compacta in the preceding integration. The corresponding
+density for h^2 is b_h>0. With adjoint trace as the only observation,
+use the sign-even central densities
+
+             b_eta^+(U)=[b_eta(U)+b_eta(-U)]/2
+
+and similarly b_h^+. They are single valued functions of the
+adjoint trace on the real group; equivalently restrict them to
+U=diag(exp(i theta),exp(-i theta)), 0<theta<pi/2.
+
+If eta annihilates the left side of (6), integrating against all
+mean-zero functions supported on A shows b_eta^+=c b_h^+ almost
+everywhere on its preimage for one scalar c. This follows already
+from indicators of subsets of A after centering with an indicator
+of A. The positive-measure set of corresponding interior angles
+has a limit point in the open interval. The analytic identity on
+that interval and the even central symmetries imply the identity
+on the entire real group. Thus eta annihilates exp(-sH)V. Equality
+of the orthogonal complements proves (6). For fundamental trace
+use the full interval 0<theta<pi without the sign average.
+
+Consequently, arbitrarily singular signed sources on any typical
+or rare trace set can approximate any normalized state that THIS
+one-plaquette heat range can prepare. On a fixed positive-time band
+the approximation may be made at its earliest time, and propagates
+to the later times by heat contraction. For an individual nonzero
+target the approximation is also relative uniformly on any compact
+such band, since its norm has a positive minimum there. The optimal
+one-plaquette heat-square ratios are therefore unchanged if all
+trials must be supported on A. This does not prove that any given
+physical low-energy state lies in that range, or bound the norm of
+the approximating input. Together with (5), it explains why positive
+typical spikes alone and finely cancelling signed combinations have
+different preparation properties.
+
+The same conclusion holds for the complete gauge-invariant record of
+a fixed spatial graph and an invariant event of positive record Haar
+measure: change the off-tree links to rooted cycle variables before
+integrating the remaining links. The resulting densities are real
+analytic on the connected product group; a nonzero real analytic
+function cannot vanish on a set of positive volume, by the local
+power series and one-dimensional unique continuation on slices.
+As a separate limiting case take the FULL spatial slice, with any
+positive-measure gauge-invariant event A and arbitrary invariant
+functions of all spatial links supported on that event. The unrestricted
+centered multiplication space is then h-perp and heat has dense
+range on it. The constrained postheat vectors are dense there too,
+so one can approximate even the lowest excited eigenvector at a fixed
+cutoff using such whole-slice signed sources, with no restriction on
+the probability of A. Support of a source on a local event does not
+make it a function of the local record alone. None of these range
+statements interchanges the infinite-period and continuum limits.

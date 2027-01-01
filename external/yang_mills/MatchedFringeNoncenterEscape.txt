@@ -1,0 +1,133 @@
+GLOBAL NONCENTER ESCAPE FOR MATCHED AND NEAR-MATCHED EXCLUSIVE FRINGES
+2026-11-17. Analytical theorem; not a Lean certificate.
+
+The continuum mass gap remains UNPROVED. This closes another subset of
+the finite noncenter regret problem, not its full complement. The proof
+uses the original 720-link buffer and exact legal competitors. The parent
+independently checked collective_wilson's polarization and constants.
+
+1. ORIGINAL GEOMETRY AND EXACT SIGNED BOUNDARY IDENTITY
+
+Use the5x4x3x4 buffer from SwarmFullBufferRegret.txt, with spatial roots
+x=0,...,4, y=0,...,3, z=0,...,2, four free times, all three outgoing
+spatial link orientations, identity spatial collar and both time walls I.
+Block A updates columns0,...,3; block B updates columns1,...,4.
+The two exclusive fringes E0,E4 each have144 links, and the overlap432.
+Let a(q)=1-Re q and A_total=sum_(all free links and times)a(U_e).
+Let S be the complete original Wilson product-kinetic action and
+
+ G(U)=2S(U)-min_(block A)S-min_(block B)S.
+
+At column x write l_x for longitudinal links and s_x for transverse
+links. Extend them by I outside their free roots. For every original
+transverse boundary face, including bases at y=-1 or z=-1, put
+
+ r_x(v,w)=l_x(v)l_x(w)^*,
+ B_x=sum_faces a(r_x s_x^*), S_x=sum_faces a(s_x),
+ D_x=B_x-S_x.
+
+The complete inventory in SwarmCurvedFringeAnalysis.txt has31 boundary
+faces per column per time,24 of whose transverse links are free. It
+gives, with the legal reset-to-left/right-fringe competitors and
+tau=(3-sqrt5)/2,
+
+             G(U)>=tau A_total+E_bulk+D_4-D_0.           (1)
+
+Here E_bulk is the weighted sum of all original transverse (2,3)
+plaquette deficits, with column weights(1,2,2,2,1), plus twice the
+original cross-column plaquette deficits between columns0,...,4.
+It is nonnegative. Equation (1) includes every boundary word and
+temporal bond; it is not a Gaussian expansion or an adjacent-cut bound.
+
+2. A GLOBAL QUADRATIC MISMATCH ESTIMATE
+
+Translate the two exclusive fringes to the same index set. Define
+
+ delta_l=sum_(t,y,z)a(l_0^* l_4),
+ delta_s=sum_(t,y,z,nu=2,3)a((s_0^nu)^* s_4^nu),
+ delta=delta_l+delta_s.
+
+Let eta_x=sum a(l_x), b_x=sum a(s_x), d_x=sum_faces a(r_x),
+eta=eta_0+eta_4, b=b_0+b_4, and A_E=eta+b<=A_total.
+Also let delta_r=sum_faces a(r_0^*r_4).
+
+Use the real quaternion inner product <p,q>=Re(p q*). For one face,
+
+ D_face(r,s)=a(rs*)-a(s)=<1-r,s>
+                         =a(r)+<1-r,s-1>.
+
+Symmetric polarization of the quadratic and bilinear terms, followed
+by Cauchy--Schwarz over the actual face inventory, gives
+
+ |D_4-D_0|
+ <=sqrt(delta_r)[sqrt(d_0)+sqrt(d_4)+sqrt(b_0)+sqrt(b_4)]
+      +sqrt(delta_s)[sqrt(d_0)+sqrt(d_4)].               (2)
+
+This is global on SU(2); it makes no small-angle or commuting assumption.
+Each longitudinal link occurs in exactly four face pairs. Bi-invariant
+chord triangle inequalities therefore imply
+
+ d_0+d_4<=8 eta, delta_r<=8 delta_l.
+
+Substituting into (2) yields
+
+ |D_4-D_0|<=8sqrt2 sqrt(eta delta_l)
+                   +4sqrt(b delta_l)+4sqrt(eta delta_s).
+
+Squaring after Cauchy--Schwarz in delta_l,delta_s bounds its square by
+
+ [144eta+16b+64sqrt2 sqrt(eta b)]delta
+ <=[160eta+144b]delta<=160 A_E delta,
+
+where64sqrt2 sqrt(eta b)<=16eta+128b follows by a square. Thus
+
+              |D_4-D_0|<=4sqrt10 sqrt(A_E delta).        (3)
+
+All fixed outside links have zero deficit and mismatch, so the boundary
+faces used above introduce no omitted variable or extra incidence cost.
+
+3. NEW CURVED-SECTOR CLOSURE
+
+Combining (1) and (3) proves
+
+ G(U)>=tau A_total+E_bulk-4sqrt10 sqrt(A_E delta).        (4)
+
+In particular,
+
+ delta<=A_total/10000
+              implies G(U)>=A_total/4+E_bulk.            (5)
+
+Indeed A_E<=A_total and tau-sqrt10/25>1/4. For rational verification,
+tau>19/50 and sqrt10/25<13/100 suffice. Exactly matched fringes satisfy
+the stronger G>=tau A_total+E_bulk.
+
+The432 overlap links are arbitrary in this theorem. Both longitudinal
+fringes can have large noncommuting variation. Neither spatial flatness
+nor membership in any center tube is required.
+
+One may minimize delta over a common conjugation of the ENTIRE left
+fringe at each free time slice. Each such conjugation preserves
+D_0, eta_0 and b_0, and fixes all identity boundary values. Apply (3)
+to those transformed boundary arrays only. No actual temporal bond or
+time wall is transformed. Compactness of SU(2)^4 makes the minimum
+attained, so (4),(5) also hold with this minimized mismatch.
+
+Consequently every nonidentity mutual global block minimizer would
+have to satisfy delta_min>A_total/10000. This is a necessary condition,
+not a proof that no such minimizer exists elsewhere.
+
+4. ORIGINAL NORMALIZED KERNEL CONSEQUENCE
+
+On the measurable union A_total>=1/64 and delta_min<=A_total/10000,
+equation (5) gives G>=1/256. The original full conditional-normalizer
+bound from SwarmGenuineFringeClosure.txt therefore gives
+
+ ||C_beta^(this region)||HS
+       <=12^576 exp(5760) beta^864 exp(-beta/512), beta>=1.
+
+There is no covering-number factor for the continuous conjugations:
+the regret estimate is pointwise on their entire union before the
+overlap and fringe integrations. This controls the specified part of
+the original normalized fringe kernel. The remaining noncenter region,
+general physical collars, and the collective continuum decay estimate
+are still open.

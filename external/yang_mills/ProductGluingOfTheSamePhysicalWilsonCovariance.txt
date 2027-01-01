@@ -1,0 +1,112 @@
+Product gluing of the same physical Wilson covariance
+19 November 2026
+
+For the unmodified stationary Wilson transfer, an upper bound by the
+PRODUCT of two normalized connected heats is a stronger and generally
+wrong target than a fixed-lag exponential contraction. Its exact optimal
+constant measures the weight of an energy-edge atom, not the mass gap.
+The failure occurs both in a finite genuine Wilson calculation and in
+any nontrivial Lorentz-covariant continuum phase with normalizable sources.
+
+1. Exact optimal constant for one fixed source
+
+Let psi be a nonzero centered Hilbert-space vector, H>=0, and
+G(t)=<psi,exp(-tH)psi>. Remove the full kernel of H. Normalize its
+energy measure mu to a probability, so G(t)/G(0)=int exp(-tE)dmu.
+Put e*=inf supp(mu) and w*=mu({e*}). Then
+
+ sup_(s,t>0) G(s+t)G(0)/[G(s)G(t)] = 1/w*,                         (1)
+
+where 1/0=infinity. The same supremum is obtained along s=t as
+t tends to infinity. On a lattice the assertion holds with positive
+integer multiples of one tick instead.
+
+If w*>0, the lower support bound gives
+G(s+t)<=exp(-s e*)G(t), while G(s)>=G(0)w*exp(-s e*).
+This proves the upper bound 1/w*. Dominated convergence after
+multiplying each heat by exp(t e*) gives equality in the limit.
+
+If w*=0, define the probability
+
+             dmu_t=exp(-tE)dmu/[G(t)/G(0)].
+
+It concentrates on A_epsilon=[e*,e*+epsilon] for each epsilon>0:
+compare its complement with a smaller positive-mass interval next
+to the support edge. Cauchy--Schwarz gives
+
+ G(2t)G(0)/G(t)^2 = int (dmu_t/dmu)^2 dmu
+                     >= mu_t(A_epsilon)^2/mu(A_epsilon).          (2)
+
+First let t increase, then epsilon decrease. The denominator tends
+to w*=0, proving divergence. No density or power-law threshold
+asymptotic is used.
+
+2. Consequence in the granted relativistic Wilson phase
+
+In an infinite-volume, strongly continuous Lorentz-covariant
+reconstruction with forward spectrum, H has no atom at a positive
+energy. The boost-averaging proof is given in
+LocalEnergyMomentsAndFalseThresholds.txt, section 6. Briefly, average
+the spectral projection H=E0>0 over an open set of small boosts.
+For any nonzero forward momentum, the boosted energy is a nonconstant
+real analytic function of the boost parameters, and its E0 level
+set has zero Lebesgue measure. Fubini makes every averaged projection
+expectation zero; strong continuity makes the expectation zero at
+the identity. The zero four-momentum cannot reach E0. An atom in
+invariant mass is compatible with this absence of an ENERGY atom.
+
+After the vacuum has been removed, w*=0 also when e*=0. Therefore
+every nonzero normalizable centered source in this phase satisfies
+
+                    G(2t)G(0)/G(t)^2 -> infinity.                 (3)
+
+This holds in a massive phase as well as a gapless one. In contrast,
+the fixed-lag ratio G(t+T)/G(t) tends to exp(-T e*); that is a
+valid mass-sensitive target. Product gluing pays the increasingly
+concentrated spectral normalization twice instead of once.
+
+The order of limits matters. At a fixed spatial regulator the
+compact positive transfer has discrete eigenvalues, and w* for a
+fixed nonzero source is positive. Its finite gluing constant can
+therefore be large but finite. A fixed finite physical torus also
+need not have Lorentz boosts. Statement (3) is made after the
+regulator limits giving the infinite-volume relativistic phase.
+If actual fixed-clock source Grams converge to this phase, a finite
+constant K uniform in those regulators and all physical s,t would
+pass to every fixed s,t and contradict (3). There is no contradiction
+with an exponential physical mass gap.
+
+3. An explicit original-Wilson residue cost
+
+The calculation in SlowMemoryInTheExactOneTickWilsonAdjointMarginal.txt
+gives an additional test without a continuum assumption. Fix even
+N>=16, take the original isotropic SU(2) coupling u=b/4 decreasing
+to zero, and let f=chi_ad,p-pi(chi_ad,p). For each FIXED integer n>=1,
+
+ C_f(0)=1+O_N(u),
+ C_f(n)=<f,P^n f>=4u^(4n+2)(1+O_N(u)).                            (4)
+
+For n>=2 this follows from the squared first-cluster overlap
+4u^2+O_N(u^3), eigenvalues u^4(1+O_N(u^2)), and complementary
+spectral bound O_N(u^6). At n=1 use eta=w h f in the exact kinetic
+form <eta,C eta>/lambda. The true centering and
+h=w/||w||+O_N(u^5) imply its constant coefficient is O_N(u^5).
+Its elementary fundamental coefficient is 2u chi_p+O_N(u^2).
+The six-edge projection is O_N(u), since the bare adjoint character
+has no such component. Remaining kinetic labels have multipliers
+O_N(u^8). Thus C_f(1)=4u^6+O_N(u^7), proving the first case too.
+
+For any fixed positive integers n,m this yields
+
+       C_f(n+m) C_f(0)/[C_f(n) C_f(m)] ~ 1/(4u^2).                (5)
+
+The low-cluster residue is paid once in the joined correlation and
+twice in its product comparison. This is an actual mean-zero,
+gauge-invariant, center-neutral Wilson two-point calculation. It is
+at fixed cutoff and strong coupling; its constants are not claimed
+uniform on the large-b continuum trajectory.
+
+Equations (1)-(5) exclude a product-gluing shortcut. They supply no
+lower bound on the genuine late loss 1-G(t+T)/G(t). A homogeneous
+replica or covariance argument must preserve the single heated
+denominator, or explicitly price the source's spectral residue.

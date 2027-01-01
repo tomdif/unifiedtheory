@@ -1,0 +1,370 @@
+COMPLETE-COLLAR LOCALIZATION AND THE REMAINING COLLECTIVE OBSERVATION FORM
+2026-11-16. Twenty-sixth swarm round.
+Granted construction; physical continuum Yang--Mills gap UNPROVED.
+
+1. New original-law statements
+
+The actual small-field parameter is theta=hatbeta^-1/2 M(hatbeta),
+M(b)=exp[(log log b)^2]. The regular RG health flags are defined by
+PLAQUETTE CHORD, not plaquette price. Respecting that distinction yields
+an original physical localization error proportional to M(hatbeta)^-2,
+with no extra positive power of beta. This note proves:
+
+* a genuinely smooth gauge-invariant partition equal to the good sector
+  on Healthy(theta), supported there in Healthy(2theta), using the FULL
+  touched-face collar;
+* an all-state operator-norm estimate for discarding large TEMPORAL
+  plaquettes, with all temporal gauge integration and the true vacuum;
+* a multi-step contraction ledger without a history-count factor, and
+  an actual PHYSICAL low-energy stability bound for the localization;
+* an explicit noncommuting full-collar certificate putting the actual
+  RG frames and predictors on their granted minimizing branches;
+* an exact physical observation gluing inequality which displays the
+  remaining retained-variance term. It is not silently set to zero.
+
+The local form is still not known to be coercive on the entire physical
+space invisible to the actual RG observer. A small-field configuration
+or an actual minimizing predictor branch is not a statement about the
+norm of a quantum state on that branch. Every large spatial sector is
+retained below. No replacement of the true Perron vector is made.
+
+2. The primary health definition and a smooth CHORD partition
+
+The pinned root is
+ tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/,
+revision55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+RG/Masks.lean33--46 flags every site touched by a face with chord>theta.
+Its inspected support, lines88--111, includes all touched-face vertices.
+Gauge/MatrixGroup.lean115--117 gives chord(q)^2=2 price(q); for SU2
+this is |q-I|^2=2(1-Re q). RG/History.lean79--83,146 uses exactly the
+theta stated above. The separate constant frame_cut is NOT theta.
+
+At one spatial slice, fix a finite site set X. Let P_X contain EVERY
+spatial plaquette touching X and let E_X be the union of its links,
+with b=|E_X|. Define r_p(U)=|U_p-I| and R(U)=max_(p in P_X) r_p(U).
+This is the spatial part of the primary health definition, including
+faces crossing the boundary of X. Temporal faces are handled in section3.
+For a spatial side-D cube, E_X lies among the three orientations based
+in its one-layer enlargement; hence
+
+                         b<=3(D+2)^3.                        (1)
+
+Assume an unwrapped patch, as ensured by the original period margins.
+Nothing is gained by using the shorter uninspected support.
+
+Here is an explicit smooth replacement of the maximum. Let n=|P_X|>=1,
+epsilon=theta/[4(1+log n)], and put
+
+ R_epsilon(U)=epsilon log sum_p
+       exp(sqrt(r_p(U)^2+epsilon^2)/epsilon).
+
+It is C-infinity on the entire compact configuration space, and
+
+                    R<=R_epsilon<=R+theta/4.                 (2)
+
+Fix a nonnegative smooth probability density rho supported in(-1/4,1/4).
+Convolve rho with s ->clip(2s-1/2,0,1), obtaining eta(s). Then eta is
+smooth, equals0 for s<=0 and1 for s>=1, and is2-Lipschitz. Set
+
+ omega(U)=(pi/2) eta(2[R_epsilon(U)/theta-5/4]),
+ chi_g=cos omega, chi_b=sin omega.                            (3)
+
+Both functions are nonnegative, smooth and gauge invariant, with
+chi_g^2+chi_b^2=1. If R<=theta then chi_g=1. If chi_g!=0 then
+R<7theta/4<2theta. Thus no bad face crossing the inspected collar is
+ignored. The two-sector partition is exact; chi_b is not discarded.
+
+The square-root regularization and log-sum-exp are both1-Lipschitz
+in their relevant Euclidean/sup norms. For ANY temporal gauge transport
+g between two fields, original quaternion word telescoping gives
+
+ |R_epsilon(U)-R_epsilon(V)|
+ <=max_p sum_(e in p)|U_e-(g.V)_e|,
+ |R_epsilon(U)-R_epsilon(V)|^2<=8 sum_(e in E_X) a_e(U,V,g),
+ a_e=1-Re[U_e(g.V)_e^-1].                                   (4)
+
+The last step uses four letters per elementary plaquette and then its
+UNION of links; it does not sum over every repeated touching face.
+Inversion preserves the link chord. This is fully noncommutative.
+The angular Lipschitz constant in(3) is at most2pi/theta, so
+
+ 1-chi_g(U)chi_g(V)-chi_b(U)chi_b(V)
+              <=(16pi^2/theta^2)sum_(e in E_X) a_e.           (5)
+
+For the original normalized Wilson transfer T=w C_beta w/lambda0,
+SwarmInteractingUVForm therefore proves
+
+ ||T-[chi_g T chi_g+chi_b T chi_b]||
+ <=epsilon_sp:=16pi^2 k_beta b/theta^2,
+ k_beta=1-I_2(beta)/I_1(beta)<3/(2beta).                     (6)
+
+The true h and all other original spatial interactions stay in T.
+There is no theta^-4 penalty. Differentiating the squared price with
+a global Lipschitz constant, without using the small chord, would lose
+this improvement. Smoothness alone is not a substitute for(4).
+
+3. Temporal health with an all-state operator bound
+
+For a specified set E of b spatial links between two consecutive slices,
+let T_theta be the ORIGINAL transfer integral restricted to
+ a_e<=theta^2/2 for every e in E. Keep the original w on both sides,
+the original lambda0, and the FULL temporal gauge integral. This is a
+kernel restriction, not a newly normalized vacuum or a conditional
+probability substitution. Its integral kernel is symmetric and
+nonnegative, bounded pointwise by T's kernel. Consequently
+||T_theta||<=1 by absolute-value domination. It need not be PSD,
+Markov, or have the same ground state as T.
+
+The union bound holds POINTWISE BEFORE gauge integration:
+
+ 1_{some temporal chord>theta}<=2 theta^-2 sum_(e in E) a_e.
+
+For complex physical psi, the positive-kernel argument and the exact
+original defect order A_e<=k_beta T yield
+
+ |<psi,(T-T_theta)psi>|
+ <=2 theta^-2 sum_e <|psi|,A_e|psi|>
+ <=epsilon_tm ||psi||^2,
+                 epsilon_tm=2 k_beta b/theta^2.              (7)
+
+Thus ||T-T_theta||<=epsilon_tm. No ordinary-probability-to-state-weight
+step is used. In particular this is valid on collective physical states,
+not just separately centered one-link innovations. It does not claim
+that their whole norm lies in the temporally healthy event.
+
+Let L=chi_g T_theta chi_g+chi_b T_theta chi_b. The map V psi=(chi_g psi,
+chi_b psi) is isometric, so ||L||<=||T_theta||<=1. It is self-adjoint
+and has a nonnegative kernel, without an assertion L>=0. Equations(6),(7)
+give the rigorous original-law estimate
+
+ ||T-L||<=epsilon_sp+epsilon_tm,
+ ||T^r-L^r||<=r(epsilon_sp+epsilon_tm), r>=1.                (8)
+
+The second identity is the ordered, noncommuting telescoping sum;
+its proof uses the two contraction norms. It contains no2^r factor.
+For translated/time-dependent collars the same telescoping argument
+applies to the ordered products of their contractions.
+
+The kernel of L includes the factor
+ [chi_g(U)chi_g(V)+chi_b(U)chi_b(V)] times the temporal health indicator.
+Its r-step expansion is an EXACT sum over the good/bad spatial labels.
+The history whose labels are all good has the required spatial health
+at every endpoint and temporal health throughout. The other histories
+remain present. Bounding their summed norm is NOT a consequence of(8).
+In particular L^r is not the all-good transfer and is not identified
+with a physical correlation decay rate.
+
+4. Complete RG collar geometry and a real minimizing-branch certificate
+
+For a coarse bond at the first bare blocking step, let L be its odd
+blocking factor, j its patch stage, R=(j+3)L, and R0=R+L=(j+4)L.
+The two actual endpoint patches and every connector lie in the
+unwrapped four-dimensional cube[-R0,R0]^4. Use X=[-R0,R0]^3 at each
+relevant slice. All faces touching that four-dimensional cube are
+included if the spatial partitions and temporal restrictions cover
+r=2R0+2 consecutive steps, with their endpoint slices. Thus we may take
+
+          b_j=3(2R0+3)^3, r_j=2R0+2.                        (9)
+
+The all-good history has every internal full4D plaquette chord<=2theta.
+The spatial cuts also include the outer endpoint slices; this is a
+harmless strengthening, not an omission of a temporal wall. Temporal
+gauge links are still integrated and their plaquettes still tested.
+
+A standard fixed coordinate-order tree inside this cube supplies an
+EXPLICIT gauge-covariant flattening. For an edge in axis mu, commute
+its final one-step displacement left through the later coordinate
+segments of the root-to-edge path. It crosses at most3R0 letters and
+creates that many original plaquettes inside the cube. The remaining
+backtracks cancel. Therefore, after this ONE full4D tree gauge,
+
+              |U_e-I|<=3R0 max_p|U_p-I|<=6R0 theta=epsilon.  (10)
+
+This is not independent per-time gauge fixing with temporal terms
+subsequently dropped. It is a deterministic full-field gauge change;
+all temporal links transform too. For product-path representatives the
+exact temporal-gauge disintegration from SwarmLocalTemporalGaugeBridge
+must be used. No assertion about an untransformed product path law is
+needed for the original full4D RG kernel.
+
+Here is a quantitative application to the ACTUAL selected frames,
+including arbitrary noncommuting fields. A patch has M=(2R+1)^4 points.
+Every axial/route loop in usesMin has length<=16R. Hence(10) proves
+usesMin if
+
+                         96 R R0 theta<frame_cut.            (11)
+
+The granted common branch theorem then selects its unique actual
+anchored minimizer; every frame tag has that same minimizing value.
+This is the original Patch.usesMin definition, not a replacement gauge.
+
+For clarity one can also control the selected frame itself. Write h_x
+for a selected anchored frame IN the tree gauge, and S_U(h) for the
+original average score over points x,y and coordinate orders. Every
+unframed route has chord<=8R epsilon, so
+ S_U(h)<=S_U(I)<=32R^2 epsilon^2.
+By triangle inequality for chords and (u+v)^2<=2u^2+2v^2, its zero-field
+score obeys
+ S_0(h)<=2S_U(h)+64R^2 epsilon^2<=128R^2 epsilon^2.
+All terms in the zero-field score are nonnegative. Keeping the row
+whose second point is the anchored center gives, for EVERY x,
+
+                         |h_x-I|<=16 M R epsilon.            (12)
+
+There is no assumption of a commuting Hessian or Gaussian dominance.
+At both endpoints of the coarse bond, the connector consequently has
+chord at most(32MR+L)epsilon. The original weighted connector score
+at candidate I is at most half the square of this bound. Therefore
+usesBest holds on that bond if
+
+             6R0(32MR+L)theta<sqrt(2 predictor_cut).          (13)
+
+Equations(11),(13) exclude the actual frame AND predictor fallbacks
+on this all-good local history. The unused tags have their stated
+uniform masses, and the local output kernel is the actual normalized
+group noise centered on its selected deterministic predictions.
+The outside kernel and all other tags are retained under marginalization.
+
+This is an actual nonlinear branch certificate, not a physical
+observation lower bound. Even on a minimizing branch a predictor can
+lose degrees of freedom; the earlier exact Nyquist family is one example.
+Neither injectivity of the deterministic predictor nor a physical
+coercivity estimate is inferred from (11)--(13).
+
+5. Original physical low-band stability and the exact gluing term
+
+The norm statements(6)--(8) extend unchanged by left multiplication
+on Hilbert--Schmidt two-boundary kernels at finite period. Their norm
+control therefore does not require replacing the periodic law by its
+stationary vacuum. The spectral statement below is different: it uses
+the ABSOLUTE Hamiltonian of the original stationary transfer. A complete
+source at finite period has frequencies E_i-E_j, with generally excited
+right boundary indices. Small difference energy does not make either
+absolute index small. SwarmOrderedBoundaryRecovery retains this exact
+ordered-limit distinction. No accepted continuum band is identified
+with the absolute band in(14) without a further boundary-channel bound.
+
+Put A=I-T, with its original h, gauge constraint and physical time a.
+For any family chi_j forming the partition above, (6) gives
+
+ sum_j <chi_j psi,A chi_j psi><=<psi,A psi>+epsilon_sp||psi||^2.
+
+If psi belongs to the ACTUAL spectral band A<=delta, then for d>0
+
+ sum_j ||1_(d,1](A) chi_j psi||^2
+                     <=(delta+epsilon_sp)||psi||^2/d.        (14)
+
+Thus a paid epsilon_sp=o(1/L) controls the physical high-energy tail
+introduced by the small-field localization relative to a deficit
+scale d of order1/L. The cutoffs do not reduce the spectral band, and
+(14) is the precise replacement for assuming they do. It controls all
+interacting directions and uses no Gaussian change of variables.
+The associated physical energy is -log(1-d)/a, not an auxiliary clock.
+
+Here is the remaining observation term in an exact useful form. Let
+E_j be physical orthogonal projections for which an ORIGINAL global
+form inequality A>=d0(I-E_j) is actually established. Set
+
+                 F_chi=sum_j chi_j E_j chi_j, 0<=F_chi<=I.
+
+Then without commuting any cutoff through any projection,
+
+                     A>=d0(I-F_chi)-epsilon_sp I.            (15)
+
+For an actual reducing invisible projection Q of a specified physical
+observer, it follows that
+
+ Q A Q >=[d0(1-rho^2)-epsilon_sp]Q,
+ rho^2=||Q F_chi Q||=|| (E_j chi_j Q)_j ||^2.                (16)
+
+All terms in rho are state-weighted physical operator norms. Ordinary
+probability of a bad collar does not bound them. In particular Q chi_j
+need not equal chi_j Q. For the ACTUAL RG observer no bound rho<1 is
+currently established by the complete-collar condition alone.
+
+There is a rigorous capture statement for the observer which really
+is generated by these local projections: let K_chi be the closed span
+of T^n chi_j ran(E_j), over all n>=0 and j. It reduces T. On K_chi's
+orthogonal complement E_j chi_j psi=0 exactly, so(15) gives a fast
+deficit d0-epsilon_sp when positive. If one only has compressed local
+coercivity on ran(I-E_j), the same argument there yields that sharper
+compressed constant. This does not identify K_chi with the actual RG
+image. Such an inclusion would itself be an observation theorem.
+
+One can DISCHARGE the local premise with existing true-vacuum Wilson
+conditional projections, but its certified scale is revealing. For
+E_j equal in Haar coordinates to h E_(outside B_j)^pi h^-1,
+where E_(outside B_j)^pi is the true pi-conditional expectation outside
+b0 links, PhysicalBlockCorrelationBound gives globally
+ d0=(1/2)sech^2(beta b0), and on the innovation subspace the stronger
+compressed deficit mu=1-tanh(beta b0). Thus (15) is an actual original-
+law form, not a fictitious assumption. Yet at fixed nonzero collar
+sensitivity its proved cutoff error is of monitor^-2 size, whereas
+these particular certified d0,mu are of exp(-2beta b0) size. Their
+ratio diverges as beta increases, even for b0=1. Delaying beta cannot
+make this EXISTING pair of estimates give a positive gluing margin.
+This is a limitation of those quantitative certificates, not a claim
+that the true conditional or physical gap has that small size.
+
+The useful target is instead a localized collective physical deficit
+of order1/L and a bound on the actual RG rho, together with control
+of every retained spatial history. The new (14) prices the cutoff's
+physical energy leakage; it does not supply those remaining quantities.
+
+6. The exact monitor cost and bare-endpoint scope
+
+At the ORIGINAL bare endpoint N, the first blocking has stage j=J(N)
+and ratio L=L_(N-1). Take theta=theta_N, b_j,r_j as in(9).
+The granted running band has beta_(N,p,N)>=hatbeta_N/2, so(6)--(8) give
+
+ epsilon_sp<=48pi^2 b_j/M(hatbeta_N)^2,
+ epsilon_tm<=6 b_j/M(hatbeta_N)^2,
+ r_j(epsilon_sp+epsilon_tm)
+          <=3 C_j/M(hatbeta_N)^2,
+                    C_j=r_j(16pi^2+2)b_j.                   (17)
+
+These constants depend only on finite selected stage geometry, before
+any beta entrance request. No positive power of hatbeta occurs.
+If the chosen region includes cover lengths depending polynomially
+on Bhat=ceil(loghatbeta)^2, retain that polynomial explicitly instead
+of using(9) without enlargement. Equations(9),(17) concern the stated
+fixed stage patch union, which needs no such enlargement.
+
+The original Nyquist reference deficit satisfies d_L>=1/L for odd
+L>=3: put s=sin(pi/(2L)) in[1/L,1/2] and use
+ d_L=2s(sqrt(1+s^2)-s)>=s.
+A paid gate making3C_j L/M(hatbeta_N)^2<=eta_j therefore makes the
+COMPLETE original localization/time-restriction error at most eta_j d_L.
+Parent work handles adding these finite stage requests to the actual
+funded producer. This note does not retrofit a previously chosen run,
+identify the continuum theories of different choices, or replace the
+original mesh-first then volume order.
+
+The branch gates(11),(13) are additional fixed-stage smallness requests
+on theta_N; theta_N tends to zero with hatbeta_N. They must be retained
+when claiming the all-good history uses the actual minimizing kernel.
+They do not certify physical recovery of the full retained boundary
+source or a mass gap. At intermediate RG levels the generated temporal
+action is not assumed to be a product original Wilson convolution;
+(17) is directly a bare-endpoint statement only.
+
+7. Verification scope
+
+The companion checks exact touched-face/edge collars, smooth chord
+sensitivities, original temporal-kernel restrictions and actual finite-
+cubature Perron normalization, the noncommuting contraction ledger and
+physical-band estimate, integer root-path fillings, the frame-score
+bounds, and the monitor versus old conditional-deficit scales.
+No finite quadrature is a certificate of the full continuous Wilson
+spectrum. Prior artifacts remain unchanged; hashes and reviews are
+recorded in a separate verification receipt.
+
+Verification:11 high-level cases and compilation PASS:2 exact four-
+dimensional tree-filling inventories,3 complete spatial collar/chord
+cases,3 original radial-transfer restriction and physical-form ledgers,
+2 universal noncommuting frame-score tests, and1 monitor/clock scale
+case. Parent full analytical/code/saved-output audit PASS; independent
+nonflat-measure full analytical/code/saved-output audit PASS. All17
+previous-round hashes remain unchanged. No dependent background process
+remains. The mollifier quadrature is a sensitivity diagnostic, not the
+proof of smoothness; random frames do not certify a selected minimum.

@@ -1,0 +1,349 @@
+Electric center parity on a full physical spatial slice
+
+18 November 2026. This is an analytical estimate for 4D homogeneous SU(2)
+Wilson lattices on the running schedule of the granted construction. It
+does not prove the continuum mass gap. It removes a complete, growing
+algebra of candidate neutral observations from the search for a physical
+low-energy signal. The estimate is uniform over the entire bounded-energy
+subspace and over every bounded function of these parities.
+
+On the even spatial three-torus N^3 let K be the positive Wilson transfer
+on gauge-invariant functions, lambda its largest eigenvalue, L=K/lambda,
+and H=-log(L)/a. For a set S of spatial links let U_S change the signs of
+those links by the center -I. These commuting involutions are observables
+of electric parity: on a representation of spin j on an edge a center
+flip acts as (-1)^(2j). Put D=d_sp S modulo 2 and B=|D|, the count of
+spatial plaquettes whose sign is reversed. Define
+
+    kappa = 1+(5/2)(1-cos(pi/10)) > 1.12,
+    t_beta = kappa beta-C log(2+beta).
+
+The following original-transfer norm estimates hold for large beta with an
+absolute C, independently of the spatial volume and S:
+
+   exp(-beta B) <= ||L^(1/2) U_S L^(1/2)|| <= exp[-(beta-C) B],
+                    ||L U_S L|| <= exp[-t_beta B].                    (1)
+
+For fixed physical side P=Na and beta/log(1/a)->c_G=11/(3 pi^2), write
+E_cen F for the uniform average of a bounded electric parity observable F
+over all edge parities consistent with Gauss' law and the chosen global
+electric flux. In each such sector this is a scalar. For fixed physical
+energies E,E' and their spectral projections P_E=1_[0,E](H),
+
+ ||P_E' (F-E_cen F) P_E|| <= exp[a(E+E')] delta ||F||_infinity,
+           delta <= a^[4 kappa c_G-3/2+o(1)],                        (2)
+             4 kappa c_G-3/2 = 0.1678... > 0.
+
+The algebra includes all bounded functions of all electric parities
+simultaneously, including sequences depending on the mesh. It permits
+the factor represented by F to act jointly with an arbitrary reference
+system with the same norm estimate. Section 4 gives a direct multi-time
+version in the original thermal law, in the prescribed mesh-first order.
+
+1. Reflection estimates for erased magnetic couplings
+
+Use the site-plane chamber inequality in section 2 of
+PartialCenterTwistPhysicalTimeAndContactCost.txt. For clarity, split
+each plaquette price equally across all chambers containing it. Across
+each coordinate the integral is a trace of slab kernels. Schatten Holder
+for the even number of slabs bounds the partition by the geometric
+average of their alternating reflected repetitions. The adjoint kernel is
+the reversed slab, including its boundary half weights. Iterating the
+four coordinates disseminates each chamber throughout the torus. All
+copies sharing a boundary face assign it the same coefficient on
+reflection, so its original local value is recovered, including corners.
+There are no sign conditions on coefficients for this inequality.
+
+For erasing a set of spatial prices throughout time, first retain
+beta-independent Haar normalization and consider deletion of the ENTIRE
+price (no constant retained). Each pattern of disseminated deletions
+retains all temporal prices. The ratio of this pure kinetic partition to
+the original is <=exp(CV) on a four-volume V=nN^3, n>=c log(2+beta).
+For instance keep all temporal transports fixed, remove one closing
+temporal price from each spatial-link chain and integrate the remaining
+bonds. Each integral is <=C beta^(-3/2). For the denominator fix a
+maximal tree and put the remaining 3V+1 links in radius beta^(-1/2)
+Haar caps. This yields log Z_0>=-(9/2)V log beta-CV. These bounds give
+the ratio, including the time-cover overhead. With bounded-size chambers
+there are O(nB) affected chambers. The rest have ratio one. Thus over
+time covers the partition with all nB spatial prices deleted is between
+Z_0 and exp(C nB) Z_0. Taking n-th roots on even covers also bounds the
+corresponding Perron eigenvalue ratio.
+
+For the half-tick inequality write K=w C_kin w, where C_kin is the
+positive gauge-projected central kinetic convolution and w is the spatial
+half weight. The polar factor of C_kin^(1/2)w is unitary on the invariant
+slice Hilbert space: both this operator and its adjoint are injective
+because w is boundedly invertible at fixed cutoff and C_kin has strictly
+positive representation multipliers there. Thus K^(1/2) U_S K^(1/2) is
+unitarily equivalent to
+  C_kin^(1/2) w w_S C_kin^(1/2) U_S,   w_S(x)=w(Sx).
+The last unitary preserves the norm. On each face in D the geometric
+product w w_S contains a constant price one. Hence the norm is the
+Perron eigenvalue of the transfer with those spatial prices deleted,
+multiplied by exp(-beta B). Normalizing by lambda gives the first
+two-sided estimate in (1).
+
+2. The extra cost at separation two
+
+More generally put twists U_(S_i) at ANY subset of distinct EVEN time
+sites on a period n divisible by 4. The integer gaps are at least two,
+including across the periodic join. Denote the original trace divided
+by Tr K^n by W(S_1,...,S_k). Then
+
+   0 <= W(S_1,...,S_k) <= exp[-t_beta sum_i |d_sp S_i|].             (3)
+
+There is no dependence of the constants on the number or placement of
+the marks. Represent the twisted trace as a positive integral using
+the original kernels with their endpoint flips. Each cut gives zero
+coefficient of Re U_p and constant price one on its D_i spatial faces.
+The temporal plaquettes on edges in S_i immediately preceding the cut
+have coefficient -1. Other coefficients are +1. All these signs are
+central, so the gauge integrations and normalizers remain exact.
+
+Use unit spatial chambers and time width two with boundaries at odd
+ticks. Every zero is at a chamber midpoint in time. In EVERY replicated
+chamber pattern with zero coefficients, each zero sits at the midpoint
+of a full 1-by-1-by-2 spatial-plaquette prism. Its six types of sides
+are subdivided into ten elementary outer faces. All ten have nonzero
+coefficients. The product of their signs is -1, because precisely one
+seam crosses the prism and an odd number of its edges was flipped.
+This statement survives reflection even for faces in spatial cut planes:
+the entire prism is in one closed chamber and the reflected copies agree
+on shared faces. Outer spatial faces at odd ticks are never zero.
+
+Transport the outer plaquette holonomies to one vertex with the boundary
+ordering, using the elementary cube moves for the two adjacent cubes.
+The ordered product equals I by link cancellation. After correcting by
+the coefficient signs it equals -I. The bi-invariant angular distances
+theta_i of the corrected holonomies from I have sum at least pi. Their
+prices therefore sum to at least 10(1-cos(pi/10)). To see this, reduce
+angles if necessary to have sum pi. For a pair x,y with x+y<=pi,
+2 cos((x+y)/2) cos((x-y)/2)<=2 cos((x+y)/2). Pairwise averaging thus
+lowers total price, and averaging to equal angles proves the bound.
+
+Each outer temporal face participates in at most four of the prisms:
+a spatial edge belongs to four spatial plaquettes and there is a unique
+even midpoint for that temporal step. At either odd time each spatial
+face is the outer face of at most two prisms. Summing yields at least
+(kappa-1) times the number of zeros in corrected nonzero prices, in
+addition to the mandatory unit price per zero. A disseminated pattern
+with z zeros thus has log partition ratio <=-kappa beta z+CV log(2+beta)
+by the tree cap lower bound. Only O(sum_i B_i) original chambers have
+any zeros. In the geometric average the replicated zero count averages
+to EXACTLY sum_i B_i by fractional incidence on spatial boundaries.
+
+The zero-free patterns do not incur positive entropy overhead. If some
+cube has odd sign product, its six faces force a positive price by the
+same angular argument, repeated at density bounded below since the
+chamber periods are 2,2,2,4. This pays CV log(2+beta) at large beta.
+Otherwise signs form a closed two-cochain. Integer plane reflection in
+one of the two plaquette directions pairs all faces of each coordinate
+two-torus with no fixed face. Its periods vanish mod 2, so these signs
+are a coboundary and can be undone by changing center signs on links,
+with ratio one. Applying the chamber inequality gives (3). It also
+applies when every twist is closed, in which case its upper bound is 1.
+
+In (3) insert the same U_S every two ticks, q times with q even, n=2q.
+The numerator is Tr[(K U_S K)^q]. Take even q-th roots and then q to
+infinity at fixed spatial regulator. The denominator to the q-th root
+tends to lambda^2, and the numerator gives the norm of the self-adjoint
+K U_S K, by compactness and trace class powers. This proves the final
+bound in (1). It supplies an estimate for spectra at each finite cutoff;
+the thermal estimate (3) itself needs no limit in the circumference.
+
+3. The entire parity algebra and the counting threshold
+
+Let Z be the finite mod-2 group of spatial link changes modulo vertex
+center gauge changes. Its closed subgroup W=ker d_sp consists of the
+winding classes H^1(T^3;Z/2), of size eight. In a fixed electric-flux
+sector each w in W acts as its specified sign. Choose a linear splitting
+of Z -> Z/W (over the two-element field). Its choice only relabels the
+Fourier coefficients after fixing those flux signs. The different
+characters of the remaining commuting involutions are the compatible
+electric parity records. Every compatible character occurs on the
+invariant slice Hilbert space: the odd edges form an even-degree graph
+by vertex gauge invariance. Decompose that graph into edge-disjoint
+cycles and multiply their fundamental Wilson traces. This nonzero
+gauge-invariant function realizes the character. It has the correct
+global flux by its pairings with the winding changes.
+
+Expand a bounded F in this sector in characters indexed by one S for
+each BOUNDARY D, including D=0. Its constant coefficient is E_cen F.
+Scalar Parseval bounds the sum of coefficient squares by ||F||^2.
+Use (1) and Cauchy-Schwarz over all D!=0 to get
+ ||L(F-E_cen F)L|| <= delta ||F||,   delta^2=sum_(D!=0) exp(-2 t_beta |D|).
+For reference-valued functions F the same bound holds: Fourier
+coefficients satisfy sum_D Fhat_D^* Fhat_D<=||F||^2 I by Parseval.
+Factor the sum as the row with entries (L U_S L) tensor I times the
+column with entries I tensor Fhat_D. This gives the displayed estimate
+with the same delta in arbitrary matrix dimension. Multiplying on the
+two spectral bands by the inverses of L costs exp[a(E+E')], proving (2).
+
+Each D is a union of dual edges of even degree at every vertex by d^2=0.
+Decompose each such graph into distinct simple circuits on the dual
+spatial torus. Each has length at least four for even N>=4, and there
+are at most N^3 6^j candidate circuits of length j. Including all
+collections of circuits overcounts the even graphs, which suffices.
+Thus delta^2<=exp(C N^3 exp(-8 t_beta))-1 for sufficiently large beta.
+With N=P/a this gives (2). Even the conservative angular bound
+sum price >=(2/pi^2)sum theta_i^2>=1/5 would give kappa=21/20 and
+4 kappa c_G-3/2>0. For half ticks the corresponding counting exponent
+using coefficient one is 4 c_G-3/2<0. The improvement in (1) therefore
+changes which physical volumes the bound reaches.
+
+4. The original finite-period correlations
+
+Without fixing flux, the observable E_cen F is a function of the
+conserved winding parities, taking the sectorwise means as its values.
+Subtracting it removes exactly the Fourier coefficients on W. For
+bounded F_i with all these coefficients removed, expand each in the
+full group Z. There are at most eight representatives per D. Parseval,
+Cauchy-Schwarz and (3) imply at distinct even times
+
+  |Tr[product_i(F_i K^(d_i))]/Tr K^n|
+                      <= product_i (sqrt(8) delta ||F_i||).            (4)
+
+All products in the left expression are ordered around the period and
+sum_i d_i=n. If one centers an arbitrary F first, its open Fourier
+coefficients have l2 norm <=||F|| for the original F. Conserved winding
+signs can retain a signal of their own. Formula (4) avoids a per-sector
+thermal normalization or any substitution of a stationary state. For
+two insertions of a single self-adjoint F with E_cen F=0 and n>=8,
+the same upper bound holds also at all integers 2<=d<=n-2: spectral
+positivity gives a log-convex sample sequence symmetric around n/2,
+whose maximum on this interval is taken at the even endpoints.
+In particular every fixed positive physical separation inside a
+fixed period is covered before taking any period limit. The estimate
+is uniform in that separation; it proves loss of the signal carried by
+these bounded operators as a shrinks, and yields no positive physical
+decay rate for states surviving in the continuum.
+
+5. A rare outcome has a large relative bias
+
+Absolute uniformity in (2) is quite different from relative accuracy
+on every exponentially rare outcome. Here this distinction can be
+proved within the actual finite Wilson vacuum. Its positive normalized
+Perron function h is invariant under W by uniqueness and positivity.
+The pointwise Perron equation h=w C_kin(w h)/lambda gives
+      h(Sx)/h(x) >= exp[-beta(B+2|S|)].                               (5)
+The w ratio costs at most beta B and each flipped spatial edge costs
+at most 2 beta in the positive kinetic convolution kernel ratio.
+This also holds under site gauge averaging by centrality.
+
+In the trivial winding sector the projection onto all + parities is
+the uniform group average of the U_S over Z/W. All its vacuum matrix
+coefficients <h,U_S h> are positive. Choose c N^3 spatial links with
+pairwise disjoint incident plaquette sets by bounded-degree packing.
+For every subset of j of these links, B=4j, and different subsets have
+different boundary classes. By (5) their coefficients are >=exp(-6 beta j).
+The probability of the all + parity record divided by its uniform
+probability in that sector is therefore at least
+      [1+exp(-6 beta)]^(c N^3),
+which tends to infinity since 6 c_G<3. This does not contradict (2):
+the uniform probability of this one record is 1/|Z/W|. In particular
+the absolute bound cannot be divided by an arbitrary sector probability
+to obtain a uniform relative source estimate.
+
+6. Remaining physics
+
+The center parity algebra has large multiplicities. For example a
+spatial plaquette trace in the adjoint representation acts by
+multiplication, commutes with every U_S, and is nonconstant. The
+estimates do not bound the connected correlations of such operators.
+Abstractly a uniform parity register in tensor product with an arbitrary
+neutral Hamiltonian has exactly uniform parity measurements on every
+low-energy state while that Hamiltonian may have spectrum accumulating
+at zero. This example only tests the implication. A mass-gap proof for
+Yang--Mills still needs an estimate on its actual neutral dynamics in
+these multiplicities and calibrated sources with nonzero physical norm.
+
+7. Constructive recovery inside the center-invariant operator algebra
+
+There is a positive consequence for arbitrary low-energy operators. Fix
+one global flux and let P=P_E in this sector. Write m=|Z/W|, p=1/m,
+Pi_x for the joint parity projections, and T_x=P Pi_x P on ran P.
+Let s^2=exp(4aE) delta^2. Fourier orthogonality for matrices gives
+  m sum_x (T_x-pP)^2 = sum_(D!=0) (P U_(S_D) P)^2 <= s^2 P.
+Possible signs from the choice of representatives cancel in these
+squares. Set D_x=T_x^(1/2)-sqrt(p)P on ran P. By scalar functional
+calculus, (sqrt(y)-sqrt(p))^2 <= (y-p)^2/p, hence sum_x D_x^2<=s^2 P.
+
+Take the polar decomposition Pi_x P=V_x sqrt(T_x). For any bounded
+operator O on the low-energy space the operator
+                   O_inv=sum_x V_x O V_x^*
+commutes with EVERY spatial center flip and has norm <=||O|| since its
+summands act on orthogonal parity subspaces. Its compression to ran P
+is sum_x sqrt(T_x) O sqrt(T_x). From sum_x T_x=P one gets exactly
+ P O_inv P-O = sum_x D_x O D_x - (Y O+O Y)/2,   Y=sum_x D_x^2.
+The norm of the first term is <=||Y|| ||O|| by row-column factorization,
+also after arbitrary matrix amplification. Thus the error is <=2s^2||O||,
+of order a^[8 kappa c_G-3+o(1)] for fixed E,P_phys. The polar
+construction is covariant under spatial translations, which permute
+the Pi_x and preserve P_E and the flux. It involves the full spectral
+projector P_E, with no proven spatial support or energy estimate on
+the commutant. In particular this representation of low-energy data
+does not decide which energies are present in ran P_E.
+
+8. All vacuum-normalized parity sources, even with singular weights
+
+For the actual Perron vacuum h in the trivial winding sector let V_h be
+the span of Fh for arbitrary functions of the full parity record. There
+is no bound on these functions, which may depend on the regulator.
+Center by the TRUE vacuum mean. For every v in V_h perpendicular to h,
+
+        ||P_E v||^2 <= 8 exp(4aE) delta^2 ||v||^2.                   (6)
+
+This is a relative bound in the true vacuum norm. In particular even
+rescaling a rare record by the inverse square root of its actual
+probability cannot produce a normalized low-energy parity excitation.
+
+To prove it use the positive operators T_x from section 7, p=1/m,
+s^2=exp(4aE) delta^2, and p_x=<h,T_x h>. For each unit u in ran P_E
+write p_x(u)=<u,T_x u>. Operator Parseval implies
+ m sum_x |p_x(u)-p|^2 <=s^2. The set J where p_x<p/2 therefore has
+uniform mass p|J|<=4s^2. For every such u its probability in J is
+ <= p|J|+sqrt(p|J|) s <=6s^2.
+For u perpendicular to h the squared projection of u onto V_h is
+ sum_(p_x>0) |<u,T_x h>|^2/p_x:
+the nonzero Pi_x h are an orthogonal spanning set. On J each term
+is <=p_x(u) by Cauchy-Schwarz for the positive T_x. On its complement
+the sum is <=2m sum_x |<u,(T_x-pP)h>|^2 <=2s^2. The bound for all
+such u gives (6) by Hilbert space duality. The proof also works with
+any fixed unit input in a low-energy flux sector in place of h and
+its orthogonal complement inside the band.
+
+For a unit v as in (6) and physical t>0, the vacuum transfer satisfies
+ <v,exp(-tH)v> <= 8 exp(4aE) delta^2 + exp(-tE).
+For instance take E=a^(-1/2) in the fixed physical units and then the
+mesh limit. This kills every such normalized excitation at fixed
+positive time, uniformly in v. These are statements about the actual
+finite-spatial-regulator Hamiltonians and their positive Perron states.
+Section 4 gives the separate direct statement at the original thermal
+circumferences for bounded insertions. A transfer of (6) to arbitrary
+singular sources in a mesh-first thermal norm is not needed for (2)-(4)
+and has not been established here.
+
+There is a precise ordered-period extension with its remaining error
+explicit. On the Hilbert space of Hilbert-Schmidt matrices set
+Omega=exp(-naH/2)/sqrt(Tr exp(-naH)), with Delta=H_left-H_right.
+For any F in the parity algebra and a right energy budget D>=0,
+
+ ||1_(0,E](Delta) F Omega||^2
+ <= 8 exp(4a(D+E)) delta^2 ||F Omega||^2
+      + ||1_(D,infinity)(H_right) F Omega||^2.                       (7)
+
+Both terms use the original thermal norm, and F may depend on the
+regulator without a uniform amplitude bound. Indeed split on the right
+projection, which commutes with left F and with Delta, and then on
+the conserved flux. In the piece H_right<=D with nonzero trace take
+as the input the normalized projected Omega. It is also supported on
+H_left<=D and lies in the Delta=0 subspace. The remaining range
+0<Delta<=E and H_right<=D lies in H_left<=D+E and is perpendicular to
+this input. Repeat the preceding projection argument with P_(D+E) on
+the left tensored with the identity on the right. The operator estimates
+and scalar bad-set bound are unchanged. The component of F parallel to
+that restricted input is killed because Delta>0. Summing the orthogonal
+right pieces gives (7). Removing the last term for singular physical
+sources would require a bound on their own right-energy tails at
+the given circumference.

@@ -1,0 +1,166 @@
+Neutral vacuum excitation energies of a spatial Wilson rectangle
+19 November 2026
+
+Let H_b be the true neutral Hamiltonian on the matched spatial Wilson
+torus, normalized by its vacuum Omega_b and one tick M_b=exp(-a H_b).
+Here b is the coupling, comparable to log(1/a). Fix u>0. Let X_b be
+the real half-trace of a 1 by floor(ub) rectangle in a SPATIAL slice.
+Set v_b=(X_b-<Omega_b,X_b Omega_b>)Omega_b and
+
+      F_b(R)=<v_b,M_b^R v_b>,     sigma_b(D)=||1_D(a H_b) v_b||^2.
+
+The local analytical inputs are the stationary Wilson curvature Ward
+estimates of LocalMagneticWilsonAlgebraInEverySlowState.txt, sections
+1-3, in the constant Perron input. The color transfer calculations
+are in ColorMixingForSimultaneousWilsonRectangles.txt, sections 2-5,
+and TwoSimultaneousWilsonDipolesAndTheirSpatialTail.txt. All limits
+here first use the vacuum at each finite spatial regulator. No prior
+uniform lower bound on a physical excited energy is an input.
+
+1. Sending the time circumference to infinity at fixed mesh
+
+Keep the physical time axis t, and call the long spatial side of X_b
+the x direction. Use finite four-dimensional tori with periods N for
+the three spatial coordinates and q for t, where q is an arbitrarily
+large even multiple of N. At fixed b,N, vacuum expectations of each
+bounded observable on finitely many time slices are limits of these
+periodic expectations as q increases. Indeed the unmarked transfer
+on the rest of the t circle converges in trace norm, after dividing
+by its Perron value to that power, to the vacuum projection. This
+follows from simplicity of the positive-kernel vacuum and summability
+of a fixed positive transfer power. In particular the two rectangles
+separated by R in t give F_b(R) after subtraction and this limit.
+
+Read the SAME finite integral with x as transfer axis. The two
+rectangles are now simultaneous static dipoles separated by R.
+The x circumference is N, with N/b tending to infinity regardless of q.
+In section 5 of the color-mixing note the only volume-dependent inputs
+are (i) the local price means, bounding the bad-tick fraction by
+Markov's inequality and iterated conditional expectation, and (ii)
+the short-strip rooted moments. The Fisher estimate at good pairs of
+cuts is a local deterministic estimate. The compensated moment and
+Jensen argument uses the actual x-transfer and its own circumference N.
+There is no required upper bound on the transverse extent q.
+
+In applying (i) and (ii), choose q after fixing b. Every locally
+tested face, open path transport used in a contracted Ward moment,
+and product of finitely many links is bounded at this fixed cutoff.
+Component moments can also be Haar-averaged at their common root.
+Choose q so large that the required finite list of those local
+moments, the single loop readings, and the two-loop readings agree
+with their true t-vacuum values within any prescribed tolerance.
+Lattice translations remove the origin of the patch from this list.
+The Ward and plaquette-price bounds for the vacuum control all orientations in
+these patches. Their estimates follow by summing the errors on all
+24 faces in each cell, and do not assume permutation symmetry of a
+rectangular torus. For growing, finite-at-each-b stencils one can
+choose the tolerance smaller than any of the finite coefficient and
+counting factors. This selection only implements the exact fixed-b
+Perron limit. It needs no estimate on its rate as b increases.
+
+The matched-circle calculation can now be applied on these finite
+tori, with the transferred local estimates, and gives in the true
+vacuum, at each integer R>=1,
+
+   F_b(R) -> c(R,u)=[exp(-u A_R)]_ss-exp(-u),
+   F_b(0) -> c(0,u)=(1+3 exp(-4u/3))/4-exp(-u).
+
+Here A_R is the explicit two-by-two matrix in (2) of the dipole-tail
+note. The coincident value uses the spin-one character of the same loop.
+The positive measure (10) there therefore describes sigma_b directly:
+all moments of exp(-a H_b) converge, including total mass, and compact
+moment uniqueness applies. These are vacuum excitation energies at
+each cutoff. Thermal transitions between two excited states have been
+eliminated before the mesh limit.
+
+2. A window of physical energies, and the scale of the states it selects
+
+Write K(u)>0 for the constant in (7) of the dipole-tail note. Whenever
+D_b->infinity, a D_b->0, and for every fixed y>0 one has
+
+          D_b^6 F_b(floor(y D_b)) -> K(u) y^(-6),                 (1)
+
+the following assertions follow for the actual neutral vacuum spectrum.
+There always exists a sufficiently slowly growing D_b satisfying (1)
+by the fixed-R result and its R^(-6) asymptotic. For prescribed
+scales the error in the original Wilson moment must be o(D_b^(-6)).
+The uniform growing-patch estimate in section 7 of the dipole-tail
+note gives (1) with D_b=b^(1/10000), also along slower diverging D_b.
+The finite list/Perron argument in section 1 applies to these stencils.
+
+For each z>0,
+
+   D_b^6 ||1_(0,z/(a D_b)](H_b) v_b||^2 -> K(u) z^6/720.         (2)
+
+Indeed give the pushforward of D_b^6 sigma_b under x=D_b a E the
+extra weight exp(-x). Its moments in exp(-x) tend to
+K(u)/(1+k)^6 for integers k>=0, by (1) and monotonicity between
+successive integer times. These are the moments of the finite
+measure K(u) exp(-x) x^5 dx/120. The limiting law has no atom
+at the endpoints of [0,z], and the exponential weight may be removed
+on this compact interval. Centering removed the exact vacuum atom.
+
+There is also a normalized state with this energy distribution.
+Let w_b=M_b^(D_b/2) v_b / sqrt(F_b(D_b)), using spectral calculus for
+nonintegral times. Under w_b the observable a D_b H_b converges in law
+to the gamma density exp(-x) x^5/120 on x>=0. All its moments converge:
+for any 0<theta<1 the expectation of exp(theta x) stays bounded by
+(1) applied at 1-theta. Thus its mean and variance both tend to 6.
+For example, the effective energy measured from adjacent true-vacuum
+correlations satisfies
+
+    D_b log(F_b(D_b)/F_b(D_b+1)) -> 6.
+
+This follows by integrating D_b(1-exp(-x/D_b)) under w_b, using its
+uniformly bounded second moment, and using -log(1-s)~s. The physical
+effective energy consequently grows as 6/(a D_b).
+
+3. What this implies at fixed physical time
+
+For each fixed physical ceiling E_* and each fixed t>0,
+
+   D_b^6 ||1_(0,E_*](H_b) v_b||^2 -> 0,
+   D_b^6 <v_b,exp(-t H_b) v_b> -> 0.                             (3)
+
+For the first limit dominate by (2) at any fixed z>0, then send z
+to zero. For the second dominate by F_b(y D_b) at any fixed y>0,
+then let y increase. Both bounds extend to vacuum sources obtained
+by linear combinations of spatial translates with sum of absolute
+coefficients bounded uniformly, by translation invariance and the
+triangle inequality on the projected or time-prepared vectors.
+
+One relative estimate survives even when the physical preparation
+has made the signal arbitrarily small. Take any r_b tending to
+infinity and prepare the source for a total correlation time
+T_b=(1+r_b)a D_b. This includes every fixed T_b=t>0 on the fine tail.
+Under the normalized state exp(-T_b H_b/2)v_b divided by its norm,
+every positive integer moment of a D_b H_b tends to zero. Furthermore
+
+   (1/r_b) log[<v_b,exp(-T_b H_b)v_b>/F_b(D_b)] -> 0.            (4)
+
+To see both assertions, start in the probability distribution of
+x=a D_b H_b under w_b in section 2. Its mass on [0,delta/2] is
+at least c_delta>0 eventually, for every fixed delta>0, by the
+gamma limit. Further preparation tilts by exp(-r_b x). Its
+normalizer is between c_delta exp(-r_b delta/2) and 1. This gives
+(4) on sending delta to zero. For any integer k>=1, split the
+tilted kth moment at delta. Its two contributions are bounded by
+delta^k and c_delta^(-1) exp(-r_b delta/2) times the untilted kth
+moment, which stays bounded. These conclusions apply to arbitrarily
+late cutoff-dependent preparations for this source.
+
+Equation (3) is an absolute suppression of the shrinking loop's
+weight at finite energy. A physical gap would exclude the entire
+interval (0,m) for a common m>0 in the continuum neutral Hilbert
+space. Even for this source the upper bound on the mean energy after
+late preparation is o(1/(a D_b)). A uniform positive lower bound on
+its decay rate in physical units remains undetermined.
+
+To check the scale issue, shift the limiting positive dimensionless
+spectral measure by a m for any fixed m>=0. Its R-tick transform is
+exp(-a m R)c(R,u). For every fixed y in (1) the extra factor tends
+to one, while the finite-cutoff physical support starts at m.
+This example tests the information in these observables only.
+Distinguishing such thresholds through the original Wilson action
+requires estimates on physical times of order 1/a in ticks, with a
+relative normalization that also survives at those times.

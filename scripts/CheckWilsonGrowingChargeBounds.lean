@@ -1,0 +1,35 @@
+import UnifiedTheory.Audit.WilsonGrowingChargeBounds
+
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.weighted_pair
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.double_center
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.mixed_residual
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.square_lip
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.absorb_pair
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.chord_norm
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.tilted_force
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.low_tilt_exponents
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.force_scale
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.curvature_absorb
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.weight_error
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.smaller_weight
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.cross_square
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.divergence_test
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.localized_cost
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.radial_remainder
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.charge_trace
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.final_step
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.log_coefficient
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.rank_obstruction
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.floor_normalization
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.mass_absorption
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.shell_contraction
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.shell_factor
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.shell_iteration
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.radial_interpolation
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.quarter_power_coefficient
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.double_cutoff
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.density_absorb
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.density_rescale
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.endpoint_match
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.response_deficit
+#print axioms UnifiedTheory.Audit.WilsonGrowingChargeBounds.retained_coefficient

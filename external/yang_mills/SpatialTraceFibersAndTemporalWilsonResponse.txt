@@ -1,0 +1,237 @@
+The spatial trace obstruction and exactly what the next time slice adds
+19 November 2026. Homogeneous finite SU(2) Wilson theory; physical gap open.
+
+1. The spatial ambiguity occurs in the actual law
+
+Freeze a spatial cut except for the n=N^2 direction-1 links crossing
+one coordinate seam of an N^3 torus, N>=3. Call the free links q_x.
+Only the two families of 12- and 13-plaquettes crossing that seam
+can change. Thus ALL spatial Wilson plaquette traces on the cut amount,
+on the free manifold SU(2)^n, to constants and a real-analytic map
+F:SU(2)^n -> R^(2n). For each fixed exterior let r be its maximal
+rank. Except on a Haar-null set its rank is r: choose any nonzero
+maximal minor using the global left-invariant frame, and use the
+zero-set theorem for analytic functions on a connected manifold.
+If r=0 the assertion is immediate. The constant-rank theorem gives
+a local fiber of dimension 3n-r>=n through each such point. This
+applies to the actual finite-regulator Wilson cut, whose law has a
+positive density, and to a cut weighted by any square-integrable
+wavefunction. The dimension statement is purely spatial.
+
+These directions can be read by center-neutral winding observables.
+The graph outside the seam is connected. Almost surely two fixed
+contractible exterior loop holonomies based at a common root have
+nonparallel imaginary parts, by choosing loops with private edges
+and using absolute continuity. Those parts and their cross product
+give an orthonormal color frame by Gram--Schmidt. For each crossing
+edge x, close it to a based winding loop L_x using fixed exterior
+paths on both ends. In the exterior frame the nine entries of
+Ad(L_x) are gauge invariant, and remain unchanged by an electric
+center sign. At fixed exterior these matrices give an immersion
+of SU(2)^n (independent adjoint rotations with finite sign fibers).
+Consequently every nonzero spatial trace-invisible tangent changes
+at least one of these neutral winding coordinates. The example
+with a common twist in TangentialWilsonCoercivityOnEverySpatialSeam.txt
+is explicit, but rank loss for general site-dependent twists requires
+no exceptional configurations.
+
+There is a strict, finite-cut consequence for conditional variance.
+Write R_x for these nine-component adjoint matrices and Y for the
+off-seam spatial links together with all spatial plaquette traces.
+Then sum_(x,i,j) Var((R_x)_ij | Y)>0 almost surely for each finite
+b,N under the ordinary Wilson cut law. In constant-rank coordinates
+on a regular patch the measure has positive density; for almost
+every observed value its conditional measure on the remaining open
+fiber coordinates has positive density there. The immersion cannot
+be constant on any such patch. A countable patch cover gives the
+claim after disintegration over the exterior. Strict positivity of
+this finite sum gives neither a cutoff-uniform lower bound nor a
+bound on a heat-prepared state for the larger spacetime record.
+
+2. Temporal plaquettes can remove the entire tangent kernel
+
+Keep all other spacetime links fixed. For each free edge take the
+two 14-plaquette traces immediately in the past and future and the
+forward 12-plaquette trace at its cut. The map of these 3n numbers
+from the 3n seam variables has invertible differential almost surely
+in the joint Wilson law. Use distinct neighboring time slices (e.g.
+a slab with the cut strictly interior, or time period >=3). The
+claim is local in the seam variables, not global injectivity.
+
+To prove it exhibit a nonzero analytic determinant. Put all central
+q_x=1, and their neighboring-time copies exp(theta i), exp(theta j),
+respectively, with temporal connectors one and sin(theta) nonzero.
+The two temporal rows at x are nonzero multiples of the i and j
+components of its left tangent xi_x. In direction 2 on the lower
+and upper seam planes put L=exp(pi j/4), V=exp(theta k)L, respectively.
+The spatial face has trace Re(q_x V q_(x+2)^(-1) L^(-1)), whose
+differential is
+   -Im(V L^(-1)) dot xi_x + Im(L^(-1) V) dot xi_(x+2).
+The first coefficient is along k, the second along i up to sign.
+After the temporal rows vanish, this gives -sin(theta) (xi_x)_k
+at every x. Thus the joint differential has zero kernel. Its
+determinant is analytic in all spacetime links and is nonzero at
+this configuration. The Haar-null exceptional set is also null in
+the original joint Wilson law. This argument alone has no useful
+uniform lower bound on the smallest singular value.
+
+3. An annealed bound for physical cut-dependent perturbations
+
+There is a uniform quantitative replacement when the perturbation
+is prepared on the central cut. For any central-cut measurable
+left tangent field xi_e on its spatial links (including just a seam),
+let W_e be the normalized real trace of the forward temporal face
+containing e. Then in the true stationary path,
+
+ E[sum_e |d_xi W_e|^2 | central spatial cut]
+                      >= c/(1+b) sum_e |xi_e|^2 .                 (1)
+
+No translations, gauge fixing, eigenfunction bounds or spatial-volume
+factor are needed. Each W_e contains just one spatial link of this cut.
+Condition for that row on all links except the spatial copy of e one
+tick later. Its full six-staple conditional law has density
+exp(H dot q)/Z(|H|), |H|<=6b. Left/right multiplication and inversion
+give that same class for the based temporal plaquette P. In the based
+frame d_xi W_e=-Im P dot xi_e. The other conditioned links determine
+xi_e, so an ordinary one-dimensional second moment suffices.
+
+For completeness let m(h) be the mean component of q along H at
+h=|H|. By spherical symmetry and integration by parts in the axial
+coordinate t with Haar density proportional to sqrt(1-t^2), the
+second moment in any perpendicular unit direction is m(h)/h.
+At h=0 this is 1/4. The axial second moment is at least 1/4:
+under Haar weighted by cosh(h t), t^2 and cosh(h t) increase
+together as functions of |t|. Also m'(h)=Var_h(t)>=0 and m(1)>0.
+Continuity on [0,1] and monotonicity on [1,infinity) therefore
+bound the smallest eigenvalue of E[q q^T] below by c/(1+h).
+Apply this to the fixed four-vector (0,xi_e), then take the tower
+of conditional expectations and sum. Distinct rows need not be
+independent. The finite-volume stationary law has the stated local
+six-staple conditional by taking a time buffer around the tested
+face; Dirichlet outer cuts sufficiently far away work as well.
+
+Multiplying (1) by |psi(central cut)|^2 preserves it for arbitrary
+square-integrable cut states and bounded xi (then truncate for the
+general nonnegative estimate). Thus the many genuine static null
+directions are seen by next-time Wilson traces if they are chosen
+from cut data before the temporal noise is observed. This controls
+the derivative of an observation, not the variance of a singlet
+wavefunction along the deformations. A uniform implication from
+that physical Dirichlet form to decay of the centered transfer is
+still needed for a mass gap.
+
+4. Detection through a whole physical slab, including pinned endpoints
+
+Fix any rule that at cut t chooses xi(t) from the revealed past and
+present, with sum_e |xi_e(t)|^2=1. In particular it can depend on an
+individual late heat state via its normalized spatial gradient
+wherever that gradient is nonzero. For a k-tick Wilson bridge with
+arbitrary endpoint fields, the first k-1 forward steps obey
+
+ Pr( sum_(t<k-1) sum_e |d_(xi(t)) W_(t,e)|^2
+              < c (k-1)/(1+b) | endpoints ) <= exp[-c'(k-1)].   (2)
+
+Constants are independent of spatial volume, endpoints, the rule,
+and b>=1. The rule must be fixed before each next step's links are
+read. This statement does not take a pathwise infimum over rules
+chosen after seeing the entire future. In each summand the derivative
+varies only the central cut of that step, holding its future copy
+and temporal connectors fixed. Simultaneously moving both ends of
+every face would introduce additional terms.
+
+For the proof, any fixed scalar component t of a spherical von
+Mises--Fisher quaternion has density at most C sqrt(1+h) on |t|<=1/4,
+h=|H|. The Haar marginal there is proportional to sqrt(1-t^2).
+The angular factor on the remaining two-sphere is sinh(s)/s,
+s=|H_perp| sqrt(1-t^2), times exp(H_parallel t). If |H_perp|>=h/2,
+use sinh(s)/s<=C exp(s)/(1+s) and Z(h)>=c exp(h)/(1+h)^(3/2).
+Otherwise |H_parallel t|+s<=3h/4 and the same result follows.
+Thus the chance of a directional derivative of size less than
+eta |xi_e|/sqrt(1+b) is <=1/8 for a suitable fixed eta>0 and any
+nonzero xi_e. The future private link is integrated with the same
+six-staple law even on a bridge with both outer cuts pinned, provided
+its own slice is strictly interior. Conditioning on all the other
+links first, and then on the past, proves that single-row bound.
+
+Weight each nonzero row by |xi_e|^2. The conditional mean total
+weight of failed rows is <=1/8, so the chance it exceeds 1/2 is
+<=1/4, with no need for independence across the spatial lattice.
+On each successful tick the squared response sum is at least
+eta^2/[2(1+b)]. Conditional success probability is always >=3/4.
+Indeed for its indicator I, E[2^(-I)|past,endpoints]<=5/8.
+Iteration and Markov imply
+ Pr(sum I<(k-1)/2 | endpoints)<=(5 sqrt(2)/8)^(k-1).
+This gives (2), and kernel domination bounds the normalized transfer
+norm of the exceptional histories by the same right-hand side.
+The exceptional norm is superpolynomial in the cutoff at k~t_phys/a
+for any fixed positive physical duration. This establishes temporal
+response for a specified candidate state across a physical slab,
+while leaving its gradient size relative to its norm unknown.
+
+5. What if every time slice is allowed to move simultaneously?
+
+Even observing the entire array of elementary space AND time face
+traces in a pinned bridge leaves extensive physical ambiguity. Let
+V=N^3 and keep k>=2 time steps. Pin both outside spatial cuts and
+use gauge transformations equal to identity there. At each spatial
+site use the k-1 interior vertex gauges to set its first k-1 temporal
+links to one. This is an exact Haar gauge fixing. Free variables are
+the 3(k-1)V interior spatial links and V last temporal transports.
+Their manifold has dimension (9k-6)V. The only variable real trace
+readings are the 3(k-1)V interior spatial faces and 3kV temporal
+faces. The analytic map to ALL those readings thus has a regular
+fiber of dimension at least
+
+              (9k-6)V - (6k-3)V = 3(k-1)V                       (3)
+
+through almost every path under the actual pinned Wilson bridge.
+Use the same constant-rank and positive-density argument as in
+part 1 on the gauge-fixed compact manifold. If changes of outer
+frame preserving pinned data are also quotiented, each connected
+outer spatial graph has stabilizer dimension at most three, at
+most six additional dimensions in total; for generic boundary
+fields these stabilizers are finite. On a fully periodic four-
+torus of V_4 sites the corresponding count gives at least 3V_4
+dimensions after quotienting gauge orbits: there are 12V_4 real
+link variables, 6V_4 trace readings and at most 3V_4 vertex-gauge
+dimensions. The generic gauge stabilizer is the finite center.
+
+Equation (3) is compatible with (2). Measurements sensitive to
+every preselected one-cut perturbation can still admit many joint
+variations of the whole path. The Wilson action is fixed along
+such a fiber. Its Haar volume, its dependence on endpoint data,
+and its contribution to vacuum-subtracted correlators are separate
+questions. In fact let F be the array of all the varying traces for
+fixed outer fields and let nu_0 be the pushforward of the gauge-fixed
+product Haar law. The Wilson pushforward is exactly
+ exp(-b S(w)) nu_0(dw) / int exp(-b S) dnu_0 ,
+where S includes the correct boundary weights and fixed terms.
+Its conditional measure on the remaining path variables given
+F=w is exactly the corresponding Haar disintegration, for almost
+every w and every finite b. This follows by multiplication by
+a positive function of F alone. The endpoint dependence of that
+induced measure survives the reweighting and is precisely what a
+trace-only calculation of the transfer must control. Dimension
+counting gives no low-energy eigenfunction.
+
+6. Check on the direction of the implication
+
+The scale and sign of (1) alone cannot yield the desired lower gap.
+Take a three-component Gaussian lattice field in four dimensions
+with action (b/2)[sum_(neighbors) |X_x-X_y|^2 + mu^2 sum_x |X_x|^2],
+0<mu<=1. Use a finite spatial torus and infinite time. For the
+quadratic temporal reading W=|X_(t+1,x)-X_(t,x)|^2/2, its derivative
+in a central-cut perturbation is -(X_(t+1,x)-X_(t,x)) dot xi_x.
+Conditional on all sites except X_(t+1,x) that site's covariance is
+I/[b(8+mu^2)]. The exact analogue of (1) thus holds with 1/(9b),
+uniform in mu. The conditional scalar normal density is bounded by
+C sqrt(b), independent of its mean. The same one-row small-ball
+test and conditional indicator iteration prove the analogue of (2),
+also for arbitrary pinned outer cuts and each predictable rule.
+At zero spatial momentum the Gaussian temporal
+covariance solves the scalar difference equation with characteristic
+exponent theta=arcosh(1+mu^2/2). The centered squared norm of that
+mode is a rotational singlet and its correlation decays as
+exp(-2 theta |t|) by the Gaussian fourth-moment identity. Its rate
+tends to zero with mu. This comparison isolates the extra
+long-distance singlet information that a proof for SU(2) must use.

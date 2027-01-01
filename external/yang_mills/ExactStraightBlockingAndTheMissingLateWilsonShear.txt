@@ -1,0 +1,379 @@
+Exact straight-link blocking and the surviving Wilson shear
+20 November 2026 UTC
+
+1. A gauge-symmetry test before estimating the effective action
+
+Let a gauge-invariant law with positive continuous product-Haar density
+on ordinary SU(2) links of a finite simple graph have TV influences C_ef
+(the supremum over changes of f only, with e resampled). Let W be a
+closed loop whose reading F=Re W is odd under changing the sign of
+a particular link e. Then
+
+               sum_(f != e) C_ef >= 2 |E F|.                         (1)
+
+Indeed, freeze all links except e. A center gauge transformation at
+one endpoint of e flips e and the rest of its incident star. This
+takes the conditional law of e to its negative. Test the two laws
+with the SAME function F(u,original exterior), of modulus <=1 and
+odd in u. Their TV distance is at least the absolute conditional
+mean of F. Telescoping over changed exterior links bounds it above
+by the sum of C_ef on that endpoint's star minus e. The other
+endpoint gives the same bound with a disjoint star minus e. Average
+and add to get (1). If every edge participates in a loop with
+|E F|>=w, the influence matrix has spectral radius >=2w, from
+C 1>=2w 1. No diagonal weighting improves this conclusion.
+
+Now take the unmodified isotropic Wilson law at temporal/spatial
+coupling b on a periodic four-dimensional lattice. Block by products
+of k successive links on straight coordinate lines. Use periods
+divisible by k with at least three coarse vertices per direction;
+for (1) assume a simple coarse graph (e.g. four or more per direction).
+The exact induced coarse law has a continuous positive density.
+For example use each straight product in place of one of its fine
+links by Haar invariance, then integrate away the others. A coarse
+vertex gauge transformation is induced by a fine one.
+
+The elementary plaquette price has uniform mean O(log(2+b)/b) for
+b>=1. For a direct proof, restrict every fine link in the normalized
+partition function to the ball of radius b^(-1/2) about identity.
+Each Haar volume is >=c b^(-3/2) and each plaquette price <=C/b.
+Thus -log Z(b)<=C |plaquettes| log(2+b). Convexity of log Z and
+Z(0)=1 imply b E_b S<=-log Z(b). Translation invariance covers
+every plaquette, with at most a factor six for unequal periods.
+Fill a k-square by its k^2 plaquettes: successive removal expresses
+the loop as a product of conjugates of face holonomies or inverses.
+The bi-invariant chord triangle inequality and Cauchy-Schwarz give
+1-E Re W <= k^4 max_p E(1-Re U_p). Consequently whenever
+k^4 log(2+b)/b tends to zero at large b, the exact ordinary coarse
+link influence matrix has spectral radius at least 2-o(1). A local
+positive-weight single-link Dobrushin proof cannot work at these
+blocking lengths, irrespective of how its effective action is written.
+
+2. The other extreme of the same exact blocking
+
+Retain an arbitrary finite set B of M such coarse link variables
+from the periodic grid, or from a finite window in an infinite-time
+Wilson cylinder. Retain each unoriented edge only once, with a chosen
+orientation. This uses the private-link argument already obtained in
+StraightBlockedWilsonLinksAndSourceRecovery.txt. The estimates below
+apply it to the entire time record relative to the actual heat left
+after arbitrarily long fine-state preparation. Put k>=4. Reserve the
+k-2 middle fine links of each straight segment, omitting one at either
+end. No two reserved links
+share a fine plaquette: collinear successive links do not occur on
+one plaquette, parallel lines are k spacings apart, and different
+directions can meet only near a coarse corner removed by the end
+omissions. Let R be all fine links except those reserved.
+
+Given R, the reserved links are independent. Each conditional density
+is a left translate of exp(t Re U)/Z_t on SU(2) with 0<=t<=6b. On
+degree l its Fourier matrix has operator norm <=exp(-l asinh(1/(6b)))
+by the Bessel estimate of WilsonBridgeSamplingAndTheAnisotropicTransferGap,
+section 2, applied at t (including Haar at zero). Fixed intervening
+transports have unitary Fourier matrices. For one retained segment its
+density conditional on R therefore differs uniformly from Haar by
+
+ delta=sum_(l>=1) (l+1)^2 x^l = (1+x)/(1-x)^3 - 1,
+                  x=exp[-(k-2) asinh(1/(6b))].                      (2)
+
+Here and below delta is an upper bound on the absolute density error.
+Conditional on R the segment products are independent. For delta<1
+their conditional joint density p_R with respect to product Haar nu
+obeys |p_R-1|<=epsilon=exp(M delta)-1. These conclusions use ordinary
+unfixed links, including temporal links. They apply for arbitrary
+exteriors without a saddle approximation. For the infinite-time
+finite-spatial cylinder use its gauge-invariant Wilson Gibbs law;
+equivalently take the periodic-time limit on each finite set before
+estimating the shear. Gauge-invariant two-cut correlations have the
+stationary Perron values in this limit. The conditional fine link
+law for a finite reserved set is the original local specification.
+
+The vacuum comparison on these coarse coordinates can genuinely be
+made contractive. Even conditioning on ALL OTHER coarse links in B,
+the conditional density of any one coarse link differs from Haar by
+at most delta. To see this reserve just that link's middle segment.
+All other retained variables are measurable in the complement, so the
+conditional is a mixture of such densities. Its influence from any
+single other coarse variable is <=delta by the TV triangle inequality.
+The coarse row sum is <=(M-1)delta. On a fixed physical coarse grid
+k of order 1/a and b of order log(1/a), this tends to zero. An
+increasing number M of sites is allowed when M delta ->0. With a
+time weight (3/2)^diam_time(B) multiplying that expression, the
+weighted row also tends to zero for sufficiently slow-growing windows.
+No spatial-volume-independent infinite-grid row bound at fixed cutoff
+is asserted by this finite-window estimate.
+
+3. How much of the PREPARED fine shear is actually observed
+
+Fix a real centered nonzero gauge-invariant cut source f_0 and write
+f_j=P^j f_0, G_j=||f_j||_pi^2, for the physical stationary Markov
+transfer P. Observe the fine spatial cuts at times u and u+n strictly
+between coarse time walls (neither time is a multiple of k); the two
+cuts may belong to different coarse intervals. No reserved spatial
+link lies on them. Temporal links are separate from both complete
+spatial cuts. The readings F=f_j(X_u), H=f_j(X_(u+n)) are therefore
+both R-measurable, even if each uses the whole spatial volume. Gauge
+invariance makes either a reading on the original unfixed cut.
+
+More generally, for any centered R-measurable square-integrable X
+and epsilon<1, Bayes' formula gives
+
+ ||E[X|B]||_2^2
+   = int |E[X(p_R(z)-1)]|^2 / E[p_R(z)] dnu(z)
+   <= epsilon^2/(1-epsilon) ||X||_2^2.                              (3)
+
+This is an operator estimate; it does not use a supremum bound on X.
+Applying it at both cuts and using total covariance yields
+
+ |Cov(E[F|B],E[H|B])| / G_j <= epsilon^2/(1-epsilon),
+
+ E Cov(F,H|B) / G_j
+   >= <f_j,P^n f_j>/G_j - epsilon^2/(1-epsilon).                    (4)
+
+The first term on the right is nondecreasing in j: it is the mean of
+lambda^n in the spectral distribution tilted by lambda^(2j); another
+tilt by lambda^2 has nonnegative covariance with lambda^n. Hence if
+at one earlier preparation j_0 the normalized heat for these same
+cut separations is >=c>0, the bound in (4) is >=c-o(1) simultaneously
+for all j>=j_0. A positive calibration at fixed physical times suffices
+when it passes to the same cutoff sequence. Positivity of this early
+ratio holds in both massive and massless nonzero continuum heat models.
+For a prescribed physical lag take fine n and u with both cuts offset
+as above and with that limiting lag. The denominator G_j may tend to zero.
+
+Thus, at a fixed physical grid size, exact thin-link blocking can pass
+a vacuum contraction test while the covariance conditional on the
+WHOLE observed window still carries the fine late shear. Quantitatively
+the ratio of the absolute projected covariance to the true covariance
+is <=epsilon^2/[(1-epsilon)c]. A proof based on this blocking must bound
+the conditional covariance in (4), or use other retained variables
+that preserve the fine signal. Positive true heat at a fixed lag
+alone says nothing about whether its limiting late ratio is one.
+
+There are two quantitative strengthenings. First, put D=epsilon/(1-epsilon)
+when epsilon<1. For almost every actual record z and any such pair F,H,
+|E[FH|B=z]-E[FH]| <= D E|FH-E[FH]| <=2D G_j, while
+|E[F|B=z]E[H|B=z]|<=D^2 G_j. The residual conditional covariance
+therefore agrees with the fine covariance to relative-to-G_j error
+at most 2D+D^2 for essentially every record.
+
+Second, for the averaged estimate one may replace epsilon^2/(1-epsilon)
+in (3)-(4) by
+
+                (1+4 delta^2/(1-delta))^M - 1.                       (5)
+
+In fact let p=E_R p_R. Since E X=0, Cauchy-Schwarz bounds the
+squared operator norm in (3) by E_R int (p_R-p)^2/p dnu.
+Convexity of the reciprocal makes this at most
+sup_(r,r') int p_r^2/p_r' dnu - 1. Each density is a product over M
+coordinates. For two individual densities q,q' both within delta of
+one, int q^2/q'=1+int(q-q')^2/q'<=1+4delta^2/(1-delta).
+This proves (5). The averaged obstruction therefore already holds for
+M delta^2 ->0 even when the joint uniform density error is large.
+The elementary finite-window influence sum in section 2 has the
+stronger requirement M delta ->0.
+
+4. Conditioning on the observed grid also preserves the fractional heat loss
+
+For epsilon<1 the conditional law of R given B=z has density p_R(z)/p(z)
+with respect to its original law. Put h=(1+epsilon)/(1-epsilon). The
+density lies between 1/h and h for almost every record. This comparison
+is multiplicative even for small signals and rare events. In particular
+for the two offset cuts above,
+
+   h^(-2) (1-r_j) <= E[(F-H)^2|B=z] / (2 E[F^2|B=z])
+                    <= h^2 (1-r_j),    r_j=<f_j,P^n f_j>/G_j.         (6)
+
+The identity for the unconditioned numerator is stationarity together
+with the two-point transfer formula. Both squares are nonnegative;
+apply the density comparison separately to each. Thus condition (6)
+identifies the fine heat loss, including its relative size if it goes
+to zero, on essentially every record. It supplies no independent
+lower bound for this loss.
+
+5. Why repeating the raw single-link test inside the conditioned theory fails
+
+Take any coarse grid with k>=10 and choose one fine elementary face
+well inside a coarse four-cell so that none of the fine plaquettes
+incident on its four edges touches any observed straight segment.
+Such a face can be chosen near the center of the cell, with distance
+at least two in the unused coordinates. Fix the complete coarse record
+to an arbitrary value. For any one of the four face edges the
+one-link conditional given all the other unreserved fine links is its
+ORIGINAL Wilson conditional, irrespective of that value. All terms
+of the Wilson action involving this edge are already determined by
+the other local unreserved links and its own value. The coarse event
+and the integration over private links contribute only a factor
+independent of this edge. The remaining local variables have full
+support since coarse values can be realized on the remote segments.
+The finite-cutoff densities give canonical continuous versions here.
+
+For every ordered pair of distinct edges among the four, vary just
+the other edge of the pair on that face. Set the five other staples
+of the resampled edge to unit quaternions of vanishing sum, as in
+WilsonBridgeSamplingAndTheAnisotropicTransferGap, section 6. The
+conditional laws realized by opposite values of the variable edge
+have densities proportional to exp(plus/minus b Re U). This uses
+only exterior assignments local to the chosen fine face. Thus the
+four-by-four principal influence matrix of the conditioned fine law
+dominates entrywise d(b) times the matrix with ones off the diagonal.
+Its spectral radius, and hence that of the full influence matrix,
+is >=3d(b), uniformly in the recorded coarse field.
+
+In particular 3d(b)>1 for every b>=1. To check the endpoint, for Haar
+x=Re U use E|x|=4/(3pi), E x^2=1/4, and cosh(x)<=1+x^2(cosh(1)-1)
+from its series. Since cosh(1)<2, 3d(1)>16/(5pi)>1. Monotonicity in
+b was proved in the companion note; d(b)->1 by concentration.
+
+Consequently the exact straight coarse law can have arbitrarily small
+influence while, on every coarse record, just four remaining links
+already violate the single-link contraction criterion in every choice
+of positive weights. The obstruction applies to the criterion based
+on worst-case single-link changes. An averaged dynamical estimate,
+larger resampling regions, or a different observation can behave
+differently. The estimate (6) specifies the physical loss that an
+alternative residual calculation would have to control.
+
+6. An obstruction even to arbitrarily large raw cubical update blocks
+
+Leave every fine variable in the state space. On a periodic fine
+four-dimensional lattice partition the vertices into H^4 cubes of
+side H>=2. Assign every positively oriented fine link to the cube of
+its tail. Suppose there are at least three cubes per direction and
+let C_AB be the worst-case conditional TV influence of changing
+the entire raw link block B when resampling block A. Write
+w=min_p E Re U_p. For EACH of A's eight neighboring cubes B,
+
+                         C_AB >= w.                                  (7)
+
+Thus the spectral radius of this block influence matrix is at least
+8w >= 8(1-C log(2+b)/b) for the isotropic Wilson law, independently
+of H. In particular making these updates of fixed positive physical
+side, or even larger, does not restore a positive-weight contraction
+criterion on the raw cube arrays.
+
+For the lower face in direction i choose a vertex v at the first
+i-coordinate of A with each other coordinate strictly above the
+first coordinate of its own cell. The only link in its star assigned
+outside A is the incoming i-link, which belongs to B=A-i. Choose
+an elementary plaquette using that link and a transverse link going
+out of v. For the upper face use the first vertex v across the face,
+in B=A+i, with transverse coordinates as before. Now the incoming
+i-link is in A and every other incident link is in B. In either
+case a center gauge at v changes ONLY block B in the exterior of A.
+On the inside it flips an odd number (one) of the two incident
+plaquette edges; the rest of the plaquette is held fixed by this
+inside-only operation. For each fixed exterior, compare the block-A
+conditional with its pushforward by the inside flip. Test against the
+same plaquette reading with its ORIGINAL exterior frozen. This gives
+TV at least the absolute value of the conditional plaquette mean.
+The supremum dominates the absolute unconditional mean. Different
+neighbors can use different plaquettes and exterior assignments;
+that is allowed in the definition of C_AB. Summing the eight distinct
+entries proves (7). The mean estimate is from section 1.
+
+This conclusion survives the long straight-grid conditioning of
+sections 2-5, for example on a finite torus tiled by the same cubes
+with H=k>=10, M delta ->0. Choose transverse coordinates near the
+middle of each face, so that the gauge star and chosen plaquette are
+disjoint from every observed segment and every private link. The
+conditional law of the unreserved variables given the whole grid
+retains this local gauge symmetry. Uniform density comparison from
+section 4 gives E[1-Re U_p|B_grid=z]<=h E[1-Re U_p] for these faces.
+For each coarse record with this comparison the conditioned cube
+influence matrix consequently has radius >=8(1-h C log(2+b)/b).
+Averaging over gauge frames before measuring the conditional distance,
+using overlapping updates, or using a source-dependent average would
+change the tested criterion. The raw-cube obstruction provides no
+lower or upper bound on the physical Yang-Mills mass itself.
+
+Removing the center alone does not cure (7). There is a continuous
+gauge version valid for any compact link group K. At the same vertex v,
+use an arbitrary gauge rotation h in K. For the chosen plaquette
+exactly one of its two incident edges is changed by the INSIDE part
+of this rotation. With the exterior frozen, Haar averaging h sends
+the plaquette product to normalized Haar on K, for every choice of
+the interior links (left/right multiplication and inversion preserve
+Haar). The paired full transformation still changes only B in the
+exterior. Testing with the indicator of an arbitrary measurable set
+D of plaquette products and integrating the TV bound over h and the
+original exterior gives
+
+              C_AB >= || law(U_p) - Haar_K ||_TV.                    (8)
+
+This applies also to the ADJOINT link pushforward of the Wilson law,
+with K=SO(3), where the discrete center signs have already disappeared.
+The fundamental price estimate implies concentration of Ad(U_p) at
+identity, by continuity of Ad. For every fixed identity neighborhood
+D this gives probability tending to one, while Haar_SO(3)(D) can be
+made arbitrarily small. Therefore each of the eight raw adjoint block
+influences tends to one as well. The same reasoning applies to the
+conditioned model above at vertices where full local gauge symmetry
+survives and the conditional plaquette defects tend uniformly to zero.
+By contrast, a test of the interior block invariant under its own gauge
+rotations at v has exactly the same expectation in the two conditional
+laws used here. A comparison on such a quotient would have to recover
+the relative boundary frame information used by crossing observables.
+
+7. How much information the boundary gauge quotient drops
+
+There is a gauge-invariant diagnostic for replacing that information.
+Write A for the full raw links of one cube and E for its exterior.
+Let O_A and O_E denote their two separate gauge orbits under vertex
+rotations, including boundary vertices. These orbit variables retain
+all gauge-invariant measurements in each part individually. For
+sufficiently large H choose m>=cH^3 separated elementary plaquettes
+on a common three-dimensional interface. Use the upper-face geometry
+of section 6 and choose the crossing vertices v on a transverse
+subgrid of stride three, staying away from the edges of the interface.
+No other selected crossing vertex then belongs to that plaquette.
+On the ordinary isotropic Wilson torus,
+
+ I(A;E | O_A,O_E) >= m [(3/2) log(b/log(2+b)) - C],   b>=2.          (9)
+
+I is conditional mutual information in nats, averaged over the two
+orbit variables. This is an estimate on boundary gluing at one cut
+and contains no large-time decay claim.
+
+Proof. At fixed joint orbit data o, the conditional marginals on A
+and E are separately invariant under gauge rotations restricted to
+their respective links. Indeed a global gauge rotation preserves o
+and the Wilson law. Alternatively use compact group averaging and
+disintegration; on each compact orbit the invariant probability is
+unique. Compare the true conditional joint law with the product of
+these two conditional marginals. In the product law rotate A alone
+by independent Haar vertex gauges at the m selected vertices, leaving
+E fixed. This preserves that product law. On each chosen plaquette
+exactly one factor receives a Haar matrix; no other selected vertex
+touches it. Conditional on the arrays before these independent
+rotations, the m products are therefore independent Haar group
+variables. This is valid for every joint orbit fiber where the
+disintegration is defined.
+
+For any s>=1 use the relative-entropy variational inequality with
+test -s sum_j (1-Re U_(p_j)) on each fiber. Under the comparison
+product measure its exponential integral is Z_H(s)^m, where
+Z_H(s)=int exp[-s(1-Re U)] dHaar <= C_1 s^(-3/2). The last bound
+follows from the Haar density of x=1-Re U, proportional to
+sqrt(x(2-x)) on [0,2]. Averaging the inequality over the orbit data
+gives I>= -s sum_j E[1-Re U_(p_j)] - m log Z_H(s). Use the fine
+Wilson mean price bound from section 1 and s=b/log(2+b) to get (9).
+If desired the same test in the adjoint group uses the price
+1-Tr(Ad U)/3=(4/3)(1-(Re U)^2) <= (8/3)(1-Re U); the two central
+preimages of the identity have the same three-dimensional Haar
+small-ball scaling. The same asymptotic lower bound follows for the
+raw adjoint arrays and their separate intrinsic orbit variables.
+
+Thus complete separate gauge-invariant block descriptions do allow
+a comparison immune to the center-flip test, but sampling their
+boundary frames independently destroys the measured small plaquette
+defects. A gluing law restoring those shared frames has a growing
+conditional relative entropy already on one interface. A positive
+mass could coexist with this short-distance boundary cost.
+
+The small-loop and long-segment tests concern different blocking
+lengths. The intermediate regime is not excluded by (1)-(2).
+Nor is a Wilson RG using smeared
+fields or accompanying source-dependent terms covered merely by
+identifying its coarse lattice spacing with k. The full continuum
+mass bound remains open.

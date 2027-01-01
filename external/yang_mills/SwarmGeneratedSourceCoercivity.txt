@@ -1,0 +1,320 @@
+GENERATED PHYSICAL SOURCES DO CONTAIN A LOWER AUXILIARY CHANNEL
+2026-11-16. Fifteenth swarm round, noncommuting-sources branch.
+Construction granted. Physical continuum Yang--Mills gap UNPROVED.
+
+1. The actual question and two results
+
+Use the ORIGINAL product-kinetic Wilson path law on a spatial n^3 torus
+and W periodic time slices, n,W>=4. There are b=3n^3 links per slice and
+M=bW quaternion variables. With normalized product Haar dU,
+
+ rho_beta(U)=Z_beta^-1 exp(beta V(U)),
+ V=sum_(spatial faces) Re U_p+sum_(temporal bonds) Re(U_e(t)U_e(t+1)^-1).
+
+There are 2M terms, so |V|<=2M. Let Q_i be the ACTUAL conditional
+expectation resampling link i, P_i=I-Q_i, and H=sum_i P_i. This H is
+an auxiliary conditional-refresh sum, not the physical Hamiltonian.
+Static spatial gauge transformations act identically at all times;
+their invariant space is G0. They commute with every Q_i and H.
+
+Let K_phys be the smallest closed subspace invariant under every Q_i
+and containing every bounded gauge-invariant function of a complete
+single time slice, including1. Because Q_i are self-adjoint, K_phys
+is reducing. Equivalently it is the closure of finite linear sums of
+Q-words applied to those slice functions. No multiplication closure
+or equality K_phys=G0 is assumed.
+
+We prove two statements in the actual continuous law.
+
+(a) At beta=0, gap(H|K_phys excluding1)=4. For every fixed finite
+    lattice and all sufficiently small beta>0, an explicit generated
+    source instead has Rayleigh quotient at most2. In fact
+
+ 2-M tanh(3beta) <= gap(H|K_phys excluding1) <=2,             (1)
+
+    whenever 0<beta<=1/[32(18M^2+1024)]. Thus the restricted gap
+    tends to2 as beta decreases to0, although its value AT0 is4.
+    A physical plaquette generates this lower channel at amplitude
+    beta^2. Normalizing a nonzero generated vector removes that small
+    amplitude; it cannot justify excluding the channel.
+
+(b) The orthogonal complement of K_phys has an exact observation
+    characterization. A finite, all-beta, original-law bound implies
+    that every static-invariant spectral band below
+
+ c_invisible = W exp[-4beta(2b+6)]/[b(W-1)^2]                (2)
+
+    is already contained in K_phys. This bound is small and loses
+    uniformity as the temporal extent or spatial area grows. It is
+    useful precisely because it displays the estimate needed to
+    make source restriction improve a low-energy proof.
+
+Neither result asserts a physical mass or a uniform continuum bound.
+The positive-beta example is a fixed-volume strong-coupling statement.
+It strengthens the previous finite center-valued example: the newly
+generated lower channel is established here in continuous SU2 with
+all original interactions and conditional normalizers retained.
+
+2. Exact complement and an original-law observation inequality
+
+Let T_t be conditional expectation onto the COMPLETE configuration at
+time t under rho_beta. On G0 its range consists of genuine physical
+gauge-invariant slice functions: covariance of the conditional law
+under the static group gives this assertion without a gauge choice.
+Therefore, for psi in G0,
+
+ psi in K_phys^perp iff T_t Q_word psi=0
+                     for every t and every finite word.   (3)
+
+Proof: inner products with a slice function can be computed after T_t.
+Move the Q-word to the other side by taking its reversed adjoint word.
+All finite words occur in the definition of K_phys, proving both
+directions. Bounded slice functions are dense in the slice L2 space.
+
+There is also an exact Haar-density formulation. Put z=rho_beta psi;
+write E_i^0 for Haar integration of coordinate i and M_t^0 for Haar
+integration of all coordinates outside slice t. Define
+
+ kappa_i=rho_beta/(E_i^0 rho_beta),
+ R_i z=kappa_i E_i^0 z.
+
+Then rho_beta Q_i psi=R_i z, and(3) becomes
+
+                 M_t^0 R_word z=0 for all t,words.         (4)
+
+These are normalized conditional operators, not multiplication by
+arbitrary exterior cutoffs. For example, E_i^0 z=0 for every i gives
+Q_i psi=0 and Hpsi=Mpsi. When psi is static invariant and its slice
+observations vanish, this constructs missing HIGH-energy directions.
+It does not characterize all missing directions.
+
+For a quantitative low-energy statement let H_out(t)=sum_(i not at t)P_i.
+Suppose the actual conditional law with slice t fixed has gap at least
+gamma_t, uniformly in that slice. The exact direct-integral inequality
+is H_out(t)>=gamma_t(I-T_t). Since each P_i occurs W-1 times,
+
+ (W-1)H >= sum_t gamma_t(I-T_t).                          (5)
+
+For psi in the static spectral band H<=lambda, this gives
+
+ sum_t gamma_t ||T_t psi||^2
+ >=[sum_t gamma_t-(W-1)lambda]||psi||^2.                  (6)
+
+On K_phys^perp all T_t psi vanish. Thus H on that complement has gap
+at least (sum_t gamma_t)/(W-1), and the static band strictly below
+this threshold lies inside K_phys. This is an observation theorem,
+not an assumption of a global physical gap or a finite-dimensional
+cyclicity argument.
+
+Here gamma_t can be bounded in the actual Wilson law. Removing slice
+t opens the temporal circle into W-1 free slices with two fixed walls.
+Order these slices in time, and their spatial links arbitrarily. At
+any prefix cut there are at most b temporal crossing bonds: at a cut
+inside a slice, the unprocessed previous bonds and processed next
+bonds total b. There are at most b crossing spatial plaquettes, all
+in the current slice. Thus the factor cutwidth is at most2b.
+Each link belongs to four spatial and two temporal factors; each
+factor oscillation is at most2beta. The continuous product-path
+comparison in WilsonPatchCutwidthCoercivity.txt section2 gives
+
+ gamma_t >= exp[-4beta(2b+6)]/[b(W-1)].                    (7)
+
+For completeness its comparison telescopes between two independent
+configurations in the coordinate order, paying N=b(W-1). Swapping
+the two coordinate prefixes changes only crossing factors, costing
+exp(4beta*2b). Comparing the resulting single-coordinate marginal
+replacement with its true conditional replacement costs exp(24beta).
+Summing their exact conditional variances proves(7). No endpoint
+vacuum or locality of an unknown h is substituted. Equations(5)--(7)
+give(2), uniformly over every fixed slice assignment.
+
+3. A physical plaquette generates an electric two-time loop
+
+Choose a spatial plaquette p at time t, let f=Re U_p, and choose one
+edge u=U_e(t) on it. Write v=U_e(t+1), and let A denote ALL path
+coordinates other than u,v. Let E_A be the exact conditional
+expectation integrating A, so its result depends only on u,v.
+
+The bounded operator H_A=sum_(i in A)P_i has kernel exactly the
+functions of u,v. Indeed its kernel is the intersection of the
+conditional-coordinate kernels; the strictly positive bounded
+density is equivalent to Haar, so that intersection has precisely
+this sigma algebra. The spectral theorem gives
+
+                E_A = strong-lim_(s to infinity) exp(-s H_A).
+
+Every exp(-sH_A) preserves K_phys, by bounded functional calculus of
+finite sums of its reducing Q_i. Hence the exact source
+
+            g_beta=E_A Q_e(f-E_rho f)                     (8)
+
+belongs to K_phys, is centered, and depends only on u,v. This uses
+strong limits of permitted update words; it does not add arbitrary
+products or exterior-localized functions to the source space.
+
+Identify SU2 with unit quaternions. Cyclically orient p so f=u.a,
+where a is the unit quaternion staple formed from its other three
+edges. The complete link resultant is
+
+                  W_e=a+b_1+b_2+b_3+v+w,
+
+where b_j are the other original spatial staples and w is the
+previous-time link. Its norm is at most6. The exact tilted-Haar mean
+is E(q)=m(beta|W_e|)W_e/|W_e|, m(k)=I2(k)/I1(k). Consequently
+
+ Q_e f=beta(a.W_e)/4+O(beta^3)                             (9)
+
+uniformly in the exterior. The missing quadratic term follows also
+from q to -q symmetry of the conditional mean. At zero coupling,
+put T=a.W_e. Conditional on u,v, Haar parity of original words gives
+
+ E_A^0 T=1,  E_A^0 V=u.v,
+ Cov_A^0(T,V)=(u.v)/4.                                   (10)
+
+Here is the full local contraction. The constant a.a=1 produces
+E_A^0 V and cancels against the conditional normalizer. The term
+a.v can pair with only the original plaquette f=u.a; integrating
+its three Haar edges makes a uniform on S3, so
+
+               E[(a.v)(a.u)]=(u.v)/4.
+
+For every other spatial staple a.b_j the union is a six-edge fused
+loop with distinct integrated edges. A single original interaction
+contains at most four edges and cannot pair them all. Haar sign
+parity kills the term. The term a.w has three plaquette edges and
+an independent previous-time link; pairing with p still leaves w
+unpaired, and no other original factor pairs its three edges.
+All remaining factors integrate to zero. The restrictions n,W>=4
+exclude short-period coincidences. This proves(10) using the full
+original potential, rather than a retained positive surrogate.
+
+Expanding the normalized conditional law over A now proves
+
+ E_A Q_e f=beta/4+beta^2(u.v)/16+O_M(beta^3),
+ g_beta=beta^2[(u.v)-E_rho(u.v)]/16+O_M(beta^3).           (11)
+
+The second identity uses the tower property E_rho E_AQ_ef=E_rho f.
+It is important to retain this centering and the conditional
+normalizer in(10): otherwise the constant beta/4 is misleading.
+The loop u.v=Re(U_e(t)U_e(t+1)^-1) is static gauge invariant; in the
+product-kinetic representation it is an electric temporal bond.
+It is not a function of physical spatial fields at one time.
+
+There is an explicit finite-volume remainder. For a normalized
+expectation with score X, |X|<=K and observable |Y|<=B, direct
+differentiation gives |d^2 E Y/d beta^2|<=6BK^2 and
+|d^3 E Y/d beta^3|<=26BK^3. In(9), B=1,K=6 gives Taylor remainder
+at most936beta^3, which we enlarge to1024beta^3. For E_A T, B=6,
+K=2M, the second-order remainder is at most72M^2 beta^2.
+Multiplying it by beta/4 gives the uniform bound
+
+ |E_AQ_e f-beta/4-beta^2(u.v)/16|
+          <= C_M beta^3,  C_M=18M^2+1024.                 (12)
+
+These differentiation bounds hold at every real beta because they
+use normalized expectations of bounded scores, not a truncated
+partition series. Evaluate at u=v=I and u=I,v=-I. The leading
+difference is beta^2/8 and the remainder at most2C_M beta^3.
+Thus g_beta is nonconstant for 0<beta<=1/(32C_M). Smoothness and
+strictly positive density turn the pointwise difference into a
+nonzero L2 norm. Moreover, at fixed M,
+
+ ||g_beta||_rho^2=beta^4/1024+O_M(beta^5),
+ beta^-2 g_beta -> (u.v)/16 in L2(Haar).                  (13)
+
+The coefficient uses E_Haar(u.v)^2=1/4. The strong conditional
+projection in(8) is exact for each beta; no limit in beta replaces it.
+
+4. This channel is low for the actual auxiliary operator
+
+For i other than u,v, Q_i g_beta=g_beta exactly, irrespective of
+the surrounding interactions. Therefore
+
+ <g_beta,Hg_beta>=||P_u g_beta||^2+||P_v g_beta||^2
+                                      <=2||g_beta||^2.   (14)
+
+Together with(8),(12) this proves the upper bound in(1) in the
+continuous original law. It is a normalized source-space statement,
+not merely a Taylor coefficient or a finite-alphabet numerical result.
+
+For the matching lower limit, put all operators in the fixed Haar
+Hilbert space by multiplication with Omega_beta=sqrt(rho_beta).
+Each conditional Q_i is a direct integral of rank-one projections.
+Its fiber vector relative to Haar is the square root of the
+normalized conditional density. The conditional log-density
+oscillation is at most12beta. If a positive density f has log
+oscillation d, the angle between sqrt(f/Ef) and1 has sine at most
+tanh(d/4): for x=sqrt f in[a,b], x^2<=(a+b)x-ab implies
+(E x)^2/E x^2>=4ab/(a+b)^2=sech^2(d/4). It follows that
+
+ ||Q_i(beta)-Q_i(0)||<=tanh(3beta),
+ ||H_beta-H_0||<=M tanh(3beta).                           (15)
+
+At beta=0, the product-Haar ANOVA components are indexed by the
+coordinates on which they have nontrivial Haar content. H_0 acts
+on such a component by the number of active coordinates. In G0
+there is no active-degree-one function: the independent gauges at
+the two ends of one link erase its nonconstant matrix coefficients.
+There IS an active-degree-two static singlet u.v. Hence the static
+gap of H_0 is exactly2.
+
+The static gauge projector is independent of beta in this fixed
+Haar representation, and H_beta commutes with it. The unique
+zero eigenvector is Omega_beta. The min--max lower bound from(15)
+therefore gives gap(H_beta|G0 excluding Omega_beta)>=2-M tanh(3beta).
+K_phys is a reducing subspace of G0 containing the vacuum, giving
+the lower bound in(1).
+
+At exactly beta=0, Haar coordinate averages preserve the class of
+one-slice gauge-invariant functions. Thus K_phys(0) is the closed
+sum of those slice subspaces. The ANOVA component of such a function
+on any nonempty spatial support of fewer than four edges vanishes:
+the support is a forest, and leaf gauge integration kills every
+active coefficient. Haar averaging commutes with gauge actions, so
+this applies component by component. A four-edge plaquette realizes
+degree4. This proves gap(H_0|K_phys(0) excluding1)=4.
+
+The discontinuity is in the generated subspace, not in H_beta.
+If desired it can be expressed with actual spectral projections:
+when M tanh(3beta)<1/4, take the Riesz spectral cluster surrounding
+the degree2 eigenvalue of H_0 in G0. Its projection converges in
+operator norm to the Haar degree2 projection. It preserves K_phys
+because K_phys reduces H_beta. By(13) the normalized generated
+source has mass tending to1 in this cluster. This verifies that
+the newly generated channel occupies a genuine low spectral band.
+
+5. What source restriction can and cannot now accomplish
+
+Equations(3)--(6) give a concrete route to proving that K_phys removes
+only high-energy states: control conditional relaxation outside a
+complete observed slice. Equation(7) supplies one rigorous all-beta
+version. Its area-exponential and time-length losses prevent a
+uniform physical-scale conclusion; they are not discarded.
+
+Conversely,(8)--(15) show why the zero-coupling source algebra is
+not a safe substitute at positive coupling. A physical slice loop
+first acquires neighboring-time dependence under one exact update;
+the allowed conditional projection onto two retained links then
+isolates an electric singlet. Its source amplitude is order beta^2,
+but K_phys is a closed linear space and has no amplitude threshold.
+There is no assumption that arbitrary exterior-localized low-mode
+witnesses can be generated. The new result proves membership only
+for the explicit source(8) and its actual spectral components.
+
+These conclusions concern auxiliary H. A uniform coercivity bound
+H|K_phys excluding1>=gamma is sufficient, through the separately
+proved parity/Chebyshev physical bridge, for a physical transfer
+mass at least asinh(sqrt(gamma)/14)/a, where a is the ORIGINAL time
+spacing. Neither the finite-volume lower bound in(1) nor(2) persists
+along the required large-beta, thermodynamic and continuum limits.
+The remaining obligation is a positive bound on that relevant
+generated sector, with its volume, collar and physical-clock costs
+controlled. No improvement from deleting gauge-variant linear
+functions alone establishes it; their updates generate other low
+static-invariant channels, as the actual example demonstrates.
+
+Diagnostic: scripts/probe_yang_mills_generated_source_coercivity.py.
+Original-word parity and quaternion Haar contractions check(10).
+Finite center-valued Wilson cells separately test the Q-word,
+observation and spectral algebra; their numerical gaps are never
+substituted for continuous SU2 gaps. Prior artifacts are unchanged.

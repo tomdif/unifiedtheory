@@ -1,0 +1,308 @@
+20 November 2026 UTC. How much heat loss is visible between two unlabeled walls
+
+1. A finite-regulator Wilson identity
+
+Use the stationary reversible Wilson transfer P on the physical cut with
+vacuum law pi. Let f be any complex L2(pi) cut reading, including the
+actual prepared compact shear. Take positive integers m,d, set L=2m+d,
+and retain the unordered pair U={X_0,X_L}, including multiplicity. Keep
+the reading f(X_m) at its prescribed definite time. There is no random
+shift of the source. Set
+
+ V(f)=E Var(f(X_m)|U),        D_d(f)=<f,(I-P^d)f>.
+
+Time reflection of the original path leaves U fixed and exchanges
+X_m and X_(m+d). Put S=(f(X_m)+f(X_(m+d)))/2. The half difference is
+odd under this reflection, so it is orthogonal both to functions of U
+and to the even S. Its exact squared norm is D_d(f)/2. Projection gives
+
+       V(f)=D_d(f)/2 + E Var(S|U).                                  (1)
+
+This decomposition applies to any stationary reversible Markov chain.
+In particular it applies even when a pair of labeled endpoints almost
+determines every interior cut. The endpoints and both copies of f in
+the proof are part of the same chain. On spaces with a density p_t
+relative to pi the actual posterior of X_m given U={x,y} has density
+
+   [p_m(x,z)p_(m+d)(z,y)+p_m(y,z)p_(m+d)(z,x)] / [2p_L(x,y)].
+
+This follows from the equality of the two endpoint orientation
+likelihoods by reversibility and remains valid at coincident endpoints.
+Ordinary ordered bridge variance does not in general satisfy (1).
+
+2. Upper bound and the small-collar limit
+
+For a sharper upper bound project S onto g(X_0)+g(X_L) for all cut
+functions g. The normal equation is
+   (I+P^L)g=P^m(I+P^d)f/2.
+Here P is positive semidefinite, so the inverse on L2 has norm at most
+one. The squared norm of that predictor is
+2<g,(I+P^L)g> and ||S||^2=<f,(I+P^d)f>/2. Subtraction gives
+
+  0 <= V(f)-D_d(f)/2
+    <= <f,(I+P^d)(I-P^(2m))(I+P^L)^(-1)f>/2
+    <= <f,(I-P^(2m))f>.                                             (2)
+
+Thus 2m<=d gives D_d(f)/2 <= V(f) <= 3 D_d(f)/2 even with a
+macroscopic collar. This eliminates any comparison of the Perron
+density with a product reference. It also explains why removing
+the wall labels does not by itself generate a lower bound relative
+to surviving heat: V tends to zero whenever the physical loss does.
+
+There is a relative, uniform-in-preparation equality in the ordered
+continuum limits. Put f_j=P^j f_0, G_j=||f_j||^2 and take d=2n.
+The target D_d(f_j) is exactly G_j-G_(j+n). With m<=n define
+
+    r_j=(G_j-G_(j+m))/(G_j-G_(j+n))
+
+when the denominator is positive. For each fixed regulator r_j
+decreases with j. To see this put x=lambda^2, where lambda is the
+spectral multiplier of P. The ratio (1-x^m)/(1-x^n) is decreasing
+on [0,1], with its endpoint value m/n. It is the proportion of the
+first m terms among n geometric weights. Increasing x favors the
+higher powers, as follows directly by cross multiplication. The
+probability law for r_j is tilted by x^j(1-x^n) times the spectral
+measure. A further tilt by x has nonpositive covariance with that
+ratio. No uniform lower bound on the late denominator is required.
+
+Suppose 2an tends to fixed T>0 and 2am tends to zero. At one fixed
+positive separation s_0 let j_0 approximate s_0/(2a). Assume G_j
+converges at fixed positive physical clocks to a finite continuous
+K, with K(s_0)>K(s_0+T). Then G_(j_0+m) tends to K(s_0) by
+monotonicity and squeezing between two fixed neighboring clocks,
+and G_(j_0+n) tends to K(s_0+T). Hence r_(j_0) tends to zero.
+The preceding monotonicity and (2) give
+
+      sup_(j>=j_0) | 2 V(f_j)/(G_j-G_(j+n)) - 1 | <= 2 r_(j_0) -> 0.  (3)
+
+This holds also for collars with m tending to infinity in fine ticks.
+For nonzero continuum shear with positive-energy spectral weight the
+strict decrement at the calibration clock is automatic, even when
+its support has edge zero. Only the ordinary stated two-point heat
+calibration and reversibility enter this limit. All fixed-clock
+convergences use one common normalization of the same source.
+
+3. Consequence for the physical gap
+
+If U is replaced by the unlabelled entire path modulo reflection, its
+record also contains S and (1) becomes an equality with D_d(f)/2
+at every cutoff. That record is more informative than the two walls.
+For the two walls (3) shows that the variance on the original Wilson
+law measures the full physical loss asymptotically. For example, if
+V(f_j)>=eta G_(j+n) on suitably calibrated, arbitrarily late windows,
+with fixed eta>0 uniformly along cutoff removal, then
+G_j/G_(j+n)>=1+2eta-o(1). Laplace log-convexity transports that
+contraction to the spin-two threshold log(1+2eta)/T. Promotion to
+the full physical mass uses the separate translation Ward estimate
+and the continuum reconstruction. The lower bound on V(f_j) for the
+interacting Wilson law at fixed T remains to be proved. Existing
+single-time probability bounds alone do not estimate this variance.
+
+The record used in (1)-(3) is the pair of walls for each individual
+expectation. Collecting all pairs from a tiling of adjacent slabs
+can restore their labels from the shared cuts. The proof uses no
+claim of independence or additivity conditional on that finer record.
+In the symmetric two-state chain on +/-1 with transfer eigenvalue
+lambda in [0,1), choose f(x)=x. Its conditional predictor of S given
+U is odd under the global sign flip. It vanishes on the mixed pair
+and is opposite on the two constant pairs, hence is a multiple of
+X_0+X_L. The first upper bound in (2) is attained. In the high-girth
+example of EndpointCutBridgeInnovationOnIncidenceAndHighGirthLifts.txt
+a geodesic determines the unordered interior pair up to reversal.
+On bounded physical intervals the probability of a backtrack tends
+to zero. Thus the lower bound can be approached on slow observables
+even when the corresponding variance with labeled walls vanishes.
+
+4. A measurable antisymmetric kernel with labeled walls
+
+In fact the same heat loss is recoverable from two oriented regressions
+on the original, fully labeled walls. Write H(x,y)=E[f(X_m)|X_0=x,X_L=y]
+and let p_L denote the stationary row density. Define
+
+   C(f)=(1/4) int |H(x,y)-H(y,x)|^2 p_L(x,y) dpi(x)dpi(y).
+
+This is the squared norm of the conditional mean of the odd half-difference
+A=(f(X_m)-f(X_(m+d)))/2 given both labeled walls. Therefore
+
+    0 <= D_d(f)/2-C(f) = E Var(A|X_0,X_L) <= <f,(I-P^(2m))f>.       (4)
+
+For the last inequality predict f(X_m) from X_0 by P^m f and the
+reflected reading from X_L by the same function. The L2 errors of
+both predictions have square <f,(I-P^(2m))f>. The triangle inequality
+for their half difference proves the claim. Ordinary ordered variance
+of f(X_m) also has this same upper bound just by conditioning on X_0.
+The law of total variance for nested wall records gives exactly
+V(f)=E Var(f(X_m)|X_0,X_L)+C(f).
+
+Equivalently, letting F denote multiplication by f, one has
+
+    C(f)=(1/4) int |(P^m [F,P^d] P^m)(x,y)|^2 / p_L(x,y) dpi(x)dpi(y).
+
+This follows by multiplying each H by its bridge denominator p_L
+and using symmetry of the three transfer kernels. At each finite
+regulator bounded positive-time kernels and f in L2 suffice. The
+difference can also be evaluated by paired independent conditional
+bridges at the same recorded endpoints. For the small collars of
+section 2, (4) implies uniformly over all j>=j_0
+
+    1-2r_(j_0) <= 2 C(f_j)/(G_j-G_(j+n)) <= 1.                     (5)
+
+The normalizing heat at later times may tend to zero on this entire
+range. The estimate keeps the actual labeled-endpoint probability
+and exact bridge denominator throughout. It identifies where the
+loss goes when the labeled walls determine almost all the cut reading.
+An actual lower bound on this antisymmetric kernel relative to G_(j+n)
+would suffice without any assumption of statistical independence of
+successive slabs.
+
+5. A positive endpoint experiment with bounded decision tests
+
+For a real nonzero f let G=||f||^2, f_+=max(f,0), f_-=max(-f,0),
+and Phi(f)=f|f|. Form two probability laws on the ordered walls by
+weighting the original stationary path with the respective weights
+
+    [f_+(X_m)^2 + f_-(X_(m+d))^2]/G,
+    [f_-(X_m)^2 + f_+(X_(m+d))^2]/G.                              (6)
+
+Stationarity gives each weight mean one even if the positive and
+negative lobes have unequal mass. Denote the total variation distance
+between the resulting endpoint laws by v. With delta_h=D_h(f)/G,
+
+       delta_d/2 - 2 sqrt(2 delta_m) <= v <= sqrt(2 delta_d).       (7)
+
+Their density difference relative to the ordinary ordered wall law
+is E[Phi(f(X_m))-Phi(f(X_(m+d)))|X_0,X_L]/G. For real numbers,
+
+    |u-v|^2/2 <= |Phi(u)-Phi(v)| <= |u-v| (|u|+|v|).
+
+For equal signs these follow from the difference of squares, and for
+opposite signs from the two bounds on u^2+v^2. Contraction of the
+conditional L1 norm and Cauchy-Schwarz prove the upper bound in (7).
+For the lower bound first replace the two insertions by Phi(f(X_0))
+and Phi(f(X_L)). Their absolute difference has expectation >=D_L(f).
+The two replacements together cost at most 4 sqrt(2 G D_m(f)) in L1
+by the upper scalar bound, stationarity and Cauchy-Schwarz. Divide
+by 2G and use D_L>=D_d. The same lower estimate can be attained as
+a bound on a specific decision statistic by testing the sign of
+f(X_0)-f(X_L) on the two ordered wall laws. It takes values in [-1,1].
+
+For f=f_j and the small collars of (3), delta_m <=(G_j-G_(j+m))/G_j
+<=r_(j_0), uniformly even when the surviving heat is very small.
+Consequently an asymptotic positive lower bound on v is equivalent
+to a positive fixed-window fractional heat loss. This reduction
+requires only the cut L2 norm. No uniform fourth moment or bound on
+the normalized pointwise shear enters (6)-(7). If v>=v_*>0 along
+arbitrarily late calibrated physical windows, their spin-two mass
+lower bound is -log(1-v_*^2/2)/T. The Ward comparison divides this
+bound by 3500 for the full excitation threshold. Conversely a
+positive continuum shear edge gives positive distinguishability in
+the ordered fixed-clock and then late-time limits by the left side of
+(7). Interchanging that order for arbitrary diagonal regulator
+sequences would require further uniformity.
+
+The open dynamical task in this formulation is to distinguish the two
+positive wall laws of the homogeneous Wilson measure with a bounded
+test by an amount that persists in physical units. The normalization
+in (6) weights the actual late shear. Comparing unweighted endpoint
+frequencies would be a different experiment.
+
+6. Relative equality using only distances of positive probability laws
+
+There is a stronger version which retains accuracy even when the
+normalized loss tends to zero. Form two laws on (ordered walls, sign)
+by inserting at time m or at time m+d. At the chosen insertion the
+path weights for sign + and sign - are respectively f_+^2/G and
+f_-^2/G. Together these define one probability law at each insertion
+time. The sign marginal is the same at both times. Denote by H_s
+the Hellinger distance between the two laws, using the convention
+H^2=int (sqrt(p)-sqrt(q))^2. Let H_a be the corresponding distance
+after the sign is discarded. These are four positive wall
+distributions counting each observation scheme and insertion time.
+
+   | (2 H_s^2-H_a^2)/(2 delta_d) - 1 |
+                  <= 24 sqrt(delta_m/delta_d)       if delta_d>0.   (8)
+
+In particular 2 H_s^2-H_a^2>=H_s^2>=0 by data processing. On the
+full path before discarding any links let h_s,h_a be the corresponding
+distances. The square roots of the densities at either time are just
+f_+/sqrt(G), f_-/sqrt(G) or |f|/sqrt(G), respectively. For two
+real readings u,v one has exactly
+
+  2 [(u_+-v_+)^2+(u_--v_-)^2]-(|u|-|v|)^2 = (u-v)^2.
+
+This proves 2h_s^2-h_a^2=2 delta_d. Both h_s,h_a are at most
+sqrt(2 delta_d), since taking absolute value or splitting signs
+is 1-Lipschitz into the respective real Euclidean spaces.
+
+For each scheme, replace the early and late marks by marks at the
+nearest walls, 0 and L. Each individual replacement changes its
+path law by at most sqrt(2 delta_m) in Hellinger distance. That
+same bound holds after retaining only the walls and the optional
+sign. For marks exactly at the walls the Hellinger distance is
+unchanged by projection to this record because the densities are
+already record-measurable. The triangle inequality on both sides
+therefore gives 0<=h_i-H_i<=4 sqrt(2 delta_m), i=s,a. Squaring gives
+0<=h_i^2-H_i^2<=16 sqrt(delta_m delta_d). Apply the full-path
+identity and divide by 2 delta_d to obtain (8).
+
+With f=f_j, d=2n and m<=n, delta_m/delta_d<=r_j<=r_(j_0). Thus (8)
+recovers the fractional physical heat loss of the actual compact
+shear with uniform relative error at arbitrarily late preparation.
+It uses no boundedness assumption on the normalized wavefunction.
+One can keep a fixed positive physical collar and obtain any specified
+comparison error by choosing the collar sufficiently short based on
+the decrement at the single calibration clock in section 2. Shrinking
+that collar gives equality in the limit. Producing the distinct
+positive laws in the formulas still requires preparation of the
+actual Wilson shear state. A Wilson-specific positive lower bound
+on their distinguishability at fixed physical separation is open.
+
+7. A single bounded endpoint statistic giving relative equality
+
+Use the two positive wall laws (6) from section 5. No sign label needs
+to be retained. At ordered walls (x,y) set u=f(x), v=f(y) and use
+
+        T(x,y)=(u-v)^2/[2(Phi(u)-Phi(v))],       T=0 for u=v.
+
+Let Delta=E_+ T-E_- T. The definition of T uses the same prepared
+reading at both endpoints and needs no bridge regression or density
+estimator. For all real u,v the scalar inequalities of section 5
+give |T|<=1. There is also the stronger pointwise bound
+T^2(u^2+v^2)<=(u-v)^2/2. For equal signs use
+|Phi(u)-Phi(v)|=|u-v|(|u|+|v|). For opposite signs use
+|Phi(u)-Phi(v)|=u^2+v^2 and (u-v)^2<=2(u^2+v^2).
+
+Replacing the early and late marks by marks exactly on their nearest
+walls gives the contrast delta_L, since T(Phi(u)-Phi(v))=(u-v)^2/2
+pointwise. The true interior marks obey
+
+     |Delta-delta_L| <= 4 sqrt(delta_m delta_L)+4 delta_m.          (9)
+
+In fact |Phi(X)-Phi(u)|<=2|u||X-u|+|X-u|^2, with the corresponding
+inequality at the other end. Apply them with X=f(X_m), Y=f(X_(m+d)).
+The stationary expectation of (X-u)^2+(Y-v)^2 is 4G delta_m, while
+that of T^2(u^2+v^2) is at most G delta_L. Joint Cauchy-Schwarz for
+the two linear error terms, followed by |T|<=1 for the two quadratic
+terms, gives (9) on division by G. The L2 triangle inequality gives
+E_+ T^2+E_- T^2<=(sqrt(delta_L)+2 sqrt(delta_m))^2 by the same bounds.
+
+Since delta_d<=delta_L<=delta_d+2 delta_m, writing r=delta_m/delta_d
+gives the finite-regulator relative error
+
+      |Delta/delta_d-1| <= 4 sqrt(r(1+2r))+6r.                      (10)
+
+Under the hypotheses of (3), r<=r_(j_0) tends to zero uniformly over
+all later preparations. Thus the bounded contrast recovers the original
+fractional heat loss to relative accuracy even when both surviving
+heat and fractional loss tend to zero. Its second moment is O(delta_d)
+under the two experiments in this regime. No fourth-moment assumptions
+enter. These are statements about normalized marked laws; their preparation
+cost in a simulation is a separate quantity. A positive cutoff-independent
+lower bound on Delta on arbitrarily late physical windows is open.
+
+In the ordered limits the contrast is exactly delta(s,T)=1-K(s+T)/K(s).
+At a fixed T>0 it therefore tends to 1-exp(-m_2 T), where m_2 is the
+lower edge seen by the actual compact shear. The eighth-power shell
+estimate in EighthPowerHeatBoundForTheCompactWilsonShear.txt gives
+liminf s delta(s,T)>=8T. Its explicit gapless examples explain why
+that bound still allows the contrast to tend to zero.

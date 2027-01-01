@@ -398,3 +398,52 @@ It verifies the unchanged finite strain determinant as well as the
 unchanged strain Hessian. The report is
 `data/microscopic_metric_ward_audit.json`, with eight source hashes.
 Earlier sources and reports are unchanged. No Lean source is changed.
+
+## 8. An embedding connection for the two measured XX stresses
+
+The two neutral Fermi edges of the XX chain provide a test in which the full one-dimensional spatial and normal algebra can be recovered after adding embedding variables. It also distinguishes the information in a spatial metric from that in an embedding. The starting stress modes and their separate central terms follow from the full-band measurements in the spin calculation, with its specified clock couplings, time smearing and continuum limit. Parametrized field theory on a fixed two-dimensional cylinder already has an embedding-dependent anomaly potential; the calculation below fixes a representative directly in the microscopic stress normalization and tests what happens on dropping its extrinsic term. [XX stress modes](FOUR_SPIN_CROSSED_EXCHANGE_KINETIC.md) · [Kuchař, constraint representation](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.39.2263) · [Torre, embedding holonomy](https://doi.org/10.1103/PhysRevD.76.125012)
+
+Use a spacelike slice of a Minkowski cylinder of circumference \(2\pi\). The degree-one lifts \(f_\pm=X\pm T\) have \(f'_\pm>0\) and the intrinsic line element is \(q\,dx^2=f'_+f'_-\,dx^2\). For a variation of either embedding set \(u=\delta f/f'\) and \(r_f=f''/f'\). Write \(\langle b\rangle=(2\pi)^{-1}\int b\,dx\) and \([u,w]=uw'-wu'\). In units \(\hbar=1\) let \(Q(u)\) be the anti-Hermitian, vacuum-normal-ordered fermionic lift of \(u\partial_x+u'/2\), acting on the neutral Neveu–Schwarz sector. From the XX stress matrix element \(i(r+m/2)\) at Fourier transfer \(m\), the commutator on the right edge is
+\[
+ [Q(u),Q(w)]=Q([u,w])+i\omega(u,w),\qquad
+ \omega(u,w)=\langle(u'''+u')w\rangle/12 .
+\]
+Summing the \(m\) particle–hole crossings gives \((m^3-m)/12\); complementing the filled sea reverses its sign for the left edge. The derivative of first order in the cocycle tracks the use of zero vacuum energy on the circle.
+
+Define a real one-form on the lifts by
+\[
+ A_f(\delta f)=\tfrac1{24}\langle r_f u'+u-\delta f\rangle .
+\]
+For commuting embedding variations \(\delta,\tilde\delta\) with descriptors \(u,w\), one has \(\delta w-\tilde\delta u=[u,w]\) and \(\delta r_f=(u'+r_fu)'\). Periodic integration by parts gives
+\(d\langle r_f u'\rangle=-2\langle u'''w\rangle\) and \(d\langle u\rangle=-2\langle u'w\rangle\).
+It follows that
+\[
+ \nabla_\delta=\delta-Q_R(u_+)-Q_L(u_-)
+                 +i(A_{f_+}(\delta f_+)-A_{f_-}(\delta f_-))
+\]
+has zero curvature. The real one-form cancels the scalar phase without changing the matter Hilbert norm. The closed subtraction involving \(\delta f\) sets the one-form to zero on rigid rotations. A full turn acts as the identity in each neutral Fermi sector since its rotation energies are integers relative to the sea. The two spaces of increasing real lifts are convex, so there is no further loop obstruction there. On quotienting by a simultaneous full turn the neutral sections still descend. Charged or differently twisted sectors require their own zero-mode and spin-structure choices.
+
+The positive Hilbert space is the two-edge Fock fibre, or equivalently the parallel sections with inner product evaluated at one embedding. This statement includes arbitrary smooth spatial reparametrizations: pullback on one-particle half-densities is \(h\mapsto\sqrt{f'}\,h\circ f\). Between Fourier indices of opposite sign its matrix element decays faster than any inverse power of their joint magnitude, by integration by parts using \(|r f'-p|\ge c_f(|r|+|p|)\). The off-diagonal blocks are Hilbert–Schmidt and hence give a projective unitary implementer in the polarized fermionic Fock space. The cocycle above fixes its phase transport. Smooth positive-energy vectors provide a common domain for smooth stress smearings; finite-energy vectors form a test core for the mode identities. This is a connection on sections with unitary fibre transport. A self-adjoint representation of functional derivatives on an embedding-coordinate \(L^2\) space would also require choosing its measure. [Free-fermion implementers](https://pure.mpg.de/rest/items/item_3118456/component/file_3118457/content) · [Diffeomorphism group energy representations](https://doi.org/10.1007/s13324-020-00429-5)
+
+For a spatial descriptor \(V\) and proper lapse \(N\) the embedding vector fields obey
+\[
+ Y_D[V]f_\pm=V f'_\pm,\qquad
+ Y_H[N]f_\pm=\pm N f'_\pm/\sqrt q .
+\]
+Taking the vector-field brackets differentiates their metric-dependent descriptors. Flatness gives \([\nabla_Y,\nabla_Z]=\nabla_{[Y,Z]}\) also on nonparallel sections. For \(C_Y=-i\nabla_Y\), the operator brackets divided by \(i\) are \(D[(NM'-MN')/q]\), \(H[VN']\), and \(D[VW'-WV']\) in the normal–normal, spatial–normal, and spatial–spatial cases respectively. These are identities on regular embeddings before imposing \(C\Psi=0\).
+
+**Which geometry carries the compensating phase?** Write \(v=\sqrt q\), \(r=(\log v)'\), and \(\eta=\frac12\log(f'_+/f'_-)\). Adding the exact differential of \(\langle\eta r\rangle/12+\langle f_+-f_-\rangle/24\) gives
+\[
+ A_D[V]=0,\qquad A_H[N]=\tfrac1{12}\left\langle
+     (N/v)\big[1-2r'+r^2-(\eta')^2\big]\right\rangle .
+\]
+Indeed a spatial deformation gives \(\delta_V\eta=V\eta'\), \(\delta_V r=(V'+Vr)'\); for a normal deformation with \(n=N/v\) one gets \(\delta_N\eta=n'+nr\), \(\delta_N\log v=n\eta'\). The derivative of the local boost in the last term detects bending of the slice. Deleting that term from this representative leaves two-normal curvature
+\[
+ \tfrac16\langle\eta'[m n''-n m''+r(m n'-n m')]\rangle ,
+ \qquad n=N/v,\ m=M/v.
+\]
+For \(f_\pm=x\pm\epsilon\sin(kx)\), \(N=1\), \(M=\sin(kx)\) this equals \(-\epsilon k^4/12+O(\epsilon^2)\). A separate obstruction applies to *any* one-form pulled back from the intrinsic metric space. At the flat embedding, a normal variation \((b,-b)\) has \(\delta q=0\). The Fermi curvature paired with a tangential variation \((a,a)\) is nevertheless \(2\omega(a,b)\). A pullback curvature vanishes on this pair. An arbitrary prescribed lapse counterterm can depend on more than the pullback of a metric-space one-form.
+
+In the check the raw phase around a finite loop on one embedding was \(0.003573102\) radians. Integrating the computed connection around its boundary cancelled it within \(5\times10^{-18}\). The three off-shell embedding-bracket errors were below \(6\times10^{-10}\); deleting the boost-gradient term at \(k=2\) produced curvature divided by bend \(-1.33335833\) at \(\epsilon=0.0025\), approaching \(-4/3\). The microscopic input is the limiting XX stress algebra. The spacetime embedding variables, their deformations and the phase convention are added structure. This construction does not supply their microscopic dynamics or a four-dimensional gravitational constraint. [Embedding and finite-loop checks](scripts/tensor_xx_embedding_connection.py)
+
+An elastic collision tests the spatial momentum required by a factorizing soft spin-two probe. A dispersion-dependent local interaction yields symmetric spatial momentum transport in its actual scalar vacuum. A separate six-component spin calculation tests constraint-mediated exchange between conserved probes. [Elastic charge test](LATTICE_SOFT_GRAVITON_COLLISIONS.md) · [Local spatial stress](LOCAL_VACUUM_SPATIAL_STRESS.md) · [Causal exchange](SIX_COMPONENT_CAUSAL_EXCHANGE.md)

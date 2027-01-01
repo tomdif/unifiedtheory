@@ -1,0 +1,290 @@
+What a stationary Wilson gap would imply for matched periodic phases
+18 November 2026
+
+1. Two distinct clocks in the Wave 12 proposals
+
+At finite spatial regulator write Z(t)=Tr exp(-tH) with the unique
+Perron energy set to zero. For s=aL the exterior-square quotient in
+the proposed scorecard is exactly
+
+    B(s) = Tr[exterior-square(exp(-sH))]/Z(s)^2
+         = (1-Z(2s)/Z(s)^2)/2.
+
+This is the pair probability for distinct energy eigenvectors,
+counting multiplicity, divided by two. The equality follows by
+expanding the square of the trace (also theorem #604). In particular
+at ANY single fixed physical s>0 its root B(s)^(1/s) is at most
+exp[-log(2)/s] for every spectrum. A positive exponent observed only
+at that fixed clock is automatic. If instead the rate is required at
+arbitrarily large clocks s with an independent supremum in spatial
+volume, the fixed-clock heat-trace divergence of section 10 of
+PhysicalWilsonKernelBetweenFlatTwistedWalls.txt implies the opposite
+obstruction. At each fixed s, Z(2s)/Z(s)^2<=1/Z(s) tends to zero
+along that volume limit, so the limiting B(s) is 1/2. No one positive
+rate works for all such s. These two observations do not decide the
+matched-clock condition s=P growing with the spatial period.
+
+On matched clocks B(P)<=exp(-mP) and the same purity bound give Z(P)<=1/[1-2exp(-mP)] once the denominator is
+positive. Every excitation then has exp(-P E_i)<=Z(P)-1. This
+forces approximate Perron purity and a lattice energy floor
+m-O(1/P). It differs from the three-cover winding condition named
+Gate A in the Lean statement of #682.
+
+In the actual #676 scale-matched Gaussian formula the normalized
+innovation is proportional to the assumed oscillator mass mu. Setting
+L=A R cancels R and leaves mu times the deleted volume fraction.
+For a solitary physical cube of side ell in a torus of side P, this
+fraction is (ell/P)^3. A volume-uniform use of that calculation needs
+a fixed-density family of cubes or an appropriate sum over blocks.
+In #682 the block branch
+ScaleMatchedBlockTubeInnovation assumes hBlockInnovation, hLatBlockDecay
+and hOSContraction separately. The latter is used for the OS Hamiltonian.
+The following source transfer addresses what would be needed if one
+first proved a uniform finite-volume stationary gap via physical tube
+contraction and low-state innovation.
+
+2. Positive matched Perron probability can select gapped phases
+
+Suppose the true Wilson Perron Hamiltonians have no excited spectrum
+below m>0 along a cofinal, compatible ordered subsequence. Let P be
+the matched physical circumference and rho=exp(-P H)/Z(P). Suppose
+the Perron probability Tr(P_0 rho) tends to c>0 on this subsequence.
+Use the calibrated-source, four-quarter and phase receipts in
+RemoteCutPhaseDominationAndFidelity.txt. Mesh is refined at each
+fixed P before sending P to infinity. A joint diagonal or subnet must
+realize the same limits for the countable dense source core, its time
+differences and rational heat translates, and the empty source.
+
+For each such F set x_F(chi)=||Phi_chi(F)||^2, and use the far-cut
+positive matrix Gamma_F from that note. Write eta for the phase
+measure. After further extraction there exists a SINGLE w with
+0<=w<=1, int w d eta=c, such that
+
+     lim Tr(P_0 Gamma_F) = int w(chi) x_F(chi) d eta(chi).
+
+Indeed for finite real sums y=sum b_i x_Fi the sharpened trace-norm
+bound in section 2 there bounds
+|lim Tr[(2P_0-I) sum b_i Gamma_Fi]| by ||y||_(L1(eta)).
+The common subsequence can first be selected on the individual
+bounded pairings. Linearity then gives this assertion for all finite
+real sums. Extend the resulting functional on the real span by
+Hahn--Banach to L1(eta), with norm at most one. Its representing
+function h has |h|<=1. Use Tr Gamma_F->int x_F and w=(1+h)/2.
+The empty source gives the stated integral of w.
+
+Take F=G-tau_delta G, with delta>0 fixed and aligned fine translates.
+For rounded shifts use matching lattice differences. The matrix
+element of this difference between two Perron vectors is exactly zero.
+With the remote column restricted to that vacuum, translating the
+whole F by t multiplies each remaining near row by exp(-tE_i).
+The empty-buffer normalization and reflection are the same in both
+Grams. Consequently in the limit, for each fixed rational t>0,
+
+ int w ||exp(-t H_chi) Phi_chi(F)||^2 d eta
+       <= exp(-2mt) int w ||Phi_chi(F)||^2 d eta.
+
+For 0<b<m the weighted mass in (0,b] is bounded by the right-hand
+constant times exp[-2(m-b)t]. Let t tend to infinity. The countable
+dense core and countably many rational b<m imply that eta-almost
+every phase on {w>0} has zero spectral projection on (0,m). Here
+time differences span a dense subspace of the positive-energy space
+in each phase by spectral calculus. The eta-measure of these phases
+is at least c. In a single pure limiting phase, a positive subsequential
+Perron fraction suffices. For a specified phase in a mixture its
+selection still requires support information. The condition int w x_F>0 for some time difference
+witnesses nontriviality on a gapped phase of positive measure. A vacuum-only phase also has an empty positive strip.
+
+This is an analytical conditional improvement over requiring Perron
+probability tending to one. A positive c, a uniform m and the requisite
+nontrivial overlap have not been obtained for the homogeneous model.
+
+3. A transfer with an exact stationary gap can have a gapless matched limit
+
+The following positive reversible test isolates the need for a return
+or continuum source estimate. Fix m>0 and an independent spatial size
+parameter P>=1, take J=max(1,floor(sqrt(P))) two-state spins and
+D=ceil(exp(mP+sqrt(P))) auxiliary labels. Keep J,D fixed across all
+time covers of this geometry. At spacing a let S be the tensor product
+of symmetric two-state stochastic kernels with spin eigenvalues
+exp(-a/j), j=1,...,J. Let Pi be uniform averaging on the full product
+of spins and labels. On that finite space take
+
+       K = r(S tensor I_D)+(1-r)Pi,       r=exp(-am).
+
+All entries are strictly positive. The unique vacuum is uniform.
+The normalized operator norm on its orthogonal complement equals r because
+S tensor I_D has norm at most one there and a nonconstant label-only
+function attains one. Thus the genuine stationary Hamiltonian gap is
+exactly m on EVERY mesh and geometry.
+
+On the cyclic path integral of n=P/a steps expand in the two
+nonnegative transition kernels. The contribution with zero refreshes
+is D r^n Tr(S^n). Every term with at least one Pi has product Pi,
+so their total trace is 1-r^n. Given no refresh, the spin marginal
+is exactly the S periodic law. Thus the total variation error for
+any bounded spin measurement is at most
+
+  (1-r^n)/(D r^n Tr(S^n)+1-r^n) <= exp(-sqrt(P)).
+
+For fixed spin j the latter law has two-point signal
+[exp(-t/j)+exp(-(P-t)/j)]/[1+exp(-P/j)]. Taking the mesh first
+and then P->infinity gives exp(-t/j). Every fixed j is eventually
+present. The ordinary reconstructed spin sector has excitations
+at 1/j, accumulating at zero, despite the stationary gap of K.
+
+In this example Tr(S^n)=prod_(j<=J) [1+exp(-P/j)]=1+o(1), since
+J exp(-P/J)->0. The actual matched Perron probability of K is
+therefore asymptotic to exp(-sqrt(P)). Even a subexponential loss
+of that probability is compatible with failure of the transfer
+from a stationary gap to the matched source limit. The test uses
+a global refresh and a growing label space. It demonstrates a
+logical limitation of finite-transfer gap arguments in the absence of spatial locality.
+
+The coefficient c in section 2 has a sharp general-transfer test.
+For 0<c<1 instead take D asymptotic to [(1-c)/c] exp(mP). Then the
+Perron probability tends to c, the no-refresh branch has limiting
+weight 1-c, and the branch with a refresh has weight c. For fixed
+local spin cylinders in the latter branch, except for a probability
+vanishing as P increases, there is a refresh in the complementary
+arc. In the trace a refresh there inserts the uniform projection,
+so the local arc has stationary Markov boundaries. More explicitly
+the mass of paths with at least one refresh inside a fixed arc of
+duration t but none outside is (1-exp(-mt)) exp(-m(P-t)) before
+the common bounded normalization. In the limit the refreshed process
+has the ordinary stationary independent spins and global Poisson
+refreshes to their product equilibrium at rate m. All centered
+stationary correlations acquire exp(-mt), since the first refresh
+erases their dependence. That law is ergodic with gap m, whereas
+the no-refresh law is ergodic and gapless. Thus a uniform stationary
+gap and a known Perron fraction c alone cannot force a larger
+fraction of gapped components in general transfer models.
+
+4. A single complex time trace bounds positive-energy Wilson sources
+
+There is an alternative finite-regulator test that allows several
+populated energy levels separated by a fixed physical spacing. Fix
+tau>0 in physical units. Only the ordinary thermal trace changes to
+complex time. The source itself remains on the original real torus.
+Set
+
+  z=Z(P+i tau)/Z(P),    D_tau=1-|z|^2,
+  d(I,tau)=min_(s in I) |1-exp(-i tau s)|.
+
+For any compact I=[alpha,b] in (0,2 pi/tau), d(I,tau)>0. For every
+original buffered source with the four-copy norm bound of
+ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt, section 1,
+its positive finite-period difference-energy measure satisfies
+
+  d(I,tau) mu_F(I) <= D_F^2 (1+exp(P b/2)) sqrt(D_tau).          (5)
+
+Indeed let u_j=exp(-i tau E_j) and p_j=exp(-P E_j)/Z(P).
+Then sum p_j |u_j-z|^2=D_tau. On the relevant pairs we have
+d(I,tau)<=|u_i-u_j|<=|u_i-z|+|u_j-z|. In the remote-index term
+sum over all near indices. Hilbert--Schmidt Cauchy bounds this by
+
+  [Tr((BB*)^2)/Z(P)]^(1/2) [sum_j p_j |u_j-z|^2]^(1/2).
+
+For the near-index term use exp(-P E_j/2)<=exp(P b/2)exp(-P E_i/2)
+before enlarging the sum, and replace BB* by B*B. Both fourth-power
+traces are the same. This proves (5). The variance around the complex mean z is invariant under shifting the zero of energy. No
+analytic continuation of a measured Euclidean source is needed.
+
+Under the ordered source-convergence and dense-core hypotheses in
+the cited note, an ordered upper exponential rate -m<0 for D_tau
+excludes continuum energies in (0,min(m,2 pi/tau)). For each
+compact I inside this range the right-hand side of (5) vanishes
+exponentially with P. Compactly supported continuous tests transfer
+this exclusion through the ordered limits. The first multiple
+2 pi/tau is an actual undetectable difference for this observable.
+
+To see the distinction from heat capacity, take a positive Markov
+transfer K=Pi+exp(-a delta)(I-Pi) on D states, with uniform vacuum
+projection Pi. Take D-1 asymptotic to exp(P delta) and fix
+tau=2 pi/delta. Both levels have the same u_j, so D_tau is exactly
+zero at every regulator. The matched energy variance tends to
+delta^2/4, the Perron probability tends to 1/2, and
+Z(P)Z(3P)/Z(2P)^2-1 tends to one. The thermal trace alone detects
+the whole empty interval (0,delta) via (5) in this model. For the
+homogeneous four-dimensional Wilson action, neither the vanishing
+nor an exponential upper rate for D_tau has been established here.
+
+5. A positive fraction of remote energies without a given transition
+
+Let I=[alpha,b] with 0<alpha<b. For each matched regulated Hamiltonian
+let Q_I be the spectral projection onto energies E_j such that there
+is no spectral level E_i with E_i-E_j in I. Put
+
+                c_I=lim Tr(Q_I exp(-P H))/Z(P)
+
+along any compatible ordered subsequence on which this limit exists.
+Under the same source, phase and density hypotheses as section 2,
+
+   eta{chi: 1_(alpha,b)(H_chi)=0} >= c_I.                          (6)
+
+This uses no stationary excitation floor. It permits all rows of
+Q_I to have energies strictly above the vacuum. Relative to the
+all-rows criterion in section 2 of
+ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt, it measures
+which phases can still carry an excitation.
+
+Repeat the Hahn--Banach argument with 2Q_I-I in place of 2P_0-I.
+It produces 0<=w<=1 with mean c_I and limiting far pairings int w x_F
+simultaneously for every source in the countable core and its chosen
+translates. Fix tau>0 and set tau_N to the nearest positive even
+number of mesh ticks times a, so tau_N->tau. For any core source F,
+retain only the rows in Q_I in its positive difference-energy measure
+and push this submeasure forward under y=exp(-tau_N(E_i-E_j)).
+Call the result nu_N on [0,infinity). The kth moment equals the far
+pairing for the source displaced towards the interior by k tau_N/2 since
+its matrix elements acquire exp(-k tau_N(E_i-E_j)/2). Any fixed k is
+admissible at sufficiently large period. Thus the moments converge to
+
+             int w(chi)||exp(-k tau H_chi/2) Phi_chi(F)||^2 d eta.
+
+The first moment gives tightness at infinity, and the (k+1)st gives
+uniform integrability for the kth. Any subsequential weak limit has
+these moments. They are bounded uniformly in k by int w x_F because
+H_chi>=0, so the limiting measure is supported on [0,1]. Polynomial
+density there identifies it as the w-weighted phase spectral measure
+of exp(-tau H_chi) in the source vectors. Every compact subset of
+(exp(-tau b),exp(-tau alpha)) has an open neighborhood containing
+no finite-regulator mass eventually, by the definition of Q_I and
+tau_N->tau. The limiting measure vanishes on the open interval.
+Positivity and the phasewise dense countable core prove (6).
+
+In a single pure limiting phase, positive subsequential c_I suffices
+to exclude the entire open interval (alpha,b). For a target (0,m)
+exhaust it by increasing open intervals with compact closures in
+(0,m). One only needs a positive c_I for each closure, potentially
+tending to zero along this exhaustion. In a mixture a common lower
+bound c>0 across the exhaustion guarantees measure at least c for
+phases with the whole gap, by continuity from above on phase space.
+The remote sets, extracted weights and compatible subsequences may
+depend on the interval, provided they give the same phase law and
+source limit. Nontriviality still needs a positive-energy source in
+the selected phase. Obtaining positive c_I for the actual homogeneous
+Wilson action uniformly through the matched limits is open.
+
+For neutral local sources there is an exact Wilson-specific relaxation.
+On the spatial torus multiply all links crossing one spatial dual
+two-torus by the central element -1, on every time slice. A spatial
+plaquette has even intersection with the cut and each affected
+temporal plaquette receives two signs. Thus the three independent
+cut transformations define commuting involutions preserving the
+Wilson transfer. Every contractible closed Wilson source has even
+total intersection with each cut. Its inserted slab kernel commutes
+with these involutions as well. In a common energy and electric-center
+character basis, B_ji therefore vanishes unless sigma_i=sigma_j.
+Fixed compact contractible sources fit on the matched torus for all
+sufficiently large periods. Apply this estimate in sectors where
+such sources form a dense core.
+
+Define Q_I by keeping each joint eigenspace (E_j,sigma_j) without an
+upward level in I IN THAT SAME CHARACTER. It is a positive projection
+commuting with H even when distinct characters have equal energy.
+Every retained nonzero transition in the proof of (6) still misses I.
+The entire conclusion holds with this larger projection. A remote
+state need not itself have trivial character. This step eliminates
+all spurious obstructions from levels in the seven other characters,
+including arbitrarily close center splittings. The thermal weight
+of the remaining joint levels in the original Wilson law is unknown.

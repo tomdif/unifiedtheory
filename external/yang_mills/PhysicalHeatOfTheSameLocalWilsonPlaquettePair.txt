@@ -1,0 +1,205 @@
+Physical heat of the same local plaquette pair with and without frozen links
+19 November 2026
+
+Use a fixed spatial site on the original SU(2) Wilson lattice. At that
+site let F = Im P23(x) . Ad(U1(x)) Im P23(x+e1). Center F with its
+stationary mean on the cylinder and its periodic mean on the torus. G(n) denotes
+its connected n-tick correlation, a the physical tick, b the coupling
+and aN=P the fixed physical spatial side. Consider b comparable to log N.
+
+The raw normalized heat at any fixed physical separation tends to
+zero in the full Wilson model and to one in certain compatible
+time-independent conditioned models. The second assertion uses the
+explicit polynomial-size external references in section 6 of
+SoftPhysicalTimeInAConditionalWilsonOrientation.txt. The first has an
+elementary one-tick precursor and a stronger conclusion using the
+homogeneous local Wilson moment limit. Both are spelled out below.
+
+1. Original law, with both directions of magnetic fluctuations included
+
+Given two private, noncofacial edges on the two plaquettes, the
+conditional covariance floor in ZeroMomentumInnovationOfTwoTransportedWilsonPlaquettes.txt
+gives a variance >=c/(1+b)^2 for F. The same lower bound holds for
+half the squared difference of F between successive time slices,
+using the spacetime coefficient array supported just at these two
+sites, with signs + and -. The proof is uniform in all spacetime
+links exterior to the selected pairs. The spatial plaquette price
+s_p = 1-Re P has E[(b s_p)^2]<=C in the original stationary law
+(NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt, appendix).
+Since |F|^2<=4 s_p s_q, one obtains
+
+         c/(1+b)^2 <= Var F <= C/(1+b)^2,
+         1 - G(1)/G(0) >= c0 > 0.                                (1)
+
+This site has fixed support. Summing F over a full cut changes its
+variance through the spatial susceptibility, so (1) for the local
+source alone does not give the same relative inequality at momentum 0.
+Let mu be the probability spectral measure of the normalized centered
+local cut source. Then (1) proves mu([d/a,infinity))>=c1>0 for a
+fixed sufficiently small d>0. Indeed 1-exp(-aE) is bounded by
+1-exp(-d) below d/a and by one above it. This conclusion does not
+use a Maxwell limit or presume that a one-step inequality iterates.
+
+For scale, this ANOVA lower bound for all raw temporal test profiles
+has a precise interpretation at stationarity. If C(n)=int z^|n| drho(z)
+with 0<=z<=1, the best lower covariance bound per squared coefficient
+for arbitrary finite complex temporal profiles on Z is
+
+                         int (1-z)/(1+z) drho(z).                  (2)
+
+For z<1 the Fourier density of z^|n| is the Poisson kernel with its
+minimum (1-z)/(1+z) at pi. For z=1 there is an atom at frequency zero.
+For sharpness use the even-length alternating test c_j=(-1)^j/sqrt(m)
+for j=0,...,m-1. For each z its variance equals
+ (1-z)/(1+z) + [2z(1-z^m)]/[m(1+z)^2].
+The correction vanishes uniformly, including at the endpoints.
+Formula (2) measures an integral of tanh(aE/2). An additional tiny
+positive-energy spectral component can coexist with this entire set
+of inequalities.
+
+2. In the homogeneous law the bare local source loses its heat
+
+Use the joint, fixed-stencil microscopic moment estimate for the actual
+stationary rooted curvatures in LocalMagneticWilsonAlgebraInEverySlowState.txt,
+section 3, applied to the vacuum. This is the pre-existing analytical
+input to this part. Use the connecting link as part of the tree, so that
+bF is exactly the dot product of the two rooted, scaled imaginary
+plaquette vectors. At any fixed lag n, both this product and its translate
+have the stated joint degree-four moment limit. In lattice units let
+K(n,r) be the one-color free Maxwell 23-to-23 curvature covariance at
+spatial displacement r and time lag n. Wick contraction after centering
+gives
+
+               lim b^2 G(n) = 3[K(n,0)^2+K(n,e1)^2].               (3)
+
+The direct cross-pairing in space uses K(n,-e1)=K(n,e1) by reflection.
+At n=0 the right side is strictly positive since K(0,0)=1/2. At large
+n, |K(n,r)|<=C/(1+n)^4 uniformly in r. In fact after integrating out
+temporal momentum its spatial integrand, apart from exp(i p.r), is
+
+  [(pHat_2^2+pHat_3^2)/(2 sinh omega)] exp(-|n| omega),
+  pHat_i=2 sin(p_i/2),  omega=2 asinh(|pHat|/2).
+
+This is bounded by C|p|exp(-c|n||p|) on the three-dimensional
+Brillouin zone. Thus the right side of (3) decays at least as n^-8.
+For ANY sequence of tick counts n_b tending to infinity, monotonicity
+of the actual positive-transfer heat gives, for each fixed k,
+
+   limsup G(n_b)/G(0) <= [K(k,0)^2+K(k,e1)^2]/
+                            [K(0,0)^2+K(0,e1)^2].                 (4)
+
+Let k tend to infinity. This order of limits bypasses any assumption
+about the Maxwell approximation on a growing stencil. In particular
+G(floor(tau/a))/G(0)->0 at every physical tau>0. Also for any energy
+ceiling E_b with a E_b->0 one has mu([0,E_b])->0: bound the mass by
+exp(k a E_b) G(k)/G(0), take the mesh limit, then take k to infinity.
+All claims in this section concern the centered source normalized at
+zero time. They do not bound a quotient of two late heats.
+
+3. Relative heat loss after a growing preparation in lattice units
+
+The quantitative four-component Ward estimate in section 3 of
+GrowingDistanceNeutralPlaquetteEstimate.txt holds on the periodic torus
+at fixed physical circumference. Its stationary version is in section 3
+of LocalMagneticWilsonAlgebraInEverySlowState.txt. In the present product,
+use a root path to the first face followed by the axial link to the
+second face. The same paths can be used for both components of the
+dot product at either time. The common rotations cancel exactly.
+There are four rooted components in each term before Wick pairing.
+Thus the error in (3), with b^2 already on its left, is O(epsilon_b)
+uniformly through the stated Ward window, where
+
+            epsilon_b=b^(-1/240)(log b)^(1/4),   R=floor(b^(1/16)).
+
+For r=0 or e1, substituting p=z/n in the integral below (3) gives
+n^4 K(n,r)->1/pi^2 by dominated convergence. In spherical coordinates
+the angular mean of (z_2^2+z_3^2)/|z|^2 is 2/3 and the radial integral
+of u^3 exp(-u) is six. Choose any integer n tending to infinity with
+n^8 epsilon_b->0, for example floor(b^(1/2000)). Then on either the
+stationary cylinder or the finite matched torus, for every fixed v>0,
+
+         b^2 n^8 G(floor(v n)) -> 6/(pi^4 v^8),
+         G(floor(v n))/G(n)    -> v^(-8).                          (5)
+
+In particular a state prepared for n ticks loses a fraction tending
+to 255/256 of its remaining connected heat over the next n ticks.
+This is a relative estimate on the prepared heat. Its physical
+preparation an tends to zero.
+
+There is also a spectral interpretation. At stationarity let the
+probability law of X=a n E be the squared spectral measure of
+exp(-anH/2)(F-EF) divided by its own squared norm. Its Laplace transform
+at u is G((1+u)n)/G(n). At finite periodic length T use the genuine
+positive measure on signed differences E_j-E_i of the centered
+insertion, with weights proportional to
+exp(-a(T-n) E_i-a n E_j) |(F-E_periodic F)_ij|^2. Then set
+X=a n(E_j-E_i). This gives the same transform. Fractional arguments
+can be squeezed between adjacent integers in (5). Stationary heat is
+nonincreasing. Periodic heat is nonincreasing through T/2 by pairing
+the (i,j) and (j,i) terms of the real self-adjoint insertion, so the
+squeeze applies there too.
+
+It follows for every u>-1 that the transform converges to (1+u)^(-8).
+Convergence on a neighborhood of zero gives the Gamma distribution
+of shape eight and rate one as the limit of X, with convergence of all
+fixed moments by the uniform exponential moments on both sides of
+zero. In particular n[1-G(n+1)/G(n)]->8, since n(1-exp(-X/n))
+differs from X by at most |X|^2 exp(|X|/n)/(2n). At any fixed positive
+physical lag tau (strictly before half the period in the periodic
+case), G(n+floor(tau/a))/G(n)->0: bound its limsup by v^(-8) for
+every fixed v>1, then send v to infinity. The typical energy scale
+of this prepared source is of order 1/(an), still diverging. All
+applications of the Ward bound stop before its additive error can
+dominate the denominator.
+
+4. Compatible exteriors have the opposite behavior for this polynomial
+
+In the model of section 6 of SoftPhysicalTimeInAConditionalWilsonOrientation.txt,
+freeze all non-1 links, with just four small static direction-2 references
+per cut of strength delta=(1+b)^-4 N^-2. Place the two compensating
+links on each of the two planes inside the same parent segment.
+At the measured site F is sin^2(delta) times a fixed real adjoint
+matrix entry of the remaining link. Its conditional variance is of
+order delta^4. Its normalized centered heat in the conditional
+physical-time transfer satisfies
+
+                   G_frozen(N^2)/G_frozen(0) >= 1-C/b.            (6)
+
+By monotonicity, the same lower bound holds from time zero through
+that lag. In particular at tau>0 fixed, n=floor(tau/a) is below N^2.
+Equations (4) and (6) therefore have limits zero and one for the SAME
+polynomial on the SAME physical clock with different path measures.
+The conditioned spectral weight above 1/(aN^2) is O(1/b), since that
+interval loses at least 1-exp(-1) of its weight after N^2 ticks.
+
+There are two costs in transferring this conditional witness to the
+original model. First, its conditional variance divided by its
+homogeneous variance is at most C(1+b)^(-14) N^(-8), by (1) and the
+choice of delta. Second, the static exterior has whole planes of
+subthermal plaquettes. The two-sided Wilson estimate in section 4
+of NeutralPlaquetteRelaxationWithOneWilsonDirectionFree.txt bounds
+the weight of the corresponding bad-cut event in any unit spectral
+state of energy at most E by exp(2aE-c N^2 log b), with harmless
+constants, also with the long parent pins. This is a statement of
+rarity in the actual squared wavefunction norm.
+
+5. The late-heat question
+
+Even the vanishing in (4) does not yield a physical gap. For instance
+one can see the issue using positive spectral measures alone. Mix a
+fixed dimensionless energy law with heat (1+n)^(-8) with weight 1-a^4
+and a physical energy law of density E exp(-E) with weight a^4.
+For the first law take Gamma(shape=8,rate=1) in lattice energy aE.
+The combined raw heat is
+
+            (1-a^4)(1+n)^(-8) + a^4(1+an)^(-2).
+
+It obeys (1)'s one-step form and has vanishing normalized mass in
+every band aE_b->0. At physical time s>0, division by a^4 yields
+(1+s)^(-2) in the limit. At large s its ratio at s+tau to that at s
+tends to one. This is a spectral example of the logical distinction,
+not a Wilson model or a derivation of its spectral law. In the original
+Wilson problem the missing lower innovation is for the state
+exp(-sH/2)(F-EF) normalized in its own late heat norm, with a common
+physical rate on a total family. The microscopic joint moment estimates
+and the two-private-link innovation do not give this inequality.

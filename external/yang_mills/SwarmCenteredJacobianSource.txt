@@ -1,0 +1,373 @@
+CENTERED AUGMENTED JACOBIAN SOURCE: TRACE CANCELLATION AND COFACTOR TAILS
+2026-11-16. Geometric reference operator only. Physical mass gap UNPROVED.
+
+1. Improvements for the same complete weak source
+This note sharpens SwarmJacobianSourceFlux.txt without changing its
+operator, density, source convention, actual Cartan normal transport,
+moving cutoff, or normalization. All nine constant-coordinate blocks
+of the augmented matrix remain present. The first improvement is a
+uniform deterministic Hilbert--Schmidt derivative bound. It lowers the
+complete global form-dual estimate from O((beta+beta^(-1)) n^11)|v|^2
+to O((beta+beta^(-1)) n^9)|v|^2. The second separates the actual full
+source into a quadratic good part and a cofactor-controlled bad part.
+Initially this gives an O((beta+beta^(-1)) n^6)|v|^2 good contribution.
+Section8 then centers BOTH good terms by Brascamp--Lieb, sharpening
+the unsuppressed contribution to O(n^3+beta n)|v|^2. The remainder
+is explicitly exponentially small in beta/H_floor(n/2), up to the
+displayed polynomial prefactors. No determinant term is omitted.
+
+These are bounds for a specified geometric reference hard operator,
+not the physical Wilson vacuum or its nonlinear kinetic metric. No
+Gaussian excitation denominators are transported through convex
+domination. The remaining n^3 term is not a volume-uniform result.
+
+2. Notation and exact source
+Use total Cartan holonomies C_mu=exp(alpha_mu e3/n), |alpha_mu|<=pi/2,
+v=dot alpha, n>=2, N=n^3, h=6(N-1), d=3N+6, D=h+d=9N.
+Write
+ j=H det M, H=product_e sinc(|A_e|)^2,
+ M=I+R-P_b, P_b=V^*(I-b)V, V=[T_g,Zbar],
+ T_g=D_h G_h^(-1/2), K_g=H_h G_h^(-1/2),
+ rho=Z^(-1)j exp(-beta<A,Omega A>),
+ B=f/(2beta Omega), E_C(f)=E_rho grad f^T B grad f.
+The domain is the convex positive chart M>0, max_e|A_e|<1.
+The reference hard gap is kappa=f_min+1/(12beta), and
+ I/(8beta)<=B<=I/(2beta).
+For centered f, the full weighted projection source is
+ S_v(f)=E_rho[(g+ell)f]+integral_outer rho upsilon f,       (1)
+ ell=dot log j, g=-(beta/2)<A,dot Omega A>.
+Its interior coefficient is g+ell, not the probability score2g+ell
+or the metric-compatible half-density coefficient g+ell/2.
+The scalar weighted-projection drift is m_v=E ell+integral rho upsilon.
+
+The prior exact radial quantities are retained:
+ E_rad=A dot grad_A, L=M-E_rad M, I<=L<=13I/8,
+ 0<=E_rad L<=2L,
+ F=L^(1/2)M^(-1)L^(1/2), T=tr F, E2=T^2-tr(F^2),
+ psi=-tr(M^(-1)dot M)/T, w=psi A,
+ Phi=-log H+beta<A,Omega A>.
+In particular E_rad Phi>=0. Denote the uniform bounds for
+||dot M|| and ||dot L|| by K and J; their improved values are below.
+
+3. Uniform Hilbert--Schmidt derivatives remove a spurious factor n
+The hard Green diagonal and shell estimates already proved give
+ (1/N)sum lambda0^(-1)<=13/16,
+ (1/N)sum lambda0^(-2)<=13 pi^2 n/768.                (2)
+The second follows from at most26r^2 modes per centered shell and
+lambda0>=16r^2/n^2. Charged hard frequencies satisfy lambda>=lambda0/4;
+neutral derivatives vanish. In the fixed Cartan color basis,
+ K_g(k)_mu=H_mu(k)/sqrt(lambda(k)),
+ |dot H_mu|<=2|v_mu|/n, |H_mu|<=2,
+ |dot lambda|<=4|v|sqrt(lambda)/n.
+Thus at each physical edge e,
+ (dot K_g dot K_g^*)_(e,e)
+ <=[26/n^2+26pi^2/(3n)]|v|^2 I_3 <50|v|^2 I_3.      (3)
+There are no differentiating eigenvectors in this identity: the
+Cartan color sectors and Fourier basis are parameter independent.
+The same bound follows in any fixed real mean-zero vertex basis.
+
+The established transport and frame estimates are
+ ||dot A||<=(5/2)|v|||A||, ||dot T_g||<=2|v|,
+ ||K_g||<=2n, ||dot K_g||<=3n|v|.
+Also ||C(A)K_g||_HS<=sqrt(26)||A|| and
+||C(A)dot K_g||_HS<=10|v|||A|| by (3).
+For the gauge/gauge block R_gg=-T_g^*C(A)K_g this yields
+ ||dot R_gg||_HS<=((9/2)sqrt(26)+10)|v|||A||<33|v|||A||.
+For the off-diagonal block B_gs=K_g^*C(A)Zbar, use
+ ||C(A)Zbar||_HS=sqrt(2/N)||A||.
+Its two derivative terms sum to at most
+ (3n+(5/2)2n)sqrt(2/N)|v|||A||<=8|v|||A||.
+Both off-diagonal blocks are included, so
+
+                   ||dot R||_HS<=35|v|||A||.         (4)
+
+Let a=max_e|A_e|<=1. For b=I-q(r^2)(r^2 I-xx^T), the previously
+proved q<=1/2,q'<=1/16 imply
+ ||I-b||_HS<=a||A||/sqrt(2),
+ ||d b[x][z]||_HS<=2|x||z|,
+ ||d b[x][z]||_1<=4|x||z|.                          (5)
+Here ||.||_1 is nuclear norm. For example
+||d(r^2I-xx^T)[z]||<=2|x||z| and its HS norm is at most
+2sqrt(2)|x||z|. These prove (5) directly, including x=0.
+Differentiating V^*(I-b)V, with ||dot V||<=2|v|, gives
+ ||dot P_b||_HS<=8a|v|||A||,
+ |tr dot P_b|<=14|v|||A||^2.                        (6)
+For the trace bound the two frame terms cost at most4|v|||A||^2;
+the nuclear norm of dot b costs at most4||A||||dot A||.
+
+Consequently a valid global choice is
+ p_N=sqrt(3N), K=43 p_N |v|, J=16 p_N |v|,
+ U=(5/2)p_N|v|.                                     (7)
+J and the cutoff speed U are the prior bounds. Inserting the new K
+into equations(22)--(24) of SwarmJacobianSourceFlux.txt proves the
+unconditional n^9 bound stated in section1. Nothing about the horizon
+or boundary changed in this substitution.
+
+4. The good full score has a trace cancellation
+The exact identity tr R=0 holds throughout every transported hard
+slice, so tr dot R=0. Hence
+ tr(M^(-1)dot M)
+ =-tr dot P_b+tr[(M^(-1)-I)dot M].                  (8)
+On ||R||<=1/2 and a<=1/2, M>=3I/8 and
+ ||M-I||_HS<=(sqrt(32)+1/(2sqrt(2)))||A||,
+ ||dot M||_HS<=39|v|||A||.
+Using (6), (8), and |dot log H|<=(5/2)|v|||A||^2 gives
+
+                         |ell|<=650|v|||A||^2.       (9)
+
+The value650 exceeds
+14+(8/3)(sqrt(32)+1/(2sqrt(2)))39+5/2.
+This estimate is for the complete nonlinear determinant derivative,
+not just its quadratic Taylor coefficient. It explains why estimating
+the uncentered radial term D psi throughout the good set is wasteful.
+It does not assert that a matrix inverse stays bounded on the full chart.
+
+5. Cofactor moments with homogeneous weights
+For any nonnegative locally Lipschitz homogeneous F_0 of degree p>=0,
+Euler's identity E_rad F_0=p F_0 and the exact divergences give
+ div(rho A F_0)=rho[(D+p-T-E_rad Phi)F_0],
+ div(rho A T F_0)
+ =rho[((D+p-1)T-E2-T E_rad Phi+tr(M^(-1)E_rad L))F_0].
+On the same convex inner approximations as the prior note, all radial
+outward fluxes are nonnegative. Keep their signs; the T-weighted
+horizon flux need not vanish. It follows that
+
+ E(T F_0)<=(D+p)E F_0,
+ E(E2 F_0)<=(D+p)(D+p+1)E F_0.                     (10)
+
+The formulas extend by monotone integration over the inner charts;
+no assumed finiteness of E(T^2 F_0) is needed. Locally Lipschitz
+homogeneous functions obey the displayed weak divergence identities.
+
+Set the dimensionless homogeneous size
+ P_*(A)=4 max(||R(A)||, max_e|A_e|),
+ chi(A)=min(1,max(0,P_*(A)-1)).                     (11)
+Then chi=0 on P_*<=1, chi=1 on P_*>=2, and |E_rad chi|<=2.
+The support of1-chi lies within the good set of (9). On every outer
+link face P_*>=4, so chi=1. This cutoff is not a deletion of that face.
+
+Let H_n=sum_(j=1)^floor(n/2)1/j. Convex Gaussian domination applies
+separately to ||R||^(2k) and |A_e|^(2k), k>=1. The Gaussian matrix
+variance is <=(29/2)H_n/beta; its two-sided spectral tail is
+P(||R||>t)<=2d exp(-t^2 beta/(29H_n)). Integrating this bound and
+using the edge covariance <=13I/(8beta) gives
+
+ E P_*^(2k)<=epsilon_k,
+ epsilon_k=2d k! (464H_n/beta)^k
+                   +3N (2k+1)!! (26/beta)^k.        (12)
+
+No products of convex functions are asserted to be convex. Each
+moment used in (12) is convex on its own; max^p is bounded by the sum.
+Combining (10)--(12),
+ E[1_(P_*>=1)]<=epsilon_k,
+ E[E2 1_(P_*>=1)]<=(D+2k)(D+2k+1)epsilon_k.         (13)
+Thus the exact cofactor singularity, not merely event probability,
+has a controlled tail. This step would fail with T^2 in place of E2.
+
+The outer radial mass is controlled more strongly. Integrate the first
+identity in (10) with F_0=P_*^(2k), retain nonnegative horizon flux,
+and use P_*>=4 on the outer boundary:
+
+ M_outer:=integral_outer rho A dot n
+             <=(D+2k)epsilon_k/4^(2k).              (14)
+
+6. Exact split, including boundary and normalization
+The prior identity is ell=div_rho(psi A)+r0, where
+ r0=dot log H-E_rad psi-D psi-psi E_rad log H
+                                      +2beta psi<A,Omega A>.
+Multiplication by chi gives the exact full-density decomposition
+
+ ell=(1-chi)ell+div_rho(chi psi A)+b_bad,
+ b_bad=chi r0-psi E_rad chi.                        (15)
+
+For centered smooth f the COMPLETE source therefore is
+ S_v(f)=-E[chi psi A dot grad f]
+           +E[(g+(1-chi)ell+b_bad)f]
+           +integral_outer rho(A dot n)(psi-dot r_e)f.             (16)
+Here r_e=|A_e| and the outer normal velocity obeys
+upsilon=-(A dot n)dot r_e. Both integration-by-parts and shape
+terms retain their plus signs before this substitution. The horizon
+has no first density derivative boundary term, as before; bounded
+chi psi A causes no horizon flux in (16). Multiple eigenvalue zeros
+require no spectral separation. Chi is Lipschitz, so no surface delta
+appears on its transition levels. The coefficient on the actual
+outer face remains psi-dot r_e, not a coefficient of a fictitious
+fixed domain.
+
+7. An explicit full-source bound with a small bad remainder
+Use (7), tau=117N/(8beta), and the established Gaussian-dominated
+moments E||A||^4<=3tau^2 and E(beta<A,Omega A>)^2<=h(h+2)/4.
+The relative Cartan precision derivative gives
+|g|<=beta|v|<A,Omega A>. Thus
+ ||g+(1-chi)ell||_2<=G_v,
+ G_v=|v|[650sqrt(3)tau+sqrt(h(h+2))/2].               (17)
+
+Define
+ C_bad=(15/2)N|v|+(12N+42beta N+2)K,
+ B_k^2=epsilon_k[4K^2(D+2k)(D+2k+1)
+                        +4(J+3K)^2+2C_bad^2].      (18)
+Then ||b_bad||_2<=B_k. Indeed the exact radial-ratio inequality gives
+|E_rad psi|^2<=2K^2E2+2(J+3K)^2. On the full chart,
+||A||^2<=3N, Omega<=7I, hence beta<A,Omega A><=21beta N.
+All other terms of b_bad have absolute value at most C_bad and are
+supported in P_*>=1. Equation(13) proves (18). This is a deliberately
+conservative use of the compact chart only on the suppressed part.
+
+The bounded-flux energy is
+ E[(chi psi A)^T B^(-1)(chi psi A)]
+                                  <=24beta N K^2 epsilon_k.       (19)
+The previous form trace estimate is unchanged:
+ integral_outer rho(A dot n)f^2<=T_b E_C(f),
+ T_b=D/kappa+2sqrt(24beta N/kappa).
+Combine it with (14), |psi-dot r_e|<=K+U, and Poincare for the bulk.
+For every centered hard-form test function,
+
+ |S_v(f)|<=sqrt(R_(v,k)) sqrt(E_C(f)),
+ sqrt(R_(v,k))=(G_v+B_k)/sqrt(kappa)
+       +K sqrt(24beta N epsilon_k)
+       +(K+U)sqrt[T_b(D+2k)epsilon_k/4^(2k)].        (20)
+
+The scalar drift is simultaneously controlled by
+ |m_v|<=650|v|tau+B_k+(K+U)(D+2k)epsilon_k/4^(2k).   (21)
+To see (21), integrate (15) and combine its outer flux with the
+moving-domain contribution to m_v. Gaussian normalization is retained;
+g cancels from m_v, not from the source (20).
+The old unconditional n^9 estimate from (7) can always be used if
+(20) is numerically worse. These form-dual bounds extend the source
+and its boundary functional from the smooth core by closure.
+
+For an explicit exponential interpretation, whenever beta>=928H_n,
+take k=floor(beta/(928H_n)). Since k!<=k^k and
+(2k+1)!!<=(2k+1)(2k)^k, (12) implies
+ epsilon_k<=[(6k+9)N+12]2^(-k).                     (22)
+The unsuppressed squared contribution in (20) is at most
+O((beta+beta^(-1))N^2)|v|^2=O((beta+beta^(-1))n^6)|v|^2.
+The remaining terms are explicitly (18)--(20), with no asymptotic
+claim needed. Making their polynomial prefactors negligible requires
+beta/H_n sufficiently large compared with log N. There is no claim
+of a fixed-beta uniform continuum/thermodynamic bound.
+
+8. Centering both good coefficients using Brascamp--Lieb
+The full normalized reference potential satisfies
+ Hess(-log rho)>=2beta Omega+(2/3)I.
+Brascamp--Lieb on the convex chart gives
+ Var_rho u<=E[grad u^T Hess(-logrho)^(-1)grad u].     (23)
+Apply it first on smooth convex inner domains, normalize there, and
+pass to the full domain; the density is smooth and positive on each
+inner domain. Corners are treated by convex smoothing. No boundary
+condition is imposed on the test function. The locally convex Neumann
+version is Theorem1.2(1), N=infinity, of Kolesnikov--Milman,
+"Brascamp--Lieb type inequalities on weighted Riemannian manifolds
+with boundary," https://arxiv.org/pdf/1310.2526 . Only the ordinary
+inverse-Hessian order is used, not inverse-square or generator order.
+
+First grad g=-beta dotOmega A. Equation(23) with inverse Hessian
+bounded by (2beta Omega)^(-1), followed by convex domination of the
+resulting positive quadratic form, yields
+ Var_rho g<=(1/4)tr[(Omega^(-1/2)dotOmega Omega^(-1/2))^2].          (24)
+Along the actual Cartan normal connection these are the scalar width
+derivatives. With omega(lambda)=sqrt(lambda+lambda^2/4),
+ |dot log omega|<=|dot lambda|/lambda
+               <=4|v|/(n sqrt(lambda))<=8|v|/(n sqrt(lambda0)).
+There are four charged real hard modes per nonzero momentum and the
+neutral derivative vanishes. Equation(2) gives
+ tr[(Omega^(-1/2)dotOmega Omega^(-1/2))^2]<=208n|v|^2,
+ hence Var_rho g<=52n|v|^2.                         (25)
+This is a variance bound for the geometric reference, not an equality
+of its excitation denominators with Gaussian denominators.
+
+Second the exact good density score has a uniform field-gradient bound
+
+                         ||grad_A ell||<=2600|v|||A||.            (26)
+
+Here is an explicit derivation. At a fixed Cartan parameter write the
+normal transport as dot A=W_v A, with ||W_v||<=(5/2)|v|. For a hard
+direction z, differentiating the nuclear-norm estimates in (5) gives
+ ||partial_z dot P_b||_1<=46|v|||A||||z||.           (27)
+The two frame terms cost16|v|||A||||z||. For the field terms,
+ ||d^2(I-b)[x][z,u]||_1<=8|z||u| on |x|<=1,
+so d^2(I-b)[z,W_v A] costs20 and d(I-b)[W_v z] costs10.
+The Hessian bound follows by differentiating q(t)(tI-xx^T): the
+four coefficient contributions are at most
+8q''r^4+28q'r^2+12q<=1/8+7/4+6<8.
+
+On the good set, put eta=3/8 and c0=sqrt(32)+1/(2sqrt(2)).
+Differentiate the exact score and use tr partial_z dot R=0:
+ partial_z tr(M^(-1)dotM)
+ =tr[(M^(-1)-I)partial_z dotR]-tr[M^(-1)partial_z dotP_b]
+                 -tr[M^(-1)(partial_z M)M^(-1)dotM].
+The three absolute bounds, in units |v|||A||||z||, are respectively
+ (c0/eta)35, 46/eta, and eta^(-2)(sqrt(32)+1)39.
+Indeed ||partial_z M||_HS<=(sqrt(32)+1)||z|| and (4) applies to z
+as well as A because the transported derivative of R is linear.
+Finally the Haar term satisfies
+||Hess log H||<=5/4 and ||grad log H||<=||A||, so
+|partial_z dotlog H|<=(45/8)|v|||A||||z||.
+The total coefficient is less than2536, proving (26).
+
+Let u=(1-chi)ell, extended by zero beyond P_*>=2. It is a globally
+Lipschitz function on the compact chart and vanishes near both its
+horizon and outer boundary. The bound ||R(z)||_HS<=sqrt(32)||z||
+implies ||grad chi||<=4sqrt(32) almost everywhere. Thus (9), (26)
+and the fact that grad chi is supported in P_*>=1 give
+ E||grad u||^2
+ <=2(2600)^2|v|^2[tau+288N^2 epsilon_k].
+Using Hess(-logrho)^(-1)<=(3/2)I in (23),
+
+ Var_rho u<=3(2600)^2|v|^2[tau+288N^2 epsilon_k].     (28)
+
+Because the test f in (1) is centered, every occurrence of the bulk
+coefficient can be centered without changing its source functional.
+Consequently (20) remains valid with G_v replaced by
+
+ G_v,centered=|v|[sqrt(52n)
+                         +2600sqrt(3tau+864N^2 epsilon_k)].       (29)
+
+The other terms B_k, bounded-flux energy, outer trace, and drift (21)
+remain exactly as before. This proves the full-source unsuppressed
+squared scaling O(N+beta n)|v|^2 using kappa^(-1)<=12beta; all extra
+terms are explicitly epsilon_k-suppressed. In particular neither a
+constant normalization nor a moving-boundary term was discarded when
+passing from uncentered second moments to variances.
+
+9. What this changes and what remains open
+The determinant horizon no longer forces the good part of the source
+to carry the global D psi estimate. Weighted cofactor moments allow
+the exact horizon remainder and the actual moving cutoff to be small
+together in the reference high-beta regime. Brascamp--Lieb then
+controls the centered variances and replaces the extensive square
+in (17) by the sharper (29). A next sharpening must reduce the
+remaining O(N) density-source cost or use more of the hard resolvent
+than its smallest gap. Convex Gaussian domination by itself is not
+a comparison of the two excitation resolvents.
+The separate physical Wilson operator/vacuum comparison and nonlinear
+kinetic metric remain unproved.
+
+10. Targeted diagnostics and reproduction
+Run:
+ python3 scripts/probe_yang_mills_swarm_centered_source.py
+ python3 -m py_compile scripts/probe_yang_mills_swarm_centered_source.py
+The script passes52 high-level cases:12 Fourier derivative-kernel and
+precision-width checks,12 complete augmented trace/derivative checks,
+12 mixed field/parameter score-gradient checks,12 weighted-cofactor
+ray checks, and4 exact full-source split checks. The Fourier checks
+cover n=2,3,8,16 at central, generic, and near-corner Cartan holonomies.
+All full augmented tests retain the nine constant blocks.
+
+Largest observed errors are below1.5e-10 for the Fourier derivative,
+3.1e-12 for trace cancellation,1.3e-8 for mixed score differentiation,
+4.3e-14 relative for weighted divergence, and6.1e-12 for the exact
+source split. Low-beta tests have a moving-cutoff shape term of
+absolute value0.79394 and a determinant-horizon cofactor boundary
+mass748.02, so the boundary terms are materially tested.
+
+The radial quadratures use the full augmented matrices but restrict
+integration to rays. They do not replace the all-dimensional proof,
+certify a numerical horizon, or test a physical Wilson vacuum.
+Independent analytical reviews by the parent and interacting_transfer
+are complete and PASS, including section8's mixed derivative, centered
+variance, cutoff-gradient, and width-trace constants. These reviews
+are separate from the numerical diagnostics and are not formalization.
+Results and source hashes are recorded in
+ tmp/ym-swarm-centered-source-diagnostic.json
+ tmp/ym-swarm-centered-source-verification.json.

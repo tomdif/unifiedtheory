@@ -1,0 +1,146 @@
+Blind directions and repeated omissions of spatial Wilson links
+19 November 2026
+
+Use the original finite homogeneous SU(2) Wilson transfer P=exp(-aH) at
+b>0, probability pi=h² dHaar and normalized positive Haar Perron vector
+h. Work on the gauge-invariant, flat-center-neutral cut space on a cubic
+spatial torus of side lengths >=3. Sections 1 and 2 of
+SparseAdjointPlaquettesAndRelativeLossAfterOneLinkDeletion.txt identify
+the closed one-tick spans of the retained adjoint readings and of raw
+readings invariant under the flat signs of the retained face complex.
+Here we determine what can already be lost by leaving out just one
+edge, and bound the physical heat lost in a succession of such omissions.
+
+1. Explicit cut states invisible after one tick
+
+Let e be an omitted spatial edge, u an incident plaquette, and Phi any
+real polynomial in the adjoint character of its holonomy. Use the
+bi-invariant Riemannian gradient, divergence and Laplacian on the e-th
+SU(2) link, holding all others fixed. There exists a smooth, neutral,
+gauge-invariant cut state f_Phi with
+
+             P f_Phi = h^(-2) div_e(h² grad_e Phi).                (1)
+
+It follows that f_Phi is orthogonal to every one-tick preparation P G
+with G a bounded gauge-invariant reading of the links outside e. Indeed
+pi times (1) is a Haar divergence at the missing edge, whose integral
+vanishes there with all other links fixed. This includes constants and
+also applies with any further spatial links omitted. In contrast the
+pairing with P Phi is exactly -int h² |grad_e Phi|² dHaar. It is
+strictly negative for each nonconstant polynomial: with the other links
+fixed the plaquette traverses SU(2) as e varies, and its adjoint
+character spans [-1,3]. Applying this to finite linear combinations of
+positive powers of that character proves infinite codimension for the
+one-tick prepared span of every proper spatial subgraph. This statement
+holds even for all retained raw readings that are neutral under the
+original global twists. The witness concerns one fixed preparation tick.
+
+Here are the domain details behind (1). In temporal gauge put K=w C w,
+w=exp[-b S_sp/2], with C the product Wilson kinetic convolution, and
+write lambda for the top eigenvalue of K. Set J_1=C(wh), so h=w J_1/lambda.
+All these factors are smooth and strictly positive on the fixed compact
+real cut. Smoothness of h also follows directly from this Perron
+equation since C has a smooth kernel. Define
+
+ J = div_e(w² J_1² grad_e Phi)/(w² J_1)
+   = J_1[Delta_e Phi+2 grad_e log w . grad_e Phi]
+                               +2 grad_e J_1 . grad_e Phi .
+
+In a left-invariant orthonormal link frame this is a sum of products of
+Peter-Weyl polynomials with J_1 or its first invariant derivatives.
+Log w is a finite sum of plaquette traces and a constant. Invariant
+derivatives commute with central convolution. In particular J=C v for
+some smooth v, as the following multiplier check shows.
+
+Index a single SU(2) representation by the nonnegative integer n equal
+to twice its spin. Up to a scalar the kinetic multiplier is
+c_n=I_(n+1)(b)/I_1(b)>0. For each fixed d,b, c_n/c_n' is bounded by
+C_(d,b)(1+n)^d whenever |n-n'|<=d. Indeed the series for I_m(b)
+divided by (b/2)^m/m! is between 1 and exp(b²/4), uniformly in m>=0.
+Tensor with a fixed finite-spin polynomial and the possible output
+spins shift by at most its finite spin labels, by Clebsch-Gordan. In
+the finite product of link groups, each spin block of the multiplier
+thus meets only a bounded number of neighboring blocks. The individual
+matrix-block norms of multiplication are bounded by the supremum of
+the polynomial. The product of the corresponding c_n/c_n' ratios is
+polynomially bounded in the input labels at this fixed regulator.
+Consequently C^(-1) M_poly C takes smooth vectors to smooth vectors:
+their weighted Peter-Weyl L² norms of every polynomial order are finite,
+which persists after the finite shifts and the fixed polynomial growth.
+This proves the asserted range statement for J using wh and first
+derivatives of wh as smooth inputs. There is no bounded inverse of C on
+the full Hilbert space in this argument.
+
+Set f_Phi=v/(wh). Gauge transformations and flat spatial center signs
+act by isometries on e. They preserve h,w,Phi and commute with C, so J
+and f_Phi have the stated symmetries, using injectivity of C. Finally
+h² P f_Phi=lambda^(-2) w² J_1 J=div_e(h² grad_e Phi), proving (1).
+
+2. Fixed-band size and heat transfer of the missed space
+
+Let E_e denote actual pi-conditional expectation given all raw spatial
+links except e, and Q_e=I-E_e. Both are orthogonal projections and
+preserve the neutral physical space. The local twist extension in
+SparseAdjointPlaquettesAndRelativeLossAfterOneLinkDeletion.txt shows
+that on this space the whole missed subspace for the l-tick retained
+adjoint preparation is exactly ker(E_e P^l), for each integer l>=1.
+In particular all the f_Phi above belong to it at l=1.
+
+The global Wilson form estimate (3) of PhysicalBlockCorrelationBound.txt
+is Q_e <= cosh²(b) (I-P²). Write Pi_E=1_[0,E](H). For any f in this
+missed space one has P^l f=Q_e P^l f. It follows that
+
+ ||Pi_E f|| <= exp(l aE) cosh(b) sqrt(1-exp(-2aE)) ||P^l f||.      (2)
+
+Indeed ||Pi_E Q_e||=||Q_e Pi_E|| and its square is at most
+cosh²(b)(1-exp(-2aE)) by the form estimate. Inverting P^l on Pi_E
+costs at most exp(l aE). For fixed E and bounded l a, the full
+normalized missed space has vanishing low-band fraction whenever
+a cosh²(b)->0. There is no restriction on its spatial multiplicity or
+amplitudes. If exp(-aE)>tanh(b), the exact intersection of this space
+with the band is zero. Indeed P^l is injective, preserves the band,
+and the norm of Q_e there is strictly less than one.
+
+For any j>=1 let d_j=j^j/(j+1)^(j+1). Spectral calculus gives
+||Q_e P^j||²<=cosh²(b) max_(0<=x<=1) x^(2j)(1-x²)=cosh²(b)d_j.
+The following bound does not require an initial energy restriction:
+
+ ||P^(l+j)-P^l E_e P^j|| <= cosh²(b) sqrt(d_l d_j),   l,j>=1.    (3)
+
+It follows by writing the difference as P^l Q_e² P^j. The comparison
+operator has range in the closed l-tick retained adjoint preparation
+space. At fixed positive physical durations la and ja the norm error
+is O(a cosh² b), with constants depending on those durations. Equation
+(3) states an absolute operator error; individual small late heat
+signals need their own normalization.
+
+3. Consecutive incomplete observations in the original clock
+
+Consider deterministic ticks 0<=t_1<=...<=t_k and a predetermined
+edge e_i to omit at each tick. The edges may repeat, and omissions can
+be consecutive. Starting at w_0=g, t_0=0, define
+
+          w_i=E_(e_i) P^(t_i-t_(i-1)) w_(i-1),  v_i=P^(t_i) g.
+
+With v_0=g, orthogonality of Q_(e_i) v_i and the range of E_(e_i)
+gives ||v_i-w_i||²<=||Q_(e_i) v_i||²+||v_(i-1)-w_(i-1)||².
+Contraction of P between the two ticks was used here. Summing yields
+
+ ||v_k-w_k||² <= cosh²(b) sum_i <g,P^(2t_i)(I-P²)g>.              (4)
+
+In particular for g in Pi_E the right hand side is at most
+k cosh²(b)(1-exp(-2aE))||g||². Without an energy restriction it is
+at most cosh²(b) sum_i d_(t_i) ||g||² if the first tick is positive.
+Thus k=o(1/[a cosh²(b)]) omissions introduce o(1) relative-to-input
+norm error, on a fixed band at arbitrary ticks, or on the whole space
+if every t_i is at least a fixed positive physical warmup divided by a.
+Independently randomized schedules can be conditioned upon. A schedule
+selected using unobserved link values is outside this conclusion.
+
+The projections in (3),(4) condition on the actual retained raw data.
+The equality of adjoint and raw prepared spans concerns norm closure
+after evolution. It does not turn the repeated E_e projections into a
+process which samples only adjoint links with a uniformly bounded
+preparation cost. These estimates preserve the existing homogeneous
+physical evolution when observations omit links. They do not prove a
+uniform centered contraction of that evolution at physical separation.

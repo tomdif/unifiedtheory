@@ -1,0 +1,108 @@
+A sufficient block innovation estimate on actual late Wilson sources
+
+The scale-matched Gate B3 in the 683-theorem synthesis assumes both
+hLatBlockDecay and hOSContraction. Its B3* replacement in the
+762-theorem synthesis drops hOSContraction but takes meanBlockDecay as
+an input and gives I_avg_seq independently of those means. To connect
+a measurable Wilson conditional variance to source decay, the following
+criterion uses a stationary normalized Wilson transfer and its own
+endpoint law throughout. All steps except the lower bound (3) are
+identities or inequalities for that law.
+
+Fix a lattice source f with its vacuum removed. Write T(h)=exp(-hH)
+for the stationary transfer over a block of physical duration h
+(an integer number of fine ticks), G(s)=<f,T(s)f>, and
+g_s=T(s/2)f. Work on the spectral complement of the vacuum, with the
+usual square-integrable boundary representation for f. Complex
+sources are allowed. If s/2 is not a lattice time the spectral
+power defines an ordinary boundary function. Let U,V be the two
+slab endpoints; each has the stationary marginal pi.
+
+1. A lower bound which discards only the conditional innovation
+on the bad exteriors
+
+Choose a tube exterior record Y in the same slab, with any
+source-independent mixture of block positions included in the record.
+Set X=g_s(U), Z=g_s(V), and
+
+    v(Y) = [Var(X|Y)+Var(Z|Y)]/2,
+    b(Y) = [E(X|Y)-E(Z|Y)].
+
+Suppose on some Y-measurable set D that
+Re Cov(X,Z|Y) <= r(Y) v(Y), with r(Y)<=1. Cauchy-Schwarz gives this
+with r=1 everywhere and sharper values can be established for given
+sources or exteriors. Conditional total variance gives exactly
+
+  G(s)-G(s+h) = E[v(Y)-Re Cov(X,Z|Y)] + E|b(Y)|^2/2
+              >= E[1_D (1-r(Y)) v(Y)] + E|b(Y)|^2/2 =: J(s).      (1)
+
+Indeed the left side is E|X-Z|^2/2. On D-complement its conditional
+centered part is half a variance and is nonnegative. No estimate on
+the probability of bad exteriors by itself is needed. Equation (1)
+also displays the loss if a slow state places almost all its innovation
+on those exteriors. Bounds on the frequency of D or on a separate
+unweighted innovation do not separately control the product in (1).
+
+2. It suffices to pay this bound at arbitrarily late preparations
+
+Let j index the joint regulator sequence for a fixed physical source,
+with block times h_j>0. Assume G_j(s) converges to its actual continuum
+connected diagonal G(s) for each fixed s>0; this is a source calibration
+requirement. Suppose there are S_j tending to infinity and positive
+measures w_j on preparation times [S_j,infinity) such that
+
+               0 < int G_j(s) dw_j(s) < infinity,                  (2)
+       liminf_j  int J_j(s) dw_j(s) / [h_j int G_j(s) dw_j(s)]
+                             >= m > 0.                             (3)
+
+Point masses are allowed. The measures and S_j may depend on the
+source. The rate m must work for a total family of vacuum-orthogonal
+sources. A subsequence per source suffices if it gives the same
+calibrated continuum diagonal. Equation (3) concerns a joint
+expectation in an actual Wilson endpoint law, with its actual source
+normalization; it contains no assumed exponential decay.
+
+Then, for every fixed u,t>0, G(u+t) <= exp(-mt) G(u).
+For the proof, log G_j is convex as a logarithm of the Laplace
+transform of a positive measure. For s>=S_j>=u+t,
+
+ [log G_j(u+t)-log G_j(u)]/t <= [log G_j(s+h_j)-log G_j(s)]/h_j.
+
+Consequently G_j(s+h_j)/G_j(s) >= [G_j(u+t)/G_j(u)]^(h_j/t).
+Combining this with (1), integrating, and using 1-exp(-x)<=x
+gives the finite-regulator inequality
+
+  int J_j dw_j / [h_j int G_j dw_j]
+                <= [log G_j(u)-log G_j(u+t)]/t.                   (4)
+
+The zero source is trivial; for a nonzero finite source the heat is
+strictly positive. Exponentiating (4) before taking the limit also
+handles zero continuum norm. This proof uses no uniform convergence
+in the late time, no rounding of u or t to multiples of h_j, and no
+lower bound for innovation on all eigenstates. Positivity of the
+continuum spectral measure now excludes (0,m) in each tested source:
+any positive weight in (0,m-epsilon] would violate the bound at large
+t. Density of the tested family on the vacuum complement excludes
+the band for the full Hamiltonian.
+
+The completed part is (1) and (4). A scale-matched Wilson proof would
+need a common strictly positive lower bound in (3). The known Gaussian
+innovation calculation and the finite-clock compression estimates
+do not yet bound the weighted innovation on arbitrarily late actual
+Wilson sources. Taking the full midpoint configuration as Y illustrates
+the issue: the two half-blocks are conditionally independent, but
+their mean functions coincide, so (1) then returns precisely the lost
+heat norm. Conditional independence by itself gives no lower bound.
+
+For an exact check take a stationary two-state reversible process with
+centered spin f=+1 or -1, and transfer eigenvalue exp(-tE) on f. Expose
+the midpoint at time h/2. Then r=0, b=0, and both endpoint innovations
+are G(s)(1-exp(-hE)). Their ratio in (3) is (1-exp(-hE))/h for every
+preparation s and every choice of weights. It tends to zero as E does
+while the conditional independence remains exact.
+
+The finite-regulator integrated inequality (4) is checked in
+UnifiedTheory/Clay/YangMills/WilsonLateBlockInnovation.lean,
+averaged_late_innovation_le. The prescribed-rate logical equivalence
+for B3* is checked against the 762-theorem module in
+external/yang_mills/GateB3StarExactLogicalContent.lean.

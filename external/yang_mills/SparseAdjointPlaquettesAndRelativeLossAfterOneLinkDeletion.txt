@@ -1,0 +1,446 @@
+Retained spatial adjoints, local plaquette signs and relative heat loss
+19 November 2026
+
+1. What a restricted adjoint observation can prepare
+
+Use the original finite positive-coupling SU(2) Wilson transfer P,
+Perron density pi=h^2 Haar, and neutral gauge-invariant physical
+space of OneAdjointCutAndTheExactLateWilsonHeatQuotient.txt.
+Let S be any subset of the spatial edges. Let S_2 be the elementary
+plaquettes whose four edges all belong to S. On the retained graph set
+
+ Z_S = {link signs on S with product +1 around each p in S_2}.
+
+Write A_S for bounded, gauge-invariant functions of the adjoints on S.
+Write B_S for bounded, gauge-invariant functions of the original links
+on S that are invariant under Z_S. Both are neutral on the full graph.
+For every integer l>=1,
+
+                  closure(P^l A_S) = closure(P^l B_S).              (1)
+
+Limits here are in the actual stationary cut Hilbert norm, and one
+may center both sides. No temporal adjoint data enter. For example,
+with only the four edges of one elementary square retained, every
+prepared bounded function of its fundamental trace can be approximated
+by preparing bounded functions of the absolute value of that same
+trace. Gauge averaging along a single cycle leaves its holonomy
+conjugacy class, and the adjoint conjugacy class fixes exactly this
+absolute value. A local physical source can thus be recovered using
+the same four links. No uniform bound on the approximating amplitudes
+is asserted.
+
+To prove (1) test orthogonality against any physical f. In the
+one-tick formula h^2 Pf=lambda^(-2) w^2 J_1 J_f, integrate out the
+omitted spatial links with Haar measure. Average over sign flips of
+all retained links. This signed-fiber sum vanishes precisely when f
+is orthogonal to P A_S. Compact gauge averaging permits unrestricted
+adjoint testing in this statement since Pf and its disintegration
+are already gauge invariant. Split the magnetic exponent into
+plaquettes in S_2 and all remaining faces. The resulting identity is
+
+  sum_c exp(b sum_(p in S_2) chi_p(c) Tr(x_p)/2) H_c(x_S) = 0,       (2)
+
+where c runs through retained sign patterns modulo Z_S. Each H_c
+integrates the remaining magnetic weight times J_1 J_f over all
+omitted links and sums this expression over retained signs in c.
+All factors here include the true Perron weight through J_1,J_f.
+The holomorphic extensions in x_S exist by integration over compact
+real omitted links and uniform bounds on every compact complex
+set. Almost-everywhere vanishing extends to the product complex
+group as in the one-cut proof.
+
+Along lines x_e(t)=(I+t lambda_e N_e)x_(0,e) for e in S, the
+integrated magnetic exponents have degree at most THREE in t.
+Each partially retained plaquette contains at most three retained
+edges; the omitted edges are integrated on SU(2). The J factors
+grow at most exponentially in |t|. Hence |H_c(t)| is bounded by
+C exp(C(1+|t|^3)). If S_2 is empty, (2) consists of a single
+coefficient. Otherwise retain only the non-identically-zero H_c.
+Choose a real x_0 near identity where all surviving H_c are nonzero
+and where the quartic coefficient at each retained plaquette is
+nonzero for nilpotents with distinct generic image lines. The
+distinct retained plaquette edge monomials then separate every
+two surviving cosets for generic lambda_e. On an arc of positive
+length a single quartic exponent strictly dominates all others.
+Its coefficient is bounded there by C exp(-c R^4+C R^3), and on
+the rest of the circle by C exp(C(1+R^3)). This contradicts the
+submean bound for log|H_c| at zero; a single surviving term already
+contradicts the identity. All H_c therefore vanish. Averaging over
+Z_S alone now gives zero conditional mean against B_S, since each
+coset has a common retained magnetic factor. This proves equality
+of the two orthogonal complements at l=1. Applying bounded P^(l-1)
+and taking closures proves (1). Density by truncation justifies
+bounded tests at each use.
+
+A square disk assembled from retained elementary faces measures its
+boundary sign modulo Z_S. A rectangular perimeter without its
+filling need not do so. A contractible retained cubical complex has
+only vertex-gauge flat signs, so its entire raw gauge-invariant
+prepared algebra is recovered by its own adjoints. These are equalities
+of prepared subspaces, which may be proper in the full physical space.
+
+2. Deleting one entire original spatial link
+
+Let S be the complement of an edge e on the periodic cubic torus with
+all sides >=3. Every sign field in Z_S extends to a flat sign field
+on the full torus. To see this, initially set the missing sign to +1.
+Only the four faces around e can have negative product. Each cube
+incident to e equates the signs of its two faces incident to e:
+the product of all six face signs is one and its other four faces
+are retained. These equations connect the four faces in a cycle.
+Choose the sign on e to cancel their common sign. Accordingly B_S
+contains all raw retained readings invariant under the physical
+gauge and the global flat signs. In particular E_S g belongs to
+the L2 closure of B_S for any neutral g, where E_S is the actual
+conditional expectation given the retained raw links. This follows
+from equivariance of conditional expectation under pi-preserving
+gauge and global flat transformations and the extension just proved.
+
+Here is a relative, late-heat bound which tolerates arbitrarily
+small positive gaps. Put r=||P|| on the centered neutral space and
+let g be a unit eigenstate at r (compactness at fixed cutoff).
+Assume r>0. The single-deletion estimate (3) in
+PhysicalBlockCorrelationBound.txt gives
+
+   t=||g-E_S g||^2 <= (1-r^2) cosh^2(b).                            (3)
+
+Let rho_S(l,n) be the supremum of G_F(2l+n)/G_F(2l) over centered
+adjoint sources on S with nonzero denominator. If t<1, put z=E_S g
+and write z=(1-t)g+u where u is perpendicular to g and
+||u||^2=t(1-t). Since P^l z lies in the closure in (1), its heat
+quotient is <=rho_S(l,n). The contribution of the g term to its
+Rayleigh loss relative to r^n is zero. Spectral calculus bounds
+the loss of the u term and gives, for all integers l,n>=1,
+
+  0 <= r^n-rho_S(l,n) <= r^n [t/(1-t)] d(l,n),
+  d(l,n)=max_(0<=x<=1) x^(2l)(1-x^n)
+        =[2l/(2l+n)]^(2l/n) n/(2l+n).                              (4)
+
+For 0<r<1, 1-r^2<=2(-log r) and 1-r^n>=n r^n (-log r).
+Using these inequalities BEFORE taking a small-gap limit yields
+
+  1 <= (1-rho_S(l,n))/(1-r^n)
+    <= 1 + 2 cosh^2(b)/[(2l+n)(1-t)].                               (5)
+
+Thus the single deleted continuous link can be tolerated even
+relative to the actual heat loss, including when the candidate
+physical mass tends to zero. For example along a sequence with
+r=exp(-a E), E bounded, and a cosh^2(b)->0, (3) gives t=o(1).
+One can choose cosh^2(b) << l << 1/a. The relative error in (5)
+then tends to zero uniformly in n>=1 after a preparation of
+vanishing physical duration. This condition on b holds on either
+of the logarithmic slopes quoted for b in the earlier reports if
+b denotes the coefficient of Tr(U_p)/2 and the slope is less than
+1/2. The bound only uses a cosh^2(b)->0, irrespective of a chosen
+renormalization convention.
+
+At fixed cutoff any state with eigenvalue r>tanh(b) is visible
+to some adjoint source on S: its t<1 by (3), and (1) applies to
+its nonzero retained projection. For the top eigenvalue this also
+gives lim_(l to infinity) rho_S(l,n)=r^n. Neither (1) nor (5) gives
+a strictly positive physical loss on these retained observables.
+
+3. One common local approximant for every spatial volume at fixed b
+
+For one elementary plaquette let x=Tr(U_p)/2. At every b>0 and every
+epsilon>0 there is a FINITE list of even real polynomials in x,
+depending only on b and epsilon, with the following property. For
+each real Borel function F of |F|<=1 on [-1,1], some polynomial A in
+the list satisfies, for every spatial cubic volume of side >=3,
+
+                 ||P[F(x)-A(x)]||_(L2(pi)) < epsilon.               (6)
+
+The same F can be treated using the SAME polynomial at every volume.
+There is no bound here on the degree or coefficients in terms of b and
+epsilon. Complex F can be handled by its real and imaginary parts.
+Centering each source changes the error to its centered projection,
+which can only decrease the norm in (6).
+
+For a real unit f, test the left side against f. The stationary triple
+of consecutive cut configurations y_-, U, y_+ gives the integral of
+F(Tr(U_p)/2) f(y_+). The density at these three cuts is the product
+of the two original kinetic kernels, w(U)^2 and the two outer w h
+factors, divided by lambda^2. In temporal gauge this representation
+gives exactly the physical expectation for the gauge-invariant tests.
+After integrating everything except the four links of p, the numerator
+density with respect to four independent spatial Haar links is
+
+                            exp(b x) H_f(x).
+
+To see the asserted dependence on x, the residual integral is invariant
+under independent real site gauge changes at the vertices of p. A
+single oriented cycle modulo these changes is its product modulo
+conjugation. Deleting its own magnetic factor preserves the invariance.
+The residual extends holomorphically in each of the four complex links
+by compact integration. Real gauge invariance extends to complex
+vertex gauges by analytic continuation. Evaluate the residual with
+three links identity and holonomy diag(t,1/t) on the fourth. It is
+holomorphic for t!=0 and invariant under t<->1/t. It thus descends to
+an entire function H_f(z) of z=(t+1/t)/2. At z=+1,-1 one can use
+inversion symmetry in the local parameter log(t/(+1 or -1)):
+the series is even, giving removable branch points.
+
+There is a uniform normal-family bound
+
+                |H_f(z)| <= exp(C b (1+|z|^(1/4)))                 (7)
+
+with an absolute geometry constant C independent of f and volume.
+Absorb constants independent of U in the normalized stationary
+density and use exp(b Tr/2) for each incident face. Besides p there
+are at most twelve incident spatial faces (each meets only one of
+the four edges), and eight temporal faces in the two kinetic kernels.
+In temporal gauge each of the latter also meets just one edge. Delete
+all these faces including p. The remaining positive integral with
+|f(y_+)| and the original normalization is at most exp(21b):
+reinstating the deleted real factors costs at most this much by
+pointwise comparison, the four freely integrated Haar edges have
+unit mass, and E|f(y_+)|<=1. To bound the complex residual,
+choose the root t with |t|>=1 for which t+1/t=2z. Then
+|t|<=2|z|+1. Distribute diag(t,1/t) as four identical fourth roots
+on the oriented boundary via complex site gauge. The norms of all
+factors and inverses on the boundary are <=(1+2|z|)^(1/4). Reinstate
+the partially incident faces: each holomorphic half-trace has
+absolute value at most that same norm since its other links are
+unitary. This proves (7). No minimum over Perron densities is needed.
+
+Let K be the compact-open closure of all these real-on-real H_f over
+all volumes and unit f. By (7) and Montel's theorem K is compact,
+and each member satisfies the same bound. The product of four independent
+Haar links is Haar, with half-trace law nu(dx)=(2/pi)sqrt(1-x^2)dx.
+For any bounded real F define the continuous function on K
+
+                   L_F(H)=integral F(x) exp(bx) H(x) nu(dx).
+
+Suppose a finite signed measure on K annihilates every L_A for even
+polynomials A. Its barycenter B(z), the integral of H(z) against
+that measure, is entire and satisfies (7) times the total variation.
+Even polynomials are dense in the continuous even functions on
+[-1,1], so exp(bx) B(x)+exp(-bx) B(-x)=0 on the interval and hence
+for all complex x. On any fixed arc with Re z>=|z|/2 this gives
+|B(z)|<=exp(-b|z|+O_b(1+|z|^(1/4))) times a constant. On the rest
+of the circle its log modulus is O_b(1+|z|^(1/4)). If B is nonzero,
+divide out any finite zero at the origin and apply the submean
+inequality to its log modulus. The circular upper bound tends to
+minus infinity, a contradiction. Therefore B=0. The measure
+annihilates every L_F. The Hahn-Banach and Riesz representation
+theorems in real C(K) now show L_F lies in the uniform closure of
+the L_A with A an even polynomial. Finally the functions L_F for
+|F|<=1 are uniformly bounded and equicontinuous on K since their
+common modulus is bounded by exp(b) times the uniform distance of
+two H's on [-1,1]. Arzela-Ascoli gives a finite epsilon-net, and
+approximating its members by even polynomials yields the stated
+finite list. Duality at each cutoff proves (6).
+
+This gives a volume-independent local readout even at an arbitrarily
+small prescribed absolute heat error. It passes, for continuous F, to
+thermodynamic limits of local stationary correlations by writing the
+squared norm as a correlation at separation two. The b-dependent
+cost, low-energy spectral weights of a physical source, and the
+centered contraction in physical time are different estimates.
+
+4. An explicit polynomial readout with exponentially small error
+
+For b>=1 the entire-function bound (7) gives a constructive rate.
+Fix sigma>0. There is a linear map F -> A_(b,F), the same for every
+volume, from bounded real plaquette functions to even polynomials, with
+
+ degree A_(b,F) <= C_sigma b,  ||A_(b,F)||_infty <= exp(C_sigma b)||F||_infty,
+ ||P[F(x)-A_(b,F)(x)]||_(L2(pi)) <= exp(-sigma b)||F||_infty.       (8)
+
+The polynomial sup norm above is on [-1,1]. The constants in (8) can
+be large. The construction has two polynomial extrapolations, both
+of which act on known scalar functions of a single variable.
+
+Let U_j be the Chebyshev polynomials of the second kind, orthonormal
+for the Haar half-trace law nu. Write S_d V for the projection onto
+degrees 0,...,d using these polynomials on [-1,1]. It is a polynomial
+which may be evaluated outside this interval. On |z|<=B with B>=1,
+|U_j(z)|<=(2B+1)^j by the three-term recurrence. If V is analytic
+on |z|<=R with maximum M_R and R>=2B, compare V with its Taylor
+polynomial of degree d at zero. Its Taylor error on |z|<=B is
+at most 2 M_R (B/R)^(d+1). The error on [-1,1] is <=2 M_R/R^(d+1).
+Each projected coefficient of the latter error is at most that same
+bound by Cauchy-Schwarz. Since S_d reproduces the Taylor polynomial
+and sum_(j<=d) |U_j(z)|<=(2B+2)^(d+1), this gives
+
+  sup_(|z|<=B) |V-S_d V| <= 4 M_R ((2B+2)/R)^(d+1).               (9)
+
+For a test H=H_f from (7) let K(z)=exp(bz)H(z)+exp(-bz)H(-z).
+Its odd coefficients vanish, and its even coefficients are
+2 int U_j(x) exp(bx)H(x) nu(dx), precisely two times measured adjoint
+moments. Choose T>=2 below and use (9) with B=2T,R=100T. Here
+M_R<=2 exp(bR+Cb(1+R^(1/4))). Some D=ceil(c_T b) makes
+|S_D K-K|<=1 on [T,2T], for all b>=1, f and volumes. On that
+interval z is real positive, so
+
+ |exp(-bz) S_D K(z)-H(z)| <= exp(-bT)+exp(-2bT+Cb(1+(2T)^(1/4)))
+                           <= 2 exp(-bT)
+
+for sufficiently large absolute T. This division extracts the sign
+whose magnetic weight grows in that real direction.
+
+Put z(u)=T(u+3)/2 and V(u)=H(z(u)). The observed approximation
+V_D(u)=exp(-b z(u)) (S_D K)(z(u)) on |u|<=1 (real) has the last
+uniform error. Use the polynomial S_d V_D at u=2x/T-3 to predict
+H(x) for |x|<=1. These u satisfy |u|<=4. Errors on the observed
+interval amplify at most by 10^(d+1) on |u|<=4. For the true
+function V use (9) at B=4,R=100 and (7). With d=floor(bT/16)
+the total prediction error is bounded by
+
+   2 exp(-bT) 10^(d+1)
+       + 4 exp(Cb(1+(52T)^(1/4))) 10^(-(d+1)).
+
+Choose T depending only on sigma and the absolute C in (7) so that
+this is <=exp(-(sigma+1)b) for all b>=1. The negative exponents
+are of order bT and dominate the positive O(bT^(1/4)) term. Call
+the prediction H_rec(x). Its explicit coefficients can be obtained
+by applying the two operations above to each basis polynomial:
+
+  B_j(x) = [S_d (u -> exp(-b z(u)) U_j(z(u)))](2x/T-3),
+  H_rec(x) = sum_(even j<=D) B_j(x) 2 int U_j(v) exp(bv)H(v) nu(dv).
+
+Thus the single adjoint source is the even polynomial
+
+   A_(b,F)(v) = 2 sum_(even j<=D) U_j(v) int F(x) exp(bx) B_j(x) nu(dx).
+
+It is independent of the state and lattice volume. For |x|<=1,
+|B_j(x)|<=10^(d+1)(4T+1)^D, since z(u) lies in [T,2T] on the
+projection interval. Together with |U_j(v)|<=j+1 for real |v|<=1,
+this bounds the source norm by exp(C_sigma b)||F||_infty.
+Its pairing with H is precisely int F(x)exp(bx) H_rec(x)nu(dx).
+The uniform prediction error, times exp(b)||F||_infty, proves (8)
+by duality over f. The same proof works for centered heat after
+subtracting each expectation.
+
+Along b asymptotic to a positive multiple of log(1/a), a local source
+with norm growing as a fixed power of 1/a can therefore be replaced
+after one tick to any prescribed power of a in absolute Hilbert norm,
+using a source of polynomially bounded amplitude and degree O(log(1/a)).
+For later heat times the contraction of P preserves this error. A proof
+of the full mass gap would still have to bound the loss of the heat
+that these adjoint observables prepare, including for arbitrary
+physical states and nonshrinking physical supports.
+
+The precision can also vary with the cutoff. For b>=1, s>=0 one may
+take T=T_0(1+s/b), D=ceil(C bT), d=floor(bT/16) in the construction.
+Indeed the log of the maximum in the first extrapolation is O(bT)
+and (4T+2)/(100T)<1/10. In the return extrapolation increase the
+absolute T_0 so that both terms of its error, even after multiplication
+by exp(b), are at most exp(-s)/2. The cost of evaluating U_j on
+[T,2T] contributes at most O(D log(2T)) to the log amplitude. Thus
+with absolute geometry constants the same linear readout achieves
+
+ error <= exp(-s)||F||_infty,    degree <= C(b+s),
+ log(1+||A_(b,F)||_infty) <= C(b+s)log(2+s/b)  for ||F||_infty<=1. (10)
+
+5. Extended scalar sources and a momentum-resolved physical test
+
+The preceding error bound also holds when F(x)-A_(b,F)(x) is
+multiplied by any bounded gauge-invariant function of the other
+spatial edges that is independent of the four links of p, with
+the additional factor equal to its sup norm. In the proof it stays
+inside the residual integral. Its gauge invariance preserves the
+single-cycle quotient and its bound permits the same deleted-face
+estimate in (7). Consequently products on any fixed number of
+pairwise edge-disjoint plaquettes admit simultaneous replacements
+with arbitrarily small error exp(-sigma b) and total sup cost
+exp(C_sigma,m b). To check this, order the m factors and telescope.
+At each stage choose the new precision to absorb the sup norms of
+all previously replaced factors and the finite sum of errors. For
+fixed m, (8) keeps the required degrees O_sigma,m(b).
+
+Linear superpositions do not require disjointness between summands.
+In particular let F_cut=sum_p c_p F_p(x_p) be a smeared spatial
+action or curvature observable with sum_p |c_p| ||F_p||_infty <= L.
+Replacing every term by the corresponding polynomial at common
+precision s costs at most L exp(-s) in the one-tick physical norm.
+This estimate allows stencil placements over a fixed physical
+region as its lattice diameter grows. If b is comparable to
+log(1/a) and L<=a^(-q) for fixed q, any prescribed positive power
+of a is attainable with degree O(log(1/a)) and polynomial amplitude.
+Centering and further preparation preserve the error. If the
+prepared source itself has norm >=a^v, choosing the error o(a^v)
+gives a vanishing relative error in its heat quotient: for
+nonzero vectors X,Y with ||X-Y||<=delta||X||, delta<1, the unit
+vectors differ by <=2delta and Rayleigh quotients of a positive
+contraction differ by <=4delta.
+
+For spatial Fourier smearings of translates of F in each of the
+three plaquette orientations, this gives an explicit small matrix
+test. At a chosen spatial momentum use one Fourier sum of
+U_(2j)(x_p) per orientation and per 2j<=D. Center if the momentum
+is zero. Compute the covariance matrices at separations 2l and
+2l+n using the original stationary transfer. There are at most
+3(floor(D/2)+1) sources at that momentum, independently of volume.
+A form bound C_(2l+n)<=q C_(2l) on these matrices bounds every
+quotient in this finite span by q when its denominator is positive.
+The preceding error estimate transfers the bound, with its stated
+error, to the normalized Fourier-smeared single-plaquette sources.
+Exactly null Gram directions can be discarded. The first bound is
+absolute; to transfer a bound on a vanishing LOSS one must also
+make the error smaller than that loss. No strict q at a common
+physical duration has been established for the homogeneous action,
+nor has this scalar source class been shown to see every sector.
+
+6. Simultaneous reconstruction of arbitrary functions of separated traces
+
+Select m elementary spatial plaquettes with disjoint vertex sets.
+Assume no other elementary spatial face contains edges of two
+selected plaquettes. For every bounded Borel function F of all m
+half-traces (no factorization of F assumed), a single polynomial
+in their individual squared traces approximates its one-tick state
+uniformly in the ambient volume. Explicitly, for b>=1 and s>=0, put
+
+                v = s + C m b + log(2m).
+
+The heat error is <=exp(-s)||F||_infty, the degree in each trace
+is <=C(b+v), and the source sup norm is bounded by
+
+             exp(C m(b+v) log(2+v/b)) ||F||_infty.                  (11)
+
+The constants are absolute. The estimate may apply at growing m
+but the cost then grows as specified. It becomes a polynomial
+cost in 1/a at fixed m when b and s are O(log(1/a)).
+
+Delete all action factors incident on any selected cycle in the
+stationary three-cut law. There are at most 21m, and the four-edge
+Haar products on disjoint cycles give independent half-trace laws
+in the reference integration. Gauge invariance at their disjoint
+vertices gives a holomorphic residual H in m trace variables.
+Distribute each holonomy over its own four links. The separation
+assumption puts at most one deformed matrix into each partially
+incident action face. Thus uniformly over test states ||f||<=1,
+
+          |H(z)| <= product_i W(z_i),  W(z)=exp(Cb(1+|z|^(1/4))).
+
+The original pairing is the integral of F(x) exp(b sum x_i) H(x)
+against the product of the reference half-trace laws. It may have
+arbitrary correlations among all selected plaquettes.
+
+For precision v, let R denote the univariate reconstruction of H
+from K in section 4, and let D h(z)=exp(bz)h(z)+exp(-bz)h(-z).
+Let E restrict an entire function to the real interval [-1,1].
+The calculus above gives ||RD-E||<=exp(-v) from functions of
+weighted sup norm sup_z |h(z)|/W(z) to sup norm on the interval.
+It gives ||E||<=W(1) and ||RD||<=W(1)+1. The same statements
+hold with the other coordinates left complex: simply divide the
+one-variable bound by the product of the other W's, keeping those
+other variables fixed. As we apply the operators, each variable
+already processed is measured in the unweighted real sup norm.
+Telescoping m distinct variable replacements yields
+
+ ||[(RD)_1 ... (RD)_m-E_1 ... E_m]H||_infty
+                   <= m exp(-v) (W(1)+1)^(m-1).
+
+Multiplication by exp(b sum x_i) at the final integration costs at
+most exp(mb); this is absorbed in the choice of v. Truncated moments
+of D_1...D_m H are exactly the joint even Chebyshev moments times
+2^m, since nu is symmetric in each variable. The formula for (8)
+then operates on F in each coordinate by itself: apply the explicit
+single-variable source map successively, allowing the other real
+coordinates of F as parameters. All sums are finite and the integrals
+are bounded. The degree bound and product of the m univariate
+source norms give (11). The telescope uses the norm of RD on its
+analytic inputs; multiplying the bare norm of R at each error step
+would give a substantially weaker precision requirement. This
+construction does not require independence under the Wilson law.

@@ -1,0 +1,273 @@
+INVARIANT ONE-FORMS: LOCALIZATION WITHOUT AN EXACTNESS REQUIREMENT
+2026-11-15. The physical continuum Yang--Mills mass gap is UNPROVED.
+Analytical results below are not Lean verified. They extend the existing
+coercivity inputs to the nonclosed forms produced by the local cutoff.
+They do not extend the positive global weak-coupling range.
+
+MODEL AND RESULT
+Use the actual bare4D SU2 Wilson law and product unit-S3 metric of
+MixedWardGap.txt, on periodic rectangular lattices of sides at least4.
+Let Q1 be the weighted Hodge form and omega a gauge-invariant one-form.
+Invariance here means pullback invariance, or equivalently invariance
+of its metric-dual vector field under the gauge isometries. Neither
+closedness nor horizontality is needed for the first result.
+
+The pointwise mixed Ward inequality extends to EVERY such omega:
+
+ M(omega):=sum_(e!=f)||nabla_f omega_e||_HS^2
+                         >=(4/7)|omega|^2.            (1)
+
+For the single-link law exp(kx) on S3, the lowest weighted Hodge
+one-form eigenvalue equals the scalar Poincare gap a(k). In fact,
+
+ lowest coexact-one-form eigenvalue = r_exact(k)+1,    (2)
+
+where r_exact is the first nonconstant RADIAL scalar eigenvalue.
+Since a(k)<=r_exact(k), the lowest full one-form mode is exact.
+The equality is special to this one-link geometry and density; it
+is not claimed for the interacting configuration space.
+
+Consequently, for every gauge-invariant one-form on the Wilson lattice,
+
+ Q1(omega)>=E_mu[sum_e a(beta w_e)|omega_e|^2
+                         +M(omega)+beta Hess_off S(omega,omega)]. (3)
+
+Every proved scalar lower bound on a(k) may be used here. In particular
+the previous strong-coupling bound extends, with the SAME constant,
+
+ Q1(omega)>=[25/7+d(6beta)-18beta]||omega||^2,
+ d(k)=2k^2/15-k^3/125-k^4/2500, 0<=beta<=1/4.          (4)
+
+It is positive only up to the already recorded beta_*~0.209143657.
+For a gauge-invariant cutoff chi, the form chi*dF remains invariant,
+so (1), (3), and (4) apply without any penalty for its failure to be
+closed. Scalar eigenfunction identities still require their own
+hypotheses; this statement does not license treating chi*dF as dG.
+
+1. ADD THE TWO WARD IDENTITIES BEFORE ESTIMATING
+Let v=omega^sharp, and let J_ef be the covariant derivative of v_e in
+link f, with the same right-invariant unit frames as MixedWardGap.txt.
+J is generally not symmetric. For e=(x,y), let R_e=Ad(U_e) and write
+the infinitesimal site-gauge action as (D b)_e=b_x-R_e b_y.
+
+The gauge field K_b is Killing. Invariance of v gives
+[K_b,v]=0, hence nabla_(K_b)v=nabla_v K_b. The linkwise connection
+calculation therefore gives the SAME Ward identity as for a gradient:
+
+ J D=B_v, (B_v b)_e=(b_x+R_e b_y) cross v_e.          (5)
+
+For completeness, a source action is left multiplication exp(t b_x)U,
+with covariant derivative in direction v equal to b_x cross v. A
+target action is right multiplication U exp(-t b_y), with derivative
+(R_e b_y) cross v. This gives (5) by linearity in site generators.
+It uses invariance, not d omega=0 or contraction with K_b equal to zero.
+
+Write C_e b=v_e cross b. At the source and target respectively,
+
+ J_ee + sum_(f incident x, f!=e) J_ef D_fx = -C_e,
+ -J_ee + sum_(f incident y, f!=e) J_ef D_fy R_e^-1 = -C_e. (6)
+
+The diagonal blocks cancel on ADDING these identities. The remaining
+14 link blocks are distinct, and all right multipliers are orthogonal.
+Thus Cauchy--Schwarz gives, separately in each component row,
+
+ 8|v_e|^2=||2C_e||_HS^2
+ <=14 sum_(f incident x or y, f!=e)||J_ef||_HS^2.
+
+Summation proves (1). Taking the skew parts of the equations separately
+would require symmetry of J_ee; adding them avoids that requirement.
+The lattice side assumption excludes coincident neighbors/parallel
+edges. The argument holds at singular gauge orbits and uses no inverse
+of a gauge-orbit metric. Form closure extends the integrated result
+to invariant one-forms in the form domain.
+
+2. THE SINGLE-LINK HODGE FORM: EXACT AND COEXACT MODES
+Let rho_k=exp(k cos t), and use the metric
+ds^2=dt^2+sin^2(t)ds^2_(S2). Put delta_k=rho_k^-1 delta rho_k and
+H_(p,k)=d delta_k+delta_k d on p-forms, in L2(rho_k dvol).
+Normalization of the measure is immaterial for eigenvalues.
+
+Weighted Hodge decomposition on compact S3 is orthogonal. There are
+no harmonic one-forms, since H^1(S3)=0. On exact one-forms H_(1,k)d
+=d H_(0,k), so their lowest eigenvalue is precisely a(k).
+It remains to control the weighted coexact sector (delta_k omega=0).
+
+2a. Toroidal angular modes reduce to a one-dimensional operator
+For a degree-l spherical harmonic Y on S2, put L=l(l+1), l>=1.
+Take omega=c(t)*_2 dY. This is weighted coclosed, and angular
+integration gives
+
+ ||omega||^2 = L ||Y||^2 integral rho_k c^2 dt,
+ Q1(omega) = L ||Y||^2 integral rho_k[(c')^2+L c^2/sin^2 t]dt.
+
+The radial operator is therefore
+
+ T_(l,k)=-partial_t^2+k sin t partial_t+L/sin^2 t.     (7)
+
+For l=1 and psi=sin^2 t exp(-(2/5)k cos t), direct differentiation gives
+
+ T_(1,k)psi/psi=4+(6/25)k^2 sin^2 t>=4.              (8)
+
+For psi=sin^2 t/(1+cos t)^(3/2), one instead gets
+
+ T_(1,k)psi/psi=1/4+k(3+cos t)/2>=k+1/4.             (9)
+
+The second comparison behaves as (pi-t)^-1 at the south pole.
+Smooth l=1 toroidal coefficients behave as O((pi-t)^2), and rho_k
+is smooth and positive at fixed k. The boundary term
+rho_k*(psi'/psi)*c^2 thus vanishes as O((pi-t)^3); the completed square
+is integrable. The north endpoint is also harmless. Higher l adds
+the nonnegative potential [l(l+1)-2]/sin^2 t.
+
+2b. An exact identity relates this to the radial scalar sector
+Set x=cos t and c(t)=(1-x^2)u(x). The derivative of a radial scalar
+eigenfunction is governed by the operator from ConditionalSectorGap.txt:
+
+ R_k u=-(1-x^2)u''+[5x-k(1-x^2)]u'+(3+2kx)u.
+
+The following identity is exact:
+
+ T_(1,k)[(1-x^2)u]=(1-x^2)(R_k u+u).                 (10)
+
+Both u-spaces carry weight (1-x^2)^(3/2)exp(kx)dx. Smooth toroidal
+l=1 coefficients correspond to smooth u at x=+-1. Differentiating
+a nonconstant radial scalar eigenfunction gives an R_k eigenfunction.
+Conversely, integrating a smooth R_k eigenfunction gives a radial
+scalar eigenfunction after adjustment of its additive constant: the
+derivative of A_k f-lambda f is zero. Its eigenvalue is positive by
+the existing radial lower bound. Thus the full R_k spectrum is the
+nonconstant radial scalar spectrum, and the lowest l=1 toroidal
+eigenvalue is exactly r_exact(k)+1.
+
+All higher-l toroidal form domains lie in the l=1 radial form domain,
+with an additional nonnegative potential. Their lowest eigenvalues
+cannot be smaller. The l=1 sector realizes equality.
+
+2c. The remaining coexact modes have the same spectral lower bound
+The weighted star map J_p=exp(kx)* is an isometry from p-forms at
+density rho_k to (3-p)-forms at density rho_-k, and intertwines their
+Hodge operators. This follows directly from delta_k=rho_k^-1 delta rho_k:
+it exchanges d and the weighted codifferential, up to the degree signs,
+and preserves the sum of their squared norms.
+
+For a coexact eigen-one-form omega with positive eigenvalue lambda,
+tau=J_2 d omega is a nonzero coexact eigen-one-form at -k with the same
+lambda. Indeed ||d omega||^2=lambda||omega||^2, and d^2 omega=0.
+This map exchanges toroidal and poloidal modes. A poloidal mode is
+a(t)Y dt+b(t)dY, whose exterior derivative is (b'-a)dt wedge dY;
+its weighted star is toroidal. The l=0 coclosed radial solution is
+proportional to exp(-k cos t)/sin^2 t and is not a smooth L2 form,
+so supplies no missing sector. Vector spherical harmonics exhaust
+the angular one-form components.
+
+One explicit check of this weighted duality starts with c(t)*_2 dY.
+Using d(*_2 dY)=-L Y vol_2, its weighted curl at -k has poloidal
+coefficients a=-L rho_k c/sin^2 t, b=-rho_k c'. The co-closedness
+expression -a'-(2cot t+k sin t)a+L b/sin^2 t is identically zero.
+
+Reflection t -> pi-t makes the toroidal spectra at k and -k equal.
+Therefore the lowest entire coexact eigenvalue is r_exact(k)+1.
+This proves (2), and since a(k)<=r_exact(k), the full one-form gap
+equals a(k), as claimed. This is a local spectral identity, not an
+identity between the interacting full scalar and coexact spectra.
+
+The previously proved radial lower bound r_exact(k)>=max(3,2k-13/4)
+also gives the stronger coexact estimate
+
+ gap_coexact(k)>=max(4,k+1/4,2k-9/4).                 (11)
+
+Only the last branch uses ConditionalSectorGap.txt; (8)-(9) are
+self-contained checks. Numerical Ritz values are upper estimates
+for eigenvalues and are not used to prove any lower bound here.
+
+3. THE INTERACTING DECOMPOSITION IS VALID WITHOUT CLOSEDNESS
+Apply the weighted Weitzenbock identity to an arbitrary lattice
+one-form. Subtract its conditional single-link Hodge forms. The
+diagonal rough derivatives, Ricci terms, and diagonal action Hessian
+cancel exactly, leaving
+
+ Q1(omega)=sum_e E_exterior Q_(1,e)(omega_e)
+                    +E_mu M(omega)+beta E_mu Hess_off S(omega,omega).
+
+Using the single-link gap a(beta w_e) proves (3). This is the correct
+replacement for the gradient-only identity involving ||A_e F||^2.
+No conditional tensorization or independent-link approximation enters.
+
+The crude off-diagonal Hessian bound -18||omega||^2 and (1) give
+Q1>=(25/7-18beta)||omega||^2. To obtain (4), use the same refined
+pointwise action-Hessian bound from RefinedMixedWardGap.txt and its
+scalar conditional gap 3+d(k). The latter applies to all one-forms by
+the equality just proved (or because 3+d(k)<=3.3<4 for k<=3/2).
+The remaining minimization over s_e in [-6,6] is unchanged. All bounds
+are volume independent, but their known positive window is unchanged.
+
+4. WHAT THIS FIXES IN THE LOW-STATE CUTOFF ARGUMENT
+Staple norms are gauge invariant. Thus the cutoff chi constructed in
+LowStateStapleSmallBall.txt is invariant. If F is invariant, chi*dF is
+an invariant one-form, even though d(chi*dF)=dchi wedge dF need not vanish.
+Equations (1) and (3), and any consequence proved for ALL invariant
+one-forms, apply directly. No projection back to exact forms is needed
+for these particular coercivity bounds.
+
+For a normalized exact low eigenform omega, let J be k fixed target
+links and B=(672/17)beta+5/2. The earlier cutoff gives
+
+ ||omega-chi omega||^2 <=k(17/9)B^(4/3)(2epsilon)^(8/3),
+ Q1(chi omega)-lambda||chi omega||^2
+ <=18k(17/9)2^(8/3)B^(4/3)epsilon^(2/3).              (12)
+
+If a new lower bound Q1(eta)>=c_beta||eta||^2 were established for
+every invariant eta supported on {w_l>=epsilon for l in J}, with
+c_beta independent of epsilon, (12) would imply lambda>=c_beta on
+letting epsilon decrease to zero. That is a valid localization route.
+It does NOT prove the needed complementary lower bound. If its
+constant tends to zero with epsilon or volume, the conclusion fails.
+
+Closedness remains relevant to identities specifically involving a
+scalar potential or a scalar eigenfunction. This extension removes
+that requirement from the Ward/conditional-Hodge machinery only.
+
+There is a less restrictive target than a gap on ALL invariant forms.
+Suppose, on the same regular region, one can instead prove
+
+ Q1(eta)+C_beta||d eta||^2>=c_beta||eta||^2,           (13)
+
+with c_beta>0 and C_beta>=0 independent of epsilon and volume. Since
+omega=dF/||dF|| is closed, d(chi omega)=dchi wedge omega, and
+||d(chi omega)||^2<=E|dchi|^2|omega|^2. Equations (12)-(13) imply
+(c_beta-lambda)||chi omega||^2 <=(1+C_beta)*the_error_in_(12).
+At fixed beta the right side tends to zero, so lambda>=c_beta.
+This allows a controlled penalty for failure of closedness and avoids
+replacing the goal by the stronger claim of a gap in every coexact
+sector. Equation (13) is an UNPROVED target at weak coupling. Along a
+continuum sequence, any growth of C_beta must also be included in the
+cutoff choice; it cannot be suppressed from the error bound.
+
+5. WHY REMOVING ZERO STAPLES STILL DOES NOT CLOSE WEAK COUPLING
+The existing negative pointwise representatives are already in the
+regular-staple region. ConditionalSectorGap.txt gives an actual
+noncommuting near-flat family at u=1/(2sqrt(beta)), beta>=2500:
+
+ w=sqrt(36-48u^2+16u^3) -> 6,
+ |grad_e S|^2=16u^3(1-u) ~2 beta^(-3/2).
+
+Thus its supported-link staples stay bounded away from zero, and its
+forces satisfy the previous low-state necessary bounds. Even the
+strengthened conditional-sector pointwise representative remains
+negative of order sqrt(beta). Those are not integrated Rayleigh
+quotients or low eigenstates. They show that discarding the joint
+measure/derivative structure cannot produce the remaining bound,
+even after the small-staple cutoff. The actual collective estimate
+must use more than regularity of local fibers.
+
+VERIFICATION AND STATUS
+probe_yang_mills_invariant_one_forms.py checks (8)-(10) symbolically;
+56 independent weighted completed-square integrals; 24 nonlinear
+invariant, nonclosed forms chi*dF with nonzero diagonal skew derivative,
+their finite gauge transformations, and the combined Ward identities.
+Seven finite Ritz calculations are explicitly labeled upper estimates.
+Diagnostic: tmp/ym-invariant-one-forms-diagnostic.json.
+No physical low eigenstate, continuum gap, or Lean proof is computed.
+The full goal remains active; no unsurpassable physical obstruction is
+established. The remaining task is positive integrated collective
+coercivity with the required volume and cutoff scaling.

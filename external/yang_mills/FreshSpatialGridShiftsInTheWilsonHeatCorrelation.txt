@@ -1,0 +1,129 @@
+Fresh spatial grid shifts in the Wilson heat correlation
+
+1. Independent grid shifts at two insertions
+
+Let Λ=(Z/NZ)^3, V=N^3, with a nondegenerate periodic spatial lattice.
+In the actual stationary Wilson process let π be the cut law and M the
+positive, self-adjoint, injective Perron-normalized transfer on the
+physical cut space. Write U_x for spatial translation, commuting with
+M. Take a real L²(π) cut observable f. It can be centered. For a
+subgroup G of Λ of index q set
+
+  H_z = (q/√V) Σ_{x in G+z} U_x f,       F = V^(-1/2) Σ_{x in Λ} U_x f.
+
+The mean of H_z over the q cosets is F pointwise. At an insertion on
+cut t, use a free temporal link in an adjoining layer to draw a uniform
+coset Z. For explicit implementation, take the plaquette trace rank
+in its exact conditional six-staple distribution and partition [0,1]
+into q equal intervals. This gauge-invariant rank is uniform given all
+other links. At separate insertions choose links sharing no action
+face, and use reading plaquettes avoiding the other private links.
+Conditioned on their common complement their conditional laws factor
+and all ranks are independent uniform. Hence the same is true given
+the entire spatial history. Temporal links in distinct temporal layers
+have no common plaquette. For reflected insertions about a common cut
+use distinct outward layers and reflected plaquettes. Assume all such
+layers exist as distinct layers of the slab or periodic cover. The
+rank proof including bridges with prescribed ends is in section 2 of
+ABalancedWilsonBitForTheEntireExcitationSpectrum.txt.
+
+The observable is the reading H_Z on the actual path. Conditionally on
+the spatial history, independent ranks at the insertions implement the
+product of the spatial averages exactly. In particular at n≥1,
+
+  E[H_{Z_0}(X_0) H_{Z_n}(X_n)] = E[F(X_0) F(X_n)] = ⟨F,M^n F⟩.    (1)
+
+The same product identity holds at arbitrary permitted distinct clocks,
+with a spatial-history multiplier, or on a finite periodic Wilson path
+in place of the stationary expectation. On the circle the right side
+is the original periodic correlation. It generally differs from the
+stationary matrix element. Subtracting the true mean on both sides
+preserves these identities. The ratios at any two positive physical
+clocks are exact whenever the reference correlation is nonzero.
+
+2. The exact cost at one cut and under positive heat
+
+Let P_k be the spatial momentum projections, and G^perp the characters
+whose restriction to G is trivial. Then H_0=√V Σ_{k in G^perp} P_k f
+and F=√V P_0 f. Keeping one *common* uniform shift at both insertions
+instead gives, by translation invariance and momentum orthogonality,
+
+  E_common[H_{Z}(X_0)H_{Z}(X_n)] − ⟨F,M^n F⟩
+       = V Σ_{0≠k in G^perp} ||M^(n/2)P_k f||² =: D(n).              (2)
+
+Here the usual complex Fourier projections act on the complexified
+real cut space. The sum is real and nonnegative. At n=0 this is the
+exact extra raw variance of a single randomly chosen coset. At n>0 it
+is the extra reference norm of a fixed grid after n/2 transfer ticks
+of preparation. No assumption about a lattice dispersion relation or
+any spatial decorrelation is needed. If each reading averages J
+distinct cosets drawn uniformly without replacement, and the same
+subset is used at both ends, multiply D(n) by (q−J)/(J(q−1)) for q>1.
+Indeed identical indices in the double sum have total weight 1/J,
+and the off-diagonal part is uniform on ordered distinct pairs. Fresh
+subsets instead satisfy (1) for all 1≤J≤q.
+
+Writing W_t=H_{Z_t}(X_t)−F(X_t), fresh ranks give, in the original
+stationary law and for any finite scalar time weights a_t,
+
+   E |Σ_t a_t W_t|² = D(0) Σ_t |a_t|².                             (3)
+
+To see this, condition on the entire spatial history; different W_t
+are centered and independent given that history, while the expectation
+of each conditional variance is D(0). Thus an average over m times
+has raw sampling variance D(0)/m. Its separated correlations already
+agree exactly without time averaging. Equation (3) gives no bound on
+D(0) divided by a vacuum-subtracted physical signal.
+
+3. A fixed grid can overestimate the centered Wilson norm
+
+For a concrete example let G=(ℓ Z/NZ)^3 with 2≤ℓ dividing N and N≥3.
+At x let A_x be the normalized adjoint trace of the elementary 23
+plaquette, (4(Re U_p)^2−1)/3. Put A=A_0−E_π A_0 and take
+
+      f_ε=(I−U_{e1})A+ε A,                   ε>0.
+
+These are uniformly bounded local gauge-invariant and center-neutral
+real sources for ε≤1. The full spatial sum of the difference vanishes
+identically. The zero-momentum part of A and the fixed-grid sum of
+the difference are both nonzero in L²(π). For the latter compare two
+configurations. Start with all links identity, then change the single
+positive 2-link at the origin to an imaginary unit quaternion. Exactly
+two oriented 23 plaquettes change, based at 0 and −e3. Each of their
+adjoint traces drops from 1 to −1/3. Only the first base belongs to
+G and neither belongs to G+e1. Thus the complete unnormalized sum of
+A changes by −8/3 and the coset-difference sum changes by −4/3.
+Both changes persist on open neighborhoods since the observables are
+continuous. The Perron cut law has positive density relative to Haar
+and hence full support. Vacuum centering leaves these changes intact.
+
+At every finite regulator and every finite n, injectivity of M keeps
+both indicated norms strictly positive after n/2 ticks. In (1) the
+centered reference for f_ε is ε² V||M^(n/2)P_0 A||². In (2) the
+surplus tends as ε→0 to a strictly positive number: the coset-summed
+difference has zero spatial mean and a nonzero momentum component in
+G^perp. Thus the common-grid to fresh-grid centered heat ratio diverges
+as a positive constant times ε^(-2), even at a positive reference
+n≈s/a. The constant may depend on both the regulator and n. Along a
+chosen cutoff trajectory ε can be chosen after n. This disproves any
+source-uniform conversion factor between the two centered reference
+norms already on genuine bounded local sources. It makes no assertion
+of a nonvanishing continuum normalization for this elementary loop.
+
+For f≥0 there is a complementary uncentered estimate at all n. At any
+two spatial configurations the diagonal sum of H_z(X)H_z(Y) is bounded
+by the sum over all ordered pairs of cosets. Integrating and using (2)
+gives
+
+  G_fresh^unc(n) ≤ G_common^unc(n) ≤ q G_fresh^unc(n).
+
+For J cosets with a common subset the upper factor is q/J. In the
+centered comparison this bound contains the additive term
+(q/J−1)|E F|². The preceding counterexample still applies after a
+fixed constant is added to f_ε to make it nonnegative, since its
+centered correlations are unchanged. Fixing the grid to apply a
+conditional estimate, and then using its norm as the positive-time
+reference, can therefore lose an arbitrarily large factor. A bound on
+the fresh-shift centered signal relative to its own positive reference
+would address the actual zero-momentum dynamics; its decay rate is
+undetermined by these identities.

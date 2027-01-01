@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonThreeSliceEntropy
+
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.score_forms
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.defect_ceiling
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.single_boundary
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.pair_charge
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.ordered_sum
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.close_ring
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.half_step
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.rate_range
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.all_half_steps
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.adding_one_input
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.adding_other_input
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.forgetting_condition
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.three_replacements
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.convex_increment
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.gaussian_threshold
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.gaussian_input
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.gaussian_rate
+#print axioms UnifiedTheory.Audit.WilsonThreeSliceEntropy.gaussian_clock

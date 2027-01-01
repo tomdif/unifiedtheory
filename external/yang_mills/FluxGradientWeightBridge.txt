@@ -1,0 +1,345 @@
+GRADIENT-WEIGHT CONTROL AT THE FLUX EXIT, AND A FAILED SCALAR-TO-GRADIENT INFERENCE
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical arguments and exact finite arithmetic; not Lean formalized.
+
+1. What is now proved
+StableFluxStateTransport.txt bounded actual |F|^2 weight near the stable
+flux family under the FULL4^4 Wilson measure. The attempted next step was
+to turn that into control of |dF|^2. That implication is not automatic;
+sections2-3 give both the lost factor and an exact smooth counterexample.
+
+There is, however, a new direct gradient-weight estimate at the UNSTABLE
+end of the constant-action holonomy path. Let C be the same unit-flux
+field with BOTH spectator links set to1, and put
+  C_delta,e=C_e exp(k delta_mu), epsilon=1/1024,
+  K=[-epsilon,epsilon]^4, K_in=[-epsilon/2,epsilon/2]^4.
+Let M_exit be all gauge copies of C_delta for delta in K_in. There are
+fixed rho>0 and beta0<infinity, for this4^4 lattice, such that every
+nonzero exact one-form eigenstate H1 omega=lambda omega with lambda<=2 obeys
+  nu_omega{dist(U,M_exit)<=rho/8}
+       <=2^(-floor(rho sqrt(11beta)/64)), beta>=beta0,  (1)
+  nu_omega(dU)=|omega|^2 mu_beta(dU)/||omega||^2.
+In particular this applies to omega=dF for an exact scalar eigenfunction
+AF=lambda F. All gauge copies and a fixed patch in all four holonomy
+parameters are included. No link is frozen in this statement.
+
+The radius and threshold are proved to exist but are not numerically
+bounded. A fully explicit representative-local precursor is
+  Q1(eta)>=(2+11beta/32)||eta||^2,                      (2)
+when eta is supported within product-geodesic distance1/4096 of any
+fixed gauge copy of C_delta, delta in K. Section5 extends this to an
+orbit-saturated neighborhood, paying the localization cost explicitly.
+These are auxiliary weighted Hodge bounds, not physical masses.
+A further extension in section6a controls a specified positive-width
+region in BOTH spectator holonomy angles, not just the endpoint patch.
+
+2. Why the scalar estimate does not immediately control gradients
+Write sigma_F=|F|^2 mu/||F||^2 and nu_dF=|dF|^2 mu/||dF||^2.
+If AF=lambda F with lambda>0, then ||dF||^2=lambda||F||^2. Testing the
+eigenfunction equation against chi^2 F and applying Cauchy--Schwarz gives
+  integral chi^2|dF|^2
+       <=2lambda integral chi^2|F|^2
+                                  +4 integral |dchi|^2|F|^2.
+Thus, for a cutoff equal1 on D and supported in D_plus,
+  nu_dF(D)<=2sigma_F(D_plus)
+                 +(4/lambda) integral |dchi|^2 d sigma_F. (3)
+The factor1/lambda is genuine. A bound sigma_F(D_plus)<=C lambda does
+not make the normalized gradient weight small by(3).
+
+Alternatively, apply the earlier path estimate to |dF|. The required
+energy is integral|d|dF||^2<=integral||nabla dF||^2. Weighted Bochner and
+Hess S>=-24 give only
+  integral||nabla dF||^2<=(lambda-2+24beta)||dF||^2.     (4)
+Replacing the right side by lambda||dF||^2 would drop the curvature term.
+The order-beta loss is not removed by the scalar escape theorem.
+
+3. An exact smooth diffusion separates the two weights
+This is a separate one-dimensional model, NOT a Wilson construction.
+On[0,1] choose a smooth nondecreasing V with
+  V=0 on[0,1/2], 0<V<1 on(1/2,3/4), V=1 on[3/4,1].
+For example use the standard smooth step
+  V(x)=eta(t)/[eta(t)+eta(1-t)], t=4(x-1/2),
+  eta(t)=exp(-1/t) for t>0 and0 otherwise,
+between the constant pieces. Reflect V about1 and then extend it with
+period2 to a circle of length4. This gives two wells and two flat barriers.
+
+Let f_beta be the positive ground eigenfunction of
+  -(exp(-beta V) f')'=lambda_beta exp(-beta V) f,
+  f'(0)=0, f(1)=0, f(0)=1.                            (5)
+Even reflection about0, odd reflection about1, and antiperiodicity under
+translation by2 extend it to a smooth exact eigenfunction on the circle.
+It has mean zero for the periodic Gibbs measure. The constant-potential
+pieces ensure smoothness of the reflections at both endpoints.
+
+Haar Neumann-Dirichlet Poincare comparison gives the lower bound below;
+the trial function1 on[0,3/4], then linear to0, gives the upper bound:
+  (pi^2/4) exp(-beta)<=lambda_beta<=8 exp(-beta).       (6)
+Integrating(5) once gives the exact identity
+  f'(x)=-lambda_beta exp(beta V(x)) I_beta(x),
+  I_beta(x)=integral_0^x exp(-beta V(y)) f(y)dy.        (7)
+Hence0<=f<=1 and f is decreasing. For beta>=log8, lambda_beta<=1,
+and on the well[0,1/2], f(x)>=1-lambda_beta x^2/2>=7/8.
+Its weighted squared norm on[0,1] is at least49/128.
+
+On the plateau P=[3/4,1], the scalar-state weight therefore satisfies
+  sigma_f(P)<= (32/49)exp(-beta).                      (8)
+But I_beta(x)>=7/16 there, so(6)-(7) give |f'|>=7pi^2/64.
+The total weighted derivative energy is lambda_beta||f||^2<=8exp(-beta).
+Consequently its NORMALIZED gradient weight obeys
+  nu_df(P)>=49pi^4/131072>0.036.                       (9)
+All these ratios are unchanged by reflecting to the full circle.
+
+In fact the separation is sharper. From(6)-(7), f_beta tends to1 on
+compact subsets of[0,3/4), and I_beta tends uniformly to1/2 on P.
+The boundary identity
+  1=(lambda_beta exp(beta))
+              integral_0^1 exp[beta(V-1)] I_beta dx
+then gives lambda_beta exp(beta)->8 by dominated convergence. On P,
+f_beta(x)->4(1-x). The same convergence in the energy integrals gives
+  nu_df(P)->1, exp(beta) sigma_f(P)->1/6.               (10)
+Thus even EXACT low eigenfunctions can have vanishing scalar weight
+and asymptotically all their gradient weight in the same region.
+The plateau has constant-action paths to lower potential. Adding an
+independent compact normal variable with a strictly positive quadratic
+minimum preserves the example and supplies stable normal directions.
+
+This example does not establish such concentration in Yang--Mills.
+It proves that the scalar inequality alone cannot supply the missing
+gradient estimate. Its two low-potential wells also show why information
+about how escape regions connect may matter.
+
+4. A certified negative pair in the actual Wilson flux exit
+Return to the4^4 Wilson action and the endpoint C. Use charged complex
+coordinates for i,j tangents in the01 plane. Let v0,v1, with rows x0 and
+columns x1, be the following integer-complex arrays:
+
+ v0=[ [4,3-i,2,3+i], [4,1-2i,0,1+2i],
+      [4,-1-2i,0,-1+2i], [4,-3-i,2,-3+i] ],
+ v1=[ [-4i,-3i,-3i,-4i], [-3i,-2i,1-i,2-3i],
+      [-3i,-1,i,3], [-3i,2i,-1-i,2+3i] ].
+Their total squared norm in the plane is258. With the exact charged
+Hessian formula from StableFluxHolonomy.txt, their quadratic value is
+  Q=c(444-279sqrt2)-s(506+117sqrt2),
+  c=cos(pi/8), s=sin(pi/8).                            (11)
+The formula follows by summing c|sum b_j|^2 and the signed insertion
+cross terms: the two sums are444-279sqrt2 and-253-(117/2)sqrt2.
+
+Here is an elementary rational certificate of the needed strict sign.
+The bounds707/500<sqrt2<283/200 imply c<37/40, s>191/500,
+and444-279sqrt2>0. Thus
+  Q < (37/40)(444-279*707/500)
+             -(191/500)(506+117*707/500)
+     =-105353683/500000
+     <-1677/8=-(13/16)*258.                           (12)
+The rational margin is541183/500000. Independent outward-rounded
+integer-interval evaluation of the original16 plaquette quadratic
+forms verifies the same inequality, with denominator10^40.
+
+Lift v constantly in x2,x3 and normalize by4sqrt258. Let E1 be the
+resulting real i,j tangent field and E2 its color quarter-turn, iv.
+They are orthonormal, and residual U1 symmetry gives, at C,
+  Hess S(E_i,E_i)<-13/16, i=1,2.                      (13)
+Extend their coefficients constantly in the product left-invariant
+link frame. They remain orthonormal, Haar-divergence-free, and have
+nabla_(E_i)E_i=0. Horizontality is not required for factor reversal.
+
+There is also a rigorous global Hessian lower bound at C:
+  Hess S(C)>=-I.                                     (14)
+Indeed the earlier exact certificate gives
+K01>1/4-(4-2sqrt2)>-1. At trivial spectator holonomies all transverse
+Fourier shifts are nonnegative, and the other charged blocks L01 are
+nonnegative. On the horizontal subspace H=K; on the gauge image H=0,
+because C is stationary. The neutral curl form is nonnegative. This
+accounts for every full4D direction, not just the two trial vectors.
+
+The neutral parameter change C->C_delta costs at most72epsilon in
+Hessian operator norm, by the unchanged-diagonal argument in the
+preceding state-transport note. A further full-field perturbation with
+maximum link chord at mostd costs at most96d: for each face, telescope
+its four quaternion factors in the geodesic second derivative and use
+  4d(sum_(e in p)|h_e|)^2<=16d sum_(e in p)|h_e|^2.
+Each link belongs to six faces. Product-geodesic radiusd also implies
+the same maximum-chord bound. At d<=1/4096 the total error is<=3/32.
+Consequently throughout that neighborhood of C_delta,
+  Hess S>=-35/32,
+  Hess S(E_i,E_i)<=-23/32, i=1,2.                    (15)
+The same estimates hold at every fixed gauge copy, with E_i pushed
+forward by that gauge isometry.
+
+5. Factor reversal and a normalized gauge partition
+After the unitary multiplication by exp(-beta S/2), the weighted
+one-form operator has quadratic form
+  sum_A||Q_A psi||^2+<psi,(2I+beta Hess S)psi>,
+  Q_A=nabla_(X_A)+(beta/2)X_A S.
+Reverse the factors in the two constant orthonormal directions E_i:
+  ||Q_i psi||^2=||Q_i^* psi||^2
+                     -beta integral Hess S(E_i,E_i)|psi|^2.
+Equations(15) give the exact local lower bound
+  2+beta[46/32-35/32]=2+11beta/32,                    (16)
+which proves(2) for ALL supported one-forms, including nonexact cutoffs.
+
+Now let rho<=1/4096 be small enough for the geometric cap bounds of
+StableFluxStateTransport.txt, applied to the endpoint family. Put p=771.
+There are finite positive c0,C0 such that its averaged r-ball indicators
+kappa_r obey
+  kappa_(rho/2)>=c0(rho/2)^p on dist(U,M_exit)<=rho/4,
+  kappa_rho<=C0 rho^p everywhere.                     (17)
+The endpoint has the same constant source rank771: a noncentral
+plaquette fixes gauge rank767 and four explicit winding observables
+detect the independent neutral parameters. The source box remains
+strictly inside the outer box used in the averages.
+
+For each center indexed by a=(g,delta), take a radial Lipschitz cutoff
+chi_a equal1 in its rho/2 ball, zero outside its rho ball, with
+|dchi_a|<=2/rho. Let da be normalized Haar times uniform outer-box measure,
+  A(U)=integral chi_a(U)^2 da, B(U)=integral|dchi_a(U)|^2 da.
+On Omega={dist(U,M_exit)<rho/4}, A>0. Normalize eta_a=chi_a/sqrt A.
+Then, almost everywhere,
+  integral eta_a^2 da=1,
+  integral|deta_a|^2 da
+       =B/A-|dA|^2/(4A^2)<=B/A
+       <=D:=4(C0/c0)2^p/rho^2.                      (18)
+The geometric localization cost D is finite and independent of beta.
+It has NOT been numerically bounded; ignoring it would be invalid.
+
+For any one-form omega supported in Omega, the scalar-partition IMS
+identity and(16) give
+  Q1(omega)>=(2+11beta/32-D)||omega||^2.               (19)
+This uses the full kinetic energy and pays its localization cost. It
+does not subtract an uncontrolled vertical kinetic form or assume a
+smooth mechanical horizontal projection. Gauge invariance of omega
+is not needed. Form closure justifies the Lipschitz cutoffs and the
+continuous parameter integral.
+
+For beta>=beta0:=max(1,64D/11), (19) implies
+  Q1(omega)>=(2+11beta/64)||omega||^2 on Omega.         (20)
+This is the fixed-volume, orbit-saturated coercivity promised above.
+
+6. Direct localization under the actual one-form eigenstate weight
+Let H1 omega=lambda omega with lambda<=2. For a scalar cutoff h,
+  Q1(h omega)=lambda||h omega||^2
+                          +integral |dh|^2|omega|^2.  (21)
+There is no link-component matrix correction here: the SAME h multiplies
+every component. Let M(r)=nu_omega{dist(U,M_exit)<=r}. A cutoff equal1
+through radiusr and zero beyondr+ell, with slope at most1/ell, gives
+for r+ell<=rho/4
+  (11beta/64) M(r)
+        <=ell^-2[M(r+ell)-M(r)].                     (22)
+Choose ell=8/sqrt(11beta). Then M(r)<=M(r+ell)/2. Iterating from
+rho/8 towardsrho/4 proves(1). If the floor is0 the bound is simply1;
+no nontrivial finite-beta suppression is inferred in that case.
+Equivalently, for sufficiently large beta it is at most
+  2 exp[-(rho sqrt11 log2/64)sqrt(beta)].              (23)
+The event and weight are genuine full-measure quantities. They cover
+the positive-mean flux saddle, which is not covered by the earlier
+low-mean-staple exclusion.
+
+6a. An explicit unstable holonomy region, beyond the endpoint
+The same two negative fields give a larger region without transporting
+the eigenform. Let C(alpha2,alpha3) have constant spectator links
+exp(k alpha2),exp(k alpha3), and retain the same unit flux in01. Put
+  tau_*=(1/2) arccos(15/16), approximately0.17771060.
+For0<=alpha2,alpha3<=tau_*, set
+  Delta=4-2cos(2alpha2)-2cos(2alpha3), 0<=Delta<=1/4.
+The lifted negative fields have the EXACT curvature shift
+  Hess S(C(alpha2,alpha3))(E_i,E_i)
+                   =Hess S(C)(E_i,E_i)+Delta.         (24)
+The spectator Fourier momenta have minimum shift Delta on this angle
+box: each alpha_mu lies between0 and pi/8, so zero momentum minimizes
+2-2cos(2alpha_mu+pi k/2). The gauge-corrected decomposition used in(14)
+therefore proves, in ALL directions,
+  Hess S(C(alpha2,alpha3))>=(-1+Delta)I.              (25)
+The gauge and neutral eigenvalues are nonnegative, hence also satisfy
+this negative lower bound. No horizontal projection is differentiated.
+
+Now use actual center parameters z in the outer four-dimensional box
+  z0,z1 in[-epsilon,epsilon],
+  z2,z3 in[-epsilon,tau_*+epsilon], epsilon=1/1024,
+with C_z,e=C_e exp(k z_mu). Each center is within neutral parameter
+distance epsilon PER coordinate of one C(alpha2,alpha3): clamp z2,z3
+to[0,tau_*], and treat z0,z1 and the remaining differences as the small
+shifts. The Hessian perturbation cost is again<=72epsilon. Within a
+further product-geodesic ball1/4096 the total cost is<=3/32.
+Factor reversal consequently gives
+  Q1(eta)>=[2+beta(5/8-Delta-9/32)]||eta||^2
+           >=(2+3beta/32)||eta||^2.                  (26)
+This is a full-neighborhood estimate for each center, with the same
+constant fields and their fixed gauge transforms as before.
+
+Let M_corr be all gauge copies of the INNER box
+  z0,z1 in[-epsilon/2,epsilon/2],
+  z2,z3 in[-epsilon/2,tau_*+epsilon/2].
+Its rank remains771, detected by the same noncentral plaquette and
+four winding coordinates. Its compact inner box is separated from the
+outer boundary. Repeating(17)-(20) yields a radius rho_c>0 and a finite
+geometric partition cost D_c, neither numerically bounded, such that
+  Q1(eta)>=(2+3beta/64)||eta||^2
+on dist(U,M_corr)<rho_c/4, for beta>=max(1,64D_c/3).
+The cutoff iteration now takes ell=8/sqrt(3beta), proving
+  nu_omega{dist(U,M_corr)<=rho_c/8}
+       <=2^(-floor(rho_c sqrt(3beta)/64)), lambda<=2. (27)
+All links fluctuate and both spectator angles range independently in
+this statement. It is a larger UNSTABLE region, not a transport theorem
+back to the stable source with alpha2=alpha3=pi/8. That source lies
+outside this region; the intermediate soft-mode region remains open.
+
+7. What still prevents the mass-gap conclusion
+The endpoint estimate(1), even with its extension(27), does not transport
+the GRADIENT weight across
+the neutral holonomy segment back to the stable flux neighborhood.
+The scalar path inequality and(1) cannot be combined by discarding the
+factor1/lambda in(3) or the curvature term in(4). The smooth example
+proves that additional structure is required for that inference.
+
+Possible relevant structure includes how the escape channels connect
+in the lower-action region, or a joint one-form estimate along the full
+holonomy/normal-mode corridor. Neither is established here. Other
+critical families and the vacuum region also need control. The radius,
+partition cost, and beta threshold in(1) have no proved uniformity as
+volume grows, and the physical transfer/continuum requirements remain
+unmet. The established small-beta global auxiliary window is unchanged.
+
+8. Verification and sources
+scripts/probe_yang_mills_flux_gradient_bridge.py gives the exact integer
+negative-direction certificate, its independent exact symbolic/rational
+derivation, full4D nonlinear Hessian jets and gauge checks, the exact
+spectator shift and perturbed corridor checks, normalized-partition
+algebra, and stable shooting diagnostics
+for the separate smooth diffusion. Its shooting uses lambda=c exp(-beta)
+to avoid subtracting or resolving exponentially small matrix eigenvalues.
+The analytical arguments, not those finite samples, prove(1) and(8)-(10).
+No full Wilson low eigenfunction or physical spectrum is computed.
+
+Primary context for the classical holonomy stability is Ilgenfritz et al.:
+https://arxiv.org/abs/hep-lat/0402020 . The exact lattice Hessian and
+weighted localization argument above are provided explicitly. General
+Morse--Bott spectral results, such as Assal--Bony--Michel,
+https://arxiv.org/abs/2202.02208 , are not invoked across the soft-mode
+boundary; their hypotheses have not been established for this full
+Wilson critical set.
+
+Follow-up (2026-11-15): HolonomyTransportIdentity.txt derives an exact
+directional derivative identity for eigenfunctions and applies it to a
+new gauge-equivariant, Haar-preserving holonomy flow. Metric deformation
+terms are retained. On a thermal tube around the entire gauge-saturated
+critical family, the bulk cost is beta-independent; an explicit normal
+annulus term remains unpaid. The note also proves that a uniform linear
+force-distance bound fails at an actual Wilson soft point. This improves
+the transport calculation without asserting that gradient weight has
+been transported, or that the physical mass gap has been proved.
+
+Further follow-up (2026-11-15): SoftHolonomyConfinement.txt now controls
+the normal annulus through the soft region at a cubic radius. An exact
+eigenfunction stress estimate and a full-configuration ascent field give
+actual gradient-weight tails3exp(-c beta r^3), in a fixed in-plane band
+with both spectator torons unrestricted. The paid directional budget is
+O(beta^(1/3)(log(beta))^(2/3)). Propagation along the family, global control
+and physical continuum scaling remain unresolved.
+
+FOLLOW-UP 2026-11-15: ALL FIXED UNSTABLE REGIONS
+FullToronConfinement.txt gives four exact negative real directions at
+every point of M with a negative normal eigenvalue. If its magnitude
+is bounded below by a fixed kappa>0, factor reversal and a paid finite
+partition yield exponentially small actual one-form eigenstate weight
+near the entire compact unstable set. The constants are fixed-volume
+and uncomputed, and the bound does not extend uniformly to kappa=0.

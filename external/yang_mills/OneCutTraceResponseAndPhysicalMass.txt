@@ -1,0 +1,205 @@
+A single bounded quantum readout of the physical mass threshold
+
+18 November 2026. Use the complete calibrated Wilson sources on the
+matched isotropic SU(2) tori, with the pinned construction and source
+receipts specified in ReplicaQuarterSourceRecovery.txt. The derivation
+below is analytical. It determines the decay rate of a trace norm in
+terms of the physical threshold, allowing that threshold to be zero.
+It does not give a strictly positive rate.
+
+1. A trace norm between two original reflection Grams
+
+Let the physical transfer T be divided by its Perron eigenvalue.
+At temporal circumference 4r fine steps put Z=Tr(T^(4r)). The
+normalized source kernel for one quarter is B. With no source the
+quarter kernel is T^r. Use a fixed positively supported smooth source
+word or separated smearing with fixed physical margins in its assigned
+quarter. The four-copy receipt is ||B||_4 <= D Z^(1/4), uniformly
+eventually in mesh and sufficiently large period, with D depending
+on that source. All norms on operators below are Schatten norms.
+For 0<=j<=r put
+
+        A(j)=T^j B T^(r-j),      a(j)=||A(j)||_2/sqrt(Z).
+
+Orient the time coordinate so increasing j shifts the whole source
+farther from its near reflection plane. Then a(j) is the exact
+physical two-boundary norm after j steps. The change of placement
+does not change the source normalization. Explicitly, in the convention
+A_F=T^r B_F of ReplicaQuarterSourceRecovery.txt take B=B_F^* and
+use the adjointed half kernel. For a fixed buffered original source
+there is a fixed physical width b a containing its support such that
+B=S T^(r-b). The nonempty slab S adjoins the near end, leaving the
+long empty interval at the far end. Use the original reflected label
+and conjugated coefficients in this orientation. Define, for 0<=3k<=r,
+
+        X(k)=T^(3k) B T^(3r-3k),     d(k)=||X(k)||_1/Z.
+
+This is one cyclic source insertion tested against any bounded
+operator at the closing spatial cut. The extra empty time in its
+near buffer is THREE times the buffer in A(k). The bounds are
+
+               a(k)^3/D^2 <= d(k) <= a(3k).                        (1)
+
+The upper bound uses X(k)=A(3k) T^(2r) and ||T^(2r)||_2=sqrt(Z).
+For the lower bound interpolate the operator family
+
+                    T^(3k z) B T^((3r-3k) z)
+
+on the strip 0<=Re z<=1. On its first edge the 4-norm is at most
+||B||_4; on the second its 1-norm is at most ||X(k)||_1 by unitary
+imaginary powers on the support. At theta=1/3 the interpolated
+index is 2, since (1-theta)/4+theta=1/2. Schatten interpolation
+gives ||A(k)||_2 <= ||B||_4^(2/3) ||X(k)||_1^(1/3). This cancels
+all powers of Z and proves (1) for D>0. A zero source is immediate.
+One can first compress to finite spectral subspaces of T. Imaginary
+powers are unitary there. The compressed B, X and A converge in their
+respective trace ideals. For integer powers with an endpoint exponent
+zero use the identity on that side. In the original Wilson transfer
+restricted to the physical subspace the nonnegative transfer is
+injective (the electric convolution has positive character coefficients
+and the magnetic multiplier is strictly positive).
+
+The trace dual reading can use a single yes/no quantum observable.
+Choose a fixed time-difference source F=G-tau_delta G in the quarter
+(delta>0 fixed, rounded in fine steps). Translation invariance gives
+Tr X(k)=0 exactly at each regulator. Define
+
+       b(k)=sup_(P orthogonal projection) |Tr(P X(k))|/Z .
+
+Then d(k)/4 <= b(k) <= d(k)/2. Indeed 2P-I has norm one. Conversely
+either Re X or Im X has trace norm at least ||X||_1/2. Its positive
+spectral projection tests half that norm since both parts have trace
+zero. The projection belongs to the physical Hilbert space and can
+depend on the torus, source and time. For a complex insertion this is
+a time-ordered response and may be complex. It is not asserted to be
+a probability or an event in the classical cut configuration.
+
+2. The physical exponent is retained
+
+Take k fine steps tending in physical units to t, holding t fixed
+while taking first the original mesh and then the period limit.
+The condition 3k<=r holds for each sufficiently large fixed period.
+Let psi be the continuum state for G and put v=(1-exp(-delta H))psi.
+Then a(k) and a(3k) converge in this order to ||exp(-tH)v|| and
+||exp(-3tH)v|| under the original OS Gram convergence. When the
+original periodic tables give a mixture of phases, take these Grams
+in their direct integral. Phase-specific conclusions require the
+original disintegration or support/continuity receipts. Subtraction
+of a constant associated to a different phase is unnecessary for
+the time difference. All statements also hold directly for any
+phase with such a measured sequence of Grams.
+
+No convergence of d or its optimizing projections is required. For
+their ordered lower and upper limits (or for those of the binary b)
+the following holds for v nonzero. Writing m_v for the infimum of
+the support of v's energy measure,
+
+   lim_(t->infty) -(1/(3t)) log limsup_period limsup_mesh b(k)
+    = lim_(t->infty) -(1/(3t)) log liminf_period liminf_mesh b(k)
+    = m_v.                                                        (2)
+
+Indeed the quantities inside the logarithms lie between
+||exp(-tH)v||^3/(4D^2) and ||exp(-3tH)v||/2. For each nonzero v,
+-(1/t) log ||exp(-tH)v|| -> m_v by the spectral theorem, since
+any interval just above the bottom of its support has positive
+weight. Both ends give m_v when measured over 3t of physical
+separation. The cube in (1) costs no exponential rate on this
+clock. No estimate is divided by a bare norm of a calibrated field.
+
+Thus a common upper exponential rate exp(-3mt), m>0, for the binary
+responses of all fixed time-difference sources, with source-dependent
+prefactors permitted, is sufficient for a physical gap at m in the
+space of the limiting Grams. Indeed the image of a dense core under
+1-exp(-delta H) is dense off ker H. The sparse marked approximants
+from MarkedCoarseVerticesAndPhysicalSourceRecovery.txt preserve the
+two bounding Grams for each fixed t. Their quarter-source bounds
+remain uniform by the separated point-word bounds and unchanged
+absolute Riemann weights. This also gives (2) for the rounded
+readings, with no approximation of an optimal projection required.
+Center a rounded time difference by its actual torus mean if the
+rounding does not commute with its time shift. The correction tends
+to zero by norm recovery at each fixed period.
+
+3. What ordinary observations of one spatial cut can measure
+
+Write pi(dx)=(T^(4r))(x,x) dx/Z for the actual Wilson cut law.
+For a source with u+v'=3r empty steps on the two sides, the
+conditional expectation f(x)=E[F | spatial cut=x] pairs with
+a bounded gauge-invariant multiplication g by
+
+          int g f dpi = Tr[M_g T^u B T^v']/Z .
+
+There is an ordinary, calibration-independent moment bound. Put
+l=min(u,2r), j=min(v',2r), w=l+j, q=4r/w and p=q/(q-1).
+Here 2r<=w<=3r, so 2<=p<=4. Then
+
+                      ||f||_(Lp(pi)) <= D.                          (3)
+
+To prove this, cyclically put g between T^v' and T^u. On its two
+sides use |g|^(j/w) and |g|^(l/w), leaving its phase as a bounded
+multiplication. Set p_j=4r/j, p_l=4r/l and omit zero exponents.
+The heat-multiplier estimate of QuarterSourceWeightedBoundaryExcision,
+section 2 (or its proof by interpolation), gives
+
+  ||T^j M_(|g|^(j/w))||_(p_j) <= [Z int |g|^q dpi]^(1/p_j).
+
+The adjoint inequality holds for l, since both p_j,p_l are >=2.
+Every remaining pure power T^h contributes Z^(h/(4r)) to its
+4r/h-norm. These exponents, including 1/4 for B, sum to one.
+Holder for the trace gives |int gf dpi|<=D ||g||_q, proving (3)
+by duality and truncation. If u and v' are both between r and 2r
+one has p=4. It applies in particular to spatial marks on this cut,
+by conditional expectation. No fourth moment of a coincident field
+or of a TWO-boundary density was assumed.
+
+For example in the balanced placement, if f is centered and
+sup_(|g|<=1) |int gf dpi| <= epsilon, then ||f||_2 <=
+D^(2/3) epsilon^(1/3) by ordinary L1-L4 interpolation. This
+controls the one-cut conditional mean. The supremum over all
+quantum projections in (2) can be strictly more informative.
+
+4. An exact invisible component for single-cut classical data
+
+On any nondegenerate spatial Wilson grid take o to be the real
+normalized trace of a spatial plaquette. It is a nonconstant
+gauge-invariant function. In a quarter choose two placements of o
+related by reflection about its midpoint. Their difference has
+quarter kernel, up to the sign of the chosen ordering,
+
+        B=T^a [M_o,T^b] T^a,      2a+b=r,  b>0.
+
+It is real skew-adjoint. It is nonzero: the commutator before padding
+has kernel (o(x)-o(y)) T^b(x,y), nonzero on a set of positive measure
+since the original transfer has strictly positive transition density,
+and padding on both sides is injective with dense range. For even r
+take k=r/2 for the balanced geometry (the definition of X extends
+to all k<=r; only the upper bound via A(3k) uses 3k<=r). The
+opposite-cut matrix X=T^(3r/2) B T^(3r/2) is real skew-adjoint.
+Every multiplication observable has zero trace pairing with X,
+by transpose and cyclicity or by reflecting the original circle
+through the observed cut. Yet ||X||_1>0 and the original reflected
+source norm ||T^(r/2) B T^(r/2)||_2/sqrt(Z) is strictly positive.
+The estimate d(k)>=a(k)^3/D^2 still applies in this geometry.
+The example is finite-regulator and uses a genuine Wilson observable.
+It does not assert that a bare plaquette survives continuum calibration.
+
+The placement matters even at the same coupling and period. Write
+C_o(s)=Tr(M_o T^s M_o T^(4r-s))/Z and move the cut d steps off
+balance, with X_d=T^(3r/2-d) B T^(3r/2+d). For even b and allowed
+integer d>0, choose the sign of B so that
+
+ Tr(M_o X_d)/Z=C_o(2r-b/2-d)-C_o(2r+b/2-d)>0.
+
+Indeed pair the two ordered energy indices; the difference contains
+positive products sinh(ab(E_i-E_j)/2) sinh(ad(E_i-E_j)), with a
+here denoting the physical mesh in the hyperbolic functions. Some
+off-diagonal pair is nonzero by the commutator. For d=b/2 the
+response is exactly a(r/2)^2/2, by expanding the reflected square.
+Thus another cut position recovers this particular bare signal
+with a bounded classical plaquette detector. The construction does
+not bound the optimal quantum response for arbitrary calibrated words.
+
+This identifies an exact reason that ordinary one-cut mixing, even
+with the uniform moment (3), cannot by itself bound the response
+for every insertion at every placement. The uniform positive rate
+for (2) on the original, neutral, complete source class is open.

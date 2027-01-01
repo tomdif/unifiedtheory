@@ -1,0 +1,130 @@
+Shared-roll Wilson chains and dispersion of the SU(2) block connector
+
+This calculation uses the first blocking step applied directly to the
+periodic Wilson law on the admitted fine lattice. It yields a lower
+bound on the roll dispersion of the original connector, averaged over
+the physical Wilson measure and its actual site tags. It does not assume
+a transfer gap or a distributional estimate on the frame branches.
+
+1. The original frame and the part that cancels
+
+The definitions are YM/RG/Block.lean, StepData.frames, connector,
+prediction and likelihood, and YM/RG/Patch.lean, Patch.radius, frame,
+frameMass, weight, predict and predictorMass. Write R=(J+3)L. A site's
+frame h_v(x) and the mass of its tag read only the box of radius R
+around the coarse site v in fine coordinates. The coordinate routes
+used by Patch.axial, usesMin and score stay inside their rectangular
+endpoint hull. Eligible tags use plaquettes fully inside the patch
+and its internal links. The minimizing frame may read this full patch;
+uniqueness on its active branch fixes it when the patch data are fixed.
+The same site tag is used on every incident coarse bond. Conditional
+on the fine field, marginalizing the bond tags gives one, and the site
+tags have their product of the prescribed site masses.
+
+For a positive-direction chain of k consecutive coarse bonds and
+ONE offset x common to the whole chain, define Z(x)=product_e Y_e(x),
+where Y_e is the actual connector before choosing a predictor. The
+internal frames cancel exactly, in either frame branch:
+
+ Z(x)=h_start(x) P_k(x) h_end(x)^(-1).                             (1)
+
+Here P_k is the straight fine transport of length kL starting at the
+translated offset. Normalization gives h_v(0)=1 on both branches.
+On a closed winding chain the trace of (1) is precisely the trace of
+the bare translated Wilson winding. This equality is pointwise for all
+shared site-tag configurations. Actual bond predictions may use distinct
+offsets on adjacent bonds. Then h_v(x)^(-1) h_v(y) remains at a joint.
+
+2. A lower bound on dispersion in the Wilson law
+
+Consider an OPEN straight chain in direction mu. Let the fine torus
+have longitudinal period N_s. Assume kL+2R+4 < N_s and kL-2R-2>=2,
+which ensure distinct endpoint patches longitudinally and leave an
+interior corridor. Use h=kL-2R-2 consecutive longitudinal root levels
+strictly between those patches. The roll offsets in any coordinate
+satisfy |x_i|<=J floor(L/2)<R. Thus every translated path traverses
+all the h levels exactly once, including after reducing transverse
+coordinates modulo their side lengths. Take transverse periods >= L.
+
+Let X,X' be independent rolls with law Patch.weight, independent of
+the field and tags. They come from sums of J independent uniform
+integer four-dimensional L-box draws, L odd. The probability their
+three transverse coordinates coincide modulo the transverse periods
+is at most L^(-3). Indeed the first transverse summand has maximum mass
+L^(-3) and convolution with the remaining summands cannot increase it.
+
+Fix rolls of distinct transverse position. On even-numbered corridor
+levels retain the single longitudinal link on their first path and on
+odd levels retain the one on their second path. Such parallel links
+with different longitudinal root coordinates cannot be in the same
+plaquette. None occurs in the other path. Condition on all other fine
+links and on the endpoint tags. The endpoints read no retained link.
+The tags of the other sites and all unused bond tags were marginalized
+before conditioning. The retained links are now independent under the
+actual Wilson law. Each conditional is a translated SU(2) density
+proportional to exp(t Re u), with t<=6 beta. Its quaternion mean has
+norm at most r_beta=I_2(6 beta)/I_1(6 beta), as in section 3 of
+ParallelWilsonHolonomiesAndLowEnergyWeight.txt.
+
+By (1) all other factors in the two paths are now fixed; the random
+factors on each are independent and occur only once. Quaternion
+multiplication is real bilinear and multiplicative in Euclidean norm.
+The two conditional quaternion means consequently have norms at most
+r_beta^M and r_beta^(h-M), where M is the count on the first path.
+The two paths are conditionally independent. Hence
+
+ E |Z(X)-Z(X')|^2 >= 2(1-L^(-3))(1-r_beta^h).                    (2)
+
+The squared norm is nonnegative even on the excluded roll coincidences.
+On the other hand the product telescope and group isometries give
+pointwise |Z(X)-Z(X')|^2 <= k sum_e |Y_e(X)-Y_e(X')|^2. Given the
+fine field and all physical site tags, put y_e=sum_x w(x)Y_e(x) and
+d_e=1-|y_e|. In SU(2), price(u)=1-Re(u), and d_e is precisely
+min_q sum_x w(x) price(Y_e(x) q^(-1)). The average of each squared
+difference over the two rolls is 2(1-|y_e|^2). Substitution yields
+
+   sum_e E(1-|y_e|^2) >= (1-L^(-3))(1-r_beta^h)/k,
+   max_e E d_e >= (1-L^(-3))(1-r_beta^h)/(2 k^2).                  (3)
+
+Coarse translation invariance makes the expectations the same along
+this original chain. If the geometry permits kL-2R-2>=beta, then
+1-r_beta^h is bounded below by a fixed constant for large beta,
+since 1-r_beta=1/(4 beta)+O(beta^(-2)). One may take k of order
+J+1+beta/L subject to the explicit torus condition. Thus a bound
+k sum_e E d_e=o(1) fails on such chains without removing either frame
+branch, fixing a root tag, or postulating smooth coarse transports.
+The inequality concerns dispersion across rolls. It does not preclude
+cancellation between successive errors in another path estimator.
+
+3. Relation to the predictor and the actual final noise
+
+Condition on the field and all site tags. Let Q_e be the actual
+prediction, including its bond tag. For X an independent roll with the
+same law as above, the mean price of Q_e Y_e(X)^(-1) is exactly d_e on
+the best branch, and 1-|y_e|^2=d_e(2-d_e) on the fallback. Indeed the
+best branch minimizes 1-Re(y_e q^(-1)); the fallback has Q_e=Y_e(X_e)
+with X_e an independent roll. Thus the actual branchwise mismatch lies
+between d_e and 2d_e. For a chain, the elementary product telescope
+gives E|product_e Q_e-Z(X)|^2 <= 4k sum_e E d_e. Equation (3) limits
+what that particular estimate can establish at the indicated lengths.
+
+There is also a direct upper bound for winding observations of the
+actual noisy RG output. For a path of k distinct output bonds, condition
+on the original fine field and ALL tags. Its output links are independent
+translated central noises with parameter b=beta times KernelChoices.penalty.
+The ordered product density is the k-fold central convolution translated
+by the full prediction product, since central noise can be moved through
+fixed group elements. Fourier inversion as in section 3 of the parallel
+holonomy note gives, uniformly in the complete conditioned input,
+
+   ||density-1||_infty <= C(1+b)^(3/2) [I_2(b)/I_1(b)]^(k-1).      (4)
+
+For disjoint output paths the conditional densities multiply. Thus for
+polynomially many such paths and k/[(1+b)log(1/a)]->infinity their
+joint density approaches independent Haar to every mesh power when b
+is at most polynomial in 1/a. The actual first-step b is of logarithmic
+order on the granted trajectory. This bounds the information those
+long output paths carry about the complete generating fine configuration.
+For a single blocked bond k=1; (4) gives no such suppression. Nothing
+in (1)--(4) gives an exponential-time bound for the complete local
+neutral OS source algebra. This note is analytical.

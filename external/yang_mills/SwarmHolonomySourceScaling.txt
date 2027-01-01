@@ -1,0 +1,317 @@
+HOLONOMY SCALING OF THE COMPLETE AUGMENTED HAAR SOURCE AT THE CENTER
+2026-11-16. Constructed geometric reference only. Physical mass gap UNPROVED.
+
+1. Result and scope
+At the central background C_mu=I, the full weak weighted projection
+source of SwarmCenteredJacobianSource.txt admits a sharper decomposition.
+The exact quadratic density score has a Fourier kernel bounded by
+1100|v|H_n/n, where v=dot alpha is a TOTAL Cartan-holonomy derivative
+and H_n=sum_(j=1)^floor(n/2)1/j. Its full-reference variance is bounded
+by a constant times n H_n^2 |v|^2/beta^2. The complete nonlinear
+remainder, including the determinant, is bounded separately rather
+than replaced by that quadratic score.
+
+Combining the two with the previously proved Gaussian-width source
+and the actual moving-boundary/cofactor terms gives an explicit bound
+whose unsuppressed squared form-dual cost is
+
+ O(beta n + n H_n^2/beta + N H_n log(2N)/beta)|v|^2,
+ N=n^3,                                                   (1)
+
+plus the explicit epsilon_k tails below. Thus the density portion
+improves the previous O(N) cost by a factor of order beta/[H_n log N].
+For beta at least of order n^2 log N the displayed nonlinear density
+cost is at most of order n H_n. This is a different parameter window,
+not a fixed-beta volume-uniform result. The estimate is proved only
+at C=I; generic Cartan backgrounds below are numerical diagnostics.
+The physical Wilson vacuum, full nonlinear kinetic metric, and physical
+mass gap remain unproved.
+
+2. Exact quadratic exponent and its normal derivative
+Keep the same normalized law, hard operator, and all augmented blocks:
+ rho=Z^(-1)j exp(-beta<A,Omega A>), j=H det M,
+ M=I+R-P_b, P_b=V^*(I-b)V, V=[T_g,Zbar],
+ B=f/(2beta Omega), E_C(f)=E_rho grad f^T B grad f,
+ kappa=f_min+1/(12beta), I/(8beta)<=B<=I/(2beta).
+The chart is M>0,max_e|A_e|<1 and h=6(N-1), d=3N+6, D=9N.
+For centered f the SAME complete source is
+ S_v(f)=E[(g+ell)f]+integral_outer rho upsilon f,
+ g=-(beta/2)<A,dotOmega A>, ell=dotlog j.              (2)
+
+Write J_x=|x|^2I-xx^T, P_2=(1/3)V^*J_A V. The quadratic Taylor
+exponent of minus log j is exactly
+ Q_2(A)=||A||^2/3+tr P_2+||R(A)||_HS^2/2.            (3)
+Hence ell_2=-dot Q_2. The derivative uses the actual linear normal
+transport, not just a derivative of Fourier coefficients at fixed A.
+That transport preserves ||A||, so its derivative in the first term
+of (3) vanishes. In particular
+ ell_2=-tr dotP_2-tr(R dotR),
+                         |ell_2|<=220|v|||A||^2.     (4)
+The uniform HS estimates ||R||_HS<=sqrt(32)||A|| and
+||dotR||_HS<=35|v|||A|| prove (4), together with the previous
+|tr dotP_2|<=14|v|||A||^2. It holds globally by quadratic homogeneity.
+
+3. Complete Fourier kernel, including the nine constants
+Use unitary Fourier normalization. At arbitrary Cartan alpha, let
+ T_p=D_p(D_p^*D_p)^(-1/2), K_p=H_p(D_p^*D_p)^(-1/2)
+for p!=0, and set T_0=K_0=0 because the hard gauge space has zero
+mean. For external field momentum r, p=q+r modulo the finite lattice,
+define the linear maps on the nine color/link components a:
+ L_(p,q)(a)=-T_p^* C(a)K_q,
+ B_r(a)=K_r^*C(a).
+Let P_e=(1/N)sum_p(T_p T_p^*)_(e,e)+I_3/N and
+ G_local=blockdiag_e [I_3+(tr P_e)I_3-P_e]/3.
+The exact quadratic Fourier kernel is
+
+ G(r)=G_local+(1/(2N))sum_q L_(q+r,q)^*L_(q+r,q)
+                                      +(1/N)B_r^*B_r.            (5)
+
+The last term comes from both augmented gauge/constant blocks, whose
+combined contribution to ||R||_HS^2 is2||B||_HS^2. Omitting it would
+change the finite-volume result. In (5), adjoints of L and B refer
+to their matrix-valued Hilbert--Schmidt target spaces.
+
+Let P_r=I-T_r T_r^* be the hard projection for r!=0 and let
+ C_v=blockdiag_mu C(v_mu e3/n).
+The actual linear normal velocity is
+ W_r=dotP_r P_r-P_r C_v P_r.
+Thus the exact self-adjoint hard score kernel is
+
+ D_v(r)=P_r[dotG(r)+W_r^*G(r)+G(r)W_r]P_r,
+ ell_2(A)=-sum_(r!=0) Ahat_r^*D_v(r)Ahat_r.         (6)
+
+4. A central Ward cancellation removes the normal-connection pole
+All estimates in this section are at alpha=0. Put
+ lambda_p=4sum_mu sin^2(p_mu/2), a=sqrt(lambda_p),
+ b=sqrt(lambda_q), c=sqrt(lambda_r),
+ S_3=(1/N)sum_(p!=0)lambda_p^(-3/2)<=13H_n/32.
+Inverse powers at zero below mean zero, in accordance with T_0=K_0=0.
+The other shell estimates are
+ (1/N)sum lambda_p^(-1)<=13/16,
+ (1/N)sum lambda_p^(-1/2)<=13/8, c>=4/n.             (7)
+
+On the central color sectors, direct differentiation gives
+ ||dotT_p||<=4|v|/(na),
+ ||K_q||<=2sqrt(3)/b,
+ ||dotK_q||<=8sqrt(3)|v|/(n b^2).                   (8)
+For complex a_field, ||C(a_field)||_HS=sqrt(2)|a_field|.
+Consequently, as maps into HS matrices,
+ ||L_(p,q)||<=2sqrt(6)/b,
+ ||dotL_(p,q)||<=8sqrt(6)|v|/n [1/(ab)+1/b^2].       (9)
+Using Holder on the finite momentum group,
+ (1/N)sum_q 1/[sqrt(lambda_(q+r))lambda_q]<=S_3.
+Differentiating the loop term G_gg in (5) therefore gives
+
+                     ||dotG_gg(r)||<=78 H_n |v|/n.  (10)
+
+For the normal-transport term, a direct bound on W_r would lose
+1/sqrt(lambda_r). The relevant constant part of the kernel cancels
+exactly. At r=0 the color algebra is scalar and
+ L_(p,p)(a_field)=sum_mu[-2i sin(p_mu)/lambda_p]C(a_field,mu).
+Mixed spatial averages vanish under p_mu -> -p_mu; diagonal averages
+are equal by cubic permutations. Hence
+                         G_gg(0)=c_gg I_9.          (11)
+G_local is also scalar at the central background. These statements
+are exact finite sums, not a continuum rotational approximation.
+
+Normalized incidence vectors satisfy the discrete inequality
+ ||T_(q+r)-T_q||<=2c(1/a+1/b),                       (12)
+also when one momentum is zero, with the zero-inverse convention.
+Indeed ||D_(q+r)-D_q||=c, and normalization costs at most twice this
+over the larger nonzero norm. Apply (12) to the two quadratic maps
+L in the loop difference. Equations(7), (9) then give
+
+                 ||G_gg(r)-G_gg(0)||<=39 H_n c.      (13)
+
+Meanwhile ||W_r||<=12|v|/(nc) and
+P_r(W_r+W_r^*)P_r=0. The scalar part in (11) therefore contributes
+zero to (6). Equations(13) and (8) bound the remaining normal term by
+936H_n|v|/n. This is the desired explicit cancellation of its apparent
+small-momentum pole; no inverse-generator monotonicity is used.
+
+For completeness, the local coefficient derivative costs at most
+18|v|/n. The augmented soft term obeys
+ ||G_soft(r)||<=24/(Nc^2),
+ ||dotG_soft(r)||<=192|v|/(nNc^3)<=3|v|/n,
+ ||W_r^*G_soft+G_soft W_r||<=9|v|/n,
+because Nc^3>=64. Combining all terms proves
+
+                  ||D_v(r)||<=1100H_n|v|/n.         (14)
+
+5. Quadratic norms: Gaussian equality and geometric-reference bound
+At the center omega_r=sqrt(lambda_r+lambda_r^2/4), f_r=asinh omega_r,
+and each hard momentum has six real degrees of freedom after summing
+the conjugate Fourier pairs. The exact Gaussian variance and exact
+Mehler form-dual squared norm of the centered ell_2 are respectively
+ Var_gamma ell_2=(1/(2beta^2))sum_r tr D_v(r)^2/omega_r^2,
+ R_gamma,2=(1/(4beta^2))sum_r tr D_v(r)^2/(omega_r^2 f_r).          (15)
+This is a quadratic-chaos calculation: the actual denominators are
+the pair excitation energies2f_r. It is not a result about the
+excitation spectrum of the Haar-weighted hard operator.
+
+Since omega_r>=sqrt(lambda_r), f_r>=sqrt(lambda_r)/2 and
+tr D_v(r)^2<=6(1100H_n|v|/n)^2, (7), (14) imply
+ R_gamma,2<=(39/32)1100^2 n H_n^3 |v|^2/beta^2.      (16)
+
+For the normalized geometric reference use Brascamp--Lieb with
+Hess(-logrho)>=2beta Omega, then convex domination of the resulting
+positive quadratic form, exactly as in section8 of the previous note.
+This gives twice the Gaussian variance, not its resolvent:
+
+ Var_rho ell_2<=V_2,
+ V_2=(39/8)1100^2 n H_n^2 |v|^2/beta^2.             (17)
+
+Its reference form-dual squared norm is at most V_2/kappa. We do not
+replace that estimate by R_gamma,2 or identify the two operators.
+
+6. Exact nonlinear remainder and its field gradient
+Put P_4=P_b-P_2, X=R-P_b, and
+ logH_4=logH+||A||^2/3. The resolvent identity
+ M^(-1)=I-X+X^2M^(-1) gives the exact finite-field remainder
+
+ ell-ell_2=dotlogH_4-tr dotP_4+tr(P_b dotR)+tr(R dotP_b)
+                 -tr(P_b dotP_b)+tr[X^2M^(-1)dotM].  (18)
+
+On the same good set r=||R||<=1/2, a=max_e|A_e|<=1/2, M>=3I/8,
+the full remainder satisfies
+
+ ||grad_A(ell-ell_2)||<=5000|v|(r+a)||A||.            (19)
+
+Here are sufficient constants for auditing (19). For hard z, the
+previous note gives ||partial_z dotP_b||_1<=46|v|||A||||z||,
+||dotM||_HS<=39|v|||A||, ||partial_z M||_HS<=7||z||.
+Since q-1/3<=a^2/16,
+ ||d(I-b-J/3)[x][z]||_1<=(3/4)|x|^3|z|,
+ ||d^2(I-b-J/3)[x][z,u]||_1<=(21/8)|x|^2|z||u|.
+Thus the first two differentiated terms of (18) cost at most
+(5/4+12)a^2|v|||A||||z||. The next three cost at most
+[95a+46(a+r)+39a^2]|v|||A||||z||.
+Let s=r+a^2/2<=5/8. Differentiating the last trace, with
+||X||_HS<=(sqrt(32)+a/sqrt(2))||A||, costs at most
+[2018s+2065s^2]|v|||A||||z||<=3310s|v|||A||||z||.
+The total is below4000(a+r)|v|||A||||z||;5000 is a safe margin.
+The bound concerns the full determinant beyond quadratic order,
+including every augmented block, and not an asserted formal series.
+
+7. A normalized fourth-moment bound for the small-field factor
+Retain P_*=4max(||R||,max_e|A_e|), chi=clip(P_*-1,0,1),
+tau=117N/(8beta), and epsilon_k from the previous note:
+ epsilon_k=2d k!(464H_n/beta)^k+3N(2k+1)!!(26/beta)^k.
+All weighted cofactor and moving-boundary estimates remain unchanged.
+For a useful low moment, define F(L)=L^2+2L+2 and
+
+ zeta=(16/beta)sqrt[(29H_n)^2 F(log(2d))
+                               +(39/4)^2 F(log(18N))].           (20)
+
+Then E_rho P_*^4<=zeta^2. To prove it, integrate the Gaussian matrix
+tail min(1,2d exp[-t^2 beta/(29H_n)]) for ||R||. For local amplitudes,
+bound max_e|A_e| by sqrt(3) times the largest of9N real coordinates;
+each has variance<=13/(8beta), so the coordinate union tail has
+prefactor18N. The elementary integral of min(1,L_0 exp(-u)) gives
+second moment F(log L_0). Convex domination applies to ||R||^4 and
+each maximum norm to the fourth power. No product of convex functions
+is asserted to be convex. Finally use max^4<=sum of the two fourth
+powers. This proves the fully normalized estimate (20).
+
+For u_rem=(1-chi)(ell-ell_2), (19), ||grad chi||<=4sqrt(32), and
+|ell-ell_2|<=870|v|||A||^2 on the good set give
+ E||grad u_rem||^2
+ <=(sqrt(3)/2)5000^2|v|^2 tau zeta
+                       +9216(870)^2|v|^2 N^2 epsilon_k.
+Here r+a<=P_*/2 and Cauchy--Schwarz uses E||A||^4<=3tau^2.
+Brascamp--Lieb with inverse Hessian <=3I/2 proves
+
+ Var_rho u_rem<=V_rem,
+ V_rem=|v|^2[(3sqrt(3)/4)5000^2 tau zeta
+                              +13824(870)^2N^2epsilon_k].        (21)
+
+The function u_rem is supported away from both the determinant
+horizon and outer cutoff; the remaining parts are kept below.
+
+8. Full weak source, bad part, actual cutoff, and drift
+Write psi=-tr(M^(-1)dotM)/tr(M^(-1)L), as before. The previous exact
+identity for ell was
+ ell=(1-chi)ell+div_rho(chi psi A)+b_bad.
+Adding and subtracting ell_2 gives
+ ell=ell_2+u_rem+div_rho(chi psi A)+b'_bad,
+                         b'_bad=b_bad-chi ell_2.     (22)
+The additional term is kept in the bad part. By (4), it is bounded
+there by660N|v|. All horizon, cofactor, and boundary arguments from
+the prior note apply without modification.
+
+Set K=43sqrt(3N)|v|, J=16sqrt(3N)|v|, U=(5/2)sqrt(3N)|v|,
+ C'_bad=(15/2+660)N|v|+(12N+42beta N+2)K,
+ B'^2_k=epsilon_k[4K^2(D+2k)(D+2k+1)
+                          +4(J+3K)^2+2(C'_bad)^2],
+ T_b=D/kappa+2sqrt(24beta N/kappa).
+The exact full weighted projection source obeys
+
+ |S_v(f)|<=sqrt(R_v) sqrt(E_C(f)),
+ sqrt(R_v)=[sqrt(52n)|v|+sqrt(V_2)+sqrt(V_rem)+B'_k]/sqrt(kappa)
+       +K sqrt(24beta N epsilon_k)
+       +(K+U)sqrt[T_b(D+2k)epsilon_k/4^(2k)].        (23)
+
+This controls the SAME full coefficient g+ell in (2). The boundary
+term remains integral rho(A dot n)(psi-dot r_e)f with its original
+sign; no fixed-domain replacement or omission of cutoff motion occurs.
+The previous scalar drift bound is still valid unchanged:
+ |m_v|<=650|v|tau+B_k+(K+U)(D+2k)epsilon_k/4^(2k),
+with the original B_k, because (22) only adds and subtracts the
+same quadratic term. Thus normalization is retained independently
+of the centered bulk variance estimates.
+
+Using kappa^(-1)<=12beta, tau=O(N/beta), and
+zeta=O(H_n log(2N)/beta) proves the unsuppressed scaling (1).
+The remaining terms are explicitly given in (20)--(23), not hidden
+inside an unspecified bad-event error. Choosing k as in the previous
+note supplies exponential suppression when beta/H_n dominates log N.
+
+9. Remaining obstruction and diagnostic scope
+The center cancellation removes the extra extensive cost for the
+quadratic coefficient and yields a controlled nonlinear correction.
+It does not prove that the nonlinear density source is O(nH_n) at
+fixed beta or at the logarithmic beta scales relevant to a continuum
+construction. Extending the kernel estimate uniformly across the
+whole Cartan cell and reducing the full nonlinear remainder in that
+regime are genuine remaining problems. The physical Wilson operator
+comparison is separate and still open.
+
+The diagnostic script computes (5)--(6), checks them against direct
+complete augmented quadratic forms and full small-field scores, and
+evaluates the exact Gaussian pair-energy sums. Finite-n trends are
+numerical evidence only. They do not replace the all-n bound (14) or
+the complete remainder estimate (21)--(23).
+
+10. Reproduction and targeted verification
+Run:
+ python3 scripts/probe_yang_mills_swarm_holonomy_source.py
+ python3 -m py_compile scripts/probe_yang_mills_swarm_holonomy_source.py
+The script passes14 high-level cases:8 exact Fourier kernel/norm
+cases at n=2,3,4,6 and6 full nonlinear remainder cases at n=2,3.
+The center cases check the scalar zero-momentum identity, discrete
+kernel-difference bound, derivative bound, and all-n norm ceilings.
+The generic Cartan cases are only finite numerical checks of the
+formula and do not claim an extension of the central theorem.
+
+Maximum observed discrepancies are1.35e-11 for the exact Fourier
+kernel against direct complete augmented quadratic derivatives,
+3.93e-7 for full small-field Richardson extrapolation,5.6e-17 for
+the scalar central kernel, and5.7e-13 for the complete nonlinear
+remainder identity. Gaussian pair-energy norms at beta=1 for central
+n=3,4,6 are approximately0.00014540,0.00028016,0.00067622. These
+numbers are finite diagnostics, not evidence replacing (14)--(17).
+The n=2 central sample has a numerically vanishing quadratic score
+but a nonzero full nonlinear remainder (about-0.00044648 at the
+largest tested field); this illustrates why the remainder is retained.
+
+Artifacts:
+ tmp/ym-swarm-holonomy-source-diagnostic.json
+ tmp/ym-swarm-holonomy-source-verification.json.
+Independent analytical reviews by the parent and noncommuting_sources
+are complete and PASS, including the central Fourier cancellation,
+augmented constant blocks, pair-energy/variance factors, and complete
+nonlinear remainder. These reviews are not Lean formalization.
+The complete theorem remains center-only, geometric-reference-only,
+and outside the prior logarithmic-volume window when the nonlinear
+density cost is required to be of order nH_n. No physical mass gap
+or physical kinetic-metric comparison is established.

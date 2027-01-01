@@ -1,0 +1,308 @@
+SMALL FORCE CONTAINS STABLE NONFLAT FIELDS AND COLLECTIVE ESCAPE PATHS
+2026-11-14. Physical continuum mass gap UNPROVED. No Lean claim.
+Continuation:CutRotationGap.txt retains the nonlinear soft mode, proves
+its mixed cubic escape, and supplies exact conditional rotation bounds
+under the full Wilson law without the Gaussian approximation used here.
+
+1. The new check changes which small-force estimate is plausible
+The preceding LowStateForceTails.txt bounds high force under exact
+low-eigenstate gradient weights. It leaves a small-force coercivity
+estimate open. A possible next step would be to treat every nonflat
+stationary field as an unstable saddle. That step is false even for
+the actual finite4D SU(2) Wilson action with periodic boundary conditions.
+
+This note certifies an explicit nonflat stationary LOCAL MINIMUM on
+the4^4 lattice. The classical Hessian is strictly positive transverse
+to gauge directions and four holonomy parameters, with lower bound1/4.
+These holonomy parameters provide a constant-action path to a saddle
+and then a decreasing-action path. Thus this is not a positive-action
+barrier or a counterexample to a quantum mass gap.
+
+An additional calculation derives the leading density along the stable
+holonomy family from the actual finite-dimensional localized Wilson
+integral. It favors motion toward loss of stability. Its remainder is
+controlled only at this fixed volume and away from the stability boundary;
+it is not a state-weighted or continuum-uniform coercivity theorem.
+
+2. Exact stationary field, including the winding holonomies
+Use quaternion units i,j,k, with ij=k, and
+  S(U)=sum_p(1-Re H_p), unit-S3 product metric.
+On the periodic N^4 lattice write x_mu=0,...,N-1 and theta=2pi/N^2.
+The usual periodic Abelian unit-flux field has
+  U0(x)=exp(-k theta N x1) if x0=N-1, and1 otherwise,
+  U1(x)=exp(k theta x0),
+  U2(x)=U3(x)=1.
+Its01 plaquettes are exp(k theta); all other plaquettes are1.
+Every action force vanishes: opposite incident flux faces cancel, and
+the other faces have zero imaginary part. This is an exact statement,
+including the periodic seams, not a continuum approximation.
+
+Set N=4 from here through the certification, theta=pi/8, and instead put
+  U2(x)=U3(x)=exp(k pi/8).                                (1)
+The plaquettes and all action forces remain unchanged. The winding
+holonomies in directions2,3 are k, with normalized real trace0.
+The action is256(1-c), where
+  c=cos(pi/8)=sqrt(2+sqrt2)/2,
+  s=sin(pi/8)=sqrt(2-sqrt2)/2.
+
+The modification is not a periodic gauge transformation: the winding
+traces have changed. Every contractible Wilson-loop trace is unchanged,
+since the commuting extra phases cancel in any loop of zero winding.
+Nevertheless the global charged Hessian changes, as shown next.
+
+3. Exact charged Hessian and its certificate
+Represent an i,j tangent by the complex number z with tangent
+Re(z)i+Im(z)j. On the16 sites of the01 plane let
+  (T0 z)(x,y)=exp(2i alpha0(x,y)) z(x+1,y),
+  (T1 z)(x,y)=exp(2i alpha1(x,y)) z(x,y+1),
+where alpha0=-pi*y/2 on x=3 and0 otherwise, alpha1=pi*x/8.
+All indices are periodic. Put r=exp(i pi/4); T0 T1=r T1 T0.
+For a charged two-component field a=(a0,a1), the four transported
+insertions into a01 plaquette are
+  b=(a0,T0 a1,-r T1 a0,-r a1).
+Direct quaternion differentiation gives the EXACT quadratic form
+  <a,H01 a>=sum_(x,y) [c|sum_j b_j|^2
+                         +2s sum_(j<l) Im(conj(b_j)b_l)]. (2)
+Equivalently the four-insertion matrix has diagonal c, upper entries
+c-is, and lower entries c+is. Define the gauge derivative and its
+positive correction by
+  D01=(I-T0,I-T1)^T, K01=H01+D01 D01*.
+Stationarity gives H01 D01=0.
+
+The finite certificate supplied by the companion script proves
+  K01+(4-2sqrt2)I > (1/4)I.                              (3)
+This is a32-by-32 complex Hermitian matrix, or64-by-64 real symmetric
+matrix. All its coefficients are built explicitly from rational numbers,
+sqrt2, c, and s. The certificate uses outward-rounded INTEGER interval
+arithmetic with denominator10^40 for every addition, multiplication,
+positive division, and square root. It performs interval LDL factorization
+of the real matrix after subtracting(1/4)I. All64 pivot intervals have
+strictly positive rational lower endpoints. The smallest lower endpoint
+is greater than1.0072; the largest interval width is below2.16e-33.
+This is a finite arithmetic positivity certificate, not an inference from
+rounded numerical eigenvalues. The diagnostic eigenvalue is about0.322619.
+
+For completeness, floor/ceiling division in the script always rounds
+interval endpoints outward. A square-root enclosure is obtained by
+integer square roots, with its upper endpoint incremented if needed.
+Interval LDL encloses each exact pivot recursively. Positive lower
+endpoints therefore imply an exact positive-definite LDL factorization.
+The full matrix construction and all pivot lower numerators are retained
+in scripts/probe_yang_mills_stable_flux_holonomy.py and its JSON output.
+
+4. Why this certifies ALL4D perturbations, not just a trial subspace
+In directions2,3 the charged translations are exp(i pi/4) times the
+ordinary lattice translations. Fourier momenta give
+  delta(k2,k3)=sum_(a=2,3) [2-2cos(pi*k_a/2+pi/4)]
+               >=4-2sqrt2.                               (4)
+Let D be the full charged gauge derivative, and H the full classical
+charged Hessian. The exact gauge-corrected operator K=H+D D* splits,
+for each pair of transverse Fourier momenta, into
+  [K01+delta I] direct_sum [L01+delta I] direct_sum [L01+delta I],
+  L01=D01*D01>=0.                                         (5)
+The flat mixed planes have ordinary covariant-curl quadratic forms;
+their cross terms cancel those from D D*. The01 block is precisely(2).
+The transverse translations commute with T0,T1, so the Fourier
+decomposition is exact, with no lost mixed terms.
+
+Equations(3)-(5) imply K>(1/4)I on ALL charged fields. Since H D=0
+and H is self-adjoint, the orthogonal complement of the gauge image is
+invariant, and H=K there. Thus the charged Hessian is nonnegative, has
+exactly the gauge kernel, and is>(1/4) on its horizontal complement.
+
+For neutral k-valued tangents, the exact Hessian is
+  c sum_(01 faces)|curl a|^2 +sum_(other faces)|curl a|^2.
+It is nonnegative. Its kernel consists of neutral gauge gradients and
+the four constant neutral one-forms. On the orthogonal complement,
+ordinary Fourier decomposition gives the lower bound
+  c*4sin^2(pi/4)=2c>1/4.
+Charged and neutral parts do not mix, by the residual constant U(1)
+symmetry. Hence the full Hessian has only gauge and four holonomy zero
+directions, and is>=1/4 on their orthogonal complement.
+
+Multiplying each direction's links by exp(k phi_mu/N) gives a smooth
+four-parameter family of stationary fields with exactly the same action.
+Its tangent directions are the constant neutral one-forms and are
+horizontal. The gauge stabilizer is the common U(1); the charged
+stabilizer is absent, already because a transverse winding adjoint
+holonomy is-1. The gauge orbit has dimension3V-1, V=256. Together with
+the four parameters this is a local critical manifold of dimension3V+3,
+exactly the kernel dimension just computed. The constant-rank theorem
+gives a local embedded critical manifold. In normal tubular coordinates,
+Taylor expansion and positive normal Hessian give S>=S(U) in a sufficiently
+small neighborhood. This proves a genuine local minimum with flat
+directions, rather than merely a nonnegative Hessian at one point.
+
+5. An exact escape with no rise in action
+Decrease the common angle of U2,U3 from pi/8 to0, keeping U0,U1 fixed.
+Throughout this path the plaquettes, action, and all action forces are
+unchanged. At its endpoint the transverse holonomies are trivial.
+There is then the following exact sheet deformation. On the sheet x1=0
+multiply all direction0 links on the left by exp(u j), and all direction1
+links on the left by exp(v i). Its action change is
+  Delta S=N^3[2c(1-cos u)-s sin u sin(2v)].                 (6)
+All other planes stay flat. Choose
+  u(v)=arctan[(s/(2c))sin(2v)], 0<=v<=pi/4.
+Then
+  Delta S=N^3[2c-sqrt(4c^2+s^2 sin^2(2v))],               (7)
+which decreases from0 to a strictly negative value. At N4 the total
+drop is exactly64[sqrt(4c^2+s^2)-2c], about2.5095743.
+The two paths concatenate continuously. There is no positive action
+barrier along this explicit route from the stable flux field to lower
+action. Stability against cooling or infinitesimal normal perturbations
+does not remove this collective zero-action motion.
+
+The metric cost is not volume free. If phi_mu is a winding angle and
+each link is changed by phi_mu/N, the exact induced horizontal metric
+on the Abelian family is
+  ds^2=N^2 sum_mu dphi_mu^2.                               (8)
+There are N^4 links per direction, each with speed1/N. The two-angle
+path above has length pi*N/sqrt2. Equation(8) is a metric statement,
+not a spectral-gap calculation for the actual interacting measure.
+
+6. The actual localized density has an informative leading term
+On a compact parameter patch where the normal Hessian stays positive,
+use an intrinsic normal tube about the critical manifold and a smooth
+gauge-invariant normal cutoff that equals1 near its zero section.
+Push the cutoff Wilson measure to the four holonomy parameters. This
+defines a LOCALIZED density I_beta(phi); it is not the full marginal
+after all configurations outside the tube have been integrated out.
+
+At this FIXED lattice size, finite-dimensional Laplace expansion gives
+  I_beta(phi)=Z_beta^-1 exp(-beta S0)(2pi/beta)^(R/2)
+                     [w0(phi)+O_K(beta^-1)],               (9)
+where R=9V-3=2301 is the normal dimension. The remainder is uniform
+with one parameter derivative on compact subsets of the stable patch.
+This follows by expanding the smooth volume Jacobian and action in
+normal coordinates, rescaling normal variables by beta^-1/2, and using
+the uniform positive quadratic form there. A symmetric normal cutoff
+eliminates odd Gaussian terms; the exterior of its inner core is
+exponentially small. No uniformity in V or near a vanishing normal
+eigenvalue is asserted. Formula(9) is an asymptotic of the actual
+localized finite-dimensional integral, not equality to a Gaussian law.
+
+The leading factor is the critical-manifold volume density divided by
+the square root of the normal Hessian determinant. Fix the two in-plane
+parameters at their displayed values, and let phi2,phi3 vary. Neutral
+determinants and the metric(8) are independent of these two parameters.
+Let L=D*D in the charged sector. Its contribution to gauge-orbit volume
+is det_C L, because the real charged representation doubles eigenvalues.
+Since H vanishes on gauge directions,
+  det_C K=(det_C H_normal)(det_C L).
+The charged normal Gaussian integral contributes1/det_C H_normal.
+Combining these factors gives(det_C L)^2/det_C K. In(5) the two scalar
+L blocks cancel this numerator EXACTLY. Consequently, up to a positive
+constant independent of phi2,phi3,
+  w0(phi2,phi3)= product_(j,k2,k3)
+       [lambda_j+delta_k2(phi2)+delta_k3(phi3)]^(-1),       (10)
+  delta_k(phi)=2-2cos[(2pi k+2phi)/N], N=4,
+where lambda_j are the32 eigenvalues of K01. All factors are positive
+on the stable patch. Orbit-volume factors have been retained; using
+only the determinant of the ungauged Hessian would be incorrect.
+
+The monotonicity of(10) needs no numerical eigenvalue derivative. For
+each a=lambda_j+delta_k3(phi3), the exact Chebyshev identity is
+  product_(k=0)^(N-1)[a+2-2cos((2pi k+2phi)/N)]
+      =2[T_N(1+a/2)-cos(2phi)].                           (11)
+Positivity of every factor makes the bracket positive. Thus wherever
+the family is stable and0<phi2<pi/2,
+  partial_phi2 log w0
+    =-sum_(j,k3) 2sin(2phi2)
+        /[T_N(1+(lambda_j+delta_k3(phi3))/2)-cos(2phi2)]<0. (12)
+For phi3=pi/2, the interval phi2 in[pi/2-1/8,pi/2] is certified stable:
+each transverse eigenvalue changes by at most1/8, using |delta'_k|<=1
+at N4, while(3) supplies the margin1/4. The normal charged gap stays>1/8.
+
+The leading localized weight therefore INCREASES when phi2 moves away
+from the maximally stabilizing value pi/2 toward instability. On any
+compact subinterval inside(pi/2-1/8,pi/2), the C1 remainder in(9) implies
+the same sign for I_beta at sufficiently large beta at this fixed volume.
+No explicit volume-uniform onset is proved. This supplies a direction
+for an entropy-aware escape argument; it does not extend across the
+boundary where the normal Hessian degenerates and the expansion fails.
+
+7. What is still required for the mass-gap route
+Small force does not identify a flat vacuum region, and nonflat
+stationary fields cannot all be eliminated by negative-mode estimates.
+The earlier instability proof assumed trivial spectator holonomies;
+it remains valid within that scope. The present example is compatible
+with it and with all the low-state force-tail bounds.
+
+The explicit path removes a proposed positive classical action barrier
+for THIS family. The leading localized density also favors its escape.
+Neither fact gives a bound on eigenfunction-weighted probability,
+conductance, or relaxation time. The missing step is a controlled joint
+holonomy/normal-mode estimate, through the degenerating boundary and
+with the volume and cutoff scaling needed for the physical bridge.
+Replacing w0 by the full effective density, or inserting the classical
+normal Hessian gap1/4 as a physical or diffusion gap, would be invalid.
+
+8. Sources and verification
+Primary context:Ilgenfritz, Muller-Preussker, Martemyanov, van Baal,
+"On the stability of Dirac sheet configurations" (2004), especially
+equations(4)-(5) and the explanation of marginal stability:
+https://arxiv.org/html/hep-lat/0402020
+That paper motivates the holonomy check. The finite-lattice N4
+certificate, block formulas, path, and density calculations above are
+spelled out here rather than importing a continuum fluctuation spectrum.
+
+scripts/probe_yang_mills_stable_flux_holonomy.py passed:
+- exact integer-interval LDL certificate,64 strictly positive pivots;
+- six independent FULL4D quaternion second-jet comparisons with(5),
+  maximum difference1.78e-15;
+- nine exact-family critical-path checks, force errors<=2.23e-16;
+- exact symbolic N4 Chebyshev identity and four determinant-response
+  comparisons with independent finite differences.
+Diagnostic:tmp/ym-stable-flux-holonomy-diagnostic.json.
+The diagnostics do not compute finite-beta localized densities, low
+eigenstates, or a physical mass. No Lean or continuum-gap verification.
+
+Follow-up (2026-11-15):HolonomyTwistTrace.txt proves an exact positive
+transfer representation when the direction2 and3 links are frozen to
+constant commuting spectators. Trivial direction2 holonomy maximizes
+that conditional partition function, also with specified layer cutoffs.
+This holds across the classical soft boundary, but is not monotonicity
+or a bound on a low-state weight. An explicit positive-transfer circle
+model separates that comparison from a uniform gap.
+The follow-up also gives a conditional cylinder contraction, and an
+exact seam-response bound in terms of the TOTAL charged layer amplitude.
+For the uncut conditional model with noncentral direction3 winding, a
+partition-function estimate bounds that amplitude and gives a polynomial
+beta lower bound for a specified flat-prior angular diffusion. A direct
+small-ball bound improves the isotropic power to3N^4, and distributing
+the twist improves the sufficient length for long cylinders. It does not
+bound the full Wilson holonomy marginal, the flux-localized low-state
+weight, or the continuum mass, and does not identify the two localizations.
+
+Further follow-up (2026-11-15):StableFluxStateTransport.txt now proves
+an ACTUAL scalar-state transport bound under the full Wilson measure,
+without freezing any links. A fixed-width patch in all four holonomy
+directions remains a stable critical manifold, with normal Hessian
+margin23/128. One common product-isometry path gives a uniform nonlinear
+descent for the patch. Gauge/parameter small-ball factors cancel in a
+weighted path inequality, including when the stabilizer changes.
+For its thermal normal tube, the scalar |F|^2 weight is bounded by a
+beta-independent constant times an exponentially small term plus the
+actual Rayleigh quotient. Exponentially low scalar states consequently
+have exponentially small weight in a suitable FIXED neighborhood.
+This is a fixed4^4 theorem with uncomputed finite geometric constants.
+It does not control |dF|^2 weights, other critical families, growing
+volume, or the physical mass gap. Thus it resolves part of the earlier
+state-transport obstruction, not the full coercivity or scaling problem.
+
+Further follow-up (2026-11-15): FluxGradientWeightBridge.txt now proves
+actual one-form/gradient-weight exclusion at the unstable flux exit and
+on a specified positive-width region of both spectator holonomy angles.
+It certifies two negative directions exactly and pays the full gauge
+partition cost. The result is suppression in beta at fixed4^4 volume;
+it neither reaches the stable source nor supplies physical time decay.
+An exact smooth diffusion example in that note shows why the preceding
+scalar bound alone does not control normalized gradient weight. The
+intervening soft-mode transport and global/continuum estimates remain
+open.
+
+FOLLOW-UP 2026-11-15: USING THE DETERMINANT AS GEOMETRY
+ToronVirialSign.txt uses the exact ratio J_M/sqrt(det H_normal) to
+compute a dilation divergence on M. This is a geometric trace identity,
+not a substitution of w0 for the finite-beta state law. Exact restricted
+tensor signs are proved; the mixed in-plane sign remains unresolved.

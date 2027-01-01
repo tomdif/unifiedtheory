@@ -1,0 +1,127 @@
+Prepared heat of the reflection-odd transported magnetic plaquette pair
+20 November 2026
+
+1. The source and the result
+
+Fix D>=3 and a fixed integer base offset c. Use the two-loop reading
+F_D of CommonWilsonResetsForReflectionOddArrays.txt, equation (7).
+It is the dot product of Im U_23 at c and Im U_31 at c+D e_3, after
+rotating the latter by the adjoint of the straight 3-direction
+connector. Its alternating orbit H_x sums all eight spatial-coordinate
+reflections of the ENTIRE seed about x, with sign epsilon_1 epsilon_2
+epsilon_3. Each H_x has zero mean by symmetry. Its weak-coupling
+normalization is b H_x for Wilson action b sum_p(1-Re U_p), with Re
+the half trace. The calculation uses two fluxes, one at each end of
+the connector. A product of two plaquette prices has different Wick
+contractions.
+
+Take the stationary Perron path on matched cubic spatial tori with
+room for a comparison box of side of order b^30. Let P be its
+positive one-tick cut transfer. Fix a nonzero real smooth compact
+spatial profile phi, and let w_L(x) be phi(x/L) divided by its
+discrete l² norm. Write Z=b sum_x w_L(x) H_x and K_b(t)=<Z,P^t Z>.
+For integer n->infinity set L=n² and eps_b=b^(-1/240)(log b)^(1/4).
+Under the quantitative rooted Ward and pressure estimates cited in
+section 3, along n^14 eps_b -> 0,
+
+    n^7 K_b(n)                     -> 27 D²/pi²,
+    n^8 (K_b(n)-K_b(n+1))          -> 7 (27 D²/pi²).                (1)
+
+The same packet (L=n²) occurs at both clocks. Thus the relative loss
+per fine tick is (7+o(1))/n in this window. With n even this also
+gives the Rayleigh loss 1-<v,Pv>/||v||² for v=P^(n/2)Z.
+The lattice radius grows while the physical radius aL and physical
+time an go to zero on the matched logarithmic trajectory. This is a
+mesoscopic comparison. It does not establish the infrared behavior
+of the infinite-volume Wilson Hamiltonian.
+
+2. The zero-momentum coefficient
+
+Use face-centered Fourier phases for the three-color lattice Maxwell
+field B=(F_23,F_31,F_12). For one color its magnetic covariance over
+t ticks is exp(-t theta(q)) C(q), with
+
+    s_i=2 sin(q_i/2), W=sum_i s_i², theta=2 asinh(sqrt(W)/2),
+    C_ij(q)=(W delta_ij-s_i s_j)/sqrt(W(4+W)).
+
+The formula follows by applying the two spatial curls to the scalar
+link-potential covariance in SpatialRangeOfTheReturningWilsonPlaquetteHeat.txt,
+section 2. In the product B_1(q) B_2(w), let the unreflected
+face-center offsets be u=c+(0,1/2,1/2), v=c+(1/2,0,D+1/2).
+The magnetic fields acquire factors epsilon_2 epsilon_3 and
+epsilon_3 epsilon_1 under a reflection, leaving epsilon_3 after
+multiplication by the signature. Write a_i=q_i u_i+w_i v_i. The
+summed vertex is V(q,w)=8i cos(a_1) cos(a_2) sin(a_3) with the
+positive Fourier phase convention. In particular at w=-q it is
+odd and imaginary, with |V|=8|cos(q_1/2)cos(q_2/2)sin(D q_3)|.
+
+Write K_M(t,k) for the connected heat per spatial Fourier mode in
+Maxwell. At zero external momentum, Wick pairing gives the direct
+term |V|² C_11 C_22 and the exchange term -|V|² C_12². There are
+three color choices. The determinant is exactly s_3²/(4+W). Hence
+
+    K_M(n,0) = 3 int_(T³) |V(q,-q)|² s_3²/(4+W)
+                            exp(-2n theta(q)) dq/(2pi)^3.            (2)
+
+For q=r omega near zero the prefactor inside the integral, including
+colors, is asymptotic in the rescaled integral to 48 D² r⁴ omega_3⁴.
+The angular mean of omega_3⁴ is 1/5, and int r⁶ exp(-2r)dr=720/128.
+After the change q=z/n, (2) gives n^7 K_M(n,0)->27D²/pi². In the
+one-tick difference the added factor is 1-exp(-2 theta), whose
+rescaled limit is 2|z|. Its radial integral gives seven times the
+previous coefficient.
+
+The same two limits hold for every sequence of external momenta k_n
+with n k_n -> 0. Before setting k=0, the integrand is the sum of the
+direct and exchange pairings with momenta q and w=k-q. In the direct
+term the product is |V(q,w)|² C_11(q) C_22(w), and in the exchange
+term it is V(q,w) conjugate(V(w,q)) C_12(q) C_21(w). Both carry
+exp[-n(theta(q)+theta(w))]. Consistent face-center phases must be
+used at reciprocal-lattice seams; the products are periodic. For
+principal representatives the absolute values satisfy
+
+    ||C(q)|| <= C |q|, theta(q)>=c|q|,
+    |V(q,w)|+|V(w,q)| <= C (|q|+|w|).
+
+Seam signs have modulus one. Absorbing the four powers in a fraction
+of the exponential and integrating the remaining exp(-cn|q|) gives
+the uniform bound C n^(-7). For the loss there is one additional
+factor <=C (|q|+|w|), yielding C n^(-8). After rescaling the same
+estimates provide an integrable majorant, so dominated convergence
+gives the indicated limits when n k_n -> 0.
+
+For the packet the Fourier probability |w_L-hat(k)|² dk/(2pi)³
+satisfies int |k|² |w_L-hat(k)|² dk/(2pi)³ <= C L^(-2) by Parseval
+and first spatial differences. Consequently n k -> 0 in probability
+when L=n². The uniform bounds and the sequential limits just proved
+give both coefficients for the infinite-lattice Maxwell packet.
+
+3. Transfer to the Wilson path
+
+BoundaryUniformMesoscopicWilsonPlaquettes.txt, sections 1–2, compares
+the rooted second and fourth curvature moments to their Gaussian
+values with error C eps_b for stencils of diameter <= b^(1/16).
+Its random origin can be integrated out in the homogeneous stationary
+law, using the local conditional law in that note. The four components
+for any pair of seed terms have separation <= C_phi L+C_D+n.
+The hypothesis on n ensures this is within the comparison window.
+
+The connector in each seed is an actual Wilson line. For using the
+common rooted moment estimate, transport both curvatures along its
+reference coordinate paths. The loop formed by these paths and each
+fixed-D seed connector bounds a coordinate filling with O((L+n+D)²)
+elementary faces. The chord from identity of its product is bounded
+by the sum of the chords of the conjugated face variables. The
+uniform rooted plaquette moment bounds and Hölder give an O((L+n+D)²/
+sqrt(b)) change in the expectation of the product of the two b-scaled
+seed terms. This is absorbed by O(eps_b). Finite face rebasing under
+reflection can be included in those paths. The Wick comparison next
+gives the magnetic products from section 2. Each disconnected product
+drops out of the signed covariance after the full reflection sums.
+
+The sum over both packet positions magnifies the absolute comparison
+error by at most ||w_L||_1² <= C L³. Thus the errors in K_b(n) and
+its one-tick loss are O(n^6 eps_b). Multiplying by n^8 proves (1).
+The bare one-tick estimate from independent Wilson links and spatial
+reflection in CommonWilsonResetsForReflectionOddArrays.txt, section 6,
+is compatible with the resulting decrease of the prepared loss.

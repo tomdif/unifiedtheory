@@ -1,0 +1,163 @@
+Optimal cost of exterior translations on a physical momentum band
+18 November 2026. Continuum statements with spatial lengths in physical
+units. The spectral conclusions assume a Lorentz-covariant phase of the
+granted construction. No dynamical estimate for its mass is assumed.
+
+1. The exact universal cost on a line
+
+For b,R>0, take a finite signed or complex measure w on |x|>=R.
+Require its Fourier multiplier to be one throughout |p|<=b. Then
+
+                      inf ||w||_TV = cosh(bR).                      (1)
+
+Here both signs of translation are allowed. The same kernel reproduces
+every input phase. If a signal is evaluated at x_0 instead of zero,
+its Fourier mode acquires just the common factor exp(i p x_0).
+
+For the lower bound, use the test
+
+            f(x)=cos(b sqrt(x^2-R^2))/cosh(bR).
+
+The entire cosine of the square root means its power series in x^2-R^2.
+This is the Fourier transform of a probability on [-b,b]. A direct
+proof uses t in place of b. The unnormalized numerator u(t,x) solves
+u_tt+x^2 u=R^2 u with initial data (1,0). Its integral equation is
+
+ u(t,x)=cos(tx)+R^2 int_0^t [sin((t-s)x)/x] u(s,x) ds.
+
+The free term is the transform of equal point masses at +/-t. The
+propagator is the transform of half Lebesgue measure on [-(t-s),t-s],
+of mass t-s. Every iterated term is therefore a positive convolution
+measure supported in [-t,t]. The j-th term has mass
+R^(2j)t^(2j)/(2j)!, by integration, so their sum has mass cosh(tR)
+and converges in total variation. The scalar integral equation and
+uniqueness identify the transform above. Since f(0)=1 and
+sup_(|x|>=R)|f(x)|<=1/cosh(bR), Fubini proves the lower bound
+in (1). More generally ||w||>= (1-epsilon)cosh(bR) if its multiplier
+has uniform error at most epsilon<1. Without imposing exact total
+mass one, scaling the exact optimizer below attains this last bound.
+
+For the upper bound put kappa=bR and
+
+ t_n=sqrt(R^2+(n pi/b)^2),
+ c_0=sinh(kappa)/kappa,
+ c_n=2(-1)^n kappa sinh(kappa)/(kappa^2+n^2 pi^2),  n>=1.
+
+Put signed mass c_n/2 at each of +/-t_n, including n=0. These
+coefficients are the absolutely summable cosine coefficients of
+cosh(R xi) on [-b,b], namely
+
+           cosh(R xi)=c_0+sum_(n>=1) c_n cos(n pi xi/b).          (2)
+
+Integration against the cosines gives the displayed coefficients.
+The continuous periodic extension agrees with its absolutely
+convergent Fourier series, including at both endpoints.
+At xi=b equation (2) gives sum |c_n|=cosh(kappa).
+Fourier series conventions: NIST DLMF, https://dlmf.nist.gov/1.8 .
+
+To prove that these weights work at every |p|<=b, consider the even
+entire function G_p(z)=cos(|p| sqrt(z^2+R^2)). As a function of |p|
+it obeys the same integral equation as above with x=z and -R^2 in
+place of R^2. The signed convolution series now gives a real even
+measure eta_p of variation <=cosh(|p|R) supported on [-|p|,|p|].
+Its Fourier transform is G_p on the real axis and hence on the
+complex plane by analyticity of the compactly supported transform.
+Integrate (2) against eta_p. The left integral is G_p(iR)=1 by
+evenness. The right integral is sum c_n G_p(n pi/b). Thus
+
+        sum c_n cos(p t_n)=1  and  int exp(i p x) dw(x)=1.
+
+The second equality uses the symmetric placement of each coefficient.
+It covers arbitrary complex superpositions without assuming that
+the spatial source or the vector is even. At p=0 it also gives
+sum c_n=1. All interchanges are absolutely convergent. This proves (1).
+
+2. Arbitrary translation directions in three spatial dimensions
+
+If w is allowed to use any x outside a ball of radius R and its
+multiplier is required to be one for all |p|<=b, the optimum is
+STILL cosh(bR). The axial optimizer already gives an upper bound.
+For a lower bound, average any candidate over spatial rotations.
+The result still reproduces the whole ball and its variation cannot
+increase. With nu the resulting signed mass on radii r>=R, spherical
+averaging yields
+
+            int sin(sr)/(sr) dnu(r)=1,        0<=s<=b.
+
+Multiply by s and differentiate in the interior. The derivative of
+sin(sr)/r is bounded by one even if the measure has no first moment.
+Dominated convergence and endpoint continuity give
+int cos(sr) dnu(r)=1 on [0,b]. Placing half of nu at +/-r gives a
+one-dimensional candidate, so (1) proves the lower bound. For the
+complement of a centered cube of half-side R the same value follows
+by inclusion and the axial upper bound. If the boundary must be
+avoided, apply the construction at R+eta and let eta decrease to
+zero to get the same infimum.
+
+For vector recovery with uniform spectral error epsilon<1 and arbitrary
+directions, one has the robust, possibly nonoptimal finite-R bound
+
+           ||w||_TV >= (1-epsilon) sinh(bR)/(bR).                  (3)
+
+Use the test sin(b sqrt(|x|^2-R^2))/sqrt(|x|^2-R^2), with its
+continuous values at zeros of the square root. It equals sinh(bR)/R
+at x=0 and has modulus <=b on the exterior. It is the Fourier
+transform of a positive measure on the momentum ball |p|<=b:
+the free propagator sin(t|x|)/|x| is the transform of t times
+uniform probability on the radius-t sphere in three dimensions.
+Start the same positive convolution series with this propagator
+in place of cos(t|x|), corresponding to initial data (0,1).
+Its terms have masses R^(2j)t^(2j+1)/(2j+1)! and supports within
+the radius-t ball. Normalization and Fubini yield (3). Thus allowing
+a fixed nonzero recovery error retains the exact exponential growth
+rate b, by (3) and the exact axial upper bound.
+
+3. Which bandwidth is forced by the actual reconstructed phase?
+
+Let S be the joint energy-momentum support of the translation
+representation, contained in the closed forward cone and invariant
+under proper orthochronous Lorentz transformations. Include the
+vacuum. Define mu=inf sqrt(E^2-|p|^2) over (E,p) in S with E>0,
+with inf(empty)=infinity. Lorentz invariance also makes this the
+infimum of the positive energies. These inputs are recorded in
+LorentzEnergyWindowAndReplicaCurvature.txt, section 1, with primary
+references to YM/Mink/Boost.lean. They concern reconstructed phases.
+
+Fix K>0. On Q=1_[0,K](H) the joint spatial momentum spectrum is the
+closed ball of radius b=sqrt(K^2-mu^2) if mu<K. Indeed any interior
+p has |p|^2<K^2-mu^2. Select a nonzero spectral point of invariant
+mass m with m^2<K^2-|p|^2. Its timelike Lorentz orbit contains
+(sqrt(m^2+|p|^2),p); for m=0 a nonzero spatial p gives the null
+orbit and p=0 already has the vacuum. The strict energy inequality
+ensures every spatial neighborhood has a nonzero projection even
+after truncation by Q. Closure supplies the bounding sphere. The
+forward cone and definition of mu give the reverse inclusion. If
+mu>=K the compressed spatial spectrum is just zero.
+
+Consequently a single recovery measure on the exterior satisfying
+int U(x) Q u dw(x)=Q u for every actual source in a dense physical
+class must have multiplier one on that whole spectrum. This follows
+from boundedness, the joint spectral theorem and continuity of its
+Fourier multiplier. Thus the exact optimal total variation for
+physical BAND VECTOR recovery is cosh(bR), with b=0 in the zero
+momentum case. A common operator-norm error epsilon<1 costs at
+least (3); the same bound applies to errors tested relatively on
+a dense set of band vectors. This conclusion uses common weights
+and a source-uniform error. The argument does not impose the same
+lower bound on a nonlinear observation, on independently chosen
+source-specific weights, or on measurements restricted to a smaller
+momentum support.
+
+In particular a physical construction with exterior cost
+exp((gamma+o(1))R), at fixed common error <1, would force
+mu>=sqrt(K^2-gamma^2) whenever gamma<K. For arbitrary directions
+the polynomial factor in (3) disappears after taking the logarithm
+and dividing by R. The universal extrapolation from the spectrum
+condition gives gamma=K. An improved rate for the actual Wilson
+states would be a dynamical input. The calculation determines the
+price such an input must beat, without providing it or establishing
+a positive Yang--Mills mass.
+
+The numerical sampling check, including complex phases and an explicit
+series-tail allowance, runs from the repository root with
+python3 scripts/probe_yang_mills_optimal_exterior_cost.py.

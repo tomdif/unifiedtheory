@@ -1,0 +1,182 @@
+Three-readout Wilson arrays: positive Euclidean variance, zero physical state
+18 November 2026
+
+This is an exact original-Wilson calculation, at finite regulator and
+with all original normalizers. It explains why the local binary
+uncertainty in FourPlaquetteReadingsAndWilsonInnovation.txt does not
+by itself furnish a macroscopic physical innovation lower bound.
+It also computes the only possible nonzero temporal contact.
+
+1. An exact array frame
+
+At one time slice take a fixed separated spatial link class B: no
+spatial plaquette contains two selected edges. For each e, use the
+three spatial trace readings, Hodge normal n_e, and binary sign S_e
+of the cited note. Condition on every spacetime link except these
+central q_e, and on those three readings for every e. Call this
+record G. The remaining binary variables are independent, with
+
+ E[S_e|G]=tanh(kappa_e),       Var(S_e|G)=sech^2(kappa_e).
+
+Define the local bounded residual and its conditional mean part
+
+ R_e=S_e-m_e,       m_e=tanh(kappa_e),       |R_e|<=2.           (1)
+
+Here m_e uses the original six-staple field, so it involves the
+neighboring time slices as well as the spatial readings. It is not
+asserted to be a function of the actual Gate B3 retained record.
+For arbitrary deterministic complex weights w_e,
+
+ E|sum_e w_e R_e|^2
+       =sum_e |w_e|^2 E sech^2(kappa_e)
+       >=c sum_e |w_e|^2.                                    (2)
+
+The upper bound is sum_e |w_e|^2. The lower constant c>0 is uniform
+on the matched weak-coupling tail by the six-price estimate in the
+cited note. No unconditioned independence is assumed. Conditional
+independence and the zero conditional means remove all cross terms.
+
+For F_w=sum_e w_e S_e and M_w=sum_e w_e m_e, the same record gives
+the exact orthogonal decomposition
+
+ Var(F_w)=sum_e |w_e|^2 E sech^2(kappa_e)+Var(M_w).             (2a)
+
+Thus (2) alone is not a lower innovation fraction for the full sign
+array: its normalization also contains the possibly correlated mean
+component Var(M_w). No upper bound for that component is assumed.
+
+There is a genuine macroscopic Euclidean normalization. For a fixed
+smooth compactly supported physical test f and a periodic class of
+edge density rho, set w_e=a^(3/2) f(a x_e). Then
+
+ a^3 sum_(e in B)|f(a x_e)|^2 ->rho integral |f(x)|^2 dx.
+
+Thus (2) gives a nonvanishing bounded variance for this normalized
+array on a fixed physical spatial region. The ordinary volume sum
+a^3 sum f(a x_e)R_e instead has variance of order a^3; multiplying
+that sum by a^(-3/2) is exactly the displayed normalization. No
+claim about a continuum physical state follows from this Euclidean
+variance statement.
+
+2. The entire residual array is an exact contact term
+
+Let Y_e contain every spacetime link except q_e. Tower conditioning
+in the true Wilson law gives
+
+                     E[R_e|Y_e]=0.                            (3)
+
+Indeed the three-readout record refines Y_e and makes the conditional
+mean of (1) zero. Its exact binary law is the one obtained by
+disintegrating the original single-link vMF law; no reference
+replacement is involved.
+
+For every integrable mark A that does not depend on q_e,
+
+                            E[R_e A]=0.                        (4)
+
+In particular put the two temporal cuts outside the one-link star
+support, so that q_e is an interior link of a two-tick slab. At each
+fixed value of every other integration variable, its actual Wilson
+integral with the insertion R_e vanishes. The complete marked slab
+kernel is identically zero. It stays zero after adjoining any number
+of empty physical transfer steps or any marks outside that central
+link. The same conclusion holds for the array in (2), term by term.
+
+Consequently, whenever the array is placed strictly inside a positive
+reflection half,
+
+                    [sum_e w_e R_e]_OS=0.                      (5)
+
+Every true physical heat image of this vector is zero. Equations
+(2) and (5) coexist at EACH cutoff; neither an increasingly large
+renormalization nor a limit can convert this array into a nonzero
+physical state. This is not a small low-band projection estimate.
+
+The uncentered signs split as S_e=m_e+R_e. Thus their surviving
+physical representative is m_e, with precisely
+
+             [sum_e w_e S_e]_OS=[sum_e w_e m_e]_OS.             (6)
+
+The actual means agree as well. Subtracting the constant component
+(the vacuum component in the stationary law) leaves the state represented by
+sum_e w_e(m_e-E S_e). The order-one binary noise in (2) contributes
+none of it. Bounding innovation of that surviving state, at its
+true positive-time normalization, is a different estimate.
+
+3. Which neighboring stars can have a nonzero contact?
+
+Write R_e(t) for the same residual centered at time t. Its data use
+spatial links on t and temporal staples on [t-1,t] and [t,t+1]. If
+|s-t|>=2 (away from the periodic wrap), then R_f(s) does not depend
+on the central q_e(t). Equation (4) gives
+
+                 E[R_e(t)R_f(s)]=0,       |s-t|>=2.            (7)
+
+For adjacent times and distinct spatial edges e!=f, the same argument
+still applies: the only earlier spatial link in a temporal staple
+of f is its own parallel predecessor. Hence this covariance is zero
+as well. Merely sharing a third temporal transport link between the
+two stars cannot change this result. Condition on it first, use (3),
+and then integrate it. Nonzero contact requires the central link of
+one residual to enter the other one's record.
+
+The minimal temporal example is the SAME spatial edge on adjacent
+slices, q and q'. They share one original temporal plaquette. Freeze
+all other links and read the three spatial traces at each site. Write
+q=v+d n S, q'=v'+d'n'T. Their exact conditional distribution is
+
+        Pr(S,T|record)=Z^(-1) exp(J S T+h S+k T),
+        J=beta d d' n dot R n',
+        Z=2 exp(J)cosh(h+k)+2 exp(-J)cosh(h-k),                 (8)
+
+where R is the original temporal SO(4) transport. If the remaining
+action is A dot q+B dot q'+beta q dot R q', then
+
+ h=d n dot(A+beta R v'),       k=d'n' dot(B+beta R^T v).
+
+The two branch coarea factors are constant on all four choices.
+Thus (8) is the actual conditional law, including its normalizer.
+There is no claim that J has one sign.
+
+The two original residuals become exactly
+
+       R_0=S-tanh(h+J T),       R_1=T-tanh(k+J S).             (9)
+
+Put V_S=Var S, V_T=Var T, C_ST=Cov(S,T), and
+rho=C_ST/sqrt(V_S V_T), all under (8). Since each variable is binary,
+its conditional expectation on the other is affine. Direct expansion
+therefore gives the fully normalized contact identities
+
+ E[R_0 R_1|record] = -C_ST(1-rho^2),
+ E[R_0^2|record]   = V_S(1-rho^2),
+ E[R_1^2|record]   = V_T(1-rho^2),
+ Corr(R_0,R_1|record)=-rho,
+                    C_ST=8 sinh(2J)/Z^2.                     (10)
+
+At h=k=0 this is E[R_0 R_1]=-tanh(J)sech^2(J). It is nonzero
+whenever J!=0 and has the OPPOSITE sign to the binary spin covariance.
+These are conditional identities; signed averaging over the actual
+exterior may create further cancellation. They do not assert a
+uniform lower bound on the annealed contact.
+
+4. The complete temporal covariance has no physical-time tail
+
+On an aligned even temporal circle of length at least six, use a
+fixed real spatial array X_t=sum_e w_e R_e(t). Translation invariance
+and (7) make its covariance a contact kernel
+
+ E[X_t X_s]=v delta_(t,s)+c_1(delta_(t,s+1)+delta_(t,s-1)),
+
+with indices modulo the period. Time reversal makes c_1 real.
+Positivity of the variance of the constant and alternating time
+sums gives |c_1|<=v/2. This is a consistent Euclidean contact
+covariance, including the possibly negative adjacent coefficient
+in (10). It is not a positive spectral correlation of a nonzero
+OS vector, as (5) confirms.
+
+Thus a site-array estimate for the three-readout uncertainty can be
+proved with a fixed nonzero macroscopic Euclidean variance. Its
+minimal propagation is the explicitly computed one-plaquette contact;
+all longer correlations vanish exactly. The estimate supplies no
+macroscopic innovation for the surviving mean component in (6),
+and it leaves the true Gate B3 physical-time inequality open.

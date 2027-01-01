@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonTransverseOverlapBounds
+
+#print axioms UnifiedTheory.Audit.WilsonTransverseOverlapBounds.transverse_floor
+#print axioms UnifiedTheory.Audit.WilsonTransverseOverlapBounds.transverse_count
+#print axioms UnifiedTheory.Audit.WilsonTransverseOverlapBounds.kernel_dominance
+#print axioms UnifiedTheory.Audit.WilsonTransverseOverlapBounds.h_above
+#print axioms UnifiedTheory.Audit.WilsonTransverseOverlapBounds.normalization_loss
+#print axioms UnifiedTheory.Audit.WilsonTransverseOverlapBounds.squared_amplitudes
+#print axioms UnifiedTheory.Audit.WilsonTransverseOverlapBounds.pure_amplitude
+#print axioms UnifiedTheory.Audit.WilsonTransverseOverlapBounds.product_cost
+#print axioms UnifiedTheory.Audit.WilsonTransverseOverlapBounds.variation_bound
+#print axioms UnifiedTheory.Audit.WilsonTransverseOverlapBounds.return_threshold

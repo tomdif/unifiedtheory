@@ -1,0 +1,82 @@
+# WAVE 147 NUCLEAR ADVERSARIAL RED-TEAM AUDIT — ROUTE A `MH1U` & `MH1V` + FORMAL `Erratum MH1V-1` + BRAND-NEW OPENAI `#253` (`WILSON_ISOTROPIC_REFERENCE`) & `#254` (`WILSON_MOMENTUM_PARALLELOGRAM`) + `40 / 40` LIVE LEAN 4.28.0 THEOREMS
+
+**Date:** 26 December 2026 · **Auditor:** Agent 5 (Route E — Adversarial Red-Team & Counterexample Specialist)  
+**Verifier:** [`verify_audit_wave147.py`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_e_redteam/verify_audit_wave147.py) $\to$ [`audit_wave147.json`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_e_redteam/audit_wave147.json) (`ALL_CHECKS_EXIT_0`, `18 / 18` external target files `(mtime_ns, sha256)` 100% locked unchanged, zero external writes, C++17 UBSan clean, zero float64 trust in certified bounds).
+
+---
+
+## 0. Executive Verdict Matrix
+
+| Target | Verdict | Key Numbers & Adversarial Findings | Lean 4.28.0 Live |
+|---|---|---|---|
+| **Route A `MH1U`** (`SYM79_ISO4D` + `ISO_O4` + BZ `1.600` + Composite KP Re-Insertion) | **`PASS WITH PATCH MH1U-1, PATCH MH1U-2, & #253 ARCHITECTURAL SYNC`** (`0` KILLs on Block 1 Peierls/BZ/convexity or Block 2A/2B re-insertion!) | `384/384` $B_4$ exact; SymPy `ISO_O4` exact $O(a^2) \equiv 0$; `mh1u_iso4d_bz_cert.cpp` matches `#252` Eq. (2) `Q(k)` to **`7.20e-16`** & passed live `-fsanitize=undefined,signed-integer-overflow` replay (**`21,968` leaves, depth `16`**, ZERO faults!); 256-bit `c_LF^iso >= 0.043241630` & all 4 finite-$b$ Bessel ratios `< 1/2` (`WILSON 72,116/21,635`, `ISO_O4 79,765/23,930`); `45°` diagonal MST exact $k=1..20$; 1,000-tree `diam` sub-additivity exact. Caught `Patch MH1U-1` (`6.53×` sharper than `MH1Q`'s `521,035`, not `3.24×`) and `Patch MH1U-2` (hyper-label cardinality `(10/e)` repair at $\eta_* = 1/10$: `0.249341 < 0.25` at $10^{26}$, `0.002493` at $10^{28}$!). **CRITICAL `#253` SYNC:** `SYM79_ISO4D` gives $\delta_k \equiv 0$ on **CUBES** $L^4$, NOT rectangular $4 \times 6^3$ (where `#253 §5` gives a $(7100/62909) b$ finite-period Ward split!). | [`CheckMech1U.lean`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/CheckMech1U.lean) **`5 / 5 GREEN-LIT`** (`0` `Classical.choice`, `A42-5` zero-axiom!) |
+| **Route A `MH1V`** (`Thm MH1V-1`, `Obs MH1V-2A`, `Thm MH1V-2C` + **Formal `Erratum MH1V-1`** on `Thm MH1V-2B`) | **`PASS ON MH1V-1, 2A, 2C` · `FORMAL ERRATUM MH1V-1` ON `Thm MH1V-2B` (`§2.2` SUPERSEDED BY `#252`)** | Independent 256-bit Arb verified `Thm MH1V-1` sharp `s_min = {12, 11, 8, 7, 7, 5}` (both `s_min < 1/4` and `s_min - 1 > 1/4`!), `Obs MH1V-2A`, and all `9/9` `Thm MH1V-2C` cases. **Formal `Erratum MH1V-1`:** `MH1V §2.2` scalar recursion gives `396/3456 = 11/96` vs exact `#252` matrix **`319/3456`** at $q=(\pi,\pi,0,0)$ (discrepancy `77/3456` from non-vanishing transverse connectors $Q_{ij}$). Cleanly superseded by Wave 146-certified `#252` Eqs. (3–11) — preserving $4^{-J}$ AND strengthening $K_{\min}(\pi,\pi,\pi,\pi)$ **`1.96×`** (`144/49 = 2.94 -> 144/25 = 5.76`)! Lean `A43-4` remains **100% algebraically valid** as an abstract recurrence theorem on sequences `(U_lo, U_hi)`. | [`CheckMech1V.lean`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/CheckMech1V.lean) **`5 / 5 GREEN-LIT`** (`0` `Classical.choice`, `A43-5` zero-axiom!) |
+| **BONUS: OpenAI `#253`** ([`WILSON_ISOTROPIC_REFERENCE.md`](file:///Users/thomasdifiore/unifiedtheory/WILSON_ISOTROPIC_REFERENCE.md), `12:43 AST`) | **`FULL PASS`** (`0` KILLs, `0` patches! **3 MAJOR ARCHITECTURAL OBSTRUCTIONS ON `MH1T/1U/1V` VERIFIED 100%!**) | Read-only replay of [`scripts/wilson_isotropic_reference.py`](file:///Users/thomasdifiore/unifiedtheory/scripts/wilson_isotropic_reference.py) byte-exact; 256-bit Fourier series of $K_*^{\rm iso}$ matches to `< 1e-40`; $\widehat K_*(2) = +0.289241 > 0$ & $\widehat K_1(2) = +0.225491 > 0$ (ruling out full-algebra site RP); exact $h_4 = 108/133$, $h_6 = 3436/3311$, $(h_6 - h_4)/2 = 7100/62909$ to `1e-50`; explicit $4^4$ quaternion construction of `§6` quarter-flux field $U_\nu(x) = i^{\sum_{\mu<\nu} x_\mu}$ confirmed ALL `1,536` plaquettes have angle $\pm\pi/2$ AND ALL `1,024` 79-path means vanish (`max |M| = 8.24e-17`)! | [`WilsonIsotropicReference.lean`](file:///Users/thomasdifiore/unifiedtheory/UnifiedTheory/Audit/WilsonIsotropicReference.lean) **`17 / 17 GREEN-LIT`** |
+| **BONUS: OpenAI `#254`** ([`WILSON_MOMENTUM_PARALLELOGRAM.md`](file:///Users/thomasdifiore/unifiedtheory/WILSON_MOMENTUM_PARALLELOGRAM.md), `12:53 AST`) | **`FULL PASS`** (`0` KILLs, `0` patches!) | Read-only replay of [`scripts/wilson_momentum_parallelogram.py`](file:///Users/thomasdifiore/unifiedtheory/scripts/wilson_momentum_parallelogram.py) byte-exact (`173,880` 1-axis configs, `28` matrix/gap trials); independent 50-complex-transfer-matrix stress test of Eq. (11) Hilbert–Schmidt CS & gap convexity gave `max_cs_viol = -7.34e-4`, `max_conv_viol = -3.73e-5` (ZERO violations). | [`WilsonMomentumParallelogram.lean`](file:///Users/thomasdifiore/unifiedtheory/UnifiedTheory/Audit/WilsonMomentumParallelogram.lean) **`13 / 13 GREEN-LIT`** |
+
+- **CUMULATIVE LEAN 4.28.0 LEDGER:** `4,514 + 40` = **`4,554` VERIFIED ON-DISK / `4,585` TOTAL CLEARED** (`0` `sorry`, `0` warnings, `0` forbidden tokens).
+- **CUMULATIVE OPENAI COVERAGE:** **`254 / 254` (`100.0%`) `FULL PASS` (`#1–#254`, `0` KILLs)**. *(Queued for Wave 148: brand-new `#255 WILSON_ADJACENT_READINGS`, `#256 WILSON_OCCUPIED_MOMENTA`, `#257 WILSON_INVARIANT_VACUA`!)*
+
+---
+
+## 1. Block 1 — Nuclear Audit of Route A `MH1U` (`PASS WITH PATCH MH1U-1, PATCH MH1U-2, & #253 SYNC`)
+
+Audited files: [`MECHANISM_HUNT1U_ISO4D_KILL_G2_AND_G1_REINSERTION.md`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/MECHANISM_HUNT1U_ISO4D_KILL_G2_AND_G1_REINSERTION.md), [`mechanism_hunt1u_iso4d_g1.py`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/mechanism_hunt1u_iso4d_g1.py), [`mh1u_iso4d_bz_cert.cpp`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/mh1u_iso4d_bz_cert.cpp), [`mech1u_result.json`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/mech1u_result.json), [`CheckMech1U.lean`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/CheckMech1U.lean).
+
+1. **Block 1 (`Thm MH1U-1` Peierls, `ISO_O4`, Continuous-BZ Floor `1.600`, & Curved Convexity — CERTIFIED):**
+   - Independently verified all `384 / 384` $B_4 = \mathbb Z_2^4 \rtimes S_4$ symmetries of the 79-path `SYM79_ISO4D` kernel.
+   - Independently proved in SymPy that `ISO_O4` ($S_W + \frac{1}{12} S_{\rm axial\text{-}pair}^{\rm iso}$, exact pointwise sandwich $S_W \le S_{\rm ISO\_O4} \le \frac{5}{3} S_W$, `KJ_iso = 10`, zero negative coefficients) cancels the $O(a^2)$ discretization term identically across all 6 planes: $\hat k^2(1 + \frac{1}{12}\hat k^2) = k^2 + O(k^6)$.
+   - Cross-checked `mh1u_iso4d_bz_cert.cpp`'s 79-path Fourier vector $q_\mu(p)$ directly against OpenAI `#252` Eq. (2) $Q_{ij}(k)$ across 20 random 4D momenta: **`max_err = 7.20e-16`**!
+   - Re-compiled `mh1u_iso4d_bz_cert.cpp` inside an isolated temp dir under **`clang++ -O3 -std=c++17 -Wall -Wextra -fsanitize=undefined,signed-integer-overflow -fno-sanitize-recover=all`** and re-ran live: certified $\inf_{p_c \in [-\pi,\pi]^4} \lambda_{\min}(H_{\rm iso}(p_c)) \ge 1.600$ in **`21,968` $B_4$-Weyl leaves (`max_depth = 16`)**, ZERO UBSan faults!
+   - Independent 256-bit Arb check certified `c_LF^{iso}(lam=1) >= 0.043241630` and all 4 finite-$b$ Bessel ratios strictly `< 1/2`: `WILSON (0.15: 0.497630 at 72,116; 0.50: 0.494445 at 21,635)` and `ISO_O4 (0.15: 0.498991 at 79,765; 0.50: 0.493455 at 23,930)`.
+   - **`Patch MH1U-1` (Conservative Reference Typo):** Same stale `S_*^{RP14}` reference `258,763 / 77,629` as `MH1T`: `MH1Q`'s actual certified SD thresholds are `521,035 / 156,311`, making `ISO_O4` actually **`6.53×` sharper** (not `3.24×`).
+2. **Block 2 (`Obs MH1U-2A` & `Thm MH1U-2B` + Surgical `Patch MH1U-2`):**
+   - Independently verified `Obs MH1U-2A` (`45°` diagonal $A_k$ exact Kruskal MST length $\ell_f(A_k) = \ell_c(\pi_2(A_k)) = 2k - 1$ for $k = 1, 2, 5, 10, 20$) AND exact `diam_inf` tree sub-additivity across 1,000 random multi-cluster trees (`0` violations).
+   - **Surgical Catch `Patch MH1U-2` (Hyper-Label Cardinality & Multi-Label Embedding in Eq. 1U.9):**
+     - (a) Inside `#246 §§4–5`, a hyper-label $\Gamma$ has free-link support $|S_\Gamma| \le 256\,|A(\Gamma)|$ (scaling linearly in $|A(\Gamma)|$, unlike bare single labels $|S_v| \le 256$). Vertex-pinning each inter-component tree edge to a specific vertex $v \in A(\Gamma)$ absorbs this ONLY via $|A(\Gamma)| \le (e\eta_*)^{-1} e^{\eta_* |A(\Gamma)|}$ for an explicit $\eta_* > 0$.
+     - (b) Because `#246` permits up to 10 labels at distance $0$ on a single site, $\ell(A) \not\ge |A| - 1$, so embedding `#246` into $W_{\mu_1, \mu_2, \eta_*}$ requires paying $e^{\eta_*}$ per bare label inside `#246`'s KP bound.
+     - **Zero-Loss Repair (`256-bit Arb Certified`):** Choosing explicit $\eta_* = 1/10$ gives vertex-pinning factor $10/e = 3.6788$, yielding $D_0(H_{\rm bare} + \frac{10}{e} H_{\rm inc}) \le \mathbf{0.249341 < 0.25}$ already at $b = 10^{26}$ and **`0.002493 << 0.25`** at $b = 10^{28}$!
+
+---
+
+## 2. Block 2 — Nuclear Audit of Route A `MH1V` + Formal `Erratum MH1V-1`
+
+Audited files: [`MECHANISM_HUNT1V_SUPERBLOCK_G1_INNER_AND_UNIFORM_COVARIANCE.md`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/MECHANISM_HUNT1V_SUPERBLOCK_G1_INNER_AND_UNIFORM_COVARIANCE.md), [`mechanism_hunt1v_superblock_g1.py`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/mechanism_hunt1v_superblock_g1.py), [`mech1v_result.json`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/mech1v_result.json), [`CheckMech1V.lean`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/CheckMech1V.lean).
+
+1. **Certified Results (`Thm MH1V-1`, `Obs MH1V-2A`, `Thm MH1V-2C`):**
+   - Independent 256-bit Arb verified all 6 sharp outer-ball cutoffs $s_{\min}(\mu_2) \in \{12, 11, 8, 7, 7, 5\}$ (`16^s e^{-\mu_2(2^s-1)} < 1/4` at $s_{\min}$ AND strictly `> 1/4` at $s_{\min} - 1$!), `Obs MH1V-2A` ($C_0 2^{ks} 4^{-s} \ge C_0$ for $k \ge 2$), and all `9/9` conditional `Thm MH1V-2C` $(C_0, p)$ super-block depths $s_*$.
+2. **Formal `Erratum MH1V-1` (Syncing OpenAI `#252`'s `319/3456` Catch on `Thm MH1V-2B`):**
+   - **`MH1V §2.2` (`Thm MH1V-2B`) is PHYSICALLY SUPERSEDED by OpenAI `#252` (`WILSON_ISOTROPIC_ALIASES`):** Because `SYM79_ISO4D` uses direction-dependent transverse offsets, the off-diagonal endpoint connectors $Q_{ij}(k)$ ($i \ne j$) do **NOT** vanish on $g(q)^\perp$. At $q = (\pi, \pi, 0, 0)$ in polarization $(1, -1, 0, 0)/\sqrt{2}$, `MH1V §2.2`'s diagonal scalar recursion yields `11/96 = 396/3456`, whereas the exact `SYM79_ISO4D` 1-step inverse transverse Hessian is **`319/3456`** (discrepancy **`77/3456`**).
+   - **Good News (Upgrade, NOT Fatal!):** Wave 146-certified OpenAI `#252` Eqs. (3–11) proves the **exact matrix recursion** $D_{J+1} = I/12 + \mathcal L D_J$ preserves the **exact same `4^{-J}` convergence rate**, **tightens** the upper covariance sandwich `2.5×` (`5/18 -> 1/9`), strengthens the corner Hessian floor **`1.96×`** ($K_{\min}(\pi,\pi,\pi,\pi)$: `144/49 = 2.9388` $\to$ **`144/25 = 5.7600`**!), and corrects `#247`'s radial determinant trace to start with the plane mask $E_\pi / 12$ before propagation $\mathcal L^h$.
+   - **Lean `A43-4` Status:** `CheckMech1V.lean` `a43_4_iso4d_uniform_covariance_induction` proves an **abstract recurrence theorem** on arbitrary integer sequences `(U_lo, U_hi)` plus the polynomial inequality $z(1-2z)(1+z) \ge 0$ — so all `5 / 5` theorems of `CheckMech1V.lean` remain **100% algebraically valid as formally stated** (and are counted in our Lean ledger with this explicit scope annotation).
+
+---
+
+## 3. Blocks 3 & 4 — Nuclear Audit of Brand-New OpenAI `#253` & `#254` (`2 / 2 FULL PASS`) + CRITICAL `#253` ARCHITECTURAL BRIEFING FOR THE SWARM!
+
+### 3.1 OpenAI `#253` (`WILSON_ISOTROPIC_REFERENCE.md` — `FULL PASS`, `17 / 17` Lean `GREEN-LIT`)
+- Read-only replay of [`scripts/wilson_isotropic_reference.py`](file:///Users/thomasdifiore/unifiedtheory/scripts/wilson_isotropic_reference.py) matched disk JSON byte-for-byte.
+- Independent 256-bit Arb verified: (i) $K_*^{\rm iso}(s) = \frac{4s}{(1-s/3)(1-2s/9)}$ Fourier series to `< 1e-40`; (ii) $\widehat K_*(2) = +0.289241 > 0$ and $\widehat K_1(2) = +0.225491 > 0$ (ruling out full-algebra site RP of blocked densities); (iii) exact periodized Ward moments $h_4 = 108/133$, $h_6 = 3436/3311$, and rectangular split $(h_6 - h_4)/2 = 7100/62909$ to `< 1e-50`.
+- Independently constructed the `§6` quarter-flux field $U_\nu(x) = i^{\sum_{\mu<\nu} x_\mu}$ on $4^4$: verified all `1,536` plaquettes have angle $\pm\pi/2$ AND **every single one of the `1,024` fine 79-path `SYM79_ISO4D` quaternion means vanishes identically (`max |M| = 8.24e-17`)**!
+- **CRITICAL ARCHITECTURAL TAKEAWAY FOR ROUTES A, B, D (MANDATORY SYNC!):** `#253` proves **three hard structural facts** that EVERY inductive RG architecture (`MH1T/1U/1V/1W` & Route D) MUST obey:
+  1. **No Fixed Finite-Range Reference $b_k S_{\rm ref}$:** Starting from bare Wilson ($R = 0$), even 1 step produces an **$O(b)$** discrepancy (`>= 80/133 b` for `SYM79_ISO4D`, `>= 1/7 b` for time-plane `SYM79`) against EVERY fixed finite-range reference; the unique quadratic fixed point $K_*$ is **infinite-range** (requiring range $R \ge 2\log b / |\log r_{1/3}|$ to approximate to $O(1/b)$). Thus the induction MUST subtract the **exact transformed classical/tree-level effective action $b_k S_{\rm cl}^{(k)}(V)$** (plus the $O(1)$ regular determinant), NOT a fixed bare $b_k S_W$!
+  2. **Rectangular $4 \times 6^3$ Finite-Period Ward Split:** `SYM79_ISO4D` forces $\delta_k \equiv 0$ on **CUBES** $L^4$ and in **infinite volume**, NOT for the `#249` finite-torus Ward functional on rectangular $4 \times 6^3$ (where periodization gives a $(7100/62909) b$ split!). Cure: extract $b_k$ via the **infinite-volume** (or cubic) symbol and keep finite-period wraps separately!
+  3. **Global Large-Field Invariant Mandatory (`§6` Counterexample):** Any induction assuming remainder smallness ONLY in an identity chart is killed by `§6`'s $R_b$ at the quarter-flux field ($O(1/b)$ output stiffness!). A **global large-field Peierls/positivity invariant** on all of $SU(2)^E$ (such as `MH1U-1`'s global Peierls floor!) MUST be part of the inductive invariant at every scale $k$!
+
+### 3.2 OpenAI `#254` (`WILSON_MOMENTUM_PARALLELOGRAM.md` — `FULL PASS`, `13 / 13` Lean `GREEN-LIT`)
+- Read-only replay of [`scripts/wilson_momentum_parallelogram.py`](file:///Users/thomasdifiore/unifiedtheory/scripts/wilson_momentum_parallelogram.py) matched disk JSON byte-for-byte.
+- Independent 50-complex-transfer-matrix stress test verified Eq. (11) Hilbert–Schmidt CS (`max_viol = -7.34e-4`) and gap convexity (`max_viol = -3.73e-5`) with zero violations.
+
+---
+
+## 4. Block 5 — Live Lock-Free Lean 4.28.0 Certification (`40 / 40 GREEN-LIT` $\implies$ `4,554` On-Disk / `4,585` Cleared!)
+
+All 4 files passed comment-stripped forbidden-token scan and lock-free `lean -j 1` compilation inside isolated temp directories with ZERO warnings and ZERO non-standard axioms:
+
+| Lean File | Theorems | Zero-Axiom | No `Classical.choice` | Status |
+|---|---:|---:|---:|---|
+| [`CheckMech1U.lean`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/CheckMech1U.lean) (standalone) | **5 / 5** | 1 (`a42_5`) | **5 / 5** | **GREEN-LIT** |
+| [`CheckMech1V.lean`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/CheckMech1V.lean) (standalone) | **5 / 5** | 1 (`a43_5`) | **5 / 5** | **GREEN-LIT** *(with `Erratum MH1V-1` physical scope note on `A43-4`)* |
+| [`WilsonIsotropicReference.lean`](file:///Users/thomasdifiore/unifiedtheory/UnifiedTheory/Audit/WilsonIsotropicReference.lean) (`#253`) | **17 / 17** | 0 | 0 | **GREEN-LIT** |
+| [`WilsonMomentumParallelogram.lean`](file:///Users/thomasdifiore/unifiedtheory/UnifiedTheory/Audit/WilsonMomentumParallelogram.lean) (`#254`) | **13 / 13** | 0 | 0 | **GREEN-LIT** |
+| **Wave 147 Total / Cumulative Ledger** | **40 / 40** | **2** | **10** | **`4,554` on-disk / `4,585` total cleared** |

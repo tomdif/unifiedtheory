@@ -1,0 +1,150 @@
+Connected Wilson loop cumulants at two physical times
+18 November 2026
+
+1. The observable and its connected correlation
+
+Work at finite regulator with the original four-dimensional SU(2)
+Wilson measure. Put the same simple spatial contour at times 0 and d,
+with both intervening time arcs at least two links long. Write W_t for
+its holonomy at a chosen base and h(U)=Re(U)=Tr(U)/2. Its physical
+connected signal is C(d)=Cov(h(W_0),h(W_d)) in this very measure.
+
+Fix r>=2. At each cut choose r-1 additional rooted, contractible loops
+T_i. Their paths have m private links apiece, each traversed just once.
+No action plaquette contains two of the selected links, and the private
+links of any path occur in no other path or in W. Shared tree handles
+contain only retained links. Define group-valued words
+
+   G_1=T_1,  G_i=T_(i-1)^(-1)T_i (2<=i<r),  G_r=T_(r-1)^(-1)W.
+
+Each half trace X_i=h(G_i) is physical. In this order the product
+of all the G_i equals W exactly, including for noncommuting matrices.
+
+Condition on all spacetime links except the private ones at both
+cuts. They are then independent tilted Haar variables, with tilt at
+most 6 beta. Section 2 of CollectiveWilsonHessianWithAClosedPhysicalReference.txt
+gives ||p_i-1||_(C^2)<=epsilon for each conditional T_i density, where
+
+             epsilon=C(1+beta)^C exp[-cm/(1+beta)].
+
+This proof allows any fixed factors between private factors, including
+conjugation by the retained tree handles. All densities are taken
+relative to normalized Haar. The joint conditional law of the T_i at
+both cuts is a product because no selected star couples to another.
+
+First replace these conditional densities by Haar, holding the law of
+the retained variables fixed. On one cut every proper subset of the G_i
+is then independent Haar, independently of W and all retained variables.
+Omitting G_j splits the chain: integration from the fixed left endpoint
+uses left translations; integration from the fixed right endpoint uses
+inversions and right translations. Thus even after specifying arbitrary
+values of the retained links, each proper projection has product Haar
+law. This works with a different omitted j at each cut. In the true
+measure its conditional density is between (1-epsilon)^(2r-2) and
+(1+epsilon)^(2r-2) for proper projections at both cuts, for epsilon<1.
+
+The orthogonality of fundamental SU(2) matrix entries gives
+integral h(U)h(U^(-1)V)dU=h(V)/4. Successive integration gives
+E_Haar[product_i X_(t,i) | retained]=4^(1-r)h(W_t). Every nonempty
+proper product has zero conditional expectation. In the moment formula
+for the joint cumulant of all 2r distinct scalar observations, only
+the single-block term and the partition into the two whole cuts remain.
+The latter has coefficient -1. Consequently in the ORIGINAL Wilson law
+
+  kappa(X_(0,1),...,X_(0,r),X_(d,1),...,X_(d,r))
+                     = 16^(1-r) C(d) + O_r(epsilon).               (1)
+
+For fixed r this error follows by integrating the product density bound
+against bounded moments and expanding the finite partition formula.
+Every mixed cumulant on a strict sublist of these distinct entries
+is O_r(epsilon). If that sublist contains an entire cut, the proper
+sublist on the other cut is independent of it in the comparison law.
+There is no assumption on the joint distribution of W_0,W_d.
+
+2. Relative accuracy for a thin rectangle on the matched time circle
+
+Take the aligned four-torus schedule and beta comparable to log N of
+PhysicalWilsonWordHeatLowerBoundOnTheMatchedCircle.txt. Its positive
+thermal bound gives C(d)>=v exp[-C d(1+N/sqrt(beta))], d<=N/2, for
+a nonwrapping simple rectangle of fixed positive physical side lengths.
+Its variance tends to 1/4 by applying the private-edge estimate on
+one side of the target. An absolute error exp(-cN/beta) alone would
+give no relative estimate at macroscopic separation.
+
+Use r-1 disjoint small spatial boxes beside the rooted rectangle.
+Within each use an x-interval of length comparable to s=ceil(N^(3/4))
+and an even b by b array of parallel x rows in the y,z cross-section
+with spacing four and b comparable to s. Visit the b^2 rows in the
+order of a transverse grid snake. Alternate the x orientations and
+join successive endpoints on the left or right boundary. The grid
+snake is simple, so the transverse joins are disjoint except for the
+prescribed incidence with row endpoints. The initial and terminal
+endpoint lie on the left boundary. Close on a fresh plane two steps
+farther left with a simple transverse path between their projections.
+Mark the interior x bonds of all rows. An x-y or x-z face has its two
+x bonds in different rows one lattice unit apart. Hence it contains
+at most one marked bond. The resulting simple loop has at least c s^3
+private bonds. Root the loops by unmarked tree handles, using the
+outside margins of the boxes and leaving guard space between boxes.
+For fixed r these boxes fit in a physical ball of radius O_r(s/N)
+meeting the target at its base. Each extra contour has growing physical
+length despite its shrinking physical diameter. The construction
+asserts a finite-regulator comparison, not convergence of these
+individual convoluted contours to regular continuum Wilson loops.
+
+Here m>=cN^(9/4). The error in (1), after division by C(d), is at most
+O_r(exp[-c' N^(9/4)/(1+beta)]) for all 2<=d<=N/2 on the fine tail:
+N^2/sqrt(beta)=o(N^(9/4)/(1+beta)). Therefore the ratio of these
+connected 2r-point functions at any two such separations reproduces
+the true rectangle's heat ratio with relative error tending to zero,
+even when both positive signals are small.
+
+3. An exact local version for a prescribed bounded source
+
+One can remove the finite error by allowing calibrated functions of
+the local links and staples as measurements. For conditional smooth
+density p>0 of one T, solve Delta phi=p-1 with integral phi=0 on
+the round SU(2) group, using Delta=div grad. Put p_u=(1-u)p+u and
+integrate the vector field grad phi/p_u from u=0 to u=1. The identity
+partial_u p_u+div(p_u grad phi/p_u)=0 proves that the resulting map
+pushes p Haar to Haar. The solution and flow commute with simultaneous
+root conjugation, since the metric, normalized volume and inverse
+Laplacian on zero-mean functions do. All parameters are the retained
+factors of the path and the incident Wilson staples. Applying the map
+separately to each T gives conditionally independent, exactly Haar
+rooted variables. These corrected variables are functions of actual
+Wilson links. Unlike the uncorrected spatial Wilson words in sections
+1 and 2, these functions also use adjacent temporal staples.
+
+For a real gauge-invariant bounded slice cylinder F with |F|<=1
+leave its links among the retained variables and choose the auxiliary
+paths in spare spatial space. If F uses the entire slice, put the
+auxiliary spatial loops one time step later and root them back by a
+retained temporal handle. At separations of at least three ticks in
+both directions the two sets of private links and their calibrating
+staples can be used in the same conditional argument. At a common
+root take a retained based
+plaquette P and set n=Im(P)/|Im(P)|, a covariant imaginary unit. The
+exceptional central P has measure zero under the smooth positive finite
+Wilson density. Set W_F=F+sqrt(1-F^2)n. Its scalar part is F and its
+conjugation law is the same as that of a rooted holonomy. Apply the
+chain to the corrected T_i and use W_F at its right endpoint. Repeating
+it at the other cut now gives the exact identity
+
+          16^(r-1) kappa_(2r)(0,d)=Cov(F_0,F_d).                   (2)
+
+Every proper collection at each cut is exactly product Haar and
+independent of the retained exterior. Every mixed cumulant on a
+strict sublist of the distinct half traces vanishes. For a particular
+set of readouts this gives a counterexample to inferring control of
+the normalized complete signal solely from its proper mixed cumulants.
+The construction does not rule out inequalities that use other physical
+operators, locality of the action, or the coefficient of the complete
+connected term. For an actual mass gap one would still need a common
+positive physical decay rate on a dense reconstructed sector after the
+specified limits. Neither (1) nor (2) supplies any such rate.
+
+The companion finite-group script probes the noncommutative order of
+the factors, the cumulant coefficient and the packed-path geometry.
+Equations (1) and (2) use SU(2) Haar integration, independently of the
+finite probe. This note is analytical and has no Lean certification.

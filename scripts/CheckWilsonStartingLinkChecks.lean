@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonStartingLinkChecks
+
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.schur_lower
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.schur_curl_constant
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.schur_upper
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.score_cancellation
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.posterior_mixed
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.conditional_shift
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.effective_mixed
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.discrete_form_order
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.vector_resolvent
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.normal_trace_cost
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.covariance_cost
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.uncentered_noise_cost
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.n32_baseline
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.n32_improvement_ratio
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.pin_sum
+#print axioms UnifiedTheory.Audit.WilsonStartingLinkChecks.trace_sum

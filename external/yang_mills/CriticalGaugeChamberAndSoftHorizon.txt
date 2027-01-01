@@ -1,0 +1,274 @@
+CRITICAL GAUGE CONTROL AND COMPACT HORIZONS WITH VANISHING SPATIAL ACTION
+2026-11-16. Analytical lattice results with independent finite checks.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. Result and its role in the mass-gap attempt
+The preceding small-total-norm gauge-chart bound can be strengthened to
+a spatially scale-critical l3 bound. In the same pinned logarithmic
+transverse slice, the exact gauge-fixing matrix satisfies
+ F(X)>=[1-(4/3^(1/3))||X||_3-||X||_infinity^2/2]
+                                             (G tensor I_3).   (1)
+Here ||X||_p=(sum_edges |X_e|^p)^(1/p), with counting measure, and
+||X||_infinity<pi/2. Thus ||X||_3<=1/4 gives the box-independent
+relative lower margin 0.275388725649365... .
+
+The exponent 3 cannot be replaced by any p>3 in a uniform small-norm
+criterion. More strongly, there are compactly supported transverse
+fields in boxes of side 6L, with an actual gauge-chart horizon along
+their straight path from zero, for which
+ ||X||_infinity=O(1/L),
+ max_plaquettes |log U_p|=O(1/L^2),
+ S_spatial(U)=O(1/L),
+ ||X||_p=O(L^(3/p-1)) for every finite p.               (2)
+The same construction works with identity exterior and with periodic
+boundary conditions; periodic constant gauge modes are removed.
+
+Consequently there is no volume-independent positive spatial-action
+barrier separating this chart's horizon from the vacuum. Small link
+amplitudes, small plaquette defects, and even small TOTAL spatial Wilson
+action cannot by themselves guarantee positivity of this chart on all
+scales. This concerns the gauge-fixing operator, not the physical
+Hamiltonian. It is not a mass-gap counterexample or a probability bound
+on the horizon. The Gaussian vacuum comparison in section 8 explains
+why vanishing spatial action is insufficient for such an inference.
+
+2. Exact operator and a discrete Sobolev inequality
+Retain D,H=|D|,G=D^T D from TransverseGaugeTransferCorrection.txt.
+Gauge parameters a vanish outside the interior vertices. For an edge,
+ (Da)_e=a_source-a_target, (Ha)_e=a_source+a_target.
+When D^T X=0, the exact matrix F is symmetric and its quadratic form is
+ <a,F(X)a>=sum_e (Da)_e.B_e(X)(Da)_e
+                         -(Da)_e.(X_e cross (Ha)_e),
+ B_e=I+[(1-theta_e cot theta_e)/theta_e^2] C_e^2,
+ C_e v=X_e cross v, theta_e=|X_e|.                     (3)
+This is the exact logarithmic orbit derivative, not its cubic expansion.
+For theta_e<pi/2,
+ B_e >= (1-||X||_infinity^2/2)I.
+
+For any finitely supported scalar u on Z^3, let V_j be its total
+variation on edges in direction j. On each coordinate line, the
+variation dominates twice |u(x)|, by telescoping to zero at both ends.
+Multiplying the three line bounds, taking a square root, and applying
+Cauchy--Schwarz first on one coordinate and then on the other two gives
+ sum_x |u(x)|^(3/2) <= (V_1 V_2 V_3)^(1/2)/(2sqrt(2)).
+Therefore
+ ||u||_(3/2) <= (V_1 V_2 V_3)^(1/3)/2
+                           <= (V_1+V_2+V_3)/6.        (4)
+All edge sums count each unoriented nearest-neighbor edge once.
+
+Apply (4) to u=|a|^4, also for vector-valued a. The inequalities
+ |s^4-t^4|<=2|s-t|(s^3+t^3),
+ ||a_source|-|a_target||<=|(Da)_e|,
+ (s^3+t^3)^2<=2(s^6+t^6)
+and the six edges at each lattice vertex give
+ ||a||_6 <= (2/sqrt(3))||Da||_2.                      (5)
+Similarly, |a_source+a_target|^6<=32(|a_source|^6+|a_target|^6), so
+ ||Ha||_6 <= 192^(1/6)||a||_6
+                         <= (4/3^(1/3))||Da||_2.      (6)
+The zero extension of an interior gauge parameter has exactly the
+nonzero edge differences counted by the pinned D. Thus the constants
+are independent of the box size and include its boundary edges.
+
+Holder's inequality now gives
+ |sum_e (Da)_e.(X_e cross (Ha)_e)|
+ <=||Da||_2 ||X||_3 ||Ha||_6
+ <=(4/3^(1/3))||X||_3 ||Da||_2^2.
+Together with (3), this proves (1). At ||X||_3<=1/4, also
+||X||_infinity<=1/4, giving the stated margin. The proof is for the
+pinned gauge problem; no periodic Sobolev constant is asserted here.
+
+3. An exact long-wavelength instability
+First use a constant Abelian link logarithm on the pinned box of side n:
+ X_(x,0)=theta e_3, X_(x,1)=X_(x,2)=0, 0<theta<pi.
+Interior divergence cancels exactly. The neutral color has operator G.
+Identify the two charged colors with a complex scalar. Set
+ s=theta cot(theta), b=theta/sin(theta).
+The charged operator has diagonal 2s+4, off-diagonal
+ -b exp(i theta) in direction 0 and its conjugate in the opposite
+direction, and off-diagonal -1 in the other directions. A diagonal
+phase change removes exp(i theta). Its lowest eigenvalue is exactly
+ f_n(theta)=2theta[cos(theta)-cos(pi/n)]/sin(theta)
+                                      +4[1-cos(pi/n)].        (7)
+At theta=0 the continuous value is 6[1-cos(pi/n)]>0.
+
+Put h=pi/n and c=cos h. For n>=3,
+ f_n(h)=4(1-c)>0,
+ f_n(2h)=4(1-c)[1-h(2c+1)/sin(2h)]<0.                (8)
+The last sign follows from sin h<h and c>0. On [h,2h], differentiating
+(cos theta-c)/sin theta shows that f_n is strictly decreasing. Thus
+its first zero theta_n lies in (pi/n,2pi/n), and Taylor expansion gives
+ n theta_n -> sqrt(3)pi.                             (9)
+The test mode is the Dirichlet sine ground mode times exp(-i theta x_0).
+
+Already this family rules out a volume-independent pointwise link bound
+for FP positivity. Its complete pinned Wilson spatial action is
+ S_sp=4n^2[1-cos(theta)],
+because precisely four boundary surfaces of n^2 plaquettes are nontrivial.
+At theta=2pi/n this remains bounded, but does not tend to zero. The
+compact construction below removes this boundary-action limitation.
+
+4. An explicitly compact transverse field
+Let L be even, n=6L, c=3L, a=2pi. Define a C1 bump on R by
+ phi(s)=1                            for |s|<=1,
+        1-3t^2+2t^3, t=|s|-1        for 1<|s|<2,
+        0                            for |s|>=2,
+ chi(s)=s phi(s).
+Its weak second derivatives are bounded, and the following simple
+bounds suffice:
+ |phi|<=1, |phi'|<=3/2, |phi''|<=6,
+ |chi|<=2, |chi'|<=4, |chi''|<=15.                    (10)
+
+On positively oriented (0,1) plaquettes set
+ P(x)=a phi((x_0-c)/L) chi((x_1-c)/L) phi((x_2-c)/L).
+All other plaquette components are zero. Define the scalar edge field
+ x_0(x)=P(x)-P(x-e_1),
+ x_1(x)=P(x-e_0)-P(x), x_2(x)=0,
+and X_e=x_e e_3. This is exactly X=C^T P for the full lattice curl,
+not a discretized field whose divergence is merely approximately zero.
+Commutation of finite differences gives D^T X=0 identically, including
+the full lattice divergence. The support has a positive margin from
+the boundary, so it fits both the pinned and periodic geometries.
+
+Inside the central cube with coordinate endpoints c-L/2 and c+L/2,
+and on every edge incident to its interior vertices,
+ x_0=a/L, x_1=x_2=0.                                 (11)
+The margins in the plateau of phi ensure that the backward differences
+in this statement stay within the affine part of chi.
+
+5. A negative mode and a horizon in both boundary conditions
+Take the charged Dirichlet sine mode in the central cube, with phase
+exp(-i(a/L)j_0), and extend it by zero. Its exact Rayleigh quotient for
+the OUTER-box F(X) is f_L(a/L)=f_L(2pi/L)<0, by (7)--(8).
+Only edges incident to this mode contribute to the quadratic form, and
+on all of them (11) applies. This is a variational witness for the full
+gauge-fixing matrix, not a truncated matrix presumed to represent it.
+
+On a periodic box, global constant gauge parameters are exact zero modes
+for every transverse X: D annihilates constants and D^T X=0 annihilates
+the remaining term in (3). Subtracting the test mode's spatial mean
+therefore leaves its negative quadratic form unchanged. The witness
+also lies in the periodic gauge space after removal of constants.
+
+For even L>=10, (10) gives max_e |X_e|<=4a/L<pi, so the whole path
+tX, 0<=t<=1, stays within principal link logarithms. At t=0 the pinned
+FP matrix is positive, as is the periodic one on the complement of
+constants. At t=1 there is a negative direction. Finite-dimensional
+eigenvalue continuity therefore gives a first t_L in (0,1) at which
+the relevant lowest eigenvalue is zero. Up to that first zero the path
+lies in the positive component containing the vacuum. This proves an
+actual boundary of that component, not just a negative point beyond it.
+The first t_L need not be the same for the two boundary conditions.
+
+6. Small amplitude and vanishing full spatial Wilson action
+Finite differences and (10) imply, throughout the field's support,
+ |x_0|<=4a/L, |x_1|<=3a/L,
+ |(CX)_01|<=27a/L^2,
+ |(CX)_02|<=6a/L^2, |(CX)_12|<=(9/2)a/L^2.            (12)
+The estimates for second differences follow by integrating the bounded
+weak second derivatives; C1 matching at the bump's joins suffices.
+
+All link fields have the same color, so quaternion multiplication gives
+the EXACT plaquette action
+ 1-Re U_p=1-cos((CX)_p),
+ S_sp(U)<= (1/2)||CX||_2^2.
+All nontrivial plaquettes are inside the box. Each orientation has at
+most n^3=216L^3 such plaquettes, and (12) yields the explicit bound
+ S_sp(U)<=84807 a^2/L.                               (13)
+This constant is deliberately unoptimized. The same bound holds for
+U(t)=exp(tX), t in [0,1], with an additional t^2 on its right-hand side.
+It therefore holds at the first horizon. Link and plaquette amplitudes
+there are no larger than in (12).
+
+For finite p, counting the two nonzero edge directions similarly gives
+ ||X||_p <= a[216(4^p+3^p)]^(1/p) L^(3/p-1).          (14)
+The bound remains true at the horizon. For every p>3 this tends to zero,
+whereas the horizon has a zero FP mode and the endpoint has a negative
+one. Thus no positive threshold in a single lp norm with p>3 can ensure
+uniform positivity. The proven l3 exponent is critical in this sense.
+Every fixed-size local patch also sees link norms tending to zero.
+
+In particular, for any epsilon>0 and delta>0 there is a sufficiently
+large pinned box, and also a periodic example, whose first horizon
+has S_sp<epsilon and maximum link logarithm <delta. All its plaquette
+defects tend to zero; eventually every plaquette has positive real trace.
+It is not removed by a criterion requiring strongly frustrated
+plaquettes. There is no positive uniform spatial-action separation
+of this horizon from the vacuum.
+
+7. Scope of the obstruction
+The eigenvalues in (7) and the compact witness are eigenvalues of a
+gauge-fixing Jacobian. They are not eigenvalues of the reconstructed
+Hamiltonian, transfer kernel, or physical singlet sector. A zero FP
+eigenvalue indicates failure of this coordinate chart, not a massless
+physical excitation. Other charts can still describe the same orbits.
+
+Equations (12)--(14) rule out a proposed pointwise argument that would
+discard all such chart boundaries by assigning them a fixed positive
+spatial Wilson-action cost. They do not rule out probability estimates,
+vacuum-weight estimates, a covering by gauge charts, or a physical
+mass gap. No gauge-fixed density is integrated through the singular
+chart as though it remained a one-to-one coordinate change.
+
+The small-action estimate is for a spatial slice. Copying this field
+unchanged through T time steps makes the temporal plaquettes trivial
+and costs T S_sp, with the bound O(T/L). For four-dimensional blocks
+whose time length is proportional to L, this gives an order-one bound;
+it does not establish a vanishing four-dimensional action at that scale.
+
+8. The Gaussian vacuum cost is different
+For the PERIODIC compact endpoint field, both edge components have
+zero spatial mean because they are finite differences. They are exactly
+transverse. On positive Fourier modes the free spatial Hessian has
+lambda(k)=4sum_mu sin(pi k_mu/n)^2, and the Gaussian physical transfer
+ground state has frequency omega(k)=sqrt(lambda+lambda^2/4). Define
+ I(X)=sum_(k!=0) omega(k)|X_hat(k)|^2,                 (15)
+using the unitary Fourier transform. The corresponding reference vacuum
+density ratio at this field is exp(-beta I(X)), on that positive-frequency
+subspace. Equation (15) is not the interacting vacuum wavefunctional.
+
+For the explicit endpoint, I(X) stays of order one under dilation even
+though S_sp tends to zero. Indeed, lambda_min>=16/n^2 and the central
+cube alone gives ||X||^2>=a^2 L. Hence
+ I(X)>=(4/n)||X||^2>=2a^2/3.
+On the other hand, omega<=sqrt(lambda)+lambda/2 and Cauchy--Schwarz give
+ I(X)<=sqrt(||X||^2 ||CX||^2)+(1/2)||CX||^2.
+Equations (12)--(13) bound ||X||^2<=5400a^2 L and
+||CX||^2<=169614a^2/L, proving an L-independent upper bound as well.
+
+This comparison is for the explicit negative endpoint, not an estimate
+of the measure of the entire horizon event. It shows why a vanishing
+spatial action cannot be turned into a statement that these fields have
+large vacuum probability. Their pointwise reference vacuum rate is on
+a different scale. Controlling event entropy and the actual interacting
+vacuum remains essential for the mass-gap attempt.
+
+9. Verification and reproducibility
+ python3 scripts/check_yang_mills_critical_chamber.py
+ python3 scripts/probe_yang_mills_soft_gribov.py
+
+The first script checks 16 discrete Sobolev cases and 12 finite-field
+l3 chamber cases using the exact quaternion-derived FP matrix.
+The second checks the constant-background spectrum against four full
+matrices, six further horizon root/asymptotic values, and four compact
+fields with inner sizes 8,12,16,24 and outer sizes 48,72,96,144. The
+L=8 example is directly checked to stay within the principal logarithm;
+the simple all-scale sufficient bound in section 5 starts at L=10.
+
+For compact fields, it checks the full divergence, complete spatial
+Wilson action, independent quaternion plaquettes, exact inner-mode
+Rayleigh quotient, periodic mean removal, and an independent Fourier
+curl-energy identity. At L=8,12,16,24, the spatial actions are approximately
+1430.34,1036.60,803.73,551.91, while L times the action approaches a finite
+value. The corresponding positive-frequency Gaussian rates are about
+6416.73,6458.51,6472.40,6482.03. These finite samples are not themselves
+small total-action examples; arbitrary smallness follows from the
+analytic bound (13) at sufficiently large L.
+
+The critical-norm theorem and all-scale horizon construction are proved
+above; the floating-point checks validate their implementation and do
+not replace the proofs. No finite-beta physical spectrum, continuum
+mass bound, absence of a mass gap, or new Lean verification is claimed.
+The next needed estimate concerns the probability or physical low-band
+weight of multiscale chart transitions, with the actual vacuum law
+retained. The spatial-action-only exclusion route is disproved; the
+overall mass-gap goal remains active.

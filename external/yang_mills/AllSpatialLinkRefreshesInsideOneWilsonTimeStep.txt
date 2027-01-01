@@ -1,0 +1,260 @@
+All spatial-link conditional refreshes inside one Wilson time step
+19 November 2026
+
+1. A spatial sum with no volume factor
+
+Let M be the true stationary neutral Wilson transfer, in its Markov
+representation on the spatial slice with invariant probability pi.
+There is an exact positive interpolation of one tick, indexed by
+0<=t<=1, with probabilities pi_t and conditional messages F_t of the
+final-cut input f. For E_(t,e) the conditional-expectation
+projection in the ACTUAL marginal pi_t (condition on all
+other spatial links) one has
+
+  ||f||_pi^2-||Mf||_pi^2 >=
+     2 k_b int_0^1 sum_e ||(I-E_(t,e))F_t||_(pi_t)^2 dt,          (1)
+
+ where k_b=-log(1-p_b) z(10b) exp(-10b),
+       z(b)=int_SU(2) exp(b Re g) dg,    p_b=exp(-b)/z(b).
+
+The sum runs over every spatial link of the spatial torus. The coefficient
+satisfies k_b~10^(-3/2) exp(-2b) for the Wilson convention Re=Tr/2.
+The time t locates a hidden cut in a positive factorization of ONE true
+tick. Only M, and powers of M, set physical time. No local curvature
+limit, assumed mass, or finite-volume bound on a vacuum gap is used.
+
+Use the temporal-gauge representative K=w C w on spatial product Haar,
+w^2=exp(-b S_sp), where C is product convolution by
+c_b(g)=exp(b Re g)/z(b). Restriction to gauge singlets gives the original
+transfer. Its positive unit Perron vector h is gauge invariant. With
+u=wh and Perron eigenvalue lambda, C u=lambda h/w, and pi=h^2 dHaar.
+For a single link write P for Haar refresh and R for convolution by
+(c_b-p_b)/(1-p_b). This is a nonnegative normalized central kernel.
+For b>0, p_b<1 and C_e=[(1-p_b)I+p_b P] R. Haar convolution is
+idempotent. With r=-log(1-p_b) this gives the exact factorization
+
+    C=S_1 R_all,   S_t=exp[t r sum_e(P_e-I)],   R_all=tensor_e R_e.
+
+All factors commute and preserve gauge covariance. The choice p_b
+is the greatest unconditional one-link Haar refresh probability which
+can be factored out this way with a remaining probability kernel:
+convolving any probability with (1-p)I+pP leaves density at least p.
+
+Place S_t and S_(1-t) in order before R_all. In product Haar
+coordinates set
+
+   alpha_t=S_t u,                 gamma_t=S_(1-t) R_all u,
+   pi_t=alpha_t gamma_t/lambda,   F_t=S_(1-t) R_all(uf)/gamma_t.
+
+The endpoint pair has density u(x) C(x,y) u(y)/lambda in this
+temporal-gauge representative. Its projection to the gauge-invariant
+cut variables gives the original physical pair. The mean of F_t equals
+pi(f). At t=0 the cut is pi and F_0=Mf. Conditional expectation gives
+||Mf||^2 <= ||F_t||^2 <= ||f||^2. Norms use the corresponding cuts.
+
+For bounded f differentiate int alpha_t gamma_t |F_t|^2/lambda
+using the generator of S_t forward on alpha and backward on the
+two right profiles. The derivative is the sum over e of
+
+   (r/lambda) int alpha_t(x) gamma_t(y) |F_t(y)-F_t(x)|^2
+                                        dx dy_e,                   (2)
+
+where y agrees with x off e. At finite cutoff the generator is
+bounded and the profiles are positive with positive minimum. This
+also gives (1) for all L^2 inputs by density and contractivity at
+fixed finite volume. The formula works for complex physical inputs.
+
+On each fiber put q=pi_t(x_e|x_except_e). Symmetrizing (2) in the
+two possible e links gives by arithmetic-geometric mean a kernel
+at least the outside marginal times sqrt(q(x_e)q(y_e)). If q<=B,
+this is at least that marginal times q(x_e)q(y_e)/B. Integrating
+the squared difference yields twice the full conditional variance.
+
+For clarity, B=e^(10b)/z(10b) works uniformly, also for the residual
+kernel. Holding the other links fixed, u=w^2 C u/lambda is a positive
+mixture of exp(H.x_e) with |H|<=5b: four spatial staples contribute
+a common field of norm <=4b and a single kinetic convolution contributes
+a field of norm b. Quaternions identify SU(2) with the unit sphere in
+four dimensions. Any product convolution by probabilities preserves the
+positive-mixture estimate with the same radius: integrate the other
+links' rotations first and rotate H for this link. Products of two such
+profiles have fields of norm <=10b. Their normalized conditional is a
+convex mixture of normalized single fields. The maximum density of a
+single field of magnitude d is e^d/z(d), increasing because
+z'(d)/z(d)<=1. This gives B and proves (1). The asymptotic for k_b
+follows from the S^3 angular integral z(b)=2 I_1(b)/b or Laplace's
+method at its sole maximum. The powers b^(3/2) cancel between r and B.
+
+2. All low-energy inputs on one common interpolated space
+
+Use the direct integral with t uniform on [0,1]. Define Jf(t)=F_t
+and Gamma_b(g)=int sum_e ||(I-E_(t,e))g(t)||^2 dt. J is a contraction
+and J*J>=M^2. For P_E=1_[0,E](-log M/a), uniformly on unit inputs,
+
+  Gamma_b(J P_E f) <= [1-exp(-2aE)]/(2 k_b).                     (3)
+
+In particular this bound tends to zero for fixed physical E whenever
+a exp(2b)->0, including both log-clock coefficients 11/(3pi^2)
+and 11/(6pi^2) occurring with their respective conventions if b is
+the coefficient of Re in the actual kernel. A change of convention
+must also change that coefficient before evaluating (3).
+
+Take any order of conditional updates in each pi_t, with at most L
+occurrences per link. The order may depend measurably on t but is
+fixed independently of the sampled configuration. Write W_t for
+the product. For orthogonal projections P_i, putting v_i=P_i v_(i-1)
+gives D=sum ||v_i-v_(i-1)||^2=||v||^2-||v_k||^2. Since each removed
+increment is orthogonal to range P_i,
+Re <v,v-v_k> <= sqrt(D sum ||(I-P_i)v||^2). Expanding ||v-v_k||^2
+and completing a square yields ||v-v_k||^2<=sum ||(I-P_i)v||^2.
+Therefore
+
+  int ||W_t F_t-F_t||^2 dt <= L [1-exp(-2aE)]/(2 k_b)            (4)
+
+for every unit physical-band input. This applies to an entire sweep
+through an arbitrarily large spatial lattice, and even to L sweeps
+when L a exp(2b)->0. It uses a sum bound on the SAME message before
+the updates; separate one-link estimates would accumulate the volume.
+The uniform statement is on the common augmented cut. A particular
+deterministic t working simultaneously for every input is not needed.
+
+3. How big a spatial Poincare constant would prove a physical gap?
+
+If the centered singlet functions on the t-cut obey
+sum_e ||(I-E_(t,e))g||^2 >= kappa_b(t) ||g||^2, then (2) bounds
+the derivative of the squared centered message norm from below by
+2 k_b kappa_b(t) times that norm. Consequently for centered singlets
+
+    ||M|| <= exp[-k_b int_0^1 kappa_b(t)dt],
+    gap(H_b) >= (k_b/a) int_0^1 kappa_b(t)dt.                     (5)
+
+It suffices to prove the same differential bound on actual messages
+of centered low-energy inputs; states above a fixed physical ceiling
+already have the corresponding physical decay. Estimate (5) is for
+the original Wilson Hamiltonian. Proving a bound on the right uniform
+under the continuum and volume limits would transfer to calibrated
+continuum sources by the spectral theorem. This argument has not
+established the required spatial lower bound of order a exp(2b).
+It permits long-wavelength singlet functions whose total conditional
+variance is small. In particular, independent coordinate refresh
+in S_t does not imply independent coordinates under pi_t.
+
+There is a direct fixed-physical-lag version that uses the original
+late-prepared normalization. Write G(s)=||exp(-s H_b/2)f||^2 for a
+fixed centered nonzero physical source and let f_s=exp(-s H_b/2)f.
+For any integer n>=1, telescoping (1) at the ACTUAL ticks gives
+
+  1-G(s+2na)/G(s) >=
+       [2 k_b/G(s)] sum_(j=0)^(n-1) Gamma_b(J M^j f_s).           (5a)
+
+All future endpoints are prepared from the same source f. Thus at
+2na tending to a fixed physical lag T, a common lower bound d>0
+on the right for sufficiently late s would imply a continuum decay
+rate at least -log(1-d)/T, provided the calibrated heat ratios
+converge for a total family in the prescribed order of limits.
+This formulation avoids imposing a bound on unrelated functions of
+the virtual cut. It still requires a lower estimate on the summed
+conditional variances relative to the possibly very small G(s).
+
+4. A short-angle interpolation retaining the actual magnetic staples
+
+A different exact interpolation gives a stronger sum on links with
+aligned spatial staples. Write s_e for the sum of the four spatial
+staples of the virtual cut at e, oriented so the Wilson factors
+are exp(b s_e.x_e). This vector depends only on the other links.
+For this construction the one-tick loss is at least
+
+  c (1+b)^(-5) int_0^1 sum_e E_(pi_t)[
+       exp(-2b/max(1,|s_e|)) Var_(pi_t)(F_t|x_except_e)] dt.       (6)
+
+The pi_t and F_t in (6) belong to the interpolation constructed
+below. When the staples coincide, its exponential coefficient is
+exp(-b/2). Each original endpoint pair still has its true Wilson
+weight. Neither typical alignment under the unweighted law nor a
+bound on the number of bad links is necessary to assert (6).
+
+Put delta=1/(1+b) and let B be convolution by normalized Haar
+on the angular ball of radius delta at 1 in SU(2). For this section
+use S_t generated by rho sum_e(B_e-I), rho=1/(10 exp(1)). Its
+one-link kernel represents a Poisson number of short rotations.
+The one-link residual c_t=e^(rho t) exp(-rho t B)c_b is a strictly
+positive probability density for every 0<=t<=1. Indeed the original
+density has log-Lipschitz constant b and B^j c_b<=exp(j)c_b.
+In the operator exponential take absolute values of all terms after
+the identity. This brackets c_t/c_b between
+exp(rho t)[2-exp(rho t exp(1))] and exp(rho t) exp(rho t exp(1)).
+Integration gives exactly one. In particular C=S_1 R_all with
+R the central probability density c_1. Furthermore S_(1-t)R_all
+is product convolution by c_t. This constructs positive path
+measures, including the inversely evolved residual, at every cutoff.
+
+Use alpha_t,gamma_t,F_t from section 1 with these new kernels.
+Holding other spatial links fixed, gamma_t is uniformly comparable
+to a mixture of exp(H.x_e) with |H|<=b: replace c_t by c_b at e
+alone in its product convolution. All other residual factors stay.
+For alpha_t omit the rotations at e and at the twelve links that
+form its four staples. On this set the total number of Poisson
+jumps has mean at most 13 rho. The one-link log-Lipschitz constant
+of u is <=5b. Thus inserting these rotations changes the integral
+by at most the fixed factor exp(13rho(exp(5)-1)), with lower ratio
+at least exp(-13rho) by the no-jump event. The omitted version,
+using u=w^2 C u/lambda, is exp(b s_e.x_e) times a mixture with
+|H|<=b. Integrating rotations of the other links preserves the same
+spatial staples. Consequently the conditional density q of pi_t
+on e is comparable above and below, by absolute constants, to
+a normalized mixture with component fields H=b s_e+v, |v|<=2b.
+Here all comparisons on a fiber permit one common normalization.
+They do not repeat a one-link comparison over the entire torus.
+
+Both positive profiles have per-link log-Lipschitz constant <=5b
+because they are product convolutions of u. On a short angular
+jump the density sqrt(q(x_e)q(y_e)) therefore dominates a constant
+times q(x_e). Thus the new version of (2) controls simultaneously
+the sum of conditional squared differences averaged over short
+angular jumps on each link.
+
+For a component measure mu_H proportional to exp(H.x), one has
+Var_mu f <= C delta^(-2) int mu_H(dx) B(x,dy)|f(y)-f(x)|^2.
+Mollify with a smooth normalized bump of radius delta whose
+supremum and gradient are bounded by C/Haar(ball) and
+C/[delta Haar(ball)]. Jensen bounds the approximation error by
+the short-jump integral. The squared gradient of the mollification
+is bounded pointwise by C delta^(-2) times the same local average:
+subtract f(x) under the differentiated bump and apply Schwarz.
+Apply the uniform gradient Poincare inequality for a single vMF
+law. One proof in polar coordinates uses the spherical S^2 gap
+and the unimodality of sin(theta)^2 exp(|H|cos theta) to integrate
+the radial derivative from its mode, as in section 1 of
+SingleLinkResamplingOfPhysicalWilsonSources.txt.
+
+Two components with common staple sum s have a common part of mass
+at least c(1+b)^(-3) exp(-2b/max(1,|s|)). For |s|>=1 use a cap
+about s/|s|: the exponent deficit there is at most
+max_(0<=v<=2) [-b|s|v^2/2+2bv] <= 2b/|s|, at the cap center.
+For |s|<1 use the two-field minimax construction in that same
+single-link note (the fields differ by at most 4b). In both cases
+use cap radius 1/(1+6b) and absorb its bounded extra exponent.
+Subtract the common cap mean in the difference of the two component
+means and apply Schwarz. Averaging over independent component draws
+bounds the variance of the mixture by its mean component variance
+times at most 1+2/(common mass). The comparison to q
+costs fixed factors. Combining with the short-jump form proves (6).
+
+The exponential price in this mixture comparison can actually occur,
+even when |s|=4. Fix 2<=d<=4 and orthonormal axes z,w in R^4. Use as
+a test of the conditional information a density on S^3 proportional to
+
+   exp(b d z.x) [ (exp(b v_+.x)+exp(b v_-.x))/2 ]^2,
+   v_±= -z/d ± sqrt(1-1/d^2) w.
+
+This has precisely the square of positive one-temporal-staple mixtures
+and the common spatial field b d z. It is even under reflection of
+w.x. Its normalization is >=c(1+b)^(-3) exp(b d), by using a small
+cap around the maximizer of (d z+2v_+).x, whose field has norm d.
+In the strip |w.x|<=delta its unnormalized density is bounded by
+C exp[b(d-2/d)]. The unit-variance test sign(w.x) changes under a
+delta jump only in that strip. Its short-jump energy is therefore
+<=C(1+b)^3 exp(-2b/d). This witnesses the sharp exponential order
+of the common-field estimate for this class. A claim that actual
+Wilson messages or temporal mixing measures realize this example
+would require additional information about their law.

@@ -1,0 +1,158 @@
+A LOCAL NEUTRAL WILSON SOURCE ON WEAKLY CURVED CONDITIONED SHEETS
+
+18 November 2026. Finite-volume analytical result. Fix a spatial
+direction mu, condition the complementary link histories in the SU(2)
+Wilson action, and leave every mu-link free. There are nonflat exterior
+histories on which a single bounded, contractible, gauge-invariant
+source sees positive energies tending to zero at fixed spatial period.
+Section 4 separately estimates these exceptional conditions in the
+original Wilson measure. The underlying physical mass gap remains open.
+
+1. A local observable with two color references
+
+Take an even spatial N^3 torus with a=P/N and beta tending to infinity.
+Write k for the mu-coordinate. On the retained links, choose the same
+single positively oriented transverse spatial bond in each of layers
+k=0 and k=1, repeated at all times. Set each to u=cos(delta)+i sin(delta);
+every other retained link, including every temporal link, is identity.
+Let p0,p1 be positively oriented corresponding transverse elementary
+plaquettes based at the near and far endpoints of a mu-link e, with
+the respective marked bond first. Both holonomies at these endpoints
+are u. At every time slice take the SAME polynomial observable
+
+ F = (Im U_p0) dot [ U_e (Im U_p1) U_e^* ].                        (1)
+
+Gauge conjugations cancel between the imaginary quaternions and their
+parallel transport. The two plaquettes and the adjoint transport are
+invariant under all electric center seams. This support has bounded
+diameter in lattice units. On the chosen exterior F=sin(delta)^2 f(s),
+where s=U_e and f(s)=i dot (s i s^*). At delta=0 the polynomial itself
+vanishes. We shall compare f across backgrounds, and restore the
+positive factor only when delta>0.
+
+Each plaquette involving mu has exactly two mu-links in the SAME sheet
+k. Conditional on arbitrary complementary links these sheets are
+independent. On k=0 every transverse bond in the conditional action
+is an ordinary O(4) nearest-neighbor spin interaction except one
+spatial bond per time slice, where the transport is conjugation by u
+(up to reversal). Time bonds remain ordinary. Other sheets and purely
+retained plaquettes cancel from normalized expectations of F.
+
+2. The flat comparison in finite and infinite time
+
+At delta=0 the target sheet consists of S^3 spins s(y,t) on the
+periodic N by N by T nearest-neighbor lattice. Write M(t)=N^(-2)
+sum_y s(y,t). For even T>=N the finite-torus infrared bound gives
+
+ E|s(y,t)-M(t)|^2 <= C/beta,
+ E|M(t+d)-M(t)|^2 <= 4d/(beta N^2),  0<=d<=T/2.                   (2)
+
+For the first estimate apply Gaussian domination componentwise to the
+projection off the spatial constant. In Fourier variables the majorant
+is 4/(beta N^2 T) sum_(k!=0,l) 1/(D(k)+D(l)), with D the positive
+nearest-neighbor Laplace symbol in the indicated dimensions. The l
+average is <=C/sqrt(D(k)) since T sqrt(D(k))>=c; the spatial average
+of this last majorant is bounded in two dimensions. Translation
+invariance gives the single-site statement. The second estimate only
+uses the spatially constant mode; the time Fourier sum of
+|1-exp(i l d)|^2/D(l) divided by T is d(T-d)/T. The constant time
+mode cancels. The Gaussian domination used here is Theorems 2.1-2.3
+of J. Froehlich, B. Simon and T. Spencer, Commun. Math. Phys. 50
+(1976), 79-85, https://math.caltech.edu/SimonPapers/65.pdf .
+FlatTransverseWilsonSheetSlowMode.txt gives the Fourier details.
+
+Set g=i dot (M i M^*). Both f and this extension of f to |M|<=1
+are bounded by one; the extension is 2-Lipschitz on the unit ball.
+Independent common left and right rotations of a flat sheet imply
+Ef=Eg=0, Ef^2=1/3 and Eg^2=E|M|^4/3. By (2),
+
+ E|f-g|^2<=C/beta,   E|g(t+1)-g(t)|^2<=C/(beta N^2).             (3)
+
+At each fixed N,beta, periodic expectations converge as T tends
+through even integers to the stationary Perron expectations of the
+one-sheet transfer K_0. It is a compact strictly positive continuous
+kernel with magnetic half-weights and positive-semidefinite kinetic
+kernel exp(beta sum_y s_y dot s'_y), by the Gram power series.
+Hence (3) holds for its stationary law. If h_0 is its normalized
+positive Perron vector and L_0=K_0/lambda_0, this gives
+
+ <g h_0,(1-L_0)g h_0> <= C/(beta N^2).
+
+3. The positive centered spectrum of the original polynomial on a
+   specified nonflat background
+
+For a single time step the one modified spatial bond changes each
+half-weight logarithm by <=beta delta. Consequently K_delta/K_0 is
+between exp(-2 beta delta) and exp(2 beta delta) pointwise. Absolute
+kernel domination gives ||K_delta-K_0||/lambda_0<=exp(2 beta delta)-1.
+The kernel remains positive semidefinite by its factorization. On
+normalizing by its own Perron value, ||L_delta-L_0||<=C beta delta
+when beta delta is small.
+
+Here is an explicit conservative perturbation size sufficient to
+control the Perron vectors as well. With b=beta N^2, the kinetic
+factor in K_0 is between exp(-b) and exp(b). For its Doob transition
+with any initial state, cancel the initial half-weight and use the
+reference probability proportional to the final half-weight times
+h_0. Every row minorizes exp(-2b) times this common probability.
+Its oscillation contraction implies that any non-Perron eigenvalue
+of L_0 is at most 1-exp(-2b) in modulus. The eigenfunction divided
+by h_0 is bounded and continuous for nonzero eigenvalues by
+compactness and the positive minimum of h_0. Take
+
+            delta=exp(-6 beta N^2)/beta,      b=beta N^2.           (4)
+
+Project the perturbed eigenvalue equation orthogonally off h_0 and
+invert 1-L_0 there. With the positive choices of h this proves
+||h_delta-h_0||<=C exp(-4b). In particular E_delta f=O(exp(-4b))
+and Var_delta f=1/3+O(exp(-4b)). Write v=(f-E_delta f)h_delta and
+w=g h_0. Then ||v-w||^2<=C/beta and
+
+ <w,(1-L_delta)w> <= C/(beta N^2)+C exp(-6b).
+
+Let H_delta=-a^(-1)log L_delta in the target sheet. For E>0 its
+spectral subspace above E has (1-L_delta)>=1-exp(-aE). Therefore
+
+ ||1_(H_delta>E)v||^2 <= C/beta
+          + C[(beta N^2)^(-1)+exp(-6b)]/[1-exp(-aE)].             (5)
+
+The centered v is exactly orthogonal to the simple Perron vector.
+Multiplying v by sin(delta)^2 gives the centered vector of the
+physical polynomial (1) in the conditional theory. Other sheets
+tensor with their Perron vectors. Thus, for E_N=1/(a N^2 sqrt(beta)),
+the fraction of its nonzero centered weight in (0,E_N] is at least
+1-O(beta^(-1/2)). At fixed P this ceiling tends to zero. For each
+fixed positive time t, its centered conditional heat correlation
+divided by its own variance tends to one, also uniformly on compact
+time intervals. The absolute stationary variance is
+sin(delta)^4 [1/3+O(exp(-4b))]; it tends to zero.
+
+An independent matched-period assertion avoids exchanging any limits.
+On T=N take instead delta=(beta N)^(-2). On the full single-sheet
+time circle the log density relative to the flat law, after
+normalization, is bounded in absolute value by 4 beta N delta.
+For the bounded f this transfers both means and two-time moments to
+accuracy O(1/(beta N)). At zero tilt (2)-(3) give
+E|f(t)-f(0)|^2<=C/beta+C t/(beta N^2). As a result the true centered
+correlation of F divided by its own variance is >=1-C/beta uniformly
+for all separations <=N/2 at this NONZERO tilt. This finite-period
+calculation does not identify an absolute stationary energy by itself.
+At each finite N,T the variance is strictly positive and the strict
+correlation inequalities persist, with slack, on open neighborhoods
+of the prescribed finite exterior histories by continuity of the
+conditional densities. No uniform lower bound on their probability
+in the full measure follows.
+
+4. Testing the necessary averaging step
+
+TypicalCurvatureMismatchOnConditionedWilsonSheets.txt proves that
+when the exterior is drawn in the original Wilson slab, excluding
+the flat and nearly flat comparison class can be paid in true
+endpoint-relative probability. Typical parallel transports on the
+two layers have a positive density of incompatible plaquette
+holonomies in every sufficiently large microscopic transverse box.
+Their covariant quadratic form has a floor of order 1/beta at each
+interior time. The fixed-length spin transfer and the correlations
+carried by the exterior remain to be controlled. In particular the
+sequence constructed here concerns conditioning; it gives no
+continuum Yang--Mills state of positive norm with energies near zero.

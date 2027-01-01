@@ -1,0 +1,120 @@
+The gauge-invariant cost of translating the compact Wilson flux
+19 November 2026
+
+Take the unrestricted periodic SU(2) Wilson law mu, coupling b, and an
+even lattice. Left multiply positive direction-1 links by deterministic
+V_e of angles alpha_e, leaving all other links unchanged. Write nu for
+the output law averaged over site gauge transformations. With at most
+one active link rooted at each vertex and 6b max alpha_e<=1, one has
+
+          log int (dnu/dmu)^2 dmu <= C b^2 sum_e alpha_e^4.         (1)
+
+In particular this is a bound on the order-two Renyi divergence of
+the actual gauge-invariant observation laws. The relative entropy
+on those observations is bounded by the same quantity. The estimate
+also holds inside a slab with any two fixed end cuts, provided the
+active links and their roots are interior. All gauge transformations
+used there fix the boundaries.
+
+1. Independent conjugations and one Wilson conditional
+
+Use the convention X_e -> g_x X_e g_y^-1 for a link from x to y.
+If g is sampled from independent Haar at every free vertex, g.X has
+law mu independent of g. Gauging V_e X_e thus replaces V_e by
+g_x V_e g_x^-1 in front of (g.X)_e. There is a distinct root for
+each active link. The averaged law is therefore obtained by applying
+independent uniform conjugacy-class rotations on these links. For
+gauge-invariant tests the fixed original assignment and this mixture
+give identical results. This statement uses both the original law's
+gauge symmetry and invariance of the test.
+
+Divide direction-1 links into two colors by parity of the three
+transverse coordinates (including time). No two links of one color
+belong to a common plaquette. Given the complement of one color,
+its active links have independent SU(2) von Mises--Fisher densities
+f(x) proportional to exp(k w.x), with 0<=k<=6b and |w|=1, in unit
+quaternion coordinates. This is the true Wilson specification,
+uniformly in the exterior links. Applying shell noise of angle alpha
+to one such variable multiplies its density at y by
+
+ R(t)=exp[-k(1-cos alpha)t] sinh(s)/s,
+ t=w.y,                 s=k sin(alpha) sqrt(1-t^2).
+
+Use the value one for sinh(s)/s at zero. This follows from averaging
+over a uniform axis in S^2. Under the original conditional law t
+has density proportional to exp(kt)sqrt(1-t^2). Integration by parts
+gives k E[1-t^2]=3 E[t] and k E[(1-t^2)^2]=5 E[t(1-t^2)]. Thus
+k^2 E[(1-t^2)^2]<=15.
+
+Since k alpha<=1, the ratio is bounded above by an absolute constant
+and |R-1|<=C alpha^2[k+k^2(1-t^2)]. Consequently E(R-1)^2<=C k^2
+alpha^4. Also E R=1 exactly. Expanding around one gives
+E R^p<=exp(C k^2 alpha^4) for p=2,3,4. Conditional independence gives
+the product bound exp(C b^2 sum_color alpha_e^4) for the moments of
+the one-color density relative to mu, after integration of the true
+complement. The color kernels operate only on the active links.
+
+2. Combine colors without assuming conditional independence between them
+
+Let K_i be the independent shell rotations of color i, mu_i=K_i mu,
+and R_i=dmu_i/dmu. Put rho=mu_2 and nu=K_2 mu_1. With a mu-input
+to K_2, dnu/drho is the conditional mean of R_1(input) given output.
+By Cauchy-Schwarz and conditional Jensen,
+
+ int (dnu/dmu)^2 dmu
+   <= [int (dnu/drho)^4 drho]^(1/2) [int R_2^2 drho]^(1/2)
+   <= [int R_1^4 dmu]^(1/2) [int R_2^3 dmu]^(1/2).
+
+This proves (1) with the original partition normalization. It
+implies ||nu-mu||_TV <= (1/2)sqrt(exp(C b^2 sum alpha^4)-1).
+At fixed endpoints it also bounds the change of the conditional
+mean of any real or complex F by sqrt(exp(C b^2 sum alpha^4)-1)
+times its original conditional standard deviation, by centering F.
+No ultraviolet bound for an arbitrary calibrated source follows
+from that inequality unless its variance is controlled.
+
+3. Apply the estimate to the four-dimensional wrapped flux
+
+For the raw V in UnwindingCompactWilsonTileFluxAtLogarithmicCost.txt,
+on O(B^2) links per z,t plane one has alpha_e<=C h(z,t)/B.
+The logarithmic transverse profile has sum h^4<=C B^2/(log B)^4
+by dyadic shells. Therefore
+
+    D_2(nu || mu) <= C b^2/(log B)^4.                              (2)
+
+For b comparable to log(1/a), B comparable to a^(-v), 0<v<1, this
+goes to zero at rate O(b^-2). In the same scaling the unaveraged
+relative entropy on all raw links grows as b B^2/(log B)^2 by
+section 5 of the unwinding note. The observable distinction matters
+even though the mean Wilson action is gauge invariant: its total
+is an unbounded family as the cutoff is removed. The fixed site
+gauge used in constructing the prescribed pinned representative
+does not affect any physical test of VX. The original input measure
+here has no segment pins.
+
+4. Does the coupling switch a typical flux?
+
+For gauge-invariant functions of the joint pair (X,VX) which are
+unchanged by simultaneous site gauge transformations, the same
+independent-axis representation applies to the pair. Fix the input
+X in this randomized representation. Along a simple oriented loop
+of length O(B), with no repeated active edge, conjugating the kicks
+by the fixed input partial products preserves their central laws.
+Each mean rotation is the scalar cos(alpha_e), also on inverted
+edges. Thus the squared chord difference of the two holonomies
+has conditional expectation 2(1-product_e cos(alpha_e))<=C/B.
+Changing just one independent axis changes the half-trace difference
+by at most 2 sin(alpha_e). Bounded differences therefore give
+Pr(|Delta Re Hol|>r | X)<=2 exp(-c_r B) for each fixed r>0 on
+sufficiently large B. The m disjoint tested boundaries in the
+unwinding note involve disjoint rotations. Moving the half traces
+of a fixed positive fraction of them by r costs at most exp(-c'_r Bm).
+These conditional claims concern the randomized representation;
+integrating them gives the original joint gauge-invariant events.
+
+The deterministic flux translation thus has a small cost on all
+bounded physical observations but also couples the tested physical
+traces nearly to themselves. It supplies no strict loss of a neutral
+heat-prepared state. A configuration-dependent move can rotate the
+increments along their actual parallel transports, as in
+ConditionalWilsonRotationsAlongFineSegments.txt.

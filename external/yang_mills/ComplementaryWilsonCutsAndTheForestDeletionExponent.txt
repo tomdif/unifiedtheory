@@ -1,0 +1,293 @@
+Complementary spatial cuts and the exponent for Wilson temporal deletion
+19 November 2026. Analytical physical-transfer test and large-patch obstruction.
+
+1. A sufficient measurement bound on the original transfer
+
+At fixed spatial volume and regulator use the physical polar isometry V
+of LocalQuantumMeasurementsOnTheSlowWilsonTransfer.txt. Choose a physical
+energy threshold m>0 and the subspace P of the vacuum-normalized Hamiltonian
+with energies in [0,m). For complementary sets of spatial links A and B
+let eta_A and eta_B be the diamond distances of the two reduced channels
+on P from their respective exact vacuum replacers. The trace norm in this
+definition has no factor of one half. If a unit excitation psi perpendicular
+to h exists in P then
+
+               eta_A + eta_B/2 >= 1,    eta_B + eta_A/2 >= 1.     (1)
+
+In fact put u=Vh, v=Vpsi. By the trace-norm variational formula and the
+purification characterization of fidelity (unsquared convention),
+
+    || Tr_B |v><u| ||_1 = F(Tr_A |v><v|, Tr_A |u><u|).
+
+The equality also follows by taking the trace norm of the product of
+the two coefficient matrices of these bipartite vectors and using their
+polar decompositions. The left side is <=eta_A: the replacer kills the
+traceless rank-one input |psi><h|, of trace norm one. The right side
+is >=1-||Tr_A(|v><v|-|u><u|)||_1/2 >=1-eta_B/2, by the fidelity/trace
+distance inequality. Interchange the cuts to obtain the other inequality.
+
+For a periodic even spatial lattice take A to be the positively oriented
+links with tail in one half of the first coordinate and B its translate
+by half a circumference. Translation preserves the vacuum and P, so
+eta_A=eta_B. Consequently eta_A<2/3 suffices to exclude every excitation
+below m. More economically it suffices to bound the vacuum-to-excitation
+transition norm on A and half the largest excited-to-vacuum reduced-state
+trace distance on B by numbers whose sum is less than one. The threshold
+must hold along the continuum and volume sequence at one common m to
+infer a physical bound, and a suitable continuum construction is needed.
+
+2. Why the fixed-patch deletion argument loses its exponent
+
+For an R^3 cube I={1,...,R}^3, R>=2, let A consist of all incident edges.
+Choose the forest F with the positive first-coordinate edge out of each
+interior vertex, as in section 2 of the local quantum note. Write S=A\F.
+Mark its temporal plaquettes at ONE interface of the original homogeneous
+Wilson law by w=exp(b sum_S s). For every fixed R and
+
+              alpha > 1 + [R/(R-1)] sin^2(pi/(2(R+1))),             (2)
+
+the vacuum stationary expectation satisfies, along the weak-coupling
+meshes of the local note,
+
+              liminf b^(-1) log E_stat w^alpha > 0.                (3)
+
+The constant in (3) may depend on R and alpha. The upper endpoint of
+the possible uniform-moment interval therefore approaches one at least
+as fast as O(R^(-2)) for this forest. The statement takes the mesh
+limit first with R fixed, and uses no uniform Ward law for growing R.
+
+To prove it, start with identity links on this finite prism. Change only
+the temporal links at vertices (i,j,k) in I to exp(i theta d_(i,j,k))
+in one fixed SU(2) circle, with d=(-1)^j sin(pi i/(R+1)); set d=0
+outside. The price on an incident face e is 1-cos(theta grad_e d).
+Let A_S(theta) and A_F(theta) be the two sums. The elementary path
+Dirichlet eigenvalue gives
+
+   sum_F (grad d)^2 <= R^2 4sin^2(pi/(2(R+1))) sum_i sin^2(pi i/(R+1)).
+
+The internal second-direction edges alone contribute at least
+4R(R-1) sum_i sin^2(pi i/(R+1)) to sum_S (grad d)^2. Hence for (2)
+there is a fixed sufficiently small theta>0 for which
+
+               D=(alpha-1) A_S(theta) - A_F(theta) > 0.            (4)
+
+This is also a lower bound on the growth of the actual positive
+exponential moment, beyond testing a pointwise action comparison.
+Choose a tree of the prism avoiding the temporal links to be changed:
+use a lower and an upper spatial tree and a single exterior temporal
+edge joining them. Give each chord a fixed local face filling. In this
+gauge the probability that all prism links are in any prescribed
+neighborhood of identity tends to one by fixed-loop tightness in
+the true vacuum path, as in section 1 of the local note. On this
+event multiply the indicated temporal links by the prescribed circle
+elements in the tree chart. Use this same invertible translation on
+the whole coordinate domain. Haar on the altered temporal links is
+preserved, since their frames depend only on the unchanged tree.
+Only the prices on A change; in particular no Perron endpoint factors
+or other time layers change. On the translated event the marked price
+minus the change in the entire action, in units of b, is at least
+D/2 by (4) and continuity, if the original neighborhood was small
+enough. Changing variables in the original stationary path integral
+thus gives E_stat w^alpha >= Pr(good) exp(bD/2), proving (3).
+For the same reason this lower bound holds on periodic paths whenever
+the original local flatness input holds on those paths.
+
+Changing the forest cannot keep the excess exponent fixed. For every
+forest on A rooted in the exterior as above, the same conclusion (3)
+holds for alpha>1+C log(R)/R^2 and sufficiently large R, with an
+absolute C. To see this, follow the unique forest path from an exterior
+root to a central vertex. At the first arrival at depth floor(R/4)
+it has used t>=cR edges. Give the first t edges a linear ramp in a
+vertex potential d from 0 to 1, and set d=1 on the rest of the path.
+Extend constantly along each off-path forest branch at its attachment.
+Assign zero to other trees and to the exterior. The forest energy is
+exactly 1/t. The remaining path on which d=1 spans at least cR levels
+of one coordinate, by comparing the coordinate realizing minimum depth
+at the arrival point with the central vertex. Select a point x_j on
+each successive level, 1<=j<=K with K>=cR. The Dirichlet energy on
+all A is at least c K/log(2K). Here are the details.
+
+The inverse infinite-grid Laplacian G satisfies
+|G(x)|<=C/(1+|x_1|), and likewise on other axes. In its Fourier
+integral integrate k_1 first. With s=sum_(j=2,3)|exp(i k_j)-1|^2,
+the resulting coefficient is
+exp[-2|x_1| asinh(sqrt(s)/2)]/sqrt(s(s+4)); the formula follows by
+solving the second-order scalar difference equation in x_1 with a
+unit source. Since sqrt(s) is comparable to |k_perp| on the Fourier
+square, its two-dimensional absolute integral is <=C/(1+|x_1|).
+For uniform charge mu on the selected K points, this gives
+<mu,G mu><=C log(2K)/K by summing along coordinate differences.
+Fourier Cauchy-Schwarz bounds |sum mu d|^2 by this Green energy
+times sum_A |grad d|^2. The left side is one. Subtract the forest
+energy to obtain sum_F |grad d|^2 / sum_S |grad d|^2 <= C log R/R^2.
+A sufficiently small rotation by theta d at each temporal link now
+makes (4) positive for the claimed alpha. The same change of variables
+proves divergence on the original path. This argument concerns the
+moment used by this particular deletion proof.
+
+3. Integrating the offending temporal gauge variables exactly
+
+The large gauge prices in (3) can be integrated out. With the notation
+of the local quantum note, fix the spatial cuts x,y and the exterior
+temporal gauges, and call the transported upper cut y'. Conditional on
+them integrate the internal temporal gauges in the unmodified path.
+All other temporal faces are independent of these gauges. The original
+integral on A, with the factors z_b^(-|A|) restored, is proportional to
+
+       L_b(x,y') = <v_x,v_y'>
+        = z_b^(-|I|) integral_(g_I) product_(e in A)
+                      exp[-b s(x_e^-1(g.y')_e)] dg_I  > 0.
+
+The exact operator mark relative to this integrated original path
+is now |v_y'><v_x|/L_b(x,y'). This follows directly by dividing the
+two pre-forest Haar integrals. Its trace equals one at every pair of
+cuts, and its trace norm before a simultaneous boundary gauge average is
+
+                 sqrt(L_b(x,x)L_b(y',y')) / L_b(x,y').              (5)
+
+Thus (3) alone does not exclude a proof on macroscopic patches by
+working with the integrated expression. There is a separate expense
+even in (5). For each fixed R, in the same weak-coupling vacuum law,
+
+    liminf E_stat [sqrt(L_b(x,x)L_b(y',y')) / L_b(x,y')]
+                       >= exp(3(|A|-|I|)/32).                     (6)
+
+Here is the derivation. In a local tree chart, with temporal gauges
+at identity before internal averaging, let X,Y be sqrt(b) times the
+lower and upper edge logarithms after fixing the lower spatial tree.
+These coordinates are tight for fixed A. Exterior temporal gauges
+have already been absorbed in Y. On a bounded set of X,Y integrate
+the internal site gauges g_v=exp(q_v/sqrt(b)). Put D_I for the spatial
+incidence map from interior vertex fields extended by zero outside I
+to all incident oriented links. Its Gram is invertible by the rooted
+forest. The Haar integral converges, after its displayed normalization,
+to a constant times the ordinary pinned Gaussian integral
+
+      integral exp[-||Y-X+D_I q||^2/2] dq.
+
+The sign convention for D_I has no effect. To justify the tail
+uniformly on such a bounded set use only the forest action. The
+forest relative variables x_e^-1(g.y)_e on F are independent Haar
+coordinates for the interior gauges, by successively solving from
+the roots. Under their normalized forest weight they have Gaussian
+scale tails. If they all lie within M/sqrt(b) of identity, all the
+interior gauges lie within C_R(M+max(|X|,|Y|))/sqrt(b) by traversal
+of the forest; the omitted action is nonnegative. Thus Taylor
+expansion on bounded q followed by M -> infinity is legitimate.
+The Gaussian constant cancels from (5), which tends on compacts to
+exp(||Q(Y-X)||^2/2), for Q the orthogonal projection off ran(D_I),
+acting separately on each color. Its spatial rank is |A|-|I|.
+
+The common-frame difference Y-X tends in law to the one-time vector
+of temporal plaquette curvatures of the three-color lattice Maxwell
+field in the rooted Ward estimate. A choice of internal gauge may
+add a gradient, which Q kills. With q_mu=exp(i k_mu)-1, the
+covariance for a spatial edge test v on this interface is the
+time-frequency integral of the temporal-face block of the exact
+two-form projector. Its quadratic form is at least
+
+       integral [|q_0|^2 / sum_mu |q_mu|^2] |v_hat(k_space)|^2 dk
+                  >= (1/16) ||v||^2.
+
+The extra spatial-gradient term of the projector is nonnegative.
+For the second inequality restrict the normalized k_0 integral to
+|q_0|^2>=2 (half the circle) and use sum |q_mu|^2<=16. Finite
+tests extend by zero to the infinite grid. The point at k=0 is
+irrelevant. For the Gaussian limit G we obtain E||QG||^2 >=
+3(|A|-|I|)/16. Truncation from below, weak convergence, and Jensen
+give (6) without assuming uniform integrability of (5).
+
+An exact fixed-R limit follows by using the original conditional
+law. Given the spatial cuts and exterior temporal gauges, E[w|outer]
+=1/L_b(x,y'): deleting just S leaves the normalized forest integral.
+Both ||v_x|| and ||v_y'|| are <=1, so (5) is bounded by this conditional
+expectation. Input (ii) of the local quantum note supplies a fixed-R
+1+delta moment of w in the stationary law. Conditional Jensen gives
+uniform integrability of (5). Its limit in mean is therefore
+
+               det_on_ranQ(I-Q Sigma_A Q)^(-3/2),
+
+where Sigma_A is the single-color temporal-face covariance. Its kernel
+at eigenvalue one consists exactly of ran(D_I): for a finite temporal
+edge test, equality in the projection contraction says its extension
+by zero on other faces is closed. This is equivalent to vanishing
+spatial curl. A curl-free edge field on the spatial integer lattice
+has a potential, constant on the connected exterior. Subtract that
+constant to obtain a potential supported on I. Conversely every such
+gradient has projector eigenvalue one by the same Fourier symbol.
+For the whole A the trace of Sigma_A is |A|/2 by coordinate symmetry
+of the rank-three exact two-form projector in four dimensions.
+Set d=|A|-|I|. The trace on ran Q of I-Q Sigma_A Q is |A|/2, so
+arithmetic-geometric mean gives the stronger lower bound
+
+                    [2d/|A|]^(3d/2)
+
+on the exact fixed-R limit of (5). The volume dependence survives
+the full temporal gauge integration.
+
+Equation (6) concerns the norm of the integrand before averaging
+over the boundary gauges or over paths. A norm of the integrated
+operator allows cancellations. The estimates separate two obstacles
+to the most direct extension of the fixed-patch calculation: the
+unintegrated deletion moment genuinely diverges at fixed excess
+exponent, and the norm cost after its gauge integration grows with
+the transverse degrees of freedom. Neither statement lowers the
+true half-cut distinguishability or contradicts a mass gap. A
+Wilson estimate retaining cancellation in the macroscopic channel,
+or another physical-scale estimate, is still required.
+
+4. A volume exponent that survives the full site-gauge average
+
+There is a separate exact test on any spatial matching M (no two
+selected edges have a common endpoint). It applies to matchings of
+positive spatial density at the actual physical mesh, without taking
+a fixed-patch limit first. Use the stationary vacuum path. Let W_M
+be the gauge-averaged packet mark for those edges at a single electric
+interface. There are no internal gauge vertices for this mark. Then
+for a numerical c>0 independent of the matching, for all sufficiently
+fine meshes,
+
+           E_stat ||W_M||_1 >= exp(c |M|),    ||E_stat W_M||_1=1.   (7)
+
+This also holds on the original physical-period rectangles whenever
+their one-plaquette Ward marginal holds. For the second equality in
+that case the partial trace of the original thermal state replaces
+the reduced vacuum state.
+
+Indeed twirling on a single edge over both endpoint groups gives
+scalar blocks in the Peter-Weyl decomposition. The trace in degree
+l of the one-edge mark is exactly
+
+     w_l(p)=exp[b s(p)] p_b(l) chi_l(p)/(l+1),
+     p_b(l)=z_b (l+1)^2 I_(l+1)(b)/I_1(b).
+
+Here p is the actual temporal plaquette. The traces sum to one by the
+character expansion of the original positive kinetic kernel, so
+L_b(p)=sum_l |w_l(p)| >=1. Since the twirling groups and packet spaces
+of a matching factorize, ||W_M||_1=product_(e in M) L_b(p_e) pathwise.
+This is an identity before taking a single expectation. No independence
+of the plaquettes under Wilson measure is used.
+
+There is a uniformly positive price in E_stat log L_b(p). Let
+theta(p) in [0,pi] be the conjugacy angle. The local Ward input gives
+sqrt(b) theta(p) -> |G|, G centered in three dimensions with covariance
+(1/2)I. In particular the interval [1.2,1.3] for the scaled angle
+has limiting probability p_*>0. The independent reference p_b above
+places limiting mass q_*>0 on (l+1)/sqrt(b) in [3,3.3], by the
+one-link Bessel asymptotic (reference density sqrt(2/pi) s^2
+exp(-s^2/2)). Throughout these two intervals the normalized character
+sin((l+1)theta)/((l+1)sin theta) is less than -1/12: its argument is
+in [3.6,4.29], sin is at most -0.44 there, and the denominator is at
+most 4.29. Hence on that event L_b >= 1 + q_*/12 for every large b,
+using exp[b s(p)] >= 1 and the two-times-negative-mass identity.
+Thus c=(p_*/2) log(1+q_*/12)>0 works. Translation symmetry gives the
+same bound for every selected edge. Jensen for exp and additivity
+of the pathwise log give (7). Finally the averaged marked matrix is
+the true reduced electric state and has trace norm one by positivity.
+
+For example one may select all alternate first-coordinate edges,
+|M|=N^3/2 on an even torus. For this extensive set, taking absolute
+values after local gauge averaging loses an exponential factor even
+on the vacuum. Control of the signed sum is therefore essential for
+this proposed extension of (1) in the local quantum note. Other
+organizations of the transfer can have different estimates.

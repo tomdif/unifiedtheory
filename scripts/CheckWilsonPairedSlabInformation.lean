@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonPairedSlabInformation
+
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.count_links
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.sign_channel
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.affine_binary
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.thinning_curvature
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.pair_variance
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.mixed_telescope
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.window
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.sparse_scale
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.failure_exponent
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.local_exchange_bound
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.path_budget
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.log_ratio
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.slab_width
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.displacement
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.trace_order
+#print axioms UnifiedTheory.Audit.WilsonPairedSlabInformation.purity

@@ -1,0 +1,179 @@
+SOURCE-RELATIVE LOCALIZATION: AN EXACT POSITIVE-TRANSFER AUDIT
+2026-11-17. Twenty-seventh authorized swarm round, parent branch.
+The continuum Yang--Mills mass gap remains UNPROVED.
+
+1. What the previous localization bound actually controls
+
+The frozen round26 result gives an original Wilson operator-norm error
+||T^r-L_loc^r|| <= epsilon, with the true Perron normalization retained.
+This remains valid. Left multiplication of an EXISTING complete
+Hilbert--Schmidt source A obeys
+
+                  ||(T^r-L_loc^r) A||_HS <= epsilon ||A||_HS.
+
+An INTERIOR replacement in a source half-kernel is different. Write
+A_F=T^r B_F T^s, including the whole marked interval in B_F. Replacing
+the first r slabs gives A'_F=L_loc^r B_F T^s, and only directly implies
+
+ ||A_F-A'_F||_HS <= epsilon ||B_F T^s||_HS.                 (1)
+
+The norm on the right of (1) is not the complete reflected source norm.
+Removing those transfer powers requires an inverse, or changing a seam
+and controlling its original partition ratio. The accepted bounds for
+complete source correlations do not by themselves justify this removal.
+
+This note proves that the distinction persists even for strictly
+positive, symmetric, positive-semidefinite finite transfer kernels,
+with the localized kernel pointwise dominated by the original kernel,
+and a source having one strictly POSITIVE physical difference energy.
+It is a counterexample to a proposed transfer of estimates, not to
+Yang--Mills, the granted construction, or its accepted source family.
+
+2. An exact source-relative condition
+
+Let T be an injective positive contraction, S another contraction, and
+D=T^r-S^r. On the domain of the inverse of T^r, the desired uniform
+inequality for all Hilbert--Schmidt B is
+
+                    ||D B||_HS <= eta ||T^r B||_HS.        (2)
+
+It is equivalent to the quadratic-form inequality
+
+                       D*D <= eta^2 T^(2r).               (3)
+
+Indeed rank-one B tests every vector in (3), and summing (3) over
+the columns of B gives (2). Equivalently D T^(-r), initially on ran T^r,
+extends with norm <=eta. This uses the order displayed in (3); a
+different noncommuting relative-form inequality must not be substituted.
+The ordinary norm bound ||D||<=epsilon is weaker than (3).
+
+Applied to B=B_F T^s, (2) controls the actual complete source norm
+with the SAME original Z=Tr(T^(2L)) on both sides. No new normalization
+or coincident Euclidean moment occurs. The round26 estimate does not
+establish (3), either globally or on the required source range.
+
+3. A fully positive three-state counterexample
+
+Use counting measure on three states. Let
+
+ e=(1,1,1), u=(1,-1,0), v=(1,1,-2),
+ P0=e e^t/3, Pu=u u^t/2, Pv=v v^t/6, R=u v^t.
+
+These are mutually orthogonal projections with sum I. For 0<q<=1/8 set
+
+ T=P0+(q/2)Pu+q Pv,
+ D=(q/4)(I+P0),             S=T-D.
+
+T is strictly positive entrywise, symmetric, Markov, and positive
+definite with spectrum {1,q/2,q}. S is strictly positive entrywise,
+positive definite, and a contraction with spectrum
+{1-q/2,q/4,3q/4}. D is nonnegative entrywise, so 0<S<=T POINTWISE.
+All assertions follow immediately from these explicit three matrices;
+they are also checked exactly in the companion script. In particular
+
+ ||T-S||=q/2 ->0,        ||(T-S)T^(-1)||=1/2.              (4)
+
+The latter eigenvalues are q/2,1/2,1/4 on the three subspaces.
+Thus arbitrarily small absolute error need not give small relative
+source error even with pointwise domination and positivity.
+
+Take half-period L=6 and full period12. Define one COMPLETE source on
+the interior bond (1,2) by
+
+ F_q(x1,x2)=c_q R(x1,x2)/T(x1,x2),
+ c_q=[(q/2)q^4]^(-1).
+
+It is finite and bounded at every q>0, with support strictly inside
+the positive half. Its size is not claimed uniformly bounded as q->0.
+Integrating this whole bond insertion in the original periodic law gives
+
+ A_F=T(c_q R)T^4=R,
+ Z=Tr T^12=1+(q/2)^12+q^12,
+ ||[F_q]||_OS^2=Tr(R*R)/Z=12/Z.                           (5)
+
+The original transfer eigenvalues on the left/right of R are q/2 and q.
+For spacing a=1 its source difference energy is omega=log2>0, and
+for every safe integer shift k,
+
+ A_(tau_k F)=2^(-k)R,
+ B(F,tau_k F)=12*2^(-k)/Z.                                (6)
+
+All these complete Grams are uniformly bounded as q->0 for any fixed
+set of safe shifts. The source is
+orthogonal to the vacuum: Tr(T^6 R)=0. There is no zero-frequency
+source component being mistaken for a positive excitation.
+
+Replacing JUST the first original slab by S, with the original
+partition Z retained, instead gives
+
+ A'_F=S(c_q R)T^4=R/2,
+ ||[F]-[F']||^2=3/Z=(1/4)||[F]||^2.                       (7)
+
+Here [F'] denotes its two-boundary kernel norm in the original Z;
+equivalently use the original path with the additional ratio S/T on
+that first slab. It need not be an allowed local RG observable.
+The false epsilon-times-source-norm estimate would have squared right
+side 3q^2/Z, arbitrarily smaller than (7). This remains a problem for
+any proposed absolute error schedule tending to zero: take q small.
+
+After a safe positive integer buffer k, replacing all first r=1+k
+slabs by S multiplies that source half-kernel by 2^(-r). Its relative
+error is 1-2^(-r), while the ordered contraction telescope gives
+||T^r-S^r||<=r q/2 ->0. Thus a fixed safe source buffer does not repair
+this general inference. The physical source clock is still (6).
+
+The right absolute energy is -log q ->infinity. Hence this example has
+uniform complete source Grams and fixed positive difference energy,
+while all its right-index mass escapes every fixed absolute-energy
+cutoff. This realizes, rather than merely postulates, the missing
+index in SwarmOrderedBoundaryRecovery.
+
+4. A precise bounded-inverse repair, and its remaining cost
+
+Let H=-a^(-1)log T, P_Lambda=1_(H<=Lambda), A any complete HS source,
+and epsilon=||T^r-S^r||. The well-defined truncated replacement is
+
+                  A_app=S^r T^(-r) P_Lambda A.
+
+Since ||T^(-r)P_Lambda||<=exp(r a Lambda),
+
+ ||A-A_app||_HS/sqrt Z
+ <= ||(I-P_Lambda)A||_HS/sqrt Z
+       +epsilon exp(r a Lambda)||P_Lambda A||_HS/sqrt Z.   (8)
+
+No commutation with S or a conditional projection is used. This is a
+valid estimate, not a claim that A_app is an actual RG source.
+
+For a buffered source A with difference measure mu and a chosen Omega>0,
+the simple inclusion {Ei>Lambda+Omega} subset
+{Ej>Lambda} union {Ei-Ej>Omega} gives
+
+ Z^(-1)||1_(H>Lambda+Omega) A||_HS^2
+ <= Xi_right(A;Lambda)+mu((Omega,infinity)).               (9)
+
+For A=A_(tau_s F), the second term is at most exp(-2s Omega) C_F(0),
+by the exact round26 finite-period buffer estimate. The first is the
+actual right-index term with its original normalizer. Consequently
+bounded complete source Grams repair the difference-frequency tail,
+but do not finish (8). In (5), Xi_right is 12/Z for every fixed Lambda
+once q is small enough. A proof for the ACTUAL calibrated YM sources
+must add such control, establish (3) on their range, or work directly
+with the original bridge/source norm without this replacement.
+
+5. Scope and next action
+
+No old localization theorem is withdrawn: its operator-norm statement,
+its paid finite-stage margin, and its legitimate left-HS action survive.
+What is excluded is promoting that statement alone to a uniform
+interior replacement estimate in the complete reflected source norm.
+The counterexample is a finite three-state path law, not the original
+four-dimensional Wilson trajectory. Its q-dependent complete sources
+are not asserted to satisfy the construction's calibrated source rules.
+No continuum or volume limit is swapped, no mass-gap counterexample
+is claimed, and no new Lean verification is claimed.
+
+The companion exact-rational probe checks original half-path integration,
+complete Grams, vacuum orthogonality, positive-frequency translation,
+kernel domination, the nonvanishing replacement error, safe buffers,
+and the relative and truncated norm estimates. It deliberately tests
+the failed logical implication instead of relabeling it a gap proof.

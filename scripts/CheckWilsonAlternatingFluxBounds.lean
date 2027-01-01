@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonAlternatingFluxBounds
+
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.initial_bit
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.bit_sector
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.twist_normalization
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.retain_moment
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.square_remainder
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.spectator_step
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.four_spectator
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.eight_spectator
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.flux_square
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.exponent_reserve
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.long_reserve
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.small_cube
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.small_q3_sharp
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.interpolate_four
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.spatial_score
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.increasing_profile
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.small_area_margin
+#print axioms UnifiedTheory.Audit.WilsonAlternatingFluxBounds.first_rate

@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "analytic_result": "Relative-gauge a posteriori tube for classical Yang-Mills heat flow on a flat two-torus; Wilson trace bound from full residual, computed curvature and initial mismatch.",
+  "scope": "General smooth SU(m) analytic theorem; exact numeric verifier specialized to x2-independent SU(2) rational Fourier and piecewise-affine time trajectories.",
+  "targeted_build": "PASS, zero warnings",
+  "targeted_build_command": "lake build UnifiedTheory.LayerA.NonabelianWilsonCertificate",
+  "axiom_audit_command": "lake env lean scripts/CheckNonabelianWilsonCertificate.lean",
+  "formalization": "Supporting reaction/square identities and scalar barrier lemmas only. PDE, maximum principle, continuation, transport and verifier correctness are not Lean-formalized.",
+  "theorem_count": 10,
+  "theorems": [
+    "relative_reaction_identity",
+    "gradient_square_completion",
+    "relative_reaction_upper",
+    "scalar_reaction_bound",
+    "amplitude_factorization",
+    "slope_mono",
+    "contact_strict",
+    "tube_slack_supplies_epsilon",
+    "affine_barrier_stays_in_tube",
+    "rotation_isometry"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "certificate_command": "python3 scripts/verify_yang_mills_wilson_certificate.py",
+  "diagnostic_command": "python3 scripts/check_yang_mills_certificate_diagnostics.py",
+  "certificates": 4,
+  "exact_arithmetic_self_checks": 56,
+  "additional_exact_and_rejection_checks": 318,
+  "floating_matrix_transport_comparisons": 4,
+  "finest_certified_trace_interval_outward": [
+    "0.997601283943",
+    "0.997789791662"
+  ],
+  "prior_stage_hashes": {
+    "nonabelian_yang_mills_local": {
+      "checked": 7,
+      "unchanged": true
+    },
+    "nonabelian_yang_mills_energy": {
+      "checked": 9,
+      "unchanged": true
+    },
+    "nonabelian_yang_mills_global": {
+      "checked": 11,
+      "unchanged": true
+    }
+  },
+  "gauge_scope": "Intrinsic norms and closed traces are gauge invariant. A certified bound transfers through an exact common spacetime gauge transform. Fourier coefficient-sum estimates and reprojections are not automatically gauge invariant.",
+  "novelty": "Not established; scoped primary-source literature comparison in the research note.",
+  "limitations": [
+    "Smooth classical flow, not quantum expectation values.",
+    "Simple sufficient condition can fail for long intervals or conservative residual bounds.",
+    "Demo is spatially nonconstant but independent of x2.",
+    "Continuum proof and verifier require independent review; only supporting algebra is formally checked."
+  ],
+  "sha256": {
+    "NONABELIAN_WILSON_CERTIFICATE.md": "eac5845bac4c7d1a3b3d1416cdfeb13316b3156bc9393807c3415d417c361b4b",
+    "UnifiedTheory/LayerA/NonabelianWilsonCertificate.lean": "1f84c2cb13cb896a7f6a1b74e16a451dfca8c1f2d88a1092f1c7433037131cdb",
+    "scripts/CheckNonabelianWilsonCertificate.lean": "0c93c447a685fbcdf5de6b4746d0609c5daa1018aa21bcc4d7c4cf2ad81484e7",
+    "data/nonabelian_wilson_certificate_axioms.txt": "a542e2b9c211efbd87d9b50dc4cdfc9d0684f681cbc109342bdaf2acb089f585",
+    "scripts/generate_yang_mills_certificate_candidate.py": "a3333181d123a516e0676c0755f60e52e4c753c652e5ea2b823fe61cc00faf14",
+    "scripts/verify_yang_mills_wilson_certificate.py": "6379013a7f581ec210b3f276f455f20114dcae5ca4aeb96e625b423ea8b0cff2",
+    "scripts/check_yang_mills_certificate_diagnostics.py": "1773de80842559e02979fdfd8867f5c9f7482e79ba957cecf3cde48b76a4347d",
+    "data/yang_mills_certificate_candidates.json": "71e25ccd79e08178446d7c17fe7c35b38f5ffb788c0e2dbf51f75064ec70058f",
+    "data/yang_mills_wilson_certificate_audit.json": "753c85ae9569ef1f661e05b56216470c96e96c400be66778b0df9f3d046dd57c",
+    "data/yang_mills_wilson_certificate_diagnostics.json": "574feb5bee43acac29a86c35731597878dd67948bd4bc0598360da7093b754b1",
+    "UnifiedTheory/LayerA/NonabelianYangMillsGlobal.lean": "c818974bbf1b34ff2a2f6063a2099f1cbd2e989a4af60010c85a912eb7f23006",
+    "UnifiedTheory/LayerA/NonabelianYangMillsEnergy.lean": "03b59155c0b5c74fe9c38aefdaa87c2cf4cc584624ac8947ed98d85b45e9cdc4",
+    "UnifiedTheory/LayerA/NonabelianYangMillsLocal.lean": "db3b02eda11fbcfc8ce5125566db9ee1423e1a949320126b2277133fd64a5acc",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "4201230dd8432c335849b1cd31666f52732dde8d1d2eeb4f2456ff0fceb3a627"
+  }
+}

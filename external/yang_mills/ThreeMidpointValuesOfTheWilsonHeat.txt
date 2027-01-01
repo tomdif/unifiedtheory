@@ -1,0 +1,275 @@
+Three values of the reflected Wilson correlation at the time midpoint
+18 November 2026
+
+1. A relative heat estimate on the same finite circle
+
+Use the actual positive Wilson transfer T divided by its vacuum eigenvalue
+on the gauge-invariant space. Its eigenvalues are lambda_i=exp(-a E_i).
+At positive coupling the kinetic convolution has positive eigenvalues in
+every spin and the bounded spatial Wilson weight has bounded inverse at
+each finite cutoff. Thus T is injective on this space. Write Z=Tr T^n.
+A possibly complex bounded marked kernel B spans w ticks. Assume n-2w=2r
+with r integral. For 0<d<2r define the reflected two-point function
+
+ C(d) = Tr[T^(2r-d) B T^d B* + T^(2r-d) B* T^d B]/(2Z).
+
+All powers used below are within the trace domain. One may also center the
+source by subtracting its expectation times T^w. All the differences below
+are insensitive to this change. Write c_j=C(r-j), z_ij=|log(lambda_i/lambda_j)|,
+mu_ij=(lambda_i lambda_j)^r |B_ij|^2/Z. Interchanging i,j in the second
+trace gives c_j=sum mu_ij cosh(j z_ij). In particular c_j=c_(-j).
+
+For D_l=c_l-c_0 suppose D_1>0, put x=cosh z and define eta>=0 by
+
+ cosh eta = D_2/(2D_1)-1
+          = 1 + (D_2-4D_1)/(2D_1),
+ D_1 = sum mu (x-1),            D_2-4D_1 = 2 sum mu (x-1)^2.        (1)
+
+If D_1=0 all subsequent time differences vanish. Otherwise eta>0.
+This is the exact lattice rate associated with the three measured values
+C(r), C(r-1), C(r-2). It is allowed to depend on the source and regulator.
+Define a physical-width second difference, at arbitrary fine index j,
+
+ G_j(k)=(c_(j+k)+c_(j-k)-2c_j)/2
+       = sum mu [cosh(kz)-1] cosh(jz),        k>=1.
+
+For 0<=l<=j and j+k in the trace domain, the finite-circle estimate is
+
+   G_(j-l)(k) cosh(j eta) <= G_j(k) cosh((j-l) eta).              (2)
+
+In particular the estimate uses the true G_j(k) at its reference time.
+To prove it, weight mu by cosh(kz)-1. The mean of x under this new law
+is at least cosh eta, the mean under the weight x-1. Indeed the ratio
+of the weights is
+
+ (cosh(kz)-1)/(cosh z-1) = k + 2 sum_(s=1)^(k-1) (k-s)cosh(sz),
+
+extended by continuity at z=0. It increases with z. For any two
+nondecreasing functions their covariance under a positive law is
+nonnegative, by integrating the product of their pairwise differences.
+Multiplying the new weight again by cosh(jz) can only raise the mean of x.
+The cosh addition identity now gives
+
+   G_1(k)>=cosh(eta) G_0(k),
+   G_(j+1)(k)+G_(j-1)(k)>=2cosh(eta) G_j(k)     (j>=1).
+
+With b_j=cosh(j eta), the cross difference G_(j+1)b_j-G_j b_(j+1)
+is therefore nondecreasing and starts nonnegative. Multiplication of
+the resulting positive ratios proves (2). A single nonzero transition
+frequency attains equality for every j,k. Countable sums follow either
+directly by integration or by truncation inside the trace domain.
+
+One can also take all three measurements h ticks apart. The same argument
+on that sublattice gives rate arcosh(D_(2h)/(2D_h)-1) per h ticks.
+It is at least h eta. In fact the reweighting above increases the mean
+of cosh(hz). Under the x-1 weighting, Jensen gives
+E cosh(hz)>=cosh(h arcosh(E x)). The function x -> cosh(h arcosh x)
+is convex for x>=1 since its derivative h sinh(hz)/sinh z is an
+increasing sum of paired exponentials for integral h. Thus one can
+test the criterion directly at fixed physical spacing without comparing
+quantities that vanish as powers of a.
+
+2. Wilson commutators and the physical implication
+
+With [T,B]=TB-BT, the same two differences have representations
+
+ 2Z D_1 = ||T^((r-1)/2) [T,B] T^((r-1)/2)||_HS^2,
+ 2Z (D_2-4D_1) = ||T^((r-2)/2) [T,[T,B]] T^((r-2)/2)||_HS^2.     (3)
+
+They follow entrywise from x-1=(lambda_i-lambda_j)^2/(2lambda_i lambda_j).
+The finite-volume strict inequality applies, for example, to a nonconstant
+spatial plaquette multiplier. Its commutator kernel is the strictly positive
+Wilson kernel times the difference of its endpoint values. A positive
+commutator norm alone has no quantitative uniformity in r or a.
+
+Suppose local reflected correlations converge in the ordered mesh and
+period limits to vacuum heat correlations of a continuum OS theory.
+Take a family of local marks generating a dense physical source space,
+with their two reflected orientations. A sufficient Wilson estimate is a
+common m>0 such that for every one of these marks on all sufficiently fine
+members of each sufficiently large circle,
+
+         D_2-4D_1 >= 2[cosh(am)-1] D_1.                            (4)
+
+Thresholds may depend on the fixed source, and mesh thresholds on the
+period. In (2) let k a -> h>0, the empty reference separation d a -> t>h,
+j=r-d, and l a -> tau>0. At (4) the quotient of the two coshes in (2)
+is bounded by the one at eta=am. This uses monotonicity of
+j tanh(j eta)-(j-l)tanh((j-l)eta). First take the mesh limit at fixed
+physical period. Then the midpoint in physical time tends to infinity
+and the ratio at am tends to exp(-m tau). In this passage the coarse
+second differences involve only correlations at strictly positive
+physical separations and no division by a vanishing norm.
+
+The resulting continuum second difference at t is the heat integral
+of exp(-tE)(cosh(hE)-1) in the nonnegative sum of the two oriented
+source spectral measures, with a harmless constant normalization.
+It obeys G(t+tau)<=exp(-m tau)G(t). Positive mass in a closed subinterval
+of (0,m) violates this inequality as tau increases since the multiplier
+is strictly positive there. Exhaustion by closed subintervals and
+density of the sources give 1_(0,m)(H)=0. The coarse-tick version works
+as well for integer strides h_a with a h_a -> h>0. Measure from the
+midpoint in multiples of h_a, taking the reference separation inside
+a fixed physical interval such as [2h,4h]. Along a subsequence those
+reference separations converge, and one can take arbitrarily many later
+strides after the period limit. The spectral contradiction above uses
+only that one reference and those strides. In either form
+the continuum construction and the lower bound are distinct hypotheses.
+
+3. Quantitative test using the original centered spatial plaquette
+
+Take Q=(beta/8)(3-Tr_ad U_p) centered on the matched even N^4 torus,
+w=0, r=N/2. For this paragraph normalize C by C(0) so c_r=1 and
+sum mu=C(r)<=1. Write J=floor(beta^(1/10000)). The microscopic
+Ward estimate used in PositivePhysicalHeatOnTheVanishingLatticeEnergyBand.txt
+gives, at each fixed positive integer s,
+
+      C(sJ) ~ K (sJ)^(-8),       K=4/pi^4.                          (5)
+
+These are actual Wilson values on the same matched regulator sequence.
+For the coarser second differences in (2), (5) gives
+
+ G_(r-3J)(J)/G_(r-2J)(J) -> b_*,
+ b_* = (2^(-8)+4^(-8)-2*3^(-8))/(1+3^(-8)-2*2^(-8)) > 0.
+
+Equation (2) bounds this ratio above by 2 exp(-J eta), so
+eta <= (log(2/b_*)+o(1))/J. There is also a lower bound from the
+microscopic band that must be visible at 2J. Split by z into
+Jz<1, 1<=Jz<=8 and Jz>8. In C(2J) the first part costs at most
+exp(2) C(4J), by cosh(v+u)<=exp(u)cosh(v) on v,u>=0. The last costs
+at most 2 exp(-8) C(J), by the opposite comparison of coshes.
+By (5) the sum of these two costs divided by C(2J) tends to at most
+exp(2)/256+512 exp(-8)<1/2. Thus the middle band contributes
+at least C(2J)/2 to C(2J). There cosh((r-2J)z)<=exp(8r/J), giving
+
+     mu{1<=Jz<=8} >= c J^(-8) exp(-8r/J).
+
+Let y=cosh z-1. Since sum mu<=1, Cauchy-Schwarz gives
+(sum mu y^2)/(sum mu y)>=sqrt(sum mu y^2). On the displayed band
+y>=1/(2J^2), hence cosh eta-1>=c' J^(-6) exp(-4r/J).
+Using the upper bound eta=o(1) to invert cosh proves
+
+     c'' J^(-3) exp(-2r/J) <= eta <= (log(2/b_*)+o(1))/J.         (6)
+
+At fixed physical side P=2ra both estimates leave eta/a unresolved.
+The lower estimate pays for transporting the visible microscopic
+transitions all the way to the thermal midpoint. The upper estimate
+establishes that even strict finite-regulator positivity for this
+actual Wilson mark must vanish in lattice units. A physical mass
+bound would require a common positive rate for the source family
+in (4), or comparable control at fixed physical stride.
+
+WilsonMidpointHeatRatio.lean checks the finite-sum excess identity,
+the covariance sign, and propagation of the cross difference. It also
+checks the algebra for one reflected transition and conversion of a
+visible frequency fraction to a contraction in section 4. The infinite
+sums, Wilson-action estimates, and continuum implications are analytical.
+
+4. A test away from the midpoint that needs only a fraction of the signal
+
+The midpoint also sees transitions between two thermally occupied excited
+states. At generic fixed cutoff the single-tick Wilson observations in
+NearbyExcitedWilsonLevelsAndTheMidpointCurvature.txt can select arbitrarily
+close high levels. A source-independent positive floor over all marks
+therefore already fails at finite regulator. The following alternative
+uses a prescribed countable family of physical local sources and leaves
+room between the observations and the midpoint.
+
+Take a fixed physical step h>0, an integer delta with a delta -> h, and a
+fixed physical difference width k a -> h_0>0. For a given mark at reference
+d before the midpoint, j=r-d, give the positive transitions probability
+proportional to mu [cosh(kz)-1]cosh(jz). This uses its true G_j(k).
+The ratio for the next delta ticks is the expectation of
+
+  cosh((j-delta)z)/cosh(jz) = exp(-delta z) + 2sinh(delta z)/(1+exp(2jz)).
+
+For j>=delta the correction lies between zero and 2delta/[e(2j-delta)].
+Use sinh(v)<=v exp(v) and maximize z exp(-(2j-delta)z). The bound
+is uniform in the two absolute energies, in the mark, and in its true
+reference norm. Thus far from the time midpoint the relative loss in a
+single physical step measures the average of 1-exp(-delta z) up to an
+additive error tending to zero. No estimate of a thermal trace is needed.
+
+There is a version with just ONE positive mixture on each lattice.
+Choose countably many fixed sources whose span is dense in the reconstructed
+space. Discard sources that have identically zero positive-energy heat
+in the limiting theory, since they belong to its zero-energy subspace.
+At fixed t_0>h_0 normalize each remaining G at its own positive G(t_0),
+where G(t)=G_(r-d)(k), da=t. A source with positive limiting denominator
+has positive denominator eventually on a convergent diagonal. Use weights
+2^(-i), i>=1, and on a given lattice sum over i<=K. This gives S(t).
+Each term is log-convex (a positive mixture of exponentials of signed
+frequencies), as is their sum. Each normalized term is between zero and
+one before its midpoint for t>=t_0, so tails of the weighted list are
+uniformly small there. Terms may have different fixed mark widths.
+
+Use a diagonal along the ordered mesh and period limits that realizes all
+fixed-source correlations on the countable physical grid t=t_0+n h for
+nonnegative integers n. Use the same integer
+increment delta at a given regulator. Let K grow slowly enough to fit all
+included sources. Let a reference s=t_0+n_s h grow to infinity with
+s=o(P), and keep the largest included physical mark width o(P) too.
+The source label at s is sampled with weight proportional to its actual
+normalized contribution to S(s), then its transition with the positive
+probability above. Write omega=z/a. It suffices that for some c,E_0>0,
+
+   Pr_s(omega>=E_0) >= c   along this ONE sequence of references.    (7)
+
+Indeed the physical step ratio S(s+h)/S(s) is at most
+1-c(1-exp(-h E_0))+o(1) by the uniform reflection correction. At any
+earlier fixed grid reference the ratio is no larger, by log-convexity.
+Pass to the ordered limiting correlations there by a finite-list
+truncation and the bounded tail. Iteration gives exponential decay of the
+whole positive mixture at rate at least -log(1-c(1-exp(-h E_0)))/h.
+Each fixed source is bounded by its inverse weight times this mixture.
+Its second-difference multiplier is positive at every E>0. This proves
+the same lower gap for the dense continuum core, conditional on (7)
+and continuum existence. The estimate never requires the finite-circle
+midpoint derivative to be large for a source with negligible signal.
+
+Conversely, if the continuum positive spectrum is nonempty with gap m>0,
+the limiting mixture has step ratio <=exp(-hm) at all grid times and
+positive finite norm at each of them. Choose exp(-hm)<q<1. At the nth
+fixed reference, use the ordered convergence to approximate its two
+positive limiting values to relative precision sufficient for ratio <q.
+Take the period and the list size large enough for their errors there,
+and then the mesh fine enough. Choose list sizes so that the omitted
+tail is smaller than the required precision before choosing the period.
+One can make P large enough that s/P and the largest mark width/P vanish.
+Include the first n fixed test data in this diagonalization. The result
+has S(s+h)/S(s)<=q and hence E_s[1-exp(-delta z)]>=1-q. Choose E_0
+with 1-exp(-h E_0)<(1-q)/2. Splitting the expectation at E_0 gives
+(7) for a smaller fixed c>0. Only ordered local convergence was used.
+
+For the actual plaquette there is an unconditional example even with
+the positive second-difference normalization. Use width k=J and
+reference d=2J. On z<1/J the factor cosh((r-2J)z) is at most e times
+cosh((r-3J)z). By (5) its probability under the G_(r-2J)(J) law is
+therefore at most e b_*+o(1), where e b_*<0.00991. The complementary
+fraction exceeds 99 percent for large beta. Its exact limit is also
+available. Put g(t)=((t-1)^(-8)+(t+1)^(-8)-2t^(-8))/2 for t>1.
+For every fixed integer n>=0, the reflection correction above with
+delta=nJ tends to zero (for n=0 the identity is exact). By (5)
+the nth moment of exp(-Jz) in the G_(r-2J)(J) law thus tends to
+g(2+n)/g(2). Since polynomials are dense on [0,1], these moments
+identify the limiting law of Jz with density proportional to
+
+                     x^7 exp(-2x)(cosh x-1),   x>0.
+
+Indeed the Laplace transform of that density at n is precisely the
+displayed ratio. This adds the time-difference weight to the simple
+marked Gamma law of TwoTemporalFacesAndWilsonColorFrameRecovery.txt,
+section 7. With F(v)=1-exp(-v)sum_(j=0)^7 v^j/j!, the limiting
+fraction below Jz=1 is
+
+   [F(1)+3^(-8)F(3)-2*2^(-8)F(2)]/[1+3^(-8)-2*2^(-8)]
+      = 0.0000035224967... .
+
+Both the width and reference time in physical units tend to zero.
+No estimate above gives (7) at a
+reference s tending to infinity for the mixture of physical local sources.
+FixedLocalThermalSourcesCanFailTheMidpointGapTest.txt, sections 5-6,
+tests the change of reference on the same bounded local source in a
+massive free scalar theory. The midpoint rate vanishes there, while
+the unmodified finite circle at s=sqrt(P ell_0) gives the correct
+vacuum threshold 2m for that source, for each fixed length ell_0>0.

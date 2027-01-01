@@ -1,0 +1,228 @@
+GAUSSIAN PROBABILITY OF RETAINING A POSITIVE LOGARITHMIC GAUGE CHAMBER
+2026-11-16. Analytical probability estimate and finite implementation checks.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. The probability bound
+Consider the positive-frequency transverse Gaussian transfer vacuum on
+a periodic spatial lattice of side n>=2. All harmonic LINK modes are
+fixed to zero. Let beta>0 be the inverse covariance scale. On the
+complement of the constant GAUGE parameters, let G=D^T D and let F(X)
+be the exact logarithmic gauge-fixing matrix of the previous notes.
+
+Define the good event E by
+ max_e |X_e|<=1/2, and
+ F(tX)>=(3/8)(G tensor I_3) for every 0<=t<=1.
+The estimate proved below is
+
+ P_Gaussian(E^c)
+ <=min{1, 3n^3 exp[-beta/(13 H_floor(n/2))]
+                   +6sqrt(2)n^3 exp[-3beta/26]},       (1)
+
+where H_m=sum_(j=1)^m 1/j. This includes the number of gauge directions
+and links; it is not a pointwise field-density estimate. It controls
+the nonlinear finite-field matrix on the entire straight path from
+zero, while keeping all nonzero transverse Fourier modes.
+This is positivity of the local gauge differential along that path;
+global uniqueness of gauge representatives is not asserted.
+
+For every fixed 0<c<1/sqrt(39), (1) tends to zero uniformly over
+ 2<=n<=exp(c sqrt(beta)) as beta->infinity.             (2)
+Equivalently, for a chosen failure tolerance delta, it suffices that
+ beta>=13 H_floor(n/2) log(6n^3/delta),
+ beta>=(26/3)log(12sqrt(2)n^3/delta).                  (3)
+For example, evaluating the universal expression in (1) at n=64,
+beta=1024 gives approximately 0.00292863.
+
+This is a result about a specified Gaussian reference vacuum. Neither
+the harmonic-mode conditioning nor a comparison with the interacting
+Wilson vacuum is proved here. Positive gauge-chart curvature also does
+not establish a physical energy gap. The previous fixed-box Wilson
+expansions do not justify importing (2) into a growing-box interacting
+limit. These limitations are part of the theorem's scope.
+
+2. The reference law and Fourier conventions
+Write N=n^3. The incidence D maps vertex functions to oriented edge
+differences a(x)-a(x+mu); H=|D| maps them to endpoint sums. Its periodic
+Fourier symbols, at k in (Z/nZ)^3, are
+ d_mu(k)=1-exp(2pi i k_mu/n), h_mu(k)=1+exp(2pi i k_mu/n),
+ lambda(k)=sum_mu |d_mu(k)|^2.
+At k!=0 define
+ Pi(k)=I_3-d(k)d(k)^*/lambda(k),
+ omega(k)=sqrt(lambda(k)+lambda(k)^2/4),
+ sigma(k)=1/(2omega(k)).
+The one-color edge covariance at beta=1 has symbol
+ C_hat(k)=sigma(k)Pi(k), C_hat(0)=0.                   (4)
+There are three independent color copies. Thus X=beta^(-1/2)A, with
+Cov(A)=C tensor I_3, is transverse and has zero spatial mean. The real
+dimension of this field space is 6(N-1). This is the covariance of the
+discrete physical Mehler transfer on positive-frequency transverse
+modes, retaining its lattice omega rather than replacing it by |k|.
+
+The harmonic link modes are physical flat directions in the periodic
+quadratic problem; they are not the same as constant gauge parameters.
+Setting the former to zero is an explicit reference-model restriction.
+The latter are removed when inverting G. All inverses and square roots
+of G below are zero on constants and invert the positive spectrum.
+Fourier sums use the unitary transform for fields, so convolution of
+translation-invariant covariance symbols includes a factor 1/N.
+
+3. Isolate the Gaussian linear matrix, without linearizing the conclusion
+For each field let C(X) be the block diagonal matrix with edge blocks
+v -> X_e cross v. The exact matrix from the previous note is
+ F(X)=D^T B(X)D-D^T C(X)H,
+ B_e=I+[(1-theta_e cot(theta_e))/theta_e^2]C_e^2.
+Color identity factors on D,H,G are implicit. On a transverse field
+F is real symmetric. Define its normalized linear part
+ R(A)=-G^(-1/2)D^T C(A)H G^(-1/2).                   (5)
+It is a centered Gaussian series of real symmetric matrices. Each
+coefficient annihilates constant gauge parameters, leaving dimension
+d_g=3(N-1).
+
+For max_e |X_e|<=a<pi/2, the exact nonlinear part satisfies
+ G^(-1/2)D^T[B(X)-I]D G^(-1/2)>=-a^2 I/2.
+Consequently, if
+ lambda_min(R(X))>=-1/2 and max_e |X_e|<=1/2,           (6)
+then for every 0<=t<=1,
+ G^(-1/2)F(tX)G^(-1/2)
+ >=[1-t/2-t^2/8]I >=(3/8)I.                          (7)
+Thus (6) is sufficient for E. No perturbative remainder is discarded
+in (7), and the path requires no separate union bound over t.
+
+4. Exact variance, including color and transversality
+Let B=H G^+ H^T, with G^+ the inverse on nonconstant vertex modes.
+Wick contraction of the three colors gives
+ E[C(A_e)C(A_f)^T]=2C_ef I_3.
+Since R is symmetric, its exact matrix variance is
+ E R(A)^2=V tensor I_3,
+ V=2G^(-1/2)D^T [C circ B]D G^(-1/2),                (8)
+where circ is entrywise multiplication in the oriented-edge indices.
+Equation (8) also follows by summing the squares of every independent
+Gaussian coefficient matrix; no commutativity is assumed. Let
+ v_n=||V||.
+
+Translation invariance diagonalizes V in vertex momentum. For p!=0,
+its eigenvalue is exactly
+ v(p)=2/[N lambda(p)] sum_(k!=0,q=p-k!=0)
+    [sigma(k)/lambda(q)]
+    ||Pi(k)[conjugate(h(q)) circ d(p)]||^2.           (9)
+The p=0 value is zero. Formula (9) retains the transverse projection;
+the projection is only bounded by the identity in the next step.
+
+Because |h_mu(q)|<=2, the squared vector norm in (9) is at most
+4lambda(p). Also sigma(k)<=1/(2sqrt(lambda(k))). Hence
+ v(p)<=4/N sum_k lambda(k)^(-1/2)lambda(p-k)^(-1),
+with zero-frequency summands defined to be zero. Holder's inequality
+with exponents 3 and 3/2, and translation of the finite momentum group,
+give the uniform convolution bound
+ v_n<=4S_n, S_n=(1/N)sum_(k!=0)lambda(k)^(-3/2).       (10)
+
+5. An explicit logarithmic estimate
+Represent each momentum by centered integers j_mu with |j_mu|<=n/2.
+The inequality sin(pi |j_mu|/n)>=2|j_mu|/n yields
+ lambda(k)>=16|j|^2/n^2.
+The shell max_mu |j_mu|=r has at most 24r^2+2<=26r^2 points. This
+overcounts the outer shell when n is even, which is harmless. Therefore
+ S_n <=(1/64)sum_(r=1)^floor(n/2)26/r
+                         =(13/32)H_floor(n/2),
+ v_n <=(13/8)H_floor(n/2).                            (11)
+This proves logarithmic growth analytically for every n, independently
+of the finite numerical scans.
+
+The one-color variance c_n=C_ee is the same at every edge by translation
+and coordinate permutation. Since tr Pi(k)=2 for k!=0,
+ c_n=(2/(3N))sum_k sigma(k).
+The same shell count gives, with M=floor(n/2),
+ c_n <=[13 M(M+1)]/(12n^2)<=13/24.                    (12)
+The last inequality uses M(M+1)<=n^2/2 for n>=2. Thus local amplitude
+tails have a volume-independent covariance constant, while the matrix
+variance grows only logarithmically.
+
+6. Probability estimate, including the count of modes
+The external matrix concentration input is Joel A. Tropp,
+"User-Friendly Tail Bounds for Sums of Random Matrices," Theorem 4.1:
+https://tropp.caltech.edu/papers/Tro11-User-Friendly-preprint.pdf
+For a centered self-adjoint Gaussian series Y=sum_j g_j A_j in dimension
+d, that theorem bounds P(lambda_max(Y)>=u) by
+d exp[-u^2/(2||sum_j A_j^2||)]. Apply it to -R(X), on the nonconstant
+gauge subspace. Equations (8) and X=A/sqrt(beta) give
+ P(lambda_min(R(X))<-1/2)
+                   <=3(N-1)exp[-beta/(8v_n)].         (13)
+The factor 3(N-1) has not been suppressed or treated as a constant.
+
+At a fixed edge, the three colors of X_e are independent centered
+Gaussians with variance c_n/beta. Their squared norm has moment
+ E exp[beta |X_e|^2/(4c_n)]=2^(3/2).
+Markov's inequality and a union bound over all 3N edges yield
+ P(max_e |X_e|>1/2)
+                   <=6sqrt(2)N exp[-beta/(16c_n)].    (14)
+No independence between different edges, or between (13) and (14),
+is assumed. The union bound, (6)--(7), and (11)--(12) prove (1).
+
+For (2), use H_floor(n/2)<=1+log n and n<=exp(c sqrt(beta)). The first
+term in (1) is bounded by
+ 3 exp[3c sqrt(beta)-beta/(13(1+c sqrt(beta)))].
+Its exponent is
+ [3c-1/(13c)]sqrt(beta)+O(1),
+which tends to minus infinity exactly for the stated sufficient range
+c<1/sqrt(39). The second term decays even faster in this range.
+This is a sufficient window; no sharpness of the constant or of the
+sqrt(beta) exponent is asserted.
+
+7. Connection to the actual pinned Gaussian calculation
+The general variance identity (8), the deterministic implication (7),
+and the same probability argument also apply to the fixed-box pinned
+Gaussian transfer limit established in the preceding notes. There,
+ C=Q diag(sigma_j)Q^T,
+G is the anchored Dirichlet Laplacian, d_g=3(n-1)^3, and c_n is replaced
+by max_e C_ee. There are 3n^3 edges. For that Gaussian law the bound is
+ d_g exp[-beta/(8v_n)]
+       +3n^3 2^(3/2)exp[-beta/(16 max_e C_ee)].         (15)
+The code evaluates these two covariance parameters for n=2,3,4,5.
+When v_n=0 the first term is interpreted as zero: R then vanishes
+identically. In particular this happens at n=2, where the sole interior
+vertex's linear FP block is exactly the transverse divergence, zero.
+There is no harmonic link mode restriction in this pinned Gaussian
+limit. However, the Fourier estimate (11) was proved for periodic
+boundaries and is not asserted for the pinned covariance. Nor is the
+fixed-n approximation promoted to a uniform joint limit.
+
+8. What has and has not been verified
+Reproduction:
+ python3 scripts/probe_yang_mills_gaussian_chamber.py
+
+The calculation compares three independent forms of the variance:
+the real-space covariance product, direct momentum convolution, and
+FFT convolution. For n=2,3 it also explicitly sums the squares of all
+42 and 156 real symmetric Gaussian coefficient matrices, respectively.
+The largest real-space/Fourier spectral discrepancy through n=4 is
+below 1.5e-15. Constant gauge modes and the transverse covariance kernel
+are checked explicitly.
+
+There are 48 finite-field checks comparing the exact nonlinear FP
+matrix with the deterministic lower bound in (7), 11 Fourier variance
+scans through n=64, and four pinned-Gaussian covariance evaluations.
+The sampled fields validate the deterministic implication; they are
+not a Monte Carlo proof of a rare-event probability. The probability
+theorem rests on (8)--(14) and the cited Gaussian-series theorem.
+Very small computed bounds are stored logarithmically to avoid
+reporting numerical underflow as a zero probability.
+
+At n=64, the directly computed v_n is about0.459981 and c_n about0.103252;
+the universal bounds used in (1) are deliberately looser. Numerical
+covariance refinements are not interval-certified. The explicit
+all-size constants in (11)--(12) are proved above, not fitted.
+
+The reference law is not the Wilson vacuum. In the periodic case,
+restoring the harmonic sector and controlling non-Gaussian interactions
+are additional unresolved requirements. The local-chart Jacobian,
+quartic terms, vacuum eigenfunction and their growing-scale remainders
+cannot be replaced by the Gaussian law on the strength of fixed-box
+asymptotics. Generic global density-ratio assumptions are not supplied.
+Even complete chart control would still require a physical transfer
+contraction or energy inequality to prove a mass gap.
+
+This is the first probability estimate in this branch that accounts
+for both collective gauge directions and their multiplicity on a
+growing range of sizes. It does not cover sizes exp(c beta), does not
+prove a positive physical spectral threshold, and is not an
+unsurpassable obstruction. The full mass-gap goal remains active.

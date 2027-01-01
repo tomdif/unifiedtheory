@@ -1,0 +1,44 @@
+# WAVE 168 NUCLEAR ADVERSARIAL RED-TEAM AUDIT — OPENAI `#323` (`WILSON_INVARIANT_CURVATURE`) & `#324` (`WILSON_MISSING_EXCHANGE`) + HONEST `Erratum E166-1` (`324 / 324` COVERAGE!)
+
+**Auditor:** Agent 5 (Route E — Adversarial Red-Team & Counterexample Specialist)  
+**Date:** 2026-12-27  
+**Verification Suite:** [`verify_audit_wave168.py`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_e_redteam/verify_audit_wave168.py) (`EXIT 0` in **`21.604 s`**, 265-bit pure-`arf` FLINT Arb, SymPy Racah $6j$, direct Riemannian $SU(2)$ Hessian identity check, and strictly read-only byte-exact replays of both root scripts with ZERO `--write`!)  
+**Certified JSON:** [`audit_wave168.json`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_e_redteam/audit_wave168.json)  
+**External Read-Only Integrity:** **`6 / 6` external target files SHA-256 & `mtime_ns` LOCKED UNCHANGED** (strict workspace isolation inside `route_e_redteam/`).
+
+---
+
+## 1. Executive Scorecard & Cumulative Ledgers
+
+| Target | Files Audited | Verdict | Key Verification Findings |
+|---|---|---|---|
+| **OpenAI `#323`** | [`WILSON_INVARIANT_CURVATURE.md`](file:///Users/thomasdifiore/unifiedtheory/WILSON_INVARIANT_CURVATURE.md) + [`scripts/wilson_invariant_curvature.py`](file:///Users/thomasdifiore/unifiedtheory/scripts/wilson_invariant_curvature.py) + [`data/wilson_invariant_curvature.json`](file:///Users/thomasdifiore/unifiedtheory/data/wilson_invariant_curvature.json) | **`FULL PASS — PROVED UNCONDITIONAL`** (`0` bugs, `0` patches!) | **Byte-exact read-only replay (`0.557 s`)**: `216` face derivs, exact $3^4$ real-space rational matrices ($G_3 = 93/616, W_3 = 109/154, T_3 = 27/385, b_3 = 23/110$), and $R = 512$ rational enclosure $b_\infty \in [0.21307930, 0.21314390]$. Independently verified SymPy §2 geodesic $(AC)^2 = -\cos(4s)+\mathbf k\sin(4s)$ & all 12 link derivs ($\nabla F = -4\sin(4s)X \implies B[\nabla F,\nabla F]/|\nabla F|^2 \equiv 2 - 16b\cos(4s)$), W4 corner bound $\operatorname{Hess} F \ge -16I$, §3 Riemannian identity $(\operatorname{Hess} f)d\xi = J_g M\xi$ on a 3-vertex 4-link $SU(2)$ graph (**`err = 1.18e-7`**), §5 exact $h_j$ trig counts ($j=1..5$), direct $P = 17$ mode sum ($b_{17} = 0.21300721$), and tighter 265-bit Arb $R = 600$ enclosure **`[0.21308655, 0.21314166]` $\subset$ `[0.21307930, 0.21314390]`**! |
+| **OpenAI `#324`** | [`WILSON_MISSING_EXCHANGE.md`](file:///Users/thomasdifiore/unifiedtheory/WILSON_MISSING_EXCHANGE.md) + [`scripts/wilson_missing_exchange.py`](file:///Users/thomasdifiore/unifiedtheory/scripts/wilson_missing_exchange.py) + [`data/wilson_missing_exchange.json`](file:///Users/thomasdifiore/unifiedtheory/data/wilson_missing_exchange.json) | **`FULL PASS — PROVED UNCONDITIONAL`** (`0` bugs, `0` patches!) | **Byte-exact read-only replay (`19.994 s`)**: reproduces all `47/60` failed `MH1AI` bounds (`SU2_T2: 15, SU2_T4: 8, O2_T2: 10, O2_T4: 4, U1_T2: 10`) + both `O(2)` ratio failures (`2.063, 2.877`). **`40 / 40` Wave-166 cross-checks** against our independent 265-bit Arb `audit_wave166.json` (`Patch MH1AI-1A`) **MATCH TO THE LAST DIGIT!** Verified §3 sparse nearest-neighbor $SU(2)$ Eq. (2) against exact SymPy Racah $6j$ on **`224` moves** (**`max err = 1.11e-16` [1 ULP!]**), §3 qualitative bound Eq. (3) $p_{rs}(t)^2 \le p_{rr}(t)p_{ss}(t)$ (**`max viol = -2.31e-12 <= 0`**), §5 elementary symmetric recurrence (`100/100`, `max viol = -2.68e-2 <= 0`), and §6 clock limits! |
+| **Honest Erratum** | **`Erratum E166-1 / Clarification MH1AI-1B`** (Responding to `#323` §1 L36 & `#324` §6 Cross-check) | **`TRANSPARENTLY LOGGED`** | Confirmed `#323` §1 L36's genuine catch on `MH1AI-1B(i)`'s 4D star bump (`2 - 6b`): at an all-central configuration ($U_e = -I$ on one link, $+I$ on all others), EVERY gauge-invariant scalar $f$ satisfies $\nabla f(U) \equiv 0$, so `2 - 6b` evaluated a non-invariant 1-link coordinate direction rather than an actual invariant gradient. `#323` repairs & sharpens this to the exact gauge-invariant infimum `2 - 16b` and full pointwise $\Gamma_2$ obstruction $16(b_P - b)$ ($b_3 = 23/110, b_\infty \approx 0.2131$). |
+
+### Cumulative Ledgers After Wave 168
+- **Red-Team-Cleared Lean 4.28.0 Ledger:** **`4,808` VERIFIED ON-DISK / `4,839` TOTAL CLEARED** (unchanged; no new `.lean` files in `#323–#324`).
+- **OpenAI Note Coverage:** **`324 / 324` (`100.0%` through `#324`, `0` KILLs)**. *(Recon alert: `#325–#327` just landed on disk — queued for Wave 169!)*
+
+---
+
+## 2. Detailed Audit Notes
+
+### 2.1 `#323` (`WILSON_INVARIANT_CURVATURE.md`)
+1. **§2 Geodesic & Corner Bound:** Symbolic quaternion expansion confirms $A = \mathbf i e^{s\mathbf k}, C = \mathbf j e^{-s\mathbf k}$ satisfy $A^2 = C^2 = -1$, same-type faces $= 1$, mixed faces $(AC)^2 = -\cos(4s) + \mathbf k\sin(4s)$, and all 12 single-link variations (4 links $\times$ 3 axes) match $\nabla F(U(s)) = -4\sin(4s)\,X$ identically, yielding $B[\nabla F, \nabla F]/|\nabla F|^2 = 2 - 16b\cos(4s) \to 2 - 16b$ as $s \to 0^+$. Direct eigenvalue checks on both longitudinal (`-4 cos th - 2, 0, 0, 2`) and transverse circulant (`(-cos th, -2 cos(th/2), -1, -2 cos(th/2))`) matrices confirm $\le 2$ across $[0, \pi]$, giving $\operatorname{Hess} F \ge -16 I$.
+2. **§3 Gauge-Invariance Forced Hessian (`2W - V`):** On a generic 3-vertex, 4-link $SU(2)$ graph with a nonlinear gauge-invariant observable $f(U)$, exact geodesic finite-difference Riemannian gradient $g$ and Hessian $\operatorname{Hess} f$ satisfy $d^* g = 0$ (`< 1e-9`) and $\|(\operatorname{Hess} f) d\xi - J_g M\xi\|_2 \le \mathbf{1.18\times 10^{-7}}$ across 10 random gauge generators $\xi$. Setting the horizontal-horizontal block to zero achieves the exact minimum $\|\operatorname{Hess} f\|_{\rm HS}^2 = 2W - V$ (realized via normal coordinates near generic principal orbits + $C^2$ invariant polynomial approximation).
+3. **§4–§5 Mode Sum & Rational Enclosure:** Verified $W/\|X\|^2 = 8 G_P - 1/2$, $V/\|X\|^2 = T_P$, $b_P = \frac{1}{16} + G_P - \frac{T_P}{16}$, the $S_4$-exchangeability + circle-IBP derivation $6 T_\infty = 1 - \mathbb E[S\operatorname{atanh}(S/4)] = 1 - 4\sum_{j\ge 1}\frac{h_j}{2j-1}$, exact trig binomial match for $h_j$ ($j = 1..5$), $1 - \cos p \ge \frac{11}{24}p^2$ on $[0, 1]$, $e^{-11/48} = 0.7952 < 4/5$, and 265-bit Arb $R = 600$ enclosure $b_\infty \in [0.21308655, 0.21314166] \subset [0.21307930, 0.21314390]$.
+4. **Transparent `Erratum E166-1 / Clarification MH1AI-1B`:** In Wave 166 we certified `MH1AI-1B(i)`'s 4D star bump `2 - 6b < 0` on the single-link diagonal entry $B_{ee}$. As `#323` §1 L36 rightly observes, every gauge-invariant scalar has $\nabla f(U) = 0$ at an all-central configuration ($U_e = -I$, $U_{e'} = +I$), so `2 - 6b` did not evaluate a true invariant gradient. `#323` repairs and sharpens this to `2 - 16b` and the full pointwise $\Gamma_2$ witness $16(b_P - b)$.
+
+### 2.2 `#324` (`WILSON_MISSING_EXCHANGE.md`)
+1. **Byte-Exact Replay & Wave 166 Convergence:** `python3 -B scripts/wilson_missing_exchange.py` (NO `--write`!) exited `0` in `19.994 s` byte-exact against `data/wilson_missing_exchange.json`. Cross-checking all **`40 / 40`** independent Wave-166 265-bit Arb enclosures (`SU(2)` $T=2$ $L_1,L_2,L_3$, `SU(2)` $T=4$ $L_1,L_2$, `O(2)` $T=4$ $L_1,L_2$, & `O(2)` $R_2/R_1$ across all 5 couplings `1.02..4.00`) confirms **100.0% exact agreement**!
+2. **§3 Sparse Nearest-Neighbor $SU(2)$ Half-Operator Eq. (2) & Qualitative Bound Eq. (3):** Independently compared `#324` Eq. (2) $M_{xy} = \frac{\sqrt{f(r)f(s)}}{4\sqrt{w(x)w(y)}}$ against exact SymPy Racah $6j$ matrix elements $\sqrt{w(x)w(y)}\big|\{j_1 j_2 J_L; j_2' j_1' \frac12\}\{j_1 j_2 J_R; j_2' j_1' \frac12\}\big|$ across **`224` nearest-neighbor moves** on $(r, s) \in \{0,2,4,6\}^2$: **`max err = 1.11e-16` (1 ULP!)**. Verified Eq. (3) $p_{rs}(t)^2 \le p_{rr}(t)p_{ss}(t)$ at $b = 2.0, t = 2, 4$ (`max viol = -2.31e-12 <= 0`).
+3. **§4–§6 Exact Rules & Tail Recurrence:** Verified $U(1)$ charge conjugation removes the mixed `even × odd` zero-winding product (`10/10` printed `MH1AI` $U(1)$ upper bounds fail!), verified §5's elementary symmetric recurrence $|e_j - \widehat e_j| \le \Delta U_{j-1}$ over `100` random perturbed nonnegative lists (`max viol = -2.68e-2 <= 0`), and verified §6's exact clock limits for $(1, 1-\delta, \varepsilon)$.
+
+---
+
+## 3. Wave 169 Recon Alert (3 Brand-New OpenAI Drops Detected on Disk)
+Strictly read-only `ls -lt` recon detected **`#325–#327`** ready for Wave 169 (no new root `.lean` files yet):
+- `#325`: [`WILSON_CUBE_THERMAL_COST.md`](file:///Users/thomasdifiore/unifiedtheory/WILSON_CUBE_THERMAL_COST.md)
+- `#326`: [`WILSON_STATIONARY_ISOLATION.md`](file:///Users/thomasdifiore/unifiedtheory/WILSON_STATIONARY_ISOLATION.md)
+- `#327`: [`WILSON_ORBIT_PAIR_COUNT.md`](file:///Users/thomasdifiore/unifiedtheory/WILSON_ORBIT_PAIR_COUNT.md)

@@ -1,0 +1,379 @@
+ANGULAR CONVOLUTION CLOSURE, WILSON ENTRY, AND THE DEPENDENCE COST
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical intermediate results; not Lean verified.
+
+OBJECTIVE OF THIS STEP
+StripGaugeSectors.txt proved a gap2 for one independent combination,
+but did not establish repeated closure. We test that missing step.
+The previous trace-density concavity really does fail at the THIRD
+factor. A different angular condition is closed under any finite
+number of independent SU2 convolutions and gives the SAME scalar
+gap2 in the unit-S3 holonomy metric. Every finite-coupling Wilson
+single-plaquette density enters this class after an explicit finite
+convolution power.
+
+Independence remains essential. We retain a precise bounded-coupling
+comparison and construct a smooth gauge-invariant joint law with
+Haar one-factor marginals but an arbitrarily slow neutral product
+observable. This identifies a real dependence estimate still needed
+for4D, rather than treating good marginals as a global gap.
+
+1. AN EXACT THREE-FACTOR FAILURE OF TRACE-DENSITY CONCAVITY
+Let each U_j be uniform on the SU2 conjugacy class with class angle
+alpha=pi/8, so Re U_j=cos alpha. These class measures are used first
+as transparent limits, not as smooth Wilson densities.
+
+For H_2=U_1 U_2, the trace is uniform on[cos(2alpha),1], because
+the dot product of two independent imaginary S2 directions is
+uniform on[-1,1]. Convolving with a third such class gives the
+trace density, written as a function of theta=arccos x,
+
+ p_3(cos theta)=L(theta)/(4 sin^3 alpha),
+ L(theta)=2theta                    for0<=theta<=alpha,
+          3alpha-theta             foralpha<=theta<=3alpha,
+          0                        otherwise.             (1)
+
+The integral of L(theta)sin theta is4sin^3 alpha, which checks
+normalization. This profile is concave in theta on its support.
+However, at theta=pi/6, x=sqrt(3)/2 and y=3alpha-theta=5pi/24,
+
+ d^2/dx^2 log p_3(x)
+   =(x y-sin theta)/(sin^3 theta*y^2)
+   =96(5sqrt(3)pi-24)/(25pi^2)>0.                       (2)
+
+Thus log-concavity relative to dx is not preserved by a third
+independent combination. This is a statement about the probability
+density in x, not only the stronger Haar-relative density.
+
+It also disproves a smooth closure claim starting from the stronger
+class used previously. Take smooth positive Haar densities
+f_K(x) proportional to exp[-K(x-cos alpha)^2]. Their logarithms are
+concave in x, and they converge to the displayed class law. If every
+threefold convolution had a log-concave trace density, their weak
+limit would be log-concave, contradicting (2). Closure of log-concave
+measures under weak limits follows directly from their integral
+inequality on intervals (use continuity sets and then approximation).
+The diagnostic also finds positive curvature for explicit finite K.
+These f_K are test densities; no claim that they equal a particular
+bare Wilson conditional is made.
+
+2. THE ANGULAR CLASS THAT IS CLOSED
+For a smooth positive central Haar density f(Re U), define
+
+ a_f(theta)=sin theta*f(cos theta), 0<theta<pi.          (3)
+
+This is an unnormalized ANGULAR PROFILE. The actual angle probability
+density is (2/pi)sin theta*a_f(theta). The trace probability density
+at x=cos theta is (2/pi)a_f(theta). These measures are not confused.
+Let C be the class for which log a_f is concave in theta.
+
+The exact SU2 convolution formula is
+
+ a_(f*g)(theta)=(1/pi) integral_0^pi integral_0^pi
+       a_f(alpha)a_g(eta)1_T(alpha,eta,theta) d alpha d eta, (4)
+
+where T is given by the LINEAR inequalities
+
+ 0<=alpha,eta,theta<=pi,
+ alpha-eta<=theta, eta-alpha<=theta,
+ theta<=alpha+eta, alpha+eta+theta<=2pi.                 (5)
+
+One derivation conditions on alpha,eta: the product trace is uniform
+between cos(alpha+eta) and cos(alpha-eta), with the class-angle
+reflection at pi. Substituting da=-sin alpha d alpha in the exact
+trace convolution formula gives (4), including its factor1/pi.
+
+T is a convex polytope. Therefore the integrand in (4), extended
+by zero, is log-concave when f,g belong to C. Prekopa's marginal
+theorem proves f*g belongs to C. Induction gives closure under ANY
+finite number of independent central factors in C, with no loss
+depending on their number. This is independent group convolution,
+not convolution of the correlated plaquettes of the4D Wilson law.
+
+3. THE CLOSED CLASS HAS SCALAR GAP AT LEAST2
+Put psi(theta)=log a_f(theta). The radial angle measure is proportional
+to w(theta)d theta, w=sin theta*exp(psi). Its positive generator is
+
+ A_0=-d_theta^2-(cot theta+psi')d_theta.
+
+If A_0 F=lambda F is nonconstant, u=F' satisfies
+
+ B u=lambda u,
+ B=-d_theta^2-(cot theta+psi')d_theta+csc^2 theta-psi''.
+
+Choose the positive comparison h=sin theta*exp(-psi/3). Directly,
+
+ B h/h=2-(2/3)psi''+(2/9)(psi')^2 >=2.                 (6)
+
+The weighted ground-state square identity proves the radial bound.
+For smooth positive Haar density f, near either pole w=O(theta^2),
+h'/h=O(1/theta), and a smooth radial derivative u=O(theta), so the
+boundary term w(h'/h)u^2=O(theta^3) vanishes; the terms are integrable.
+Use the corresponding distance to pi at the other endpoint.
+
+The S2 angular sector ell>=1 has the nonnegative radial derivative
+energy plus ell(ell+1)/sin^2 theta>=2. Thus
+
+ gap_S3(f Haar)>=2 for every f in C.                    (7)
+
+The bound applies to all scalar functions, including class functions.
+It is uniform in the number of factors in (4). For a product holonomy
+of N original free links, the product-link Dirichlet energy of a
+function of that holonomy is N times its unit-S3 holonomy energy.
+Neither metric is identified here with physical imaginary time.
+
+4. EXPLICIT ENTRY OF THE WILSON KERNEL AT EVERY FINITE BETA
+Let f_beta(x)=exp(beta x)/z(beta), z(beta)=2I_1(beta)/beta.
+Its profile has
+
+ (log a_beta)''=-csc^2 theta-beta cos theta.
+
+Hence f_beta itself is in C precisely when
+
+ beta<=3sqrt(3)/2,                                    (8)
+
+since max_(0<=c<=1)c(1-c^2)=2/(3sqrt(3)). This is a condition on
+ONE CENTRAL DENSITY, not an extension of the full4D gap window.
+
+For arbitrary beta>0 let
+
+ m=I_2(beta)/I_1(beta),
+ B_beta=z(2beta)/z(beta)^2,
+ D_beta=(3beta/2)[I_2(2beta)/I_1(2beta)]B_beta,
+ C_beta=B_beta-1+D_beta/3.                            (9)
+
+Any integer N>=2 satisfying
+
+ m^(N-2) C_beta <=1/2                                 (10)
+
+puts f_beta^(*N) in C, in fact with angular log curvature<=-1/2.
+One explicit choice is
+
+ N=max(2,2+ceil(log(2C_beta)/[-log m])).                (11)
+
+At beta0 use the Haar density and N1. For beta>0, C_beta>0 and
+0<m<1, so (11) is finite. Equations (8) and (11) are alternatives;
+no assertion that (11) gives the smallest possible N is made.
+
+Here is a proof retaining all harmonic sectors. Write d_l=l+1,
+lambda_l=l(l+2), chi_l(theta)=sum_(j=0)^l exp(i(l-2j)theta), and
+r_l=I_(l+1)(beta)/I_1(beta). The exact expansion is
+
+ f_beta^(*N)=1+sum_(l>=1)d_l r_l^N chi_l.
+
+All r_l are positive, and r_l<=m for l>=1. To check the latter,
+the positive Bessel ratio R_n=I_(n+1)/I_n obeys
+R_n'=1-(2n+1)R_n/beta-R_n^2, starts below1, and has negative
+derivative at any contact with1. Thus R_n<1 for n>=1, and
+r_l=m R_2...R_l<=m. This uses the standard recurrence identities,
+not a spectral assumption about Wilson's interacting measure.
+
+Parseval and the unit-S3 Laplacian eigenvalues give exactly
+
+ sum_(l>=0)d_l^2 r_l^2=B_beta,
+ sum_(l>=1)d_l^2 lambda_l r_l^2=D_beta.                 (12)
+
+For the second equality, |grad f_beta|^2=beta^2(1-x^2)f_beta^2,
+and E_(2beta)(1-x^2)=3m(2beta)/(2beta) by one-spin integration
+by parts. The character identity implies
+|chi_l|<=d_l and |chi_l''|<=d_l lambda_l/3. Therefore, with t=m^(N-2),
+
+ ||f_beta^(*N)-1||_infinity<=t(B_beta-1)=:A,
+ ||d_theta^2 f_beta^(*N)||_infinity<=t D_beta/3=:D.     (13)
+
+The sums converge absolutely with the required derivatives because
+the single density is smooth and the sums in (12) are finite.
+Under (10), A+D<=1/2 and A<1. Consequently
+
+ (log[sin theta*f_beta^(*N)])''
+ <=-1+D/(1-A)<=-1/2.                                 (14)
+
+This proves entry for EVERY harmonic sector and every finite beta.
+It does not assert independent plaquette convolution inside a4D
+block; identifying and controlling that block law remains necessary.
+
+5. A PRECISE BOUNDED-DEPENDENCE COMPARISON
+Let Q be the product law of independent factors in C, and let
+dmu=e^R dQ/E_Q e^R, with osc(R)=sup R-inf R<=K. The product holonomy
+has reference density nu_0 in C by (4). Its perturbed density ratio
+is E_Q[e^R|H]/E_Q e^R, whose logarithmic oscillation is at most K.
+For any density ratio r between positive constants a,b, minimizing
+over the centering constant in the variance gives
+
+ Var_(r nu_0) F <=b Var_(nu_0) F
+ <=(b/2) E_(nu_0)|grad F|^2
+ <=[b/(2a)] E_(r nu_0)|grad F|^2.
+
+Thus the perturbed holonomy gap is at least2exp(-K). The same
+elementary comparison, with product tensorization, also bounds the
+joint gap in the product-factor metric by2exp(-K). These are different
+metric statements; the product-holonomy result does not follow by
+silently removing the factor N in the preceding section.
+
+This comparison requires a bound for the ACTUAL joint remainder R.
+In an extensive interacting measure, a sum of bounded local terms
+typically has oscillation growing with volume. Such a bound would
+not give the required volume-uniform gap. No volume-independent K
+for the four-dimensional exterior Wilson law is asserted here.
+
+There is also a criterion using LOCAL dependence rather than the
+oscillation of the entire extensive action. On a product of M unit
+S3 variables suppose the ACTUAL logarithmic density is
+
+ H=sum_i log f_i(U_i)+R(U), f_i in C.
+
+Assume uniformly in the exterior and i that osc_(U_i) R<=K_loc,
+and pointwise that its off-diagonal Hessian quadratic form obeys
+
+ sum_(i!=j) Hess_(ij)R(v_i,v_j)<=kappa sum_i |v_i|^2.
+
+Then its scalar auxiliary gap satisfies the explicit margin
+
+ gap >=2 exp(-K_loc)-kappa, if this is positive.        (17)
+
+Proof: each actual single-variable conditional has gap at least
+lambda_0=2exp(-K_loc), by (7) and the bounded-density comparison.
+Write A_i for its positive conditional gradient generator and
+A=sum_i A_i. Conditional Poincare and integration by parts give
+||A_i F||^2>=lambda_0 E|grad_i F|^2. The exact product-manifold
+global-minus-conditional Bochner identity is
+
+ ||AF||^2=sum_i||A_iF||^2
+   +E sum_(i!=j)||Hess_(ij)F||^2
+   -E sum_(i!=j)Hess_(ij)R(grad_iF,grad_jF).
+
+The independent one-variable reference terms have no mixed Hessian.
+Dropping the nonnegative mixed derivative sum proves
+||AF||^2>=(lambda_0-kappa)<F,AF>. Apply this to each nonconstant
+eigenfunction and then use spectral closure. The constant is
+independent of M whenever the two hypotheses are. No independence
+of the ACTUAL conditionals is used in this argument.
+
+Equation (17) is a concrete possible replacement for the failed
+small-total-Hessian shortcut. There is an exact coordinate/metric
+bridge on the original finite lattice. Fix a rooted spanning tree T.
+Let P_x be its oriented tree-path transport from the root to x.
+For each non-tree chord e=(x,y) put H_e=P_x U_e P_y^-1. The gauge
+transformation U_e->P_x U_e P_y^-1 sets every tree edge to1.
+
+Changing variables from original links to tree links and chord H_e
+preserves product Haar: condition on tree links and use left/right
+Haar invariance separately for each chord. Gauge invariance of the
+Wilson action then gives its EXACT chord law
+
+ dmu_T(H) proportional to exp[beta sum_p Re w_p(H)] product_e dH_e,
+
+where w_p is the original four-edge plaquette word with tree letters
+replaced by1. No plaquette has been discarded. A gauge-invariant
+observable F equals a simultaneous-conjugation-invariant f(H), and
+Var_mu F=Var_(mu_T) f. Varying an original chord leaves all tree
+transports and all other H_f fixed; it changes H_e by left/right
+isometries. Consequently, pointwise and after integration,
+
+ sum_(original links)|grad_e F|^2
+     >=sum_(chords)|grad_(H_e) f|^2.                  (18)
+
+Thus a product-chord spectral estimate satisfying (17) would give a
+genuine invariant-sector auxiliary bound for the original Wilson law.
+Only one-sided energy domination is used; no equality with physical
+time or an arbitrary overlapping-loop metric is asserted.
+
+The missing part is now explicit: the actual chord or further
+integrated law must have reference factors in C and a remainder
+with a positive, volume-uniform margin in(17). Writing any chosen
+one-variable references into the original chord density does not
+change its off-diagonal Hessian. With the trivial Haar references,
+the coarse incidence bounds are K_loc<=12beta and kappa<=18beta,
+which do not close the large-beta problem. Every chord is in six
+original plaquettes, each involving at most three other chords.
+The already stronger small-beta bounds in earlier notes are unchanged.
+
+Smoothing a reference by independent convolution is therefore not
+itself a renormalization of the actual4D action. Actual integration
+and control of its generated dependence are still required. The
+criterion and exact coordinate bridge are not a discharged RG bound.
+
+6. GOOD MARGINALS DO NOT CONTROL GAUGE-INVARIANT DEPENDENCE
+For k>=1 define the smooth positive central density
+
+ h_k(W)=Z_k^-1 exp[k(Re W)^2].
+
+On two SU2 path holonomies U,V take the joint density
+h_k(UV^-1) relative to Haar(U)Haar(V). EACH marginal is exactly Haar,
+by invariance of Haar measure, and hence has scalar gap3 and belongs
+to C. The joint law is invariant under the endpoint gauge action
+(U,V)->(g U h^-1,g V h^-1). Its product W=UV^-1 has law h_k.
+The trace of W is therefore an actual neutral gauge-invariant variable
+in this example, rather than an open colour transport.
+
+Nevertheless its scalar gap tends to zero. Let x=Re W and choose
+the odd C1 form-domain test
+
+ chi(x)=sin(pi x) for |x|<=1/2, and sign(x) otherwise.
+
+Put p_k=Prob_(h_k)(|x|<=1/2). Symmetry gives E chi=0, and
+
+ Var chi>=1-p_k,
+ E|grad chi|^2<=pi^2 p_k,
+ gap(h_k)<=pi^2 p_k/(1-p_k).                          (15)
+
+For a Haar chord cap |W-1|<=r<=1, its measure is at least
+c r^3, c=8/(3pi^3), from sin t>=2t/pi on0<=t<=1.
+Take r=k^-1/2. On this cap kx^2>=k-1, whereas on the middle band
+kx^2<=k/4. It follows that
+
+ p_k<=(3e pi^3/8) k^(3/2) exp(-3k/4).                (16)
+
+For the joint product metric on(U,V), the test energy is exactly
+twice the W energy, so twice (15) is an upper bound for its joint
+gauge-invariant gap. At k64, an elementary rational certificate
+using pi<22/7 and e>sum_(j=0)^7 1/j!=685/252 proves this joint
+upper bound is below10^-12, despite the two Haar marginals' gap3.
+
+This coupling is a gauge-invariant example, not an identified bare
+Wilson block interaction. Its action is proportional to the adjoint
+character, since chi_ad(W)=4(Re W)^2-1. We do NOT assert that the
+actual Wilson RG remainder equals this action or has this coefficient.
+The example disproves an inference from independent/marginal bounds
+alone; it does not supply a low-energy state of the full Wilson law.
+
+7. REMAINING MASS-GAP OBLIGATION
+The independent-convolution closure problem now has a positive
+solution in the angular class, with explicit entry for the Wilson
+kernel. The exact four-dimensional exterior law is not thereby
+replaced with independent central factors. Its noncentral correlations,
+shared plaquette constraints, and generated dependence R must still
+be controlled without assuming the desired gap. The example in
+section6 shows why that input cannot be inferred from good marginals.
+
+No all-beta4D auxiliary coercivity, physical cutoff scaling, common
+physical heat contraction, or continuum mass gap has been proved.
+The previous beta<sqrt(14/135) full auxiliary window is unchanged.
+No overall unsurpassable obstruction has been established.
+
+FOLLOW-UP: ACTUAL INTERACTION CONTROL AND ITS CONDITIONAL LIMIT
+ConditionalPairAndStar.txt proves an all-exterior two-link conditional
+gap at least24/(beta^2+4sqrt(3)beta+16), retaining the actual shared
+plaquette and every linear exterior staple. Its exact marginal is
+concave in at most two Euclidean S3 coordinates; a weighted disk
+inequality handles it without requiring a small mixed interaction.
+
+The same note realizes an actual four-link Wilson conditional whose
+generated one-link marginal is concave in three coordinates but has
+two peaks and an exponentially small scalar gap. A six-link Wilson
+loop distinguishes the peaks. Good conditional pair bounds coexist
+with a large, explicitly bounded-below tensorization cost in this
+example. Its full-measure probability and low-state weighting remain
+uncontrolled; it is not a physical mass-gap counterexample.
+
+SOURCES AND VALIDATION
+The exact group formulas and comparisons are derived above. The
+marginalization step uses Prekopa(1973), Theorem6, printed p342,
+https://rutcor.rutgers.edu/Prekopa/pdf/SCIENT2.pdf . The Bessel
+identities are recorded in https://dlmf.nist.gov/10.29 .
+The distinction between actual2D plaquette convolution and4D block
+dependence is also recorded in BoundarySkeletonDecimation.txt.
+
+Diagnostic: scripts/probe_yang_mills_angular_closure.py. Finite
+quadratures and harmonic truncations supplement the analytic bounds;
+they do not certify a physical spectrum or a Lean proof.

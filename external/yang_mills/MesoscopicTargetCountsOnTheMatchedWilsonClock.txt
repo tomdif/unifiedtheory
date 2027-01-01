@@ -1,0 +1,194 @@
+Many upward targets in a moving energy window on the matched Wilson sequence
+18 November 2026
+
+At fixed physical side P, let a=P/N tend to zero on the matched even
+SU(2) Wilson tori with beta comparable to log N. Use the original
+physical transfer, a time cover divisible by four, and its Gibbs law
+rho=T^N/Z_N. Put
+
+        J=floor(beta^(1/4000)),         k=floor(beta^(1/300)).
+
+Fix 0<alpha<b. In the window I_a=[alpha/(aJ), b/(aJ)], the k-copy
+maximum matched thermal mass M_k(I_a) of
+OrthogonalSourcesAndThermalWilsonMatchings.txt tends to ONE.
+In particular for every fixed 0<d<1 the thermal probability of
+fewer than (1-d)k distinct higher target eigenvectors in the same
+electric-center character tends to zero. This uses the quantitative
+local pressure and Ward moment estimates of
+GrowingDistanceNeutralPlaquetteEstimate.txt on the matched isotropic
+law. It does not assume any statement about the infrared continuum
+phases. The energies in I_a diverge in physical units.
+
+1. A filter with known true thermal weight at the scale aJ
+
+Use the translated spatial 12-plaquette O_x=beta(1-Re U_p)-3/4.
+For a common-root chart of diameter <=R=floor(beta^(1/16)), any
+moment of up to four such marks agrees within O(epsilon) with the
+Maxwell moment of the centered local quadratic
+(|B|^2-3/2)/2. Here epsilon=beta^(-1/240)(log beta)^(1/4).
+This is the degree-eight Wick recursion of sections 2-4 of the
+cited Ward note. Each centered mark differs from its quadratic
+in every fixed local Lp by O(1/beta) before replacing the moments.
+All constants here and below allow fixed filter coefficients.
+
+Let nu_a assign mass p_j |(O_0)_ji|^2 to z=aJ(E_i-E_j).
+For every fixed positive integer l, the transfer and the local
+two-point estimate give
+
+    J^8 integral exp(-l z) dnu_a -> c/l^8,   c=3/(2 pi^4).
+
+Indeed in the one-color lattice Maxwell covariance of parallel
+faces at t ticks and spatial displacement x,
+
+ K(t,x)=int exp(i q.x-t gamma(q))
+             [hat q_1^2+hat q_2^2]/[2 sinh gamma(q)] dq/(2pi)^3,
+ cosh gamma(q)=1+sum_i hat q_i^2/2,     hat q_i=2 sin(q_i/2).
+
+Integration in time momentum gives this formula. Rescaling q by t
+near zero gives t^4 K(t,0)->1/pi^2. The quadratic two-point
+function is (3/2)K^2. The absolute moment error J^8 epsilon vanishes.
+
+Push J^8 exp(-2z) nu_a forward by y=exp(-z). Its kth moment
+therefore converges to c/(2+k)^8. Tightness at infinity follows
+from the first moment, and the next higher moment gives uniform
+integrability at each order. Boundedness of the limiting moments
+forces support in [0,1]. Polynomial density identifies the limit
+as the pushforward of c exp(-2z) z^7 dz/7! on z>0. This includes
+the total mass, even though negative differences are allowed at
+finite mesh. Choose a continuous nonzero bump supported strictly
+inside the y-image of (alpha,b) and approximate it uniformly on
+[0,1] by a real polynomial q. Put p(y)=y q(y)=sum_(h=1)^H c_h y^h
+and rescale it so that the limiting squared filtered norm is one.
+The ordered upper bound on the squared weight outside [alpha,b]
+can be made smaller than any fixed tolerance. Moment convergence
+for higher powers handles the polynomial away from [0,1] at finite
+cutoff. The endpoints have zero limiting measure.
+
+For each anchor x the actual remote-row half-slab matrix is
+
+ A_x = (J^4/sqrt(Z_N)) sum_h c_h T^(N/2-hJ) O_x T^(hJ).
+
+Its entries have precisely the filter p(exp(-z)) on the unshifted
+mark, with thermal amplitude sqrt(p_j). O_x commutes with each
+spatial center cut, so all nonzero entries preserve the character.
+
+2. A quantitative far-density estimate on the true thermal law
+
+Let g_xy be the corresponding infinite-lattice Gaussian Gram,
+
+  g_xy=(3/2) J^8 sum_(h,h') c_h c_h' K((h+h')J,x-y)^2.
+
+In particular g_xx->1. For any fixed eta>0 sufficiently small and
+anchors separated by at most R/4, the error obeys
+
+ A_x A_y^*-g_xy rho=T^r D_xy T^r/Z_N,   r=N/4,
+ ||D_xy||_HS/sqrt(Z_N) <= C_(p,eta) J^8 epsilon^(1-eta).            (1)
+
+First consider an unscaled product of at most two marks. For any
+exterior test Y in L^q, q>2, its pairing after subtracting the
+Gaussian moment is O_q(epsilon)||Y||_q. Use the fixed-degree Ward
+recursion in the original thermal law with Y multiplying each test.
+All variations and frame paths are internal to an O(R) neighborhood
+of the two marks. The derivative of Y is therefore zero; for a
+measurable exterior factor this follows by disintegration or bounded
+approximation. Replacing one rooted component by its exact stencil
+costs O(epsilon) in L2 by equation (6) of the Ward note. Holder
+bounds the product of the remaining fixed-degree marks with Y in
+L2 by their L^(2q/(q-2)) norm times ||Y||_q. The compact-stencil
+variation errors use the same fixed moment bounds. Iteration through
+degree four leaves its Wick number times E Y, up to the stated
+error. Terms from replacing the plaquette price by its quadratic
+are O(1/beta) in every fixed Lp. Thus the conditional mean error
+given the whole exterior has L^(q/(q-1)) norm O_q(epsilon), by
+duality. All its higher fixed Lp norms are bounded by conditional
+Jensen. Choosing q close to two from above and interpolating gives
+L2 error <=C_eta epsilon^(1-eta). Constants are uniform in positions
+within the chart for each fixed choice of exponents.
+
+For the matrix identity take one source X, or a sum of two with
+coefficients 1 and +/-1 or +/-i. Let g_X be its Gaussian squared
+norm. Pad its near source kernel to width w=HJ, form the reflected
+composite W from the near source and its adjoint, and subtract the
+empty composite g_X T^(2w). In the orientation with remote rows,
+the centered far density equals T^r D_X T^r/Z_N with
+D_X=T^(r-w)W T^(r-w). Then ||D_X||_HS^2/Z_N is exactly the
+expectation of the two centered composites at antipodal spacing
+in the original periodic Wilson law. Each is a fixed sum of
+local two-mark products scaled by J^8 and a constant. Put all
+marks and Ward variations of each composite inside its own O(R)
+neighborhood. The two neighborhoods are separated by many lattice
+spacings. Conditional on their common complement their interiors
+are independent because no plaquette meets both. That common
+complement carries less information than the full exterior of
+either individual chart. Conditional Jensen and the preceding
+two-mark estimate bound the L2 norm of either centered conditional
+mean by C_(p,eta) J^8 epsilon^(1-eta). Cauchy--Schwarz on their
+product proves (1) for identical sources. Polarizing the adjoint
+products proves it for the cross blocks as well.
+
+For displacement x-y along axis one, the amplitude
+(hat q_1^2+hat q_2^2)/(2 sinh gamma) is O(|q|) near zero with
+bounded first weak derivative, and gamma has bounded gradient.
+Differentiating its product with exp(-t gamma) has L1 norm
+O((1+t)^(-3)), by radial integration. Integration by parts in q_1
+therefore gives |K(t,x-y)|<=C (1+t)^(-3)/|x_1-y_1| for nonzero
+displacement, in addition to the uniform O((1+t)^(-4)) estimate.
+
+3. Growing multiplicity at a matched regulator
+
+Place k anchors at multiples of ceil(LJ) along this axis, with
+L a fixed large constant. The full extent k ceil(LJ)+O(HJ) fits in R. For r unequal to s the Gaussian Grams obey
+|g_rs|<=C_p/[L^2(r-s)^2], so the maximum absolute off-diagonal
+row sum is <=C'_p/L^2. For the other errors keep the full block
+matrix before applying Schatten Holder. The matrix of D_rs has
+Hilbert--Schmidt norm <=k sqrt(Z_N) delta, with delta equal to the
+right side of (1). The left and right
+factors I_k tensor T^(N/4) each have Schatten-four norm (k Z_N)^(1/4).
+Consequently
+
+  ||[A_r A_s^*-g_rs rho]_(r,s)/k||_1 <= sqrt(k) delta -> 0.
+
+For the Ward term the power of beta is
+1/600+8/4000-(9/10)/240<0 when eta=1/10. Multiplying the Gaussian Gram matrix by
+rho/k costs at most its maximum absolute row sum in trace norm,
+because the matrix is Hermitian and Tr rho=1.
+
+Stack the A_r/sqrt(k), retain only edges in the window and on a
+finite rectangle approximating the retained Hilbert--Schmidt mass.
+If Q projects onto the orthogonal complement of the retained range,
+the weighted matching rank inequality gives
+Tr[Q(I_k/k tensor rho)]>=1-M_k(I_a). Also Tr[Q AA*] is at most
+the mean leakage outside the window plus the rectangle tail. The
+stacked AA* differs from I_k tensor rho/k by at most C'_p/L^2+o(1)
+in trace norm, by g_xx->1 and the preceding block estimates.
+It follows that limsup(1-M_k) is bounded by the chosen filter
+leakage plus C'_p/L^2. One first chooses the fixed polynomial
+for the leakage tolerance, then chooses L, then takes the mesh
+limit. Sending the tolerance to zero proves the assertion.
+Since M_k<=E_p min(1,L_j(I_a)/k), this yields the stated thermal
+probability result for counts L_j. The subset in the trivial center
+character has probability at least 1/8, so its conditional thermal
+probability of the same large counts also tends to one. More
+generally J=floor(beta^x) and k=floor(beta^y) work for positive
+x,y satisfying 8x+y/2<1/240. This inequality also pays for the
+spatial extent O(kJ) inside the Ward chart.
+
+4. Consequence for the signed partition subtraction
+
+Use C(P,u) of OrthogonalSourcesAndThermalWilsonMatchings.txt, section
+7. Every allowed upward pair with x=E_i-E_j in I_a contributes
+p_j exp(-u x)[1-exp(-(P/2-u)x)]^2. Thus for any u=o(P) on the
+fixed-P mesh tail,
+
+ C(P,u) >= (1-o(1)) k exp[-u b/(aJ)].
+
+This holds also with both numerator traces restricted to the neutral
+sector and normalization by the full Z(P), with leading factor at
+least 1/8-o(1). In particular at u<=c_0 aJ log(beta) for any fixed
+c_0>0, choose fixed b with c_0 b<1/300 and alpha in (0,b).
+The actual signed subtraction diverges in the mesh limit.
+
+This excludes a bound on the signed contrast that is uniform down
+to these auxiliary times. Since aJ log(beta) tends to zero, the
+estimate leaves every fixed positive physical time, and the desired
+logarithmically growing physical time, outside its conclusion.

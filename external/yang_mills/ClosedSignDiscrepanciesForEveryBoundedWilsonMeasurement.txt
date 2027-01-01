@@ -1,0 +1,165 @@
+Global center-sign dependence of every bounded Wilson measurement on physical states
+19 November 2026
+
+1. The result
+
+Use the finite homogeneous four-dimensional SU(2) Wilson transfer
+P=exp(-aH) on the aligned even spatial torus of sides >=8 with V sites.
+Write M=3V, the number of elementary spatial plaquettes on a cut. The
+limits and local erasure estimates are as in the companion notes.
+Given the adjoints of ALL links on this spatial cut, choose a lift
+minimizing its spatial Wilson action S=sum_p(1-Re U_p). This is a
+finite optimization on the signs. Let w be the number of plaquette
+trace signs on which the chosen lift disagrees with the actual cut.
+The arbitrary choice of minimizing tie may be made gauge-invariant
+at the plaquette-pattern level, for example lexicographically among
+the minimizing patterns. The possible patterns and their energies
+depend only on the gauge orbit of the adjoints. Zero plaquette
+traces form a common null set at each finite cutoff.
+
+For integer D>=C(1+M exp(-4b)) and sufficiently large b one has
+
+             ||P^(1/2) [9^w 1_{w>D}] P^(1/2)|| <= C exp(-cD).         (1)
+
+Adding short temporal prisms improves the sparsity scale. For r=3 and
+D>=C(1+M(2+b)^C exp(-5b)) at sufficiently large b,
+
+             ||P^r [9^w 1_{w>D}] P^r|| <= C exp(-cD).                 (2)
+
+All constants are independent of the volume and D. When D>=M the tail
+vanishes. Equation (2) uses a few original Wilson time steps and does
+not use any temporal link, its adjoint, or a history in the observation.
+Under b comparable to log(1/a) these three ticks approach zero in
+physical time. The powers of 2+b in (2) are retained in the statement.
+
+For EVERY bounded gauge-invariant measurement F of the cut, invariant
+also under the flat center twists, there is one polynomial F_D of sign
+degree <=4D in ALL raw spatial link signs together, with coefficients
+depending only on the same-cut adjoints, such that
+
+              || (M_F-M_(F_D)) P^r || <= C ||F||_infty exp(-cD).      (3)
+
+Use r=1/2 at the scale of (1), r=3 at the scale of (2), and adjust c.
+The estimate controls the vector produced by the measurement on every
+unit [0,E] state with an additional factor exp(raE). On a normalized
+heat preparation at s>=2ra, the factor is sqrt(G(s-2ra)/G(s)), for
+the same source. There is no supremum norm assumption on the prepared
+state. A polynomial accuracy a^j is available by adding C_j log(1/a)
+to D for bounded heat ratio. For charged measurements retain also
+three winding lift signs or pay for their three chosen cycle lengths.
+The polynomial approximates the bounded measurement on these states;
+its global supremum need not be controlled on high-action configurations.
+
+2. The minimizing lift forces a closed, expensive discrepancy
+
+For two lifts of fixed adjoints their relative link field epsilon is
+center-valued. Let J denote precisely their differing plaquette signs.
+Then J=d epsilon modulo 2. On the dual periodic cubic lattice this is
+an even subgraph, with dual edges corresponding to the selected faces.
+It has zero total winding class. Its nonempty connected components
+have at least four edges. On the even tori the dual graph is bipartite;
+every finite Eulerian component decomposes into even cycles. A
+four-edge component is a unit dual square, since sides >=8. Its four
+primal plaquettes are exactly the spatial faces around a single link.
+
+Put s_p=1-Re U_p on the actual field U. Flipping a primitive for J in
+the reference returns the actual plaquette signs. By minimality,
+
+                      sum_(p in J) s_p >= |J|.                       (4)
+
+More generally, for ANY subset J' of J which is itself a coboundary,
+one may flip only a primitive for J' in the reference. The cost change
+of the reference is 2 sum_(p in J') Re(reference_p)
+=-2 sum_(p in J') Re(U_p)>=0. Hence (4) holds for J' separately.
+This includes an individual four-edge component and any union of those
+components. No such assumption for individual winding components is
+needed.
+
+For a specified exact J of j edges use the original, localized spatial
+erasure estimate on those j plaquettes and (4):
+
+   ||P^(1/2) [1_{discrepancy exactly J}] P^(1/2)||
+                                                    <= exp[-(b-C)j].
+
+For fixed j and c components the number is at most binom(M,c) C^j
+by bounded-degree rooted enumeration, and j>=4c. Sum over j>D using
+9^j. Writing n=j-4c>=0, the sum is bounded by
+exp(-D) (1+z)^M/(1-y), with z=C exp(-4b), y=C exp(-b); numerical
+constants include the exponential Markov weight e^j. For D>=2Mz and
+y<=1/2 this proves (1). The counting bounds overcount exact patterns
+but the price (4) is used only for an exact possible discrepancy.
+
+3. The temporal price of a four-edge component
+
+Build a bounded-degree adjacency graph on the candidate central faces.
+Join faces sharing a dual vertex, and join faces sharing a primal edge.
+Its components for J will be called clusters in this proof. Each is a
+union of even dual components; if it has four faces they form a single
+unit dual square. Otherwise its size is even and at least six. Write
+c_4 for the number of four-face clusters. Such a star shares no primal
+edge with a marked face in another cluster.
+
+Over a four-face cluster take the temporal unit prisms based on each
+of the four spatial faces above time zero. Each of the four resulting
+3-cubes has five other faces. The four opposite spatial faces on cut
+one are distinct. Of the temporal faces the one based on the common
+central link has multiplicity four, the others have multiplicity one.
+There are no other repeated edges among the boundaries of the four
+distinct spatial faces. Writing m_f for these multiplicities, within
+each prism the sum of m_f over its five other faces is 8. The original
+plaquette holonomy is the product of the five transported boundary
+holonomies, with orientations. The bi-invariant chord and Cauchy give
+
+           s_p <= (sum_f sqrt(s_f))^2 <= 8 sum_f s_f/m_f .
+
+Sum over the four prisms. The additional price above is at least
+(1/8) sum_star s_p, and the analogous prisms below give another
+eighth. By the local version of (4) this adds at least one unit of
+price per four-face cluster. The additional faces are distinct across
+these clusters: a shared temporal face would require a common primal
+edge. They are all off the original spatial cut.
+
+Thus a fixed set H(J) of <=11j spacetime faces, within one tick of the
+central cut, has price >=j+c_4 on the event of this exact discrepancy.
+For c clusters this implies
+
+                   j+c_4 >= 5c+(j-4c)/2.                             (5)
+
+A size four cluster gives equality; a size m>=6 cluster contributes
+m>=5+(m-4)/2. This argument needs only the total cost (4) plus its
+application on the individually exact four-face clusters.
+
+The mixed-face erasure transfer estimate of NegativePlaquetteClustersOnThePreparedWilsonCut.txt
+section 3 gives, with r=3,
+
+  ||P^r [1_{discrepancy exactly J}] P^r||
+                 <= (2+b)^(Cj) exp[-b(5c+(j-4c)/2)].
+
+The marks lie strictly inside both endpoints. The proof uses long
+even covers and the norm of the positive pointwise majorizing kernel.
+Count with the new bounded-degree adjacency graph, again at most
+binom(M,c) C^j. Sum 9^j times this bound for j>D and put n=j-4c.
+The same generating sum now has z=(2+b)^C exp(-5b) and
+y=(2+b)^C exp(-b/2), after enlarging constants. This proves (2).
+
+4. Turn a discrepancy count into an operator on the original low band
+
+On each observed adjoint fiber, denote by F(T) the value of the
+measurement for the pattern differing from the reference on T. For
+an unrealizable pattern set F(T)=0. A realizable pattern determines
+the lift modulo center vertex gauge and flat twists. Thus F(T) is
+well-defined for the neutral measurements in (3). These functions are
+measurable by finite lift enumeration. The discrepancy bit on a face
+is affine in the four-edge sign product with a coefficient known from
+the adjoints. Set
+
+ F_D = sum_(|S|<=D) prod_(p in S) 1_{p disagrees}
+                         sum_(T subset S)(-1)^(|S|-|T|) F(T).
+
+This gives degree <=4D in the spatial link signs. At w<=D, the sum is
+exact by inclusion-exclusion; at larger w its modulus is bounded by
+3^w ||F||_infty. Therefore |F_D-F|^2<=4||F||_infty^2 9^w 1_{w>D}.
+Applying (1) or (2) proves (3). The same polynomial works regardless
+of the tested state. This construction controls the center-label
+part with arbitrary simultaneous dependence on continuous adjoints.
+No decay estimate for the latter dependence is supplied by (3).

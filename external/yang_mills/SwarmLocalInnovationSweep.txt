@@ -1,0 +1,307 @@
+LOCAL CONDITIONAL SWEEPS AND AN EXPLICIT WILSON OVERLAP CRITERION
+2026-11-16. Seventh swarm round, noncommuting-sources branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. What is constructed
+
+Use the ACTUAL stationary Wilson path law, including its temporal gauge
+links, and the actual ground-state slice law pi=h^2 Haar. The definitions
+and exact physical comparison in SwarmPhysicalFastChannel.txt are retained:
+
+ Jf=f(U_0), Q_j=E[ . |all path links outside B_j at time0],
+ C_j=J^*Q_jJ, L_path=(1/6)sum_j(I-C_j)<=A_2=I-P^2.             (1)
+
+The six spatial colors B_j are independent sets of original plaquettes.
+We require an even spatial torus of side n>=4. All endpoint vacuum factors
+remain in the path law; the conditional at the strictly interior slice0
+has the original incident Wilson action. Its temporal gauges are FIXED
+when Q_j is applied. In particular Q_j is not a conditional expectation
+in the unknown marginal pi, and is not the update after integrating those
+gauges out.
+
+The following is an explicit bounded, local operation on this augmented
+path space:
+
+ R=Q_6 Q_5 ... Q_1, S=R^*R,
+ L_sweep=I-J^*SJ.                                             (2)
+
+It is a palindromic sweep of at most12 original conditional layers. We
+prove, at every beta and finite volume,
+
+ (2/7)L_path <= L_sweep <=24 L_path,  A_2>=L_sweep/24.          (3)
+
+For every f with <f,L_path f><=epsilon||f||^2 and integer k>=1,
+
+ ||Jf-S^kJf||^2 <=24k epsilon||f||^2.                         (4)
+
+If f is initially local, S^kJf depends only on a spatial collar at most
+12k plaquette-neighbor steps wider, and on the adjacent time slices and
+temporal links. This gives a constructive local approximation to such
+LOW-INNOVATION LOCAL OBSERVABLES with a quantitative error. It does not
+assert that an arbitrary retained vector is local, or that the retained
+space has finite or small dimension. The companion counterexample
+SwarmRetainedInnovationObstruction.txt shows that positivity alone cannot
+even identify low innovations with physical slow modes.
+
+There is also a sufficient local OVERLAP criterion which can actually be
+proved for the original Wilson law. Set
+
+ kappa=beta/sqrt(beta^2+4), lambda=1-12 kappa.
+
+For beta<2/sqrt(143), hence lambda>0, let Q_all be conditional expectation
+given all path links outside the WHOLE spatial slice0. Then
+
+ ||R-Q_all||^2 <=144/(144+lambda),
+ ||S-Q_all|| <=144/(144+lambda).                              (5)
+
+These are actual fixed-exterior estimates, uniform in every temporal
+gauge configuration and all other exterior links. They make S^k an
+explicit local approximation to Q_all at strong coupling. They do not
+prove a gap for the physical transfer: Q_all retains the full exterior
+path, including the long-wavelength collective information.
+
+2. Projection algebra, with no independence assumption
+
+Let Q_1,...,Q_r be any orthogonal projections on one Hilbert space. Write
+D=sum_j(I-Q_j), R=Q_r...Q_1, S=R^*R. For F_0=F, F_j=Q_jF_(j-1), put
+d_j=F_(j-1)-F_j. Orthogonality at each step gives
+
+ ell=||F||^2-||RF||^2=sum_j||d_j||^2,
+ u=F-RF=sum_j d_j.
+
+Because d_j belongs to range(I-Q_j),
+
+ (ell+||u||^2)/2
+   =Re sum_j <(I-Q_j)F,d_j>
+   <=sqrt(<F,DF>) sqrt(ell).                                 (6)
+
+Dropping ||u||^2 gives ell<=4<F,DF>. Optimizing the right side of
+||u||^2<=2sqrt(<F,DF>ell)-ell also proves
+
+                         ||F-RF||^2<=<F,DF>.                 (7)
+
+Conversely (I-Q_j)F=(I-Q_j)sum_(i<j)d_i+d_j, so
+
+ <F,DF> <=sum_j j sum_(i<=j)||d_i||^2
+          <=r(r+1)ell/2.
+
+Therefore, as operator inequalities,
+
+       [2/(r(r+1))]D <=I-S<=4D.                             (8)
+
+Compression by the isometry J and J^*DJ=r L_path gives (3). The
+comparison applies to complex-valued functions; real parts in (6)
+are essential. No Markov, tensor-product, commutation, or auxiliary
+spectral-gap hypothesis was used in this section.
+
+Since0<=S<=I, the elementary scalar inequality
+(1-s^k)^2<=k(1-s), 0<=s<=1, gives (4). Moreover G_k=J^*S^kJ is positive
+and, on the spectral retained space E_epsilon=1_[0,epsilon](L_path),
+
+ (1-24k epsilon) I <= E_epsilon G_k E_epsilon <= I            (9)
+
+as forms on that space. Thus S^(k/2)J has a controlled Gram norm there.
+For the explicitly LOCAL integer-depth map S^kJ, use G_(2k) instead:
+its Gram form lies between(1-48k epsilon)I and I on that space. A
+fractional power of S is not asserted local. These bounds record norm
+changes rather than silently identifying filtered states with the
+original slice vectors. They are useful only when the respective
+lower bound is positive. Neither is the physical Schur harmonic metric,
+which must still be retained separately when eliminating a fast channel.
+
+3. Why the sweep is local, and why its compression need not be
+
+For a central link e, the exact conditional density is tilted Haar,
+proportional to exp(beta Re[U_e W_e]), with all six original4D staples
+in W_e. At a fixed temporal exterior, four staples involve spatial
+plaquettes at time0 and two involve the adjacent temporal plaquettes.
+A color B_j has no two edges on a spatial plaquette, so the conditional
+factors over e in B_j and Q_j is the commuting product of its one-link
+conditional projections Q_e. This factorization uses the unintegrated
+temporal links. Integrating them first would generate additional
+couplings, as the original16-face example in the prior note proves.
+
+Define the spatial plaquette-neighbor graph on central-slice links:
+distinct links are adjacent if they occur on the same spatial plaquette.
+If an observable depends on the central set A and a fixed exterior set E,
+Q_j does nothing on links of B_j outside A. Integrating an active e can
+introduce only other links in the original plaquettes incident to e.
+Its new CENTRAL links are neighbors of e. Its new exterior variables
+are on the temporal plaquettes at times[-1,0] and[0,1]. Thus after one
+layer the central support is inside the one-step enlargement of A.
+An already present temporal or exterior variable is just a parameter:
+it is not updated and does not independently propagate dependence.
+
+Induction over at most12 layers per S proves the12k spatial collar
+bound for S^k. New temporal dependence stays in[-1,1]; any exterior
+support already present in the original observable is retained. This
+is an exact functional support statement, not a decay-of-correlation
+estimate or a replacement of conditional kernels by a Gaussian.
+
+The operation J^* conditions the entire stationary path on U_0. It
+contains the actual unknown h and can average that local collar into
+a nonlocal function of the slice. Therefore locality has been proved
+for S^kJf in AUGMENTED path coordinates, not for J^*S^kJ or its spectral
+projection in slice coordinates. Every conditional projection commutes
+with fixed gauge and center actions preserving the selected edge sets;
+the construction restricts to the physical invariant sector.
+
+4. An original two-link conditional angle, with arbitrary exteriors
+
+Freeze every path variable except two spatial links e,f sharing one
+spatial plaquette. For n>=4 there is just one such face. Independent
+orthogonal quaternion changes put the COMPLETE conditional density in
+the form
+
+ exp[A.q+B.r+beta q.r] Haar(dq)Haar(dr), q,r in S3.            (10)
+
+All other spatial and temporal staples contribute to A,B. They are
+arbitrary elements of R4. ConditionalPairAndStar.txt sections2--3 prove
+for precisely this arbitrary-A,B law:
+ (i) Cov(q|r)<=I4/4;
+ (ii) the exact r marginal exp(B.r)z(|A+beta r|) has round-S3
+      scalar Poincare gap at least1.
+The proof of(ii) uses a concave density of at most two Euclidean
+coordinates, and does not assert concavity of the density on S3.
+The roles of q and r can be exchanged. These are properties of the
+fixed-exterior original pair, not assumptions about its true pi marginal.
+
+For any square-integrable F(q), g(r)=E[F(q)|r] is smooth and
+
+ grad_r g=beta Pi_(r tangent) Cov(F,q|r),
+ |grad_r g|^2 <=(beta^2/4) Var(F|r).
+
+Using(ii) and total variance,
+
+ Var(g) <=(beta^2/4) E Var(F|r)
+        =(beta^2/4)[Var(F)-Var(g)].
+
+Thus the conditional maximal-correlation norm between centered q-only
+and r-only functions obeys
+
+                    ||E[F(q)|r]||/||F|| <=kappa.             (11)
+
+The conditional score is exactly beta q, so there is no ambient factor4
+or missing derivative of an exterior ground-state weight. Approximation
+extends(11) from smooth F to L2. The bound is uniform over every frozen
+exterior, hence also holds in the direct integral path Hilbert space.
+
+5. The sufficient overlap criterion and its explicit sign
+
+Let Q_e integrate one central link, P_e=I-Q_e, and D_link=sum_e P_e.
+For a neighboring pair, condition on all links outside that pair and
+let Q_0 integrate both. The centered projections
+A=Q_e-Q_0 and B=Q_f-Q_0 have ||AB||<=kappa by(11). Their sum has norm
+at most1+kappa: the synthesis map (x,y)->x+y from range A direct-sum
+range B has Gram [[I,A|rangeB],[B|rangeA,I]]<= (1+kappa)I.
+Consequently P_e+P_f=2I-A-B>=1-kappa on the centered pair fiber.
+On its constant subspace P_e+P_f=0. Spectral calculus therefore yields
+
+ P_e P_f+P_f P_e
+  =(P_e+P_f)^2-(P_e+P_f) >=-kappa(P_e+P_f).                  (12)
+
+For nonneighbors, the original conditional law factors between the two
+links after fixing their exterior. Q_e,Q_f commute, so their analogous
+anticommutator is2P_eP_f>=0. A spatial edge lies in four plaquettes and
+has exactly12 distinct neighbors when n>=4. Expanding D_link^2 and using
+(12) ONCE per unordered neighboring pair proves
+
+                  D_link^2 >=(1-12 kappa)D_link.             (13)
+
+More generally, uniform conditional bounds kappa_(ef) suffice whenever
+sup_e sum_(f neighbor e) kappa_(ef)<1; replace12 kappa by that row sum.
+This is a concrete overlap criterion on original pair fibers. It has
+been proved here in the displayed beta interval, not posited as a
+physical gap or as an unspecified block-mixing hypothesis.
+
+At finite beta the full conditional slice density is smooth and strictly
+positive relative to product Haar. The intersection of all ranges Q_e
+is exactly the exterior sigma algebra (coordinate independence and
+Fubini suffice). Hence ker D_link=range Q_all. If lambda>0, (13) gives
+
+                 D_link>=lambda(I-Q_all).                   (14)
+
+6. A volume-independent contraction of the local sweep
+
+Order ALL central links by their six colors. The product of their Q_e
+in this order is exactly R. Each P_e fails to commute with at most g=12
+other single-link projections. Set F_i=Q_(e_i)F_(i-1), d_i=F_(i-1)-F_i,
+so loss=sum_i||d_i||^2=||F||^2-||RF||^2.
+
+After its own update, P_(e_i)F_i=0. A subsequent commuting update can
+only decrease its norm. A noncommuting update j changes that component
+by -P_(e_i)d_j, so increases its norm by at most||d_j||. Therefore
+
+ ||P_(e_i)RF|| <=sum_(j>i, e_j neighbor e_i)||d_j||,
+ <RF,D_link RF> <=g sum_i sum_(j>i, neighbor)||d_j||^2
+                  <=g^2 loss.                              (15)
+
+This supplies the often needed projection-sweep estimate directly;
+no external detectability theorem is being invoked. On F orthogonal
+to range Q_all, R preserves that orthogonal complement. Combining
+(14)--(15) gives
+
+ lambda||RF||^2 <=144(||F||^2-||RF||^2),
+
+which proves(5). In particular, with c=lambda/(144+lambda),
+
+ c(I-Q_all)<=I-S<=I-Q_all,
+ ||S^kF-Q_allF|| <=(1-c)^k||(I-Q_all)F||.                    (16)
+
+The upper form bound follows because S fixes range Q_all and is positive.
+At beta0 all single-link projections commute and R=Q_all exactly;
+the numerical constant in(16) is deliberately not sharp there.
+
+Combining(16) with(8) at r6 yields a proved actual path-layer variance
+factorization, with no spatial-volume factor:
+
+ ||(I-Q_all)F||^2 <=(4/c) sum_j||(I-Q_j)F||^2.                (17)
+
+For F=Jf this implies I-C_all <=(24/c)L_path, where
+C_all=J^*Q_allJ is prediction from the full exterior path. Every h factor
+and every generated effect of conditioning are still accounted for.
+This is not an approximate tensorization theorem for pi itself.
+
+7. What fails at weak coupling, and the remaining bridge
+
+The proved pair angle approaches1 as beta grows. The criterion(13)
+becomes nonpositive at beta=2/sqrt143, well before the desired crossover.
+This is a failure of this estimate, not evidence that the actual
+conditional gap vanishes there. A useful nonperturbative replacement
+would need controlled many-link overlap with its actual exterior weight,
+or a choice of collective blocks removing near-parallel conditional
+subspaces. Merely quoting uniformly good two-link differential gaps
+does not do this: ConditionalPairAndStar.txt sections4--5 supplies an
+ORIGINAL four-link exterior whose pair-resampling variance-factorization
+constant exceeds2^59 at beta4096, despite polynomial differential gaps
+on every pair. Its explicit upper witness has a valid invariant Wilson
+loop restriction. WeightedStarBarrierControl.txt pays the actual
+low-gradient-weight cost of that particular barrier family; we do not
+relabel it as a typical-vacuum obstruction or as a universal no-go.
+
+The present result instead gives a precise construction available NOW:
+bounded local palindromic layers, the all-beta comparison(3), and an
+explicit short-range overlap test(11)--(16) valid at strong coupling.
+The actual physical fast projection based on L_path retains the Schur
+metric Z of SwarmInfraredBridge.txt, with I<=Z<=eta^-1 I. Neither(9) nor
+the exterior projection Q_all can replace that metric. A lower bound
+for the retained harmonic Schur form, in a local coarse description
+and through g_eff^2~1, remains unproved.
+
+The clock in(1),(3) is the physical two-step interval2a. Sweep count k
+is computational conditional refresh depth, not physical imaginary
+time. Iterating a local refresh estimate cannot be relabeled as
+exp(-m t) physical decay. Equations(4),(17) only control approximation
+and prediction; they do not close the infrared mass-gap bridge.
+
+8. Verification
+
+The companion script tests general noncommuting projection identities,
+independently forms all exact conditional projections for an original
+Wilson three-link collar on positive quaternion cubatures, and checks
+the overlap sign and sweep loss bounds. It separately checks continuous
+S3 two-link quadratures, original plaquette neighbor counts, color
+commutation, and the support-growth rule. Finite cubature diagnostics
+do not prove the continuous conditional angle; its proof is section4.
+Final case counts and hashes are recorded in the separate verification
+artifact. No original or prior-round artifact is modified.

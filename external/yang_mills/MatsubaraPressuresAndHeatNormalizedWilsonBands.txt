@@ -1,0 +1,269 @@
+Matsubara pressure derivatives and heat-normalized physical Wilson bands
+
+18 November 2026. This finite-regulator identity concerns the original
+homogeneous positive SU(2) Wilson transfer K. It bounds physical
+positive difference-energy fractions for a spatially smeared adjoint
+insertion in its own heat-weighted norm. The exponential pressure
+estimate that could rule out such a band is still unproved.
+
+1. Physical frequency, thermal weights, and contact terms
+
+Fix an even time period n in fine steps, a>0, P=na. Let F be any real
+bounded gauge-invariant function of a spatial slice, including any real
+weighted sum of its adjoint plaquettes. Bounds changing with the mesh
+are allowed. Use the self-adjoint multiplication operator M_F. In the
+thermal state at this SAME circumference let C(d) be the centered
+periodic correlation of F at times 0 and d. Let lambda=||K||,
+L=K/lambda, H=-log(L)/a and p_i=exp(-P E_i)/Tr exp(-PH). Put
+
+ dmu_+(omega)=sum_(E_i>E_j) p_j |F_ij|^2 delta_(E_i-E_j).
+
+The conserved difference-energy atom z includes whole exactly
+degenerate eigenspaces. Pair the two orientations of each STRICTLY
+unequal energy pair using p_i=p_j exp[-P(E_i-E_j)]. This gives
+
+ C(d)=z+int_[omega>0] [exp(-ad omega)+exp(-(P-ad)omega)] dmu_+.
+
+For each j=1,...,n/2-1, perturb the original action exponent by
+h sum_(t=0)^(n-1) cos(2 pi j t/n) F(X_t). Write p_j(h) for the
+LOG PARTITION (no division by volume). Its finite-cutoff derivatives
+exist since F is bounded there. By time translation and the cosine
+norm n/2, the following susceptibility has its physical-time measure
+factor a:
+
+ chi_j=(2a/n)p_j''(0)=a sum_(d=0)^(n-1) cos(2 pi j d/n) C(d).
+
+No zero or Nyquist mode is used. Write
+
+ b_j=4 sin^2(pi j/n)/a^2,  u=4 sinh^2(a omega/2)/a^2,
+ D_a(omega)=(1-exp(-P omega)) 2 sinh(a omega)/a.
+
+The two geometric series, with r=exp(-a omega) and
+theta=2 pi j/n, have sum
+(1-r^n)(1-r^2)/(1-2r cos theta+r^2). The zero atom cancels at
+each nonzero frequency. Consequently
+
+         chi_j=int D_a(omega)/(u+b_j) dmu_+(omega).                    (1)
+
+For a nonempty finite set I of allowed frequency indices form
+
+ M_I=(product_(j in I) b_j)
+       sum_(i in I) chi_i / product_(j in I,j!=i)(b_j-b_i)
+     =int W_I dmu_+,     W_I=D_a R_I,
+ R_I(omega)=product_(j in I) b_j/(u+b_j).                              (2)
+
+The equality is partial fractions. With the displayed sign all these
+combinations are positive whenever mu_+ is nonzero. The divided
+difference annihilates additive polynomials in b of degree <=|I|-2,
+including a frequency-independent contact variance for |I|>=2.
+Formula (2) treats the positive-energy part, with both forward and
+backward thermal propagation already accounted for in (1).
+
+For fixed P, fixed norm conversion of physical units, and a fixed
+number k of distinct nonzero physical frequencies b_j in a compact
+subset of (0,infinity), the part of (2) at omega>=1/a is at most
+C a^(2k-1) ||F||_infinity^2 for k>=1 and small a. Indeed
+2 sinh(a omega)/a=2 sqrt(u)sqrt(1+a^2u/4), with u>=c/a^2 there.
+The integral of dmu_+ is at most the equal-time squared norm (also
+at most ||F||_infinity^2 using uncentered F entries off the diagonal).
+For the canonical three-dimensional spatial smearing of one scaled
+adjoint price with ||F||_infinity<=C beta a^(-4), five modes make
+this entire lattice-scale tail O(a beta^2). Frequencies below 1/a
+and physical energy tending to infinity are not all covered by this
+last tail estimate. Section 3 supplies physical heat weighting.
+
+2. Exact midperiod heat comparison and the finite frequency floor
+
+The full product over j=1,...,n/2-1 is
+
+ R_all(omega)=n sinh(a omega)/(2 sinh(P omega/2)).
+
+For example factor (1-r^n)/(1-r) over nth roots of unity, take
+squared magnitudes and divide by its value at r=1 with the same
+normalization. The product over all j=1,...,n-1 of (1+u/b_j)
+is [sinh(n a omega/2)/(n sinh(a omega/2))]^2. The Nyquist factor
+is cosh^2(a omega/2), and the others occur twice. The forward and
+backward terms in C then give exactly
+
+ M_all= (n/(2a)) [C(n/2-2)-C(n/2)].                                   (3)
+
+For n>=4 this is nonnegative. Any partial normalized product M_I is
+an upper bound on M_all since each omitted ratio b/(u+b) is <=1.
+This is a one-circumference upper bound on a physical midperiod
+second difference: [C(n/2-2)-C(n/2)]/a^2 <= (2/P) M_I.
+
+At fixed n the first frequency is b_1^1/2=2 sin(pi/n)/a, tending to
+2 pi/P at fixed P. Every finite product R_I has value 1 at zero.
+At fixed P the prefactor D_a is asymptotic to 2P omega^2 near zero.
+Thus a small nonzero gap and a small positive weight below the first
+frequency cannot be distinguished by asserting positivity or ultraviolet
+contact removal. A physical-period or other infrared estimate is needed.
+
+3. Comparison to the genuine norm after a fixed physical amount of heat
+
+Fix s>0 and use the actual positive-difference heat norm
+
+       G_s=int_(0,infinity) exp(-2s omega)dmu_+(omega).
+
+The comparison below is invariant under rescaling F, even if this
+denominator itself tends to zero. It addresses neither the exactly
+conserved atom nor a separately defined negative-energy source norm.
+If mu_+ is zero there is no positive band to test. Otherwise all
+denominators in the following ratios are strictly positive.
+
+Let ell=2 ceil(2s/a), S=a ell, so 4s<=S<4s+2a. Use n>=2 ell
+and sufficiently small a. Take baseline modes j_m=floor(m n/ell)
+for m=1,...,ell/2-1. These are distinct and below Nyquist.
+Include two further distinct modes outside this set in fixed positive
+physical frequency intervals bounded away from zero and infinity.
+This is possible uniformly for all sufficiently large P and fine a:
+there are order P modes in a fixed physical interval but only O_s(1)
+baseline j_m there. Call the combined set I.
+
+For each fixed 0<eta<=Lambda there are constants independent of the
+source, spatial cutoff and large P such that
+
+ W_I(omega)<=C exp(-2s omega) for all omega>0,
+ W_I(omega)>=c_(eta,Lambda) exp(-2s omega) for eta<=omega<=Lambda.        (4)
+
+To see the upper bound, the floor makes b_(j_m) no larger than
+4sin^2(pi m/ell)/a^2. Taking the product and using the exact shorter
+period formula of section 2 bounds the baseline R by
+ell sinh(a omega)/(2 sinh(S omega/2)). If the auxiliary squared
+frequencies are b',b'', it follows that
+
+ W_I exp(S omega/2) <= 2 S (1-exp(-P omega))/(1-exp(-S omega))
+           * u(1+a^2 u/4) b'b''/[(u+b')(u+b'')].
+
+For omega<=1 the numerator ratio is <=1/(1-exp(-S omega)),
+and u<=C omega^2 for fine a. For omega>=1 the denominator is
+bounded away from zero and the two auxiliary factors bound the
+rational function at every u, even at arbitrarily high energies.
+This proves the first part of (4). For the lower bound note that
+j_m>=mn/(2ell), and sin(pi j_m/n)>=2j_m/n. Hence b_(j_m)>=
+4m^2/S^2 and sum 1/b_(j_m) is uniformly bounded. Use
+log(1+u/b)<=u/b, bounded u on [eta,Lambda], and positive lower
+bounds for the two auxiliary factors and D_a on this interval.
+No commensurability of the chosen physical heat time is necessary.
+
+For ANY additional set J disjoint from I, (2), (4) and monotonicity
+of R_J give the physical positive-band bound
+
+  int_[eta,Lambda] exp(-2s omega) dmu_+ / G_s
+     <= (C/c_(eta,Lambda)) [M_(I union J)/M_I] / R_J(Lambda).            (5)
+
+Indeed M_I<=C G_s, and on the band W_I R_J is at least
+c_(eta,Lambda) exp(-2s omega) R_J(Lambda). Both measured quantities
+in their ratio are positive pressure divided differences for the SAME
+source at the SAME circumference. Unknown right energies, Perron
+probabilities and absolute normalization of the heat source do not
+enter (5). If F is a general operator with a calibrated extended-time
+kernel, (1) is still a spectral identity for actual correlation
+samples of that self-adjoint operator; its realization as a local
+plaquette-coupling pressure perturbation requires separate work.
+
+4. An explicit exponential-in-period test
+
+In fixed units choose A>0. At each P take J to be the modes from
+1 through floor(A P) outside I. First let a tend to zero at fixed
+large P (so all these modes lie below Nyquist), then let P grow.
+The omitted modes in this first window number O_s,A(1). For fixed
+omega>0,
+
+ -P^(-1)log R_J(omega) --> h_A(omega)
+  = int_0^A log(1+(omega/(2 pi y))^2)dy
+  = A log(1+(omega/(2 pi A))^2)
+          +(omega/pi) arctan(2 pi A/omega).                             (6)
+
+In the mesh limit b_j->(2 pi j/P)^2 for retained j and u->omega^2.
+Any discretization changes in the omitted labels cause at most
+O_s,A,omega(log(2+P))/P in the rate. The displayed Riemann sum
+converges since its logarithmic singularity at y=0 is integrable
+(the first delta P terms are controlled by a Stirling bound and
+then delta is sent to zero). The strictly increasing function h_A
+is positive on omega>0, starts at zero, and tends to omega/2 as
+A tends to infinity at fixed omega. Keeping only a fixed NUMBER
+of modes as P grows yields zero exponential rate.
+
+Thus an actual ordered upper bound
+
+ limsup_(P->infinity) limsup_(a->0)
+       P^(-1)log [M_(I union J)/M_I] <= -h_A(m)                         (7)
+
+would force the normalized fraction (5) to zero on every compact
+subinterval of (0,m). For an admitted family whose normalized
+positive-difference heat Grams converge to the continuum source
+measures, this excludes that interval for each such source. A Clay
+gap also needs these vectors to generate the centered physical space
+with the same m (or an independent argument transmitting their
+exclusion to all states). One adjoint smearing alone is insufficient.
+
+The Wilson transfer and local pressure derivatives prove (1)-(6).
+They yield M_(I union J)/M_I<=1; they do not supply (7). An analytic
+or numerical cancellation of large individual susceptibilities must
+be controlled in the positive combinations themselves. No uniform
+mass gap or exponential temporal clustering is established here.
+
+5. An exact lower-edge test without exponential finite-period convergence
+
+The condition (7) along a single sequence of periods need not be
+necessary: very small finite-period weight can decay with P at an
+unknown rate. An independent physical test duration T gives an exact
+limiting identity for a source when its normalized positive heat
+measures exp(-2s omega)dmu_+/G_s actually converge weakly in the
+ordered mesh-then-period limits. Use probability measures on
+[0,infinity); a possible atom at zero can be included in this limit.
+Assume its limit nu assigns some positive mass to (0,infinity).
+
+Choose the two auxiliary physical angular frequencies to converge to
+fixed distinct numbers v',v''>0 as P grows. Nearest available modes
+suffice. At fixed finite T take m=1,...,floor(AT), and add the modes
+nearest to m P/T, avoiding the baseline and already used modes. For
+P sufficiently large at this fixed T their index shifts stay bounded:
+the baseline's consecutive indices are separated by order P/S and
+the requested consecutive indices by order P/T. Ambiguous rounding of
+the baseline can be resolved on mesh subsequences, with the same final
+limit as P grows. The actual four-torus period need not divide T.
+
+On compact positive-energy intervals the ratio W_I/exp(-2s omega)
+converges uniformly in the same ordered limits to
+
+ w_s(omega)=exp(2s omega) 2 omega [2s omega/sinh(2s omega)]
+                * (v')^2/(omega^2+(v')^2) * (v'')^2/(omega^2+(v'')^2).
+
+For each fixed m the baseline frequency tends to 2 pi m/(4s):
+the floor error is <=2 pi/P, up to the vanishing dispersion error.
+Truncate the product at any fixed m_0; the remainder's log on a
+compact interval has absolute value <=C sum_(m>m_0) m^(-2), as in
+section 3. The limiting infinite product is (2s omega)/sinh(2s omega)
+by the exact shorter-period formula and its mesh limit. The bound
+(4) controls the full ratio at large energies. Its proof also gives
+W_I/exp(-2s omega)<=C omega for 0<omega<=1, uniformly for large P.
+Tightness of the assumed convergent normalized heat probabilities
+therefore identifies all tested limits, including at zero. Define the
+probability dnu_base=w_s dnu / int w_s dnu with w_s(0)=0. Its lower
+edge is m_F=inf supp(nu restricted to positive energies), counting
+zero as the edge if positive energies accumulate there.
+
+For fixed T, the ordered limit R(T) of the two-pressure ratio in
+(5), with these added modes, equals
+
+ R(T)=int product_(m=1)^floor(AT) [1+(T omega/(2 pi m))^2]^(-1)
+               dnu_base(omega).
+
+The normalization is its own measured baseline in precisely the
+same positive thermal law. At every fixed omega, the negative log
+of the product divided by T tends to h_A(omega). The integrand
+decreases in omega, hence R(T) is at most the product evaluated at
+m_F, and at least its value at m_F+epsilon times the nonzero
+nu_base mass up to m_F+epsilon. Sending epsilon to zero proves
+
+                   lim_(T->infinity) -log R(T)/T=h_A(m_F).             (8)
+
+Thus a measured or proved exponential rate for these ordered
+pressure ratios identifies the lower edge of this source at its
+positive physical heat normalization. Only the ADDED modes lie in
+a fixed physical frequency window up to 2 pi A; the baseline heat
+measurement uses further frequencies. Convergence of raw bare
+spatial smearings to nonzero physical source measures is not implied
+by their finite-cutoff pressure identities.

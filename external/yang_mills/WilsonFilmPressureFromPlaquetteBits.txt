@@ -1,0 +1,308 @@
+Strict thermal pressure loss in a finite-thickness SU(2) Wilson film
+
+18 November 2026. Analytical result for the original finite Wilson transfer.
+
+1. Statement and constants
+
+Let K be the physical time transfer at isotropic Wilson coupling beta>0 on
+a finite cubic spatial lattice with periodic or open sides. Use the full
+site gauge-invariant sector, let lambda be its Perron eigenvalue and write
+Z_n=Tr_phys K^n for an integer period n>=1. Let m denote the size of any
+collection of spatial elementary plaquettes with disjoint edge sets. Then
+
+ log(Z_n/lambda^n) >= (m/32) eta^(2 ceil(n/2)),                     (1)
+ 2 log Z_n - log Z_(2n) >= (m/32) eta^(2 ceil(n/2)),                (2)
+
+where eta depends only on beta. In particular m=N floor(N/2)^2 is available
+on a periodic N^3 spatial lattice of side N>=5. Take xy squares anchored
+at even x,y in 0,...,2 floor(N/2)-2 and at every z. The same packing on a
+strip of w open x layers and periodic transverse sides N uses yz squares
+at all w layers and gives m=w floor(N/2)^2. All statements below use
+normalized Haar probability measure on every link.
+
+Put s(g)=Tr(g)/2, z=int exp(beta s(g)) dg, L=exp(beta)/z,
+a=I_2(beta)/I_1(beta), q=a^4, eps=2/(1+exp(12 beta)), and take
+
+      eta=q [eps exp(-10 beta) 8/(3 pi)]^2 / L^4.                    (3)
+
+Here 0<eta<1 for every beta>0. At beta=0 the transfer has rank one and
+the left sides of (1) and (2) vanish. The estimates are invariant under
+scalar renormalization of the transfer.
+
+2. A uniform one-step test for each conditioned plaquette sign
+
+At a spatial cut, let dU be product Haar. In temporal gauge use K0=M C M,
+where M(U)=exp((beta/2) sum_p s(U_p)) and C is the product of independent
+single-link convolutions by c(u,v)=exp(beta s(uv^-1))/z. The gauge-averaging
+orthogonal projection Q commutes with K0. The physical transfer is the
+restriction of K0 to invariant functions, equivalently Q K0 extended by
+zero on their orthogonal complement. Explicit temporal-link integration
+gives this gauge average. Powers of either normalization differ only by
+the corresponding scalar powers in the torus integrals. The continuous
+strictly positive kernel of K0 on a compact product has a simple top
+eigenvalue with a strictly positive normalized eigenfunction h. Gauge
+invariance and uniqueness give Qh=h. Thus K0 h=lambda h, int h^2=1.
+The physical Perron probability law is pi(dU)=h(U)^2 dU.
+
+Vary one spatial link while holding all the others fixed. At most four
+spatial plaquettes change. The ratio of M values is at most exp(4 beta).
+One factor of the product convolution kernel changes by a ratio at most
+exp(2 beta). Applying the positive integral equation for h in its first
+argument bounds the ratio of h values by exp(6 beta). Write w=Mh. Its
+one-link ratio is at most exp(10 beta). All three comparisons hold in
+either direction. They are independent of the volume and of the vacuum
+normalization lambda.
+
+Order the m selected plaquettes. Write F_j=sgn(chi_j), chi_j=Tr U_(p_j),
+g_j=E_pi(F_j | F_1,...,F_(j-1)), and f_j=F_j-g_j. The zero set of chi_j
+has Haar measure zero. A center flip of any one link of p_j reverses F_j
+and preserves every earlier bit. It preserves Haar and changes the pi
+density by a factor at most exp(12 beta). Each conditional sign probability
+is at least 1/(1+exp(12 beta)). Consequently |g_j|<=1-eps, |f_j|<=2, and
+v_j=int f_j^2 dpi=E_pi(1-g_j^2)<=1. These functions are gauge invariant.
+
+On the four links of p_j, the product convolution C_p is positive and
+
+                     C_p >= q |chi_j><chi_j|.                         (4)
+
+Indeed the normalized single-link Wilson multipliers in the SU(2)
+irrep of dimension d are I_d(beta)/I_1(beta)>0. This follows by integrating
+exp(beta cos theta) against sin(d theta)sin(theta) in the SU(2) Weyl
+formula and using I_(d-1)-I_(d+1)=(2d/beta)I_d. The four fundamental
+matrix entries, including entries from inverse links, give eigenvalue q.
+The loop character has Haar norm one since integrating a single selected
+link gives the entire holonomy Haar law. This proves (4). The exterior
+convolution C_e is both positive as an operator and pointwise nonnegative
+as an integral kernel.
+
+For exterior links x and plaquette links u put
+
+          b(x)=int w(x,u) du,  d(x)=int chi_j w(x,u) f_j(x,u) du.
+
+Pointwise chi_j f_j>=eps |chi_j|. Condition on the other three links and
+use the one-link ratio for w. The weighted mean of |chi_j| is at least
+exp(-10 beta) times its Haar mean. The latter is 8/(3 pi) by integrating
+2|cos theta| against (2/pi)sin^2(theta) dtheta. Hence d>=k b pointwise,
+k=eps exp(-10 beta)8/(3 pi). Normalize the stationary Markov operator as
+P f=h^-1 (Q K0)(hf)/lambda in L^2(pi). Its physical spectrum lies in
+[0,1]. All inner products below are real. Tensoring (4) with C_e and
+using its nonnegative kernel gives
+
+ lambda <f_j,P f_j>_pi = <w f_j,C(w f_j)> >= q <d,C_e d>
+                         >= q k^2 <b,C_e b>.
+
+The four-link kernel is everywhere at most L^4 and w is positive, so
+lambda=<w,Cw><=L^4 <b,C_e b>. Thus <f_j,P f_j>_pi>=eta. For integer r>=1,
+spectral Jensen with the spectral measure of f_j normalized by v_j yields
+
+          <f_j,P^r f_j>_pi >= <f_j,P f_j>_pi^r v_j^(1-r) >= eta^r.   (5)
+
+In particular v_j>0. Positivity in (4) is needed for the original Wilson
+bilinear form. Positivity of the exterior kernel enters separately after
+the signed inside integral has been bounded pointwise.
+
+3. Independent-cut martingale and the actual physical trace
+
+For two independent cuts X,Y of law pi define S=sum_j f_j(X)f_j(Y).
+Under pi x pi the summands are martingale differences for the filtration
+of both bit prefixes. Indeed their conditional expectation factors into
+two conditional expectations of centered bits. Each summand belongs to
+[-4,4]. Its conditional exponential moment is at most cosh(4t) by the
+secant inequality, and cosh(4t)<=exp(8t^2). Iteration gives
+
+                  E_ind exp(t S) <= exp(8 m t^2).                    (6)
+
+For the physical r-step joint cut law J, the pi x pi density is
+
+       D(x,y)=(Q K0)^r(x,y) / [lambda^r h(x)h(y)].
+
+The gauge average makes this a nonnegative kernel with pi marginals
+after the displayed normalization. Squaring and integrating cancels h:
+
+     E_ind D^2 = ||(Q K0/lambda)^r||_HS^2 = Z_(2r)/lambda^(2r).
+
+This step eliminates non-gauge-invariant states exactly. Formula (5)
+gives E_J S>=m eta^r. For t>=0 Jensen followed by Cauchy-Schwarz gives
+
+  2t m eta^r <= log E_ind D^2 + log E_ind exp(2t S)
+             <= log[Z_(2r)/lambda^(2r)] + 32 m t^2.
+
+Taking t=eta^r/32 proves the first bound for even n=2r. The normalized
+eigenvalues lie in [0,1], so the bound for odd n follows by taking
+r=ceil(n/2). Every trace here is finite: the Wilson convolution has
+summable positive single-link character coefficients at beta>0, there
+are finitely many links, M is bounded, and Q is an orthogonal projection.
+Finally rho_n=K^n/Z_n has trace one. The bound
+Tr rho_n^2<=||rho_n||_op=lambda^n/Z_n proves (2).
+
+4. Spatial folding of a reflection twist
+
+Let R(n)=Z_tw(n)/Z_n on the periodic N^3 spatial torus. Glue the final
+time cut to the initial one by the x-reflection, using the corresponding
+inverse whenever it reverses an oriented link. The twisted Wilson
+integral is positive, and 0<R(n)<=1 by the trace of the unitary
+involution against the positive transfer. For even N and the bond
+reflection x -> N-1-x, sever the x-links between the two length-N/2
+spatial strips at both interfaces. Delete every action term using those
+links at any time. They cross one of two spatial interfaces, and there
+are at most 6 n N^2 deleted plaquettes, including the temporal seam.
+In the raw normalization exp[-beta(1-s(U_p))], each deleted factor
+lies in [exp(-2 beta),1]. The freed link variables integrate to one.
+The ordinary cut integral consists of two independent open strips of
+period n. The twisted cut integral is a single open strip of period 2n.
+Relabeling the second strip by the reflection identifies the links and
+the Haar measures, and applying the reflection twice closes the doubled
+period. Therefore, writing Z^o for the raw partition functions of one
+open strip and delta_o,delta_tw for deletion costs in [0,12 beta n N^2],
+
+ log R(n) = log Z^o_(2n) - 2 log Z^o_n + delta_o - delta_tw.
+
+For the site reflection x -> -x, discard all plaquettes touching fixed
+x layers as well as those crossing the two interfaces separating the
+remaining exchanged strips. There are at most two fixed layers and one
+additional bond interface, depending on parity. Each layer meets O(N^2 n)
+plaquettes. The free variables integrate to one and the two exchanged
+strips have width w=N/2+O(1). This yields, for both reflection choices,
+
+ log R(n) <= -(w/32) floor(N/2)^2 eta^(2 ceil(n/2)) + C beta n N^2.  (7)
+
+Here C is numerical. The normalization of raw strip integrals multiplies
+Z^o_n by a scalar to the power n, which cancels from their ratio. In
+particular, at each fixed beta>0 and finite lattice n, the twisted ratio
+vanishes exponentially in the spatial volume as N grows. The reflection-
+even and reflection-odd thermal weights, (1+R)/2 and (1-R)/2, each tend
+to one half. Strict positivity of the finite film pressure loss holds
+at arbitrary positive coupling without a uniqueness assumption about
+infinite-volume Gibbs phases.
+
+For fixed beta this remains effective at n<=k log N whenever
+k |log eta|<1. More generally (7) gives suppression when the leading
+volume term dominates the interface term. The mesh-first physical limit
+at fixed spatial period P and temporal period s has N=P/a_mesh and
+n approximately s/a_mesh. In this regime the explicit eta^(2 ceil(n/2))
+from (3) cannot control the interface cost; in particular beta grows on
+the Wilson running path. The fixed-film conclusion establishes neither
+the needed physical twist suppression nor a continuum mass gap.
+
+5. A one-step constant uniform up to arbitrarily weak coupling
+
+For beta>=1, (1), (2), and (7) also hold with a single numerical
+eta_*>0 independent of beta. The tests used to establish this assertion
+depend on beta. This additional estimate permits a growing lattice period
+on the running sequence. The proof follows.
+
+Write theta(g)=arccos(s(g)). Fix a sufficiently large numerical K_* and
+let d=ceil(K_* sqrt(1+beta)). On a plaquette holonomy use the bounded
+function S=cos(d theta) and the bit F=sgn S. We need two uniform facts.
+
+(a) The one-link conditional expectations obey |E F|<=1/2 under pi,
+and E |S|>=1/4 in the two-cut positive measure of density proportional
+to w(U) C(U,V) w(V). In each statement hold all other links fixed and
+vary any one link of the plaquette, on the relevant cut.
+
+To see this, identify SU(2) with the unit sphere in R^4. Each Wilson
+factor containing a specified link has exponent linear in that unit
+quaternion. The integral equation for h, keeping that one lower link
+free, gives a positive mixture of exp(v.g) with |v|<=3 beta. There are
+at most four half-weight spatial plaquettes and one kinetic factor.
+Products of two such mixtures add their concentration bounds. Hence
+the one-link pi law is a mixture of normalized exp(v.g) laws with
+|v|<=6 beta. In w one has |v|<=5 beta, and the kernel C(U,V) adds at
+most beta when the opposite cut is fixed. Multiplication by the fixed
+other links, and inversion, act isometrically on S^3, so the same
+statements hold for the conditional law of the plaquette holonomy.
+
+For a normalized exp(v.g) law with tau=|v|, the Haar-radial angle theta
+around 1 has a density p(theta) vanishing at 0 and pi. Uniformly in the
+direction of v, its total variation is at most C sqrt(1+tau). Indeed the
+derivative of the Haar radial factor contributes at most 2 E|cot theta|.
+The derivative of the exponential contributes at most tau E sin(alpha),
+where alpha is the angle from v's direction. A unit tangent derivative
+of (v.g)/tau is bounded by sin(alpha). For tau=0 omit this term. The
+normalizer of exp(tau cos alpha) is comparable within numerical factors
+to exp(tau)(1+tau)^(-3/2): integrate the lower bound on the cap of radius
+(1+tau)^(-1/2), and use 1-cos alpha>=2 alpha^2/pi^2 for the upper bound.
+The same upper integral with sin(alpha)<=alpha gives
+tau E sin(alpha)<=C sqrt(1+tau). The density relative to Haar is bounded
+by C(1+tau)^(3/2). In the two caps theta<r and pi-theta<r, Haar integral
+of |cot theta| is O(r^2). Outside them |cot theta|<=C/r. The choice
+r=(1+tau)^(-1/2) establishes the asserted variation bound.
+
+The mean-zero periodic functions sgn(cos y) and |cos y|-2/pi have
+bounded primitives. Integration by parts against p gives error at most
+C sqrt(1+tau)/d for either expectation at y=d theta. Choosing K_* large
+enough proves (a), including mixtures. Conditional expectation onto the
+previous disjoint bit prefix preserves the bound on |E F|. Thus with
+f=F-g, g=E_pi(F | previous bits), one has S f>=|S|/2 pointwise.
+
+(b) On the four links of one plaquette write C_(b,p) for the product
+of their normalized kinetic convolutions at coupling b. Multiplication
+by the real function S is denoted M_S. There exists c_*>0 such that
+for beta>=1 and the above d,
+
+                 C_(beta,p) >= c_* M_S C_(beta/8,p) M_S.             (8)
+
+Here is a verification of the uniformity in all representation labels.
+Write rho_k(b)=I_k(b)/I_1(b) for the multiplier of the dimension-k irrep.
+For any fixed D_0, all integers k>=1 and 0<=D<=D_0 sqrt(beta), one has
+
+                  rho_k(beta/8) <= C_(D_0) rho_(k+D)(beta).           (9)
+
+Put r_j=I_(j+1)/I_j. The integral representation of I_j(b)/b^j as a
+constant times int_(-1)^1 exp(bx)(1-x^2)^(j-1/2) dx, together with
+I'_j=I_(j+1)+(j/b) I_j, gives r'_j=Var(x)>0. The Bessel differential
+equation gives r'_j=1-r_j^2-(2j+1)r_j/b. Consequently
+
+   r_j(b) < exp[-arsinh((j+1/2)/b)] <= (1+(j+1/2)/b)^(-1).
+
+The recurrence 1/r_j=2(j+1)/b+r_(j+1) then gives
+r_j(b)>=(1+2(j+1)/b)^(-1). For j>=1 this bounds r_j(beta/8)/r_j(beta)
+by (1+4j/beta)/(1+8j/beta). Multiplying these bounds up to k-1 gives
+
+  log[rho_k(beta/8)/rho_k(beta)] <= -c min(k^2/beta,k)  for k>=2.
+
+For example bound the log of each ratio above by -c min(j/beta,1) and
+retain the last half of the indices, adjusting c at k=2. Shifting the
+denominator label by D costs at most D log(1+2(k+D)/beta). For k<=beta
+this is <=C_(D_0)(1+k/sqrt(beta)), absorbed up to a constant by the
+quadratic negative bound. For k>=beta it is <=C_(D_0) sqrt(k), using
+log(1+x)<=2 sqrt(x), and is absorbed by the linear negative bound.
+The same shift cost at k=1 is uniformly bounded. This proves (9).
+
+The identity S=(chi_(d+1)-chi_(d-1))/2, with characters indexed by
+dimension, places its degree at most d on each of the four links.
+SU(2) tensor products show that pointwise multiplication by S shifts
+each of the four Peter-Weyl dimension labels by at most d. Its ordinary
+L^2 operator norm is at most one. Divide the positive integer labels
+into consecutive blocks of length d in each coordinate. An output block
+can receive contributions from at most 3^4 neighboring input blocks and
+the same multiplicity holds in the reverse direction. For each such
+pair, (9) and the decrease of rho in its index bound the maximum output
+weight of C_(beta/8,p) by a constant times the minimum input weight of
+C_(beta,p). Use (9) in all four coordinates with D<=2d. Within each
+output block apply Cauchy-Schwarz to its at most 3^4 input components,
+using the unweighted norm bound on M_S. Sum over all output blocks.
+This gives ||C_(beta/8,p)^(1/2) M_S phi||^2 <= C ||C_(beta,p)^(1/2) phi||^2,
+which is (8).
+
+Finally c_(beta/8)(u,v)>=c_0 c_beta(u,v) pointwise, uniformly in beta>=1.
+The ratio is smallest at u=v and equals z(beta)exp(-7 beta/8)/z(beta/8)
+there. The normalizer estimates from (a) give a positive uniform lower
+bound. Tensor (8) with C_e, apply it to w f and use S f>=|S|/2 on both
+cuts. The nonnegative kernels now allow comparison with the original
+positive double measure w(U) C(U,V) w(V) of mass lambda. Under that
+normalized measure E|S(U)S(V)|>=1/16 by applying (a) first on a single
+U link with V held fixed and then on a V link. We obtain
+
+                 <f,P f>_pi >= c_* c_0^4/64 =: eta_*>0.               (10)
+
+Reduce eta_* if needed so that it is <1. The spectral Jensen, independent
+martingale and trace arguments of section 3 now give (1), (2), and (7)
+with this constant throughout beta>=1. They use no regularity of the
+sign bits. If beta=O(log N) and beta>=1, (7) gives exponential suppression
+in a positive power of N for every n<=k log N with k|log eta_*|<1.
+Indeed the negative term has order at least N^(3-k|log eta_*|), while
+the surface cost is O(N^2(log N)^2). This statement refers to growing
+numbers of lattice time steps. The corresponding times a_mesh log N
+still vanish when N=P/a_mesh at fixed P. The proof gives no estimate
+at the physical times used in the continuum mass-gap criterion.

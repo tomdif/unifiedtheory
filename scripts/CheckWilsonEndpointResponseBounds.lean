@@ -1,0 +1,19 @@
+import UnifiedTheory.Audit.WilsonEndpointResponseBounds
+
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.paired_trace
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.paired_trace_sum
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.cell_load
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.primary_weight
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.anchor_separation
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.cells_power
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.block_ratio
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.endpoint_ratio
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.rotation_deficit
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.cofactor_bound
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.cofactor_jensen
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.plane_pair
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.average_pair
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.average_cofactor
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.incompatible_pair
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.incompatible_cofactor
+#print axioms UnifiedTheory.Audit.WilsonEndpointResponseBounds.response_floor

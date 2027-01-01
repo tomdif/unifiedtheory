@@ -1,0 +1,24 @@
+import UnifiedTheory.Audit.WilsonOneStepSignRecord
+
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.sign_pair
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.product_channel
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.quaternion_scalar
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.matching_rate
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.kinetic_price
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.agreement_saving
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.no_mark_cancellation
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.label_split
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.uniform_demand
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.supply_exponent
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.supply_margin
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.slot_count
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.union_exponent
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.side_lengths
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.symmetric_lengths
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.weighted_product_ceiling
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.gram_term
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.root_variation
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.trace_target
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.remaining_cost
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.thin_shapes
+#print axioms UnifiedTheory.Audit.WilsonOneStepSignRecord.thin_rates

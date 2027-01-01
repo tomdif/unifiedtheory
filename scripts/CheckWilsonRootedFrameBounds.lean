@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonRootedFrameBounds
+
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.visit_squares
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.visit_decay
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.reciprocal_telescope
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.common_target
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.step_summation
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.spatial_cost
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.shell_cost
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.two_radius_split
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.four_costs
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.largest_gain
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.frame_cost_exponent
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.positive_slack
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.radial_norm
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.charge_cost
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.adding_intervals
+#print axioms UnifiedTheory.Audit.WilsonRootedFrameBounds.selected_limit

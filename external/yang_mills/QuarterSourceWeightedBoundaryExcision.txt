@@ -1,0 +1,198 @@
+FOUR-COPY SOURCE BOUNDS PAY ACTUAL TWO-BOUNDARY COLLAR EXCISION
+2026-11-17. Analytical derivation, not a Lean certificate.
+
+STATUS
+The continuum Yang--Mills mass gap remains UNPROVED. This note supplies
+a source-weighted excision estimate in the ORIGINAL finite-period
+two-boundary norm, for the admitted fixed calibrated source core. It
+does not assume a stationary Perron limit, a physical L4 bound, purity
+decay, or a mass gap. A boundary separated from the source by a fixed
+fraction of the period has a uniform probability exponent. For a fixed
+physical source close to the other reflection boundary, that boundary's
+exponent generally decreases with period; the mesh-first limit still
+pays it at each fixed period. Moving the source with the period is NOT
+used to identify the original continuum state.
+
+The construction is granted. The input is the analytical four-copy
+source theorem in ReplicaQuarterSourceRecovery.txt, not a new check of
+the upstream construction. This extension was derived by the parent.
+
+1. EXACT SOURCE AND PERIOD GEOMETRY
+
+The actual isotropic Wilson torus has temporal circumference 4r fine
+steps, transfer K, Perron eigenvalue lambda0, and T=K/lambda0. Thus
+0<=T<=I and Z=Tr(T^(4r)). Keep the same spatial torus and bare coupling.
+
+B_F is the COMPLETE calibrated source kernel for an r-step quarter,
+with the original temporal-link words, terminal inverse, coefficients,
+and smearing weights. The admitted sources are the fixed separated
+words and compact separated smearings in ReplicaQuarterSourceRecovery.
+That note proves, uniformly eventually in mesh and in sufficiently
+large ORIGINAL periods,
+
+            ||B_F||_4 <=D_F Z^(1/4),                    (1)
+
+where D_F is independent of mesh and period. This is an original
+four-reflected-copy expectation, not a coincident Euclidean L4 norm.
+
+Place this quarter inside the positive half with k empty steps on its
+left and r-k on its right. For integer 1<=k<=r-1 the actual source
+half-kernel is
+
+                 A_F=T^k B_F T^(r-k).                  (2)
+
+Its complete OS norm is ||A_F||HS/sqrt(Z), equivalently the norm of
+A_F(x,y)/T^(2r)(x,y) in the exact boundary measure nu_L. Fixed physical
+sources with a strict positive-time margin permit some positive integer
+buffer at the nearby boundary. Its physical length must remain within
+that actual margin. If BOTH buffers are a fixed fraction of the period,
+the source placement itself will in general depend on the period.
+Integer k=floor(r/2) describes this centered-placement variant, including
+odd r; it does not represent an arbitrary fixed continuum source.
+
+2. A WEIGHTED SCHATTEN HEAT ESTIMATE
+
+Let chi be multiplication by a measurable gauge-invariant function
+0<=chi<=1 on an actual spatial slice. Suppose it vanishes outside B.
+Define its ORIGINAL periodic probability
+
+                  p_B=Tr(1_B T^(4r))/Z.                 (3)
+
+For d>0 and p=4r/d>=2, the Araki--Lieb--Thirring inequality gives
+
+ ||chi T^d||_p^p
+ =Tr[(T^d chi^2 T^d)^(p/2)]
+ <=Tr[chi^p T^(dp)]
+ <=Z p_B.                                               (4)
+
+The same bound holds for T^d chi by taking adjoints. Noncommutativity
+is retained. The ordinary powers d used for physical insertions below
+are integers; fractional p is solely a Schatten exponent.
+
+Primary reference for the trace inequality and its direction:
+K. M. R. Audenaert, On the Araki-Lieb-Thirring inequality,
+Theorem 1, https://arxiv.org/pdf/math/0701129 .
+
+A direct proof of the needed specialization is also available by
+Schatten interpolation. With q=p/2, the analytic family
+F(z)=chi^(qz) T^((dp/2)z) has operator norm at most one on Re z=0;
+its HS norm on Re z=1 is ||chi^q T^(dp/2)||2. Interpolate at z=1/q.
+Regularizing zero eigenvalues and finite-rank approximation give (4)
+in the trace ideals here. This confirms the direction independently
+of treating a positive matrix product as commuting.
+
+3. BOTH ACTUAL REFLECTION BOUNDARIES
+
+Apply Schatten Holder to chi T^k, B_F, and T^(r-k), with exponents
+4r/k, 4, 4r/(r-k). Their reciprocals sum to 1/2. Equations (1),(4)
+and ||T^(r-k)||_(4r/(r-k))=Z^((r-k)/(4r)) give
+
+           ||chi A_F||HS/sqrt(Z)<=D_F p_B^(k/(4r)).      (5)
+
+On the right boundary the same argument gives
+
+           ||A_F chi||HS/sqrt(Z)<=D_F p_B^((r-k)/(4r)).  (6)
+
+Every Z power cancels exactly. No shorter-cylinder partition, inverse
+vacuum density, or altered exterior marginal enters either inequality.
+The multipliers act directly on complete source kernels, so OS-null
+sources remain null under these boundary multiplications.
+
+For k=floor(r/2), r>=2, both exponents in (5)-(6) are at least 1/12;
+as r grows they approach 1/8. The corresponding squared-norm exponent
+is at least 1/6. These are uniform period bounds for THAT placement.
+For a fixed source with nearby physical margin delta and physical period
+P=4ar, the nearby-boundary exponent is of order delta/P. The far-boundary
+exponent stays bounded below. Taking the mesh limit first still makes
+both errors vanish whenever p_B tends to zero at each fixed P.
+
+If chi_L,chi_R are bad multipliers at the two boundaries, then
+
+ ||A_F-(1-chi_L)A_F(1-chi_R)||HS/sqrt(Z)
+ <=D_F[p_L^(k/(4r))+p_R^((r-k)/(4r))].                  (7)
+
+The second term uses that multiplication by 1-chi_L is an operator
+contraction. A square-partition good multiplier can be treated in the
+same way using 1-chi_good<=chi_bad when chi_good^2+chi_bad^2=1.
+
+4. SPATIAL MULTIPLIERS INSIDE THE SOURCE-FREE BUFFERS
+
+For one insertion inside the left empty buffer write u+v=k and
+
+              A_bad=T^u chi T^v B_F T^(r-k).
+
+If v>=u, pair chi with T^v in (4); if u>v, pair it with T^u.
+Use ordinary Schatten Holder for all remaining heat factors and B_F.
+Their exponents are 4r divided by their respective heat lengths,
+with exponent4 for B_F. Zero heat lengths mean operator exponent
+infinity. The reciprocal sum is again1/2. This proves
+
+ ||A_bad||HS/sqrt(Z)
+             <=D_F p_B^(max(u,v)/(4r)).                 (8)
+
+There is an identical right-buffer formula with u+v=r-k. Since the
+larger adjacent empty length is at least half the whole buffer, the
+probability exponent is at least1/24 for centered placement, r>=2.
+Thus insertion anywhere in either empty buffer in that placement is
+paid with a uniform exponent. For fixed sources use their actual buffer
+lengths instead; a nearby fixed physical buffer has a period-dependent
+exponent, just as in section3.
+
+Equation (8) concerns ONE spatial multiplication insertion, or a finite
+linear sum paid by the triangle inequality. It is not a free estimate
+for an arbitrary product of time-dependent bad-history indicators or
+for a signed forced-gas expression. In particular an attempted
+telescoping of many restrictions must control its altered kernels and
+count every term; they are not silently replaced by the unmodified
+kernel in (8). Temporal-plaquette events are not single-slice
+multipliers and require their own original-kernel estimate.
+
+5. AVAILABLE ORIGINAL-LAW PROBABILITIES
+
+For a fixed collection of q original spatial plaquettes and threshold
+theta>0, the full original Wilson law has the elementary bound
+
+ p_B<=min{1, 2q(log beta+c)/[beta theta^2]},
+                        c=(2/3)log12+8.                 (9)
+
+This follows from its product-Haar cap partition lower bound, concavity
+of -log Z, isotropic symmetry, and Markov's inequality; all temporal
+links remain integrated. The complete proof and original source-law
+scope are in PaidSourceCollarExcision.txt, section2. It is uniform in
+the original physical period and does not require a Perron-limit law.
+
+For fixed q, (9) tends to zero at fixed positive theta. Along the actual
+shrinking threshold theta=b^(-1/2)M(b), M(b)=exp((log log b)^2), with
+b/2<=beta<=2b, it is at most Cq(log b+C')/M(b)^2, also tending to zero.
+All face counts, including crossing faces, must be included in q.
+
+Substitution in (5)-(8) proves source-weighted excision for these fixed
+geometries, in the original two-boundary norm, without a new L4 source
+assumption. The fixed-fine-cell reflection argument in
+ChessboardCollarClusters.txt can supply a stronger exponential-in-beta
+probability for its explicitly eligible internal-cell energy events.
+That argument's cell side and filling constants remain present.
+
+If geometry grows with the stage, its q and filling constants must be
+paid by the actual calendar. PaidSourceCollarExcision.txt describes an
+existence construction for a NEW funded Run with such a request; this
+note does not retroactively impose that request on an existing Run or
+identify continuum limits from different Runs.
+
+6. EXACT LIMITATION AND NEXT REQUIRED ESTIMATE
+
+This result removes an L4-assumption obstacle for the specified fixed
+calibrated source kernels and spatial multipliers separated from their
+insertions in the ordered mesh-first limit. Its exponents depend on
+actual temporal buffer fractions, rather than the total number K of
+four-dimensional chessboard cells. Only the far-boundary fraction is
+automatically uniform in period for an arbitrary fixed physical source.
+Period-dependent central placement must not be substituted for a fixed
+continuum source: it can add an arbitrarily long physical heat evolution.
+
+It does not prove an operator norm on all continuum energy-band vectors,
+recover a complete actual RG observation, control arbitrary forced-ratio
+sources, or identify a local conditional sweep with physical heat.
+Nor does it bound covariance of conditional means when the actual
+exterior is averaged. Those remaining terms cannot be discarded using
+(5). Uniform physical-time exponential decay remains unproved.

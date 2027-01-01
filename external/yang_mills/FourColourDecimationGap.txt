@@ -1,0 +1,271 @@
+FOUR-COLOUR DECIMATION AND A LARGER AUXILIARY GAP WINDOW
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical proof with finite diagnostics; no Lean verification.
+
+FOLLOW-UP: SharpStarMarginalCurvature.txt proves the whole-star bound
+Hess(|sum six three-link staples|^2/2)<=18I. It improves the marginal
+constant45 below to27, hence extends the positive auxiliary window
+to beta<sqrt(14/135)~0.322030594. The partition, conditional score and
+four-class lifting proved here are unchanged. The present estimates
+remain valid but are superseded by that sharper curvature constant.
+Neither note proves a physical continuum mass gap.
+
+RESULT
+For the actual4D SU2 Wilson law on any periodic rectangular lattice
+with all four side lengths even and at least4, use unit-S3 link
+metric, V=sum_p (1/2)Tr U_p, and mu_beta proportional to exp(beta V).
+Let alpha_GI(beta) be the gap of the auxiliary gradient generator
+A=-Delta-beta grad V.grad on gauge-invariant, centered functions.
+Define
+
+ kappa(beta)=14/5-45beta^2,
+ T(beta)=3+kappa(beta)+27beta^2=29/5-18beta^2.
+
+Then, uniformly in lattice volume, for
+
+ 0<=beta<sqrt(14)/15 = approximately0.249443826,
+
+ alpha_GI(beta)>=
+ 12kappa(beta)/[kappa(beta)+9(1+sqrt(3)beta)^2] >0.     (1)
+
+This extends the previous positive window ending near0.209143657
+from RefinedMixedWardGap.txt. Bounds already stronger at individual
+couplings remain available. It is still a strong-coupling auxiliary
+result: it does not reach arbitrary beta, cross the physical RG
+frontier, or prove the continuum Hamiltonian mass gap.
+
+The key difference from BoundarySkeletonDecimation.txt is the
+partition. Here every plaquette contains exactly ONE integrated
+link, so no untouched bare plaquette term survives the integration.
+The remaining law is kept exactly, including all generated loops.
+
+1. AN EXPLICIT FOUR-COLOUR PARTITION
+Identify the four direction labels a_0,a_1,a_2,a_3 with all four
+vectors in F_2^2, in the order00,01,10,11. Let B be the linear map
+
+ B(00)=00, B(01)=10, B(10)=11, B(11)=01.
+
+It obeys B^2+B+I=0; both B and B+I are invertible. For a vertex x
+put p(x)=sum_nu x_nu mod2 and s(x)=sum_nu a_nu x_nu in F_2^2.
+Colour the positive link e=(x,mu) by
+
+ c(x,mu)=B a_mu+p(x)a_mu+s(x).                        (2)
+
+Even side lengths make this periodic. Along its own direction the
+colour is unchanged: the changes in p a_mu and s cancel. At each
+vertex the four outgoing directions have distinct colours because
+B+pI is invertible; the incoming link in each direction has that
+same colour. Thus removing any one colour deletes precisely TWO
+collinear incident links per vertex, leaving a degree6 graph.
+
+For a mu-nu plaquette set d=a_mu+a_nu!=0. Its four colours are
+c_mu,c_nu,c_mu+d,c_nu+d, and
+c_mu+c_nu=(B+pI)d is neither0 nor d. They are therefore all four
+elements of F_2^2. In particular, each colour class has exactly one
+link per plaquette. Fix one class I for integration and let S=I^c.
+Every class has one outgoing link per vertex and one quarter of all
+links. No two I-links occur in a common plaquette.
+
+2. THE EXACT MARGINAL HAS NO LEFTOVER BARE PLAQUETTE
+Write q_i for an integrated link. Its six unit exterior staples
+u_(i,a), a=1,...,6, depend only on retained links. Put
+
+ W_i=sum_a u_(i,a), w_i=|W_i|,
+ z(k)=integral_(S3) exp(kq_0)dq=2 I_1(k)/k, z(0)=1.
+
+Since each plaquette has exactly one I-link,
+
+ V=sum_(i in I) q_i.W_i,
+ mu(dx,ds)=bar_mu(ds) product_(i in I)nu_(i,s)(dq_i),
+ bar_mu(ds) proportional to exp(Hbar(s)) ds,
+ Hbar(s)=sum_(i in I) log z(beta w_i(s)).              (3)
+
+Each conditional is the actual tilted-S3 law. All plaquettes are
+included; no reference product measure replaces their interaction.
+The function log z(beta|W|) is smooth at W=0. The marginal and
+conditional averaging respect the gauge action.
+
+3. A VOLUME-UNIFORM UPPER BOUND ON THE MARGINAL HESSIAN
+Let m(k)=I_2(k)/I_1(k), b(k)=m(k)/k with b(0)=1/4. The already
+proved tilted-S3 covariance comparison gives
+
+ 0<b(k)<=1/4, m'(k)<=b(k).                            (4)
+
+One proof of the second inequality uses the Riccati equation
+m'=1-3m/k-m^2 and the lower barrier
+m>=k/[2+sqrt(k^2+4)], whose square plus4 times itself divided by k
+is1. See ProductBlockScoreResponse.txt for the comparison proof.
+No interacting spectral-gap assumption is used in (4).
+
+Here is the short barrier verification. With z=sqrt(k^2+4) and
+r=k/(2+z), one has r'=2/[z(z+2)]. At a contact m=r the Riccati
+equation gives m'=r/k, so m'-r'=(z-2)/[z(z+2)]>0 for k>0.
+The convergent Bessel series gives m-r=k^3/192+O(k^5)>0 near0;
+a downward crossing is impossible. The recurrence
+I_1-I_3=4I_2/k gives b<=1/4 by positivity of I_3. Limits at0
+give b(0)=m'(0)=1/4.
+
+Take a product geodesic of retained links with tangent v. For one
+integrated star and w>0, direct differentiation yields
+
+ (log z(beta w))''
+ =beta^2 b(beta w)(|W'|^2+W.W'')
+   +beta^2[m'(beta w)-b(beta w)](w')^2.              (5)
+
+The second term is NONPOSITIVE. At W=0 the continuous formula is
+beta^2|W'|^2/4. Since each staple is unit,
+
+ w^2=6+2 sum_(a<b) r_(i,a,b),
+ r_(i,a,b)=u_(i,a).u_(i,b),
+ |W'|^2+W.W''=sum_(a<b) r_(i,a,b)''.                (6)
+
+Each r is the normalized trace of a six-link Wilson loop, using the
+two exterior three-link paths. Its six retained links are distinct
+because the two original plaquettes share only i on sides>=4.
+Along any product geodesic its Hessian satisfies
+
+ Hess r(v,v)<=(sum_(e in loop)|v_e|)^2
+             <=6 sum_(e in loop)|v_e|^2.             (7)
+
+Indeed a diagonal second derivative of a link exponential has
+absolute value at most |v_e|^2, and each mixed trace derivative has
+absolute value at most |v_e||v_f|. This also treats inverse letters.
+
+Every retained link belongs to six different integrated stars, one
+for each of its incident plaquettes. In each star it lies on one
+staple and hence occurs in five of the fifteen joined loops. Thus
+each retained link occurs in EXACTLY30 terms of (6). Apply (7)
+before replacing the nonnegative b by1/4, to avoid reversing an
+inequality when the unbounded-sign sum in (6) is negative. Summing
+(5)-(7) proves, for all beta and all configurations,
+
+ Hess Hbar <= (beta^2/4)*6*30 I =45beta^2 I.           (8)
+
+This bound includes zero staples and requires no Gaussian chart,
+field cutoff, or state-weight assumption.
+
+4. THE GAUGE WARD FLOOR INCREASES ON THE RETAINED GRAPH
+The retained graph has exactly six incident links at every vertex.
+For a gauge-invariant one-form omega, write v=omega^sharp and
+J_ef=nabla_f v_e. The same Killing-field calculation as in
+InvariantOneFormLocalization.txt gives, at the two endpoints of e,
+
+ J_ee+sum_(f incident source, f!=e)J_ef D_f=-C_e,
+ -J_ee+sum_(f incident target, f!=e)J_ef D'_f=-C_e,
+
+where C_e b=v_e cross b and all right multipliers D_f,D'_f are
+orthogonal adjoint maps with orientation signs. Each sum has FIVE
+terms, and their link sets are disjoint. Adding cancels J_ee, and
+||2C_e||_HS^2=8|v_e|^2. Cauchy--Schwarz therefore gives
+
+ sum_(e!=f)||nabla_f omega_e||_HS^2 >=(4/5)|omega|^2. (9)
+
+This pointwise identity requires invariance, not exactness or a
+regular gauge orbit. There are no multiple links between the two
+endpoints on sides>=4. It uses the retained graph's gauge action;
+it is not the old degree8 floor4/7 silently reused.
+
+For the weighted Hodge form of the actual marginal,
+
+ Qbar_1(omega)=E_bar[|nabla omega|^2+2|omega|^2
+                                      -Hess Hbar(omega,omega)],
+
+equations (8)-(9) give Qbar_1>=kappa(beta)||omega||^2 on invariant
+one-forms. Applying this to gradients of invariant scalar eigenstates
+and using compact ellipticity gives the marginal Poincare inequality
+
+ Var_bar G <=kappa(beta)^(-1) E_bar|dG|^2             (10)
+
+for every invariant G whenever kappa>0. This is a proved estimate
+for the interacting marginal (3), not an additional hypothesis.
+
+5. LIFT THE MARGINAL GAP WITH THE ACTUAL CONDITIONAL SCORE
+Let P integrate I conditional on S and let F be any invariant smooth
+real observable. Write D_I=E sum_(i in I)|d_i F|^2 and similarly D_S.
+The all-coupling conditional gap>=3 and product structure in (3) give
+
+ E Var_(nu_s)F <=D_I/3.                              (11)
+
+The conditional gap used here has a direct comparison proof. For
+polar angle t on S3, the angular-momentum-one operator is
+L_1=partial_t^2+(2cot t-k sin t)partial_t-2/sin^2 t.
+For psi=sin t exp(a k cos t),
+-L_1 psi/psi=3+(5a+1)k cos t-a(a+1)k^2 sin^2 t.
+Choosing a=-1/5 gives a lower comparison3 for every nonradial
+sector. Differentiating a nonconstant radial eigenfunction gives
+the operator -L_1+k cos t; choosing a=-2/5 gives its lower
+comparison3. The weighted ground-state identity has vanishing
+endpoint terms for the smooth eigenfunctions. This proves the
+all-coupling single-link gap used in (11).
+
+The exact exterior derivative formula is d_S PF=P d_S F+C_I F.
+For this layer, each exterior link has six neighboring integrated
+links, and each integrated link has18 exterior neighbors. The
+conditional covariance estimate v(k)/gap(k)<=1/12 from
+ProductBlockScoreResponse.txt therefore gives
+
+ ||C_I F||^2 <=9beta^2 D_I.                          (12)
+
+For completeness, the score is beta times a sparse matrix M acting
+on u_i=Cov_i(P_(I without i)F,q_i). Each block of M has norm1,
+row degree6 and column degree18, and
+|u_i|^2<=(1/12)P|d_i F|^2. Matrix Cauchy--Schwarz and integration
+prove (12). This keeps the actual conditional exterior dependence.
+No low-eigenstate hypothesis is used in (11)-(12).
+
+Gauge equivariance makes PF invariant, so (10), conditional variance
+disintegration, Jensen, and the L2 triangle inequality imply
+
+ Var_mu F <=D_I/3 +kappa^(-1)(sqrt(D_S)+3beta sqrt(D_I))^2. (13)
+
+The matrix of this quadratic form in(sqrt(D_I),sqrt(D_S)) is
+
+ M=[[1/3+9beta^2/kappa, 3beta/kappa],
+    [3beta/kappa,                 1/kappa]].
+
+Its determinant is1/(3kappa). The trace of M^(-1) is
+3+kappa+27beta^2=T, and its determinant is3kappa. Its smaller
+eigenvalue gives the intermediate one-class bound
+
+ alpha_GI >=[T-sqrt(T^2-12kappa)]/2.                  (14)
+
+This is already positive whenever kappa>0. It applies to every
+invariant F, not merely to a formal perturbative eigenbranch.
+
+6. AVERAGING THE FOUR VALID PARTITIONS IMPROVES THE CONSTANT
+Let D_c be the original Dirichlet energy in colour c and D=sum_c D_c.
+Apply (13) separately with each of the four classes integrated, then
+average. The same kappa and response constants apply to every class.
+No symmetry of the observable or equality of its four energies is
+assumed. Cauchy--Schwarz gives
+
+ sum_c sqrt(D_c(D-D_c)) <=sqrt[(sum_c D_c)(sum_c(D-D_c))]
+                         =sqrt(3)D.
+
+Consequently
+
+ Var_mu F <=[1/12+(3+9beta^2+6sqrt(3)beta)/(4kappa)]D
+           =[kappa+9(1+sqrt(3)beta)^2]D/(12kappa).     (15)
+
+This proves (1). It is at least as strong as (14), since the bracket
+in (15) is the Rayleigh quotient of M on the unit vector
+(1/2,sqrt(3)/2), and hence is at most M's largest eigenvalue.
+For example, (1) gives alpha_GI>=0.136799659 at beta0.24 and
+alpha_GI>=0.006475837 at beta0.249, in the stated normalization.
+
+LIMITATIONS AND NEXT REQUIREMENT
+The generated six-link loops were not discarded. Their Hessian is
+controlled globally, but the bound45beta^2 eventually exceeds the
+available Ricci/Ward floor. This proof stops at beta=sqrt(14)/15.
+After this integration, the surviving conditional laws are no longer
+the original single-link family; (3) cannot simply be iterated as
+though the Wilson plaquette action were unchanged. A controlled
+further integration or a stronger signed bound is still needed.
+The auxiliary generator A is distinct from the physical Hamiltonian.
+This extension of a fixed-coupling window is not a continuum gap.
+
+Diagnostic: scripts/probe_yang_mills_four_colour_gap.py. It checks
+the exact colouring and incidences, full Wilson marginal jets,
+zero-staple continuation, Ward identities on the retained graph,
+and the two-scale matrix and four-partition formulas. No full Wilson
+spectrum is computed.

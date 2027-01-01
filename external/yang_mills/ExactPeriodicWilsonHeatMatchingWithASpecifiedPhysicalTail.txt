@@ -1,0 +1,187 @@
+Exact matching on the true Wilson circle with a prescribed physical tail
+19 November 2026
+
+Let M_j=G_T(j)/G_T(0) be the measured connected heat of the fixed
+two-plaquette reading of PhysicalHeatOfTheSameLocalWilsonPlaquettePair.txt
+on the original periodic Wilson torus with T time ticks and physical
+period P=aT. Center the reading by its own finite-period expectation.
+Then M_0=1, M_j=M_(T-j), and its signed-energy weights can include
+both signs. Assume the matched trajectory and the joint Ward data
+in section 3 of that note, including
+
+    max_(0<=j<=R)|M_j-W(j)|<=C epsilon_b,    R=floor(b^(1/16)).
+
+W is the normalized infinite-lattice Maxwell reference for this
+particular bilinear and epsilon_b=b^(-1/240)(log b)^(1/4). Fix P>0
+first, taking the accepted mesh refinements at that circumference.
+Choose 2<=K<=c log(1/epsilon_b) with 2K<=R; c is sufficiently small.
+
+There is a strictly positive reversible product-spin transfer whose
+ordinary periodic path law at THIS SAME circumference matches M_j
+exactly for j=0,...,2K-1 and T-2K+1,...,T. Its normalized centered
+observable can have any chosen probability law nu in nonnegative
+physical energy in a component of weight a^4, in the ordered-limit
+sense below. The remaining component has all observable stationary
+energies at least c'/(a K^2). This is an indistinguishability result
+for this single heat measurement. It does not identify the Wilson
+action or its fields with the comparison spin measures.
+
+1. The interior moment estimate
+
+Let mu be the reference probability in the variable z=exp(-x), x
+lattice energy. Its support is contained in [z0,1], z0>0, because
+the free lattice dispersion is bounded. On a fixed interval below
+one its density is comparable to (1-z)^7. Section 4 and section 6
+of HowManyHeatMomentsResolveAPhysicalWilsonThreshold.txt give
+for every real polynomial q of degree less than K, using the
+mu norm and the absolute monomial coefficient sum,
+
+  |q|_1<=C^K ||q||_mu,   int (1-z)q^2 dmu >= c0 K^-2 ||q||_mu^2.
+
+The first estimate follows by Markov's interval derivative inequality
+and expansion in Chebyshev polynomials. The second follows by bounding
+the mass of q^2 on [1-small/K^2,1] by half its total mass. There is
+also int z q² dmu >= z0 ||q||_mu².
+
+For any real array y=(1,y_1,...,y_(2K-1)) let L_y be the functional
+on polynomials up to degree 2K-1 that sends z^j to y_j. If every y_j
+is within d of W(j), each of L_y(q²), L_y(zq²), L_y((1-z)q²)
+differs from the reference functional by at most 2d C^(2K)||q||²_mu.
+For d<=C_1 epsilon_b plus O(a^4) plus an exponentially small error
+specified below, the choice of c ensures this is o(K^-2)||q||²_mu.
+At bounded K take the fine tail. Uniformly in such y, L_y defines
+a positive definite Gram on degree <K and its compressed multiplication
+J_y is self-adjoint in that Gram, determined by
+
+                <q,J_y p>_y = L_y(z q p).
+
+The Rayleigh estimates put its spectrum inside the fixed-for-this-K
+interval I_K=[u,v], u=z0/2>0, v=1-c2/K²<1 for suitable c2>0.
+Its spectral measure at 1 is a probability matching y exactly through
+degree 2K-1. Indeed J_y^j 1=z^j for 0<=j<K. Split a moment up to
+2K-2 into two such factors. For degree 2K-1 use the form on
+z^(K-1),J_y z^(K-1). The Gram and the matrix of J_y in the
+monomial basis are continuous in y here.
+
+2. Enforcing periodicity without changing the data
+
+A symmetric two-state chain of uniform stationary spin on +/-1
+with nonconstant eigenvalue z in (0,1) has a strictly positive
+symmetric step and the exact periodic, centered, unit-variance heat
+
+                      g_j(z)=(z^j+z^(T-j))/(1+z^T).
+
+This follows by inserting the spin multiplication, which swaps the
+constant and alternating eigenvectors, in the trace. Independent
+such chains and a linear observable with coefficients sqrt(w_i)
+realize any finite probability mixture with weights w_i. Each spin
+has zero mean in the true periodic law independently of T.
+
+For 0<=j<2K and z in I_K one has
+
+              |g_j(z)-z^j|<=d_T=2 exp[-c2 (T-2K)/K²].
+
+Let m be any normalized target in the Ward moment neighborhood of
+section 1, with enough room for d_T, just as in that section.
+Consider the cube of arrays y_0=1, max_(j>=1)|y_j-m_j|<=d_T.
+Set e_j(y)=<1,[g_j(J_y)-J_y^j]1>_y. It is continuous on the cube
+by finite-dimensional matrix calculus with positive denominator,
+and |e_j(y)|<=d_T, e_0=0. The map y -> m-e(y) takes the closed
+cube to itself. Brouwer's fixed point theorem gives y in the cube
+with <1,g_j(J_y)1>_y=m_j for all 0<=j<2K. Its spectral measure
+has at most K points in I_K and realizes m in the same-period
+spin construction. No spectral positivity of the input in z<=1
+was assumed: even a true Wilson thermal transition with z>1
+may contribute to M_j. Only the stated finite real moments enter.
+
+3. Prescribing the positive-time limit
+
+Let nu be a fixed probability on finite nonnegative physical
+energies. Choose finitely supported positive-energy laws nu_a
+converging weakly to nu as a tends to zero. One explicit choice is
+pushforward by E -> min(a^-1, max(a, a floor(E/a))) and discard
+zero-weight atoms. This uses O(1+a^-2) finite spin types; if nu
+is an atom at m>0 one may simply keep that atom exactly. If nu
+is supported on [m,infinity) with m>0, round upward and truncate
+at an upper energy >=m to preserve its lower bound. A desired
+atom at E=0 is only approximated by positive energies to keep
+the finite chain strictly positive. Define
+
+          B_j = int g_j(exp(-aE)) nu_a(dE),       eta=a^4,
+          m_j = (M_j-eta B_j)/(1-eta)       for 0<=j<2K.
+
+Here 0<=B_j<=1 and |M_j|<=1 by Cauchy-Schwarz on the periodic
+path law. Hence |m_j-M_j|<=2eta/(1-eta), m_0=1. Since a^4 is
+smaller than any inverse power of b on the stated trajectory,
+this is an admissible target for the cube proof. The upper cube
+error d_T is also negligible at each fixed P. Take independent
+fast spins from section 2 with total observable squared coefficient
+1-eta, and slow spins from nu_a with total eta. This gives a
+strictly positive symmetric product step and a real, centered
+single-slice linear reading of variance one in its stationary
+and in its periodic law. Its exact periodic heat H_a(j) is M_j at
+all specified near lags and their reflections by construction.
+
+For fixed 0<t<P and j a->t, the fast mixture at that lag is
+bounded by 2 exp[-c2 min(j,T-j)/K²], smaller than every power of a.
+The slow part after division by a^4 has the genuine thermal limit
+
+    lim_(a->0,P fixed) a^-4 H_a(j)
+          = int [exp(-tE)+exp(-(P-t)E)]/[1+exp(-P E)] nu(dE).   (1)
+
+On compact energy sets the integrand for j a->t converges uniformly;
+weak convergence and tightness then apply since the integrands are
+bounded by one. The denominator 1+exp(-PE) occurs for each separate
+spin. A single global partition factor would give a different law.
+As P tends to infinity at fixed t>0, dominated convergence gives
+int exp(-tE) nu(dE), including at E=0 where (1)'s integrand is one.
+No exchange of the mesh and period limits is used.
+
+Taking nu as the atom m>0 or as the Gamma(shape=2,rate=1) law
+therefore gives two models with the same true finite Wilson data
+on the specified lags, and respective ordered calibrated heats
+exp(-mt) and (1+t)^(-2). The first has stationary physical
+excitation gap m on the fine tail (all fast energies exceed m),
+and in the second the bottom excited energy tends to zero. Product
+spin stationary energies are sums of the individual positive rates;
+the single-spin reading in the thermal law sees both signs of each
+rate. Equal short heat data do not fix these models' other Wilson
+observables, higher Wilson moments, locality in three spatial
+dimensions, or the calibrated Wilson source dictionary.
+
+4. Separated moments and reflection positivity of the comparison
+
+The positive-time comparison can, if desired, give consistent Gaussian
+Schwinger moments for either slow law. Duplicate each slow spin M(a)
+times independently and divide each of its coefficients by sqrt(M(a)),
+with M(a)->infinity, for example ceil(a^-1). This preserves every
+one of its two-point heats. After multiplying the full normalized
+reading by a^-2, the slow part has total squared coefficient one
+and maximal coefficient tending to zero. At any fixed finite set
+of distinct time placements, expansion by independent spin indices
+gives Wick convergence: singleton blocks vanish, pair partitions
+give the paired products up to a vanishing repeated-index error,
+and each partition containing a bigger block costs at least one
+power of the largest coefficient. Every individual spin product is
+bounded by one.
+
+For the fast part on the same circle, an odd product of a single
+spin at distinct times is zero. For 2l>=2 times its expectation is
+(z^A+z^(T-A))/(1+z^T), with A the sum of alternate circular gaps;
+this follows from successive swaps in the two-state trace. If all
+time separations are bounded below by d>0 in physical units,
+both A and T-A are at least d/(2a) on the fine tail. Every nonzero
+term involving any fast spin therefore costs exp[-c d/(a K²)] at
+least once. For a fixed order k the total of the absolute expanded
+coefficient weights with no singleton block is bounded by C_k
+before multiplying by a^(-2k), since the unscaled squared
+coefficients sum to one and each block has size at least two.
+The fast terms vanish even after this scaling. Disjoint, compact
+time smearings obey the same estimates. Thus the retained separated
+Gaussian moments have covariance (1) at fixed P, then the Laplace
+transform of nu on the line. Reflection positivity follows from
+the positive reversible finite transfers, or from the positive
+kernel int exp[-(s+t)E] nu(dE) for the one-particle reflected Gram
+and its Wick powers. The construction matches the original Wilson
+two-point data only at the specified near lags. No higher-order
+Wilson equality is required or inferred.

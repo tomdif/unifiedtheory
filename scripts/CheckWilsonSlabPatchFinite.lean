@@ -1,0 +1,19 @@
+import UnifiedTheory.Audit.WilsonSlabPatchFinite
+
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.weighted_square
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.cell_variance
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.risk_best
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.change_law
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.total_variation
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.pinned_reveal
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.diagonal_bound
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.weighted_residual
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.translation_error
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.grid_rounding
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.independent_extension
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.patch_transport
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.b_choice
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.periodic_rate
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.seam_bound
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.prefix_cover
+#print axioms UnifiedTheory.Audit.WilsonSlabPatchFinite.slab_cost

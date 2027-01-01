@@ -1,0 +1,235 @@
+Four plaquette readings, one missing reading, and Wilson innovation
+18 November 2026
+
+All finite-cutoff identities below use the original SU(2) Wilson law.
+The weak-coupling conclusions use the established local Ward limit on
+the matched isotropic tori. This is an exact test of proposed additional
+plaquette conditioning, not a proof or a refutation of Gate B3 for its
+actual retained record, and not a physical mass-gap estimate.
+
+1. Four spatial traces exactly recover an erased link
+
+Take a spatial slice with each side at least three. For one oriented
+spatial edge e let q be its unit quaternion. Order its four incident
+spatial plaquettes. With all other links known, write their normalized
+fundamental traces as
+
+              tau_i=Re(q C_i^*)=q dot C_i,       1<=i<=4.       (1)
+
+The opposite staples C_i are known unit quaternions, including the
+orientation inversions needed in (1). Let C be the real 4-by-4 matrix
+whose rows are C_i. Almost surely under the original Wilson measure,
+and under its actual stationary cut law pi=h^2 Haar,
+
+                           det C !=0.                          (2)
+
+Indeed det C is a real analytic function of the other links. It is
+not identically zero: set all transverse links to identity and use
+the four DISTINCT opposite parallel edges to set the staples to
+1,i,j,k. Those four edges can be chosen independently, and each
+occurs in only its designated staple in (1). A nonzero real analytic
+function has Haar-null zero set. Both finite-period Wilson density and
+the Perron cut density are strictly positive with respect to Haar.
+
+Consequently the exact measurable reconstruction is q=C^(-1) tau.
+This is covariant under the endpoint gauge transformations: q and
+every C_i transform by the same proper orthogonal map of R^4.
+It therefore recovers every physical gauge-invariant function as well.
+
+More generally erase a finite class B with no two edges on one spatial
+plaquette. Each C_i then depends only on the complement of B. Conditional
+on that complement AND the four readings (1) for each erased edge, all
+erased links are reconstructed almost surely. This holds at every
+finite volume and beta; a finite union of the null exceptions in (2)
+is null. Therefore for EVERY square-integrable slice function f,
+
+ E Var[f(X)| X_off_B, all four traces per erased edge]=0.       (3)
+
+In particular (3) holds for f=M_t F at any positive PHYSICAL time t,
+using the true Perron Markov heat, and after division by any nonzero
+true heat norm. It involves neither a preparation-cost limit nor a
+density argument for the heat range. The enlarged record knows X.
+
+2. One unread trace leaves an exact binary conditional law
+
+For this section condition on ALL other spacetime links, so q retains
+its exact original single-link density
+
+       dq exp(H dot q)/normalizer,       H=beta sum_(i=1)^6 C_i.
+
+The first four staples are spatial and the last two temporal. This
+identity is valid on the original finite circle and on an interior
+site of the stationary path. It does not assert that the conditional
+law given only the other links on a cut is a single vMF density.
+
+Read only tau_1,tau_2,tau_3 exactly. Their three staple rows have rank
+three almost surely. Let n be the unit Hodge normal to their ordered
+span, and v the unique minimum-norm solution in that span of
+v dot C_i=tau_i, i=1,2,3. Put d=sqrt(1-|v|^2). Almost surely d>0.
+The two possible links and their conditional probabilities are
+
+ q_+=v+d n,       q_-=v-d n,
+ Pr(q_+|record)=exp(kappa)/(2 cosh kappa),
+ Pr(q_-|record)=exp(-kappa)/(2 cosh kappa),
+                   kappa=d H dot n.                           (4)
+
+The two Haar coarea weights are equal: orthogonal reflection in the
+three-dimensional staple span preserves spherical Haar measure and
+every recorded coordinate. Thus the likelihood ratio in (4) is
+exactly exp(2kappa), with no omitted conditional normalizer.
+
+The bounded local gauge-invariant probe S=sign(q dot n) takes values
++/-1. The Hodge normal is gauge covariant because left/right SU(2)
+actions preserve the orientation of R^4. Its exact residual variance is
+
+                    Var(S|record)=sech^2(kappa).                (5)
+
+In particular the fourth exact trace, whose two values are separated by
+
+                    Delta=2d |C_4 dot n|,                      (6)
+
+removes this variance completely almost surely. Nonvanishing of Delta
+is the same generic four-row rank statement together with d>0.
+
+3. A genuine positive averaged residual in the original weak law
+
+Let E_i=1-q dot C_i be the six actual incident prices. The established
+strict-cell moment estimate gives E[beta E_i]<=C_0 uniformly on the
+matched fine tail. Thus for any fixed K>6C_0,
+
+ Pr(beta sum_i E_i<=K)>=1-6C_0/K.
+
+On this event d=|q dot n|<=|q-C_1|<=sqrt(2K/beta). For j=4,5,6,
+|C_j dot n|<=|C_j-C_1|<=2sqrt(2K/beta). Since the first three
+staples have zero normal component, these inequalities give
+
+               |kappa|<=12K,          Delta<=8K/beta.          (7)
+
+Although the six-price event itself need not be recorded, kappa and
+Delta are functions of the record. The event in (7) contains it.
+Consequently, on the ORIGINAL joint law,
+
+ E Var(S|record) >= (1-6C_0/K) sech^2(12K) >0.                 (8)
+
+This is a cutoff-uniform, possibly very small, positive constant.
+It is not a claim for every source. Centering S and normalizing it
+by its actual equal-time variance preserves an innovation fraction
+at least the RHS of (8), since Var S<=1 and Var S>=that RHS.
+Indeed the recorded nonconstant traces themselves still have zero
+innovation, so a source-uniform raw lower bound would already be false.
+The source is the sign of a local quaternion determinant, with its
+own singular behavior near a flat configuration; it is not asserted
+to be a fixed calibrated continuum field or a slow state.
+
+4. Finite precision has a sharp beta^(-1) transition
+
+Add an independent Gaussian observation error only to the fourth trace:
+
+                         W=tau_4+sigma xi,       xi~N(0,1).
+
+This is an observation channel on the unchanged Wilson measure, not
+a replacement Wilson action. Conditional on the first record in (4),
+it is a binary Gaussian experiment with mean separation Delta.
+For any binary prior p,1-p and densities f_+,f_-, write
+m=p f_++(1-p)f_-. The expected posterior variance of S is
+
+ 4p(1-p) integral f_+ f_-/m.
+
+Cauchy-Schwarz with integral m=1 bounds the last integral below by
+(integral sqrt(f_+ f_-))^2. The Gaussian affinity therefore gives
+
+ E[Var(S|record,W)|record]
+             >= sech^2(kappa) exp[-Delta^2/(4sigma^2)].         (9)
+
+Combining (7)-(9) proves the ACTUAL averaged bound
+
+ E Var(S|record,W)
+ >=(1-6C_0/K) sech^2(12K)
+                          exp[-16K^2/(beta^2 sigma^2)].         (10)
+
+Thus any precision sigma with beta sigma bounded below by a positive
+constant retains a nonzero normalized conditional-probe innovation.
+Reading all four traces with that noise cannot reveal more than this
+experiment with its first three readings exact, so the same lower
+bound applies to that weaker noisy observation channel.
+
+The opposite side of this scale can also be identified in the actual
+matched law. Rotate quaternion coordinates on the right by q^*, so q
+becomes 1 and C_i becomes (q C_i^*)^*. Define
+B_i=sqrt(beta) Im(q C_i^*). The local Ward theorem gives the joint
+four-plaquette Gaussian limit of B_i, with a nondegenerate covariance
+on R^12. To check nondegeneracy, the four face boundaries have four
+distinct opposite parallel edges. If a linear combination of these
+face cochains has zero exact-form projection, its codifferential is
+zero; on each of those unique edges this forces the corresponding
+coefficient to vanish. The one-color projection Gram is therefore
+positive definite. The three colors are independent Gaussian copies.
+
+Let w be a unit normal to B_2-B_1 and B_3-B_1 in this limiting law.
+Away from null degeneracies the three-row normal calculation gives
+
+ sqrt(beta)d -> |B_1 dot w|,
+ beta Delta -> 2 |B_1 dot w| |(B_1-B_4) dot w| =: D,            (11)
+
+in distribution, with D>0 almost surely. All degeneracies displayed
+here are proper algebraic subsets of a nondegenerate Gaussian law.
+For the noisy binary experiment, the nearest-mean classifier gives
+
+ E[Var(S|record,W)|record] <=4 Phi(-Delta/(2sigma)),             (12)
+
+where Phi is the standard normal distribution function. If beta sigma
+tends to zero, (11) makes Delta/sigma tend to infinity in probability.
+Bounded convergence in (12) then gives E Var(S|record,W)->0. The same
+holds after division by Var S, which is bounded below in (8). If beta
+sigma tends to infinity, (11), (9), and conditioning monotonicity show
+that the additional noisy fourth reading loses asymptotically no
+averaged variance relative to (5). This proves the claimed precision
+scale for this actual local conditional probe.
+
+5. Why the full inversion is ill conditioned near flat fields
+
+The same local Ward limit prices the four-row inversion itself. In the
+coordinates used in (11), the rows of C are
+
+                  (1+O_P(beta^(-1)), -B_i/sqrt(beta)).
+
+Let Q be a 3-by-4 matrix with orthonormal rows perpendicular to
+(1,1,1,1). Elementary block singular-value perturbation gives
+
+ sigma_max(C)->2,
+ sqrt(beta) times the three small singular values of C
+                         -> the singular values of Q B.       (13)
+
+Here B is the 4-by-3 matrix of the Gaussian B_i. The latter matrix
+has rank three almost surely. For example rotate the rows to put
+their average first, and use a right rotation of size O_P(beta^(-1/2))
+to remove that first row's imaginary part. The remaining block is
+-Q B/sqrt(beta)+O_P(beta^(-1)). This proves (13).
+
+Hence typical inverse norm is of order sqrt(beta), with a random
+nondegenerate coefficient, not a uniform bound over all boundaries.
+Four additive reading errors of size sigma induce link error
+O_P(sqrt(beta)sigma); thermal link fluctuations are of order
+beta^(-1/2). This again gives the relative precision beta sigma.
+With all four readings noisy and beta sigma->0, linear reconstruction
+and (13) recover the sign probe with probability tending to one,
+which extends the vanishing-innovation conclusion to that experiment.
+No uniform maximum-error claim over an increasing volume is made.
+
+6. Relation to the true retained record and physical heat
+
+The Gate B3 record Xi' in QuantitativeSparseVarianceOnThePhysical-
+WilsonBand.txt contains off-color links and failed-bond endpoint pins.
+On an unpinned link it does NOT contain the four incident plaquette
+traces (1), which depend on that missing link. Thus (3) does not
+contradict its stated positive low-band estimate. It does rule out
+enlarging Xi' by those four plaquette observations and then assuming
+that a source-uniform positive innovation has survived. It would not.
+
+The exact zero in (3) already concerns every true late heated source.
+The positive bounds (8) and (10) concern one explicit local conditional
+probe at its actual equal-time normalization. Applying physical heat
+changes that probe and its norm; these bounds do not pass through
+that operation. In particular no inequality relative to its vanishing
+positive-time norm is supplied. The remaining physical innovation
+problem concerns the original Xi' and requires such a comparison.

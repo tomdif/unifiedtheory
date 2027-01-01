@@ -1,0 +1,300 @@
+Recovering a global spatial mirror along a weak-coupling physical Wilson slab
+19 November 2026
+
+An obstruction on the original homogeneous SU(2) Wilson transfer.
+Use the spatial mirror R:x1 -> -x1, under which the physical shear
+T12 is odd. Fold each separate spatial cut by this reflection, keeping
+its full unordered orbit (and quotienting by slice gauges as usual).
+At fixed physical spatial side, on the actual weak-coupling sequence,
+the relative orientation of the two ends of a fixed physical slab is
+recoverable from these folded cut histories with exponentially small
+Bayes error in the number of fine spatial sites. Taking absolute values
+of the reflection-odd ONE-TICK kernel therefore produces a transfer
+with physical decay rate tending to zero. This result is compatible
+with exponential decay of the original signed shear.
+
+1. A bounded local gauge-invariant detector and its true conditional law
+
+Work on ordinary even isotropic spatial N^3 tori, aN=P fixed, Wilson
+coupling b large with log(b)/N bounded. Use the nested mesh tail on
+which a sufficiently large fixed even block width B divides the
+spatial sides with even quotient. All constants below can depend on
+this fixed B and can be very unfavorable. The standard physical
+b=O(log(1/a)) regime suffices. For a time-periodic probability bound
+take a circumference divisible by B with even quotient and with
+(log b)/(time circumference) bounded. The stationary transfer bound
+will first take this circumference to infinity at fixed regulator.
+
+Let Phi_y be the bounded genuine Wilson cut function in
+WilsonSeamBitMicroscopicReconstruction.txt section 1, with its two
+spatial axes rotated to 2 and 3. It uses a line of 17 spatial 23
+plaquettes at y+h e2, h=0,...,16. Bring each back to y along direction
+2; multiply their holonomies with powers (-1)^h binom(16,h) in
+increasing h to get W_y. Put Phi_y=exp[-b(1-Re W_y)/v], where v is
+the positive Maxwell variance in section 2 of that note. Then
+0<=Phi_y<=1 and the geometric reflection R takes it exactly to Phi_Ry:
+no edge or ordering used in this word is reversed by R.
+
+Here are the local analytical Wilson inputs, retaining the conditions
+on boundary data. In a fixed four-dimensional Dirichlet cube of
+radius floor(B/8) around the two marks at spatial site y and adjacent
+times, condition on the true exterior including all tangential cube
+boundary links. A good boundary can be gauge-fixed within
+C_eta B^4/sqrt(b) of identity on its links. On these good exteriors,
+for all B sufficiently large and then all b sufficiently large,
+one has uniformly, with mu=2^(-3/2),
+
+ |E[Phi_y(t)-mu | exterior]| <= eps,
+ E[(Phi_y(t)-mu)(Phi_y(t+1)-mu) | exterior] >= 3 Delta/4.              (1)
+
+The single-mark bound holds on either slice. Delta is the positive
+constant (4-(k(1)/v)^2)^(-3/2)-1/8. Its one-tick positivity follows
+from the strictly positive time Fourier coefficient (3) of the
+cited note. The conditional Laplace proof there, sections 3-4, works
+also at one tick. Boundary gauge fixing and strict positive Maxwell
+Hessian in fixed forest coordinates give local convergence uniform on
+bounded scaled boundary data. The sixteenth difference suppresses the
+remaining harmonic boundary mean by C_eta B^(-7/2). Take eps^2<=Delta/8.
+Direction and placement may be translated. This is a conditional
+finite-box calculation for the true interacting law, not a Gaussian
+assumption about the spacetime path.
+
+A bad cube boundary forces the containing strict B-cell cost above
+K^2/b, K=A_eta floor(B/8)^2. On any collection of distinct strict
+cells in a single regular tiling, the rectangular chessboard bound is
+
+ E exp[(b/2) sum_(cells) S_cell] <= exp(C B^4 number_of_cells).        (2)
+
+See RectangularWilsonCoversAndPerronSources.txt and sections 3-4 of
+WilsonSeamBitMicroscopicReconstruction.txt. The per-site pressure
+constant is bounded along the specified rectangles also when taking
+the circumference to infinity, by the tree lower and open temporal
+chain upper bounds there. Given a fixed target eta>0 choose A_eta
+large enough that a fraction eta of bad boundary cells costs
+exp(-c times the number of cells) by (2). The good-boundary threshold
+is a function of the complement, while the original unconditional
+positive cost bound prices its failure. No bad-boundary conditioning
+of the free interiors is used.
+
+2. One-tick inference with the correct reflection parity
+
+Use grid centers y strictly inside the slab N/8<y1<N/4, leaving
+fixed cell margins, and all central sites in the other two directions.
+Choose centers reflected into grid centers, by even B and site cuts
+centered consistently about x1=0. There are Q>=c_B N^3 pairs
+{y,Ry}. All 2Q containing cells are distinct and their Dirichlet
+interiors are separated. On a pair of spatial cuts x,z define
+
+ d_y(x)=Phi_y(x)-Phi_Ry(x),      Z(x,z)=sum_y d_y(x) d_y(z).
+
+It is symmetric in the two times and Z(Rx,z)=Z(x,Rz)=-Z(x,z).
+Use the sign, with arbitrary convention at zero. The zero set is
+null: Z is real analytic on the original compact link manifolds
+and Z(x,x)=sum d_y(x)^2 is not identically zero. Nonconstancy of
+Phi follows from its nonzero Gaussian variance (or its nonzero
+linearized Lie-algebra word); the two reflected supports are disjoint.
+Haar-absolute continuity and positive Wilson kernels apply.
+
+In a good pair of cubes the conditional mean of the contribution
+to Z is at least Delta: the two aligned products in the expansion
+around mu each give at least 3 Delta/4, and the two crossed means
+have modulus <=eps^2 each because the y and Ry interiors are
+conditionally independent. The contributions have absolute value
+<=1. The same independence holds across distinct pairs. Choose
+the fixed bad-pair fraction small compared to Delta. Equations
+(1)-(2) and conditional Hoeffding then give
+
+    Pr_Wilson{Z(X_t,X_(t+1))<=0} <= C exp(-c_B N^3).                  (3)
+
+More generally use m marked one-tick steps with ALL 2mQ cubes
+in separate interiors and distinct cells of a SINGLE B-tiling.
+If Z<=0 at every mark, the sum of all mQ bounded terms is <=0.
+At most eta mQ bad pairs imply a conditional positive mean of
+order mQ. The conditional Hoeffding and bad-fraction proof above
+now give
+
+    Pr_Wilson{Z<=0 at all m marks} <= C exp(-c_B m N^3).              (4)
+
+The same calculation for one mark requires only the ordinary
+rectangular law. No reflected seam or twisted denominator appears.
+
+3. Consequence for arbitrary bounded-energy endpoint vectors
+
+Let M be the stationary physical one-tick Markov transfer with
+positive symmetric density p with respect to the true Perron law pi.
+Let D have the nonnegative symmetric kernel p(x,z)1_{Z(x,z)<=0}.
+It is compact, as is the unmarked transfer. The following bound
+is in full operator norm, not only in the vacuum law:
+
+   ||A||<=exp(-c_B N^3),   A=M^(B/2) D M^(B/2-1).                     (5)
+
+Indeed Tr[(A* A)^h] is the positive original integral for 2h marked
+steps on an ordinary time circle of 2Bh ticks, divided by the raw
+Perron power. The successive center-step offsets are B+1 and B-1:
+equal paddings from the adjacent adjoint factors add on either side.
+Set the temporal B-tiling so that each marked pair lies within one
+tick of a cell center. Both constituent marks and their fixed cube fit
+strictly inside that cell. Multiply (4) by the faithful normalization
+Tr M^(2Bh). This trace tends to one at fixed regulator as h tends
+to infinity. Taking the (2h)-th root proves (5) after adjusting c_B.
+Inserting (3) in an arbitrarily long unmarked circle also gives the
+same one-step vacuum probability in the stationary law.
+
+Independently assign uniform mirror signs to all cuts of an n-tick
+stationary segment. Recompute sign Z using representatives indicated
+by those signs. The product of the resulting observed signs is the
+correct relative orientation at the ends except on the union of the
+n original bad steps. Equivalently use any fixed measurable section
+of the reflection quotient and the latent signs of the true chain;
+then the product is measurable from the folded cuts and transforms
+correctly under every alternative choice of representatives.
+Consequently its unweighted Bayes error is <=C n exp(-c_B N^3).
+This includes n of order 1/a at fixed physical P, before P grows.
+
+There is a useful source-weighted version. For f,g in the original
+stationary spectral band H<=Lambda, M=exp(-aH), every nonnegative
+endpoint-weighted bad path probability satisfies
+
+ E[|f(X_0)g(X_n)| 1_{some bad step}]
+       <= n exp[-c_B N^3+2Ba Lambda] ||f||_2 ||g||_2.                (6)
+
+For a step at j use the inner product of the absolute endpoint
+values with M^j D M^(n-1-j). Positivity gives
+|f|<=M^B|M^(-B)f| pointwise and ||M^(-B)f||<=exp(Ba Lambda)||f||.
+Use the analogous bound at the other end, (5), and contraction for
+the unused nonnegative powers of M. This treats the first and last
+tick as well. One may equally use endpoint preparations M^B f0,
+M^B g0 with their unprepared L2 norms on the right. No general
+bound on an unreflected continuum field's L2 norm is required for
+the band statement.
+
+4. The absolute upper comparison has a vanishing physical rate
+
+On a section of the reflection quotient, with quotient law the
+pushforward of pi, the even and odd one-tick kernels have entries
+p_e=(p(x,z)+p(x,Rz))/2 and p_o=(p(x,z)-p(x,Rz))/2. The signed odd
+operator depends on the orientation section up to unitary equivalence.
+Its absolute kernel Q_o=|p_o| is independent of this choice, symmetric
+and bounded by the Markov kernel p_e. Write P_e for the even transfer.
+For nonnegative cut functions u,v lifted evenly,
+
+ 0<=<u,(P_e-Q_o)v> <= 2<u,Dv>_pi.
+
+Indeed p_e-|p_o|=min(p(x,z),p(x,Rz)). The choice marked bad by
+sign Z gives an upper bound on this minimum; integrating over both
+orientations gives twice the indicated original bad-step expectation.
+The Perron value lambda_abs of Q_o therefore lies in
+
+      1-C exp(-c_B N^3) <= lambda_abs <= 1,                          (7)
+
+by its Rayleigh quotient on one and (3). On the matched weak-coupling
+mesh its physical rate -log(lambda_abs)/a tends to zero. More
+generally telescope P_e^n-Q_o^n and dominate every term by the
+corresponding even powers on both sides of P_e-Q_o. Equation (6) gives
+
+ ||P_(even,H<=Lambda) (P_e^n-Q_o^n) P_(even,H<=Lambda)||
+                      <= 2n exp[-c_B N^3+2Ba Lambda].                 (8)
+
+The absolute-value upper bound for odd shear propagation shadows
+the even transfer on its entire original bounded-energy band. The
+sign information removed by that bound is precisely what a proof of
+positive odd-channel mass would have to retain. This comparison
+concerns the product of absolute ONE-TICK kernels on all intermediate
+folded cuts. The kernel obtained by first integrating a full physical
+interval and only then taking an absolute value may be strictly
+smaller. Equations (3)-(8) do not give endpoint-only inference at
+a fixed physical separation, nor do they prove decay or nondecay
+of the original signed physical shear J(t).
+
+5. A shrinking gauge-invariant detector and its signed physical heat
+
+Keep q disjoint mirrored pairs from one admissible grid instead. They
+need not fill space. For example take centers (B/2,B/2,B/2)+B(i,j,k),
+0<=i,j,k<ceil(q^(1/3)), retaining any q and their reflections. Once
+B is large enough all the words fit strictly inside their cells. For
+2B(ceil(q^(1/3))+1)<N the two arrays occupy distinct cells. Their
+physical radius about a point on the mirror is at most
+C a B (1+q^(1/3)). The same single-tiling bad-fraction and conditional
+Hoeffding proof gives (3)-(6) with c q in place of c_B N^3, including
+the operator norm in (5). The constants are independent of placements
+and q. For n<=T/a and any fixed r>0, q=ceil(C_r log(1/a)) yields an
+O_T(a^r) error in (6) at every fixed physical band ceiling by choosing
+c C_r>1+r. Here T is in physical units. The shrinkage is in spatial
+diameter. The detector uses every intervening microscopic time cut.
+
+Each Phi may in fact be replaced by the binary Wilson test
+1_{b(1-Re W)<=v}. In the same infinite-box calculation its limiting
+test is F(X)=1_{|X|^2<=2v} for a three-color centered Gaussian with
+component variance v. The cross-correlation coefficient at one tick is
+rho=k(1)/v in (0,1). Center F at its true Gaussian mean. Expanding in
+orthogonal Gaussian Hermite chaoses gives strictly positive covariance
+sum_(d>=1) rho^d ||F_d||_2^2, since F is nonconstant. This follows
+from the Gaussian conditional expectation acting by rho^d on degree d,
+as seen by expanding its exponential generating function. There is no
+Gaussian mass on the threshold sphere. Continuous lower and upper
+approximations, or compactness of bounded boundary means and covariance
+convergence, therefore give (1) for the binary marks with their own
+fixed B and positive Delta. The remainder of the conditional argument
+is unchanged. Binary Z can have ties. In a binary orientation decision
+one may settle these arbitrarily and charge every tie as failure. In
+the following signed kernel always put sgn(0)=0, which retains exact
+oddness under independent reflections. Only 2q binary plaquette-word
+readings per time cut are needed for the relative-orientation sign.
+
+Fix a measurable orientation section; hats denote section
+representatives of odd functions. For x,z in the section put
+U(x,z)=p_e(x,z) sgn Z(x,z), where Z uses the reduced binary grid.
+This symmetric contraction can have negative spectral values. It
+changes by endpoint sign conjugation under a change of section.
+Under the ORIGINAL stationary path its exact n-fold product obeys
+
+ <fhat,U^n ghat> = E[conj(f(X_0)) g(X_n)
+                            prod_(j<n) sgn Z(X_j,X_(j+1))].             (9)
+
+Indeed the projection of the stationary chain to its folded cuts is
+Markov with kernel p_e by reflection invariance. Replacing each actual
+cut by its section value changes each adjacent sign by the product of
+the two orientations and each odd endpoint value by that orientation.
+All these factors cancel pathwise, including on ties. Subtract the
+original odd heat and apply (6) to get for the true odd H<=Lambda band
+
+ ||P_(odd,band) (U^n-p_o^n) P_(odd,band)||
+                   <= 2 n exp[-c q+2Ba Lambda].                       (10)
+
+The operators in (10) are compared in the same section representation.
+Thus even folded paths with a signed weight from local readings recover
+the norm-compressed odd propagator at fixed physical time. The folded
+chain itself still contains the whole cut, and the endpoint observables
+can use it. No estimate on cancellation of the signed weight at large
+physical time is contained in (9)-(10).
+
+There is a direct check on the necessity of the sign for genuine
+low-energy endpoints. Choose the section by a single fixed microscopic
+odd function s0(x)=sgn(Phi_y0(x)-Phi_Ry0(x)), using the smooth real
+mark in section 1 on the first pair of the shrinking grid. Its tie set
+is null by analyticity. Take the representative with s0=+1. The even
+lift of an odd section representative fhat is then exactly s0 f. Its
+stationary norm equals that of f. The support of s0 lies in a fixed
+connected fine graph after adjoining finitely many connecting edges.
+For every true odd unit vector f, E_{|f|^2 pi} s0=0 by symmetry.
+
+On the matched weak-coupling meshes of
+LocalMagneticWilsonAlgebraInEverySlowState.txt, equation (1) of that
+note applies on this common graph to multiplication by s0, in the
+ORIGINAL spatial cut. Multiplication by the positive Perron function
+h identifies the stationary L2(pi) formulation with its link-Haar
+formulation isometrically, commuting with s0 and the mirror. Use the
+enlarged physical cutoff E_*=a^(-1/2). For every odd unit vector f in
+H<=Lambda fixed, the input also belongs to H<=E_* and the theorem gives
+
+     ||P_(H<=E_*) s0 f|| <= epsilon(b),     epsilon(b) -> 0.           (11)
+
+Uniformity in f follows from the fixed-stencil estimate, without any
+bound on a pointwise amplitude of f. If an -> t>0, the even heat on
+fhat thus has expectation at most epsilon(b)^2+exp(-an E_*). The
+signed heat (9) on the SAME fhat has expectation at least
+exp(-an Lambda)-2n exp(-c q+2Ba Lambda) by (10). These statements hold
+whenever the indicated nonvacuum band is populated. They show why an
+even finite-energy projection before inserting this local sign can
+erase an entire bounded-energy shear input. They give no bound on
+whether the original odd spectrum itself approaches zero.

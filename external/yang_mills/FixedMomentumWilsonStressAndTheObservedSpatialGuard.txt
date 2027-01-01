@@ -1,0 +1,154 @@
+Fixed-momentum Wilson stress response and spatial guard information
+
+1. Three calibrated pressure responses at one physical momentum
+
+Fix a nonzero physical spatial momentum k, q=|k|. Use the common
+registered stress tensor in the original homogeneous Wilson limit,
+with Θ its raw metric trace. Let C_q(t) be its trace–trace spatial
+Fourier correlation, X_q(t) minus its T00–trace Fourier correlation,
+and B_q(t) its T00–T00 Fourier correlation, at t>0. The convention
+is Minkowski T00 at positive imaginary time. All three are real.
+The same results hold inside each reconstructed pure character.
+
+These are per-volume responses. For example use a smooth compact
+envelope g of spatial L² norm one and the normalized plane wave
+L^(-3/2)g(x/L) exp(i k·x), with conjugate spatial test at the
+other insertion. Compactly smooth the two times on disjoint supports.
+Take the fixed-test mesh and extracted-period limits first, then the
+time mollification limit and the large spatial envelope limit. Each
+finite test pair is a mixed source derivative at zero on the original
+Wilson measure, with complex sources obtained by real polarization.
+The squared Fourier envelope is an approximate identity at k in the
+unitary Fourier convention. The nonzero wavevector eliminates every
+phase-dependent constant, including mixed vacuum fluctuations, since
+L³|ĝ(Lk)|²→0. One may also subtract those constants first.
+
+Let ρ be the physical positive timelike trace mass measure, averaged
+over characters for the mixed readings. Put E=√(q²+m²) and
+dν_q=ρ(dm²)/(2E) in the usual free-shell Fourier normalization. The
+mixed T00–trace density relative to the trace–trace density is
+−q²/(3m²). It follows from conservation, the metric trace and rotations
+at rest. There is no punctured null trace term. Positivity of the full
+stress spectral matrix gives
+
+  C_q(t)=∫e^(−tE)dν_q,       X_q(t)=∫[q²/(3m²)]e^(−tE)dν_q,
+  B_q(t)≥∫[q⁴/(9m⁴)]e^(−tE)dν_q.                                   (1)
+
+The last inequality holds as an energy measure before any Laplace
+transform. A traceless stress contribution or a null stress component
+may increase B_q. The earlier inverse moment ∫_(m≤1)m^−4ρ(dm²)<∞
+applies to the mixed timelike trace as well: apply the same positive
+matrix bound on one compact spatial momentum annulus before the
+mass integral, using local finiteness of the mixed tempered stress
+measure. Equations (1) give continuous finite kernels on each compact
+annulus q>0, by positive-time damping. The complete stress measure has
+the analogous spin-two mass coefficient and a possible null mass atom,
+as derived in PhysicalTraceDispersionAndThreshold.txt, §5. These give a
+continuous Fourier density for B_q on the same annuli. High momenta
+are tempered and damped, so the normalized smooth-envelope limit above
+is legitimate. The common ultraviolet trace coefficient ensures that
+the positive measure is nonzero.
+
+2. An actual bound beyond the kinematic exponential
+
+For any earlier physical time s>0 and increment u>0,
+
+  C_q(s+u) ≤ [9 e^(−qu)/q⁴] B_q(s)
+       [(4/(e u))⁴ + 4q(3/(e u))³ + 4q²(2/(e u))²].                (2)
+
+Here e is Euler's number. Indeed with d=E−q>0 one has
+m⁴=(d²+2qd)²=d⁴+4qd³+4q²d². Use sup_(d≥0) d^j e^(−ud)=(j/(eu))^j
+in (1). For fixed q>0 this yields the sharper limits
+
+  C_q(s+u)=o(e^(−qu)u^−2),
+  ∫_0^∞ u e^(qu) C_q(s+u) du ≤ (9/q⁴)(∂_s−q)² B_q(s).              (3)
+
+For the little-o statement use the finite measure
+e^(−sE)dν_q/m⁴. Each individual timelike mass has a vanishing
+u²m⁴e^(−ud) and (2) provides uniform domination for u≥1. For the
+integral apply Tonelli and 1/d²=(E+q)²/m⁴ to the same spectral
+inequality. All positive-time derivatives here are well-defined.
+These are homogeneous physical bounds at every fixed nonzero q.
+An additive positive correction to the exponent q would require
+additional interacting information.
+
+3. A sign test using only two stress insertions at fixed k
+
+The local mixed response has the exact representation
+
+   X_q(t)=(q/3)∫_0^∞ sinh(qv) C_q(t+v) dv.                         (4)
+
+Tonelli and ∫_0^∞e^(−Ev)sinh(qv)dv=q/(E²−q²) give (4).
+Define the squared mass reading L(q,t)=q² C_q(t)/(3X_q(t)).
+This is the reciprocal of the mean of m^−2 under the probability
+proportional to e^(−tE)dν_q. With a the lower mass support endpoint,
+
+   L(q,t)≥a²,     L(q,t) decreases to a² as t→∞.                    (5)
+
+As t increases the tilt favors low masses, increasing the mean
+of m^−2 by the sign of Cov(m^−2,−E). When a>0 the function m^−2 is
+bounded and the tilted masses concentrate at a. If a=0 that
+concentration gives divergence by testing any bounded truncation.
+Further, at fixed t the reading is nondecreasing in q: differentiating
+the log density with respect to q gives −q(t/E+1/E²), an increasing
+function of m. Its covariance with m^−2 is nonpositive. Annular
+domination, or bounded truncations, justify differentiation.
+
+Thus for any proposed physical μ>0 the actual mixed pressure sign
+
+                q² C_q(t) − 3 μ² X_q(t) ≥ 0                         (6)
+
+along arbitrarily late clocks at ONE fixed q>0 would prove the trace
+threshold a≥μ. The sign may cross only from positive to negative
+as time grows. The stronger-than-kinematic bounds (2)–(3) are
+compatible with a=0 and have not established this sign at late times.
+
+4. Every spatial momentum is already represented on the Wilson guards
+
+At a finite periodic stationary regulator let a uniformly randomized
+packing offset A be included in the exterior record Y of
+ShortWilsonTubeContractionFromExteriorLinksAlone.txt. Assume a fixed
+orientation of translated elementary spatial plaquettes whose four
+links the record observes on a nonempty periodic subset. Write χ_A(x)
+for its mask and d>0 for its fraction. Equivalently use any fully
+observed local template with such a mask. For the plaquette trace
+h_x subtract its stationary mean. With V the spatial site count set
+
+  F_p=V^−1/2 Σ_x e^(ip·x) h_x,   W_p=V^−1/2 Σ_x χ_A(x)e^(ip·x)h_x/d.
+
+Then W_p is measured by Y on the relevant endpoint and averaging A
+alone yields F_p pointwise on that endpoint. Write
+G_p(s)=⟨F_p,M^(s/a_latt) F_p⟩ for the normalized stationary transfer,
+with a_latt the time spacing. For g_s=M^(s/(2a_latt))F_p,
+
+  ||E[g_s|Y]||² ≥ G_p(s/2)² / ||W_p||²,
+  ||W_p||² = Σ_K |χ̂(K)/d|² G_(p+K)(0).                            (7)
+
+Use the normalized discrete Fourier series of one mask. Its zero
+coefficient is d; K ranges over distinct torus reciprocal frequencies.
+Its offsets change only coefficient phases. Orthogonality of spatial
+translation characters for the actual stationary Wilson law proves
+the second identity. The first follows by testing the conditional
+projection against W_p, since its pairing with g_s is exactly the
+pairing of F_p with g_s. The denominator is positive for every allowed
+p. Under product Haar distinct elementary plaquette traces have zero
+cross terms by integration over a private edge and are nonconstant.
+Consequently their masked Fourier combination cannot vanish
+identically. The stationary Wilson cut has strictly positive density
+relative to this Haar law. Assume nondegenerate spatial periods so
+distinct translates here give distinct plaquettes.
+
+This is a regulator result for the actual observed spatial guards.
+The full guard history may predict even more than the single test in
+(7). Momentum selection alone supplies no missing representation on
+the exterior; the actual late source normalization and the reciprocal
+frequency weights matter. Equation (7) is a lower bound on the
+captured part, not on the innovation needed by a gap proof. Equations
+(1)–(6) refer to the calibrated stress sources; no identification of
+a bare spatial plaquette in (7) with that calibrated trace is needed.
+
+Conservation, the phase barycenter, stress normalization and the
+basic spectral-matrix derivation are documented with pinned references
+in LocalEnergyTraceSumRuleAtLatePhysicalTime.txt and
+PhysicalStressTraceInverseSixthMoment.txt. The complete threshold of
+all physical source channels remains open.

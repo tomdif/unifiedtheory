@@ -1,0 +1,164 @@
+The zero-frequency Wilson action and the ordered thermal spectrum
+
+1. A static response that survives all nonzero-frequency subtraction
+
+Use the original untwisted, gauge-projected SU(2) transfer on a
+periodic N^3 spatial lattice. Haar measure has mass one and the
+plaquette price is 1-Re U_p. Fix an even clock m>=8. For its raw
+positive transfer eigenvalues in decreasing order set
+
+  Z_r=Tr K_b^r,     p_i=lambda_i^m/Z_m,     R=sum_i p_i^2,
+  H=-log R,        d_i=partial_b log lambda_i,
+  V_stat=Var_p(d_i),                A=Z_m Z_(3m)/Z_(2m)^2.
+
+For a degenerate eigenvalue choose the branches diagonalizing its
+compressed derivative. Thus V_stat is the entire zero-frequency
+weight of the actual centered action insertion as in section 1 of
+SeparatedWilsonActionAtTheEntropyCrossing.txt. Trace differentiation
+and Cauchy-Schwarz, retaining the exact third thermal moment, give
+
+  |H'|=2m |Cov_p(p_i/R,d_i)| <= 2m sqrt(A-1) sqrt(V_stat).       (1)
+
+Indeed sum p_i^3/R^2=A. This calculation already discards every
+off-diagonal transition between unequal transfer eigenvalues.
+
+The fixed-geometry Wilson estimate of WeakCouplingShapeOfTheSigned-
+WilsonClock.txt, sections 1-2, reads, for every fixed r>=4,
+
+  Z_r ~ L_N(b)^r B_N(b) F_N(r),
+  B_N(b)=const_N b^(3/2) log b,
+  F_N(r)=r^(-9/2) product_(k!=0) (1-exp(-r gamma_k))^(-6),
+  gamma_k=2 asinh(sqrt(sum_i sin^2(pi k_i/N))).
+
+All k here are discrete spatial frequencies modulo N. L_N is the
+common raw bulk factor. The estimate first takes b to infinity at
+fixed N and r. It gives H(cb)-H(b) -> (3/2)log c for fixed c>1,
+and A -> A_N,m=F_N(m)F_N(3m)/F_N(2m)^2. Integrate (1) on [B,cB]
+before sending B to infinity. The ordinary existence of the limit
+of A makes its bound uniform on each such tail interval. No
+derivative of an asymptotic remainder is used. The result is
+
+  liminf_(B->infty) [1/log c] int_B^(cB) mb sqrt(V_stat) db/b
+                       >= 3/[4 sqrt(A_N,m-1)].                    (2)
+
+For N=2m the constant has a positive large-m limit. Explicitly
+
+  lim_m A_(2m),m = (4/3)^(9/2)
+    product_(k in Z^3, k!=0) [(1+x_k)^2/(1+x_k+x_k^2)]^6,
+  x_k=exp(-pi |k|).                                               (3)
+
+To see convergence, take integer frequencies centered at zero.
+For each fixed k, m gamma_k -> pi |k|. Also m gamma_k >= c0 |k|
+with c0=2 asinh(sqrt(3))/sqrt(3), since sin(pi |u|/N)>=2|u|/N
+for |u|<=N/2 and asinh(y)/y decreases on [0,sqrt(3)]. Each positive
+logarithm in the product is at most 6 exp(-m gamma_k), so dominated
+convergence applies. The product in (3) including its prefactor
+is about 60.03044, giving about 0.09762 on the right side of (2).
+Only strict positivity and finiteness are needed.
+
+This is an actual Wilson contribution to the stationary spectral
+response. An estimate that removed all stationary action motion in
+the fixed-box weak-coupling regime would contradict (2). In this
+order H grows, and (2) does not control the small-entropy crossing
+or the physical schedule b asymptotic to a constant times log N.
+
+2. The response seen directly in the ordered heat probabilities
+
+At fixed N,m the integer-cover equivalents also determine the
+finite-multiplicative-step affinity of the complete thermal spectra.
+This keeps all their multiplicities and removes all motion of the
+transfer eigenvectors. Introduce the positive density of energies
+E>=0 with cumulative function
+
+  D(E)=sum_n (E-E_n)_+^(9/2)/Gamma(11/2),
+  E_n=sum_(k!=0, a=1,...,6) n_(k,a) gamma_k,  n_(k,a) in N_0.
+
+The occupation sums below any fixed E are finite. D is continuous,
+strictly increasing from zero to infinity, and its Laplace-Stieltjes
+transform is F_N(r). The zero occupation contributes the power
+E^(9/2). The powers and oscillator multiplicities follow from the
+actual Wilson partition equivalent above; the energy variable here
+uses its bulk factor L_N and is dimensionless.
+
+Define x_i=(lambda_i/L_N)^m and the probability sum_i p_i delta_x_i.
+For each integer j>=0 its j-th moment tends to F_N((j+1)m)/F_N(m)
+by the (j+1)m-cover formula. These are the moments of the pushforward
+of exp(-mE)dD(E)/F_N(m) by E -> exp(-mE). The target is supported
+in [0,1] and is moment determinate. Bounded higher moments give
+tightness and uniform integrability of each fixed lower power.
+It follows that the actual atomic probabilities converge weakly to
+this continuous target. In particular for every 0<y<1,
+
+  #{i:x_i>y}/B_N -> D(-log(y)/m).                                 (4)
+
+Multiply the integral of 1_(x>y)/x against the atomic law by
+Z_m/(B_N L_N^m) -> F_N(m) to verify this count, using continuity
+of the target at y. Inverting (4) by strict increase of D gives
+for each u>0 the actual ordered thermal quantile
+
+  B_N p_(floor(B_N u)+1) -> f(u)=exp[-m D^(-1)(u)]/F_N(m).       (5)
+
+Both the piecewise constant quantity on the left, considered as a
+density in u, and its limit integrate to one, so convergence holds
+also in L^1 by Scheffe's lemma. This accounts for all ranks, even
+if exceptional eigenvalues lie above the bulk scale.
+
+For c>1 put z=c^(3/2). Since B_N(cb)/B_N(b)->z, changing the
+rank coordinate from B_N(cb) back to B_N(b) and using continuity
+of dilations in L^1 yields
+
+  lim_(b->infty) sum_i sqrt(p_i(b) p_i(cb))
+       = int_0^infty sqrt(f(u) f(u/z)/z) du < 1.                 (6)
+
+The sum is exactly the affinity of these two rank densities at the
+same rank subdivision. L^1 convergence implies L^2 convergence of
+positive square roots. Strictness follows from Cauchy-Schwarz and
+the distinct limits of f(u) and f(u/z)/z at u=0, namely 1/F_N(m)
+and 1/[z F_N(m)]. Thus even the optimum unitary alignment of the
+physical Gibbs spectra at the two couplings retains a strict loss.
+The energy shape and the rescaling of the effective number of ranks
+are determined by the original non-Abelian finite-lattice integral.
+No assertion about the thermal profile in the mesh-first physical
+limit is made.
+
+The same conclusions hold after projection to any one fixed electric
+center character, in particular to the center-neutral Hilbert space.
+For every fixed cover r the trace with any nonidentity temporal
+center twist is o(Z_r), by the isolated twisted flat-orbit integral
+in section 3 of WeakCouplingShapeOfTheSignedWilsonClock.txt. The
+positive character-projected trace is consequently asymptotic to
+Z_r/8 for each r. Use B_N/8 in (4)-(5). The factor cancels from
+A_N,m, from B_N(cb)/B_N(b), and from the affine density in (6)
+when expressed in the corresponding rank coordinate. The proof
+does not require an average across superselection sectors.
+
+3. A finite-step loss on increasing boxes in the stated order
+
+There is a strict finite-step loss in (6) even after N=2m tends to
+infinity, still taking b to infinity first for every m. Define
+D_infty(E) by the same occupation formula as D, now using energies
+pi |k| for every k in Z^3 except zero, each with multiplicity six.
+Set P=product_(k!=0)(1-exp(-pi |k|))^(-6). The lower frequency
+bound used for (3) implies that on every bounded energy interval
+only finitely many oscillator occupation vectors enter, uniformly
+in m. Consequently m^(9/2) D_(2m)(E/m) -> D_infty(E), pointwise
+at every E, and m^(9/2) F_(2m)(m) -> P. Strict monotonicity and
+normalization as above show that the densities
+
+   m^(-9/2) f_(2m),m(m^(-9/2)u)
+          -> f_infty(u)=exp[-D_infty^(-1)(u)]/P
+
+converge in L^1. The limiting affinity in (6) is therefore given by
+the same formula with f_infty, also after the second limit. At
+E<pi there are no occupied nonzero oscillator modes. Using just
+this interval in half the squared Hellinger distance gives the
+explicit, strictly positive deficit
+
+  1-lim_m lim_b sum_i sqrt(p_i(b)p_i(cb))
+       >= 1/[2P Gamma(9/2)] int_0^pi x^(7/2)
+            [exp(-x/2)-z^(-1/2) exp(-x z^(-2/9)/2)]^2 dx.       (7)
+
+Here x=(Gamma(11/2)u)^(2/9). For z>1 both rank arguments stay in
+the displayed zero-occupation interval. This isolates a contribution
+from the soft flat directions even when all changing transfer
+eigenvectors and all fixed electric-center labels have been removed.

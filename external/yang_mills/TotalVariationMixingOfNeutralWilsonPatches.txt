@@ -1,0 +1,226 @@
+Local Wilson patch information in the original periodic ensemble
+18 November 2026. Analytical consequence of the quantitative Wilson
+pressure and microscopic Ward estimates. No condition on thermal rows.
+
+1. Joint total variation with the complete remote environment
+
+Use the original periodic SU(2) Wilson N⁴ torus, probability Haar,
+b=β on the matched trajectory, and R=floor(b^(1/16)). Fix a tangential
+12 plaquette p; optionally include its translate q at a separation j
+along time, 1≤j≤R. Base p at its own origin and transport q to it by
+the straight temporal path. Write Z_i=√b Im W_i for these based unit
+quaternions. Let Ξ contain ALL original links outside a coordinate
+cube of radius C(R+1) containing the plaquettes, transport paths and
+the compact Ward stencils below. In total variation distance,
+
+  dist(Law(Z,Ξ), Gaussian(0,Σ_j) × Law(Ξ)) ≤ C ε_b,
+                  ε_b=b^(−1/240)(log b)^(1/4).                     (1)
+
+For one plaquette Σ=(1/2)I_3. For two, Σ_j has both diagonal blocks
+(1/2)I_3 and off-diagonal blocks k(j)I_3, with k the exact lattice
+Maxwell covariance. The error is uniform over 1≤j≤R and placements
+on the isotropic physical torus. The conditioning interpretation of
+(1) is the MEAN, under the actual law of Ξ, of the total variation of
+the posterior from the indicated Gaussian. This permits an arbitrary
+measurable test of the outcome AND remote data, without fixing an
+atypical remote configuration.
+
+Here are details. Equations (2)–(6) of
+GrowingDistanceNeutralPlaquetteEstimate.txt use a zero-Haar-divergence
+edge rotation V_e in a common root frame. For each target i take its
+compact exact stencil h_i=dη_i, with ||η_i||_1≤CR. Its covariance
+entries h_i(p_j) differ from (Πδ_i)(p_j) by O(R^(−2)). Each centered
+color variable Z_i^A has an approximation by the stencil B^A(h_i)
+in L² with error Cε_b, by that note's (6). Apply Haar integration
+by parts to f(Z,Ξ), bounded and continuously differentiable in the
+finite-dimensional Z argument with bounded derivatives. It may be
+any measurable function of Ξ, which contains no varied edge. The
+edge derivatives and action scores in that note's (3), the chain
+rule and ||η_i||_1≤CR give, for each coordinate I=(i,A),
+
+ |E[ Z_I f(Z,Ξ) − Σ_J Σ_(IJ) ∂_J f(Z,Ξ)]|
+ ≤ C[ε_b ||f||_∞ + (R^(−2)+R³/√b)||∇_Z f||_∞].                  (2)
+
+In detail, the error in the action scores costs CR³||f||_∞/√b and
+is absorbed into ε_b. The derivative of the test costs
+CR³||∇f||_∞/√b since there are at most six target coordinates.
+Replacing B^A(h_i) by Z_I costs Cε_b||f||_∞ by ordinary Cauchy–
+Schwarz. Measurable exterior tests follow by integrating with the
+outside coordinates held fixed. No differentiation of Ξ occurs.
+
+To use (2) for arbitrary events, mollify any bounded test φ(Z,Ξ),
+|φ|≤1, in its Z coordinates at scale ℓ≤1, preserving measurability
+in Ξ and giving Lipschitz bound C/ℓ. There is a uniform smoothing
+cost O(ℓ)+O_K(b^(−K)) for its expectation in the Wilson law, for
+each fixed K. To prove it, leave one private spatial edge per target
+out of the conditioning. Choose different spatial orientations at
+the two ticks; the two edges share no plaquette, including when j=1.
+The straight temporal root path uses neither. Conditional on all the
+remaining coordinates, the private edges have independent sphere
+densities proportional to exp(κ a·u), κ≤6b. Each change to its based
+plaquette is an isometry by left/right group rotations, with inversion
+allowed. For that tilted law the sphere Fisher information is
+
+    E|∇ log f|²=κ² E[1−(a·u)²]=3κ E[a·u]≤18b.
+
+This follows by integrating the Laplacian of a·u. Include a smooth
+cutoff equal to one when Re W≥3/4, vanishing for Re W≤1/2, for
+each mark. Its omitted mass in the ORIGINAL law is O_K(b^(−K))
+by the strict-cell plaquette price moments. On the support the
+Jacobian from W to Im W and its inverse derivatives are uniformly
+controlled. Upon the √b scaling, the cut-off density in Z has
+L¹-gradient norm ≤C b^(−1/2)(1+√(18b))≤C per coordinate, uniformly
+in the conditioned links. This follows by differentiating the density
+and chart Jacobian under the change of variables; Cauchy–Schwarz
+turns conditional Fisher into a bound for the L¹ gradient. The
+cutoff vanishes before the fold in Im W, so extension by zero across
+the chart boundary produces no surface term. Integrate the standard
+L¹ translation estimate against the mollifier and then the complement.
+This proof permits dependence of φ on Ξ, since Ξ is retained in the
+private-edge conditioning. The Gaussian smoothing cost is also O(ℓ).
+
+For the mollified test at each Ξ, solve the Gaussian Stein equation
+Σ:∇²u−z·∇u=φ_ℓ−E_G φ_ℓ by the negative integral of the centered
+Ornstein–Uhlenbeck semigroup. Its gradient is bounded by C and its
+Hessian by C/ℓ, uniformly in Ξ. Indeed integration by parts against
+one Gaussian coordinate costs C e^(−t)/√(1−e^(−2t)) at semigroup
+time t; for the Hessian first take the other derivative on φ_ℓ.
+These bounds are integrable and uniform in j because the dimension
+is fixed and 1/2−k(1)>0 bounds the least covariance eigenvalue.
+The Fourier expression of the Ward note gives 0<k(j)≤k(1)<k(0)=1/2.
+Apply (2) to the components of ∇u as functions of (Z,Ξ) and sum.
+At ℓ=1/R the errors ℓ+R(R^(−2)+R³/√b) are O(ε_b). Taking the
+supremum over bounded φ proves (1).
+
+2. Other fixed neutral magnetic patches
+
+The one-patch conclusion also holds for any fixed finite connected
+spatial graph in a contractible box, with constants depending on the
+graph. Use a spanning tree and take the based fundamental cycle product
+W_i for each off-tree chord; a tree alone has trivial invariant
+information. For the nontrivial cycles choose fixed finite oriented
+plaquette fillings s_i. The limiting covariance per color is
+〈Πs_i,Πs_j〉 where Π is the exact lattice two-form projection. It
+is positive definite: Πs=0 implies d* s=0, whereas the boundaries
+of these fundamental cycles contain distinct off-tree chords and
+are linearly independent. Changing the filling leaves this Gram
+unchanged. On multiplying the finitely many based plaquettes in
+a filling, √b Im W_i differs from the linear signed curvature sum
+by O(b^(−1/2)) in any fixed L^p, using the actual price moments and
+fixed paths as in section 4 of the Ward note. For the derivative in
+(2), the varied loop has the oriented edge coefficients of its cycle
+up to O(R²/√b) per varying edge: insert the generator at each traversal
+and compare its transports in the common root by the same plaquette
+filling bound. Equivalently differentiate the finite face product,
+whose nonleading differentiated terms contain another small angle.
+Apply (2) with the corresponding finite linear combinations of stencils.
+
+In the density estimate keep all tree and other links fixed except
+the selected chords. Each based W_i is then a Haar isometry of its
+own chord, whose multipliers are independent of ALL those chords.
+Chords can share a plaquette. For each chord separately, conditioning
+on the others gives the same one-edge Fisher estimate ≤18b, hence the
+joint conditional density has the required partial L¹-gradient bound
+in each variable (integrate the conditional estimate). Its bad chart
+probability is superpolynomial in b by the fixed fillings. This gives
+(1) for the graph with its fixed nondegenerate covariance. Every
+local neutral magnetic function on the graph factors through these
+holonomies up to common conjugation. With superpolynomially small
+exception, the scaled imaginary coordinates recover each full W_i
+by its positive real part. In particular the total variation between
+the actual joint law of the invariant graph information and Ξ and
+the PRODUCT OF ITS ACTUAL MARGINALS is O_graph(ε_b), by contraction
+and the triangle inequality. The same bound holds for any observable
+on a physically distant slab measurable in Ξ, at the original matched
+period, without a bound on the partition function or its state count.
+
+3. The optimized two-event dependence and a failed gluing inequality
+
+For the two elementary plaquettes define
+
+  α_(b,N)(j)=sup_(measurable A,B) |Pr(Re W_1∈A, Re W_2∈B)
+                                 −Pr(Re W_1∈A)Pr(Re W_2∈B)|.
+
+This is the ordinary strong-mixing coefficient between their neutral
+angle sigma algebras. It allows cutoff-dependent events. By (1),
+α_(b,N)(j) differs by at most Cε_b from the corresponding coefficient
+for the squared radii of two standard three-dimensional Gaussians
+with coordinate-wise correlation r_j=2k(j). For the upper bound use
+Re W_i=√(1−|Z_i|²/b) on the good chart and extend test sets measurably
+to all radii. For the reverse bound every radius event for |Z_i|² is
+exactly a measurable event of Re W_i since |Z_i|²=b(1−(Re W_i)²).
+The statement compares centered probabilities, so both marginals
+are included in the total variation error.
+
+For any bounded radial functions f,g of standard Gaussian vectors,
+the Mehler transfer acts by r^k on Wiener chaos of order k. Radial
+functions have no odd chaos; their centered second chaos is the one
+direction (S−3)/√6, where S is chi-square with three degrees of
+freedom. On the remaining centered radial space the norm is ≤r^4.
+These statements also follow by expanding the ordinary multivariate
+Hermite generating function and averaging rotations in each argument.
+Consequently for all indicator functions of the radius the covariance
+is
+
+    (r²/6) E[(S−3)1_A] E[(S−3)1_B] + O(r^4),
+
+uniformly over the events. The largest absolute first factor is
+d_3=E[(S−3)_+]=2(3/2)^(3/2)e^(−3/2)/Γ(3/2), attained by S>3.
+Thus the original Wilson test obeys, uniformly for 1≤j≤R,
+
+                 α_(b,N)(j)= (d_3²/6)[2k(j)]²
+                                      + O(k(j)^4+ε_b).             (3)
+
+In particular, as j→∞ with j^8 ε_b→0 (and 2j≤R), the sharp leading
+value is [2d_3²/(3π^4)] j^(−8), since k(j)~1/(π²j^4). On these
+original periodic Wilson tori α_(b,N)(2j)/α_(b,N)(j)^2 therefore
+diverges. No universal finite prefactor in a same-patch squaring
+inequality can hold across this range. Conditioning only on the
+intermediate plaquette omits propagation through the rest of the
+spatial slice. Both endpoints in this obstruction are actual neutral
+magnetic events, with the optimal leading event explicitly identified.
+
+The bounds apply to bounded raw patch tests and to unnormalized event
+mixing. Arbitrary unit-variance functions supported on very rare
+events need additional control of the true marginal denominators.
+The indicated patches have fixed numbers of fine edges and shrink
+in physical units. In particular (1) gives no relative decay estimate
+after normalizing a vanishing positive-heat source amplitude, and
+(3) is a microscopic separation law. The physical mass gap is open.
+
+4. Growing arrays occupying a fixed positive physical region
+
+Let M congruent copies of a fixed neutral graph have disjoint C(R+1)
+collars in the original torus and let Ξ_out be all links outside
+their union. Write Y_i for the neutral observation on graph i and
+ν for its actual marginal (translations and chosen orientations
+may equally be allowed to have separate marginals). Section 2 and
+repeated marginalization imply
+
+ dist(Law(Y_1,...,Y_M,Ξ_out), ν^M × Law(Ξ_out)) ≤ C M ε_b.         (4)
+
+Indeed all the other graph observations and Ξ_out are measurable
+outside any one collar. Replace Y_1 by its independent marginal at
+cost Cε_b in total variation, and then work on the remaining joint
+marginal of the original variables. Induction and the triangle
+inequality prove (4). No conditioning on the observed values of the
+other graphs and no independence of their collars are needed.
+Another triangle inequality bounds the distance to the product of
+the ACTUAL array marginal and the actual outer marginal by 2CMε_b.
+Consequently any functions of the complete array and the outer links
+bounded by K_1,K_2 in absolute value have covariance at most
+4 C K_1 K_2 M ε_b. This includes normalized sources when their
+sup-to-standard-deviation costs stay within that budget.
+
+For example take M comparable to b^κ, 0<κ<1/240, on a regular spatial
+grid in a fixed physical cube. Its mesh in physical units tends to
+zero; it is still much greater than the collar size a C(R+1), since
+b is comparable to log(1/a). The complete bounded observation algebra
+of this physically dense collection becomes independent in total
+variation of any separate physical slab and every other observation
+in Ξ_out. The rate in (4) is uniform over all measurable processing of
+the array. This proves physical-extent decorrelation for a sparse set
+of microscopic probes, which occupies a vanishing fraction of the
+fine lattice. A physically smeared local field can depend on the many
+unobserved plaquettes and on a cutoff-dependent normalization. The
+bound does not identify such a field with this observation algebra.

@@ -1,0 +1,32 @@
+import UnifiedTheory.Clay.YangMills.WilsonThreeReadings
+
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.monotone_slope
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.step_of_bounded
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.late_of_limit
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.raw_change
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.square_formula
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.loss_nonneg
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.convex_loss
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.convex_scaled
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.controlled_of_late
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.loss_add
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.controlled_add
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.controlled_smul
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.loss_step
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.difference_norm
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.range_step
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.offFixed_of_step
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.offFixed_of_triples
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.fixed_add
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.step_of_offFixed
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.triples_iff
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.obstruction
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.regulator_iff
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.transport
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.selected
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.vacuum_bound
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.excludes_packet
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.mix_identity
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.band_upper
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.compare_list
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThreeReadings.regulator_of_lists

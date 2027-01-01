@@ -1,0 +1,153 @@
+One-tick physical trace and three consecutive Wilson partition functions
+18 November 2026. Finite-cutoff estimates for homogeneous SU(2) Wilson theory.
+
+On the spatial N^3 torus (N>=3), put V=N^3. Let Z_j denote the trace
+of j powers of the Perron-normalized physical transfer. The following
+holds for every integer n>=1 and beta>=1, with an absolute constant C:
+
+  1 <= Z_n Z_(n+2)/Z_(n+1)^2
+    <= cosh(arcosh Z_1 / n)
+    <= cosh([CV+(9/2)log beta+C]/n).                             (1)
+
+These ratios are unchanged by any common normalization of a one-tick
+transfer. In particular the log ratio is O(N^2) at n comparable to N
+and beta comparable to log N. This is an upper bound on the original
+three partition functions. The desired heat criterion in section 4 of
+HomogeneousWilsonCurvatureBoundsPositiveSourceWindows.txt needs the
+excess above 1 divided by a^2 to decay exponentially with physical
+period after the mesh limit. Estimate (1) leaves this problem open.
+
+1. Gauge-integrated trace at one tick
+
+Let s(u)=1-Re(u), with Re equal to half the fundamental trace, and
+z=int exp(-beta s(u))du for probability Haar measure. Use one
+electric convolution C per link with kernel exp(-beta s(xy^-1))/z.
+Write w(U)=exp[-(beta/2) sum_spatial_plaquettes s(U_p)] and
+K=w C^(tensor 3V) w on the full link Hilbert space. The positive
+operator K commutes with every site gauge transformation. Positivity
+as a quadratic form follows, for example, from the nonnegative
+character coefficients of exp(beta Re u), or by expanding the
+exponential of the positive-definite fundamental character. The
+smooth positive kernel is trace class on the compact link manifold.
+Let Pi be Haar projection onto gauge-invariant states. Then
+
+ Tr_phys K = Tr(Pi K)
+   = z^(-3V) int exp[-beta sum_p s(U_p)]
+               product_(e=xy) exp[-beta s(g_x U_e g_y^-1 U_e^-1)] dU dg
+   <= z^(-3).                                                       (2)
+
+The formula includes every temporal gauge variable on the one-tick
+circle. At fixed U drop all temporal-edge factors except those on
+a spanning tree of the V sites. Integrating its leaf site variables
+successively gives z^(V-1), by Haar invariance for each U_e. The
+remaining root contributes one. It suffices to bound the purely
+magnetic integral by z^(2V-2).
+
+Tree-gauge the spatial links, fixing all nonwrapping positive 1-edges,
+all nonwrapping 2-edges in x=0, and all nonwrapping 3-edges in x=y=0.
+These V-1 links form a tree. The other 2V+1 link variables have
+product Haar in this integral: successively use vertex gauges along
+the tree, or condition on its links and translate every remaining
+link; the integrand is gauge invariant. Set aside the three wrapping
+links in directions 1,2,3 on the respective coordinate axes through
+the origin. Treat these and the tree as already known. Retain just
+the following elementary plaquettes in the magnetic action.
+
+  (i) In x=0, propagate all direction-3 links (including the wrapping
+  z bond) from y=0 through the nonwrapping y steps via yz plaquettes.
+  Their other two y edges are fixed. This supplies N(N-1) new links.
+  Starting at z=0, use the yz faces that wrap in y and do not wrap
+  in z to propagate the wrapping 2-link in z. The two participating
+  3-links are already available. This supplies N-1 more links.
+  Total in the base is N^2-1.
+
+  (ii) Across each nonwrapping x step propagate every 2-link and
+  3-link, including wrapping ones, via xy and xz faces. Both x-edges
+  are on the tree. This gives 2(N-1)N^2 distinct new links.
+
+  (iii) The wrapping 1-links form a transverse array at x=N-1.
+  Its value at y=z=0 was set aside. Propagate along any spanning
+  tree of the transverse N^2 sites with x-wrapping xy or xz faces.
+  The transverse edges in both exposed planes are known after (ii).
+  This gives N^2-1 additional links.
+
+The three counts sum to 2N^3-2. Every retained face has precisely one
+new link at its own stage, appearing once with either orientation.
+Dropping the other nonnegative prices increases the integral. Integrate
+in reverse stage order: each remaining last factor gives precisely
+z irrespective of previous links. Finally integrate the three unused
+Haar link variables. The argument uses periodic rather than open-box
+pivot counts. A direct incidence enumeration confirmed one fresh edge
+per face, no repeats, and complete edge coverage for N=3,...,18.
+
+Deleting plaquette factors and using axial gauge are established methods
+for lattice stability estimates. Related work on the ordinary free
+energy includes Faria da Veiga and O'Carroll, On Yang-Mills Stability
+Bounds and Plaquette Field Generating Function (arXiv:2205.07376),
+and Chatterjee, The leading term of the Yang-Mills free energy
+(DOI:10.1016/j.jfa.2016.04.032). The pressure calculation in
+SU2WeakCouplingPressureAndHarmonicRemoval.txt treats nearly cubic
+volumes; (2) uses the degenerate temporal length one and its full gauge
+projection. PhysicalWilsonKernelBetweenFlatTwistedWalls.txt treats
+specified walls and does not bound this integrated trace from above.
+
+2. Perron normalization
+
+The SU(2) radial Haar density is (2/pi) sin^2 theta on [0,pi].
+It gives c beta^(-3/2)<=z<=C beta^(-3/2) for beta>=1, by integrating
+the cap theta<=beta^(-1/2) for the lower bound and using
+1-cos theta>=2 theta^2/pi^2 for the upper bound. The cap has Haar
+mass h>=c beta^(-3/2).
+
+Let B be the product of these caps on the 3V spatial links. Test K on
+the indicator of B divided by the square root of its Haar probability.
+For X,Y in B each kinetic link price is <=2/beta, and any spatial
+plaquette has angle <=4/sqrt(beta) and price <=8/beta by the group
+triangle inequality and 1-cos u<=u^2/2. Hence w(X)w(Y)>=exp(-24V).
+The Rayleigh quotient is >=exp(-24V)[exp(-2) h/z]^(3V)>=exp(-C V).
+Although B is given in a fixed frame, this bounds the physical Perron
+eigenvalue: on the full space, the continuous strictly positive kernel
+has a unique normalized positive top eigenfunction. All site gauges
+preserve it, so its eigenvalue lambda is also the physical top eigenvalue.
+
+Using (2) gives Z_1=Tr_phys(K/lambda)<=exp(CV) z^(-3) and
+log Z_1<=CV+(9/2)log beta+C. An unprojected diagonal count would
+instead leave a log beta cost on each spatial link.
+
+3. Interpolation through the same homogeneous Gibbs midpoint
+
+For a fixed finite geometry write each positive physical eigenvalue
+of K/lambda as exp(-E_i) in lattice-time units. The vacuum contributes
+one to every Z_j. For 1<=h<=n use two independent draws E,E' at the
+Gibbs clock n+1. Then
+
+ A_h=Z_(n+1-h) Z_(n+1+h)/Z_(n+1)^2=E cosh(h(E-E')).              (3)
+
+All traces in (3) are finite on the same geometry. The Chebyshev
+polynomial T_h(cosh x)=cosh(hx) is increasing and convex on [1,infty).
+For x>0 its first derivative at cosh x is h sinh(hx)/sinh x.
+This derivative increases, since u coth u increases on (0,infty)
+as sinh u cosh u >= u. Continuity covers x=0. Jensen now gives
+
+ A_1 <= cosh(arcosh(A_h)/h),     A_1-1 <= (A_h-1)/h^2.           (4)
+
+For the second inequality, cosh(hx)-1>=h^2(cosh x-1) pointwise,
+as follows from the power series. Both are exact comparisons of fully
+gauge-integrated traces and require no identification of a stress
+insertion. At h=n, Z_(2n+1)<=Z_(n+1) and Z_(n+1)>=1 show A_n<=Z_1.
+This proves (1), using arcosh u<=log(2u). At n much larger than
+V+log beta it further gives A_1-1=O((V+log beta+1)^2/n^2). At fixed
+physical volume and clock the mesh gives n of order N, not N^3.
+
+The area order cannot be improved from the first-trace entropy bound
+and spectral positivity alone. For a positive finite transfer with
+one top eigenvalue and D identical excited eigenvalues exp(-epsilon),
+choose epsilon=log(D)/(n+1). The vacuum and the excited block then
+have equal probability at the midpoint, so A_1=cosh^2(epsilon/2)
+and Z_1=1+exp(n epsilon). Taking log D of order V and n of order N
+gives log A_1 of order N^2. The transfer can have strictly positive
+entries: take exp(-epsilon) times the identity plus (1-exp(-epsilon))
+times the orthogonal projection onto the constant unit vector. This
+example only tests a deduction from the entropy bound. Decay for the
+Wilson system requires additional information on its actual Gibbs
+energy distribution.

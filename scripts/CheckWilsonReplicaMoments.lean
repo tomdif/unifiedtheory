@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonReplicaMoments
+
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.positive_residual
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.product_discard
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.conditioned_coefficient
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.arc_comparison
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.repeated_geometry
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.existing_margins
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.diagonal_margins
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.accuracy_margins
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.adjacent_pairs
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.cycle_second_moment
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.cycle_error
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.fourth_log
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.orthogonal_square
+#print axioms UnifiedTheory.Audit.WilsonReplicaMoments.positive_block

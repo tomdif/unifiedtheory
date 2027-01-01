@@ -1,0 +1,9 @@
+import UnifiedTheory.Audit.WilsonChartAssemblyBounds
+
+#print axioms UnifiedTheory.Audit.WilsonChartAssemblyBounds.edge_cost
+#print axioms UnifiedTheory.Audit.WilsonChartAssemblyBounds.gauge_charge
+#print axioms UnifiedTheory.Audit.WilsonChartAssemblyBounds.overlap_absorb
+#print axioms UnifiedTheory.Audit.WilsonChartAssemblyBounds.primitive_scale
+#print axioms UnifiedTheory.Audit.WilsonChartAssemblyBounds.signed_step
+#print axioms UnifiedTheory.Audit.WilsonChartAssemblyBounds.line_cost
+#print axioms UnifiedTheory.Audit.WilsonChartAssemblyBounds.combined_root_cost

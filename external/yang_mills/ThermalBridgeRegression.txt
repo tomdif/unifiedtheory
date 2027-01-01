@@ -1,0 +1,276 @@
+FINITE-PERIOD TWO-NEIGHBOR REGRESSION AND A POSITIVE-FREQUENCY OBSTRUCTION
+2026-11-17. Authorized swarm continuation.
+The continuum Yang--Mills mass gap remains UNPROVED.
+
+1. Result and precise norm
+
+The stationary two-neighbor tanh bound has an exact finite-period
+replacement. Its operator is a positive bridge-resampling contraction,
+not the thermal difference-energy operator H_left-H_right. A strictly
+positive, reversible three-state transfer gives a complete source with
+ONLY strictly positive difference frequency, orthogonal to the vacuum,
+for which replacing the bridge contraction by the modular tanh filter
+is false. The discrepancy persists as that positive frequency tends to
+zero. It is not merely an unremoved zero-energy sector.
+
+All boundary-source norms below are the exact complete-source OS norms
+of SwarmOrderedBoundaryRecovery. After embedding that boundary function
+into the original full periodic path, its conditional innovation is
+measured in that path's L2 norm. This latter projection reads both sides
+of the reflection plane; its output is not asserted to be a positive-
+half source, an OS representative, or an actual RG observable. In
+particular this is NOT an identity for ||[F-QF]||_OS. The proposed shortcut
+being tested is precisely the stationary-style conditional regression
+estimate on the norm-controlled two-boundary representative.
+
+The finite example is not a Yang--Mills model or a calibrated source of
+the accepted construction. It disproves a general transfer inference,
+not the continuum mass gap or an estimate using additional YM input.
+
+2. The original two boundary and neighboring boundary laws
+
+Let T be the actual normalized symmetric positive transfer kernel at a
+finite cutoff, and k_j(x,y) the kernel of T^j. Retain its original spatial
+weights, gauge integrations, and normalization. A finite state kernel
+suffices for the counterexample. For the original Wilson application
+the formulas below are integrals rather than sums on the spatial field
+space. Work with invariant functions where the temporal gauge variables
+have been integrated in each slab. No global temporal gauge fixing is
+required. Assume all displayed kernels strictly positive.
+
+Take a periodic path of length 2L, with reflection boundaries at 0,L,
+L>=3, and let Z=Tr(T^(2L)). For a complete positive-half source F let
+A=A_F and f(x,y)=A(x,y)/k_L(x,y). Its exact norm is
+
+       ||[F]||_OS^2=||f||_nu^2=||A||_HS^2/Z,
+       nu(dx dy)=k_L(x,y)^2 dx dy/Z.                         (1)
+
+Embed f as f(U_0,U_L) on the full original periodic path. The law of
+(U_1,U_L), and also of (U_-1,U_L), is
+
+       mu(dv dy)=k_(L-1)(v,y) k_(L+1)(v,y) dv dy/Z.         (2)
+
+Their joint law, with the second reflection field retained, is
+
+ P(U_-1=du,U_1=dv,U_L=dy)
+   =k_2(u,v) k_(L-1)(u,y) k_(L-1)(v,y) du dv dy/Z.         (3)
+
+Equations (1)--(3) follow by integrating the other segments of the SAME
+periodic path. Neither boundary law is a product of singleton means.
+The lengths sum to 2L in every expression. Both neighboring fields are
+conditionally independent given U_0,U_L, with the respective bridge
+transition T(x,v)k_(L-1)(v,y)/k_L(x,y).
+
+3. The exact regression operator
+
+Define C:L2(nu)->L2(mu) as conditional expectation onto (U_1,U_L):
+
+ (Cf)(v,y)= integral T(v,x) k_L(x,y) f(x,y) dx/k_(L+1)(v,y).
+          = (T A)(v,y)/k_(L+1)(v,y).                       (4)
+
+It is a contraction. Its actual weighted adjoint is
+
+ (C*g)(x,y)= integral T(x,v) k_(L-1)(v,y) g(v,y) dv/k_L(x,y).
+
+The neighbor cross-covariance operator D=CC* has kernel formula
+
+ (Dg)(v,y)= integral k_2(v,u) k_(L-1)(u,y)g(u,y)du
+                                           /k_(L+1)(v,y). (5)
+
+Thus D is a positive self-adjoint Markov contraction in L2(mu). This
+uses the actual weighted adjoint; writing an unweighted symmetric
+formula for D would be wrong. Put S=C*C on L2(nu), also a positive
+self-adjoint Markov contraction. All operators act fiberwise in y.
+
+Let Q be conditional expectation onto the full exterior of U_0 in
+the original periodic path. That exterior includes U_-1,U_1,U_L. For
+any g in L2(mu), its sum on the two neighboring boundaries is available
+to Q. Projection and (2)--(5) give
+
+ ||f-Qf||_path^2
+ <=||f(U_0,U_L)-g(U_-1,U_L)-g(U_1,U_L)||_path^2
+ =||f||_nu^2+2<g,(I+D)g>_mu-4 Re<Cf,g>_mu.
+
+Choose g=(I+D)^(-1)Cf. Since D>=0 this inverse is bounded. The push-
+through identity C*(I+CC*)^(-1)C=S(I+S)^(-1) yields
+
+ ||f-Qf||_path^2
+ <= <f,(I-S)(I+S)^(-1)f>_nu
+ <= <f,(I-S)f>_nu
+ = ||A||_HS^2/Z
+   - integral [k_(L-1)(v,y)/k_(L+1)(v,y)]
+                           |(T A)(v,y)|^2 dv dy/Z.        (6)
+
+This is valid for complex complete sources; real parts in the quadratic
+minimization handle the cross terms. It remains an upper bound when Q
+conditions on a still larger exterior, including temporal gauge links
+and same-slice spatial links outside a specified block. Those variables
+only enlarge the available prediction algebra.
+
+The inverse in (6) is the optimal symmetric linear predictor from these
+two neighboring boundary spaces. It need not equal the complete nonlinear
+conditional predictor. The final quantity is nonnegative by conditional
+expectation contraction, including its precise kernel ratio.
+
+S has no established equality or comparison with the modular translation
+of A by T A T^(-1). It describes removing and rebuilding a boundary from
+a neighboring boundary while keeping the other reflection field. When
+ground-state dominance justifies replacing k_j by h tensor h, C becomes
+the Perron Markov transfer and S becomes its square. Making that replacement
+uniform in the accepted mesh-first limits is additional work; (6) itself
+requires no such replacement.
+
+4. Exact positive-frequency counterexample
+
+Set a=1, q=1/2, u=(1,-1,0)^T, v=(1,1,-2)^T and, for 0<delta<=1/8,
+
+ T=q I+(1-q)11^T/3-delta uu^T/2.                           (7)
+
+It is symmetric, row stochastic and entrywise strictly positive. Its
+orthogonal eigenvectors 1,u,v have eigenvalues 1,lambda=q-delta,q,
+all strictly positive. Thus H=-log T is nonnegative and both standard
+site and link transfer reflection positivity hold. No arbitrary signed
+transfer is being substituted.
+
+Take L=4, so the original periodic path has eight sites. The complete
+source is supported on the single positive-half bond (1,2):
+
+           F(U_1,U_2)=u(U_1)v(U_2)/T(U_1,U_2).             (8)
+
+All its entries have absolute value at most 12 in the stated parameter
+range. The source and its one-step translate on (2,3) are strictly
+inside the positive half. Its whole half-path kernel is
+
+        A=T(uv^T)T^2=(lambda/4)uv^T,
+        Z=1+lambda^8+q^8,
+        ||[F]||_OS^2=3lambda^2/(4Z).                       (9)
+
+It is orthogonal to the finite-period vacuum A_1=T^4, since u and v are
+orthogonal transfer eigenvectors. Its spectral matrix contains only the
+entry from right v to left u. Consequently its complete source spectral
+measure is supported at the SINGLE strictly positive frequency
+
+                omega=E_u-E_v=log(q/lambda)>0.
+
+Translation of the entire source by a safe k steps multiplies A by
+(lambda/q)^k. The proposed modular-tanh bound would be
+
+ int |tanh(omega)| dmu_F
+      =[(q^2-lambda^2)/(q^2+lambda^2)] ||[F]||_OS^2.        (10)
+
+Now condition on the original exterior of U_0. It is enough to retain
+the event U_-1=U_1=U_L=2. At that event the conditional probabilities of
+U_0=0,1,2 are 1/18,1/18,8/9. Meanwhile k_4(0,2)=k_4(1,2)=5/16, so
+
+                  f(0,2)=-8lambda/5,
+                  f(1,2)= 8lambda/5,
+                  f(2,2)=0.
+
+This exterior event has probability 25/(288Z), obtained from (3) using
+k_2(2,2)=1/2 and k_3(2,2)=5/12. Its single contribution to the true
+conditional variance is 2lambda^2/(81Z). All other contributions are
+nonnegative. Therefore
+
+      ||f-Qf||_path^2 >= (8/243)||[F]||_OS^2.              (11)
+
+For delta=1/100, lambda=49/100, the factor in (10) is 99/4901, strictly
+less than 8/243. Equations (10),(11) contradict the proposed modular-
+tanh innovation inequality with exact rational constants.
+
+More decisively, the right factor in (10) tends to zero as delta tends
+to zero while the lower ratio (11) stays 8/243. No universal constant
+multiple of that filter can control this innovation over all positive
+reversible transfers and complete sources, even after excluding every
+zero-frequency component. Every safe heat buffer rescales both sides by
+the same positive scalar, so buffering does not repair the inference.
+
+At larger half-period L, the same one-bond source has A=lambda q^(L-2)uv^T.
+The analogous selected exterior yields lower ratio
+
+    (1/54)[(1+2q^(L-1))/(1-q^L)]^2 >=1/54.                (12)
+
+Thus longer safe finite buffers are available. These are statements at
+finite cutoff and finite period. They do not assert a uniform violation
+along the accepted four-dimensional YM mesh trajectory or after its
+volume limit; the source norms and parameters may behave differently
+there. They show exactly why difference-energy control alone is not the
+missing original conditional estimate.
+
+5. A valid single-slice thermal bound
+
+There is a separate positive route for a REAL multiplication observable
+b(U_0) at the reflection slice. It is not a general function f(U_0,U_L)
+arising from a complete half-source. Put rho=T^(2L)/Z, H=-a^(-1)log T
+and assume the first absolute difference-energy moment below is finite.
+For this special source A=M_b T^L, define
+
+ dmu_b(omega)=Z^(-1)sum_ij |b_ij|^2 exp(-2La E_j)
+                                      delta_(E_i-E_j)(domega).
+
+Hermiticity of M_b gives the exact thermal pairing on positive omega:
+
+                 dmu_b(-omega)=exp(-2La omega)dmu_b(omega).
+
+The ordinary neighboring-slice correlation, with the same original
+periodic law, is C_b(k)=Tr(M_b T^k M_b T^(2L-k))/Z. Taking b(U_1) as
+an exterior predictor gives
+
+ ||b(U_0)-Qb(U_0)||_path^2 <=2[C_b(0)-C_b(1)].             (13)
+
+Pairing positive and negative differences expresses its bracket as
+
+ integral_(omega>0) (1-exp(-a omega))
+               (1-exp(-(2L-1)a omega)) dmu_b(omega).
+
+For omega>0 the integrand coefficient is at most
+a omega(1-exp(-2La omega)). Hence
+
+ ||b(U_0)-Qb(U_0)||_path^2
+ <=2a integral omega dmu_b(omega)
+  =a Tr(rho [M_b,[H,M_b]]).                               (14)
+
+In infinite dimension, the last expression denotes the thermal quadratic
+form defined by the absolutely convergent spectral first moment. Writing
+it as an operator double commutator requires the corresponding domain
+and trace conditions. In finite dimension there is no domain issue.
+The elementary estimate 1-exp(-x)<=x proves the bound; thermal pairing
+makes its right side nonnegative.
+
+Unlike the rejected modular bound for complete sources, (14) retains a
+thermal response of the SINGLE multiplication observable. It is not a
+physical low-energy estimate for an arbitrary complete source vector.
+Its application to the calibrated construction would require a uniform
+bound on that response along the accepted mesh-first limits, and a
+justified reduction of the source to this special multiplication form.
+Neither follows from the complete-source Gram bounds alone.
+
+6. Verification and next use
+
+scripts/probe_yang_mills_thermal_bridge_regression.py uses Fraction
+arithmetic throughout. Four regression cases verify both actual weighted adjoints,
+D=CC*, S=C*C, stochasticity, weighted symmetry, both forms of (6), the
+direct quadratic prediction error, and the strict failure of (10).
+Three cases have positive frequency (delta=1/100,1/1000,1/10000). A
+two-state commuting-source case also verifies the zero-frequency limit.
+
+For one two-state and one three-state case the script independently
+enumerates all 256+6561 original periodic paths. It checks the common
+partition function, the COMPLETE reflected source norm, and the complete
+reflected source/translated-source correlation against the transfer
+formulas. The three-state norm is not a coincident moment of F.
+
+A fifth exact case tests the single-slice pairing in (13),(14). With
+two-state transfer eigenvalues 1,q=1/2 and b=(1,-1), its logarithmic
+thermal double commutator is 2(-log q)(1-q^(2L))/Z. The script checks the
+innovation and (13) are bounded even by the rational LOWER bound obtained
+using -log q>=1-q, so no numerical logarithm is needed.
+
+All five exact cases pass; all 18 round26 frozen hashes remain unchanged.
+These checks certify the finite arithmetic and operator identities,
+not an interacting YM spectrum or a proof of the general continuum gap.
+
+The usable replacement is (6), with the actual bridge kernel ratios.
+A new source estimate controlling that defect, or a direct comparison
+with the actual RG reconstruction error, is still needed. Eliminating
+the incorrect modular replacement does not establish an unsurpassable
+physical obstruction. No old artifact or Lean file was edited.

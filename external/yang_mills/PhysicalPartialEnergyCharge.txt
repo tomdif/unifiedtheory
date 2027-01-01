@@ -1,0 +1,177 @@
+Vacuum fluctuations of the partial energy charge in the physical theory
+
+Work in a selected relativistic phase of the constructed Wilson family.
+Let Omega be its unit vacuum, H its positive physical energy and T_mu,nu
+its symmetric conserved stress tensor. A spatial cutoff equal to one on
+a ball implements time translation on field words supported inside the
+associated causal region. For a mean of L dyadic spatial cutoffs the
+centered charge has vacuum norm at most C/sqrt(L). A single dilation
+instead measures a possible massless-shell coefficient of the stress
+tensor. These analytic estimates do not give a spectral gap for H.
+
+1. Exact spectral measure and the admissible charge
+
+Put E=sqrt(|k|^2+s), s the invariant mass squared. With Fourier constants
+absorbed into a positive measure nu, the connected T_00 vacuum measure is
+
+        |k|^4 nu(ds) d^3k/(2E),       nu=b delta_0+nu_+, b>=0.       (1)
+
+Here nu_+ is carried on s>0. Section 5 of
+PhysicalTraceDispersionAndThreshold.txt derives (1) from positive
+Lorentz-covariant matrix measures and conservation. On a timelike shell
+the scalar and spin-two rest-frame projector measures contribute to
+nu_+ in weights 1/(3s^2) and 2/(3s^2). On the punctured null orbit
+the only permitted positive tensor density is proportional to pppp.
+The delta_0 in (1) denotes the whole PUNCTURED null shell, distinct
+from the zero four-momentum point. EveryPhase/Vacuum.lean:158 identifies
+the latter energy projection as the vacuum line in each selected phase,
+so subtracting the actual vacuum expectation removes that point here.
+
+There is an m with int (1+sqrt(s))^(-m) nu(ds)<infinity. Indeed test
+the positive tempered measure (1) on a spatial annulus 1<=|k|<=2 and
+integrate a sufficiently large negative power of 1+|p|. On this annulus
+2E is comparable to 1+sqrt(s). This also gives finiteness near s=0.
+
+Choose a real smooth compact f on time, with integral one and support
+in [-1,1]. Let c be real smooth and compact on R^3, equal to one on
+the unit ball, supported in the ball of radius K_c>1. Use
+
+       f_tau(t)=tau^(-1)f(t/tau),       c_R(x)=c(x/R),
+       Q_R,tau=T_00(f_tau c_R)-<Omega,T_00(f_tau c_R)Omega> I.
+
+All these operators act on the given common field domain. For a finite
+word with all test supports in {|x|<=a, |t|<=a'}, R>a+a'+tau supplies
+the strict spacelike margin. EveryPhase/Charge.lean:14,37,143 and
+EveryPhase/Implement.lean:56--62 then apply to this Season and Reservation.
+
+2. One dilation distinguishes the null spectral contribution
+
+Use the Fourier transform hat f(y)=int exp(-iyt)f(t)dt, and similarly
+for c. Write q=R k and a_s(q)=sqrt(|q|^2+R^2 s). From (1), exactly
+
+ ||Q_R,tau Omega||^2 = (1/2) int nu(ds) int d^3q
+      |q|^4 |hat c(q)|^2 |hat f((tau/R)a_s(q))|^2/a_s(q).         (2)
+
+If R->infinity, tau>=tau_0>0 and tau/R->ell>=0 finite, the limit is
+
+       (b/2) int |q|^3 |hat c(q)|^2 |hat f(ell |q|)|^2 d^3q.       (3)
+
+For each s>0 the denominator in (2) tends to infinity. The integrand
+is dominated by C |q|^3 |hat c(q)|^2 (1+sqrt(s))^(-m) because the
+time transform is rapidly decreasing and tau>=tau_0. This proves
+vanishing of the entire timelike contribution. Dominated convergence
+on s=0 gives (3). The integral in (3) is strictly positive: hat f is
+nonzero near zero and the Fourier transform of the nonzero compact c
+cannot vanish on an open ball. At sub-ballistic times tau=o(R),
+hat f(0)=1 and the limit is independent of the time profile.
+
+3. Averaging dyadic radii makes the vacuum fluctuation vanish
+
+For S>=R and tau>=tau_0 the absolute connected vacuum overlap obeys
+
+       |<Q_R,tau Omega,Q_S,tau Omega>| <= C (R/S)^3.                (4)
+
+In (1) the spatial factors contribute R^3 S^3 hat c(Rk)*hat c(Sk).
+Bound the first transform by its supremum, 1/E by 1/|k|, and the time
+transform squared by C_m(1+sqrt(s))^(-m). Rescale q=S k to integrate
+|k|^3 |hat c(Sk)|d^3k. This gives S^(-6) times a finite constant.
+The proof also bounds the overlap with two different durations at least
+tau_0. Including (1+E)^(2j) costs a constant depending on each fixed j
+by additional decay of the time Fourier transforms.
+
+Take R_i=2^i R_0 for 0<=i<L and let Q_av be the arithmetic mean of
+the L centered charges with a common time profile. Summing (4) and
+the absolute geometric series in |i-j| proves
+
+        ||Q_av Omega||^2 <= C/L,
+        ||(1+H)^j Q_av Omega||^2 <= C_j/L  (fixed j>=0 integer).   (5)
+
+Its spatial cutoff is one on the ball of radius R_0 and is supported
+in the ball of radius K_c 2^(L-1)R_0. In physical reference units one
+can choose R_0=R^alpha for fixed 0<alpha<1 and the last radius of order
+R. This gives L of order (1-alpha)log R. A fixed duration, any
+tau=o(R^alpha) bounded away from zero, or tau<=kappa R^alpha with
+fixed kappa<1 all leave the required eventual margin for a fixed
+compact source. The argument permits a nonzero b. In this construction
+the decay comes from covariance between different spatial scales.
+
+4. A capacity lower bound when b>0
+
+More generally let a real spatial cutoff c' be one on a ball of radius
+r_in and vanish outside radius R_out. Assume r=r_in-tau>0 and put
+R=R_out+tau. The null piece of its variance for real f_tau is at least
+a constant times b ||h||_{dot H^(3/2)}^2, where
+
+             h = int f_tau(t) cos(t |D|) c' dt.
+
+The multiplier here is the real part of hat f(tau |k|). Its square
+is bounded by |hat f(tau |k|)|^2, and the null-shell measure in (1)
+has density |k|^3/2 in d^3k. Finite propagation speed for the wave
+equation with initial displacement c' and zero initial velocity makes
+h identically one on the ball of radius r, and zero outside radius R.
+Normalization of f suffices; positivity of f is unnecessary.
+
+Take a fixed smooth nonnegative unit-integral density supported in a
+ball. Scale it to a ball of radius r/2 inside and subtract its scaled
+copy of radius R/2 centered at distance 2R from the common center.
+The difference psi has pairing one with h. It satisfies
+
+            int |k|^(-3)|hat psi(k)|^2 d^3k <= C[1+log(R/r)].
+
+Below 1/R the equal masses give |hat psi(k)|<=C R |k| by first moments.
+Between 1/R and 1/r use the uniform supremum. Above 1/r both smooth
+transforms decay faster than (r|k|)^(-2), uniformly in the scales.
+Fourier Cauchy--Schwarz with weights |k|^3 and |k|^(-3) therefore gives
+
+          ||Q(c',f_tau)Omega||^2 >= c_0 b/[1+log(R/r)].            (6)
+
+The origin expectation is subtracted in (6). When r remains a fixed
+fraction of r_in, (5) attains this logarithmic order in the scale
+ratio if b>0. The Wilson value of b has not been identified here.
+
+5. Ward identity on genuine constructed test words
+
+Choose the time translation sign with adjoint derivation i[H,A].
+For each local smooth word A in the reservation, the constructed Ward
+identity identifies i[Q_av,A] on the common domain with its time
+derivative. Translation covariance of smooth test vectors and H Omega=0
+give [Q_av,A]Omega=H A Omega in this convention. For a second word B,
+adjunction on the common invariant word domain and (5) imply
+
+ |<B Omega, Q_av A Omega> - <B Omega,H A Omega>|
+                         <= C ||A* B Omega|| / sqrt(L).           (7)
+
+This is convergence of these matrix elements, separately for each
+pair of words and selected phase. Strong convergence on A Omega follows
+if A is bounded and has that Ward identity, or from (5) if a suitable
+polynomial energy bound for A is independently available on these
+vectors. Smeared fields in the constructed common domain can be
+unbounded. Their adjoint-word norms in (7) cannot be replaced by a
+common Hilbert norm merely using the Ward identity. The matrix-element
+bound is an upper estimate on an approximation error. There is no
+lower quadratic-form bound for H on all positive-energy states here.
+
+6. Gapless gauge theory with small partial-charge fluctuations
+
+The four-dimensional free Maxwell stress tensor is gauge invariant,
+traceless and generates translations. Its nonzero two-point function
+is that of a conformal stress tensor of dimension four. Conservation,
+Lorentz covariance and scale invariance in (1) give the connected
+measure C |k|^4 1_{E>|k|} dE d^3k for C>0: the timelike nu is a
+constant multiple of ds and a null delta would have the wrong scaling
+degree. Equivalently this follows from its two-photon Wick expansion.
+The free-vector stress two-point normalization is discussed by Osborn
+and Petkou, Ann. Phys. 231 (1994), 311--362,
+https://www.sciencedirect.com/science/article/pii/S0003491684710451
+
+Consequently a single cutoff in that theory satisfies exactly
+
+  ||Q_R,tau Omega||^2 = C/(R tau) int d^3q |q|^4 |hat c(q)|^2
+                                  int_((tau/R)|q|)^infty |hat f(y)|^2 dy.
+
+For tau/R->0 or any fixed positive finite ratio the integral tends to
+a finite strictly positive constant. The variance thus decays as
+1/(R tau), reaching order R^(-2) at a fixed ballistic ratio compatible
+with the reservation. Massless excitations are still present. This
+explicit example tests inference from small charge fluctuations and
+the translation Ward identity. It does not alter the SU(2) theory.

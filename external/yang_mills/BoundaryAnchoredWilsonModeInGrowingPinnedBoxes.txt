@@ -1,0 +1,193 @@
+Boundary-anchored Wilson mode in growing pinned four-dimensional boxes
+19 November 2026. Original SU(2) Wilson link heat bath.
+
+1. An upper test on the actual invariant-sector gap
+
+Use the rooted free-link set and tent weights w of
+FiniteWilsonBoxTestAtFixedPhysicalSide.txt and ReflectedBoxesForTheSamePinnedWilsonGap.txt.
+Every positively oriented link rooted in B={0,...,L-1}^4 is free.
+Pin every other link appearing in the action to identity, and count
+each plaquette touching the free set once. The weight w(x) is the
+minimum across coordinates of min(x_i+1,L-x_i)/L. Unweighted
+single-link updates have rate one. Let delta_I be the gap of the
+weighted sum on functions invariant at every freely gauged vertex
+in {1,...,L-1}^4, under these particular pins.
+
+Fix an axial direction mu. With L even and tending to infinity, and
+
+                 L^16 (log b)^(3/2) / sqrt(b) --> 0,              (1)
+
+the upper bound is
+
+      limsup L^2 delta_I <= (pi^2/2) W <= pi^2/8 < 5/4,
+      W=int_0^(1/2) (1-2s)[1-2s+sin(2 pi s)/pi]^3 ds.           (2)
+
+In particular the same estimate holds for the gap infimum over pins.
+The coefficient using W is about 0.9104. The elementary rigorous
+upper bound pi^2/8 already puts the gap strictly below the 5/4
+threshold. A choice such as even L comparable to b^(1/40) satisfies
+(1). The microscopic diameter still vanishes in physical units on
+the logarithmic trajectory. Equation (2) does not apply to a box
+of fixed positive physical side. It rules out passing the reflected
+criterion on this smaller, simultaneously growing scale using its
+actual weak-coupling pinned gap.
+
+2. The test and its gauge meaning
+
+For y in the transverse three-dimensional grid, take the product P_y
+of the L consecutive axial links from (0,y) through the upper side
+to (L,y). Both endpoints are anchored: the lower site has a fixed
+incoming axial link and the upper site is outside B. Define, for a
+unit imaginary quaternion i,
+
+  v_y=product_(j=1)^3 sin(pi(y_j+1)/(L+1)),
+  F=sum_y v_y Im(P_y).i .
+
+This is invariant under all freely gauged sites. It is centered at
+these pins by simultaneous conjugation rotating i to -i. There is
+also a fully gauge-invariant, contractible realization in a larger
+lattice with the SAME action-touching identity pins. Join both
+anchored endpoints to a common root by fixed exterior paths. Each
+anchored site at a lower face can first take a fixed negative-normal
+step to the exterior. At the upper face it is already outside.
+In the extended exterior, prescribe the path transports to be I.
+Far from the box take a based contractible loop with noncentral
+holonomy whose normalized imaginary part is i, without altering
+the action-touching pins or path transports. In arbitrary gauges
+use its transforming unit axis and the rooted closed loops through
+P_y. Their imaginary components contracted against that axis are
+invariant. The frame can be defined as zero on its singular set.
+At the specified pins the test is precisely F. Equivalently one
+can use minus the real trace of each rooted loop times a pure
+imaginary frame-loop holonomy. This construction does not require
+charged tests or a spatially winding center sector.
+
+3. Uniform Gaussian comparison on (1)
+
+Here S is the unscaled sum of all touching prices 1-Re U_p. The free
+dimension is at most 12L^4 and there are O(L^4) touching plaquettes.
+Restricting every free link to a cap of radius b^(-1/2) yields
+Z>=exp[-C L^4 log b] at b>=2: the cap has Haar mass >=c b^(-3/2)
+and its face prices are <=8/b. Therefore with C0 as large as needed
+
+      Pr(S>C0 L^4 log b/b) <= exp[-c C0 L^4 log b].               (3)
+
+Use an anchored forest on all interior freely gauged vertices, made
+of straight mu-chains from their lower-face endpoints. Set its links
+to identity by interior gauge transformations. Haar measure becomes
+product Haar on the remaining links; integrating the independent
+tree coordinates contributes one. Each remaining gauge-fixed link
+is the holonomy of a loop consisting of its two root chains, that
+link, and an exterior path between their anchors of length O(L).
+This includes free links whose own endpoints are both anchored;
+only a chain used at an interior endpoint is needed. The exterior
+of the four-cube is connected by paths of length O(L) between these
+anchors, since the dimension is at least two. Extend every other
+link outside to I when evaluating loop fillings. Any loop of length
+O(L) in this lattice admits a filling with O(L^2) faces, by commuting
+coordinate steps before canceling inverse steps. Telescoping the
+conjugated face holonomies gives, for each gauge-fixed link,
+
+                 |U_e-1| <= C L^2 sqrt(S).
+
+The same argument with additive Stokes holds for Lie-algebra
+one-cochains A vanishing on the forest and outside, with price
+S_2(A)=||dA||^2/2. In particular d has zero kernel on these
+coordinates. The product-Haar log chart is thus centered at the
+unique flat representative and the Gaussian exp(-b S_2) is
+nondegenerate. Under that Gaussian, 2b S_2 has the chi-square
+law with at most 12L^4 degrees of freedom.
+
+Choose rho=C1 L^4 sqrt(log b/b) with C1 large. The event that all
+free log coordinates have norm <=rho has probability tending to
+one with error <=exp[-c L^4 log b] for BOTH laws. For Wilson use
+(3) and the equivalence of chord and log norm near I; for the
+Gaussian use the preceding chi-square bound and additive Stokes.
+On this common chart the Taylor remainder in bS about bS_2 is
+<=C b L^4 rho^3=o(1) uniformly. Each plaquette has at most four
+variables and bounded third derivatives there. The product normalized
+Haar density has a constant leading factor and log Jacobian error
+O(L^4 rho^2)=o(1). After normalizing on this chart the two densities
+have pointwise ratio 1+o(1). This argument does not need an
+unstated lower bound for a large-dimensional Gaussian determinant.
+
+4. Variance and the conditional single-link costs
+
+Let v be the real Lie-algebra one-cochain in the i color, equal to
+v_y on every axial link, zero on other links and extended by zero
+outside B. Write ell(A)=<v,A> for the linearization of F. Along
+the common chart,
+
+                  |F-ell(A)| <= C L^5 rho^2.
+
+Indeed each product has L factors with log norms <=rho, so its
+linear imaginary term has error O((L rho)^2), and there are L^3
+paths with |v_y|<=1. This is o(L^3/sqrt(b)) by (1).
+
+The cochain v is orthogonal to every gradient of a site field
+vanishing on the anchored vertices: its axial value is constant
+along each interior column. Modify v by such a gradient to obtain
+t which vanishes on the chosen forest. Then d t=d v and
+ell(t)=||v||^2. Variational Cauchy--Schwarz in the Gaussian
+quadratic form gives the variance lower bound
+
+      Var_G ell >= ||v||^4/(b ||d v||^2),
+      ||d v||^2=6[1-cos(pi/(L+1))] ||v||^2.                      (4)
+
+For the equality, each transverse dimension supplies the ordinary
+sine Dirichlet energy with both exterior sites set to zero. For
+each transverse direction and each axial row all such faces touch
+a free link, including the lower and upper transverse boundary.
+There are no same-direction curl differences. A tangential lower
+boundary row can mix into d^*d v, so v need not be a full-box
+eigenvector. Formula (4) does not presume that it is one.
+Since ||v||^2=L((L+1)/2)^3, the Gaussian standard deviation is
+at least c L^3/sqrt(b). A centered Gaussian linear functional has
+fourth moment three times its variance squared, so deletion of the
+Gaussian chart tail changes its second moment by a vanishing
+relative amount. The chart density comparison, the pointwise
+linearization error and exact centering of F under Wilson imply
+
+             Var_W F >= (1-o(1)) ||v||^4/(b ||d v||^2).           (5)
+
+Only the axial free links affect F. Given all other links, its one
+varying summand is a real linear functional of the private unit
+quaternion with coefficient length |v_y| (left and right factors
+are orthogonal). Its law is the original six-staple vMF. The tilt
+length h_e is at least b(6-S) since multiplication with the actual
+central link gives 6 minus its six unscaled face prices. Thus on
+the event in (3) all h_e >=(6-o(1))b. The largest covariance
+eigenvalue of the vMF on S^3 with tilt h is (1+o(1))/h as h tends
+to infinity. This follows by scaling normal coordinates by sqrt(h):
+the tangential covariance is (1+o(1))/h and the axial variance
+is O(h^-2), by the Gaussian cap bound. On the exceptional event
+the trivial covariance bound one suffices. The probability of
+{h_e<(6-o(1))b} is bounded using (3), independently of the other
+link values being integrated in the conditional variance. It
+follows that the true weighted heat-bath Dirichlet energy obeys
+
+           D_w(F) <= ((1+o(1))/(6b)) sum_e w(root(e)) v_e^2.     (6)
+
+From (4)--(6), L^2 delta_I is at most (pi^2/2+o(1)) times the
+mean tent weighted by v_e^2. In the axial coordinate this test
+is uniform. Bounding the tent by its axial value gives the upper
+mean 1/4+o(1). For its exact limit use layer cake. At depth s
+the axial surviving fraction is 1-2s, while each transverse
+coordinate has sine-square-weighted fraction 1-2s+sin(2pi s)/pi.
+This proves (2), with no Gaussian approximation at macroscopic
+physical box size.
+
+5. Scope in the pins
+
+The obstruction also holds for shrinking neighborhoods of the identity
+pins. If each action-touching exterior link differs from I by chord
+at most eta, the pathwise log density changes by at most C b L^3 eta,
+since only O(L^3) boundary faces can change. Comparing normalized
+weighted single-coordinate variance forms and the total variance is
+valid also without centering the original test at the new pins: each
+is an infimum of an integral of |F-g|^2 against the same law. Hence
+the box gap on the interior-invariant functions changes by at most
+the ratio spread exp(C b L^3 eta). In particular eta=o(1/(b L^3))
+preserves (2) for this sector. A fixed physical side forces L
+exponentially large in b on the asymptotically free trajectory;
+the weak-field comparison used here then gives no information.

@@ -1,0 +1,123 @@
+Slow lattice levels invisible to scalar Wilson correlations
+19 November 2026
+
+Let P=exp(-aH) be the stationary homogeneous SU(2) Wilson transfer on
+the matched even spatial tori of FineZeroMomentumWilsonMagneticPseudoscalar.txt.
+The fine spatial boxes in its Ward estimate must embed. Fix exponents
+0<eta_0<eta_1<1/240 and suppose b goes to infinity. At these regulators
+the neutral, zero-fine-momentum, parity-odd space contains at least
+c (log b)^2 DISTINCT eigenvalues of P with dimensionless energies e
+satisfying
+
+                  c b^(-eta_1) <= e <= C b^(-eta_0).                (1)
+
+All of their spectral spaces within this symmetry sector are exactly
+orthogonal to every translate or spatial Fourier sum of a single
+elementary plaquette trace reading, and to every integer tick of each
+such reading. Arbitrarily many nonlinear functions of the individual
+trace can be tested. The same invisibility holds for the linear span
+of translates of any parity-even scalar sources. This does not cover
+joint readings of asymmetric configurations of multiple plaquettes
+or fields with relative color information.
+
+1. The Wilson input and the symmetry
+
+Use the specific cut pseudoscalar A of section 1 of the cited note,
+summed over the whole spatial torus. It has zero momentum, is odd under
+spatial inversion and is neutral under vertex gauge and flat center
+twists. Write G_b(k)=V^(-1)<A,P^k A>. Its section 6 proves
+|G_b(k)-G_M(k)|<=C b^(-1/16) for 0<=k<=b^(1/16), where G_M is the
+infinite-volume lattice Maxwell comparison for the same polynomial.
+The latter has G_M(k) asymptotic to c_M k^(-15), c_M>0. Its one-tick
+energy density w(e) is bounded above and below by positive multiples
+of e^14 near zero. The density follows from its explicit radial
+Fourier integral as detailed in ResolvingTheWilsonTransferThresholdFromHeatMoments.txt,
+section 3. No equality between the Maxwell and Wilson spectra is used.
+
+Take any integer n in [b^eta_0,b^eta_1], up to harmless integer
+rounding. Write mu_n for the probability law of z=exp(-n aH) in the
+normalized prepared Wilson vector P^(n/2)A/||P^(n/2)A||. Its moment of
+order j is G_b((1+j)n)/G_b(n). Write nu_n for its Maxwell analogue.
+For 0<=j<=C log b the common absolute moment error is at most
+
+                epsilon_b=C' b^[-(1/16-15 eta_1)].                 (2)
+
+Indeed (1+j)n<=b^(1/16) eventually, the denominator is comparable to
+n^(-15), and numerator/denominator for the reference is at most 1.
+On every fixed compact subinterval of (0,1) the nu_n density in z is
+w(-log(z)/n)/(n G_M(n)). It is bounded above and away from zero
+uniformly there. The factor z from the heat tilt canceled the inverse
+Jacobian. Bounds near z=0 or 1 will not be necessary.
+
+2. Many disjoint positive windows at each stride
+
+Take z_0 in [2/5,3/5] and theta_0=arccos(2z_0-1). For d>=2 set
+
+ F_d(t)=|d^(-1) sum_(r=0)^(d-1) exp(i r t)|²,
+ B_d(z)=[F_d(theta-theta_0)+F_d(theta+theta_0)]/2,
+                         theta=arccos(2z-1).
+
+The second expression is even in theta, hence a polynomial of degree
+at most d-1 in z by the cosine addition formula. It is between 0 and
+1 on the whole interval. For |z-z_0|<=c/d it is bounded below by a
+fixed positive constant. The first term is <=C/(1+d|z-z_0|)^2 by the
+sine quotient for F_d and the Lipschitz bound for cosine. The second
+term is <=C/d² because theta+theta_0 stays a fixed distance from both
+0 and 2pi. These bounds give, writing y=z-z_0,
+
+    int B_d² dnu_n >= c_1/d,  int y² B_d² dnu_n <= C_1/d³.        (3)
+
+For the upper bound, integrate y²(1+d|y|)^(-4) against the uniformly
+bounded density on [1/4,3/4]. Outside, the integrand is O(d^(-4))
+and the entire remaining measure is at most one. The lower estimate
+uses the uniform positive interior density and the central c/d window.
+
+Fix K with K²>2C_1/c_1. The real polynomial
+
+             p(z)=[1-d²(z-z_0)²/K²] B_d(z)²
+
+is everywhere <=1_(|z-z_0|<=K/d), since away from this band it is
+nonpositive. Its nu_n integral is at least c_1/(2d). Its monomial
+coefficient l¹ norm is at most C_2^d for an absolute fixed C_2,
+uniformly in z_0. For example, expand the trigonometric kernel into
+cos(j theta_0)T_j(2z-1); the coefficients before these Chebyshev
+polynomials have bounded l¹ norm, and the three-term recurrence gives
+a C^j coefficient bound for the shifted T_j. The two products and the
+factor O(d²) preserve an exponential-in-d bound. Its degree is <=2d.
+
+Set d=floor(kappa log b) with kappa>0 sufficiently small depending on
+eta_1. By (2), C_2^d epsilon_b=o(1/d), uniformly in n. Consequently
+
+              mu_n([z_0-K/d,z_0+K/d]) >= c/d.                      (4)
+
+Place at least c' d centers in [2/5,3/5] separated by more than 2K/d.
+For all sufficiently large d their intervals are contained in
+[1/3,2/3]. Each is a distinct interval for n aH inside
+[log(3/2),log 3], of width comparable to 1/d. Undoing the positive
+tilt on that interval shows that the ORIGINAL per-volume source
+spectral measure of A gives it weight >=c n^(-15)/d, because G_b(n)
+is comparable to n^(-15). These are quantitative weights in the
+true stationary Wilson model under the cited finite-cutoff input.
+
+Use the strides n=4^j lying between b^eta_0 and b^eta_1. There are
+at least c_(eta_0,eta_1) log b such j. The energy ranges for distinct
+strides are disjoint, since 4 log(3/2)>log 3. Thus (4) gives at least
+c (log b)^2 disjoint positive-mass spectral intervals, proving (1).
+Compactness of the finite-regulator transfer makes the nonzero
+spectral value in each interval an actual eigenvalue. The spectrum
+count is for the cyclic space of this one specified Wilson vector.
+
+Projection to zero momentum commutes with P and with inversion. For
+a spatial elementary plaquette, inversion sends it into a translate
+of a plaquette of the same orientation up to trace-preserving changes
+of basepoint or orientation. Thus the zero-momentum projection of
+any function of its trace is inversion-even. For a Fourier sum of
+nonzero momentum, translation orthogonality already suffices. This
+proves the selection rule asserted above. The exact finite Wilson
+calculation in particular rules out any uniform fine-tick contracting
+factor below one on these untested directions. It does not place
+them at bounded physical energy. On the logarithmic trajectory their
+energies e/a in (1) diverge, and the chosen intervals by themselves
+give no positive weight at any fixed physical energy. A physical gap
+bound needs dynamics beyond the microscopic Ward window, with a
+nonzero loss at a fixed positive physical separation.

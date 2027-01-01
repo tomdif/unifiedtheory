@@ -1,0 +1,177 @@
+CURVATURE MISMATCH ON TWO TRANSVERSE LAYERS OF THE WILSON MEASURE
+
+18 November 2026. Fix a spatial direction mu in the four-dimensional
+SU(2) Wilson measure. Condition on the history of the other three
+directions. The integrated mu-links are quaternion spins; their spatial
+transport on a sheet has the actual retained gauge fields at BOTH ends.
+We bound its spatial quadratic form in the original Wilson slab with
+arbitrary endpoints, and test passage to the constrained Gibbs law.
+
+1. Result in the matched slab
+
+Let the spatial torus have N^3 sites, a=P/N, with beta comparable to
+log N. For every p>0, outside an event of probability at most N^(-p),
+for every interior time of a Wilson slab of n<=C_0 N steps and every
+mu-sheet k, the spatial bond quadratic form satisfies
+
+ E_A(q) = sum_(y~z) |q_y - A_yz q_z B_yz^*|^2
+        >= c_p/(1+beta) sum_y |q_y|^2.                            (1)
+
+The vectors q_y are arbitrary quaternions on the two-dimensional
+transverse spatial torus. A,B are the retained fundamental link
+transports in layers k,k+1 (with the same path convention). The
+exceptional probability bound is pointwise relative to the Wilson
+slab kernel for every pair of full spatial endpoints. In particular
+it holds with the actual opposite arc in a matched time circle.
+Constants can depend on the matched trajectory and the fixed slab
+aspect bound. The power p is chosen before the mesh limit; c_p
+need not be uniform in p.
+
+2. One private link supplies a class-angle discrepancy
+
+Given all other links, an interior Wilson link on S^3 has density
+proportional to exp(h dot q), t=|h|<=6 beta. The same holds for a
+specified elementary holonomy containing the link once, by Haar
+invariance and orthogonality of the left/right factors and inversion.
+Uniformly in h, the SU(2) class angle theta=acos(Re q) has density
+
+                   sup_theta p_h(theta)<=C sqrt(1+t).             (2)
+
+To see this write s=acos(Re(h/t)) for t>0. Integration of the color
+axis on S^2 gives density proportional to
+sin(theta)^2 exp(t cos(theta)cos(s)) sinh(z)/z for
+z=t sin(theta)sin(s); the Haar radial constant is 2/pi. The partition
+function is >=c exp(t)/(1+t)^(3/2) by integrating a cap about h/t.
+Use sinh(z)/z<=C exp(z)/(1+z), 1-cos(theta-s)>=c(theta-s)^2
+and sin(theta)^2<=2sin(theta)sin(s)+(theta-s)^2. These bounds give
+(2) for t>=1 and bounded t follows directly.
+
+For corresponding transverse plaquettes in adjacent layers let
+theta_A,theta_B be their class angles. Choose a private edge of the
+first plaquette and condition on all other links. By (2) for every
+fixed value of the other angle,
+
+   Pr(|theta_A-theta_B| < eta | all but the private link)
+                     <= C eta sqrt(1+beta).                       (3)
+
+Take eta=kappa/sqrt(1+beta) with a fixed sufficiently small kappa
+so the right side is <=1/16. This bound allows arbitrary conditional
+staples, also when the endpoints of the slab have been prescribed.
+
+3. Area density and the quadratic form
+
+Partition the transverse slice into rectangles with side lengths in
+[R,2R], R=ceil(sqrt(L_p log N)), where L_p is fixed below. In each
+choose m>=cR^2 disjoint interior square pairs, with one base per pair
+on a fixed sparse grid. Each selected square has a private interior
+edge not occurring in any other selected pair. Successively applying
+(3) shows that the probability of failures on any specified j pairs
+is <=16^(-j), still conditional on the full slab endpoints. Hence the
+probability fewer than half the pairs have angular mismatch at least
+eta is <=2^m 16^(-m/2). Summing over at most C N^4 boxes, layers and
+times proves the exception estimate by increasing L_p. No spatial or
+temporal independence of different boxes is used.
+
+On a successful square the four transports composed around its base
+map q to W_A q W_B^*. For unit quaternions q,
+
+ |q-W_A q W_B^*| >= 2 sin(|theta_A-theta_B|/2) >= c eta,
+
+since conjugation preserves the class angle, and the geodesic
+distance between two SU(2) conjugacy classes is the absolute
+difference of those angles. Scale by |q| and telescope the four
+bond discrepancies. On the good bases S of any rectangle Q this
+gives sum_S |q_y|^2 <= C eta^(-2) E_A(q;Q) by bounded edge overlap.
+At least a fixed fraction of sites are in S. With u_y=|q_y| the
+ordinary box Poincare inequality gives
+sum_Q (u-ubar)^2<=C R^2 E_A(q;Q), since |u_y-u_z| is bounded by the
+covariant bond discrepancy. Use |S| ubar^2<=2 sum_S u^2+
+2 sum_Q (u-ubar)^2 to obtain
+sum_Q |q|^2<=C(R^2+eta^(-2)) E_A(q;Q). Sum over boxes and use
+beta comparable to log N to prove (1). These steps adapt the
+box localization in TypicalWilsonGaugeOrbitGapAndHorizontalProjection.txt
+to the bi-fundamental conditional spin and to fixed slab endpoints.
+
+The insertion of a failed box somewhere inside the slab is therefore
+pointwise <=N^(-p)K^n. The same estimate holds under any positive
+opposite-arc weight, and bounds matrix elements between arbitrary
+stationary signed endpoint vectors by N^(-p) times their norms
+for the Perron-normalized transfer. It does not assert the same
+relative error for arbitrary signed insertions with cancellations.
+The near-flat neighborhoods of Section 3 of
+LocalNeutralRotorOnWeaklyCurvedWilsonSheets.txt can be chosen inside
+this exceptional event, since their transverse pairs all have angle
+differences below eta. Including all times is unnecessary for this
+last containment; any one interior time suffices.
+
+4. A test of what this estimate can prove
+
+The conditional Wilson spatial energy is beta E_A(s)/2 up to an
+additive constant, with |s_y|=1. On this product of spheres the term
+(c_p/(1+beta)) sum |s_y|^2 in (1) is constant. Removing it from the
+quadratic form leaves the NORMALIZED conditional Gibbs law unchanged.
+One must control angular variations of the action or their correlation
+in time in order to convert this estimate into spin relaxation.
+
+There is a concrete Wilson configuration where a strong bound of
+type (1) coexists with zero directions of the sheet action Hessian.
+On an even two-dimensional torus, put identity B on layer k+1.
+On layer k use A_1(y)=(-1)^(y_2) in the first transverse spatial
+direction, A_2(y)=1 in the second. All retained temporal links can
+be identity. Every square has W_A=-1, W_B=1, so the four-edge
+telescoping bound gives E_A(q)>=c sum |q_y|^2 at every slice. The
+spatial action is nevertheless invariant under s_y -> v s_y for
+any common unit quaternion v. At any constrained minimum the path
+s_y(t)=exp(i t) s_y has a nonzero tangent and constant energy, hence
+zero constrained Hessian in that direction. That symmetry may itself
+be gauge on this exterior. It suffices to distinguish the linear
+floor (1) from even strict convexity of the constrained action. The
+example supplies no low energy state of the unconditioned transfer.
+
+5. Application to every prospective low physical energy state
+
+The probability estimate has a direct operator consequence that does
+not require a prescribed Wilson word. At one middle spatial slice
+let B_R denote failure of the density test of section 3 somewhere
+on that slice, with R>=C sqrt(log N). Let chi be its indicator, a
+gauge-invariant multiplication projection. Write K for the physical
+one-step Wilson transfer, lambda its Perron value, L=K/lambda.
+Pointwise in both original full endpoint fields the length-two Wilson
+slab satisfies
+
+        0 <= (K chi K)(U,V) <= epsilon_R K^2(U,V),
+                    epsilon_R <= C N^3 exp(-c R^2).
+
+Indeed all the tested spatial links on the middle slice are
+interior, and its private-link comparison holds under the two fixed
+endpoints. Use absolute kernel domination by L^2 to get
+||L chi L||<=epsilon_R, hence ||chi L||<=sqrt(epsilon_R).
+For any unit physical input psi with energies H<=Lambda, H=-log(L)/a,
+
+             ||chi psi||^2 <= exp(2a Lambda) epsilon_R.             (4)
+
+This is a probability bound in the input's OWN squared norm. For a
+normalized thermal two-boundary Hilbert--Schmidt kernel W with indices
+in the transfer energy basis it also gives
+
+ ||chi W||_HS <= exp(a Lambda) sqrt(epsilon_R)
+                         + ||1_(left energy>Lambda) W||_HS.         (5)
+
+Use the left energy projection on each column of W, and the contraction
+norm of chi on the complementary part. No ground-state replacement or
+control of the other index is used. A reflected Gram can therefore
+apply (5) on its actual circumference when the indicated left tail
+has been paid.
+
+At any fixed physical spatial period, take R^2=A_p log N with A_p
+large enough for a prescribed inverse power. Every possible sequence
+of bounded-energy states, including ones tending to zero positive
+energy, then gives vanishing squared norm to the failed slice. The
+raw spatial sheet floor on its complement is c_p/(1+beta) in lattice
+units, or c_p/[a^2(1+beta)] in physical Laplacian units. Thus a
+low physical transfer mode cannot be explained by appreciable
+concentration on exteriors where these spatial linear carriers are
+almost parallel. Its actual energy acts on constrained configurations
+and gauge-invariant wavefunctions, as shown in section 4. This state
+estimate at a slice is distinct from excluding a whole path event in
+an arbitrary signed, normalized two-time correlation.

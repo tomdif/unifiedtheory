@@ -1,0 +1,386 @@
+The physical energy form in one fixed spacetime box
+
+Analytical result, 2026-11-17. Grant the selected relativistic phase of
+ym-20261028 at revision 55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+Use all registered local words, the genuine Hamiltonian H and the
+normalized, unique vacuum Omega in this phase. The full mass gap is open.
+
+1. A lower energy bound for every self-adjoint source at fixed radius
+
+Let O be a nonempty open box contained in |time|<r, |space|<r, r>0.
+Let A be any finite polynomial of words with all letter tests smooth
+and compactly supported in O. The adjoint is the reversed adjoint word.
+Subtract its actual vacuum expectation times the unit. Define
+
+  psi_A=A Omega,   h(A,B)=<psi_A,H psi_B>,   g(A,B)=<psi_A,psi_B>,
+  N_A=(||A Omega||^2+||A* Omega||^2)/2,   a=1/(24 sqrt(6) r).
+
+The inner product is linear in its second variable. For A=B+iD with
+B,D self-adjoint and centered, N_A=g(B,B)+g(D,D). All these vectors
+are smooth for time translation: joint translation differentiates the
+compact word tests in the Wightman distributions. The selected pure
+phase has P_{H=0}=|Omega><Omega|, so centering removes the zero sector.
+
+The rescaled light-shell estimate in SwarmPhysicalDecayGraphCost.txt
+applies to every such word polynomial and gives, for E>0,
+
+  mu_A((0,E]) <= 1536 r^2 E^2 N_A.
+
+With n=g(A,A)/N_A and N_A>0, the integral formula for the energy mean
+gives a nonlinear bound on the actual physical energy of a complex word:
+
+  h(A,A)/N_A >= int_0^infty max(n-1536 r^2 v^2,0) dv
+              = a n^(3/2).                                        (1)
+
+The case N_A=0 is trivial. In particular every self-adjoint B satisfies
+
+                  h(B,B) >= a g(B,B).                              (2)
+
+The inverse-radius dependence is physical. The real-linear class in
+(2) includes every self-adjoint finite combination, at every word degree.
+Its complexification has an additional interference term.
+
+2. One Ward charge gives an exact all-field mass test
+
+Fix one real smooth compactly supported time test of integral one and
+one smooth compact spatial cutoff equal to one on a ball large enough
+to satisfy the construction's spacelike reservation for the closure
+of O. Let Q be the resulting physical partial energy charge (overall
+time-translation sign chosen so that i[Q,A] differentiates forward
+time evolution). The exact word Ward identity and H Omega=0 give
+
+   h(B,D) = <Omega, B [Q,D] Omega>                                 (3)
+
+for centered self-adjoint B,D in O. Each of the two terms in its
+expanded commutator contains one stress insertion, evaluated on the
+common polynomial domain. Terms
+with Q on the vacuum are retained. Units and a scalar shift of Q cancel
+in this commutator.
+
+For 0<m<a define q_m=h-mg and, taking only pairs with nonzero
+physical vectors, set
+
+  K_O(m)=sup_(B,D self-adjoint in O)
+             |Im q_m(B,D)| / sqrt(q_m(B,B) q_m(D,D)).              (4)
+
+The denominators are strictly positive by (2). For this one fixed box,
+
+       spectral projection 1_(0,m)(H)=0   iff   K_O(m)<=1.          (5)
+
+In one direction H-m is nonnegative on the positive-energy subspace,
+so Cauchy-Schwarz gives the stated inequality. Conversely, for all B,D,
+
+  q_m(B+iD,B+iD)=q_m(B,B)+q_m(D,D)-2 Im q_m(B,D).
+
+The inequality in (4) with coefficient one makes this nonnegative for
+every complex word. Terms with zero norm contribute zero to the form.
+These centered complex words are a form core in the positive-energy
+space. Here is why the graph topology causes no loss. Apply Wightman
+Reeh--Schlieder cyclicity to the full field family on a smaller box
+with closure inside O. To approximate v in D(H^(1/2)), first convolve
+its time translations with a smooth compact approximate identity of
+width epsilon within the margin. These vectors tend to v in form
+norm. At fixed epsilon the convolution maps Hilbert norm boundedly
+to form norm, by rapid decay of its Fourier multiplier. Approximate v
+in Hilbert norm by words in the smaller box before convolving. On each
+word approximate the convolution by finite sums of translated words in
+O, in form norm by strong continuity there. Projecting off the vacuum
+amounts to subtracting a scalar unit word. The closed form therefore
+has the claimed lower bound on its whole domain. This uses the complete
+registered field family, rather than supposing that stress alone is cyclic.
+
+The construction inputs are YM/Fields/System.lean, lines 41--48 and
+124--135, YM/EveryPhase/Polynomials.lean (formal adjoints),
+YM/EveryPhase/Charge.lean, lines 14--40, 80--91 and 143--147, and
+YM/EveryPhase/Implement.lean, lines 56--62 and 94--115.
+For Reeh--Schlieder see https://doi.org/10.1007/BF02787889 .
+The usual distribution proof uses the forward-cone spectrum and cyclic
+word vectors: a vector orthogonal to words in O gives a distribution
+vanishing on the corresponding open product. Successive forward-tube
+continuation in the translation differences extends this zero to all
+translations. Global word cyclicity then makes the vector zero.
+
+3. An unconditional cubic bound on failure of the exact criterion
+
+For every m<a and every complex A, (1) implies
+
+    q_m(A,A)/N_A >= a n^(3/2)-m n >= -4 m^3/(27 a^2).             (6)
+
+To check the constant put x=sqrt(n). The polynomial inequality after
+clearing the positive denominator is (3ax-2m)^2(3ax+m)>=0.
+For a real pair B,D rescale the two entries by positive factors until
+their q_m diagonals are equal. This preserves the ratio (4). Select the
+sign of D to make the imaginary part nonnegative. Their diagonal sum
+is at least (a-m)N_A by (2). Applying (6) to A=B+iD now gives
+
+                     K_O(m) <= 1 + 4m^3/[27a^2(a-m)].             (7)
+
+This is uniform over ALL polynomial degrees and self-adjoint pairs in
+O. It bounds the sign test for the full Hamiltonian. No finite set of
+selected observables or assumed identification of a stress subspace
+with the physical Hilbert space enters it.
+
+The normalization matters critically if one lets r shrink. A centered
+unit vector A Omega with mean energy u=h(A,A) obeys by (1)
+
+   N_A >= (a/u)^2,   h(B,B)+h(D,D) >= a^3/u^2,
+   u/[h(B,B)+h(D,D)] <= (u/a)^3.                                  (8)
+
+Thus a unit low-energy vector prepared in a shrinking box forces the
+norms of its two self-adjoint constituents to grow and their energies
+to cancel to relative precision at least of cubic order. The error
+in (6) scales with N_A. In particular, where u<m, it gives
+m-u <= 4m^3 N_A/(27a^2). Shrinking r alone cannot make that right-hand
+side vanish for such a normalized vector with bounded positive u.
+
+4. The coefficient one is attained as a supremum in the actual phase
+
+The nonzero centered scalar stress trace Theta has a tempered positive
+spectral measure with nonzero weight on some compact interval of
+strictly positive invariant masses squared. This follows from the
+positive selected trace UV law and the exclusion of the origin and
+punctured null cone in PhysicalStressTraceInverseSixthMoment.txt.
+Fix a real smooth f supported inside O with nonzero integral. For a
+fixed s0 in that interval put p_L=(sqrt(L^2+s0),L,0,0). Modulate f by
+the plane wave of momentum p_L, taking the sign for which
+A_L=Theta(modulated f) reads f-hat(p+p_L) on the positive cone.
+The adjoint reads the opposite shift. Both are centered.
+
+For all integers k, |q_m(A_L,A_L)|=O(L^(-k)) by positivity of energy,
+the Schwartz bounds and temperateness of the trace measure: on the
+forward cone |p+p_L| grows at least as c(|p|+L) in Euclidean norm.
+For the adjoint, restrict to the fixed mass interval and a small
+three-momentum ball around (L,0,0). On this set p-p_L stays near 0
+since the energy difference for two fixed invariant masses is O(1/L)
+at equal large momentum. The time coordinate changes by at most the
+spatial displacement across the ball. Thus |f-hat(p-p_L)| is bounded
+below there. The factor p^0-m cancels the size of the denominator 2p^0
+in the shell measure. The possible negative term p^0<m is Schwartz
+small on its compact momentum support. Hence q_m(A_L*,A_L*)>=c_f>0
+for all sufficiently large L.
+
+Taking B_L,D_L as the two Hermitian parts of A_L, the difference of
+the adjoint and forward forms is 4 Im q_m(B_L,D_L); their sum is twice
+the real diagonal sum. The geometric mean of the real diagonals is at
+most their arithmetic mean. The ratio (4) for this pair is therefore
+at least 1-O(L^(-k)) for every k. In conjunction with (5) and (7):
+
+  1 <= K_O(m) <= 1 + 4m^3/[27a^2(a-m)],
+  K_O(m)=1   iff   1_(0,m)(H)=0.                                   (9)
+
+Shrinking the box drives the upper bound to one even when the candidate
+m is above the true threshold. High-boost probes already preclude a
+uniform bound strictly less than one on the given fixed box. For a
+check on the missing sign, the four-dimensional free massless scalar
+has local Ward charges, the compact-source light-shell bound and the
+same form-core argument. It admits unit states with arbitrarily small
+positive energy, so its K_O(m)>1 for every 0<m<a. This comparison only
+tests the inference from conservation, locality and near-equality.
+An SU(2)-specific estimate giving the exact upper comparison in (5) at
+one positive mass and one fixed physical radius is still missing.
+
+5. It suffices to compare sines and cosines of the same source
+
+The full-spectrum test can be restricted further. Fix a smaller box O'
+and delta>0 such that its time translates by |t|<delta stay inside O.
+Take a single centered Hermitian word polynomial B in O', its
+positive-energy measure mu_B and the translates B(t) with
+B(t)Omega=exp(itH)B Omega. For any real finite sums
+
+      F(E)=sum_j b_j cos(t_j E),    G(E)=sum_k d_k sin(s_k E),
+                      |t_j|,|s_k|<delta,
+
+form the Hermitian even and odd combinations of B(t) and B(-t).
+Their vacuum vectors are F(H)B Omega and i G(H)B Omega, respectively.
+For each B define the signed integral L_B(v)=int(E-m)v(E) mu_B(dE).
+The real lower bound (2) gives
+
+   L_B(F^2)>=(a-m) int F^2 dmu_B,   L_B(G^2)>=(a-m) int G^2 dmu_B.
+
+For 0<m<a the full physical gap at m is equivalent to precisely the
+following cross inequality for EVERY such B and every F,G:
+
+                |L_B(FG)|^2 <= L_B(F^2) L_B(G^2).                 (10)
+
+Only time translates of the same source appear in each test. Necessity
+follows from spectral positivity above m. For sufficiency, suppose the
+projection onto (0,m) is nonzero. By local cyclicity there is a word
+in O' with nonzero projected vector. At least one of its two Hermitian
+parts has that property; use that part as B. The complex span of the
+functions exp(itE) with |t|<delta is dense in L2((1+E)mu_B). Indeed
+an orthogonal function would define a finite complex measure on E>=0
+after multiplication by (1+E)mu_B. Its Fourier-Laplace transform is
+bounded and holomorphic in the upper half-plane, continuous at real
+times, and vanishes on this open time interval. Schwarz reflection,
+the identity theorem and uniqueness of the Fourier transform make the
+measure zero. Finiteness used here follows from Cauchy-Schwarz and
+the finite first moment of the original smooth local source.
+
+Approximate the indicator of (0,m), whose signed quadratic integral
+is strictly negative, by such exponential sums in this weighted norm.
+The signed form is continuous there, since |E-m|<=max(1,m)(1+E).
+Taking real and imaginary parts of a violating sum leaves a negative
+quadratic form for at least one real trigonometric sum. Write that
+sum as F-G. The two preceding positive diagonal bounds then imply
+L_B(FG)>sqrt(L_B(F^2)L_B(G^2)). This proves (10) is necessary and
+sufficient without any mass-shell particle hypothesis, crossing
+assumption or claim of cyclicity for a stress subtheory.
+
+The unconditional cubic error in (7) applies also to every mixed
+sine-cosine test in (10), before squaring it. The error can approach
+zero with the box size in a gapless theory. Ward normalization
+fixes the time derivative of the correlations in these integrals;
+it does not fix the required sign of their two-by-two determinants.
+
+6. An equivalent test using directly measured positive Euclidean times
+
+There is also a test that requires neither Minkowski continuation of an
+individual measured value nor a numerical estimate of the vacuum term.
+In an OS reconstruction let C_F(t)=<psi_F,exp(-tH)psi_F> for a fixed
+positive-time source. Use a dense family of the actual source vectors.
+Fix one physical h>0 and any bounded open interval I=(t1,t2) with
+t1>h. Write b=cosh(hm)-1. For any finite t_i in I put t=t_i+t_j in
+the following two matrices:
+
+  X_ij = [C_F(t+h)+C_F(t-h)]/2 - C_F(t),
+  Y_ij = [C_F(t+2h)+C_F(t-2h)]/4
+                  - [C_F(t+h)+C_F(t-h)] + (3/2) C_F(t).
+
+If z(E)=cosh(hE)-1, the kernels for X and Y multiply the positive
+spectral measure by z and z^2, respectively. All entries use strictly
+positive physical times. Both matrices are positive semidefinite and
+their vacuum contributions cancel exactly. The full gap test is
+
+               Y >= b X for every F and finite time array.         (11)
+
+Necessity holds shell by shell if 1_(0,m)(H)=0. For the converse
+suppose some F has positive spectral weight below m and above zero.
+Fix t0 inside I. The measure (z+z^2)exp(-2t0 E)mu_F(dE) is finite
+and has a finite exponential moment in a neighborhood of zero.
+The span of exp(-(t_i-t0)E) for t_i near t0 is dense in its L2:
+orthogonality defines a finite measure with analytic bilateral Laplace
+transform in a strip containing the imaginary axis, and vanishing on a
+real interval forces its Fourier transform to vanish. Approximate the
+indicator of (0,m) using this span. Since |z(z-b)|<=(1+b)(z+z^2),
+the strictly negative signed integral on that interval gives a finite
+array violating (11). A countable dense choice of sample times suffices
+by continuity, as do real coefficients. If any spectral projection is
+nonzero it is detected by some F from the dense source family.
+
+For the original finite Wilson torus use the safe complete-source
+translate Gram and the positive two-boundary difference measure in
+ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt, (2)--(2a).
+Take h and all sampling times at lattice ticks converging to their
+chosen physical values, keeping all five translates inside the safe
+window. The exact same formulas hold there with E replaced by the
+signed difference of transfer energies. Both X and Y are positive
+already at finite regulator. The sign tested by Y-bX is negative only
+for 0<|E_i-E_j|<m, and vanishes for an exactly degenerate transition.
+The original source convergence takes the mesh limit at fixed
+sufficiently large period first, then the period limit. Each finite
+matrix passes through these limits entry by entry. A lower error that
+tends to zero for each fixed F, finite array and fixed coefficient
+vector is sufficient for (11) in the limiting OS space. In particular
+the mixed Wilson data test that reconstruction. Using them for a
+separately selected phase requires the phase transfer of the physical
+source hierarchy.
+
+For comparison, positivity alone gives Y-bX >= -(b^2/4) C_Gram,
+where C_Gram has entries C_F(t_i+t_j). This follows from
+z(z-b) >= -b^2/4, equivalently (z-b/2)^2>=0. Although the coefficient
+is O((hm)^4) as h tends to zero, the gap test requires the sign at a
+fixed nonzero physical h. The Wilson estimate with the needed sign
+is open. A finite array with negative quadratic form after the
+continuum limits would be a rigorous upper test against the proposed
+mass m.
+
+For an exact check take h=log 2, m=2 and a spectral law on energies
+0,1,3 with weights W>=0, w=1/100000 and 1. At sampling times 2h,3h
+both diagonal entries of Y-bX are positive. The coefficient vector
+(1,-8) cancels energy 3 because exp(-2h*3)=8 exp(-3h*3).
+The vacuum has z(0)=0. For energy 1, z=1/4, b=9/8 and the squared
+source coefficient is 9/16. Thus the full quadratic form is exactly
+-63w/512 and disproves the proposed threshold for this spectral law.
+The five-point formula was independently evaluated in rational
+arithmetic for this example. It is a diagnostic of (11), not a
+measurement of Wilson correlations.
+
+7. What finite time sampling yields for the actual selected stress trace
+
+Apply the five-point test to the selected connected point-split trace
+C_Theta(t). Its positive energy measure mu need only be finite after
+exponential damping at any t>0, which is sufficient for this test.
+The granted trace law gives t^8 log^2(1/t) C_Theta(t) -> A>0.
+This observable has a nonempty positive-energy spectrum; write m_Theta
+for its finite lower edge, which may be zero. Fix 1<alpha<beta and a
+positive integer n. Allow all choices of at most n nodes t_i=h s_i
+with s_i in [alpha,beta], distinct nodes sufficing. Let b_n(h) be
+the infimum of c*Yc/(c*Xc) over these nodes and nonzero denominators.
+The largest candidate threshold these arrays will accept is exactly
+
+                   m_n(h)=arcosh(1+b_n(h))/h.
+
+Then, for each FIXED n, there is a number b_n>0 depending only on n
+and [alpha,beta] such that
+
+                    h m_n(h) -> arcosh(1+b_n)>0
+                             as h decreases to zero.               (12)
+
+The limit is uniform in the sense of this infimum, including optimizing
+the sample locations at every h and making them coalesce. To prove it
+push mu forward by E -> x=hE and multiply by h^8 log^2(1/h)/A.
+Call the result nu_h. For all v>0 its Laplace transform tends to v^(-8).
+The limiting measure is nu_0(dx)=x^7 dx/7!. After any fixed positive
+exponential tilt these are finite weakly converging measures. In fact
+the Laplace transforms give convergence of the total masses and
+tightness by using half the tilt; every subsequential limit is fixed
+by uniqueness of its Laplace transform. Polynomial weights are allowed
+if a smaller strictly positive tilt is retained for tail domination.
+
+Put z(x)=cosh(x)-1. In the rescaled variable the two forms are the
+Grams of exp(-s_i x) with weights z dnu_h and z^2 dnu_h. To handle
+nearly equal times replace these exponentials by their successive
+Newton divided differences phi_j(x) on s_1,...,s_j, j=1,...,n,
+ordered nondecreasingly. For distinct nodes this is an invertible
+triangular change of basis. The simplex formula extends continuously
+to repeated nodes:
+
+   phi_j(x)=(-x)^(j-1) int_(simplex) exp(-x sum_i l_i s_i) dl,
+   |phi_j(x)| <= x^(j-1) exp(-alpha x)/(j-1)! .
+
+The simplex has volume 1/(j-1)!. At x=0 the first nonzero Taylor
+coefficient of phi_j is (-1)^(j-1)/(j-1)! at degree j-1, independent
+of the nodes. Hence these n functions stay linearly independent even
+at confluent nodes. For nu_0 both Grams are positive definite since
+z>0 at x>0 and nu_0 has strictly positive density there. Their entries
+are continuous on the compact ordered node set. Convergence of all
+entries is uniform there: on bounded x use joint continuity and weak
+convergence with a tilt; on large x the displayed bound leaves the
+strict exponential margin 2alpha-2>0 even with z^2. Compactness on
+the coefficient unit sphere now gives convergence of the smallest
+generalized Rayleigh quotients uniformly, to strictly positive values.
+Their minimum is b_n. Distinct tuples are dense and padding a smaller
+set of nodes cannot raise the overall infimum. This proves (12).
+
+For example, for one optimized node and [alpha,beta]=[2,3] the limit
+in (12) is 1.948062412766 (rounded). Indeed the quotient under nu_0
+is the expectation of z(x) with weight z(x)exp(-2s x)x^7 dx. Its
+derivative in s is -2 times the covariance of the increasing functions
+x and z(x), so the minimum is at s=3. Substituting C(t)=t^(-8) in
+the five-point formula at t=6 gives
+b_1=1972292120789414721/764805279274237952.
+
+In the other order, at every fixed h>0 the density argument for (11)
+gives b_n(h) decreasing to cosh(h m_Theta)-1 as n tends to infinity.
+Consequently
+
+    lim_(n->infty) lim_(h->0) m_n(h) = +infty,
+    lim_(h->0) lim_(n->infty) m_n(h) = m_Theta < infinity.        (13)
+
+The same density argument on nu_0 gives b_n decreasing to zero.
+Equations (12)--(13) use the actual trace UV law and positive
+reconstruction. At a fixed finite order the apparent lower-spectrum
+edge from the tests diverges in physical units even if the times and
+coefficients are optimized. It is an upper bound on the true edge.
+This settles the order-of-limits issue for these probes, while leaving
+the value of the actual infrared threshold undetermined.

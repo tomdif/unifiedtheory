@@ -1,0 +1,175 @@
+Buffered Wilson resampling for local nodal partitions
+19 November 2026
+
+Consider the stationary homogeneous SU(2) Wilson transfer on a finite
+spatial torus. Write P for its physical Perron Markov transform and pi
+for the stationary cut law. Use normalized Haar and the plaquette cost
+s(U)=1-Re(U)=|U-1|^2/2 for unit quaternions. We use the aligned tori
+of LocalWilsonActionDefectsAndTheTransferEnergy.txt, (23), and assume
+the spatial box with the surrounding halo below embeds without wrapping.
+Constants are independent of the torus, the bank and the coupling b>=1.
+
+For a gauge-invariant cut set D of positive pi measure, write
+r_D=||1_D P 1_D||, eps_D=-log r_D and Q_D for its stationary confined
+Perron path, including the ordinary conditional temporal gauge links.
+The central observed graph B consists of all spatial links with both
+ends in [0,L]^3 at time zero. L>=2 is an integer. Let nu_B be the
+orbit law of independent normalized Haar samples in the SU(2) ball of
+geodesic radius b^(-1/2) about identity, one sample per link of B.
+For every gauge-invariant event A on this graph, if eps_D<=1 and
+L<=b^(1/4), then
+
+   Q_D(A) >= (1/2) exp(-C L^4) nu_B(A) - (1-exp(-4L eps_D)).       (1)
+
+1. Refresh the buffered block
+
+Use the j=4L steps between times -2L and 2L. At each strict interior
+time free all spatial links whose two vertices lie in [-2L,3L]^3.
+Keep the two full outer cuts, all temporal links and every other
+spatial link. Call their joint record y. The touched faces are those
+containing a free link. All their spatial vertices are in the halo
+H=[-2L-2,3L+2]^3; their times are in [-2L,2L]. There are at most
+C L^4 such faces and free links. Fixed endpoint weights in the
+stationary specification cancel in the conditional distribution.
+Given y, the true conditional W_y therefore has product-Haar density
+proportional to exp(-b sum_touched s_p).
+
+Let h_D be the normalized positive confined eigenfunction, zero outside
+D. The ordinary path started from the same cut law pi_D=h_D^2 pi
+dominates Q_D on the segment. Its likelihood ratio for Q_D on surviving
+paths is r_D^(-j) h_D(X_end)/h_D(X_start). The endpoint logs cancel
+in expectation under stationarity, so the relative entropy is j eps_D.
+At fixed regulator h_D is bounded above and away from zero on D, by
+the positive bounded finite-volume kernel. Given y under Q_D, the free
+links have law W_y conditional on D at every interior cut. Both endpoint
+values in the likelihood ratio are fixed. Write p(y) for the W_y
+probability of that survival event. Conditional entropy gives
+
+   E_QD[-log p(y)] <= j eps_D.
+
+Let tilde Q_D draw y from Q_D and refresh the free links from W_y.
+The joint total-variation distance is E_QD[1-p(y)], since conditioning
+on an event of probability p costs exactly 1-p. Jensen bounds it by
+1-exp(-j eps_D). This compares measures with the same retained record
+and accounts for every intermediate D constraint.
+
+2. A gauge for the entire buffer
+
+For eps_D<=1 and each single plaquette in the segment or halo,
+
+   Q_D(b s_p>=u) <= C exp(-c u).                                    (2)
+
+Indeed place it in a fixed-size positive marked slab with endpoints
+away from the face; use stationarity to extend the segment if needed.
+Removing the other confinement indicators increases the kernel
+pointwise. Between h_D on the ends its expectation is bounded by the
+normalized marked-kernel norm times r_D^(-k), k fixed. Now apply
+(23) above on that fixed cell, as in section 3 of
+ConfinedWilsonPathsAndLocalNodalPartitions.txt. This includes temporal
+plaquettes. The SU(2) geodesic angle is bounded by a universal multiple
+of the chord, so its L^k(Q_D) norm is O_k(b^(-1/2)) for each fixed k.
+
+On the time-zero halo choose a corner root and paths in coordinate
+order to every vertex. Gauge by these paths. Each spatial edge in
+that slice then has geodesic angle bounded by the sum of at most
+C L plaquette angles: commute the extra step past the subsequent
+coordinate segments, one elementary face at a time. Conjugations do
+not change the angles. Extend each vertex frame to the other times by
+temporal parallel transport, making every halo temporal link on the
+interval the identity. Its spatial edges at time t are compared to
+the corresponding central edge by a ribbon of |t| temporal faces.
+The tree and ribbons fit inside the stated halo even for the unchanged
+edges of a touched face. Let A_e(t) be a shortest Lie-algebra logarithm
+of each such OLD spatial link in these frames. Any measurable choice
+at the cut locus suffices. The triangle inequality and (2) give
+
+    || |A_e(t)| ||_(L^k(Q_D)) <= C_k L/sqrt(b),    k=2,4.           (3)
+
+3. Interpolating to a common central reading
+
+For a spatial edge midpoint x at time t put
+
+    eta_e=min(1,max(dist_infty(x,[0,L]^3), |t|)/L).
+
+It equals zero on B, is one on unchanged spatial links in touched
+faces, and varies by at most C/L between the spatial edges of one
+face. Freeze the old configuration's vertex frames. Center each free
+proposal at exp(eta_e A_e(t)) in that frame, and allow independently
+the full ball of radius b^(-1/2) about that center. Undo the frozen
+frames on all proposals. Each changed link has Haar as integration
+measure, preserved by the left and right endpoint rotations.
+
+Uniformly over proposals, every touched face satisfies
+
+ s_p(new) <= C [s_p(old) + L^(-2) sum_(e in p)|A_e|^2
+                         + sum_(e in p)|A_e|^4 + b^(-1)].          (4)
+
+The sums run over its spatial edges. To check (4), first omit the
+proposal-ball perturbations, which change the product's chord by at
+most 4/sqrt(b). For small edge angles, the quaternion product
+exp(B_1)...exp(B_k) is 1+sum B_i+O(sum |B_i|^2), uniformly for k<=4.
+The B_i here are the signed edge logs, reversed when the link is
+traversed backwards. For the old product this bounds the signed sum
+by its old chord plus C sum |A_e|^2. For the new product choose any
+one common eta from the face. Its signed sum is eta times the old
+signed sum plus O(L^(-1) sum |A_e|). Square the resulting chord bound.
+When any |A_e| exceeds a fixed small constant its fourth power alone
+bounds s_p(new)<=2 after changing C. Temporal identity links contribute
+zero logs in this argument.
+
+By (2)-(4), b times the sum over touched faces of the right side of
+(4) has expectation at most
+
+                       C L^4 (1+L^4/b).
+
+Consequently if L<=b^(1/4), at least half the old Q_D draws admit the
+proposed product region with b sum_touched s_p(new)<=C L^4 everywhere.
+The supremum over proposals is already taken in (4).
+
+4. Conditional Haar factors and common overlap
+
+Let M be the number of free links. To upper bound the normalizer of W_y
+keep only the forward temporal face for every free spatial link. For
+each fixed spatial edge this gives an open chain up to its fixed
+upper endpoint, with fixed left and right temporal connectors. Integrate
+the earliest free spatial link first along each chain. Each integral
+is z_b=int exp[-b(1-Re u)]du<=C b^(-3/2) by Haar invariance and the
+S^3 angular density. The true normalizer is therefore <=z_b^M.
+A ball of radius b^(-1/2) has Haar measure >=c b^(-3/2). For every
+favorable old draw with retained record y this gives
+
+    W_y(central orbit in A) >= exp(-C L^4) nu_B(A).
+
+Indeed M<=C L^4, all the balls have the same mass, and centered
+proposals on B in the frozen frame have exactly the law defining
+nu_B. Orbit events ignore the chosen frames, which may depend on the
+old free links. For each favorable draw those frames are held fixed
+during integration. Equivalently, integrate the displayed measurable
+left side over all old draws and use the inequality on the favorable
+ones. No choice of a witness measurable in y is required. Averaging
+and then using the total-variation bound in section 1 proves (1).
+
+5. Consequences for complementary banks
+
+For an arbitrary decision A based on B, apply (1) to A^c in bank D
+and A in bank D^c. Its sum of testing errors is at least
+
+  (1/2) exp(-C L^4)-(1-exp(-4L eps_D))-(1-exp(-4L eps_(D^c))).
+
+If membership in D is decided by B, the two errors vanish, and thus
+
+           eps_D+eps_(D^c) >= c exp(-C L^4)/L.                     (5)
+
+If a bank cost exceeds one, (5) holds directly. For a real nonconstant
+P-eigenfunction of eigenvalue exp(-e), its positive and negative parts
+each have P-Rayleigh quotient >=exp(-e), by kernel positivity. Hence
+both sign banks have eps<=e, including any assignment of the zero set.
+When this sign partition is measurable on B, (5) lower bounds 2e.
+On trajectories b comparable to log(1/a), L^4=o(b) implies e/a tends
+to infinity. The estimate (1) is valid up to L<=b^(1/4). The physical
+conclusion just stated uses the strict little-o condition.
+
+The update takes place in the original Wilson measure with both outer
+cuts and its original temporal links. Nonlocal sign partitions and
+overlap of a local source with a globally signed eigenfunction are
+still compatible with this estimate.

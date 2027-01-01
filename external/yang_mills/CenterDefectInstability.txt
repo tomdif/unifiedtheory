@@ -1,0 +1,305 @@
+LOCAL CENTER DEFECTS HAVE THREE UNSTABLE DIRECTIONS, UNIFORMLY IN VOLUME
+2026-11-15. Exact integer witnesses plus analytical gauge transport.
+Not Lean formalized. Physical continuum Yang--Mills mass gap UNPROVED.
+
+FOLLOW-UP: RootedLowIndexLimit.txt now excludes this fixed-size center
+defect near a link selected by the low form's own component weight in
+every joint N,beta->infinity limit. This addresses the sparse-defect
+limitation for this higher-index class; it does not exclude sparse
+index-one regions or extended soft modes. The density theorem below
+remains valid and has a separate quantitative proof.
+
+1. Statement
+Consider the SU(2) Wilson action on a periodic N^4 lattice, N>=4, with
+the unit-S3 link metric. A four-vertex box B is a translated/rotated copy
+of {-1,0,1,2}^4 with its internal nearest-neighbor edges and plaquettes;
+when N=4 the closing periodic edges are NOT internal edges of the box.
+Let C be its central unit three-cube, using three of the four axes.
+
+Suppose every internal plaquette of B has geodesic distance at most
+delta=10^-4 from {+I,-I}, and at least one face of C is close to -I.
+Then the full real action Hessian has a three-dimensional subspace on
+which
+                  Hess S <=-(1/4) I.                       (1)
+This bound is independent of N and of all fields outside the box.
+No equation of motion, gauge invariance of a test form, or global
+reducibility of the background is assumed. The witness uses at most
+56 links in B. In particular no critical field of index zero or one
+can contain such a box.
+
+There are two distinct consequences for actual eigenforms below:
+(A) at fixed volume, their weight near the union of these defects is
+exponentially small in sqrt(beta), by the previous global low-index
+theorem; its beta threshold is NOT uniform in volume;
+(B) for33 PRESCRIBED separated boxes, their simultaneous occurrence
+has an exponentially small eigenform weight with constants independent
+of the ambient volume;
+(C) a factorial-moment argument then bounds the expected DENSITY of all
+such boxes by32*6561/N^4+exp(-c sqrt(beta)), with a volume-independent
+beta threshold. Thus this density vanishes in every joint N,beta->infinity
+limit of the actual low-eigenform weights. This is not a global auxiliary
+gap and does not exclude a sparse set of defects.
+
+2. Why a pair is forced, and why the pair matters
+On a center-valued link field U_e=sigma_e I, sigma_e in{+1,-1}, each
+plaquette sign is epsilon_p=product_(e in boundary p) sigma_e.
+The product of the six signs around a cube is +1. A negative face
+therefore has a second negative face on that same cube.
+
+For scalar link coefficients v and a constant color c in R3, the exact
+Hessian is
+      Hess S(v c,v c)=|c|^2 sum_p epsilon_p (d1 v)_p^2.      (2)
+Thus it suffices to find a negative scalar signed-curl quadratic form.
+Other negative faces can only help once the selected pair is fixed.
+
+A single negative face would NOT suffice in four dimensions. On4^4,
+the ordinary curl projection P onto im(d1) has constant diagonal
+ rank(d1)/(number of faces)=3(V-1)/(6V)=255/512<1/2.
+Changing only that face's weight to-1 would give
+ ||z||^2-2|z_p|^2 >=(1-2P_pp)||z||^2>=0 for z in im(d1).
+That one-face sign pattern violates the cube constraint. The forced
+second face is the essential algebraic input, not a small correction.
+
+3. Two compact integer witnesses cover every cube pair
+Give oriented plaquettes their usual increasing-axis orientation. Write
+d1 for the ordinary signed edge-to-plaquette incidence operator on Z4.
+There are only two geometries for distinct faces of a unit three-cube.
+
+For adjacent perpendicular faces p,q, choose a sign tau in{+1,-1} so
+their common-edge contributions reinforce and put
+                        v=d1^*(e_p+tau e_q).
+The seven nonzero edge coefficients have squared norm10. Direct integer
+summation over ALL incident plaquettes gives
+ sum_r(d1v)_r^2-2(d1v)_p^2-2(d1v)_q^2=-8,
+so the scalar Rayleigh quotient is -4/5.
+
+For opposite parallel faces p,q, choose the reinforcing sign and put
+              v=(24 I+A) d1^*(e_p+tau e_q),
+where A is the nearest-neighbor adjacency operator on each link-direction
+coefficient, summing its eight translated neighbors. This vector has
+56 nonzero edges, squared norm4656, and quadratic value-1920. Its
+Rayleigh quotient is -40/97.
+The formula came from two terms of a scalar Laplacian inverse, but no
+infinite series, inverse operator, or approximate Green function is used
+in acceptance. These are finite integer vectors.
+
+All witness edges and endpoints lie in B. All incident plaquette BASE
+coordinates lie in{-2,-1,0,1,2}^4, so none are identified modulo N>=5.
+A face outside B then has at most one supported edge, whose contribution
+is bounded above by v_e^2 for arbitrary external links. All faces with
+two or more insertions are internal, where formula(2) applies after the
+local gauge transformation below.
+
+For N=4 there can also be external periodic faces with two supported
+edges. Bound those faces by (sum_e |v_e|)^2, using the universal norm-one
+bound on every face Hessian block. This accounts for arbitrary wrapping
+holonomies. The worst additional contribution is16 for a parallel pair
+and zero for a perpendicular pair. Hence a common exact upper bound is
+                    -1904/4656=-119/291.                    (3)
+This avoids assuming a global parallel color frame on a periodic field.
+
+The checker enumerates all15 pairs of the six cube faces: three parallel
+and12 perpendicular. It checks both choices of tau and records an integer
+certificate for each accepted pair, including every exterior face.
+Support bounds prove the N>=5 assertion for all sizes; the N=4 boundary
+case is checked separately. No scan over all center configurations is
+required.
+
+4. Construct the local color frame and tolerate noncentral errors
+Use canonical coordinate paths from the lower corner of B, in axis order
+0,1,2,3, to define site gauges h_x. Transform U_xy to h_x U_xy h_y^-1.
+For an internal mu-edge, its path differs from the canonical path to its
+target by commuting one mu-step past at most three steps in each later
+direction. At most nine plaquettes are crossed, all internal to B.
+
+By the bi-invariant geodesic triangle inequality and centrality of +/-I,
+every transformed internal link lies within9 delta of some sigma_e I.
+Each transformed face is then within36 delta of product sigma_e. Its
+original hypothesis places it within delta of its assigned face center.
+Since37 delta<pi, those two center signs must coincide. In particular,
+the assigned six center signs obey the exact cube parity rule. Thus the
+assumed negative face supplies one of the certified pairs in section3.
+
+At the reference internal field sigma_e I, put the scalar witness into
+each of the three orthonormal color directions and normalize by ||v||.
+Keep all these left-frame coefficients fixed at the actual field after
+the gauge transformation. They form a real orthonormal three-frame.
+
+For any fixed face Hessian block, changing its four link arguments by
+total geodesic distance l changes that block by at most l. This follows
+directly by differentiating the quaternion word with its two fixed
+imaginary insertions; each differentiated unit factor has operator norm
+at most the speed of that link. The same-edge block is Re(H_p)I and has
+the same bound. Thus on an internal face the block error is <=36 delta.
+Summing its quadratic bound gives
+ |error|<=36 delta sum_p(sum_(e in p)|v_e|)^2 |c|^2
+        <=36 delta*4*6 sum_e v_e^2 |c|^2
+        =864 delta ||v||^2 |c|^2.                           (4)
+External faces retain their upper bounds from section3 independently of
+their link values, so no exterior-closeness assumption has been inserted.
+
+Combining (3)--(4) yields, on the whole color three-space,
+ Q/||v c||^2 <=-119/291+864/10000
+              =-58661/181875 < -1/4.
+Gauge transformation is an isometry. Pulling the three-frame back proves
+(1) on the original full field manifold. Three separate diagonal tests
+alone would not have sufficed; the bound holds for EVERY color combination.
+
+5. Fixed-volume actual low-eigenform exclusion
+Let Z_N be the set of configurations containing at least one such box,
+allowing all locations and cube orientations. Equation(1) implies
+Z_N is contained in K_(1/4)={lambda_2(Hess S)<=-1/4}.
+Apply LowMorseIndexConfinement.txt to any exact one-form eigenstate
+H1 omega=lambda omega, lambda<=2, normalized by nu=|omega|^2 mu/||omega||^2.
+For sufficiently large beta depending on the FIXED N,
+ nu(Z_N)<=2^(-floor[R sqrt(beta/4)/(16 sqrt8)]), R=1/2304. (5)
+The finite cover in that theorem is paid. Its size-dependent threshold
+is retained; a volume-independent geometric Hessian margin does not
+make its global cover volume independent. Equation(5) applies in particular
+to dF for an exact GI scalar eigenfunction.
+
+For k boxes whose vertex sets are pairwise at lattice distance at least2,
+their witness edges share no plaquette. The three-spaces are orthogonal
+and have no cross Hessian terms. Consequently lambda_(3k)(Hess S)<=-1/4.
+This gives an index lower bound from a local packing of center defects.
+
+6. A uniform actual-weight estimate for33 prescribed boxes
+Fix33 boxes satisfying the separation condition. Let Z be the condition
+that every one has the stated near-center plaquettes and a negative face
+on its designated central cube. The number of internal link variables is
+at most M=33*768, independent of N and of the boxes' separation distances.
+Z is a closed condition on this compact local configuration space.
+
+At every local configuration in Z, choose the99 orthonormal witness
+directions from section4 and freeze their full left-frame coefficients.
+Their upper Hessian bounds hold for every exterior. The envelope used
+to prove them is a sum of internal face quadratic forms plus exterior
+triangle bounds. Its variation under local-link displacement r is at
+most96r on each normalized direction. This follows from the same word
+derivative estimate as(4); exterior triangle bounds stay constant.
+
+Set R=1/38016. In the local-coordinate ball of radius R,
+                  Hess S(E_j,E_j)<=-1/4+96R, j=1,...,99.
+The full Hessian has the universal lower bound -24 I. In the conjugated
+one-form energy, reverse the99 covariant derivative factors in these
+constant-coefficient left frames. They are divergence-free and have
+nabla_(Ej)Ej=0. The usual weighted factor identity then gives
+ Q1(eta)>=[2+beta(99*(1/4-96R)-24)]||eta||^2
+         =[2+beta/2]||eta||^2.                              (6)
+All other kinetic directions remain nonnegative. This argument uses the
+full Hessian lower bound explicitly; merely knowing three local negative
+directions would NOT by itself supply a uniform local one-form floor.
+
+Cover Z in SU(2)^M by J balls of radius R/8, with bumps1 on radius R/2,
+supported in radius R, derivative<=4/R, then square-normalize. On its
+R/4 tube the complete IMS cost is at most C_cover=16J/R^2. Compactness
+supplies finite J bounded by a covering number of SU(2)^M depending only
+on M,R. There are finitely many cube orientations/boundary patterns; take
+their maximum. Therefore J and C_cover can be chosen independently of
+the ambient lattice size and the positions of the33 separated boxes.
+
+For beta>=4 C_cover, (6) yields Q1>=2+beta/4 on forms supported in that
+tube. Common scalar distance cutoffs for an actual eigenform with
+lambda<=2 now give, using step h=sqrt(8/beta),
+            nu(Z)<=2^(-floor[R sqrt(beta)/(16 sqrt8)]).     (7)
+The distance is in the local configuration variables; its full gradient
+norm is <=1. Thus both the threshold and decay constants in(7) are
+independent of the surrounding volume. The constants are very large and
+are not numerically optimized.
+
+Equation(7) concerns a specified set of33 boxes. A direct union over all
+locations incurs a volume-dependent combinatorial factor. The next section
+controls density without paying that factor; neither statement excludes
+a small number of defects or general intermediate plaquette curvature.
+
+7. A joint-volume/weak-coupling DENSITY bound for actual low states
+Write epsilon_beta for the right side of(7). For a packing of M mutually
+separated boxes, let K be the random number satisfying the defect condition.
+Every prescribed33-subset has probability at most epsilon_beta, hence
+ E_nu binomial(K,33)<=binomial(M,33) epsilon_beta.
+Since (K-32)_+^33 <=(K)_33 and (M)_33<=M^33, Jensen gives
+       E_nu(K/M)<=32/M+epsilon_beta^(1/33), M>=33.           (8)
+Equivalently E_nu K<=32+M epsilon_beta^(1/33); this weaker version also
+holds trivially for M<33. For rho>32/M the corresponding tail is
+ nu{K/M>=rho}<=epsilon_beta/(rho-32/M)^33.
+No spatial independence, translation invariance, or scalar Gibbs-weight
+substitution is used: these are the actual eigenform-weight probabilities.
+
+To include ALL box locations, fix a central-cube orientation and form the
+conflict graph on the N^4 box origins. Two boxes are adjacent if their
+vertex sets have lattice distance less than2. For a conflict, their
+cyclic origin difference in each coordinate lies among at most nine
+values, -4,...,4. Thus degree+1<=9^4=6561, and a greedy coloring splits
+all boxes into at most6561 separated packings, uniformly in N.
+Sum the unnormalized version of(8) over these color classes to obtain
+ E_nu [number of defect boxes/N^4]
+                 <=32*6561/N^4+epsilon_beta^(1/33).         (9)
+The same estimate holds after averaging over the four possible central
+three-cube orientations. The finite number of orientation choices is
+already included in the uniform cover threshold used in section6.
+
+There is consequently a common beta0 such that(9) holds for every N>=4,
+beta>=beta0 and every normalized exact one-form eigenstate lambda<=2.
+For any sequence with N->infinity and beta->infinity, its right side
+tends to zero WITHOUT a restriction on their relative rates. This is an
+actual uniform statement in a joint limit, restricted to this defect
+density. It is stronger than the fixed-volume threshold assertion(5).
+
+For example, a state can still put all its weight on configurations
+with one isolated defect: that has density1/N^4 and is compatible with(9).
+The estimate also says nothing about plaquettes whose neighborhoods are
+not close to the center. These limitations prevent promotion of(9) to
+a global auxiliary lower bound or to a physical mass gap.
+
+8. The density argument extends beyond center defects
+Fix any bounded link block B and its finite plaquette collar, and fix c>0.
+Let Y_x be the event that the full Wilson Hessian restricted to variations
+supported in the translate B+x has an eigenvalue <=-c. This restriction
+depends only on the collar links. For N sufficiently large to embed the
+fixed block, take k=ceil(26/c) (the event is empty for c>24).
+
+At k separated occurrences, choose one normalized negative direction
+per block and freeze its left-frame coefficients. They are orthogonal.
+On a radius R_c=1/(96k) ball in the combined collar variables, their
+total negative diagonal magnitude is at least kc-1>=25. Reversing these
+k derivatives and using Hess S>=-24 I gives Q1>=2+beta before IMS.
+The compact cover now involves at most k times the fixed collar's number
+of links. Paying its finite IMS cost gives a common beta threshold and
+an estimate epsilon_(B,c)(beta)<=C exp(-a_(B,c) sqrt(beta)) for k prescribed
+separated occurrences, uniformly in the ambient volume.
+
+Color the translates by the finite conflict graph of their collars, using
+at most D_B colors, and repeat the factorial argument with k in place of33:
+ E_nu [number of Y_x occurrences/N^4]
+ <=(k-1)D_B/N^4+epsilon_(B,c)(beta)^(1/k).                  (10)
+Thus every FIXED-size, FIXED-margin local Hessian-instability event has
+vanishing density in every joint N,beta->infinity low-eigenform limit.
+The center-defect certificates provide an explicit geometric condition
+and explicit negative directions for one such event.
+
+The qualifiers in(10) are necessary. Its constants are not uniform as
+the block grows or c tends to zero. Extended soft modes at a physical
+length scale which occupies more and more lattice sites remain outside
+this conclusion. Nor does a density estimate exclude concentration on a
+configuration containing a sparse instability. Those are genuine missing
+steps in applying this local result to a physical correlation bound.
+
+9. Validation and remaining scope
+scripts/probe_yang_mills_center_defect.py certifies all15 pair witnesses,
+the boundary envelopes, and the robustness/coercivity margins with exact
+integer and rational arithmetic. --verify-only replays those certificates
+without floating-point word jets. A separate48-case diagnostic checks
+full Wilson Hessian word jets for center-link fields, their perturbed and
+gauged versions, and noncommuting constant links with central plaquettes,
+on sides4 and5. Half of these cases randomize EVERY exterior link while
+preserving the internal hypothesis, including the closing periodic links
+on side4. Diagnostics do not replace the integer or analytical proof.
+
+This removes a whole class of high-curvature configurations from the
+low-index critical set, with a uniform local geometric margin, the
+uniform actual-weight statement(7), and the joint-limit density bound(9).
+The elementary factorial inequalities are also checked with exact integers.
+It leaves index-zero/one
+critical fields with other plaquette geometry, degeneracies, local scalar
+spectral overlaps, and continuum scaling unresolved. No construction
+assumption or physical mass-gap claim is made here.

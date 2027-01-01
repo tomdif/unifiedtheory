@@ -1,0 +1,198 @@
+Straight coarse Wilson links in every pinned physical box
+19 November 2026. Original four-dimensional SU(2) Wilson link heat bath.
+
+1. A uniform projection theorem at fixed physical side
+
+Use the rooted L^4 box with the tent weights w>=1/L and original
+coupling b. All exterior pins are arbitrary and fixed. Write mu
+for this probability and H_w=sum_e w_e(I-E_e) for the stochastic
+operator with the original one-link conditional expectations. It
+is distinct from the physical transfer Hamiltonian.
+
+Take a four-dimensional cubical subgrid of spacing h, with all its
+positive oriented coarse edges contained in the free box links.
+Read the straight SU(2) ordered product Z_sigma on each such
+coarse edge, including all four orientations, with open endpoints.
+All functions of this entire array are allowed, including every
+closed Wilson loop composed from its coarse edges, any singlet
+contraction with a frame in the fixed exterior, and all nonlinear
+square-integrable tests with cutoff-dependent coefficients. Let
+P_Z denote conditional expectation onto the array in L^2(mu),
+and P_1 projection on constants. In fact the same proof permits any
+family of edge-disjoint straight segments of length >=h. Different
+orientations may cross or meet at vertices. In particular all
+fine transverse columns may be included in every direction, each
+split into consecutive disjoint segments of lengths >=h. Write
+S for the number of segments; S<=4L^4/h.
+
+Fix an arbitrary desired power p>0. Let r be an integer at least
+C_p(1+b)log(2L). For 8r<=h choose K=floor(h/(8r)). For every unit
+state psi, uniformly in all the pins, one has
+
+ ||(P_Z-P_1)psi|| <= (L <psi,H_w psi>/K)^(1/2) + C_p L^(-p).
+                                                                    (1)
+
+If all the selected edges needed below have tent weight >=w0, L
+in (1) can be replaced by 1/w0. Thus when h/[(1+b)log L] tends to
+infinity and the stochastic energy is at most D/L^2,
+
+ ||(P_Z-P_1)psi|| <= C_p sqrt[D(1+b)log(2L)/(L h)] + C_p L^(-p). (2)
+
+The same bound holds in operator norm between this centered array
+and the full spectral band H_w<=D/L^2. For the four families of
+entire boundary-to-boundary straight lines take h=L, giving
+C_p sqrt[D(1+b)log(2L)]/L+C_p L^(-p). At a fixed physical box side
+the bounds vanish for positive physical subgrid spacing and also
+for every stated mesoscopic separation. Gauge invariance can be
+imposed on either side, since (1) already holds before restriction.
+
+2. Conditional independence with all orientations present
+
+There is a packing even if the coarse links are tightly spaced in
+their transverse coordinates. Give the four directions mu distinct
+even residues s_mu=0,2,4,6. For j=0,...,K-1 take as private group
+the fine edges (x,mu) on the tested segments with
+
+                 sum_i x_i = 8j+s_mu   modulo 8K.
+
+Two positive representatives of coplaquette edges have root
+coordinate sums differing by 0 or 1 in absolute value. Two
+opposite parallel edges in a face have different sums. Two
+perpendicular edges have distinct prescribed residues even
+modulo 8. Therefore no face touches two private edges of one
+group, and the groups are disjoint. Along every straight segment
+the root sum increases by one at each step. Every group has
+at least floor(h/(8K))>=r private variables on EVERY segment.
+
+Condition on all other links, R_j. The selected links are then
+independent. Each conditional law is translated axial vMF on unit
+quaternions with tilt length <=6b, even for the worst pins. The
+singular norm of its Fourier matrix of dimension l+1 is bounded by
+
+     I_(l+1)(kappa)/I_1(kappa) <= exp[-c l/(1+b)], l>=1.
+
+The proof via consecutive integer Bessel ratios is in
+CoherentlyObservedWilsonStripAndWindingRegression.txt, section 7;
+LongWilsonGraphHolonomiesAgainstTheFullPhysicalCut.txt, section 1
+gives the corresponding Fourier inversion on SU(2). Fixed retained
+factors between the private links multiply Fourier matrices by
+unitaries, without changing these norm bounds. Thus the conditional
+density on each open segment differs from Haar by at most
+sum_(l>=1) (l+1)^2 exp[-c r l/(1+b)] <= C exp[-c r/(1+b)].
+Different segments use disjoint private variables and are independent
+given R_j, including for segments with a common endpoint. Their joint
+conditional density relative to product Haar nu obeys
+
+         exp(-zeta) <= p_j <= exp(zeta),
+         zeta=C S exp[-c r/(1+b)] <= C_p L^(-p).                  (3)
+
+These bounds also hold for the actual array marginal by averaging.
+For any actually centered function F of the array with true norm
+one, Q_j F=E_mu[F|R_j] has norm <=exp(2zeta)-1. This follows from
+the pointwise ratio of conditional and actual marginal densities
+and Cauchy--Schwarz in the actual marginal. In particular it holds
+for arbitrarily singular L^2 tests; fixed finite-spin cutoffs are
+unnecessary.
+
+Within group j the conditional product law implies that the
+single-link conditional expectations commute and their product
+is Q_j. Hence I-Q_j <= sum_(e in j)(I-E_e) as positive forms.
+Summing disjoint groups gives sum_j||(I-Q_j)psi||^2<=L<psi,H_w psi>.
+For every j,
+
+       |<psi,F>| <= ||(I-Q_j)psi|| + exp(2zeta)-1 .
+
+Choose a group with the smallest first term, then take the supremum
+over F. This proves (1). The proof uses variations of actual interior
+links and the original conditional normalization.
+
+One can also retain any observation W made without ANY of the
+private groups, for example all fine links outside the segments.
+Then (1),(2) hold with P_Z-P_1 replaced by P_(W,Z)-P_W. Indeed
+W is contained in every R_j, and (3) holds pointwise also for the
+conditional density of Z given W by averaging. For a test F(W,Z)
+with E[F|W]=0, comparing the two conditional densities gives
+|Q_j F| <= (exp(2zeta)-1) [E(|F|^2|W)]^(1/2) at each R_j.
+Take the full squared norm and use exactly the same disjoint group
+estimate. Thus a detector can choose its test or its conjugating
+frames from such retained variables without regaining a slow mode
+through the added coarse holonomies. W itself may carry slow modes.
+
+3. A sharper energy bound for sources lying entirely in the array
+
+There is also a direct lower bound for each source F itself. Let
+W_sigma=sum_(e in sigma) w_e. If h/[(1+b)log L] tends to infinity,
+then uniformly over all pins and all F of the array,
+
+ <F,H_w F> >= (1-o(1)) [1-m(6b)^2] min_sigma W_sigma Var_mu F,    (4)
+
+where m(t)=I_2(t)/I_1(t), extended by zero at t=0. The coefficient
+1-m(6b)^2 is >=c/(1+b). It is a property of a true private-link
+conditional; no Gaussian expansion of the exterior is used.
+
+Fix one segment sigma and condition on the complement of its links.
+Its consecutive parallel links cannot share a plaquette and are
+therefore independent (each has its original six-staple density).
+Every other segment product is now fixed. For a selected e in
+sigma write the product as X q_e Y. At least one of X,Y contains
+at least (h-1)/2 conditionally independent factors. Its density is
+within C exp[-c h/(1+b)] of Haar by the same Fourier bound. It
+is independent of q_e and of the factors on the other side.
+
+Write f(z) for F with just the sigma argument left variable. If
+X is long, replace its law from below by (1-epsilon) times Haar
+in the nonnegative average of Var_(q_e) f(X q_e Y). With X Haar
+the uncentered second moment is the Haar norm squared of f. The
+mean-square conditional mean over q_e is the squared Haar norm
+of convolution with its single-link vMF law (up to left/right
+unitaries from fixed factors). Every nonconstant representation
+has singular norm <=m(6b), since the integer Bessel ratios
+I_(l+1)(kappa)/I_1(kappa) for l>=1 decrease with l and m increases
+with the tilt (its derivative is a variance). Hence this Haar
+average of conditional variance is >=[1-m(6b)^2] Var_Haar(f).
+When Y is long the same proof uses left convolution. The lower
+bound 1-m(6b)^2>=c/(1+b) follows from the vMF axis integral and
+its large-tilt limit t(1-m(t))->3/2, or from the same consecutive
+ratio bound.
+
+The resulting Haar variance in coordinate sigma depends only
+on the other segment products. Their actual marginal is uniformly
+1+o(1) relative to their product Haar by (3), taking, for instance,
+K=1 and r=floor(h/8). Sum over the actual e and then over sigma.
+Product-Haar variance tensorization gives
+sum_sigma E_nu Var_(nu_sigma) F>=Var_nu F. Comparing total
+variances via (3) proves (4).
+
+In particular the right-hand coefficient is >=c h/[L(1+b)]
+for every such array, and >=c h/(1+b) for segments in a region
+with weights uniformly bounded below. Unlike the lower bound
+on this restricted Rayleigh quotient, (1) also limits its overlap
+with arbitrary slow vectors that depend on all interior variables.
+
+4. Scope for macroscopic confinement
+
+BoundaryAnchoredWilsonModeInGrowingPinnedBoxes.txt gives a low
+Rayleigh test from the same type of axial lines when L grows only
+as a small power of b and the pins are nearly flat. Estimates (1)
+and (4) apply in the opposite range, including L of order 1/a on
+the logarithmic weak-coupling trajectory. They show why that
+microscopic obstruction does not extend directly to physical size.
+
+These are statements about unflowed ordered products and the true
+weighted stochastic box operator. Fine plaquette fields inside
+the coarse cells, smeared connections, and gauge-field-dependent
+parallel transports added to a reading may use the private links
+in other ways. The estimates require the displayed array structure.
+In particular one cannot unite all shifted, overlapping arrays in
+the same conclusion. On one fine line let P_(x,h) start at x and
+end after h links. Then P_(x,h)^(-1)P_(x,h+1) is the next fine
+link exactly. By shifting starts (or using common right tails near
+the other end), overlapping long readings of these two lengths
+recover every fine link when a tail of length h fits on one side.
+Contracting four such quotients recovers its elementary plaquette
+trace as a gauge-invariant reading. Individual almost-Haar endpoint
+laws give no independence of this much larger joint record.
+They do not imply density of the straight-link array in a
+continuum physical Hilbert space, or an energy bound after positive
+physical-time renormalization. Establishing a lower box gap on
+the remaining interior functions is still necessary for that route.

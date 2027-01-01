@@ -1,0 +1,229 @@
+Electric Lévy interpolation of the true Wilson tick
+
+1. An exact positive fractional electric clock
+
+At the finite spatial regulator let C be the product, over links, of
+the mass-one Wilson convolutions c_b(q)=exp(b Re q)/Z_b on SU(2).
+Write K=w C w, w=exp(−b S_sp/2), λ for its physical Perron root, h for
+the positive normalized Perron vector and π=h² dU. Its neutral Doob
+transfer is M. We consider b≥1 with nondegenerate elementary faces.
+The temporal gauge projection commutes with these operators. All the
+statements on invariant f use the original physical M at the ticks.
+
+Take the round unit S³ Laplacian. Electric degree l has Casimir
+λ_l=l(l+2) and convolution multiplier I_(l+1)(b)/I₁(b). Define
+
+             φ_b(s)=−log[I_sqrt(1+s)(b)/I₁(b)].
+
+Hartman's Theorem 1.0(a), with the other spatial argument tending to
+infinity, states that I_sqrt(s)(b)/I₀(b) is the Laplace transform of
+an infinitely divisible probability on [0,∞). Thus its negative log
+is a Bernstein function. Taking the increment from 1 to 1+s shows
+the same for φ_b, with φ_b(0)=0. In the Lévy representation this
+shift multiplies its jump measure by exp(−v). Primary source:
+https://www.numdam.org/article/ASNSP_1976_4_3_2_267_0.pdf (pp. 267–268).
+Consequently C^t is exactly a product of positivity-preserving Markov
+convolutions for all t≥0 by independent subordination of spherical
+Brownian motions, with generator −φ_b(−Δ) per link. This is a
+fractional interpolation of the kinetic factor. Inserting it inside
+a Wilson tick recovers the complete original endpoint transfer. It
+is not an identification of physical M^t with the interpolating path.
+
+2. A uniform part of the Lévy measure at angles of order 1/b
+
+There are absolute c,η>0 such that at large b the single-link Lévy
+jump kernel dominates cb times the Haar probability on the angular
+ball of radius η/b about the current link. The claim is an inequality
+between jump measures, uniform in the spatial volume.
+
+To prove it denote the subordinator Lévy measure by ν_b(dv).
+The Bessel recurrence and order monotonicity give for n≥1
+
+     2(n+1)/b ≤ I_n(b)/I_(n+1)(b) ≤ 1+2(n+1)/b.
+
+Summing the upper logarithms, using monotonicity of φ_b between
+successive Casimirs, yields φ_b(q)≤C√q log(1+C√q/b) for q≥b².
+In particular its linear drift is zero, by first taking q→∞ at fixed
+b. Now φ'_b(q)=∫ v e^(−qv) ν_b(dv). Set m=ceil(4b) and Q=m(m+2).
+The lower recurrence summed from m+1 to 2m and concavity give
+
+   φ'_b(Q) ≥ [φ_b(λ_(2m))−φ_b(Q)]/[λ_(2m)−Q] ≥ c/b.
+
+Also φ'_b(Q/2)≤2φ_b(Q/2)/Q≤C/b. The portion of φ'_b(Q) on
+v>K/b² is at most exp[−QK/(2b²)]φ'_b(Q/2). For v<α/b² its
+contribution is bounded by e φ'_b(b²/α), at most
+C sqrt(α) log(1+C/sqrt(α))/b, by concavity and the upper estimate.
+First fix large K, then small α>0, so the remaining middle part is
+at least c/(2b). It follows that ν_b([α/b²,K/b²])≥c' b. Conversely
+ν_b of this interval is ≤φ_b(b²/α)/(1−e^(−1))≤C_α b.
+
+For v in this interval the S³ heat density p_v satisfies p_v(g)≥c b³
+when the class angle θ≤η/b. One elementary verification uses the
+character series for exp(vΔ). Its value at the identity is comparable
+to v^(−3/2) at small v by summing (l+1)²exp(−v l(l+2)). The relative
+change of each normalized character is at most C l² θ² by its formula
+as the average of complex exponentials of frequencies ≤l. Thus the
+absolute change in the heat sum is ≤C θ² v^(−5/2). Choose η small
+compared to √α. Mixing p_v with the proven portion of ν_b and using
+the Haar volume of the cap proves the jump domination.
+
+3. Dirichlet price with the interacting vacuum included
+
+Set u=wh and u_t=C^t u. The endpoint law of one interpolated tick is
+the independent-link Lévy motion started in product Haar, weighted
+by u(U_0)u(U_1)/λ. It has the original stationary two-cut law on
+physical tests, and marginal π_t=u_t u_(1−t) dU/λ. Indeed C u=λh/w,
+so the two end marginals equal π. For a centered scalar f define its
+backward conditional mean
+
+       F_t=C^(1−t)(uf)/u_(1−t),       F_0=Mf,     F_1=f.
+
+Along the bridge this is the martingale of conditional expectations
+of f(U_1). The jump intensity for a right rotation g on link e is its
+free kinetic Lévy rate times u_(1−t)(U g_e)/u_(1−t)(U).
+Here and below U g_e changes only that link. The ratio is at least
+exp(−5bθ). To check this, u=w² C u/λ. Four spatial staples give a
+log-Lipschitz constant 4b on that link for w². The positive kinetic
+integral contributes at most b. Product central C^s commutes with
+translations on any one link and preserves the same multiplicative
+Lipschitz inequality for u_s. The cap from section 2 therefore pays
+only a numerical factor in the interacting bridge.
+
+With H_δ probability Haar on the angle cap δ=η/b define
+
+  D_t(g)= Σ_e ∫ π_t(dU) ∫ H_δ(dq) |g(U q_e)−g(U)|².
+
+Martingale quadratic variation, retaining just the stated jumps, gives
+the following vacuum-subtracted estimate for the actual Wilson M:
+
+        ||f||²_π−||M f||²_π ≥ c b ∫_0^1 D_t(F_t) dt.              (1)
+
+One can use only the expected sum of squared jumps of F_t, which is
+bounded by its terminal minus initial second moment. For smooth bounded
+f this follows directly from the Doob transition, the Lévy compensator
+and the martingale identity. Extend to L² by approximation: conditional
+expectation contracts to L²(π_t), and the π_t density at a cap translate
+changes by at most exp(10η), uniformly in t. At a fixed regulator
+there are finitely many links. This proves the limit of each integrated
+cap form without differentiating a rough test.
+
+In particular if ⟨f,Hf⟩≤E||f||², H=−log M/a, the right side of
+(1) is at most 2aE||f||². If γ(t) is any valid Poincaré constant
+in D_t(g)≥γ(t) Var_(π_t)(g) for neutral invariant g, the martingale
+variance is nondecreasing with derivative measure at least
+cb γ(t) Var_(π_t)(F_t) dt. Integration of this differential inequality
+yields ||Mf||²≤exp[−cb∫γ(t)dt]||f||². Thus the physical gap is at least
+cb∫γ(t)dt/(2a) at this regulator. A regulator-uniform lower bound of
+order a/b on the integrated spatial constant is not proved here.
+
+4. What the one-link conditional law pays
+
+At fixed other links, u=w² C u/λ is a positive mixture of exponentials
+exp(H·U_e), |H|≤5b. The spatial staples have norm ≤4b and the kinetic
+factor adds one vector of length b, independently of U_e once its
+integration coordinates are fixed. In applying C^t to u one can
+condition on all other rotations. The remaining rotation on e only
+rotates H in R⁴ and preserves its length. Therefore u_t has the same
+mixture representation. Multiplication shows that the one-link
+conditional of π_t is a positive mixture of normalized spherical
+vMF laws ν_H with |H|≤10b, with the correct conditional weights.
+
+Write D_cap,ν for the one-link term with starting measure ν. In a
+single component one has, uniformly for |H|≤10b,
+
+        D_cap,ν_H(g) ≥ c (1+|H|) Var_ν_H(g)/b².                    (2)
+
+Choose a smooth central probability mollifier supported on the δ-cap,
+bounded by C times its uniform density, whose first derivatives are
+bounded by C/δ times that density. Translation against it produces
+g_δ. Pointwise Schwarz gives ∫|g−g_δ|²dν_H≤C D_cap,ν_H. Differentiating
+the kernel and subtracting the constant g(U) gives
+∫|∇g_δ|²dν_H≤Cδ^(−2)D_cap,ν_H. The S³ vMF gradient Poincaré gap is
+at least max(3,24|H|/25), by ConditionalSectorGap.txt and equation
+(5) in section 1 of ProductBlockScoreResponse.txt. Combining the two bounds proves (2).
+Thus (1) controls the colorwise sum of within-component conditional
+variances at rate at least c(1+|H|)/b on the virtual clock. This
+estimate does not pay variance of the conditional component means.
+
+At the true cut t=0 there is better control of that last variance.
+The common-field overlap below is the cut estimate already used in
+SingleLinkResamplingOfPhysicalWilsonSources.txt, section 1.
+Its one-link density is proportional to w² (Cu)². All vMF component
+fields now have the SAME magnetic staple center H₀ of norm ≤4b.
+Their two temporal contributions have total norm ≤2b. Every pair of
+these components has probability overlap at least c(1+b)^(−3)e^(−2b).
+In fact for any H,H' of norm ≤6b, minimize over |z|≤1 the quantity
+max(|H|−H·z,|H'|−H'·z). By the finite-dimensional minimax theorem
+its value is the maximum over 0≤r≤1 of
+
+     r|H|+(1−r)|H'|−|rH+(1−r)H'| ≤2r(1−r)|H−H'|.
+
+Project the optimizer into span(H,H'), then add a perpendicular
+coordinate to reach the unit sphere without changing the two dot
+products. Across a cap of radius (1+6b)^−1 around it, the two vMF
+densities relative to Haar are each ≥exp(−1−|H−H'|/2). Here
+|H−H'|≤4b. Integrating proves the overlap assertion. For two normalized
+probabilities with overlap m, normalize their common minimum measure.
+Schwarz about its mean bounds the squared difference of their means
+by (2/m) times the sum of their variances. Integrating over pairs of
+components and using total variance now gives
+
+  D_cap,π(e|rest)(g) ≥ c(1+b)^(−5)e^(−2b) Var_π(e|rest)(g).        (3)
+
+This holds on every single-link fiber of the actual Perron cut law.
+The constant in (3) is explicitly exponential, and (1) integrates
+over t rather than charging a single point t=0. It would be incorrect
+to substitute (3) throughout (1). At general t the two independently
+rotated magnetic centers can vary. The basic 10b mixture receipt alone
+permits the symmetric mixture of fields ±10b at a fixed unit axis.
+For the sign of that axis coordinate the variance is one, while a
+radius η/b change of sign requires |U·axis|≤O(1/b) and has cap form
+O(b^(1/2)e^(−10b)). This last example tests the specified mixture
+class; occurrence as a conditional law in the original π_t is not
+asserted. The distinct short-cap clock in section 4 of
+AllSpatialLinkRefreshesInsideOneWilsonTimeStep.txt retains the original
+magnetic center at every one of its virtual cuts; it uses a positive
+residual kernel rather than the exact fractional kinetic powers C^t.
+No continuum mass lower bound is established.
+
+5. Failure of a whole-sector quadratic-Casimir spectral comparison
+
+At any fixed finite regulator restrict to the gauge-invariant,
+electric-center-neutral, zero-momentum spatial cubic scalar sector.
+Let θ_j be the ordered Wilson energies −log(λ_j(K)/λ_0(K)) there,
+including multiplicity. Compare to the ordered, vacuum-subtracted
+energies E_j of the Kogut–Susskind form cΣ_e(−Δ_e)+V, for any c>0
+and bounded self-adjoint magnetic multiplication V preserving these
+symmetries. Then
+
+                       lim_(j→∞) θ_j/E_j = 0.                      (4)
+
+In fact let c_j be the decreasing eigenvalues of the positive
+product convolution C on this sector. Both w and its inverse are
+bounded there at fixed regulator. The j-th singular value of
+C^(1/2)w is at most ||w|| times that of C^(1/2), and at least the
+latter divided by ||w^(-1)||, by the singular-value ideal inequality
+applied in both directions. Squaring gives
+
+          (min w)² c_j ≤ λ_j(K) ≤ (max w)² c_j.
+
+Therefore the ordered interacting energies differ from the ordered
+energies of Σ_e φ_b(−Δ_e) by a bounded additive error at this
+regulator, also after vacuum subtraction. Each link obeys
+φ_b(q)≤ε q+C_(b,ε) for any ε>0 by section 2. The joint spectral
+calculus gives this bound for the sum with additive constant times
+the finite number of links, including on the restricted sector by
+compression. Apply min–max and the bounded magnetic perturbation
+bound for E_j. The total Casimir has compact resolvent, and the
+indicated sector is infinite-dimensional: cubic and translation
+averages of elementary plaquette characters give nonzero, mutually
+Haar-orthogonal tests as the spin label varies. All positive links
+of each elementary loop occur once, and a nonidentical plaquette
+has a private link. Thus E_j→∞ and limsup θ_j/E_j≤ε/c. Sending ε to
+zero proves (4). In particular the ordered eigenvalues at any fixed
+positive Wilson clock cannot be upper bounded by a constant times
+those of a fixed positive quadratic-Casimir heat clock. The test
+uses the actual magnetic factor and removes both vacuum energies.
+It concerns the high end of the spectrum at fixed lattice, and does
+not rule out a comparison restricted to the infrared bands needed
+for a physical gap.

@@ -1,0 +1,10 @@
+import UnifiedTheory.Audit.WilsonTransverseScoreBounds
+
+#print axioms UnifiedTheory.Audit.WilsonTransverseScoreBounds.endpoint_slots
+#print axioms UnifiedTheory.Audit.WilsonTransverseScoreBounds.reverse_slots
+#print axioms UnifiedTheory.Audit.WilsonTransverseScoreBounds.constant_kernel
+#print axioms UnifiedTheory.Audit.WilsonTransverseScoreBounds.shorten_three
+#print axioms UnifiedTheory.Audit.WilsonTransverseScoreBounds.inverse_remainder
+#print axioms UnifiedTheory.Audit.WilsonTransverseScoreBounds.determinant_remainder
+#print axioms UnifiedTheory.Audit.WilsonTransverseScoreBounds.weighted_endpoint
+#print axioms UnifiedTheory.Audit.WilsonTransverseScoreBounds.cycle_tail

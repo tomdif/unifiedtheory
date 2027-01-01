@@ -1,0 +1,588 @@
+Collective column rotations across every transverse cycle at full Wilson coupling
+19 November 2026. Analytical result on the homogeneous four-dimensional SU(2) torus.
+
+1. A physical-cut comparison
+
+Take all six Wilson plaquette coefficients equal to b. Use unit quaternions,
+probability Haar and price s(U)=1-Re U. Time is coordinate 4. All sides
+are even, comparable to N, with b comparable to log N on the fine tail.
+The result applies to both rectangles in the physical collision entropy.
+Write L=N_2-1 and u=C_0 log(2+b)/b with a sufficiently large absolute C_0.
+With probability 1-e_N we can reconstruct the collective rotation of each
+of the following spatial columns from its remaining coordinates with chord
+error <=C sqrt(u), simultaneously at ALL times. Here e_N=o(N^(-j)) for
+every fixed j. A single retained spatial link pins the sign on each column.
+
+More precisely, index positive direction-1 links by their first coordinate
+r, longitudinal coordinate i=x_2, and v=(x_3,t). Let P_iv transport from
+i=1 to i along the lower (x_1=r) row in direction 2, P_1v=1. Keep the
+direction-1 link at i=0 fixed. For i=1,...,L act by
+
+       U_1(i,v) -> P_iv^(-1) q_rv P_iv U_1(i,v),   q_rv in SU(2).     (1)
+
+All other link directions are fixed. The orbits are free and their Haar
+coordinates disintegrate exactly on each spatial slice: set the i=1 link
+to I to choose a section, retaining the transformed links and all other
+data. Denote the retained data by Y, including all temporal links in a
+path integral. No adjoint or center approximation enters (1).
+
+Equivalently the retained shapes are the actual 12 plaquette matrices
+based on the upper direction-1 plane. If X_i and X'_i are the lower
+and upper direction-2 links, retain
+V_i=U_1(i)^(-1) X_i U_1(i+1) (X'_i)^(-1) for 1<=i<L. These
+matrices are invariant under (1), since g_i^(-1) X_i g_(i+1)=X_i.
+Conversely U_1(i+1)=X_i^(-1) U_1(i) V_i X'_i recovers every link
+from the root and these plaquettes. This triangular substitution has
+unit product Haar Jacobian. Thus Y has concrete original-lattice
+coordinates: all other link directions, the pins, and these interior
+plaquette matrices. Only one root SU(2) angle per segment is removed.
+
+There is a slice-local measurable reference on each relevant orbit and a
+transfer with a nonnegative kernel restricted to caps around them. Its raw
+periodic partition at t=N_4 differs from the original by a relative
+error <=e_N, also at 2t. Its vacuum-normalized one-step operator differs
+from the original by o(N^(-j)) for each fixed j in operator norm (section
+6). At a GOOD periodic retained history repeated twice, the contribution
+of the cap angles to the two-period log purity is bounded in absolute
+value by C N_1 N_3 b L 2^(-t). This latter comparison keeps the retained
+history fixed. The distribution and the time propagation of Y still
+enter the true homogeneous entropy.
+
+2. The observed Wilson strips and their probability
+
+For any positive transverse bond vw in direction nu=3 or 4 at fixed r,
+let C_i be the direction-nu link at its lower direction-1 endpoints,
+and set W_i=P_iv C_i P_iw^(-1). These are comparison transports in the
+two root frames. With probability 1-e_N the following hold:
+
+ (i) for every rvw, the mean price of its L original 1nu plaquettes
+     with i=1,...,L is <=u;
+ (ii) for every r,t, the mean price of the 12 plaquettes at i=0 over
+      x_3 is <=u (one end of the pinned lines suffices);
+ (iii) for every rvw, ||L^(-1) sum_i Ad(W_i)||_op <= sqrt(u).
+
+For (i)-(ii) the unit-cell chessboard bound on an even Wilson torus
+gives, for a line D of these faces,
+
+       E exp[(b/8) sum_(p in D) s_p] <= exp[C |D| log(2+b)].          (2)
+
+To check the normalization, split the original action into cubes with
+price (b/4) sum_(24 faces) s_p; each face is counted four times. Assign
+each face of the line to a different cube incident to it. Its positive
+mark is dominated by half the cube price. Disseminate the decorated
+cubes by coordinate reflections, or apply the trace Holder proof in
+PartialCenterTwistPhysicalTimeAndContactCost.txt section 2 to these
+cube factors. The per-site cost is at most [log Z_(b/2)-log Z_b]/volume.
+The former log is <=0; the latter is >=-C volume log(2+b) by putting
+each Haar link within chord b^(-1/2) of I. This proves (2) on all even
+rectangles, independently of the time length. Chernoff gives
+exp[-c b u |D|] when C_0 is chosen large.
+
+For (iii), condition on all but the collinear direction-2 links used
+by the prefixes P_iv on ONE row. No face contains two of these links.
+They are independent, each an S^3 von Mises--Fisher law whose concentration
+is <=6b. The other row, all the C_i, and any exterior not using this row
+stay fixed. The norm of each mean adjoint rotation is <=1-c/(1+b):
+translate to its isotropic axis, where the multiplier is I_3(h)/I_1(h).
+The recurrence gives 1-I_3/I_1=4 I_2/(h I_1), with positive continuous
+limit at zero and h times the loss tending to 4 at infinity.
+The conditional mean of the ribbon sum therefore has norm O(1+b).
+For any one matrix entry reveal the independent row links in prefix
+order. Changing the newly revealed link changes the conditional expected
+sum by at most 2 sum_(d>=0) (1-c/(1+b))^d: future factors precede the
+fixed final transport for each term. Azuma's inequality and the nine
+entries give C exp[-c L u/(1+b)^2] for failure when L sqrt(u)>>1+b.
+One can sharpen the exponent by revealing consecutive independent
+blocks of ceil(1+b) row links. One block affects at most that many
+terms directly; its conditional expected tail after the block still
+has influence O(1+b) by the same mean contraction. There are only
+O(L/(1+b)) block martingale increments. For any threshold delta with
+L delta sufficiently larger than 1+b, the resulting bound is
+C exp[-c L delta^2/(1+b)].
+This estimate is uniform in the conditioned data. The same argument
+works inside a time slab when the varied row is strictly interior.
+A union bound over O(N^4) placements proves the asserted e_N. It is
+important here that long collinear products randomize in the adjoint
+even though individual plaquettes have small mean price.
+
+3. Stability for an entire transverse graph, including its cycles
+
+Suppose two members of the same orbit have price bounds (i) on a bond
+and the first member satisfies (iii). Their relative rotations q_v,q_w
+in (1) obey
+
+      1 - z_v z_w - x_v^T M_vw x_w <= 4u,
+      M_vw=L^(-1) sum_i Ad W_i,      q_v=(z_v,x_v) in R x R^3.        (3)
+
+Indeed if P denotes the original face word, the new one is g_v P
+(C_i g_w C_i^(-1))^(-1), based at the lower vertex, with
+g_v=P_iv^(-1)q_v P_iv and similarly at w. By the chord triangle
+inequality the squared distance from g_v to C_i g_w C_i^(-1) is
+at most 2(|1-P|^2+|1-P_new|^2). Use |1-P|^2=2s(P), average and
+divide by two. The exact quaternion scalar and vector product gives (3).
+
+If ||M||<=delta<1 then the left side is at least
+(1-delta)(|x_v|^2+|x_w|^2)/2, by 2z_v z_w<=z_v^2+z_w^2 and
+2|x_v||x_w|<=|x_v|^2+|x_w|^2. In particular at delta<=1/2 both
+rotations have chord distance O(sqrt(u)) to a center, and their real
+parts have the same sign for sufficiently small u. This sign is common
+on a connected transverse graph with NO loss proportional to the
+length of a path. Already the spatial bonds nu=3 give one sign per
+r,t. At each i=0 anchor only ONE link of its 12 plaquette is moved.
+If the common sign on a slice were negative, every new anchor trace
+would be minus its old trace up to O(sqrt(u)); (ii) for BOTH members
+rules this out. Thus spatial tests alone fix the sign on that slice.
+
+Thus the set of reconstructions passing the spatial tests on a given
+slice has diameter O(sqrt(u)) in EVERY q coordinate. Section 7 gives
+an explicit, gauge-equivariant choice of reference within that distance
+of each such reconstruction. It uses only spatial links and hence no
+future time data. The single retained link fixes the common center sign.
+
+4. The original orbit action on both ends of every temporal bond
+
+Fix Y and take root angles relative to the selected reference. The
+conditional exponent for each r, omitting terms independent of q, is
+
+     b L sum_(vw) q_v^T T_vw q_w  +  b sum_v h_v.q_v,   |h_v|<=2.     (4)
+
+Every transverse face is bilinear in unit quaternions. Each bond
+matrix is the average of L real orthogonal four by four matrices.
+The interior 12 faces are unchanged by the parallel rule (1). The
+two longitudinal end faces have one moved link each and are linear
+in q_v. Different r-layers do not share a changed face.
+
+Let e=(1,0,0,0). In an original configuration satisfying (i),(iii),
+replace each actual face factor P by I in its bilinear form. The
+operator-norm error of the average is <=L^(-1)sum_i|P_i-I|<=sqrt(2u).
+The resulting matrix is diag(1,M_vw) (transposition with opposite
+orientation is immaterial). Thus ||T_vw-ee^T||<=sqrt(2u)+sqrt(u).
+Moving the reference on the two cuts within C sqrt(u) multiplies
+the matrix on both sides by orthogonal quaternion translations within
+C sqrt(u) of I. On every retained history admitting a full good
+representative, all the slice-local reference matrices in (4) satisfy
+
+                  ||T_vw-ee^T|| <= C_1 sqrt(u).                      (5)
+
+Choose a fixed sufficiently small eta>0. On each slice keep only
+q_v=(sqrt(1-|y_v|^2),y_v), |y_v|<=eta, about its selected reference.
+Require a valid spatial reference, (5) on the spatial bonds of each
+slice and on all temporal bonds between consecutive slices. These
+are local-in-time cuts. They keep EVERY configuration satisfying the
+original tests of section 2 for large b. The positive path integral
+with these restrictions consequently has ratio in [1-e_N,1] to the
+actual Wilson integral, at either of the two periods. This directly
+controls the absolute error of their log purity even when the original
+two individual partitions are extremely small.
+
+5. Conditional decay on typical retained histories
+
+On a product of the preceding y-balls the negative log density with
+Lebesgue reference has one-site Hessian >=c b L I uniformly over all
+cap neighbors. Each neighbor mixed derivative has norm at most
+C b L (eta^2+C_1 sqrt(u)). To verify, the main bond is
+-bL sqrt(1-|y_v|^2)sqrt(1-|y_w|^2). Its diagonal second derivative
+is bounded below by a positive constant times bL, its mixed derivative
+is O(bL eta^2). Quaternion coordinate derivatives to order two are
+bounded on the caps, so (5) controls the errors to each. The end-face
+term contributes O(b) diagonally. Probability Haar in this chart has
+density proportional to (1-|y|^2)^(-1/2); its log has bounded second
+derivative. There are four neighbors on the transverse square lattice.
+
+The conditional single-site Poincare constant on the ball is
+<=1/(c bL), by the Brascamp--Lieb variance bound with a strongly
+convex potential on a convex domain (approximate the ball by convex
+barriers). For a one-Lipschitz test at one site, changing one neighbor
+has derivative equal to covariance with the corresponding log-score.
+The two Poincare bounds and Schwarz give an influence
+alpha<=C'(eta^2+C_1 sqrt(u)) in the Euclidean Wasserstein metric.
+Choose eta first, then b large, so that 4 alpha<=1/2. The same bounds
+hold at any interior time with arbitrary endpoints inside the caps.
+Primary source for the variance bound: H. Brascamp and E. Lieb,
+J. Funct. Anal. 22 (1976), https://doi.org/10.1016/0022-1236(76)90004-5 .
+
+For one r-layer form the cap kernel A(x,y) across t time steps for
+a fixed retained history, with its endpoint-only factors assigned
+consistently on repetition. For t>=3 and arbitrary cap endpoints,
+
+  sup |log[A(x,y) A(x',y')/(A(x,y') A(x',y))]| <= C b L N_3 2^(-t).
+
+For detail, compare the two interior Gibbs laws at the same left end
+and two different right ends. A random-site coupling or iteration of
+the single-site conditional inequalities bounds the expected distance
+at any first-interior site by 2eta times the sum of influence paths
+reaching the right boundary. Their lengths including the last step
+are at least t-1, with total product weight of all paths of length d
+from a site <=(4 alpha)^d. Integrating the derivative in the left
+endpoint of the log kernel ratio now costs at most C b L per spatial
+site times this distance: only the first temporal bond has both an
+endpoint derivative and dependence on the interior. Left-only
+terms cancel. Sum over the N_3 sites and integrate along their cap
+segments. The finite couplings can be constructed by updating optimal
+one-site Wasserstein couplings with stationary marginals; the geometric
+series bounds the limit of their expected coordinate distances.
+
+In a periodic environment the t to 2t comparison uses exactly the
+same retained couplings in each copy. Integrating the pointwise
+inequality for A(x,x)A(y,y) versus A(x,y)A(y,x) compares (Tr A)^2
+and Tr(A^2) without a trace-rank or inverse-purity factor. Multiply
+over all r. This proves the conditional repeated-history bound in
+section 1; it needs no self-adjointness at a fixed history. Integrating
+over two independent retained histories in the true entropy is a
+different operation. In particular the cap bound alone does not give
+the required 0.02273651 bound on the full isotropic rectangle.
+
+6. Control in the actual one-step transfer norm
+
+Use the original unnormalized positive gauge-invariant Wilson transfer
+K and Perron eigenvalue lambda. The restrictions in section 4 define
+a real nonnegative symmetric kernel K_c<=K pointwise (spatial cap
+restrictions on both ends, temporal factor restricted after including
+the temporal links). Symmetry follows by reflection: the temporal strip
+matrices at the two ends are transposes and the norm test is symmetric.
+Use the reference in section 7 to maintain the gauge symmetries.
+K_c need not be positive as a quadratic form for this estimate.
+
+For any one offending strip price at the marked step or its ends,
+the self-adjoint bad-mark operator has norm o(N^(-j)) lambda for
+every fixed j. For an end-slice mark use the symmetric UNION of the
+same mark on either end. One verification for all these marks is to
+repeat the marked kernel on an even q-tick trace and take q-th roots.
+For an end union sum over its <=2^q choices. On each bad step the
+corresponding strip contributes b L' u, with L'=L or N_3. Faces
+selected by two neighboring steps have multiplicity at most two.
+The cell argument (2), with a smaller fixed tilt (e.g. b/64) to allow
+for those repetitions and bounded cell incidences, costs at most
+C q L' log(2+b) in the exponent. Take C_0 large enough in section
+1. The unmarked q-th trace root tends to lambda. This proof also
+applies to an event summed over all its spatial placements, by the
+triangle inequality for kernels dominated in absolute value.
+
+For a bad ribbon let B be the nonnegative kernel for the symmetric
+union of both end placements of a spatial ribbon, or for the bad
+temporal ribbon on the step. At arbitrary endpoints of THREE steps
+with B in the middle, the row links varied in (iii) are strictly
+interior. The conditioned row argument gives K B K <= epsilon K^3
+pointwise, with epsilon of the ribbon-tail order (including the two
+placements). Since B<=K pointwise and B is self-adjoint, B^3<=K B K
+pointwise gives ||B||^3<=epsilon lambda^3. Here pointwise domination
+implies norm domination by pairing absolute vectors with the positive
+kernel, without a quadratic-form order assumption. Omitting this
+buffer would incorrectly treat arbitrary fixed walls as typical.
+
+Failure of K_c's restrictions implies failure of at least one original
+test at this step or its ends, by sections 3-4 and 7. Polynomially
+many placements and the preceding norm inequalities give
+
+                  ||K-K_c||/lambda = o(N^(-j))                     (6)
+
+for each j on the stated sequence. In particular the near-Perron
+eigenvalues remain within the stated absolute error in units of
+lambda. A further claim of contraction on every centered state would
+require a bound on the remaining operator. No trace estimate in
+section 4 was inferred by multiplying (6) by an infinite rank.
+
+7. Choosing physical references using only spatial data
+
+In any orbit section form the matrix for the OUTGOING spatial 13 bond
+at each v, via the bilinear formula (4). Take the leading left singular
+line of this matrix. Orthogonal quaternion changes of orbit section
+transform these lines as relative rotations (q -> q g^(-1) under
+a change of reference by g). Vertex gauge changes just conjugate in
+each affected root frame. Hence the associated pair of antipodal
+candidate spatial fields is independent of the section. Disallow
+an ambiguous top singular line. Choose unit vectors on the lines
+so that on every spatial bond their bilinear pairing is positive.
+On the connected spatial cycle this fixes the signs up to one common
+sign, if a consistent choice exists and no pairing vanishes. Choose
+that remaining sign to make the MEAN 12 anchor trace at i=0 positive
+on the slice. Disallow inconsistent or tied choices. This uses only
+X, including its fixed pins and the spatial shapes. It defines a
+measurable gauge-equivariant representative on its allowed domain.
+
+In the actual coordinates of any field passing the spatial tests the
+spatial matrices are ee^T+O(sqrt(u)). Their top left singular vectors
+can be oriented within O(sqrt(u)) of e: project the eigen-equation
+for TT^T to e-perpendicular and use its leading eigenvalue >=1-O(sqrt(u)).
+All pairings for that choice are positive, and the anchor mean remains
+positive by (ii). Thus the explicit construction keeps all the good
+fields claimed in sections 3-6. These facts suffice for the caps and
+the proof; the chosen reference itself need not have price <=u with
+the identical constant used to declare the first field good.
+
+8. Integrating the angles out of the actual physical rectangle
+
+There is also a positive effective integral that removes ALL of the
+q angles and has a time dependence of only m+1 consecutive ticks.
+This construction compares the true partitions independently at their
+own periods; it does not replace independently sampled Y by repeated Y.
+Fix the cap-valid Y on its periodic path, and denote by K_j^r the
+one-tick angular transfer on the product of N_3 cap balls in r-layer
+r. Split spatial and pin terms consistently across the ends, retain
+the cap Haar density as the endpoint integration measure, and keep
+all q-independent action factors separately. Define the scalar
+
+       c_j^r(m) =
+        <1,K_(j-m)^r ... K_j^r 1> / <1,K_(j-m)^r ... K_(j-1)^r 1>.
+
+Indices in this formula are taken in the same environment, periodically.
+Replace the r-layer angular trace by prod_j c_j^r(m). For 3<=m<t/2 the
+absolute log error of this replacement at fixed Y, over ALL layers, is
+
+               <= C N_1 b L N_3 [2^(-t) + t 2^(-m)].                (7)
+
+Here is a normalization check. The cross-ratio estimate in section 5
+holds for every subinterval, hence its length-m kernel has diameter
+d_m<=C b L N_3 2^(-m). Normalized forward measures from any two
+initial distributions, after the same m ticks, have density ratios
+between exp(-d_m) and exp(d_m). This follows by integrating the
+cross-ratio inequality in both initial measures, then normalizing.
+Integrating the next positive scalar K_j^r 1 incurs at most d_m in
+log. In particular compare the initial cap Haar measure here to the
+periodic Perron forward measure of the t-step product A. This latter
+exists for the strictly positive continuous angular kernel, and its
+t increments multiply to lambda(A). Also |log Tr A-log lambda(A)|<=d_t:
+its normalized rows have pointwise ratios <=exp(d_t); the normalized
+left Perron density is a mixture of these rows with weights proportional
+to their row sums. Evaluate on the diagonal and integrate using
+the Perron identity for the mean row sum. This proves (7).
+
+Use the ORIGINAL product Haar quotient reference dY from (1), the
+q-independent factors and the same local matrix/ref validity tests.
+Integrating prod_(r,j)c_j^r(m) against that positive weight defines
+Z_loc. With m=ceil((log_2 N)^2), (7) and section 4 give
+|log Z_loc - log Z_Wilson|=o(N^(-j)) for every fixed j. This holds for
+both t=n and t=2n on spatial (2n)^3. The log purity calculated from
+the two effective integrals therefore agrees to the same accuracy.
+The maximum physical time span a(m+1) tends to zero. The factors still
+depend on the spatial shapes and the other original link directions.
+Their pressure difference at the two time periods still needs an
+estimate. In particular finite temporal range of a Boltzmann weight
+by itself gives no physical mass floor.
+
+The same construction can partition each longitudinal fine row into
+segments of comparable length L' with one fixed link between segments.
+Each segment then has two linear pin faces and its own angle; transverse
+bonds still join corresponding segments only. Use the same segment
+partition across rows and copies, and test the anchor means over x_3
+for each segment. All preceding bounds persist with L replaced by
+the shortest segment in tail exponents and with the number of layers
+multiplied by the number of segments in (7) (use the longest segment
+in its prefactor). For example L' of order b^4 still gives a
+superpolynomial ribbon tail at b comparable to log N. This integrates
+a positive number of angular degrees per O(b^4) fine links throughout
+the full homogeneous lattice; the physical-time and shape qualifications
+above remain necessary.
+
+To use shorter segments while retaining an o(1) matrix error, take
+L' comparable to b^2 log^2(2+b) and the ribbon threshold
+delta=1/sqrt(log(2+b)). The block martingale gives an exponent of
+order b log b, which still pays all polynomially many placements to
+every fixed power of N. In sections 4-7 replace C sqrt(u) in the
+MATRIX test and derivative errors by C(delta+sqrt(u)). For the
+singular line, merely using this last matrix error would yield an
+O(delta+sqrt(u)) angular reference bound. A sharper bound follows
+because diag(1,M) has e as its exact leading line and ||M||<=delta:
+TT^T differs from diag(1,MM^T) by O(sqrt(u)). The projected
+eigen-equation with singular-value separation >=1/2 therefore still
+gives O(sqrt(u)) chord error. All cap and temporal conclusions follow
+as before, now with one eliminated rotation per O(b^2 log^2 b) links.
+
+9. What part of the physical heat is controlled
+
+In the cap law conditioned on a valid retained history, let F,G be any
+square-integrable functions of their respective spatial slices at times
+0,d, with Y held fixed. The density in their two row-angle arguments
+is the product of the two directed cap kernels around the circle.
+Its log cross-ratio bound is
+
+       D_d <= C b L N_1 N_3 (2^(-d)+2^(-(t-d)))                      (8)
+
+when both separations are >=3. The contributions of the independent
+r-layers add in log. Integrating the cross-ratio inequality in the two
+other arguments shows the joint density divided by the product of its
+marginals lies in [exp(-D_d),exp(D_d)]. Subtract the two marginal means
+and use Cauchy-Schwarz under the product law. This gives
+
+ |Cov(F,G | Y)| <= (exp(D_d)-1)
+                     sqrt(Var(F | Y) Var(G | Y)).                    (9)
+
+On passing back to the original Wilson law, bounded insertions incur
+only O(e_N ||F||_infty ||G||_infty) in averaged conditional covariance.
+For detail, the cap law is the full law conditioned on a set of
+probability >=1-e_N; both the marginal total variation change in Y
+and the full-law mean of the fiberwise total variation change are
+<=e_N (choose a version on discarded fibers). Apply this to the joint
+expectation and the product of conditional means. The estimate also
+works for fixed polynomial growth of these sup norms in N at fixed
+positive physical separation. It does not control arbitrarily
+renormalized source norms on discarded fibers.
+
+The cap conditional means themselves can be computed on windows of
+only 2m ticks to a relative-density tolerance exp[O(b L N_1 N_3 2^(-m))],
+whenever the window is shorter than the period. Indeed for arbitrary
+two outer angle boundaries the marginal at its center has density
+proportional to A(left,x)B(x,right). Changing either boundary changes
+the density ratios after normalization by at most the exponential
+of the corresponding kernel diameter (section 5). Average the outer
+boundaries either in the full cap law or in an open retained window
+with cap Haar end measures. This proves the assertion without assuming
+independence of the outside observations.
+
+In particular for bounded insertions at positive physical separation
+the surviving connected signal is the covariance of the two local
+conditional means in the retained measure, with superpolynomial error
+for the window m of section 8. There are physical observables for which
+the entire difficulty persists exactly in this covariance: every 12
+plaquette strictly inside a segment transforms by conjugation under
+(1). Its price and its adjoint character are Y-measurable. Their
+vacuum-subtracted heat in the original model is unchanged by exact
+orbit integration at every separation. For example, under the local
+pressure and Ward inputs of PositivePhysicalHeatOnTheVanishingLattice-
+EnergyBand.txt, its adjoint price has variance tending to 3/8 and
+normalized time correlation asymptotic to 4/(pi^4 d^8) at d=J,2J,
+J=floor(b^(1/10000)). Thus the actual retained law already excludes a
+uniform exponential in fine ticks for that source even at growing
+microscopic distances. These times have ad->0; the observation leaves
+a common *physical* exponential rate entirely open.
+
+10. Relative observation of every genuine low-energy spatial state
+
+This part uses the stationary path of the ORIGINAL transfer at fixed
+spatial regulator, without any assumption about a continuum phase or
+the size of the finite-volume gap. Use its positive normalized Perron
+vector h, normalized positive operator T=K/lambda, and a unit vector
+psi in the physical space. Write g=psi/h on spatial cuts, with norm
+one in the true stationary probability pi=h^2 dHaar. Put
+
+           e=1-<psi,T psi>,       eta_N=||K-K_c||/lambda.
+
+Choose d>=3 with D=C b L N_1 N_3 2^(-d) and rho=exp(D)-1<=1/2.
+For example d=ceil(6 log_2 N) works on the comparable physical boxes;
+the prefactor for several longitudinal segments is multiplied by their
+number. On the genuine path of d steps let Y denote the retained data
+on that window and G the event that all its cap restrictions pass.
+Put p(Y)=Pr(G|Y) under this very path. Define the linear observation
+
+    O g(Y) = E[1_G g(X_0) | Y]/sqrt(p(Y)) if p(Y)>0, else 0.
+
+Then O is a contraction and satisfies, independently of dimension and
+of the amplitude of the input on rare configurations,
+
+   0 <= 1-||O g||^2 <= 2d e/(1-rho) + 2d(e+eta_N).                  (10)
+
+In particular for the genuine spectral subspace H=-log(T)/a <= E_*,
+the loss in squared norm is bounded uniformly by 6d a E_* + 2d eta_N.
+The bound tends to zero at every fixed physical energy E_* (and when
+d a E_* ->0). It applies after normalization of a state prepared by
+positive physical heat if that normalized state meets the energy bound.
+
+Proof: Conditional on Y,G the positive kernel between the row angles at
+0 and d is the product of section 5's cap kernels times two endpoint
+factors. These factors include the true h at each end and may couple
+all the spatial columns. They cannot change a cross ratio between the
+two ends. Thus their joint/marginal density ratio is in [e^(-D),e^D]
+and their maximal correlation is <=rho as in (9). It follows at each
+such window that
+
+ E[|g(X_0)-g(X_d)|^2 | Y,G]
+ >= (1-rho)[Var(g(X_0)|Y,G)+Var(g(X_d)|Y,G)].
+
+The difference of the two means gives another nonnegative term.
+For complex observables take real parts in the covariance. In the
+true stationary law the unconditional left side before conditioning
+is <=2d e since 1-x^d<=d(1-x) on the spectrum [0,1]. This pays the
+first term in (10).
+
+The failed-window part needs a relative bound. Norm telescoping and
+pointwise domination give ||T^d-(K_c/lambda)^d||<=d eta_N. The marked
+kernel of failure is exactly their difference. Consequently
+
+  E[ |g(X_0)| |g(X_d)| 1_(not G) ]
+      = <|psi|,[T^d-(K_c/lambda)^d]|psi|> <= d eta_N.
+
+Use s^2+t^2=2st+(s-t)^2 for the two endpoint moduli and the original
+mean-square increment bound. This gives
+E[(|g(X_0)|^2+|g(X_d)|^2)1_(not G)]<=2d eta_N+2d e. Finally
+
+  1-||O g||^2 =
+     E[p(Y) Var(g(X_0)|Y,G)] + E[|g(X_0)|^2 1_(not G)].
+
+This proves (10), including p=0 fibers. The factor sqrt(p) is essential
+to the normalization of the observation. There is no proposed inverse
+of a small success probability on an unweighted endpoint state. The
+positive operator I-O^*O also gives the corresponding error on inner
+products by Schwarz. In particular the observation of the original
+vacuum is sqrt(p); orthogonality to the vacuum is preserved up to the
+same controlled Gram error on the stated band.
+
+This closes observation of these specific collective coordinates on a
+vanishing physical time window, even for unknown low-energy states.
+It does not give a uniform upper bound <1 on the empty-slab transfer
+of the vacuum-orthogonal retained observations. The invariant
+plaquette example in section 9 is already a test for that missing
+infrared estimate.
+
+11. Volume-independent relative L2 decay of the remaining angular noise
+
+On a valid retained history in the periodic cap integral there is a
+stronger conclusion than (8)-(9). For arbitrary square-integrable
+functions of the COMPLETE spatial rows at 0 and d, the conditional
+maximal correlation is at most
+
+   kappa^2 [q^(d-2) + q^(t-d-2)],    q=kappa/sqrt(1+kappa^2)<1,     (11)
+
+for d,t-d>=2. Here kappa can be chosen as a fixed constant <1/2
+on the fine tail, independent of b and the spatial volume. We use
+segments of a common length (or of comparable lengths with adjusted
+constants). The full homogeneous Wilson prediction for bounded
+insertions again differs by the averaged cap failure estimate in
+section 9. The bound is on angular noise after subtracting its
+conditional mean at both ends. It also holds for the cap noise
+integrated over Y relative to its own L2 norms by Cauchy-Schwarz.
+
+Indeed the GLOBAL Hessian of the negative log cap weight in all row
+coordinates is >=m_0 I, m_0=c b L. Each diagonal block has the lower
+bound of section 5, and the sum of the four off-diagonal block norms
+can be made smaller than half that bound by the choices of eta and b.
+Restrictions fixing any boundary rows keep the same bound on the
+interior. The Hessian mixing two consecutive complete rows in their
+direct bond term has operator norm <=K_0=C b L (eta^2+C_1 sqrt(u))
+because it is block diagonal across spatial sites and r-layers.
+Take kappa=K_0/m_0 or an upper bound; for shorter segments use the
+matrix error specified after (7).
+
+For a two-row probability with strongly convex negative log density
+>=m_0 in Hessian and mixed Hessian norm <=K, the maximal correlation
+is <=(K/m_0)/sqrt(1+(K/m_0)^2). To see this, differentiate E[f(X)|Y]
+against an arbitrary unit Y-direction and apply Schwarz with the
+corresponding score. Conditional Poincare in the X coordinates
+bounds the variance of that score by K^2/m_0. Taking the supremum
+over directions, then using marginal Poincare in Y, gives
+Var(E[f|Y]) <= (K/m_0)^2 E Var(f|Y). Total variance yields the claim.
+The marginal retains curvature m_0 by applying Prekopa marginalization
+after factoring out exp(-m_0 |Y|^2/2); the conditional retains it by
+restriction. Convex cap domains and their products are admissible by
+convex barriers. Bounded smooth tests suffice by density.
+
+On an OPEN arc with its two outer rows fixed, the marginal of any two
+adjacent interior rows consists of their direct temporal bond and two
+one-row factors, by the Markov factorization. The full marginal remains
+strongly log concave, and the mixed derivative is still just the direct
+one. Its one-step maximal correlation is <=q. Successive conditional
+expectations along the open Markov chain compose; hence correlation
+between the first and last interior rows at distance d-2 is <=q^(d-2).
+For d=2 it is enough to use the bound one at the single interior row.
+
+The log arc kernel between the two conditioned rows has mixed
+derivative equal to the covariance of the two end scores for d>=2.
+Testing against arbitrary unit endpoint directions, each score has
+interior Lipschitz constant <=K_0 and variance <=K_0^2/m_0 under
+the arc distribution. Thus the mixed Hessian norm of its log is
+<= (K_0^2/m_0) q^(d-2). On the circle the two arcs add in log and
+the full marginal of the two remaining rows retains curvature m_0.
+Apply the two-row inequality once more (or its weaker bound K/m_0)
+to obtain (11). This proof uses the actual periodic cap path with
+Y fixed and no arbitrary endpoint weights. Section 10 uses the
+projective bound for the stationary h-weighted ends instead. Neither
+argument controls the covariance of the subtracted conditional means.

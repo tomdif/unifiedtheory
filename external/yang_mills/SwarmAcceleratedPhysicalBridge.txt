@@ -1,0 +1,324 @@
+CHEBYSHEV ACCELERATION WITH AN EXACT WILSON TIME-PARITY LIGHTCONE
+2026-11-16. Twelfth swarm round, interacting-transfer branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. The improved actual theorem
+
+Use the original product-kinetic Wilson path law, true periodic path
+vacuum, and physical restriction of SwarmWilsonFiniteSizeGap.txt. Suppose
+the original one-variable conditional projection sum on every sufficiently
+large even periodic space-time box obeys
+
+ H_aux=sum_i(I-Q_i)>=gamma(I-Pi_const), gamma>0,             (1)
+
+uniformly in temporal size and spatial volume. This is the auxiliary
+HEATBATH gap, not a scalar gradient gap or an assumed physical gap.
+The previous note proves(1) at strong coupling and supplies an explicit
+original-action block/collar sufficient condition. No new hypothesis
+about the physical Perron vector is added here.
+
+We prove the sharper physical conclusion
+
+ ||T|_(h perpendicular)||<=exp[-asinh(sqrt(gamma)/14)],
+ gap[-a^(-1)log T]>=asinh(sqrt(gamma)/14)/a.                (2)
+
+T is the actual normalized physical transfer, with its own Perron
+vector h; a is its physical time step. The proof is a polynomial filter
+of a self-adjoint conditional sweep, combined with an exact temporal
+support identity. Polynomial degree is not identified with physical
+time without that identity. No original interaction or generated
+spatial dependence is discarded.
+
+Equation(2) repairs an important scaling loss. If a certified auxiliary
+bound behaves like gamma_a~c a^2 m^2, the previous linear-in-gamma
+bridge would vanish as a->0. The present bound has limiting rate at
+least sqrt(c)m/14. An exact sufficient condition for physical rate m is
+
+                    gamma_a>=196 sinh^2(am).              (3)
+
+This scaling improvement does not prove(1) on the required weak-coupling
+trajectory. That remains the main missing estimate.
+
+2. Actual projections, sweep order, and the positive palindrome
+
+On an even spatial torus n>=4 and even periodic time length W>=4, use
+
+ rho_W(U) proportional to product_t exp[-beta S_sp(U_t)]
+                 product_(t,e)exp(beta U_(t,e).U_(t+1,e)).  (4)
+
+Field-independent factors cancel. This is the trace law of K=w C_beta w,
+the product-kinetic representative whose restriction to gauge-invariant
+states is the original Wilson transfer. Its Perron vector is gauge
+invariant and agrees with the physical one. No equality of the full
+coordinate kernel with the separately gauge-averaged kernel is claimed.
+
+Conjugate the conditional expectations Q_i from L2(rho_W) to product
+Haar by Omega=sqrt(rho_W). Each remains an orthogonal projection fixing
+Omega. Its normalized one-variable kernel depends on its original
+neighbors. A link has12 spatial neighbors and2 temporal copies, hence
+noncommuting degree at most g=14. Crucially:
+
+ Q_i Q_j=Q_j Q_i for nonneighbors;
+ [Q_i,M_f]=0 whenever f is independent of its CENTRAL variable i. (5)
+
+Neighbor variables in the kernel are parameters, so the second statement
+does not require f to avoid the full coefficient support of Q_i.
+
+Use the six spatial colors (mu, sum_(nu!=mu)x_nu mod2). Order the12
+space-time colors by TIME PARITY FIRST. Let E update the six even-time
+colors, and O the six odd-time colors, in a fixed spatial order. Put
+
+                   R=O E, S=R^*R=E^* O^* O E.             (6)
+
+Neither E nor O is assumed to be a projection: there are interacting
+spatial links at the same time. The full S is a self-adjoint positive
+contraction fixing Omega. The direct projection-loss proof in the
+previous note works in any color order. If(1) holds, it gives
+
+ ||R|_(Omega perpendicular)||^2<=g^2/(g^2+gamma)=b<1,
+             0<=S|_(Omega perpendicular)<=bI.             (7)
+
+For completeness, order all one-site updates inside the colors and
+write d_j=F_(j-1)-Q_j F_(j-1). Their squared norms sum to
+||F||^2-||RF||^2. After its own update the i component vanishes; every
+later commuting update decreases it and each noncommuting update adds
+at most||d_j||. Thus ||(I-Q_i)RF||<=sum_(later neighbors j)||d_j||.
+Two Cauchy--Schwarz bounds give <RF,H_aux RF><=g^2 sum||d_j||^2.
+Combining with(1) yields(7), without a finite-dimensional assumption.
+
+3. Chebyshev filter, with the correct self-adjoint operator
+
+Let T_k be the Chebyshev polynomial, T_k(cos theta)=cos(k theta),
+and define
+
+ p_k(x)=T_k(2x/b-1)/T_k(2/b-1), k=0,1,...,
+ theta=arcosh(2/b-1)=2 asinh(sqrt(gamma)/g).                (8)
+
+The same formula defines p_k(S) by a finite polynomial. It has
+p_k(1)=1, and the spectral theorem applied to(7) gives
+
+ p_k(S)Omega=Omega,
+ ||p_k(S)|_(Omega perpendicular)||<=sech(k theta).         (9)
+
+The coefficients of p_k sum to1. They need not be positive: p_k(S)
+is not asserted to be a conditional expectation or a Markov kernel.
+Only its exact operator action and norm are used. The scalar identity
+arcosh(1+2gamma/g^2)=2asinh(sqrt(gamma)/g) fixes all rate factors.
+
+It would be incorrect to apply an interval Chebyshev estimate directly
+to the non-self-adjoint R. Even a product of two orthogonal projections
+shows the problem. On a two-dimensional centered space put
+
+ Q_0=|e_1><e_1|, Q_1=|v><v|,
+ v=(c,s), s=sqrt(1-c^2), 0<c<1, R_0=Q_1 Q_0.
+
+Adjoin a common one-dimensional vacuum on which both projections are1.
+Then ||R_0||=c and the direct attempted polynomial
+T_2(R_0/c)/T_2(1/c) has exact centered norm
+
+               sqrt(1+2cs)/(2/c^2-1).                    (10)
+
+The interval argument would instead claim at most1/(2/c^2-1).
+For c=.99 the actual norm even exceeds1. This is an algebraic warning,
+not a Wilson counterexample. Passing to S=R^*R avoids it entirely.
+
+4. An exact time cone of radius2k, not24k layers
+
+Let A,B be bounded multiplication observables on spatial slices0,t.
+They may depend on the ENTIRE corresponding slice. Let
+d=min(t,W-t) be their periodic temporal separation. For every j>=0,
+
+          2j<d ==> <Omega,A S^j B Omega>=<Omega,AB Omega>. (11)
+
+Here is the precise pruning and parity argument. Read the one-site
+factors of S^j from right to left. Keep Q_i if its center lies in the
+support of B, or is equal or adjacent to a previously kept center.
+Otherwise(5) allows it to commute right through B and all kept factors,
+act on Omega, and disappear. This is an exact algebraic deletion, not
+an assumption that the Gibbs measure factors on separated sets.
+
+In right-to-left order S has time-parity runs EVEN, ODD, EVEN. The two
+adjacent odd sweeps O and O^* are one run; concatenated copies of S join
+their adjacent even runs. Thus S^j has2j+1 maximal parity runs. A run
+can contain many noncommuting spatial color layers, which are retained.
+
+If the first run has B's time parity, its first kept centers lie on
+B's slice. Spatial chains during that run preserve time, while temporal
+neighbors of those centers have the opposite parity and are absent
+from the run. No time advance occurs. If the first run has the opposite
+parity, all of it deletes: initially there are no kept centers and every
+one-site factor commutes with B.
+
+In any later run, a newly kept center can be at most one time step from
+the earlier time cone. Once retained, its temporal neighbors have the
+opposite parity and cannot be updated within that same run. Further
+spatial chains preserve time. Consequently each parity change advances
+the kept-center time cone by at most1, so its final radius is at most2j.
+There is no assumption that an entire run is a projection or that its
+spatial support is small. The same reasoning works on the periodic
+time circle whenever2j<d.
+
+Every remaining center is therefore off slice0. By(5) all remaining
+factors commute with A; move A through them and delete them against
+the left Omega. This proves(11). The coefficient support of a retained
+kernel can extend one step farther; it is the CENTRAL-variable
+commutation in(5), not an incorrect support-disjointness claim, that is
+needed. This distinction is essential for the factor2.
+
+Since p_k has degree k and p_k(1)=1, summing(11) term by term yields
+
+ 2k<d ==> <Omega,A p_k(S)B Omega>=<Omega,AB Omega>.         (12)
+
+After centering against rho_W, (9)--(12) give
+
+ |Cov_(rho_W)(A,B)|<=sech(k theta)
+                        sqrt[Var_(rho_W)A Var_(rho_W)B].   (13)
+
+This bound has no spatial-volume or support-size prefactor. It is a
+statement about actual original Wilson correlations, proved using an
+auxiliary polynomial. Without the exact parity-cone identity, the norm
+estimate(9) alone would not establish physical decay.
+
+5. True-vacuum limit, physical spectral bound, and continuum scaling
+
+At fixed finite spatial volume, K is positive, compact and trace class.
+The Bessel representation eigenvalues of C_beta decay factorially,
+and multiplication by the finite-volume w is bounded. Its strictly
+positive kernel has a unique positive Perron vector h. Let W->infinity
+through even integers in the periodic trace formula. For fixed t and
+bounded slice f, the covariance in(13) tends to
+
+ <f_0,P^t f_0>_pi, pi=h^2 Haar,
+ P=h^(-1)(K/lambda_0)h, f_0=f-E_pi f.
+
+This is the same exact Perron passage proved in the preceding note;
+only finite-volume Perron isolation is used as input. With
+k=floor((t-1)/2), the result is
+
+ 0<=<f_0,P^t f_0>_pi
+      <=sech[floor((t-1)/2)theta]||f_0||_pi^2.             (14)
+
+Since sech u<=2exp(-u), the spectral theorem and t->infinity exclude
+centered spectral support above exp(-theta/2). Bounded functions are
+dense. Restriction to gauge-invariant states and conjugation by h give
+(2), because theta/2=asinh(sqrt(gamma)/14). Positivity is that of the
+actual transfer, not positivity of the polynomial kernel.
+
+All constant coordinates and their temporal increments remain present;
+no nine-coordinate soft sector is frozen. The true vacuum, Gauss
+constraint, and physical time step survive the construction. This
+proves the desired square-root conversion whenever the stated uniform
+auxiliary bound is independently available.
+
+One immediate actual application is the proved range
+beta<sqrt[8W(1/130)]=0.24712441636085095 of the preceding note, with
+
+ gamma=1-14beta/sqrt[beta^2+4max(1,3exp(-beta^2/8))].
+
+The range is unchanged, but the physical lower bound improves to(2).
+An original cube certificate instead supplies
+gamma=nu_L-kappa(14/L-2/L^2), when positive. Equation(3) then gives an
+explicit physical accuracy target for that finite-size margin. A small
+positive lattice margin by itself is not automatically uniform in a.
+
+6. Smooth windows: what one unweighted block gap does not imply
+
+WeightedPatchWindowAccounting.txt gives the complementary exact weighted
+window identity. For a window w and a separately justified weighted
+conditional gap nu_w, its condition is
+
+ gamma_w=nu_w s_1/s_2-kappa D_w/s_2>0.
+
+The tent window has D_w/s_2=O(L^-2), but the guaranteed substitution
+nu_w>=nu_L min(w) does not by itself improve the same unweighted-gap
+threshold to O(L^-2). With min(w)=1 the ratio D_w/s_1 remains O(L^-1).
+The accelerated bridge applies to any valid resulting gamma_w; it
+does not manufacture the missing weighted-gap comparison.
+
+A tempting stronger substitution is generally false:
+
+ (sum_i w_i P_i)^2 >=nu_unweighted sum_i w_i^2 P_i.         (15)
+
+This fails even for strictly positive finite Gibbs heatbath projections.
+Here is a rigorous example, included only to delimit that inference.
+Let x,y,z take values+/-1 and use the normalized positive density
+
+       exp[beta(xy+xz+x)+H z], beta>0, H finite.           (16)
+
+Let P_x,P_y,P_z be the three exact conditional innovations, conjugated
+to the common counting Hilbert space by the square root of(16). Set
+H_0=P_x+P_y+P_z and let nu_H be its centered gap. Conditional on z=-1,
+the x,y law is exp(beta xy), whose two-update gap is
+
+                   g_-=1-tanh beta.
+
+Conditional on z=+1 it is exp(beta xy+2beta x). Put u=tanh beta and
+m=tanh(2beta). Since E[y|x]=u x, its binary maximal correlation is
+
+ rho_+=u sqrt(1-m^2)/sqrt(1-u^2m^2)<u,
+                   g_+=1-rho_+>g_-.
+
+As H->infinity, Q_z tends in operator norm to the projection onto the
+z=+1 fiber. P_x,P_y are independent of H on each fixed z fiber.
+Consequently H_0 tends to the direct sum of the biased pair operator
+at z=+1 and the unbiased pair operator PLUS I at z=-1. Its centered
+gap tends to g_+<1. Finite-dimensional spectral continuity therefore
+gives nu_H>g_- for every sufficiently large finite H.
+
+Choose weights(1,1,epsilon). At epsilon0, take a normalized lowest
+centered pair eigenvector v on the z=-1 fiber. It is also orthogonal
+to the actual full vacuum. If H_w=sum_i w_iP_i, then exactly
+
+ <v,[H_w^2-nu_H sum_i w_i^2P_i]v>=g_-(g_--nu_H)<0.
+
+Continuity preserves this violation for sufficiently small POSITIVE
+epsilon, when all three updates remain present and the common vacuum
+is unchanged. For example, the diagnostic at beta1,H5,epsilon=.001
+finds nu_H=.7014994320 and a negative form eigenvalue about-.10992719.
+The limiting argument, not that floating-point value, proves failure.
+
+This is not claimed as an original-Wilson realization or a physical
+mass-gap obstruction. It shows why one cannot silently reuse a single
+unweighted local gap in(15). It does not refute a finite-size theorem
+using the appropriate family of all subdomain gaps, collar conditions,
+or a genuinely proved weighted comparison. Such additional structure
+must be established in the Wilson conditional setting.
+
+7. Validation and remaining task
+
+The companion diagnostic tests self-adjoint Chebyshev bounds, their
+exact endpoint saturation, the genuine two-projection failure(10),
+original four-dimensional parity-cone counts, exact finite trace-law
+identities under the filtered palindrome, and the scaling distinction
+between linear and square-root bridges. It also computes the positive
+three-spin weighted counterexample. Finite cubatures are algebraic
+diagnostics; no continuous Wilson spectrum is inferred from them.
+
+The scaling calibration is a separate binary zero-field time chain,
+not a Yang--Mills spectrum. Its transfer ratio is p=tanh J. Its exact
+one-site heatbath gap is gamma=1-tanh(2J)=(1-p)^2/(1+p^2): the sum of
+spins is an eigenfunction, since Q_i s_i=(tanh(2J)/2)(s_(i-1)+s_(i+1)).
+For the reverse bound, the conditional influence of each of the two
+neighbors is tanh(2J)/2. Coupling continuous-time one-site refreshes
+therefore contracts the sum of coordinate oscillations at rate gamma;
+applying this to any nonconstant finite-state eigenfunction excludes a
+smaller eigenvalue. Taking p=exp(-a) makes the true physical rate1,
+while gamma~a^2/2. The g=2 version of(2) tends to1/(2sqrt(2)); the
+linear-in-gamma bound tends to0. This checks the power of a explicitly.
+
+Verification:23 high-level cases PASS (3 arbitrary projection products,
+3 endpoint saturations,1 nonnormal counterexample,4 original parity-cone
+cases,4 full finite trace laws,5 scaling calibrations,3 positive heatbath
+weighted counterexamples). These contain24 matrix polynomial checks,
+24 detailed original-cone checks and8 filtered trace identities.
+Compilation and parent/independent noncommuting-sources analytical
+reviews PASS. Numerical counts and hashes are recorded in
+tmp/ym-swarm-accelerated-bridge-{diagnostic,verification}.json.
+
+The proven advance is an actual physical bridge with the correct
+square-root scale and its exact time-parity support mechanism. The
+outstanding continuum task is to certify gamma at least of order a^2
+from original-action block/collar information at growing beta, with
+the true weighted/local hypothesis and all generated dependence kept.
+Neither polynomial acceleration nor the smooth boundary accounting
+alone supplies that coercivity. No continuum mass gap is claimed.

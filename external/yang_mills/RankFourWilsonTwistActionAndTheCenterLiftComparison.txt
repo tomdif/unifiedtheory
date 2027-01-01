@@ -1,0 +1,113 @@
+Rank-four Wilson twists and comparison at fixed adjoint links
+19 November 2026, 05:30 UTC work session.
+
+Use the four-torus, plaquette stack representatives, normalized Haar
+measure and signed sum of CenterNeutralWilsonSeedFromTwistedRectangles.txt,
+sections 1 and 4. Put A_ij=L_i L_j, V=product_i L_i, and
+S_B=sum_p (1-Re(z_p U_p)), where Re is half the fundamental trace and
+z is the central sign cocycle with six plane fluxes B_ij. Here
+Z_B=integral exp(-b S_B); multiplying every Z_B by the same Wilson
+plaquette constant has no effect on the ratios. Rank four of the
+alternating F_2 matrix B is equivalent to p(B)=1.
+
+1. Two-sided regulator-independent classical action estimate
+
+For rank four one has the exact finite-lattice bounds
+
+ V/(160 max_(i<j) A_ij^2) <= min_U S_B(U)
+       <= sum_(i<j) V(1-cos(pi B_ij/A_ij))
+       <= (pi^2/2) sum_(B_ij=1) V/A_ij^2.                         (1)
+
+To prove the lower bound, fix a vertex and take the four holonomies
+q_i around the based straight periodic coordinate cycles. Use the
+Euclidean norm of unit quaternions; it agrees with the matrix operator
+norm on their differences. Set
+
+   delta=max_(i<j) |q_i q_j - (-1)^B_ij q_j q_i|.
+
+For u in F_2^4 let Q_u be the ordered product of q_j with u_j=1.
+If u differs from v, some basis vector e_i pairs oddly with u+v
+under B. Conjugation of each factor in Q_u or Q_v by q_i changes it
+to within delta of its prescribed signed value. The same holds for
+the inverse of each factor. Telescoping in Q_u^* Q_v costs at most
+(|u|+|v|) delta <=8 delta. Since conjugation preserves the real part,
+|Re(Q_u^* Q_v)|<=4 delta. The 16 vectors Q_u lie on the unit sphere
+in R^4. Their Gram matrix has trace 16 and rank at most four, so the
+sum of squares of all its entries is at least 64. The 240 off-diagonal
+entries have squared maximum at least (64-16)/240=1/5. It follows
+that delta>=1/(4 sqrt(5)) at every vertex.
+
+Fill the boundary commutator of the i,j coordinate cycles by their
+lifted A_ij-face fundamental rectangle in the covering lattice.
+The product of plaquettes conjugated back to the base point equals
+the boundary holonomy (cancel a spanning system of interior edges).
+Correcting those plaquettes by the central signs multiplies this
+product by (-1)^B_ij. Consequently
+
+ |q_i q_j - (-1)^B_ij q_j q_i|^2
+      <= (sum_(p in rectangle) sqrt(2(1-Re(z_p U_p))))^2
+      <= 2 A_ij sum_(p in rectangle) (1-Re(z_p U_p)).
+
+Sum the six upper bounds and then sum over all base vertices. Every
+ij plaquette occurs for A_ij base vertices, with multiplicity one at
+each. Thus V/80 <= 2 sum_ij A_ij^2 S_(B,ij), proving the first
+inequality in (1).
+
+For the upper bound use one fixed Cartan circle, angles modulo 2 pi.
+For each i<j let phi=pi B_ij/A_ij and put its contribution to the
+link angles at site x (0<=x_i<L_i) equal to
+
+ theta_i(x)=-phi x_j,  theta_j(x)=phi L_j x_i 1_(x_j=L_j-1).
+
+All other components are zero. The oriented ij curl is phi except
+where both coordinates attain their last values, where it is
+phi-pi B_ij. Every other oriented curl is zero. Add the six Cartan
+potentials. With the twist stacks at the two last coordinates, every
+corrected ij plaquette then has half-trace cos(phi). Changing the
+stack representative costs no action. This proves the upper bounds.
+
+In particular, on homothetic boxes of fixed bounded aspect the
+minimum has upper and lower bounds by constants independent of side
+length. For a finite-measure consequence, the elementary Haar cap
+of radius b^(-1/2) at every link gives
+Z_0 >= exp(-C V log(2+b)) for b>=1. Its Haar volume per link is
+at least c b^(-3/2), and its plaquette prices are at most C/b.
+With c_shape=V/(160 max A_ij^2) we get
+
+       Z_B/Z_0 <= exp(-b c_shape + C V log(2+b)).                    (2)
+
+On bounded-aspect boxes this suppresses every rank-four background
+if V log(2+b)=o(b). Physical boxes with sides of order 1/a along
+logarithmic bare-coupling running lie outside this range. The
+classical upper bound in (1) concerns a minimum, not the free energy.
+
+2. The signed comparison fails pointwise after integrating all center lifts
+
+Fix the SO(3) links and integrate over all lifts to SU(2), with an
+independent fair sign on each link. Denote the resulting conditional
+weights by z_B and set z_minus=(1/8) sum_B (-1)^p(B) z_B. For a fixed
+finite box there is an open set of adjoint links and b_0 for which
+z_minus/z_0 grows at least c_box exp(c b) for b>=b_0.
+
+To see this, take a background B_* with B_12=1 and all other entries
+zero, so p(B_*)=0. Choose periodic links I except that every 1-link
+on the 1 seam is the unit quaternion i and every 2-link on the 2 seam
+is j. Its only negative plaquettes are on the 12 stack where the
+seams meet, since i j i^(-1) j^(-1)=-1. All adjoint plaquettes are
+flat. With these particular lifts, S_(B_*)=0. Changing lift signs
+changes the plaquette cochain by a coboundary and preserves its six
+fluxes. If B differs from B_*, then in some coordinate plane the
+corrected flux is odd. Every choice of lifts has S_B>=2 there.
+
+In a sufficiently small open neighborhood of this adjoint field use
+continuous local lifts. For a fixed 0<eta<1/2, continuity and the
+finite number of signs give S_(B_*)<=eta for the displayed choice,
+and S_B>=2-eta for every lift in every other background. Hence
+z_(B_*) >=2^(-4V) exp(-b eta), while z_B<=exp(-b(2-eta)) for all
+B!=B_*. There are 28 negative terms in 8 z_minus. In the same
+neighborhood z_0<=exp(-b(2-eta)); the stated lower bound follows
+by subtracting those 28 terms first. The open set has positive Haar
+probability at fixed regulator. This provides a counterexample to
+the conditional comparison even after *all* center signs have been
+averaged. It leaves the fully integrated inequality Z_minus<=Z_0
+open. Neither (1) nor (2) bounds the signed physical rectangle entropy.

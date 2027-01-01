@@ -1,0 +1,230 @@
+UNIFORM INSTABILITY AND ACTUAL LOW-STATE EXCLUSION FOR TWO PERPENDICULAR FLUXES
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Fixed-volume analytical argument with exact finite algebra and diagnostics.
+Not Lean formalized; no claim of novelty for the spectral or localization tools.
+
+FOLLOW-UP: FlatSectorLowStateExclusion.txt now treats the entire flat set
+at any fixed lattice size, including central singularities. It gives an
+actual conditional polynomial Poincare bound and excludes flat-sector
+gradient concentration for sufficiently small exact scalar eigenvalues.
+The global critical-set and volume/continuum obligations remain open.
+
+1. Result and scope
+Use the full periodic4^4 SU(2) Wilson law, the unit-S3 product metric,
+and S=sum_p(1-Re H_p). Let M2 be the compact set consisting of ALL gauge
+copies and ALL four toron angles of the following field. Put theta=pi/8
+and, for (a,b)=(0,1),(2,3), set
+ U_a(x)=exp(k[alpha_a-4theta x_b 1_{x_a=3}]),
+ U_b(x)=exp(k[alpha_b+theta x_a]).                         (1)
+Its01 and23 plaquettes are exp(k theta), and all other plaquettes are1.
+It is stationary, with action512(1-cos theta), for every alpha.
+
+At every point of M2 the FULL real action Hessian has exactly16 negative
+eigenvalues, all in the interval
+                         (-17/100,-9/100).                (2)
+Every other eigenvalue is nonnegative. This includes all gauge directions;
+no horizontal projection away from a critical point is used.
+
+Let R=1/4096. There is a finite beta0, depending only on a fixed cover of
+M2, such that every exact weighted one-form eigenstate H1 omega=lambda omega
+with lambda<=2 and omega!=0 satisfies
+ nu_omega{dist(U,M2)<=R/16}
+   <=2^(-floor(R sqrt(beta)/(16sqrt(5)))), beta>=beta0,     (3)
+where nu_omega=|omega|^2 mu_beta/||omega||^2. In particular, (3) controls
+the actual normalized gradient weight of an exact scalar eigenfunction
+AF=lambda F, with A=-Delta+beta grad S dot grad. Gauge invariance of the
+state is not needed for this result. Arbitrary small scalar Rayleigh
+quotients are not substituted for exact eigenstates.
+
+The same argument applies to either sign of each flux and to any of the
+three pairings of four directions into two planes, including their finite
+union. The cover and beta0 may change. This is a fixed-lattice exclusion
+near specified critical families. It is not a global auxiliary spectral
+gap, a physical-time correlation bound, or a continuum mass gap.
+
+2. The additional magnetic plane: an exact small polynomial
+For a single flux plane let T0,T1 be the charged covariant shifts on its
+16 sites, and let D=(I-T0,I-T1)^T. Write
+ L=D*D=4I-T0-T0*-T1-T1*.
+The magnetic translation decomposition in FullToronConfinement.txt makes
+L the direct sum of two identical8-dimensional operators. In each copy
+write U,V for the shifts. They satisfy
+ UV=r VU, r=exp(i pi/4), U^8=e^(16i alpha_0)I,
+ V^8=e^(16i alpha_1)I.
+Explicitly, in coordinates x=0,1 and y modulo4, their nonzero entries are
+ U_(x,y),(1-x,y)=e^(2i alpha_0) times[1 if x=0,(-i)^y if x=1],
+ V_(x,y),(x,y+1)=e^(2i alpha_1) times[1 if x=0,r if x=1].
+
+For H=U+U*+V+V*, the exact determinant is
+ det(tI-H)=P8(t)-2cos(16alpha_0)-2cos(16alpha_1),            (4)
+ P8(t)=t^8-16t^6+(72-8sqrt(2))t^4
+                    +(-96+32sqrt(2))t^2+4.
+This is a magnetic translation, or Chambers, determinant relation.
+For primary context on this general relation, see Appendix A of
+https://phsites.technion.ac.il/avron/wp-content/uploads/sites/3/2018/03/Avron_2014_J._Phys._A3A_Math._Theor._47_185202.pdf .
+The specific polynomial and the inequalities used here are derived directly.
+
+Here is a finite exact derivation of (4). Normal order every length-m word
+in U,V and their inverses as U^a V^b using V^b U^c=r^(-bc)U^c V^b.
+The trace vanishes unless both a,b are multiples of8. For m<8 only
+(a,b)=(0,0) contributes. At m=8 the four additional possibilities are
+(+/-8,0),(0,+/-8), each with coefficient1. Newton's identities therefore
+give (4) and the displayed P8. All coefficients can be computed as integer
+four-tuples in Z[r]/(r^4+1), with no trigonometric approximation. The
+diagnostic also independently expands the actual8 by8 determinant at
+zero angles and recovers P8-4 exactly.
+
+This polynomial gives a uniform band bound without sampling angles.
+For s=t^2-9 and t>=3,
+ P8'(t)/(8t)=s^3+15s^2+(63-4sqrt(2))s+57-28sqrt(2)>0.
+Moreover,
+ P8(3)=-131-360sqrt(2)<-4,
+ P8(13/4)+4=40574753/65536-(17745/32)sqrt(2)<0,
+ P8(33/10)-4=89378987841/100000000-(750321/1250)sqrt(2)>0.
+The rational bounds7/5<sqrt(2)<10/7 suffice for these strict signs.
+Since the two cosines in (4) sum to a number in[-4,4], there is exactly
+one root t>3, and it lies in(13/4,33/10). All roots are real since H
+is Hermitian. Consequently the full16-dimensional scalar operator L has
+one eigenvalue ell of complex multiplicity2 with
+                      7/10<ell<3/4,                       (5)
+and its other14 eigenvalues are strictly greater than1. The strict
+separation persists for all toron angles, including cell boundaries.
+
+3. Factor the FULL double-flux Hessian
+Let Ha and Hb be the charged two-direction action Hessians in the01 and23
+planes. Let Ka=Ha+Da Da*, Kb=Hb+Db Db*, and La=Da*Da, Lb=Db*Db.
+The preceding certified plane bounds are
+ Ka: -rho_a with complex multiplicity2, 21/25<rho_a<87/100;
+ all other eigenvalues of Ka are >9/80,                   (6)
+and likewise for Kb. The negative-band interval is the exact interval
+grid plus curvature/interpolation result in ToronVirialSign.txt, section6a;
+the positive-band bound is from FullToronConfinement.txt. It is not a
+floating-point estimate made in this note.
+
+The full charged tangent space splits by vector direction into
+ (C^2 tensor C^16_a tensor C^16_b) for directions0,1,
+ (C^16_a tensor C^2 tensor C^16_b) for directions2,3.
+If D4 is the full charged infinitesimal gauge map, the exact identity is
+ Hess_ch S+D4 D4* =
+   [Ka tensor I_b+I_(2a) tensor Lb]
+      direct_sum [La tensor I_(2b)+I_a tensor Kb].          (7)
+Tensor factors in the second block can be permuted to the displayed order.
+
+To check (7) analytically, differentiate the original four-link words.
+The01 and23 terms give Ha,Hb. A mixed-plane plaquette has holonomy1,
+so its charged quadratic form is the squared covariant curl. Shifts in
+different planes commute. Its off-diagonal blocks are -D_mu D_nu*,
+which are canceled by D4 D4*. Its diagonal terms add the other plane's
+scalar Laplacian. No mixed-plane plaquette or coupling is discarded.
+For a nontrivial plaquette the two-direction quadratic form is
+ cos(theta)|sum_j b_j|^2
+       +2sin(theta)sum_(j<k) Im(conj(b_j)b_k),
+where b_j are its four ordered, signed, transported charged insertions;
+this is precisely the plane Hessian used in (6).
+
+Stationarity and gauge invariance give Hess S D4=0. Further,
+ D4*D4=La tensor I_b+I_a tensor Lb > (7/5)I.
+Thus D4 is injective in the charged sector, its image is a zero space
+of the actual Hessian, and the added gauge operator is positive there.
+On ker D4* the added operator vanishes. In particular the negative
+eigenvalues in (7) are EXACTLY negative eigenvalues of the actual Hessian.
+This addition is an algebraic spectral calculation, not a gauge-fixed
+replacement of the Wilson measure.
+
+In the first block the only negative sums are -rho_a+ell_b. They have
+complex multiplicity2 times2=4. Equations(5)-(6) give
+              -17/100 < -rho_a+ell_b < -9/100.
+Every other sum is positive: either the plane eigenvalue is >9/80 and
+the scalar eigenvalue >7/10, or a negative plane eigenvalue is paired
+with a scalar eigenvalue >1, leaving >13/100. The second block gives
+another4 negative complex directions with the same bounds. Realifying
+gives16 negative directions in total. The neutral Hessian is a weighted
+ordinary curl form, with weights cos(theta)>0 in the two flux planes and
+weight1 elsewhere. It is nonnegative. This proves the full assertion(2).
+
+Reversing a flux complex-conjugates the corresponding plane data after
+reversing its toron angles; it leaves all these bounds unchanged. Coordinate
+permutations are isometries preserving S. This proves the stated variants.
+
+4. A full-neighborhood one-form bound, with explicit local constants
+Fix any p in M2. Choose16 real orthonormal negative eigenvectors there,
+and extend them as constant-coefficient fields E_j in the product left
+invariant frame. They remain orthonormal. They have zero Haar divergence
+and nabla_(E_j)E_j=0 everywhere; this follows from the bi-invariant SU(2)
+metric on each link and the product connection.
+
+For U with product-geodesic distance at most d from p, the Hessian
+matrices in this frame differ in operator norm by at most96d. Indeed,
+in the second derivative of each plaquette word, telescoping its four
+link factors bounds the change by4d(sum_(e in p)|h_e|)^2, at most
+16d sum_(e in p)|h_e|^2. Each link belongs to six faces. Hence throughout
+the ball of radius R=1/4096,
+ Hess S>=-(17/100+96R)I,
+ Hess S(E_j,E_j)<=-9/100+96R, j=1,...,16.                (8)
+
+For the weighted one-form Hodge form, multiplication by
+Z^(-1/2)exp(-beta S/2) gives the Haar-space expression
+ Q1(eta)=sum_A ||Q_A psi||^2
+                   +integral[2|psi|^2+beta Hess S(psi,psi)],
+ Q_A=nabla_(X_A)+(beta/2)X_A S.
+Ricci curvature is2 in the chosen metric. Each fixed E_j obeys
+ ||Q_(E_j)psi||^2=||Q_(E_j)^*psi||^2
+                     -beta integral Hess S(E_j,E_j)|psi|^2.
+Their16 derivative squares can be taken out of the full orthonormal
+sum and reversed without counting any twice. Thus (8) gives, for EVERY
+one-form supported in the ball,
+ Q1(eta)>=[2+beta(127/100-17*96R)]||eta||^2
+          =[2+(2789/3200)beta]||eta||^2
+          >=[2+(4/5)beta]||eta||^2.                       (9)
+There are no variable-frame divergence or connection errors here.
+
+5. Pay the finite cover and derive actual eigenstate-weight decay
+The set M2 is a compact image of the compact gauge group and toron torus.
+Embeddedness, a gauge slice, and a choice of smooth normal projection
+are not needed. Cover M2 by N balls B_(R/8)(p_j). Take smooth eta_j equal
+to1 on B_(R/2)(p_j), zero outside B_R(p_j), with |d eta_j|<=4/R.
+The square-normalized partition chi_j=eta_j/(sum eta_i^2)^(1/2) is defined
+on a neighborhood of {dist(U,M2)<=R/4}; there the denominator is>=1.
+Consequently sum|d chi_j|^2<=C_cover:=16N/R^2.
+
+The exact scalar IMS identity and (9) imply
+ Q1(eta)>=[2+(4/5)beta-C_cover]||eta||^2
+          >=[2+(2/5)beta]||eta||^2                       (10)
+for forms supported in {dist(U,M2)<R/4}, whenever
+ beta>=beta0:=(5/2)C_cover. This keeps the entire finite-cover cost.
+N is finite but has not been computed or optimized. No volume-uniform
+estimate for this cover, threshold, or neighborhood is asserted.
+
+For an EXACT eigenform, a common scalar cutoff f has the identity
+ Q1(f omega)=lambda||f omega||^2+integral|df|^2|omega|^2.
+There is no component-dependent matrix cutoff commutator. Define
+ M(s)=nu_omega{dist(U,M2)<=s}. Use a cutoff1 up to distance s and linear
+to0 at s+h, with s+h<=R/8. Distance to a compact set is1-Lipschitz;
+form closure justifies this cutoff. From(10) and lambda<=2,
+                    M(s)<=5/(2beta h^2) M(s+h).           (11)
+Choose h=sqrt(5/beta). Each step has factor1/2. Starting at s=R/16,
+perform floor(R/(16h)) steps, which finish at or before R/8. The final
+weight is at most1. This proves (3), including its trivial zero-step case.
+The same cover construction works for the finite union of variants.
+
+6. What this does and does not settle
+This treats a critical family absent from FluxFamilyLowStateExclusion.txt:
+both perpendicular planes have nonzero flux, and all toron angles are
+allowed. Unlike the one-plane family, this family has a uniform negative
+Hessian subspace; no stable/soft holonomy transition needs to be crossed.
+The conclusion is an actual eigenstate-weight bound, not a statement
+about the unweighted Wilson probability of a rare background.
+
+It still does not classify all Wilson critical configurations. It does
+not control the flat sector, arbitrary non-Abelian critical families, or
+the physical Hamiltonian. No bound here has the required joint volume and
+continuum scaling. The physical continuum mass gap remains unproved.
+
+Diagnostic: scripts/probe_yang_mills_double_flux_exclusion.py.
+Output: tmp/ym-double-flux-exclusion-diagnostic.json.
+The new exact computations certify the polynomial, an independent exact
+determinant reconstruction, and rational margins. Full-field quaternion
+jet comparisons and negative-frame tests are floating-point diagnostics;
+the all-angle argument is the algebra above and the prior interval bounds.
+The diagnostic does not compute a Wilson eigenstate, its neighborhood
+weight, a covering constant, or any global or physical gap.

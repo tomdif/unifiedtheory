@@ -51,11 +51,31 @@ def check_ledger():
         raise RuntimeError("Framework status must not claim a solution")
     if data["continuum_yang_mills_candidate_constructed"] or data["complete_formal_axiom_set_encoded"]:
         raise RuntimeError("Unsupported construction or full-specification claim")
+    external = data.get("external_candidates", [])
+    for candidate in external:
+        mapping = json.loads((ROOT / candidate["mapping"]).read_text())
+        pins = json.loads((ROOT / mapping["pins"]).read_text())
+        if candidate["revision"] != mapping["upstream_revision"] or candidate["revision"] != pins["revision"]:
+            raise RuntimeError("External candidate revision mismatch")
+        mapped_ids = [item["id"] for item in mapping["requirements"]]
+        if len(mapped_ids) != len(required) or set(mapped_ids) != required:
+            raise RuntimeError("Incomplete or duplicated external requirement mapping")
+        if mapping["full_target_requirements_closed"] or mapping["mass_gap_proved"] or mapping["toe_proved"]:
+            raise RuntimeError("Partial external adapters cannot close the full target")
+        for key in ["adapter", "construction_adapter", "verification_record"]:
+            if not (ROOT / mapping[key]).is_file():
+                raise RuntimeError("Missing external integration artifact: " + mapping[key])
+        verification = json.loads((ROOT / mapping["verification_record"]).read_text())
+        if verification["upstream_revision"] != candidate["revision"]:
+            raise RuntimeError("External verification revision mismatch")
+        if verification["mass_gap_proved"] or verification["toe_proved"]:
+            raise RuntimeError("External verification overstates the target")
     result = {
         "ledger_consistent": True,
         "full_target_requirements_open": len(items),
         "verified_auxiliary_references": len(data["verified_auxiliary_evidence"]),
         "clay_certificate_present": False,
+        "external_candidate_mappings": len(external),
     }
     return result
 

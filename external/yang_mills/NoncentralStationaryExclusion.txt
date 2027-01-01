@@ -1,0 +1,243 @@
+LOW-STATE CONTROL OF NONCENTRAL ZERO-STAPLE REGIONS
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical intermediate results, not Lean verified or a novelty claim.
+
+1. WHAT THE RATE-UPGRADE ATTEMPT FOUND
+BalancedCenterLowStateControl.txt excludes a fixed-radius balanced
+central region with decay in sqrt(beta). A simple upgrade using a
+force barrier around that region fails: section2 constructs a whole
+NONCENTRAL stationary family connecting its central sign patterns.
+Every link has zero force and zero resultant staple along that family.
+
+A new orientation partition treats this larger class without a
+gauge chart. For a patch of J>=128 disjoint outgoing-link pairs,
+define its mean diagonal staple coefficient
+
+ T_B(U)=(1/(2J)) sum_(l selected by B) s_l(U),
+                  s_l=sum_(p containing l) Re H_p.       (1)
+
+For the actual Wilson measure, beta>=128, and an exact one-form
+eigenstate H1 omega=lambda omega with lambda<=2, we prove
+
+ nu_omega{T_(b(e))<=1/32} <= d_(J,beta),
+ d_(J,beta)=2^(-floor(3J sqrt(5beta)/4096)).              (2)
+
+Here nu_omega(dU,e)=|omega_e|^2 mu_beta(dU)/||omega||^2,
+and b assigns a fixed patch to each form component. The statement
+is uniform in volume and finite catalog size. It does not permit a
+configuration-dependent choice or union over all patches. Each
+catalog patch has the same J and uses distinct outgoing-link pairs
+at distinct vertices. Other links are unrestricted. Gauge copies
+are all included because T_B is gauge invariant.
+
+The event in(2) contains an open neighborhood of the zero-staple
+family; it requires neither central plaquettes nor small forces.
+It is a condition on the MEAN coefficient, not on each selected link.
+For a low scalar eigenfunction A G=lambda G, use omega=dG. A small
+Rayleigh quotient alone is not an exact eigenstate hypothesis.
+
+2. AN EXACT FORCE-ZERO PATH THROUGH NONCENTRAL PLAQUETTES
+Take an even rectangular torus, all sides>=4, a fixed imaginary
+unit k, and six arbitrary real parameters theta_(mu,nu), mu<nu.
+For each positively stored link define
+
+ z_(x,mu)=(-1)^[x_mu sum_(nu!=mu)x_nu],
+ a_mu(x)=(1/2)sum_(nu>mu)theta_(mu,nu)(-1)^(x_mu+x_nu),
+ U_mu(x)=z_(x,mu) exp(k a_mu(x)).                       (3)
+
+All links commute. The discrete curl of a on the mu,nu face is
+theta_(mu,nu) sigma_(mu,nu)(x), where sigma=(-1)^(x_mu+x_nu).
+Terms involving other directions cancel. Even side lengths make
+these formulas periodic. Therefore, exactly,
+
+ H_(mu,nu)(x)=sigma exp(k sigma theta_(mu,nu)),
+ Re H=sigma cos(theta_(mu,nu)),
+ Im H=k sin(theta_(mu,nu)).                            (4)
+
+The two faces of each plane incident on a link have opposite real
+signs and identical imaginary parts. Their force contributions
+cancel, since every adjoint transport preserves k. Thus, at EVERY
+parameter value and link,
+
+             s_l=0, grad_l S=0, resultant staple=0.    (5)
+
+The action is6 times the number of sites, independent of all six
+parameters. At theta=0 this is the previous central checkerboard;
+at theta_(mu,nu)=pi/2 for all planes every positive face has H=k.
+Those faces have distance sqrt2 from either center. Varying one
+theta continuously also crosses the old1/8 and1/4 tube boundaries
+while all forces remain zero. There is no positive uniform force
+barrier on those surrounding level sets.
+
+This is an actual Wilson stationary family, not a low eigenstate.
+It does not prove that exponential-in-beta exclusion is impossible
+by another argument. Equation(2) covers its entire gauge orbit and
+a neighborhood because T_B=0 along the whole family.
+
+3. FIXED COLOR FRAMES AND A NORMALIZED ORIENTATION PARTITION
+For two outgoing links e,f at x and their common plaquette H=(c,v),
+the mixed Hessian matrix in left-multiplication color frames is
+
+                   M=-c I-[v]_cross.                  (6)
+
+Indeed its bilinear entry is Re[a H b]. The diagonal link Hessians
+are s_e I and s_f I. For any FIXED orthogonal3-by-3 matrix O, the
+three fields E_a=(X_(e,a)+sum_b O_(ba)X_(f,b))/sqrt2 are orthonormal,
+Haar divergence free and geodesic along themselves. Their trace is
+
+       sum_a Hess S(E_a,E_a)=3(s_e+s_f)/2+tr(M O).      (7)
+
+Take seven matrices: I and the rotations by +/-pi/2 about each
+coordinate axis. Include their negatives as well, for14 choices.
+Orthogonal matrices of determinant-1 are allowed here: these specify
+linear combinations of derivative fields, not gauge transformations.
+Writing k_O=-tr(M O), the seven values, up to ordering, are
+
+                3c, c+2v_i, c-2v_i, i=1,2,3.          (8)
+
+The other seven are their negatives. Put g_O=(k_O)_+ and
+eta_O=g_O/sqrt(Q), where
+
+             Q=sum_O g_O^2=8+7c^2>=8,
+                         sum_O eta_O^2=1.              (9)
+
+Exactly one of each opposite pair contributes away from zeros.
+Holder's inequality for seven nonnegative numbers gives
+
+ sum_O eta_O^2 k_O
+      =sum_(seven)|k_O|^3/Q >=sqrt(Q/7)>=1.             (10)
+
+This is a weighted trace estimate; no single orientation is assumed
+to be uniformly favorable. The positive-part functions are Lipschitz.
+Their nonsmooth zero sets cause no form-domain boundary term.
+
+The holonomy of four distinct links has pullback gradient covariance
+4(I-HH^T) in R4. Consequently the seven linear functions in(8) obey
+
+              sum_(seven)|d k_O|^2=124-28c^2<=124.
+
+Normalization in(9) subtracts a nonnegative derivative term, so
+
+              sum_O |d eta_O|^2<=124/8=31/2.            (11)
+
+These are full configuration-space derivatives, with all four link
+factors retained. There is no factor proportional to lattice volume.
+Gauge changes rotate the color entries, but(9)-(11) hold for every
+orientation, so the final bound requires no gauge alignment.
+
+4. THE ROUGH-DERIVATIVE BUDGET, INCLUDING PARTITION COST
+Use the ground-transformed operators Q_X=nabla_X+(beta/2)X S from
+BalancedCenterLowStateControl.txt. Each fixed E in(7) satisfies
+
+ ||Q_E psi||^2=||Q_E^* psi||^2
+                    -beta integral Hess S(E,E)|psi|^2.
+
+For J disjoint link pairs take the product of their partitions(9).
+The squares sum to1. Its total IMS cost is at most31J/2: cross
+terms cancel because sum_O eta_O d eta_O=0 for every pair, even
+when their plaquette neighborhoods overlap. There is no14^J cost.
+
+On each product-partition piece select and reverse its3J fixed,
+orthonormal negative-direction factors. Sum the pieces, use(10),
+and retain the global bound Hess S>=-24I and Ricci2. This proves
+the GLOBAL potential estimate
+
+ Q1(eta)>= E sum_e [2-24beta-31J/2
+                      +beta J(1-3T_(b(e)))]|eta_e|^2.  (12)
+
+This holds for every form eta and every fixed component-to-patch
+assignment. The product connection preserves link summands, so
+partition and reversal are applied separately in each component's
+rough-derivative budget. The mixed Hessian is bounded once by-24I;
+it is not partitioned with component-dependent weights for free.
+
+In particular, if eta_e is supported where its assigned T<=t,
+
+ Q1(eta)>=[2+beta(J(1-3t)-24)-31J/2]||eta||^2.          (13)
+
+Another consequence for a normalized exact low eigenform is
+
+ E_nu T_(b(e)) >=1/3-8/J-31/(6beta) >=59/256            (14)
+
+when J,beta>=128. This is a necessary state constraint, not a
+positive lower bound on its eigenvalue.
+
+5. QUANTITATIVE LOCALIZATION OF THE LOW-STATE WEIGHT
+Let b_p be the number of selected links in face p. Then b_p<=4,
+sum_p b_p=12J, and T_B=(1/(2J))sum_p b_p Re H_p. Cauchy--Schwarz
+over the six faces at a link, followed by summing the four links
+in each face, gives the global bound
+
+              |dT_B|^2<=6 sum_p b_p^2/J^2<=288/J.      (15)
+
+For a componentwise cutoff, the exact eigenform multiplication
+identity contains the off-diagonal term
+ -(beta/2)sum_(e!=f)(chi_e-chi_f)^2
+                         Re<omega_e,Hess_ef S omega_f>.
+As in LowStateForceTails.txt, its absolute cost is at most18beta
+times the supremum of the cutoff-weighted norm over fixed patch
+assignments. The18 neighbor-composed assignments are included.
+
+In(13) choose the outer threshold t=1/8. After that matrix cost,
+the coercive margin for lambda<=2 is
+
+ beta(5J/8-42)-31J/2 >=(45J/256)beta, J,beta>=128.      (16)
+
+The last step uses42<=84J/256 and31J/(2beta)<=31J/256.
+Let M(r) be the supremum over fixed assignments of the low-state
+weight of T<=r. A cutoff from r to r+h, with r+h<=1/8, gives
+
+ M(r)<= [(288/J)/h^2]/[(45J/256)beta] M(r+h).
+
+Set h=128/(J sqrt(5beta)). The multiplier is exactly1/2. Iteration
+therefore proves, for any r<=1/8,
+
+ M(r)<=2^(-floor((1/8-r)J sqrt(5beta)/128)).             (17)
+
+Taking r=1/32 gives(2). Taking r=0 gives the stronger exponent
+floor(J sqrt(5beta)/1024) on that smaller event. Supremums remain
+outside the integral; no adaptive selection or volume union occurs.
+
+6. RESPONSE COST, CUTOFF COST, AND A RATE/SIZE TRADEOFF
+For a bounded observable O independent of an exterior probe link,
+the actual conditional response obeys |d_l P O|<=6beta. Thus(2)
+pays its squared low-state-weighted cost by36beta^2 d_(J,beta).
+For J128, beta65536 this is9/2^19; at beta1048576 it is9/2^172.
+The bound can be vacuous at smaller beta; no useful numerical
+intermediate-coupling threshold is asserted beyond the stated values.
+
+A componentwise cutoff vanishing on T<=0 and reaching1 at T=1/32
+preserves squared norm>=1-d_(J,beta) and has exact-form error at
+most [294912/J+18beta]d_(J,beta). Its derivative cost is
+32^2(288/J), and its matrix cost retains the same18beta term.
+Complementary coercivity on the remaining region is unproved.
+
+There is an explicit way to obtain exponential-in-beta errors for
+LARGER coherent patches. For any prescribed a>0, if
+
+ J >= [4096 a/(3 sqrt5 log2)] sqrt(beta), J>=128,
+
+then d_(J,beta)<=2 exp(-a beta). This changes the event: it is a
+mean-coefficient condition on J pairs, NOT an upgrade for the same
+fixed patch. It requires at least J distinct available vertices.
+On a large enough hypercubic torus the vertices fit in a box of
+side ceil(J^(1/4)), giving diameter of order beta^(1/8) at this choice.
+The all-zero-staple stationary family satisfies the event at every
+such size. An isolated defect need not satisfy it.
+
+This rate/size tradeoff has not been matched to the required actual
+RG or continuum error budget. It is not exponential decay in time.
+
+7. WHAT IS STILL OPEN
+The stable nonflat Abelian flux minimum from StableFluxHolonomy.txt
+has positive diagonal staples and is outside the present low-mean
+region. Near-flat fields, that stable family, and global correlations
+are not controlled by(2). The physical construction remains granted.
+No global auxiliary gap, extension of the0.32203 coupling window,
+or physical mass gap follows.
+
+scripts/probe_yang_mills_noncentral_exclusion.py checks the actual
+stationary family, quaternion mixed-Hessian and holonomy-gradient
+identities, the orientation partition, mean-coefficient derivatives,
+gauge copies, and exact rate constants. Numerical checks do not
+substitute for the analytical inequalities or a Lean proof.

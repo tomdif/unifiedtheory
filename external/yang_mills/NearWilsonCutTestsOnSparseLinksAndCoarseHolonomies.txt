@@ -1,0 +1,403 @@
+What a calibrated late Wilson source can distinguish on its near cut
+19 November 2026
+
+In the true matched finite-period Wilson law, take a normalized
+calibrated source with an empty physical buffer at the tested cut.
+For a fixed number of sparse fine links, its reduced state approaches
+the thermal reduction in trace
+norm, already as the mesh is refined at a fixed admissible physical
+period. The same holds for its partial swap relative to the true
+thermal swap even though that denominator vanishes. This includes
+the near cut, without a pure-phase hypothesis. One can jointly read
+a suitable graph of long bare holonomies without gaining limiting
+distinguishability. These are limitations on actual finite-period
+near-cut quantum tests; none is a bound on the full transfer gap.
+
+1. A source inequality at its actual placement
+
+Use the quarter decomposition and original signed-source receipts in
+QuarterSourceWeightedBoundaryExcision.txt, (1)-(2). Let M be the
+positive physical Wilson step, period 4r ticks with P=4ra,
+Z=Tr M^(4r), rho=M^(4r)/Z. The complete half-source is A=M^k B M^(r-k),
+with 0<k<r and ||B||_4<=D_F Z^(1/4). Write h_F=||A||_2/sqrt(Z)>0,
+J=A/||A||_2, sigma=JJ*, tau=J*J. Require a bounded D_F/h_F on the
+inner mesh tail at the period under consideration. A fixed nonzero
+limiting source with the quoted receipts has this property on the
+admissible large-period tail. Use its own reflected norm throughout.
+With alpha=k/(4r), factor J=rho^alpha C. Schatten Holder gives
+
+             ||C||_(1/(1/2-alpha)) <= D_F/h_F.
+
+Here C=Z^(alpha-1/2) B M^(r-k)/h_F. Thus for any bounded
+self-adjoint physical observable O,
+
+ |Tr sigma O| <= (D_F/h_F)^2 ||O||_op^(1-4alpha)
+                         [Tr(sqrt(rho) O sqrt(rho) O)]^(2alpha).   (1)
+
+Indeed apply Schatten duality to CC* and rho^alpha O rho^alpha.
+Interpolate rho^(z/4) O rho^(z/4) between the operator and
+Hilbert-Schmidt norms on the two edges of the strip, at z=4alpha.
+Finite energy truncation and limits also justify the estimate if the
+physical heat has no bounded inverse. For tau replace alpha by
+(r-k)/(4r) and B by B*. In applications alpha has a positive lower
+bound at fixed P because the actual empty buffer has positive physical
+width. It can be of order 1/P in the later period limit.
+
+Apply (1) to O centered in rho. The last trace is its connected
+thermal two-point function at antipodal separation. It is no larger
+than its connected correlation at any integer distance m<=2r:
+in an energy basis pair the two orientations of |O_ij|², obtaining a
+nonnegative multiple of a hyperbolic cosine minimized at the midpoint.
+If the latter correlations have fixed-mesh-limit values tending to
+zero as m->infinity in fine ticks, then Tr(sigma-rho)O_raw tends
+to zero at fixed P for operator-bounded O_raw. First take the mesh
+limit at every fixed m. This argument demands no collision bound on
+rho^(-1/4) sigma rho^(-1/4), which generally has not been supplied.
+
+2. Original Wilson thermal covariance of the local electrical tests
+
+Let S consist of k_0 fixed spatial edges in one contractible
+finite fine pattern. The edges have pairwise disjoint endpoints and
+no plaquette contains two of them. All conclusions are uniform in
+a common translation of this pattern. The extension to varying
+placements follows below. We allow k_0=1. As in
+SparseSpatialReplicaSwapsAtPhysicalWilsonPeriods.txt, use the extended
+link Haar tensor to define reduced matrices; all source states are
+in the physical gauge-invariant space before reduction.
+
+Let R_(i,g) translate link i on its left by g and let A_(i,theta)
+average R over its conjugacy class. These are self-adjoint contractions
+preserving the physical space (the inverse lies on the same class).
+Take fixed real u_i, theta_i=u_i/sqrt(b), O_raw=prod_i A_(i,theta_i).
+For a gauge-invariant state, the expectation of the product of the
+unaveraged R's equals the class-averaged expectation, since the
+chosen link endpoints can be gauge transformed independently. This
+last fact alone would not establish the desired two-time decay.
+
+At one such insertion rotate the incoming variables in one Wilson
+step, before integrating its original temporal transports. No
+action plaquette contains two tested links. The logarithm of the
+path weight ratio is a sum over links of the five-face expressions
+of section 4 of the sparse-swap note. For link i let c_i be its
+signed one-temporal-plus-four-spatial-half-face stencil in the
+rooted color coordinates. At angles theta_i the single-time
+insertion converges in moments of the exponential to the average
+over independent unit color axes n_i of
+
+       exp[-(3/2)sum_i u_i² + sum_i u_i n_i . B(c_i)],             (2)
+
+where B is the three-color microscopic Maxwell Gaussian with
+covariance Pi per color. Axis signs may be absorbed in n_i.
+Indeed the original homogeneous fixed-stencil Ward input in
+GrowingDistanceNeutralPlaquetteEstimate.txt, sections 1-3, gives
+joint convergence of all fixed moments of the rooted curvature
+components on the true matched torus. The four spatial half
+strengths and the one full temporal strength sum to three. The
+root changes use a fixed set of connectors; each class-average
+axis remains uniform and independent after its transport into that
+root even conditionally on the original field. Uniform exponential
+integrability at fixed u follows by Young's inequality and the
+positive plaquette price moments in section 1 of the sparse-swap
+note. The joint Gaussian law is moment determinate.
+
+Insert the same class-average test again m>=2 ticks away on the
+true circle. At fixed m the corresponding rotated incoming steps
+are distinct and their path factors multiply. The same local
+argument gives the expectation of the product of two copies of
+(2), with the stencils in the second translated by m and fresh
+independent axis averages. For each pair of constituent stencils
+the cross covariance <c_i,Pi shift_m c_j> tends to zero as m->infinity
+by Riemann-Lebesgue: the lattice Fourier multiplier of Pi is bounded
+and the stencils are finite. The two Gaussian blocks therefore
+decouple, and the squared one-point mean cancels the limiting
+disconnected term. Gaussian exponential moments are bounded uniformly
+in these cross covariances since all marginal variances are fixed.
+For one link the limiting connected correlation is explicitly
+
+    exp[-(3-<c,Pi c>)u²] [sinhc(u²<c,Pi shift_m c>)-1],
+
+where sinhc(x)=sinh(x)/x with value 1 at zero. This is a calculation
+with the actual Wilson step and its Ward limit at each fixed m,
+not an approximation to that action at a physical separation.
+Together with (1) it proves
+
+   Tr[(sigma-rho) prod_i R_(i,exp(u_i n_i/sqrt(b)))] ->0           (3)
+
+for fixed u_i and axes, and also for tau. No period limit has been
+interchanged with the increasing fine-clock separation.
+
+In fact k_0 may have arbitrary cutoff-dependent placements while its
+value remains fixed and the disjointness conditions hold. Here one
+must justify the joint comparison even when the links no longer fit
+in one Ward chart. Pass along any subsequence to fixed constituent
+orientations and to clusters with fixed relative fine offsets, the
+distance d between distinct clusters tending to infinity in fine
+units. This is possible after extraction because there are finitely
+many pairs and bounded lattice offsets take only finitely many values.
+For each fixed m the two rotation times of one cluster stay inside
+one box. In the exterior-tested Ward identities choose box radius
+R'=min(floor(b^(1/16)), floor(sqrt(d))), tending to infinity.
+The boxes with their fixed multiplicative safety margins are disjoint
+and embed in the matched torus. In the single-cluster case keep the
+original R. The explicit error before the radius choice in (6) of
+GrowingDistanceNeutralPlaquetteEstimate.txt is bounded by a constant
+times b^(-1/120)sqrt(log b)+(R')^-2+(R')^4/sqrt(b) for the squared
+local replacement error, and hence it still tends to zero.
+
+For a fixed-degree monomial g of the other rooted components in the
+same cluster and an exterior test Y, replacing B_p by its compact
+exact stencil B(h) costs at most
+||B_p-B(h)||_2 ||g||_4 ||Y||_4 in E[B_p g Y]. The variation for the
+compact stencil does not differentiate Y. Its integration-by-parts
+errors obey the same original Holder bound times ||Y||_4, and the
+remaining formal derivatives pair within this cluster. Iteration
+therefore gives the cluster's Gaussian polynomial moment times E Y,
+up to o(1)||Y||_4. This is the fixed-degree version of the exterior
+test following that note's (6). In particular choose Y as a product
+of all other clusters' gauge-averaged rotation marks. At each fixed
+set of u_i its L^4 norm is bounded: any fixed multiple of their
+linear absolute field exponent is paid by the cell bound and Young's
+inequality. The same fact, with a larger multiple, permits uniform
+Taylor truncation in L² of the cluster's own exponential. The bounded
+cosine terms in its logarithm have the same limiting constants as
+in (2). Thus the one-time and two-time rotation means factor over
+the distinct clusters in these inner limits. For m->infinity each
+individual cluster's cross-time Gaussian blocks then decouple just
+as above. This proves (3) along the extracted sequence; applying
+the argument to every subsequence establishes the asserted placement
+uniformity, also for observations at distinct fixed physical positions.
+
+3. Every bounded test on the sparse quantum subsystem
+
+We need uniform control away from these scaled angles to compare
+the actual shrinking partial-swap denominator. Choose one spatial
+plaquette per tested edge containing it. None has another tested
+edge by hypothesis. Write Q for their sum of prices. For a small
+fixed t>0, Tr rho exp(t b Q)<=C^(k_0). The nearby-boundary projection
+bound of QuarterSourceWeightedBoundaryExcision.txt (5), first for
+1_(bQ>v), gives
+
+  Pr_sigma(bQ>v) <= (D_F/h_F)^2 [Pr_rho(bQ>v)]^(2alpha).
+
+It follows by tail integration that Tr sigma exp(t_P b Q)<=C_(P,S,F)
+for some t_P>0 on the fine tail at each fixed period. The same
+conclusion holds for tau. A direct insertion of the far-state
+collision norm in place of this step would not justify the near
+bound. For omega any of these three states, put
+Phi_omega(g)=Tr omega prod_i R_(i,g_i). The diagonal Hellinger
+argument in the sparse-swap note gives
+
+     |Phi_omega(g)| <= C_(P,S,F) exp[-c_(P,S,F) b sum_i theta_i²]. (4)
+
+On each chosen face, its holonomies before and after the rotation
+differ by g_i up to conjugacy and inversion. Their two prices sum to
+at least 2(1-cos(theta_i/2)), sufficient to prove (4) via
+Cauchy-Schwarz and the preceding price moment. Constants need not
+stay uniform as P->infinity.
+
+With all 2k_0 endpoints distinct, independent endpoint gauges imply
+that the reduced kernel is a central convolution on SU(2)^k_0.
+Its convolution function equals Phi_omega up to inversions. This
+also follows by Peter-Weyl decomposition into the multiplicity-one
+left-right representation types and by Fourier orthogonality.
+Using Haar radial measure, (3)-(4) and dominated convergence give
+
+   ||sigma_S-rho_S||_op <= int |Phi_sigma-Phi_rho| dg
+                                      = o_P(b^(-3k_0/2)).           (5)
+
+Indeed set theta_i=u_i/sqrt(b) in the integral and bound the scaled
+Jacobian by C product u_i². For trace norm, project each edge onto
+degrees l<=R sqrt(b). The joint rank is O_(R,k_0)(b^(3k_0/2)).
+The thermal probability outside this projector is O(k_0/R²) by
+Tr rho D_e<=9b. By (5) the low-blocks differ in trace norm by o_P(1)
+for fixed R, hence the probability of the high block of sigma differs
+by o_P(1) from the thermal one since both traces are one. There are
+no cross blocks by the central convolution property. Send R->infinity.
+This proves
+
+    ||sigma_S-rho_S||_1 ->0,    Tr sigma_S² / Tr rho_S² ->1,        (6)
+
+and likewise for tau and for the cross overlap with rho_S. For the
+ratio use |Tr sigma_S²-Tr rho_S²|<=2||sigma_S-rho_S||_op and the
+true lower Tr rho_S² >= c^(k_0)b^(-3k_0/2) of the sparse-swap note.
+These statements hold before increasing P under the stated fixed-period
+source receipts, and thus survive the ordered limits. They apply to
+every operator-bounded test on this subsystem, even one chosen using
+the cutoff, the energies or the source. They do not extend by this
+rank argument to a general cluster with shared endpoints or to a
+growing number of tested quantum links.
+
+4. Simultaneous long-holonomy observations
+
+To the same measured cut add a classical outcome Y of the products
+on L edge-disjoint straight spatial segments of a coarse graph. The
+graph may support closed Wilson loops and gauge-invariant functions
+of arbitrarily many of them. Its fine edge set is disjoint from S;
+the endpoints of S are not coarse segment endpoints. A site gauge
+at any endpoint of S then leaves Y unchanged (also at an interior
+vertex of a segment). Let H be product Haar on the segments, in their
+specified endpoint frames. Assume the private-link selection of
+LongWilsonGraphHolonomiesAgainstTheFullPhysicalCut.txt, section 1:
+each product has r_* private links, no two private links share a
+plaquette, and the full conditional graph density w.r.t. H is
+exp(+-eta) with eta<=C L exp[-c r_* /(1+b)]. Avoid the finite set
+of links in the rotated incoming-step factors as well. On the usual
+straight, aligned graphs this removes at most a constant per segment.
+L polynomial in 1/a and r_*/b²->infinity ensure superpolynomial
+error on the granted b comparable to log(1/a) trajectory. Graphs
+outside this selection hypothesis are not covered.
+
+Here use the additional fine source bound of
+CalibratedCoreScreeningAndOSRecovery.txt, sections 1-2: a fixed
+compact smeared source and its reflection have a polynomial bound
+on their absolute coefficient sum times the suprema of their fine
+words. Their supports stay outside the tested cut and its rotated
+incoming tick because of the positive physical buffer. For any
+measurable |h(Y)|<=1 and any link rotations g on S, the complete
+near-state insertion before dividing by h_F² is an ordinary
+periodic expectation of the signed reflected source pair times
+h(Y) and the rotated incoming-step weight ratio. Changing that
+step costs at most exp(C k_0 b) in supremum, uniformly over g.
+Thus, conditioning the private links in the original positive
+measure, retaining the signed source on their complement, gives
+
+   |Tr sigma [(prod R_(i,g_i)) h(Y)]
+       -(int h dH) Tr sigma prod R_(i,g_i)| <= e_a,                (7)
+
+where e_a=o_P(a^j) for every fixed j, uniform in g,h. The small
+density error absorbs the two source polynomial bounds and the fixed
+nonzero normalization h_F². Cyclicity chooses the incoming step on
+the source-free side. The fine segment graph and S commute because
+they use disjoint coordinate links. The analogous argument works
+for tau and the unmarked rho. No unreflected source norm uniform
+in a was needed.
+
+Equation (7) controls adaptive joint tests. Conditioned on Y the
+positive reduced quantum state on S is invariant under all its
+independent endpoint gauges. More precisely the same invariance
+holds for the positive reduced operator-valued measure of each Y
+event; this suffices without choosing pointwise conditional versions.
+It is scalar on each tuple of degree sectors. The degree-l projector
+on one link is (l+1) int chi_l(g) R_g dg, with coefficient absolute
+integral <=(l+1)^2, and use its product over S. Hence in sectors
+l_i<=R sqrt(b) the sum of the total variation errors from the
+product H times the marginal sector probabilities is bounded by
+e_a O_(R,k_0)(b^(3k_0/2)). High sector probabilities are bounded
+just as in section 3. This proves trace-norm convergence of the
+whole classical-quantum readout to H times rho_S, for both near and
+far states in the specified setting. In particular arbitrary choices
+of the quantum test made after seeing the complete bare graph cannot
+distinguish this source from its true thermal null in the limits.
+
+The original near-cut testing theorem in
+OneCutThermalTestingAndPhysicalSpectrum.txt still allows collective
+physical projections to distinguish nonzero-energy sources. The
+present proof identifies specified subsystem and bare-graph
+measurements which cannot do so. A connected coarse quantum region
+with interacting gauge constraints, a renormalized smeared field, or
+the remainder of the full spatial cut does not obey the reductions
+above without further estimates. No uniform contraction of the full
+Wilson transfer or exponential bound for the physical heat follows.
+
+5. Complete magnetic readout of a fixed connected fine block
+
+The restriction on shared vertices in the quantum result is unnecessary
+for a classical measurement of all spatial links on a fixed finite
+graph G inside one contractible chart. In particular, at each admissible
+fixed P, the ordinary laws on G of sigma and rho converge to each
+other in total variation. This gives uniformity over arbitrary
+measurable, bounded, cutoff-dependent tests, including all contractible
+magnetic Wilson loops in a fixed fine box. All further period limits
+retain the conclusion. The same proof applies to tau.
+
+Choose a rooted spanning tree and one fundamental loop W_i per chord.
+Independent site gauges make the tree coordinates Haar and removable
+for invariant scalar measurements. In fact the full link tuple can be
+restored from the rooted holonomies and independent Haar tree frames
+by a common Markov kernel in each of the compared gauge-invariant
+states. To see this, set the root site gauge to I, and vary all other
+site gauges: they act freely and transitively on tree-link assignments
+at fixed rooted W_i. Spatial tree forests handle several components.
+For a tree alone the reading is already independent Haar.
+
+On the unmarked matched torus read these cycle tuples on two slices
+at distance m>=2 fixed in fine ticks. Each Y_i=sqrt(b) log W_i in its
+principal chart agrees in probability, in transported common frames,
+with the corresponding rooted curvature of a fixed plaquette filling,
+by the finite Wilson loop expansion in
+LocalMagneticWilsonAlgebraInEverySlowState.txt, section 4. This applies
+at fixed m, with the finite temporal connector to a common root. The
+two tuples in common frames converge jointly to Gaussian variables
+with per-color covariance <u_i,Pi u_j> for the chosen filling chains.
+The covariance is positive definite: Pi u=0 entails d* u=0, whereas
+the boundaries of the fundamental fillings have linearly independent
+distinguished chord edges, also between the two distinct slices.
+The original two roots have independent gauge actions at their two
+spacetime sites. Thus the limiting law of the separately rooted tuples
+is the above common-frame Gaussian with independent, uniform color
+conjugation on each tuple. One can insert these averages into every
+test at finite mesh first, after which the choice of the temporal
+connector has no effect on that test. The limiting mixture has a
+density; its one-slice marginals are the usual isotropic Gaussians.
+
+Joint convergence is in total variation for the rescaled Y coordinates.
+At fixed finite regulator the full Euclidean density p relative to
+all link Haar measures satisfies
+
+              E |grad_e log p|² = E[-Delta_e log p] <= 18b.
+
+Integration by parts gives the equality. The six incident terms in
+log p are quaternion linear functions of that edge with total field
+norm at most 6b and Laplacian eigenvalue -3. Changing each chord link
+alone to W_i uses isometries fixed by the tree, with unit Haar Jacobian.
+Marginalizing the other original links cannot increase the individual
+Fisher integral, by conditional Jensen applied to the score (or
+Cauchy-Schwarz on the square-root density derivative). Accordingly
+the sum of squared Haar derivatives of the square root of the joint
+two-cut tuple density is O_G(b). On every fixed ball of the rescaled
+log coordinates each derivative costs O(1/sqrt(b)); the scaled Haar
+volume Jacobian and its logarithmic derivative have bounded local
+distortion. Thus the square roots of the Lebesgue densities have
+bounded H^1 norm on every such ball, uniformly along the fine tail.
+Rellich compactness gives strong local L² subsequences, and the
+above unique weak limit and tightness then identify a global L¹
+limit of the densities. This proof uses the ordinary positive
+four-dimensional Wilson law for the thermal two-cut pair. It assumes
+no Fisher bound on a signed source history.
+
+As m->infinity the cross covariance between the two finite filling
+systems tends to zero by the lattice Fourier formula. The fixed
+joint Gaussians converge in total variation to independent copies
+(their covariances approach a positive definite block diagonal).
+Independent root conjugations cannot increase this distance. Hence
+
+  lim_(m->infinity) limsup_mesh
+     TV(thermal law of G at 0,m, product of its two marginals)=0.
+
+The common change of variables Y=sqrt(b)log W preserves total
+variation away from a Haar-null cut locus. Full tree data may
+also be restored independently at both cuts by the gauge argument.
+This controls the supremum of absolute connected m-tick thermal
+correlations over all pairs of sup-one tests of those graphs.
+Apply the antipodal bound of section 1 to a real centered version
+of any such test on G. A non-gauge-invariant test can first be
+averaged over the vertex gauges without changing its single-cut
+expectations. Since alpha stays positive in the inner limit, (1)
+proves the asserted near and far total variation statement.
+
+Under section 4's private-link hypotheses the entire long bare graph
+can also be read jointly with this connected magnetic block. Leave
+all of the finitely many block links out of the private selection.
+For a sup-one joint test h(Y,G) the block G is then fixed under the
+conditional private integrations, as is the signed reflected source
+pair. Replacing h(Y,G) by int h(y,G)H(dy) costs superpolynomially
+little by the same density and source bounds as in (7), uniformly in
+h. The remaining expectation is a bounded test of G, to which the
+just-proved TV estimate applies. This proves convergence of the near
+or far readout to product Haar times the true thermal block marginal.
+
+The result concerns diagonal measurements on the connected graph.
+It does not extend the trace-norm statement of section 3 to all
+noncommuting quantum operators on an arbitrary connected block.
+Nor does it include renormalized magnetic fields whose fine support
+grows to a nonzero physical size.

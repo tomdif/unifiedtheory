@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonCutSpaceChecks
+
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.half_root
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.spectral_head
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.bernoulli_disagreement
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.frame_identity
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.partition_reduction
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.positivity_persists
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.ground_strict
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.no_singular_defect
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.cancel_dense_positive_factor
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.cone_error
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.full_row_overlap
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.joint_to_independent
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.posterior_deficit
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.heat_lost_mass
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.conditional_gap
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.coarse_and_fine
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.good_defect_exponent
+#print axioms UnifiedTheory.Audit.WilsonCutSpaceChecks.posterior_projection

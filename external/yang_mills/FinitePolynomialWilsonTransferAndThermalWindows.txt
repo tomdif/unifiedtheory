@@ -1,0 +1,163 @@
+Finite positive transfer matrices for energy windows of the Wilson action
+18 November 2026
+
+1. Comparing the ordered levels of the existing finite Wilson transfer
+
+Use the positive polynomial cutoff and cubature of
+FinitePositiveWilsonTransferAndThreeCoverTest.txt, sections 1-3.
+Those estimates control physical levels on each fixed absolute energy
+band and unmarked heat traces. The remote and target energies in a
+thermal matching can both escape every fixed band. The monotone
+eigenvalue comparison below controls the shifts paid by such pairs.
+
+Consider the homogeneous SU(2) Wilson plaquette weight
+f(g)=exp[-beta(1-Re g)], where Re is half the fundamental trace.
+Take a spatial N^3 torus and a time circle of n ticks, P=na. For
+each nonnegative integer B put
+
+ f_B(g)=exp(-2 beta) sum_(r=0)^B [beta(1+Re g)]^r/r!,
+ d_B=Pr{Poisson(2 beta)>B}.
+
+Then (1-d_B)f<=f_B<=f pointwise, because the ratio is a Poisson
+cumulative probability at mean beta(1+Re g)<=2 beta. Keep the
+same normalization on the two transfers. There are 6 N^3 n
+plaquettes, counted with their incidences. The raw partition
+functions at that clock obey
+
+               0 <= l=1-Z_B/Z <= 1-(1-d_B)^(6 N^3 n)
+                                   <= 6 N^3 n d_B.                 (1)
+
+The stronger fact needed for transitions is eigenvalue ordering.
+Write C for the tensor product of the unnormalized temporal link
+convolutions and W for multiplication by the square root of the
+spatial plaquette weight of a slice. On the gauge-invariant Hilbert
+space the physical transfer is W C W. Both C and its counterpart
+C_B are positive and commute with gauge transformations. The
+function 1+Re g is positive definite as a positive combination of
+the trivial and fundamental characters. All its nonnegative integer
+powers are positive definite, by tensor products. Thus the
+Peter--Weyl coefficients of f_B are nonnegative and bounded above
+termwise by those of f. The tensor convolutions satisfy C_B<=C.
+The multipliers for representations of highest weight greater than
+B in a single link of C_B vanish. Hence its rank is finite.
+
+All the operators preserve each electric-center character. In each
+such subspace, first compare W_B C_B W_B with W_B C W_B by the
+quadratic-form order. The latter has the same nonzero eigenvalues
+as C^(1/2) W_B^2 C^(1/2). Since W_B^2<=W^2 pointwise, min--max
+and the same factor switch compare this with W C W. List eigenvalues
+in decreasing order separately within each character, padding with
+zeros for the finite-rank matrix. At each index j,
+
+                        0 <= lambda_j^B <= lambda_j.               (2)
+
+Pointwise domination of a kernel alone would not justify (2).
+The character coefficients and the separate magnetic comparison
+provide the required operator argument.
+
+2. Accounting for the two ends of a transition
+
+Take raw energies E_j=-log(lambda_j)/a, shifted by a common
+constant if desired. Mark zero eigenvalues of the truncation by
+infinite energy and define h_j=a^(-1) log(lambda_j/lambda_j^B).
+The shift h_j is nonnegative. Under the true Gibbs weights
+p_j=lambda_j^n/Z, formulas (1)-(2) give
+
+   sum_j p_j[1-exp(-P h_j)] = l,
+   p{h_j>u} <= l/[1-exp(-P u)]                         (u>0).     (3)
+
+The normalized finite-model probabilities p_j^B satisfy
+p_j^B=p_j exp(-P h_j)/(1-l). Their total variation distance from
+p is at most l because p is a mixture of p^B with weight 1-l
+and the normalized lost mass with weight l.
+
+Use M_k(I) of OrthogonalSourcesAndThermalWilsonMatchings.txt.
+For I=[alpha,b], I^u=[alpha-u,b+u] and 0<u<alpha, one obtains
+
+ M_k(I) <= M_k^B(I^u) + l
+                   + (1+exp(P b)/k) l/[1-exp(-P u)].              (4)
+
+To prove (4), start with any finite true matching. Discard edges
+with a bad remote index h_j>u. Their weight is at most the bad
+probability since a row has only k copies. A bad target has total
+cost at most exp(P b)/k times the bad probability, since targets
+are distinct and p_j<=exp(P b)p_i on every edge. On remaining edges
+the energy difference changes by h_i-h_j in [-u,u], and both indices
+survive the truncation. They give a finite-model matching in I^u.
+Replacing remote p by p^B costs at most their total variation
+distance since the averaged matched-row indicators lie in [0,1].
+Taking suprema proves (4) even when many absolute energies drift.
+
+The reverse comparison is also available. Start from a truncated
+matching in I and apply the same argument using p^B everywhere.
+The bad probability under p^B is at most l/[(1-l)(1-exp(-P u))].
+On retained edges the true difference differs by at most u. Thus
+
+ M_k^B(I) <= M_k(I^u) + l
+             + (1+exp(P b)/k) l/[(1-l)(1-exp(-P u))].             (5)
+
+In particular this comparison has no input energy cutoff and no
+dimension-dependent bound on the measured source. M_1 is already
+weighted by competition for targets. Dropping that competition and
+testing only whether a row has any target would invalidate the
+bad-target estimate when one inaccurate target serves many rows.
+
+At matching n=N, fixed physical P and beta=O(log N), a degree
+B=ceil(C log N) suffices to make l smaller than any prescribed
+inverse power of N by choosing its constant for that power.
+Indeed d_B <= (2 e beta/(B+1))^(B+1) for B+1>2 beta by exponential
+Markov. A single B=ceil(log N log log N) gives all fixed powers
+eventually. One can take u=1/N in fixed physical energy units
+before increasing P. The exp(P b) factor is kept through this
+mesh-first argument. In particular a positive ordered deficit for
+the finite matrix in a slightly wider fixed window transfers to
+the full Wilson action by (4). No uniform claim at fixed degree
+or for simultaneous arbitrary mesh and volume limits is required.
+
+The finite bad-row Gibbs bound and the row/column-capacity estimate
+used for bad targets are kernel-checked in
+UnifiedTheory/Clay/YangMills/ThermalMatchingTruncation.lean. The
+phase theorem, eigenvalue ordering and the ordered limits are
+analytical arguments. For a zero finite-model eigenvalue, use
+(3) directly with exp(-P h_j)=0 or pass to h_j increasing to
+infinity. The finite Lean shift lemma is written for real h_j.
+
+As a finite-regulator check use the homogeneous four-dimensional
+4^4 Wilson torus at unit spacing, beta=10^(-6), k=2, I=[0.3,0.5],
+and u=0.25. For B=0 the truncation has only the constant level
+with a nonzero eigenvalue. Its matching in [0.05,0.75] is zero.
+Equation (1) gives l<=1-exp(-0.003072). Equation (4) therefore
+gives a true full-Wilson deficit above 0.9741 without computing any
+of its interacting eigenvectors. These parameters check the cutoff
+bound at a fixed geometry and at very small bare beta.
+
+3. Computing in the finite link basis
+
+Use the existing positive O((1+B)^3)-point Haar quadrature on
+each SU(2) link described in the cited finite-transfer note. In the
+two complex coordinates (sqrt(v) exp(i phi),sqrt(1-v) exp(i psi)),
+use even angle grids of size >6B and a positive radial quadrature
+exact through degree 3B. The grid is invariant under the central
+sign, permitting eight separate character projections.
+
+There is a direct check that the nonzero spectra in these projections
+are preserved. A finite feature psi_l of the gauge-projected kinetic
+kernel has degree at most B on each link. Gauge averaging preserves
+this degree. The physical transfer features are W_B psi_l with the
+kinetic eigenvalue weights absorbed into psi_l. The Gram product of
+two features has per-spatial-link degree at most 6B, since W_B^2
+has at most four incident spatial plaquettes and the two features
+contribute the other 2B. Thus the positive quadrature evaluates the
+entire feature Gram exactly. The map from features to their grid
+values with square roots of the grid masses intertwines center
+translations. Restricting the feature factorization to each character
+gives the same nonzero spectrum. The temporal integration in the
+evaluated kernel is exact as well since any temporal link occurs in
+six temporal plaquettes. This argument only integrates W_B^2 in
+the feature Gram and does not require W_B itself to be polynomial.
+
+This supplies an upper bound on the genuine Wilson matching at weak
+coupling from a strictly positive finite transfer and (4). Its
+dimension grows exponentially in the number of spatial links.
+Whether the available target states have a positive thermal deficit
+in a fixed physical window remains open.

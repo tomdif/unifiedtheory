@@ -1,0 +1,425 @@
+Complex coupling and the probability of joining the sixteen Wilson boxes
+18 November 2026
+
+1. Continuing an exponentially small quantity
+
+For a complex homogeneous bare coupling z define
+
+       B_n(z)=[Z_n(z)^16-Z_(2n)(z)]/[Z_n(z)^16+Z_(2n)(z)].
+
+The partition functions are those on isotropic four-tori with
+probability Haar and the price 1-Re U_p. Remove common analytic
+factors at common zeros when forming this meromorphic function.
+On the positive real axis B_n=tanh(8 w_b(n)) is the mean of the
+single signed bit of OnePhysicalCubePairAndTheWilsonMassGap.txt.
+It lies in [0,1). Only the ratio after the physical subtraction
+is needed below.
+
+Consider a domain containing a half-strip x>x_0, |Im z|<d, d>0,
+and a real strong-coupling interval in its interior connected to
+that strip through a bounded open region. Suppose B_n extends
+holomorphically with |B_n|<=M uniformly in n on this domain.
+The same fixed connected start and constants must serve all n.
+These are hypotheses on the homogeneous Wilson function, not
+consequences of real-axis positivity. They give absolute c>0
+depending on the domain and the strong-coupling estimate, such
+that for all large x and n
+
+       |B_n(x)| <= M exp[-c n exp(-pi x/(2d))].                    (1)
+
+First, take a closed subinterval J of (1/4000,1/2000).
+The explicit n=4 real bound and the quadratic doubling theorem
+in the cited note yield w_b(l)<=C exp(-c_0 l) on its dyadic
+multiples l, uniformly on J. For l<=n<2l, monotonicity gives
+w_b(n)<=16[w_b(l)+w_b(2l)/16]. Thus on J, |B_n|<=C'e^(-c_1 n)
+for all n>=4. For the assertion above take J in the connected
+starting region, or use any fixed interval for which the same
+strong-coupling estimate has been proved.
+
+Apply the maximum principle to the nonpositive subharmonic
+function log(|B_n|/M). Cut a bounded connected subdomain along
+the strong interval. The harmonic measure of that slit has a
+positive minimum on a fixed compact central vertical segment
+at the start of the straight part, chosen strictly inside the
+domain. This follows by taking a bounded piecewise smooth
+subdomain containing both sets and the connecting path, and the
+strong maximum principle for its Dirichlet solution. Thus the
+logarithm is <=-c_2 n on that segment. In the semi-infinite
+strip the harmonic measure, at (x,0), of this central segment
+in its left wall is bounded below by c_3 exp[-pi x/(2d)] for x
+large. To see the exponent, expand its indicator in the
+Dirichlet sine series on the width 2d. The first coefficient
+is positive, the first eigenfunction is one at the center, and
+the higher terms are O(exp[-2 pi x/(2d)]) after a fixed shift
+of the origin. Equivalently solve on finite strips and take the
+increasing limit. Applying the maximum principle again proves
+(1). Zeros of the numerator are allowed by the subharmonic
+argument. A finite narrow region in the coupling path changes
+the constant c, and the asymptotic strip width sets the exponent.
+
+There is an exact anchor if the channel includes the origin. For
+n>=5 the original Wilson bit has a zero there of order exactly 4n:
+
+      B_n(z)=96 n^3 (z/4)^(4n) + O_n(z^(4n+1)).                  (1a)
+
+To verify, on each of the four transverse geometries L_i(n)
+in OnePhysicalCubePairAndTheWilsonMassGap.txt use the normalized
+kinetic convolution C and the full transfer D C D from
+ChangingTheBareCouplingInTheWilsonCubeCriterion.txt. At fixed
+volume the physical eigenvalues of D C D are between those of
+exp(-6bV) C and C by min-max on C^(1/2) D^2 C^(1/2), also on
+the gauge-invariant space. The constant kinetic eigenvalue is
+one. A nonconstant gauge-invariant spin network has nonzero
+labels on a graph of minimum degree two on the used vertices.
+It contains a cycle, and on these spatial tori the shortest
+length is four. At total integer spin label four this is a
+single fundamental plaquette with a unique bivalent contraction.
+Its multiplicity is 3V and its kinetic eigenvalue is
+[I_2(b)/I_1(b)]^4=(b/4)^4(1+O(b^2)). For total label at least
+five the entire n-step kinetic trace contribution is O_(V,n)(b^(5n)).
+Indeed c_l=I_(l+1)/I_1<=(b/2)^l/(l+1)! by its positive series,
+and the unprojected multiplicities are at most the products of
+(l+1)^2. These bounds also separate the plaquette cluster from
+higher labels at small b. The min-max factors and the Perron
+normalization introduce only relative 1+O_(V,n)(b). The n-step
+excited trace therefore has leading term 3V(b/4)^(4n). Its
+2n-step counterpart is of higher order. The directional collision
+entropy has leading term 6V(b/4)^(4n); insert V=2^i n^3 and
+sum with weights 2^(-i-1). This gives 12 n^3(b/4)^(4n) for w,
+hence (1a) by the exact real bit identity and analyticity at zero.
+
+In the full strip |Im z|<d, if the analyticity and uniform bound
+hypotheses hold, Schwarz's lemma with multiplicity and the map
+phi(z)=tanh(pi z/(4d)) give the explicit estimates
+
+  |B_n(x)| <= M tanh(pi x/(4d))^(4n)
+           <= M exp[-8n exp(-pi x/(2d))]      (x>0).
+
+Indeed log[(1+y)/(1-y)]>=2y for 0<y<1. Moreover (1a) at the
+origin gives the necessary inequality M>=96 n^3(d/pi)^(4n).
+Thus the actual family cannot be uniformly bounded and holomorphic
+on such a full strip with d>=pi, even without a continuum
+nontriviality assumption. On a simply connected proper domain
+containing 0 the general factor is |phi(z)|^(4n), for its
+conformal map onto the unit disk sending 0 to 0. Common removable
+zeros in the original ratio do not affect this argument.
+
+2. The size of a sufficient channel
+
+On the actual outer-regulator trajectory let a be the physical mesh.
+If a exp[pi b/(2d)] is bounded uniformly in the ordered limits,
+choose one sufficiently large fixed physical side s and n=floor(s/a).
+Then the RHS of (1) is strictly below tanh(8/1500), uniformly
+on the fine tails. The one-pair criterion gives the gap under its
+continuum reconstruction and source identification assumptions.
+If b=B log(1/a)+O(1) with B>0, the critical half-width for this
+argument is pi B/2. At equality the additive upper control on the
+running matters. A leading asymptotic with o(log(1/a)) remainder
+alone is insufficient at equality.
+
+There is also a restriction on any proposed proof of such a channel.
+If a exp[pi b/(2d)]->0, (1) makes w_b(floor(s/a))->0 even at a
+fixed s. The finite-volume energy lower bound then exceeds every
+fixed physical mass on the ordered large outer boxes; the matched
+non-Perron thermal mass also vanishes. With the admitted source
+receipts, every compact positive-energy window is empty. This
+would exclude a nontrivial finite positive-energy continuum
+excitation. In particular a half-width STRICTLY exceeding pi B/2,
+given b~B log(1/a), is incompatible with that additional physical
+requirement. This restriction uses nontriviality and the source
+transfer; it is not an unconditional location of any individual
+Wilson zero.
+
+A uniform bound on B_n concerns the cancellation between the two
+topology integrals. For example compare the pencil
+
+ (1+v)Z_n(z)^16+(1-v)Z_(2n)(z)
+       =[Z_n(z)^16+Z_(2n)(z)] [1+v B_n(z)].
+
+After removal of the common factors, absence of a zero of the
+rightmost factor for |v|<1/M is equivalent to |B_n(z)|<=M at
+regular points. Uniform boundedness promotes removable singularities
+at the other points. No numerical estimate of ordinary unmarked
+Fisher zeros establishes this marked, volume-uniform condition.
+The numerical studies by Denbleyker et al. concern ordinary
+partition functions: https://arxiv.org/abs/1005.1993 .
+
+3. Why controlling the raw magnitude of each integral fails
+
+The following finite-volume bound uses the actual interacting
+homogeneous Wilson measure. There exist absolute b_0,c_1>0
+such that for n>=4, b>=b_0 and |y|<=b,
+
+ |Z_n(b+iy)|/Z_n(b) <= exp[-c_1 n^4 (y/b)^2].                    (2)
+
+Choose first-direction link fibers anchored at independent sets
+of transverse coordinates in each of the three remaining axes.
+All first coordinates are allowed. Alternating transverse positions
+give at least c n^4 links even when n is odd (omit the last
+position when needed). No plaquette contains two selected links.
+Conditional on the rest, these links are independent SU(2) tilts
+with scalar staple lengths H_e<=6. The selected action terms are
+constants minus H_e X_e, where X_e is a rotated first quaternion
+coordinate. For H_e<3 the six incident prices sum to at least 3,
+regardless of the remaining value of that link. The incident face
+sets are disjoint. If half the selected staples have H_e<3 the
+total action S must exceed c' n^4. The probability of this last
+event is <=exp(-c_2 b n^4): restrict every raw link to an angle cap
+of radius (1+b)^(-1/2) to bound Z_n(b) from below by
+exp(-C n^4)(1+b)^(-6n^4), then use positivity of the price. The
+event about H_e itself depends only on the retained links.
+
+For a good staple, Y_e=b H_e(1-X_e) has density proportional to
+t^(1/2) exp(-t)(1-t/(2bH_e))_+^(1/2). It has probability at
+least c_0>0 in each of [1/4,1/2] and [1,5/4], uniformly for
+b H_e>=2. Its normalizing integral is at most Gamma(3/2).
+With an independent copy Y'_e and |theta|=|y|/b<=1,
+
+ 1-|E exp(i theta Y_e)|^2=E[1-cos(theta(Y_e-Y'_e))]>=c theta^2
+
+by these two separated positive-probability intervals. The
+conditional phase may be rotated by a constant without changing
+its modulus. Set u=c n^4 (y/b)^2 and let q be the bad exterior
+probability. Multiplication of the good-link bounds gives
+(1-q)exp(-u)+q. This is <=exp(-u/2) when
+q<=1/[1+exp(u/2)], which follows from the preceding bad-exterior
+estimate for large enough b since u<=c n^4. This proves (2)
+including arbitrarily small y. The same intervals and
+the law of total variance give Var_b(S)>=c n^4/b^2 on these boxes.
+In particular inserting a fixed nonzero imaginary part at b
+comparable to log n suppresses BOTH topology integrals relative
+to their individual positive real normalizations by an exponential
+in n^4/(log n)^2. A proof that lower-bounds the raw characteristic
+modulus uniformly would fail in the actual Wilson law. Equation
+(2) does not bound B_n from above in the proposed strip. That
+cancellation, and the physical cube seed, remain unproved.
+
+4. Signed moments of the actual Fisher zeros
+
+Let A=Z_n^16, D=Z_(2n), S_j=A+jD, and k=4n for n>=5. At each
+complex zero zeta of either of S_1,S_2 put
+
+       d_zeta=ord_zeta(S_2)-ord_zeta(S_1).
+
+Only points with nonzero d_zeta enter the sums below. They are
+nonreal since both priors are positive on the entire real axis.
+Normalization at zero and the definition of B give the identity
+
+   L(z)=log[(2/3) S_2(z)/S_1(z)]=log[1-B_n(z)/3]
+       =-32 n^3 (z/4)^k + O_n(z^(k+1)) near zero.
+
+Both geometries have 96 n^4 plaquettes. For j=1,2 the entire
+function H_j=exp(96 n^4 z) S_j(z)/(1+j) is the moment generating
+function of a real variable X in [-96 n^4,96 n^4]: choose between
+the two Haar configuration spaces with probabilities 1/(1+j)
+and j/(1+j), and sum the normalized real plaquette traces. In the
+first geometry the sixteen Haar configurations are independent.
+Thus H_j(0)=1 and |H_j(z)|<=exp(96 n^4 |z|). Jensen's formula
+on the disk of radius e r gives, with multiplicities,
+
+       sum_(|zeta|<=r) |d_zeta| <= 192 e n^4 r.                    (3)
+
+The genus-one Hadamard products for H_1,H_2 have affine logarithmic
+prefactors. For each integer l>=2 the coefficient of z^l in L is
+-(1/l) sum d_zeta zeta^(-l), absolutely convergent by (3). Hence
+
+   sum d_zeta zeta^(-l) = 0                           (2<=l<k),
+   sum d_zeta zeta^(-k) = 128 n^4 / 4^k.                          (4)
+
+These identities compare the zeros of the two fixed priors after
+common orders are cancelled. No hypothesis on the continuum theory
+or on a complex channel enters (3)-(4). For the factorization and
+Jensen formula see C. McMullen, Complex Analysis, chapter 3,
+https://people.math.harvard.edu/~ctm/home/text/class/harvard/213a/23/html/home/course/course.pdf .
+
+In particular the nearest surviving point has modulus at most
+
+                 4 [6 e k/(k-1)]^(1/(k-1)).                       (5)
+
+Indeed for any R>0, layer integration of (3) gives
+sum_(|zeta|>=R) |d_zeta| |zeta|^(-h)
+<=192 e n^4 h R^(1-h)/(h-1) for h>1. Apply this with h=k and
+R the distance of the nearest surviving point, and use (4).
+
+In fact fix ANY radius R>4. The number m of DISTINCT surviving
+points with |zeta|<R grows at least linearly in n as n increases.
+Here are the details. Both priors have a common zero-free disk
+|z|<r_0 with r_0>0 independent of n for all large n. To verify
+this local assertion use the complex high-temperature expansion
+of the normalized plaquette weight exp(z Re U_p). Its increment
+has modulus <=exp(|z|)-1. In the explicit rooted cluster estimate
+of FractionalCoversAndMarkedColumnRecovery.txt, section 3, choose
+r_0 so that exp(2)(exp(r_0)-1)<1/421. The same absolute weights
+work on the whole closed disk and define the logarithms of both
+raw partitions. Split clusters over their faces and compare the
+two tori per rooted face. Connected terms with 2h+4<n, where h
+counts faces with multiplicity, lift identically in all four
+directions. The two tails in 16 log Z_n-log Z_(2n) are bounded by
+C n^4 exp[-(n-4)/2]. The extensive plaquette-price factors cancel.
+Thus A/D tends uniformly to 1 there, proving the small-disk claim.
+Independently, positive real part of exp(i Im(z) X) gives the
+weaker elementary r_0=1/(192 n^4) for every n.
+
+If the interior points are z_1,...,z_m and m<=k-2, multiply the
+summand in the k-th moment by P(zeta)=product_j(1-zeta/z_j).
+The sum stays exactly 128 n^4 / 4^k by the vanishing lower moments
+and P(0)=1. All interior terms vanish. For |zeta|>=R,
+|P(zeta)|<=|zeta|^m(1/R+1/r_0)^m. The layer bound with h=k-m>=2
+then gives
+
+       (1+R/r_0)^m >= (R/4)^k / (3 e R).                         (6)
+
+For m>k-2 the claimed linear lower bound is immediate. Even the
+elementary disk alone yields order n/log n without a cluster bound.
+The estimates constrain how many distinct zeros survive and give
+no angle locating them relative to the physical trajectory.
+
+5. Computing the real seed from zeros in a finite disk
+
+For b>0, L(b) is the ordinary real logarithm. The affine part of
+its Hadamard representation has zero derivative since L'(0)=0.
+For w complex and w different from 1 write
+
+       J_k(w)=log|1-w|+Re sum_(l=1)^(k-1) w^l/l.
+
+The absolutely convergent sums in (4) give the exact identity
+L(b)=sum d_zeta J_k(b/zeta), including for b outside the first
+disk of Taylor convergence. For any R>b its truncation L_R to
+|zeta|<R obeys
+
+ |L(b)-L_R(b)| <= [192 e n^4 R / ((k-1)(1-b/R))] (b/R)^k.       (7)
+
+Indeed the Taylor remainder for |w|<=b/R is at most
+|w|^k/[k(1-b/R)]; apply the layer bound following (5). At R=2b
+the error is O(n^3 b 2^(-4n)). For b=O(log n) one may even set
+R=b[1+C log(n)/n] with C=3: (1+C log(n)/n)^(-4n)=n^(-12+o(1)),
+so the error tends to zero. With an independently certified lower
+bound on L_R exceeding log[1-tanh(8/1500)/3] by the error in (7),
+the physical cube seed follows. Estimating this signed finite sum
+uniformly at b=beta(a) is open. In particular (6) gives no bound
+on that sum's sign or magnitude at the required accuracy.
+
+6. A local positive theory indistinguishable by a volume of coefficients
+
+There is a concrete limit to continuing the strong-coupling data
+just from finite order information, even with exact positive time
+transfers at every size. Tensor the actual Wilson model with a
+decoupled Z_2 three-form gauge field. Put independent Haar signs
+on all spatial AND temporal three-cells of the four-torus; give
+each four-cell c weight exp(H b u_c), where u_c is the product of
+the eight signs on its boundary, with fixed H>0. All tori use the
+same translation-invariant local action.
+
+On a connected rectangular periodic four-torus of V four-cells,
+the u_c have uniform Haar distribution on the sign arrays of even
+parity. Indeed the dual graph has one vertex per four-cell; changing
+one three-cell sign flips the two endpoint signs of one dual edge.
+The edges of a spanning tree generate every even vertex array by
+eliminating leaves. All fibers of the resulting group homomorphism
+have the same size. Thus the EXACT normalized Haar partition is
+
+       C_V(z)=(cosh Hz)^V+(sinh Hz)^V.
+
+For any direction of time of length t and transverse volume v,
+this is the t-th trace of the positive diagonal transfer with
+eigenvalues (cosh Hb)^v and (sinh Hb)^v at b>0. Equivalently in
+the character expansion a spatial three-form slice has one
+gauge-invariant sign (the product of all its three-cell signs).
+The physical transfer is diagonal in the trivial and sign characters;
+integration over the temporal three-cells forces a common character
+across the connected spatial slice. This gives the two displayed
+eigenvalues. The harmless extensive cosh factor cancels from the
+cube observable. Write u=tanh(Hb) and V=n^4. The exact change in
+w upon adding this spectator theory is
+
+       w_new(n)-w_Wilson(n)
+           =log(1+u^V) - (1/16)log(1+u^(16V)).                    (8)
+
+It is nonnegative for all b>=0, since (1+x)^16>=1+x^16 on [0,1].
+Its first nonzero Taylor term at zero coupling is (H z)^V. The
+two real cube observables w, and likewise the two signed ratios
+B=tanh(8w), consequently agree through degree n^4-1. This is
+agreement with the ACTUAL Wilson series to that order for each n.
+All normalized correlation functions of the original Wilson
+observables, at arbitrary separations and arbitrary real coupling,
+are exactly identical by the product measure. Both models have
+positive transfers in every direction. At fixed b the difference
+in (8) decays exponentially in V.
+
+Now take n=floor(s/a) at fixed s>0 with
+b=B_0 log(1/a)+o(log(1/a)), B_0>0. Choose a single H>2/B_0.
+Then n^4 exp(-2Hb)->0 and log(tanh(Hb))=-2 exp(-2Hb)
++O(exp(-6Hb)). Both u^V and u^(16V) tend to 1, giving the
+strictly positive limit
+
+          w_new(n)-w_Wilson(n) -> (15/16)log 2.                   (9)
+
+The extra transfer eigenvalue on an outer spatial N^3 torus has
+ratio u^(N^3) to its Perron value. At fixed aN=P its positive
+physical energy is -(N^3/a)log u ->0. This exhibits exactly
+which degree of freedom carries the extra trace. The construction
+concerns a modified theory; the estimate sought concerns pure
+SU(2). Thus even the first n^4-1 actual coefficients, positivity
+in four time directions, and all correlations of the original
+Wilson marks, in isolation, cannot certify the finite cube test
+in this broader class. To use (7) one must control information
+specific to the pure Wilson transfer beyond these data.
+
+The complex obstruction can be located explicitly for the extra
+field by itself. After cancelling the common cosh powers the
+bias-j numerator at cube volume V is proportional to
+
+             p_j(y)=(1+y)^16+j(1+y^16),    y=tanh(Hz)^V.
+
+For j=1,2 it has a root y_j=exp(i theta_j) with
+7 pi/8<theta_j<pi. After dividing by exp(i 8 theta) the expression
+is (2 cos(theta/2))^16+2j cos(8 theta); its signs are opposite at
+the two endpoints. The two polynomials have no common root: a
+common root would have both 1+y=0 and 1+y^16=0. Each bias therefore
+has an uncancelled zero of the spectator quotient at
+
+  z_j(V)=[log cot(theta_j/(2V))+i pi/2]/(2H).
+
+Its real part is (log V)/(2H)+O_H(1) and its imaginary part is
+exactly pi/(4H). At H=2/B_0 these zeros travel on the critical
+real scale B_0 log n at a fixed imaginary distance pi B_0/8.
+The exact points are for the spectator pencil; adding Wilson
+changes the pencil and need not preserve their locations.
+
+7. A sufficient finite number of moments of the pure Wilson action
+
+For the unmodified theory a deterministic complementary upper bound
+uses the Haar moments of the total normalized trace on each torus
+separately. Let W be its number of sites, M=6W, X the sum of the M
+normalized plaquette traces, s=bM, and Z=E exp[-s(1-X/M)]. For
+0<epsilon<1 and b>0 set
+
+     D_W=W[48+4 log(3 pi^3/8)+6 log(1+b)],  L=D_W+log(2/epsilon),
+     J=ceil(max(2 sqrt(s L),2L)).
+
+The ordinary moments of X through degree J determine an explicit
+approximation Z_J with |Z_J/Z-1|<=epsilon. Indeed for independent
+Poisson variables of mean s/2 let D be their difference. Its
+characteristic function says that for -1<=v<=1,
+
+   exp[-s(1-v)]=sum_(l in Z) Pr(D=l) T_(|l|)(v),
+
+where T_l(cos theta)=cos(l theta). Keep |l|<=J, then integrate
+at v=X/M. The absolute error is <=Pr(|D|>J). Since
+E exp(tD)=exp[s(cosh t-1)] and cosh t-1<=t^2 for 0<=t<=1,
+take t=min(1,J/(2s)) to bound this tail by
+2 exp[-min(J^2/(4s),J/2)]. To get a relative estimate, restrict
+all 4W links to angles <=r=(1+b)^(-1/2). Each cap has Haar mass
+at least 8r^3/(3 pi^3) by the radial sine-square density. Each
+plaquette angle is <=4r and its price <=8r^2, so Z>=exp(-D_W).
+The choice of J proves the assertion and gives Z_J>0.
+
+Applying this twice gives error <=(17/16)[-log(1-epsilon)] in
+w(n). At fixed required precision and b comparable to log n,
+degree O(n^4 sqrt(log n log log n)) suffices on both cubes. The
+input here is the two sets of individual Haar moments, which can
+be obtained by finite polynomial integration, rather than the
+Taylor coefficients of the ratio alone. Sections 6 and 7 give a
+real obstruction to a low-order expansion and a rigorous accuracy
+bound for a higher-order calculation. An inequality on its value
+uniform along the physical sequence remains necessary.

@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonFoldedConvolution
+
+#print axioms UnifiedTheory.Audit.WilsonFoldedConvolution.amgm_budget
+#print axioms UnifiedTheory.Audit.WilsonFoldedConvolution.exp_pair
+#print axioms UnifiedTheory.Audit.WilsonFoldedConvolution.log_pair
+#print axioms UnifiedTheory.Audit.WilsonFoldedConvolution.point_lower
+#print axioms UnifiedTheory.Audit.WilsonFoldedConvolution.tangent
+#print axioms UnifiedTheory.Audit.WilsonFoldedConvolution.exponential_mean
+#print axioms UnifiedTheory.Audit.WilsonFoldedConvolution.pair_sum
+#print axioms UnifiedTheory.Audit.WilsonFoldedConvolution.recovery_row
+#print axioms UnifiedTheory.Audit.WilsonFoldedConvolution.midpoint_recovery

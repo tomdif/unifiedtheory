@@ -1,0 +1,24 @@
+import UnifiedTheory.Audit.WilsonChainBridgeBounds
+
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.pair_edge
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.field_sum
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.orthogonal_budget
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.orthogonal_split
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.projection_length
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.spin_norm
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.middle_edge
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.three_edge_loss
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.opposite_ends
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.two_cap_loss
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.two_residuals
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.length_cost
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.alignment
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.maximizing_field
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.pair_defect
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.degree_two
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.heat_exponent
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.price_threshold
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.union_exponent
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.block_multiplicity
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.norm_square_increment
+#print axioms UnifiedTheory.Audit.WilsonChainBridgeBounds.compressed_deficit

@@ -1,0 +1,164 @@
+Resolving thermal action transitions on Wilson circles
+19 November 2026
+
+1. Which transitions can contribute to the entropy-crossing test?
+
+Use the original positive, homogeneous SU(2) Wilson transfer K_b on
+spatial (2m)^3, for even m>=32 and b>0. Let p_i=lambda_i^m/Z_m,
+u=Tr(K^(m-1)K')/Z_m and B=K'-uK, where prime varies all plaquette
+couplings together. In an energy basis diagonalizing the compression
+of K' at degeneracies put d_i=K'_ii/lambda_i. Define the positive
+weights and dimensionless frequencies
+
+ w_ij=(lambda_i lambda_j)^(m/2-1)|B_ij|^2/Z_m,
+ x_ij=m log(lambda_i/lambda_j)=log(p_i/p_j).
+
+The mass of the weights at x=0 is Var_p(d_i). Its square root times m
+controls the change of the thermal entropy in equation (3) of
+SeparatedWilsonActionAtTheEntropyCrossing.txt. A Euclidean reading
+C_j=sum w_ik cosh(j x_ik/m) is the connected action covariance at
+separation m/2-j. All time lengths used to obtain the readings in
+this note are integers.
+
+There is an explicit upper statistic U_m which uses marked Wilson
+circles and the known box sizes. Throughout the entropy strip
+-log(sum p_i^2)<=0.05 it satisfies, uniformly in b,
+
+ m^2 Var_p(d_i)/A_* <= U_m
+    <= m^2 sum_{i,j>0, |x_ij|<48, |p_i-p_j|<1/log m} w_ij + o(1),   (1)
+
+where A_*=(1.026)/(0.974)^4. The additive error is independent of
+the spacing, coupling and transfer spectrum. In particular the
+upper bound charges no vacuum endpoint. At physical clock s=ma,
+all excited pairs with |E_i-E_j|>=48/s make a vanishing aggregate
+contribution to this statistic. Furthermore, whenever at least one
+index has E_i s<=L for fixed L (energies above the vacuum), every
+surviving pair has |E_i-E_j|s<=2(1.026)e^L/log m for large m.
+The same implication with L=(log log m)/2 has a right side tending
+to zero. High absolute-energy pairs with similar thermal weights
+can survive. So can the diagonal itself. No level-spacing, vacuum
+stress sum rule, or continuum energy-density estimate is used.
+
+2. What can be resolved on the original single circle
+
+First consider any symmetric contraction of the weights, 0<=v_ij<=w_ij,
+v_ij=v_ji, whose corresponding Euclidean readings are known. Let
+nu=m^2 sum v_ij delta_(x_ij). For the unmodified weights,
+M=2304 m^8 bounds int cosh((7/16)x) dnu. Indeed take the next
+integer j>=7m/16 (j<=m/2-1). The one-tick Wilson action has range
+[0,96m^3]: each tick has spatial volume (2m)^3 and total plaquette
+weight six per site. The range-product covariance bound gives
+C_j<=2304m^6 and the cosh moment increases with j. The same bound
+holds for every allowed v. Thus
+
+   F(z)=int exp(izx) dnu(x),    |F(z)|<=M on |Im z|<=7/16.
+
+Here symmetry bounds the modulus by the cosh moment; the positive
+exponential moment gives holomorphy in the open strip. The required
+data are F(ij/m) for |j|<=floor(m/8), using i for sqrt(-1) in
+these arguments. The following formula reconstructs real-time
+values out to T=(3/(4 pi))log m with absolute error tending to zero.
+Put phi(z)=tanh(4 pi z/7), a_j=phi(ij/m) and form the disk product
+
+ D(w)=prod_j (w-a_j)/(1-conj(a_j) w),
+ I(w)=sum_j F(ij/m) D(w)/[D'(a_j)(w-a_j)].
+
+Use limiting values at nodes. This is interpolation on the disk
+of F composed with the inverse of phi. Cauchy's integral formula
+applied to that function divided by D gives the remainder bound
+
+ |F(t)-I(phi(t))| <= M |D(phi(t))|/(1-|phi(t)|).
+
+One can integrate on radii tending to one; the finite product D
+has modulus tending uniformly to one there. For w=phi(t) real the
+squared modulus of any single factor is
+(w^2+|a_j|^2)/(1+w^2 |a_j|^2). Its deficit from one is at least
+(1-w^2)/2 since |a_j|<=tan(pi/14). For |t|<=T one has
+1-w^2>=m^(-6/7), and (1-|w|)^(-1)<=m^(6/7). The number of nodes
+is at least m/5. The product therefore gives the uniform absolute
+error
+
+    E_m=2304 m^(8+6/7) exp(-m^(1/7)/20).                          (2)
+
+To bound a positive frequency weight, set K0=48, t0=T/2 and A=t0 K0.
+On the unit two-sphere give v the probability density proportional
+to exp(A v_1) relative to uniform area measure. Let alpha be the law
+of t0(v_2-v'_2) for two independent draws. It is supported on [-T,T]
+and its characteristic function J(x) is nonnegative, <=1, with J(0)=1.
+In fact J is the square of
+
+       (A/sinh A) sinh(sqrt(A^2-t0^2 x^2))/sqrt(A^2-t0^2 x^2).
+
+To verify the expression, the spherical average of exp(h.v) for real
+h equals sinh(|h|)/|h| by the uniform one-coordinate marginal.
+Its everywhere convergent power series continues this identity to
+h=(A,it0 x,0). At |x|>=K0 the hyperbolic sine quotient is an ordinary
+sinc of absolute value at most one. Thus
+
+  int_{|x|>=48} J(x)dnu <= M(A/sinh A)^2
+                = O((log m)^2 m^(8-36/pi))=o(1).                  (3)
+
+The real linear combination Re int I(phi(t)) dalpha(t)+E_m lies
+between int J dnu and int J dnu+2E_m. In particular it upper bounds
+the atom at zero. With v=w it needs only one circle, only readings
+at separations between 3m/8 and m/2, and the elementary range bound.
+It suppresses all transitions beyond a fixed *physical* frequency
+with absolute o(1) error even when the raw allowed mass grows as m^8.
+Equation (2) concerns exact data; close interpolation nodes can amplify
+measurement errors. It is not a numerical sampling error estimate.
+
+More generally 48 can be replaced by any fixed kappa>8 pi. To see
+this use strip height h_m=1/2-1/m (the adjacent-tick covariance
+has the same range bound), map tanh(pi z/(4h_m)), and take
+T=t log m with 8/kappa<t<1/pi. The same inner nodes have moduli
+uniformly bounded away from one. On the real interval,
+1-|phi|^2>=m^(-pi t/(2h_m)), whose exponent tends to pi t<1.
+There are at least m/5 nodes, so the interpolation error decays
+faster than every inverse power. The spherical leakage times M
+is O((log m)^2 m^(8-kappa t)) and tends to zero. This is a
+sufficient threshold; optimality of 8 pi is not claimed.
+
+3. Removing the vacuum and resolving close thermal weights
+
+Take delta=1/log m and l=ceil(3(log m)^2). For |y|<=1 put
+
+ P(y)=[T_l((1+delta^2-2y^2)/(1-delta^2))/
+                 T_l((1+delta^2)/(1-delta^2))]^2 ,
+
+with T_l the Chebyshev polynomial of the first kind. Then 0<=P<=1,
+P(0)=1. For |y|>=delta its numerator before squaring has modulus
+at most one. The denominator is cosh(2l artanh(delta)). Hence
+P(y)<=4 exp(-4l delta)<=4 m^(-12) there.
+
+For c in [1,1.026] apply section 2 to
+
+ v_ij=w_ij (1-cp_i)^2(1-cp_j)^2 P(p_i-p_j).
+
+These are symmetric contractions. Every reading is a real linear
+combination of traces with two action insertions. A monomial p_i^a p_j^b
+requires adding am and bm empty ticks to the respective arcs, and
+dividing the raw trace by Z_m^(1+a+b); both insertions retain the
+original centering u. The maximal TOTAL monomial degree is 4l+4, so
+all periods are at most (4l+5)m. This uses the same spatial box
+and the original Wilson interaction on every cover. Define U_m as
+the minimum over c of the upper statistic from section 2. It is
+continuous in c on a compact interval.
+
+On the diagonal P=J=1. The proof in section 1 of
+FiveWilsonPeriodsRemoveTheVacuumActionFromTheFourthMoment.txt gives
+m^2 Var_p(d_i)<=A_* times each filtered integral. Explicitly the
+excited diagonal retains at least (1-0.026)^4 of its original
+weight, and the full variance is at most (1/p_0) times the excited
+diagonal variance about u. Choosing c=1/p_0 in the upper comparison
+eliminates both vacuum endpoints. The |x|>=48 part is bounded by
+(3) and the |p_i-p_j|>=delta part by 4 M m^(-12). The remaining
+positive weight is bounded by the right side of (1). This proves (1)
+with error <=2E_m+M(A/sinh A)^2+4 M m^(-12). If p_i>=exp(-L)/1.026
+and |p_i-p_j|<delta<p_i/2 then |log(p_i/p_j)|<=2delta/p_i, proving
+the stated energy resolution.
+
+The restriction (1) is an exclusion of contributions to a sufficient
+upper test. The observable still to control includes the thermal
+variation of action within excited energy levels. Neither exact
+imaginary-time interpolation nor the original fixed-stencil Maxwell
+limit supplies an upper on that weight at matched weak coupling.

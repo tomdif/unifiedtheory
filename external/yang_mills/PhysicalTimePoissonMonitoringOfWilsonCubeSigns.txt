@@ -1,0 +1,164 @@
+Repeated hard measurements of a Wilson cube sign in physical time
+18 November 2026
+
+Use the finite-cutoff homogeneous SU(2) Wilson transfer M=exp(-aH),
+with largest eigenvalue one, on the aligned weak-coupling trajectory of
+SharpWrongSignProbabilityForAWilsonCube.txt. The cube may move in
+space between observations. W is multiplication by its wrong-sign
+indicator and p=c_* beta^(-3/2). Let P=P_[0,E](H), E=a^(-1/2).
+All estimates below are uniform in the spatial location. Two inputs
+from that note and BianchiSignSparsityAcrossPhysicalWilsonSlabs.txt are
+
+ d=sup_W ||P(W-p)P||/p -> 0,                   ||M W M||<=C p.       (1)
+
+No convergence rate for d is presumed. This note concerns true Wilson
+path insertions of slice indicators; it uses neither repeated Born
+probabilities nor propagation under an assumed gap.
+
+1. Successive hard tests throughout a physical interval
+
+For integers r,s>=1, write B=M(W-p)M. Its norm is <=(C+1)p, and its
+P,P block has norm <=pd. Resolving the other blocks between the
+additional heat collars gives
+
+ ||M^r(W-p)M^s|| <= p [d+(C+1)(exp(-(r-1)aE)+exp(-(s-1)aE))].       (2)
+
+This factor p in the high-input bound is supplied by the actual
+two-tick Wilson estimate. Bounding W by its full size one would lose it.
+
+Take n deterministic clock cells in a physical interval, with r_j
+ticks to their left cut and s_j ticks to their right cut, all >=1.
+The observed outcome at the designated middle slice has step operator
+A_(j,1)=M^(s_j) W_j M^(r_j) when wrong or A_(j,0)=L_j-A_(j,1)
+when clear, L_j=M^(r_j+s_j). The spatial location W_j can be
+prescribed from the prior binary outcomes. Write eps_j for the bracket
+in (2). Under the independent Bernoulli(p) reference let pi_b be the
+probability of outcome b. Both A_(j,b)-pi_b L_j have norm <=p eps_j,
+and their sum is identically zero at each vertex of the history tree.
+For a full word w, multiply the true operators in time order to obtain
+K_w and put L=L_n ... L_1. Then
+
+ sum_w ||K_w-Pr_ref(w) L|| <= exp(2 sum_j p eps_j)-1.                (3)
+
+At each step sum the two operator errors and use
+sum_b ||A_(j,b)||<=1+2p eps_j; expand the difference of the products,
+or induct through the binary tree. The stepwise bounds are independent
+of the earlier bits. For a particular word, the relative bound is
+
+ ||K_w/Pr_ref(w)-L||
+   <= exp(sum_(w_j=1) eps_j + sum_(w_j=0) p eps_j/(1-p))-1.         (4)
+
+This follows by normalizing each individual step, including ones
+whose acceptance probability tends to zero.
+
+For arbitrary bounded path tests a stronger condition follows from
+cancellation of the two errors. Under the reference bit law write the
+normalized step as L_j+D_(j,b). Conditionally on all preceding bits D
+has mean zero and for any preceding vector x
+  E_ref ||D_(j,b) x||^2 <= p eps_j^2/(1-p) ||x||^2.
+Run the normalized product on a unit x; call its output through j
+steps Z_j. Then E||Z_j||^2<=product_(i<=j)(1+p eps_i^2/(1-p)).
+The expansion of Z_n-Lx into terms
+L_n ... L_(j+1) D_(j,b) Z_(j-1) is orthogonal in reference L2 across
+j by conditional mean zero. Here the clock lengths are deterministic
+even when tested locations are chosen from previous bits. Summing the
+squared bounds gives, for |G(w)|<=1, real or complex,
+
+ ||sum_w G(w) K_w - E_ref[G] L||
+        <= sqrt(exp(sum_j p eps_j^2/(1-p))-1).                     (5)
+
+Thus signed endpoint tests are admitted, and G need not factor over
+the clocks. For relative estimates on individual rare words use (4).
+
+In particular choose r_j=s_j=floor(kappa p/(2a)), kappa>0 fixed, and
+n=floor(T/(2a r_j)) at a fixed physical T>0. The clock spacing shrinks
+to zero in physical units, n p -> T/kappa, and max eps_j -> 0 since
+p E -> infinity. Any leftover fine ticks can be appended as ordinary
+heat so that the total transfer is exactly M^floor(T/a). Equation (3)
+then factorizes the law of ALL bits in summed operator norm. The
+point process of wrong observations on physical [0,T] has the Poisson
+limit of rate 1/kappa (by the elementary Bernoulli generating functions
+on disjoint intervals). For instance the all-clear true kernel divided
+by (1-p)^n tends to the original heat in full norm by (4), with
+(1-p)^n -> exp(-T/kappa). This relative conclusion also holds for a
+prescribed word with a bounded number of hits. The counts and the
+all-clear rate apply to vacuum path probabilities; for general signed
+endpoints (3)-(5) are statements about the marked heat operator. At
+fixed nonvanishing unmarked source Gram, division gives the same
+probability limits. Arbitrarily small Grams carry no such uniform ratio.
+
+For a stationary detector and symmetric identical cells let A_0 be the
+single accepted cell transfer. It is positive, self-adjoint and compact.
+Taking norms in (4) for its all-clear word yields ||A_0||^n/(1-p)^n
+->1 in the critical-clock limit, since ||L||=1 before any remainder.
+Consequently (A_0/||A_0||)^n agrees with the original heat at these
+clocks up to o(1) in norm. Equation (4) also applies when n p grows if
+sum p eps_j ->0 and the word has boundedly many hits at eps_j -> 0.
+The absolute marked-test statement (5) permits sum p eps_j^2 ->0.
+There are faster clocks meeting these conditions by taking n p to
+diverge sufficiently slowly. The one-cube asymptotic used here
+specifies no power-law rate for d that would justify arbitrary faster
+clocks. These estimates do not extend to an all-clear test every tick.
+
+2. True connected pair and the sensitivity to a finer clock
+
+Let u be a physical unit eigenvector, Hu=e u with 0<=e<=E_0 fixed;
+v_u=<u,Wu>. For integer l>=1 the connected insertion is exactly
+
+ C_u(l) = exp(lae)<Wu,M^l Wu>-v_u^2
+        = exp(lae)<(W-v_u)u,M^l(W-v_u)u> >= 0.
+
+It is a source Gram in a Wilson energy eigenvector, without replacing
+u by the vacuum. Since |v_u-p|<=dp,
+||P(W-v_u)u||<=2dp. Moreover ||W u||<=sqrt((1+d)p) and
+||M W||<=sqrt(Cp) by (1) and W^2=W. Thus ||M(W-v_u)u||<=C' p.
+For 2<=l<=T/a this gives the physical connected bound
+
+ C_u(l) <= C exp(T E_0) p^2 [d^2+exp(-(l-2)aE)].                   (6)
+
+For l=1 the true bound is also O(p^2). In fact for any two consecutive
+interior marked slices, possibly distinct spatial locations, one has
+||M W_2 M W_1 M||<=C p^2. To prove this, on the three-tick kernel
+tilt both six-face price sums S_i by exp(alpha beta (S_1+S_2)).
+Condition on both endpoint slices and on all except the five private
+spatial links of EACH cube. Links of a selected cube occupy one slice,
+so the two private charts and their tree variables are disjoint even
+at identical spatial locations. All one-link conditional densities
+under the tilt are bounded by C beta^(3/2) relative to Haar. After
+this joint density upper bound, the two compensated sign integrals
+each cost C beta^(-3/2) by the shell calculation in the sparsity note.
+This is a pointwise comparison against the tilted three-tick kernel.
+Write X_i=exp(alpha beta S_i); that tilted kernel is M X_2 M X_1 M,
+of norm <=||X_2 M|| ||X_1 M||<=C by the doubled one-slice exponential
+bound, taking alpha small enough. The original operator obeys the
+claimed bound by positive-kernel domination. Undoing one power of M
+on each external eigenvector costs exp(2ae), which proves C_u(1)
+<=C' p^2. This calculation uses the true temporal plaquette action.
+
+For an identical detector and uniform spacing h=2ra, interpolate
+between no penalty and a clear-only gate with
+K(theta)=M^r exp(-theta W) M^r. Differentiating the finite product at
+theta=0 shows that the first derivative of the negative log of its
+n-cell survival Gram, relative to the same vacuum Gram, is exactly
+
+   -d/dtheta log(<u,K(theta)^n u>/<h_0,K(theta)^n h_0>)|_0
+                    = n(v_u-v_(h_0)),                              (7)
+
+where h_0 is the unit vacuum. At the same point the second derivative
+of the individual log Gram is
+
+ n v_u(1-v_u) + 2 sum_(j=1)^(n-1) (n-j) C_u(2rj).                  (8)
+
+These identities follow by marking one step or two ordered steps and
+using M^l u=exp(-lae)u on the unmarked exterior arcs. The relative
+second derivative subtracts the vacuum expression when taken for the
+log ratio. Thus the first-order connected energy per physical time
+can be at most 2 p d/h. In the critical-clock regime it vanishes and
+(6),(8) give the same limiting Poisson variance T/kappa in the vacuum
+and every bounded-energy eigenstate. At still shorter clock spacing
+the difference between v_u and v_(h_0) must be known on the finer
+scale h to decide its contribution. Equal-time asymptotics o(p) and
+absolute pair bounds alone do not supply that signed difference, a
+sign for the difference of (8), or uniform control of all orders at
+one fine tick. No vacuum-normalized mass gap results from the decay
+of the unnormalized all-clear probability proved here.

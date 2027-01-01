@@ -1,0 +1,200 @@
+Polynomial reference strength for a slow local source on a conditioned Wilson sheet
+
+Fix one spatial direction mu in the four-dimensional SU(2) Wilson action,
+on a spatial N^3 torus and with T time slices. Use even T>=N>=4 and the
+unit-quaternion convention Re(1)=1. Condition all non-mu links to prescribed
+values for the entire history. The specific condition below gives a fixed
+local gauge-invariant observable with a near-unit fraction of its centered
+conditional spectral weight below 1/(a N^2 sqrt(beta)). The size of the
+reference can be polynomial in N and beta. This is an analytical result
+in the conditional theory. No probability or matrix element for the
+specified complementary history in the full Wilson measure is inferred.
+
+1. Exact sheet and marking observable
+
+Fix adjacent mu layers 0,1 and a transverse spatial oriented link y->z at
+the same transverse coordinates in these layers. Give each of these two
+links the value h=cos(delta)+i sin(delta) at every time, with i a fixed
+unit imaginary quaternion. Set all other non-mu links to identity.
+Every plaquette containing direction mu couples two mu links on the
+same sheet, indexed by the starting mu layer. At fixed exterior the
+sheets thus remain independent, and other plaquettes are constants.
+Write s_x(t) for the quaternion at transverse spatial site x on sheet 0.
+Its kinetic weight is exp(beta sum_x s_x(t).s_x(t+1)). Its spatial
+weight is the O(4) nearest-neighbour weight except that the y,z bond
+uses s_y.Ad(h)s_z (or h inverse if the transverse convention is
+reversed). This follows directly by traversing the mu-transverse square.
+The dot denotes the real four-dimensional scalar product. Since conjugation
+by h rotates the imaginary coordinates by 2delta, the change in the
+logarithmic weight per slice is bounded by D=2 beta |delta|.
+
+Take an elementary spatial transverse plaquette at base y using the
+marked edge and use its congruent copy in the next mu layer, with the
+same orientation. The two holonomies p0,p1 equal h. The true local
+polynomial source
+
+  F = Im(p0) . Ad(s_y) Im(p1) = sin(delta)^2 f,
+  f = i . Ad(s_y) i,                                              (1)
+
+is gauge invariant before conditioning and neutral under electric center
+flips. Its expression on the pinned sheet uses this choice of frame.
+More generally write A(q)u=q u conjugate(q), including nonunit q. For
+|q|,|q'|<=1, the operator norm obeys ||A(q)-A(q')||<=2|q-q'|.
+Put M(t)=N^(-2)sum_x s_x(t) and g=i.A(M)i. Both f,g are bounded by 1.
+
+2. Extensive moment comparison without a loss proportional to T
+
+Denote by E0 and E_delta the periodic sheet laws. Fröhlich, Simon and
+Spencer prove full Gaussian domination of the ferromagnet in periodic
+rectangles (Theorem 2.1 of their 1976 paper). In the present convention,
+for any four-component source u with zero sum in each component,
+
+   E0 exp(<u,s>) <= exp(<u,(-Delta)^(-1)u>/(2 beta)).              (2)
+
+Here -Delta is the positive graph Laplacian, and the inverse is on its
+zero-mean complement. Apply their vector bond-source inequality with
+the minimum-norm discrete bond field of divergence u; its squared norm
+is the displayed inverse-Laplacian form. Original primary source:
+https://math.caltech.edu/SimonPapers/65.pdf .
+
+If the time-indexed vector Z is a linear function of s whose adjoint
+has zero-sum outputs, (2) bounds its linear exponential moments by those
+of a Gaussian with covariance Q, the corresponding compression of
+(-Delta)^(-1)/beta. Integrating (2) against an independent standard
+Gaussian (Hubbard--Stratonovich identity) gives, for 2b||Q||<=1/2,
+
+ log E0 exp(b sum_t |Z_t|^2) <= -log det(I-2b Q)/2 <= 2b Tr Q.
+
+The periodic density ratio of the pinned and flat measures is at most
+exp(2DT). Time-translation invariance and Jensen now give the uniform
+one-time bound
+
+       E_delta |Z_0|^2 <= 2 Tr Q/T + 2D/b.                        (3)
+
+This pays for the pin along the entire time axis while allowing T to
+go to infinity. We use two choices with very different values of b.
+
+For X_t=s_y(t)-M(t), the temporal Fourier eigenvalues of Q in each
+colour are
+
+     (beta N^2)^(-1) sum_(k!=0) 1/(D_s(k)+D_t(l)),
+
+with D_s(k)=sum_(j=1,2)(2-2cos k_j), D_t(l)=2-2cos l. The norm is
+O(log(2N)/beta), by summing 1/|k|^2 over the nonzero two-dimensional
+frequencies. The trace/T is O(1/beta). To see the latter, average over l
+first; the result is <=C/sqrt(D_s) since T sqrt(D_s)>=c at k!=0.
+This follows by summing 1/(D_s+c m^2/T^2) for |m|<=T/2 and including
+the zero term 1/(T D_s). The two-dimensional mean of 1/sqrt(D_s) is
+bounded. All bounds include the four components. Choose b=c beta/log(2N)
+to obtain from (3)
+
+       E_delta |s_y-M|^2 <= C/beta+C |delta| log(2N).              (4)
+
+For Y_t=M(t+1)-M(t) only k=0 contributes. Its temporal eigenvalues are
+1/(beta N^2) at l!=0 and zero at l=0, per component. In (3) choose
+b=c beta N^2 to get
+
+       E_delta |M(1)-M(0)|^2 <= C(1+beta |delta|)/(beta N^2).     (5)
+
+For fixed N,beta,delta these bounds pass to the stationary sheet
+by T->infinity through even lengths. Its one-step transfer K_delta
+has a strictly positive continuous kernel and is positive semidefinite:
+the kinetic factors exp(beta s.s') are Gram kernels, sandwiched with
+positive magnetic half-weights.
+
+3. A polynomial separation only for nontrivial global rotations
+
+Let K0 be the flat sheet transfer and lambda0 its Perron eigenvalue.
+Let P denote projection onto invariants of the common left SU(2)
+rotation of all spins in the slice. With J=beta N^2, there is an
+absolute c>0 such that
+
+   ||K0 restricted to (I-P)L^2|| <= (1-c/(1+J)) lambda0.          (6)
+
+No separation inside PL^2 is needed. To see (6), use slice coordinates
+r=s_y and v_x=s_y^(-1)s_x, v_y=1. Haar measure splits into dr times
+product Haar on v_(x!=y) and the flat magnetic half-weight w(v) is
+independent of r. For shape pair v,v', the kinetic factor as a function
+of r^(-1)r' is exp(beta Re(r^(-1)r' W)) for W=sum_x v'_x conjugate(v_x).
+The radial parameter t=beta |W| obeys t<=J. For W=0 only the trivial
+representation contributes. At t>0 this is a translate of the central
+one-orbit kernel exp(t Re q). Its Haar mass is 2 I_1(t)/t, and its
+normalized convolution multiplier on the representation of dimension
+j+1 is I_(j+1)(t)/I_1(t). Indeed with angular Haar density
+(2/pi)sin^2(theta), the character is sin((j+1)theta)/sin(theta);
+integrate and use I_j-I_(j+2)=2(j+1)I_(j+1)/t. Translating the kernel
+multiplies the representation matrix by a unitary.
+
+For j>=1 this ratio is <=I_2(t)/I_1(t). To justify the monotonicity
+in the integer order, I_(n+1)/I_n is the mean of u for the probability
+density proportional to exp(tu)(1-u^2)^(n-1/2) on [-1,1], n>=0.
+Differentiate the integral representation of t^(-n)I_n(t).
+The mean is less than 1. For n=1 its derivative in t is its strictly
+positive variance, so the largest ratio over 0<=t<=J occurs at J.
+Moreover 1-I_2(t)/I_1(t)>=c/(1+t). Indeed the density of 1-u is
+proportional to exp(-tv) sqrt(v(2-v)), 0<=v<=2. At t>=1 its
+normalizing integral is <=C t^(-3/2); restricting the first moment
+to [1/(2t),1/t] bounds its numerator below by c t^(-5/2).
+Use continuity for t<=1. For each nontrivial representation take
+norms of its coefficient vectors on the shape space. The translated
+matrix kernel is bounded by (1-c/(1+J)) times the nonnegative trivial-
+representation kernel there. Scalar operator norm domination gives
+(6) on each representation and hence on their orthogonal sum. The
+trivial kernel has norm lambda0 since the unique positive Perron
+vector of K0 is left invariant.
+
+Write K_delta = m K0 m, where e^(-D/2)<=m<=e^(D/2).
+Thus ||K_delta-K0||<=(e^D-1)lambda0. Its normalized positive Perron
+vector h_delta satisfies
+
+  c ||(I-P)h_delta||^2/(1+J) <=
+        1-<h_delta,K0 h_delta>/lambda0 <= 2(e^D-1).                (7)
+
+The upper bound uses both the operator difference and the change
+in top eigenvalue. If u=P h_delta/||P h_delta||, (7) gives
+||h_delta-u||<=C sqrt((1+J)(e^D-1)) whenever the right hand side
+is small. Under the stationary slice density u^2 the single spin s_y
+is exactly Haar, by invariance under the common left rotations. Then
+f=i.Ad(s_y)i has mean zero and second moment 1/3. For either f or f^2,
+the difference of the two slice expectations is at most 2||h_delta-u||
+by Cauchy--Schwarz. In particular for beta>=1 and beta^2 N^2 |delta|
+sufficiently small,
+
+  |E_delta f| + |Var_delta(f)-1/3| <= C sqrt(beta^2 N^2 |delta|). (8)
+
+Choosing |delta|=c0/(beta^2 N^2) with a sufficiently small universal
+c0>0 gives Var_delta(f)>=1/6. Choosing beta^2 N^2 |delta|->0 instead
+gives Var_delta(f)->1/3. These statements do not assume the possibly
+much smaller separation of the Perron eigenvalue from singlet modes.
+
+4. Low-band fraction for the original local polynomial
+
+Let L=K_delta/lambda_delta in stationarity and H=-a^(-1)log L, with
+h=h_delta. Let tildes center f,g under h^2. By (4) and the Lipschitz
+bound, ||(f_tilde-g_tilde)h||^2<=4 E_delta|s_y-M|^2.
+By (5) and the same Lipschitz bound,
+
+ <g_tilde h,(I-L)g_tilde h>
+    = E_delta |g(1)-g(0)|^2/2 <= C(1+beta |delta|)/(beta N^2).
+
+Set E_c=1/(a N^2 sqrt(beta)). The spectral projector above E_c obeys
+||1_(H>E_c) g_tilde h||^2 <= <g_tilde h,(I-L)g_tilde h>/(1-exp(-a E_c)).
+Add the f-g error by the squared triangle inequality. Divide by
+Var_delta(f), bounded below by (8). For 0<|delta|<=c0/(beta^2 N^2)
+this proves
+
+  ||1_(H>E_c) F_tilde h||^2 / ||F_tilde h||^2
+       <= C[beta^(-1/2)+|delta| log(2N)+beta^(-1)].               (9)
+
+The squared source norm is sin(delta)^4 Var_delta(f). With equality
+in the pin scale bound it is bounded above and below by numerical
+multiples of (beta^2 N^2)^(-4) for small c0 fixed. Centering removes
+the Perron vector, and spectator sheets factor in their Perron states.
+At fixed spatial period aN=P and beta,N->infinity, the physical
+threshold E_c tends to zero and the fraction in (9) tends to zero.
+
+The condition specifies every complementary link in a time-independent
+gauge frame. The conditional model and its local polynomial are both
+defined by the original Wilson action. Applying (9) to the homogeneous
+stationary Wilson measure would additionally require a physical source
+estimate through the integration over complementary histories.

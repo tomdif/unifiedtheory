@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonSparseSlabSigns
+
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.bridge_second
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.slab_exponents
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.short_kernel
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.moment_product
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.envelope_sum
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.product_marginal_error
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.likelihood_split
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.event_comparison
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.distinct_slot_order
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.expected_count
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.tail_count
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.scale_exact
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.scale_sharp
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.coverage_count
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.skip_prefix
+#print axioms UnifiedTheory.Audit.WilsonSparseSlabSigns.loss_threshold

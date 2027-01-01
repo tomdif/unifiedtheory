@@ -1,0 +1,240 @@
+Two disjoint separator records at the physical Wilson sewing test
+19 November 2026
+
+1. The matched test and the two records
+
+Use the homogeneous, periodic, gauge-projected SU(2) Wilson transfer K,
+at bare coupling b on a finite spatial torus. The time period is T=2L.
+All raw spatial cut measures are product probability Haar. On a matched
+physical rectangle let aT be fixed, b comparable to log(1/a), the spatial
+volume polynomial in 1/a, and use the microscopic reflection tilings
+of LocalWilsonActionDefectsAndTheTransferEnergy.txt section 14. The
+uniform four-port estimate invoked below is the analytical input in
+ConditionalReplicaExchangeAcrossGrowingWilsonTubes.txt sections 5-6.
+
+For any joint reading law p(X,Y), write r(p) for the Hellinger affinity
+of p(X,Y)p(X',Y') and p(X,Y')p(X',Y). This definition applies to
+continuous or discrete records with arbitrary marginals. If p has a
+density, the formula is the integral of the geometric mean of the two
+densities on the four reading spaces. For the original antipodal cuts
+X,Y at 0,L the density is K^L(x,y)^2/Z_T, Z_T=Tr K^T, whence
+
+                 r_cut = Z_(2T)/Z_T^2.                              (1)
+
+Equivalently 1-r_cut equals 1/(2 Z_T^2) times the squared L^2 norm
+of K^L(x,y)K^L(x',y')-K^L(x,y')K^L(x',y). This is the two-replica
+determinant after integration of both complementary arcs in the original
+theory. No infinite-period ground state occurs in (1).
+
+Take the disjoint packing of growing cubes of side R=floor(b^(1/1000))
+and fixed-width guards of the four-port result, with B tubes. For each
+cut retain the separator links ONLY in the interval of n steps to
+either side of that cut. In particular keep the original exterior cut
+links, the lateral links used to close anchored paths, and all exterior
+temporal links of the corresponding interval. Discard all tube ports,
+even those at the ends of the interval, from the reading. Denote the
+two records by S_0,S_L and let r_sep be r of their actual joint law.
+The two intervals are disjoint (2n<L). Their intervening bulk is
+integrated with its complete periodic Wilson weights. A fixed charging
+convention can assign magnetic half-actions to the adjacent steps.
+No time edge connecting the two intervals is recorded.
+
+Choose k=ceil(C_0 R log b), M=ceil(C_p b/log b), n=kM. For each fixed
+p>0 the choice of C_p below depends on p and the fixed volume-growth
+bound. Alternatively take M=ceil(b) to work for all fixed powers of a.
+The physical widths 2an of the records go to zero. For a packing
+leaving fixed-width guards on an aligned torus they use O(1/R) of
+the spatial links on each recorded slice. Width in fine time ticks
+does grow, so the number of recorded links need not be smaller than
+that on a single complete cut.
+
+2. Finite-period price and a local channel
+
+On each n-step side of one record and for each tube denote by E_min
+the minimum of the total action in its enlarged patch with the given
+exterior and free ports. All patches and exterior paths are those in
+the four-port result. A side is bad for this tube if E_min> M u/16,
+u=b^(-3/4). Otherwise its positive kernel H has log rectangle
+diameter at most
+
+       d_b=4[(C b^(-1/32))^(M/2)+2 exp(-c M b^(1/4))].             (2)
+
+The first term in (2) is needed. A single chunk's small bad-exterior
+probability is insufficient when there are exponentially many boxes
+in b. For the finite periodic law the probability that either side of
+a specified record is bad anywhere is bounded by
+
+                 p_b <= 2 B exp[-c M b^(1/4)].                     (3)
+
+Indeed the event for each side forces its actual patch action to
+exceed M u/16 on every completion. Use exponential Markov at strength
+alpha b for any admissible fixed alpha>0. In the original T-period
+chessboard proof of (23) in section 14 of the local-action note, only
+O_d(n R^3) microscopic cells per translate are marked. The disseminated
+homogeneous pressure ratio per site is at most C_d(1+log(2+b)/T) on
+the actual torus, before taking any infinite-period root. Standard
+cell boundary rounding changes the constant. The probability is at
+most exp[-alpha M b^(1/4)/16+C_d n R^3(1+log(2+b)/T)] per tube side.
+Here kR^3=O(R^4 log b)=o(b^(1/4)). A union bound gives (3).
+
+As auxiliary variables, now also condition on the four full spatial
+walls at the far ends of the two recorded intervals. The Wilson
+nearest-neighbor time law isolates the two central cuts. Within each
+interval the conditional density of the unobserved central cut ports
+factors over tubes. For each tube its factor, normalized on its Haar
+space, is
+
+                    H_-(w_-,x) H_+(x,w_+).                        (4)
+
+Here w_-,w_+ are the auxiliary ports. Include the actual half-actions
+of the central cut in the two factors. Its exterior variables are
+already determined by the record. Conditioning further on all fields
+outside the intervals yields precisely the same central law, since
+these additional fields communicate with the tube only through the
+four walls and the retained separator. Temporal gauge projections are
+the local temporal Haar integrations in H; one can also use raw port
+variables throughout. All densities are strictly positive at finite b.
+
+At a good record, change both auxiliary walls arbitrarily. In (4) the
+oscillation, over x, of the log density ratio is <=2d_b, by the two
+rectangle bounds. Its normalized log likelihood ratio lies in
+[-2d_b,2d_b]. For example, taking fixed reference ports in (4) defines
+a channel from just this local record to a complete central cut. Its
+product over tubes needs no data from the other record. The following
+affinity estimate keeps the per-tube product structure and compares
+arbitrary remote walls directly.
+
+3. The finite-period bound
+
+With the preceding definitions,
+
+       r_cut >= sech(d_b)^(4B) (r_sep-4p_b)_+.                     (5)
+
+In particular 1-r_cut <= 1-r_sep+4p_b+2B d_b^2. This controls the
+entire normalized two-replica determinant in (1), without multiplying
+an operator-norm error by a rank or dividing by the Wilson vacuum
+weight. For every fixed p>0 the last two errors are o(a^p), by choosing
+C_p sufficiently large. The bound applies directly to the physical
+rectangular entropy -log r_cut upon obtaining a positive lower bound
+for r_sep-4p_b. For instance a lower bound r_sep>=exp(-h_*) with strict
+room in h_* transfers the same fixed small-entropy seed, as in
+OneRectangularWilsonBoxUnderPartialSpatialEnlargement.txt.
+
+Proof. Form two independent original circles and augment each cut
+reading by its own local record. Exchange both the right record and
+its cut in the second wiring. Forgetting the records is a stochastic
+map taking these two laws to those defining r_cut; Hellinger affinity
+can only increase by Cauchy-Schwarz on each fiber. On the record
+spaces alone the affinity is exactly r_sep. Factor the joint densities
+as record density times conditional kernel. The affinity with augmented
+readings is the integral of the conditional affinity against the
+geometric mean of the original and rewired record laws.
+
+Condition on four particular good records and auxiliary walls in both
+wirings. The cut likelihoods on either side are products over four
+cuts and all their tubes by (4). At each particular cut and tube the
+same local record appears in both likelihoods; the auxiliary walls
+may be completely different. Two probability densities with log
+ratio bounded by 2d have affinity at least sech(d): pointwise the
+ratio of the geometric to the arithmetic mean is sech(log(p/q)/2).
+Consequently the conditional product affinity is >=sech(d_b)^(4B).
+The auxiliary walls in the two wirings have their true conditional
+distributions and may correlate even far-away tubes. Couple their
+two distributions independently, or by any joint law with these
+marginals. Joint concavity of affinity, by pointwise Cauchy-Schwarz,
+preserves the same lower bound for the mixtures. The union of the
+four bad-record events has mass <=4p_b in either wiring; its geometric
+mean mass is at most 4p_b by Cauchy-Schwarz. Integrating on the good
+set proves (5). Finally log cosh(d)<=d^2/2 gives the additive form.
+
+The same proof shows that augmenting the two disjoint records by both
+full central cuts changes THEIR swapped affinity by at most
+4p_b+2B d_b^2 in absolute value, since forgetting the cuts gives the
+other direction. Full halos containing all original links have not
+been introduced into this observable.
+
+4. What is still present in the separator
+
+The law in r_sep still contains actual slow correlations. For example,
+take any gauge-invariant indicator f of a retained spatial plaquette
+or loop in one guard at each antipodal cut, translated only in time.
+Write d=E[f(X)f(Y)]-(E f)^2. Projection of either original record to
+this bit commutes with the swap. By data processing r_sep<=r_bit.
+If p_ij is the symmetric two-by-two cut-bit law, then
+
+   1-r_bit=2(sqrt(p_00 p_11)-p_01)^2 >= 8 d^2,                    (6)
+
+because det(p)=d and sqrt(p_00 p_11)+p_01<=1/2. Moreover d>0 at
+every finite b>0 for any such f nonconstant on a set of positive
+Haar measure. With G the multiplication operator f-Ef on the physical
+gauge-invariant space, d=||K^(L/2) G K^(L/2)||_HS^2/Z_T. The finite
+Wilson transfer has dense range there: the kinetic convolution has
+strictly positive character multipliers on every spin and magnetic
+multiplication is boundedly invertible at fixed regulator. Hence a
+zero sandwiched G would force G=0. A sign of a rooted plaquette's real
+trace gives an explicit nonconstant example if that plaquette belongs
+entirely to the guard. There is no physical lower rate implicit in (6).
+
+The local tubes control the extra information in the two central cuts.
+They give no estimate forcing r_sep near one. All source correlations
+of retained-cut observables remain present, including planar Wilson
+loops fitting a guard plane of a regularly packed spatial torus. The
+true two-record law, at physical separation and with both complementary
+arcs integrated, is the remaining estimate. No mass gap follows here.
+
+5. A reverse comparison at the nearby shorter physical clock
+
+There is also an unconditional lower comparison for the separator
+affinity, even if the two records contain ALL original links in their
+two time windows. Write m=2n for the length of either window, r=L-m
+for the length of either intervening arc. Thus T=2r+2m. With the same
+spatial regulator and bare coupling, define R(s)=Z_(2s)/Z_s^2. Then
+
+    R(T-4n)^6 <= r_full_windows <= r_sep,
+    r_sep <= cosh(d_b)^(4B) R(T)+4p_b.                              (7)
+
+The first inequality uses only the positivity of the original transfer
+and its nonnegative spectrum. The second is data processing, and the
+third is (5). In particular no unbounded density of states or estimate
+on the absolute size of Z_T appears in the bracket. The factor six in
+the exponent is sufficient for preserving a vanishing entropy; (7)
+alone cannot turn a large entropy into the small-entropy seed.
+
+For the first inequality normalize by the true positive Perron pair
+lambda,h only inside the proof. Set pi=h^2 dx, ||h||_2=1,
+Q_s=Z_s/lambda^s, and let M_s be the normalized stationary Markov
+transfer on L^2(pi). Its kernel with respect to pi is
+
+         l_s(x,y)=K^s(x,y)/(lambda^s h(x)h(y)).
+
+Thus int l_s d(pi times pi)=1 and int l_s^2=Q_(2s). All powers of M
+have nonnegative spectrum. As a reference take two independent
+stationary path windows of width m. In temporal order call their
+endpoints (x,x') and (y',y). The two-window marginal of the original
+T-circle relative to this product reference has density
+
+                    l_r(x',y') l_r(y,x)/Q_T.
+
+Indeed the two missing arcs have exactly those kernels; the factors
+h at the four endpoints and all lambda powers agree. Interior paths
+in the windows have the same conditional laws in both descriptions.
+With the second stationary window read in reverse order, by
+reversibility the Hellinger overlap f with this product reference is
+
+  f = <sqrt(l_r),(M_m tensor M_m) sqrt(l_r)>_(pi times pi) / sqrt(Q_T)
+    >= (int sqrt(l_r))^2 / sqrt(Q_T)
+    >= Q_(2r)^(-1) Q_T^(-1/2).
+
+The first inequality projects to the unit constant using positivity
+of the tensor spectrum. The second follows from Holder applied to the
+integrals of l_r, sqrt(l_r) and l_r^2 with weights 2/3 and 1/3.
+For any joint probability density p, view its pointwise square root
+as a unit vector on the product of the two reading Hilbert spaces.
+Its squared Schmidt coefficients sum to one and the sum of their
+squares is r(p), by the four-cycle integral. Overlap f with any unit
+product vector therefore gives r(p)>=f^4. This applies to the
+independent reference path windows themselves. Thus r_full_windows
+>=Q_(2r)^(-4) Q_T^(-2). Since Q_T<=Q_(2r) and
+R(2r)=Q_(4r)/Q_(2r)^2<=1/Q_(2r), the first part of (7) follows.
+Both ends of (7) are quantities normalized by matched finite-period
+partition functions; no vacuum input has to be estimated to use them.

@@ -1,0 +1,136 @@
+How much of a physical mass threshold can exact Wilson heat data resolve?
+
+This note computes the largest spectral threshold compatible with a finite
+set of heat readings. It also estimates that quantity for the interacting
+Wilson pseudoscalar of FineZeroMomentumWilsonMagneticPseudoscalar.txt,
+assuming the Wilson comparison derived in section 6 there. The calculation
+uses the exact transfer of the given source. Compatibility alone gives an
+upper bound on that source's true threshold.
+
+1. An optimal test at an arbitrary clock
+
+Let G(t)=<v,exp(-tH)v>, H>=0, with v nonzero and vacuum subtracted.
+Choose a physical preparation time s>=0 with G(s) finite and positive,
+and a stride h>0. Put v_s=exp(-sH/2)v/sqrt(G(s)), X=1-exp(-hH).
+The data g_j=G(s+jh)/G(s), 0<=j<=2d+1, give the integral of every
+polynomial in x of degree <=2d+1 under the spectral probability of X
+in v_s, since g_j is the integral of (1-x)^j. Define
+
+           u_d = min_(deg P<=d, ||P(X)v_s||>0)
+                   <P(X)v_s,X P(X)v_s> / ||P(X)v_s||^2.          (1)
+
+This is the smallest generalized eigenvalue of the two moment matrices
+of x times a polynomial square and of the square alone. Null polynomials
+are quotiented out. Every compatible positive spectral measure has
+infimum of support at most u_d in the x variable. Equality is attained.
+
+Indeed, compress X orthogonally to span(v_s,Xv_s,...,X^d v_s) to get
+the symmetric matrix J. For i<=d, J^i v_s=X^i v_s. The degree-2i
+moment equals ||X^i v_s||^2 and the degree-(2i+1) moment equals
+<X^i v_s,X X^i v_s>. Both are unchanged on compression, including
+the last odd moment. The finite-dimensional spectral measure of J
+therefore gives the requested positive quadrature. Its smallest
+eigenvalue has positive mass since v_s is cyclic for J. For an
+ordinary heat transfer all its nodes are <1, since every nonzero
+vector in this finite subspace has strictly positive heat expectation.
+The largest compatible physical mass is exactly
+
+                         -log(1-u_d)/h.                            (2)
+
+These conclusions concern the sampled heat sequence of this source.
+Degrees increasing without bound recover its true threshold by density
+of polynomials on [0,1]. A uniform lower bound in (1) at all degrees
+would exclude a low-energy band. A positive value at a finite degree
+is consistent with spectral weight below it.
+
+2. Estimating (1) from an endpoint density
+
+Suppose a spectral probability has density w satisfying
+c x^14 <= w(x) <= C x^14 on [0,1/4] (with no endpoint atom).
+No regularity is required farther away. Uniformly in this class,
+
+                       c'/(d+1)^2 <= u_d <= C'/(d+1)^2.           (3)
+
+For the lower bound write M=sup_[0,1/4]|P|. Markov's polynomial
+inequality bounds the derivative there by 8d^2 M. There is an interval
+of length c/(d+1)^2 on which |P|>=M/2. Its x^14 integral is least
+when it starts at zero. Thus int |P|^2 >= c M^2/(d+1)^30, while
+the part of that integral over x<=epsilon/(d+1)^2 is at most
+C M^2 epsilon^15/(d+1)^30. With a fixed small epsilon, at least half
+the norm is farther out. Complex coefficients are allowed by rotating
+the value of P at a maximum to the real axis, or by the complex
+version of the same derivative bound.
+
+For the upper bound choose q=9 and n=1+floor(d/q). Write
+x=sin^2(theta/2) and
+
+       F_n(x)=[sin(n theta/2)/(n sin(theta/2))]^2,   F_n(0)=1.
+
+This is a degree n-1 polynomial, bounded by min(1,1/(n^2 x)).
+It is bounded below by a fixed positive number on [0,c/n^2].
+Use P=F_n^q. The squared norm is >=c n^-30. For the numerator,
+integrate x^15 min(1,(n^2 x)^(-18)) on [0,1/4] to get O(n^-32).
+The remaining part is O(n^-36) from total mass alone. This proves
+(3), with enlarged constants at small d. In particular for a fixed
+fine-clock reference with this endpoint, distinguishing a proposed
+threshold m from the gapless reference by exact moments requires,
+and suffices up to constants, d of order (hm)^(-1/2) when hm is small.
+The test at high degree can exclude an excessive proposed threshold.
+
+3. The interacting Wilson result at growing stride
+
+Use b, a, G_b and G_M as in section 6 of the companion pseudoscalar
+note: b is the large Wilson coupling parameter, a the fine spacing,
+G_b the true centered source heat per spatial volume in fine ticks,
+and G_M its three-color lattice Maxwell comparison. Fix 0<eta<1/240,
+put l=floor(b^eta), and take s=h=al. The relevant normalized moments
+are G_b(l(1+j))/G_b(l). Let d<=k_eta log b, with k_eta small.
+Since (2d+2)l<=b^(1/16) for large b, the companion absolute error
+O(b^(-1/16)) and G_M(l) asymptotic to c_lat l^-15 give the uniform
+normalized moment error
+
+        |G_b(l(1+j))/G_b(l) - G_M(l(1+j))/G_M(l)|
+                         <= C l^15 b^(-1/16),    j<=2d+1.          (4)
+
+The Maxwell one-tick energy e has density comparable to e^14 near
+zero. To see the density statement, set e=2 theta(k) in the Fourier
+integral of section 6. At k=r omega the smooth radial derivative of e
+is 2+O(r^2), uniformly in omega. The nonnegative angular weight is
+of order r^12 with strictly positive angular integral. The polar
+Jacobian contributes two further powers. For x=1-exp(-l e), the heat
+tilt exp(-l e) cancels the Jacobian factor (1-x)^(-1). The resulting
+density equals w_e(-log(1-x)/l)/(l G_M(l)). This is comparable to
+x^14 on [0,1/4] uniformly for large l.
+
+Here is why the error in (4) also controls the variational minimum.
+Write P in the z=1-x monomial basis and let A be the sum of the
+absolute coefficients. The errors in the integrals of |P|^2 and
+x|P|^2 are <=2 A^2 times the error in (4). On any fixed interior
+subinterval of [0,1/4] the reference density is bounded below.
+On that interval Markov's inequality gives
+sup |P| <= C(d+1) ||P||_ref. Expanding in Chebyshev polynomials on
+the same interval bounds A by C_1^(d+1) ||P||_ref: each Chebyshev
+coefficient is bounded by twice the supremum there, and the
+three-term recurrence bounds the monomial coefficient sum of each
+affinely rescaled basis polynomial exponentially in its degree.
+Since 1/16-15eta>0, one can choose k_eta so the two integral errors
+are o((d+1)^(-2)) ||P||_ref^2 uniformly in the stated range.
+The lower and upper variational bounds in (3) transfer to the exact
+normalized Wilson data. Consequently for d tending to infinity in
+this range,
+
+             largest compatible physical source threshold
+                             is of order 1/[a l (d+1)^2].          (5)
+
+Both bounds in (5) describe the optimum over positive measures with
+the specified exact Wilson moments. The upper bound also provides an
+actual Wilson trial state for (1). The scale in (5) still diverges in
+physical units as a goes to zero with b of order log(1/a). Thus this
+improvement in temporal resolution does not reach a fixed Wilson mass.
+The related construction in ExactShortWilsonMomentsAndThePositivePhysicalReference.txt
+addresses interpolation at unit stride and the heat at positive
+physical reference times for alternative transfers.
+
+The even and odd compression identities used in section 1 have been
+checked in UnifiedTheory/Clay/YangMills/WilsonTemporalMomentCompression.lean.
+The comparison and bounds in sections 2 and 3 are analytic arguments.

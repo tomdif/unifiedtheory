@@ -1,0 +1,463 @@
+THERMAL AMPLITUDES AND SOURCE INSERTIONS FOR THE SEPARATOR TRANSFER
+
+The continuum Yang--Mills mass gap remains open. This analytical result
+compares the original and separator thermal operators at the same
+spatial regulator and original physical period P. It transfers absolute
+spectral information, including purity, directly from the original
+isotropic periodic law. Small absolute error can hide eigenvalues of
+very small thermal weight.
+
+1. Lift the separator approximation to complete histories
+
+Use the equal, reflection-symmetric slabs of length L in
+TemporalConditionalInformationOfSpatialSeparators.txt. The number k
+of slabs in the whole time circle is divisible by four. Let K be the
+original one-fine-step Wilson transfer and K' the single-slab separator
+transfer. All powers below act on the SAME Hilbert space of full spatial
+slice coordinates with probability Haar. A gauge-projected operator can
+be taken to be zero on its orthogonal complement. Define raw partitions
+
+                    Z=Tr K^(kL),      Z'=Tr (K')^k.
+
+Keep every box spatial cut slice, every separator variable, and every
+original spacetime link. On this full variable space let P0 denote the
+original path measure. To lift the separator model, keep the original
+conditional law of each box's slab interiors given its two ports and
+all the separator data. The density of the resulting full law Q0 is
+obtained from the original raw Wilson density by multiplying by
+
+                 W=1_E product_(i,j) H'_ij(x_j,x_(j+1))/H_ij(x_j,x_(j+1)).
+
+Here E is the intersection of the local good-count events and H,H'
+are the positive box kernels, with the actual full slice ports as
+arguments. The events and factors have their original separator
+dependence. Integration inside each slab cancels its H denominator
+and yields the corresponding H'. The lifted partition is exactly Z',
+and integrating all interior and cut box data gives the previously
+constructed separator marginal. Each slab factor is reflection
+symmetric upon reversing its two endpoint arguments and exterior
+history. This reflection uses the two-direction good-count test.
+
+On E, exp(-D)<=W<=exp(D), where D is the previous summed diameter
+bound. Outside E, W=0. If b=P0(E^c), then
+
+        (1-b) exp(-D) <= Z'/Z <= (1-b) exp(D),
+        TV(P0,Q0) <= b + exp(2D)-1 =: delta_a .
+
+For each fixed R and fixed P, both b and D are o(a^p) for every p>0.
+These bounds on the full path laws precede any marginalization.
+The supports of the two laws can differ away from E.
+
+2. Antipodal square roots and trace norm
+
+Let x,y be two opposite full cut slices. Their original joint density
+with respect to dx dy is A(x,y)^2, where
+
+         A=K^(kL/2)/sqrt(Z),       A'=(K')^(k/2)/sqrt(Z').
+
+The primed law has endpoint density A'(x,y)^2. The equalities follow
+by integrating the two complementary identical half periods and using
+their reflected kernels. The pointwise kernels A,A' are nonnegative.
+They also define positive semidefinite self-adjoint operators, since
+k/2 is even and K' is self-adjoint. Both have HS norm one.
+The elementary Hellinger/TV inequality for their endpoint laws gives
+
+                 ||A-A'||_2 <= sqrt(2 delta_a) =: e_a,              (1)
+
+where ||.||_2 denotes Hilbert--Schmidt norm. This uses the positive
+square root of the ENDPOINT DENSITY pointwise. The operator square
+of A is separately the normalized full thermal operator
+
+          rho=A^2=K^(kL)/Z,        rho'=(A')^2=(K')^k/Z'.
+
+In particular both have trace one. Schatten Holder applied to
+rho-rho'=(A-A')A+A'(A-A') gives
+
+                 ||rho-rho'||_1 <= 2 e_a.                          (2)
+
+The original vacuum eigenvalue was not replaced by an auxiliary
+normalization in (1) or (2). The only normalizers are the two actual
+trace partitions. Divisibility by four ensures that eigenvalues of A'
+are the square roots of those of rho', even if the one-slab K' has
+negative eigenvalues.
+
+3. Complete marked source kernels and observables
+
+Let F be an original bounded, possibly complex source supported in a
+positive half between these cuts. It may contain interior temporal
+links, calibration coefficients and smearings. Denote its normalized
+inserted half kernels by A_F and A'_F, computed by inserting the SAME
+F in the original or lifted full path integral, respectively, and
+dividing by sqrt(Z) or sqrt(Z'). The primed insertion is a decorated
+slab integral when F uses internal fields. To use an observable of
+the separator variables alone one needs the separate source recovery
+in SpatialSeparatorRecoveryInThePhysicalSourceNorm.txt.
+
+For each x,y, let p and q be the joint densities of the cuts and the
+full positive-half interior path in the two normalized laws. View
+u=sqrt(p) and v=sqrt(q) as vectors on the common half-interior Haar
+fiber, without normalizing them there. At each pair of cuts,
+
+   A_F(x,y)=<u,F u>/||u||,         A'_F(x,y)=<v,F v>/||v||.
+
+Use value zero at a zero fiber. Indeed ||u||=A(x,y), the original
+inserted expectation given x,y is A_F(x,y)/A(x,y), and the same
+relations hold in the lift. If ||u||>=||v||>0, expand the difference
+of the two numerators and then of the reciprocal norms. This bounds
+the absolute difference by
+
+   ||F||_infty ||u-v|| [1+||v||/||u|| + ||v||/||u||]
+                       <=3||F||_infty ||u-v||.
+
+Interchanging u,v proves the other ordering, and zero fibers obey
+the same bound directly. Integrate the squared inequality over x,y.
+Hellinger contraction under marginalization gives
+
+                  ||A_F-A'_F||_2 <= 3 ||F||_infty e_a.              (3)
+
+The original polynomially bounded calibrated positive-time sources
+therefore transfer with error smaller than any mesh power at each
+fixed physical period. This proof pays the actual half-path and both
+actual boundary weights. It applies to finite sums, and to jointly
+inserted bounded functions F with their own complete dependencies.
+
+Uniformly bounded OS source norms then also transfer complete mixed
+Gram matrices by the HS inner product and Cauchy--Schwarz. With only
+polynomial suprema, the same absolute Gram accuracy follows by
+||A_F||_2<=||F||_infty and its primed counterpart. A source differing
+between laws needs its own comparison in addition to (3). The full
+path argument also allows any finite product of possibly shifted
+sources with its polynomial sup bound, at fixed P. Accuracy at this
+one physical period does not on its own give decay for arbitrarily
+long physical times.
+
+4. Replica moments, detectable energies and spectral subspaces
+
+For every integer j>=1,
+
+ |Tr rho^j-Tr (rho')^j|<=j ||rho-rho'||_1<=2j e_a.                 (4)
+
+Expand the difference of powers and bound the intervening operator
+norms by one. In particular at j=2 this compares the original relative
+two-cover partition Tr K^(2kL)/(Tr K^(kL))^2 and its paired separator
+analogue on the original isotropic probability estimate. No independent
+rarity calculation on the doubled torus is required for this ABSOLUTE
+bound. A logarithm or relative error requires a lower bound on the
+relevant moment, or an independent partition comparison on the cover.
+Equation (4) remains superpolynomial for polynomially many replicas
+in the sense j<=a^(-M) at fixed M. Von Neumann entropy and fractional
+moments below one are not controlled by this trace estimate uniformly
+in dimension.
+
+Let p_0>=p_1>=... be the thermal eigenvalues including multiplicities,
+and likewise p'_j. Min-max and (1) give
+
+              |sqrt(p_i)-sqrt(p'_i)|<=e_a for every i.               (5)
+
+The excitation energies above the true Perron level and above the
+paired separator Perron level are E_i=P^(-1)log(p_0/p_i) and the
+same formula with primes. Whenever sqrt(p_i)>e_a,
+
+       |E_i-E'_i| <= (4/P) e_a/[sqrt(p_i)-e_a].                    (6)
+
+In particular any given group of levels with p_i>=a^M for fixed M
+is resolved to all mesh powers. This is a sufficient detectability
+criterion, uniform in that group, not an a priori ground-weight
+estimate. At small p_i, closeness of absolute thermal eigenvalues
+need not imply energy accuracy.
+
+There is also a source-weighted band comparison without individual
+eigenvector choices. For a Borel window I in the spectrum of A, let
+I_d be its open d-neighborhood, d>0. In the eigenbases of A and A'
+the mixed matrix entry of their difference is the difference of the
+two eigenvalues times the eigenvector overlap. Summing its square
+over eigenvalues in I against primed eigenvalues outside I_d gives
+
+       ||1_(I_d complement)(A') 1_I(A)||_2 <= e_a/d.                (7)
+
+Account for the null spaces as well, by completing the bases. For
+any inserted amplitude B=A_F, B'=A'_F this implies
+
+ ||1_I(A) B||_2 <= ||1_I_d(A') B'||_2
+                      + ||B-B'||_2 + (e_a/d)||B||_2 .
+
+To see this write 1_I(A)B=1_I(A)1_I_d(A')B+
+1_I(A)1_(I_d complement)(A')B and use (7) on the second term.
+The statement with primes exchanged also holds. Right projections
+follow by taking adjoints. The window lies in the NORMALIZED
+thermal-amplitude spectrum. Resolving an absolute physical energy
+window additionally requires its conversion through sqrt(p_0).
+
+5. Sharp limitation when the ground thermal weight is small
+
+A finite-transfer example shows what fixed-period accuracy leaves
+undetermined even when a bounded source detects the affected mode in
+the true Perron vacuum. For a->0 take D=2 ceil(exp(1/a)/2) states
+and N=P/a integer time steps at fixed P>0. Let Pi project onto
+constants and e be the unit vector with coordinates +1/sqrt(D) on
+half the states and -1/sqrt(D) on the other half. Put r=exp(-a),
+s=exp(-a^2),
+
+        T0=Pi+r(I-Pi),      T1=T0+(s-r)|e><e|.
+
+Both are real symmetric, PSD, stochastic, and strictly positive
+entrywise for a in (0,1). Cross-group off-diagonal entries of T1
+are (1-s)/D. Both have constant diagonal d_i>=r and Perron vector
+phi=1/sqrt(D). Their physical excitation gaps in time units a are
+exactly 1 and a. At any fixed integer number j>=1 of replica periods,
+
+ Tr T1^(jN)/Tr T0^(jN) = 1 + (s^(jN)-r^(jN))/(1+(D-1)r^(jN))
+                        = 1 + O(exp(jP)/D).
+
+The relative j-replica purity ratio is this quantity divided by
+the j-th power of its value at j=1, so it too equals 1+O_(P,j)(1/D).
+These are relative estimates even when the common purity is tiny.
+
+Under either normalized full cyclic path law the total probability
+of paths visiting at least two distinct states is bounded by
+
+      1 - D d_i^N/(Tr T_i^N) <= 2/(D r^N) = 2 exp(P)/D,
+
+since D r^N <= Tr T_i^N <= D r^N + 2. Conditioned on being constant,
+both laws choose each one of D states with the same probability.
+They share that component with mass at least 1-2exp(P)/D, proving
+their full path TV distance is at most 2exp(P)/D. This shrinks faster
+than every power of the mesh for every arbitrarily large fixed P.
+
+The identical diagonal source F(x)=sqrt(D)e(x) takes values +1,-1,
+has zero vacuum mean, and obeys F phi=e. Its true vacuum autocorrelation
+at time t=na is <e,T0^n e>=exp(-t) or <e,T1^n e>=exp(-at).
+Thus it detects the differently gapped modes with full unit weight
+in the Perron states at every mesh, despite superpolynomial full path
+TV and relative partition accuracy on every fixed time cover. For
+each model, mesh-first fixed-P thermal histories concentrate on
+constant paths, under which the F autocorrelation is one. The limits
+of first extracting the Perron state and first removing the mesh can
+differ. The ground thermal weight is of size exp(P)/D for fixed P in
+this family. Positive kernel, reflection symmetry, bounded source and
+absolute or relative fixed-replica comparisons alone leave exactly
+this possibility open.
+
+The example establishes a limitation of the abstract comparison.
+The open Yang--Mills estimate is decay of the
+actual separator transfer in the physical source sector with the
+ordered volume limit, or an appropriate thermal bound that supplies
+that decay. The present calculations compare the two operators once
+such information is available.
+
+6. A sufficient entropy scale for transferring a gap on all time covers
+
+Work at a fixed base physical time P>0, with positive semidefinite
+trace-class transfers on that clock and a simple soft Perron level.
+Use the actual Perron normalization of each operator. Write Z_A(h)
+and Z_B(h) for the resulting actual and soft traces at time hP,
+S=log Z_B(1), and eps for the error on one base time. Assume for
+every positive integer h that
+
+           log Z_A(h) - log Z_B(h) <= h eps.                     (8)
+
+If the comparison is instead known one-sided between raw traces,
+0<=log Z_Araw(h)-log Z_Braw(h)<=h eps, division by h and h->infinity
+puts the raw Perron log ratio in [0,eps]. Subtracting h times that
+log ratio gives (8) and the lower bound -h eps. With an absolute
+two-sided raw comparison, 2 eps suffices for the centered error.
+
+Suppose the soft physical gap is at least m>0, common over regulators.
+Let Delta be the actual gap and interpret exp(-hP Delta)=0 if there
+is no positive excited eigenvalue. The largest actual excited term
+in its Perron-normalized trace and the sum of soft excited terms obey
+
+ exp(-hP Delta) <= Z_A(h)-1
+          <= exp(h eps)-1 + exp(h eps-(h-1)P m) [Z_B(1)-1].        (9)
+
+The last inequality uses the soft gap once for every power beyond
+the first. It requires multiplicity one at the soft Perron level.
+Let B_prec=log(1/eps)->infinity. If S=o(B_prec), choose any integers
+with max(1,S)<<h<<B_prec, for example by taking the ceiling of
+sqrt(B_prec max(1,S)). The first summand in (9) decays faster than
+exp(-c h) for each fixed c and the second is <=exp(-h P m+o(h)).
+It follows that liminf Delta>=m.
+
+For positivity a weaker bound suffices. If C=limsup S/B_prec is
+finite, set h=1+ceil((S+B_prec)/(Pm)). The two terms on the right
+of (9) sum to at most exp(-B_prec+O(log B_prec)). Consequently
+
+                     liminf Delta >= m/(1+C).                    (10)
+
+The constants and this limiting conclusion concern the fixed spatial
+physical volume of the comparison. Their subsequent uniformity in
+spatial volume and the connection with physical sources require the
+corresponding volume-limit estimates.
+
+An elementary Wilson estimate gives the following larger entropy
+scale. Take the raw one-step Wilson kernel K on a spatial torus with
+V=(physical side/a)^3 vertices, probability Haar, and weight exp(-beta
+S_Wilson) with nonnegative Wilson action. Its pointwise diagonal is
+at most one. The operator is positive semidefinite and trace class,
+so for any integer n>=1 and raw Perron value lambda,
+
+    Tr (K/lambda)^n <= Tr K/lambda <= 1/lambda.
+
+Use the constant unit test vector in the Rayleigh quotient. In its
+one-step two-boundary integral put every lower- and upper-cut link
+and every temporal link inside a geodesic identity cap of radius
+beta^(-1/2). SU(2) Haar gives each cap mass >=c beta^(-3/2) for
+large beta. Each one of O(V) Wilson plaquettes has action O(1/beta)
+there by the triangle inequality on the group. All endpoint and
+interior integration variables number O(V). It follows that
+
+      lambda >= <1,K1> >= exp[-C_0 V(1+log beta)],
+      log Z_A(1) <= C_0 V(1+log beta).                            (11)
+
+This estimate is unchanged by field-independent kernel normalizers
+when stated for the final Perron-normalized trace. An all-cover
+two-sided comparison transfers (11) to S up to eps. Its spatial
+cost V is of order a^(-3). In the stated fixed-R slab proof, the
+quantity beta*d tanh(beta*d/4)^(J/2-1) has log precision of order
+a^(-s+c_G d/2+o(1)), where J is of order a^(-s+o(1)), d>0 and
+s<1. Polynomial prefactors or squaring-rooting the error leave
+the mesh exponent of the log precision unchanged. Thus (11) is too
+large to certify (10) using that estimate. It is an upper bound,
+not a lower bound on the true thermal entropy cost.
+
+7. All-cover obstruction even with entrywise and quadratic-form order
+
+At a base physical tick P take dimension D>=3, constant projector Pi,
+fixed r=exp(-P m), s=exp(-P mu), 0<mu<m, and the coordinate vector
+v supported on the single state zero. Let
+
+     B=rI+(1-r)Pi,          A=B+(s-r)|v><v|.
+
+Both matrices are strictly positive entrywise and positive definite.
+A dominates B entrywise and as a quadratic form. B has simple top
+eigenvalue one and physical gap m. Besides r of multiplicity D-2,
+A has eigenvalues 1+d and s-d. Indeed its restriction to the state
+zero and the constant direction on the remaining states has trace
+1+s, and the determinant of I minus this restriction is
+-(1-r)(s-r)/D. Hence d(1-s+d)=(1-r)(s-r)/D, giving
+
+              0<d <= (1-r)(s-r)/[D(1-s)].
+
+By eigenvalue monotonicity the raw traces satisfy Tr A^h>=Tr B^h.
+For their Perron-normalized ratio Z_A(h)/Z_B(h), write w=mu/m
+and x=(D-1)r^h. Since Z_B(h)=1+x, the additional contribution is
+bounded above by s^h/Z_B(h)=(D-1)^(-w) x^w/(1+x)<=(D-1)^(-w).
+More explicitly Z_A(h)-Z_B(h)<=s^h, by bounding the second
+normalized eigenvalue of A by s and the other D-2 by r. Thus at
+EVERY positive integer h,
+
+     -h log(1+d) <= log[Z_A(h)/Z_B(h)] <= (D-1)^(-mu/m),
+     0 <= log[Tr A^h/Tr B^h] <= h log(1+d)+(D-1)^(-mu/m).        (12)
+
+For an explicit family take integer n->infinity, log(D-1)=n^2+o(1)
+(round D), mu=m/n, and eps=exp(-n). Then d=O(n exp(-n^2)), S is of
+order n^2 and the raw and centered log errors per cover are O(h eps)
+uniformly in h. The actual gap P^(-1) log[(1+d)/(s-d)] tends to zero.
+The proof of (12) includes arbitrary mesh-dependent cover lengths.
+Here the affected mode is concentrated in a single state. The
+obstruction concerns full unweighted excitation spectra. It remains
+compatible with a theorem using bounded physical sources in the
+actual stationary law and with the entropy criterion (10).
+
+8. Long rectangular spectral probes can pay the spatial entropy
+
+There is a way to recover each bounded physical excitation energy
+without improving the crude bound (11). Use straight rectangular
+time cylinders with the original fixed spatial regulator, and build
+a NEW separator single-slab transfer B_L at a much longer time L.
+The required input is that the rectangular Wilson good-block estimate
+is uniform in the time side with this spatial regulator. More exactly,
+on the rectangle used below each box has failure probability bounded
+by C exp(-c beta floor(L/m_0)), with fixed microscopic block m_0;
+reflection-compatible width and time divisibility must be respected.
+The rectangle furnishes a spectral probe of the spatial transfer, so
+its temporal circumference need not be the mesh-first physical source
+torus. The local transfer K measured by it is the same operator.
+
+Fix d>0 in the good-block estimate so kappa=c_G d/2<1. Take a fixed
+kappa' strictly between kappa and one and choose alpha>3+kappa'.
+Take L of order a^(-alpha), rounded to a suitable multiple of the
+microscopic tiling width, and use exactly four equal slabs around the
+time circle. Its physical period P_a=4aL grows. The elementary
+tanh contraction gives, at a typical box and for all small mesh,
+
+ beta*d tanh(beta*d/4)^(floor(J/2)-1) <= exp(-c L a^kappa'),
+
+where J is of order L/m_0 and beta=(c_G+o(1))log(1/a). The bad-box
+probability is even smaller. Summing over four slabs and O(a^(-3))
+boxes and taking a square root both preserve a bound exp(-c' L a^kappa')
+for the HS error (1), with a smaller constant c'>0. Equivalently one
+can use the strictly positive lower separator and (2)-(7) of
+PositiveSeparatorTransferDomination.txt. Its normalized half kernels
+have HS overlap at least sqrt(Z_lo/Z), which yields the same accuracy.
+
+Write S_A=log Tr (K/lambda)^(4L). By (11), S_A<=C V(1+log beta).
+The two inequalities in the exponent choice give simultaneously
+
+       S_A=o(L a^kappa'),        P_a=o(L a^kappa').                (13)
+
+For the first comparison alpha-kappa'>3 pays spatial entropy. For
+the second comparison a/a^kappa'->0 pays propagation of fixed physical
+energy. At every index whose original physical energy E_i<=E_max,
+
+     sqrt(p_i)=exp[-(S_A+P_a E_i)/2]
+              >=exp[-(S_A+P_a E_max)/2].
+
+The absolute error e_a<=exp(-c' L a^kappa') is now o(sqrt(p_i))
+uniformly on this entire band, with an exponentially small relative
+error. Formula (6) transfers its physical energies, including their
+ordered multiplicities, with uniform error tending to zero. For the
+reverse direction first apply (5) to the Perron level, obtaining
+sqrt(p'_0)>=sqrt(p_0)-e_a>=(1-o(1))sqrt(p_0). Every primed level
+E'_i<=E_max thus satisfies the same lower bound up to 1-o(1), and
+the argument with primes exchanged gives the converse. The spectral
+conclusion is
+
+     sup_{i : min(E_i,E'_i)<=E_max} |E_i-E'_i| -> 0.              (14)
+
+Here the primed energy belongs to the even-paired soft transfer,
+including any large-modulus eigenvalue of a single-slab transfer.
+The inferred physical time unit is the full P_a in (6). Equation
+(14) assumes the stated rectangular good-block estimate, but assumes
+no physical spectral gap on either side. It bypasses a separate
+subextensive entropy theorem on this new clock. It offers no decay
+bound on the remaining full separator as L grows. A uniform lower
+bound on that long-slab operator's first excitation, and appropriate
+infinite-volume control for the physical theory, would be needed to
+use this route for a continuum Yang--Mills mass gap.
+
+9. Deleting the box action only gives raw cone domination
+
+Under the raw Wilson normalization, all touching-box Boltzmann
+factors are at most one. The replacement H_lo<=H keeps that order.
+Therefore the full lowered slab kernel is bounded pointwise by the
+kernel obtained by deleting all box-touching plaquettes, integrating
+with probability Haar and keeping the exterior-only terms. The latter
+is lifted to the full slice with uniform box ports. This domination
+controls positive integrals and the unnormalized top eigenvalue.
+
+A local SU(2) calculation tests whether deleting the plaquettes
+also bounds the centered singular ratio. Two plaquettes share an
+integrated link u, with complementary retained products A,B.
+Orient the plaquettes using Re(g)=Re(g^-1), where Re is half trace.
+After omitting the common raw scalar exp(-2 beta) the Wilson integral
+over their shared link is
+
+ J(A,B)=int exp[beta Re(u A^-1)+beta Re(u B^-1)]du
+       =z(beta |A+B|),       z(x)=int_SU(2) exp(x Re u)du.
+
+Here |.| is the four-dimensional unit-quaternion chord norm before
+normalization. At A,B in {+I,-I}, diagonal entries are z(2 beta)
+and off-diagonal entries are one. Their rectangle ratio is
+z(2 beta)^2, whereas deleting those plaquettes leaves a constant
+kernel with rectangle ratio one. With retained boundary measures
+both Haar, J/z(beta)^2 is exactly the squared one-link convolution
+C_beta^2. Its centered spin-1/2 eigenratio is (I_2(beta)/I_1(beta))^2,
+strictly positive, and it also has nontrivial eigenvalues on class
+functions. The constant exterior kernel has centered norm zero. In
+the raw convention J exp(-2 beta)<=1 still holds pointwise throughout.
+The two-plaquette example exhibits a genuine Wilson-induced boundary
+coupling. It does not identify this piece with the whole actual
+four-dimensional separator. It excludes using deletion, positivity
+and Haar integration alone as a proof of centered spectral domination
+by an independent exterior transfer.

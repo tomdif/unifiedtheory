@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonEndpointPressure
+
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.transport_moment
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.square_balance
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.endpoint_pair
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.jump_exact
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.jump_budget
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.balance_sum
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.balance_budget
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.recurrence_corners
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.recurrence_ratio
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.overlap_estimate
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.point_estimate
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.scaling_bounds
+#print axioms UnifiedTheory.Audit.WilsonEndpointPressure.strong_margins

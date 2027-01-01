@@ -1,0 +1,329 @@
+Local energy moments in the physical Yang--Mills reconstruction
+
+18 November 2026. Assume the selected phase of the pinned ym-20261028
+construction. The following obstruction applies to an actual smeared
+stress trace of that phase. The entire sequence of even energy moments
+at time zero is compatible with an arbitrarily high false threshold as
+the support box shrinks. Keeping odd moments gives a determinate
+fixed-box test based on derivatives of a single Hermitian source at a
+time. No mass gap for the interacting Hamiltonian is deduced.
+
+1. What the real local estimate implies for all even moments
+
+Let O be inside |time|,|space|<r and let A be centered and Hermitian
+on the common physical word domain with all its letter tests in O.
+Here self-adjoint word means equality with the reversed adjoint word.
+No choice of self-adjoint extension for a field is needed. Write
+psi=A Omega and mu for its positive physical energy measure. Use the
+scale-correct light estimate and integrated energy bound of
+SwarmPhysicalDecayGraphCost.txt and FixedBoxWardEnergyAndComplexSourceCancellation.txt:
+
+  <B Omega,H B Omega> >= a_r ||B Omega||^2,
+  a_r=1/(24 sqrt(6) r),                                            (1)
+
+for every centered self-adjoint word polynomial B in the box. The
+adjoint is the reversed adjoint word. All derivatives of compact
+smooth word translates have finite Hilbert and energy norms; differentiating
+the translated word acts by iH on its vacuum vector, with either consistent
+translation sign. A real time derivative preserves self-adjointness and
+the closure of the support. In particular for every real polynomial P,
+P(H^2)psi is another self-adjoint source vector in the same box. The
+same holds for iH Q(H^2)psi with Q real. Apply (1) to these vectors.
+Energy Cauchy--Schwarz gives, in particular,
+
+  int (E^2-a_r^2) |P(E^2)|^2 dmu(E) >= 0.                         (2)
+
+Real and imaginary parts extend (2) to complex P. All these moments
+are finite. Passing to the measure sigma of x=E^2, (2) proves that
+there exists a positive finite measure sigma_F carried on [a_r^2,infty)
+such that int x^j d sigma_F = int x^j d sigma for EVERY integer j>=0.
+
+Here is the representation argument. Take the closure of the complex
+polynomials in L2(sigma), and on its dense polynomial domain consider
+multiplication by x. This is well-defined on vectors modulo zero norm,
+symmetric, and has lower bound a_r^2 by (2). Its Friedrichs
+self-adjoint extension has the same lower bound. The constant vector
+1 and its iterates x^j belong to the polynomial domain. By induction
+all powers of the extension applied to 1 are exactly x^j. Its spectral
+measure at 1 is sigma_F. This reasoning never identifies that extension
+with the physical operator on its full spectral space.
+
+2. The spurious threshold can exceed a genuine Wilson excitation
+
+The nonzero stress-trace ultraviolet two-point law ensures that the
+centered selected trace has a nonzero positive four-momentum measure
+away from the origin. Choose one bounded positive-energy window
+0<E<L in it with positive measure. Forward-cone support bounds |p|
+there. Real normalized smooth test functions in a sufficiently small
+box approximating a delta distribution have Fourier modulus bounded
+below, for example by 1/2, on this whole compact momentum set. Take
+A to be the trace smeared with one of these tests, subtracting the
+vacuum expectation. Its actual mu has mu((0,L))>0. Its positive-energy
+support is infinite: the scalar shell measure is continuous in spatial
+momentum and the test is nonzero on a set of positive shell measure.
+Choose r smaller still to get any desired a_r>L. This construction
+does not require the location of the true lower spectral edge.
+
+By section 1 the very same sequence int E^(2j)dmu, INCLUDING its
+zeroth moment, is realized by a positive energy measure supported on
+[a_r,infty) (push sigma_F forward by the square root). The physical
+measure itself gives positive weight below L. Thus the squared-energy
+Stieltjes moment problem for these actual compact probes is
+indeterminate, even if the physical theory ultimately has a nonzero
+mass. This concerns all orders simultaneously. It is different from
+the finite-sample phenomenon at shrinking physical times.
+
+3. Two ways the missing energy data can be recovered
+
+First keep the same source and choose any fixed physical t>0.
+For the push-forward sigma_t of exp(-tE)dmu the squared-energy
+moment problem is determinate. In fact int cosh(c sqrt(x))d sigma_t
+is finite for 0<c<t. Any other measure with the same x-moments
+has the same finite cosh integral by the nonnegative power series.
+The symmetric measures on the real line lifting x to +/-sqrt(x)
+then have an exponential moment and identical moments. Their
+characteristic functions are analytic in a common strip and agree
+near the origin by their Taylor series. Fourier uniqueness makes
+the measures equal. The same argument works whenever this cosh
+integrability holds, with any variable x on the nonnegative half-line.
+
+Let m_psi=inf supp mu and define
+  lambda_d(t)= inf_(deg P<=d)
+     int E^2 |P(E^2)|^2 exp(-tE)dmu / int |P(E^2)|^2 exp(-tE)dmu.  (3)
+Zero polynomials in the denominator are excluded. At each t>0,
+lambda_d(t) decreases to m_psi^2. A larger limit would, by the
+extension argument in section 1, produce another measure on a
+strictly higher half-line with identical sigma_t moments, contrary
+to uniqueness. At t=0 all lambda_d(0)>=a_r^2. At each fixed d
+continuity of the finite Gram matrices gives lambda_d(t)->lambda_d(0)
+as t decreases to zero, since the denominator is positive definite
+for the infinite-support mu above. Therefore for the real probes
+of section 2 the two iterated limits in (3) differ by at least
+a_r^2-m_psi^2>0. For m_psi<m'<a_r the smallest degree rejecting m'
+is finite at each t>0 and goes to infinity as t decreases to zero.
+There is a computable range of degrees that cannot reject it. Put
+L_d=sup int E^3|P(E^2)|^2 dmu / int |P(E^2)|^2 dmu at degree <=d.
+Since 0<=1-exp(-tE)<=tE, every such test accepts m' whenever
+t L_d<=a_r^2-(m')^2.
+
+A second repair works at time zero and keeps a compact localization box.
+Choose delta>0 less than the physical margin of the source in O.
+Use the real compact probability density f_delta of the sum of
+independent uniforms on [-c/j^2,c/j^2], j>=1, with c>0 chosen so
+that c sum j^(-2)<delta. Its Fourier transform is the infinite product
+of sinc(cE/j^2). All factors are bounded by one and each with
+j<=sqrt(c|E|/2) has modulus <=1/2. Thus
+
+ |hat f_delta(E)| <= 2^(-floor(sqrt(c|E|/2))).                       (4)
+
+The probability law is supported in [-delta,delta]; the integrability
+of every polynomial times the transform proves it has a smooth
+density. It is real and even. Average time translates of a centered
+Hermitian A with this weight. This smeared vector psi_delta has energy
+measure mu_delta=|hat f_delta|^2 mu and int exp(b sqrt(E)) dmu_delta
+is finite for some b>0. Its joint translates and derivatives can be
+approximated by finite real sums of translates in the enlarged fixed
+box, in every needed energy graph norm. Hence (1) applies to all
+self-adjoint derivative combinations below. Choose shrinking supports
+to make the averages approximate the original word vectors in Hilbert
+norm. In section 2 one can also choose delta small enough to retain
+nonzero physical weight on the prescribed bounded window.
+
+With x=E in the uniqueness argument above, the FULL sequence
+int E^j dmu_delta now determines mu_delta at time zero. At the same
+time its EVEN subsequence can still have the false threshold of
+section 2. No analytic compactly supported test function has been
+assumed. The square-root exponential Fourier decay in (4) suffices
+for the full Stieltjes problem in E.
+
+4. A single-source mixed derivative inequality sufficient for the full gap
+
+Fix r and 0<m<a_r. Start with every centered Hermitian local word
+polynomial in a smaller open box and the smoothing sequence (4) in
+the margin. In the following formulas mu=mu_delta for each such
+source. Define the three real quantities
+
+ U(P) = int (E-m) P(E^2)^2 dmu,
+ V(Q) = int (E-m) E^2 Q(E^2)^2 dmu,
+ W(P,Q) = int (E-m) E P(E^2) Q(E^2) dmu.                           (5)
+
+Both U and V are nonnegative already, by (1) on the Hermitian even
+derivatives and the i times odd-energy derivatives. The one missing
+inequality for this test is
+
+                     |W(P,Q)|^2 <= U(P) V(Q)                       (6)
+
+for each single smoothed source and all real polynomials P,Q.
+All its entries are physical energy moments of that same source.
+No independent pair of field preparations is needed for (5).
+These moments are derivatives of its physical heat autocorrelation
+at zero from the right, or vacuum forms of the time-translation
+derivatives on the common word domain.
+
+If (6) holds, decomposing an arbitrary real polynomial in E as
+P(E^2)+E Q(E^2) proves int (E-m) |p(E)|^2 dmu>=0. Conversely
+nonnegativity on all p gives (6) by polarization and the quadratic
+discriminant. The extension argument with multiplication by E gives
+a positive measure supported on [m,infty) with identical moments.
+By the determinacy from (4) this must be the physical mu itself.
+The centered Hermitian sources have dense COMPLEX span in the
+positive-energy space: apply the local Reeh--Schlieder argument
+from FixedBoxWardEnergyAndComplexSourceCancellation.txt, split each
+word into Hermitian real and imaginary parts, and let delta decrease.
+The bounded projection onto (0,m) therefore vanishes on the whole
+space. Conversely a physical mass gap >=m gives (6) directly.
+
+For the sources of section 2 smoothed as above, (6) necessarily fails
+for SOME finite polynomial pair at each proposed threshold strictly
+between the source's real lower edge and a_r. Otherwise determinacy
+would contradict its actual low-energy weight. The false threshold
+can pass every even-moment test and both diagonal derivative blocks
+nevertheless. The sign of (6) for a common positive m below the
+physical spectrum is the unresolved Yang--Mills input.
+
+5. A false mass gives exponentially accurate near-equality at all degrees
+
+For integer k>=0 insert the factor E^(2k) in every integral in (5);
+call the resulting entries U_k,V_k,W_k. A zero diagonal forces
+the weighted derivative vector to vanish by (1), hence W_k=0.
+Let K_k(m) be the supremum of |W_k|/sqrt(U_k V_k) over nonzero-diagonal
+such pairs, for one fixed smoothed Hermitian source. Multiplying the
+measure by E^(2k) preserves its positive energy support and still
+leaves an exponential moment of sqrt(E), with a smaller coefficient
+if necessary. Thus for each fixed k, K_k(m)<=1 implies a true
+threshold m in that source.
+
+Nonetheless the following bound holds for all such sources and every
+polynomial degree at every 0<m<a_r. Put z=m/a_r and
+eta_k=[m/(a_r-m)] z^(2k). Then
+
+   K_k(m) <= sqrt((1+eta_k)(1+eta_(k+1))) + sqrt(eta_k eta_(k+1))
+          <= 1 + 2 eta_k.                                          (7)
+
+Indeed for v=P(H^2)psi, every i^j H^j v is, up to a real sign,
+a Hermitian derivative vector in the box. By (1) and Cauchy--Schwarz
+||H^(j+1) v||>=a_r ||H^j v||; this iterates to all j. Write U_-
+for the positive magnitude of the E<m contribution to U_k. Then
+
+ U_- <= m^(2k+1) ||v||^2 <= m z^(2k) ||H^k v||^2 <= eta_k U_k.
+
+For V_- start at Q(H^2)psi and use k+1, giving V_-<=eta_(k+1)V_k.
+The positive E>=m contributions are U_k+U_- and V_k+V_-.
+Apply ordinary Cauchy--Schwarz on each of the two energy intervals
+and then the triangle inequality. This gives (7).
+
+For the actual source in section 2 with positive mass of mu below L,
+retain that weight after smoothing and take L<m<a_r. Now for EVERY k,
+
+                  1 < K_k(m) <= 1 + 2[m/(a_r-m)](m/a_r)^(2k).       (8)
+
+The strict left inequality follows from full moment determinacy and the
+false threshold. The right inequality holds even after optimizing over
+all finite degrees separately at every k. Thus convergence of these
+best coefficients to exactly one, even at a common exponential rate
+in derivative order, occurs at a provably false mass. A proof through
+(6) needs the non-strict sign at one fixed order or another estimate
+that survives undoing the E^(2k) weight. This example is in the
+selected interacting reconstruction. It uses localization, its nonzero
+stress signal and the translation spectrum; it assumes no answer to
+the physical mass-gap question.
+
+6. A bounded number of negative eigenvalues per source would suffice
+
+For one of the smoothed sources of section 4 let s_j=int E^j dmu(E).
+For each d>=0 form the real symmetric (d+1)-square matrix
+
+              M_d(m) = [s_(i+j+1) - m s_(i+j)]_(0<=i,j<=d).       (9)
+
+Let n_d count its strictly negative eigenvalues with multiplicity.
+These integers increase weakly with d by restriction of quadratic
+forms. They have the following exact continuum interpretation:
+
+              sup_d n_d = dim L2((0,m),mu).                       (10)
+
+To prove (10), ordinary polynomials in E are dense in L2((1+E)dmu).
+For if h is orthogonal to all of them, lift the finite complex measure
+conj(h)(1+E)dmu equally to +/-sqrt(E). Cauchy--Schwarz and (4) give
+the lift a finite exponential moment of |sqrt(E)| with a sufficiently
+small positive coefficient. Its even moments vanish by orthogonality
+and its odd moments vanish by symmetry. Its Fourier transform vanishes
+on a strip by analyticity and uniqueness, so the measure is zero.
+In this weighted Hilbert space the form is multiplication by the bounded
+function (E-m)/(1+E). Its negative index is the dimension in (10);
+the centered source has no vacuum atom. Approximating bases of arbitrary
+finite negative definite subspaces by polynomials preserves strict
+negativity of their finite Gram matrices. The reverse inequality follows
+by restriction. This proves (10) with no quantitative assumption about
+the conditioning of the matrices or the size of their eigenvalues.
+
+In the continuum relativistic phase positive energy has no atoms.
+Here is a proof that also covers massless shells and rest momenta.
+For a fixed E0>0, average the projection H=E0 over boosts parametrized
+by rapidity vectors in a small open ball about zero, with a smooth
+positive density. At each nonzero forward momentum p, the boosted energy
+E cosh|v| + (p_spatial.v) sinh|v|/|v| is a nonconstant real analytic
+function of v. A level set has three-dimensional Lebesgue measure zero.
+The zero four-momentum never hits E0. Fubini gives zero average for
+the expectation in each vector. As a function of the boost that
+expectation is continuous by strong continuity and covariance of
+the spectral projection. It is therefore zero at the identity. This
+argument concerns the continuum Hilbert space, after the regulator
+limits. An atom in invariant mass can still have continuous energy.
+
+Consequently (10) takes only two values, 0 or infinity. At one common
+0<m<a_r it suffices to establish, for EACH centered smoothed Hermitian
+source in the fixed box, a finite integer B_source with
+
+                     n_d(M_d(m)) <= B_source for all d.            (11)
+
+No common bound on the integers is required. By (10), (11) excludes
+all physical weight in (0,m) in that source. Source density from
+section 4 then excludes that interval for the whole Hamiltonian.
+A true gap gives (11) with all integers zero. Neither bounded word
+degree nor bounded matrix size suffices in place of (11).
+
+7. How large the negative directions can look after normalization
+
+Give complex even polynomials P(E^2) the squared norm U(P), with
+absolute squares in (5), and odd polynomials E Q(E^2) the squared
+norm V(Q). Quotient out zeros and complete, obtaining H_e and H_o.
+Polarization and (1) give positive definite norms on the quotients.
+Equation (7) extends to complex coefficients by applying the same
+sign split, with the real and imaginary parts separately in (1).
+The mixed form W therefore represents a bounded map C:H_o -> H_e.
+On the pair (P,Q) the full signed form has value
+
+       ||P+CQ||_e^2 + <Q,(I-C*C)Q>_o.                             (12)
+
+The bounded invertible substitution (P,Q) -> (P+CQ,Q) in (12) gives
+negative index dim Range 1_(1,infty)(|C|), |C|=(C*C)^(1/2).
+Finite-dimensional strict negativity can be approximated on the dense
+polynomial pairs. Since every polynomial in E splits into its even
+and odd parts, (9)--(10) give
+
+       dim Range 1_(1,infty)(|C|) = dim L2((0,m),mu).              (13)
+
+Even an exponentially summable upper bound for the singular-value
+excess is already available at false thresholds. Write x=E^2. In H_e
+and H_o restrict P and Q to the closures of x^ell times polynomials.
+Each has codimension at most ell by polynomial division. If Pi_e,Pi_o
+are their projections, C-Pi_e C Pi_o has rank at most 2 ell. The norm
+of Pi_e C Pi_o is at most K_(2 ell), since factoring out x^ell from
+both test polynomials inserts E^(4 ell) into all three forms. By (7),
+
+  dim Range 1_(1+2 eta_(2 ell),infty)(|C|) <= 2 ell,
+               eta_(2 ell)=m/(a_r-m) (m/a_r)^(4 ell).              (14)
+
+Indeed a subspace of greater dimension intersects the kernel of the
+rank correction. On that intersection C agrees with the compression.
+Thus (|C|-I)_+ is compact and trace class. Its (2 ell+1)-st eigenvalue,
+ordered decreasingly with zeros appended if needed, is at most
+2 eta_(2 ell). At each false threshold of section 2, (13) forces
+this compact operator to have INFINITE rank in the actual interacting
+phase. This explains the distinction between controlling precision
+and the integer in (11). The existing interacting estimates give (14)
+but supply no finite bound in (11) at a common positive physical m.
+
+LocalEnergyMomentBlocks.lean checks the finite two-block discriminant,
+mixed expansion, heat displacement and signed comparison algebra.
+The continuum moment, boost and operator arguments above are analytical.

@@ -1,0 +1,184 @@
+Two tests of the proposed Wilson mass-gap proof on yangmills.dev
+20 November 2026
+
+The posted derivation of a uniform physical decay rate fails two tests.
+The first concerns the configurations where its expansion is applied.
+The second concerns what a coupling estimate controls at late times.
+The references below identify the main papers and their corrections
+separately. Paper V is dated 9 April 2026. The author's index describes
+its proofs as inline and lists no Paper V companion. The posted
+Jaffe–Witten response refers back to the same results. This audit covers
+the cited arguments in those versions.
+https://yangmills.dev/
+https://yangmills.dev/papers/jaffe_witten_response.pdf#page=2
+
+1. The original small-field estimate and its replacement
+
+Paper II, Definition 2.1, imposes ||I-U_p|| <= p_k on EVERY plaquette
+in a block, with p_k = c_0 g_k² |log g_k|. Paper II.e, Definitions 3.2–3.3
+and Lemma 3.6, use the same criterion and claim that a single violation
+has probability at most exp(-c_LF beta), uniformly in the scale. Its
+companion identifies the shrinking exponent and the failure of this
+bound. Paper V explicitly acknowledges the problem in section 3.1.
+https://yangmills.dev/papers/paper_ii_balaban_extension.pdf#page=4
+https://yangmills.dev/papers/paper_iie_large_field.pdf#page=3
+https://yangmills.dev/papers/paper_iie_large_field_proofs.pdf#page=51
+https://yangmills.dev/papers/paper_v_hypothesis_discharge.pdf#page=3
+
+There is a direct check under the interacting four-dimensional Wilson
+law at the bare scale. Condition on all but one link of the plaquette.
+Its Haar density on SU(2) = S³ is proportional to exp(t h·q), with h a
+unit quaternion and 0 <= t <= 6 beta from the six incident staples.
+Integration on the cap of angular radius (1+t)^(-1/2) about h gives a
+normalizer >= c exp(t)(1+t)^(-3/2). The conditional density is therefore
+at most C(1+beta)^(3/2). The event ||I-U_p|| <= p is a translated or
+inverted cap of Haar volume <= C p³. With beta = 4/g_0² and p = p_0,
+its probability is O((log beta)^3 beta^(-3/2)). The probability of a
+violation tends to one. This calculation applies to an ordinary
+nondegenerate plaquette and is uniform in the surrounding links.
+
+Paper V, Definition 3.1 and Proposition 3.5, call a block small when
+its total unweighted plaquette action S_B is at most s_0 = 1/200.
+Lemma 3.3 claims inclusion in the previous small-field region for all
+sufficiently large k. Put one diagonal link with eigenvalues
+exp(±i/40) in the interior of a block and set all other links to I.
+The six nonidentity plaquettes give
+
+    S_B = 6(1-cos(1/40)) < 3/1600 < 1/200.
+    ||I-U_p|| = 2 sin(1/80) > 0.024 on each of the six faces.
+
+The inclusion fails for all sufficiently small p_k, in arbitrarily
+large blocks. Paper V also phrases the older criterion using an axial
+field amplitude. Even if this means the supremum of the link logarithms
+in some gauge, the same example applies. For skew-Hermitian A,
+||I-exp A|| <= ||A||, and telescoping the four unitary factors gives
+||I-U_p|| <= 4 sup_e ||I-U_e|| in every gauge. A supremum of size
+p_k < 0.006 is impossible. The small block average used in the proof
+permits action concentrated on one link. A fresh expansion valid on
+this larger region would require a separate estimate.
+https://yangmills.dev/papers/paper_v_hypothesis_discharge.pdf#page=4
+https://yangmills.dev/papers/paper_v_hypothesis_discharge.pdf#page=5
+
+2. The passage from running couplings to physical decay
+
+Paper III, Lemma 3.3, uses a relative comparison of connected
+two-point functions uniform in separation. The companion's Lemma 3.42,
+equation (378), again attributes this comparison to Paper II.e,
+Proposition 6.3. The proposition is a forest formula for log Xi.
+Proposition 6.4 bounds a derivative of log Xi with respect to one
+polymer activity. Neither statement bounds the relative change in a
+connected two-source correlator at every separation.
+https://yangmills.dev/papers/paper_iii_continuum_limit.pdf#page=5
+https://yangmills.dev/papers/paper_iii_continuum_limit_proofs.pdf#page=61
+https://yangmills.dev/papers/paper_iie_large_field.pdf#page=9
+
+If positive G and G' obey (1-eps)G <= G' <= (1+eps)G at all times,
+eps < 1, then log(G'/G) is bounded and their large-time decay exponents
+agree, whenever those limits exist in the same time units. The III
+companion correctly records this consequence. Its Corollary 3.61,
+which replaces the main paper's Corollary 3.4, bounds the tail sum of
+g_j^4 under a stated coupling recursion and compares that tail to a
+fixed finite-volume anchor. Using the anchor as a lower bound for the
+infinite-volume physical mass still requires a comparison of the actual
+correlators or spectral edges across volume and lattice spacing.
+https://yangmills.dev/papers/paper_iii_continuum_limit_proofs.pdf#page=64
+https://yangmills.dev/papers/paper_iii_continuum_limit_proofs.pdf#page=73
+
+Paper V, Lemma 3.9, invokes the original III Corollary 3.4 for the
+positive lower bound on m_k used in its large-field fluctuation bound.
+Paper II.a's covariance estimate applies to (D_A*D_A + m_k²)^(-1)
+with m_k supplied as a parameter. It gives no identification with a
+positive physical Wilson mass. Using the desired III mass bound to
+establish an upstream input to that same bound is circular. Paper V,
+Theorem 7.5, Step 3, invokes the superseded corollary again. Step 4
+cites a lower bound on the lattice correlator while claiming an upper
+bound on its continuum limit. For example adding a positive,
+more slowly decaying exponential preserves the lower bound.
+https://yangmills.dev/papers/paper_iia_covariance_decay.pdf#page=10
+https://yangmills.dev/papers/paper_v_hypothesis_discharge.pdf#page=7
+https://yangmills.dev/papers/paper_v_hypothesis_discharge.pdf#page=22
+
+A valid fixed-scale polymer estimate with two actual source insertions
+yields a one-sided decay bound in inverse physical block lengths.
+The III companion's Theorem 3.6 states the representation and activity
+assumptions and restores the factor 1/(L^k a). A positive physical
+lower edge still requires a bound that survives the continuum and
+volume limits in the relevant channels. The checks above identify
+failures in the cited attempts to supply it.
+https://yangmills.dev/papers/paper_iii_continuum_limit_proofs.pdf#page=37
+
+3. An exact homogeneous Wilson test for a separation-uniform comparison
+
+At any one nondegenerate fixed spatial torus, take the genuine homogeneous
+isotropic SU(2) Wilson transfer T_b on the gauge-invariant Haar Hilbert
+space. For every fixed c in (0,1), the set
+  {b>0 : c is a vacuum-normalized transfer eigenvalue}
+is locally finite. This includes arbitrarily weak bare coupling and does
+not assume an analytic labeling of the excited states.
+
+Indeed T_b is a holomorphic compact-operator family near every finite
+real b>=0. Its symmetric integral kernel is an integral over the temporal
+site gauges of an exponential of bounded plaquette scores linear in b,
+so its Taylor series converges in Hilbert-Schmidt norm. At b=0 it is the
+rank-one constant projection with normalized Haar. For real b>=0 its
+strictly positive kernel makes the Perron eigenvalue lambda_0(b)>0
+simple and isolated. The local Riesz projection and the simple eigenvalue
+are holomorphic in a complex neighborhood of each such point. Patch
+their real branches along the positive real axis. Thus
+  A_b=T_b/lambda_0(b)-Pi_Perron(b)
+is locally holomorphic and compact, and A_0=0. Apply the analytic
+Fredholm alternative to I-A_b/c on each of these neighborhoods. It is
+invertible near 0. The noninvertible points are isolated throughout
+the real interval: if a neighborhood had identically singular family,
+overlapping neighborhoods would propagate this alternative back to
+0. Equivalently one can eliminate the bounded complement of each
+finite spectral cluster by a Schur complement and use the identity
+theorem for its finite determinant. This proves the assertion.
+
+A nonconstant real plaquette source centered in the true Perron measure
+has strictly positive squared norm at each b>0. Its infinite-time
+vacuum heat on this cylinder has asymptotic nth-root rate c_f(b) in
+(0,1), which is an eigenvalue of A_b. For completeness the transfer
+has trivial kernel on the physical subspace at positive b. Before
+the positive magnetic sandwich, every finite-product Peter-Weyl
+coefficient of the temporal convolution is strictly positive (the
+one-link coefficients are proportional to positive I_j(b)); the gauge
+projection commutes with that convolution. Centering removes the
+Perron vector. Compactness means the highest eigenvalue with nonzero
+source overlap is attained and determines the root limit. No uniform
+overlap with the lowest nonvacuum energy is assumed.
+
+Fix ANY b_*>0 and its c=c_f(b_*). For every sufficiently close
+different b'>0, c_f(b') differs from c. In fact for that fixed c the
+previous discreteness allows a punctured neighborhood with no transfer
+eigenvalue c at all. Consequently
+  lim_(n->infty) (1/n) log[G_(b')(n)/G_(b_*)(n)]
+     = log[c_f(b')/c_f(b_*)] != 0.
+No finite upper AND positive lower constant can compare these original
+connected Wilson correlations at all long separations. This is a test
+of the proposed inference from small action perturbations in the SAME
+lattice units, even at fixed volume; it does not identify a homogeneous
+bare-coupling change with a specific RG counterterm.
+
+The test also works in prescribed physical clocks a(b) if a is positive
+real analytic along b>0 and bounded as b decreases to zero. For any
+physical rate m>0 use I-exp(m a(b)) A_b in the same argument. It is
+invertible at sufficiently small b by ||A_b||->0 and boundedness of
+a. Equal physical decay rates occur at most on a locally finite set
+of b for that m and that fixed spatial lattice. Rounding t/a(b) to
+fine ticks leaves the physical exponent unchanged. A clock defined
+only on a weak-coupling interval, or calibrated from the very eigenvalue
+being measured, must be treated separately. Taking a larger spatial
+volume to maintain a fixed physical size is another operation.
+
+The correctly scaled quantity for an RG comparison is the logarithm
+of the positive connected response PER UNIT PHYSICAL SEPARATION. If
+at two stages |log G'(t)-log G(t)|<=C+eta t for all sufficiently
+large t in a common physical clock, the physical edge rates differ
+by at most eta. Uniformity in t of the multiplicative ratio instead
+forces exact equality. A sum of stagewise eta's smaller than a true
+volume-uniform positive starting edge suffices to preserve positivity;
+a multiplicative lower bound m_(k+1)>=(1-epsilon_k)m_k with
+epsilon_k<1 and summable epsilon_k also suffices. The running coupling
+series alone supplies neither estimate. This is where an actual
+connected, source-dependent Wilson large-distance bound is required.

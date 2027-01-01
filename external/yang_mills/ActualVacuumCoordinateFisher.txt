@@ -1,0 +1,123 @@
+EXACT COORDINATE FISHER BOUND FOR THE ACTUAL WILSON VACUUM
+2026-11-16. Sixth swarm round, parent derivation.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+Let h>0 be the ACTUAL finite-volume Haar-L2-normalized Wilson vacuum,
+pi=h^2 Haar, w=exp(-beta S_sp/2), and r=h/w. For any fixed collection
+of Lie-algebra velocities a_e, let X_a generate the product right flow
+U_e(t)=U_e exp(t a_e), with ||a||^2=sum_e|a_e|^2. Then
+
+       ||X_a h||_L2(Haar)^2 <= (9/2) beta ||a||^2,
+       ||X_a log pi||_L2(pi)^2 <=18 beta ||a||^2.              (1)
+
+These are exact actual-vacuum bounds at finite beta and volume,
+with no Gaussian law, chamber cutoff, or vacuum perturbation series.
+For the coherent nine-direction flow a_(x,mu)=v_mu/n, N=n^3,
+
+       ||X_v h||^2 <=(9/2) beta n |v|^2.                     (2)
+
+This controls a coordinate derivative of the whole normalized vacuum.
+It is NOT the derivative of a separately normalized holonomy fiber
+vacuum, nor a statement that this right-translation flow preserves
+the gauge-invariant Hilbert sector.
+
+1. Exact positive mixture and a directional lower Hessian bound
+The actual Perron equation gives
+ r(U)=lambda0^(-1) integral C_beta(U,V)w(V)h(V)dV.
+Keeping the temporal gauges as integration variables, absorb all
+U-independent factors into a positive measure nu on unit quaternions
+s_e. Then
+
+                 r(U)=constant integral exp[beta sum_e q_e dot s_e]dnu(s).
+
+The s_e may be arbitrarily correlated. This formula does not assume
+that the measure nu is known or concentrated. Along the product flow,
+each linear quaternion coordinate satisfies q_e''=-|a_e|^2 q_e.
+Differentiating the log integral gives the EXACT identity
+
+ X_a^2 log r = beta E_t sum_e(q_e'' dot s_e)
+                  +beta^2 Var_t[sum_e(q_e' dot s_e)]
+              >=-beta ||a||^2.                              (3)
+
+The nonnegative covariance retains every cross-link correlation.
+Dropping it for a LOWER bound is legitimate; no upper covariance
+or clustering assumption is being made.
+
+2. Original spatial words and the same vacuum
+For each spatial plaquette, differentiating its original four-letter
+quaternion word along the product geodesic bounds the absolute second
+derivative by(sum_(e in p)|a_e|)^2. Therefore
+
+ S_sp'' <=4 sum_p sum_(e in p)|a_e|^2 <=16||a||^2,             (4)
+
+because a spatial edge belongs to four spatial plaquettes in three
+dimensions. Multiplicities are counted if the finite geometry needs
+them. The standard spatial tori used in this repo satisfy this count.
+Combining log h=-beta S_sp/2+log r with(3)--(4) yields
+
+                       X_a^2 log h >=-9beta||a||^2.           (5)
+
+3. Haar integration by parts turns curvature into a Fisher bound
+X_a is divergence-free for product Haar. The finite-volume h is smooth
+and strictly positive, so there is no boundary or singular-domain term.
+Integrating X_a[h^2 X_a log h] gives
+
+ 0=E_pi[X_a^2 log h]+2E_pi[(X_a log h)^2].                    (6)
+
+Equation(5) proves(1). Also E_pi X_a log pi=0 by integrating X_a h^2.
+No spectral-gap inequality, inverse generator, or actual-law Gaussian
+domination is used. The normalized coordinate family h_t=h composed
+with the product flow stays normalized by Haar invariance, so X_a h
+is genuinely its derivative, orthogonal to h.
+
+4. A physical inverse-form consequence for conditionally centered sources
+PhysicalBlockCorrelationBound.txt proves for A=I-P and a b-link block
+
+                    A >=c_B Q_B, c_B=sech^2(beta b)/2,
+ Q_B=I-E_B^pi.
+
+Consequently for ANY g with E_B g=0, the full inverse form obeys
+
+ <g,A^(-1)g> <=c_B^(-1)||g||^2.                              (7)
+
+Define this possibly unbounded inverse form by spectral calculus, or
+equivalently by sup_f[2Re<g,f>-<f,Af>]. Since<g,f>=<g,Q_B f>,
+the displayed form bound immediately makes that supremum at most
+||g||^2/c_B. This is the FULL inverse form, not a substitution of the
+compressed inverse. It remains valid even if the retained channel
+has arbitrarily slow spectrum. On the physical Hamiltonian H=-log(P)/a
+the order H>=A/a gives the corresponding inverse-form bound multiplied
+by a, on its appropriate physical domain.
+
+For a right flow SUPPORTED IN B, its actual probability score
+sigma_a=X_a log pi is exactly conditionally centered: integrate X_a pi
+over the compact B fiber at each fixed exterior. Equations(1),(7) give
+
+ <sigma_a,A^(-1)sigma_a>
+             <=36beta cosh^2(beta b)||a||^2.                 (8)
+
+The score sigma_a need not be gauge invariant; its gauge average can
+even vanish. Equation(8) is thus an actual coordinate-source estimate,
+not automatically a nontrivial physical excitation. Equation(7) DOES
+apply to gauge-invariant sources such as Q_B W_p, with W_p a real
+plaquette observable. Conditional expectation preserves that sector.
+
+For a full coherent flow, B would be all3N links, so using(8) would
+restore a bad exponential volume factor. Bound(2) alone has no such
+factor but supplies no inverse-form control on a retained slow source.
+Moreover A^(-1)g is not generally conditionally centered, so(7) cannot
+be iterated to control every inverse power or establish a mass gap.
+
+5. Independent verification and limits
+scripts/probe_yang_mills_actual_vacuum_fisher.py evaluates exact S3
+integrals for positive endpoint weights and positive mixtures of
+opposite temporal fields. It independently verifies(6), the mixture
+derivative formula and the resulting Fisher bound, including a
+two-peak mixture. It also checks the original full spatial word
+second-derivative bound against direct finite differences.
+
+The integral examples test the algebra; they are not claimed to be
+the unknown full Yang--Mills vacuum. The actual-vacuum theorem follows
+from its exact Perron representation, the original word bound, and
+compact Haar integration by parts. Full moving quotient-fiber sources
+still require their own normalizations, transport, and boundary terms.

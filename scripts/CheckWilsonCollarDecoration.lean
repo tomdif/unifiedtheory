@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonCollarDecoration
+
+#print axioms UnifiedTheory.Audit.WilsonCollarDecoration.ratio_on_collar
+#print axioms UnifiedTheory.Audit.WilsonCollarDecoration.restore_bound
+#print axioms UnifiedTheory.Audit.WilsonCollarDecoration.push_with_uniform
+#print axioms UnifiedTheory.Audit.WilsonCollarDecoration.minimum_loss
+#print axioms UnifiedTheory.Audit.WilsonCollarDecoration.simultaneous_trim
+#print axioms UnifiedTheory.Audit.WilsonCollarDecoration.pointwise_overlap
+#print axioms UnifiedTheory.Audit.WilsonCollarDecoration.density_sum
+#print axioms UnifiedTheory.Audit.WilsonCollarDecoration.min_to_affinity
+#print axioms UnifiedTheory.Audit.WilsonCollarDecoration.cost_return

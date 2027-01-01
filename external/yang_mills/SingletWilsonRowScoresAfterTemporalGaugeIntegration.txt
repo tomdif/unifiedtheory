@@ -1,0 +1,228 @@
+Singlet Wilson row scores after temporal gauge integration
+19 November 2026. Original stationary SU(2) Wilson transfer.
+
+1. A future observation that recovers a short-loop derivative
+
+Let X,V,W be three consecutive spatial cuts, M the true normalized
+Markov transfer and pi=h^2 dHaar its stationary probability. The original
+symmetric transfer is K=w C w, w=exp(-b S_sp/2); C is the central product
+kinetic convolution followed by integration of temporal site gauges.
+On gauge-invariant functions C acts as its product convolution. Retain
+the actual outgoing temporal links g between V and W as auxiliary data.
+The conditional law of (W,g) given V is independent of X. All tests below
+are gauge invariant, including under independent gauges on the three cuts.
+Thus these auxiliary future observations can test the Fisher information
+of the PHYSICAL one-cut output V without increasing that information.
+
+For a bounded-stencil closed spin polynomial F, let Gamma be its support
+graph. Let C_Gamma be the product of normalized SU(2) kinetic convolutions
+on that graph and Phi=C_Gamma^(-1)F. This inverse acts on the finite
+Peter-Weyl expansion; it preserves local gauge invariance. Its norm
+||Phi||_inf<=C_F uniformly for b>=1: every fixed spin multiplier is
+strictly positive, continuous in b and tends to one as b tends to infinity.
+The latter also follows directly as the normalized measure proportional
+to exp(b Re U) tends to identity. For a translated finite list of short
+words the same C_F works on every translate, independent of the volume.
+
+Let S_Gamma be the sum of all full spatial face prices at V whose
+plaquette contains an edge of Gamma, plus the outgoing temporal face
+price over every such edge from V to W. Count each face once. Put
+
+  Z_Gamma=exp[b(S_Gamma-2m)],    m=number of these faces <=5|Gamma|.
+
+Hence exp(-2bm)<=Z_Gamma<=1. In this notation Z_Gamma is a local path
+mark, not a partition function. For every starting cut X the EXACT
+normalized Wilson identity is
+
+             E_X[Z_Gamma Phi(V)] = F(X) E_X[Z_Gamma].              (1)
+
+More is true. Given every integration coordinate except the private
+V-edges of Gamma (including the incoming temporal links from X),
+T_Gamma=Z_Gamma[Phi(V)-F(X)] has conditional mean zero. To see this,
+keep the full three-cut path density including the Perron factor at W.
+The two neighboring magnetic halves at V make the full spatial action.
+Multiplication by Z_Gamma cancels precisely the V-dependent spatial
+and outgoing temporal terms for Gamma. Each private link in its integral
+now has just its incoming central kinetic density, centered at the
+corresponding gauge transform of X. Product integration yields F(X)
+times exactly the same scalar as the integral of one: F is gauge
+invariant and C_Gamma Phi=F. The conditional normalization is common
+to both sides before cancellation. This is an estimator in the original
+path law, without changing its transition or vacuum normalization.
+
+2. Fisher information of the genuinely integrated physical output
+
+For a tangent xi at X, let S_xi(V)=d_xi log p_X(V), where p_X is the
+original Doob row density on V after integrating ALL incoming temporal
+links and including w(V)h(V). At fixed cutoff this positive density is
+smooth and the score has mean zero. It is gauge invariant in V. When
+differentiating the full three-cut law the same S_xi(V) is its score
+if incoming temporal links are not observed; the future law given V
+has zero X derivative. Differentiating (1), with the subtraction
+F(X) frozen at its original value inside T_Gamma, gives
+
+        E_X[S_xi(V) T_Gamma] = E_X[Z_Gamma] d_xi F(X).             (2)
+
+One can replace T_Gamma here by its conditional expectation given V,
+which is a genuine singlet one-cut observable (designed at the test X).
+In particular the estimate concerns the score of the integrated
+observation, rather than the derivative of each of the six-face words
+while fixing both of its temporal transports.
+
+Consider a family of stencils with disjoint private edge sets, and no
+spatial face containing private edges from two different stencils.
+Then T_i and T_j are exactly orthogonal under the row at X. Indeed
+T_j is measurable without any private V-edge of i, and the conditional
+mean assertion under (1) applies. The tests remain orthogonal after
+joint stationary averaging over X; conditional projection onto V may
+only decrease their Gram matrix. As ||T_i||^2<=C_F^2 E_X Z_i after
+allowing for ||F_i||_inf, Bessel's inequality proves
+
+ E_X |S_xi(V)|^2 >= c sum_i E_X Z_i |d_xi F_i(X)|^2
+                  >= c exp(-2b max_i m_i) sum_i |d_xi F_i(X)|^2. (3)
+
+A bounded coloring handles overlapping stencils, losing at most the
+number of colors as a factor. No spatial-volume factor occurs. The
+inequality allows an arbitrary tangent chosen at X before V is drawn.
+It can be multiplied by any nonnegative weight depending on X and then
+integrated, including a normalized squared heat-prepared source.
+
+For a coordinate seam choose at either endpoint x,y of a crossing edge
+two fixed tangential plaquettes P,Q based there, without shared edges.
+Take the three based loops L=(P,Q,PQ) and the real matrix B whose columns
+are their imaginary quaternion parts. Its determinant has magnitude
+|Im P cross Im Q|^2. Read F_{e,ij}=Re(L_x^i V_e L_y^j V_e^-1) as a cut
+function; these contractible words have bounded support and are neutral
+under all electric center twists. Tangential edges are held fixed for
+a seam deformation, so their derivatives do not see any other seam
+edge. The real part is Re(L_x^i)Re(L_y^j)-Im(L_x^i) dot Ad(V_e)Im(L_y^j).
+Thus the sum of nine squared derivatives at X is the squared Frobenius
+norm of B_x^T (2[xi_e]_cross) Ad(X_e) B_y, up to sign, for the left
+Lie-algebra tangent xi_e. With kappa_x the least singular value of B_x,
+(3) yields
+
+ E_X |S_xi|^2 >= c exp(-C b) sum_(seam e=xy)
+                             kappa_x^2 kappa_y^2 |xi_e|^2.          (4)
+
+No random outgoing color frame is fixed to evaluate (4). Each kappa is
+positive almost surely at any finite regulator of nondegenerate size,
+by conditioning the two loops' private edges under Haar and absolute
+continuity of the Wilson cut law. Consequently the integrated physical
+row detects every nonzero seam tangent at almost every X. This includes
+the kernel of the differential of ALL elementary spatial face traces
+from SpatialTraceFibersAndTemporalWilsonResponse.txt. The quantitative
+weights in (4) can be small, and the test does not assign a positive
+cutoff-uniform lower bound to them in an arbitrary state.
+
+3. A true relative Dirichlet estimate for heat-prepared sources
+
+Now fix the central cut V and use the stationary joint path. For each
+of the separated stencils let
+
+  w_i(V)=E[Z_i|V],    A_i(V)=E[T_i|V]=w_i(V)[Phi_i(V)-M F_i(V)].
+
+The second equality uses stationarity, reversibility and conditional
+independence of X and (W,g) given V. All functions are evaluated on the
+original Wilson cut. A_i is centered. For any nonzero elementary
+spin-network F_i with C_Gamma F_i=c_i F_i, 0<c_i<1, A_i is nonzero:
+||Phi_i||_pi=c_i^-1||F_i||_pi>||M F_i||_pi and w_i is strictly positive.
+One example is a single fundamental plaquette trace; each of its four
+distinct links carries spin one-half. A general trace word in (4) may
+also be split into its finitely many spin sectors.
+
+For a record Y that does not observe ANY of the tested central private
+coordinates (more precisely Y is measurable without the private edges
+of each stencil), E[T_i|Y]=0. Also E[T_i|X]=0. Orthogonality of the T_i
+and Bessel's inequality give two simultaneous upper bounds for the
+observable overlap sum, for every true complex cut state f:
+
+ sum_i |<f,A_i>_pi|^2/||T_i||^2 <= E Var(f(V)|Y),
+ sum_i |<f,A_i>_pi|^2/||T_i||^2 <= ||f||_pi^2-||M f||_pi^2.     (5)
+
+Zero T_i may be omitted. The first test projects f(V) off its Y mean;
+the second tests f(V)-M f(X) on the true previous cut. Thus (5) is an
+action-specific lower frame for the innovation and the true kinetic
+Dirichlet form. For any nonzero A=sum a_i A_i from one separated
+family put D_a=sum |a_i|^2 ||T_i||^2. Its unmodified centered heat is
+G_A(s)=<A,exp(-sH) A>_pi, M=exp(-aH). Applying (5) to the true positive
+heat preparation f_s=exp(-sH)A gives, with its actual normalization,
+
+ E Var(f_s(V)|Y) / ||f_s||^2 >= G_A(s)^2/[D_a G_A(2s)].           (6)
+
+The same right-hand side lower-bounds the normalized one-step kinetic
+loss 1-G_A(2s+2a)/G_A(2s). The estimate is volume independent for the
+indicated exterior geometry and pricing of the coefficients. At each
+finite cutoff it is positive for these nonzero preparations.
+
+There is a quantitative limitation. As a positive form, (5) implies
+|A><A| <= D_a (I-M^2). Therefore
+
+ ||1_[0,E](H) A||^2 <= D_a(1-exp(-2aE)),
+ ||exp(-sH) A||^2 <= D_a sup_(x>=0) exp(-2sx)(1-exp(-2ax))
+                    <= D_a a/(e s), s>0.                          (7)
+
+All bounds apply to arbitrary signed linear combinations, even if
+the number of translated terms grows with the physical volume. In
+particular for bounded D_a, an entire array of these explicitly
+constructed temporal response witnesses loses its unrenormalized
+positive physical heat as the mesh is removed. Strict detection of all
+seam tangents and the relative identity (6) do not supply a positive
+common physical rate for a calibrated total family of low states. That
+would require lower control of the normalized overlaps in (5), or of
+the appropriate positive heat quotient in (6), at late physical times.
+
+4. A finite-displacement cost for the true spatial transition
+
+The same tests give an upper bound on the Hellinger affinity of the two
+fully integrated one-tick spatial output rows at ANY two starting cuts
+X,X'. Restrict to real F_i with uniformly bounded C_F as above. Define
+
+ delta_i=F_i(X)-F_i(X'),    m_i^0=(F_i(X)+F_i(X'))/2,
+ A=sum_i delta_i Z_i [Phi_i(V)-m_i^0],    z_0=exp(-2b max_i m_i),
+
+where m_i in z_0 counts faces, and the stencils are separated as in §2.
+This test uses only the physical future observations (V,W,g) and the two
+specified cut hypotheses. Condition further on all nonprivate integration
+variables, including the unobserved incoming temporal transports, leaving
+only the private V-edges of the family. Under either starting cut the
+private graph variables are conditionally independent across stencils:
+no Wilson face contains private edges in two stencils, and the remaining
+Perron factor depends only on W. Each term A_i of A depends on its own
+private graph and the conditioning data.
+
+Under the first hypothesis the conditional mean of A_i is
+delta_i^2 E[Z_i|rest]/2, by the conditional identity of §1. Under the
+second hypothesis the sign reverses. Also |A_i|<=C |delta_i|Z_i and
+E[A_i^2|rest]<=C delta_i^2 E[Z_i|rest] since 0<Z_i<=1. For fixed small
+lambda>0 depending only on the finite test list, Taylor's upper bound
+for exp on this bounded range yields
+
+ E_X[exp(-lambda A_i)|rest] <= exp[-c delta_i^2 E_X(Z_i|rest)]
+                              <= exp[-c z_0 delta_i^2],
+
+with the opposite exponent sign at X'. Multiply conditionally independent
+factors, then remove the conditioning separately in each hypothesis.
+The affinity obeys Cauchy--Schwarz with the factors exp(+-lambda A/2).
+Also the joint two-step affinity equals the one-step spatial affinity:
+the conditional law of (W,g) given V is common to both hypotheses and
+integrates to one. Thus
+
+  -log int sqrt(p_X(V) p_X'(V)) dV >= c z_0 sum_i delta_i^2.       (8)
+
+This has no spatial-area prefactor. If a fixed number of colors covers
+the family, take the color maximizing its sum to obtain (8) with the
+corresponding constant. In particular when X,X' agree off the seam,
+their two tangential frames agree at both endpoints of every crossing
+edge. The matrix of the nine finite differences in §2 is exactly minus
+B_x^T[Ad(X_e)-Ad(X'_e)]B_y. Therefore (8) also gives
+
+ -log Aff(P_X,P_X') >= c exp(-C b) sum_(seam e=xy)
+            kappa_x^2 kappa_y^2 ||Ad(X_e)-Ad(X'_e)||_F^2.         (9)
+
+The estimate is valid for two genuinely different neutral winding
+readings on the SAME spatial elementary-trace fiber, and vanishes on a
+pure center flip as required by these selected tests. Its explicit worst
+case price need not give a significant area exponent at fixed physical
+volume as b grows. Statistical distinction of the two starting cuts at
+one tick and decay of a centered state at late physical time are
+different assertions; only the former is proved by (8)-(9).

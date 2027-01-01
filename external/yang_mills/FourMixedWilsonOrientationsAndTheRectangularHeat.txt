@@ -1,0 +1,502 @@
+Four mixed Wilson orientations and the rectangular heat
+19 November 2026. Finite-lattice analytic result.
+
+1. Statement
+
+Use the SU(2) Wilson probability Haar integral with bare coefficient b
+on plaquette orientations 12 and 34 and coefficient k on 13,14,23,24.
+Take b>=1, 0<k<=k_0, with a sufficiently small absolute k_0.
+Choose L=ceil(C sqrt(1+b)) with sufficiently large absolute C. On a
+spatial torus with each side divisible by L and at least 8L, the actual
+positive gauge-invariant transfer in the remaining direction obeys
+
+          lambda_1/lambda_0 <= exp(-c_1/L).                           (1)
+
+The constant c_1>0 is independent of b,k and spatial volume. Either
+plane can include time. The sides being divisible by L suffice for a
+sequence of boxes at any fixed physical side. On a rectangle with time
+t and space N^3, t,N divisible by L and >=8L, let H_t be minus the log
+purity of the normalized t-tick transfer. The argument gives
+
+ 0 <= H_t = 2 log Z(t,N^3)-log Z(2t,N^3)
+          <= C_1 (t N^3/L^2) exp(-c_1 t/L).                         (2)
+
+In particular the rectangular seed holds at n ticks on (2n)^3 when
+n is taken at a fixed physical size on the running schedule b~log(1/a).
+This proves an interacting positive-width anisotropic result. Sending
+all six couplings to the same large b would require a different bound.
+Sections 2-5 first prove the claim for k<=c(1+b)^(-1/4). Section 6
+extends it to fixed k_0 by estimating the changes from flat pure
+plaquettes inside the actual sheet integral.
+
+2. A local positive representation of the two strong planes
+
+Write w_b(g)=exp[-b(1-Re g)] for a unit quaternion, z_b=int w_b dHaar,
+and K_A for the Ath convolution power of w_b/z_b on SU(2). In every
+12-sheet and 34-sheet tile the coordinate plane by LxL squares. Keep
+all fine links on their boundaries. For a disk of A=L^2 plaquettes
+with fixed boundary holonomy W, integration over its interior gives
+z_b^A K_A(W). This follows by gauge fixing a spanning tree with fixed
+boundary and successive convolution (equivalently by character
+orthogonality, propagating one representation through the disk).
+All interior conditional laws given the fixed boundary are normalized
+positive laws on finite products of compact groups. They can be sampled
+measurably using one independent uniform variable per disk. Copies of
+an identical disk and boundary use the same sampling function in local
+coordinates. Every boundary link is sampled independently from Haar in
+the product reference law, and is assigned to a single incident disk.
+
+The character series gives
+  sup |K_A-1| <= sum_(l>=1) (l+1)^2 [I_(l+1)(b)/I_1(b)]^A.
+Indeed |chi_(l/2)|<=l+1. The consecutive ratios I_(v+1)/I_v decrease
+with v>=1 by the modified Bessel Turan inequality; alternatively their
+integral ratios are means on [-1,1] and the successive symmetric
+reweighting by 1-x^2 decreases the mean at b>0, as the mean at fixed
+|x| is |x| tanh(b|x|). The first ratio I_2/I_1 is <=exp[-c_2/(1+b)]:
+it is strictly below one on compact b intervals and b(1-I_2/I_1)
+tends to 3/2 by the elementary S^3 radial Laplace integral. Thus the
+displayed sup, denoted by epsilon, is arbitrarily small uniformly for
+b>=1 by taking C sufficiently large. It costs one defect K_A(W)-1
+per disk to use this product reference. There are two disks per L^2
+four-volume on average. Overall scalar powers of z_b cancel in (2).
+
+3. Exact cancellation of small mixed sets
+
+Apply an independent Haar vertex gauge omega_x to the links of the
+34-planes alone. Their Haar measure and pure action are invariant.
+After averaging, expand each mixed plaquette as z_k(1+v_p) where
+v_p=w_k(U_p^omega)/z_k-1 and ||v_p||_infty<=C_3 k for 0<=k<=1.
+At any of the four corners, the mixed loop uses that omega or its
+inverse exactly once. Consequently integrating v_p in any one corner
+gives zero for every fixed setting of the other angles and all links.
+
+Group a chosen mixed-face subset by connected components for sharing
+a vertex. Vertex integrals over different components factor. A
+nonzero component S cannot contain a vertex belonging to only one of
+its faces. In particular s=|S|>=4 on the tori considered here. For
+three distinct faces the no-singleton rule would give <=6 vertices.
+Two distinct squares share at most an edge. If two share fewer than
+two vertices their union already exceeds six. If they share an edge,
+their union consists of two adjoining coplanar squares or a folded
+pair; the six vertices support no third distinct elementary square.
+This exhausts the cases on fine tori of sides >=5. The resulting
+function V_S=int prod_(p in S) v_p domega has norm <=(C_3 k)^s.
+The collection of distinct such S is subject only to vertex
+disjointness, because these are the maximal vertex-connected
+components of the chosen fine-face set. Scalars z_k cancel in (2).
+
+4. Counting dependencies on individual sheets
+
+Use the individual labeled disks as atoms for product integration:
+an atom carries its one seed and its owned boundary links. A mixed
+face reads four links in at most four disks on their specified fine
+transverse sheets. Include their immediate same-sheet neighbors to
+cover any boundary link the sampling function can read. A connected
+S of s faces thus reads <=C_4 s atoms. Include the disks incident to
+each of its vertices on both kinds of sheet as well, so that sharing
+a fine vertex always forces intersecting atom supports. A disk defect
+uses only a fixed number of neighboring same-sheet atoms. Each object
+has a nonempty support B of this kind. The union of the embedded
+fine disks in each B is connected by contacts at fine sites and has
+diameter <=C_5 L |B| in every direction, using lifted coordinates
+where the configuration is contractible. More generally a connected
+family admits fine-coordinate contact paths of length <=C_5 L times
+the sum of its support sizes, even on a torus.
+
+For a fixed atom, a fine face whose support includes it can be
+anchored at only O(L^2) sites: it must touch that disk or one of a
+bounded number of neighbors on its particular fine transverse sheet.
+The remaining s-1 faces of a connected S have <=C_6^s choices by
+the bounded fine adjacency degree and a tree walk. A specified atom
+also occurs in O(1) disk defects. Consequently for any fixed B_0>0,
+
+ sup_atom sum_(objects o containing the atom)
+    ||V_o|| exp(B_0 |B(o)|) <= C_7 epsilon + C_8 L^2 k^4,            (3)
+
+for k small, with constants depending only on B_0 and dimension.
+Here V_o is V_S or the disk defect. There is no grouping of all the
+transverse sheets in one four-dimensional block. Since L is of order
+sqrt(1+b), first choose C large to make the first term small, then
+c small to make the second small. This is the origin of the fourth
+root in the admissible mixed coupling.
+
+5. Cluster bound, temporal winding, and the spectrum
+
+Expand the finite products and group each allowed object family by
+intersection of its atom supports. Different components integrate
+independently in the product reference. The sum becomes a hard-core
+gas of connected families Gamma, with exclusion by intersecting
+supports. Its activity is the expectation of the product of its
+members, restricted to allowed internal vertex disjointness of the
+mixed S. Its absolute value is at most the product of member norms.
+Use the sum w(Gamma)=sum_(o in Gamma)|B(o)| to measure its size.
+
+For clarity, take B_0=4 in (3) and make its right side <=1/100.
+The sum over connected object families incident to one atom of their
+product norms times exp(2w) is <=1/100. To see this, root the family
+at an object through that atom and overcount by rooted intersection
+trees. With weight u_o=||V_o||exp(2|B(o)|), the rooted tree sum
+truncated in depth is bounded by u_o exp(sum_(o' touching o) T_o').
+The exponential counts unordered children, discarding disjointness
+restrictions only increases the bound. Inductively T_o<=u_o exp(|B(o)|)
+by (3). Sum over roots through the atom. Apply the abstract hard-core
+polymer convergence theorem to activities times exp(w), with test
+function w: the incompatible activity sum weighted by exp(2w) is
+<=|B(Gamma)|/100<=w(Gamma). The resulting absolutely convergent log
+expansion has sum of absolute terms incident to a specified atom,
+weighted by exp(sum_Gamma w(Gamma)), bounded by a universal constant.
+This last rooted bound follows by marking a polymer meeting the atom
+and using the pinned-cluster bound <=|z_Gamma| exp(2w(Gamma)).
+Primary reference: R. Kotecky and D. Preiss, Commun. Math. Phys. 103
+(1986), 491-498, https://doi.org/10.1007/BF01211762 .
+
+Use identical subdivisions on the t torus and its 2t temporal cover,
+including the same local sampling and ownership rules. Log clusters
+with total size smaller than c_1 t/L have two lifts to the double
+cover. Conversely every such cluster on the double cover descends
+without self-identification or a new dependency. Its time coordinates
+fit in a lifted interval of width <t/2 with the local disk collars,
+by the fine contact-path bound; spatial wraps need not be lifted.
+Rooting at an atom (dividing by the number of distinct support atoms)
+makes the factor of two valid also for translated copies and repeated
+polymers in the logarithm. Their coefficients cancel in H_t. The
+remaining anchored tail is <=C exp(-c_1 t/L) per atom by the weighted
+absolute bound. Counting the atoms on both tori gives (2).
+
+For the original positive trace-class transfer let p_0(t) be the
+largest probability in K^t/Tr K^t. Positivity of its spectrum gives
+exp(-H_t)=sum p_j(t)^2<=p_0(t). Thus each excited relative eigenvalue
+obeys (lambda_j/lambda_0)^t <= (1-p_0(t))/p_0(t) <= exp(H_t)-1.
+Take t-th roots and send t through multiples of L to infinity at
+fixed spatial volume. Equation (2) proves (1), including uniqueness
+of the leading eigenvalue. On a mesh with b~log(1/a) the corresponding
+energy lower bound c_1/(aL) diverges in this anisotropic region. An
+estimate for the pressure response or the normalized heat as k moves
+from this region to k=b is still required for homogeneous Yang--Mills.
+
+6. A mixed-coupling interval independent of the large plane coupling
+
+Keep L=ceil(C sqrt(1+b)) as before. First do the relative vertex
+gauge integral at FIXED pure-plane links U. Section 3 gives a fine
+hard-core gas with vertex exclusion, connected mixed-face objects S
+of at least four faces, and |V_S|<=(C_3 k)^|S|. Its logarithm has
+an absolutely convergent expansion in clusters Gamma. Write Phi_Gamma
+for each term, d for its total number of face occurrences including
+repetitions, and b_Gamma for the absolute Ursell combinatorial
+coefficient (including factorials) times (C_9 k)^d. C_9 is chosen
+to majorize the first two derivatives of each mixed factor as well
+as its value. Each Gamma is vertex-connected in the fine lattice.
+For any FIXED A_0 and polynomial power Q one has, for all small k,
+
+ sup_v sum_(Gamma touching fine vertex v)
+     exp(A_0 d) (1+d)^Q b_Gamma <= C(A_0,Q) k^4.                    (3a)
+
+Indeed the number of rooted face animals is exponential in their
+size. Apply the same hard-core theorem, now on fine vertices, at a
+sufficiently small auxiliary activity k_1, with exponential slack
+for the indicated weights. Every d is at least four, so scaling
+the majorant down from k_1 to k gives the factor (k/k_1)^4.
+One can use multisets with the multinomial factor already combined
+in the coefficient. All terms are real and the expansion equals the
+log of the original, strictly positive, gauge integral by continuity
+from zero. No pointwise monotonicity in k is used.
+
+For d<L/16 enclose the active links in each represented pure plane
+in a rectangular fine disk of diameter O(d), including any disconnected
+pieces in that plane in the rectangle. Pad by one plaquette if needed.
+There are O(d) planes and O(d^3) fine pure plaquettes in their union
+F_Gamma. Choose local lifts and boxes by the same translation rule on
+both covers. The term is separately gauge invariant in the two kinds
+of plane, at each fine site. Indeed an independent change in the 12
+and 34 links can be absorbed in the relative Haar gauges and a common
+gauge transformation inside each V_S. The property persists in their
+cluster products. Consequently, after a different tree gauge in each
+rectangle, we may compare all its active links to I. An axial tree
+sets one direction and a perpendicular edge line to I. Each remaining
+link is a product of at most O(d) plaquettes or conjugates/inverses
+of them. Its chord distance to I, and also its shortest round
+geodesic length to I, are <=C sqrt(d sum_(p in F_Gamma) s_p),
+where s_p=1-Re U_p. This bound works for all configurations.
+
+At the all-identity configuration the first derivative of Phi_Gamma
+is zero on each edge. The derivative covector on that edge is fixed
+by every adjoint rotation under constant conjugation in its plane.
+Connect each gauge-fixed link to I by a constant-speed shortest
+geodesic. Along this path a factor v_p and its first two derivatives
+are bounded by C k, C k H, C k H^2 respectively, where H is the
+maximum active link speed. Differentiation under its compact gauge
+integrals and the product rule on d occurrences give a second derivative
+bound d^2 b_Gamma H^2 after increasing C_9. Taylor's theorem yields
+
+ |Phi_Gamma(U)-Phi_Gamma(I)| <= a_Gamma sum_(p in F_Gamma) s_p,
+                    a_Gamma=C(1+d)^3 b_Gamma.                        (4a)
+
+The actual variables in this inequality are the original links. Gauge
+fixing is only used to prove it. Strip the constant Phi_Gamma(I) out
+of each short cluster. Their sum is exactly extensive and cancels
+between temporal covers: the clusters and evaluations at I are local
+and identical with their lifts for d<L/16.
+
+Split each difference in (4a) into terms f_(Gamma,p) by multiplying
+it by s_p divided by the sum on its right (the sum of the prices
+without a_Gamma). Take all pieces zero when the sum vanishes. Then
+|f_(Gamma,p)|<=a_Gamma s_p, and their sum is the exact difference.
+The pieces depend only on the original mixed support and the fine
+plaquettes of F_Gamma. Each plane rectangle meets only O(1) coarse
+disks since d<L/16. Include the local neighbors required for boundary
+sampling. The resulting atom support B_Gamma has size <=C(1+d).
+Include disks carrying each possible anchor p. The geometric span
+bound of section 4 continues to hold; the plane rectangles connect
+to the mixed-face support through the original active links.
+
+To avoid a power of the same random price being charged as several
+independent prices, group the short exponential factors by their
+fine pure plaquette p BEFORE expanding:
+
+   prod_p exp[sum_(Gamma with p in F_Gamma) f_(Gamma,p)].
+
+At each selected p choose one nonempty ordered list of length j>=1
+from this exponential series, with its 1/j! coefficient. This whole
+list is one object. Repetitions inside the list are allowed. Its
+absolute weight is bounded by s_p times
+
+                   (2^(j-1)/j!) prod_i a_(Gamma_i),                  (5a)
+
+because 0<=s_p<=2. Its support is the union of the list supports
+which all include p's disk. At most one such object is selected per p.
+For a long d>=L/16 cluster use instead the single object exp(Phi_Gamma)-1
+of sup norm <=2 b_Gamma, selected at most once. This uses (3a) at
+small k. It depends only on the original active links and O(d) atoms;
+it requires no planar filling. Keep the disk defects of section 2.
+
+For every set P of DISTINCT marked pure plaquettes the product
+reference satisfies, uniformly conditional on ALL Haar boundary links,
+
+             E[prod_(p in P) s_p | boundaries] <= (C_10/b)^|P|.      (6a)
+
+To prove it, multiply by exp[(b/2) sum_(p in P) s_p] and use the exact
+disk convolution formula. In each nonempty marked disk this changes
+b to b/2 at marked faces. Its normalized boundary convolution differs
+from 1 by <=epsilon since all Fourier ratios at the changed couplings
+are bounded by exp[-c l/(1+b)] as in section 2, using compact
+b/2>=1/2 as well. The original boundary kernel is >=1-epsilon.
+There is at most one such bounded ratio per marked face. Each marked
+face also incurs z_(b/2)/z_b<=C uniformly, from the S^3 radial
+integral z_b of the price weight. Distinct disks are independent
+given their boundaries. Finally s<=(2/b)exp(bs/2), applied once to
+each distinct marked p, proves (6a). This estimate retains the full
+conditional Wilson disk normalizers even when every face of a disk
+is marked.
+
+Consequently the integrated activity of any connected allowed family
+of these objects is bounded by the product of explicit individual
+majorants: use (5a) times C_10/b for a list, and the sup norms above
+for the long and disk objects. Indeed one first bounds all other
+factors pointwise, then applies (6a) to the distinct list anchors.
+All restrictions on repeated objects or repeated p are internal to
+a connected family: objects with the same p have intersecting atom
+support. Disjoint atom supports still integrate exactly independently
+under the product reference.
+
+Here are the rooted counting details for these majorants. For each
+fixed p the sum of a_Gamma exp(4|B_Gamma|) over short terms with
+p in F_Gamma is <=C k^4 by (3a). A touching fine vertex of Gamma
+is within O(d) of p; allowing this choice costs only a polynomial
+in d. For a fixed disk atom D, the corresponding sum over pairs
+(Gamma,p) whose atom support contains D is <=C L^2 k^4. Indeed a
+touching fine vertex must be within O(d) of D or one of its bounded
+number of immediate neighbors on its own fine plane; the number of
+fine vertices in this neighborhood is <=C L^2(1+d)^4. The choice of
+p costs another polynomial. Equation (3a) pays for all these powers.
+For a list through D distinguish one of its members meeting D and
+sum the others at its fixed anchor p. The exponential series in (5a)
+bounds their contribution by exp(C k^4). For long terms use the
+slack exp(A_0 d) in (3a), giving <=C L^2 k^4 exp(-c_3 L) through
+D after the atom-support exponential weight. It follows that (3)
+for the new objects and B_0=4 has right side at most
+
+   C_11 epsilon + C_12 (L^2/b) k^4 exp(C_13 k^4)
+                + C_14 L^2 exp(-c_3 L) k^4.                         (7a)
+
+Constants in the counting can be chosen independently of the previously
+fixed disk side prefactor C. First choose that prefactor for epsilon,
+then use L^2/b<=C' uniformly for b>=1 and choose k_0>0 so that (7a)
+is <=1/100. Section 5 now applies with these integrated activity
+majorants. All sums of fine activities and lists are absolutely
+dominated by the estimates just given, so their rearrangements can
+also be obtained by truncation and dominated convergence. This proves
+(1) and (2) for the whole interval 0<k<=k_0 uniformly in b>=1.
+
+7. Testing the same expansion on the homogeneous diagonal
+
+Take a single elementary 12 plaquette and extrude it one step in
+direction 3. Select its four mixed side faces in section 3. Set the
+pure links to I. The four transformed 3-links at its four corners
+are independent Haar spins: each uses a different pair of relative
+vertex gauges. A side factor is the centered convolution kernel
+w_k(Y_i Y_(i+1)^(-1))/z_k-1 between successive corner spins. Thus
+the activity of this ONE allowed object at flat pure links is exactly
+
+   V_square(I) = K_4(I)-1
+               = sum_(l>=1) (l+1)^2 [I_(l+1)(k)/I_1(k)]^4.          (8a)
+
+This divergence is an obstruction to the microscopic absolute expansion
+at k=b large. Even the l=1 summand tends to four. If the upper pure cap
+has identity holonomy and the lower cap holonomy is Q, the activity
+is instead K_4(Q)-1: gauge the upper links to I along the loop and
+successively absorb the lower links into the four independent Haar
+corner spins. The last kernel acquires the holonomy Q (or its inverse,
+which has the same class-function value). In the product of four
+centered convolutions (C-P)^4=C^4-P for the Haar projection P.
+
+For Q=exp(X/sqrt(k)), X a fixed imaginary quaternion in the unit-speed
+round metric, the exact asymptotic is
+
+  (K_4(Q)-1)/(K_4(I)-1) --> exp(-|X|^2/8).
+
+In normal coordinates sqrt(k) log U the one-step density converges
+to the standard Gaussian in three dimensions. For the four-fold
+density, integrate the first three steps in the convolution and
+evaluate the last kernel at their inverse product times Q. Its
+normal-coordinate argument tends to X minus the sum of the first
+three coordinates. For dominance use 1-cos(theta)>=2 theta^2/pi^2
+in the first three factors, the bounded exponential in the last, and
+the bounded normal-coordinate Haar Jacobian. The normalized limit
+density is the Gaussian of covariance 4I. In particular K_4(I) is
+asymptotic to 2 pi^2 k^(3/2)/(8 pi)^(3/2), so subtracting one does
+not change the ratio. At k=b the lower cap price is O(1/b), yet for
+nonzero X the fractional change of this activity stays nonzero.
+The problem persists after dividing that local weight by its flat
+value. This tests the attempted continuation on original SU(2) link
+configurations; it gives no counterexample to an isotropic mass gap.
+
+Simple stretching of coordinate spacings cannot identify these
+couplings with an isotropic continuum kinetic term: the three products
+of complementary plaquette coefficients are equal for a discretization
+obtained from four coordinate spacings, whereas here they are b^2,
+k^2 and k^2. A proof on the homogeneous line still needs control
+of the interacting relative gauge integral when such four-face
+terms have order-one relative variations.
+
+8. A test of a coordinate rescaling that does have equal products
+
+As a separate deformation, put b on all three temporal orientations
+and k on all three spatial ones. Here the complementary products
+are all bk. The coefficient after classical coordinate rescaling is
+sqrt(bk); reaching a weak effective coupling needs bk to grow. The
+ordinary Wilson transfer directly measures the cost of starting in
+this direction. On any fixed spatial N^3 with N>=4, let F_p=Re U_p
+for a fixed spatial plaquette. In the unique transfer vacuum,
+
+  (d/dk) E_(b,k) F_p |_(k=0) = (1+r)/(4(1-r)) ~ b/12,
+                 r=[I_2(b)/I_1(b)]^4.                                (9a)
+
+Indeed at k=0 the normalized transfer C is the product of temporal
+single-link convolutions restricted to invariant states. Its Perron
+vector is 1, its slice law is Haar, and C F_p=r F_p since each of four
+distinct links is in the fundamental representation. F_p is centered
+and its squared norm is 1/4. Different positive-orientation spatial
+plaquettes are orthogonal by integration in an unpaired link. Write
+V=sum_q F_q; omit additive constants in the action, which cancel in
+the vacuum. The k-transfer is exp(kV/2) C exp(kV/2). Its derivative
+on 1 at zero is (1+r)V/2. At fixed finite N and b the positive compact
+operator has simple isolated leading eigenvalue; differentiate the
+normalized real Perron vector orthogonally to 1. Its derivative
+is (1+r)V/[2(1-r)]. Pairing both vector derivatives with F_p proves
+(9a). The stated asymptotic follows from 1-I_2/I_1 ~ 3/(2b).
+
+Thus even this first response grows with the large temporal coupling
+on every spatial volume. A comparison with a b-independent linear
+error in the bare spatial coupling already fails for one local
+plaquette in the vacuum. Equation (9a) leaves open a nonlinear
+comparison on the rescaled variable bk and a physical-time gap in
+its large-bk regime.
+
+9. Exact summation of a positive density of full-strength tubes
+
+The single large term in (8a) can be summed at its full coupling on a
+specified periodic family, including its dependence on both pure caps.
+Work on tori of sides divisible by four. Keep every 12 and 34 plaquette
+at b. Partition the transverse 34 coordinates into disjoint 2x2 groups
+of 12-sheets. In each group place tubes rooted on 12-plaquettes whose
+two base coordinates x1,x2 are even. For x1=0 mod 4, pair the sheets
+in direction +3 from even x3, at both values of x4. For x1=2 mod 4,
+pair in direction +4 from even x4, at both values of x3. Put b on
+all four mixed side faces of each tube and zero on the remaining
+mixed faces. Every tube's eight vertices are disjoint from those of
+other tubes. Each of the four mixed orientations has exactly one
+eighth of its plaquettes at b, including when b tends to infinity.
+
+For each tube integrate the relative gauges as in section 7, now for
+the FULL normalized side weights. Write Q,Q' for its two 12 cap
+holonomies. The answer is the positive function
+
+       L_b(Q,Q')=sum_(l>=0) c_l(b)^4 chi_l(Q) chi_l(Q'),
+       c_l=I_(l+1)/I_1,       chi_l the spin l/2 character.           (10a)
+
+One derivation keeps the four distinct transverse link variables as
+independent Haar corner spins. Transport them around the side loop.
+At the final corner average K_4(Q Y Q'^(-1)Y^(-1)) over Haar Y;
+Schur orthogonality gives (10a). It also proves positivity directly
+from the original four positive factors. In particular all 34 links
+disappear from this extra weight. Vertex disjointness gives a product
+of these factors exactly, with the omitted scalar z_b per hot face.
+
+An entire transverse group of four 12-sheets is now a two-dimensional
+lattice gauge integral for SU(2)^4. At a hot cap position its four
+pure face weights are multiplied by L_b on each of the two chosen
+pairs of group factors. This gives a central positive density on the
+product group; normalize its Haar integral locally, retaining the
+scalar. At the other three quarters of 12 positions the central
+probability is just the product of the four original normalized
+one-face weights. The 34 sheets keep their ordinary pure Wilson law.
+All different sheet groups and the 34 sheets now integrate independently.
+
+For a two-dimensional torus with central face densities, the
+partition divided by its face scalars is sum_rep prod_p c_rep(p),
+by the same character integration as for the disks, with dimension
+power zero at genus one. At a hot position the absolute value of
+any normalized coefficient is <=1 by unitary averaging. At an
+ordinary position it is <=exp[-c sum_i l_i/(1+b)] for labels
+(l_1,...,l_4) of SU(2)^4. Thus if A is the 12 area the sum of the
+absolute nontrivial terms in that group is <=C exp[-c A/(1+b)] for
+A/(1+b) large, by summing four geometric series. The corresponding
+34-sheet estimate uses its 34 area. The scalar factors are exactly
+extensive on rectangles covering the chosen period. There are O(n^2)
+groups and 34-sheets on any of the bounded-aspect rectangles here.
+In particular, for n divisible by four with n^2/(1+b) large,
+
+ |2 log Z(n,(2n)^3)-log Z(2n,(2n)^3)|
+                  <=C n^2 exp[-c n^2/(1+b)].                        (11a)
+
+This establishes the rectangular estimate with a positive density of
+full-strength terms of the very type that made the absolute fine
+expansion fail. It uses the stated periodic pattern with zero mixed
+couplings elsewhere and makes no identification of that pattern's
+transfer with the homogeneous isotropic transfer.
+
+In fact a forest of transverse bonds can share vertices. At each of
+the four horizontal corners the independent site gauges on that
+forest transform its bond variables to independent Haar spins,
+conditional on the original bonds. Integrate children successively
+toward a root, or use the root gauge and the transformed bonds as
+triangular product Haar coordinates. Different even-even cap squares
+have disjoint corners. Thus one may use all bonds of any transverse
+spanning tree in each KxK transverse group at a marked cap for fixed
+K, obtaining a central probability on SU(2)^(K^2) at that cap. Use
+the tree and its 90-degree rotation equally often at the marked caps
+to balance both transverse orientations. With the pattern periods
+dividing the torus, each mixed orientation is hot on the fraction
+(1-1/K^2)/4 of its faces. The ordinary three quarters of the caps
+still give an exponentially small trace remainder, with constants
+depending on K, by the same product-group sum. Transverse cycles
+are different: the product of the transformed bonds on a cycle is
+conjugate to the original cycle holonomy and cannot have the independent
+Haar bond law. The homogeneous lattice contains these constraints at
+every horizontal site. In fact this forest saturates the independence
+count for such tubes: at each horizontal vertex at most K^2-1 edge
+differences in a connected KxK transverse tile can be independent Haar.
+Each tube consumes four distinct vertex-bond variables and supplies
+four mixed faces. Dividing by the four mixed orientations per fine
+site gives the same fraction (1-1/K^2)/4. Passing that density by
+this construction requires integrating the constrained cycle laws.

@@ -1,0 +1,530 @@
+Free temporal ends and the thermal score of the homogeneous Wilson transfer
+20 November 2026
+
+1. A lower restriction on the duration of an actual open preparation
+
+Let K be the gauge-averaged homogeneous SU(2) Wilson transfer with the
+spatial weight exp(-b S_sp) split equally at its two ends. Use the
+matched N^3 by n periodic box of SparseWilsonWallCyclesAndPhysical-
+SewingPurity.txt, section 2, with N=2n, V=N^3, an fixed in physical units
+and b comparable to log n. Put rho=K^n/Tr K^n. All norms on a wall
+use probability Haar on the links. For integer r>=1 put
+
+       v_r=K^r 1/||K^r 1||_2,        R_b=floor(b^(1/100000)).
+
+Then uniformly on the entire complex span of the actual open preparations,
+
+       sup <v,rho v> -> 0,
+       v in span_C{1,K 1,...,K^(R_b) 1},    ||v||_2=1.              (1)
+
+The small power is an explicit admissible choice. It makes no claim
+about preparation lengths comparable to the physical lattice period.
+In particular (1) does not upper-bound the unrestricted optimal score.
+
+The test is the spatial action A=b S_sp/V, summing all 3V spatial
+plaquettes of the central wall. Set W(k)=4 sum_i sin^2(k_i/2),
+omega(k)=arcosh(1+W(k)/2), and integrate with probability measure
+on [-pi,pi]^3. Define
+
+  t_r(k) = W(k) coth(r omega(k))/(2 sinh omega(k)),  e_r=3 int t_r,
+  t_inf(k)=W(k)/(2 sinh omega(k)),                  e_inf=9/4.
+
+The identity 3 int t_inf=9/4 follows by integrating the temporal
+frequency first in W(k)/(W(k)+4sin^2(k_0/2)) and using the permutation
+symmetry of the four frequencies. Put delta_r=e_r-e_inf. It is
+strictly positive and decreases in r. In fact
+
+         delta_r >= c/r^4,       lim_(r->infty) r^4 delta_r=pi^2/160.  (2)
+
+For (2) rescale k=u/r. Near zero, omega(k)~|k| and t_inf(k)~|k|/2;
+on the Brillouin cube omega>=c|k|, t_inf<=C|k|. These bounds dominate
+the rescaled integrand by C |u|/(exp(c|u|)-1). In spherical coordinates
+the limiting integral is 3/(4pi^2) int_0^infty u^3(coth u-1)du.
+Expand coth u-1=2 sum_(j>=1)exp(-2ju) to get pi^2/160.
+
+2. A quantitative open-strip pressure calculation
+
+The squared law q_r=v_r^2 is exactly the central wall law of the open
+Wilson strip with 2r ticks, between times -r and r. Both end spatial
+actions have weight 1/2, all interior spatial and all temporal actions
+have weight 1. This follows by multiplying two independent K^r
+integrals on their common wall and integrating their free ends.
+Let Z_r(theta) be its partition after changing the central spatial
+coefficient from 1 to 1+theta, at the same b. For |theta|<=1/2 and
+all 1<=r<=R_b,
+
+  (1/V) log[Z_r(theta)/Z_r(0)]
+       = -3 int log(1+theta t_r(k)) dk/(2pi)^3 + O(b^(-1/1100)).    (3)
+
+The integral symbol in (3) denotes ordinary coordinate integration
+with its displayed normalization. Here are details of a spatial-box
+comparison uniform in the number of time layers. This also specifies
+how gauge zero modes and the physical free temporal ends enter (3).
+Take L=floor(b^(1/1000)), partition each spatial direction into
+intervals of L or L+1 vertices (possible once N>=L^2), and leave the
+whole temporal interval in each box. O(V/L) spatial boundary vertices
+are used per layer. Write M=O(r L^3)<=C L^4 for the number of links
+and faces in one box. The weights of all included faces are in [1/2,3/2].
+There is no wraparound in a single box.
+
+Fix the ordinary lexicographic axial spanning tree in each resulting
+four-dimensional rectangle. Non-tree variables then have product
+Haar, with one residual root rotation. Each tree-gauge link is a
+product of at most C L^2 conjugates of plaquette holonomies or
+their inverses. To get the filling commute the extra coordinate
+step through the ordered coordinate path from the root to its tail;
+cancel the remaining inverse path. All rectangles have diameter
+O(L) since r<=R_b. The same telescoping argument for real cochains
+with zero tree values gives |x_e|<=C L^2 ||dx||_infty. Write
+H=d^* w d on those non-tree edge coordinates, w the indicated
+plaquette weights. The spectrum lies between c L^(-8) and C, since
+there are at most C L^4 edges, and incidence has bounded degree.
+In particular the tree gauge removes every flat zero mode of the box.
+
+Use the three imaginary quaternion coordinates X in exp(X).
+The per-link Haar density is c_H(sin |X|/|X|)^2 there. Relative to
+the Gaussian integral of exp[-(b/2) sum w_p |(dX)_p|^2] with measure
+c_H d^3X per non-tree edge, the log error in the upper bound on the
+free box partition is <=C M b^(-1/3)+o(1). Indeed, if some face has
+price 1-Re U_p>b^(-9/10), its contribution to the full normalized
+Haar integral is <=exp(-b^(1/10)/2). The Gaussian integral and the
+Wilson integral each exceed exp(-C M log b) by restricting all
+non-tree links to balls of radius b^(-1/2). On the remaining set the
+filling bound gives |X_e|<=rho_b=C L^2 b^(-9/20). Taylor expansion
+of each four-link price to degree two costs at most C b rho_b^3 per
+face in the exponent; the log Haar error is <=C rho_b^2 per edge.
+Both fit C b^(-1/3). Enlarging the Gaussian integral gives the claim.
+
+For the global lower bound fix the forest of those same axial trees,
+which is an exact probability-Haar gauge integration also in the
+presence of links between boxes. Restrict every such crossing link
+and every non-tree link in one lattice layer on the spatial boundary
+of each box to |X|<=b^(-1). Every face not contained in a box now
+has price O(b^-2). Crossing link volumes cost O(r V log b/L) in
+negative log. In each box the Gaussian probability of these boundary
+restrictions is >=exp(-C r L^2 log b): its boundary coordinate vector
+has dimension O(r L^2), covariance between I/(Cb) and C L^8 I/b,
+and its density on the designated balls gives that bound. In the
+full Gaussian, the marginal variance of each algebra component
+is <=C L^4/b, by the filling bound |x_e|<=CL^2||dx||_2 and Gaussian
+duality for a coordinate functional. Hence the unconditional
+probability of max_e |X_e|>rho_b is <=C M exp(-c b^(1/10)).
+For all sufficiently large b it is less than half the displayed
+boundary event probability. The Gaussian mass with both restrictions
+is thus large enough, and the same Taylor estimate applies there.
+For the global upper bound just drop all crossing faces and integrate
+the crossing links against probability Haar. Combining, log Z_r(theta)
+differs from the sum of the log box Gaussian integrals by at most
+
+          C V [ r log b/L + r b^(-1/3) ],
+
+uniformly in theta. This small-cell proof is the finite-strip version
+of a weak-coupling spatial box comparison. For related bulk comparisons
+see S. Chatterjee, https://arxiv.org/abs/1602.01222 and the repository
+note SU2WeakCouplingPressureAndHarmonicRemoval.txt.
+
+3. Computing the time-boundary response of each Gaussian box
+
+In each Gaussian ratio one may set all temporal links to zero and
+fix the residual spatial gradient on one slice, by a linear gauge
+change with theta-independent Jacobian. Equivalently compute on the
+quotient of real one-forms by exact site gradients; any two linear
+sections give the same ratio since the quadratic action is invariant.
+After temporal gauge fixing there are squared successive differences
+of spatial fields. Only the spatially transverse directions affect
+the derivative with respect to theta.
+
+For a spatial box with m_i vertices in direction i, use the singular
+value basis of the one-dimensional interval incidence maps. At
+k_i=pi j_i/m_i, 0<=j_i<m_i, a vertex coordinate is a cosine mode;
+a direction-i edge coordinate uses a sine mode and exists for j_i>0.
+The one-dimensional gradient acts by 2sin(k_i/2) between these bases,
+up to sign. Tensoring the bases gives spatial curl as exterior
+multiplication by the corresponding frequency vector. If s frequencies
+are nonzero there are max(0,s-1) transverse edge directions of
+spatial eigenvalue W(k), and the remaining gradients have no central
+spatial cost. This also follows from d^*d=|kappa|^2 I-kappa kappa^T
+on the available edge components.
+
+For a transverse scalar, the tridiagonal matrix before the central
+tilt has diagonal entries 2+W in the interior, 1+W/2 at the free
+ends, and off-diagonal -1. With central value u, the minimizer on
+each half is u cosh((r-|t|)omega)/cosh(r omega); its end satisfies
+(1+W/2)u_r=u_(r-1). Substituting in the central equation gives the
+Schur complement 2sinh(omega)tanh(r omega). A rank-one determinant
+update at the middle therefore multiplies the Gaussian integral by
+(1+theta t_r(k))^(-1/2) per transverse color. The three colors and
+two generic transverse polarizations give (3). Indeed face/edge
+frequency strata with s<3 contain O(L^2) points per spatial box.
+The Riemann error on the remaining product mesh is O(1/L), uniformly
+in r. The function t_r(W)=<e_0,(B+A/W)^(-1)e_0> for A the temporal
+Neumann difference form and B the positive diagonal of magnetic
+slice weights. It increases in W and is at most 1 since B_00=1.
+Thus log(1+theta t_r(W)) is bounded and coordinatewise monotone on
+[0,pi]^3, and the upper and lower grid sums differ by O(1/L).
+Symmetry gives the same average on the full Brillouin cube. The
+box errors above, including O(1/L), give the power in (3).
+
+4. Separating the true thermal wall from every shallow preparation
+
+Let delta=delta_(R_b) and E={A<=e_inf+delta/2}. Since
+Z_r(theta)/Z_r(0)=E_(q_r) exp(-theta V A), exponential Markov,
+(3), 0<=t_r<=1 and log(1+x)>=x-x^2/2 for x>=0 give
+
+             q_r(E) <= exp(-c V delta^2)                           (4)
+
+for all r<=R_b by choosing theta=delta/8 (or a smaller fixed
+multiple). The pressure error is o(delta^2) by (2).
+
+For the actual normalized thermal diagonal m(x)=rho(x,x), one has
+m(E)->1 on the schedules stipulated in section 1. Quantitatively,
+set d=floor(b^(1/16)) and eps=b^(-1/240)(log b)^(1/4).
+The fixed-face and separated-pair TV comparisons in section 2 of
+SparseWilsonWallCyclesAndPhysicalSewingPurity.txt apply on the
+matched rectangle with error O(eps). The reference each time is the
+positive chart of sqrt(b) Im U_p with one-color covariance 1/2.
+Use the uniformly bounded exponential moment of b(1-Re U_p) on this
+rectangle from ElectricSpinMeasurementsAndPuncturedWilsonPlaquettes.txt,
+section 1. Truncate the scaled price at T=C log b with C sufficiently
+large, so that the first and second moment tail errors are O(b^-10).
+The reference mean is 3/4+O(1/b): b(1-Re U_p)=|sqrt(b)Im U_p|^2/2
++ b(1-Re U_p)^2/2, and the Gaussian positive chart has exponentially
+small bad tail and bounded second scaled-price moment. The actual
+mean of A differs from 9/4 by O(T eps+1/b). For the variance, the
+separated pairs of truncated readings have covariance O(T^2 eps)
+by TV, while the fraction of close pairs is O(d^3/V) and their
+second moments are bounded. Thus
+
+       Var_m A <= C [(log b)^2 eps + d^3/V + b^-5].
+
+Both the squared bias and this variance are o(delta^2); Chebyshev
+gives the assertion. This uses the repository's quantitative
+finite Wilson Ward and pressure estimates only for the true closed
+wall; (3) and (4) have independent open-strip proofs.
+
+The normalized Gram matrix of all the preparations stays close to
+identity, which also allows complex polynomial extrapolation. One has
+e_r-e_(r+1)>=c/r^5: integrate the difference of the two coth terms
+on a momentum shell |k| comparable to 1/r. There t_inf>=c/r and
+coth(r omega)-coth((r+1)omega)>=c/r by the mean value theorem.
+The small r values can be absorbed in c. Thus for distinct r,s<=R_b
+their means differ by at least c/R_b^5. For h a sufficiently small
+fixed multiple of R_b^(-5), (3) with both signs of theta and
+log(1+x)>=x-C x^2 for |x|<=1/2 gives
+
+         q_r(|A-e_r|>h) <= 2 exp(-c V/R_b^10).
+
+Indeed the error is o(h^2) and |theta| can be chosen proportional
+to h. Splitting the affinity int sqrt(q_r q_s) at the midpoint of
+their two predicted means gives |<v_r,v_s>|<=C exp(-c V/R_b^10).
+
+For the r=0 vector use probability Haar. Pick cV vertex-disjoint
+spatial plaquettes of a fixed orientation. Their independent Haar
+holonomies obey E_Haar exp(-b sum (1-Re U_p))<=
+[C b^(-3/2)]^(cV) by the one-quaternion radial integral. Markov
+therefore gives Pr_Haar(A<=4)<=exp(-c' V log b) at large b.
+Since e_r<=3, the preceding tilted bound also yields
+q_r(A>4)<=C exp(-c V/R_b^10). This controls the overlap with v_0=1.
+All eigenvalues of the (R_b+1)-dimensional Gram matrix lie within
+C R_b exp(-c V/R_b^10) of 1 by the row-sum bound. For every
+normalized complex sum v=sum d_r v_r, therefore, sum |d_r|^2<=2
+at large b. By (4), the Haar estimate and Cauchy-Schwarz,
+||1_E v||_2^2<=C(R_b+1) exp(-c V delta^2). For any unit vector,
+positivity of rho gives <v,rho v> <=(int |v| sqrt(m))^2 by kernel
+Cauchy-Schwarz. Splitting this affinity at E yields (1), including
+arbitrary complex signs and cutoff-dependent polynomial coefficients.
+The estimate controls these time lengths; longer preparations
+retain the possibility of an effective absolute score.
+
+In fact the total thermal weight of this whole subspace vanishes.
+If Pi denotes its orthogonal projector, then the uniform bound on
+||1_E v|| gives ||Pi 1_E||=||1_E Pi||<=
+sqrt(C(R_b+1)exp(-cV delta^2)). By the Hilbert-Schmidt triangle
+inequality, ||Pi sqrt(rho)||_HS <= ||Pi 1_E|| +
+||1_(E^c) sqrt(rho)||_HS = ||Pi 1_E|| + sqrt(m(E^c)). Squaring
+gives Tr(Pi rho)->0, including the sum over an orthonormal basis.
+
+5. Faster sufficient duration using signed open-cylinder combinations
+
+The same complex span does approximate the optimal thermal score
+at a provable larger degree. Its relevant generalized eigenvalue
+can be obtained directly from open-cylinder partition functions.
+Write p_*=||rho||, u_j=<1,K^j1> and Z_n=Tr K^n. For d>=1 put
+
+        s_d = sup_(c^* G c>0) c^* H c/(Z_n c^* G c),
+        G_ij=u_(i+j),     H_ij=u_(i+j+n),       0<=i,j<=d.
+
+At any 0<eps<=1 one has
+
+                  exp(-eps) p_* <= s_d <= p_*                       (5)
+
+whenever d>=sqrt(n/eps)[(2V+1)log(C(1+b)^(3/2))+
+log(16/eps)]/2, rounding up. This improves the earlier required
+preparation length proportional to n/eps for the single vector
+K^d1 in TemporalHolonomyInTheDiagonalWilsonWallKernel.txt, section 9.
+The open moments have no eigenvalue input; the absolute score still
+requires the closed normalization Z_n and the displayed ratio.
+
+For the proof let T=K/||K||, gamma=eps/(4n), and use the
+Chebyshev polynomial of the first kind
+
+        P_d(y)=T_d(2y/(1-gamma)-1)/T_d((1+gamma)/(1-gamma)).
+
+It equals one at y=1. On [0,1-gamma] its modulus is at most
+2 exp(-2d sqrt(gamma)), since arcosh((1+gamma)/(1-gamma))
+=2 atanh(sqrt(gamma)). The squared top-eigenspace overlap of 1
+is >=alpha=[C(1+b)^(3/2)]^(-(2V+1)) by the endpoint conditional
+Haar density argument and tree gauge in the cited section 9.
+Thus ||P_d(T)1||^2>=alpha, and the squared fraction of this
+trial in [0,1-gamma] is <=4 exp(-4d sqrt(gamma))/alpha<=eps/4.
+On the remaining spectral interval T^n>=(1-gamma)^n>=1-eps/4.
+The Rayleigh thermal score after normalization is therefore at
+least (1-eps/4)^2 p_* >= exp(-eps)p_*. The polynomial trial is
+in the indicated span even though its proof used ||K|| to scale
+the argument. Maximization by G and H eliminates that unknown
+scale, proves (5) and handles any linear dependence in the span.
+If a nonnegative wavefunction is desired, taking the pointwise
+modulus after forming the signed sum can only improve its score
+by positivity of the path kernel. Evaluating all open integrals
+to the precision needed by the generalized eigenvalue is still a
+separate task; (5) is an exact-arithmetic bound on finite moments.
+
+6. Exponential loss relative to the true optimum from open paths alone
+
+One can strengthen (1) to a relative estimate, independent of any
+closed-wall Ward comparison:
+
+       Tr(Pi rho)/p_* <= C(R_b+1) exp(-c V/R_b^3).                  (6)
+
+The proof uses the complete unmarked open free energy, retaining the
+boundary normalization which drops out of the central tilt in (3).
+With F(j)=-3 int log(1-exp(-2j omega(k))) dk/(2pi)^3, for all
+integers 1<=r,s<=ceil(b^(2/100000)) one has
+
+ (1/V) log [u_(2r) u_(2s)/u_(r+s)^2]
+          = F(2r)+F(2s)-2F(r+s) + O(b^(-1/1100)).                 (7)
+
+Use the same spatial boxes for the three open path lengths in (7).
+The pressure comparison of section 2 works for every open length
+j from 1 to 2ceil(b^(2/100000)), including odd j: the bound
+M<=C L^4 and the cut cost C j log b/L still give the same error
+b^(-1/1100). The starting and ending spatial half-weights are both
+included. On each box take all temporal links as tree edges, along
+with a spatial axial tree at its initial time. This is one of the
+ordered coordinate trees used in section 2. No finite spatial zero
+mode on this open box survives except the common spatial gradients.
+
+In the Gaussian ratio convert the initial tree section to the
+orthogonal complement of the spatial gradients. The initial
+Jacobian depends only on the spatial box. Subtracting the same
+initial pure gradient from all later fields is a shear with unit
+Jacobian on their unrestricted coordinates. Orthogonal transverse
+and longitudinal coordinates on every later wall have Jacobian one.
+Each remaining longitudinal direction starts at zero and integrates
+as j independent Gaussian time increments, so its log partition is
+linear in j. The non-tree dimension, Haar constants and Gaussian
+scaling powers of b all have logs affine in j as well.
+
+For a transverse eigenmode of spatial eigenvalue W>0 the full time
+precision has j+1 rows. Its boundary entries are 1+W/2 at both
+ends, with interior diagonal 2+W and off-diagonal -1. Its determinant
+is sinh(omega) sinh(j omega). This follows from the recurrence,
+or by using the determinant cosh(j omega) with initial value pinned
+and integrating the initial endpoint by its Schur complement
+sinh(omega)tanh(j omega). Only log(1-exp(-2j omega)) survives the
+three-clock combination. With the same three colors and transverse
+multiplicities as section 3 this gives (7). To justify the spatial
+Riemann sum uniformly, the combined integrand is twice
+
+        log[sinh((r+s)w)/sqrt(sinh(2rw)sinh(2sw))].
+
+It is between zero and log((r+s)/(2sqrt(rs))), by concavity of log
+sinh and monotone decrease in w. For the latter, w times the w
+derivative is h((r+s)w)-[h(2rw)+h(2sw)]/2<=0 since h(x)=x coth x
+has h''(x)=2 csch(x)^2(x coth x-1)>=0. Thus the error from grid
+endpoints and lower-dimensional face frequencies is O(log(2+s+r)/L)
+per spatial volume by monotone grid comparison, even when r/s is
+small. The logarithmic singularity in each individual F causes no
+singularity in this combination.
+
+In particular, for s=r+1 with r increasing in the proved window,
+
+    -(r^5/V) log <v_r,v_(r+1)> -> pi^2/1280.                       (8)
+
+Indeed the integrand is (3/2)log(1+sinh(w)^2/
+[sinh(2rw)sinh((2r+2)w)]). Rescaling k=u/r gives (3/(4pi^2))
+int_0^infty x^4/sinh(2x)^2 dx by dominated convergence.
+The domination follows from w comparable to |k| and bounded on
+the cube, log(1+y)<=y and sinh(w)<=Cw. Expanding the denominator
+in positive exponentials gives the constant in (8). The error in
+(7) times r^5 vanishes over the stated range.
+
+For the eigenvalue comparison, pick s=ceil(b^(2/100000)), so
+s/R_b tends to infinity. Norm domination gives
+||K||^(s-r)>=u_(2s)/u_(s+r). Since n>=s-r and 0<=K/||K||<=I,
+
+   <v_r,rho v_r>/p_*
+      <= <v_r,(K/||K||)^(s-r)v_r>
+      <= u_(r+s)^2/[u_(2r)u_(2s)].                                (9)
+
+Here each integral is an actual open Wilson partition; (9) also
+holds at any cutoff and positive period satisfying these lengths.
+As j->infty, j^3 F(j)->pi^2/240 by the same momentum rescaling
+as in (2), using int_0^infty x^2 [-log(1-exp(-2x))] dx=zeta(4)/4.
+Consequently F(2r)>=c/r^3 for every r>=1 and F(r+s)<=C/s^3.
+This proves (9) is <=exp(-c V/r^3) uniformly for r<=R_b. On any
+subsequence r->infty within that range, its negative log has
+liminf at scale r^3/V at least pi^2/1920 (for the upper bound
+fraction in (9), the limit equals that constant). At r=0 use
+<1,rho 1>/p_* <= u_1/||K|| <= u_1/sqrt(u_2)=<1,v_1>.
+The Haar test of section 4 and (3) at r=1, with a fixed deviation
+from e_1<4, bound this by exp(-cV).
+
+The Gram bound of section 4 uses only the open-strip calculation and
+Haar. Writing U for the column map with normalized columns v_r and
+G'=U^*U, the projector equals U (G')^(-1) U^*. It follows that
+Tr(Pi rho)<=||(G')^(-1)|| sum_(r<=R_b)<v_r,rho v_r>, giving (6).
+Thus these open-cylinder measurements miss an exponentially large
+factor even if the optimal score is small. Extrapolating (7) to
+j proportional to n would require a new estimate on the interacting
+physical-time strip.
+
+7. Actual energy distribution of the open preparation
+
+Combining the unmarked strip with the finite-volume Wilson Perron
+bound in OpenWilsonSlabPerronEdgeAndTemporalAnisotropy.txt, section 6,
+determines a vacuum-subtracted spectral distribution. Use the kinetic
+normalization dividing the Wilson step by z_b^(3V); all observables
+below are invariant under a scalar rescaling of K. With T=K/||K||,
+sample its nonzero spectral value y in the unit state v_r. Let
+Y_r=(r^4/V)(-log y), c_0=pi^2/240. For r->infinity, r<=R_b, and
+any fixed real theta<2,
+
+   lim (r^3/V) log E exp[theta (V/r^3) Y_r]
+              = c_0 [(2-theta)^(-3)-2^(-3)].                        (10)
+
+Thus Y_r concentrates exponentially at pi^2/1280. More precisely
+its large-deviation rate at speed V/r^3 for y_0>=0 is
+
+       I(y_0)=2 y_0+c_0/8-4 c_0^(1/4) (y_0/3)^(3/4).                (11)
+
+This is the energy per spatial site in fine time units multiplied
+by r^4. The lower positive energy densities allowed by (11) can
+still correspond to divergent total physical energy V/(a r^4).
+The result does not infer the continuum spectral edge from this
+mesoscopic spectral law.
+
+Here are the normalizations needed to subtract the genuine Perron
+value. For integer s with r increasing and 2r+s comparable to r
+and positive, the normalized electric open integrals satisfy
+
+ (1/V)log[u_(2r+s)/u_(2r)]
+    = -3s I_0 + F(2r+s)-F(2r) + O((r+|s|) log b/L
+                                  +(r+|s|) b^(-1/3)+1/L),
+ I_0=int omega(W(k)) dk/(2pi)^3.
+
+In the Gaussian comparison of section 6 the initial spatial-tree
+Jacobian cancels. For each additional full slice the Gaussian
+on Lebesgue coordinates supplies the constant
+[c_H(2pi/b)^(3/2)]^(#spatial cell edges), including momenta of
+all longitudinal directions. This cancels the normalized one-link
+z_b^(-1) to relative 1+O(1/b) per edge by the Haar Laplace integral.
+There are O(V/L) edges crossing cells, so assigning their kinetic
+normalizations costs at most O(|s| V log b/L) in the ratio. There
+is no remaining longitudinal spectral term since the pinned
+longitudinal starting coordinates give only normalized Brownian
+increments. The transverse determinants give precisely the vacuum
+slope -3s I_0 and the two F terms. The linear slope has spatial
+Riemann error O(|s|/L). The log ratio
+log[(1-exp(-2(2r+s)w))/(1-exp(-4rw))] is bounded for comparable
+lengths and monotone in w, by monotonicity of x/(exp(x)-1). Thus
+its Riemann estimate is uniform as in section 6.
+
+Subtract s log||K||/V using the cited actual bound
+|log||K||/V+3I_0|<=C log(2+b)b^(-1/2000)+O(1/N). All errors,
+times r^3, tend to zero here, including for negative s. The exact
+spectral moment for integer s is u_(2r+s)/(u_(2r)||K||^s), valid
+also when s<0 and 2r+s>0 by prior smoothing of v_r. For a real
+s=-theta r bracket using its two adjacent integers and 0<=T<=1.
+Apply j^3 F(j)->c_0 to prove (10).
+
+For completeness, exponential Markov with each fixed theta<2
+gives the local upper rate in (11) by optimizing theta, as well
+as exponential tightness from any 0<theta<2. For every target
+y_0>0, choose the tilt with derivative 3c_0/(2-theta)^4=y_0.
+Under the normalized exponential tilt, (10) at theta plus and
+minus a small fixed increment gives exponential concentration
+near y_0 by the two Markov bounds. Undoing the tilt on that
+interval proves the local lower rate. At zero obtain the lower
+bound for open neighborhoods by taking y_0 down to zero; this
+does not assert an atom there. These bounds imply (11) on open
+and closed sets by exponential tightness and finite covers.
+
+One also obtains the absolute finite-period thermal score. For
+integers s increasing with s/r->u in (0,infinity), let
+rho_s=K^s/Tr K^s. The actual periodic trace estimate (8) in the
+cited clock note and (10), with s/r bracketed by fixed nearby
+values when needed, give
+
+  -(s^3/V)log <v_r,rho_s v_r>
+       -> pi^2/15 + c_0 [(u/2)^3-(u/(2+u))^3].                    (12)
+
+At s=2r the open preparation adds exactly 7pi^2/1920 to the
+vacuum's normalized cost in this limit. All clocks in (10)-(12)
+are mesoscopic; the growing physical period n is outside their
+positive-time asymptotic range.
+
+8. One Wilson step removes the leading Haar preparation cost
+
+There is a further improvement of the sufficient degree in (5).
+Normalize the one-edge electric Wilson kernel by z_b as in section 7.
+Let alpha=|<1,psi_0>|^2 for the unit Perron state. Uniformly in
+ALL integer target periods j>=1 on the matched spatial geometry,
+
+       log alpha = -3V log b + O(V),
+       log[u_j/||K||^j] = -3V log b + O(V).                         (13)
+
+The lower bound for both follows from the tree-gauge endpoint
+sup/mean estimate for psi_0 used in section 5, since u_j/||K||^j
+is the jth moment of a spectral probability with mass alpha at 1.
+For the other direction these moments decrease in j, and
+
+     u_1 <= int exp(-b S_sp(x))dx <= z_b^(2V-2).
+
+The first inequality uses K=D C D, with D the magnetic half-weight
+and C the normalized kinetic contraction on the physical space.
+For the second use the spatial tree gauge of
+FullCoordinateSheetsInTheOneTickWilsonTrace.txt, section on the
+magnetic pivot faces. After the spatial tree is fixed there are
+2V+1 chord variables. Leave the three axis windings free. Retain a
+plaquette for each of the other 2V-2 links that has that link as
+its pivot and only already resolved links otherwise. Dropping all
+other factors and integrating the pivots in reverse order gives
+one z_b per pivot, independently of its staple.
+
+The normalized ||K|| is >=exp(-C V). For a direct proof take the
+normalized product wavefunction over all spatial links proportional
+to exp[-(b/2)sum_e(1-Re x_e)], as in the cited film Perron note.
+In its one-step Rayleigh integral the starting links have normalized
+tilt b/2 and the independent increments have tilt b. Restrict both
+sets to angles <=1/sqrt(b). This has probability >=exp(-CV), all
+magnetic and terminal weights there are >=exp(-CV), and the
+normalization z_(b/2)/z_b>=1 per link. The raw unrestricted kinetic
+operator has the same leading root as the gauge-invariant one
+by uniqueness of its positive Perron state and gauge symmetry.
+These facts plus z_b comparable to b^(-3/2) give (13). The
+few unmatched powers of b from the three windings cost O(log b),
+absorbed in O(V) on the stated boxes.
+
+In particular the single-step normalized state v_1 has
+
+       |<v_1,psi_0>|^2=alpha/(u_2/||K||^2) >= exp(-C V).           (14)
+
+Both sides making up the ratio in (14) lose the same leading
+3V log b. Repeating the Chebyshev argument of section 5 with v_1
+as the initial vector evaluates the same generalized eigenvalue
+test in the span up to one additional degree. Its sufficient degree
+is now O(sqrt(n/eps)[V+log(1/eps)]+1). The positive-power Jensen
+preparation of TemporalHolonomyInTheDiagonalWilsonWallKernel.txt
+likewise needs only O(nV/eps+1) steps. These refinements remove a
+diverging factor log b without requiring any preexisting gap.

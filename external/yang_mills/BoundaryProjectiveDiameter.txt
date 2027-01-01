@@ -1,0 +1,251 @@
+THE ACTUAL WILSON BOUNDARY KERNEL HAS EXTENSIVE PROJECTIVE DIAMETER
+2026-11-15. Analytical obstruction to one pointwise contraction method.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+FOLLOW-UP: PhysicalLowBandConditionalLocalization.txt controls the actual
+physical low-transfer-band weight of strongly frustrated boundary events:
+||1_A Pi_delta||^2<=exp(-beta c)/(1-delta)^2 for s_sp,e<=-2-c.
+It keeps the true vacuum and temporal plaquettes. This suppresses the
+frustrated witness in that weighted norm, but the remaining stable-sector
+L2 contraction is still unproved. The projective-diameter results below
+remain valid; weighted concentration and pointwise diameter differ.
+
+1. Statement and scope
+On a spatial three-torus of even side N>=4, let V=N^3 and let K_beta
+be the actual one-time-step SU(2) Wilson transfer kernel, including all
+spatial weights and temporal-link integration. Use S=sum(1-Re holonomy),
+where Re is half the fundamental trace. The beta parameter in the Lean
+WilsonTimeSlab files with character=Tr and defect2-Tr is beta/2 here.
+
+For a positive kernel define its logarithmic rectangle diameter
+ Delta(K)=sup_(U,U',W,W') log[K(U,W)K(U',W')/(K(U,W')K(U',W))].
+Let K^0 be the kernel restricted to the center-neutral sector by averaging
+over the three spatial center-plane flips. The following bounds hold:
+ Delta(K_beta)>=beta V,
+ Delta(K_beta^0)>=beta V-2log8 >=beta V/2, beta>=20.     (1)
+Both diameters are at most12beta V, so this is genuinely an extensive
+quantity, with its order in volume fixed from both sides.
+They are lower bounds on the ACTUAL diameters, not merely a failure to
+improve a previously available upper bound. Gauge averaging is included.
+Positive ground-state normalization leaves these diameters unchanged.
+
+Even restricting the four boundary arguments to flat configurations
+does not give a diameter bounded independently of N and beta: an explicit
+center-neutral flat-toron rectangle satisfies, for beta>=1,
+ Delta_flat(K_beta^0)
+ >=2V[beta(1-cos(pi/(2N)))-(3/2)log beta-8]-2log8.      (2)
+For example beta=4N^4, even N>=6, makes this at least N^5. This example
+does NOT use the physical logarithmic coupling/cutoff trajectory; its
+scope is the stated joint sequence. It uses global toron distinctions,
+not a restriction to contractible local boundary response functions.
+
+Thus an unrestricted positive-cone/Hilbert-projective contraction cannot
+provide a volume-uniform one-step factor here. It does NOT follow that
+the ground-state-weighted L2 contraction tends to one. A product-chain
+example below has diverging projective diameter and a uniform L2 gap.
+The result eliminates this norm-based shortcut, not the mass-gap route.
+
+2. Keep the exact temporal and spatial factors
+Write a spatial link field as U_(x,mu), mu=0,1,2. For temporal links
+g_x in SU(2), put
+ Z(U,W)=integral exp[beta sum_(x,mu)
+       Re(g_x W_(x,mu) g_(x+mu)^-1 U_(x,mu)^-1)] product_x dg_x.
+With w(U)=exp[-beta S_sp(U)/2], the transfer kernel is exactly
+ K_beta(U,W)=w(U)w(W) exp(-3beta V) Z(U,W).             (3)
+This is the slab factorization in WilsonTimeSlab.lean, with the explicit
+normalization conversion in section1. No temporal or spatial plaquette
+is deleted. K is continuous, strictly positive, symmetric, and separately
+gauge invariant in its two boundary arguments.
+
+For ANY positive functions a,b, Delta(a(U)K(U,W)b(W))=Delta(K): all
+row and column factors cancel in each rectangle. In particular the
+spatial factors in(3) cancel. If h>0 is the finite-volume ground function
+with K h=lambda0 h, the normalized Markov kernel
+ P(U,dW)=K(U,W)h(W)/(lambda0 h(U)) dW
+has the SAME rectangle diameter. Unknown ground-state factors cannot
+repair this particular estimate by normalization alone.
+Also exp(-3beta V)<=Z(U,W)<=exp(3beta V). After cancellation of w, this
+gives Delta(K)<=12beta V. Center averaging leaves w unchanged and retains
+the same two bounds for the averaged Z, so the upper bound holds for K^0.
+
+3. Diameter on the gauge-invariant positive cone
+For a continuous strictly positive kernel on a compact space with
+full-support reference measure, its integral-operator projective diameter
+on the nonnegative continuous cone equals Delta(K). The upper bound
+follows by integrating the pointwise rectangle inequality. For the
+reverse bound, use nonnegative input functions concentrating near W,W'
+and evaluate their outputs at U,U'.
+
+This remains true on the GI cone: average the concentrating functions
+over the compact gauge group. Separate gauge invariance of K keeps the
+limiting output equal to its value at the selected gauge orbit. The same
+argument works after also averaging the finite center group.
+
+For this cone, Hilbert distance is osc(log(f/g)). The Birkhoff contraction
+coefficient is exactly tanh(Delta(K)/4). This standard theorem is used
+only for this metric; it is NOT an L2 spectral-gap identity. Primary
+reference: Lemmens and Nussbaum, Birkhoff's version of Hilbert's metric
+and its applications in analysis, Theorem2.9,
+https://arxiv.org/abs/1304.7921 .
+
+4. An explicit fully frustrated boundary field
+Let I denote all identity spatial links. Define a central field F by
+ F_(x,mu)=epsilon_mu(x) I,
+ epsilon_mu(x)=(-1)^(sum_(nu<mu) x_nu).                 (4)
+Even N makes it periodic. Every elementary spatial plaquette is-I,
+so F is gauge inequivalent to I. The six negative faces of each cube
+have product+I; this is an actual link field satisfying the cube constraint.
+
+Identify g_x with its four-dimensional real unit quaternion vector.
+Since F is central, direct multiplication gives
+ Z(I,I)=Z(F,F)=Z_+,
+ Z(I,F)=Z(F,I)=Z_epsilon,
+ Z_+=integral exp[beta sum_<xy> g_x.g_y] dg,
+ Z_epsilon=integral exp[beta sum_(x,mu)
+                                 epsilon_mu(x) g_x.g_(x+mu)] dg.    (5)
+Hence the rectangle at (I,F;I,F) equals2 log(Z_+/Z_epsilon).
+
+The frustrated energy has a uniform pointwise upper bound
+          sum_(x,mu) epsilon_mu(x) g_x.g_(x+mu)<=sqrt(3)V.           (6)
+To prove it, let T_mu be the signed unitary translation
+(T_mu v)(x)=epsilon_mu(x)v(x+mu) on real lattice functions. The negative
+plaquette signs imply T_mu T_nu=-T_nu T_mu for mu!=nu, also when either
+translation is inverted. Therefore B_mu=T_mu+T_mu^* anticommute, and
+ A=sum_mu B_mu satisfies
+ 12I-A^2=sum_mu (T_mu-T_mu^*)^*(T_mu-T_mu^*)>=0.
+Thus ||A||<=2sqrt(3). Apply the Rayleigh bound to each of the four spin
+components and use sum_x|g_x|^2=V. The energy is(1/2)<g,A g>, proving(6).
+Multiplying F by any center-plane flip preserves every negative plaquette,
+so the same proof and bound hold for all eight center images of F.
+
+5. Partition functions with a fully paid entropy cost
+The upper bound(6) gives Z_epsilon<=exp(beta sqrt(3)V).
+For beta>=1 put delta=beta^-1/2<=1 and restrict every g_x to the geodesic
+delta-ball about I. Neighboring spins then have scalar product at least
+cos(2delta)>=1-2/beta. The normalized S3 ball mass is
+ b(delta)=(2/pi)integral_0^delta sin^2 r dr
+          >=[25/(54pi)]delta^3,                        (7)
+because sin r>=r-r^3/6>=5r/6 on[0,1]. Consequently
+ log Z_+ >=V[3beta-6-(3/2)log beta+log(25/(54pi))].
+Combining with(6) yields
+ log(Z_+/Z_epsilon)
+ >=V[(3-sqrt3)beta-(3/2)log beta-6+log(25/(54pi))].     (8)
+No independence assumption under the interacting spin law was made:
+the product ball mass is calculated under the original product Haar
+integration, and the full interaction is bounded pointwise on that set.
+
+For a simple certified threshold, sqrt3<7/4 and log(25/(54pi))>-2.
+The latter follows from pi<22/7 and
+e^2>sum_(j=0)^5 2^j/j!=109/15>1188/175.
+Also log20<3 since sum_(j=0)^8 3^j/j!=89641/4480>20.
+Thus the bracket in(8) is at least beta/2 for beta>=20: after subtracting
+beta/2, its simpler lower bound is(3/4)beta-(3/2)log beta-8,
+which is positive at20 and increasing thereafter. This proves the first
+bound in(1).
+
+6. The same obstruction survives the center-neutral restriction
+Let C=(Z2)^3 act by changing the signs of links crossing one chosen
+plane in each spatial direction. Spatial action is unchanged, and
+K(cU,cW)=K(U,W). The positive kernel
+                K^0(U,W)=(1/8)sum_(c in C)K(U,cW)      (9)
+is separately center invariant and represents K on the center-neutral
+subspace. It is separately gauge invariant too.
+
+For the diagonal rectangle entries, the identity center term gives
+K^0(I,I)>=K(I,I)/8 and K^0(F,F)>=K(F,F)/8. Every cross term K(I,cF)
+has the same spatial prefactors and satisfies the upper bound(6).
+Equation(8) therefore yields
+ Delta(K^0)>=2log(Z_+/exp(beta sqrt3 V))-2log8
+             >=beta V-2log8, beta>=20.
+For N>=4 this exceeds beta V/2, proving(1). The extensive witness is
+therefore not an artifact of gauge-variant or center-charged functions.
+
+7. A flat, center-neutral toron rectangle
+Define H by setting all links to I except the mu=0 links crossing
+x_0=N-1, which equal i=exp(i pi/2). Every spatial plaquette of H is I.
+Both I and H are flat and classically stable. Their mu=0 winding
+holonomies are I and i. The square of the real winding trace distinguishes
+them and is center neutral, so their gauge-plus-center orbits differ.
+
+For every diagonal Z(U,U), restrict all g_x to the same delta-ball about I.
+Conjugation by U_e preserves that ball, so the same energy lower bound
+and ball entropy from section5 apply uniformly in U.
+
+For a cross term Z(I,cH), the spins see a flat orthogonal connection.
+In direction0 its twist angle is+/-pi/2; each other direction has twist
+0 or pi. Complex Fourier diagonalization of these commuting orthogonal
+translations gives largest adjacency eigenvalue at most
+                 4+2cos(pi/(2N)).
+Equivalently the spin energy is at most[2+cos(pi/(2N))]V.
+For c trivial this bound is attained by g_x=exp(-i pi x_0/(2N)); direct
+substitution gives cos(pi/(2N)) on every direction0 bond and1 on the
+other bonds. The Fourier upper bound treats all spin directions, not
+only this trial circle. Thus every center term obeys the needed cross bound.
+
+Apply the diagonal lower bounds, the cross upper bounds, and the two
+factors1/8 in(9). Using log(25/(54pi))>-2 gives precisely(2).
+For beta=4N^4, use1-cos(pi/(2N))>=1/(2N^2) and log4<2. The bracket
+in(2) is at least2N^2-6log N-11>=N^2 for N>=6. The last inequality
+follows from log6<2 and monotonicity of N^2-6log N-11. Hence
+Delta_flat(K^0)>=2N^5-2log8>=N^5.
+
+This proves only the stated joint-sequence obstruction. It does not give
+a flat-toron lower bound along the logarithmic physical coupling path,
+nor does it show substantial probability or slow relaxation near either
+boundary configuration in the actual ground-state law.
+
+8. Why this does not contradict a uniform L2 gap
+For0<q<1 take the two-state reversible Markov matrix
+ B_q=(1/2)[[1+q,1-q],[1-q,1+q]].
+Its eigenvalues are1,q. The tensor product B_q^(tensor d) has centered
+L2 norm q for EVERY d, while its exact rectangle diameter is
+           2d log[(1+q)/(1-q)]=4d artanh(q).
+Thus its projective coefficient tanh(d artanh q) tends to1 even though
+the L2 gap1-q and energy-log q are unchanged. This example is exact.
+For k steps replace q by q^k; the same distinction persists at a fixed
+physical time with q=exp(-a m), k=T/a and q^k=exp(-mT).
+
+Accordingly(1) is not a lower bound on the Wilson centered L2 norm and
+is not a counterexample to the physical mass gap. It shows why a global
+pointwise projective criterion asks for more than the required physical
+contraction. Improving a finite-volume constant in that criterion cannot
+remove the extensive diameter just proved.
+
+9. Batching the one-step projective factor still loses the physical scale
+For the neutral kernel, its actual projective coefficient tau obeys
+tau>=tanh[(beta V-2log8)/4]. Thus
+                1-tau<=16 exp(-beta V/2), beta>=20.
+The iterated one-step CAP tau^k satisfies
+             0<=1-tau^k<=16k exp(-beta V/2).            (10)
+On a fixed physical spatial torus with N proportional to a^-1 and
+k proportional to a^-1, this tends to zero as a->0 whenever beta>=20
+eventually. Batching the exact one-step projective coefficient therefore
+cannot give a uniform cap below1. This does not identify the actual
+projective coefficient of K^k, which may be smaller, and says still less
+about the centered physical L2 operator.
+
+10. The weighted physical estimate that remains to be proved
+Normalize the positive finite-volume vacuum h in L2(Haar). For K^0,
+define pi(dU)=h(U)^2 dU and its reversible ground-state Markov kernel P.
+For every centered GI, center-neutral f, the exact physical Dirichlet form is
+ <f,(I-P)f>_pi
+  =(1/(2lambda0)) integral K^0(U,W)h(U)h(W)|f(U)-f(W)|^2 dU dW.      (11)
+A volume-uniform lower bound delta_a Var_pi(f) for(11), with
+delta_a>=1-exp(-a m_*), would give the desired normalized transfer bound
+on this sector. The usual density and continuum passage remain required.
+Equation(11) is a reformulation of the genuine physical target, not a
+proved inequality. Its ground-state weights and correlated boundary
+responses cannot be replaced by their worst-case pointwise extrema.
+
+The frustrated witness in(1) has large spatial action; the spatial
+suppression canceled from the projective ratio. The flat witness in(2)
+has different limitations already stated. Neither estimates the weighted
+form(11). The next route must retain these weights or use a suitable
+local/observable-dependent norm and then justify the physical passage.
+
+Validation: scripts/probe_yang_mills_boundary_diameter.py checks exact
+signed-translation and plaquette identities, full quaternion temporal
+slab identities, the flat-toron configurations and their attainable
+cross-energy, the rational threshold certificates, and the tensor-product
+norm/diameter distinction. The partition-function bounds are analytical;
+no numerical Wilson transfer eigenvalue or physical mass is computed.

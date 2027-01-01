@@ -1,0 +1,269 @@
+NEUTRAL AMPLITUDE RESPONSE AND LOW-STATE STAPLE ALIGNMENT
+
+STATUS
+The physical continuum Yang--Mills mass gap remains UNPROVED. The
+construction is granted. This continues LowStateTransportAndSinglets.txt
+by examining its surviving local neutral amplitude and its actual
+conditional response. It also proves new state-weighted alignment
+bounds; neither is substituted for the missing physical heat decay.
+
+All statements concern the bare4D SU2 Wilson law on periodic lattices
+with side lengths>=4, unit-S3 link metric, and
+ S=sum_p(1-Re H_p), mu=Z^-1 exp(-beta S) Haar,
+ A=-Delta+beta grad S dot grad.
+A is the auxiliary gradient generator, not the physical Hamiltonian.
+
+Follow-up: LowStateStapleSmallBall.txt controls small staple norms
+under the different, actual low-state GRADIENT weight. It proves
+inverse moments and local singular cutoffs; it does not close the
+neutral correlation hierarchy examined here.
+
+1. EXACT ONE-LINK RESPONSE OF THE SURVIVING NEUTRAL AMPLITUDE
+For a link e put q=U_e. Each of its six plaquette real parts has the
+form q.w_j, where w_j is a unit quaternion determined by the other
+three links, with orientation included. Set
+
+ W=sum_(j=1)^6 w_j, w=|W|<=6, h=W/w, k=beta*w.
+
+The actual conditional law of q is proportional to exp(k q.h).
+When w=0 it is Haar and h may be arbitrary. Define
+
+ b(k)=I_2(k)/(k I_1(k)), c(k)=I_3(k)/I_1(k)=1-4b(k),
+                         b(0)=1/4, c(0)=0.
+
+The second-moment tensor is EXACTLY
+
+ P_e(q q^T)=b I_4+c h h^T.
+
+For the plaquette amplitude N_p=1-(Re H_p)^2, take its staple w_p
+and let t_p=w_p.h. Then
+
+ P_e N_p=1-b-c*t_p^2
+        =3b+c*(1-t_p^2).                              (1)
+
+Thus the conditional response contains both the thermal term3b and
+the misalignment of the selected staple with their sum. The field
+strength and the direction of that sum are random exterior functions.
+The strict coefficient c<1 alone is not a contraction theorem for
+centered neutral observables.
+
+In fact all quantities in (1) can be written using six-link loops.
+Let r_ij=w_i.w_j, the real part of the loop formed by joining their
+two three-link paths. Then
+
+ R=w^2=6+2*sum_(i<j)r_ij,
+ v_p=w_p.W=1+sum_(j!=p)r_pj,
+ P_e N_p=1-b(beta*sqrt R)
+                 -[c(beta*sqrt R)/R]*v_p^2.           (2)
+
+At R=0, c(beta*sqrt R)/R has the finite limit beta^2/24, v_p=0,
+and (2) equals3/4. There is no singular conditional response there.
+But its output is a nonlinear function of additional loop variables,
+not a scalar multiple of the original centered plaquette amplitude.
+Subtracting E_mu N_p does not remove this dependence.
+
+For completeness the conditional variance is explicit too. Put
+
+ d(k)=I_3(k)/(k^2 I_1(k)), e(k)=I_4(k)/(k I_1(k)),
+ f(k)=I_5(k)/I_1(k),
+ d(0)=1/24, e(0)=f(0)=0.
+
+The fourth-moment tensor has coefficients d on the three delta-delta
+terms, e on the six delta-h-h terms, and f on h^4. Consequently
+
+ P_e(q.w_p)^4=3d+6e*t_p^2+f*t_p^4,
+ Var_e(N_p)=3d+6e*t_p^2+f*t_p^4-(b+c*t_p^2)^2.         (3)
+
+These formulas follow by differentiating the tilted-Haar normalizer
+2 I_1(k)/k. Trace contraction checks6d+e=b and8e+f=c using the
+Bessel recurrences. They do not assume a Gaussian conditional law.
+
+For any nonzero smooth F let lambda_F=E|dF|^2/||F||^2 and
+nu_F=|F|^2 mu/||F||^2. The one-link conditional gap>=3 and the
+projection argument of the preceding note give
+
+ |E_nuF N_p-E_nuF[3b+c(1-t_p^2)]|
+ <=2 sqrt(lambda_F/3).                               (4)
+
+No exact eigenfunction premise is needed for (4). This is a precise
+state-weighted response identity with error, not a closed iteration.
+Explicitly apply the projection argument to N_p-P_e N_p, whose
+conditional mean is zero and whose absolute value is at most1.
+
+2. A GENUINE NONCLOSURE EXAMPLE IN THE ACTUAL WILSON CONFIGURATION SPACE
+The variables N_p do not determine their own conditional updates.
+At the all-identity field, every N_p=0 and every link has w=6. Thus
+P_e N_p=3b(6beta) for every incident plaquette.
+
+On an even N>=4 torus instead take the central link field
+
+ U_mu(x)=(-1)^[x_mu sum_(nu!=mu)x_nu].
+
+Its plaquettes are (-1)^(x_mu+x_nu), so again EVERY N_p=0. The two
+faces in each plane incident on e have opposite signs. Therefore
+W_e=0 for every link and P_e N_p=3/4 for every incident plaquette.
+For any beta>0, 3b(6beta)<3/4, since I_3(6beta)>0.
+
+These are two actual link configurations, including all exterior
+plaquettes, with identical complete amplitude data and different
+amplitude updates. There is therefore no exact update rule depending
+only on that amplitude data, even after subtracting the same Gibbs
+mean from each observable. This does not exclude richer observables
+or a law-weighted contraction. It also does not claim that these
+configurations carry substantial probability under a low state.
+
+At both fields all forces vanish and the alignment defects defined
+below vanish. Thus merely requiring small force, small alignment
+defect, and small N_p still does not establish a common nearly-flat
+positive-plaquette chart. The staple magnitudes and center signs
+cannot be discarded from the argument.
+
+3. A SHARP-CONSTANT ONE-LINK ALIGNMENT FORM BOUND
+For a single tilted-Haar law dnu proportional to exp(k x)dHaar,
+x=q.h, define the positive operator
+A_k=-Delta-k grad x dot grad. For EVERY smooth scalar f,
+
+ k E_nu[(1-x)|f|^2]
+ <=2 E_nu|grad f|^2+(3/2)E_nu|f|^2.                  (5)
+
+This holds at all k>=0. Here is a direct proof that retains the
+back side of S3 instead of assuming local Gaussian behavior.
+Set u=1+x and V_c=(u+c)^(-1/2), c>0. This is smooth and positive.
+The scalar radial operator is
+
+ A_k=-(1-x^2)partial_x^2+[3x-k(1-x^2)]partial_x.
+
+Direct differentiation yields
+
+ A_k V_c/V_c
+  = (k/2)*(1-x)*u/(u+c)-3/4
+                         +[(3/4)c^2+(3/2)c]/(u+c)^2. (6)
+
+The weighted square-completion identity gives
+
+ E|grad f|^2-E[(A_k V_c/V_c)|f|^2]
+       =E|grad f-f grad log V_c|^2>=0.
+
+Drop the last nonnegative term in (6) and let c decrease to zero.
+The remaining factor u/(u+c) increases to1 except at the Haar-null
+south pole. Monotone convergence proves (5). This avoids treating
+the singular comparison V_0 as a globally smooth function.
+
+For f=1 and k->infinity, k E(1-x)->3/2, by the elementary Laplace
+limit of the S3 polar density. Hence the3/2 constant cannot be
+lowered uniformly in k with the derivative term held fixed.
+
+4. TRANSFER TO THE ACTUAL LOW-STATE WEIGHT
+Let
+
+ s_e=q.W_e=sum_(p containing e)Re H_p,
+ delta_e=|W_e|-s_e>=0.                                (7)
+
+The conditional action exceeds its minimum by exactly delta_e.
+Its local field is independent of q. Apply (5) fiberwise and integrate
+the TRUE Wilson exterior marginal to obtain, for every smooth F,
+
+ beta E_mu[delta_e |F|^2]
+ <=2 E_mu|grad_e F|^2+(3/2)||F||^2.                   (8)
+
+The w_e=0 fiber contributes zero on the left. No differentiability
+of h_e with respect to exterior links is needed in this proof.
+For beta>0 and the probability nu_F,
+
+ E_nuF delta_e <=[3/2+2lambda_F]/beta.                 (9)
+
+This is a volume-independent low-state constraint at ANY fixed link.
+It is stronger than just saying the action force is small: the force
+can vanish at q=-h with w>0, while delta_e=2w there. For a fixed set
+J of links, summing (8) costs3|J|/2 in its constant and uses only
+2 E sum_(e in J)|grad_e F|^2 in its derivative term. There is no
+unrecorded union over the lattice.
+
+This controls |F|^2, not |dF|^2. The two measures must not be
+interchanged; gradients of a low state can localize quite differently.
+
+5. AN EXPONENTIAL TAIL FOR A WEIGHTED DEFECT UNDER EXACT LOW STATES
+There is a useful stronger conclusion with a weaker beta exponent.
+Define the nonnegative scalar
+
+ D_e=w_e*delta_e=w_e^2-w_e*s_e.                        (10)
+
+For beta>=1 and an EXACT eigenfunction AF=lambda F with
+0<=lambda<=2, normalize ||F||=1. Then
+
+ E_mu exp(sqrt(beta)*D_e/66)|F|^2<=2,
+ nu_F{D_e>=r}<=2 exp(-sqrt(beta)*r/66).                (11)
+
+Constants are independent of the volume and of the selected link.
+This statement uses the exact eigenfunction equation, unlike (9).
+
+First establish two global inputs. Since w_e<=6, multiplying the
+conditional inequality (5) by w_e and integrating gives, for ANY H,
+
+ beta E D_e |H|^2<=12 E|dH|^2+9||H||^2.              (12)
+
+Also, as a function on the full link configuration space,
+
+ |d D_e|^2<=216 D_e.                                  (13)
+
+To verify (13), at w>0 write x=s/w and t=1-x. Differentiation in q
+gives |grad_e D_e|^2=w^2(w^2-s^2)<=72D_e. Each of the18 other
+links sharing a plaquette with e changes precisely one unit staple,
+through a derivative map of operator norm at most1. The derivative
+with respect to W is
+
+ (2w-s)h-wq,
+ |(2w-s)h-wq|^2=D_e*(2+3t)<=8D_e.
+
+The18 contributions plus the diagonal bound total216D_e. At W=0,
+D_e=w^2-w(q.W) is C1 with zero derivative; the inequality extends
+there. In particular sqrt(D_e) is Lipschitz, permitting the following
+form-domain multipliers without a singularity at its zeros.
+
+Set M_p=E D_e^p |F|^2. The scalar eigenfunction multiplication identity
+is
+
+ E|d(hF)|^2=lambda E h^2|F|^2+E|dh|^2|F|^2.
+
+Apply it to h=D_e^(p/2), p>=1, using Lipschitz approximation if
+needed. Equations (12),(13) yield
+
+ beta M_(p+1)<=(12lambda+9)M_p+648p^2 M_(p-1).         (14)
+
+The base case is beta M_1<=12lambda+9<=33. Put
+X_p=beta^(p/2)M_p. For beta>=1,
+
+ X_0=1, X_1<=33,
+ X_(p+1)<=33 X_p+648p^2 X_(p-1).
+
+Induction proves X_p<=33^p p!, since
+33+(648/33)p<=33(p+1). Summing the nonnegative exponential series
+at parameter1/66 proves the first inequality in (11); Markov gives
+the second. A predetermined neighborhood with k links has union
+bound2k exp(-sqrt(beta)*r/66), with that k factor retained.
+
+For example, on {w_e>=w_0, q.h_e<=0}, D_e>=w_0^2, so an exact low
+state has probability at most2 exp(-sqrt(beta)*w_0^2/66). This suppresses
+nonzero-staple anti-alignment. It says nothing similar about w_e=0:
+both delta_e and D_e vanish there. Nor does it remove aligned nonflat
+stationary fields or collective fluctuations.
+
+6. WHAT REMAINS FOR THE MASS GAP
+The neutral response (1)-(3) and actual state bounds (8)-(14) are
+new inputs to this route. The center example proves that the tested
+amplitude-only closure is unavailable, and identifies which variables
+it loses. The response can be retained exactly using additional
+six-link loops, but iteration then requires a controlled hierarchy
+of neutral observables and their joint correlations.
+
+No strict contraction on that hierarchy, positive global weak-coupling
+gap, or required continuum scaling has been established. A bound on
+local anti-alignment does not by itself exclude low collective modes.
+The common physical imaginary-time rate remains unproved.
+
+Verification: probe_yang_mills_neutral_alignment.py checks the exact
+conditional moments and response, actual centered Wilson examples,
+the smooth comparison identity and form inequality, full-lattice
+derivatives in (13), and the all-moment induction algebra. Finite
+tests supplement the analytical proof; they do not construct an
+actual low Wilson eigenfunction or verify a continuum mass gap.

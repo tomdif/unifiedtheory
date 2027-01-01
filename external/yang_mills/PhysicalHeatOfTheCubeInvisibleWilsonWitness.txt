@@ -1,0 +1,171 @@
+One tick of physical heat on the inverse-Perron cube witness
+19 November 2026
+
+1. An extensive upper bound on the surviving heat
+
+On an even periodic three-dimensional spatial Wilson cut with V sites
+(each side >=4), write S=sum_p(1-Re U_p) over its 3V spatial plaquettes,
+w=exp(-bS/2), with Re=Tr/2. Use product normalized link Haar dU.
+Take the kinetic convolution C normalized by its constant eigenvalue
+to have norm one, and K=w C w. Its restriction to gauge-invariant
+functions is the physical transfer; integrating temporal connectors
+gives the same restriction. Write h>0 for its Haar-normalized Perron
+vector, lambda for its largest eigenvalue, pi=h^2 dU, and
+P=h^(-1)(K/lambda)h=exp(-aH) in L2(pi). These are finite-cutoff objects.
+
+There is an explicit spatial center flip tau described below. For EVERY
+gauge-invariant W for which |W(tau U)|=|W(U)| a.e. and v=W/h^2 is in
+L2(pi), the actual connected or uncentered transfer obeys, for b>=1,
+
+     <v,Pv>_pi / ||v||_pi^2 <= exp[-(3b/2-C_0)V].                    (1)
+
+Here and below fractions refer to nonzero v. All constants are absolute.
+This applies in particular to the witness orthogonal to every translated
+cube in TypicalWilsonExteriorsAndPhysicalEnergyOfSpatialCubeReadings.txt
+section 8. Each trace on an elementary spatial plaquette acquires the
+same minus sign. Every monomial in the witness has the same number of
+such traces, also after the rotation and translation average. The result
+covers arbitrary complex coefficients and any packing size for which
+the witness is nonzero.
+
+2. The center flip and the inverse Perron weight
+
+Let x_i in {0,1} be the parity of site coordinate i. Flip the sign of
+the oriented i-edge based at x exactly when eta_i(x)=1, where
+
+    eta_1=x_2(1-x_3),  eta_2=x_3(1-x_1),  eta_3=x_1(1-x_2).
+
+Each orientation has V/4 negative edges. Every plaquette has odd
+coboundary, since, for example, the two transverse differences on
+a 12-face are x_3 and 1-x_3 modulo two. Cyclically this works on
+all three types of faces. The 3V/4 flipped links are minimal for this
+property: each is incident to four faces and each of the 3V faces
+must meet a flip. The map tau is a Haar-preserving involution
+commuting with spatial gauge transformations.
+
+The kinetic density for each link is proportional to
+exp[-b(1-Re(x_e y_e^(-1)))]. Changing one endpoint by a central minus
+changes the log density by at most 2b. Hence C(tau x,y)<=exp(3bV/2)C(x,y)
+pointwise, also after gauge averaging. Meanwhile S(tau x)=6V-S(x),
+so w(tau x)/w(x)=exp[-b(3V-S(x))]. The positive Perron equation
+lambda h=w C(w h) yields
+
+               h(tau x)/h(x) <= exp[-b(3V/2-S(x))].                  (2)
+
+Put dmu=|W|^2 h^(-2)dU, whose mass is ||v||_pi^2. Combining (2) with
+the exact numerator symmetry and changing variables by tau gives
+
+    integral exp[2b(3V/2-S)] dmu <= integral dmu.
+
+Cauchy-Schwarz for the probability mu/mu(1) now gives
+
+           integral exp(-bS) dmu <= exp(-3bV/2) ||v||_pi^2.            (3)
+
+This handles configurations with intermediate action without a threshold
+or a union bound. In Haar coordinates <v,Pv>_pi is at most
+lambda^(-1)||w h v||_Haar^2, which is exactly lambda^(-1) times the
+left side of (3).
+
+3. Bounding the original Perron normalization
+
+For completeness choose the trial function 1_B of the event that all
+3V individual cut links lie in a quaternion chordal cap of radius
+b^(-1/2) about identity. The Haar mass of the single cap is >=c b^(-3/2)
+and z_b=int exp[-b(1-Re q)]dq <= C b^(-3/2), by the radial SU(2) Haar
+formula. Each spatial plaquette on B has chord <=4 b^(-1/2) and its
+price is half the squared chord. Between two points of B each kinetic
+chord is <=2 b^(-1/2), so C(x,y)>=exp(-6V)z_b^(-3V). Dividing the
+positive integral <1_B,K1_B> by Haar(B) gives lambda>=exp(-C_0 V).
+This trial can use the full kernel before gauge averaging: that
+positive continuous kernel on the compact cut has a unique positive
+Perron vector, which is gauge invariant by uniqueness and normalization.
+Its top eigenvalue is therefore attained also in the physical sector.
+Together with (3) this proves (1).
+
+4. Energy and preparation cost
+
+For E>=0, the spectral theorem gives the squared spectral weight bound
+
+   ||1_[0,E](H)v||_pi^2 / ||v||_pi^2 <= exp[aE-(3b/2-C_0)V].         (4)
+
+In particular this disappears exponentially in bV throughout every
+fixed physical band. The same calculation works even when aE is a
+strictly smaller fixed fraction of (3b/2-C_0)V. If v has finite mean
+energy, Jensen also gives <H>_v >= (3b/2-C_0)V/a.
+
+For t>=a/2, ||exp(-tH)v|| <= ||v|| exp[-(3b/2-C_0)V/2]. If unit v is
+approximated to distance delta<1 by a unit state
+g=exp(-tH)F/||exp(-tH)F||, Cauchy and self-adjointness imply
+
+     ||F|| / ||exp(-tH)F|| >= (1-delta^2/2) exp[(3b/2-C_0)V/2].      (5)
+
+This prices the dense-range approximation in the earlier witness proof.
+The decay in (1) is in cutoff and spatial volume at one time tick.
+It gives no exponential rate in late physical time for a general
+collective state. The projector in (4) can have very small positive
+overlap, and (1) alone does not give the bottom of the support of v.
+
+5. Mixed signs and a near-maximal degree requirement for low energy
+
+Choose a set J of M spatial links with no face touching two chosen
+links. On the even schedules above J can consist of all 3V/4 flipped
+links, since the incidence lower bound is saturated. More generally a
+greedy independent set has M>=3V/13 when each spatial link belongs to
+four distinct plaquettes: there are at most 12 conflicting other links.
+For A contained in J write tau_A for flipping just those links. The
+faces it reverses are all distinct, four per link. If S_A is the sum
+of their original prices then 0<=S_A<=S. The derivation of (2) gives
+
+      h(tau_A x)/h(x) <= exp[-b(2|A|-S_A(x))].                       (6)
+
+Say that W has degree at most k on these center signs if, for Haar
+almost every x, the function A -> W(tau_A x) on the Boolean cube has
+Walsh degree at most k. Its coefficients may be arbitrary functions of
+the remaining variables. Every polynomial of total degree at most k
+in fundamental spatial plaquette traces has this property, since each
+face changes under at most one selected link. Definite global parity
+is unnecessary here.
+
+For k<=M, evaluate the Boolean polynomial in the unflipped coordinates
+1_{e in B}, B=J minus A, from its values with |B|<=k. Its value at
+B=J is the sum, over |I|<=k, of the multilinear coefficients indexed
+by I. Each coefficient is sum_(B subset I) (-1)^(|I|-|B|) W(tau_(J-B)x),
+by inclusion-exclusion. Thus W(x) is a fixed linear combination of
+these nearly fully flipped W's with coefficient absolute sum at most
+
+                   K_Mk=sum_(j<=k) 2^j binom(M,j) <= 3^M.
+
+For each such term, (6) gives pointwise
+ exp(-bS(x))/h(x) <= exp[-2b(M-k)]/h(tau_(J-B)x).
+Multiply by the absolute numerator of the corresponding term, take
+Haar L2 norms, use Haar invariance and the triangle inequality. Thus
+
+   ||exp(-bS) W/h||_Haar <= K_Mk exp[-2b(M-k)] ||W/h||_Haar.
+
+Interpolating with the trivial zeroth moment by Cauchy gives the bound
+for the physical half magnetic weight. In particular the physical band
+satisfies
+
+ ||1_[0,E](H) v||^2 / ||v||^2
+      <= exp[aE+C_0 V+log K_Mk-2b(M-k)].                              (7)
+
+It holds on the ENTIRE indicated linear space of numerators. It also
+controls the projection of any unit vector in [0,E] ONTO that space
+of v's: the two projection products are adjoints and have equal norm.
+The cutoff-dependent degree space is closed at finite volume, since
+h and its reciprocal are bounded, and the Boolean degree projection
+is bounded in Haar space.
+
+Consequently even a mixed-parity candidate with a positive fraction
+epsilon of its norm squared in [0,E] must, if it is represented by a
+degree-k numerator, satisfy
+
+      M-k <= [aE+C_0V+M log 3+log(1/epsilon)]/(2b).                   (8)
+
+This is a statement about h^2 times the cut wavefunction. Even the
+constant physical vacuum wavefunction has numerator h^2, whose sign
+dependence is substantial. No analogous high-degree requirement on
+the physical wavefunction itself follows. Bound (7) is volume-uniform
+as a rate in V and has no condition on k other than 0<=k<=M. A
+positive fraction of missing degrees makes the right side exponentially
+small at large b with bounded aE/V.

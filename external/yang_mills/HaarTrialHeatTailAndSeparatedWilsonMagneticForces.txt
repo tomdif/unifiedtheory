@@ -1,0 +1,214 @@
+The Haar trial-space heat tail and separated magnetic forces in the Wilson wall
+
+20 November 2026. Use the actual positive gauge-projected Wilson transfer K
+on a spatial N^3 torus, V=N^3, with equal spatial and temporal coupling b.
+Write n=2h>=4, rho=K^n/Tr K^n and R=Tr rho^2. The antipodal amplitude
+A=K^h is positive, and the probability of a single spatial wall has Haar
+density m_n(x)=rho(x,x). The matched rectangle has N=2n, fixed positive
+an and b comparable to log(1/a), on the pressure/Ward schedules below.
+
+1. A positive upper bound on the endpoint Haar spin tail
+
+On each raw endpoint link take the Haar Peter--Weyl projection onto
+integer labels l=2j<=L, and let P_L be the product over spatial links.
+It commutes with the gauge group and the electric center. At every n,
+
+  eta := Tr[(1-P_L)rho] <= 3V Pr{Pois(6b)>L}^2.                       (1)
+
+To prove it fix ALL other endpoint links and the remote endpoint of A.
+The path integral for A, as a function of the chosen link q, is a
+positive mixture of exp(H.q) with |H|<=3b: four spatial half-plaquettes
+and one temporal plaquette include that link, even before integrating
+the temporal gauge. For each tilt, replace the exponential by
+e^(-3b) sum_(r=0)^L (3b+H.q)^r/r!. Because 0<=3b+H.q<=6b the error
+is nonnegative and <=Pr{Pois(6b)>L} times the original exponential.
+Integration gives a polynomial in q with the SAME relative pointwise
+error for the original A. Degree <=L lies in the stated harmonic
+subspace of S^3, so the one-link orthogonal projection costs at most
+the square of that probability times the squared L^2 norm of A.
+Integrate the remaining links and divide by Tr K^n=||A||_HS^2.
+Sum the commuting individual link defects to get (1). This projects
+the wall wavefunctions themselves, with no kinetic polar insertion or
+bound on the size of Tr K^n.
+
+For each j>0 there is a fixed C_j so L=ceil(C_j b) makes eta<=a^j on
+the matched sequence, by the Poisson Chernoff bound. With rho_L the
+normalized compression P_L rho P_L/(1-eta), direct block multiplication
+and rho^2<=rho give
+  (1-eta)^2 Tr rho_L^2 <= R <= (1-eta)^2 Tr rho_L^2+2eta.
+In particular a normalized trial v in P_L satisfying
+  <v,K^n v>/Tr(P_L K^n P_L) >= exp(-0.025)/(1-eta)
+would certify -log R<=0.05. The denominator here is the actual
+finite-dimensional compressed heat trace. Its gauge-invariant matrix
+can still have exponentially large dimension in V. Equation (1)
+controls the omitted heat and does not identify a successful vector
+within that matrix.
+
+2. A bounded measurement blind to every spatial-action trial
+
+Write S_sp=sum_p(1-Re U_p). For any oriented spatial edge e, the part
+of this action depending on q_e can be written const-Re(q_e H_e^*),
+where H_e is the sum of the four oriented spatial staples expressed
+as unnormalized quaternions with the covariance of q_e. Define
+  F_e=Im(q_e H_e^*),       N_e=F_e/|F_e|.
+This is the spatial magnetic force up to a common overall sign in a
+left-invariant orthonormal tangent frame. At a zero set N_e=0. In
+Haar measure the zero set is null: the conditional q_e law is Haar
+and H_e is analytic and not identically zero. The vectors rotate
+simultaneously under a gauge rotation at the tail of e.
+
+For two parallel edges e and e+r not incident to a common face, choose
+a fixed short connector between their tails avoiding BOTH edges. Form
+the gauge-invariant scalar
+  Y=N_e . Ad(U_connector) N_(e+r),
+in the convention transporting the second vector to the first root.
+Choose m spatial translates of this patch with all their supports
+mutually separated. Let D record all wall links except the 2m chosen
+edges, together with THEIR 2m scalars Re(q_e H_e^*). The staples and
+connectors are measurable in the raw-link part of D. Conditional on D
+under product Haar, the directions N_e at the 2m pivots are independent
+uniform points on S^2. Indeed the radial scalar is fixed in each
+independent Haar quaternion q_e H_e^*/|H_e|. The m scalars Y are
+therefore iid uniform on [-1,1] conditional on D. S_sp itself is
+measurable in D, since no affected face uses two pivots.
+
+This statement also gives the conditional directions in EVERY trial
+law |v|^2 dx whose density is measurable in D. In particular v may
+have cutoff-dependent complex phase and |v| may be ANY measurable
+normalized function of S_sp, with no smoothness or coupling restriction.
+
+3. The same bounded measurement in the true thermal wall
+
+Fix r=2 e_1. The actual matched microscopic Ward limit for fixed
+based loops gives the joint law of sqrt(b) F_e and its transported
+partner as a centered three-color Gaussian. The linearized force
+in each color is the spatial codifferential of magnetic curvature.
+This follows by expanding the four based plaquettes of F_e, transporting
+the second force using the prescribed connector. All supports and
+fillings have fixed size. The pressure/Ward inputs for full periodic
+rectangles and the remote-exterior comparison are as in section 2 of
+SparseWilsonWallCyclesAndPhysicalSewingPurity.txt and in sections 1-2
+of TotalVariationMixingOfNeutralWilsonPatches.txt. In particular no
+weak-coupling limit for a separate three-dimensional trial theory is used.
+
+For each one-color oriented force let c_i(r) be its limiting autocovariance
+at displacement r, and v_i=c_i(0). Write d_i(k)=exp(i k_i)-1, W=sum|d_i|^2.
+At equal time the covariance multiplier of these three forces is
+  W(W I-d d^*)/sqrt(W(W+4)),
+up to the harmless choice of link origins in off-diagonal components.
+Indeed the spatial curl d_1 kills the longitudinal potential; the
+equal-time temporal integral on transverse potentials is 1/sqrt(W(W+4))
+and d_1^*d_1=W I-dd^*. Squaring that last factor gives the formula.
+Consequently 0<v_i<= integral W dk/(2pi)^3 =6. The multiplier for
+the sum of the three autocovariances is 2 W^2/sqrt(W(W+4)).
+Using the arcsine probability dnu(t)=dt/[pi sqrt(t(4-t))] on (0,4),
+the integral of 1/(W+t) is 1/sqrt(W(W+4)). For a nonneighbor r the
+Fourier coefficients of W-t vanish. Thus
+
+  sum_i c_i(r)=2 int t^2 G_t(r) dnu(t)>0,
+  G_t(r)=[(6+t)I-Adjacency]^{-1}(0,r).                                (2)
+
+At r=2e_1 one nearest-neighbor path of length 2 gives G_t(r)>=10^(-3)
+by the positive resolvent expansion. Since int t^2 dnu=6, some i has
+c_i(r)>=0.004 and c_i(r)/v_i>=1/1500. Choose that orientation. For
+independent colors the two standard Gaussian vectors in R^3 then have
+scalar correlation r_0>=1/1500. The expectation of their direction
+dot product is >=8 r_0/(3pi). Indeed write each component of U/|U|
+in Gaussian Hermite chaoses. At positive r_0 every term in its
+autocorrelation is nonnegative; the total squared linear projection
+is (E|U|)^2/3=8/(3pi) for standard U in R^3. Almost-sure continuity
+of normalization at the Gaussian pair implies an eventual positive
+uniform mean for Y under the true m_n. For example use half the
+displayed lower bound.
+
+Now use spatially separated copies with Ward boxes of radius C b^(1/16)
+disjoint, so m can be of order V/b^(3/16). Each Y is a bounded function
+of the gauge-invariant information of a fixed connected local graph:
+the two force sums are four based face loops, with the second transported
+by the connector. The remote-exterior TV input just cited bounds each
+off-diagonal covariance by C eps_b, eps_b=b^(-1/240)(log b)^(1/4).
+Constants depend on the fixed graph only. Choose a fixed c_0>0 less
+than the eventual mean. For G={m^(-1)sum Y>=c_0}, Chebyshev and the
+conditional Haar bound from section 2 yield
+
+  m_n(G^c)<=C(eps_b+1/m),      Haar(G|D)<=exp(-c m).                  (3)
+
+All conditional and unconditional probabilities in (3) are on the
+same spatial wall but under the two explicitly stated measures.
+
+4. Consequences for the entire trial space
+
+For Pi_D the orthogonal Haar conditional-expectation projection onto
+L^2(D), the conditional estimate implies ||1_G Pi_D||<=exp(-c m/2).
+For the actual full thermal density, apply the Hilbert--Schmidt
+triangle inequality to Pi_D(1_G+1_(G^c))sqrt(rho) and use (3):
+
+  Tr(Pi_D rho) <= [exp(-c m/2)+sqrt(C(eps_b+1/m))]^2 -> 0.           (4)
+
+This excludes the whole subspace, including every superposition of
+functions of S_sp. For a trial with arbitrary phase but |v|^2
+D-measurable, the same bound holds for its thermal weight even if v
+does not lie in the subspace. Indeed operator positivity gives
+|rho(x,y)|<=sqrt(m_n(x)m_n(y)), so
+ <v,rho v> <= [int |v| sqrt(m_n)]^2.
+Split this affinity on G and its complement and apply (3). The literal
+constant Haar wavefunction and the trial exp(-gamma b S_sp/2), at every
+choice of gamma for which it is normalized, are examples. The same
+argument with the stationary Perron wall, when using the corresponding
+stationary version of the cited Ward estimates, bounds the actual
+squared vacuum overlap as well.
+
+Equations (1) and (4) distinguish two different quantities on the
+same matched Wilson model. The spin cutoff keeps almost the full
+thermal trace. An arbitrarily accurate fit of the *total* spatial
+action distribution by a trial wavefunction can still lose the
+force-direction correlations that are already present at one lattice
+spacing scale. Neither result bounds the remaining heat outside an
+effective one-dimensional vacuum trial space.
+
+5. Finite-range actions built from simple closed words
+
+The obstruction extends beyond the one-parameter plaquette trial.
+Fix a real translation-invariant action S_0 that is a finite linear
+combination of spatial translates of finitely many based loop half
+traces, each represented by a word that uses each edge at most once
+on the large spatial torus. Suppose its Hessian at the identity is
+nonzero. Then (3)-(4) hold with different fixed patch, direction,
+test sign and constants for every trial density that is a function
+of S_0. This includes fixed finite-range plaquette and rectangle
+improvements with a nonzero quadratic part.
+
+Each selected link again enters S_0 real linearly, so the normalized
+direction of its S_0 force is conditionally uniform given the scalar
+projection under Haar. Choose the two parallel pivots farther apart
+than any word diameter and avoid them in the connector. The conditional
+independence proof of section 2 then applies. For finding a pair with
+nonzero covariance, let M(k) denote the Fourier symbol of the Hessian
+on one color at the identity. It is a trigonometric polynomial matrix
+by finite range and commutes with global color rotations, giving the
+same matrix on each color. Gauge invariance gives M(k)d(k)=0 because
+identity is critical and the gradient vanishes on its pure-gauge
+orbit. The limiting force covariance has trace multiplier
+   tr(M(k) M(k)^*)/sqrt(W(k)(W(k)+4)).
+The longitudinal projector can be removed using M d=0. As above this
+calculation is for fixed loops under the original 4D Wilson wall;
+the underlying linearized loop sums are curls of fixed face fillings.
+
+The trace multiplier is not a trigonometric polynomial. Choose a
+real ray k=t k_0 where a nonzero lowest Taylor coefficient of M is
+nonzero. If the vanishing order there is d>=1, the trace multiplier
+along that ray has leading nonzero term c |t|^(2d-1), c>0, which is
+not analytic at zero. The vanishing M(0)=0 follows either by flat
+constant infinitesimal connections for contractible fixed words or
+by expanding M(k)d(k)=0 near zero in all directions. A multiplier
+with finitely supported Fourier coefficients would be analytic, so at
+some fixed displacement beyond any prescribed word diameter the sum
+of the three autocovariances is nonzero. Choose an orientation with
+nonzero covariance and multiply its two-direction reading by the sign
+of this covariance. The Gaussian direction test then has nonzero
+positive mean, whereas the actual Haar trial gives independent
+uniform direction dot products. The same finite-graph Ward TV
+estimate and spatial packing prove (4). These constants are for
+each fixed interaction. The argument does not apply to a trial with
+a nonlocal symbol, growing interaction range, or a vanishing quadratic
+part without additional estimates.

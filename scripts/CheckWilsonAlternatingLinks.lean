@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonAlternatingLinks
+
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.neighbor_young
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.fixed_neighbor
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.add_square
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.linear_allocation
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.scaled_chord
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.start_row
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.column_bound
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.alternating_bound
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.return_action
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.visit_price
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.even_rate
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.five_rate
+#print axioms UnifiedTheory.Audit.WilsonAlternatingLinks.four_rate

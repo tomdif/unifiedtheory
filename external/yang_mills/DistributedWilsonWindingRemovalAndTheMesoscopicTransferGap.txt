@@ -1,0 +1,386 @@
+Distributed winding removal and a weak-coupling gap on periodic Wilson boxes
+
+1. Statement and range
+
+Use the homogeneous SU(2) Wilson action b sum_p (1-Re U_p), where Re is
+half the fundamental trace, on an N^3 periodic spatial lattice with infinite
+discrete time. Use normalized Haar measure and no fixed spatial links.
+Write V=N^3, n=3V, S=sum over spatial faces (1-Re U_p), and q=lambda_1/lambda_0
+for the ratio of the two highest eigenvalues of the physical one-tick
+transfer. There are absolute constants C,c>0 such that, for b sufficiently
+large, N>=4 and N^4<=c b,
+
+  -log(1-q) <= C [N^2 sqrt(b) + N^4 + N^3 log(2+b) + log(2+b)].       (1)
+
+Consequently 1-q >= exp(-o(b)) when N=o(b^(1/4)) and b tends to infinity.
+If log(1/a)>=kappa b, kappa>0, the physical first excitation -log(q)/a
+even tends to infinity throughout N<=c_kappa b^(1/4) for sufficiently
+small c_kappa>0. Indeed the right side of (1) divided by b is at most
+C(c_kappa^2+c_kappa^4)+o(1) there. The bound
+applies to all centered physical sources on these boxes, at any preparation
+time. The physical side aN tends to zero. The preceding estimate in
+UnpinnedPeriodicWilsonBoxesAndFlatHolonomyTransport.txt, section 6, covers
+N=o(b^(3/17)). For example N=floor(b^(1/5)) is in the new range.
+Sections 2-4 first prove (1) with the extra factor log(2N) on the left
+of the size condition. Section 6 removes this factor.
+
+2. Spreading the change of all three spatial windings
+
+Use unit quaternions with Euclidean chord, so |1-U_p|^2=2(1-Re U_p).
+Suppose S<=u and Nu log(2N) is sufficiently small. For direction i let
+H(v) be the winding around the full positive i-line based at v. Its angle
+theta=acos(Re H) depends only on the transverse column c, by conjugacy.
+For a transverse j-edge from v to v+j the ribbon of N mixed faces gives
+
+  |H(v)-U_j(v) H(v+j) U_j(v)^(-1)| <= s(c,j),
+  s(c,j)=sum_(k=0 to N-1) |1-U_ij(v+ki)|.
+
+This is telescoping under bi-invariant chord, by moving the transverse
+edge past each successive i-link. Distance from identity for the round
+geodesic metric on S^3 is theta and geodesic distance is <=pi/2 times
+chord. Cauchy-Schwarz on each ribbon now gives
+
+  sum_(c,j) |theta(c+j)-theta(c)|^2 <= C N u.
+
+For scalar f on the square N-torus, osc(f)^2 <= C log(2N) sum|df|^2.
+Indeed Fourier Cauchy-Schwarz gives the bound with factor
+4 N^(-2) sum_(k!=0) (4 sum_j sin^2(pi k_j/N))^(-1), which is O(log(2N))
+by summing square frequency annuli. Choose one sign z=+1 or -1 so the
+angle of zH at a reference column is at most pi/2. For sufficiently
+small Nu log(2N) all zH are in a uniform logarithm chart, of angle <=3pi/4.
+
+Modify only links of direction i, at parameter 0<=t<=1, by
+
+  U_i(t,v)=r(v,t) U_i(v),   r(v,t)=exp[-t Log(z H(v))/N].             (2)
+
+Here H is computed once at the start of this direction's pass. Covariance
+under conjugation and H(v+i)=U_i(v)^(-1)H(v)U_i(v) give the new winding
+exp[-t Log(zH(v))]H(v), hence z at t=1. All other straight windings
+are unchanged. The squared link speed summed over the box is <=C N.
+
+The map Q -> exp[-t Log(Q)/N] is conjugation equivariant and C/N
+Lipschitz in chord on the indicated chart. This follows, for example,
+from Log(Q)=Im(Q) theta/sin(theta) with its smooth extension at 0,
+and bounded divided differences away from the cut at pi. A modified
+ij-face equals r(v,t) U_ij(v) U_j(v) r(v+j,t)^(-1) U_j(v)^(-1).
+Its chord from identity is <=|1-U_ij(v)|+Cs(c,j)/N. Summing squares
+over the N longitudinal positions costs <=C sum of the old squared
+chords on that ribbon. Thus S(t)<=C S(0). Apply (2) in three passes,
+using the signs from the original field. This yields central straight
+windings in all directions at magnetic price <=C u throughout.
+The signs and gauges may depend on the endpoint. Only each individual
+path must be continuous. See DistributedWilsonWindingResistanceThreshold.txt
+for the sharp limitation of the principal-log choice in (2).
+
+3. A gauge estimate once the straight periods are central
+
+Multiply all links crossing the last-coordinate seam in direction i by
+the corresponding z_i. This flat central twist leaves all plaquettes
+and all link distances between simultaneously twisted fields unchanged.
+All straight windings of the twisted endpoint are identity. We undo
+this symmetry on the entire path constructed below.
+
+For any field with these identity periods and S<=C u, there is a gauge
+with sum_e |1-U_e|^2 <= C N^2 u. To see this, choose a base o and use the
+coordinate-order tree transport (directions 1,2,3). For any edge based
+at a fixed offset, commute the appended letter through its ordered suffix
+of at most 2N letters. The resulting word is the tree path to the neighbor.
+On a wrap this step produces a full straight period at the prefix vertex,
+which equals identity there. Each swap costs the chord of one face with
+its appropriate conjugation. Averaging o over all translates, Cauchy-Schwarz
+costs at most C(2N)^2 u/V per offset, since each face occurrence ranges
+uniformly over its orientation. Sum over 3V offsets and choose a base.
+
+Regard a section as one quaternion per vertex. Set T_i psi(v)=U_i(v)psi(v+i),
+D_i=T_i-I, and L=sum_i D_i^* D_i. All norms below use counting measure.
+The last trial gauge gives a unit-length trial section, hence the lowest
+eigenvalue lambda <= C u/N. Choose a lowest eigensection psi normalized by
+||psi||_2^2=V. Then
+
+  sum_i ||D_i psi||_2^2 <= C N^2 u,    ||psi||_infty <= C.             (3)
+
+For the sup norm, |exp(-tL)psi|<=exp(-t Delta)|psi| follows by expanding
+exp[t sum_i(T_i+T_i^*)] in walks and taking norms term by term, including
+the common factor exp(-6t). At t=N^2 the scalar heat 2-to-infinity norm
+is <=C N^(-3/2) by the torus Fourier series. Multiply by exp(lambda N^2)
+and use Nu<=c. Quaternionic norms and identities below may equally be
+read on a real four-component Hilbert space.
+
+Let X^2=sum_(ij)||D_iD_j psi||_2^2. For A=D_i and B=D_j the exact identity
+in real inner products is
+
+  <A^*A psi,B^*B psi>
+     = <BA psi,AB psi> + <[B,A^*]A psi,B psi>.
+
+This follows by moving B to the first slot and commuting it past A^*.
+Both [D_i,D_j] and [D_j,D_i^*] are the difference between two length-two
+parallel transports. For i!=j their pointwise operator chord equals that
+of a translated ij-face, acting on the same shifted argument. For i=j
+both vanish by unitarity. Replace BA by AB+[B,A] in the identity and use
+Hölder with exponents (2,infinity,2) and (2,4,4) in its two error terms:
+
+  X^2 <= ||L psi||_2^2 + C sqrt(u) ||psi||_infty X
+                          + C sqrt(u) sum_i ||D_i psi||_4^2.
+
+For w=D_i psi, apply summation by parts to <D_i psi, |w|^2 w>.
+The map Phi(w)=|w|^2 w commutes with quaternionic isometries and obeys
+|Phi(v)-Phi(w)| <= (3/2)(|v|^2+|w|^2)|v-w|. Cauchy-Schwarz consequently
+gives ||w||_4^4 <= 3 ||psi||_infty ||w||_4^2 ||D_i^* w||_2.
+Also D_i^*D_i=-T_i^* D_i^2. Absorb the linear terms in X, and use
+||L psi||_2^2=lambda^2 V<=C N u^2. Thus
+
+  sum_(ij)||D_iD_j psi||_2^2 <= C u.                                  (4)
+
+The scalar torus inequalities used next are
+||f||_6<=C(||df||_2+N^(-1)||f||_2) and osc(f)<=C sqrt(N)||df||_6.
+One proof interpolates linearly on a fixed triangulation of each unit
+cube. Nodal and interpolated L^p norms are comparable on each cube by
+finite-dimensional norm equivalence. Interpolated derivative norms
+are bounded by the corresponding nearest-neighbor differences, since
+any diagonal difference telescopes through at most three edges. Apply
+the usual Sobolev and Morrey inequalities on a unit continuum torus and
+rescale to period N. For f_j(v)=|D_j psi(v)|, |d_i f_j|<=|D_i D_j psi|.
+Equations (3)-(4) thus give sum_j ||D_j psi||_6<=C sqrt(u). Applying
+Morrey to |psi| yields osc(|psi|)<=C sqrt(Nu). Since its root mean square
+is one, |psi|>=1/2 everywhere after reducing the universal c.
+
+Use the gauge g(v)=psi(v)/|psi(v)|. The transformed link chord is
+|g(v)-U_i(v)g(v+i)|<=2|D_i psi(v)|, by the norm identity for two
+normalized vectors of lengths >=1/2. Its sup norm is <=C sqrt(u).
+Principal link logarithms A_e of the transformed field therefore obey
+
+  sum |A_e|^2 <= C N^2 u,   ||A||_6 <= C sqrt(u),
+  sum |A_e|^4 <= ||A||_2 ||A||_6^3 <= C N u^2.                        (5)
+
+Run the links exp(t A_e) from t=1 to t=0. For their ordered plaquette
+word W_p(t), differentiation of its four unitary factors bounds
+|W_p''(t)|<=C sum_(e in p)|A_e|^2. Interpolation between the endpoints
+W_p(0)=I and W_p(1) bounds the chord by the endpoint chord plus that
+quadratic error. Summing squares over faces using (5) gives
+S(t)<=C(u+N u^2)<=Cu. Summed squared link speed is <=C N^2u.
+Undo the gauge and central seam twist along the entire path. Its endpoint
+is a gauge copy of an exactly flat central seam field.
+
+4. A transfer minorization on the magnetic core
+
+Let r=b^(-1/2), p_b=Haar{|1-U|<=r}, z_b=int exp(-b|1-U|^2/2)dU.
+Both are comparable to b^(-3/2) by spherical Haar measure. The normalized
+temporal-gauge transfer K has kernel
+
+  z_b^(-n) exp[-b(S(x)/2 + (1/2)sum_e |x_e-y_e|^2 + S(y)/2)].
+
+It is w M w for w=exp(-bS/2) and a symmetric Markov convolution M. Its
+physical projection is gauge averaging, commuting with K. It is positive
+semidefinite by positive definiteness of exp(b x dot y) on the sphere.
+The compact, strictly positive kernel gives a unique positive normalized
+top vector h, gauge invariant by uniqueness, with exp(-C n)<=lambda_0<=1.
+For the lower bound test on the normalized indicator of the product r-cap
+about identity in the full link space. There bS and each two-cut kinetic
+price are <=Cn, and the remaining integral contributes (p_b/z_b)^n.
+The full and physical top eigenvalues agree. Also ||h||_infty<=z_b^(-n)/
+lambda_0<=exp(C n log(2+b)) by the eigen-equation and ||h||_1<=1.
+
+Take u=C_0 n/b and G={S<=u}, with a sufficiently large fixed C_0. For
+every physical normalized eigenvector w_1 of eigenvalue >=lambda_0/2,
+||1_(G complement) w_1||_2<=2 exp(Cn-bu/2)<=1/8 since the kinetic
+convolution has norm one. This includes h. Choose c in section 1 after
+C_0 so section 2 applies throughout G.
+
+Given any x,y in G, run sections 2-3 forward at x and in reverse at y.
+Each flat end is gauge equivalent to constant links exp(I alpha_i/N)
+for alpha_i=0 or pi, with one fixed imaginary unit I. To see this in seam
+gauge, use vertex gauge product_i exp(I alpha_i v_i/N). The constant
+triples can be joined through identity by exactly flat paths of squared
+link speed <=C N. Apply one fixed relative gauge to the y half to align
+its representation with the x half. In the projected kernel int K^k(x,g y)dg,
+integrate the final vertex gauge g over a product r-cap about this relative
+gauge. This costs at most C V log(2+b) in the negative log once. A variation
+in that cap changes any terminal link by <=2r and preserves its action.
+
+Use k_h=max(1,ceil(sqrt(b)/N)) equal steps per winding pass and per flat
+segment, and N equal steps per logarithmic segment at either end. The
+total number k<=C(k_h+N) is independent of x,y. With P the sum of the
+center-path kinetic and magnetic prices over time, the speed and action
+bounds give
+
+  P <= C [ N/k_h + k_h u + N u ].
+
+Integrate each interior link at each time over an r-cap about that path.
+The sum of plaquette and kinetic prices throughout the thickened paths
+is <=C(P+k n r^2), by the chord triangle inequality. The cap/kinetic
+normalization gives z_b^(-n)(p_b/z_b)^(n(k-1))>=exp(-C n k).
+Thus on G x G the physical k-step kernel is >=exp(-D), with
+
+  D=C [N^2 sqrt(b) + N^4 + N^3 log(2+b)].
+
+In particular b N/k_h<=N^2 sqrt(b), and all costs of order n k or
+b(k_h+N)u are O(N^2 sqrt(b)+N^4). Existence of a path for each fixed
+pair suffices for a pointwise lower bound on this already defined kernel.
+
+If q>=1/2 choose a normalized eigenvector w_1 orthogonal to h for q lambda_0.
+In the ground state transform the Dirichlet form for k steps has integrand
+(K_phys^k(x,y)/(2 lambda_0^k)) |h(y)w_1(x)-h(x)w_1(y)|^2/(h(x)h(y)),
+and integral 1-q^k. Restrict to G x G. The integral of the squared numerator
+divided by 2 there equals the Gram determinant of 1_G h and 1_G w_1.
+It is >=1/2 by the bad-side norm estimates and orthogonality. Hence
+1-q^k >= exp(-D)/(2||h||_infty^2), and 1-q >= (1-q^k)/k.
+If q<1/2 the same statement is immediate. This proves (1) under the
+original chart condition N^4 log(2N)<=c b. The spectral theorem gives the
+corresponding connected heat contraction q^ell at any ell integer ticks.
+
+5. Why this whole-box comparison loses the vacuum at fixed physical side
+
+Write nu for product Haar on the cut and mu_0=h^2 nu. For any u_*>0 with
+u_*<=V and all sufficiently large b and N>=4,
+
+  mu_0{S<=u_*} <= exp(C V) b^(9/2) (b u_*/V)^(3(V-1)).               (6)
+
+Indeed the gauge-averaged kinetic Markov kernel is <=(C b^(3/2))^(2V+1).
+Keep the V-1 normalized kinetic factors on a spanning tree and integrate
+vertex gauges leaf-first after bounding the other 2V+1 factors by their
+supremum. Cauchy-Schwarz in the probability row of this kernel in the
+Perron equation gives |h(x)|^2<=exp(CV)b^((3/2)(2V+1)) exp(-b S(x)).
+Under nu one can retain 2V-2 independent Haar face holonomies in tree
+gauge. A triangular ordering and its count are given explicitly in
+TwoComplementaryWilsonPlanesInTheOneTickPhysicalTrace.txt, section 2.
+Each new face introduces a distinct Haar link up to earlier transports.
+For one Haar face Y=1-Re U, E exp(-tY)<=C t^(-3/2) for t>=1.
+Exponential Markov at t=(2V-2)/u_* on the retained faces gives
+nu{S<=u_*}<=exp(CV)(u_*/V)^(3(V-1)). Multiplication proves (6).
+
+For the total-action core u_*=c_*/(N log(2N)) sufficient for the
+uniform winding construction, b u_*/V=c_* b/(N^4 log(2N)). In particular
+at fixed positive physical side aN, with b comparable to log(1/a), (6)
+tends to zero, indeed at most exp(-c V log N). This contradicts the
+positive vacuum weight required in section 4 for that choice of core.
+It also tends to zero for N=b^alpha with alpha>1/4. This is an obstruction
+to using that global absolute-action core at those sizes. Fields outside
+it may still admit inexpensive paths. No comparison for their Wilson
+law, for induced boundaries of subboxes, or for continuum existence
+is established here. The improved construction below only requires
+u_*=c_*/N. The same probability bound (6), now with b u_*/V=c_* b/N^4,
+also rules out this larger core on every box of fixed positive physical
+side. WilsonBareCoreExclusionOnPhysicalBlocks.txt extends the exclusion
+to interior blocks and all states of bounded physical energy.
+
+6. Removing the logarithm by a periodic relative connection
+
+We replace sections 2 and the axial trial gauge of section 3 by working
+relative to a constant, possibly noncommuting, background. Here S(U)<=u
+and Nu<=c. The following construction estimates all link and deck errors
+before the nonlinear normalization of the trial section. Details on the
+periodic interpolation also appear in PeriodizedRelativeWilsonTreeSections.txt.
+
+Work first on the periodically lifted box, with origin o and offsets
+in {0,...,2N+1}^3. Use the ordered positive-coordinate path to each offset.
+There are three families of plaquette fillings, determined solely by
+offsets and directions:
+
+  (i) To put the one-edge extension of a path back in coordinate order,
+      swap it through at most 4N+2 letters.
+ (ii) To compare the path to x+N e_i with that to x, move the extra
+      full i-period past its prefix to the origin. There are at most
+      C N^2 swaps. After translation by that period the remaining path
+      has identical link transports on the torus.
+(iii) Interchange the two periods at the base, using N^2 swaps.
+
+For a prescribed list of l swaps, the mean over the base o of the squared
+sum of U-face chords is <=2 l^2 u/V by Cauchy-Schwarz and translation.
+The O(V) comparisons in (i) therefore have total squared cost <=C N^2u
+on average, the O(V) comparisons in (ii) <=C N^4u, and the three in (iii)
+<=C Nu. Choose a single base satisfying all three bounds up to an absolute
+factor by averaging the sum of their normalized costs. The zero-action
+case has all costs zero directly. Let W_i be the three based windings.
+Flip central seams in U to arrange Re W_i>=0 for the signed windings.
+All the preceding estimates still hold since no plaquette chord changes.
+Use these signed W_i below. Define H_i=exp(Log(W_i)/N), constant links.
+For unit quaternions with axes n_i,n_j and angles alpha_i,alpha_j,
+
+  |W_i W_j-W_j W_i|=2 sin(alpha_i) sin(alpha_j) |n_i cross n_j|.
+
+Since 0<=alpha_i<=pi/2, sin(alpha_i/N)<=(pi/(2N))sin(alpha_i).
+By (iii) each constant background face chord is <=C sqrt(u/V).
+Hence S(H)<=C u. Scalar signs or undefined axes at W_i=1 are harmless
+by continuity.
+
+Use the real orthogonal transport q -> U_i(v) q H_i^(-1) on unit
+quaternions. Its face defect in operator norm is at most the sum of the
+U- and H-face chords. Every full i-period at o fixes the same quaternion
+1 because W_i=H_i^N. Let g(x) be parallel transport of 1 outward along
+the ordered lifted path (inverse of transport back to the base). All
+g(x) have unit norm. Then (i) bounds summed squared nearest-link errors
+on the lifted box by C N^2u. For (ii), once the extra period is put at
+the start, its outward transport fixes 1 exactly. Thus the sum of
+|g(x+N e_i)-g(x)|^2 over the required offsets and directions is <=C N^4u.
+In these bounds the deterministic H contributions follow by multiplying
+the per-face bound C sqrt(u/V) by the length of each swap list before
+squaring. No commutativity of the three periods is used.
+
+Define w(t)=max(0,1-|t/N-1|) and W(x)=product_i w(x_i). The shifts by
+mN, m in Z^3, sum to one. Set g_*(v)=sum_m W(x+mN) g(x+mN) for any
+representative x of v. Zero-weight terms are omitted. For x in the
+fundamental cell, all relevant shifts use m in {0,1}^3. Telescoping at
+most three deck differences gives sum_v |g_*(v)-g(x)|^2<=C N^4u, hence
+||g_*||_2^2>=c'V for Nu small. In each difference D_i g_* take the
+weighted lifted-link differences plus a difference of weights. In the
+latter sum subtract g(x) from every g(x+mN) since the coefficient sum
+is zero. Each weight difference is <=1/N. By the deck bound the total
+squared cost of these terms is <=C N^4u/N^2. The weighted lifted-link
+terms cost <=C N^2u as well. This proves the trial Rayleigh bound
+lambda_rel<=C u/N on the original periodic torus.
+
+For an explicit gauge, put psi=exp(-N^2 L_rel)g_*. Heat domination on
+orthogonal fibers gives ||psi||_infty<=1, since g_* is a convex
+combination of unit quaternions. Spectral calculus gives
+||psi-g_*||_2^2<=N^2 <g_*,L_rel g_*><=C N^4u. Thus ||psi||_2>=c' sqrt(V)
+when Nu is sufficiently small. Its Dirichlet energy is <=C N^2u, and
+||L_rel psi||_2^2<=(2e N^2)^(-1)<g_*,L_rel g_*><=Cu.
+The commutator proof of (4) applies to this section directly, since each
+relative face defect is bounded by the U- plus H-chords. It gives
+||D^2 psi||_2^2<=Cu. Scalar Sobolev and Morrey as before give
+osc|psi|<=C sqrt(Nu), hence |psi|>=c'' everywhere. Normalization defines
+the unit-quaternion gauge g. For V_i(v)=g(v)^(-1)U_i(v)g(v+i) this gives
+
+  ||V-H||_2^2<=C N^2u,    ||V-H||_6<=C sqrt(u).
+
+Indeed the chord equals |U_i(v)g(v+i)H_i^(-1)-g(v)|. With
+A_i(v)=Log(V_i(v)H_i^(-1)), (5) holds for these relative logs.
+Interpolate by exp(tA_i(v)) H_i. Each plaquette chord along the path
+is bounded by the sum of its two endpoint chords and C sum_(e in p)|A_e|^2
+using the same four-factor second derivative bound. Consequently S(t)<=Cu
+and the summed squared speed is <=C N^2u. Then scale H_i to 1 by scaling
+all its constant angles to zero. Its plaquette chords only decrease by
+the quaternion commutator formula, and its summed squared speed is <=C N.
+Undo the fixed gauge and central seam twist on the whole path. This
+connects every original field in G to a central flat seam up to gauge.
+
+Use N steps for the relative-log segment and k_h for the constant segment.
+The resulting action and tube costs obey exactly the bounds of section 4
+with condition Nu<=c in place of Nu log(2N)<=c. With u=C_0 n/b this gives
+(1) for N^4<=c b. The localized Gram estimate applies to all physical
+sectors combined. At the endpoint N proportional to b^(1/4), (1) gives
+a linear-in-b exponent with an adjustable coefficient, as in section 1.
+
+Replacing a flat comparison by an arbitrary predictable rough reference
+still meets a quantitative obstacle. On a physical block with aR fixed,
+let K=2R^3-3R^2+1 and let O(1/R) be the total squared tolerance in
+plaquette chord. Even allowing a separate conjugation at every face,
+the conditional Wilson bridge probability of matching one prescribed
+reference is <=exp[-2K log R+(K/2)log log R+O(K)]. This bound also
+covers sequential references that predict each fresh face using the
+previously exposed internal links. See WilsonPlaquetteAnglePredictionOnRoughBlocks.txt.
+
+Verification status. This is an analytic derivation. Section 4 uses
+the transfer/Gram comparison from UnpinnedPeriodicWilsonBoxesAndFlatHolonomyTransport.txt.
+Section 5 uses the tree integration and magnetic face selection from
+KineticWilsonPortInnovationOnEveryRepresentation.txt, sections 4-5.
+PeriodicWilsonCovariantHessian.lean verifies the exact summed commutator
+identity for arbitrary real Hilbert-space operators. The file compiled in
+Lean 4.28.0 with the usual propext, Classical.choice and Quot.sound.
+A numerical check of the section 6 trial, heat and radial interpolation
+on gauge-randomized noncommuting fields at N=4,5,6 gave minimum section
+norms 0.99778, 0.99849 and 0.99840 respectively. Sampled action along
+each relative interpolation was at most its initial action to printing
+precision. The inequalities above allow an absolute multiplicative constant.
+The complete transfer bound (1) is an analytic proof and has not been
+certified as a whole by Lean.

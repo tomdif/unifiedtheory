@@ -1,0 +1,287 @@
+Completeness and conditioning of marked Wilson plaquette regressions
+19 November 2026
+
+This note concerns the exact stationary physical Wilson cut law at a
+finite spatial regulator, with b>=1 and nondegenerate faces. It proves
+completeness of a family of scalar regressions as the genuine temporal
+neighbors vary. It also proves severe nonuniformity of that completeness.
+Neither statement proves a continuum mass gap.
+
+1. The actual conditional fields supply an open parameter set
+
+Use the regression experiment in section 10 of
+CurvatureFramesUnderTheLowStateWilsonGradientMeasure.txt. On cut zero
+choose a noncofacial private set J. For each i in J choose one spatial
+plaquette containing that edge. It contains no other private edge.
+Freeze the other spatial links on cut zero. The price reading is
+
+             X_i=1-v_i.q_i,       |v_i|=1,
+
+with the appropriate fixed quaternion isometry absorbed in v_i. The
+vectors v_i do not depend on either neighboring temporal cut.
+
+Conditioning on the whole spacetime exterior of J leaves the original
+product laws proportional to exp(h_i.q_i)dq_i, where
+
+             h_i=h_sp,i+b(z_i^-+z_i^+),   |h_sp,i|<=4b.
+
+The two z_i are unit quaternions from the two temporal staples. Holding
+the temporal connectors fixed, the distinct parallel links on cuts -1
+and +1 vary these unit quaternions independently for the different i.
+Their sums cover the open ball of radius two in R^4. All finite-cutoff
+Wilson factors and Perron endpoint factors are strictly positive, so
+these choices have full conditional support. Independence of their
+original distribution is not asserted or needed.
+
+Let g be a square-integrable function of the original cut only. Its
+conditional regression coefficient is
+
+ A_i(g)= E[(g-Eg)(bX_i-E(bX_i)) | exterior]
+                            / Var(bX_i | exterior).             (1)
+
+For complex g this convention is linear in g; the features are real.
+All expectations on the right use the exact conditional product law.
+The variance denominator has a positive lower bound v_*>0 uniform
+in b>=1 and the exterior, as proved in section 10 of the cited note.
+
+2. One scalar direction is complete when the field varies
+
+First take one q in S^3 and an integrable f. Set
+
+ F(h)=int f(q)exp(h.q)dq,     Z(h)=int exp(h.q)dq,
+ m_f(h)=F(h)/Z(h).
+
+Both transforms are entire before division, and Z is positive on
+real R^4. The covariance with v.q equals the directional derivative
+partial_v m_f(h). If it vanishes on an open set, real analyticity
+makes it vanish on all R^4.
+
+Choose coordinates h=(x,y), with x in direction v and y in R^3.
+Then m_f(h)=phi(y). Since |q|=1, Delta_h F=F and Delta_h Z=Z.
+Writing r=|h| and substituting F=Z(r)phi(y) gives
+
+ Delta_y phi + 2[I_2(r)/(r I_1(r))] y.grad_y phi = 0.            (2)
+
+The bracket has its continuous value at zero, is strictly positive,
+and tends to zero as r tends to infinity. For each fixed y, first
+send |x| to infinity and then compare with finite x. This gives
+Delta_y phi=0 and y.grad_y phi=0. Smoothness at y=0 makes phi
+constant along every ray with the same value at the origin. Thus
+F=cZ. Differentiating at h=0 and using polynomial density on S^3
+shows f=c almost everywhere. This proof needs no pointwise value
+or regularity of the original f at a pole of the sphere.
+
+For several private spins, apply this argument to one h_i at a
+time, holding the other fields fixed in the product Laplace
+transform. Consequently, if every A_i(g) vanishes for almost every
+actual exterior, g is constant in the private coordinates, for
+almost every fixed remaining current-cut configuration. The open
+parameter set in section 1 and analyticity justify the passage
+from actual almost-everywhere vanishing to (2).
+
+Choose finitely many noncofacial colors covering every spatial cut
+link and one reading per link in its color. If all these coefficient
+families vanish, g is constant on the cut. Positivity of the true
+cut density and Fubini justify intersecting the corresponding
+coordinatewise kernels. In the centered space the regression map
+is therefore injective. This includes gauge singlets and the
+center-neutral sector.
+
+3. A factorially ill-conditioned family in the original cut law
+
+Let C be one fixed elementary spatial plaquette and take the real
+character chi_L(U_C) of the SU(2) representation of degree L, with
+L even and positive. It is center neutral. Holding all but one
+of the four edges fixed makes this character a translated spherical
+harmonic of degree L on S^3, with Haar mean zero and Haar L2 norm
+one.
+
+For such a harmonic f, orthogonality to polynomials of degree below
+L and the exponential Taylor remainder give, uniformly for |h|<=H,
+
+ |F(h)| <= exp(H) H^L/L!,
+ |partial_v F(h)| <= exp(H) H^(L-1)/(L-1)!,    |v|=1.
+
+Here L1(f)<=L2(f)=1 suffices to bound the remainders. Since Z(h)>=1
+and |partial_v Z|<=Z, for L>=H one obtains
+
+ |Cov_h(f,v.q)| <= 2 exp(H) H^(L-1)/(L-1)!.                   (3)
+
+Use H=6b. If a private edge is outside C its coefficient is zero.
+If it is in C, the estimate applies uniformly in the complete
+exterior. A noncofacial color contains at most one edge of C.
+Subtracting the vacuum mean does not change any covariance.
+
+For clarity the true cut norm cannot disappear with L. Write the
+physical transfer as w C_b w with positive Perron h and pi=h^2 Haar.
+For one spatial edge, the four spatial faces give log w Lipschitz
+constant 2b in chord distance; the electric integral in the Perron
+equation adds at most b. Thus log h is 3b-Lipschitz on that edge.
+The conditional pi density in this edge is between exp(-12b) and
+exp(12b) relative to probability Haar. This comparison is independent
+of spatial volume. Conditional variance minimization therefore gives
+
+       Var_pi(chi_L(U_C)) >= exp(-12b).                         (4)
+
+Let g_L be the centered character divided by this actual standard
+deviation. Combining (1), (3), (4), and the four possible active
+edges gives, for the full covering family of colors,
+
+ sum_colors E sum_i |A_i(g_L)|^2
+    <= C b^2 exp(24b) [(6b)^(L-1)/(L-1)!]^2,   L>=6b.          (5)
+
+The constant incorporates v_* and is independent of L and volume.
+The right side tends to zero at every fixed regulator. Hence exact
+completeness supplies no positive lower frame constant on the full
+centered cut Hilbert space, even for local neutral Wilson sources.
+This does not show that these high-spin characters have low physical
+energy.
+
+The same failure occurs in the zero-spatial-momentum shear sector.
+On an isotropic spatial N^3 torus define
+
+ F_L=sum_x [chi_L(U_13(x))-chi_L(U_23(x))],    L even.
+
+This is translation invariant, center neutral, and odd under the
+proper cubic rotation interchanging axes 1 and 2 and reversing axis
+3. Its actual mean is zero. Distinct elementary plaquette characters
+are orthogonal in product Haar: an edge appearing in just one of
+the two plaquettes has zero character integral. Thus
+||F_L||^2_Haar=2N^3. The positive continuous density pi has a minimum
+m_(b,N)>0 relative to product Haar, so ||F_L||^2_pi>=2N^3 m_(b,N).
+No uniform bound for this minimum in N is required here.
+
+Each private edge occurs in at most four summands of F_L. Condition
+on that edge's partners, apply (3) to each term, and integrate any
+other private variables. Every term not containing the selected
+edge contributes zero covariance. Consequently the normalized F_L
+again has total coefficient mass bounded by
+
+       C_(b,N) [(6b)^(L-1)/(L-1)!]^2 -> 0.                    (5a)
+
+This is an original Wilson counterexample to an unrestricted
+observability floor even in that symmetry sector. It is still a
+high-spin sequence, not a bounded-physical-energy counterexample.
+
+4. Positive heat, finite bands and the missing uniformity
+
+For each color, conditional orthogonal projection proves
+
+ E sum_i |A_i(g)|^2 <= v_*^(-1)||g||_pi^2.
+
+The combined regression map is therefore bounded. On the physical
+gauge-invariant Hilbert space, the Markov transfer P is injective
+and self-adjoint, so the range of P^n on its centered subspace is
+dense for every fixed n>=1. Approximate
+each g_L in (5) by P^n f_L, with an error tending to zero. Bounded
+centered f_L may be used by another approximation. After normalizing
+P^n f_L in its true cut norm, the total coefficient mass still tends
+to zero. Thus no positive source-uniform lower bound is obtained by
+requiring only a fixed positive amount of heat preparation. The
+preparation costs are uncontrolled in this density argument.
+The argument may be kept in the same reducing cubic-shear and
+translation-invariant sector for the family (5a), since those finite
+symmetry projections commute with P and preserve bounded tests.
+
+There is a different finite-regulator conclusion on an actual
+physical energy band. Compactness of P makes 1_(0,E0](H) finite
+dimensional for finite E0. If this centered band is nonempty,
+injectivity and continuity of the regression map imply
+
+ inf_{g in the band, ||g||=1} sum_colors E sum_i |A_i(g)|^2 > 0.  (6)
+
+This is an existence statement for a constant depending on the
+regulator and E0. It gives no order-a lower bound along the weak
+coupling trajectory. In using the one-tick estimate, summing over
+r colors costs r: each color separately is bounded above by the
+same physical heat loss. Equation (6) must not be inserted with
+an unproved volume- or cutoff-independent constant.
+
+The concrete remaining task for this regression route is quantitative
+conditioning on the actual bounded-energy or calibrated late family.
+The factorial family (5) diagnoses the failure of extending such a
+claim to unrestricted sources; it does not resolve its low-energy
+version.
+
+Independent read-only audit of the open temporal-field support, the
+Laplace-transform argument and the high-spin scope: passed. The two
+neighboring cuts must be distinct; the stationary law and periods at
+least three have this property, whereas period two is excluded.
+
+5. Which high-spin failures can survive a true physical preparation?
+
+There is a quantitative check on the examples above using only the original
+stationary path. Let P be its cut transfer, and let chi_L denote the
+unnormalized character of degree L (spin L/2). For an arbitrary collection
+of n distinct unoriented elementary spatial plaquettes and arbitrary
+complex coefficients a_p, set F=sum_p a_p chi_L(U_p) and g=F-E F.
+The following estimates are uniform in the finite spatial torus with
+sides at least three. There are absolute c,C such that, putting
+
+  B_L=C (L+1) exp[-c min(L^2/(1+b), L)],
+
+one has ||Pg||_pi <= B_L sum_p |a_p|. If L>=C sqrt(1+b) and
+(L+1) B_L is sufficiently small, one also has
+
+ ||g||_pi^2 >= c sum_p |a_p|^2,
+ ||P^t g||_pi/||g||_pi <= C sqrt(n) B_L       for all real t>=1.    (6)
+
+The physical band projection up to energy E_* obeys the same relative
+upper with an extra factor exp(aE_*). The conclusion includes the
+actual zero-momentum even-degree shear with both signs.
+
+For the conditional mean, fix any single edge of p in the original
+four-dimensional path. After its plaquette isometry the spin is vMF
+with concentration k<=6b and mode r. Character convolution gives
+E[chi_L(U_p)|exterior]=[I_{L+1}(k)/I_1(k)] chi_L(r).
+This uses the same SU(2) character normalization as the physical kinetic
+transfer. To bound the ratio for k>=1 shift the Fourier contour of
+the integral for I_{L+1}(k) by an imaginary t of the decaying sign.
+This gives at most exp[-(L+1)t+k(cosh t-1)] I_0(k). On k>=1 the
+ratio I_0(k)/I_1(k) is bounded (positive continuous with limit one).
+Take t=min(1/2,(L+1)/(2(1+k))) and use cosh(t)-1<=t^2 for this range.
+For 0<k<=1 the nonnegative Bessel series and I_1(k)>=k/2 give an
+upper C (k/2)^L/(L+1)!; k=0 uses Haar directly for L>0. This proves
+the uniform bound B_L for the absolute conditional mean of the character.
+The preceding spatial cut is contained in the exterior. Taking predictions
+of each contribution given that cut and then centering gives the claimed
+upper on ||Pg||. Spectral calculus gives both subsequent heat bounds.
+
+To control the denominator for arbitrary signed sums, first note that
+E chi_L(U_p)^2>=1/4 uniformly once L+1>=C sqrt(1+b), even conditionally
+on the exterior of its designated edge. For a proof let alpha be the
+class angle. The radial density p(alpha) is the spherical integral of
+v^2 for v=sin(alpha)sqrt(rho), with the normalization of radial area
+included. It vanishes at 0 and pi. Section 9 of the curvature-frame
+note gives int |v'|^2 <=1+9b after integration in angle and direction.
+Hence int |p'|<=2 sqrt(1+9b). Integration by parts bounds the absolute
+mean of cos(2(L+1)alpha) by sqrt(1+9b)/(L+1). Since
+chi_L^2=sin^2((L+1)alpha)/sin^2(alpha)>=sin^2((L+1)alpha), this proves
+the assertion with room to spare.
+
+Choose a fixed finite coloring of spatial links such that no plaquette
+contains two links of one color. On any color C the conditional variance
+given all other spacetime links splits into the sum over e in C of
+the variances of sum_{p containing e} a_p chi_L(U_p). The conditional
+single-character means have magnitude <=B_L. For DISTINCT plaquettes
+p,p' incident on e there is another link f in p that is not in p'.
+Conditioning on the complement of f therefore gives
+|E chi_L(U_p) chi_L(U_p')|<=(L+1)B_L. This last bound is on the
+ordinary expectation after integrating the color exterior. Subtracting
+the conditional means adds at most B_L^2 to the bound on each averaged
+off-diagonal covariance. The averaged diagonal is at least 1/4-B_L^2.
+Each e meets only four spatial plaquettes, so the averaged covariance
+matrix on this group is >=(1/8)I for (L+1)B_L sufficiently small.
+Sum the conditional variances over the finitely many colors; each
+plaquette contributes four times, while each color variance is at most
+Var(F). This proves the first inequality of (6) without a volume loss.
+
+In particular a normalized local high-spin character with
+L/sqrt((1+b)log(2+b)) tending to infinity has vanishing norm after
+one tick along a refining weak-coupling sequence. On fixed physical
+spatial volumes with n=O(a^-3) and b comparable to log(1/a), even the
+translation sum in (6) disappears if L is a sufficiently large constant
+times log(1/a). This rules out those specific near-blind inputs as
+sources with a nonzero surviving norm under this normalization. A tiny
+component at a bounded physical energy may still survive if one
+subsequently renormalizes by its tiny norm; no gap is inferred.

@@ -1,0 +1,132 @@
+19 November 2026. Suppression of many-link fluctuations in the
+original homogeneous SU(2) transfer, in the physical cut norm.
+
+1. Uniformization of a thermal plaquette price
+
+At any spatial cutoff choose n plaquettes on one spatial cut, with
+distinct private edges of one link color. No action face contains
+two selected edges; take edge-disjoint plaquettes for simplicity.
+Let z denote all other cut links. The record W of every spacetime
+link except the selected edges contains z and the preceding cut.
+Given W the private edges have independent normalized vMF laws with
+staple tilts of lengths <=6b, including both temporal staples.
+
+Set theta_i=k Re U_(p_i) modulo 2 pi. With normalized circle Haar
+m(dtheta), the conditional density p_i of each theta_i satisfies
+
+                  |p_i(theta)-1| <= C(1+b)/k =: eps.              (1)
+
+Here k>0; take eps<1. Indeed the real-coordinate density f_i(x)
+of Re U_(p_i) has total variation <=C(1+b), uniformly in the
+exterior, by the proof in RandomColorRefreshOnActualWilsonHeat.txt,
+section 2. Extend it by zero to the line (the endpoints vanish).
+With d=2 pi/k, its circle density at theta is
+d sum_j f_i(theta/k+jd). On each interval from one point of this
+grid to the next the error against the integral is bounded by d
+times the variation on the interval. Summing proves (1). For b>=1
+one may take k=tau b. On the circle this differs from the phase of
+the thermal price b(1-Re U_p) at frequency tau by a rotation and
+reflection. The bound holds for *all* circle readings, with an
+absolute constant independent of mesh and spatial volume.
+
+2. All linear combinations with many active coordinates
+
+Let F(z,theta_1,...,theta_n) be any complex cut amplitude depending
+on the private edges only through these phases; dependence on the
+other cut links z is unrestricted. At each z, suppose its product
+Haar decomposition in the phases has order >=j: all nonzero Fourier
+terms have nonzero frequencies on at least j distinct circles.
+Denote this space by U_j. It includes unrestricted superpositions
+over different subsets and frequencies. Finite cut norm suffices.
+
+Let M be the actual stationary physical transfer, and let P_low(E)
+be the spectral projection on [0,E], including the finite-cutoff
+vacuum. For gauge-invariant F the following bounds hold:
+
+   ||MF||_pi^2 <= B ||F||_pi^2,
+   ||P_low(E) F||_pi^2 <= exp(2aE) B ||F||_pi^2,                 (2)
+   B = Pr(Binomial(n,eps^2) >= j).
+
+For a specified common set of j required coordinates one may use
+B=eps^(2j), with no dependence on n. Also the Dirichlet form for
+refreshing the entire chosen color of central links is at least
+(1-B)||F||_pi^2: its complement knows less than W. The proof needs
+neither other time dynamics for the colors nor a spectral gap.
+
+Here is the reason the tail in (2) does not pay a separate price
+for each possible subset. Conditional on W work in the tensor
+product of L^2(p_i dm). The Haar-mean-zero subspace of factor i is
+orthogonal in this metric to u_i=(1/p_i)/sqrt(int 1/p_i dm).
+The squared length of the component of the unit constant 1 in
+u_i-perp is
+
+       d_i=1-1/(int 1/p_i dm) <= eps^2.
+
+For the inequality bound the convex function 1/x on [1-eps,1+eps]
+by its secant and use int p_i dm=1 to obtain int 1/p_i<=1/(1-eps^2).
+For eps=0 the assertion is immediate. The subspace U_j is the sum
+over |S|=j of tensors constrained to be Haar-mean-zero on S and
+unconstrained elsewhere. This description is algebraic up to
+closure, independent of the choice of complement to Haar-mean-zero.
+The finite-product norms for p_i and for Haar are equivalent at
+fixed cutoff, so their closures agree. Split each factor orthogonally
+as span(u_i) plus u_i-perp. U_j consists exactly of the terms with
+at least j perpendicular factors. The squared norm of the projection
+of the unit product constant onto U_j is therefore the probability
+of at least j successes for independent Bernoulli variables of
+parameters d_i. It is <=B by coupling with uniform random numbers.
+If the same j coordinates must always occur, the value is the
+product of their d_i instead. This computes the exact norm of the
+conditional-mean functional on each such product fiber.
+
+Conditional Cauchy--Schwarz now gives
+|E[F|W]|^2 <= B E[|F|^2|W]. Projecting onto the preceding cut and
+using stationarity gives (2); on the spectral band, M>=exp(-aE).
+In particular testing a possibly heat-prepared state against F
+gives |<M^l h,F>|<=sqrt(B)||h|| ||F|| for l>=1. No resampling of
+an auxiliary action or replacement of the Perron norm is involved.
+By the factorial-moment bound B<=binom(n,j) eps^(2j),
+B<=2^(-j) if j>=2e n eps^2. Thus at fixed sufficiently large
+thermal-price frequency *an entire sector*, with activity on a
+fixed positive fraction of n disjoint plaquettes, is excluded to
+exponential accuracy from any bounded physical energy band.
+
+3. Cost of the earlier high-order counterexample
+
+Let U be the unit phase on an additional disjoint plaquette with
+no selected edge and W_n the product of the n phases above.
+It has unit modulus. Both |E W_n| and |<U,W_n>| are <=eps^n by
+the specified-set bound with the exterior retained. The centered
+version g_n of U+n^(-1/2) W_n therefore has
+|<g_n,W_n>| >= n^(-1/2)-O(eps^n). If
+||M^l h-g_n||<=1/(4 sqrt(n)), l>=1, then for all sufficiently
+large n
+
+                         ||h|| >= eps^(-n)/(2 sqrt(n)).            (3)
+
+This sharpens the dense-range observation in the earlier note:
+that damaging many-plaquette component cannot be reproduced to
+its own scale from inputs of polynomial norm at even one tick.
+It does not rule out writing it as a tiny addition below the
+specified error, or a slow component on other spatial variables.
+
+There is also a class of unmarked time-additive observables with a
+uniform stochastic lower bound. Take F in U_j with sqrt(B)<=1/4,
+and set g=(I-M)F. This is a centered cut function. Its one-color
+conditional fluctuation norm is >=(sqrt(1-B)-sqrt(B))||F||,
+by (2) and the triangle inequality for the conditional residual.
+For F_L=L^(-1/2) sum_t g(X_t), the actual four-dimensional color
+Dirichlet numerator is independent of L and at least
+(sqrt(1-B)-sqrt(B))^2 ||F||^2/Q. Here Q includes both parities
+and all colors, as in ParityResamplingAtSquaredPhysicalScale.txt.
+Its limiting variance is exactly <F,(I-M^2)F> <= ||F||^2:
+sum the geometric time correlations in the spectral measure with
+the factor (1-lambda)^2. Vacuum terms vanish and dominated convergence
+applies even without a gap. This proves the positive ratio for these
+particular difference sources. They need not include the arbitrarily
+late calibrated sources on which the physical gap estimate is required.
+
+The surviving alternatives include low-frequency functions and
+collective dependencies spread weakly across many coordinates.
+Equations (2) and (3) do not bound the physical energy of those
+states, even when they are gauge-invariant and center-neutral.

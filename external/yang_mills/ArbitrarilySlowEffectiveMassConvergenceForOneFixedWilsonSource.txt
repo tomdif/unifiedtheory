@@ -1,0 +1,193 @@
+Arbitrarily slow effective-mass convergence for a fixed neutral source
+19 November 2026
+
+Fix a positive reference time t0, a physical length l, and ANY positive
+nonincreasing function d(u) tending to zero. There is one real, even
+spatial smearing f, independent of the unknown mass and of the original
+input state, with the following property. Write H,P for the neutral
+energy-momentum generators in an infinite-volume relativistic Wilson
+phase, m for its excitation threshold and v for any fixed nonzero
+centered physical vector. For w=fhat(P)v let G_w(s)=<w,exp(-sH)w>.
+For every fixed physical time increment T>0, at all sufficiently large
+physical times s (depending on v,T),
+
+    1-exp(mT) G_w(s+T)/G_w(s) >= d(s/t0).                         (1)
+
+One may prescribe, for example, an inverse iterated logarithm. The
+vector, the smearing, its radius parameters and both heat operators
+at lag T are fixed throughout the late-time test. The same f preserves
+the positive-energy spectral measure class of EACH input. It can
+apply to a fixed nonzero physical stress-trace source with m taken
+to be that scalar's own invariant-mass threshold. On any fixed
+interval 0<T_min<=T<=T_max the late lower bound is simultaneous.
+
+This is a result on normalized physical heat in the reconstructed
+theory, using its forward energy-momentum spectrum. In a fixed
+source that sees m, the left side of (1) still tends to zero.
+The statement controls how slowly it can tend to zero even after
+normalization by the source's actual positive-time heat. It adds
+that control to the absolute, almost-exponential filter bound in
+NearlyExponentialPhysicalHeatFromSpatialSmearing.txt.
+
+1. The fixed source and its spatial localization
+
+In dimensionless position units y=x/l, for any chosen eps>0 the
+smearing can be chosen Schwartz, of L1 norm <=1, with
+
+ int |f(x)| exp[|y|/(log(2+|y|))^(1+eps)] dx < infinity.         (2)
+
+Its Fourier transform is positive at every p!=0, equals zero to all
+orders at p=0, and obeys the following quantitative bound for all
+sufficiently large u:
+
+   sup_(l |p|_infty <= d(u)^(1/4)) |fhat(p)| <= exp(-u^2).        (3)
+
+Here |.|_infty denotes the largest absolute Cartesian component.
+We give an elementary construction since arbitrary prescribed d and
+the simultaneous spatial-tail bound are both needed.
+
+First in one frequency coordinate form the sum of independent centered
+uniform variables on intervals of half-widths h_k. For k>=2 take
+h_k=c/[k(log(k+2))^(1+eps/2)], with c small enough that their sum is
+less than half of h_1. The resulting compactly supported frequency
+density is nonnegative and positive around the origin, by conditioning
+on that tail and then integrating the first uniform. Its real-space
+Fourier factor is a product of sinc(h_k y). For all large |y| and
+all k<=c' |y|/(log(2+|y|))^(1+eps/2), apart from any fixed initial
+indices, one has h_k |y|>=2 by taking c'>0 sufficiently small.
+Each such sinc factor has modulus <=1/2, and all other factors
+have modulus <=1. Hence the inverse transform of the density is
+bounded by C exp[-c'' |y|/(log(2+|y|))^(1+eps/2)]. Fourier inversion
+then also shows that the compact frequency density is smooth.
+
+Products in three coordinates, finite positive sums of translates and
+a fixed dilation of this density give a smooth nonnegative even bump
+chi, supported in a shell c0<=|p|_infty<=C0 and strictly positive
+on 1<=|p|_infty<=2 for fixed constants 0<c0<1<2<C0. Indeed use a
+small cube bump, cover the compact target shell by finitely many of
+its positive interiors, and include the reflected centers. Its
+inverse transform retains the preceding bound, with changed constants,
+by choosing a coordinate of largest absolute value. In particular
+for EVERY fixed dilation of chi its inverse transform is integrable
+against the weight in (2). The slightly smaller power 1+eps/2 in the
+logarithm absorbs an arbitrarily small fixed coefficient in its real
+space decay.
+
+Set l=1 temporarily, chi_j(p)=chi(2^j p), j all integers, and define
+A_j as the supremum of those u>=1 for which d(u)^(1/4)>=c0 2^(-j).
+Use A_j=0 if this set is empty. Each A_j is finite. Choose strictly
+positive coefficients c_j with
+
+  c_j <= exp(-j^2),
+  c_j(1+||chi_j||_infty+||inverseFourier(chi_j)||_(weighted L1))
+                                  <= 2^(-|j|-3) exp(-A_j^2),
+
+the L1 weight being (2). The inverse Fourier transform f of the sum
+of c_j chi_j then satisfies (2) and ||f||_1<=1. The dyadic shells
+have bounded overlap and cover every nonzero frequency with a
+positive term. The first coefficient bound makes the sum and all
+its derivatives vanish to infinite order at zero and decrease faster
+than every power at infinity: derivatives of order k on shell j
+cost at most C_k 2^(jk). Thus f is real even Schwartz. If a shell
+meets the ball in (3), u<=A_j by its inner radius. Summing the
+second coefficient bound proves (3). Rescale f by l^(-3) f(x/l)
+to restore physical units. All coefficients were fixed before
+choosing v, T, or any measured preparation time s.
+
+2. The relative bound for the same prepared state at every clock
+
+Work with the joint positive measure mu_v of H,P. On the excitation
+space H>=sqrt(m^2+|P|^2) in joint spectral order: Lorentz covariance
+puts the rest of each positive-mass orbit in the joint support and
+a nonzero null orbit makes the global threshold zero. Also the
+projection {P=0,H>0} vanishes. If it contained a vector, its nonzero
+boosts along one axis would put it on rays disjoint from the original
+ray, contradicting strong continuity as the boost tends to identity.
+One may alternatively check both claims shell-by-shell for a scalar
+field with its actual Kallen-Lehmann mass law.
+
+The source w is therefore nonzero with equivalent positive spectral
+measure to v, since |fhat|^2>0 off p=0. For fixed v there exist
+B_v<infinity and c_v>0 with
+
+      G_w(s)>=c_v exp(-B_v s),     c_v=mu_w{E<=B_v}>0.
+
+This is a bound using the true heat denominator and an actual portion
+of the source's own positive spectral measure. No common lower norm
+or threshold estimate is assumed for all v. Under the probability
+exp(-sE) dmu_w/G_w(s), the ball in (3) thus has mass at most
+||v||^2 exp[-2(s/t0)^2+B_v s]/c_v, eventually at most 1/2.
+On its complement,
+
+ E-m >= sqrt(m^2+l^(-2) d(s/t0)^(1/2))-m
+      >= c_(m,l) sqrt(d(s/t0))
+
+for d<=1, by rationalizing the square root. In the entire distribution
+E>=m. Consequently the left side of (1), which is precisely the
+expectation of 1-exp[-T(E-m)], is at least
+
+         (1/2)(1-exp[-T c_(m,l) sqrt(d(s/t0))]).
+
+This exceeds d(s/t0) eventually, including uniformly for T>=T_min>0.
+For a scalar source one can instead take the infimum of its own
+invariant mass support, since the stronger cone bound holds throughout
+that measure. For a nonzero Gaussian-smoothed stress trace the
+Lorentz shells have weight near rest (or arbitrarily low null energy),
+so its energy and invariant-mass thresholds coincide. For general v
+the global bound (1) holds regardless of whether v sees m. Whenever
+the input's energy threshold equals m, Laplace concentration at the
+lower endpoint gives G_w(s+T)/G_w(s)->exp(-mT). This proves the
+claimed arbitrarily slow approach for the fixed physical source.
+If a total family is needed, the one smearing has dense range on the
+excitation space because its bounded self-adjoint spectral multiplier
+has zero kernel there.
+
+The implementation needs only real spatial translates of the original
+Wilson preparation. Use fhat(P)v=int f(x) U_x v dx with the harmless
+choice of Fourier sign for an even f. Each finite spatial integral is
+a norm limit of finite translate sums by strong continuity, and the
+L1 tail controls the truncation. At each fixed physical s,T the true
+nonzero denominator permits passing the resulting Gram ratio through
+the usual ordered continuum limits if the original translated source
+receipts hold. No uniform-in-s relative lattice convergence, nor a
+spectrum condition on the finite Wilson lattice, is used. There is
+one limiting source, not a family whose coefficients change with s.
+
+3. Why exact compact support would change the result
+
+Any nonzero integrable smearing with a genuine exponential moment
+has a real-analytic Fourier transform near every real momentum and
+cannot vanish to infinite order at zero. Compact support implies
+this analytic property as well. A separate single-shell test shows
+why some such restriction matters for the LATE RATIO, and not merely
+for this proof of (3).
+
+Consider a scalar positive mass shell m>0 probed with a Gaussian
+test that is nonzero at rest. Further apply any fixed nonzero spatial
+smearing with an exponential moment. Its Fourier transform has a
+first nonzero homogeneous Taylor polynomial of finite degree k at
+zero. The shell heat then has leading asymptotic
+
+             const exp(-ms) s^(-(3+2k)/2),    const>0.
+
+Rescale p=s^(-1/2)q in the mass-shell integral d^3p/(2E).
+The squared polynomial is nonnegative and has positive Gaussian
+angular integral. Away from a neighborhood of zero the energy
+exceeds m by a positive amount. The same rescaling including E-m
+shows the normalized mean excess energy is
+(3+2k)/(2s)+o(1/s). Including its square gives O(1/s^2). Therefore
+1-exp(mT)G(s+T)/G(s)=(3+2k)T/(2s)+o(1/s). This excludes a universal
+prescription forcing an arbitrary larger schedule in this analytic
+source class even on a single ordinary massive shell. It does not
+assert the existence of such an isolated Wilson particle.
+
+Inequality (1) uses the original Hilbert-space spectrum without
+adding a hypothetical soft sector or changing the Yang-Mills action.
+Its smearing may nearly cancel the low momenta, and (2) does not
+place it inside a bounded spatial region. An actual positive
+constant on the right at indefinitely late times would be a
+different assertion: for sources seeing m it contradicts the
+limiting normalized ratio. Taking m=0 in the reasoning also gives
+a freely prescribed vanishing lower bound on uncorrected heat loss
+without first knowing whether the physical mass is positive. This
+does not prove a mass gap.

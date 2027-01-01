@@ -1,0 +1,277 @@
+ALL NONIDENTITY CENTER HISTORIES ESCAPE IN THE ORIGINAL FIXED BUFFER
+2026-11-17. Authorized swarm continuation, center branch.
+This is a computer-assisted finite-buffer theorem, not a continuum gap.
+
+Verification status: the independent pinned DRAT-trim checker VERIFIED
+the Boolean certificate. A separate guarded Python checker verified
+all 24,296 trimmed RUP additions and the empty clause, using 193,096,484
+unit propagations and no SAT library. Parent and two independent peer
+reviews pass. No new Lean formalization or construction replay is claimed.
+
+1. Exact scope and conclusion
+
+Keep the ORIGINAL 5x4x3 spatial root box, four free times, 720 free SU2
+spatial links, 274 touching spatial plaquettes at each time, 900 temporal
+bonds, identity spatial collars, and BOTH identity time walls. A updates
+root columns 0..3 and B updates 1..4. Each has 576 links; their overlap
+has 432 and each exclusive fringe has 144. S is the original Wilson
+action with convention exp(-beta S).
+
+Every nonidentity CENTER history z in {+I,-I}^720 admits a legal A or B
+action-decreasing move. The conclusion includes arbitrary different
+patterns at every time, rather than just a single spatial pattern.
+In particular no nonidentity center is a common GLOBAL A/B conditional
+minimum. The true minima are never restricted to center or gradient
+trials in forming the regret
+
+                    G(U)=2S(U)-min_A S-min_B S.
+
+Let eta(U,z)=sum_(all720 links) price(z_e^-1 U_e). On the UNION of tubes
+around ALL nonidentity centers, the combined quantitative statement is
+
+                 eta(U,z)<=2^-48  ==>  G(U)>=2^-19.           (1)
+
+Nearby U may be fully noncommuting and arbitrarily time varying.
+Both genuine conditional marginal normalizers are retained below.
+The identity center is correctly excluded: its action and regret are0.
+
+The new part is an exhaustive Boolean certificate for the previously
+unclassified center class. Its 971 fixed legal ORIGINAL-LINK directions
+include collective space/time variations. For every configuration in
+that class, at least one has strictly negative original Hessian form.
+The proof is a saved finite certificate, not a failure to find survivors
+in numerical sampling and not a numerical eigenvalue threshold test.
+
+2. Exact reduction from all 720 signs to the remaining Boolean class
+
+The preceding center results close four cases. They retain exactly the
+geometry and normalization stated above:
+
+ (i) A negative fully-free spatial face: SwarmCurvedCenterEscape.
+ (ii) All touching spatial faces positive: SwarmGenuineFringeClosure.
+ (iii) At most one distinct nonidentity 180-link spatial pattern among
+       the four slices, with any time mask: SwarmVaryingCenterIntervals.
+ (iv) A link with at least three negative incident original faces:
+       SwarmCurvedCenterEscape.
+
+The remaining class has positive fully-free spatial faces at every
+time, at least one negative boundary face, at least two DIFFERENT
+nonidentity LINK patterns at different times, and at most two negative
+faces incident to each link. These conditions are all necessary for a
+center not covered by the four established cases. They are not silently
+strengthened to single-vertex or isolated-pattern conditions.
+
+For each time, the free graph G has 107 vertices and 180 edges. Its
+incidence E has GF(2) rank106. The 98 fully-free spatial face rows have
+GF(2) rank74, and D_full E=0. Since 180-74=106, their kernel is EXACTLY
+the image of E over GF(2). Consequently every remaining link pattern
+can be represented by vertex bits g_v(t),
+
+                 bit(z_uv(t))=g_u(t) XOR g_v(t).              (2)
+
+No center configurations are lost by using these 4x107 bits. The graph
+is connected, so its only redundant vertex bit is the common flip.
+Fixing g_0(t)=0 separately at each time is therefore without loss.
+It does not impose equality of physical link patterns at different
+times. Both walls remain their original identity LINK fields.
+
+Each boundary spatial face is its actual free-path endpoint product,
+so its negative-face bit is the XOR of its two endpoint vertex bits.
+Fully-free face bits are0. Each temporal face is the XOR of the link
+bits at its two slices, using0 at a wall. The resulting 1996 face bits
+are exactly those obtained from the original oriented link-face matrix
+D (1996x720). Multiplicities, truncated boundary faces and both walls
+are included.
+
+The exclusion of single-pattern histories is expressed in LINK bits:
+there exist times t<u which are both nonidentity and whose 180-link
+vectors differ. Vertex configurations differing by a common sign are
+not incorrectly counted as different patterns.
+
+3. The fixed original-link Hessian witnesses
+
+For a center history z and a real link vector v in one Lie axis, the
+legal trial is U_e(theta)=z_e exp(i theta v_e). Every original word
+commutes along this trial, giving the EXACT action difference
+
+ S(U(theta))-S(z)=sum_(p=1..1996) sigma_p(z)
+                                      [1-cos(theta(Dv)_p)],
+ H_z(v)=sum_p sigma_p(z)(Dv)_p^2.                            (3)
+
+A fixed vector is legal in A if it vanishes at every root-column-4
+link, and legal in B if it vanishes at every root-column-0 link, at
+all times. Every one of the 971 saved integer vectors passes one or
+both of these exact support tests. They are genuine directions in the
+full original block, not updates of an auxiliary induced subproblem.
+
+Write b_p=bit(sigma_p) and q_p=(Dv)_p^2. A nonnegative Hessian test is
+the integer pseudo-Boolean inequality
+
+ H_z(v)>=0  <=>  sum_p q_p b_p <= floor((sum_p q_p)/2).        (4)
+
+The certificate SwarmAllCenterCertificate.json lists the 971 sparse
+720-coordinate integer vectors. Their inequalities are necessary for
+any common global A/B minimum, independently of how they were found.
+The proof checker reconstructs D and every coefficient in (4).
+
+Discovery initially preloaded local/worldline/interval-pair directions,
+then added exact integer interval directions found by numerical
+eigensolvers. Numerical discovery is not used in verification. A native
+Boolean solver found a contradiction and extracted this smaller core.
+That native result is only provenance; the independent proof below is
+the exhaustive certificate.
+
+4. Explicit CNF and independent unsatisfiability proof
+
+scripts/build_yang_mills_all_center_cnf.py deterministically encodes:
+
+ * the four vertex-bit gauges and the exact face XOR relations in (2);
+ * at least one negative spatial boundary face;
+ * at least two distinct nonidentity link patterns;
+ * no three of the six incident original face bits simultaneously1
+   at any link, preserving repeated face functions as multiplicities;
+ * all 971 inequalities (4).
+
+The encoder imports NO SAT solver. Its auxiliary gates are Boolean
+AND, XOR and majority gates, each specified by its complete equivalence
+clauses. Constants use one explicitly false variable. Balanced binary
+addition computes the weighted sums. For each zero bit of the integer
+upper bound, the comparator says that a matching higher prefix forces
+the sum's current bit to0. Therefore every assignment satisfying the
+listed mathematical conditions extends to an assignment satisfying the
+CNF by assigning the gates their truth values. This forward implication
+is what the exhaustive center argument requires.
+
+The generated CNF has 64,379 variables and 270,872 clauses. A separate
+Glucose4 run produced a 197,472-line clausal proof. The official
+DRAT-trim checker at pinned commit
+2e3b2dc0ecf938addbd779d42877b6ed69d9a985 independently returned VERIFIED.
+Its checked core contains 79,155 input clauses and 24,296 lemmas, with
+1,859,752 resolution steps and ZERO RAT lemmas. The final encoder was
+replayed read-only and reconstructed the checked CNF byte-for-byte
+(5,438,865 bytes). Proof and input hashes are stored in the receipt.
+
+There is also a separate Python unit-propagation checker which imports
+no SAT library. It verifies the deletion-free subsequence of additions
+from the trimmed proof against the SAME full original CNF:
+all original clauses and every previously verified addition are kept.
+For each new clause C, unit propagation from those clauses plus NOT C
+must reach a contradiction. Only then is C retained. The final empty
+clause must be checked the same way. Inductively every retained clause
+is entailed by the original CNF, so this is an ordinary RUP proof.
+Ignoring the solver's deletion records here is deliberate and sound;
+no unchecked addition is accepted. Its final result is in the receipt.
+
+The first deletion-aware Python replay rejected addition6118. A separate
+solver's propagation routine agreed: under that deleted prefix it was
+not RUP, while retaining the original clauses made it RUP in BOTH
+implementations. The proof was not accepted at that failure. The
+deletion-free replay checks a stronger retained-clause proof instead.
+The separate standard DRAT checker additionally validates an
+unsatisfiability certificate extracted from the original clausal proof.
+Unused raw lemmas are not treated as individually certified by its
+backward core check.
+
+Primary proof-format reference and source:
+ https://github.com/marijnheule/drat-trim
+No external mathematical claim of a Yang--Mills gap is used.
+
+Since this CNF is unsatisfiable, no remaining center can satisfy all
+971 nonnegative tests. Thus at least one legal vector has H_z(v)<0.
+This is the only exhaustive solver implication used in the theorem.
+
+5. Uniform finite action and noncommuting tube bounds
+
+All 971 vectors obey the following EXACT integer bounds:
+
+       ||v||^2<=534,  sum_p (Dv)_p^4<=22886,  max_p|Dv|<=7.
+
+If the test in (3) is negative, it is an integer and hence <=-1. With
+theta=1/128, the elementary cosine remainder gives
+
+ S(z)-S(U(theta))
+ >=1/(2*128^2)-22886/(24*128^4) >2^-16.                    (5)
+
+No small-eigenvalue or floating sign decision enters (5). The finite
+set of directions gives one uniform original-action margin across the
+entire remaining center class.
+
+For U=z exp(iX), shortest logarithms satisfy ||X||^2<=5 eta(U,z).
+Use the same legal relative trial V(U)=U(theta) exp(iX). Centers are
+stationary for the original action. Its global Riemannian Hessian norm
+is at most20 (four spatial and two temporal incidences per free link).
+Along the center-to-trial geodesic its gradient norm is therefore at
+most20 theta ||v||. Taylor expansion at z and U(theta) gives
+
+ S(U)-S(V(U))>2^-16-20 theta sqrt(5*534) sqrt(eta)-100 eta
+             >2^-16-9 sqrt(eta)-100 eta.
+
+At eta<=2^-42 this is greater than2^-17. Since V(U) changes only one
+actual block and both true conditional deficits are nonnegative,
+
+             G(U)>2^-17 on these remaining-class tubes.      (6)
+
+The earlier fully-free-negative and three-incidence cases have the
+stronger eta<=2^-40, G>=2^-17 bound. The fully-spatial-flat center
+case has eta<=1/64, G>=23. The all-single-pattern case has
+eta<=2^-48, G>=2^-19. Taking the weakest of these constants and (6)
+proves the all-center statement (1).
+
+6. Genuine normalized fringe tail and what this does not prove
+
+For a region R of complete original configurations, let
+
+ C_beta^R(x,z)=integral_(432 overlap links)
+       1_R(x,u,z) exp[-beta S(x,u,z)]du / sqrt(I_A(z)I_B(x)).
+
+Both I_A and I_B integrate ALL576 updated links. At their actual global
+minima, the established original Hessian/Haar-cap bound is
+
+ I_A>=K_beta^-1 exp(-beta min_A S), and similarly for I_B,
+ K_beta=12^576 exp(5760) beta^864, beta>=1.
+
+Consequently (1) gives for the union of all nonidentity-center tubes
+
+                ||C_beta^R||_HS<=K_beta exp(-beta/2^20).       (7)
+
+All integration measures are probability Haar. This is a pointwise
+true-regret estimate before integration, so there is NO factor2^720
+and no replacement of either marginal by an ordinary joint probability.
+
+The entire fixed-buffer center class is now covered. General curved
+NONCENTER configurations outside these tubes remain uncontrolled, as
+do full centered fringe contraction, scale propagation, actual RG
+source recovery and the common physical exponential decay estimate.
+This theorem neither establishes the continuum Yang--Mills mass gap
+nor exhibits an unsurpassable physical obstruction.
+
+7. Verification and reproducibility
+
+The final guarded Python replay completed successfully on
+tmp/ym-all-center28.cnf and tmp/ym-all-center28-trimmed.drat, retaining
+all original clauses and all previous checked additions. Its exact
+input and proof hashes and 24,296-addition result are recorded in
+tmp/ym-all-center-rup28-verification.json. The checker rejects Python
+optimization mode explicitly, so -O/-OO cannot disable its assertions.
+The final encoder and diagnostic checker have the same rejection.
+
+The earlier raw-proof replay was deliberately terminated after at
+least 52,000 checked additions to prioritize the smaller complete
+proof. It is recorded as PARTIAL, not as a successful verification.
+Its source snapshot predates the optimization guard; the COMPLETED
+trimmed replay used the final guarded checker from its start.
+
+The final original-geometry diagnostic checks GF(2) completeness,
+all 971 legal directions and exact bounds, the combined Taylor/tube
+budget, the link-pattern exclusion predicate, two independent original
+quaternion escape/tube evaluations, byte-identical CNF reconstruction,
+and the completed independent proof receipts. Numerical quaternion
+evaluations supplement the exact theorem; they are not exhaustive
+evidence. The full verification receipt is
+tmp/ym-all-center-certificate28-verification.json.
+
+To replay the logical certificate without rewriting frozen outputs,
+run the deterministic encoder with a fresh --output CNF path, compare
+it to the saved CNF, then invoke scripts/check_yang_mills_rup.py on the
+saved CNF and trimmed proof with --retain-deleted and a fresh --output
+JSON path. No proof search or floating eigensolver is needed.

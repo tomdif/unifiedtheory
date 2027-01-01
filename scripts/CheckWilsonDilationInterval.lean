@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonDilationInterval
+
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.padded_gaussian
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.three_or_four
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.pressure_increment
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.reassemble
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.charge_trace
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.charge_mark
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.charge_schur
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.high_h
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.low_h
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.ratio_payment
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.history_coefficient
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.history_payment
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.maximum_slope
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.ratio_order
+#print axioms UnifiedTheory.Audit.WilsonDilationInterval.common_margins

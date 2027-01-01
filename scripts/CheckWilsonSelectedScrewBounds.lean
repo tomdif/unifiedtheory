@@ -1,0 +1,19 @@
+import UnifiedTheory.Audit.WilsonSelectedScrewBounds
+
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.second_join
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.translated_join
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.odd_leading_power
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.extra_pair
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.rate_spacing
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.one_node_per_interval
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.avoid_nodes
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.two_rates
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.variance_identity
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.affine_cancellation
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.normalized_variance
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.initial_length_fraction
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.modulus_slack
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.folded_distance
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.propagation_margin
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.pressure_tail
+#print axioms UnifiedTheory.Audit.WilsonSelectedScrewBounds.pressure_return

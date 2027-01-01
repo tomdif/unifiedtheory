@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonCoupledCorners
+
+#print axioms UnifiedTheory.Audit.WilsonCoupledCorners.barrier_scale
+#print axioms UnifiedTheory.Audit.WilsonCoupledCorners.quadratic_jensen
+#print axioms UnifiedTheory.Audit.WilsonCoupledCorners.barrier_mix
+#print axioms UnifiedTheory.Audit.WilsonCoupledCorners.barrier_chord
+#print axioms UnifiedTheory.Audit.WilsonCoupledCorners.barrier_closure
+#print axioms UnifiedTheory.Audit.WilsonCoupledCorners.new_weights_total
+#print axioms UnifiedTheory.Audit.WilsonCoupledCorners.new_weights_mean
+#print axioms UnifiedTheory.Audit.WilsonCoupledCorners.normalization_bound
+#print axioms UnifiedTheory.Audit.WilsonCoupledCorners.response_slack
+#print axioms UnifiedTheory.Audit.WilsonCoupledCorners.physical_scale

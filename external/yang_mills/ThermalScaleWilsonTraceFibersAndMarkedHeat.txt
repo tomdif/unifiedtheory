@@ -1,0 +1,380 @@
+How much hidden Wilson information survives at a physical preparation?
+19 November 2026. Analytical estimates for the homogeneous SU(2) Wilson law.
+
+1. A uniform conditional variance bound for ordinary short Wilson loops
+
+Use the action b sum_p (1-Re U_p), normalized Haar on unit quaternions.
+At a central spatial cut keep hidden the 16 parallel direction-1 links
+q_i in a 4 by 4 square of one seam. Assume enough room to embed the
+stencil without periodic identifications. Write E for ALL other links
+of the spacetime path, including adjacent time slices and temporal links.
+Choose two roots, one in each tangential plane at the ends of the
+hidden links. Join each root to the relevant ends of q_i by fixed
+bounded paths in its own plane. Then H_i=P_i q_i Q_i runs between the
+same two roots for every i, with P_i,Q_i determined by E. Set
+             G_ij = Re(H_i^(-1) H_j) = H_i dot H_j .
+These are normalized fundamental traces of contractible, bounded-length
+Wilson loops. Both common endpoint gauges cancel. Let F record ALL
+elementary spatial plaquette traces of the central cut.
+
+Uniformly in b>=1, the spatial volume and the value of E, one has
+
+  sum_(i,j) E[ Var(G_ij | E,F) | E ] >= c/(1+b)^2.               (1)
+
+Here conditioning on E means the canonical local Gibbs specification;
+the spatial traces are averaged over their actual conditional law.
+The estimate is for a fixed finite family, with no choice of a favorable
+exterior. In particular the sum of conditional variances of the prices
+b(1-G_ij) is bounded below by an absolute positive constant in (1).
+For E=identity both powers are sharp in order as b grows. There the two
+temporal faces at each link alone give price >=2 sum_i (1-Re q_i).
+The normalizer is bounded below by c b^(-48/2) on a product of
+b^(-1/2) balls, since every incident price is bounded there by C/b.
+Integration of the Gaussian upper envelope gives fourth moments of
+the angles <=C b^(-2). Each 1-G_ij is at most a constant times the
+sum of their squared angles. Ordinary Gibbs variance bounds the
+averaged conditional variance from above.
+
+For calculations with exterior color frames one can alternatively
+use nine links in a 3 by 3 square, close them by fixed exterior paths
+to a common root, and record the entries of each adjoint loop matrix
+in a frame made from two nonparallel exterior loop holonomies.
+The latter exist almost surely; for external deterministic values
+one may use arbitrary fixed frames to state the coordinate inequality.
+With A denoting this family of entries the corresponding lower bound
+is sum E[Var(A | E,F)|E]>=c/(1+b). The 4 by 4 version above uses
+ordinary traces only and needs no frame choices or divisions.
+
+2. Local reduction at a width of order b^(-1/2)
+
+At fixed E the law mu on M=(S^3)^16 has smooth density rho proportional
+to exp(-b S_E) in product Haar. Only a fixed number of plaquettes touch
+the patch. Their first and second covariant derivatives are bounded
+uniformly in E. In particular ||Hess log rho||<=C b and the magnitude
+of its Laplacian is <=C b everywhere. On the compact product manifold,
+integration by parts gives
+        int |grad log rho|^2 dmu = -int Delta log rho dmu <= C b.
+At least half the mass therefore has |grad log rho|<=C' sqrt(1+b).
+On balls of radius O(h) near this set, h=c_0/sqrt(1+b) with fixed
+small c_0, the max/min density ratio is bounded by an absolute constant.
+This uses the Hessian bound along short geodesics and is why a global
+exponential change-of-measure cost can be avoided.
+
+Cover the good set by product boxes of coordinate radius h with bounded
+overlap of their threefold enlargements. For example use a maximal
+separated net in the good set for the product max distance, adjusting
+the separation by fixed constants. Volume comparison on a fixed product
+of spheres bounds overlaps independent of h. In a box use translated
+stereographic coordinates, each quaternion equal to its center times
+ ((1-h^2 |x|^2)/(1+h^2 |x|^2), 2h x/(1+h^2 |x|^2)).
+Take products B_1,B_2 of 3-balls of radii 1,2 in x. All boxes may
+be taken in these coordinates. Divided by mu(B_1), the density dx
+on B_2 is bounded above and below, and its log derivative in x is
+bounded. These facts include the Haar Jacobian. All constants depend
+only on the fixed stencil and chart conventions.
+
+3. A motion preserving even the measured elementary traces
+
+The varying F contains at most 2d(d+1)=40 real numbers for a d=4
+square. A neighboring pair or outward boundary bond on the seam gives
+one spatial trace. There are 3d^2=48 real variables. In the chart
+let H be the 4 by 16 real matrix with columns H_i. Besides dF(V)=0
+require the six equations <dH(V), A H>_F=0 for a basis of skew
+4 by 4 matrices A. All 46 or fewer linear equations on V have
+rational coefficients in x of bounded degree: all matrix entries
+are formed by quaternion products, inverses at unit norm, and
+derivatives of those fixed words. Clear the common positive
+denominators; their degrees are bounded independently of E,h.
+
+There is a nonzero polynomial vector field V of bounded degree
+solving ALL these equations throughout B_2. If the coefficient
+matrix has maximal rank r>0, pick r rows and r columns witnessing
+a nonzero polynomial minor and add one more column. The signed
+r-minors in those r+1 positions give a nonzero vector. It kills
+the selected rows identically, and every row because the augmented
+(r+1)-minors vanish identically. At rank zero use a constant vector.
+No lower bound on a chosen minor is needed. Rescale V so its sup
+norm on B_1 is one. Finite-dimensional equivalence of polynomial
+norms gives ||V||_(C^1(B_2))<=C and int_(B_1)|V|^2 dx>=c.
+This normalization is performed afresh on each local chart.
+
+If H has smallest singular value s>0, the Gram differential
+Z -> H^T Z + Z^T H has kernel {A H:A^T=-A} and on its orthogonal
+complement has smallest singular value >=s. Indeed, using left and
+right orthogonal changes of basis, H=[D,0] with D positive diagonal.
+For Z=[B,C] the off-blocks are D C and its transpose. On a diagonal
+entry of B the multiplier is 2 D_ii, and on (B_ij,B_ji) the one
+nonzero row is proportional to (D_ii,D_jj). This proves the bound
+including its kernel. Also |dH(V)|>=c h |V|, since the individual
+quaternion charts have that least stretching and exterior translations
+are isometries.
+
+Uniformly over the centers of all 16 columns, except on a subset of
+B_1 of relative Lebesgue volume <=C delta, the first four columns of
+H have least singular value >=delta h/2. To see this sample the
+chart coordinates independently uniformly on the unit 3-balls.
+Each column has Haar density <=C h^(-3) supported on a cap of
+radius C h. For any unit vector n in R^4 the region in that cap
+with |q dot n|<=delta h has Haar volume <=C delta h^3. In the
+angular coordinate q dot n the spherical slices near zero have
+bounded Jacobian, and a slice through the cap has area <=C h^2.
+Condition on the three other columns and use a unit normal to their
+span. With probability >=1-C delta each column has distance at
+least delta h from the span of the other three. When this occurs
+the four rows of the inverse of the column matrix have norms at
+most 1/(delta h), by the distance-to-span identity. Appending the
+remaining columns only increases H H^T. Take delta fixed small
+enough that the exceptional set accounts for less than half of
+int |V|^2 on B_1. This is legitimate even though V is chosen from
+the trace equations on that box, since sup |V|<=1 there.
+
+Consequently, with D_ij=V G_ij and A_0=sum_ij int_(B_1) |D_ij|^2 dx,
+          A_0 >= c h^4 .                                          (2)
+For the 3 by 3 framed version there are 27 variables, 24 measured
+traces and no skew constraints. The map to all adjoint matrices has
+least stretching >=c h in the scaled chart (the derivative of Ad is
+injective and left and right rotations are isometries). The same
+argument gives A_0>=c h^2 there without a singular-value test.
+
+4. From a motion inside a fiber to actual conditional variance
+
+Let chi be a smooth cutoff, one on B_1 with compact support in B_2
+and bounded first derivatives. For each component G define the
+field Z_G=chi (VG) V. For the chart density rho_x set
+             T_G=-rho_x^(-1) div_x(rho_x Z_G).
+It is orthogonal to every bounded measurable estimator phi(F)
+in the integral on B_2. For smooth functions of F use integration
+by parts and V F=0; the pushforward signed measure with density
+T_G rho_x annihilates polynomials in F, hence all bounded Borel
+functions on the compact trace range. Local compact support removes
+boundary terms. Estimators can be clipped to the range of G.
+
+Each VG is a bounded-degree rational function with denominator a
+product of fixed powers of (1+h^2|x_i|^2). These denominators,
+their reciprocals and first derivatives are uniformly bounded on
+B_2. By polynomial norm equivalence applied to each numerator,
+ ||VG||_(C^1(B_2)) <= C ||VG||_(L^2(B_1,dx)).
+This relative estimate is essential when VG is small. Together
+with the density bounds and the estimates on V it implies
+ sum_G int_(B_2) |T_G|^2 dmu <= C mu(B_1) A_0.
+On the other hand, summing the integration-by-parts identities,
+ sum_G int_(B_2) (G-phi_G(F)) T_G dmu
+          = sum_G int chi |VG|^2 dmu >= c mu(B_1) A_0.
+Cauchy--Schwarz now bounds the total squared error on B_2 below
+by c mu(B_1) A_0, for any family of estimators. Sum over the cover
+using bounded overlap and the positive good-set mass, then use (2).
+This proves (1) for the conditional expectation estimators. The
+argument is uniform over every fixed exterior, not over the
+individual numerical values of its measured spatial traces.
+
+5. Errors occur with positive probability at the thermal scale
+
+In fact there exist absolute c_1,c_2>0 such that every estimator,
+even one returning an arbitrary real 16 by 16 matrix, satisfies
+
+  Pr(||G-Ghat(E,F)||_F >= c_1/(1+b) | E) >= c_2 .                 (3)
+
+In each chart choose a component for which ||VG||_(L^2(B_1))
+is at least a fixed multiple of sqrt(A_0). Its sup and gradient
+on B_2 are at most C sqrt(A_0), by part 4. On a subset of B_1
+of measure >=c its magnitude is >=c sqrt(A_0). The flow of the
+polynomial field V for a sufficiently small fixed positive time
+tau is injective on B_1, stays in B_2 and has Jacobian and inverse
+Jacobian bounded by constants, by its uniform C^1 bound. It keeps F
+EXACTLY fixed. Along paths from this subset the chosen derivative
+keeps its initial sign and at least half its initial size by the
+gradient estimate and the bounded speed. The endpoint readings
+therefore differ by >=c sqrt(A_0)>=c h^2. At least one end must
+have the asserted prediction error. The two endpoints have comparable
+density under change of variables. Bounded overlap of the boxes
+and their good-set coverage give (3). This explains why (1) cannot
+be accounted for solely by rare large-angle configurations.
+
+More than one direction survives the observed traces. Impose one
+additional linear equation V<L,G>=0 for an arbitrary fixed real
+matrix L of Frobenius norm one. Its coefficients are rational of
+the same bounded degree, and there are still only 47 rows for 48
+unknowns. The proof applies to the projection of G perpendicular
+to L, since dG(V) already belongs to that complement. In particular
+the second largest eigenvalue of the averaged conditional covariance
+of all entries at fixed E is >=c/(1+b)^2: choose L along the largest
+eigenvector and divide the trace bound on its orthogonal complement
+by the fixed number of entries. On a fixed d by d square with
+d>=4 the argument gives at least d^2-2d-6 such eigenvalues, with
+constants depending on d. This last version makes no uniform claim
+as the patch grows.
+
+6. The original sparse observation and spatial momentum sums
+
+Put a patch strictly inside one candidate hidden tube of
+ShortWilsonTubeContractionFromExteriorLinksAlone.txt. Its exterior
+test uses none of these center-cut links. Strengthen the actual
+record Y by revealing ALL links except this patch if the tube passes,
+the patch too if the tube fails, and ALL central spatial elementary
+traces in either case. This enlarged record determines Y. On a passing
+tube its conditional variance is exactly the one in (1), after
+averaging over the measured spatial traces. The indicator of passing
+is E-measurable, so no additional tilt of the hidden links occurs.
+Consequently the lower bound for sum_ij E Var(G_ij|Y) is at least
+c Pr(tube passes)/(1+b)^2. The per-tube failure probability of the
+stated record is <=C exp(-c b^0.02) on the aligned Wilson sequence.
+
+More generally place mutually separated translates of the fixed
+stencil in the tubes. No elementary face meets two different hidden
+patches and each loop uses only its own private links and common
+exterior data. After revealing the complementary links, passing
+statuses, and traces, the remaining patch laws factor. This is
+conditional independence under the original Wilson law including
+its vacuum boundary factors, since the patches lie at an interior cut.
+For deterministic complex coefficients c_d and G_ij,d in patch d,
+
+ sum_ij E Var(sum_d c_d G_ij,d |Y)
+     >= c/(1+b)^2 sum_d |c_d|^2 Pr(tube for d passes).           (4)
+
+The same holds for b(1-G_ij,d) with the factor b^2 on the right.
+In particular the residual noise persists in a spatial average
+with unit l^2 weights and in every Fourier phase of those weights.
+The sum over ij remains in this assertion. A fixed-component or
+positive-physical-time covariance of that average is a different
+quantity. No spatial independence before conditioning was used.
+
+7. A heat-prepared coefficient with its own physical norm
+
+Use the true stationary transfer M=exp(-aH), G(s)=||g||_pi^2
+for g=exp(-sH/2)f. Write B_ij=b(1-G_ij) for the short ribbon prices.
+The subscript on G_ij always denotes a matrix entry, whereas G(s)
+denotes scalar heat. At the central cut and preceding cut write
+g_0=g(X_0), g_-=g(X_(-1)). In the enriched record used above
+g_- is known. On a passing tube (1) yields, after averaging over F,
+
+ sum_ij E Var(g_- B_ij | enriched record)
+                    >= c E[|g_-|^2 1_(tube passes)] .
+
+Distances to the closed prediction space are 1-Lipschitz in the
+full Hilbert direct sum of the 256 components. The difference from
+g_0 B_ij has norm at most C b sqrt(2 [G(s)-G(s+a)]). Conditioning
+on the original Y can only increase prediction errors. Thus
+
+ [sum_ij E Var(g_0 B_ij |Y)]^(1/2)
+ >= sqrt(c E[|g_-|^2 1_(tube passes)])
+                            - C b sqrt(G(s)-G(s+a)).              (5)
+
+Here the weighted bad-tube probability really is small compared to
+G(s) in a bounded energy band or at calibrated positive preparation.
+For clarity, take the outside times l,r delimiting the O(bR)-tick
+test interval about the cut. Passing is guaranteed if every plaquette
+in the enlarged patch has angle <=b^(-1/2+0.01). For any ONE offending
+face inside the interval the Perron-normalized path kernel between l,r
+has norm <=C exp(-c b^0.02). This is the single microscopic box,
+one-tick instance of the positive marked-transfer estimate (23) in
+LocalWilsonActionDefectsAndTheTransferEnergy.txt (spatial endpoint
+weights may cost a factor of two in the exponent). Ordinary transfers
+outside the marked tick are contractions. A union bound over only
+polynomially many faces bounds the bad-event kernel norm by
+delta_b<=C exp(-c' b^0.02). This argument uses the full operator
+estimate on the aligned regulator sequence; a small vacuum
+probability by itself would be insufficient.
+
+Let t_*=max(|l+1|,|r+1|). By adding and subtracting
+conj(g(X_l)) g(X_r) and applying Cauchy--Schwarz under the original
+path law, including the bad indicator,
+ E[|g_-|^2 1_bad]/G(s)
+   <= delta_b + 2 sqrt(2[1-G(s+a t_*)/G(s)]) .
+For a fixed physical energy band the relative losses for m ticks
+are <=1-exp(-a m E). For a nonzero calibrated source it suffices
+that G(s_0/2)/G(s_0) is uniformly bounded at one s_0>0. Log
+convexity then bounds 1-G(s+u)/G(s)<=C u for every s>=s_0.
+Since t_*=O(bR) and b=O(log(1/a)), these estimates and (5) give
+
+ sum_ij E Var(B_ij(X_0) g(X_0) | Y) >= c' ||g||_pi^2            (6)
+
+on every sufficiently fine mesh, uniformly at all these late
+preparation times. The statement also holds at the other central
+port by the same construction. Subtracting the deterministic vacuum
+mean of each marked observable does not change its conditional
+variance. Combining with the actual two-port conditional correlation
+bound gives an order-one lower bound, in units of ||g||_pi^2, for
+the SUM of the corresponding j-tick Dirichlet forms of the marked
+states. In particular it does not arise from an uncontrolled
+L-infinity preparation cost for g.
+
+8. A fixed amount of the measured response occurs at cutoff energy
+
+Take the evidence E,F of part 1 with the patch always hidden,
+regardless of an adaptive test. That evidence includes the preceding
+cut X_(-1). By part 7 with passing probability one, contraction of
+conditional expectations, and stationarity and reversibility,
+
+ sum_ij <B_ij g,(1-M^2) B_ij g>
+   = sum_ij E Var(B_ij(X_0)g(X_0) | X_(-1)) >= c ||g||^2 .      (7)
+
+This uses just one time step in the conditional experiment. The
+cut-dependent estimator which uses the entire preceding slice is
+the true M(B_ij g). For uniformity it suffices that
+b^2[1-G(s+a)/G(s)]=o(1), or for a band ceiling E, b^2 aE=o(1).
+
+The upper size of these same 256 marks is independent of b. Every
+bounded contractible loop in this fixed test has a filling of
+bounded size in its spatial box. Telescoping parallel transports,
+the triangle inequality for quaternion chords, and Cauchy--Schwarz
+give 1-G_ij<=C S_D, for the sum of plaquette prices on a common
+fixed finite set D. (Plaquettes may occur several times in a
+chosen word filling; all multiplicities are bounded.) The magnetic
+erasure bound in BianchiPriceForASpatialInnovationAtPhysicalWilsonHeat.txt,
+equation (3), is ||M^(1/2) exp(b S_D) M^(1/2)||<=exp(C |D|)
+on the aligned Wilson sequence. Since x^2<=C exp(x) for x>=0,
+
+        sum_ij ||B_ij g||^2 <= C ||M^(-1/2)g||^2 .               (8)
+
+The norm on the right is squared heat at s-a for g=exp(-sH/2)f,
+and at most exp(a E)||g||^2 in the spectral band [0,E]. It is
+bounded by C'||g||^2 for the preparations in part 7; for example
+log convexity bounds G(s-a)/G(s) from the calibrated reference
+ratio for s>=s_0 and a<=s_0/4 (use the slope to the left of
+s_0-a, controlled from s_0/2 and s_0).
+
+Choose a fixed small lambda>0. For energies below lambda/a one
+has 1-exp(-2aH)<=2 lambda, and for all energies this multiplier
+is at most one. By (7),(8), choosing lambda so 2 lambda C'<c/2,
+
+    sum_ij ||1_[lambda/a,infinity)(H) B_ij g||^2 >= c/2 ||g||^2. (9)
+
+In particular on every fixed physical-energy band this is a
+positive operator inequality after compression, holding for every
+superposition there with the same constants. Centering the marked
+vectors against the vacuum leaves (9) unchanged at the positive
+threshold. It shows that a fixed fraction of the total size of
+these ordinary local loop marks excites the ultraviolet spectrum
+of the true transfer. Equation (9) gives no estimate on how much
+additional size occurs at arbitrarily small positive energy.
+
+9. Why this still leaves the mass gap open
+
+The desired innovation is that of g itself. Equation (6) includes a
+Wilson loop insertion on each copy of g at the observation cut.
+This distinction already matters for the vacuum g=1: its unmarked
+innovation and physical Dirichlet form vanish identically, whereas
+the entire lower bound (6) survives. Normalizing or summing the
+insertion channels does not on its own assign their order-one
+noise to g. There is an exact temporal test of this issue. For any
+cut source g, including a late preparation, set
+ R_ij = B_ij g(X_0) - E[B_ij g(X_0) | E,F] .
+On the always-hidden patch the sum of the squared norms of these
+residuals is already >=c||g||^2 for the preparations in part 7.
+Yet each R_ij is orthogonal to EVERY observable on any other time
+cut, directly by conditional expectation. The conditional predictor
+here depends only on the other central spatial links, their traces F
+and the immediately incident temporal stars, because the unknown
+patch has the local conditional Gibbs law and g is a cut function.
+Thus two translated residuals have exactly zero covariance at
+separations >=2 ticks. Their mean-square size can be macroscopic
+in units of ||g||^2 while their contribution as these path marks
+at separated times vanishes exactly. This uses a richer observation
+than Y and does not assert that the full Y residual has that property.
+
+Even for mean-zero g the variance of the Wilson factor can account
+for (6). To deduce the gap one would need, for example,
+a uniform lower bound on the residual after removing that contribution
+at scale aR ||g||^2 on a total family, or a different mechanism giving
+strict unmarked transfer contraction at fixed physical time. No
+continuum construction or such contraction is established here.

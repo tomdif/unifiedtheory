@@ -1,0 +1,134 @@
+The joined/split Wilson score retains a common-bulk response
+19 November 2026. Exact conditioning and a fixed-regulator expansion.
+
+1. The positive observable and its coupling derivative
+
+Use the positive joined/split law of section 4 of
+CenterNeutralWilsonSeedFromTwistedRectangles.txt. Its split component
+has two n-period tori with independent flux sums, normalized by 1/64;
+its joined component has one 2n-period torus with flux sum normalized
+by 1/8. Both have spatial side N=2n and the same total link inventory.
+Let sigma=(-1)^Pf(B), r=exp(-0.05), and
+
+           D=1_join sigma-r 1_split sigma_1 sigma_2.
+
+The original action is exp(-b S), including every twisted face price
+in the selected geometry. D is bounded and independent of b. Exactly
+
+                  partial_b E_b D=-Cov_b(D,S).                    (1)
+
+The common plaquette constants cancel in this covariance. Writing
+Z_plus for the positive flux sum and Z_minus for its signed sum,
+
+ E_b D=[Z_minus(2n)-r Z_minus(n)^2]
+                      /[Z_plus(n)^2+Z_plus(2n)].
+
+All normalizers are retained. Equation (1) is the derivative whose
+control could continue the neutral entropy seed as b increases.
+
+2. What exact conditioning on the seam does
+
+Choose common coordinates for all labels. Put in S_dep EVERY face
+whose incidence or background sign depends on the joined/split or
+flux labels. This includes the joining temporal faces AND all
+spatial magnetic-twist stacks. Write S=S_com+S_dep, with S_com
+label independent. Let Y contain all link variables in the support
+of S_dep, but not the discrete labels themselves.
+
+Conditional on Y, the remaining link law from S_com is independent
+of the labels. The label posterior is proportional to its fixed
+prior times exp[-b S_dep(label,Y)]. Therefore
+
+ Cov(D,S_com | Y)=0,
+ Cov(D,S_com)=Cov(E[D|Y],E[S_com|Y]),                            (2)
+
+and the full score is
+
+ Cov(D,S)=E Cov(D,S_dep|Y)
+                  +Cov(E[D|Y],E[S|Y]).                         (3)
+
+In particular the first conditional cancellation in (2) does NOT
+cancel the unconditional common-bulk response. Its conditional
+energy mean changes with the retained boundary data, which also
+control the label posterior.
+
+Merely putting the link support of a twisted face in Y would not
+make its action label independent. Such faces must be included
+in S_dep for (2) to hold. No sign or decay estimate on the second
+term of (3) follows from this conditioning identity.
+
+3. The first actual Wilson thermal shell
+
+At fixed n>=3, N=2n>=6, the homogeneous Wilson transfer has 3N^3
+lowest nonconstant kinetic modes at leading order in b: the
+fundamental characters of the elementary spatial plaquettes.
+Their Haar Gram is the identity, since any two distinct elementary
+plaquettes have an unmatched edge. Each loop has four fundamental
+edge multipliers I_2(b)/I_1(b)=b/4+O(b^3), so its Perron-relative
+one-tick eigenvalue is (b/4)^4+O(b^5). The magnetic half-weights
+are 1+O(b) at this fixed geometry and do not alter the leading
+coefficient. Every other nonconstant support has higher order.
+Equivalently these are the 3N^3 thin fundamental tubes wrapping
+the time circle; each has 4n temporal faces.
+
+Thus, with w=(b/4)^(4n), the original untwisted time-doubling ratio
+obeys
+
+                   R_0=1-6N^3 w+O_(n,N)(b^(4n+1)).
+
+Fluxes first distinguish a nontrivial homology surface at area
+at least nN=2n^2, which is greater than 4n for n>=3. Before that
+degree Z_plus=8Z_0 and Z_minus=Z_0 to the required relative order.
+Inserting this in the normalized joined/split formula gives
+
+ E_b D=(R_0-r)/(64+8R_0)+O_(n,N)(b^(4n+1))
+      =(1-r)/72-[(8+r)N^3/108](b/4)^(4n)
+                                      +O_(n,N)(b^(4n+1)).        (4)
+
+The normalization 72 at b=0 is the sum of the split positive
+weight 64 and joined positive weight 8. Differentiating
+(R-r)/(64+8R) at R=1 gives (8+r)/648, fixing the coefficient.
+
+4. Only one nth of the first response belongs to the seam
+
+For a precise directional check assign coupling b_s to all the
+label-dependent faces in S_dep, and b_c to the common faces. The
+joined geometry repeats the n-period seam pattern in its two halves.
+At b_s=b_c=b this is exactly the original homogeneous law.
+
+The leading thin tube contains four joining faces and 4n-4 common
+temporal faces. It contains no spatial magnetic-stack faces. Hence
+the leading monomial w in (4) is replaced by
+
+                    w(b_s,b_c)=(b_s/4)^4 (b_c/4)^(4n-4).
+
+The same coefficient in (4) applies. If c=(8+r)N^3/108, then at
+the homogeneous diagonal, for fixed n as b tends to zero,
+
+ -partial_(b_s) E D = (4c/b) w+O_(n,N)(b^(4n)),
+ -partial_(b_c) E D = ((4n-4)c/b) w+O_(n,N)(b^(4n)),
+ -partial_b E_b D   = (4n c/b) w+O_(n,N)(b^(4n)).               (5)
+
+Thus the seam score accounts for a fraction 1/n of the leading
+full coupling covariance, and the common-bulk score for (n-1)/n.
+The latter is EXACTLY the retained-data covariance in (2).
+This is a computation in the original interacting four-dimensional
+Wilson integral. It is not an independently sampled sheet model
+or a substitute Gaussian spectrum.
+
+5. Scope for the first-crossing problem
+
+The calculation disproves the proposed removal of the bulk score
+solely because the topology labels become local after conditioning
+on a seam record. It does not rule out controlling that score by
+a stronger cancellation or by genuine infrared dynamics. It also
+does not predict its sign throughout the coupling axis.
+
+The expansion and its remainder above hold at each FIXED geometry.
+They do not control b of order log n or any interval whose endpoint
+diverges with n. In particular they do not prove that the first
+crossings b_n diverge or that the prescribed physical running
+coupling stays below them. A useful continuation estimate must
+still bound Cov(E[D|Y],E[S_com|Y]) or an exactly equivalent
+quantity after paying its normalization. No such uniform bound
+is obtained here.

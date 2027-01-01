@@ -1,0 +1,204 @@
+A local quantum spin system with a gapped stationary Hamiltonian and gapless matched heat
+18 November 2026
+
+A finite-range, translation-invariant quantum spin Hamiltonian with a
+fixed number of states per site can have a uniform stationary gap while
+a local positive-time source in its periodic Euclidean trace has
+spectral weight in every open interval (0,b) in the ordered limit.
+Here both inverse temperature and spatial side are P, with spatial and
+temporal spacing a=P/N. The dimensionless interactions have uniformly
+bounded norms. A range-four version accommodates meshes divisible by four. It
+does not have Euclidean four-dimensional rotation symmetry or Wilson
+gauge interactions. The model distinguishes spatial locality alone
+from additional phase-identification or entropy estimates.
+
+1. Finite spaces, range and a uniform absolute gap
+
+Start with a ring of N odd sites. A local site is either a single
+dormant basis state, or active with a classical Ising bit, a classical
+label taking d values, and one quantum spin 1/2 (dimension 1+4d).
+The dimensionless Hamiltonian H_N initially preserves the active flags,
+Ising bits and labels. It has the following onsite and nearest-neighbor
+terms, the same on every site and bond:
+
+  * J per bond separating active and dormant.
+  * m per all-active bond with EQUAL Ising bits.
+  * 2/pi per active site. On every all-active bond put the XX hopping
+    -(sigma_x^+ sigma_(x+1)^- + sigma_x^- sigma_(x+1)^+)
+    of the data spins. The d-valued labels have no additional cost.
+
+In the following estimates m is a fixed positive constant, d an integer
+with log d>m, and J is chosen large as specified below. The single
+all-dormant vector has energy zero.
+
+On an open active interval of length l the shifted XX ground energy is
+bounded below by -C, uniformly in l. Jordan-Wigner fermions have
+single-particle energies -2cos(pi j/(l+1)), j=1,...,l. Sum the negative
+ones and compare this monotone half-interval Riemann sum with its
+integral; the error in the sum is bounded, and the bulk energy density
+is -2/pi. The same calculation on an all-active periodic spin ring
+gives a ground energy in [-C/N,C/N]. In each fermion parity sector the
+momenta have spacing 2pi/N and either periodic or antiperiodic shift.
+For g(k)=min(-2cos k,0), the Fourier coefficients at nonzero integer
+r are O(r^-2), by two piecewise integrations by parts. Summing g over
+either shifted mesh therefore differs from (N/2pi)int g by O(1/N).
+If the unconstrained Fermi sea has the wrong parity, flip the mode
+nearest a Fermi point, at cost O(1/N). This verifies the ground energy
+bounds also in the correct spin Hilbert space. The free-fermion
+diagonalization for the spin-chain method is due to Lieb, Schultz and
+Mattis, Two soluble models of an antiferromagnetic chain (1961),
+https://doi.org/10.1016/0003-4916(61)90115-4 .
+
+On an odd ring the all-active Ising pattern has at least one equal
+pair, and exactly one is possible. Its lowest full energy is in
+[m-C/N,m+C/N]. A mixed pattern with r active intervals has energy
+at least (2J-C)r. For all sufficiently large odd N the all-dormant
+vacuum is consequently unique and the true gap of H_N is at least
+g=min(m/2,2J-C)>0. The one-tick transfer is exp(-H_N), so the
+physical generator H_N/a has a gap at least g/a.
+
+2. What the complete trace selects
+
+At time period P there are exactly N ticks and the thermal weight is
+exp(-N H_N). The all-active contribution to the trace is at least
+d^N exp(-mN-C): choose a one-defect Ising configuration and a data
+ground state. The dormant contribution is 1. The entire mixed
+contribution is at most (1+4d)^N exp[-N(2J-C)]. Choose J so that
+2J-C>log(1+4d), and choose d as above. The relative weight outside
+the all-active sector is then O(exp(-cN)). Conditional on that sector,
+the trace law of the data spins is EXACTLY the periodic XX trace at
+N ticks, independently of the Ising pattern and the unused labels.
+
+For a three-dimensional cubic spatial torus take the sum of these
+Hamiltonians over the N^2 independent rings parallel to axis 1.
+The gap is unchanged, and the probability of some non-active ring
+is at most C N^2 exp(-cN). To enforce all spatial cubic symmetries,
+put three independent copies of the onsite space at each site and
+use a family of rings along each axis. The onsite dimension becomes
+(1+4d)^3, independent of N and P, and the failure bound acquires a
+factor three. All three spatial sides and the Euclidean time period
+are physically P.
+
+For meshes divisible by four, there is an exactly reflection-symmetric
+variant. Take N=4 mod 8 and impose the Ising-bit penalty on pairs four
+steps apart when both are active, keeping the active/dormant wall and
+the data hopping at range one. In the all-active ring there are four
+disjoint odd cycles of Ising bits and the minimum Ising cost is 4m.
+Use log d>4m and replace m by 4m in the active estimates; mixed flags
+still have their original nonnegative Ising terms and 2J per segment.
+All spatial ranges are now at most four. For N=2^k one can instead use
+three-valued active flags with a penalty whenever the next flag fails
+to equal the current flag plus one modulo three. Exactly one defect is
+possible and at least one is necessary at those sizes. Reflection is
+then accompanied by the onsite flag permutation sigma -> -sigma. The
+onsite dimension and the mixed-sector counting upper bound in this
+last version use 1+6d. The fermion estimates hold on these even meshes
+as well; Fermi modes exactly at zero change partition factors by at most
+a fixed constant and can accommodate fermion parity.
+
+The block-preserving transfer has nonnegative entries in the displayed
+basis; it is reducible there. Strict entrywise positivity at every
+cutoff is available by adding
+  exp(-N^4) sum_x (I-|u><u|)_x
+to the dimensionless Hamiltonian, with u the local unit uniform vector
+(or with one such term per axis copy). Its negative off-diagonal
+entries connect every pair of product basis states through single-site
+changes. All other off-diagonals are nonpositive, so the exponential
+has strictly positive entries at every positive time. The perturbation
+is nonnegative and has norm O(N^3 exp(-N^4)); by the min-max principle
+the new gap is at least g-O(N^3 exp(-N^4)). For partition traces and
+two-point functions at fixed times, use Duhamel's bound
+||exp(-sH')-exp(-sH)||<=s||H'-H|| for nonnegative H,H' and dimensionless
+s<=N. The whole Hilbert dimension is exp(O(N^3)) and the unperturbed
+trace is >=1. Thus even polynomially rescaled bounded local products
+have the same ordered limits. This strict-positivity version has a
+regulator-dependent mixing strength tending to zero. To make that
+strength a function only of the mesh, exp(-1/a^4) gives the same
+ordered bounds: at fixed P the full dimension is exp(O(P^3/a^3)).
+Here the gap holds on sufficiently fine meshes at each fixed P; the
+exp(-N^4) choice gives it for all sufficiently large N at once. The original
+block version has entirely fixed couplings. Locality is in the
+Hamiltonian or continuous-time generator, not an assertion of a
+nearest-neighbor formula for each finite-step kernel.
+
+3. A fixed physical source detects every positive window near zero
+
+The argument can be checked directly on the XX data, without assuming
+an entire continuum field construction. Let f be a nonnegative smooth
+compactly supported real test on the line, with integral >0. In one
+row use Q_a=sum_x f(ax)(n_x-1/2), n_x the spin occupation, interpreted
+as zero locally on dormant sites. Use a fixed positive time-difference
+and heat buffer: an energy difference z has amplitude multiplier
+exp(-s z)(1-exp(-t z)), with s,t>0 fixed, and P>4(s+t).
+The finite unfiltered two-point measure assigns Gibbs weight
+exp(-P E_j)|<i|Q_a|j>|^2/Z to the PHYSICAL energy difference E_i-E_j.
+
+In either spin parity sector at inverse lattice temperature N, one
+allowed Fermi sea (or its parity-corrected nearest mode) has thermal
+probability bounded below independently of N in the full spin data
+trace. To see the upper bound on the full normalizer, relative to each
+unconstrained sea it is at most product_k(1+exp(-N|epsilon(k)|)).
+Because |epsilon(k)|=2|cos k| is bounded below by a constant times
+the distance to the nearest of the two Fermi points, this product is
+bounded by a fixed convergent product over distance in mode indices.
+The two shifted sea energies and any parity correction cost only
+O(1/N), as in section 1. This also bounds the cost of removing a parity
+condition for an upper estimate. We may take N=1 mod 4 throughout.
+
+Starting in this chosen sea, a particle-hole pair k -> l, k occupied,
+l empty, has matrix element of modulus
+  |N^(-1) sum_x f(ax) exp(i(l-k)x)|.
+Choose k just BELOW and l just ABOVE the same Fermi point pi/2, with
+(pi/2-k)/a and (l-pi/2)/a both in [b/7,b/5]. For each fixed small b>0,
+P sufficiently large compared with 1/b, and then every sufficiently
+fine mesh, there are >=c(Pb)^2 such pairs. Excluding one possibly
+parity-corrected mode preserves this bound. Their physical energy
+differences (epsilon(l)-epsilon(k))/a lie in [b/2,b], with room at
+both endpoints. Since f has bounded support and integral >0,
+the matrix elements are >=c_f/P for all these pairs and all sufficiently
+small b. This follows either from the Fourier transform at zero or by
+bounding the real part of the exponential uniformly on the support.
+The unfiltered mass in this interval is therefore >=c_f' b^2, and
+the fixed heat/time difference leaves a strictly positive lower bound
+for EACH b. The same f,s,t work for all b.
+
+The filtered total mass is uniformly bounded. Diagonal transitions
+vanish under the time difference. For off-diagonal pairs bound the
+squared matrix element by C_f/P^2. In the unrestricted thermal fermion
+law write f_k=(1+exp(N epsilon(k)))^-1. For 0<u<P,
+  f_k exp(u epsilon(k)/a) <= exp(-min(u,P-u)|epsilon(k)|/a),
+  (1-f_l) exp(-u epsilon(l)/a) <= exp(-min(u,P-u)|epsilon(l)|/a).
+The sum of either right hand side over modes is O(1+P/min(u,P-u))
+by the same mode count. This bounds the positive-time two-point sums
+uniformly for u=2s and u=2s+2t, and hence the filtered squared norm.
+The finite parity sum only changes the constant. A slightly smaller
+positive buffer and a slightly larger one give uniform exponential
+tails for positive and negative frequencies, respectively. The thermal
+detailed-balance identity for Hermitian Q_a makes the negative-frequency
+mass away from zero disappear as P increases.
+
+In the three-dimensional system choose one orientation and take the
+sum of these row observables with coefficients a h(ay,az), for a fixed
+smooth compact transverse test h with int h^2>0. Distinct rows are
+independent and contribute no off-diagonal positive-frequency cross
+terms. The multiplier on the one-row spectral mass is
+a^2 sum_(y,z)|h(ay,az)|^2 -> int |h|^2. Thus the test is supported in
+a fixed compact physical spatial region. Its operator norm grows at
+most polynomially in 1/a at fixed P; exp(-cN) errors still vanish for
+bounded positive-time correlations, by Schatten Holder on the thermal
+arc in every flag sector. In the strictly positive version, smooth
+frequency tests also pass unchanged: insert real-time unitaries and
+use ||exp(ivH'/a)-exp(ivH/a)||<=|v| ||H'-H||/a, and Fourier inversion
+for smooth compact spectral cutoffs. The Hilbert dimension price is
+already covered in section 2.
+
+First take the mesh limit at each fixed sufficiently large P, using
+compactness or subsequences for these bounded finite measures, then
+increase P. Smooth frequency tests supported inside the displayed
+window give strictly positive limiting weight for every sufficiently
+small b, for every such compatible limit. This is a gapless signal of
+a local positive-time preparation in the matched ensemble, alongside
+the proven absolute gap of its finite stationary generator. The two
+claims refer to precisely the same finite transfer at every cutoff.
+No claim of relativistic continuum symmetry or of a Wilson mass is
+required by this obstruction.

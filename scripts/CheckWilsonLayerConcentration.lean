@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonLayerConcentration
+
+#print axioms UnifiedTheory.Audit.WilsonLayerConcentration.odd_power_bound
+#print axioms UnifiedTheory.Audit.WilsonLayerConcentration.skew_trace_sign
+#print axioms UnifiedTheory.Audit.WilsonLayerConcentration.average_variation
+#print axioms UnifiedTheory.Audit.WilsonLayerConcentration.absorbing
+#print axioms UnifiedTheory.Audit.WilsonLayerConcentration.forest_vertices
+#print axioms UnifiedTheory.Audit.WilsonLayerConcentration.independent_tail
+#print axioms UnifiedTheory.Audit.WilsonLayerConcentration.spatial_exponent
+#print axioms UnifiedTheory.Audit.WilsonLayerConcentration.motion_exponent
+#print axioms UnifiedTheory.Audit.WilsonLayerConcentration.probability_margin
+#print axioms UnifiedTheory.Audit.WilsonLayerConcentration.filter_width

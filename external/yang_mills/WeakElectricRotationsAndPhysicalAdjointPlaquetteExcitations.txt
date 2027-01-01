@@ -1,0 +1,307 @@
+WEAK ELECTRIC ROTATIONS AND PHYSICAL ADJOINT PLAQUETTE EXCITATIONS
+18 November 2026. Original finite-spatial-cutoff SU(2) Wilson transfer.
+
+1. Spin resolution in every physical low-energy state
+
+On a periodic cubic spatial lattice of even side N>=4, let K=w C w,
+lambda its Perron eigenvalue, L=K/lambda, H=-(log L)/a, and P_E the
+physical spectral projection H<=E. The endpoint factor w includes
+half the ordinary magnetic price. We use the ungauged product
+temporal convolution C when acting on the full spatial Haar space.
+It commutes with the site Gauss projection. K is positive and its
+strictly positive kernel gives a unique positive Perron vector h.
+Site gauge transformations preserve the norm, commute with K, and fix
+h. Thus lambda on the full space agrees with the physical one. The
+actual projected transfer agrees with this K on invariant states.
+
+On a chosen spatial link let Pi_ell resolve its SU(2) representation
+label ell=2j=0,1,...; its Casimir in the unit-quaternion convention
+is D_e=ell(ell+2). These projectors are gauge invariant. For beta
+large and every ell the following operator bound holds on every
+physical band, writing n_ell=ell+1:
+
+ ||P_E Pi_ell P_E|| <= C exp(2aE) n_ell^2 beta^(-3/2)
+                      exp[-c min(n_ell^2/beta,n_ell)].              (1)
+
+For any set M of distinct spatial links such that no magnetic
+plaquette contains two of them, the bound for P_E (product Pi_ell) P_E
+is the product of the envelopes on the right of (1), with exp(2aE)
+appearing only once. On each link the maximum label probability is
+at most C exp(2aE)/sqrt(beta), uniformly in the input unit vector.
+For bounded physical E, this implies
+
+        c beta <= Var_psi(ell_e) <= C beta,
+        c beta^2 <= Var_psi(D_e) <= C beta^2.                        (2)
+
+Indeed an interval of width c_1 sqrt(beta) about any center has
+probability at most 1/2 for c_1 small. The upper moments follow by
+summing (1). For two independent copies X,X' of the spin label,
+|D(X)-D(X')|>=|X-X'|^2, which gives the second lower bound by
+Cauchy-Schwarz. In particular a matching with m links has joint
+spin-label min-entropy at least (m/2)log beta-Cm-2aE. There are
+such matchings of size at least c N^3 by bounded-degree packing.
+The result does not resolve the magnetic quantum numbers or gauge
+intertwiners within each representation.
+
+2. Real class angles and persistent magnetic weakening
+
+Let R_g rotate the selected link on the left by fixed g, using the
+pullback convention (R_g f)(q)=f(gq). The real class angle is
+theta in [0,pi]. R_g commutes with C on the full Haar space, while
+its class average A_theta preserves site invariance. Writing
+w_g=R_g w R_g^*, polar decomposition of C^(1/2)w gives
+
+ ||K^(1/2) R_g K^(1/2)||
+   =||C^(1/2) w w_g C^(1/2)||
+   =lambda_max( sqrt(w w_g) C sqrt(w w_g) ).                       (3)
+
+The polar part is unitary since C is injective with dense range
+(all SU(2) Wilson character coefficients are positive), and w
+is boundedly invertible at fixed cutoff. In the first equality the
+rightmost unitary in C^(1/2)w w_g C^(1/2)R_g does not affect its
+norm. No commutation of R_g with the Gauss projector is required.
+
+For each of the four incident spatial faces p, u_p=Tr(U_p)/2 is
+real-linear in that unit quaternion link, also when it enters with
+the inverse orientation (quaternionic conjugation is real-linear).
+For c_theta=cos(theta/2) the exact quaternion identity
+
+       [u_p(q)+u_p(gq)]/2 = c_theta u_p(g^(1/2) q)
+
+holds for all four faces using the SAME half rotation of the link.
+The identity at theta=pi uses the zero coefficient. Conjugating
+the transfer on the right of (3) by this half rotation restores
+ordinary gauge invariance. It has incident magnetic coefficients
+beta c_theta and constant price beta(1-c_theta) per affected face
+per time step, with all other Wilson terms intact. With several
+links as in (1), rotate them all by their own half angles. Since no
+magnetic face is hit twice, the price reductions add.
+
+In a trace of n time steps of the resulting invariant transfer,
+the partition relative to the original is
+
+   exp[-beta n sum_p delta_p]
+             E_W exp[beta sum_(t,p) delta_p (1-u_p(t))],
+
+with delta_p=1-c_theta on each hit face. The unprojected positive
+Perron eigenvalue can be computed from the projected Wilson traces
+of the gauge-invariant modified transfer. This point allows use of
+the ordinary four-dimensional Wilson law, with temporal links.
+Persistent erasure of a spatial set D satisfies
+
+     1<=E_W exp[beta sum_(t,p in D)(1-u_p(t))]<=exp(C n |D|).
+
+For completeness apply the site-chamber reflection inequality of
+PartialCenterTwistPhysicalTimeAndContactCost.txt to unit spatial
+and temporal chambers on an even cover. At most 4n|D| chambers touch
+erased faces. The replicated data from such a chamber retain every
+temporal action and nonnegative residual magnetic actions. Their
+partition is bounded by the purely kinetic partition, whose ratio
+to the original is <=exp(C n N^3) for n>=c log(1+beta), by the
+kinetic upper estimate and tree-cap lower estimate in that note.
+The unmarked chambers have ratio one; take the chamber geometric
+mean. For unequal fractional delta_p use convexity of the log
+moment and delta_p=int_0^1 1_(delta_p>t)dt. This replaces |D| by
+sum_p delta_p in its upper exponent. Send n to infinity through
+even covers at fixed spatial cutoff to get
+
+  exp[-beta B_delta] <= ||L^(1/2) R L^(1/2)||
+                  <= exp[-(beta-C) B_delta],
+      B_delta = 4 sum_(e in M) [1-cos(theta_e/2)].                 (4)
+
+Here R is the full-space product of the specified real rotations.
+Only the upper bound is transferred to the gauge-invariant class
+averages by convexity and compression. In particular for fixed z
+and theta=z/sqrt(beta), the one-link upper bound on
+||P_E A_theta P_E|| is exp[aE-z^2/2+o(1)]. This is the spin
+characteristic of the actual spatial wavefunction, not an insertion
+of edge representations on a mid-kinetic thermal seam.
+
+3. Complex shift and Fourier inversion
+
+Along fixed axes write z=theta+i tau for complex rotation angles.
+The complete K times an L2 vector has a holomorphic continuation in
+the spatial links. For a magnetic face depending on one rotated
+link only, the real part of its holomorphic half trace at z is
+cosh(tau) times its value at theta. This follows by writing the
+one-parameter matrix as its real-angle value times
+cosh(tau)I plus i sinh(tau) times a real quaternion generator.
+The property also holds for inverse link occurrences by their
+holomorphic inverse formula. Each rotated link enters one kinetic
+convolution factor in addition to its four magnetic half weights.
+Using the absolute value of the input on the compact real variables
+therefore gives the pointwise domination
+
+  |(R_z K v)(q)| <= exp[3 beta sum_e(cosh(tau_e)-1)]
+                                      (R_theta K |v|)(q).
+
+Since K has a positive kernel, combining this with (4) and
+||L R_theta L||<=||L^(1/2)R_theta L^(1/2)|| yields
+
+ ||L R_z L|| <= exp[3 beta sum_e(cosh(tau_e)-1)
+                -4(beta-C) sum_e(1-cos(theta_e/2))], |theta_e|<=pi.
+
+The notation is for the bounded analytic continuation between the
+two L factors. No unbounded complex translation of an arbitrary
+unsmoothed vector is claimed. The estimate is independent of all
+axes, so one may average separately over the axes. For a unit band
+vector psi use v=L^(-1)psi, ||v||<=exp(aE). Its joint class
+characteristic F(theta)=<psi,(product_e A_theta_e)psi> has the
+above analytic bound multiplied by exp(2aE). On the real torus it
+is even in each variable and its expansion is the probability
+mixture of normalized characters sin(n theta)/(n sin theta).
+These real identities justify the sine Fourier inversion below.
+
+For one label n>=1 its probability is
+
+       (2n/pi) int_0^pi F(theta) sin(theta) sin(n theta) dtheta.
+
+For n<=sqrt(beta), use |sin(n theta)|<=n|theta| and the Gaussian
+bound exp(-c beta theta^2) from (4). For n>=sqrt(beta) extend
+sin(theta)F(theta) as an odd periodic function and take its nth
+Fourier coefficient on the full circle. Shift the contour by tau in
+the damping direction. The resulting absolute bound is
+
+  C exp(2aE) n [cosh(tau)/beta+sinh(tau)/sqrt(beta)]
+                         exp[3 beta(cosh(tau)-1)-n tau].
+
+Take tau=min(n/(12 beta),1), using cosh(tau)-1<=tau^2 for
+0<=tau<=1. The claimed (1) follows. For several labels perform the
+same operations coordinate by coordinate, using the unshifted sine
+factor for the smaller labels and the shifted full-circle coefficient
+for the others. The joint bound factorizes before integrating.
+The supremum over band vectors equals the norm of the positive
+compressed joint spin projector.
+
+4. Direct magnetic variance and electric double commutator
+
+Fix a spatial plaquette p and one of its edges e. Set
+
+    u=Tr U_p/2=cos alpha,    f=Tr_adj U_p/3=(4u^2-1)/3,
+    Q=beta(1-f),             a_p=1-u.
+
+Multiplication by exp(beta a_p) changes a magnetic endpoint pair
+exactly into a persistent single-face erasure WITHOUT the constant
+penalty. More precisely the norm of K^(1/2) exp(beta a_p) K^(1/2)
+equals the Perron eigenvalue of w exp(beta a_p/2) C w exp(beta a_p/2)
+by the same polar calculation. The chamber bound gives
+
+       ||P_E exp(beta a_p) P_E||<=C exp(aE).
+
+Since 0<=1-f=(4/3)(1-u^2)<=(8/3)a_p, all fixed moments of Q are
+bounded in every unit physical low-band state, independently of
+spatial position, flux and spatial momentum.
+
+Here is a matching scale of variation. For any joint wavefunction
+psi of norm one with <D_e>_psi<=K_0, the probability for its
+plaquette class angle alpha to belong to a union I of intervals is
+at most C |I| sqrt(1+K_0), where |I| is total length. With all
+other links fixed, change the edge integration variable to U_p:
+this is a sphere isometry also when it uses inversion. Use polar
+coordinates alpha,omega on S^3. For each angular direction put
+g=sin(alpha) psi. Integration by parts, first for smooth vectors,
+gives
+
+  int_0^pi |g'|^2 dalpha =
+        int_0^pi sin^2(alpha)( |partial_alpha psi|^2+|psi|^2 ) dalpha.
+
+The endpoint values of g are zero. Thus sup |g|^2<=2||g||_2||g'||_2.
+Integrate over omega and the remaining links using Cauchy-Schwarz,
+then use the Sobolev form-domain closure. Together with (1) this
+angle bound holds with K_0=C beta for every fixed low band. For
+any real y the set |f-y|<=epsilon has angular length <=C sqrt(epsilon):
+cos(2alpha) has nondegenerate quadratic extrema and two monotone
+arcs. Take epsilon=c/beta small enough to bound the probability by
+1/2. Taking y to be the mean proves the uniform lower variance.
+The zero set of sin(2alpha) has only three points; its delta-neighborhood
+in |sin(2alpha)| has length <=C delta. With delta=c/sqrt(beta) the
+same argument gives the lower bound in the following operator order:
+
+    c/beta^2 <= Var_psi(f) <= C/beta^2,
+    (c/beta) P_E <= P_E [f,[D_e,f]] P_E <= (C/beta) P_E.            (5)
+
+In fact [f,[D_e,f]]=2|grad_e f|^2=(128/9)u^2(1-u^2) as a
+multiplication operator, and the exponential price bound supplies
+the upper bounds in (5). The Casimir D_e in this identity is the
+electric derivative on that link.
+
+5. A positive fraction at an actual physical energy of order 1/a
+
+There exist c_0,kappa>0 such that for each fixed physical E and
+all sufficiently fine matched meshes,
+
+       P_E Q 1_(H>kappa/a) Q P_E >= c_0 P_E.                         (6)
+
+The input and output energy projectors concern the ORIGINAL physical
+Hamiltonian. The same high component results after subtracting any
+scalar from Q, once E<kappa/a. Since ||QP_E||<=C by section 4,
+(6) is also a fixed positive fraction of the total generated norm.
+
+Use the genuine stationary Wilson path at this finite spatial
+regulator. Its slice probability is pi=h^2 dHaar and its slice
+transition on invariant functions is the Perron transform of L.
+Retain the original temporal link integrations. Given the exterior
+of ONE spatial link of p at time 0, that link has density
+proportional to exp(k q.n) on S^3 with 0<=k<=6 beta. This follows
+from the six incident Wilson terms, directly in any finite period
+and also in the stationary path by its local conditional law.
+For this conditional density dnu, integration by parts on S^3 yields
+
+       int |grad sqrt(dnu/dHaar)|^2 dHaar =
+                       (3k/4) E_nu[q.n] <= (9/2) beta.
+
+Use the angular interval argument of section 4 for each exterior
+with sqrt(dnu/dHaar) as the single link wavefunction. It shows
+Var(Q | exterior)>=c_1>0 uniformly over all exterior values. In
+particular it remains valid under arbitrary finite nonnegative
+exterior weights and with an arbitrary exterior-dependent center.
+
+For a unit input psi in ran P_E let g=psi/h. Write k_0 for the
+Perron probability representative of P_(H<=kappa/a) Q psi. Section
+4 gives ||k_0||_2<=C. For the stationary slices X_0,X_1, the real
+transfer correlations give
+
+ ||g(X_0)-g(X_1)||_2<=sqrt(2aE),
+ ||k_0(X_0)-k_0(X_1)||_2<=sqrt(2kappa)||k_0||_2.
+
+Both functions of X_1 are measurable in the exterior of the varied
+link. Conditional variance and ||g||_2=1 therefore give
+||Q(X_0)g(X_1)-k_0(X_1)||_2>=sqrt(c_1), also for complex functions.
+Replace the two functions by their values at X_0. In the first
+replacement use ||Q||_infinity<=4 beta/3. It follows that
+
+ ||(1-P_(H<=kappa/a)) Q psi|| >=
+           sqrt(c_1)-(4 beta/3)sqrt(2aE)-C sqrt(2kappa).
+
+Choose kappa fixed sufficiently small and beta sqrt(aE) tending
+to zero, as on the matched trajectory. This proves (6). The same
+proof allows growing input E with beta sqrt(aE) tending to zero.
+No static energy budget was substituted for H in this step.
+
+There is also a bounded physical double-commutator sum rule. Set
+G_a=(1-exp(-aH))/a. From (6),
+<Q psi,(1-L)Q psi>>=(1-exp(-kappa))c_0 for every unit band input.
+The cross term in the double commutator is controlled by
+||Q^2 psi|| ||(1-L)psi||<=C aE using the fourth moment in section 4.
+The same moments give the upper bound. Thus for each fixed E,
+
+      (c/a) P_E <= P_E [Q,[G_a,Q]] P_E <= (C/a) P_E.                (7)
+
+This statement uses a bounded function of the actual physical
+Hamiltonian at every finite regulator. It has no domain assumption
+on H Q psi. Replacing G_a by min(H,kappa/a) gives another such
+inequality, by the same high-band lower bound and the same low-band
+cross-term estimate.
+
+The normalized adjoint character acts by tensoring the edge
+representation with spin one, so on that edge it changes ell by
+at most two and preserves its parity. Applied to the actual vacuum
+it acts on the broad distribution (1)-(2); a bare Haar spin-one
+test vector is a different state. Neither the spin distribution
+nor (6) controls the remaining low-energy component of the centered
+adjoint source. The physical mass gap remains open.
+
+Using the additional sharp-pressure input, the subsequent note
+LocalMagneticWilsonAlgebraInEverySlowState.txt proves the stronger
+relative low-energy exclusion for the entire vacuum cyclic space
+of each fixed microscopic spatial graph.

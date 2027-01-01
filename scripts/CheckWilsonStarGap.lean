@@ -1,0 +1,42 @@
+import UnifiedTheory.Audit.WilsonStarGap
+open UnifiedTheory.Audit.WilsonStarGap
+
+#print axioms loss_nonneg
+#print axioms loss_small
+#print axioms six_leaves
+#print axioms denominator_pos
+#print axioms centerFactor_pos
+#print axioms variance_feedback
+#print axioms variance_cap
+#print axioms center_variance
+#print axioms covariance_product
+#print axioms covariance_cap
+#print axioms sum_leaves
+#print axioms star_equivalence
+#print axioms penalty_formula
+#print axioms penalty_pos
+#print axioms penalty_421
+#print axioms center_421
+#print axioms six_column
+#print axioms weighted_contraction
+#print axioms geometric_tail
+#print axioms iterated_tail
+#print axioms rate_421
+#print axioms weighted_tail
+#print axioms ratio_bounds
+#print axioms ratio_422
+#print axioms sharp_loss_factor
+#print axioms sharp_loss_bounds
+#print axioms sharp_penalty_pos
+#print axioms loss_422
+#print axioms penalty_422
+#print axioms center_422
+#print axioms rate_422
+#print axioms S_derivative
+#print axioms riccati_factor
+#print axioms riccati_pos
+#print axioms riccati_barrier
+#print axioms compare_from_zero
+#print axioms riccati_solution_upper
+#print axioms riccati_solution_lower
+#print axioms riccati_curvature

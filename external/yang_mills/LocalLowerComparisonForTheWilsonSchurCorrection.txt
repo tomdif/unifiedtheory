@@ -1,0 +1,412 @@
+19 November 2026. A local lower form for the Wilson Schur complement
+
+In section 4 of TwoOverlappingWilsonStarsAtPhysicalAccuracy.txt the
+pinned four-dimensional box is decomposed into separated hidden clusters
+and retained links. The energy-minimizing lift of a retained observable
+uses an inverse on all centered hidden variables. For a sufficiently
+sparse positive-density packing of seven-link stars, the following
+two-sided bound dispenses with this inverse. Both comparison forms
+are single-link heat baths of the ACTUAL marginal on retained links.
+There is a rate loss only next to a hidden star. The homogeneous box
+gap still needs a lower bound at fixed physical side.
+
+1. One coarse link in the presence of an arbitrary hidden system
+
+For the single retained quaternion q, freeze all outside variables.
+Let Y denote a local hidden system, with joint density in the form
+ exp(H.q + q.J(Y)) dq nu(dY) / normalization,   |J(Y)|<=r.
+Here dq is Haar, nu is any finite positive nonzero measure, and H
+can be arbitrarily large. Define F(x)=log int exp(x.J(Y)) nu(dY)
+on the solid unit ball in R4. It is convex and r-Lipschitz. There
+is a single affine function l on the ball with
+                       0 <= F-l <= r.                              (1)
+
+Indeed its concave envelope F^cap at x is the supremum of E F(X)
+over laws in the ball with EX=x. Each such average is <=F(x)+
+r E|X-x| <=F(x)+r sqrt(1-|x|²). The finite-dimensional affine
+sandwich theorem between the concave function F^cap-r and the
+convex function F gives (1); equivalently separate their hypograph
+and epigraph with the lower set moved down by an arbitrarily small
+epsilon, then take a convergent sequence of coefficients on the
+unit ball. Its intercept and slopes are bounded by the uniform
+bounds on both functions. Normalizing nu only adds a constant.
+
+Consequently q's true marginal on S³ has spherical-gradient Poincare
+constant <=C exp(r). Compare it to the single vMF law with linear
+score H.q+l(q); its uniform spherical Poincare constant is proved
+in UniformTwoLinkRelaxationForAllWilsonPins.txt, section 1 (choose
+a plane containing the tilt and use |q-q0|<=2). Comparing the two
+variance/Dirichlet integrals before normalization costs only the
+spread exp(r). For a test phi of Y, differentiation of its conditional
+mean in q gives covariance with the tangent component of J. Thus
+ |grad E[phi(Y)|q]|² <= r² Var(phi(Y)|q).
+The maximum correlation rho between q and Y satisfies
+ 1-rho² >= [1+C r² exp(r)]^(-1). The L² addition-map estimate for
+two conditional-mean projections then gives, on every such fiber,
+ h_q + h_Y >= [2(1+C r² exp(r))]^(-1) h_{q,Y}.                    (2)
+Here h means identity minus the specified joint conditional average.
+The conditional density for fixed q is the original one, so no
+comparison of posterior normalizing factors is needed.
+
+2. Exact retained-link generator bounding the many-cluster correction
+
+Hide a packing of single-direction stars with transverse and axial
+spacings sufficiently large (e.g. centers in (8 Z)^4 of one orientation)
+and away from the box edge when needed for containment. Then a retained
+link touches faces of at most one star. Conditional on all retained
+links, the stars are independent and each star's law depends only on
+its adjacent retained links. Write P for this full hidden expectation,
+H=sum_e w_e h_e including both retained and hidden terms, and S for
+its zero-energy Schur complement on range P. Identify range P with the
+L² of the true retained marginal. Write h'_e for the exact heat bath
+of the single coordinate e IN THAT MARGINAL. Let w_C be the minimum
+weight of the seven links of a hidden star C. D0 is a fixed upper
+bound on the number of neighboring retained links of any star: 126
+suffices from seven links times 18 possible co-plaquette partners.
+
+For a retained link e adjacent to C, let k_e count the distinct faces
+using both e and at least one member of C. One has k_e<=2. For parallel
+e the transverse root has to be at distance two from the center:
+it neighbors one leaf for displacement of type (2,0,0), two for
+(1,1,0), up to signs and permutation. An orthogonal e can touch the
+star only in its one face in the central axial layer; this face may
+contain both a center and a leaf, but it counts once. Every such
+face is still exactly linear in q=U_e for fixed star. Thus (2)
+applies with r=k_e b, including unknown noncommuting transverse pins.
+
+At fixed e, C has its true pinned seven-link Poincare gap
+ g7 >= c(1+b)^(-10) exp(-2b)
+from section 1 of the overlapping-stars note. It follows, by applying
+this fiberwise and then (2), that h_e+sum_(f in C) h_f dominates the
+joint refresh h_{e,C} with coefficient
+ min(1,g7)/[2(1+C(k_e b)^2 exp(k_e b))].
+Define alpha_e=w_e when e touches no hidden star. For adjacent e set
+ alpha_e=c_1 min(w_e,w_C/D0) (1+b)^(-12) exp[-(2+k_e)b],
+decreasing the absolute c_1 if necessary. One then has the form bounds
+
+          sum_(e retained) alpha_e h'_e <= S
+                                 <= sum_(e retained) w_e h'_e.      (3)
+
+For the lower bound allocate at most one D0-th of each star's
+single-link energy to each adjacent retained e, and allocate the
+full e energy to its group. Applying the preceding uniform bound gives
+H >= sum alpha_e h_{B_e}, where B_e={e,C} if a star is touched and
+just {e} otherwise. The joint refresh of B_e commutes with P and
+becomes exactly the marginal e refresh on range P. To check commutation,
+factor P into the conditional heat baths of the independent hidden
+stars. The C factor is absorbed on either side by the larger refresh.
+Every other hidden factor and B_e are separated by no shared action face,
+so the two Gibbs conditionals commute at fixed remaining coordinates.
+Integrating out C in the B_e step gives precisely the normalized
+conditional e-law in the marginal. If e touches no C, no absorption
+is needed. For any lift f, therefore,
+ <f,h_{B_e} f> >= <Pf,h'_e Pf>. Infimize with Pf prescribed to get
+the left side of (3). For the upper bound test the uncorrected lift
+f=g of a retained function; hidden terms vanish, and the original
+single-link conditional errors are at most those of the predictor
+using only the remaining retained variables. This gives the right side.
+The inequality is global on retained L² for every choice of pins.
+
+Each h'_e in (3) can be evaluated in a bounded neighborhood: a touched
+site needs the original conditional integral over at most eight SU(2)
+links, without an inverse on the whole box. An exact sampling description
+in real arithmetic uses Haar rejection for that fixed joint system,
+retaining only e. Its log-density Lipschitz constant on the product is
+O(1+b), uniformly in the pins; an O(1/(1+b)) product net bounds its
+maximum above to a fixed multiplicative factor and a product ball of
+the same radius near that maximum has Haar mass >=c(1+b)^(-24).
+This is a polynomial bound at fixed block size, not a practical
+finite-precision performance estimate.
+
+For bulk stars, with all weights bounded below, the reduced adjacent
+rates are at worst c(1+b)^(-12) exp(-4b). On b/log(1/a)->11/(3 pi²),
+aL->R>0, L² times every such local rate diverges. Stars can be kept
+at macroscopic distance from the boundary, leaving all thin boundary
+layers' original rates exact in the lower comparison. This is not a
+Poincare lower bound of that size for the coarse system: a function
+of many retained links can have long-range correlations. Even when
+only a small fraction of the e have reduced rates, dropping this
+loss from the macroscopic criterion requires additional dynamics.
+
+3. The overlapping thirteen-link gap can also be improved
+
+For the tree of section 2 of the overlapping-stars note retain the
+central separator u. Conditional on u the two branches are independent.
+Their true u-marginal is of the form in section 1 with J=b(q_-+q_+),
+so r=2b. Consequently the true two-block sum (u and the union of
+branches) has gap >=c(1+b)^(-2) exp(-2b).
+
+On EACH branch conditional on u there are five independent leaf vMF
+emissions given its center. The center marginal has five Z factors and
+a linear tilt b u. Retain two nonlinear axes and apply the single-factor
+affine-chord comparison of SevenLinkWilsonStarWithTwoNeutralWells.txt
+to just three factors. The spread of the branch reference/full density
+ratio is at most C(1+b)^(9/2) exp(3b/2), retaining the true conditional
+leaf emissions. The reference central marginal has the two-axis
+Poincare bound C(1+b)^2: its total remaining linear tilt has norm
+<=4b. Differentiating the leaf conditional mean as in section 1
+costs <=5b² times conditional variance (the conditional score
+covariances add for five independent leaves). The reference two-block
+gap is >=c(1+b)^(-4), and the leaf updates tensorize conditionally.
+It follows that the true branch gap is >=c(1+b)^(-17/2) exp(-3b/2)
+uniformly in u and all exterior pins. Tensorization across the TWO
+branches given u takes the minimum of these bounds, with no product
+of branch density spreads. Combining with the u/branches bound yields
+
+             gap_13 >= c(1+b)^(-21/2) exp(-7b/2).                   (4)
+
+In particular the uniform interior depth sufficient for this local
+gap to exceed the order L^(-2) improves on the earlier exp(-5b)
+bound: with all rates >=D/L it suffices that
+ D L (1+b)^(-21/2) exp(-7b/2) -> infinity.
+On the stated trajectory D>=L^alpha works for alpha>77/(6 pi²)-1
+(approximately 0.3003). This improves the fast-sector estimate only.
+
+4. Growing Wilson segments and explicit one-dimensional transfer
+
+There is a positive-density family whose eliminated connected components
+can grow as a power of the lattice side. Take mu-links whose transverse
+roots run along a straight segment of length m in direction nu. Separate
+the parallel segments by at least six in the other coordinates; along
+the same line leave at least five retained roots between segments. Use
+a fixed bulk fraction of the box (so all rates there are bounded below),
+and an interior buffer for the clusters. For example a period-eight
+choice in the three nonlongitudinal coordinates and intervals of length
+m separated by five in the fourth gives positive asymptotic density
+when m=o(L). At fixed retained links the variables on one segment form
+a Wilson chain with arbitrary one-site factors and transported bonds
+whose scores lie in [-b,b].
+
+Here is a direct comparison for such a chain of m blocks. Let X,Y be
+independent samples of its probability. Change X into Y by replacing
+one block at a time. At any prefix cut consider both the splice with
+the Y prefix and the complementary splice. The ratio of the density
+of the initial pair to that of the two splices is <=exp(4b): every
+one-block factor cancels and only one bond crosses the cut, in each
+of the two input and output paths. The swap preserves the product
+base measure. Hence the law of either intermediate path has density
+<=exp(4b) relative to the true single-path law. In a replacement step
+subtract from each endpoint the same conditional mean over that block.
+The endpoint errors bound the mean squared step by 4 exp(4b) times
+the actual block conditional variance. Telescoping m steps and using
+E|f(X)-f(Y)|²=2 Var f proves
+             gap of the sum of block refreshes >= exp(-4b)/(2m).    (5)
+This uses neither a spin ordering nor a sign assumption on a bond.
+The block spaces, one-site weights and transported bonds may vary.
+
+A retained link e adjoining one segment touches exactly one of its
+action faces involving hidden variables. For parallel e this is an
+end attachment or a side attachment at one hidden coordinate. For a
+transverse e it is its one face in the central axial layer; the face
+can contain two successive hidden mu-links. No e meets two segments: each adjacent retained
+root lies within one lattice step in each coordinate of a segment root.
+The specified gaps separate these neighborhoods. In the full lattice
+there are exactly 4m+2 external parallel neighbors (four for every
+side-attachment root and two ends). The 6m transverse incidences on
+the hidden roots count m-1 internal adjacencies twice, leaving 5m+1
+distinct transverse adjacencies. Each gives two transverse links, in
+the bottom and top axial layer. There are thus 14m+4 distinct retained
+neighbors and no other ones. Including only full bulk segments avoids
+boundary identifications. Group e with one of its adjacent hidden links x_j, making a two-link
+block. The resulting system still has m blocks in order, with at most
+one crossing face at every longitudinal cut. When e changes a face
+joining x_j to x_(j+1), that same face is now a possibly nonbilinear
+interaction between two blocks and still has score in [-b,b]. When
+e attaches only to x_j its shared face is internal to that block.
+Other faces involving only e give one-site scores. Thus (5) applies
+without any increase of the exponent. Given all other variables,
+the double block has the actual two-link single-refresh gap >=c/(1+b)
+from UniformTwoLinkRelaxationForAllWilsonPins.txt, in any orientation.
+Consequently the single-link gap on this entire (m+1)-link patch
+is >=c exp(-4b)/[(1+b)m] for every exterior.
+
+Repeat the energy allocation and commuting joint-refresh argument
+of (3). At most 18m retained neighbors require a share of a given
+hidden segment's single-link energies. Thus for every retained
+neighbor in the bulk the lower rate in (3) can be taken to be
+                  alpha_e=c exp(-4b)/[(1+b)m²].                    (6)
+Other retained links keep exactly their original w_e. This bound
+is for the exact many-segment Schur form on arbitrary coarse states.
+The interior projection has fast gap >=c exp(-4b)/m by (5). If
+m=floor(L^p), aL->R>0 and b/log(1/a)->11/(3 pi²), each modified rate
+in (6) and the fast gap are much larger than L^(-2) whenever
+                     0<p<1-22/(3 pi²) = 0.256977... .
+So a diverging microscopic length and a positive volume fraction of
+the actual homogeneous Wilson links can be eliminated together with a
+local lower comparison at this scale. This still leaves an interacting
+coarse Poincare problem, including any slow collective mode.
+
+For the conditional weight of a retained e, the only nontrivial
+hidden integral is a product of m one-dimensional transfer steps
+(in S³ variables), with e modifying just one bond or one field.
+It can be evaluated to a prescribed relative error without taking
+a net in dimension 3m. Round each S³ integration coordinate to a
+representative on a chord mesh of diameter epsilon/[C(1+b)m],
+retaining its cell's normalized Haar mass. Bounded face incidences
+and the telescoping chord inequality change the log integrand by
+at most epsilon, uniformly in the pins and q. The discrete chain
+integral then uses at most O(m K²) arithmetic operations, where K
+is the net cardinality O(((1+b)m/epsilon)^3) for 0<epsilon<=1.
+Normalization of the conditional density in e costs at most a
+second factor exp(epsilon) in this comparison. These are local
+conditional evaluation bounds, not an operator-norm discretization
+for unbounded observables.
+
+5. Full physical-length lines by sharing the actual energy budget
+
+Place the separated straight lines of section 4 in the bulk, at weights
+>=w0>0, now allowing their lengths N to be proportional to L. Take
+their other-coordinate separations >=8; if more than one component
+uses the same row leave >=5 retained roots between components. Each
+retained neighbor still touches just one hidden line through one face.
+A uniform comparison for the exact marginal uses BLOCK updates of
+the line's retained neighbors rather than one update per individual
+neighbor. It is important to account for the cost of sharing the
+same hidden energy among all of these updates.
+
+Choose the integer S=max(32,ceil(exp(b/2))). Color the retained neighbors
+by orientation, transverse root residues modulo 8 (all three coordinates
+other than nu), and longitudinal residue modulo S. There are at most
+C S classes. For a line C write A_c for its satellite links in class c.
+In the marginal update all of A_c together conditional on the remaining
+retained variables; denote its fluctuation projection by h'_(A_c).
+The following bound holds uniformly over all pins, all lengths and
+all numbers of lines in the fixed bulk packing:
+
+ S_eff >= sum_(e with no adjacent line) w_e h'_e
+     + c w0 (1+b)^(-7) exp(-5b) sum_(lines C, nonempty c) h'_(A_c). (7)
+
+Here S_eff is the exact zero-energy Schur form of the full weighted
+single-link box sampler. No number-of-classes divisor is to be applied
+to the sum in (7). Each retained neighbor belongs to exactly one term.
+The probability on its right is the actual Wilson marginal, including
+the dependence of different satellites through the fluctuating line.
+In particular (7) gives no corresponding bound on the sum of separate
+single-satellite forms at these same rates.
+
+For clarity, the elementary conditional bound used below for any three
+consecutive UNDECORATED parallel links is >=c(1+b)^(-4), for arbitrary
+true exterior pins. Reframe the two bonds by tree gauge. Given the
+middle q the two leaves are independent; the q marginal has two exact
+Z factors and a linear field of length <=4b. Its spherical Poincare
+constant is <=C(1+16b²) by section 1 of TwoOverlappingWilsonStarsAtPhysicalAccuracy.txt.
+For a leaf-pair test the squared gradient of the conditional mean is
+<=2b² Var(test|q), using independence and total coordinate variance
+<=2 for the two-leaf sum. Thus the two-block squared maximal correlation
+is <=1-1/[1+2Cb²(1+16b²)]. The single-leaf forms dominate their joint
+refresh. The same polynomial estimate applies to one or two links,
+including the two links of an arbitrary common plaquette.
+
+Freeze the complement of B_c=C union A_c. Attach each satellite to an
+incident hidden site, using the earlier of two consecutive sites when
+its face contains two. As in section 4 the chain consists of singleton
+or double blocks. Different satellites of this color have longitudinal
+root spacings >=S: the transverse roots adjoining this one line differ
+by at most two in each transverse coordinate and agree when their
+residues coincide. Their attachment indices differ from their root
+longitudinal coordinate by at most one. Thus at most C(M/S+1) blocks
+of an interval of length M are within four steps of a double block.
+At a fixed hidden site only a bounded number of different colors have
+a double block within four steps, since the fixed neighborhood contains
+a bounded number of possible actual links. Increasing either buffer by
+a fixed number of ticks preserves both estimates. There is no action
+face of two distinct satellites. Across every block cut exactly one
+chain face can cross and its score is in [-b,b], even if trilinear.
+
+Use the three-bond cross-ratio A_3=C(1+b)^2 exp(3b) from section 1 of
+ThreeBondQuaternionExchangeAndMacroscopicWilsonLines.txt ONLY where the
+two integrated spins have their original linear fields and the three
+bonds between four ordinary sites have their usual fixed transports.
+Call such a three-bond stretch clean. All fields from prescribed
+outside variables may be arbitrary. No estimate for replica rotations
+of a fluctuating attached satellite or a nonlinear site field is used.
+
+The interval heat baths of the block chain have a uniform gap at least
+1/2 when run at rate 1/M on every M-site window intersected with the
+chain, with M<=C(1+b)exp(3b/2). Here and below constants can be enlarged
+to cover bounded b. To check this, at least one clean stretch of three
+bonds lies in any sufficiently long interval of a fixed ABSOLUTE length:
+double blocks are separated by >=S-2>=30, and only their immediate
+bonds can be altered. Starting at the changed boundary, sample the
+next three-bond endpoints across clean stretches with the actual common
+message from the unchanged far boundary. Their total variation
+contraction is rho=(sqrt(A_3)-1)/(sqrt(A_3)+1). Any intervening ordinary
+or modified transitions are normalized Markov kernels with the common
+remaining message, hence cannot increase total variation. Equivalently,
+couple sequentially, keep endpoints identical once they meet, and fill
+each clean buffer conditionally on its endpoints. At most a bounded
+number of block positions occur between consecutive clean contractions,
+including the residual stretch at either end; the expected number of
+disagreements under one changed boundary block is <=C/(1-rho). The
+argument reverses at the other end. The bounded-spacing statement also
+applies to any truncated subinterval and arbitrary exterior block pins.
+The interval coupling proof of section 3 of the cited note now applies:
+each starting discrepancy is erased by M covering intervals, at most
+two touching intervals can inject the above expected disagreements.
+Choose M=ceil(C/(1-rho)) with sufficiently large C. Hamming distance
+counts block positions; each double is a single chain coordinate.
+This proves the stated gap, including intervals truncated at the ends.
+
+We give the estimate for turning one interval refresh into actual
+single-link energies. On a conditioned n-site interval (n<=M), take
+two independent block-chain samples X,Y. At cut k use the Y prefix
+through k and the X suffix after k+p_k, and fill the p_k intermediate
+sites from their true conditional. For cuts at least four steps from
+any double block use p_k=min(2,n-k); for the other cuts use p_k=0.
+Take Z_0=X and Z_n=Y. For a clean two-site buffer with two nonempty
+fragments the law of Z_k is dominated by A_3 times the true law,
+using the three-bond kernel and the two-copy fragment exchange in the
+cited note. If a fragment is absent the bound is one. For a zero-buffer
+cut the ordinary one-bond splice dominates by A_4=exp(4b), as in (5),
+regardless of its neighboring blocks. Truncating a clean buffer near
+the end only removes a fragment, so no end cost is required.
+
+Two consecutive Z's share the complement of at most three consecutive
+block positions. If either has a nonzero buffer these positions are
+all ordinary sites: the distance-four guard suffices even when the
+buffer just shrinks or regrows. Their true conditional single-link gap
+has the polynomial bound above. If both buffers are zero only ONE block
+changes, and a double block has the original uniform two-link bound.
+Thus every jump can use an actual conditional variance on at most three
+links at polynomial cost, INCLUDING at the transitions to a plain cut.
+Subtracting its common conditional mean at both endpoints bounds the
+mean squared jump by C v_k² times the sum of actual single-link forms
+on those changed sites, where one may choose
+    v_0*=(1+b)^3 exp(3b/2) for ordinary jumps,
+    v_1*=(1+b)^3 exp(2b)   for jumps touching a plain near-double cut.
+Constants are absorbed in C. A chain of bounded length without two
+complete fragments still satisfies this count. There are at most
+C(n/S+1) exceptional jumps. Weighted Cauchy-Schwarz along this path
+bounds the squared sum of jumps by (sum_k v_k) sum_k |jump_k|²/v_k.
+It follows that the coefficient on a given single-link form in
+the interval variance bound is at most C B_M v_0* ordinarily,
+or C B_M v_1* when a double block of that color is within a fixed
+distance, where B_M=M v_0*+C(M/S+1)v_1*. Each site occurs in at
+most three jumps of one interval. The definition Z_0=X has clean
+cost one, including when the first genuine buffer already has size two.
+
+Apply the interval gap inequality; summing its conditioned interval
+bounds at rate 1/M counts each site in exactly M intervals (including
+multiplicities at the ends), cancelling this factor. Then sum over
+satellite colors. A given hidden link is ordinary in at most C S colors
+and near a double in at most C colors. A retained satellite is used
+just in its own color. Hence the TOTAL charge on the energy of any
+given link is at most
+    C B_M(S v_0*+v_1*) <= C(1+b)^7 exp(5b).
+In this last inequality M<=C(1+b) exp(3b/2), S~exp(b/2). Charging
+all sites at the worst near-double rate in every color would fail
+to give this bound. The proof works fiberwise, so the expected full
+refresh forms of the B_c's are dominated by this coefficient times
+the available single-link energy in their one line and satellites.
+Different lines have disjoint such energy budgets. Finally each
+B_c joint refresh commutes with P and restricts to the exact marginal
+A_c refresh by the independence argument of section 2. Retained links
+touching no line may keep their full original energies. Taking the
+infimum over lifts yields (7).
+
+Along b/log L -> 11/(3 pi²) the new rates in (7) times L² diverge
+as L^(2-55/(3 pi²)+o(1)), with positive exponent about 0.1424.
+One can choose both mu and nu spatial, preserving a bounded temporal
+width for every block even at positive physical longitudinal length.
+The remaining marginal block Poincare bound over arbitrary retained
+sources still requires new dynamics.

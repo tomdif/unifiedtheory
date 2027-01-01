@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonWallOperatorChecks
+
+#print axioms UnifiedTheory.Audit.WilsonWallOperatorChecks.one_lower
+#print axioms UnifiedTheory.Audit.WilsonWallOperatorChecks.off_wall
+#print axioms UnifiedTheory.Audit.WilsonWallOperatorChecks.remove_part
+#print axioms UnifiedTheory.Audit.WilsonWallOperatorChecks.killed_sector
+#print axioms UnifiedTheory.Audit.WilsonWallOperatorChecks.gap_difference
+#print axioms UnifiedTheory.Audit.WilsonWallOperatorChecks.cover_lower
+#print axioms UnifiedTheory.Audit.WilsonWallOperatorChecks.return_deficit
+#print axioms UnifiedTheory.Audit.WilsonWallOperatorChecks.projection_compare
+#print axioms UnifiedTheory.Audit.WilsonWallOperatorChecks.sign_consistency
+#print axioms UnifiedTheory.Audit.WilsonWallOperatorChecks.lag_cutoff
+#print axioms UnifiedTheory.Audit.WilsonWallOperatorChecks.first_lag

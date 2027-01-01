@@ -1,0 +1,44 @@
+import UnifiedTheory.Audit.WilsonPurityResponse
+open UnifiedTheory.Audit.WilsonPurityResponse
+
+#print axioms projected_norm
+#print axioms projected_cauchy
+#print axioms third_power
+#print axioms moment_ratio
+#print axioms purity_response
+#print axioms angle_response
+#print axioms perron_response
+#print axioms excitation_weight
+#print axioms purity_threshold
+#print axioms threshold_rows
+#print axioms physical_floor
+#print axioms tick_step
+#print axioms cubic_secant
+#print axioms intermediate_cost
+#print axioms intermediate_margin
+#print axioms enlargement_at_one
+#print axioms spatial_derivative
+#print axioms spatial_drop
+#print axioms spatial_margin
+#print axioms response_margin
+#print axioms clip_mono
+#print axioms clip_crossing
+#print axioms band_crossing
+#print axioms capped_step
+#print axioms band_derivative
+#print axioms reciprocal_error
+#print axioms crossing_step
+#print axioms crossing_sum
+#print axioms crossing_telescope
+#print axioms margin_error
+#print axioms relative_margin
+#print axioms propagate_success
+#print axioms exclude_later_band
+#print axioms disjoint_bands
+#print axioms band_square
+#print axioms saturated_response
+#print axioms width_step
+#print axioms width_telescope
+#print axioms energy_cauchy
+#print axioms energy_lower
+#print axioms finite_energy_test

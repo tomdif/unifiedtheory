@@ -1,0 +1,470 @@
+Radial magnetic packets against the whole Wilson exterior
+19 November 2026
+
+1. A finite-cutoff estimate
+
+Use the stationary homogeneous four-dimensional SU(2) Wilson measure on
+the embedded patches of MagneticReadingsOnTwoShiftedWilsonSeparators.txt.
+The inputs are the stationary strict-cell angular moment estimate (2) in
+GrowingDistanceNeutralPlaquetteEstimate.txt and its finite-link Haar
+variation (3). No continuum field or physical mass enters the estimate.
+
+Let b be the bare coupling, L=floor(b^(1/700)), and put S=floor(b^(4/25)).
+Use the actual guard-plane reading X of sections 1-3 of the magnetic
+readings note. This is the sum of rooted, normalized 12-plaquette color
+differences along direction 1 with weights P times phi(x/L) on the
+observed layers, P=floor(b^(1/1000))+O(1). The total absolute weight
+is at most C L^3. The paths to the root have length O(L). Q=|X|^2 is
+an observable of those guard links. For the weighted signed two-cochain u
+let v=<u,Pi u>, where Pi is the infinite-lattice exact two-form projection.
+The Fourier estimate in section 3 of that note gives 0<c<=v<=C for
+large b, uniformly over the layer offset. Let gamma_v be the law of
+v times a chi-square variable with 3 degrees of freedom.
+
+Take a four-dimensional link box of radius C S about the reading, large
+enough to contain all the Haar variations, paths and incident faces
+below. E is the sigma-field of ALL links outside this box. For each fixed
+1<=p<infinity for which the stated local moments are available,
+
+ || TV(Law(Q | E), gamma_v) ||_p <= C_p d_b,
+ d_b = L^3/S + L^6 S^2 log(2S)/sqrt(b) <= C b^(-3/20).           (1)
+
+TV is the supremum over measurable events. In particular the statistic
+can be read without adding noise, clipping, or fixing its decision rule
+before taking the mesh limit. The norm in (1) averages over the true
+exterior law. The estimate makes no pointwise assertion on rare exteriors.
+
+2. A compact integration by parts adapted to an individual dipole
+
+Write d for the lattice coboundary and D=dd*+d*d for the componentwise
+positive Laplacian on Z^4. For a unit signed nearest-neighbor difference
+u_0 in one face orientation set w=D^(-1)u_0, in Fourier variables.
+For j=0,1,2, away from the origin of the dipole,
+
+                    |nabla^j w(y)| <= C_j(1+|y|)^(-3-j).
+
+Indeed the Fourier symbol of w has order -1 at zero since the dipole
+vanishes there to first order. After j finite differences the symbol and
+its kth derivatives on each dyadic annulus of radius r are O(r^(j-1-k)).
+Integration by parts on that annulus bounds its inverse transform by
+C_m r^(3+j)(1+r|y|)^(-m). Sum over r<=1 using m>3+j and treat the
+smooth periodic high-frequency part by integration by parts.
+
+Choose a smooth spatial-and-temporal cutoff chi supported within S/2
+of the dipole and one within S/4, with first and second finite differences
+bounded by C/S and C/S^2. With eta=d*(chi w), zeta=d(chi w), one has
+
+  u_0 = d eta + d* zeta + e,     ||e||_1 <= C/S,
+  ||eta||_1+||zeta||_1 <= C log(2S).                              (2)
+
+Indeed e is supported, up to a fixed stencil margin, on the cutoff
+annulus. There D(chi w)-chi Dw is O(S^(-5)) at O(S^4) sites.
+The first derivatives of w just sum logarithmically. At every face
+in the reading, d eta equals Pi u_0 exactly, since L=o(S) and d d*
+is local. Sum (2) with the observation weights to get the corresponding
+estimates multiplied by C L^3 for u. In particular <d eta,u>=v exactly.
+
+For a color i, rotate each edge by the zero-Haar-divergence rooted
+axis of (3) in GrowingDistanceNeutralPlaquetteEstimate.txt, sum with
+coefficients eta, and denote the variation by V_i. In the notation of
+that note its normalized Wilson action is b times the sum of plaquette
+prices. In every fixed L^p the following estimates hold for the ACTUAL
+in-guard paths of X, with delta_ij the Kronecker symbol,
+
+ ||X_i - V_i(action)||_p <= C_p [L^3/S+L^3 S^2 log(2S)/sqrt(b)],
+ ||V_i X_j - v delta_ij||_p <= C_p L^6 S^2 log(2S)/sqrt(b).        (3)
+
+Here are the error terms. In a canonical rooted frame the (2) remainder
+costs C_p L^3/S by the one-plaquette moments. The cube Bianchi product
+identity bounds the signed coboundary of the rooted fields at each cube
+by C_p S^2/sqrt(b), using the same root throughout. Pair it with zeta.
+The score differs from the d eta term by at most C_p S^2||eta||_1/sqrt(b)
+by the one-edge variation. Replacing the undifferentiated X_i score by
+the original guard paths costs at most C_p L^3 S^2/sqrt(b) by filling
+the frame comparison loops. For the second estimate differentiate X_j
+on its ORIGINAL paths. Differentiating the plaquette orientation gives
+its signed incidence plus O_p(S^2/sqrt(b)). A derivative of the path
+conjugation costs O_p(1/sqrt(b)) per traversal. The rectilinear paths
+here have bounded repetitions, and even O(L) would fit in the error.
+Summing over the weights and over eta gives the second bound in (3).
+This direct derivative is necessary for testing arbitrary measurable
+radial readings. Closeness of differently framed vectors in L^2 would
+alone give no total-variation comparison for their radial laws.
+
+3. A scalar equation controls arbitrary radial decisions
+
+For a smooth |h|<=1 on [0,infinity), put H=h-integral h d gamma_v.
+Solve (3v-s)g(s)+2vs g'(s)=H(s) by
+
+ g(s) = [2v s^(3/2) exp(-s/(2v))]^(-1)
+                 times integral_0^s t^(1/2) exp(-t/(2v)) H(t) dt.
+
+At large s use minus the integral from s to infinity. These formulas
+give |g(s)|<=C min(1,1/s). The equation then gives |s g'(s)|<=C.
+Consequently each component F_i(x)=x_i g(|x|^2) and its first
+derivatives are uniformly bounded, independent of h and with v in
+the above fixed compact interval. At the origin use the continuous
+extension of g. The defining equation says v div F-x.F=H(|x|^2).
+
+Conditional Haar integration by parts in the interior gives
+E[V_i(F_i(X)) | E]=E[F_i(X) V_i(action) | E]. Using the chain rule
+and (3) bounds |E[H(Q)|E]| by C times the conditional expectation
+of the sum of absolute residuals in (3). This same nonnegative bound
+works for EVERY h. Take a countable determining class of smooth tests
+(finite Borel measures on the half-line are regular), and use conditional
+Jensen. This proves (1) without assuming the conditional Q law has a
+density. The physical diameter of the variation box tends to zero.
+
+4. Growing arrays and their actual spectral weight
+
+Take k such readings at one cut on separated patches, with their C S
+boxes spaced so that no plaquette couples two box interiors. Given all
+links outside the union, the Wilson conditional measures inside factor.
+This follows from finite-range Gibbs locality, also for a stationary
+open path by placing the outer time boundaries beyond the boxes. Each
+single-box conditional law depends only on its boundary links, which
+are still retained in the common exterior. The constants in (1) are
+uniform in all placements allowed by the moment and geometry inputs.
+
+For arbitrary bounded functions of all k RAW radial readings the
+conditional joint law differs in TV from the product of their gamma
+laws by a random error with L^2 norm at most C k d_b, by telescoping.
+There is a stronger bound for an array of bits. Choose any deterministic
+measurable D_i, including mesh-dependent ones, with p_i=gamma_vi(D_i)
+in [eta,1-eta], eta>0 fixed, and read Z_i=1_(Q_i in D_i). The conditional
+bits have product law with success probabilities p_i(out). Use
+
+ KL(Bern(q) || Bern(p)) <= (q-p)^2/[p(1-p)]
+
+by log x<=x-1 (with endpoints by continuity). Relative entropy adds
+over the conditional product; Pinsker and (1) at p=2 now give
+
+ || TV(Law((Z_i) | exterior), product Bern(p_i)) ||_2
+                                      <= C_eta sqrt(k) d_b.         (4)
+
+Let j be the first integer above C' S, so that X_j, the FULL future
+spatial slice, lies outside every box. If f is any centered function
+of these bits with |f|<=1, subtract the constant product-law mean from
+its conditional expectation and then center. Conditional expectation
+and this centering are L^2 contractions. Thus, for the self-adjoint
+stationary Wilson transfer M=exp(-a H),
+
+ ||M^j f||_2 <= C_eta sqrt(k) d_b,
+ ||1_[0,E](H) f||_2 <= C_eta exp(ajE) sqrt(k) d_b.                (5)
+
+Both inequalities are against the entire Wilson cut. They hold uniformly
+over all decision rules on these bits. For a balanced binary decision
+normalizing its centered variance changes the bound by a fixed factor.
+For k<=b^(1/5), even E=(log b)/(40aj) gives a right hand side O(b^(-1/40)).
+This energy tends to infinity on the logarithmically matched trajectory.
+For arbitrary bounded functions of the raw readings, replace sqrt(k) in
+(5) by k and omit eta. Conditioning on other disjoint exterior readings
+is already allowed in (1); multiplying a decision by exterior information
+need not leave it centered with respect to that exterior.
+
+The estimate applies to the magnetic packet whose covariance approaches
+one on the two shifted nearby guards. It supplies a uniform rate for
+nonlinear decisions and whole growing arrays, even at an increasing
+physical energy cutoff. A full separator also contains coupled fine
+curvatures and has exponentially many sites in b on a physical torus.
+Extending the estimate to that number of sites requires more information
+than (4). The following application uses joint marked Wilson measures.
+
+5. A full-volume estimate after a local binary encoding
+
+The square-root loss in (4) can be removed for whole subalgebras of
+the separated magnetic bits. In this section use the aligned tori
+of RectangularWilsonCoversAndPerronSources.txt, section 1, and their
+stationary time limit. In particular the joint marked-cell bound of
+that section is an input in addition to the single-face moments. Spatial
+volume is at most polynomial in 1/a, with b comparable to log(1/a).
+Use gamma_v MEDIAN thresholds at all sites. Write t_i for the conditional
+mean of the sign (-1)^Z_i given the common exterior of the boxes. Then
+for any subset J, with no loss growing in the ambient volume,
+
+               || product_(i in J) t_i ||_2 <= (C d_b)^|J|.        (6)
+
+Here is the joint-moment argument. In the proof of (3) let D_i denote
+the sum of the absolute score and derivative residuals. It has a
+pointwise majorant C d_b times a convex combination of monomials each
+of bounded degree in 1+sqrt(b) dist(U_p,I) at faces in box i. To see
+this, the coefficient sum of the compact remainder is O(L^3/S) and
+each of its rooted curvatures is bounded by sqrt(b) dist(U_p,I).
+A frame difference is at most the sum of the elementary face angles
+in its deterministic filling. In the Bianchi product the departure
+from the sum of the six linear terms is bounded by a fixed multiple
+of the sum of pairwise products of the six angles: expand the product
+of I+(U-I), use |U-I|<=2 on all but two factors, and bound the scalar
+quadratic remainders by squared angles. The signed canonical-to-actual
+replacement and the step from a score to a curl have at most one
+additional rooted curvature multiplying the frame difference. A path
+derivative has only one curvature. These bounds give degree at most
+two, and the sums of their absolute deterministic coefficients are the
+same L,S factors counted in (3). Absorb constants into C and use the
+constant monomial if the degree is smaller.
+
+Expand the product of these positive majorants squared over boxes.
+Each term chooses at most four angle factors per box. Each single angle
+power of fixed degree is bounded by C_alpha exp(alpha b(1-Re U_p))
+for any fixed alpha>0. Assign each chosen face to a fixed-size strict
+cell containing it in one of a bounded number of translates of the
+microscopic tiling. Repetitions have multiplicity at most four since
+boxes are separated by more than the fixed cell diameter; increase
+their guard by this fixed margin if necessary. Apply Holder over the
+finite number of tiling translates. In each translated tiling, choose
+alpha small enough to use the uniform bound (1)-(2) of the rectangular
+covers note on the union of the chosen cells. This costs at most
+C^|J|, independently of the faces and the box locations. Convex summation
+therefore gives E product D_i^2 <= (C d_b)^(2|J|). Conditional Stein
+gives |t_i|<=C E[D_i | exterior] because the reference sign is fair.
+The D_i depend only on their respective boxes and fixed boundary links.
+Independence of the interiors conditional on the exterior converts the
+product of conditional second moments to the conditional product moment.
+Jensen and the last marked bound prove (6).
+
+For a spatial construction put m=ceil(b^2) packets in each group.
+One can use cubic groups on a regularly spaced grid, taking instead
+m=ceil(b^(2/3))^3 to avoid remainders; bounds are identical. Their
+spatial diameter in physical units is O(a S m^(1/3))=o(1) on this
+grid. On the aligned guard-plane packings the packet centers can be
+selected at a spacing O(S) greater than the box diameter (round up to
+the guard period). Edge strips of an incomplete tiling can simply be
+omitted. Let B be the number of complete groups, log(B+1)=O(b).
+
+Set q=b^(-1/8), s=ceil(2m q+b log b); eventually s<m and q>=C d_b.
+Choose an (m-s)-dimensional binary linear subspace C_m in F_2^m with
+small weighted sum over its nonzero vectors:
+
+ W=sum_(v in C_m, v nonzero) q^|v| <= 2^(-s)[(1+q)^m-1].         (7)
+
+Indeed a uniformly random subspace of that dimension contains each
+fixed nonzero vector with probability (2^(m-s)-1)/(2^m-1)<=2^(-s).
+Average the sum. One deterministic choice works in every group. The
+right side is <=exp(-c b log b) since 2 log 2>1. On each group retain
+the m-s parity bits specified by a basis of C_m. Under independent
+fair input bits these are independent fair output bits. The retained
+fraction (m-s)/m tends to one. All parity calculations are local to
+the indicated physical group, and the inputs are actual Wilson events.
+
+Let Y be the array of ALL B(m-s) outputs; write u for uniform measure
+on these output words. For a fixed common exterior K the conditional
+Fourier coefficient of a character of Y is product_(i in J) t_i(K):
+J is the disjoint union of the supports of its codewords in each group.
+Fourier inversion of the density relative to u, followed by (6) and
+Minkowski, now gives a simultaneous estimate over EVERY output word y,
+
+ || sup_y |Pr(Y=y | K)/u(y)-1| ||_2 <= (1+W)^B-1 =: e_b.          (8)
+
+The right side is o(a^p) for every fixed p. This calculation includes
+all the nonlinear functions of the outputs; it never pays the number
+of output words in addition to the weighted sum in (7). It is an
+annealed L^2 statement with a supremum over words inside that norm.
+In particular the unconditional output law is between (1-e_b)u and
+(1+e_b)u on every event. For f(Y) centered in its true marginal,
+
+ || E[f(Y) | K] ||_2 <= e_b ||f||_(L^1(u))
+                     <= e_b (1-e_b)^(-1/2) ||f||_(L^2(true)).     (9)
+
+For the first inequality subtract the constant u-mean, use (8), and
+center in the true law (an L^2 contraction). Consequently (9) bounds
+the maximal correlation against the entire future cut j>C'S, including
+arbitrarily rare normalized readings. For a physical energy band
+[0,E] its projection norm is bounded by the same coefficient times
+exp(ajE), by the spectral theorem as in (5). This proves suppression
+on a full-volume algebra of actual, neutral, locally encoded magnetic
+readings. Its rate is measured relative to the separated packet bits.
+
+There is a further estimate for measurements IN any physical low-energy
+state. Here is the additional argument needed for the two-sided insertion.
+Take j>C' S with all packet variation boxes strictly inside the slab
+[-j,j], including a fixed microscopic margin at both temporal ends.
+For any tuple of at most four chosen face factors per box in J, let K_A
+be the raw 2j-step kernel with exp(alpha b sum of their plaquette prices)
+inserted, counting bounded repetitions. Let lambda_0 be the original
+one-tick Perron value. Then
+
+                         ||K_A|| <= C^|J| lambda_0^(2j).           (10)
+
+Indeed Tr[(K_A^* K_A)^h] is the Wilson integral on a 4jh circle with
+2h reflected or unreflected copies of the same marks. The padding at
+the temporal seams and the spatial separation bound microscopic-cell
+multiplicity uniformly. Apply the same translated-tiling Holder and
+the rectangular pressure bound (1)-(2) to get a ratio to Z_(4jh) of
+at most C^(2h|J|). Take h through multiples admitting the tiling and
+then the 2h-th root. The left root tends to ||K_A|| and the unmarked
+root tends to lambda_0^(2j). At fixed regulator the kernels are
+Hilbert-Schmidt, and the construction uses only positive path weights.
+The auxiliary marked kernel itself need not be positive semidefinite.
+
+Consequently for any L^2(pi) endpoint amplitudes l,r of the full system,
+with V=|l(X_(-j)) r(X_j)|, expansion of the positive local majorants now
+gives E[V product_(i in J) D_i] <= (C d_b)^|J| ||l||_2 ||r||_2.
+In passing from (10) to this expectation the Perron factors conjugate
+the endpoints between Haar and pi, exactly as for the unmarked transfer.
+V is measurable in the common exterior. Conditional factorization thus
+also bounds E[V product_(i in J) |t_i|] by this same expression.
+Increase the fixed C in choosing q if necessary; b^(-1/8) eventually
+dominates this version as well. The Fourier expansion leading to (8),
+now tested between l and r, proves for every output function F that
+
+ ||M^j [Mult_F-u(F) I] M^j|| <= e_b u(|F|),
+ ||P_E [Mult_F-u(F) I] P_E|| <= exp(2ajE) e_b u(|F|),             (11)
+
+where P_E is the full physical projection up to E. Finite output words
+make their multiplication operators bounded at each regulator. The
+second line follows by inverting M^j on this spectral band. In particular,
+for EVERY unit vector there and EVERY coded output event A, even if u(A)
+is very small, its measurement probability differs from u(A) by at most
+exp(2ajE)e_b u(A). An unweighted L^2 exterior estimate on its own would
+not justify this stronger result.
+
+6. Why retaining a fraction tending to one leaves an infrared problem
+
+Consider, separately from Wilson theory, a fair hidden sign H. Conditional
+on H draw independent sign bits at both observation times with mean d H
+at every site. All the joint product-bias estimates (6) hold with exact
+coefficient d. For k sites a majority of the raw signs predicts H with
+error at most exp(-k d^2/2) by the elementary Hoeffding bound. Thus two
+raw records can transmit one bit almost perfectly when k d^2 diverges,
+even while (7)-(9) make nearly all their locally encoded parity outputs
+look uniform against the hidden exterior. This example tests the inference
+from (6) to a gap and does not model the Wilson interactions. More sharply,
+one can choose the code from the subspace of even-weight words. Every
+nonzero parity then has conditional mean d^|v| independent of H, so
+the output law is EXACTLY independent of H at both times individually.
+The expected enumerator in (7) increases by at most a factor two for
+uniformly sampled subspaces there. A nearly full coding rate therefore
+leaves room for even an exactly preserved hidden scalar. Controlling
+the spatially coherent part of many small conditional biases, or proving
+that it disappears on the physical time scale after vacuum subtraction,
+still requires a Yang-Mills estimate. The continuum existence problem is
+also independent of these regulated estimates.
+
+7. Which part of an arbitrary uncoded decision can reach a low state?
+
+The positive endpoint estimate before (11) applies to an individual
+character chi_J of the original k fair-reference bits, with no code:
+
+    ||P_E Mult_(chi_J) P_E|| <= exp(2ajE) q^|J|     for J nonempty. (12)
+
+Indeed its conditional expectation is precisely the product of the t_i.
+Given any bounded real or complex function f of the original bits, expand
+it in orthonormal characters for the UNIFORM binary measure u_k. Let f_<l
+keep all terms of degree strictly below l, including the constant. By
+Parseval, Cauchy-Schwarz and (12),
+
+ ||P_E Mult_(f-f_<l) P_E|| <= exp(2ajE) ||f||_(L^2(u_k))
+                  times [sum_(r=l)^k binom(k,r) q^(2r)]^(1/2).     (13)
+
+When l>=4e k q^2 the sum is at most (4/3)4^(-l), by the elementary
+bound binom(k,r)<=(e k/r)^r. An empty tail is zero. In particular
+take l=ceil(4e k b^(-1/4)+b log b) and any fixed energy E. After the
+mesh limit the omitted terms have error smaller than any prescribed
+mesh power, uniformly for all |f|<=1 and all normalized low-energy
+states. For a full spatial array k of physical-volume order up to
+polylogarithmic factors, l/k tends to zero. The degree refers to a
+number of packet bits, not a spatial diameter. This estimate makes no
+assumption on the law of the lower-degree polynomial and leaves its
+matrix elements uncontrolled. In particular extensive sums of single
+bits still occur in that polynomial. The common-bias example in section
+6 shows why that distinction matters even to a balanced binary decision.
+
+8. Testing a spatially coherent signal directly
+
+Write V_i=(-1)^Z_i. For every real spatial profile w and every unit state
+psi of energy at most E, (12) gives the following measurement tail for
+the UNCoded sum, with u>=0 and w nonzero:
+
+ Pr_psi(|sum w_i V_i| >= q ||w||_1+u ||w||_2)
+                                      <= 2 exp(2ajE-u^2/2).        (14)
+
+Indeed expand product_i [cosh(tw_i)+V_i sinh(tw_i)]. For t>=0 the
+absolute values and (12) bound its mean by exp(2ajE) times
+product_i [cosh(tw_i)+q |sinh(tw_i)|]. Each factor is the moment
+generating function for an independent sign weighted by |w_i| with
+mean q. Its logarithm is at most tq|w_i|+(tw_i)^2/2, since the second
+derivative of the log moment generating function of a sign is a
+variance <=1. Apply exponential Markov at t=u/||w||_2 to both signs.
+For equal weights the window for a spatial mean has width q+u/sqrt(k).
+The term q still exceeds physical-volume central-limit fluctuations.
+
+There is also a count of the possible exceptional linear combinations
+on the original stationary cut. Write h_i=E[V_i | exterior]-E V_i.
+By (6), sum_i ||h_i||_2^2 <= k q^2. In any orthonormal system of
+coefficient profiles on k sites the sum of the squared norms of their
+exterior predictors is at most k q^2, by Parseval. Moreover for any
+coefficient vector w, the law of total variance and conditional product
+structure give Var(sum w_i V_i)>= (1-q^2) ||w||_2^2. Thus the fraction
+of an entire orthonormal basis (including the spatial Fourier basis on
+a translation-aligned packet grid) whose normalized centered full-cut
+prediction at j>C'S exceeds z>0 is <=q^2/[(1-q^2) z^2]. Nothing in
+this trace estimate identifies the position of the exceptional profiles
+in momentum space. In particular it permits the spatially uniform one.
+The hidden-sign calculation in section 6 attains a coherent drift of the
+full single-site bias scale for that one profile. Removing the first
+term in (14) for actual low-energy Wilson signals needs a bound on
+signed correlations of the exterior biases, beyond their product of
+absolute magnitudes in (6).
+
+9. A gapless comparison with a unique vacuum and the original t^(-2) heat
+
+The obstruction in section 6 can be realized with a genuinely decaying
+vacuum-subtracted correlation. It survives ordinary clustering. For this
+comparison only, take the massless Gaussian scalar field in 3+1 dimensions,
+and a real smooth compactly supported spatial smearing phi with nonzero
+integral. Its time-zero smeared amplitude has finite positive variance.
+Writing G(t) for its covariance at physical time separation t gives
+
+  G(t) = integral |phihat(p)|^2 exp(-t|p|)/(2|p|) dp/(2pi)^3,
+  t^2 G(t) -> |phihat(0)|^2/(4pi^2)      as t -> infinity.
+
+The limit follows by scaling p by 1/t and dominated convergence. This
+free field has one vacuum in its usual Fock space: on every positive
+particle sector the energy is multiplication by a sum of |p_i|, which
+vanishes only on a measure-zero set. Taking the sign H(t) of the smeared
+field gives a bounded centered reading with
+
+    E[H(0)H(t)] = (2/pi) arcsin(G(t)/G(0)) ~ c_phi/t^2,  c_phi>0.
+
+For the identity, represent the two standardized Gaussian readings as
+projections of an isotropic two-dimensional Gaussian onto axes making
+angle arccos(G(t)/G(0)). The opposite-sign sectors occupy that fraction
+of angle divided by pi. The same construction at translated spatial
+locations clusters since the smeared covariance tends to zero at large
+spatial distance by Fourier integrability. Reflection positivity for
+these readings follows directly from that of the free covariance: the
+reflected heat kernel is a positive integral of products exp(-t|p|)
+exp(-s|p|). Gaussian reflection positivity then holds on cylinder tests
+by the Gaussian exponential generating function and L^2 density.
+
+Add an odd number m comparable to b^2 of readings per group. At each
+sampled point in space and time draw them conditionally independently
+with sign mean d H, d=b^(-1/5). Draw different groups and different
+ticks with fresh auxiliary randomness for a given hidden field. This
+preserves reflection positivity for tests strictly on opposite time
+sides by conditional integration. It also gives all mixed product-bias
+estimates even pointwise in the entire hidden process, since the absolute
+product on J equals d^|J|. The two-ended positive estimates for such
+products follow as well by endpoint Cauchy-Schwarz at separate ticks.
+One may shrink each measurement group to a single physical location;
+this is an observation model, not a local SU(2) lattice construction.
+
+Choose the high-rate code from the even-weight subspace as in section 6.
+Conditionally on the full field, its output word law is independent of
+H: every code-character expectation is d^|v|. Meanwhile the majority
+of the ORIGINAL m readings predicts H with error p_b<=exp(-m d^2/2).
+By sign symmetry its conditional mean is (1-2p_b)H. At distinct ticks
+the majority autocorrelation therefore equals (1-2p_b)^2 E[H(0)H(t)].
+After the mesh limit it decays as c_phi/t^2, and no finite D and positive
+mass can give D exp(-mt) for all t. The surviving signal has positive
+spectral support arbitrarily near zero and zero vacuum expectation.
+This example concerns the logical strength of the observation estimates.
+Any argument that proves exponential heat decay for the Wilson theory
+from them still needs a property distinguishing its signed collective
+response from this gapless, spatially clustering one.
+
+The finite averaging, product enumeration, signed-density and character
+moment estimates
+used here also have a Lean implementation in
+UnifiedTheory/Clay/YangMills/WilsonMagneticParity.lean. The Wilson
+geometry, the Ward identities, and (1)-(14) are analytical arguments.

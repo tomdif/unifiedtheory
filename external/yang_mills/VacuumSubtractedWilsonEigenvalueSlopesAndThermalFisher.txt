@@ -1,0 +1,305 @@
+Vacuum-subtracted Wilson eigenvalue slopes and the thermal spectrum
+
+1. A signed bound for the actual transfer before splitting the action
+
+Use the RAW homogeneous Wilson transfer K_b on the gauge-invariant
+Haar space, with positive time-slab weight exp(-b S). S comprises
+all temporal prices and the two spatial half-actions; integrate every
+temporal site gauge. No b-dependent scalar kinetic normalization is
+used in this section. The dimensionless relative energies
+
+ F(b)=log lambda_0(K_b),   e_j(b)=-log(lambda_j(K_b)/lambda_0(K_b))
+
+are independent of such scalar normalizations. F itself uses the
+specified raw normalization. Every result below is on one fixed
+finite spatial lattice before any weak-coupling limit. There is no
+assumption of an infinite-volume gap. S is bounded at fixed regulator.
+
+For a real normalized eigenvector psi in branch j, divide the
+positive weight |psi(x)psi(y)| exp(-b S) by its integral to define
+a probability including all temporal gauge links. Let sign be the
+sign of psi(x)psi(y), and Y=S+F'(b). Feynman-Hellmann gives the exact
+signed response e'_j=E[sign Y]/E[sign], at a branch derivative.
+The positive test |psi| has Rayleigh form between lambda_j and
+lambda_0, so E[sign]>=exp(-e_j). At an eigenvalue crossing use
+eigenvectors diagonalizing the compressed derivative. Keeping the
+temporal and spatial contributions together avoids subtracting two
+separately bounded extensive energies.
+
+Here is a finite-step inequality which in particular controls that
+derivative. Fix 0<d<b and use the affine chord L through
+(b-d,F(b-d)) and (b+d,F(b+d)). Let
+
+       theta_s=L(s)-F(s),            theta=theta_b.
+
+F is convex: for each nonnegative unit spatial test its raw Rayleigh
+form is a Laplace integral, and F is the supremum of their logarithms
+by positivity. The unique positive Perron branch is differentiable.
+For s strictly inside this interval put
+
+       r=|tan(pi(s-b)/(4d))|,         H=(1+r)/(1-r).
+
+Then, for EVERY ordered relative energy including degeneracies,
+
+ H^(-1) tanh[(e_j(b)+theta)/2] <= tanh[(e_j(s)+theta_s)/2]
+                                 <= H tanh[(e_j(b)+theta)/2].       (1)
+
+Indeed for every fixed complex unit vector v the Wilson form
+J_v(z)=<v,K_z v> is an entire raw slab integral. Positivity of the
+real integrand gives |J_v(z)|<=<|v|,K_(Re z)|v|><=exp(F(Re z)).
+Thus f_v(z)=exp(-L(z))J_v(z) maps the full vertical strip into the
+closed unit disk. On its real interval K_s is strictly positive
+on nonzero physical vectors and f_v(s) is in (0,1]. The strip map
+tan(pi(z-b)/(4d)) takes b to zero and realizes the distance to s.
+Schwarz-Pick gives
+
+ H^(-1) <= [(1-f_v(s))/(1+f_v(s))]/[(1-f_v(b))/(1+f_v(b))] <= H.
+
+Constant unit-modulus functions are handled without dividing, or
+by a limiting scalar contraction. Take the min-max of these two
+inequalities on the SAME physical space: at each real point the
+displayed deficit is a decreasing continuous function of the positive
+Rayleigh quotient, so its ordered variational values are precisely
+the stated functions of lambda_j. This proves (1) without continuity
+of any eigenvector in the change of coupling.
+
+The infinitesimal Schwarz-Pick inequality applied to an eigenvector
+at b also gives
+
+ |e_j'(b)| <= [theta+(pi/2)sinh(e_j(b)+theta)]/d.                 (2)
+
+In fact |J'_psi/J_psi-L'| <= pi sinh(e_j+theta)/(2d), since at
+b the derivative of the strip map has modulus pi/(4d).
+|F'(b)-L'|<=theta/d by endpoint convexity. Ordered eigenvalues
+are locally Lipschitz away from zero, and at a cluster each compressed
+derivative is tested by the same argument. These are genuine relative
+energy bounds; neither requires dividing by a gap to a neighboring
+eigenvalue. Replacing the chord defect by b-independent zero without
+a pressure estimate is not justified.
+
+2. Which positive gaps this transports
+
+Suppose e_1(b)>=epsilon with 0<epsilon<=1, theta<=epsilon/100 and
+|s-b|<=d/4. Then e_1(s)>=epsilon/2. Indeed theta_s<=2theta by
+concavity of theta_s and its vanishing at both endpoints. Also
+H^(-1)>2/3 on this subinterval, and tanh(epsilon/2)>=0.45 epsilon.
+Use the lower side of (1) and arctanh(u)>=u.
+
+For sufficiently large matched spatial boxes of V sites, the actual
+cylinder pressure slope from ChangingTheBareCouplingInTheWilsonCube-
+Criterion.txt, section 5, gives in raw units
+
+    F'(b)/V = -9/(2b) + O(nu_b/b),   nu_b=b^(-1/120)sqrt(log b).
+
+Assume the cited size hypothesis uniformly for couplings in
+[b/2,2b]; for example the shortest side much larger than b^2
+suffices. Integrating the symmetric difference of the two slopes gives
+
+     theta <= C V [(d/b)^2 + nu_b d/b]     (0<d<=b/4).            (3)
+
+Consequently the preceding gap persists across at least
+c b min(sqrt(epsilon/V), epsilon/(V nu_b)) in bare coupling, with
+c a sufficiently small absolute constant. This improves the earlier
+worst-case scale proportional to b epsilon/V even for physical
+epsilon of order one lattice spacing.
+
+A stronger square-root window holds at most couplings in a precise
+measure sense. Fix V while testing B<=b<=2B and assume the pressure
+slope estimate over [B/2,3B]. Convexity gives
+int_(B/2)^(3B) F''(s)ds<=CV/B. The second difference theta is one
+half the integral of F'' against (d-|s-b|)_+. Thus
+int_B^(2B) theta(b,d)db <= C V d^2/B. For 0<alpha<1 choose
+d=c B sqrt(alpha epsilon/V)<=B/4. Outside an exceptional set of
+length at most alpha B, theta<=epsilon/100 by Markov's inequality.
+At any of these b with e_1(b)>=epsilon the gap therefore persists
+at least epsilon/2 throughout |s-b|<=d/4. A prescribed physical
+coupling need not belong to the good set. At V of order N^3 and
+epsilon of order 1/N, even this typical stability window has order
+B/N^2 for fixed alpha. Neither (1) nor (3) proves the initial gap
+or continues it across a fixed additive bare-coupling step.
+
+3. Which part of the path score changes the actual thermal eigenvalues
+
+On an even time circle of n ticks and a spatial torus of N^3 sites
+write Z_n=Tr K_b^n, V4=n N^3, and q_j=lambda_j^n/Z_n.
+Use the raw four-dimensional action S_tot, with probability Haar.
+Put X=b S_tot, let U,V be the two antipodal cuts and set
+
+     I_cuts = Var(E[X | U,V]),
+     I_spec = sum_j (partial_(log b) q_j)^2/q_j.
+
+At any branch differentiation point the following are finite:
+
+ I_spec = n^2 b^2 Var_q(e_j')
+        <= I_cuts <= Var(X),                                      (4)
+ |partial_(log b) arctan sqrt(x)| <= (1/2)sqrt(I_cuts),
+                 x=(1-q_0)/q_0.
+
+To prove this, in the doubled spatial Haar space use the unit
+Hilbert-Schmidt vector Phi_b=K_b^(n/2)/sqrt(Z_n). Its kernel is
+pointwise positive and its squared modulus is the actual probability
+density of the two cuts. The derivative of its logarithm in log b
+is -(E[X|U,V]-E X)/2. Thus ||dot Phi_b||^2=I_cuts/4, with dot
+denoting this logarithmic derivative. Its Schmidt values are sqrt(q_j).
+The Hilbert-Schmidt norm bounds the l2 distance between the ordered
+singular-value sequences. Passing to difference quotients and using
+Fatou gives (4), including for an infinite trace-class transfer.
+Equivalently one can first sum the squared derivatives in a finite
+number of singular directions. The angle from Phi_b to its closest
+unit product vector is arccos sqrt(q_0)=arctan sqrt(x); distance to
+this fixed set is 1-Lipschitz in the unit-sphere angle.
+This proves the second inequality in (4). In particular the change
+in this rectangular seed angle is bounded by the integral of the
+displayed speed on any coupling step at this same spatial size and
+clock. No truncation of the excited trace is necessary.
+
+At finite steps the endpoint purification affinity is at least the
+affinity of the full paths, by marginalization:
+
+ sum_j sqrt(q_j(b)q_j(s)) >= <Phi_b,Phi_s>
+                >= Z_n((b+s)/2)/sqrt(Z_n(b) Z_n(s)).              (5)
+
+The first inequality is the singular-value trace inequality. All
+normalizations are on the same original torus. One can remove an
+additional, spectrally irrelevant motion by any explicitly controlled
+unitary applied on either spatial factor of Phi_b; the singular values
+are invariant. Bounds on the unadjusted cut score need not be sharp
+for I_spec.
+
+4. A Wilson subtraction for the thermal spectral Fisher information
+
+Take a fixed c>1 and the logarithmic coupling average over [B,cB],
+at fixed geometry, before sending B and the shortest period to
+infinity on the matched trajectory. The pressure and local Ward inputs
+are those of TopologyScoreSubtractionForWilsonScaleSteps.txt, sections
+4-5. They apply on an isotropic torus; on an aligned aspect-1:2
+rectangle the normalized pressure differs from the corresponding
+small cube by O(B/n) by cutting the three long sides into cubes.
+For the fixed-order local two- and four-point Ward moments one can
+also use the position average in a b^30 interior box of Boundary-
+UniformMesoscopicWilsonPlaquettes.txt, section 2, then translation
+invariance of the original periodic rectangle. The hypotheses include
+the requisite room and the uniform local estimates over [B,cB].
+
+Use the compact root and polynomial drift tests D_e of the topology
+score note at degree parameter m>=2, held fixed. Omit active edges
+lying in either of the two observed spatial cuts. Each remaining
+D_e has exactly zero conditional mean given every edge except its
+active edge, hence also given (U,V). Its multiplier and its root
+paths may touch the observed variables. With D=sum D_e over those
+remaining edges it follows that
+
+              I_spec <= I_cuts <= Var(X-D/2).                      (6)
+
+The mixed Ward numerator E[X D_e] and every overlapping covariance
+of two tests involve only finitely many local moments for fixed m.
+Tests with disjoint supports have exactly zero covariance. Omitting
+the at most 6N^3 active spatial edges costs O_m(N^3) in each of the
+two sums E[XD] and E[D^2] by the same uniform moments. Divide by
+V4 then let the mesh shrink with m fixed. The reference calculation
+in that note, and the ordinary homogeneous pressure identity
+Var(X)/V4=E[X]/V4-partial_(log b)(E[X]/V4), give
+
+ limsup Av I_spec/V4 <= limsup Av I_cuts/V4
+       <= (9/2) int h_m(lambda(k))^2 dk/(2pi)^4 <= 8 pi^2/m^4.   (7)
+
+Here h_m=[U_(m-1)(1-lambda/32)/m]^4 for 0<=lambda<=16, and lambda
+is the four-dimensional lattice Laplace symbol. In particular the
+actual thermal eigenvalue Fisher information is subextensive in this
+averaged iterated limit. This is not an absolute bound on (4) on a
+single prescribed additive coupling step. For example one low level
+with q_0>=p>0 and n e_j<=M satisfies
+
+       n b |e'_j| <= (1+exp(M/2)) sqrt(I_cuts/p)
+
+by (4) and the triangle inequality for deviations from the thermal
+mean. Without lower occupation the Fisher bound does not control every
+individual tail level.
+
+5. The remaining cut motion can be large in the interacting law
+
+On the homogeneous isotropic cube take n=N even, fix c>1 and test
+the family of couplings [B,cB] on the same fine torus at each B.
+Let eps_B=B^(-1/240)(log B)^(1/4). Select J>=eps_B^(-1) spatial
+plaquettes in one fixed cut, all outside one another's local cubes
+of radius C(cB)^(1/16). There is room along the matched trajectory.
+The fixed-in-b observable Y=J^(-1)sum_p exp(-B s_p) is bounded and
+measurable at the observed cut. Uniformly for B<=b<=cB,
+
+                    Var_b Y <= C_c eps_B.                         (8)
+
+Indeed the one-plaquette/whole-exterior total-variation estimate
+of TotalVariationMixingOfNeutralWilsonPatches.txt, section 1, pays
+O_c(eps_B) for each covariance. Its variables are sqrt(b) Im U_p.
+The real part is positive except on an event of arbitrarily high
+inverse power of b by the local price moments, so bounded price
+readings have the same factorization. The individual diagonal
+variances cost at most 1/J. At b=B and b=cB the local Ward marginal
+gives E Y tending respectively to (1+1/2)^(-3/2) and
+(1+1/(2c))^(-3/2). Their difference is strictly positive.
+
+Differentiating this bounded cut expectation gives
+|partial_(log b) E_b Y|<=sqrt(Var_b Y I_cuts). Integrating implies
+
+      integral_B^(cB) sqrt(I_cuts(b)) db/b >= c_c eps_B^(-1/2)  (9)
+
+for sufficiently fine meshes. Thus observing only the two cuts removes
+the bulk path score yet still records a large change of ultraviolet
+scale. This lower bound targets the uncorrected cut Fisher length on
+a fixed fractional interval. It neither lower-bounds spectral motion
+nor applies as a lower bound on every fixed additive interval.
+
+The fixed-coupling cube condition and the physical mass gap remain
+unproved. Estimates (1)-(9) give controls for vacuum-subtracted
+eigenvalue changes and the complete thermal spectrum, and identify
+where the priced continuation stops.
+
+6. What a midpoint commutator can remove
+
+Fix an even circle m>=4 and write B=K'-(partial_b log Z_m)K/m,
+where prime denotes the ordinary b derivative. For a bounded skew
+operator A on the actual physical Hilbert space define
+
+ D_m(A)=m^2/Z_m ||K^(m/4-1/2) (B-[A,K]) K^(m/4-1/2)||_HS^2.
+
+The ordinary-coupling spectral Fisher I_spec/b^2 equals inf_A D_m(A).
+Indeed the weight of matrix element ij in this squared norm is
+m^2 (lambda_i lambda_j)^(m/2-1)/Z_m. In each equal-eigenvalue block
+the commutator vanishes. Diagonalizing the compressed derivative in
+that block gives precisely the contribution of its branch slopes to
+I_spec/b^2. For i,j in a finite set of complete eigenvalue clusters
+with lambda_i unequal to lambda_j, set A_ij=B_ij/(lambda_j-lambda_i),
+and set the other entries to zero. This bounded finite-rank matrix
+is skew-adjoint and cancels the designated pairs exactly. Exhaust
+the positive spectrum by such finite sets. The original squared-norm
+sum is finite because B is Hilbert-Schmidt at fixed b and volume.
+Dominated convergence proves the assertion, with no uniform bound
+on the norms or spatial supports of these boundary operators.
+
+The vacuum block admits a priced subtraction before exhaustion. Put
+r_j=lambda_j/lambda_0, P0=|h><h|, with normalized positive h. Then
+
+ 2 sum_(j>0) |K'_(j0)|^2/[lambda_0^2 (1-r_j)] <= F''(b).        (10)
+
+The isolated simple eigenvalue second-derivative formula gives the
+sum on the left as F''+(F')^2-<h,K''h>/lambda_0. The last term is
+the second action moment for the positive one-tick path with Perron
+endpoints, whose first moment is -F'. Positivity of its variance
+proves (10). Thus the two vacuum/excited parts of D_m(0) sum to at
+most m^2 q_0 F'' sup_(0<=r<=1)(1-r)r^(m/2-1) <= 2m q_0 F''.
+In fact A=[P0',P0] removes them exactly and has norm at most
+sqrt(F''/[2(1-r_1)]) by the first-derivative eigenprojector formula.
+This estimate retains the vacuum pressure curvature and the
+regulator-dependent gap. It supplies no uniform physical crossing
+bound on its own.
+
+A full Haar divergence from a variation of an INTERIOR link in a
+slab, including the derivative of its test coefficient, integrates
+to zero for every pair of retained spatial endpoints. Its inserted
+block transfer is the zero operator. It also has zero covariance
+with a score supported outside the block under the periodic Wilson
+law. Such tests can reduce the price when a one-block variance is
+used to bound two separated insertions. They cannot directly change
+the true off-diagonal terms of this midpoint norm. The nonlocal
+boundary changes above are a different operation. Uniform bounds
+on the surviving compressed eigenvalue derivatives remain open.

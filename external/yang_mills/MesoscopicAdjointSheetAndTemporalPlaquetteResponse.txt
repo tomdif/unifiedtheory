@@ -1,0 +1,370 @@
+CONTINUOUS ADJOINT FLUCTUATIONS IN A GROWING WILSON SHEET
+18 November 2026. Analytical argument on the granted isotropic SU(2)
+Wilson trajectory. The continuum Yang-Mills mass gap remains open.
+
+1. An estimate in the actual conditioned measure
+
+Fix a spatial coordinate mu. Between two consecutive mu-hyperplanes
+retain the parallel mu-links q_x for x in the interior of a rectangular
+three-dimensional grid box. The three remaining coordinates include
+Euclidean time. Condition on the adjoints of EVERY other link, denoted
+by Y. The expectation over Y below is always its actual Wilson marginal.
+On the sides of the box the q_x are among the conditioned links. A
+transverse neighbor pair x,y determines an original plaquette p. Use
+the gauge-invariant adjoint observable
+
+  F_p = beta (1 - |tr(U_p)/2|).
+
+It only depends on Ad(U_p). Its moments of every fixed order are
+uniformly bounded by the local Wilson plaquette exponential moment.
+
+Take the spatial cross section [-R,R]^2, R=floor(beta^(1/1000)), and
+time interval [0,L], 2R<=L<=R log(beta)/100. For two time-directed
+bonds of this grid at starting times t and t+d, with both bonds
+interior and R<=d<L, the original mu-time plaquettes satisfy
+
+  E |Cov(F_p,F_q | Y)| <= C R^(-3) exp(-kappa_R d),                     (1)
+  kappa_R = 2 asinh(sqrt(8) sin(pi/(4R))/2).
+
+The estimate is asymptotic along the matched fine lattices and uniform
+in eligible sites and lengths. In particular kappa_R R -> pi/sqrt(2).
+Conditioning on the adjoints leaves continuous SU(2) variables to
+integrate in the sheet as well as unidentified signs outside. This
+goes beyond conditioning on all adjoint links and estimating signs.
+
+There is also a response to a coherent change on the walls. On a cube
+[-R,R]^3 there are two explicit rotations T_+, T_- of the boundary
+links with likelihood ratios uniformly bounded in L^2. For the central
+plaquette in the selected direction let B(Y)=E[F_p|Y]. Then
+
+  E | B(T_+Y)+B(T_-Y)-2B(Y)-R^(-4) | = o(R^(-4)).                      (2)
+
+Thus a gauge-invariant observable a diverging number of fine steps
+from each wall has a polynomial response to coordinated small rotations.
+The time-face decay in (1) and the response in (2) coexist in the same
+Wilson theory. Neither fixes the long-time covariance transmitted by Y.
+
+2. Local coordinates and estimates uniform in a growing box
+
+All box side lengths may be as large as a constant times
+S=beta^(1/500); this includes the preceding geometries for fine enough
+mesh. Assume the box and its two layers embed in the torus. Choose
+two coordinate spanning trees rooted at corresponding boundary sites
+x_* and connect them by the known bridge q_(x_*). Their union is a
+tree containing no interior q. Tree gauge into a common frame at the
+root. Choose the trees so all paths to the root have length O(S).
+Each reduced edge is a loop of length O(S), or the identity. Each
+loop has a filling by O(S^2) original plaquettes inside the contractible
+box: order the coordinate steps by swapping adjacent steps, cancelling
+oppositely directed steps along one axis. Equivalently use coordinate
+rectangle fillings for the tree paths. Conjugating the individual
+plaquettes preserves distance from I. There are O(S^3) faces in total.
+
+Use the original one-plaquette estimate sup E exp(c beta(1-u_p))<=C,
+u_p=tr(U_p)/2, from RectangularWilsonCoversAndPerronSources.txt,
+section 1, equations (1)-(2). The union bound gives probability
+<=C S^3 exp(-c' beta^0.02) that some local face angle exceeds
+beta^(-0.49). On its complement every reduced edge has angle at most
+C S^2 beta^(-0.49) < r0/2, r0=beta^(-0.48). In particular the
+fundamental exterior of the sheet is good with that probability,
+where good means that each required reduced exterior edge has angle
+at most r0. This exterior event can be evaluated from the fundamental
+exterior alone. It has been bounded in the original joint measure.
+
+First fix any good fundamental exterior deterministically. Denote
+the transverse links from x to y on the two layers by l_xy and r_xy.
+The sheet-dependent action, counted once per bond with an interior end,
+is exactly
+
+  S_sheet(q) = (1/2) sum_xy | q_x - l_xy q_y r_xy^(-1) |^2.              (3)
+
+Boundary-to-boundary bonds are constants and are omitted. Quaternion
+norm in (3) is Euclidean chord norm. Write X_x=log q_x in the unit
+quaternion metric and let A_xy=log r_xy - log l_xy. The comparison
+measure has the ordinary Gaussian Dirichlet density proportional to
+
+  exp[-(beta/2) sum_xy |X_x-X_y+A_xy|^2] product_(x interior) dX_x.       (4)
+
+The boundary values are the actual logarithms of the pinned q_x. The
+three colors are independent after subtracting the generally nonzero
+mean. The covariance is beta^(-1) G_D times I_3, with G_D the inverse
+of the degree-six Dirichlet graph Laplacian on interior sites. Define
+
+  m_p = sqrt(beta) E_G [X_x-X_y+A_xy],
+  K_pq = (delta_x-delta_y)^T G_D (delta_z-delta_w)                        (5)
+
+for p=(x,y), q=(z,w), using zero Dirichlet tests at boundary sites.
+
+Here are the error bounds for (4). Set r1=beta^(-0.445). If some
+interior angle is larger than r1, take a path of O(S) bonds to the
+boundary. Triangle inequalities in (3) and the exterior bounds give
+S_sheet >= c(r1-C S r0)^2/S. The partition function is at least
+exp[-C beta S^3(r0+beta^(-1/2))^2-C S^3 log beta] by putting all
+interior links in caps of radius beta^(-1/2). Thus the conditional
+Wilson probability outside the r1 cap is <=exp(-c beta^0.10) for
+large beta. The exponent in the numerator cost is 0.108 and the
+term beta S^3 r0^2 grows as beta^0.046.
+
+For the Gaussian, the mean solves the discrete Poisson equation with
+boundary data bounded by r0 and forcing bounded by C r0. A killed
+simple random walk has mean exit time <=C S^2 (use one coordinate).
+Consequently the mean has norm <=C S^2 r0. Each site's component
+variance is <=C S^2/beta by the same Green function representation.
+Gaussian tails, a union bound, and Cauchy-Schwarz for fixed moments
+make all polynomially weighted errors outside the r1 cap smaller than
+any inverse power of beta. These estimates apply to every good exterior.
+
+On the cap, Taylor expansion of each quaternion plaquette about I
+gives its price as half the squared linearized bond in (4), with
+absolute error <=C r1^3. This uses the quadratic term of the real
+part of the product, including inverse factors. The logarithm of the
+Haar Jacobian differs from a constant by <=C r1^2 per link. Hence
+the unnormalized log-density error up to a constant is bounded by
+
+  C S^3 (beta r1^3 + r1^2) = O(beta^(-0.329)).                           (6)
+
+After normalization on the cap this also bounds the relative density
+error up to a constant factor. On it |F_p| and its Gaussian quadratic
+version are at most C beta r1^2 = C beta^0.11. Their pointwise
+difference is <=C beta r1^3. The absolute value in F_p agrees there
+with the positive trace. Outside the cap |F_p|<=beta. The preceding
+tail bounds and (6) prove uniform conditional errors O(beta^(-1/5))
+for a single mean and O(beta^(-1/10)) for each second mixed moment.
+For the latter the largest cap error is O(beta^(-0.329+0.22)).
+
+3. Conditioning on the actual adjoints and retaining the mean field
+
+The same tree gives projective exterior coordinates from Y alone.
+Define a computable reference by choosing the lift near I of each
+required reduced exterior link. Use (4) when these exterior angles
+are <=r0 and put the reference moments equal to zero otherwise.
+For every good fundamental exterior these lifts are exactly the
+true reduced exterior. Orientation at the root only changes the
+common color frame. The conditional expectation first over the true
+fundamental sheet, then over fundamental exteriors given Y, is the
+true adjoint-exterior conditional. If xi(Y) is the latter posterior
+probability of a bad fundamental exterior, E xi is superpolynomially
+small by section 2. The true bounded observables and the Gaussian
+reference moments grow at most polynomially even on the exceptional
+set (use the zero convention). Thus this replacement has negligible
+mean error. For products of conditional means one can bound their
+errors pointwise on good projective data by C beta^(-1/5)+C beta xi;
+the good Gaussian means are <=C beta^0.11. Terms with any xi have
+superpolynomially small expectation since 0<=xi<=1.
+
+Wick's identity for the Gaussian quantities |m+noise|^2/2 gives
+
+  E | Cov(F_p,F_q|Y) - [ (3/2)K_pq^2 + K_pq m_p dot m_q ] |
+                  <= C beta^(-1/12).                                    (7)
+
+On bad projective data set m=0 in this formula; K is deterministic
+and |K_pq|<=1 by the Dirichlet variational principle. Its remaining
+bounded term there is harmless. The one-point approximation, positivity
+and the original moment bound imply E |m_p|^2<=C uniformly. Thus
+
+  E |Cov(F_p,F_q|Y)| <= C |K_pq| + C beta^(-1/12).                       (8)
+
+At one interior bond K_pp>=1/6: use the test function equal to one
+at just its first interior endpoint in the variational formula for
+the resistance. Consequently the conditional variance averaged over
+Y has liminf at least 1/24. The propagating conditional field in
+this calculation has nonzero fluctuations at its natural normalization.
+
+4. A physical-time direction through the sheet
+
+The Dirichlet sine modes on (-R,R)^2 have absolute value <=1/R after
+normalization. For mode k=(k1,k2), 1<=ki<=2R-1, the eigenvalue and
+longitudinal exponent are
+
+  lambda_k=4 sum_i sin^2(pi ki/(4R)),   kappa_k=2 asinh(sqrt(lambda_k)/2).
+
+For s<=t the longitudinal Green function is
+
+ sinh(kappa_k s) sinh(kappa_k(L-t)) / [sinh(kappa_k) sinh(kappa_k L)].
+
+For distinct temporal bonds take a forward difference in each
+argument. Its absolute value is at most C kappa_k exp(-kappa_k d),
+uniformly for L>=2R (then kappa_1 L is bounded away from zero).
+Moreover c|k|/R <=kappa_k<=C|k|/R and the minimum is kappa_R.
+For d>=R, sum using exp[-(kappa_k-kappa_R)d]
+<=exp[-(kappa_k-kappa_R)R]<=C exp(-c|k|). This proves
+
+  |K_pq|<=C R^(-3) exp(-kappa_R d).                                     (9)
+
+Over the stated range of d, R^(-3)exp(-kappa_R d) is larger in order
+than beta^(-1/12) (use kappa_R<=pi/(sqrt(2) R)). Inserting (9) in
+(8) proves (1). Physical time is a d. This bound is obtained in
+an original Wilson conditional, with its typical exterior, for the
+specified plaquettes. Times in its proved window still shrink in
+physical units.
+
+5. An affine rotation survives averaging over the block
+
+More generally let b_x be vectors in R^3 on boundary sites with
+b_(x_*)=0 and sum |b_x|^2 <=C. In the common tree frame apply left
+multiplication by exp(t b_x/sqrt(beta)) to the boundary q_x only.
+Call the resulting transformation T_t. The tree is unchanged, so
+this is a one-parameter group preserving product Haar. It descends
+to exterior adjoints and preserves all other links. For the log Wilson
+weight ell, |(d/dt)^2 ell(T_t U)|<=24 sum |b_x|^2 =: D, since each
+affected plaquette has at most four varying factors and a link occurs
+in six faces. This uses the original full Wilson action. In particular
+
+  2 ell(T_t U)-ell(U) <= ell(T_(2t) U)+D t^2.
+
+Integration and invariance of Haar give E L_t^2<=exp(D t^2) for the
+likelihood ratio of the rotated Wilson law. The same estimate holds
+for the exterior adjoint marginal by conditional Jensen, and for the
+inverse rotation. Errors supported by the sign-posterior exception
+therefore remain superpolynomially small after each of T_+,T_-.
+
+Let h be the discrete harmonic extension of b to the sheet and keep
+the same interior bond p for the three exterior conditionals. In
+scaled Gaussian coordinates, each boundary mean changes by
+plus or minus b_x with an additive O(r0) error from the product of
+the two exponentials. All transverse transports are fixed. Harmonic
+extension does not increase the maximum of this error (apply to
+components). Thus, relative to the old curvature mean m_p, the
+two new Gaussian means are m_p +/- (h_x-h_y)+O(r0). Their Gaussian
+covariance is identical. Uniformly on baseline projective data
+within r0/2 the new data stay within r0 and |m_p|<=C sqrt(beta) S^2 r0.
+The complement has superpolynomially small probability as in
+section 2. Squaring the three means, including the O(r0) errors,
+and using the true one-point comparison yields
+
+  E | B(T_+Y)+B(T_-Y)-2B(Y) - |h_x-h_y|^2 |
+                       <= C beta^(-1/6).                                (10)
+
+All errors here are estimates for observables in the true conditional
+measure under the original random exterior. The three transformations
+do not require choosing or moving the interior sampled field.
+
+For a cube choose b_z=i z_1/R^2 for one fixed unit color i, with
+x_* on a side where its first coordinate is zero. There are O(R^2)
+boundary sites so the likelihood budget is bounded. This affine
+function is its own harmonic extension. For an interior bond in
+direction 1 the right-hand signal in (10) is exactly R^(-4).
+Taking direction 1 to be time is allowed. Since R^4 beta^(-1/6)->0,
+this proves (2).
+
+In the cylinder one can instead put b=i phi/R on the t=0 face and
+zero elsewhere, phi(x)=cos(pi x_1/(2R))cos(pi x_2/(2R)). With x_*
+on a lateral side the same likelihood budget applies. Its harmonic
+extension is b(x) sinh(kappa_R(L-t))/sinh(kappa_R L), with b(x)
+here denoting the initial-face profile. At the spatial center the
+squared temporal difference is comparable to R^(-4) exp(-2 kappa_R t).
+Equation (10) resolves this positive response in relative error over
+the stated window. This is the decay of the first transverse mode
+generated by Dirichlet side walls.
+
+6. Propagation to fixed physical time with fundamental exterior links
+
+Take the same cross section [-R,R]^2 and free its interior parallel
+mu-links on the WHOLE time circle. Hold all other fundamental links
+fixed. For bounded sources F,G whose free coordinates are separated by
+two empty buffers each of physical duration at least t0>0 on a fixed
+period, one has at every fixed j
+
+ E |Cov(F,G | fundamental exterior)| <= ||F||inf ||G||inf o(a^j).       (11)
+
+This includes adjoint sources with polynomial bare calibration costs.
+The following explicit dependence on R is needed to pass from the
+fixed-tube argument in FixedSpatialTubeTemporalTransfer.txt to growing
+sheets.
+
+With identity exterior, a slice has spatial energy V(s) equal to half
+the sum of squared neighbor chords, including boundary pins at I. The
+scalar discrete Dirichlet bound on each component of s-I gives
+sum_x |s_x-I|^2 <= C R^2 V(s). The transition price is
+L(s,t)=(V(s)+V(t))/2+sum_x |s_x-t_x|^2/2. Denote by f_m the minimum
+price in m steps with fixed ends, and by p(s)=inf_k f_k(s,I). Passing
+through I gives f_m<=C R^2 for m>=2, and jumping to I directly costs
+at most C R^2 V(s). Uniformly for all endpoints,
+
+  |f_m(s,t)-p(s)-p(t)| <= C R^4/m,    m>=4.                             (12)
+
+For the lower bound a minimizing path has an interior slice with
+V(w)<=C R^2/(m-1). Continue both halves from w to I. For the upper
+bound f_k(s,I) decreases under padding. A path of length at least k
+and near-minimal cost <=C R^2 has some slice among the first k-1
+with V<=C R^2/(k-1). Jump from there to I and pad to k, adding at
+most C R^4/k. Shorter paths already admit padding. Thus
+f_k(s,I)-p(s)<=C R^4/k. Concatenate the two pieces for (12).
+
+Set m=ceil(R^5). A block is good if there exists a gauge putting its
+fixed exterior links within C m^2 R^(-19) of I for a fixed large
+geometry constant. When every local face has angle <=R^(-19), the
+two-layer tree filling gives such a gauge, including the time-varying
+transports. A pinned side bridge belongs to the tree. Goodness depends
+only on fixed exterior data. Telescoping the O(m R^2) action terms
+gives O(R^(-2)) discrepancy from the identity exterior, uniformly in
+all integration variables and end slices. The endpoint gauges are
+fixed Haar bijections. The positive m-step kernel is bounded above
+by exp(-beta min S). For a lower bound integrate the O(m R^2) inner
+links in angular caps beta^(-1) around a minimizing path. The extra
+negative log cost is <=C m R^2 log beta, by word Lipschitz bounds and
+bounded incidence. Include both endpoint magnetic half-actions. The
+log cross-ratio diameter of a good kernel therefore obeys
+
+  Delta(K) <= D_beta = C [beta/R + R^7 log beta] = o(beta),              (13)
+
+since p(s)+p(t) cancels in the four-term rectangle from (12).
+
+In a buffer of J disjoint blocks the probability of fewer than J/2
+good blocks is <=exp[-c beta R^(-38) J] for large beta and J. Each
+bad block requires a hot face in its O(m R^2) faces. From at least
+J/2 bad blocks choose at least J/5 nonadjacent blocks to avoid shared
+faces. The fixed-cell coloring in CenterLiftSwitchingAndAdjointWilsonRecovery,
+section 1, bounds the joint probability for k distinct specified
+hot faces by exp(-c beta R^(-38) k). Use cell energy threshold
+1-cos(R^(-19)); beta R^(-38) is much larger than the O(log beta) cell
+entropy. The union over block subsets and witness faces costs at most
+2^J (C m R^2)^J, absorbed in the exponent. This bound is in the
+original full Wilson law.
+
+For any positive right weight the normalized rows of a good kernel
+dominate each other by exp(-D_beta), by (13). It therefore contracts
+the log-ratio oscillation of two positive functions by the factor
+1-exp(-D_beta): interpolate as g exp(z log(f/g)), differentiate each
+row's log integral and compare its expectations by that minorization.
+Other positive kernels are nonexpansive. Start the diameter estimate
+at the first good kernel to obtain a product-kernel diameter at most
+D_beta exp[-(J/2-1)exp(-D_beta)] on good histories. On the time
+circle integrate the two buffers separately. The joint kernel between
+the two pairs of cap endpoints is the product of the two buffer
+kernels with the appropriate endpoint order. Its diameter is at most
+the sum. The cap histories provide positive weights at the two ends.
+Normalized conditional rows differ in TV by at most one minus the
+exponential of the negative summed diameter, which bounds the centered
+correlation up to a constant times the two bare sup norms. Integrate
+cap sources at fixed endpoints for observables on histories.
+
+Now J is of order t0/(a m). The assumptions log(1/a) comparable to
+beta, m polynomial in beta, and D_beta=o(beta) make both the
+exceptional probability and the good-history diameter smaller than
+every mesh power. This proves (11) without iterating a Gaussian
+approximation. It retains fundamental signs outside the sheet;
+physically long propagation given only exterior adjoints would also
+require a bound on the correlations carried by these exterior signs.
+
+7. Scope for the continuum infrared problem
+
+The beta-normalized elementary adjoint curvature in (1) is one
+specified gauge-invariant source. Bounds for arbitrary continuum
+calibrations and for a dense family in a fixed physical time interval
+do not follow from the polynomial Gaussian approximation errors above.
+The separate long-tube bound (11) reaches fixed time under stronger
+conditioning. For the adjoint exterior,
+
+  Cov(F_p,F_q)=E Cov(F_p,F_q|Y)+Cov(E[F_p|Y],E[F_q|Y]).
+
+The second term retains modes outside the sheet. The coherent response
+(2) precludes an exp(-cR) bound with a cutoff-independent c and bounded
+prefactor for these wall perturbations. It is compatible with a mass
+in physical units. Neither conditional exponent in this note is used
+as a lower bound for the infinite-volume Yang-Mills Hamiltonian.
+
+Finite numerical checks of the Dirichlet covariance, harmonic response
+and Wilson-to-quadratic approximation appear in
+scripts/probe_yang_mills_mesoscopic_adjoint_sheet.py. The analytical
+estimates in this note have not been formalized in Lean.

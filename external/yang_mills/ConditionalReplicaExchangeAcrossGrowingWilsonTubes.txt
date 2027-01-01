@@ -1,0 +1,354 @@
+Conditional replica exchange across a packing of growing Wilson tubes
+19 November 2026
+
+Equation (10) proves an estimate for arbitrary square-integrable endpoint
+observables with the true ambient Perron weights. At n=O_p(bR) the expected
+absolute conditional covariance is o(a^p) times their two L^2 norms.
+Sections 1-4 give the bounded-observable derivation. Sections 5-6 pay
+for exceptional exteriors in full transfer norm, which yields (10).
+
+On an actual stationary open homogeneous Wilson slab, let xi be its
+separator after deleting a packing of spatial cubes of side R=floor(b^(1/1000))
+through the entire time interval. Endpoints of all tubes are unobserved;
+their true vacuum end weights may couple every port on the same cut. For
+any fixed precision a^p, bounded complex functions of the two full cut
+configurations satisfy
+
+ E_xi |Cov(f(X_0),g(X_n) | xi)| = o(a^p) ||f||_infty ||g||_infty   (1)
+
+at a number n=O_p(bR) of fine time steps. Here b is comparable to log(1/a)
+and the spatial side N grows at most polynomially in 1/a, with aligned
+microscopic tilings as in LocalWilsonActionDefectsAndTheTransferEnergy.txt.
+For one choice n=O(bR log b) the error is o(a^p) simultaneously for every
+fixed p. The physical thickness an tends to zero. Covariance in (1) is
+conditional; the exterior's own two-cut correlation remains to be bounded.
+
+Use a fixed spatial packing of the anchored cubes modeled in
+ChangingWilsonTubeExteriorsAndTheMatchedEndpointLaw.txt. Separate them
+by guard layers so no plaquette touches two deleted tubes and there are
+exterior-only short paths of length O(R) joining the anchors on each
+cube's spatial boundary. A regular packing with collars several lattice
+links wide suffices. In the conditional density the full end weights
+are l_xi(x_1,...,x_B) and r_xi(y_1,...,y_B). In between them the tube
+kernels factor across the B boxes, as in sections 1-3 of
+InteractingTubeEliminationInEveryPhysicalTransferState.txt. We use this
+factorization for the true separator law, including its partition factor.
+
+1. A small rectangle ratio on four regular ports after a short buffer
+
+Set k=ceil(C_0 R log b) with C_0 sufficiently large and fixed. At one
+box and one k-step chunk define regularity using the observed exterior
+in that chunk and its thin spatial closing paths. It must admit one
+gauge with prescribed link angles <=b^(-1/2+2/15). Fix a gauge within
+twice the bound by a measurable choice based only on those given links.
+Each of the four proposed ports (the two endpoints in two copies) must
+have reduced chord coordinates of scaled Euclidean norm <=b^(7/50),
+after this gauge and the anchored reduction. This definition uses only
+unordered pairs of ports, and is unaffected by swapping the two copies.
+
+For regular ports, the four values of the chunk kernel H differ from
+the affine Dirichlet Gaussian kernel by relative O(b^(-1/32)), up to
+factors common to the chunk or depending on a single port. This is the
+fixed-wall integral comparison of sections 5-6 of the cited changing-
+exteriors note before normalizing the bridge. It is uniform on all four
+pairings, with allowed log-volume O(R^4 log b). The Gaussian log kernel's
+mixed coefficient is diagonal on the transverse Maxwell modes, with
+entries sinh(theta)/sinh(k theta). Its norm is <=C exp(-k theta_min)
+since theta_min>=c/R on this pinned box and the maximum theta is bounded.
+Translation of either endpoint due to arbitrary affine forces leaves this
+mixed coefficient unchanged. Multiplying by the two port differences costs
+at most 4b^(14/50) since ||Pi J||<=1. Choose C_0 to absorb this power.
+Consequently, uniformly on these four ports,
+
+ |log[(H(x,y)H(x',y'))/(H(x,y')H(x',y))]| <= C b^(-1/32).          (2)
+
+If BOTH underlying histories in this box and chunk have total Wilson
+price <=b^(-3/4) on its enlarged rectangular patch, their common exterior
+and their four port coordinates meet this regularity test. This follows
+from the ordered-path gauge and the exterior-only closure for tree chords
+in section 5 of the same note. The enlarged patch used to dominate a
+failure can include free links of other tubes; no observation of those
+links is needed for the definition of regularity itself.
+
+2. How often a tube can fail along the original Wilson path
+
+Use M consecutive chunks, n=kM. For a specified box and a specified set
+J of chunk indices the stationary probability of having patch action
+>b^(-3/4) on EVERY selected chunk is <=delta_b^|J|, with
+
+                   delta_b=exp(-c b^(1/4)).                        (3)
+
+Indeed (23) of the local-action note bounds the normalized marked transfer
+operator for one interval by exp[-alpha b^(1/4)+C k R^3], which is at
+most delta_b for large b. Unmarked normalized transfers have norm one.
+Composition with a shared spatial cut is valid: endpoint half-weights
+belong to their respective chunks, and the inequalities defining the
+marks use each chunk's own weighted action. Multiplying the operator
+bounds and testing the actual positive unit Perron vector proves (3).
+For one chain, a union over subsets bounds the probability of at least
+M/4 such failures in a specified tube by 2^M delta_b^(M/4).
+
+Now sample xi once from its true marginal, then sample two paths
+independently from its conditional law. Each single path marginal,
+after averaging xi, is exactly the original stationary Wilson path. If
+a tube has fewer than half its chunks regular in the UNORDERED paired
+port data, one of the two paths must have high action on at least M/4
+chunks in its corresponding patch. Boundary equalities at M/2 may be
+included on the bad side. Hence the probability that any tube has fewer
+than half regular is <=2 B 2^M delta_b^(M/4). This step never treats
+the two exteriors as independent. The bound also permits touching or
+overlapping marked patches belonging to different tubes, because only
+a union over the B tubes has been used.
+
+3. Conditioning on unordered pairs removes the unknown cut weights
+
+After integrating internal variables inside each chunk, condition further
+on the unordered pair of ports at every chunk boundary in each tube.
+Choose any measurable ordering of each pair. The sign sigma_(i,t)=+/-1
+records which ordered assignment of the two copies is used. The product
+reference Haar measures are exchange invariant; conditional on the pairs
+their prior signs are uniform. Equal ports, if present, can be given an
+auxiliary independent tie sign. At each chunk the product of its two
+kernels depends only on the product of consecutive signs for this tube.
+Its two possible values are a=H(x,y)H(x',y') and v=H(x,y')H(x',y).
+Write it as (a+v)(1+t sigma sigma')/2 with t=(a-v)/(a+v).
+Thus |t|<=1 always, and (2) gives |t|<=C b^(-1/32) on regular chunks.
+
+At the two ends the sign weights are L(sigma_0)=l_xi(x)l_xi(x') and
+D(sigma_M)=r_xi(y)r_xi(y'). Either can couple all the tubes, but each
+is invariant under the SIMULTANEOUS global reversal of its own end's
+sign vector. All intermediate signs factor by tube. Summing each chain
+of signs exactly gives the joint law of the two end sign vectors,
+proportional to
+
+         L(sigma_0) D(sigma_M)
+                  prod_i [1+h_i sigma_(i,0) sigma_(i,M)],
+                           h_i=prod_chunks t_(i,chunk).              (4)
+
+Indeed for an intermediate unbiased sign the average of
+(1+t s u)(1+t' u v) is 1+t t' s v. The factors independent of endpoint
+assignments cancel from the normalized law. This identity is valid even
+at exterior data or port values far outside a perturbative description.
+
+On the good unordered data |h_i|<=q_b:=(C b^(-1/32))^(M/2) for every
+tube. When B q_b<=1/10 the product factor in (4), including its
+normalization, differs from one by <=C B q_b relative to the product of
+the separately normalized L and D sign laws. This follows by summing the
+absolute logarithms, using |log(1+x)|<=2|x| for |x|<=1/2. In that product
+law f(x)-f(x') at the left end has mean zero by simultaneous sign reversal;
+the corresponding right difference also has mean zero. Consequently the
+conditional expectation of their conjugated product given these unordered
+data has absolute value <=C B q_b ||f||_infty ||g||_infty. On the other
+data use the bound 4||f||_infty ||g||_infty. The conditional two-copy
+covariance identity, the triangle inequality and section 2 now give
+
+ E_xi |Cov(f,g | xi)| <= C B [q_b+2^M delta_b^(M/4)] ||f||_infty ||g||_infty. (5)
+
+These estimates permit dependence of the bounded endpoint tests on xi.
+They do not require bounded likelihood ratios for the ambient Perron
+weights or independence of those weights across different boxes.
+
+4. Physical scale and the remaining signal
+
+Because B<=N^3 and log N=O(b), take M=ceil(C_p b/log b) for any fixed
+p and a sufficiently large fixed C_p. The term q_b is then at most
+exp[-(C_p/64+o(1)) b]; the other term has logarithm <=-c M b^(1/4).
+This proves (1) at n=O_p(bR). Taking M=ceil(b) instead gives every fixed
+precision at the same n=O(bR log b). These are estimates for bounded
+observables; the a-dependent sup norms on the right must be paid.
+
+For the original stationary slab, total covariance therefore leaves the
+correlation of E[f(X_0)|xi] and E[g(X_n)|xi] on the separator up to (1).
+A slow state can still be accurately readable there. Moreover n/R grows
+with b, whereas the proposed innovation-to-energy argument needs a rate
+per physical time. Dividing an innovation of order aR by this longer
+clock would lose the factor n/R. The remaining covariance or a genuinely
+scale-matched physical innovation inequality is needed to deduce a gap.
+
+5. Uniform four-port comparison on exteriors with inexpensive fillings
+
+In fact the sup norms in (1) can be replaced by the genuine ambient
+L^2 endpoint norms for functions of the respective cuts. This stronger
+conclusion uses the following exterior event and retains the source
+weights in the final transfer pairing. Take a guard layer large enough
+that the patch of a tube consists of its cube plus a few complete layers
+of fixed exterior links, and contains all its touching plaquettes and the
+short exterior paths used in section 1. Assume these patches are disjoint
+across the packing (a larger fixed guard is enough). No positive packing
+density tending to zero is required. Use a rectangular patch with full
+plaquettes and the same spatial end half-weights throughout. Then its
+total price is the local conditional tube action plus an exterior-only
+scalar, since all touching faces are included and no other tube is in
+this patch. A fixed enlargement R+O(1) suffices: the paths between
+boundary anchors can go around the enclosing cube in one exterior layer,
+and the ordered-path gauge witnessing regularity only needs to cover
+that cube and its few extra layers. All these layers are measured in xi.
+
+Define E_i(xi) as the minimum TOTAL patch price on all n steps with its
+actual exterior fixed, both sets of spatial port variables free. Set
+u=b^(-3/4) and declare this tube's exterior bad when E_i> M u/16.
+This event is measurable in xi, independent of the port values. The
+minimum is only used to classify the exterior; it need not be computed.
+For a good xi, take its minimum-price filling and REPLACE its two spatial
+ports by any prescribed walls. Only O(R^3) faces near the ends are changed,
+each increasing in price by at most 2. There is therefore a filling with
+these exact walls of total price <=M u/16+C R^3. The conditional Wilson
+partition over the remaining free links, INCLUDING the same fixed exterior
+scalar, has lower bound
+
+              exp[-b M u/16-C b R^3-C n R^3 log(2+b)].              (6)
+
+Indeed integrate within distance 1/b of each of the O(nR^3) free links
+of this trial filling. Lipschitz prices, bounded incidences and SU(2)
+Haar ball volumes give the stated cost. The upper bound on the integral
+of paths with total price >=M u/4 is exp(-b M u/4), by positivity and
+probability Haar. This also bounds paths with at least M/4 individually
+high-action chunks. Dividing by (6) proves the uniform conditional estimate
+
+ Pr(at least M/4 high chunks | xi, both prescribed walls)
+                              <= exp[-c M b^(1/4)]                  (7)
+
+on good xi. In particular arbitrary prescribed high-action endpoints
+are allowed. For both choices of M in section 4, b R^3+n R^3 log(2+b)
+is o(M b^(1/4)), because k=O(R log b), R<=b^(1/1000) and M is at least
+a fixed positive multiple of b/log b. Compact raw and tree-reduced port
+representatives give the same estimate by anchored gauge invariance.
+
+Now hold fixed two UNORDERED port values at each extreme end of one tube
+and initially give their signs uniform reference weights at both ends.
+Sampling both internal paths with their Wilson weights gives the four
+possible endpoint assignments with probabilities proportional to their
+products of full tube kernels. Conditional on any specified assignment,
+the two bridges are independent and (7) applies to each one. Therefore
+the probability that fewer than half the chunks satisfy the four-port
+regularity of section 1 is <=2 exp(-c M b^(1/4)). On the other unordered
+chunk data the product of the chunk sign factors has modulus <=q_b.
+Conditioning on all unordered intermediate ports and summing the signs,
+as in (4), gives for the FULL n-step single-tube kernel H
+
+ |[H(x,y)H(x',y')-H(x,y')H(x',y)]/[H(x,y)H(x',y')+H(x,y')H(x',y)]|
+                      <= q_b+2 exp(-c M b^(1/4)) =: v_b.             (8)
+
+The left is the absolute expectation of the product of the two extreme
+signs. Given the full unordered data that expectation is the product
+of the individual sign factors. Taking expectations gives (8). This is
+uniform in ALL four port values on a good exterior. Ties have zero
+contrast. Thus the log rectangle diameter of H is <=d_b=4v_b at large
+b, since 2 atanh(v)<=4v for 0<=v<=1/2. On ANY exterior it is <=C b R^3:
+at one tick the electric terms are bounded between 0 and 2 per free
+spatial link; magnetic half-weights are single-ended. Anchored temporal
+gauge integration preserves the same bound on the kinetic kernel.
+Composing positive kernels cannot increase their rectangle diameter,
+by integrating the defining four-kernel comparison. The fixed-A
+obstruction of GrowingPinnedWilsonTubesAndNeutralEndpointWeights.txt
+is consistent with (8): the present n/R grows on the bare-coupling scale.
+
+6. Paying for all bad exteriors in the original Hilbert space
+
+For any set J of distinct tubes, if every exterior in J is bad, the
+sum of their TOTAL patch actions in any extension exceeds |J| M u/16.
+The normalized ambient marked kernel on this event has norm at most
+
+                           exp[-c |J| M b^(1/4)].                  (9)
+
+For details apply a fixed positive tilt alpha b to each patch's full action
+on the slab and dominate the marked kernel entrywise, as in equation (23)
+of LocalWilsonActionDefectsAndTheTransferEnergy.txt. The tilted homogeneous
+time-step operator has spatially varying couplings (1-alpha)b on these
+disjoint patches. In the microscopic chessboard count the number of selected
+cells on a circle of length r is at most C_d |J| r R^3. Thus the positive
+term in the bound for the n-step tilted kernel is at most C_d |J| n R^3.
+If the patches specify slightly fewer boundary-based faces than the cube
+used for the comparator, use the full enclosing cube for the upper bound,
+with disjoint enlargements or a fixed bounded overlap and a correspondingly
+smaller alpha. The cost C_d n R^3 is o(M b^(1/4)), uniformly in J. Taking
+the infinite-period root at fixed finite regulator before using the slab
+estimate is exactly the order used in the derivation of (23). This proves
+(9) for signed or complex ambient endpoint tests by positive domination.
+
+At fixed xi the endpoint joint density is l(x)H_tot(x,y)r(y)/Z with
+H_tot=prod_i H_i. If p_L,p_R are its actual marginals and p its joint
+density, their ratio p_L(x)p_R(y)/p(x,y) is the p(u,v)-average of
+ H_tot(x,v)H_tot(u,y)/[H_tot(x,y)H_tot(u,v)]. This cancels both arbitrary
+end weights. Consequently the absolute conditional covariance is at most
+its actual conditional integral of |f(x)g(y)| [exp(D_tot)-1], where the
+diameter bound from (8) is D_tot<=B d_b+C b R^3 sum_i 1_(bad i). Expand
+the latter exponential over subsets of bad tubes. Each nonempty subset is
+charged by (9) directly between the actual positive ambient endpoint
+vectors associated to |f| and |g|. Stationary ground-state conjugation
+identifies their norms with the ordinary stationary L^2 norms. The empty
+term uses the unmarked transfer contraction. Thus for all complex endpoint
+functions in L^2 of the stationary ambient cut law pi,
+
+ E_xi |Cov(f(X_0),g(X_n)|xi)| <= eps_b ||f||_(L^2(pi)) ||g||_(L^2(pi)),
+ eps_b=exp(B d_b)[1+(exp(C b R^3)-1)exp(-c M b^(1/4))]^B-1.       (10)
+
+These functions can use all spatial links of their own cuts, including
+the separator there; no dependence on arbitrary interior xi is assumed
+in the L^2 statement. Since log B=O(b) and M b^(1/4) dominates bR^3,
+the second factor differs from 1 by less than every fixed power of a.
+Choosing C_p large in M=ceil(C_p b/log b) gives eps_b=o(a^p). Taking
+M=ceil(b) works simultaneously for every fixed power as before. The
+sufficiently large b may depend on the prescribed p and spatial growth.
+In particular setting J_L f=E[f(X_0)|xi] and J_R g=E[g(X_n)|xi] gives
+
+                   ||M_Wilson^n-J_L^* J_R|| <= eps_b,              (11)
+
+on the true ambient stationary cut space. This is operator norm on the
+full space, with no moment condition beyond square integrability.
+
+For arbitrary f the arithmetic mean of its two endpoint innovations is at
+most <f,(I-M_Wilson^n)f>+eps_b ||f||^2, by the same mean-square bound.
+For a finite-mean-energy state the first term is <=an <f,H_phys f> by
+the spectral theorem, also uniformly on the band H_phys<=E. This is an
+open stationary slab; an unconditioned opposite arc on a finite thermal
+circle would couple the two end weights and needs its own treatment.
+For a unit true eigenfunction with eigenvalue exp(-aE), stationarity
+and reversal give equal norms of the two conditional means. Thus (11)
+implies E Var(f(X_0)|xi)<=1-exp(-anE)+eps_b. Low-energy states can be
+recovered from the separator to this accuracy. The proof establishes
+no lower bound on their conditional variance and no upper bound on the
+separator's own long-time heat. An innovation floor of order aR alone
+would give a lower energy rate of order R/n on this clock, which tends
+to zero; a scale-matched or independently additive physical estimate
+is still required. These are analytical bounds, not a continuum gap.
+
+7. A gapless check at the specified order of limits
+
+Even a uniform conditional contraction at the SHORTER clock j=AR would
+leave a genuine issue for the physical innovation floor. On a spatial
+torus of side N=P/a take three free real lattice fields with one-tick
+energy (Gaussian action) formed from the squared temporal difference
+and the spatial operator -Delta+(a/P)^2. Use the positive stationary
+Gaussian transfer. At fixed P the zero spatial Fourier mode has one-tick
+rate theta_0=2 asinh(a/(2P)). The centered squared length of its three
+color components, normalized to unit variance, is a genuine O(3)-singlet
+eigenfunction f with eigenvalue exp(-2 theta_0). Its physical rate tends
+to 2/P as a tends to zero, then to zero as P tends to infinity.
+
+For a packing of R-cubes with Dirichlet spatial neighbors observed, the
+conditional time chain on ALL deleted ports has spatial Hessian at least
+kappa_R I, kappa_R=12 sin^2(pi/(2(R+1))). The observed links' analogue
+here is the observed site field. Fixing that field changes the linear
+terms. The actual ambient Gaussian ground functions at the two ends
+supply additional convex endpoint quadratics, even when these couple
+different boxes. Thus the nonlinear chain estimate (20)-(21) in
+LocalWilsonActionDefectsAndTheTransferEnergy.txt gives the conditional
+HGR bound r<=sech(j arcosh(1+kappa_R/2)) independently of the exterior.
+It is uniformly below one at j=AR and gives arbitrary fixed o(a^p) at
+j=C_p bR with sufficiently large C_p and b comparable to log(1/a).
+All of this holds before any choice of source.
+
+For the unit neutral f above let I be the average conditional variance
+at the two cuts. Conditional covariance is bounded above by r times
+that same arithmetic mean at every exterior. By the covariance split
+and Cauchy-Schwarz on the two conditional means,
+
+ (1-r) I <= 1-<f,M^j f> = 1-exp(-2j theta_0).
+
+Hence I/(aAR)<=C_A/P at j=AR, uniformly at small a. A positive
+two-port contraction permits an arbitrarily small physical innovation
+rate on the very same neutral state. This compares the deductions in
+the two models; it supplies no gapless state in the interacting Wilson
+theory. The missing estimate needs information that distinguishes the
+homogeneous SU(2) singlet sector at physical distances.

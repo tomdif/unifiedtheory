@@ -1,0 +1,275 @@
+A Wilson-line upper bound below the reflected-box mass-gap threshold
+19 November 2026
+
+1. A pin obstruction for the original homogeneous action
+
+Use the weighted positive-root box of side L (even) in the
+four-dimensional SU(2) Wilson measure with coupling b, as in
+FiniteWilsonBoxTestAtFixedPhysicalSide.txt. The box roots are
+{0,...,L-1}^4, and all four outgoing links at each root are updated.
+The rate of a refresh at x is w(x)=min_i(x_i+1,L-x_i)/L. The
+remaining links are fixed. Work on the interior-gauge-invariant
+fiber as well; gauges allowed there fix the endpoints on the
+connected pinned exterior. Use ambient periods large enough for
+the box and one surrounding shell to embed without wrapping.
+
+Let delta_good be the infimum of the original weighted pinned
+refresh gap among the rank-good collars of
+CurvatureOfPinnedWilsonBoxesUnderSlowRefreshModes.txt, section 1.
+For all sufficiently large even L and b with L<=b^(1/100),
+
+  delta_good <= (1+o(1)) [(L+2)/(2L)] sin²(pi/[2(L+1)]),            (1)
+
+where o(1) tends to zero as b increases, uniformly in those L.
+The same bound holds with the actual weighted mean in (7) below.
+In particular limsup L² delta_good <= pi²/8 < 5/4 along every
+sequence in this range with L->infinity. The local input demanded
+by the reflected translated-square test has scaled threshold tending
+to 5/4. Thus it cannot certify the physical mass on these growing
+mesoscopic boxes, even allowing the removal of the nearly Abelian
+pins in section 1 of the companion note. The comparison concerns a
+sufficient criterion for the physical gap. It is no upper bound on
+the actual physical mass at growing physical volumes.
+
+Choose the designated M private exterior links, put
+exp(n_j/sqrt(b)) on each, with n_j cycling through i,j,k (unit
+imaginary quaternions), and fix every other exterior link to I.
+Each marked face has exactly one mark and the transports use none.
+Consequently the smallest eigenvalue of its color Gram matrix is
+at least floor(M/3)sin²(1/sqrt(b)), strictly above the specified
+small c_0 M/b for all sufficiently large M,b. Boundary noise even
+has the correct microscopic order of magnitude. The following
+bound uses the original nonlinear action and its actual conditional
+resampling. Continuity of the test variance and energy at fixed
+b,L extends a strict upper bound to a positive-measure neighborhood
+of these pins. This matters if a fiber infimum is taken essentially.
+
+2. A physical probe inside the finite box
+
+For y=(x_2,x_3,x_4) in {0,...,L-1}^3, let W_y be the ordered
+product of the L direction-1 links along the row from (0,y) to
+(L,y).
+Put
+
+   phi(y)=product_(j=2,3,4) sin(pi(y_j+1)/(L+1)),
+   F=sum_y phi(y) n.Im W_y
+
+for a fixed unit color n in the specified pin frames. Both row
+endpoints are fixed under interior gauge transformations: (0,y)
+has an incoming pinned edge and (L,y) is exterior. If a fully
+gauge-invariant realization is desired, transport the two endpoints
+to a common exterior base along fixed exterior paths which avoid
+marked links, and define n from the normalized imaginary part of
+one specified noncentral pinned plaquette transported to the same
+base. Outside the chosen nonzero patch define the test arbitrarily
+when this normalization vanishes. With our pins these transport
+links are all I and n is fixed. The path to the starting endpoint
+can enter through the pinned incoming edge from the negative side.
+Contractible exterior detours can be chosen in the single embedding.
+Thus a boundary color frame suffices even if all gauges act also
+on the exterior data.
+
+Put u_e=phi(y)n on direction-1 row links and zero on the other
+free links. Let D be the oriented elementary curl on cochains
+extended by zero on pinned links. Then at the vertices where
+gauge transformations are free, u has zero divergence, since the
+direction-1 flow there is constant along its row. No divergence
+condition is needed at the fixed endpoints. One has
+
+ U2=sum_free |u_e|² = L ((L+1)/2)^3,
+ ||D u||²/U2 = 12 sin²(pi/[2(L+1)]).                                (2)
+
+Only the three transverse discrete differences of phi occur in the
+curl, including the two zero-extension boundary differences per
+transverse line. The one-dimensional Dirichlet sine eigenvalue is
+4 sin²(pi/[2(L+1)]). All faces on which Du is nonzero meet a free
+link. The quotient in (2) is of order L^(-2).
+
+3. A uniform Gaussian comparison over the stated range
+
+Fix a rooted forest by setting the incoming direction-1 edge to I
+at each vertex all of whose incident links are free. These vertices
+have all four coordinates in {1,...,L-1}. The forest paths move
+from the plane x_1=0 along rows and have length <=L. Compact gauge
+invariance and iterative Haar changes give independent reference Haar
+coordinates on the remaining links, before inserting their Boltzmann
+weight. F is unchanged by the forest gauge. At identity pins every
+zero-action configuration on this slice is identity. For example,
+each remaining link can be completed to a based loop using the
+forest and the connected fixed exterior. Each such loop has length
+<=C L and a filling by <=C L² elementary faces, counting
+multiplicity. To see the length bound, connect exterior endpoints
+with paths on or just outside the box shell, first taking a pinned
+edge out if needed. To see the area bound, lift the local loop to
+the cubical lattice and sort its coordinate steps by adjacent
+interchanges, canceling opposite steps. Each interchange inserts
+one elementary face. This uses no action outside the pinned
+configuration. The loop lies in a bounded lift of the periodic
+lattice and has zero winding. Bi-invariance of group distance
+bounds its holonomy angle by the sum of the face angles, with
+arbitrary intermediate conjugations. At perturbed pins all frozen
+links have angle <=1/sqrt(b), including along the exterior connectors.
+Every face of the ambient lattice either is in the box action, or
+has only pinned links and angle <=4/sqrt(b).
+
+For the linearized identity-pinned problem the same path argument
+gives on the forest slice
+  max_e |X_e| <= C L² ||D X||_2,   ||X||_2 <= C L^4 ||D X||_2.    (3)
+The exterior links in this linear bound are zero. Thus the square
+of the least singular value of D on this slice is >=c L^(-8).
+The numerical powers are only used to supply a range uniform in L.
+
+Let S be the sum of the original unscaled prices of all faces
+touching free links. A direct Haar lower bound on the box partition
+function is exp(-C L^4 log b) for b>=2: restrict every free link
+within angular radius 1/sqrt(b) of I. The Haar cost is at worst
+b^(-C L^4) and every incident price is <=C/b. It follows that with
+probability at least 1-b^(-10 L^4), S<=C' L^4 log b/b. This also
+holds in forest coordinates. On this event every active face has
+angle <=C sqrt(S). Completing any free link to its loop as above
+therefore bounds its forest angle by
+   C L² [sqrt(S)+1/sqrt(b)]+C L/sqrt(b).
+Consequently, in the exponential chart q_e=exp(X_e/sqrt(b)) on
+the forest slice, all |X_e|<=R=C_0 L^6 log b except on an event of
+probability <=b^(-10 L^4). Use the principal chart; for our range
+R/sqrt(b) tends uniformly to zero.
+
+Compare there with the normalized Gaussian on remaining link
+coordinates of density proportional to
+
+                     exp(-||D X + d_pin||²/2).                       (4)
+
+Here d_pin is the oriented linear contribution of the pinned link
+logarithms times sqrt(b), and ||d_pin||_2<=C L². By (3) the mean
+of this Gaussian has norm <=C L^6 and its covariance norm <=C L^8.
+Its probability outside the same chart cube is bounded by
+C L^4 exp(-c L^4(log b)^2) for C_0 sufficiently large. Inside the
+cube the logarithm of the ratio of the unnormalized densities,
+up to a constant independent of X, is bounded in absolute value by
+
+                C L^4 [R^3/sqrt(b) + R²/b] = o(1).                  (5)
+
+Indeed the quadratic term of 1-Re for a product of four
+exponentials is one half the squared linear curl; its Taylor
+remainder is bounded by C(R/sqrt(b))^3 on this chart. The log
+Haar Jacobian for each remaining three-dimensional variable is
+O(R²/b). All constants in these estimates are absolute. With the
+chosen R the leading error is O(L^22(log b)^3/sqrt(b)), vanishing
+uniformly for L<=b^(1/100). Since both laws put 1-o(1) of their
+mass on the cube, their normalized density ratios there are
+1+o(1). No high-dimensional flat-background approximation is used
+outside its explicitly priced range.
+
+On the cube, the row product of L exponentials gives
+sqrt(b) F = ell(X)+O(L^5 R²/sqrt(b)), ell(X)=sum_e u_e.X_e,
+with tree coordinates zero. This follows by telescoping the
+linear product approximation on each row; L R/sqrt(b)=o(1).
+The error is o(1) uniformly in the stated range. All row factors
+are free; the optional fixed exterior connectors contribute I.
+
+For the Gaussian (4), Var ell >= U2²/||Du||². To verify it, take
+the full trial direction u and subtract an interior vertex gradient
+so that all of its forest coordinates vanish. The gradient is zero
+at the pinned vertices, preserves Du, and leaves its pairing with u
+unchanged by zero interior divergence. The variational identity
+for a Gaussian linear variance, or Cauchy-Schwarz in the norm
+||DX||, gives the bound. This argument is independent of the
+deterministic shift d_pin. Conditioning the Gaussian on the cube
+changes the variance of any linear reading by at most a relative
+o(1), using Cauchy-Schwarz, its centered Gaussian fourth moment
+three times its variance squared, and the tail bound above.
+Use Var F=inf_c E|F-c|² on the true law, discarding the complement
+of the cube for a lower bound and using (5) inside. The uniform
+row Taylor error is negligible compared to the Gaussian standard
+deviation (which is >=c L^3). This proves
+
+                 b Var(F) >= (1-o(1)) U2²/||Du||².                  (6)
+
+4. True single-link refresh energy and the threshold
+
+Only direction-1 links affect F, each in exactly one row. After
+conditioning on all other links, F is a constant plus phi(y)
+times a real unit quaternion linear functional of that link.
+The conditional law is tilted Haar with concentration b times
+the norm of its sum of six unit staples. On the good chart every
+link, including the pins in forest coordinates, is close to I;
+all six staples align to 1-o(1) in cosine. Gauge changes preserve
+the norm of the sum, so this estimates the original conditional
+law. The largest covariance eigenvalue of a tilted uniform S^3
+law of concentration t is <=(1+o(1))/t at large t. Indeed the
+tangential variance equals m(t)/t by integration by parts, with
+m(t)=E(q_1)->1, and the radial variance is O(t^(-2)). The latter
+follows by integrating (1-q_1)^2 against the axial density
+proportional to exp(t q_1)sqrt(1-q_1²). The covariance off this
+chart is bounded by one; its true probability times b is o(1).
+Applying this pointwise conditional variance bound before summing
+over links gives refresh energy <=(1+o(1))sum_e w_e |u_e|²/(6b).
+
+Dividing by (6) and using (2) yields
+
+  delta_good <= (1+o(1)) 2 sin²(pi/[2(L+1)])
+                          [sum_e w_e |u_e|²/U2].                     (7)
+
+The last bracket is <=(L+2)/(4L), the mean over x_1 of its
+one-dimensional tent, since |u_e|² is constant along each row.
+This proves (1); in particular its scaled upper coefficient is
+at most pi²/8, strictly below 5/4 since pi²<10. For this actual
+trial the limiting upper coefficient in (7) is even smaller:
+it is (pi²/2) times the integral from t=0 to 1/2 of
+(1-2t)[1-2t+sin(2pi t)/pi]^3 dt, approximately 0.9104.
+This last expression is the layer-cake integral of the tent in
+the continuum Riemann sum, weighting the three transverse
+coordinates by their normalized squared sines. The strict
+comparison already follows without evaluating this integral.
+
+This homogeneous Wilson obstruction uses b large and
+L<=b^(1/100); this is far below a fixed nonzero physical side
+on a logarithmic continuum schedule. The proof gives no upper
+bound below threshold at L proportional to 1/a. Conditional gap
+bounds for joint star updates or the actual transfer step are
+also different operators. A bound for those operators cannot be
+refuted by this trial without a separate comparison.
+
+5. Testing a change of weight in the box criterion
+
+Use the smooth product weight w(x)=product_mu sin(pi(x_mu+1)/(L+1))
+instead of the tent. The reflected translated-square comparison still
+applies. In one dimension the ratio of the one-step sine overlap to
+the zero-shift overlap is c=cos(pi/(L+1)). Every nonzero shift has
+overlap at most the one-step value: the zero-extended discrete sine
+is a positive combination of nested, concentric interval indicators,
+whose pair overlaps decrease away from zero. Thus the diagonal,
+parallel-neighbor and perpendicular-neighbor weights are S2, c S2
+and c_*=(1+c)^2 S2/4 after endpoint averaging. Nonincident pairs
+have averaged overlap at most c_* as in the reflected proof. The
+penalty to compare with S1 delta is
+
+       S2-c_* + 6(c_*-c S2)
+             = S2[(1-c)+(5/4)(1-c)^2].
+
+Since S2/S1 tends to (pi/4)^4, the scaled sufficient threshold
+for this weight is pi^6/512, approximately 1.87771. A pure
+first transverse sine no longer gives an upper bound below this
+number. However allow the transverse profile in each direction to
+be sin(pi x)+t sin(3pi x) and take their product. Dirichlet sine
+orthogonality and the same row variance trial give the limiting
+upper coefficient
+
+ pi [(2/pi)(4/3-8t/15+(36/35)t²)/(1+t²)]^3 (1+9t²)/(1+t²).
+
+Here the bracket averages the sine weight against one transverse
+profile squared. The last quotient is the transverse difference
+energy relative to the first Dirichlet frequency in the limit.
+The proof of (5)-(7) is unchanged since these profiles are bounded
+and their squared norms and curl energies have the same powers of L.
+At t=1/12 the coefficient is (341130024940032/18952920546875)/pi²,
+less than 1.826, whereas the threshold exceeds 1.872 (pi>3.14).
+Thus this smooth-weight modification also fails on the stated
+growing weak-coupling boxes. Other profiles or a physical-scale
+test require separate analysis.
+
+The independent sparse curl check scripts/probe_yang_mills_pinned_row_mode.py
+builds all six incident faces per free link and solves the Gaussian
+dual variance problem on the actual forest slice for L=4,6,8. It tests
+the discrete geometry and the variational bound, independently of the
+nonlinear comparison proof in section 3.

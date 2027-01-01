@@ -1,0 +1,337 @@
+EXACT SIGNED REPLICA CONSTRAINTS AND CONDITIONAL WILSON ELIMINATION
+2026-11-17. Analytical research note; not a Lean certificate.
+
+STATUS
+The physical continuum mass gap remains UNPROVED. The construction at
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98 is granted, not independently
+replayed. This note gives exact identities and explicit bounds for the
+original finite-lattice SU(2) Wilson law. None supplies a cutoff- and
+volume-uniform positive physical mass. Parent derivations were checked
+against the replica_sdpi, collective_wilson and irreducible_cluster
+agents. Existing formal sources and verification reports are unchanged.
+
+1. A PAID FINITE-VOLUME PHYSICAL GAP
+
+Let X be the spatial link configuration space, with probability Haar,
+M its number of positive links, a the temporal lattice spacing, and
+beta>0. Assume spatial edges have distinct endpoints. On physical
+gauge-invariant functions the original transfer is K=w C w, with its
+full positive spatial halfweight w. Choose the harmless scalar
+normalization
+
+ C(U,V)=exp(-beta M) integral_g exp(beta sum_e Re W_e(U,V,g)) dg.
+
+Every temporal plaquette term Re W_e has mean zero under independent
+Haar gauge variables at its two distinct endpoints. Jensen therefore
+gives c<=C<=1, where c=exp(-beta M). This improves the direct price
+bound c=exp(-2 beta M); it does not omit gauge integration.
+
+Let h>0 be the normalized true Perron vector and lambda0 its eigenvalue.
+Its actual Doob kernel is
+
+ P(U,dV)=C(U,V) rho(dV)/integral C(U,Z)rho(dZ),
+ rho(dV)=w(V)h(V)dV/integral w h.
+
+For two rows the unnormalized likelihood ratio lies in [c,c^(-1)].
+For positive likelihood r in [l,u], maximizing total variation after
+normalizing r gives (sqrt(u)-sqrt(l))/(sqrt(u)+sqrt(l)). Thus
+
+ sup_(U,U') TV(P(U,.),P(U',.)) <= (1-c)/(1+c).
+
+The kernel is continuous and strictly positive on compact X. Every
+nonzero-eigenvalue eigenvector psi is continuous and h has positive
+minimum. The bounded nonconstant ratio f=psi/h satisfies
+P f=(lambda/lambda0) f. Oscillation contraction gives
+
+ lambda1/lambda0 <= (1-c)/(1+c),
+ Delta_(a,L) >= a^(-1) log((1+c)/(1-c)).                  (1)
+
+Every magnetic factor remains present through w and the true h.
+For the one-step two-replica bridge, the corresponding row contraction is at
+most (1-c^2)/(1+c^2)=tanh(beta M), uniformly in remaining bridge time.
+For a cubic spatial torus M=3 n^3. The right side of (1) is asymptotic
+to 2 exp(-beta M)/a, and degenerates in the relevant mesh limit. This
+is a finite-regulator result, not the required physical uniformity.
+
+2. FRUSTRATION IS REAL, BUT DOES NOT PRECLUDE A POSITIVE EXPANSION
+
+An exact all-good original-action witness uses two replicas on a
+four-slice time circle. Set all temporal links to I, all spatial links
+except one to I, and put on that link
+
+ q_t^+ = cos(epsilon)+sin(epsilon)n_t,
+ q_t^- = cos(epsilon)-sin(epsilon)n_t,
+
+where the imaginary unit quaternions n_t have planar angles
+0, pi/3, 2pi/3, pi. Swap whole spatial slices INCLUDING their outgoing
+temporal links. The conditional swap Ising couplings are exactly
+
+ J_t=2 beta sin(epsilon)^2 (n_t dot n_(t+1)).             (2)
+
+Their cyclic signs are +,+,+,-. The product of signs is unchanged by
+relabeling the replicas at slices, so all bonds cannot be made positive.
+All original and swapped plaquettes approach I as epsilon approaches0.
+Strict signs persist in an open positive-Haar-measure neighborhood.
+Bad-plaquette excision alone therefore does not make this swap model
+ferromagnetic. This is NOT an obstruction to signed constraint methods.
+
+There is also a gauge-integrated physical-kernel version at every
+fixed beta>0. The kinetic kernel has a Mercer feature representation
+C(x,y)=<Phi(x),Phi(y)> with positive physical Peter-Weyl multipliers
+and a nonzero constant feature. The mixed log-kernel metric is
+
+ B(v,z)=<dPhi(v),dPhi(z)>/||Phi||^2
+        -<Phi,dPhi(v)><Phi,dPhi(z)>/||Phi||^4.
+
+Magnetic halfweights cancel from B. Two independent Wilson-loop
+trace derivatives at an arbitrarily near-flat configuration give a
+two-dimensional positive subspace of B: proportionality of dPhi(v)
+to Phi would force that proportionality to vanish by the constant
+coordinate. Take B-unit directions at the four angles in (2) and
+x_t^+=x+epsilon v_t, x_t^-=x-epsilon v_t in a smooth chart. The exact
+integrated swap coupling is 2 epsilon^2 B(v_t,v_(t+1))+O(epsilon^3),
+again giving a frustrated cycle. Here the neighborhood statement
+concerns SPATIAL endpoints, not every temporal variable integrated out.
+
+The same metric rules out a pointwise-positive ordered determinant
+kernel at any beta. Choose a B-equilateral triangle v0=0, v1=e1,
+v2=e1/2+sqrt(3)e2/2. For any distinct i,j,k and U_i=x+epsilon v_i,
+
+ log[K(U_i,U_j)K(U_j,U_k)/(K(U_i,U_k)K(U_j,U_j))]
+       =-epsilon^2/2+O(epsilon^3).
+
+Every total ordering has a negative ordered 2-by-2 minor for small
+epsilon. This does not negate positivity of K as an operator.
+
+3. EXACT SIGNED CONSTRAINT REPRESENTATION AND SOURCE CONNECTION BOUND
+
+Take two independent ORIGINAL Wilson configurations U,V. Conditional
+on their unordered pair at each positive oriented link, write
+
+ A_e=(U_e+V_e)/2, B_e=(U_e-V_e)/2,
+ U_e(sigma)=A_e+sigma_e B_e, V_e(sigma)=A_e-sigma_e B_e.
+
+Conjugation on reverse links is linear. Adding the two plaquette
+exponents removes every odd subset of links. The swap Hamiltonian
+contains only pair and four-link factors. For each plaquette p and
+even S subset boundary(p), |S|=2 or4, its exact coefficient is
+
+ J_(p,S)=2 beta Re(ordered product of B on S, A elsewhere), (3)
+
+with conjugates at reversed orientations. Distinct (p,S) factors are
+retained even when they have the same variable support. If
+d_e=||U_e-V_e||/2, quaternion norms give
+
+ |J_(p,S)| <= 2 beta product_(e in S)d_e
+                    product_(e notin S)sqrt(1-d_e^2).     (4)
+
+For EVERY real J and sigma_S=product_(e in S)sigma_e,
+
+ exp(J sigma_S)=exp(-|J|)
+       [1+(exp(2|J|)-1) 1_{sigma_S=sign J}].             (5)
+
+J=0 contributes no occupied factor. Expanding (5) gives a positive
+measure on occupied factors with affine parity constraints over GF(2).
+An inconsistent constraint family has zero weight. A consistent one
+has exactly 2^(number of links - constraint rank) spin assignments.
+Conditionally adding a factor has probability zero if inconsistent,
+p/(2-p) if its rank is new, and p if it is redundant and consistent,
+where p=1-exp(-2|J|). Therefore, conditional on the unordered pairs,
+the occupied factor process is dominated by independent Bernoulli(p).
+
+The distribution of unordered pairs is the pushforward of mu tensor mu.
+It includes the ENTIRE conditional swap partition function. It must
+not be replaced by product Haar or by independent pair marginals.
+
+For bounded local sources F,G, put delta F=F(U)-F(V), likewise delta G.
+The two-replica identity is Cov_mu(F,G)=E[delta F delta G]/2 for real
+sources; use conjugation for the usual complex covariance. Every
+occupied constraint has even size, so flipping all signs in any
+connected component preserves every constraint. If no component meets
+both source supports, flipping the UNION of all components touching
+supp F exchanges the replicas on its whole support and leaves G alone.
+It negates delta F and preserves delta G. Consequently
+
+ |Cov_mu(F,G)| <= 2 ||F||inf ||G||inf
+                  P_augmented(supp F connected to supp G). (6)
+
+This is an exact original-law bound. Gauge-invariant and neutral
+sources are included; no Walsh coefficient or vacuum substitution is
+used. Connections are those of the factor hypergraph.
+More generally, the same conditional cancellation followed by Holder
+with exponents4,4,2 gives
+
+ |Cov_mu(F,G)|<=2 ||F||_(L4(mu)) ||G||_(L4(mu))
+                      P_augmented(connection)^(1/2).    (6a)
+
+This uses ||F(U)-F(V)||_4<=2||F||_4 and the exact original replica
+marginals. Passage to calibrated continuum sources must still supply
+uniform L4 receipts and control cutoff-dependent connection prefactors;
+finite-lattice boundedness alone does not provide those estimates.
+
+For a fixed pair configuration Q define
+
+ kappa(Q)=sup_e sum_(p,S containing e) (|S|-1) p_(p,S)(Q).
+
+If kappa(Q)<=kappa<1 uniformly, domination and simple-path counting
+give P(connection)<=|supp F| kappa^r/(1-kappa), where r is the minimum
+number of factor steps between source supports. In four dimensions
+a link belongs to six plaquettes, with three incident pair factors
+and one four-link factor per plaquette. Thus the crude bound is
+
+ kappa <= 36(1-exp(-4 beta)).                            (7)
+
+It proves a strong-coupling lattice estimate only when the right side
+is less than one. It fails along beta tending to infinity.
+One can improve this elementary criterion to kappa<=72 beta. For each
+incident plaquette, summing (|S|-1)|J_(p,S)| and maximizing the three
+other link norms gives at most6 beta: writing d_j=sin(theta_j),
+a_j=cos(theta_j), the relevant expression is
+d1 a2 a3+a1 d2 a3+a1 a2 d3+3d1d2d3<=3.
+After maximizing theta1 its square is 4cos(y)^2-4cos(y)cos(x)+1<=9,
+where x=theta2+theta3, y=theta2-theta3, and cos(x)>=-cos(y).
+Using p<=2|J| and six plaquettes gives the claimed72 beta. Thus this
+construction gives a paid lattice bound for beta<1/72, still outside
+the weak-coupling trajectory under study.
+On the relative-pair tube d_e<=delta, (4) improves it to
+
+ kappa <= 72 beta(delta^2+delta^4).                       (8)
+
+For beta>=1 and delta=1/(12 sqrt(beta)), this is at most
+1/2+1/(288 beta)<1. Neither individual plaquette health nor the center
+escape theorem implies that two independent physical configurations
+lie in this relative-pair tube. Raw gauge differences also matter.
+
+In fact there is an exact actual-law obstruction to treating that tube
+as typical before gauge fixing. Gauge invariance makes each non-self-loop
+link individually Haar at every beta. In independent replicas U_e,V_e,
+their relative quaternion is Haar. Thus, for 0<=delta<=1,
+
+ P(d_e<=delta)=[theta-sin(2 theta)/2]/pi,
+ theta=2 arcsin(delta).
+
+This is asymptotic to 16 delta^3/(3 pi). At the radius in (8) it is
+asymptotic to beta^(-3/2)/(324 pi), rather than tending to one.
+
+There is a paid finite-lattice remedy for that particular gauge issue.
+Choose a rooted spanning tree and independently gauge-fix both replicas
+to I on its links. Successive left/right Haar translations give a
+Jacobian exactly1; integrating the tree gauge coordinates contributes1
+with probability Haar. The original gauge-invariant action, sources
+and partition function are preserved. Apply (3)-(6) to off-tree links.
+Every factor containing a tree B vanishes, and a plaquette with only
+one off-tree link has no swap interaction. This removes pure-gauge
+relative fluctuations without a determinant assumption. It does NOT
+make the remaining physical holonomies small: tree paths can be long,
+and the off-tree variables retain their full correlated Wilson law.
+Local spanning forests can instead retain their boundary/root links.
+
+Outside a uniform tube, the still-unproved sufficient estimate is an
+exponential bound on the actual orbit expectation of the path sum
+
+ E_Q [sum_(self-avoiding factor paths joining supports)
+                                      product_(a in path)p_a(Q)].
+
+No factor repeats within a path. Repeating a factor would not justify
+multiplying its occupation bound again.
+
+One-factor averages cannot be multiplied: the pair law is correlated
+and includes the full swap normalizer. Equation (6) provides a precise
+constructive route, not a proof of that annealed connectivity estimate.
+
+4. KEEPING THE SIGNS THROUGH TWO STEPS
+
+For pairs x=(x1,x2),y=(y1,y2) define
+ S_K=K(x1,y1)K(x2,y2)+K(x1,y2)K(x2,y1),
+ D_K=K(x1,y1)K(x2,y2)-K(x1,y2)K(x2,y1), tau_K=D_K/S_K.
+Direct integration gives
+
+ integral S_K(x,z)S_K(z,y)dz=2 S_(K^2)(x,y),
+ integral D_K(x,z)D_K(z,y)dz=2 D_(K^2)(x,y).
+
+Thus tau_(K^2) is the expectation of tau_K(x,Z)tau_K(Z,y)
+under the positive weight S_K(x,z)S_K(z,y)/(2 S_(K^2)(x,y)).
+This retains cancellations despite frustration. For A=K^(n/2),
+
+ integral D_A^2=2[(Tr K^n)^2-Tr K^(2n)].                 (9)
+
+Squaring therefore recovers exactly the two-cover purity defect. It
+does not supply an additional coercive estimate. The ratio between
+the top exterior-square and symmetric-sector eigenvalues is precisely
+lambda1/lambda0, so a uniform contraction still needs a new bound.
+
+5. AN EXACT CONDITIONAL WORLDLINE ELIMINATION STEP
+
+Condition on EVERY exterior link except one spatial-link worldline.
+On spatial tori with sides at least4, its original kernels have form
+
+ K_t(q,r)=exp(b_t dot q) exp(beta q dot R_t r)/z_beta,
+ |b_t|<=4 beta, R_t orthogonal,
+ z_beta=integral_(S^3) exp(beta q0)dq.
+
+The logarithmic cross-ratio diameter is at most4 beta, independently
+of b_t and the exterior. Hilbert metric contracts by rho=tanh(beta).
+For B_N=K_0 ... K_(N-1), its row diameter is at most
+d_N=4 beta rho^(N-1). Its exact Perron/Doob normalization Q_N, with
+stationary density pi, therefore obeys
+
+ exp(-d_N)pi(r)<=Q_N(q,r)<=exp(d_N)pi(r),
+ |log Tr Q_N|<=d_N.
+
+If the SAME exterior is repeated on the two-cover, B_(2N)=B_N^2.
+The Perron scalars cancel exactly, giving
+
+ |2 log Z_N[s]-log Z_(2N)[s repeated]|
+             <=12 beta(tanh beta)^(N-1).                (10)
+
+This is uniform in the conditioned exterior at the fixed beta, without
+any truncation of representation channels. It does not apply directly
+to the full two-cover integral, which includes different exterior halves.
+
+That distinction has an explicit original-Wilson witness. Set exterior
+temporal links to I and the four neighboring parallel spatial links
+to +I or -I. Set ALL other exterior links to I. The worldline then has
+field h=+4 beta or -4 beta. Put
+C_beta(q,r)=exp(beta q dot r)/z_beta and D_h(q)=exp(h q0).
+The seam-correct symmetric transfer is
+
+ A_h=C_beta^(1/2) D_h C_beta^(1/2).
+
+Cyclicity, with the FULL site fields at both seams, gives
+ Z_n(h)=Tr A_h^n,
+ Z_(2n)(h^n,-h^n)=Tr(A_h^n A_(-h)^n).
+These Z omit exterior-only factors; the specific sewn exterior adds
+eight negative temporal plaquettes and hence the explicit scalar
+exp(-16 beta) if those factors are retained.
+
+Let lambda be the common largest eigenvalue of A_h,A_(-h) and let
+w_+,w_- be corresponding unit eigenvectors with consistent signs.
+Then the conditional ratio tends to
+
+ Tr(A_h^n A_(-h)^n)/(Tr A_h^n Tr A_(-h)^n)
+                      --> c_h^2,  0<c_h=<w_+,w_-><1.    (11)
+
+For strictness, use positive right Perron vectors r_+,r_- of D_(+h)C
+and D_(-h)C normalized by <r,C r>=lambda. Then
+w=C^(1/2)r/sqrt(lambda), and positivity of C gives c_h>0.
+All Peter-Weyl multipliers of C are positive, so c_h=1 would force
+r_+=r_-. Their Perron equations would imply D_h C r=D_(-h) C r,
+impossible when h>0 and C r>0.
+
+For a cyclic chain of long constant-field blocks, the resummed vacuum
+term is Tr(P1...Pk)=product_i <w_i,w_(i+1)>. Renormalizing left/right
+Perron vectors changes individual overlaps by endpoint ratios but
+preserves their cyclic product. The nontrivial value c_h^2 in (11)
+cannot telescope away. Upon exterior integration these interface
+weights remain interactions in the remaining marginal, together with
+the excitation terms for finite block lengths.
+
+6. PRECISE REMAINING TASK
+
+There are now two concrete, exact ways forward: bound the annealed
+signed-constraint connection probability in (6), or prove that exact
+worldline elimination (10), INCLUDING the interface weights (11),
+preserves a uniform collective contraction for the remaining marginal.
+Neither stability/connection estimate is obtained here. These results
+do not turn the finite-volume bound (1) into a positive continuum gap,
+nor do they establish an unsurpassable obstruction to Yang--Mills.

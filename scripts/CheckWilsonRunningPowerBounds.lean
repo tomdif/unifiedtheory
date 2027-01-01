@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonRunningPowerBounds
+
+#print axioms UnifiedTheory.Audit.WilsonRunningPowerBounds.force_order
+#print axioms UnifiedTheory.Audit.WilsonRunningPowerBounds.mark_order
+#print axioms UnifiedTheory.Audit.WilsonRunningPowerBounds.discarded_force
+#print axioms UnifiedTheory.Audit.WilsonRunningPowerBounds.discarded_price
+#print axioms UnifiedTheory.Audit.WilsonRunningPowerBounds.residual_mark
+#print axioms UnifiedTheory.Audit.WilsonRunningPowerBounds.residual_product
+#print axioms UnifiedTheory.Audit.WilsonRunningPowerBounds.comparison_margin
+#print axioms UnifiedTheory.Audit.WilsonRunningPowerBounds.loss_budget
+#print axioms UnifiedTheory.Audit.WilsonRunningPowerBounds.weighted_interval

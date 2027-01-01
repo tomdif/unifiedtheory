@@ -1,0 +1,224 @@
+CALIBRATED PRIMARY-CORE SCREENING AND ABSOLUTE OS RECOVERY
+2026-11-17. Analytical derivation, not a Lean certificate.
+
+STATUS
+The continuum Yang--Mills mass gap remains UNPROVED. This note proves
+an absolute physical-source replacement estimate on the construction's
+fixed calibrated primary core. It does not prove a relative operator
+bound on the whole OS quotient, a physical contraction, or a mass gap.
+
+The construction is GRANTED at revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98. The primary definitions below
+were read directly; no new compilation of the construction is claimed.
+The coefficient-growth and open-chain arguments were independently
+checked by the parent and replica_sdpi.
+
+Inputs and companion notes:
+ - PhysicalWindowConditionalScreening.txt: exact normalized two-sided
+   window screening, with the original exterior marginal retained.
+ - OSNullReferenceReplacementAndActualPerronScore.txt: why arbitrary
+   reference replacement need not descend to the OS quotient.
+ - ReplicaQuarterSourceRecovery.txt: the admitted fixed separated
+   words/smearings and their original all-period reflected source bounds.
+
+1. A SUBPOLYNOMIAL BOUND FOR THE ACTUAL TERMINAL INVERSE
+
+Primary-tree paths in this note are relative to
+unifiedtheory/tmp/ym-20261028-upstream/submissions/
+openai-20261028/submission/.
+
+Fix a primary label dimension d, its reference level r, a fixed
+coefficient vector v, and the actual transfer T at cutoff (N,p).
+Set u=T.terminal.symm(v). No alternate source calibration is used.
+
+YM/Source/Insertion.lean:95-96,103,111 supplies, respectively,
+Based.back, bare_coord, and reads. Applying these to this SAME u gives
+
+ coeffSize(u)
+   <= [product_(m=r)^(N-1) columns_(m+1)] coeffSize(v).       (1)
+
+Here coeffSize is the sum of the absolute coordinate values, as in
+YM/Labels/Reference.lean:128. All dependence on p in T is retained;
+the right side uses only the shared calendar and v.
+
+YM/RG/History.lean:115-118 (Fits.logCost) implies
+
+ log columns_(m+1) <= log L_m / J_(m+1)^2,                 (2)
+
+where L_m is the original blocking factor. This follows because
+columns>=1 and columns is bounded above by the positive sum inside
+the logarithm in logCost. Calendar.adm gives J>=4. Thus the crude
+product bound is (a_r/a_N)^(1/16).
+
+More precisely Fits.deep gives J_m -> infinity. For every epsilon>0,
+split the sum in (2) at a fixed m_epsilon after which J^(-2)<=epsilon.
+The finite initial product is a constant, independent of N and p.
+The remaining sum telescopes because a_(m+1)=a_m/L_m. Hence
+
+ product_(m=r)^(N-1) columns_(m+1)
+                      <= C_(epsilon,d) a_N^(-epsilon).    (3)
+
+Equations (1)-(3) bound the actual inverse terminal map in the
+coefficient norm. They are not a presumed bound on a different RG
+representation or a claim that terminal is an isometry.
+
+2. THE ORIGINAL PRIMARY HAS ONLY POLYNOMIAL SUPREMUM GROWTH
+
+YM/Source/Insertion.lean:77-87 defines the original primary as
+
+ O_(N,p)(v,o)
+   = a_N^(-d) C.places[scaled(threshold_N^(-1)) u](o).
+
+The finite-dimensional Frame.scaled map multiplies coordinate i by
+threshold_N^(-k_i), k_i=(grades i).2; see
+YM/Labels/Reference.lean:58-64. Let k_max=max_i k_i.
+
+The original calendar has
+ threshold_N=hatBeta_N^(-1/2) monitor_N,
+ monitor_N=exp((log log hatBeta_N)^2)>=1,
+ hatBeta_N>1,
+so threshold_N^(-1)<=sqrt(hatBeta_N). Therefore
+
+ coeffSize(scaled(threshold_N^(-1)) u)
+                <=hatBeta_N^(k_max/2) coeffSize(u).        (4)
+
+YM/Source/Local.lean:103-120 defines SectionData.evalC as a linear
+map from a fixed finite coefficient space to polynomials on a fixed
+finite stencil. Every unitary matrix entry and its conjugate has
+absolute value at most one. For each coordinate basis vector, sum
+the absolute coefficients of its polynomial image. The maximum of
+these finitely many sums is a constant K_C. Linearity and the triangle
+inequality give, on EVERY torus and at EVERY placement,
+
+ sup_U |C.places(w,o,U)| <=K_C coeffSize(w).              (5)
+
+This bound does not rely on a nonwrapping stencil: identifications
+of variables cannot increase the bound by absolute coefficients.
+Nonwrapping is still retained when required by the source receipts.
+
+Combining (1),(3)-(5) proves the actual bare-source bound
+
+ ||O_(N,p)(v,o)||_infinity
+ <=C_(epsilon,d,v) a_N^(-d-epsilon)
+                         hatBeta_N^(k_max/2).            (6)
+
+The constants are uniform in p and placement. Since
+hatBeta_N=bar+c_G log(1/a_N), its fixed power can be absorbed into
+an arbitrarily small further inverse power of a_N.
+
+For a fixed finite word F_N of these calibrated primaries, finite
+complex sums, or compact smearings with their ORIGINAL Riemann
+weights, (6) yields some finite fixed exponent K_F and constant C_F:
+
+                       ||F_N||_infinity<=C_F a_N^(-K_F). (7)
+
+For a smearing, its sum of absolute weighted coefficients is bounded
+by a fixed compact Riemann-sum bound. The number of insertions in a
+word is fixed. No cutoff-dependent family of arbitrary OS vectors,
+new adaptive source, or posterior/forced-marker ratio is covered by
+(7) without a separate coefficient and support check.
+
+3. KEEP THE CONDITIONAL UPDATE STRICTLY INSIDE THE POSITIVE HALF
+
+Fix an original reflection-positive finite Wilson torus and a fixed
+positive-time calibrated source F_N. Its entire stencil support and
+a fixed positive physical buffer lie inside the positive half, or
+inside the first quarter used in the four-copy source argument.
+
+Retain one or several spatial-link WORLDLINE SEGMENTS B_i wholly
+inside this positive half. The segments are chosen so that distinct
+retained fibers share no plaquette. Condition on their actual endpoint
+links and ALL other original links. Call the original conditional
+expectation Q. The conditional law inside each segment is the exact
+open Wilson chain, with its full conditional normalizer.
+
+Let I_i contain every dependence of F_N on the retained coordinates.
+It is separated from the ends/changed part of B_i by unchanged buffers
+ell_(i,L),ell_(i,R)>=1. The auxiliary normalized conditional law Q'
+uses the same local kernels and weights on these windows and buffers
+and can differ farther out.
+Its coefficients and endpoint choices must be measurable using only
+the original positive-half data. The original exterior marginal is
+kept throughout. In particular this is not an assertion about the
+marginal of a different global Wilson or RG measure.
+
+The positive-message proof in PhysicalWindowConditionalScreening.txt
+applies also to an open segment. Fixed endpoints are Dirac messages;
+after one positive kernel their projective image diameter is <=4 beta.
+Consequently the actual and auxiliary window marginals obey
+
+ exp(-delta_N)<=dQ'_I/dQ_I<=exp(delta_N),
+ delta_N=sum_i 4 beta[(tanh beta)^(ell_(i,L)-1)
+                         +(tanh beta)^(ell_(i,R)-1)].      (8)
+
+Every conditional partition normalizer is included in this ratio.
+Arbitrary dependence of F_N on the conditioned exterior is allowed.
+Equation (8) implies the pointwise estimate
+
+                |Q'F_N-QF_N|
+                   <=(exp(delta_N)-1)||F_N||_infinity.   (9)
+
+Because the update is contained in the positive half and its rules
+are local to that half, both QF_N and Q'F_N are positive-half sources.
+A whole-period update could violate this support condition; that
+case is NOT silently used here.
+
+4. EXACT TOWER IDENTITY AND ABSOLUTE PHYSICAL ERROR
+
+Let A denote the actual positive-half conditional expectation onto
+BOTH reflection boundaries. Its boundary norm is the exact complete
+two-boundary OS norm, with the original boundary measure nu_L.
+By the actual Wilson Markov property and tower conditioning,
+
+                             A QF_N=A F_N.              (10)
+
+Thus Q is the identity on physical boundary amplitudes. It is not
+a time evolution or a physically contracting map.
+
+For any bounded positive-half G, reflection positivity and the
+probability normalization give ||[G]||_OS<=||G||_infinity.
+Applying this to (9), and then using (10), proves
+
+ ||[Q'F_N]-[F_N]||_OS
+ =||[Q'F_N-QF_N]||_OS
+ <=(exp(delta_N)-1) C_F a_N^(-K_F).                     (11)
+
+This is a bound in the ORIGINAL physical source seminorm, not the
+norm of the auxiliary measure. It also bounds the corresponding
+complete boundary amplitude in L2(nu_L).
+
+Along the GRANTED SU(2) trajectory,
+ beta_(N,p)=[11/(3 pi^2)+o(1)] log(1/a_N), uniformly in p.
+Since c_G=11/(3 pi^2)<1/2, fixed positive physical buffers and a
+polynomial number of retained fibers make delta_N smaller than
+every power of a_N; see the primary-source derivation in the
+screening note. Equations (7)-(11) therefore show that the OS error
+itself is smaller than every power of a_N.
+
+The statement holds first with physical volume/period fixed. If the
+fiber count includes that volume, its prefactor remains present until
+after the mesh limit. No simultaneous volume limit is substituted.
+For a fixed finite list of time translates, the same argument applies
+with all translated supports and their buffers retained. Together
+with the original bounded OS norms it transfers their mixed Gram
+matrices. It does not supply decay uniform in arbitrarily large time.
+
+5. WHY THIS DOES NOT CONTRADICT THE NULL-SOURCE OBSTRUCTION
+
+A reference update can take an exactly OS-null source to a nonzero
+boundary amplitude at a fixed cutoff. Equation (11) is an ABSOLUTE
+error on each FIXED calibrated source sequence, paid by its original
+polynomial coefficient bound. It is not an inequality with
+||[F_N]||_OS or physical energy on the right, nor a bounded operator
+on the whole quotient. Cutoff-dependent null witnesses cannot be
+inserted without checking all the hypotheses and rates.
+
+Even when (11) applies to a null sequence, its conclusion is only
+that the auxiliary boundary error tends to zero, which is compatible
+with a nonzero error at every finite cutoff.
+
+The replacement therefore recovers the SAME continuum physical
+state. Proving exponential decay still requires a uniform estimate
+between distinct physical-time boundaries, or an equivalent
+nonperturbative contraction with all actual exterior weights paid.
+No such contraction is established in this note.

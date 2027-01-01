@@ -1,0 +1,290 @@
+OBSERVING A COLLECTIVE WILSON ROTATION IN THE ORIGINAL PATH MEASURE
+
+18 November 2026. This calculation targets the possibility that a sheet
+of hidden spatial links preserves a common adjoint orientation invisible
+to both of its neighbours. Given the relative shape of the links in a
+patch, their common adjoint rotation can be estimated from the two
+retained layers with an error probability exponentially small in the
+patch area. All probabilities in sections 1-5 are for the homogeneous
+four-dimensional Wilson law, including its actual conditional
+normalizations. The result does not control propagation of the shape
+or of the information already present on the retained layers.
+
+1. Two retained measurements across a hidden sheet
+
+Take a transverse spatial patch of the mu-links s_x between spatial
+layers k and k+1 at one interior time. Treat only these mu-links as
+hidden. Other parallel sheets can be included among the observed
+coordinates. Select m disjoint pairs of transverse spatial links
+a_e,b_e in the two adjacent layers along corresponding edges xz.
+No Wilson face is to contain entries of two different pairs. For
+example use every fourth horizontal edge on a spacing-four grid
+away from the boundary of an R by R patch. Then m>=c R^2. Avoid the
+reference vertex in making the selection.
+
+Use rooted copies of a transverse spanning tree on the two layers,
+avoiding the measured edges. Such a tree can use all vertical bonds,
+joined by a horizontal row free of measured edges. Parallel transport
+the links into the two root frames. Fix all remaining links outside
+the hidden patch and the measured pairs. For each pair the two
+quaternions have conditional joint density, given the hidden links,
+
+ p_O(a,b)=Z(O)^(-1) exp(h.a+g.b+beta a.O b),                       (1)
+                O b=s_x b s_z^*,     |h|,|g|<=5 beta.
+
+Orient the four edges so that Re(s_x^* a s_z b^*)=a.(s_x b s_z^*).
+Only one plaquette contains both measured links. Each of their other
+five incident plaquettes is linear in its measured link. In the
+opposite mixed mu face the parallel mu-links belong to the OTHER
+sheet and have been fixed. All these five staples, including the
+temporal ones, are thus known. Left/right multiplication by known
+tree transports rotates the linear fields and preserves Haar. The
+conditional law of the m pairs is exactly their product. It is
+unnecessary for their staples or the hidden spins to be independent
+before conditioning. N large enough to avoid coincident torus
+plaquettes is understood.
+
+2. A uniform lower bound on the information in a pair
+
+For all beta>=1, |h|,|g|<=5 beta, ||O||_op<=1 and real 4 by 4 D,
+
+        Var_(p_O)( beta a.D b ) >= c ||D||_F^2.                    (2)
+
+Here O may be an interpolation of two rotations and need not itself
+be orthogonal. Write V=log p_O ignoring its constant. On S^3 times
+S^3 both ||Hess V|| and |Delta V| are <=C beta, by direct
+differentiation of the linear and bilinear terms in (1). Integration
+of Delta exp(V) against Haar gives E|grad V|^2=-E Delta V<=C beta.
+Hence a set of anchors of probability >=1/2 has |grad V|<=C' sqrt(beta).
+Inside the product of radius r=c_0/sqrt(beta) geodesic balls at any
+such anchor the density is within a constant factor of its value at
+the anchor, by Taylor's formula. Fix c_0 small and positive.
+
+Here is the needed lower variance on EVERY pair of caps, independent
+of the anchor. Rotate coordinates separately so a=(u,X), b=(v,Y),
+where u=sqrt(1-|X|^2), v=sqrt(1-|Y|^2), and X,Y are independent
+spherically symmetric three-vectors in balls of radius sin r, with
+density proportional to 1/sqrt(1-|X|^2) under the normalized Haar cap.
+In the associated row/column blocks of D the bilinear observable is
+
+             D00 u v + X.Dt0 v + u D0t.Y + X.Dtt Y.
+
+The last notation means X^T Dtt Y. The four summands have distinct
+parities under X->-X and Y->-Y and are therefore orthogonal even
+after centering. E XX^T and E YY^T are >=c r^2 I, while u,v>=1/2.
+Also Var u>=c r^4: two disjoint fixed fractions of the radial ball
+have squared radii separated by c r^2 and each has probability >=c.
+This also gives Var(uv)>=c r^4. Thus the mean squared distance to
+ANY constant in the uniform product cap is at least
+
+ c [r^4 D00^2 + r^2(|Dt0|^2+|D0t|^2)+r^4 ||Dtt||_F^2]
+                 >= c' r^4 ||D||_F^2.
+
+Integrate this estimate over the score-bounded anchors with their
+p_O weights, using the same global constant E_(p_O)(a.D b).
+For each point inside such a cap its p_O density is comparable to
+the anchor density. Fubini then bounds the resulting average from
+above by C Var_(p_O)(a.D b): the Haar volume of possible anchors at
+a point is exactly the same cap volume used to normalize the average.
+Multiplying by beta^2 proves (2). No lower bound on the probability
+of a single small cap in six dimensions was used.
+
+Apply (2) along O_t=(1-t)O+tO'. The second derivative of log Z(O_t)
+is exactly the variance in (2) for D=O'-O. Integrating strong
+convexity from the midpoint proves the following testing inequality
+for any two prescribed arrays of physical spin transports:
+
+ int sqrt[prod_e p_(O_e) prod_e p_(O'_e)] product_e da_e db_e
+                   <= exp[-c sum_e ||O_e-O'_e||_F^2].              (3)
+
+This is an upper bound on the overlap of the two original observation
+laws, with no loss of beta in its exponent. It tolerates
+arbitrary outside links. The two likelihoods must use the SAME five
+known staples on each measured link.
+
+3. Estimating the common rotation with arbitrary relative shape
+
+In the tree frames choose a patch root o and use sigma_x=s_o^* s_x
+as the shape, including sigma_o=1. It is enough to know sigma at
+the endpoints of the measured bonds to evaluate their likelihoods.
+These relative transports can be recorded as rooted mixed plaquette
+products along tree paths. In tree gauge both layer-tree transports
+are identity; the relative products telescope. The exterior and
+the shape together leave an unknown g=s_o. In (1) the transport is
+
+    O_e(g)b=g(sigma_x b sigma_z^*)g^* = C_g O_e(1)b,
+
+where C_g fixes the real quaternion component and acts by Ad(g) on
+the imaginary components. In particular all g dependence is through
+R=Ad(g) in SO(3), and ||O_e(g)-O_e(g')||_F=||R-R'||_F, independently
+of the shape. These observations cannot distinguish g from -g.
+
+Condition on the shape and the other fixed data, but do not condition
+on the measured pairs yet. The prior on R can be arbitrary. It
+includes the actual normalizing factors Z(O_e), the remaining Wilson
+action, and the integration over any other unrevealed variables.
+Given R, the likelihood for the measurements is still the product
+in (1). This follows by disintegrating first given all hidden spins:
+the product depends on those spins only through the displayed R
+and the known shape. The following test is uniform in this prior.
+
+For 0<u<=1, choose a delta-net of SO(3) of size <=C delta^(-3)
+in Frobenius distance, with delta=c_1 u^2/beta. Maximize the
+NORMALIZED product likelihood over the net, taking a measurable
+tie choice. Call the result Rhat. Quantizing a true R by a net point
+changes a log likelihood by <=C m beta delta, uniformly in the
+data; both the raw exponent and its log normalizer are Lipschitz
+with this bound. A candidate R' at distance >u from the truth can
+beat the near net point only if its likelihood ratio to the true
+R is >=exp(-C m beta delta). Markov's inequality on the square root
+of that ratio, followed by (3) and a union bound, proves
+
+  Pr_R( ||Rhat-R||_F>u ) <= C (beta/u^2)^3 exp(-c_2 m u^2).       (4)
+
+Constants are absolute with c_1 small enough. This holds after all
+the preceding conditioning and thus for the original measure. Choosing
+a net is unnecessary for defining the observation sigma field: the
+conditional expectation of any Lipschitz function of R has no larger
+squared error than the explicit estimator. For example, at
+u^2=A log(2+beta m)/m<=1, the mean-square error for a unit-Lipschitz
+adjoint readout is O(log(2+beta m)/m), uniformly in the true shape
+and the exterior outside the measured pairs. A trivial bounded-range
+estimate suffices if this choice exceeds one. For two independent
+posterior draws the probability that their adjoint rotations differ
+by >2u is at most twice (4). Posterior draws are made conditional
+on the shape AND on the actual measured data.
+
+Changing the two root gauges conjugates the shape and rotates the
+absolute adjoint frame. The Frobenius error and the affinity (3)
+are invariant. For genuinely gauge-invariant scalar applications
+one can use the conditional mean of the adjoint matrix rather than
+an arbitrarily oriented finite net. It is covariant under changes of
+the two reference frames. For example contracting any fixed-frame
+estimator with two unit color references transported to the root
+bounds an invariant scalar error by the same matrix error. Any
+additional reference factors measured among the exterior can be
+included when estimating that scalar.
+
+4. Payment at positive physical times
+
+At fixed physical period P let N=P/a, beta comparable to log N.
+For a fixed physical-area patch m>=c N^2, (4) at
+u=beta^(-1/8) gives exception probability
+<=exp[-c' N^2/beta^(1/4)]. The bound is pointwise relative to a
+Wilson slab with arbitrary full endpoint links when the measured
+spatial links are on a strictly interior slice. It also holds on
+the matched periodic lattice. A polynomial number of patches/times
+costs only O(log N) in the exponent.
+
+Take the bounded centered fixed-physical Wilson word F of
+TwoLinkWilsonSheetReferencesAtThermalStrength.txt, sections 5-6.
+On the aligned mesh the true matched thermal correlation C_T(d)
+has the lower bound exp[-C d (1+N/sqrt(beta))] for d<=N/2 from
+PhysicalWilsonWordHeatLowerBoundOnTheMatchedCircle.txt. Consequently
+the absolute contribution of failed estimates in (4), divided by
+C_T(d), is <=exp[-c'' N^2/beta^(1/4)] on the fine tail, uniformly
+for d<=N/2. The numerator is bounded by ||F||_infty^2 times the
+exception probability in the FULL Wilson law. This pays for
+excluding failures; an unsigned error bounded by u on typical
+paths need not be O(u) relative to a small signed heat signal.
+The physical proof uses the actual conditional prior and never
+substitutes a witness distribution for the retained fields.
+
+5. Scope of the reconstruction
+
+There are three data sets in this result: the two retained layers,
+the other fixed links which determine their five staples, and the
+relative hidden shape. Paired two-layer measurements resolve a
+common adjoint rotation once that shape is supplied. In particular
+the global orientation can be integrated with a controlled residual
+for Lipschitz readouts, even in a spatially nonuniform known shape.
+Nothing in (3)-(4) allows discarding the relative hidden plaquettes.
+Nor does observability by itself limit how long the estimated
+rotation or the shape can be correlated in the unconditioned
+exterior process. These are physical-time questions about joint
+propagation which remain necessary to prove a continuum mass gap.
+
+6. A sharp check on the strength of one observation
+
+In the local likelihood (1) set the other staples to the flat values
+h=g=5 beta times the identity quaternion. This is an actual Wilson
+choice of the remaining links: put the other retained links and the
+opposite-sheet mu-links to identity. Compare hypotheses in which the
+two hidden mu-links are equal to a common group element, giving
+O=diag(1,R). Other action terms may affect the prior on these
+hypotheses; they do not change the conditional pair likelihood.
+For R,R' in SO(3), with rotation angle theta of R^T R', the one-pair
+affinity has the fine-coupling limit
+
+           integral sqrt(p_R p_R') -> 35/(35+sin(theta/2)^2).     (5)
+
+Indeed its numerator is the partition integral with the three-
+dimensional imaginary cross matrix B=(R+R')/2 replacing R. Each
+such B has norm <=1 and the real cross coefficient is one. The
+unique maximizing quaternions are a=b=1 because the two 5 beta
+linear terms reach their maxima only there and the cross term is
+bounded by beta. Their Gaussian tangent precision on
+(sqrt(beta) Im a, sqrt(beta) Im b) is
+
+                      [ 6I   -B  ]
+                      [ -B^T  6I ].
+
+This Laplace limit is dominated uniformly: the exact exponent loss
+is at least 5 beta [(1-Re a)+(1-Re b)]; outside fixed small caps
+the contribution is exponentially small, and inside the positive
+charts the rescaled Haar Jacobians converge to a common constant.
+The determinant is det(36I-B^T B). B has singular values
+1, |cos(theta/2)|, |cos(theta/2)|, whereas R itself has three unit
+singular values. Taking the ratio proves (5). In particular even a
+half-turn has one-pair overlap tending to 35/36; a factor growing
+with beta in the exponent of (3) is impossible uniformly. The
+information is carried by the correlated transverse fluctuations
+of these two physical links. Counting each as a noiseless color
+reference would overestimate the strength of the observation.
+
+7. A smaller observation patch at a stationary reflection plane
+
+There is a separate improvement for stationary positive-heat sources
+which uses only the tiny time buffer needed to read the estimator.
+Let A be the failure event in (4) at the middle of a two-step slab.
+The shape and tree data at that slice and the five staples use only
+this slab, including its two endpoints. For every pair of endpoints
+the proof of (4), conditional first on the remaining variables, gives
+a uniform upper bound p on its conditional probability. Thus its
+marked kernel B obeys 0<=B<=p K^2 pointwise. With lambda the Perron
+value and L=K/lambda, ||B/lambda^2||<=p by absolute kernel domination.
+The event need not be a multiplication projection on one instant.
+
+For a real bounded source F centered in the stationary law, define
+v=F h for the normalized Perron vector h and C(j)=<v,L^j v>.
+At separation d>=2, put the two-step observation around its midpoint.
+For d even the absolute value of its contribution to the signed
+two-time heat signal is <=p C(d-2). For odd d the two endpoint
+vector norms instead give <=p sqrt(C(d-3) C(d-1)).
+By log-convexity C(j)/C(j-1)>=C(1)/C(0), so in BOTH cases the
+absolute contribution divided by C(d) is at most
+
+                        p [C(0)/C(1)]^2.                           (6)
+
+This is the absolute value of the signed insertion, not a bound on
+the path integral with |F(0)F(d)|. For d odd, apply the one-step
+ratio bound separately to C(d-3)/C(d) and C(d-1)/C(d). The result
+has no cost proportional to d. In particular it is uniform in
+arbitrarily long stationary heat propagation at each fixed regulator.
+
+For the fixed-physical Wilson words covered by the stationary limit
+of PhysicalWilsonWordHeatLowerBoundOnTheMatchedCircle.txt, the
+second factor in (6) is <=exp[C(1+M/sqrt(beta))], M=O(N). A single
+patch of side R=ceil(sqrt(N)) gives m>=cN. Even at the vanishing
+angular tolerance u=beta^(-1/8), (4) therefore excludes failures at
+relative cost <=exp[-c N/beta^(1/4)] on the fine tail. Its physical
+diameter is O(P/sqrt(N)). Polynomially many tests may be summed
+using their separate signed kernel bounds for individual insertions.
+For a union within the SAME two-step slab the pointwise conditional
+probability also supplies the union bound directly. An arbitrary
+union over all times of a signed long path does not follow by summing
+absolute values of signed insertions.
+
+The same-period bound of section 4 uses a different argument and
+a larger patch. Equation (6) uses the stationary vacuum and makes
+no interchange of the ordered mesh-first and large-period limits.

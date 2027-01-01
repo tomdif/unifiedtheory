@@ -1,0 +1,35 @@
+import UnifiedTheory.Audit.WilsonSelectedShellBounds
+
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.weak_staple_margin
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.untouched_face
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.variance_fourth
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.projection_correction
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.far_projection_zero
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.product_center
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.mixed_identity
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.adjacent_center
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.common_shift
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.mobility_difference
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.mixed_gradient
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.weighted_pairing
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.smoothing_error
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.relative_frame_bound
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.anchor_accumulation
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.partition_velocity
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.projection_margin
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.shell_margins
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.trace_cost
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.combined_floor
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.relative_gain
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.symmetry_margins
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.tilted_square
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.transpose_decomposition
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.residual_control
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.exchange_budget
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.exchange_cost
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.improved_trace
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.twenty_percent_gain
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.polynomial_block
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.color_and_reading
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.split_cost
+#print axioms UnifiedTheory.Audit.WilsonSelectedShellBounds.force_range_constraint

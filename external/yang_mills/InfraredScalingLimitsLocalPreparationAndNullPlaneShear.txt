@@ -1,0 +1,169 @@
+Infrared scaling limits, local preparation probabilities and null-plane shear
+19 November 2026
+
+For the compact physical shear, one nonabelian large-distance scaling limit of
+bounded local observables subject to the charge Ward law implies
+
+                      limsup_(e->0) F(e)/e^12 > 0.                      (1)
+
+Here F(e) is the vacuum spectral weight at energies in (0,e]. This requires
+no conformal symmetry of the scaling limit and no particles. A separate
+test only uses the success probability of one bounded preparation at a time.
+The arguments do not prove that a gapless pure Wilson phase has a nonabelian
+infrared scaling limit or a polynomial-cost preparation.
+
+1. The power twelve and the charge on macroscopic regions
+
+Use the local charge D_R and physical hypotheses in sections 1-2 of
+MacroscopicSpinTwoWardChargeAndInvisibleInfraredPhases.txt. The Ward law
+must hold on the bounded local probes used below, including their allowed
+translates, products and adjoints, in its integrated matrix-element form.
+A statement restricted to unbounded Wightman field domains alone does not
+automatically give it on the entire local von Neumann algebra. Write
+B(m)=beta({0<M<=m}) for the timelike spin-two rest spectral cumulative.
+For R>=1 and every sufficiently large fixed l, the two estimates are
+
+ ||D_R Omega||^2 <= C_l R^6 int (1+RM)^(-l) dB(M),
+ F(e) >= c e^6 B(e/2)   for sufficiently small e>0.                    (2)
+
+If F(e)=o(e^(12+k)), k>=0, then B(m)=o(m^(6+k)) and (2) gives
+
+                       ||D_R Omega||^2 = o(R^(-k)).                    (3)
+
+Indeed multiply the integral in (2) by R^k and integrate by parts. The
+result without C_l is l R^(6+k) int_0^infty B(v/R)(1+v)^(-l-1)dv. On
+v<=R m_0, use B(v/R)<=epsilon(v/R)^(6+k) after fixing small m_0. On the
+complement polynomial growth of B and sufficiently large l give o(1).
+Then let epsilon decrease to zero. The same argument gives O in place
+of little-o. This estimate relates subsequences without requiring e=1/R
+for the same member of the sequence.
+
+2. Why a nonabelian scaling limit supplies the lower bound (1)
+
+Take a large-distance scaling limit of a uniformly bounded local probe
+algebra on which the preceding Ward law applies. In more detail, a family
+A_R is localized in R times a fixed bounded spacetime region, products
+and adjoints are admissible, and translations act by A_R -> alpha_(Rx)A_R.
+Take a limit of the corresponding vacuum expectations as R tends to
+infinity along a subnet. Assume the induced translations in its cyclic
+representation are strongly continuous with joint spectrum in the forward
+cone. These properties hold in the usual construction with scaled translation
+continuity. Locality passes to the limit. No local cyclicity of each individual
+limiting double cone is needed. For the scaling-algebra formalism as developed
+for the opposite, short-distance limit see Buchholz and Verch,
+https://arxiv.org/abs/hep-th/9501063 .
+
+Suppose F(e)=o(e^12). For any such local family and a fixed d large enough,
+its support and small scaled-time translates lie inside the inner Ward region
+for D_(dR). Shift the adjoint family by a spatial displacement close to 5dR e1
+and a time displacement in a small neighborhood of zero. Its entire support
+is spacelike to the charge. The integrated Ward bound and (3) imply that the
+two-point function of these separated probes changes by o(1) under any fixed
+sufficiently small scaled-time shift of the first family. The estimate is
+uniform in the probes' norms, which are bounded by construction. In the limit
+let a represent A_R, and write g(x)=<a Omega_infty,U_infty(x)a Omega_infty>.
+By locality at the chosen spacelike separations and translation invariance,
+for every small |v| the function g(x+v e_0)-g(x) vanishes on an open set in
+four real spacetime dimensions (the sign of the spatial center is immaterial).
+
+Its Fourier measure is (exp(ivE)-1) dmu_a on the closed forward cone.
+Such a finite complex measure has a unique Fourier transform from any open
+set: along any future timelike direction the transform extends boundedly
+and holomorphically to the appropriate complex half-plane, continuously up
+to the real line. Boundary values zero on an interval extend by Schwarz
+reflection and then vanish on the whole line. Extend the real open zero set
+successively along four linearly independent future timelike directions;
+the resulting zero set is all spacetime. Fourier uniqueness now gives
+(exp(ivE)-1) dmu_a=0. Varying v in the interval forces E=0 mu_a-almost
+everywhere. The cone also forces spatial momentum zero. Since local families
+and their products generate the cyclic representation, translations act
+trivially there. Any two local observables commute, by translating one into
+the spacelike complement of the other. This proves (1) by contraposition.
+
+The power is attained in the four-dimensional massless free scalar with
+its ordinary stress: the traceless two-particle matrix element is quadratic
+in momenta, the compact shear adds two powers, and two on-shell measures
+add four powers to the cumulative after squaring. Dilation gives a finite,
+strictly positive leading coefficient of e^12 for a compact smear of nonzero
+integral; nonzero relative and total momenta on an open set ensure positivity.
+For a massive scalar the compact shear threshold is 2m and F vanishes near
+zero. The two theories both have a unique vacuum.
+
+3. One bounded preparation suffices, with its success probability retained
+
+Fix eta=1/20, t=R/16, x=5R e1. Let A be a local contraction in
+|space|,|time|<R/16. Assume p=||A Omega||^2>0 and let mu be the normalized
+joint energy-momentum measure of A Omega. Take B=(alpha_(0,x)A)* as exterior
+probe. In each correlation with A translated by time u, |u|<=t, the two
+factors in the product norm on the Ward right side are each <=sqrt(p).
+For ||A_u B Omega|| commute the spacelike factors and use ||B||<=1.
+For ||(A_u B)* Omega|| commute the adjoints and use ||A_u*||<=1.
+
+Write g(u)=omega(A_u B). Locality identifies it with the Fourier transform
+of p mu at (u,-x). Its symmetric second difference therefore gives
+
+ Re[g(0)-(g(t)+g(-t))/2] = p int cos(x.p_sp)[1-cos(tE)] dmu.
+
+On the band eta/R<=E<=2eta/R the integrand is >=c_eta where
+c_eta=cos(10eta)[1-cos(eta/16)]>0, using the forward cone. Everywhere it
+is >=-2. If the probability outside the band is <=c_eta/[2(2+c_eta)], the
+real difference is >=p c_eta/2. The integrated Ward bound gives an upper
+bound 2(t/R)sqrt(p)||D_R Omega||. Thus
+
+                   p <= [4(t/R)/c_eta]^2 ||D_R Omega||^2.              (4)
+
+If any sequence of such preparations has success p>=c R^(-k), then
+limsup_(e->0) F(e)/e^(12+k)>0 by (3). The single-probe assumption includes
+its actual normalization and high fidelity. Local cyclicity alone only
+ensures approximants to a vector with uncontrolled operator norm; dividing
+to a contraction can reduce p arbitrarily. An all-late sublinear shear
+zero forces F(e) smaller than every power, by (6) in the companion note
+and F(e)<=exp(1)K(1/e). Hence such a zero forces optimal p in (4) to be
+smaller than every inverse power of R. A gapless scale-covariant free scalar
+provides a positive check: choose a bounded smooth local approximant to a
+soft packet at R=1 by local cyclicity, then dilate it. The band fidelity and
+p are scale independent. Smoothing a local approximant with a narrow time
+test inside a slightly larger allowed region preserves strict fidelity.
+
+4. What the complete null-energy charge measures in the pure free examples
+
+In null coordinates (u,v,y) with ds^2=2du dv-|dy|^2, use k>0 conjugate to
+u and q in R^2 conjugate to y. The mass-m one-particle shell has measure
+dk d^2q/(2k) and conjugate v momentum (m^2+|q|^2)/(2k). Thus at v=0 the
+vacuum of partial_u phi is identical for every m>=0 under the common Fock
+identification; the u derivative suppresses the k=0 singularity of the
+undifferentiated field. Wick's rule then gives the same null-plane polynomial
+correlators wherever the products are defined with a common regulator. The
+extension of these data to local bulk observables depends on the mass. See
+Herrmann and Polyzou, https://arxiv.org/abs/1502.01230 .
+
+For the canonical stress the complete integral of T_uu=:(partial_u phi)^2:
+in u smeared with transverse g is the second quantization of k times the
+multiplication operator g(y), in the transverse-position representation and
+with normalization fixed by g=1. The pair creation and annihilation terms
+have delta(k+k') and vanish on positive-k test wave packets away from zero.
+The number term has delta(k-k'). Thus the charge annihilates the vacuum
+and acts identically for all masses on the common finite-particle core;
+for nonnegative g this is a positive quadratic form. Products of pointlike
+null-plane stress components can require transverse regularization even
+when this complete charge is well defined. The pure free theories above
+therefore have identical intrinsic complete light-ray data despite distinct
+physical gaps. A central term formed from identically regulated intrinsic
+null-plane observables cannot distinguish this pair either.
+
+For the general physical descendant S_uu there is an independent two-point
+version. Cut its vacuum spectral measure by a bounded nonnegative compact
+mass multiplier chi(M^2), interpreted only as a spectral probe. In the
+timelike rest frame the inverse-boosted future null vector partial_u has
+time component k/M and spatial length k/M. The spin-two rest projector
+and the factor M^2 from S consequently give squared weight (2/3) k^4.
+For a Schwartz null-plane test f the cut Gram at v=0 is proportional to
+
+       [int chi(M^2) beta(dM^2)] int k^3 |hat f(k,q)|^2 dk d^2q.       (5)
+
+An unrestricted total mass integral may diverge. A separated parallel null
+plane restores exp(-iv(M^2+|q|^2)/(2k)); its dependence on invariant mass
+requires propagation off the initial plane. Positive affine smearing lengths
+L and delta in u and v respectively become equal to sqrt(L delta) by a
+longitudinal Lorentz boost. Intrinsic null-plane positivity alone supplies
+neither a macroscopic preparation lower bound nor the Wilson mass gap.

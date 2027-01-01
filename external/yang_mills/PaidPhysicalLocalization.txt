@@ -1,0 +1,228 @@
+PAYING THE ORIGINAL LOCALIZATION MARGIN THROUGH THE FUNDED RUN PRODUCER
+2026-11-16. Parent contribution to the twenty-sixth swarm round.
+Granted ym-20261028 revision55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+The physical Yang--Mills mass gap remains UNPROVED.
+
+1. Result: a numerical obstruction is removable in a newly selected Run
+
+The previous round proved an ORIGINAL Wilson smooth-localization cost,
+but Gentle alone did not make that cost small relative to the Nyquist
+heat deficit. The inspected upstream source contains a stronger interface:
+post-length numerical requirements are carried through its FULL funded
+Run constructor, after the actual block lengths are chosen and before
+the calendar is realized. This note supplies a concrete requirement.
+
+For finite stage-dependent geometry, the original spatial/temporal
+localization error can be made o(1/L), including the actual shrinking
+small-field threshold. The construction can simultaneously make that
+threshold smaller than any specified positive stage-dependent branch
+radius. These receipts are on ONE newly selected funded Run and survive
+later allowed increases of delay. This is not a change to a pre-existing
+selected Run, and no equality of two continuum limits is asserted.
+
+The result pays a numerical localization margin. It does not prove
+collective coercivity of the actual RG predictor fibers, erase the bad
+spatial sectors of a partition, or identify absolute finite-cutoff energy
+with the accepted continuum energy. Those are still dynamical questions.
+
+2. The exact primary-source interface, with dependency order
+
+Paths below are under the pinned submission/YM directory.
+
+Price/Intent.lean defines the order Sheet -> Rolls -> Protection -> Delays
+-> Bar -> Wait -> Paid. Rolls freezes L_j. Delays.betaEntry is an
+arbitrary finite real function of the stage. Paid.pays reads
+
+       betaEntry(J(m+1)) <= hatBeta_m.                       (1)
+
+The stronger interface is not inferred from comments about possible
+delays. It is exhibited by the following actual theorem bodies:
+
+ Integration/NativePostLengthPayment.lean:
+   StagePaid F A := forall m, F(A.clock.J(m+1))<=A.clock.hatBeta m;
+   eventuallyPaid raises betaEntry(j) to max(old betaEntry(j),F(j)).
+Its proof explicitly composes this inequality with every later DelayLe
+and the eventual Paid.pays receipt, including the first stage.
+
+ Integration/NativePreselectedPostnumericPeriodClock.lean:
+   allFactorWithTreasuryPeriod_preselected_quote_orders_postnumeric
+accepts postnumeric(s,quote,chosen,lengths,n,j). It FIRST obtains the
+actual Rolls P, THEN forms postnumeric using i |-> (P.L i).val, THEN
+combines its StagePaid and diagonal PaidRequests with all old requests,
+and only afterward chooses the Bar and realizes the calendar. Its final
+hLengths equality rewrites the receipts using the ACTUAL clock.factor.
+Treasury, common-period, source, readout and custody outputs are retained.
+
+ Integration/NativePreselectedPostnumericPeriodRun.lean:
+   selectRunWithTreasuryPeriod_preselected_quote_orders_postnumeric
+passes those same outputs through engageWithCustodyFactor. The returned
+PostnumericPreselection includes StagePaid on
+R.family.path.levels, with the Run's own factor lengths. It also returns
+the original Funded, Pillars, treasury, common-period, readout, custody
+and Sky receipts. No new hypothesis on an already existing Run is added.
+
+The producer has its original inputs, including the granted construction's
+group, comparison/custody and source-supply data. This note instantiates
+its existing numerical argument; it does not independently prove those
+large imported ingredients. No compiled Lean replay is claimed here.
+
+An old numerical family can be preserved. Replace only its key-zero
+postnumeric entry by max(abs(old(0,j)),new_gate(j)), leaving other keys
+unchanged. The returned all-stage StagePaid dominates both the old
+key-zero bill and the new gate. Its diagonal PaidRequests also dominates
+the old absolute key-zero demand; all other demands are unchanged.
+Thus the new bill need not replace previously selected numerical asks.
+
+3. Actual bare endpoint and shrinking threshold
+
+Let N be the original bare endpoint and consider its first step to N-1.
+Set j=J(N), L=L_j, b=hatBeta_N and beta=beta_(N,p,N). The original
+RG/History.band gives beta>=b/2, uniformly in physical period p.
+Also hatBeta_N=hatBeta_(N-1)+c_G log L>=hatBeta_(N-1). Therefore a
+StagePaid gate at m=N-1 controls the fine endpoint b as well.
+
+Use the original calendar functions
+
+ M(b)=exp[(log log b)^2], theta(b)=b^(-1/2)M(b),
+ B(b)=ceil[(log b)^2].                                      (2)
+
+These are the supplied monitor, threshold and coverSize conventions.
+The letter M here is the monitor, not the number of sites in a patch.
+
+Suppose a concrete original-law localization construction has error
+
+             epsilon_N <=3 C_j [1+B(b)]^p_j / M(b)^2,       (3)
+
+where C_j>=0 and the integer p_j>=0 are finite after the lengths are
+selected, independent of N,p,b within that stage. All support counts,
+overlaps, time steps and Lipschitz constants must be included in C_j
+and p_j. No probability tail replaces the operator estimate in(3).
+
+This covers the loop-chord cutoff of SwarmCollectiveUVCoercivity:
+for b_j original spatial links in the complete one-slice collar,
+the smooth spatial IMS cost is <=48 pi^2 b_j/M(b)^2 and the temporal
+large-chord restriction costs <=6 b_j/M(b)^2. For a history of r_j
+fine time steps, contraction and telescoping retain the sum cost
+
+ epsilon_N <= r_j(48 pi^2+6)b_j/M(b)^2.
+
+Thus C_j=r_j(16 pi^2+2)b_j, p_j=0 is an actual choice. If the collar
+grows polynomially in B(b), its degree belongs in p_j. These are local
+finite collars, not an unpriced sum over all fine sites in the volume.
+
+4. Explicit monitor gate and reference energy margin
+
+Choose any prescribed positive eta_j, for example eta_j=j^(-2) for
+j>=4. Put
+
+ A_j=3^(p_j+1) C_j L_j / eta_j,
+ x_j=1+2p_j+sqrt(log(1+A_j)),
+ G_j=exp(exp(x_j)).                                         (4)
+
+All these quantities are finite after the actual lengths are chosen.
+Choose new_gate(j)>=G_j. Equation(1) then gives b>=G_j and
+x=log log b>=x_j. In particular log b>=1 and
+1+B(b)<=3(log b)^2. Consequently
+
+ L epsilon_N / eta_j
+ <= A_j exp(2p_j x-2x^2)
+ <= A_j exp(-x^2)
+ <= A_j/(1+A_j) <=1.                                       (5)
+
+The middle inequalities use x>=2p_j and x^2>=log(1+A_j).
+This includes C_j=0 without dividing by it. Thus
+
+                    epsilon_N<=eta_j/L.                    (6)
+
+The original quadratic Nyquist heat deficit is
+d_L=1-exp[-2asinh(sin(pi/(2L)))]. For L>=3, set
+s=sin(pi/(2L)); then 1/L<=s<=1/2 and
+d_L=2s(sqrt(1+s^2)-s)>=s>=1/L. Hence(6) gives
+
+                        epsilon_N/d_L<=eta_j.              (7)
+
+For eta_j=j^-2, the actual deep-stage map J(N)->infinity makes this
+relative localization error vanish. This is stronger than a logical
+example of a Gentle schedule: the new numerical gate is provided to
+the full original Run producer described above.
+
+If epsilon_N bounds a one-step transfer error, its L-step power error
+is <=L epsilon_N<=eta_j, because both transfers are contractions.
+If epsilon_N in(3) already includes r_j time steps, do not multiply by
+r_j a second time. Neither statement identifies the approximate
+localized transfer with the actual RG-pushed transfer.
+
+5. Paying a literal branch radius at the same time
+
+Let delta_j>0 be any finite geometric radius selected after L_j, for
+which the actual frame and predictor proof applies whenever
+theta(b)<delta_j. This may be the noncommuting route/frame/connector
+radius displayed in SwarmCollectiveUVCoercivity. It depends on the
+original cutoffs and the complete selected patch, not a trial action.
+
+Define log_+(u)=max(0,log u) for u>0 and
+
+ y_j=max(8,log[4(1+log_+(1/delta_j))]),
+ H_j=exp(exp(y_j)), new_gate(j)=max(G_j,H_j).                 (8)
+
+For x=log log b>=8, exp(x)>=4x^2. This follows at x=8 from e>2
+and thereafter from monotonicity of exp(x)/x^2. Thus
+
+ log theta(b)=x^2-exp(x)/2<=-exp(x)/4.
+
+For b>=H_j, this is <=-1-log_+(1/delta_j), so
+theta(b)<=exp(-1) min(1,delta_j)<delta_j. This gives a strict branch
+margin while also preserving(6). The condition is eventual in b,
+including every larger b, so later delay increases preserve it.
+
+As an explicit one-output-bond footprint, put
+R_j=(j+3)L_j, R0_j=(j+4)L_j,
+b_j=3(2R0_j+3)^3, r_j=2R0_j+2.
+These bound the complete spatial collar and fine time length of the
+unwrapped original frame/connector region. The branch proof must still
+use the entire four-dimensional good history; a one-slice spatial
+cutoff alone does not control its temporal plaquettes.
+
+6. Why this is not the mass-gap step
+
+The new gate establishes existence of a funded Run with the numerical
+localization margin. It does not assert that an arbitrary previously
+chosen Run already has that gate or that a new selection has identical
+continuum correlation functions. The original physical fields, kernels,
+marks and normalization rules remain those of the granted producer;
+the calendar is chosen with an additional request before realization.
+
+The spatial partition keeps its bad-chart summands. The small norm
+of the temporal large-chord part does not bound those spatial sectors.
+Original-law branch eligibility on good histories does not prove that
+their physical observations capture low-energy vectors. Coercivity and
+the observation angle are separate, not numerical entrance costs.
+
+Likewise a fixed-stage bill cannot absorb arbitrary hidden cutoff or
+volume dependence. Summing a positive IMS budget over all fine sites
+in a fixed physical volume can cost order a_N^-3. Since b is of order
+log(1/a_N), that exponential-in-b cost outgrows M(b)^2. The present
+monitor gate does not make that particular summed bound small. A
+local-to-global argument must control multiplicity or use more structure.
+
+The proof applies directly to the original bare Wilson transfer, not
+to every generated intermediate action. Error budgets also cannot be
+summed over arbitrarily long stage plateaus without a separate bound.
+
+Finally the finite-period source representation in
+SwarmOrderedBoundaryRecovery uses energy differences E_i-E_j. A low
+difference does not force the right index j into the Perron vacuum.
+The all-state operator-norm estimate can act by left multiplication on
+its Hilbert--Schmidt representative, but a single-sided absolute-energy
+coercivity statement cannot automatically be identified with the
+accepted physical low band. No limit-order exchange is used here.
+
+7. Verification scope
+
+The companion probe checks the gate in logarithmic coordinates, extreme
+stage geometries, the strict threshold radius, Nyquist constants,
+preservation of signed old bills, and the actual producer's displayed
+source/data-flow links. Source checks record hashes and the inspected
+dependency order; they are not a Lean proof replay. The complete
+large imported construction is granted. No mass gap is inferred from
+passing scalar, source-audit or finite-geometry diagnostics.

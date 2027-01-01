@@ -1,0 +1,159 @@
+Where the rest pole goes in the rotated Wilson shear
+20 November 2026
+
+1. A positive rotated-transfer representation at finite cross-section
+
+Use the original homogeneous isotropic SU(2) Wilson action, infinite
+in the z=x3 direction, on a periodic N³ cross-section with coordinates
+x1,x2,x4. Normalize its z transfer P by the Perron eigenvalue and write
+Ω for its vacuum. Denote the one-site translation along x4 by U. The
+direction x4 plays the role of time in the two clocks to be compared.
+Take a real centered source X on one z-cut, summed over x1,x2, and
+write f=XΩ. A buffered half-slab source is also admissible if f is its
+terminal-cut vector and the following correlations use its disjoint
+reflected halves. The autocorrelation in the transfer direction then
+has no overlapping-mark contact to subtract. With d the x4 shift set
+
+ C(r,d)=Re〈f,P^|r| U^d f〉,       G_d(y)=sum_r exp(i q r) C(r,d),
+ y=2-2 cos(q),                   A_d(y)=G_d(y)/G_0(y).
+
+All cuts, clocks, and eigenvalues in sections 1-3 are in lattice units.
+The centered finite-volume regulator has spectral radius <1 on this
+source. With normalized transfer eigenvalues λ and translation phases k
+let w_(λ,k)=||Π_(λ,k) f||². Write x_λ=(1-λ)²/λ for λ>0. Then
+
+ G_d(y)=sum_(λ,k) w_(λ,k) cos(kd)
+                (1-λ²)/[(1-λ)²+λy].                                 (1)
+
+This follows by summing the two-sided geometric series. Strict positivity
+and injectivity of the Wilson transfer at positive coupling give
+0<λ<1 on the supported centered eigenvectors, and compactness allows
+accumulation only at zero. The series extends meromorphically on each
+compact y-domain by summability of w and uniform boundedness of the
+multipliers as λ→0 away from the finitely many possible poles.
+For Im(y)>0 the imaginary part of G_0 is strictly negative, and on
+real intervals between poles it has strictly negative derivative.
+In particular G_0 has no nonreal zero.
+
+Assume that at its leading observed energy the source only has phases
+with cos(kd)=1, and some other observed state has cos(kd)<1. Let
+x_0<x_1 be the first two distinct observed pole parameters. Then
+
+  • A_d extends through the first transfer pole y=-x_0 with value 1.
+  • The first actual singularity of A_d when continued left from zero
+    is a simple pole at -x_hat, with x_0<x_hat<x_1.
+
+Indeed G_0 has a unique simple zero between -x_1 and -x_0. Throughout
+this open interval G_0-G_d>0. Its sum has zero weights at x_0, and
+every remaining summand has numerator 1-cos(kd)>=0 and strictly
+positive denominator. There is at least one strict term. Thus G_d
+does not vanish at the zero of G_0. Positive G_0 to the right of the
+first transfer pole and the absence of nonreal zeros prove the first-
+singularity assertion. This comparison applies without a weak- or
+strong-coupling expansion whenever the stated phase ordering holds.
+
+2. A realized case and the displacement of the pole
+
+At fixed even N>=16 choose X as the difference of the forward fundamental
+14 and 24 plaquette traces on x4=0, summed over x1,x2 on one z-cut.
+This is the difference of the two electric plaquette contributions
+to T11-T22 in the original orientation. It is a genuine elementary
+Wilson insertion, and it need not represent the entire conserved
+stress tensor by itself. Exchange of x1 and x2 centers it exactly.
+Choose d=1. All the hypotheses in section 1 hold for sufficiently
+small positive b at each such N.
+
+Here are the inputs to the fixed-N strong-coupling statement. On the
+elementary-plaquette cluster at longitudinal momentum (0,0,k) of the
+rotated transfer, the odd swap space is one-dimensional, spanned by
+the difference of missing-axis-1 and missing-axis-2 faces. In face-
+center phases the forward mark has nonzero leading overlap, of equal
+absolute magnitude at EVERY k: both orientations have the same
+half-unit x4 displacement. At b=0 the Fourier components of these
+fundamental face traces are orthogonal by Haar integration. The
+higher-degree cluster is separated from the normalized order-u^4
+one-plaquette band at fixed N, u=b/4. The angular effective matrix is
+L=2(sum_i cos k_i)I + 8(ccᵀ-diag(c_i²)), c_i=cos(k_i/2).
+Its eigenvalue on the odd direction is -4+2 cos k. Equivalently the
+explicit transfer expansion of TransversePlaquetteMotionInIsotropicWilsonHeat.txt
+and AxialWilsonShearPredictionAndTheCloverZoneEdge.txt gives
+
+ λ_k/λ_0=1-u^4(2-2cos k)+O_N(u^5),        λ_0/u^4→1,
+ w_k→w_*/N, w_*>0,   other odd-band eigenvalues o_N(λ_0).            (2)
+
+Here λ_0 is the leading observed rest eigenvalue, not the vacuum
+normalization. Higher odd states means those outside the entire
+one-plaquette band. The combinatorics of that matrix for the
+isotropic model are from G. Münster, Nuclear Physics B 256 (1985)
+67–76, as used in the named transfer notes. The distinct momenta
+are k=2πj/N. In particular x_1 corresponds to k=±2π/N. Substitution
+of (2) gives x_k-x_0→2-2cos k. This concerns the pole *separations*
+in y, although x_0 itself diverges as u tends to zero.
+
+In the recentered variable z=y+x_0 the actual Wilson response has a
+simple fixed-N limit. Uniformly on compact sets disjoint from the
+cycle poles, including uniform convergence of the derivatives there,
+
+ λ_0 G_d(-x_0+z) → w_* g_d(z),
+ g_d(z)=(1/N)sum_k cos(kd)/(z+2-2cos k).                             (3)
+
+For each plaquette band the rescaled residue is
+λ_0 w_k(1-λ_k²)/λ_k→w_*/N. Every remaining observed eigenvalue is
+o_N(λ_0), so its unscaled multiplier is bounded even at these moving
+arguments; the total weights are bounded by ||f||² uniformly in b
+at fixed N. This proves (3), with local uniformity by the same
+denominator bounds. The first root is simple and the moving root is
+trapped in its neighborhood by opposite signs and strict monotonicity.
+
+3. The false threshold and its disappearing residue
+
+Let T_N,U_(N-1) be the Chebyshev polynomials. The cycle determinant
+prod_k(z+2-2cos k)=2[T_N(1+z/2)-1]. Its logarithmic derivative gives
+g_0=U_(N-1)(1+z/2)/(2[T_N(1+z/2)-1]). The first zero below the rest
+pole in the z variable is z_*= -2(1-cos(π/N)). It is simple and
+g_0'(z_*)=-N/[8 sin²(π/N)]. The cycle resolvent also satisfies
+(z+2)g_0-2g_1=1. Therefore at fixed N as u→0 the pole and residue
+of the actual A_1 obey
+
+ x_hat - x_0 → 2(1-cos(π/N)),
+ Res_(y=-x_hat) A_1(y) → 4 sin²(π/N)/N.                              (4)
+
+The squared-momentum comparison uses the Perron normalization in (2). In
+exponential spatial decay units E(x)=acosh(1+x/2), E(x_0)=-log λ_0,
+and dE/dx=1/sqrt[x(x+4)]. Hence
+
+ [E(x_hat)-E(x_0)]/u^4 → 2(1-cos(π/N)).
+
+A finite regulator reading the first singularity of this two-clock
+ratio would assign a strictly larger rate than the true rest rate
+of its input. After first taking strong coupling the squared-momentum
+shift is of order N^(-2) while its residue is of order N^(-3).
+For comparison, taking N→∞ last in (3), at fixed z>0 one gets
+g_0=1/sqrt(z(z+4)) and g_1/g_0=(z+2-sqrt(z(z+4)))/2. The poles
+coalesce into a branch at the rest point. Nothing here exchanges the
+two limits or assumes (2) at weak coupling. The all-coupling statement
+is the interlacing result (1) under its phase hypotheses. It explains
+why diagnosing an infinite-volume physical gap from a finite fitted
+ratio needs physical-volume control, even with exact correlations.
+
+4. A counterpart with two strictly positive tangential clocks
+
+The global interlacing proof uses the zero-shift denominator. For a
+pair of positive shifts s and s+1, 1<=s<N/4, one can nevertheless
+locate a real pole in the same strong-coupling window. On the first
+interval z=-2(1-cos θ), 0<θ<2π/N, the cycle Green function satisfies
+
+ g_s/g_0 = cos[(N/2-s)θ]/cos(Nθ/2).
+
+This is obtained from the symmetric, periodic homogeneous difference
+equation away from the unit source, or by taking the limit at the
+isolated zero of g_0. The first zero of g_s on that interval is at
+θ_s=π/(N-2s). It is simple and g_(s+1) is nonzero there, since its
+cosine equals sin θ_s>0. Equation (3) and monotonicity of the
+limiting function in a neighborhood of its simple zero give a real
+simple zero of G_s tending to that point, and G_(s+1) stays nonzero
+there. Thus the two-positive-clock ratio has a genuine nearby pole,
+although the rest pole itself cancels. The residues in G_s may have
+both signs, so this local conclusion does not identify its nearest
+singularity in the entire complex plane. All these existence
+statements are at sufficiently small coupling at fixed N.

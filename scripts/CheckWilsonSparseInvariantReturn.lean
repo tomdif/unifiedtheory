@@ -1,0 +1,10 @@
+import UnifiedTheory.Audit.WilsonSparseInvariantReturn
+
+#print axioms UnifiedTheory.Audit.WilsonSparseInvariantReturn.stride_drop
+#print axioms UnifiedTheory.Audit.WilsonSparseInvariantReturn.clock_charge
+#print axioms UnifiedTheory.Audit.WilsonSparseInvariantReturn.harmonic_charge
+#print axioms UnifiedTheory.Audit.WilsonSparseInvariantReturn.determinant_card
+#print axioms UnifiedTheory.Audit.WilsonSparseInvariantReturn.product_factor
+#print axioms UnifiedTheory.Audit.WilsonSparseInvariantReturn.negative_exclusion
+#print axioms UnifiedTheory.Audit.WilsonSparseInvariantReturn.endpoint_extraction
+#print axioms UnifiedTheory.Audit.WilsonSparseInvariantReturn.affine_removal

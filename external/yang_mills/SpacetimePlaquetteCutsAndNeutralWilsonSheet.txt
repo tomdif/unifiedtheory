@@ -1,0 +1,272 @@
+Spacetime plaquette restrictions and a slow center-neutral Wilson sheet
+19 November 2026
+
+1. A hard spacetime restriction with a controlled physical spectrum
+
+Work on the homogeneous SU(2) Wilson lattice with weight exp(-b sum s_p),
+where s_p=1-Re(U_p) and the scalar part Re(U_p) is half the fundamental
+trace. Let M be the transfer divided by its Perron value,
+on the gauge-invariant cut space. Use the aligned spatial tori of
+RectangularWilsonCoversAndPerronSources.txt, section 1. In the limit
+below the spatial period is fixed, N is its side in ticks, b is
+comparable to log(1/a), and N is comparable to 1/a.
+
+Join two distinct elementary spacetime plaquettes whenever they share a
+vertex. The maximum degree D of this graph is an absolute constant.
+Take k=ceil(b log(2+b)), h=2k+4. In each h-tick slab perform the
+following test. List every connected set of at most k plaquettes on
+the surrounding spacetime lattice that meets the slab. For each, sum
+the prices only of its faces fully contained in the closed slab. Reject
+if any sum exceeds A k/b. A is a sufficiently large fixed constant.
+The list uses only the geometric continuation of a shape beyond the
+slab. No field outside the slab enters. Both end slices are included.
+This convention makes acceptance invariant under reflection in time.
+
+Let C be the h-tick kernel of accepted paths divided by the ORIGINAL
+Perron value to the power h. For constants c,C_1>0,
+
+         ||C-M^h|| <= C_1 N^3 (h+2) k exp(-c k) =: epsilon.       (1)
+
+Here and below statements of operator norm allow general complex
+physical sources. For a fixed tested piece containing at most k faces,
+the normalized operator of its exponential mark exp(alpha b sum s_p)
+has norm at most exp(C_2 k). To see this, form its even Schatten
+power by alternating reflected and forward copies. The reference is
+one ordinary Wilson torus whose temporal period is a multiple of N.
+Choose arbitrarily large copy numbers realizing this at fixed N,h.
+Every marked face has multiplicity at most two at the joins. Partition
+the full list into the fixed number of classes given by orientation
+and microscopic cell residues. Each class fits in strict interiors
+of distinct cells after translating the tiling. The pressure moment
+of the rectangular note, equations (1) and (2), followed by Hölder
+over the classes, costs exp(C_2 k) per copy for some fixed alpha>0.
+The even root and the long-cover limit give the asserted norm. This
+also works for faces on a time cut since the paired magnetic
+half-weights there reproduce their ordinary action. Exponential
+Markov and pointwise kernel domination bound a failed piece by
+exp((C_2-alpha A)k). One may root each shape at a contained face.
+There are at most C_3 N^3(h+2) roots and at most k max(2,D)^(2k)
+shapes per root, using a covering walk on a spanning tree. Enlarge
+A to absorb this entropy. Positive-kernel domination of the union
+gives (1). Shapes meeting the slab only along its boundary without
+a contained face can be omitted.
+
+On a concatenation of accepted slabs every connected shape of at
+most k faces has total price <=2Ak/b. Its temporal span is at most
+k+1 ticks, so its faces lie in at most two successive slabs (assign a
+spatial seam face to either one). This conclusion also applies to
+all larger finite connected shapes, in the form
+
+                sum_(p in D') s_p <= C_D A |D'|/b,   |D'|>=k.     (2)
+
+Indeed root a spanning tree of D', and from the bottom cut off a
+deepest subtree of size at least m=floor(k/(D+1)). All its child
+subtrees have size less than m, hence it has at most 1+D(m-1)<=k
+vertices. Repeat, leaving one remainder of size less than m.
+There are at most |D'|/m+1 pieces and each is connected. This proves
+(2) for k sufficiently large. The retained paths thus obey a
+thermal-scale bound on average plaquette price on every large
+connected spacetime set, including across all coarse time seams.
+
+C is self-adjoint and has an entrywise nonnegative kernel dominated
+by M^h. It is a contraction. C^2 is a positive semidefinite physical
+transfer for two successive restricted slabs, with physical duration
+2ah. The operator-norm error relative to M^(2h) is <=2 epsilon.
+Min-max in any preserved symmetry sector bounds every ordered
+eigenvalue displacement by 2 epsilon, including the unnormalized
+top. Gauge and electric-center invariance follow from the face prices.
+The new top lies in [1-2 epsilon,1], and dividing by it changes
+near-top eigenvalues by O(epsilon). For eigenvalues of M^(2h) >=1/2
+the physical energy change is O(epsilon/(ah)). Others stay separated
+from the top in ratio. This comparison includes multiplicities and
+requires no lower bound on the old spectral splitting. Thus the
+positive-threshold question is equivalent on the stated mesh sequence.
+The cutoff samples at a coarse clock with a chosen origin. A positive
+unrestricted-volume rate or a continuum reconstruction would require
+the corresponding limits. Equation (1) alone supplies neither.
+
+2. A bounded local neutral source on an admissible conditional sheet
+
+Take spatial directions x,y,z and true time t. Leave free precisely
+the x-links from plane x=0 to plane x=1 for every y,z,t, and denote
+them by q_v in S^3, v=(y,z,t). Prescribe the remaining links as
+follows. All are identity except the y-links at x=-1 and x=2,
+which are exp(i (-1)^z delta/2) at both planes. Here i is a fixed
+imaginary unit quaternion, delta=1/sqrt(b) and the z-period is even.
+Take at least six x-planes. All tangential links on x=0 and x=1
+are identity. A face involving a free link contains one more free
+link on the same sheet, with price 1-q_v.q_w, w a nearest neighbor
+in (y,z,t). Each sheet bond occurs exactly once. Every other face is
+fixed with price <=delta^2/2. In particular no antipodal boundary
+mismatch supplies the slow mode in this example.
+
+At a fixed (y,z) use the positive yz-plaquettes P_- and P_+ based
+on x=-1 and x=2. Let W be the three straight spatial x-links joining
+their base points and take
+
+         F=(Im P_-).(W (Im P_+) W^*) ,     f=F/sin(delta)^2.       (3)
+
+This is a real, fixed-stencil, contractible gauge singlet and is even
+under each electric-center flip. On the specified exterior it becomes
+f(q)=i.(q i q^*). Indeed both outward reference plaquettes equal
+exp(i(-1)^z delta). The two fixed references never occur in a face
+containing a free spin. The conditional Wilson action on the sheet
+is exactly the isotropic three-dimensional O(4) nearest-neighbor
+ferromagnet. In its symmetry-invariant ensemble each one-spin
+marginal is Haar and f has mean zero and variance 1/3. The original
+unscaled local source F has variance sin(delta)^4/3.
+
+At spatial size N by N and even time period T>=N write m_t for the
+spatial mean of q. For the uncut conditional system one has
+
+ E |q_(z,t)-m_t|^2 <= C/b,     E |m_t-m_0|^2 <= C t/(b N^2)      (4)
+
+for 0<=t<=T (the first subscript z here denotes both spatial
+coordinates). The same bounds hold in stationary time. Apply the
+Fröhlich--Simon--Spencer infrared bound componentwise, with lattice
+Laplacian symbol d(p)=4 sum sin^2(p_i/2). For the first estimate
+remove zero spatial momentum. The remaining normalized sum of
+1/[d(p)+4 sin^2(l/2)] over p!=0 and time frequencies l is O(1).
+The time average is coth(T theta_p/2)/(2 sinh theta_p) where
+cosh theta_p=1+d(p)/2. Since T>=N, this is bounded by C/sqrt(d(p)).
+Summation over two-dimensional nonzero momenta is uniformly bounded
+after division by N^2. For the second estimate keep only zero spatial
+momentum. The periodic one-dimensional inverse-Laplacian increment
+has variance t(1-t/T). There are four spin components. Stationary bounds
+follow by the finite-regulator Perron limit. The infrared estimate is
+in section 2 of https://math.caltech.edu/SimonPapers/65.pdf .
+
+The map q -> i.(q i q^*) is 2-Lipschitz on the closed quaternion
+unit ball. Equations (3)-(4) give E |f(q_t)-f(q_0)|^2 <=
+C[1/b+t/(bN^2)]. This tends to zero at every fixed physical time.
+There is a separate one-tick variational statement. For g_t=f(m_t),
+O(4) invariance gives E g_t=0 and E g_t^2=E |m_t|^4/3.
+The first estimate in (4) gives E |m_t|^2>=1-C/b, so this variance
+stays bounded below. The second estimate gives one-tick Rayleigh
+deficit <=C/(bN^2) in the stationary conditional transfer. This cut
+test can be made gauge invariant on the original variables: transport
+all q_v along fixed paths in the two adjacent spatial planes to a
+common pair of roots before averaging, and use the two transported
+reference plaquettes as in (3). Its restriction on these pins is
+exactly the stated g_t. Its quadratic dependence makes it center even.
+
+3. The slow mode survives the rough-plaquette restriction itself
+
+The shape test in section 1 makes sense on the full pinned lattice,
+including its fixed faces. It accepts with probability tending to one
+also in the conditional sheet on a matched N^3 spacetime torus.
+Here is the needed independent estimate for the conditional law.
+For a set E of at most k distinct sheet bonds (or up to a fixed
+multiplicity), its exponential price moment at strength alpha' b
+costs <=exp(C_4 k) on rectangular N by N by T covers. Use strict
+interior cells and the same Schatten reflection/Hölder proof in
+three dimensions for the O(4) spin transfer. For the pressure ratio
+restrict all spins to a cap of radius b^(-1/2) for a lower bound
+Z_b >= exp(-C V)b^(-3V/2), V=N^2 T. For the upper bound on Z_(b/2)
+keep only the bonds of a spanning tree. Integrate its leaves one by
+one. The one-bond integral against unit S^3 Haar is <=C b^(-3/2),
+independent of the parent. This gives Z_(b/2)<= (C b^(-3/2))^(V-1).
+Their log ratio per site is bounded uniformly. An elementary
+reflection about a cut site acts by reversal on a chamber kernel,
+and the three-dimensional proof of the sheet price moment follows.
+Choose A large enough for both models. At most k fixed plaquettes
+contribute a deterministic sum <=k/(2b) per tested piece.
+
+For the flat-transport sheet there is also a direct moment bound
+that avoids any cell-alignment requirement. Infrared Gaussian
+domination for the full O(4) spin differences gives a Gaussian
+moment-generating majorant with edge covariance
+(1/b) d_graph Delta^+ d_graph^*, bounded by (1/b)I. Here d_graph
+is the graph gradient. Integrate its bound against independent
+standard normal edge vectors on E, scaled by sqrt(alpha b).
+The scalar price on a sheet bond is half its squared spin difference,
+so E exp(alpha b sum_E s_e)<=(1-alpha)^(-2|E|), 0<alpha<1.
+This argument is for distinct bonds; bounded repetition reduces
+the admissible alpha by the multiplicity.
+
+Consequently on the pinned periodic torus even the test of EVERY
+connected set of at most k faces with a common threshold Ak/b fails
+with probability <= C N^3 T k exp(-c k). This includes all cutoffs
+of section 1 since the prices are nonnegative. It works for matched
+periods, without requiring h to divide T. Any of these price-only
+restrictions still has global O(4) spin symmetry on the chosen sheet,
+so its one-spin marginal remains exactly Haar. Conditioning the
+nonnegative squared increment in (4) or its f version on acceptance
+costs at most the inverse acceptance probability. At T=N and
+t proportional to N the true conditional correlation coefficient
+of the local f therefore tends to one AFTER the rough-plaquette test.
+The explicit deterministic bound (2) holds throughout this ensemble
+when the all-translates test is used.
+
+In stationary time one can use exactly the h-tick blocked transfer
+of section 1. The sheet moment on alternating covers proves (1) with
+the pinned sheet transfer and its own Perron value. For stationary
+g=f(m_t), the 2h-tick deficit in the unmodified sheet is at most
+C h/(b N^2). The old vacuum and g times that vacuum are orthogonal.
+Min-max on their span in the center-even space gives for the restricted
+sheet a second eigenvalue, relative to its own top, at least
+1-C[h/(b N^2)+epsilon]. Equivalently the first splitting, counting
+multiplicity, in physical energy units is at most
+
+                 C/(a b N^2) + C epsilon/(a h).                    (5)
+
+This tends to zero on a fixed physical spatial torus. If the restricted
+top is degenerate the splitting is already zero. This spectral
+comparison does not identify the new stationary Perron vector or
+require it to be close to the old one. The separate matched-circle
+argument above supplies the local normalized observable statement.
+
+All equalities for prescribed exteriors use the canonical Wilson
+conditional density at those exteriors. The matched finite-regulator
+strict correlation test also holds on some open neighborhoods of the
+pins. The underlying integrands are continuous except for cutoff
+thresholds. For random bonds a nonempty sum of bond prices is
+nonconstant real analytic in the free spins (it is zero at a constant
+field before adding fixed prices, and increases for some varying
+field). A level set then has Haar measure zero. Sums containing only
+fixed faces have strict slack at these pins. Dominated convergence
+therefore gives continuity at the specified pins, including centering
+and the conditional normalization. The neighborhood may shrink with
+the regulator.
+
+4. Pricing the flat exterior in the full homogeneous measure
+
+There is a further test which excludes these particular slow pins.
+In each spatial yz-plane at a cut inspect square patches of side
+ceil(sqrt(k)), using disjoint yz plaquettes in each patch on a
+fixed-stride grid with interior margins. Call a patch too flat if
+at least half its sampled faces have SU(2) angle <=u/sqrt(b), with
+fixed u>0 sufficiently small. Each has m>=c k sampled faces.
+Given the complement of one private interior link per face, the m
+links have independent Wilson single-link laws exp(H.q)/Z(|H|),
+|H|<=6b. Choose the spacing so no action face meets two private
+links. The conditional angular density of any selected plaquette
+is <=C sqrt(1+b), uniformly over the fixed links, by section 2 of
+TypicalCurvatureMismatchOnConditionedWilsonSheets.txt. Choose u
+for probability <=1/16. The half-count probability is then
+<=2^m (1/16)^(m/2)<=exp(-c k). This interior-slice estimate is
+pointwise conditional even on both exterior time cuts. A union over
+patches, planes and orientations costs O(N^3).
+
+For the spatial event B that any tested patch is too flat, this gives
+||M 1_B M||<=C N^3 exp(-c k), by pointwise domination of the
+two-tick kernel and positivity. At a slab endpoint the cost obeys
+||1_B M||^2=||M 1_B M||. At all internal slices insert at least one
+tick on each side. Sum the resulting h+1 norms to bound rejecting
+this second event anywhere in a coarse slab, along with the original
+rough test. The additional error is still smaller than every power
+of a. Equation (1) and its spectral consequence thus extend to a
+single regulator which excludes both excessive connected curvature
+and large regions of abnormally small thermal plaquettes at all times.
+Both interface planes in section 2 identically fail this second test.
+The calculation pays for that exclusion for the full Wilson field.
+
+The bounds locate a limit of an all-exteriors proof for the sheet
+specification. A spatial sheet of parallel links differs from the
+full interacting three-dimensional cubes in the scale-matched gate.
+To obtain a mass gap one still needs a uniform contraction or
+innovation estimate for the unconditioned Wilson transfer on its
+centered physical states, including histories which pass both tests.
+The continuum existence and source-limit hypotheses in the synthesis
+also remain separate. These are analytical arguments at finite
+regulator and along the indicated sequences.

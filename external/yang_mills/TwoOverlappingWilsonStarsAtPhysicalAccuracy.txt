@@ -1,0 +1,188 @@
+19 November 2026. Coercivity on an interacting pair of overlapping
+seven-link Wilson stars at interior physical-box rates.
+
+1. Keeping two nonlinear axes
+
+On S^3 consider a marginal with density proportional to
+
+   exp(H.q) Z(|K_1+bq|) Z(|K_2+bq|).
+
+It has spherical gradient Poincare constant <=C(1+|H|^2), uniformly
+in K_1,K_2,b. Project onto a two-plane containing K_1,K_2, extending
+their span when needed. Decompose H into its planar and perpendicular
+parts. In disk coordinates (x,sqrt(1-|x|^2) u), |u|=1, the conditional
+circle law has density proportional to exp(h(x) cos(phi)), with
+h(x)=|H_perp| sqrt(1-|x|^2), in a fixed angular frame. The marginal
+of x has the two log-concave Z factors of the pair theorem, its
+planar linear tilt, and one extra factor I_0(h(x)), the Haar circle
+axial integral. The function s -> log I_0(sqrt(s)) is increasing
+and concave: its series before taking log is sum_j(s/4)^j/(j!)^2
+and its derivative after taking log is (1/4) E_s[1/(j+1)].
+Composing it with the nonnegative concave |H_perp|^2(1-|x|^2)
+therefore preserves disk log concavity.
+
+Uniformly in h>=0, the circle tilt has Poincare constant <=pi^2.
+Anchor a smooth test at phi=0; for 0<=phi<=pi use Cauchy--Schwarz
+on [0,phi] and the monotonicity of the weight there when changing
+integration order. Reflect the negative half interval. For the
+disk gradient of the tilted circle mean, the additional derivative
+is Cov_phi(f,cos(phi)) grad h. Its squared metric length is at most
+|H_perp|^2 Var_phi(f), since
+grad h^T(I-xx^T)grad h=|H_perp|^2 |x|^2. Combine the conditional
+circle inequality with the disk segment Poincare bound from
+UniformTwoLinkRelaxationForAllWilsonPins.txt (the chord weight there
+is <=2). Jensen controls the ordinary averaged derivative. The
+circle term of the spherical energy is |partial_phi f|^2/(1-|x|^2),
+so both the derivative correction and the within-circle variance
+are controlled with the stated factor. The direct segment proof
+on interior disk points also applies to the tilted circle mean.
+
+For the original single star, keep two Z factors exactly and apply
+the affine-chord comparison (8) of SevenLinkWilsonStarWithTwoNeutralWells.txt
+to the remaining four. They give a single combined linear field
+of norm <=4b and ratio spread <=C(1+b)^6 exp(2b). The marginal
+Poincare bound and the conditional leaf score of squared size <=6b^2
+give a sharpened uniform single-star gap
+
+              delta_7 >= c (1+b)^(-10) exp(-2b).                  (1)
+
+2. Thirteen links with a shared fluctuating exterior variable
+
+Take two parallel central mu-links whose roots are separated by
+two steps along the same transverse direction. Their seven-link
+stars share exactly the intervening parallel link, called u. Write
+q_-,q_+ for the centers. Besides u each center has five private
+leaves. There are no other face adjacencies among the thirteen
+links: two parallel mu-links can share a face only if their
+transverse roots are nearest neighbors on the same axial plane.
+This tree allows separate changes of frame along its edges to put
+each shared plaquette in dot-product form. Thus the conditioned
+Wilson law consists of the bonds b u.q_sigma and b q_sigma.d_i,
+an external tilt on u of length <=4b, and the ten external leaf
+tilts of lengths <=5b. There is no assumption that the pins align.
+
+Integrate the ten private leaves first. Compare the marginal on
+(u,q_-,q_+) to a reference marginal, replacing every resulting Z
+factor by its affine chord exponential. Keep the conditional laws
+of all leaves given their centers EXACTLY as in the true law.
+The spread of the density ratio of the two full laws, with all
+thirteen variables present, is then <=C(1+b)^15 exp(5b).
+
+In the reference core each q_sigma given u has an ordinary vMF
+law with parameter L_sigma+b u, where |L_sigma|<=5b. Integrating
+the centers leaves the marginal of u with the two exact nonlinear
+axes of section 1 and its original linear tilt. Its Poincare
+constant is <=C(1+b)^2. Given u, both centers and their attached
+leaf arrays form independent branches. For a function of both
+branches the derivative of its conditional mean in u is its
+covariance with b times the tangent projection of q_-+q_+.
+Neither attached array has extra explicit dependence on u when its
+center is held. Hence the derivative squared is <=2b^2 times the
+conditional variance. The conditional-projection argument of the
+pair theorem now gives a gap >=c(1+b)^(-4) for updating u and
+updating its two branches jointly.
+
+Given u each individual decorated branch has a purely linear
+vMF central marginal in this reference, with absolute spherical
+Poincare constant from the one-plane disk result. Its leaves
+retain their true independent conditional vMF laws; their total
+score variance is <=5b^2. The same block argument plus conditional
+leaf tensorization lower-bounds the single-coordinate branch
+gap by c(1+b)^(-2). The two branch systems tensorize given u,
+so the full reference single-link sum has gap >=c(1+b)^(-6).
+For each single-link form and for total variance, compare squared
+distances to their respective subspaces before normalizing the
+densities. This transfers the gap at a cost of the density spread
+once, even though reference and original conditionals differ. Thus
+on the true interacting thirteen-link system, with arbitrary pins,
+
+             delta_13 >= c (1+b)^(-21) exp(-5b).                   (2)
+
+Tensorization applies also to separated collections of these
+clusters with no faces linking their interiors. Inside a fixed
+physical box where each active link rate is bounded below by a
+constant, L^2 times the weighted bound (2) tends to infinity if
+limsup b/log(1/a)<2/5. The estimate is valid even down to depth
+D lattice steps from the boundary with rates >=D/L, provided
+D L (1+b)^(-21) exp(-5b)->infinity. On the trajectory
+b/log(1/a)->11/(3 pi^2), any D>=L^alpha with
+alpha>55/(3 pi^2)-1 (about 0.858) suffices. For the boundary
+itself, (1) with the minimum rate 1/L still clears L^(-2),
+but (2) alone does not give that conclusion at depth one.
+
+This addresses a genuine overlap of stars, since u changes and
+transmits correlations between the two branches. The argument
+uses the tree geometry and does not furnish the same bound for
+overlaps around transverse cycles or for an entire physical box.
+
+3. One transverse cycle, including arbitrary holonomy of its pins
+
+Four parallel mu-links with roots at the vertices of an elementary
+transverse square have the cycle graph as their induced interaction.
+All other faces give linear fields of length <=4b per vertex. A
+bond has exponent b q.Od for a fixed orthogonal transport O; the
+four transports need not have trivial holonomy. On this actual
+four-link system one has, uniformly in the pinned exterior,
+
+          delta_cycle >= c (1+b)^(-15/2) exp(-5b/2).               (3)
+
+Remove one closing bond for comparison, paying density spread
+exp(2b). The remaining three bonds form a path; change frames so
+their couplings are ordinary dot products. Label its vertices
+1,2,3,4. After integrating 4 there is an additional Z(|H_4+bq_3|)
+at 3. Replace it by its affine chord weight and retain the original
+vMF conditional emission of 4 given 3. The full density spread
+in this step is <=C(1+b)^(3/2) exp(b/2). The reference core is now
+a three-site path. Site 2 has its linear field and two exact Z
+factors from 1 and 3, with marginal Poincare constant <=C(1+b)^2.
+Given 2, site 1 and the decorated branch (3,4) are independent.
+Their derivative score at 2 involves only sites 1 and 3, giving
+the two-block gap >=c(1+b)^(-4). The reference branch 3,4 given 2
+has purely linear vMF marginal at 3, its original vMF conditional
+at 4, and single-link gap >=c(1+b)^(-2) by the same covariance
+argument as in section 2. Tensorize with site 1 and combine the
+block estimates. The resulting exponent 6 in the reference times
+the two density spreads gives (3).
+
+The four links in this cycle are all active; the neighboring links
+outside the square remain pinned. Even at minimum tent rate 1/L
+the bound (3) exceeds the order L^(-2) target on the trajectory
+of section 2. This treats a cycle without assuming compatible
+boundary transports. A connected network of such squares has
+additional bonds crossing between the patches.
+
+4. Exact elimination of separated clusters in the box criterion
+
+Freeze the outer box pins. Choose a packing of complete seven-link
+stars, or of interior thirteen-link clusters, such that no action
+face joins two different clusters. Such packings can have positive
+spatial density with a fixed transverse period; no limiting packing
+argument is required. Let P be conditional expectation onto the
+remaining links, Q=I-P, and H the original weighted box generator.
+By conditional tensorization H>=g_fast Q with the corresponding
+minimum weighted gap from (1) or (2). In the regimes above,
+L^2 g_fast tends to infinity uniformly in the pins. On the
+centered subspace of P define the positive effective operator
+
+       S=PHP-PHQ (QHQ|_(ran Q))^(-1) QHP .
+
+The displayed inverse exists by the fast-sector bound. The gap
+delta_eff of S has an exact variational meaning, independent of
+any coarse-action ansatz: at fixed g=Pf, <g,Sg> is the minimum of
+<f,Hf> over all lifts f, attained by
+f=g-(QHQ|_(ran Q))^(-1) QHPg. If delta is the full pinned gap,
+
+       delta_eff/(1+delta_eff/g_fast) <= delta <= delta_eff.       (4)
+
+For any centered f, its energy bounds both delta_eff ||Pf||^2
+and g_fast ||Qf||^2. Adding the two norm estimates proves the
+first inequality; if delta_eff=0 it holds trivially. Conversely,
+the energy-minimizing lift has norm at least ||g|| and remains
+centered. Testing with near-minimizers gives the second inequality.
+Thus liminf L^2 delta>5/4 is equivalent to the same strict test
+for S whenever L^2 g_fast->infinity, including uniform sequences
+of pins. One full packing of interacting variables can be eliminated
+at the physical mass-gap accuracy. S contains the inverse fast-block
+operator. Replacing it with an ordinary heat bath for a marginal
+Wilson action or iterating the same estimate on S would require
+additional control.

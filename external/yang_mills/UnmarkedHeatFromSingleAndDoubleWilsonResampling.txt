@@ -1,0 +1,169 @@
+An unmarked, one-tick physical heat bound from local Wilson resampling
+19 November 2026. Finite-lattice result, no spectral gap hypothesis.
+
+1. The estimator
+
+Let f be the ACTUAL cut amplitude in L^2(pi) for the homogeneous
+stationary Wilson law, including arbitrary positive heat preparation.
+Write M=exp(-aH) for its Perron Markov transfer. Independently of
+any tube estimate, the single- and double-link experiments below give
+
+       <f,(1-M^2)f> >= S_1(f)^2 / [K (S_1(f)+S_2(f))].          (1)
+
+Use zero when the denominator vanishes. K is a fixed coloring
+constant independent of coupling, mesh and volume. Both S_1 and S_2
+are sums of actual spacetime-conditional resampling errors on ONE cut;
+there is no count of spatial sites multiplying the denominator.
+No extra Wilson operator is inserted in front of f.
+
+Color the spatial links so no action face contains two links of a
+color. A greedy coloring of the bounded-degree co-plaquette graph
+suffices. For a single link e hold all other spacetime links fixed
+and sample an independent replacement from its original conditional
+law, on SU(2) proportional to exp(H_e dot q) with |H_e|<=6b. Put
+
+ I_e=(1/2) E |f(X)-f(X^e)|^2,             S_1=sum_e I_e .
+
+For distinct e,d in one color perform both of these replacements
+independently using their conditional laws given the remaining
+links. Each law is unaffected by the other's replacement because no
+action face meets both. Keep the same two fresh draws in all terms:
+
+ I_ed=(1/4) E |f(X)-f(X^e)-f(X^d)+f(X^(ed))|^2,
+ S_2=sum_colors sum_(ordered e!=d in color) I_ed .
+
+The bracket in (1) concerns the actual energy, including its vacuum
+normalization. Constants in f disappear from S_1, S_2 and the heat
+loss. All quantities are finite at a fixed cutoff for L^2 cut states.
+
+2. Proof and relation to the repaired short-tube record
+
+Condition on every path variable except the spatial links of one
+color at cut 0. This evidence includes X_(-1). Its remaining links
+have a product measure of independent, generally different Wilson
+conditional laws. Decompose f into its mutually orthogonal ANOVA
+components in these links, treating everything else as fixed. Write
+v_A for the squared norm of the component supported on nonempty A
+and m_A=|A|. This decomposition works for any L^2 function by
+multiplying the commuting coordinate mean and mean-zero projections.
+The residual conditional variance is sum v_A. Summing the one-link
+experiments counts that component m_A times; summing the ordered
+double experiments counts it m_A(m_A-1) times. These identities
+hold also for complex f: integration of a squared single difference
+gives twice the squared norm of the coordinate mean-zero projection,
+and independent iteration gives four times the squared joint projection.
+
+Sum and integrate the components over colors and exterior laws.
+Weighted Cauchy--Schwarz gives
+ (S_1)^2 <= (sum_colors E sum_A v_A) (S_1+S_2).
+Conditioning only on X_(-1) costs at least the mean residual variance
+for any color. The sum of these residuals is thus at most
+K E Var(f(X_0)|X_(-1))=K <f,(1-M^2)f>. This proves (1).
+
+For the three-pin record of ThreeSpatialCutsForFailedWilsonTubes.txt
+one may freeze everything except the deterministically hidden portion
+of each color. Average the same proof over translated packings.
+The summed first moment is at least p_* S_1, where p_* is the
+least edge hiding probability. Its second moment is at most S_1+S_2
+since only terms on simultaneously hidden coordinates are counted.
+Consequently the actual unmarked mean endpoint variance on that record
+is >=p_*^2 S_1^2/[K(S_1+S_2)]. This version holds for ALL L^2 states
+without the bounded-order assumption of the earlier direct estimate.
+
+3. A direct physical test
+
+Set g_s=exp(-sH/2)f with its vacuum component removed and
+G(s)=||g_s||^2. The measured ratio
+   S_1(g_s)^2 / [2a K G(s)(S_1(g_s)+S_2(g_s))]
+is bounded above by [1-G(s+2a)/G(s)]/(2a) by (1). A common positive
+lower bound for this ratio along cofinally late preparations of each
+source in a calibrated total family yields positive physical mass,
+by the log-convex secant argument in LateWilsonBlockInnovationAndThePhysicalHeatRatio.txt.
+It suffices to pay the one-tick scale a instead of an entire R-tick
+block; (1) has already integrated the true preceding slice. The
+criterion involves local interventions on g_s itself and is distinct
+from lower bounds on products B g_s with additional ultraviolet marks.
+
+If f has interaction order <=d (a sum of terms, each depending on at
+most d links), only m_A<=d can occur and S_1+S_2<=d S_1. No such
+degree restriction holds automatically after heat evolution. More
+generally failure of a physical estimate from (1) can occur by small
+total one-link variation relative to aG, or by a large ratio of
+double to single resampling. The quantity S_2 distinguishes the two.
+
+Both sums for a true heat-prepared amplitude can be expressed using
+the original source at separated cuts. For s=2a l, form the central
+pair or quartet of configurations by the stated Gibbs replacements
+in an original stationary path. Conditional on this entire central
+experiment, start TWO independent copies of the following experiment.
+From each member of the pair or quartet evolve a fresh Wilson
+Perron chain for l ticks and evaluate the input f. Take its signed
+difference, with the same signs as the definition of I_e or I_ed.
+Within one copy independent continuations suffice. The conditional
+mean of the resulting number is exactly the corresponding signed
+difference of g_s. The expected product of the first copy with the
+complex conjugate of the second therefore gives its squared modulus,
+with factors 1/2 or 1/4 as above. The fresh continuations matter:
+using the future that helped set the original staples biases the
+experiment. In operator language the joint pair refresh retains
+the SAME surrounding time links; it is not in general a product
+of two separately marginalized cut kernels. This representation
+does not provide a sign for individual replica measurements or
+an estimate of their many-link sum.
+
+4. An original-Wilson family for which both sums can be controlled
+
+For example take ordinary contractible loop prices
+B_x=b(1-Re U_(gamma_x)) with bounded path length d. Suppose each
+loop has a private edge on which it depends exactly once and which
+appears in no other loop of the family. Separated translates of one
+short rectangle fulfill this condition. For any complex coefficient
+array, f=sum c_x B_x satisfies, independently of b>=1 and volume,
+
+               <f,(1-M^2)f> >= c_d sum |c_x|^2.                   (2)
+
+Indeed conditioned on the full complement of its private edge,
+the normalized trace is a linear unit-coordinate reading of a
+unit quaternion with spherical von Mises--Fisher concentration
+h<=6b. The minimum covariance eigenvalue is >=c/(1+h)^2.
+In transverse directions it equals m(h)/h >= c/(1+h), with m
+the mean along the tilt, by spherical integration by parts. The axial
+variance Var(cos theta) is >=c/(1+h)^2: for h large the angular
+intervals [1,1.2]/sqrt(h) and [2,2.2]/sqrt(h) each have mass >=c
+from the radial weight sin^2(theta) exp(h cos theta), whose
+normalizer is comparable to exp(h) h^(-3/2). Their cosines are
+separated by >=c/h. On a compact range of h the covariance is
+strictly positive by continuity and full support. Hence the private
+edge alone contributes >=c |c_x|^2 to S_1. The order bound pays
+at most d when (1) is applied. Centering does not affect (2).
+For any clock the resampling formula (1) still holds, but after
+physical preparation the private-edge lower bound for a bare B_x
+does not transfer automatically to its evolved amplitude.
+
+5. Check on a singlet that can actually become gapless
+
+Take a three-color Gaussian field with action (b/2) times the sum of
+nearest-neighbor squared differences in four dimensions plus
+(b mu^2/2) sum |X|^2. Use infinite time and a periodic spatial
+lattice of V sites, with mu>0. Color sites so no two of one color
+are neighbors. The spatially normalized zero mode W=sum X_x/sqrt(V)
+has covariance v I_3 at one time, where
+ v=1/[b mu sqrt(mu^2+4)] by the one-dimensional temporal Fourier
+integral. A single site conditional on all its neighbors has
+covariance u I_3, u=1/[b(8+mu^2)]. Put rho=u/v. For the unit
+rotational singlet f=(|W|^2-3v)/(sqrt(6)v) one gets exactly
+
+ I_x=2 rho/V -(rho/V)^2,   I_xy=2(rho/V)^2
+                                    for distinct sites of one color.
+
+For the first formula decompose W into its conditional mean plus
+independent N(0,(u/V)I_3) noise and use the Gaussian second and
+fourth moments. For the second the mixed difference is
+2 (X_x-X'_x) dot (X_y-X'_y)/(sqrt(6) V v); each difference has
+covariance 2u I_3 and they are independent conditional on the rest.
+Thus S_1 is of order mu and S_2 is O(mu^2) uniformly in volume as
+mu tends to zero. The exact two-step singlet loss is 1-exp(-4 theta),
+theta=arcosh(1+mu^2/2), also of order mu. The bound recognizes the
+correct vanishing scale in this example. In the non-Abelian Wilson
+law the corresponding estimates on S_1 and S_2 for unmarked,
+arbitrarily late states remain open.

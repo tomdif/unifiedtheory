@@ -1,0 +1,306 @@
+MATCHED AND SWAPPED SPATIAL SLICES IN THE WILSON TRANSFER
+2026-11-18. Analytical results on the three-cover mass-gap route.
+
+1. A distinguishability bound in the original homogeneous law
+
+Let T be the original homogeneous gauge-projected Wilson transfer.
+Use the kernel on full spatial slices with their product Haar measure.
+At fixed physical side P write n=N=P/a. For an integer 0<d<n let
+
+ nu_d(x,y)=T^d(x,y) T^(n-d)(y,x)/Z_n
+
+be the actual thermal law of slices d steps apart. On two independent
+copies compare p=nu_d(x1,y1)nu_d(x2,y2) and q=nu_d(x1,y2)nu_d(x2,y1).
+For every FIXED positive integer d the matched microscopic Wilson
+curvature limit gives
+
+          TV(p,q) -> 1,           integral sqrt(p q) -> 0             (1)
+
+on the original isotropic trajectory at fixed P. These conclusions
+use the joint fixed-stencil Ward and pressure limits proved in
+NeutralPlaquetteMicroscopicWardLimit and SU2WeakCouplingPressureAndHarmonicRemoval.
+They concern measurements on the whole spatial slice. A fixed number
+of fine plaquettes does not give the limit (1) by itself.
+
+Here is a bounded gauge-invariant test. At each of M spatial sites use
+the same oriented 12-plaquette and record W=exp[-beta(1-Re U_12)]
+in each of the two replicas, on both observed slices. For fixed M
+and fixed spatial separation R between successive sites, the joint
+limit of the W's is exp(-|G|^2/2) for three-color Gaussian curvature
+G with the lattice Maxwell covariance. For a single site write u
+for the per-color variance and k_d for the temporal cross covariance.
+Explicit temporal Fourier integration gives
+
+ k_d = integral_(spatial Brillouin zone)
+       (D_1+D_2) r(W_k)^d /sqrt(W_k(W_k+4)) dk/(2pi)^3 >0,
+ D_i=2-2cos(k_i),  W_k=D_1+D_2+D_3,
+ r(W)=2/(2+W+sqrt(W(W+4))).
+
+The integrand is strictly positive on a set of positive measure for
+every fixed finite d. Gaussian integration gives the covariance of
+the bounded price readouts as
+
+   c_d = [(1+u)^2-k_d^2]^(-3/2) - (1+u)^(-3) >0.
+
+As R increases at fixed M, cross-site Gaussian covariances tend to
+zero by the spatial Fourier formula and Riemann-Lebesgue, hence these
+finite Gaussian time pairs approach M independent pairs. The two
+replicas were independent from the outset. Use the average of
+
+            (W(x1)-W(x2))(W(y1)-W(y2))
+
+over the M sites. In the limiting independent-site experiment each
+summand lies in [-1,1]; its mean under p is 2c_d and under q is
+-2c_d. Its average has variance <=1/M. Test the sign of this
+average. For any tolerance, first choose M large, then R large at
+that M, then a small at those fixed M,R. Convergence of first and
+second moments suffices for Chebyshev and avoids any threshold
+regularity assumption. Both errors can be made arbitrarily small.
+The full data admit every such test, proving the first part of (1).
+The second follows from TV<=sqrt(1-affinity^2). This argument gives
+no rate uniform in d. A diagonal choice gives some d_max(N) tending
+to infinity arbitrarily slowly for which (1) is uniform over all
+1<=d<=d_max(N); it can be chosen o(N).
+
+For an exact implication set U_d(x,y)=sqrt(T^d(x,y) T^(n-d)(y,x)),
+using the pointwise nonnegative square root. This is a symmetric
+Hilbert-Schmidt kernel, with Tr U_d^2=Z_n. Expanding the four
+kernels gives
+
+      Tr U_d^4/(Tr U_d^2)^2 = integral sqrt(p q) ->0.                (2)
+
+Thus the effective number of squared singular values of the TRUE
+two-boundary amplitude diverges at these short slabs. For d=n/2
+the formula gives ordinary two-cover purity as in BoundaryInformationPurityAttack.
+The proof of vanishing in (2) applies at fixed microscopic d and
+its slow diagonal; it provides no assertion at d=n/2. In particular
+short-slab vacuum concentration cannot supply the physical gap.
+
+The measurement result also gives a lower bound for an ordinary
+homogeneous Wilson heat trace, with no assumption that the periodic
+law already approximates its Perron state. Write A=T^d, C=T^(n-d)
+and D(x)=sqrt(A(x,x) C(x,x)). Positivity of each transfer power as
+an operator gives the diagonal Cauchy bounds on its continuous
+kernel, so U_d(x,y)<=sqrt(D(x)D(y)). The nonnegative trial function
+sqrt(D) then gives
+
+ ||U_d|| >= integral U_d(x,y)sqrt(D(x)D(y)) dx dy / integral D
+          >= Z_n / sqrt(Z_d Z_(n-d)).
+
+Use integral U_d^2=Z_n and Cauchy on integral D. In particular, if
+H_d denotes the affinity in (2),
+
+              H_d >= [Z_n/(Z_d Z_(n-d))]^2.                         (2a)
+
+This holds in the original scalar-action convention (all powers of
+the Perron scalar cancel). Put W_j=Z_j/lambda_0^j. For 2d<=n, trace
+log convexity gives W_(n-d)/W_n <= (W_d/W_n)^(d/(n-d)), and W_n>=1.
+Consequently
+
+        log W_d >= (n-d)/(2n) log(1/H_d).
+
+Thus the Perron-normalized homogeneous Wilson heat trace actually
+diverges for every fixed positive fine step count d and on the slow
+growing diagonal above. This lower bound also explains why a short
+whole-slice rank-one estimate fails here. It does not bound the
+physical low-energy tail once d a is held strictly positive.
+
+2. A growing time window on the homogeneous matched tori
+
+There is a quantitative version on the original matched tori. Write
+b=beta and set L=floor(b^(1/1000)). For sufficiently fine mesh at
+fixed P, simultaneously for 1<=d<=L,
+
+  1-TV(p,q) <= C b^(-13/6000) (log b)^(1/4),
+  H_d <= C b^(-13/12000) (log b)^(1/8),      W_d >= b^(1/2000).    (2b)
+
+Use the quantitative Ward and pressure inputs of UnconditionedWallReadoutsAndThermalWork,
+section 7. At each site replace the single face by that note's
+bounded radial readout exp(-|S_L|^2/(2 sigma^2)) of a smeared
+root-transported spatial 12-curvature with a fixed test phi of
+nonzero integral. Its sum of absolute linear coefficients is O(L^2)
+and sigma^2 is its strictly positive limiting per-color variance.
+Set R=floor(b^(1/16)), S=floor(b^(1/32)) and put M=floor(R/(2S))
+readout centers S steps apart along the first spatial axis. All their
+supports and the paths needed to compare any two centers on both
+slices lie in a box of side O(R). A common root for the estimates
+just rotates each smeared vector from its own frame, leaving the
+radial readouts invariant.
+
+For any at most four of the radial readouts in one replica, their
+joint product expectation differs from its lattice Maxwell Gaussian
+value by O(delta), where
+
+ delta=L^2 b^(-1/240)(log b)^(1/4)+L^4[R^3/sqrt(b)+R^(-2)].
+
+Indeed eq. (4) in section 7 of that note applies to the linear
+combination of the vectors with fixed-dimensional Fourier argument t.
+The sum of absolute coefficients is <=C L^2 |t|; the comparison
+paths and fillings still cost O(R) and O(R^2). Integrate the
+characteristic bound against the product Gaussian Fourier weights.
+Their first two absolute moments are finite uniformly for at most
+four readouts. The estimate also permits repeated factors. Replica
+products factor before applying these comparisons.
+
+The same-site Gaussian cross covariance K_L(d) is decreasing in d
+by its positive spatial Fourier integral. At d=L its limit is a
+strictly positive integral, eq. (3) and the derivation in the cited
+note. The single-slice variance tends to sigma^2. The Gaussian
+determinant formula therefore gives a fixed positive lower bound on
+the covariance of the two radial readouts for 1<=d<=L. This lower
+bound persists in the original Wilson law after the O(delta) error.
+
+Between distinct centers, every cross entry of the Gaussian vector
+covariance is at most C L^4 S^(-4). The unaveraged curvature symbol
+has Fourier coefficients bounded by C(1+|x|)^(-4) in four spacetime
+dimensions. For this last bound use a smooth dyadic partition about
+zero in its Fourier integral: on an annulus of radius r the order-j
+derivatives of the cut-off projection symbol are O_j(r^(-j)).
+Five integrations by parts bound that annulus by C r^4(1+r|x|)^(-5),
+summable over the dyadic radii to the claimed bound. The smooth
+region away from zero is easier. Individual plaquette separations
+are at least S-O(L), and each smear has coefficient sum O(L^2).
+For products of radial readouts the Gaussian expectation is
+det(I+Sigma/sigma^2)^(-1/2) on the appropriate vector coordinates.
+Turning off inter-center covariance entries changes this determinant
+expression by O(L^4 S^(-4)), since the interpolated covariance
+stays positive semidefinite, its dimension is bounded and the
+inverse of I+Sigma/sigma^2 has norm <=1. This also bounds the
+cross-center covariance of the replica statistic used in (1).
+
+Consequently the matched average has mean bounded below away from
+zero and variance <= C[M^(-1)+L^4 S^(-4)+delta]. The swapped law
+reverses its sign. The variance bound is O(b^(-13/6000)(log b)^(1/4)).
+Chebyshev bounds the sum of testing errors by that quantity, and
+TV<=sqrt(1-H_d^2) gives the affinity estimate in (2b). By (2a),
+log W_d >= (13/24000-o(1))log b uniformly through d=L, which
+implies its stated weaker rational exponent.
+
+More generally, the same proof with L=floor(b^alpha), 0<alpha<1/480,
+gives log W_d >= (1/960-alpha/2-o(1)) log b through d=L. The
+restriction alpha<1/480 pays the O(L^2) coefficient sum in the
+known Ward error. In all cases aL tends to zero.
+
+3. Compatibility test for the ultraviolet and contrast estimates together
+
+The following explicit comparison exhibits the remaining logical
+obstruction even when the quantitative ultraviolet data above and
+the contrast/zero information are used jointly. Tensor either light
+transfer in section 4 of WilsonContrastFisherZerosAndThermalCurvature
+with a z-independent Gaussian lattice sector and, optionally, the
+independent SU(2) plaquettes of its section 5. In the Gaussian sector
+take independent real massive nearest-neighbor lattice fields A_mu for
+four edge directions and three colors, of lattice mass mu=1/b, and
+observe B=dA. The positive Gaussian transfer is a product of spatial
+Fourier oscillators. Its normalized time step in mode k has eigenratio
+exp[-2 asinh(sqrt(W_k+mu^2)/2)]<=exp(-c/b), by the Gaussian
+oscillator formula in ThreeCoverThermalCurvatureAndSourceDifferenceBands,
+section 7. Thus for j>=n=N the additional log Perron-normalized
+trace is <=C N^3 exp(-c n/b), uniformly on all three covers, and
+the real fast-end estimate survives. Any field-independent Perron
+factor cancels in the three-cover combination.
+
+In infinite lattice volume the symbol for the observed Gaussian
+curvature is the Maxwell projection multiplied by D/(D+mu^2),
+D=sum_(i=1)^4(2-2cos k_i). The covariance error of any two elementary
+faces is uniformly <= integral mu^2/(D+mu^2) dk/(2pi)^4 <= C mu^2
+in four dimensions. Finite torus wrapping adds only a polynomial in
+b times exp(-cN/b) for displacements bounded by O(R): shift one
+momentum coordinate by +/-i c mu in the massive rational covariance
+symbol, choosing the coordinate of maximal displacement for each
+Fourier coefficient. For c small the real part of the denominator
+stays >=mu^2/2, and the numerator is bounded. Sum these massive
+coefficients at the periodic images. Therefore a characteristic
+test with sum of absolute coefficients A has error O(A^2 b^(-2))
+from infinite Maxwell at these stencils. This pays the quantitative
+Ward comparison needed by (2b) with room to spare.
+
+The scalar trace factor of the Gaussian sector has no dependence
+on z, so it leaves every signed contrast divisor unchanged. Its
+lowest physical excitation is of order 1/(a b) and diverges. At
+fixed physical P it contributes zero to the limiting curvature.
+The light sectors still give either b_0(Pm) or sum_j b_0(P/j) from
+section 4 of the contrast note, with b_0 the two-level curvature
+function there. Hence the quantitative local Maxwell comparison,
+the fast-end estimate, extensive contact variance and pinching
+Fisher zeros can all hold in the SAME positive comparison models
+while the infrared behaviors differ. The Gaussian fields lack the
+nonlinear shared-link Wilson equations; these comparisons do not
+settle the physical Wilson spectrum.
+
+4. How much taking absolute values costs in the fast eight-mask action
+
+Use the diluted Wilson endpoint of SpatialPlaquettePartitionAndWilsonThermalCurvature,
+section 3, and Perron-normalize its transfer. After the ground-state
+transform write its symmetric transition density K_l at l steps with
+respect to its stationary probability. Consider the pointwise modulus
+of the signed antisymmetric two-copy kernel on ordered pairs,
+
+ A_l(x,y)=|K_l(x1,y1)K_l(x2,y2)-K_l(x1,y2)K_l(x2,y1)|/2.
+
+Its spectral radius is <=1 by the row sum bound, symmetry and Schur's
+test, or domination by the average of the two positive transitions.
+The signed operator before taking modulus has norm equal to the
+largest excited normalized eigenratio to the power l, by the exterior
+square formula. At this diluted endpoint there are explicit bounds
+on the time for the modulus to become small.
+
+Write rho=I_2(beta)/I_1(beta). For the three mask anchors 000,010,101
+(in xy,yz,zx respectively), all four edges of the xy plaquette
+anchored at any (even,even,odd) coordinate are singleton groups.
+Indeed xy-selected edges have z even, the yz-selected y-edges have
+y odd and the zx-selected x-edges have x odd. These N^3/8 plaquettes
+are pairwise edge-disjoint. In temporal gauge their stationary
+singleton laws are independent Haar link chains with central Wilson
+increment density. The ground vector is a product over groups and
+invariant under site gauge transformations. The extra site projection
+does not change expectations of the joint gauge-invariant plaquette
+readouts at the two times: the endpoint gauge change leaves each
+trace invariant and commutes with the transfer at intermediate steps.
+
+For one singleton square write u=Re U_p at the near slice, v at the
+far slice. Since the defining representation has scalar increment
+mean rho on each of the four edges and their inverses, E(v|near)
+=rho^(4l) u. With Haar u, E u=0 and E u^2=1/4. On two copies the
+statistic (u1-u2)(v1-v2) has range [-4,4]; its matched and swapped
+means differ by rho^(4l). Hence the one-square TV distance is at
+least rho^(4l)/8, so its affinity is <=sqrt(1-rho^(8l)/64).
+By independence the affinity bound multiplies over N^3/8 squares,
+and measuring only these squares increases affinity.
+
+The constant unit trial vector for A_l has Rayleigh quotient equal
+to the full matched/swapped TV. Since 1-TV<=affinity this proves
+
+    1-spr(A_l) <= [1-rho^(8l)/64]^(N^3/16)
+                <= exp(-N^3 rho^(8l)/1024).                         (3)
+
+On the matched weak-coupling trajectory -beta log rho ->3/2; this
+also follows from the tilted Haar coordinate y in section 5 of
+WilsonContrastFisherZerosAndThermalCurvature since rho=E Re U.
+Consequently spr(A_l)->1 for l<=c beta log N, for every c<1/4.
+At l of order beta the signed operator can already have norm bounded
+away from one by the masked transfer gap. The singleton plaquette
+u is also an actual centered eigenfunction with ratio rho^4, since
+the transition conditional expectation above holds for every near
+slice. Thus the signed relaxation time is of order beta.
+
+For the reverse bound let 1=lambda_0>lambda_1>=... be normalized
+transfer eigenvalues including multiplicities. Taking the pointwise
+modulus preserves the Hilbert-Schmidt norm, so
+
+   ||A_l||^2 <= ||A_l||_HS^2 = sum_(i<j) lambda_i^(2l)lambda_j^(2l)
+                     <= ((Tr T_norm^(2l))^2-1)/2.
+
+The endpoint trace estimate in section 1 of the spatial plaquette
+note now gives ||A_l||<=N^(-D) for every fixed D>0 when
+l>=C_D(1+beta)log N and beta is comparable to log N. The modulus
+therefore requires order beta log N steps to recover contraction in
+this comparison action, with a logarithmic volume penalty. Section
+1 dealt with the actual finite-period homogeneous law. The present
+two-sided scale is for the stationary diluted law; physical-scale
+cancellation for the homogeneous transfer remains open.
+
+Finite diagnostics are in scripts/probe_yang_mills_matched_swapped_slabs.py.
+TwoCutThermalAffinity.lean verifies the finite-kernel four-cycle
+inequality underlying (2a). The Wilson field estimates and all limit
+passages here are analytical.

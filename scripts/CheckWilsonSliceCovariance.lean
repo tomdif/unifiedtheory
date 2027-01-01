@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonSliceCovariance
+
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.independent_pairs
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.split_value
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.rare_marginal_cost
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.tilted_rank_one
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.two_lift_terms
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.conditional_cost
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.posterior_product
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.absorb_pair_information
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.two_prices
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.six_edge_gain
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.eighth_order
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.endpoint_transfer
+#print axioms UnifiedTheory.Audit.WilsonSliceCovariance.three_directions

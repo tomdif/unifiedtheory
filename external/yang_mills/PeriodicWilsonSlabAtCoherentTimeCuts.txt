@@ -1,0 +1,348 @@
+The full spatially periodic Wilson slab between coherent time cuts
+19 November 2026. Analytical finite-lattice result. Physical gap open.
+
+This removes every spatial wall and every temporal-link constraint from
+the matrix-kernel calculation in CoherentBoundaryMatrixKernelInWilsonTheory.txt.
+In a single slab only its two time cuts are prescribed. All bulk
+plaquettes, spatial winding configurations and relative gauge rotations
+are integrated with their original Wilson weights.
+
+1. Statement
+
+Let b be the coefficient of 1-Re U_p for unit quaternion links. Set
+R=floor(b^(1/1000)), e=b^(-1/3), B=log b. Use periodic space of side R,
+a time interval of R ticks, and half weights for spatial plaquettes on
+its two cuts. Denote by Z(y,z) the exact Wilson transfer kernel between
+the spatially constant links exp(e y_i/R) and exp(e z_i/R), i=1,2,3.
+Here y,z in R^9 are triples of imaginary quaternions. Put
+ Q(y)=sum_(i<j) |y_i cross y_j|^2. For |y|,|z|<=B and normalized Haar dh,
+
+ Z(y,z)/Z(0,0) =
+  exp[-2e Q(y)] int_SU(2) exp[-|y-Ad_h z|^2/(2e)] dh * (1+o(e))
+                 + O(exp(-c b^0.018)).                            (1)
+
+The multiplicative error is uniform; the additive term matters for
+endpoint orbits far apart. Ad acts on the three vectors simultaneously.
+No partition function of independent spatial cells is substituted here.
+The temporal gauge produces the average in (1); keeping h=1 would
+give the wrong kernel, even between two gauge-equivalent cuts.
+
+2. Gauge fixing and the cutoff in relative orientation
+
+Remove the vertical links in the open bulk successively by Haar changes
+at interior sites. The last vertical transport is a site field on the
+top cut, integrated in product Haar. Write it k_x h with k_0=1 and
+h Haar at a chosen spatial origin. All other k_x have product Haar
+at fixed h. Thus the top spatial links in temporal gauge are
+k_x C_i k_(x+i)^(-1), C_i=exp(e (Ad_h z)_i/R); the bottom links are
+B_i=exp(e y_i/R). Write delta=Ad_h z-y and D=|delta|.
+
+The based winding lines in direction i at the two cuts are exp(e y_i)
+and exp(e (Ad_h z)_i). A cylinder of R^2 temporal plaquettes connects
+them. The angle between the products is at most C R sqrt(S) by
+unitary telescoping and Cauchy--Schwarz, with S the FULL weighted price.
+Since e B tends to zero, the local inverse exponential is uniformly
+Lipschitz. Hence b S>=c D^2/(e R^2), using the largest component.
+For D>sqrt(e) b^0.01, even the entire compact integral at fixed h
+is <=exp(-c b^0.018). The flat integral is >=exp(-C R^4 log b):
+put all bulk spatial links and all site variables k_x in individual
+b^(-1/2) balls at identity. This lower bound can be absorbed by
+decreasing c. The corresponding part of the reference integral in
+(1) is also exponentially small. Only the sharper relative estimate
+on D<=sqrt(e) b^0.01 remains.
+
+3. Local variables and tails at fixed h in that range
+
+Interpolate w_i(t)=y_i+(t/R)delta_i, P_i(t)=exp(e w_i(t)/R).
+Write each interior spatial link as exp(X_(t,x,i)/sqrt(b)) P_i(t)
+and each k_x as exp(W_x/sqrt(b)), with W_0=0. Let v=(X,W). The
+flat variations have X(0)=0 and at the top the link variation is
+W_x-W_(x+i). Denote the signed plaquette sum for this array by J_0 v,
+and Q_0=J_0^* w J_0, where w includes the half boundary weights.
+The matrix is positive definite, acts identically in the three colors,
+has size O(R^4), and ||Q_0^(-1)||<=C R^8. In fact along vertical
+lines partial sums give ||X||<=C R ||J_0 v||_w and the top spatial
+gradient of W is controlled by C sqrt(R)||J_0 v||_w. With W_0=0,
+a length O(R) path bound then controls W. These estimates permit
+the stated, looser R^8 inverse bound.
+
+Truncate at |v|<=b^(1/32). Here is an explicit compact tail check.
+At any time the angle from a spatial link to its bottom link is at
+most C R sqrt(S), by temporal ribbons in temporal gauge. This bounds
+the angle to P_i(t) by C R sqrt(S)+C e D/R. At the top,
+dist(k_(x+i),B_i^(-1) k_x C_i)<=C R sqrt(S).
+Iterate this along a path of at most 3R steps from 0. Left and right
+multiplication preserve distance and dist(B_i,C_i)<=C e D/R. Thus
+ angle(k_x)<= C R^2 sqrt(S)+C e D. After summing over all links and
+sites, this gives |v|<=C R^4 sqrt(b S)+C R^2 D/sqrt(e).
+The last term is O(R^2 b^0.01)=o(b^(1/32)). The discarded integral
+is <=exp(-c b^(1/16) R^(-8)). On this orientation range direct
+b^(-1/2) perturbations around the interpolation give a lower bound
+exp(-C[R^4 log b+b^0.02+B^c]) for the integral: the background
+bS is O(b^0.02+B^c) and a bounded perturbation per link adds
+O(R^4) by the squared triangle inequality. Here and below B^c
+denotes a fixed log power. The discarded relative error is therefore
+smaller than any inverse power of b.
+
+4. The fluctuation integral and its determinant
+
+For each plaquette, move all unperturbed group factors to the right.
+Its word becomes a product of at most eight exp(u_l/sqrt(b)), followed
+by the background plaquette P^0_p=(p_0,p). Each u_l is a signed,
+rotated copy of one X or W. The rotations are products of adjoints
+of boundedly many background links and differ from I by O(sigma),
+sigma=C e B/R. In the flat case their sum is exactly (J_0 v)_p.
+Write Jv=sum_l u_l on each face. The quaternion product gives
+
+ b S(v)= b S(0) + L(v) + (1/2)<v,Q v>
+                       + O(b^(-1/2) |v|^3),                       (2)
+ L(v)= sqrt(b) sum_p w_p p dot (Jv)_p,
+ (1/2)<v,Q v> =
+   sum_p w_p [(p_0/2)|(Jv)_p|^2 +
+                            p dot sum_(l<m)(u_l cross u_m)] .
+
+The formula also covers a top face where site perturbations cancel
+inside the conjugated plaquette. The remainder is independent of
+dimension by bounded incidence. The Haar log Jacobian changes by
+O(|v|^2/b) after removing its constant. Together these errors are
+O(b^(-13/32)) throughout the truncated ball.
+
+Here the first-order change of the fluctuation determinant vanishes.
+To see this directly let a Gaussian v have covariance Q_0^(-1).
+Each covariance block between two variable sites or edges is a
+scalar times I_3. Write each rotation of u_l as I+K_l+O(sigma^2)
+with K_l skew-symmetric. The first change in |Jv|^2 pairs a flat
+variable with K_l applied to another and has mean proportional to
+tr K_l=0. The flat cross-product in the second term of (2) also has
+mean zero for every pair; the rotations there change it by O(sigma)
+and |p|<=C sigma. Finally |1-p_0|<=C sigma^2. Equivalently Q-Q_0
+is the sum of a matrix with zero Gaussian trace and a remainder of
+operator norm O(sigma^2). Bounded incidence gives ||Q-Q_0||<=C sigma.
+Putting D_0=Q_0^(-1/2)(Q-Q_0)Q_0^(-1/2) and expanding the finite
+matrix log at I now gives
+
+  |log det Q - log det Q_0| <= C R^20 sigma^2 = o(e).             (3)
+
+Indeed ||D_0||<=C R^8 sigma=o(1); the absolute trace of its nonlinear
+log remainder is <= C R^4 ||D_0||^2. This cancellation is needed
+for composing R-tick kernels over order e^(-1) steps.
+
+The linear source L in (2) is also small here. A constant array in
+each oriented face plane is orthogonal to J_0 v: spatial differences
+sum to zero by periodicity, and the electric temporal sum is the
+spatial sum of the top gradient W_x-W_(x+i), which vanishes. The
+spatial cut weights are constant across each spatial slice. In the
+weighted face norm sqrt(b) p is within C e b^0.01 B^c of the
+orientation-wise constants sqrt(e)[y_i,y_j]/R^2 (spatial) and
+delta_i/(sqrt(e) R^2) (electric, up to the face orientation).
+For spatial faces this follows by expanding the group commutator:
+changing y to w(t) costs O(sqrt(e) B D) in summed norm. For time
+faces the two exponents differ by e delta_i/R^2 and their relative
+group logarithm has an error bounded by C sigma times this difference.
+Replacing quaternion logs by their imaginary parts costs a further
+factor O(sigma^2) in either case. Also ||J-J_0||<=C sigma and the
+scaled face norm itself is O(b^0.01+B^c). These facts give
+
+ ||L|| <= C e b^0.01 B^c,
+ <L,Q^(-1)L> <= C R^8 e^2 b^0.02 B^c = o(e).                    (4)
+
+In particular the shift of the Gaussian center, at most
+C R^8 e b^0.01 B^c, is o(1). Since Q>=Q_0/2 and dim Q=O(R^4),
+its tail at b^(1/32) is superpolynomially small. For example apply
+the Gaussian squared-norm exponential moment after whitening.
+Completing the square in (2), including the flat denominator with
+the identical measure constants, now costs a uniform relative 1+o(e).
+
+5. Classical interpolation and composition
+
+The full background price is particularly simple in temporal gauge.
+The spatial commutator identity gives 2e Q(y)+O(e B^c D+e^3 B^c).
+The electric price is the squared quaternion chord divided by two
+for successive links in each direction, giving D^2/(2e) with
+absolute error O((D^2/e) sigma^2). The spatial face weights have
+sum R^4 per orientation, including the two half cuts. Each error
+is o(e) on D<=sqrt(e) b^0.01. Parts 2--4 prove (1).
+
+For a direct positive-volume consequence fix t>0, K=floor(t/e),
+and compose K such slabs on the SAME spatial torus. Fix coherent
+outer endpoints y,z. At each of the K-1 intermediate cuts, use
+three anchor links to read y_j=(R/e) log U_anchor in R^9; require
+|y_j|<=B and all other spatial links on that cut within angular
+distance b^(-2) of exp(e y_(j,i)/R). No condition is imposed at
+any other time or on any temporal link. Write W(t;y,z) for this
+positive-volume restricted Wilson integral. The condition can also
+be Haar averaged over independent spatial gauge changes on the
+intermediate cuts, producing a gauge-invariant weight in [0,1]
+with exactly the same integral. Only O(1/R) of times are sampled.
+
+There are endpoint-independent scalars c_b(t)>0 such that
+
+ W(t;y,z)/c_b(t) --> int_SU(2) (exp[-t H])(y,Ad_h z) dh,
+ H=-(1/2) Delta_(R^9)+2 Q.                                       (5)
+
+To verify normalization, varying all cut links within these balls
+changes total log weight by <=C K b R^3 b^(-2)=o(1), also after
+integrating the bulk. Ball Haar volumes are independent of centers.
+The anchor Jacobian differs from its zero value by exp(O((eB/R)^2))
+per cut. Absorb all constant factors including Z(0,0)^K and the
+normalizers of K Gaussian densities into c_b(t). In the scaled
+kernel, split off the positive orientation integral with
+D>sqrt(e)b^0.01. Its sup norm, for either kernel, is bounded by
+E_b=(2 pi e)^(-9/2) exp(-c b^0.018). The two near parts compare
+multiplicatively with error 1+o(e). The reference full kernel
+e^(-2eQ(y)) int dh p_e(y,Ad_h z), with p_e the usual Gaussian
+density, has row and column masses <=1. Over |y|, |z|<=B the full
+Wilson scaled kernel thus has both masses <=1+o(e)+C B^9 E_b.
+In a K-fold product the terms with at least one discarded far part
+are bounded pointwise by K E_b(1+o(e)+C B^9 E_b)^(K-1) by telescoping,
+using row masses on its left and column masses on its right.
+Multiplying the near comparisons incurs total relative error 1+o(1).
+The reference product is bounded by the free group-averaged heat
+kernel at time Ke. Rotations commute with the Gaussian, Q and the
+ball cutoff. Their averages therefore combine into a single Haar
+rotation of the final endpoint. Brownian bridge tightness removes
+the radius B cutoff; dominated convergence of the bounded
+Feynman--Kac weight gives (5).
+
+6. Relevance of the restriction
+
+Every bulk degree of freedom is integrated in (1). In (5) the
+intermediate coherent cuts are still an insertion in the full
+transfer. On each such cut every spatial plaquette has angle
+<=C(e^2 B^2/R^2+b^(-2)). On a fixed positive fraction of the R^3
+spatial plaquettes choose a distinguished link with no two such links
+on one face. Conditional on the remaining links their Haar densities
+are independent and each is <=C(1+b)^(3/2), by the cap bound of
+CoherentBoundaryMatrixKernelInWilsonTheory.txt, part 6. Selected cuts
+are R ticks apart. Even the gauge-saturated event has probability
+at most [C b^(-1/2) B^6/R^6]^(c(K-1)R^3) uniformly conditional on
+any two endpoint slices. These discarded cuts cannot be restored
+by a bounded relative perturbation argument from (5).
+
+There is also a direct single-cut conclusion for every actual
+low-energy state on an ambient spatial torus of side N>=R+2.
+It avoids dividing by the probability of observing the coherent
+cut. Take n>=cR^3 separated 23-plaquettes of an R-cube on a single
+central cut, with distinguished direction-2 edges separated as above.
+Let A_s be the event that at least a fraction s of those plaquettes
+have angle <=C(e^2 B^2/R^2+b^(-2)). Given the two neighboring time
+cuts and all remaining links, the n tests are independent, each of
+success probability <=p=C' b^(-1/2) B^6/R^6. Equivalently this
+conditioning leaves just the n distinguished links unobserved.
+The binomial exponential moment and Chernoff optimization yield
+ Pr(A_s | neighboring cuts) <= p_s=exp[-n D_Ber(s||p)] for p<s<=1.
+Here D_Ber is binary relative entropy with its continuous endpoint value.
+
+Let M be the Perron-normalized physical transfer, H=-log(M)/a,
+and P_E its spectral projection for physical energies in [0,E].
+Since the two-tick Wilson kernel is positive and A_s lives at the
+middle cut, pointwise kernel domination gives
+ ||M 1_(A_s) M|| <= p_s ||M^2|| = p_s.
+This operator comparison is a norm statement: bound its absolute
+matrix element by p_s times the M^2 form on absolute endpoint vectors.
+For a unit vector psi in Ran P_E, M^(-1) psi exists with norm <=exp(aE).
+Therefore
+
+       int_(A_s) |psi|^2 d(pi) <= exp(2aE) exp[-n D_Ber(s||p)].   (6)
+
+This holds for nonlocal signed states without any L-infinity control.
+In particular even the gauge-saturated oscillator cuts have vanishing
+overlap with EVERY bounded-physical-energy state on growing tori,
+because they require s=1. This distinguishes a gap in the restricted
+matrix dynamics from a lower spectral bound in the homogeneous theory.
+
+One can also discard such exceptionally flat regions at the cost
+needed over a FIXED PHYSICAL time. Tile or cover the ambient torus
+by boxes of side comparable to ceil(b^(1/3)), with at most C N^3
+boxes. On each cut test n>=c b separated plaquettes in every box
+at the same angle threshold, and forbid any box in which at least
+half pass. Write C_bad for the union at one cut. The preceding
+conditional bound and the union bound give
+ ||M 1_(C_bad) M|| <= C N^3 exp(-c b log b).
+For a k-step propagation let T_rough be its true Wilson path kernel
+with this condition imposed at every strictly interior cut. The
+pointwise kernel difference from M^k is nonnegative and is bounded
+by the sum of the k-1 kernels marked bad at one prescribed cut.
+Positivity, the two-tick norm bound and ||M||=1 yield
+
+ ||M^k - T_rough|| <= (k-1) C N^3 exp(-c b log b).               (7)
+
+For log N=O(b), log(1/a)=O(b) and k<=t/a with fixed physical t,
+the error is o(a^j) at every fixed j. This is a cutoff-uniform
+operator comparison for the original transfer, including centered
+endpoint vectors. It localizes the remaining problem to paths that
+are microscopically rough on every tested cut. It does not by itself
+bound the centered norm of T_rough, nor require temporal independence
+between the tested cuts.
+
+The same operator comparison can require actual noncommutativity in
+each box. Use the separated spatial pairs with private edges from
+RedundantCurvatureFrameAndPhysicalSourceCost.txt, part 2. For each
+transported pair set X=sqrt(b) Im U, Y=sqrt(b) Im V and
+ v=|X cross Y|/sqrt(|X|^2+|Y|^2), continuously zero at the origin.
+Uniformly conditional on the nonprivate links, Pr(v<u)<=C u^2
+for 0<u<=1, and the private pairs are independent. This uses the
+transverse small-ball estimate for the original six-staple SU(2)
+law. Choose a fixed u>0 with C u^2<=1/8, and boxes of side
+comparable to ceil((b log b)^(1/3)) so each contains n>=c b log b
+disjoint pairs. By the binomial bound the chance that fewer than
+half the pairs have v>=u is <=exp(-c' n), uniformly even conditional
+on the neighboring time cuts. On a successful pair, since
+sqrt(|X|^2+|Y|^2)>=2v, its genuine quaternion commutator obeys
+ b^2(1-Re(U V U^(-1) V^(-1)))=2|X cross Y|^2>=8u^4.
+Add all unsuccessful-box events to C_bad. The bound (7) still holds
+with different constants. Thus on the retained paths at least half
+of the TESTED pairs per box at each interior tick carry non-Abelian
+curvature at the thermal scale. This uses a new physical-time operator
+comparison with the existing single-pair small-ball input.
+
+For clarity let P be the orthogonal complement of the ORIGINAL
+vacuum and Delta_(b,N)=inf spec(H restricted to Ran P). Then exactly
+ | ||P T_rough P|| - exp(-a k Delta_(b,N)) | <= RHS of (7).
+This uses the spectral theorem on P and ||P||<=1. A uniform strict
+contraction of this rough, noncommuting kernel after vacuum subtraction
+at one fixed physical time would suffice. The estimates bound the cost
+of imposing its local conditions while leaving precisely that
+contraction unresolved.
+
+One can test a prospective pointwise proof of that contraction on
+actual SU(2) fields. Choose the separated test stencils on a regular
+grid. Use the first plaquette in each tested pair for the small-angle
+test in the smaller boxes; their positive packing density is enough
+for all preceding estimates. Leave a fixed-width seam around x_1=0
+and a fixed-width neighborhood of one straight winding line along
+direction 1 entirely at identity. Away from these neighborhoods set
+all links to identity except the private edges of each tested pair,
+choosing those two edges so its two based plaquettes are
+exp(c i/sqrt(b)) and exp(c j/sqrt(b)), with fixed c>2u. Stencils
+are disjoint, connectors avoid their private edges and, if necessary,
+one inverts a chosen edge to account for face orientation. Each such
+pair passes both tests for all sufficiently large b. The seam and
+line remove at most O(1/L) of the grid in any tested box of side L.
+Thus all boxes pass, including boxes through the seam.
+
+Multiply every direction-1 link crossing this seam once by an
+arbitrary common h in SU(2). In every spatial plaquette meeting a
+modified link the two transverse links are identity and the two
+modifications cancel. Every spatial plaquette and all test values
+are unchanged. Yet the adjoint trace of the reserved winding line
+is Tr Ad(h), which varies continuously, is gauge invariant, and
+is insensitive to electric center sign. Repeating the cut in time
+preserves this exact flat direction in the static Wilson price.
+If h varies between ticks with temporal links fixed to one, the
+additional time-face price is exactly
+   b N^2 sum_t (1-Re(h_t h_(t+1)^(-1))).
+This example survives the non-Abelian density test in every box.
+It excludes a uniform pointwise restoring potential on the retained
+set for that neutral winding observable. Its relative measure in
+a physical low-energy state has not been bounded from below, so
+the example gives no gapless excitation of the quantum theory.
+
+The subgroup average projects the matrix oscillator onto simultaneous
+color singlets. Its positive excitation gap describes this conditional
+small-volume kernel. The oscillator time t corresponds to physical
+time a R floor(t b^(1/3)); the spatial size here is aR. Neither is a
+fixed physical scale on the logarithmic trajectory. To infer a physical
+mass gap one needs uniform decay through the rough intermediate cuts
+and through growing spatial volume, with vacuum subtraction. No such
+decay or continuum construction is obtained in this calculation.

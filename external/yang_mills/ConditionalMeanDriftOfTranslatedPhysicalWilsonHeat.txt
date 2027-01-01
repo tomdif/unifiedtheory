@@ -1,0 +1,403 @@
+Conditional mean drift across space and the actual late Wilson heat loss
+19 November 2026
+
+1. What a common record can account for
+
+At a finite spatial regulator use the stationary center-neutral homogeneous
+Wilson transfer P=exp(-aH), vacuum marginal pi and a centered cut source F.
+A compact earlier half-path may also be used when its prepared cut
+amplitude is identified. Write g_s=exp(-sH/2)F and
+G(s,x)=<g_s,U(x)g_s>, with U(x) spatial translation. Set h=na, n>=1.
+For a spatial translation x put
+
+   d_x = [g_s(U(x)X_0)-g_s(U(x)X_n)] / sqrt(2 D),
+   D = G(s,0)-G(s+h,0)>0.                                        (1)
+
+We also write G(s+h,x)=<g_s,exp(-hH)U(x)g_s>. Stationarity, reversibility
+and space-time translation symmetry give an exact covariance matrix for
+any M specified translates:
+
+    A_xy=<d_x,d_y>=[G(s,y-x)-G(s+h,y-x)]/D,     A_xx=1.         (2)
+
+This uses the original signed heat at its own positive reference time.
+For complex sources use the complex Hilbert inner product; the real
+symmetries below hold for the scalar source in section 2.
+
+Let Q be projection onto any common r-dimensional subspace of centered
+path L2. The measurements spanning it may involve any number of
+successive cuts and arbitrary nonlinear functions of all or part of the
+slab, including data outside it. If the eigenvalues of A decrease, then
+
+     (1/M) sum_x ||Q d_x||^2 <= (1/M) sum_(j<=r) lambda_j(A).     (3)
+
+Indeed the operator B with columns d_x has B*B=A. The sum on the left,
+before division by M, is Tr(QBB*), at most the sum of the r largest
+eigenvalues. In particular for a common record Y with at most K outcomes
+use Q=conditional expectation onto its centered L2 and r<=K-1.
+Half the squared conditional mean drift for translate x, divided by D,
+is exactly ||Q d_x||^2. The complement is exactly the fraction
+E Var(g_s(U(x)X_0)-g_s(U(x)X_n)|Y)/(2D). The latter includes the
+conditional endpoint covariance with its sign. Knowledge of that
+variance alone supplies no lower bound on D.
+
+At each finite Wilson regulator, with M independently sampled copies of
+this same stationary path in place of translates, A is exactly I_M.
+Thus no common K-outcome record can account on average for a fraction
+of the true loss greater than (K-1)/M. This holds for every F, s and
+positive h using the actual normalized heat. A random experiment whose
+choice of readout is made independently of the paths may be conditioned
+on that choice first.
+
+2. An integrable spatial profile for the loss of a physical scalar
+
+For the centered scalar stress trace of the reconstructed pure phase,
+use its positive mass-shell representation at separated Euclidean
+arguments, as in LocalEnergyTraceSumRuleAtLatePhysicalTime.txt, section 1.
+More generally this calculation applies to any calibrated scalar with
+that representation. A shell of mass m contributes
+
+ C_m(s,x)= m K_1(m r)/(4 pi^2 r),         r=sqrt(s^2+|x|^2),
+ J_m(s,x)=-partial_s C_m(s,x)=s m^2 K_2(mr)/(4 pi^2 r^2).       (4)
+
+For m=0 use C_0=1/(4 pi^2 r^2) and J_0=s/(2 pi^2 r^4).
+The derivative identity for z^2 K_2(z) gives its derivative
+-z^2 K_1(z)<0. Hence for r_2>=r_1 at the same positive time s,
+
+                 J_m(s,r_2)/J_m(s,r_1) <= (r_1/r_2)^4,           (5)
+
+writing the second argument as the four-dimensional radius in this
+formula. This includes the null shell. Thus the positive spatial
+profile of the TIME DIFFERENCE G(s,x)-G(s+h,x), for a point insertion
+with positive heat, divided by D, is at most
+(1+|x|^2/(s+h)^2)^(-2): integrate (5) at times u in [s,s+h]
+and against the positive mass measure. The bound is sharp on the
+null shell as h tends to zero. Vacuum constants cancel. No strictly
+positive threshold or regular density of invariant masses is assumed.
+
+One can fix a smooth, nonnegative, nonzero real source test phi once.
+Place its Euclidean preparation at positive distance, with t in [d,D_0]
+and |y|<=R. Its reflected two-source kernel integrates
+C_m(s+t+t',x+y-y') against phi(t,y)phi(t',y') and the mass measure.
+In the time-increment Gram replace C_m by an integral of J_m over
+u=s+t+t'+v, 0<=v<=h. Coincident points do not occur. Positivity
+permits this integration without a uniform bound over m at zero.
+For |x|>=4R, the off-diagonal radius dominates the on-diagonal one.
+For the same u,y,y', (5) bounds the ratio by
+
+             [(u^2+4 R^2)/(u^2+(|x|-2R)^2)]^2.                  (6)
+
+This proves the desired bound AFTER normalization by the actual smeared
+D, including when D/G(s,0) is very small. For a cubic grid x=ell k,
+k in Z^3, take ell>=s+h+2D_0+4R, or any larger spacing. Then (6)
+is at most 16/|k|^4 for k!=0. Consequently the spectral norm of any
+finite translation Gram is at most
+
+                  C_3=1+16 sum_(k!=0 in Z^3) |k|^(-4) < infinity. (7)
+
+This follows by the absolute row sum and holds for any subset of the
+grid. For the point source the smaller constant
+sum_(k in Z^3)(1+|k|^2)^(-2) applies. It is the extra power of spatial
+decay from using a true time increment that yields a summable kernel
+in three dimensions. The unsubtracted massless scalar kernel decreases
+only as |x|^(-2).
+
+3. Consequence and limit order
+
+For these physical spatial translates, (3) and (7) bound the fraction
+of actual loss explained by the conditional mean drifts of any common
+K-outcome record by C_3(K-1)/M on average. Thus a finite register
+containing information from several times can explain an order-one
+share for at most O(K) separated copies of the source. This conclusion
+is relative to G(s,0)-G(s+h,0), even at arbitrarily late s; the rate
+itself may tend to zero. A register common to M copies can also be a
+continuous measurement if the drift predictors under consideration
+span only r dimensions, with r in place of K-1.
+
+At finite lattice spacing (3) is unconditional. For the spatial result
+from a sequence of stationary Wilson regulators, identify the indicated
+scalar's prepared translated cut Grams with the physical scalar Grams.
+For each finite s,h,M fix the array in physical space, approximate its
+translations by lattice ones, and take the required mesh and volume
+limits first. Since the true limiting D for the nonzero centered scalar
+is positive at each fixed s,h, the normalized finite matrix converges
+whenever these finitely many unnormalized entries converge. Apply (3)
+BEFORE passing to this limit. No convergence or locality of the
+record itself is required. One may then increase M and s in any order
+in the limiting bound, enlarging the spatial region as required by
+ell>=s+h+2D_0+4R. A growing simultaneous mesh array or an unselected
+finite-period two-boundary preparation needs its own Gram calibration.
+In the infinite-volume continuum, (7) itself is a statement about
+the calibrated Schwinger functions with no classical cut model presumed.
+
+The result excludes a positive heat-loss proof relying only on
+low-rank COMMON drifts for all these translates. An unrestricted
+continuous record, separate records adapted to every translate, or
+an estimate on the fluctuations conditional on the record can evade
+the dimension bound. Controlling the surviving conditional covariance
+in the original Wilson theory at a rate uniform in late physical time
+remains open. The scalar result concerns its channel, not a demonstrated
+spectrally total neutral field family.
+
+4. Complete histories of spatially invariant observations
+
+There is a stronger conclusion when spatial translations leave every
+record VALUE unchanged. Examples on the periodic lattice include the
+full count of a plaquette threshold over all sites, any joint history
+of these counts, and the spatial sum of a local action at each time.
+The record may consist of arbitrarily many real numbers. It can cover
+the entire two-sided stationary time history. No finite-rank or low
+entropy assumption on this record enters the following argument.
+
+In the translation-invariant path law, Q_Y d_x is exactly the SAME
+random variable for all x, by testing against bounded functions of Y
+and translating. Therefore
+
+     ||Q_Y d_0||^2 = ||Q_Y (sum_x d_x / M)||^2
+                    <= M^(-2) sum_(x,y) A_xy <= C_3/M.           (8)
+
+This holds on the true finite torus with its actual Gram in the middle
+expression. The last estimate uses (7) in the ordered physical limit
+of section 3. It also holds if the retained link axes move over time,
+provided each reported value is exactly invariant under the spatial
+translations being used. If the translated predictors instead span a
+space of dimension at most r and their norms coincide by equivariance,
+the right side becomes r C_3/M by (3).
+
+Taking M arbitrarily large at fixed s,h in that order shows that the
+whole history of these global observables can account for zero limiting
+fraction of this local source's time-increment variance. This remains
+a relative statement at each arbitrarily late s, however small D is.
+On a finite torus an explicit remainder is the normalized zero-spatial-
+momentum weight of the increments if one averages over ALL torus sites.
+That identity follows by spatial Fourier projection without any shell
+assumption. A finite-volume state genuinely carrying zero spatial
+momentum need not have small remainder.
+
+For completeness the endpoint prediction of g_s itself has the same
+zero-limit conclusion, with a weaker finite-array rate. Since z K_1(z)
+is decreasing, the TWO powers instead of four in (5) hold for C_m.
+For the fixed smearing above the normalized endpoint Gram at ell k
+is at most 4/|k|^2, k!=0. In a cubic collection of M=L^3 points the
+sum of those entries in one row is at most C L, hence
+
+        ||E[g_s(X_0)|Y]||^2/G(s,0) <= C M^(-2/3).                (9)
+
+Apply this separately at each endpoint. Cauchy-Schwarz shows that
+E Cov(g_s(X_0),g_s(X_n)|Y) differs from the actual heat G(s+h,0)
+by at most C M^(-2/3) G(s,0). Thus for fixed h the full positive heat
+is retained in the conditional covariance in the thermodynamic limit.
+Uniformly for s>=s_0>0, G(s+h,0)/G(s,0)>=G(s_0+h,0)/G(s_0,0)>0
+by spectral log convexity. Equations (8) and (9) therefore concern
+two different denominators, the observed loss and the surviving heat.
+Pointwise spatial invariance of the reported value is essential.
+The full spatially indexed pattern of a local field, or the readings
+in a cone translated to follow each separate source, is not such
+an invariant record.
+
+5. Qualitative elimination throughout a calibrated relativistic sector
+
+For any translation-invariant record the same zero conclusion follows
+without a scalar shell formula, quantitatively unspecified, for every
+fixed calibrated centered physical source with G(s,0)>0 and D>0.
+In a separable relativistic Hilbert space the joint energy-momentum
+spectral projection of {(E,0): E>0} is zero. Otherwise boosts in
+uncountably many different velocities give nonzero projections onto
+pairwise disjoint timelike rays; covariance of the spectral measure
+then gives uncountably many orthogonal unit vectors. In the forward
+cone spatial momentum zero leaves only that ray and the four-origin.
+The increment law in (2) removes the origin by 1-exp(-hE).
+For the endpoint claim subtract the full vacuum subspace of the
+selected phase before beginning.
+
+In the continuum, averaging a spatial translate over a cube [-L,L]^3
+multiplies a momentum vector by product_i sinc(L p_i). The squared
+modulus is bounded by one and tends to zero off spatial momentum
+zero. Dominated convergence sends the norm of this spatial average
+to zero, for the normalized increment Gram as well as for the
+centered endpoint Gram. Equivalently use the spectral measures
+proportional to exp(-sE)(1-exp(-hE))dmu or exp(-sE)dmu. Approximate
+each fixed-cube average in Hilbert norm by a finite convex combination
+of translates using strong continuity. For these FINITELY many
+translations, the actual finite-cutoff variances of the averages
+converge whenever the corresponding finite lists of stationary
+translated heats are calibrated. By exact finite-cutoff spatial
+invariance, the squared norm of the record predictor for any ONE
+translation is bounded by this average's squared norm on every
+regulator. The record may change arbitrarily with the regulator.
+Given any desired relative error one first chooses the finite
+physical array from the continuum Gram, then passes to the mesh and
+thermodynamic limits for that fixed array. This proves the conclusion
+for each s,h, and hence for arbitrarily late s taken subsequently.
+There is no universal rate of dilution across arbitrary sources in
+this argument; (7) supplies one for the specified compact scalar.
+
+In particular globally invariant histories cannot carry the missing
+conditional mean drift for a total family whose actual translated
+cut Grams calibrate in this sense. Its positive-time decay remains
+in the conditional covariance. The assertion uses no ergodic theorem
+for arbitrarily singular cutoff-dependent record functions, no
+convergence of such functions, and no thermal-to-vacuum exchange.
+
+6. One interacting path where zero drift coexists with almost
+perfect conditional correlation
+
+Take the ordinary stationary Wilson law on an even torus of side N,
+V=N^3. Let S translate by N/2 sites in direction 1. Work on the
+physical spatial gauge-orbit space (the center-neutral quotient is
+also allowed). Record only the UNORDERED spatial-translation orbit
+o_i={X_it,S X_it} at each sampled time, with t>=1 a fixed number of
+ticks. This is a record from ONE path. Almost every orbit has size two:
+equality of the two gauge orbits would force two distinguished plaquette
+traces to agree, a nontrivial analytic condition of Haar measure zero.
+Take any measurable representative q_i of each orbit.
+
+Write p_t for the positive true transition density with respect to pi.
+It is invariant under simultaneous S on both cuts. Conditional on
+the orbit sequence, X_it=S^(epsilon_i) q_i, where epsilon_0 is a fair
+bit and all increments epsilon_i+epsilon_(i+1) mod 2 are independent.
+Their respective sign expectations are
+
+ beta_i=[p_t(q_i,q_(i+1))-p_t(q_i,S q_(i+1))]
+          /[p_t(q_i,q_(i+1))+p_t(q_i,S q_(i+1))].                 (10)
+
+Indeed the conditional sign weight is proportional to the product
+of the indicated transition factors. Going from absolute origins to
+epsilon_0 and the increments is bijective and factorizes the weight.
+This holds on every finite stationary time interval. Extending the
+orbit record outside the interval gives the same conditional law of
+its origins and increments, by integrating the extra fair start and
+extra increments; hence it holds with the whole two-sided orbit
+record as well. A periodic time bridge has a closure condition and
+is not being substituted for this chain.
+
+For any real S-odd cut amplitude the conditional mean vanishes
+EXACTLY, even at finite regulator. Provided the amplitude is nonzero
+at both representative orbits, the absolute conditional correlation
+of its two endpoint values is exactly product_i |beta_i|. This is
+also the conditional maximal correlation of the two binary origins.
+
+The absolute correlation can approach one on typical records in a
+genuinely gapped regime. Fix a sufficiently small positive b at
+fixed lattice spacing, as in WilsonTimeDecimationAndGlobalReplica-
+Recognition.txt, section 3. Its two actual homogeneous Wilson inputs
+are (i) a volume-uniform Dobrushin bound on covariances of finite
+products of local readings, summable in their spatial separation,
+and (ii) the positive fixed-t plaquette covariance c_t(0)>=c_(b,t)>0
+uniformly in large V. For (ii), the elementary one-tick cylinder has
+leading connected coefficient b^4/1024 in the half-trace normalization;
+positivity and Jensen give the assertion at each fixed t. Exponential
+temporal clustering here implies a transfer gap uniform in V.
+
+Let F_x be that local neutral plaquette reading, centered. On two
+actual cuts form
+
+ Z=sum_x [F_x(X_0)-F_(x+S)(X_0)] [F_x(X_t)-F_(x+S)(X_t)].
+
+Its mean is 2V[c_t(0)-c_t(S)]>=c V for large N, since c_t(S)
+decays with the spatial separation by (i). Its variance is O_(b,t)(V).
+For this last bound each summand has four uniformly bounded local
+factors in two distant spatial neighborhoods. The Dobrushin
+covariance comparison sums a decaying kernel between individual
+support links, so summing over all displacements costs O(1) per
+summand, including the displacements close to S. No connectedness of
+the four-factor support is required. Shifting exactly one endpoint
+by S negates Z. Thus its sign, computed in the representative
+coordinates, predicts the actual relative origin with error at most
+Pr_original(Z<=0)<=C_(b,t)/V. The optimal error conditional on the
+orbits is (1-|beta_i|)/2. Stationarity and the product bound give
+
+   E[1-product_(i=0)^(j-1) |beta_i|] <= C_(b,t) j/V.             (11)
+
+Choose for instance the S-odd center-neutral source f=F_0-F_S.
+Any positive preparation containing at least one full Wilson tick
+is real analytic on the physical cut and nonzero, by analytic
+smoothing and injectivity of the transfer. Therefore its zero set
+has pi measure zero. Translation symmetry preserves its oddness.
+For every such preparation, including arbitrarily late ones, the
+absolute conditional correlation over jt ticks obeys the SAME (11),
+while its genuine unconditioned normalized heat is at most
+exp(-gamma_b jt) by the true transfer gap in lattice units.
+For j tending to infinity with j=o(V), the first correlation tends
+to one in probability as the second tends to zero. Its conditional
+SIGNED covariance includes the varying sign of the source on the
+representatives and the signs in (10). An absolute per-record
+contraction would lose this cancellation.
+
+This obstruction concerns the stated orbit record in the high-temperature
+Wilson theory; it is not a claim of near-perfect conditional correlations
+for every coarser record or on the fine weak-coupling trajectory.
+
+7. An arbitrary-coupling physical-clock test in a longer transverse box
+
+There is a separate argument covering every b>=1 and arbitrarily large
+finite physical-time separations, with an explicitly different order
+of spatial limits. It works on the ORIGINAL periodic Wilson circle
+including the other arc. Fix the torus N_1 by L by N_3 by T, all sides
+large enough for distinct faces. S now reflects coordinate 1 rather
+than translating it. Select a spatial 13 plaquette such that its
+reflected plaquette is distinct. Let F be its normalized fundamental
+trace minus the corresponding reflected trace. It is real, bounded
+by two, gauge invariant, globally center-neutral, S-odd and supported
+on at most eight links. Choose the two faces disjoint for simplicity.
+They are both on one coordinate-2 plane; denote their translate by z
+planes along axis 2 by F_z.
+
+First fix b,N_1,N_3,T and 1<=d<T. On two actual original time cuts
+construct Z_L=L^(-1) sum_z F_z(X_0) F_z(X_d). Since the true torus
+law is S-invariant, each F has mean zero. Sections 1, 2 and 5 of
+PositiveHeatCostAndRareSheetHistoriesForWilsonLoops.txt, specifically
+(4),(8), imply for a numerical C
+
+    E Z_L = C_T(d) >= exp[-C(1+min(d,T-d)) log(2+b)] > 0.       (12)
+
+Here ||F||_infinity is a fixed nonzero constant, the spin degree is
+1/2 and the number of edges is bounded. Adjusting C absorbs these
+constants. This is a lower bound at the SAME finite T, uniform in L;
+the expectation is never inferred by first replacing it with a
+zero-temperature vacuum.
+
+To control the actual fluctuations, propagate in spatial direction
+2. Each summand is a bounded multiplier B on a single transverse
+cut of the fixed N_1 by N_3 by T transverse torus: the two original
+time coordinates now lie in that cut. Let K_2 be its positive compact
+physical Wilson transfer at b, normalized to Perron eigenvalue one.
+At fixed transverse geometry it is trace class, its positive top
+state is simple and K_2^j converges in trace norm to the Perron
+projection as j tends to infinity. The circle mean converges to
+<B>_2. The circle two-point trace
+Tr(B K_2^j B K_2^(L-j))/Tr K_2^L tends to <B>_2^2 whenever both
+j and L-j grow. The boundedness of B bounds all short-separation
+terms in the covariance sum. It follows that
+
+                Var(Z_L) -> 0 as L -> infinity.                  (13)
+
+No numerical transverse gap is used. In particular (12)-(13) imply
+Pr_original(Z_L<=0)->0. Reflecting only ONE of the two complete
+original cuts reverses Z_L exactly, because S commutes with the
+axis-2 translations. Thus on observing the unordered S-orbit of
+each cut, the sign of the score in any measurable representative
+pair predicts the true relative orientation bit with this vanishing
+error. Revealing additional intermediate S-orbits can only reduce
+its optimum error. Global S symmetry keeps each absolute origin
+fair conditional on the entire orbit record; generic orbits have
+size two. For any such record Y let b_Y be the posterior mean of
+the relative sign. Its conditional HGR for the two hidden origins
+is |b_Y|. Thus E(1-|b_Y|) <= 2 Pr_original(Z_L<=0) -> 0. As in
+section 6, for any real S-odd equilibrium-centered source positively
+prepared through at least one analytic smoothing Wilson tick, its
+nonzero representative values make the ABSOLUTE conditional endpoint
+correlation exactly |b_Y|. This last identity is simply a statement
+about evaluating the two physical cut amplitudes in the actual circle
+law. The circle covariance is not replaced by its vacuum heat.
+
+For a fixed chosen positive physical duration h one may set
+d=round(h/a), T>2d, and choose any b on the fine trajectory. After
+these parameters and N_1,N_3 are fixed, (13) permits taking L as
+large as needed. A diagonal sequence can have both a->0 and error
+tending to zero. Thus a strict per-record absolute contraction,
+uniform over spatial volumes at those physical clocks, fails for
+this observation protocol even at weak coupling. (12) can be tiny
+and (13) gives no transverse rate uniform in the other sizes. In
+particular this diagonal does not assert failure on an isotropic
+fixed-physical-volume mesh limit. It does not give a lower or upper
+mass bound for the unconditioned weak-coupling theory.

@@ -1,0 +1,136 @@
+19 November 2026. Gauge-variant modes in the pinned Wilson box
+
+Use precisely the L^4 rooted-link box, its touching plaquettes, exterior
+pins and positive tent weights in FiniteWilsonBoxTestAtFixedPhysicalSide.txt.
+Let eta be any pins, mu_eta the Wilson probability and H_w its sum of
+weighted one-link heat-bath projections h_e. At every vertex in
+I={1,...,L-1}^4 the complete star is free. Write P_x for averaging a
+full site gauge transformation at x and P_I for their product. There
+are absolute constants c,C>0 such that for b>=1 and all L>=4
+
+ H_w >= c/[L(1+b)] (I-P_I)              for every eta;              (1)
+ inf_eta gap(H_w on range(I-P_I)) <= C/(b L).                       (2)
+
+All spaces and forms are those of the actual pinned Wilson probability.
+No flatness of either the pins or the bulk is imposed in (1).
+The complement in (2) consists of functions orthogonal to all functions
+invariant at the freely gauged vertices. It is nonempty. Equation (2)
+is an infimum and makes no upper bound assertion about each fixed pin.
+
+1. An energy comparison along exact star rotations
+
+Fix a unit imaginary quaternion i, an interior vertex x, and a configuration U.
+A full star transformation by exp(ti) multiplies the four outgoing links
+on the left and the four incoming links on the right by the inverse. It
+preserves both action and Haar. Let v_e be the first derivative at zero
+of the log density when only incident link e is rotated this way. Then
+sum_e v_e=0 exactly. Order the eight links by decreasing v_e, with a
+fixed tie breaker. The sum on every prefix J is nonnegative; otherwise
+every later term is at most the negative average so far.
+
+Write U_J for the configuration with just the links in J rotated by the
+same angle t. A face containing both rotated incident links or neither
+one has unchanged real trace. If it contains exactly one, the trace is
+cos(t) Re U_p + sin(t) times its first derivative. There are at most 24
+faces touching x. Consequently for every prefix and 0<=t<=pi,
+
+ log rho(U_J)-log rho(U)
+  = b(cos(t)-1) sum_(p cut by J) Re U_p + sin(t) sum_(e in J) v_e
+  >= -24b(1-cos(t)).                                                   (3)
+
+Here rho denotes the product-Haar Wilson density with pins eta.
+Rotations at a complete pair cancel inside the trace, so their two
+first derivatives sum to zero for that face. Equation (3) also holds
+when a plaquette contains other fixed links at the boundary.
+
+Choose t<=1/sqrt(12(1+b)); the density of every intermediate is at least
+exp(-1) times its initial density. To bound the difference of a square
+integrable f across a single ordered step, suppose the prefix is J and
+e is next. At U_J and U_(J+e) subtract the SAME one-link conditional
+mean E_e f, which depends only on the other links. The squared step
+is bounded by twice the squared conditional error at each end. On the
+set producing this step, each endpoint map is the restriction of a fixed
+Haar-preserving translation of link variables. By (3), integrating
+under the initial measure costs at most 4 exp(1) <f,h_e f>. There are
+at most 2^7 prefixes for a specified next e. Summing these bounds and
+using Cauchy-Schwarz on the eight steps gives
+
+ ||f(g_x(t)U)-f(U)||² <= 4096 exp(1) sum_(e incident x) <f,h_e f>.       (4)
+
+Dependence of the order on the field is handled by the prefix partition
+before making changes of variables. No differentiability of f is used.
+
+Any element of SU(2) is the n-th power of a transformation on one such
+axis, with n<= (pi sqrt(12)+1)sqrt(1+b). Each complete small star move
+is a measure-preserving isometry in L²(mu_eta). Telescoping therefore
+costs at most n² times the right side of (4) for a full finite rotation.
+Integrate over the site gauge group: the averaged squared difference
+is 2<f,(I-P_x)f>. The site projections commute since gauge actions at
+opposite ends of a link commute. Hence I-P_I<=sum_x (I-P_x). Each edge
+belongs to at most two full stars, and w>=1/L. This proves (1), for
+example with c=[4096 exp(1) (pi sqrt(12)+1)^2]^(-1).
+
+The heat-bath generator itself commutes with each of these gauge
+transformations: pin-preserving single-link isometries take the true
+conditionals to their gauge transforms. Thus the invariant and its
+orthogonal sectors are reducing subspaces, without any off-diagonal
+form estimate. At a fixed physical box side aL -> R, with (1+b)/L ->0,
+the lower bound in (1) exceeds any fixed constant times L^(-2) for
+sufficiently small mesh. The local hypothesis of the translated-box
+gap criterion then only needs the pinned gap on the range of P_I.
+This removes all noninvariant interior tests even for exceptional pins.
+Open paths between anchored boundary vertices can still be invariant
+under these interior gauges. Neither their gap nor the singlet gap
+is bounded below here at the required scale.
+
+2. A matching variational upper on some original pinned exteriors
+
+Choose a boundary-root edge e pointing across the lower face into
+an interior vertex, with other coordinates away from the box corners.
+Then w(e)=1/L. A single quaternion coordinate f=Re U_e has variance
+1/4 and P_I f=0 under every choice of pins, by Haar gauge symmetry
+at its interior endpoint. For an incident plaquette p let U_alt be
+the transport along its other three links with the same ordered
+endpoints as e. Re U_alt is independent of the updated coordinate
+and so is an allowed one-link predictor. Simultaneous gauge averaging
+at the interior endpoint gives
+ E_eta |Re U_e-Re U_alt|² = E_eta |U_e-U_alt|²/4
+                           = E_eta (1-Re U_p)/2.
+All other refreshes have zero form on f. In particular the ratio for f
+is <= (2/L) E_eta (1-Re U_p).
+
+Here is a short way to ensure such a geometry with small mean price
+without assuming any perturbative Ward estimate or continuum limit.
+Consider an ordinary open Wilson hypercube with n sites per side,
+n>=10(L+2), and integrate all its internal links at coupling b.
+Let V,E,P count vertices, edges and plaquettes and let r=E-V+1.
+After fixing a Haar tree, use the product-Haar integral on its r
+remaining links, with weight exp(-b sum_p (1-Re U_p)). In complete
+axial gauge set direction-j edges with x_1=...=x_(j-1)=0 to I. These
+are a spanning tree. For each remaining edge in direction mu, let j<mu
+be the first coordinate with x_j>0. Select the j-mu plaquette based
+at x-e_j. Its two j-links are tree links. Its remaining mu-link other
+than the chosen one has smaller coordinate sum. These selected faces
+are distinct. Their holonomies (up to inversion or cyclic conjugation
+in the real trace) may therefore be used as triangular Haar variables.
+Dropping the unselected nonnegative prices gives Z(b)<=z_b^r for
+z_b=int exp(-b(1-Re U)) dU<=C b^(-3/2) for b>=1/2. Conversely restrict
+each non-tree link to a chord cap about I of radius 1/sqrt(b).
+Its Haar measure is >=c_0 b^(-3/2) for b>=1 and each face price
+is <=8/b by the quaternion triangle bound. Thus
+ Z(b)>=(c_0 b^(-3/2))^r exp(-8P).
+Convexity of log Z yields
+ E_b sum_p (1-Re U_p) <= (2/b)[log Z(b/2)-log Z(b)] <= C V/b.
+
+There are >=c_1 V plaquettes at distance >=L+1 from the outer boundary
+(take n larger if desired). Hence some such p has mean price <=C/b.
+Choose the smaller rooted box and its axes so the above e is one of
+this plaquette's positively oriented edges and points into the box from
+its lower face. Conditioning on its exterior links realizes exactly the
+pinned Wilson specification. Averaging the conditional price over these
+exteriors gives the open-box price <=C/b. Some pins therefore have the
+same bound (or any slightly larger bound), proving (2). This also shows
+the power of b in (1) cannot be uniformly improved even if only the
+noninvariant sector is considered. This finite geometric argument does
+not construct an exceptional pin that violates the physical L^-2 test
+on the continuum trajectory.

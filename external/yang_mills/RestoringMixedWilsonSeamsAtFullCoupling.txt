@@ -1,0 +1,144 @@
+Restoring the missing mixed Wilson seams at their full coupling
+19 November 2026. Exact finite-lattice comparisons; no mass-gap conclusion.
+
+1. The original block mask and the full homogeneous action
+
+Use the price convention w_b(U)=exp[-b(1-Re U)] for b>0 and probability
+SU(2) Haar. On a periodic n^4 lattice let 1<=K divide n, n>=4. Partition
+the vertices into K^4 blocks. Keep all 12 and 34 faces at coupling b.
+A mixed mu-nu face is kept at b precisely when both its coordinate
+edges remain in their respective blocks, and otherwise has coupling
+zero. The four mixed orientations are 13,14,23,24. Thus the missing
+set is the union of the coordinate separators for those faces.
+
+Denote its partition by Z_mask(n;b,K), and the actual homogeneous
+Wilson partition by Z_full(n;b). Exact integration of any interior
+variables in either definition changes none of the following identities.
+The number of missing faces is exactly
+
+              M_n=4n^4(2/K-1/K^2).                              (1)
+
+For each mixed orientation a face is missing when either of its two
+base coordinates is K-1 modulo K, with their intersection counted once.
+The block pattern is repeated, unchanged, on all temporal or spatial
+covers. Define z_b=int w_b(U)dU and m(h)=I_2(h)/I_1(h), with m(0)=0.
+Then the exact restoration cost A_n satisfies
+
+ b[1-m(6b)] M_n <= A_n:=log Z_mask(n)-log Z_full(n)
+                              <= M_n log(1/z_b).                 (2)
+
+The upper bound improves the direct bounded-price cost of order b M_n
+to order M_n log b as b grows. Its proof retains the original spatial
+weights and the gauge-invariant transfer in each direction.
+
+2. Positive transfer comparison while restoring one coordinate
+
+Remove the block restrictions one coordinate at a time. At an
+intermediate stage a mixed face is kept if every coordinate among
+its two directions that is STILL restricted stays inside its block.
+Suppose the next restriction removed is mu. Only mixed faces containing
+mu change, and only on the mu-separator ticks. Their eligibility on
+that tick depends on the remaining restrictions in the other direction.
+
+View mu as transfer time. The magnetic half-weight D is independent
+of that time. Every one of the K-1 interior ticks of a period uses
+the same normalized kinetic convolution C_new; the separator tick
+uses C_old. On each newly restored link the old convolution is the
+Haar constant projection Pi, whereas the new one is the normalized
+Wilson convolution C_b. Peter--Weyl gives C_b>=Pi, since its constant
+multiplier is one and all nonconstant multipliers I_(l+1)(b)/I_1(b)
+are positive. The other link factors are unchanged and commute.
+Their product inequality restricts to the gauge-invariant subspace.
+Consequently, with B=D C_new D and Q=D C_old D,
+
+                         0<=Q<=B.
+
+For q=n/K the old normalized trace is Tr H^q, where
+H=B^((K-1)/2) Q B^((K-1)/2); cyclicity gives the equality to the
+original periodic product. Fractional powers cover odd or even K
+without using an inverse. The restored trace is Tr[(B^K)^q].
+Congruence gives H<=B^K, and the ordered eigenvalue inequality for
+positive compact operators gives Tr H^q<=Tr[(B^K)^q]. All these
+operators are trace class; zero eigenvalues in the masked model
+cause no difficulty.
+
+Restore the scalar z_b for EACH newly added temporal plaquette. If
+M_step faces change in this stage, the raw positive partitions obey
+
+                 z_b^M_step <=Z_new/Z_old<=1.                    (3)
+
+The right inequality also follows directly from 0<w_b<=1. Sum the
+logarithms of (3) over the four restoration stages. Each missing
+face is added exactly once, proving the upper bound in (2).
+
+3. A uniform lower price in the actual interpolating measures
+
+For this part interpolate all missing face coefficients simultaneously
+from zero to b, keeping every retained coefficient at b. At every
+interpolation point, conditioning on all but one link gives a spherical
+exponential density on S^3 with field length at most 6b. A plaquette
+through that link has scalar part equal to its dot product with a unit
+staple quaternion. The conditional expected scalar part is therefore
+at most m(6b), since the spherical mean has length m(h) and m is
+increasing. It follows that every interpolated face has expected price
+at least 1-m(6b). Integrating the exact log-partition derivative over
+the interval of length b proves the lower bound in (2).
+
+The radial Haar integral gives, as b tends to infinity,
+
+ log(1/z_b)=(3/2)log b+(1/2)log(pi/2)+O(1/b),
+ b[1-m(6b)] ->1/4.
+
+Thus the absolute restoration cost is at least a fixed positive
+constant per missing face, uniformly in volume. This is not a lower
+bound on the shape-subtracted cost below.
+
+4. The actual cube-pressure error and what remains to be estimated
+
+Let w_full(n)=log Z_full(n)-(1/16)log Z_full(2n), and define w_mask
+by the same formula with the repeated K pattern. Since M_(2n)=16M_n,
+both A_n and A_(2n)/16 belong to the SAME interval in (2). Therefore
+
+ w_full(n)-w_mask(n)=-A_n+A_(2n)/16,
+ |w_full(n)-w_mask(n)|
+   <=M_n {log(1/z_b)-b[1-m(6b)]}.                                (4)
+
+There is no factor two in (4). Nevertheless its scale is
+O(n^4 log b/K). At fixed physical side n is proportional to a^(-1)
+and b is of order log(1/a). Even K=n leaves a bound of order
+n^3 log b, far above the fixed seed threshold 1/1500.
+This large upper bound does NOT show that the true shape error is large.
+
+The signed quantity that needs control is explicitly
+
+ w_full(n)-w_mask(n)
+  =-integral_0^b [E_(n,y) S_seam-(1/16)E_(2n,y) S_seam] dy,       (5)
+
+where only the missing seams have coefficient y and all other faces
+retain b. Equivalently it is -M_n times the coupling integral of
+the difference of the two mean seam-face prices. Bulk scalar costs
+cancel in (5); none may be dropped separately before that subtraction.
+An absolute mean-price comparison would need integrated accuracy of
+order K/n^4 to supply a fixed seed error. The available local weak-
+coupling bounds and the transfer order (3) do not give this accuracy.
+
+5. Full histories cannot be treated as a small seam perturbation
+
+The actual contact-variance estimate in
+PlaquetteContactVarianceAndReplicaSeamOverlap.txt, section 1, applies
+to this interpolation: all face coefficients lie between zero and b,
+and exactly M_n change by b. Hence the normalized full Wilson path
+laws at its endpoints have Hellinger affinity at most
+
+ exp[-gamma_b b^2 M_n/8],
+             gamma_b=4/[264*52^2*(1+b)^2].                        (6)
+
+For b>=1 this is at most exp(-c M_n) with an absolute c>0. Thus even
+a vanishing fraction of missing faces does not make the two complete
+path laws close: M_n diverges for every K<=n on the physical sequence.
+Exact interior integration can change this overlap, and (6) neither
+precludes a small shape difference in (5) nor gives a massless mode.
+It excludes paying for seam restoration solely by closeness of the
+complete unintegrated configurations. A bound on the signed quantity
+(5), or on the induced boundary dynamics with its true normalizers,
+is still required for the homogeneous physical mass gap.

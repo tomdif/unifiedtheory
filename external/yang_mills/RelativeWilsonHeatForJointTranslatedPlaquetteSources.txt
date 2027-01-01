@@ -1,0 +1,290 @@
+Relative physical heat for signed combinations of translated Wilson sources
+19 November 2026
+
+Let M=exp(-aH) be the positive normalized homogeneous stationary Wilson
+transfer at spatial side aN=P, b comparable to log N. Take any fixed
+finite list of distinct integer spatial sites x_i. Let v_i be the
+centered elementary plaquette-pair cut vector from
+PhysicalHeatOfTheSameLocalWilsonPlaquettePair.txt at x_i. Every field
+and inner product below is in the original theory. The growing-distance
+four-point Ward comparison of that note is used as an analytical input.
+
+Choose n=floor(b^eta), with eta>0 sufficiently small depending only on
+the fixed list, and K=floor(kappa log b), with kappa>0 sufficiently
+small. Take the ENTIRE space
+
+         V_b = span { M^(n/2+jn) v_i : all i, 0<=j<K }.
+
+Fractional powers here are by spectral calculus. Coefficients can
+depend arbitrarily on the cutoff and take either sign or complex values.
+For r=K^3 the original transfer satisfies
+
+     sup_(0!=v in V_b) <v,M^(rn)v>/||v||^2 <= C/K^8 + o(1).       (1)
+
+In particular the same ratio tends to zero uniformly on this space
+at EVERY fixed positive physical lag tau, since a r n->0. There is
+also a sharp one-stride estimate on this growing subspace:
+
+  inf_(0!=v in V_b) <v,(I-M^n)v>/||v||^2 is of order K^(-2).      (2)
+
+The source list is fixed in lattice units; the individual preparation
+times defining the space extend only to O(a n K). The conclusion
+does not cover a vector normalized after a fixed positive physical
+preparation. The proof pays for signed cancellations in the denominator.
+
+1. Joint Maxwell measure for translated sources
+
+At sites x_i let S_c(k)=sum_i c_i exp(i k.x_i). The positive spectral
+measure of this linear combination in the Maxwell reference, at
+lattice energy x=omega_p+omega_q and total momentum k=p+q modulo 2pi,
+is, up to a fixed positive factor,
+
+   |S_c(k)|^2 g(p)g(q)[1+cos(p_1-q_1)] dp dq,
+
+with g and omega as in the companion note. This follows by symmetrizing
+the two-field Fourier amplitude exp(i p_1)+exp(i q_1) and squaring.
+Only magnetic curvature in the one fixed orientation occurs; colors
+give a common factor. At sufficiently small x both momenta have size
+O(x), the cosine bracket is bounded below, and |k|<=Cx.
+
+The density in dx integrated over k is at most C x^7 by radial
+convolution. Also on |k|<=c x the underlying density in dk dx is
+at least c' x^4. For the latter fix k and set p=t u, q=k-t u on an
+angular sector with u_2^2+u_3^2>=1/2. Take the absolute constant
+c sufficiently small. For t between x/4 and 3x/4 the continuous
+energy omega_(tu)+omega_(k-tu) crosses x, its t derivative is between
+two positive constants, and both g factors at the solution are >=c'x.
+This follows uniformly from omega_p=|p|+O(|p|^3),
+grad omega_p=p/|p|+O(|p|^2) at small nonzero p. The t^2 Jacobian
+and the two curvature factors supply x^4. The angular sector has
+fixed positive area.
+
+Choose a basis c_h of the finite-dimensional coefficient space
+adapted to order of vanishing of S_c(k) at k=0. Specifically filter
+by zero Taylor coefficients through each degree, and take complements
+at successive orders ell_h. This finite filtration terminates since
+distinct exponentials are independent on an open set (restrict to
+a line with distinct frequencies and use the Vandermonde matrix).
+In this basis S_(c_h)(x u)/x^ell_h converges uniformly on bounded u
+to a nonzero homogeneous polynomial P_h(u). Within each degree the
+leading polynomials are independent by the complement construction.
+Across degrees their independence follows from homogeneity. Their
+Gram matrix on any open ball is therefore positive definite.
+
+Write D(x)dx for the joint spectral matrix in this basis near zero.
+The preceding density estimates give the following quadratic-form
+comparison for all complex coefficients simultaneously:
+
+     c diag(x^(7+2ell_h)) <= D(x) <= C diag(x^(7+2ell_h)).         (3)
+
+For the lower bound integrate on |k|<=cx, change k=x u, and apply
+the uniform Gram lower bound for the scaled exponentials on this
+ball. For the upper bound use |k|<=Cx, the uniform boundedness of
+each scaled exponential there, and the total upper density C x^7.
+In particular cancellation of all constant spatial terms is allowed.
+The constants depend on the fixed sites and their basis.
+
+2. Control the heat norm even after arbitrary polynomial cancellation
+
+For the reference heat-prepared sources use y=1-z=1-exp(-nx). The
+squared preparation contributes exp(-nx). Rescale basis component h
+by n^(4+ell_h), nonzero scalars which do not change its span. In the
+true theory also include b to match the scaled plaquette moments.
+On 0<=y<=y0 for fixed small y0, exp(-nx) dx=dy/n. Thus by (3) the
+rescaled reference matrix measure W_n(dy) has density comparable to
+diag(y^p_h), p_h=7+2ell_h, uniformly for large n. Its total matrix
+norm is bounded: integrate x^p_h exp(-nx) near zero and use exponential
+decay against the finite unscaled measure away from zero.
+
+A vector in the span corresponds to a vector polynomial P(z) of
+degree <K. Let I(P)=int P^* W_n P. If S_h is the maximum of |P_h|
+on the endpoint interval (here P_h denotes a component of the vector
+polynomial), Markov's derivative bound and the lower density give
+
+                S_h^2 <= C K^(2(p_h+1)) I(P).
+
+At a point realizing the maximum use the real part after rotating
+phase for complex polynomials. The same argument as section 4 of
+HowManyHeatMomentsResolveAPhysicalWilsonThreshold.txt shows that
+the interval y<=alpha/K^2 carries at most I(P)/2 for alpha small.
+Hence int y P^* W_n P >= c I(P)/K^2. For the converse use the
+single-site direction (order zero) and the fifth power of the Fejer
+polynomial proved there; the total measure away from y0 is uniformly
+bounded. The least reference quotient is therefore of order K^-2.
+
+More strongly, for r>=K^2 the heat that remains satisfies
+
+     int (1-y)^r P^* W_n P <= C (K^2/r)^8 I(P).                   (4)
+
+On [0,y0] use the upper density, the preceding bound on S_h and
+int_0^infinity e^(-ry) y^p_h dy = p_h! r^(-p_h-1).
+The smallest p_h+1 is eight. On the complement use (1-y0)^r I(P).
+Expanding on the fixed endpoint interval in Chebyshev polynomials,
+as in section 6 of the moment note, shows that the sum of the absolute
+monomial coefficients (in z) of all components is <=C0^K sqrt(I(P)).
+
+3. Transfer all these comparisons to the actual Wilson law
+
+The rooted degree-four Ward estimate for the two translated elementary
+bilinears gives absolute error C epsilon_b on every matrix entry of
+their b^2-scaled centered covariance at integer lag <=R. Here
+epsilon_b=b^(-1/240)(log b)^(1/4), R=floor(b^(1/16)). Distinct x_i
+are fixed; true conditional trees can include the axial edge of each
+bilinear by taking a root path to that particular plaquette and then
+the axial edge to the other one. This is a separate path choice for
+each occurrence, allowed by the rooted moment comparison. Because
+the output is a dot product, the common root path cancels exactly.
+
+After the component scalings, each tested moment error is at most
+C epsilon_b n^(8+2 ell_max). For any vector polynomial the induced
+absolute error in its norm squared, the one-stride loss, and its
+r-stride heat is <=C1^K epsilon_b n^(8+2 ell_max) I(P), for
+(2K+r+1)n<=R. This uses the monomial coefficient bound and evaluates
+the ACTUAL lags n(1+i+j), n(2+i+j) and n(1+i+j+r) before summation.
+Choose eta(8+2ell_max)<1/240, then kappa small so the error factor
+tends to zero faster than any fixed negative power of K. All needed
+lags are in range even at r=K^3. In particular the actual norm
+squared is (1+o(1)) I(P) uniformly, including cutoff-dependent
+coefficients. The reference inequalities now prove (1)-(2).
+
+Even the one-fine-tick infimum on this space is of order 1/(n K^2).
+For its lower bound use I-M >= (I-M^n)/n by scalar spectral calculus.
+For the upper bound take the degree <K-1 trial vector attaining
+an O(K^-2) stride quotient and apply one extra M^n; the result is
+still in V_b. Normalize the original vector to one. The extra
+squared norm is at least 1-O(K^-2) since 1-z^2<=2(1-z), z=M^n.
+Its one-tick numerator is at most C/(nK^2) because
+z^2(1-z^(1/n))<=z^2(-log z)/n<=(1-z)/n on (0,1], with continuous
+extension at zero. This argument uses actual Wilson spectral
+positivity and avoids dividing an additive Ward error by a fine tick.
+
+On this source space (1) excludes essentially all normalized
+spectral weight below any fixed physical energy, by bounding that
+weight by exp(a r n E) times the relative heat. The full Wilson
+Hamiltonian can still have states below that energy with arbitrarily
+small bare overlap here. Normalizing after a physical heat time can
+select precisely such components. A Wilson estimate uniform on
+those later normalized states is still required.
+
+The conclusions also hold when the spatial translates grow together
+with the temporal stride. Place the bilinears at x_i=n d_i with a
+fixed finite set of distinct integer vectors d_i. Use the Taylor
+basis built from the d_i, and rescale every prepared component by
+the SAME factor b n^4. To check the reference form, write xi=nx
+for energy and k=x u on its small-momentum ball. The spatial factors
+are now exp(i xi u.d_i). The preceding upper and lower Gram estimates
+therefore give diag(xi^(2 ell_h)) after removing the common x^7
+density, uniformly for xi on a fixed small interval. With
+y=1-exp(-xi), the common n^8 in the norm cancels x^7 dx against
+the change of variables and the heat tilt. The density again compares
+to diag(y^(7+2ell_h)) on [0,y0]. The total mass of the rescaled form
+is bounded using the uniform bound on all spatial exponentials and
+the x^7 base density. In the actual Ward estimate all positions and
+their time offsets fit in a box of size O((K^3+2K+max |d_i|)n).
+Only four curvature components are tested at a time, regardless of
+the separations in this box. Its moment error before the polynomial
+coefficient factors is C n^8 epsilon_b. Thus any fixed eta<1/1920
+is allowed for this placement, with a suitably small kappa>0.
+The sources now occupy a growing region of the lattice in both space
+and time, whose physical diameter still tends to zero.
+
+4. A growing number of insertions across a fixed physical volume
+
+There is another placement which does not require all the sources to
+fit into one Ward box. Take J_b sites anywhere on the spatial torus,
+separated from one another by more than C_0 R fine spatial steps
+in periodic distance, with C_0 large and R=floor(b^(1/16)).
+Allow J_b<=b^alpha and n=floor(b^eta) with alpha+8 eta<1/240.
+For example alpha=1/1000 and eta=1/4000 work. All assertions
+(1)-(2) and the one-fine-tick estimate hold, uniformly in J_b, the
+placements and all signed coefficients, for K=floor(kappa log b)
+and sufficiently small fixed kappa>0.
+
+To prove this, use the exterior-test Ward bound, section 3 of
+GrowingDistanceNeutralPlaquetteEstimate.txt, with the stationary
+moment bounds in LocalMagneticWilsonAlgebraInEverySlowState.txt.
+In the box about the first site write bF as sum_A B_p^A B_q^A with
+tree paths along the connector to the second face. For Y measurable
+outside the enlarged box replace the first B_p^A by its compact
+exact test B^A(h). The L2 replacement error is O(epsilon_b);
+Holder bounds ||B_q^A Y||_2 <= C||Y||_4. The same local integration
+by parts against B_q^A Y differentiates the one local factor only.
+Its leading term is the known deterministic stencil coefficient
+h(q) E Y, and the frame and local-variation errors are bounded by
+C epsilon_b ||Y||_4 using the local moments. Subtract the identical
+calculation with Y=1 times E Y. Summing the three colors gives
+
+             |Cov(bF,Y)| <= C epsilon_b ||Y||_4.                  (5)
+
+This uses the two faces at the first site, including their actual
+parallel transport, and requires no paths joining distinct sites.
+For a second such insertion outside the spatial box, at any time,
+take Y=bF' and use its uniformly bounded fourth moment. Thus every
+off-diagonal entry of the b-scaled centered moment matrix is
+O(epsilon_b); for diagonal entries the preceding four-point Ward
+calculation holds through its time window. These uniform entries may
+therefore be compared with J_b independent copies of the single-site
+reference. This reference is for the estimate; no independence of
+the true Wilson sites is used.
+
+Use the common component scaling n^4 as well as b. The reference norm
+is the sum of the individual polynomial norms. Cauchy--Schwarz over
+sites and the scalar monomial coefficient estimate bound each error
+in the squared norm, stride loss or r-stride heat by
+
+            C1^K J_b n^8 epsilon_b times the reference norm squared.
+
+All reference form inequalities (including (4)) tensor with the
+identity on site labels without losses. The parameter choice makes
+the displayed error smaller than any inverse power of K. This proves
+the assertions for these distributed sources. In particular the
+sites can be chosen on successively denser regular grids throughout
+a fixed physical cube, since a R tends to zero much faster than
+J_b^(-1/3). The estimate concerns these sampled bare fields in their
+actual norm. It does not identify their limit in a normalized
+continuum source after preparation by a fixed positive physical time.
+
+5. An exact joint short-moment test of this limitation
+
+The full cross-correlations, including interference among the fixed
+sites, are covered. Use the prepared, rescaled basis of section 2
+and stride variable z=M^n. Let B_j be its matrix of true j-stride
+heat moments, j<=2K-1. Pick any positive semidefinite matrix-valued
+physical spectral measure rho of bounded total matrix norm. Let B'_j
+be B_j minus a^4 times int exp(-a n j E) drho(E). This changes the
+norm, z and 1-z quadratic forms of a vector polynomial of degree
+<K by at most a^4 C^K I(P), by section 2.
+
+The residual norm form is positive definite, and the residual
+1-z form is at least c/K^2 times that norm form. The residual z
+form is strictly positive as well. For the last assertion the
+reference z form on the endpoint interval is >=(1-y0) times the
+norm there. The coefficient argument in section 2 actually uses
+only this interval to bound the monomial coefficient sum, while
+the full reference matrix measure has bounded mass. Thus the
+norm squared on the interval is at least C^-K times the full squared
+norm. Decreasing kappa if necessary, the error of section 3 and of
+the new subtraction is o(C^-K). This applies to all cross terms.
+
+Give the vector polynomials of degree <K the residual inner product
+sum_(i,j) p_i^* B'_(i+j) q_j using their vector monomial coefficients.
+Riesz representation of the same form with index i+j+1 defines a
+self-adjoint J with 0<J<=1-c/K^2. Let L map a vector to its constant
+polynomial. Since J^j L gives the monomial of degree j for j<K,
+the positive matrix spectral measure L^* dP_J L matches every B'_j
+through 2K-1, including the last odd index by inserting one J
+between two monomials of degree K-1. Restore a^4 rho in stride
+coordinates z=exp(-anE). The resulting joint positive spectra match
+all the actual cross-moments B_j through this range exactly.
+
+At fixed s>0 physical, the residual heat after floor(s/(an)) strides
+has matrix norm <=C exp(-c s/(a n K^2)); its initial norm is bounded.
+After division by a^4 the limiting matrix heat is exactly
+int exp(-sE) drho(E). For example a fixed positive matrix times an
+atom at m>0 and the same matrix times E exp(-E)dE yield, respectively,
+exponential and algebraic heat with the same exact finite Wilson
+input matrices. This is a spectral interpolation argument. Higher
+Wilson correlations and their evolution outside the measured degree
+range are extra data. Section 3 supplies a true transfer estimate;
+the alternative measures here isolate what that estimate and the
+short moment matrices alone leave undetermined.

@@ -1,0 +1,134 @@
+Helical Wilson tori and the dispersion among moving momentum sectors
+20 November 2026
+
+1. A finite Wilson identity at any positive coupling
+
+Use the isotropic SU(2) Wilson action and normalized link Haar measure.
+Let p be an odd prime. In the (time,x1) coordinates the original
+rectangle has period n in time and pL along x1, in lattice ticks.
+The two other spatial periods are fixed throughout. Write T for the
+usual positive, unnormalized transfer on the gauge-invariant spatial
+cuts. Use its exact path-integral normalization so all traces below
+equal the corresponding Wilson partition integrals. Let U translate
+a cut by L in x1, let P_k project to its eigenphase exp(2pi i k/p),
+and set z_k=Tr(P_k T^n), k modulo p. These nonnegative weights include
+every transverse momentum and every longitudinal momentum with that
+translation phase. Write Fourier(z)(h)=sum_k exp(2pi i kh/p) z_k.
+
+In the dual rectangle the time period is L, the longitudinal spatial
+period is pn, and the generating spatial shift V is n. Use S for its
+unnormalized transfer and Q_l for the V-phase projector. Set
+w_l=Tr(Q_l S^L). For every nonzero h modulo p, there is an exact identity
+
+                  Fourier(z)(h)=Fourier(w)(h^(-1)).                  (1)
+
+Indeed the original h-screw is a quotient of the covering lattice
+by the periods (n,Lh) and (0,pL). On exchanging time and x1 these
+become (Lh,n) and (pL,0). Let v h=1 modulo p. Their integer span
+has basis (L,nv),(0,pn), by Bezout's identity and the common index
+pLn. This is precisely the dual v-screw geometry. The axis exchange
+preserves every link Haar factor and the real fundamental plaquette
+action, including plaquettes meeting an identification. A simultaneous
+opposite convention for both transported shifts also yields (1).
+The unscrewed rectangles at h=0 generally have different partitions.
+
+For shifted Wilson thermal traces as momentum generating functions
+see Giusti and Meyer, https://doi.org/10.1103/PhysRevLett.106.131601 .
+
+2. An exact transform with a moving-sector uncertainty bound
+
+Extend modular inversion by 0->0 on the Fourier labels. Define
+
+     A_kl = [1 + sum_(h!=0) exp(2pi i (l/h-kh)/p)]/p.
+
+This is the unitary Fourier conjugate of the permutation h->h^(-1),
+so A is an involution. Its entries are real by h->-h. Row and column
+sums are 1, and A fixes the zero index vector since A_k0=1_(k=0).
+From (1), with the two independent zero Fourier coefficients retained,
+
+              z=A w + (sum z - sum w) 1/p.                          (2)
+
+For k!=0 center each of z_k and w_k by its own mean over nonzero k,
+and denote the resulting vectors by z' and w'. Equation (2) gives
+
+               z'=A_moving w',              ||z'||_2=||w'||_2.       (3)
+
+The classical bound for a prime Kloosterman sum with nonzero coefficients
+gives |A_kl|<=(1+2 sqrt(p))/p on this moving block. See Andre Weil,
+https://doi.org/10.1073/pnas.34.5.204 . In particular, for any nonzero
+profile define s(u)=||u||_1^2/||u||_2^2. Then
+
+                  s(z') s(w') >= p/(2+1/sqrt(p))^2.                (4)
+
+Indeed ||z'||_infty<=(1+2 sqrt(p))||w'||_1/p. Multiply by ||z'||_1
+and use (3). Thus both rectangles cannot concentrate the dispersion
+of their nonzero phase weights on just a few residues when p is large.
+Equations (1)-(3) and the later source identity need no exponential-sum
+estimate. At p=3 reflection equates the two moving sectors, so (3)
+has zero profile for the unmarked reflection-invariant partition.
+
+At fixed original spatial regulator vary n. For each eigenvalue lambda
+of T let m_k(lambda) be its multiplicity in P_k. If some multiplicities
+differ among moving sectors, take lambda_* to be the greatest such
+positive eigenvalue. Compactness and trace class ensure its existence.
+In the trace z'(n) all higher and all momentum-independent multiplicities
+cancel. After division by lambda_*^n the nonzero centered multiplicity
+vector at lambda_* is the limit. Indeed the lower spectral tail is
+exponentially bounded using any earlier finite trace and the next
+eigenvalue. With lambda_0 the Perron eigenvalue,
+
+  lim_(n->infty) [||w'(n)||_2 / Tr(T^n)]^(1/n)=lambda_*/lambda_0.   (5)
+
+If all moving multiplicities agree identically then w'(n)=0 for all n.
+In (5) the rotated strip has time L for every n and spatial length pn.
+The identity tests the first level with differing moving multiplicities.
+A lower level can carry the same multiplicity in every moving sector.
+Moreover the absolute normalization of the rotated trace is essential.
+
+3. A version measuring the original vacuum-source heat
+
+For an explicit source take a bounded real gauge-invariant F in a fixed
+transverse 23-plane, for example the centered 23 elementary plaquette.
+It is a multiplication operator on a cut in either time direction.
+Take n=t+r, with t,r positive integers. Choose screw wiring on the
+t arc so that the two insertions have covering coordinates (0,0)
+and (r,0) in the original (time,x1) plane. Replace the weights by
+
+       z^F_k=Tr(P_k T^t F T^r F),
+       w^F_l=Tr(Q_l S^L F_0 F_r).
+
+In the second line F_0,F_r sit on ONE dual cut at longitudinal
+positions 0,r, with the same transverse plaquette coordinates. The
+axis exchange and quotient in section 1 map these precise marked
+integrals into each other. Thus (1)-(3) hold for these new weights.
+The first weights are nonnegative by positivity of P_k T^t and
+F T^r F. The second can have either sign. The norm bound (4) still
+uses absolute values. The same geometric argument works for an
+extended local source if its rotated mark is carried in the dual
+integral with its full support. It need not be a dual cut multiplier.
+
+To isolate the vacuum source, keep t and the original spatial box
+fixed and let r tend to infinity. With normalized stationary vacuum
+Omega and P=T/lambda_0, the actual Wilson heat resolves into
+
+       z^F_k/lambda_0^(t+r) --> ||P_k P^(t/2) F Omega||^2.           (6)
+
+This follows by the trace-norm convergence of (T/lambda_0)^r to the
+simple Perron projection. In particular for any nonzero h the limit
+of the normalized dual v-screw expectation of F_0 F_r, v=h^(-1), is
+exactly <F Omega,U^h P^t F Omega>. Divide the marked version of (1)
+by its unmarked version to cancel all partition normalizations.
+The Perron vacuum has translation phase one. Formula (6) retains
+actual source overlaps. It can be centered by the true vacuum mean.
+
+Both La and ta may be physical distances, with lattice spacing a.
+The order just given first projects to the vacuum at each regulator.
+A short dual time L does not impose ordinary spatial separation on
+this mark. Its longitudinal difference r=n-t is equivalent, modulo
+the dual helical periods, to the displacement (-hL,-t): subtract
+h copies of (L,nv) and add the needed integral multiple of (0,pn).
+Applying long-distance decay on an ordinary L-periodic untwisted
+strip here would change the two-point function. The calculation
+produces exact finite-volume dispersion and source measurements.
+It leaves the positive late lower bound on t[1-C(t,ell)/C(t,0)] for
+the compact Wilson shear and the continuum mass gap open.

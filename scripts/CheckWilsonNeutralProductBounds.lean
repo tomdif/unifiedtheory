@@ -1,0 +1,9 @@
+import UnifiedTheory.Audit.WilsonNeutralProductBounds
+
+#print axioms UnifiedTheory.Audit.WilsonNeutralProductBounds.weighted_prefix
+#print axioms UnifiedTheory.Audit.WilsonNeutralProductBounds.supporting_line
+#print axioms UnifiedTheory.Audit.WilsonNeutralProductBounds.compare_exponentials
+#print axioms UnifiedTheory.Audit.WilsonNeutralProductBounds.compare_powers
+#print axioms UnifiedTheory.Audit.WilsonNeutralProductBounds.paired_cubic
+#print axioms UnifiedTheory.Audit.WilsonNeutralProductBounds.pair_cap
+#print axioms UnifiedTheory.Audit.WilsonNeutralProductBounds.ground_from_shift

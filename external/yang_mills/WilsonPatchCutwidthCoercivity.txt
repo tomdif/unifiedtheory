@@ -1,0 +1,137 @@
+A CONTINUOUS ORIGINAL-WILSON PATCH LOWER BOUND FROM CUTWIDTH
+2026-11-16. Thirteenth swarm round, parent derivation.
+Construction granted. Physical continuum mass gap UNPROVED.
+
+1. Positive bound and scope
+For the actual product-kinetic Wilson conditional patch containing
+N=3L^4 free spatial-link variables, let H=sum_i(I-Q_i) be its exact
+single-link conditional-refresh operator. All touching spatial faces,
+temporal bonds and the fixed exterior collar are retained. Order the
+variables by time, then by the three spatial base coordinates, then
+by orientation. Let w be the maximum number of interaction factors
+crossing any prefix/suffix cut in this order. Then EVERY collar obeys
+
+                 gap(H)>=exp[-4 beta(w+6)]/N.               (1)
+
+An elementary geometric bound is
+
+                    w<=3L^3+6(L+1)^2.                     (2)
+
+This replaces the earlier volume-exponential comparison by an
+interface-area exponential, with a polynomial prefactor. It is an
+actual nonlinear, all-state, all-collar estimate on the continuous
+group. It does not require a Gaussian chart, a probable good event,
+an unknown global vacuum, or absence of metastable configurations.
+
+The bound is still far too small to establish the required weak-
+coupling block criterion. In particular(1) is not a c/L^2 estimate,
+and supplies no continuum mass gap. Its use is as an explicit positive
+base estimate in a comparison or overlap recursion, with its cost
+shown rather than hidden in an unspecified finite-volume constant.
+
+2. General continuous-product path comparison
+Let mu have strictly positive density proportional to exp[-V(x)]
+on a finite product of normalized reference spaces. Suppose
+V=sum_f V_f, where osc(V_f)<=Delta_f. Fix an ordering1,...,N.
+For two independent endpoints x,y define z^k by taking its first k
+coordinates from y and its remaining coordinates from x. Telescoping
+and Cauchy--Schwarz give
+
+ Var_mu(F)<= (N/2) sum_k E_(mu x mu)
+                        |F(z^k)-F(z^(k-1))|^2.            (3)
+
+For the k-th term use the cut just BEFORE k. Set
+z=(y_<k,x_>=k), v=(x_<k,y_>=k). This is a measure-preserving permutation
+of product reference coordinates, and z^k=z with coordinate k changed
+to v_k. Every interaction wholly on one side of the cut cancels in
+V(x)+V(y)-V(z)-V(v). Each crossing factor contributes an absolute value
+at most2Delta_f. Normalizing constants cancel exactly. Consequently
+
+ mu(x)mu(y)<=exp[2 sum_(f crossing cut)Delta_f] mu(z)mu(v).  (4)
+
+After integrating v except its k-th coordinate, the resulting law for
+the proposed replacement is the marginal mu_k. Compare this with the
+TRUE conditional law mu_k(.|z_-k). Write
+D_k=sum_(f containing k)Delta_f. For two exteriors b,b', the local
+energies differ by a function with oscillation at most2D_k. Their
+normalized conditional density ratio is therefore at most exp(2D_k).
+Taking a mixture over b' gives
+
+                   mu_k(q)<=exp(2D_k) mu_k(q|b).           (5)
+
+Equations(4)--(5) bound the k-th expectation in(3) by
+2exp[2 sum_cross Delta_f+2D_k] E_mu Var_k(F). Thus
+
+ gap(sum_k(I-Q_k))
+ >=1/{N exp[2 max_k(sum_cross Delta_f+D_k)]}.              (6)
+
+All integrals in this argument use actual normalized densities. The
+replacement draw is first a marginal, then explicitly compared with
+the correct conditional law. Ignoring that distinction would omit
+the D_k term. Positivity and bounded potentials make all steps valid
+for L2 functions by truncation; finite state spaces are not required.
+
+3. Original Wilson constants and geometric scaling
+Every original interaction is beta(1-Re word), so Delta_f<=2beta.
+A spatial link occurs in four spatial faces and two temporal bonds,
+including fixed-wall terms. Hence D_k<=12beta, and(6) proves(1).
+Interactions depending only on exterior variables are constants and
+do not enter. A touching boundary factor with only one free variable
+does enter D_k, but never crosses a cut.
+
+For(2), every temporal chain is visited in increasing time order.
+There is at most one crossing temporal bond per spatial-link chain,
+giving3L^3. All spatial factors lie in a single time slice. Earlier
+slices are fully processed and later slices are untouched, so only
+the current slice can have crossing spatial factors.
+
+Let X be the current first spatial base coordinate. A spatial face
+has free base coordinates in either one value of that coordinate
+or two consecutive values. A crossing face must therefore have its
+own first base coordinate in {X-1,X}. Its other two base coordinates
+can be restricted to {-1,...,L-1}, since a face farther away touches
+no free link. There are three spatial planes. This bounds the number
+of crossing spatial faces by2*3*(L+1)^2 and proves(2), including cuts
+inside the three orientations at one base point. Boundary coincidences
+only reduce the count.
+
+Direct enumeration of the complete original factor sets gives
+w=28 forL=2 and w=3L^3+2L^2+L+2 for the tested sizesL=3,4,5,6,8,10,14.
+Only(2) is used as the proved all-L closed-form bound. Exact enumeration
+at a specified finite L is also a valid input to(1); the displayed
+finite pattern is not silently promoted to a general identity.
+
+4. Relevance to the mass-gap attempt
+Unlike the flat-collar small-field upper witness, this lower estimate
+controls arbitrary states and arbitrary original collars. It is also
+compatible with the conditional-family overlap approach because every
+factor and conditional normalizer stays in the original law. More
+generally(6) applies to irregular subdomains with their own factor
+cutwidth, without assuming that a cube-only estimate controls them.
+
+In fact there is a uniform family corollary. For any nonempty subset
+Y of the free links of a side-L cube, inherit the cube's variable order.
+Every factor crossing a subset cut also crosses the corresponding cube
+cut. Freezing the omitted variables changes the factor functions but
+not their oscillation bound or their maximum incidence6. Since
+|Y|<=3L^4, all induced subsets and all their collars have gap at least
+
+       exp[-4beta(3L^3+6(L+1)^2+6)]/(3L^4).                (7)
+
+This supplies strict, explicit positivity for the complete bounded-size
+conditional family, including holes. It does not suppose that its gap
+equals the gap of the enclosing cube.
+
+Its exponential interface cost remains a serious limitation. Iterating
+an overlap recursion requires a sufficiently contracting angle between
+conditional block projections; strict finite-volume positivity alone
+does not provide that angle at a useful scale. A faster collective
+update also requires the physical support/range conversion supplied
+by the separate swarm branch. Neither the factor N nor the exponential
+in(1) may be discarded when estimating a physical mass.
+
+Validation is in scripts/probe_yang_mills_patch_cutwidth.py. Original
+factor enumeration and pointwise quaternion swapping identities check
+the continuous proof's geometry. Complete finite cubature heatbath
+matrices check the normalized conditional comparison; their spectra
+are not substituted for the continuous Wilson spectrum.

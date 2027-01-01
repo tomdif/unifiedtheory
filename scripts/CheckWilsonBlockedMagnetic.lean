@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonBlockedMagnetic
+
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.aperture_four
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.aperture_six
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.component_alias
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.inverse_loss
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.noise_polynomial
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.equal_time_floor
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.first_three_innovations
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.variance_excess
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.contact_second
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.wick_connected
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.tail_factor
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.direction_minimum
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.concentration_monotone
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.ode_gap
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.slope_crossing
+#print axioms UnifiedTheory.Audit.WilsonBlockedMagnetic.four_link_asymptotic

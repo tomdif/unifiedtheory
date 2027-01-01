@@ -1,0 +1,334 @@
+First-order Gaussian observations of heat-prepared Wilson states
+19 November 2026
+
+On the finite spatial torus, a random external field makes single-link
+covariances recover the physical one-tick heat loss exactly up to one
+additional tick of preparation. The relative error goes to zero uniformly
+over all late clocks for each nonconstant calibrated heat signal. There is
+also an exact formula for the missing part at higher observation precision.
+This answers a completeness question about the response in Gate B3**.
+The size of that response in physical units remains open.
+
+1. The physical endpoint pair and its observations
+
+Use b>0, lattice spacing a, M spatial links and the temporal-gauge
+product-kernel representative of the stationary isotropic SU(2) Wilson
+transfer. Spatial links x_e are unit quaternions, stacked in R^(4M).
+With Haar cut measure dx, h the positive Haar-normalized Perron function,
+w the magnetic half-weight and phi=wh, the law of two adjacent cuts is
+
+        const phi(x) phi(y) exp(b x.y) dx dy.
+
+Its one-cut law is pi=h² dx. Its Markov transfer P agrees on gauge-
+invariant cut functions with the usual projected Wilson transfer.
+The construction here uses the stationary law. WilsonBrownianBridgeAndSpatialSweep.txt,
+section 1, established the corresponding ambient Brownian bridge and its
+full-time gradient identity. We use observation precision as the clock and
+keep the individual posterior link covariances.
+
+Draw (X,Y) from this adjacent pair. Independently draw standard Brownian
+motion B_v in R^(4M) and set
+
+                 W_v=bX+vY+B_v,                 v>=0.
+
+Let q_u(dy)=phi(y) exp(u.y) dy / Z(u), and m_f(u)=int f(y) q_u(dy).
+Given X and the noisy observation history through v, the posterior law
+of Y is exactly q_(W_v): compared to centered Brownian noise the
+likelihood is exp[Y.(W_v-bX)-v|Y|²/2]. The final term is constant in Y
+since |Y|²=M. The posterior depends on the observation only through W_v.
+The component gradient of m_f is
+
+          grad_(u_e) m_f(u) = Cov_(q_u)(f(Y),Y_e),
+
+where the vector is computed as E[(f-Ef)(Y_e-EY_e)] with real quaternion
+coordinates even for complex f. Its squared norm is invariant under a
+simultaneous vertex gauge on cuts and fields. Removing the color frame
+before conditioning could erase the vector. The tilt and its normalizer
+are those of the Wilson pair.
+
+The conditional mean m_f(W_v) is a martingale. Its quadratic variation
+has expected density sum_e E|Cov_(q_W)(f,Y_e)|², using the given unit
+noise covariance. Indeed the innovation dW_v-E[Y|W_v]dv is Brownian in
+the revealed filtration by the martingale characterization. Directly,
+Delta_(u_e) Z=Z, and the same holds for the numerator Z_f because
+|y_e|²=1. Therefore Delta m_f/2 + grad(log Z).grad m_f=0; Ito's
+formula leaves only the displayed gradient against the innovation.
+Bounded continuous f suffice initially. At each finite cutoff, the
+identities extend in the integrated L² response norm by density.
+
+At v=0, m_f(W_0)=Pf(X). At v=b, completion of the Gaussian square
+cancels b x.y exactly, so X and Y are conditionally independent and
+both have law q_(W_b). Hence E|m_f(W_b)|²=<f,Pf>_pi. As v tends to
+infinity, (W_v-bX)/v tends to Y almost surely, so the terminal martingale
+is f(Y). For any physical cut function in L²(pi) we obtain
+
+  Q_early(f) := int_0^b sum_e E|Cov_(q_(W_v))(f,Y_e)|² dv
+              = <f,P(I-P)f>_pi,
+  Q_late(f)  := int_b^infty sum_e E|Cov_(q_(W_v))(f,Y_e)|² dv
+              = <f,(I-P)f>_pi.                                       (1)
+
+The distinction between observation precision v and physical preparation
+time is essential. At high transfer energies the finite-precision response
+can lose almost the entire signal. On the physical band through E_*, the
+first integral lies between exp(-aE_*) and one times the second, even at
+finite volume. For an eigenfunction with physical energy E their ratio
+is exactly exp(-aE) whenever the loss is nonzero. The full variance of
+the physical state does not enter this comparison.
+
+One need not vary all the link precisions together. Observe independent
+Brownian channels for the individual links, each with signal Y_e. Along
+any fixed coordinatewise increasing piecewise smooth schedule v_e(t)
+from all zero to all b, the posterior is the same q at the updated field
+because each |y_e|² is constant. The quadratic-variation integrand is
+sum_e v'_e(t) E|Cov(f,Y_e|W)|². Its integral is the first line of (1)
+for every such schedule, including revealing one link at a time in any
+order. Equivalently, for a finite cutoff it suffices to sample a uniform
+precision from [0,b], a uniform link and the corresponding conditioned
+covariance, and multiply its squared norm in expectation by bM.
+
+2. Uniformity in the late-preparation and block clocks
+
+Let H=-log(P)/a, f_s=exp(-sH/2)f, and G(s)=||f_s||². For a block of
+L fine ticks, h_block=La, (1) telescopes:
+
+       sum_(k=0)^(L-1) Q_early(f_(s+ka))
+             = G(s+a)-G(s+h_block+a).                               (2)
+
+Replacing Q_early with Q_late gives G(s)-G(s+h_block) exactly. The half-
+integer powers implicit in f_(s+ka) are ordinary spectral preparation.
+There is no fractional Wilson cylinder or change of spatial action.
+
+Here is a fixed-clock certificate for using the finite integral in (2).
+Let mu be the positive energy measure of f at that regulator and C(s0)
+the ratio int E² exp(-s0 E)dmu / int E exp(-s0 E)dmu. For s>=s0>0,
+every h_block>0 with nonzero heat loss satisfies
+
+  exp(-a C(s0)) <= [G(s+a)-G(s+h_block+a)]/[G(s)-G(s+h_block)] <= 1. (3)
+
+In fact this ratio is the mean of exp(-aE) under the heat-loss tilt
+exp(-sE)(1-exp(-h_block E))dmu. Relative to E exp(-s0 E)dmu the
+reweighting is decreasing in E (use (1-exp(-hE))/E=int_0^h exp(-tE)dt).
+By the opposite-monotonicity covariance inequality the mean energy of
+the tilted law is at most C(s0). Apply Jensen to exp(-aE). Both laws give
+zero weight to E=0. The constants admit the measurable bound, for d>0,
+
+        C(s0) <= [4/(exp(1) s0)]² d G(s0/2) / [G(s0)-G(s0+d)].
+
+This follows by maximizing E² exp(-s0 E/2) and by integrating
+1-exp(-dE)<=dE. Thus convergence to finite heat at these fixed clocks
+and a strictly positive limiting difference suffice uniformly in s,h
+as a tends to zero. The bound passes to any positive weighted average
+of late preparations with a nonzero denominator. It is per source.
+A continuum signal constant at all clocks does not furnish this
+certificate. No common positive spectral threshold is used in (3).
+
+With the complete exterior record and the absolute conditional
+correlation bound q<1 of WilsonGuardInnovationAndTheMomentumShellThreshold.txt,
+section 1, the actual guard innovation J lies between (1-q)/(1+q) and
+one times the Wilson block loss. Equations (1)-(3) therefore make the
+positive-rate test precise with a volume-independent relative error.
+It suffices to bound the sum in (2) divided by h_block G(s) from below
+on the required late schedules with a COMMON positive physical rate.
+Equations (1)-(3) alone give no such rate.
+
+There is a distinct all-state result on shrinking periodic boxes.
+PeriodicWilsonGapWithSeparatedSeamFaces.txt proves
+-log(1-lambda_1/lambda_0)=o(b) on N³ spatial lattices with N=o(b^(1/5)).
+On b comparable to log(1/a), the physical gap then diverges. The
+spectral theorem gives every centered source an exponential heat bound
+on these autonomous boxes. The proof does not transfer their endpoint
+laws to subregions of a larger lattice.
+
+3. Testing the response on the homogeneous four-dimensional measure
+
+There is a uniform noise calibration for a single link at each
+0<=v<=b. Put c_e=E[1-X_e.Y_e], an actual temporal plaquette price.
+As positive matrices on all raw link coordinates,
+
+    diag_e[(c_e/4) I_4] <= E Cov_(q_(W_v))(Y,Y)
+                         <= diag_e[(c_e/2) I_4].                    (4a)
+
+Expected posterior covariance decreases with the revealed information.
+At v=b the conditionally iid endpoints give trace c_e on each block,
+while at v=0 predicting Y by X costs squared error 2c_e. Under the
+residual vertex gauges each diagonal block is isotropic. For a simple
+spatial lattice graph a center gauge at a vertex of just one of two
+distinct edges kills their off-diagonal block. Take periods at least
+three. The ordinary one-link heat bath in a temporal plaquette has
+staple parameter at most 6b, so c_e>=1-I_2(6b)/I_1(6b)>=c/(1+b).
+The fixed-cell plaquette price estimate gives c_e<=C/b on the
+aligned weak-coupling tori. A deterministic raw linear test therefore
+has a positive averaged response by Jensen and (4a). For a gauge-
+invariant f one has E Cov(f,Y_e|W_v)=0 exactly by a vertex center flip.
+The square must be taken before averaging to test a physical singlet.
+
+A positive singlet calculation is possible on growing time windows.
+Assume the quantitative Wilson Ward and pressure inputs and matched
+geometries in LocalMagneticWilsonAlgebraInEverySlowState.txt, (6).
+Use the centered spatial adjoint plaquette F equal to
+(b/8)(3-Tr_ad U_p) minus its actual stationary mean. Put
+H_b(j)=<F,P^j F>_pi for j in lattice ticks. The cited estimate on
+the vacuum gives uniformly over integer 0<=j<=floor(b^(1/16))
+
+    H_b(j)=(3/2)k(j)^2+O(eps_b),
+    eps_b=b^(-1/240)(log b)^(1/4),  k(j)~1/(pi² j^4).
+
+The transfer is positive, so log H_b is convex. For any j=j(b)->infinity
+with j^8 eps_b->0, for example floor(b^(1/2000)), the ACTUAL normalized
+finite-precision response satisfies
+
+      j Q_early(P^(j/2)F) / ||P^(j/2)F||² -> 8.                    (4b)
+
+To see this, H_b(floor(tj))/H_b(j)->t^(-8) at every fixed t>0,
+uniformly for j replaced by j+1 or j+2 in the denominator. Squeeze
+each unit forward slope of log H_b at j and j+1 between its secants to
+floor((1-delta)j) and ceil((1+delta)j), 0<delta<1. After multiplying
+by j the bounds tend to 8 log(1-delta)/delta and -8 log(1+delta)/delta.
+Let delta decrease to zero. Thus j log[H_b(j+2)/H_b(j+1)]->-8 and
+H_b(j+1)/H_b(j)->1. By (1) the numerator before multiplication by j
+is H_b(j+1)-H_b(j+2), proving (4b). This avoids differentiating the
+absolute Ward error at one tick. It also gives the block limit
+[G(ja+a)-G(ja+h_block+a)]/G(ja)->1-(1+t)^(-8) when h_block/(aj)->t>0
+in this same range for this source. The preparation aj tends to zero.
+The positive rate seen here is compatible with power-law correlations
+in the infrared and gives no uniform estimate at late physical times.
+For an explicit spectral test, compare H_0(j)=(1+j)^(-8) to
+H_m(j)=exp(-amj)H_0(j). Both are Laplace transforms of positive
+measures, the second translated by am in lattice energy. On every
+window j<=b^K with fixed K they agree to relative error O_m(a b^K).
+Both also give (4b) when j grows in that window. At physical time t,
+after the common multiplicative normalization a^(-8), their limits
+are t^(-8) and exp(-mt)t^(-8). Their late physical rates differ by m.
+These spectral examples test that extrapolation only.
+
+The per-source heat analysis is essential even before any continuum
+limit. For the actual smooth centered cut-density score
+X_e=(-Delta_e h²)/h², HeatPreparedWilsonCasimirTestsAndPlaquetteScore.txt
+gives C_e(0) comparable to b² and C_e(v) >= c b² exp(-C v), with
+C_e(v)=<X_e,P^v X_e>.
+Its one-link scalar score lower bound forces
+C_e(2v+2)-C_e(2v+4)>=C_e(v+1)^2/[C(1+b)^2].
+Unit losses decrease with the clock, so (1) gives
+Q_early(P^v X_e)=C_e(2v+1)-C_e(2v+2)>=c b² exp(-C v).
+This is another neutral signal of the unmodified action. Its available
+lower estimate decays exponentially in lattice ticks.
+
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt gives a more
+local calculation for the bare fundamental plaquette. Reveal the other
+links at precision b and vary only its four. Throughout a fixed terminal
+fraction of the interval [0,b] their summed expected squared covariance
+is bounded above and below by constants times b^(-3), independently of
+volume on the stated geometries. Integrating yields an order-b^(-2)
+signal for this specific gauge-invariant source. This uses the original
+one-link conditionals and local price moments.
+
+4. How close can two slowly escaping cut regions be?
+
+Let D,Dc be complementary invariant cut events at one fixed regulator
+with positive measures. Write h_i for their nonnegative L²(pi)-unit
+confined Perron functions extended by zero, r_i=||1_i P 1_i||, and
+delta_i=1-r_i. As in ConfinedWilsonPathsAndLocalNodalPartitions.txt,
+the stationary one-transition law in bank i is the adjacent Wilson pair
+weighted by h_i(X)h_i(Y)/r_i. In temporal gauge the lift has the same
+bank amplitudes by positivity and uniqueness. Let mu_i be the law of
+S=X+Y in these two respective confined processes. In each, W_b=b S+B_b
+is a Gaussian mixture with unchanged independent noise covariance bI.
+Denote its law by rho_i and the original midpoint law by rho.
+
+The map Tf=E[f(Y)|W_b] satisfies T*T=P. Conditional independence at
+the midpoint gives d rho_i/d rho=(T h_i)^2/r_i. The Hellinger affinity
+(the integral of the geometric mean of two densities) is consequently
+
+        Aff(rho_1,rho_2)=<h_1,P h_2>/sqrt(r_1 r_2)
+                   <=sqrt(delta_1 delta_2/(r_1 r_2)).               (4)
+
+For the inequality use orthogonality of h_1,h_2 and Cauchy-Schwarz for
+the positive form I-P. This involves the actual two confined processes;
+their exterior distributions can be disjoint.
+
+For ANY coupling of mu_1,mu_2, joint concavity of the geometric mean
+lower bounds the affinity of their Gaussian mixtures by the mean of the
+component affinities. The latter are exactly exp(-b|S-S'|²/8).
+The same bound holds for any coupling of the two ORBIT distributions
+with d_orb(S,S')=min_g |S-gS'| in place of the ambient distance.
+Indeed choose representatives aligned to minimize distance and apply
+the same independent Haar vertex gauge to both. This restores the
+correct invariant marginals. Measurable approximate minimizers from a
+countable dense group subset suffice by compactness and passage to the
+limit. The residual gauge acts on the two endpoints simultaneously.
+
+In particular for sign banks of a real eigenfunction with eigenvalue
+exp(-e), e dimensionless, both r_i>=exp(-e) by the nodal Rayleigh
+bounds. Every orbit coupling Gamma then satisfies
+
+              e >= log(1+ E_Gamma exp[-b d_orb(S,S')²/8]).            (5)
+
+If b/log(1/a) tends to c_G>0 and e=O(a), for every fixed D0²<8/c_G the
+mass Gamma(d_orb<=D0) tends to zero, bounded by (exp(e)-1)exp(bD0²/8).
+Conversely a successful coupling at this distance with probability
+bounded below would exclude such a slow mode. The distance is the full
+product Euclidean norm, without division by volume. The unknown part
+is constructing such a coupling between the actual candidate banks.
+
+Uniform alignment of all flat histories already fails. On a spatial
+N³ torus take the two time-constant endpoint pairs x=y=the identity
+and x'=y'=a flat array with holonomy exp(i theta) around the first
+cycle, concentrated on one seam, other links identity. Each has zero
+spatial and temporal plaquette price. The minimum squared orbit distance
+of their sums is 16 N³ sin²(theta/(2N)), 0<=theta<=pi. Along each first-
+direction line the gauge-minimization cost is four times the energy of
+a unit-quaternion chain with its endpoints twisted by multiplication
+by exp(i theta). As a real orthogonal map this multiplication has
+complex eigenphases +/-theta, so the twisted discrete Laplacian has
+minimum 4 sin²(theta/(2N)). Sum its lower bound on N² lines. Equality
+is attained by the evenly spaced Cartan rotation along each line with
+constant transverse gauges, at zero cost in the other directions. Taking
+theta=pi/2 gives growing distance even after allowing electric-center
+flips. This tests a putative all-exterior proof of (5). The probabilities
+of such histories under the confined Wilson measures are a distinct issue.
+
+5. A calibrated non-Abelian benchmark
+
+The earlier scalar-Casimir response can miss bounded physical energies
+even after arbitrarily long heat preparation. For a diagnostic take
+the original two-dimensional SU(2) Wilson action with ONE spatial
+circle, fixed circumference L0, N=L0/a links and b=kappa/a². This scaling
+is specific to the two-dimensional comparison. There are no spatial
+plaquettes, h=w=1, and the temporal-gauge kernels are independent
+central convolutions. For a fixed even l>=2 the centered gauge- and
+center-invariant character F=chi_l(U_1...U_N) has Haar norm one. Its
+transfer eigenvalue is r=[I_(l+1)(b)/I_1(b)]^N. This follows by
+integrating each link in the spin-l/2 representation. Equivalently
+the single-link multiplier is obtained from the S³ angular law
+proportional to exp(b cos theta)sin²(theta)dtheta and the normalized
+character sin((l+1)theta)/[(l+1)sin theta]. Its expansion at fixed l is
+1-l(l+2)/(2b)+O_l(b^-2) by the fixed-order Bessel asymptotic. Hence
+
+                    -log(r)/a -> L0 l(l+2)/(2 kappa)>0.
+
+For D_e=-Delta_e one has D_e F=l(l+2)F. All N spatial links here are
+pairwise noncofacial. The normalized mixed scalar response of (10) in
+WilsonGraphNodalTestsAndElectricCasimirShells.txt is exactly
+
+        r² [(1+[l(l+2)]²/(C(1+b)²))^N-1] = O_l(a³).
+
+Dividing by the one-tick physical time a gives zero in the limit, for
+every preparation since normalization cancels its eigenvalue factor.
+In the same normalized state Q_early/a=r(1-r)/a tends to the strictly
+positive flux energy above. This compares the two detectors on a fixed
+continuum-calibrated state. The circle flux level is not a four-
+dimensional infinite-volume particle. For the SU(2) character coefficients
+see https://academic.oup.com/ptep/article/2021/12/123B03/6415218 .
+
+In four dimensions HeatPreparedWilsonCasimirTestsAndPlaquetteScore.txt
+also gives a compactness obstruction for arbitrarily chosen one-
+plaquette polynomials, and a positive, volume-uniform bound for one
+actual centered cut-density score over a fixed number of ticks. The
+clock in its lower bound is too short to establish a physical gap.
+
+WilsonGaussianMidpointTests.lean checks the Gaussian square cancellation,
+the two-bank Hilbert space overlap bound, the block sum, and the
+decreasing-tilt inequality for an arbitrary probability measure. The
+posterior and transport arguments in this note are analytic. A positive
+lower bound on (2) relative to h_block G(s) for the required sources,
+and the continuum construction, remain outstanding.

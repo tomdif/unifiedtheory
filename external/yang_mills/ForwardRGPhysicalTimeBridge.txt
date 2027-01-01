@@ -1,0 +1,210 @@
+AN EXACT FORWARD RG CORRELATION BRIDGE AND ITS PHYSICAL CLOCK
+2026-11-16. Twentieth swarm round, parent derivation.
+Construction granted. Continuum Yang--Mills mass gap UNPROVED.
+
+1. Result and limitations
+
+The accepted stochastic RG kernel preserves a separated reflection
+Gram matrix EXACTLY when coarse observables are pulled forward to
+functions of the original fine field. No density division, guessed
+effective Wilson action, or perturbative comparison is needed. A
+deterministic bound on its full dependency radius is uniform in the
+number of RG steps and tends to zero as the retained scale is refined.
+
+This proves reflection positivity for a buffered coarse observable
+space in the actual finite torus. In an infinite-time stationary Wilson
+path law at fixed spatial cutoff, the same argument gives an isometric
+embedding of that coarse space into the fine physical Hilbert space.
+It intertwines time translations with the ACTUAL physical time a_m.
+It does not assert an unrestricted semigroup on a finite time torus.
+
+Two additional tasks remain for the accepted continuum construction:
+convergence of these forward-probe matrix elements to its OS theory,
+and density or low-energy completeness of their images. Neither is
+inferred just from a shrinking dependency radius. The Bayesian
+posterior map is not silently identified with the physical adjoint.
+
+2. The actual kernels and the direction of the map
+
+Use the pinned source at revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98, under
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/.
+RG/Block.lean defines the actual normalized kernel k_j(U,dV), from
+level j+1 to level j. Given U, it samples independent physical SITE
+tags, then independent bond tags conditional on the endpoint site tags,
+then independent link noises about the predictions. Branch likelihoods
+and every shared endpoint tag are retained.
+
+Write
+
+ P_j f(U)=integral f(V) k_j(U,dV),
+ P_(N,m)=P_(N-1)...P_m,       mu_m=mu_N k_(N-1)...k_m.       (1)
+
+P maps a coarse OBSERVABLE to a fine observable. It is the ordinary
+Euclidean-L2 adjoint of the posterior C, not the posterior itself.
+All measures in(1) are normalized by the same original partition.
+P is positive and unital, preserves constants, and contracts the
+supremum norm. Gauge covariance and signed lattice symmetry are the
+actual RG/History.Calendar.BlockControl.gauge and symmetric receipts.
+
+For coarse functions f,g whose full VERTEX support sets are disjoint,
+the latent variables used to generate their links are independent given
+U. Therefore, EXACTLY and pointwise in the fine field,
+
+                 P_j(conj(f)g)=conj(P_j f) P_j g.          (2)
+
+Disjoint link sets alone are insufficient: two bonds sharing a site
+can share its frame tag. The input patches may overlap in(2), because
+U is fixed. Their overlap matters at the NEXT stochastic level, where
+those input links become random again.
+
+3. A uniform physical bound on the complete dependency cones
+
+Patch.radius=(J+3)L in RG/Patch.lean. The axial paths used by frame
+selection, the branch tests and their probabilities stay inside that
+patch. A connector adds a straight path of L fine links; its other
+endpoint frame is based at the neighboring coarse site. Consequently
+one coarse observable with vertex support S pulls to a fine observable
+whose vertex support lies within physical max-distance
+
+                   h_j=(J_(j+1)+4) a_j                  (3)
+
+of S. This safe bound includes the full selection probabilities, not
+only the selected Wilson paths. Since a_(j+1)L_j=a_j, no blocking
+factor is interpreted as a new physical duration.
+
+Iterating gives the complete physical halo
+
+ H_(m,N)=sum_(j=m)^(N-1)(J_(j+1)+4)a_j.
+
+The accepted Fits.stepSlow gives J_(j+1)<=J_(m+1)+(j-m), and the
+actual block sizes obey L_j>=3. Thus a_j<=a_m 3^(-(j-m)), and
+
+ H_(m,N)<=H_m:=a_m[(3/2)(J_(m+1)+4)+3/4].                 (4)
+
+The right side is uniform in N and in period. Moreover J_(m+1)
+grows at most linearly in m and a_m decays at least geometrically,
+so H_m tends to zero. No logarithmic approximation to a is used.
+
+If two coarse supports have disjoint expanded cones at EVERY level,
+apply(2) successively to prove
+
+ P_(N,m)(conj(f)g)=conj(P_(N,m)f) P_(N,m)g.              (5)
+
+A sufficient condition is that their H_m-neighborhoods be disjoint.
+Near a reflection plane, it suffices for their coarse supports to be
+on opposite sides at distance greater than H_m. On a torus the same
+margin is needed from the opposite reflection seam: a dependency cone
+must not reconnect to the other one by wrapping around the period.
+
+4. An exact original-law reflection Gram identity
+
+Let R be the linear pullback by Euclidean time reflection. Let f,g be
+bounded, gauge-invariant coarse observables whose supports lie in
+ H_m<t<P/2-H_m on a period-P torus, with the other coordinate supports
+also interpreted with their true local halos. The actual signed-symmetry
+receipt and normalized Haar changes of variables give RP=PR. Equation(5)
+and the EXACT pushed probability give
+
+ integral conj(R f)g dmu_m
+   =integral P[conj(R f)g] dmu_N
+   =integral conj(R(P f)) P g dmu_N.                     (6)
+
+All terms involve the same accepted history and beta values. Since P f
+and P g are actual gauge-invariant functions on the positive fine half,
+original Wilson reflection positivity makes(6) positive semidefinite
+for any finite family of such f. This is a genuine finite-torus theorem,
+not a change of the coarse action to Wilson form.
+
+The map [f]->[P f] is consequently an isometry between the corresponding
+Gram quotients and their completions. Every original conditional branch
+and noise normalizer has already been integrated in P. A large noise
+variance changes the coarse Gram and the fine image together; it does
+not create a physical attenuation factor that can be counted as a mass.
+
+Formula(6) also holds with aligned translations whenever all supports
+and dependency cones remain within the nonwrapping window. For a source
+product inside one half, P of that ENTIRE product must be used. It need
+not equal the product of individually pulled sources when their cones
+meet. No contact contribution is discarded.
+
+5. A stationary physical subspace with the exact clock
+
+There is a separate, useful infinite-time version. Fix a finite spatial
+lattice, its fine spacing a_N, and its actual stationary Wilson path law
+from the positive transfer operator and its true Perron function h.
+Use the same local kernel formula on the infinite time cylinder with a
+fixed finite sequence of RG steps. The finite site/bond tag kernels and
+independent noises define a probability kernel on cylinder functions.
+Their consistency and finite dependence give its extension; the local
+symmetries and(2)--(5) are unchanged. Spatial periods must be large enough
+for the same patch conditions. This is a stationary-path application of
+the local kernel, not an identification with an isotropic finite torus.
+
+Take the algebra of bounded gauge-invariant coarse cylinder observables
+supported strictly after time H_m. There is no second temporal seam.
+Its reflected Gram is positive by(6). Let I map its Gram completion
+isometrically into the physical fine Hilbert space by I[f]=[P f].
+For every integer k>=0, translation equivariance gives
+
+ e^(-k a_m H_fine) I[f] = I[tau_(k a_m) f].              (7)
+
+There are exactly a_m/a_N fine time steps per coarse step. The kernel's
+RG index and the auxiliary heat-bath update count do not replace this
+clock. Its unknown stationary Perron boundary weights remain in the
+fine physical inner product throughout.
+
+The closed image K_m of I is invariant under the bounded self-adjoint
+operator e^(-a_m H_fine). Therefore it is reducing. The coarse positive
+time-step operator is its restriction, transported by I, and is positive
+and contractive. Its continuous physical generator is the restriction
+of H_fine, via functional calculus of e^(-a_m H_fine). This construction
+does not require posterior C to preserve positive-time support.
+
+In particular, for a coarse probe f, every physical heat matrix element
+of its image is exactly the corresponding coarse Gram translation at
+aligned times. Coarse stochastic noise creates no new energy scale.
+This is a statement about a physically defined SUBSPACE, not proof that
+all fine or continuum physical states lie in it.
+
+6. What would make this useful for the mass gap
+
+The map P is now a correlation-preserving way to attach a physical clock
+to coarse probes. If one proves a common exponential bound for their
+dyadic heat differences, it excludes the corresponding energy interval
+on their closed physical span. The exponent must be measured against
+time k a_m, with one positive physical m independent of the cutoff.
+
+To obtain the requested continuum conclusion, one must additionally
+identify limits of these forward probes in the actual constructed OS
+theory and show that their span exhausts its nonvacuum low-energy sector
+(or independently control the orthogonal sector). A shrinking halo in(4)
+is a locality fact, not this completeness theorem. Arbitrary stochastic
+channels can lose observables even when local.
+
+In particular, no cancellation of the posterior reconstruction residual
+of SwarmPosteriorCovarianceDecay has been proved by(6). Euclidean
+conditional covariance, coarse Gram isometry, and a physical orthogonal
+projection are different objects until their domains and support have
+been identified. The accepted normalized sources cannot simply be
+replaced by convenient forward coarse probes.
+
+The finite-torus identity is available now; the stationary subspace
+theorem states its precise physical interpretation. Actual continuum
+convergence/completeness and the common exponential estimate remain open.
+
+7. Verification
+
+scripts/probe_yang_mills_forward_rg_physical_time.py checks dependency
+cones, the exact geometric halo bound, shared-tag independence conditions,
+reflection Gram identities with full probabilities, and the unchanged
+physical spectral rate in a finite transfer example. Finite subgroup
+examples check these algebraic statements only; they are not the
+accepted nonlinear branch algorithm or continuum mass-gap evidence.
+18 high-level checks and compilation PASS:4 exact halo sums,4 full
+patch/connector and opposite-seam inventories,3 shared-tag covariance
+checks,3 complete reflected Gram checks and4 Perron clock checks.
+Both source and projection branches independently reviewed the proof;
+the source branch also audited the diagnostic code. The universal
+statements are proved analytically above. No Lean edit, remote job,
+commit or push is made; prior hashed artifacts are retained.

@@ -1,0 +1,204 @@
+ALL INTERIOR OBSERVABLES AT FIXED PHYSICAL CELL SIZE
+18 November 2026. Analytical argument under the original Wilson
+chessboard input. The four-dimensional physical mass gap remains open.
+
+1. A conditional independence estimate in total variation
+
+In the isotropic SU(2) Wilson torus take an embedded four-dimensional
+cubical box B and its enlargement B' by h fine steps in every
+direction. Let S be the closed cubical collar between the two boundary
+surfaces. Its geometry is S^3 times an interval. Observe only
+
+  Y = (Ad U_e : e an edge in S).
+
+Let I be all fundamental link variables in B, and O all fundamental
+link variables exterior to the interior of B'. Inner and outer
+boundary links may be included on their respective sides. Then,
+uniformly at large beta,
+
+ E TV(law(I,O | Y), law(I|Y) x law(O|Y))
+           <= C |faces(boundary B)| exp(-c beta h).                      (1)
+
+TV is half the L1 distance, hence controls every bounded joint test.
+In particular (1) has no multiplicative dependence on the dimension
+of the interior observable space. The expectation is over actual
+adjoint boundary data. Unit changes of the chosen thickness convention
+can be absorbed into c for h>=4.
+
+2. How the entire interior is exchanged
+
+Take U,V independent from the original conditional law given Y. Only
+in S do we need relative link signs V_e=(-1)^epsilon_e U_e. There
+D=d epsilon is a closed face cochain over F_2. Connect disagreeing
+faces if they lie on a common elementary three-cube of S. A component
+defines a closed cochain because the parity on every cube is even
+and all disagreeing faces of that cube belong to one component.
+Let X denote a component meeting both boundary faces of the collar
+(meaning a two-face on each boundary). Outside X, take C to be the
+union of components which meet the inner boundary. Then C is closed,
+C=D on inner faces, and C=0 on outer faces.
+
+There exists an edge cochain b satisfying
+
+ db=C,           b=epsilon on inner edges,           b=0 on outer edges. (2)
+
+Indeed extend the prescribed boundary values arbitrarily to b0 on S.
+C-db0 vanishes on both boundaries and is a relative two-cocycle.
+H^2(S,boundary S;F_2)=H^1(S^3;F_2)=0 by the interval product, so
+it has a primitive zero on both boundaries. Add this primitive to
+b0. Fix an ordering and choose the solution from epsilon,D alone.
+
+Exchange U and V on the ENTIRE interior, multiply both by (-1)^b
+on S, and leave both exterior configurations fixed. The prescriptions
+agree on shared boundary edges by (2). The map is an involution:
+relative signs in S were unchanged. On interior faces the two
+actions swap. On the affected collar faces C is a subset of D, so
+their two traces are opposite and their paired weight is unchanged.
+Exterior faces are fixed. Conditional counting measure on the sign
+fibers, product Haar on the unobserved links and the two Wilson
+weights are all preserved. Choose the identity map on X. This gives
+a measure-preserving conditional coupling in which the first
+configuration after the operation has interior V_I and exterior
+U_O except on X. Before switching, (V_I,U_O) has the product law
+given Y; after switching, the first copy has the true joint law.
+The conditional TV is therefore <=P(X|Y).
+
+A crossing has a simple path of at least c0 h distinct disagreeing
+faces starting at an inner boundary face, with at most 20 choices per
+step. Each face forces one of the two original Wilson marginals to
+have nonpositive trace. For k prescribed faces, sum the 2^k assignments
+of a replica and use Cauchy-Schwarz with the original joint hot-face
+estimate of CenterLiftSwitchingAndAdjointWilsonRecovery.txt, section 1.
+This gives 2^k exp(-c1 beta k/2) before counting paths. Summing paths
+and averaging proves (1). No assumption that an entire individual
+layer has positive traces is made.
+
+3. Fixed physical cells and a complete observation of local sources
+
+At fixed physical period P the number of faces on a box boundary is
+O((P/a)^3). Take h=ceil(sqrt(log(1/a))) along beta asymptotic to
+c_G log(1/a), c_G>0. The bound in (1) is smaller than every fixed
+power of a, while the physical collar thickness a h tends to zero.
+In particular B can have FIXED positive physical side lengths.
+
+One can choose coarse coordinate grids of fixed physical spacing
+ell>0 (up to rounding fine sites) and keep only the four-dimensional
+adjoint collars of their three-dimensional faces. For finite P with
+a compatible grid, their fine-link fraction is O(a h/ell). A
+rectangular union of these cells has its enveloping collar among
+the observations if the observed layers extend h fine steps on
+both sides of each coarse hyperplane. For a compact source inside
+the union, replace it by its true conditional mean given that
+enveloping collar. Equation (1) controls its correlation with EVERY
+bounded exterior test by C ||F||inf ||G||inf times the RHS of (1).
+Choose a rectangular enclosure strictly inside positive time and
+its reflection strictly outside the first enclosure. Pairing with
+the reflected difference then gives absolute approximation in the
+original Osterwalder-Schrader norm. This works for the calibrated
+core with its fixed polynomial bare costs, at original placements.
+One may enclose a whole finite smeared word rather than place a
+separate collar around every summand.
+
+For density at a chosen ell, shift positive-time sources forward by
+a fixed s greater than several grid spacings, allowing mesh and
+period margins for each compact source. In the granted physical
+Hilbert space this applies exp(-sH) to a dense core. Its range is
+dense because it is bounded, self-adjoint and has zero kernel.
+Thus sources admitting the extra buffer still span densely. The
+finite-volume rectangular enclosure must embed; for each fixed
+compact support this holds in the subsequent large-period limit.
+The measure on the retained faces is its induced Wilson marginal.
+
+4. Whole spatial time cuts and the winding signs
+
+For a time collar S=T^3 x [0,h], H^2(S,boundary S;F_2) has dimension
+three. Even D=0 is compatible with a relative sign field having odd
+winding around a spatial cycle. Equation (2) can then fail.
+
+There is a concrete observation that repairs precisely this topology.
+In the spatial three-torus let K be the connected union of three
+coordinate cycles, one around each direction, through one base vertex.
+Keep the adjoints throughout the time collar and the fundamental links
+on K x [0,h]. Since the adjoints there are already known, the latter
+observation adds at most one binary sign per ribbon edge, O(Nh) signs
+for fine spatial side N. This is an upper bound, not a minimal-bit claim.
+Now epsilon=0 on the ribbons. Take b=0 there in (2). Set
+
+  P0=(T^3 x {0,h}) union (K x [0,h]).
+
+The relevant obstruction vanishes:
+
+ H^2(T^3 x [0,h], P0;F_2) = H^1(T^3,K;F_2) = 0.                         (3)
+
+The product with the relative interval shifts the degree by one.
+In the exact sequence of (T^3,K), the restriction in degree zero is
+an isomorphism because K is connected, and the restriction in degree
+one is injective because its three cycles generate the spatial H_1.
+On a ribbon face D=0 and hence C=0. Thus the relative cocycle
+argument proves (2) with the ribbon constraints; the switch
+preserves every actual observation.
+
+On the time circle take TWO disjoint such collars partitioning the
+remaining times into two arcs. Orient each collar from the arc being
+swapped to the one kept. Solve (2) on each, swap the whole first arc,
+and leave the second fixed. The two arcs are conditionally independent
+in TV up to
+
+  E TV(law(I,O|Y),law(I|Y) x law(O|Y)) <= C N^3 exp(-c beta h).          (4)
+
+This follows by adding the two crossing estimates. The arc observables
+can use all space at all their times, including winding sectors. A
+single collar on a time circle does not separate the circle. Rates
+(1) and (4) concern conditional dependence across the observed walls.
+
+5. What would still give the mass
+
+At coarse times separated by a fixed positive physical interval, the
+remaining wall observations have their full joint Wilson distribution.
+For a positive-time calibrated source with reflected support across
+the observed cuts, (4) lets that distribution carry its full connected
+reflection correlation to errors smaller than any bare calibration
+power. Showing decay of its vacuum-subtracted correlation as the
+number of physical intervals grows is still necessary. Perfect
+conditional separation alone permits a massless field: the Gaussian
+free field is exactly Markov at a full boundary and propagates its
+long-wavelength modes through that boundary. This is the distinction
+between controlling a conditional product approximation and obtaining
+a strict contraction on the actual distribution of boundary values.
+
+In particular there is a wall test in the physical norm without a
+one-link influence estimate. Choose a physical time T equal to an
+integer number of grid spacings. Take the dense buffered time-difference
+core orthogonal to ker H as in OneCutThermalTestingAndPhysicalSpectrum.txt.
+For nonzero [F] let f be its local collar representative in section 3;
+use translates of its collar at translated insertions. Then
+
+  q_F(T) = lim_(P -> infinity) lim_(a -> 0)
+                E[(Theta f)(tau_T f)] / E[(Theta f)f],
+  sup_F q_F(T) = ||exp(-T H) on (ker H)^perp||.                         (5)
+
+Use the granted source limits, or their prescribed convergent
+subsequence, for each fixed F. The denominator tends to ||[F]||^2>0
+in the ordered limits, and Theta includes complex conjugation.
+The shrinking-collar replacement in both Gram products proves the
+first expression equals the original normalized heat expectation.
+Density and the spectral theorem prove the second. No exchange of
+the supremum with a cutoff limit is used. A bound on this supremum
+strictly below one at just one T would give a positive mass.
+
+The strength of (1) alone can be tested in a neutral massless
+comparison. Take independent Euclidean massless Gaussian vector
+potential components with covariance 1/(4 pi^2 |x|^2) in four
+dimensions; use the curl F_12 to read the free Maxwell field. The
+local Gaussian lattice action factorizes across a full observed
+separating boundary. At temporal separation t and zero spatial
+separation the curl covariance is
+-(partial_1^2+partial_2^2)(1/(4 pi^2 |x|^2))=1/(pi^2 t^4).
+Consequently the connected covariance of its Wick square is
+2/(pi^4 t^8), by Wick contraction at distinct points. These are
+gauge-invariant observables. Thus even exact conditional factorization
+can coexist with a power law in the unconditioned boundary channel.
+This calculation does not give q_F for the non-Abelian Wilson measure.
+
+This derivation is analytical. Finite relative-cochain and kernel
+checks are in scripts/probe_yang_mills_adjoint_physical_boundaries.py.

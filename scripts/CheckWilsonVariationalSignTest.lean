@@ -1,0 +1,21 @@
+import UnifiedTheory.Audit.WilsonVariationalSignTest
+
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.sign_normalization
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.sign_payoff
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.cost_lower
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.cost_upper
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.payoff_linear
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.tail_target
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.calibrated_threshold
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.thermal_threshold
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.clocks
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.strip_cost
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.slope_bounds
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.root_cauchy
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.kl_identity
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.exponential_squeeze
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.orbit_likelihood
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.erase_prefix
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.remaining_information
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.fixed_strength
+#print axioms UnifiedTheory.Audit.WilsonVariationalSignTest.quarter_cost

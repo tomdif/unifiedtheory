@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonPairResponseBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.sum_of_readings
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.split_cauchy
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.optimum
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.completing_square
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.concave_gap
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.pure_frequencies
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.bernstein_target
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.zero_shift
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.decay_test
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.resolvent_rate
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.exponential_lower
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.short_displacement
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.tangent_gap
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.interval_monotone
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.interval_mass
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.band_example
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.one_lifetime
+#print axioms UnifiedTheory.Audit.WilsonPairResponseBounds.displacement_example

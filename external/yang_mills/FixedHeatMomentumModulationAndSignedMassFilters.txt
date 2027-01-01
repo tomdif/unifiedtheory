@@ -1,0 +1,453 @@
+A fixed-physical-time momentum comparison for the full Yang--Mills threshold
+
+18 November 2026. Work conditionally in the selected positive-metric
+relativistic phase of the pinned ym-20261028 construction. Use physical
+units throughout. The gap is open. This test uses TWO ordinary positive
+heat norms at the SAME physical time and Gaussian spatial width. It gives
+a sharp strict bound for invariant derivative preparations with bounded
+coefficient sign changes. A uniform improvement over all such preparations
+would give a mass. The bound derived here can deteriorate with the number
+of sign changes.
+
+1. The physical ratio and its gapless reference value
+
+Use the radial spectral measure rho(dx) of TwoCopyLocalCubicMassDetector.txt,
+sections 1 and 2, with x the squared invariant mass. Briefly, choose a
+normalized positive countable mixture of local word vectors with dense
+linear span, including the vacuum with positive weight. On two independent
+copies take the mass-squared pushforward lambda of the convolution of
+their four-momentum laws. The total wave operator and Lorentz average
+described there give the usual scalar shell measure rho=16 pi^3 x lambda
+on x>0. The infimum of its mass support is the full nonvacuum threshold m:
+the vacuum summand detects timelike one-copy momenta, and if only a
+punctured null orbit produces soft one-copy energy, two nonparallel such
+momenta yield arbitrarily small positive masses. Conversely sums of
+nonzero forward momenta cannot lower a positive invariant mass. The
+measure has infinite support: opposite boosts of a nonzero mass orbit
+give continuously varying timelike sums in the support, and the same
+holds for pairs on a null orbit. This use of two copies is essential
+if the stress trace of one copy is not known to see the full spectrum.
+
+Apply a real polynomial P of the total mass squared to the source,
+so its squared weight is |P(x)|^2. At positive heat time t, use a
+spatial Gaussian smearing with squared momentum envelope
+exp(-sigma |p-k|^2), sigma>0, k in R^3. Denote the heat Gram by
+  G_P(t,k) = int |P(x)|^2 B_k(t,x) rho(dx),
+  B_k(t,x) = int_R3 e^(-sigma |p-k|^2) exp(-t sqrt(x+|p|^2))
+                       dp / [2(2pi)^3 sqrt(x+|p|^2)].                    (1)
+These are finite positive quantities, including for k=0. In position
+space the two Gaussian smearings differ only by a plane-wave phase.
+Equivalently the squared norms use heat evolution by t/2. Applying the
+polynomial before the Lorentz average differentiates the simultaneous
+translations of the original two local words and preserves support of
+the primitive word derivatives. The spatial Gaussian and subsequent
+averaging need not be compactly supported. For each fixed polynomial
+and clock the target is given by limits of ordinary correlations:
+truncate the positive source and boost integrals, and approximate
+Schwartz smearings and their derivatives in the physical Hilbert
+norm. The ordered lattice limits for fixed tests occur before any
+optimization over P. No finite-cutoff Lorentz symmetry or uniform
+relative error for approximate zero denominators is assumed.
+
+Real sources suffice. Multiply the spatial Gaussian separately by
+cos(k dot q) and sin(k dot q), with q the spatial position. The sum
+of the two heat Grams cancels their cross terms and gives the mean
+of the two opposite modulations. Radial symmetry makes this mean
+G_P(t,k). The cosine alone would give
+[G_P(t,k)+exp(-sigma |k|^2)G_P(t,0)]/2.
+
+Write x_*=m^2. At fixed t,sigma and k!=0 define for x>=0
+  w_x(u)=u^(-1/2)(sigma+u)^(-3/2) exp[-t^2/(4u)-xu],  u>0,
+  D(x)=int w_x(u)du,
+  r(x)=int w_x(u) exp[-|k|^2 sigma u/(sigma+u)]du / D(x).
+Then the exact equality for the whole physical detector is
+             inf_(P nonzero) G_P(t,k)/G_P(t,0) = r(x_*).                (2)
+In particular a uniform strict improvement on the known positive
+number r(0) would prove a positive gap. If the improvement gives a
+lower bound q between r(0) and 1, then m>=sqrt(r^(-1)(q)).
+All norms in this comparison already include the fixed physical heat.
+
+For the formula, use
+ e^(-t sqrt(v))/sqrt(v)=pi^(-1/2) int u^(-1/2)e^(-uv-t^2/(4u))du
+and complete the spatial Gaussian square. It gives B_k/B_0=r(x).
+The integrand exp[-|k|^2 sigma u/(sigma+u)] is strictly decreasing
+in u. Increasing x multiplies the positive normalized u measure
+by another decreasing function proportional to exp(-delta u), giving
+strict increase of r by the elementary covariance identity. Dominated
+convergence gives continuity down to 0, and concentration at u=0 gives
+r(x)->1 as x increases without bound. Thus the ratio for P is an
+average of r against |P|^2 dnu, where dnu=B_0(t,x)rho(dx).
+
+For numerical quadrature set z=u/(sigma+u), c=t^2/(4 sigma).
+Then w_x(u)du=sigma^(-1) z^(-1/2)
+exp[-c(1-z)/z-sigma x z/(1-z)] dz, and modulation multiplies this
+by exp(-sigma |k|^2 z). In particular
+D(0)=(2/sigma)[1-sqrt(pi c) exp(c) erfc(sqrt(c))].
+
+Polynomials are dense in L2(nu) despite the square root in the physical
+heat. Lift x=y^2 to the even measure on R. It has a finite exp(c|y|)
+moment for any 0<c<t, by (1) and rho=16 pi^3 x lambda with lambda
+finite. If an L2 vector annihilates all ordinary polynomials, the
+Fourier transform of its signed measure is holomorphic in a strip
+and has all derivatives zero at zero. Uniqueness of that transform
+makes the vector zero. The even part of polynomial approximation
+therefore supplies polynomials in x. Approximate indicators of
+neighborhoods of x_* to prove (2). This argument does not require
+any specified threshold mass density or an isolated particle pole.
+
+As x decreases to zero, in fixed mass units,
+   r(x)-r(0) = [r(0)-exp(-sigma |k|^2)] x log(1/x)/D(0) + O(x).        (3)
+Indeed w_0(u)=u^(-2)(1+O(1/u)) near infinity, and the extra factor in
+the numerator is exp(-sigma |k|^2)+O(1/u). Integrating 1-exp(-xu)
+against the common tail, splitting at u=1/x, gives x log(1/x)+O(x).
+In particular differentiating the normalized u-law at x=0 without
+handling this logarithm would give a divergent first moment.
+
+2. The exact optimum at bounded sign changes, with arbitrary derivative order
+
+Use the coefficient order of the real polynomial P(x)=sum c_j x^j in
+the monomial mass-squared basis, dropping zero coefficients. For K>=0
+let q_K be the smallest generalized eigenvalue of the positive Gram
+pair with indices 0<=i,j<=K:
+     A_ij=int x^(i+j) r(x) dnu,     B_ij=int x^(i+j) dnu.
+The following equality includes polynomials of UNBOUNDED total degree:
+
+  inf_(P nonzero, at most K changes of coefficient sign)
+            G_P(t,k)/G_P(t,0) = q_K > r(x_*) >= r(0).                 (4)
+
+To prove it first cap the degree at N>=K. The set of coefficient
+vectors with at most K sign changes is closed: a convergent sequence
+cannot create sign changes among entries that have nonzero limits.
+Normalize in the positive-definite B norm. There is a minimizer P,
+with l active monomials x^(d_i) and ratio q. On these coefficients
+small arbitrary variations preserve their signs and the norm can be
+restored by a positive scalar. Stationarity of the quotient gives
+    int x^(d_i) (r-q)P dnu=0  for i=1,...,l.                         (5)
+Since nu has infinite support and r is strictly increasing, q is
+strictly between the endpoint values of r and r-q has one sign
+change at a positive point.
+
+If (r-q)P had fewer than l sign changes on the positive real axis,
+take its j<l crossing locations. In the span of the first j+1
+active monomials there is a nonzero Q vanishing at those j points.
+By Descartes' rule it has at most j positive zeros with multiplicity,
+so the prescribed zeros are simple and exhaust them. Choose its
+overall sign so Q(r-q)P is nonnegative. This product is positive
+except at finitely many points, contradicting (5) and infinite
+support. Thus P must have l-1 distinct positive sign-changing
+roots. Descartes then forces l-1 coefficient changes, so l-1<=K.
+
+Factor out those roots: P=Q_0 S with deg Q_0=l-1. The coefficients
+of S are of one sign. For detail, multiplying any real coefficient
+sequence by x-z with z>0 raises its number of sign changes by at
+least one. After positive rescaling of coefficients the new sequence
+consists of successive differences b_(i-1)-b_i of the old one with
+zero endpoints. Its first nonzero sign is opposite the old first sign,
+a change of old sign contributes a difference of the departing sign
+(by summing across that transition), and the last difference has the
+old last sign. These disjoint witnesses prove the increase even with
+intervening zero coefficients. Apply this l-1 times. Now |S|^2 is
+nondecreasing for x>=0. Changing the measure |Q_0|^2 dnu by |S|^2
+can only increase the average of the increasing r. The ratio for
+P is thus >= that for Q_0, an ordinary degree <=K filter. Conversely
+all filters of degree <=K are admissible, proving equality for every
+N>=K and hence (4). Compactness at degree K and infinite support
+give strictness. In particular all positive-coefficient derivatives
+have the single unfiltered source as their exact worst case (K=0).
+The comparison itself uses positive physical norms; the sign changes
+here concern a physical source's derivative coefficients.
+
+At degree K the extremizer has a more specific form. Set z=r^(-1)(q_K)
+and dmu_z=[(r(x)-r(z))/(x-z)]dnu, with the continuous derivative at
+positive z. It is a positive measure. Then (x-z)P is orthogonal in
+this measure to every polynomial of degree <=K, by (5) using all
+coefficients as free unconstrained directions at degree K. Hence
+it is a multiple of the monic polynomial of degree K+1 orthogonal
+for mu_z. It has K+1 simple positive zeros. Also
+ int (x-z)Q(x)^2 dmu_z>=0 for deg Q<=K by minimality, with equality
+for P. The finite multiplication-by-x compression has eigenvalues
+given by those K+1 zeros (Gram-Schmidt's three-term recurrence).
+Thus z is its smallest zero. P has the other K positive roots and
+its K+1 coefficients alternate. This describes precisely the
+increasing cancellation pattern in the finite tests.
+
+3. A quantitative strict margin that does not use a bare preparation norm
+
+For an explicit degree-free lower bound on (4) in terms of K, choose
+the original countable detector to include ONE local centered stress
+trace word with a suitable smooth compact smearing. This added word
+changes the mixture and preserves its full-threshold property.
+One can arrange constants Y,c>0 with
+                     dnu >= c dx on [Y,2eY].                          (6)
+Here and below e in 2eY is Euler's number. A construction follows.
+The nonzero physical stress trace has positive invariant mass measure
+on some compact timelike bin [l,L] with 0<l<=L; its UV law and lack
+of null weight suffice. For two independent such source copies,
+take the spatial momentum of the first in a sufficiently small fixed
+ball and the second of length r along a fixed solid angle. The squared
+mass of their sum is z=x_1+x_2+2(E_1 E_2-p_1 dot p_2). Choose Y>4L.
+Over the bin and the chosen small ball there is a common compact
+positive r interval whose images contain [Y,2eY] with the r derivative
+positive and bounded away from zero and infinity: first do this
+at p_1=0, enlarging the r endpoints with a margin, then use compactness.
+Shell densities on that interval and small ball are bounded below.
+Choose the single compact test to have |f_hat| bounded below on
+the finite momentum sets in question, for example a sufficiently
+narrow spacetime mollifier of integral one. Integrating over this
+bin and changing variables from r to z yields a Lebesgue lower bound
+from this source pair in lambda. The factors x and B_0 are positive
+and continuous on the compact interval. This proves (6).
+
+Fix 0<b<Y. For K>=1 set R=exp(1/K). If c_j changes sign at most K
+times, choose one half-integer j_n+1/2 between each pair of successive
+opposite nonzero coefficients, with j_n>=0 and distinct. For Y<=y<=2Y
+the sequence in j
+ H(j)=epsilon y^j product_n [1-R^(j-j_n-1/2)]
+has the same signs as c_j where they are nonzero, after picking
+epsilon=+1 or -1. If there are k<=K transitions,
+   |H(j)| >= d_0^K y^j  at every integer j>=0
+for an absolute d_0>0. For completeness the ordered distances from
+j to these distinct half-integers are at least i/4 at rank i.
+Each factor is at least (1-e^(-1))min(distance/K,1). Their product
+is >=[(1-e^(-1))/(4K)]^k k! >=[(1-e^(-1))/(4e)]^K; the final
+bound also follows by completing the product of factors <=1 to K.
+In the expansion H(j)=sum_(i=0)^k h_i (R^i y)^j, one has
+sum |h_i|<=2^K. Consequently for all 0<=x<=b
+ d_0^K |P(x)| <= d_0^K sum_j |c_j| y^j
+                 <= sum_i |h_i| |P(R^i y)|.
+Square, integrate Y<=y<=2Y, and apply weighted Cauchy-Schwarz.
+Each changed interval lies inside [Y,2eY]. Using (6) gives constants
+A,B>0 independent of K and P such that
+ int_[0,b] |P|^2 dnu <= A B^K int_[Y,2eY] |P|^2 dnu.                (7)
+The estimate includes K=0 by monotonicity. At least 1/(1+A B^K)
+of the normalized mass is consequently above b (an endpoint atom
+may be assigned to the high part). Therefore
+ q_K-r(0) >= [r(b)-r(0)]/(1+A B^K).                                 (8)
+There is no condition on the coefficients' magnitudes, total order
+or the size of the source before heat preparation. Equation (8)
+still permits q_K to approach r(0) as K grows. Equations (2),(4)
+give q_K decreasing to r(m^2). Strict positivity for each finite
+K, even with its explicit bound, cannot establish the uniform
+strict margin.
+
+4. Testing controls at more than one positive physical time
+
+A bounded ratio of heat norms on a whole fixed positive-time band
+also leaves precisely this last issue. Fix 0<t_-<t<t_+. If x_*=0,
+the infimum in (2) is still r(0) even on preparations satisfying
+ G_P(t_-,0)/G_P(t_+,0) <= C_*
+for any C_*>B_0(t_-,0)/B_0(t_+,0). Indeed approximate the indicator
+of 0<x<=delta in L2(B_0(t_-,x)rho(dx)) by polynomials, to a relative
+error tending to zero. This interval has positive weight. All later
+unmodulated quadratic forms are dominated by the earlier one, as
+is the modulated k form at t by r<=1. On shrinking intervals
+B_0(v,x)/B_0(t_-,x) converges to its value at zero uniformly for
+t_-<=v<=t_+ by compactness and dominated convergence. Thus the
+entire normalized heat curve approaches that of the Gaussian-smeared
+massless shell while the modulated ratio approaches r(0).
+Conversely a uniform strict improvement even on this restricted
+family would already imply m>0. This argument does not assume that
+the physical Yang--Mills spectrum actually accumulates at zero.
+
+The remaining question is a bound on q_K uniformly in K for the
+actual interacting correlations. Knowledge of the ultraviolet
+Wilson cell pressure and of all bounded-sign comparisons above
+does not supply that bound. The source construction, the infimum,
+and the locality limitations here are continuum analytical results,
+without new Lean certification.
+
+5. An unsigned test at two fixed heat times
+
+The following formulation uses only positive spatial integrals of
+the unfiltered detector. It eliminates the derivative-source
+optimization. The cost is control at growing spatial separations.
+
+Keep sigma fixed. Write C(r) for the two-copy correlation (4) in
+TwoCopyLocalCubicMassDetector.txt, and g_sigma(q) for the centered
+three-dimensional Gaussian density with covariance 2 sigma I. Define
+
+ A_n(t) = int |q|^(2n) g_sigma(q) C(sqrt(t^2+|q|^2)) dq
+                    / [(4 sigma)^n (3/2)_n],       n=0,1,2,....        (9)
+
+Here (a)_n=Gamma(a+n)/Gamma(a). All the integrands in (9) are
+nonnegative after forming the continuum radial correlation C.
+This does not assert positivity of each microscopic Wilson estimator
+for C. A_0(t)=G_1(t,0). Let a_n(t)=A_n(t)/A_0(t).
+
+By (1), the Fourier transform of the positive density proportional to
+g_sigma(q) C(sqrt(t^2+|q|^2)) is G_1(t,k)/G_1(t,0). With the
+z-substitution in section 1 this is the characteristic function of
+a mixture of centered Gaussians of covariance 2 sigma z I. The
+mixing probability is
+ dZ_t(z)=c_t z^(-1/2) exp[-t^2(1-z)/(4 sigma z)]
+                   L(sigma z/(1-z)) dz,            0<z<1,
+ L(u)=int exp(-ux) rho(dx).
+Gaussian radial moments now give a_n(t)=int z^n dZ_t. For A_n the
+prefactor multiplying the unnormalized z integral is independent
+of t and n. The measure charges every subinterval of (0,1), also
+when the theory is massive.
+
+Here are three exact mass formulas, valid also for m=0:
+ lim_(n->infinity) -log(a_n(t))/(2 sqrt(sigma n)) = m,                (10)
+ lim_(n->infinity) sqrt(n/sigma) [a_(n-1)(t)/a_n(t)-1] = m,          (11)
+ lim_(n->infinity) [4 sqrt(sigma n)/(t_2^2-t_1^2)]
+                        log[A_n(t_1)/A_n(t_2)] = m,   0<t_1<t_2.     (12)
+
+For the proof, -log L(u)/u tends to m^2: use nonzero measure in
+every bounded neighborhood of the lower endpoint for one bound,
+and finite L(u_0) at one positive u_0 for the other. For z tending
+to 1, minus (1-z) times the log of the mixing density therefore tends
+to d=sigma m^2. Equivalently
+  lim_(epsilon down to 0) -epsilon log Z_t([1-epsilon,1])=d.
+To get the latter statement bound the density near 1 by endpoint
+exponentials, and for the lower probability integrate over
+(1-z) in [(1-delta)epsilon,epsilon] before letting delta decrease.
+
+For (10) write y=1-z. When d>0, for any sufficiently small eta>0
+the endpoint density is between exp[-(d+eta)/y] and
+exp[-(d-eta)/y]. Away from the endpoint z^n decays geometrically.
+The upper moment bound follows from
+ n log(1-y)-(d-eta)/y <= -2 sqrt(n(d-eta)).
+For the lower bound integrate over
+ y in [(1-delta)sqrt((d+eta)/n),(1+delta)sqrt((d+eta)/n)].
+There n log(1-y)=-ny+O(1). Send n to infinity and then delta and
+eta to zero. For d=0 the same lower bound works with any eta>0,
+and a_n<=1 gives the opposite inequality. This proves (10).
+
+The increments of f(n)=-log a_n are nonnegative and nonincreasing
+by log convexity of Hausdorff moments. Bound the increment at n by
+the slopes of the two chords from n to the integer parts of
+(1-delta)n and (1+delta)n. Equation (10), followed by delta down
+to zero, gives sqrt(n)[f(n)-f(n-1)] -> sqrt(sigma)m. This implies
+(11), also when the limit is zero. Finally, with c=t^2/(4 sigma),
+   -d/dc log A_n(t)=a_(n-1)(t)/a_n(t)-1,  n>=1.
+This is the mean of (1-z)/z under the probability tilted by z^n.
+It decreases in c by the variance identity. Bounding its average
+over the fixed interval of c by the two endpoint values proves (12).
+
+There is a strict Wilson-phase inequality for each finite n, with
+a fully calculable gapless comparison. Replace L by 1 to obtain
+A_n^0 for a free zero-mass shell in the same Gaussian window.
+In the measure at t_1 tilted by z^n, the weight L is strictly
+decreasing, and exp[-(c_2-c_1)(1-z)/z] is strictly increasing. Hence
+    A_n(t_2)/A_n(t_1) < A_n^0(t_2)/A_n^0(t_1) < 1.                 (13)
+The free-shell log ratio is asymptotic to (c_2-c_1)/n in the
+orientation log[A_n^0(t_1)/A_n^0(t_2)]. Indeed for L=1,
+z^(n-1/2) exp[-c(1-z)/z] concentrates at n(1-z) of unit
+exponential law. Its normalized mean of n(1-z)/z tends to one
+by direct rescaling and domination (the part z<1/2 is exponentially
+small). The improvement in (13) has no established uniform size.
+
+There are physical bounds beyond the free reference. In (9) the
+squared radius divided by 4 sigma has Gamma(n+3/2,1) law before
+inserting C. The unfiltered full detector has r^4 C(r)->0 by its
+finite mass-squared law. Concentration and the finite bound C(t)
+on radii below sqrt(2 sigma n) imply n^2 A_n(t)->0. For the
+centered, independently rotation-averaged detector C_c of section 7
+of TwoCopyLocalCubicMassDetector.txt, r^6 C_c(r)->32 pi I_null^2;
+the same argument gives
+   lim n^3 A_n^c(t) = 32 pi I_null^2/(4 sigma)^3.                    (14)
+For this centered variant the mass in (10)-(12) is 2m. For the
+stress trace alone r^6 C_trace(r)->0 implies n^3 A_n^trace(t)->0;
+that source may miss excitations. Neither power gives the strictly
+positive limit in (12).
+
+One sufficient interacting estimate for the full detector is thus
+ log[A_n(t_1)/A_n(t_2)] >= b/sqrt(n)
+along ANY unbounded subsequence with one fixed b>0. It would give
+m>=4 sqrt(sigma)b/(t_2^2-t_1^2). These are integrals of positive
+correlations at only two fixed physical heat times and use no
+signed derivative trials. Their radial weights sample distances of
+order 2 sqrt(sigma n). The finite-n comparison (13) gives a bound
+of order 1/n. Establishing the larger order by an independent
+interacting Wilson estimate remains open.
+
+6. An interacting subsequence bound and a logarithmically close countermodel
+
+Write d_n=log[A_n(t_1)/A_n(t_2)] and Delta c=(t_2^2-t_1^2)/(4 sigma).
+Summing the lower endpoint estimate for the derivative in (12) gives
+ sum_(n=1)^N d_n >= Delta c sum_(n=1)^N log[a_(n-1)(t_2)/a_n(t_2)]
+                  = -Delta c log a_N(t_2).
+In particular, for the actual vacuum-inclusive detector of (9),
+          limsup_(n->infinity) n d_n >= 2 Delta c.                    (15)
+Otherwise n^2 a_n(t_2)->0 would be impossible. For example, if the
+limsup were strictly less than 2 Delta c the summed upper bound
+would have a strictly smaller coefficient of log N. This improves
+the unit coefficient of the free-shell bound (13) along a subsequence.
+The numerical comparison applies only to the specified full detector.
+For the centered detector (14) gives limsup n d_n^c>=3 Delta c even
+when I_null=0. When I_null>0 one has n d_n^c->3 Delta c: apply the
+chord-slope proof of (11) with a_n^c~const n^(-3), so that increments
+are asymptotic to 3/n, at both fixed heat times.
+
+There is a sharp obstruction to upgrading the POWER by spectral
+positivity and inverse moments. In fixed units consider a single
+gapless scalar spectral law
+      rho(dx)=x exp[-x-exp(1/x)] dx,  x>0.                             (16)
+It has the required representation x times a finite positive measure,
+a positive density on every compact timelike interval, and finite
+inverse moments of EVERY order. It defines a positive local scalar
+generalized free field via the usual positive mass-shell integral.
+It provides a countermodel only to an inference from these spectral
+properties. It has not been obtained from Wilson dynamics or the
+specified local-word ensemble. For this one law and every fixed pair
+of clocks,
+   d_n ~ Delta c sqrt(2 sigma/(n log n)).                             (17)
+Thus it beats every bound of order n^(-1/2-epsilon), epsilon>0,
+while sqrt(n)d_n tends to zero. Modifying its high-mass part above
+any fixed cutoff by a finite or polynomially bounded positive tail
+leaves (17) intact. A finite lambda is retained if the replacement
+has finite integral against 1/x there.
+
+For detail, -log L(u)~u/log u. To prove the lower bound on -log L,
+split at x=(1-epsilon)/log u. Below this split exp(1/x) is at least
+u^(1/(1-epsilon)); above it the physical heat supplies the claimed
+exponent up to 1-epsilon, with the integrable x exp(-x) prefactor.
+For the reverse inequality integrate over x between (1+epsilon)/log u
+and (1+2 epsilon)/log u. The extra penalty exp(1/x) is then
+o(u/log u), and the interval and prefactor cost O(log log u) in
+the log. Send epsilon down to zero.
+
+Set b_n=sqrt(2 sigma/(n log n)), y=1-z. On y=v b_n with v in
+any fixed compact subinterval of (0,infinity), the negative log of
+the moment integrand, divided by n b_n, tends uniformly to v+1/v.
+This follows from -n log(1-y)~ny, u=sigma(1-y)/y and
+log(1/b_n)~(log n)/2. The other density factors are bounded there.
+The minimum is two. The parts with y>=M b_n and y<=b_n/M are
+exponentially negligible for fixed M>3: use z^n<=exp(-nM b_n)
+and total measure for the first, and monotonicity of L evaluated at
+the endpoint b_n/M for the second. An interval of width proportional
+to b_n around v=1 gives the lower moment estimate. Thus
+             -log a_n(t) ~ 2n b_n.
+Chord slopes at (1+/-delta)n as in (11) show that the consecutive
+increments are asymptotic to b_n. This uses regular variation of
+sqrt(n/log n), or directly its ratios at those two arguments.
+Squeezing the c derivative at t_1 and t_2 proves (17). Even a proof
+of every strictly smaller power in a single physical theory would
+leave room for a logarithmic loss. An estimate from the actual
+interacting measure is needed to exclude this behavior.
+
+Even exact finite measurements cannot repair this inference using
+only radial spectral restrictions. Suppose a candidate positive rho
+has a positive threshold and obeys (6), equivalently a Lebesgue
+lower bound for rho on the interior of that compact interval. Fix
+any finite list of A_n(t), or entries of the two finite Gram matrices.
+Write their values as int f_j(x)rho(dx). These kernels are real
+analytic on x>0 by their integral representations, including after
+any fixed number of x powers. Discard linear dependencies among
+the kernels. On any closed subinterval I of the interior in (6)
+with nonempty interior the matrix M_ij=int_I f_i f_j dx is strictly
+positive definite by analytic continuation. Add a small multiple
+epsilon of the density (16) restricted below half the original
+threshold in squared-mass units. Calling its unscaled integrals v_i,
+subtract on I the signed density epsilon sum_j (M^(-1)v)_j f_j.
+The original lower bound on I absorbs this bounded subtraction for
+all sufficiently small epsilon. All listed values are identical,
+and the new lower spectral edge is zero. The same construction can
+include the 1/x integral to preserve the total positive lambda mass
+and leave the original high-energy part outside I untouched.
+The new infrared piece dominates the old gapped piece at large u,
+so (17) also holds for the modified law. This proves nonidentification
+within the positive radial measures even with exact finite data and a
+fixed ultraviolet tail; extra relations of the Yang--Mills theory
+are outside this perturbation argument.

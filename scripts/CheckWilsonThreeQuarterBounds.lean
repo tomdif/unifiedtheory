@@ -1,0 +1,22 @@
+import UnifiedTheory.Audit.WilsonThreeQuarterBounds
+
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.gradient_face
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.edge_reversal
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.parallel_error
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.two_products
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.product_remainder
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.score_sign
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.relative_change
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.hodge_split
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.high_piece
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.weight_fraction
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.short_kernel_exponent
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.scale_budget
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.band_cost
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.cutoff_margin
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.spatial_margin
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.unreduced_term
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.small_weight
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.normalization
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.extra_interval
+#print axioms UnifiedTheory.Audit.WilsonThreeQuarterBounds.upper_coefficient

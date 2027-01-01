@@ -1,0 +1,378 @@
+Which glueball the compact Wilson shear measures at finite lattice spacing
+20 November 2026 UTC
+
+1. The true vacuum heat and its first visible momentum
+
+Use the unmodified isotropic SU(2) Wilson transfer on an even spatial
+torus of side N>=16. The lattice spacing is one here. Write u=b/4
+and take the strong-coupling limit b down to zero at FIXED N. Use the
+one-tick diagonal clover shear from ElasticThermalLineForTheCompactDiagonalWilsonShear.txt:
+weight the diagonal label i by Q_i=(Delta_j-Delta_l) phi, with (i,j,l)
+cyclic, phi real and invariant under signed permutations about its root.
+Include both magnetic and temporal fundamental traces and average the
+magnetic mark over the two tick endpoints. Delta is the centered
+nearest-neighbor second difference. For k_*=(0,2pi/N,4pi/N) assume
+phihat(k_*) is nonzero. The point profile is an example.
+
+Let E_F be the bottom of the spectral support of this mark on the
+vacuum, with the Perron eigenvalue normalized to one. Let E_0^exc be
+the first nonvacuum energy of the same transfer. Then
+
+ E_F-E_0^exc = u^4 [22-lambda_max(L(k_*))]+O_N(u^5).               (1)
+
+For each such fixed torus and all sufficiently small b>0 the mark
+sees the lowest branch at the signed-permutation orbit of k_*. That
+branch has scalar cubic symmetry at rest. The zero-momentum scalar
+is excluded exactly. Furthermore
+
+ 22-lambda_max(L(k_*))=(35/3)(2pi/N)^2+O(N^(-4)).
+
+This last estimate expands the coefficient after the fixed-N result.
+It supplies no bound on the O_N(u^5) remainder as N increases.
+
+We use the genuine Wilson plaquette transfer calculation in
+TransversePlaquetteMotionInIsotropicWilsonHeat.txt, sections 2-3.
+The known effective glueball matrix and the effect of reduced symmetry
+at generic momentum were studied by G. Muenster, Nuclear Physics B256
+(1985), 67-76, doi:10.1016/0550-3213(85)90385-2,
+https://www-library.desy.de/preparch/desy/postpr/1985/desy85-007.pdf .
+The input is the effective matrix; (1) additionally requires the
+overlap of this particular compact source and its exact symmetry
+zeros. Number the three face orientations by their missing spatial
+axis. In face-center phases let c_i=cos(k_i/2), x_i=c_i^2, d=2 sum cos k_i.
+Then the matrix is
+
+     L(k)=d I+8 M,       M=c c^T-diag(x_1,x_2,x_3).
+
+The plaquette cluster has common leading factor q=(I_2(b)/I_1(b))^4.
+After division by q, its eigenvalues have a common scalar term tending
+to one, followed by u^4 times the eigenvalues of L plus O_N(u^5).
+The rest away from the vacuum has smaller transfer eigenvalues O_N(u^6).
+The corresponding isolated cluster eigenvectors tend to the face-basis
+eigenvectors of L at a simple extremal eigenvalue.
+
+On the vacuum the leading plaquette component of the marked tick,
+up to a common nonzero normalization, is
+
+          w_i(k)=phihat(k) c_j c_l (x_j-x_l).                        (2)
+
+Indeed the magnetic faces have coefficient Q_j+Q_l=-Q_i, while the
+clover center shifts yield c_j c_l. In the normalized mark the two
+tick ends give factor (1+lambda_i)/2 between the vacuum and a state
+of transfer eigenvalue lambda_i, tending to 1/2 in this cluster.
+For the temporal part, the center-convolution derivative C_mark kills
+the constant since its link weights sum to zero. Its norm on the
+physical space is O_N(b^3): the least nontrivial total link degree
+is four and marking one factor differentiates one power. The Bessel
+series has summable higher-degree bounds at fixed N. The product of
+the magnetic half-weight with the Haar-normalized Perron vector is
+1+O_N(b) in L2 by the rank-one transfer limit. The temporal term
+therefore contributes O_N(b^4) on the vacuum. This estimate is for
+the actual marked kernel in the physical Hilbert space.
+
+Inside the Brillouin zone all c_i>0. The top eigenvalue sigma of M
+is positive and simple; its unit eigenvector is proportional to
+c_i/(sigma+x_i), where sum_i x_i/(sigma+x_i)=1. The contraction with
+(2), up to its positive normalization and phihat, is exactly
+
+ c_1 c_2 c_3 sum_cyclic (x_j-x_l)/(sigma+x_i)
+ = -c_1 c_2 c_3 (x_1-x_2)(x_2-x_3)(x_3-x_1)
+                      /[(sigma+x_1)(sigma+x_2)(sigma+x_3)].         (3)
+
+Hence the top state at k_* has nonzero overlap for all sufficiently
+small b at fixed N. For momenta with repeated absolute components an
+interchange, possibly followed by axis reversals, preserves the
+momentum and reverses the complete mark. At interior momenta its top
+state is even, by simplicity, positivity of the limiting face vector,
+and continuity of the isolated symmetry projector. Points on the
+boundary with at least one c_i=0 can also be bounded without using
+face-center sign conventions. Their d<=2 and the positive eigenvalue
+of M is at most one, hence their largest L eigenvalue is <=10.
+At the test point k_*, d>=2(1+cos(pi/8)+cos(pi/4)) and c_i>=cos(pi/8)
+for N>=16. Testing the unit all-ones vector yields lambda_max(L(k_*))>18.
+Every non-top eigenvalue of L is <=d<=6 by rank-one interlacing.
+Among distinct interior absolute momenta the sorted list of lattice
+indices starts at least at (0,1,2). Entrywise monotonicity of the
+shifted nonnegative matrix and strict decrease of d make k_* the
+unique maximizing orbit. At k=0 the actual full mark vanishes.
+Together these separations prove (1) by comparing eigenvalues on
+the finite momentum set. The top over all momenta for the unmarked
+excitation gap is at zero with lambda_max=22. Perturbing its simple
+eigenvalue gives 22-(7/3)|k|^2+O(|k|^4), which at k_* gives the
+asserted coefficient. Tiny overlap changes the time needed to see
+the edge; at fixed regulator a nonzero coefficient suffices to
+determine which energy controls the arbitrarily late heat.
+
+2. Can a compact magnetic correction remove this overlap exactly?
+
+In the leading isotropic plaquette band there is no nonzero, finitely
+supported linear combination of the three magnetic face readings
+that annihilates the scalar-connected branch on an open set of
+generic momenta. Here a stencil is fixed on the covering lattice,
+and momenta range over an open set, or increasingly fine tori. At
+one finite N completely nonlocal Fourier interpolation is possible.
+
+To see the obstruction, write x=x_1,y=x_2,z=x_3. The characteristic
+polynomial of M is
+
+ p(s)=s^3-(xy+xz+yz)s-2xyz
+     =s(s^2-xy)-z[(x+y)s+2xy].                                    (4)
+
+Over C(x,y)[s] the two coefficients of the polynomial in z are
+coprime. The root -2xy/(x+y) of the linear coefficient is neither
+zero nor a root of s^2-xy, since x,y are independent indeterminates.
+Primitivity and the degree one in z give irreducibility in C(x,y)[s,z].
+The cubic is monic in s, so it stays irreducible over C(x,y,z).
+Writing t_i=exp(i k_i/2), the function field C(t_1,t_2,t_3) is a
+tower of quadratic extensions of C(x,y,z): adjoin c_i and solve
+t_i+t_i^(-1)=2c_i. Its degree is a power of two. A cubic root would
+give a degree-three subextension, impossible by the tower formula.
+
+Face-center Fourier coefficients of any fixed compact linear stencil
+belong to this Laurent function field. For any nonzero vector v over
+it, v,Mv,M^2v are independent: otherwise a nonzero polynomial of
+degree at most two annihilates v, contradicting Bezout with (4) and
+Cayley-Hamilton. If v were orthogonal to the real top eigenvector
+on an open set, these three vectors would lie in its two-dimensional
+orthogonal complement throughout the set. Their determinant would
+vanish identically by analyticity of Laurent polynomials. This proves
+the obstruction. It applies to complex stencils too. In particular
+it does not rely on a generic choice of stencil coefficients.
+
+There is a constructive low-momentum improvement. Apply
+[(22 I-L(k))/24]^d to (2) for an integer d>=0. This is a real finite
+face-to-face stencil: its off-diagonals join the four nearest face
+centers of the other orientation, and diagonal cosines give unit
+translations. At rest it is the identity on the two traceless
+orientations. Near zero the scalar projection gains a factor
+O(|k|^(2d)), since 22-lambda_max(L(k))=O(|k|^2). The overlap (3)
+already vanishes to order six for this shear, compared with a total
+amplitude of order two along generic rays. The improvement suppresses
+the branch by arbitrarily high fixed powers while leaving nonzero
+overlap at generic k!=0 sufficiently near zero. These assertions
+refer to the computed leading band. At fixed nonzero b its higher
+transfer corrections cannot be discarded at arbitrarily small k.
+
+This calculation isolates a problem with taking arbitrarily late
+heat at finite spacing and then identifying a continuum spin channel.
+A weak-coupling, physical-volume estimate for the original Wilson
+transfer is still required to conclude a positive mass gap.
+
+3. A strict parabolic sign on expanding original Wilson boxes
+
+Let C_b(n,X) be the connected vacuum correlation of two identical
+time-symmetric compact tick marks separated by n unmarked ticks and
+spatial displacement X. Fix one real, signed-permutation-invariant
+finite smear on the covering lattice with nonzero sum, embedded on
+increasing even tori. Put D=7/3. For fixed tau,N first take b down
+to zero with n=floor(tau/u^4). Then take tau to infinity with
+N/sqrt(tau) tending to infinity and X the nearest integer vector
+to sqrt(D tau)(1,1,1). In these orders the actual normalized heat is
+
+              C_b(n,X)/C_b(n,0)  --->  -exp(-3/4)/3.                (5)
+
+In particular strict negativity occurs on genuine homogeneous Wilson
+regulators. It is on the strong-coupling trajectory. The sign arises
+from the moving continuation of the scalar glueball in this test.
+
+For the first limit use the cluster and eigenvector estimates of
+section 1. The two equal magnetic endpoint factors are common at
+leading order and the temporal mark tends to zero on the vacuum.
+The ratio is therefore the finite momentum sum of
+w(k)^* exp(tau L(k)) w(k) exp(i k.X), divided by the same sum at X=0.
+This follows by taking the n-th powers after dividing by the common
+positive cluster factor, exactly as in section 2 of the transverse
+motion note. Its tail is bounded by O_N((C_N u^2)^n). No momentum
+integral or large-volume approximation enters this first limit.
+
+At small k, (3) is a fixed nonzero constant times
+Delta(k_1^2,k_2^2,k_3^2) to lowest order, where Delta(x,y,z) is the
+Vandermonde product. The coefficient uses phihat(0)!=0. The upper
+branch is 22-D |k|^2+O(|k|^4); the two other branches are uniformly
+below it near zero, and the global maximum at zero is strict.
+Rescale p=sqrt(tau) k. Riemann sums converge since their mesh is
+2pi sqrt(tau)/N->0. Near zero the squared upper projection is at
+most C |k|^12 and the exponential after division by exp(22 tau)
+is <=exp(-c tau |k|^2); outside a fixed neighborhood it decays
+exponentially in tau. These bounds dominate the rescaled tails.
+The zero-displacement leading integral is strictly positive.
+The normalized limit at displacement sqrt(tau) y is consequently
+the characteristic function of the probability density proportional
+to Delta(p_1^2,p_2^2,p_3^2)^2 exp(-D |p|^2).
+
+For y=(r,r,r), complete the Gaussian square. Put X_i independent
+standard normals and z=i r/sqrt(2D). The polynomial multiplier is
+E Delta((X_1+z)^2,(X_2+z)^2,(X_3+z)^2)^2 divided by its value at
+zero. Expansion of the two Vandermonde determinants gives the
+numerator as 3! times det[E (X+z)^(2(i+j))]_(i,j=0,1,2). Its value
+is 288[1+6z^2+8z^4+(8/3)z^6], by the ordinary even Gaussian moments.
+At r=sqrt(D) this gives -1/3, times the exponential exp(-3/4).
+The limiting sign is separated from zero, so finite regulators
+along the stated ordered limiting procedure already have that sign.
+It does not authorize passing this value through b to infinity.
+
+There is a second sign at just sqrt(2) times the radius in (5).
+Setting r=sqrt(2D) gives z^2=-1 and the normalized limit
++exp(-3/2)/3. The negative-then-positive pair rules out fitting this
+profile to ANY relativistic compact spin-two edge by rescaling length.
+Indeed in the continuum stress dictionary the diagonal profile at
+radius sqrt(ell s) tends to exp(-m_2 ell/2)(1-2m_2 ell/3), including
+the constant one at m_2=0. This follows from the positive spin-two
+shell representation in ParabolicZeroOfTheCompactWilsonShear.txt,
+sections 1-2. Once negative it stays negative at each larger fixed
+ell. Thus an apparently favorable single sign in this genuine
+magnetic calculation has a falsifiable two-radius channel check.
+WilsonShearDiagonalBandSign.lean checks the algebraic overlap, the
+Gaussian determinant polynomial, and the two exact multipliers.
+
+4. Resolving the first three rates on the same unmodified transfer
+
+The exact single-source obstruction of section 2 does not require
+accepting a mixed rate on a finite torus. At fixed momentum use
+all three oriented magnetic plaquette characters, Fourier-summed
+with face-center phases and centered at zero momentum. Multiply
+each by the true Perron vacuum to give three physical cut vectors.
+Let V map C^3 to those vectors after orthonormalizing their
+equal-time Gram matrix. On the nonvacuum momentum subspace let
+Pi project onto the three largest transfer modes. At sufficiently
+small b for each fixed N, c_N(b)=lambda_min(V^* Pi V)>0 and tends
+to one: the three vectors and the three-mode cluster tend to the
+same orthonormal Haar plaquette space. Let P be the normalized
+physical transfer and lambda_i its three largest eigenvalues in
+this subspace, in decreasing order. At EVERY integer n>=0 the
+eigenvalues mu_i of the measured three-by-three matrix V^*P^n V
+satisfy
+
+           c_N(b) lambda_i^n <= mu_i <= lambda_i^n, i=1,2,3.        (6)
+
+The upper bound follows by compression and min-max. For the lower
+bound drop the positive contribution of I-Pi; on the three-dimensional
+range of Pi, Pi V V^* Pi >= c_N(b) Pi by equality of singular values.
+Multiplying this inequality by P^(n/2) on each side gives the
+bound, since the two Gram products have the same eigenvalues. This
+argument works at degeneracy and at generic momentum. No assumed
+angular separation of two individual face probes is used.
+
+Hence -log(mu_2)/n gives the second spectral rate to additive
+error at most log(1/c_N(b))/n, even when the first mode is
+exponentially larger in the measured heat. Computing a very small
+matrix eigenvalue from noisy measurements is a separate numerical
+problem. Equivalently, the logarithmic n-th-root rate of the sum
+of two-by-two principal minors divided by the trace is the second
+energy. This latter expression compares only positive spectral
+sums but may still be ill-conditioned in terms of the raw entries.
+To transfer (6) outside this regime one needs a lower bound on
+the overlap of the measurements with the true low subspace. There
+is no claim of such an overlap for all physical channels.
+
+One can also suppress the leading scalar mode uniformly on a small
+momentum ball with a finite magnetic stencil. Set X=[(L+2I)/24]^2
+and, for D0 positive integer, apply the binomial polynomial
+sum_(j<=floor(D0/2)) choose(D0,j) X^j (I-X)^(D0-j).
+Gershgorin bounds the entire L spectrum by [-22,22], so 0<=X<=I
+and the stencil has norm <=1 globally. At rest X is one on the
+scalar and zero on the other two modes. On a fixed sufficiently
+small ball where these eigenvalues stay respectively >=3/4 and
+<=1/4, the binomial tail bound gives scalar transmission and
+tensor distortion <=exp(-D0/8). The radius is at most 2D0 face
+hops. This is a filter for the leading matrix. Equation (6), by
+contrast, uses the exact finite-regulator transfer in that regime.
+
+5. The weak-coupling sign of the SAME bare Wilson shear at growing times
+
+There is an opposite, quantitative result for the original homogeneous
+measure on the weak-coupling side. Keep the same fixed lattice stencil
+with nonzero sum. Use the large, cubic spatial tori on the matched
+trajectory of BoundaryUniformMesoscopicWilsonPlaquettes.txt, with room
+for its b^30 comparison cube. Use the stationary vacuum at each such
+spatial cutoff. Put n=floor(b^(1/4000)). All times and distances in
+this section are still in lattice units. If n tends to infinity and
+X is on the body diagonal with |X|/n tending to z>=0, then
+
+ C_b(n,X)/C_b(n,0) ---> (1-(22/3)z^2+(37/9)z^4)/(1+z^2)^8.          (7)
+
+The convergence is uniform for the scaled displacement in any bounded
+interval. In particular the radius of the first nonpositive correlation
+along the lattice body diagonal, divided by n, tends to
+
+                  sqrt((33-6 sqrt(21))/37) = 0.385709... .           (8)
+
+At Euclidean radius |X| asymptotic to R sqrt(n), R>0, one has the
+finer result
+
+       n[1-C_b(n,X)/C_b(n,0)] ---> (46/3) R^2 .                     (9)
+
+For example the normalized heat at radius n/2 tends to
+-(83/144)(4/5)^8, whereas at every fixed multiple of sqrt(n) it
+tends to one. The bare temporal heat itself obeys
+C_b(2n,0)/C_b(n,0)->2^(-12). These statements concern a growing
+number of steps with vanishing physical duration a n. They give
+neither sign at arbitrarily late physical times nor a zero mass.
+
+Here are the bounds needed when the correlation in (7) is small.
+Use the fourth-moment comparison in section 2 of
+BoundaryUniformMesoscopicWilsonPlaquettes.txt for the rooted scaled
+plaquette vectors, at arbitrary orientations and offsets of diameter
+<=b^(1/16). Its absolute error is C eps_b,
+eps_b=b^(-1/240)(log b)^(1/4). The estimate averages over a common
+interior origin and holds uniformly given the exterior. Translation
+invariance gives the same ordinary expectation at the designated
+origin upon averaging over the exterior. The estimate is independent
+of temporal circumference once the comparison cube fits; take the
+circumference to infinity at each fixed regulator for the vacuum
+statement. This uses compactness and the strict positive Perron
+property only at fixed regulator. The identity
+b(1-Re U_p)=|sqrt(b) Im U_p|^2/2+b(1-Re U_p)^2/2 and the stated local
+moment bounds give O(1/b) in L2 for the last term. Centering constants
+drop out of the shear. Its stencil and coefficients have fixed size.
+Expanding its two tick marks into finitely many products of plaquette
+prices therefore compares b^2 C_b to the SAME lattice Maxwell
+correlation with absolute error O(eps_b), with a fixed harmless
+normalization for the trace convention. This holds at n, 2n and all
+spatial separations used in (7)-(9). In particular n^13 eps_b->0.
+
+For clarity the remaining limit is a free-lattice calculation, not an
+assumption that the Wilson field has Maxwell dynamics at physical times.
+The three independent Maxwell colors have covariance on faces given
+by the lattice curl projection. At separated times the spatial Fourier
+coefficient of one cross-wall field-strength covariance is obtained by
+two lattice differences of exp(-n theta(p))/(2 sinh theta(p)),
+cosh theta=1+sum_i(1-cos p_i). Time differences give shifted times
+and spatial differences factors exp(ip_i)-1, with immaterial phase
+conventions on the staggered fields. At n greater than the stencil
+width its absolute value is <=C |p| exp(-c n|p|) on [-pi,pi]^3.
+For time differences use |exp(+-theta)-1|<=C|p| on this bounded
+band. At scaled p=P/n the leading symbol after multiplication by n
+is the ordinary continuum Maxwell field-strength symbol at time one.
+Wick's formula gives products of two such cross-wall covariances.
+The two second differences on the composite tensor multiply by
+symbols bounded in product by C(|p|+|q|)^4. Clover shifts, finite
+time endpoint shifts and the compact smear tend to their zero-momentum
+values in this rescaling. After rescaling both momenta, n^12 times
+the resulting two-point integral is dominated by an integrable
+polynomial times exp(-c(|P|+|Q|)). It converges uniformly for |X|/n
+in bounded sets to the point continuum Maxwell shear correlation
+at time one, times the common normalization and |sum phi|^2.
+
+At body-diagonal radius z that continuum correlation is proportional
+to (9-66z^2+37z^4)/(1+z^2)^8, with positive constant; see
+ParabolicZeroOfTheCompactWilsonShear.txt, section 4, for the two
+spatial derivatives at each tensor, or differentiate the conformal
+stress two-point form of Osborn and Petkou,
+https://arxiv.org/abs/hep-th/9307010 . Its value at zero is positive,
+so division is legitimate and the Wilson absolute error is negligible.
+For (9), use translation and inversion to insert
+n[1-cos((p+q).X)] into the rescaled Wick integral. For X/sqrt(n)
+tending to R times the body-diagonal unit vector the insertion is
+dominated by C(|P|+|Q|)^2 and converges to one half the squared
+directional phase. Its normalized integral is the quadratic Taylor
+coefficient of one minus (7), namely 46R^2/3. The Wilson error is
+still negligible after the extra n factor. Positivity up to the first
+simple root, negativity immediately beyond, and uniform convergence
+on compact z-intervals prove (8), allowing rounding to lattice sites.
+
+Thus the parabolic sign is actually negative in (5), and is actually
+positive on the growing weak-coupling windows in (9). The estimates
+are on different clocks and coupling schedules. Continuing the sign
+from (5), or identifying n->infinity alone with late physical time,
+does not discharge the continuum sign criterion.

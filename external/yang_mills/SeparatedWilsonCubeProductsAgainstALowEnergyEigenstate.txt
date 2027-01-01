@@ -1,0 +1,205 @@
+Separated products of magnetic cube readings against a Wilson low-energy state
+19 November 2026
+
+Take the original homogeneous SU(2) stationary cut transfer P=exp(-aH),
+stationary L2(pi), and unit vacuum Omega=1. The estimates use the
+specific quantitative curvature Ward, pressure and electric estimates
+of LocalMagneticWilsonAlgebraInEverySlowState.txt on its matched
+weak-coupling meshes at fixed physical spatial side. They are analytical
+consequences of those inputs. Let B_a be the band H<=E_*(a), for instance
+E_*=a^(-1/2), more generally a E_*=o(b^(-j)) for every fixed j; b is
+the bare inverse coupling. An estimate uniform on the band does not
+assume the existence of a nonvacuum finite-energy state there.
+
+1. Arbitrarily located magnetic cubes on one cut
+
+Fix k and an integer cube edge length l, both in fine lattice units.
+On a single cut place at most k such cubes anywhere, even at distances
+which diverge in physical-lattice step counts. Their locations can vary
+at each regulator. Denote by T their combined gauge-invariant readings.
+For any unit phi in B_a, every measurable F(T) square-integrable in
+the actual probability |phi|^2 pi obeys
+
+ ||B_a [(F-E_phi F)phi]|| <= eps_(k,l)(a) ||(F-E_phi F)phi||,
+                    eps_(k,l)(a) -> 0.                               (1)
+
+B_a also denotes the orthogonal projector. The error is uniform over
+placements, state and reading. This includes signed products of
+different local measurements, their linear combinations on the same
+union, rare events and arbitrary nonlinear postprocessing. For separated
+components the gauge-invariant readings use each component's own color
+quotient. Unmeasured parallel transports comparing color axes across
+the separating region are outside this algebra.
+
+Here is the required extension of the fixed-graph proof. Along any
+candidate countersequence pass to a subsequence where each pair of
+placements has either an eventually fixed relative lattice displacement
+on the torus or torus distance tending to infinity. Use bounded-distance
+equivalence classes of placements. Enlarge each class to one fixed finite
+connected graph containing all its cubes (after translation); there are
+at most k such graphs. For classes with separation D_a diverging use
+disjoint coordinate Ward charts of radii tending to infinity but at
+most min(b^(1/16),D_a/C_k), allowing the fixed enlargement needed
+for cutoff stencils. When there is only one class use the usual radius.
+No path of size comparable to a physical separation is inserted.
+
+Use one common positive outer-time record |phi(X_D)|^2, written in
+the stationary Markov convention, beyond every variation chart.
+The selected time can be a constant multiple of b^(1/16). The local
+pressure estimate in sections 2-3 of the cited magnetic note applies
+to each mark uniformly. For the shorter cutoff radius r_a, the cube
+sum of the squared L2 errors in replacing each rooted curvature by
+its compact exact Maxwell projection has bound
+C[r_a^(-2)+r_a^4/sqrt(b)+b^(-1/120)sqrt(log b)], hence tends to zero.
+This is the radius-dependent bound in its equation (5) and subsequent
+cube argument; the pressure error uses a full ordinary local cell.
+The compact-stencil integration by parts against a mixed monomial can
+differentiate only factors of the same class. Other classes' root
+trees and the outer time record lie outside the varied links.
+Fixed-degree Holder and the local moments control the substitution
+errors. The Wick recursion therefore converges to the one-chart
+Maxwell recursion within each class and the product law between
+classes. This is the separate-root argument of
+PoissonBianchiCubeDefectsAndTheVacuumClock.txt section 1, now allowing
+a slowly diverging interclass separation. The endpoint replacement
+cost for bounded tests is O(sqrt(aE_* b^(1/16))); polynomial moment
+tests cost an extra fixed power of b, still allowed. This proof does
+not appeal to an unproved macroscopic spatial clustering rate.
+
+Choose a tree in each finite class graph. The scaled log fundamental
+cycles converge jointly in distribution to the resulting nondegenerate
+Gaussians under every band state. Nondegeneracy follows from linear
+independence of the cycle boundaries, each having its private non-tree
+edge. Conditional on all other links, simultaneously replacing those
+private edges by their cycle coordinates is a product of Haar isometries.
+The one-link Casimir bound O(b) on the true band therefore controls the
+local H^1 norms of the square roots of the joint outcome densities on
+every fixed compact in the scaled log chart. The dimension is fixed.
+Local Rellich compactness and tightness upgrade convergence to total
+variation just as in section 4 of the magnetic note. Thus the
+difference between the outcome laws of any two band states tends
+to zero uniformly in placements: a contrary sequence has the fixed
+class decomposition just treated. The limiting shape can vary by
+subsequence; only sameness between the states at identical locations
+is required.
+
+For clarity the relative conclusion does not require a lower bound
+on the probability of a rare mark. For orthogonal band states u,phi,
+polarization of the output probability densities bounds the L1 norm
+of the off-diagonal density q_(u,phi) by o(1). Pointwise its square
+is bounded by q_u q_phi. On q_u<=2 q_phi this bounds the integral of
+|q_(u,phi)|^2/q_phi by sqrt(2)||q_(u,phi)||_1. On the complement it
+is at most int_{q_u>2q_phi} q_u<=2||q_u-q_phi||_1. Weighted Cauchy-
+Schwarz against F-E_phi F gives (1) on taking the supremum over u
+orthogonal to phi; the phi component vanishes exactly.
+
+For every unit centered g in B_a,
+  ||E_pi[g|T]|| <= eps_(k,l)(a).                                  (2)
+Indeed (1) with phi=Omega bounds the overlap against every unit
+centered reading of T. In particular normalized products on
+arbitrarily separated fixed microscopic cubes fail to detect a
+low-energy state even when the preparation is priced by its true
+joint norm, not by a product of separate norms. For each fixed l,
+diagonalization gives some k(a) increasing to infinity for which the
+same vanishing holds uniformly on up to k(a) cubes; no rate for
+k(a) follows. Many different tests can be combined, but for any
+linear combination of normalized centered preparations v_j, each
+supported on at most k such cubes, the absolute overlap of sum c_j v_j
+with a centered unit band state is at most eps_(k,l) sum_j |c_j|.
+Thus any synthesis with a prescribed nonvanishing overlap needs
+diverging total component norm. The bound does not control sums
+after arbitrarily large cancellations at that cost.
+
+2. A two-time estimate for an exact physical eigenstate
+
+Let u be a centered unit eigenstate of H in B_a and suppose it is
+orthogonal to all states F Omega from both endpoint cube algebras.
+Let A,B be readings of these algebras, on opposite ends of a genuine
+Wilson interval of n ticks. They may be at different locations. Take
+A* square-integrable in |u|^2 pi and B square-integrable in pi.
+The physical matrix element is the bilinear form
+< A* u, P^n B Omega >; it is defined by these two L2 vectors. A
+separate assertion about the operator domain of A P^n B is unnecessary.
+Then, with eps the larger endpoint error in (1),
+
+ |< A* u,P^n B Omega >| <=
+   [eps^2+(1-eps^2)exp(-na E_*)] sd_u(A*) sd_Omega(B).             (3)
+
+To prove (3) put x=(A*-E_u A*)u and y=(B-E_Omega B)Omega.
+The constant term vanishes by u perpendicular to Omega. A term
+with only one centered reading also vanishes, by the stated
+single-endpoint orthogonalities, P^n Omega=Omega, and
+P^n u=exp(-na E_u)u (here E_u in that exponential is the eigenvalue).
+Consequently the desired matrix element is exactly <x,P^n y>.
+Apply (1) at both ends. On the complement of B_a the transfer
+norm is at most rho=exp(-na E_*). In the two orthogonal spectral
+summands, Cauchy-Schwarz gives
+ |<x,P^n y>| <=
+ sqrt(rho||x||^2+(1-rho)||B_a x||^2)
+ sqrt(rho||y||^2+(1-rho)||B_a y||^2).
+This proves (3). For approximate rather than exact single-end
+orthogonality add the two one-reading contributions, bounded by
+ |E_u A*| exp(-na E_u)|<u,B Omega>|
+ +|E_Omega B| |<u,A Omega>|.
+There are no positivity or sign assumptions on these insertions.
+
+At fixed strictly positive physical time na and E_*=a^(-1/2), the
+right-hand coefficient of (3) tends to zero. Therefore even exact
+failure of all single-endpoint tests does not leave an order-one
+two-time matrix element at uniformly bounded endpoint cost. The
+cost here is the product of the two actual standard deviations,
+one of them in the tested eigenstate. A small norm for the *joint*
+heat-prepared two-time vector cannot be substituted for these
+factors without another estimate. For same-time tests the stronger
+joint-normalization conclusion instead comes from (1)-(2).
+
+These results are about microscopic magnetic observations and their
+true stationary transfer. They do not exclude detection by a single
+operator of fixed positive physical diameter, by growing families
+with unbounded normalization cost, or by extended connecting gauge
+transports. They yield no positive lower bound on E_u itself.
+
+3. A growing number of separated centered time insertions
+
+There is a stronger uniform estimate when the preparation cost is the
+product of supremum norms. From the joint total-variation result in
+section 1 there is eta_a=o(1) such that for every bounded reading A
+from at most k cubes of fine side l, centered in the vacuum,
+
+                ||B_a A B_a|| <= eta_a ||A||_infty.                   (4)
+
+Indeed the numerical radius is at most the supremum of the absolute
+difference between its means in a unit band state and in the vacuum;
+the operator norm costs at most twice that radius even for a complex A.
+The same eta works for all placements and all degrees, and for A*.
+It depends on k,l and the rate and mesh hypotheses for B_a; no
+explicit decay in b is claimed.
+
+Insert m>=2 such centered readings A_1,...,A_m on the original Wilson
+trajectory, with neighboring times at least n ticks apart, n>=1.
+They can have different locations, supports and fine separations.
+Write n_j for the successive actual tick gaps, rho=exp(-na E_*/2),
+and let u,v be any unit vectors in B_a. Then
+
+ |<u,A_1 P^(n_1) A_2 ... P^(n_(m-1)) A_m v>|
+    <= (eta_a+rho)^2 (eta_a+2rho+rho^2)^(m-2) prod_j ||A_j||_infty.   (5)
+
+Put S=P^(n/2) by positive spectral calculus, even for odd n, and
+factor each intervening heat as S P^(n_j-n) S. Splitting I=B_a+(I-B_a)
+on both sides of A gives ||S A S||<=
+(eta_a+2rho+rho^2)||A||_infty. Here the two off-diagonal terms cost
+rho each and the high-high term rho^2. At an endpoint in B_a there is
+only one high insertion, so ||S A v||<=(eta_a+rho)||A||_infty, and
+likewise for the adjoint at the left. The unused true heat fractions
+are contractions. This proves (5) uniformly even if m grows. Whenever
+na E_* tends to infinity, including fixed strictly positive physical
+separation and E_*=a^(-1/2), each centered bounded insertion costs
+a factor tending to zero. Unlike (3), (5) uses supremum norms and
+requires no eigenvector or one-reading orthogonality. Removing the
+insertions leaves ordinary heat propagation and gives no bound on
+its vacuum-subtracted spectral radius.
+
+For (3), if A Omega itself is not in L2(pi), orthogonality to all
+bounded readings suffices: truncate A and pass in its pairing with
+u by the assumed L2(|u|^2 pi) bound. This uses no uniform supremum
+norm in the two-time estimate.

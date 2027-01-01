@@ -1,0 +1,412 @@
+A short spatially shifted Wilson period and the moving plaquette levels
+
+17 November 2026. Grant the cited SU(2) construction, its original
+four-quarter source bound, and the mixed-to-selected phase passage.
+The estimates below are analytical. They do not give a positive
+continuum mass for the isotropic Wilson theory.
+
+1. A short-period test with no subtraction of nearby ordinary pressures
+
+Fix a nonzero aligned physical spatial translation L, with unitary U
+on the original periodic spatial slice. Write H for the finite physical
+transfer generator, Z(t)=Tr exp(-tH), Z_U(t)=Tr[U exp(-tH)]. The latter
+is the positive Wilson integral with shifted temporal boundary. Use
+the same spatial box of side P, coupling and mesh a in every trace.
+The usual physical torus has time P. Choose a shorter time 0<s<=P
+and set t=2P-s. Take aligned numbers of ticks, or choose the shorter
+integer time converging to the chosen physical s at each fixed P.
+
+The nonnegative observable is
+
+          X(P,s;L) = [Z(s)-Z_U(s)] Z(2P-s) / Z(P)^2.             (1)
+
+It is invariant under a common additive change of energy origin. The
+square root of the ordinary, unshifted product ratio may be far from
+one. In particular, an exponential upper bound on its excess above
+one is not assumed.
+
+Suppose s=s(P) tends to infinity. An upper logarithmic rate -m<0
+for (1) PER s, taking limsup over the mesh first and then over P,
+suffices for a full physical gap >=m. The shorter clock can be
+proportional to log P. In that case a polynomial bound on (1) in P
+would be sufficient. For example, X<=P^(-d+o(1)) at s=C log P,
+with C,d>0, gives gap >=d/C. Measuring in fixed physical reference
+units is understood when taking logarithms of dimensional periods.
+
+Here is the proof. In a simultaneous orthonormal energy and translation
+basis write z_i for the unit-modulus eigenphases. Set W_i=|1-z_i|^2.
+Write delta_x=1-Z_U(x)/Z(x); then E_x W=2 delta_x and 0<=delta_x<=1.
+The equality uses the real, positive twisted Wilson trace. Let B be the
+full marked quarter kernel of an admitted fixed source F, with
+||B||_4^2<=D_F^2 sqrt(Z(P)). In the positive difference-energy measure
+of G=U F-F the mass in I=[eta,lambda] is
+
+   Z(P)^(-1) sum_(E_i-E_j in I)
+        exp(-P E_j/2) |B_ji|^2 |z_i-z_j|^2.                     (2)
+
+Translation of the source acts by conjugation on its kernel. Bound
+|z_i-z_j|^2 by 2(W_i+W_j). For the column term, on these pairs exactly
+
+ exp(-P E_j/2)=exp[s(E_i-E_j)/4] exp(-t E_j/4) exp(-s E_i/4).
+
+After bounding the first exponential and removing the restriction on
+the remaining nonnegative terms, apply Schatten Holder to
+Tr[exp(-tH/4) B exp(-sH/4) W B*]. Use exponent four on each of the
+four factors, counting exp(-sH/4) W as one commuting factor. Since
+W^4<=64 W, the column contribution before its factor 2 is at most
+
+    128^(1/4) D_F^2 exp(s lambda/4) X(P,s;L)^(1/4).              (3)
+
+The row term before its factor 2 is <=D_F^2 sqrt(8 delta_P), by
+Hilbert-Schmidt Cauchy and W^2<=4W. Thermal Cauchy with the positive
+weight 1-Re z gives
+
+     delta_P^2 <= delta_s delta_t Z(s)Z(t)/Z(P)^2 <= X(P,s;L).
+
+Combining yields the explicit original marked estimate
+
+ mu_G(I) <= 2 D_F^2 X^(1/4) [sqrt(8)+128^(1/4) exp(s lambda/4)]. (4)
+
+For every 0<eta<=lambda<m the right side vanishes in the ordered
+limits under the proposed rate. The actual source Grams identify the
+limiting positive-energy OS measure; it is enough to test compactly
+supported nonnegative continuous functions inside (0,m). Therefore
+1_(0,m)(H_OS)(U_L-I)=0 on the full dense source core. Transfer this
+identity to the selected phase using the granted full-support and
+continuous nonnegative phase responses for these fixed difference
+sources. In that representation forward joint momentum support below
+m would have exp(i L k_1)=1 throughout. Any nonzero momentum with
+0<E<m has arbitrarily small rotations or boosts with energy still
+in (0,m) and varying k_1, contradicting this constraint. This is the
+physical source/boost argument in SpatialShiftedPartitionMassCriterion.
+The fixed translation and all sources in (2) stay on the original P
+torus. No marked estimate on s or 2P-s enters (4).
+
+For a finite energy spectrum the exact partition identity for X and
+the source bound (4) are proved in ShortCoverMomentumWeights.lean,
+shortDeficit_eq_partitions and shiftedSource_deficit. The trace-class
+Wilson argument and the continuum/phase steps here are analytical.
+
+The shifted partition is the thermal momentum characteristic function
+introduced by Giusti and Meyer, https://doi.org/10.1103/PhysRevLett.106.131601 .
+On the lattice, the half-step amplitude gives
+Z(s)-Z_U(s)=||exp(-sH/2)(1-U)||_HS^2/2. An even number of short
+period ticks makes both factors original Wilson half-period kernels.
+
+2. A version using two temperatures and the distribution of likelihoods
+
+Write p_x(i)=exp(-xE_i)/Z(x) and w_j=log[p_P(j)/p_s(j)]. Suppose
+for each eps>0 that Pr_P(w_j>eps s) tends to zero in the ordered limits.
+An upper rate -m for delta_s alone then suffices. Indeed discard those
+remote rows at cost <=4 D_F^2 sqrt(Pr_P(w_j>eps s)) in (2), since the
+phase difference is at most two. On the retained rows p_P(j)<=
+exp(eps s)p_s(j). On the pairs in I it is also <=exp[(eps+lambda)s]
+p_s(i). Substitution into (2), with exp(-PE_j/2)/Z(P)=
+sqrt(p_P(j))/sqrt(Z(P)), gives at most
+
+ 2 sqrt(8) D_F^2 exp(eps s/2) (1+exp(s lambda/2)) sqrt(delta_s)
+
+on retained rows. Take eps<m-lambda. This uses no third time circle
+and requires neither an energy center nor a gap for boundary states.
+A directly sufficient condition for the discarded weights is
+
+    D(p_P||p_s)=log[Z(s)/Z(P)]-(P-s) E_P H = o(s).
+
+Indeed E_P exp(-w)=1, hence E_P w^-<=1/e and Markov gives the desired
+upper-tail bound on w. Finite regulated powers of the physical transfer
+give the derivative defining E_P H. The entropy must be controlled on
+the true regulator sequence. It does not follow from the Ward identities.
+
+3. Attempting to bound the moving states in the actual Wilson transfer
+
+There is a direct estimate for (1) at genuinely strong bare coupling.
+In unit lattice spacing adopt the absolute rooted cluster bound, with
+weight exp(alpha k) for total cluster size k, in section 3 of
+FractionalCoversAndMarkedColumnRecovery.txt. It holds when
+exp(alpha+1)(exp(beta)-1)<1/421. A one-site spatial screw is a
+quotient of the same cubic lattice by a spatially translated time
+period. Every rooted cluster with 2k+4<s lifts identically to the
+spatially periodic, time-unwrapped lattice in either short geometry.
+Its coefficient cancels in log R_s. The weighted remainder per root
+is O(exp(-alpha s/2)), and the short torus has 6 P^3 s roots. Thus
+
+    0 <= -log R_s(1) <= C P^3 s exp(-alpha s/2).
+
+At s=C_0 log P with C_0>8/alpha, the unshifted estimate
+log[Z(s)Z(2P-s)/Z(P)^2]<=C P^4 exp(-alpha s/2) bounds the normalization
+in (1) by 1+o(1). Hence X<=O(P^3 s exp(-alpha s/2)), a strictly
+positive decay rate per s. This proves the shifted trace estimate on
+the isotropic small-beta lattice without taking any continuum limit.
+The local activity majorant exp(beta)-1 grows on the matched trajectory.
+
+The exactly soluble kinetic factor does provide extremely fast short
+period decay on the matched meshes if the spatial magnetic interaction
+is omitted. In that case each nonconstant SU(2) link label has
+eigenratio <=a_1=I_2(b)/I_1(b)=1-3/(2b)+O(b^(-2)), b=temporal beta.
+For normalized one-link convolution C_b, Tr C_b=e^b/z(b)=O(b^(3/2)),
+z(b)=int exp(b Re q)dq. Thus Tr C_b^k-1<=a_1^(k-1) Tr C_b. The
+product of M=3(P/a)^3 links on the unrestricted space bounds the
+gauge-invariant excited trace by (Tr C_b^k)^M-1. For every fixed
+physical s>0 and k=s/a this vanishes faster than powers of a at fixed
+P on b=O(log(1/a)), b->infinity. Translation fixes the constant vacuum.
+This comparison alone has discarded the original spatial plaquettes.
+
+There is an explicit obstruction even AFTER taking spatial differences.
+On a fixed cubic spatial torus, N>=6, keep the full Wilson temporal
+coupling b and turn on a small positive magnetic coupling v. Write
+K_v=exp(vA/2) C exp(vA/2), A=(1/2)sum_p chi_p, chi_p=Tr_fund(U_p).
+Set a_1=I_2(b)/I_1(b), c=I_3(b)/I_1(b), q=a_1^4 and R(x)=(1+x)/(1-x).
+At v=0 the highest excited physical eigenspace is spanned by the
+orthonormal elementary square characters chi_p, all of ratio q.
+WilsonMagneticGapMonotonicityCountertest.txt derives the effective
+second derivative of log eigenratio (including the Perron derivative)
+from the kinetic spectral denominators. The first derivative is zero.
+
+On this entire space the second derivative matrix is
+
+              D(b) I + J(b) A_adj,                                (5)
+ D=[R(c^4/q)+3R(a_1^2)+9R(a_1^2 c)-14R(q)]/4,
+ J=[R(a_1^2)+3R(a_1^2 c)-4R(q)]/16,
+
+where A_adj connects distinct squares sharing an edge. For completeness,
+in an off-diagonal entry indexed by p,q' each added face multiplies
+the character of its original face. Common-edge center flips preserve
+the kinetic spectral operator and distinguish the mod-two boundaries.
+At most four distinct elementary faces cannot form a nonempty closed
+mod-two set: each edge of any one face needs a different other face.
+Thus the only contributions are chi_p^2 against chi_(q')^2 (vacuum
+part, -R(q)/4) and chi_p chi_(q') against itself. The latter gives
+R(q)/4 for disjoint edge sets, exactly canceling the vacuum term.
+For shared edges, the spin-zero and spin-one parts of their common
+fundamental edge have squared norms 1/4 and 3/4; their kinetic
+eigenvalues are a_1^6 and a_1^6 c. Including the factors of A gives
+the stated J. The diagonal D is the previously computed coincident
+and shared-edge sum after cancellation of disjoint faces.
+
+In particular take xy-plaquettes with Fourier phase exp(i k_z z),
+constant within each xy plane, at any nonzero lattice momentum k_z.
+Their Rayleigh quotient for A_adj is four, from the four coplanar
+neighbors of each face. Translation invariance preserves that momentum
+sector even when the two other face orientations mix. Using
+c=1-4/b+O(b^(-2)) gives
+
+       D=11b/420+O(1),   J=b/84+O(1),   D+4J=31b/420+O(1)>0
+
+for large b. At sufficiently small v>0 a genuine nonzero-momentum
+eigenratio of the interacting Wilson transfer in that sector therefore
+exceeds q. Choose a shift in z for which its phase differs from one.
+It contributes positively to Z(s)-Z_U(s). At this FIXED spatial box
+choose Perron normalization and send s and P-s to infinity; the other
+trace factors in (1) tend to one. The interacting X then cannot be
+bounded by any time-independent multiple of the kinetic-only X.
+This rules out the comparison on the anisotropic Wilson family. The
+calculation is local in v and does not assert failure on v=b.
+
+4. Why using a shorter spatial shift test can change the conclusion
+
+Here is a positive-transfer diagnostic. Tensor a free massive real
+scalar of mass m>0, periodic spatial side P, with a single global
+circle coordinate. Its rotor energies are j^2/P and its translation
+by L multiplies eigenvector j by exp(2 pi i j L/P), j in Z. This
+is a positive circle heat kernel with commuting spatial shifts. Use
+vacuum-normalized traces for both factors. The diagnostic is not a
+Wilson model. Its purpose is to distinguish the finite-volume tests.
+
+At time P the rotor partition is sum_j exp(-j^2), and its shift
+deficit is asymptotic to c_L/P^2 with c_L>0 from the second moment.
+Thus the original-period deficit cannot have a positive rate per P.
+Set s=(4/m)log P. At time s Poisson summation gives rotor partition
+asymptotic to sqrt(pi P/s), and its shift ratio equals
+exp[-pi^2 L^2/(Ps)] up to O(exp(-cP/s)) for fixed L. At 2P-s its
+partition tends to sum_j exp(-2j^2). Thus the UNshifted square-root
+ratio sqrt[Z(s)Z(2P-s)]/Z(P) grows at least as (P/s)^(1/4) times
+a positive constant.
+
+For the scalar, sum over its spatial momenta k=2 pi n/P. At s>=1
+the Boltzmann one-particle sum is bounded by C_m(1+P)^3 exp(-ms)
+using exp[-s sqrt(m^2+k^2)]<=exp[-(s-1)m]exp[-sqrt(m^2+k^2)].
+The bosonic log partition has the same upper bound at large s by
+the geometric series. Its shift deficit is at most twice the total
+nonvacuum thermal probability. Hence Z_scalar(s)=1+O(P^-1) and
+delta_scalar(s)=O(P^-1); its two longer traces tend to one. Products
+of the two positive shift ratios give for the combined system
+
+        X(P,s;L) = O((P/s)^(1/2) P^(-1)) = O(P^(-1/2)).
+
+Consequently the short-shift diagnostic has rate at least m/8 per s
+even though both original-period exponential shift decay and unshifted
+short-cover concentration fail. Restricting local marked insertions
+to the scalar factor cancels the rotor from their normalized Grams.
+No claim is made that a four-dimensional Yang--Mills rotor obeys this
+toy dispersion, or that the original Wilson value of (1) is small.
+
+5. Reducing the test to a single mesh step and two local insertions
+
+Let U_a translate just one lattice site along axis 1. For every unit
+phase z and integer k, |1-z^k|<=|k||1-z| by telescoping. Consequently
+the test of section 1 also follows from the same ordered rate per s for
+
+         X(P,s;a)/a^2.
+
+Use k a=L for the fixed aligned physical translation, so X(P,s;L)
+<= L^2 X(P,s;a)/a^2. The normalization matters. With lattice momentum
+representatives -pi/a<=p_1<=pi/a the one-step susceptibility satisfies
+
+ (4/pi^2) E_s[p_1^2] <= 2 delta_s(a)/a^2 <= E_s[p_1^2].
+
+This follows from the two chord bounds on 2 sin(a p_1/2). The one-step
+deficit without division by a^2 can vanish even at fixed P in a
+gapless continuum limit with finite thermal momentum variance.
+
+For this microscopic shift the full change of action has a local form.
+Let U,V be lower and upper spatial slices at one marked step. Denote
+the straight lower-to-upper temporal transports by g_x. The ordinary
+upper-based plaquette can be oriented as
+
+    T_(x,i)=V_(x,i) g_(x+i)^(-1) U_(x,i)^(-1) g_x.
+
+In the positively shifted wiring change the temporal variable at x to
+g_x V_(x,1). Haar is preserved even with V fixed. In upper-slice
+coordinates the shifted parallel transport is
+
+ V^sharp_(x,i)=V_(x,1) V_(x+1,i) V_(x+i,1)^(-1)
+              =W_(1i,x) V_(x,i)
+
+where 1 in x+1 is one site in direction 1 and W is the ordinary rooted
+spatial square. For i=1 the transport is unchanged. For i=2,3 the
+substitution replaces Re T by Re(W T); the shared V_(x,i) cancels in
+the new six-link loop. The increase of the price on the whole seam is
+
+     D_+=sum_(x,i=2,3) [Re T_(x,i)-Re(W_(1i,x) T_(x,i))].        (6)
+
+For the negative shift use the negative directed spatial link from x
+to x-1 throughout; the parallel i=1 link is again unchanged. Call that
+price increment D_-. On an ordinary torus of time s put the two seams on
+distinct steps separated by almost s/2, leaving their spatial slices
+disjoint. Write Z(u,v) for the original positive Wilson integral with
+two additional prices u D_+ and v D_-, for 0<=u,v<=1. All intermediate
+actions remain sums of bounded finite-range loops with positive convex
+weights on the straight and displaced loops. At (1,1) the opposing
+translations cancel by relabeling a complete time slab. At (1,0) and
+(0,1) the screw partitions are equal by spatial reflection. Therefore
+
+   -2 log R_s(a) = beta^2 int_[0,1]^2 Cov_(u,v)(D_+,D_-) du dv.   (7)
+
+This uses two derivatives of a finite positive integral and the four
+corner partition values. It holds on the actual isotropic Wilson
+lattices, with no assumed continuum stress-tensor normalization.
+The spatial sums in (6) are part of the formula. The double integral
+is nonnegative; the separate integrands need not have a fixed sign.
+Equation (7) gives a way to attack (1) through two spatially summed
+local insertions separated in physical time. Since 1-R<=-log R, an
+upper bound for this covariance integral times
+beta^2 Z(s) Z(2P-s)/(2 a^2 Z(P)^2) would suffice at the rate of (1).
+In particular, the single-seam fluctuations do not appear in (7).
+
+6. Why direct reweighting fails even for this gauge-aligned one-site shift
+
+A true uniform-in-mesh obstruction applies to measuring R_s(a) via
+one change of action (6). It holds at any temporal and spatial side
+of at least four. Put D=D_+ and let mu_u have price S+uD. For some
+absolute c>0,
+
+    Var_(mu_u)(D) >= c N^3/(1+beta)^2,         0<=u<=1.            (8)
+
+To prove it, for each old perpendicular temporal face p distinguish
+its opposite bottom and top spatial links e=U_(x,i), f=V_(x,i).
+Of all straight and displaced faces in D only the old face p uses
+BOTH e and f. In particular the displaced six-link loop for that
+bottom link uses V_(x+1,i) in place of V_(x,i), with its other two
+upper links in direction 1. No other term in the full action depends
+on both distinguished links. Each monomial uses any one link at most
+once. The action has bounded incidence per link uniformly in N.
+
+Here are details of the duality estimate, extending the ordinary
+plaquette calculation in PlaquetteContactVarianceAndReplicaSeamOverlap.
+Use round-S^3 invariant unit tangent frames X_e^k, X_f^l, let h be the
+positive Gibbs density, phi_p=Re T_p and A_kl=X_e^k X_f^l phi_p. Set
+
+  Y_p=h^(-1) sum_kl X_f^l X_e^k(h A_kl).
+
+Two integrations by parts give E Y_p=0 and E[Y_p D]=E sum A_kl^2>=2.
+Indeed phi_p is a scalar product x dot O y through an orthogonal
+four-dimensional matrix on the two distinguished links (with other
+links fixed). Its tangent matrix has squared HS norm 2+phi_p^2.
+Single-link conditionals for mu_u are von Mises-Fisher laws with
+resultant length <=C beta because every loop is linear in that link.
+For a concentration t and z the scalar axial coordinate, integration
+of the divergences of grad z and (1-z^2)grad z gives
+t E(1-z^2)=3 E z and t E(1-z^2)^2=5 E[z(1-z^2)]. Hence the fourth
+moment of the one-link log gradient is bounded by 15 t^2. The mixed
+two-link derivative of log h is bounded by C beta. Expanding Y_p
+now bounds ||Y_p||_2 by C(1+beta): the term with two log gradients
+is bounded by their L4 norms, and all derivatives of phi_p in these
+fixed frames are uniformly bounded. All derivative words have bounded
+length, independent of the regulator.
+
+The support of Y_p is in a bounded neighborhood of p. Applying the
+same duality formula to Y_q gives E[Y_p Y_q]=0 if one distinguished
+link of p is outside that support. There are thus at most C nonzero
+Gram entries in each row. The variance of sum_p Y_p is <=
+C (1+beta)^2 N^3, while its pairing with D is >=4 N^3. Cauchy gives
+(8). This argument uses the actual interpolated Wilson measures.
+
+The function g(u)=log Z(u,0) has second derivative beta^2 Var_(mu_u) D.
+Integrating the lower curvature in (8) gives both
+
+   Aff(mu_0,mu_1) = exp[g(1/2)-(g(0)+g(1))/2]
+                     <= exp[-c' N^3 (beta/(1+beta))^2],
+   log R_s(a)+beta E_(mu_0) D >= c' N^3 (beta/(1+beta))^2.        (9)
+
+As log R_s(a)<=0, the mean action price times beta is at least this
+large. In particular the direct Jensen lower estimate exp(-beta E D)
+for R is exponentially small in the spatial volume at large beta.
+If W=dmu_1/dmu_0, Holder at powers 1/2,1,2 gives
+E_mu0 W^2 >= Aff(mu_0,mu_1)^(-2). Thus the explicit one-seam
+importance weight has an exponentially large relative second moment
+on the running isotropic trajectory, even though the shift is only
+one mesh step and the change of variables respects the vertex gauges.
+Neither (8) nor (9) bounds the desired mixed covariance in (7)
+from below. This is an obstruction to the one-seam comparison, not
+a mass-gap counterexample.
+
+7. A one-parameter positive estimate for the two-seam response
+
+The opposing insertion is free to use the time reflection of the
+first interpolation. This choice gives an upper bound involving a
+nonnegative connected covariance at equal parameters throughout.
+Let n=s/a be even, h=n/2-1, and let A(u) be the one-step physical
+kernel obtained from the positive local action S+uD_+ in (6) on its
+marked step, including both magnetic half-weights. Thus A(0)=K and
+A(1)=K U_a up to choice of the shift sign. Place its adjoint A(v)*
+at the opposite marked step. It interpolates to the inverse twist;
+its local six-link loops are the time reflections of the first ones.
+With h ordinary ticks in each intervening arc the exact positive
+partition is the real Hilbert-Schmidt Gram
+
+   Z(u,v) = <T(u),T(v)>_HS,    T(u)=K^(h/2) A(u) K^(h/2).
+
+This follows by cyclically tracing, leaving integer powers K^h on
+the physical arcs. Both endpoints have norm squared Z(s), and their
+normalized overlap is R_s(a). For b(u)=T(u)/||T(u)||_HS, ordinary
+differentiation of this real Gram at v=u gives
+
+    ||b'(u)||^2 = partial_u partial_v log Z(u,v) at v=u
+                = beta^2 Cov_(u,u)(D_+, reflected D_+) >= 0.     (10)
+
+The partial derivatives vary the two couplings independently before
+restricting to the diagonal. Both equal-parameter Gibbs arcs are
+positive reflections. Normalization subtracts the disconnected
+part of the Gram exactly. The fundamental theorem of calculus and
+Hilbert-space Cauchy-Schwarz give
+
+     1-R_s(a) = ||b(1)-b(0)||^2/2
+        <= (beta^2/2) [int_0^1 sqrt(Cov_(u,u)) du]^2
+        <= (beta^2/2) int_0^1 Cov_(u,u) du.                      (11)
+
+Thus the one-step susceptibility can also be bounded using a single
+family of nonnegative reflected, spatially summed two-point functions
+at separation s/2. In view of (4), an adequate bound for (11) divided
+by a^2 and multiplied by Z(s)Z(2P-s)/Z(P)^2 would yield the gap.
+The large equal-configuration variance in (8) places no positive floor
+on this reflected covariance. Its physical decay remains unproved.

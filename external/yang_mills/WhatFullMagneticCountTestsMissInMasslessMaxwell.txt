@@ -1,0 +1,181 @@
+What all full magnetic count decisions miss in massless Maxwell theory
+19 November 2026
+
+Three independent noncompact Wilson-Gaussian colors have action
+(1/2) sum_p |dA(p)|^2. Work on a periodic spatial cube of physical side
+L=Na, in infinite time. Use the transverse photon Hamiltonian H_a with
+the spatial zero modes omitted. Let X_x be the three-color spatial
+12-curvature at x on one time cut. For v>0 fixed put
+
+                  W=sum_x 1{|X_x|^2 <= 2v},      V=N^3.
+
+Let pi be the vacuum cut law. For any fixed L,E>0, uniformly in all
+unit vectors f in the true band H_a<=E, as a->0 through these meshes,
+
+ TV(Law_(|f|^2 pi) W, Law_pi W) <= C_(L,E,v) a^(1/4).             (1)
+
+TV here tests every subset of the integers, possibly depending on the
+mesh. A second estimate, uniform also over space and time volume, is
+the vacuum pressure response to the homogeneous source tW per tick,
+
+  0 <= phi(t)-t E_pi W <= C V t^2,        t real.                  (2)
+
+Both statements concern the Gaussian comparison theory. Below we give
+the arguments and an explicit color-singlet soft excitation they miss.
+
+1. Coupling the soft momenta while keeping the short waves fixed
+
+For nonzero lattice momentum k let k_hat_i=2 sin(k_i/2) and
+omega(k)=2 asinh(|k_hat|/2). The oscillator energy is omega(k)/a.
+For a transverse mode, inversion in the temporal Fourier variable gives
+the equal-time variance 1/(2 sinh omega(k)): integrate
+1/(2 cosh omega(k)-2 cos t) against dt/(2 pi). Taking its spatial
+curl gives the per-color 12-curvature Fourier variance
+
+               (k_hat_1^2+k_hat_2^2)/(2 sinh omega(k)).
+
+This is at most C|k_hat|. There are only O_(L,E)(1) real modes with
+omega(k)/a<=E, since their integer momentum labels are bounded by
+C L E. All other oscillators have to remain in their ground state
+in the indicated spectral band. Relative to vacuum, f is a polynomial
+in those finitely many standard real normal coordinates with uniformly
+bounded degree (the smallest nonzero energy is >=c/L). This gives
+||f||_4<=C_(L,E) by norm equivalence on one fixed finite-dimensional
+polynomial space. It also bounds all fixed moments of each soft
+coordinate under |f|^2 pi. Constants here can grow with L and E.
+
+Independently draw the vacuum and |f|^2-weighted soft coordinates,
+keeping a common vacuum draw for all hard modes. At any site x the
+expected magnitude of the resulting difference in soft curvature is
+<= C_(L,E) V^(-1/2) sqrt(a) <= C_(L,E) a^2 by Fourier normalization
+and the preceding momentum bound. The hard field at one site is a
+three-dimensional normal with covariance bounded below uniformly.
+Indeed the full curvature has per-color variance at least 1/6:
+the orthogonal projection of a face vector onto the unit vector
+d(delta_e)/sqrt(6) for one incident edge has squared norm 1/6 in
+spacetime. Removing the soft modes costs only O_(L,E)(a^4). The same
+conclusion follows by summing the positive Fourier variance over a
+fixed region of the Brillouin zone. Each color has the same law.
+
+Given both soft fields, site x changes its bit only on the symmetric
+difference of two translated balls of radius sqrt(2v). Its Lebesgue
+volume is at most C_v times the distance of their centers, and the
+common hard Gaussian has bounded density. Thus the coupled counts obey
+
+                      E |W_f-W_vac| <= C_(L,E,v) V a^2.           (3)
+
+An estimate of the count divided by V alone would not imply (1).
+
+2. Integer smoothing in the vacuum and every low-energy state
+
+Use the Gaussian spacetime curvature law. On a finite spacetime torus
+this is a centered normal with covariance the orthogonal projection
+onto the exact two-forms, independently in each color. This follows
+by the change of variables from gauge-fixed potentials with the
+quadratic action. One may retain time-varying spatially constant
+potentials as auxiliary variables. Their spatial magnetic curvature
+is identically zero and they are independent of the nonzero spatial
+modes. This permits local curl variations before passing to infinite
+time, even though H_a omits spatially constant photons. Let the time
+period go to infinity at fixed spatial regulator. The joint laws of
+magnetic cuts and transverse nonzero-momentum coordinates converge by
+the one-dimensional Gaussian Fourier integral above (also with time
+separation); fixed-degree polynomial endpoint weights are integrable.
+
+Use m>=c V disjoint central pairs of perpendicular private edges as
+in WilsonSpanOneSmoothingForFullPlaquetteCounts.txt. Each pair meets
+eleven faces, including one common 12-face, and touches no face of
+another pair. In each color project the curvature onto the span of
+the two exact vectors d(delta_e),d(delta_f). The different pair
+spaces are orthogonal. Their six real coefficients are mutually
+independent BETWEEN pairs and independent of the orthogonal remainder.
+Within a pair each color's coefficient covariance is the inverse of
+the two-vector Gram matrix, whose diagonal entries are 6 and whose
+off-diagonal entries are the incidence signs +1 or -1.
+
+Except on an event of probability C exp(-cV), at least half the
+remainder stars have squared norm <=K, for an absolute large K.
+For the union U of the stars the total squared norm of the remainder
+on U is at most that of the original field on U, by orthogonality
+and support. The ambient curvature covariance is <=I and consists
+of three colors, so E exp(||X_U||^2/4)<=2^(3|U|/2). Apply Markov.
+On each good star the conditional count has probability >=eta_v>0
+both of zero and of one. To see this, move the f coefficient far
+enough to miss its exclusive tested cap and to shift the shared
+cap center away from the exclusive e cap. All offsets are bounded
+by sqrt(K). Then choose e at the center of the shifted shared ball
+or three ball radii away from it. Small neighborhoods of these two
+fillings yield exactly one or zero, respectively. Their six-dimensional
+Gaussian probabilities are bounded below uniformly in the good
+remainder by bounded displacement and the stated covariance matrix.
+
+Split a weight 2 eta_v from each good pair as a fair coin on {0,1}.
+Independent selectors give at least ell=floor(c_v V) such coins except
+with probability C_v exp(-c_v V). On success first select ell of them
+without looking at their values. Thus the count law has a component
+of mass 1-C_v exp(-c_v V) that is a convolution with Bin(ell,1/2).
+In particular its distance to its own translate by one is <=C_v/sqrt(V),
+using unimodality and the maximal binomial atom.
+
+The same proof works with the path reweighted by |f(X(1))|^2 at the
+ADJACENT cut. Here X(1) denotes the whole physical cut, and f depends
+only on its transverse nonzero-momentum coordinates. These coordinates
+can be recovered from all spatial curvatures on that cut. Every private
+variation at time zero leaves them unchanged. Hence the endpoint weight
+preserves conditional independence and the Gaussian laws of the pair
+coefficients. The exponential exception under that weight follows
+from Cauchy-Schwarz and the uniform L^4 bound of section 1. In infinite
+time the total variation cost of substituting |f(X(0))|^2 for the
+adjacent-cut density is <=sqrt(2(1-exp(-aE))): apply Cauchy-Schwarz
+to the difference of their squared moduli and use
+E|f(X(0))-f(X(1))|^2=2(1-<f,exp(-aH_a)f>). Thus for the vacuum
+and the state the cost of replacing the count law by its convolution
+with uniform on {0,...,h-1} is <=C_(L,E,v) h/sqrt(V)+O_E(sqrt(a)).
+Pay the endpoint replacement twice OUTSIDE the convolution; the
+sqrt(a) error is independent of h.
+
+For the coupled counts in (3), the distance between the two smoothed
+laws is <=E|W_f-W_vac|/h, by the exact overlap of two uniform integer
+intervals. The triangle inequality gives a bound
+C_(L,E,v)[h/sqrt(V)+V a^2/h+sqrt(a)]. Take h of order a^(-5/4) at
+fixed L. This proves (1).
+
+3. A pressure bound on the original Gaussian action
+
+For any n cuts in the stationary vacuum the covariance of all 3nV
+tested curvature components, as a single matrix, is <=I. This follows
+from the same spacetime projection. Each three-dimensional site's
+marginal covariance is sigma^2 I with sigma^2>=1/6. The Gaussian
+product Holder inequality therefore bounds the expectation of the
+product of positive site factors by the product of their L^6 norms.
+Apply it to exp(t(T_x-E T_x)), T_x the bounded face bit. The centered
+Bernoulli log moment bound <=(6t)^2/8 in each sixth power gives
+log E exp(t sum_(cuts)(W-E_pi W)) <= (6/8)nVt^2. Jensen gives zero
+as a lower bound. Divide by n and take n to infinity to prove (2).
+The Gaussian product inequality used here is Theorem 1(i) in
+W.-K. Chen, N. Dafnis and G. Paouris, Adv. Math. 280 (2015),
+https://arxiv.org/abs/1306.2410. No reflection sign for the scalar
+threshold is required. Finite periods can be sent to infinity before
+n grows.
+
+4. Consequence for the route to a gap
+
+Equation (1) gives a vanishing norm for the compression to H_a<=E
+of M_G-E_pi G, uniformly over ALL 0<=G(W)<=1. This follows by testing
+the self-adjoint compression on all unit vectors in its range. The
+variational argument of section 6 of
+WholeNeutralWilsonCutsFromAdjointSlabsAndOccupationPressure.txt then
+gives vanishing centered weak occupation pressure per physical time
+for this entire class at each fixed L, followed by L->infinity.
+
+Nevertheless the normalized second Hermite polynomial in a real
+transverse mode of wavelength L, summed over the three colors, is
+orthogonal to vacuum and invariant under global color rotations.
+It has energy 2 omega((2 pi/N,0,0))/a = 4 asinh(sin(pi/N))/a,
+which tends to 4 pi/L. One can also pair the
+complex modes at opposite momenta to make a translation singlet.
+These excitations approach zero as L->infinity. Condition (2) and
+even (1) can therefore hold in a theory with arbitrarily low singlet
+energies. A proof using the interacting SU(2) Wilson transfer still
+needs control of observables that see these long-wavelength degrees
+of freedom, or an argument that interaction lifts their energies.

@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonOccupiedMomenta
+
+#print axioms UnifiedTheory.Audit.WilsonOccupiedMomenta.multiplier_bound
+#print axioms UnifiedTheory.Audit.WilsonOccupiedMomenta.holes
+#print axioms UnifiedTheory.Audit.WilsonOccupiedMomenta.thermal_variance
+#print axioms UnifiedTheory.Audit.WilsonOccupiedMomenta.fejer_transfer
+#print axioms UnifiedTheory.Audit.WilsonOccupiedMomenta.negative_energy_tail
+#print axioms UnifiedTheory.Audit.WilsonOccupiedMomenta.boost_margin
+#print axioms UnifiedTheory.Audit.WilsonOccupiedMomenta.two_mass_margin
+#print axioms UnifiedTheory.Audit.WilsonOccupiedMomenta.pair_momenta
+#print axioms UnifiedTheory.Audit.WilsonOccupiedMomenta.rest_addition
+#print axioms UnifiedTheory.Audit.WilsonOccupiedMomenta.occurrence_count
+#print axioms UnifiedTheory.Audit.WilsonOccupiedMomenta.numeric_gap

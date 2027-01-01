@@ -1,0 +1,297 @@
+PHYSICAL DECAY AND THE ACTUAL LOCAL-WORD ADJOINT COST
+2026-11-17. Twenty-eighth authorized swarm round, observed-sector branch.
+Granted construction ym-20261028, pinned revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+Continuum Yang--Mills mass gap UNPROVED.
+
+1. Concrete result and remaining physical input
+
+Auditing the original inverse-square heat theorem identifies a precise
+cost which cannot be removed by normalizing a source. For a constructed
+local word polynomial A, put psi=A Omega and chi=A* Omega, where A*
+is the ACTUAL reversed adjoint word. Suppose every test support lies in
+|time|<=r, |space|<=r, with r>0. In the original physical source Hilbert
+space the following scale-correct estimate holds:
+
+ ||1_(0,E](H) psi||^2
+       <=768 r^2 E^2 (||psi||^2+||chi||^2), E>0,             (1)
+ <psi,(exp(-tH)-P0)psi>
+       <=1536 r^2 (||psi||^2+||chi||^2)/t^2, t>0.           (2)
+
+P0 is the FULL zero-energy projection. The bound for E<=1/(2r) is
+the substantive low-energy estimate; for larger E the trivial total
+mass bound gives (1). The proof uses the pinned light-shell theorem
+and rescales its spectral test. It assumes NO dilation symmetry of YM.
+
+Thus a unit vector in the physical band (0,E], approximated within
+delta<1 by such a local psi, necessarily costs
+
+ ||chi||^2 >= (1-delta)^2/(768 r^2 E^2)-(1+delta)^2.          (3)
+
+If the right side is negative it is simply a vacuous lower bound.
+The inequality is on actual source vectors, not a model spectral law.
+It exposes a quantitative obstruction to bootstrapping the existing
+polynomial decay by ignoring the reversed-word norm. Multiplying A by
+a scalar changes both vector norms equally and does not pay this cost.
+
+A sufficient physical completion is also explicit. If a reducing
+observed sector K had a COMPLEX-LINEAR Hilbert-dense source family at
+one fixed r satisfying ||A*Omega||<=B||A Omega||, then
+
+ 1_(0,m)(H)|K=0,      m=1/[16 sqrt(3) r sqrt(1+B^2)],        (4)
+ ||(exp(-tH)-P0)|K||<=exp(-mt).
+
+No such bound B, or common local word realization of all actual coarse
+probes, is proved here. Equation(4) is a sufficient use of the newly
+quantified source cost, not a claimed contraction of the actual RG law.
+The direct strong-coupling/induced-norm bridge also remains open.
+
+2. Primary source audit: what the inverse-square result actually uses
+
+The inspected primary files are
+ YM/Distribution/Tests.lean,
+ YM/EveryPhase/Polynomials.lean,
+ YM/EveryPhase/Average.lean,
+ YM/EveryPhase/Light.lean,
+ YM/EveryPhase/Decay.lean.
+Their bytes are compared with the pinned git revision by the companion
+probe. This is a source audit, not a new full Lean replay.
+
+Polynomials.reverseP conjugates coefficients and reverses adjoint
+letters. Its star_operator theorem identifies precisely the adjoint
+pairing on the common invariant domain. Its finite predicate means
+compact support of the letter test functions; it does NOT mean a
+bounded field operator or a uniform operator norm. The two vector
+norms in (1) are consequently ||A Omega|| and ||A* Omega||, not the
+norms of a function and its ordinary Euclidean complex conjugate.
+
+Polynomials.distant gives a commutator locality radius 4r+1 for time
+shifts |t|<=1 when the two word supports obey the stated r bounds.
+Light.late identifies the vanishing averaged commutator. Light.annulus
+uses only:
+ - cone support of the two physical spectral measures;
+ - their TOTAL mass sum M=||psi||^2+||chi||^2;
+ - vanishing of that averaged commutator beyond the stated radius.
+
+Its exact fee is
+ fee(R,M)=Vol(B_R) M [8 Vol(B_1)],
+and the annulus (E/2,E] bound has coefficient
+ fee(R,M) (Probe.pref Space3)^(-1) (2pi) E^2.
+Distribution.Tests defines pref(Space3)=(2pi)^3. Since
+Vol(B_R)=(4pi/3)R^3 for R>=0, the annulus coefficient is
+(32/9)R^3 M. The primary dyadic theorem doubles this to
+
+ mu_psi((0,E]) <=(64/9) R^3 M E^2, 0<E<=1.                (5)
+
+The factor2 is the existing theorem's valid, deliberately loose dyadic
+bound. No improved geometric-series constant is needed here.
+The exported Light.light_bound obtains phase-uniform M by bounding
+the two word norms separately over the compact character space.
+For a fixed constructed phase the same annulus proof uses their ACTUAL
+two norms instead. Decay.inverse_square then integrates (5), using
+Gamma(3)=2. There is no Dobrushin contraction, RG smallness, or induced
+coarse-metric bound hidden in this derivation.
+
+3. Physical scale and optimized temporal test
+
+For a duration T>0 use the NORMALIZED odd commutator average over
+0<t<T. Its nonnegative frequency weight is
+ p_T(E)=(1/T) integral_0^T sin(E t)dt=pulse(T E).
+It is at least T E/pi when 0<=T E<=1 and at most1 in absolute value.
+The physical commutator vanishes for spatial separation >4r+T.
+
+Equivalently, push BOTH spectral measures forward by p -> T p and
+apply the exact UNIT-interval theorem to the resulting measures.
+Their total masses stay M and their cone support stays true. Their
+commutator localization radius in the rescaled coordinates is
+R_T=4r/T+1. This is a change of variables in a spectral test; it does
+not assert that the Yang--Mills theory itself admits a unitary dilation.
+Applying (5) at energy T E gives
+
+ mu_psi((0,E])
+ <=[64(4r+T)^3/(9T)] M E^2, 0<E<=1/T.                     (6)
+
+At fixed r, (4r+T)^3/T is minimized for T=2r:
+its derivative is 2(4r+T)^2(T-2r)/T^2. Therefore (6) gives
+768 r^2 M E^2 for 0<E<=1/(2r). For E>1/(2r), the same right side
+is at least192 M>=||psi||^2, so the trivial spectral-mass bound
+extends it to all E>0. This proves (1).
+
+For every t>0, Tonelli applied to the nonnegative spectral measure
+away from0 yields
+ integral_(0,infinity) exp(-tE)dmu_psi
+ =t integral_0^infinity exp(-tE) mu_psi((0,E])dE.
+The endpoint convention is immaterial in the Lebesgue E integral.
+Using (1) and integral_0^infinity E^2 exp(-tE)dE=2/t^3 proves (2).
+
+The length/time scaling is now explicit: r ->c r and H ->H/c leave
+the dimensionless product rE and the source cost unchanged. Source
+amplitude scaling A ->zA scales psi by z and chi by conjugate(z),
+so their squared norms and (1),(2) all scale by |z|^2.
+
+These are first statements in one actual constructed character phase.
+They also pass to the accepted mixed table using the established
+word-Gram/heat barycenter identities and nonnegative spectral tests,
+followed by bounded pointwise approximation of 1_(0,E]. Dominated
+convergence uses the integrable phase word-norm bounds. The common support
+radius and coefficient do not depend on the character. The mixed
+right side is its own TWO word norms after integration. A selected
+phase correlator is never identified with a finite Wilson mean.
+
+4. Actual source cost for low-energy approximation
+
+Let v be a unit vector with 1_(0,E](H)v=v, and let ||psi-v||<=delta.
+Projection contraction gives ||1_(0,E]psi||>=1-delta and
+||psi||<=1+delta. Substituting these two inequalities in (1) proves (3).
+More generally the exact ratio statement for a nonzero source is
+
+ ||1_(0,E]psi||^2/||psi||^2
+ <=768(rE)^2 [1+||chi||^2/||psi||^2].                       (7)
+
+This is invariant under any nonzero scalar renormalization of A.
+It cannot be improved by merely making a lattice source coefficient,
+a noise-inverted probe, or its Euclidean supremum norm small.
+
+For a precise finite source family A_1,...,A_n supported in the same
+box, define the ACTUAL physical Gram matrices
+ G_ij=<A_i Omega,A_j Omega>,
+ K_ij=<A_i* Omega,A_j* Omega>.
+For A(c)=sum_i c_i A_i, the adjoint norm is c* K^T c, since adjoint
+coefficients are conjugated. On a coefficient subspace where G>0,
+the optimal reversed-word squared ratio is
+
+ B_n^2=lambda_max[G^(-1/2) K^T G^(-1/2)].                   (8)
+
+No inverse is taken on ker G. A change of coefficient basis preserves
+the Rayleigh ratio. Formula(8) is an actual reflected/Wightman Gram
+question, not a posterior-density norm or an auxiliary sampler gap.
+It supplies a concrete quantity to monitor as a candidate observed
+source family is enlarged. Uniform bounds on G and K separately do
+not bound (8), because small physical eigenvalues of G remain.
+For nested complex source spans with compatible adjoint representatives,
+these optimal ratios are nondecreasing. If their union is dense in a
+sector with arbitrarily small positive energies while r stays fixed,
+(3) forces their supremum to be infinite. The converse is not claimed:
+large adjoint cost can also occur in a theory with a mass gap.
+
+Equation(2) consequently gives a uniform heat COMPRESSION bound on
+this finite source span:
+ <psi,(exp(-tH)-P0)psi>
+ <=1536 r^2(1+B_n^2)||psi||^2/t^2.                         (9)
+The finite span is not asserted invariant under H. Strict contraction
+of that compression at one time therefore cannot simply be iterated.
+For an orthogonal projection Pi and T=exp(-tH), the exact omitted term
+is Pi T^2 Pi-(Pi T Pi)^2=Pi T(I-Pi)T Pi>=0.
+The actual full-future observation subspaces are reducing, but (8)
+has not been bounded uniformly over their dense finite probe families.
+Heat evolution also has not been shown to preserve a fixed-radius
+local word representative with the same reversed-word cost. Applying
+the fixed-word polynomial bound again to an evolved vector therefore
+does not give a multiplicative decay estimate without this additional
+control.
+
+5. A genuine physical gap if the graph cost can be paid
+
+Let K be a specified closed reducing subspace of the ACTUAL H. Suppose
+there is a complex-linear Hilbert-dense family D in K whose vectors
+are realized as these fixed-radius local words and satisfy
+||A*Omega||<=B||A Omega|| for the representative used for EVERY vector
+in D. This condition must hold for arbitrary complex combinations,
+not merely each listed generator. State identifications and adjoint
+word realizations are part of the hypothesis.
+
+For 0<E<m as in(4), (7) gives a bound strictly smaller than1 on the
+operator norm squared of 1_(0,E](H) restricted to D, hence to K by
+Hilbert continuity. Since K reduces H, that restriction is an
+orthogonal projection. A nonzero orthogonal projection has norm1,
+so it must vanish. Increasing E to m excludes (0,m). Functional
+calculus proves the exponential in(4), and the physical form bound
+
+ <v,Hv> >=m ||(I-P0)v||^2, v in K intersect form-domain(H).
+
+The clock is the original physical H; no block factor or auxiliary
+update count replaces it. The implication allows every zero-energy
+sector and does not need a unique vacuum for this spectral argument.
+It supplies decay only on K until actual low-energy completeness (or
+control of its complement) has also been proved.
+
+The sufficient hypothesis can be restricted to the possible low band:
+it is enough that every unit v in K intersect ran 1_(0,E](H), for a
+fixed E<m, admit approximants A_n Omega ->v with the same r and
+limsup ||A_n*Omega||<=B. Taking delta ->0 in(3) then gives
+1<=768r^2 E^2(1+B^2)<1 unless that band is zero. This version does not
+ask for a globally bounded adjoint map on the whole observed sector.
+Neither version is a necessary condition for a mass gap; a direct
+mixing proof may succeed without either localization/graph bound.
+
+There is no paradox from taking A self-adjoint, for which chi=psi.
+Self-adjoint local words form a REAL-linear set. Its complex span may
+be dense without that real set being Hilbert-dense. For self-adjoint
+words A,B, writing u=A Omega,v=B Omega gives
+
+ ||u+i v||^2=||u||^2+||v||^2-2 Im<u,v>,
+ ||u-i v||^2=||u||^2+||v||^2+2 Im<u,v>.
+
+The first can be small while the second stays large. Thus individual
+adjoint ratios equal1 do not bound the ratio for A+iB, nor do they
+provide the uniform bound in(8). This is exactly the complex-linearity
+requirement in the gap implication; it is not omitted by a density
+argument. The algebraic Gram check in the probe illustrates this cost
+without claiming a particular Yang--Mills spectral realization.
+
+6. What actual RG bounds supply, and what they still do not
+
+The actual full-future map J_m from the retained probability L2 space
+to the physical source space is contractive; its image closure is a
+reducing physical subspace. Final-noise inversion preserves that closed
+image. Neither statement constructs a MINKOWSKI local word operator
+A_g with A_g Omega=J_m g at one fixed radius, or identifies A_g* Omega
+with J_m of an ordinary conjugate coarse function. Such an identity
+is not granted by the existing forward Euclidean Gram theorem.
+
+At a real finite Wilson measure, ordinary conjugation of a Euclidean
+half-source indeed preserves its reflected norm: the two norm formulas
+are complex conjugates of one another and reflection positivity makes
+them real. This anti-linear isometry does not identify it with the
+reversed MINKOWSKI word in Polynomials.star_operator. Confusing the two
+would incorrectly assign B=1 to every complex source and bypass the
+actual adjoint cost in the primary light-shell proof.
+
+Even if an additional construction supplied
+||A_g*Omega||<=D_m||g||_(ordinary coarse L2), it would only give
+B^2<=D_m^2 ||g||^2/||J_m g||^2 for that probe. The denominator is the
+physical Gram. Neither the upper bound ||J_m g||<=||g|| nor finite
+polynomial noise inversion bounds this ratio from above. At a fixed
+finite future window the already-proved smooth mixed-density bounds
+make J_m compact. If its physical image there is infinite dimensional,
+no lower bound ||J_m g||>=c||g|| holds on an infinite-dimensional
+coefficient space after removing its kernel. This conditional statement
+uses compactness; it does not assert an unproved rank of the accepted
+limiting observer or exclude another estimate directly in physical norm.
+
+The new all-good collar restriction may preserve the complete OS norm
+of each FIXED calibrated source in the accepted limits. That is useful,
+but fixed-source norm convergence does not bound (8) uniformly as the
+family is enlarged. The ordinary boundedness of each inverse-noise
+polynomial also does not control its reversed Wightman word.
+
+Likewise the shrinking RG dependency halo bounds only the extra read
+radius. It does not bound the spacetime extent of every probe in the
+full-future observation algebra. Increasing source supports can have
+r ->infinity, in which case the sufficient mass in(4) tends to0 even
+with B fixed. A common physical localization radius is a substantive
+condition, not a consequence of taking a finer retained lattice.
+
+The concrete remaining IR task for this route is a bound on the
+physical adjoint cost, with common localization and actual state
+identification, on enough observed vectors to exclude a low-energy
+band. A direct physical-time mixing estimate could instead bypass
+this sufficient criterion. No current receipt supplies either estimate.
+The source audit has not found a hidden Dobrushin margin or a physical
+strong-coupling comparison in the granted construction.
+
+Diagnostics: scripts/probe_yang_mills_physical_decay_graph_cost.py.
+The probe checks pinned primary bytes, exact constants and rescaling,
+the actual complex Gram transpose convention, the low-band approximation
+inequality and source-amplitude invariance. It does not simulate the
+accepted physical spectrum or claim that B in(4) has been bounded.

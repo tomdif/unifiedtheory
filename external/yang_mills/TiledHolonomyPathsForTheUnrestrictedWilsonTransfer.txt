@@ -1,0 +1,206 @@
+Tiled holonomy paths for the unrestricted periodic Wilson transfer
+19 November 2026
+
+Let b be the bare Wilson coupling and V=N^3 the number of spatial sites.
+Write lambda_0 > lambda_1 for the leading eigenvalues on the full
+vertex-gauge-invariant Hilbert space, with every electric center sector
+included. For absolute b_0,C, when b>=b_0 and N>=4 ceil(b^(1/3)),
+
+                1 - lambda_1/lambda_0 >= exp(-C V sqrt(b)).          (1)
+
+Time is infinite at each fixed regulator. The spatial torus and original
+homogeneous coupling are the same at every time. There are no pinned
+links. The core set in the proof has large probability under the vacuum
+and under an arbitrary normalized eigenvector at lambda_1. No locality,
+sign, momentum, representation or preparation restriction is imposed on
+the physical cut function to which (1) applies.
+
+1. Endpoint information and tile geometry
+
+Use normalized Haar and unit-quaternion chord distance. Write s_p=1-Re U_p,
+S=sum_(spatial p) s_p, and theta(q)=arccos Re q. Set w=exp(-bS/2),
+z_b=int exp[-b(1-Re q)]dq ~ b^(-3/2). Before vertex-gauge projection the
+transfer K=w C w has kinetic density z_b^(-3V) times
+exp[-(b/2) sum_e |x_e-y_e|^2]. K commutes with projection. Its leading
+normalized eigenvector h is strictly positive and invariant, and
+lambda_0<=1. If lambda_1/lambda_0<1/2, (1) holds immediately. Otherwise
+choose a unit physical eigenvector v orthogonal to h at lambda_1.
+
+The single-face instance of (8) in the appendix of
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt gives, for the
+cut laws h^2 dHaar and |v|^2 dHaar separately,
+
+          Pr(theta(U_p)>t)<=C exp(-c b t^2),     0<=t<=pi.           (2)
+
+Indeed s_p>=2 theta(U_p)^2/pi^2 and both states have dimensionless
+energy at most log 2. The unit-cell dissemination proof of that estimate
+works at any periodic spatial parity. In particular the q-th angle
+moment is at most C_q b^(-q/2) for q=2,4. No independence is used here.
+
+Set L=ceil(b^(1/3)). Partition each periodic coordinate cycle into
+consecutive intervals of between L and 2L vertices, taking the same
+Cartesian product partition on each time slice. This is possible by
+distributing the remainder among floor(N/L) intervals. A seam edge
+crosses between tiles; an ordinary edge stays inside its tile. There
+are O(V/L) seam edges and O(V/L) spatial faces with one crossing
+direction, and O(V/L^2) faces with two crossing directions. Opposite
+parallel edges of a given face have the same crossing designation.
+
+Tree-gauge each tile from its low corner by ordered coordinate paths.
+Write a_e for the angle of the resulting link on an ordinary edge.
+The relevant loop is the root-to-tail path, the given edge, and the
+reverse root-to-head path. Commute the extra coordinate letter through
+the later coordinate directions using at most 4L elementary faces,
+all inside the tile. Hence a_e is bounded by the sum of their angles.
+These angles and a_e are invariant under original vertex gauge changes.
+By the triangle inequality in L^q and (2),
+
+                    ||a_e||_q <= C_q L/sqrt(b),       q=2,4.         (3)
+
+Choose a common set G by bounding each of the following nonnegative
+sums by a sufficiently large fixed multiple of its indicated scale:
+
+       sum_p theta(U_p)^2                                 V/b
+       sum_ordinary a_e^2                                 V L^2/b
+       sum_ordinary a_e^4                                 V L^4/b^2
+       sum_(one-seam p) sum_(ordinary e in p) a_e^2        V L/b.
+
+Each bound has failure probability at most 1/256 under each of the two
+laws by (2),(3) and Markov. Thus both assign G mass at least 1-1/64.
+The definition involves only gauge-invariant quantities. In particular
+there is no requirement that the entire lattice lie in a single small
+chart, which would have a volume-dependent failure probability.
+
+2. The power map across the cut locus
+
+For 0<=t<=1 set F_t(q)=q^t via the shortest arc from 1, defining
+F_t(-1) by any one choice of logarithm there. In polar coordinates on
+S^3, F_t(cos theta+n sin theta)=cos(t theta)+n sin(t theta).
+Its squared Hilbert-Schmidt derivative away from the poles is
+
+             t^2 + 2 sin^2(t theta)/sin^2(theta).
+
+The Haar density in theta is (2/pi)sin^2(theta), so the integral of
+this derivative squared in norm is bounded by an absolute constant
+uniformly in t. In particular for fixed X,Y in SU(2) and independent
+Haar U,W one has
+
+ E |F_t(U X W^-1)-F_t(U Y W^-1)|^2 <= C theta(X^-1 Y)^2.             (4)
+
+To see the increment bound directly, condition on W and right-multiply
+the Haar starting point U X W^-1 along the shortest geodesic to
+U Y W^-1. Its right multiplier is W exp(s log(X^-1Y)) W^-1, 0<=s<=1.
+The set of starting points for which this arc hits -1 is Haar null
+(a curve in S^3). On all other arcs the fundamental theorem of calculus
+and Cauchy-Schwarz bound the squared increment by theta(X^-1 Y)^2
+times the time integral of |dF_t|_HS^2. Haar invariance at every s
+and Fubini prove (4), including when the input pair is antipodal.
+This argument pays for the singular derivative by Haar integration;
+it does not use a globally Lipschitz logarithm.
+
+3. Tiled paths into the identity
+
+Fix x in G. After its tree gauges, independently rotate each whole
+tile frame by a constant Haar quaternion. These are genuine vertex
+gauges on the periodic spatial lattice. On ordinary links the changes
+are conjugations; one seam link from tile i to tile j instead becomes
+U_i X U_j^-1. Interpolate all the resulting positive links with F_t
+from the identity at t=0 to this representative at t=1. Each path has
+speed the angle of its endpoint, at most pi on a seam. Its sum of
+squared link speeds is bounded, deterministically in the extra gauges,
+by
+
+                    B=C V (L^2/b+1/L).                              (5)
+
+For an ordinary face its signed four-factor word starts at 1 and ends
+with angle theta(U_p). All four paths are exponentials with generator
+norm a_e up to sign. The unitary product rule bounds the second
+derivative in the ambient quaternion space by C sum_(e in p) a_e^2.
+Linear interpolation between endpoints gives the squared chord from 1
+at any time <=C(theta(U_p)^2+sum_(e in p)a_e^4). This estimate also
+holds for large ordinary angles.
+
+On a face with one crossing direction, direct both seam links from
+the same tile i to the same other tile j. Denote their positive-edge
+holonomies before the extra rotations by X,Y. Deleting the two
+ordinary letters from the initial face word and using bi-invariance
+of distance yields
+
+              theta(X^-1Y)<=theta(U_p)+a_e+a_f
+
+for the ordinary edges e,f. The same deletion on the interpolated
+word costs at most a_e+a_f, while the two seam letters differ in
+chord by the left side of (4) before squaring and averaging. Thus its
+expected squared face chord is <=C(theta(U_p)^2+a_e^2+a_f^2).
+Both seam links have the same two root rotations; independent rotations
+per link would give an incorrect estimate. The remaining two-crossing
+faces are charged their maximum price 2, for every choice of gauges.
+Adding the three classes gives for every t
+
+     E_rot S(x(t)) <= D=C V(1/b+L^4/b^2+L/b+1/L^2).                 (6)
+
+For any fixed integer k average the SUM of S(x(j/k)), 0<=j<=k,
+over this one set of random rotations. Some single choice makes this
+sum <=(k+1)D. The discretized kinetic action is <=CB/k in every
+choice. Apply the same construction to a second endpoint y in G.
+The two paths join exactly at the identity cut.
+
+4. Open-kernel lower bound and transfer gap
+
+Use k=ceil(b^(1/6)). Equations (5),(6) give B<=C V b^(-1/3) and
+D<=C V b^(-2/3), hence b[B/k+(k+1)D]<=C V sqrt(b). Work in the
+gauge of the chosen first endpoint and its path. In the
+gauge-projected 2k-step kernel average the terminal endpoint over
+vertex gauges. A translate of the product vertex ball of radii
+b^(-1/2) aligns it with its chosen representative up to that error
+at each vertex. The Haar cost is exp[-C V log(2+b)] and the change
+in terminal kinetic action is bounded by a constant times its
+previous value plus C V. Its magnetic action is gauge invariant.
+
+Integrate each of the 2k-1 intermediate spatial cuts in the product
+of link balls of radii b^(-1/2) about the path centers. Chord triangle
+inequalities increase the action prices to at most a constant times
+their budget plus O(V/b) per tick. The Haar mass of each inner ball
+product and one z_b^(-3V) kinetic normalization together cost at
+most exp(CV) in inverse weight. The remaining z_b^(-3V)>=1 can be
+dropped from a lower bound. Thus the original gauge-projected kernel
+satisfies
+
+ inf_(x,y in G) K_phys^(2k)(x,y)
+      >= exp[-C(V sqrt(b)+kV+V log(2+b))] >= exp[-C' V sqrt(b)].     (7)
+
+All integrations in (7) are in the actual open kernel. There is no
+charge per time step for fixing the common representative at its
+first end. Indeed simultaneous application of the first endpoint's
+gauge to all intermediate cuts and absorbing it into the terminal
+Haar gauge leaves the kernel unchanged.
+
+The product-ball trial on the unprojected transfer shows
+lambda_0>=exp(-CV): choose the normalized indicator of a product of
+angular b^(-1/2) link balls about identity. Both endpoint actions
+cost O(V) in the exponent and the volume of one product ball cancels
+z_b^(-3V) up to exp(O(V)). Positivity and uniqueness make the
+unprojected Perron state physical. The eigen-equation and normalized
+Haar give ||h||_infty<=z_b^(-3V)/lambda_0<=exp(C V log(2+b)).
+
+Put q=lambda_1/lambda_0. The m-step stationary Dirichlet identity
+for v/h has on G times G the nonnegative integrand
+K_phys^m(x,y)|h(y)v(x)-h(x)v(y)|^2/[2 lambda_0^m h(x)h(y)].
+For m=2k, (7), lambda_0<=1 and the h bound yield
+
+ 1-q^(2k) >= exp[-C V sqrt(b)] (
+       ||1_G h||^2 ||1_G v||^2 - |<1_G h,1_G v>|^2 ).
+
+The determinant exceeds 1/2 by orthogonality and the two tail bounds.
+Finally 1-q^(2k)<=2k(1-q). The polynomial factor fits in (1).
+
+At lattice spacing a the guaranteed physical rate is at least
+a^(-1) exp(-C N^3 sqrt(b)). On a torus of fixed positive physical
+side P=Na with b comparable to log(1/a), this lower bound tends to
+zero. Tiling removes one factor sqrt(b) from the exponent compared
+with a global worst-link price O(bV); it still charges a positive
+cost per site. At a matched physical size a proof by this method would
+need total cost of order log(1/a) with a controlled coefficient.
+The shrinking-box bound in PeriodicWilsonGapWithSeparatedSeamFaces.txt
+has a different range. Passing (1) to an infinite spatial volume
+does not establish a Yang-Mills mass gap.

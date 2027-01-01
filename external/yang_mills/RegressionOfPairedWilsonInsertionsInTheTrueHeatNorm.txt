@@ -1,0 +1,321 @@
+Regression of paired Wilson insertions in the true heat norm
+18 November 2026. Stationary homogeneous SU(2) Wilson transfer.
+
+A scalar-subtracted pair of magnetic insertions still has a quadratic
+component in its leading Wilson Ward law. We remove that component by
+a regression in an actual, positive transfer Gram. The resulting
+gauge-invariant preparation has a nonzero four-particle spectral limit
+on every bounded-energy input, with an exact vacuum and regression
+orthogonality at every cutoff. A further explicit signed time filter
+gives a relative spectral estimate after fixed positive physical heat.
+The time filter is part of that last preparation.
+
+1. A measurable regression in a fixed positive mesoscopic Gram
+
+Use the physical stationary transfer M=exp(-aH), Perron vacuum Omega,
+and 1<<r<=beta^(1/20000). Put h=a r in fixed physical units. For
+a real, nonzero, smooth compactly supported spatial profile phi, sum
+the tangential 12-plaquette fields sqrt(beta) Im U_p at one cut with
+coefficients r^(-1)phi(x/r), in a common rooted color frame. Call the
+sum X_r(phi). Define the real cut multipliers
+
+ Q=(|X_r(phi)|^2-E_vac|X_r(phi)|^2)/2,
+ C_L=X_r(phi).X_r(phi_(sigma,L))-E_vac[X_r(phi).X_r(phi_(sigma,L))].
+
+Both scalars are invariant under the full local gauge group. Fix
+sigma,tau>0 and k=floor(sigma r), d=floor(tau r). The profile
+phi_(sigma,L) is a real smooth compact approximation to the spatial
+Poisson extension whose Fourier transform is exp(-sigma|xi|)phi_hat(xi).
+For example multiply that extension by a smooth cutoff which tends to
+one on expanding boxes of radius L; convergence holds in H^1, since the
+uncut extension is in H^1 and the cutoff gradients are O(1/L).
+Choose common paths for the two fields in C_L; for each fixed L their
+lengths are O_L(r).
+
+Set A=Q M^k Q, c_r=<Omega,A Omega>, and fit one coefficient,
+ b_(r,L)=<C_L Omega,M^d(A-c_r M^k)Omega>/<C_L Omega,M^d C_L Omega>.
+Use L sufficiently large and then fine cutoffs, so the denominator is
+positive as verified below. Form the full, temporally aligned operator
+
+             T=A-c_r M^k-b_(r,L) C_L M^k.                            (1)
+
+The unmarked path in each subtraction spans the same k ticks.
+No self-adjointness of T is used. Its adjoint reverses these insertions.
+Exactly at each cutoff,
+ <Omega,T Omega>=0,              <C_L Omega,M^d T Omega>=0.
+These are vacuum orthogonality and quadratic regression in the true
+positive heat Gram. All coefficients are original vacuum measurements.
+
+2. The spectral law remaining after both subtractions
+
+Use a comparison one-particle space with three colors and scalar measure
+ w(xi)d^3xi/(2pi)^3,  w=(xi_1^2+xi_2^2)/(2|xi|).
+Let f=phi_hat, g=exp(-sigma|xi|) f and g_L=phi_hat_(sigma,L).
+Then g_L -> g in this space since w<=C(1+|xi|^2). Write v=<f,g>>0,
+and use bosonic creation operators a_j^*(f) for j=1,2,3 in its Fock
+space. Its positive Hamiltonian H_0 adds the one-particle energies
+|xi|. This is a notation for the limiting Wick contractions supplied
+by the Wilson estimate, not a model substitution.
+
+In this notation the Wick limit of A applied to the vacuum is exactly
+  (3/2)v^2 Omega_0 + v B(g) + X_4,                                   (2)
+  B(g)=sum_j a_j^*(f)a_j^*(g) Omega_0,
+  X_4=(1/4) sum_(i,j) a_i^*(f)^2 a_j^*(g)^2 Omega_0.
+Indeed the first centered square creates two quanta with coefficient
+1/2. Each propagates for sigma to give profile g. In the second square,
+its two annihilations contract to 3v^2/2, its number-preserving term
+contracts to v B(g), and its creation term leaves X_4. The true
+centering of C_L leaves the quadratic vector B(g_L). Distinct particle
+numbers are orthogonal, also after exp(-tau H_0). Therefore for each
+large fixed L the regression coefficient tends to
+ b_L=v <B(g_L),exp(-tau H_0)B(g)>/<B(g_L),exp(-tau H_0)B(g_L)>.
+Its denominator tends to the strictly positive norm squared of
+exp(-tau H_0/2)B(g) as L grows, so b_L -> v. The limiting residual for
+fixed L is X_4+vB(g)-b_L B(g_L); it tends in norm to X_4.
+
+For precision, on EVERY unit input psi in 0<=H<=E for fixed E, and
+any fixed u>=0, the true unnormalized Gram has the limit
+  <T psi,M^floor(u r) T psi>
+     -> <X_4,exp(-u H_0)X_4>,                                        (3)
+taking the mesh limit first, then L to infinity. The convergence to
+the fixed-L intermediate value is uniform in the entire input band;
+the right side of (3) is independent of the input. This follows by
+expanding T^* M^floor(u r) T with the orientations in (1). The largest
+term has four quadratic marks, at most eight rooted curvature factors.
+Under the positive exterior-cut weight |psi/h_Perron|^2, section 2 of
+LocalMagneticWilsonAlgebraInEverySlowState.txt bounds each fixed-order
+price moment, and section 3 immediately after (5) gives the per-tuple
+Ward error O(epsilon) at this degree, epsilon=beta^(-1/240)(log beta)^(1/4).
+For fixed L the complete coefficient cost is O_L(epsilon r^16)=o(1).
+The reconstruction with the actual incoming and outgoing wavefunctions
+costs O_L((1+beta r^4)^4 sqrt(a E beta^(1/16)))=o(1), by the cut
+increments in that note, section 2. Each color square or inner product
+uses one common frame, so joining the roots of the different ticks
+does not affect the tested scalars. The spatial Fourier calculation
+in ConditionalWilsonWallsDetectAnInteriorMagneticSquare.txt, section 4,
+gives for each cross-profile the kernel with factor exp(-u|xi|) and
+weight w. These contractions prove all terms of (3); they also apply
+to the numerator and denominator used to determine b_L. In particular
+the observable denominator is bounded below in the stated order.
+
+A single slowly growing diagonal L may be chosen to obtain (3) for
+every fixed E and u simultaneously: use integer E, nonnegative rational
+u and monotonicity of the positive autocorrelation in u. Keep a L r
+tending to zero. For this choice the normalized spectral measure of
+h H in T psi converges along every input sequence to that of H_0 in
+X_4/||X_4||. At u=0 the limiting norm squared is positive. For example
+the all-color-1 term paired with (a_1^*(f))^4 Omega_0 gives a strictly
+positive multiple of ||f||^4 v^2. Thus this is a relative estimate on
+the residual and not only the small absolute norm of a low-band projection.
+
+Explicitly the limiting four-particle energy is the sum of four |xi_i|
+with weight the squared symmetrized wavefunction in (2). The measure
+has no atoms: in each color sector it is absolutely continuous in the
+four momenta, and a fixed total-energy level has Lebesgue measure zero.
+It gives positive mass to any interval strictly inside (0,infinity).
+Indeed compact support and smoothness give a nonzero real-analytic f
+on Fourier space, nonvanishing almost everywhere. In the all-color-1
+term the common product of the four f(xi_i) multiplies a strictly
+positive sum of exp(-sigma(|xi_i|+|xi_j|)). The angular weight w is
+positive almost everywhere. In particular there is a regulator-independent
+p_*>0 on the diagonal such that, for all fine cutoffs,
+ ||1_[1/h,2/h](H) T psi||>=p_*,       ||T psi||<=C_E.                (4)
+Uniformity holds over the full unit band. The conclusion follows by
+the converging Laplace transforms, tightness at u=0, and the absence
+of endpoint atoms, applied by contradiction to any violating sequence.
+In particular the unfiltered fraction of T psi in each fixed physical
+energy band goes to zero in its true unheated norm. All fixed extra
+multiples of h of normalized heat retain the corresponding exponentially
+tilted four-particle limit.
+
+3. A fixed-physical-heat relative bound with a shrinking time filter
+
+Fix s>0 in physical units and 0<alpha<1. Use units with a fixed
+reference time one. Take any C_0 satisfying C_0(1-alpha)>2s and set
+ n=ceil(C_0/[h log(1/h)]). Apply the original, signed finite time
+difference D_n=(I-M)^n. In the normalized state
+        V=exp(-sH)D_n T psi / ||exp(-sH)D_n T psi||,
+one has, for some c>0 independent of the unit band input,
+
+        ||1_[0,h^(-alpha)](H) V|| <= C_E exp(-c/h).                  (5)
+
+In fact (4) gives the denominator at least
+ p_* exp(-2s/h) (1-exp(-1/r))^n >= p_* exp(-2s/h) (1/(2r))^n.
+On 0<=H<=h^(-alpha) the numerator is <=C_E(a h^(-alpha))^n. Their
+ratio is bounded by (C_E/p_*)exp(2s/h)[2 h^(1-alpha)]^n, which
+proves (5). For every additional fixed physical clock t>0 this gives
+ ||exp(-tH)V|| <= C_E exp(-c/h)+exp(-t h^(-alpha)).
+The radial Poisson or spatial sine test multiplied by exp(-tH) obeys
+the same upper bound. This is in the TRUE fixed-positive-time norm.
+The coefficient fitting and the signed filter use no unknown physical
+energy eigendata.
+
+The extra time span of the filter is n a=O(1/[r log(1/h)]), which
+vanishes physically, as does k a. Its raw binomial coefficients have
+total variation 2^n. Scaling them all by 2^(-n) leaves the normalized
+state unchanged and makes its absolute norm correspondingly smaller.
+The conclusion depends on the filter's cancellations. The leading
+four-particle law by itself does not establish (5) for the unfiltered
+positive-physical-heat residual. Neither preparation establishes a
+gap for the full interacting Hamiltonian.
+
+4. A two-time non-Abelian singlet with an explicit residual heat law
+
+There is a Wilson version that measures the color commutator itself
+and needs no growing spatial completion L. Use two nonzero real smooth
+compact profiles f and g, respectively even and odd under reflection
+of the first spatial coordinate. Put X=X_r(f), Y=X_r(g), both on
+12-faces, and keep the same k,d as in section 1. Join the two roots
+at times 0,k by the straight temporal transporter U. Let K be the
+original k-step operator with its full path weight multiplied by
+
+                | X_0 cross Ad(U)Y_k |^2.                            (6)
+
+Precisely <v,K w> is the original stationary expectation of
+conjugate(v(Xslice_0)) times this mark times w(Xslice_k). Here X as a
+color is distinct from Xslice, the full spatial cut. This definition
+includes the original temporal-link integration and Perron weights.
+Both colors transform at the root at zero after transport; their
+cross product is one half of the imaginary-quaternion commutator.
+Its squared norm is a scalar and vanishes pointwise for colors lying
+in a common Abelian subalgebra. At a single elementary face per mark
+the identity 1-Re(PUP' U^(-1) P^(-1) U(P')^(-1)U^(-1))
+=2|Im P cross Ad(U) Im P'|^2 identifies this as a group-commutator
+price, with the appropriate beta scaling for rooted B. The smeared
+test (6) uses the Lie bracket of the two summed curvatures.
+
+Define the true centered scalar cut multipliers C_X=|X|^2-E_vac|X|^2
+and C_Y analogously. Regress K in the positive d-step Gram on three
+temporally aligned references M^k, B_1=C_X M^k and B_2=M^k C_Y.
+Thus c=<Omega,K Omega>, and b_1,b_2 solve the two normal equations
+with matrix <B_i Omega,M^d B_j Omega> and vector
+<B_i Omega,M^d(K-c M^k)Omega>. Set
+                 T_br=K-c M^k-b_1 B_1-b_2 B_2.
+Then T_br Omega is exactly orthogonal to the vacuum and to both
+quadratic references in the chosen positive heat Gram.
+
+Write A(u)=int |f_hat|^2 w exp(-u|xi|) d^3xi/(2pi)^3 and likewise
+B(u) for g. The f,g Maxwell cross kernel is zero at every rescaled time,
+since the integrand is odd in xi_1 and w is even in that coordinate.
+Put a_0=A(0), b_0=B(0). The limiting regression matrix is diagonal
+with diagonal entries 6 A(tau)^2 and 6 B(2sigma+tau)^2; both are
+positive. The true coefficients tend to c=6a_0 b_0, b_1=2b_0 and
+b_2=2a_0 (these are limits, not the finite-cutoff values).
+
+For detail, write the color contraction for (6) as the tensor
+ T_(ij,lm)=delta_ij delta_lm-(delta_il delta_jm+delta_im delta_jl)/2
+multiplying X_i X_j Y_l Y_m. The initial Y pair creates its two-color
+symmetric product plus b_0 delta_lm Omega_0. After the k-step
+propagation its created profiles become g_sigma=exp(-sigma|xi|)g_hat.
+At the output X pair, the self contraction is a_0 delta_ij and
+there are no f-to-g_sigma contractions by parity. Since the two
+single traces of T are each 2 times the remaining identity, the
+scalar and the two quadratic pieces have exactly the coefficients
+above. The last piece is the four-creation tensor T on the profiles
+f_hat,f_hat,g_sigma,g_sigma. This computation uses the temporal
+connector in (6): inside the common Ward chart it carries the
+relative orientation of the two original roots, so the tensor is a
+single contraction in the common frame. Replacing it by independent
+color averages would give a different four-particle tensor.
+
+For the resulting normalized spectral law there is a simple exact
+limit. Uniformly for fixed E, all unit psi in the physical band, and
+each fixed u>=0,
+ <T_br psi,M^floor(u r) T_br psi>
+                     -> 36 A(u)^2 B(2sigma+u)^2.                    (7)
+Indeed the four-creation tensor has squared Frobenius norm 9:
+the squared norms of its two parts are 9 and 6 and their inner
+product is 3. Wick pairs the two f legs in 2! ways and the two g
+legs in 2! ways. All mixed-profile pairings vanish at every separation.
+The eight-curvature Ward and endpoint estimates in section 2 apply
+to K^* M^floor(u r) K and its cross terms. Within each k-segment use
+the indicated temporal path when rooting its fields; all paths have
+length O(r), and the two invariant segments can then be joined for
+the calculation. This pays the same O(epsilon r^16) coefficient
+error and O((1+beta r^4)^4 sqrt(a E beta^(1/16))) endpoint price.
+No assumption of color independence in the actual Wilson action or
+at a fixed exterior was used.
+
+The right side of (7) at zero is strictly positive. After division
+by that value its Laplace transform is [A(u)/A(0)]^2 times
+[B(2sigma+u)/B(2sigma)]^2. It is the energy distribution of two
+independent f legs and two independent, already heat-tilted g legs.
+Each energy is |xi| with its indicated spectral weight. Nonzero
+compact profiles again give positive mass in [1,2] for the sum, with
+no endpoint atoms. Thus (4)-(5) apply verbatim to this genuinely
+noncommuting observable after the exact Wilson regression, now along
+the full mesh sequence with fixed spatial profiles. The unfiltered
+relative statement is about the rescaled energy hH and heat of order h;
+the fixed physical heat statement retains the specified signed filter.
+
+5. Full input coherences return even after the commutator regression
+
+There is an unfiltered fixed-physical-heat consequence for repeated
+uses of this genuine residual. Let mu_br be the unnormalized positive
+measure whose Laplace transform is the right side of (7). Put
+J_h=1_[1/h,2/h](H). Uniform weak convergence in section 4 and absence
+of atoms at the endpoints give, for every fixed E,
+
+ ||P_E T_br^* J_h T_br P_E - mu_br([1,2]) P_E||_op -> 0.            (8)
+
+Indeed (7) holds uniformly on all unit vectors including arbitrary
+coherent superpositions, the quantity in (8) is self-adjoint, and a
+violating subsequence would contradict the weak convergence for its
+selected inputs. Thus, up to a single nonzero scalar, the map
+J_h T_br embeds the full input band with asymptotically preserved
+inner products into the mesoscopic output band. Equality of the
+limiting spectral profiles of different inputs does not erase these
+off-diagonal inner products.
+
+For any fixed u>0 and fixed physical s>0 set j=floor(u r),
+A_return=T_br^* M^j T_br and d_u=36 A(u)^2 B(2sigma+u)^2>0. Then
+
+             ||exp(-sH)(A_return-d_u I)P_E||_op ->0.                (9)
+
+By (7), on each fixed larger band P_K the compressed difference
+P_K(A_return-d_u I)P_K tends to zero in norm. For the uncompressed
+output test ||A_return psi||^2. Its original transfer expansion
+uses four bracket or subtraction operators, up to sixteen curvature
+factors, in a time interval of length O(r) ticks. Reverse the path
+and its root connector for each adjoint. The price moments and fixed
+degree statement cited in section 2 apply at degree sixteen, with
+coefficient cost O(epsilon r^32)=o(1). After replacing the exterior
+state weight by the two endpoints, the additional cost is at most
+C(1+beta r^4)^8 sqrt(a E beta^(1/16))=o(1). The regression coefficients
+are bounded, and every smeared Gaussian curvature has bounded
+variance; Holder bounds their limiting sixteenth moments. Thus
+sup ||A_return P_E||<infinity on the fine tail. For fixed K>=E the
+heat damps the remaining I-P_K output norm by exp(-sK). Taking the
+mesh limit and then K to infinity gives (9).
+
+After true heat normalization the returning preparations approximate
+the entire unit sphere of P_E, since exp(-sH) has inverse bounded by
+exp(sE) there. Vacuum subtraction of the RETURNING VECTOR is permitted
+when the input is vacuum-orthogonal. The two internal T_br insertions
+already each obey their exact vacuum and quadratic Gram orthogonalities.
+Their mutual fourth-order contraction d_u survives. This limits what
+can be inferred for the full generated physical source space by imposing
+those lower-order orthogonalities on its individual generators. It does
+not assert that a single T_br psi, separately normalized after fixed
+positive physical heat, can approximate an arbitrary band state.
+
+The input-band statement also tests a class of literal Wilson sources.
+At each finite regulator the span of gauge-invariant Wilson polynomials
+on one slice is dense in L2(pi) on invariant vectors; equivalently,
+the span of traces of words and constants separates compact gauge
+orbits and is an algebra (WilsonWordSignsAndAngularReductionAfter-
+PhysicalHeat.txt, section 2). Multiplication by such a source on the
+vacuum prepares its slice function. For a prescribed unit target phi
+in P_E start with exp(sH)phi/||exp(sH)phi|| and approximate its
+Perron-coordinate wavefunction by one such finite signed sum. A
+true L2 error o((1+beta r^4)^(-4)) is sufficient: by pointwise
+kernel domination ||T_br||<=C(1+beta r^4)^2 even on the FULL space,
+and hence ||A_return||<=C(1+beta r^4)^4. The scalar and quadratic
+regression coefficients are bounded. This replacement therefore has
+o(1) effect on the returning state before normalization; its heated
+norm on the exact input was bounded below by d_u exp(-sE)+o(1).
+The normalized output with a literal cutoff source approximates phi.
+This uses fine-regulator density with no uniform bound on the number,
+spatial extent or coefficient cost of the input Wilson words. The
+commutator insertions and their calibrated coefficients are common to
+all targets.

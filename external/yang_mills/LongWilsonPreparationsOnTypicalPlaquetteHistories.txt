@@ -1,0 +1,371 @@
+Long Wilson preparations on typical plaquette histories
+19 November 2026
+
+Work on the homogeneous stationary SU(2) cylinder at fixed spatial
+regulator, with M=exp(-aH), Perron cut probability pi, aN fixed, and
+b comparable to log N on the trajectory of the local Wilson Ward
+estimates. Write e=aE. The elementary spatial insertion is
+
+ F_x = Im P23(x) . Ad(U1(x)) Im P23(x+e1),  f_x=F_x-E F_x,
+ G(j)=<f_x,M^j f_x>,                       |f_x|<=2.
+
+Part 1 gives a lower bound on the true positive denominator throughout
+arbitrarily long physical preparations. Parts 2 and 3 use it to remove
+atypical histories from the original pair of reflected preparations
+in relative norm. In part 3 the statistic includes the actual retained
+one-link conditional means of this same interacting field.
+
+1. Amount of weight below a mesoscopic energy
+
+Take d=floor(b^eta), 0<eta<1/1920, and K=floor(kappa log b) with
+kappa>0 sufficiently small. In the vacuum spectral measure mu of
+f_x/||f_x|| let z=exp(-d e), y=1-z and dmu_d=z dmu / [G(d)/G(0)].
+RelativeWilsonHeatForJointTranslatedPlaquetteSources.txt, sections
+1-3, specializes at one site to a measure with density comparable to
+y^7 near zero in the reference after preparation. Its total mass is
+bounded, with a positive lower bound. The actual normalized moments
+have the quadratic-form accuracy stated there. In particular, the
+bounded polynomial p=f_L^5 from section 4 of
+HowManyHeatMomentsResolveAPhysicalWilsonThreshold.txt, L comparable
+to K/5 and deg p<K, obeys 0<=p<=1 on [0,1] and
+
+       int p^2 dmu_d >= c K^-16,   int y p^2 dmu_d <= C K^-18.
+
+Indeed the true norm and y-form differ from the Maxwell forms by
+at most C^K d^8 epsilon_b times the reference norm, with
+epsilon_b=b^(-1/240)(log b)^(1/4). For this choice of kappa the
+relative error is smaller than any inverse power of K. The reference
+norm is itself O(K^-16), by splitting at L^-2 and using
+p^2<=min(1,(L^2 y)^-10) and the y^7 density. Also G(d)/G(0)
+is comparable to d^-8 and G(0) to b^-2, by the original one-site
+Ward estimate in PhysicalHeatOfTheSameLocalWilsonPlaquettePair.txt.
+
+At least c K^-16 of mu_d lies at y<=A/K^2: subtract the tail using
+the second integral and choose A large. Here p^2<=1 is essential
+for a statement about the unfiltered source. Since z<=1 and
+-log(1-y)<=2y at this endpoint, there are constants c,C>0 such that
+
+       mu{e<=e_*}>=w_*,    e_*=C/(dK^2),   w_*=c d^-8 K^-16.
+       G(j)/G(0) >= w_* exp(-j e_*)                      (j>=0).    (1)
+
+For a unit m-tick prepared vector its squared spectral weight at
+e>=2e_* is at most w_*^-1 exp(-2m e_*). The physical upper edge
+2e_*/a still diverges. Equation (1) improves the logarithmic-clock
+power-law extrapolation of PositivePhysicalHeatOnTheVanishingLatticeEnergyBand.txt,
+section 1, by the factor K^2 in the fine-time exponent for this
+source and these parameters. A Rayleigh test by itself would not
+give the amount w_* of the original source.
+
+2. Removing a history on both sides of the physical norm
+
+Use the true stationary path including temporal links. For an event B
+of an m-step preparation, write
+
+    u_m(x)=E_x[f(X_m)],  u_m^good(x)=E_x[f(X_m)1_(B^c)].
+
+The expectation conditions on the full starting cut. Conditional
+Jensen, followed by the boundedness of the end mark, gives
+
+   ||u_m-u_m^good||_pi^2 / ||u_m||_pi^2
+      <= 4 Pr(B)/G(2m)
+      <= C b^2 w_*^-1 exp(2m e_*) Pr(B).                          (2)
+
+The omitted events may include either end of their respective
+preparations. Reflect the first preparation and use the forward
+one at the other end. For two end marks f_1,f_2, with separate
+events, lengths and bounds of (2) having right sides r_1^2,r_2^2,
+any additional true heat operator, or any operator of norm <=1,
+has error at most r_1+r_2+r_1 r_2 in their mixed Gram divided by
+||u_1|| ||u_2||. This is the Cauchy-Schwarz expansion with both
+errors included. For identical sources and lengths the divisor is
+the original positive reference G(2m), even for a later heat lag.
+No lower bound for a signed mixed Gram is assumed. Centering the
+good preparation at the reference cut is an orthogonal projection
+and only decreases its individual error. The direct absolute
+signed path contribution with two bounded end marks separated by
+j ticks is at most 4 Pr(B); for the identical mark divide by G(j).
+Neither inequality interprets f(X_0)f(X_j)/G(j) as a probability.
+
+For an explicit Wilson event fix v>0 and put Z_x(t)=exp[-v b s_p]
+on the 23-face at (x,t). At fixed x condition on all but the
+direction-2 link of that face at each of the even preparation ticks.
+Those links are pairwise noncofacial, and their true conditional laws
+are independent vMF distributions with four-vector staple sum H
+(including b), |H|<=6b. This statement holds in the two-sided
+stationary law, where one may use finite interior DLR distributions.
+Represent the face scalar as q.c_p for that link, with |c_p|=1.
+The conditional mean is the exterior observable
+
+    m_x(t)=exp(-v b) z(|H+v b c_p|)/z(|H|),
+    z(r)=int_(S^3) exp(r q_0) dq.
+
+Condition instead on the analogous odd complement for odd ticks.
+Hoeffding on each parity and a union over x gives, with numerical
+constants and m large, on m consecutive times
+
+ Pr{max_x |m^-1 sum_t [Z_x(t)-m_x(t)]|>delta}
+                         <=4 N^3 exp(-c m delta^2).                (3)
+
+Independence is needed only down one time column and conditional on
+its own complement. The conclusion also holds for any chosen bounded
+local one-edge reading in [-1,1] whose support at each time lies in
+that same cut, with its own one-edge conditional mean. For example,
+one may clip b F_x at a fixed thermal scale before conditioning.
+Different spatial sites need not be independent. With delta=D/(sqrt(d)K)
+for a sufficiently large fixed D, (1)-(3) make the relative squared
+error in (2) at most exp[-c' m/(dK^2)], uniformly for all m>=s_0/a
+at each fixed positive physical s_0 and sufficiently fine mesh.
+The polynomial prefactor in b and the factor N^3 are absorbed since
+log N is O(b). This uses the actual denominator for the elementary
+pair and for its translates, without a continuum normalization input.
+
+3. The retained mean of the same source after spacetime averaging
+
+Here use the admissible cube and trajectory hypotheses of
+BoundaryUniformMesoscopicWilsonPlaquettes.txt, sections 1-2, and
+LocalWilsonActionDefectsAndTheTransferEnergy.txt, sections 1-2.
+Take L comparable to b^30 on that tiling, and D a multiple of L
+comparable to b^41. D<N at sufficiently fine mesh. For each translated
+spatial cube Q of side D and the entire m-tick preparation let an
+overbar denote the average over its m D^3 bases. At every base
+choose the edge (x,2) entering just the first plaquette in F_x.
+Define V_x=Q_e(b F_x), where Q_e integrates just that link with
+all other spacetime links retained. At fixed exterior F_x=q.v_x
+with |v_x|<=1, so V_x=b (z'(|H|)/z(|H|)) Hhat.v_x, with value
+zero at H=0. These are the actual Wilson conditionals.
+
+Put mu_*=3 K_23(0,e1), where K_23 is the one-color tangential Maxwell
+curvature covariance in the convention of the plaquette-pair note.
+For a constant C independent of the spatial volume the following
+event has vanishing relative cost (2), uniformly in m>=s_0/a:
+
+    some Q has |overbar(bF)-mu_*| or |overbar(V)-mu_*|
+                                     greater than C epsilon_b.    (4)
+
+For the proof tile Q times the preparation by complete L^4 cells,
+temporarily omitting its last incomplete time length <L. Keep
+bases at distance greater than k_0 from every cell boundary,
+with k_0=C[b log^2(1/a)+b^(1/16)] as in the conditional Ward
+estimate. The deep sum stays in the cell's forward-link variables.
+For each cell let Y be its deep sum of bF divided by L^4. Uniformly
+in all exterior links one has |E_ext Y-mu_*|<=C(epsilon_b+k_0/L).
+Indeed choose the rooted path of the first plaquette and add the
+one-link connector to the second. Their color dot product equals bF
+exactly; the spatial random-origin joint second moment in section 2
+of the boundary-uniform note gives three copies of K_23(0,e1).
+Renormalizing the deep origin count gives O(k_0/L). It is not a
+pointwise-in-origin comparison at an arbitrary fixed boundary.
+
+The two price terms bound |bF|<=b(s_p+s_q). Thus L^4 |Y|<=2b S_ext
+where S_ext is the cell price including the touching faces, free
+of terms only in the exterior. The conditional ratio at b/2 versus
+b is <=exp(C L^4), by section 2 of the local-action note. Jensen
+or Holder interpolation therefore bounds E_ext exp(4|Y|) by a
+constant uniformly. This bounds the tilted variance at |v|<=1,
+so log E_ext exp[v(Y-mu_*)]<=C |v|(epsilon_b+k_0/L)+C v^2.
+Each other deep sum is outside the current cell's variables.
+Successive conditional integration gives the sum of the logarithmic
+upper bounds for either sign of v, with no cell independence needed.
+The missing bases cost at most Cb(k_0/L+L/m) in the average.
+Consequently at any delta between C(epsilon_b+b k_0/L+bL/m) and a
+small fixed constant, the probability of a deviation greater than
+delta for one Q is at most 2 exp[-c m D^3 delta^2/L^4].
+
+To replace this average by its retained means, color all bases with
+a fixed finite number of colors so that the chosen links of one
+color share no action face and no other chosen link of that color
+enters the reading at a selected base. A proper coloring of the
+bounded-degree local conflict graph suffices on the spatial torus.
+Conditional on its complement each color has independent centered
+differences bF_x-V_x, of range length <=2b. Since the total
+number of bases is m D^3, Hoeffding and a union over the colors
+bound the one-Q difference tail at delta by C exp[-c m D^3 delta^2/b^2].
+Empty or small color classes only improve the bound, since the sum
+threshold in each is delta mD^3 divided by the number of colors.
+Use a union over at most N^3 boxes for both estimates.
+At delta=C epsilon_b the weaker decay exponent is of order
+m b^3 epsilon_b^2, which dominates both 2m e_* and log N.
+Equations (1)-(2) prove (4). These estimates also work on a fixed
+positive fraction of the same preparation interval with the
+corresponding adjustment to constants.
+
+The length aD tends to zero. Equation (4) controls the absolute
+mean per site over its long time buffer and a shrinking physical
+spatial cube. A coherent change of size D^(-3/2) per spatial site
+can give an order-one change in a fluctuation normalized by D^(3/2).
+The accuracy in (4) is much larger than this. A control of the
+variance or the late heat of that normalized drift, including its
+signs across distinct sites and intervals, is still required.
+
+4. Extensive histories and a single time plane
+
+For any stationary event with probability at most exp(-m I_b),
+the bound (2) works whenever m(I_b-2 e_*) dominates
+log(b^2/w_*), with the spatial union costs added if applicable.
+The specific Fejer estimate is not necessary for a fixed positive
+rate I_b: any proved o(1) fine-tick upper cost for the denominator
+suffices. At rates of order 1/(dK^2), a short-moment estimate with
+only an O(1/d) cost does not justify the comparison. Part 3's
+spacetime boxes have much stronger stationary tails than necessary.
+
+For a single time plane the stationary price need not grow with m.
+An event of probability exp(-cN^3) is already negligible for
+m=O(1/a) with a fixed fine-tick lower bound on the same source's
+heat, provided its other norm factors are subexponential in N^3.
+At arbitrarily large m a fixed-plane price alone does not give a
+bound uniform in (2). For the middle plane there is an alternative:
+put P=1_(e<=2e_*) and B any measurable cut event. Its genuine
+prepared probability is bounded by
+
+  ||1_B u_m||_pi^2/G(2m)
+       <= ( ||1_B P|| + w_*^(-1/2) exp(-m e_*) )^2.              (5)
+
+This requires an operator bound for the marked plane on the actual
+band. The stationary vacuum probability of that plane is only one
+matrix element. A common strictly positive physical decay rate for
+the remaining interacting, fluctuation-normalized signal is open.
+
+5. A long inserted buffer with arbitrary full end cuts
+
+The deviation bounds in (3)-(4) hold also on the actual m-step Wilson
+bridge with both full spatial cuts fixed, uniformly in both values.
+Use times strictly inside the bridge; discarding an additional end
+layer costs O(1/m) for a bounded reading or O(b/m) for bF. All the
+private links are now interior to the bridge, where their DLR laws
+are unchanged. In (4) use complete L^4 cells within the open temporal
+interval and absorb the end strips into the same O(bL/m) term.
+The conditional cell estimates already allow arbitrary exterior links.
+Gauge integration over the endpoint connectors, or the Perron transform
+at the two ends, preserves each relative bound. For an event with
+the resulting bridge bound p this proves pointwise for its marked
+kernel that 0<=M^m[B](x,y)<=p M^m(x,y). In particular
+
+   |<u,M^m[B] v>| <= p <|u|,M^m |v|> <= p ||u|| ||v||.           (6)
+
+Thus excising B from an additional physical buffer costs at most p
+when divided by the positive preparation norms at its two ends,
+even for arbitrary signed normalized states and long preparations.
+No lower spectral mass is needed for (6). For the same prepared
+elementary pair at both ends, log convexity and (1) also give
+G(j+m)/G(j)>=G(m)/G(0)>=w_* exp(-m e_*) at every j>=0.
+The relative error after division by the surviving heat G(j+m)
+is then <=p exp(m e_*)/w_*, at a cost depending on the additional
+buffer length alone. Removing atypical paths *during* the two
+preparations themselves was the different use of (2).
+
+There is a fluctuation-scale form of the replacement of bF by V
+that includes the complete spatial cut. Choose deterministic complex
+coefficients c_(x,t) supported strictly inside the temporal buffer,
+and set W=sum_(x,t) c_(x,t) [b F_x(t)-V_x(t)]. At every pair of
+full end cuts,
+
+           E_bridge W=0,          E_bridge |W|^2
+                               <= C b^2 sum_(x,t) |c_(x,t)|^2.     (7)
+
+Use the private-link coloring of part 3. Within each color the
+summands are conditionally independent and centered, and the
+conditional variance of bF is <=b^2 because |F|<=1. Integrate
+this square and use |sum_j W_j|^2<=Q sum_j |W_j|^2 for Q colors.
+Alternatively single-edge centering gives the zero mean directly.
+There is no loss proportional to the number of sites or ticks.
+For ANY bounded path mark A, possibly inside the same buffer,
+conditional Schwarz bounds the absolute marked kernel of W A by
+C b ||c||_2 ||A||_infty times M^m. It bounds the positive marked
+kernel of |W|^2 by C b^2 ||c||_2^2 times M^m. Both statements
+can be used with the arbitrary signed states in (6).
+
+For m inner times and any full-cut spatial profile |w|_2=1,
+take c_(x,t)=w_x/m. In particular w_x=N^(-3/2) is the spatially
+constant, fluctuation-normalized sum. The squared difference of
+the time-averaged bF and V profiles costs at most C b^2/m in the
+buffer kernel relative to end preparation norms. For a fixed
+positive physical duration this vanishes as O(a b^2). This
+controls the innovation at the fluctuation scale, including tests
+against any bounded record in the physical buffer. It does not
+bound the fluctuations of the retained mean V at that scale.
+In contrast the complete V drift itself was estimated in (4)
+with the per-site normalization. At a single middle plane (7)
+has no temporal factor 1/m. Its spatial Hoeffding refinement does
+still prove all-box concentration of the difference of the per-site
+averages there, uniformly in the adjacent cuts, at cost at most
+C N^3 exp(-c D^3 delta^2/b^2) for a tolerance delta.
+
+One can also update all interior links repeatedly. In the actual
+conditional bridge let L_hb=sum_e (I-Q_e) be the reversible
+continuous-time heat-bath generator, with each free link updated
+at unit rate and the two prescribed cuts left fixed. For
+A=sum_(x,t) c_(x,t) bF_x(t) its Dirichlet form satisfies
+
+    <A,L_hb A> <= C b^2 sum |c_(x,t)|^2.
+
+Only a bounded number of readings involve any one link, and each
+reading involves a bounded number of links. Conditional variance
+is bounded by the squared maximal change on resampling that link.
+Apply Cauchy-Schwarz on each such fixed set and add over links.
+By spectral calculus ||A-exp(-u L_hb)A||^2<=u <A,L_hb A>.
+For two coupled bridge samples started in bridge equilibrium and
+separated by update time u, their mean squared A difference is
+2<A,(1-exp(-u L_hb))A> and obeys the same bound with factor two.
+This is uniform in the prescribed end cuts, so its positive marked
+kernel also satisfies (6). For the full-cut, time-averaged profile
+above it permits u=o(m/b^2) update time per link with vanishing
+absolute squared cost at the physical reference. It would imply
+relative stability of this profile only if its own variance on the
+same scale had a separate lower bound.
+
+For the spatially constant profile the factor b^2 in both costs
+can be removed, still uniformly in the end cuts. The same is true
+for each individual spatial Fourier mode, or for ||w||_infty
+<=C_0/sqrt(N^3) with a factor C_0^2. Indeed |bF|^2 is bounded
+by 2[(bs_p)^2+(bs_q)^2]. Tile the torus times the open preparation
+interval by disjoint L^4 cubes and average. Conditional on each
+cell exterior, (2) of BoundaryUniformMesoscopicWilsonPlaquettes.txt
+bounds the mean sum of the squared prices on its interior faces
+by C L^4, uniformly. The incomplete tiling strips and cell edges
+have relative size O(L/N+L/m+1/L), with pointwise squared cost
+O(b^2); these errors are bounded when m>=s_0/a. Shifting by one
+link for the second face changes only which boundary layer is omitted.
+This proves E_bridge sum_(x,t) |bF_x(t)|^2 <= C m N^3.
+For (7) use the exact conditional variance bound
+E_bridge |bF-V|^2<=E_bridge |bF|^2 within each color. For L_hb
+use conditional expectation as the optimal constant in the varied
+link; compare against the sum of readings independent of that link.
+The squared error is bounded by the finite incidence count times
+the sum of |c_(x,t)bF_x(t)|^2 over readings involving that link.
+Averaging and summing gives an upper bound C C_0^2/m instead of
+C b^2/m. Thus at a fixed physical duration the original full
+zero-momentum innovation has squared insertion cost O(a), and
+resampling every interior link for any update time u=o(1/a)
+gives vanishing absolute mean squared change of this time average.
+
+The order 1/m for the full-cut heat-bath Dirichlet form is sharp.
+At each base use the private pair e=(x,2), g=(x+e1,3) from
+ZeroMomentumInnovationOfTwoTransportedWilsonPlaquettes.txt (2).
+Strictly interior cuts guarantee both are free. Given every other
+link the two draws are independent, and the only reading involving
+both is the designated F_x(t). The double-centered component of A
+on this pair has squared norm >=c b^2 |c_(x,t)|^2/(1+b)^2,
+uniformly in the pins. Conditional on all but this pair the component
+is orthogonal to every function of g alone; it survives in A-Q_e A.
+Sum the resulting lower bound over the distinct e's, all terms of
+the full generator. For the zero-momentum average at large b this
+gives c/m <= <A,L_hb A> <= C/m at every pair of end cuts.
+
+For completeness this lower cost persists for a finite update time.
+Each (I-Q_e)A depends only on the fixed-range readings meeting e
+and its six-staple environment. Two such functions are orthogonal
+if one omits the other's central coordinate, by its conditional
+zero mean. Counting neighboring stencils and using Cauchy-Schwarz
+gives ||L_hb A||^2 <= C_1 <A,L_hb A>, uniformly in both end cuts.
+Against the probability measure proportional to lambda times A's
+spectral weight for L_hb, the mean of lambda is then <=C_1.
+The function (1-exp(-u lambda))/lambda=int_0^u exp(-v lambda)dv
+is decreasing and convex in lambda. Jensen bounds the exact
+equilibrium two-replica squared change below by
+
+       2 (1-exp(-u C_1))/C_1 <A,L_hb A>.
+
+In particular its order is exactly u/m for 0<u<=1. This concerns
+the updates inside the bridge. The pointwise lower bound can be
+integrated with arbitrary nonnegative end weights. It gives no
+lower quadratic-form bound after signed endpoint integration.

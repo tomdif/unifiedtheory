@@ -1,0 +1,111 @@
+An exceptional-coupling bound for persistent isotropic Wilson action
+19 November 2026. Appendix to WilsonPressureAndPersistentGlobalActionThresholds.txt.
+
+Use that note's original homogeneous SU(2) one-tick kernel, even
+periodic spatial side N>=4, V=N^3, and infinite time at fixed regulator.
+S is the actual tick price, with every temporal face and the two spatial
+half-actions included, before integrating the temporal links. For
+threshold u let eps_+(b,u), eps_-(b,u) be the costs of keeping S>=u
+and S<=u, respectively, at every tick. For B sufficiently large and
+0<eta<=eta_0, the exceptional set of b in [B,2B] at which some u has
+both costs <=eta has outer length bounded by
+
+                C B eta / min{log(1/eta), V}.                         (1)
+
+All constants are absolute. The threshold may vary arbitrarily with
+b, the volume and eta. The proof does not differentiate it.
+
+1. Tilt the retained radial fluctuations
+
+For either constrained Perron vector of the main note, use Q for its
+one-tick positive path law and W for the ordinary Wilson weight with
+the same nonnegative endpoint factors. Thus Q is W conditioned on the
+specified half-line event, and TV(Q,W)<=1-exp(-eta)<=eta. Keep all
+variables except the V/2 noncofacial temporal links in its section 2.
+Conditional on the retained y under W, bS is a deterministic shift
+plus a sum of independent Y_i=t_i(1-cos(theta_i)), 0<=t_i<=6b.
+The slope/price bound in section 1 of the main note gives E_Q S<=CV/B.
+As sum_i(6-t_i/b)<=S for every filling, with Q-probability at least
+3/4 at least V/4 of the t_i are >=3b, for B large. This good-record
+probability is at least 3/4-eta in the corresponding W; neither law
+has been replaced by a typical unweighted vacuum exterior.
+
+Uniformly on each good record, write M_y=E_W[bS|y]. There are positive
+constants c,C,c' such that for V above an absolute threshold V_0 and
+0<=x<=c'V,
+
+  min{Pr(bS<=M_y-x|y), Pr(bS>=M_y+x|y)} >= c exp[-C(1+x²/V)].        (2)
+
+Indeed tilt all rows by exp(lambda Y_i). At |lambda|<=1/2 the tilted
+row is exactly Y_((1-lambda)t_i)/(1-lambda) in distribution, where
+Y_t denotes the original radial price at parameter t. For t>0 its
+density is proportional to y^(1/2)exp(-y)(1-y/(2t))_+^(1/2); for
+t=0 take a constant zero. The decreasing final factor gives stochastic
+domination by Gamma(3/2,1) via the likelihood ratio. Its variance tends
+to 3/2 as t tends to infinity, by dominated convergence including the
+normalization. Hence for the conditional sum's log moment K(lambda),
+including its shift, c_1 V<=K''(lambda)<=C_1 V on this interval.
+
+For the upper tail select lambda>=0 so K'(lambda)=M_y+x+3sqrt(C_1 V).
+It exists for x<=c'V when c' is small and V_0 is large by the lower
+curvature bound; lambda<=C(x+sqrt V)/V. Under the tilt the interval
+from M_y+x to M_y+x+6sqrt(C_1 V) has mass >=8/9 by Chebyshev.
+Untilt there using K(lambda)>=lambda M_y. The cost is at most
+exp[C(1+x²/V)], giving the upper-tail lower bound. Tilt in the
+opposite direction for the lower tail. This proves (2) without
+requiring a bounded deterministic upper bound on every Y_i.
+
+2. Force separate means in the two constrained laws
+
+Set ell=min(log(1/eta),V) and d=k sqrt(V ell) for a sufficiently small
+fixed k>0. Increase V_0 and decrease eta_0 below as needed. In the plus
+law W the unconditioned error Pr_W(bS<bu) is <=eta. On a good record
+with M_y<=bu+2d, apply (2) at x=2d+1. This lies in its proved range
+even when ell=V. The event bS<=M_y-x lies strictly below bu and has
+probability >=c exp(-C k² ell)>=c eta^(1/4), by the choice of k.
+Consequently these good but miscentered records have W-mass at most
+C eta^(3/4). Good records with M_y>bu+2d have W-mass at least
+3/4-eta-C eta^(3/4). On them the conditional variance is <=C_1 V,
+so Pr_W(bS<bu+d|y)<=C/(k² ell). Taking eta_0 sufficiently small
+and V_0 sufficiently large makes this last error <=1/8. Returning
+to Q costs at most eta in probability. In particular a fixed positive
+fraction, say 1/3, of Q_+ has bS>=bu+d. Reversing both inequalities
+gives Q_-(bS<=bu-d)>=1/3. A probability tending to one is unnecessary,
+and does not follow from the 3/4 good-record bound used here.
+
+The two Q laws are supported on their respective exact half-lines, so
+
+                 E_(Q_+) S - E_(Q_-) S >= c sqrt(V ell)/B.           (3)
+
+This conclusion imposes no control on the size of S on the other
+records beyond its half-line support. When eta is extremely small,
+ell=V: (2) is used only to distance O(V), and the small eta in the
+mean-error estimate is kept rather than increased.
+
+3. Integrate the convex pressure, with no change of threshold
+
+Let F(b)=log lambda_0(b) in raw-price normalization. Its slope on
+[B/2,3B] lies in [-CV/B,0] by section 1 of the main note. Its
+positive Perron trial (1) there, tested at the two neighboring
+couplings with the original fixed Q_+,Q_- at b, gives
+
+        F(b+t)+F(b-t)-2F(b)>= c t sqrt(V ell)/B-2eta                (4)
+
+at every exceptional b. Use t=K B eta/sqrt(V ell) with a sufficiently
+large fixed K; then the right side exceeds 2eta. Take eta_0 small
+so t<=B/2. The integral over [B,2B] of the left side is <=CV t²/B:
+the second difference integrates the convex curvature measure with
+a triangular kernel of mass t², and the total slope change on the
+enlarged interval is <=CV/B. Its continuous superlevel set therefore
+has length <=C V t²/(B eta), proving (1) for V>=V_0. When V<V_0,
+section 3 of the main note already gives C B eta; since ell<=V_0,
+this implies (1) on increasing the absolute constant. It covers
+arbitrarily small eta at such fixed volume. The volume is held fixed
+throughout the integration in b.
+
+For sign banks approximately decoded by these same half-lines, the
+Rayleigh comparison in section 4 of the main note applies with eta
+including the decoding cost. The length bound concerns the original
+isotropic action field at most couplings. It gives neither a
+pointwise result at a prescribed matched b nor an estimate for an
+arbitrary center-neutral observable.

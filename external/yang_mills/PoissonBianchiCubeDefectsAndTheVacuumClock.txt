@@ -1,0 +1,374 @@
+Wilson cube defects at the Poisson scale
+18 November 2026
+
+Use the original homogeneous fine-lattice SU(2) transfer M=exp(-aH) in
+the gauge-invariant Hilbert space at a finite spatial regulator. M has
+Perron eigenvalue one. The cutoffs, aligned periods and weak-coupling
+trajectory are those in SharpWrongSignProbabilityForAWilsonCube.txt.
+Write t=beta^(-1/2), R=floor(beta^(1/16)), P=P_[0,E](H), with
+aE=o(beta^(-j)) for every fixed j. For a unit psi in P, probabilities
+are measured in its true cut-slice law |psi|^2 dHaar. D_c is the
+oriented six-face scalar of that note, W_c=1_{D_c>=0}, and c_*>0 is
+its one-cube coarea coefficient. All cubes below have the same
+orientation. Distances and neighborhoods use the spatial torus metric.
+
+1. The relative price of k far-apart defects
+
+For every FIXED k and every family of k cubes at mutual distances
+greater than C R, with a sufficiently large fixed C, one has
+
+       Pr_psi(all k wrong)=t^(3k) [c_*^k+o_k(1)].                   (1)
+
+The error tends to zero uniformly over the placements and band vectors.
+An absolute Gaussian comparison by itself does not prove (1). The
+argument has three parts.
+
+First place one common positive record |g(X_D)|^2 on the stationary
+Wilson path, g=psi/h, with h its positive unit Perron function. Choose
+D at time C'R outside the neighborhoods of all retained cubes at time
+zero. The probability and single-face bounds in sections 2-3 of
+LocalMagneticWilsonAlgebraInEverySlowState.txt apply with this one
+record. Give each cube its OWN short root tree and use the compact exact
+curl stencil of radius O(R) around each target. For a mixed monomial
+replace the first factor by its own stencil. The L2 replacement error
+costs o(1) times the L2 bound on the remaining product, which follows
+by Holder from uniform moments in the common positive record. Integrate
+by parts over the edges of this one chart. A field in any other marked
+cube, including its tree, has derivative exactly zero there. The record
+at time D also has derivative zero. The within-chart errors and pair
+coefficients are precisely those in section 3 of that note. An iteration
+at fixed degree gives the Wick recursion of k independent copies of the
+local Maxwell six-face Gaussian. No comparison of color frames at
+different roots is required. Replacing the record by |g(X_0)|^2 costs
+at most O_degree(poly(beta) sqrt(a E R)) in each monomial expectation.
+These estimates have no dependence on the diameter of the marked family.
+
+The tight local face prices put all k fixed charts near the identity
+in probability. Thus the five scaled branch logs Y of each cube converge
+jointly in law to k copies of the nonsingular Gaussian f_0 of the sharp
+one-cube note: branch logs are cumulative oriented face sums plus an
+error vanishing in probability. Gaussian moments determine the law.
+On every fixed compact the joint log DENSITY converges uniformly to
+product f_0. To see this, keep the other spatial links as the Hilbert
+fiber. The 5k private transformations are separate Haar isometries,
+depending otherwise only on that fiber. Evaluating the Peter-Weyl
+components costs product(l_i+1). With D_i=l_i(l_i+2), and exponent
+s>15k/2, the numerical sum
+      sum_l product(l_i+1)^2/(1+t^2 sum_i D_i)^s <= C_(s,k)t^(-15k).
+The required spectral moments including one additional factor t^2 D_i
+are bounded by the single-edge envelope and the power-sum inequality
+for commuting labels. Hence t^(15k/2) times the wavefunction in these
+coordinates, and its first t-scaled Lie derivatives, are uniformly
+bounded in the fiber. Multiplication of its squared fiber norm by the
+5k normalized Haar Jacobians (2 pi^2)^(-1) sinc(t|Y_i|)^2 gives the
+Lebesgue density. This gives compact equicontinuity, and weak convergence
+identifies every locally uniform limit. The argument applies to every
+sequence of halo-disjoint placements and band states.
+
+Finally restrict to compact regular charts for the k maps C_t in the
+sharp note. Change variables in every block to C_t=t z and its twelve
+complementary coordinates. The sign inclusions converge almost
+everywhere to balls of radii |E_0|/2. Joint uniform density convergence
+is now sufficient even after division by t^(3k), since the Jacobian
+supplies exactly that power. The normalized singular-chart removal at
+bounded |Y| is dominated by the product of the k single-cube integrals
+of 1/j_i from the sharp note, j_i=sqrt(|S_i|^2+|T_i|^2)|S_i cross T_i|.
+Restricting any j_i near zero makes this product integral vanish in the
+limit of the restriction. For the joint tail, retain max|Y_i|>A in
+one block in the compensated integration of section 1 of
+BianchiSignSparsityAcrossPhysicalWilsonSlabs.txt. Its shells cost
+t^3 C sum_(n>=floor(A)) (n+1)^18 exp(-c n^2), plus a term exponentially
+small in beta^(1/5). All other blocks still cost C t^3 each. The
+tilted kernel costs exp(Ck) in norm and passing to the slice law costs
+exp(2aE). A union over k blocks removes the entire tail AFTER division
+by t^(3k). Thus the limit integral is the product of k one-cube coarea
+integrals, as in (1). This proves a relative result for each fixed k.
+It supplies no relative rate for events whose number of required
+incidences grows with beta, including an exponentially rare empty box.
+
+2. Counts in a spatial slice
+
+Take J selected cubes with fixed mutual separation sufficient for the
+all-orders kernel upper bound of the sparsity note. If J t^3 -> lambda
+in (0,infinity), the count X=sum W_c satisfies, uniformly in psi,
+
+       Law_psi(X) -> Poisson(lambda c_*) in total variation.          (2)
+
+In an ordered distinct k-tuple at most O_k(J^(k-1)R^3) choices have a
+pair within C R. Every such tuple, still separated at the fixed scale,
+has probability at most exp(2aE)(C t^3)^k. Since R^3/J -> 0, the sum
+of their contributions vanishes. Summing (1) on the others gives the
+kth factorial moment (lambda c_*)^k in the limit. One can pass from
+moments to the law using the uniform bound
+ E_psi (1+z)^X <= exp(2aE)(1+C z t^3)^J, z>=0.
+Tightness and pointwise convergence of the integer probabilities give
+total variation. Uniformity follows by applying this proof along any
+sequence of allowed band inputs. A regularly spaced subfamily in a
+box of side order sqrt(beta) realizes this case. Its physical diameter
+tends to zero. Section 4 extends (2) to all cubes of such a box.
+
+If J t^3 -> infinity and R^3/J -> 0, the larger-volume conclusion is
+
+          sup_psi E_psi |X/(J t^3)-c_*|^2 -> 0.                    (3)
+
+Here regular spacing is unnecessary: allow all distinct same-oriented
+cubes in a box. The O(J) identical or fixed-neighbor pairs cost O(t^3)
+each by the one-cube upper estimate. The other O(J R^3) nearby pairs
+are far enough for the fixed-separation bound O(t^6). All distant pairs
+obey (1) for k=2. Summing these bounds and the one-point asymptotic
+proves (3). It follows that the one-slice probability of satisfying a
+fixed upper bound on X/(J t^3) tends to zero for a bound below c_*.
+The corresponding one-slice probability tends to one for a bound
+strictly larger than c_*. This conclusion alone has no all-tick rate.
+
+3. A hard test at a fixed physical clock and the role of normalization
+
+In the setting of (2) write Q=1_{X=0}, q=exp(-lambda c_*). Uniformity
+on unit vectors, by self-adjointness, gives ||P(Q-q)P|| -> 0. The same
+holds with any bounded real function of X and its Poisson mean, even
+with a uniformly bounded choice of that function at each cutoff.
+Let r=floor(s/(2a)), s>0 fixed, and choose E=a^(-1/2). Since P commutes
+with M and ||(1-P)M^r||<=exp(-raE), it follows in full operator norm
+that
+
+             M^r Q M^r = q M^(2r) + o(1).                          (4)
+
+Thus ||M^r Q M^r|| -> q and division by its own largest eigenvalue
+recovers M^(2r) up to o(1) in norm. A fixed number of such tests at
+physical times separated by positive intervals can be sandwiched by
+disjoint positive heat collars, and the errors telescope. In the
+stationary vacuum their empty-box indicators at these times therefore
+have the limiting product expectation. There is no assertion here about
+repeating (4) at every fine tick, or about matched thermal traces.
+
+For a nonzero source F with u=M^r F, G=||u||^2, the inserted Gram is
+<u,Q u>. Its ratio to G differs from q by at most
+
+    ||P(Q-q)P|| + 3 min(1, exp(-raE)||F||/sqrt(G)).                (5)
+
+Indeed expand u=P u+(1-P)u and use ||Q-q||<=1. The same estimate uses
+the directly measured relative high tail ||(1-P)u||/||u|| in place of
+the minimum. Bilinear Grams cost the normalized high tails of both
+states by Cauchy-Schwarz, with denominator the product of their norms.
+These conclusions apply after prior vacuum subtraction when the resulting
+state meets the same tail condition. An absolute o(1) in (4) does not
+give relative control for vanishing normalized source Grams by itself.
+
+At any sufficiently fine finite regulator both Q and 1-Q have nonzero
+gauge-invariant ranges: the actual vacuum probabilities tend to q and
+1-q in (2). Both also have nonzero vacuum-orthogonal ranges since the
+Haar gauge-orbit quotient is nonatomic (a plaquette trace has continuous
+distribution under Haar, and hence restricted to either event). The
+transfer is injective on the physical Hilbert space by the positive
+Fourier coefficients of its kinetic convolution and its strictly positive
+magnetic multiplier. Hence M^r has dense range, also on the orthogonal
+complement of the vacuum. Bounded gauge-invariant slice functions times
+the positive Perron wavefunction are dense there after centering. It
+follows that over arbitrary such sources the normalized inserted Gram
+has infimum zero and supremum one, also for centered sources, by
+approximating vectors in the two ranges. Relative uniformity would
+require a restriction on preparation or on the heated state. At the
+physical clock (4) the Poisson factor is common to the vacuum and the
+entire allowed energy band. It supplies no positive excitation threshold.
+
+4. Removing thinning of the Poisson-scale spatial box
+
+Equation (2) holds also for all J elementary cubes of a box and, more
+generally, for any deterministic set of J distinct same-oriented cubes.
+Nearby overlapping cubes require an additional anti-clustering estimate.
+Fix a separation b large enough for the sparsity note. For each distinct
+pair at distance <=b and h-1 more cubes mutually separated by >b from
+each other and from both pair members, at fixed h,
+
+   Pr_psi(the pair AND all h-1 additional cubes are wrong)=o_h(t^(3h)). (6)
+
+Tilt by exp(alpha beta sum S_c) on the marked cubes as before, choosing
+2 alpha small enough to handle a face counted twice. The tilted
+two-step kernel has bounded norm C_h by the same single-face marked
+exponential estimate and Holder over the bounded number of overlapping
+weights, or the spatial-cut moment estimate in the sparsity note.
+For the compensated integral use ordinary Haar on the selected loop
+variables, bounding the joint conditional density of the original
+private edges by (C beta^(3/2)) per edge as in that note. We explain
+the additional saving from the close pair.
+
+If the two cube graphs intersect, they meet in one face, one edge, or
+one vertex. Extend the sharp note's seven-edge spanning tree for cube
+one to a spanning tree of the joined graph. Conditional on all its
+tree edges, conjugate into tree gauge so that they are identity; the
+fundamental loops on non-tree edges are separate left/right Haar
+translates of those edges. There are nine loops in the face-sharing
+case and ten in the other cases. The first five are exactly cube one's
+branch coordinates in tree gauge, up to the common root conjugation.
+Both signs can now be read as functions of these loop variables, since
+they are invariant under changing each cube's root frame. Disjoint
+cube graphs use their own two trees, giving ten coordinates. On bounded
+scaled log charts their joint Lebesgue density in the compensated
+estimate is bounded by a constant. Each individual loop is fillable
+by a bounded number of the two cubes' marked faces, including possible
+conjugations: their two filled boundaries glued along the intersection
+are simply connected. This also follows by filling in each cube in
+turn. Thus beta (S_1+S_2) >= c max_i |Y_i|^2 with the principal logs.
+
+On a compact regular patch for the first incidence, rescale C_(t,1)=t z
+as in section 1. This supplies t^3 in volume. For fixed first-cube
+variables on the limiting incidence the additional free loop logs
+allow every closed infinitesimal face variation on cube two which
+leaves its possible common face fixed. Indeed, linearization in tree
+gauge is precisely the vector-valued cellular curl. The union of the
+two solid cubes, when they touch, is contractible. A two-cochain with
+zero oriented sum on each cube therefore is a curl. Set its first-cube
+faces to zero and impose the specified variation on cube two. A vertex
+gradient removes tree-edge values; the first five remaining loop values
+are zero since the first cube has zero curl. For disjoint graphs apply
+this argument to each component separately.
+
+Take any four unshared faces of cube two in cyclic order, and assign
+the variations e1,e2,-e1,-e2 respectively, with the other two zero.
+This closed variation has sum_(i<j) b_i cross b_j=2 e3. For every
+fixed first-cube datum the polynomial C_(0,2) in the free loop logs
+therefore has a nonzero quadratic coefficient along this line. Its
+zero set has Lebesgue measure zero in those logs. Wrong sign on cube
+two implies |C_(0,2)|<=C_A t on the bounded chart of size A. After
+the first incidence was rescaled, its second indicator tends to zero
+almost everywhere. Dominated convergence hence makes the joint regular
+volume o_A(t^3). Near first-cube singular loci the same integral of
+1/j as before controls the error, since the additional logs range
+over a bounded set. Finally, on a shell of size n the first wrong
+constraint costs at most C (n+1)^18 t^3, and the other free log
+coordinates cost at most (C(n+1))^15. The compensation gives
+exp(-c n^2) up to the cutoff beta^(1/10); beyond that cutoff its
+exponential smallness controls the polynomial Haar density bound.
+These estimates remove tails relative to t^3. There are only finitely
+many close-pair geometries. Thus the compensated Haar integral for the
+pair costs o(t^3), uniformly. The other h-1 disjoint cubes still cost
+C t^3 each after applying the joint conditional-density bound. Passing
+to the tilted kernel norm and using the band inverse transfers costs
+exp(2aE) C_h. This proves (6).
+
+For a fixed ordered distinct k-tuple join centers at distance <=b.
+If this graph has h components, the number of choices is O_k(J^h):
+choose one location per component and a bounded number of offsets of
+size <=kb. If a component contains a pair, retain one joined pair and
+one representative from each other component. By (6) its full tuple
+costs o_k(t^(3h)). The sum of all such contributions vanishes at
+J t^3 -> lambda. The remaining tuples already have fixed separation,
+so the intermediate-distance and distant estimates of section 2 apply.
+This proves convergence of all factorial moments to their Poisson
+values without thinning. Exponential tightness follows as before by
+partition into boundedly many separated colors and applying Holder to
+the product (1+z)^X over those colors. Sections 2-3 therefore apply to
+the actual unthinned count, including to the hard gate at fixed times.
+
+5. Exact defect positions, signed preparations and single-outcome recovery
+
+Keep J t^3 -> lambda in (0,infinity), put p=c_* t^3, and let X include
+all J selected sites as in section 4. Even the entire binary pattern
+on these sites is approximated in total variation, uniformly on the band,
+by the product Bernoulli(p) law on the same finite set. A relative
+estimate for prescribed separated patterns is needed to see this.
+
+Fix k sites mutually farther apart than rho=R^2. Let A mean all these
+sites are wrong, with no other restrictions. Equation (1) gives
+Pr_psi(A)=(1+o_k(1))p^k uniformly over the choices. Under this
+conditioning the count X-k of additional defects still converges to
+Poisson(lambda c_*). Indeed, for its mth factorial moment retain the
+k anchors and add m distinct ordered sites, where m is fixed. In the
+section 4 graph of h components no component can contain two anchors
+once rho>(k+m)b. Hence there are at most O_(k,m)(J^(h-k)) tuples of
+this type: offsets in anchored components are bounded relative to
+their anchors. If there is any joined pair, (6) makes their total
+o(t^(3k)). When all sites have fixed separation, at most
+O_(k,m)(J^(m-1)R^3) choices have an intermediate-distance pair within
+the Ward range C_(k,m)R, for m>=1. Their joint bound is O(t^(3(k+m))).
+On the remaining tuples (1) gives (1+o(1))p^(k+m) uniformly. Dividing
+by Pr_psi(A) gives factorial moments (lambda c_*)^m in the limit.
+All fixed orders converge, and the Poisson law is moment-determinate.
+In particular, uniformly over these k anchors and band states,
+
+    Pr_psi(exactly these k sites are wrong)
+          = (1+o_k(1))p^k exp(-lambda c_*).                         (7)
+
+For a fixed K, use the atoms consisting of each such entire pattern
+with k<=K, plus one remaining atom. The right side of (7) agrees up to
+1+o_K(1) with its Bernoulli probability, p^k(1-p)^(J-k). The number of
+separated unordered k-sets is (1+o(1)) J^k/k! since rho^3/J -> 0.
+The residual Bernoulli mass consequently tends to
+Pr(Poisson(lambda c_*)>K)>0, as does its true mass. Summing the absolute
+errors over the retained atoms and bounding both residual masses, then
+letting K grow after this cutoff limit, proves the full total-variation
+claim. It gives absolute error for all events, including any finite
+partition by counts and positions. It gives relative error for the
+atoms in (7); no relative bound for prescribed overlapping clusters
+or unrestricted growing numbers of defects is used.
+
+For source preparation, take any cut partition with multiplication
+projections Q_i, Bernoulli probabilities p_i>0 summing to one, and
+
+      d=max_i ||P Q_i P - p_i P||/p_i .
+
+Then d -> 0 for any fixed finite partition whose probabilities remain
+bounded below. It also tends to zero for the growing alphabet of all
+retained exact positions up to fixed K and its one residual outcome
+just discussed, by (7), summation and uniformity on all band vectors.
+For arbitrary coherent vectors u_i in ran P, including complex signs,
+write S_u=sum_i p_i ||u_i||^2, m_u=sum_i p_i u_i, and J(u)=sum_i Q_i u_i.
+The following bounds do not depend on the number of outcomes:
+
+ | ||J(u)||^2-S_u | <= d S_u,          ||P J(u)-m_u|| <= d sqrt(S_u).
+                                                                        (8)
+Indeed Q_i Q_j=0 for i!=j, giving the first bound. For the second,
+sum the compression errors and use sum p_i||u_i||<=sqrt(S_u).
+Let r=floor(s/a), s>0 fixed, and E=a^(-1/2). Splitting the output of
+J at E gives
+
+ ||M^r J(u)-M^r m_u|| <= eta sqrt(S_u),
+ eta=d+sqrt(1+d) exp(-raE).                                          (9)
+
+For two choices u,v the difference between <J(u),M^(2r)J(v)> and
+<m_u,M^(2r)m_v> is at most (2 eta+eta^2)sqrt(S_u S_v), by (9) and
+||m_u||<=sqrt(S_u). Every zero-mean contrast m_u=0 has squared heat
+norm at most eta^2 S_u, although its squared initial norm is at least
+(1-d)S_u. These statements are uniform over simultaneous choices of all
+band vectors. They concern the true heat of the prepared state and do
+not use a positivity assumption on source amplitudes.
+
+In particular fix one admissible outcome Q with probability p_Q>0,
+and take a unit u in a fixed physical band, with <h,u>=0. The following
+preparation is supported exactly on Q and is exactly vacuum-orthogonal:
+
+   alpha=<h,Q u>/<h,Q h>,               v=Q(u-alpha h)/p_Q.
+
+Use the inner product conjugate-linear in its first slot. From the
+band compression, |alpha|<=d/(1-d). Thus p_Q||v||^2=1+O(d), and
+
+ ||M^r v-M^r u||
+   <= |alpha| + [d+sqrt((1+d)/p_Q) exp(-raE)] ||u-alpha h||.         (10)
+
+The low component of (Q/p_Q-I)(u-alpha h) costs d||u-alpha h||;
+the high component of Q(u-alpha h)/p_Q has norm at most
+sqrt((1+d)/p_Q)||u-alpha h|| before heat. For any fixed positive-
+probability acceptance, or an exact separated pattern of fixed k
+with p_Q of order beta^(-3k/2), the right side tends to zero.
+The target's heated norm is bounded below at fixed s on its fixed
+input band. Therefore normalizing the heated accepted state recovers
+the original centered heat ray. Normalizing its initial state gives a
+physical-time amplitude factor sqrt(p_Q) before this ray normalization.
+The preparation cost and removal of its vacuum component are explicit.
+At each finite regulator u/h is a bounded invariant slice function:
+u=M g with g in L2 on this band, the continuous compact-slice kernel
+maps L2 into bounded continuous functions, and inf h>0. Thus v really
+is an invariant multiplication source on the cutoff vacuum. Its spatial
+dependence also includes that of u/h; (10) imposes no common local
+support or regulator-independent bound on this source amplitude.
+Proving a common gap from relative signals on all these recovered rays
+would still require controlling the original centered physical heat.
+
+Finally K can increase sufficiently slowly by a diagonal choice: for
+each integer K take a cutoff beyond which its d is <=1/K, its residual
+mass is positive, and exp(-r a E)/sqrt(min_i p_i)<=1/K for all s>=1/K.
+The last bound holds on the fine tail for each fixed K and its at-most
+polynomially small retained atoms. Take increasing cutoff thresholds
+and use this K only after its threshold. This selects one growing
+sequence of alphabets satisfying (8)-(10); it gives no prescribed
+growth rate for K or all-atom relative bound for another refinement.

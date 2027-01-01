@@ -1,0 +1,14 @@
+import UnifiedTheory.Audit.WilsonLinkResolventBounds
+
+#print axioms UnifiedTheory.Audit.WilsonLinkResolventBounds.axial_face
+#print axioms UnifiedTheory.Audit.WilsonLinkResolventBounds.ordered_cost
+#print axioms UnifiedTheory.Audit.WilsonLinkResolventBounds.angular_square
+#print axioms UnifiedTheory.Audit.WilsonLinkResolventBounds.radial_reflection
+#print axioms UnifiedTheory.Audit.WilsonLinkResolventBounds.cross_cost
+#print axioms UnifiedTheory.Audit.WilsonLinkResolventBounds.projection_split
+#print axioms UnifiedTheory.Audit.WilsonLinkResolventBounds.star_rate
+#print axioms UnifiedTheory.Audit.WilsonLinkResolventBounds.variance_smoothing
+#print axioms UnifiedTheory.Audit.WilsonLinkResolventBounds.resolvent_difference
+#print axioms UnifiedTheory.Audit.WilsonLinkResolventBounds.budget_critical
+#print axioms UnifiedTheory.Audit.WilsonLinkResolventBounds.green_diagonal
+#print axioms UnifiedTheory.Audit.WilsonLinkResolventBounds.torsion_identity

@@ -1,0 +1,196 @@
+Sparse center-sign dependence after one half tick of physical Wilson heat
+19 November 2026
+
+1. The measured space and the estimate
+
+Use the original homogeneous finite SU(2) Wilson transfer P=exp(-aH) on
+the stationary cut, with pi=h^2 dU and Haar-normalized Perron function h.
+Use the aligned even torus schedule of FullSpatialSliceElectricCenterParityAtPhysicalEnergy.txt,
+section 1, for the localized magnetic erasure estimate below. Select M
+spatial links J, no two belonging to the same spatial plaquette. The
+explicit pattern in PhysicalHeatOfTheCubeInvisibleWilsonWitness.txt,
+section 2, allows M=3V/4 on the even torus with V sites.
+
+Retain every link outside J and the adjoint of each link in J. On the
+remaining M binary signs let A_k be the closed linear space of observables
+of sign degree <=k. The coefficients may depend arbitrarily on all the
+retained data. Equivalently it is the span, closed in the physical cut
+norm, of readings that inspect at most k of those M signs at a time
+with the retained data present. One may restrict to the gauge-invariant
+part throughout. Pi_k denotes the orthogonal projection with respect
+to the original pi. This definition allows a sum over different groups
+of k signs; it does not prescribe a protocol with only k queries.
+
+Fix 0<t<2, and integers 0<=l<=k<M. Define u=k-l+1, d=l+1, and
+
+ q=exp[-(2-t)b],    q'=exp[-tb+C_1],
+ A=binom(M,u) q^u (1+q)^(M-u),
+ B=[binom(M,d) (q')^d]^(1/2).
+
+Here C_1 is numerical. Uniformly in volume and the selected set,
+
+                 ||(I-Pi_k) P^(1/2)|| <= A+B.                         (1)
+
+Consequently every unit vector g with energy in [0,E] satisfies
+dist(g,A_k)<=exp(aE/2)(A+B). For g=exp(-sH/2)F/sqrt(G(s)), s>=a,
+G(s)=<F,exp(-sH)F> >0, one has the preparation-dependent estimate
+
+            dist(g,A_k) <= (A+B) sqrt[G(s-a)/G(s)].                  (2)
+
+The ratio is evaluated on the actual heat of the same source. For a
+fixed source at fixed regulator it is nonincreasing in s by Laplace
+log-convexity. A uniform estimate along a mesh follows whenever this
+ratio is bounded at one reference preparation time for that family.
+
+With t=1 and l=floor(k/2), (1) is <=2 exp(-c k) whenever
+k>=C(1+M exp(-b)), with absolute c,C, provided k<M. For instance
+binom(M,u) q^u<=(eM q/u)^u and (1+q)^(M-u)<=exp(Mq);
+the analogous bound applies to d and q'. Increase C to cover C_1.
+If the requested degree reaches M the projection error is zero.
+On large matched cuts this permits k=O(M exp(-b)+log(1/a)) with an
+arbitrarily prescribed power of a for the error at bounded heat ratio.
+
+2. Conditional Fourier orthogonality for a physical vector
+
+Take v orthogonal in L2(pi) to A_k and put W=h^2 v. At the fixed cutoff
+h and its reciprocal are bounded, so W is in Haar L2. On almost every
+orbit of the independent sign changes of J the discrete Fourier expansion
+of W has ONLY subsets of size >k. To see this, Haar disintegrates into
+uniform signs given the retained data. Orthogonality in pi becomes
+Haar orthogonality of W to every low-degree test with arbitrary
+retained-data coefficients. Changing the measurable choice of sign
+origins only changes Fourier coefficients by unit signs. If v is
+gauge invariant it suffices to test against gauge-invariant readings:
+gauge-averaging preserves each sign-degree space, commutes with center
+flips, and does not change the pairing with W.
+
+For a cut x let S_e(x) be the sum of the four spatial prices around
+e in J. Call e clean at x when S_e(x)<=t. For any subset D of clean
+edges the change in the magnetic price is additive. Each kinetic
+factor changes by at most exp(2b) under its endpoint sign flip. The
+positive Perron equation, as in equation (6) of the witness note, gives
+
+             h(tau_D x)/h(x) <= exp[-(2-t)b |D|]=q^|D|.               (3)
+
+The clean set may depend on x. The bound in (3) evaluates every price
+at the ORIGINAL cut x. Disjointness of the incident face sets makes
+one joint flip legitimate.
+
+3. Exact Boolean identity on every clean sign fiber
+
+Call x good if at most l edges are unclean. At this fixed x, keep the
+unclean signs unchanged and vary all clean ones. Restricting at most l
+coordinates of W to fixed signs leaves only Fourier degrees >s=k-l.
+For a function f with only degrees >s on an n-cube (s<n), one has
+
+            f(0)=(-1)^(s+1) sum_(D: |D|>s)
+                                binom(|D|-1,s) f(1_D).                (4)
+
+For example multiply f by the parity of all n bits. Its degree is
+at most n-s-1. Extrapolate that polynomial to the all-unflipped
+vertex by inclusion-exclusion from points with at most n-s-1
+unflipped coordinates. For |D|=j>s the coefficient before undoing
+the parity is sum_(i=0)^(j-s-1) (-1)^i binom(j,i)
+=(-1)^(j-s-1)binom(j-1,s); undoing parity contributes (-1)^j.
+This proves (4). If the restricted function is zero, (4) still holds.
+The origin can be chosen to be x for the varying coordinates.
+
+Use (4) on the good configurations. For a fixed D contributing on its
+allowed x's, (3) and Haar invariance imply
+
+  ||1_{x good, D clean} W(tau_D x)/h(x)||_Haar
+                         <= q^|D| ||W/h||_Haar .
+
+Sum by the triangle inequality over fixed subsets D of J. There is
+no union over possible choices of the whole clean set. Since
+binom(j-1,s)<=binom(j,s+1) and u=s+1, the resulting bound is
+
+  ||1_good v||_pi / ||v||_pi <=
+  sum_(j>=u) binom(M,j)binom(j-1,s) q^j <= A.                        (5)
+
+4. The complement after physical heat
+
+For a fixed set D of d selected edges put S_D=sum_(e in D)S_e. The
+localized spatial erasure estimate on the stated schedule gives
+
+   ||P^(1/2) exp(b S_D) P^(1/2)|| <= exp(C_1 d).
+
+Indeed the reversed product is the relative transfer with the 4d
+spatial prices persistently erased; the cited erasure bound is
+exponential in the number of erased faces uniformly in volume and b.
+If x is bad, one of the binom(M,d) sets has S_D>td. Indicator
+domination and the last display give
+
+                     ||1_bad P^(1/2)|| <= B.                         (6)
+
+For any v orthogonal to A_k, (5),(6) and the contraction of P^(1/2)
+imply ||P^(1/2)v||<=(A+B)||v||, by splitting v on the two events.
+Taking adjoints proves (1); composition with prepared states or the
+spectrally bounded inverse half tick gives (2) and the band version.
+
+The remaining adjoint link field and the links outside J enter the
+coefficients without any restriction. Estimates on their collective
+evolution, or a controlled method of removing that conditioning, are
+still needed to turn this approximation into a physical mass bound.
+
+5. Counting preimages of a clean-edge flip
+
+The Wilson four-face price improves (5). Flipping one edge changes
+its own star sum S_e to 8-S_e, since each of the four unit face
+prices s becomes 2-s. For distinct edges in J the stars have no
+faces in common. If x is good and D consists of exactly j clean
+edges, the flipped point y=tau_D x has exactly j more unclean
+edges than x. Indeed 8-t>t and each unflipped star is unchanged.
+Thus y has between j and j+l unclean edges, and D must be a
+subset of them.
+
+Keep u=k-l+1, s=k-l and q from section 1. Equations (1)-(2)
+continue to hold with A replaced by the smaller upper bound
+
+   A_sharp = sum_(j=u)^M binom(j-1,s) q^j
+                         sqrt[binom(M,j) binom(min(M,j+l),j)].          (7)
+
+To prove this, fix j in the Boolean identity (4) and put
+
+   F_D(x)=1_{x good, D clean} W(tau_D x)/h(x).
+
+At each x, Cauchy--Schwarz bounds |sum_(|D|=j) F_D(x)|² by
+binom(M,j) sum_D |F_D(x)|². On the indicated event (3) gives
+1/h(x)<=q^j/h(tau_D x). In each resulting Haar integral change
+variables to y=tau_D x. At fixed y at most binom(min(M,j+l),j)
+of the indicators can be nonzero by the star count just proved.
+Consequently
+
+   sum_(|D|=j) ||F_D||²_Haar
+      <= q^(2j) binom(min(M,j+l),j) ||W/h||²_Haar.
+
+Taking square roots and summing over j with the coefficients of
+(4) proves (7). This bound on the number of preimages is
+independent of the sizes of v and W on the atypical configurations.
+
+For l=floor(k/2), j>=u implies l<=j. The two combinatorial costs
+in addition to sqrt[binom(M,j)] are bounded by
+binom(j-1,s)<=2^j and sqrt[binom(j+l,j)]<=2^j. Therefore each
+summand in (7) is at most [4 q sqrt(e M/j)]^j. If
+u>=64 e M q², the sum is at most 2^(1-u). Likewise the term B
+in section 1 is at most 2^(-d) whenever d>=4e M q'.
+Set t=4/3. Then q²=exp(-4b/3) and q'=exp(C_1-4b/3). Absorbing
+the fixed constant C_1 gives numerical C,c>0 such that
+
+    k>=C(1+M exp(-4b/3)),  k<M
+         ==>  ||(I-Pi_k)P^(1/2)|| <= C exp(-c k).                      (8)
+
+This improves the number of signs in section 1. No optimality of
+the exponent 4/3 for the actual interacting measure is asserted.
+At k=M the error is exactly zero. On an energy band H<=E the
+distance of a unit state to A_k is at most C exp(aE/2-c k).
+For the actual normalized preparation exp(-sH/2)F/sqrt(G(s)),
+s>=a and G(s)>0, the bound is C exp(-c k) sqrt(G(s-a)/G(s)).
+Both follow by factoring one positive half tick as in (1)-(2).
+In particular, if the heat ratio is bounded at a common positive
+reference time, it remains bounded at every later time. On such
+a family, or on a fixed physical energy band, degree at most
+min(M,ceil(C_p[1+M exp(-4b/3)+log(1/a)])) suffices for error
+O(a^p), for any fixed p>0 and sufficiently small a. All estimates
+retain the original spatial links outside J and the adjoints on J
+in the coefficient functions.

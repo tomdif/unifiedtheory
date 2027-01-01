@@ -1,0 +1,8 @@
+import UnifiedTheory.Audit.WilsonLogSquareBounds
+
+#print axioms UnifiedTheory.Audit.WilsonLogSquareBounds.projector_defect
+#print axioms UnifiedTheory.Audit.WilsonLogSquareBounds.projection_bound
+#print axioms UnifiedTheory.Audit.WilsonLogSquareBounds.trace_commute
+#print axioms UnifiedTheory.Audit.WilsonLogSquareBounds.trace_error
+#print axioms UnifiedTheory.Audit.WilsonLogSquareBounds.trace_bound
+#print axioms UnifiedTheory.Audit.WilsonLogSquareBounds.quadratic_gauge_cost

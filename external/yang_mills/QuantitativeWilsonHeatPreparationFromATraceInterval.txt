@@ -1,0 +1,333 @@
+QUANTITATIVE POSITIVE-TIME WILSON PREPARATION FROM A TRACE INTERVAL
+18 November 2026. Finite-cutoff, original SU(2) window estimates.
+
+1. The actual analytic observation kernel
+
+Use the physical K=w C w, L=K/lambda=exp(-aH), and normalized Perron
+vacuum h of OnePlaquetteSourcesAfterPositivePhysicalHeat.txt. For the
+adjoint plaquette trace take the folded angle theta in [0,pi/2],
+so cos(theta)=|Tr U_p|/2 and the adjoint trace is 4 cos^2(theta)-1.
+Use y=sqrt(beta) theta. A source F below is an arbitrary signed or
+complex function of y with E_h F=0, where the expectation is under
+h^2 Haar. Assume Fh is square integrable. Its positive mass denotes
+P_F=E_h|F|. We approximate its ENTIRE heat trajectory at s>=a using
+one centered function supported in the specified interval. Relative
+errors require the actual postheat norm of the target.
+
+Write b_eta(U) for the marginal density of conjugate(exp(-sH)eta)h
+over the unscaled plaquette holonomy U, with respect to group Haar.
+It is the analytic central density constructed in section 6 of that
+note. Fold by averaging its values at U and -U. In the following
+normalization the Hilbert-valued observation kernel B_s is given by
+
+   <eta,B_s(y)>=beta^(-3/2) b_eta^+(diag(exp(i theta),exp(-i theta))),
+   dnu_beta(y)=(4 beta/pi) sin^2(y/sqrt(beta)) dy,
+   exp(-sH)Fh=int B_s(y) F(y) dnu_beta(y).
+
+Use the inner product antilinear in its first argument. The scalar
+c_beta(y)=<h,B_s(y)> does not depend on s; c_beta dnu_beta is the
+actual vacuum probability on this record. For unit eta and all real
+x,t, at every s>=a the kernel extends to an entire vector with
+
+ ||B_s(x+it)|| <= C exp[6 beta(cosh(t/sqrt(beta))-1)].               (1)
+
+In particular the cost of an imaginary shift in SCALED angle is at
+most C exp(C t^2) for |t|<=sqrt(beta). Constants are independent of
+the volume and s. To verify, write exp(-sH)eta=L v, ||v||<=1 and h=Lh.
+Fix all but one edge of the target plaquette and substitute its
+holonomy U as the integration variable. A complex continuation of
+its class angle by i tau acts by a one-link left or right complex
+rotation, with the unitary axis transported through the other fixed
+real links. The elementary complex Wilson bound of section 3 of
+WeakElectricRotationsAndPhysicalAdjointPlaquetteExcitations.txt gives
+
+   |(L v)(q_complex)| <= exp[3 beta(cosh tau-1)] (L|v|)(q_real).
+
+The same bound applies to h and to the conjugate real-form extension,
+with opposite imaginary shift as needed. The remaining real integral
+is the marginal at U with positive weight h(L|v|). In the stationary
+path it has an insertion |v/h|(X_1), with the target spatial face at
+time 0. Conditional on all except this one time-0 edge, the density
+relative to Haar is bounded by C beta^(3/2): its von Mises-Fisher
+concentration is at most 6beta, and its normalizer is bounded below
+by c exp(k)(1+k)^(-3/2) at concentration k. The time-1 insertion is
+exterior and its mean is <=1 by Cauchy-Schwarz. The positive marginal
+is thus <=C beta^(3/2) at every U by continuity, including the
+opposite center sheet. This proves (1), first weakly and then in norm
+by the uniform bound and Riesz representation. The integral defining
+the continuation is over compact real remaining links at each cutoff.
+
+On any fixed interior interval of scaled y, c_beta is bounded above
+and below by positive constants on the fine tail. This follows also
+at y=0 by the smooth three-dimensional rescaled chart density and
+its ratio to the smooth scaled Haar Jacobian, as in section 5 of
+OnePlaquetteSourcesAfterPositivePhysicalHeat. At a general angle
+the finite-energy lower bound gives c_beta>=beta^(-3/2)exp(-12beta):
+before folding the one-edge conditional density is at least exp(-2k).
+These two bounds distinguish typical scaled and arbitrary records.
+
+2. Constructive preparation with moment matching
+
+Suppose the scaled target record lies in an interval K and the
+restriction interval I has midpoint y_0 and half-length w>0. Take
+D>=w to bound the distances to y_0 of both K and I. I is inside
+the folded-angle domain; a smaller subinterval away from its endpoints
+can be used if necessary. Define the first n+1 moments of
+F dnu_beta using the orthonormal Legendre polynomials l_0,...,l_n
+on I, with ordinary Lebesgue measure, and put
+
+  a_j=int_K l_j(y) F(y) dnu_beta(y),
+  dmu_n(y)=1_I(y) sum_(j=0)^n a_j l_j(y) dy,
+  U=int_K |F| dnu_beta,             R=1+2D/w.
+
+This finite signed measure agrees with F dnu_beta on every polynomial
+of degree <=n. Its total variation is <=C(n+1)^2 R^n U. Indeed
+|l_j(x)|<=sqrt((2j+1)/(2w)) R^j on K, by the real Legendre integral
+bound |P_j(t)|<=(|t|+sqrt(t^2-1))^j outside [-1,1] and |P_j|<=1
+inside. Use orthogonality on I and Cauchy-Schwarz. More precisely
+||dmu_n/dy||_2<=C(n+1)^2 R^n U/sqrt(w). Replacing the power two
+by the optimal polynomial prefactor is immaterial here.
+
+Taylor expand B_s to degree n about y_0 and use a complex circle of
+radius rho>=2D. Cauchy's formula and (1) bound the remainder at
+distance d<=D by
+
+  2 C exp[6 beta(cosh(rho/sqrt(beta))-1)] (d/rho)^(n+1).
+
+The moments of the polynomial part cancel. In the error term for
+dmu_n its distance is only w, and R w<=3D. Thus consistently for
+all s>=a,
+
+ ||exp(-sH)Fh-int_I B_s dmu_n||
+   <= C(n+1)^2 U exp[6 beta(cosh(rho/sqrt(beta))-1)]
+                                                (3D/rho)^(n+1).      (2)
+
+Write the right side as err_n. The scalar d=int_I c_beta dmu_n has
+|d|<=err_n by projection on h and true centering of F. Fix a
+nonnegative bump H_I in I with E_h H_I=1, for instance its indicator
+divided by its probability. Set
+
+      G_n=(dmu_n/dnu_beta)-d H_I.
+
+This function is supported on I and has exactly zero true mean.
+For a fixed weak interval a positive distance from zero in scaled y,
+H_I, c_beta, and the density of nu_beta have bounded upper/lower
+normalizations as appropriate. The input L2 norm of G_n h is at
+most C_I[(n+1)^2 R^n U+err_n]. Its heat error relative to Fh is
+at most C_I err_n. If I has shrinking width but stays in a fixed
+compact subset of 0<y<infinity, the input norm constant costs
+O(w^(-1/2)). For the correction's HEAT norm one can instead use (1):
+||exp(-sH) H_I h||<=C_I uniformly in w since E_h H_I=1 and c_beta
+is bounded below there. The output/preparation estimates distinguish
+this from the larger input norm.
+
+3. Cutoff precision and the angular scale
+
+* Fix a bounded weak-coupling record range K in scaled coordinates
+  and a fixed interior restriction interval I. Then U<=C_K P_F.
+  For n large but n<=c beta take rho proportional to sqrt(n) in
+  (2). This gives a heat error <=poly(n)(C_K/sqrt(n))^n P_F and
+  true input norm <=poly(n) R^n C_I P_F. For every fixed d>0 on
+  beta~c_G log(1/a), n=ceil(A_d beta/log beta) achieves
+
+    sup_(s>=a) ||exp(-sH)(F-G_n)h|| <= a^d P_F,
+    ||G_n h|| <= exp[O_(d,I,K)(beta/log beta)] P_F.                 (3)
+
+  The extra cost in (3) is smaller than every fixed power of 1/a.
+  The same choice of degree still suffices for a smaller interval
+  inside a fixed positive compact range. Its norm cost retains the
+  explicit w^(-1/2) R^n factor. Keeping the two distinct remainders
+  D^(n+1) and w^(n+1) in section 2 is important for this assertion.
+
+* Now allow K to include the entire physical trace interval, so
+  D=O(sqrt(beta)). Relative to P_F we may pay
+  U<=beta^(3/2) exp(12beta) P_F. Take rho=A sqrt(beta) with a
+  sufficiently large absolute A that 3D/rho<=1/2; the first
+  exponential in (2) is at most exp(C_A beta). A degree n=C_d beta
+  makes the heat error <=a^d P_F. Restricting into a fixed weak
+  interval costs at most exp[O_d(beta log beta)] P_F in true input
+  norm. For a fixed ordinary angular interval I_theta of positive
+  unscaled width, bounded away from the endpoints after narrowing
+  if needed, w is of order sqrt(beta) and R=O(1). The quantities
+  needed for the true-mean correction and the norm conversion cost
+  at most exp(C beta) by the full-domain density bound in section 1
+  and Haar's explicit angular density. Raising the constant in n
+  absorbs this factor in the heat error. Accordingly preparation into
+  this ordinary interval costs at most exp(C_(d,I_theta) beta) P_F,
+  even if the interval is rare in the Wilson vacuum.
+
+These constructions use the true vacuum only for the single scalar
+mean correction. The observation kernel itself need not be inverted.
+If the target positive-time norm is at least a^b P_F for some fixed
+b, taking d>b yields vanishing RELATIVE postheat error. Conversely
+(3) alone makes no assertion at a target norm smaller than all these
+scales.
+
+4. A necessary interval cost on a true heat-normalized source
+
+Let I have half-width w and lie inside a fixed compact subset of
+the typical region 0<y<infinity. For centered G supported on I
+write the heat integral against the true probability and use
+Psi_s(y)=B_s(y)/c_beta(y). On a fixed small complex disk about each
+such real y, c_beta stays nonzero uniformly for fine mesh: its real
+lower bound and the uniform order-one derivative bound from (1)
+suffice. Thus all fixed analytic derivatives of Psi_s are bounded
+there independently of the volume, beta, and s>=a. Subtracting its
+constant Taylor coefficient by centering and using
+Pr_h(I)<=Cw gives
+
+       ||exp(-sH)G h|| <= C w E_h|G| <= C w^(3/2)||Gh||.            (4)
+
+In particular producing a unit vector requires true L2 input cost
+at least c w^(-3/2). More generally the distance of the output from
+the span of the first through m-th derivatives of Psi_s at y_0 is
+at most C_m w^(m+3/2)||Gh||, for each fixed m (and w sufficiently
+small). This gives necessary costs for target directions outside those
+jets; it does not locate an infrared eigenstate among them.
+
+The powers of w are sharp at each fixed regulator for genuine independent
+heat-prepared directions. To verify this, let D_y be the normalized
+conditional distribution vector over the level set of the adjoint
+record, so <eta,D_y> is the conditional marginal of conjugate(eta)h
+divided by the true vacuum density. On the interior of the folded
+angle interval this is a smooth family of distributions, by the regular
+angle coordinate and compact Haar integration over the remaining links.
+Its n first derivatives are linearly independent at any such y_0:
+testing D_y against phi=f(y(X))h gives conjugate(f(y)), and the
+derivatives of a smooth f at y_0 can be prescribed separately by a
+polynomial times a cutoff inside the regular interval.
+
+One Wilson tick L=w C w/lambda is injective on invariant distributions.
+Multiplication by its positive smooth w is invertible on distributions
+at fixed cutoff, and all the product convolution's Peter-Weyl multipliers
+are nonzero. Applying L to a distribution gives a smooth vector.
+Subsequent Hilbert-space heat is injective. Thus the first through n-th
+derivatives of Psi_s(y)=exp(-sH)D_y are also linearly independent for
+every fixed s>=a. This justifies derivatives of the smoothed distribution
+as Hilbert vectors and in particular puts the n-th derivative at positive
+distance from the finite span of its predecessors.
+
+Let p_h(y)=c_beta(y) dnu_beta/dy be the true Lebesgue density. For
+fixed n>=1 put on I=[y_0-w,y_0+w]
+
+   G(y)=c_n w^(-n-1) P_n((y-y_0)/w) / p_h(y),
+   c_n=n! / int_(-1)^1 t^n P_n(t)dt,
+
+where P_n here is the ordinary n-th Legendre polynomial. Its first
+n moments of orders 0,...,n-1 in the true vacuum measure vanish,
+while the moment of order n about y_0 is n!. Taylor expansion gives
+exp(-sH)G h=Psi_s^(n)(y_0)+O_(n,K)(w) with
+||Gh||<=C_(n,K) w^(-n-1/2). Conversely an approximation to this
+target within half its positive distance from the lower jets requires
+||Gh||>=c_(beta,s,n,y_0) w^(-n-1/2), by the Taylor bound above
+with m=n-1. The lower constant can change with the cutoff. For every
+fixed regulator these are matching width exponents for all n.
+In particular shrinking an angular interval can suppress the output
+of normalized inputs by powers of its width that are exactly reversed
+when these independent physical-time outputs are normalized and prepared.
+
+5. A simultaneous physical-heat and interval-width price
+
+For every fixed s_0>0, gamma<1/240 with gamma>0, and I inside a
+fixed typical compact subset of (0,infinity), the original transfer obeys
+
+  sup_(s>=s_0) ||exp(-sH) G h|| <= C beta^(-gamma) w E_h|G|
+                               <= C beta^(-gamma) w^(3/2) ||Gh||.     (5)
+
+Here G is any centered complex source supported on I. The constant may
+depend on gamma, s_0 and the compact. In particular a unit physical-heat
+output requires true L2 input at least c beta^gamma w^(-3/2). For
+w=a^kappa this is a fixed power a^(-3kappa/2) times a logarithmic
+factor on the matched meshes. This concerns the unnormalized output
+of a source with measured input size.
+
+We prove the quantitative density estimate needed in (5). Set the
+physical-energy band D=a^(-1/2), R=floor(beta^(1/16)), and
+epsilon=beta^(-1/240)(log beta)^(1/4). For every unit band vector
+psi use the positive exterior law P_g=|g(X_D')|^2 P_stationary of
+LocalMagneticWilsonAlgebraInEverySlowState.txt sections 2-3, with
+g=psi/h and exterior time D'=O(R) outside the varied box. Write
+B=sqrt(beta) Im U_p, rooted at the base of p itself. For the compact
+exact stencil h_p=d eta of those sections one has
+||B^A-B^A(h_p)||_(L2(P_g))<=C epsilon and ||eta||_1<=CR.
+Use the variation identity there with f=exp(i t.B). The local
+generator errors are O(R^2/sqrt(beta)) in L2(P_g) per varied edge,
+for both the derivative of each B component and that of the action.
+Since |f|=1 and V_e f=i f t.V_e B, summing with the coefficients of
+eta has error <=C R^3 (1+|t|)/sqrt(beta). The exact-stencil coefficient
+h_p(p) equals 1/2+O(R^(-2)). Consequently its characteristic function
+phi_g satisfies, for each A,
+
+  partial_(t_A) phi_g(t)=-(1/2)t_A phi_g(t)+O(epsilon (1+|t|)).
+
+On a ray from 0 the scalar linear equation has a propagator bounded
+by one. Integration bounds |phi_g(t)-exp(-|t|^2/4)| by
+C epsilon (|t|+|t|^2) on the entire real frequency space. The true
+|psi|^2 slice law differs from P_g on any unit-bounded slice test by
+O(sqrt(a D R)). The folded sine chart Z=sgn(Tr U_p) B agrees with
+B except on the negative-trace event, whose probability is at most
+C_k beta^(-k)+O(sqrt(a D R)) for every fixed k, by the positive-law
+face moments. Writing phi_psi for the characteristic function of Z
+in the true slice law, these estimates give
+
+ |phi_psi(t)-exp(-|t|^2/4)|
+   <=C epsilon (|t|+|t|^2)+C_k beta^(-k)+C sqrt(a D R).             (6)
+
+No differentiation of the low-energy wavefunction in a Ward identity
+is required. On every fixed compact Z-ball the true Lebesgue density
+has uniformly bounded derivatives of every fixed order. Indeed on
+both sign sheets fix all links except one edge of p and change this
+edge to U_p by Haar isometry. The rescaled sine chart here stays uniformly
+away from its equatorial critical values as beta grows. Its differential
+costs O(beta^(-1/2)) times a group derivative with uniformly bounded
+smooth coefficients; the rescaled square-root Haar Jacobian and its
+relative derivatives are smooth there. The one-link spin envelope
+gives bounds C_j beta^(j/2) for j Lie derivatives of psi in L2.
+Applying compact chart cutoffs and vector-valued Sobolev embedding,
+as in OnePlaquetteSourcesAfterPositivePhysicalHeat.txt section 5, now
+through any prescribed fixed order, bounds the required derivatives
+of the squared fiber norms. Add the two densities.
+
+Smooth the difference between this density and the Maxwell density
+by a compactly supported smooth mollifier of integral one whose
+moments through order k-1 vanish. Such signed kernels follow by a
+finite linear combination of dilates of one smooth bump. At width
+delta<1 the pointwise smoothing bias on a fixed compact is O_k(delta^k)
+by the local derivative bound. Fourier inversion of the smoothed
+difference, using (6) and the rapidly decreasing transform of the
+mollifier, costs at most
+
+  C_k [epsilon delta^(-5)+(beta^(-k)+sqrt(a D R)) delta^(-3)].
+
+Taking delta=epsilon^(1/(k+5)) and then fixing k sufficiently large
+gives pointwise density error O_(K,gamma)(beta^(-gamma)) for every
+gamma<1/240. All these bounds hold uniformly in the band vector.
+The change from Z to the scaled folded logarithm is a smooth radial
+diffeomorphism with uniformly bounded Jacobians on the compact.
+Thus differences of any two low-state densities there have the same
+rate also in those coordinates. Polarizing the actual diagonal
+probabilities gives the rate for each off-diagonal density between h
+and a unit band vector perpendicular to h. Taking its radial marginal
+and dividing by the density of nu_beta preserves the rate on a compact
+interior y interval. All comparisons are for the same volume and cut.
+
+For the norm of B_s(y)-c_beta(y)h, the D-band part is now
+O_(K,gamma)(beta^(-gamma)), by duality against a band vector after
+its heat damping. The complement costs C exp(-(s-a)D) by (1) at a
+single tick and B_s=exp(-(s-a)H) B_a. Dividing by c_beta gives the
+same real bound for Psi_s(y)-h. It holds on a slightly enlarged
+compact interval uniformly for s>=s_0. On a uniform complex neighborhood
+all derivatives of Psi_s remain bounded by section 4. On the smaller
+real compact its first derivative is O_(K,gamma)(beta^(-gamma))
+for every gamma<1/240 too: the degree-k finite-difference formula for
+the derivative of a C^(k+1) function costs C_k times the real supremum
+divided by step delta plus C_k delta^k. Start with a slightly larger
+exponent and fix k large enough. This reasoning works for Hilbert-valued
+curves. Subtract Psi_s(y_0) inside the integral against the centered
+source and apply the derivative bound to prove (5).
+
+The heat times in (2)-(4) include every fixed positive physical time.
+These results quantify the cost of restricting observations to a trace
+interval. No original bound on separated physical heat ratios on that
+interval follows from the angular approximation, and no physical
+energy gap is established here.

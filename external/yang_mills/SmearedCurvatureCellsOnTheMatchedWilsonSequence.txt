@@ -1,0 +1,91 @@
+Bounded local curvature observations on expanding cells in lattice units
+18 November 2026
+
+At fixed physical period on the matched isotropic Wilson tori take
+l->infinity with l^12 epsilon_beta->0 and l=o(beta^(1/16)), where
+epsilon_beta=beta^(-1/240)(log beta)^(1/4). For example l can grow
+as beta^(1/5000). There are gauge-invariant marks taking values in
+[0,1] in two disjoint l-sided spacetime boxes with a gap of at least
+l time ticks for which the connected correlation has a strictly
+positive lower limit. The dimensionless mark and the shape of each
+box are specified below. Its physical support shrinks to a point.
+The argument uses the quantitative Wilson pressure, cell moments
+and local Ward estimates of GrowingDistanceNeutralPlaquetteEstimate.txt.
+
+Let f(s,x)=h(s)g(x) be a fixed smooth nonnegative bump supported
+strictly inside a box of side one, with h,g nonzero. Use translated
+copies of f with centers displaced by 3 in the time direction.
+For either l-scaled copy, choose a root in its box and rectilinear
+paths inside to the plaquette base sites. At a spatial 12-face based
+at y set B_y=sqrt(beta) Ad(U_path) Im U_(12,y), a real 3-vector.
+For that copy form
+
+       W=l^(-2) sum_y f((y-center)/l) B_y,        X=|W|^2.
+
+The scalar X depends only on the links of its box and is gauge
+invariant. For comparing moments of X and its translated copy X'
+transport the second vector along one fixed rectilinear path to the
+first root. Its squared norm is unchanged, and the path contributes
+no link to the support of the scalar observable. The paths for the
+Ward proof can use this common stem. Each is a bounded number of
+rectilinear segments in an O(l) chart, has bounded edge multiplicity,
+and disagreements of paths have contractible fillings of O(l^2)
+plaquettes. These are the path estimates used in the local variation.
+
+For every product of at most six of these rooted components, the
+error in replacing its moment by the lattice Maxwell Wick moment
+is O(epsilon_beta), uniformly in the selected sites. Indeed use
+the rooted replacement by a compact exact form in equation (6)
+of the cited Ward note, the integration-by-parts formula (4),
+and iterate through the fixed degree. The strict-cell moment
+bound controls the remaining factors in L^2 at each replacement.
+There are O(l^4) terms per mark with coefficients O(l^-2).
+The total replacement error at degree j is therefore O(l^(2j)
+epsilon_beta), which tends to zero for j<=6.
+
+For each color the two Gaussian linear sums have bounded variances
+and a positive limiting cross covariance k. In four-momentum space
+the lattice 12-to-12 projection multiplier is
+(hat p_1^2+hat p_2^2)/sum_j hat p_j^2 with hat p_j=2 sin(p_j/2).
+It is bounded by one and tends after p=v/l to
+(v_1^2+v_2^2)/|v|^2 almost everywhere. The Fourier transform
+l^-4 sum_y f(y/l) exp(i v.y/l) decays on [-pi l,pi l]^4 as
+C_D (1+|v|)^(-D) for each D by discrete summation by parts.
+Dominated convergence gives the continuum covariance against f
+and its translate. Integrating the time frequency first gives
+
+ k = int_R^3 |g_hat(q)|^2 (q_1^2+q_2^2)/(2|q|) exp(-3|q|)
+               [int h(s)exp(s|q|) ds] [int h(s)exp(-s|q|) ds]
+               dq/(2pi)^3  > 0.
+
+The separated time supports justify this integration. Positivity
+holds on an open set of positive measure. The three colors have
+independent centered Gaussian components of covariance k.
+Consequently Cov(X,X')->6 k^2 and the individual third moments
+of X,X' stay bounded. These statements concern the actual Wilson
+marks by the fixed-degree estimates above.
+
+Choose a fixed M sufficiently large and let F=min(X,M)/M and
+G=min(X',M)/M. Uniformly on the mesh tail the L^2 error from
+clipping X at M before normalization is at most
+(E X^3/M)^(1/2), also for X'. Cauchy--Schwarz bounds the change in
+covariance before normalization by a constant times M^-1/2.
+Thus for this single choice of M, liminf Cov(F,G)>=3 k^2/M^2.
+The clipped marks are bounded at every cutoff independently of beta.
+
+On commensurate tori 16l dividing N, a translated reflection cell
+of side 8l contains both supports. Apply (2) of LocalWilson-
+CorrelationsAndSublinearCubePressure.txt with K=16 and g>=l. Its
+right-hand side goes to zero as d->0. The positive lower limit
+just proved gives liminf delta_beta(l,N)>0. Equivalently the
+coupling integral of the difference of a single mean plaquette on
+the l^4 and N^4 tori is bounded below by a positive constant
+times l^-4. This lower bound comes from a local measurement on
+the large torus. UniformCentralTreeChartForSmallWilsonTori.txt
+gives a stronger logarithmic lower bound by integrating a specific
+region of the small-box Wilson partition. The two estimates have
+different derivations.
+
+Since a l->0 in physical units, neither conclusion controls the
+large physical cubes appearing in a mass-gap proof. The order-one
+signal concerns a family of shrinking, rescaled sources.

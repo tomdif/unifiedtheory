@@ -1,0 +1,382 @@
+Changing Wilson tube exteriors and their matched endpoint law
+19 November 2026
+
+For a specified growing tube in the original homogeneous SU(2) Wilson
+slab, a set of exterior histories of full transfer-norm weight at most
+exp(-c b^(1/50)) can be removed. On each remaining exterior the ratio
+of the two largest singular values of the ACTUAL nonstationary tube
+kernel at j=AR ticks is <= exp(-A pi sqrt(2)/5)+o(1). This contracts all
+centered observables for the endpoint law defined by its two leading
+singular vectors. The conditional endpoint weights supplied by the whole
+Wilson lattice still have to be handled. Section 4 gives the exact
+operator for that remaining comparison. Sections 5-6 give the buffered
+single-tube result for bounded inputs with the actual ambient weights.
+ConditionalReplicaExchangeAcrossGrowingWilsonTubes.txt proves an ambient
+L^2 bound for a packing at the longer O_p(bR) clock.
+
+1. Local nonstationary transfer
+
+Use the anchored cube geometry of GrowingPinnedWilsonCubeAtTheStationaryClock.txt:
+R^3 sites, all three outgoing spatial links free, all touching Wilson
+plaquettes, temporal links free at the (R-1)^3 strictly interior vertices.
+Fix j=AR for a positive integer A, R=floor(b^(1/1000)). The given spatial
+and temporal exterior links may now depend arbitrarily on time. Discard
+exterior-only Boltzmann factors, which multiply the port kernel by a scalar.
+Suppose initially that some lattice gauge places all participating exterior
+links (including exterior temporal transports) within angle
+
+                      b^(-1/2+1/64)                                (1)
+
+of I. Gauge changing both the interior and exterior variables translates
+the endpoint link spaces unitarily, and maps the subspaces invariant under
+anchored gauge to themselves. This preserves singular values. It is enough
+to assume (1) in the chosen gauge. For fixed exterior xi let H_xi be the
+actual j-step kernel between the two ports on their anchored-invariant Haar
+spaces. It is a positive kernel; time dependence can break its symmetry.
+Let s_1(H)>=s_2(H) denote its first two singular values.
+
+2. A relative norm comparison on all j steps at once
+
+Use the anchored spatial tree on each slice and the unitary logarithmic
+chart of the stationary note, with the same spatial chord and temporal
+variables per slice. Scale all principal logs by sqrt(b). Denote the joint
+free tuple by X, and the participating given scaled logs by eta. There
+are O_A(R^4) free and given links, with uniformly bounded multiplicities
+in the plaquette words. Thus ||eta||^2<=C_A R^4 b^(1/32). Including the
+spatial half-weights at the two end walls, the flat action satisfies
+
+  b S_flat >= c R^(-7)||X||^2 .                                    (2)
+
+Indeed the anchored spatial chord squared-log bound is CR^7 on each
+slice and the temporal tree bound is CR^2 at each step by section 2
+of the stationary note. The constants in (2) do not deteriorate with
+j, since each slice occurs with weight at least 1/2. Replacing prescribed
+exterior letters by I moves each plaquette by at most the sum of the
+chord distances of those letters. The triangle inequality for the chord and
+|u-v|^2>=|u|^2/2-|v|^2 give
+ b S_xi >= b S_flat/2-C||eta||^2. This uses |u-v|^2>=|u|^2/2-|v|^2
+for vectors, so no sign is inferred by squaring a negative lower bound.
+The affine Gaussian quadratic Q_eta given by half the squared sums of
+the signed logs in every face satisfies the identical coercive comparison
+with Q_0 by the Euclidean square inequality.
+
+Let G_eta be the kernel obtained by integrating exp(-Q_eta) over all
+Euclidean internal variables. Let Hhat_xi be the compact H_xi carried
+to the same endpoint charts and extended by zero, with all common scalar
+Haar normalization constants removed. The chart densities occur in full
+power in the interior and in square-root power at the two endpoints. On
+||X||<=b^(1/16), the full tuple including eta has norm at most 2b^(1/16)
+for sufficiently large b. The Taylor errors in the action and the
+logarithm of the Haar factors are bounded, respectively, by
+ C_A b^(-1/2) (2 b^(1/16))^3 and C_A b^(-1) b^(1/8).
+The sum over all plaquettes here costs no extra product of dimensions:
+sum_face (sum_incident |X_i|)^3 <= C sum_i |X_i|^3 <= C ||X||^3,
+with eta included for the action. The difference of these inside kernels
+is bounded pointwise by C_A b^(-5/16) G_eta. Since G_eta has nonnegative
+kernel, its bilinear pairing between |f| and |g| bounds the inside error
+in operator norm by this same relative factor, including complex inputs.
+
+For EACH outside kernel use the preceding coercivity and factor off
+exp[-c R^(-7)b^(1/8)+C||eta||^2]. The remaining Euclidean Gaussian
+majorant integrates in the internal coordinates and has endpoint
+Hilbert-Schmidt norm at most exp[C_A R^4 log(2R)]. For comparison,
+||G_eta||>=exp[-C_A R^4-C||eta||^2] by testing on the two normalized
+coordinate unit cubes and restricting all interior variables to their
+unit cubes, since Q_eta<=C(||X||^2+||eta||^2). The dominating negative
+exponent is of order b^(0.118), while R^4 b^(1/32)=O(b^(0.03525)). Hence
+
+              ||Hhat_xi-G_eta|| <= C_A b^(-5/16)||G_eta||.           (3)
+
+The Gaussian quadratic has the same strictly positive Hessian as Q_0
+on the entire tuple, including both endpoints. Completing its square
+translates the internal variables and both ports, and leaves a positive
+scalar multiplicative factor. The two ports may have different shifts.
+It follows that its singular value ratios equal those of G_0, the j-th
+power of the flat one-tick Gaussian up to scalar. On the anchored physical
+space the smallest transverse spatial Maxwell eigenvalue satisfies
+ lambda_min >= 8 sin^2(pi/(2R))/(25+8 sin^2(pi/(2R)))
+by the relative cubical Hodge estimate in section 4 of the stationary
+note. Gaussian diagonalization yields s_2(G_0)/s_1(G_0)=exp(-j theta_min),
+where theta_min=2 asinh(sqrt(lambda_min)/2). Singular values are Lipschitz
+in operator norm, giving uniformly over (1)
+
+      s_2(H_xi)/s_1(H_xi) <= exp(-A pi sqrt(2)/5)+o(1).             (4)
+
+No global-color symmetry at a fixed forced exterior is required. This
+argument concerns the full j-step operator and makes no stationarity
+assumption about its successive exterior data.
+
+3. When the original Wilson measure supplies such exterior data
+
+Take a specified spatial cube and its j-step slab on the aligned
+finite periodic lattices of LocalWilsonActionDefectsAndTheTransferEnergy.txt,
+section 14. Enlarge the spatial cube by a fixed number of links to cover
+all given links entering any touching face. Embed the resulting rectangular
+spacetime patch without winding; temporal endpoint spatial prices carry
+weight 1/2. If the full unscaled Wilson action on the patch is at most
+U_b=b^(-1+1/50), there exists a lattice gauge giving (1). To see it, take
+ordered coordinate paths from one corner inside the patch. In the gauge
+defined by these paths, the residual holonomy of any positive edge in
+direction i is bounded by the angles of at most C_A R distinct plaquettes.
+Indeed appending the i-step and commuting it to its canonical position
+slides it once across each subsequent coordinate step. These form adjacent
+ribbons with distinct elementary faces. Bi-invariance, Cauchy-Schwarz and
+angle(p)^2<=(pi^2/2)(1-Re U_p) give the uniform link bound
+ C_A sqrt(R U_b) <= b^(-1/2+1/64)
+on the fine tail; the factor two from endpoint weights changes C_A only.
+The restriction of this gauge witnesses (1) for the exterior. Existence
+of such a boundary gauge depends only on the given links; an interior
+configuration is used only to prove the sufficient condition. A gauge on
+the local vertex set can be arbitrarily extended to other vertices.
+
+Consequently any history with exterior failing (1) has full action >U_b
+on the patch. Entrywise positivity and the marked action estimate (23)
+of the cited local-action note give
+
+     ||K_(exterior fails (1))||/lambda_0^j
+                <= exp[-alpha b^(1/50)+C_A R^4]
+                <= exp[-c_A b^(1/50)].                             (5)
+
+Here K is the original ambient homogeneous transfer, lambda_0 its Perron
+value, and the operator norm permits arbitrary physical endpoint vectors.
+The corresponding stationary probability is bounded by the same number.
+Equation (5) is for a specified tube. It is super-polynomial in b; for
+b comparable to log(1/a) its stated upper bound is larger than a^k for
+every fixed k>0 at sufficiently fine mesh. Summing it over all N^3 tubes
+or treating it alone as the required o(aR) error is unjustified.
+
+4. Which endpoint measure contracts
+
+Let L,Rv be positive unit leading left and right singular vectors of H_xi.
+Compactness and strict positivity of the kernel give simple leading vectors
+via H_xi H_xi^* and H_xi^* H_xi. Under the joint density
+
+        L(x) H_xi(x,y) Rv(y) / s_1(H_xi)
+
+against the two Haar port measures, the marginals are L^2 and Rv^2.
+Conjugating conditional expectation by these marginal square roots gives
+H_xi/s_1(H_xi). Its restriction off the constants therefore has norm
+s_2/s_1. Thus (4) is precisely an endpoint maximal-correlation bound for
+these matched weights, for every pair of square-integrable port functions.
+
+More generally fix strictly positive bounded port functions l,r and form
+p(x,y)=l(x)H_xi(x,y)r(y)/Z. The uncentered conditional expectation in its
+true marginal coordinates is unitarily equivalent to the Haar operator
+
+    D_l H_xi D_r,    D_l(x)=sqrt(l(x)/(H_xi r)(x)),
+                       D_r(y)=sqrt(r(y)/(H_xi^* l)(y)).            (6)
+
+Indeed the two marginal densities are l H_xi r/Z and r H_xi^* l/Z.
+The leading singular value of (6) is one, and its second is the required
+maximal correlation. For instance its second singular value is at most
+||D_l||_infty ||D_r||_infty s_2(H_xi) by the rank-one approximation
+bound. Such a statement requires actual control of the two ratios. The
+whole Wilson lattice can also supply weights coupling multiple ports on a
+single cut. No bound comparing those weights to the matched singular
+vectors is supplied by (3). The separate calculation in
+GrowingPinnedWilsonTubesAndNeutralEndpointWeights.txt exhibits positive
+singlet weights with maximal correlation tending to one even at identity
+exterior and vanishing tube action. It explains the need for the actual
+conditional endpoint weights in the remaining mass-gap estimate.
+
+5. Buffering the two ports in the actual stationary Wilson law
+
+There is a version for bounded observables that uses the TRUE ambient
+endpoint weights. Fix one specified spatial tube in an open stationary
+homogeneous Wilson slab, observing as xi all the exterior links of the
+ENTIRE extended slab (including the exterior links at the two outer
+ends). Take two central cut times B and B+j where j=AR, with B equal
+to ceil(C_* R log b) on BOTH sides. The full length is m=2B+j. The
+physical buffer length aB still tends to zero. Then for arbitrary real
+or complex port observables f,g of modulus <=1, even chosen measurably
+from xi, write V_f,V_g for their conditional variances and C_fg for
+their conditional covariance between the two central cuts. We obtain
+
+  E_xi [( |C_fg|-rho_R (V_f+V_g)/2 )_+] <= C_A b^(-5/16),          (7)
+    rho_R=exp(-j theta_min),    limsup rho_R<=exp(-A pi sqrt(2)/5).
+
+The statement uses the original law of xi. Only anchored-gauge-invariant
+functions of the ports are considered. The error in (7) is absolute for
+the indicated sup norm. In particular (7) forces a strict conditional
+contraction in this averaged test for bounded sources whose conditional
+variance sum, on average, is much larger than b^(-5/16). The whole ambient
+lattice may be much larger than the tube.
+
+Here are the buffer and endpoint details. For xi admitting (1), choose
+an exterior gauge with at most twice that bound using a countable dense
+list of gauge transformations and the first passing entry. A deterministic
+extension to the remaining interior vertices suffices. Use these same
+coordinates for all conditional bridges at this xi. Call the outer pair
+regular if xi admits (1) and in this gauge the anchored tree-reduced log
+coordinates of each port, scaled by sqrt(b), have Euclidean norm <=b^(1/32).
+The actual stationary probability of failure is <=exp(-c b^(1/50)).
+For this assertion apply (23) to a spatial cube of side C R containing
+the observation cube and a spatial collar sufficient for all root paths,
+over m steps. The positive exponent is now O(R^4 log b)=o(b^(1/50)).
+If its action is <=U_b, ordered paths of length O(R log b) in this larger
+rectangle give one common gauge with all links within C sqrt(R log b U_b),
+as in section 3. This witnesses (1). In the SELECTED exterior gauge the
+outer tree chord also has angle <=C R [b^(-1/2+1/64)+sqrt(R log b U_b)].
+Indeed close each chord with two anchored tree paths and an exterior-only
+spatial path joining their boundary anchors. Both the total length and
+the exterior path length are O(R). In the common gauge the holonomy of
+this loop has angle <=C R sqrt(R log b U_b). In the selected tree gauge
+its only nonidentity factors other than the chord are exterior links on
+the closing path, whose individual angles satisfy (1) up to the selection
+factor two. Require the selected exterior gauge bound on these additional
+exterior paths as well; the common gauge just constructed ensures it on
+the whole local exterior patch. Taking the norm over O(R^3) chords at
+either port costs at most C R^(3/2) more. Since R^(5/2) b^(1/64)=o(b^(1/32)),
+this proves regularity from the full action bound. The Markov comparison
+of positive path kernels then gives the stated stationary probability.
+
+Conditional on xi and on the two outer ports, the internal law of the
+single tube is its Wilson bridge: the two ambient Perron factors on the
+ends cancel in this conditional probability. The anchored gauge reduction
+allows the outer ports to be kept as their tree representatives. At ANY
+regular pair this bridge in scaled chart coordinates has total variation
+distance <=C_A b^(-5/16) from the affine Gaussian bridge with those same
+outer coordinates. The proof is the joint-integrand comparison of section
+2 with the two outer arguments held fixed. The number of coordinates and
+the logarithm of the upper Gaussian volume now cost O(R^4 log b) and
+O(R^4 log b log(2R)), respectively. For the Gaussian normalization restrict
+every internal coordinate to its unit cube; the negative logarithm is
+at most C[R^4 log b(1+b^(1/32))+b^(1/16)], including both prescribed outer
+ports and the affine exterior. The flat lower quadratic and the tail factor
+-cR^(-7)b^(1/8) continue to dominate these errors. Consequently the inside
+relative-integrand comparison and both normalized tails give the claimed
+uniform total variation estimate. The outside of each principal chart is
+assigned zero compact density. Projecting to the two central ports cannot
+increase total variation.
+
+In the quotient Gaussian use transverse coordinates Pi J x, an invertible
+parametrization of the chord coordinates, with ||Pi J||<=1. Integrate the
+temporal vertex variables. The exterior changes the linear terms; the
+precision matrix in these transverse coordinates is the usual temporal
+nearest-neighbor difference plus the time-independent spatial transverse
+curl form. The change in the mean due to nonzero outer ports solves the
+HOMOGENEOUS recurrence in each spatial mode. At a time t its left and
+right coefficients are sinh((m-t)theta)/sinh(m theta) and
+sinh(t theta)/sinh(m theta). At BOTH central times each is at most
+exp(-B theta_min). Thus the combined displacement of the two central
+means from the zero-outer-wall means is <=C exp(-B theta_min)b^(1/32).
+Choose C_* fixed sufficiently large to make this O(b^(-2)). The joint
+covariance of the central pair in transverse coordinates is bounded below
+by c I: the entire interior precision with fixed ends has norm <=4+||C||^2,
+and compression of its inverse preserves that lower bound. Translating a
+Gaussian by this small displacement changes total variation by O(b^(-2)),
+by the relative entropy formula for equal covariance Gaussians and Pinsker.
+Hence for all regular outer walls the SAME reference two-port law, the
+affine zero-outer Gaussian with this xi, approximates the central pair.
+The (possibly multimodal) mixture over the actual outer walls costs only
+an additional Pr(outer irregular | xi). When xi itself fails (1) use the
+trivial bound one for total variation and any Gaussian reference. On
+averaging, the error in total variation is therefore <=C_A b^(-5/16).
+
+For the Gaussian reference the maximal correlation of arbitrary central
+port functions is at most rho_R. Indeed its covariance is independent
+of its affine mean. For each mode of the Dirichlet time bridge the inverse
+tridiagonal Green function is proportional to sinh(t_< theta)
+sinh((m-t_>)theta). At symmetric times B,B+j the scalar correlation is
+sinh(B theta)/sinh((B+j)theta) <= exp(-j theta). The joint Gaussian
+maximal correlation is the largest of the canonical correlations, as
+seen by tensorizing the one-mode Hermite bases. Extend bounded compact
+observables by zero outside their chart for applying this comparison.
+Differences of variances and covariances of functions of modulus <=1
+are <=C times the joint total variation, by direct subtraction of their
+first and second moments. Taking the positive part then averaging gives
+(7). In this step the reference can be chosen after xi but before the
+outer walls are sampled.
+
+The buffer in (7) buys control of the ACTUAL ambient endpoint weights for
+bounded observations on one tube and with the longer exterior record.
+It does not yield a relative bound on conditional variance for rare
+unbounded L^2 sources. Nor is its additive b^(-5/16) error of the size
+aR required per physical contraction step. With many deleted tubes the
+ambient weights can couple their ports at each end. Additional work is
+needed to pass from this one-tube estimate to a continuum mass threshold.
+
+6. Relative contraction error and a larger allowed exterior neighborhood
+
+One can absorb the inverse-power approximation error into the contraction
+coefficient and improve the additive error to a stretched exponential.
+For the buffered single tube and modulus-one bound of section 5, one has
+
+ E_xi [( |C_fg|-(rho_R+C_A b^(-1/32))(V_f+V_g)/2 )_+]
+                                          <= C_A exp(-c_A b^(1/4)).  (8)
+
+This applies to the actual two central cuts in the stationary ambient
+Wilson law with time-dependent exteriors and arbitrary bounded neutral
+functions of the ports. Here and in (7), the separate functions can
+also depend on the common xi; variances and covariances are conditional
+on precisely that exterior.
+
+Use the proofs above with the following numerical margins. Require all
+exterior link angles in one gauge to be <=b^(-1/2+2/15) (twice this in
+the selected gauge). Mark the full patch action above U=b^(-3/4).
+The canonical path bound C sqrt(R log b U) is smaller than the required
+angle since (1/4)/2+1/2000<2/15. Equations (23) and (5) now bound the
+probability of an irregular extended history by C exp(-c b^(1/4)).
+The earlier exterior path closure gives outer chord norms <=b^(7/50)
+after scaling, as 2/15+5/2000<7/50. Use this as the outer-wall cap in
+regularity. The spatial containing patch may have side cR for any fixed
+sufficiently large c.
+
+In the joint bridge calculation take the scaled ball radius B0=b^(5/32).
+The affine given logs have norm <=C_A R^2 sqrt(log b) b^(2/15)=o(B0).
+The inside error in the log density is O_A(b^(-1/32)), since
+-1/2+3(5/32)=-1/32. The coercive tail exponent has order
+R^(-7) b^(5/16), hence grows as b^(0.3055). The two-square outer-wall
+cost is O(b^(0.28)); the external norm-squared cost has order at most
+C_A R^4 log b b^(4/15), of exponent less than 0.271. The Gaussian-volume
+and unit-cube normalization costs are smaller still. Thus the actual
+and Gaussian joint bridge tails outside ||X||<=B0 each have probability
+<=C exp(-c b^(0.30)), uniformly in regular outer walls. On the ball the
+NORMALIZED densities have ratio 1+O_A(b^(-1/32)); the normalization is
+controlled by the same comparison and the two tails. For any bounded
+nonnegative central-pair test h, this gives both inequalities of the form
+
+ (1-delta) Qh - tau ||h||_infty <= Ph
+                              <= (1+delta) Qh + tau ||h||_infty,    (9)
+
+delta=C_A b^(-1/32), tau=C_A exp(-c_A b^(0.30)), with P the Wilson
+bridge and Q the Gaussian bridge at the same outer walls.
+
+The reference in (9) can again be taken independent of the regular
+outer walls. In transverse central coordinates compare the Gaussian
+with the zero-outer-wall Gaussian Q_0 at the same exterior. The two
+covariances are identical, their inverse has norm <=4+||C||^2, and the
+shift is <=C exp(-B theta_min)b^(7/50). Increase the fixed C_* in the
+two buffer lengths B=ceil(C_* R log b) so this shift is O(b^(-3)). The
+zero-outer-wall central mean has norm <=C R^7 ||eta||: the linear part
+of the joint log density has norm <=C||eta|| by locality and the full
+free joint Hessian has smallest eigenvalue >=c R^(-7). Projecting the
+central coordinates via Pi J cannot increase their norm. On the central
+pair region ||(p_left,p_right)||<=B0 in these transverse coordinates,
+the Gaussian log density ratio is therefore O(b^(-2)) by the explicit
+translated Gaussian formula. The Gaussian probabilities outside this
+region, for either choice of outer walls, are <=C exp(-c b^(0.30)) by
+the previous joint tail, since ||Pi J||<=1. This proves (9) with Q_0,
+after changing its constants. Tests defined on the compact space are
+extended as bounded functions of the transverse coordinates, using the
+inverse tree-chart identification and zero beyond principal charts.
+
+Mixing over the true conditional outer walls leaves (9) in force with
+an additional C Pr(irregular outer pair | xi) in tau. If xi itself
+is irregular use the trivial error of a fixed constant. Thus the average
+of the resulting tau_xi is <=C exp(-c b^(1/4)). For clarity, closeness
+on bounded nonnegative functions suffices to transfer variances with a
+RELATIVE coefficient: apply (9) to |u-z|^2 and minimize over z in the
+closed disk of radius ||u||_infty. The variance under either law is
+therefore bounded between (1+-delta) times its counterpart under Q_0,
+up to C tau_xi ||u||_infty^2. The Gaussian satisfies, for every phase w,
+
+ Var_Q0(f-wg) >= (1-rho_R)(Var_Q0(f)+Var_Q0(g)).
+
+Use the lower variance comparison on the left and the upper comparison
+on the right to bound Var_P(f-wg) below by (1-rho_R)(1-delta)/(1+delta)
+times Var_P(f)+Var_P(g), up to C tau_xi. Choosing the phase which maximizes
+the real covariance proves (8) after averaging. This changes the scale of
+the additive error from an inverse power to a stretched exponential in b.
+For b comparable to log(1/a), it still does not supply an o(aR) additive
+error at the continuum closure step.

@@ -1,0 +1,137 @@
+Seven measured axial momenta of the interacting Wilson clover shear
+20 November 2026
+
+1. A spatial resolution test on the original weak-coupling lattice
+
+Use the stationary infinite-time path on the matched isotropic SU(2)
+Wilson tori with room for the b^30 comparison cube. The scale b is
+of order log(1/a). Use the symmetric tick clovers D_i in section 1 of
+ElasticThermalLineForTheCompactDiagonalWilsonShear.txt, in the real
+plaquette-price convention. Put S=b(D_1-D_2). This is a centered
+gauge-invariant mark with the momentum polarization of T11-T22 on the
+third spatial axis in the rotation-invariant limit. It is the primitive
+before multiplication by the axial second difference. The full marked
+tick includes its two magnetic endpoints and its temporal plaquettes.
+
+Let n=floor(b^(1/10000)), R=n², h=n^(-1/10). Choose a nonzero real
+smooth compact spatial bump f and sampled weights f(x/R). For a real
+q make a normalized complex packet with weights exp(i q x_3)f(x/R),
+dividing by the discrete l² norm of the weights. Use the same packet
+on both reflected ticks; denote its vacuum heat at tick-center
+separation d by W_b(d,q). The supports are inside one coordinate chart.
+Any real q is permitted, since the weights vanish outside the chart.
+The genuine same-packet two-point Gram is positive at the clocks used
+below for fine enough mesh by the estimates below. Write
+
+  A_b(k)=W_b(2n,k/n)/W_b(n,k/n).
+
+For a function of real k define its symmetric sixth difference at zero
+by Δ_h^6 A=sum_(j=-3)^3 (-1)^(j+3) binom(6,j+3) A(jh).
+Under the rooted Wilson pressure and Ward estimates in
+BoundaryUniformMesoscopicWilsonPlaquettes.txt (sections 1-3),
+
+              lim_(b→∞) h^(-5) Δ_h^6 A_b = -341/120.                  (1)
+
+These are seven actual packet readings at each clock, including the
+rest packet. The schedule distinguishes a fifth-order nonanalyticity
+of the ultraviolet comparison using a finite, analytic packet curve
+at every cutoff. This does not assert nonanalyticity of A_b at
+any fixed cutoff.
+
+2. Error through the seven-point cancellation
+
+Write C_b(d,x)=E[S(d,x)S(0,0)]. After summing over the common packet
+origin, W_b is the spatial Fourier sum of C_b(d,x) times w_R(x),
+the autocorrelation of the real envelope divided by its squared norm.
+It has support O(R), |w_R|<=1, and
+  |1-w_R(x)| <= C min(1,|x|²/R²)
+by the l² translation difference of the slowly varying weights (with
+a harmless constant for |x|>R). Translation invariance, the cited
+four-curvature Wick estimate, and b(1-Re U_p)=|sqrt(b) Im U_p|²/2
++O_(L²)(1/b) give, at every offset in that support, C_b(d,x) equal
+to its lattice Maxwell comparator up to C eps_b, with
+eps_b=b^(-1/240)(log b)^(1/4). All marks have bounded stencil size.
+Both tick centers and the paths lie inside the required b^(1/16)
+diameter, allowing fixed factors for the support of f. The summation
+costs O(R³ eps_b). This uses the stationary law after the finite
+spatial regulator's temporal vacuum limit, as in section 5 of
+WhichGlueballTheCompactWilsonShearMeasuresAtFiniteSpacing.txt.
+
+Here is sufficient spatial uniformity for a Fourier packet. With
+X=(x,d), d>=n, every separated-field Maxwell covariance between the
+two bounded plaquette stencils differs from the corresponding
+continuum F covariance by O(|X|^(-5)). The lattice curl projection
+is a pair of finite differences of the 4D Laplace Green function.
+The leading Green term is 1/(4 pi² |X|²), and j fixed differences of
+the remainder are O(|X|^(-4-j)), by the dyadic Fourier argument in
+SpatialRangeOfTheReturningWilsonPlaquetteHeat.txt, section 4.
+Replacing a finite second difference of the leading term by its
+derivatives at X, allowing a bounded clover center shift, costs the
+stated O(|X|^(-5)). The individual covariances are O(|X|^(-4)).
+Centering or the color-diagonal shear removes the disconnected
+Wick pairing. Thus the two-clover covariance is its continuum
+Maxwell stress comparator, denoted C(d,x), up to O(|X|^(-9)).
+An overall constant of the stress normalization is common to the two
+clocks. At leading order the clover difference is proportional to
+sum_α (|F_1α|²-|F_2α|²), exactly the transverse traceless difference.
+
+One has |C(d,x)|<=C₀(d+|x|)^(-8) and |grad_x C|<=C₀(d+|x|)^(-9)
+by the Wick formula for derivatives of the continuum scalar Green
+function. The summed lattice error is O(n^(-6)). The omission due
+to w_R costs O(n^(-5)(n/R)^2) using the spatial second absolute moment
+of C. Replacing the remaining unit-cube sum of exp(iqx_3)C(d,x) by its
+continuum integral costs O(n^(-6)) for |q|<=1/n, by integrating the
+gradient over unit cubes with the same radial majorants. Consequently
+for d=λn, λ=1 or 2 and |k|<=1,
+
+ n^5 W_b(λn,k/n) = c L_λ(|k|) +
+           O(1/n+(n/R)^2+n^5 R³ eps_b),                                (2)
+ L_λ(z)=λ^(-5)exp(-λz)[(λz)^2+3λz+3],       c>0.
+
+The axial continuum evaluation follows from the free Maxwell two-point
+stress, whose timelike spin-two rest weight is proportional to S²dS.
+The transverse polarization at p=(0,0,q) is boost independent. Changing
+the shell variable S to E gives ∫_|q|^∞(E²-q²)²exp(-dE)dE. This yields
+L up to a constant. See Osborn and Petkou, Ann. Phys. 231 (1994),
+https://arxiv.org/abs/hep-th/9307010 and section 4 of
+SpatialAnalyticityOfTheCompactWilsonShearAtTwoFixedClocks.txt.
+An independent coordinate check uses the conformal inversion tensor
+I=Id-2XXᵀ/|X|² and H=diag(1,-1,0,0). Put a=d²+x_3², ρ²=x_1²+x_2².
+The azimuthal average of tr(H I H I) equals 2a²/(a+ρ²)². Including
+the |X|^(-8) prefactor and integrating in x_1,x_2 gives a positive
+multiple of (d²+x_3²)^(-3). Its one-dimensional Fourier transform
+is proportional to L. Only the comparator uses the free-field form.
+
+The error in (2) is o(h^5) on the displayed schedule and L_1 has a
+positive infimum on [0,1]. Division gives A_b=L_2/L_1+o(h^5) uniformly
+there (and by evenness on the reflected interval). The expansion of
+exp(-z)(z²+3z+3) starts 3-z²/2+z⁴/8-z⁵/15+O(z⁶). Thus the ratio has
+only even powers below order five and its |k|⁵ coefficient is -31/1440.
+The symmetric difference annihilates the constant, quadratic and
+quartic terms and gives 132 h^5 on |k|⁵. This proves (1).
+
+3. What a spatially local propagation formula must pay
+
+Suppose signed coefficients c_j^(b), with j measured in axial lattice
+sites, approximate these seven A_b values by sum_j c_j^(b) exp(i k j/n)
+up to max error o(h^5). For a single exponential the absolute value
+of the sixth difference is [2|sin(hj/(2n))|]^6. It follows from (1)
+and the triangle inequality that
+
+ liminf_(b→∞) h sum_j |c_j^(b)| (|j|/n)^6 >= 341/120.                 (3)
+
+In particular a bounded total coefficient norm and a spatial range
+at most Cn are incompatible with the seven measured readings to this
+accuracy. With total norm <=B the requisite radius is at least
+n[(341/120-o(1))/(B h)]^(1/6). The conclusion applies to any signed
+axial interpolation kernel that purports to represent this packet
+response. It assumes neither positivity of the inverse Fourier kernel
+nor a projection onto an axis of measure zero. Errors of order h^5
+with uncontrolled prefactor would erase the test.
+
+This excludes one attempt to derive physical exponential localization
+of the shear predictor from uniformly bounded sixth moments on every
+short time interval in its own time units. The duration a n and the
+diameter a R here both tend to zero. The required kernel range in (3)
+can still shrink in physical units. A locality bound at a fixed
+positive physical rate, or a late lower bound for t D(t), is open.

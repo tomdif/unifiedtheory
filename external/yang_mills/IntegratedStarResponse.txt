@@ -1,0 +1,305 @@
+GLOBAL AXIS DENSITY AND AN ACTUAL WILSON L2 RESPONSE ESTIMATE
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical proof, not Lean verified. This closes two local-estimate gaps
+from AveragedStarResponse.txt; it does not close the physical mass gap.
+
+1. Statement
+Use the periodic four-dimensional SU(2) Wilson lattice with every side
+at least4, unit-S3 link metric, and
+  S=sum_p(1-ReH_p), mu_beta=Z^-1 exp(-beta S) product Haar.
+At vertex x let O_x be its four outgoing links. The gauge-averaged star
+operator, on GI functions, equals the outgoing five-axis kernel Q_x:
+  U_(x,i) -> q_0(alpha) U_(x,i) q_i(alpha),
+  q_j(alpha)=cos(alpha)+n_j sin(alpha),                 (1)
+where n_0,n_1,...,n_4 are independent uniform S2 axes. For fixed axes,
+P_axes is the ACTUAL Gibbs orbit conditional expectation; Q_x=E_axes P_axes.
+The orbit action has exact form a+b cos(theta)+c sin(theta), theta=2alpha.
+
+NEW uniform axis-density theorem: for EVERY configuration, b has a
+density bounded by pi/2 under the five independent axes. No force,
+plaquette-chart, staple-nondegeneracy, or eigenstate assumption is made.
+
+Define, for beta>0,
+  L_beta= beta,                         0<beta<=pi;
+          pi[1+log(beta/pi)],            beta>pi.       (2)
+For a link e outside O_x define the response commutator
+  C_xe F = grad_e Q_x F - Q_x(grad_e F),
+where Q_x acts on the three components in a fixed product link frame.
+Let k_xe count plaquettes meeting both e and O_x. Then, for every smooth
+F (also complex F, without a GI premise),
+  ||C_xe F||_(L2(mu_beta))^2
+       <=k_xe^2 beta L_beta <F,(I-Q_x)F>_mu.            (3)
+On GI functions, summing over all vertices and their exterior links gives
+  sum_x sum_(e outside O_x) ||C_xe F||_mu^2
+       <=72 beta L_beta <F,K_star F>_mu
+       <=30 beta L_beta E_mu |dF|^2.                  (4)
+The last comparison is the previously proved K_star<=5A/12 on GI
+functions. No supremum derivative of F occurs in(3)-(4).
+
+For an EXACT scalar GI eigenfunction AF=lambda F, (4) implies
+  sum_x,e ||C_xe F||_mu^2
+       <=30 beta L_beta lambda ||F||_mu^2.             (5)
+This is an actual low-state L2 constraint. It is not a lower bound
+on lambda. At beta=0 the exterior commutator is zero directly.
+
+2. A reciprocal-distance lemma, including a singular matrix
+Let M be a real3x3 matrix with singular values rho,rho,sigma,
+where rho>0 and0<=sigma<=rho. Then for every w in R3,
+  E_(n uniform S2) 1/|M n+w|
+      <= A(rho,sigma)
+      := arccos(sigma/rho)/sqrt(rho^2-sigma^2)
+      <=pi/(2rho).                                    (6)
+At sigma=rho use A=1/rho. In particular the estimate stays finite
+when sigma=0. Inverting M is neither necessary nor valid in that case.
+
+Here is a proof with the normalization specified. Orthogonal changes
+of coordinates reduce M to D=diag(rho,rho,sigma). First take sigma>0.
+More generally let D=diag(a_1,a_2,a_3) with all a_j>0. Define lambda(w)=0
+inside the ellipsoid sum_j w_j^2/a_j^2<=1, and outside it define lambda
+by sum_j w_j^2/(a_j^2+lambda)=1. Consider the continuous potential
+  U(w)=(1/2) integral_(lambda(w))^infinity
+                  ds/sqrt(product_j(a_j^2+s)).         (7)
+It is constant inside and decreases as lambda increases outside.
+
+For clarity one can verify its source measure directly. Outside, put
+D_1=sum_j w_j^2/(a_j^2+lambda)^2. Implicit differentiation gives
+  |grad lambda|^2=4/D_1,
+  Delta lambda=(2/D_1) sum_j 1/(a_j^2+lambda).
+Together with the first two derivatives of(7), these give Delta U=0.
+At a surface point w=D n, the outward derivative is
+  partial_normal U=-1/[det(D)|D^-1 n|].
+The ellipsoid area element is det(D)|D^-1 n| dOmega(n). Thus the
+normal-derivative jump represents the source dOmega(n)/(4pi) under
+the kernel1/|w-Dn|, whose negative Laplacian is4pi times a point mass.
+The candidate(7) and that Newtonian potential have the same source,
+are continuous, and decay at infinity. Uniqueness gives
+  U(w)=E_n 1/|D n-w|.
+This is the classical conducting-ellipsoid potential; its confocal
+formula is also recorded in NIST DLMF19.33(ii),
+https://dlmf.nist.gov/19.33.ii . The source calculation above checks
+that the measure required here is uniform n on S2, not uniform area
+on the ellipsoid.
+
+The maximum of(7) is its interior value. For (rho,rho,sigma), substitute
+u=sqrt(sigma^2+s) to obtain
+  U(0)=integral_sigma^infinity du/(rho^2-sigma^2+u^2)
+      =A(rho,sigma).
+Writing sigma/rho=cos t,0<=t<=pi/2, gives
+A=t/(rho sin t)<=pi/(2rho). For sigma=0, use positive sigma tending
+to zero and Fatou's lemma for the nonnegative integrands. This proves
+the upper bound even when w lies in the limiting disk; no pointwise
+boundedness of the integrand is being assumed.
+
+3. Every outgoing pair supplies the two needed nonzero singular values
+The four outgoing links at x have six pairwise plaquettes. Fix one pair
+i,j. Write its holonomy as U_i V_ij U_j^-1, with V_ij the two exterior
+links joining their target vertices. Under(1), the common q_0 cancels
+by cyclicity of the trace. The contribution to the cosine coefficient b is
+  -Re(U_i V_ij U_j^-1)/2
+    -(1/2)Re(U_i n_i V_ij n_j U_j^-1).
+The bilinear term can be written n_i.T_ij n_j, where
+  T_ij n=(1/2)Im(V_ij n U_j^-1 U_i).                   (8)
+The two quaternion factors in this map are unit quaternions. As in
+AveragedStarResponse.txt, its imaginary3x3 block has singular values
+  1/2, 1/2, |ReH_ij|/2.                               (9)
+Indeed the full4x4 quaternion map is orthogonal, and the3x3 block times
+its transpose is I-vv^T; the remaining singular value is the absolute
+real part of the image of1. The factor1/2 gives(9).
+
+All other terms in b are either independent of n_i or linear in n_i.
+Consequently, conditional on the other axes,
+  b=b_0+n_i.v,  v=T_ij n_j+w,                         (10)
+where w is independent of n_i,n_j. Although b_0 can depend on n_j,
+it will not matter for a density upper bound. Conditional on v!=0,
+n_i.v is uniform on[-|v|,|v|], with density1/(2|v|).
+Apply(6) to T_ij and average n_j. Equations(9)-(10) give
+  density_b <=(1/2) A(1/2,|ReH_ij|/2)
+            = arccos(|ReH_ij|)/sqrt(1-(ReH_ij)^2)
+            <=pi/2.                                  (11)
+At |ReH_ij|=1 the middle expression is1. The exceptional set v=0
+has zero measure, since T_ij has rank at least2. This proves the
+claimed density bound for all configurations.
+
+One may improve the constant by choosing the best pair or using the
+external-staple coefficients from the previous note. That improvement
+is not needed for the global result. Even if every partial staple
+vanishes, the unit pairwise plaquette coupling in(8) remains present.
+Thus the former common degeneracy of the a_i causes no gap in(11).
+
+That degeneracy is a real Wilson possibility, not just a loose bound.
+For example on the periodic6^4 lattice put theta0=2pi/3 and
+  U_0=U_1=1,
+  U_2(x)=exp[k theta0(x_0-x_1)], U_3(x)=U_2(x)^-1.
+The01 and23 plaquettes are1, and the02,03,12,13 plaquettes have phases
+theta0,-theta0,-theta0,theta0. Every link force vanishes. Each outgoing
+external three-staple sum is proportional to1+exp(k theta0)+exp(-k theta0)=0.
+Nevertheless every pair coefficient still has the two singular values
+1/2 required above. No probability or low-eigenstate weight is claimed
+for this stationary field.
+
+4. An axis-averaged covariance estimate with the observable variance retained
+For fixed axes write Y=(cos theta,sin theta), r=sqrt(b^2+c^2), and
+kappa=beta r. In the radial/tangential frame the covariance of Y has
+eigenvalues R'(kappa) and R(kappa)/kappa, with R=I1/I0. The circle
+gap>=1 from CutRotationGap.txt implies
+  R'(kappa)<=R(kappa)/kappa<=min(1,1/kappa).             (12)
+At kappa=0 take the continuous limits1/2. Thus
+  beta ||Cov(Y)|| <=q_axes:=min(beta,1/r).              (13)
+
+Since r>=|b|, (11) and the layer-cake identity imply
+  E_axes q_axes <= integral_0^beta min(1,pi/s) ds
+                =L_beta.                             (14)
+No independence among b,c,F or the score is invoked here.
+
+For the exterior link e, discard the score contributions of plaquettes
+not meeting O_x; they are constant along the orbit and have zero
+covariance with F. The remaining vector score G=grad_e S_active has
+the form g_0+B Y. For any unit color vector h, its scalar function
+h.G is a sum of k_xe plaquette directional derivatives, each bounded
+in absolute value by1. Its cosine/sine amplitude is therefore<=k_xe.
+Taking the supremum over h gives ||B||_operator<=k_xe, so
+  ||Cov(G)||_operator<=k_xe^2 min(1,1/kappa).
+
+For a scalar F and a real vector G, covariance Cauchy--Schwarz in
+the direction of Cov(F,G) gives
+  ||Cov(F,G)||^2<=Var(F)||Cov(G)||_operator.             (15)
+This also holds in the complexified Hilbert space. There is no extra
+factor of three from summing color components.
+
+Exterior differentiation commutes with the outgoing curve. Hence
+  C_xe F=-beta E_axes Cov_circle(F,G).
+Define the nonnegative pointwise conditional-variance budget
+  V_x F(U)=E_axes[ P_axes |F|^2-|P_axes F|^2 ](U).
+Apply(13)-(15), the triangle inequality, and weighted Cauchy--Schwarz
+over the axes to obtain the POINTWISE statement
+  ||C_xe F(U)||^2
+    <=k_xe^2 beta (E_axes q_axes) V_x F(U)
+    <=k_xe^2 beta L_beta V_x F(U).                     (16)
+This step retains the actual conditional variance of the actual F.
+It does not substitute a supremum derivative or decouple F from the axes.
+
+5. Integration under the actual interacting Wilson measure
+For each fixed axes the curve is a product-Haar-preserving circle
+action, so its Gibbs conditional expectation is an L2(mu_beta)
+orthogonal projection. Its invariant subspace is the orbit-invariant
+functions. Therefore
+  E_mu[ P_axes |F|^2-|P_axes F|^2 ]
+     =||F||_mu^2-||P_axes F||_mu^2
+     =<F,(I-P_axes)F>_mu.
+Averaging the axes gives the exact identity
+  E_mu V_x F=<F,(I-Q_x)F>_mu.                          (17)
+The exterior is integrated with its TRUE Wilson marginal throughout.
+Integrating(16) proves(3). No product approximation to mu is involved.
+
+There are four incoming exterior links at x, each in three relevant
+plaquettes, and36 other exterior links, each in one. Thus
+  sum_(e outside O_x) k_xe^2=4*3^2+36=72.
+Sum(3) over e and x, and use the established GI form comparison
+  <F,K_star F><=(5/12)E_mu|dF|^2.
+This proves(4). For AF=lambda F, integration by parts gives
+E|dF|^2=lambda ||F||^2 and proves(5). No cutoff on spin-network degree
+or hypothesis about localization of F is needed.
+
+6. A stronger circle gap and a second integrated estimate
+There is also a gradient-energy bound with a LINEAR beta cost. Put
+  A0=2pi^2, J0=2+log(A0).
+Then for every exterior link e,
+  ||C_xe F||_mu^2 <=4pi J0 k_xe^2 beta E_mu|grad_(O_x) F|^2,
+and hence
+  sum_x,e ||C_xe F||_mu^2 <=288pi J0 beta E_mu|dF|^2.  (18)
+This second estimate does not contain a supremum derivative either.
+The numerical constant is coarse; the conditional-variance estimate
+(3) can be substantially better. Neither supplies a mass gap.
+
+First prove the circle Poincare constant bound
+  C_P(kappa)<=min(1,A0/kappa),                         (19)
+with the right interpretation at kappa=0. The first bound is the
+previous circle gap theorem. For the second, write p(t)=exp(kappa cos t)
+on0<t<pi. The weighted Dirichlet-at-zero Hardy inequality gives
+  integral_0^pi |f|^2 p <=4B integral_0^pi |f'|^2 p,
+  B=sup_(0<x<pi) [integral_x^pi p(u)du]
+                         [integral_0^x dv/p(v)],      (20)
+for f(0)=0. Here is a proof of its constant. Set R(x)=integral_0^x1/p
+and P(x)=integral_x^pi p. Weighted Cauchy--Schwarz gives
+  |f(x)|^2<=2sqrt(R(x)) integral_0^x |f'|^2 p sqrt(R).
+Integration by parts and P(x)<=B/R(x) imply
+  integral_t^pi p(x)sqrt(R(x))dx<=2B/sqrt(R(t)).
+Fubini then gives(20). Smooth approximation handles the endpoint0.
+
+For0<=v<=u<=pi, the elementary sine bound gives
+  cos v-cos u >=(2/pi^2)(u-v)min(u+v,2pi-u-v).
+Split the double integral defining B at u+v=pi. With h=2kappa/pi^2,
+the first region is bounded by
+  I(h,x)=[integral_x^infinity exp(-h u^2)du]
+                         [integral_0^x exp(h v^2)dv].
+The other region, after reflecting u,v about pi, is bounded by
+I(h,pi-x). For x>0, the Gaussian tail bound and elementary upper
+bound for the second integral give
+  I(h,x)<= [exp(-h x^2)/(2h x)] [x exp(h x^2)]=1/(2h).
+Thus B<=1/h=pi^2/(2kappa), and4B<=A0/kappa.
+Apply this to F-F(0) on both halves of the circle and use
+Var(F)<=E|F-F(0)|^2. Rotation to the density's mode proves(19).
+
+For each axes, combine(19) with the vector-score variance bound to get
+  beta^2 ||Cov_circle(F,G)||^2
+      <=k_xe^2 beta^2 h(beta r) P_axes |partial_theta F|^2,
+  h(u)=min(1,A0/u) min(1,1/u), h(0)=1.                (21)
+This h is decreasing and integrable on0< u<infinity, with
+  integral_0^infinity h(u)du
+     =integral_0^1 1du+integral_1^A0 du/u
+                            +integral_A0^infinity A0 du/u^2
+     =J0.                                            (22)
+
+The amplitude r=sqrt(b^2+c^2) is INVARIANT along its fixed-axis circle:
+moving the base point just rotates the cosine/sine coefficients. Thus
+the weight beta^2 h(beta r) commutes with P_axes. Jensen, integration
+under mu_beta, and orthogonal conditional expectation yield
+  ||C_xe F||_mu^2
+     <=k_xe^2 E_mu E_axes[beta^2 h(beta r)
+                                      |partial_theta F|^2].
+This is where the actual conditional law removes the projection from
+the derivative energy; no state-dependent weight is decoupled by fiat.
+The theta-speed of the four outgoing links is at most2, so
+|partial_theta F|^2<=4|grad_(O_x)F|^2 pointwise. Finally (11),(22) give
+  E_axes beta^2 h(beta r)
+      <=(pi/2) integral_R beta^2 h(beta|b|)db=pi beta J0.
+These statements prove the first inequality in(18). The outgoing
+blocks partition the link set, and sum_e k_xe^2=72, giving its sum.
+
+7. What this does and does not establish
+The coefficient domain is now ALL configurations. The response is
+controlled in actual L2(mu_beta), replacing the earlier supremum norm.
+The conditional-variance factor is O(beta log beta); the second
+gradient-energy bound has an O(beta) factor, with a larger constant.
+Both improve the elementary O(beta^2) estimate asymptotically. These
+are analytical, volume-uniform statements.
+
+They do not imply a positive global star-update gap. The right side
+of(3) is itself a conditional-variance budget. A state can have a small
+such budget and a small response simultaneously; no contradiction has
+been proved. Nor is beta L_beta small enough to declare a Dobrushin
+contraction by summing local bounds. In particular (5) is an UPPER
+bound on a low eigenstate's response, not a lower bound on its energy.
+
+The still-missing input is an estimate of total centered variance by
+the sum of these conditional variances, at the required continuum
+scaling. In the existing conditional physical bridge this means
+gamma_star,a>=15 beta_a sinh(a m_*)^2 uniformly in the required volumes.
+No such inequality, physical mass-gap proof, or Lean verification is
+claimed. The granted physical construction remains granted.
+
+Verification: scripts/probe_yang_mills_integrated_star_response.py
+checks the reciprocal-distance lemma against independent sphere
+quadrature, the Wilson pair coefficients and their singular values,
+the exact exterior score/conditional response, vector covariance
+inequalities with general smooth observables, and conditional-variance
+identities. Full Haar uniformity and Wilson L2 integration follow from
+the proofs above, not from finitely sampled axes or configurations.
+The Hardy bound, its circle Poincare consequence, and the integrable
+weight in(22) are also checked independently.
+
+Follow-up: NeighboringUpdateBounds.txt converts the response estimate
+into an actual update anticommutator bound. Its present constants do
+not close at large beta. A separate actual Wilson conditional-limit
+calculation rules out the simplest uniform pairwise domination test
+for full outgoing heat baths, even using GI quadratic witnesses.

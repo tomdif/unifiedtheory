@@ -1,0 +1,169 @@
+Removing straight Wilson-line fluctuations from the physical box test
+19 November 2026
+
+The low local Rayleigh quotient in AnOpenWilsonLineBelowTheReflectedBoxThreshold.txt
+comes from long straight rows between two pinned endpoints. At a fixed
+positive physical box side, a candidate slow GLOBAL refresh mode has
+exponentially little of its Dirichlet energy in the gradients of these
+very rows. This comparison permits an explicit change to the box test.
+
+1. The subspace to omit, including incomplete rows
+
+Use even tori with the actual four-dimensional homogeneous Wilson law,
+single-link conditional projections h_i=I-E_i, H=sum h_i and box
+weights w_(v,i). Given a link i in box v, take its own axial row of
+length L through the box. Exclude i. Distinct links on this line share
+no elementary face. Moreover the entire line is in one global
+proper color: color an edge by its direction and the parity of the
+sum of its three transverse coordinates (eight colors on even tori).
+Conditional projections for these links commute and tensorize under
+the actual Gibbs law given their complement.
+
+Partition the two row pieces on either side of i into full consecutive
+segments of length ell=ceil(K_theta(1+b)), discarding short remainders.
+There are J>=L/ell-3 segments. Here 0<theta<=1 is fixed. In a
+conditional fiber given every edge off the selected segments, let
+R_t be the orthogonal projection onto the following space on segment t:
+functions of its ordered holonomy alone with mean zero under group
+Haar. Use the TRUE conditional L² metric to take this projection.
+The two probability measures need not coincide. Their densities on
+the holonomy are positive and continuous at each finite regulator,
+so the specified subspace is closed. R_t is tensored with identity
+on the other segments, and the different R_t commute. Define R_(v,i)
+to project onto sum_t R_t >= ceil(theta J) by spectral calculus.
+Use the zero projection when J=0. The projections are measurable
+in the exterior, e.g. by conditional regression on the holonomy
+followed by projection perpendicular to the Haar-mean functional.
+They respect gauge transformations, which act by left and right
+multiplication on segment holonomies. Properly transformed projections
+apply on reflected boxes too.
+
+For H psi=lambda psi, ||psi||=1, 0<lambda<=1, one has
+
+ sum_(v,i) w_(v,i) || R_(v,i) h_i psi ||²
+              <= C_theta exp[-c_theta L/(1+b)] S1 lambda.            (1)
+
+The bound also holds along sequences of approximate eigenvectors
+at fixed finite volume in the sense of a vanishing additive residual.
+It is relative to the actual total Dirichlet energy. Within each
+vector component in (1), the occupied segments may carry any
+square-integrable function of the product and any representation.
+The other segments may have arbitrary dependence on their links.
+
+2. Uniform noise bound for the entire segment product
+
+Use u>0 from section 2 of CurvatureOfPinnedWilsonBoxesUnderSlowRefreshModes.txt.
+On one segment let X_t=sum_(i in t) h_i. On its conditional fiber,
+the original individual links have independent translated central
+tilted Haar laws, each of concentration <=6b. For the full
+Haar-centered segment-product subspace,
+
+                    ||exp(-u X_t) R_t||² <= C exp[-c ell/(1+b)].     (2)
+
+Indeed exp(-2u X_t) is the mean of E_I=product_(j in I) E_j over
+a random mask which includes each link with probability 1-exp(-2u).
+On a product reading g with integral zero under group Haar,
+<g,E_I g>=||E_I g||². Given the other links, after k=|I| integrations
+the product has density p relative to Haar within C exp(-c k/(1+b))
+of 1 in sup norm when k>=C_0(1+b). This is the original one-link
+Fourier convolution bound in section 5 of the cited note and is
+uniform in the other link values. Consequently
+
+    |E_I g|² <= [int (p-1)^2/p dHaar] E_I |g|²
+
+when the density error is <=1/2. For the remaining k just use the
+projection contraction in L², enlarging C in the integrated bound.
+A binomial average now proves (2), since
+E exp(-c|I|/(1+b))<=(exp(-c'/(1+b)))^ell. All coefficients in the
+other variables are permitted by freezing the complementary fibers.
+This is an L² estimate relative to the norm of the reading itself.
+
+Set s0=C exp[-c ell/(1+b)] and choose K_theta so that
+2 s0^theta<=exp(-1). Write R_(v,i) as a sum of orthogonal pattern
+projections over choices of the occupied segments. On a pattern S,
+the squared norm of exp(-u sum_t X_t) restricted to that pattern is
+at most s0^|S| by the tensor product, since the unrestricted factor
+is a contraction. For a sum of pattern vectors apply the triangle
+inequality followed by Cauchy-Schwarz across patterns. There are
+at most 2^J of them. It follows that
+
+           ||R_(v,i) exp(-u sum_t X_t)||² <= exp(-J).                (3)
+
+For each (v,i) use (3) on exp(u sum_t X_t) h_i psi, and bound its
+squared norm by that for exp(u X_color) h_i psi by commutativity.
+Equation (3) of CurvatureOfPinnedWilsonBoxesUnderSlowRefreshModes.txt
+pays this exponentially weighted norm at cost 7 lambda after summing
+over links of the global torus. Partition the offsets by direction
+and colors and sum their weights as in that note. This proves (1).
+
+3. A local estimate that would now suffice
+
+Write D_v f=(sqrt(w_(v,i)) h_i f)_i, H_v=D_v* D_v, and let R_v
+act componentwise as R_(v,i). These are the same operators whether
+viewed on the full law or on a fiber with the exterior pins fixed.
+Suppose the following finite-box form is proved on the tested pins:
+
+           ||H_v f||² >= delta ||(I-R_v) D_v f||².                   (4)
+
+It is enough to test all interior-gauge-invariant f when the physical
+comparison is made in the global gauge-invariant subspace. Formula
+(4) is a local matrix/form inequality; a lower bound on the compression
+of H_v to an arbitrarily selected scalar subspace does not imply it.
+
+The translated-square proof now uses sum_v ||D_v psi||²=S1 lambda
+and (1). On the 16 reflected schedules the same bounds apply, yielding
+the reflected global auxiliary gap comparison with effective input
+
+                [1-C_theta exp(-c_theta L/(1+b))] delta              (5)
+
+for positive spectrum <=1; cap the resulting lower bound at 1.
+The independent removal of curvature-bad pins in the cited note
+subtracts at most their energy fraction inside the same brackets.
+At a fixed physical side and b=O(log(1/a)), the errors in (5) are
+smaller than every power of a. The required leading threshold for
+L² delta remains 5/4, followed by the physical color/transfer
+comparison in FiniteWilsonBoxTestAtFixedPhysicalSide.txt.
+
+For the explicit weighted open-row trial F of the obstruction note,
+every nonzero component h_i F is in R_(v,i) (when J>=1), since
+each remaining segment enters linearly through a single fundamental
+holonomy, of Haar mean zero. In E_i F the conditional mean of the
+i-th link uses six staples which contain no other link on its own
+row; replacing that link leaves the same property on every segment.
+The same conclusion holds for linear combinations of such rows in
+all directions with arbitrary coefficients given the frozen pins.
+Thus (4) has zero right side on the exhibited trial. This shows
+how (4) avoids charging the known row fluctuations. A Rayleigh trial
+need not be an eigenvector; whether other low eigenvectors satisfy
+(4) with the required coefficient is still unresolved. The calculation
+does not prove the homogeneous continuum gap.
+
+In particular J=0 on L<=b^(1/100) for large b. The modified test
+retains the mesoscopic obstruction at those same sizes. Its
+row-removal assertion applies when the rows are long in units of b,
+including a fixed physical side. The available results span these
+two regimes without claiming an interpolation of their gaps.
+
+4. A second choice allowing arbitrary mixtures on individual links
+
+A different removable subspace consists of functions which, in
+each of m specified links of the one-color row, have Haar degrees
+in 1,...,D and arbitrary joint coefficients on all the remaining
+links. There is no requirement that they depend on the row only
+through products. On a conditional one-link fiber of concentration
+<=6b, the squared norm of the mean functional restricted to this
+space is <=1-eta_D(6b), by (4) of
+OneTickWilsonHeatForPrescribedLinkRepresentations.txt. Let R project
+onto that fiber subspace in the true norm. Since exp(-2u h_j) equals
+exp(-2u)I+(1-exp(-2u))E_j, its compression to R has norm at most
+1-(1-exp(-2u))eta_D(6b). Tensorization gives a squared smoothing norm
+<=exp[-m(1-exp(-2u))eta_D(6b)]. Use its adjoint on h_i psi, paying
+the exponential color-energy sum as before. Thus (4)-(5) also work
+with THIS choice of R_(v,i) and an error C exp[-c m eta_D(6b)].
+For m comparable to 1/a, b comparable to log(1/a), and
+D<=alpha b for sufficiently small fixed alpha, the error is smaller
+than any power of a. This permits local mixtures of increasing
+representation degree throughout a physical row. It does require
+positive Haar degree on each specified link. The claims are for either
+choice of removable subspace separately; the angle between sums of
+different nonorthogonal projections has not been bounded.

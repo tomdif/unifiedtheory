@@ -1,0 +1,254 @@
+REDUCIBLE CONSTANT-FLUX CATALOG: EXACT RAYLEIGH CERTIFICATES AND LOW-STATE CONTROL
+2026-11-15. Fixed periodic4^4 SU(2) Wilson lattice. Physical mass gap UNPROVED.
+
+FOLLOW-UP: LowMorseIndexConfinement.txt generalizes the two-direction
+argument to arbitrary irreducible fields and reduces low-state weight
+to critical fields with at most one negative Hessian direction.
+IrreducibleCriticalSector.txt proves that irreducible small-curvature
+critical fields exist on8^4 and on all sufficiently large even lattices;
+reducibility cannot be silently assumed beyond the catalog's scope.
+
+Status and conventions
+This note completes the small-curvature reducible flux catalog at this
+fixed lattice size. It does not classify irreducible critical fields or
+prove a global auxiliary gap. No joint volume/cutoff bound is obtained.
+The finite certificates use exact integer algebra and outward integer
+intervals; the geometric and eigenform arguments below are analytical,
+not Lean formalized. Numerical eigensolvers only propose witnesses.
+
+Use S=sum_p(1-Re U_p), unit-radius SU(2) links, and product Haar metric.
+There are256 sites,1024 links,1536 plaquettes. Each nontrivial small-
+curvature reducible stationary field has, after a site gauge change,
+constant signed plaquette angles theta_mu,nu=pi m_mu,nu/8, with each
+m_mu,nu in{-2,-1,0,1,2}. Four continuous Abelian torons remain.
+This is the classification in ReducibleSmallCurvatureClassification.txt.
+The order of the six flux coordinates is01,02,03,12,13,23.
+
+1. Exact finite symmetry reduction
+Signed coordinate permutations act by
+ m'_ij=s_i s_j M_(p_i,p_j), where M is the antisymmetric flux matrix.
+The Weyl conjugation also sends every m and every toron to its negative.
+These operations preserve the full Wilson action and the product metric;
+reflected links are inverted. Translations of the representative can
+shift torons, which is harmless because their full range is retained.
+
+Explicit integer orbit enumeration partitions all5^6=15625 labels into
+105 classes. An independent Burnside calculation gives the same number.
+For each of the24*16*2=768 signed-permutation/Weyl transformations, its
+action on the six coordinates is a signed permutation. A coordinate
+cycle has five fixed choices when its product sign is positive and only
+the zero choice when negative. Summing5^(number of positive cycles)
+and dividing by768 gives105. Nonfaithfulness of the action does not
+affect Burnside's formula. These are symmetry classes, not a claim that
+different classes cannot have further gauge identifications.
+
+2. The full charged Hessian, with no discarded plaquettes
+Write every Abelian link as exp(k A_e). Identify charged left variations
+h_e^1 i+h_e^2 j with w_e=h_e^1+i h_e^2. For a face(a,b,c,d), whose ordered
+word is U_a U_b U_c^-1 U_d^-1, set
+ theta=A_a+A_b-A_c-A_d,
+ t=(1, exp(2i A_a), -exp(2i(A_a+A_b-A_c)), -exp(2i theta)),
+ b_j=t_j w_(e_j).
+Direct differentiation of the ORIGINAL word gives
+ Hess S_p(w,w)=cos(theta)|sum_j b_j|^2
+                     +2sin(theta)sum_(j<k) Im(conj(b_j)b_k).       (1)
+Equivalently, its Hermitian coefficient between insertions j<k is
+exp(-i theta), and its diagonal coefficient is cos(theta).
+All six planes and all1536 faces are summed. The neutral block is the
+ordinary curl form with positive weights cos(theta)>=1/sqrt(2).
+Charged-neutral mixed terms vanish by the global U(1) stabilizer.
+
+At a stationary field the charged gauge map D has rows
+ (D phi)_e=phi_x-exp(2i A_e)phi_(x+mu),
+and H D=0 exactly. The exploratory spectra used H+D D*, whose negative
+spectrum equals that of H. The certificates below instead evaluate H
+itself on explicit vectors; they need no gauge-fixing operator.
+
+Independent quaternion second jets check(1) for10 full Wilson fields
+at side lengths4 and5, including general fluxes and arbitrary torons.
+These floating-point checks support the implementation; the certificates
+are not inferred from their tolerances or from sampled eigenvalues.
+
+3. Removing toron dependence by support
+First use charged variations supported on links with source
+ x in{0,1,2}^4; there are324 complex coordinates. At torons alpha, transport
+a witness from alpha=0 by
+             w_e(alpha)=exp(-2i alpha.x) w_e(0).                 (2)
+Any plaquette with at least two supported insertions has source coordinates
+all<=2 and crosses no periodic seam. All its insertions acquire the same
+phase in(2), which cancels from(1). If a plaquette crosses a seam, at most
+one insertion is supported; its norm is likewise unchanged. Therefore
+its FULL Rayleigh quotient is exactly independent of all four torons.
+
+For98 symmetry classes, integer vectors on this support certify
+             <w,Hw>/||w||^2 <= -1/32                           (3)
+at zero torons, and hence for all torons. They cover15416 flux labels.
+The saved data give the individual, often stronger margins. Gauge copies
+and the entire signed-permutation/Weyl orbit inherit the same bound.
+
+4. Four remaining classes: one or two periodic directions
+The cut support does not give a strictly negative witness for seven
+classes. Three were already treated: zero flux, one-plane unit flux,
+and two perpendicular unit fluxes. The four others are
+ flux representative                  periodic axes   labels
+ (-1,-1,-1,-1, 1,-1)                   0                 16
+ (-1,-1, 0, 0,-1, 0)                   0                 96
+ (-1,-1, 0, 0,-1, 1)                   0,1               24
+ (-1,-1, 0, 0, 0, 0)                   0,1               48.
+
+Allow source coordinates0,1,2,3 in the listed periodic axes, while keeping
+0,1,2 in every other axis. Formula(2), now relative to a chosen toron
+center, removes every unlisted toron exactly. Dependence on a retained
+toron difference delta_alpha_j occurs only through
+                       z_j=exp(8i delta_alpha_j).
+For a plaquette rooted at x in plane mu,nu, its four seam exponents are
+ 0, 1_(x_mu=3)e_mu, 1_(x_nu=3)e_nu, 0,
+restricted to the retained axes. Thus the Rayleigh numerator is a finite
+Laurent polynomial whose frequencies k have |k|_1<=2. No Fourier tail
+is omitted.
+
+Choose a grid G, a power of two, with centers alpha_j=pi n_j/(4G).
+Every retained toron is within pi/(8G) of a center modulo pi/4, so the
+phases delta_phi_j=8 delta_alpha_j satisfy |delta_phi_j|<=pi/G.
+Integer vector components and these centers make every Laurent coefficient
+an integer polynomial in zeta_(4G)=exp(2pi i/(4G)). Opposite frequencies
+have exactly conjugate coefficients, checked as integer polynomials.
+
+For a pair C_k exp(i k.delta_phi)+conj(C_k)exp(-i k.delta_phi), the increase
+above its center value is at most
+ 2|Re C_k|[1-cos(|k|_1 pi/G)]+2|Im C_k|sin(|k|_1 pi/G).          (4)
+Here |k|_1 pi/G<=pi/2. Summing(4) gives a certified upper bound throughout
+each CLOSED cell, including its boundary. Square-root interval formulas
+evaluate all cyclotomic coefficients and the trigonometric constants.
+This covers continuous torons; checking just the centers would not.
+
+The successful certificates use G=8,8,16,8 respectively:8,8,256,64 cells.
+The first two classes have margin1/16, the third has margin1/32, and the
+fourth has margin1/64. A conservative common bound of1/128 is used below,
+with that comparison explicitly verified.
+The G=8 attempt for the third class was inconclusive in11 of64 cells;
+refining to G=16 is part of the certificate, not a weakened acceptance rule.
+
+5. What is exact in the certificates
+Each proposed witness is rounded to real and imaginary integers divided
+by10^6. The integers themselves, not the original eigenvector, are used
+in every certified calculation. A common denominator cancels from the
+Rayleigh quotient. For the cut witnesses, P(zeta16) is the exact value
+of2 times the unnormalized integer-vector Hessian quadratic form.
+For the seam witnesses, the same quantity is stored as a Laurent
+polynomial with cyclotomic coefficients. Its denominator is2 times the
+integer squared norm, which is computed with Python integers.
+
+Every outward interval endpoint is an integer at scale10^40. Multiplication,
+division by positive intervals, and square roots use directed integer
+rounding. Powers of the positive-quadrant roots supply all phases.
+Acceptance checks that the interval UPPER endpoint, including the full
+cell error(4), is <= -2*(integer norm squared)*(claimed margin).
+The --verify-only modes reconstruct the polynomials from the stored
+integer vectors and original plaquette data, verify signs, check complete
+cell coverage, and do not call an eigensolver.
+
+The four seam classes cover184 more labels. Thus these new certificates
+cover102 classes and15600 labels. Together with the perpendicular-unit
+class, previously proved to have negative eigenvalues below-9/100, all
+103 classes other than flat and one-plane unit flux have a uniform
+negative charged eigenvalue <=-c, where c=1/128 is sufficient. In total
+these uniformly unstable classes cover15612 labels. The one-plane unit
+class CAN be stable for some torons and is not asserted to satisfy this
+negative-eigenvalue conclusion.
+
+6. A paired-negative-direction lemma for actual one-forms
+At any field p in those103 compact gauge-saturated flux families, let-a
+be the lowest full real Hessian eigenvalue. Then a>=c. Neutral curvature
+is nonnegative, so a minimizing eigenvector is charged. Complex linearity
+supplies two REAL orthonormal eigenvectors E1,E2 of the same eigenvalue-a.
+This uses the true lowest eigenvalue, not the Rayleigh witness as an
+assumed eigenvector. In particular Hess S(p)>=-a I.
+
+Extend E1,E2 with constant coefficients in the product left-invariant
+frame. They stay orthonormal, have zero Haar divergence, and satisfy
+nabla_(Ej)Ej=0. The full Hessian in that frame changes by at most96d in
+operator norm within product distance d of p, by telescoping the four
+link factors in each second derivative and summing the six incident faces.
+Consequently, on a radius R=c/576 ball,
+ Hess S>=-(a+96R)I,  Hess S(Ej,Ej)<=-a+96R.
+
+For the weighted one-form Hodge form Q1, conjugate by exp(-beta S/2)
+and reverse the two orthonormal derivative factors
+ Q_E=nabla_E+(beta/2)ES.
+Their exact commutators contribute -beta Hess S(Ej,Ej). Ricci curvature
+is2. All remaining derivative squares stay nonnegative. Hence
+ Q1(eta)>=[2+beta(a-288R)]||eta||^2
+          >=[2+(c/2)beta]||eta||^2.                            (5)
+This is a bound for ALL one-forms supported in the ball. No horizontal
+projection, smooth choice of eigenvectors over a family, or differentiable
+gauge slice is used.
+
+Let M_s be the union of the103 families including all gauges and torons.
+It is compact. Cover it by J balls of radius R/8, use bumps1 on R/2,
+supported in R with derivative<=4/R, and square-normalize the partition.
+On the R/4 tube the complete IMS cost is at most C_cover=16J/R^2.
+For beta>=4 C_cover/c, equation(5) yields
+             Q1(eta)>=[2+(c/4)beta]||eta||^2                  (6)
+for forms supported in that tube. J and the resulting beta threshold
+are finite but uncomputed; they are not claimed volume-uniform.
+
+For an exact one-form eigenstate H1 omega=lambda omega, lambda<=2, define
+nu_omega=|omega|^2 mu_beta/||omega||^2. The exact common-cutoff identity
+ Q1(f omega)=lambda||f omega||^2+integral |df|^2|omega|^2
+and(6) imply M(s)<=4/(c beta h^2) M(s+h), where M(s)=nu{dist(M_s)<=s}.
+With h=sqrt(8/(c beta)), iterate from R/16 to at most R/8 to obtain
+ nu_omega{dist(M_s)<=R/16}
+       <=2^(-floor[R sqrt(c beta)/(16 sqrt(8))]).               (7)
+This controls the ACTUAL eigenform weight, not just the Wilson probability
+of an atypical background. It requires no gauge invariance of omega.
+
+7. All near-reducible small-curvature fields for very slow scalar states
+Now let F be an exact gauge-invariant scalar eigenfunction A_beta F=lambda F,
+with0<lambda<=exp(-sqrt(beta)), and omega=dF. The flat-sector estimate in
+FlatSectorLowStateExclusion.txt, the full one-plane unit-flux estimate in
+FluxFamilyLowStateExclusion.txt, and(7) give a fixed open neighborhood O
+of the ENTIRE constant-flux catalog M_flux such that, for large beta,
+                    nu_dF(O)<=C beta^(-1/12)(log beta)^(1/3).   (8)
+The polynomial rate comes from the unit-flux stable/soft toron analysis;
+the flat and uniformly unstable contributions decay faster. All finite
+unions and thresholds are paid. The constants are fixed-volume constants.
+
+Choose r>0 with {dist(M_flux)<=r} contained in O, and fix delta0<pi/3.
+Let Red be the closed set of fields with a covariantly constant unit
+color section. For
+ 0<epsilon<=min[(pi/3-delta0)/4, r/50],
+the earlier quantitative reducible classification gives
+ dist(U,M_flux)<=||grad S(U)||+25 dist(U,Red).
+The exact low-state force moment therefore bounds the part of
+ {max plaquette angle<=delta0, dist(U,Red)<=epsilon}
+outside the r-tube by
+                2exp[-beta(r-25epsilon)^2/196608]
+                 <=2exp[-beta r^2/786432].                     (9)
+Combining(8)-(9) excludes a fixed fraction of gradient weight from ALL
+near-reducible small-curvature fields in this very-low-eigenvalue regime.
+
+8. Remaining obstruction and reproducibility
+Neither(7) nor(8) is a global auxiliary spectral lower bound. Low-state
+weight could still sit near irreducible, inhomogeneous critical fields,
+or outside the stated small-curvature region. The constants here do not
+control growing volumes or a continuum limit. The auxiliary diffusion
+operator A_beta is not the physical imaginary-time Hamiltonian. The
+desired physical exponential correlation bound remains UNPROVED.
+
+Files:
+ scripts/probe_yang_mills_flux_catalog.py
+ scripts/probe_yang_mills_flux_cut_certificate.py
+ scripts/probe_yang_mills_flux_seam_certificate.py
+ tmp/ym-flux-catalog-diagnostic.json
+ tmp/ym-flux-cut-certificate.json
+ tmp/ym-flux-seam-{0,1,2,3}-certificate.json.
+Run the cut checker with --verify-only and each seam checker with
+--case n --verify-only. The catalog script also independently checks
+the105-class orbit count by Burnside's formula.
+
+Context: holonomy-dependent stability of constant Abelian fields is
+discussed in Ilgenfritz, Muller-Preussker, Martemyanov and van Baal,
+hep-lat/0402020,
+https://arxiv.org/abs/hep-lat/0402020 . That paper is background, not the
+source of the exact finite-lattice certificates or estimates(3)-(9).

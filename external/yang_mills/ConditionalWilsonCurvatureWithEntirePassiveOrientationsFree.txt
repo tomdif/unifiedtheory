@@ -1,0 +1,159 @@
+Negative Wilson curvature after integrating entire link orientations
+19 November 2026
+
+1. The coherent pin and the conditional law
+
+Use the ball window, positive round-S3 link generator and full
+four-dimensional Wilson action b S of BallWindowWilsonCoercivityAndTheCurvatureShearDirection.txt.
+Write V=n^4 on the periodic equal-sided torus, 5R<=n<=6R, R/b tending
+to infinity. Fix U1=exp(s i), U2=exp(s j) everywhere, where i,j are
+orthogonal unit imaginary quaternions and s=(K+o(1)) b^(-1/4).
+K will be a sufficiently large FIXED constant. One may choose
+sin(ns)cos(ns) nonzero at every cutoff. In the first version fix U4=I
+and leave EVERY axis-3 link free. There is a second version in which
+EVERY link of orientations 3 and 4 is free, including the full 34
+Wilson action. In particular all temporal gauge links are then integrated.
+All 12 prices are exactly 2 sin^4(s)=O_K(1/b), on the thermal single-face
+scale. The equality and common orientation of the retained links across
+the entire torus are strong exterior conditions. Thermal-scale price
+does not establish any probability lower bound for these pins.
+
+Let A be the retained directions, respectively {1,2,4} or {1,2};
+d=|A| and m=(4-d)V is the number of passive links. Write q_x^nu
+for the passive link at root x in direction nu. For each mu in A
+the original mixed-face price equals
+
+ 1-Re[U_mu q_(x+mu)^nu U_mu^(-1) (q_x^nu)^(-1)]
+       = (1/2)|Ad(U_mu) q_(x+mu)^nu - q_x^nu|^2.                 (1)
+
+Ad here means conjugation of the quaternion, fixing its real part.
+Let E be the sum of (1) and all free-free face prices (the 34 faces
+in the second version). These are all terms in the conditional
+Wilson density, proportional to exp(-b E) product Haar. For d=3
+this factorizes by the axis-3 root coordinate into n twisted
+three-dimensional O(4) systems. For d=2 it does not factorize.
+
+Write Z(c)=int exp(-c E) at the SAME fixed retained links. Restricting
+all passive links to a radius-b^(-1/2) cap around I costs at most
+exp(C V) b^(3m/2) in inverse mass, and every face then has price
+at most C/b, uniformly in the retained angles. For an upper bound
+on Z(b/2) drop the nonnegative free-free prices. For each passive
+orientation and fixed complementary root coordinates retain just
+one spanning tree of mixed bonds on the n^d sites. Each leaf
+integration costs z_(b/2)=int exp[-(b/2)(1-Re q)]dq<=C b^(-3/2),
+independently of its neighbor, by Haar invariance. Altogether the
+number of lost root integrations is (4-d)n^(4-d). Hence
+
+ log E_pin exp[(b/2) E]=log[Z(b/2)/Z(b)]
+        <=C V+C n^(4-d) log b <= C' V.
+ E_pin E<=C V/b,       Pr_pin(E>C0 V/b)<=exp(-cV).               (2)
+
+Jensen proves the mean, and exponential Markov proves the tail for
+large absolute C0. The proof uses neither a Gaussian spin approximation
+nor independence across the actual 34 faces.
+
+2. Control of passive imaginary components
+
+On each retained d-dimensional layer and for each imaginary color array
+h define (D h)_(x,mu)=h_x-Ad(U_mu) h_(x+mu). The constant-coefficient
+Fourier symbol satisfies
+
+        D(k)^*D(k) >= c [s^2+sum_mu 4sin^2(k_mu/2)] I_3.          (3)
+
+Here c is absolute for small s. Far from |k|=O(s), the stacked symbol
+is an O(s) perturbation of the ordinary gradient symbol. At bounded
+k/s, a limiting common null vector after division by s would be a
+simultaneous complex eigenvector of ad_i and ad_j. Their commutator
+would force it onto the third axis, which ad_i does not preserve.
+Compactness gives (3), including the zero Fourier mode, uniformly in n.
+Apply (3) to h=Im q^nu and sum over layers and orientations in (1).
+The real components and the untouched 34 faces contribute nonnegatively:
+
+       sum_(x,nu passive) |Im q_x^nu|^2 <= C E/s^2.               (4)
+
+3. Both opposite passive links in an actual moving face
+
+Use the same current j1=i, j2=-j as in the companion ball note,
+zero elsewhere. At an active/passive face with mu=1 or 2, write
+Q=q_(x+mu)^nu and Q'=q_x^nu, V_mu=U_mu. The two opposite active
+angles vary about the common unit axis J_mu=i or j. Let their SIGNED
+radii be a,c (both w for mu=1, both -w for mu=2, evaluated at their
+respective midpoints). By cyclicity, the price along the product
+geodesic is 1-Re[exp(t a J_mu) V_mu Q exp(-t c J_mu) V_mu^(-1)
+(Q')^(-1)]. Its second derivative at zero is exactly
+
+ (a-c)^2 Re[V_mu Q V_mu^(-1) (Q')^(-1)]
+  +4 a c (Ad(V_mu)(Im Q)_perp).(Im Q')_perp,                    (5)
+
+where perp is the plane perpendicular to J_mu. Indeed
+Q+J_mu Q J_mu=2(Im Q)_perp. Thus the excess over its value at
+Q=Q'=I is <=2|ac|(|Im Q|^2+|Im Q'|^2), including opposite center
+signs. Faces with only passive links have zero second variation.
+Each passive link appears in only a bounded number of these faces.
+
+Let T=sum_e w_e|j_e|^2, comparable with R^4 and hence V on these tori.
+Write H0 for Hess S(wj,wj) with passive links I. The exact 12-face
+formula (3) of the companion ball note gives
+
+ b H0/T = -(2+o(1)) b sin^2(s) + O(b/R^2).
+
+In particular the coefficient tends to -2, since the normalized sum
+of active squared weights tends to 1/2. All weights are bounded by 2.
+Combining (2),(4),(5) gives the following upper bound both in conditional
+mean and outside a conditional event of probability <=exp(-cV):
+
+ b Hess S(wj,wj)/T
+    <= -(2+o(1))K^2 sqrt(b) + C sqrt(b)/K^2 + O(b/R^2).          (6)
+
+For the mean use Jensen's bound for E directly, without conditioning
+on the good event. The constants in the positive error do not depend
+on K. This use of the thermal-size background angles differs from
+taking s of order b^(-1/2): (4) alone does not pay the competing
+positive term at that smaller angle.
+
+4. One test independent of all passive links
+
+Use the normal orbit construction in section 4 of the companion note,
+but perform it on the retained product space only, with gradient j.
+The constant retained pin has n^(4-d) connected layers. Each has only
+the global center in its stabilizer (the two nonparallel winding axes
+are noncentral), acting trivially on this product. The given current
+is ordinarily horizontal: incoming and outgoing contributions cancel
+at every site because j_mu commutes with U_mu. Pairing the normal
+coordinate to the orbit with j gives a smooth invariant scalar test
+with horizontal-horizontal Hessian zero and full squared unweighted
+Hessian bounded by 16 Tr[(D_ret^*D_ret)^(-1)], as in (5) of that note.
+Pull it back independently of the passive variables. Its full gradient
+and Hessian at this retained pin are now the same for EVERY passive
+filling, and all Hessian entries involving passive directions are zero.
+Spatial translations can be averaged; swapping axes 1,2 while reversing
+axis 3 preserves the retained product and changes the sign of j after
+gauge conjugation. The center shifts in passive directions act trivially;
+the other shifted orbits are separated by nonzero winding traces, so
+one may impose global center neutrality as in the companion proof.
+
+For d=3, (3) bounds this trace by C(V+n/s^2), as the three-dimensional
+sum of 1/r(k)^2 over nonzero modes is O(n^3) per layer. For d=2 it
+gives C[V(1+log(2/s))+n^2/s^2]. Indeed the dimension-two radial sum
+at nonzero grid points divided by n^2 is bounded by a constant times
+sum_(l=1)^(Cn) l/[(ns)^2+l^2]. Summing below and above ns gives the
+stated logarithm when ns>=1, as ensured here. Treat k=0 separately.
+Thus the full weighted Hessian-square and Ricci, divided by T, cost
+O(1) for d=3 and O(1+log b) for d=2. This is dominated by (6) at
+sufficiently large fixed K and large b.
+
+Consequently the original ball diffusion has Gamma_2(f)/Gamma(f)
+<=-c_K sqrt(b) in conditional expectation and with conditional
+probability >=1-exp(-cV) throughout this sequence. Gamma(f)=T>0.
+This is the conditional average of the full ball Gamma_2. The generator
+refreshing only passive variables would instead see a constant test.
+Using the companion frame estimate on an admissible separated set of
+M axis-3 links at one time, its thermal-sized paired frame passes with
+conditional probability >=1-C b^4 exp(-cM), by conditioning further
+on all but those links. The events therefore coexist under the same
+full passive law. Even the conditional mean restricted to a passing
+frame is negative for, e.g., M comparable to R^3: the full ratio in
+absolute value is O(b+log b) for every filling by bounded face Hessians.
+The remaining coherent spatial pin is a particular conditional exterior.
+This does not imply negative integrated Gamma_2 in the unconditioned
+Wilson theory or exclude a physical singlet Poincare bound.

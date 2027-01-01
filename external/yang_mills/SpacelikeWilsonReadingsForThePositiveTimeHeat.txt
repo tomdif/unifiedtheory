@@ -1,0 +1,271 @@
+Spacelike readings of physical Yang-Mills heat
+18 November 2026
+
+1. An exact probability law on ordinary Lorentz transformations
+
+Work in any positive-energy Poincare representation in 3+1 dimensions,
+with joint translation generators (H,P). Normalize Haar dg on SO+(1,3)
+so rotations have fiber mass one and the unit future hyperboloid has
+measure d^3v/v^0. On the full group take the probability
+
+             dB(g)=pi^(-2) (g_00)^(-3) dg.                          (1)
+
+For ANY fixed input momentum q in the forward cone with q^0=E>0, the
+spatial component p of gq under (1) has density
+
+             E/[pi^2(E^2+|p|^2)^2] d^3p.                           (2)
+
+This holds on the null cone as well as all the positive mass shells.
+In particular the output momentum law depends only on the original
+energy. To check the normalization at rest use
+int_R3 (1+|v|^2)^(-2) d^3v=pi^2. For input mass M>0 set
+cosh R=E/M and cosh r=E'/M, E'=sqrt(M^2+|p|^2). The Haar output
+measure is d^3p/(M^2 E'). Over the rotation stabilizer the angular
+factor in (1) averages to
+
+ (1/2) int_(-1)^1 (A-Bz)^(-3) dz = A/(A^2-B^2)^2,
+ A=cosh r cosh R,       B=sinh r sinh R.
+
+The formula is continuous at B=0. Since A^2-B^2=(E^2+|p|^2)/M^2,
+the Haar Jacobian gives precisely (2). Approach a fixed null momentum
+by massive momenta and use bounded continuous tests and dominated
+convergence on (1); the same Cauchy law results. The origin stays fixed.
+
+The characteristic function of (2) is exp(-E|x|). For example its
+one-dimensional marginal in the x direction is E/[pi(E^2+p_1^2)].
+The spectral theorem consequently gives the bounded-operator equality
+in the weak sense
+
+   int U(g)^* exp(i x.P) U(g) dB(g) = exp(-|x| H).                 (3)
+
+It applies to arbitrary sources and spin, with their actual norm, also
+after normalization at a positive physical reference time. This is a
+single-copy finite probability average. Geometric Lorentz transformations
+here are those of a reconstructed theory. They are not symmetries of the
+finite Wilson lattice.
+
+2. A direct one-copy version of the transverse momentum test
+
+Start with an average nu of translation spectral laws of a countable
+total family of unit vectors, with positive weights summing to one.
+To each input apply
+(1-exp(-hH))^2 at fixed h>0 before taking the ordinary boosts in (1).
+The resulting positive Fourier density of the vacuum heat correlation
+is given at t>0 by
+
+   W(t,p)=int_(E>0) (1-exp(-hE))^4 e^(-t sqrt(M^2+|p|^2))
+                     E/[pi^2(E^2+|p|^2)^2] dnu(q),  M^2=E^2-|q_sp|^2. (4)
+
+It is finite and continuous down to p=0 since (1-exp(-hE))^4/E^3
+is bounded everywhere. The origin has been removed; nonzero null
+momenta are retained with positive weight. The infimum of mass M
+in this weighted law is the nonvacuum energy threshold m: the
+support of nu is the joint spectrum, each timelike orbit reaches
+rest, and boosting a nonzero null point gives arbitrarily small
+positive energies. The positive weight at every E>0 preserves any
+open positive-energy mass neighborhood with nonzero measure.
+
+For |p|=kappa/sqrt(t) the ratio W(t,p)/W(t,0) averages
+
+   (1+|p|^2/E^2)^(-2)
+      exp[-kappa^2/(sqrt(M^2+kappa^2/t)+M)]                        (5)
+
+against probability proportional to exp(-tM)(1-exp(-hE))^4 dnu/E^3.
+This probability concentrates at the lower mass endpoint. If m>0,
+E>=M>=m makes the first factor tend uniformly to one. If m=0 the
+second factor tends to zero near the endpoint and the first is at
+most one. Therefore the limit is exp(-kappa^2/(2m)) for m>0, and
+zero for m=0. A subsequential lower bound q>0 gives
+m>=kappa^2/(2 log(1/q)) for q<1. This one-copy formulation covers
+the entire spectrum without postulating a scalar field that couples
+to the lightest excitation. Formula (4) is also a prescription for
+the order of operations. Approximate a momentum density by a smooth
+packet at fixed physical t, take the ordinary compact test limits,
+then narrow the packet and take late times. Continuity justifies
+narrowing at fixed t; it is not uniform convergence of a growing
+unsmeared spatial sum on a regulator.
+
+3. Fixed direction and local real-time separations
+
+For the heat identity itself one can avoid implementing even a single
+boost. Fix a spatial unit vector n and t>0. For a unit vector psi set,
+in the upper half-plane,
+
+    F_t(z)=<psi, exp(i z H) cos(sqrt(z^2+t^2) P_n) psi>.
+
+The cosine of the square root has no branch ambiguity. For each
+spectral pair (E,k) with E>=|k|, its product with exp(i z E) has
+absolute value <=1 there. Indeed |Im sqrt(z^2+t^2)|<=Im z for
+Im z>=0, by squaring and the triangle inequality. F_t is bounded
+holomorphic by integration of the scalar multipliers (Morera on
+compact contours suffices) and continuous on the real boundary.
+The Poisson formula or conformal mapping to the unit disk gives
+
+   <psi, exp(-tH) psi> = F_t(it)
+       = int_R F_t(u) t du/[pi(t^2+u^2)].                         (6)
+
+The two real boundary translations have time u and signed spatial
+displacements +-sqrt(t^2+u^2) n. Their invariant spacelike length
+is exactly t. No Euclidean Markov property at real Minkowski
+times is assumed. Equation (6) only requires energy positivity
+in the cone, so it also describes the common matrix elements on
+the admitted reconstructed Wilson core.
+
+4. Overcoming the near-light-cone tail without losing the heat norm
+
+Let R be a fixed clearance needed to keep two given local supports
+spacelike separated: |x|-|u|>R suffices in the selected frame.
+For t>R the unsafe set A on the real line has |u|>=(t^2-R^2)/(2R).
+Its probability under the Cauchy measure dmu_t in (6) is exactly
+
+             p=(4/pi) arctan(R/t).
+
+Omitting this set from the POSITIVE average costs O(R/t) in operator
+norm. The rest spectrum already fixes the time marginal of every
+real positive representation valid for all (E,k) by its Fourier
+transform e^(-t|E|). The following complex-weight identity reduces
+the error to exponential size at bounded total variation.
+
+For any alpha>0 choose an analytic outer function Phi in the upper
+half-plane with boundary modulus exp(-alpha t) on A and
+exp(alpha t p/(1-p)) on its complement. Explicit construction: map
+the upper half-plane to the disk by w=(z-it)/(z+it), and let l be
+the two real constants -alpha t and alpha t p/(1-p) on the corresponding
+boundary arcs. Use
+
+   Phi(w)=exp[int (e^(i theta)+w)/(e^(i theta)-w)
+                         l(theta) dtheta/(2pi)].
+
+Since the arc proportions are p,1-p, Phi(0)=1. Its boundary modulus
+has the specified values away from the endpoints by the Poisson kernel.
+It is bounded in the disk by the larger value. The mean-value formula
+for Phi F_t, followed by bounded convergence radially almost everywhere,
+therefore gives (6) EXACTLY with the additional complex factor Phi on
+its real boundary integrand. Its phase is essential. After restricting
+to safe spacelike translations the absolute error for a unit input is
+at most p exp(-alpha t); the total variation retained is at most
+
+                  (1-p) exp(alpha t p/(1-p)).                      (7)
+
+For t>=2R the latter is bounded independently of t, by a constant
+depending only on alpha R, since p<1 and t p<=4R/pi.
+This retained variation is optimal among bounded analytic reweightings
+with value one at it and tail modulus at most exp(-alpha t).
+Indeed log|Phi(it)|=0 is at most the boundary average of log|Phi|;
+Jensen on the safe arc bounds that average above by
+-p alpha t+(1-p)log[int_safe |Phi| dmu_t/(1-p)].
+The outer function attains equality. The same argument with a bound
+on the mean tail modulus gives the same optimum at that tail budget.
+The same norm estimate holds for off-diagonal matrix elements of
+unit inputs and hence in operator norm. The signed reconstruction
+preserves the actual heat operator to exponentially small absolute
+error. At any norm-sensitive earlier reference first normalize the
+heated state before applying this bound; a generic such state need
+not have fixed local support.
+
+There is also a direct decay transfer. Bounded analyticity gives
+log |F_t(it)| <= int log |F_t(u)| dmu_t, by subharmonicity, using
+log(|F_t|+epsilon) and then decreasing epsilon to zero. Suppose for
+each member of a dense centered local family the mean spacelike
+overlap is <=C_psi exp(-bt) on a set of real u of Cauchy probability
+at least c>0 for arbitrarily large t (source-dependent sequences
+suffice), with common b,c. Here 'overlap' means |F_t(u)|, which
+already averages the two signed spatial placements; 'on a set'
+means a bound at almost every u in that set. The rest has modulus
+<=1. Then the heat is <=max(1,C_psi) exp(-bc t) along that sequence.
+Positive spectral weight in any closed interval inside (0,bc)
+contradicts this upper bound; density excludes the whole interval.
+More generally an exponential bound on all safe spacelike readings
+transfers its full asymptotic rate, since p=O(1/t). These criteria
+only need fixed-source estimates. Taking absolute values before a
+Lorentz average and seeking strict suppression uniformly over all
+unit packets is impossible: packets near a fixed joint momentum
+concentrate their individual translated phases on the unit circle.
+
+Neither locality nor the bounded cost (7) supplies the necessary
+small amplitudes. Locality gives commutation of the separated
+observables. A nonperturbative bound on the normalized spacelike
+correlations of the interacting Wilson theory is still needed, as
+is an unconditional nontrivial continuum construction.
+
+5. When a common decay rate can be deduced rather than assumed
+
+Assume in addition a covariant local net of bounded observables with
+a cyclic vacuum for every double cone. Use a Banach local algebra
+in one fixed double cone O, for example its local von Neumann algebra.
+Fix one spatial unit direction n. For A in that algebra let
+v_A=(A-<Omega,A Omega>)Omega. The following *qualitative* equal-time
+condition suffices for a positive Hamiltonian gap:
+
+  The set of A for which |<v_A,exp(i t P_n)v_A>| <= C_A exp(-b_A t)
+  for all t>=0 with some C_A finite, b_A>0, is nonmeagre in the
+  operator-norm topology of the local algebra.                        (8)
+
+The rates and constants can depend arbitrarily on A. Nonmeagre means
+that the set cannot be covered by countably many nowhere dense sets.
+In particular a proof for every element of this one algebra suffices.
+The same statement holds for the real Banach space of self-adjoint
+elements, whose complex span is the full local algebra.
+
+For positive integers j,k take the closed set defined by
+|<v_A,exp(i t P_n)v_A>|<=k exp(-t/j) for every real t>=0. Each
+inequality is norm continuous in A. Their countable union contains
+the sources in (8), so one of these closed sets contains a norm ball
+centered at A_0 of some radius r>0. The quadratic forms Q_t(A) have
+the exact identity Q_t(A_0+B)+Q_t(A_0-B)-2Q_t(A_0)=2Q_t(B), also
+when the values are complex. For ||B||<=r/2 this yields
+|Q_t(B)|<=2k exp(-t/j). Scaling gives for every A in the algebra
+
+              |Q_t(A)| <= (8k/r^2)||A||^2 exp(-t/j).               (9)
+
+Choose a smaller double cone centered inside O such that all its
+boosts of rapidity at most asinh(1) along n stay inside O, choosing
+the origin of the boost at the common interior center. For an operator
+in the smaller cone, when |u|<=t each of the two translations in
+F_t(u) is unitarily equivalent to an equal-time displacement of
+length t along +n or -n for its correspondingly boosted operator.
+The vacuum and operator norm are invariant, and the negative-displacement
+quadratic form is the complex conjugate of the positive one. Thus (9)
+controls F_t(u) for |u|<=t with the same exponential rate. This arc
+has Cauchy weight 1/2. The logarithmic inequality in section 4 gives
+a heat decay rate at least 1/(2j) for each such initial source, with
+its own finite prefactor after normalization. Cyclicity of this smaller
+cone implies the centered vectors have dense complex span in the
+vacuum complement. Their spectral projections on (0,1/(2j)) vanish.
+In fact this recovers the full rate of (9). For each finite rapidity B
+take its own smaller cyclic cone, with every collinear boost of rapidity
+at most B fitting inside O. The arc |u|<=t sinh(B) has Cauchy weight
+(2/pi)arctan(sinh B). Its dense set excludes (0,(2/pi)arctan(sinh B)/j).
+Let B tend to infinity. No common size or preparation norm for these
+smaller cones is needed, and the entire interval (0,1/j) is excluded.
+A countable dense list proving
+individual, deteriorating spacelike rates need not be nonmeagre.
+The estimate must hold for the closure under actual bounded local
+operations, or one must otherwise prove the nonmeagreness condition.
+
+There is a related explicit one-parameter test for the *heat* itself.
+Choose positive local contractions A_j in one box with total complex
+span of A_j Omega, using cyclicity and separability. Define the single
+bounded local source family A(z)=sum_(j>=1) 2^(-j) z^j A_j for real
+0<z<1, with norm-holomorphic extension to |z|<2. Positive-energy
+projections automatically remove a vacuum subtraction. For each rational
+open interval I in (0,infinity) meeting the energy spectrum, at least
+one coefficient P_I A_j Omega is nonzero. Hence z -> P_I A(z) Omega
+is not identically zero. A continuous linear functional detecting
+one coefficient reduces its zero set to a subset of the zeros of a
+nonzero scalar holomorphic function. Union over rational intervals:
+except at countably many z, this ONE fixed observable sees every
+positive-energy portion of the full spectral support. Likewise one
+may use a countable basis of joint momentum neighborhoods disjoint
+from the origin. The construction of the positive contractions uses
+no spectral projectors; they enter only in this proof of visibility.
+
+In particular if an interacting Wilson argument gives, for an
+uncountable set of these parameters, even source-dependent positive
+exponential rates of the vacuum-subtracted heat, a generic member
+in that set already implies the full positive-energy gap. The same
+conclusion holds for the momentum-fiber test (5) of each filtered,
+boost-averaged member using its joint support. A specified parameter
+is not certified to be generic by this argument. Neither (8) nor the
+required uncountable family of physical exponential estimates has
+been established for the homogeneous weak-coupling Wilson limit.

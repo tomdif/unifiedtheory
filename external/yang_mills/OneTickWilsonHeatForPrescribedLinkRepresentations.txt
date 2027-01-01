@@ -1,0 +1,196 @@
+A relative one-tick Wilson heat bound at arbitrary coupling
+19 November 2026
+
+1. Original physical time and pure representation degree
+
+Let P=exp(-a H_phys) be the original homogeneous SU(2) Wilson transfer
+with Perron law pi (vacuum 1). Choose M spatial links on a time slice,
+no two in a common plaquette. Let F in L²(pi) be a gauge-invariant cut
+source, arbitrary in the other links. In each selected link e it lies
+entirely in the Peter-Weyl component of prescribed degree j_e>=1
+(spin j_e/2). This is a restriction on its dependence as a cut
+function. It allows arbitrary sums, coefficients depending on all
+unselected links, and entanglement of all the selected representation
+indices. Write kappa_j=j(j+2). Then, with an absolute C,
+
+  ||P F||² <= A ||F||²,   A=product_e [C b²/(C b²+kappa_(j_e)^2)]. (1)
+
+The same squared-norm bound holds for F_c=F-pi(F), even when F has a
+nonzero vacuum mean. In particular the two-tick physical heat loss is
+at least (1-A)||F_c||². With one prescribed nonzero spin this is of
+order at least 1/(1+b)^2, uniformly in spatial volume. Along b comparable
+to log(1/a) this exceeds the order-a one-tick scale. For a fixed
+physical energy ceiling E the corresponding band norm satisfies
+
+  ||1_[0,E](H_phys) F_c||² <= exp(2aE) A ||F_c||².                  (2)
+
+Neither (1) nor (2) assumes that an eigenstate has only one spin per
+link. For unrestricted late preparations the representation support
+changes with P.
+
+To prove the comparison condition the true stationary Wilson path on
+R, all its links other than the chosen central spatial links. Their
+joint conditional law is a product. Each factor is the original
+one-link tilted Haar probability rho dq on S^3 with concentration
+0<=t<=6b and some center n. The off-cut Perron weights do not enter
+this conditional law. Fix R. For a degree-j function g in one link,
+-the sphere Laplacian applied to g equals kappa_j g. With x=n.q put
+
+          B_t=-Delta rho/rho=3t x-t²(1-x²),    E_rho B_t=0.
+
+Integration by parts on the compact sphere gives
+kappa_j E_rho g=E_rho[(g-E_rho g) B_t]. There is an absolute bound
+E_rho |B_t|²<=C_1 t²: for t<=1 use the pointwise formula. At t>=1
+the variable v=1-x has density proportional to exp(-tv)sqrt(v(2-v))
+on [0,2], so E v²<=C/t² by integration of the numerator on [0,infty)
+and lower bounding the denominator on [0,1/t]. Use
+1-x²<=2v. It follows that the squared norm of the expectation
+functional on the whole degree-j space in L²(rho) is at most
+C_1 t²/(C_1 t²+kappa_j²). Translations of the link or taking its
+inverse preserve the degree.
+
+On the conditional product, the mean is the tensor product of these
+functionals, so the squared norm on the joint representation space
+is bounded by their product. This step controls arbitrary linear
+combinations in the joint space and is independent of its dimension.
+The past slice is among the variables retained in R and
+P F=E[F(X_0)|X_(-1)]. The conditional Jensen inequality proves (1)
+after integrating the fiber. Subtracting |pi(F)|² on both sides yields
+the centered version since A<=1. Equation (2) follows by spectral
+calculus. The argument applies equally in the neutral physical
+subspace whenever the chosen source belongs to it.
+
+For a concrete application, take a long open or closed Wilson line
+with arbitrary endpoints contracted against any square-integrable
+coefficients built from the other links, so that the complete
+observable is physical. At every private link visited just once it
+has fundamental degree one. Beyond M much larger than (1+b)^2 its
+one-tick heat norm relative to its own unprepared norm is exponentially
+small in M/(1+b)^2. The bound also applies to fixed higher spins and
+bulk superpositions sharing the same prescribed set of marked links.
+A sum of lines with different marked sets is outside this last claim
+unless an additional norm comparison is supplied.
+
+2. A stronger estimate for a single holonomy argument
+
+If the cut function has the more specific form F(W,Y), where W is
+the group product along a path with M private noncofacial links and
+Y only uses other links, assume its Haar mean in W is zero for each
+Y (allow arbitrary coefficients measurable in Y). For M>=C(1+b),
+
+          ||P F||² <= C exp[-c M/(1+b)] ||F||².                      (3)
+
+Condition on R as before. The product density p_R of W relative to
+Haar has ||p_R-1||_infty<=C exp[-c M/(1+b)] from the convolution
+of its translated central one-link densities, as in section 5 of
+CurvatureOfPinnedWilsonBoxesUnderSlowRefreshModes.txt. When the
+right-hand error is <=1/2, Cauchy-Schwarz against p_R bounds the
+conditional squared mean by
+[int (p_R-1)^2/p_R dHaar] E_R |F|². The constants also cover a
+bounded interval of M/(1+b) by the trivial contraction. Conditional
+Jensen and centering give (3), including unbounded F in L²(pi).
+The argument extends to r holonomies with independent conditional
+private links and a simultaneous Haar-mean-zero reading: replace the
+single density by its product, paying at most (1+error)^r-1 in its
+sup deviation. Equation (3) is a relative heat bound in the original
+stationary Hilbert norm. As in (1), a tiny component in a slow
+eigenspace can still dominate the later normalized heat.
+
+3. Why a single-spin comparison does not extend to all mixtures
+
+At one link, even restricting to integer spin, discarding the Haar
+constant representation allows very different means in the true
+conditional law. For any fixed positive integer d put
+
+    f_d(q)=1-(1-x²)^d / int_(Haar)(1-x²)^d,    x=n.q .
+
+It is even, has zero Haar mean, and is a zonal polynomial in the
+degrees 2,4,...,2d. In the tilt about n its mean tends to one at
+large t and its variance is O_d(t^(-2d)), by the same v-integral.
+Thus no universal 1/t² deficit for all such mixed spaces follows
+from the one-link law. This is an exact conditional comparison,
+not the construction of a gapless centered Wilson state.
+
+For clarity the order 1/t² in the single fundamental representation
+cannot be improved using this conditional law alone. Taking g=x,
+the ratio |E x|²/E x² has deficit of order t^(-2), since t(1-x)
+converges with its first two moments to a Gamma variable of shape
+3/2. The central observable can have unit conditional size before
+centering even when it exhibits this small variance. To prove a
+global gap by a spin decomposition one must also control mixtures
+and the transfer of the remaining heat into those mixtures.
+
+4. Extending the physical estimate to mixtures up to degree proportional to b
+
+There is a quantitative bound on the loss even for arbitrary mixtures
+of positive spins, provided their largest degree is controlled. For
+one link let V_D be the full sum of degrees 1,...,D, so the source
+has zero Haar mean on that link for every realization of all others.
+There is an absolute C_*>1 such that, with
+
+   eta_D(t) = (1/2)[C_* max(1,(1+t)/(D+1))]^(-2D),   D>=1,
+
+every g in V_D satisfies
+
+          |E_t g|² <= (1-eta_D(t)) E_t |g|²                        (4)
+
+in every tilted one-link Wilson law of concentration t. On M
+noncofacial links each satisfying the corresponding degree condition,
+(1) and (2) hold with A=product_e (1-eta_(D_e)(6b)). The estimate
+continues to control arbitrary exterior coefficients and the full
+tensor span. In contrast to taking the worst single-spin estimate in
+section 1, (4) controls interference between the different degrees.
+
+Proof: Put mu=E_t g. Average mu-g over orthogonal rotations of the
+three coordinates perpendicular to the tilt, holding x=n.q fixed.
+The result p(x) is a polynomial of degree <=D. Indeed the degree-j
+spherical harmonics restrict homogeneous polynomials of degree j,
+and an averaged monomial with 2l transverse factors contributes a
+constant times (1-x²)^l. Haar averaging p gives mu, and its tilted
+L² norm is at most the standard deviation of g. This works also
+for complex coefficients. Let h=min(1,(D+1)/(1+t)) and use
+I=[1-h,1-h/2]. The normalized tilted density in x is bounded below
+on I by c exp(-(D+1))/h. To see this use the unnormalized axial
+weight exp(tx)sqrt(1-x²), its integral at most C exp(t)(1+t)^(-3/2),
+the inequalities th<=D+1, (1+t)h>=1, and sqrt(1-x²)>=c sqrt(h)
+there. Hence ||p||_(L²(uniform I))<=C exp((D+1)/2) sqrt(Var_t g).
+
+The affine coordinate taking I to [-1,1] has magnitude <=8/h
+on the entire original interval [-1,1]. In these coordinates
+the orthonormal basis for uniform I consists of the Legendre
+polynomials sqrt(2j+1) P_j. The three-term recurrence gives
+|P_j(z)|<=(17/h)^j at all these real arguments. Cauchy-Schwarz
+over coefficients bounds the sup norm on the whole interval by
+(D+1)(17/h)^D times the L² norm on I. Combining the estimates
+and absorbing prefactors into C_*^D gives
+
+         |mu| <= (C_*/h)^D sqrt(Var_t g).
+
+Adding the mean square to the variance proves (4). Its tensorized
+one-tick consequence uses the actual stationary path conditional
+expectation just as in section 1.
+
+For example suppose limsup b/log(1/a)<=c_b<infinity and b tends
+to infinity. Fix alpha>0 sufficiently small in terms of c_b alone.
+For every 1<=D<=alpha b, the estimate gives eta_D(6b)>=a^gamma
+eventually for some gamma<1 independent of D. Indeed the exponent
+is bounded by 2 alpha b log(C'/alpha)+O(1) by monotonicity of
+x log(C'b/x) on this range. Choose alpha so this coefficient times
+c_b is strictly less than one. Even one such link then forces
+two-tick heat loss much larger than a, and M comparable to 1/a
+such links force a squared heat fraction <=exp(-c a^(gamma-1)).
+No statement here requires a fixed degree in the continuum limit.
+
+The degree dependence has a conditional obstruction already for
+a scalar reading. Take g=1-(1-x)^D/int_Haar(1-x)^D. It is
+Haar-centered and has degree at most D. Its Haar denominator is >=1/2.
+For t>=1, integrating v=1-x as in section 1 gives
+E_t v^(2D)<=C Gamma(2D+3/2)t^(-2D) <= (C' D/t)^(2D).
+Thus its variance is <=(C''D/t)^(2D), and its mean tends to one
+when D/t is sufficiently small and this bound tends to zero.
+When t/D is large, the leading exponent 2D log(t/D) cannot be
+removed from a uniform estimate for this conditional space.
+This argument does not address components of the source that have
+Haar degree zero on some or all of the marks. Nor can one replace
+F by P^l F in (4) without establishing the same support on the
+prepared function.

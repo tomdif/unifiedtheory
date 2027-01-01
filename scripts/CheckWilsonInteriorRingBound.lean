@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonInteriorRingBound
+
+#print axioms UnifiedTheory.Audit.WilsonInteriorRingBound.clipped_power
+#print axioms UnifiedTheory.Audit.WilsonInteriorRingBound.finite_clipping
+#print axioms UnifiedTheory.Audit.WilsonInteriorRingBound.normalized_contrast
+#print axioms UnifiedTheory.Audit.WilsonInteriorRingBound.symmetric_shift
+#print axioms UnifiedTheory.Audit.WilsonInteriorRingBound.sphere_second_price
+#print axioms UnifiedTheory.Audit.WilsonInteriorRingBound.scalar_tree_loss
+#print axioms UnifiedTheory.Audit.WilsonInteriorRingBound.fixed_direction_loss
+#print axioms UnifiedTheory.Audit.WilsonInteriorRingBound.ordinary_optimization
+#print axioms UnifiedTheory.Audit.WilsonInteriorRingBound.cutoff_optimization
+#print axioms UnifiedTheory.Audit.WilsonInteriorRingBound.absolute_change

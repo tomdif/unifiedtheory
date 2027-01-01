@@ -1,0 +1,192 @@
+Exchanging embedded Wilson cubes between two fluctuating exteriors
+19 November 2026
+
+Use the original homogeneous SU(2) Wilson stationary path on a finite
+spatial torus, with time transfer P=exp(-aH) on L²(pi). Take TWO
+independent paths. At one central cut choose any deterministic packing
+of embedded open cubes B_i of side L_i>=2; their vertex sets are
+disjoint and no action face contains edges of two cubes. Side counts
+fine intervals. The packing may grow with the surrounding torus.
+Use normalized Haar, coupling b>=1 and face price s_p=1-Re U_p.
+
+The exchange below moves the complete gauge orbit in each cube while
+keeping the two replicas' own exterior links. It gives a lower bound
+on the actual heat decrement for arbitrary signed sums of nonlinear
+cube observations, as well as a restriction on two confined paths.
+
+1. The conditional law of the donor choices
+
+Take times -1,0,1 and retain both full outer cuts, all temporal
+connectors and the central spatial links outside the cubes in each
+replica. The conditional density of the remaining spatial links is
+the ordinary Wilson specification. It factors over cubes and replicas
+because the two exterior records are fixed separately and no face
+meets two cubes. A different distribution of the outermost cuts does
+not change this specification. Retain also each cube's spanning-tree
+links as follows.
+
+Independently in each cube choose a uniformly random vertex o_i as
+common root. The tree paths from the root traverse the coordinates
+in order 1,2,3. With that replica's own tree transport T_x from
+the root, its rooted chord variable on a nontree edge zw is
+T_z U_zw T_w^(-1); tree edges have rooted value one. Given tree
+links, these changes of variables have unit product-Haar Jacobian.
+Draw an independent Haar SU(2) rotation V_i in each cube. Express
+the second rooted chord array in the first root frame by conjugation
+with V_i. Record the UNORDERED pair of complete arrays, together with
+all previous records, roots and V_i. Denote this enlarged record by Y.
+
+Given Y the order of the two arrays in each cube is a binary variable.
+Its two fillings interchange complete chord arrays and undo the relative
+root rotation for the second replica. The involution preserves product
+Haar with the two trees fixed; the conditional probabilities are the
+two ordinary Wilson weights normalized by their sum. This follows
+also by disintegrating the Haar involution into its one- or two-point
+orbits. Different cubes have independent choices given Y. Starting
+from one order, the probability of choosing the opposite order is
+
+                   1/[1+exp(b Delta S_i)],                         (1)
+
+where Delta S_i is the change in the sum of both path actions. Only
+faces incident to the replaced edges enter this difference. An
+identical pair may be treated as a singleton. The random relative
+rotation makes the construction invariant under independent vertex
+gauges: under those changes V_i transforms as g_X(o_i)V_i g_Z(o_i)^(-1),
+which has the same Haar law. No laboratory frame is needed by an
+observable. Every gauge-invariant reading confined to the first cube
+is exactly replaced by its donor value on the opposite choice.
+
+Denote by X_0' the first cut after redrawing all choices. This is a
+conditional heat-bath projection on the enlarged two-replica probability
+space. For any physical cut function g,
+
+ D_swap(g):=(1/2) E|g(X_0')-g(X_0)|²=E Var(g(X_0)|Y)
+        <= <g,(I-P²)(I+P²)^(-1)g> <= ||g||²-||Pg||².             (2)
+
+Indeed X_-1 and X_1 of the first path are both retained. The predictor
+h(X_-1)+h(X_1), h=P(I+P²)^(-1)g, has the indicated squared error by
+stationarity and reversibility. This proves (2) without conditioning
+the two physical exteriors to agree.
+
+2. The price of a rooted exchange
+
+Let S_i(X) be the old sum over all spatial and temporal faces touching
+any edge in B_i on the central cut; it counts at most C L_i³ faces.
+Write a_e(X) for a central edge's angle from identity in its own tree
+frame. Its chord displacement after an exchange is at most
+a_e(X)+a_e(Z), even for arbitrary V_i. Telescoping each touched
+plaquette, squaring and using bounded edge incidence proves
+
+ |Delta S_i|<= C[S_i(X)+S_i(Z)+sum_(e in B_i)(a_e(X)²+a_e(Z)²)].
+
+For EVERY fixed old configuration on an open box,
+
+            E_root sum_e a_e(X)² <= C L_i² sum_(p inside B_i)s_p(X).
+
+To verify this, the ordered tree path to an edge endpoint followed by
+the direction-i edge differs from the ordered path to the next vertex
+by at most 2L swaps across elementary faces. Each introduces one
+conjugated face angle. Cauchy-Schwarz costs at most 2L in the squared
+sum. For any fixed face of directions i<j, count its appearances in
+these fillings as the initial vertex x of the tested i-edge varies.
+Its coordinate in direction i and its other coordinates preceding j
+are fixed by x; its j-coordinate lies between o_j and x_j, leaving
+at most L+1 choices of x_j. Each coordinate following j is fixed by
+the root in the filling; summing over the unrestricted x coordinate
+there costs L+1, canceled by the matching root probability 1/(L+1).
+Endpoint conventions with negative coordinate travel do not increase
+these counts. Thus each face has expected multiplicity at most C L.
+All fillings stay in the box. Combining the inequalities gives
+
+       E_root b|Delta S_i| <= C L_i² b[S_i(X)+S_i(Z)].              (3)
+
+3. A lower bound for signed sums in a growing ambient volume
+
+Let f=sum_i f_i, where f_i is any bounded gauge-invariant function
+of the i-th cube links alone. Coefficients may be complex and are
+included in f_i. Set sigma_i²=Var_pi(f_i), K_i=||f_i-E_pi f_i||_infty
+and omit zero-variance terms. For the true homogeneous cut one has
+
+  <f,tanh(aH)f> >= D_swap(f)
+     >= c sum_i sigma_i² exp[-C L_i²{L_i³+log(2K_i²/sigma_i²)}].  (4)
+
+Given Y, each f_i takes exactly its two replica values with probabilities
+p_i and 1-p_i. They are independently assigned, so the conditional
+variance is the sum of p_i(1-p_i)|f_i(X)-f_i(Z)|², with no cross
+terms. By (1), p_i(1-p_i)>=exp(-b|Delta S_i|)/4.
+
+Under the two independent ordinary paths, weight by the probability
+density W_i=|f_i(X)-f_i(Z)|²/(2 sigma_i²). Its relative entropy is
+<=log(2K_i²/sigma_i²). The roots and relative rotations remain fresh
+under this reweighting. The finite-set, arbitrary-period estimate
+(5)-(6) in the appendix of NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt
+gives log E exp[b S_i(X)/8]<=C L_i³ in the infinite-time limit at
+fixed b,N. Its proof counts a fixed number of closed lattice cells
+per marked face, so it includes the spatial and temporal incident
+faces here. The two-replica unweighted moment factors. The entropy
+inequality and (3) give
+
+       E_(W_i) b|Delta S_i| <= C L_i² [L_i³+log(2K_i²/sigma_i²)].
+
+Apply Jensen to the exponential lower bound under W_i to get (4).
+Different cubes need not be independent in either path. This is an
+unconditional variance receipt for these additive observations.
+
+For a general centered heat-prepared cut vector g=P^(s/(2a))g_0, let
+G(s)=||g||² and let B(f) be the explicit last member of (4). Because
+sqrt(D_swap) is a projection-error seminorm bounded by ||.||, (2)
+also gives
+
+         G(s)-G(s+2a) >= [sqrt(B(f))-||g-f||_pi]_+².               (5)
+
+Thus an additive approximation can be tested in the full original
+Wilson norm at a positive reference time. Neither the ratio between
+sum sigma_i² and ||f||² for a collective source nor the approximation
+error of an arbitrary heat-prepared vector is bounded by (4).
+
+4. A simultaneous restriction on two confined banks
+
+For a gauge-invariant cut set D and its complement let Q_+,Q_- be
+the corresponding stationary confined Perron paths, with dimensionless
+one-tick pressure costs eps_+,eps_-. Compare their independent product
+over the two steps to independent ordinary paths STARTED FROM THE SAME
+respective confined cut laws. Their relative entropy is 2(eps_++eps_-):
+the log Perron endpoint ratios cancel in the stationary expectations.
+Temporal links keep their original conditionals. The conditional
+likelihood given Y is simply the ordinary donor law restricted to
+A={X_0 in D, Z_0 in D^c}; both full endpoint cuts are fixed and
+already have their proper memberships. Denote its ordinary conditional
+probability by p(Y). The entropy chain rule bounds E_Q[-log p(Y)]
+by 2(eps_++eps_-). If both banks are then updated by the simultaneous
+ordinary orientation heat bath, the probability that either leaves
+its own set is
+
+                E_Q[1-p(Y)] <= 1-exp[-2(eps_++eps_-)].             (6)
+
+This cost is independent of the packing size, even when the two
+sampled surroundings disclose the original bank labels.
+
+For equal side L, eps_+,eps_-<=1, and m boxes, the sweep can actually
+make many exchanges. Each specified touched face has E_Q b s_p<=C.
+For a temporal face this follows by marking it at every tick: its
+central kinetic coupling remains positive and the marked transfer
+norm relative to the ordinary Perron value is <=C by the same closed
+cell trace estimate. Put the positive confined Perron vector on both
+ends and divide by its one-tick eigenvalue. For a spatial face the
+two-tick positive sandwich with the central mark is bounded by (7)
+of the appendix, dropping the D indicators and dividing by the
+squared confined Perron value. Hence (3) gives E_Q b|Delta S_i|<=C L^5.
+For any fixed 0<eta<1, Markov's inequality shows that, with probability
+>=1-eta, at least m/2 cubes have b|Delta S_i|<=C L^5/eta. Given the
+old draws and the roots and rotations, the redrawn coins are independent.
+With q=exp(-C L^5/eta)/2, the chance that fewer than m q/4 of them
+exchange their arrays is <=eta+exp(-c m q). This counts actual swaps
+of rooted arrays; nonempty chord pairs coincide with probability zero
+at fixed cutoff. It does not require their arbitrary scalar readings
+to distinguish the two arrays.
+
+For example if log m is comparable to b and L^5=o(b), eta may tend
+slowly to zero while m q tends to infinity. Equations (5)-(6) allow
+the bank label to persist through many swaps if it is encoded in other
+links or in joint correlations. They give no unconditional mass gap
+in the growing ambient volume.

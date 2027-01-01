@@ -1,0 +1,339 @@
+GAUGE-EQUIVARIANT COUPLING TRANSPORT AND ITS CONTINUATION LIMIT
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical derivation; no Lean verification. Construction stays granted.
+
+FOLLOW-UP: UniformLocalTransportStrain.txt now proves S(u)<=16I and
+||nabla u||<=17 for the explicitly local conditional flow in section7,
+at all beta and independently of volume. It improves the growing
+bounds of LocalTransportStrain.txt. This discharges the local
+deformation input, but not the signed collective residual or the full
+exact-flow Hessian bound. The physical mass gap and its cutoff scaling
+remain open. GaussianSignedResidual.txt tests favorable cancellation
+in a Gaussian comparison only; transfer to Wilson remains unproved.
+
+RESULT AND PURPOSE
+The previous uniform auxiliary-band proof used a Haar Fourier norm.
+Here a weighted version constructs an actual gauge-equivariant flow
+transporting Haar measure to the Wilson measure, with volume-independent
+spatial derivative bounds for |beta|<1/144. Its derivative is spatially
+local with an exponentially summable tail in that interval. This flow
+also cancels the earlier volume-growing first-order Rayleigh slope for
+the separated-plaquette near-minimizer family exactly at beta=0.
+
+The continuation criterion at arbitrary coupling is an upper bound on
+the deformation tensor of the transport. That bound remains unproved
+through the interacting/weak-coupling regime. A finite-dimensional
+counterexample below shows why chaining finite-volume inverses alone
+does not provide it. The counterexample is not a Yang--Mills model.
+
+This is related to the established trivializing-map approach, not a
+claim that coupling transport is new. Luescher constructs such flows
+on finite lattices; section4.5(b) distinguishes their local expansion
+from a volume-uniform convergence estimate, and section4.5(f) warns
+that coupling-shift transformations are not automatically Wilsonian RG.
+Reference: M. Luescher, Trivializing maps, the Wilson flow and the HMC
+algorithm, https://arxiv.org/abs/0907.5491, sections4 and Appendix E.
+The SU2 constants and estimates below are derived here in our metric.
+
+1. EXACT POISSON TRANSPORT AT ANY FIXED FINITE VOLUME
+Use the even N^4 lattice, N>=6, unit-S3 links, and
+V=sum_p W_p, W_p=(1/2)Tr U_p, mu_beta proportional to exp(beta V)mu_0.
+There are L=4N^4 links and M=6N^4 plaquettes. Let
+A_beta=-Delta-beta Gamma(V,.)=H0+beta B.
+
+At each finite volume and each real finite beta, solve
+
+ A_beta h_beta=V-E_beta V,                              (1)
+
+with any fixed normalization of the additive constant. Compactness,
+ellipticity, and the unique constant kernel give a smooth solution.
+Gauge and lattice symmetries preserve the solution modulo constants,
+and therefore preserve u_beta=grad h_beta. The field is horizontal
+to gauge orbits; its flow is gauge equivariant and needs no gauge chart.
+With div_mu u=div u+beta dV(u), equation (1) says
+
+ -div_(mu_beta) u_beta=V-E_beta V.
+
+The flow dT_beta/d beta=u_beta(T_beta), T_b=identity, consequently
+pushes mu_b to mu_beta. This follows from the continuity equation
+partial_beta rho+div(rho u)=0, since partial_beta log rho=V-E_beta V.
+All assertions so far are finite-volume assertions, with no uniform
+control at large beta inferred from existence alone.
+
+For an observable advected with the flow,
+F_beta=F_b composed with T_beta^(-1), its actual Gibbs mean and norm
+are constant. Differentiating its Dirichlet energy gives
+
+ d D_beta(F_beta)/d beta
+ =-2 E_beta Hess(h_beta)(grad F_beta,grad F_beta).         (2)
+
+Indeed, F'_beta=-u_beta.F_beta. The Hess(F) terms from differentiating
+the gradient cancel the density derivative by integration by parts.
+This cancellation is what is lost when an observable is held fixed.
+
+If Hess h_beta <= K(beta) times the metric, uniformly in volume, then
+
+ alpha_N(beta)>=alpha_N(b) exp[-2 integral_b^beta K(s) ds]. (3)
+
+The same proof only needs the integrated inequality on gradients of
+invariant observables. A pointwise bound in every tangent direction
+is sufficient but stronger. It is also enough to bound the relevant
+deformation on exact lowest eigenstates and control their branches.
+
+2. EXACT EIGENVALUE FORMULA AND AN APPROXIMATE-FLOW IDENTITY
+For an actual normalized real eigenfunction AF=lambda F, E_beta F=0,
+differentiate its Rayleigh quotient at a differentiable eigenbranch:
+
+ lambda'=Cov_beta(V,Gamma(F))-lambda Cov_beta(V,F^2)
+        =<F,BF>_beta=-1/2 E_beta[F^2 A_beta V].           (4)
+
+Equivalently, using (1),
+
+ lambda'=-2 E_beta Hess(h_beta)(grad F,grad F).           (5)
+
+At degeneracies this formula applies to differentiable eigenbranches
+after diagonalizing the finite-dimensional first-variation matrix.
+The variational proof of (3) avoids choosing such branches entirely.
+
+More generally let a smooth equivariant vector field u satisfy
+
+ -div_mu u=V-E_beta V-r, E_beta r=0.
+
+Let S(u) be its symmetrized covariant derivative. For the same exact
+eigenfunction one has the defect formula
+
+ lambda'=-2 E_beta S(u)(grad F,grad F)
+          +E_beta[r(Gamma(F)-lambda F^2)].               (6)
+
+To prove it, choose F'=-u.F when differentiating the Rayleigh quotient.
+The derivative with respect to the trial function vanishes at an exact
+eigenfunction. Integrating the divergence term gives (6). No absolute
+value has been inserted in its signed residual. Bounding that residual
+is a concrete continuation target when u is explicitly local.
+
+3. UNIFORM CONVERGENCE IN A WEIGHTED FOURIER NORM
+Use the trace-class Fourier norm from UniformStrongCouplingRemainder.txt.
+For Haar-mean-zero invariant functions define
+
+ ||f||_(A,2)=sum_(pi nontrivial) E_pi^2 ||F_pi||_trace,
+ E_pi=sum_e 4j_e(j_e+1).
+
+The smallest allowed energy is12. Let Q0 remove the Haar constant and
+T=H0^(-1) Q0 B. The previous local coefficient argument gives
+||B f_pi||_A<=48 E_pi ||f_pi||_A. A plaquette changes four spins by
+plus/minus1/2, so its output energy satisfies E'<=2E+12<=3E.
+Consequently
+
+ ||T f||_(A,2)<=144 ||f||_(A,2).                         (7)
+
+In detail the output contributes E'^2/E'=E'; bounding it by3E and
+using48E yields144E^2. The vacuum is discarded, not inverted.
+
+Fix E_0 h_beta=0. For |beta|<1/144 set
+
+ h_beta=(I+beta T)^(-1)h_0,
+ h_0=H0^(-1)V=V/12,
+ h_n=(-T)^n h_0, h_beta=sum_(n>=0) beta^n h_n.           (8)
+
+This converges in the displayed norm, uniformly after dividing by M:
+||h_n||_(A,2)<=96 M 144^n, because ||W_p||_A<=8.
+It solves Q0 A_beta h_beta=V. Thus A_beta h_beta=V+c_beta;
+integration against actual mu_beta identifies c_beta=-E_beta V.
+No prior estimate of E_beta V, partition-function derivatives, or a
+volume-uniform Gibbs/Haar norm ratio is used.
+
+The Fourier limits solve the equation distributionally. At each
+finite volume elliptic regularity makes h_beta smooth. Alternatively
+the weighted norm directly controls two invariant derivatives first.
+No volume-uniform Sobolev embedding constant is used.
+
+4. TURN AN EXTENSIVE FUNCTION NORM INTO UNIFORM LOCAL DISTORTION
+For a single representation block, each invariant derivative on link
+e has operator norm2j_e. A mixed Hessian block has operator norm at
+most12 j_e j_f ||F_pi||_trace. For e=f use the symmetrized product
+of invariant derivatives: the Levi-Civita connection subtracts half
+their commutator. Thus
+
+ sum_(e,f) sup_U ||Hess_ef f(U)||_op
+ <=12 sum_pi (sum_e j_e)^2 ||F_pi||_trace
+ <=(1/3)||f||_(A,2).                                   (9)
+
+The factor3 in the first bound accounts for the3-by-3 color block.
+The last step uses sum j_e<=E_pi/6. The triangle inequalities allow
+arbitrary coefficient matrices, not only individual matrix entries.
+
+Every h_n is invariant under translations and coordinate permutations,
+which act transitively on links. Hence the absolute Hessian block row
+sums are equal. Dividing (9) by L, using M/L=3/2 and block Schur,
+gives
+
+ ||Hess h_n||_(row,infinity)<=48*144^n,
+ ||Hess h_beta||_(row,infinity)<=48/(1-144|beta|).         (10)
+
+These row norms bound the pointwise full Hessian operator norm. The
+division by L is justified by symmetry of the supremum block norms;
+it is not an assumption that a configuration itself is symmetric.
+
+Each plaquette Hessian has4-by-4 blocks of operator norm at most1.
+Six plaquettes contain a given link, so ||Hess V||_op<=24 and
+||Hess h_0||_op<=2. Subtracting the zeroth term in (10) improves the
+positive-beta deformation estimate to
+
+ K(beta)<=2+48(144beta)/(1-144beta)
+         =48/(1-144beta)-46, 0<=beta<1/144.             (11)
+
+Equations (3) and (11), with alpha_N(0)=12, therefore give
+
+ alpha_N(beta)>=12 exp(92beta)(1-144beta)^(2/3).         (12)
+
+This auxiliary bound does not widen the previously established
+strong-coupling gap window. The new content here is the actual
+transport with uniform derivative and spatial-locality control.
+
+5. SPATIAL LOCALITY OF THE TRANSPORT DERIVATIVE
+Use the link graph in which two distinct links are neighbors when
+they occur in a common plaquette. An order-n term h_n is a sum of
+functions supported in connected clusters of at most n+1 plaquettes.
+The operator B_r differentiates its input, so it vanishes unless
+plaquette r shares a link with that input. H0^(-1)Q0 preserves the
+set of active links in a Fourier block. This proves the assertion
+inductively from the single-face support of h_0.
+
+Such a cluster has link-graph diameter at most n+1. Consequently, for
+an integer r>=1 and x=144|beta|<1,
+
+ sup_e sum_(f:distance(e,f)>r) sup_U ||Hess_ef h_beta(U)||_op
+ <=48 x^r/(1-x).                                      (13)
+
+Terms n<r have zero matrix block there, and (10) bounds the remaining
+tail. Thus the spatial derivative of u_beta has an exponentially
+summable tail, uniformly in volume. This is established only in the
+stated neighborhood; locality at one coupling does not by itself
+justify continuation through arbitrary coupling.
+
+6. FIRST LOCAL CORRECTION AND THE OLD SLOPE COUNTEREXAMPLE
+Write X_p=2W_p and Y_p=X_p^2-1. For adjacent faces p,q let
+T_pq=X_p X_q=T0_pq+T1_pq, with T0 the common-link Haar projection.
+Their Haar energies are32 for Y,18 for T0, and26 for T1. The exact
+action-gradient identity gives
+
+ Gamma(V)-3M=-sum_p Y_p
+        +sum_(unordered adjacent p,q)[(3/2)T0_pq-(1/2)T1_pq].
+
+Differentiating (1) at0 yields H0 h_1=[Gamma(V)-3M]/12. Therefore
+
+ h_1=-sum_p Y_p/384
+       +sum_(unordered adjacent p,q)[T0_pq/144-T1_pq/624]. (14)
+
+All disconnected terms are absent. Equation (8) also gives the
+uniform Hessian remainder
+
+ ||Hess(h_beta-h_0-beta h_1)||_op
+ <=48(144|beta|)^2/(1-144|beta|).                       (15)
+
+For a direct local bound rewrite a pair term as T0/117-T/624.
+A Y Hessian block is bounded by16, a T block by16, and a T0 block
+by1. Their supports contain4,7,6 links respectively. There are six
+single faces and at most120 adjacent pairs through a given link.
+Hence ||Hess h_1||_op<=1+720/117+13440/624=373/13.
+
+For the earlier separated-plaquette example, let
+S1=M_s^(-1/2)sum_j X_j, S2=binomial(M_s,2)^(-1/2)sum_(i<j)X_i X_j,
+and F=S1+epsilon S2. Here M_s denotes selected faces, not total faces.
+Set v=sqrt((M_s-1)/2). At beta0 the fixed-observable variance and
+Dirichlet derivatives are2epsilon v and24epsilon v respectively,
+giving the previously unbounded negative logarithmic slope.
+
+Under the actual infinitesimal transport, F'_0=-Gamma(V,F)/12.
+Haar integration by parts gives
+2 E_0 F F'_0=-2epsilon v,
+2 E_0 Gamma(F,F'_0)=-24epsilon v.
+Both total derivatives vanish exactly. The mean derivative vanishes
+as well. Thus the transported Rayleigh slope is ZERO for every M_s
+and epsilon, including the sequence whose fixed-observable slope
+diverges. This does not disprove that old example: it uses the
+additional, explicitly specified variation of the observable.
+For arbitrary F, (2) and ||Hess h0||<=2 give absolute log slope<=4
+at0. The transport need not follow an individual eigenfunction.
+The full action is used here. An unselected face has an outside link
+in the separated-face construction; that link remains fundamental
+after the selected-link differentiations, so its Haar integral is zero.
+This justifies the reduced polynomial integrals without discarding
+exterior contributions to F'_0 as a pointwise statement.
+
+7. AN EXACT LOCAL RESUMMATION AT GENERAL COUPLING
+For link e, hold the exterior fixed and write
+s_e=q_e dot W_e=sum_(p containing e) W_p, w_e=|W_e|<=6.
+The conditional law is tilted Haar exp(beta s_e), with conditional
+mean w_e m(beta w_e), m(k)=I2(k)/I1(k), m(0)=0.
+Let a_e solve its single-link equation
+
+ A_(e,beta) a_e=s_e-w_e m(beta w_e).
+
+This is an ordinary compact single-link Poisson problem. It is smooth
+in the exterior, including W_e=0. Define u_e^loc=(1/4)grad_e a_e.
+Conditional integration by parts, or direct divergence, gives
+
+ -div_mu u^loc=V-R_beta,
+ R_beta=(1/4)sum_e w_e m(beta w_e), E_beta R_beta=E_beta V. (16)
+
+There is no independence assumption between different links in (16).
+Thus (6) applies with r=R_beta-E_beta R_beta. The remaining exact
+gradient correction would solve A_beta k_beta=r. This isolates a
+specific residual source after resumming the single-link dynamics.
+It does not assert that solving this residual has a uniform norm.
+
+For w>0, x=q dot W/w, the derivative da_e/dx=w y(k,x) is explicit:
+
+ y(k,x)=e^(-kx)/(1-x^2)^(3/2)
+          * integral_(-1)^x [m(k)-s]sqrt(1-s^2)e^(ks) ds.
+
+For numerical stability one may instead integrate from x to1 with
+integrand [s-m(k)]. It satisfies
+-(1-x^2)y'+[3x-k(1-x^2)]y=x-m(k), y(0,x)=1/3.
+
+The leading residual is also local. Since m(k)=k/4+O(k^3),
+R_beta=beta sum_e w_e^2/16+O_N(beta^3), and
+
+ (d r/d beta)|0=sum_e(w_e^2-6)/16
+                =(1/8)sum_(adjacent p,q)T0_pq.          (17)
+
+The identity follows from w_e^2=6+2sum_(pairs through e)T0_pq;
+E_0 R'_0=M/4 and (E_beta V)'_0=M/4. The finite-order O_N statement
+here is not being substituted at large beta. At large coupling the
+residual (16) is not uniformly small, so no contraction follows yet.
+
+8. WHY FINITE-VOLUME CONTINUATION DOES NOT CLOSE THE GAP
+On Haar-centered functions the interacting inverse needed in (8) is
+(I+beta T_N)^(-1). Finite-volume invertibility for every real beta
+does not bound this inverse uniformly in N in the weighted norm.
+For example, on an n-dimensional l1 space take T_n=-144 S_n, where
+S_n is the nilpotent unilateral shift. All eigenvalues of T_n are0,
+and I+beta T_n is invertible for every beta. Nevertheless
+
+ ||(I+beta T_n)^(-1)||_1=sum_(j=0)^(n-1)(144beta)^j
+
+for beta>=0: it equals n at beta=1/144 and grows exponentially in n
+above that value. This is an exact algebraic example, not a statement
+that T_N for Wilson theory has this behavior. It refutes only the
+inference from finite-volume analytic continuation and a bounded
+initial operator norm to a uniform continuation bound.
+
+Nor does re-centering the same Neumann estimate improve its range.
+Writing g_beta=1/(1-144beta), an increment delta yields the bound
+g_beta/[1-144delta g_beta]=1/[1-144(beta+delta)]. All allowed steps
+remain below1/144. Taking half the currently permitted step repeatedly
+gives beta_j=(1-2^(-j))/144 and merely approaches the same boundary.
+A new interacting estimate is required to pass it.
+
+The next necessary improvement is a genuinely interacting estimate:
+control Hess h_beta, or the integrated deformation and signed residual
+in (6) for the locally resummed field (16), uniformly through the
+required couplings. No such estimate is obtained here. No physical
+Hamiltonian heat contraction, continuum mass, or unsurpassable physical
+obstruction has been proved by these auxiliary transport calculations.
+
+Diagnostic: scripts/probe_yang_mills_coupling_transport.py.
+Finite checks audit constants, exact Haar cancellations, local Wilson
+identities, the conditional ODE, and the continuation counterexample.
+They do not certify the all-volume analytical argument or physical gap.

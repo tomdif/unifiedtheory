@@ -1,0 +1,214 @@
+TRANSVERSE BLOCK VARIANCE AND TEMPORAL MEMORY FOR PHYSICAL GAUGE MODES
+
+18 November 2026. Exact Abelian gauge diagnostic for a spatially extended
+conditional-update route. This sharpens the qualitative block-scale
+warning in ProjectedGaussianStatesAndWorldlineVarianceScale.txt: the
+spatial improvement and its temporal price have matching computable
+constants, on a genuine neutral physical transfer eigenstate. This is
+not an identification of the original SU(2) Wilson law with a Gaussian.
+
+1. A GENUINE GAUGE-INVARIANT INPUT AND A SPATIALLY EXTENDED DELETION
+
+Use the three-color Abelian Stueckelberg Gaussian gauge model in
+HomogeneousGaugeInvariantProjectedVarianceTest.txt, with action
+
+       beta/2 [||dA||^2+m^2||A-d theta||^2],       m=a mu.
+
+After quotienting the gauge volume, B=A-d theta has a strictly positive
+Gaussian law for mu>0. Use its stationary infinite-time vacuum path,
+with periodic spatial side N=P/a, and take the
+transverse physical mode of B_2 at fine momentum q=(2pi/N,0,0).
+Its six real cosine/sine color amplitudes X_alpha have common variance
+
+ v=1/[beta sqrt(kappa(kappa+4))],
+ kappa=m^2+4sin^2(pi/N).
+
+They are gauge invariant and can equally be measured by the 12
+curvature mode divided by its nonzero difference symbol. Their centered
+sum of squares, normalized to variance one, is an EXACT neutral,
+zero-total-momentum transfer eigenstate f. Its physical energy is
+
+          E_a=4 asinh(sqrt(kappa)/2)/a
+                ->2 omega,  omega=sqrt(mu^2+(2pi/P)^2).            (1)
+
+Thus there is no ultraviolet-source replacement in the test, and every
+physical energy projection containing E_a leaves it unchanged.
+
+Fix R>=1 and M=R+1 dividing N, with N/M>=3. On every x_2 plane,
+retain the grid lines x_1=0 mod M or x_3=0 mod M, and erase all B_2
+worldlines at the R by R interiors of the resulting squares. Retain
+ALL other link polarizations and all their time histories. Conditioning
+is on this full original exterior, not on independent synthetic data.
+
+The remaining transverse squares are conditionally independent. Their
+time-dependent means contain the retained forcing; their covariance
+is independent of that forcing. This follows directly by expanding
+the original Abelian action: the B_2 quadratic terms involve differences
+in directions 0,1,3 and the mass, while direction-2 derivatives occur
+only on the retained polarizations. The conditional precision is
+
+       beta[-Delta_time + K_R],
+       K_R=D_R^(2)+m^2 I,                                        (2)
+
+where D_R^(2) is the actual two-dimensional Dirichlet lattice
+Laplacian, with boundary bonds retained. It is not a Neumann matrix.
+
+2. EXACT FINITE-CUTOFF CONDITIONAL VARIANCE
+
+Let e_n(x)=sqrt(2/M) sin(n pi x/M), 1<=x,n<=R, and
+lambda_n=4sin^2(n pi/(2M)). Define
+
+ a_n(q)=sum_(x=1)^R exp(-i q x)e_n(x),
+ b_n=a_n(0)=sqrt(2/M)cot(n pi/(2M)) for odd n, and zero for even n.
+
+Integrating the infinite-time temporal Fourier frequency in (2) gives the same
+time-zero conditional variance w_R for every real cosine/sine color:
+
+ w_R=1/(beta M^2) sum_(n,l=1)^R
+       |a_n(q)|^2 |b_l|^2 /
+       sqrt[(lambda_n+lambda_l+m^2)(lambda_n+lambda_l+m^2+4)].      (3)
+
+Here q=2pi/N is its first spatial component. There are N independent
+x_2 layers and (N/M)^2 squares per layer. Normalization by N^3 gives
+the factor 1/M^2. Summing their phases makes the residual cosine and
+sine covariance zero and their variances equal: the sum of exp(2iqMb)
+over coarse-grid positions is zero when N/M>=3.
+
+The six conditional means are independent centered Gaussians with
+variance v-w_R, while their independent residuals have variance w_R.
+Consequently the ACTUAL original-law innovation of the neutral state is
+
+        I_R(f)=E Var(f|retained full history)=2r_R-r_R^2,
+                         r_R=w_R/v.                              (4)
+
+This identity keeps the complete retained Gaussian law and all
+normalizers. The state f, rather than a bare local quadratic, is used
+on both sides. Additional normalized physical heat does not change f.
+On a finite temporal circle of T ticks, each conditional eigenmode
+variance instead acquires coth(T theta/2), where theta is its temporal
+decay frequency. Formula (3) is the stationary infinite-time version.
+
+3. THE SHARP BLOCK CONSTANT AND ITS TEMPORAL COST
+
+Let R tend to infinity with aM->0 at fixed P,mu. Thus qM,mM->0.
+The continuum Dirichlet eigenfunctions on the unit square give
+
+ q_2=<1,L_D^(-1/2)1>,
+    =sum_(n,l positive odd) 64/[pi^5 n^2 l^2 sqrt(n^2+l^2)]>0.
+
+Here L_D is the positive Dirichlet Laplacian on the unit square,
+with eigenvalues pi^2(n^2+l^2). Formula (3) implies
+
+           w_R = M q_2/(2 beta) [1+o(1)],
+           I_R(f)=q_2 a E_a M [1+o(1)].                            (5)
+
+For a direct justification at q=m=0, b_n^2/M tends to
+8/(n^2 pi^2) on odd n, and M^2 lambda_n tends to n^2 pi^2.
+The inequalities sin(n pi/(2M))>=n/M and cot x<=1/x bound the
+scaled summands by C/[n^2 l^2 sqrt(n^2+l^2)], which is summable.
+Dominated convergence proves the formula. A phase exp(-iqx) changes
+the block constant vector by relative L2 norm O(qM); the scaled
+covariance norm is uniformly bounded and its constant-vector form
+has a positive limit. The perturbation mM->0 is treated by the same
+domination. These observations prove (5) on the stated sequence.
+
+The conditional centered Gaussian time process in a square has
+one-particle decay frequencies 2asinh(sqrt(lambda_n+lambda_l+m^2)/2).
+Its full one-tick maximal-correlation defect is
+
+ gamma_R=1-exp[-2asinh(sqrt(8sin^2(pi/(2M))+m^2)/2)],
+                        M gamma_R ->pi sqrt(2).                   (6)
+
+Subtracting the complete conditional mean removes the inhomogeneous
+retained forcing; the covariance and this conditional channel are
+unchanged. Thus achieving any fixed temporal contraction
+requires order M fine ticks. Equations (5)-(6) give the explicit limit
+
+                  I_R(f) gamma_R/a ->pi sqrt(2) q_2 E,             (7)
+
+where E=lim E_a. The factor R gained by enlarging a spatially
+conditionally independent block is exactly canceled by its growing
+temporal memory. Using order M log(beta) ticks gives the additional
+division by log(beta) in this ratio.
+
+Global neutrality does NOT remove the first conditional chaos: at a
+fixed retained history X=m+eta, its neutral square contains the linear
+term 2m dot eta. The fixed exterior supplies the compensating color.
+For a separately imposed restriction to even centered fluctuations,
+the slowest singlet quadratic instead has frequency 2 times the
+one-particle frequency. Its defect is 1-exp(-2theta_min), and the
+optimistic product corresponding to (7) is twice as large. Both have
+the same energy dependence and neither gives an infrared constant.
+
+The constant q_2 is approximately 0.1701064, so pi sqrt(2)q_2 is
+approximately 0.755763. The analytical bounds
+64/(pi^5 sqrt(2))<=q_2<=1/(pi sqrt(2)) follow from the first sine
+mode and the operator norm. A direct standard-library sum through
+odd n,l<4000, with tail allowance below 3.3 times 10^(-8), and
+finite R=8,16,32,64,128 checks, agree with (5)-(6).
+These numerical values are illustrative; the limit proof uses the
+absolutely convergent series and the displayed domination.
+
+4. RANDOM SCALES AND THE ORDERED INFRARED TEST
+
+For an independent choice of such block grids or their translations,
+average (4) over that choice. Along any family of microscopic scales
+whose smallest M tends to infinity and largest aM tends to zero,
+(5) is uniform on a sufficiently fine tail. If positive weights
+alpha_R sum to one, then
+
+      [sum_R alpha_R I_R(f)]/[a sum_R alpha_R M]
+                             ->q_2 E.                             (8)
+
+The same statement with each scale's inverse conditional defect as its
+paid time uses (7). It rules out an improvement produced solely by
+mixing these scales and treating their conditional temporal costs
+as constants. Sequential updates of changing states need their own
+form comparison; (8) is not a claim that successive conditional
+projections commute or that their losses simply add.
+
+For a genuine ordered low-energy limit take mu(P)=1/P. First refine
+the mesh at fixed P, then send P to infinity. The exact neutral
+energy tends to 2sqrt(1+4pi^2)/P and hence to zero. The coefficient
+in (7) tends to zero with it. Every conditional block estimate above
+continues to hold, even though each block has a positive Dirichlet
+gap. No mesh/volume limit exchange was used.
+
+The distinction between conditioning schemes matters. At a single
+spatial cut the physical Gaussian vacuum precision is a function
+of the square root of the spatial Laplacian. Its separated spatial
+blocks are NOT conditionally independent just because the original
+four-dimensional action is local. The independence in (2) uses the
+entire retained time history, and it is exactly there that the long
+conditional memory in (6) enters.
+
+5. WHAT THIS DOES AND DOES NOT TEST FOR SU(2)
+
+This benchmark has local Euclidean gauge invariance, reflection
+positivity, the true physical transfer clock, coherent neutral
+energy-band states, exact conditional independence of spatial blocks,
+and an ordered limit with soft excitations. Those structural inputs
+and ordinary Gaussian conditional coercivity therefore cannot alone
+give a uniform positive infrared rate by the proposed updates.
+
+It DOES NOT obey the new non-Abelian Bianchi cumulant or its sharp
+wrong-sign law. For Abelian curvatures the Lie bracket is zero, so
+the SU(2) correction sqrt(beta)D ->-|C|^2 with nonzero C_cube has no
+Abelian counterpart. This is not a counterexample to a theorem using
+that additional Wilson input effectively at physical distances.
+
+The discriminating estimate would have to couple that non-Abelian
+input to spatially extended normalized states and their paid memory,
+rather than only to the variance of each microscopic constraint.
+For example a volume- and cutoff-uniform positive lower bound for
+I_R/(a times the paid conditional forgetting time), on the relevant
+centered infrared band, would contradict (7) as E tends to zero in
+this benchmark. The existing all-input local Bianchi insertion and
+regression return formulas instead reproduce each soft input up to
+a scalar after positive heat; they do not yet supply this lower bound.
+
+Independent analytical audit by real_transfer_attack passed the
+transverse precision, block counting, mode covariance, constants and
+the corrected full conditional-channel defect. Its infinite-time
+qualification has been included explicitly.
+No formal sources, verification reports or shared index were changed.

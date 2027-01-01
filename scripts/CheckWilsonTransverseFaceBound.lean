@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonTransverseFaceBound
+
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.projection_floor
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.four_occurrences
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.normalization
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.midpoint_square
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.opposite_noise
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.mean_signs
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.pair_lipschitz
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.rotation
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.concentration_constant
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.row_bound
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.entropy_gradient
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.average_square
+#print axioms UnifiedTheory.Audit.WilsonTransverseFaceBound.local_average

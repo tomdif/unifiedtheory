@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonFiniteBandEstimates
+
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.split_cross
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.tilted_square
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.midpoint_cancel
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.reweight_image
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.midpoint_energy
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.mean_pair
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.complementary_product
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.tape_loss
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.tape_average
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.slow_margin
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.fast_margin
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.read_margin
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.slice_erosion
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.tilted_total
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.overlap_sum
+#print axioms UnifiedTheory.Audit.WilsonFiniteBandEstimates.dyadic_density_step

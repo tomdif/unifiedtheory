@@ -1,0 +1,27 @@
+import UnifiedTheory.Audit.WilsonQuarterPairBounds
+
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.weight_sum
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.fourth_le
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.square_le_mass
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.basic_cost
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.quarter_cost
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.cross_square
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.sum_squares
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.row_interpolation
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.preliminary
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.optimized
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.all_lags
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.quarter
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.rounded_threshold
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.gram_selection
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.group_cost
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.group_moment
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.zero_cost
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.row_to_moment
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.weighted_gram
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.entry_row
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.kernel_gram
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.finite_transfer
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.truncation_bootstrap
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.lower_cap_threshold
+#print axioms UnifiedTheory.Audit.WilsonQuarterPairBounds.small_pressure_score

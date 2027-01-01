@@ -1,0 +1,10 @@
+import UnifiedTheory.Audit.WilsonComparableForceBounds
+
+#print axioms UnifiedTheory.Audit.WilsonComparableForceBounds.nested_adjoint
+#print axioms UnifiedTheory.Audit.WilsonComparableForceBounds.signed_product_rule
+#print axioms UnifiedTheory.Audit.WilsonComparableForceBounds.self_bracket_zero
+#print axioms UnifiedTheory.Audit.WilsonComparableForceBounds.bracket_trace
+#print axioms UnifiedTheory.Audit.WilsonComparableForceBounds.transpose_two_sums
+#print axioms UnifiedTheory.Audit.WilsonComparableForceBounds.terminal_charge
+#print axioms UnifiedTheory.Audit.WilsonComparableForceBounds.double_residual
+#print axioms UnifiedTheory.Audit.WilsonComparableForceBounds.velocity_normalization

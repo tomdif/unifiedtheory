@@ -1,0 +1,22 @@
+import UnifiedTheory.Audit.WilsonExchangeDirectionBounds
+
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.polarized_link
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.axis_average
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.phase_cost
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.midpoint_projection
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.exchange_energy
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.three_copy
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.squared_residual
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.sign_floor
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.sorted_sign
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.magnitude_variance
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.disclosure
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.ordered_pair
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.endpoints
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.linear_diagonal
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.common_ray
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.overlap_sign
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.contour_series
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.rare_event
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.spatial_spin
+#print axioms UnifiedTheory.Audit.WilsonExchangeDirectionBounds.plane_variance

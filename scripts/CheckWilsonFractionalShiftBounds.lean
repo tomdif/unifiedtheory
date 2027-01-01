@@ -1,0 +1,29 @@
+import UnifiedTheory.Audit.WilsonFractionalShiftBounds
+
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.clock_decrease
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.factor_power
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.orbit_cap
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.sector_trace
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.positive_extension
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.vertices_bound
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.signed_coordinate
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.three_axis_inverse
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.cube_drop
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.one_scale_rounding
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.purity_rounding
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.purity_at_955
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.purity_at_959
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.original_gap
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.extended_gap
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.pressure_telescope
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.pressure_three_scales
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.multiple_cube_test
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.tangent_cost
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.early_clock
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.early_interpolation
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.return_second_difference
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.second_difference_decay
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.three_thermal_errors
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.transfer_rate_at_scale
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.dyadic_pressure_lower
+#print axioms UnifiedTheory.Audit.WilsonFractionalShiftBounds.two_cube_cost

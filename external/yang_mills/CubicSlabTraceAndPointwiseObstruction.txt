@@ -1,0 +1,256 @@
+What a positive cubic-channel slab comparison can measure
+
+18 November 2026. Analytical derivation, conditional on the original
+construction where explicitly indicated. The four-dimensional physical
+mass gap remains open.
+
+1. Every cubic-channel trace diverges at fixed physical heat time
+
+On the actual isotropic spatial torus of physical side P, use the original
+finite-regulator physical transfer K. Write exp(-aH)=K/lambda_0 with lambda_0
+its Perron eigenvalue and a the mesh. Thus H>=0 and its lowest eigenvalue is
+zero. Let Pi_sigma be the full isotypic projector of any one irrep sigma of
+the 24 proper spatial cubic rotations. For each fixed physical s>0 take an
+aligned s_a -> s, for instance s_a=a ceil(s/a). Grant the original marked
+source Grams, phase passage and nontrivial relativistic spectrum used in
+CubicRotationSectorMassCriterion.txt. In their prescribed order,
+
+  liminf_(P->infty) liminf_mesh Tr[Pi_sigma exp(-s_a H)] = infinity.    (1)
+
+The same conclusion holds if P itself is restricted to any subsequence of
+the accepted large periods. It does not assert an absolute count below a
+fixed energy: a trace can grow by accumulating many small positive weights.
+Nor does (1) give any lower bound on the normalized fraction at time P.
+Even a massive theory can have (1). In particular a uniform *absolute*
+trace prefactor at one fixed physical clock cannot justify a positive-slab
+proof along the original weak-coupling meshes.
+
+Here are the details. If (1) fails, choose periods tending to infinity
+and successively fine accepted meshes along which the displayed traces
+are bounded by C. One may pick the meshes so that the accepted mixed
+energy tests converge to their ordered values for a countable dense
+translated core, its polarizations and a countable dense collection of
+compact continuous energy tests. At each chosen period convergence of
+any prescribed finite list holds on a mesh tail, which can be intersected
+with its infinite bounded-trace subsequence. The chosen periods retain
+the final accepted limits. Uniform four-quarter source bounds extend
+this diagonal convergence to the fixed finite combinations below. No
+convergence of the Perron vectors was used to select these meshes.
+
+Call a crystal momentum generic if its stabilizer in the proper cubic
+group is trivial, including the identification of reciprocal momenta on
+the finite torus. Its 24 orbit images at each energy are orthogonal and
+carry one regular copy per seed vector. Write d=dim sigma, Z(P)=Tr exp(-PH)
+and C'=24C/d^2. The positive free-orbit count gives
+
+ sum_(i generic) exp(-s_a E_i) <= C',
+ #{i generic: E_i<=R} <= C' exp[(s+1)R]                              (2)
+
+on the fine tail. These are counts of states with multiplicity; they
+make no restriction on the volume of the nongeneric sectors.
+
+Choose a finite positive-energy interval [eta,Lambda] whose interior
+meets the nonzero spectrum in a constructed phase. Such an interval
+exists for a nontrivial phase; the stress-trace excitation is one
+available choice. Fix R>Lambda. With the original four-quarter kernel
+B_F, the positive thermal weights for a fixed calibrated source F are
+
+    exp(-P E_j/2) |(B_F)_ji|^2 / Z(P),     omega=E_i-E_j,
+    Tr[(B_F B_F*)^2] <= D_F^4 Z(P).
+
+Rows with j generic and E_j>R contribute at most
+
+  D_F^2 [C' exp(-(P-s_a)R)/Z(P)]^(1/2).                             (3)
+
+This is Hilbert-Schmidt Cauchy applied to the restricted exp(-PH/2)
+and B_F B_F*. For columns with i generic and E_i>R restrict to the
+stated difference-energy band and apply the same estimate to B_F* B_F.
+The additional price is exp(P Lambda/2) because E_j>=E_i-Lambda.
+Since Z(P)>=1 and R>Lambda, both costs tend to zero. The unrestricted
+total weight of F is bounded by D_F^2 using the same row inequality
+without an energy restriction. No small thermal tail is assumed for
+the unrestricted or nongeneric parts of the regulator's spectrum.
+
+Take the fixed nonzero physical alignment L of the cubic source test.
+Represent a momentum by the three translation phases z(k) in (S^1)^3
+for L e_1,L e_2,L e_3. This description is insensitive to reciprocal
+lattice representatives. By (2) the number of generic low states
+E_i<=R is bounded by a fixed integer. Pass to a further subsequence
+on which this list has a constant length and its three-phases converge
+coordinatewise to z_1,...,z_b (the list can be empty). Use z^v for
+the product of the three phases raised to the integral powers v.
+
+Construct the following SINGLE fixed multiplier on any translated
+physical source F. Each factor has norm at most one. Its action on
+the ji entry is the scalar obtained by evaluating its translation at
+the physical difference character z(k_i)/z(k_j), with consistent
+conjugation if the opposite translation convention is chosen.
+
+ * First use the existing exceptional-pair annihilator, the product
+   of (U_(Lw)-I)/2 over a finite list of nonzero integer w. For each
+   two nonidentity rotations S,T choose w in both (I-S)Z^3 and
+   (I-T)Z^3. Their rational image planes meet in at least a rational
+   line; clear denominators of the two preimages. Every exceptional-
+   exceptional pair is killed exactly on the actual finite torus.
+
+ * For each nonidentity rotation S choose nonzero w_S in (I-S)Z^3.
+   For each z_l include (U_(L w_S)-z_l^(w_S) I)/2 and the same
+   factor with z_l^(-w_S). A momentum fixed by S has character one on
+   L w_S. Thus for a low generic endpoint and an exceptional endpoint
+   one scalar factor tends to zero uniformly over all such pairs,
+   including any high exceptional endpoint.
+
+ * For every ordered pair of list entries add
+   (U_(L e_1)-(z_l,1 / z_h,1) I)/2, with the subscripts after the
+   comma indicating the first coordinate. One factor then tends to
+   zero uniformly for all pairs with two generic low endpoints.
+
+Every list and coefficient is fixed after this extraction. Every
+multiplier uses actual spatial translates of the entire physical
+source, for which the quarter-kernel entries transform by the indicated
+phases. The finite union of high-generic contributions vanishes by
+(3). The low cases just listed are bounded by o(1) times the total
+unfiltered source weight. It follows, using compactly supported
+continuous energy tests in the interior, that the resulting fixed
+filtered source carries zero spectral weight there in the accepted
+mixed OS space. The usual full-support/continuity passage gives the
+same conclusion in the chosen phase for every core source. Density
+therefore places its entire joint spectrum in this open energy window
+inside the zero set of the multiplier.
+
+All translation displacements in these factors are nonzero. In any
+bounded region of physical spatial momentum the zero set is a finite
+union of planes. A small rotation takes a nonzero spatial momentum
+away from that union while retaining its energy. For a rest momentum
+of positive energy first use a small boost that remains in the open
+window, then rotate. Relativistic invariance of the joint support
+contradicts the existence of the chosen spectral point. This proves
+(1) with the prescribed mesh-first quantifiers. The marked-source and
+relativistic inputs are exactly those in sections 1-3 of
+CubicRotationSectorMassCriterion.txt. This argument does not infer
+continuum excitation energies by taking limits of Perron eigenvalues.
+
+2. The best pointwise cubic sign comparison on actual short slabs
+
+At finite cutoff let k_t(x,y) be the nonnegative gauge-projected
+Wilson t-tick kernel, G the proper cubic group and chi its real A2
+character. Keep both original spatial slice arguments and define
+
+  A_t(x,y)=sum_(g in G) k_t(x,g y)/24,
+  B_t(x,y)=sum_(g in G) chi(g) k_t(x,g y)/24.
+
+They are the kernels of K^t Pi_A1 and K^t Pi_A2, respectively.
+A_t is strictly positive and |B_t|<=A_t. Let q_t be the best constant
+in |B_t(x,y)|<=q_t A_t(x,y) almost everywhere. Composition over
+slabs gives, for positive integers t_1+...+t_k=n and n>=2,
+
+ Tr(Pi_A2 K^n) <= [product_j q_(t_j)] Tr(Pi_A1 K^n).                (4)
+
+This follows by integrating the cyclic products, taking absolute
+values under the integral and composing A. For a single slab one
+also has the exact squared Hilbert-Schmidt identity, hence
+
+     q_t^2 >= Tr(Pi_A2 K^(2t)) / Tr(Pi_A1 K^(2t)).                 (5)
+
+Take fixed physical spatial size P and the original running isotropic
+sequence 1<=beta=O(log N), spatial side in ticks N=P/a. By section 7
+of ReflectedWilsonCylinderAndFilmEntropy.txt and section 5 of
+WilsonFilmPressureFromPlaquetteBits.txt, each of these normalized
+isotypic probabilities at circumference 2t equals 1/24 up to an
+error O(exp(-c N^(2+delta))), uniformly for 1<=2t<=k_0 log N when
+k_0 |log eta_*|<1. Indeed the positive film term in the suppression
+exponent has power 3-k_0 |log eta_*|>2 and the spatial wall cost is
+O(N^2 (log N)^2); choose any delta strictly inside the difference.
+Equation (5) then forces q_t>=1-O(exp(-c N^(2+delta))). Even for a
+physical period of order N ticks the product of the BEST pointwise
+constants in (4) tends to one whenever all the partition's slabs lie
+in this range. This excludes extracting a positive physical decay
+rate by iterating such endpoint comparisons in the microscopic range.
+It does not bound the Perron eigenvalue of the pointwise modulus by
+the ratio of two Hilbert-Schmidt norms. Controlling signed cancellations,
+typical endpoints or a slab of fixed positive physical thickness is a
+different estimate. The actual normalized A2 mass criterion at long
+physical periods remains undecided.
+
+3. A physical gap test allowing thermal weight at finitely many momenta
+
+There is a weaker measurable rate sufficient for the full mass gap.
+Fix a nonnegative integer b and the same fixed physical displacement L.
+At the original time and spatial periods P use the (b+1)-square matrix
+
+ T_jk = Tr[Pi_A2 U_((k-j)L e_1) exp(-PH)] / Z(P),  0<=j,k<=b.        (6)
+
+Only finitely many traces occur. Expand Pi_A2 in the 24 group elements
+to express every entry as a linear combination of genuine Wilson path
+integrals with a translated and rotated temporal identification. This
+matrix is positive semidefinite. Indeed in a joint energy/momentum
+basis the measure giving its unit-circle moments has nonnegative weights
+exp(-PE_i)<i,Pi_A2 i>/Z(P). Commutation between Pi_A2 and this one-axis
+translation is unnecessary. On a generic momentum every such diagonal
+projector entry is 1/24, since only the identity rotation can contribute
+in its group sum. The remaining diagonal entries are nonnegative.
+
+If the smallest eigenvalue l_b of (6) satisfies
+
+ limsup_(P->infty) (1/P) log(limsup_mesh l_b) <= -m,    m>0,          (7)
+
+the constructed physical theory has zero spectral projection in (0,m).
+For b=0 the matrix contains just p_A2. For b=1 its smallest eigenvalue
+is exactly p_A2 minus the modulus of the single projected translation
+trace T_01. The criterion allows substantial total A2 thermal weight
+concentrated near finitely many translation phases. The case b>0 does
+not require a predetermined value for these thermal momentum phases.
+
+To prove (7)'s implication choose a minimizing coefficient vector of
+Euclidean norm one, giving p(z)=sum_(j=0)^b c_j z^j. The generic thermal
+expectation of |p(z_1)|^2, with the generic event included as an indicator
+and the full normalization Z(P), is <=24 l_b. By the proper cubic
+rotations the very same bound with the very same polynomial holds for
+the other two coordinates. The generic thermal probability delta of
+having |p(z_r)|>1/P in at least one coordinate is at most 72 P^2 l_b.
+
+Test a compact interval [eta,Lambda] inside (0,m) along a sequence
+realizing the prescribed marked limits, choosing fine meshes in the
+tails on which (7)'s rate holds with arbitrarily small fixed slack.
+Extract a subsequence of the unit coefficient vectors converging to
+a fixed unit vector. Its polynomial p_* is nonzero and p converges
+uniformly to it on the circle. Every phase triple of a retained generic
+index therefore lies at distance o(1) from the fixed finite set
+{z in S^1 : p_*(z)=0}^3. This follows by compactness and does not
+require an exponential rate for the distances. If the finite set is
+empty, eventually there are no retained generic indices.
+
+Discard the exceptional generic tails of probability delta by the
+four-quarter row/column bound D_F^2(1+exp(P Lambda/2)) sqrt(delta).
+It vanishes by (7). For all other endpoints use the three families of
+fixed translation factors in section 1 with the finite set just found
+as the phase list. Exceptional-exceptional entries vanish exactly;
+every entry involving a retained generic index has a factor o(1).
+The entire filtered mixed Gram in this interval is zero in the limit.
+Phase passage and the Lorentz-orbit argument of section 1 conclude
+the proof. If a suitable phase has a spectral point in (0,m), one
+can choose the tested interval around it to obtain the contradiction.
+Equation (7) is a sufficient criterion. No such physical exponential
+upper bound on the matrix eigenvalue has been proved for the interacting
+Wilson theory.
+
+As a calibration, the exponent in (7) detects the mass in the free
+scalar examples of CubicRotationSectorMassCriterion.txt, section 5,
+for every fixed b. For the massless field the isotypic fraction need
+not tend to zero, yet l_b is of order P^(-2b). For the lower bound
+choose b+1 distinct generic one-particle momenta 2 pi n_j/P with
+distinct, fixed first integer components. Each has a positive
+P-independent thermal probability after factoring off the invariant
+zero oscillator, and diagonal A2 weight 1/24. Their distinct phases
+are separated by at least c/P for large P. The inverse Vandermonde
+matrix on these b+1 phases has norm at most C P^b: use the Lagrange
+basis, whose numerators have bounded coefficients and whose products
+of b node differences in the denominators are >=c' P^(-b). This gives
+l_b>=c'' P^(-2b). For the reverse inequality test a normalized multiple
+of (1-z)^b and bound the full 2b-th moment of the total integer first
+momentum independently of P. The massless nonzero-mode Bose product
+has finite such moments since its integer energies grow as 2 pi |n|.
+For mass mu>0 the same b+1 fixed generic states have weight at least
+c exp(-mu P), and the upper bound follows from l_b<=p_A2 and the
+standard one-particle Boltzmann sum O(P^(3/2) exp(-mu P)). Thus
+P^(-1) log l_b tends to -mu there. These are free-field calibrations.

@@ -1,0 +1,384 @@
+Moving Wilson exteriors with arbitrary endpoints and the cost of one short cap
+19 November 2026
+
+Work on the original finite SU(2) Wilson lattice with price s(U)=1-Re U,
+Haar probability and isotropic coupling b. Write V=N^3 for the spatial
+volume, R=floor(b^(1/1000)), k=ceil(C R log b), n=M k, and u=b^(-3/4).
+The spatial torus has a translation-compatible packing of B patches, with
+cV/R^3 <= B <= C V/R^3. Constants allow the fixed extra guard layers.
+Assume b is comparable to log(1/a), N grows at most polynomially in 1/a,
+and the microscopic tilings used in the marked Wilson transfer bound
+are available. An application at fixed positive physical spatial size
+has N comparable to 1/a. There are two distinct events below.
+
+1. Bad density for an entire time tube, uniformly in its ambient walls
+
+For each patch i let E_i(xi) be its minimum total Wilson price compatible
+with its observed moving exterior over the entire n-tick interval, the
+free port values at both ends included in the minimization. This is the
+quantity of ConditionalReplicaExchangeAcrossGrowingWilsonTubes.txt §5.
+Put Bad_i={E_i>M u/16}. Assume M>=c b/log b and b sufficiently large.
+For all values x,y of the FULL spatial cuts at times 0 and n, the
+original Wilson bridge satisfies
+
+ Pr_(x,y)(number of Bad_i >= j)
+   <= min(1, exp[C b V + j log(e B/j) - c j M b^(1/4)])       (1)
+
+for 1<=j<=B. The estimate applies after any positive reweighting of
+the two endpoint configurations. All bounds use the same homogeneous
+Wilson interactions at the other slices.
+
+To prove (1), strip the first and last time ticks of every patch, keeping
+full interior plaquettes in its middle interval. The omitted magnetic
+and electric prices are deterministically at most C R^3 per patch. On
+Bad_i, every actual path, including one with the specified x,y, has
+stripped price at least M u/32 for large b: R^3=o(M u). This stripped
+high-action event only uses the two inner cuts and the path between them.
+For j distinct patches its stationary probability is at most
+exp(-c j M b^(1/4)). Indeed the positive exponential tilt by alpha b on
+the j fixed patches costs exp(C j n R^3) on the stationary slab, exactly
+the disjoint marked-operator estimate of §6, (9), of the same note. The
+Markov inequality subtracts alpha b j M u/32. Here kR^3=o(b^(1/4)),
+independent of M. The estimate is for an actual action high event, so
+it also applies after stripping the ends.
+
+For completeness compare the law of this middle path under any two full
+endpoint pairs without using a Perron value or a pointwise heat mixing
+estimate. Integrating only the temporal site gauges at the first and
+last ticks couples those endpoints to the inner cuts by K(x,z), K(w,y),
+the positive one-tick Wilson kernels. For fixed z the ratio K(x,z)/K(x',z)
+is between exp(-C b V) and exp(C b V), uniformly in x,x'. This follows
+before temporal gauge integration from 3V kinetic prices of size <=2
+and the single-ended magnetic weights; all normalization factors cancel.
+The same estimate holds at the last end. Dividing by the respective
+bridge partitions squares the worst multiplicative comparison, which
+only changes C. It follows that the conditional probability of any
+middle-path event is at most exp(C b V) times its probability with
+stationary endpoints, by integrating over the latter endpoint law.
+A union bound on the j specified patches proves (1). The observation
+does not assert endpoint-uniformity of the old transfer-norm bound for
+one local mark; the explicit volume cost pays for conditioning here.
+
+Provided B and V grow at fixed physical spatial size and M=O(1/a),
+there is j=ceil(C_1 b V/(M b^(1/4))) for which the tail in (1) is at
+most exp(-c b V), if j<=B. Indeed log(eB/j)=O(b)=o(M b^(1/4)); choose
+C_1 large. Consequently a uniformly sampled patch, chosen independently
+of the path, has bad probability at most
+
+   C b^(3/4) R^3/M + 1/B + exp(-c b V) .                         (2)
+
+This holds for every pair x,y and every normalized nonnegative jointly
+endpoint-dependent weight. If j>B, the bound is understood together
+with the trivial upper bound one. On this spatial scaling, for
+M=ceil(a^(-gamma)), 1/2<gamma<1, the right side is o(an). The actual
+physical duration an still tends to zero. With n asymptotic to h/a for
+fixed h>0 through n=Mk, the same right side is
+O(a b^(3/4) R^3 k/h)+O(1/B). These comparisons involve the entire
+long-tube minimum price, not the condition at a particular buffered
+central time.
+
+Spatial homogeneity gives (2) at one specified patch for the stationary
+path reweighted by any normalized endpoint weight invariant under common
+translation of the two end cuts. Average also over all packing offsets;
+then the random anchor is uniform on the fine spatial torus. A true
+state of one spatial momentum, with weight |f(X_0)|^2, is an example,
+regardless of its energy or its preparation cost. For f supported on d
+spatial momenta, the same fixed-patch upper bound holds with an extra
+factor d: pointwise |sum_p f_p|^2 <=d sum_p |f_p|^2 and the momentum
+components are orthogonal. This assertion uses the stationary unweighted
+ambient law before the reweighting. At fixed physical spatial size a
+bounded physical momentum window contains a bounded number of momenta.
+An event tied to a patch selected from the observed bad patches does
+not satisfy this random-location estimate.
+
+2. A necessary lower price for a fixed short-time gauge cap
+
+In ChangingWilsonTubeExteriorsAndTheMatchedEndpointLaw.txt §§5-6 the
+original j=A R central ticks have buffers of length O(R log b), and the
+regular exterior must admit a single gauge putting the participating
+links within geodesic angle alpha_b of identity. Constant multiples in
+the choice of gauge can be absorbed in alpha_b. The enlarged admissible
+radius is of order b^(-1/2+2/15). The following lower bound applies to
+any such cap with alpha_b tending to zero.
+
+There is an elementary, fully participating exterior plaquette at a
+chosen buffer time disjoint from the two central spatial cuts. For the
+usual cube rooted on {0,...,R-1}^3, take a y-z plaquette on the x=-1
+plane with y,z away from the edges. Each of its four spatial links
+appears in a touching x-y or x-z plaquette whose opposite edge at x=0
+is free. Therefore a required gauge with all link angles <=alpha_b
+forces angle(U_p)<=4alpha_b by bi-invariance of the group metric.
+This necessary condition already follows from participating links alone.
+
+Freeze every link except one edge e of p. Provided e is at an interior
+time of the ambient Wilson path, the conditional law of that edge is
+proportional to exp(H dot q) on the unit three-sphere, with |H|<=6b
+from its six unit staples. The mapping from q to the plaquette holonomy
+is an isometry, possibly with inversion. Thus for r=4 alpha_b, the
+conditional probability of failure of the gauge cap is bounded below
+by the explicit number
+
+ L_b(r) = integral_r^pi sin(v)^2 exp(6b cos v) dv /
+          integral_0^pi sin(v)^2 exp(6b cos v) dv.                 (3)
+
+More precisely the conditional statement is first for the witness
+{angle(U_p)>r}; that event implies cap failure for every extension.
+To see the bound, the integral of any vMF density over a fixed spherical
+cap is greatest when its mode is the center of the cap. Apply layer cake:
+the area of intersection of each concentric superlevel cap with the target
+is at most the lesser of the two areas, attained when aligned. At that
+alignment, raising the concentration increases cap probability since the
+likelihood ratio is increasing in cos(v). The maximal concentration 6b
+gives (3), including H=0.
+
+For r=o(1), sqrt(b) r>=1, one has
+
+        L_b(r) >= c sqrt(b) r exp[-6b(1-cos r)].                 (4)
+
+For the denominator, 1-cos v >= 2v^2/pi^2 and sin v<=v give the
+upper bound C exp(6b)b^(-3/2). For the numerator integrate over
+[r,r+1/(br)]: throughout, sin(v)>=c r and the extra decrement of
+6b cos v is bounded by a constant. If sqrt(b)r<=1, monotonicity and
+(4) at r=1/sqrt(b) instead yield a positive constant bound. Thus the
+cap-failure probability is at least exp[-o(b)] for EVERY alpha_b=o(1).
+In particular it is >=c exp(-C b^(4/15)) at the admissible radius in
+§6. The proxy event s(U_p)>b^(-3/4) has lower bound c exp(-C b^(1/4))
+by taking r=arccos(1-b^(-3/4)). Both probability lower bounds are much
+larger than aR on the stated coupling trajectory.
+
+All the bounds (3)-(4) survive conditioning on any fixed central cuts
+and any probability reweighting measurable without the selected edge.
+In particular they survive every normalized positive endpoint weight,
+including |g_s(X)|^2 for a true heated physical source, when these cuts
+are disjoint from e. The same one-edge statement holds in a matched
+periodic law with a nondegenerate time extent. Across a packing take
+one such private edge per fixed-time patch so that no face meets two
+of them. Given the entire complement their conditional laws factor.
+Therefore the probability that every one of B such patches passes is
+at most (1-L_b(r))^B. More generally the count of the exhibited failed
+caps dominates Binomial(B,L_b(r)) conditionally, with the same scope
+for endpoint reweighting. At fixed physical volume for B comparable to
+V/R^3 the mean B L_b(r) tends to infinity for any shrinking radius.
+
+The small bad fraction of (2) concerns the filling energy summed over
+many chunks. The real lower probabilities in (3)-(4) show why that
+result cannot make the exceptional set of a fixed short cap negligible
+on the central physical clock a j. They do not say the conditional
+endpoint correlation is large when this sufficient gauge condition
+fails. A source-relative contraction on the failing caps, or an estimate
+that works without imposing this cap, could still be effective. Nor
+does the long-clock estimate lower-bound the innovation of a normalized
+state that is accurately readable from its exterior. The homogeneous
+four-dimensional mass gap remains open.
+
+3. Failed short caps under the actual conditional-innovation weight
+
+There is also a lower bound relative to the unknown innovation itself.
+Keep an interior time in a short buffer away from both the central cuts
+and the full outer cuts. Let q be one shared observed edge of the same
+exterior plaquette p. Write y for the full separator and w for the free
+variables. The path weight W(y,w) includes the stationary outer Perron
+weights. With Z_y=integral W(y,w)dw, its true two-replica measure after
+conditioning on the SAME y has joint density against product Haar
+
+                    W(y,w) W(y,w')/(Z Z_y).                      (5)
+
+For each fixed w and all the remaining observed variables, log W is
+6b-Lipschitz as a function of q in the bi-invariant metric: only the six
+unit-staple Wilson terms can vary and neither Perron factor uses this
+buffer edge. Taking the integral in w preserves the two-sided ratio
+bound for Z_y. Hence (5) has conditional log density 18b-Lipschitz in
+q with all remaining coordinates fixed. This statement uses raw variables
+before quotient gauges, which preserve the desired gauge-invariant tests.
+
+Let f be an arbitrary true L^2 function of its central cut, possibly a
+heat-prepared one, with positive innovation I=E Var(f(X)|y). Multiplying
+(5) by |f(X)-f(X')|^2/(2I) gives its normalized innovation measure.
+The displayed factor does not use q at the selected buffer time.
+For every fiber of positive weight the same conditional ratio bound
+therefore holds. The set angle(U_p)<=r is a geodesic r-ball in the raw
+q coordinate. By Haar isometry translate its center by any distance
+strictly between 2r and pi (for r<pi/2). Its image ball lies entirely
+outside the original ball. A left translation achieving this has the
+same displacement length at every point by bi-invariance. Integrating
+the conditional ratio bound on the ball and taking the displacement
+down to 2r gives
+
+ E[1_{cap fails} Var(f(X)|y)] / I
+     >= Pr_innovation(angle(U_p)>r) >= 1/[1+exp(36b r)],          (6)
+
+where r=4alpha_b and the cap event tested on the left is y-measurable.
+Extra nonnegative factors independent of q may be included directly
+in the two-replica weight; the interpretation as I in (6) uses exactly
+the original sampling above. Functions of the whole separator that also
+use q are outside this source assertion. The same bound applies to the
+arithmetic mean of the two central-cut innovations. For shrinking r,
+(6) rules out an o(aR) bound on the FRACTION of all innovation on the
+failed cap. Since its lower bound can tend to zero, it remains possible
+that a fixed positive fraction of the innovation sits on good caps.
+
+4. Source-relative upper bounds and the original short clock
+
+First the long-tube bound (2) also holds under the innovation measure
+when X is an OUTER cutoff of that long slab. In (5) condition on the four
+complete cut values (two replicas, two times), with their observed parts
+shared between replicas at each time. Comparing any two compatible sets
+of such endpoints changes each original Wilson action only by its two
+end layers. The oscillation of log h between two full cuts is O(bV):
+apply the one-tick kernel-ratio bound in section 1 to Kh=lambda h.
+Thus W and W' each have log ratio O(bV). For Z_y only the two observed
+spatial endpoint parts have changed. Under its defining integral hold
+all the free arguments fixed and apply the same end-layer comparison.
+This bounds the log ratio of Z_y by O(bV) as well. The remaining raw
+product Haar coordinates are the same for both boundary assignments.
+After division by the corresponding four-cut partitions their normalized
+conditional densities have ratio at most exp(C b V). Integrating the
+second boundary assignment against the true two-replica endpoint law
+reduces the comparison to the unconditioned two-replica probability.
+The stripped high-price event in the first copy is independent of the
+four outer cuts, and its unconditional probability is exactly its
+stationary one-copy value. The union and density bounds (1)-(2) now
+apply to every nonnegative weight on the four cuts, including the
+normalized squared difference defining I. Here independence of a
+stripped event from the cut COORDINATES means it is a function only of
+the remaining coordinates; stochastic independence is unnecessary.
+
+For a fixed packing with periodic translates acting transitively on its
+patches, a definite-momentum f makes the squared-difference weight
+invariant under these coarse translations. In particular (2) gives
+E[1_Bad_i Var(f(X)|y)] <= (right side of (2)) I for each specified tube
+of this packing, with the same f and the same y throughout. If there are
+several translation orbits apply the counting bound to each comparably
+sized orbit. This is not a statement about the innovation obtained by
+deleting only that single tube while observing all the others.
+
+There is a different upper bound for the SHORT buffered j=A R central
+clock which does not compare arbitrary boundary configurations. Keep one
+periodic packing with fixed-time central and two outer buffer cuts; use
+its true record y and actual stationary path. Let BadCap_i be failure
+of the exterior-and-outer-port geometric regularity of §6 in the cited
+changing-exteriors note. For a conditional-innovation assertion about
+1_BadCap_i require these regularity data to be part of y (e.g. observing
+the two full outer cuts as well as the packing exterior). Alternatively
+use just the y-measurable failure of the exterior gauge condition. The
+large-deviation calculation also works for full-history sufficient
+high-action events when kept as indicators in the replica integral.
+
+Regularity follows if the actual containing patch over both buffers and
+the j central ticks has total price <=u. Therefore for any j_0 specified
+disjoint patches, simultaneous failures force total price >j_0 u in
+ONE actual Wilson path. By the same strict-cell marked tilt its stationary
+probability is <=exp(-c j_0 b^(1/4)), since per-patch cost O(R^4 log b)
+is o(b^(1/4)). Enlargements of fixed bounded overlap can be handled by
+a finite spatial coloring and a reduced constant. Each unweighted copy
+in (5) is exactly a stationary Wilson path. For any delta in (0,1) with
+log(1/delta)=o(b^(1/4)) and delta B>=1 the binomial union bound gives
+
+ Pr_rep(number of BadCap_i > delta B) <= exp(-c delta B b^(1/4)).  (7)
+
+For bounded f the UNnormalized innovation weight is at most 2||f||_inf^2.
+On the complementary event the fraction of bad caps is <=delta. Thus
+for the true innovation I at a central cut in this very same record,
+
+ (1/B) sum_i E[1_BadCap_i Var(f(X)|y)]
+      <= delta I + 2||f||_inf^2 exp(-c delta B b^(1/4)).          (8)
+
+For f of definite momentum each summand is the same if coarse spatial
+translations act transitively on the patches. In particular, for a
+sequence of calibrated heat preparations g_s=M^(s/(2a))F (integer
+exponents here; fractional preparations can instead use their own
+certified sup bounds), every fixed tube in such a packing costs at most
+
+           delta I(g_s) + o(a j ||g_s||_2^2)                      (9)
+
+whenever log^+(||g_s||_inf^2/[a j ||g_s||_2^2])=o(delta B b^(1/4))
+and delta B b^(1/4) tends to infinity. The Markov bound ||g_s||_inf<=
+||F||_inf applies on the indicated fine ticks. For delta=b^(-1) and
+fixed positive physical volume, B is comparable to (1/a)^3/R^3. For
+example logarithmic preparation cost O(a^(-2)) fits (9). The estimate
+must use the actual normalized spatial source if taking a momentum
+projection; cancellations in that projection can alter its norm.
+
+Equations (6) and (9) are compatible: (6) forbids discarding a failed
+cap to relative error o(a j), whereas (9) lets its RELATIVE variance
+cost tend to zero much more slowly, with an additive error below the
+physical-clock scale for the priced sources. For the same reason a
+strict positive unmasked innovation estimate of order a j would survive
+removing one designated bad cap in this class. Equation (8) controls the
+mean fraction of bad caps under one true variance weight. It does not
+simultaneously declare every tube good, decompose a global state's
+innovation into individual tubes, or prove the missing positive lower
+bound for the unmasked global innovation and the motion of its mean.
+
+5. A neutral rest-frame preparation with all innovation on failed caps
+
+At a central cut X let A be the event that |Re U_p|<1/2 on EVERY spatial
+plaquette. A is invariant under site gauge, the signed cubic group,
+translations, and even arbitrary individual link-sign changes of the
+cut variables. It has positive stationary probability. Choose three
+orthogonal imaginary quaternion units e_1,e_2,e_3 and the same angle
+phi in (0,pi/2) with sin(phi)^4=1/2. Set U_(x,i)=cos(phi)+e_i sin(phi)
+for every x. The real part of each oriented commutator is
+1-2 sin(phi)^4=0, as follows directly by quaternion multiplication.
+All fields in a sufficiently small open neighborhood of this periodic
+configuration lie in A. Near the identity none belong to A. The
+stationary measure has strictly positive density h^2 against Haar.
+In fact its probability satisfies p=pi(A)<=exp(-c b V+C V), by the
+equal-cut tilt (1) in FrustratedHiddenStaplesInPhysicalEnergyBands.txt:
+the cut magnetic action exceeds 3V/2 on A. All spatial faces can be
+assigned to incident spatial links with uniformly bounded multiplicity.
+
+Let f=1_A-p, with the central links inside the tube ports free, and keep
+the short-buffer exterior record fixed as above. Then I(f)>0. There is
+an open, positive-measure set of exteriors near the projection of the
+constant example, including any observed distant outer cuts. In each
+such fiber there is an open set of fills satisfying A and an open set
+violating A: a wholly internal central plaquette can be put near identity
+by changing even a single free edge. At finite cutoff the conditional
+density of all free links is strictly positive. This proves the claim.
+
+For every pair of copies of positive difference weight, f(X) differs
+from f(X') only if one cut lies in A. Every tube's participating exterior
+face from section 2 then has angle >pi/3 at THAT CENTRAL TIME. These
+faces and their link values are shared between replicas. Consequently
+for any shrinking gauge radius with 4alpha_b<pi/3, the short-buffer
+regularity criterion fails in every tube simultaneously, and exactly
+
+        E[1_{all BadCap_i} Var(f(X)|y)]=I(f)>0.                  (10)
+
+This uses a gauge cap required throughout the buffered interval,
+including its central cuts. A test that only constrains disjoint times
+requires its own argument. The event also enforces failure of the
+whole-patch action threshold when the central slice is part of it.
+
+The obstruction persists under normalized positive time preparation at
+every fixed physical time s>0, for regulator-dependent source choices.
+The finite-cutoff transfer is compact, positive and injective on the
+physical Hilbert space. For injectivity, every coefficient of the
+normalized SU(2) one-link electric convolution is positive at b>0;
+take its tensor product and restrict to the gauge-invariant subspace.
+The everywhere-positive bounded magnetic factors are invertible at this
+fixed cutoff. Thus the centered energy truncations u_K=P_(0,K] f tend
+to f in the stationary L^2 norm. Each is a true prepared state
+u_K=exp(-sH) F_K, with F_K=exp(sH)u_K bounded: it is a finite sum of
+positive-transfer-eigenvalue eigenfunctions, continuous on the compact
+cut space by the continuous smoothing kernel and h>0. Spatial momentum,
+cubic symmetry and the global electric-center-neutral sector are
+preserved; no commutation of individual link flips with H is needed.
+Each real F_K can also be affinely rescaled to an observable with
+values in [0,1] before vacuum centering, with the normalized innovation
+fractions unchanged.
+
+In the two-replica L^2 norm the difference map u -> u(X)-u(X') has
+operator norm at most two. Since its value on f has norm sqrt(2I(f)),
+choose K at each cutoff so ||f-u_K||=o(sqrt(I(f))). The fraction of
+u_K's innovation carried by the SAME simultaneous failure event in
+(10) tends to one, including after normalizing u_K's ordinary physical
+norm if desired. This approximation uses genuine empty-slab evolution.
+It makes no uniform preparation-cost claim. Already for f, the price
+log(||f||_inf^2/||f||_2^2)=log((1-p)/p) is of order at least b V
+for large b. The construction demonstrates that applying a short-cap
+contraction to all bounded cutoff-dependent source preparations after
+relative normalization would require additional information. It is
+consistent with (8)-(9), with a positive gap, and with a proof based
+on a calibrated total source family of controlled cost.

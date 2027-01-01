@@ -1,0 +1,117 @@
+Recovering a spatial Wilson graph from adjoints on a single cut
+19 November 2026
+
+1. A local spatial decoder
+
+On the original even spatial Wilson torus let gamma be a contractible
+rectangular fine-lattice loop with elementary disk Sigma. Assume this
+disk, enlarged by 32 fine cells on all sides, embeds without wrapping.
+Observe only adjoint spatial links in that enlarged rectangular box
+ON THE SAME CUT. Choose a fundamental lift minimizing the spatial
+Wilson action of the box with all link signs free, and predict the
+sign of Re U_gamma by its sign in the minimizing lift. The minimizing
+plaquette pattern can be selected lexicographically. Box plaquette
+signs and the adjoints determine its lift modulo vertex center gauges.
+The predicted sign is measurable and gauge invariant. Zero Wilson
+traces are null events for these contractible simple loops.
+
+Let B_gamma be the event of a wrong decision. With r=3 on the same
+schedule as ClosedSignDiscrepanciesForEveryBoundedWilsonMeasurement.txt,
+there are absolute constants such that for large b,
+
+ ||P^r [1_(B_gamma)] P^r|| <=
+   C |gamma| (2+b)^C exp(-5b) + C |Sigma| exp[-8(b-C)].              (1)
+
+The observation uses no temporal data. The padding P^r in (1) is the
+physical Wilson transfer that specifies which states are tested.
+For a unit state in H<=E, its probability of error is bounded by the
+right side times exp(2raE). A normalized heat preparation at s>=2ra
+uses G(s-2ra)/G(s). The constants do not depend on either loop size.
+
+2. Why the first term has a perimeter factor
+
+The relative signs between the actual and minimizing lifts have
+plaquette support J=d epsilon. Join disagreeing faces sharing a
+spatial 3-cube. Every whole component C of J is a closed 2-cochain:
+each cube meets J evenly and all its marked faces are joined.
+The box has H^2=0; in the free spatial minimizer all links, including
+boundary ones, may be flipped. Thus C=d epsilon_C in the box.
+Comparing the minimizing lift to its change by epsilon_C shows
+sum_(p in C) s_p(actual)>=|C|, by (4) of the cited discrepancy note.
+This is a condition on any prescribed component regardless of the
+other actual disagreements. Local spatial erasure gives
+
+ ||P^(1/2)[1_{C a whole component}]P^(1/2)|| <= exp[-(b-C_0)|C|].
+
+It remains true with P^r padding by contraction. For a four-face
+component strictly inside the box, its dual is an elementary square,
+so its four primal faces surround one spatial link. The two sets of
+temporal prisms over that star have additional price at least one on
+the occurrence event, as in section 3 of the cited note. Padded mixed
+erasure on these finitely many spacetime faces improves its bound to
+(2+b)^C exp(-5b). This comparison uses only the true path for pricing.
+
+The sign discrepancy on gamma is (-1) raised to the mod-2 pairing
+of J with Sigma by Stokes. A wrong decision requires some component
+with odd pairing. A component of size k>=8 must then meet Sigma.
+It has at most |Sigma| C_1^k choices, by a rooted connected traversal.
+Summing the spatial erasure bound over these choices gives the area
+term in (1). A component of size <8 meeting Sigma is strictly inside
+the observed box by the 32-cell margin. Its dual even subgraph has
+four or six edges. If it has four, its primitive may be taken to be
+the single common link, which must lie on gamma for an odd pairing.
+This costs at most |gamma| star events. A six-face component fits in
+a box of fixed side around one of its faces and has a compactly
+supported primitive there: relative H^2 of a three-dimensional box
+with its boundary over F_2 vanishes. It must therefore be within a
+fixed distance of gamma (otherwise the primitive gives zero pairing
+with gamma). There are at most C |gamma| such shapes. Their spatial
+bound exp[-6(b-C_0)] is absorbed into the first term. Pointwise
+union bounds before sandwiching by P^r give (1). No independence
+of the components or of different decoders is used.
+
+3. A sparse simultaneous observation and its limitation
+
+On a fixed physical spatial three-torus let N be comparable to 1/a
+and b/log(1/a)->c_G=11/(3 pi^2). Take a spatial coarse grid with
+spacing of order a^alpha in physical units, 0<alpha<1, whose fine
+edge lengths are comparable to ell=a^(alpha-1). Use aligned grids
+or subdivisions with intervals of comparable length. Observe the
+union of the enlarged disks of all coarse faces. This requires only
+an O(1/ell) fraction of fine spatial links: the observed disks lie
+in fixed-width neighborhoods of the three families of coarse planes.
+Their fine edges supply the adjoints of every coarse edge holonomy.
+Decode the coarse face trace signs from their several local boxes.
+
+Even if the independently decoded faces are inconsistent on a failure
+event, one can take any measurable fallback. When all signs are correct,
+compare them with arbitrary coarse lifts of the observed coarse
+adjoints, and solve for the relative link signs by their face
+coboundary. All solutions differ by a closed center cochain, hence by
+vertex gauge and the three flat twists on a torus. EVERY bounded
+center-neutral, gauge-invariant reading F of the full coarse spatial
+graph then agrees with the reading Fhat of this single sparse adjoint
+record. The same success event works simultaneously for all F, even
+when F depends on a. The sign solve on the physical cube uses no
+branch-independence assumption.
+
+There are O(a^(-3alpha)) coarse faces, each with O(ell) perimeter
+and O(ell^2) area. Summing (1) yields a common failure event B with
+
+  ||P^r 1_B P^r|| <= C [a^(-1-2alpha)(2+b)^C exp(-5b)
+                                 +a^(-2-alpha) exp(-8(b-C))].          (2)
+
+The bound vanishes if 1+2alpha<5c_G and 2+alpha<8c_G; in particular
+any 0<alpha<(5c_G-1)/2 works on this trajectory. Since
+|F-Fhat|<=2||F||_infinity 1_B, the operator
+||(M_F-M_Fhat)P^r|| is at most 2||F||_infinity times the square
+root of (2). Thus the same sparse spatial record approximates the
+measurement on every bounded-energy input, including coherent and
+rare states. This is a measurement-recovery result for specified
+coarse graphs. Exponential time decay of their adjoint records and
+uniform calibration of a dense continuum source family remain open.
+There is a further distinction for these particular coarse links.
+LongWilsonGraphHolonomiesAgainstTheFullPhysicalCut.txt equations
+(3)-(4) show that centered functions solely of long bare graph
+holonomies can themselves have vanishing low-band projection. Recovering
+them does not show that they span the surviving physical states.

@@ -1,0 +1,242 @@
+20 November 2026 UTC. Uniform physical heat loss for the nonlinear
+algebra of a graph of reunitarized transverse Wilson links
+
+1. Which graph and which heat
+
+Use the stationary finite-spatial-volume homogeneous SU(2) Wilson law
+with coefficient b>=0 on 1-Re. Let P=exp(-aH) be its Perron Markov
+transfer with cut law pi. On the middle cut build an array Z of S coarse
+segment products. Along each segment at least B>=5 successive marked
+factors are reunitarized quaternions of the form
+
+         Y=(sum_j w_j L_j U_j R_j)/|sum_j w_j L_j U_j R_j|,
+                    sum_j |w_j|=1.                                    (1)
+
+Here the crossing edges lie in the same longitudinal plane, with
+transverse transports in its two bounding slices, as in
+ProjectedTransverseWilsonSmearing.txt. A factor can be inverted;
+intervening fixed transports are allowed. At each marked factor
+reserve one crossing edge with |w_j|>=1/m, where m is common to the
+estimate. An inverted chosen edge is allowed. No two reserved edges
+share a Wilson plaquette, and each occurs only in its own summand of
+its own factor. All weights, selected anchors and other transports
+must be determined without inspecting any of these reserved links.
+One may, for example, take a predetermined equally weighted anchor
+family of at most m terms and reserve one member. A single straight
+side has no coplaquette conflicts between different longitudinal
+planes. Parallel thick segments can be spaced apart in the transverse
+directions, and one can omit shared corner regions when forming a
+graph. The stated privacy conditions apply to the actual joint record.
+Several loops may use the same coarse segment by reading the resulting
+array. Physical functions of open segments use the usual endpoint
+gauge invariance.
+
+Condition on all other spacetime links R, including both adjacent time
+cuts. Wilson single-link conditionals make the reserved links independent
+tilted Haar quaternions with concentrations t<=6b. In (1) conditionally
+write Y=(A+wq)/|A+wq|, with 0<w<=1, w>=1/m, |A|+w<=1, and q such a
+tilted quaternion after the fixed rotations, inversion and possible
+sign change. Zeros of the numerator have conditional probability zero.
+There are absolute c,C>0 such that each coarse segment satisfies
+
+  ||density(Z_segment | R)-1||_infty <=
+   eps=C(1+b)^6 m^4 exp[-c(B-4)/(m^2(1+b)^(23/2))].                  (2)
+
+All densities here are relative to normalized Haar. The conditional
+joint density of the S segment variables is therefore between
+exp(-2S eps) and exp(2S eps) when eps<=1/2. These estimates hold on
+arbitrary exteriors and do not exclude noncommuting or nearly tangent
+normalization configurations. The exponent of 1+b is sufficient for
+the stated scaling and no optimal power is claimed.
+
+2. Exact radial projection of a single crossing variable
+
+Write rho for the vMF density of q in round unit S^3. Its supremum is
+<=C(1+b)^(3/2). Put r=c_0/sqrt(1+t) with a fixed small c_0>0, and let p
+be its mode, arbitrary at t=0. On the ball of radius 2r about p,
+rho>=c r^(-3). These estimates follow by bounding the Haar integral
+of exp[-t(1-Re q)] above and below by constants times (1+t)^(-3/2).
+Use the polar density (2/pi)sqrt(y(2-y)) for y=1-Re q.
+
+For T(q)=(A+wq)/|A+wq| the three-dimensional Jacobian is
+
+      J(q)=w^3 |w+A.q|/|A+wq|^4.                                    (3)
+
+The derivative on q-perpendicular is w/|A+wq| times orthogonal
+projection onto T(q)-perpendicular. Its three singular values before
+this scale are 1,1 and |q.T(q)|. At a regular value the ray in that
+direction hits the translated sphere at most twice. The critical and
+undefined sets have Haar measure zero. The area formula therefore
+gives for 1<p_0<2
+
+ ||density(Y)||_(p_0)^(p_0) <=
+     2^(p_0-1) int rho(q)^(p_0) J(q)^(1-p_0) dq.
+
+The integral of |w+A.q|^(1-p_0) under Haar is <=C_(p_0) w^(1-p_0).
+For |A|<=w/2 use the deterministic lower bound w/2. Otherwise the
+normalized scalar coordinate in the direction A has a bounded density
+on [-1,1], and its integrable singularity has bounded integral uniformly
+over the shift. Since |A+wq|<=1, (3) at p_0=4/3 proves
+
+         ||density(Y)||_(4/3) <= C(1+b)^(3/2)/w.                      (4)
+
+3. A uniform component acting on every nonconstant representation
+
+Rescale (1) to T(q)=(D+q)/|D+q|, D=A/w, and write d=|D|. Its conditional
+law dominates alpha times normalized Haar restricted to a translated
+round ball of radius eta, with
+
+                       alpha>=c r^15,       eta>=c w r^4.            (5)
+
+Here is a local proof including the fold of the radial projection.
+For d<=2 choose q_* inside the radius-r/2 cap about p with
+|1+D.q_*|>=c r^2. If p does not work, average 1+D.q over the two
+opposite geodesic displacements of p through angle r/4 on one great
+circle; the result is 1+(D.p)cos(r/4), and D.p is within c r^2 of -1.
+One of the two displacements then works. Set h=|D+q_*| and l=|1+D.q_*|,
+so h>=l and h<=3. In uniformly regular sphere charts at q_* and T(q_*),
+the least derivative singular value at the center is l/h^2. Within a
+source ball of radius c min(r,h,l) the first derivative varies by at
+most C times that radius divided by h^2. This follows by twice
+differentiating normalization, since |D+q|>=h/2 there and first and
+second sphere-chart derivatives are uniformly bounded. Choose the
+constant c so the variation is less than half the least singular value.
+The inverse function estimate now includes in the image a ball of
+radius c r^4: the source radius is >=c' r^2, the least singular value
+is >=c' r^2, and the image of a ball with derivative within half its
+center's least singular value contains a ball with radius their product
+divided by two. The latter statement also follows by solving the inverse
+equation as a contraction on the source ball. Chart distance and round
+distance are uniformly comparable in these small balls. The maximum
+Jacobian on this patch is <=C h^(-3), while rho>=c r^(-3). Its image
+density is consequently >=c r^3 since h>=c r^2. The ball of radius
+c r^4 carries a dominated uniform component of mass >=c r^15.
+
+For d>=2 choose q_* within r/2 of p with |1+D.q_*|>=c d r. Use p if
+it works. Otherwise |(D/d).p|<=1/2+c r, so the tangent component of
+D at p has length >=c' d. The two opposite displacements along it
+through r/4 have values of 1+D.q separated by >=c' d r. On this
+patch h is comparable to d. The least singular value at q_* is >=c r/d
+and the second chart derivative has norm <=C/d. A source radius c r
+therefore gives an image ball of radius c r^2/d. Its image density
+is >=c d^3 r^(-3); the resulting uniform component has mass >=c r^3.
+Since d<=1/w, this radius is >=c w r^2. This proves (5) in both cases.
+The actual component ball may have a different radius on each plane.
+
+Normalized Haar on a round ball of radius eta<=1 about the identity
+is central; every nontrivial SU(2) Fourier multiplier has absolute
+value <=1-c eta^2 uniformly in the representation. To verify this,
+write the degree-l normalized character as the average of cos(j theta)
+for j=-l,-l+2,...,l. When (l+1)eta>=8 use the sine character formula
+on [eta/2,eta], where its absolute value is bounded away from one
+and the ball gives a positive fraction of its mass. Otherwise on
+[eta/32,eta/16] every cosine is positive, and the character falls
+below one by >=c l(l+2) eta^2, since the mean of j^2 is l(l+2)/3.
+This subinterval also carries a fixed positive fraction. Translation
+of the ball multiplies the Fourier matrix by a unitary. The remainder
+of the probability has Fourier operator norm <=1. By (5), each fat
+factor contracts Haar-mean-zero L2 convolution by at least
+
+                     c w^2 r^23 >= c/[m^2(1+b)^(23/2)].             (6)
+
+Conditionally independent factors compose in their true path order.
+From (4) and Young's inequality the first two factors have product
+density of L2 norm <=C(1+b)^3 m^2; the last two do too. Fixed
+intervening group elements and inversion preserve the estimates.
+On the Haar-mean-zero subspace apply (6) successively to the middle
+factors. Pair the two end densities by Cauchy-Schwarz at each output
+point, subtracting the constant component. This gives the conditional
+L-infinity error (2). Products with additional fixed factors or
+additional independent factors have the same bound. The selected
+groups for different segments are independent given R.
+
+4. Energy projection for the full algebra of these smeared graph links
+
+Let nu be product Haar on the S segments and put zeta=2S eps.
+Averaging the joint conditional density estimate gives the same bounds
+exp(+-zeta) for the marginal of Z, and for Z given any one opposite
+time cut. Consequently for the physical graph projection Q_Z and vacuum
+projection Q_1, using actual centering and actual cut L2,
+
+ ||P(Q_Z-Q_1)|| <= exp(2zeta)-1,
+ ||1_[0,E](H)(Q_Z-Q_1)|| <= exp(aE)[exp(2zeta)-1].                 (7)
+
+Indeed the joint law of Z and the opposite cut relative to the product
+of their actual marginals lies between exp(-2zeta) and exp(2zeta).
+Subtract one from that density and apply Cauchy-Schwarz on the product
+law. Invert P only on the physical spectral band for the second bound.
+The adjoint gives the same norm in reverse order.
+
+For a gauge-invariant real or complex F on the graph put c_F=int F dnu.
+Conditionally on the two true neighboring cut walls,
+|E[F(Z)-c_F | walls]|<=(exp(zeta)-1)||F||_(L1(nu)).
+The two-wall bridge identity gives the pointwise kernel inequality
+|P Mult_(F-c_F) P|(x,y) <= (exp(zeta)-1)||F||_1 P^2(x,y),
+with absolute value on the kernel. Testing with absolute values of
+the endpoint vectors, using the positive Markov contraction, and
+inverting on each side of the physical spectral band yields
+
+ ||1_[0,E](H) Mult_(F-c_F) 1_[0,E](H)||
+                      <= exp(2aE)(exp(zeta)-1)||F||_(L1(nu)).        (8)
+
+For unbounded F the sandwiched insertion is the extension of the
+bounded truncation forms. This treats arbitrary signed low-band states
+and nonlinear joint tests, including products and all representations,
+under the actual Wilson stationary measure. The two-cut reasoning for
+straight words appears in LongWilsonGraphHolonomiesAgainstTheFullPhysicalCut.txt.
+The new input here is the conditional density for nonlinear
+reunitarized factors, including their singular radial projection.
+
+For fixed positive physical segment length, B>=c/a, b=O(log(1/a)),
+polynomially many segments and m=O(a^(-kappa)) with kappa<1/2, eps
+and zeta vanish faster than every power of a. The transverse paths may
+span a fixed physical radius when only a sparse set of anchors is
+used. The bounds give one-tick heat saving for any actual centered
+source depending solely on this smeared array. They also show why
+this saving cannot give a physical mass for the compact renormalized
+shear without another construction: a normalized state with surviving
+finite physical energy has vanishing projection onto these array
+readings by (7). Dense averaging over an entire fixed physical area
+with O(a^(-2)) equal-weight anchors per factor, overlapping nonlinear
+flow that repeatedly reads the same private links, and observables
+of the fluctuating retained complement fall outside this deduction.
+
+5. A dense physical transverse average can retain its orientation
+
+There is an actual pinned Wilson conditional law illustrating the last
+limitation, even when ALL its crossing anchors are integrated. Choose
+m parallel crossing edges per distinguished longitudinal plane, at
+distinct transverse checkerboard sites so no two share a plaquette.
+Use the same such transverse set at each plane along the straight side.
+No elementary face involves selected edges on two different planes.
+Average the m transported quaternions with equal positive weights
+before projecting. Fix all remaining original links, including the
+transports, to identity in the stationary two-wall local specification.
+Then all mB integrated links are independent with the exact original
+vMF density of concentration 6b at identity.
+
+Write mu=E Re q=I_2(6b)/I_1(6b)>0 for b>0. Before projection the plane
+average M has mean mu I and E|M-mu I|^2=(1-mu^2)/m. The deterministic
+inequality |M/|M|-I|<=2|M-mu I|/mu gives
+
+      E|Y-I|^2 <= 4(1-mu^2)/(m mu^2) <= C/[m(1+b)],  b>=1.
+
+The last inequality follows either from the Bessel asymptotic or the
+tilted Haar moment E(1-Re q)<=3/(12b), together with a uniform
+positive lower bound on mu at b>=1. Conjugation symmetry makes E Y
+a real scalar times identity. The different planes are independent,
+so for B/[m(1+b)] small the segment product satisfies
+
+                  E Re Z >= 1-C B/[m(1+b)].                         (9)
+
+The segment may be closed with a fixed return path outside the
+selected edges, giving a gauge-invariant Wilson trace with the same
+conditional expectation. At B of order 1/a and a checkerboard set of
+m of order 1/a^2 anchors in a fixed transverse physical area, this
+expectation tends to one. Product Haar averaging of the segment would
+give zero. At each finite regulator the conditional expectation extends
+continuously to a neighborhood of the identity exterior by bounded
+convergence, since zero numerators have probability zero there.
+Consequently this is also an obstruction to a uniform essential bound
+over exteriors. It leaves the stationary probability of that neighborhood
+and the behavior of a given renormalized continuum observable open.

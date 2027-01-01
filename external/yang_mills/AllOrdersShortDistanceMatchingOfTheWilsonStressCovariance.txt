@@ -1,0 +1,297 @@
+All-orders short-distance matching of the physical Wilson stress covariance
+19 November 2026
+
+Use the specified selected relativistic Wilson phase and its centered
+trace of the conserved stress tensor. Its measured short-distance
+coefficient determines the asymptotic amount of true scalar spectral
+weight in each fixed-ratio high-mass interval, even if its measure is
+singular. Nevertheless every separated short-distance order of its
+full stress two-point matrix, jointly with any finite list of exact
+positive-time trace heats and derivatives, admits BOTH of the
+following positive conserved spectral completions:
+
+ * a scalar trace with a strictly positive lower mass edge;
+ * a scalar trace with mass support reaching zero and point heat
+   asymptotic to a positive constant times t^(-8).
+
+The perturbations of the actual high-mass law have finite absolute
+moments of all orders. Their effect on the separated short-distance
+matrix, including every fixed coordinate derivative, is smaller than
+every power. This is a statement about the information content of
+the original Wilson stress two-point data. The completions are
+covariances. The higher Ward identities, translation-generating
+operator, nonlinear field products and common Wilson path measure
+are not constructed by modifying a covariance.
+
+1. What the true ultraviolet coefficient forces at high physical mass
+
+Use M for invariant mass (not its square), and write rho for the
+pushforward of the original positive scalar spectral measure to M.
+The vacuum has been subtracted. The stress Ward argument gives no
+trace weight on the punctured null cone and int_(0,1) M^(-4)rho(dM)
+finite. In construction units its physical separated trace heat is
+
+ C(r)=(4 pi^2 r^2)^(-1) int phi(r M) rho(dM),   phi(y)=y K_1(y),
+ C(r) r^8 log^2(1/r) -> A>0.                                            (1)
+
+The selected phase, original coefficient and tensor decomposition are
+identified in PhysicalTraceDispersionAndThreshold.txt, sections 1,2,5,
+and PhysicalStressTraceInverseSixthMoment.txt, sections 1,2. For
+R->infinity put a_R=R^6/log^2 R and nu_R(dx)=rho(R dx)/a_R. Then
+
+       nu_R -> (pi^2 A/96) x^5 dx    vaguely on [0,infinity).             (2)
+
+Indeed (1) gives int phi(vx) dnu_R -> 4 pi^2 A v^(-6) for each v>0.
+Since phi is positive continuous on compacts, these measures are
+bounded on compacts. The ratios phi(vx)/phi(vx/2) tend to zero
+exponentially at infinity, so the transform passes to any vague
+subsequence limit. It uniquely determines that limit. In fact
+
+ phi(vx)=int_0^infty exp[-q-(vx)^2/(4q)]dq.
+
+Writing L(h)=int exp(-h x^2)dnu(x), the transform divided by v^2
+is the ordinary Laplace transform at v^2 of y -> L(1/(4y)),
+by substituting q=v^2 y and applying Tonelli. Uniqueness of the
+Laplace transform first gives L (continuous for h>0), then nu.
+Also int_0^infty x^5 phi(x) dx=384, by the same positive integral.
+This proves (2), including convergence against each bounded
+continuous test on [1,2] restricted to that annulus, since its
+endpoints have zero limiting mass. In particular
+
+ rho([cR,dR]) ~ (pi^2 A/576)(d^6-c^6) R^6/log^2 R   (0<c<d).          (3)
+
+No density or lower bound pointwise in mass is needed.
+
+2. Positive changes of the trace spectrum with prescribed infrared
+
+Let the finite requested times be t_i>0, and include any finite number
+of derivatives of the actual point heat C at each. Remove duplicates.
+Write F_i(M) for these tests on the scalar mass measure, with
+G_M(t)=phi(tM)/(4 pi^2 t^2). They are smooth at positive mass,
+bounded near zero and decrease exponentially as M grows. For fixed
+t>0 the k-th derivative is asymptotic to a nonzero constant times
+M^(k+1/2) exp(-tM); grouping a finite linear combination by smallest
+time and then largest order proves eventual nonvanishing. Positive
+clock regularization of a single point source just shifts all times.
+
+We construct a signed change sigma for each completion, with
+rho+sigma>=0, int F_i dsigma=0, and signed moments
+
+  int M^(-4) dsigma=0;
+  int M^q dsigma=int M^q log M dsigma=0   (q=-2,0,2,4,...).             (4)
+
+All integrals in (4) converge absolutely against the variation of
+sigma. In particular these statements do not subtract divergent
+moments of the individual ultraviolet laws.
+
+First replace rho on (0,m0) by an atom of mass m0^6 located at m0,
+or by M^5 dM on (0,m0); outside this interval retain the original
+measure (and any original atom at m0). For the first option the
+interval is emptied before adding the atom. For both changes the
+tests F_i and the finite constraints q<=0 in (4) have errors tending
+to zero with m0 since int_(0,1) M^(-4)d rho<infinity. Take a fixed
+compact mass interval above 1 such that the Gram matrix of these
+tests in L^2(rho) is nonsingular. Such an interval exists even after
+any prescribed finite starting mass. A nonzero linear combination
+of the powers and powers times log has a leading nonzero power/log
+term at infinity; if these terms all vanish, use the asymptotics of
+the F_i above. It therefore cannot vanish on the unbounded support
+of rho. The family of Gram matrices on increasing compacts thus
+eventually has full rank. Solve the finite correction by a density
+that is a linear combination of the tests there. With m0 small
+enough its absolute size is <=1/2. This initializes (4) through q=0
+and all F_i exactly, for both choices with one m0.
+
+At each later stage p=2,4,..., all earlier constraints hold exactly.
+So far sigma has bounded support. Denote its errors at p by -U,-V
+for the power and the logarithmic power. The following TWO disjoint
+new intervals can be placed beyond every previous correction.
+
+First fix a compact interval K beyond the prior ones on which all
+power/log tests through p and F_i have full-rank Gram matrix by the
+same eventual nonvanishing argument. In this interval choose signed
+bounded densities tau_i against rho such that their integrals against
+EVERY power/log test through p are zero and int F_j tau_i d rho is
+the Kronecker delta. The Gram inverse gives these densities. Their
+norms may depend on p and K but are finite at this step. When there
+are no finite F_i this interval is unnecessary.
+
+Next work on [R,2R] far beyond K. Put x=M/R and let v(x) be the
+vector of x^(-4) and x^q,x^q log x for q=-2,0,...,p. By (2) the
+Gram matrix int_[1,2] v v^T dnu_R converges to a positive definite
+matrix: these functions are linearly independent on an open interval,
+as also follows by setting x=exp(y). Its inverse is uniformly bounded
+for sufficiently large R at THIS p. Choose a density g_R(M) against
+rho supported on [R,2R] to have zero earlier moments and correct both
+new moments. Explicitly put
+
+  g_R(Rx)=a_R^(-1) v(x)^T [int v v^T dnu_R]^(-1) c_R,
+
+where all target coordinates except the last pair are zero, and that
+pair is R^(-p)U, R^(-p)(V-U log R). Rescaling the logarithms proves
+the moment equations. Therefore
+
+  ||g_R||_infinity <= C_p (|V|+(1+log R)|U|)/(a_R R^p),
+  int |g_R|d rho  <= C_p (|V|+(1+log R)|U|)/R^p.                    (5)
+
+Cancel any resulting F_i errors by the corresponding linear
+combination of tau_i d rho on K. Its coefficients are bounded by the
+second bound of (5) times max_[R,2R]|F_i|, which decreases faster
+than any power of R. This leaves all power/log moments unchanged.
+Choose R sufficiently large that each new density has magnitude
+<=1/2, and the variation of BOTH changes combined integrates
+
+  (1+M)^(p-1)(1+|log M|)   to at most 2^(-p).
+
+This is possible by (5) and because K was fixed before R. The stage
+supports are disjoint, so rho+sigma remains positive and at least
+rho/2 above 1 on modified intervals. Taking all stages, sigma
+converges in every fixed nonnegative absolute power/log moment on
+[1,infinity), and all inverse moments required in (4) converge
+at zero. Each equation stays exact at every subsequent finite stage
+and therefore in the limit. This proves (4) and the finite heat
+constraints. In particular |sigma|([L,infinity))=O_K(L^(-K)) for
+every K; exact equality of the far ultraviolet tails was not used.
+
+3. Why the entire actual separated stress covariance agrees to all orders
+
+For j=0,1,2 set
+
+  B_j(r)=(4 pi^2 r^2)^(-1) int M^(-2j) phi(r M) sigma(dM).
+
+For each N, the expansion of phi is 1 plus the terms
+(a_k+b_k log y)y^(2k), k=1,...,N, with remainder bounded globally by
+C_N y^(2N+2)(1+|log y|). It follows from the integer-order Bessel
+expansion at zero; at y>=1 the exact kernel decays exponentially
+and the finite subtracted polynomial obeys the stated bound. The
+same bound holds after any fixed number of Euler derivatives y d/dy
+of the remainder, with its own constant. Inserting the expansion
+into B_j, every coefficient disappears by (4), including all log r
+terms. For N sufficiently large depending on j, the integrated error
+is O_N(r^(2N)(1+|log r|)), by absolute moments of sigma. The same
+holds after any fixed number of radial Euler derivatives. Thus B_j
+and all finite coordinate derivatives of its radial extension are
+O_K(|x|^K) as x->0 for EVERY prescribed K. Ordinary derivatives add
+only a finite inverse power of |x|.
+
+In the actual tensor spectral matrix on a positive-mass shell the
+scalar trace component is the positive rank-one matrix
+A_ab(p) A_cd(p) times the scalar trace law, with
+A_ab(p)=(eta_ab-p_a p_b/M^2)/3 in Minkowski signature. At rest the
+remaining spin-two part is orthogonal and positive by rotations.
+Keep that part and the entire original null contribution unchanged,
+replace the scalar part by the same matrix times rho+sigma, and
+retain its prescribed mixed rows with Theta. The resulting full
+connected matrix is positive, Lorentz covariant, transverse and has
+the stipulated trace. Temperateness at low mass follows from the
+finite inverse fourth mass moment; at high mass from the original
+tempered law and (5). Its two-point commutators are local, since
+each shell term is a finite spacetime derivative of the scalar
+Pauli-Jordan distribution integrated against a tempered mass
+measure (including the inverse powers for the scalar part). The
+Euclidean separated change in each matrix entry is a linear
+combination of up to four derivatives of B_0,B_1,B_2, with the
+usual continued tensor signs. All are flat at the origin by the
+previous paragraph. This compares separated two-point functions;
+contact conventions can be fixed alike and are not inferred by
+ordinary differentiation of a time-ordered product at coincidence.
+
+The first completion has lower trace threshold exactly m0. The heat
+ratio C(t+T)/C(t) tends to exp(-T m0) for each T>0 by the positive
+energy representation and Laplace concentration. For the second,
+the replacement below m0 contributes
+
+ (4 pi^2)^(-1)t^(-8) int_0^(t m0) x^5 phi(x) dx
+                          ~ (96/pi^2)t^(-8).
+
+The remaining scalar mass support is >=m0, so its heat at any earlier
+positive clock bounds this remainder exponentially at late times.
+Thus its fixed-lag ratio tends to one. No spin-two or null threshold
+was prescribed by either scalar replacement.
+
+4. The actual subtracted spacelike dispersion and finite accuracy
+
+The scalar dispersion of PhysicalTraceDispersionAndThreshold.txt is
+B(z)=int M^(-4) rho(dM)/(M^2+z) at Euclidean momentum squared z>0.
+Its change, including any fixed number of z derivatives, is O_N(z^(-N))
+for every N at large z. For order zero, expand the denominator to
+finite order in M^2/z with the exact geometric remainder and use
+(4) to cancel the resulting powers. Bound 1/(M^2+z) by 1/z for z>0.
+For a derivative use the corresponding Taylor remainder of
+(1+M^2/z)^(-k-1), with derivative bounded on the whole nonnegative
+axis. All weighted absolute moments of the required order are finite.
+
+Finitely many actual B^(k)(z_i) at distinct positive momenta can also
+be preserved exactly, simultaneously with the finite time data.
+Adjoin the functions M^(-4)(M^2+z_i)^(-k-1), up to nonzero constants,
+to the F_i. Near zero they are controlled by the already integrable
+inverse fourth weight. A finite linear combination of the power/log
+functions and these rational functions has an eventual nonzero
+asymptotic term unless identically zero: separate the logarithmic
+terms, then use the convergent Laurent expansion of the rational
+part at infinity. A pole at -z_i in M^2 at the largest retained
+order forces its coefficient to vanish in any identical relation.
+The exponentially decreasing time functions are independent after
+this step as before. The additional bounded rational tests need no
+exponential falloff in the correction on K: their errors are at most
+the second bound of (5) times their supremum on [R,2R], and K is
+fixed when R increases. Thus the same positive construction works.
+
+Furthermore, for any finite n and tolerance eps>0 the changes can
+satisfy int (1+M^n+M^(-4)) |sigma|(dM)<eps. Include all moments
+through an even initial order >=n in the first compact correction
+before choosing m0. Their errors tend to zero, and the compact Gram
+inverse is fixed. At each later stage impose eps 2^(-p) in the
+summable variation bound. In particular the changes of the full
+stress matrix and any given finite list of its coordinate derivatives
+can be uniformly small at ALL Euclidean separations |x|>=r0>0, in
+absolute units. Each fixed separated propagator derivative is bounded
+by a constant depending on r0 and the order times a fixed polynomial
+in M, with at most M^(-4) from the transverse projector. This uniform
+absolute comparison does not give relative accuracy for an indefinitely
+small late connected heat. Exact knowledge on a whole positive-time
+interval would instead fix its analytic continuation.
+
+5. An almost exponential gapless completion
+
+There is a third option with every inverse mass moment finite at zero.
+Use M^5 exp(-exp(1/M)) dM on (0,m0), in fixed construction units,
+and make the same corrections above 1. All initial smallness bounds
+continue to hold. Its true positive point-source heat obeys
+
+ -log C(t) ~ t/log t,
+ 1-C(t+T)/C(t) ~ T/log t       (fixed physical T>0).                      (6)
+
+At M<=1/log t the density is bounded by M^5 exp(-t); the kernel phi
+is bounded by one. For the part M>1/log t, shift from a fixed clock
+s0>0 to t using E>=M in the positive shell representation. The heat
+of that part is at most C(s0) exp[-(t-s0)/log t]. Conversely, for
+each fixed eps>0 integrate over masses from (1+eps/2)/log t to
+(1+eps)/log t. Eventually this lies within the prescribed positive
+soft density. Its additional exponential factor is at least
+exp[-t^(1/(1+eps/2))], and phi(tM)>=c exp[-(1+eps)t/log t] there
+by the large-real-argument Bessel bound. All other losses are powers
+of t or log t. Letting eps decrease proves the first asymptotic in
+(6). By positivity h(t)=-(log C)'(t) is decreasing. Bound h(t)
+from above and below by secants of -log C between t and fixed
+multiples (1-eps)t or (1+eps)t, with 0<eps<1. The first asymptotic
+then gives h(t)~1/log t. Integration on [t,t+T] proves the second
+one. These fixed-lag conclusions persist after regularizing a single
+point source by any fixed positive time. They concern also a
+gapless completion whose trace spectrum has no null atom.
+
+The contrast with an analytic bound on the high-mass change is
+sharp in one direction. If int exp(cM)|d sigma|<infinity for some
+c>0 and all nonnegative even moments in (4) vanish, symmetrize the
+measure on the entire real mass line. Its Fourier transform is
+analytic on a strip, all derivatives at zero vanish, and hence the
+measure vanishes by uniqueness. The preceding construction has
+superpolynomially small high-mass change without exponential control.
+A factorial or quasianalytic remainder estimate, a genuinely
+nonlinear Ward relation, or other infrared Wilson input is not
+supplied by agreement of all short-distance powers of a covariance.
+
+The Bessel identities used in sections 1 and 3 are in the NIST
+Digital Library of Mathematical Functions, 10.31.1, 10.32.10 and
+10.40.2, https://dlmf.nist.gov/10.31.E1 ,
+https://dlmf.nist.gov/10.32.E10 and https://dlmf.nist.gov/10.40.E2 .

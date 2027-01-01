@@ -1,0 +1,150 @@
+PHYSICAL CHANNELS RETAINED BY TREE GAUGE AND REPLICA PARITY
+2026-11-17. Analytical scope checks; not Lean certificates.
+
+The continuum mass gap remains UNPROVED. These calculations identify
+which channels must remain in the next collective estimate following
+PinnedReplicaPathDecayAndHealthyElimination.txt. They do not assert that
+the full Yang--Mills measure is Gaussian or gapless. Parent and agents
+collective_wilson and replica_sdpi checked the stated identities.
+
+1. EXACT TREE-GAUGE KINETIC CORRELATIONS
+
+For temporal coupling b>0, let C_b be the original physical temporal
+Wilson convolution, normalized so that C_b 1=1. Write
+a=I_2(b)/I_1(b), c=I_3(b)/I_1(b), d=I_5(b)/I_1(b).
+For a simple fundamental-representation cycle C of length ell,
+
+                  C_b chi_C=a^ell chi_C.                (1)
+
+After exact maximal-tree gauge fixing, a chord is the holonomy of its
+fundamental cycle. Its character is therefore attenuated by a^ell,
+rather than a. Gauge fixing does not replace C_b by independent
+single-chord Wilson noises.
+
+This difference includes measurable correlations. Take two fundamental
+cycles C1,C2 sharing one tree path of k>=1 edges and otherwise disjoint.
+Put L=ell1+ell2-2k. Starting from the identity configuration, one-step
+noise can be sampled as independent central Wilson increments on the
+original edges, followed by gauge projection. Condition on the shared
+path holonomy H. Integrating the disjoint remaining edges gives the
+two conditional character means a^(ell_i-k) Tr H (orientation does
+not matter for SU(2) characters). Therefore exactly
+
+ Cov_I(chi_C1,chi_C2)
+       =a^L [1+3c^k-4a^(2k)]>0.                        (2)
+
+The bracket is Var(Tr H): E Tr H=2a^k, and the identity
+(Tr H)^2=1+chi_1(H) gives E(Tr H)^2=1+3c^k. The path law has strictly
+positive Haar density, so the variance of this nonconstant character
+is strictly positive at every finite b.
+
+The same correlation persists in per-link-center-even observables:
+
+ Cov_I(chi_1,C1,chi_1,C2)
+       =c^L [1+3c^k+5d^k-9c^(2k)]>0.                   (3)
+
+Here chi_1 is the spin-one character of dimension3, and its square
+is chi_0+chi_1+chi_2. For fixed k, the brackets in (2),(3) are
+6k^2/b^2+O(b^(-3)) and96k^2/b^2+O(b^(-3)), respectively.
+
+Two long tree cycles can moreover have symmetric difference equal
+to one elementary plaquette: their lengths can be k+1 and k+3 with
+k shared edges. In the product of their characters, shared-path
+spin-zero projection gives (1/2)chi_elementary, with eigenvalue a^4,
+independent of k. The adjoint product contains (1/3)chi_1,elementary,
+with eigenvalue c^4. Rapid attenuation of individual long chord
+characters does not exclude slower local-loop channels in products.
+The full recoupling must be retained.
+
+2. THE QUADRATIC KINETIC METRIC EXPLAINS THE SAME EFFECT
+
+This paragraph is an exact calculation in the quadratic expansion at
+the IDENTITY flat configuration, not a replacement for the original
+Wilson law. General flat torons require covariant incidence and
+holonomy-shifted momenta.
+Let D be the spatial vertex-to-edge incidence, J insert the chord
+coordinates, and Z be the fundamental-cycle matrix with chord block I.
+Temporal gauge integration projects onto
+
+ Pi=I-D(D*D)^dagger D*,
+ G=J*Pi J=(Z*Z)^(-1).
+
+The first identity is the orthogonal projection off gradients; the
+second follows from Pi=Z(Z*Z)^(-1)Z* and J*Z=I. Hence chord increment
+covariance is b^(-1)Z*Z. The diagonal entries of Z*Z are fundamental-cycle
+lengths; covariance diagonal entries are those lengths divided by b.
+At least one such length is at least the torus side length,
+because the fundamental cycles must span nontrivial winding cycles.
+
+Using curvature F=d_1 A, while retaining all Bianchi constraints,
+gives local covariance b^(-1)d_1d_1*. Curvature does not capture harmonic
+winding modes: their separate holonomy coordinates must also be kept.
+Bianchi constraints alone do not restore these omitted coordinates.
+On a cubic spatial torus
+d_1d_1*<=12I. This removes the artificial tree-path dependence but
+retains the kinetic metric. The isotropic quadratic transfer then has
+
+ f(k)=2 asinh(sqrt(lambda(k))/2),
+ lambda(k)=4 sum_i sin(k_i/2)^2,
+
+which still tends to zero at small spatial momentum. Thus the correct
+metric repairs a coordinate error; it does not itself generate the
+missing non-Abelian physical mass.
+
+3. SOURCE PARITY DOES NOT AUTOMATICALLY REQUIRE A SURFACE
+
+In the exact signed replica expansion, write A_e=(U_e+V_e)/2,
+B_e=(U_e-V_e)/2. A real fundamental plaquette source has difference
+
+ delta F_p=2 sum_(S subset boundary p, |S| odd) f_(p,S) sigma_S,
+
+where f_(p,S) is the corresponding real ordered A/B product coefficient.
+Let occupied constraints have incidence matrix H over GF(2) and
+consistent right-hand side b. If x encodes the spin signs, then
+
+ E[(-1)^(t dot x)|H,b]=0 unless t is in Row(H).
+
+When H^T lambda=t, that conditional expectation equals
+(-1)^(lambda dot b), independently of the chosen solution lambda.
+This gives an exact source covariance sum over odd S,T with
+1_(S symmetric-difference T) in Row(H), including its parity sign.
+The original orbit distribution and full constraint normalizer remain.
+
+The row-span test is sharper than bare connectivity, but singleton
+source terms can propagate along pair-factor paths. There is an actual
+all-good Wilson witness. Set temporal links and all spatial links
+except one spatial-link worldline to I. On it take
+
+ q_t^+=exp(i(alpha+delta)), q_t^-=exp(i(alpha-delta)),
+
+constant in time, with small nonzero alpha,delta. Spatial plaquettes
+have only one variable link and give constants to the two-replica swap
+action. Temporal plaquettes give exactly a zero-field Ising cycle with
+J=2 beta sin(delta)^2>0. A spatial plaquette source has
+
+ delta(Re q_t)=-2 sin(alpha)sin(delta) sigma_t.
+
+For the normalized adjoint source F_t=[4(Re q_t)^2-1]/3, which is
+even under the link-center flip, its difference is
+
+ delta F_t=-(4/3)sin(2alpha)sin(2delta) sigma_t.
+
+A single occupied pair path therefore meets the source row-span
+condition with nonzero coefficient. All original and swapped
+plaquettes can be arbitrarily near I. The nonzero coefficients and
+pair couplings persist under small generic perturbations. Gauge
+invariance and center-evenness alone impose no deterministic surface
+requirement. This witness does not estimate its annealed probability;
+the separate pinned-path note pays that probability under its exact
+common-exterior conditional law.
+
+4. CONSEQUENCE FOR THE NEXT ESTIMATE
+
+Exact tree fixing is legitimate, but the remaining local loop channels
+must retain shared-path fusion and their physical kinetic metric.
+Exact source parity is legitimate, but cannot replace path-probability
+control by an automatic surface constraint. The unresolved task remains
+an estimate for the collective conditional means under the ORIGINAL
+interacting marginal, with the complete replica normalization and a
+uniform physical decay rate. None of the identities above proves that
+estimate or an unsurpassable obstruction to it.

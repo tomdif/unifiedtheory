@@ -1,0 +1,402 @@
+TYPICAL SPATIAL GAUGE-ORBIT COERCIVITY IN THE HOMOGENEOUS WILSON LAW
+18 November 2026. Finite-lattice analytical estimates and a physical test.
+
+1. Statement on the actual four-torus
+
+On a homogeneous SU(2) Wilson torus of side N with probability Haar
+reference and density proportional to exp(beta sum_p Re U_p), take an
+entire spatial slice at time t. In right-translated link coordinates let
+
+   (D_t v)_(x,i) = v_x - Ad(U_(x,i,t)) v_(x+i),   i=1,2,3,
+   L_t = D_t^* D_t .
+
+Site vectors are real three-component colors. The gradient and all
+norms use counting measure. On the matched trajectory beta comparable
+to log N the following event has probability at least
+
+          1-C N^4 exp[-c(1+beta)^(3/2)]:
+        L_t >= c'/(1+beta) I   SIMULTANEOUSLY for every t.           (1)
+
+This is a lower bound for a random covariant Laplacian under the
+original interacting measure. Its small eigenvalues describe almost
+unbroken local gauge rotations. The physical transfer acts instead
+on gauge-invariant functions of the links. Sections 4-5 test this
+distinction without assuming a vacuum law for a finite thermal slice.
+
+2. Two local plaquettes under arbitrary exterior fields
+
+Use the spatial plaquettes p=(1,2) and q=(1,3) with common base x.
+Keep just the direction-2 edge based at x+e_1 and the direction-3
+edge based at x free, fixing all other fields. No plaquette in the
+four-dimensional action contains both retained edges: a plaquette
+containing directions 2 and 3 has constant first coordinate. Each
+loop contains just its own retained edge once. The conditional link
+laws are independent densities proportional to exp(h dot z) on S^3,
+|h|<=6 beta, because each link is in six plaquettes. Fixed left and
+right quaternion multiplications and inversion are orthogonal maps;
+the same conditional description holds for the two based holonomies.
+The construction also works for many such pairs if their neighborhoods
+are disjoint and no action plaquette touches two retained edges from
+different pairs.
+
+For any unit color axis e and one such random Q the uniform estimate
+for 0<r<=1/2 is
+
+           Pr(|Im Q cross e|<=r) <= C(1+|h|) r^2.                   (2)
+
+Write y for the two components perpendicular to e. Under Haar these
+are uniform on the two-dimensional unit disk. The remaining real
+component and the component parallel to e lie on a circle of radius
+sqrt(1-|y|^2). Write the tilt in these orthogonal planes as b,a,
+respectively, with t=|h|. The marginal density of y is proportional to
+exp(b dot y) I_0(|a|sqrt(1-|y|^2))/Z(t), Z(t)=E_Haar exp(h dot Q).
+Integrating over an angular cap of radius (1+t)^(-1/2) about the
+tilt direction gives Z(t)>=c exp(t)/(1+t)^(3/2). The circular
+integral I_0(u)<=C exp(u)/sqrt(1+u), by 1-cos theta>=c theta^2
+for |theta|<=pi. If |a|>=t/2 and |y|<=1/2 the density is <=C(1+t)
+by Cauchy in the exponent. Otherwise the angle between the two unit
+vectors (|a|,|b|)/t and (sqrt(1-|y|^2),|y|) is at least pi/6;
+the exponent is <=sqrt(3)t/2, and the same bound follows. The case
+t=0 is direct. Integrate over |y|<=r to obtain (2).
+
+Set v=Im U_p, w=Im U_q and r=epsilon/sqrt(1+beta). Applying (2)
+to each color perpendicular to the other, using conditional independence,
+shows with conditional probability >=1-C epsilon^2 that
+|v cross w|/|w| and |v cross w|/|v| both exceed r. Zero vectors
+have conditional probability zero. On this event
+
+  |v cross w|^2/(|v|^2+|w|^2) >= r^2/2.
+
+The smaller in-plane eigenvalue of vv^T+ww^T is bounded below by
+this ratio. For every color a at the base the quaternion identity
+|(Ad_Q-I)a|^2=4(|Im Q|^2|a|^2-(Im Q dot a)^2) therefore gives
+
+   |(Ad_(U_p)-I)a|^2+|(Ad_(U_q)-I)a|^2 >= 2r^2 |a|^2.              (3)
+
+Choose epsilon universally small so the failure probability is <=1/16.
+Both (3) and its good-base test are gauge invariant.
+
+3. From local rotations to all sites and a finite-range gauge projection
+
+Partition the slice into rectangular boxes of side lengths in [l,2l],
+l=ceil(sqrt(1+beta)), possible for N>=2l by integer division. In
+each box choose >=c l^3 bases on a spacing-four grid staying two
+sites away from every boundary, for large l. Given the complement
+of all selected edge pairs in a box the pairs are independent.
+By a union bound over subsets the probability that half or more
+fail is <=2^M(1/16)^(M/2) <=exp(-cM), M the number of bases. A
+union bound over boxes and slices yields the exceptional probability
+in (1). No independence of separate slices or boxes is required.
+
+On the complementary event every box has a fixed positive fraction
+of good sites. Let f=|a| for any site field a. In a box Q, Cartesian
+Neumann Poincare gives sum_Q (f-fbar)^2<=C l^2 sum_(edges in Q)
+|df|^2: use the one-dimensional telescoping/Cauchy bound in each
+coordinate and tensorize the variance. On the good subset G,
+|G| fbar^2<=2 sum_G f^2+2 sum_Q(f-fbar)^2. Thus
+
+    sum_Q |a|^2 <= C sum_G |a|^2+C l^2 sum_(edges in Q)|D_t a|^2.
+
+Here |df|<=|D_t a| by orthogonality. Telescope a around each
+of the two good plaquette loops: the squared loop mismatch is at
+most four times the sum of the squared covariant edge gradients.
+By (3) and bounded edge multiplicity, sum_G |a|^2 is bounded by
+C(1+beta) times the same box edge energy. Sum over boxes, with
+l^2<=C(1+beta), proving (1). The argument applies conditionally
+on any exterior that leaves the selected pairs free.
+
+Let H_t be the orthogonal projection on horizontal link tangents,
+ker D_t^*, including on singular fields where the kernel can change
+dimension. Put B_t=D_t D_t^*. Choose eta=c'/(1+beta) as in (1)
+and M=12 (the bound ||D_t||^2<=12 follows by summing edges).
+For j>=1 use the real polynomial
+
+   p_j(x)=T_j((M+eta-2x)/(M-eta))/T_j((M+eta)/(M-eta)),
+
+where T_j is the Chebyshev polynomial. It satisfies p_j(0)=1,
+|p_j|<=1 on [0,M], and |p_j|<=2 exp[-2j sqrt(eta/M)] on [eta,M],
+since arcosh((1+z)/(1-z))=2 atanh(sqrt z)>=2 sqrt z.
+The nonzero spectra of B_t and L_t agree, so
+
+  E max_t ||H_t-p_j(B_t)|| <= 2 exp[-c j/sqrt(1+beta)]
+                                +2 C N^4 exp[-c(1+beta)^(3/2)].     (4)
+
+The polynomial is equivariant under vertex gauge transformations. Its
+matrix only connects edges at most j local edge-adjacency steps apart,
+as B_t itself connects edges sharing a vertex. Its norm is <=1 on
+EVERY configuration. At j=ceil((1+beta)^(3/2) log(2+beta)) the
+error is smaller than every power of a on the matched trajectory,
+and the physical radius aj tends to zero. The same statement in any
+fixed finite L^p follows from the uniform bound and (1). It allows
+polynomially bounded insertions to pay for the exceptional event.
+This solves a locality issue for the horizontal projection itself,
+without a global gauge choice or an inverse-moment assumption.
+
+4. Many negative physical tangent directions on essentially every sample
+
+Use the actual weak-coupling slope c_G=11/(3 pi^2) from
+PhysicalWindowConditionalScreening, section 5 (see its eq. (9)), and
+the fixed-cell chessboard input of ChessboardCollarClusters, sections
+2-4. At every fixed physical side P, for each
+
+                   0 < d < 3-(15/2)c_G,
+
+with probability tending to one EVERY spatial slice contains at least
+N^d disjoint local gauge-invariant Wilson-loop gradients on which
+the Hessian of the full four-dimensional Wilson price has quotient
+at most -c_0. Each gradient is supported on just one time slice.
+On their span in that slice the same bound holds. This occurs
+simultaneously with (1). The exponent interval is nonempty, with
+upper endpoint about 0.214. The action with its factor beta has
+quotient at most -c_0 beta. Here is a construction using only the
+four elementary spatial plaquettes incident to one edge.
+
+Take all links in the neighborhood equal to I except an oriented
+spatial edge e with U_e=cos(theta)+n sin(theta), n an imaginary
+unit quaternion. Write d_1 for ordinary spatial coboundary on edge
+fields, delta_e for the unit edge current, and x=d_1^*d_1 delta_e.
+For any configuration the bounded scalar source
+
+               F_e = sum_(four spatial p incident to e) Tr Ad(U_p)/3
+
+is gauge invariant and unchanged by changing the sign of any link.
+Its gradient is horizontal on that slice, hence also for the full
+spacetime gauge action with zero temporal components. At the given
+reference its gradient consists of Cartan edge components proportional
+to x along n, with common scalar -(8/3)sin(theta)cos(theta). Indeed
+the oriented face angle is (d_1 delta_e)_p theta, the trace is
+(4 cos^2(theta)-1)/3, and a perpendicular variation has zero first
+derivative in this commuting configuration. For an aligned tangent
+x the geodesic stays in the Cartan subgroup and the Hessian is
+the sum of cos(theta_p) (dx)_p^2 over spacetime plaquettes.
+
+Now x_e=4, there are twelve other entries +/-1, and ||x||^2=28.
+For the spatial curl d_1 x, the four incident faces have values +/-7
+and twenty others have values +/-1. Indeed d_1 delta_e is a signed
+nearest-neighbor dipole in each of two orientations. Since its next
+coboundary vanishes, d_1 d_1^* on it is the componentwise cubic
+Laplacian: each dipole gives +/-7 at the two ends and ten +/-1
+at their other neighbors. The two temporal faces per spatial edge
+contribute 2(16 cos(theta)+12). Thus the
+full four-dimensional Rayleigh quotient on the actual gradient is
+
+                   (228 cos(theta)+44)/28.                            (5)
+
+For -1/4<=cos(theta)<=-2/9 this is <=-5/21. The gradient is
+uniformly nonzero there. By compactness of this interval and the
+possible axes n, (5) remains <=-c_0<0 when all other links in a
+fixed neighborhood are sufficiently close to I in a tree gauge.
+Include every edge in a plaquette touching the support of the
+gradient. The support is fixed even after perturbing the links.
+
+Here is the probability estimate; (5) alone is pointwise. For each
+slice choose a layer of M >= c N^3 disjoint admissible fixed cells
+with designated edges well inside. Translate the cell tiling in
+time so all the edges lie on that slice. Use a spanning tree in
+each cell avoiding its designated edge. The gauged values of all
+other links depend only on these other links. Call a cell usable
+if those other links are in the fixed identity neighborhood in this
+gauge. Whenever its original sum of all internal plaquette prices
+is sufficiently small, it is usable: each tree loop has a fixed
+finite filling in the contractible cell. By the cited chessboard
+bound, the probability of any prescribed k unusable cells is
+<=exp(-c beta k) for large beta; the sufficient small-price event
+is inspected before conditioning. Thus fewer than M/2 usable cells
+has probability <=exp(-c' beta M) by a subset union bound.
+
+Given the complement of all designated edges, usability is known.
+The conditional laws of their gauged values are independent exp(h
+dot q)/Z(h), |h|<=6 beta. Uniformly for each h, the event
+-1/4<=Re q<=-2/9 and (Im h) dot (Im q)>=0 has probability
+>=c exp[-(15/2) beta]. Its Haar mass is bounded below uniformly
+(the axis restriction costs at most half), its Boltzmann numerator
+is >=exp(-3 beta/2) and the normalizer is <=exp(6 beta).
+Therefore the number of witnesses among the usable cells is bounded
+below in distribution by a binomial with at least M/2 trials and
+that success probability. It has mean at least
+N^(3-(15/2)c_G+o(1)). A Chernoff lower tail and then a union over N
+time slices show the claimed N^d count on all slices. Supports in
+separate cells touch no common plaquette; the Hessian cross terms
+and tangent inner products vanish. Intersect with (1).
+
+This rules out a positive lower bound for the bare horizontal Hessian
+on configurations of probability tending to one. The lower-energy
+spectrum of the positive physical transfer concerns an average over
+histories; a negative tangent direction in the action is not a
+negative excitation energy. In particular a witness is a local
+hot plaquette. For a path of successive witness edges whose spatial
+steps have bounded range, choose an incident spatial face at each
+time. On the witnesses these distinct faces have negative trace
+after taking the fixed identity neighborhood small enough. The
+many-face bound of CenterLiftSwitchingAndAdjointWilsonRecovery, (1),
+bounds the probability for specified faces by exp(-c beta J).
+At most C N^4 K^J such length-J paths exist. For a sufficiently
+large FIXED J the probability of any one tends to zero. Static
+nonconvexity on typical slices and a persistent physical-time
+excitation are genuinely different estimates.
+
+5. The conditional mean in a physical singlet channel
+
+For the original thermal law at even time length N take walls
+X=U_0, Y=U_(N/2), integrating every temporal link as usual. For a
+centered real single-slice gauge-invariant observable F and 0<d<N/2,
+write g=E[F(U_d)|X,Y]. Reflection relates the two arcs on either
+side of the walls and they are conditionally independent. Hence,
+with C_F the original periodic centered covariance,
+
+ E g^2=C_F(2d),     E[g F(X)]=C_F(d),
+ C_F(d)^2/C_F(0) <= E |E[F(U_d)|X]|^2 <= C_F(2d).                  (6)
+
+The zero-variance case is trivial. The signs of the measured physical
+source are retained and no finite-period state has been replaced by
+a Perron distribution.
+
+Here is an explicit predictor on X alone for the genuinely interacting
+singlet mean. Use UnconditionedWallReadoutsAndThermalWork, section 7.
+Fix its real smooth compact smearing phi and its variance v=sigma^2>0.
+On the matched Wilson lattice L=floor(beta^(1/1000)), define the
+bounded raw radial observable f(U_d)=exp(-|S_L(phi;U_d)|^2/(2v)).
+Here S_L is the spatially transported 12-curvature sum with weights
+L^(-1)phi(x/L). Fix s>0, d=floor(s L), let
+
+   phi_s = exp(-s sqrt(-Delta_space)) phi,
+   v_s = v integral exp(-2s u) dQ(u),
+
+where Q is the unit spectral law in section 7 of the cited note.
+The following initial-slice radial function is written first with
+a cutoff phi_(s,J) multiplying phi_s by a smooth bump equal to one
+on |x|<=J and zero beyond 2J:
+
+  p_(s,J)(X)=(v/(2v-v_s))^(3/2)
+         exp[-|S_L(phi_(s,J); X)|^2/(2(2v-v_s))].                   (7)
+
+For the UNCENTERED conditional mean one has
+lim_(J->infty) limsup_mesh ||E[f(U_d)|X,Y]-p_(s,J)(X)||_2=0 at
+fixed P. In particular the extra wall Y changes the optimal
+prediction in L^2 by an amount tending to zero on this scale.
+
+To prove this assertion expand the squared error into three measured
+moments. Its first term equals E[f(U_d) f(U_(-d))] by the original
+bridge identity. Its second uses E[f(U_d)p_(s,J)(X)], and the last
+is a one-slice square. For each fixed J the quantitative characteristic
+estimate and the scaled Fourier limit of the cited section apply
+to these joint radial readouts: coefficient sums are O_J(L^2)
+times the Fourier parameters and supports lie in the allowed
+R=floor(beta^(1/16)) box. Distinct smearing cross covariances follow
+by the polarized Fourier integral. In the limiting free field the
+vectors at -s,+s have equal per-color variance v and cross covariance
+v_s. The vector with initial profile phi_s has variance v_s and
+cross covariance v_s with each of them because its Fourier multiplier
+is exp(-s|k|). Conditional on this vector, the two other vectors have
+independent Gaussian innovations of variance v-v_s. Integrating
+exp(-|.|^2/(2v)) over one innovation gives precisely (7). Thus all
+three moments coincide in the limit J->infty. Truncation converges
+in H^(1/2), the norm controlling the curvature variance: the Poisson
+convolution phi_s is smooth with O((1+|x|)^(-4)) decay and bounded
+square-integrable first derivatives, so cutoff converges even in H^1.
+Conditional expectation onto X is an orthogonal projection and (7)
+is X-measurable, proving the claim about the second wall.
+
+For the centered f, the normalized variance explained by X at d~sL
+therefore tends to C_free(2s)/C_free(0), strictly between zero and
+one. Here C_free(s)=(4-r(s)^2)^(-3/2)-1/8 and r(s)=integral
+exp(-s u)dQ(u). This also follows for the two walls directly from
+(6). At fixed positive physical distance from BOTH walls the two-wall
+explained variance of this same normalized observable goes to zero:
+periodic spectral positivity makes C_f decrease up to N/2 and
+symmetric about that point. Compare C_f(2d) to C_f(floor(R)) when
+min(d,N/2-d)>=R, and use the Ward error and the bound in eq. (6)
+of the cited note. All these properties still hold in the limiting
+bounded moments after conditioning observations on the event (1):
+its complement has vanishing probability. The exact bridge identities
+above are asserted for the original unconditioned law.
+
+In the original projected Wilson transfer the kinetic kernel C(U,V)
+is vertex gauge invariant separately in U and V. Its logarithmic
+derivative in U is already horizontal at every U,V. The Perron
+conditional derivative of a singlet is its covariance against this
+score, by AdjointHolonomyCoercivityAndSingletWilsonResponse, (1).
+Applying the newly local projection (4) does not reduce this term.
+Equations (6)-(7) compute one family of conditional means; these
+shrinking-support observables have vanishing weight at each fixed
+physical energy, including after normalization at equal time. A
+norm-relative upper estimate for the calibrated physical sources
+after a fixed positive heat buffer is still required. In particular
+(1) is an estimate on the orbit metric and supplies no such physical
+exponential rate.
+
+6. Spatial support of the negative subspace and its annealed weight
+
+One can also control these negative directions from above in the
+original Wilson measure. Work on the full four-dimensional link space
+in right-translated coordinates and use its horizontal projector P.
+The four-dimensional orbit metric is bounded below by the direct sum
+of the spatial metrics in (1), since the temporal edge energy is
+nonnegative, and bounded above by 16. Thus the same local-polynomial
+approximation holds with 16 replacing 12. Let S be the full price,
+H=P Hess(S)P and E_g the spectral projection of H onto (-infinity,-g]
+for 0<g<=1. No beta factor is included in H.
+
+For a single plaquette take a product of link geodesics. Its varying
+holonomy can be written as four ordered exponentials followed by U_p;
+the four generator vectors are the signed transported tangents w_i.
+Differentiation bounds its price Hessian below by
+Re U_p |sum_i w_i|^2-C |Im U_p| sum_i |w_i|^2, since the remaining
+quadratic terms are commutators of pairs of generators. Call a face
+hot when 1-Re U_p>c_1 g^2. On the other faces the first term is
+nonnegative and, using bounded edge incidence and small enough c_1,
+the sum of their Hessians is bounded below by -g/2 times the identity.
+Write A=P Hess_good P and H=A+P V P. The unprojected remainder V has
+both indices on the set B of edges of hot faces, and ||V||<=C. By
+min-max, rank E_g<=rank(PVP)<=3|B|. With V_4=N^4, the single-face
+exponential moment in RectangularWilsonCoversAndPerronSources, (1)-(2),
+gives, without conditioning on (1),
+
+             E rank E_g / V_4 <= C exp(-c beta g^2).                 (8)
+
+For 1<g<=||H||<=C the same proof caps the hot threshold at a fixed
+constant. Integrating the rank tails yields V_4^(-1) E Tr(H_-^p)
+<=C_p beta^(-p/2) for every fixed p>0. For a deterministic tangent
+the annealed projection norm satisfies ||E E_g||<=C exp(-c beta g^2).
+In fact independent vertex rotations force the expectation to be
+block diagonal by the source vertex of each edge in right-translated
+coordinates, and spatial and temporal translations give identical
+vertex blocks. Their operator norms are bounded by the trace per
+vertex. A gradient which follows the hot faces is random, as in (5).
+
+Here is a stronger estimate which controls the full subspace on
+the typical orbit event, without selecting individual eigenvectors.
+Write q(e)=dist(e,B) in the adjacency graph of edges sharing vertices.
+If there are no hot faces then E_g=0. Otherwise for every vector v,
+
+         ||1_(q>=k) E_g v|| <= (C/g) exp(-c g k/sqrt(1+beta)) ||v||. (9)
+
+For details first conjugate P by exp(t q) at t=c g/sqrt(1+beta).
+On the event (1), the Chebyshev polynomials of degrees j l for
+l=ceil(sqrt(1+beta)) approximate P in norm by C exp(-c'j).
+Successive differences have range <=j l and norm <=C exp(-c'j)
+(change C for the first term). If an operator D has range r then
+its weighted version has norm <=exp(r|t|)||D||, and the difference
+from D is <=C r |t| exp(r|t|)||D|| for r>=1. To verify these facts,
+pair exp(i z q)D exp(-i z q) against unit vectors. For real z this
+trigonometric polynomial is bounded by ||D|| and it has frequencies
+in [-r,r]. The maximum modulus principle on the disk and its exterior
+gives its bound at complex z; apply Cauchy's derivative bound at
+radius 1/r and integrate to get the difference estimate. Summing
+the differences yields ||P_t-P||<=C |t|l, where the subscript means
+conjugation. The good-face Hessian has fixed range and bounded norm,
+so choosing c small gives ||A_t-A||<=g/4. In particular
+||exp(-u A_t)||<=exp(3gu/4) by its real-part lower bound.
+Since V is supported on B on both sides, ||exp(tq)PVP||<=C.
+
+Integrate the derivative of exp(-u A) E_g exp(uH) from zero to
+infinity. The end at infinity vanishes since A>=-g/2 and H<=-g
+on E_g. The resulting identity is
+E_g=integral exp(-uA)(A-H)E_g exp(uH) du. Left multiply by exp(tq),
+use A-H=-PVP, and bound the integral by C integral exp(-gu/4)du.
+This proves (9). For fixed curvature depth g, pointwise negative
+directions are numerous by section 4, but their deep spectral
+subspace stays near hot plaquettes with length scale O_g(sqrt(beta)).
+The estimates deteriorate as g approaches zero. Nor does the price
+Hessian include the measure and temporal propagation of the physical
+Hamiltonian. No singlet energy gap follows from (8)-(9).

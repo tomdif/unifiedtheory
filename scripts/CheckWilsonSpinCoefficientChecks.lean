@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonSpinCoefficientChecks
+
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.commutator
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.ordered_crosses
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.spin_sum
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.backward_product
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.real_odd
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.shifted_square
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.direct_terms
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.equal_row
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.other_row
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.projection_residual
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.moment_split
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.four_integral
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.four_first
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.four_constrained
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.three_constrained
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.green_floor
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.negative_four
+#print axioms UnifiedTheory.Audit.WilsonSpinCoefficientChecks.negative_three

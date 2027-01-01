@@ -1,0 +1,181 @@
+A lower density of discrepancies for the same-cut minimum-action center lift
+19 November 2026
+
+1. The obstruction on the actual Wilson law
+
+Let w be the number of plaquette sign disagreements of the actual spatial
+cut with an action-minimizing lift of its adjoints, as in
+ClosedSignDiscrepanciesForEveryBoundedWilsonMeasurement.txt. Work on the
+stationary homogeneous SU(2) Wilson lattice, at sufficiently large even
+spatial periods, b->infinity. There is an absolute c>0 such that, if
+V exp(-5.38 b)->infinity, then under the actual vacuum cut law
+
+             Pr( w >= c V exp(-5.38 b) ) -> 1.                         (1)
+
+In particular, on a cubic cut with N^3=V, Na fixed and
+b/log(1/a)->11/(3 pi^2), one has w/N->infinity in probability. This
+uses 5.38 < 6 pi^2/11. It concerns this particular predictor and its
+actual count. It rules out obtaining a subperimeter sign budget by
+proving that its entire discrepancy pattern is typically subperimeter.
+It does not bound the optimal degree of a measurement from below, nor
+exclude a different estimator or a physical gap.
+
+2. A compact Cartan field with four prescribed negative traces
+
+Use the real cubical cochain complex on Z^4 with the ordinary unweighted
+ell^2 inner product (one positive orientation per cell). Write d for
+the coboundary, d* for the adjoint and Delta=dd*+d*d for the lattice
+Laplacian. Put a unit one-cochain on a single spatial 1-edge e at
+time zero. Let u be its spatial coboundary on that time slice, zero
+elsewhere. Thus u has four signed unit spatial faces about e, and
+||u||^2=4. Define the positive finite-range operator on two-cochains
+
+       B = dd* (1/16) sum_(n=0)^13 (I-Delta/16)^n .
+
+On Fourier space Delta has scalar multiplier S=sum_(i=1)^4 a_i,
+a_i=2-2cos k_i. The matrix dd*/S is the orthogonal projection to
+exact two-forms off frequency zero. Thus 0<=B<=I, and B has exact
+compactly supported output B u=d A_0 with A_0 compactly supported.
+Let x=<u,Bu>. On the four marked faces (Bu)_p=(x/4)u_p. Indeed
+the spatial lattice isometries fixing the oriented edge transitively
+permute its four signed adjacent faces; u and B respect these
+isometries. The sum of the four signed coordinates is x.
+
+Here is the exact finite computation of x:
+
+  x = (1/16) sum_(n=0)^13 E[(a_1+a_2+a_3)(a_2+a_3)(1-S/16)^n]
+    = 27523629727977 / 8796093022208 .
+
+The expectation is uniform torus momentum integration; direction 4
+is time. In Fourier coordinates u=d_sp delta_e, so d* u has squared
+Euclidean length (a_1+a_2+a_3)(a_2+a_3). This yields the first line.
+For a reproducible rational evaluation expand (1-S/16)^n by the
+binomial formula. For each j<=n expand S^j by the multinomial formula
+and use E[prod a_i^m_i]=prod binom(2m_i,m_i), the constant terms of
+(2-z-z^(-1))^m_i on the independent circles. Equivalently the following
+finite pseudocode uses rational arithmetic, p a four-entry multi-index:
+
+   m(j) = sum_(|p|=j) (j!/prod p_i!)
+             sum_(i=1,2,3) sum_(h=2,3)
+             prod_l binom(2*(p_l+[i=l]+[h=l]),p_l+[i=l]+[h=l])
+   x = sum_(n=0)^13 sum_(j=0)^n binom(n,j)(-1/16)^j m(j)/16 .
+
+WilsonFourFaceStarPrice.lean verifies the four-axis moment and strict
+rational price margins in Lean v4.28.0, using binomial convolution
+and the identity sum_(n=j)^13 binom(n,j)=binom(14,j+1).
+
+Put theta=pi/2+1/10000 and realize the real flux (4 theta/x)Bu by
+commuting SU(2) link rotations exp(i (4 theta/x) A_0), using a fixed
+unit imaginary quaternion i. The four star fluxes are exactly +/-theta,
+so all their traces are strictly negative. Keep the exact price at
+those faces and use 1-cos t<=t^2/2 elsewhere. Since ||Bu||^2<=x the
+ENTIRE spacetime price is at most
+
+        4(1-cos theta) + theta^2(16/x-4)/2 < 5.376 .                  (2)
+
+Indeed replacing sin(1/10000) by 1/10000 and pi/2 by 11/7 in the
+upper bound gives the rational 24164354998417707322793 /
+4495526188902910000000 < 5.376. All links outside a fixed finite
+stencil are identity. The strict sign and action margins are essential.
+
+3. A genuine conditional lower bound for inserting the star
+
+Pack disjoint constant-size spacetime boxes along the central spatial
+cut, with the compact test stencil strictly inside each, leaving at
+least two unused fine cells between boxes. There are m>=c_0 V such
+boxes on growing spatial tori. Take a fixed time slab enclosing them
+with two exterior cuts beyond all marks. Hide links inside each box,
+for example all links with both endpoints in the box, and condition on
+all other links including both endpoint cuts. Conditionally the private
+fillings in the m boxes are independent under the true stationary
+path: the Wilson density factors by boxes, since no face touches two
+private sets, and both Perron factors are retained.
+
+Call a box exterior good if it admits a filling for which all prices in
+a slightly enlarged coordinate box containing its touching faces are
+at most epsilon. Epsilon is a sufficiently small NUMERICAL constant
+fixed once. The actual path supplies a candidate. By the single-face
+deletion estimate from NegativePlaquetteClustersOnThePreparedWilsonCut.txt
+section 3, any one face has vacuum tail at most (2+b)^C exp(-b epsilon);
+the enlarged box contains only a fixed number of faces. Consequently
+the expected fraction of nongood exteriors tends to zero. By Markov,
+with probability tending to one at least m/2 boxes have good exteriors.
+Their enlarged boxes are chosen disjoint from other private sets, so
+these indicators are measurable functions of the conditioned data.
+
+In a good box fix one favorable witness. Go to coordinate tree gauge
+in the enlarged box, solely to compute trial link values. Every link
+is then within C_box sqrt(epsilon) of identity: its fundamental loop
+is a product of boundedly many transported elementary curvature
+plaquettes in this fixed rectangle, by sorting the coordinate path.
+Multiply the witness links by the chosen compact Cartan link values
+in that gauge and undo the same fixed vertex gauges. Only private
+links change. At epsilon->0 the resulting prices on ALL touching
+faces approach those of the trial field uniformly, since there are
+only finitely many faces and products of four unit quaternions are
+uniformly continuous. Thus epsilon and a further fixed chordal cap
+radius can be chosen so that every private filling in the resulting
+product caps has four negative central star traces and total touching
+price <5.38. This uses the strict margins in (2); it is independent
+of b, volume and exterior. Boundary faces contribute to this price.
+
+The conditional density on the private links is exp(-b times the sum
+of complete touching prices), divided by its integral against product
+probability Haar. That denominator is at most one. The fixed product
+caps have a positive mass independent of the exterior by Haar
+invariance. Thus on each good exterior the conditional probability
+of four negative central traces is >=c_1 exp(-5.38b). This argument
+requires no disjointness of boundary links between different potential
+fillings of one box and no gauge fixing in the conditional integral.
+
+4. From the local event to disagreement of every minimizing lift
+
+If all four spatial faces incident to the central link have negative
+traces in the actual cut, every minimizing lift of the same adjoints
+must disagree with at least one of those four signs. Otherwise flipping
+only that central link in the proposed minimizer strictly decreases
+its spatial action. This implication needs no assumption about the
+field outside the star or about uniqueness of the minimizing lift.
+
+Conditional on the common exterior with >=m/2 good boxes, the star
+events are independent Bernoulli trials with probabilities at least
+p=c_1 exp(-5.38 b). Their sum is below mp/4 with probability at most
+exp(-mp/16) by the multiplicative Chernoff bound. The marked stars
+on distinct boxes have disjoint faces, so each success contributes
+at least one to w. Removing conditioning proves (1), since mp diverges.
+All constants can be extremely small due to the fixed neighborhood;
+this is an asymptotic statement at the specified coupling normalization.
+
+5. Uniformity on arbitrary bounded-energy states, including rare inputs
+
+In fact (1) is uniform on the entire original physical band, and
+has a padded transfer version. Fix r_0 numerical, large enough for
+every enlarged box and for at least one further time layer at each
+end. With the m and p of section 4 and sufficiently large b,
+
+ ||P^(r_0) 1_{w<mp/4} P^(r_0)||
+              <= exp(-mp/16) + exp(-c_box b m).                       (3)
+
+On exteriors with >=m/2 good boxes, the conditional Chernoff bound
+remains valid with both outer cuts fixed, since they already belong
+to the retained data. Against arbitrary normalized complex endpoints
+take absolute values; the remaining unmarked integral has norm <=1.
+
+If fewer than m/2 boxes are good, every filling has at least one
+price exceeding epsilon in each of floor(m/2) distinct enlarged boxes.
+These boxes have disjoint sets of faces. Choose the boxes and one face
+in each, then sum over all choices, at most 2^m C_box^m. For any one
+choice, pointwise cost and the mixed-face deletion norm in section 3
+of NegativePlaquetteClustersOnThePreparedWilsonCut.txt bound the
+corresponding marked kernel norm by
+exp[(-b epsilon+C log(2+b)) floor(m/2)]. All faces lie strictly
+inside the fixed outer endpoints. The number of choices is absorbed
+for b sufficiently large, proving the second term in (3).
+
+For unit g in [0,E] the probability under |g|^2 pi of w<mp/4 is at
+most the right side of (3) times exp(2r_0 aE). For a normalized
+heat preparation at s>=2r_0 a the multiplier is G(s-2r_0 a)/G(s).
+The vacuum is included. Thus the large number of spatial-lift errors
+also occurs on a hypothetical soft state. The estimates examine
+the occupation of that sign pattern; they do not imply a decay rate
+for the state's connected heat in physical time.

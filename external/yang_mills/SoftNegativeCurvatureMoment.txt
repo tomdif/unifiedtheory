@@ -1,0 +1,126 @@
+AN ACTUAL NEGATIVE-CURVATURE MOMENT THROUGH THE SOFT BOUNDARY
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical argument; not Lean formalized.
+
+1. Result
+Let M be the full gauge-saturated four-toron flux family on the periodic
+4^4 lattice. At p in M write
+ D(p)=max(0,rho(u)-min_k delta_k(alpha2)-min_k delta_k(alpha3)).
+Thus -D is the most negative normal Hessian eigenvalue when D>0.
+Let pi be the normal projection onto M in a fixed sufficiently small
+tube, and chi a fixed cutoff equal to one in a smaller tube.
+For an exact scalar eigenfunction AF=lambda F,0<lambda<=2,
+       integral chi^2 D(pi U) dnu_dF <= C beta^(-1/2),        (1)
+for sufficiently large beta. The constant is finite at fixed volume
+but has not been numerically bounded. The full Wilson state weight is
+used, with all links fluctuating. This is not a physical mass bound.
+
+Unlike the earlier exclusion of D>=kappa for fixed kappa, (1) also gives
+ nu_dF{chi=1,D(pi U)>=epsilon_beta}
+                     <=C/(sqrt(beta) epsilon_beta).         (2)
+For example epsilon_beta=beta^(-1/3) gives an O(beta^(-1/6)) upper bound.
+No uniform exponential estimate at D=0 is inferred.
+
+2. Smooth candidate modes, including where their eigenvalues cross zero
+The negative plane eigenvalue is a smooth isolated eigenvalue -rho(u)
+of complex multiplicity two. For each of the 16 spectator Fourier pairs
+it gives a four-dimensional REAL normal bundle with eigenvalue
+ a_k(p)=-rho(u)+delta_k2(alpha2)+delta_k3(alpha3).
+These bundles are orthogonal. They are defined on either side of a=0;
+no positive/negative spectral projection of changing rank is used.
+All other normal eigenvalues are positive on M. Hence
+ min spec Hess S(p)=-D(p),
+              4 sum_k max(-a_k(p),0) >=4D(p).                (3)
+The factor four is the exact magnetic and real multiplicity.
+
+Choose local frames for these fixed-rank bundles over M. In its normal
+tube, extend them as vector fields tangent to the NORMAL FIBERS of pi.
+Smooth Gram--Schmidt makes them orthonormal within the fiber tangent
+space; at p they agree with the original normal frame. Such frames
+exist locally with bounded derivatives on a smaller fixed chart.
+Complete them to a local orthonormal frame of the full ambient tangent
+bundle. No global bundle trivialization is needed.
+
+Crucially, for any parameter function a_k(pi U), each of these vertical
+fields E satisfies E(a_k o pi)=0 EXACTLY, not just to leading order.
+The same holds distributionally for theta_k=1_{a_k o pi<0}. Thus the
+choice of which four factors to reverse is constant along each normal
+fiber even at the transition. There is no derivative of a sharp
+parameter cutoff in the reversed direction.
+
+3. Variable-frame factor reversal with its extra terms retained
+After multiplication by exp(-beta S/2), set
+ Q_E=nabla_E+(beta/2)ES,
+ Q_E^*=-nabla_E-div E+(beta/2)ES.
+For a metric-compatible bundle connection, direct commutation gives
+ [Q_E^*,Q_E]=-beta E^2 S+E(div E).
+Therefore, if E theta=0,
+ integral theta |Q_E psi|^2
+  =integral theta |Q_E^* psi|^2
+       +integral theta[-beta E^2S+E(div E)]|psi|^2.           (4)
+Here E^2S=Hess S(E,E)+(nabla_E E)S. The acceleration term and
+E(div E) are retained. Formula (4) applies to theta_k above by fiberwise
+integration or bounded measurable approximation in the base variables.
+
+For an orthonormal frame, the exact weighted one-form form is
+ Q1(psi)=sum_E ||Q_E psi||^2
+                  +integral <psi,(2I+beta Hess S)psi>.
+Reverse the four factors in every candidate bundle for which a_k<0.
+Keep all nonnegative reversed norms and all unused kinetic terms.
+At the base point (3) then gives the zero-order coefficient
+                  2+beta[-D+4sum_k a_k^-] >=2+3beta D.
+
+4. The errors in a full tube are controlled by actual normal moments
+At distance d from M, smoothness on a fixed compact chart gives
+ Hess S(U)>=(-D(pi U)-C d)I,
+ Hess S(U)(E_i,E_i)=a_k(pi U)+O(d).
+Also grad S=O(d) because every point of M is critical. Since the frame
+and its first two derivatives are bounded, the additional terms in (4)
+are bounded in magnitude by C beta d+C. There are at most 64 candidate
+directions, a fixed number here. Consequently, for every one-form eta
+supported in such a chart,
+ Q1(eta)>=integral[2+3beta D(pi U)-C beta d-C]|eta|^2 dmu.    (5)
+No derivative of theta_k is hidden in C. This is why varying kappa
+does not create the old parameter-cutoff cost.
+
+Use a finite smooth scalar partition of unity on a fixed tube of the
+compact M. Its squared derivative cost is finite and independent of
+beta. Scalar IMS absorbs this cost into C in (5). Gauge-chart costs
+are included in that partition; no gauge energy is discarded.
+
+For omega=dF, H1 omega=lambda omega. Applying (5) to chi omega and
+using the exact scalar-cutoff identity gives, after normalization,
+ 3beta integral chi^2 D dnu
+   <=C+C beta integral chi^2 d dnu+integral |dchi|^2 dnu.     (6)
+FullToronConfinement.txt proves integral chi^2 d^2 dnu<=C/beta, so
+the middle term in (6) is O(sqrt(beta)) by Cauchy--Schwarz. The fixed
+normal-cutoff annulus has weight <=C exp(-c beta). Dividing by beta
+proves (1), and Markov's inequality proves (2).
+
+The actual normal second moment is currently proved for exact scalar
+states and their gradients. Thus (1) is asserted in that scope. For an
+arbitrary one-form eigenstate, (5)-(6) hold but the necessary normal
+moment is an additional hypothesis; it is not silently supplied.
+
+5. How this can enter the dilation argument
+A smooth zero-section dilation tensor that is nonnegative on the stable
+side and at its boundary can have negative part bounded by C D nearby
+on the unstable side, provided the stated geometric bound is proved.
+Equation (1) would then pay that contribution by O(beta^(-1/2)). This
+removes the need to assume that every shrinking unstable strip has
+exponentially small weight. It does not establish the required tensor
+sign, scalar-weight bound, or global corridor coercivity by itself.
+
+Verification: probe_yang_mills_toron_virial.py checks the exact variable-
+field commutator with nonzero divergence on three polynomial test
+functions, retaining the E(div E) term and checking E theta=0 for a
+nonconstant parameter multiplier. The manifold/frame argument above is
+analytical; an actual Wilson eigenfunction or its moment was not computed.
+Other critical families and volume/continuum control remain unresolved.
+
+FOLLOW-UP2026-11-15: THE MOMENT NOW PAYS THE UNSTABLE SIDE
+FluxFamilyLowStateExclusion.txt uses this actual D moment to pay the
+negative part of a global dilation tensor near the unstable side and
+all cell-cutoff transition costs. The resulting family-weight exclusion
+requires gauge-invariant exact scalar states with lambda<=exp(-sqrt(beta));
+it does not prove a global auxiliary gap or the physical mass gap.

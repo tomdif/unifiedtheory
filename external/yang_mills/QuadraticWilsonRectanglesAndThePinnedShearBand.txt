@@ -1,0 +1,216 @@
+Quadratic Wilson rectangles and the low spectrum of a pinned box
+
+Use a four-dimensional SU(2) Wilson box of side L >= 4 with arbitrary fixed
+exterior, isotropic plaquette coefficient b >= 0, and the tent rates w_i of
+EquilibratedWilsonCollarsAndTheSoftestMaxwellRefreshMode.txt. Thus w_i>=1/L
+and cofacial rates differ by a factor at most two. Write E_i for exact
+conditional expectation resampling link i, h_i=I-E_i, H=sum_i w_i h_i,
+Pi=1_(0,Lambda/L](H). Expectations below use the true pinned Wilson law.
+Constants do not depend on pins, b, L, Lambda, or the number of summands.
+The box has no periodic face self-identifications. The axial tree direction
+in section 5 of the cited note is here called time, t.
+
+1. A class of long rectangles in the diagonal spin-two channel
+
+At two neighboring interior spatial columns y,z, let P_y(t) be the temporal
+tree path from the lower face to time t and define a transverse chord
+V_e=P_y(t) U_(y,z;t) P_z(t)^*. Identify unit quaternions with S^3 in R^4.
+Take every unoriented transverse edge once with its positive orientation.
+When a negative orientation occurs below use the inverse of that word.
+Each transverse middle link occurs in its own chord alone. Deterministic
+coefficient matrices may depend on exterior links throughout.
+
+For fixed short exterior path B_(z,y) from the lower anchor z back to y,
+the adjoint rectangle reading is
+
+       Tr_Ad(V_e B_(z,y)) = 4 Re(V_e B_(z,y))^2 - 1 = V_e^T C_e V_e.    (1)
+
+C_e is a real symmetric trace-free matrix with eigenvalues 3,-1,-1,-1.
+The closure can go one step down into the exterior, across and back up.
+The trace is invariant under arbitrary vertex gauges with the exterior
+transformed as well. It is also invariant under flipping any single link
+sign, hence under every spatial electric-center seam. At an interior
+basepoint form A_nu from both signs of direction nu at the same depth.
+The three A_nu - (A_1+A_2+A_3)/3 transform by the traceless diagonal
+representation of cubic rotations of source and pins together. In
+particular A_1-A_2 is an exactly centered spin-two-channel reading after
+subtracting its pinned expectation. Such a source need not coincide with a
+renormalized continuum stress operator. Fix h<=L and take t>=h below.
+
+For F=sum_e V_e^T C_e V_e, with arbitrary symmetric trace-free C_e and two
+interior endpoints, one has
+
+ ||Pi(F-E F)|| / sqrt(Var F)
+        <= C exp(2u Lambda) L^2 (1+b) exp[-c h/(1+b)].                 (2)
+
+Zero coefficients may be discarded. The assertion applies to every
+nonconstant superposition, including arbitrary deterministic spatial
+smearing or finite differences of (1). The constant u>0 is specified in
+section 2 of SoftSpectrumOfThePinnedWilsonBoxAfterRowRemoval.txt.
+
+2. Proof of (2)
+
+For the quaternion law proportional to exp(k q_0), k<=6b, the variance
+of q^T C q is >=c(1+b)^(-2)||C||_F^2 when C is symmetric and trace-free.
+Rotate the tilt axis to (1,0,0,0), put q=(cos theta,sin theta n) with
+n uniform on S^2, and split C into blocks c,v^T,v,B. The odd reading
+2 cos theta sin theta v.n is orthogonal to the even reading
+sin^2 theta n^T(B-cI)n. Their variances for large k are bounded below
+by c'|v|^2/k and c'||B-cI||_F^2/k^2. In fact sqrt(k)sin(theta)n has
+standard Gaussian limiting moments through order four, since
+k(1-cos theta) has density proportional to exp(-z)sqrt(z(2-z/k)) and
+Gamma(3/2,1) limiting moments. The limiting variance of a Gaussian
+quadratic with matrix D is 2||D||_F^2. Convergence is uniform for bounded
+coefficient matrices in this finite-dimensional space. Trace-freeness
+controls ||C||_F^2 by C'(|v|^2+||B-cI||_F^2). Positive density and
+compactness cover bounded k. Left and right quaternion rotations preserve
+these inequalities. Choose a proper fixed coloring of the bounded-degree
+cofacial graph of transverse middle links. Given its complement a color
+is conditionally independent. Apply total variance to the color carrying
+the largest coefficient square mass to obtain
+
+              Var F >= c(1+b)^(-2) sum_e ||C_e||_F^2.                  (3)
+
+On one temporal column all links are pairwise noncofacial and have
+conditionally independent tilted Haar laws. Trace-free quadratic readings
+are a finite-dimensional span of spin-one matrix entries: the nine entries
+of Ad(q) are independent trace-free quadratic forms on R^4 and span the
+nine-dimensional space of such forms by Haar orthogonality. In particular
+the sum of their coefficient magnitudes is <=C||C||_F. The adjoint matrix
+mean under a central tilt exp(k Re q) is alpha(k) I with
+alpha(k)=(4 E[(Re q)^2]-1)/3. Its absolute value is <=exp[-c/(1+b)].
+Indeed alpha>=-1/3 and 1-alpha=(4/3)E[sin^2 theta]>=c/(1+k).
+A change of the tilt axis multiplies the matrix mean by rotations.
+For spin one-half (quaternion coordinates), the bound is the same by
+1-E[cos theta]>=c/(1+k).
+
+For any mutually noncofacial S, put X=sum_(i in S) h_i. The spectral
+band estimate (3)-(4) of SoftSpectrumOfThePinnedWilsonBoxAfterRowRemoval.txt
+gives ||exp(u X)Pi||<=exp(2u Lambda), also for a single temporal column.
+The commuting noise exp(-u X) is the product of e^(-u)I+(1-e^(-u))E_i.
+On a private run of length h every refreshed link therefore contracts the
+relevant mean matrix by exp[-c/(1+b)]. The other fixed factors and the
+unrefreshed links have representation norm one. Conditional independence
+and binomial averaging bound the smoothed sup norm by
+C||C_e||_F exp[-c' h/(1+b)]. This also bounds |E F_e|. Apply Pi exp(u X)
+to exp(-u X)(F_e-E F_e) separately for each term, choosing just its own
+private column segment. The triangle inequality, O(L^4) terms, (3), and
+Cauchy-Schwarz prove (2). No common color choice or common column for all
+terms is necessary.
+
+3. Bilinears and arbitrary shared-link coefficients
+
+Use distinct transverse middle links e,f and one real 4x4 matrix C_ef per
+unordered pair, combining repeated terms and transposing when necessary.
+Put F=sum_{e<f} V_e^T C_ef V_f. Call a pair eligible if its combined tree
+words contain an uninterrupted temporal run of length >=h occurring just
+once in exactly one of the two words. Examples include four distinct
+interior columns with both depths >=h, three such columns, and the same
+two interior columns with |t-t'|>=h. For the last example use the
+unshared suffix. When F consists of eligible pairs,
+
+ ||Pi(F-E F)|| / sqrt(Var F)
+       <= C exp(2u Lambda) L^4 (1+b)^(7/2) exp[-c h/(1+b)].           (4)
+
+For all coefficients restricted to noncofacial pairs, replace (1+b)^(7/2)
+by (1+b)^2. Gauge-invariant examples include products of real traces of
+two individually closed rectangles. Their electric-center neutrality
+follows from the contractibility of each rectangle. An arbitrary
+quaternion coordinate bilinear by itself need not be gauge-invariant.
+
+To prove normalization in (4), first randomly mark transverse edges with
+fixed positive probability p<1 and keep those marks with no marked
+cofacial neighbor. The resulting S is independent in the cofacial graph
+of maximum degree d<=18. Each noncofacial pair belongs with probability
+at least p^2(1-p)^(2d). Given the complement of S, the conditional law
+is product. The Hoeffding component indexed by e,f in S is precisely
+(q_e-m_e)^T C' (q_f-m_f), where C' is C_ef up to left and right
+orthogonal transformations and m_e,m_f are the conditional means. All
+other terms have zero such component. Each tilted Haar ambient covariance
+is >= c(1+b)^(-2)I by section 5 of the preceding collar note. Summing
+the mutually orthogonal components and averaging S gives
+
+       Var F >= c(1+b)^(-4) sum_(noncofacial e,f) ||C_ef||_F^2.       (5)
+
+For cofacial pairs, color the cofacial graph's edges so each color is an
+induced matching (no common endpoint and no graph edge across two pairs).
+Bounded degree gives a bounded number of colors by greedy coloring of the
+distance-two line graph. Conditional on all other links, the matched pairs
+are independent dimers. The one-block component for a particular dimer
+(q,r) is q^T C' r+a(q)+d(r)+constant. Each conditional dimer density is
+at least c relative to Haar product on the product of caps of radius
+rho=c_0/sqrt(1+b) about any maximum. Indeed its log-unnormalized density
+has Hessian bounded by Cb on S^3 x S^3 by the bounded number of incident
+Wilson plaquettes, and its normalizer is at most the maximum weight.
+The two Haar caps have product probability >=c rho^6. The normalized
+uniform law on either cap has ambient covariance >=c rho^4 I: angular
+tangent coordinates have variance comparable to rho^2, and variance of
+cos(theta) is comparable to rho^4 by radially rescaling the cap integral.
+Under the product of these two normalized cap laws the genuine two-variable
+Hoeffding component has squared norm >=c rho^8 ||C'||_F^2, independent
+of a,d or any centering constant. Lower-bound the pinned variance by
+integrating over these caps, sum orthogonal one-block components and
+choose the best color. This yields
+
+          Var F >= c(1+b)^(-7) sum_(cofacial e,f) ||C_ef||_F^2.        (6)
+
+All estimate constants are uniform in the other links, including the
+temporal forest. The concentration of a marginal dimer never enters.
+Use (5)-(6), O(L^8) terms and the one-half-spin private-segment contraction
+from section 2 to prove (4). These coefficient lower bounds still hold
+in the presence of arbitrary additional univariate chord readings, since
+the two-variable components and the cap lower bound eliminate them.
+
+4. Rates, nearby singlets, and what survives in the physical limit
+
+At L comparable to 1/a, b=O(log(1/a)), take h of order
+(1+b) log^2(2+L). For fixed Lambda the bounds (2),(4) then decay faster
+than every power of a while ah tends to zero. They apply to the entire
+indicated band of the auxiliary, pinned refresh operator, for every
+exterior. To see the boundary of the private-run argument, take two
+transverse chords on the very same columns y,z at adjacent depths:
+
+         Re[V(t) V(t+1)^*]
+           = Re[U_(y,z;t) U_4(t,z) U_(y,z;t+1)^* U_4(t,y)^*].        (7)
+
+The long common temporal paths cancel under the real trace. The same
+identity holds if the same closing exterior transport is appended to
+both chords. This is the ordinary gauge-invariant, center-neutral local
+plaquette energy up to an additive constant and normalization. Directional
+differences already have the diagonal spin-two cubic symmetry. Its long
+prefix carries the trivial representation exactly. Thus the excluded
+physical-size pinned readings and ordinary local stress probes can share
+cubic and electric-center quantum numbers and still be distinguished by
+link resampling. Equation (7) leaves their transfer-matrix decay open.
+
+5. A consequence for measured correlations under the full Wilson law
+
+Take a homogeneous finite-volume Wilson law, with ordinary plaquettes,
+and use the actual exterior transporters to close (1). The measurement
+F is then gauge-invariant without frozen links. Enclose its words in the
+same type of box as above and use a proper embedding with no wraparound
+identification. Allow the coefficient matrices in (1) or (4) to depend
+on the exterior. Let G be any square-integrable measurement supported
+off one choice of private segment for EVERY summand of F. In particular
+the supports of F and G may lie in separate temporal slabs. Then
+
+ |Cov(F,G)| <= epsilon sqrt(Var F Var G),
+ epsilon = C L^2 (1+b) exp[-c h/(1+b)]             for (1)-(2),
+ epsilon = C L^4 (1+b)^(7/2) exp[-c h/(1+b)]      for (4).           (8)
+
+Indeed, conditional on all links except the segment belonging to one
+term, its coefficient matrix is fixed, G is measurable, and the
+conditional mean of the term has norm <=C exp[-c h/(1+b)]||C||_F.
+Pair it directly with G-E G. Cauchy-Schwarz in the full law and then
+on the list of terms gives the square root of the number of summands
+times (sum E||C||_F^2)^(1/2) sqrt(Var G). Total variance on conditioning
+the full box exterior, followed by (3) or (5)-(6), supplies the same
+coefficient lower bounds in terms of Var F. This proves (8) with the
+unconditional centering in both factors. The proof also works on a
+larger pinned lattice if the chosen segments and middle links are free.
+
+Thus even reflected, separated-slab correlations of these bare thin
+rectangles, in units of Euclidean standard deviation, can vanish faster
+than any mesh power. A physical gap test instead compares late-time
+correlations at two physical times, both of which may be tiny in these
+units. The local plaquette (7) has no private segment in the first place.

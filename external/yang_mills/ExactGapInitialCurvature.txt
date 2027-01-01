@@ -1,0 +1,297 @@
+EXACT INITIAL CURVATURE OF THE AUXILIARY INVARIANT GAP
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+This is an analytical finite-volume Taylor calculation, not a
+cutoff-uniform lower bound or a physical Hamiltonian calculation.
+
+FOLLOW-UP: UniformStrongCouplingRemainder.txt now supplies an analytical
+volume-uniform O(beta^4) remainder for |beta|<1/1056, on the same even
+N>=6 tori. This supersedes the absence of a uniform remainder stated
+below only in that small neighborhood. It does not extend to beta>=1
+or prove the physical mass gap. The calculation below is retained as
+the source of the exact second coefficient and local recoupling data.
+
+RESULT
+Consider the actual4D SU2 Wilson law on an even N^4 torus, N>=6,
+with unit-S3 link metric. Let X_p=2Re H_p, M=6N^4, and
+
+ V=sum_p Re H_p=(1/2)sum_p X_p,
+ dmu_beta=Z_beta^-1 exp(beta V)dmu_0,
+ A_beta=-Delta-beta grad V dot grad.
+
+Let alpha_N(beta) be the lowest positive eigenvalue of A_beta in
+the gauge-invariant sector. For each FIXED such N, as beta tends to0,
+
+ alpha_N(beta)=12-(122/35)beta^2+O_N(beta^4).          (1)
+
+The coefficient is independent of N. No volume-independent remainder
+constant or common convergence neighborhood is asserted. In particular
+(1) cannot be substituted at beta=1, at a reference coupling above1,
+or along the ultraviolet trajectory without further proof.
+
+The first correction to the corresponding normalized Gibbs-space
+eigenfunction also has a useful cancellation. With
+F_0=M^-1/2 sum_p X_p, the nonconstant part of F'_0 is a sum of only
+single-plaquette and adjacent-plaquette terms. Disjoint-plaquette
+terms cancel EXACTLY. Its Haar norm and derivative energy are
+
+ ||F'_0-E_0F'_0||_0^2=3299/4900,
+ D_0(F'_0)=15392/1225.                               (2)
+
+These constants are volume independent. The discarded constant is
+E_0F'_0=-sqrt(M)/2, so no uniform bound on the FULL derivative norm
+is claimed. The mean shift is required by centering in the changing
+Gibbs measure.
+
+1. IDENTIFY THE HAAR EIGENSPACE AND THE RELEVANT PARITIES
+At beta=0, product Peter--Weyl labels give the Casimir4j(j+1) on each
+nontrivial edge. Gauge invariance forbids a vertex with just one
+nontrivial incident representation. A nonempty support has minimum
+degree at least2, hence a cycle, and contains at least4 edges. Each
+contributes at least3, so the first positive invariant eigenvalue is12.
+Equality requires exactly four fundamental edges forming a square.
+N>=6 excludes length-four winding loops. The intertwiner around each
+square is unique, and the orthonormal basis of this eigenspace is
+
+ {X_p : p an elementary plaquette}, E_0 X_p X_q=delta_pq.
+
+Let P project onto this M-dimensional space and Q=I-P in the FULL
+invariant Hilbert space; the vacuum remains in Q.
+
+Independent center flips U_e -> -U_e commute with the Haar Laplacian.
+A product of fundamental plaquette traces has zero Haar mean unless
+each edge occurs an even number of times. The same parity rule holds
+for matrix elements through a function of the Haar Laplacian.
+
+There is no nonempty closed Z2 plaquette chain with at most4 faces:
+pick one face; its four edges must each meet another selected face,
+and a distinct elementary face shares at most one edge with it. At
+least five faces are needed. For even N the center field
+z_(x,mu)=(-1)^[sum_(nu<mu)x_nu] has product -1 on EVERY plaquette.
+Thus a closed chain has an even number of faces, giving at least6.
+For products involving at most four face labels, the only surviving
+possibilities therefore have all labels paired. This argument includes
+the periodic lattice and does not assume statistical independence
+between overlapping plaquettes.
+
+2. PUT THE OPERATOR IN A FIXED HILBERT SPACE
+Multiplication by g_beta=Z_beta^-1/2 exp(beta V/2) maps L2(mu_beta)
+unitarily to L2(mu_0). Since -Delta V=12V, the conjugated operator is
+
+ H_beta=H0+beta V1+beta^2 V2,
+ H0=-Delta, V1=-6V=-3sum_p X_p,
+ V2=(1/4)|dV|^2=(1/16)Gamma(sum_p X_p,sum_p X_p).     (3)
+
+For each finite lattice, V1 and V2 are bounded smooth multiplication
+operators. The isolated12-cluster has an analytic finite-rank Riesz
+projection for sufficiently small beta, by the resolvent Neumann
+series. Here the size of that neighborhood may depend on N.
+
+Parity gives P V1 P=0. Solving the first-order eigenvector equation,
+or expanding the finite-dimensional projected operator, gives the
+second-order effective matrix
+
+ K=P V2 P-P V1 R V1 P,
+ R=Q(H0-12)^-1 Q.                                   (4)
+
+The inverse is taken on the invariant sector. In particular its
+vacuum denominator is -12, not omitted or replaced by a positive gap.
+That vacuum term is part of the cancellations below.
+
+3. EXACT LOCAL RECOUPLING DATA
+For one plaquette, Haar character orthogonality gives
+
+ X_p^2=1+Y_p, Y_p=character_spin1(H_p),
+ H0 Y_p=32Y_p, ||Y_p||_0=1,
+ Gamma(X_p,X_p)=16-4X_p^2,
+ E_0 X_p^4=2.                                      (5)
+
+If p and q share no edge, T=X_pX_q has norm1 and H0 T=24T, even
+if they meet at a vertex. If they share one edge, write
+
+ T=T0+T1, T0=P_(shared edge,Haar)T=(1/2)X_(outer six-edge loop).
+
+The common edge has spin0 in T0 and spin1 in T1. The other six
+edges are fundamental, so
+
+ H0 T0=18T0, H0 T1=26T1,
+ ||T0||_0^2=1/4, ||T1||_0^2=3/4, <T0,T1>_0=0.       (6)
+
+One elementary derivation writes X_p=Tr(AU), X_q=Tr(U^-1 B), where
+A,B,U are independent Haar quaternions after integrating the other
+links. Integrating U gives Tr(AB)/2. Its squared norm is1/4;
+the full product has squared norm1, leaving3/4 in the other channel.
+The common-link Laplacian is8(T-T0), proving the energy assignment.
+
+The Haar product rule also gives
+
+ Gamma(X_p,X_q)=(24T-H0T)/2,
+ E_0[T Gamma(X_p,X_q)]=0.                            (7)
+
+In the shared-edge coordinates it is exactly4T0-T, whose inner
+product with T is4*(1/4)-1=0. This zero is an integral identity,
+not pointwise vanishing of the mixed derivative.
+
+4. ALL EXTENSIVE TERMS CANCEL IN THE EFFECTIVE MATRIX
+Every plaquette has d=20 distinct neighboring plaquettes sharing an
+edge: four edges times five other incident faces. Let A_adj denote
+this20-regular adjacency matrix on plaquettes.
+
+For a diagonal matrix element, (5) and parity yield
+
+ <X_p,V2 X_p>=[8+12(M-1)]/16=3M/4-1/4.
+
+The resolvent contributions to <X_p,V1 R V1 X_p> are:
+ - same plaquette: 9[-1/12+1/20]=-3/10;
+ - each adjacent plaquette: 9[(1/4)/6+(3/4)/14]=6/7;
+ - each nonadjacent plaquette: 9/12=3/4.
+
+Their sum is3M/4-21/20+(3/28)d. Thus
+
+ K_pp=4/5-(3/28)d=-47/35.                            (8)
+
+For p!=q, the V2 matrix element is zero by parity and (7). The
+resolvent has two possible channels: the common vacuum contribution
+-9/12 and the product X_pX_q. If the plaquettes share no edge, the
+product contributes9/12 and cancels the vacuum exactly. If adjacent,
+it contributes9*(2/21), leaving3/28. The minus sign in (4) gives
+
+ K_pq=-3/28 when p,q share an edge, and0 otherwise.
+
+Therefore, exactly,
+
+ K=(-47/35)I-(3/28)A_adj
+   =(-122/35)I+(3/28)L_adj, L_adj=20I-A_adj.          (9)
+
+The plaquette adjacency graph is connected: translations within a
+face plane use neighboring faces, transverse translations use two
+faces through a transverse plane, and orientations are connected
+by shared edges. The graph Laplacian is nonnegative, with constants
+as its only kernel. Thus the smallest eigenvalue of K is -122/35,
+simple, with normalized vector M^-1/2(1,...,1). No numerical spectral
+extrapolation is used. All entries and the operator bounds are
+independent of M after the displayed cancellation.
+
+5. WHY THE REMAINDER IS EVEN, AND WHY IT IS STILL VOLUME DEPENDENT
+Let C be multiplication of every link by the center field z from
+section1, acting by pullback on functions. It is an isometry of
+Haar space, maps V to -V, and satisfies C H_beta C=H_-beta.
+On the12-eigenspace C=-I. If P_beta is its perturbed cluster
+projection, use the canonical isometry
+
+ J_beta=P_beta P(P P_beta P)^(-1/2)
+
+from P-space to P_beta-space. It is analytic for small beta and
+J_-beta=-C J_beta. Consequently the finite-dimensional matrix
+J_beta^* H_beta J_beta is EVEN in beta. Its expansion is
+12I+beta^2 K+O_N(beta^4).
+
+After subtracting12I and dividing by beta^2, its smallest eigenvalue
+continues analytically from the simple minimum of K. For each fixed
+N, the other Haar clusters remain separated for sufficiently small
+beta. This proves (1), including the O_N(beta^4) remainder and the
+identification with the actual first positive invariant eigenvalue.
+
+Neither the resolvent Neumann neighborhood nor the remainder bound
+has been made uniform in N here. Equation (1) is a Taylor statement,
+NOT the inequality alpha_N(beta)>=12-(122/35)beta^2. The polynomial
+must not be extrapolated to locate a transition or infer a mass.
+
+6. THE ADAPTED OBSERVABLE HAS NO DISCONNECTED FIRST-ORDER CORRECTION
+Normalize the corresponding real eigenfunction in its actual measure:
+E_beta F_beta=0, ||F_beta||_beta=1, F_0=M^-1/2 sum_p X_p.
+In fixed Haar space its eigenvector is psi_beta=g_beta F_beta.
+Choose the real phase through F_0. The even effective matrix in
+section5 has an even eigenvector for its simple lowest branch; its
+P-component has zero first derivative. This fixes the possible
+within-P ambiguity in the following first-order formula.
+The first-order correction from (3)-(4) is
+psi'_0=3R[(sum_r X_r)F_0], while g'_0=(1/4)sum_r X_r.
+Therefore
+
+ F'_0=M^-1/2 sum_(p,r) [3R-1/4](X_pX_r).             (10)
+
+On each possible Haar energy E, the coefficient in brackets is:
+
+ E=0: -1/2; E=18: 1/4; E=24: 0;
+ E=26: -1/28; E=32: -1/10.
+
+The E=24 products are precisely the disjoint-edge plaquette pairs.
+Their cancellation removes the extensive disconnected correction
+in the changing-measure eigenfunction. Explicitly,
+
+ F'_0=-sqrt(M)/2 + M^-1/2[-(1/10)sum_p Y_p
+       +2sum_(unordered adjacent p,q)((1/4)T0_pq-(1/28)T1_pq)]. (11)
+
+This is a statement about derivatives AT beta=0 in the full Wilson
+model. It does not replace its positive-beta law by an independent-
+plaquette measure. The eigenfunction's centering condition requires
+the constant term: E_0[V F_0]=sqrt(M)/2 and hence E_0F'_0=-sqrt(M)/2.
+
+The nonconstant terms of different adjacent pairs are orthogonal by
+the no-four-face-cycle parity argument. The Y_p are orthonormal and
+orthogonal to those pairs. There are Md/2=10M unordered pairs. Thus
+
+ ||F'_0-E_0F'_0||^2
+ =1/100+2d[(1/16)(1/4)+(1/784)(3/4)]=3299/4900,
+
+ D_0(F'_0)
+ =32/100+2d[(18/16)(1/4)+(26/784)(3/4)]=15392/1225.
+
+This proves (2). More generally the same constants are upper bounds
+for this linear first-order correction map on any unit vector in
+the12-eigenspace, by sum_(adjacent p,q)(a_p+a_q)^2<=2d sum_p a_p^2.
+This does not assert that every vector is the limit of an individual
+eigenbranch; such limits must satisfy the effective eigenproblem.
+The constant centering term can still grow with volume.
+
+7. INDEPENDENT CHECK USING THE WEIGHTED GENERATOR
+The original operator is linear in beta: A'_0=-Gamma(V,.). For
+Haar eigenfunctions u,v of eigenvalues lambda_u,lambda_v, integration
+of the product rule gives
+
+ <u,Gamma(V,v)>_0
+ =[(12+lambda_v-lambda_u)/2]<u,Vv>_0.
+
+Differentiating A_beta F_beta=alpha_N(beta)F_beta twice at0, where
+alpha'_N(0)=0, yields alpha''_N(0)=2<F_0,A'_0F'_0>_0. Substituting
+the channels in (11) gives the beta^2 coefficient
+
+ -(1/4)[32*(-1/10)+18*(1/4)*(d/2)
+                             +26*(-1/28)*(3d/2)]
+ =4/5-3d/14=-122/35,
+
+independent of the self-adjoint conjugation computation. Hence
+log alpha_N(beta)=log12-(61/210)beta^2+O_N(beta^4).
+
+8. RELEVANCE AND THE STILL-MISSING ESTIMATE
+The prior near-minimizer example in ym-next-low-rayleigh-response-audit
+showed that a nearly minimal Rayleigh quotient and small residual do
+not control a fixed observable's coupling slope uniformly in volume.
+It explicitly left exact-eigenfunction adaptation open. Here that
+adaptation cancels the disjoint-pair contribution at first order,
+and the exact eigenvalue curvature is finite and volume independent.
+Thus the prior example does not defeat an eigenstate-adapted approach.
+
+The necessary extension remains unproved: control connected spectral
+corrections, or an equivalent logarithmic gap derivative, uniformly in
+volume throughout the required coupling range. A bounded initial
+coefficient does not give that control. The known positive strong-
+coupling window and the missing continuum heat-decay bound are unchanged.
+
+VERIFICATION
+probe_yang_mills_gap_curvature.py uses exact rational arithmetic.
+It verifies all70 S3 monomials of degree<=4 on24 unit-quaternion
+nodes, making the13824-node three-factor integration EXACT for the
+polynomials used here. This checks the1/4 and3/4 recoupling norms,
+orthogonality, Laplacian/product-rule identities, and Gamma matrix
+elements. Full N6,N8 lattice incidence checks verify degree20,
+connectedness, and the simultaneous center sign flip. Separate
+computations of K and the weighted-generator derivative agree exactly.
+Twenty nonlinear adjacent plaquette pairs are also checked with
+independent multivariate quaternion jets for the full Haar Laplacian,
+mixed Gamma, and the common-link projection, covering every neighboring
+face of one plaquette in an actual N6 lattice configuration.
+Diagnostic:tmp/ym-gap-curvature-diagnostic.json; script exited0.
+The checks certify these finite algebraic inputs, not a uniform
+Taylor remainder, a finite-beta extrapolation, a Lean proof, or the
+physical Yang--Mills mass gap. The full goal remains active.

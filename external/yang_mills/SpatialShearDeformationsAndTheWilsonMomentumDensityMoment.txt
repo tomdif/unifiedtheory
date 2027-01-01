@@ -1,0 +1,139 @@
+Spatial shear deformations and the Wilson momentum density moment
+19 November 2026
+
+1. The seam term that survives every preparation on the periodic lattice
+
+On an original periodic Wilson spatial lattice let U_z translate a cut
+observation by z. The translation average Q is the orthogonal projector
+onto spatial momentum zero for the actual stationary cut inner product.
+It commutes with the positive transfer. The same simultaneous-translation
+projection works in a reflected finite-circle Gram. Let v_x=U_x v_0
+be translates of any centered, gauge-invariant shear reading, with an
+allowed time buffer. Write v=sum_x v_x. Coefficients can equivalently
+include the common volume normalization.
+
+For every periodic scalar displacement u the strain sum has exactly
+
+ Q sum_x [u(x+e1)-u(x)]v_x = 0.
+
+Indeed Qv_x=v/(number of spatial sites), and the discrete differences
+telescope. For the coordinate ramp on a cycle of N ticks its difference
+is 1-N*1_seam(x), where 1_seam is the indicator of the cut seam.
+The seam observation v_seam=N sum_(x on seam) v_x therefore has Qv_seam=v.
+For every translation-commuting time preparation B with these vectors
+in its domain,
+
+        <Bv_seam,Bv>=||Bv||^2,     ||Bv_seam||>=||Bv||.           (1)
+
+The same identities hold with extra positive heat in the inner product.
+Thus a periodic displacement-gradient observation cannot approximate a
+nonzero normalized total shear, even with a narrow seam and an arbitrarily
+late reference. Any finite sum of such gradients on the same covariant
+reading is still orthogonal. This is independent of weak coupling and
+volume. It does not posit local exactly conserved translations on the
+bare lattice. For a conserved discretization one must in addition keep
+the seam when expressing the full shear using a momentum commutator.
+The argument concerns linear displacement strains, not a separately
+inserted global metric deformation changing the shape of the torus.
+
+2. An absolutely integrable physical measurement of the shear primitive
+
+Use the selected Wilson continuum phase and the stress dictionary of
+FromAZeroMomentumWilsonShearToTheFullPhysicalGap.txt. Let J(t) be its
+spatially integrated centered T12 covariance at t>0. Let P(t,x) be the
+centered physical T02 covariance with the Hermitian component convention
+on both sides after Wick rotation. In particular the spectral diagonal
+for its spatial Fourier transform is positive. An unadjusted Euclidean
+mixed-index correlator can differ by a sign. Denote the positive timelike
+spin-two mass-squared measure by beta and write E=sqrt(M^2+k^2).
+
+Along spatial momentum k e1, boosting a rest-frame tensor mixes precisely
+rest T12 into physical T02 with coefficient k/M and into T12 with E/M.
+The rest squared shear coefficient is beta/2. The trace projector gives
+zero, and the possible punctured null matrix p_mu p_nu p_rho p_sigma gives
+zero because p2=0. Thus with one positive common convention constant c,
+
+   J(t)=c int beta(dM^2) exp(-tM)/M,
+   K(t,k)=P_hat(t,k e1)/k^2
+         =c int beta(dM^2) exp(-tE)/(M^2 E)        (k nonzero).
+
+In fact partial_t^2 K(t,k) is exactly the shear covariance at momentum
+k e1. These statements concern the ordinary continuous spatial transform,
+not a projection onto a momentum-zero atom. Each centered stress two-point
+function is O(|x|^-6) at fixed t>0, by the crossed half-vector bound in
+section 1 of the cited note. Hence |x|^2 |P(t,x)| is integrable in three
+spatial dimensions; there is no contact at the chosen positive time.
+The same note proves int_(0,1] M^-4 beta(dM^2)<infinity. Continuity and
+dominated convergence give P_hat(t,0)=0 and
+
+ K(t)=lim_(k->0) K(t,k) = -(1/2) int x1^2 P(t,x) d^3x
+      =c int beta(dM^2) exp(-tM)/M^3
+      =int_t^infty (u-t) J(u) du.                                (2)
+
+Every equality retains the sign of the original stress readings. The
+last expression gives K''=J. In particular int_t^infty K(u)du is
+finite and the same spin-two inverse moment implies J(t)=o(t^-3).
+These inverse moments admit support reaching M=0.
+
+3. A sharp finite-lag upper bound using a same-clock deformation reading
+
+For any h>0 and nonzero J(t), put x=K(t)/J(t). Then
+
+       J(t+h)/J(t) <=
+          4 exp(-2) x/h^2            when x<=h^2/4,
+          exp(-h/sqrt(x))            when x>=h^2/4.               (3)
+
+Indeed x is the mean of X=1/M^2 under the heat-weighted shear
+probability, and the left side is its mean of exp(-h/sqrt(X)).
+The upper concave envelope on [0,infinity) is the tangent line
+from zero to X=h^2/4 followed by this function: the line slope
+maximizes exp(-h/sqrt(X))/X, and the second derivative is negative
+for X>h^2/9. Jensen proves (3). Given only x this bound is sharp:
+one mass attains the upper branch; on the lower branch use mixtures
+at h^2/4 and at positive X tending to zero. This sharpness concerns
+positive measures, not a modification of the physical Wilson action.
+
+The bound survives any common finite signed temporal preparation at
+the two ends. A filter with coefficients c_j at Euclidean delays d_j>=0
+replaces the mass measure by |sum_j c_j exp(-d_j M)|^2 beta(dM^2).
+Apply the same signed double sum of P(t+d_i+d_j,x) in (2); along k e1
+the multiplier before taking k->0 has E in place of M, and ordinary
+dominated convergence gives the asserted reading. The clock t includes
+any arbitrarily late positive-time heat. Finite differences and complex
+coefficients use the conjugated coefficient at the bra. The estimate
+even holds after any bounded measurable filter of H for the spectral
+ratio, although the spatially measured limit then needs the multiplier
+to match under the limit k->0 (finite time sums above suffice).
+
+For the unmodified heat there is a one-sided finite-wave-number price.
+Write A(t0)=int_(t0)^infty K(u)du, t>=t0>0. Since M<=E<=M+|k|,
+M/E>=1-|k|/M, and beta is positive,
+
+   K(t,k)<=K(t)<=exp(t|k|) K(t,k)+|k| A(t0).                     (4)
+
+For example J(t)>=J(t0) exp[-(t-t0) e0] with e0=-J'(t0)/J(t0)
+by Jensen. Thus wave numbers satisfying |k|(1+t)exp(e0 t)->0
+resolve K(t)/J(t) to additive o(1), using K(t)<=K(t0). This is
+a continuum measurement resolution after volume/mesh calibration.
+No uniform Fourier convergence of a matched sequence of finite
+Wilson tori at that precision is assumed. In particular taking k=0
+directly in P_hat loses the whole reading; P_hat(t,0) vanishes.
+
+Alternatively keep a single physical k strictly nonzero throughout.
+Every positive spin-two mass has positive weight at this momentum,
+so at fixed h>0 the unfiltered current has the exact late limit
+
+  P_hat(t+h,k e1)/P_hat(t,k e1) -> exp[-h sqrt(k^2+m2^2)],          (5)
+
+where m2 is the lower edge of the timelike spin-two support, possibly
+zero. The heat tilt concentrates at its lower energy even if there is
+no threshold atom. Thus a cofinal bound for this one momentum-density
+measurement stricter than exp(-h|k|), by a fixed positive margin,
+would give the full gap. In the cited shear theorem the resulting
+lower bound is sqrt(E_edge^2-k^2)/3500, with E_edge the negative
+logarithm of (5) divided by h. At any finite t, timelike support gives
+strict inequality below the light-cone ceiling even when m2=0.
+
+A uniform late upper bound on K/J would give a positive finite-lag
+decrement by (3), and hence a physical gap by the cited shear theorem.
+Equations (1)-(5) do not yield that bound from the Wilson interaction.

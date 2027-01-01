@@ -1,0 +1,181 @@
+NORMALIZED TEMPORAL LOOPS AND THE TRUE PERRON RESPONSE
+2026-11-16. Parent contribution to the twenty-fifth swarm round.
+Granted construction ym-20261028, pinned revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98. Mass gap remains UNPROVED.
+
+1. Result and scope
+
+On a finite simple bipartite spatial graph, the ORIGINAL SU(2) Wilson
+transfer with temporal coupling b has its first nonconstant normalized
+kinetic term at order b^4. It is the sum over ALL unoriented simple
+four-cycles, including length-four winding cycles when a torus side is4:
+
+ C_b(U,V)=1+(b^4/256) A(U,V)+R_b(U,V),
+ A(U,V)=sum_c chi_c(U) chi_c(V),  chi_c=Tr U_c.             (1)
+
+For M edges and 0<=b<=1/4,
+ ||R_b||inf <= rho=128*3^M b^6.                            (2)
+The first term is absent if there are no four-cycles. The expansion and
+the explicit (very costly) remainder are uniform in both input fields.
+
+Let the original spatial half-action be w(U)>0 and pi_s=w^2/Z_s times
+product Haar. Write mu_c=E_pi_s chi_c and epsilon=b^4/256. The TRUE
+positive Perron vector has the expansion
+
+ h/h_0=1+epsilon sum_c mu_c(chi_c-mu_c)+O(b^6),
+ pi/pi_s=1+2epsilon sum_c mu_c(chi_c-mu_c)+O(b^6),            (3)
+ h_0=w/sqrt(Z_s), pi=h^2 dHaar, ||h||2=1.
+
+The remainders are uniform in the original spatial coupling at each
+fixed finite graph. No estimate on the minimum of w is required. The
+explicit constants below grow exponentially with M, and the temporal
+coupling must be small. This is not an expansion in the weak-coupling
+isotropic continuum regime b=beta_s->infinity. It supplies neither
+volume-uniform mixing nor the desired physical mass gap.
+
+It does verify the first genuine vacuum response beyond the exact
+order-b^2 cancellation in SwarmQuantumCurvatureRecovery.txt. Conditional
+radial concentration alone does not produce an order-b^2 improvement
+of the physical same-slice covariance.
+
+2. Original normalized kinetic kernel
+
+Use probability Haar on every SU(2) edge and temporal gauge vertex:
+
+ z(b)=int exp(b Re q)dq=2 I_1(b)/b, z(0)=1,
+ n_b(q)=exp(b Re q)/z(b),
+ C_b(U,V)=int product_e n_b(U_e^-1 g_s V_e g_t^-1) dg.      (4)
+
+Scalar normalizations or the constant part of a Wilson price change
+the transfer eigenvalue, not its normalized Perron state or heat map.
+All spatial interactions remain in K_b=w C_b w. No temporal gauge
+variable or endpoint factor has been discarded.
+
+For a single edge, central convolution by n_b acts on spin l/2 matrix
+coefficients as a_l(b)=I_(l+1)(b)/I_1(b). In particular
+a_1=b/4+O(b^3). The edge kernels commute with gauge projection. A cycle
+character with l=1 on its four distinct edges and trivial labels on
+all remaining edges is a gauge-invariant product-Haar unit vector.
+Convolution multiplies it by a_1^4. Its integral-kernel contribution is
+a_1^4 chi_c(U)chi_c(V), and a_1^4=b^4/256+O(b^6).
+
+Here is a direct justification that these are all terms through degree4.
+Expand each normalized edge factor as 1 plus nonconstant coefficients.
+Each such coefficient has zero Haar mean on that edge. If its selected
+support has a leaf, integrate the gauge variable at the leaf; this kills
+the term exactly. A simple bipartite graph has no cycle of length<4.
+Thus a nonzero term of degree<=4 needs precisely the four edges of a
+simple four-cycle, each at its first-order fundamental coefficient.
+At its degree-two vertices, the fundamental invariant contraction is
+unique. Orthogonality of distinct edge-spin sectors and unit Haar norm
+of chi_c fix the coefficient just computed. Orientation reversal does
+not create a second SU(2) character: chi(U_c^-1)=chi(U_c).
+
+This argument also explains why the one-edge b^2 and b^4 constants
+must be removed by z(b)^M before reading a vacuum correction. It does
+not delete interactions: z(b)^M is a scalar normalization of K_b.
+
+For the remainder, |z(b)-1|<=|b|^2 exp(|b|)/2 on |b|<=1/2, hence z
+has no zero there and |n_b|<3. Therefore |C_b|<=3^M on that complex
+disc, and its Taylor coefficients c_k obey ||c_k||inf<=3^M 2^k.
+Multiplying g_v by -I on one bipartition sends every edge factor's
+argument to its negative and proves C_(-b)=C_b. There are no odd
+orders. Bounding the entire tail from degree6, even without using
+the missing odd terms, gives
+ sum_(k>=6) 3^M (2b)^k <=128*3^M b^6 for b<=1/4.
+This proves (1),(2). It is a uniform kernel bound, not a formal series.
+
+3. Perron perturbation with its original normalization
+
+The following elementary estimate avoids small-eigenvalue denominators
+depending on the original spatial coupling. Set B=||A||inf, which is
+at most4 N_4, where N_4 counts the unoriented simple four-cycles, and
+delta=epsilon B+rho. Suppose delta<=1/2. By strict positivity K_b has
+a strictly positive Perron vector at every finite coupling and graph.
+First normalize r=h/w by E_pi_s r=1; this is temporarily an L1 rather
+than L2 normalization. With mu=lambda0/Z_s the Perron equation is
+
+ mu r(U)=E_pi_s[V] C_b(U,V)r(V).                           (5)
+
+Positivity, E r=1 and |C_b-1|<=delta imply
+ |mu-1|<=delta,
+ (1-delta)/(1+delta)<=r<=(1+delta)/(1-delta),
+ ||r-1||inf<=2delta/(1-delta)<=4delta.                      (6)
+
+Put a=A1=sum_c mu_c chi_c, abar=E_pi_s a=sum_c mu_c^2,
+and v=a-abar. Subtract the pi_s average of (5):
+
+ mu(r-1)=epsilon v
+  +epsilon[A(r-1)-E_pi_s A(r-1)]
+  +[R_b r-E_pi_s R_b r].                                  (7)
+
+Because r>=0 and E r=1, ||R_b r||inf<=rho; because ||v||inf<=2B,
+(6),(7) yield the completely explicit relative estimate
+
+ ||r-1-epsilon v||inf <= eta=4rho+20delta^2.                (8)
+
+For example the three errors in (7), after division by mu, are bounded
+by 4epsilon B delta, 16epsilon B delta, and4rho. Their sum is (8).
+All expectations are under the ORIGINAL pi_s, for any spatial coupling.
+
+Now normalize h in L2. Since E r=1,
+ E r^2=1+E(r-1)^2, with 0<=E(r-1)^2<=16delta^2.
+Thus h/h_0=r/sqrt(E r^2) and pi/pi_s=r^2/E r^2. For delta<=1/4,
+
+ ||h/h_0-1-epsilon v||inf <=4rho+36delta^2,
+ ||pi/pi_s-1-2epsilon v||inf <=8rho+88delta^2.               (9)
+
+Indeed the h normalization error is at most
+ ||r||inf E(r-1)^2/2<=16delta^2 using ||r||inf<=2.
+For pi, expand r^2=1+2epsilon v+2(r-1-epsilon v)+(r-1)^2
+and divide by 1+E(r-1)^2. The two quadratic terms cost32delta^2;
+the additional product costs at most64delta^3<=16delta^2.
+Together with 2eta this gives (9). This proves (3), including its
+uniformity in finite beta_s. No trial Perron vector is substituted.
+
+4. Conditional and source consequences
+
+For a single spatial link q and its same-slice exterior z, normalizing
+the exact density pi/pi_s within that conditional fiber gives
+
+ pi(dq|z)/pi_s(dq|z)
+ =1+2epsilon sum_c mu_c [chi_c(q,z)-E_pi_s[chi_c|z]]
+                                                     +O(b^6). (10)
+
+Cycles not touching q cancel identically. The error is uniform in z
+and in finite beta_s for a fixed graph: (6) bounds the relative density
+away from zero for small delta, so no inverse conditional probability
+is used. One may take delta<=1/16 and a remainder bound
+40rho+450delta^2. To see this, write (9) as p=1+2epsilon v+E, |E|<=D
+with D=8rho+88delta^2. Its conditional mean is at least1/2 by (6).
+Then the quotient error is <=4D+8delta(4delta+D)
+<=4.5D+32delta^2<=40rho+450delta^2.
+
+For any bounded gauge-invariant one-slice source F,
+
+ E_pi F=E_pi_s F
+       +2epsilon sum_c mu_c Cov_pi_s(F,chi_c)+O(b^6)||F||inf. (11)
+
+For a complete two-marker insertion F G, (11) is applied to FG as a
+single observable. Multiplying two separate one-marker normalizations
+would lose its connected coefficient. For the one-link quaternion
+covariance in the swarm note, (10) confirms that there is no b^2
+physical-law correction. The order-b^2 within-component loss is exactly
+restored by the covariance of the two-half-space conditional means.
+
+No limit order in the accepted construction is changed. The bound has
+an explicit 3^M cost and applies near b=0, so it cannot supply a missing
+cutoff-independent interacting form comparison at b->infinity. A mass
+gap proof still needs control of the actual retained physical state.
+
+5. Diagnostic scope
+
+probe_yang_mills_temporal_loop_perron_response.py checks the loop
+coefficient by exact rational non-Abelian SU(2) integrations using a
+second-moment-exact quaternion cubature; at each loop vertex the
+integrand has degree2, so that particular integration is exact. It also
+counts torus four-cycles including winding cycles, checks the algebraic
+Perron coefficient with nonuniform weights, and compares the response
+with a quadrature of the ORIGINAL one-cycle Wilson transfer. The last
+comparison is a finite numerical diagnostic, not a certified continuous
+spectrum or a continuum gap proof. No Lean formalization is claimed.

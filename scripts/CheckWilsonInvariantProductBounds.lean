@@ -1,0 +1,21 @@
+import UnifiedTheory.Audit.WilsonInvariantProductBounds
+
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.independent_product
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.square_count
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.even_average
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.unit_translation
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.bad_translation_exponent
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.four_axis_loss
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.good_tail
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.fourth_tail
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.translation_cost
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.tail_square
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.two_residuals
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.rank_normalization
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.resolvent_floor
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.strict_band
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.rank_deficit
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.power_balance
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.bit_prediction
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.single_cut_mass
+#print axioms UnifiedTheory.Audit.WilsonInvariantProductBounds.rate_comparison

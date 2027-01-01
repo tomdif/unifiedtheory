@@ -1,0 +1,221 @@
+GRADIENT-WEIGHTED FORCE CONTROL FOR THE ACTUAL WILSON LAW
+2026-11-14. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical form estimate with independent diagnostics; no Lean claim.
+Further result:LowStateForceTails.txt strengthens the low-eigenstate
+conclusion to exponential force tails and controls local cutoff errors.
+Its exponential theorem requires an exact eigenform, not just a form
+Rayleigh bound. The estimates in this file remain valid.
+LowStateStapleSmallBall.txt now uses the retained mixed derivative
+budget in (6) to prove inverse-staple moments with the actual one-form
+weight, and a local cutoff estimate for exact low eigenforms.
+
+1. Result: a volume-independent bound with the state weight retained
+Use the same actual bare4D SU2 Wilson law as MixedWardGap.txt:
+  S=sum_p(1-Re H_p), dmu_beta=Z^-1 exp(-beta S)dHaar,
+  A=-Delta+beta grad S dot grad,
+with product unit-S3 metric on links of a periodic rectangular lattice,
+each side at least4. Let H1 be the weighted Hodge Laplacian on one-forms,
+Q1 its quadratic form, and omega_e the link-e component of a one-form.
+Set f_e=grad_e S and s_e=sum_(p containing e)Re H_p. Then, for EVERY
+smooth one-form omega and beta>=0,
+  Q1(omega)>=(2-15beta)||omega||_mu^2
+       +(beta^2/4) E_mu sum_e |f_e|^2 |omega_e|^2.      (1)
+A stronger version retains both nonnegative derivative squares and
+a staple-dependent positive term; see (6). No gauge choice, local
+support condition, or replacement of the state weight is made.
+The argument works on the full one-form space, so localized forms
+such as chi dF are included.
+
+For a nonconstant exact eigenfunction AF=lambda F, intertwining gives
+Q1(dF)=lambda E_mu|dF|^2. Define a probability measure on configurations
+AND links by
+  dnu_F(U,e)=|grad_e F(U)|^2 dmu_beta(U)/E_mu|dF|^2.
+For beta>0, (1) therefore proves
+  E_nu_F |grad_e S(U)|^2
+         <=4(lambda-2+15beta)/beta^2.                 (2)
+In particular, if lambda<=2,
+  E_nu_F |grad_e S|^2<=60/beta,
+  nu_F{|grad_e S|>=r}<=60/(beta r^2), r>0.             (3)
+These are actual state-weighted necessary conditions on hypothetical
+low eigenfunctions, uniform in volume. They also hold with lambda
+replaced by an upper bound on the ONE-FORM Rayleigh quotient.
+A small scalar Rayleigh quotient alone is not such a bound.
+
+Equations (1)-(3) do NOT prove a mass gap. Small-force configurations
+remain allowed, including the previous noncommuting near-flat family.
+The new result reduces the uncontrolled region but does not give the
+missing positive global weak-coupling constant or continuum scaling.
+
+2. Exact weighted square completion on each link component
+The product tangent/cotangent bundle splits into parallel link
+summands. Metric compatibility and integration by parts in link e give
+  E_mu <d_e S,d_e|omega_e|^2>
+   =E_mu[beta|d_e S|^2-Delta_e S]|omega_e|^2.
+Define the covariant derivative square
+  T_e=E_mu||nabla_e omega_e-(beta/2)d_e S tensor omega_e||^2>=0.
+Expanding it using the displayed integration by parts yields EXACTLY
+  E_mu||nabla_e omega_e||^2
+   =T_e+(beta^2/4)E_mu|d_e S|^2|omega_e|^2
+                         -(beta/2)E_mu Delta_e S |omega_e|^2. (4)
+This uses the actual Wilson density. It is not a comparison with an
+independent-link law or an unweighted force average.
+
+The weighted Weitzenbock identity on the product unit-S3 manifold is
+  Q1(omega)=E_mu[||nabla omega||^2+2|omega|^2
+                                           +beta Hess S(omega,omega)].
+For each link, Hess_ee S=s_e I and Delta_e S=3s_e exactly. Split the
+rough derivative into e=f and e!=f components, and use (4). This gives
+  Q1(omega)=sum_e T_e
+      +E_mu sum_(e!=f)||nabla_f omega_e||^2
+      +E_mu sum_e [2+(beta^2/4)|f_e|^2-(beta/2)s_e]|omega_e|^2
+      +beta E_mu Hess_off S(omega,omega).              (5)
+No diagonal curvature is counted a second time. For omega=dF, the
+off-diagonal derivative sum is the FULL mixed Hessian of F.
+
+3. Pay the remaining curvature using its actual diagonal dependence
+RefinedMixedWardGap.txt proves for an individual plaquette the exact
+mixed-Hessian minimum -1-|H_p-1|. Summation and Cauchy--Schwarz over
+the six faces incident to e give, for every tangent one-form value,
+  Hess_off S(omega,omega)
+   >=-sum_e [6+sqrt(72-12s_e)]|omega_e|^2.
+Here -6<=s_e<=6. With y=sqrt(72-12s_e) in[0,12], one has the exact
+scalar identity
+  s_e/2+6+sqrt(72-12s_e)=15-(12-y)^2/24.
+Insert this in (5):
+  Q1(omega)>=sum_e T_e
+      +E_mu sum_(e!=f)||nabla_f omega_e||^2
+      +(2-15beta)||omega||^2
+      +(beta^2/4)E_mu sum_e |f_e|^2|omega_e|^2
+      +(beta/24)E_mu sum_e(12-sqrt(72-12s_e))^2|omega_e|^2. (6)
+Discarding only nonnegative terms proves (1). All constants are
+independent of volume. The one-form identity and inequalities extend
+by form closure. Complex forms follow by taking real parts in the
+metric identities, or by treating real and imaginary components.
+
+This is not a new positive global spectral bound at large beta:
+2-15beta is negative there. Its useful content is control of the
+otherwise dangerous force term with the EXACT observable weight.
+The stronger old scalar strong-coupling bound remains separately valid.
+
+4. Consequences for low states, and precise limits
+For an actual eigenfunction, (2) follows from (1), and (3) is Markov's
+inequality for the probability measure nu_F on (U,e). No existence of
+a small eigenvalue is assumed or asserted; these are necessary
+conditions IF one exists. The same argument applies to exact gradients
+in a spectral subspace whose auxiliary eigenvalues are at most Lambda,
+with the corresponding one-form Rayleigh bound.
+
+For comparison, ordinary integration by parts gives
+  beta E_mu|grad_e S|^2=E_mu Delta_e S=3E_mu s_e<=18
+at each fixed link. That unweighted identity alone cannot be applied
+to grad F. Equation (2) establishes the same beta^-1 scale for the
+different, state-dependent measure, with a larger explicit constant.
+
+The link index in nu_F matters. Equation (3) bounds the portion of
+gradient energy CARRIED ON high-force links. It is not a bound on the
+Gibbs probability of a high-force configuration, nor on the event
+that some remote link has large force. No union over all links and
+no hidden volume factor is used.
+
+For the previous N4 winding example at
+u=sin^2(theta)=1/(2sqrt(beta)), the supported-link force is exactly
+  |grad_e S|^2=16u^3(1-u)
+             =2 beta^(-3/2)(1-1/(2sqrt(beta))).
+This is much smaller than60/beta. Consequently (2)-(3) do not exclude
+that family. Flat configurations and the earlier central saddles
+also have zero force. The remaining task concerns the genuinely
+small-force/collective sector and the joint derivative-energy terms;
+one cannot promote (1) to a positive gap by omitting that complement.
+
+5. A strictly local pointwise witness, with no winding loops
+This checks whether the earlier failure was an artifact of nonlocal
+winding observables. It does NOT enter the proof of (1).
+
+On an N^4 torus take R>=2, N>=R+4, Q_R={0,...,R-1}^4, and
+  F_R=sum_(z in Q_R)[Re H_02(z)-Re H_12(z)].
+Every word is an elementary contractible plaquette. F_R is smooth,
+gauge invariant and supported in the box[0,R]^4. Its support is
+independent of the ambient N once this box fits without wrapping.
+Choose the homogeneous actual link field
+  U0=(1+i)/sqrt(2), U1=(1+j)/sqrt(2),
+  U2=sqrt(3)/2+k/2, U3=1.
+The real plaquettes are1/2 in plane01,3/4 in planes02 and12, and1
+in the other planes. The staple diagonal values are
+  (s0,s1,s2,s3)=(9/2,9/2,5,6),
+and the squared action forces are
+  (|f0|^2,|f1|^2,|f2|^2,|f3|^2)=(9/4,9/4,3,0).
+Thus w0=w1=sqrt(45/2), w2=sqrt(28), w3=6, and
+  w0-s0=w1-s1<=1/4, w2-s2<=1/3, w3-s3=0.            (7)
+
+Exact quaternion differentiation and finite box overlaps give
+  G_R:=|dF_R|^2=R^4/2+3R^3-3R^2/8,
+  G0=G1=R^4/4+5R^3/8, G2=7R^3/4-3R^2/8, G3=0,
+  J_R:=Hess S(dF_R,dF_R)
+        =-R^4+7R^3+67R^2/4-7R/4,
+  M_R:=sum_(e!=f)||Hess_ef F_R||^2=(123/2)R^4.        (8)
+Here G_a is the derivative energy on links of direction a.
+
+A reproducible exact algebra certificate is supplied by
+scripts/probe_yang_mills_local_mixed.py. Its geometric derivation is:
+for a plaquette with oriented edge offsets x_i, compute its four
+quaternion first derivatives and its12-by-12 normal-coordinate Hessian.
+Translation sums of two such terms with offset difference d have
+multiplicity product_j(R-|d_j|)_+; the offsets in (8) have magnitude
+at most2, so R>=2 suffices. Contract these translated gradients against
+the full Wilson Hessian kernel, INCLUDING every exterior plaquette
+meeting their support, to obtain J_R. This is not an isolated-box
+action. Each pair of distinct links belongs to at most one selected
+plaquette, so the mixed-Hessian square is additive: each of2R^4 faces
+has12 ordered blocks of squared norm2+(3/4)^2=41/16, giving M_R.
+
+Let a(k) be the true optimal one-link gap and retain all the mixed
+derivatives, as in the earlier tested pointwise expression
+  R_beta[F]=sum_e a(beta w_e)|grad_e F|^2
+                    +M_F+beta Hess_off S(dF,dF).
+The proved upper bound a(k)<=k+3 and (7) imply, AT this field,
+  R_beta[F_R]<=M_R+3G_R+beta B_R,
+  B_R:=J_R+(G0+G1)/4+G2/3
+      =-7R^4/8+379R^3/48+133R^2/8-7R/4.
+At R16 and beta1000 this yields the exact certificate
+  R_beta[F_R]/G_R<=-1557124/4215<-369.                 (9)
+The pointwise extension therefore fails even for this strictly local
+sum of contractible plaquettes, on any ambient torus N>=20.
+
+Equation (9) is not a Rayleigh quotient and does not determine an
+integrated sign. This moderate-field witness is also NOT the previous
+thermal-scale family tending to the trivial connection. Its gradient
+is carried on links whose force squared is at least9/4. The force
+estimate (2) controls precisely such a state-weighted contribution
+for low states, while leaving the small-force case open. One must
+not infer a bound on an entire configuration event if a low state's
+gradient is instead carried on other links.
+
+6. Verification and current-source audit
+scripts/probe_yang_mills_gradient_force.py passed:
+- exact symbolic curvature-budget square identity;
+-14 independent conditional integrals checking the covariant Hardy
+ identity for parallel and perpendicular coordinate gradients, through
+ k1000 (maximum error5.23e-12);
+-12 nonlinear full4D configurations with sides4,6,8, using independent
+ full-action second jets for the curvature matrix bound;
+-four checks that the earlier small-force family remains permitted.
+Diagnostic:tmp/ym-gradient-force-diagnostic.json, exited0.
+
+scripts/probe_yang_mills_local_mixed.py passed with exact SymPy algebra:
+all coefficients and (9) are exact rationals, not rounded reconstructions.
+Six elementary quaternion jets were independently compared to the
+existing numerical multivariate jet code (max error2.23e-16).
+Diagnostic:tmp/ym-local-mixed-diagnostic.json, exited0.
+Neither diagnostic samples the Wilson measure, computes low physical
+eigenvalues, or verifies the continuum mass gap.
+
+A fresh GitHub connector check found research main still
+ff784a0ae4a886580dfb8e0c7aa4e9dac6ce94f6 and open PRs10--16 at their
+previous heads, with no later PR returned. No new external proof input
+was imported. General Witten-localization literature is background,
+not a source of an unproved volume-uniform Yang--Mills estimate here.
+
+The full goal remains active. The actual new advance is (1)-(3):
+a noncircular state-weighted constraint on possible low states. The
+physical common heat contraction and positive continuum threshold
+remain unproved. No unsurpassable physical obstruction is established.

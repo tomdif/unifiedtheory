@@ -1,0 +1,208 @@
+MONOTONE ACTUAL RG OBSERVATION FRAMES AFTER THE PHYSICAL LIMITS
+2026-11-16. Twenty-fourth swarm round, parent derivation.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Actual refinement cannot degrade physical observation
+
+The actual limiting RG kernels give more than nesting of the CLOSED
+physical probe images. They give contractive, norm-controlled forward
+representations of every coarse probe at every finer retained level.
+Consequently the full-future physical observation operators increase in
+positive operator order as the retained mesh is refined. Regularized
+reconstruction improves monotonically. AFTER the accepted mesh-first and
+volume limits, the retained-level refinement and regularization infima
+can be interchanged. This does not justify interchanging the earlier
+fine-cutoff/volume limits or prove that the limiting observer is complete.
+
+The additional issue is a possible source state whose physical norm
+survives but whose mixed density against every finite retained level is
+zero. Excluding such a state by its physical energy is still necessary.
+The result below gives a single actual limiting operator for that test;
+it does not assume the missing state is absent.
+
+2. One fixed limiting target and full buffered-future domains
+
+Use SwarmJointCoarseSourceLimits and SwarmJointPhysicalTimeLimit, on their
+ONE common accepted mesh refinement for all periods and then volume
+refinement. Let T denote either the raw joint physical Hilbert space, or
+the accepted source Hilbert space with every raw vector projected by
+Pi_S. In the latter case its Hamiltonian is the accepted source H. Do
+not identify raw and projected Gram operators or inverse problems.
+
+At retained level m let B_m be L2 of the actual coarse probability law
+on the invariant algebra of the entire buffered future, whose vertices
+lie strictly after H_m. Bounded local invariant cylinders are dense by
+definition. The original OS<=L2 identity gives a contraction
+
+                  J_m:B_m -> T.
+
+In the accepted case J_m is Pi_S composed with the raw map. At any fixed
+finite support its raw adjoint is the complete mixed physical density
+Y=E[theta C F | local future algebra]. It is NOT the unprojected global
+Bayesian RG posterior. Extension to the full future preserves its L2
+bound, including for arbitrary physical states by Hilbert continuity.
+
+For k>m let P_(k,m):B_m -> B_k be the ACTUAL limiting forward observable
+kernel, including all tags, branches and independent output noises at
+every intermediate scale. The retained local probability laws obey the
+exact push relation, so Jensen gives ||P_(k,m)||<=1. The halo inequality
+
+               H_m>=sum_(j=m)^(k-1) h_j+H_k
+
+ensures that the read set of every permitted coarse future cylinder is
+still inside the permitted fine future. Thus P is a map between these
+specific full-future spaces, not an unbuffered formal operator.
+
+The exact limiting physical composition is
+
+                         J_m=J_k P_(k,m).                       (1)
+
+Proof first for a bounded local g: the original finite-cutoff identity
+is P_(N,m)g=P_(N,k)P_(k,m)g. At fixed retained levels, the finite vector
+of actual noise parameters converges along the two accepted limits.
+Its pullback depends continuously on that vector in SUP norm, with
+bound2b|t-s| for each output step and Markov telescoping. This holds
+even when the predictor is discontinuous in its input. Haar L2 polynomial
+approximation with the fixed-support marginal ceiling identifies the
+limiting bounded measurable pullback with the same joint physical vector.
+No input Feller assumption or Gram inverse is used. Equation(1) then
+extends to B_m by density and contraction. Applying Pi_S proves the
+accepted version with exactly the same P.
+
+3. Positive operator order, not just closed-image inclusion
+
+Put L_m=J_m J_m* on the chosen target. These are positive contractions.
+For k>m, equation(1) gives
+
+ L_m=J_k P_(k,m)P_(k,m)* J_k* <= J_k J_k*=L_k <=I.              (2)
+
+Thus a positive contraction L_infinity is their strong operator limit.
+For every phi in T, write Y_m=J_m*phi. Its actual adjoint relation is
+
+                Y_m=P_(k,m)*Y_k,
+ ||Y_m||B_m^2=<phi,L_m phi> increases to <phi,L_infinity phi>.
+
+Here P* is the usual L2 conditional operator between the TWO actual
+coarse-future laws. This justified adjoint between levels is distinct
+from pretending the original Euclidean source posterior is J_m*.
+
+There is an exact original-chain variance increment. On the actual
+joint future law (U_k,V_m),
+
+ <phi,(L_k-L_m)phi>
+ =||Y_k||B_k^2-||Y_m||B_m^2
+ =E|Y_k(U_k)-Y_m(V_m)|^2.                                     (3)
+
+Equivalently it is the sum
+ ||Y_k-P_(k,m)Y_m||B_k^2
+       +||Y_m||B_m^2-||P_(k,m)Y_m||B_k^2,
+both terms nonnegative. No coincident Euclidean norm of F occurs.
+
+The countable multilevel future law constructed from the actual kernels
+has filtration F_m=sigma(U_0,...,U_m), each field restricted to its safe
+future. The lower-level kernels read only the specified higher future;
+their Markov conditional independence therefore gives
+ E[Y_k(U_k)|F_m]=Y_m(U_m). Hence these densities form an L2-bounded
+martingale and converge strongly in that ONE history L2 space to Y_inf.
+This constructs a contraction B_inf:phi ->Y_inf, with
+
+                         B_inf* B_inf=L_infinity.               (4)
+
+This is a representation of the physical mixed functional, not a claim
+that the original renormalized source itself is an ordinary L2 random
+variable on the history space.
+
+4. Reconstruction and the now legitimate retained-level interchange
+
+For alpha>0 define in the chosen target
+
+ R_(m,alpha)(phi)=inf_g {||phi-J_m g||^2+alpha||g||B_m^2}
+                =alpha<phi,(L_m+alpha I)^-1phi>.                 (5)
+
+Every coarse trial has a finer representative g_k=P_(k,m)g with exactly
+the same physical vector and no larger ordinary L2 penalty. Therefore
+R_(k,alpha)<=R_(m,alpha). Alternatively this follows by the resolvent
+order in(2). Strong monotone convergence of L_m and the resolvent identity
+give, at fixed alpha,
+
+ R_(m,alpha) decreases to
+ R_(inf,alpha)=alpha<phi,(L_infinity+alpha I)^-1phi>.             (6)
+
+Let K_m=closure ran J_m and K_inf=closure(union_m K_m). Since
+<phi,L_infinity phi>=sup_m ||J_m*phi||^2,
+
+ ker L_infinity=intersection_m ker J_m*=K_inf^perp.
+
+The spectral theorem and decreasing closed-space distances imply
+
+ inf_m inf_(alpha>0) R_(m,alpha)
+ =inf_(alpha>0) inf_m R_(m,alpha)
+ =dist(phi,K_inf)^2.                                           (7)
+
+Both parameters are monotone in the favorable direction. In particular
+along ANY cofinal choice m_n->infinity, alpha_n->0, the value in(5)
+converges to this same distance: given epsilon, choose one fixed pair
+(m0,alpha0) with value within epsilon, then every finer/smaller pair has
+a value between that value and the infimum. This assertion is entirely
+AFTER construction of the ordered physical limit.
+
+It does NOT allow m or alpha to be coupled to the original fine cutoff
+N or physical period p before those two limits. The earlier example of
+a degrading finite-cutoff observer remains relevant to that distinct
+problem. Actual retained refinement is now known not to degrade the
+observation frame, but it cannot restore a source sector already absent
+from every finite retained limiting image.
+
+5. Physical time and the exact remaining energy question
+
+Each K_m is a reducing subspace for H by the joint physical time theorem.
+Hence K_inf and its orthogonal complement reduce H. Let Q_inf be the
+projection onto ker L_infinity; Q_inf commutes with the physical heat.
+Low-energy completeness is the definite actual-law question
+
+                      Q_inf 1_(0,Lambda](H)=0.                  (8)
+
+Using (7), it suffices to prove that the joint refinement/regularization
+error vanishes on those source vectors; no artificial inverse penalty
+from a finer retained description is necessary. Upper smoothness and
+the bound||Y_inf||<=||phi|| do not prove(8).
+
+Full-future translation is an L2 isometry U_s on B_m for aligned s and
+J_m U_s=exp(-sH)J_m. Consequently
+
+ exp(-sH)L_m exp(-sH)<=L_m.                                    (9)
+
+For a common aligned s and all finer levels this passes strongly to
+L_infinity; density of aligned times and heat continuity extend it to
+every s>=0. This additional order property does not say L_infinity
+commutes with H, equals I, or has a positive lower bound on a spectral
+band. The reducing statement is about its KERNEL projection Q_inf.
+
+Even if(8) were proved, a physical decay estimate on the observed sector
+would still be needed to conclude a mass gap. Neither physical-time
+decay nor(8) is asserted here.
+
+6. Diagnostics and an explicit scope guard
+
+The companion probe uses strictly positive finite Markov coarse channels
+with nonuniform intermediate probability laws and a positive physical
+transfer. It verifies exact weighted adjoints, frame order, conditional
+variance increments, full-history martingale identities, representation
+budgets and regularized monotonicity. These are rational finite models
+of the identities, not an implementation of the accepted nonlinear RG.
+
+A separate finite positive-frame example retains an unobserved physical
+direction at every level. It obeys frame monotonicity and the two-parameter
+infimum identity while the reconstruction limit is strictly positive.
+This prevents promoting actual operator order into a completeness claim.
+It is not a Yang--Mills counterexample.
+
+No earlier frozen artifact or Lean file is changed. The actual new
+conclusion is(1)--(7) and the history-density representation(4), with
+the stated buffer and ordered-limit hypotheses. Equation(8) is open.
+
+Verification:9 exact rational/symbolic high-level cases PASS; the script
+compiles. Independent physical-time and source agents audited sections2--5;
+the source agent additionally audited the complete diagnostic code.
+The nonuniform weighted adjoints and complex-source penalties are checked
+explicitly. The stored finite models are not continuum gap evidence.

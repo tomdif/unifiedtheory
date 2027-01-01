@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonTranslationAffinity
+
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.holder_step
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.eliminate_aux
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.finite_holder
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.orthogonal_phases
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.chord_pair
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.density_cost
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.squared_chord
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.sinc_pair
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.correction
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.perron_weight
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.relative_weight
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.residual_zero
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.short_spacing
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.small_clock
+#print axioms UnifiedTheory.Audit.WilsonTranslationAffinity.moment_drop

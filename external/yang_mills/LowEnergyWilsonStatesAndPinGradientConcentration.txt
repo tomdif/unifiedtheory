@@ -1,0 +1,190 @@
+19 November 2026. Physical energy and gradient weighting in a Wilson row
+
+Use the original stationary homogeneous SU(2) transfer M=exp(-aH) on
+the Perron probability space. Use the three-link spatial row of section
+4 of SharpThermalWilsonRowInfluenceAndNeutralGradientCost.txt. Its
+neighboring spatial pin y has one face in common with the row, at the
+middle site. W records all other links, including both adjacent time
+cuts and their temporal connectors. Given W, sample y,y' independently
+after integrating out the row. Write h=h(W,y,y') for the infimum
+Hamming cost between the two conditional row distributions (0<=h<=3).
+Spatial periods must admit the local embedded geometry and the original
+plaquette moment bounds. For the band truncation in section 3 they grow
+faster than the b^30 chart in BoundaryUniformMesoscopicWilsonPlaquettes.
+
+1. Where the physical energy enters
+
+For an ordinary spatial-cut amplitude g put F_g(W,y)=E[g(X_0)|W,y].
+Use the actual stationary law of (W,y,y') and the linear operator
+
+   Dg = [F_g(W,y)-F_g(W,y')]/sqrt(2),
+   A(g)=||Dg||^2,       B(g)=||sqrt(h) Dg||^2.
+
+Under all these definitions the couplings of the hidden row enter only
+through their optimal cost h. Its one-replica marginals are unchanged.
+The law of total variance and the two-sided predictor of
+TwoNeighborRegressionForActualWilsonColorRefresh.txt, section 1, give
+
+   A(g) <= E Var(g(X_0)|W) <= <g,tanh(aH)g> <= a <g,Hg>.          (1)
+
+Indeed A is the variance of the regression conditional on W, and
+v(X_-1)+v(X_1) with v=M(I+M^2)^(-1)g is W-measurable. These facts
+hold for signed and complex amplitudes. In particular ||D||<=1.
+Equation (1) controls the total weight of the gradient, independent
+of its normalized distribution among different pin pairs.
+
+2. A single honest spatial plaquette reverses the one-quarter test
+
+Let p be the spatial plaquette through y that continues away from the
+hidden row in the displacement direction. Its other three edges are
+known from W. Put p_b=b(1-Re U_p)-E[b(1-Re U_p)]. This is a centered,
+gauge-invariant cut function in the trivial electric center sector;
+its L2 norm is uniformly bounded by the stationary plaquette moment.
+Its conditional regression equals p_b itself since Re U_p=y.T(W)
+for one unchanged unit staple. Then
+
+   liminf A(p_b)>0,       B(p_b)/A(p_b) -> 0.2764700312... .        (2)
+
+For the proof use the fixed finite charts in sections 1-3 of the sharp
+row note. At fixed good W the scaled pin is asymptotically an isotropic
+Gaussian u with variance v I, v=(6-G_00)^(-1) and G the inverse
+three-row tridiagonal matrix with diagonal 6 and off-diagonal -1.
+Its mean m may depend on W; the scaled retained staple tau is bounded
+on each fixed good chart. The scaled price there is |u-tau|^2/2+o(1).
+The minimum Hamming cost in the Gaussian law, at a given difference,
+is H_G(r)=sum_i[2 Phi(k_i r)-1], r=|u-u'|/sqrt(2v), with
+k_0=1/sqrt(66), k_+=k_-=1/sqrt(2310).
+
+Set X=u-u', Y=u+u'-2tau. They are independent, X is centered
+isotropic and Y has mean 2(m-tau) and covariance 2v I.
+The price difference is X.Y/2. Angular integration over X at fixed
+|X| leaves a multiple of |X|^2. Its unconditional squared difference
+is 3v^2+2v|m-tau|^2, uniformly bounded below. The ratio in (2) is
+therefore the mean of H_G under chi_5 for every possible affine mean,
+even if m-tau has no limiting distribution. Specifically, set
+t_i=arctan(k_i); integrating the direction density on the unit
+5-sphere gives
+
+   c_5=sum_i [2t_i+(4/3)sin(2t_i)+(1/6)sin(4t_i)]/pi.
+
+The bound c_5 >= (16/(3pi))sum_i(k_i-k_i^3)>0.27641 follows by
+integrating the quadratic lower bound on the normal density.
+
+For clarity about limits: at fixed good-chart radius the conditional
+row-pin law converges in TV uniformly over retained staples, with
+uniformly integrable polynomial tails. Average one-arm conditional
+TV errors at the same pin are bounded by twice the joint TV. Gluing
+two maximal couplings changes the infimum bounded cost by at most
+three times the sum of errors. On bounded pin coordinates this also
+controls the cost times squared price differences; truncate these
+coordinates first and then use the fixed-chart tail estimate. The
+unconditional stationary fourth moments of p_b are uniformly bounded
+by the one-plaquette exponential bound. Both resampled pins give
+the same stationary single-replica price. Thus bad W contributes
+at most a constant times the square root of its probability to A
+and B, which vanishes on removing the chart cutoff as in the row
+note. Comparing numerator minus c_5 times denominator dispenses with
+any need to pass to a limiting law of the retained staples.
+
+3. The same physical ray can have a different microscopic gradient
+
+Use the local finite-lattice Ward and pressure inputs specified in
+BoundaryUniformMesoscopicWilsonPlaquettes.txt, sections 1-3. On the
+stationary weak trajectory fixed integer-lag moments of p_b obey
+
+  <p_b,M^j p_b> -> (3/2) k(j)^2,  j=0,1,2,...,
+  k(j)=integral (D_1+D_2) exp(-j theta)/sqrt(W(W+4)) d^3q/(2pi)^3,
+  D_i=2-2cos(q_i),   W=sum_i D_i,   theta=2 asinh(sqrt(W)/2).
+
+Permute spatial coordinates to match the chosen plaquette. Indeed
+(4) there holds after averaging the root within a b^30 box for
+EVERY exterior. After integrating an infinite-time stationary
+Wilson path its space-time translation invariance removes the root
+average. The mean subtraction there is 3/4; its difference from
+the actual single-face mean tends to zero by the same two-point
+Ward estimate and b s_p=|sqrt(b) Im U_p|^2/2 + b s_p^2/2.
+The case j=0 matters. A spatial plaquette has no additional
+temporal contact in the displayed Fourier formula.
+
+Since 0<=theta<=arcosh(7), these moments are those of a positive
+measure on [exp(-2 arcosh(7)),1]: square the integral, pushing
+forward by exp(-theta(q)-theta(q')). Measures on [0,1] are
+determined by integer moments, by polynomial approximation, and
+their masses are bounded by the zeroth moment. It follows that
+for any fixed Omega>2 arcosh(7),
+
+   v_a=1_{aH<=Omega}p_b,      ||p_b-v_a|| -> 0.                    (3)
+
+In particular (2) holds for v_a since both D and sqrt(h)D are
+bounded. It is centered and neutral. This truncation estimates no
+unbounded inverse moment of the original plaquette.
+
+Consider any unit centered neutral cut state u_a in H<=Lambda_a,
+with Lambda_a>0 and a Lambda_a->0. The conclusions about mean energy
+also hold when only <u_a,Hu_a><=Lambda_a is assumed. Set
+
+  g_a=(u_a + d sqrt(a Lambda_a) v_a)/||u_a + d sqrt(a Lambda_a) v_a||,
+
+with d>0 a sufficiently large fixed constant. There is a fixed
+gamma>1/4, independent of this sequence, such that eventually
+
+  B(g_a)>=gamma A(g_a)>0,        ||g_a-u_a||=O(sqrt(a Lambda_a)),
+  <g_a,Hg_a><=C Lambda_a.                                           (4)
+
+For the constants pick 1/2<t<r<sqrt(c_5) and A_*>0 with
+||Dv_a||>=A_* eventually. By (2)-(3) the ratio of the two
+gradient norms for v_a is at least r. In the numerator of g_a
+the u_a term costs at most sqrt(a Lambda_a) in D norm or
+sqrt(3a Lambda_a) after multiplication by sqrt(h), by (1).
+Taking d(r-t)A_* >sqrt(3)+t proves the strict ratio at t^2.
+The form triangle bound uses
+||H^(1/2)v_a||<=sqrt(Omega/a)||p_b|| and the denominator tends to 1.
+If u_a has the stated strict spectral ceiling, leakage of g_a above
+it is O(sqrt(a Lambda_a)) in norm. For each regulator g_a is then
+in the exact range of every positive physical heat time by (3);
+the norm of its preimage need not remain bounded. All fixed positive
+physical heat images of g_a and u_a differ by o(1), uniformly even
+in the clock by contractivity.
+
+Thus mean physical energy, asymptotic confinement to a low band,
+and convergence to a specified physical ray do not transfer the
+annealed one-quarter coefficient to squared pin gradients. If
+there are nonzero states with ceilings Lambda_a decreasing to zero,
+the witnesses in (4) even have mean energies tending to zero. Their
+microscopic gradients are evaluated before any additional heat.
+Equation (4) does not disprove the comparison restricted to a strict
+bounded band or to uniformly calibrated inputs after positive heat.
+
+4. A definite conditional term still present for exact band states
+
+For each hidden site i write p_i(z|y,W) for its exact Haar density.
+Let mu be the conditional pin marginal and replace F_g by its
+mu-centered version F. At fixed W define
+
+  d(y,y')=(1/2) sum_i integral |p_i(z|y,W)-p_i(z|y',W)| dz,
+  d_0(y)=integral d(y,y') dmu(y').
+
+Here d<=h by marginal total variation. A finite-regulator identity
+for the lower comparison is
+
+  (1/2) E_mu,mu[d(y,y') |F(y)-F(y')|^2]
+   = integral d_0(y)|F(y)|^2 dmu(y)
+     + sum_i integral dz integral_0^infty ds
+          |integral F(y) 1_{p_i(z|y,W)>s} dmu(y)|^2.                (5)
+
+Indeed write |p-p'| as the integral of the squared difference of
+the two corresponding level indicators. Against conj(F(y))F(y'),
+the two one-variable contributions vanish by centering; the
+remaining contribution is the negative squared level coefficient,
+including the one-half in d. Expanding the left side gives (5).
+Fubini follows e.g. by truncating s and using boundedness of the
+Haar integrals of densities and the L2 assumption.
+
+Subtracting the unweighted mean cost E[d] times the ordinary
+conditional variance leaves Cov_mu(d_0,|F|^2) plus these
+nonnegative squared conditional correlations. This is exact for
+every strict-band state and for every calibrated physical heat
+state. The homogeneous annealed estimate tests neither term with
+this source weight. A bound on the physical band relative to its
+own gradient denominator, or another argument for homogeneous
+long-time transfer, is still needed for a mass gap.

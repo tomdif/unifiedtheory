@@ -1,0 +1,232 @@
+19 November 2026. Local temporal midpoint residual and Wilson Fisher estimates
+
+1. The midpoints in the original four-port representation
+
+Take the original homogeneous SU(2) Wilson path, with coefficient b>=1
+on the normalized fundamental trace, in stationary time at finite spatial
+volume. Write M for the Perron Markov transfer on a spatial cut, pi for
+its invariant law, and f for any gauge-invariant L²(pi) cut function.
+Use the thermal flat frames of PositiveIncidenceRepresentationOfTheWilsonPlaquette.txt,
+sections 4-5. Their central incidence kernel k=k_(b,1/4) has positive
+convolution powers, with k to the fourth convolution power equal to the
+normalized Wilson face kernel. The full record A includes the frames
+of both spatial and temporal faces. Write sigma_f²=E Var(f(X_0)|A).
+
+On an open temporal slab one may further record all original temporal
+links and use them to set temporal gauge. Adding these links leaves
+the conditional mean of f unchanged because all original links are
+independent given A. In a finite open slab take the tested cut strictly
+inside and retain the physical boundary data when needed. Equivalently
+use the stationary local specification: given the full frames, every
+interior original link has density determined solely by its six incident
+ports, and any finite set has the resulting conditional product law.
+The telescoping temporal gauge rotations are Haar changes of variables.
+The Perron endpoints are gauge invariant. The remaining vertex gauge
+choice rotates a whole midpoint spatial configuration in the usual way,
+so midpoint predictors of a physical f are invariant under this choice.
+This reasoning uses the stationary path rather than a gauge-fixed thermal
+circle with its closing holonomy dropped.
+
+For one temporal plaquette take positive bottom and top spatial ports
+z_b,z_t and its two upward temporal ports z_l,z_r. Flatness means
+z_b z_r=z_l z_t. Three free port group elements have product Haar
+reference. Change to Z1=z_b, Z2=z_b z_r, Z3=z_t. These also have
+product Haar reference. For temporal gauge and spatial link endpoints
+U,V the four factors become
+
+        k(U^(-1)Z1) k(Z1^(-1)Z2) k(Z2^(-1)Z3) k(Z3^(-1)V).
+
+Indeed k is central and inversion symmetric, including on z_l=Z2 Z3^(-1).
+Thus the original enlarged record contains genuine midpoint spatial
+links Z2 for every step, together with two adjacent quarter-step fields.
+Integrating the two quarter-steps recovers the same central convolution
+square root on either side of the midpoint. Magnetic frames at the
+original time cuts can independently be integrated to recover the
+original magnetic weights.
+
+For clarity let C_h(x,z) be the product of the resulting half-step
+kernels on all spatial links. If w is the half magnetic weight and h
+the normalized original Perron function in Haar coordinates, put l=wh.
+The normalized endpoint-midpoint-endpoint law has density proportional to
+
+                  l(x) C_h(x,z) C_h(z,y) l(y).
+
+Thus the endpoints are conditionally independent and identically
+distributed given z. Along the stationary sequence of times and midpoints
+this is a bipartite Markov chain. Denote its cut-to-midpoint conditional
+expectation operator acting on midpoint functions by K, so that K*v(z)
+is conditional expectation of a cut function v at the midpoint. Then
+M=K K* and the midpoint-to-midpoint step is K*K. The neighboring
+midpoints Z_- and Z_+ are likewise independent and identically
+distributed given the central spatial cut.
+
+2. Exact additive prediction and the local remainder
+
+For a cut reading f define
+
+ v=K*(I+M)^(-1) f,       Y(f)=<f,(I-M)(I+M)^(-1)f>.
+
+The optimal additive regression of f(X_0) on the pair of midpoints is
+v(Z_-)+v(Z_+). Indeed (I+K*K)v=K*f, so the residual xi from this
+prediction has zero conditional mean given either midpoint separately.
+This proves optimality against all additive pairs, including unequal
+functions. Expanding the square gives
+
+         E |xi|² = ||f||²-2 <f,M(I+M)^(-1)f> = Y(f).              (1)
+
+Let m_0=E[f(X_0)|A] in the augmented temporal gauge described in
+section 1. It is determined by the magnetic ports at time zero and
+the adjacent temporal ports through the original conditional product
+of link laws. Both midpoint predictors are measurable for the augmented
+record. Projection in L² yields the exact nonnegative identity
+
+       Y(f)-sigma_f² = E |m_0-v(Z_-)-v(Z_+)|².                    (2)
+
+In particular if Mf=lambda f, then v=K*f/(1+lambda). Formula (2)
+holds for arbitrary superpositions and every true late preparation
+M^k f, with v computed for that same preparation.
+
+There is no long temporal sum on the right. To check its relation to
+the alternating frequency, translate the construction to each integer
+time t and denote the right-side residual by Delta_t. In the midpoint
+chain the local cells are independent conditional on all midpoint
+values. A cell includes its central cut, the quarter-step fields on
+either side and that cut's magnetic frames. Conditional on either
+boundary midpoint separately one has E[Delta_t|Z]=E[xi_t|Z]=0. The
+Markov separation at a midpoint makes distinct Delta_t orthogonal,
+including adjacent ones. Each is orthogonal to every single-midpoint
+reading at any time. The conditional original-link residual
+f(X_t)-m_t is orthogonal to the entire augmented record and its
+translates at distinct cuts are mutually orthogonal. In an even
+alternating sum the contributions from all interior predictors
+v(Z_-)+v(Z_+) cancel, with only two bounded-norm boundary terms.
+Dividing its squared norm by the length and taking the limit
+recovers (1)-(2) and the alternating prediction slack in
+FourPlaquetteOverlapFivePlaquetteObstructionAndPreparedShear.txt.
+Uniform comparability sigma_f²>=c Y(f) for arbitrary late Wilson shear
+requires a bound on the one-cell nonlinear remainder in (2).
+
+3. Fisher coercivity for the full linearly smeared bare stress
+
+On the original finite four-torus let L be its nonnegative weighted
+round Laplacian. Assume nondegenerate periods so opposite parallel
+edges of a face share no other face. For arbitrary complex coefficients
+on distinct unoriented elementary faces put F=sum_p c_p Re U_p,
+A_c=sum_p |c_p|², and take D comparable to 1+b. Then
+
+  <F,L(D+L)^(-1)F> >= c A_c/(1+b)^2.                               (3)
+
+This holds at all volumes independently of the signs, smearing and
+number of faces. If in addition the included faces have
+E(1-Re U_p)<=C/(1+b), the opposite inequality holds with a new C.
+This last receipt is available on spatial faces of the aligned
+homogeneous stationary geometry by the single-face erasure bound in
+TypicalWilsonExteriorsAndPhysicalEnergyOfSpatialCubeReadings.txt,
+section 2. It applies to all orientations on a symmetric torus with
+the same receipt. The lower estimate needs no erasure bound.
+
+Write E=||dF||². For each edge e, choose an incident face p and
+freeze every edge except its opposite parallel edge j. In a fixed
+left frame, d_e Re U_p is an imaginary-part projection of an orthogonal
+transform of the unit quaternion q_j, up to sign. Every other face
+appearing in d_e F is independent of q_j on this fiber. The original
+one-link law is a translated central tilt of concentration at most 6b.
+It has three tangential covariance eigenvalues >=c/(1+b), using the
+identity m(t)/t for each of them (positive continuous limit at zero
+and m(t)->1 at infinity). Their three-dimensional eigenspace intersects
+the three-dimensional input space of the projection in dimension at
+least two. Hence the conditional variance of d_e F is at least
+c |c_p|²/(1+b). Taking the average over at most six p and summing e
+proves E>=c A_c/(1+b). For the opposite inequality, the squared
+link gradient of a single trace is 1-(Re U_p)^2<=2(1-Re U_p).
+Cauchy-Schwarz over the bounded incidence gives E<=C A_c/(1+b)
+when the indicated face-price receipt is available.
+
+The squared Hilbert-Schmidt norm of the full covariant Hessian of F
+is <=C A_c pointwise because any pair of component links occurs in at most
+six shared faces, each local Hessian is bounded, and there are only
+boundedly many such pairs per face. The Bochner form identity, Ricci
+curvature on the product of round spheres and ||Hess S||<=24b for the
+Wilson action then give ||L F||²<=C A_c+C(1+b) E. By Cauchy-Schwarz
+in the spectral measure of F,
+
+   <F,L(D+L)^(-1)F> >= E²/[D E+||L F||²]
+                      >= c A_c/(1+b)^2.
+
+The zero coefficient case holds trivially. The upper inequality
+uses L(D+L)^(-1)<=L/D in quadratic form. Thus (3) includes compact
+and extensive signed bare plaquette sums and their normalized positive
+and alternating time sums. For m fixed spatial plaquettes with the
+stationary second-moment receipt E(1-Re U_p)^2<=C/(1+b)^2, even
+Y(F)<=Var(F)<=C m A_c/(1+b)^2 after centering. One therefore obtains
+a reverse comparison between the period-liminf Fisher on the time sum
+and the stationary Y(F), with constant c/m for this entire linear
+class. The period-liminf lower estimate uses (3) directly on the
+time sum. The signed bare source and M^k applied to it are different
+functions of the cut variables. Additional estimates are needed for
+the latter.
+
+4. Strong staples on the monitored part of a late state
+
+Use the actual stationary aligned geometry and choose m rooted spatial
+plaquettes with one private link each on the cut, no two private links
+in the same face. Every other link of each loop and its transport
+avoids all private links. At every even cut of a finite time torus
+select the same geometry. Let Y_all retain every other link, including
+the adjacent time intervals. The conditional laws on all private links
+are products of independent original central tilts. A cut is good if
+there exists a filling with the local weighted face price V<=3TW,
+W<=7m, of TypicalWilsonExteriorsAndPhysicalEnergyOfSpatialCubeReadings.txt,
+section 3. Here T is its fixed numerical constant. The indicator is
+measurable in Y_all. It depends on the local interval around the
+selected cut and never on private links at other even cuts.
+
+On a good cut each of the six staples C_j around a private link has
+|C_j-q_*|²<=42Tm/b in consistent orientations for that witness link
+q_*. This follows since its face touches the private link and appears
+in V with a positive unit weight times b. For m<=c b with c sufficiently
+small, the staple sum has magnitude >=3 on every such link. Its
+value is fixed by Y_all. The weighted round-generator gap on this
+one-link conditional law is therefore >=c'(1+b), by ConditionalSectorGap.txt.
+On any good cut the lower bound tensorizes over the private links there.
+
+One may use the restricted round Dirichlet form retaining those links
+on the good even cuts only. Conditional on Y_all this is a sum of
+conditional round generators with the selection fixed on the whole
+fiber. Its kernel additionally retains all private links on bad cuts.
+Its form is bounded above by the full round form. Operator monotonicity
+of x/(D+x) and the fiber gap >=c'(1+b) show that the full Fisher form
+of a time sum V_+(f) is at least a fixed constant times its conditional
+variance after retaining Y_all and the private links on the bad cuts.
+Independence across even cuts gives exactly half the good-event
+one-cut conditional variance before multiplying by that constant.
+At each fixed regulator and bounded cut source the integrals of these
+local conditional variances converge in the even-period stationary
+limit. Indeed their integrands are bounded functions of the whole
+cut and its two adjacent intervals, the finite-volume transfer has a
+simple Perron state, and the local finite-window distributions converge
+in total variation. Fixed-cutoff L² approximations use stationary
+variance contraction with the corresponding period receipts.
+
+For a centered unit F of the observed m-tuple, invariant under
+simultaneous conjugation, assume <F,(I-M)F><=1/16. For these actual
+observations the good exteriors have a common output component of mass
+>=exp(-Cm), while Pr(bad)<=1/16 and E[1_bad |F|²]<=1/16+4/16.
+These are the state-weighted estimates in sections 3-5 of the cited
+thermal exterior note. With c_* the common component mean, they give
+
+    E[1_good Var(F|Y)] >= c exp(-Cm).
+
+Here Y includes all links except the private ones at the particular
+cut. For any centered unit true preparation f_k/||f_k|| with such
+an F within L² distance d, the same good-event conditional fluctuation
+operator is a contraction, yielding at D comparable to 1+b
+
+    J_k/||f_k||² >= c [sqrt(c exp(-Cm))-d]_+²,     m<=c' b.          (4)
+
+J_k denotes the period-liminf full Fisher form on the normalized-length
+time sum of f_k itself. Use the bounded Markov preparations and the
+same ordered limits as in the four-plaquette note. Formula (4)
+removes the factor 1/(1+b) from the earlier localized Fisher estimate
+in this range of m. It allows the records to vary with k. No overlap
+satisfying (4) for the actual late compact shear has been established.

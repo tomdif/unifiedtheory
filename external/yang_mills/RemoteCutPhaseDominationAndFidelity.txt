@@ -1,0 +1,170 @@
+What the far temporal boundary can detect in the original mixed Wilson theory
+
+18 November 2026. Assumptions are the original matched SU(2) sequence,
+its ordered source-Gram and four-copy receipts, and its phase decomposition
+at revision 55ba9fc36293b3f4d52c6b1f813169a0be76ee98. In each character
+phase the vacuum is the only zero-energy vector. Positive-time smeared
+local words have bounded continuous phase Grams on fixed separated
+supports. These inputs, with their primary-source locations, are given
+in SwarmContinuumSourceDecay.txt, sections 2-3. No gap estimate is used.
+
+1. A trace bound for the response to ANY far-boundary measurement
+
+Write rho=T^(4r)/Z for the physical Wilson thermal density. For source
+F at the NEAR boundary, let A_F=S_F T^(2r-b), with S_F its complete
+kernel in a slab of b steps of fixed physical width. This is the
+adjoint orientation explained in OneCutTraceResponseAndPhysicalMass.txt.
+Keep spare finite margins at the ends and around each reflected copy.
+Use the same b for a finite list by padding. Define the positive
+far-boundary density and the limiting phase norm
+
+       Gamma_F=A_F^* A_F/Z,      x_F(chi)=||Phi_chi(F)||^2.
+
+For the empty source Gamma_1=rho and x_1=1. For any finite list of
+fixed sources and real c_i, the following bound is uniform over the
+measurement made at the far boundary:
+
+ limsup_period limsup_mesh ||sum_i c_i Gamma_Fi||_1
+                              <= ||sum_i c_i x_Fi||_(L2(phase)).    (1)
+
+To prove it, let W=sum_i c_i S_i^* S_i, a self-adjoint kernel for a
+composite of width 2b. Write D=T^(r-b) W T^(r-b). The combination in
+(1) equals T^r D T^r/Z. Schatten Holder bounds its trace norm by
+||D||_2/sqrt(Z). The square of this upper bound is
+
+       Tr(W T^(2r-2b) W T^(2r-2b))/Z .
+
+This is the correlation of TWO identical composites placed half a
+period apart. The thermal spectral sum has weights |W_ij|^2. For two
+free intervals of fixed total length 4r-4b it is minimized at equal
+lengths: pairing i,j gives a positive coefficient times cosh of the
+interval imbalance times the energy difference. Thus it is at most
+the correlation with one free interval of any fixed physical length
+L, once the period is large enough. Original bounded-source or smeared
+Gram convergence applies at that fixed separation, including all
+cross terms in W. Increasing L only AFTER the ordered Wilson limits,
+the phase heat semigroup projects onto its vacuum. The mean of the
+composite in each phase is sum_i c_i x_Fi. The compact phase bounds
+on the fixed composite yield dominated convergence. This proves (1).
+In particular if a finite linear combination of the phase norm-squares
+vanishes identically, the corresponding combination of the actual far
+densities tends to zero in trace norm. The far energies may be large.
+
+2. Realizing functions of a phase norm with physical sources
+
+Fix F and put x=x_F, a bounded nonnegative function of the character.
+For each real continuous h on [0,M], M>=sup x, and each epsilon>0
+there exists a fixed finite buffered source C with
+
+                    ||x_C-h(x)^2||_(L2(phase))<epsilon.           (2)
+
+All copies used for C have finite physical separations chosen before
+taking the regulator limits. To see this, take the self-reflected
+composite of F used above. Its one-point mean in phase chi is x(chi).
+The constant one is the empty source. Products of m copies with large
+time separations approximate x^m by their phase means in L4(phase).
+Induct as follows: hold the already prepared word fixed and move
+one new composite a distance R away. The phase correlation tends to
+the product of the old mean and x, by unique vacuum and spectral
+convergence of exp(-RH). Its absolute value for all large R is bounded
+by the product of the phase norms of the two fixed prepared ends,
+uniform in chi. This follows from reflection reconstruction and the
+contraction of exp(-RH). Hence convergence holds in L4. Boundedness
+of x propagates the previous approximation error. This argument takes
+successive distances, without any rate of clustering or multiplication
+of an approximating vector by an uncontrolled field operator.
+
+Approximate h uniformly by a polynomial on the compact interval.
+Finite linear combinations of the preceding words give a fixed W_0
+whose phase mean approximates h(x) in L4. Translate the whole W_0
+a further finite physical distance R into the positive half. The
+norm squared in phase chi tends to |mean_chi W_0|^2 as R increases.
+For this fixed W_0 the original phase norm is uniformly bounded and
+heat decreases it, giving L2 convergence of the squares. The product
+inequality || |g|^2-|h|^2 ||_2 <= ||g-h||_4 (||g||_4+||h||_4)
+now proves (2). Translated and reflected products of the admitted
+smooth separated smearings still have separated compact supports
+when choosing the gaps. Taking the original period sufficiently
+large accommodates the resulting finite preparation.
+
+There is a sharpening of (1). The same preparation works for continuous
+functions of finitely many x_Fi: mixed monomials use the corresponding
+finite list of composites, taking one distance large at a time. For
+y=sum_i c_i x_Fi prepare separate sources for sqrt(y_+) and sqrt(y_-)
+on their compact joint range. By (1), sum_i c_i Gamma_Fi then differs
+in trace norm from the difference of these two positive densities by
+arbitrarily little in the ordered limit. Their traces sum to a number
+arbitrarily close to int |y|. Hence the right side of (1) may be
+sharpened to ||y||_(L1(phase)).
+
+3. Linear control of every remote event and spectral window
+
+For M=sup_chi x_F and m_0=inf_chi x_F, (1)-(2) imply
+
+  limsup_period limsup_mesh Tr[(Gamma_F-M rho)_+]=0,
+  limsup_period limsup_mesh Tr[(m_0 rho-Gamma_F)_+]=0.              (3)
+
+For the first inequality apply (2) with h(s)=sqrt(M-s), then (1) to
+M rho-Gamma_F-Gamma_C. Its limiting trace-norm error is <=epsilon
+and Gamma_C>=0, so every effect 0<=P<=I has Tr[P(Gamma_F-M rho)]<=
+epsilon in the ordered upper limit, even when the effects vary with
+the regulators. Equivalently bound the positive part using its optimal
+spectral projection at each cutoff. Let epsilon tend to zero. For
+the second inequality use h(s)=sqrt((s-m_0)_+).
+
+In particular the right-index tail at ANY running energy cutoff obeys
+Tr(P Gamma_F)<=M Tr(P rho)+o(1) in this order; the matched lower
+comparison is (3). The error is additive after the limits. It cannot
+be divided by a thermal probability tending to zero. If x_F is
+constant across the phases then ||Gamma_F-x_F rho||_1 tends to zero,
+even if the original thermal density has arbitrarily large effective
+rank. For a single pure limiting phase every fixed source has this
+property. No statement here bounds Tr(P rho) itself for the Wilson
+positive-energy spectrum.
+
+4. A phase-sensitive lower bound for the measured trace response
+
+Let d_F=||A_F T^(2r)||_1/Z. This is the response d(k) of the other note
+when A_F=A(3k). It equals the root fidelity F(Gamma_F,rho) where
+F(U,V)=||sqrt(U)sqrt(V)||_1 for positive trace-class operators (also
+when their traces differ). Polar decomposition gives the identity.
+Its fixed-time ordered bounds on the original mixed sequence are
+
+    int sqrt(x_F) dphase <= liminf_period liminf_mesh d_F
+       <= limsup_period limsup_mesh d_F <= sqrt(int x_F dphase).    (4)
+
+The upper bound is Schatten Cauchy--Schwarz and the original norm.
+For the lower bound take a finite continuous partition of unity
+f_j on [0,M], nonnegative, supported on intervals of diameter eta,
+with a point s_j in each such interval. Use (2) to prepare C_j with
+x_Cj arbitrarily close in L2 to f_j(x), taking h=sqrt(f_j). Set
+R_j=Gamma_Cj at each cutoff. By (1) and ordinary Gram convergence:
+
+  rho is within arbitrarily small ordered trace-norm error of sum_j R_j,
+  Gamma_F is within eta plus arbitrarily small error of sum_j s_j R_j,
+  Tr R_j tends to int x_Cj, arbitrarily close to int f_j(x).
+
+Keep eta and its finite partition fixed while making the realization
+errors small. Fidelity is continuous at these approximations uniformly
+in the dimension: |F(U,V)-F(U',V)| <= sqrt(||U-U'||_1 Tr V).
+This follows by the triangle inequality, Schatten Holder and
+||sqrt(U)-sqrt(U')||_2^2<=||U-U'||_1. The same argument applies to V.
+The needed traces of the sums stay bounded by the preceding comparisons.
+Joint superadditivity of root fidelity gives
+
+          F(sum_j s_j R_j, sum_j R_j) >= sum_j sqrt(s_j) Tr R_j.
+
+For example factor the two sums as row matrices with entries
+sqrt(s_j) sqrt(R_j) and sqrt(R_j). The trace norm of their cross
+Gram equals the fidelity by polar decomposition and bounds the
+trace against the direct-sum identity, which is the right hand side.
+Since |sqrt(x)-sqrt(s_j)|<=sqrt(eta) on the support of f_j, send
+eta to zero to prove (4). In the pure or constant-norm case (4)
+identifies the trace response EXACTLY in the ordered limit.
+
+The remote measurement has lost information about excitations inside
+any individual phase, in the precise sense of (1)-(3). Different
+phase weights may still be visible there. The near-boundary heat
+norm x_F depends on the true neutral spectrum. Positivity of its
+lower energy edge, or exponential decay in physical time of (4) for
+the dense time-difference sources, remains to be proved.

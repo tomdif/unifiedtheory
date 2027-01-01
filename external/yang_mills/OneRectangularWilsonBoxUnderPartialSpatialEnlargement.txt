@@ -1,0 +1,164 @@
+One rectangular Wilson box under partial spatial enlargement
+19 November 2026
+
+At a single bare coupling use the original homogeneous isotropic SU(2)
+Wilson action, normalized probability Haar on links, periodic boundaries
+and the positive Wilson transfer in each coordinate. All lattice sides
+are integers at least three. Write Z(t,L) for the raw partition at clock
+t and spatial rectangle L, and rho_(t,L)=K_L^t/Tr(K_L^t). Its largest
+probability p is that of the Perron state. Put x=(1-p)/p, the sum of all
+excited eigenvalues at this clock relative to the Perron eigenvalue.
+
+1. A single-box calculation and the finite-volume conclusion
+
+Start on spatial (2n)^3 at clock n. If its x satisfies 0<x<=23/2000,
+then for EVERY integer spatial side N>=2n its normalized transfer T_N
+obeys
+
+   lambda_exc(T_N) <= (85x)^(1/n),
+   Tr(T_N^N)-1     <= (85x)^(N/n).                               (1)
+
+Here lambda_exc is the largest eigenvalue on the Perron orthogonal
+complement. x=0 gives the limiting zero conclusion directly below.
+The required finite measurement can be the single collision entropy
+
+   H = 2 log Z(n,(2n)^3) - log Z(2n,(2n)^3).
+
+If H<=log[(1+x_* )^2/(1+x_*^2)], x_*=23/2000, then x<=x_*:
+Tr rho^2<=p and Tr rho^2<=p^2+(1-p)^2. Inverting the latter on
+p>1/2 proves the claim; the stated threshold already ensures p>1/2.
+The entropy threshold is approximately 0.022736514. Only one spatial
+box is needed, and the two temporal lengths have aspect ratios 1/2
+and 1. A frequently used cubic condition is
+w(n)=log Z(n^4)-(1/16)log Z((2n)^4). Its positive four-direction
+telescoping sum has final term H/16, so w(n)<=0.00142 suffices.
+This improves the 1/1500 sufficient cube threshold and also works
+when only the final rectangular entropy is accessible.
+
+2. Fractional enlargement of one spatial side
+
+Keep the time n and three spatial sides, one of which is 2n.
+Replace this spatial side by an integer N'=2sn, for any real
+1<=s<=2 with the stated integrality. Denote the two spatial boxes
+by old and new. Positivity of the transfer in the enlarged direction
+and the monotonicity of unnormalized Schatten norms give
+
+   Z(n,new) <= Z(n,old)^s.
+
+Permutation of the time direction with that spatial direction gives
+the EXACT denominator identity Z(2n,new)=Z(2sn,old), even when the
+other two spatial sides have already changed. Both statements concern
+the original unnormalized partitions, with the same convention for
+Haar integration and the same action at every edge and seam. Thus
+
+   Tr rho_(n,new)^2 >= Tr rho_(n,old)^(2s) >= p_old^(2s) >= p_old^4.  (2)
+
+The first comparison retains the full old spectrum and applies to
+intermediate N' without any covering or divisibility assumptions.
+The exponent 2s on rho is an ordinary spectral power.
+
+For 0<=x<=2^(1/4)-1 put
+
+   g(x)=[1-sqrt(2(1+x)^(-4)-1)]/[1+sqrt(2(1+x)^(-4)-1)].
+
+Below the upper endpoint in this formula (2) forces p_new>1/2.
+It gives x_new<=g(x_old) with the same purity bound as in section 1.
+The inverse on this branch is
+
+   g^(-1)(y)=[1+2y/(1+y^2)]^(1/4)-1,       0<=y<=1.
+
+This inverse is increasing and concave since 2y/(1+y^2) has these
+properties on [0,1], and the fourth root is increasing and concave.
+Consequently g and its threefold composition G are increasing and
+convex on their relevant domains and G(x)/x increases there.
+For explicit rational checks apply (1+y)^2/(1+y^2)>(1+x)^4
+to each consecutive pair in the list
+
+          23/2000,   2342/100000,   4864/100000,   1058/10000.
+
+This proves G(23/2000)<1058/10000, whose squared ratio to the
+initial value is 84.64. All three inputs are strictly in the required
+branch. By convexity, G(x)^2<=85x^2 throughout the seed interval.
+
+3. All larger physically matched spatial boxes
+
+Enlarge all three spatial sides from 2n to 4n while holding clock n.
+Three applications of (2) give excitation odds at most G(x).
+Doubling the clock on this very same enlarged spatial box squares
+each Perron-relative excited weight, whose sum is therefore at most
+G(x)^2. With n_j=2^j n and x_j the odds at n_j on spatial (2n_j)^3,
+
+       x_(j+1)<=85 x_j^2,        x_j<=(85x)^(2^j)/85.
+
+This bootstrap stays in its interval because 85x_* = 391/400 <1.
+For arbitrary N>=2n choose j with 2n_j<=N<4n_j. Again using (2)
+three times, now with s=N/(2n_j), gives
+
+       Tr(T_N^(n_j))-1 <= G(x_j) <= (85x)^(2^j)/sqrt(85).
+
+Every individual excitement to power n_j is bounded by this sum.
+The sum of their N-th powers is at most the (N/n_j)-th power of
+the same sum, since N/n_j>=1. Dropping the harmless factor 1/sqrt(85)
+gives (1). The analytic argument involves no estimates on other
+bare couplings or smaller spatial boxes.
+
+Alternatively a single measurement at a sufficiently short clock can
+provide x. For integer k with n/k an allowed shorter clock, on the
+same spatial (2n)^3 box suppose the collision probability at n/k
+is at least (1+y^2)/(1+y)^2 for some 0<y<1. Then its total odds are
+at most y and, after multiplying the time by k, x<=y^k. For example
+a certified p>=0.55, obtainable from collision probability >=0.505
+at k=32, gives x<0.00163. No change in volume is involved in this
+preliminary time step.
+
+With an actual uniform seed bound x<=x_* in the continuum sequence,
+an->s_*>0 and aN=P, (1) gives a physical energy floor at least
+-log(85 x_*)/s_* and an outer-period excitation trace tending to zero
+exponentially as P increases. The calibrated-source transfer to the
+reconstructed phase is as in OnePhysicalCubePairAndTheWilsonMassGap.txt,
+section 4. We have no proved value for this rectangular purity on
+the weak-coupling physical sequence. All unconditional results above
+are finite-ensemble inequalities.
+
+4. An analytic seed for all 0<beta<=1/48
+
+Take n=3 on the 6^3 spatial cube, with V=216 sites. Use the transfer
+K=D C D, where D=exp(-beta F/2), F is the sum of the 3V spatial
+plaquette prices, and C is the product of Haar-normalized temporal
+convolutions on the 3V spatial links, restricted to gauge invariants.
+The omitted scalar per tick cancels from all eigenvalue ratios.
+Since C>=|1><1| and the Haar expectation of F is 3V, the Perron
+eigenvalue of K is at least (integral D)^2>=exp(-3 beta V). Since
+0<D<=1, the nonzero ordered eigenvalues of K equal those of
+C^(1/2)D^2 C^(1/2)<=C, preserving multiplicity. Hence
+
+   x <= exp(9 beta V) [Tr_gauge(C^3)-1].                          (3)
+
+In label l=0,1,... (spin l/2), the one-link multiplier
+c_l=I_(l+1)(beta)/I_1(beta) is <=(beta/4)^l. The positive Bessel
+series gives I_(j+1)(beta)/I_j(beta)<=beta/[2(j+1)] for j>=1,
+and multiplication gives the bound. The full single-link multiplicity
+in Haar square-integrable functions is (l+1)^2; projection to gauge
+invariants can only reduce it. A nonempty assignment contributing a
+gauge invariant has no degree-one vertex in its nonzero-link support,
+since a lone nontrivial irreducible representation has no invariant
+vector. Every such finite support contains a simple cycle of length
+at least four on the 6^3 torus.
+
+Set r=(beta/4)^3, v=sum_(l>=1)(l+1)^2 r^l=(1+r)/(1-r)^3-1 and
+p=v/(1+v). Sum the full product label weights subject only to containing
+a cycle. Their total is at most (1+v)^(3V) times the probability that
+independent Bernoulli(p) spatial edges contain a simple cycle. An
+oriented simple cycle of length j has at most V times 6 times 5^(j-1)
+choices and uses j distinct edges. The union bound together with (3)
+gives, for 5p<1,
+
+   x <= exp(9 beta V) (1+v)^(3V) (6V/5)(5p)^4/(1-5p).            (4)
+
+The bound increases with beta. At beta=1/48 its value is below
+0.00642; coarse rational rounding already proves x<0.0067. Indeed
+v<0.0000005652, (1+v)^648<1.001 and exp(40.5)<4*10^17 (for example
+exp(1/2)<1.649 by its series and 1.649^81<4*10^17). Substitute
+these three bounds and p<=v in (4). This establishes the seed and
+therefore (1) for the homogeneous Wilson model on every spatial
+N^3, N>=6, throughout this explicit strong-coupling interval.

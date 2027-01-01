@@ -1,0 +1,319 @@
+REGULAR ACTIVITY TAILS IN PHYSICAL LENGTH AND EXACT COVER-LOCAL KERNELS
+2026-11-17. Direct attack on AttemptSynthesisAndNextProofDesign.txt.
+
+STATUS
+The physical continuum Yang--Mills mass gap remains UNPROVED. This note
+proves consequences of the granted construction's existing regular-activity
+budgets: a physical-range coefficient norm, a local relative partition
+estimate, and summability of those errors over the actual UV schedule.
+It also gives an exact cover-compatible construction retaining all boundary
+variables. It does not prove a normalized forced-gas tail, a finite boundary
+compression, a rectangular represented-history theorem, or a strict
+multiport attachment margin. These are mathematical derivations, not new
+Lean theorems or a numerical certificate.
+
+All primary paths below are relative to
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/
+at revision 55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+
+1. GEOMETRY AND THE ACTUAL READ SUPPORT
+
+Use the periodic max-distance separation in Lattice/Support.lean. For a
+nonempty support P let c_B(P)=coverNumber(B,P), the minimum number of native
+radius-B balls whose connected union covers P. The definitions and realized
+cover are Lattice/Support.lean:43-76.
+
+If k=c_B(P), then
+
+                diam_per(P) <= (2B+1) k.                       (1)
+
+To prove this, take a realizing collection of k centers. A path through its
+connected union gives a connected adjacency graph of centers with adjacency
+distance at most 2B+1: assign each visited point to a covering center, and
+use the triangle inequality across consecutive points. Between centers
+containing two specified points of P, a simple center path uses at most
+k-1 transitions. The total distance is at most
+2B+(k-1)(2B+1) <= k(2B+1).
+
+The actual flag read support is inspected(P), not just P:
+RG/Masks.lean:87-110. Every vertex of a plaquette meeting P is at periodic
+max-distance at most one from P. Therefore
+
+ inspected(P) subset halo(1,P),
+ diam_per(inspected(P)) <= (2B+1)c_B(P)+2.                     (2)
+
+These are periodic-diameter statements. In a sufficiently small anchored
+nonwrapping chart they also give the corresponding lifted diameter bound.
+They do NOT bound the length of an arbitrary winding walk, or the diameter
+of an arbitrarily chosen lift. Actual winding path lengths have separate
+weights in RG/PathActions.lean; periodic support diameter cannot replace
+those weights. No infinite-volume support estimate is assumed here.
+
+2. STAGEWISE WEIGHTED ANCHORED NORM
+
+Fix one actually represented stage, with spacing a>0, support exponent
+s>0, native covering radius B, and regular budget delta. For label i write
+P_i for its support, x_i for its anchor, and
+
+ E_i^occ(U)=1_{Healthy(P_i)} E_i(U).
+
+The construction defines regularOccurrence and additive at
+RG/Activities.lean:131-132. EBound at lines98-100 supplies nonnegative b_i
+such that, for every anchor x,
+
+              sum_{i:x_i=x} exp(s c_B(P_i)) b_i <= delta.       (3)
+
+The empty derivative list in supBounds, RG/Masks.lean:164-166, gives
+|E_i(U)|<=b_i on Healthy(P_i). Off that event E_i^occ is zero. Consequently
+
+                        ||E_i^occ||_infinity <= b_i.           (4)
+
+No derivative of the mask is taken, and no regularity is asserted across
+its boundary. The argument uses the value bound only. Regular payload
+locality and the flag-read theorem ensure that inspected(P_i) is a valid
+read support for E_i^occ, including all flag queries.
+
+Let d_i=a diam_per(inspected(P_i)). Equations(2)-(4) imply, for
+0<=mu<=s/[a(2B+1)],
+
+ sum_{i:x_i=x} exp(mu d_i) ||E_i^occ||_infinity
+                                      <= exp(2mu a) delta.    (5)
+
+This is a physical-length coefficient norm on the full masked regular
+terms. The corresponding formal coefficient estimate for forced labels
+follows from KBound, RG/Activities.lean:102-104, with w in place of delta
+and a root x belonging to their support. That statement alone is not a
+bound on the normalized forced gas; see section6.
+
+3. LOCAL RELATIVE PARTITION ERROR, WITH EXTERIOR WEIGHTS RETAINED
+
+For a finite set D of anchors and a deterministic physical cutoff R>=0,
+let T_R^D be the sum of regular occurrences with x_i in D and d_i>=R.
+Define
+
+ mu=s/[a(2B+1)],
+ zeta_R=exp[-mu max(0,R-2a)].
+
+The countable sum is absolutely and uniformly dominated by (3). It is
+bounded and measurable, and
+
+                  ||T_R^D||_infinity <= |D| delta zeta_R.      (6)
+
+At the actual stage write its positive density as
+rho=exp(v V - S_path - E_short - T_R^D) gas.
+Deleting exactly T_R^D, while retaining the ENTIRE original gas and every
+other term, defines
+
+                       rho_short=exp(T_R^D) rho.
+
+For any nonnegative measurable exterior weight W with
+0<Z_W=integral W rho<infinity, the new integral is also finite and positive,
+and (6) gives
+
+ exp(-epsilon) Z_W <= integral W rho_short <= exp(epsilon) Z_W,
+ |log(integral W rho_short)-log Z_W| <= epsilon,
+                  epsilon=|D| delta zeta_R.                   (7)
+
+The same conclusion holds after fixing exterior variables whenever the
+conditional integrals are defined and positive: the reweighting bound is
+pointwise and uniform in those variables. It pays the number of modified
+anchors, not the total surrounding volume. W may include arbitrary
+nonnegative exterior boundary weights. This is not a comparison for signed
+source insertions or a relative physical OS operator-norm estimate.
+
+4. SUMMABILITY ON THE PINNED UV SCHEDULE
+
+The following uses the actual definitions, not a guessed growth law.
+Let q_j=a_j^{-1}=denominator(j) and b=G.slopeConstant. For SU(2), b>0.
+Lattice/Scale.lean:28-35,99-129 and RG/History.lean:77-85,97-107 give
+
+ q_j >= 3^j,
+ scale(j)=log q_j,
+ hatBeta_j=bar+b log q_j > 1,
+ B_j=ceil[(log hatBeta_j)^2],
+ delta_j=hatBeta_j^(-11/10) <= 1,
+ s_j=(params(j)).supportExponent >= s_0 > 0.
+
+Here delta_j is Calendar.allowance: hatCoupling^(11/5), with
+hatCoupling=hatBeta^(-1/2). The lower bound on s_j is Fits.deepExp and the
+positive Stage.price_pos. These parameters are fixed by the calendar, not
+by the fine endpoint N or physical period p.
+
+Set
+
+                  mu_j=s_j q_j/(2B_j+1).                      (8)
+
+Since 2B_j+1 <= 2(log(bar+b log q_j))^2+3,
+
+ mu_j >= s_0 q_j/[2(log(bar+b log q_j))^2+3].                  (9)
+
+It follows that mu_j tends to infinity and, eventually,
+mu_j>=c sqrt(q_j) for a fixed c>0. No upper bound on s_j is needed.
+The Gentle hypothesis is not needed for this summability argument; the
+minimum block factor3 already gives q_j>=3^j.
+
+Fix a bounded physical box Lambda and let D_j be its stage-j anchors.
+For periods containing the box,
+
+                         |D_j| <= C_Lambda q_j^4.             (10)
+
+For example a coordinate cube of side ell admits C_Lambda=(ell+2)^4.
+The same argument covers a uniformly bounded enlargement of the box.
+
+For every R0>0 there are constants mu_*>0 and C_(Lambda,R0)<infinity,
+independent of N and of periods containing Lambda, such that
+
+ sum_{j>=0} |D_j| delta_j exp[-mu_j(R-2a_j)_+]
+                      <= C_(Lambda,R0) exp(-mu_* R), R>=R0.  (11)
+
+Here is an explicit finite-prefix description of the constants. Choose
+J0 so that mu_j>=1 for j>=J0, and choose
+
+ mu_*=(1/4) min(1,min_{0<=j<J0} mu_j),
+
+where the minimum over an empty prefix is omitted. Increase J>=J0 until,
+for every j>=J,
+
+             2a_j<=R0/2,       mu_j R0/4>=6 log q_j.
+
+Such a J exists by (9). For R>=R0 and j>=J,
+
+ exp[-mu_j(R-2a_j)]
+       <=exp(-mu_j R/2)
+       <=exp(-mu_* R) exp(-mu_j R0/4).
+
+Thus the large-j summand is at most
+C_Lambda exp(-mu_* R) q_j^4 q_j^(-6)
+<=C_Lambda exp(-mu_* R)9^(-j).
+For j<J use
+exp[-mu_j(R-2a_j)_+] <=exp(2a_j mu_j) exp(-mu_* R).
+One admissible constant in (11) is therefore
+
+ C_(Lambda,R0)=C_Lambda [
+   sum_{j<J} q_j^4 delta_j exp(2a_j mu_j) + 9^(1-J)/8 ].       (12)
+
+This proves a cutoff-uniform summable regular error ledger. It also bounds
+the product of the corresponding bounded tilts on the exact augmented RG
+path law: the logarithm of that product has sup norm bounded by the sum
+in (11). It does not automatically identify that tilted law with a newly
+constructed sequence of truncated represented histories. If successive
+modifications recompute representations, interpolate laws, or replace
+kernels, the required budgets and exact comparison identities must remain
+valid at those intermediate steps before their errors may telescope.
+
+5. EXACT COVER-LOCAL CONSTRUCTION WITH FULL BOUNDARIES RETAINED
+
+The kernel definitions use cover-coordinate patches. Patch.radius is
+(J+3)L, RG/Patch.lean:51. All axial and minimizing-score paths stay in
+that patch. If two fine fields agree on the patch, usesMin and the
+minimizing problem agree. On the used minimizing branch, frame_unique
+forces the selected minimizers to agree even though selected is defined
+by classical choice. Off that branch, frame is an explicit axial formula.
+The best-predictor branch is handled by the same uniqueness argument on
+its finite connector. See RG/Patch.lean:109-185. No C2 selector statement
+or differentiation is used here.
+
+Consequently a site factor reads radius R=(J+3)L; a bond factor reads
+radius at most R+L, including its two site frames and connector. The
+complete likelihood and normalized noise factors are RG/Block.lean:36-72.
+Site choices are shared across incident bonds; they must not be replaced
+by independent per-bond frame choices.
+
+Fix one sequence of kernel choices and beta values and copy it to the
+two temporal covers. On rectangular lattices whose side lengths are
+divisible by each block factor, define the same formulas using periodic
+pullback to Z^4. Take periods large enough for the required patch charts
+to be injective. Corresponding local factors agree under the cover map.
+Every tag sum and noise integral still has its original normalization.
+This extends the local kernel algebra; it does not assume a rectangular
+version of the analytic represented-history estimates.
+
+More explicitly, augment the original Wilson integral by all intermediate
+link fields and all physical site/bond tags. Its density is the original
+Wilson weight times the product of the successive local likelihood and
+noise factors. Each conditional kernel integrates to1, so the full
+partition function is unchanged. All factors are nonnegative. Local
+factor equality is asserted with all their arguments retained; it is not
+an assertion that a fully summed kernel on a lifted field equals the
+square of a one-cover kernel.
+
+Partition this augmented factor graph into physical blocks. Retain every
+variable incident to a factor crossing a block boundary, at every level.
+Integrate only the remaining interior variables and sum only interior
+tags. Fubini then gives local nonnegative block tensors with identical
+definitions on matching cover patches. Their complete contraction is
+exactly the original partition function, with all normalizers and every
+neutral/noncenter channel present. Boundary tag choices can give zero
+tensor entries; strict positivity of each individual entry is not needed.
+
+At stage j the one-step physical footprint is at most
+(J(j+1)+4)a_j. The sum of these footprints from m upward is bounded by
+a_m[(3/2)(J(m+1)+4)+3/4], using a_(j+1)<=a_j/3 and stepSlow. This is the
+same finite dependency-halo bound recorded in ForwardRGPhysicalTimeBridge.
+Keeping the full boundary variables therefore preserves finite support.
+
+The retained boundary state space, however, grows with the fine cutoff.
+This construction supplies no finite representation/trace remainder for
+compressing it. Integrating those boundary variables down to coarse
+outputs can produce nonlocal posterior dependence. The physical metric
+cannot be discarded to turn final-noise smoothing into a contraction.
+
+The pinned formal histories are isotropic: Lattice/Site.lean:17-19 and
+Lattice/Scale.lean:67. History.Selected.path_shared at
+RG/History.lean:235 identifies path arrays across the listed periods, not
+activities, scalar terms, or the entire beta trajectory. Exact kernel
+extension to a temporal rectangle therefore does not by itself transport
+the represented activity budgets to that rectangle. Sections2-4 apply
+where those actual budgets have been supplied; rectangular compatibility
+remains a separate obligation.
+
+6. WHY THE FORCED-BLOCK NORMALIZED ESTIMATE IS STILL OPEN
+
+KBound gives a weighted coefficient estimate, but the gas is an exact-cover
+sum: its selected inventories must cover every actual flag, and supports
+must be disjoint. See RG/Activities.lean:114-129. Its coefficients need
+not be nonnegative. Deleting long labels is not bounded multiplicative
+reweighting of the actual positive density.
+
+For a represented finite lattice with V sites, the absolute majorants
+satisfy sum_i b_i<=Vw and sum_{long i} b_i<=Vw zeta_R. Removing all gas
+configurations containing a long label gives the rigorous pointwise bound
+
+              |gas-gas_short| <= Vw exp(Vw) zeta_R.           (13)
+
+Indeed, sum over a distinguished long label and bound the remaining
+finite-set products by product_i(1+b_i)<=exp(sum_i b_i). The original
+admissibility indicator can only decrease this absolute majorant. This
+does not prove positivity of gas_short or any relative estimate.
+
+Integrating the entire exact gas first does not remove the issue. With
+exterior variables fixed, write the actual conditional integral as
+Z_D=integral exp(E) gas and the signed omitted contribution as
+delta Z_D=integral exp(E) delta gas. Whenever the conditional law is
+defined, positivity gives only
+
+ |delta Z_D|/Z_D <=
+   E_actual[|delta gas|/gas | exterior].                      (14)
+
+The needed cutoff-stable local bound on (14), with the actual boundary
+data retained, has not been proved. The global History density identity
+does not identify each signed label subseries with a boundary-local
+positive block tensor. The full-boundary construction in section5 avoids
+dropping those labels, but supplies no compression estimate for them.
+
+An original Wilson block with P_D incident plaquettes does have the
+uniform competitor bound Z_D(boundary)>=exp(-2 beta P_D), after removing
+the fixed exterior action and using probability Haar. It survives
+nonnegative exterior weighting. At fixed physical block size its fine
+plaquette count grows with the cutoff, so this bound does not supply the
+required cutoff-stable constant. No identity-boundary center certificate
+or shrinking first-bare collar estimate is being reused for arbitrary
+boundary data or generated-law flags.
+
+The proved regular tail and exact local kernel algebra are partial
+transport results. A normalized forced-block estimate, controlled
+boundary/representation compression, cover-compatible analytic history
+bounds, and a strict multiport attachment margin remain unproved.
+
+No diagnostic suite, Lean edit, frozen-artifact change, remote job,
+commit, push, or external message was performed for this note.

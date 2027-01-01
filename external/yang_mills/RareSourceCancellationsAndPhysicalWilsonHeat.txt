@@ -1,0 +1,249 @@
+How often can a physical Wilson source accidentally look gapped?
+18 November 2026
+
+An exponential upper bound on the true heat for even an exp(-o(t))
+fraction of a prescribed one-parameter family, along late physical
+times, suffices to exclude an interval from the continuum spectrum.
+The successful parameters may change at every cutoff. Ordinary fixed-
+time correlation convergence suffices for this implication. The
+frequency of success for the interacting theory is not proved here.
+
+1. Encode the sources at a fixed positive physical reference
+
+Take a diagonal of regulators realizing the ordered mesh and period
+limits of fixed compact Wilson probes in the proposed vacuum theory.
+Use a countable local source core in a common slab; the complex span
+of its vacuum preparations is dense. The result also applies to a
+total core of bounded local preparations in a box whenever these
+admit the required fixed-time regulated correlations. The quantities
+below are the actual heat at the chosen reference, including the
+partition normalization. They need not have norms bounded below.
+
+For example let B_nj be the finite kernel for member j in a slab of
+w_n ticks, padding the common slab as needed, and fix a positive empty
+separation t_0. In physical coordinates let D_n on ordered pairs (l,i)
+be E_i-E_l. If P is the circumference and w is the physical mark width,
+use squared weights proportional to
+
+   exp[-(P-2w-t_0)E_l-t_0 E_i] |(B_nj)_(li)|^2 / Z_P.
+
+More precisely use the corresponding amplitude, with the common
+square root of the weight multiplying the COMPLEX kernel entry;
+this retains cross terms between different sources. Additional time t
+in the forward arc with fixed total circumference multiplies that
+squared weight by exp(-tD_n). One may sum the two reflected orientations
+in a direct sum if those are the admitted local correlations.
+
+Remove the zero-frequency contribution by multiplying each amplitude
+by 1-exp(-h D_n) for a fixed positive aligned h. This is an ordinary
+finite translate difference; its squared mark uses shifts 0,h,2h.
+Choose all time buffers large enough for these shifts. The continuum
+filter is 1-exp(-hH), strictly nonzero on every positive energy. Denote
+the resulting vectors by v_nj after division by max(1, their true
+reference norm). Thus ||v_nj||<=1 and the same positive calibration
+persists on every nonzero fixed limit vector v_j. The heat at t_0 and
+the difference filter preserve visibility of every positive spectral
+window, since they have strictly positive modulus at E>0. Put v_nj=0
+for indices j>K_n not yet included, with K_n->infinity. For 0<z<1 set
+
+   v_n(z)=sum_(j>=1) (z/2)^j v_nj,
+   S_n(t,z)=||exp(-tD_n/2)v_n(z)||^2.                              (1)
+
+This is the true positive-time heat of one combined source. Its
+coefficients are measured at the fixed reference, before changing
+the observation time. Rephasing or dropping the cross terms would
+change (1). Although D_n is signed, the squared signal is nonnegative.
+
+The required convergence input can be stated directly. For every
+fixed i,j and compactly supported continuous chi on the energy line,
+
+   <v_ni, chi(D_n) v_nj> -> <v_i, chi(H) v_j>.                    (2)
+
+Fixed-time convergence implies (2) when the original positive Gram
+and its polarizations converge for times on an open interval around
+the reference. Indeed the two adjacent time buffers bound exponential
+moments on both tails of the signed energy variable for each fixed
+source. Tightness, convergence of transforms on a smaller interval,
+and uniqueness of the bilateral Laplace transform give weak convergence.
+Apply polarization before or after the individual fixed normalizations,
+whose scalar factors converge. A countable dense set of clocks in that
+interval and its two bounding moments also suffices. Convergence for an
+unselected mixture of phases yields conclusions about that mixture; using
+a chosen vacuum requires (2) for its actual source realization.
+
+2. A quantitative obstruction to rare successes in a gapless limit
+
+Fix 0<b_0<b in physical units, and a compact interval I_z inside (0,1)
+of positive length. Suppose a positive-energy continuum window inside
+(0,b_0) is present. Some fixed index i then has
+
+        <v_i, chi(H) v_i> > 0
+
+for a continuous 0<=chi<=1 of compact support in that interval.
+Define holomorphic scalar functions on |z|<2 by
+
+   g_n(z)=<v_ni, chi(D_n) v_n(z)>,
+   g(z)=sum_(j>=1) (z/2)^j <v_i,chi(H)v_j>.
+
+Use the inner product linear in its second argument. By (2) and the
+geometric tail bound they converge uniformly on every compact subdisk.
+The coefficient of z^i in g is strictly positive. In particular g is
+not identically zero, however weak the original low-frequency signal.
+
+For each real z the exact finite Wilson spectral theorem gives
+
+         |g_n(z)|^2 <= exp(b_0 t) S_n(t,z).                        (3)
+
+Indeed the squared norm of chi(D_n)v_n(z) is at most the right side,
+by its support, and ||v_ni||<=1. This works for every admissible
+physical separation t>=0, without a bound on the absolute energies
+of the remote rows or on the norm of exp(-tD_n/2) separately.
+
+Choose a circle |z|=r with max I_z<r<2 on which g has no zeros.
+Write k for the number of its interior zeros counted with multiplicity.
+Here k>=1 since the source series starts at degree one. For all
+sufficiently large n, Rouche's theorem gives exactly k zeros z_nm
+inside, and a common strictly positive minimum modulus on the circle.
+Divide g_n by the monic polynomial with those zeros. On the circle
+the polynomial is at most (2r)^k in modulus. The reciprocal of the
+quotient is holomorphic and the maximum principle bounds it throughout
+the disk. Consequently, with a constant a_0>0 independent of n,
+
+         |g_n(z)| >= a_0 product_(m=1)^k |z-z_nm|   (|z|<=r).
+
+If this is <=epsilon, the real parameter z lies within
+(epsilon/a_0)^(1/k) of at least one of these k roots. By (3) the
+Lebesgue measure of the successful parameter set therefore satisfies
+
+   |{z in I_z : S_n(t,z)<=exp(-b t)}|
+           <= 2k a_0^(-1/k) exp[-(b-b_0)t/(2k)] .                 (4)
+
+The bound is uniform in all sufficiently fine members of the chosen
+diagonal and in all admissible t. The multiplicity and prefactor can
+depend on the putative continuum window, but are fixed before t grows.
+
+It follows that if, for some b>0 and t_n->infinity, the left side has
+logarithm o(t_n) on a subsequence, then 1_(0,b)(H)=0. One may choose
+t_n=o(P_n) to keep the marks off the thermal midpoint. Replacing the
+right side of the success test in (4) by exp(-bt_n+o(t_n)) has the
+same consequence. No prescribed parameter has to work even twice.
+Crucially (2) was used only for a fixed window. There is no assumption
+that S_n(t_n,z) approximates continuum heat to exponential precision
+at its increasing time. A factor exp(-c t_n) in the size of the
+successful parameter set would be insufficient in general, since a
+zero of fixed order gives precisely such small neighborhoods.
+
+2a. An explicit bound on the original regulator, without locating zeros
+
+In fact no convergence is needed to bound the spectral weight of EACH
+source at the same regulator. Let E be the successful subset of I_z
+at a single admissible t, of positive Lebesgue length delta. For every
+i<=K_n and 0<=chi<=1 supported inside (0,b_0), one has
+
+  <v_ni,chi(D_n)v_ni> <=
+    3*2^i exp[-log(13/12)(b-b_0)t/(2 log(5e/delta))].             (5)
+
+One may use the actual spectral indicator at a fixed regulator.
+The constants require only I_z contained in [-1,1]. No knowledge
+of eigenvalue spacings, cross-Gram convergence, or a lower bound
+on a continuum matrix element is used.
+
+To prove it, (3) gives |g_n|<=exp(-T), T=(b-b_0)t/2, on E; on
+the entire closed disk of radius R=3/2, |g_n|<=sum_(j>=1)(3/4)^j=3.
+Use the positive Green potential of the normalized length on E,
+
+  U(z)=delta^(-1) int_E log |(R^2-xz)/(R(z-x))| dx.
+
+It is zero on the circle, harmonic off E, and continuous on the
+closed disk. The logarithmic singularity is uniformly integrable
+against bounded length density. For |z|<=1 the kernel is at least
+log(13/12), by
+
+  |R^2-xz|^2/(R^2|z-x|^2)
+       = 1+(R^2-|z|^2)(R^2-x^2)/(R^2|z-x|^2) >= (13/12)^2 .
+
+Throughout the disk the kernel is at most log(2.5/|Re z-x|).
+The integral of this decreasing function of distance is largest
+for an interval of length delta centered at Re z, giving
+U<=L=log(5e/delta). The set E is compact for the finite source
+polynomial and closed parameter interval; one may also approximate
+a measurable successful set by compact subsets. On the boundary
+of the disk minus E the subharmonic function
+log(|g_n|/3)+T U/L is at most zero. The maximum principle extends
+the bound throughout. On |z|=1 this gives
+|g_n(z)|<=3 exp[-T log(13/12)/L]. Cauchy's coefficient estimate
+for the z^i term proves (5), also if g_n is identically zero.
+
+Consequently a successful parameter set of length exp(-o(t_n))
+forces the positive low-band weight of every fixed encoded source
+to vanish. For this proof of the continuum implication it suffices
+to pass the DIAGONAL fixed-window weights to the physical theory.
+It is unnecessary to pass any moving-time observable or cross-source
+matrix element to the limit. The small success set at the moving time
+still has to be established in the actual interacting measure.
+
+2b. Finite lists of source measurements also suffice
+
+At the same regulator suppose m distinct real parameters in I_z
+are successful at time t, with minimum pairwise distance eta>0.
+Set T=(b-b_0)t/2 and D=m [13/(6 eta)]^(m-1) exp(-T). Then
+
+   <v_ni,chi(D_n)v_ni> <= 2^i [D+(3+D)(12/13)^m].                (6)
+
+Indeed let B_x(z)=R(z-x)/(R^2-xz), R=3/2. These disk factors
+have modulus one on the outer boundary, at most 12/13 for
+|z|<=1 and |x|<=1 by the Green-kernel bound above, and at least
+6 eta/13 at any other one of the real data points. Interpolate
+g_n at those points with
+
+  I(z)=sum_l g_n(x_l) product_(k!=l) B_(x_k)(z)/B_(x_k)(x_l).
+
+Its supremum on the disk is at most D. The holomorphic remainder
+(g_n-I)/product_k B_(x_k) has outer boundary supremum at most 3+D.
+The maximum principle and coefficient extraction on the unit circle
+give (6). In particular it suffices to establish fast measurements
+at m_n->infinity well separated points with m_n log(13/(6 eta_n))
+=o(t_n). One can thin any growing list with log(1/eta_n)=o(t_n)
+to a slowly growing sublist meeting this condition. For example
+increasing numbers of successes on a polynomially spaced grid need
+no successful intervals or positive fraction of the grid. Only their
+minimum spacing and number enter the bound. No such list at a
+uniform positive b has yet been certified on the continuum sequence.
+
+3. Applying the obstruction to the research question
+
+The exponential size of the exceptional sets can be attained using
+actual finite-volume Wilson observables. At a fixed positive coupling
+and finite spatial torus choose two normalized physical energy
+eigenfunctions e_1,e_2 with 0<E_1<b<E_2, taking e_1 in the first
+excited eigenspace. Such an example chooses b above that volume's
+gap. The strictly positive continuous Perron function h has positive
+minimum; both e_i are continuous by the nonzero transfer eigenvalue
+equation. Thus e_i/h are bounded gauge-invariant spatial observations
+centered in the true cut law. For a fixed interior parameter z_* and
+positive integer k prepare (z-z_*)^k e_1+e_2. Its genuine stationary
+heat is |z-z_*|^(2k) exp(-E_1 t)+exp(-E_2 t). It is <=exp(-bt)
+on a real interval of length asymptotic to
+2 exp[-(b-E_1)t/(2k)]. All observables may be given a common
+positive scale and offset before centering, changing no exponential
+rates. These probes can use the full spatial cut. They establish
+sharpness of the small-value phenomenon at fixed Wilson regulator;
+they are not a counterexample for a fixed continuum local source.
+
+Unmodified isotropic Wilson correlations at strong bare coupling provide
+a positive control. At fixed spatial torus the true physical transfer
+has a simple Perron eigenvalue and a strict excited eigenratio below
+one. With the vacuum removed, stationary heat for every encoded
+preparation is bounded by that eigenratio to the power n, times its
+fixed reference norm squared. The plaquette-channel rate, including
+the genuine spatial-motion correction at times of order (4/beta)^4,
+is worked out in TransversePlaquetteMotionInIsotropicWilsonHeat.txt.
+This control does not extend its small-beta constants to beta(a)->infinity.
+
+On the homogeneous weak-bare-coupling sequence (4) changes what would
+be sufficient to prove. A mechanism that produces exponential heat
+on a subexponentially small fraction of this parameter interval,
+with the fixed source calibrations and fixed-window convergence above,
+would already rule out every softer continuum interval. The known
+microscopic local estimates and conditional block bounds have not
+established that frequency of success at increasing physical times.

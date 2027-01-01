@@ -1,0 +1,372 @@
+Two long-lived neutral values on one strongly forced Wilson worldline
+18 November 2026. An exact conditional SU(2) construction.
+
+At every time the spatial staple sum below has length greater than
+3.9 out of four. Nonetheless one actual spatial-link history has
+a neutral source whose norm is asymptotically all in a conditional
+period-transfer band with logarithmic decay rate O(exp(-c beta)).
+Strong one-site fields and holding two additional time walls fixed
+give a different verdict about this same example. The construction
+also tests a proposed uniform comparison using the full-history
+conditional heat-bath gap under the ordinary Wilson vacuum law.
+
+1. Original links and a periodic profile
+
+Use real quaternions with orthonormal basis 1,i,j,k, Euclidean dot
+product, and Re(U V*)=U.V. Freeze everything except copies s_t of
+one fixed spatial link. Set all temporal links to identity. The true
+conditional density on a circle has weight
+
+               exp(beta sum_t [s_t.s_(t+1)+h_t.s_t]).
+
+Here h_t is the sum of four spatial opposite unit staples, without
+the coupling beta. Construct the following period-eight exterior.
+Set r=.99, eta=.1 and z_t=r(-1)^t v_t with the unit imaginary vectors
+
+ v_0=v_1=v_4=v_7=i,  v_2=v_6=(i+eta j)/sqrt(1+eta^2),
+                        v_3=v_5=(i+eta k)/sqrt(1+eta^2).
+
+Set h_t=2z_t-z_(t-1)-z_(t+1). Then h_t is imaginary and
+4r/sqrt(1+eta^2)<=|h_t|<=4r since (-1)^t h_t has an i component at
+least 4r/sqrt(1+eta^2). In particular 3.9<|h_t|<=3.96<4.
+Define unit opposite staples
+
+          C_(t,+/-)=h_t/4 +/- sqrt(1-|h_t|^2/16) times 1.
+
+Use two copies of each at that time. To realize them, set all spatial
+links transverse to the hidden direction to identity, and choose the
+four parallel spatial neighbors of the hidden link as these four
+quaternions in the common oriented frame. Each is the sole nontrivial
+part of its own three-link return path. These parallel neighbors are
+distinct on a spatial torus with side >=4. Their outgoing temporal
+plaquettes do not introduce any additional hidden-spin interaction.
+The temporal transport in the hidden action is identity. The two
+distinct returned plaquettes give a bounded center-neutral readout
+
+    F_t=chi_ad(s_t C_(t,+)^*)-chi_ad(s_t C_(t,-)^*)
+       =16 sqrt(1-|h_t|^2/16) (s_t.h_t/4) Re s_t,                  (1)
+
+since chi_ad(U)=4(Re U)^2-1. Each trace uses its actual closed
+spatial plaquette. Work also with G_t=sign(F_t), taking zero at zero.
+G_t transforms as a gauge-invariant function of the actual links.
+
+2. Exact equality in the action and the two minima
+
+With u_t=s_t-z_t, discrete summation by parts on the periodic time
+circle turns the dimensionless action, up to an exterior constant,
+into (1/2) sum_t |u_(t+1)-u_t|^2. On a period of eight bonds put
+
+          A(s_0,...,s_8)=(1/2) sum_(t=0)^7 |u_(t+1)-u_t|^2.
+
+The kernel B(x,y) obtained by integrating exp(-beta A) over the seven
+interior Haar spins reproduces the original periodic path law at the
+period cuts. Indeed the sum over periods of the extra edge terms
+telescopes to the prescribed external field. The transformation leaves
+the Haar measures unchanged (u is only used inside the integrand).
+In original nonnegative prices each period has the additional constant
+S_min=32-(1/2)sum |z_(t+1)-z_t|^2 >=32-16r^2=16.3184.
+For the open period kernel use half the spatial action at either
+end: z_0-z_1=h_0/2=z_8-z_7, so summation by parts yields precisely
+the two required half-fields. The scalar exp(-beta S_min) cancels
+in normalizing the transfer by its Perron eigenvalue.
+Reflection z_(8-t)=z_t gives B=K K*, with K the corresponding four-
+bond integral kernel. Thus B is positive semidefinite, trace class,
+strictly positive pointwise, and commutes with the involution that
+reverses the real component of every spin and fixes imaginary ones.
+
+A=0 requires one constant u. The equal lengths |z_t|=r show that
+u.(z_t-z_0)=0 for all t. The differences at t=1,2,3 span the
+imaginary three-space: t=1 supplies i, t=2 then supplies j and
+t=3 supplies k. Thus the only zero-action paths are
+
+                   s_t=z_t +/- b times 1,    b=sqrt(1-r^2).        (2)
+
+At both paths z_t.h_t>0, since (-1)^t h_t is a positive sum of
+vectors all within arctan(eta) of i and v_t is in that cap as well.
+Equation (1) has nonzero opposite signs at the two minima at every
+phase. By compactness the following events each have a strictly
+positive minimum of A on their closures: a change of sign of the
+real component between any two of the nine spins; a discrepancy
+between sign(F_t) and sign(Re s_t) at any phase; an endpoint outside
+any fixed neighborhoods of the two endpoint minima. For the sign
+claims use the closed tests (Re s_j)(Re s_k)<=0 and s_t.h_t<=0,
+which contain the relevant discrepancies up to Haar-null zero sets.
+The constants may be small; none depends on beta.
+
+For example every real-sign crossing has A>=1/(14800^2).
+To check it set D=4 sqrt(A); the length-eight Schwarz bound gives
+|u_t-u_0|<=D. If D<=1, ||z_t+u_0|^2-1|<=3D, so
+|u_0.(z_t-z_0)|<=1.5D. The differences for t=1,2,3 bound the i,j,k
+coordinates of u_0 respectively by .76D, 15.4D and 30.6D using the
+displayed r and eta. Hence |Im u_0|<=36D. A real-sign crossing also
+gives |Re u_0|<=D. Thus 1=|z_0+u_0|<=.99+37D, which implies
+the stated bound. D>1 satisfies it as well. This lower bound is only
+an asymptotic certificate and is not a useful numerical time scale.
+
+3. Transfer normalization, projections, and fixing a wall
+
+Let lambda=||B|| and let phi be its positive unit Perron vector.
+Then lambda>=c beta^(-12) for beta>=1. For large beta, test by the
+normalized indicator of a cap of radius beta^(-1/2) around the plus
+well at phase zero. In the numerator require every spin within that
+angular radius of its assigned plus well. Each increment error is
+O(beta^(-1/2)), so the Boltzmann factor is bounded below by a constant.
+There are nine Haar caps of mass comparable to beta^(-3/2); dividing
+by one cap mass gives the exponent 12. Adjust c on bounded beta.
+Since 0<=exp(-beta A)<=1, Tr B<=1. A mark in one period supported
+on A>=d>0 has kernel bounded pointwise by exp(-beta d), and thus
+operator norm at most exp(-beta d). In the stationary periodic-
+environment chain its probability is at most exp(-beta d)/lambda.
+On a ring of q>=2 periods it is at most exp(-beta d)/lambda^2,
+using |Tr(B_mark B^(q-1))|<=||B_mark|| Tr B^(q-1) and Tr B<=1.
+
+Put S(x)=sign(Re x). Its stationary mean is zero by reflection,
+and ||S phi||=1. The exact Rayleigh identity and the crossing cost
+from section 2 give
+
+       <S phi,(I-B/lambda) S phi>=2 Pr(S_0 != S_8)<=C exp(-c beta).
+
+Reduce c to absorb a fixed polynomial in beta. There exist constants
+c_1,c_2>0 such that for the spectral projector P_beta of I-B/lambda
+onto [0,exp(-c_1 beta)],
+
+        ||(I-P_beta)G_0 phi|| <= C exp(-c_2 beta).                 (3)
+
+Indeed use the positive Rayleigh bound and spectral Markov inequality
+on S phi, choosing c_1 below the crossing exponent. In the same norm
+G_0 differs from S by at most an exponential by the discrepancy
+mark. Both are odd, hence orthogonal to the unique even Perron vector.
+The normalized projected source f_beta=P_beta(G_0 phi)/
+(phi ||P_beta(G_0 phi)||), in the actual conditional stationary slice
+law phi^2 Haar, is centered and has unit norm. It is exponentially
+close there to G_0. It comes from a physical adjoint-plaquette
+function of the given background. Its spectral band is for this
+conditional PERIOD transfer, with eight ticks per period.
+
+Even after this exact projection, revealing the spin on the preceding
+slice leaves integrated mean-square residual at most C exp(-c beta):
+use G_(-1) as the predictor, apply (3), and use the one-period crossing
+and discrepancy estimates on the preceding period. The same conclusion
+holds after fixing more of the exterior. At one tick, the conditional
+pair with both outer time walls fixed has strong total external fields
+(length >=3.9-1) at both sites. Its maximal correlation is bounded
+away from one by SharpConditionalWilsonPairCorrelation.txt, section 4.
+Almost all the information about this projected order parameter was
+already supplied by the walls.
+
+On a ring the unperturbed means of G_t vanish identically, and for
+any interval of k periods on that ring, k<q, a union bound gives
+E[G_0 G_(8k)]>=1-C(k+1) exp(-c beta). This uses the finite-circle
+normalization above at each marked period. It holds for arbitrarily
+large q. The exponent gives a time scale in lattice units and does
+not assert a massless conditional state in physical time units.
+
+4. Physical cost and almost-sure limits of a proposed comparison
+
+A narrow open tube around the forcing has positive probability in the
+original measure. In a circle of T=8q ticks constrain just the O(T)
+spatial and temporal links needed for the opposite staples, the return
+paths, and the hidden temporal transports. Use caps of radius
+delta=1/(beta^2 T). All hidden path densities then change from their
+ideal normalized conditional densities by factors between exp(-C/beta)
+and exp(C/beta), uniformly in the other exterior links. The actual
+adjoint readout changes uniformly by O(delta) before taking the sign.
+The probability of its sign changing near F_t=0 is exponentially
+small in the ideal law, again by the positive minimum of A away from
+the two wells. Thus the near-unit correlation on k<=exp(c' beta)
+ticks for sufficiently small c'>0 persists up to an o(1) error on
+this tube, including after centering.
+
+One original link given the rest has density at least exp(-12 beta)
+relative to Haar. Sequential conditioning on the required caps
+therefore bounds their joint probability from below by
+exp[-C T(beta+log T)] on the fine tail. In the other direction
+4-|h_t|>=.02 throughout this tube for sufficiently small delta.
+Each time costs at least .02 in the sum of four spatial plaquette
+prices, independently of the hidden configuration. The original
+strict-cell exponential-moment bound gives probability <=exp(-c beta T)
+on aligned matched tori. Thus at beta comparable to log T the specified
+tube has logarithmic probability of order -beta T. A long pattern
+of this type is extremely rare at prescribed times in the Wilson
+heat norms (apply the marked transfer argument in
+FrustratedHiddenStaplesInPhysicalEnergyBands.txt to its price).
+
+There is nevertheless an almost-sure obstruction to using a uniform
+heat-bath spectral gap for an ENTIRE deleted time line. At fixed
+finite spatial regulator and fixed sufficiently large beta the
+stationary homogeneous Wilson law is time-ergodic. The slice chain
+has a continuous positive Perron-transformed transition on a compact
+space. Sampling temporal transports conditional on the adjacent
+slices gives the stationary marked chain and preserves ergodicity.
+Its retained marginal is also ergodic. Every chosen finite template
+cylinder for the retained fields has strictly positive probability
+by the same single-link finite-energy bound. Consequently almost every
+retained history contains copies of all countably many template
+lengths with prescribed positive tolerances. This assertion is for
+one fixed spatial line and regulator at a time.
+
+For the ideal forced chain at fixed beta, arbitrarily distant time
+walls can be used at its ends without changing a central two-slice
+law in the long-buffer limit. Each temporal bond has Hilbert
+contraction coefficient <=tanh(beta)<1 regardless of its fields.
+This gives uniform convergence of the central law to the periodic
+stationary one for all fixed end spins and their mixtures. On a
+finite matching interval of n ticks with tolerance delta_n, changing
+its local links changes every hidden path exponent by O(beta n delta_n).
+Take successively longer matching intervals with beta n delta_n->0.
+Thus on the SAME typical retained history one can place a central
+test G_0 (translated to the interval) with variance approaching one
+and E|G_0-G_(-1)|^2<=C exp(-c beta)+o_n(1). Small background changes
+of the sign readouts cause no problem: at fixed beta the limiting
+two-slice law has a smooth density and assigns the zero sets mass zero.
+
+For the rate-one single-site conditional heat bath on that entire
+line the Dirichlet form is the sum of integrated conditional single-
+site variances. Only one update acts on this test. The preceding
+spin furnishes the admissible predictor G_(-1), so its Rayleigh
+quotient is <=C exp(-c beta)+o_n(1). Taking the infimum proves
+that the conditional line heat-bath gap is at most C exp(-c beta)
+on almost every retained history. In particular an inverse bound
+growing only polynomially in beta for this full-line gap is impossible.
+The test site is selected after viewing the retained record. A
+physical source at time zero does not have this freedom. This
+distinction is why the result precludes that comparison argument
+while leaving the homogeneous continuum mass gap open.
+
+5. A logarithmically long interval that passes every alignment test
+
+The alternating fields in section 1 fail the adjacent-axis test.
+There is a stronger obstruction for a slab whose ENTIRE observed
+interior passes it, including a spatial-field deficit on the usual
+thermal scale. In the following sequence of true conditional Wilson
+laws the maximal correlation of two neutral readouts tends to one
+across order log(beta) consecutive aligned bonds. The exterior
+histories beyond the two measurement times are part of the record.
+
+Fix delta=.01, H=4-1/beta, and take beta sufficiently large. Choose
+m=floor(log(beta)/(4 log 7)), p=2m+6. On times [0,2m] choose real
+angles with theta_0=theta_(2m)=delta minimizing
+
+   sum_(t=0)^(2m-1) [1-cos(theta_(t+1)-theta_t)]
+            + H sum_(t=1)^(2m-1) [1-cos(theta_t)]
+
+over 0<=theta_t<=delta. Strict convexity there gives a unique symmetric
+minimizer. An interior site with theta=delta can be decreased. A site
+with theta=0 and a positive neighbor can be increased, which excludes
+zeros by propagation from the ends. Hence all interior angles satisfy
+the unrestricted Euler equation
+
+ H sin(theta_t)=sin(theta_(t-1)-theta_t)+sin(theta_(t+1)-theta_t).
+
+Put c_t=sin(theta_t), z_t=cos(theta_t) i and d_t=(c_(t-1)+c_(t+1))/c_t.
+The equation gives 5<d_t=[H+cos(theta_(t-1))+cos(theta_(t+1))]/
+cos(theta_t)<7 for large beta. In particular c_min>=sin(delta) 7^(-m)
+throughout, by comparison with the nearer endpoint one step at a time.
+Also sum_(interior) c_t<=2 sin(delta)/3 by summing d_t c_t>5c_t.
+
+Close the time period with six further bonds. On this core use constant
+c_t=sin(delta), z_t=cos(delta) v_t. From t=2m to 2m+6 the directions
+are i, (i+.1 j)/sqrt(1.01), (i+.1 k)/sqrt(1.01), -i, then the reverse
+list returning to i. Continue periodically. Define the actual four
+spatial staples at every phase by the two copies each of C_(t,+/-)
+from section 1 with
+
+                       h_t=d_t z_t-z_(t-1)-z_(t+1).
+
+On all interior aligned sites this is exactly H i. Core sites have
+d_t=2 except at the joins, where d_t<=2. All core and join fields
+have length <=4. The spacetime realization in section 1 applies.
+Temporal transport is identity throughout. The two short neutral
+plaquettes at every aligned time still have distinct return words,
+because H<4. Their sign difference G_t is sign((s_t.i) Re s_t).
+
+Writing w_t=(s_t-z_t)/c_t, the original action, up to constants
+independent of the path on a circle, is
+
+              A_c=(1/2) sum_t c_t c_(t+1)|w_(t+1)-w_t|^2.         (4)
+
+In the expansion the cross coefficient of s_t.s_(t+1) is -1. The
+square terms have coefficient d_t/2 at t, yielding the stated linear
+field after using |s_t|=1. There is reflection symmetry about the
+core midpoint and the aligned midpoint. Take the period cut at the
+core midpoint, so its kernel B_c for (4) is symmetric positive
+semidefinite and the entire aligned measurement interval is internal
+to one period. As before Tr B_c<=1. There are exactly two zero paths,
+s_t=z_t+/-c_t times 1. A constant w giving zero action must solve
+2(z_t/c_t).w+|w|^2=1 everywhere. The FOUR fixed directions of the
+core have affinely independent imaginary components and common
+c_t, which forces Im w=0 and Re w=+/-1.
+
+The energy cost for confusing the two signs is uniform in m after
+the following explicit rescaling. If A_c<=epsilon c_min^2/p,
+Schwarz along the whole path gives |w_t-w_ref|<=sqrt(2 epsilon)
+at every site for any reference site. Take the reference on the
+fixed core, so |w_ref|<=2/sin(delta). On the four fixed core
+directions the equations |z_t+c_t w_t|=1 then force w_ref to be
+within 1/4 of one of +/-1 when epsilon is a sufficiently small
+absolute constant. Otherwise a convergent subsequence as epsilon
+tends to zero would solve all four core equations away from both
+solutions. Thus every w_t is within 1/2 of that same sign. On every
+aligned interior site s_t.i>0 and the nonzero real part of s_t
+has that sign. A mismatch between any two aligned G_t therefore
+costs at least epsilon c_min^2/p.
+
+Adjacent c ratios are bounded by 7 in both directions: use the
+recursion at interior sites, the fact that the endpoints are maxima,
+and the constant core. Test B_c in caps of radius beta^(-1/2)
+around a fixed well as in section 3. A perturbation in each spin
+at this radius costs at most C/beta in each term of (4) by the
+adjacent-ratio bound. Consequently lambda_c>=exp[-C p log(beta)].
+The probability of a sign mismatch in the stationary law, or on
+any circle of at least two complete periods, is at most
+
+    exp[C p log(beta) - epsilon beta c_min^2/p]
+                       <= exp[-c sqrt(beta)/log(beta)]             (5)
+
+on the fine tail, since p=O(log(beta)) and c_min>=sin(delta) beta^(-1/4).
+At all the readouts the means of G_t vanish by real reflection and
+their squares equal one almost surely. For example use t=floor(m/2)
+and 2m-floor(m/2). Their separation and their padding from the core
+are both of order log(beta). All bonds in the measured interval
+are good, the axes are identical, and |h_t|=4-1/beta. Nevertheless
+their conditioned correlation is at least 1-2 exp[-c sqrt(beta)/
+log(beta)].
+
+The ordinary centered adjoint-plaquette differences themselves also
+have normalized correlation tending to one. To retain their actual
+variance, put D_beta=16 (H/4) sqrt(1-(H/4)^2). At every aligned
+time (1) is exactly F_t=D_beta (s_t.i) c_t Re(w_t). Scale this by
+D_beta c_t cos(theta_t), its absolute value on the wells. In the
+low-action event take epsilon=beta^(-1/8) in the preceding argument;
+the probability of exceeding its action cutoff is <=exp[-c beta^(3/8)/
+log(beta)]. Below that cutoff all w_t converge uniformly to the same
+signed real unit: this follows by compactness on the fixed core
+and the vanishing variation bound. Thus each scaled F_t approaches
+the same sign uniformly there. For all paths the scaled F_t is
+bounded by 1/[c_min cos(delta)]=O(beta^(1/4)), so the exceptional
+event contributes o(1) even to its second moment. Each scaled
+variance tends to one. For the same two separated times j,k this
+proves the actual covariance comparison
+
+       E[F_j F_k]/sqrt(E[F_j^2] E[F_k^2]) -> 1.                    (6)
+
+Reflection gives the exact zero means in this formula. The two
+readouts are evaluations of the same fixed difference of two local
+plaquette traces. Although their unnormalized variances vanish,
+no thresholding of the observed values is necessary for (6).
+
+Even the original hidden path need not pay a fixed excess action at
+each of these aligned sites. On a well its spatial price is
+4-H cos(theta_t)<=1/beta+C c_t^2. The temporal price is bounded
+by C(c_t^2+c_(t+1)^2). Their sum over the aligned interior is
+O(m/beta+delta^2), using the summed recurrence above. The core has
+fixed length. These prices concern the hidden stars and give no
+lower bound on the probability of their specified exterior values.
+
+Thus any boundary-uniform improvement of the earlier screening
+length to o(log beta), based solely on strength and alignment on
+the measured interval, fails in the original conditional model.
+In particular fixing the surrounding hidden spins and then removing
+that conditioning is a substantive change in the observable variance.
+Equation (5) uses periodic prescribed exteriors; it supplies no
+near-zero spectral weight in the homogeneous four-dimensional vacuum.

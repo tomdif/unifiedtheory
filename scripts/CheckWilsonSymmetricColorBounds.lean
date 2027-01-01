@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonSymmetricColorBounds
+
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.sum_exchange
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.exchange_remainder
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.tilted_potential
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.tilted_pole
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.tilted_lower
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.sphere_average
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.minimum_sphere
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.minimum_parameter
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.near_orthogonal
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.average_agreement
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.logarithmic_budget
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.lost_fraction
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.endpoint
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.disjoint_bonus
+#print axioms UnifiedTheory.Audit.WilsonSymmetricColorBounds.absorption

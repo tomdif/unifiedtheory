@@ -1,0 +1,210 @@
+What periodic mixing can test with calibrated sources
+19 November 2026
+
+1. An ordered mixed bound in the original Wilson law
+
+Suppose the true finite periodic Wilson law has the following
+consequence of a proposed mixing estimate. For centered square
+integrable tests on a pair of opposite time cuts and on a time
+interval separated from both cuts by physical distance t, their
+covariance in absolute value is at most C exp(-m t) times their
+two unreflected norms. C,m are independent of cutoff and period.
+The same argument works with any common function of the distance.
+ReflectedBoxesForTheSamePinnedWilsonGap.txt states a sufficient
+pinned threshold for the stationary physical transfer gap. That
+stationary conclusion alone is a different premise from the periodic
+mixing inequality used here.
+
+Put a physical source F in one open semicircle. The two boundary
+cuts W=(X_0,X_(P/2)) conditionally separate its links from the open
+opposite semicircle. Temporal gauge links internal to each arc can
+be included and integrated separately at fixed spatial cuts. By
+Wilson time reflection the conditional expectation of its conjugate
+reflection is the complex conjugate of U=E[F|W]. Thus
+
+             E|U|^2 = E[(Theta F) F] = ||[F]||_OS^2.
+
+If G is a probe in the opposite semicircle, at least t away from
+each cut, then the original connected correlation satisfies
+
+       |Cov(F,G)| = |Cov(U,G)|
+          <= C exp(-m t) ||[F]||_OS ||G-EG||_2.                  (1)
+
+Complex conjugation in Cov may be placed on either argument with
+the corresponding OS convention. Orthogonal projection and taking
+the centered U only improve the first factor. Take the fine limit
+at fixed P, then P to infinity with F and the translated probe kept
+at fixed physical distances. The nearer cut can be placed at a fixed
+buffer from F and the other recedes from both sources. This requires
+the stated convergence of the reflected norm on those regulators.
+Uniformly bounded cutoff functions on arbitrarily many links obey
+(1) provided their time supports fit. It applies to every fixed
+bounded retained-level RG probe with a bounded backward halo by
+pulling it back through its Markov observation kernel. Consequently
+all limiting mixed Schwinger functions with such probes obey the
+same exponent, with a constant depending on the probe and buffer.
+Autocorrelations of bounded probes have the same conclusion directly
+from the mixing premise. With the joint OS and density receipts of
+SwarmJointCoarseSourceLimits.txt, their generated closed linear heat
+subspace therefore has no positive spectrum below m, after removing
+vacuum components or using time differences. The mixed estimate gives
+no lower bound on the projection of an accepted source into that
+subspace. A claim of density requires a further observation argument.
+
+There is a geometric cost in applying (1) twice. Different pairs
+of opposite cuts interlace in time. After replacing F by U, the
+opposite half for a differently placed second pair contains just one
+of U's cuts. Conditioning both compact sources on genuinely disjoint
+short arcs avoids interlacing, but the squared norm of the first
+conditional mean for an arc of l ticks is then
+
+     [Tr K^n]^-1 int |A_F(x,y)|^2 k_(n-l)(y,x)/k_l(x,y) dx dy.    (2)
+
+Here n is the period in ticks and k_l is the empty kernel. Only at
+n=2l does the factor cancel identically. This explains the distinction
+from an ordinary unreflected L2 calibration. See also the nonconstant
+Wilson example in TwoWallLocalVarianceOnTheMatchedWilsonCircle.txt,
+section 4, for the different paired-wall translation problem.
+
+2. A reflection-positive local comparison with complete periodic mixing
+
+The following example tests the implication from periodic mixing,
+polynomial supremum and separated reflected moment convergence alone.
+Both action and observable are independent of the circumference. It
+is a product spin model and makes no assertion about the SU(2) pinned
+box constant, the Wilson source register, or relativistic covariance.
+
+For a two-state spin use the positive symmetric Markov matrix
+K_c=Pi_0+exp(-ac)Pi_1, with normalized constant and alternating
+eigenvectors labelled 0,1. Use the ordinary periodic product of its
+entries over n ticks, P=na. Every chain below is independent. Take
+two main species with c=m,m+delta, where m>0 and delta>0. Each
+copy has one-tick matrix K=K_m tensor K_(m+delta). Take D copies,
+with D->infinity polynomially as a tends to zero. Also take R
+independent pilot spins of rate m, where R>=a^-3 grows polynomially.
+All local transfers are strictly positive and reflection positive.
+
+Each chain has cutoff-uniform periodic maximal correlation <=
+C exp(-mt) between any two arcs with both separating gaps at least
+t, and also between a pair of cuts and an interval with both gaps
+at least t when the pair lies in the complementary arc. Indeed
+the two connecting kernels have entries
+(1+exp(-ck a)xy)/2 for spins x,y=+/-1. Relative to the product
+of two free-ended arc laws their product, after normalization, is
+between 1-C exp(-mt) and 1+C exp(-mt) for exp(-mt)<=1/2, with a
+larger constant covering the compact intermediate range. The same
+is true against the product of the true two arc marginals for large
+t. Subtract the product of the marginals and apply Cauchy-Schwarz
+under their product to centered tests. At smaller t use maximal
+correlation <=1. Passing to subsets of an arc loses nothing. The
+conditional-expectation operators tensorize over independent chains,
+and on the centered tensor product the largest singular value is
+the maximum of the individual centered norms. Thus the bound is
+independent of D,R. In particular even the full spatial readout
+obeys this finite-period mixing estimate.
+
+3. One period-independent local readout with softer limiting heat
+
+On a main copy at one tick with endpoints x,y insert
+
+             f(x,y) = A(x,y)/K(x,y),
+             A=|10><01|+|01><10|.
+
+All matrices here use ordinary counting-basis matrix entries.
+In a path integral the insertion replaces exactly that K by A.
+It has mean zero because Tr(A K^(n-1))=0. It is real and symmetric;
+||f||_infty<=C_m,delta a^-2 for small a. On a pilot spin set
+v(x,y)=[exp(-am)Pi_1](x,y)/K_m(x,y), of supremum <=C_m/a.
+Then for every n its exact mean is
+
+                  p(P)=exp(-mP)/(1+exp(-mP)).
+
+Compute U=R^-1 sum v on the pilot spins at this same tick and
+use the main readout
+
+       F_a = max(U,a)^(-1/2) D^(-1/2) sum_(j=1)^D f_j.           (3)
+
+No parameter of (3) uses n or P. Its absolute value is bounded by
+C a^(-5/2) sqrt(D), uniformly in P. At each fixed P the probability
+that U differs from p(P) by epsilon is at most
+2 exp(-c_m R a^2 epsilon^2) by independence of the bounded pilot
+variables. This beats every fine power at fixed epsilon>0. Hence at
+any fixed finite list of ticks the product of the pilot factors
+converges in expectation to p(P)^(-k/2) for k factors: use a
+union bound, the polynomial cutoff cap on the bad set, and then
+send epsilon to zero. This requires no independence between ticks.
+The pilots are independent of all main copies.
+
+All separated moments can be computed in the original positive
+periodic laws. At any fixed number k of pairwise distinct insertion
+ticks, each main-copy moment is the trace of k insertions A separated
+by nonnegative powers of K, divided by Tr K^n. These moments have
+absolute value <=4 since ||A||=||K||=1 and Tr K^n>=1. After
+expanding the normalized sum over copies, every singleton block
+vanishes, pair blocks give the Wick sum, and all partitions with a
+block larger than two cost O_k(D^-1/2). In particular no unreflected
+one-tick variance estimate uniform in a is being used. With the
+separation d ticks tending to physical t strictly between 0 and P,
+the one-copy pair trace tends to
+
+     [exp(-mP-delta t)+exp(-mP-delta(P-t))]
+                  /[(1+exp(-mP))(1+exp(-(m+delta)P))].
+
+In fact the two vacant arcs have lengths d-1 and n-d-1; multiplying
+the displayed exponentials at t=ad by exp(a(2m+delta)) gives the
+exact finite-mesh numerator. The main mark has no diagonal or vacuum
+matrix elements. The two terms come from the differences +delta and
+-delta. At fixed P both have positive weights; their ratio at t=0
+after the mesh limit is exp(-delta P). Pilot fluctuations need not
+have this spectral support before the mesh limit. Dividing by p(P)
+for the two limiting pilot factors
+and taking the subsequent P limit gives
+
+                     G(t)=exp(-delta t).                            (4)
+
+Thus the ordered separated correlations have positive Gaussian Wick
+limits, finite reflected norms, and an actual excitation of energy
+delta in the reconstructed time process. Disjoint compact time
+smears follow by the uniform separated-moment bounds at each fixed
+period. Time-difference centering gives the same positive spectral
+level with its corresponding nonzero multiplicative factor. Countably
+many fixed delta_j decreasing to zero can be included using independent
+main banks for the first J(a) labels with J(a)->infinity and shared
+or independent pilots. Every fixed finite set eventually occurs.
+The limiting independent Gaussian source sectors then have positive
+energies accumulating at zero. The product action still has true
+stationary spectral gap m and the full periodic mixing bound of
+section 2. This is compatible with (1), because (3) has no uniform
+unreflected second moment and its matrix elements between the
+original vacuum and one main insertion vanish exactly.
+
+For the centered linear sources the connected two-point function
+is exactly the pair limit above. All connected limits of order
+above two vanish by the Wick computation. Each finite action is
+reflection positive, and f and v are symmetric under reversal of
+their tick. Limits of the separated reflected Gram matrices retain
+positivity. Independently the kernel exp(-delta(t+s)), t,s>0,
+factors as exp(-delta t) exp(-delta s); its Gaussian Wick products
+give the symmetric Fock Gram of this positive one-particle kernel.
+There is no negative-energy or zero-energy contribution in the
+limiting centered linear source. For the missing raw variance,
+at fixed P>0 sum A(x,y)^2 k_(n-1)(y,x)/(K(x,y) Tr K^n) over
+pairs differing in both spins. On these pairs |A|=1/2,
+K(x,y) is of order a^2 and k_(n-1)(y,x) is bounded below by a
+positive constant depending on P. Hence E f^2>=c_P/a^2.
+Centering, independence of copies and the separate pilots preserve
+this divergence for (3).
+
+One realization packs all D,R channels in a single microscopic
+site. This gives a fixed-site, one-tick mark with growing local
+alphabet. Alternatively put independent spin chains at the sites
+of a three-dimensional spatial mesh, with only time interactions.
+Choose D,R of order a^-3 on disjoint sets inside a single compact
+physical spatial cube, using one fixed spin alphabet per site in
+the version with one chosen delta. All estimates hold. This latter
+mark is a nonlinear joint readout on growing numbers of sites.
+Neither realization has the homogeneous four-dimensional Wilson
+action and fixed finite source stencil of the Yang-Mills construction.
+The example isolates the missing inference from the abstract mixing
+and polynomial bounds; it does not rule out a Wilson-specific
+estimate on (2) or detection by actual bounded coarse probes.

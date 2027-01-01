@@ -1,0 +1,214 @@
+How many heat moments resolve a physical threshold in the plaquette test?
+19 November 2026
+
+Use W(n), the actual infinite-lattice Maxwell reference heat for the
+two transported magnetic plaquettes in PhysicalHeatOfTheSameLocalWilsonPlaquettePair.txt,
+normalized by W(0)=1. Set delta=am, where m is the physical threshold.
+The comparison class consists of all probability spectral measures
+supported at lattice energies >=delta. There are two sharp conclusions.
+
+ * The least possible maximum absolute difference from W(n), over
+   ALL integer lags, is of order delta^8.
+ * With exact arithmetic, a gapped probability measure can match
+   W(0),...,W(2K-1) EXACTLY when K<=c/sqrt(delta). No such measure
+   can do so when K>=C/sqrt(delta). The constants need not coincide.
+
+These are theorems about the information in the indicated reference
+moments. The interacting Wilson estimates compare its moments to this
+reference on a specified window. Its true spectral edge is unknown.
+
+The scalar compression and endpoint-polynomial argument build on
+ResolvingTheWilsonTransferThresholdFromHeatMoments.txt for the
+different magnetic pseudoscalar. ExactShortWilsonMomentsAndThePositivePhysicalReference.txt
+treats stationary interpolation for that source. Here the two-plaquette
+reference has endpoint density of order x^7; section 2 gives its
+uniform-in-time error threshold. The same-period construction is in
+ExactPeriodicWilsonHeatMatchingWithASpecifiedPhysicalTail.txt, and the
+joint signed-source version in RelativeWilsonHeatForJointTranslatedPlaquetteSources.txt.
+
+1. The positive reference measure and its spectral edge
+
+Write g(p)=(pHat_2^2+pHat_3^2)/(2 sinh omega_p), with the Fourier
+conventions in the companion note. Up to normalization W is the Laplace
+transform in the nonnegative lattice energy x=omega_p+omega_q of
+
+     g(p)g(q)[1+cos(p_1)cos(q_1)] dp dq.
+
+The bracket is nonnegative; it includes the direct and exchanged
+Wick pairings. For small x the density in x is bounded above and
+below by positive constants times x^7. To see this write p=r u on
+the unit sphere. Uniformly in u, omega_(r u)=r+O(r^3) with radial
+derivative 1+O(r^2). The factor g is at most Cr and at least cr on
+an angular sector of fixed positive measure where u_2^2+u_3^2>=1/2.
+Thus the density of each low one-particle energy with weight g(p)dp
+is comparable to x^3. For two small energies the bracket is bounded
+above and below, and int_0^x v^3(x-v)^3 dv is a positive multiple
+of x^7. In y=1-z=1-exp(-x) the density on [0,y0] is likewise
+comparable to y^7 for a fixed y0>0. Also W(n)~A n^-8 for some A>0
+by the explicit Fourier limit in the companion note.
+
+2. Sharp error over all positive times
+
+Clipping x below delta to the single value delta changes any heat
+moment by at most the mass moved, <=C delta^8. This supplies one
+normalized admissible measure simultaneously for every integer n.
+If V is ANY admissible heat, then V(2n)<=exp(-delta n)V(n).
+Writing e=sup_n |W(n)-V(n)| yields
+
+       (1+exp(-delta n)) e >= W(2n)-exp(-delta n)W(n).             (1)
+
+Take n=ceil(9 log(2)/delta). At this lag W(2n)/W(n)->2^-8
+and exp(-delta n)<=2^-9. Thus e>=c delta^8. This proves the
+first assertion with its powers uniform as delta decreases to zero.
+The two-lag test only needs absolute accuracy on the order of
+delta^8 but uses lags on the physical time scale 1/m.
+
+3. Exact finite moment matching by compression of the transfer variable
+
+Write mu for the reference measure in z in [0,1]. On the K-dimensional
+space of real polynomials of degree <K in L2(mu), let J be multiplication
+by z followed by orthogonal projection back onto that space. Set
+
+ t_K = 1-lambda_max(J)
+     = min_(deg p<K, p nonzero) int (1-z)p^2 dmu / int p^2 dmu.
+
+The spectral measure of the unit constant polynomial for J is a
+probability on at most K points, all between zero and 1-t_K. Its first
+moments through degree 2K-1 agree with the reference. Indeed J^j 1=z^j
+for 0<=j<K. Powers through 2K-2 are inner products of two such
+vectors, and the last is <J z^(K-1),z^(K-1)>=int z^(2K-1) dmu.
+All eigenvalues are positive since z>0 on the reference support.
+This derives the quadrature rule directly. Conversely every other
+positive law matching those same moments gives exactly the same
+quotient defining t_K for EVERY such p. A support restriction
+z<=exp(-delta) is therefore possible exactly when
+
+                      1-exp(-delta) <= t_K.                      (2)
+
+This criterion uses a positive measure on transfer eigenvalues.
+Signed energy differences on a finite thermal circle need separate
+treatment; (2) directly applies to the vacuum transfer problem.
+
+4. The exact resolution scale t_K is of order K^-2
+
+For the lower bound use standard Markov's polynomial derivative
+inequality on [0,y0]: sup |p'|<=2 K^2 sup|p|/y0. Here p is expressed
+in y=1-z. If its maximum modulus on this interval is S, then there
+is a subinterval of length at least c/K^2 on which |p|>=S/2.
+The local y^7 density gives int |p|^2 dmu>=c S^2 K^-16 even if
+this subinterval touches the endpoint. But the mass of |p|^2 on
+[0,eta/K^2] is <=C S^2 eta^8 K^-16. For eta>0 a sufficiently
+small constant at least half the total norm is outside that
+endpoint interval, hence t_K>=c/K^2. The real polynomial space
+suffices for the real symmetric compression.
+
+For the upper bound parameterize 1-2y=cos(theta) on [0,1]. Use the
+normalized Fejer polynomial
+
+     f_L(y)=[sin(L theta/2)/(L sin(theta/2))]^2.
+
+It is a polynomial of degree L-1 in y by its finite cosine expansion,
+with f_L(0)=1. It obeys 0<=f_L<=min(1,1/(L^2 y)) and f_L>=c on
+[0,c'/L^2]. Put p=f_L^5, taking L of order K/5 so 5(L-1)<K.
+Then int p^2 dmu>=c L^-16. On y<=L^-2 the numerator int y p^2 dmu
+is <=C L^-18. For L^-2<y<=y0 use the upper density and integrate
+C L^-20 y^-2, and for y>y0 use the total mass bound to get O(L^-20).
+Thus int y p^2 dmu<=C L^-18 and t_K<=C/K^2. Bounded K are covered
+by constants. Combining with (2) proves the second assertion.
+
+5. Consequence for testing the interacting estimate
+
+Along b comparable to log(1/a) and m>0 fixed, the present Wilson
+four-point Ward comparison extends to R=floor(b^(1/16)) lattice
+ticks with absolute error O(b^(-1/240)(log b)^(1/4)) in the
+microscopically normalized connected heat. Even if the Maxwell
+reference moments were supplied EXACTLY through R, both the
+reference itself and a probability with physical gap at least m
+would match every one of them. In fact the finitely atomic
+representative above has physical gap of order 1/(a R^2),
+which tends to infinity. This does not assert exact matching of
+the unknown interacting Wilson moments to either spectral model.
+It does show why improving precision inside the same Maxwell
+comparison window cannot by itself settle the physical threshold.
+
+6. Exact short moments of the interacting stationary Wilson source
+
+There is a version for its TRUE finite-regulator heat values. Keep
+both the homogeneous vacuum measure and the local source in the
+companion note. Write W_b(j)=G_b(j)/G_b(0). That note gives
+|W_b(j)-W(j)|<=C epsilon_b for j<=R. Take K tending to infinity
+with K<=c log(1/epsilon_b), c sufficiently small and 2K<=R.
+This is a shorter window than in section 5. The following construction
+matches the actual W_b(j) exactly on j=0,...,2K-1.
+
+For polynomials p of degree <K, write ||p|| for the L2 norm in the
+reference law of z. Let |p|_1 be its monomial coefficient sum in
+absolute value. Then |p|_1<=C^K ||p||. Indeed section 4 gives
+sup_[1-y0,1] |p| <= C K^8 ||p||. The Chebyshev coefficients on this
+fixed subinterval are bounded by twice that supremum by cosine
+orthogonality. For its affine coordinate t(z), the recurrence
+T_(j+1)=2t T_j-T_(j-1) gives |T_j(t(z))|_1<=C0^j for a fixed C0.
+Polynomial factors in K can be absorbed in the constant to power K.
+Thus for the moment functionals ell_b,ell of W_b,W, respectively,
+
+    |(ell_b-ell)(p^2)| + |(ell_b-ell)(zp^2)|
+         + |(ell_b-ell)((1-z)p^2)| <= epsilon_b C1^K ||p||^2.
+
+This is o(K^-2)||p||^2 for the stated c. The reference variable z
+lies in [z0,1], z0>0 because lattice Maxwell frequencies are bounded.
+Its least quotient for 1-z is comparable to K^-2 by section 4.
+Consequently the same quotient for the true Wilson moments lies
+between c'/K^2 and C'/K^2. The z quotient is at least z0/2. By
+section 3 a finite positive spectrum with physical gap of order
+1/(aK^2) matches the exact interacting moments through degree 2K-1.
+The constants and the normalized values are source specific.
+
+More importantly, those same EXACT interacting moments allow arbitrary
+limiting physical-time heat within the class of positive spectra.
+Fix any probability law rho on nonnegative physical energies, for
+example the unit atom at m>0, or the gapless density E exp(-E).
+Write nu_a for the law of exp(-aE) under rho and put w=a^4. Subtract
+w nu_a from the true moment functional, calling the result L. Since
+on [0,1] |p(z)|<=|p|_1, this changes each quadratic form above by
+at most a^4 C2^K ||p||^2=o(K^-2)||p||^2. Hence L(p^2)>0 for nonzero
+p, and multiplication by z in its truncated inner product has a
+strictly positive lower bound and upper bound 1-c'/K^2. More precisely
+define J by <p,Jq>_L=L(zpq) on deg<K. Only degrees through 2K-1
+are used. The spectral measure of the constant polynomial has mass
+1-w and matches L through degree 2K-1 by the computation in section 3.
+This construction does not assume that the residual is already a full
+positive measure. Add the positive measure w nu_a to this finite
+spectral measure. The resulting probability now gives exactly W_b(j)
+at all the tested ticks.
+
+At any s>0 fixed and n=floor(s/a), the finite residual contributes
+at most (1-c'/K^2)^n. After division by w it still vanishes as a->0.
+The remaining heat divided by w tends to int exp(-sE) drho(E) by
+dominated convergence. Thus identical true short-lag Wilson data and
+the SAME squared source rescaling a^-4 are consistent, as positive
+spectral data, with either exp(-ms) or (1+s)^-2 at every positive
+physical time. The scaling is a choice for this test of identifiability,
+not an identification of the true continuum normalization of F.
+Even finite spectra at each regulator can be used: for the chosen
+rho take discretizations with positive energies, converging weakly
+to rho, before applying the same subtraction and exact compression.
+For a mean-zero observable each such measure is realized by a finite
+product of independent symmetric two-state chains whose eigenvalues
+are its support points; sum the centered spins with coefficients the
+square roots of their masses. This example has a unique stationary
+state when all the support points are strictly below one. These
+constructed models only match the indicated two-point data. They
+are not claimed to satisfy the other identities of the Wilson model.
+
+7. A Wilson inequality beyond short moments
+
+Equation (2) also identifies a concrete direct Wilson target.
+With its OWN exact stationary centered measure for F, set
+H_ij=G(i+j), H'_ij=G(i+j+1) (0<=i,j<K). A physical floor m
+in the spectral measure of this source is equivalent to
+exp(-am) H-H' positive semidefinite at every K. Indeed these are
+the integrals of (exp(-am)-z)|p(z)|^2; continuous approximation
+on [0,1] detects any positive mass above the threshold. To prove a
+gap this way would require the Wilson inequality at unbounded
+degrees with a common m on a total family, and the required
+continuum existence and limit control. No such bound is derived here.

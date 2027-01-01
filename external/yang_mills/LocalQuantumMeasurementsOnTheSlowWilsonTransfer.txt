@@ -1,0 +1,260 @@
+Local quantum measurements on the slow Wilson transfer
+19 November 2026. Analytical derivation using two earlier research estimates.
+
+1. The statement and the two Wilson inputs
+
+Use the homogeneous SU(2) transfer K=M C M on the physical gauge singlets
+on a finite periodic spatial lattice. Here M is the magnetic half-weight,
+C the product of the normalized one-edge kinetic convolutions, and
+T=K/lambda_0 the positive contraction obtained with the actual Perron
+eigenvalue. Write h for its positive unit vacuum vector. The electric
+interface is the polar isometry V of C^(1/2) M, so that
+VT^(1/2)=C^(1/2) M/sqrt(lambda_0). The spatial link tensor product is
+the ambient Hilbert space into which the physical singlets embed. Partial
+trace below is on that tensor product, after applying V.
+
+Take the weak-coupling meshes and aligned spatial tori of the two notes
+below. Fix a finite spatial link set A_0, and let P_b be any spectral
+band of T contained in [1-epsilon_b,1], with epsilon_b -> 0. Define
+the channel N_b from that band to the links in A_0 by applying V and
+discarding all other links. Let tau_b be the exact reduced vacuum state
+on those links in the same polar coordinates. Then
+
+       || N_b - [rho |-> (Tr rho) tau_b] ||_diamond -> 0.          (1)
+
+The norm includes quantum measurements jointly on the patch and an
+arbitrary reference entangled with the incoming band. It covers
+noncommuting electric and magnetic operators around a closed spatial
+plaquette, and patches containing whole gauge stars. A fixed number
+of links means fixed in lattice units. Equation (1) concerns the polar
+interface. Conjugating arbitrary quantum operators by V need not preserve
+support in the original cut.
+
+The inputs are the following estimates established analytically in the
+workspace, with their mesh hypotheses.
+
+(i) PositivePhysicalHeatOnTheVanishingLatticeEnergyBand.txt, section 2,
+and LocalMagneticWilsonAlgebraInEverySlowState.txt, section 3, give
+the same fixed-stencil rooted curvature law in the vacuum and in all
+unit band vectors. Bounded continuous functions of finitely many
+scaled tree-gauge chord coordinates in a contractible one-tick prism
+therefore have scalar transfer insertions B_f satisfying
+
+   ||P_b (B_f-<h,B_f h>I) P_b|| -> 0.                             (2)
+
+B_f here is divided by lambda_0. To see precisely what is needed,
+take a tree in the prism, give every fundamental cycle a fixed finite
+face filling and transport its faces to a common root. In the positive
+remote-endpoint law of the first note the scaled chord logarithm
+differs in probability from the sum of those scaled rooted face
+fields by o(1), by the finite product expansion. The positive chart
+has probability tending to one. The resulting vector converges weakly
+to the common Gaussian image; fixed continuous cutoff tests suffice,
+even for a singular image. Bounded endpoint replacement gives the same
+answer for the true one-tick quadratic form. If individual coordinates
+depend on root gauge, average the test over that gauge. Polarization
+(or the numerical-radius inequality for a nonsymmetric B_f) gives (2).
+This uses neither a quantitative density estimate nor a continuum gap.
+
+(ii) ElectricSpinMeasurementsAndPuncturedWilsonPlaquettes.txt, section 6,
+gives a one-tick kernel bound for any fixed spatial edge set S whose
+deletion leaves the infinite spatial lattice connected. The positive
+Wilson kernel marked by exp[(1+delta)b sum_S s_t] has operator norm
+at most C lambda_0 for some delta>0 and C<infinity depending on S.
+Here s_t is the price of the temporal face through the edge. Use a
+fixed spatial chessboard cell large enough for the detours in that
+result and tori compatible with its reflections.
+
+2. A forest pays for complete gauge stars at the cut
+
+Enclose A_0 in the finite set A of all edges incident to a cube of
+vertices I. The exterior vertices of this cube form a connected
+graph. Choose a forest F of |I| edges attaching all vertices in I
+to exterior roots, with one exterior root per tree. For example follow
+the positive first coordinate to the first exterior vertex on each
+row. Thus S=A minus F satisfies the connectivity hypothesis of (ii).
+It suffices to prove (1) on A and then take a partial trace.
+
+With Haar probability write k_b(u)=exp[-b s(u)]/z_b, s(u)=1-Re u.
+In L2 of one edge let phi_x be the normalized kinetic square-root
+packet at x. It exists by positive definiteness and finite diagonal
+k_b(1), for instance by Peter-Weyl. It has exact real overlap
+
+     <phi_x,phi_y> = k_b(x^-1 y)/k_b(1) = exp[-b s(x^-1 y)].
+
+Use product packets on A and let P_I average the site gauges in I.
+They act only on A. Every physical output is already in the range
+of P_I tensor identity. This permits projecting both packets at
+insertion of an arbitrary bounded operator on A, even when it is
+measured jointly with a reference. Put
+
+             v_x=z_b^(-|I|/2) P_I phi_x.
+
+These vectors have norm at most one. In their inner product the
+integrand is
+
+        z_b^(-|I|) product_(e in A) exp[-b s(x_e^-1 (g.y)_e)],
+
+integrated over the interior site gauges g. Retain just the forest
+factors to upper bound it. Their integral is z_b^|I| at every x,y:
+integrate each interior leaf before its parent, using Haar invariance.
+The same calculation gives a useful modulus of continuity. A unit
+edge derivative of an overlap factor has modulus at most
+C sqrt(b) exp[-(b/2)s], since |grad s|^2 <= 2s. Bound all other
+factors at half temperature and integrate along the same forest.
+Since z_(b/2)/z_b is bounded for b>=1 (by the three-dimensional
+Haar ball bounds), each derivative of <v_x,v_y> costs at most
+C_A sqrt(b). Consequently
+
+      ||v_x-v_x'||^2 <= C_A sqrt(b) sum_(e in A) dist(x_e,x'_e).    (3)
+
+Keeping the normalization inside the gauge integral is important
+when A contains a whole six-edge star.
+
+3. The exact marked kernel and its tail
+
+Write x and y for the spatial cuts and u for the site temporal
+transport between them; u.y is the upper cut transported to the
+lower time chart. At an electric insertion cancel all the common
+kinetic factors outside A. On A the square root on each side
+contributes the rank-one functional of the two packets with total
+normalization z_b^(-|A|). The projected packet at u.y is independent
+of u on I. All other factors of the numerator, including the cut
+wavefunctions, are also independent of these temporal gauges.
+One can therefore insert product_(e in F) k_b(x_e^-1(u.y)_e) in
+the numerator without changing its integral. Leaf integration makes
+this normalized product integrate to one for every exterior u,x,y.
+On division by the original path density the resulting operator mark
+is, up to the choice of bra-ket orientation,
+
+     W(x,y,u)=exp[b sum_(e in S) s(x_e^-1(u.y)_e)] |v_(u.y)><v_x|.   (4)
+
+For example its pairing with O in the orientation shown is
+<v_x,O v_(u.y)>. Site gauges at the lower time change both packet
+labels by the same unitary. Average the output of (4) over this
+common site group. Physical inputs, including each reference
+component, are invariant, so this twirl preserves its path integral.
+The twirled mark is a function on the local prism quotient.
+
+Write w for the scalar exponential in (4). The trace norm of (4)
+is at most w. To discard w>L, pair with an arbitrary test of norm
+one on patch and reference. For a unit band/reference vector write
+g(x) for its reference-valued wavefunction divided by h(x). In the
+stationary Wilson path the absolute integral on the tail is at most
+
+   L^(-delta) E[ ||g(X_0)|| ||g(X_1)|| w^(1+delta) ]
+        <= C L^(-delta).                                           (5)
+
+The last step applies (ii) to the scalar endpoint vector h||g|| of
+norm one; it requires no energy bound on that modulus. Twirling
+does not increase trace norm. The proof works for any reference
+dimension.
+
+4. Uniformity for joint measurements
+
+In a local tree gauge set the temporal prism edges to the identity,
+then set a spanning tree of lower spatial edges to the identity.
+All remaining lower and upper edges are fundamental chord holonomies.
+Their scaled logarithms Z are tight by (i). A different common root
+gauge merely conjugates these coordinates. By (3) and the rank-one
+trace norm inequality, the compactly cut off, twirled W is uniformly
+continuous in trace norm in Z, on each fixed compact, independently
+of b. The exponential in (4) has this property too: both arguments
+of each price are within O(b^(-1/2)) of identity there, and
+|grad s| <= sqrt(2s). Smoothly cut off w above L and |Z| past R.
+
+For clarity, after the w cutoff the |Z| tail costs at most O(L)
+times its probability with the endpoint norms ||g(X_0)|| ||g(X_1)||.
+A continuous cutoff majorizing the tail can be used. Its integral
+differs from the real endpoint pairing by at most O(sqrt(epsilon_b))
+before multiplying by L. Indeed E||g(X_0)-g(X_1)||^2<=2 epsilon_b
+and the norm-product minus the real inner product is bounded by
+the squared increment divided by two. Applying (2) to each reference
+component then gives tightness uniformly in dimension; on charts
+one can equivalently use one minus a compactly supported cutoff.
+The vacuum satisfies the same tail bounds.
+
+On the fixed compact approximate the mark by a finite partition of
+unity sum_j f_j(Z) W_(b,j) in trace norm, uniformly to any fixed
+tolerance. The scalar f_j are fixed bounded continuous functions.
+The samples W_(b,j) can depend on b and have uniformly bounded trace
+norm. Root averaging, if required, may be applied to the whole
+approximation since the operator mark is gauge invariant after its
+twirl. For any joint test O on patch and reference, the partial
+pairing O_j with W_(b,j) is a reference operator satisfying
+||O_j|| <= ||O|| ||W_(b,j)||_1. Each term's deviation from the
+vacuum replacer is bounded by
+
+            ||P_b(B_(f_j)-<h,B_(f_j)h>I)P_b|| ||O_j||.
+
+Indeed it is a quadratic form of the tensor product of these two
+operators on the input vector. This proves convergence for every
+finite approximation by (2), without multiplying by a reference
+dimension or by the electric spin cutoff. Remove the compact and
+price truncations using (5) and tightness, choosing L first, then
+R, then the finite approximation, and finally taking the mesh limit.
+The path calculation has VT^(1/2) at the two input ends. Replacing
+each by V costs at most 2(1-sqrt(1-epsilon_b)) in the expectation
+of a unit joint test. The vacuum replacement is exact on those two
+half-ticks. By purification and the state-discrimination form of
+the diamond norm for a difference of channels this proves (1).
+
+5. Consequences for the gap attempt
+
+For any normalized heat state with one-tick loss tending to zero,
+truncating to [1-sqrt(loss),1] loses at most sqrt(loss) in squared
+norm. Thus (1) also applies to such prepared states, even when the
+positive-time norm used in their preparation tends to zero. In
+particular this applies to the stationary plaquette heat states
+in PositivePhysicalHeatOnTheVanishingLatticeEnergyBand.txt, (2)-(3).
+Information-disturbance duality gives recovery of band states from
+the complement of a fixed erased patch, with error tending to zero
+also for entangled inputs (Kretschmann, Schlingemann and Werner,
+arXiv:quant-ph/0605009). The recovery is allowed to depend on the
+band and on the regulator. It supplies no contraction of T on it.
+
+There is a physical-time consequence even for large equal-time
+normalizations of local self-adjoint or normal sources. Denote
+the band distance in (1) by eta and suppose the band contains h.
+For a normal local operator F in A_0, use its own spectral measure.
+For any orthogonal unit band vectors psi,u, let p,q be their respective
+probability measures for this measurement on Vpsi,Vu. Let z be the
+complex transition measure <Vu,E_F(.)Vpsi>. Trace-norm contraction
+gives ||p-q||_1<=2eta and ||z||_1<=eta. In densities with respect to
+p+q, |z|^2<=p q by positivity. On q<=2p we thus have |z|^2/p<=sqrt(2)|z|.
+On q>2p use |z|^2/p<=q and q<=2(q-p), interpreting 0/0 as zero.
+Consequently integral |z|^2/p <=(sqrt(2)+4)eta. Weighted Cauchy-Schwarz
+and a supremum over u perpendicular to psi show that the fraction of
+the squared norm of (F-E_psi F)Vpsi in the polar band VP_b is at most
+(sqrt(2)+4)eta, provided that norm is finite and nonzero. This includes
+arbitrarily rare spectral events and regulator-dependent F. The argument
+also holds with the band projected into the physical singlet space of
+the full cut; take F gauge invariant for its prepared state to belong
+to that space.
+
+For psi=h, take a physical energy cutoff E_*=a^(-1/2). At each t>0
+the equal-time normalized centered heat of every such local quantum
+source is at most (sqrt(2)+4)eta + exp(-t E_*), by spectral calculus
+on the polar transfer. It tends to zero uniformly in the normal
+source. A continuum source calibrated by its positive-time norm can
+still have a much larger ratio of its heat at two physical clocks.
+For a nonnormal operator the two spectral measures in this argument
+need not represent its action on both vectors; (1) itself still holds.
+
+For an explicit check on the inference, take the subspace spanned
+by the product vacuum and the uniform one-excitation state on L sites.
+Writing t=|A|/L, the latter splits as sqrt(t)|one_A,0> plus
+sqrt(1-t)|0,one_complement>. The code isometry differs in operator
+norm by sqrt(2-2sqrt(1-t)) from one which places both logical states
+entirely in the complement. Its reduced channel on A is within
+twice this quantity of a vacuum replacer even in diamond norm. The
+excitation can have any prescribed energy tending to zero. This
+example tests the logical implication and uses no Wilson dynamics.
+
+The interacting estimate still required is uniform over a physical
+distance, for instance a strict physical-time contraction on the
+centered original transfer or a certified excited trace at the
+matched clock. The constants in the detour bound and the finite
+partition above depend on the patch. Even a uniform o(1) for one
+patch would give no additive error budget for erasing all the
+patches of a spatial cut. No continuum construction is supplied.

@@ -1,0 +1,121 @@
+Wilson action response at the first signed rectangle crossing
+19 November 2026. Finite-volume estimates and their range.
+
+Use the ordinary SU(2) Wilson price S=sum_p(1-Re(z_p U_p)), with
+central face signs specifying flux B. Write Z_B for its raw partition,
+Z_+=(1/8)sum_B Z_B, Z_-=(1/8)sum_B sigma_B Z_B and eta=Z_-/Z_+.
+The flux inequalities in CenterNeutralWilsonSeedFromTwistedRectangles.txt
+give Z_0/8<=Z_+<=8Z_0 and 1/8<=eta<=1 on every rectangular torus.
+The positive all-flux law includes B, with density proportional to
+exp(-b S). All derivatives here change the homogeneous bare coupling
+on every plaquette. Let H_m=2 log Z_-(m,(2m)^3)-log Z_-(2m,(2m)^3).
+At the first H_n=0.05 crossing b_n, the integral-site dilation proof
+gives H_(2n)(b_n)<=0.04544 for n>=4000. At b_(2n), H_(2n)=0.05.
+These endpoint facts use the interacting finite-volume transfer.
+
+1. Direct cancellation of the leading four-volume response
+
+For a rectangular torus of v sites, all side lengths >=32b^2,
+define epsilon_b=b^(-1/120)sqrt(log b) for b sufficiently large. Then
+
+ E_+ |bS/v-9/2| <= C (epsilon_b+1/sqrt(v)),
+ |b partial_b log Z_-+(9/2)v| <= C (v epsilon_b+sqrt(v)).         (1)
+
+The only large-box input is the uniform ordinary cube pressure
+remainder O(b^(-1/60)log b) from section 2 of
+SU2WeakCouplingPressureAndHarmonicRemoval.txt. It applies to the
+rectangular normalized pressure by squeezing between the smallest-
+and largest-side cubes: enlarging one direction decreases log Z_0
+per site by monotonicity of unnormalized Schatten norms. Subtracting
+the common main term -(9/2)log b+c, the positive all-flux pressure
+per site has the same error plus log(8)/v. This holds at each of
+b and b(1+-h) for 0<h<=1/2.
+
+Explicitly, for X=bS-(9/2)v, the exact moment generating function is
+E_+ exp(hX)=exp[-(9/2)vh] Z_+(b(1-h))/Z_+(b). At either sign,
+
+    log E_+ exp(+-h X) <= C v(h^2+epsilon_b^2)+C.
+
+Since exp(h|X|)<=exp(hX)+exp(-hX), Jensen's inequality with
+h=sqrt(epsilon_b^2+1/v) proves the first part of (1). The exact
+finite-volume identity for the signed derivative is
+
+   b partial_b log Z_-+(9/2)v = -E_+[sigma_B X]/eta.
+
+Using the mean-sign floor proves the second part. No differentiation
+of the pressure error and no positivity of the signed Gibbs functional
+are involved. On the m-clock and 2m-clock geometries the total numbers
+of faces in the two compared inventories agree. Writing V=2m(2m)^3,
+one obtains
+
+       |b partial_b H_m| <= C (V epsilon_b+sqrt(V)).               (2)
+
+In particular for b_n large and 2n>=128 b_n^2, the first-crossing
+step obeys
+
+  b_(2n)-b_n >= c b_n/[n^4 epsilon_(b_n)+n^2].                    (3)
+
+If the child crossing lies beyond 2 b_n, this is immediate. Otherwise
+integrate (2) with m=2n up to the crossing, using the endpoint
+margin >0.0045. This improves the order-n^4/b response price of
+the unsubtracted energy comparison in ChangingTheBareCouplingIn-
+TheWilsonCubeCriterion.txt. On a physical sequence n exponential in
+b the guaranteed increment in (3) still tends to zero.
+
+2. A finite-volume heat-capacity cost for rapid first crossings
+
+There is also a bound without the large-b hypothesis. Set m=2n
+and use a single positive law on two equal-volume inventories of
+V=2m(2m)^3 sites. The weights are Z_+(m)^2 for two independent
+split rectangles and Z_+(2m) for the joined cube. The corresponding
+sum of Wilson prices is S on each inventory. Constants from flux
+priors are those in the displayed Z_+ and independent of b. Put
+
+ D=1_join sigma-r 1_split sigma_1 sigma_2,    r=exp(-0.05).
+
+This readout is b-independent and lies in [-1,1]. By equation (9)
+of the signed rectangle note, E D>=3.39 10^(-5) at u=b_n and
+E D=0 at v=b_(2n). The bound follows from
+(exp(-0.04544)-r)/128 and uses no monotonicity between endpoints.
+Write delta=3.39 10^(-5). Differentiating the true positive
+finite-volume expectation gives (E D)'=-Cov(D,S). Since Var D<=1,
+
+   integral_u^v Var_b(S) db >= delta^2/(v-u),
+   sup_(u<=b<=v) [b^2 Var_b(S)/V] >= delta^2 u^2/[V(v-u)^2].     (4)
+
+Equivalently the endpoint laws have total variation distance at
+least delta/2 and their Hellinger affinity is at most
+sqrt(1-delta^2/4). This affinity is exactly
+exp(L((u+v)/2)-(L(u)+L(v))/2), where
+L(b)=log[Z_+(m)^2+Z_+(2m)]. This checks the orientation of the
+specific-heat estimate without taking an endpoint derivative.
+If v-u=o(u/n^2), the positive equal-inventory specific heat in (4)
+must diverge at some points in those intervals. This cost can be
+within an individual flux and shape or between the conditional
+mean actions of the fluxes and shapes.
+
+A finite accumulation has a bulk consequence. Suppose b_n increases
+to a finite b_*>0. The thermodynamic pressure p of the *untwisted*
+Wilson model exists by locality: cutting a rectangular tiling costs
+at most 2b times its interface plaquette count. Consequently
+log Z_+/V tends to p as all sides grow, since its additive difference
+from log Z_0 is bounded by log 8. At a differentiability point b_*,
+the positive all-flux energy S/v concentrates in L^1 at -p'(b_*)
+on any sequence of these boxes and b->b_*. Indeed use exponential
+Markov with each fixed small additive tilt and convexity of the
+limiting pressure; tails a fixed distance from this slope are
+exponentially small in v. All values S/v lie in [0,12]. Uniformity
+for b between b_n and b_(2n) follows by taking arbitrary sequences.
+The bounded mean-sign estimate used in (1) now shows
+sup |partial_b H_(2n)|/n^4->0 on that interval, since the common
+specific mean cancels exactly. The endpoint margin therefore forces
+
+   n^4 (b_(2n)-b_n) -> infinity.                                  (5)
+
+Thus finite accumulation with bounded n^4(b_(2n)-b_n) on a
+subsequence would require nondifferentiability of the ordinary
+thermodynamic pressure at b_* (a jump in the bulk action density).
+Equation (5) permits other finite accumulation rates; (4) concerns
+an actual positive Wilson mixture and does not assert a bound on
+its heat capacity. None of (1)-(5) gives the fixed additive coupling
+gain per scale doubling that would control the physical running.

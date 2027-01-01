@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonClockDifferences
+
+#print axioms UnifiedTheory.Audit.WilsonClockDifferences.signed_linearization
+#print axioms UnifiedTheory.Audit.WilsonClockDifferences.large_coefficient
+#print axioms UnifiedTheory.Audit.WilsonClockDifferences.separated_disks
+#print axioms UnifiedTheory.Audit.WilsonClockDifferences.second_difference_constants
+#print axioms UnifiedTheory.Audit.WilsonClockDifferences.edge_endpoint
+#print axioms UnifiedTheory.Audit.WilsonClockDifferences.summable_edge
+#print axioms UnifiedTheory.Audit.WilsonClockDifferences.path_extension
+#print axioms UnifiedTheory.Audit.WilsonClockDifferences.path_sum_bound
+#print axioms UnifiedTheory.Audit.WilsonClockDifferences.block_square
+#print axioms UnifiedTheory.Audit.WilsonClockDifferences.zero_mean_tilt

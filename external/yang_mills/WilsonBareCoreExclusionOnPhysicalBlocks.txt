@@ -1,0 +1,212 @@
+20 November 2026 UTC. Small bare magnetic action on a block is excluded
+uniformly on the whole low-energy Wilson band
+
+Use the homogeneous SU(2) Wilson action with b>=0 multiplying 1-Re U_p,
+where Re is the half-trace. On a spatial torus with periods >=4, take
+a coordinate block Q of R consecutive vertices on each axis, with
+2<=R<=min_i N_i. Sum the action of elementary spatial faces entirely
+inside this block, counting each unoriented face once, to define S_Q.
+The same conclusions hold for a larger nonnegative action that includes
+the selected faces below. Let G={S_Q<=u}, u>=0. Work at finite lattice
+spacing a>0 with the original stationary Perron transfer P=exp(-aH).
+
+Put K=(R-1)ceil((R-1)^2/2). For an absolute C and
+
+  eps=min(1,[C((1+b)u/K)^(3/2)]^K),                               (1)
+
+the following inequalities are uniform in the ambient spatial volume,
+in the location of Q, and in the physical source. They require no
+calibration of the prepared heat or of the stationary action.
+
+  Pr(G at the middle cut | both neighboring raw cuts) <= eps,
+
+  ||1_G P||_op^2 <= eps,
+  ||1_G 1_[0,E](H)||_op^2 <= min(1,exp(2aE) eps),                  (2)
+
+for any E>=0. The last line bounds the core probability for every
+unit vector in that entire band, including signed superpositions.
+
+1. A collection of independent conditional link variables
+
+Use open temporal gauge across the two adjacent intervals. The two-step
+bridge conditional on its raw endpoint cuts x,y has central cut z of
+density proportional to
+
+       exp(-b S_spatial(z)) prod_e exp[b(x_e.z_e+z_e.y_e)]
+
+relative to normalized product Haar, using the scalar product on unit
+quaternions. This follows from multiplication of the two ordinary
+transfer kernels. Their exterior half magnetic weights, kinetic
+normalizations and Perron endpoint factors cancel in the bridge ratio.
+No constraint on the endpoint cuts is imposed. Equivalently one may
+keep both original temporal connectors fixed, conjugating the two
+temporal staples by them; each is still a unit quaternion. The estimates
+below are independent of those connectors.
+
+In block coordinates choose positively oriented 1-links rooted at
+(x_1,y,z) with all coordinates in {0,...,R-2} and y+z even. There
+are K such links. Two parallel 1-links in a common spatial face must
+have identical first coordinate and differ by one transverse unit.
+The parity choice excludes this. The top coordinate layer is omitted,
+so no additional adjacency arises across a periodic seam even for an
+odd torus whose size equals R. A temporal plaquette has only one
+spatial link at the chosen time. Thus no spacetime action factor
+contains two selected central links.
+
+Associate to each selected e the positively oriented 12-face rooted
+at e. All four vertices are in Q, each selected face is distinct, and
+its only selected variable is e. Condition further on every central
+link except the K selected ones. They are now independent. Each has
+density exp(h_e.q)/Z(|h_e|), with |h_e|<=6b, by collecting the four
+magnetic staples and the two temporal staples. Inverses or changes of
+loop base point preserve the scalar part of the correctly oriented
+product; a fixed left/right factor and optional inversion of q
+preserve Haar. The assigned face action Y_e=1-Re U_(p(e)) therefore
+has under Haar exactly the distribution of 1-q_0, independent for
+the K assigned faces at this conditional step.
+
+2. Uniform small-ball estimate, including finite and zero coupling
+
+For normalized Haar on S^3 the density of Y=1-q_0 is
+(2/pi)sqrt(y(2-y)), 0<=y<=2. For t>=0, integrate only on
+0<=y<=1/(1+t) to obtain
+
+       int exp(-tY) dHaar >= 4/(3 pi exp(1)) (1+t)^(-3/2).
+
+The tilted law with concentration t thus has density relative to
+Haar bounded by (3 pi exp(1)/4)(1+t)^(3/2). Apply this independently
+to the K conditional links, with t<=6b. Under product Haar the
+probability that sum Y_e<=u is at most
+
+  (sqrt(2/pi))^K u^(3K/2)/Gamma(1+3K/2)
+                      <= [C_1(u/K)^(3/2)]^K.                        (3)
+
+Indeed each density is bounded by (2sqrt(2)/pi)y^(1/2). Integrating
+this envelope over the positive simplex gives the gamma denominator,
+and the elementary Stirling lower bound gives the last estimate.
+The result holds also at u=0, where the probability is zero.
+Since S_Q>=sum_e Y_e, combining the density and simplex estimates
+proves (1) on every exterior fiber and hence on every two-cut bridge.
+For large u one uses the cap at one. Finite b, b=0 and nontrivial
+boundary fields require no limiting approximation.
+
+3. Lift to physical states and preparations
+
+In Perron coordinates P is self-adjoint, probability preserving, and
+has operator norm one. Write M_G for multiplication by 1_G. The
+conditional estimate above implies the POINTWISE kernel comparison
+
+             (P M_G P)(x,y) <= eps P^2(x,y).                        (4)
+
+One may prove (4) for the unprojected temporal-gauge transfer and
+then restrict to the invariant sector. The magnetic event is itself
+invariant under vertex gauges and under flat center twists. Averaging
+over endpoint gauges, or taking an expectation conditional on physical
+wall orbits, also preserves the bound. In Haar-space coordinates
+one obtains the same inequality by the unitary Perron transformation.
+
+For any complex vector v, positivity of the kernels and the contraction
+of P give
+
+ ||M_G P v||^2 = <v,P M_G P v>
+               <= eps <|v|,P^2 |v|> <= eps ||v||^2.
+
+This argument does not assume quadratic-form domination by eps P^2 on
+signed test vectors. On the spectral subspace 1_[0,E](H) the inverse
+of P is bounded by exp(aE). Applying the preceding estimate to the
+inverse-prepared vector proves (2). For b=0 the transfer is the Haar
+vacuum projection. Define the finite-energy band by spectral calculus
+on positive transfer spectrum, excluding its kernel; the argument on
+that band is unchanged.
+
+Two other consequences are immediate. A preparation
+f_j=P^j f_0 with G_j=||f_j||^2>0, after division by sqrt(G_j), puts
+probability <=eps G_(j-1)/G_j in G for j>=1. Any unit vector supported
+entirely in G obeys E_mean >= log(1/eps)/(2a), allowing infinite mean
+energy. In fact ||P M_G||^2<=eps by taking adjoints and Jensen gives
+exp(-2a<H>)<=||P v||^2 on finite mean-energy states. For eps=0 there
+is no unit vector supported on the event.
+
+4. What happens at fixed physical side
+
+For the absolute bare-action core u=c_*/[R log(2R)] used as a
+sufficient winding chart, the small factor in (1) before raising to
+the 3/2 power is O((1+b)/(R^4 log(2R))). With aR tending to a fixed
+positive length and b comparable to log(1/a), this is O(R^(-4)).
+Thus eps<=exp[-6K log R+O(K)], with K asymptotic to R^3/2. For a
+fixed physical energy ceiling, the exp(2aE) price in (2) tends to
+one. The entire band has vanishing probability on that block core,
+even with arbitrary physical ambient volume or arbitrary boundary
+conditions at the two neighboring cuts. The latter boundary statement
+is about the conditional probability, independent of the spectral
+interpretation. The estimate also applies if S_Q counts additional
+wrapping faces when the whole torus constitutes the block.
+
+More generally take u=c K/(1+b) with a sufficiently small absolute
+c>0. In every unit vector of the band,
+  <S_Q> >= [c K/(1+b)] [1-exp(2aE-c'K)]
+for an absolute c'>0. This gives an action floor from local fluctuations.
+No independence between distinct blocks is used. For any finite list
+of translated blocks the union probability in a band state is bounded
+by the sum of their individual estimates. These results exclude this
+absolute bare-action core as a typical physical-side gluing mechanism.
+They allow alternative path constructions on configurations of larger
+action and do not give a positive continuum excitation energy.
+
+5. All independent internal gauge cycles contribute
+
+The same estimates (1)-(2) hold with the larger count
+
+            K'=(2R+1)(R-1)^2=2R^3-3R^2+1.                          (6)
+
+The links used for this refinement can share plaquettes. Indeed the
+full one-link conditional density bound B=C_0(1+b)^(3/2) of section 2
+still holds after conditioning on only some other links, by averaging
+the full conditional law. Fixing the endpoints and all exterior and
+tree links, expose an arbitrary list of K' remaining links successively.
+At each stage the conditional density of the next link relative to Haar
+is <=B. The chain rule gives joint density <=B^K' relative to product
+Haar on the list. This comparison imposes no conditional independence
+on the Wilson law.
+
+Choose the open internal spanning tree consisting of all nonwrapping
+1-links, all nonwrapping 2-links at x_1=0, and all nonwrapping 3-links
+at x_1=x_2=0, in coordinates local to Q. It has R^3-1 links. The
+remaining K' internal links are the pivots. Given the tree, the
+following face order uses a fresh pivot at each step:
+
+  - In the plane x_1=0 take all 23 faces in increasing x_2. Each gives
+    the 3-link on the next x_2-row. Count (R-1)^2.
+  - Take every internal 12 and 13 face in increasing x_1 layers.
+    Each gives the transverse link at the next x_1. All the 1-links
+    and all transverse links at the earlier layer are known.
+    Count 2R(R-1)^2.
+
+All faces are distinct. Under the product Haar reference for the
+pivots each assigned holonomy is conditionally Haar given the tree
+and all earlier pivots; its new link is multiplied by fixed factors,
+with inversion allowed. Thus the K' face actions have exactly the
+independent Haar law required for the simplex integral (3).
+Using the joint density envelope before that integral proves (6).
+The physical-side upper bound improves to
+
+         eps <= exp[-6K' log R+O(K')]
+             = exp[-(12+o(1))R^3 log R].
+
+For the event defined by ONLY the open internal faces, the exponent
+of u is sharp at fixed b and R. To see this, fix the tree and all
+other data as above. There is a flat internal connection matching
+any assigned tree links, obtained by transporting vertex frames on
+the tree. Constrain each pivot to a chord cap about the corresponding
+flat value, of radius r=c min(1,sqrt(u/R^3)), taking c>0 sufficiently
+small. Each internal face then has chord <=4r, and all their actions
+sum to <=u. Every full single-link density on the sphere is bounded
+below by exp(-12b) since |h_e|<=6b. The same conditional chain rule
+now bounds the Wilson probability of these caps below by
+
+      [c_1 exp(-12b) min(1,(u/R^3)^(3/2))]^K'.
+
+This lower estimate is for the positive two-wall bridge probability;
+it makes no claim of quadratic-form lower domination on signed
+physical vectors. Together with the upper result it fixes the
+small-u power at 3K'/2 for that local event.

@@ -1,0 +1,150 @@
+The exact fair-binary threshold for a positive six-cut exchange coupling
+19 November 2026. Finite probability theorem; no Wilson gap is inferred.
+
+The C=alpha=1 test in SixWilsonCutsAndPositiveExchangeCouplings.txt
+has a strictly stronger constraint than its covariance-matrix test
+when a fair binary reading is retained. Its exact admissible interval is
+
+                     |c| <= c_* = 2 sqrt(3)-3.                    (1)
+
+The proof below is exact. A symmetry-reduced linear program suggested
+the extremizer; a rational pointwise inequality and an explicit law
+certify the answer without numerical optimization assumptions.
+
+1. The six-cut marginal problem
+
+Let pi be uniform on {-1,1}, and let
+
+                  M_c(s,t)=(1+c s t)/4,   -1<=c<=1.
+
+Seek a probability on (s_0,...,s_5) in {-1,1}^6, indices modulo six,
+whose marginal on each pair of opposite edges
+
+          (s_i,s_(i+1); s_(i+3),s_(i+4)),   i=0,1,2,
+
+is exactly M_c tensor M_c. The three opposite-node pairs are then
+automatically independent fair signs. At i=2 the edges are (2,3)
+and (5,0), so this is precisely the swapped closing edge of the
+six-cut exchange criterion.
+
+If that criterion is given instead as a finite positive measure with
+edge marginals <=M_c tensor M_c and node marginals >=pi tensor pi,
+its total mass is both <=1 and >=1. Hence every required marginal
+inequality is equality. Thus the present problem is exactly its
+C=alpha=1 specialization after pushing forward a fair binary reading.
+
+2. An exact dual certificate
+
+Put B_i=(s_i-s_(i+3))/2 for i=0,1,2, and define
+
+       N=sum_i B_i^2,       Q=sum_(i<j) B_i^2 B_j^2,
+       Z=B_0-B_1+B_2.
+
+For every deterministic six-sign configuration,
+
+                       Z^2 + N/3 - 2Q/3 >= 0.                    (2)
+
+Indeed B_i belongs to {-1,0,1}. If N is 0,1,2,3, then Q is
+respectively 0,0,1,3. For N=0 the expression is zero; for N=1
+it is 4/3; for N=2 it is Z^2; and for N=3 it is Z^2-1>=0
+because a sum of three signed unit integers is odd.
+
+The specified node and edge marginals give
+
+ E N=3/2,       E Q=3(1+c^2)/4,       E Z^2=3/2-3c.
+
+For the last identity the ordinary B edges have covariance c/2,
+whereas the closing B edge has covariance -c/2. For the middle
+identity use B_i^2=(1-s_i s_(i+3))/2 and independence of the two
+matched edges, which gives the four-sign moment c^2. Taking
+expectations in (2) proves
+
+                       c^2+6c <= 3.
+
+This bounds c above by c_*. Replacing s_i by (-1)^i s_i reverses
+c while preserving the marginal problem, proving |c|<=c_*.
+Only rational coefficients occur in the pointwise certificate (2).
+
+3. Symmetry reduction and an explicit extremizer
+
+Average any candidate law over the dihedral symmetries of the six-cycle
+and the global sign flip. These operations preserve all the required
+marginals. There are eight orbits. The table lists one representative,
+its size, and the following four INTEGER sums, constant on its orbit:
+
+ a=sum_(i=0)^5 s_i s_(i+1),     b=sum_(i=0)^5 s_i s_(i+2),
+ e=sum_(i=0)^2 s_i s_(i+3),
+ d=sum_(i=0)^2 product_(j not in {i,i+3}) s_j.
+
+  representative   size       a      b      e      d
+  ------             2        6      6      3      3
+  -----+            12        2      2      1     -1
+  ----++            12        2     -2     -1     -1
+  ---+-+            12       -2      2     -1     -1
+  ---+++             6        2     -2     -3      3
+  --+--+             6       -2     -2      3      3
+  --+-++            12       -2     -2      1     -1
+  -+-+-+             2       -6      6     -3      3
+
+The reduced linear constraints are E a/6=c, E b/6=0, E e/3=0,
+E d/3=c^2, along with total mass one and nonnegative orbit masses.
+These constraints are sufficient, not just necessary. Global flip
+sets all odd moments to zero; the three pair-distance moments fix
+every pair in each required four-cut marginal; and E d/3 fixes its
+four-sign moment. The finite Walsh expansion then gives exactly
+M_c tensor M_c on each of those marginals.
+
+Write r=c_*, so r^2+6r=3. Give the following four orbits the indicated
+TOTAL masses, distributed uniformly within each orbit, and give all
+other orbits mass zero:
+
+       ------       1/4,
+       ----++       (3/4)(1-r^2),
+       ---+++       r^2/2,
+       --+--+       r^2/4.                                      (3)
+
+The masses are nonnegative and sum to one. Their moment table gives
+
+       E a/6=1/2-r^2/6=r,   E b/6=0,   E e/3=0,   E d/3=r^2.
+
+Thus (3) realizes the upper endpoint exactly. To realize any 0<=c<=r,
+multiply these six signs by independent auxiliary signs of common
+mean t=sqrt(c/r). Every pair moment is multiplied by t^2 and every
+four-sign moment by t^4. Odd moments remain zero. This produces the
+required c and c^2 moments, hence every prescribed four-cut table.
+The alternating sign transformation realizes the negative interval.
+
+In particular, the reversible two-state transition with eigenvalues
+1 and 12/25 has spectral gap 13/25>1/2 but admits no such exact
+coupling. Its entries are 37/50 on the diagonal and 13/50 off the
+diagonal. Thus the sufficient C=alpha=1 gate is not equivalent to
+the one-clock spectral condition even among strictly positive,
+positive-semidefinite Markov matrices.
+
+4. Actual Wilson meaning and limits
+
+At any nondegenerate finite Wilson regulator choose a contractible
+plaquette and a median threshold of its real trace. Its trace law is
+atomless: the original stationary law is equivalent to product Haar,
+and a private link gives an absolutely continuous holonomy. The two
+median outcomes define a fair, gauge-invariant, center-neutral sign s.
+At any true physical transfer clock tau its stationary two-cut table
+is M_c, where c=<s,P_tau s> is nonnegative by transfer positivity.
+
+An exact C=alpha=1 coupling on the FULL cuts necessarily pushes
+forward to the binary problem above. Consequently it requires
+c<=c_* for every such fair binary reading. This is a necessary
+all-observable test; satisfying it is not sufficient for a full-cut
+coupling. The Gaussian oscillator threshold 1/2 in the six-cut note
+concerns the Gaussian correlation itself and is compatible with this
+result; applying a nonlinear binary reading changes that correlation.
+
+The calculation makes no claim that a fixed elementary Wilson
+plaquette violates (1) at a fixed positive physical clock. The
+existing local low-band erasure estimates control such fixed
+microscopic readings there. The unresolved full-sector question
+allows arbitrary cut observables, including ones that vary with
+the regulator and detect collective physical modes. Nor does (1)
+rule out couplings with other positive constants alpha,C. No
+continuum source normalization or limit exchange is used in the
+finite probability theorem.

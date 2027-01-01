@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonScalarClockBounds
+
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.fourth_mode
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.eighth_mode
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.opposite_sign
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.leading_coefficient
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.derivative_weight
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.proper_time_cost
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.local_mass_upper
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.one_energy_exclusion
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.fraction_bounds
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.envelope_one
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.envelope_bound
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.envelope_saturation
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.threshold_nine
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.profile_upper
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.leading_constant
+#print axioms UnifiedTheory.Audit.WilsonScalarClockBounds.slope_upper

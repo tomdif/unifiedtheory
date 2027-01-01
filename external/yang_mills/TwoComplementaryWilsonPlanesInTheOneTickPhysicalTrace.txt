@@ -1,0 +1,178 @@
+Two complementary Wilson planes in the one-tick physical trace
+19 November 2026
+
+The one-tick axial estimate Tr_phys K<=z^(-3), with the gauge
+projection and triangular Haar integration, is already proved in
+AdjacentWilsonPartitionRatiosFromTheOneTickPhysicalTrace.txt,
+sections 1-2. This note gives the rectangular counting, retains
+two additional faces and evaluates the resulting two complete
+Wilson tori. It also gives a uniform bound for rare thermal levels.
+
+1. The one-tick inequality
+
+Take b>0 and a spatial torus of sides L_x,L_y,L_z>=3 and
+V=L_x L_y L_z, with temporal period one. Let z=int exp[-b(1-Re U)]dU, where
+Re is half the fundamental trace and Haar mass is one. Use the
+normalized kinetic convolution exp[-b(1-Re U)]/z on each link,
+the ordinary magnetic half-weights, and the physical gauge
+projection. Put c_l=I_(l+1)(b)/I_1(b), l>=0, and
+
+     S_q(epsilon)=sum_(l>=0) (-1)^(l epsilon) c_l^q.
+
+For arbitrary background flux B, write Z_B^(1) for its original
+raw one-tick Wilson partition *divided by* z^(3V). Thus with B=0
+this is Tr_phys K, while temporal twists insert their ordinary
+center shifts. Then for A=L_y L_z and B_x=L_x,
+
+  0< Z_B^(1) <= z^(-1) S_A(B_yz) S_(B_x)(B_tx).                  (1)
+
+The bound applies with any spatial direction chosen as x. Sign bits
+are measured on the indicated two coordinate planes. In particular,
+if the four-dimensional twist has nonzero Pfaffian, some complementary
+pair has B_yz=B_tx=1, and the upper bound is <=z^(-1) uniformly.
+Indeed the alternating sum S_q(1) is positive by its path integral
+and <=1 because the multipliers decrease with label and c_0=1.
+
+2. Gauge projection and an explicit triangular ordering
+
+For fixed magnetic face signs and temporal seam signs z_(te), the
+gauge-projected trace integrates the site gauges g_x independently.
+Before dividing by z^(3V) the integrand is the product of all spatial
+price factors exp[-b(1-Re(z_p U_p))] and, for every e=(v,w), one
+temporal factor
+
+          exp[-b(1-Re(z_(te) g_v U_e g_w^(-1) U_e^(-1)))].
+
+This follows by tracing the product kernel with its gauge projection.
+Each magnetic half-weight agrees across the gauge/center seam.
+For the spatial integral fix the tree consisting of all nonwrapping
+x-edges, all nonwrapping y-edges in x=0, and all nonwrapping z-edges
+in x=y=0. It has V-1 edges. Rooted vertex gauges along the tree
+put these links to I. Conditional on their values the remaining
+2V+1 spatial links still have product Haar, and conjugating each
+g_v by its corresponding gauge preserves its Haar law.
+
+For the temporal integral keep this same spanning tree and the
+extra wrapping x-edge on y=z=0. Each factor on a discarded edge
+is <=1. The retained graph is the whole x-coordinate cycle through
+the origin, with pendant trees containing all V-L_x other sites.
+Integrating their g variables leaf-first yields z^(V-L_x) exactly,
+independent of all spatial variables and signs. The remaining
+temporal factors depend spatially only on the x winding link H_x
+at (L_x-1,0,0). Keep its Haar integration until the end.
+
+For the magnetic factors set aside also the winding links H_y at
+(0,L_y-1,0) and H_z at (0,0,L_z-1). A triangular spatial construction
+in which each retained pivot face contains exactly one previously
+unknown edge proceeds as follows. Coordinates start at zero.
+
+ (i) In x=0 take yz faces with y=0,...,L_y-2, at every z.
+     In increasing y these determine the z-edges on the next row,
+     including the wrapping z-edge. Next take the y-wrapping yz
+     faces at z=0,...,L_z-2. In increasing z they determine each
+     next wrapping y-edge from H_y and the known z-edges. Count
+     (L_y-1)L_z+(L_z-1)=A-1. The single unused yz face of the
+     base plane is at (x,y,z)=(0,L_y-1,L_z-1).
+
+ (ii) For x=0,...,L_x-2 take every xy and xz face. The two x-edges
+      belong to the gauge tree, even when the other direction wraps.
+      Increasing x resolves every y-edge and z-edge in the next
+      plane. Count 2(L_x-1)A.
+
+ (iii) Taking x-wrapping xz faces at y=0, z=0,...,L_z-2 resolves
+       the wrapping x-edge at each next z on y=0 from H_x.
+       At every z take the x-wrapping xy faces with y=0,...,L_y-2.
+       These resolve the remaining wrapping x-edges in increasing
+       y. The needed transverse links were resolved in (i)-(ii).
+       Count (L_z-1)+(L_y-1)L_z=A-1.
+
+The counts sum to 2V-2. If every other face were dropped, reverse
+order of integration would give z^(2V-2). Here we retain that
+extra base yz face and all of (i)-(iii), dropping other faces.
+The extra face contains no edge first introduced in (ii) or (iii).
+Integrating (iii) and (ii) in reverse order therefore gives precisely
+z^(A-1+2(L_x-1)A), independent of all base variables and H_x.
+What remains is the COMPLETE yz torus with its usual tree gauge,
+and the x-time torus with independent variables H_x and the L_x
+remaining site gauges. Their only shared site imposes no integration
+constraint: the first integrand contains no g_v or H_x, and the
+second contains no spatial y- or z-link.
+
+The raw two-dimensional SU(2) torus of area q with center flux
+epsilon is exactly z^q S_q(epsilon). For example, after planar
+tree gauge, integrate the q-1 internal face variables by central
+convolution. The one boundary word is the commutator of the two
+Haar cycle holonomies times the total central sign. Character
+orthogonality gives int chi_l([U,W])dU dW=1/(l+1), while the
+q-fold normalized face density has coefficient (l+1)c_l^q.
+For the one-site-wide time plane the same formula follows directly
+by circular convolution of the L_x temporal variables, with the
+single residual commutator involving H_x. Signs on the other
+retained pivots disappear upon Haar integration. Multiplying the
+factors gives total power
+
+   (V-L_x)+(A-1)+2(L_x-1)A+A+L_x-3V = -1,
+
+which proves (1). Deleting the two additional closing faces gives
+the earlier power -3, with free torus holonomies.
+As an independent check, direct enumeration on all 125 choices
+3<=L_x,L_y,L_z<=7 confirmed one fresh link in each ordered pivot,
+full coverage of all 2V-2 required links, and absence of any later
+pivot from the extra base yz face.
+
+3. Size of the improvement and a thermal consequence
+
+For b>=1 and integer q>=1 there is an absolute constant C with
+
+  1<=S_q(0)<=1+C sqrt(b/q),
+  S_q(0)=1+O(exp(-c q/b)) for q/b>=1.                            (2)
+
+Indeed with r_v=I_(v+1)/I_v its tilted-coordinate integral gives
+r_v'>=0. The Riccati identity r_v'=1-r_v^2-(2v+1)r_v/b implies
+-log r_v>=arsinh((2v+1)/(2b)). Summing from v=1 to l gives
+-log c_l>=c min(l^2/b,l), for instance by retaining the last half
+of the terms and using arsinh u>=arsinh(1) min(u,1). The Gaussian
+sum up to b costs O(sqrt(b/q)) and the remaining geometric tail
+is at most C sqrt(b/q). Also min(l^2/b,l)>=l/b for b>=1. Summing
+the latter bound gives the exponential assertion when q/b>=1.
+
+The untwisted physical Perron value satisfies lambda_0>=exp(-C V)
+by the product angle-cap Rayleigh estimate in the cited one-tick
+note; its strictly positive full-space top vector is gauge invariant.
+The same lambda_0 is the top of the positive direct sum defining
+Z_minus in CenterNeutralWilsonSeedFromTwistedRectangles.txt. For
+that direct sum each restricted block trace is at most the positive
+physical trace with its own magnetic signs and no temporal twist.
+Summing eight bounds in (1) therefore costs at most a factor eight.
+For either transfer T=K/lambda_0 this gives
+
+ log Tr T <= C V-log z+log S_A(0)+log S_(B_x)(0)+log 8.           (3)
+
+The last term can be omitted for ordinary SU(2). Since z is between
+positive constant multiples of b^(-3/2), physical boxes with
+min(A,B_x)/b tending to infinity have logarithmic term
+(3/2)log b+O(1), in place of (9/2)log b in the one-tree bound.
+Equation (3) is an upper bound; it asserts no asymptotic equality
+for the interacting trace.
+
+For the application to RareWilsonLevelsAndTheSignedEntropyResponse.txt
+let E_i=-log lambda_i in the kinetic normalization here and
+e_i=E_i-E_0. The estimate -2E_i<=b E_i'<=E_i in ChangingTheBare-
+CouplingInTheWilsonCubeCriterion.txt, section 3, gives
+|b(d_i-d_0)|<=3 E_0+2e_i for the logarithmic eigenvalue slopes d_i.
+It also holds inside every fixed magnetic and electric sector:
+the magnetic price is nonnegative and b-independent, the normalized
+electric contraction is unchanged, and both commute with the electric
+projection. At a level crossing use the compressed derivative.
+Write p_i=lambda_i^m/Tr K^m, R=sum p_i^2, H=-log R<=0.05, and
+let J be any subset of excited levels with total probability w>0.
+The conditional Jensen bound (m-1) E[e_i|J]<=log Tr T+log(1/w)
+then gives the following bound valid for b>=1 and m>=2:
+
+ |(2m/R) sum_J p_i(R-p_i)(d_i-d_0)|
+    <= (2m/b)w [3 E_0+2(log Tr T+log(1/w))/(m-1)].               (4)
+
+Here Tr T can be bounded by (3). With spatial side 2m and physical
+b of order log m, w=o(b/m^4) suffices for the contribution in (4)
+to vanish. This does not exclude a population of positive relative
+slopes of larger total probability on the physical trajectory.

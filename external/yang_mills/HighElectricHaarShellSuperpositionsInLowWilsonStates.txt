@@ -1,0 +1,223 @@
+High electric Haar-shell superpositions in low Wilson states
+19 November 2026
+
+Let V=N^3 on a periodic spatial torus, b the SU(2) Wilson coupling,
+and D=sum_e(-Delta_e) the total electric Casimir in product Haar
+measure on the 3V spatial links. Each link of representation degree
+l=2j has eigenvalue D_l=l(l+2) on the unit three-sphere. P_E denotes
+the TRUE Wilson energy projection H<=E, with e=aE in lattice units.
+Use the gauge-invariant Haar wavefunction representation. Passing to
+the Perron Markov representation by dividing by the positive ground
+wavefunction preserves multiplication operators and the conclusions
+about physical matrix elements. The harmonic support specified below
+is the support of the MULTIPLIER as a function of the bare links,
+computed in product Haar.
+
+There exist c,c'>0 such that for each bounded gauge-invariant cut
+function G one can choose a bounded gauge-invariant F with
+
+   1_(D<=c bV) F=0,       ||F||_infty <= (1+exp(-c'V))||G||_infty,
+   ||(F-G)P_E|| <= C exp(e/2-c'V) ||G||_infty.                    (1)
+
+Here b,N tend to infinity with log b=o(N). The construction works
+uniformly for cutoff-dependent G. The bound is useful, in particular,
+on all bounded physical energy bands of a matched trajectory.
+
+Conversely, on the weak Wilson geometries of WeakElectricRotationsAnd-
+PhysicalAdjointPlaquetteExcitations.txt, (1), assume V>=b. For a large
+constant B and every bounded physical F supported in D>4B bV,
+
+   ||P_E F P_E|| <= C exp(e-c' sqrt(bV)) ||F||_infty.               (2)
+
+Multiplication by F is intended in both norm inequalities. Thus bV
+is the scale separating these two statements up to constants. They
+concern sums of whole Haar shells and do not give a mass gap.
+
+1. A full-cut magnetic event in the true energy band
+
+Let S be the sum of the 3V positive spatial face prices 1-Re U_p.
+For a fixed sufficiently large constant A use R={bS<=AV}. An exact
+bound on this instantaneous event needs no change of time boundary
+conditions. Write K=w C w, w=exp(-bS/2), with each temporal SU(2)
+convolution normalized to have mass one. C is a positive contraction
+with norm one (including in the physical subspace). On invariant
+functions this product-convolution form equals the gauge-projected
+transfer. On the full link space the kernel of K is strictly positive;
+its simple Perron function is gauge invariant. Its norm lambda is
+therefore the physical Perron eigenvalue.
+
+One has lambda>=exp(-C_0 V). Indeed test the normalized indicator of
+the product of radius b^(-1/2) identity balls on all 3V links. Every
+magnetic price there is O(1/b), the relative temporal angle between
+two such links is <=2/sqrt(b), and their normalized kinetic density
+is >=c b^(3/2) on each edge. Haar ball volume is >=c b^(-3/2).
+The two integrations and squared indicator normalization leave one
+ball volume per edge, canceling the kinetic factor. This full-space
+Rayleigh lower bound applies to lambda by the preceding observation.
+
+Put L=K/lambda. By equality of the norms of T*T and TT* and the exact
+cancellation of w, on the physical Hilbert space
+
+   ||L^(1/2) exp(bS) L^(1/2)|| = ||exp(bS/2)L exp(bS/2)|| = 1/lambda.
+
+Inverting L^(1/2) on P_E costs at most exp(e/2). It follows that
+
+                 ||1_(R^c) P_E||^2 <= exp[e-(A-C_0)V].             (3)
+
+This also follows, with a smaller positive multiple of A, on the
+aligned geometries of LocalWilsonActionDefectsAndTheTransferEnergy.txt:
+the instantaneous bound immediately following (23) is
+||1_(S_D>=u)P_E||^2<=exp(e-alpha b u+C_d side(D)^3), with S_D the
+spatial cut price. Cover the torus by a fixed number J of embedded
+boxes of side comparable to N so every spatial face is included.
+The event R^c implies at least one box price exceeds AV/(bJ).
+Sum their squared-probability estimates and take A large. This use
+of (23) is the single-cut corollary, distinct from its several-tick
+history event. The direct argument for (3) removes the alignment
+assumption in (1).
+
+2. Product Haar size of the same event
+
+Let mu denote product Haar. Drop all spatial faces except the 12 and
+13 families based at x_1=0,...,N-2 when upper bounding E_mu exp(-b S).
+Condition on every direction-1 link. Each direction-2 or direction-3
+line of parallel links parameterized by x_1 is then a separate open
+chain of N link variables and N-1 retained faces. Integrating a leaf
+variable of a chain gives z_b=int exp[-b(1-Re u)]du<=C b^(-3/2);
+the last unweighted link integrates to one. There are exactly 2N^2
+chains. Exponential Markov therefore gives
+
+              mu(R)<=exp(AV) (C b^(-3/2))^(2V-2N^2).              (4)
+
+3. The physical Haar harmonic projector
+
+Let H_T be the product-Haar orthogonal projector onto the intersection
+of the gauge-invariant subspace and D<=T. With normalized link Haar,
+the single-link central heat kernel k_s has supremum k_s(1), and
+k_s(1)=sum_(l>=0) (l+1)^2 exp[-s l(l+2)]<=C s^(-3/2) for 0<s<=1.
+The gauge projector commutes with D. The diagonal kernel of the
+gauge-projected product heat at x is consequently
+
+   int prod_(uv) k_s(x_uv^(-1) g_u x_uv g_v^(-1)) prod_v dg_v .
+
+These factors are nonnegative. Bound the 3V-(V-1)=2V+1 factors off
+a fixed spanning tree by k_s(1). On the remaining tree successive
+Haar integrations at leaves each give one, and the final root gauge
+has mass one. The heat diagonal is <=k_s(1)^(2V+1) even at exceptional
+orbits with a stabilizer. The spectral expansion bounds the diagonal
+of H_T by exp(sT) times that heat diagonal. Cauchy-Schwarz for the
+orthogonal-projector kernel gives everywhere
+
+                |H_T(x,y)| <= exp(sT) k_s(1)^(2V+1).               (5)
+
+Set T=c bV and s=1/(cb), with c fixed small and then b large.
+Combining (4) and (5) gives
+
+   log[mu(R) sup|H_T(x,y)|]
+        <= (C_A+3 log c)V + O(N^2 log b+log b).
+
+Choose c>0 sufficiently small after A. The remainder is o(V) by the
+stated matching assumption. Now take F=G 1_R-H_T(G 1_R). Its entire
+gauge-invariant Haar spectrum is above T. Equations (4)-(5) show the
+subtraction has supremum <=exp(-c'V)||G||_infty. Equation (3) bounds
+the discarded G 1_(R^c) in the true physical operator norm, giving
+(1). This construction commutes with the symmetries preserving S
+and D, including spatial translations, cubic rotations and center
+flips. In particular one may take G=1: bounded functions supported
+wholly above c bV reproduce the vacuum on every fixed low band.
+
+For an exactly vacuum-centered G, subtract from its F the product of
+the actual Wilson expectation of F and the F constructed for G=1,
+divided by the latter's Wilson expectation. That denominator tends
+to one and the numerator is O(exp(-c'V))||G||_infty by (1) on the
+ground state. This preserves high support and gives exact centering.
+
+For a class of true positive-time preparations the relative error can
+be bounded explicitly. Let G be real, centered, nonzero, and have
+fixed per-link spin bound s_* on at most M links. Set
+C_G(d)=<G Omega,L^d G Omega> for the stationary Wilson vacuum.
+Equations (8)-(9) of PositiveHeatCostAndRareSheetHistoriesForWilsonLoops.txt
+give C_G(d)/||G||_infty^2>=exp[-C_(s_*) M(d+1)log(2+b)].
+For its exactly centered high-pass surrogate F, (1) on the vacuum
+and contractivity give |C_F(d)-C_G(d)|<=C exp(-c'V)||G||_infty^2
+at every d. Thus for M(d+1)log(2+b)=o(V),
+
+               |C_F(d)/C_G(d)-1| <= exp[-c'V+o(V)].                (5a)
+
+This covers bounded-spin physical Wilson contours on O(N) links at
+separations d=O(N) on the matched trajectory. Two such positive
+reference times also give the same relative accuracy for their heat
+ratio. The surrogate may depend on G and the regulator and may use
+the whole cut.
+
+The same conclusion holds at the actual thermal circumference T>=2
+when T>=c_0 log(2+b). Take Z_n=Tr_phys K^n. Cyclicity, the magnetic
+cancellation, and 0<=C^2<=C give
+
+   Tr_phys[exp(bS)K^T]=Tr_phys[K^(T-2) w C^2 w]<=Z_(T-1).
+
+Trace log-convexity gives Z_(T-1)/Z_T<=(Z_1/Z_T)^(1/(T-1)).
+Here Z_T>=lambda^T>=exp(-C VT) and Z_1<=Tr_all C=z_b^(-3V),
+since w^2<=1 and the normalized single-link kinetic diagonal is
+1/z_b<=C b^(3/2). Thus the thermal expectation of exp(bS) is at
+most exp(C_(c_0)V). Increasing A once, the same R has thermal
+complement probability <=exp(-cV), uniformly over these periods.
+Use this cut law to recenter G and its high-pass F via the surrogate
+for 1. Cauchy-Schwarz on the positive circle measure, applied at
+each marked cut, changes the two-point function by at most
+C exp(-c'V)||G||_infty^2. The finite-circle versions of (8)-(9)
+in the cited heat-cost note give (5a) with d replaced in its
+condition by min(d,T-d). In particular the upper and lower estimates
+refer to the same physical circumference T=N. The choice of A may
+depend on the fixed lower bound c_0 for T/log(2+b).
+
+4. Upper bound for arbitrary bounded superpositions at larger cutoff
+
+Use the joint spin bound (1) of the weak-electric-rotations note.
+For distinct edges J with no common magnetic face, the probability
+in ANY normalized physical band wavefunction of prescribed labels is
+at most exp(2e) prod_(i in J) A_(l_i), where
+
+ A_l=C(l+1)^2 b^(-3/2) exp[-k min((l+1)^2/b,l+1)]
+
+for fixed C,k>0. All probabilities in this paragraph refer to quantum
+electric label measurements, not conditional classical link draws.
+Partition the spatial edges into a fixed number of noncofacial colors.
+Set W=sqrt(bV)>=b. The chance of any l>W is <=exp[2e-c_1 W] times a
+polynomial in V,b,W by summing the one-edge tails. The polynomial
+is absorbed into the exponent on the stated trajectory.
+
+For l<=W put y_l=exp(delta D_l/W)-1, and put y_l=0 for l>W. Choose
+delta small so delta D_l/W is at most half the damping exponent in
+A_l on its nonzero range. The inequality exp(u)-1<=u exp(u) and
+the sum of D_l against the remaining half-damped envelope give
+sum_l A_l y_l<=C b/W. The latter sum uses a Gaussian tail up to
+l+1=b and an exponential tail thereafter. On one color with m
+edges expand prod(1+y_l) into subsets. For each nonempty subset
+use the joint bound once, yielding
+
+     E_psi prod_(i in color)(1+y_(l_i)) <= exp(2e+C m b/W).
+
+If D>B bV and all labels are <=W, some color carries at least B bV
+divided by the fixed number of colors. Exponential Markov and the
+last display give, for sufficiently large fixed B,
+
+                ||1_(D>B bV) P_E||^2 <= C exp(2e-c_2 sqrt(bV)).    (6)
+
+Truncate two physical unit band wavefunctions to D<=B bV in Haar.
+The product of the conjugate of one truncated wavefunction with the
+other has total Casimir <=4B bV. Indeed SU(2) tensor products have
+highest degree at most l+m on a link, and
+sqrt(D_(l+m))<=sqrt(D_l)+sqrt(D_m). Sum over links by the Euclidean
+triangle inequality. The truncated functions are finite harmonic
+sums. Their matrix element against a multiplier supported strictly
+above 4B bV vanishes by Haar orthogonality. In the original matrix
+element the two truncation errors cost at most twice the square root
+of (6) times ||F||_infty, proving (2) with adjusted constants.
+
+The scale comparison explains why suppression of each individual
+shell starting above order b sqrt(V) cannot be summed without a
+coefficient or rank estimate. The magnetic event and its complement
+are sampled with very different weights by physical and Haar measures.
+Neither (1) nor (2) gives decay of a centered, normalized Wilson
+correlator at positive physical time.

@@ -1,0 +1,240 @@
+GLOBAL CONDITIONAL-MINIMUM REGRET FOR THE ORIGINAL 720-LINK BUFFER
+2026-11-17. Analytical proof, not a Lean certificate.
+
+STATUS
+The continuum Yang--Mills mass gap remains UNPROVED. This note closes
+the all-configuration conditional-regret problem for the FIXED original
+5 x 4 x 3 x 4 buffer with identity spatial collar and identity temporal
+walls/transports. It includes genuinely noncentral and noncommuting
+configurations. No restriction to a union of center tubes is required.
+
+The exact min-plus reduction and both legal reset comparisons were
+independently checked by the parent, collective_wilson, replica_sdpi,
+and irreducible_cluster before this note was written. This is analytical
+review, not kernel verification. Existing Lean files and verification
+reports have not been changed.
+
+1. STATEMENT WITH THE ORIGINAL ACTION AND BLOCKS
+
+Use the inventory in SwarmCurvedFringeAnalysis.txt, section 2. The
+720 free variables are all three outgoing spatial links at roots
+(x,y,z) in {0,...,4} x {0,...,3} x {0,...,2}, at times 1,...,4.
+All other links touching an action word, including temporal transport
+links and both temporal walls, are the identity. Every touching original
+plaquette is retained. Write a(q)=1-Re(q),
+
+ A_total(U)=sum_(720 free links e) a(U_e),
+ tau=(3-sqrt(5))/2.
+
+The two legal update blocks are A=columns 0,...,3 and B=columns 1,...,4.
+Let E0,E4 be the exclusive 144-link fringes. Define the TRUE regret
+
+ G(U)=2S(U)-min_(U_A)S(U_A,U_E4)-min_(U_B)S(U_E0,U_B).
+
+Then, for EVERY U in SU(2)^720,
+
+ G(U)>=[tau^2/(2(tau+1))] A_total(U)
+      =[1/2-sqrt(5)/5] A_total(U)
+      >=A_total(U)/20.                                  (1)
+
+The last inequality is strict when A_total>0. In particular G(U)=0
+if and only if every free link is I. Both conditional minima are global
+minima on their entire legal blocks; no stationarity, one-link test,
+Hessian criterion, or enumeration is substituted for them.
+
+2. EXACT COLUMN ACTION AND ITS MIN-PLUS TRANSFER
+
+At column x write s_x for its 96 transverse links (orientations 2,3)
+and l_x for its 48 longitudinal links. Let V(s) contain transverse
+(2,3) plaquettes and all temporal bonds of s, T(l) all temporal bonds
+of l, and C(l;s,t) all 31 cross-column faces per time. These include
+the lower boundary bases with identity letters. Put sigma(s)=sum a(s).
+The exact full action is
+
+ S=sum_(x=0)^4[V(s_x)+T(l_x)]+sigma(s_0)
+        +sum_(x=0)^3 C(l_x;s_x,s_(x+1))+C(l_4;s_4,I).     (2)
+
+There are 19 transverse faces per column per time, 31 cross-column
+faces per interface per time, and 24 free transverse letters per
+column per time. Thus no lower face or outgoing fringe link is lost.
+At identity longitudinal connector,
+
+ C(I;s,I)=C(I;I,s)=sigma(s).                             (3)
+
+The global temporal Dirichlet chord inequality is
+
+ V(s)>=tau sigma(s),       T(l)>=tau sum a(l).           (4)
+
+It is just the four-site real-vector Dirichlet inequality applied to
+quaternions U-I, with I at both endpoints; spatial prices are nonnegative.
+
+Define the continuous symmetric nonnegative min-plus kernel
+
+ k(s,t)=min_l [V(s)/2+T(l)+C(l;s,t)+V(t)/2],
+ b(s)=V(s)/2+sigma(s),
+ (f otimes g)(s,t)=min_u[f(s,u)+g(u,t)].
+
+For a boundary function use the analogous minimum over its one input.
+All minima exist by compactness. Symmetry of k follows from l->l^(-1),
+cyclicity of the real trace, and symmetry of T. Let k_m be its m-fold
+min-plus power. Equations (3)-(4) give
+
+ k(I,I)=b(I)=0,   b(s)>=k(s,I),
+ k(s,t)>=tau[sigma(s)+sigma(t)]/2.                      (5)
+
+Padding a path ending at I by further I vertices costs zero. Hence
+
+ k_(m+r)(s,I)<=k_m(s,I),  m>=1, r>=0.                  (6)
+
+3. THE REDUCED TWO-PORT REGRET IS GLOBALLY COERCIVE
+
+Retain z=s_1 and t=s_4 and minimize all other original variables. Set
+
+ f=k otimes b,  g(t)=k(t,I),
+ h(z)=k_4(z,I), j(t)=(k_4 otimes b)(t).
+
+The reduced joint action and its two marginal minima are EXACTLY
+
+ F(z,t)=f(z)+k_3(z,t)+g(t),
+ min_t F(z,t)=f(z)+h(z),
+ min_z F(z,t)=g(t)+j(t).                                (7)
+
+The asymmetry b versus g remains present. It is handled by inequalities,
+not by replacing the left endpoint with an integrated right endpoint.
+From b>=g and padding,
+
+ h=k_4(.,I)<=k_2(.,I)<=k otimes b=f,
+ j=k_4 otimes b<=k_4(.,I)<=k(.,I)=g.                   (8)
+
+The first inequality for j uses the legal competitor at its final
+argument I and b(I)=0. Therefore the reduced regret satisfies
+
+ G_red(z,t)=2F(z,t)-min_t'F(z,t')-min_z'F(z',t)
+           =2k_3(z,t)+f(z)+g(t)-h(z)-j(t)
+           >=2k_3(z,t)>=tau[sigma(z)+sigma(t)].          (9)
+
+This is finite minimum algebra on the original action. No beta limit,
+partition-function asymptotic, or presumed spectral gap is involved.
+
+4. LIFT THE REDUCED REGRET TO THE TRUE OVERLAPPING BLOCKS
+
+Split the original variables as X=E0, z=s1, O=all intervening variables,
+t=s4, q=l4. Distribute the half-potentials according to (2) to write
+
+ S=L(X;z)+M(z;O;t)+R(t;q).
+
+Let ell=min_X L, m=min_O M, r=min_q R, so F=ell+m+r. At the current
+configuration set e_L=L-ell>=0, e_M=M-m>=0, e_R=R-r>=0.
+
+Updating A optimizes X,z,O and keeps t,q fixed. Thus, exactly,
+
+ D_A:=S-min_A S=F(z,t)-min_z'F(z',t)+e_L+e_M.
+
+For block B, HOLDING the current z fixed and optimizing O,t,q is a
+legal restricted competitor. Consequently
+
+ D_B:=S-min_B S>=F(z,t)-min_t'F(z,t')+e_M+e_R.
+
+Adding gives
+
+ G=D_A+D_B>=G_red(z,t)+e_L+2e_M+e_R
+                        >=tau sigma(t).                (10)
+
+This direction of comparison is essential: a legal restricted B update
+gives a lower bound on D_B, because the unrestricted minimum is smaller.
+
+5. TWO ADDITIONAL LEGAL RESETS PAY EVERY OTHER LINK
+
+Write A_A=sum_(links in block A) a(U_e), A_l=sum_(links in l4)a(U_e),
+and A_t=sigma(s4). Thus A_total=A_A+A_l+A_t.
+
+First reset every link in block A to I. All its temporal and internal
+spatial prices vanish. The only newly exposed cross-interface price is
+C(I;I,t)=sigma(t); the E4-only terms cancel unchanged. Nonnegativity
+of the removed spatial prices and (4) imply
+
+                         D_A>=tau A_A-A_t.              (11)
+
+Second reset ONLY l4 to I, a legal subset of block B. Its action changes
+from T(l4)+C(l4;t,I) to C(I;t,I)=sigma(t). Thus
+
+                         D_B>=tau A_l-A_t.              (12)
+
+Both identities include lower transverse boundary faces. At a reset
+those faces give zero; the 24 free transverse letters per time give
+exactly sigma(t), not an extra boundary multiplicity.
+
+Adding (11)-(12) and then using A_t<=G/tau from (10),
+
+ G>=tau A_total-(tau+2)A_t
+   >=tau A_total-[(tau+2)/tau]G.
+
+Rearranging proves (1). The final rational lower bound follows from
+sqrt(5)<9/4, or equivalently 80<81.
+
+6. CONSEQUENCES, INCLUDING THE NORMALIZED FRINGE TAIL
+
+For every a0>0, all configurations with A_total>=a0 obey G>=a0/20.
+Thus the noncenter sector outside any fixed neighborhood of I has a
+strict positive conditional-regret margin in this geometry. This
+includes the exterior of any earlier union of tubes that contains a
+neighborhood of I. It does not assert the same margin for arbitrary
+uncontrolled collars or slabs of growing dimensions.
+
+There is also a direct normalized-kernel consequence. Write x=E0,
+y=E4, o=their full overlap, and
+
+ J_beta(x,y)=int_o exp[-beta S(x,o,y)]do,
+ F_fr(x,y)=min_o S(x,o,y),
+ F_x(x)=min_(o,y)S,  F_y(y)=min_(x,o)S.
+
+Minimizing (1) over o gives
+
+ 2F_fr-F_x-F_y>=c[sigma(x)+sigma(y)],
+ c=1/2-sqrt(5)/5.                                      (13)
+
+The original centered fringe operator has uncentered normalized kernel
+C_beta=J_beta/sqrt(J_x J_y), where J_x,J_y are the actual unnormalized
+marginal integrals. Its partition scalar cancels exactly. Uniform
+Lipschitz continuity of this finite Wilson action and Haar caps of
+radius beta^(-1) around marginal minimizers give, for beta>=1,
+
+ J_x>=C0 beta^(-1728)exp(-beta F_x),
+ J_y>=C0 beta^(-1728)exp(-beta F_y).
+
+Each marginal integrates 576 SU(2) variables, or 1728 real dimensions.
+The numerator is at most exp(-beta F_fr). Hence globally
+
+ C_beta(x,y)<=C1 beta^1728
+             exp[-beta c(sigma(x)+sigma(y))/2].          (14)
+
+Every actual marginal denominator is paid. No ordinary weak-convergence
+claim is used to discard rare sources. This gives a shorter route to
+the global normalized tails established in AsymmetricSpatialBridgeReduction.txt.
+The growing sqrt(log beta) cutoff and relative Laplace proof there then
+yield the same fixed-buffer centered contraction. Polynomial factors
+in (14) must still be included when choosing that cutoff.
+
+7. TEMPORAL THICKNESS AND THE PHYSICAL-SCALE LIMITATION
+
+The same minimum algebra applies when there are n free time slices,
+with both walls I, and with the same five longitudinal columns. Replace
+tau by the exact temporal Dirichlet eigenvalue
+
+ tau_n=2[1-cos(pi/(n+1))].
+
+The transverse dimensions can also be any fixed finite rectangular
+ones with the same complete outgoing-link convention. One obtains
+
+ G_n>=[tau_n^2/(2(tau_n+1))] A_total.                   (15)
+
+For large n this coefficient is asymptotic to pi^4/(2(n+1)^4).
+Thus the explicit estimate degenerates when n grows like a fixed
+physical time divided by the lattice spacing. This is a limitation of
+this estimate, not a counterexample to a physical mass gap. A four-slice
+buffer has physical thickness 4a, which tends to zero in the mesh limit.
+
+The remaining task is to control actual fluctuating collars and the
+propagation/observation estimates at physical scales, with complete
+source norms and the required ordered continuum limits. Equation (1)
+closes a local noncenter obstruction; it does not complete that task.

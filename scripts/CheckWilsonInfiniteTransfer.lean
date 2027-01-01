@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonInfiniteTransfer
+
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.cosine_loss
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.all_losses
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.fiber_price
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.radial_monotone
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.fiber_ratio
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.large_degree_ratio
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.small_degree_factor
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.one_shift
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.zero_shift
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.variance_step
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.variance_bound
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.price_four
+#print axioms UnifiedTheory.Audit.WilsonInfiniteTransfer.spectral_price

@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonInformationReconstruction
+
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.rectangle_family
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.rectangle_price
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.triple_price
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.every_price
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.diagonal_witness
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.approximate_center
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.sharp_radius
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.character_change
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.discriminant_change
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.isogeny_equation
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.one_mode_score
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.one_mode_rank
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.two_mode_rank
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.two_mode_positive
+#print axioms UnifiedTheory.Audit.WilsonInformationReconstruction.real_component_count

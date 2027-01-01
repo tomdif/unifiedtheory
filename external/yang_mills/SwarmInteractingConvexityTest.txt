@@ -1,0 +1,292 @@
+ORIGINAL WILSON NONCONVEXITY INSIDE THE AUGMENTED POSITIVE HARD CHART
+2026-11-16. Analytical counterexample and smaller-region estimate.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. Outcome and exact scope
+Uniform convexity of the spatial Wilson action on the previously
+audited hard chamber is FALSE. The failure occurs in mean-zero,
+transverse fields with max link logarithm<=1/4, augmented linear
+matrix R>=-I/2, and augmented chart matrix M>0.61I. The negative
+direction is physical, horizontal and normal to the moving constant
+coordinates; it is not a gauge direction or a constant-mode omission.
+
+The nonlinear action remainder relative to the central quadratic
+action also fails convexity at arbitrarily small amplitude. At
+sufficiently large beta, even multiplying exp(-beta S) by the exact
+moving-slice Haar factor j does not restore log-concavity on this
+chamber. Thus the previous log-concave geometric tilt theorem cannot
+simply be applied again to this classical interacting action factor.
+
+These facts do NOT disprove log-concavity of the unknown Wilson
+ground-state density, or a physical mass gap. That density is not
+identified with j exp(-beta S). The explicit configurations are
+coherent high-momentum fields with an extensive Gaussian cost.
+Their rarity and the remaining possible comparisons are kept below.
+
+A smaller fixed-chart region does have a uniform relative Hessian
+bound: max_e |A_e|<=1/(64n) implies D^2S(A)>=H0/2 on the hard slice.
+Its reference-probability scale is much smaller than the previously
+proved augmented-chamber window. This does not supply the missing
+actual-vacuum comparison.
+
+2. The mean-zero background and a physical low-momentum direction
+Use the central constant background B=I and an even periodic side n.
+Write z=x_3, epsilon_z=(-1)^z, f_z=cos(2pi z/n). For0<a<=1/4 set
+
+ A_(x,1)=a epsilon_z e1, A_(x,2)=a epsilon_z e2, A_(x,3)=0,
+ V_(x,1)=f_z e1,        V_(x,2)=-f_z e2,       V_(x,3)=0.       (1)
+
+Both fields have zero spatial mean and D0^*A=D0^*V=0: their nonzero
+components vary only in the third coordinate, while their link
+directions are1 and2. Thus both belong to the retained hard slice.
+For U=exp A, every V_e commutes with U_e, so
+                  exp(A+tV)=U exp(tV).                       (2)
+The variation is an exact product-group geodesic.
+
+It is horizontal at every point of this path. Indeed
+ Ad(U_(x,mu))V_(x,mu)=V_(x,mu), while V_(x-mu,mu)=V_(x,mu)
+for mu=1,2; the third component is zero. Hence D_U^*V=0.
+The path therefore projects to a physical quotient geodesic.
+
+It is also orthogonal to the moving constant-coordinate columns.
+At B=I their logarithmic derivative is
+ (b(A)-C(A))Zz+dot A_z, with dot A_z in im D0.
+Here C(A)V=0, b(A)V=V, the exponential differential and its transpose
+fix V link by link, mean(V)=0, and D0^*V=0. Every resulting inner
+product is zero. The script checks this directly by differentiating
+the original quaternion coordinate map, rather than assuming it.
+
+3. Exact original plaquette action and negative Hessian
+The12 plaquette has the SU(2) commutator action
+ 2sin^2((a epsilon_z+t f_z))sin^2((a epsilon_z-t f_z))
+                    =2[sin^2 a-sin^2(t f_z)]^2.
+For the13 and23 plaquettes, the background link difference is
+2a epsilon_z, and the two variation differences have opposite signs.
+Their combined action is
+                       2-2cos(2a)cos(t Delta f_z).
+Thus the exact spatial Wilson Hessian is
+ D^2S(A)[V,V]
+ =n^2 sum_z [2cos(2a)(Delta f_z)^2-8sin^2(a) f_z^2].          (3)
+Since ||V||^2=2n^2 sum_z f_z^2 and
+sum(Delta f)^2=lambda_min sum f^2, lambda_min=4sin^2(pi/n),
+
+ D^2S(A)[V,V]/||V||^2
+             =lambda_min cos(2a)-4sin^2 a.                    (4)
+
+This is the original action, with all plaquette terms retained.
+For any0<a<=1/4 and even n>=4/a it is at most -a^2. For a rational
+certificate, use pi^2<10 and sin a>=a-a^3/6>=(95/96)a. Then
+lambda_min<=4pi^2/n^2<(5/2)a^2, whereas
+4sin^2 a>=(9025/2304)a^2. Their difference is less than -a^2.
+For example a=1/4 and even n>=16 is a fully certified family.
+
+Let S2(A)=<A,H0 A>/2 be the central quadratic spatial action.
+Its Hessian quotient along V is lambda_min. Therefore
+
+ D^2(S-S2)(A)[V,V]/||V||^2
+                   =-(2lambda_min+4)sin^2 a<0                (5)
+
+for every a>0, even before the full action becomes nonconvex.
+In particular, exp[-beta(S-S2)] is not a log-concave perturbation
+of the central Gaussian in any full neighborhood containing these
+points. A small numerical correction to a Hessian is not the same
+as a log-concave tilt.
+
+All plaquette angles in (1) are<=2a. For13/23 the angle is exactly
+2a; for12 it is2arcsin(sin^2a)<=2a. Consequently no lattice-size-
+independent small-plaquette condition can ensure physical hard
+convexity throughout this chart either. The plaquette angles and
+the negative physical Hessian are gauge-invariant facts. This does
+not assert a failure of an appropriately volume-dependent condition.
+
+4. The counterexample lies deep inside the audited augmented chart
+Use the exact augmented matrix from SwarmNonflatQuotientMeasure.txt,
+ M=Vframe^*b(A)Vframe+R(A),
+ R=[-T^*C(A)K, K^*C(A)Zbar; -Zbar^*C(A)K,0].
+The field in (1) has the single nonzero Fourier momentum
+                     k_*=(0,0,n/2).
+The gauge/gauge block couples q only to p=q+k_*. Its symbol is
+
+ -2ia[sin(q1)C(e1)+sin(q2)C(e2)]/sqrt(lambda0(p)lambda0(q)).     (6)
+
+Let u=4[sin^2(q1/2)+sin^2(q2/2)], w=4sin^2(q3/2). Then the
+denominator squared is(u+w)(u+4-w)>=u(u+4), and
+sin^2(q1)+sin^2(q2)<=u. This proves ||R_gg||<=a.
+The zero-denominator case corresponds to an omitted zero gauge
+momentum; its numerator vanishes and no inverse is used.
+
+The gauge/constant block is supported only at p=k_*, where
+lambda0=4 and K has spatial components(I,I,0). It is exactly
+                  B_(k_*)=a[C(e1),C(e2),0],
+whose norm is sqrt2 a. The gauge/gauge block has zero row and column
+on this momentum, since its possible partner is the omitted zero
+momentum. These blocks therefore form orthogonal direct summands.
+It follows exactly that
+
+                 lambda_min R(A)=-sqrt2 a.                    (7)
+
+Using b(A)>=1-a^2/2 on all links gives
+           M(A)>=[1-a^2/2-sqrt2 a]I>0.61I, a<=1/4.             (8)
+In particular max|A_e|<=1/2, R(A)>=-I/2 and M(A)>=3I/8.
+The entire radial path sA has the same margins or better.
+
+The negative variation also remains inside the inner chamber for
+sufficiently small nonzero t. An explicit interval is
+                         |t|<=1/(32n).
+At the center, ||K||<=sqrt3 n/2 and ||R(V)||<=sqrt3 n, while
+max|A+tV|<=a+|t|. Thus R(A+tV)>-I/2 and
+M(A+tV)>=[1-(a+|t|)^2/2-sqrt2a-sqrt3 n|t|]I>3I/8.
+The convexity failure therefore uses neighboring points of the
+audited chamber, not a direction leaving its domain immediately.
+
+5. The exact geometric Haar factor cannot repair this at all beta
+For the positive chamber,
+ j(A)=product_e sinc(|A_e|)^2 det M(A).
+The counterexample direction is parallel to A on every nonzero link.
+Put b_s(u)=u cot u and h(u)=2log(sin u/u), with their values continued
+at0. On |u|<=1/2 the partial-fraction formulas imply
+ |b_s'(u)|<=|u|, -1<=b_s''(u)<=0, -1<=h''(u)<=0.               (9)
+For instance, using pi^2>9 and sums1/(pi m)^2=1/6,
+sum1/(pi m)^4=1/90, differentiation of the cotangent partial
+fractions gives the upper magnitudes
+ |b_s'|/|u| <=(2/3)(36/35)^2<1,
+ |b_s''| <=(2/3)(36/35)^2+(2/45)(36/35)^3<1,
+ |h''| <=(2/3)(36/35)+(1/45)(36/35)^2<1.
+
+Let m=lambda_min M(A)>1/2. The established uniform coefficient
+bound ||R(V)||_HS^2<=32||V||^2, together with (9), gives
+ ||M'||_HS^2 <=(64+4a^2)||V||^2,
+                  -tr M''<=2||V||^2, M''<=0.
+The log-determinant derivative identity then yields
+
+ (-log j)''[V,V]/||V||^2
+       <=1+(64+4a^2)/m^2+2/m <300.                         (10)
+
+This retains the full moving-slice determinant, including all nine
+constant-coordinate columns. It does not replace it by gauge-only FP.
+At a=1/4, even n>=16 and beta>=8192, (4), (10) imply
+ [beta S-log j]''[V,V]/||V||^2 <=300-beta/16<0.               (11)
+Hence the classical density j exp(-beta S) is not log-concave there.
+The same conclusion for the correction tilt j exp[-beta(S-S2)]
+follows from (5). Neither density is assumed to be the physical
+Wilson ground-state law or its conditional hard marginal.
+
+6. Amplitude scaling and rarity must be kept separate
+The relative quadratic Hessian is
+ D^2S(A)[V,V]/<V,H0V>
+             =cos(2a)-4sin^2(a)/lambda_min,
+which tends to minus infinity at fixed a as n increases.
+Thus a uniform positive relative Hessian bound cannot hold on this
+whole good chamber. Taking a=c/sqrt(beta), with beta>=16c^2 and
+even n>=4sqrt(beta)/c, already gives
+                beta D^2S(A)[V,V]/||V||^2<=-c^2.            (12)
+The link amplitude can be of the same order as the reference rms
+amplitude while the configuration remains extremely coherent.
+
+In fact k_* has lambda0=4 and precision omega=2sqrt2. The background
+has ||A||^2=2Na^2. Its Gaussian density relative to the origin is
+exactly
+                    exp[-4sqrt2 beta N a^2].                (13)
+Equation (13) is a POINTWISE density ratio, not the probability of
+a neighborhood or of an arbitrary bad-Hessian event. A related
+event statement is available for the two independent real Fourier
+coordinates used here: the probability that each is at least
+sqrt(N)a is at most exp[-4sqrt2 beta N a^2], by Gaussian tail bounds.
+That event still does not require the remaining modes to resemble
+the counterexample. No assertion that negative Hessians are typical
+in either the Gaussian or interacting vacuum is being made.
+
+7. A controlled smaller convex region
+This section concerns the fixed central hard slice E0 and its linear
+logarithmic coordinates. Let max_e|A_e|<=a and V in E0. The exact
+cubic term of the original Wilson action can be written plaquettewise
+as follows. Let u_1,...,u_4 be the signed edge logarithms in plaquette
+order, dA=sum_r u_r, and B(A)=sum_(r<s)u_r cross u_s. Then
+             S3(A)=sum_plaquettes dA dot B(A).                (14)
+Indeed the only real cubic terms in the quaternion product have
+three different insertions; their sum equals dA dot B(A).
+
+Differentiating twice gives
+ D^2S3(A)[V,V]
+ =2 sum_p [(dA)_p dot B(V)_p+(dV)_p dot B_cross(A,V)_p].       (15)
+Each edge appears in four plaquettes and each of its four local
+entries occurs in three cross products. Consequently
+ ||B_cross(A,V)||_2<=12a||V||_2.
+For the first term, integrate d off A by periodic summation by parts.
+For a plaquette orientation(mu,nu) and ell=mu or nu,
+ ||Delta_ell B(V)||_1
+ <=8[||Delta_ell V_mu||_2^2+||Delta_ell V_nu||_2^2]^(1/2)
+     [||V_mu||_2^2+||V_nu||_2^2]^(1/2).
+Summing the six orientation/derivative choices and Cauchy--Schwarz
+costs at most16sqrt2 ||grad V||_2||V||_2. Hence, using the hard
+Hodge identity ||dV||=||grad V||,
+         |D^2S3(A)[V,V]|<=72a||dV|| ||V||.                  (16)
+
+The remaining Hessian has an exact fourth-derivative remainder.
+The ordered-integral formula for derivatives of a unitary exponential
+gives ||D^m exp(X)[h_1,...,h_m]||<=product_j|h_j|.
+For a four-link plaquette its fourth derivative in directions A,A,V,V
+is thus at most
+ (sum_r|A_r|)^2(sum_r|V_r|)^2<=64a^2 sum_r|V_r|^2.
+Summing plaquettes and integrating the Hessian Taylor remainder
+with weight1-s gives
+ |D^2S(A)[V,V]-<V,H0V>-D^2S3(A)[V,V]|
+                            <=128a^2||V||^2.                 (17)
+This is a bounded exact remainder, not a truncated small-field claim.
+
+Since ||V||<=lambda_min^(-1/2)||dV|| on E0, (16)--(17) prove
+ D^2S(A)[V,V]
+ >=[1-72a/sqrt(lambda_min)-128a^2/lambda_min]<V,H0V>.           (18)
+For a<=sqrt(lambda_min)/256 the bracket exceeds1/2.
+In particular, lambda_min>=16/n^2 gives the simple sufficient region
+
+                    max_e|A_e|<=1/(64n).                    (19)
+
+This convex link-ball section also lies uniformly inside the audited
+chart: ||R(A)||<=sqrt3 n a and M>=1-a^2/2-sqrt3 n a>0.97I.
+The result is fixed-chart convexity. Its gauge saturation is an
+invariant set of orbits admitting such a representative; no global
+chart injectivity, quotient convexity, or physical law comparison on
+that saturation is asserted. Pointwise small plaquette curvature
+alone does not imply (19), as section3 already demonstrates.
+
+8. The smaller region does not have the previous probability window
+Under the central transverse Gaussian gamma_beta, each one-color
+link variance is at most13/(24beta). A Gaussian moment bound and
+union bound therefore give
+ P_gamma(max_e|A_e|>1/(64n))
+       <=min{1,6sqrt2 n^3 exp[-3beta/(26624n^2)]}.             (20)
+The geometric tilted reference inherits this upper tail bound from
+its already proved convex-expectation domination. The sufficient
+high-probability scale in (20) is beta/n^2 much larger than log n,
+not the previous chamber scale log n=O(sqrt(beta)).
+
+For the unweighted Gaussian one can also show this is a real scale
+restriction, not merely an ineffective union bound. By symmetry its
+one-color link variance is
+ c_n/beta, c_n=(2/(3N))sum_(k!=0)1/[2sqrt(lambda0+lambda0^2/4)].
+Since lambda0<=12 and N>=8, c_n>=7/(96sqrt3)>1/24.
+The probability of (19) is at most that of a single scalar component
+lying in its interval, so
+ P_gamma((19))<=min{1,sqrt(48beta/pi)/(64n)}.                  (21)
+It tends to zero whenever n/sqrt(beta) tends to infinity.
+This lower-variance argument has not been transferred to the
+geometrically tilted or actual interacting law.
+
+Although (18) yields classical Gaussian comparison on its restricted
+domain, its quadratic stiffness is proportional to lambda0. The
+one-time Mehler vacuum precision is proportional to sqrt(lambda0)
+at low momentum. These are distinct laws. Neither the small-region
+classical comparison nor failure of larger-region classical
+convexity settles the physical excitation resolvent or vacuum law.
+
+9. Verification
+ python3 scripts/probe_yang_mills_swarm_interacting_convexity.py
+The31 high-level cases check original quaternion Wilson Hessians
+through n64, exact dense augmented-chart matrices, original moving-
+constant normality, geometric-density second derivatives, Fourier
+chart bounds, cubic Wilson derivatives and controlled remainders,
+and the explicitly stated scaling formulas.
+Finite checks verify implementation. The counterexample and all-size
+estimates are analytical. No physical mass gap or impossibility of a
+mass-gap proof has been established by these results.

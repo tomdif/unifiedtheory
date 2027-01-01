@@ -1,0 +1,552 @@
+{
+  "schema_version": 3,
+  "status": "axis_frame_weighted_connector_and_all_tag_checks_passed",
+  "script_sha256": "83c285239ab64ad81c365e9edcf8e22ec6f4218c72fc4863b3e085db78fa738e",
+  "numpy_version": "1.26.4",
+  "lean_verified": false,
+  "mass_gap_proved": false,
+  "actual_refined_loop_moment_refuted": false,
+  "actual_connector_dispersion_refuted": false,
+  "weighted_frame_moment_refuted": false,
+  "original_tag_mean_unweighted_fourth_bound_refuted_analytically": true,
+  "independently_enumerated_root_order_origin_cases": 42,
+  "field": "U_0(x)=rotation(pi/R) on the transverse-zero periodic axis, all other links identity",
+  "actual_frame": "Axial tag rooted at patch center, axes ordered (1,2,3,0). Its normalized frame is rotation(pi*x_0/R) on the axis and identity elsewhere. The center normalization is identity.",
+  "branch": "The identity-order route witness has chord 2, so usesMin fails for frame_cut<=2. The chosen axial tag has axialCost/((2R+1)*facesum)<=1/2, so it is eligible for axial_factor>=1/2, including the upstream viable construction's factor 16. Consequently its original frameMass is positive on this fallback branch.",
+  "analytic_obstruction": "For R>=2, total unweighted framed-link fourth sum is exactly Q=72R+96 (each transverse direction 24R+32). The fine torus action is exactly E=6*f*(1-cos(pi/R)). With 100*(R+1)<=f<=200R, 1200/R<=E<=600*pi^2/R, and Q/E^2>=R^3/(5000*pi^4). Thus no constant independent of allowed patches can bound this Q by C*E^2 (or C*E), even on eligible original fallback frames. This counting/trigonometric argument is not yet Lean verified.",
+  "eligibility_argument": "There are six transverse framed edges per axis coordinate, each chord<=2, giving axialCost<=12(2R+1). Exactly 12R internal plaquettes have chord(rotation(pi/R))>=2/R, so facesum>=24. Their ratio is therefore <=1/2.",
+  "weighted_connector_formula": "Use the same center-rooted axis-last tag at each endpoint. Write p(k) for one roll coordinate, a=p(0)^3, b=p(0)^2*p(L), theta=pi/R, and delta=1-phi(theta)^J. The longitudinal connector mean is 1+a*(exp(i*theta*L)-1), so D_parallel=2*a*(1-a)*(1-cos(theta*L)). Each transverse mean is 1-(a+b)*delta, so D_perp=2*(a+b)*delta-((a+b)*delta)^2. The source framed-link gradient in one transverse direction is F=2*(p(0)+p(1))*p(0)^2*delta. These formulas retain the actual roll weights and the translated target frame.",
+  "weighted_analytic_bounds": "The sampling peak proof gives p(k)<=3/(L*sqrt(J)); 1-phi(theta)^J<=theta^2*J*(L^2-1)/24. Consequently D_parallel<=27*pi^2/(L^3*J^(3/2)*(J+3)^2), and D_perp,F<=9*pi^2*(L^2-1)/(2*L^5*sqrt(J)*(J+3)^2). Using E>=1200/R further gives D_perp^2/E^2<=9*pi^4*(L^2-1)^2/(640000*L^8*J*(J+3)^2), tending to zero while Q/E^2 diverges. The formulas and inequalities are analytic, not Lean verified.",
+  "weighted_endpoint_scope": "For a transverse target displaced by L, the axis lies at local transverse coordinate -L, still strictly inside the patch. The same framed-link cost and face counts prove its center-rooted axis-last tag eligible. A length-R identity-order route along that shifted axis witnesses fallback. A longitudinal target has the same local field as the source. This verifies the specified endpoint tags, not every frame tag or an average over the original tag law.",
+  "all_tag_counting": "Let d=2R+1, B=2R*chord(rotation(pi/R)), and k be the number of transverse axes preceding axis zero in the route. If any of the 3-k later root coordinates misses the physical axis, the axial frame is identity and its cost is B. Otherwise, with longitudinal root a, its cost is (d^(3-k)-1)*B+2*k*d^(3-k)*C(a), where C(a)=2*cot(pi/(4R))+chord(pi*(R-a)/R). Its fourth sum is (d^(3-k)-1)*2R*chord(pi/R)^4+2*k*d^(3-k)*(12R+chord(pi*(R-a)/R)^4). The global center normalization leaves these chords unchanged. Six orders have each k; earlier root coordinates are free. The shifted endpoint patches have the same counts.",
+  "all_tag_analytic_classification": "For axial_factor=16 and R>=97, only identity axial frames and axis-last active frames are eligible. Indeed B<=2*pi<8, C(a)>=2R by pairing antipodal points, while eligibility requires cost<=96*d*B. For k=0, d^3-1>96d; for k=1 at R>=21, 4R*d^2>768d; for k=2 at R>=97, 8R*d>768d. Axis-last tags all satisfy eligibility. The eligible count is then 6*(4*d^4-d^3-d^2-d). This is an analytic argument, not Lean verified.",
+  "original_tag_mean_obstruction": "All 6*d^4 axis-last tags are eligible, among at most 24*d^4 total tags. Each has unweighted fourth sum at least 72R. Thus the original normalized fallback tag law has mean Q>=18R, independently of how many other tags are eligible. Its mean Q/E^2 diverges. This refutes the unweighted tag-mean surrogate on this deterministic family, not a Wilson/evolved-law bound on actual weighted connectors.",
+  "all_tag_weighted_bound": "For axial_factor=16, frame_cut<=2, and R>=97, every eligible endpoint frame is constant off its translated physical axis. On an origin plaquette in the (0,j) plane with j transverse, each actual connector is constant off the union of its endpoint axis sampling sets. Their mass is at most q=p(0)^3+p(0)^2*p(L)<=54/(L^3*J^(3/2)). Every eligible tag pair satisfies D<=4q<=216/(L^3*J^(3/2)); hence D^2/E^2<=81*(J+3)^2/(2500*L^4*J^3), tending to zero. The anchors are pure vertex-gauge factors, so have trivial plaquette product. If 2q<predictor_cut, every bond predictor takes the best branch, its distance from its anchor is <=4q, and the actual predicted plaquette chord squared is <=256q^2 for every bond tag. Without that cutoff condition the exceptional-sample bound gives (256+64/predictor_cut^2)*q^2. These are analytic consequences for this family, not yet Lean-verified axis-family theorems or estimates under a fluctuating input law.",
+  "limitation": "This refutes both the pointwise and original-tag-mean unweighted fourth-power surrogate on the deterministic axis family. The actual weighted connector dispersions instead decay uniformly over all eligible tags at sufficiently large radius. No bound on a fluctuating Wilson/evolved input law, specified selected history, or mass gap is inferred. The axis-family geometry and counting remain analytic, even when a generic exceptional-sample inequality is separately Lean checked.",
+  "cases": [
+    {
+      "block_length": 3,
+      "averaging_depth": 4,
+      "radius": 21,
+      "fine_period": 2202,
+      "kernel_axial_factor": 16,
+      "route_witness_chord": 2.0,
+      "fallback_when_frame_cut_at_most": 2.0,
+      "axial_cost": 332.70675167102956,
+      "facesum": 37.66396716755782,
+      "eligibility_ratio": 0.20543152779178203,
+      "unweighted_frame_fourth_sum": 1608.0,
+      "single_direction_frame_fourth_sum": 536,
+      "wilson_action": 147.56712391360165,
+      "fourth_over_action_squared": 0.07384257257419245,
+      "weighted_connectors": {
+        "roll_mass_at_zero": 0.23456790123456783,
+        "roll_mass_at_block_length": 0.04938271604938269,
+        "characteristic_defect": 0.029453443866934926,
+        "longitudinal_connector_dispersion": 0.002523282139319753,
+        "transverse_connector_dispersion": 0.0009201235018865967,
+        "source_frame_gradient_per_transverse_direction": 0.001400510172375569,
+        "longitudinal_analytic_upper": 0.02517756224767693,
+        "transverse_analytic_upper": 0.014920036887512257,
+        "transverse_squared_action_ratio_analytic_upper": 6.817354709694746e-08,
+        "transverse_dispersion_squared_over_action_squared": 3.887881517140583e-11
+      },
+      "all_tags": {
+        "classification": [
+          {
+            "axis_zero_position": 0,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 20512548
+          },
+          {
+            "axis_zero_position": 1,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 20501712
+          },
+          {
+            "axis_zero_position": 2,
+            "eligible_active_longitudinal_roots": 43,
+            "eligible_active_tags": 477042,
+            "eligible_identity_frame_tags": 20035764
+          },
+          {
+            "axis_zero_position": 3,
+            "eligible_active_longitudinal_roots": 43,
+            "eligible_active_tags": 20512806,
+            "eligible_identity_frame_tags": 0
+          }
+        ],
+        "eligible_tag_count": 82039872,
+        "axis_last_tag_probability": 0.2500345929354936,
+        "original_tag_mean_unweighted_fourth": 644.761078637191,
+        "original_tag_mean_fourth_over_action_squared": 0.029608716879528218,
+        "all_eligible_sparse_classification_applies": false
+      }
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 16,
+      "radius": 57,
+      "fine_period": 5802,
+      "kernel_axial_factor": 16,
+      "route_witness_chord": 2.0,
+      "fallback_when_frame_cut_at_most": 2.0,
+      "axial_cost": 882.8407322406376,
+      "facesum": 37.69434035964561,
+      "eligibility_ratio": 0.203661235593498,
+      "unweighted_frame_fourth_sum": 4199.999999999999,
+      "single_direction_frame_fourth_sum": 1400,
+      "wilson_action": 52.86144992339556,
+      "fourth_over_action_squared": 1.5030421099901907,
+      "weighted_connectors": {
+        "roll_mass_at_zero": 0.12072062352902539,
+        "roll_mass_at_block_length": 0.08051344956100129,
+        "characteristic_defect": 0.016074761504030092,
+        "longitudinal_connector_dispersion": 4.7905186871772996e-05,
+        "transverse_connector_dispersion": 9.428199301173529e-05,
+        "source_frame_gradient_per_transverse_direction": 0.0001106465971926565,
+        "longitudinal_analytic_upper": 0.00042718163093357676,
+        "transverse_analytic_upper": 0.0010125786807314414,
+        "transverse_squared_action_ratio_analytic_upper": 2.313368287915807e-09,
+        "transverse_dispersion_squared_over_action_squared": 3.1811149789728524e-12
+      },
+      "all_tags": {
+        "classification": [
+          {
+            "axis_zero_position": 0,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 1049403060
+          },
+          {
+            "axis_zero_position": 1,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 1049324400
+          },
+          {
+            "axis_zero_position": 2,
+            "eligible_active_longitudinal_roots": 115,
+            "eligible_active_tags": 9125250,
+            "eligible_identity_frame_tags": 1040278500
+          },
+          {
+            "axis_zero_position": 3,
+            "eligible_active_longitudinal_roots": 115,
+            "eligible_active_tags": 1049403750,
+            "eligible_identity_frame_tags": 0
+          }
+        ],
+        "eligible_tag_count": 4197534960,
+        "axis_last_tag_probability": 0.25000476708358377,
+        "original_tag_mean_unweighted_fourth": 1724.9035024766818,
+        "original_tag_mean_fourth_over_action_squared": 0.6172863333076244,
+        "all_eligible_sparse_classification_applies": false
+      }
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 64,
+      "radius": 201,
+      "fine_period": 20202,
+      "kernel_axial_factor": 16,
+      "route_witness_chord": 2.0,
+      "fallback_when_frame_cut_at_most": 2.0,
+      "axial_cost": 3083.038152071106,
+      "facesum": 37.69872811269958,
+      "eligibility_ratio": 0.20293042027201458,
+      "unweighted_frame_fourth_sum": 14568.0,
+      "single_direction_frame_fourth_sum": 4856,
+      "wilson_action": 14.805204509567927,
+      "fourth_over_action_squared": 66.46164879137332,
+      "weighted_connectors": {
+        "roll_mass_at_zero": 0.06089641541266011,
+        "roll_mass_at_block_length": 0.054865903991536596,
+        "characteristic_defect": 0.005198092307745736,
+        "longitudinal_connector_dispersion": 4.96303878495753e-07,
+        "transverse_connector_dispersion": 4.4629721489791375e-06,
+        "source_frame_gradient_per_transverse_direction": 4.668434688119211e-06,
+        "longitudinal_analytic_upper": 4.2941793486027295e-06,
+        "transverse_analytic_upper": 4.071518197193699e-05,
+        "transverse_squared_action_ratio_analytic_upper": 4.650957629414159e-11,
+        "transverse_dispersion_squared_over_action_squared": 9.08697915142408e-14
+      },
+      "all_tags": {
+        "classification": [
+          {
+            "axis_zero_position": 0,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 158260097268
+          },
+          {
+            "axis_zero_position": 1,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 158259125232
+          },
+          {
+            "axis_zero_position": 2,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 157867394724
+          },
+          {
+            "axis_zero_position": 3,
+            "eligible_active_longitudinal_roots": 403,
+            "eligible_active_tags": 158260099686,
+            "eligible_identity_frame_tags": 0
+          }
+        ],
+        "eligible_tag_count": 632646716910,
+        "axis_last_tag_probability": 0.25015556938156686,
+        "original_tag_mean_unweighted_fourth": 3629.2346721730455,
+        "original_tag_mean_fourth_over_action_squared": 16.557174640543646,
+        "all_eligible_sparse_classification_applies": true,
+        "exceptional_sampling_mass_upper": 0.0004292899071713307,
+        "all_eligible_connector_dispersion_upper": 0.0017171596286853228,
+        "all_eligible_dispersion_analytic_upper": 0.015625,
+        "all_eligible_squared_dispersion_action_ratio_upper": 6.84967041015625e-06,
+        "all_eligible_best_cost_upper": 0.0008585798143426614,
+        "all_eligible_best_prediction_loop_chord_squared_upper": 4.717819504618745e-05
+      }
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 256,
+      "radius": 777,
+      "fine_period": 77802,
+      "kernel_axial_factor": 16,
+      "route_witness_chord": 2.0,
+      "fallback_when_frame_cut_at_most": 2.0,
+      "axial_cost": 11883.681471876593,
+      "facesum": 37.69908616411366,
+      "eligibility_ratio": 0.2027168206517797,
+      "unweighted_frame_fourth_sum": 56040.0,
+      "single_direction_frame_fourth_sum": 18680,
+      "wilson_action": 3.815655280080001,
+      "fourth_over_action_squared": 3849.1059219872127,
+      "weighted_connectors": {
+        "roll_mass_at_zero": 0.030515291486117653,
+        "roll_mass_at_block_length": 0.029723476595111653,
+        "characteristic_defect": 0.0013940364289262356,
+        "longitudinal_connector_dispersion": 4.180566343690272e-09,
+        "transverse_connector_dispersion": 1.563922503339138e-07,
+        "source_frame_gradient_per_transverse_direction": 1.5821688557716333e-07,
+        "longitudinal_analytic_upper": 3.5920325978812276e-08,
+        "transverse_analytic_upper": 1.3623116223075472e-06,
+        "transverse_squared_action_ratio_analytic_upper": 7.780947212489438e-13,
+        "transverse_dispersion_squared_over_action_squared": 1.6799338976466023e-15
+      },
+      "all_tags": {
+        "classification": [
+          {
+            "axis_zero_position": 0,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 35081069394420
+          },
+          {
+            "axis_zero_position": 1,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 35081054895600
+          },
+          {
+            "axis_zero_position": 2,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 35058509230500
+          },
+          {
+            "axis_zero_position": 3,
+            "eligible_active_longitudinal_roots": 1555,
+            "eligible_active_tags": 35081069403750,
+            "eligible_identity_frame_tags": 0
+          }
+        ],
+        "eligible_tag_count": 140301702924270,
+        "axis_last_tag_probability": 0.2500402252614535,
+        "original_tag_mean_unweighted_fourth": 13997.246021735016,
+        "original_tag_mean_fourth_over_action_squared": 961.4004738360493,
+        "all_eligible_sparse_classification_applies": true,
+        "exceptional_sampling_mass_upper": 5.609331765060483e-05,
+        "all_eligible_connector_dispersion_upper": 0.0002243732706024193,
+        "all_eligible_dispersion_analytic_upper": 0.001953125,
+        "all_eligible_squared_dispersion_action_ratio_upper": 1.5993356704711914e-06,
+        "all_eligible_best_cost_upper": 0.00011218663530120966,
+        "all_eligible_best_prediction_loop_chord_squared_upper": 8.054938329732237e-07
+      }
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 1024,
+      "radius": 3081,
+      "fine_period": 308202,
+      "kernel_axial_factor": 16,
+      "route_witness_chord": 2.0,
+      "fallback_when_frame_cut_at_most": 2.0,
+      "axial_cost": 47086.21142828187,
+      "facesum": 37.69911020988937,
+      "eligibility_ratio": 0.20266113972994318,
+      "unweighted_frame_fourth_sum": 221928.0,
+      "single_direction_frame_fourth_sum": 73976,
+      "wilson_action": 0.9613311577571535,
+      "fourth_over_action_squared": 240140.86042336476,
+      "weighted_connectors": {
+        "roll_mass_at_zero": 0.015266032719640357,
+        "roll_mass_at_block_length": 0.015165806106077432,
+        "characteristic_defect": 0.00035482811735180976,
+        "longitudinal_connector_dispersion": 3.329166692833423e-11,
+        "transverse_connector_dispersion": 5.033019290432747e-09,
+        "source_frame_gradient_per_transverse_direction": 5.047748251262304e-09,
+        "longitudinal_analytic_upper": 2.855675944940248e-10,
+        "transverse_analytic_upper": 4.332166174250095e-08,
+        "transverse_squared_action_ratio_analytic_upper": 1.2371749519568628e-14,
+        "transverse_dispersion_squared_over_action_squared": 2.7410133637761633e-17
+      },
+      "all_tags": {
+        "classification": [
+          {
+            "axis_zero_position": 0,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 8656053287001588
+          },
+          {
+            "axis_zero_position": 1,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 8656053059143152
+          },
+          {
+            "axis_zero_position": 2,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 8654648767602084
+          },
+          {
+            "axis_zero_position": 3,
+            "eligible_active_longitudinal_roots": 6163,
+            "eligible_active_tags": 8656053287038566,
+            "eligible_identity_frame_tags": 0
+          }
+        ],
+        "eligible_tag_count": 34622808400785390,
+        "axis_last_tag_probability": 0.2500101432222988,
+        "original_tag_mean_unweighted_fourth": 55469.248996062975,
+        "original_tag_mean_fourth_over_action_squared": 60021.41767128269,
+        "all_eligible_sparse_classification_applies": true,
+        "exceptional_sampling_mass_upper": 7.092193446123328e-06,
+        "all_eligible_connector_dispersion_upper": 2.836877378449331e-05,
+        "all_eligible_dispersion_analytic_upper": 0.000244140625,
+        "all_eligible_squared_dispersion_action_ratio_upper": 3.929171711206436e-07,
+        "all_eligible_best_cost_upper": 1.4184386892246656e-05,
+        "all_eligible_best_prediction_loop_chord_squared_upper": 1.287659721657208e-08
+      }
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 4096,
+      "radius": 12297,
+      "fine_period": 1229802,
+      "kernel_axial_factor": 16,
+      "route_witness_chord": 2.0,
+      "fallback_when_frame_cut_at_most": 2.0,
+      "axial_cost": 187896.31992382318,
+      "facesum": 37.69911174055453,
+      "eligibility_ratio": 0.2026470704477772,
+      "unweighted_frame_fourth_sum": 885480.0,
+      "single_direction_frame_fourth_sum": 295160,
+      "wilson_action": 0.24080075633264164,
+      "fourth_over_action_squared": 15270844.789052773,
+      "weighted_connectors": {
+        "roll_mass_at_zero": 0.007634064773620264,
+        "roll_mass_at_block_length": 0.00762149688120521,
+        "characteristic_defect": 8.910883062731476e-05,
+        "longitudinal_connector_dispersion": 2.6134320685911947e-13,
+        "transverse_connector_dispersion": 1.5844940862298115e-10,
+        "source_frame_gradient_per_transverse_direction": 1.5856542855791892e-10,
+        "longitudinal_analytic_upper": 2.2408045971759837e-12,
+        "transverse_analytic_upper": 1.3597534266715302e-09,
+        "transverse_squared_action_ratio_analytic_upper": 1.9415839705257042e-16,
+        "transverse_dispersion_squared_over_action_squared": 4.329777227327059e-19
+      },
+      "all_tags": {
+        "classification": [
+          {
+            "axis_zero_position": 0,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 2195525865850056180
+          },
+          {
+            "axis_zero_position": 1,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 2195525862220719600
+          },
+          {
+            "axis_zero_position": 2,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 2195436598687534500
+          },
+          {
+            "axis_zero_position": 3,
+            "eligible_active_longitudinal_roots": 24595,
+            "eligible_active_tags": 2195525865850203750,
+            "eligible_identity_frame_tags": 0
+          }
+        ],
+        "eligible_tag_count": 8782014192608514030,
+        "axis_last_tag_probability": 0.250002541296061,
+        "original_tag_mean_unweighted_fourth": 221357.24974842666,
+        "original_tag_mean_fourth_over_action_squared": 3817491.3084878423,
+        "all_eligible_sparse_classification_applies": true,
+        "exceptional_sampling_mass_upper": 8.890780381349085e-07,
+        "all_eligible_connector_dispersion_upper": 3.556312152539634e-06,
+        "all_eligible_dispersion_analytic_upper": 3.0517578125e-05,
+        "all_eligible_squared_dispersion_action_ratio_upper": 9.779935353435576e-08,
+        "all_eligible_best_cost_upper": 1.778156076269817e-06,
+        "all_eligible_best_prediction_loop_chord_squared_upper": 2.0235769802081733e-10
+      }
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 16384,
+      "radius": 49161,
+      "fine_period": 4916202,
+      "kernel_axial_factor": 16,
+      "route_witness_chord": 2.0,
+      "fallback_when_frame_cut_at_most": 2.0,
+      "axial_cost": 751136.7510407998,
+      "facesum": 37.699111836662794,
+      "eligibility_ratio": 0.20264354370539156,
+      "unweighted_frame_fourth_sum": 3539688.0,
+      "single_direction_frame_fourth_sum": 1179896,
+      "wilson_action": 0.060229506156116566,
+      "fourth_over_action_squared": 975767567.6872976,
+      "weighted_connectors": {
+        "roll_mass_at_zero": 0.0038171634397943027,
+        "roll_mass_at_block_length": 0.00381559121277082,
+        "characteristic_defect": 2.230242924814724e-05,
+        "longitudinal_connector_dispersion": 2.0441985654973013e-15,
+        "transverse_connector_dispersion": 4.960723027742598e-12,
+        "source_frame_gradient_per_transverse_direction": 4.961631300888878e-12,
+        "longitudinal_analytic_upper": 1.752552065511174e-14,
+        "transverse_analytic_upper": 4.253898228345937e-11,
+        "transverse_squared_action_ratio_analytic_upper": 3.037058208642164e-18,
+        "transverse_dispersion_squared_over_action_squared": 6.783773748695614e-21
+      },
+      "all_tags": {
+        "classification": [
+          {
+            "axis_zero_position": 0,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 560753166833406635508
+          },
+          {
+            "axis_zero_position": 1,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 560753166775402751472
+          },
+          {
+            "axis_zero_position": 2,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 560747463659512679844
+          },
+          {
+            "axis_zero_position": 3,
+            "eligible_active_longitudinal_roots": 98323,
+            "eligible_active_tags": 560753166833407225446,
+            "eligible_identity_frame_tags": 0
+          }
+        ],
+        "eligible_tag_count": 2243006964101729292270,
+        "axis_last_tag_probability": 0.2500006356680999,
+        "original_tag_mean_unweighted_fourth": 884909.2499370698,
+        "original_tag_mean_fourth_over_action_squared": 243938377.17761722,
+        "all_eligible_sparse_classification_applies": true,
+        "exceptional_sampling_mass_upper": 1.1121485853745863e-07,
+        "all_eligible_connector_dispersion_upper": 4.448594341498345e-07,
+        "all_eligible_dispersion_analytic_upper": 3.814697265625e-06,
+        "all_eligible_squared_dispersion_action_ratio_upper": 2.442300401526154e-08,
+        "all_eligible_best_cost_upper": 2.2242971707491725e-07,
+        "all_eligible_best_prediction_loop_chord_squared_upper": 3.166398658433775e-12
+      }
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 65536,
+      "radius": 196617,
+      "fine_period": 19661802,
+      "kernel_axial_factor": 16,
+      "route_witness_chord": 2.0,
+      "fallback_when_frame_cut_at_most": 2.0,
+      "axial_cost": 3004098.4747903435,
+      "facesum": 37.69911184267649,
+      "eligibility_ratio": 0.20264266142925255,
+      "unweighted_frame_fourth_sum": 14156520.0,
+      "single_direction_frame_fourth_sum": 4718840,
+      "wilson_action": 0.01505920993900968,
+      "fourth_over_action_squared": 62424077237.49965,
+      "weighted_connectors": {
+        "roll_mass_at_zero": 0.001908598101552218,
+        "roll_mass_at_block_length": 0.0019084015343778604,
+        "characteristic_defect": 5.577185371826909e-06,
+        "longitudinal_connector_dispersion": 1.5975099934154178e-17,
+        "transverse_connector_dispersion": 1.5509441849835776e-13,
+        "source_frame_gradient_per_transverse_direction": 1.5510151803553762e-13,
+        "longitudinal_analytic_upper": 1.3695573666622223e-16,
+        "transverse_analytic_upper": 1.3297083197270431e-12,
+        "transverse_squared_action_ratio_analytic_upper": 4.74670684481451e-20,
+        "transverse_dispersion_squared_over_action_squared": 1.0606887485759014e-22
+      },
+      "all_tags": {
+        "classification": [
+          {
+            "axis_zero_position": 0,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 143469608085962513444340
+          },
+          {
+            "axis_zero_position": 1,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 143469608085034713212400
+          },
+          {
+            "axis_zero_position": 2,
+            "eligible_active_longitudinal_roots": 0,
+            "eligible_active_tags": 0,
+            "eligible_identity_frame_tags": 143469243241510506286500
+          },
+          {
+            "axis_zero_position": 3,
+            "eligible_active_longitudinal_roots": 393235,
+            "eligible_active_tags": 143469608085962515803750,
+            "eligible_identity_frame_tags": 0
+          }
+        ],
+        "eligible_tag_count": 573878067498470248746990,
+        "axis_last_tag_probability": 0.2500001589385448,
+        "original_tag_mean_unweighted_fourth": 3539117.249984266,
+        "original_tag_mean_fourth_over_action_squared": 15605963087.36788,
+        "all_eligible_sparse_classification_applies": true,
+        "exceptional_sampling_mass_upper": 1.3904362878255896e-08,
+        "all_eligible_connector_dispersion_upper": 5.5617451513023586e-08,
+        "all_eligible_dispersion_analytic_upper": 4.76837158203125e-07,
+        "all_eligible_squared_dispersion_action_ratio_upper": 6.104074431334538e-09,
+        "all_eligible_best_cost_upper": 2.7808725756511793e-08,
+        "all_eligible_best_prediction_loop_chord_squared_upper": 4.949281460485647e-14
+      }
+    }
+  ]
+}

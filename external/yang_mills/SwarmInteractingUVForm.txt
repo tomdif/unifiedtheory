@@ -1,0 +1,356 @@
+ORIGINAL WILSON KINETIC MONOTONICITY AND A STATE-WEIGHTED IMS FORM
+2026-11-16. Twenty-fifth swarm round.
+Construction granted; continuum Yang--Mills mass gap UNPROVED.
+
+1. The new actual-law estimate
+
+The ORIGINAL SU2 Wilson transfer admits an all-state smooth localization
+estimate which retains its TRUE Perron vector and the complete temporal
+gauge integral. Let T=exp(-aH) be its normalized physical transfer, and
+let chi_j be bounded real gauge-invariant multiplication operators with
+sum_j chi_j^2=1. Suppose their sensitivity obeys, pointwise for every
+pair of spatial fields and every temporal gauge field g,
+
+ 1-sum_j chi_j(U)chi_j(V)
+ <=sum_e c_e [1-Re(U_e (g.V)_e^-1)],  c_e>=0.                 (1)
+
+Then, with k_beta=1-I_2(beta)/I_1(beta),
+
+ ||sum_j chi_j(I-T)chi_j-(I-T)||
+       <=k_beta sum_e c_e <=[3/(2beta)] sum_e c_e.             (2)
+
+This is an operator-norm error for the physical transfer, not an auxiliary
+heatbath form, a trial vacuum, or an unweighted probability estimate.
+The constants do not depend on spatial volume. All link multiplicities
+and cutoff sensitivities remain in sum c_e; they cannot be discarded.
+
+There is also a stronger-than-vacuum temporal-coherence statement. In
+the ACTUAL stationary augmented two-slice law nu, put
+ a_e(U,V,g)=1-Re(U_e(g.V)_e^-1), 0<=a_e<=2. For every physical
+f in L2(pi), pi=h^2 dHaar, P=h^-1 T h,
+
+ E_nu[|f(U)|^2 a_e]
+ <=k_beta ||f||^2+(2-k_beta)<f,(I-P)f>.                       (3)
+
+In particular E_nu a_e<=k_beta. Equation(3) keeps the state weight and
+the physical energy. It is not obtained by replacing a weighted bad-set
+cost by its ordinary probability. Sections2--4 prove both statements.
+
+A smooth Wilson-loop cutoff of fine length ell and angular Lipschitz
+constant A has sum c_e<=A^2 ell^2. For a first bare-to-coarse step with
+ratio L, (2) is smaller than the required O(1/L) fast deficit only if
+A^2 ell^2 L/beta tends to zero. The accepted running/Gentle receipts do
+not establish this polynomial scale comparison. Even where it holds,
+the collective predictor-fiber fast coercivity remains unproved.
+
+2. Exact SU2 kinetic monotonicity
+
+Use normalized Haar measure and normalize the one-link temporal kernel
+by its field-independent partition factor:
+
+ n_beta(q)=exp(beta Re q)/z_beta, z_beta=2I_1(beta)/beta.
+
+The product of these convolutions is C_beta. The spatial gauge projection
+G commutes with each central one-link convolution and with its coupling
+derivative. Thus C_phys=G C_beta G is the original gauge-integrated
+kinetic operator; on the gauge-invariant space it agrees with C_beta.
+This does not claim equality of their unrestricted pointwise kernels.
+
+On the spin l/2 Peter--Weyl block, l=0,1,..., one-link convolution has
+multiplier
+
+ c_l(beta)=I_(l+1)(beta)/I_1(beta), c_0=1.
+
+All these multipliers are nondecreasing in beta. Here is an elementary
+proof which also establishes the operator order needed below. Put
+r_nu=I_(nu+1)/I_nu for integers nu>=1. The integral representation
+
+ I_nu(beta)= (beta/2)^nu/[sqrt(pi) Gamma(nu+1/2)]
+             integral_-1^1 exp(beta x)(1-x^2)^(nu-1/2) dx
+
+and I_nu'=I_(nu+1)+(nu/beta)I_nu give
+
+ r_nu=E_(nu,beta)x>0,  r_nu'=Var_(nu,beta)(x)>0.              (4)
+
+The expectation uses exactly the positive density in the displayed
+integral. Since c_l=product_(nu=1..l) r_nu, c_l'>=0, strictly for l>0.
+The derivative kernel has bounded score x-r_1, of absolute value<=2,
+so it defines a bounded operator. Peter--Weyl orthogonality proves
+
+          partial_(beta_e) C_beta >=0,
+          partial_(beta_e) C_phys >=0.                      (5)
+
+The other temporal couplings are held fixed. This is NOT a derivative
+of the spatial action, the Perron normalization, or a running trajectory.
+These are exact positive convolution statements before multiplication
+by the magnetic factors.
+
+Primary formulas checked: DLMF10.32.2 (integral),10.29.1--2 (recurrences):
+ https://dlmf.nist.gov/10.32.E2
+ https://dlmf.nist.gov/10.29.E1
+ https://dlmf.nist.gov/10.29.E2
+The monotonicity inference in(4)--(5) is proved here rather than imported.
+
+Let D_e be the operator obtained by inserting a_e into the ORIGINAL
+positive temporal-gauge integral. Differentiating the one normalized
+edge factor, with m=I_2/I_1, gives the exact identity
+
+ D_e=(1-m)C_phys-partial_(beta_e)C_phys <=k_beta C_phys.       (6)
+
+D_e has a nonnegative integral kernel. It need NOT be a positive
+semidefinite operator; this distinction is essential in later estimates.
+Its symmetry follows from interchanging the two slices and inverting
+the temporal gauge transport. On the full Haar space use G on both
+sides; on physical vectors the same formula follows by restriction.
+
+For completeness, k_beta<min(1,3/(2beta)) for every beta>0. The first
+bound follows from m>0. The recurrence/integral gives the exact Riccati
+identity m'=1-m^2-3m/beta. For beta>=3/2 compare
+l(beta)=1-3/(2beta). At beta=3/2, m-l>0. At any putative first contact,
+
+ (m-l)'=3/(4beta^2)>0,
+
+which prevents crossing from positive to nonpositive. This proves the
+second bound there; below3/2 it follows from k_beta<1. No large-beta
+asymptotic is used in (2) or (3). The weaker bound2/beta also follows
+directly from I_0-I_2=2I_1/beta and I_0>I_1.
+
+3. The TRUE vacuum and the one-sided state-weighted estimate
+
+Let w=exp(-beta S_sp/2), K=w C_phys w, and let lambda0 and h>0 be its
+actual Perron eigenvalue and normalized gauge-invariant eigenvector.
+Set T=K/lambda0. Then 0<=T<=I and Th=h. Normalizing each temporal edge
+as above only changes the field-independent lambda0. It changes neither
+T nor the original stationary path law. Define
+
+ A_e=w D_e w/lambda0 <=k_beta T.                             (7)
+
+This congruence does not alter or estimate h. If the spatial couplings
+are anisotropic, or any additional positive gauge-invariant spatial
+weight is retained, the same proof holds with that actual w. It does
+not justify replacing the generated temporal action at an intermediate
+RG scale by the product convolution C_beta.
+
+The augmented stationary probability density is
+ lambda0^-1 h(U)w(U) [product_e n_beta(U_e(g.V)_e^-1)]
+                w(V)h(V) dU dV dg.
+It has both marginals pi=h^2 dHaar. For complex physical f, symmetry and
+2 Re(conj(x)y)=|x|^2+|y|^2-|x-y|^2 imply EXACTLY
+
+ E_nu[|f(U)|^2 a_e]
+ =<hf,A_e hf>+(1/2)E_nu[|f(U)-f(V)|^2 a_e].                  (8)
+
+The first term is real. Use(7) on it; use 0<=a_e<=2 on the second.
+Since (1/2)E_nu|f(U)-f(V)|^2=<f,(I-P)f>, the result is
+ k_beta <f,Pf>+2<f,(I-P)f>, precisely(3).
+The step from (7) to (8) is indispensable: Loewner order alone does
+not bound the one-sided weight |f(U)|^2.
+
+For a state in the physical band H<=E, (3) gives
+
+ E_nu[|f(U)|^2 a_e]
+ <=[k_beta+(2-k_beta)(1-exp(-aE))]||f||^2.                   (9)
+
+For a heat-buffered state f=exp(-sH)psi, use
+ <f,(I-P)f><=a<psi,H exp(-2sH)psi><=a||psi||^2/(2 e s).
+This is a source-weighted temporal small-chord bound with no estimate
+on the unknown vacuum. Summing over b specified links is allowed and
+retains its factor b. It is not a dimension-free collective conditional-
+variance comparison or a bound on actual RG-invisible states.
+
+A second consequence needed for IMS is
+
+ E_nu[|f(U)||f(V)| a_e]
+ =<|hf|,A_e |hf|><=k_beta <|hf|,T|hf|><=k_beta||f||^2.        (10)
+
+Absolute value preserves gauge invariance. Here we use the positive
+KERNEL and then (7), not a false assertion A_e>=0.
+
+4. Actual transfer IMS localization
+
+Let chi be the real unit-vector-valued function in(1). Its scalar defect
+ delta_chi(U,V)=1-chi(U) dot chi(V)=|chi(U)-chi(V)|^2/2
+is nonnegative. Direct multiplication gives
+
+ B_chi=sum_j chi_j(I-T)chi_j-(I-T)
+       =T-sum_j chi_j T chi_j.                              (11)
+
+Its integral kernel is the positive kernel of T times delta_chi. The
+kernel is nonnegative, but B_chi may have both signs in its spectrum.
+For any complex physical psi, pointwise absolute values and(1) give
+
+ |<psi,B_chi psi>|
+ <=<|psi|,B_chi|psi|>
+ <=sum_e c_e <|psi|,A_e |psi|>
+ <=k_beta (sum_e c_e)||psi||^2.                              (12)
+
+Thus (2) is a two-sided operator norm bound on the physical space.
+Multiplication by every chi_j preserves that space. All sums are finite;
+extensions with summable sensitivity constants follow by norm limits.
+The argument accommodates the temporal gauge integral because (1)
+holds BEFORE that integral, for every g.
+
+Here is an explicit gauge-invariant family. Let W_gamma be a closed
+Wilson word of length ell, with repeated edges counted, and x(U)=Re
+W_gamma(U). Choose a real A-Lipschitz function theta on[-1,1], and
+chi(U)=(cos(theta(x(U))),sin(theta(x(U)))). Then
+
+ delta_chi<=A^2|x(U)-x(V)|^2/2
+ <=A^2 ell sum_(edge occurrences e) a_e(U,V,g).               (13)
+
+Indeed a static gauge transform of V leaves x(V) unchanged. Quaternion
+word telescoping and Cauchy--Schwarz give
+ |x(U)-x(V)|<=sum_occ |U_e-(g.V)_e|,
+whose squared right side is at most2ell sum_occ a_e. Inverse-oriented
+letters have the same chord distance. Hence c_e=A^2 ell times the
+multiplicity of e and sum c_e=A^2 ell^2. No linearized loop or commuting
+field assumption appears in(13).
+
+Sharp masks with an arbitrarily steep boundary have no bounded A in
+this theorem. The earlier original-law hard-mask commutator obstruction
+is therefore consistent with(2). Smoothness, gauge invariance, and the
+full sensitivity budget are actual hypotheses, not omitted tail events.
+
+5. Why the order1/beta cost cannot universally be removed
+
+There is a genuine original anisotropic Wilson example showing that
+this smooth-localization mechanism is in general only order1/beta.
+Set the spatial coupling to zero and keep temporal coupling beta>0.
+The actual Perron state is h=1 and pi is product Haar. For a four-distinct-
+edge elementary plaquette, F=Re U_p is gauge invariant and
+
+ E_pi F=0, ||F||^2=1/4, P F=m(beta)^4 F.
+
+The full temporal gauge projection fixes F. The multiplier follows
+from the four independent defining-representation edge convolutions;
+no auxiliary chain or trial state is involved. This is the same exact
+anisotropic test as SwarmQuantumCurvatureRecovery section5.
+
+For chi=(cos(tF),sin(tF)), 0<t<sqrt3, the vacuum IMS form is exactly
+ E_nu[1-cos(t(F(U)-F(V)))]. Since |F(U)-F(V)|<=2,
+
+ [t^2/4-t^4/12](1-m^4)
+ <=<1,B_chi 1><=[t^2/4](1-m^4).                             (14)
+
+This uses z^2/2-z^4/24<=1-cos z<=z^2/2 and
+E_nu(F(U)-F(V))^2=(1-m^4)/2. This is genuinely order1/beta
+without requiring an asymptotic expansion: for beta>=3 the preceding
+barrier gives m>=1/2, while m'=Var(x)>=0 gives
+ k_beta>=3m/[beta(1+m)]>=1/beta. Consequently
+ 1/beta<=1-m^4<=4k_beta<6/beta.
+The lower bound in(14) is therefore a strictly positive constant
+times1/beta.
+Thus an all-original-couplings claim o(1/beta) for this particular
+smooth-loop IMS mechanism is false. The example does NOT prove such
+a lower bound on the isotropic accepted trajectory, does not disprove
+more structured collective cutoffs, and says nothing about a physical
+infrared mass gap. It does identify a real cost, rather than merely a
+crude supremum bound which always cancels on physical states.
+
+6. Exact accepted scale comparison and its present limitation
+
+Use the pinned submission at revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98, under
+ tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/.
+The directly applicable scale is the ORIGINAL bare endpoint N followed
+by its first blocking step N to N-1. Put a_f=a_N,
+L=L_(N-1), a_c=a_(N-1)=L a_f, beta=beta_(N,p,N).
+Do not apply(2) to an intermediate generated action without a new proof.
+
+Lattice/Scale.lean39--41,99--103,115--130 gives the exact spacing and
+Gentle relation. RG/History.lean79,229--230,240 and the original bare
+source/Wilson bridge give, uniformly in p,
+
+ beta=[c_G+o(1)]log(1/a_f), c_G=11/(3pi^2),
+ log L=o(log(1/a_f)).                                      (15)
+
+The original quadratic Nyquist deficit is
+ d_L=1-exp[-2asinh(sin(pi/(2L)))], of order1/L.
+For the smooth loop family(13), the proved error relative to this
+reference fast deficit has sufficient vanishing condition
+
+                     A^2 ell^2 L/beta ->0.                  (16)
+
+For fixed microscopic loop and fixed transition width, this is L/beta
+->0. For a coarse-size loop of fine length of order L, it is L^3/beta
+->0; for fine length of order J L, retain J^2 as well. A shrinking
+transition width also increases A and must be priced explicitly.
+
+The actual Calendar.Fits at History.lean97--118 specifies Gentle,
+sameFactor, monotoneL, stepSlow/deep, and stage-cost ratios divided by
+log L. In particular driftSmall and logCost enforce LOWER scale costs
+in log L; they supply no displayed upper bound L=o(beta), much less
+L^3=o(beta). No such additional receipt has been established here.
+
+Gentle plus(15) alone cannot imply(16). For example odd integers
+L_m comparable to(m+2)^p have scale_m comparable to p m log m,
+log L_m/scale_m->0, and beta_m comparable to m log m. The sensitivity
+ratio for a length-L loop is of order m^(3p-1)/log m. It tends to zero
+for p<1/3 and diverges for p>1/3. For fixed microscopic loops the
+corresponding threshold is p=1. These are logical tests of Gentle and
+the running comparison ONLY, not claims that those example calendars
+satisfy every granted Fits or RG realization requirement.
+
+There is a constructive scheduling possibility, rather than an
+impossibility theorem. Price/Intent.lean115--160 permits finite
+stage-dependent betaEntry requests, and Paid.pays records them.
+Price/Waits.lean132--245 constructs a paid calendar for such requests.
+After the stage loop and cutoff budgets are fixed, a request dominating
+j A_j^2 ell_j^2 L_j could purchase(16) along a newly supplied calendar.
+This requires the complete accepted producer/dependency order and is
+not a receipt for the already selected calendar; neither that extension
+nor an identification of the resulting accepted limit is proved here.
+
+If a future construction choice establishes(16), the new estimate
+really supplies an o(1/L) ORIGINAL-LAW localization remainder. It still
+does not establish a reference fast gap on all localized interacting
+states, an angle bound between actual predictor fibers and the reference
+low space, or all-state control of the complementary charts. Those
+are the separate actual estimates(14) in SwarmPhysicalUVObservation.
+In particular a small temporal chord under a state is not a proof that
+its collective RG predictor has retained that state's physical norm.
+
+7. Physical use and what has improved
+
+The result replaces an oscillation cost exponential in the number of
+links by an exact sensitivity cost of order1/beta for smooth physical
+multipliers. Its proof uses the special ORIGINAL SU2 temporal spectrum
+and positivity, so it is stronger than a generic bounded-transfer IMS
+identity. The one-sided estimate(3) supplies a direct state-weighted
+counterpart, without ordinary-probability substitution or a guessed h.
+
+SwarmQuantumCurvatureRecovery additionally controls an entire path-
+interior innovation by <F,tanh(aH)F>, with no block-size factor. Its
+retained boundary mean is different from an actual RG observation.
+Combining that theorem with(2) is therefore not yet a collective
+recovery proof. The correct next object is the physical form of the
+unobserved retained boundary component under the complete RG channel,
+with both marker sources and their true common law intact.
+
+All statements here concern finite spatial-cutoff stationary ORIGINAL
+Wilson operators, with volume-independent constants where stated.
+They do not exchange the accepted fixed-period mesh and volume limits.
+No physical mass gap, continuum source completeness, or new Lean
+formalization is claimed.
+
+8. Diagnostic scope
+
+The companion independently checks Bessel-ratio monotonicity using
+positive integral moments, exact radial original-kernel defect/derivative
+identities, original positive transfer cubatures with their OWN Perron
+vectors, the all-state matrix form(3), the signed IMS norm(2), nonlinear
+gauge-covariant Wilson-word sensitivities, the actual anisotropic
+plaquette cost(14), and the stated scale distinctions. Radial finite
+quadratures diagnose the analytical operator statements; they are not
+certificates of a continuous interacting Wilson spectrum. Verification
+metadata and immutable hashes are kept in a separate receipt.
+
+Verification:16 high-level cases and compilation PASS:5 independent
+Bessel-integral monotonicity/barrier cases,4 original radial transfer
+cubatures with actual finite-cubature Perron vectors and all-state form
+checks,2 nonlinear gauge-covariant loop sensitivities,2 original
+anisotropic plaquette-cost diagnostics, and3 explicitly Gentle-only
+scale tests. Parent full analytical/code/saved-output audit PASS;
+independent nonflat-measure full analytical/code/saved-output audit
+PASS. All17 prior-round baseline hashes remain unchanged. No dependent
+background process remains; no shared or previous artifact was edited.

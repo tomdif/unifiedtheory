@@ -1,0 +1,23 @@
+import UnifiedTheory.Audit.WilsonDirectionalGrowth
+
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.paired_tangent
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.paired_derivative
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.loss_in_short_clock
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.diagonal_clock
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.diagonal_period
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.early_period
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.shortening
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.product_shortening
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.compose_returns
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.returned_mass
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.common_subtraction
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.loss_envelope
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.bound_multiplier
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.earlier_cost
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.volume_bound
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.late_weight
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.grid_shell
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.grid_cubic
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.spare_cost
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.absorb
+#print axioms UnifiedTheory.Audit.WilsonDirectionalGrowth.integer_barrier

@@ -1,0 +1,292 @@
+SOFT-CROSSING DILATION: A LOCAL VIRIAL ESTIMATE WITH BOUNDARY TERMS
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical proof with exact symbolic checks; not Lean formalized.
+
+1. The first-principles question and the result
+Normal confinement alone leaves open whether an exact low eigenstate's
+gradient can concentrate along the flux family. A directional derivative
+budget did not answer this. Instead ask: can a local change of coordinates
+leave the leading action invariant while its metric deformation has a
+useful sign in the exact eigenfunction stress identity?
+
+For the cubic soft model S=t|z|^2/2 the answer is yes:
+                   Z=2t partial_t-z dot partial_z,
+and ZS=0 exactly. Four real soft directions, as supplied by the exact
+Wilson degeneracy, are a borderline favorable case. The stress identity
+controls the t component and every complementary component of dF, but
+has coefficient ZERO on the four soft normal components. At a double
+crossing, the corresponding eight-dimensional model has a positive
+coefficient on every component.
+
+Sections 4-6 prove a LOCAL version for the actual full 4^4 Wilson
+eigenstate, with small errors and with the parameter-boundary term
+retained. It uses the normal concentration established in
+FullToronConfinement.txt. It does not replace the normal operator by a
+bounded matrix, integrate out Gaussian modes, or assert observability.
+The unsigned parameter-boundary term and the generic crossing's four
+soft components are still uncontrolled. Consequently no global
+coercivity, exponential time-decay bound, or mass gap is established.
+
+2. Exact current identity, including the eigenfunction defect
+Let mu=exp(-beta S)dvol locally on a Riemannian manifold, and let
+A=-div_mu grad. The local measure need not have a finite total mass.
+For any smooth F, vector field Z, and number lambda, define
+ J=(|dF|^2-lambda F^2)Z-2(ZF)grad F,
+ T=2 sym(nabla Z)-(div Z)I,
+ R=AF-lambda F.
+Direct differentiation, using symmetry of Hess F, gives
+ div_mu J
+  =-T(dF,dF)-lambda(div Z)F^2
+      -beta(ZS)(|dF|^2-lambda F^2)+2R ZF.             (1)
+For a compactly supported scalar cutoff chi, integration by parts gives
+ integral chi^2 T(dF,dF)
+  =-lambda integral chi^2(div Z)F^2
+    -beta integral chi^2(ZS)(|dF|^2-lambda F^2)
+    +2 integral chi^2 R ZF + integral <dchi^2,J>.     (2)
+All integrals use mu. For an exact eigenfunction R=0. The last term is
+retained: it equals
+ integral (Z chi^2)(|dF|^2-lambda F^2)
+          -2 integral <dchi^2,dF>(ZF).              (3)
+It has no definite sign. Setting it to zero for a nonconstant cutoff
+would invalidate the estimate. The formula also shows explicitly where
+an approximate eigenfunction would require a residual estimate.
+
+3. The cubic calculation and its borderline dimension
+Consider q independent crossing coordinates t_j, k soft real coordinates
+z split into q groups, and optional spectator coordinates w. Put
+ S=(1/2)sum_j t_j |z_j|^2,
+ Z=2sum_j t_j partial_(t_j)-sum_l z_l partial_(z_l).
+Then
+ ZS=0, div Z=2q-k,
+ T=diag((k-2q+4)I_t,(k-2q-2)I_z,(k-2q)I_w).         (4)
+For an exact eigenfunction, (2) therefore becomes
+ integral chi^2[(k-2q+4)|d_tF|^2
+              +(k-2q-2)|d_zF|^2+(k-2q)|d_wF|^2]
+   =(k-2q)lambda integral chi^2 F^2+integral <dchi^2,J>. (5)
+For one four-dimensional soft block, (q,k)=(1,4), the coefficients
+are 6,0,2. For two such blocks, (q,k)=(2,8), they are 8,2,4.
+The zero in the first case is exact, not a small positive constant.
+With only two real soft dimensions the soft coefficient would be
+negative; the actual multiplicity four materially changes this route.
+
+There is a related exact quadratic identity. Let
+ h=sum_j t_j^2-(1/2)|z|^2.
+Then grad S dot grad h=0 and Ah=k-2q, independently of beta.
+The function h is unbounded and sign-changing. This identity by itself
+is neither a global positive supersolution nor a spectral-gap proof.
+Indeed H1(dh)=d(Ah)=0 in this model, although dh is not a global
+square-integrable eigenform. Any argument claiming a strictly positive
+pointwise model one-form bound without boundary conditions would have
+to account for this local solution. Also Ah is a nonzero constant when
+k>2q, so h is not a zero-eigenvalue scalar state; the exact-scalar
+hypothesis and the scalar-weight term in (5) remain essential.
+
+Six model choices, including two- and four-dimensional soft groups,
+were checked symbolically. Eighteen polynomial tests of the pointwise
+current (1) retain arbitrary beta, lambda and the exact residual R.
+They are algebraic tests, not simulations of a Wilson eigenfunction.
+
+4. Why the actual Wilson soft crossings have the required local structure
+FullToronConfinement.txt proves that the two negative complex plane
+eigenvalues are EXACTLY equal: magnetic symmetry gives two identical
+blocks, each with a single simple negative eigenvalue. Write it -rho(u),
+where 27/40<rho<319/320. Its isolation makes rho smooth locally in the
+two in-plane torons. For a spectator Fourier pair the small full normal
+eigenvalue is
+ a(u,alpha2,alpha3)=-rho(u)+delta_k2(alpha2)+delta_k3(alpha3),
+and its real multiplicity is four. Its eigenvectors are horizontal:
+the negative plane vectors have D01* v=0, and lifting them with spectator
+Fourier phases preserves this identity for the full divergence.
+
+At a zero of a, the two spectator derivatives cannot both vanish.
+Each delta is <1, so a vanishing derivative would force that delta=0;
+two vanishing derivatives would force rho=0. Thus a single crossing
+is transverse and defines a smooth codimension-one stratum in M.
+
+The branch argument in the full-toron note permits at most two distinct
+Fourier pairs to be zero at a point. If there are two, they differ in
+one axis and share the other. Equality of the two varying-axis deltas
+forces both to equal 2-sqrt(2); their derivatives are opposite and
+nonzero. The shared delta is rho-(2-sqrt(2))>3/40, so its derivative
+is also nonzero. The two gradients are consequently independent.
+This is a transverse double crossing, with two four-dimensional real
+soft blocks. No triple crossing is possible in this family.
+
+Near either type of crossing, let q=1 or 2, use the small eigenvalues
+a_1,...,a_q as transverse coordinates within M, and choose smooth
+orthonormal frames for the soft bundles and their hard normal complement.
+Only a local frame is used. Spectral isolation and constant ranks give
+these smooth bundles; global triviality is not assumed.
+Normal exponential coordinates give the Taylor expansion
+ S=S0+(1/2)sum_j a_j |z_j|^2+(1/2)<v,H_h(a,y)v>+R3,
+                         R3=O(d^3),                         (6)
+where d=dist(U,M), y denotes the remaining coordinates on M, and H_h
+is invertible. It may be indefinite. Smooth Taylor bounds also give
+the corresponding derivative bounds for R3. Equation (6) is a Taylor
+expansion, NOT an exact cubic Wilson normal form.
+
+5. A full geometric dilation that cancels every normal quadratic term
+On M choose Z_M=2sum_j a_j partial_(a_j), with the y coordinates fixed.
+The transverse coordinate complement can be chosen orthogonal to the
+crossing stratum at the base point. Define the vector field in the
+normal chart by
+ Z=Z_M-sum_l z_l partial_(z_l)+(B_h v) dot partial_v,
+ B_h=-(1/2)H_h^-1 (Z_M H_h).                        (7)
+It is smooth and beta-independent. Hard invertibility is required only
+on this local patch. The normal quadratic cancellation is EXACT:
+ Z_M a_j=2a_j,
+ Z_M H_h+H_h B_h+B_h^T H_h=0.
+Thus (6)-(7) imply
+                         |ZS|<=C d^3.                       (8)
+Both signs of the hard Hessian are allowed. The same cancellation was
+checked symbolically on positive and indefinite two-dimensional hard
+blocks, rather than assuming a positive Gaussian hard measure.
+
+At the crossing itself, Z_M=0, B_h=0 and Z=0 on M. The derivative of Z
+is 2I on the q transverse tangent directions, -I on the 4q soft normal
+directions, and zero on all other directions. Connection terms vanish
+there because Z=0. Hence, with P_t, P_s and P_o the three orthogonal
+projections at that point,
+ T0=(2q+4)P_t+(2q-2)P_s+2q P_o,
+                         div Z=-2q.                         (9)
+This argument includes the actual ambient metric. It does not assume
+that the normal-coordinate chart is an isometry away from the point.
+Extend the three projections smoothly and orthogonally within the chart.
+For any eta>0, shrink the fixed chart so that throughout it
+ ||T-[(2q+4)P_t+(2q-2)P_s+2q P_o]||<=eta,
+                         |div Z+2q|<=eta.                   (10)
+All constants then depend on this fixed chart but not on beta.
+
+6. A local estimate for the actual Wilson eigenstate, with all costs
+Let AF=lambda F, 0<lambda<=2, N=||dF||^2=lambda||F||^2 under the full
+Wilson measure, and write nu=|dF|^2 mu/N, sigma=lambda F^2 mu/N.
+Let psi be a fixed smooth cutoff within the chart on M, extended by
+the normal projection. Let chi_n equal 1 for d<=r/2, vanish for d>=r,
+and have |dchi_n|<=C/r. Put chi=psi chi_n. For sufficiently small r
+its support lies where (8)-(10) and full-toron confinement apply.
+
+Divide (2) by N. The action error, with its sign kept until estimation,
+is bounded by
+ beta integral chi^2 |ZS| (dnu+dsigma)
+ <=C beta r integral_(d<=r, support psi) d^2(dnu+dsigma)
+ <=C r.                                                      (11)
+The last step uses the separate O(1/beta) normal second moments for
+BOTH actual state weights. No pointwise eigenfunction bound is used.
+Metric and divergence errors from (10) contribute at most
+                         eta integral chi^2(dnu+dsigma).
+
+The part of (3) involving dchi_n is bounded by
+                 (C/r) exp(-c beta r^3),                    (12)
+using the actual state-weight tails on r/2<=d<=r. The bound |Z|<=C
+on the fixed chart suffices. The part involving dpsi is bounded by
+ C_psi (nu+sigma){U: d(U,M)<=r and dpsi(U) is nonzero}.         (13)
+This is a parameter-boundary term. It is not claimed small.
+If a chart also localizes gauge parameters, their cutoff contribution
+is included in this same term. No gauge-boundary cancellation is assumed.
+
+We have therefore proved the local inequality
+ (1/N) integral chi^2[(2q+4)|P_t dF|^2
+                    +(2q-2)|P_s dF|^2+2q|P_o dF|^2] dmu
+ <=2q integral chi^2 dsigma +eta integral chi^2(dnu+dsigma)
+     +C r+(C/r)exp(-c beta r^3)
+     +C_psi(nu+sigma){d<=r, dpsi nonzero}.                    (14)
+The same real-part argument treats complex F. The local field can be
+extended smoothly beyond the cutoff support; no global dilation or
+unpaid gauge average is being asserted. Constants exist and are finite
+at fixed volume but are not numerically bounded.
+
+Taking r=(M log(beta)/beta)^(1/3) with cM>2 makes the explicitly normal
+errors in (14) tend to zero. Unlike the earlier derivative-energy bound,
+they do not grow as a positive power of beta. Normal concentration has
+paid the normal cutoff and the cubic drift error in the full equation.
+The parameter cutoff has not been paid.
+
+7. What this settles, and the precise remaining tasks
+This proves an actual local projected-gradient estimate, subject to
+the explicitly retained scalar-weight and parameter-boundary terms.
+It does not yet show that their right-hand side is small. In particular
+sigma has not been shown small throughout every chart used here merely
+by writing the inequality.
+
+At a generic crossing (q=1), all components except the four soft normal
+ones are controlled on the left. Those four need another estimate
+using exactness, gauge symmetry, or the full kinetic form. They cannot
+be discarded because their coefficient is zero. At a double crossing
+(q=2), the left side controls the entire gradient weight, but the scalar
+and parameter-boundary weights still remain.
+
+To obtain corridor coercivity, one must either patch these local
+identities with a controlled sum of parameter-boundary terms or find a
+global substitute, and also control the single-crossing soft components.
+A normal ground-state projection has not been justified or used. These
+are concrete next obligations, not an unsurpassable obstruction.
+
+8. A further conditional route: spatial concentration plus uncertainty
+The earlier directional derivative budget was insufficient on its own.
+It could become useful if a second identity confines the remaining
+tangential gradient to isolated points WITHIN M. Here is an exact model
+showing the required sign pattern. This section is not a Wilson theorem.
+
+Take t in R^2, z in R^4, a=R^2-|t|^2, S=a|z|^2/2, and
+ Z=-2a t dot partial_t-2|t|^2 z dot partial_z.
+Direct differentiation gives ZS=0 and div Z=-4R^2. Its FULL tensor is
+ T_tt=4|t|^2 I+8 t t^T,
+ T_zz=4a I,
+ T_tz=-4 t z^T, T_zt=T_tz^T.                       (16)
+On the zero section z=0, within |t|<R, this controls the normal
+components and confines tangential components toward t=0. The mixed
+term in (16) is nonzero away from the zero section and must be retained.
+Its normalized integral is O(beta^-1/2) IF a separate actual state
+normal second moment E_nu|z|^2<=C/beta is available and t is bounded.
+The term 4R^2 sigma and all parameter-boundary terms also remain.
+
+For comparison, the elementary vector-valued uncertainty inequality
+for a smooth compactly supported u(t) is
+ (integral |u|^2)^2
+   <=4 (integral t_1^2 |u|^2)(integral |partial_(t_1)u|^2).   (17)
+It follows by integrating partial_(t_1)(t_1|u|^2) and applying
+Cauchy--Schwarz. Thus a POSITION estimate O(beta^-1/2), combined with
+a derivative estimate O(beta^(1/3)(log beta)^(2/3)), would force
+ integral |u|^2=O(beta^-1/12 (log beta)^(1/3)).
+This shows precisely how the earlier derivative budget could contribute
+to exclusion, without treating it as an observability theorem by itself.
+
+For the actual Wilson problem, the sign pattern (16) has not been proved
+on a whole stable component. Hard Hessian variation, the full geometric
+divergence, multiple spectral branches and gauge-orbit geometry all
+enter that check. The needed small scalar weight is also not automatic.
+The unstable-region extension in FullToronConfinement.txt section 6a
+could pay a boundary lying a fixed distance inside the unstable region,
+but no global dilation crossing the soft boundary has been constructed.
+Transferring a weighted Wilson derivative bound to the unweighted u in
+(17) must also include the derivative of exp(-beta S/2) and all cutoffs.
+These are unproved obligations. The exact cap model does not discharge
+them. Its tensor identity, including the mixed term, is checked by the
+companion script.
+
+Reproduction:
+ python3 scripts/probe_yang_mills_soft_dilation.py
+Data: tmp/ym-soft-dilation-diagnostic.json.
+The script checks the exact model identities and hard-block algebra.
+It does not compute the Wilson vector field, an actual Wilson eigenstate,
+geometric chart constants, physical spectrum, or a volume limit. The
+extension (6)-(14) is the analytical argument above, not a numerical or
+Lean verification. The physical continuum mass gap remains unproved.
+
+FOLLOW-UP 2026-11-15: ACTUAL RESTRICTED SIGN AND A QUARTIC REMAINDER
+ToronVirialSign.txt proves exact spectator and normal signs for a
+Wilson dilation candidate, retaining its mixed in-plane block. A442-term
+positive coefficient certificate supplies the key alignment. The full
+mixed sign is reduced to an explicit three-variable inequality and is
+not yet proved. A partial hard completion of squares and U1 invariance
+improve the action error to O(d^4). SoftNegativeCurvatureMoment.txt
+separately pays average negative curvature at O(beta^-1/2). The scalar
+weight, global patching and weighted uncertainty steps remain open.
+
+FOLLOW-UP2026-11-15: MIXED SIGN AND FAMILY EXCLUSION
+ToronMixedSignCertificate.txt proves the mixed four-toron sign with a
+23,426-coefficient exact Bernstein certificate. FluxFamilyLowStateExclusion.txt
+then pays global cutoff costs and uses an actual weighted uncertainty
+argument. For gauge-invariant exact states with lambda<=exp(-sqrt(beta)),
+the gradient weight near the entire flux family is O(beta^-1/12 log(beta)^1/3).
+This is a fixed-volume family exclusion, not a global or physical gap.

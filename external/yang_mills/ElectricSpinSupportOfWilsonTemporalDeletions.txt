@@ -1,0 +1,134 @@
+Electric spin support of temporal deletions in the true Wilson heat
+19 November 2026. Exact finite-regulator identities and a physical-clock
+bound. Companion to MissingTemporalBondsAndIndependentWilsonErasures.txt.
+The continuum mass gap remains open.
+
+1. The complete one-tick flag law is a positive electric-spin mixture
+
+Use its notation: mass-one single-link Wilson convolution C_e has
+density c_b(x,y)=exp(b x.y)/z(b), z(b)=2I_1(b)/b; K=w C w has true
+Perron pair (lambda,h), pi=h^2 Haar, and physical Markov transfer M.
+Put p_b=exp(-b)/z(b), and let Pi_e be Haar averaging on link e.
+The deleted-bond kernel is p_b Pi_e; the retained-bond kernel is
+C_e-p_b Pi_e. Both have nonnegative path kernels and are positive
+semidefinite. The second assertion follows also from their exact
+electric multipliers: on degree zero they are p_b and 1-p_b;
+on degree l>0 they are zero and c_l=I_(l+1)(b)/I_1(b)>0.
+
+For ANY nonzero physical f in L2(pi), possibly signed, set xi=wh f.
+Let Pi_l be the orthogonal projection onto the tuple of link degrees
+l=(l_e). With Z_f=<xi,C xi> and c_l=product_e c_(l_e), the weights
+
+                 omega_l=c_l ||Pi_l xi||^2/Z_f                 (1)
+
+are a probability distribution. At finite cutoff wh/h=w is bounded,
+so xi is in Haar L2. Injectivity of C makes Z_f positive. For an
+exact deletion pattern d, divide the actual marked one-tick Gram
+by <f,Mf>_pi. Its value is nonnegative and is exactly the following
+probability: draw l according to (1), then independently propose
+Ber(p_b) deletion at every link, accepting proposals only where
+l_e=0. At positive degree the flag is deterministically retained.
+
+This follows by diagonalizing all commuting single-link factors.
+The Gauss constraint and the electric-center condition restrict the
+possible weights omega_l; they do not change the conditional flag
+law. The gauge projections commute with every factor used here.
+Consequently, for every increasing function of the full flag array,
+its expectation is bounded by that for independent Ber(p_b) flags.
+In particular, for every deterministic set J of links,
+
+        Prob_f(J is deleted) <= p_b^|J|.                       (2)
+
+For signed f this is a probability on FLAGS, furnished by positive
+operator quadratic forms. The underlying endpoint-tilted path can
+be signed and is not being declared a probability. For f=1 it is
+the actual stationary flag distribution of the companion note.
+For nonnegative f it also has the ordinary positive path meaning.
+The companion's independent lower subset Ber(exp(-2b)) is a
+pathwise statement and does not extend to arbitrary signed f.
+
+The exact asymptotic is
+
+           p_b ~ sqrt(pi/2) b^(3/2) exp(-2b).                   (3)
+
+There is no pointwise upper bound p_b for the deletion probability
+given endpoints; that probability can equal one. Equations (1)--(2)
+use the complete true heat normalization and its electric spectrum.
+
+2. Rare simultaneous cuts on a fixed physical interval
+
+Write B_J for the true one-tick marked operator imposing deletion
+of every link in J, with all other flags summed. Its electric factor
+is p_b^|J| Pi_J C_(J^c). Since C_J>=Pi_J and the factors commute,
+congruence by w and the actual ground-state transformation give
+
+            0<=B_J<=p_b^|J| M,  ||B_J||<=p_b^|J|.              (4)
+
+The first inequality is quadratic-form order. Its kernel is also
+nonnegative. Now consider the event E_(J,n) that J is simultaneously
+deleted at at least one of n successive ticks. The original marked
+path kernel for this event is nonnegative and is pointwise bounded
+by the sum of the n individual-event kernels. Therefore
+
+ ||B_(E_(J,n))||
+  <= ||sum_(j=0)^(n-1) M^j B_J M^(n-1-j)|| <= n p_b^|J|.       (5)
+
+For the first inequality use domination of positive kernels on
+absolute values of input functions. No commutation of B_J with M
+is required. The union-event operator need not be positive
+semidefinite. Its operator norm, rather than such an order, is
+what is bounded in (5).
+
+Let f be normalized with <f,Hf><=E, M=exp(-aH). Every normalized
+late preparation f_s=exp(-sH/2)f/||exp(-sH/2)f|| still has mean
+energy at most E. Jensen gives <f_s,M^n f_s>>=exp(-anE). Thus
+
+ |<f_s,B_(E_(J,n)) f_s>|/<f_s,M^n f_s>
+                         <= exp(anE) n p_b^|J|.                 (6)
+
+This keeps the original heat denominator. It is uniform over all
+late preparation times and does not require a lower bound on the
+unnormalized late signal. For signed sources the numerator is a
+marked amplitude, with its absolute value as displayed.
+
+On b/log(1/a)->c_G=11/(3pi^2), n a->T>0 and fixed E, a prescribed
+pair of spatial links obeys
+
+            exp(anE)n p_b^2
+                     <= a^(4c_G-1+o(1)) ->0,                   (7)
+
+since 4c_G>1. Under the actual positive stationary path law, each
+separately prescribed line nevertheless has many deletions in the
+same physical interval, by the pathwise lower subset and the window
+bound in the companion note. The two facts
+are compatible: the two lines almost never break at the EXACT
+same fine tick. A prescribed full color or entire spatial cut has
+the much smaller bound exp(anE)n p_b^|J|.
+
+This tests a simultaneous-cut argument. It does not exclude
+sequential deletions in a shrinking but multi-tick buffer, nor an
+adapted time surface. Spatial plaquettes can transmit information
+between their different break times. Those mechanisms require
+their original interface weights and a separate contraction proof.
+
+3. A complete deletion is not a source-uniform neutral erasure
+
+For J equal to all m spatial links, the marked operator has rank
+one. Its actual normalized flag probability is
+
+        p_b^m |<1,xi>_Haar|^2/<xi,C xi>_Haar.                   (8)
+
+It is zero whenever xi is orthogonal to the electric vacuum. This
+condition is distinct from physical vacuum centering, since xi=wh f
+and pi=h^2 Haar. For example, within any centered physical band of
+dimension at least two, one can impose the additional single linear
+condition <1,wh f>=0 on a nonzero vector. This gives zero in (8),
+even though its true one-tick heat is positive. No assertion is made
+that such a band of uniformly bounded physical energy is already
+known to exist on every cutoff.
+
+Thus neither the abundance of separate line breaks nor a complete
+kinetic-cut marker supplies a lower bound for all centered physical
+states. Equations (1), (4) and (6) are genuine original-action,
+source-relative information about the proposed route. They prove
+no mass-gap lower bound.

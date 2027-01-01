@@ -1,0 +1,10 @@
+import UnifiedTheory.LayerA.AbelianCurvatureHeatL2Pointwise
+
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2Pointwise.coeff_of_hasSum
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2Pointwise.heatCoeff_norm_summable
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2Pointwise.heatSeries_summable
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2Pointwise.mFourier_apply_coe
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2Pointwise.heatFn_apply_coe
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2Pointwise.mFourierCoeff_heatFn
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2Pointwise.norm_mFourierCoeff_le
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2Pointwise.exists_torusHeatFlow_pointwise

@@ -1,0 +1,375 @@
+Uniform conditional noise of temporal Wilson plaquettes and imaginary shear sources
+20 November 2026 UTC
+
+1. A volume-free estimate for the interacting physical seam
+
+Consider the actual SU(2) Wilson transfer on a periodic cubic spatial
+graph with periods at least three. It is important that the unoriented
+spatial graph is simple. The same proof works on any simple graph of
+bounded degree, with constants depending only on that degree. Temporal
+couplings may vary by edge in [0,b]; the spatial potential is arbitrary
+provided the physical transfer is defined with positive wall weights.
+
+Fix the two separate wall orbits, with representatives x,y. A relative
+gauge spin q_v in the unit quaternion sphere at each vertex has product
+Haar reference and interacting density proportional to exp(sum b_e z_e),
+where z_e=Re(q_v x_e q_w^-1 y_e^-1) is the physical temporal plaquette
+trace. Equivalently z_e=q_v^T R_e q_w with a real orthogonal 4x4
+matrix R_e. This follows by independently gauge-rotating one cut
+before applying the Wilson temporal weight; common gauge rotations
+do not affect the traces. For every real coefficient vector u,
+
+  Var(sum_e u_e z_e | wall orbits) >= c/(1+b)^2 sum_e u_e^2,          (1)
+
+  |E[exp(i sum_e u_e z_e) | wall orbits]|
+       <= exp[-c sum_e min{u_e^2/(1+b)^2,1}].                       (2)
+
+The constants are uniform in the wall orbits, root degeneracies,
+couplings, spatial size, and the signs of u. In particular u may be
+chosen using the two wall orbits. Equalities between parallel bond
+traces on a multigraph can invalidate the assertions.
+
+2. A local lower bound without a small-volume probability penalty
+
+On an induced matching freeze every spin off its endpoints. Separate
+matched pairs are conditionally independent. The part of the linear
+reading using a given pair of spins (p,q) is
+
+                u p^T R q + A(p)+B(q),                               (3)
+
+where only the edge between these endpoints uses both. Their joint
+conditional density mu has log density ell equal to its bond
+interaction plus one linear quaternion field per endpoint, and a
+constant. The fields have norm <=(degree-1)b. On the product of unit
+three-spheres |Hess ell| and |Delta ell| are bounded by C b. For
+example the coordinate functions have Hessian minus the function
+times the round metric, and the mixed derivative of p^T R q has
+operator norm <=1. Compact integration by parts gives
+int |grad ell|^2 dmu = -int Delta ell dmu <= C b.
+
+Call a center good when its gradient length is <=C_1 sqrt(1+b),
+choosing C_1 so its mu-probability is >=1/2. On a product of
+geodesic caps of equal radius s<=c_0/sqrt(1+b) around a good
+center the density differs from its center value by a bounded factor,
+by the gradient and Hessian bounds. The measure obtained by sampling
+good centers with their original mu mass and then normalized Haar
+on these product caps is <=C mu. Indeed for any endpoint in a cap
+the center density is <=C times its density, and the Haar volume of
+all possible centers of that cap equals the cap volume. This step pays
+no factor proportional to a small cap's Haar volume.
+
+Under one normalized cap at p_0, the covariance of the quaternion p
+is >=c s^2 times the orthogonal projector onto p_0-perpendicular.
+Polar coordinates p=cos(theta)p_0+sin(theta)v, with v uniform
+on the unit transverse 2-sphere and radial weight sin(theta)^2,
+give the bound uniformly for 0<s<=c_0. For independent cap draws
+p,q the squared distance of p^T R q from the space of additive
+one-spin functions is Tr(Cov(p) R Cov(q) R^T). This follows by
+subtracting the two one-spin means, leaving their centered bilinear
+product. The two transported transverse three-planes in R^4 have an
+intersection of dimension at least two. Thus that distance is >=c s^4
+for EVERY center and twist. Apply the good-center comparison with
+s=c_0/sqrt(1+b) to (3) minus any constant. Conditional pair variance
+is >=c u^2/(1+b)^2. A strong edge coloring with C_degree colors
+partitions the graph into induced matchings (greedily color conflicts
+at distance at most two in the line graph). Choose a matching carrying
+at least a fixed fraction of sum u_e^2 and condition on its complement.
+Adding independent pair variances proves (1). The power two cannot
+be improved uniformly in this coupling class: turn off all but one
+bond. Its trace has density proportional to exp(bz)sqrt(1-z^2),
+with variance asymptotic to 3/(2b^2) by endpoint Laplace asymptotics.
+
+3. A nonperturbative Fourier bound at arbitrary real source strength
+
+For one pair set s=c_0/sqrt(1+b+|u|). Draw p,p' and q,q' independently
+inside the two caps. The alternating sum of the four readings (3) is
+Phi=u(p-p')^T R(q-q'), exactly canceling both additive terms. It
+satisfies |Phi|<=4|u|s^2<=pi. Independence and the covariance calculation
+give E_cap Phi^2=4u^2 Tr(Cov(p) R Cov(q) R^T)>=c u^2 s^4. Consequently
+E_cap |1-exp(i Phi)|^2>=c u^2 s^4.
+
+For any unit complex number d, the product defining exp(i Phi) contains
+four phases, two conjugated. Telescoping from d and its conjugate
+bounds |1-exp(i Phi)| by the sum of the four distances to d. Squaring
+and averaging therefore gives E_cap |exp(i(3))-d|^2 >= c u^2 s^4,
+where exp(i(3)) denotes the phase of the whole reading in (3).
+The good-center comparison gives the same lower bound, up to a fixed
+constant, for the actual conditional mu. Minimizing over d gives
+2(1-|E_mu exp(i(3))|)>=c min{u^2/(1+b)^2,1}.
+Choose an induced matching carrying a fixed fraction of the sum of
+these truncated squared coefficients. Given all other spins the
+characteristic amplitude is a product of the corresponding pair
+amplitudes and a fixed phase. Their uniform bounds multiply and
+survive averaging over the other spins. This proves (2), including
+strong sources and arbitrarily unequal neighbor coefficients.
+
+4. What the bound buys for the actual Wilson transfer
+
+For the physical one-step orbit kernel K, let K_u include the factor
+exp(i sum u_e z_e) in the original Wilson integral. Equation (2)
+gives pointwise |K_u(x,y)|<=exp(-c L(u)) K(x,y), where L is the
+sum in (2). The same is true in the stationary normalization P.
+For any n prescribed source patterns u_t and actual physical endpoint
+states f,g, positive kernel multiplication yields
+
+ |<f,P_(u_1)...P_(u_n) g>| <= exp[-c sum_t L(u_t)]
+                                        <|f|,P^n |g|>.               (4)
+
+This holds for arbitrary late preparation without an absolute-error
+penalty. For example at every tick take two different spatial
+directions with coefficients +(1+b)sqrt(a) and -(1+b)sqrt(a) on two
+chosen temporal plaquettes. Then L=2a for a<=1. At n a near T the
+marked amplitude has physical exponential factor exp(-2c n a),
+even on the original vacuum. The source is traceless under exchange
+of the two directions; its size per plaquette tends to zero along
+b=O(log(1/a)). The finite physical damping is a real accumulated
+effect of the imaginary source.
+
+Conditional on the entire cut-orbit trajectory on an open time
+interval, the relative frame increments on distinct time bonds are
+independent. Indeed independent Haar gauges on each cut change to one
+common Haar gauge and independent relative increments, and the Wilson
+temporal factors tilt distinct increments separately. The same holds
+on the stationary finite-spatial cylinder by the Markov path law.
+Consequently subtracting each bond's conditional mean from its real
+anisotropic plaquette reading gives innovations with exactly zero
+covariance at different times, even when tested together with a
+function of all the cut-orbit labels. The positive variance in (1)
+is entirely available in this time-local part. In particular a
+nonzero marked phase in (2) cannot almost surely equal any unit
+phase determined by the two endpoint orbits. This rules out
+interpreting (4) as the ordinary heat of an endpoint state by a
+coboundary change of variables.
+
+For unmodified Yang-Mills shear the missing estimate is on the
+unmarked positive transfer P^n. Turning off the imaginary sources
+sets the proven exponent in (4) to zero. Bounding the conditional
+mean of the shear propagated between distinct physical times is a
+separate dynamical requirement.
+
+5. Rotating the argument gives a bound for the UNMODIFIED physical Hamiltonian
+
+On one original spatial cut take any deterministic real coefficients
+u_p on its magnetic plaquettes. Let U_u be multiplication by the
+unit phase exp(i sum_p u_p Re U_p), a genuine gauge-invariant cut
+operator. Put L(u)=sum_p min{u_p^2/(1+b)^2,1}. At isotropic coupling,
+on the original finite-spatial physical Hilbert space,
+
+                 || P U_u P || <= exp[-c L(u)].                      (5)
+
+In particular the same estimate holds with arbitrary longer heat
+buffers on both sides. It is independent of the number or placement
+of the plaquettes and the complex endpoint states. The constant may
+be smaller than in (2).
+
+Proof. First on a periodic four-torus, keep all links tangent to
+a chosen coordinate slice direction and integrate the links normal
+to the slices. At each layer those normal links have exactly the
+relative-spin law in section 1. Different normal layers are independent
+given the full collection of tangential arrays: each normal-tangential
+face contains two normal links in the SAME layer. This remains true on
+a periodic torus in unfixed gauge; no closing holonomy has been pinned.
+Marked tangential faces contribute only fixed unit phases. Estimate
+(2) thus bounds the absolute characteristic integral by exp(-c times
+the summed L-cost of all marked faces containing that direction).
+One of the three spatial axes occurs in faces carrying at least 2/3
+of any set of spatial-face costs. More generally one of four axes
+carries at least 1/2 of the cost of an arbitrary spacetime-face array.
+This also gives an unconditioned four-dimensional characteristic bound.
+
+For the OPERATOR statement let B=P U_u P. The positive trace
+Tr[(B*B)^k]/Tr(P^(4k)) is precisely the periodic Wilson expectation
+of 2k spatial copies of the mark with alternating signs, on distinct
+original time cuts separated by two ticks. Apply the preceding bound
+with a maximizing spatial axis; the transverse graph is simple for
+large k and the assumed spatial periods >=3. This gives exp(-2ckL(u)).
+At fixed regulator the vacuum-normalized transfer is trace class with
+simple top eigenvalue 1 and Tr(P^(4k)) tends to 1. Since
+||B||^(2k)<=Tr[(B*B)^k], taking roots proves (5) in the regulator
+FOR WHICH THE BOUND IS CLAIMED. No interchange of a physical limit
+with the trace root or any preliminary uniform trace estimate is needed.
+
+Write P=exp(-aH). For physical energies E_1,E_2>=0 and their
+spectral projectors Pi_i=1_[0,E_i](H), (5) yields
+
+    ||Pi_2 U_u Pi_1|| <= exp[a(E_1+E_2)-cL(u)].                     (6)
+
+Indeed P^-1 is bounded by exp(aE_i) on each projected subspace.
+For an arbitrary incoming unit vector in Pi_1 this bounds its squared
+probability of staying in Pi_2 after the magnetic phase by the square
+of the right side (or 1 if smaller). For instance if aE_1<=cL(u)/4
+and E_2=cL(u)/(4a), its probability of leaving Pi_2 is at least
+1-exp[-cL(u)]. The outgoing mean physical energy is at least E_2
+times this probability, allowing an infinite mean. These are true
+spectral estimates for unmarked Wilson dynamics.
+
+There is a direct strengthening on a genuine TWO-WALL BRIDGE.
+At a middle fine time cut Y given BOTH adjacent raw walls X=x,Z=z
+in common temporal gauge, the middle-link Wilson density is
+proportional to its full magnetic weight times a product of one-link
+kinetic tilts from the two walls. Each of the latter has field norm
+at most 2b. Inside this single spatial cut, choose a spatial axis i
+and freeze all links tangent to its transverse planes. Its remaining
+normal links form independent two-dimensional layers. Magnetic
+plaquettes containing i give bilinear interactions of adjacent
+normal links with orthogonal twists; the two wall tilts add bounded
+one-spin external fields. The Hessian and integrated gradient bounds
+in section 2 still hold with new absolute constants, uniformly in
+the two walls. The phases of the other magnetic faces are fixed.
+One axis covers >=2/3 of the total cost. Thus pointwise in the walls
+
+ |E[exp(i sum u_p Re U_p(Y))|x,z]| <= exp[-cL(u)],
+ Var(sum w_p Re U_p(Y)|x,z) >= c ||w||_2^2/(1+b)^2.                 (5a)
+
+The variance estimate follows either by the cap variance argument
+or by setting u=(1+b)w/||w||_2 and using the centered cosine bound.
+Both estimates persist upon conditioning on the physical wall orbits
+by averaging, and for arbitrary positive reweightings depending on
+the walls. In particular |(P U_u P)(x,z)|<=exp[-cL(u)]P^2(x,z) on
+orbit space. This independently proves (5) and gives a return to
+the original dynamics without rotating the whole cylinder.
+
+For the centered bare linear shear W=sum w_p(Re U_p-E Re U_p),
+conditioning on the earlier wall only and using stationarity gives
+
+   ||W||^2-||P W||^2 = E Var(W(Y)|X)
+                        >= c ||w||_2^2/(1+b)^2.                      (5b)
+
+This is an unmarked heat-loss inequality with the actual Wilson
+spatial shear as input, for arbitrary real spatial coefficients.
+For b>=1 the single-face exponential moment of the Wilson action
+(NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt, appendix)
+gives Var(Re U_p)<=C/(1+b)^2 uniformly in spatial volume. If W has
+M nonzero coefficients, Cauchy-Schwarz gives
+||W||^2<=C M ||w||_2^2/(1+b)^2. Thus at least a fraction c'/M is
+lost in this first heat step. The numerical right side of (5b) also
+lower bounds the squared L2 error of ANY prediction of W(Y) from
+both adjacent walls, by (5a). The sum of magnetic plaquette traces is not known to be
+invariant under P; applying (5b) at j=0 does not iterate it for
+P^j W. This distinction matters even at fixed M.
+
+A test that does follow the late state uses both adjacent walls
+as predictors. Let Sigma be the conditional covariance matrix of
+all the middle-cut magnetic readings, and let d_j be their conditional
+covariance column with the real f_j(Y). Both are functions of x,z.
+By (5a) Sigma is invertible, and w_j=Sigma^(-1)d_j gives the
+coefficients of the optimal conditional linear predictor with an
+intercept. Orthogonal projection in conditional L2 and the tower
+of conditional variance give the unmodified Wilson inequality
+
+ G_j-G_(j+1) >= E[d_j^T Sigma^(-1)d_j]
+               >= c/(1+b)^2 E||w_j||_2^2.                            (5c)
+
+Consequently a cutoff-independent bound E||w_j||_2^2 >=
+eta a(1+b)^2 G_j at calibrated preparations with physical times
+2aj tending to infinity would imply a physical gap in this shear channel.
+To see the time normalization,
+G_j is the heat at 2aj; the single-step ratio is <=1-c eta a.
+Log-convexity carries a late bound backward to earlier j; iterating
+over fixed physical time gives rate at least c eta/2 in a calibrated
+limit. No extraction of a largest eigenvalue or trace of Sigma is
+needed. It is the lower bound for the actual regression coefficients
+that is missing. The response d_j can also be measured by differentiating
+the middle-cut conditional mean of the FIXED f_j under a real field
+coupled to each magnetic trace at that cut, with both walls fixed;
+the preparation itself is held fixed in this differentiation.
+
+6. The bound at the norm of an arbitrarily late shear
+
+Take f_j=P^j f_0, G_j=||f_j||^2>0. Equation (5) gives for j>=1
+
+  |int exp(i sum_p u_p Re U_p) |f_j|^2 dpi|/G_j
+            <= [G_(j-1)/G_j] exp[-c L(u)].                          (7)
+
+Suppose for some fixed physical calibration interval one has
+G_(j0+n)/G_j0>=kappa>0, with n tending to infinity in fine ticks.
+Successive ratios G_(i+1)/G_i are nondecreasing, hence all
+j>=j0+n+1 satisfy G_(j-1)/G_j<=kappa^(-1/n). This prefactor
+tends to one uniformly in the entire later preparation time. The
+same conclusions follow for unit low-band states with prefactor
+exp(2aE) whenever aE tends to zero, directly from (6).
+
+In particular for EVERY nonzero real coefficient vector w on spatial
+plaquettes, the magnetic reading W=sum w_p Re U_p satisfies
+
+      Var_(|f_j|^2 dpi/G_j)(W) >= c' ||w||_2^2/(1+b)^2              (8)
+
+at sufficiently fine mesh on these late windows, also for the stated
+low-band states. In (7) take u=t w with t=(1+b)/||w||_2 so L=1.
+For any real W, 1-|E exp(itW)| <= (t^2/2)Var(W) by centering and
+the cosine bound. This proves (8) with a positive numerical c'
+independent of the coefficient array and of its support size.
+
+For exchange-antisymmetric spatial coefficients, sin(sum u_p Re U_p)
+is itself a centered odd cut observable if the spatial lattice has
+that exchange symmetry. Its equal-time squared norm on the vacuum
+is bounded below using the 2u characteristic bound; its positive
+low-band vacuum weight is exponentially small when L(u) is large
+and aE<<L(u), by (6) applied to the two phases. An exponentially
+small low-band overlap at a given cutoff does not exclude a soft
+spectral component with still smaller weight after arbitrarily
+long preparation. Estimate (8) describes the distribution of
+magnetic readings in the late state, not the amount of that state's
+own norm lost when it propagates to the next physical time.
+
+7. A gapless four-dimensional test on the same type of magnetic shear
+
+The physical-band conclusion (6), even when available for all
+coefficient arrays and all volumes, is compatible with a gapless
+magnetic shear. Take three independent real lattice Maxwell colors,
+and first regulate zero directions by a mass 0<mu<=1. The periodic
+Euclidean Gaussian measure on vector potentials has action
+
+       (b/2) sum_faces |dA|^2 + (b mu^2/2) sum_links |A|^2 .
+
+Use the magnetic reading W_p=|dA_p|^2/2, gauge invariant also when
+the regulator is removed. In any chosen coordinate direction freeze
+the tangential arrays. The normal links are then three-component
+real spins; the mixed face costs are |q_v-q_w+fixed|^2/2. On one
+induced matching condition also on all other spins. Each pair has
+a positive Gaussian law with precision
+
+        H=b [[6+mu^2,-1],[-1,6+mu^2]] tensor I_3 .
+
+Linear terms in its log density are arbitrary. For the imaginary
+source sum u_e W_e on this pair, the real symmetric Hessian U
+has mixed block -u_e I_3; other source terms alter only its two
+diagonal blocks. With D=H^(-1/2) U H^(-1/2), diagonalizing a shifted
+standard Gaussian integral bounds the modulus of its characteristic
+function by det(I+D^2)^(-1/4): the residual real linear term gives
+an additional factor of modulus <=1. Since ||U||>=|u_e| and
+||H||<=8b, at least one absolute eigenvalue of D is >=|u_e|/(8b).
+Thus the pair modulus is <=(1+u_e^2/(64b^2))^(-1/4), uniformly
+in the other coefficients, exterior and regulator. Coloring and
+rotating gives the same characteristic and spatial-cut operator
+bounds, even with a cost proportional to sum_p log(1+c u_p^2/b^2).
+For (5) at positive mu the Gaussian spatial transfer is positive,
+compact and trace class at fixed finite volume. Indeed integrating
+the normal temporal potential gives Gaussian convolution on the
+spatial increments with positive precision; the magnetic half-weight
+contains a strictly positive quadratic mass on every spatial link.
+The periodic trace root is therefore legitimate as before.
+
+As mu decreases to zero at fixed torus, field-strength covariances
+converge: curl kills the gradient and harmonic zero modes exactly.
+In the infinite-volume Gaussian theory the transverse dispersion at
+spatial momentum p is cosh(E(p))=1+(mu^2+sum_i(2-2cos p_i))/2 in
+lattice units, from the scalar transverse Fourier quadratic form.
+The constants in every preceding comparator bound were uniform in
+mu and the volume, whereas the transverse energies approach zero.
+This is visible on the local centered traceless magnetic reading
+W_12-W_13 itself. In the zero-mass infinite-volume theory it creates
+pairs of transverse photons. Near momenta in the 2-direction,
+polarization in the 1-direction gives a nonzero 12 curl and zero
+13 curl on the axis. The nonzero two-particle coefficient persists
+on open angular sets for arbitrarily small positive momenta and
+oppositely directed partners. A compact spatial smear with nonzero
+integral keeps those pairs by continuity of its Fourier transform
+near zero total momentum. Consequently this observable has spectral
+support arbitrarily close to zero. Equivalently positive-mass
+regulators give limits of these shear thresholds tending to zero
+along with the regulator. If a is varied, this zero-physical-energy
+test requires mu/a ->0 and unbounded physical spatial size. It does
+not rely on a zero curl mode in a fixed box. This is a comparator for the logical
+strength of (1)-(8); it does not identify the infrared spectrum of
+the non-Abelian Wilson theory.

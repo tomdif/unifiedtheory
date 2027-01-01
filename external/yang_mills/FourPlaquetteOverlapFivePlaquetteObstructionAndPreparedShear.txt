@@ -1,0 +1,419 @@
+19 November 2026. Four relative color measurements, five opposed exteriors,
+and the prepared shear in Gate G2
+
+1. An estimate on the original Wilson measure
+
+Use the unmodified action with weight exp(b sum_p Re U_p), Re=Tr/2.
+Take four fully free elementary plaquettes, with disjoint edges and no
+action face touching two of their four-edge blocks. Bring their ordered
+holonomies to a common root with transports avoiding all sixteen private
+links. The transports can be arbitrarily long. Write T for the tuple
+modulo simultaneous SU(2) conjugation. It retains all relative
+orientations, including the sign of a triple product of imaginary parts.
+Write Y for every link except the sixteen in the four blocks.
+
+Uniformly in all ordinary exterior pins in an embedded L^4 box,
+for EVERY square-integrable reading F(T),
+
+   E Var(F | Y) >= c (1+b)^(-48) exp[-16b/3] Var(F).               (1)
+
+In the pinned weighted box with B=sum w_e (I-E_e), let w_* be the
+smallest of the sixteen link weights. The conditional single-link gap
+in each four-edge block is >=c(1+b)^(-8) by
+UniformPinnedWilsonPlaquetteRelaxation.txt, and the blocks tensorize.
+Thus
+
+   <F,BF> >= c w_* (1+b)^(-56) exp[-16b/3] Var(F).                (2)
+
+On bulk placements with w_* bounded below, (2) beats the L^(-2)
+threshold if limsup b/log L<3/8. For example the coefficient
+11/(3 pi^2) gives a power 176/(9 pi^2)=1.981392...<2.
+All coupling comparisons refer to the coefficient of the half-trace
+just specified. Other parameterizations can use (1)-(2) directly.
+The same proof of (1) works in the stationary physical Wilson path
+for four spatial plaquettes on a cut, by conditioning inside a slab.
+It bounds one-step heat loss there, with no w_* or (1+b)^(-8) factor.
+The physical one-tick scale is a and the auxiliary box scale is L^(-2).
+
+2. Pairwise overlap of the four conditional distributions
+
+Fix TWO exteriors y,z for the block refresh. In each take a minimizer of
+the conditional action in every block (compactness suffices). Write
+A_i,B_i for the imaginary unit axes of the two arrays of minimizing
+holonomies in the common frame. At a central element choose any axis.
+There is one rotation R in SO(3) such that A_i dot R B_i >= -1/2
+for all four pairs. Indeed a Haar rotation makes each scalar product
+uniform on [-1,1]. The chance that any is < -1/2-eta is at most
+4(1/4-eta/2)<1. By compactness take eta down to zero. Independence
+is unnecessary. Each bisector N_i=(A_i+RB_i)/|A_i+RB_i| then has
+dot product at least 1/2 with both of its axes.
+
+Use targets V_i=1/2+sqrt(3) N_i/2 in exterior y, and their simultaneous
+rotation by R^(-1) in exterior z. The targets have identical simultaneous
+conjugacy classes. Each block can reach its target at an action increase
+<=4/3, as shown in section 3. Fix the first three oriented private links
+of each block in balls of geodesic radius 1/(1+b) about the displaced
+minimizing links. For those three links replace the fourth by the based
+holonomy using Haar invariance. Let that holonomy
+range over the same-radius ball about its target. All four links are
+within C/(1+b) of their displaced values. The 21 original touching
+face prices have uniformly bounded derivatives. The four balls have
+product Haar mass >=c(1+b)^(-12). The normalizer is at most exp(-b min S)
+with unit Haar reference. Integration therefore shows that the
+conditional output dominates c(1+b)^(-12)exp(-4b/3) times normalized
+Haar on the target ball, for each block. For all four blocks push the
+product of ball measures to the simultaneous-conjugacy quotient. The
+pair of exteriors gives the SAME probability there by rotation invariance,
+with a dominating mass alpha=c(1+b)^(-48)exp(-16b/3). This avoids any
+coordinate Jacobian at coplanar or collinear axis configurations.
+
+If m_y,V_y and m_z,V_z are the two conditional means and variances,
+integration about the means against this shared mass gives
+|m_y-m_z|^2 <= (2/alpha)(V_y+V_z). Applying this pointwise pair bound
+to two independent exteriors yields Var(E[F|Y]) <= 2 E V_y/alpha.
+Total variance proves (1). A measurable pairwise choice of rotations
+is unnecessary since the resulting numerical inequality holds for
+every y,z. This applies to complex readings by squared moduli.
+
+3. The geometric action bound and its exact scalar certificate
+
+For one block write u for the real part of its minimizing holonomy U,
+v for that of its target V, t=Re(V U^(-1))=cos(delta), x=cos(delta/4)
+and B0=x(2x^2-1). The four-link variation and its first variation at
+the conditional minimum are given in section 2 of
+PhysicalHeatLossForTwoPlaquettesAndTheirRelativeColorAngle.txt.
+Distribute the rotation by delta over four edges, conjugating by their
+partial products. The externals contribute at most 20(1-x) minus the
+first-derivative term. The resulting upper bound on the price is
+
+     D(u,v,t) = u-v + 20(1-x) + (v-u t)/B0.                        (3)
+
+Here t=8x^4-8x^2+1, B0=x cos(delta/2)>0 and B0>=t on the ranges
+below (x>=cos(delta/2), so B0>=(1+t)/2). The coefficient of u in
+(3) is nonnegative. For v=1/2 and axis dot product >=1/2 one has
+t>=u/2+sqrt(3)/4 sqrt(1-u^2), hence t>=-1/2 and x>=sqrt(3)/2.
+For t>=1/2 insert u<=1 to obtain
+D<=1/2+20(1-cos(pi/12))<4/3. For -1/2<=t<1/2, squaring the axis
+inequality gives
+
+     u <= (8t-sqrt(21-48t^2))/7.
+
+Indeed u<=2t and the other quadratic branch exceeds 2t for t<1/2.
+Concavity and the values at -1/2,0,1/2 give
+sqrt(21-48t^2)>=9/2-3|t|. Consequently 14u<=kt-9 with k=10 on
+the negative half and k=22 on the positive half. After substitution,
+42B0(4/3-D) is nonnegative if
+
+   [77-840(1-x)]B0-21-3(kt-9)(B0-t) >= 0.
+
+Both polynomials are nonnegative on the larger half-line x>=27/32.
+The explicit sums of squares and nonnegative coefficients and their
+use in (3) are checked by four_axis_secant_cost in
+WilsonPlaquetteHemisphereAndFourWayOverlap.lean.
+
+There is also a single common measure for THREE blocks independent of
+their exterior. Any three minimizing axes lie in a closed hemisphere
+(take a normal to the first two and choose its sign using the third).
+Force all three to scalar 1/3 along its axis. Now t>=u/3, x>=7/8,
+and the polynomial hemisphere_cost in the same file gives D<=7/4.
+The target triple differs between exteriors only by common rotation.
+This gives a common mass >=c(1+b)^(-36) exp[-21b/4] without a pair
+comparison. It proves a different reset property from that used for four.
+
+4. A five-plaquette obstruction for uniform conditional overlap
+
+Place five xy plaquettes far enough apart that their radius-two edge
+neighborhoods are disjoint. Compare two assignments of the links retained
+in Y. In the first fix them all to I. In the second, for the bottom x
+edge of each plaquette set its five opposite parallel links on its
+EXTERNAL incident faces to -I. They are the translates by -e_y, +-e_z,
+and +-e_t. Fix every other retained link to I. None of these five
+opposite edges is part of any of the other fifteen external staples
+of the block. The vertical side faces in a transverse plane have no
+x-edge, the outer planar side faces extend beyond the block in x,
+and the upper x-edge faces have y>=1. Thus the external field on the
+four private edges consists of five aligned staples per edge with
+preferred center signs (+,+,+,+) and (-,+,+,+), respectively.
+This is a choice of fine links retained during a conditional refresh.
+Only the outer pins remain fixed in the full Wilson box.
+
+For a fixed real holonomy cos(theta), 0<=theta<=pi, the exact minimum
+excess prices above the two unconstrained minima are
+
+    I_+(theta)= 1-cos(theta)+20[1-cos(theta/4)],
+    I_-(theta)=-1-cos(theta)+20[1-cos((pi-theta)/4)].
+
+Absorb each preferred center sign into its private link. Their four
+angles sum to at least theta or pi-theta by the group triangle inequality.
+To minimize the sum of prices, reduce the sum to that target <=pi,
+then equalize the four angles. Pair averaging can only lower the sum
+since cos(r)+cos(s)<=2cos((r+s)/2) when r+s<=pi. Equal rotations about
+one axis attain the bound. The preferred tuple is an unconditional
+minimum also in the minus field because 1-cos(w)<=16(1-cos(w/4)).
+
+The normalized one-trace density relative to the Haar trace distribution
+is at most C(1+b)^12 exp(-b I_+(theta)), and likewise for the minus
+fiber. For its denominator restrict to four thermal balls of radius
+1/(1+b) about the minimum. For the numerator change the last link to
+the plaquette product and use the constrained minimum. Products across
+the five blocks follow from their geometry.
+
+Their shared mass is at most their Hellinger affinity. Pointwise, the
+mean of the two price functions is
+
+    J(theta)=-cos(theta)+20[1-cos(pi/8)cos((theta-pi/2)/4)] >= 11/10.
+
+For theta>=pi/2 this follows from cos(pi/8)<0.924. Otherwise put
+z=pi/2-theta. The half-angle formula gives 0.92<cos(pi/8)<0.924.
+The alternating Taylor bounds on [0,pi/2] give
+sin z<=z-z^3/7 and 1-cos(z/4)>=(49/100)(z/4)^2. Thus
+J >= 38/25-z+(14/25)z^2+z^3/7 >=11/10. The last polynomial bound
+is five_price_floor in the accompanying Lean file.
+
+The common mass of the two five-trace laws is therefore at most
+
+                    C(1+b)^60 exp[-11b/2].                         (4)
+
+Observing the full five simultaneous conjugacy classes can only
+decrease their overlap. The same upper bound up to an absolute factor
+holds on positive-measure neighborhoods of the retained assignments
+if the finitely many exterior staple links are within 1/(1+b) of
+their prescribed values. Their total unscaled price change is bounded
+by C/(1+b) uniformly in the private links, hence the normalized
+density ratios change by at most exp(2C). Under b/log L -> 11/(3 pi^2),
+(4) is o(L^-2).
+The conclusion holds whenever liminf b/log L>4/11. Thus the
+uniform-over-every-pair argument passing the four-block test cannot
+prove an L^-2 lower bound for five. For example, under an equal
+mixture of these two specific exteriors the optimal two-class
+decision based only on the traces has error at most half their
+overlap. Its variance tends to 1/4 while its averaged conditional
+variance is at most its error. Inferring metastability for the Gibbs
+measure would additionally require the actual probabilities of these
+retained-link configurations.
+
+5. What this estimate gives on Wave 18's Fisher operator
+
+Let mathcal L be the round-gradient Wilson Langevin generator and D=C b.
+Select these four spatial plaquettes on every even time slice of an
+even time torus of period at least four, using spatial transports on
+that same cut. Let Y_all retain the rest. The selected blocks across
+even slices have no common action face. Their conditional round
+generator has a joint gap g_b>=c(1+b)^(-8). Indeed conditional one-link
+round-gradient energy controls true single-link variance with an
+absolute constant for each translated central tilt (ConditionalSectorGap.txt).
+Apply the four-link conditional gap and tensorize.
+
+On the full torus the round form dominates that of the selected links.
+Operator monotonicity of x/(D+x), disintegration over Y_all, and the
+conditional gap give, for any spacetime vector V,
+
+ <V,mathcal L(D+mathcal L)^(-1)V> >=
+       [g_b/(D+g_b)] E Var(V | Y_all).                             (5)
+
+For V_+=P^(-1/2) sum_(t mod P) f(X_t), the odd terms are retained
+and the even terms have independent conditional fluctuations. Thus
+the right side is g_b/[2(D+g_b)] times the expected conditional
+variance of f(X_0) given every link except the four blocks at zero.
+The identity also holds for general cut f because the remaining
+selected even blocks are conditionally independent. For a reading
+f=F(T) equation (1) therefore gives the explicit Fisher lower bound
+
+ <V_+,mathcal L(D+mathcal L)^(-1)V_+>
+       >= c(1+b)^(-57) exp[-16b/3] Var(f(X_0)).                    (6)
+
+Gate G2 requires normalization by ||V_+||^2 for the late-prepared
+shear f_s, together with a rate uniform in the mesh and preparation.
+At fixed spatial cutoff after the period limit, the quotient
+||V_+||^2/Var(f_s) equals the spectral average of coth(aE/2) for the
+normalized centered physical spectral measure of f_s. This is the
+zero-frequency identity of FlatFrameFisherComparisonForPreparedWilsonShear.txt,
+section 3. Even a pure energy E>0 of fixed physical size gives a
+factor of order 1/a. Also the function obtained by late Wilson heat
+need no longer depend only on four holonomies. These two losses prevent
+(6) from giving the uniform c_frame a^2 ||V_+||^2 lower bound.
+
+In the formal synthesis the Gate G2 record includes hSpinTwoDecay
+and the combined Gate G record includes hσ_gap for all continuum
+labels as supplied fields. Constructing either record for the actual
+Wilson state requires proofs of those fields. The inhabited examples
+on zeroHierarchy do not address this identification. The present
+estimates give a finite-cutoff comparison and a sharp limit on the
+number of widely separated plaquettes to which its uniform overlap
+argument applies at the specified L^-2 scale. The late-time Wilson
+shear bound and the continuum mass gap remain open.
+
+6. A Fisher test summed over a finite physical preparation window
+
+There is a way to use the actual numerator in (5) without a separate
+estimate of the time susceptibility at every preparation. Work initially
+at fixed spatial cutoff. Let M be the stationary one-tick transfer,
+f_k=M^k f_0 for a bounded centered cut source, and G_k=||f_k||^2.
+Let J_k be the period-liminf of the left side of (5) on the time sum
+of this same f_k, recentered in each even period. Put
+Y_k=<f_k,(I-M)(I+M)^(-1) f_k>. The symmetric and alternating frequency
+comparison in FlatFrameFisherComparisonForPreparedWilsonShear.txt,
+section 3, gives 0<=J_k<=Y_k. For every n>=1,
+
+       sum_(j=0)^(n-1) J_(k+j) <= G_k-G_(k+n)
+                                <= 4 sum_(j=0)^(n-1) Y_(k+j).       (7)
+
+At a spectral value lambda in [0,1], the exact cost of one difference
+is 1-lambda^2=(1+lambda)^2 (1-lambda)/(1+lambda). Integrate against
+the spectral measure of f_k, then telescope. No commutation of the
+Fisher operator with M or cutoff-uniform period convergence enters.
+In particular, a lower bound on the left sum by eta G_(k+n) gives
+G_(k+n)/G_k <=1/(1+eta). If this holds for the actual shear after the
+prescribed mesh limits with 2an->T>0 and along preparations tending
+to infinity, it gives a shear-edge bound log(1+eta)/T. Promotion to
+the full physical spectrum requires the physical Ward comparison.
+This test permits the Fisher lower bound to be concentrated on a
+subset of the preparations within each physical window.
+
+At finite even period one can identify both losses in J_k<=Y_k.
+Let K be the conditional-expectation map from frames to original
+links, let B_frame=K K*, and set C=I+mathcal L/D. The comparison
+B_frame<=C^(-1) holds on the full space. Conditional on the frames
+the original cuts are independent, so the expected conditional
+variances of V_+ and its alternating-sign counterpart V_- are equal.
+Consequently
+
+  ||V_-||^2 - <V_+,(I-C^(-1))V_+>
+      = ||K*V_-||^2 + <V_+,(C^(-1)-B_frame)V_+>.
+
+Both terms are nonnegative. The first measures how well the frames
+predict the alternating sum. The second is the loss in the Fisher
+operator comparison. This identity can be used before taking either
+the spatial cutoff or the large-preparation limit.
+
+The four-block estimate (6), even granted at every preparation with
+its own norm, only supplies a lower bound of order
+n(1+b)^(-57)exp[-16b/3] G_(k+n). This coefficient tends to zero for
+n of order 1/a on the logarithmic schedule considered above. There
+is a certified limit to seeking the missing power from a better
+uniform pairwise overlap. With four opposed blocks the construction
+of section 4 gives shared mass <=C(1+b)^48 exp[-(22/5)b]=o(a) on
+that same schedule, even though (2) passes the auxiliary box scale.
+
+The actual exterior distribution can do better. For m separated
+rooted spatial plaquettes, choose one private link in each so the
+private links share no face. Use the aligned stationary reflection
+schedule of TypicalWilsonExteriorsAndPhysicalEnergyOfSpatialCubeReadings.txt,
+sections 2-5. For any centered, normalized reading F of the tuple
+with <F,(I-M)F><=1/16, that argument gives
+
+    E Var(F | every link except the private links) >= c exp(-C m).
+
+Indeed the good exteriors dominate a common product of thermal caps.
+Their complement has probability <=1/16 and F-weight <=1/16+4/16.
+The conditional variance controls the squared distance from the common
+cap mean on the good event. This is an averaged result on the true
+stationary path. On all selected even slices the private links are
+conditionally independent. Their round generator has gap >=c, so (5)
+now costs at most a factor of order 1+b. Local conditional expectations
+of a bounded cut function use only the cut and its adjacent intervals.
+Their integrals converge in the fixed-cutoff period limit. This gives
+J_k >= c exp(-C m) G_k/(1+b) whenever the normalized f_k itself is
+such a reading with the stated one-tick bound.
+
+For a general normalized preparation with a centered unit approximant
+F of this type within L^2 distance d, contraction of the conditional
+fluctuation I-E[.|Y] gives the lower bound
+
+    J_k/G_k >= c/(1+b) [sqrt(c exp(-C m))-d]_+^2.
+
+The approximation, conditional variance and norm must concern the
+same Wilson state. No estimate giving this overlap for the actual
+late compact shear is known here. Thus averaging genuinely bypasses
+the worst exterior example while exposing a different missing input.
+
+At a prescribed rate m, GateGExactSpectralSupport.lean proves the equivalence
+between a Gate G record with extracted value m and m>0 together with
+the exact common spectral support and diagonal representations.
+
+7. A check on the missing power in the late-time Fisher comparison
+
+One can test the time normalization on a positive Gaussian model in
+which both the observation geometry and the late nonlinear state are
+explicit. This example alone makes no assertion about Wilson dynamics.
+Take four independent real periodic chains with action in each color
+
+    (b/2) sum_t [(x_(t+1)-x_t)^2 + h^2 x_t^2],   h=2 sinh(omega/2).
+
+Then take the temporal period to infinity. The covariance is
+sigma^2 exp(-omega |t|) with sigma^2=1/[2b sinh(omega)] by inversion
+of the tridiagonal precision matrix. Add independent Gaussian frame
+variables given the chains with A_t of mean (x_t+x_(t+1))/2 and
+variance 1/(4b). Their contribution to the posterior precision
+between neighbors is +b, exactly canceling the original -b, so all
+time cuts are conditionally independent. The frame score covariance
+is bounded by 4b I since the averaging map has norm at most one.
+
+The normalized quartic cut reading f=product_c x_t^c/sigma^4 is
+centered and has one-step Markov eigenvalue exp(-4 omega). Late
+preparation only rescales it. Its time sum V_+ has limiting squared
+norm coth(2 omega). On the fourth Gaussian chaos the round Euclidean
+Langevin generator has spectrum at most 4b(4+h^2). In coordinates
+diagonalizing the precision, each Hermite product of degree four has generator
+eigenvalue equal to the sum of its four frequencies. Meanwhile the
+sum of expected squared gradients of V_+ is exactly 4/sigma^2 in the
+period limit, since different times differentiate in disjoint coordinates.
+Thus its unnormalized Fisher numerator at D=4b lies between
+
+      8 sinh(omega)/[4+4(4+h^2)]    and    8 sinh(omega)/4.
+
+As omega->0 the numerator scales as omega and its ratio to ||V_+||^2
+scales as omega^2. Set omega=a^p, 1<p<2. Then the one-tick loss of
+this nonlinear cut reading exceeds a^2 while its physical energy
+4 omega/a tends to zero. Conditional independence, the score bound
+D=4b, and the full late-time reweighting all hold in this example.
+They therefore cannot by themselves turn an order-a^p numerator into
+the positive physical shear threshold required by Gate G2.
+
+8. An eight-plaquette estimate using the actual exterior distribution
+
+Choose two different cuts on an infinite stationary transfer axis, on
+the aligned Wilson geometry above. On each cut take a bank of at most
+four separated fully free plaquettes with private edges and same-cut
+root paths as in section 1. Retain their within-bank simultaneous
+conjugacy classes as records Z_1 and Z_2. Require the two sets of private
+edges to share no action face and all transports to avoid every private
+edge. Consider any complex F=F(Z_1,Z_2), allowing arbitrary joint
+nonlinearity and every relative angle within each individual bank.
+
+Let E_i(F) be the sum of true weighted single-private-link variances
+in bank i, averaged in the original stationary path. With
+beta_4=c w_* (1+b)^(-56)exp[-16b/3], disintegrate conditional on the
+opposite bank Z_j. Further conditioning on the full exterior of bank i
+leaves its original four-plaquette resampling law. For fixed Z_j, F
+is a function of the within-bank simultaneous class. The pairwise
+variance lemma in section 2 works for any exterior mixing measure,
+including this disintegration. The local gap then gives
+
+          E_i(F) >= beta_4 E Var(F | Z_j),       i != j.
+
+Every centered G(Z_1) satisfies ||M G||<=r||G|| with r<1 independent
+of b and volume by the stationary thermal-cap estimate of
+TypicalWilsonExteriorsAndPhysicalEnergyOfSpatialCubeReadings.txt
+for at most four private plaquettes. For functions on distinct cuts,
+the transfer Markov property and contraction of further powers imply
+|Cov(G(Z_1),H(Z_2))|<=r sd(G)sd(H). Thus the projections onto the
+two centered observation spaces have joint sum of norm <=1+r.
+Indeed the operator adding two vectors from the two spaces has
+squared norm <=1+r by the covariance bound, and its product with
+its adjoint is that projection sum. It follows that
+
+         E_1(F)+E_2(F) >= (1-r) beta_4 Var(F).                       (8)
+
+For three scalar traces on one cut and two on the other, the known
+common scalar reset of cost kappa<1.182 per trace gives the stronger
+factor c w_* (1+b)^(-44) exp[-3 kappa b] by the same projection proof.
+This passes the bulk L^(-2) scale for five scalar traces. Equation (8)
+passes the bulk L^(-2) scale for up to eight plaquettes on the
+stated geometry for every reading of the pair of records. Only the
+marginal two-cut angle uses the genuine stationary ensemble. It
+explains precisely how averaging over the actual Wilson exteriors can
+overcome the five-block worst-pair obstruction. A function measuring
+additional orientations across the two banks through a connecting
+transport need not factor through (Z_1,Z_2). The estimate also does
+not identify a late shear preparation with a function on these two cuts.

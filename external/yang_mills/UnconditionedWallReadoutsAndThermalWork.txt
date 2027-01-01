@@ -1,0 +1,506 @@
+UNCONDITIONED WILSON WALL CORRELATIONS FOR ALL BOUNDED FIXED-STENCIL READOUTS
+18 November 2026. Analytical result on the matched isotropic cubic tori.
+It uses the microscopic Ward and pressure results named in section 2.
+The physical Yang-Mills mass gap is open.
+
+1. Uniformity over cutoff-dependent readouts
+
+Let B be any FIXED contractible rectangular spatial box in fine
+lattice units. At each cutoff let f be an arbitrary real, vertex
+gauge-invariant measurable function of all its links with |f|<=1.
+It can depend on beta and on the cutoff. Let C_f(u) be its true
+centered thermal imaginary-time autocorrelation on one spatial cut:
+
+ C_f(u)=Tr[rho exp(uH) f_0 exp(-uH) f_0],   f_0=f-E f,
+
+with f_0 acting by multiplication and the trace read in the energy
+basis. Here H=-log(T)/a for the positive normalized Wilson transfer
+on the gauge-invariant space, rho=exp(-P H)/Z. At integer u/a this
+is precisely the unconditioned periodic Wilson covariance. For every
+v>0 and integer d>=2,
+
+ limsup_(a->0) sup_(f: Var(f)>=v) C_f(ad)/Var(f)
+                      <= min(1,C_B(1+d)^(-8)).                          (1)
+
+Limits take fixed d and fixed physical period first. No uniform
+approximation at d growing with the mesh is asserted. This controls
+all bounded thresholdings and all nonlinear processing of that fixed
+spatial gauge orbit. Weak convergence of a few plaquette moments
+alone would not justify the supremum.
+
+Let nu_f be the signed-frequency probability with weights
+q_i |(f_0)_ji|^2/Var(f) at omega=E_j-E_i, q_i the thermal weights.
+Spectral Markov applied at integer d and then (1) give, for 0<theta<=1,
+
+ limsup_(a->0) sup_(f: Var(f)>=v) nu_f{a omega<=theta}
+    <= inf_(integer d>=2) exp(d theta) min(1,C_B(1+d)^(-8))
+    <= C'_B theta^8.                                                     (2)
+
+In particular any energy ceiling E_*(a)=o(1/a) receives vanishing
+weight, uniformly over those readouts, including all negative
+frequencies. This is a statement about their actual thermal work.
+It is relative to their equal-time norm and is a UV result.
+
+2. From the original Wilson conditional to total variation
+
+Tree gauge the box separately at the two spatial slices 0 and d.
+Connect their roots by a temporal path and use a common color frame.
+Let X be the vector of sqrt(beta) times the principal quaternion logs
+of the reduced non-tree spatial links on these slices. Ties on the
+cut locus may be assigned arbitrarily on a null set. Gauge-invariant
+functions are functions of the corresponding single-slice vector,
+invariant under a common spatial color rotation within that slice.
+
+The weak law of X is a centered Gaussian in the mesh limit. The
+specific input is NeutralPlaquetteMicroscopicWardLimit.txt, sections
+1-3, together with SU2WeakCouplingPressureAndHarmonicRemoval.txt on
+the isotropic cube. The latter removes the spatially constant harmonic
+part of the limiting curvature using beta E(1-tr(U_p)/2)->3/4.
+For each non-tree link take a finite spatial filling of its rooted
+tree loop. The scaled log of the loop is the signed sum of the
+root-transported scaled plaquette curvatures on this filling plus
+o_P(1). This follows by multiplying the finite based plaquette
+product, each factor being I+O_P(beta^(-1/2)); different finite
+root paths agree to that accuracy at the level of the scaled
+curvature limit. All loops here are fixed before taking the mesh
+limit. Thus the quoted joint curvature theorem applies to X.
+
+In fact this convergence is in TOTAL VARIATION. Here is the
+additional smoothing argument. Resample exactly the non-tree
+spatial links on the two slices, holding all others fixed. Complete
+the chosen trees and connecting path to a tree on a fixed enlarged
+box without using a resampled link. This is possible by going to
+an adjacent time slice to bypass a deleted spatial edge. The two
+chosen trees belong to its initial acyclic forest. Applying this
+tree gauge depends only on the exterior. All reduced exterior
+links needed in the actions have scaled logs tight jointly: each
+is a fixed rooted loop with a finite filling and the true local
+plaquette exponential bound applies. The size of this auxiliary
+box may depend on B and d. No conditional bound under an arbitrary
+global boundary value is used here.
+
+Given an exterior in a scaled compact set, write a free link as
+exp(x/sqrt(beta)). The exact conditional Wilson density in x
+converges in L1 to the Gaussian conditional from the quadratic
+linearized plaquette action. Its precision Q tensor I_3 is fixed,
+independent of the compact exterior parameters, and positive definite.
+Both temporal plaquettes at every resampled spatial link contain
+no other resampled link (d>=2, with the torus large). These give
+two identity diagonal contributions per link. The remaining spatial
+plaquettes add nonnegative quadratic forms. The mean depends linearly
+on the scaled frozen coordinates.
+
+To justify the L1 convergence uniformly on each such compact, keep
+one distinct temporal plaquette per resampled link. Its action is
+half the squared quaternion chord to an exterior staple within
+O_K(beta^(-1/2)) of I. On the entire principal log ball this gives
+beta S_retained >= c sum |x|^2-C_K after dropping other nonnegative
+plaquette terms (discard constants from faces with no resampled link).
+This uses |exp(x/sqrt(beta))-I| >= 2 |x|/(pi sqrt(beta)). The
+rescaled Haar Jacobians are bounded above; integrating on |x|<=1
+gives a positive lower bound on the rescaled normalizer on the compact
+of exteriors. Taylor expansion on each fixed x-compact gives the
+Gaussian exponent with that exterior's linearized means. Domination
+and the subsequence compactness of the exterior parameters give the
+asserted uniform L1 approximation.
+
+Average conditional laws. The scaled exterior variables are tight,
+so the resulting mixture is asymptotically within vanishing TV of
+mixtures of translates of ONE nondegenerate Gaussian with tight means.
+Those mixtures are precompact in L1: on a compact set of shifts the
+translation map is uniformly continuous in L1, so approximate by a
+finite net of shifts and discard arbitrarily small tail mass. The
+unique weak limit above identifies every L1 subsequential limit.
+It follows that the full two-slice law of X converges to the stated
+Gaussian in TV. The single-slice covariance of the limit is
+nondegenerate, also because it includes a nondegenerate conditional
+Gaussian noise. This reasoning uses the original Wilson conditional
+over a fixed finite number of noncommuting links, including all
+neighboring spatial interaction terms.
+
+3. Temporal decay in the limiting Gaussian and the uniform bound
+
+Write Sigma for the covariance of either single-slice Gaussian and
+K_d for their cross covariance. All entries of K_d are O_B((1+d)^(-4)).
+Indeed each is a finite double sum between spatial plaquette fillings.
+The Maxwell curvature covariance symbol between two spatial faces
+has a numerator in spatial difference symbols of absolute value
+<=C W, W=sum_(i=1)^3(2-2 cos k_i). The temporal Fourier integration
+of 1/(W+2-2 cos k_4) gives r(W)^d/sqrt(W(W+4)), where
+r(W)=(2+W-sqrt(W(W+4)))/2. The remaining integral is bounded by
+C(1+d)^(-4): near the origin its radial density is O(|k|^3 d|k|)
+and -log r(W) is comparable to |k|; away from zero it decays
+exponentially. Root paths affect only the finite filling coefficients.
+
+Whiten both single-slice vectors. The singular values of the
+cross covariance are at most
+alpha_d=||Sigma^(-1/2) K_d Sigma^(-1/2)|| <= min(1,C_B/(1+d)^4).
+In principal coordinates of the Gaussian pair the conditional expectation
+on Hermite degree l has operator norm <=alpha_d^l: products of normalized
+one-variable Hermite polynomials have multipliers equal to the products
+of the corresponding singular values. This also follows by expanding
+the Gaussian exponential generating functions. Every centered invariant
+function has zero first degree. The first-degree subspace consists of
+copies of the three-dimensional vector representation of rotations;
+simultaneous color rotation has no fixed vector there. Consequently
+the Gaussian centered covariance is bounded in absolute value by
+alpha_d^2 times the product of standard deviations.
+
+Pull each readout back to the log coordinates by exponentiation.
+The functions remain bounded by one and invariant under the color
+rotations. The TV error for joint and marginal first and second
+moments is o(1) independent of which function is chosen at the cutoff.
+Divide by the original variance >=v only after that comparison.
+This proves (1). The square in the Gaussian bound matters: the entire
+class consists of color singlets.
+
+4. Direct tests of a static susceptibility bound on the wall
+
+The static pressure curvature for multiplication by f_0 in the
+actual Wilson Hamiltonian is chi(f)=integral_0^P C_f(u) du. The
+spectral sum is nonnegative, symmetric under u -> P-u, and convex
+on [0,P], with endpoint value Var(f). Hence for 2ad<P
+
+  0 <= chi(f) <= 2ad Var(f) + P C_f(ad).
+
+Taking mesh first at fixed P,d, and then d arbitrarily large,
+gives vanishing susceptibility for all readouts in (1), uniformly.
+The same integral bounds a Cauchy-frequency-filtered susceptibility
+as in BalancedWilsonCutWorkAndStaticSusceptibility.txt, since its
+energy multiplier squared is <=1.
+
+A different calculation allows an explicitly growing footprint.
+Consider the sign of the real trace of a spatial rectangular Wilson
+loop with B consecutive private collinear edges on one side. Take
+the other sides and the loop on a distinct time slice outside the
+private set. No face contains two private edges. Conditional on the
+other fine links their SU(2) heat baths are independent. The character
+bound of StraightBlockedWilsonLinksAndSourceRecovery.txt, section 1,
+gives sup relative density error delta<=C exp(-c B/beta) from Haar
+for the loop product when B/beta is large. The sign has Haar mean
+zero. Thus its single-slice mean is at most delta in magnitude and
+its centered correlation satisfies 0<=C_f(a)<=delta+delta^2.
+By log convexity of the positive spectral sum, with
+L=log(C_f(0)/C_f(a)), the static curvature obeys
+
+  chi(f) <= 2a C_f(0)(1-exp(-L))/L + P C_f(a).
+
+Markov also gives nu_f{omega <= L/(2a)} <= exp(-L/2).
+In particular a bare macroscopic straight loop has overwhelming
+thermal work above an energy of order B/(a beta), while its physical
+static susceptibility vanishes. Log convexity on [0,a] accounts
+for noninteger times and includes the endpoint contributions.
+
+5. Finitely many readout locations anywhere on an entire spatial cut
+
+Fix the number k and the microscopic diameter of observed boxes, but
+allow their positions to vary arbitrarily with the regulator. Allow a
+bounded gauge-invariant readout to process their full link data jointly.
+Let d=d(a) with min(d,N-d) tending to infinity on an isotropic torus
+of fine side N. Then the joint gauge-orbit law of the observed boxes
+at times 0 and d approaches in TV the product of its two actual
+marginals, uniformly over the positions. In particular all these
+readouts with variance bounded below have vanishing thermal weight
+below EVERY E_*(a)=o(1/a). No quantitative rate in d(a) is asserted.
+
+Here are details of the independence needed for this extension. On
+any potentially contradicting subsequence divide the 2k centers
+into groups with bounded mutual lattice distances, passing to a
+subsequence so every relative distance either diverges or stabilizes
+and every bounded relative displacement stabilizes. Neighborhoods
+within each group now have a common root and fixed finite paths;
+different groups use different roots. No group contains both times.
+On each group take the subsequential rooted field limit on every
+fixed neighborhood, using tightness and a diagonal subsequence.
+Every marginal is the centered Maxwell Gaussian field of section 2.
+One must also show independence: Gaussian marginals alone do not
+imply this assertion.
+
+For a compactly supported edge test eta in one group the microscopic
+integration-by-parts identity of NeutralPlaquetteMicroscopicWardLimit,
+section 2, may be multiplied by any smooth bounded cylinder function
+of the other rooted groups. Indeed the original link variation and
+the finite paths defining its color frame have disjoint support from
+every such other test eventually. In the varying group use paths
+avoiding the varied edge, as in the original proof. Its errors are
+uniformly integrable and multiplication by a bounded test preserves
+the convergence. Thus for its curvature B_1 and other-group test g,
+
+  E[ g D_v f(B_1) ] = E[ g f(B_1) <B_1,v> ],       v=d eta.
+
+The closed span of these v is the range of the covariance projection
+Pi in the deterministic square-summable cochain space. For any finite
+cochain u, approximate Pi u by such v. The marginal Gaussian law
+implies <B_1,v> -> <B_1,u> in L2 because its covariance is Pi and
+the harmonic term has been removed. Use f=exp(it <B_1,u>); its
+directional derivative is it <u,v> f. The characteristic function
+E[g f] consequently solves phi'(t)=-t <u,Pi u> phi(t), phi(0)=E g.
+This factors every finite Fourier test of the first group from the
+others. Repeating proves mutual independence. This argument uses
+local Wilson derivatives even when group centers recede by an
+arbitrary number of lattice steps.
+
+Enclose each finite group of boxes on its own time slice in a fixed
+contractible box with a rooted tree. The gauge orbit of every original
+readout can be measured from the reduced coordinates so obtained:
+groups on disjoint vertex sets allow independent gauge choices.
+The conditional resampling argument of section 2 applies simultaneously
+to these finitely many enlarged boxes. Use disjoint local exterior
+trees and neighborhoods; temporal staples still provide private pins.
+The tight centers and nondegenerate Gaussian conditional smoothing
+give precompactness in L1. The just-proved independence identifies
+every joint TV limit as a product across the two times. Projection
+back to the observed orbits cannot increase TV. This contradicts
+any subsequence with nonvanishing TV error and proves uniformity in
+placements. For the spectral conclusion choose d(a) tending to
+infinity slowly enough that a d(a) max(1,E_*(a)) -> 0, d(a)<<N,
+then use spectral Markov on C_f(a d). This deduction gives absolute
+low-band mass tending to zero even without dividing by the variance
+if |f|<=1 and f is centered.
+
+One may also sum arbitrarily many centered readouts of this kind
+with sum of absolute coefficients bounded by a constant, even when
+the union spans the full physical wall. For the low-frequency
+spectral projection on Hilbert-Schmidt vectors, use the triangle
+inequality on the sum of the projected f_0 sqrt(rho) and the uniform
+absolute conclusion. Hence this whole class still has vanishing
+low-frequency norm. A coherent sum with growing coefficient cost,
+a nonlinear function of an increasing number of sites, and a
+nondiagonal quantum measurement are outside this bound.
+
+6. Where these successful bounds stop
+
+For any fixed normalized physical source the energy-difference law
+on its prepared cut vector is tight on the physical scale in the
+ordered limits. By (2), centered unit-variance fixed-stencil readouts
+have vanishing HS overlap with it: project both vectors onto omega<=M
+and its complement, apply Cauchy-Schwarz, and take M large after the
+Wilson limits. The same reasoning works on fixed finite replica
+products when the readout is uniformly bounded, separately gauge
+invariant, and accesses only fixed microscopic boxes: fixed tensor
+products preserve the TV convergence and the first invariant
+Hermite degree is still at least two.
+
+Thus one can bound and even make vanish the unconditioned wall
+susceptibility on entire classes of binary measurements. They are
+orthogonal in the limit to the finite-energy source preparations for
+which a common bound would prove a gap. No conclusion about a
+positive threshold for those physical states follows from (1)-(2).
+This is an analytical derivation; finite numerical checks are
+described in scripts/probe_yang_mills_balanced_cut_work.py.
+
+7. Growing Wilson flux averages and their actual thermal energy scale
+
+There is a family that tests how far the fixed-box conclusion extends.
+Take a real, smooth, compactly supported spatial test phi with nonzero
+integral. On a matched isotropic Wilson torus let b=beta, L=floor(b^(1/1000)),
+R=floor(b^(1/16)), and write ell=aL for the physical smearing radius
+up to the fixed size of the support of phi. At one time transport each
+spatial 12-plaquette in that support by spatial coordinate paths to a
+common root on the same slice. Form a three-color vector and one
+bounded, gauge-invariant real observable
+
+  S_L = L^(-1) sum_x phi(x/L) sqrt(b) Im(U_(12,x) transported to root),
+  f_L = exp(-|S_L|^2/(2 sigma^2)).
+
+The variance parameter sigma^2 is specified below. Although f_L is
+bounded by one, the sum of absolute coefficients inside its nonlinear
+readout grows as O(L^2). The following result concerns the original
+unconditioned thermal law at fixed physical period P as a -> 0.
+
+Let nu_L be the normalized thermal work distribution of centered f_L
+as in section 1. Then the law of ell omega converges weakly to a
+probability on [0,infinity). To give it explicitly put
+
+  dQ(u) = (1/sigma^2) pushforward under q -> |q| of
+       |phi-hat(q)|^2 (q_1^2+q_2^2)/(2|q|) d^3q/(2pi)^3,
+  sigma^2 = integral of the unnormalized density in this formula.
+
+Here phi-hat(q)=integral exp(-i q.x) phi(x) d^3x. The limit law is
+
+  sum_(j>=1) w_j Q^(*2j),    sum w_j r^(2j)
+     = [(4-r^2)^(-3/2)-1/8]/[3^(-3/2)-1/8].                         (3)
+
+All w_j are positive and sum to one. In particular the limiting
+cumulative weight of [0,x] is asymptotic to a strictly positive
+constant times x^8 as x decreases to zero. The rescaling is essential:
+ell tends to zero. For each fixed energy M the original probability
+of omega<=M tends to zero, even though the distribution in (3)
+reaches zero. This example has shrinking physical support and growing
+support in lattice units simultaneously.
+
+Derivation under the quantitative Wilson Ward and pressure inputs.
+Use (2)-(6) of GrowingDistanceNeutralPlaquetteEstimate.txt with the
+above R, and write eps=b^(-1/240)(log b)^(1/4). For a joint test of
+the two vectors at times 0 and d<=R, use a common root with the
+temporal segment to the second root. A joint radial readout is
+unchanged by this transport. These paths have length O(R), and all
+comparison loops in the link variations have fillings of size O(R^2).
+For real color coefficients c_p on the observed faces write
+Y=sum_p c_p.B_p, A=sum_p |c_p|. Put v=<c,Pi c>, with Pi the
+infinite-lattice curl projection acting on the three colors. Uniformly
+in d and in such c, the characteristic function obeys
+
+ |E exp(iY)-exp(-v/2)| <= C [A eps +
+                    A(1+A) R^3/sqrt(b) + A^2 R^(-2)].                 (4)
+
+To check (4), set F_t=exp(itY), 0<=t<=1. For each plaquette and
+color replace B_p by B(h_p), where h_p=d eta_p is the finite exact
+approximation to Pi delta_p in the cited note. Its L2 error is
+O(eps); |F_t|=1. Integrating each link derivative against the Wilson
+density gives E[B(h_p) F_t]=it <h_p,c> E F_t with error bounded
+by C R^3(1+A)/sqrt(b). Indeed the pointwise derivative formula for
+F_t is it F_t times the derivative of Y. Estimate every individual
+field derivative and the derivative of the action in L1 by (3) of
+the cited note, and use ||eta_p||_1<=C R. The sup-norm cochain
+error in replacing h_p by Pi delta_p is O(R^(-2)). Multiplying
+by the coefficients and summing gives the right side of (4) as
+an error in the equation F'(t)=-tv F(t) for F(t)=E exp(itY).
+Since v>=0, the forward solution kernel has modulus at most one.
+This proves (4) without estimates on polynomials of growing degree.
+
+For Fourier tests of the two vectors with parameters z in R^6,
+A<=C_phi |z| L^2. Averaging (4) against the integrable Gaussian
+Fourier weights of the radial readouts (also their squares) costs
+at most O_phi(delta_b) for first, second and joint moments, where
+
+  delta_b=L^2 eps + L^4 [R^3/sqrt(b)+R^(-2)] -> 0.                  (5)
+
+The comparison Gaussian is exact lattice Maxwell, on this growing
+stencil. Write v_L for its one-color one-time variance and K_L(d)
+for its one-color time covariance. These are the values at d=0 and
+d of the integral of
+
+  |L^(-1) sum_x phi(x/L) exp(i k.x)|^2
+       (D_1+D_2) r(W)^d/sqrt(W(W+4)) d^3k/(2pi)^3.
+
+The notation is that of section 3. Uniformly, K_L(d)<=C_phi
+min(1,(L/d)^4) for d>=1: the Fourier amplitude is bounded by
+C L^2(1+L|k|)^(-j) for every fixed j on the Brillouin cube
+by Poisson summation and rapid decrease. Integrating the radial
+majorant C L^4 (1+L|k|)^(-2j) |k| exp(-c d |k|) gives the claim.
+Changing variables q=L k and applying dominated convergence gives
+v_L->sigma^2>0 and K_L(floor(sL))->sigma^2 integral exp(-s u)dQ(u)
+for every fixed s>=0. Colors are independent in the comparison.
+The Gaussian integral for this radial observable at variance sigma^2
+gives centered covariance (4-r^2)^(-3/2)-1/8 when the correlation
+coefficient is r. Its limiting equal-time variance is
+3^(-3/2)-1/8>0. The same Gaussian determinant formula at v_L
+bounds the finite-L Gaussian covariance by C K_L(d)^2 uniformly
+for large L. Thus, in the actual Wilson measure,
+
+  C_f(ad)/Var(f_L) <= C_phi [(1+d/L)^(-8)+delta_b],  0<=d<=R.         (6)
+
+To read off the limiting spectral distribution, set y=ell |omega|.
+Detailed balance gives, on pairs of nonzero frequencies with fixed y,
+a conditional expectation of exp(-ad omega) equal to
+[exp(-s_L y)+exp(-(P/ell-s_L)y)]/[1+exp(-P y/ell)], s_L=d/L.
+Its difference from exp(-s_L y) is nonnegative and uniformly O(ad/P)
+when ad<P/2. This follows from 1-exp(-2s_L y)<=2s_L y and the
+exponential factor exp(-(P/ell-s_L)y). For d=floor(sL), the Laplace
+transforms of |ell omega| therefore converge to the generating function
+in (3) evaluated at r=integral exp(-s u)dQ(u). Continuity at s=0
+gives tightness and identifies the probability law. Negative frequencies
+with y bounded away from zero have exponentially small weight by
+detailed balance. The absolute-value limit has zero mass at zero, so
+the same weak limit holds for signed frequencies. For small x one has
+Q([0,x])~c x^4, c>0, by the nonzero integral of phi. Its twofold
+convolution is asymptotic to c^2 (4!)^2 x^8/8! by rescaling on the
+two-energy simplex. The total contribution from 2j>=4 is bounded
+by Q([0,x])^4. This proves the asserted threshold behavior of (3).
+
+There are two finite-mesh consequences. Spectral Markov with
+d=min(R,ceil(L/theta)) gives, for 0<theta<=1 and all large b,
+
+  nu_L{ell omega<=theta} <= C_phi [theta^8+(L/R)^8+delta_b].           (7)
+
+Also 0<=chi(f_L)<=C_phi [aL + P((L/R)^8+delta_b)]. Integrate up
+to aR by convexity between mesh times and sum (6); beyond aR use
+thermal symmetry and monotonicity up to half period. The estimate
+for chi is for unfiltered susceptibility and is absolute. It gives
+no rate at fixed physical footprint, where L is of order 1/a.
+
+In particular one cannot extrapolate a box-independent C_B in (1)
+to arbitrarily large fixed boxes. To see this in the precise order of
+limits of (1), first hold L,d fixed and send the mesh to zero for the
+same readout. The microscopic Gaussian law now gives exactly the
+v_L,K_L(d) formula. Then take d=L and increase L. The resulting
+normalized covariance tends to the strictly positive value of (3)'s
+generating function at r=integral exp(-u)dQ(u). On boxes of side
+proportional to L, any such (1) must allow C_B at least of order L^8.
+
+8. Testing the same growing measurement after a physical heat buffer
+
+To resolve what normalization after a heat buffer can change, consider
+two explicitly soluble, positive-transfer comparison theories on the
+infinite lattice. These are independent free real scalar fields, two
+per color, with observable curl nabla_1 phi_2 - nabla_2 phi_1 in
+place of the rooted plaquette vector. Use the same spatial smearing
+weights and the same radial readout as in section 7. Take dimensionless
+scalar mass u=0 or u=am for any fixed m>0. These comparisons isolate
+the inference from the mesoscopic estimates; they do not model the
+full interacting Wilson dynamics.
+
+For v=W+u^2 and E(v)=2 asinh(sqrt(v)/2), the one-color covariance
+K_(L,u)(d) has the section 7 integral with r(W)^d/sqrt(W(W+4))
+replaced by exp(-d E(v))/sqrt(v(v+4)). Uniformly for integer d>=0
+and 0<=u<=1,
+
+  |K_(L,0)(d)-K_(L,u)(d)| <= C_phi u^2 L^2 (1+d/L)^(-2).            (8)
+
+Differentiate that temporal factor in v. For W<=v<=13 the negative
+derivative, multiplied by D_1+D_2, is bounded by
+C exp(-cd|k|)(1/|k|+d) for k in the integration cube, using
+W comparable to |k|^2. Integrating against the squared Fourier
+amplitude from section 7 gives C L^4/(L+d)^2. For d<=L use rapid
+spatial Fourier decrease and d<=L; for d>=L integrate the time
+exponential directly. Integration in v over the interval of length
+u^2 proves (8), including d=0. Each K is bounded by
+C(1+d/L)^(-4). The centered radial Gaussian covariance is
+
+  [(1+v_0/sigma^2)^2-K^2/sigma^4]^(-3/2) - (1+v_0/sigma^2)^(-3),
+       v_0=K_(L,u)(0), K=K_(L,u)(d).
+
+For uL small and L large the equal-time variance is bounded below.
+As a smooth function of v_0 and K^2 this covariance vanishes at
+K=0 for every v_0. Its derivative in v_0 is therefore O(K^2)
+on the relevant compact set. Apply (8) at both 0 and d, including
+the normalization by the equal-time variance. The absolute difference
+of the two normalized radial correlations is bounded, at ALL d, by
+
+              C_phi (uL)^2 (1+d/L)^(-6).                              (9)
+
+Both theories therefore give the same (3) on the prescribed Wilson
+mesh schedule. But their normalized positive-physical-time sources
+have different spectral thresholds. To see this let t_0>0, and
+divide the connected covariance at t_0+t by that at t_0. This is
+the normalized heat autocorrelation of the centered readout after
+applying a heat buffer t_0/2 to the source vector. One may take
+integer spatial-transfer times approaching those physical times.
+With ell=aL, k=a p and u=am, for each fixed t>0 one gets
+
+  ell^(-4) K_(L,am)(floor(t/a)) -> J_m(t)
+    = |integral phi|^2 integral (p_1^2+p_2^2)/(2 sqrt(|p|^2+m^2))
+                       exp(-t sqrt(|p|^2+m^2)) d^3p/(2pi)^3.
+
+Indeed the Fourier amplitude divided by L^2 tends pointwise to
+integral phi since aL->0. Its magnitude is bounded independently
+of a. The remaining rescaled integrand is dominated by a constant
+times |p| exp(-c t |p|), an integrable function. Also v_0->sigma^2
+for both models by (8). Expanding the radial formula at K=0 shows
+that the variance after the physical heat buffer is asymptotic to a
+strictly positive constant times ell^8 J_m(t_0)^2. After normalization
+the limiting autocorrelation is exactly
+
+                         [J_m(t_0+t)/J_m(t_0)]^2.                     (10)
+
+The underlying one-particle measure has positive weight arbitrarily
+close to m and zero weight below m. Its twofold convolution in (10)
+has threshold 2m, including threshold zero in the massless example.
+On the trajectory L=floor(b^(1/1000)), ell^2 is smaller than any
+inverse power of b. Thus the original Ward uncertainty (5), even
+if available unchanged for all time separations, could accommodate
+both comparisons. To use the actual Wilson flux after this physical
+heat buffer one must estimate the original long-time covariance
+relative to its own small buffered variance. Neither that variance's
+asymptotic nor (10) has been derived for the interacting theory.

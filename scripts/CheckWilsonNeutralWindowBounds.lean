@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonNeutralWindowBounds
+
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.remove_smoothing
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.centered_square_pair
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.three_colors
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.two_replacements
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.smoothed_error
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.terminal_residual
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.divergence_input
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.scalar_inversion
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.component_inversion
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.cone_marginal_scalar
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.cone_marginal_face
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.vacuum_projection
+#print axioms UnifiedTheory.Audit.WilsonNeutralWindowBounds.spectral_tail

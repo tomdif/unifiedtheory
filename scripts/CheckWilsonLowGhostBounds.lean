@@ -1,0 +1,9 @@
+import UnifiedTheory.Audit.WilsonLowGhostBounds
+
+#print axioms UnifiedTheory.Audit.WilsonLowGhostBounds.gradient_pushthrough
+#print axioms UnifiedTheory.Audit.WilsonLowGhostBounds.inverse_pushthrough
+#print axioms UnifiedTheory.Audit.WilsonLowGhostBounds.tilt_recurrence
+#print axioms UnifiedTheory.Audit.WilsonLowGhostBounds.covariance_factorization
+#print axioms UnifiedTheory.Audit.WilsonLowGhostBounds.covariance_variance
+#print axioms UnifiedTheory.Audit.WilsonLowGhostBounds.gradient_perturbation
+#print axioms UnifiedTheory.Audit.WilsonLowGhostBounds.endpoints

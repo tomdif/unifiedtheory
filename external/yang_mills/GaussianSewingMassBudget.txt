@@ -1,0 +1,200 @@
+EXACT GAUSSIAN SEWING AND THE SPECTRAL CHANGE REQUIRED FOR A MASS
+2026-11-16. Seventeenth swarm round. Continuum Yang--Mills gap UNPROVED.
+
+1. What this establishes
+
+Exact integration of any number of free transverse Yang--Mills time
+steps preserves the physical excitation energy. The boundary pinning
+of a finite segment is not a mass term after that segment is sewn to
+its neighbors. The calculation below includes the integration constants,
+the actual Gaussian Perron vacuum, and a color-singlet excitation.
+
+A separate operator theorem gives a quantitative target for the nonlinear
+work. At a fixed positive physical step d, an actual normalized transfer
+with gap at least m must differ from a soft Gaussian reference by at least
+
+              exp(-2N theta)-exp(-m d)                  (1)
+
+in operator norm whenever the right side is positive; d=N a. This
+comparison does NOT assume the two vacuum vectors are equal. As the
+Gaussian spatial momentum tends to zero, the lower bound tends to
+1-exp(-m d). Thus a physical gap requires a finite change in the soft
+coarse transfer. This is a necessary condition, not a proof of that change
+or an obstruction to nonperturbative renormalization.
+
+2. An actual transverse block of the Wilson Hessian
+
+Use the same SU2 convention as the other notes: a(q)=1-Re q and
+U_mu(x)=exp(i epsilon A_mu(x).sigma). The quadratic Wilson action is
+one half the squared lattice curl, summed over three colors. On a
+periodic spatial lattice choose a nonzero Fourier momentum in direction1
+and a field polarized in direction2, independent of directions2,3.
+It is divergence-free and orthogonal to lattice gradients. Its spatial
+precision, for a normalized real Fourier profile, is
+
+             lambda=4 sin^2(k/2)>0.
+
+For two consecutive time slices with amplitudes X,Y in R^3, the full
+quadratic slab action is
+
+       lambda(|X|^2+|Y|^2)/4+|Y-X|^2/2.                 (2)
+
+The small fluctuation has been scaled by beta^(-1/2) here, so the
+quadratic coefficient of beta times the action has the form (2).
+
+The temporal links can equivalently be integrated in the quadratic
+theory: gauge gradients are orthogonal to this transverse mode and
+give an independent determinant. There is no electric quotient-metric
+replacement on a nonorthogonal coordinate system here.
+
+Equation(2) is a block of the ORIGINAL Hessian, not an arbitrary scalar
+example. We do not claim that the periodic Wilson measure has an isolated
+Gaussian minimum: its zero modes, flat holonomies, and nonlinear coupling
+are not controlled by this calculation. The following statements are
+exact for this positive-frequency quadratic block only.
+
+3. Integrate every internal variable and retain the normalization
+
+For one color put A=1+lambda/2=cosh(theta), theta>0, omega=sinh(theta).
+The unnormalized one-step transfer kernel is
+
+              K(x,y)=exp[-A(x^2+y^2)/2+xy].
+
+Its N-fold integral kernel, with ordinary Lebesgue measure at every
+intermediate slice, is exactly
+
+ K^N(x,y)=c_N exp[-d_N(x^2+y^2)/2+b_N xy],
+ c_N=(2pi)^((N-1)/2) sqrt(sinh(theta)/sinh(N theta)),
+ d_N=omega coth(N theta), b_N=omega csch(N theta).       (3)
+
+To prove this without dropping a determinant, the internal (N-1) by
+(N-1) precision has diagonal 2A and adjacent entries -1. Its determinant
+u_(N-1) obeys u_0=1, u_1=2A, u_j=2A u_(j-1)-u_(j-2), so
+u_(N-1)=sinh(N theta)/sinh(theta). Its endpoint inverse entries give
+
+ d_N=A-u_(N-2)/u_(N-1), b_N=1/u_(N-1),
+
+with u_(-1)=0 when N=1. Gaussian integration gives c_N and (3).
+Sewing lengths N and M integrates the shared endpoint with precision
+d_N+d_M, producing the factor sqrt(2pi/(d_N+d_M)) and Schur complement
+d_N-b_N^2/(d_N+d_M), -b_N b_M/(d_N+d_M), and its other diagonal.
+These are exactly the entries for N+M, with c_(N+M). No boundary
+determinant or conditional normalizer has been discarded.
+
+The normalized Perron vector is h(x)=(omega/pi)^(1/4)exp(-omega x^2/2).
+Its eigenvalue is l0=sqrt(2pi)exp(-theta/2). Equation(3) has the SAME
+Perron vector and eigenvalue l0^N; this follows directly by integrating
+against h. The ratios of the Hermite eigenvalues are exp(-jN theta).
+
+There are three colors. Common SU2 conjugation rotates their amplitudes
+as a vector. No linear color singlet exists; the nonzero centered radial
+quadratic
+
+       (|X|^2-3/(2omega)) product_color h(X_color)
+
+is a singlet eigenstate with normalized eigenvalue exp(-2N theta).
+It is orthogonal to the exact Gaussian vacuum. Its energy in physical
+units is therefore
+
+        -log(exp(-2N theta))/(N a)=2theta/a,             (4)
+
+independent of the amount of exact Gaussian blocking. This proves the
+claim without identifying sampler time with physical time.
+
+4. How a pinned segment loses its apparent mass when sewn
+
+The formula has a continuous lambda=0 limit:
+
+ K_0^N(x,y)=(2pi)^((N-1)/2)/sqrt(N)
+                         *exp[-(x-y)^2/(2N)].           (5)
+
+At y=0 its endpoint precision is 1/N. With both endpoints free its
+precision is N^(-1)[[1,-1],[-1,1]], with an EXACT constant zero mode.
+Sewing a chain of such blocks retains this zero mode; treating their
+individual pinned endpoint precisions as independent mass terms would
+give the wrong Schur complement. The kernel at lambda=0 has no L2
+Perron ground state on R, so (5) is a kernel identity and a limit, not
+a positive-gap or vacuum assertion at zero frequency.
+
+For lambda>0, integration against an infinite half-chain's ground
+boundary gives the self-energy omega=sqrt(lambda+lambda^2/4). It tends
+to zero with the momentum. In contrast d_N tends to 1/N when lambda
+tends to zero at fixed N. These distinct boundary conditions explain
+why a pinned segment can have a scale which disappears upon sewing.
+
+5. A necessary mass budget that allows the vacuum to move
+
+Let G be a positive self-adjoint reference operator with normalized
+vacuum h0, G h0=h0, and a normalized orthogonal singlet h1 with
+G h1=q h1, 0<q<=1. Other eigenvalues are not needed. Let T be an
+actual positive normalized transfer on the same identified Hilbert
+space. Its normalized vacuum h may differ from h0. Suppose
+
+ T h=h, and ||T restricted to h-perp||<=r<1.
+
+The two-dimensional span{h0,h1} contains a unit vector v orthogonal
+to h. On that span <v,Gv>>=q, while <v,Tv><=r. Hence
+
+                   ||T-G||>=max(0,q-r).                 (6)
+
+This is a direct min-max proof and makes no replacement of the actual
+vacuum by the reference vacuum. It remains true if the operators act
+on larger spaces by a stated isometric identification and the two
+reference states survive that identification. Establishing such a
+comparison for interacting gauge theories is a separate task.
+
+Apply (6) to the N-step Gaussian block and a proposed mass m: q is
+exp(-2N theta) and r<=exp(-mNa). This proves (1). For a physical
+spatial momentum p, k=a p and
+
+ theta=2asinh(|sin(a p/2)|), theta/a -> |p|.
+
+If Na->d>0, then q->exp(-2d|p|). Sending |p| to zero gives the lower
+budget 1-exp(-m d). At the fine one-step level this necessary change
+is only of order a; it would be incorrect to demand an order-one
+fine-step correction. The order-one statement is specifically about
+fixed positive PHYSICAL coarse time.
+
+6. Compare the required number of steps to the accepted schedule
+
+This uses the source at pinned revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98, not a guessed relation between
+a and beta. Paths below are relative to
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/.
+
+YM/Lattice/Scale.lean defines a as the inverse integer denominator
+(line99), scale=log(1/a) (line115), and proves a tends to zero.
+YM/RG/History.lean defines hatBeta=bar+c_G scale (line79) and the
+Selected.running property (lines229--240). With the endpoint m=N,
+and the public endpoint identification in YM/Source/Construction.lean,
+these give beta/log(1/a)->c_G>0. The exact SU2 normalization of c_G
+is checked separately in SwarmCollarDefectIteration.txt; no numerical
+value of it is needed for the following conclusion.
+
+Any N with Na->d>0 necessarily satisfies
+
+                 log N / beta -> 1/c_G.                (7)
+
+Thus fixed physical time contains exponentially many fine steps in
+beta. Every N=exp(o(beta)), including all powers of beta and of log
+beta, instead has Na->0. The existing joint weak-field windows in the
+swarm are valuable finite-lattice results, but their widths have this
+vanishing physical size. They do not yet control the coarse transfer
+whose required spectral change is measured by (1).
+
+Equation(7) is not an impossibility theorem for iteration or RG. A
+uniform local estimate can in principle be iterated across exponentially
+many steps. It states exactly the scale and the spectral effect which
+such an iteration must deliver. Neither this note nor the Gaussian
+sewing identity proves an interacting gap or proves that one cannot exist.
+
+7. Verification scope
+
+scripts/probe_yang_mills_gaussian_sewing.py checks original quaternion
+slab Hessians in transverse Fourier directions, exact rational Schur
+complements and determinants, composition including normalization,
+Perron normalization, singlet rates, zero-frequency sewing, and the
+moving-vacuum inequality on noncommuting finite matrices. The analytic
+proofs above, not the sampled checks, establish the universal identities.
+No Lean theorem, original periodic weak-limit theorem, or physical
+continuum mass gap is claimed.

@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonBulkNeutralBounds
+
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.reciprocal_step
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.width_contact
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.reciprocal_extrapolation
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.third_difference_sign
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.first_lagrange
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.even_lower_angle
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.odd_comparison
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.fold_upper
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.scaled_direction
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.projection_budget
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.oscillation_step
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.iterate_oscillation
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.matching_powers
+#print axioms UnifiedTheory.Audit.WilsonBulkNeutralBounds.integral_split

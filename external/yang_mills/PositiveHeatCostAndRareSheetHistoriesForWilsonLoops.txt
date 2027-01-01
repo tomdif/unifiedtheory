@@ -1,0 +1,288 @@
+POSITIVE PHYSICAL HEAT AND THE COST OF NEARLY FLAT WILSON SHEETS
+
+18 November 2026. A lower bound in the full physical source norm,
+including on the matched finite time circle. It pays for excluding
+near-flat histories which by themselves support an order-one neutral
+slow mode, even AFTER normalizing by the full positive-time signal.
+
+1. An actual Wilson one-step lower bound
+
+Use a finite SU(2) spatial torus, beta>=1, Wilson transfer K=w C w on
+the gauge-invariant Hilbert space. Here w is the positive magnetic
+half-weight; C is the product of central one-link kinetic convolutions
+with density exp(beta Re q). On all of spatial Haar space the temporal
+gauge projector commutes with w,C and gauge-invariant multiplication.
+Equivalently insert it throughout, extending K by zero on its kernel.
+Let T>=2 be the period in time ticks, Z=Tr K^T. Center a real spatial
+observable F in THIS thermal law. Suppose ||F||_infty<=2 and its
+spin degree at every one of its M involved spatial links is at most
+one; here a fundamental link has spin 1/2 and an adjoint link has
+spin 1. Put
+
+ V=Tr(F^2 K^T)/Z,       C_T(d)=Tr(F K^d F K^(T-d))/Z.
+
+For a numerical D independent of lattice size, beta and F, if M>=1,
+
+                       C_T(1) >= V^2 D^(-M).                       (1)
+
+Work first in the linkwise Peter--Weyl decomposition with spin tuple j.
+The kinetic eigenvalue c(j) is a product. Ratios on one link are ratios
+of I_(2j+1)(beta), the remaining common normalization cancelling.
+Multiplication by F preserves all unmarked spin indices and changes
+each marked spin by at most one. Each input or output tuple has at
+most 5^M possible opposite indices. Whenever j is an input, j' an
+output connected in this way, the one-link ratio obeys
+
+ c(j_e)/c(j'_e) <= D_0 [1+4j_e(j_e+1)/beta^2].                   (2)
+
+Indeed at most two successive integer Bessel order increments occur.
+I_m/I_(m+1)=2(m+1)/beta+I_(m+2)/I_(m+1)<=1+2(m+1)/beta. Downward
+order moves cost at most one since I_m(beta) decreases with order for
+nonnegative integers. See the integral proof in section 3 of
+PolynomialReferenceStrengthForConditionalWilsonSheet.txt.
+The product of at most two increments has the bound (2) for beta>=1.
+
+Write P_j for the orthogonal tuple projectors and -Delta_e for the
+unit-S^3 Casimir with eigenvalues 4j_e(j_e+1). In output block j'
+use Cauchy--Schwarz on the at most 5^M terms
+sqrt(c(j)/c(j')) P_j' F P_j v. Sum over j', using orthogonality of
+outputs and ||F||_infty<=2. It follows for the unprojected C that
+
+ ||C^(-1/2) F C^(1/2) v||^2
+     <= D_1^M <v, product_(e marked)(1-Delta_e/beta^2) v>.         (3)
+
+Truncate the input spin expansion first and use the closed inverse
+and quadratic-form convergence in the weighted domain. The bound
+acts without changing gauge invariance. The support size is charged
+once; there is no spatial volume cost on untouched links.
+
+Set B=w K^(T-1) w with the physical gauge projection if needed.
+B is positive as an operator AND has nonnegative integral kernel.
+Z=Tr BC. Apply Hilbert--Schmidt Cauchy--Schwarz to
+C^(1/2) F B^(1/2) and C^(-1/2) F C B^(1/2). Their pairing is
+Tr(B F^2 C)=V Z; the squared norm of the first is C_T(1) Z. By
+(3), the squared norm of the second is bounded by
+
+    D_1^M Tr[B C product_(e marked)(1-Delta_e/beta^2)].
+
+This trace is at most D_2^M Z. Indeed on a single normalized sphere
+coordinate x=Re q, Delta exp(beta x)/exp(beta x)=
+beta^2(1-x^2)-3 beta x. Hence |(1-Delta/beta^2)exp(beta x)| is
+bounded by 5 exp(beta x). On the product kernel the operations on
+distinct links factor, and integration against the nonnegative kernel
+of B gives the estimate. At fixed lattice size C is smoothing and
+all the differentiated-kernel traces are finite. Positivity of B^(1/2)
+as an integral kernel is unnecessary. This proves (1) with enlarged D.
+
+2. From one step to a fixed physical time
+
+In a positive-eigenvalue basis of the physical K with eigenvalues
+lambda_i>0, the probability weights lambda_i^T |F_ij|^2/(Z V)
+have total mass one for V>0. The d-th moment of lambda_j/lambda_i
+is exactly C_T(d)/V. No nonphysical zero eigenvectors contribute,
+since F preserves the gauge-invariant subspace and the physical
+K is injective. Jensen and time reflection give with r=min(d,T-d),
+
+                    C_T(d) >= V (V D^(-M))^r.                      (4)
+
+The stationary version follows directly by the Perron limit for a
+fixed centered observable, recentering at each T. All matched-period
+claims above were first established on that very period.
+
+For the fixed-physical-contour observable in sections 5-6 of
+TwoLinkWilsonSheetReferencesAtThermalStrength.txt, M=O(N) including
+both contours and the simple middle connector. The connector occurs
+as an adjoint transport and the two separate loops have fundamental
+degree. The true centered thermal variance tends to 3/16 by integrating
+the independent selected collinear contour links. Thus for T=N and
+d<=T/2 the exact positive-time Gram satisfies
+
+           C_T(d)>=exp(-C N d) >= exp(-C' N^2),                   (5)
+
+uniformly in d>=1 on the fine tail. In the stationary finite-spatial-
+volume transfer the first bound holds as well. This lower bound is
+compatible with the upper perimeter suppression exp[-cN/(1+beta)]
+already at d=2. In particular the lower bound is on the exact
+vacuum-subtracted/same-period-centered signal, despite cancellations
+in its signed path-integral expression.
+
+3. Excluding near-flat slabs relative to that positive-time Gram
+
+At a specified interior time choose one of the observed mu-sheets
+and a transverse rectangle of fixed positive physical area. Mark
+m>=c N^2 disjoint pairs of corresponding elementary squares at the
+two endpoints of that sheet as in
+TypicalCurvatureMismatchOnConditionedWilsonSheets.txt, sections 2-3.
+Call the time bad when fewer than half the pairs have class-angle
+difference >=kappa_0/sqrt(1+beta), with the fixed numerical kappa_0
+from that note. The event is measurable in the complementary links.
+For any K distinct specified times, the probability that every one
+is bad is <=exp(-c_0 N^2 K). Indeed for each choice of failed pairs
+their single private edges do not occur in the other tested
+holonomies, even between adjacent time slices. Iterating the
+conditional one-link bound and summing over choices costs at most
+(2/4)^(m K). The same estimate holds for arbitrary prescribed slab
+endpoints if all the tests are interior. Constants can depend on
+the physical area and fixed period P.
+
+Let A_K mean at least K bad times inside the chosen interval of at
+most C_0 N ticks. Then Pr(A_K)<=(C_0 N)^K exp(-c_0 N^2 K). For the
+bounded actual centered F, the absolute signed contribution from
+A_K to C_T(d) is at most ||F||_infty^2 Pr(A_K). Divide by (5).
+Choosing a fixed integer K>(C'+1)/c_0 gives, uniformly for the
+separations in (5) at the matched period and on the fine tail,
+
+ |E_W[ F(0) F(d) 1_(A_K) ]| / C_T(d) <= exp(-c_1 N^2).           (6)
+
+The same reasoning applies to two insertions with stationary Perron
+endpoint weights and d<=C_0 N. The normalization is the true signal
+at that separation. Centering remains the original full-law centering
+in both pieces. The distributed reference-loop exteriors and small
+finite-lattice neighborhoods of them have all tested times bad, so
+their slow conditional rotor cannot account for an appreciable
+fraction of this fixed-physical observable's actual heat Gram.
+
+Equation (6) handles an extensive failure of transverse curvature
+mismatch on one chosen sheet. The good histories can still carry a
+slow singlet, through the constrained spins, the complementary links,
+or their correlations. Neither (4) nor (6) bounds the ratio of two
+positive-time Grams on those histories by a strict physical-time
+exponential. Uniformity in spatial period and a common positive mass
+on a dense continuum source space are also open.
+
+4. Uniform one-link small-ball payment for any fixed spin bound
+
+Fix a half-integer s_*>0 and write L=2s_*. A one-link polynomial with
+Peter--Weyl spins at most s_* is the restriction to the quaternionic
+unit sphere of an ordinary polynomial of degree at most L: the spin-j
+representation is the 2j-th symmetric power of the fundamental one.
+Coefficients may be complex and may depend on the other links.
+
+In the original Wilson path law the conditional distribution of any
+one spatial link given ALL other spacetime links has vMF density
+proportional to exp(kappa b.q), with b unit and 0<=kappa<=6 beta.
+This holds on the matched period and in the two-sided stationary path,
+using an interior tick of an open segment with actual Perron endpoint
+weights. For every such density and every polynomial p above,
+
+   E_kappa,b |p(q)|^2 >= c_L (1+beta)^(-2L) ||p||_infty^2.         (7)
+
+To see the chart and exponent explicitly, rotate b to the scalar unit
+and use stereographic coordinates
+
+    q(y)=((1-|y|^2)/(1+|y|^2), 2y/(1+|y|^2)),      y in R^3.
+
+Then S(y)=(1+|y|^2)^L p(q(y)) is a polynomial of degree <=2L.
+Take r=c(1+kappa)^(-1/2) with fixed small c. The vMF density in
+Lebesgue y coordinates on |y|<=r is at least c' r^(-3).
+Indeed angular Haar has radial weight proportional to sin(theta)^2,
+and 1-cos(theta)>=2 theta^2/pi^2 gives the normalizer upper bound
+C exp(kappa)(1+kappa)^(-3/2). The tilted exponential is within a
+fixed factor of exp(kappa) on the indicated ball and its stereographic
+Haar Jacobian is bounded below there.
+
+Let a_alpha be the monomial coefficients of S. Scaling the ball to
+unit size and using positivity of the finite monomial Gram matrix gives
+
+ r^(-3) int_(|y|<=r)|S(y)|^2 dy
+   >= c_L sum_alpha r^(2|alpha|)|a_alpha|^2
+   >= c_L r^(4L) sum_alpha |a_alpha|^2.
+
+The last coefficient sum controls ||p||_infty^2: each
+y^alpha/(1+|y|^2)^L is bounded by one for |alpha|<=2L, and the
+omitted sphere point follows by continuity. The denominator is
+bounded above on the small ball. This proves (7) uniformly in the
+mode, the concentration and all polynomial coefficients. For the
+spin<=1 class, L=2 and the power is four. The order is sharp for
+this full single-link class: p(q)=(1-b.q)^L has supremum 2^L and
+second moment of order kappa^(-2L) as kappa grows, by angular scaling.
+This sharpness concerns arbitrary one-link polynomials, not a claimed
+lower example in the globally gauge-invariant centered sector.
+
+There is an improvement when p is even under q -> -q. For integer
+s_* one may take L=2s_* even; multiplying its lower homogeneous
+components by suitable powers of |q|^2 writes p as a homogeneous
+polynomial P_L of degree L on the sphere. In the central chart
+q=(b+y)/sqrt(1+|y|^2), y perpendicular to b, the numerator P_L(b+y)
+has degree <=L. Its coefficients determine P_L everywhere by
+homogeneity and bound its supremum on the unit sphere. The same cap
+and Gram argument now gives c_L(1+beta)^(-L), including the power
+two for pure integer spins <=1. Local link-center evenness is an
+extra hypothesis; global electric-center neutrality alone does not
+imply it on each marked link.
+
+5. True variance and a relative positive-heat bound for general sources
+
+For a nonzero real one-slice source with per-link spin bound s_*, center
+it in the actual law and call the result F. Suppose M>=1 spatial links
+are involved; no independence or separation is required. Iterating
+(7) gives on the original normalized thermal measure, or in its
+stationary vacuum,
+
+     V=E F^2 >= [c_L(1+beta)^(-2L)]^M ||F||_infty^2.                (8)
+
+Fix a tuple attaining the global maximum of |F|. On applying (7) to
+one coordinate conditionally, the supremum there is at least |F|
+evaluated at that chosen coordinate with all other actual coordinates
+held fixed. Replace only this argument in the polynomial, then take
+the expectation in the original measure. Continue conditioning the
+new integrand on the remaining selected links one at a time, always
+in the SAME original Wilson measure. Each frozen argument is now
+irrelevant to the integrand; no independence of the unfrozen marked
+links or bounded density ratio for a forced exterior is used. At the
+last step the integrand is the squared global supremum. The conditional
+argument applies to nongauge-invariant intermediate integrands in the
+original Haar path law. For an uncentered real input, the centered
+supremum is at least half its oscillation. Separate link-center
+evenness improves (8) by the exponent reduction from section 4.
+
+For general fixed s_* the one-step proof in section 1 continues to
+hold with D_L^M ||F||_infty^2 as the factor in its second HS squared
+norm, after division by Z. In the integer label ell=2j there are at
+most 2L+1 neighboring labels on each marked link. The Bessel
+recurrence of section 1 bounds its kinetic ratio by
+
+  C_L (1+ell/beta)^L
+       <=D_L [1+ell(ell+2)/beta^2]^k,           k=ceil(L/2).
+
+The full output sums use the true multiplication norm ||F||_infty.
+For the trace estimate the k-th derivative polynomial remains bounded
+on the kernel uniformly in beta>=1. Explicitly, conjugating
+1-Delta/beta^2 by exp(beta x) on a polynomial p(x), x=Re q, gives
+
+ (x^2+3x/beta)p+
+ [3x/beta^2-2(1-x^2)/beta]p'-(1-x^2)p''/beta^2.
+
+Its k-fold iterate applied to 1 has fixed bounded degree and bounded
+coefficients for beta>=1, with constants depending only on k.
+Therefore |(1-Delta/beta^2)^k exp(beta x)|<=C_k exp(beta x).
+Use this once per marked link against the nonnegative kernel B as
+in section 1. This verifies the fixed-higher-spin extension without
+any uniformity claim when s_* itself grows.
+
+For r=min(d,T-d), Jensen and (8) now yield
+
+ C_T(d)/V >= [V/(D_L^M ||F||_infty^2)]^r
+           >= exp[-C_L M r log(2+beta)].                            (9)
+
+This is independent of both source amplitude and the coefficients
+of the spin-bounded polynomial, even if these vary with the lattice.
+The corresponding stationary estimate uses r=d. For M=O(N) on a
+matched circle and r=O(N), (8)-(9) in particular lower-bound
+C_T(d)/||F||_infty^2 by exp[-C N^2 log(2+beta)]. The explicit
+nondegenerate contour in (5) has the stronger exp(-C N^2) bound.
+
+For the bad-time event A_K on one physical-area sheet from section 3,
+take K=ceil(A log(2+beta)), with A sufficiently large depending on
+the fixed spin bound, support constant, physical time window and
+sheet area. If the specified interval has fewer than K eligible times
+the event is empty. Otherwise its probability bound and (8)-(9) give,
+uniformly over the nonzero centered sources just described,
+
+ |E_W[F(0)F(d)1_(A_K)]|/C_T(d) <= exp[-c N^2 log(2+beta)].           (10)
+
+Indeed the numerator is <=||F||_infty^2 (C_0N)^K exp(-c_0 N^2K).
+The same comparison holds on the stationary slab for d=O(N). This
+pays the exceptional histories relative to the actual positive-heat
+signal for an entire source class. The joint dynamics on the remaining
+histories and the large-physical-time slope of that signal are open.

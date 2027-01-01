@@ -1,0 +1,595 @@
+Small Gaussian midpoint fields in every physical Wilson state
+19 November 2026. Analytic finite-regulator result; no mass gap is claimed.
+
+Use the original stationary SU(2) Wilson transfer and the Gaussian
+midpoint observation in GaussianObservationsOfHeatPreparedWilsonStates.txt.
+There are two complementary facts. Gauge invariance makes the first
+singlet response vanish at a zero observation field. Nevertheless, the
+entire small-field region has an exponentially small probability in EVERY
+physical midpoint state, including the two confined Perron banks. The
+second assertion is a positive-operator comparison, not an estimate in
+the vacuum measure alone.
+
+1. Exact one-link spectral comparison
+
+Normalize Haar on SU(2)=S^3 to one. Write q.r for the Euclidean quaternion
+inner product, and put
+
+ Z_b = int exp(b q.r) dq = 2 I_1(b)/b,
+ C_b(q,r) = exp(b q.r)/Z_b,                       b>0.
+
+The Gaussian midpoint identity, with W in R^4, is
+
+ exp(b q.r) = (2 pi b)^(-2) exp(-b)
+       int exp[-|W|^2/(2b)] exp(W.q) exp(W.r) dW.                 (1)
+
+Let C_b^[R] be the same kernel with the integral restricted to |W|<=R.
+It is a positive self-adjoint operator, as is C_b-C_b^[R]. Both kernels
+are invariant under the full simultaneous O(4) action on q,r. On degree-l
+spherical harmonics, with nu=l+1, the unmarked eigenvalue is
+I_nu(b)/I_1(b). The ratio of marked to unmarked eigenvalues is EXACTLY
+
+ F_nu(b,R) = exp(-b)/(b I_nu(b))
+               int_0^R t I_nu(t)^2 exp[-t^2/(2b)] dt.            (2)
+
+For the constants, radial measure on R^4 is 2 pi^2 t^3 dt times
+normalized spherical measure. The operator with kernel exp(t q.r)
+has eigenvalue 2 I_nu(t)/t. The angular integral of
+exp(t n.q) exp(t n.r) is its operator square. Substitution into (1)
+therefore gives the raw marked eigenvalue
+2 exp(-b)/b^2 times the integral in (2), while the raw unmarked
+eigenvalue is 2 I_nu(b)/b.
+
+Taking R=infinity in (1) proves the normalization identity
+
+ int_0^infinity t I_nu(t)^2 exp[-t^2/(2b)] dt = b exp(b) I_nu(b).
+
+Thus F_nu is a distribution function. For successive nu the ratio
+of their normalized densities is a positive constant times
+[I_(nu+1)(t)/I_nu(t)]^2, an increasing function of t. Indeed
+I_(nu+1)(t)/I_nu(t) is the mean of x under the density proportional
+to exp(tx)(1-x^2)^(nu-1/2) on [-1,1]; its derivative is a variance.
+The increasing-likelihood-ratio order implies F_(nu+1)(b,R)<=F_nu(b,R).
+Consequently, with epsilon_b(R)=F_1(b,R),
+
+                    0 <= C_b^[R] <= epsilon_b(R) C_b             (3)
+
+in positive-operator order. This controls every spherical degree,
+including arbitrarily high degrees. The maximum ratio occurs in the
+constant harmonic sector. No truncation of the Peter-Weyl expansion
+or pointwise comparison of the two kernels is asserted.
+
+2. Size of the scalar bound
+
+For fixed 0<R<infinity let A_R=int_0^R t I_1(t)^2 dt. The fixed-order
+Bessel expansion gives
+
+ epsilon_b(R) = sqrt(2 pi) A_R b^(-1/2) exp(-2b)
+                       [1+O_R(b^(-1))],                  b->infinity. (4)
+
+Here I_1(b)=exp(b)/sqrt(2 pi b) [1-3/(8b)+O(b^(-2))]. The remaining
+integral differs from A_R by O_R(b^(-1)). In particular
+epsilon_b(R)<=C_R b^(-1/2) exp(-2b) for b>=1. Also
+A_R=R^4/16+O(R^6) as R decreases to zero.
+
+There is a useful expanding-ball version. For each FIXED 0<delta<2,
+an endpoint Laplace estimate, using
+t I_1(t)^2=exp(2t)/(2 pi)[1+O(1/t)], gives
+
+ epsilon_b(delta b) =
+    b^(-1/2) exp[-(2-delta)^2 b/2]
+       /[sqrt(2 pi)(2-delta)] [1+O_delta(b^(-1))].                (5)
+
+The exponent 2t-t^2/(2b) has positive derivative 2-delta at the upper
+endpoint. Contributions from a fixed bounded t range are exponentially
+smaller for fixed delta>0. Formula (5) is not uniform as delta approaches
+zero or two. A rough bound sufficient without endpoint asymptotics is
+epsilon_b(R)<=C b^(-1/2) R^4 exp(-2b+2R), obtained from
+I_1(t)<=t exp(t)/2 and I_1(b)>=c exp(b)/sqrt(b).
+
+3. The original magnetic interaction and Perron factors stay in place
+
+Let M be the number of spatial links, C=C_b tensor ... tensor C_b the
+temporal-gauge kinetic operator, w the actual magnetic half-weight, and
+K=w C w. Let lambda be its Perron eigenvalue and h its positive
+Haar-L2-unit eigenfunction. The physical stationary space is L2(pi),
+pi=h^2 dHaar, and the unitary U f=h f identifies its transfer with
+
+                        P = U^(-1) K U / lambda.
+
+The Gaussian midpoint conditional expectation T from the cited note
+satisfies T* T=P on physical functions. For a set J of m DISTINCT
+spatial links define the midpoint event
+
+                        A_J={|W_e|<=R for every e in J}.
+
+The inserted kinetic operator is the tensor product with C_b^[R] on
+J and C_b elsewhere. Tensor positive order in (3), followed by the
+UNCHANGED w sandwich and Perron unitary, proves
+
+                   0 <= T* 1_(A_J) T <= epsilon_b(R)^m P.         (6)
+
+No spatial separation or noncofacial assumption on J is necessary.
+The tensorization occurs in the exact kinetic product before the
+magnetic sandwich. The radial mark is invariant under the simultaneous
+endpoint vertex gauges, so all these operators commute with the gauge
+projection; restriction to the physical subspace preserves (6).
+
+For every nonzero physical f in L2(pi), its midpoint probability law
+has density |Tf|^2/<f,Pf> relative to the original midpoint law rho.
+Equation (6) gives
+
+             Pr_(|Tf|^2 rho / <f,Pf>)(A_J) <= epsilon_b(R)^m.     (7)
+
+This includes arbitrary cutoff-dependent functions and arbitrary
+physical energies. It uses neither a sup norm nor an energy-band
+bound. For the confined Perron function h_D of a gauge-invariant cut
+set D, <h_D,P h_D>=r_D. Hence (7) applies to its ACTUAL one-transition
+confined midpoint law, whose density is (T h_D)^2/r_D. The same
+statement holds for the complementary bank separately.
+
+For unrelated complex endpoint vectors the valid polarized estimate is
+
+ |<u,T*1_(A_J)T v>| <= epsilon_b(R)^m
+                         sqrt(<u,Pu><v,Pv>).
+
+It is not a relative bound by |<u,Pv>|, which can cancel.
+
+In fact there is joint stochastic domination, not just the intersection
+bounds (7). Let xi=w h f and decompose xi into its orthogonal product
+spherical-harmonic sectors indexed by the degrees l_e. For ANY bounded
+radial mark Psi((|W_e|)_e), angular integration makes its inserted kinetic
+operator diagonal in these sectors. Its eigenvalue is the product of
+the ordinary kinetic eigenvalues times the expectation of Psi under
+INDEPENDENT radius laws
+
+ p_(l_e+1)(t) dt = exp(-b) t I_(l_e+1)(t)^2 exp[-t^2/(2b)]
+                              dt / [b I_(l_e+1)(b)].
+
+Consequently the full radius vector under |Tf|^2 rho/<f,Pf> is the
+positive mixture of these product laws with weights proportional to
+||xi_l||^2 product_e [I_(l_e+1)(b)/I_1(b)]. These weights sum to one;
+they include the true magnetic factor and the state. Each radius law
+stochastically dominates p_1 by the likelihood ordering in section 1.
+A common-uniform quantile coupling therefore makes the entire radius
+vector coordinatewise at least an IID p_1 vector. In particular the
+bad-edge indicators 1_{|W_e|<=R} are stochastically dominated by IID
+Bernoulli(epsilon_b(R)) variables. EVERY increasing decision about the
+bad-edge set, including connectivity or large-cluster events, inherits
+the corresponding independent-percolation upper bound. This is not a
+claim that the observation angles, posterior links or magnetic fields
+are independent.
+
+The uniform constant is sharp even on the physical space at a fixed
+regulator. Take f=1/(w h), followed by any scalar normalization. This
+is gauge invariant and belongs to L2(pi), since the positive continuous
+w has a positive minimum on the compact cut. Then xi=w h f is constant,
+so only the all-degree-zero sector occurs. Its midpoint radii are
+exactly IID p_1, and (7) is equality. No bounded physical-energy or
+continuum-calibration property is asserted for this particular state.
+
+4. Simultaneous exclusions on a physical spatial torus
+
+On a cubic spatial graph of bounded degree, the number of connected
+m-edge sets is at most C M C_0^m. Applying (7) and a union bound shows
+that the probability of any connected all-small-field set of m edges
+is at most C M [C_0 epsilon_b(R)]^m in EVERY midpoint state above.
+Thus any bad cluster with at least m edges can be excluded at this
+same price, since it contains a connected subset with exactly m edges.
+
+For fixed physical spatial side, M=O(a^(-3)). If
+b/log(1/a)->c_G=11/(3 pi^2), then for fixed R the bound is
+
+                     a^(2 c_G m-3+o(1)).                          (8)
+
+For any prescribed p>0 choose a fixed integer m>(p+3)/(2c_G) to
+obtain o(a^p). For R=delta b, replace 2 by (2-delta)^2/2 in this
+criterion. No independence of overlapping cluster events is needed.
+
+In particular the six spatial edges incident to a vertex form a
+possible gauge-blind star. For fixed R, the probability that ANY such
+star has all six fields at most R is O(M epsilon_b(R)^6), uniformly
+in every midpoint state. Its exponent is 12c_G-3=44/pi^2-3>1,
+so it is o(a). This assertion concerns simultaneous small norms;
+it does not claim that the remaining fields form well-conditioned
+non-Abelian observation frames.
+
+The same o(a) star exclusion holds at the genuinely growing threshold
+R=delta b for every fixed 0<delta<2-2 pi/sqrt(11), by (5). In this
+case the power is 3c_G(2-delta)^2-3>1. It says that every vertex has
+at least one incident field exceeding delta b, apart from an event
+with this uniformly paid midpoint probability; it does not require
+all six fields at a vertex to be large.
+
+5. What Gauss law removes at a zero field
+
+At W=0 the genuine posterior is q_0(dy)=const w(y)h(y)dy. It is gauge
+invariant and has strictly positive density at finite regulator. For
+every gauge-invariant f in L2(q_0),
+
+                        Cov_(q_0)(f,Y_e)=0                         (9)
+
+for every link e. A vertex center flip changes Y_e's sign while leaving
+the prior and f fixed. Nonconstant physical f can still have positive
+conditional variance. Thus a pointwise lower bound of the first-order
+Gaussian response by that variance cannot hold at every record.
+
+More generally let F be any forest of spatial links. Under ANY
+gauge-invariant prior, its link marginal is product Haar and independent
+of every invariant observable f, in the following precise sense:
+
+ E[f A(Y_F)] = E[f] int A(z_F) dHaar(z_F)                            (10)
+
+for every bounded measurable A. To prove (10), average the vertex gauges
+in the expectation. Their action on a forest is transitive, and its
+averaged link configuration is product Haar (remove leaves successively).
+The same argument works for integrable, not necessarily positive, f.
+
+Consequently tilting q_0 by an arbitrary external field supported only
+on a forest leaves m_f(W)=E_(q_W)f exactly equal to m_f(0). On a spatial
+graph with girth g, every term of degree less than g in the Taylor
+expansion of m_f(W)-m_f(0) vanishes: each underlying link support is
+a forest, including terms with repeated powers of the same link.
+In particular on a nondegenerate cubic torus with periods at least four,
+
+ m_f(W)-m_f(0)=O(||W||^4),
+ sum_e |Cov_(q_W)(f,Y_e)|^2=O(||W||^6),              W->0.          (11)
+
+These local Taylor constants may depend on the regulator and f; no
+dimension-free Taylor bound is used. The first possibly nonzero
+coefficients involve actual plaquette covariances. Statements (9)-(11)
+explain why unqualified linear completeness is not a physical variance
+bound. Equations (6)-(8) show that the simplest small-field obstruction
+can nevertheless be priced in the actual source-weighted norm.
+
+6. Remaining physical question and verification
+
+The exclusion of small Gaussian fields does not bound the singlet
+response on its complement. At one fixed posterior there are only
+finitely many first-order link-coordinate tests; a nonconstant
+invariant function may be orthogonal to all of them. The integrated
+precision response in the companion note recovers a genuine heat loss,
+but a positive physical lower bound on that loss for all required late
+preparations remains an additional Wilson estimate. No claim of a mass
+gap, of an unconditioned source replacement, or of typical independent
+magnetic cells is made here.
+
+Independent analytic audit: real_transfer_attack checked the harmonic
+normalizations, the likelihood-ratio order, tensor positive order,
+gauge restriction, unchanged magnetic sandwich and ground-state
+transformation. An independent mpmath calculation at 45 decimal digits
+checked the CDF order at b=0.5,2,10, each with three radii, and degrees
+nu=1,2,3,6,12. Nine full-integral normalizations had maximum residual
+8.8e-47. For R=1 and b=20,50,100, exact/(4) was respectively
+1.00226021, 1.00077940, 1.00036969. For R=b/2, exact/(5) was
+0.91646201, 0.96791414, 0.98413932. These are numerical checks of
+the displayed formulas, not proofs of their uniform quantifiers.
+The fixed-R star exponent is 1.45813208026. No Lean verification of
+these analytic statements is claimed.
+
+7. Noncommuting frames from the actual angular midpoint record
+
+Put U_e=W_e/|W_e|. The zero event has probability zero. At a root take
+two genuine plaquette holonomies of U, possibly brought to that root
+by paths. Give each plaquette one private edge that occurs exactly once,
+does not occur in the other based loop, and occurs in no connector.
+Choose a packing of such pairs without reuse of private edges in any
+other based loop. Such a packing has positive density in three spatial
+dimensions: one can for example use well-separated fixed-size cells
+containing two edge-disjoint squares based at one common corner, one
+in the +1,+2 plane and one in the -1,+3 plane.
+
+In the original stationary Wilson pair, conditional on both endpoint
+cuts, W_e=b(x_e+y_e)+sqrt(b) Z_e with independent standard R^4
+normal Z_e. The mean has norm <=2b even for rough endpoints. Freeze
+also all nonprivate W coordinates. Conditional on these data each
+plaquette holonomy is an orthogonal transform of the direction of one
+Gaussian, including quaternion inversion if the private edge is reversed.
+These directions are independent across the chosen private links.
+
+For any fixed real two-plane P in R^4 and X=m+Z with |m|<=2sqrt(b),
+write P also for its orthogonal projection. Uniformly for b>=1 and
+0<k<=1/2,
+
+     Pr( |PX| <= k |X|/sqrt(b) ) <= C k^2.                        (12)
+
+Indeed this implies |PX| <= k |(I-P)X|/sqrt(b-k^2). Conditional on
+the orthogonal component, the two-dimensional Gaussian PX has density
+at most 1/(2 pi). Its disk probability is at most half the squared
+radius. The complementary squared norm has mean at most 2+4b.
+The same estimate holds after any fixed orthogonal change of coordinates.
+
+For a pair of holonomies q,r let u=Im q and v=Im r. Apply (12) to
+the two-plane perpendicular to span{1,Im r} after conditioning on r,
+and in reverse order after conditioning on q. The zero imaginary
+parts have probability zero. Except on a conditional event of
+probability <=C' k^2, both |u| sin(angle(u,v)) and |v| sin(angle(u,v))
+exceed k/sqrt(b). Thus the matrix with columns
+
+                 u, v, (u cross v)/sqrt(|u|^2+|v|^2)
+
+has smallest singular value at least k/sqrt(2b). Indeed the third
+column length is at least the smaller of these two perpendicular
+lengths divided by sqrt(2). The two in-plane squared singular values
+have product |u cross v|^2 and sum |u|^2+|v|^2.
+
+Fix k small so the conditional single-pair failure is at most 1/16.
+Among m such pairs at least half succeed outside an event of conditional
+probability <=2^m (1/16)^(m/2)=2^(-m). Concatenating their sqrt(b)-
+scaled triads gives smallest singular value >=k sqrt(m)/2. Parallel
+transport of individual triads to a common root leaves each lower bound
+unchanged. For B prescribed patches, the chance that any one misses
+this threshold is <=B 2^(-m) for EACH pair of endpoint cuts. Independence
+between patches is unnecessary. For O(a^(-3)) patches, m>=K log(1/a)
+with K chosen for a target exponent n gives o(a^n). Patch diameter in
+lattice units can be O(m^(1/3)) for fixed-density separated cells.
+
+The conditional endpoint statement yields an entrywise bound on the
+bad-record kernel by p P, with p=min(1,B 2^(-m)). For positive confined
+Perron sources (7) with this angular event holds with p. For signed f
+the rigorous bound is p ||f||^2/<f,Pf>, by passing to |f| in the
+quadratic form. It is <=p exp(e) on a dimensionless spectral band
+[0,e]. For g=exp(-sH/2)f, with heat G(s)=||g||^2, the factor is
+G(s)/G(s+a). The radial positive-operator domination in section 3
+does not require this factor. These bounds concern observed midpoint
+holonomies. They need no assumption that the underlying two spatial
+configurations have any particular curvature.
+
+8. A neutral transfer mode invisible to all these conditioning tests
+
+Here is a gauge-invariant comparison model that keeps the SAME product
+kinetic kernel exp(b x.y) and the SAME Gaussian midpoint identity,
+and in which the preceding angular frames coexist with a neutral
+physical energy tending to zero. We change the spatial reference
+measure explicitly. This shows the additional information that a
+proof would have to extract from the homogeneous magnetic Wilson law.
+
+On an even cubic spatial torus of side N>=8 pick n>=c N^3 edge-disjoint
+plaquettes. For example place one square in each disjoint 2^3 box.
+Choose a central link field Z making their plaquette holonomies -1,
+by flipping one edge in each selected square of the identity field.
+Let C be the 8 flat central fields generated by single noncontractible
+seam flips in the three coordinate directions. Use as spatial reference
+measure the equal mixture of vertex-gauge orbit probabilities of
+c and cZ for c in C (Haar at every vertex). These 16 orbits are distinct:
+different c's are distinguished by cycle holonomies, and the two
+families have different selected plaquette traces. Gauge and central
+multiplication permute the orbit measures. Together they act transitively
+on the support, preserving the kernel. The row integral is constant,
+so the stationary Markov transfer is obtained by division by this
+constant. On center-invariant physical functions the two families
+give exactly two states. Let A and B be the integrated same-family
+and opposite-family row weights, with equal prior normalizations.
+They are independent of the representative. The sign of the plaquette
+family is gauge invariant and electric-center neutral and is an
+eigenfunction with eigenvalue (A-B)/(A+B).
+
+Put M=3N^3. Across the two families every selected plaquette has
+endpoint holonomies 1 and -1. Telescoping its four unit factors gives
+2<=sum_edges |x_e-y_e|, so their squared chords sum to at least 1.
+The chosen faces are edge-disjoint and x.y=M-sum|x_e-y_e|^2/2.
+Thus B<=exp[b(M-n/2)] with a harmless normalization <=1. At x=1
+one same-family orbit is that of identity. Restrict every vertex
+gauge for y to a cap of radius 1/sqrt(b). Its probability is at
+least (c b^(-3/2))^(N^3); each link chord is then <=2/sqrt(b).
+Consequently A>=c' exp[bM-C N^3 log(2+b)]. The same estimate holds
+throughout the support by symmetry. It follows that for b large
+
+     1-(A-B)/(A+B) <= 2 B/A <= C exp(-c' b N^3).                  (13)
+
+In particular at N comparable to 1/a, b comparable to log(1/a), the
+physical energy of the center-neutral eigenfunction tends to zero.
+Its Gaussian records still satisfy (12) and the noncommuting frame
+bounds on every patch, even after weighting by this slow signed state
+(the relative norm factor tends to one). In fact all underlying cuts
+have central plaquette holonomies. In this example the measured
+noncommutativity can be generated entirely by the Gaussian measurement.
+
+The comparison's singular spatial measure assigns weight to an
+extensive set of negative plaquettes and violates the weak-coupling
+spatial marked-action estimate of the original Wilson theory. Its
+purpose is to isolate the limitation of midpoint geometry alone.
+No conclusion about the gap of the homogeneous Wilson law follows
+from the comparison eigenvalue.
+
+9. A comparison where every spatial plaquette is weak
+
+One can remove the large negative spatial plaquettes from the preceding
+obstruction. Use side N even, write V=N^3, M=3V and choose a sufficiently
+large FIXED K. Let family 0 consist of vertex gauges and flat central
+translates of identity. Generate family 1 from the deterministic links
+
+   U_1(v)=exp(i (-1)^(v_2) K/(2 sqrt(b))),      U_2(v)=U_3(v)=1.
+
+The 12 holonomies have angle K/sqrt(b) for large b and all others are
+identity. Let nu_i denote the normalized orbit measure in family i under
+the combined vertex-gauge and flat-center group. Both families are
+invariant under electric center. Their gauge-invariant spatial prices
+satisfy b s_p<=K^2/2 everywhere. This gives, for every finite face set
+F, the deterministic bound exp[(b/8)sum_F s_p]<=exp[K^2 |F|/16].
+The constant here is model-dependent.
+
+Define J_ij as the double integral of exp(b x.y) under nu_i times nu_j.
+The single-row integrals are constant for x within family i and
+J_ij=J_ji by symmetry. For x in family 0 and y in family 1, sum the
+squared plaquette chords over all V faces of orientation 12. The first
+holonomies are identity; the second have squared chord
+4 sin^2(K/(2sqrt(b))) >= K^2/(2b) for b sufficiently large.
+Each chord difference is at most the sum of the four link chords,
+and a link enters at most two such faces. Hence
+
+               sum_e |x_e-y_e|^2 >= V K^2/(16b).                   (14)
+
+The comparison of row integrals must keep the common gauge entropy.
+Extract exp(-b sum_e |x_e-y_e|^2/4) from the cross kernel using (14).
+In the remaining factor delete all prices outside a fixed spatial
+spanning tree. Given the flat center translate, the independent Haar
+vertex gauges on a tree make its transformed links independent Haar,
+for arbitrary base links. Therefore
+
+    J_01 <= exp[bM-V K^2/64] z_(b/2)^(V-1),
+    z_t = int exp[-t (1-Re q)] dq <= C t^(-3/2),  t>=1.
+
+For each J_ii one may choose the identity center translate relative
+to x (weight at least 1/8) and restrict the vertex gauges to radii
+1/sqrt(b) about identity. A transformed link is within 2/sqrt(b) of
+its old value for every background. The cap estimate used in section 8
+then gives J_ii >= exp[bM-C V] b^(-3V/2), with C independent of K.
+Combining the last two bounds,
+
+    eta=J_01/sqrt(J_00 J_11) <= C b^(3/2) exp[(C'-K^2/64)V].       (15)
+
+Use spatial reference weights proportional to 1/J_ii on the two
+families. In the orthonormal basis of normalized family indicators
+the transfer on the functions constant on each family is a positive
+scalar times the matrix [[1,eta],[eta,1]]. Its positive eigenvector
+is the full Perron vector by strict kernel positivity and transitivity
+within each family. The odd family combination gives a physical
+electric-center-neutral excitation with normalized eigenvalue
+(1-eta)/(1+eta). Take K so K^2/64>C'+1, N comparable to 1/a and b
+comparable to log(1/a). Its physical energy tends to zero. All the
+conditional angular-frame estimates of section 7 still hold for this
+excitation, and the microscopic spatial curvature of every cut is
+O(b^(-1/2)). The spatial measure is singular and was explicitly
+tuned. Neither its conditional spatial resampling laws nor its local
+curvature distributions reproduce homogeneous Wilson Yang-Mills.
+The conclusion concerns a proposed inference from local bounds and
+measured frames to a mass, even when the same kinetic action is used.
+
+The constants can be compared to the original one-cut mark explicitly.
+Use z_(b/2)<=9 b^(-3/2) and the lower bound b^(-3/2)/12 on the gauge cap
+of angular radius 1/sqrt(b). Its diagonal action costs at most 6V.
+Then eta <= 8 b^(3/2) exp[(6+log(108)-K^2/64)V]. K=28 works and
+its static coefficient K^2/16=49 lies below the homogeneous marked
+estimate C_0=48+3 log 12+3 log 9. Thus the same numerical weak-curvature
+upper bound on static marked sets is compatible with this slow mode.
+
+10. Smoothing the comparison with full spatial Haar support
+
+The comparison can also use a smooth strictly positive magnetic
+weight on the entire link space. Here are the details so that its
+failure cannot be attributed merely to singular orbit support.
+Set K=28 and delta=1/1000. Independently perturb each base link in
+each family by a smooth radial probability bump supported on the cap
+of angular radius delta/sqrt(b), and average over all vertex gauges
+and flat center translates. This gives smooth densities rho_0,rho_1
+against product Haar. Their supports are disjoint for large b: on any
+12-face the first holonomy is within angle 4delta/sqrt(b) of 1 and
+the second is within this angle of a conjugate of a holonomy of
+angle K/sqrt(b). In all directions the spatial marks of either
+family satisfy b s_p/8 <= (K+4delta)^2/16 < 50.
+
+The restriction of the transfer exp(b x.y) to L^2(rho_i) has simple
+positive Perron norm d_i (write rho_i for its probability law).
+Its Perron function is invariant under gauge and flat center, by
+uniqueness. A constant unit trial bounds d_i below: take the same
+center translate and put each RELATIVE vertex gauge in the cap of
+angular radius 1/sqrt(b). The link chords of two draws are then at
+most (2+2delta)/sqrt(b), even if the link jitters are different.
+Thus d_i >= (1/8) exp[bM-6(1+delta)^2 V] (b^(-3/2)/12)^V.
+
+For an x in either support, integrate the cross kernel over the other
+family. The differences of 12 plaquette angles are at least
+(K-8delta)/sqrt(b). By the same face count as (14), the total squared
+link chord is >= V (K-8delta)^2/(16b) for all sufficiently large b.
+Condition on all source jitters and the chosen center translate when
+integrating the OTHER endpoint's gauge; the tree bound is unchanged.
+The resulting uniform row bound also holds in the reverse direction.
+By the two-measure Schur test the cross operator norm divided by
+sqrt(d_0 d_1) is at most
+
+   8 b^(3/2) exp{[6(1+delta)^2+log(108)-(K-8delta)^2/64]V}.
+
+The coefficient of V is negative (less than -1.5). Choose mixture
+weights p_i proportional to 1/d_i. On the direct sum of the two
+support spaces the diagonal blocks of the transfer for the mixture
+rho=sum_i p_i rho_i now have equal Perron norm d=p_i d_i. The cross
+block, divided by d, has norm bounded by the last display. The two
+positive diagonal Perron vectors are center-neutral and orthogonal.
+The min-max principle therefore gives two neutral eigenvalues in
+[d(1-eta),d(1+eta)] at the top of this symmetry sector, with eta
+equal to the last bound. The positive global Perron vector belongs
+to the same sector.
+
+Finally mix in a fraction ell=exp(-b^2 V) of full product Haar. The
+new density rho'=(1-ell)rho+ell is strictly positive and smooth. On
+ordinary Haar L^2 the two transfer kernels are sqrt(rho(x)rho(y))
+exp(bx.y) and the same expression with rho'. Their difference in
+Hilbert-Schmidt norm is <=C exp(bM) sqrt(ell), since the square roots
+of the densities are L^2-unit and their distance is <=sqrt(2ell).
+Also d=(1/d_0+1/d_1)^(-1)>=min_i d_i/2. Relative to d the perturbation
+is thus <=exp[-b^2 V/2+O(V log b)], preserving the slow neutral
+eigenvalue ratio. This perturbation commutes with gauge and center.
+
+Even the signed low-band static marks can be retained. Outside the
+two original supports the output row of the Haar-space kernel has
+the factor sqrt(ell). Its restriction there has Hilbert-Schmidt norm
+<=sqrt(ell) exp(bM). Applying the inverse transfer on the band with
+eigenvalues >=lambda_0/2 shows that every normalized band vector has
+outside probability <=exp[-b^2 V+O(V log b)]. For any nonempty set F
+of spatial faces, |F|<=3V, the mark on the outside is at most
+exp[b |F|/4]. Inside, its value is at most exp[50 |F|]. Therefore
+the whole band has expected mark <=exp[51 |F|] for b sufficiently
+large, smaller than the original C_0 bound. The empty mark is one.
+
+The resulting model has the homogeneous temporal Wilson kernel,
+gauge and electric-center invariance, full smooth spatial support,
+the same static mark bound on the slow band, and well-conditioned
+Gaussian midpoint frames at every patch with the probability proved
+above. It nevertheless has a neutral physical energy tending to zero
+at fixed physical volume. Its spatial weight sqrt(rho') is global
+and explicitly engineered. The homogeneous Wilson weight
+exp[-b sum_p s_p/2] has local conditional distributions that this
+construction does not preserve. The example isolates which proposed
+implication fails without changing the original mass-gap conjecture.
+
+11. What the original spatial Wilson action excludes in this model
+
+There is an explicit local estimate separating the preceding two
+metastable families from the real homogeneous Wilson low-energy band.
+In BOTH thickened supports every original 23 spatial plaquette has
+angle at most 4delta/sqrt(b). Choose m>=c V such plaquettes on a
+fixed-density separated grid, with a private spatial edge in each,
+so that no action face meets two private edges (fixed widely spaced
+cells suffice). Let A be the event that all m angles satisfy this
+bound on the middle cut of two true Wilson steps.
+
+Fix both outer cuts, all temporal connectors, and every nonprivate
+middle link. The genuine Wilson conditional laws of the private
+edges are independent densities proportional to exp(h.q) on S^3,
+where |h|<=6b, by the six incident plaquettes. A cap of angular radius
+1/sqrt(b) at the maximum has Haar mass >=b^(-3/2)/12, and the density
+exp(h.q) on it is at least exp(|h|-3). The normalized density is
+therefore <=12 exp(3) b^(3/2), uniformly in the whole exterior.
+Multiplication by the other links of a plaquette and inversion are
+Haar isometries. A cap of angular radius 4delta/sqrt(b) has measure
+<=2(4delta)^3/(3 pi b^(3/2)). This gives a per-face probability
+p<=12 exp(3) * 2(4delta)^3/(3 pi) < 1/2 at delta=1/1000.
+
+Consequently the two-step physical kernel with the middle indicator
+is pointwise <=p^m times the original two-step kernel. Sandwich it
+against absolute values and use contraction to get
+||1_A P f||^2<=p^m ||f||^2 for the original stationary Markov P.
+On the physical band where P>=exp(-e), using the inverse there yields
+
+                 ||1_A Pi_e||^2 <= exp(2e) p^m.                   (16)
+
+Thus every bounded-energy state of the homogeneous Wilson theory has
+exponentially small squared amplitude in the union of the two artificial
+supports. This removes the specified countermodel mechanism in the
+original theory. It leaves open two slow laws that both exhibit
+ordinary private-link fluctuations, yet can be told apart through
+their collective long-distance correlations.
+
+The argument for (16) also works for a finite list of candidate
+plaquette arrays chosen as any measurable function of the retained
+middle links, provided the resulting event is gauge invariant. The
+conditional density bound is uniform in the center of each quaternion
+cap. If each of the L candidate arrays prescribes a cap of radius
+4delta/sqrt(b) at every one of the m private faces, the norm squared
+in (16) is at most exp(2e) L p^m. If matching any fraction theta of
+the faces suffices, put k=ceil(theta m) and replace p^m by
+binomial(m,k) p^k. Both bounds follow by conditional union bounds.
+They allow exponentially many proposed arrays when their count is
+below the displayed entropy cost. They do not constrain a family
+whose two sectors have the same broad microscopic conditionals.

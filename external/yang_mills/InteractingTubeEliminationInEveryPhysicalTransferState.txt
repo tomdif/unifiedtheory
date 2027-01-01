@@ -1,0 +1,398 @@
+Eliminating interacting Wilson tubes in every physical transfer state
+
+18 November 2026. The estimates are for the original matched SU(2)
+Wilson transfer. They apply to all signed or complex endpoint vectors
+in its true Hilbert norm. The time slab may have a fixed positive
+physical thickness or shrink to zero while containing a diverging
+number of lattice slices. The original correlated law of the links
+between tubes is kept throughout. No gap for this remaining field is
+proved here.
+
+1. Slabs, conditioning, and two bounds on their endpoint interactions
+
+Use the construction and conventions of FixedSpatialTubeTemporalTransfer.txt,
+SpatialSeparatorRecoveryInThePhysicalSourceNorm.txt and
+RectangularWilsonCoversAndPerronSources.txt. Fix the physical spatial
+period P, lattice spacing a, N=P/a, and beta/log(1/a)->11/(3 pi^2)=c_G.
+Let K be the original symmetric positive semidefinite gauge-projected
+one-step transfer, with positive normalized Perron vector h and
+eigenvalue lambda. Its normalized reversible Markov operator on
+L2(pi), pi=h^2 times spatial Haar, is denoted M. Multiplication by h
+identifies M^n with K^n/lambda^n in the physical state norm.
+
+Pack the spatial torus with disjoint fixed boxes separated by guard
+layers. One may take the 5-by-4-by-3 box with all 180 spatial links
+per slice and fixed temporal transports from the first note, or
+R-by-R-by-R boxes with all outgoing spatial links and the internal
+temporal links integrated as in the second note. Denote the number
+of boxes by B=O(N^3) and the number of their free spatial links per
+slice by b_R. No plaquette containing integrated variables involves
+two different boxes. In a slab of n steps, observe ONLY the separator
+xi made of its remaining links, including the nonbox links on both
+cut slices. The free spatial ports at both ends of every tube remain
+UNOBSERVED. Its full microscopic four-dimensional interior is integrated.
+
+The stationary open slab has independent PER END weights h at both
+cuts with the usual magnetic half-actions. Given xi the joint law of
+the vector x of all left box ports and the vector y of all right
+box ports has density proportional to
+
+               l_xi(x) product_i H_i^xi(x_i,y_i) r_xi(y).           (1)
+
+The end weights may couple arbitrarily many different ports on a
+single cut. They include the actual h, and (1) follows by grouping
+the Wilson plaquettes and integrating internal variables. It does not
+claim independent tube endpoint laws conditional on xi. Use the true
+joint marginal of xi arising from this integral, including its full
+conditional partition function, in every expectation below.
+
+Let Delta(H) be the log rectangle diameter of a positive kernel.
+Positive port weights cancel. Uniformly for EVERY exterior,
+
+                    Delta(H_i^xi) <= c_0 beta,    c_0=4 b_R.       (2)
+
+There are b_R kinetic terms at a single time step, each with log
+rectangle <=4 beta by the quaternion chord bound. Magnetic terms
+are one-end factors. Products by positive kernels and the independent
+interior gauge average cannot increase projective image diameter.
+This proves (2) independently of slab length and collar strength.
+
+For any fixed d>0 the cited fixed-box filling proof supplies an m
+and a collar threshold eta so that on a good m-step block the diameter
+is <=beta d. Use J=floor((n-O(1))/m) disjoint working blocks with
+fixed boundary margins and a reversal-symmetric test if desired.
+Call tube i bad, event A_i measurable in xi, when fewer than half
+the tested blocks pass. Requiring the count in both orientations
+only changes a fixed factor in its probability. Any other positive
+block is nonexpanding in Hilbert's projective metric. A good block
+has contraction coefficient at most tanh(beta d/4). The first such
+block bounds the incoming image diameter by beta d. Thus, off A_i,
+
+        Delta(H_i^xi) <= delta=beta d tanh(beta d/4)^(floor(J/2)-1).
+                                                                    (3)
+
+The estimates also hold when the internal temporal gauges are integrated,
+by the commuting Haar averaging argument in SpatialSeparatorRecovery,
+section 2. Fixed finite boxes, d, m, eta are chosen before the mesh limit.
+
+2. Simultaneous bad tubes in operator norm
+
+For any nonempty subset S of packed tubes denote by B_S the original
+n-step kernel with all events A_i, i in S, inserted, divided by
+lambda^n. There is c_R>0 (also depending on the fixed block choices)
+such that uniformly over the subset and the number of boxes,
+
+                         ||B_S|| <= exp(-c_R beta J |S|).           (4)
+
+Here and below lower the constant and take the fine tail as needed.
+For completeness, the local tree filling of the cited notes charges
+a fixed positive amount of curvature to each failed m-step block:
+for each failing tube the sum of a fixed-stencil local plaquette
+price e_(i,t) over its working times and bounded padding is >=c J.
+Each e_(i,t) is bounded by a fixed multiple of the strict-interior
+energy of a translated microscopic cell containing its stencil.
+Even with adjacent boxes their filling halos have bounded multiplicity
+because the spatial pattern is packed and all radii are fixed. Time
+halos across concatenated slabs also have bounded multiplicity.
+
+For any list of k tube/slab occurrences in different spatial boxes
+or successive time slabs, the marked strict-cell reflection bound
+of RectangularWilsonCoversAndPerronSources, section 1, implies
+
+    E exp[alpha beta sum_(i,t on list) e_(i,t)] <= exp(C n k).
+
+To verify, split the anchors by the finitely many residues of their
+space-time coordinates modulo the microscopic cell width; for each
+residue choose a translated tiling putting the stencil strictly inside
+its cell. Account for multiplicities by a fixed integer factor and
+apply Holder across residues, using that section's (1)-(2). The list
+has O(n k) terms and the constants and alpha>0 are uniform on time
+covers whose circumference is a multiple of N. Exponential Markov on
+sum e>=cJk, with n=O(mJ), gives Pr(all bad)<=exp(-c_R beta J k).
+This uses the original coupled measure even when the adjoining halos
+overlap. The orientation choices contribute at most 2^k to the sum.
+
+Now repeat the marked slab alternately in its two time orientations
+through 2j consecutive slabs. Its joint probability is exactly
+Tr[(B_S^* B_S)^j]/Tr[(K/lambda)^(2jn)], with the original magnetic
+half-actions reconstructed on the cuts. Take j along multiples of N.
+The preceding bound applies to k=2j|S| occurrences. Compactness and
+the fixed-regulator Perron eigenvalue give (4) by the 2j-th root
+limit. This establishes a physical-state bound on a rare event between
+the arbitrary endpoints. Its ordinary stationary probability by itself
+would not establish (4).
+
+3. Actual conditional regeneration with unrestricted endpoint sources
+
+Set J_L f=E[f(X_0)|xi], J_R g=E[g(X_n)|xi] with the normalized
+stationary slab and its ORIGINAL xi marginal. For all complex L2(pi)
+vectors the integrated conditional covariance obeys
+
+ E_xi |E[conjugate(f(X_0))g(X_n)|xi]-conjugate(J_L f) J_R g|
+                       <= epsilon_n ||f||_(L2(pi)) ||g||_(L2(pi)),   (5)
+
+ epsilon_n=exp(B delta)
+      [1+(exp(c_0 beta)-1) exp(-c_R beta J)]^B - 1.
+
+Prove the bound without estimating either source on an atypical
+exterior separately. Put H=product H_i^xi; its rectangle diameter
+is <=D(xi)=B delta+c_0 beta sum_i 1_(A_i). If p denotes the joint
+law (1), its product of actual conditional marginals satisfies
+
+  p_L(x)p_R(y)/p(x,y)=int H(x,v)H(u,y)/[H(x,y)H(u,v)] dp(u,v).
+
+This identity follows by direct cancellation of l_xi,r_xi and their
+common normalizer. Thus, pointwise, the absolute difference of that
+ratio from one is at most exp(D(xi))-1. Integrate against the ORIGINAL
+joint distribution times |f(X_0)g(X_n)|. The factor on bad tubes
+exp(c_0 beta sum_i 1_(A_i)) expands as the product of
+[1+(exp(c_0 beta)-1)1_(A_i)]. On every nonempty marked subset use
+(4) between the actual endpoint vectors h|f| and h|g|. The unmarked
+contraction has norm one. Summation proves (5), including the integral
+of the absolute conditional covariance. In particular
+
+                       ||M^n-J_L^*J_R|| <= epsilon_n.                (6)
+
+Let 0<s<=1 and n be comparable to a^(-s) (including a chosen fixed
+physical time when s=1). Choose d with c_G d/2<s. Then for every
+fixed p the right side in (5) is o(a^p). Indeed B=O(a^(-3)), (3)
+costs exp[-a^(-s+c_G d/2+o(1))] up to its polynomial prefactor,
+and J grows as a^(-s), paying exp(c_0 beta) for every atypical tube.
+There is no power of the spatial volume in the exponent charged for
+tubes whose own collar passed.
+
+A unit input with J_L f=0 has true heat signal at most epsilon_n
+at that time, and its spectral weight through physical energy E is
+at most exp(anE) epsilon_n. More generally if hf belongs to H<=E,
+then both true conditional mean norms are at least exp(-anE)-epsilon_n,
+when the latter is positive, by (6) and contraction of J_L,J_R.
+The endpoint squared reconstruction errors are at most
+1-max(0,exp(-anE)-epsilon_n)^2. For s<1 this tends to zero uniformly
+over every fixed physical band. Reconstruction uses a prescribed,
+physically vanishing time slab without the full cut at either end.
+This is stronger than density of arbitrary finite separator histories
+at an individual cutoff, and covers inputs with unbounded preparation
+cost once their actual physical vector has unit norm.
+
+4. A fixed-slab spectral comparison without a thermal entropy input
+
+There is also an operator consequence for the explicit positive Haar
+replacement Y_n of PositiveSeparatorTransferDomination.txt, sections
+1-2. Given xi each box factor is replaced there by its rank-one
+Haar-port kernel multiplied by exp(-d_i), where d_i is the symmetric
+rectangle bound. Its ratio to H_i lies between exp(-2d_i) and one.
+Take d_i=delta off A_i and c_0 beta on A_i (or their minimum off A_i).
+Integrate the same separator law density and port weights as required
+in that note to obtain the symmetric transfer on the original Haar
+slice Hilbert space. This is a different construction from using
+the true conditional endpoint marginals in (5).
+
+On a slab with every tube good the lost kernel is bounded pointwise
+by 2B delta times the original kernel. On the union of atypical slabs
+the loss is bounded by the original kernel with that event inserted,
+since the replacement is a positive pointwise LOWER kernel. Absolute
+kernel domination, the union bound and (4) for singleton subsets give
+
+     ||K^n/lambda^n - Y_n/lambda^n|| <= 2B delta+B exp(-c_R beta J).
+                                                                    (7)
+
+The right side is o(a^p) for all p with the above choices. Hence the
+Perron eigenvalue of Y_n/lambda^n differs from one by that amount,
+and renormalization by its own value changes (7) by the same order.
+Y_n is self-adjoint; any negative spectrum has magnitude at most the
+error in (7), since the original Wilson transfer is positive
+semidefinite. By the min-max principle every ordered positive eigenvalue
+in a bounded physical energy window, including multiplicity, has an
+absolute change of at most that error after normalization. On such a
+window -log is Lipschitz (an is bounded), so corresponding ordered
+energies differ by o(a^p) for every p, even after division by an.
+This holds in both directions for the bounded-energy lists. It uses
+one prescribed microscopic transfer per mesh; the slab length need
+not subsequently tend to infinity at a fixed regulator. No hypothesis
+on thermal trace entropy or the source sup norm enters this comparison.
+
+Everything holds for each fixed box width R, even though constants
+depend on it. The packed separator has an O(1/R) fraction of spatial
+links and an additional O(1/R) fraction of internal temporal links
+left between boxes. Threshold diagonalization allows widths R(a)->infinity
+arbitrarily slowly with aR(a)->0, retaining (5)-(7) to every mesh power:
+fix successively each integer width and desired finite list of powers,
+then choose its starting mesh small enough for those estimates and the
+geometric constraint. The comparator transfers or observed functions
+can still carry the entire low band. None of these comparisons controls
+the centered product of the two conditional means in their original
+separator law, which is precisely the remaining physical-time signal.
+The stationary operator estimates at each spatial regulator do not
+interchange the ordered mesh-first and large-period continuum limits.
+
+5. An unchanged opposite arc on the matched finite torus
+
+Equation (1) uses a stationary OPEN slab at each fixed regulator. On
+the original matched time circle, conditioning only on the separator
+of this one slab instead puts a complementary K^(N-n)(y,x) between
+the two arguments. It is not a one-end weight and its rectangle does
+not cancel. At the extreme n=N the two slices coincide. Put a
+spatial plaquette with a private edge inside a deleted tube. Its
+Q=(beta/8)(3-Tr_ad U_p) has mean conditional variance at least
+5/24-o(1) given this full-circle separator. Conditioning on every
+spacetime link except this edge would decrease its innovation to
+5/24+o(1), by ExactWilsonDecimationSlopeAndSignedStarResponse.txt,
+section 3, and the O(1/beta) L2 difference from the scaled fundamental
+price. This tests the identified ports, not two long complementary arcs.
+
+There is a two-boundary comparison at the ORIGINAL circumference
+with the opposite physical arc completely unchanged. Choose N=2l+2n
+and n even. Let A_F,A_G be arbitrary signed l-step source kernels,
+and put
+
+      W_F=K^(n/2) A_F K^(n/2) / sqrt(Z_N),       Z_N=Tr K^N.
+
+The HS norm of W_F is precisely the same-period reflected OS norm
+of the padded source, with half of each empty n-step arc on either
+side. The mixed numerator is Tr[A_F^* K^n A_G K^n]. Compare it with
+Tr[A_F^* Y_n A_G K^n], keeping the last factor exactly. Write
+L=K/lambda and e_n=2B delta+B exp(-c_R beta J) from (7).
+The absolute difference divided by the true Z_N is at most
+
+             e_n ||L^(-n/2)W_F||_HS ||L^(-n/2)W_G||_HS.             (8)
+
+Indeed leave the unchanged right heat split between the two source
+kernels in their HS pairing and apply (7) on the LEFT index only.
+Negative powers here undo only heat present by construction; one can
+write L^(-n/2)W_F=lambda^n A_F L^(n/2)/sqrt(Z_N). The physical
+invariant kinetic coefficients are positive; on a gauge-redundant
+space take the inverse on the transfer support.
+
+If W_F,W_G have left energies at most D_F,D_G, (8) is at most
+e_n exp[an(D_F+D_G)/2] ||W_F||_HS ||W_G||_HS, with no right-energy
+cutoff or thermal entropy factor. The same inequality applies to
+the left-band compressions alone. For general sources (8) covers their
+actual one-sided preparation costs. A bound on a difference of energy
+indices alone gives no upper bound on the left index in (8). The
+formula is at one N; it does not divide by a partition ratio from
+another circumference.
+
+There is also a normalized full-spectrum statement without inverse
+heat, using a fourth physical source moment. On N=4n put l=n; the
+following assertion does not need n to be even. The same-period
+marked cyclic trace gives
+
+  ||(K^n)_S||_4 <= exp(-c_R beta J |S|) ||K^n||_4,
+              ||K^n||_4=Z_N^(1/4),                                  (9)
+
+where (K^n)_S is the unnormalized slab kernel on the indicated bad-tube
+events. The normalized fourth Schatten power is exactly the probability
+of four appropriately oriented copies on this circumference. Entrywise
+domination by positive kernels implies domination of the fourth Schatten
+norm by expanding Tr[(T^*T)^2] as a positive integral. The good/bad
+decomposition of section 4 and (9) for singleton sets therefore give
+||K^n-Y_n||_4<=e_n Z_N^(1/4). Four-factor Schatten Holder yields
+
+ |Tr[A_F^*(K^n-Y_n)A_G K^n]|/Z_N
+        <=e_n [Tr|A_F|^4/Z_N]^(1/4) [Tr|A_G|^4/Z_N]^(1/4).         (10)
+
+Each source cost is an actual signed four-quarter replica norm at this
+circumference. Its square is the reflected OS norm of the doubled
+source kernel A_F^* A_F. Equation (10) holds for all quarter kernels
+with this norm finite. That norm can differ from the two-copy norm in
+(8). Equations (8)-(10) precede any continuum limit. The untouched
+arc or Y_n can still propagate a neutral low state.
+
+An explicit conditional Wilson example explains why the heat cost in
+(8) cannot simply be omitted on the strength of healthy tube screening.
+Take the original single 180-link tube with its identity spatial collar
+and temporal transports, on the time circle N=2l+2n. Both empty n-step
+arcs may have fixed positive physical length. Write K for this pinned
+tube's own symmetric transfer. All exterior data are fixed. For its
+one box the prescribed Haar lower replacement Y_n is exactly rank one,
+proportional to a_n(x)a_n(y) with a_n=K^n 1. Choose a nonzero bounded
+smooth real invariant cut function u perpendicular to a_n, and any
+nonzero bounded smooth invariant v. Such u exists even among functions
+of the trace of one interior plaquette, by subtracting a scalar.
+The original transfer is strictly positive definite on these cut
+functions: the kinetic convolution has strictly positive Fourier
+multipliers in every SU(2) representation on each free link, and
+the two magnetic halfweights are strictly positive. The independent
+interior vertex projection in the alternative integrated convention
+also acts as the identity on the invariant states.
+
+Set A=|u><v|. This is a genuine signed l-step preparation on the tube:
+multiply its path integrand by u(X_0) conjugate(v(X_l))/K^l(X_0,X_l).
+The denominator is a strictly positive continuous kernel on compact
+cut space, so the mark is bounded at every fixed regulator (its bound
+need not be uniform). It is invariant under the symmetries of the
+conditioned tube. In the projected convention the numerator and
+denominator are separately invariant at the two cuts. Then
+
+ Tr[A^* K^n A K^n]=<u,K^n u><v,K^n v> >0,
+ Tr[A^* Y_n A K^n]=0.
+
+Rescale this signed source to unit padded, same-period reflected OS
+norm at each cutoff. Replacing one arc now loses its entire norm
+squared, with the opposite arc untouched. Thus even perfect collar
+control on an actual interacting Wilson fiber does not yield a relative
+error tending to zero for arbitrary normalized positive-heat sources.
+This is a conditional counterexample; integrating varying exterior
+collars in the unrestricted original measure can increase the rank.
+
+6. A test of spatial thinning on an actual neutral observable
+
+The retained fraction O(1/R) counts coordinates. It is not a prefactor
+for normalized physical covariance. For any fixed R choose a
+tangential spatial plaquette entirely in a guard plane and let Q be
+its centered adjoint price. It belongs to the separator at each of its
+observation times. Consequently its conditional means in (6) are its
+ORIGINAL values, with zero loss, however sparse the guard planes are.
+Its variance tends to 3/8 uniformly in position by translations.
+On the mesoscopic time window r->infinity, r<=beta^(1/20000), its
+same-position correlation is (3/2+o(1))/(pi^4 r^8), by
+TwoTemporalFacesAndWilsonColorFrameRecovery.txt, sections 1 and 8.
+The guard density does not multiply that signal. A thinning argument
+assigning every normalized neutral source a contraction proportional
+to the fraction of remaining links fails on the actual Wilson law.
+The tested time ar still tends to zero and supplies no lower bound at
+fixed positive physical separation.
+
+Translation averaging has a definite, different effect on the actual
+conditional means of a fixed plaquette. Use the cubic packing with
+box width R, two guard layers, and interior temporal links integrated.
+Translate the pattern uniformly over the spatial torus; denote this
+choice by z. For 1<<R<=beta^(1/20000), at either deterministic
+endpoint and for every slab length, the centered adjoint Q satisfies
+
+       c/R <= average_z ||E[Q|xi_z]||_2^2 <= C(1/R+R/N).            (11)
+
+For the lower bound, a fraction >=c/R of shifts puts the whole target
+spatial face in a guard plane transverse to its orientation, giving
+its full variance. For the upper bound classify its base by its minimum
+spatial distance j from one of the six faces of its box, putting all
+guard layers at depth zero. Each fixed-depth class has frequency O(1/R);
+in a packing with a remainder the untiled spatial strips cost O(R/N)
+in total. For j larger than a fixed geometric constant, the observed
+links on the ENTIRE slab have spatial distance at least j-O(1) from
+the target. The observation is contained in the sigma field of all
+remaining links outside the four-dimensional test cube of radius
+floor(j/2)-O(1). This holds at a time endpoint because links before
+and after the observed slab are simply not observed there. It uses
+integration of internal temporal links, which would fail for a
+record containing every temporal link.
+
+ExteriorPredictionOfANeutralWilsonPlaquette.txt, sections 1-2, bounds
+the L2 norm of that exterior prediction by C(1+j)^(-4), adding O(1/beta)
+for the adjoint-price convention. That argument is directly on the
+matched original torus. It applies on the stationary path as well:
+all varied links are inside the test cube, every original local
+conditional has the six Wilson staples, and the pressure and fixed-order
+Maxwell moment estimates it uses hold for the actual vacuum h by
+LocalMagneticWilsonAlgebraInEverySlowState.txt, sections 2-3. More
+explicitly its Ward remainder with an exterior multiplier in L2 is
+bounded by interior moments via Holder, and its compact exact-form
+stencil has the same coefficient estimates and Wick errors. Summing
+C R^(-1)(1+j)^(-8) proves (11), using the bounded variance at small
+j. A particular packing centered on p gives O(R^(-8)) for the squared
+norm, and both endpoints over that spatial p have this bound. Along
+any sufficiently slow diagonal R(a) for section 3, combining it with
+(5) gives O(R^(-8))+epsilon_n Var(Q) for the two-time unnormalized
+vacuum heat signal at fixed physical time. This estimates what thinning
+does to this microscopic source in the actual separator law; it does
+not estimate its surviving signal after heat normalization.

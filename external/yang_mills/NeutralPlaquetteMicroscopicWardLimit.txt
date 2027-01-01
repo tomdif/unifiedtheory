@@ -1,0 +1,406 @@
+Neutral plaquettes, microscopic Wilson Ward identities, and thermal bands
+
+Analytical argument on the matched four-dimensional SU(2) Wilson
+tori, with beta tending to infinity and all side lengths in lattice
+units tending to infinity. Times d in the microscopic limit below
+are numbers of lattice steps held fixed first. This result does not
+establish a positive continuum mass gap.
+
+1. Input from the original measure
+
+Write q=A I+i B.dot.sigma, A^2+|B|^2=1, on SU(2), and E_p=1-Re U_p.
+The local rectangular estimate of RectangularWilsonCoversAndPerronSources.txt
+implies E exp(c beta E_p)<=C, uniformly in p and the matched meshes.
+Indeed place the plaquette strictly inside a translated fixed cell and
+apply its one-cell moment bound. This controls every fixed joint
+moment needed below by Holder. In particular any fixed finite
+collection of plaquettes is within O_P(beta^(-1/2)) of identity in
+geodesic distance. Every fixed contractible loop has the same bound:
+fill it by finitely many plaquettes transported to a common vertex;
+conjugation preserves geodesic distance and products obey the triangle
+inequality. Constants can depend on the finite loop or stencil.
+
+2. The weak-coupling limit in lattice units
+
+Identify each fixed neighborhood of a distinguished vertex with
+one in Z^4 for sufficiently fine mesh. Pick finite paths from that
+root to each plaquette's initial vertex. Transport U_p back along
+its path, and put B_p^(beta)=sqrt(beta) Im(U_p transported to root)
+in R^3. Any two choices of a fixed path differ by conjugation with
+a contractible fixed loop that tends to identity in probability.
+Because the B_p^(beta) are tight, these choices give the same limit
+jointly on each finite collection. The uniform moment estimates give
+subsequential local limits B and convergence of polynomial moments.
+
+Such a limit is translation invariant. To translate the root, join it
+first to the new root and then use the translated paths, differing from
+the original choices only by fixed loops. For distinct roots the
+joining transport is independent Haar of the tuple of plaquettes based
+at the new root. Gauge transforming the old root alone left-rotates
+that transport and leaves the tuple fixed. Concurrent conjugation of
+the tuple by this independent transport leaves its law unchanged, by
+gauge invariance at its own root. The original measure is translation
+invariant. These facts prove stationarity in the original shared frame.
+
+Use the usual oriented coboundary d from real lattice k-cochains to
+(k+1)-cochains, applied to each color component. Almost surely dB=0.
+For a fixed cube and paths, tree gauge a finite box containing them
+and their fillings. Every remaining link in the box needed for the
+cube is thereby expressed by a fixed loop, so it is I+O_P(1/sqrt(beta)).
+The imaginary coordinate of a product of a fixed number of these
+links, multiplied by sqrt(beta), equals the signed sum of the scaled
+link coordinates plus o_P(1). Thus on the cube B^(beta)=dA^(beta)+o_P(1).
+Taking d again proves the claim. An equivalent proof uses the six-face
+transported cube Bianchi identity.
+
+For every compactly supported one-cochain eta and smooth bounded
+cylinder f with bounded first derivative, the actual limiting
+integration-by-parts identity is
+
+     E D_(d eta) f(B) = E [f(B) <B,d eta>].                       (1)
+
+Here all sums on the right are finite. It suffices by linearity to
+vary one oriented edge e in one color. For this identity choose all
+the finitely many root paths, including the path to the start of e,
+to avoid e. This is possible since deleting a single edge leaves
+Z^4 connected. On the original lattice, left multiply U_e by the
+SU(2) rotation exp(i t eta.dot.sigma/sqrt(beta)), expressed in its
+initial vertex frame by that path. Its axis depends only on other
+links. Haar change of the selected variable preserves the integration
+measure and differentiates the Wilson weight. At t=0 the derivative
+of each test coordinate B_p^(beta) tends in probability to (d eta)_p.
+For an incident plaquette, conjugate the rotation to its initial
+vertex; the relative holonomy in the rooted frame differs from I by
+a fixed contractible loop. For reversed occurrence of the selected
+link the sign reverses. Re(U_p) tends to 1 and Im(U_p) tends to zero,
+giving exactly the additive signed derivative. For a nonincident
+plaquette the derivative vanishes because its chosen root path
+avoids e. The derivatives are uniformly bounded. The derivative
+of beta E_p equals the oriented transported B_p^(beta) dotted into
+eta, up to an error going to zero in probability by the same loop
+estimate; its absolute value is bounded by |eta| sqrt(2 beta E_p).
+Uniform integrability justifies expectation limits. Differentiating
+the full original integral thus proves (1). No limiting density on
+the independent plaquette variables has been assumed.
+
+Let H be the closed subspace of square-summable colored two-cochains
+spanned by d eta for finite one-cochains, with orthogonal projection
+Pi. Then, in law, every such B is
+
+                   B = G + h,                                    (2)
+
+where G is a centered Gaussian with covariance Pi, and h is an
+independent random spatially and temporally constant colored two-form.
+The components of h need not be independent or deterministic.
+
+For details, write B(g) for a finite pairing. Taking f=exp(iB(g+t u))
+in (1) with u=d eta and solving the elementary characteristic-function
+ODE yields
+
+ E exp[iB(g+t u)] = E exp[iB(g)] exp[-t<g,u>-t^2||u||^2/2].
+
+It follows that all B(u) for such u are joint centered Gaussians
+with the standard inner-product covariance, extending by L2 isometry
+to W(u) on H. Define G(g)=W(Pi g). Subtract from each B(g) an exact
+finite approximation to Pi g and pass to the limit in the last
+characteristic-function identity. This proves independence of the
+residual process h(g)=B(g)-G(g) and W. The residual annihilates all
+d eta, so it is coclosed. It is also closed: for any compact
+three-cochain v, Pi d* v=0 by d^2=0, and B(d* v)=0. It is stationary
+because both the exact subspace and its projection commute with
+translations and W is constructed canonically by L2 limits of B.
+Closedness and coclosedness imply that each component is discrete
+harmonic under the scalar nearest-neighbor lattice Laplacian (the
+cochain Hodge Laplacian on the cubic lattice is componentwise).
+Multiplying its harmonicity identity at 0 by that component at 0
+and taking expectation gives sum_mu E|h(e_mu)-h(0)|^2=0 by stationarity.
+This proves (2). It uses no separate pressure asymptotic. Section 3
+also applies the separate isotropic pressure result to identify h.
+
+3. A microscopic obstruction for the single neutral plaquette
+
+Let p be a spatial 12-plaquette and translate it d steps in time.
+For one color of G the covariance of this pair is
+
+ k(d) = integral_[−pi,pi]^4 exp(i d p4)
+              (D1+D2)/(D1+D2+D3+D4) dp/(2pi)^4,
+ D_j=2-2 cos(p_j).
+
+Indeed the Fourier symbol of Pi, away from zero, projects onto the
+range of exterior multiplication by the vector of forward-difference
+symbols. Its 12 diagonal entry is (D1+D2)/sum D_j. Different colors
+are independent. For W=D1+D2+D3, integrating p4 yields
+
+ k(d) = integral_[−pi,pi]^3 (D1+D2) r(W)^d /sqrt[W(W+4)] dp/(2pi)^3,
+ r(W)=(2+W-sqrt[W(W+4)])/2 .
+
+This is positive and k(d) is comparable to (1+d)^(-4). Near zero,
+W is comparable to |p|^2 and -log r(W) to |p|. Radial integration
+gives the upper bound and restriction to a cone with D1+D2 comparable
+to |p|^2 gives the lower bound. The complementary compact region is
+exponentially small in d. Rescaling p=y/d in the integral gives
+d^4 k(d) -> 1/pi^2: the radial integral is Gamma(4)=6 and the
+angular integral of n1^2+n2^2 is 8pi/3, with overall factor
+1/[2(2pi)^3].
+
+In every local limiting law, beta E_p tends in law and moments to
+|G_p+h_p|^2/2. This follows from 2(1-Re q)=|Im q|^2+(1-Re q)^2.
+Wick's formula and (2) yield the centered limiting covariance
+
+ (3/2)k(d)^2 + k(d) E|h_p|^2 + Var(|h_p|^2)/4
+                                      >= (3/2) k(d)^2.             (3)
+
+It follows on the original matched tori that, at every fixed d,
+liminf beta^2 Cov(E_(p,0),E_(p,d)) >= (3/2)k(d)^2. Consequently no
+cutoff-independent fixed exponential in MICROSCOPIC steps with a
+bounded coefficient can bound this normalized plaquette covariance
+at all d. A positive exponential rate per unit PHYSICAL time is
+compatible with (3).
+
+On original periodic isotropic cubes there is a stronger conclusion.
+The separate derivation in SU2WeakCouplingPressureAndHarmonicRemoval.txt
+obtains beta E E_p -> 3/4 from the SU(2) pressure asymptotic. This is
+an additional input to the present paragraph and the single-plaquette
+spectral law below. Cubic symmetry in the Fourier expression gives
+k(0)=1/2. Uniform integrability and (2) now give
+
+    3/4 = lim beta E E_p = (3/2)k(0) + E|h_p|^2/2.
+
+Thus h_p=0 almost surely in every orientation. The rooted microscopic
+curvature law on this schedule is the unique three-color Maxwell
+Gaussian, and beta^2 Cov(E_(p,0),E_(p,d)) -> (3/2)k(d)^2 at each fixed
+d. In particular the limiting variance is 3/8.
+
+For F=beta(E_p-E E_p), its entire normalized microscopic thermal
+energy-difference law is therefore determined. It gives weight
+p_i |<j|F|i>|^2/Var(F) to the signed difference Delta=E_j-E_i,
+where p_i=lambda_i^n/Z on a temporal circumference of n steps.
+In fact for integer 0<=d<=n its Laplace moment is the original
+two-point function divided by the equal-time variance, since
+
+  Tr[K^(n-d) F^* K^d F]/Z
+     = sum_(i,j) p_i (lambda_j/lambda_i)^d |<j|F|i>|^2.
+
+Here the lambda_i are the unnormalized positive transfer eigenvalues
+on the gauge-invariant slice and lambda_j/lambda_i=exp[-a(E_j-E_i)].
+As the original mesh shrinks on these isotropic cubes, a Delta in
+this law converges in distribution to
+
+   -log r(W(p)) - log r(W(q)),
+
+for independent momenta drawn with density proportional to
+(D1+D2)/sqrt[W(W+4)] on the three-dimensional momentum torus. The
+moment-uniqueness argument is given in section 4; here the limiting
+moments of exp(-a Delta) are [k(d)/k(0)]^2. For one momentum the
+measure below energy theta is comparable to theta^4, by integration
+of rho^3 d rho on a cone away from the angular zeros. Its two-fold
+convolution consequently has mass comparable to theta^8 near zero
+and has no atoms. More precisely its cumulative mass is asymptotic
+to 4 theta^8/[pi^4 8!], by rescaling the two radial energies in
+their joint small-energy integral (equivalently their normalized
+Laplace transform is asymptotic to 4/(pi^4 d^8)). In particular
+
+  lim_(mesh) nu_a{a Delta<=theta} is of order theta^8 as theta↓0,
+  lim_(mesh) nu_a{Delta<=E_*(a)}=0 for every E_*(a)=o(1/a).
+
+These statements concern the relative thermal weight of this fixed
+microscopic centered plaquette at its actual equal-time normalization.
+For a prescribed fixed physical energy they give vanishing weight
+with no rate in a; they do not identify the low-energy behavior of
+continuum sources with different scaling.
+
+4. An affirmative low-band bound for a neutral spatial cluster
+
+Use the same p and the parallel plaquette p' translated by one
+spatial step in direction 1. Write V for the spatial edge transport
+joining their initial vertices, and take the gauge-invariant real
+single-slice observable
+
+   Y=beta (1-Re[U_p V U_(p')^(-1) V^(-1)]).
+
+The two rooted plaquettes can use paths differing by V. Their product
+is close to I in probability; its scaled imaginary coordinate tends
+to B_p-B_p'. The same moment bounds as above apply since the price
+of a product of two SU(2) elements is at most twice the sum of the
+individual prices. Hence Y tends jointly at fixed translations, in
+all fixed moments, to |G_p-G_p'|^2/2. The constant h cancels. This
+limit is identical for every subsequence, without any claim that
+the full h law has been identified.
+
+For F=Y-EY the actual temporal covariance C_a(d) therefore satisfies
+
+   lim_(mesh) C_a(d) = (3/2) k_nabla(d)^2,
+   k_nabla(d)=integral_[−pi,pi]^3
+      D1 (D1+D2) r(W)^d/sqrt[W(W+4)] dp/(2pi)^3.                 (4)
+
+This includes d=0, giving a strictly positive limiting variance.
+The extra D1 in the positive spectral integral gives
+k_nabla(d) comparable to (1+d)^(-6), by the same radial argument.
+Here d^6 k_nabla(d) -> 8/pi^2, using Gamma(6)=120 and angular
+integral 16pi/15 of n1^2(n1^2+n2^2).
+
+On the original time torus of n steps let K have physical energies
+E_i relative to its largest eigenvalue and p_i its normalized
+n-period thermal weights. Define an actual probability measure nu_a
+on ordered energy differences by weights p_i |F_ji|^2/C_a(0).
+C_a(d)/C_a(0)=integral exp(-a d Delta) dnu_a(Delta). In particular,
+for each fixed theta>0 and positive integer d (eventually d<n),
+
+ limsup_(mesh) nu_a{a Delta<=theta}
+    <= exp(d theta) [k_nabla(d)/k_nabla(0)]^2.
+
+Taking d comparable to 12/theta gives, for 0<theta<=1,
+
+           limsup_(mesh) nu_a{a Delta<=theta} <= C theta^12.      (5)
+
+Thus for any energy ceiling E_*(a)=o(1/a), the entire thermal weight
+of Delta<=E_*(a) for this original centered neutral cluster tends to
+zero relative to its true equal-time norm. In particular this covers
+both positive and negative differences in any bounded physical band.
+The estimate first takes the mesh limit at fixed theta and d. It does
+not give a power of a at fixed physical energy. The source is a fixed
+microscopic loop cluster and its equal-time normalization selects
+ultraviolet fluctuations. This supplies no gap on a dense family
+of continuum states.
+
+In fact the exponent in (5) is exact for the limiting microscopic
+distribution. For X=exp(-a Delta) the finite law is a probability on
+[0,infinity). Each nonnegative integer moment converges, by (4), to
+[k_nabla(d)/k_nabla(0)]^2. Tightness follows from the first moment,
+and each next moment gives the uniform integrability required for
+moment convergence along subsequences. Every limiting law has all
+moments <=1, hence is supported on [0,1]. Polynomial approximation
+on that compact interval gives uniqueness. Concretely X converges to
+r(W(p)) r(W(q)) for independent p,q with density proportional to
+D1(D1+D2)/sqrt[W(W+4)] on the three-dimensional momentum torus.
+This law has no atom at X=0. The limiting microscopic energy -log X
+is the sum of the corresponding two independent lattice dispersion
+energies -log r(W). In a cone away from the angular zeros of D1,
+the one-momentum radial mass at radius rho has order rho^5 d rho,
+while the dispersion is comparable to rho. Upper bounds hold
+without the angular restriction. Thus its small-energy probability
+is comparable to theta^6, and that of the two-momentum sum to
+theta^12 by independence and positivity.
+
+5. What repeated one-link integrations remove
+
+For one spatial plaquette p, choose one of its links e. Let P_e mean
+conditional expectation over e on the full original path. Uniformly
+at large beta there are positive constants c_1,c_2 such that
+
+ c_1 <= E Var_e(E_p)/Var(E_p) <= 1-c_2.                          (6)
+
+The original exponential price moment gives Var(E_p)<=C/beta^2.
+Conditional on all other links, a link is vMF on S^3 with parameter
+t<=6 beta and arbitrary axis. Its covariance eigenvalues are m'(t)
+along its axis and m(t)/t transverse, where m=I_2/I_1. Both are
+bounded below by c/(1+t)^2 for t>=0. They are positive continuous
+with value 1/4 at zero, and at large t they have respective leading
+orders 3/(2t^2) and 1/t by the angular Gaussian asymptotics. The
+plaquette real part is the projection of this link onto a unit
+staple quaternion. This proves the first inequality in (6).
+
+For the second choose the opposite parallel link f of p. Of the six
+staples at e only the selected p staple A uses f. Let s be the norm
+of the sum of the five others, and u the scalar product of A with
+their normalized sum. Then P_e Re U_p = m(beta r)(1+s u)/r,
+r^2=1+s^2+2s u. The event s>=4 depends only on links other than f.
+Its original probability is 1-O(1/beta): projection of the five
+staples on the actual link at e is five minus their total plaquette
+price. On s in [4,5], the derivative of (1+s u)/r is
+s^2(s+u)/r^3>=c>0. Since r>=3, m(beta r) tends to 1 uniformly,
+and the error from differentiating it is O(1/beta) by m'(t)=O(t^-2).
+Hence the entire conditional-mean function has derivative bounded
+below on [-1,1]. Given all links but f, u is again projection of a
+vMF link on a fixed unit vector, because the selected staple is an
+isometric function of f. Independent copies and the derivative bound
+give Var_f(P_e Re U_p)>=c/beta^2 on this event. Total variance proves
+the other side of (6). It also shows that a second update P_f removes
+at least c/beta^2 from the remaining variance. These local innovations
+are orthogonal to every source disjoint from the updated link. In the
+two-slice correlation this gives a uniform first loss at d>=2 by
+conditioning on the selected link on each slice. Equation (3) gives
+the obstruction to iterating a fixed fractional loss at every time.
+
+For the single-plaquette spatial source there is also an integrated
+estimate on genuine line-defect laws. Vary only that plaquette's
+spatial coupling at every time from beta to u in [beta,2beta].
+At fixed u the symmetric positive transfer and real slice observable
+make C_u(d)=Cov_u(E_(p,0),E_(p,d)) nonnegative and decreasing up
+to half period by pairing spectral terms. The ordinary derivative
+-partial_u E_u E_(p,0)=sum_j C_u(j) gives
+
+ beta^(-1) integral_beta^(2beta) C_u(d)du <= C/(beta^2 d).
+
+Here only the original isotropic starting expectation O(1/beta)
+is needed, and Var_u(E_p)>=c/beta^2 by the one-link estimate with
+staple strength <=7beta. The resulting relative 1/d bound is a
+coupling average. It does not select the original isotropic endpoint.
+
+6. A finite chain of actual conditional updates
+
+Let e_0,e_1,...,e_r be parallel spatial links, displaced successively
+by one perpendicular lattice step. Take p between e_0 and e_1, with
+the orientation in which their linearized coefficients are +1,-1.
+At each fixed r>=1 put H_r=P_(e_(r-1)) ... P_(e_0) E_p. Then
+
+              liminf beta^2 E Var_(e_r)(H_r) > 0.                (7)
+
+To check the uniformity, take a contractible fixed box containing the
+plaquette and full six-staple neighborhoods of all these links. With
+probability at least 1/2 every link of the needed stencil except e_r
+can simultaneously be gauged within K_r/sqrt(beta) of I. This event
+is a condition on the outside of e_r only. It contains the event
+that a fixed finite collection of filling plaquettes is sufficiently
+close to identity in a local tree gauge, which has the asserted lower
+probability by the original price bounds and a fixed K_r. For each
+such outside configuration choose a gauge and keep it fixed for the
+conditional calculation (all the output functions are gauge invariant).
+The scaled initial link angles on the stencil other than e_r are bounded.
+
+Draw the outer link e_r and, conditional on it, draw e_(r-1),...,e_0
+in decreasing order to compute H_r. Each link draw has its exact
+six-staple vMF distribution. For any sequence of these exterior
+configurations take a subsequence on which all bounded initial
+scaled coordinates converge. In the coordinates U=exp(i A.dot.sigma/
+sqrt(beta)), the successive conditional draws converge to the Gaussian
+conditional updates for the quadratic action sum_p |dA_p|^2/2.
+Indeed for neighboring coordinates in a fixed scaled compact, expansion
+of the six staples puts the scaled mean axis at the arithmetic average
+of the six linearized staple predictors, and the concentration divided
+by beta tends to 6. In exponential coordinates each draw thus has limit
+covariance I_3/6 and this linearized mean.
+
+Moment convergence for this finite sampling scheme follows uniformly
+on scaled exterior compacts. While all previously needed links stay
+in a fixed small unscaled angular neighborhood, the next mean axis has
+distance at most a fixed constant times the largest preceding neighbor
+distance from I and the concentration is >=3beta. The scaled angle
+relative to that axis has uniform Gaussian tails up to a fixed
+polynomial prefactor by the spherical density sin^2(theta) exp(t cos theta).
+At fixed number of draws these inequalities show that the maximum
+scaled angle above its fixed initial bound has tail <=C_r exp(-c_r z^2)
+up to z a small multiple of sqrt(beta), by induction or a union bound
+on the individual angular increments. The probability of leaving the
+small-coordinate neighborhood is <=C_r exp(-c_r beta) with a smaller
+c_r. Angles are uniformly bounded by pi thereafter. This gives all
+fixed polynomial moments, also for two independent inner draws with
+the same outer e_r, as used to compute the square of H_r.
+
+At the Gaussian limit the observable beta E_p is half the squared
+norm of the signed plaquette sum. Each conditional replacement
+preserves the form |linear combination of A|^2/2 plus a constant,
+because its conditional covariance is fixed. The coefficient at
+e_1 after the first replacement is -1+1/6=-5/6. After each following
+replacement the next fresh opposite link receives exactly 1/6 of its
+predecessor's coefficient; every other earlier term is supported
+closer to the initial plaquette. Thus the coefficient of e_r in
+the final linear form is -5/6^r. For a three-component normal of
+covariance I_3/6, the variance of |c A+y|^2/2 is >=c^4/24 for any
+mean or shift y. Subsequence compactness and the preceding two-copy
+moment convergence therefore give a uniform conditional liminf at
+least (5/6^r)^4/24 on the favorable outside set. Multiplying by its
+probability proves (7). The bound deteriorates with r and asserts
+nothing at r growing with the mesh.
+
+All calculations above are analytical. No Lean verification is claimed.

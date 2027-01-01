@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonMidpointTransferBounds
+
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.crossing
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.mean_center
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.projected_gram
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.gram_completion
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.contraction
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.noise_price
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.normalized_deficit
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.step_error
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.accumulated_error
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.telescope
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.conditional_loss
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.far_gain
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.static_weight
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.gaussian_loss
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.gaussian_ratio
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.massless_midpoint
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.brownian_profile
+#print axioms UnifiedTheory.Audit.WilsonMidpointTransferBounds.angle_example

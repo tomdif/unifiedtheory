@@ -1,0 +1,9 @@
+import UnifiedTheory.Audit.WilsonPatchIterationBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPatchIterationBounds.kernel_split
+#print axioms UnifiedTheory.Audit.WilsonPatchIterationBounds.signed_kernel
+#print axioms UnifiedTheory.Audit.WilsonPatchIterationBounds.exponent_gain
+#print axioms UnifiedTheory.Audit.WilsonPatchIterationBounds.regularity_cost
+#print axioms UnifiedTheory.Audit.WilsonPatchIterationBounds.row_reduction
+#print axioms UnifiedTheory.Audit.WilsonPatchIterationBounds.unroll
+#print axioms UnifiedTheory.Audit.WilsonPatchIterationBounds.unroll_small

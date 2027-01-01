@@ -1,0 +1,97 @@
+20 November 2026 UTC. A sharp polynomial heat bound and the missing physical rate
+
+1. The two spin-two polarizations cancel the leading dilation term
+
+Assume the continuum stress representation and nonzero timelike spin-two
+measure beta(dM^2) used in CompactDiagonalStressTestForTheWilsonGap.txt.
+For its point shear use positive Euclidean time s. At positive s a
+point spatial test is obtainable as the limit of spatial mollifiers
+by positive-time damping, the stated inverse mass moment at zero and
+tempered growth at infinity. Constants common to all masses are omitted.
+For E>M put r=sqrt(E^2-M^2) and t=M^2/E^2. The angularly integrated
+single-shell energy density is zero below M and above it equals
+
+   w_M(E)=(4/5)r^5+(8/35)r^7/M^2
+         =(4/(35 M^2)) E^7 (1-t)^(5/2) (2+5t).
+
+Writing L_v=E d/dE-v, direct differentiation gives
+
+   L_7 w_M=4M^2 r^3,   L_3 L_7 w_M=12M^4 r,
+   L_1 L_3 L_7 w_M=12M^6/r.                                       (1)
+
+The first three input densities vanish at E=M, so no threshold atom
+arises on differentiation; the last expression is locally integrable.
+In particular w_M(E)/E^7 increases, also after positive mass mixing.
+For the point heat K(s)=int exp(-sE) w_M(E)dE beta(dM^2), put
+H_v=-s d/ds-(v+1). Integration by parts carries L_v to H_v. Thus
+H_7 K, H_3 H_7 K and H_1 H_3 H_7 K are Laplace transforms of positive
+measures with the densities in (1). In particular
+
+     -K'(s)/K(s) >= 8/s,     K(s+T)/K(s) <= (s/(s+T))^8.          (2)
+
+These point-shear inequalities hold at every positive s and T with s
+the total physical separation including any constant buffer.
+
+2. A fixed compact source at late time
+
+Use a fixed real radial smooth spatial bump with nonzero integral and
+g(r)=|hat phi(r)|^2. Multiply w_M by g(r) inside the mass mixture to get
+K_phi. For every T>0,
+
+   liminf_(s->infty) s (1-K_phi(s+T)/K_phi(s)) >= 8T.               (3)
+
+If the edge m_2>0 the left side is infinite, by exponential tilting
+at the support edge. At edge zero the tilted joint energy concentrates
+at E=0 with its second moment tending to zero. This follows by comparison
+with the positive mass of each interval [0,epsilon], with exponential
+damping at a single fixed earlier time for the moment tails. Choose
+epsilon such that g(r)>0 and |g'(r)/r|<=C g(r) for r<=epsilon; radial
+smoothness and the nonzero integral give this. Integration by parts in E
+as above gives the positive first remainder g L_7 w_M and an error due
+to E d_E g=E^2 g'(r)/r. On E<=epsilon the absolute normalized error is
+bounded by C times the tilted second energy moment. On E>=epsilon
+its absolute integral decays exponentially relative to K_phi(s);
+g'(r)/r is bounded even at zero, beta/M^2 has the required local
+integrability and the point kernels have finite positive-time moments.
+This proves liminf s[-K_phi'(s)/K_phi(s)]>=8. Integrate from s to s+T
+to obtain (3). It also gives limsup K_phi(cs)/K_phi(s)<=c^(-8) for
+every c>1. A fixed additional Euclidean time buffer preserves these
+late limits by translation of the clock.
+
+For the unordered Wilson walls of UnorderedWilsonWallsAndTheOffCenterShear.txt,
+use the same compact calibrated source, continuum limit at fixed s,
+2an->T and 2am->0. The limit of its variance divided by G_j is exactly
+(1-K_phi(s+T)/K_phi(s))/2. Thus (3) supplies a late lower bound of
+4T on the liminf of s times that normalized bridge variance. It
+decays on the physical scale 1/s; a strictly positive bound on the
+variance ratio itself would give a mass.
+
+3. A single gapless spectral measure saturating the constant at late times
+
+In fixed mass units put m_j=exp(-j^2). On [m_j,2m_j] choose arbitrary
+smooth probability bumps in M, pushed forward by M -> M^2, and give them
+weights m_j^j. Their sum has positive mass in every neighborhood of
+zero and finite inverse moments of every order there. Take
+s_j=exp(j^2-j). For i>=j one has s_j M<=2 exp(-j). On setting x=s_j E
+in the integrals for K_phi(s_j) and -s_j K_phi'(s_j), the normalized
+single-mass integrands after removing the common positive factor
+M^(-2) s_j^(-8) are proportional to
+
+    exp(-x) x^7 1_{x>s_j M} (1-t)^(5/2)(2+5t) g(r)
+
+and its product with x, where t=(s_j M/x)^2. Since g is bounded and
+g(0)>0, dominated convergence with a uniform tail gives the gamma
+moment ratio 8 uniformly for these i and M. For i<j the integrals
+after extracting s_j^(-8) are bounded by C exp(-s_j m_(j-1)/2)
+times the total inverse second moment, using the exponential x tail.
+The contribution at index j alone is at least c m_j^j/m_j^2 in
+the same normalization. Since s_j m_(j-1)=exp(j-1), the older bands
+are negligible relative to this contribution. Thus
+
+        -s_j K_phi'(s_j)/K_phi(s_j) -> 8 .
+
+The instantaneous effective mass is decreasing by Laplace log-convexity.
+Together with (3) this also gives s_j(1-K_phi(s_j+T)/K_phi(s_j))->8T.
+This is a counterexample within the positive two-point representation.
+It establishes sharpness for that input; it does not construct a
+gapless solution of the interacting Wilson theory.

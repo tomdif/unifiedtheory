@@ -1,0 +1,136 @@
+TENTH SWARM ROUND: INVERSE SOURCES AND NONCIRCULAR GAP CERTIFICATES
+2026-11-16. Construction granted. Physical continuum mass gap UNPROVED.
+Previous turn: PROGRESS. Current round: PROGRESS.
+The user has explicitly requested another swarm attack on proving the
+gap from these results; all three branches are continuing that attack.
+
+1. A finite certificate for the true top two transfer eigenvalues
+SwarmCertifiedRetainedSpectrum.txt supplies a concrete spectral test
+using the actual raw Wilson transfer K and a known global Casimir
+cutoff F. No unknown vacuum vector or top eigenvalue is numerical input.
+The prior actual smoothing and vacuum Fisher bounds give
+
+ ||(I-F)K||<=sqrt(alpha) lambda0,
+ ||(I-F)h||^2<=alpha/6, alpha=81 beta/ell.
+
+With C=FKF, c0=lambda_max(C), positivity implies
+
+ c0<=lambda0<=c0/(1-alpha/6).
+
+This provides a relative normalization and a bound d on QKQ, Q=I-F.
+The finite matrix W=FK^2F gives M0=W-C^2=FKQKF. Further exact finite
+moments Mk=FKQ(QKQ)^kQKF are recoverable from the raw matrices FK^jF.
+For p>d and b>=||FKQ|| define
+
+ F_m(p)=pI-C-sum_(k<m)p^(-k-1)M_k,
+ epsilon_m(p)=b^2(d/p)^m/(p-d).
+
+The exact Schur matrix lies between F_m-epsilon_m I and F_m. Its
+negative inertia counts actual eigenvalues of K above p. Thus two
+VERIFIED finite-matrix tests at d<p2<p0,
+
+ lambda_min(F_m(p0))<0,
+ lambda_second-smallest(F_m(p2)-epsilon_m(p2)I)>0,
+
+prove lambda0>p0 and lambda1<p2. The physical gap exceeds
+a^(-1)log(p0/p2). Matrix integration and arithmetic errors must be
+included in both inequalities. The note supplies their explicit signs
+and bounds, as well as finite harmonic-extension trials and residuals.
+
+Keeping a fixed fast cutoff with d/p<1 requires O(log(1/a)) memory
+terms to reduce its normalized tail to O(a), rather than forcing all
+raw projection errors below that scale. Raw absolute errors must be
+O(a lambda0); a certified scalar rescaling can remove underflow but
+does not eliminate the need for accurate integrals. The retained rank
+is exponential in spatial volume. No efficiency or continuum certificate
+is claimed. The missing task is establishing these margins uniformly
+in volume and along the actual continuum trajectory.
+
+2. The exact inverse recurrence identifies the retained obstruction
+SwarmInverseMomentSchur.txt treats A=I-T^s with the actual vacuum h.
+For any orthogonal F with fast D=QAQ>=mu, let S be its Schur form,
+E its harmonic extension, Z=E*E, J=E Z^(-1/2), and
+Gamma=Z^(-1/2)S Z^(-1/2). Even when Fh differs from h, the full centered
+inverse has the exact decomposition
+
+ A^dagger=J Gamma^dagger J*+R,
+ R=Pi_h_perp Q D^(-1)Q Pi_h_perp, 0<=R<=mu^(-1)I.
+
+The identity holds first as extended positive forms; inverse-vector
+domains are distinguished explicitly. Iteration sends a source g_j to
+
+ g_(j+1)=J Gamma^dagger J*g_j+R g_j.
+
+The actual retained source is J*g_j. It changes at every inverse solve.
+A single actual innovation susceptibility bound cannot be reused unless
+the new source still satisfies its premise. The note also derives the
+regularized resolvent and its source derivatives, including terms lost
+by differentiating only the Schur matrix.
+
+A three-state positive reversible PSD example uses genuine stationary
+conditional expectations and an ordinary Markov-bridge innovation. It
+has a uniform GLOBAL innovation inequality and a bounded first inverse
+moment, while higher inverse moments diverge. It is not a Wilson model.
+It rules out deriving the desired recurrence solely from the existing
+general innovation inequalities. Repeated source cancellation or a
+uniform retained-response estimate is a specific further target.
+
+3. Positive trial vacua yield another noncircular route
+SwarmTrialVacuumComparison.txt takes an explicit positive phi and
+r=Kphi/phi. Its trial Markov operator has stationary probability
+mu_phi proportional to r phi^2, not generally phi^2. If its proved
+gap is delta, q=<phi,Kphi>/<phi,phi>, and b=sup r, then
+
+ q>b(1-delta)
+
+certifies the true normalized gap at least1-b(1-delta)/q. Once that
+separation is proved, residual variance bounds the true vacuum energy
+and its angle from phi. These are conclusions, not assumed closeness.
+
+The exact trial ground-transform form includes a residual potential.
+With H0=M_r-K, a proved H0 gap g0 and a centered one-sided form bound
+
+ integral(r-q)|f|^2 phi^2 <= theta E_H0(f)+b0||f||^2_phi^2
+
+would give a positive gap if (1-theta)g0>b0. This can replace a global
+row-oscillation estimate, but it must be proved for the actual trial.
+A positive two-state example shows why small energy variance plus a
+fast trial chain does not imply the needed residual-form bound.
+
+4. An explicit original Wilson trial exposes the volume issue
+ExplicitWilsonTrialVacuum.txt tests phi=w^(-1) for K=w C_beta w,
+w=exp(-beta S_sp/2). Exactly Kphi=w, r=w^2, and the trial chain is
+the solvable product C_beta with Haar stationary law. However
+
+ q=1/integral exp(beta S_sp)<=exp(-3 beta N), b=1.
+
+A physical contractible fundamental plaquette has reference eigenvalue
+(I2(beta)/I1(beta))^4>0. Hence even the best reference-gap value cannot
+make the global certificate succeed at all spatial volumes for this
+trial. This is an original-Wilson failure of that candidate estimate,
+not evidence for a zero physical mass gap.
+
+For truly independent factors a local spectral comparison avoids this
+loss exactly: the product's second normalized eigenvalue is the maximum
+of the individual second normalized eigenvalues. The original Wilson
+magnetic interaction prevents that factorization. A successful repair
+must control the connected interaction while preserving the vacuum
+and physical spectral scale.
+
+5. Verification and immediate proof tasks
+Four probes pass57 high-level cases:14 spectral-certificate cases,
+15 inverse-source cases,16 trial-comparison cases, and12 explicit-trial
+cases. The parent and independent branches reviewed all derivations.
+The Markov-bridge coefficient was independently reconstructed symbolically
+by both reviewers. Numerical examples check algebra and error signs;
+no continuous Wilson integral was interval-certified in this round.
+All four scripts compile; previous18 hashed artifacts are preserved.
+
+The next swarm is assigned directly to closing the actual hypotheses:
+actual Wilson closure of regenerated inverse sources; an explicit trial
+with a volume-uniform connected residual-form bound; and a local or
+finite-size criterion that propagates spectral certificates uniformly
+to the physical infinite-volume limit. These are proof attempts, not
+assumptions that the remaining inequalities already hold. The common
+positive exponential heat rate remains unproved. No unsurpassable
+physical obstruction has been established.

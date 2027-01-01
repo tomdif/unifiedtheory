@@ -1,0 +1,395 @@
+Eight-replica Wilson determinants and the cost of removing signs
+18 November 2026. Estimates in the actual homogeneous Wilson law.
+
+At a fixed positive physical heat separation and fixed positive spatial
+corner spacing there are normalized, centered, real cubic Wilson sources
+for which the signed eight-corner determinant tends to zero, but its
+absolute-value replica upper bound is at least 315/131072-o(1). That
+lower bound exceeds the determinant threshold exp(-4 pi) by a factor
+greater than 689. A positive noncrossing interpretation obtained by
+antisymmetrizing the transfer first also encounters negative kernels
+inside the positive chamber of the very same source. Another family
+of bounded positive measurements gives the exact absolute-envelope
+limit 35/128, over 78,400 times the determinant threshold (section 4).
+Sections 5-7 distinguish the sufficient eigenvalue-based threshold
+exp(-4 pi) from the sharper massless threshold for the signed
+determinant itself, which lies within a factor 4.19656 to 4.19673
+of exp(-4 pi). This latter calculation assumes relativistic reconstruction.
+
+1. An original bounded cubic test and its private links
+
+Take a stationary finite spatial torus or the matched periodic Wilson
+law. The physical side is large enough to fit the eight corners with
+mutually distinct lifts modulo the torus. The temporal separation
+is n fine ticks, with n and the return arc (on a circle) both at least
+two. This includes fixed positive physical clocks and their spacings
+D=sqrt(3)t on sufficiently fine meshes. Choose integer L with
+L/(1+beta) tending to infinity and aL tending to zero, for instance
+L=ceil(beta^2). Start with a spatial square of side L in plane 12
+based at (10L,30L,60L). Rotate it by all 24 proper cubic rotations
+about zero. The resulting loops have disjoint link supports and
+separation at least a fixed multiple of L, since the signed images
+of that base point are distinct and well separated. The entire seed
+lies in a box of radius 62L. Distinct corner translates of this box
+are disjoint on the fine tail.
+
+Put S=product over this orbit of sign(Re holonomy on the loop), setting
+sign(0)=1. It is a gauge-invariant cubic scalar taking values +/-1.
+Write b=E S in the actual law being used and F=(S-b)/sqrt(1-b^2).
+It is also possible to prepare (1+S)/2 as a nonnegative bounded
+measurement and then center it and normalize its actual cut variance.
+
+From ONE designated loop of each tested sign keep a full straight
+side of L private links. All other links are fixed. None of these
+collinear links share an elementary action face. Private sides of
+different seeds share none either, including on the two time cuts
+when both temporal arcs are at least two steps. The original conditional
+Wilson law of the private links is a product of tilted Haar laws with
+concentrations <=6 beta. On a selected loop its conditional holonomy
+density differs pointwise from Haar by at most
+     delta=C exp[-c L/(1+beta)].
+Indeed each spin-l/2 vMF multiplier has norm <=exp[-c l/(1+beta)]
+for l>=1, and the frozen factors or inversions preserve this norm.
+Summing (l+1)^2 exp[-clL/(1+beta)] proves the bound; see
+AngularBandsAndFullStarVarianceForWilsonStates.txt, section 6.
+All other sign factors in that seed stay fixed. A Haar holonomy has
+equiprobable signs. Thus |b|<=delta, ||F||_infty<=1+O(delta), and
+at fixed retained data the chosen F values at distinct seeds are
+independent, with conditional means bounded in modulus by C delta.
+In particular the equal-time eight-corner Gram G_0 has diagonal one
+and off-diagonal entries O(delta^2). Every entry of the heated G_n is
+O(delta^2), including coinciding spatial corners at the two times.
+All these bounds are in the ORIGINAL equal-time source norm.
+
+2. Order-one cancellation under the sign-quenched determinant measure
+
+Let X^1,...,X^8 be independent copies of the actual stationary path
+or of the SAME original time circle, and let F_i be the eight corner
+translates. Put W(X)=det[F_i(X^j)] as a function of the eight cuts.
+Independence of the REPLICAS, without any independence assumption
+between corners in the original law, gives the exact identities
+ E W_0 W_n=8! det G_n,             E W_0^2=8! det G_0.
+Thus the signed determinant is nonnegative by transfer positivity
+and is O(delta^16) by the entry estimates.
+
+The absolute comparison has a lower bound in the same normalization.
+Hadamard gives ||W||_infty<=8^4(1+O(delta)), whereas det G_0=1+o(1).
+Consequently E|W|>=8!/8^4-o(1). For the original eight-copy transfer
+the autocorrelation of |W|-E|W| is nonnegative. On the time circle
+this follows directly by expanding its two multiplications in the
+positive transfer eigenbasis with the original return-arc power.
+Therefore
+
+    (1/8!) E |W_0 W_n| >= 8!/8^8-o(1) = 315/131072-o(1).            (1)
+
+In fact all sixteen sign variables of one replica tend jointly to
+independent fair signs: conditional on the combined complement their
+individual biases are <=delta and their private links are disjoint.
+Integrating gives the same limit. Thus the left side of (1) tends to
+(E|det B|)^2/8!, where B has independent fair +/-1 entries. Its exact
+combinatorial value is unnecessary for (1). Under the probability
+measure with density proportional to |W_0 W_n|, the probability of
+W_0 W_n<0 tends to 1/2, with discrepancy O(delta^16).
+
+For the proposed mass test the initial single-source variance is one.
+The determinant upper bound which by itself implies a source-uniform
+lambda_min(G_n)<exp(-pi/2) would have to improve on exp(-4pi)
+after taking the eighth power. Bound (1) precludes doing that with
+this simple absolute envelope even for binary Wilson measurements.
+The genuine signed Gram here has every eigenvalue tending to zero.
+The comparison does not constrain a different method retaining the
+cancellations, or one estimating individual Gram eigenvalues directly.
+
+3. Antisymmetrizing the transfer first also retains a signed kernel
+
+Let T(x,y) be the physical Wilson transfer kernel on the compact
+spatial gauge quotient in Haar coordinates. For any positive integer
+n its kernel T^n is strictly positive definite on distinct orbits.
+For n=1 use T=w C w with physical gauge projection and w>0. Distinct
+orbit point masses lift to linearly independent invariant orbital
+measures on spatial links. The product central convolution C has
+strictly positive Fourier multipliers on every spin tuple, so its
+quadratic form is strictly positive on each nonzero signed combination
+of such measures after multiplication by w. The kernel is smooth and
+its series can be integrated on finite measures. Furthermore T sends
+each such nonzero measure to a nonzero L2 function, and is injective
+on the physical L2 space. Even and odd powers then remain strictly
+positive definite by factoring off the equal powers on either side.
+The Perron transform changes kernel normalization by positive endpoint
+factors. On a time circle of T_c ticks the two-cut pair kernel is
+T^n(x,y)T^(T_c-n)(y,x)/Z; the strictly positive definite Schur product
+has the same property, with the genuine other arc intact.
+
+Write K for either such symmetric kernel, and
+ A_K(x,y)=det[K(x_i,y_j)] for two lists of eight spatial orbits.
+Divide A_K(x,y) by sqrt(A_K(x,x) A_K(y,y)). Exterior-product
+Cauchy-Schwarz bounds the absolute value of this ratio by one.
+Restricted to W(x)>0 and W(y)>0, the signed ratio has infimum -1.
+
+To see this with the same source as section 1, start eight different
+backgrounds z_j with one trace-zero designated loop in each of the
+eight seed translates, the other loop holonomies equal to one there.
+Use a single link with value a unit imaginary quaternion on each chosen
+loop. A further disjoint remote loop can have eight distinct traces,
+so the z_j are inequivalent gauge orbits. In an arbitrarily small
+neighborhood of each z_j the signs of the eight designated holonomies
+can be set independently by varying those eight links slightly.
+Choose a fixed 8 by 8 real +/-1 Hadamard matrix with positive determinant
+and all-ones first column, for example a Sylvester matrix with a row
+permutation if needed. For x_j near z_j choose its signs to equal
+column j of this matrix. For y_j near z_(pi(j)) for an odd permutation
+pi make exactly the SAME column choice. Both source determinants are
+strictly positive even after centering: subtracting b times the all-ones
+matrix multiplies that Hadamard determinant by 1-b. Shrinking the
+perturbations sends the cross transfer determinant to
+ -det[K(z_i,z_j)]<0 and both diagonal determinants to det[K(z_i,z_j)].
+This proves the infimum, and by continuity gives open sets of negative
+values in the common positive source chamber. Taking y=x gives +1.
+
+Consequently the actual antisymmetrized transfer does not preserve
+positivity on this source-sign chamber. Open sets at a fixed mesh need
+not have uniform mass; section 2 is the separate integrated sign cost
+that persists at fixed physical time. Neither result determines the
+full Yang--Mills mass threshold.
+
+4. A positive Wilson measurement with absolute-envelope limit 35/128
+
+Let H be the Haar distribution function of the real part of an SU(2)
+quaternion. It is continuous and strictly increasing on [-1,1].
+On the same orbit of loops put
+
+    V = fractional part of the sum of H(Re U_gamma) over all 24 loops.
+
+This is a real gauge-invariant cubic measurement. With one private
+side left free, all summands except the designated one are fixed.
+Under Haar the latter is uniform on [0,1]; adding the other summands
+modulo one preserves that law. The actual conditional density of V
+relative to uniform is thus between 1-delta and 1+delta, by the
+private-side bound in section 1 and pushforward. For the two times,
+eight corners and eight replicas, all 128 private side variables are
+conditionally independent. Their 128 V-values have a joint density
+between (1-delta)^128 and (1+delta)^128 relative to independent
+uniforms. These same bounds survive averaging the retained links.
+
+Write G_A(v) for the standard Gaussian quantile clipped to [-A,A],
+taking G_A(0)=-A. Let A=sqrt(log(2+beta)) and prepare the bounded
+positive measurement [G_A(V)+A]/(2A). Subtract its actual mean and
+divide by its actual standard deviation at a single cut. The resulting
+F is precisely the same affine normalization of G_A(V). Against the
+uniform law G_A has mean zero, variance tending to one, and uniformly
+bounded moments of each fixed order. Hence the actual mean of G_A
+is O(delta) and its actual variance tends to one. Its conditional mean
+at each private side is O(delta), also after true normalization.
+
+The signed eight-corner heated Gram therefore again has entries
+O(delta^2) and determinant O(delta^16). For the absolute product
+of the determinants, the joint relative-density bounds allow direct
+replacement of all 128 uniforms by independent ones with o(1) absolute
+error: the reference integrals of the nonnegative integrand are
+bounded by Hadamard or the determinant expansion and the fixed moment
+bounds. The reference clipped Gaussians converge in each finite Lp
+to standard normals, so the absolute-envelope limit is
+
+     lim (1/8!) E |W_0 W_n| = (E |det Z|)^2/8! = 35/128,            (2)
+
+where Z has 64 independent standard normal entries. Indeed successive
+orthogonal residual lengths of the Gaussian columns have independent
+chi distributions in dimensions 8 down to 1: conditionally on all
+preceding columns the projected isotropic Gaussian gives the same
+chi law. Their means telescope to 2^4 Gamma(9/2)/Gamma(1/2)=105.
+Thus (2) is 11025/40320 and its ratio to exp(-4 pi) is about 78408.6.
+The sign-quenched probability of opposite determinant signs tends to
+one half with error O(delta^16). The Gaussian variables here describe
+the limiting distribution of these explicitly defined Wilson readings.
+All Gibbs weights and both temporal arcs are the original ones.
+
+5. Why the sufficient signed-determinant threshold can fail in a massive phase
+
+Use the hypotheses of MassFromOrthogonalSpatialWilsonTranslates.txt:
+a nontrivial relativistic positive-energy translation representation,
+the full zero-energy space removed, and normalized cubic-invariant
+sources. Let z=t m for the bottom spectral mass m; take D=sqrt(3)t.
+Write h=exp[-sqrt((pi/2)^2+z^2)] and g=exp(-z). Body-diagonal
+packets with component phases approaching +/-pi/2 yield h I_8.
+Packets with strictly NONZERO spatial momentum tending to zero and
+spectral masses tending to m yield g J_8, where every entry of J_8
+is one. Start with generic momenta, average over disjoint proper
+cubic rotates, and take disjoint spectral supports between the two
+families. For m=0 the near-rest packets still have strictly positive
+energy before taking limits. Center each source off the complete
+vacuum space; packet approximation by a dense source class preserves
+all finite Gram entries. Thus a superposition with squared weights
+1-w,w has true Gram tending to (1-w)h I_8+w g J_8. Its determinant,
+divided by h^8, is
+
+  (1-w)^7 [1+(8 rho-1)w],   rho=g/h.
+
+The maximum over this two-packet family is
+rho [7 rho/(8 rho-1)]^7, at w=(rho-1)/(8rho-1). Even the choice
+w=.08 proves that this signed determinant exceeds exp(-4 pi) for
+every 0<=z<=.4. Indeed h^8/exp(-4 pi)>=exp(-8*.16/pi)>.66 and
+rho>=exp(pi/2-.4)>3.2. Multiplying by .92^7(.92+.64*3.2) gives
+a strict lower bound above one. This is intrinsic to the signed
+determinant, independently of the sign cancellation of sections 1-4.
+
+6. The full signed optimum as a four-variable convex design problem
+
+Let D_8(z) be the supremum of det G over the same unit sources.
+For k=0,1,2,3 set d_k=binom(3,k), take theta in [0,pi]^3 and put
+c_i=cos(theta_i), h_z(theta)=exp[-sqrt(z^2+|theta|^2/3)]. Define
+
+ A_k(theta)=h_z(theta)/d_k times the sum over |S|=k of
+          product_(i in S)(1-c_i) product_(i outside S)(1+c_i).
+
+Then the full answer, with no ansatz on the number or shape of
+packets, is
+
+ D_8(z)^(1/8) =
+     inf_(b_0,...,b_3>0)
+       max_theta [sum_k d_k b_k A_k(theta)]
+               / [8 (product_k b_k^d_k)^(1/8)].                   (3)
+
+Indeed proper cubic invariance makes each Gram entry depend only on
+the Hamming distance between its corners: all difference vectors
+with that number of nonzero +/-1 entries are in a single proper
+cubic orbit. Hence the normalized cube characters diagonalize G,
+giving four eigenvalues L_k with multiplicities d_k. For each
+character labelled by S the squared projection of the eight phase
+entries is the product in A_k. This follows from factoring the
+normalized two-point differences/sums along the three axes. Average
+over characters of size k to obtain the displayed expression.
+Folding the phases minimizes spatial energy; all of these character
+contributions are nonnegative. Thus the supremum is attained in
+the closed convex hull of the vectors A(theta): any higher energy
+at fixed phase is dominated coordinatewise by replacing it with h_z.
+Conversely every finite mixture of the A's can be approximated by
+mass-edge boosted packets with disjoint supports, as in section 5.
+Coinciding cubic phase orbits can first be merged or slightly
+perturbed. Finite mixtures are dense in the indicated hull.
+
+Weighted arithmetic-geometric mean proves the upper bound in (3).
+An optimal vector L in the compact hull exists, has all entries
+positive (the body-diagonal construction already does), and maximizes
+sum_k d_k log L_k. Taking its one-sided derivative towards any A(theta)
+gives sum_k d_k A_k(theta)/L_k<=8. Using b_k=1/L_k proves equality.
+The same derivative gives an upper certificate for ANY trial dual
+weights; any actual packet mixture gives a lower certificate. For
+all z>=0 comparison of the heat factors also gives
+
+ exp(-8z) D_8(0) <= D_8(z)
+           <= exp[-8(sqrt(pi^2+z^2)-pi)] D_8(0).
+
+Consequently a signed Wilson determinant bound by q D_8(0) with
+q<1, uniform over the dense centered sources after continuum
+reconstruction, implies m>=log(1/q)/(8t). The sufficient target
+exp(-4 pi) is unnecessarily small for this use of the determinant.
+
+7. Rational certificate for the full massless optimum
+
+For z=0 the true global optimum satisfies
+
+       4.19656 < D_8(0)/exp(-4 pi) < 4.19673.                      (4)
+
+For the lower certificate use near-rest weight .0625792 and
+body-diagonal component x=1.31242 for the remaining weight.
+Their four positive eigenvalues are
+  8w 1_(k=0) + (1-w) exp(-x)(1+cos x)^(3-k)(1-cos x)^k.
+For the upper certificate take
+   b=(1,3.377086,5.695154,9.604366)
+in (3). Here the three-variable maximum of the dual score is attained
+on the diagonal. The following verifies this reduction specifically
+for the rational b used in the certificate.
+
+Put s_i=theta_i^2, u_i=f(s_i)=1-cos(sqrt(s_i)). The non-heat factor
+of the score is symmetric. At fixed u_3 it has form
+ A+B(u_1+u_2)+D u_1 u_2.
+Both B and D are affine in u_3 in [0,2]. At the two endpoints,
+corresponding to j=0,1, their values are
+ B=4(b_(j+1)-b_j), D=2(b_(j+2)-2b_(j+1)+b_j).
+At both endpoints B>0 and B+5D>0 by the stated rational weights.
+On [0,pi^2], f is increasing and concave, and
+ f+(f')^2/(-f'')<=5 by continuity at the endpoints:
+the second term is x sin(x)^2/[sin x-x cos x], x=sqrt(s).
+The denominator equals the integral of y sin y from 0 to x,
+at least x^2 sin x/3 by concavity of sine; hence that term is <=3.
+It follows that f'/(5-f) is decreasing. If s_1>=s_2 then
+ 0<=u_1 f'_2-u_2 f'_1<=5(f'_2-f'_1).
+Thus the partial derivative with respect to the larger s_1 is
+at most the partial with respect to s_2, for either sign of D.
+Equalizing a pair at fixed sum increases the score, since the heat
+also stays fixed. Repeated equalization and continuity give the
+diagonal maximum.
+
+On the diagonal the remaining function is S(x)=exp(-x) p(1-cos x),
+ p(u)=sum_k d_k b_k (2-u)^(3-k)u^k. On [0,2] the Bernstein derivative
+identities give |p|<=80, |p'|<=48 and |p''|<=24, using first
+differences of b bounded by 4 and second differences bounded by 2.
+Hence |S''|<=248. Grid interpolation at spacing .001 on [0,3.143]
+costs at most 250*.001^2/8. The exact rational check at the 3144
+nodes bounds S by 8.000001 before this interpolation cost.
+It uses degree-28 Taylor polynomials for exp(-x) and cos x, with
+error <=4^29/29! before rounding to 14 decimal places. The node
+score error is <1e-9 from the above bounds, or direct polynomial
+substitution (also on the 1e-13 extensions at the endpoints).
+The arithmetic-geometric mean bound in (3) then proves (4).
+The runnable checker, including the primal estimate and pi enclosure,
+is scripts/probe_yang_mills_corner_determinant_calibration.py.
+In particular the actual absolute-envelope limit 35/128 from section 4
+exceeds even this sharp signed massless threshold by a factor >18,683.
+This calibrates the signed test over all reconstructed sources.
+No Wilson estimate below (4) has been established here.
+
+8. Exact massless maximizing design
+
+The full optimum in (4) has the following exact value. Let x be
+the root in (1.3124189,1.3124190) of
+
+  3 + 21 cos x - 7 sin x = 3 exp(-x)(1+cos x)^3.
+
+Put c=cos x, h=exp(-x), B=h(1+c)^3, and p=7/(8-B). Then
+
+       D_8(0)=(p h)^7 (1+c)^9 (1-c)^12
+             = 4.1965649337... exp(-4 pi).                         (5)
+
+A resource of squared norm 1-p goes into near-rest packets and the
+remaining p into body-diagonal packets. To prove global optimality
+of this design, its eigenvalues are L_0=8(1-p)+p B=1 and
+L_k=p h(1+c)^(3-k)(1-c)^k for k>=1. Their weighted product gives
+(5). At any interior x with 0<p<1 this choice is stationary in p:
+the rest packet's tangent score is 8/L_0=8, and the design's weighted
+mean tangent score is 8 by definition of b*_k=1/L_k. Hence its other
+support point also has score exactly 8. Along this one-variable
+family differentiate log[(ph)^7(1+c)^9(1-c)^12]. Vanishing of
+the derivative is exactly the displayed equation (multiply by
+(8-B)sin x and simplify). Since the p derivative vanishes, the
+fixed-dual sensitivity S_*(y)=sum_k d_k b*_k A_k(y,y,y) satisfies
+S_*'(x)=0 as well. The root exists by the certified endpoint signs.
+On its isolating interval the derivative of the displayed left minus
+right is -21 sin x-7 cos x+3B(1+3 tan(x/2))<-10, giving uniqueness.
+
+It remains to prove S_*<=8 everywhere, including off the diagonal.
+The interval for x gives max_k|b*_k-b_k|<.0001 relative to the
+rational b in section 7 (absolute coordinate error). Each B and B+5D
+in the pair-equalization proof there exceeds one for the rational b.
+Their changes are below .005, so pair equalization still applies to
+b*. The associated score on the diagonal has |S_*''|<=250, as the
+same strict bounds on b, its first differences and second differences
+continue to hold. Since S_*'(0)=-8 it decreases on [0,.02].
+
+At each of the .001 grid nodes on [.02,1.20] and [1.45,3.143],
+the rational-dual score is below 7.99. The dual perturbation is
+at most 8*.0001 because the unweighted Bernstein basis sums to 8.
+The interpolation error is below .000032, so S_*<8 there.
+At every grid point on [1.20,1.45] the rational-dual second
+derivative is below -3. Explicitly it is
+ exp(-y)[p_0+(cos y-2 sin y)p_0'+sin(y)^2 p_0'']
+for the polynomial p_0 in section 7, evaluated at 1-cos y.
+The dual perturbation changes S'' by at most .0128 from bounds on
+the Bernstein basis and its derivatives. Between grid points use
+|S_*'''|<=80+7*48+6*24+24<600, with |p_0'''|<=24 for either dual
+by its third difference. Thus S_* remains strictly concave throughout
+this interval. Its stationary interior contact x has score 8.
+All intervals are covered; the true dual score attains its global
+maximum 8 at both support points. Equation (3) now proves (5).
+The same rational checker verifies the endpoint signs, dual enclosure,
+the two away-from-contact score intervals, and the curvature interval.

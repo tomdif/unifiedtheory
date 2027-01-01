@@ -1,0 +1,10 @@
+import UnifiedTheory.Audit.WilsonLongerEnergyBounds
+
+#print axioms UnifiedTheory.Audit.WilsonLongerEnergyBounds.positive_scale
+#print axioms UnifiedTheory.Audit.WilsonLongerEnergyBounds.low_order
+#print axioms UnifiedTheory.Audit.WilsonLongerEnergyBounds.high_order
+#print axioms UnifiedTheory.Audit.WilsonLongerEnergyBounds.interpolation_power
+#print axioms UnifiedTheory.Audit.WilsonLongerEnergyBounds.centered_squares
+#print axioms UnifiedTheory.Audit.WilsonLongerEnergyBounds.prediction_budget
+#print axioms UnifiedTheory.Audit.WilsonLongerEnergyBounds.spectrum_room
+#print axioms UnifiedTheory.Audit.WilsonLongerEnergyBounds.derivative_margin

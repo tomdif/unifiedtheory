@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonBalancedWeakStep
+
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.shifted_coupling
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.six_link_exponent
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.remainder_exponent
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.rates
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.gaussian_center
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.cap_substitution
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.conditional_tail
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.trace_tail
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.rank_head
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.marginal_floor
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.joint_ends
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.two_sided_threshold
+#print axioms UnifiedTheory.Audit.WilsonBalancedWeakStep.feature_cut_interpolation

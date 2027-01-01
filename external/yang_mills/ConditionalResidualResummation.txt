@@ -1,0 +1,271 @@
+RESUMMING CONDITIONAL RESIDUALS WITHOUT A FIXED CONTRACTION MARGIN
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Actual-Wilson operator identities and a separate Gaussian calculation.
+Analytical arguments with finite diagnostics; no Lean verification.
+
+RESULT AND PURPOSE
+UniformLocalTransportStrain.txt bounded the FIRST conditional flow,
+but left its signed residual uncontrolled. Here the residual is
+organized into an exact heat-bath semigroup. This avoids assuming
+that a fixed discrete local step contracts the entire function space.
+
+Three conclusions are proved:
+* The actual finite-volume Wilson residual admits an exact continuous
+  conditional-update resummation. Its accumulated deformation remains
+  unbounded by the present argument; that is the missing estimate.
+* A fixed step of size 1/8 is NOT a contraction on the full invariant
+  Wilson function space. The heat-bath generator has an exact eigenvalue
+  equal to the number of links, at every finite coupling. This is an
+  actual-Wilson fact, not a Gaussian approximation.
+* In a transitive Gaussian model the accumulated deformation can be
+  bounded uniformly even while the residual convergence rate tends to
+  zero. The exact recurrence differs from powers of the one-step ratio.
+  This calculation does not establish the needed Wilson deformation.
+
+1. EXACT WILSON CONDITIONAL RESUMMATION
+Use mu_beta proportional to exp(beta V)Haar, V=sum_p Re H_p,
+and A=-Delta-beta grad V.grad on the product of unit S3 links.
+Let P_e be the orthogonal conditional expectation over link e,
+Q_e=I-P_e, and C=sum_e Q_e. There are L=4N^4 links on an N^4 torus.
+Then C is bounded, nonnegative and self-adjoint, with 0<=C<=L I.
+
+For a smooth scalar f, solve the conditional Poisson equation
+A_e a_e=Q_e f and define the vector field
+
+ v(f)_e=grad_e a_e.
+
+Only the derivative in link e is included in this component. The
+field is generally not the gradient of sum_e a_e. Exactly,
+
+ -div_mu v(f)=C f.                                   (1)
+
+The single-link gap>=3 gives
+
+ ||v(f)||_L2(mu)^2
+   =sum_e <Q_e f,A_e^(-1)Q_e f>
+   <=(1/3)<f,Cf>.                                   (2)
+
+Start with f_0=V-E_mu V and set
+
+ f_t=exp(-t C)f_0,     U_T=integral_0^T v(f_t)dt.
+
+Here t is conditional-update time, NOT physical imaginary time.
+The decay of f_t is not a physical heat-correlation certificate.
+
+For every finite T, integration of (1) gives
+
+ -div_mu U_T=f_0-f_T.                                (3)
+
+For f_0, the first local field of the preceding notes is v(f_0)/4.
+In fact C V=4(V-R), so (I-C/4)f_0=R-E R is exactly the earlier
+centered residual. The continuous representation resums the same
+conditional mechanism without assuming stability of that discrete step.
+The semigroup does not assume that later sources are sums of the same
+original plaquette terms. Their growing support is retained by C.
+Gauge invariance of f_t and equivariance of U_T follow from covariance
+of the conditional laws and the sum over links.
+
+At every fixed finite lattice and finite beta, C has a strictly positive
+gap on mean-zero functions. One direct bound is exp(-2beta M), where
+M=6N^4: the density relative to Haar lies between a and b with
+a/b=exp(-2beta M), and
+
+ sum_e inf_(g independent of e)||f-g||_mu^2
+ >=a sum_e inf_g ||f-g||_Haar^2
+ >=a Var_Haar(f)>=(a/b)Var_mu(f).
+
+The first equality is the conditional variance form. Thus f_T->0 in
+L2 at fixed volume. This bound is volume-dependent and does NOT prove
+the desired uniform gap. Only finite-T smooth fields are needed below;
+no unproved uniform C-infinity convergence of U_T is assumed.
+
+For an exact normalized eigenfunction AF=lambda F, the transport
+identity becomes
+
+ lambda'=-2 E S(U_T)(dF,dF)
+             +E f_T[Gamma(F)-lambda F^2].             (4)
+
+At fixed volume the final term tends to zero: the bracket is smooth
+and in L2, and f_T tends to zero in L2. Consequently, a bound
+
+ E S(U_T)(dF,dF)<=K(beta)lambda                       (5)
+
+uniform in T and volume, on the required exact low eigenstates,
+would prove lambda'>=-2K(beta)lambda. The existing strong-coupling
+anchor would then give auxiliary gap continuation, subject also to
+the necessary physical cutoff rate. ESTIMATE (5) IS UNPROVED.
+The bound on S(v(f_0)/4) controls only the initial source, not U_T.
+The order of limits here is legitimate: first let T tend to infinity
+at each fixed volume; a bound (5) uniform in volume would then leave
+a volume-uniform eigenvalue inequality. Uniform decay of f_T is not
+itself required for this argument.
+
+2. A FIXED DISCRETE STEP FAILS ON THE FULL WILSON SPACE
+For every beta>=0 and every finite periodic lattice, the restriction
+of C to invariant mean-zero L2 has EXACT eigenvalue L. Here is a
+smooth explicit eigenfunction construction.
+
+Partition all links into straight periodic cycles: for each coordinate
+direction and each transverse basepoint, take its winding cycle.
+These cycles are disjoint in their links and together cover every link.
+Form the fundamental character product
+
+ G(U)=product_cycles Tr(product_(e in cycle) U_e),
+ F_beta(U)=exp(-beta V(U))G(U).                        (6)
+
+Each trace is gauge invariant. Its Haar squared norm is 1; the cycles
+have disjoint link sets, so ||G||_Haar=1. For every link e, G is
+linear in the quaternion coordinates of U_e with the other links
+fixed. Therefore its single-link Haar integral is zero. The positive
+smooth factor exp(-beta V) preserves nonzeroness and gauge invariance.
+
+In the ACTUAL conditional law the density cancels exactly:
+
+ P_e F_beta
+  =[integral_e exp(beta V)exp(-beta V)G dHaar_e]
+       /[integral_e exp(beta V)dHaar_e]
+  =0.
+
+Consequently F_beta is centered and
+
+ C F_beta=L F_beta,
+ (I-tau C)F_beta=(1-tau L)F_beta.                     (7)
+
+Thus L is the largest spectral value, and for any fixed step tau,
+
+ ||I-tau C|| >= |1-tau L|.
+
+For tau=1/8 and N=4, L=1024, this lower bound is 127. It rules out
+a universal contraction argument for this step on that whole space.
+This is not an auxiliary low-state counterexample. The conditional
+gap>=3 implies <F,CF><=<F,AF>/3, so its A-Rayleigh quotient is at
+least 3L at every beta. At beta=0, G has exact Haar eigenvalue 3L.
+
+In fact the particular coupling source f_0=V-EV is ORTHOGONAL to
+the entire L eigenspace of C when L>4. If CF=LF, positivity gives
+P_e F=0 for every e. Hence exp(beta V)F has zero single-link Haar
+integral for every e. Each plaquette term depends on only four links;
+integrating any other link proves <f_0,F>_mu=0. This orthogonality
+also holds for the full cyclic subspace generated from f_0 by C.
+It must be retained: (7) does NOT show that this source's discrete
+iteration diverges. Stability on its cyclic subspace still needs
+control of the other spectral values. Choosing tau<=1/L is stable
+on the whole space but volume-dependent. The continuous semigroup
+in section1 is stable without a step-size assumption.
+
+3. THE EXACT GAUSSIAN CONDITIONAL RECURRENCE
+For comparison only, take mu=N(0,(beta K)^(-1)) on R^n with K>0,
+K_ii=d, and beta>0. For a symmetric H put
+f_H=-[x^T H x-tr(H(beta K)^(-1))]/2 and D_H=diag(H_ii).
+Direct conditional expectation, retaining both linear and quadratic
+terms in the conditional fluctuation, gives
+
+ C f_H=f_(mathcal C H),
+ mathcal C H=(KH+HK)/d-K D_H K/d^2.                   (8)
+
+The corresponding conditional Poisson field is
+
+ v(f_H)=-[H-D_H K/(2d)]x/(beta d).                    (9)
+
+To check (8)-(9), put epsilon_i=(Kx)_i/d and
+b_i=(Hx)_i-H_ii epsilon_i. Then
+
+ Q_i f_H=-(H_ii/2)[epsilon_i^2-1/(beta d)]-b_i epsilon_i.
+
+The centered square and linear term have conditional eigenvalues
+2beta d and beta d respectively. Inverting each separately gives
+(9); summing Q_i f_H gives (8). Omitting the linear term would give
+an incorrect recurrence after the first iteration.
+
+For H_0=K and tau=1/4 the first residual is K-K^2/(4d), as before.
+But the next iteration uses D_(H_1), not D_(H_0); it is generally
+NOT K(I-K/(4d))^2. The single-pass ratio must not be exponentiated
+without computing this update.
+
+4. UNIFORM ACCUMULATED STRAIN IN THE TRANSITIVE GAUSSIAN CASE
+Suppose a transitive permutation group preserves K. Then the solution
+of H'_t=-mathcal C H_t, H_0=K, stays transitive and commutes with K.
+Write its eigenvalues as eta_i r_i(t), with eta_i>0, and put
+
+ h(t)=tr H_t/n=(1/n)sum_i eta_i r_i(t),
+ d=(1/n)sum_i eta_i.
+
+Equation (8) reduces EXACTLY to
+
+ r'_i=-(2eta_i/d)r_i+(eta_i/d^2)h,
+ r(0)=1.                                             (10)
+
+The matrix of this linear system is
+B=-2 diag(eta)/d+(eta tensor eta)/(n d^2).
+It has nonnegative off-diagonal entries and B1=-eta/d<0. Therefore
+exp(tB) preserves componentwise positivity, and
+r'(t)=exp(tB)B1<=0. Comparison gives
+
+ 0<=r_i(t)<=1,
+ r_i(t)>=exp(-2eta_i t/d),
+ max_i r_i(t)<=exp(-eta_min t/d).                     (11)
+
+The lower bound shows the absence of a common residual decay rate
+as eta_min tends to zero. Nonetheless (9)-(10) telescope:
+
+ U_T=integral_0^T v(f_(H_t))dt
+    =-[I-r_T(K)]x/(2beta),
+ -(1/(2beta))I<=S(U_T)<=0.                           (12)
+
+This is uniform in T, dimension, and eta_min. At each fixed K>0,
+U_T tends to the exact dilation field -x/(2beta). Its negative weighted
+divergence is the centered quadratic coupling source. The bound
+on the SUM does not require summing separate absolute norm bounds
+on all correction terms or a volume-uniform convergence rate.
+
+For a discrete step tau<=d/(2eta_max), the matrix I+tau B has
+nonnegative entries and row sums at most 1. The same monotonicity
+and telescoping bound hold for its partial sums. For K<=4d I,
+tau=1/8 suffices within this Gaussian quadratic sector. This does
+not contradict the full Wilson function-space obstruction above.
+
+5. LIMITS AND THE ACTUAL NEXT ESTIMATE
+The Gaussian model has no normalizable beta=0 law and need not have
+a volume-uniform starting gap. Thus (12) is not a mass-gap proof,
+even for a family with eta_min tending to zero. It demonstrates a
+specific cancellation mechanism that survives a closing residual rate.
+
+Two ingredients used in (10) fail for the interacting Wilson law:
+quadratic sources form a closed sector under Gaussian conditionals,
+and transitivity reduces D_H to a scalar while retaining commutation
+with K. Wilson conditional updates generate nonlinear loop functions;
+the earlier explicit nonclosure examples still apply.
+
+Moreover, a smooth vector field with S(U)<=0 everywhere on a compact
+manifold must have S(U)=0: its trace is div U<=0, whose volume integral
+vanishes, forcing every eigenvalue of S(U) to vanish. Such a field is
+Killing. Thus the nontrivial globally negative Gaussian dilation cannot
+be transplanted literally to the compact Wilson configuration space.
+A finite upper bound, or an estimate only under exact low-state
+gradient weight as in (5), is the relevant remaining target.
+
+The current result does not bound the actual accumulated Wilson strain,
+the physical RG crossing, or the continuum heat-decay rate. It replaces
+an unjustified fixed-step contraction with a valid exact representation
+and identifies the cumulative, state-weighted estimate still needed.
+
+Primary background: M. Luescher, Trivializing maps, the Wilson flow
+and the HMC algorithm, https://arxiv.org/abs/0907.5491 . Finite-volume
+trivializing maps are established background; no novelty is claimed
+for the general transport approach. The conditional identities and
+the explicit Gaussian recurrence above are derived in this note.
+
+FOLLOW-UP: TransportStressAndGaugeFreedom.txt derives the exact
+signed cross-spectral pairing for the cumulative strain and records
+why equal-divergence or pure gauge adjustments do not directly improve
+its exact-state value. The needed signed bound remains unproved.
+
+FOLLOW-UP: CompactConditionalBootstrapControl.txt supplies a compact
+comparison with the same conditional family and a positive Haar
+starting gap. Its exponentially collapsing volume gap rules out a
+uniform integrable accumulated-strain bound in that comparison.
+Unlike the Gaussian example, it includes the starting anchor. Neither
+comparison decides the Wilson bound, which needs further interacting
+information specific to the gauge theory.
+
+Diagnostic: scripts/probe_yang_mills_conditional_resummation.py.

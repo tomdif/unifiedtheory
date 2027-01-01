@@ -1,0 +1,169 @@
+Two inverse Wilson ticks and the limit of the three-tick singlet form
+20 November 2026. Actual finite-cutoff transfer; all spatial periods >=4.
+
+1. Two ticks have one spatial plaquette collar
+
+Use isotropic b>0, normalized one-link kinetic convolution C_b, product
+C, spatial magnetic half-weight w=exp(-b S_sp/2), K=w C w, Perron pair
+lambda,h with ||h||_Haar=1, l=w h and pi=h^2 Haar. Then l=w^2 C l/lambda.
+On the physical singlets let P be the stationary transfer in L2(pi).
+For bounded-degree cut multiplication polynomials F,G with disjoint link
+supports and with NO spatial plaquette meeting both supports,
+
+                 <P^(-1) F,P^(-1) G>_pi = <F,P^2 G>_pi.              (1)
+
+The left side is the inverse TWO-tick form. In Haar coordinates put
+U=C^(-1) F C, V=C^(-1) G C. Both U and the formal adjoint U*=C bar(F) C^(-1)
+act on smooth vectors by spin matrices: a polynomial of bounded degree
+shifts each marked link's integer label by a bounded amount; ratios of
+the corresponding c_j=I_(j+1)(b)/I_1(b) grow only polynomially in j at
+fixed b, by the Bessel recurrence. These maps extend continuously from
+finite spin sums to smooth functions, with finite loss of derivatives
+on their support. U* is defined this way, without asserting that C^(-1)
+alone acts on all smooth inputs. In particular U*C=C bar(F) and CV=G C
+on smooth inputs. The Perron function is smooth by its integral equation.
+Since P f=C(l f)/(C l), one has P^(-1) F=U l/l; applying P verifies the
+equation, and the inverse is unique. All these functions are in L2 at
+fixed regulator.
+
+The left of (1) equals <l,U* w^(-2) V l>_Haar. Substitute l=w^2 C l/lambda
+at both ends. The operator w^2 U* w^(-2) acts only on F's links and
+the plaquettes meeting them, since all other multiplication factors
+cancel. It therefore commutes on smooth vectors with V. This gives
+lambda^(-2)<C l,V w^2 U* C l>=lambda^(-2)<l,G C w^2 C bar(F)l>.
+The kernel is real symmetric and l is real; exchanging its endpoints
+gives (1), including the conjugation on F. This extends the no-collar
+one-tick identity in StrictlySeparatedHeatLossForTheTwoLinkWilsonShear.txt.
+
+For a fixed-degree local F the diagonal ||P^(-1)F||_pi is bounded uniformly
+over the spatial periods at fixed b, with a constant depending on its
+support, degree and supremum norm. Factor w=w_S w_0, with w_S all factors
+meeting S=supp F. The norm is ||w_S^(-1) U(w_S h)||_Haar since w_0 commutes
+with U. The inverse w_S^(-1) costs at most exp(C |S| b). The finite-spin
+shift estimate above bounds U by finitely many derivatives on S. For any
+of those derivative words, |D^alpha(w_S h)|<=C_(alpha,b,S) h: differentiate
+h=w C l/lambda; the absolute derivatives of the incident magnetic factors
+and the marked kinetic factors are bounded by constants times the same
+positive weights. Consequently the positive Gram P^(-2)-P^2 on translates
+has uniformly bounded rows at fixed b, by (1) and Cauchy-Schwarz. No
+cutoff-uniform lower spectral edge follows.
+
+2. A bounded entire local singlet which has two inverse ticks but not three
+
+On any elementary spatial face p, with chi_j the unnormalized character
+in degree j (spin j/2), fix 4<r<5 and set
+
+                F_r=sum_(j>=1) chi_j(U_p)/(j!)^r.                    (2)
+
+It is bounded on SU(2) and holomorphic on the complexified links. On the
+actual homogeneous interacting Wilson lattice at every fixed b>0,
+
+             F_r belongs to Dom(P^(-1)) but not Dom(P^(-3/2)).       (3)
+
+The same statement holds after vacuum centering. On a cubic torus it also
+holds for the zero-momentum axis-exchange-odd sum of (2) in orientation
+12 minus orientation 13. These conclusions concern the inverse domains
+of the specified sources; they do not claim a failure for a fixed-degree
+polynomial or imply the presence of small physical excitation energies.
+
+Here are the spin estimates. At fixed b the Bessel power series bounds
+c_k above and below by constants times (b/2)^k/(k+1)!, for all k>=0.
+For a tuple of link labels put L=sum k_e and let m be the finite number
+of links. Multiplication by chi_j(U_p) shifts just four labels by at
+most j, has supremum norm j+1, and reaches at most (2j+1)^4 output tuples
+from any input tuple. On the connected tuples, the multiplier ratio of
+C^(-1) chi_j C is <=C_b^(j+1) 2^L (j!)^4, using
+(k+j+1)!/(k+1)! <= 2^(k+j+1) j!. The function l=w^2 C l/lambda is entire
+in SL(2,C)^m, since the kinetic kernel and w^2 are entire. Its spin pieces
+satisfy sum_k 2^L ||l_k||_2<infinity, as also follows from the coefficient
+bound below. Triangle inequalities now give ||C^(-1) chi_j C l||_2 <=
+C^(j+1)(j!)^4. Thus C^(-1) F_r C l exists in L2 by convergence of its
+character sum and closedness. Multiplication by 1/l is bounded at this
+fixed regulator; the formula from section 1 gives the first part of (3).
+
+For the second part, the inverse-half form in stationary coordinates is
+||P^(-1/2) f||_pi^2 = lambda^(-1)||C^(-1/2)(f C l)||_Haar^2,
+including its domain. This follows from K=(C^(1/2)w)^*(C^(1/2)w) or from
+the dual variational formula for the inverse. If F_r belonged to the
+three-tick form domain, applying the half form to f=P^(-1)F_r would give
+
+                      F_r C l = C(w^2 C^(1/2) g)                    (4)
+
+for some Haar L2 function g, absorbing scalar constants. Also
+C l=C(w^2 C l/lambda). We bound the complex growth on both right sides.
+
+If an entire function H on the complexified finite link product has norm
+supremum <=exp(C R^4) when all link operator norms are <=R, its spin
+components satisfy ||H_k||_2 <= C_1^(L+1)/(L!)^(1/4). Indeed average H
+over right multiplications on each link by independent SU(2) conjugates
+of diag(R,R^(-1)). On the component of degree k_e, the one-link multiplier
+is chi_(k_e)(diag(R,R^(-1)))/(k_e+1), by Schur averaging on |R|=1 followed
+by analytic continuation. At real R>=1 it is >=R^(k_e)/(k_e+1). This
+bounds the Fourier coefficient norm by prod_e(k_e+1) R^(-L) exp(C R^4).
+Optimize R of order L^(1/4). The same estimate with any fixed large R
+gives exponential spin tails of arbitrary fixed rate for an entire H.
+
+Conversely a coefficient envelope C^(L+1)/(L!)^alpha, alpha>0, implies
+growth <=exp(C' R^(1/alpha)) for R>=1. The matrix norms in degree k_e are
+<=R^(k_e), the dimension factors are polynomial in L at fixed m, and the
+number of tuples at fixed L is polynomial. Sum the resulting factorial
+series using Stirling's bound. Since prod_e k_e! >= L!/m^L, C contributes
+one whole factorial in total label and C^(1/2) half a factorial. Thus
+C^(1/2)g has growth <=exp(C_g R^2) and C l has growth <=exp(C R), whereas
+w^2 has growth <=exp(C_b R^4) since each plaquette traverses four links.
+Apply the preceding estimates to (4) and to C(w^2 C l/lambda). Both would
+have growth <=exp(C R^(4/5)). Constants here may depend on the volume.
+
+Test this on a curve of diagonal matrices along the four links of p.
+Set each link to diag(z,z^(-1)) in the positive traversal of p, taking
+the inverse on a backwards traversed link, and set all other links to
+identity. The plaquette product is diag(z^4,z^(-4)). Simultaneous global
+conjugation realizes z ->1/z, so all the invariant functions on this curve
+descend to entire functions of u=z+1/z. At u=+-2 this follows from the
+even local expansion about the fixed point of inversion. For |z|>=1 one
+has |z|<=1+|u|. Hence both numerator F_r C l and denominator C l would
+grow as <=exp(C'(1+|u|)^(4/5)). Their quotient F_r is entire. The same
+upper growth exponent holds for that quotient: on a circle of radius s,
+the mean of log^+(1/|C l|) is at most the mean of log^+|C l| minus
+log|(C l)(0)|, by Jensen's formula. Here u=0 means z=i, an ordinary
+unitary configuration where C l>0. Apply the disk Poisson bound to the
+subharmonic log^+|F_r|, using the circle of radius 2s to bound |u|=s.
+
+This contradicts the positive-real-axis growth of (2): for z>=1 each
+character is >=z^(4j), so a single term with j of order z^(4/r) gives
+log F_r>=c z^(4/r) for large z, with 4/r>4/5. In the odd summed version
+every other elementary face touches at most one marked link. Its growth
+is at most exp(C z^(1/r)) and cannot cancel the tested face. This proves
+(3). It also shows why a formal multi-tick conjugation, although local
+for bounded invertible product kernels, is not automatically an identity
+of genuine Hilbert-space forms on all analytic physical sources.
+
+3. The same obstruction for a positive four-link Wilson noise reading
+
+At the original coupling b retain the mark c_t^(*4)(U_p), the Haar density
+of the product of four independent ordinary Wilson link noises of tilt
+t=b/2, evaluated at the plaquette. More generally take any 0<t<b. Its
+character coefficients are (j+1)c_j(t)^4, including degree zero. This
+is a bounded, strictly positive, entire class function on the real group;
+centering, or subtracting its two orientations as above, is allowed.
+
+For the two-tick domain fix epsilon>0 so t(1+epsilon)<b. Monotonicity of
+c_k(b) in the order and the Bessel factorial bounds give, for any spin
+output within j of input k,
+
+ c_k(b)/c_k'(b) <= C_b (2/b)^j j! (1+epsilon)^j(1+1/epsilon)^(k+1).
+
+This uses binom(k+j+1,j)<=(1+epsilon)^j(1+1/epsilon)^(k+1), from the
+binomial theorem. Multiply the four bounds and absorb the fixed geometric
+weight in the input label sum using the entire l. The polynomial count
+of output tuples and character norm then leave a convergent j-sum: the
+geometric ratio from (j+1)c_j(t)^4 is [t(1+epsilon)/b]^4<1, with at most
+polynomial factors. This proves the finite P^(-1) norm.
+
+On the complex plaquette curve the positive terms have a lower bound
+const_t (j+1) [(t/2)^j/(j+1)!]^4 z^(4j) at real z>=1. Choosing j of
+order t z/4 gives logarithmic growth >=c_t z. Every other face in the
+odd summed version contributes at most exp(C_t z^(1/4)) by the matching
+factorial bound. Thus the same forbidden three-tick domain is witnessed
+by a standard Wilson-noise plaquette, with no tuned polynomial truncation
+or supposition about a magnetic vacuum.

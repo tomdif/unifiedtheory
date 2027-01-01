@@ -1,0 +1,21 @@
+import UnifiedTheory.Audit.WilsonCubicalCurvature
+
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.first_order_weight
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.same_other_coordinate
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.oriented_curl
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.face_weights
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.convex_square_remainder
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.four_cubes
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.quaternion_square_chord
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.two_form_positive
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.two_form_negative
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.half_charge
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.half_charge_lower
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.parity_projector
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.four_orbits_two_stabilizer
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.traceless_chern
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.trace_difference
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.simple_pair_split
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.temporal_count
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.exponent_in_wilson_units
+#print axioms UnifiedTheory.Audit.WilsonCubicalCurvature.energy_exponent

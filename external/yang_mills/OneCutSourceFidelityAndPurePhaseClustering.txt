@@ -1,0 +1,244 @@
+One-cut source fidelity from local pure-phase clustering
+
+18 November 2026. For the source and thermal operators of
+OneCutTraceResponseAndPhysicalMass.txt, a separated four-source comparison
+identifies the trace norm at every fixed physical time if the original
+local tables converge to one clustering phase. For a time-difference
+source its binary readout then tends to exactly half the continuum norm.
+The admitted original periodic tables may instead give a barycenter.
+There the binary response of a time difference still equals half the
+trace norm up to an error tending to zero. The variance of the phase
+norms can remain in the trace-norm estimate itself.
+Neither identification proves the physical mass is positive.
+
+1. Original placement, centered difference, and the normalized operators
+
+Use the full four-dimensional Wilson circle of circumference 4r fine
+steps and normalized physical transfer T=K/lambda_0, Z=Tr T^(4r).
+The received quarter convention of ReplicaQuarterSourceRecovery.txt,
+section 2, is A_F=T^r B_F, where the compact physical support of F
+is near the input (right) end of B_F. At sufficiently large period
+write B_F=T^(r-b) S_0, where b is an integer with a b tending to a
+fixed physical length. Choose that length strictly beyond all stencils
+of F, retaining fixed positive buffers on both sides of S_0. Use the
+same orientation, conjugation and normalization as the received kernel.
+For a smeared source choose one such window for every term in its support.
+This vacuous padding includes all temporal-link readouts.
+
+For the increasing-j convention of OneCutTraceResponseAndPhysicalMass.txt
+use B=B_F^*=S T^(r-b), S=S_0^*. This adjoints the whole original quarter.
+Indeed A(j)^*=T^(r-j)B_F T^j is the original reflected Gram placed
+j steps farther forward, and A(0)^*=A_F. Failure to reverse the quarter
+in this convention places the physical source at its other end. For the
+following calculation let j=3k with ak tending to a fixed t, put W=b+j,
+and write
+
+        A=T^j S T^(2r-W),    R=T^(2r)/sqrt(Z),    M=A/sqrt(Z),
+        rho=R^2,    g=Tr M^*M,   X/Z=M R.                           (1)
+
+Here X=T^j B T^(3r-j) in the earlier notation. For each fixed t,
+r>=W eventually in the period limit. All fixed-term powers of T in a
+composite below use the literal original transfer without changing Z.
+The source F may be G minus a positive Euclidean time translate of G by
+delta. It remains admissible with its common enlarged support, physical
+buffers, and translated calibrated factors. Translation invariance gives
+Tr(MR)=0 exactly for this difference. In a pure phase its limiting
+g is ||exp(-3tH) v||^2 with v=(1-exp(-delta H))psi_G.
+
+2. A separated four-source upper bound on the remote density defect
+
+Set C=S^* T^(2j) S, a positive composite of length 2W, and
+D=T^(r-W) C T^(r-W). All of these powers are nonnegative integers.
+Since M^*M=T^(2r-W) C T^(2r-W)/Z, Holder with two fourth norms gives
+
+   ||M^*M-g rho||_1^2
+     <= || D/sqrt(Z)-g R ||_2^2
+      = Tr D^2/Z - g^2 .                                           (2)
+
+In fact sandwich the middle difference by rho^(1/4)=T^r/Z^(1/4),
+whose fourth norm is one. The cross term is Tr(D T^(2r))/Z=g.
+This avoids any inverse of the transfer. For any integer l in
+[0,2r-2W] put
+
+        q(l)=Tr[C T^l C T^(4r-4W-l)]/Z .
+
+Then Tr D^2/Z=q(2r-2W)<=q(l). To prove the comparison, in the
+transfer eigenbasis pair each weight |C_ij|^2 with its transposed
+partner. Their clock factor is proportional to
+cosh[(2r-2W-l) log(t_i/t_j)], decreasing up to the midpoint.
+Positive-t transfer eigenvalues follow from the underlying Wilson
+convolution. The trace sums have nonnegative terms. Finite spectral
+compression or monotone summation justifies the elementary pairing.
+
+Choose a l tending to a fixed strictly positive physical length L.
+There are four original source copies in q(l). Each C puts F and its
+conjugate reflection on opposite sides of a fixed cut with a strict
+physical gap, including when t=0 since S has buffers. The two C's in
+q(l) have a further fixed empty interval L. Thus the mesh-then-volume
+limit at fixed t,L uses only the original separated local Schwinger
+tables. The finite continuum limit is the Euclidean correlation of a
+self-reflected composite Q with a translated copy separated by L units
+of empty time. Its vacuum mean is g_infty=lim g. Equivalently it is
+<Phi(Q),exp(-LH)Phi(Q)> with the outer face of Q taken as zero; strict
+margins allow harmless changes of this convention. This uses only
+bounded heat acting on the OS vector of a separated composite, including
+finite linear combinations with their complex cross terms.
+
+In a pure measured limit, exp(-LH) tends strongly to the vacuum
+projection as L tends to infinity, by positivity of H and uniqueness
+of its vacuum. The last correlation tends to g_infty^2. The monotone
+estimate at fixed L thus bounds the ordered upper limit of (2) by zero.
+No fixed-separation convergence statement has been applied directly to
+an insertion at a moving antipodal point. For a barycentric limit over
+phases chi with conditional mean g_chi, the corresponding upper bound
+on (2) is instead Var_chi(g_chi), by the zero-energy projection in the
+direct integral. It also suffices that g_chi be almost surely constant
+for this particular source.
+
+3. Trace-norm and binary limits in the pure case
+
+For g>0, d=||MR||_1=sqrt(g) F(M^*M/g,rho), where F denotes root
+fidelity ||sqrt(sigma)sqrt(rho)||_1 of density matrices. This follows
+by the polar decomposition of M. With the preceding trace-distance
+decoupling and g_infty>0 the fidelity tends to one. Here
+1-F(sigma,rho)<=||sigma-rho||_1/2 suffices (Fuchs and van de Graaf,
+https://arxiv.org/abs/quant-ph/9712042; trace-class extensions follow
+by finite-rank approximation). When g_infty=0 simply
+use ||MR||_1<=sqrt(g). Consequently at each fixed t,
+
+                         lim d=||exp(-3tH) v||                       (3)
+
+in the ordered limits under the single-phase assumption.
+
+For the binary response assume the source is the stated difference.
+Apply (2) and polarization also to the common placed family M and R,
+where R is the empty-source matrix. The linear combinations are actual
+finite source sums; pad their near windows to the common b. Purity and
+the bounded four-source tests give
+
+                    ||R M - Tr(R M) rho||_1 -> 0 .
+
+The cross mean vanishes for the difference, so F(M M^*/g,rho)=
+||R M||_1/sqrt(g) tends to zero when g_infty>0. Choose a Helstrom
+projection P distinguishing rho from M M^*/g, assigned to rho. Its
+sum of two errors is 1-||rho-M M^*/g||_1/2, bounded above by their
+root fidelity, hence tends to zero. Then
+
+    ||MR-(I-P)MRP||_1
+        <= sqrt[Tr(PMM^*)]+sqrt(g) sqrt[Tr((I-P)rho)] -> 0 .
+
+For a strictly off-diagonal block Y=(I-P)YP,
+sup_Q |Tr(QY)|=||Y||_1/2 over orthogonal projections Q. The upper
+bound uses Tr Y=0 and 2Q-I. For the lower bound take the positive
+spectral projection of Re Y, whose nonzero eigenvalues occur in pairs
++/-s_j(Y)/2 by polar decomposition. The binary supremum changes by
+at most the trace norm of a perturbation. It follows that
+
+                lim sup_Q |Tr(QMR)| = ||exp(-3tH) v||/2 .           (4)
+
+The zero-vector case follows from the trace upper bound. Phase-specific
+limits (3)--(4) require actual phase-specific measured Grams of the
+composites. Pure components of a disintegration are not automatically
+finite-torus measures representing the original cut and its trace norm.
+The argument has used no sharp-time Markov property in the continuum.
+
+For a time difference one part of this conclusion survives even on the
+original mixed tables. In (2) use any fixed REAL linear combination of
+the matrices M_i^* M_i, with a common b. Their corresponding combination
+of compact composites C_i is Hermitian even if it loses positivity.
+The monotone q(l) proof still has the nonnegative coefficients |C_ij|^2.
+If this combined composite has zero mean in every phase, the limit
+of q(l) after L tends to infinity is zero, and the uncentered version
+of the Holder bound gives a vanishing trace norm for the combination.
+In particular take the two combinations expressing Re(RM), Im(RM)
+using (R+M)^*(R+M), (R-M)^*(R-M), and (R+/-i M)^*(R+/-i M).
+Their phase means vanish because <Omega,exp(-3tH)v>=0 in every fiber
+for a time difference. Combining before squaring avoids the generally
+nonzero variance of the individual phase squared norms. Thus ||RM||_1
+tends to zero on the original barycenter. If g_infty>0 the identical
+Helstrom/off-diagonal argument applies; otherwise both readings vanish.
+Writing b for the binary supremum, this proves the ordered limit
+
+                              b - d/2 -> 0                           (4a)
+
+even when d has different ordered lower and upper limits. The Helstrom
+projection is a legitimate quantum projection on the original physical
+cut. A diagonal projection of spatial-link observations need not have
+the two small discrimination errors required here.
+
+For a fixed finite family in a pure measured phase, the same estimate
+realizes simultaneous matrix elements on one cut. By fixed linear
+combinations discard null vectors and orthonormalize their limiting
+Gram. Write n for the resulting dimension and M_i for the placed
+normalized matrices. For the row map V=[M_1,...,M_n] from the direct
+sum of n cut spaces into one cut space, put Gamma=V^* V. Polarization
+and (2) give
+
+              ||Gamma-I_n tensor rho||_1 -> 0.                     (4b)
+
+The trace norm is bounded by the sum of the n^2 block trace norms.
+Let V=U sqrt(Gamma) be its polar decomposition. For every n by n
+contraction D choose Q_D=U(D tensor I)U^* on the original cut, also a
+contraction. This is positive if D is positive. Then, simultaneously
+in all such D,
+
+              Tr(M_i^* Q_D M_j) - D_ij -> 0  for every i,j.        (4c)
+
+Indeed V^* Q_D V=sqrt(Gamma)(D tensor I)sqrt(Gamma). Replacing
+Gamma by Delta=I_n tensor rho in this last product costs in trace norm
+at most (sqrt(Tr Gamma)+sqrt(n)) sqrt(||Gamma-Delta||_1), using the
+positive square-root Schatten inequality and Holder. The ij block of
+the replacement has trace D_ij. U may be a partial isometry; no
+full-rank or thermal-purity condition is needed. An analogous result
+holds in a measured mixture for a fixed family whose conditional Gram
+is the same in almost every phase. The family is kept fixed through
+the ordered limits. This argument represents bounded quantum tests on
+a finite set of source states and gives no convergence rate uniform
+over the full continuum Hilbert space.
+
+4. Fixed local tables do not determine this readout in a phase mixture
+
+Here is an exact logical countertest using strictly positive reversible
+transfer matrices. It does not model the full four-dimensional isotropic
+Wilson dynamics. On each of two classical signs use the vectors |+>
+and |->, the normalized sum and difference of its two coordinate
+basis vectors. On their product take
+
+  H_P=epsilon(P) |-><-| tensor I + I tensor E |-><-|,   E>0,
+  T=exp(-a H_P),   P=4ra,   epsilon(P)>0,   epsilon(P)->0 .
+
+Each one-sign kernel is strictly positive, symmetric and stochastic.
+Allow all local ordinary multiplication observations on finite path
+windows. At fixed physical times the slow transfer tends to the
+identity, and its slow thermal density tends, provided P epsilon(P)
+has a limit lambda in [0,infinity], to rho_lambda=(I+alpha X)/2,
+where X interchanges coordinate signs and alpha=tanh(lambda/2).
+For lambda=infinity use alpha=1. The diagonal of rho_lambda is
+always (1/2,1/2). Hence the entire limiting family of finite
+local tables sees the same fair constant slow sign, independent of
+lambda, together with the fast vacuum Markov process. This applies
+to every number of observations at fixed physical times: products
+of slow multipliers remain diagonal. The mesh limit at fixed P is
+exactly generated by the displayed continuous-time semigroup.
+
+Use a positive-time observation w(slow) sign(fast) with two positive
+unequal values w0,w1, and subtract its translate by fixed delta>0.
+Padding by the fixed initially chosen time and 3t gives a common fast
+factor c>0 (it is exp[-(initial time+3t)E](1-exp(-delta E))).
+The fast vacuum is |+>, and its sign multiplier maps |+> to |->.
+For each term of the difference, all fixed-width slow buffers tend
+to the identity, and the remaining long slow buffer divided by its
+partition tends to rho_lambda. The limiting trace norm is therefore
+
+ c ||diag(w0,w1)rho_lambda||_1
+     = (c/2) sqrt[(w0+w1)^2+alpha^2(w0-w1)^2].                    (5)
+
+The identity follows from ||A||_1^2=Tr A^*A+2|det A| in dimension
+two. Cases lambda=0 and infinity give the phase-mean norm and the
+root-mean-square norm respectively. They have identical mixed local
+tables even if the number of fixed-distance samples is arbitrarily
+large after the limit. Thus the original barycentric norm cannot be
+assigned either value by pure-phase clustering and those tables
+alone. A Wilson-specific estimate on how finite periodic global
+phase labels behave at circumference-scale separations could supply
+additional information.

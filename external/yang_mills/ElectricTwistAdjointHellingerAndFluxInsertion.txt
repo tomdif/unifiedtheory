@@ -1,0 +1,382 @@
+ELECTRIC CENTER TWISTS, ADJOINT MARGINALS, AND THE HOMOGENEOUS WILSON LAW
+18 November 2026. Analytical results, on the actual compact finite tori.
+
+1. Two scales in the ordinary and twisted Wilson measures
+
+Use the even periodic SU(2) four-torus with side N and coupling beta.
+Let u_p=Re U_p=Tr U_p/2, let S(U)=sum_p(1-u_p), and take product
+probability Haar on links. A nontrivial temporal-spatial center twist b
+may be represented by changing u_p to -u_p on every (1,4) plaquette
+at one fixed x_1 and t, for all x_2,x_3. Thus the chosen sheet has
+N^2 faces. Use additive mod-2 cochains; the twisted scalar part is
+(-1)^b_p u_p and S_b is its price sum. Denote the partition functions
+at the same N,beta by Z_b and Z_0, and R=Z_b/Z_0. In the original
+gauge-invariant temporal transfer, R=Tr(U_b K^N)/Tr K^N with U_b
+the spatial center flip across the chosen x_1 seam. Hence 0<R<=1:
+the path density is positive and K^N is positive trace class.
+
+Project both laws to ALL adjoint links A_e=Ad U_e, with unnormalized
+densities W_b(A),W_0(A) relative to product SO(3) Haar. Along the
+ordinary matched trajectory, at any fixed admitted physical side
+P=Na and beta comparable to log N, one has, with positive constants,
+
+       0 <= -log R <= C beta^(5/6) N^2,                             (1)
+ exp(-C beta N^2) <= integral sqrt(W_0 W_b)/sqrt(Z_0 Z_b)
+                         <= exp(-c beta N^2).                        (2)
+
+In particular the *normalized* adjoint marginals have total variation
+at least 1-exp(-c beta N^2) and both relative entropies are of order
+beta N^2. The free-energy cost in (1) and the separation in (2) refer
+to different quantities. The hypotheses used below are the original
+finite-lattice Wilson measure, the single-face price mean <=C/beta,
+and the many-face bad event estimate of CenterLiftSwitchingAndAdjointWilsonRecovery,
+section 1. RectangularWilsonCoversAndPerronSources, section 1, gives
+the single-face input also on these cubes. No neutral gap is assumed.
+
+2. A Haar-preserving spread of the twist
+
+Place the twist at x_1=0,t=0. Change only direction-1 links starting
+at x_1=0. A changed link at transverse position y=(x_2,x_3), time t
+is multiplied on the LEFT by exp(n_(y,t) theta_t). Fix integers
+2<=J,L<<N. Use theta_0=0, theta_t=pi(1-t/J) for 1<=t<=J, and zero
+elsewhere. Its first jump is pi(1-1/J); the next J-1 jumps are -pi/J.
+Modulo the center sign on the first jump the residual angular cost
+is pi/J per step on the J affected temporal plaquettes.
+
+Partition both transverse coordinates into consecutive intervals of
+lengths between L and 2L. In each transverse rectangle choose one
+root at time zero and a coordinate axial tree there (e.g. reach each
+point first along one direction and then the other). Transport the
+same reference unit imaginary quaternion from that root along the
+tree to y and along its temporal line to time t, using inverse adjoint
+transport for generators at the far endpoint. These axes depend
+only on the UNMODIFIED direction-2,3,4 links. Each changed link is
+a Haar translation conditional on these other links. Their joint
+map Phi is an invertible product-Haar-preserving transformation.
+No probability change or ordered continuum limit is used in this step.
+
+For detail let R_e=exp(n_(y,t)theta_t). In a plaquette with two
+opposite seam x-links let B be its edge in the left transverse or
+temporal plane between their source vertices. By bi-invariance and
+cyclic invariance of the central distance, the corrected product's
+distance from identity is at most that of the original plaquette
+plus dist((-1)^b R_e B R_(e')^(-1) B^(-1),I) (reversing the
+loop gives the same bound). A temporal B transports the axis exactly,
+so this last term is pi/J on affected temporal faces, including the
+twisted one, and zero outside the window. For neighbors within a
+single transverse tile and equal time, it is at most twice the
+angular distance of the corresponding root-transport loop from I.
+Its filling uses at most C(L+J) elementary faces: the time
+transports give a strip of width one and length <=J, while the
+two-dimensional coordinate-tree cycle for one transverse neighbor
+uses a strip of width at most one and length <=2L at time zero.
+Face moves express that loop as a product of conjugated plaquettes.
+Minkowski's inequality and E dist(U_p,I)^2<=C/beta bound its mean
+squared angular distance by C(L+J)^2/beta. No independence or
+restriction on the original fields is needed. Intertile faces have
+the crude price bound two and number <=CJ N^2/L.
+
+Only O(J N^2) faces change. Since 1-cos d <= d^2/2, the preceding
+estimates, dropping original nonnegative prices on affected faces,
+give
+
+  E_0[S_b(Phi U)-S(U)] / N^2
+      <= C [1/J + J/L + J(L+J)^2/beta].                             (3)
+
+The free-energy variational bound follows directly from
+R=E_0 exp(-beta[S_b(Phi U)-S(U)]) and Jensen. Take J of order
+beta^(1/6), L of order beta^(1/3); these sizes fit the matched
+tori. This proves (1). It supplies a subleading cost compared with
+the signed sheet's maximal bare price 2 beta N^2. It does not give
+a mesh-independent estimate at a physical period.
+
+3. A pointwise adjoint likelihood estimate on typical ordinary fields
+
+Connect plaquettes that belong to a common elementary 3-cube. This
+graph has bounded degree independent of N. There is c>0 such that
+the ordinary Wilson probability of a specified set of k distinct
+plaquettes all having u_p<1/2 is <=exp(-c beta k) for sufficiently
+fine meshes. If any connected set C of k>=N^2 faces has
+sum_(p in C)u_p<k/4 then at least k/6 faces are poor, since u_p>=-1.
+For a given set sum over its at most 2^k poor-face choices, then
+over <=6N^4 D^(2k) possible rooted connected sets, with a fixed D.
+Summation over k>=N^2 proves that outside an event of probability
+exp(-c' beta N^2), EVERY such set has sum at least k/4.
+
+Let G_0 consist of adjoint fields A having at least one lift with
+that property. This is measurable by the finite center fiber;
+the ordinary adjoint marginal assigns G_0 probability at least
+1-exp(-c' beta N^2). Choose a good lift with scalars u_p. All other
+lifts differ by a link-sign cochain, so every exact 2-cochain has
+the same fiber multiplicity. At this A the exact density ratio is
+
+ W_b/W_0 =
+  sum_(D in b+B^2) exp[-2 beta sum_(p in D)u_p]
+   / sum_(D' in B^2) exp[-2 beta sum_(p in D')u_p],                 (4)
+
+where B^2 is the group of exact mod-2 face cochains. Each D is a
+cocycle. Every connected component of its face support, in the
+stated adjacency, is a cocycle too, since all marked faces in any
+one elementary 3-cube are in the same component. A component with
+nonzero cohomology pairs oddly with some coordinate two-torus,
+hence also with all N^2 disjoint parallel translates of that
+two-torus. Its size is at least N^2. Every numerator cochain has at
+least one such nontrivial component. Remove the entire collection
+of these components. What is left is exact. For any fixed removed
+collection the map to the remainder is injective and the weights
+factor because the component supports were disjoint.
+
+Each removed C costs at most exp(-beta |C|/2) for the chosen lift.
+The sum of these activities over all connected sets |C|>=N^2 is
+at most exp(-c beta N^2). Summing over all nonempty collections,
+even permitting incompatible placements in an upper bound, costs
+at most exp(sum activities)-1. Divide by the denominator in (4):
+
+         W_b(A)/W_0(A) <= exp(-c beta N^2)    on G_0.               (5)
+
+Now the raw affinity integral divided by Z_0 is E_0 sqrt(W_b/W_0).
+On G_0 use (5). On its complement Cauchy-Schwarz gives at most
+sqrt(Pr_0(G_0^c) R). Hence the raw affinity is <=exp(-c beta N^2).
+Dividing by sqrt(R) and using (1) proves the upper estimate in (2).
+At any fixed A one has exp(-2 beta N^2)<=W_b/W_0<=exp(2 beta N^2)
+by comparing the two path densities on the SAME lift. This bounds
+the normalized log density ratio and proves the lower estimate in
+(2). Jensen gives each relative entropy >=-2 log affinity, and the
+pointwise log bound gives the matching upper order. For importance
+sampling the normalized likelihood L=d(mu_b)/d(mu_0), almost all its
+mass is on G_0^c of ordinary probability <=exp(-c beta N^2), by
+(1),(5). Thus E_0 L^2 >= exp(c beta N^2); the same holds in reverse
+by the event G_0. Small error averaged on ordinary typical fields
+alone cannot control R.
+
+4. The corresponding typical set of the twisted ensemble
+
+Let G_b consist of adjoints some lift of which obeys the same large
+connected-set condition with CORRECTED scalar parts (-1)^b_p u_p.
+This does not depend on the chosen representative of b modulo an
+exact cochain. G_0 and G_b are disjoint: for two claimed good lifts
+the signs relating their tested scalar arrays form a cocycle in
+b+B^2. On any nontrivial support component, of size >=N^2, the two
+sums are opposite and cannot both be at least a quarter of its size.
+
+To establish twisted typicality one may bound any prescribed k poor
+corrected faces by
+
+           Pr_b(all prescribed faces poor) <= R^(-1)exp(-c beta k)
+                                                                         (6)
+for fine mesh (adjust c). Some translated half-period arc contains
+at least a fixed fraction of these faces strictly inside, by averaging
+arc positions. Move the representative of b to the temporal gluing
+opposite that interior by a center cochain change of link variables;
+corrected prices are carried along. Keep only those interior
+restrictions and call the resulting marked half-slab kernel A.
+The other unmarked half is K^(N/2). In the twisted trace the center
+flip is at the temporal gluing, so Hilbert-Schmidt Cauchy-Schwarz
+bounds the unnormalized event by
+
+        |Tr(U_b A K^(N/2))| <= (Tr A A^* Tr K^N)^(1/2).
+
+Tr A A^* is the ordinary reflected Wilson partition with the
+selected bad-face restrictions and their reflections. In particular
+its normalized probability is <=exp(-c beta k) by the original
+many-face estimate. Divide by Z_b to obtain (6). For k>=N^2/6,
+(1) absorbs R^(-1) into the exponent for sufficiently fine mesh.
+Applying the same connected-set counting as in section 3 gives
+Pr_b(G_b^c)<=exp(-c beta N^2). This is a twisted-side probability
+statement; no separate unproved twisted chessboard input is used.
+
+5. What the global separation leaves unchanged at microscopic distances
+
+The corrected twisted scalar price a_p=1-(-1)^b_p u_p has a uniform
+one-face tail on the matched trajectory:
+
+       Pr_b(beta a_p>u) <= C exp(-c u),          u>=0.                (7)
+
+To prove this relative to the normalized twisted law, first use its
+half-slab bound from section 4. For k prescribed distinct faces with
+beta a_p>u, the original many-face estimate at threshold u is
+exp[(C_0-c_0 u)k] for large u. This follows by choosing the largest
+orientation and fixed-cell residue class, placing its members in
+distinct strict cells of one translated tiling, and applying Markov
+to the exponential moment of their total energy in
+RectangularWilsonCoversAndPerronSources, (1)-(2). The half selection
+and square root in section 4 only change c_0,C_0. Consequently the
+twisted probability is <=R^(-1)exp[(C_0-c_0u)k].
+
+For a single orientation let M count these events among V=N^4
+placements. Corrected price laws are translation invariant, since
+translating b changes it by a link coboundary. Thus
+Pr_b(beta a_p>u)=E_b M/V. Choose c'>0 small with c'<c_0/4 and
+2c' beta<=log N on the trajectory. For u up to the maximum 2 beta
+set k=ceil(V exp(-c'u)), so k>=N^3. Taking the union over at most
+(eV/k)^k specified sets yields, for u>=u_0 sufficiently large,
+
+ Pr_b(M>=k) <= exp[2 beta N^2+(1+C_0+c'u-c_0u)k]
+              <= exp(-c''uk)
+
+for sufficiently fine meshes. The deterministic bound R>=exp(-2
+beta N^2) suffices here. Use E_b M/V<=k/V+Pr_b(M>=k) to obtain
+(7), with small u absorbed in the prefactor. Thus all original
+fixed-order angular moment estimates survive for corrected twisted
+plaquettes, despite the global density separation.
+
+In fact every fixed microscopic stencil of corrected, root-transported
+curvatures converges to the SAME three-color lattice Maxwell law as
+in the untwisted ensemble. Here are details addressing the possible
+loss of permutation symmetry among the six coordinate orientations.
+Write V=N^4. Uniformly at nearby real couplings beta' one has
+|log Z_b(beta')-log Z_0(beta')|/V<=2 beta'/N^2. Transfer the usual
+weak-coupling pressure asymptotic of SU2WeakCouplingPressureAndHarmonicRemoval
+to the twisted pressure. Convexity at beta using beta(1+/-delta),
+first holding delta fixed and then taking delta to zero, gives
+
+             sum_(six orientations) beta E_b a_p -> 9/2.             (8)
+
+Only the sum occurs here. Translate the representative seam off any
+given finite contractible box; all corrected prices and root-adjoint
+transports there are those of the ordinary Wilson action. Inside
+this box the Haar variation giving the local Ward identity is
+therefore identical. The angular moments (7) give tightness and
+uniform integrability as in NeutralPlaquetteMicroscopicWardLimit,
+sections 1-3. Finite contractible path comparisons also use only
+plaquettes in such a box. The corrected observables are unchanged
+by moving the seam by a coboundary (any signs in the transporting
+paths disappear in the adjoint). Consequently the stationary
+subsequential limit solves the same closed-curvature and exact-form
+Gaussian integration-by-parts equations. Their decomposition is a
+three-color lattice Maxwell curvature plus an independent, possibly
+random, constant harmonic two-form. That decomposition needs no
+orientation-permutation symmetry of the twisted measure. The Maxwell
+part uses exactly nine units of total single-site squared curvature:
+six orientations times three colors times 1/2. The entire budget
+in (8) is nine since |Im U_p|^2=2a_p-a_p^2 and (7) gives
+beta E_b a_p^2=O(1/beta). The harmonic component thus vanishes in
+every orientation. This identifies the limit for each fixed
+stencil. At all its plaquettes the corrected lift has positive
+real part except with probability tending to zero by (7); on this
+event the curvature is read from the principal lift of the adjoint
+plaquette. The result thus compares genuinely adjoint-measurable
+local observations on the two globally separated measures.
+
+6. Direct homogeneous obstruction to estimating a neutral gap by electric flux
+
+There is also an exact strong-coupling test, on a DIFFERENT trajectory.
+Use N>=5, the same homogeneous beta on spatial and temporal plaquettes,
+and set r=I_2(beta)/I_1(beta). For the kinetic transfer alone, central
+convolution acts diagonally in link spin labels l>=0 with eigenratio
+I_(l+1)/I_1 <= r^l (OriginalWilsonTemporalHolonomyAndChargedThreshold,
+section 1). The gauge-invariant subspace has the usual spin-network
+decomposition, obtained by applying Haar vertex projections to the
+tensor Peter-Weyl basis. At least two nontrivial edges meet any
+vertex in the support: one nontrivial representation has no invariant
+vector. Therefore a nonconstant network support includes a cycle,
+of minimum length four. Elementary plaquette characters attain r^4.
+Their translation sum is a nonzero, center-neutral, zero-momentum
+scalar orthogonal to the vacuum. This determines the second kinetic
+eigenvalue in that invariant sector and in the whole physical space.
+
+If electric flux eta has h nonzero components, every parallel dual
+cut in each of those directions carries an odd number of odd edge
+labels. Indeed center flips on two parallel cuts differ by a vertex
+center gauge. Consequently there are at least hN odd edge labels.
+Kinetic eigenvalues in the sector are at most r^(hN), attained by a
+product of h straight fundamental loops with disjoint directed
+edges. Their translation sum is again nonzero (evaluate at identity)
+and has the same kinetic eigenvalue. For any one nontrivial elementary
+center flip its entire odd space thus has top kinetic eigenvalue r^N.
+
+Use the scalar convention w=exp[(beta/2)sum_spatial Re U_p] for the
+twin magnetic weights in the TRUE transfer K=w C w. Then w and its
+inverse lie between exp(-3 beta N^3/2) and exp(3 beta N^3/2). In any
+of the indicated symmetry spaces the substitution y=w f in the
+Rayleigh quotient and min-max bounds each eigenvalue between the
+kinetic value times exp(+/-3 beta N^3). After Perron normalization
+the factors are exp(+/-6 beta N^3). This handles the neutral sector's
+second eigenvalue without identifying its ground with the free one.
+The sum of all normalized physical eigenvalues is at most exp(C beta
+N^3) for small beta: the one-link kinetic trace is
+exp(beta)/integral exp(beta Re q)dq<=exp(beta), and the full
+unprojected kinetic trace tensorizes over 3N^3 links.
+
+In particular take beta=N^(-5) and n=N. Write t_i for normalized
+physical eigenvalues, t_0=1, Z'_n=sum_i t_i^n. The electric seam
+deficit D=1-Tr(U_b K^N)/Z_N is twice the normalized odd thermal
+weight. If t_b is the largest odd eigenvalue this weight lies
+between t_b^N/Z'_N and (sum t_i)t_b^(N-1)/Z'_N. Here
+log t_b=N log r+O(beta N^3). In contrast for the homogeneous
+three-cover curvature B_N=log[Z_N Z_(3N)/Z_(2N)^2],
+
+ Z'_N Z'_(3N)-(Z'_(2N))^2
+        = sum_(i<j) (t_i t_j)^N (t_i^N-t_j^N)^2.
+
+Keep the ground/first pair for a lower bound. For an upper bound
+sum (t_i t_j)^N over all pairs with a non-ground member and use
+sum_(j>=1)t_j^N <= (sum t_i)t_1^(N-1). Now
+log t_1=4 log r+O(beta N^3). All normalized traces in denominators
+are between one and exp(C beta N^3). Since r is asymptotic to beta/4,
+
+    log D / [N^2 log r] -> 1,      log B_N / [4N log r] -> 1.        (9)
+
+Thus no fixed positive power of this electric-twist deficit, even
+multiplied by a fixed polynomial in N and beta^(-1), dominates
+the homogeneous three-cover curvature across all couplings and
+spatial sizes. This example uses the actual isotropic homogeneous
+action; it does not refute a comparison peculiar to the accepted
+weak-coupling continuum trajectory. On that trajectory (1)-(6)
+control adjoint distinguishability and a bare partition cost.
+They leave the physical rate of the neutral thermal curvature open.
+
+7. Which part of a spatial shift can still detect the physical mass
+
+Fix a nonzero aligned physical shift L. For the eight exact electric
+flux projections Pi_e put rho=K^N/Z, p_e=Tr(Pi_e rho),
+c_e=Tr(Pi_e U_L rho). Translation commutes with the fluxes in the
+physical space (translating the seam changes a vertex coboundary).
+Write Z_z,L for the trace with the simultaneous center twist z and
+spatial shift L. The following nonnegative quantity retains only
+the relative translation phase WITHIN each electric flux:
+
+ W = sum_e [p_e^2-|c_e|^2]
+   = (1/8) sum_z [(Z_z/Z)^2-|Z_z,L/Z|^2].                          (10)
+
+Character orthogonality proves the equality. Each sewn integral
+on the right is positive. Consider a fixed neutral local marked
+source F with the original quarter kernel B_F, and let G=U_L F-F
+denote the difference of the whole spatially translated source and
+the original. In the notation of SpatialShiftedPartitionMassCriterion,
+section 2, let mu_G(I) be its positive finite-period difference-energy
+measure on I=[eta,lambda] inside (0,infinity). For every 0<q<=1,
+
+ mu_G(I) <= 4 D_F^2 [sqrt(8q)
+                  +(1+exp(P lambda/2)) sqrt(W/q)].                 (11)
+
+Indeed B_F connects only equal fluxes by locality. The rows in
+sectors p_e<q have thermal probability <=8q. Their contribution
+to the measure of G is <=4 D_F^2 sqrt(8q) by the original
+four-copy Schatten bound and |zeta_i-zeta_j|^2<=4 for translation
+eigenphases. In a remaining sector set v_e=c_e/p_e and
+w_i=|zeta_i-v_e|^2 (zero in omitted sectors). Its thermal
+expectation is <=W/q, as follows by expanding the conditional
+variance. Also w_i^2<=4 w_i. On pairs in that sector
+|zeta_i-zeta_j|^2<=2(w_i+w_j). In the row term pair B_F B_F^*
+with the weighted diagonal by Hilbert-Schmidt Cauchy-Schwarz.
+In the column term first use exp(-P E_j/2)<=exp(P lambda/2)
+exp(-P E_i/2) on the marked band and use B_F^* B_F instead.
+The same fourth-moment bound gives the remainder of (11).
+
+Take q=1/(1+P/P_ref) with a fixed physical reference length. If the
+ordinary ordered limsup of W has exponential upper rate -m<0 per
+physical period, every spatial-difference source has zero weight in
+(0,m) by (11). The reconstruction, source density and Lorentz-orbit
+argument of SpatialShiftedPartitionMassCriterion, section 3, then
+give a gap at least m. Conversely, if a physical spatial-difference
+source carries positive weight in a compact subinterval of (0,u),
+ordered source convergence and (11) force
+liminf_mesh W >= c_(F,L) q exp(-Pu) at every sufficiently large
+admitted P. Lorentz covariance supplies such a difference source
+for each u above the positive-energy threshold: any nonempty open
+energy band contains a joint momentum moved off the lattice of
+phases exp(i L p_1)=1 by a sufficiently small boost or rotation.
+Neither bound transfers a gap from a static charge or from a
+different electric sector. Controlling the subtracted phase weight
+in (10) in the homogeneous physical-period limit remains open.

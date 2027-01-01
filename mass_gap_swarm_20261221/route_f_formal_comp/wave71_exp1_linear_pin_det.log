@@ -1,0 +1,84 @@
+======================================================================================================================
+WAVE 71 EXP 1 — 100% DETERMINISTIC BENCHMARK OF POLAR-CONE-FREE SMOOTH LINEAR PINNING (`sym27_linear_pin`)
+  ZERO MC NOISE! ZERO Rayleigh gap lower-bound claims per #218!
+======================================================================================================================
+[PHASE 0 SELF-TESTS (5 checks, 4.6s)] ALL_PASS = True
+  ST1_LIN_PIN_GRAD_GAUGE_CONE : PASS | {'pass': True, 'rel_fd_b10': 2.7890945086026822e-09, 'rel_fd_tree': 2.9298163260354847e-09, 'gauge_err': 8.232194710670115e-16, 'E_flat': 8.337034766251833e-14, 'cone_min_M': 8.239936510889834e-17, 'cone_grad_inf': 0.0, 'cone_fd_err': 2.3684757858670003e-10}
+  ST1_LIN_VS_POLAR_QUADRATIC  : PASS | {'pass': True, 'quad_rel_E': 2.5003414065943067e-05, 'quad_rel_g': 8.369753530566653e-05}
+  ST1_LIN_BLOCH_HERM_DECOUP   : PASS | {'pass': True, 'g_sad': 4.2438109679639186e-17, 'g0_inf': 4.249231978826346e-17, 'max_decoup': 1.927470528863119e-14, 'herm_u1': 9.467981954003335e-13, 'herm_wp': 5.551115123125783e-15, 'sum_logM_cell': -3.0543606274271084e-05}
+  ST1_LIN_EXT_BALABAN_GF_SYM  : PASS | {'pass': True, 'sym_err': 7.667228352715066e-10}
+  ST1_LIN_MC_GAUGE_AND_HB     : PASS | {'pass': True, 'gauge_M_su2_u1_o2': [1.0599160438218291e-15, 5.551115123125783e-16, 4.85722573273506e-16], 'hb_su2_meas_vs_ex': [0.656447745078577, 0.6580472673593596], 'hb_u1_meas_vs_ex': [0.8632208811585653, 0.8635226110245507], 'hb_o2_meas_vs_ex': [3.1124192519700573, 3.108575030226463]}
+
+======================================================================================================================
+EXP 1A-1: EXACT 3D-BLOCH 1-LOOP AF (L = 8, 12, 16), FLAT BAND MIN, & U(1) MEASURE CANCELLATION (`sym27_linear_pin`)
+======================================================================================================================
+  [S*_RP14 LINEAR] flat_band_min(L16)=1.249884 | db_NA/SW(8,12,16)=(+0.60055, +0.65384, +0.67532) -> quad_IR=+0.705092 (+173.81% vs +0.257512!)
+      U(1) 1-loop cancel (L16): det=-0.31492 + meas(-0.5 ln||M||)=+0.11859 => TOT=-0.19633 | g_sad=2.0e-16
+  [RP8+    LINEAR] flat_band_min(L16)=1.261595 | db_NA/SW(8,12,16)=(+0.35697, +0.37408, +0.38547) -> quad_IR=+0.404216 (+56.97% vs +0.257512!)
+      U(1) 1-loop cancel (L16): det=-0.31123 + meas(-0.5 ln||M||)=+0.11966 => TOT=-0.19156 | g_sad=5.1e-16
+  [S*_RP14 POLAR ] flat_band_min(L16)=1.249884 | db_NA/SW(8,12,16)=(+0.59327, +0.65097, +0.67378) -> quad_IR=+0.705090 (+173.81% vs +0.257512!)
+      U(1) 1-loop cancel (L16): det=-0.23527 + meas(-0.5 ln||M||)=+0.00000 => TOT=-0.23527 | g_sad=2.8e-16
+  [S*_RP14 LINEAR b_reg=10 L=4] flat_band_min=1.249884 (>= 1.25!) | db_NA/SW=+0.45574
+  [S*_RP14 LINEAR b_reg=10 L=8] flat_band_min=1.249884 (>= 1.25!) | db_NA/SW=+0.59696
+  [RP8+    LINEAR b_reg=10 L=8] flat_band_min=1.261595 (>= 1.25!) | db_NA/SW=+0.35857
+  [EXP 1A-1 done in 188.2s]
+
+======================================================================================================================
+EXP 1A-2: NONLINEAR SU(2) & U(1) RAND TREE FIDELITY OF `S_*^{RP14}` UNDER `sym27_linear_pin` (4^4->2^4 & 8^4->4^4)
+======================================================================================================================
+  [L4_SU2_b0_eps0.05       ] S_*^RP14 err=2.230% (max 2.624%) | W66=0.470% | g<=3.3e-12 | min||M||=0.9981
+  [L4_SU2_b0_eps0.30       ] S_*^RP14 err=3.488% (max 4.069%) | W66=1.649% | g<=2.2e-12 | min||M||=0.9889
+  [L4_U1_b0_eps0.05        ] S_*^RP14 err=2.752% (max 3.112%) | W66=0.819% | g<=8.7e-11 | min||M||=0.9981
+  [L4_U1_b0_eps0.30        ] S_*^RP14 err=2.714% (max 3.132%) | W66=1.198% | g<=9.6e-12 | min||M||=0.9905
+  [L8_SU2_b0_eps0.01       ] S_*^RP14 err=0.278% (max 0.347%) | W66=3.240% | g<=1.4e-11 | min||M||=0.9996
+  [L8_SU2_b0_eps0.05       ] S_*^RP14 err=0.084% (max 0.144%) | W66=2.931% | g<=7.8e-12 | min||M||=0.9979
+  [L8_SU2_b0_eps0.10       ] S_*^RP14 err=0.130% (max 0.180%) | W66=2.823% | g<=1.2e-11 | min||M||=0.9955
+  [L8_SU2_b0_eps0.20       ] S_*^RP14 err=0.396% (max 0.621%) | W66=2.547% | g<=3.8e-12 | min||M||=0.9910
+  [L8_SU2_b0_eps0.30       ] S_*^RP14 err=0.716% (max 1.076%) | W66=2.220% | g<=7.4e-12 | min||M||=0.9839
+  [L8_SU2_b10_eps0.05      ] S_*^RP14 err=1.082% (max 1.168%) | W66=1.866% | g<=8.5e-13 | min||M||=0.9974
+  [L8_SU2_b10_eps0.10      ] S_*^RP14 err=1.078% (max 1.083%) | W66=1.746% | g<=1.0e-12 | min||M||=0.9964
+  [L8_SU2_b10_eps0.30      ] S_*^RP14 err=1.642% (max 1.801%) | W66=1.154% | g<=6.8e-12 | min||M||=0.9870
+  [L8_U1_b0_eps0.01        ] S_*^RP14 err=0.160% (max 0.290%) | W66=3.070% | g<=1.9e-11 | min||M||=0.9996
+  [L8_U1_b0_eps0.05        ] S_*^RP14 err=0.235% (max 0.319%) | W66=2.979% | g<=1.6e-12 | min||M||=0.9980
+  [L8_U1_b0_eps0.10        ] S_*^RP14 err=0.049% (max 0.073%) | W66=2.963% | g<=2.7e-11 | min||M||=0.9945
+  [L8_U1_b0_eps0.20        ] S_*^RP14 err=0.409% (max 0.537%) | W66=2.687% | g<=2.1e-11 | min||M||=0.9904
+  [L8_U1_b0_eps0.30        ] S_*^RP14 err=0.722% (max 0.880%) | W66=2.195% | g<=1.7e-11 | min||M||=0.9872
+  [EXP 1A-2 done in 174.6s]
+
+======================================================================================================================
+EXP 1B: ALL 22/22 LARGE-FIELD DEFECTS + b_reg=(6,10,16,40) POLAR-CONE KNOCKOUT ON 8^4->4^4 (`sym27_linear_pin`)
+======================================================================================================================
+  [CLEAN REF RP8+    b_reg=10] RAND15 S=29.7906 (g=1.2e-11, minM=0.9941) | BalGF: FLAT(R1=1.3100, R2=1.3913), RAND15(R2=1.3829) (31.69s)
+  [CLEAN REF S*_RP14 b_reg=10] RAND15 S=29.5902 (g=9.3e-13, minM=0.9939) | BalGF: FLAT(R1=1.2958, R2=1.3802), RAND15(R2=1.3713) (131.38s)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/process.py", line 243, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/process.py", line 202, in _process_chunk
+    return [fn(*args) for args in chunk]
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/process.py", line 202, in <listcomp>
+    return [fn(*args) for args in chunk]
+  File "/Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_f_formal_comp/wave71_exp1_linear_pin_det.py", line 510, in worker_defect_lin
+    V_def, U_start_raw = w70.build_defect_V_and_init_U(Lf, V_bg, mu_def, delta_val)
+  File "/Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_f_formal_comp/wave70_mechanism_discovery_lab.py", line 648, in build_defect_V_and_init_U
+    if bg_mode == "FLAT":
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_f_formal_comp/wave71_exp1_linear_pin_det.py", line 765, in <module>
+    main()
+  File "/Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_f_formal_comp/wave71_exp1_linear_pin_det.py", line 722, in main
+    def_out = list(pool.map(worker_defect_lin, def_jobs))
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/process.py", line 559, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 608, in result_iterator
+    yield fs.pop().result()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 445, in result
+    return self.__get_result()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 390, in __get_result
+    raise self._exception
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()

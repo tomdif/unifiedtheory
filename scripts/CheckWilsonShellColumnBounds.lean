@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonShellColumnBounds
+
+#print axioms UnifiedTheory.Audit.WilsonShellColumnBounds.single_square
+#print axioms UnifiedTheory.Audit.WilsonShellColumnBounds.product_squares
+#print axioms UnifiedTheory.Audit.WilsonShellColumnBounds.fejer_complement
+#print axioms UnifiedTheory.Audit.WilsonShellColumnBounds.nonnegative_vertex
+#print axioms UnifiedTheory.Audit.WilsonShellColumnBounds.shell_step
+#print axioms UnifiedTheory.Audit.WilsonShellColumnBounds.one_row_variance
+#print axioms UnifiedTheory.Audit.WilsonShellColumnBounds.remaining_step
+#print axioms UnifiedTheory.Audit.WilsonShellColumnBounds.inverse_low
+#print axioms UnifiedTheory.Audit.WilsonShellColumnBounds.inverse_noise
+#print axioms UnifiedTheory.Audit.WilsonShellColumnBounds.bridge_score

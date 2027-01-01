@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonSparseRecordComparison
+
+#print axioms UnifiedTheory.Audit.WilsonSparseRecordComparison.signed_gram_square
+#print axioms UnifiedTheory.Audit.WilsonSparseRecordComparison.signed_gram_monotone
+#print axioms UnifiedTheory.Audit.WilsonSparseRecordComparison.zero_array_reduction
+#print axioms UnifiedTheory.Audit.WilsonSparseRecordComparison.independent_disagreement
+#print axioms UnifiedTheory.Audit.WilsonSparseRecordComparison.closing_mass
+#print axioms UnifiedTheory.Audit.WilsonSparseRecordComparison.split_line_product
+#print axioms UnifiedTheory.Audit.WilsonSparseRecordComparison.symmetric_stencil_step
+#print axioms UnifiedTheory.Audit.WilsonSparseRecordComparison.squared_stencil_induction
+#print axioms UnifiedTheory.Audit.WilsonSparseRecordComparison.no_singleton_forest
+#print axioms UnifiedTheory.Audit.WilsonSparseRecordComparison.two_copy_scale
+#print axioms UnifiedTheory.Audit.WilsonSparseRecordComparison.three_costs

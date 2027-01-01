@@ -1,0 +1,113 @@
+ORIGINAL WILSON MAGNETIC COUPLING CAN REDUCE THE KINETIC-ONLY GAP
+2026-11-17. Analytical derivation; not a Lean certificate.
+
+SCOPE
+This refutes a proposed comparison for the ACTUAL anisotropic Wilson
+family. It is not a counterexample to an isotropic or continuum mass
+gap. The physical continuum mass gap remains UNPROVED. The calculation
+was derived by collective_wilson and independently checked by the parent.
+There are no numerical probes or formal-verification claims in this note.
+
+1. ORIGINAL TRANSFER AND THE COMPARISON BEING TESTED
+
+Take a periodic cubic spatial lattice of side n>=6. Let b>0 be its
+temporal coupling and s>=0 its spatial coupling. Removing only scalar
+normalizations, the original physical transfer is
+
+ K_s=exp(s A/2) C_b exp(s A/2),
+ A=(1/2) sum_p chi_p, chi_p=Tr U_p.
+
+C_b is the full gauge-integrated temporal Wilson convolution. Put
+a=I_2(b)/I_1(b), c=I_3(b)/I_1(b), q=a^4. At s=0 the unit vacuum is1,
+and the largest excited eigenvalue is q. Its eigenspace consists of
+the unit fundamental elementary plaquette characters chi_p. Indeed
+nontrivial gauge-invariant spin networks have no degree-one support
+vertex and hence have at least four nontrivial edges. The nontrivial
+Peter-Weyl multipliers decrease with representation label. The only
+four-edge cycles on this lattice are elementary plaquettes.
+
+The proposed shortcut would say lambda1(K_s)/lambda0(K_s)<=q for
+every s>=0, thereby preserving the kinetic-only gap. We show that this
+inequality is FALSE for all sufficiently large fixed b and sufficiently
+small positive s. We make no such assertion on the isotropic line s=b.
+
+2. SECOND-ORDER PERTURBATION WITH THE TRUE VACUUM NORMALIZATION
+
+Every triple integral of elementary fundamental plaquette characters
+vanishes. If an edge occurs oddly, its center flip changes the sign.
+Three plaquette boundaries cannot sum to zero mod2 on this lattice.
+Thus the first perturbation matrix on the q-eigenspace is zero. The
+vacuum first derivative is also zero.
+
+For the vacuum or the q-eigenspace, let P_i denote the corresponding
+unperturbed spectral projection. Here P_i A P_i=0. For a unit vector
+psi_i in that eigenspace the effective second derivative of the
+logarithm has diagonal
+
+ sum_(j:lambda_j!=lambda_i) |<psi_j,A psi_i>|^2
+                         (lambda_i+lambda_j)/(lambda_i-lambda_j). (1)
+
+To verify (1), differentiate K_s:
+ K'_0=(A C+C A)/2,
+ K''_0=(A^2 C+2 A C A+C A^2)/4.
+The diagonal K'' contribution is
+ (1/2) sum_j |A_ji|^2(lambda_i+lambda_j),
+and the usual second-order off-diagonal contribution is
+ (1/2) sum_j |A_ji|^2(lambda_i+lambda_j)^2/(lambda_i-lambda_j).
+Adding and dividing by lambda_i gives (1). On the isolated degenerate
+q-eigenspace this is the effective second-order matrix; its largest
+eigenvalue is at least any chosen diagonal entry.
+
+3. EXACT NON-ABELIAN SHARED-EDGE COEFFICIENTS
+
+Choose psi=chi_p. The coincident term has
+ chi_p^2=1+chi_adj,p,
+with unit orthogonal components of transfer eigenvalues1 and c^4.
+
+Exactly twelve other plaquettes share an edge with p. Orienting their
+loops suitably, their product has form
+ F=Tr(U A) Tr(U^(-1) B).
+Haar projection on the common edge yields
+ integral_U F=(1/2)Tr(A B).
+Both F and the remaining six-edge cycle character Tr(A B) have Haar
+norm1. Thus the common-edge spin-zero component has squared norm1/4
+and transfer eigenvalue a^6. The spin-one component has squared
+norm3/4 and transfer eigenvalue a^6 c. These are exact fusion weights,
+not an Abelian approximation.
+
+Every other elementary plaquette contributes an edge-disjoint product
+with transfer eigenvalue q^2 and unit norm. Different added plaquettes
+give orthogonal sectors here: their mod2 edge supports differ.
+
+4. CANCELLATION AND THE SIGN
+
+Write R(x)=(1+x)/(1-x), and let N_p be the number of spatial plaquettes.
+The true vacuum has
+ (log lambda0)''(0)=(N_p/4) R(q).
+In the chi_p diagonal of (1), the edge-disjoint terms contribute
+(N_p-13)R(q)/4. The vacuum component in chi_p^2 contributes -R(q)/4.
+Subtracting the true vacuum derivative therefore cancels every
+extensive disconnected term. The remaining diagonal is
+
+ D(b)=(1/4)[R(c^4/q)+3 R(a^2)+9 R(a^2 c)-14 R(q)].       (2)
+
+The large-b Bessel expansions are
+ a=1-3/(2b)+O(b^(-2)), c=1-4/b+O(b^(-2)).
+Consequently the four terms in brackets have leading coefficients
+ b/5, 2b, 18b/7, -14b/3, respectively, giving
+
+ D(b)=11b/420+O(1)>0                                    (3)
+
+for all sufficiently large b. The q-eigenspace is isolated and finite
+dimensional on each fixed finite spatial lattice; K_s is an analytic
+bounded self-adjoint family. An excited eigenvalue branch therefore
+has normalized logarithmic second derivative at least D(b)>0 and
+zero first derivative. For sufficiently small s>0,
+
+ lambda1(K_s)/lambda0(K_s)>a^4.
+
+The physical gap can decrease when the ORIGINAL spatial Wilson
+interaction is switched on. A useful comparison must therefore
+control the interacting vacuum and excitations; it cannot assume
+monotonic improvement over the kinetic-only gap. This calculation
+does not decide the mass gap along the isotropic continuum path.

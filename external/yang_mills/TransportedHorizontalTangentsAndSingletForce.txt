@@ -1,0 +1,374 @@
+ANNEALED CONTRACTION OF HORIZONTAL TANGENTS AND THE PHYSICAL WILSON FORCE
+18 November 2026. The heat flow of the homogeneous physical transfer is
+tested here against a geometric transport on its actual Wilson paths.
+
+1. A volume-independent mean-square contraction
+
+Let U_t be the whole spatial slice and T_t the isometry transporting
+right-trivialized link tangents forward by Ad(g_(x,t)^(-1)) at their
+source vertices. Here g_(x,t) is the actual temporal Wilson link,
+with the plaquette convention reversed if needed. Write P_t for
+the orthogonal projection on ker D_(U_t)^*. On d successive ticks
+with no temporal link repeated put
+
+         Q_d=P_d T_(d-1) P_(d-1) ... P_1 T_0 P_0.
+
+Condition on EVERY spatial slice and on all temporal links outside
+these ticks in the original Wilson law. For each fixed tangent v
+and beta>=1, uniformly over these retained fields,
+
+               E ||Q_d v||^2 <= (1-c/(1+beta))^d ||P_0 v||^2.       (1)
+
+The same holds for a bridge with fixed spatial endpoints or the
+finite-spatial-regulator Perron chain: the terminal weights depend
+only on spatial fields. This bound concerns a squared norm, so a
+zero first moment from averaging a single color would not suffice.
+
+To prove it let Y=T_t v on one tick after v has been fixed. Because
+||D^*||^2<=12,
+
+       ||(I-P_(t+1))Y||^2 >= ||D_(t+1)^*Y||^2/12.
+
+At a site x the divergence is the sum of the outgoing Y_(x,i)
+minus three incoming vectors separately rotated by the output spatial
+edges. Conditional on the temporal links at the parity of x, the
+outgoing color rotation is fixed. The temporal links at the three
+incoming source sites belong to the other parity and are conditionally
+independent. Each has a translated central vMF law of concentration
+<=6 beta. Its spin-one matrix mean has norm <=exp(-c_1/(1+beta))
+by OriginalWilsonTemporalHolonomyAndChargedThreshold, section 1.
+Inversion only transposes this matrix. The conditional trace of the
+covariance of each incoming rotated vector is therefore at least
+(1-exp[-2c_1/(1+beta)])|v_(x-i,i)|^2. Their covariance traces
+add. The squared mean of the whole divergence is nonnegative.
+Apply this bound to each site separately (using either parity as
+needed) and sum, counting each input edge once. The asserted loss
+follows. Matched spatial sides are even with distinct neighbors.
+The temporal link arrays on successive ticks are independent after
+conditioning on the complete spatial history. Iteration with the
+past tangent fixed at each step proves (1).
+
+Summing (1) over an orthonormal basis bounds E||Q_d||_op^2 by
+9N^3 exp[-c d/(1+beta)]. Thus arbitrary endpoint insertions with
+polynomially bounded fourth moments can be paired against even the
+realized whole operator: by Cauchy-Schwarz and Holder the resulting
+expectation is smaller than every power of the mesh at every fixed
+positive physical duration. This last bound permits path-dependent
+endpoint insertions. If there is no intermediate projection, the
+first and last horizontal spaces themselves have intersecting
+transported directions on every realization. In an R-site cube
+the internal-edge tangents have 9R^2(R-1) real dimensions. Vanishing
+of the two endpoint divergences imposes at most 6R^3 equations on
+this transported space. For R>=4 some directions survive both
+projectors exactly; temporal transport is pointwise at each vertex.
+The maximizer in that pathwise assertion can depend on all links.
+
+2. The time scale is sharp in a spatial trace
+
+In frames identified by one temporal transport, let D,D' be the
+two spatial derivatives at adjacent slices and P,P' their horizontal
+projections. On the simultaneous orbit-floor event of
+TypicalWilsonGaugeOrbitGapAndHorizontalProjection, (1), the diagonal
+inverse estimate (2) of HorizontalWilsonHessianSpectralDensity
+is uniform on both cuts. The difference of their ranges obeys
+
+ ||P-P'||_HS^2 <= ||(D-D')(D^*D)^(-1/2)||_HS^2
+                      +||(D-D')(D'^*D')^(-1/2)||_HS^2.
+
+Indeed the first term bounds ||P'(I-P)||_HS^2 by P'D'=0
+and the vertical isometry D(D^*D)^(-1/2); reverse the cuts for
+the other term. Each row of D-D' has only its target-site block
+nonzero. Its squared matrix norm is bounded by C times the price
+of that edge's actual temporal plaquette, from the mismatch of its
+two adjoint transports. The diagonal inverse bound therefore gives
+||P-P'||_HS^2 <= C sum_(edges) temporal_price.
+In every time layer this sum is <=C N^3/beta with probability tending
+to one simultaneously, by the strict-cell exponential estimate as
+in the horizontal density note, section 3.
+
+In parallel frames for all cuts, the product consists only of
+orthogonal projections. The squared Hilbert-Schmidt losses telescope,
+and each loss is <=||(I-P_(t+1))P_t||_HS^2 since the previous factors
+are contractions. On the stated typical event this yields
+
+       ||Q_d||_HS^2/(6N^3) >= 1-C d/beta.                           (2)
+
+The initial horizontal rank is 6N^3 on this event. Thus an order-one
+fraction of the mean-square tangent norm relaxes on the scale beta
+ticks under the actual measure: the upper bound (1) and the short-time
+lower bound (2) agree in scale. This time interval has physical duration
+of order a beta, which tends to zero.
+
+3. What the differentiated singlet transfer propagates
+
+Here is an exact comparison involving the actual Perron eigenfunction.
+At a fixed spatial regulator let the physical one-step kernel be
+K(U,V)=w(U) C_beta(U,V) w(V), with the site gauges integrated in
+C_beta. Write h>0 for its invariant Perron function, lambda its
+top eigenvalue, and M for its reversible Markov transform with
+stationary probability pi=h^2 dU (normalize h in L^2). Write
+W=w h. Use the one-step joint law given U of the temporal links
+and V, so T denotes the isometry in section 1, without a projection.
+For a smooth bounded singlet f the gradient satisfies
+
+  grad(M f) = A grad f + S f,
+  (A b)(U)=P_U E[T^* P_V b(V) | U],
+  (S f)(U)=P_U E[(f(V)-Mf(U)) T^* grad log W(V) | U].              (3)
+
+For a proof first take an arbitrary tangent at U. Move its left
+variation on each U_e to the output edge V_e by simultaneously
+varying V_e with the generator transported by the temporal link
+at the source vertex. At fixed temporal links the entire electric
+kernel is invariant under this paired change of variables by Haar
+invariance and cyclicity of trace. Integrating by parts thus
+differentiates f and W at V. Differentiating the row normalization
+subtracts precisely the conditional mean in the second term.
+The initial magnetic scalar cancels from the normalized row.
+The gradients of f and W are horizontal, and the left side is
+horizontal by gauge invariance, justifying both projectors in (3).
+The Perron function is smooth and strictly positive at each finite
+regulator by its own positive smooth-kernel integral equation.
+
+As an operator on squared-integrable horizontal tangent sections
+with weight pi, ||A||<=sqrt(1-c/(1+beta)). Indeed apply Jensen to
+the conditional expectation and use (1) on a reversed one-step
+path, with the input b(V) fixed after exposing both spatial cuts;
+the reversed law obeys the same bound and pi is stationary. In
+particular if Mf=lambda_1 f and lambda_1>||A||, then exactly
+
+          grad f=(lambda_1 I-A)^(-1) S f,
+          ||S f|| >= (lambda_1-||A||) ||grad f||.                   (4)
+
+Here lambda_1 is an eigenvalue of the normalized Markov transfer.
+The same differentiation works for a normalized original empty
+bridge from U to a terminal spatial configuration Y using
+W(V)=w(V) K^m(V,Y) for a remaining positive number m of steps;
+then the normalized transition depends on the remaining bridge
+length. This version retains the true finite-period boundary
+weights. The stationary spectral statement (4) is made only at
+fixed spatial regulator.
+
+Iterating (3) gives grad(M^d f)=A^d grad f+
+sum_(j=0)^(d-1) A^j S(M^(d-1-j) f). For the unmodified Wilson
+transition, an estimate keeping only A^d loses the second term.
+In particular an eigenvalue exp(-a E) at fixed physical E would
+have lambda_1-||A||>=c'/(1+beta) on sufficiently fine meshes.
+The force covariance S f would then have at least this relative
+size. Neither (1) nor the typical horizontal-Hessian spectrum
+gives an upper bound that rules out small E. The exact force
+term is a quantitative obstruction to equating the two dynamics.
+
+For comparison, when only the temporal Wilson plaquettes are retained,
+w and h are constant. Then S vanishes identically and every smooth
+nonconstant singlet eigenfunction obeys lambda_1<=||A||. This
+recovers a kinetic-only singlet rate uniform in volume. In the
+homogeneous action w varies with the spatial plaquettes. The bound
+on A alone gives no corresponding estimate on S.
+
+For completeness the drift itself has a convergent original-law
+representation. Set G=grad log(w h), B=grad log w. Differentiate
+lambda h=w C_beta(w h) by the same change of variables. It gives
+G=2B+A G, hence G=2 sum_(j>=0) A^j B with L^2(pi) tail bounded by
+2 ||A||^k ||B||/(1-||A||) from j=k onward. The per-edge magnetic
+staple bound gives ||B||<=C beta N^(3/2). This formula uses the
+actual transition. An independently useful single-edge expansion
+without intermediate horizontal projections is given in
+FiniteBridgeMagneticForceWard, sections 1-3, with pointwise
+finite-bridge control by the charged transfer. The convergent force
+series does not bound its covariance with a slow singlet.
+
+4. Testing the missing force bound with exactly the same temporal plaquettes
+
+The geometric contraction (1) remains unchanged for ANY positive
+spatial weight, since that weight cancels in the conditional temporal
+law. The following comparison retains the compact SU(2) links, all
+ordinary temporal Wilson plaquettes, true gauge projection, and the
+gradient identity (3). Its singlet spectrum can contain arbitrarily
+small prescribed positive physical energies. Only the spatial action
+is modified. This tests whether the actual dynamical obstruction
+could be bypassed by a kinematic estimate.
+
+Choose k=12 vertex-disjoint oriented spatial plaquettes in a fixed
+spatial box. Let u_j=Re U_(p_j), z=k^(-1)sum u_j. Use the magnetic
+price W_b=b(1-z^2), 0<=b<=B, with B a sufficiently large fixed
+constant; use magnetic endpoint factor w_b=exp(-beta W_b/2).
+Use no other spatial prices for the single-box comparison. The
+unprojected temporal-gauge transfer on its 4k retained links is
+
+               T_b = w_b C_beta^(tensor 4k) w_b
+
+with the central one-link Wilson convolution normalized to be
+stochastic. Other links have free convolution and its constant
+ground state. The physical active space consists of functions
+invariant under the ordinary vertex gauges on the retained graph;
+the transfer preserves it. The unprojected strictly positive Perron
+vector is invariant by uniqueness, and its eigenvalue lambda_0 is
+the physical one as well. Flipping one private edge by the central
+element -I in EACH plaquette changes z to -z, commutes with every
+vertex gauge and with T_b. The ground vector is even under this
+involution. The compact transfer is positive semidefinite, including
+its odd singlet restriction.
+
+At b=B we claim
+
+  ||1_(z>=0) T_B 1_(z<0)|| <= C beta^(6k) exp[-(25k/72) beta],
+                    lambda_0 >= c_B>0.                              (5)
+
+Take delta=pi/12 and call a state close to a sign if ALL k plaquette
+holonomies are within delta of that central element in S^3 distance.
+Unless it is close to its own sign, |z|<=1-(1-cos(delta))/k,
+so 1-z^2>=u_0>0 with fixed u_0. Choose B so B u_0/2>=25k/72.
+When either endpoint is outside its own sign neighborhood, its
+magnetic half-weight supplies the indicated exponential. In a
+transition between opposite neighborhoods, the two holonomies on
+each plaquette are separated by at least pi-2delta, even after
+conjugating by a vertex gauge. By bi-invariance, the sum of the four
+link distances is at least that large. The temporal price on those
+edges is >= 2/pi^2 times the sum of their squared distances, hence
+>= (pi-2delta)^2/(2 pi^2)=25/72 per square. Edge-disjointness pays
+this cost k times. The probability-Haar density of the normalized
+product convolution is bounded by C beta^(6k) times its exponential
+price, by the one-link cap estimate. A pointwise kernel bound on
+the active space bounds the cross norm, also on the invariant
+subspace. For the Perron lower bound use a normalized indicator
+trial function on all 4k links individually within beta^(-1/2)
+of I. On this box the two magnetic half-weights are bounded below
+by a constant depending on B,k. For any pair of points in the box
+the kinetic density is >=c beta^(6k); its product Haar volume is
+>=c beta^(-6k). This gives the stated lower bound on the top
+unprojected eigenvalue and hence on the physical one.
+
+Write h for the unit positive ground vector. Its two sign halves
+have equal masses and {z=0} has Haar measure zero (one free plaquette
+edge has a continuous trace distribution). The odd unit singlet
+sign(z) h has Rayleigh quotient at least lambda_0 minus twice the
+cross norm in (5), by splitting h into its sign halves. In particular
+the largest odd singlet eigenratio at b=B is at least
+1-C_B beta^(6k)exp[-(25k/72)beta]. Here 25k/72=25/6 exceeds
+1/c_G=3 pi^2/11, so the error is o(a/beta^J) for every fixed J
+on the stated trajectory. In contrast at b=0 the nonconstant
+one-link eigenratios are <=exp(-c/beta), by the single-link character
+formula. The product operator has the same upper bound off its
+constant ground vector, also in the odd singlet subspace.
+
+For each fixed regulator the top odd singlet eigenratio is continuous
+in b, since w_b depends continuously in the uniform norm and
+lambda_0>0. Thus for every 1<=j<=floor(beta) at sufficiently fine
+mesh one can choose b_j in [0,B] at which its value is exactly
+exp(-a/j). No monotonicity is required. Put one such block for each
+j at disjoint spatial sites with disjoint retained edges and sum
+their magnetic prices. There is room on a matched N^3 torus, or
+one can allocate the blocks as spatial volume increases. The spatial
+weights and the unprojected transfer tensorize, and the tensor of
+individually gauge-invariant block eigenstates with the other ground
+vectors is in the original gauge-projected space. For every fixed j
+the two-dimensional ground/excited block subspace now has EXACT
+normalized physical generator diag(0,1/j) on every sufficiently
+fine mesh. Identifying these two basis states across cutoffs gives
+a consistent limiting product ground representation on finite
+excitations with energies accumulating at zero. This avoids drawing
+a gaplessness inference from an eigenvalue merely collapsing into
+another vacuum. The block operator exchanging its unit ground and
+selected odd state, and zero on their orthogonal complement, is a
+norm-one gauge-invariant measurement on that block. Its vacuum
+autocorrelation at lattice times is exactly exp(-t/j). The operator
+is allowed to depend on the cutoff under this identification.
+All blocks still satisfy (1) and (3). For each
+of their smooth odd singlet eigenfunctions, (4) forces the drift
+covariance to supply a relative gradient of order at least 1/beta.
+
+These are deliberately chosen local magnetic interactions and
+couplings for a comparison. They do not satisfy the homogeneous
+single-plaquette Wilson magnetic action. A proof of the desired
+neutral mass from (3) has to use how that particular action controls
+S f. Compactness, exact temporal Wilson coupling, gauge symmetry and
+the projected transport estimate alone permit the gapless sector above.
+
+5. The same positive energies appear in ordinary plaquette correlations
+
+In fact the literal magnetic observable z, a bounded average of twelve
+fundamental plaquette traces, detects the tuned odd level with weight
+tending to one. No cutoff-dependent choice of measuring operator is
+needed. For each fixed j, with b_j tuned in section 4, its vacuum
+mean vanishes by the exact center-flip symmetry and for fixed t>=0,
+
+   <z h, (T_(b_j)/lambda_0)^floor(t/a) z h> / ||z h||^2
+                        -> exp(-t/j).                                (6)
+
+First the tunings stay in a compact interval [b_0,B] with b_0>0.
+On the active links the m-step kernel dominates the free m-step
+kinetic density times exp(-m beta b). Join arbitrary endpoints of
+each of the 4k links along an equal-step geodesic, and integrate
+the m-1 intermediate links in angular beta^(-1/2) caps about its
+nodes. Since each increment angle is <=pi/m+2/sqrt(beta), their
+total price is <=2k pi^2/m+O_m(beta^(-1/2)). The cap volumes
+and kinetic normalizers cost only powers of beta for fixed m.
+The supremum of the m-step kernel is at most C beta^(6k), by
+dropping the magnetic factors and convolving the free kernels.
+Consequently for b<=b_0 the ratio of the infimum to the supremum
+is at least exp[-beta(m b_0+2k pi^2/m+o(1))]. The Perron-normalized
+rows of the m-step transition dominate that ratio times the fixed
+probability h(V)dV/integral h: bound its numerator below and its
+Perron row normalizer above. Oscillation contraction of bounded
+eigenfunctions gives 1-lambda_odd/lambda_0 >= (inf/sup)/m.
+First choose m large, then b_0 small, so that m b_0+2k pi^2/m<
+1/c_G. This last deficit is much larger than a on the matched
+trajectory and precludes a tuning with b<=b_0.
+
+By independent tree gauges on the vertex-disjoint squares, the
+active invariant Hilbert space is exactly the product of the k
+class-function spaces on SU(2). In each holonomy variable the free
+kinetic density is the fourth convolution power of the central
+one-link Wilson density. This follows either by integrating four
+independent central edge increments, or from the character-basis
+eigenvalues (I_(l+1)(beta)/I_1(beta))^4. The potential only
+multiplies these variables. Split into z>=0 and z<0 and use charts
+U_(p_i)=sign(z) exp(X_i/sqrt(beta)). The two charts have identical
+domains up to their sign label and Haar-null cuts. On either domain
+
+      beta(1-z^2) >= (2/(k pi^2)) sum |X_i|^2.
+
+Conjugate to Lebesgue space with the Haar-Jacobian square roots,
+extend the rescaled amplitudes by zero outside the chart domains,
+and restrict to the invariant class subspaces. Each pair of
+Jacobian factors cancels the O(beta^(3/2)) supremum of the
+four-increment density of one holonomy. Thus every block of the
+two-chart kernel is dominated by C exp[-c b_0(|X|^2+|Y|^2)].
+For fixed X,Y the chart contains them for all sufficiently large
+beta. Along any subsequence with b_j->b_*, the diagonal kinetic
+factor in each variable tends to the ordinary R^3 Gaussian density
+of variance four at X_i-Y_i. This is the fixed four-increment
+change-of-variables limit proved in SpatialPlaquettePartitionAndWilsonThermalCurvature,
+section 2: the rescaled central one-link increments tend to standard
+Gaussian increments, using 1-cos(theta)>=2theta^2/pi^2 for domination.
+The magnetic factors tend to exp[-b_* (|X|^2+|Y|^2)/(2k)].
+Across opposite charts the normalized kernel tends pointwise to
+zero by the four-edge kinetic cost between opposite group centers.
+Dominated convergence yields Hilbert-Schmidt convergence of both
+diagonal blocks to the SAME compact Gaussian operator and of the
+off-diagonal blocks to zero.
+
+Center flip exchanges the chart labels without changing X. Thus on
+the even and odd subspaces the two operators converge in norm to
+the same positivity-improving compact Gaussian operator. Its top
+eigenvalue is positive, simple and isolated; the eigenfunction is
+rotation invariant by uniqueness. The top eigenprojections in the
+two parities consequently tend to that same rank-one projection in
+the one-chart representation. In those charts z tends pointwise to
++1 and -1 respectively, with |z|<=1. The even ground vector is
+therefore taken by multiplication by z to within o(1) in norm of
+the unit top odd eigenspace, and ||z h||->1. This argument works
+along every convergent subsequence of the tunings in [b_0,B], so
+the limit holds on the full sequence. The squared spectral weight
+in all other modes is o(1), and all normalized eigenratios lie in
+[0,1]. The exact tuned ratio exp(-a/j) now proves (6).
+
+The result concerns vacuum correlations of the stated modified
+magnetic weights. It gives a direct observable distinction between
+fast projected tangent transport and slow singlet heat response.
+
+HorizontalTransportVariance.lean checks the conditional orthogonal-sum
+algebra, iteration of squared contraction, and the scalar norm bound
+in (4). The Wilson estimates, spectral construction and physical
+interpretation are analytical. Finite diagnostics for all three
+companion notes are in scripts/probe_yang_mills_horizontal_transport.py.

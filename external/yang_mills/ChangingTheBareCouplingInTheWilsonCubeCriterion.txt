@@ -1,0 +1,241 @@
+Changing the bare coupling when doubling the Wilson cube
+18 November 2026
+
+1. A comparison on the original transfer at two couplings
+
+Fix any periodic spatial rectangular box with V sites, all side
+lengths >=4. Write z_b=int exp[-b(1-Re U)] dU. In temporal gauge
+use the transfer K_b=D_b C_b D_b with D_b=exp(-b F/2), where F is
+the sum of the spatial plaquette prices, and C_b is the product of
+the 3V single-link convolutions normalized by z_b. Restrict to
+the site gauge-invariant Hilbert space. Let lambda_j(b) be its
+decreasingly ordered positive eigenvalues with multiplicity and
+let E_j(b)=-log lambda_j(b). The raw partition on a time circle
+of length k is z_b^(3Vk) Tr K_b^k. This scalar cancels from
+each directional doubling entropy. All energies in sections 1-3
+are dimensionless, before subtraction of the finite Perron energy.
+
+For b>0 and t>=1,
+
+   t^(-2) E_j(b) <= E_j(tb) <= t E_j(b)           for every j.    (1)
+
+In fact the exponent 2 on the left may be replaced by 1/log 2.
+For b>=4 the sharper multiplier
+
+                  u_b(t)=t^(-1) exp[-2(1-1/t)/b]                 (2)
+
+works on the left as well. Either smaller exponent in (1) or
+larger multiplier in (2) improves the lower energy estimate.
+No input gap, restriction on spin labels or gauge-field chart
+is needed.
+
+2. Scalar convolution speed at all spins
+
+In spin label l=0,1,... the one-link multiplier is
+c_l=I_(l+1)(b)/I_1(b). Factor it into r_v=I_(v+1)/I_v for
+1<=v<=l. Under the probability density proportional to
+(1-x^2)^(v-1/2) exp(bx) on [-1,1], r_v=E X, r_v'=Var X and
+0<r_v<1. These follow from the integral representation of I_v
+and its derivative. The adjacent-order recurrence gives
+r_v/b=1/[2(v+1)+b r_(v+1)], which decreases in b.
+
+There is an independent bound on the other side of the mean.
+The density of Y=b(1-X) is proportional to
+y^(v-1/2) exp(-y)(1-y/(2b))_+^(v-1/2). When b increases, the
+ratio of new to old densities increases on the old support and
+there is additional mass to its right. Single crossing of the
+normalized densities shows that E Y=b(1-r_v) increases. Thus
+
+ 0 <= b (log r_v)' <= min(1,(1-r_v)/r_v) <= 2(-log r_v).
+
+The last inequality follows by splitting at 1/2 and using
+1-r<=-log r. The best constant for these two upper bounds taken
+together is 1/log 2. On r<=1/2 use 1<=(-log r)/log 2. On
+r>=1/2 the ratio (1-r)/[-r log r] decreases, since
+log r+1-r<=0 (equivalently differentiate after setting r=e^-s).
+For the high-b refinement put s=-log r_v, h=b(log r_v)'.
+The Riccati equation from the same Bessel recurrences gives
+h=2b sinh(s)-(2v+1), s'=-h/b and h'=2 sinh(s)-2cosh(s)h.
+Let c(b)=1+2/b. At b=4 one has h<c(b)s by the bound 1/log 2.
+At any first upward contact the derivative of h-cs divided by s
+is at most
+
+ 2 sinh(s)/s-2c cosh(s)-c'+c^2/b
+ <= [-4+(1+2/b)^2+2/b]/b < 0
+
+for b>=4. This uses sinh(s)/s<=cosh(s). Hence h<=c(b)s there.
+The scalar identities used here are recorded in the NIST DLMF
+at https://dlmf.nist.gov/10.29 and https://dlmf.nist.gov/10.32 .
+
+3. Lifting the comparison through the full spatial interaction
+
+Summation of the logarithmic derivative inequality over the spin
+factors of each electric link and over the links gives, as bounded
+quadratic forms in their simultaneous Fourier basis,
+
+ 0 <= b C_b' <= k(b) [-C_b log C_b],
+
+where k(b) can be 2 or 1/log 2 globally and 1+2/b above b=4.
+Use 0 log 0=0. For a normalized eigenvector psi of K_b with
+eigenvalue lambda>0, put y=D_b psi. Then ||y||<=1 and
+<y,C_b y>=lambda. Apply concavity of -x log x to the spectral
+measure with a compensating atom of mass 1-||y||^2 at zero:
+
+ 0 <= b <psi,D_b C_b' D_b psi>/lambda <= k(b)(-log lambda).
+
+The magnetic contribution to <psi,K_b' psi>/lambda equals
+-<psi,F psi>. To bound this term without losing an inverse
+lambda, put y'=C_b D_b psi/sqrt(lambda). Then ||y'||<=1 since
+C_b^2<=C_b, and D_b y'=sqrt(lambda) psi. The same concavity,
+this time for D_b^2, gives b<psi,F psi><=-log lambda.
+Thus the two contributions have opposite signs, with
+
+    -k(b) E_j(b) <= b E_j'(b) <= E_j(b)                           (3)
+
+where the ordered derivative exists. On each compact b interval
+inside (0,infinity) the kernel is norm analytic and K_b compact.
+Positive eigenvalues are locally isolated in finite-dimensional
+clusters. Ordered eigenvalues are locally Lipschitz. At a
+multiplicity the first-order perturbations are eigenvalues of the
+compressed derivative, to which the same quadratic-form bounds
+apply on the whole eigenspace. Integrate (3) almost everywhere
+to obtain (1) and (2), using integral_b^(tb)(1+2/y)dy/y=
+log t+2(1-1/t)/b. The same argument can use an arbitrarily small
+positive regularization of E_j if necessary.
+
+4. A finite step in size AND in coupling
+
+Take the notation of OnePhysicalCubePairAndTheWilsonMassGap.txt.
+Assume 0<w_b(n)<=1/1500. For m=2n use the four transverse
+rectangles L_i(m) with i of the three sides doubled (0<=i<=3).
+The proof there gives for each i an n-tick collision entropy at
+coupling b of at most 17·2^i w_b(n). Thus the sum of the n-th
+powers of the excited Perron-relative eigenvalues is at most
+R_i=(85/9)2^i w_b(n).
+
+Choose any valid lower multiplier u in (1) or (2) with 2u>=1.
+Let A_i=E_0(tb,L_i)-u E_0(b,L_i)>=0. Subtract the ACTUAL new
+Perron level in the lower eigenvalue inequality. Then
+
+ sum_(j>0) exp[-m(E_j(tb)-E_0(tb))]
+                  <= exp(m A_i) R_i^(2u).                         (4)
+
+This follows since sum x_j^(2u)<=(sum x_j)^(2u) for x_j>=0
+and 2u>=1. Each new m-tick entropy is at most twice the log
+of one plus this sum. Telescoping the four directions now gives
+the two-coupling bound on the homogeneous Wilson action
+
+ w_(tb)(2n) <= sum_(i=0)^3 2^(-i)
+                        log[1+exp(2n A_i) R_i^(2u)].              (5)
+
+There is no unspecified intermediate coupling, derivative of the
+seed, or same-clock comparison of different spatial state spaces.
+One can use the exact vacuum term in (5) or the upper bound
+A_i<=(t-u)E_0(b,L_i). At t=1 the vacuum term vanishes.
+
+5. The measured size of the vacuum term
+
+Uniformly in the rectangular spatial volume, E_0(b,L)<=C V for
+b>=1. Here is a direct bound. On the full unprojected temporal-
+gauge link space test the Rayleigh quotient on the normalized
+indicator of the product of angle caps of radius (1+b)^(-1/2)
+around identity. Each spatial price on the cap is <=C/(1+b).
+For x and y in the caps the unnormalized temporal price factor
+of each link is bounded below by a positive absolute constant.
+Each cap volume is >=c(1+b)^(-3/2) and z_b<=C(1+b)^(-3/2)
+by the SU(2) radial Haar integral. Integration gives a quotient
+>=exp(-CV). The full strictly positive kernel commutes with site
+gauge transformations, so its unique positive Perron vector is
+gauge invariant. The same bound holds on the physical space.
+
+There is also a uniform lower bound E_0>=c V for b>=1. In the
+row integral of D_b C_b D_b retain one half magnetic price for
+each of a family of disjoint spatial plaquettes of size >=c' V,
+and drop the other prices. Conditional on the row configuration,
+the C_b output links are independent tilted Haar variables. In
+each face integrate one such link against its magnetic half-price.
+The two tilting vectors have lengths b and b/2. Their sum has
+length at most 3b/2, so the integral is <=z_(3b/2)/z_b. This
+ratio is strictly less than 1, continuous and tends to (2/3)^(3/2).
+The bound is uniform over all exterior link values. Symmetry of
+the kernel and the Schur test finish the lower bound.
+
+The previous bounds already give an upper price of order
+n^4(t-u) in the exponent of (5). For matched large spatial boxes
+the actual price, with the exact vacuum used in (4), can be
+calculated to first order. Use the large-cube SU(2) pressure
+estimate in SU2WeakCouplingPressureAndHarmonicRemoval.txt and
+its bulk constant in UniformCentralTreeChartForSmallWilsonTori.txt.
+Write I_4 for the Brillouin-zone average of log(sum of the four
+scalar lattice Laplacian symbols). Let L_min>=32 b^2 and take
+1<=t<=2, increasing the absolute size constant if needed.
+Uniformly in these boxes,
+
+ E_0(b,L)/V = 3 I_4 + O(b^(-1/60)log b),
+ |b partial_b E_0(b,L)|/V <= C b^(-1/120) sqrt(log b).            (6)
+
+Indeed the raw infinite-time pressure per site on transverse L
+is squeezed by directional monotonicity between the limiting
+isotropic pressure and that of the L_min^4 cube. Both have the
+cited uniform remainder about -(9/2)log b+log c-3I_4, with
+c=(2/pi)^(3/2). The cylinder pressure is convex in b as a
+pointwise limit of convex finite pressures. Take its two secants
+at b(1+/-theta) where theta=b^(-1/120)sqrt(log b). This gives
+b times its derivative as -9/2+O(theta), uniformly on the
+indicated rectangles. Finally E_0/V=3log z_b minus the cylinder
+pressure, z_b~sqrt(2/pi)b^(-3/2), and
+b(log z_b)'=-3/2+O(1/b) by the radial Laplace integral. The
+leading constant 3I_4 is positive, also by the lower Schur bound.
+
+For the high-b multiplier in (2), (6) yields for every 1<t<=2
+
+ A_i/V_i=(3 I_4+o(1))(1-u_b(t))                                 (7)
+
+uniformly, even when t tends to one. The derivative bound in
+(6) integrates to o(1)log t, and log t is at most a constant
+times 1-u_b(t) on this interval. For fixed additive increment
+tb-b=Delta>0 the vacuum exponent 2n A_i is consequently
+(3 I_4+o(1)) 2n V_i Delta/b. This is of order n^4/b at the
+physical scale. It is a property of the actual Perron eigenvalues
+in this normalization. An arbitrary geometry-dependent change
+of normalization would also change the premise (1).
+
+Thus (5) carries a scale-doubling estimate through a small change
+of coupling. For example if w_b(n)<=exp(-gamma n) with fixed
+gamma>0, b>=4, an increment of order b gamma/n^3 with sufficiently
+small coefficient still gives an exponentially small child bound.
+This improves the earlier additive estimate in this regime. But
+using just the uniform small seed, a fixed positive increment in
+bare coupling leaves the large factor in (7). The comparison
+does not prove the seed at a fixed physical length on the running
+trajectory. Controlling the difference of excited and vacuum
+responses before the raw inequality would be a different estimate.
+
+6. A fixed-interval obstruction for the relative derivative
+
+Even before reaching weak coupling, an upper bound on the positive
+logarithmic derivative of w_b(n) can have a substantial volume cost.
+There are fixed 0<b_*<1 and c>0 such that, for all large n,
+
+         integral_(b_*)^1 (partial_b log w_b(n))_+ db >= c n.     (8)
+
+In fact at b=1 take one physical plaquette on an n^3 spatial box.
+The centered sign and the one-step Rayleigh bound in section 2 of
+WilsonFilmPressureFromPlaquetteBits.txt give a non-Perron eigenvalue
+of the normalized transfer >=eta for a constant eta>0 independent
+of n. At the actual n-tick clock the largest probability is thus
+at most 1/(1+eta^n). The sum of squared probabilities is at most
+the largest probability, so the first directional entropy gives
+w_1(n)>=log(1+eta^n)/2>=eta^n/4. The same plaquette test gives
+strict positivity at every b>0; the finite real log partitions
+are real analytic. Now choose alpha with alpha/2>1-log eta and
+b_* positive so small that exp(alpha+1)(exp(b_*)-1)<1/421.
+The rooted strong-coupling expansion on both cubes gives
+w_(b_*)(n)<=C_alpha n^4 exp[-alpha(n-4)/2]; see section 3 of
+FractionalCoversAndMarkedColumnRecovery.txt. The fundamental
+theorem of calculus for log w proves (8). Consequently a single
+integrable volume-independent upper envelope for this logarithmic
+derivative on that interval is impossible. This estimate permits
+a coupling response proportional to n, including one acting on
+the inverse correlation length; it does not exclude all real
+interpolations.

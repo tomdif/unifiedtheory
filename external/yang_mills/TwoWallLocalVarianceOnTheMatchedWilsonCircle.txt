@@ -1,0 +1,321 @@
+Two-wall bounds on the conditional variance of Wilson boundary states
+18 November 2026. Finite-regulator estimates for the original SU(2) measure.
+
+1. Three spatial slices suffice for the stationary variance test
+
+Let W be the noisy deletion record of OneTickWilsonScreeningWithNoisyPins.txt
+for one separated class. The full slice is X_t. Put I(f)=E Var(f(X_0)|W),
+where variance is the mean squared modulus after subtracting the conditional
+mean. Use the true stationary measure and the actual auxiliary observations.
+Let I_{r,s} use the additional observations X_{-r}, X_s, with r,s>=1.
+For every square-integrable slice function on the sufficiently fine tail,
+
+     (1-q^(2r))(1-q^(2s)) I(f) <= I_{r,s}(f) <= I(f),             (1)
+
+where q=(1-sqrt(1-4c^2))/(2c), c=0.32. The same statement holds for
+the hard record with both endpoints of failed tests pinned.
+
+At fixed W the hidden fields are independent inhomogeneous Markov
+chains, one per deleted spatial link. Their one-step conditional
+expectation channels in both time directions have centered L2 norm
+at most q. This bound permits arbitrary fixed walls. The proof in the
+noisy-pins note bounds the one-site couplings with *any* opposite
+neighbor, then solves the influence inequality on the interval with
+the given wall. The proof for hard pins treats each free interval
+between successive pins separately. A fixed coordinate in these
+arguments has a zero centered space. Composition along the time
+interval and tensorization over the independent lines bound the
+maximal correlation between X_0 and X_{-r} by q^r at fixed W.
+Therefore E Var(f | W,X_{-r}) >= (1-q^(2r)) I(f).
+
+Condition now on both W and X_{-r}. The fixed left wall leaves the
+same uniform single-step bound on the right interval. In this new
+law the endpoint channel from time zero to s has centered norm
+at most q^s. Apply the same variance identity conditionally and
+integrate. This proves (1). An argument using only two unconditional
+pairwise correlations would be insufficient for this second step.
+
+At r=s=1 the lower factor is 0.755... . The conditional law needed
+to compute I_{1,1} uses just the three slices and the two intervening
+temporal link layers. In fact the walls fix all the hidden parents
+outside the central cut that touch its action. At each deleted central
+link e the spin before its central observation is independently tilted
+Haar on S^3 with field beta times its full six-staple sum. At a noisy
+site add 20 beta Y_e to that field. At a hard-revealed site instead
+fix the spin. The mask at the center depends only on the two adjacent
+bond tests. Observations elsewhere cancel from this conditional law.
+The three slices themselves are averaged under the original interacting
+measure. In particular there is no claim of independence of the walls.
+
+Write J(f) for the same central product refresh with no auxiliary
+observations. The variance comparison gives J >= I_{1,1} >=
+(1-q^2)^2 I. Thus a lower bound of order a on the original noisy
+innovation entails one on J. Independently, J already supplies a
+sufficient stationary test for a physical gap. With M=exp(-aH),
+choose the predictor g(X_{-1})+g(X_1), g=M(I+M^2)^(-1)f. Stationarity
+and reversibility give its squared error <f,(I-M^2)(I+M^2)^(-1)f>.
+The walls used in J contain those two spatial slices, so J is bounded
+above by this error. Minimizing (1+x^2)/(1+x) for 0<=x<=1 yields
+
+       <f,(I-M)f> >= 2(sqrt(2)-1) J(f).                           (2)
+
+These inequalities persist on averaging over a bounded partition into
+classes. A regulator-independent gamma with average J(f)>=gamma a
+for every centered normalized state in a fixed physical low-energy band
+would give the corresponding energy floor in the stationary Hamiltonians.
+Equation (1) also singles out exactly which local *noisy* variance is
+equivalent, up to its displayed constants, to the earlier infinite-record
+test. J can be larger than that noisy variance.
+
+2. Two simultaneous cuts at finite circumference
+
+Take an original Wilson circle of 2L fine steps with L>=3. Use the
+periodic mask and observations. At a paired cut set
+
+          Z_t=(X_t,X_{t+L}),       b_L(j)=(q^j+q^(L-j))/(1+q^L).
+
+For any u in L2 of the original two-boundary law and any 0<j<L, the
+maximal correlation between Z_0 and Z_j conditional on W is at most
+b_L(j). This bound includes arbitrary functions using both components.
+It does not assume that the two components at one cut are independent.
+
+To verify, first fix W and a single deleted line. Prescribing the two
+spins of Z_j divides the periodic chain into two independent arcs of
+length L. One output spin of Z_0 is in each arc. Use the weighted
+distance of the one-step screening argument at every site. Boundary
+distances D_0,D_L give at distance i on an arc the upper estimate
+u_L(i) D_0+u_L(L-i) D_L, where
+
+           u_L(i)=(q^i-q^(2L-i))/(1-q^(2L)).
+
+This solves v_i=c(v_{i-1}+v_{i+1}) with the prescribed boundary data,
+and dominates the expected distances in the heat-bath coupling. Extra
+fixed pins can only shorten these comparison intervals. Couple the two
+arcs independently and give the pair the sum of its component metrics.
+Each changed boundary occurs at distances j and L-j from the two output
+spins. Its coefficient is u_L(j)+u_L(L-j)=b_L(j). Reversal gives the same
+Lipschitz coefficient for the other conditional channel. The product
+of the two channels is a positive self-adjoint compact Markov operator.
+At fixed regulator its positive kernels on the free coordinates are
+smoothing, so nonzero eigenfunctions are Lipschitz. The bound on the
+composition gives a centered L2 norm at most b_L(j)^2 for that
+composition. Tensorize over deleted lines to get the claimed maximal
+correlation. Fixed coordinates of a hard record may simply be omitted.
+
+Let I_T(u)=E Var(u(Z_0)|W). If r,s>=1 and r+s<L, then
+
+  (1-b_L(r)^2)(1-q^(2s)) I_T(u)
+      <= E Var(u(Z_0)|W,Z_{-r},Z_s) <= I_T(u).                    (3)
+
+The first added paired wall costs at most b_L(r)^2 of the variance.
+Once Z_{-r} is fixed its two components open the circle into two
+independent arcs. Over the segment from time zero through s their
+paired process is a product of two ordinary Markov bridges with fixed
+external endpoints. Composition gives the second cost q^(2s).
+This proves (3) under the matched thermal measure itself at each mesh.
+For r=s=1 the factor tends to (1-q^2)^2 as L grows.
+
+In the middle of these two short bridges the conditional update is
+the independent product of the central Wilson single-link laws at
+cuts 0 and L. They use the original six staples, and the same extra
+observation at every flagged site, as in section 1. It requires the
+fields on neighborhoods {-1,0,1} and {L-1,L,L+1}. The joint law of
+these neighborhoods is the original marginal at circumference 2L.
+In particular the two neighborhoods are not sampled independently.
+
+For a complete physical half-source with insertion kernel A_F and
+original L-step kernel k_L, take u(x,y)=A_F(x,y)/k_L(x,y).
+The law of Z_0 is nu_L(dx dy)=k_L(x,y)^2 dx dy / Tr K^(2L);
+its ordinary squared L2 norm is precisely the finite-period reflected
+norm of the source. Constants, and the centered source, are handled
+using the same measure. This puts the estimate on the two-boundary
+state in its original normalization before either physical limit.
+
+3. Optimal constants from the two different boundary distances
+
+Retaining the individual directional coefficients in section 2 improves
+both lower factors. Define
+
+      k(r,s)=(1-q^(2r))(1-q^(2s))/(1-q^(2(r+s))).
+
+In (1) one may use k(r,s). In (3) one may use
+
+                     k(r,s) (1-q^L)/(1+q^L).                       (4)
+
+Indeed after the first wall Z_{-r} has been fixed, compare the law of
+the zero spin as the spin at s changes. The other boundary of its
+past interval is at -r, so its Lipschitz coefficient is at most
+u_{r+s}(s). In the reverse conditional channel the next wall is at
+L-r, so the coefficient is at most u_{L-r}(s). The two independent
+arcs have the same two bounds. Composition shows that the SQUARED
+maximal correlation costs at most their product. Multiplying
+1-u_{r+s}(s)u_{L-r}(s) by 1-b_L(r)^2 and simplifying gives (4).
+On an infinite line use q^s in place of u_{L-r}(s) for the remaining
+infinite half and 1-q^(2r) for the first-wall factor. This gives
+k(r,s). At r=s=1 the stationary lower factor is
+(1-q^2)/(1+q^2)=sqrt(1-4c^2)>0.768. The matched-circle factor at
+these cuts has only the additional (1-q^L)/(1+q^L) loss.
+
+The constants are sharp for deductions from the one-site coefficient
+and nearest-neighbor geometry alone. Take a scalar centered Gaussian
+circle of length 2L with quadratic precision having diagonal one and
+both nearest-neighbor entries -c. Its one-site update shifts its mean
+by exactly c times each changing neighbor. The observable
+(X_0+X_L)/sqrt(2) is the symmetric paired mode. On the infinite line
+the covariance at j is q^|j|/sqrt(1-4c^2), obtained by solving the
+second-order difference equation with unit delta at the origin.
+Periodization gives the paired mode variance
+(1+q^L)/[(1-q^L)sqrt(1-4c^2)]. With walls at -r,s, the two distinct
+interior arcs are independent and each center has variance
+k(r,s)/sqrt(1-4c^2): solve the interval precision equation with zero
+Dirichlet values, or regress the infinite Gaussian chain on its two
+endpoints. Thus this mode attains (4). This is sharpness for the
+comparison argument, with no inference about saturation by Wilson
+states. The rational precision-matrix checks are reproduced in
+scripts/probe_yang_mills_two_wall_variance.py.
+
+4. What this would still have to control
+
+There are distinct time shifts at finite circumference. For a real
+symmetric physical transfer kernel k, the ordinary paired-slice shift
+in (3) has cross form
+
+ E[conj(u(Z_0)) u(Z_j)] = (Tr K^(2L))^(-1) int
+   conj(u(x,y)) u(v,w) k_j(x,v) k_(L-j)(v,y)
+                                  k_j(y,w) k_(L-j)(w,x) dx dv dy dw.
+
+This is the four-segment joint law obtained by integrating the four
+pieces of the same circle. Physical translation of a buffered source
+moves powers of K between the two sides of A_F. There is a direct
+counterexample to identifying the two forms in the homogeneous Wilson
+model itself, at every finite matched regulator with beta>0.
+
+Inside the positive half insert, on one tick with spatial endpoints
+x,y, the real source F=k_2(x,y)/k_1(x,y). Leave an unused interval on
+each side. The physical Wilson kernels here integrate out the temporal
+gauge links at each step. They are gauge invariant and strictly positive
+continuous on the compact pair of spatial slices, so F is a bounded
+measurable source at this cutoff. Integrating F cancels that tick's
+original kernel and inserts K^2 in its place. Consequently its actual
+half-source matrix is K^(L+1). With thermal centering set
+
+       b=Tr K^(2L+1)/Tr K^(2L),          A=K^(L+1)-b K^L,
+       u(x,y)=k_(L+1)(x,y)/k_L(x,y)-b.
+
+The matrix A commutes with K. Its physical difference-energy distribution
+is supported entirely at zero, and its physical translation is exactly
+unchanged as long as the insertion stays in the positive half. Its
+two-boundary representative u nevertheless has positive variance.
+Indeed a constant ratio of the two kernels would give K^(L+1)=c' K^L.
+At beta>0 the positive Wilson transfer on the physical subspace is
+injective: the product kinetic convolution has strictly positive
+Peter--Weyl multipliers, and the magnetic half-weights are bounded
+and strictly positive at this finite cutoff. The invariant Hilbert
+space is infinite dimensional (already the class functions of one
+nondegenerate plaquette). K is compact, so it has more than one
+distinct positive eigenvalue. This excludes proportional powers.
+
+The joint law in the four-segment formula is equivalent to product
+Haar at this cutoff. A nonconstant u therefore has strictly positive
+paired-shift squared difference. It also has strictly positive averaged
+soft local variance on the two cuts: if each class contributed zero,
+the conditional product laws at the centers, with strictly positive
+Haar densities even after the soft readings, would force independence
+of u from every class of coordinates at both cuts. Positive densities
+and Fubini on the joint spatial Haar space would force u constant.
+The source uses full spatial slices and its normalization can depend
+on the regulator. This example rules out bounding either quantity by
+a universal multiple of the physical absolute difference energy for
+all centered complete sources. It does not address a core that has
+also removed the whole conserved sector, nor imply a physical vacuum
+degeneracy or an excitation with energy tending to zero.
+
+Equations (1)-(4) leave the spatial lower bound open for states of
+arbitrarily small physical energy. The lower bound established for
+the average soft innovation at a stationary cutoff is currently only
+exp[-C(1+beta)3N^3] times the centered squared norm. The physical
+order-a lower bound and the mesh-first passage to the continuum heat
+correlations remain open.
+
+5. Exact correction giving a physical energy observable
+
+There is a way to compute the sum of the two *physical* boundary energies
+through its one-step transfer defect, including the term omitted by a
+bare paired shift. Normalize T=K/||K|| and write p_i for its kernels,
+S_n=Tr T^n, u=A/p_L for any physical Hilbert--Schmidt insertion A.
+On the circle of length 2L+2 retain four successive fields x,v,w,y
+with intervening segment lengths 1,L,1,L. Denote their normalized
+joint law by Q. Then
+
+ (||A||_HS^2-Re<A,T A T>_HS)/S_(2L)
+   = S_(2L+2)/(2 S_(2L)) E_Q |u(x,y)-u(v,w)|^2
+     + E_(nu_L) [|u(x,y)|^2 (1-p_(L+2)(x,y)/p_L(x,y))].          (5)
+
+Indeed Q has density proportional to
+p_1(x,v)p_L(v,w)p_1(w,y)p_L(y,x). Multiplying by conj(u(x,y))u(v,w)
+cancels both long kernels and gives <A,T A T>_HS/S_(2L+2).
+Both squared terms in the difference instead have marginal density
+p_L(x,y)p_(L+2)(x,y)/S_(2L+2). Adding the displayed correction
+recovers the exact Hilbert--Schmidt norm. All quantities are finite
+at a fixed cutoff. For a gauge-invariant Hilbert--Schmidt insertion
+the same argument applies by L2 approximation at that cutoff.
+
+The left side weights each |A_ij|^2/S_(2L) by
+1-exp[-a(E_i+E_j)]. On a bilateral band E_i,E_j<=Lambda it is at most
+(1-exp(-2a Lambda))||A||_HS^2/S_(2L). The signed term in (5) is an
+ordinary endpoint expectation in the ORIGINAL Gram. The ratio can
+also be generated from one original L-tick bridge at those endpoints:
+insert p_3/p_1 at any of its ticks and take its conditional expectation.
+This adds two powers of T under integration and yields p_(L+2)/p_L.
+In particular (5) does not require estimating the absolute energies
+from the thermal difference energy. It distinguishes explicitly a
+nonnegative squared difference and the signed change in the two-boundary
+density. Dropping the change or presuming an order-a bound on it for
+arbitrary normalized low-energy sources would need a separate estimate.
+
+The sign issue occurs on the actual Wilson vacuum. Put A(x,y)=h(x)h(y)
+where Th=h, ||h||=1. The left side of (5) is zero. The ratio u is
+nonconstant since otherwise T^L would have rank one. Strictly positive
+four-segment kernels therefore give a strictly positive first term
+and a strictly negative correction. This witness is in the zero-energy
+bilateral band; it is not a centered excitation. Even the sign for
+general thermally centered insertions can be negative: multiply this A
+by a measurable sign of one spatial plaquette that bisects the measure
+h(x)h(y)p_L(x,y) dx dy. This positive measure has a nonatomic plaquette
+trace marginal, by equivalence to spatial Haar. The resulting A is
+centered and has the same |A|^2 and the same signed correction; its
+bilateral energy support generally changes.
+
+There is an exact reference estimate which prices the correction. Write
+g=p_(L+2)/p_L. Its squared deviation in the unweighted boundary law is
+
+ E_(nu_L) (1-g)^2
+     = [S_(2L)-2S_(2L+2)+S_(2L+4)]/S_(2L)
+     = Tr[T^(2L)(I-T^2)^2]/S_(2L).
+
+Indeed multiplying the square by p_L^2 leaves the squared kernel of
+T^L-T^(L+2). Schwarz bounds the absolute correction in (5) by the
+square root of this trace ratio times ||u||_(L4(nu_L))^2.
+It remains necessary to control the resulting estimate relative to
+a ||u||_(L2(nu_L))^2, or to obtain a sharper source-specific bound.
+
+One part of the physical energy admits a positive lower bound without
+estimating that signed correction. For u nonzero put phi=u/|u|, with
+arbitrary unit phase at its zeros. Apply the left side of (5) also
+to the pointwise modulus |A|. This square-integrable kernel is still
+physical, and its transfer defect is nonnegative by contraction of
+T acting on each index. Its correction is identical since |u| is
+unchanged. Subtract the two identities to obtain
+
+ (||A||_HS^2-Re<A,T A T>_HS)/S_(2L)
+   >= S_(2L+2)/(2 S_(2L)) E_Q [
+      |u(x,y)u(v,w)| |phi(x,y)-phi(v,w)|^2 ].                      (6)
+
+For a real source this right side is twice the partition ratio times
+the expected absolute product on pairs of opposite sign. A positive
+lower bound of order a in the physical squared norm on such weighted
+sign changes would thus survive the signed correction. For a source
+normalized on a bilateral band of upper energy Lambda, equation (6)
+bounds the same sign changes from above by 1-exp(-2a Lambda). No
+uniform lower bound on these weighted crossings on the centered
+infrared states has been obtained.

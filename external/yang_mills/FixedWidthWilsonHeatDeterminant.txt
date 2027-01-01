@@ -1,0 +1,278 @@
+Testing the Yang-Mills threshold with heat data in a fixed-width window
+18 November 2026. Analytical deduction conditional on the pinned Wilson
+construction and its ordered source-Gram limits. No positive threshold
+is assumed or derived. All times and rates below use fixed physical units.
+
+1. A scalar statistic of the original Wilson heat tables
+
+Write H for the physical mixed Hamiltonian, P_0 for its full zero-energy
+projection and m for inf spec(H on (ker H)^perp). The following construction
+also applies within a specified pure phase using that phase's own tables.
+Fix a physical time h>0. Choose countably many admissible primitive
+sources G_j whose linear span is dense, and use the source differences
+v_j=(1-exp(-hH))G_j. Their span is dense off ker H by bounded functional
+calculus. The construction gives a nontrivial centered sector. Form
+
+  C(t) = Z^(-1) sum_(j>=1) 2^(-j) <v_j,exp(-tH)v_j>/(1+||G_j||^2),
+  Z    = the same sum at t=0 before normalization.
+
+Then 0<Z<=1, C(0)=1 and C(t)=int exp(-tE)dmu(E) for a probability off
+the full ground space. The lower edge of mu is exactly m. A spectral
+projection killing all v_j kills their closed span. This construction
+requires no field with a presumed overlap with the lightest state.
+Since (1-exp(-hE))^2<=h^2 E^2, one also has
+
+                 C(t) <= 4 h^2/(e^2 Z t^2),        t>0.              (1)
+
+These are original time-difference correlations, evaluated by taking
+the mesh and then period limits for finite lists as described in
+SwarmContinuumSourceDecay.txt, sections 2-3. The series tail before
+normalization in the resulting continuum table is at most 2^(-J)
+after J terms. No infinite sum is interchanged with an uncontrolled
+finite-period source limit. A mixed gap at least m_0>0 transfers to
+every character by the continuity and full-support argument in that
+note. A single selected phase need not have the mixed table.
+
+For a fixed tau>0 multiply the known scalar table by an explicit factor,
+
+                    C_b(t)=C(t)/(1+tau t).
+
+In spectral variables this convolves mu with the probability of density
+exp(-y/tau)/tau for y>=0. Its lower edge remains m. The new density
+dominates a positive constant on EACH compact interval [u,v] in
+(m,infinity): integrate over E in [m,u) and use
+exp(-(v-m)/tau)/tau times its positive mu mass. The factor is used only
+in processing the measured correlations. It avoids any assumption of
+a smooth mass distribution, rapidity averaging, or removal of small
+positive-mass atoms. It costs no extra Wilson correlations.
+
+Fix a candidate rate lambda>0, a physical window w>0 and s_0>=0.
+Use t>1, n>=2, s_i=s_0+w i/(n-1) for 0<=i<n, and set
+
+    K_ij(t)=C_b(t+s_i+s_j)/n,     D_lambda(t)=log det(I+exp(lambda t) K(t)).
+
+Only 2n-1 distinct physical separations are needed, all in the window
+[t+2s_0,t+2s_0+2w]. The matrix K is positive semidefinite by its
+spectral Gram representation. Let n log(t)/t -> alpha, 0<alpha<infinity.
+Put A=max(lambda-m,0) and b=min(alpha,A/2). Then
+
+          lim_(t->infty) log(t) D_lambda(t)/t^2 = A b-b^2.           (2)
+
+In particular taking alpha=lambda/2 yields (lambda-m)_+^2/4.
+Fixed changes to the unit inside the logarithm do not change the limit,
+provided all rates and times are expressed consistently.
+
+2. Upper bound using physical time positivity
+
+Write dnu for the probability of C_b. Split its energy integral at
+B>lambda. The high-energy matrix is positive with trace at most
+exp(-Bt), since s_0>=0 and each feature has Euclidean length <=1.
+Its addition changes log det(I+exp(lambda t) K_low) by at most
+exp((lambda-B)t), integrating the logarithmic derivative and bounding
+the resolvent by one. If m>B the same bound works with K_low zero.
+
+The low-energy Gram map takes the ith unit coordinate to the function
+n^(-1/2)exp(-tE/2)exp(-s_i E) on E<=B in L2(nu). Replace the last
+exponential by its Taylor polynomial of degree j-1 about s_0,
+including the factor exp(-s_0 E). With the zero approximant for j=0,
+the Hilbert-Schmidt error is at most exp(-mt/2)(wB)^j/j!.
+Indeed for nonnegative x the Taylor remainder for exp(-x) is bounded
+by x^j/j!. The approximation has rank at most j. By the singular-value
+min-max bound, the (j+1)th decreasing Gram eigenvalue is therefore at
+most exp(-mt)(wB)^(2j)/(j!)^2. Consequently the sum bounding D_lambda
+is, up to the high-energy error,
+
+       sum_(0<=j<n) log(1+exp((lambda-m)t)(wB)^(2j)/(j!)^2).
+
+Uniformly for 0<=j<=O(t/log t), Stirling's estimate gives
+log(j!)/t = j log(t)/t+o(1), including j=0. The scaled sum is a
+Riemann sum for integral_0^alpha (lambda-m-2u)_+ du. This gives
+the claimed upper bound. If lambda<=m one can instead use the trace
+bound directly on the whole K.
+
+3. Lower bound using one principal minor and its physical spectral mass
+
+Suppose lambda>m. Choose any compact interval [u,v] inside (m,lambda)
+on which nu dominates c dE as in section 1. The determinant includes
+every nonnegative principal minor. Use the first k consecutive
+indices, 1<=k<=n, and write delta=w/(n-1). The continuous Gram
+determinant identity obtained by expanding both determinants gives
+
+   det K_[0,k) = n^(-k)/k! int exp(-(t+2s_0) sum_j E_j)
+                  prod_(i<j)(exp(-delta E_i)-exp(-delta E_j))^2
+                  prod_j dnu(E_j).
+
+Restrict all energies to [u,v]. The factors in the product have
+magnitudes >=delta exp(-delta v)|E_i-E_j|. The integral of the
+squared ordinary Vandermonde on the resulting cube divided by k!
+is (v-u)^(k^2) times det[1/(i+j+1)]_(0<=i,j<k). This follows by
+expanding the product on [0,1]. The latter determinant is at least
+exp(-C k^2), since it is the product of the monic shifted Legendre
+squared norms 1/[(2j+1) binom(2j,j)^2]. These bounds yield
+
+        D_lambda(t) >= k(lambda-v)t - k^2 log n - C_[u,v],w,s0 k^2.
+
+The constant can depend on the spectral density floor on this fixed
+interval. It is independent of t, n and k. Choose k log(t)/t tending
+to min(alpha,(lambda-v)/2), rounding within [1,n]. Now let v decrease
+to m, using a fixed interior interval for each v BEFORE the time
+limit. For lambda<=m nonnegativity suffices. This proves (2), even
+for original energy probabilities with arbitrarily small soft weight.
+
+The same minor gives an upper bound on low-energy probability at a
+finite measurement window. For 0<u<v put l=v-u, p=mu([0,u]) and
+H_k=det[1/(i+j+1)]_(0<=i,j<k). On (u,v) the processed density
+is at least p exp(-v/tau)/tau. Inserting that density in the above
+integral and taking kth roots yields
+
+ p <= (n tau/l) exp(v/tau+(t+2s_0)v)
+      [det K_[0,k)/H_k]^(1/k) [delta l exp(-delta v)]^(1-k).
+
+Every factor is specified by finite physical-time readings and chosen
+parameters. It bounds the original unsmoothed energy probability.
+One can also replace det K_[0,k) by exp(D_lambda(t)-k lambda t).
+This finite upper test of spectral weight requires an estimate tending
+to zero along growing windows to establish an empty interval.
+
+4. How frequently an exponential estimate must succeed
+
+Draw n independent standard real Gaussian coefficients g_i. The
+quadratic signal S_t=g^T K(t)g has precisely the Gaussian normalization
+
+       E_g exp[-exp(lambda t) S_t/2] = exp[-D_lambda(t)/2].
+
+The randomness here is a choice of temporal source coefficients, after
+the Wilson heat table is formed. It is separate from the Wilson path
+integral. If desired, S_t can be written as the integral against mu
+and the added exponential variable y of exp(-t(E+y)) times the square
+of n^(-1/2) sum_i g_i exp(-s_i(E+y)). Thus the quadratic tests are
+positive for every choice of g. Define p_lambda(t)=Pr_g(S_t<=exp(-lambda t)).
+With n(t) as above,
+
+        lim_(t->infty) -log(t) log p_lambda(t)/t^2 = (A b-b^2)/2.      (3)
+
+For the upper probability bound use p_lambda<=exp(1/2-D_lambda/2).
+For the lower bound increase the rate to lambda+epsilon in the Gaussian
+integral but keep the SAME n. Off the indicated event its integrand
+is <=exp(-exp(epsilon t)/2). Subtract this from exp(-D_(lambda+epsilon)/2).
+The subtracted quantity is negligible by (2). Then decrease epsilon
+to zero, using continuity of the right side of (2).
+
+Take alpha=lambda/2. For example, a Wilson proof that even along an
+unbounded sequence
+
+        p_lambda(t) >= exp[-(lambda^2/8 - eta) t^2/log t],
+                             0<eta<=lambda^2/8,                      (4)
+
+would prove m >= lambda-sqrt(lambda^2-8 eta)>0. A lower bound
+exp(-c t) along a sequence would give m>=lambda. One does not need
+a successful estimate for every choice of coefficients or a common
+normalization constant for every elementary source. Equation (4)
+concerns one and the same spectral aggregate testing the dense core.
+The original pressure susceptibility in BalancedWilsonCutWorkAndStaticSusceptibility
+would then be bounded by 2/m on all its normalized source preparations.
+
+5. Attempt at the required strict improvement on original data
+
+Apply the Taylor rank approximation directly without removing any
+high-energy part. For 0<r<t the decreasing Gram eigenvalues obey
+
+       eig_(j+1) K <= C_b(t-r+2s_0) (2w/r)^(2j),   0<=j<n.           (5)
+
+Indeed the squared error is bounded by the integral of
+exp(-(t+2s_0)E)(wE)^(2j)/(j!)^2. Use (rE/2)^j/j!<=exp(rE/2).
+Thus (5) uses a single earlier physical correlation for the whole
+window. Put r=t/2 and use (1) and the explicit smoothing factor.
+This proves the unconditional-in-mass, construction-dependent estimate
+
+   D_lambda(t) <= sum_(j<n) log[1+const t^(-3) exp(lambda t)(4w/t)^(2j)]
+
+for large t. Its leading upper coefficient at alpha=lambda/2 is
+lambda^2/4. The power t^(-3) improves finite-time constants; it
+does not give eta>0 in (4). Even a positive density proportional to
+exp(-E-1/E) on E>0 has every inverse energy moment finite and a heat
+function decreasing faster than all inverse powers. Applying the same
+smoothing and (2)-(3) to it gives exactly the zero-gap coefficient.
+This is a spectral comparison, not a candidate for the Wilson law.
+Another check uses an actual isolated energy with C(t)=exp(-Mt).
+Its processed matrix is a diagonally weighted Cauchy matrix; its
+principal minors can be calculated without numerical eigenvalue
+extraction. The comparison is checked in the companion script.
+
+The statistic tolerates a well-defined level of measurement error.
+If all 2n-1 input correlations have absolute error at most eps(t),
+the matrix error has operator norm <=eps(t) by the row-sum bound.
+For a symmetric approximate matrix one may clip negative eigenvalues
+to zero; each ordered eigenvalue still differs from the true one by
+at most eps(t). The resulting log determinant error is bounded by
+
+                  n log(1+exp(lambda t) eps(t)).                     (6)
+
+Thus errors <=exp(-lambda t+o(t)) preserve the coefficient in (2).
+The original source convergence gives arbitrary accuracy for each
+fixed t and n in the ordered limits. It supplies no effective common
+mesh, period or source truncation schedule achieving this accuracy
+on the growing windows. The remaining physical estimate is the strict
+leading-coefficient saving (4) for the original continuum Wilson
+tables. The comparison and measurement bound supply no such saving.
+
+6. Even exact finite-window tables and a susceptibility can agree
+
+There is a direct test for interpreting any finished finite set of
+these measurements. Take the actual aggregate energy probability mu.
+Prescribe any finite list of times and any finite numbers of heat
+derivatives there, with positive time for positive-order derivatives.
+Include normalization and, if desired, the exact aggregate inverse
+energy susceptibility 2 int E^(-1)dmu. It is finite by (1), integrating
+C(t) on (0,infinity). Then there are two positive energy probabilities,
+one supported above a positive threshold and one with support down to
+zero, giving exactly the same prescribed numbers. Both agree with the
+actual measure above a finite energy. This is a statement about the
+information in those measurements, with no claim of realizing either
+modified measure by Wilson dynamics.
+
+For the construction one only needs unbounded support for the actual
+aggregate. In a nontrivial pure phase, a nonzero forward
+energy-momentum in the centered joint spectrum has Lorentz transforms
+of arbitrarily large energy. Local cyclicity detects an open interval
+at any such energy. For the mixed table, a nonnegative continuous
+spectral test in this interval has positive expectation in a suitable
+word in that phase. Phase continuity and full support of the phase
+measure give positive mixed expectation as well. The dense source
+aggregate therefore also has unbounded support.
+
+Write the list of linear tests on energy as f_i(E): 1, E^(-1) when
+requested, and the required E^k exp(-tE), deleting duplicates and
+linearly dependent entries. Their evaluation vectors on every high
+tail of supp(mu) span the full dimension of the list. Otherwise a
+nonzero combination would vanish at an unbounded sequence: its first
+nonzero term, ordered by slowest exponential and then largest power,
+has a fixed sign eventually. This also treats the constant and the
+inverse term. Select enough distinct high support points with
+independent evaluation vectors. Small disjoint bounded neighborhoods
+J_i of them have positive mu mass. The matrix of their conditional
+mean evaluation vectors is invertible by continuity.
+
+Remove mu on (0,d] for d smaller than all J_i. The removed finite
+test vector tends to zero as d decreases, including the inverse
+moment by integrability. Correct it by signed multiples of the
+conditional probabilities on the J_i, solving the fixed invertible
+system. The coefficients tend to zero, so their magnitudes are less
+than half of the respective positive mu masses for d small. This
+produces the gapped alternative, with normalization matched exactly.
+To obtain the gapless alternative insert on (0,d) an arbitrarily small
+positive multiple of exp(-1/E)dE and solve the compensation again.
+All inverse moments of the added part are finite and positivity
+persists. Both alternatives have an inverse-square heat bound with a
+finite constant, retain the full high-energy tail, and match all the
+designated data. Multiplication by (1+tau t)^(-1) preserves the exact
+matching of sampled heat entries. It follows that the determinants
+and Gaussian probabilities also agree at every prescribed window.
+The construction applies to a finite adaptively selected sequence by
+preserving all its queried entries. It does not apply to exact values
+on a time interval or a sequence accumulating at a positive time.
+
+scripts/probe_yang_mills_fixed_window.py checks the finite expansion
+against a high-precision determinant, brackets the asymptotic
+coefficient for exactly soluble reference spectra, and constructs a
+positive rational moment correction matching eight exact time readings.

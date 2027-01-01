@@ -1,0 +1,265 @@
+19 November 2026. A finite-box sufficient condition for the physical
+SU(2) transfer gap on arbitrarily large Wilson lattices.
+
+Choose one even box side L>=4 (in fine ticks) at a given coupling b.
+In a four-dimensional L^4 box update the four positively oriented
+links rooted at each of its sites. Retain all Wilson plaquettes
+touching any updated link, with the original coupling. Pin the
+exterior links entering those plaquettes. For a root x in the box
+B={0,...,L-1}^4 give its four link refreshes the same rate
+
+      w(x)=min_i(x_i+1,L-x_i)/L.
+
+Let delta be a common Poincare gap for the sum of the individual
+weighted conditional refresh forms, uniformly in the exterior pins.
+There is no division by the number of links in this local sum.
+The definition includes every function of the box links, and
+each single-link conditional is the actual six-staple Wilson law.
+
+For k=1,...,L/2 set s_k=L-2k+2. Define
+
+ S1=L^(-1) sum_k s_k^4,    S2=L^(-2) sum_k (2k-1)s_k^4,
+ T1=L^(-2) sum_k s_k^3,    T2=L^(-2) sum_k (2s_k^3-s_k^2).
+
+On every periodic four-dimensional lattice of sides >=2L+2, the
+*unweighted sum* of the single-link refresh forms has gap at least
+
+      gamma=(S1/S2)[delta - (12 T1+3 T2)/S1].                    (1)
+
+Only positive gamma gives information. The local threshold in (1)
+satisfies L^2(12 T1+3 T2)/S1 -> 45/2; also S1/S2 -> 6. Take
+L even with aL->R, where R is a fixed positive physical side. A
+uniform positive excess of the local gap over this explicit threshold
+by kappa a^2, at each cutoff, therefore suffices for a positive
+physical mass in the limiting theory if its Schwinger functions
+are constructed and calibrated. The pins and all fluctuations inside
+the box matter; positivity of its unweighted finite-volume gap
+without the threshold and the stated pin control does not suffice.
+
+1. Translated box squares
+
+Work in the L^2 space of the true periodic four-dimensional Wilson
+probability. Write h_e=I-E_e for the orthogonal projection removing
+the conditional mean over link e, and H=sum_e h_e. This H is a
+stochastic generator, distinct from the physical transfer Hamiltonian.
+Its common zero space consists of constants because the density is
+positive relative to product Haar and a vector in the common kernel
+can omit every coordinate. For box translate v set
+H_v=sum_e w(root(e)-v) h_e, extending w by zero outside B.
+The pinned inequality implies H_v^2>=delta H_v, fiberwise in the
+true outside links, by positivity and spectral calculus. Moreover
+sum_v H_v=S1 H.
+
+Let C(r)=sum_x w(x)w(x+r). The diagonal terms of sum_v H_v^2
+are S2 sum_e h_e; the coefficient on the unordered anticommutator
+of two projections is C(r), r their root separation. We always
+have C(r)<=S2 by Cauchy--Schwarz. Projections commute unless a
+plaquette contains both links: for a nonincident pair the two
+conditional laws factor given their complement. A commuting pair
+has nonnegative anticommutator. For any other pair use
+h_e h_f+h_f h_e>=-h_e-h_f, from (h_e+h_f)^2>=0.
+
+For a link in direction mu, inspect its positive and negative face
+in each transverse direction nu. The other three positive links
+of the positive face have root offsets 0, e_mu, e_nu. On the
+negative face the offsets are -e_nu, e_mu-e_nu, -e_nu. Across
+three transverse directions this gives 3 neighbors of displacement
+zero, 12 differing in one coordinate by one, and 3 differing in
+two coordinates by one. Reflections and permutations preserve C.
+For the latter two cases S2-C(r)=T1 and T2, respectively.
+Indeed L w is the sum of indicators of the concentric cubes with
+sides s_k. Two different such cubes remain nested after translating
+one by any of these offsets. For equal sides the intersection has
+size s_k^(4-j) (s_k-1)^j, with j=1 or 2 nonzero offsets. This
+also gives the formula for S2 by counting nested pairs.
+
+It follows that S2 H^2 >= sum_v H_v^2 -(12 T1+3 T2)H.
+Consequently H^2>=gamma H, proving (1); the calculation only uses
+bounded projections and works with continuous link spaces. For the
+limits above, S1/L^4->1/10, S2/L^4->1/60, T1/L^2->1/8 and
+T2/L^2->1/4 by the one-dimensional power sums. In fact the scaled
+threshold is strictly below 45/2 at every even L. With n=L/2 its
+exact value is 15n(18n^2+16n-1)/[2(2n+1)(3n^2+3n-1)].
+
+2. From the sum of link forms to the physical transfer
+
+Use the bounded Q-color proper coloring from
+ParityResamplingAtSquaredPhysicalScale.txt, with K spatial colors per
+parity. Within a color the projections p_e=I-h_e commute, and their
+product P_c is exactly the simultaneous conditional refresh. For a
+unit vector psi orthogonal to constants, successively apply all the
+p_e, grouping links by color, to get phi. Each successive projection
+loses squared norm equal to the squared norm of its correction d_i.
+Their sum is B=1-||phi||^2. Immediately after processing i, h_i
+annihilates the current vector. Later commuting projections cannot
+increase the norm of the residual h_i; a noncommuting step j can
+increase it by at most ||d_j||. Since the neighbor degree is d<=18,
+summing Cauchy--Schwarz gives <phi,H phi><=d^2 B. Orthogonality to
+constants is preserved throughout, so B>=gamma/(d^2+gamma).
+
+For the color stages write Delta_c=(I-P_c) psi_(c-1), so
+sum ||Delta_c||^2=B and sum Delta_c=psi-phi. Hence
+B<=2 Re <psi,psi-phi>
+ <=2 (sum_c ||(I-P_c)psi||^2)^(1/2) sqrt(B).
+The color Dirichlet form divided by Q thus has gap at least
+gamma/[4Q(d^2+gamma)]. These are the projection-product estimates
+usually called the detectability lemma and its converse; the argument
+also works on these infinite-dimensional finite-torus Hilbert spaces.
+
+First take the even temporal period to infinity at fixed spatial
+torus and cutoff. The color inequality passes to bounded cylinder
+functions: their conditional refresh depends only on the support and
+one neighboring layer, and the finite Wilson transfer has a simple
+Perron eigenvalue separated at this fixed regulator. The disjoint
+colors can, for example, be made periodic on aligned even tori.
+Then apply it to the long time sums of a physical centered transfer
+eigenmode, using density (or its bounded continuous finite-regulator
+representative). If E is its physical energy, the cited parity
+calculation gives
+
+   gamma/[4Q(d^2+gamma)] <= (K/Q)[1-sech(aE)] <= (K/2Q)(aE)^2.
+
+In particular E >= a^(-1) sqrt(gamma/[2K(d^2+gamma)]). This
+holds for all excited states on every sufficiently large aligned
+spatial torus at the given cutoff. No infinite-volume transfer
+diagonalization is part of the box hypothesis.
+
+For the physical conclusion the local inequality may also be
+restricted to each fiber's interior gauge-invariant functions,
+where gauge transformations are allowed only at sites with their
+entire incident star inside the updated box. Indeed each single-link
+conditional mean commutes with global lattice gauge transformations
+by Haar invariance and covariance of the staple. The color sweeps
+and each H_v therefore preserve physical functions. Their fiber
+restrictions are invariant under all such interior gauge transformations,
+which fix the exterior pins. Applying the operator proof on the global
+invariant sector gives the same physical implication. The elementary
+label certificate below is for the stronger all-function estimate.
+
+3. A finite test also for the SU(2) interior and pins
+
+At fixed b,L partition S^3 into finitely many positive-Haar cells
+with chord diameter <=u, choose a representative of each, and record
+their Haar masses. Round all interior and all incident exterior
+links to their representatives. Counting only the n_p action
+plaquettes touching an interior link, the log of the unnormalized
+density changes by at most alpha=4 b n_p u, by telescoping the
+product of unit quaternions on each plaquette. The pinned rounded
+model has a finite label measure with product Haar cell masses.
+Conditional on the labels, the positions within cells are independent
+uniform draws from the corresponding conditional Haar laws.
+
+Let delta_lab be a lower bound for the weighted single-link gap of
+this finite label model for all boundary label choices. The
+piecewise-constant model on the original Haar spaces has gap at
+least min(delta_lab,min w). To see this, represent the position
+within each cell by an independent uniform [0,1] mark, using the
+nonatomic Haar law. Decompose in orthogonal mean-zero mark subsets.
+On the empty subset the generator is the discrete label generator.
+On any nonempty subset S the refresh of each e in S integrates
+the mark and contributes w_e times the identity. All other
+refreshes preserve the subset and contribute nonnegative forms.
+The continuous-versus-rounded comparison therefore gives
+
+           delta >= exp(-2 alpha) min(delta_lab,1/L).              (2)
+
+Indeed a conditional variance form is the least squared distance
+to a function independent of the updated coordinate, and total
+variance the least squared distance to a constant. Compare both
+integrals before dividing by the common normalizer, using the
+uniform upper and lower density ratios. Thus a strict margin in
+this fixed-box sufficient test is accessible in principle by finite
+label computations, including finitely many rounded boundary pins.
+Equation (2) is not a feasible complexity bound and no weak-coupling
+certificate passing (1) is asserted.
+
+4. What the single-face estimate actually proves
+
+As a check on the threshold, for every pin configuration
+
+       [1-18 tanh(b)]/L <= delta_pinned <= 1/L.                    (3)
+
+For the upper bound take a function of a single boundary-root link:
+no other refresh changes it. For the lower bound first give every
+link weight one. On any neighboring pair, freeze everything else.
+Their conditional density is a product of two single-link weights
+times the exponential of their one common plaquette. Each link
+conditional on values of the other has likelihood ratio between
+its two conditional laws of dynamic range <=exp(4b), since only
+that plaquette changes. The total variation distance is <=tanh b:
+if the likelihood ratio lies in [l,u] and has mean one, its mean
+positive excess is at most (1-l)(u-1)/(u-l), maximized at
+l=exp(-2b), u=exp(2b) under u/l<=exp(4b). Both directions obey
+the same estimate, hence conditioning from the first link to the
+second and back contracts oscillation by <=tanh(b)^2. The two-step
+operator is compact positive self-adjoint, and its nonzero
+eigenfunctions have continuous bounded representatives. Its
+centered spectrum is bounded by tanh(b)^2, so the maximal
+correlation of the two individual link readings is <=tanh(b).
+
+On the centered pair space the conditional-mean projections p_i
+and p_j thus satisfy ||p_i+p_j||<=1+tanh(b): the Gram operator of
+the addition map from their ranges has identity diagonal and
+off-diagonal norm <=tanh(b). Equivalently h_i+h_j=2-p_i-p_j
+has gap >=1-tanh(b) above the constants in this pair fiber.
+Squaring gives {h_i,h_j}>=-tanh(b)(h_i+h_j). Nonneighbors commute.
+Summing in a box gives the gap >=1-18 tanh(b) for the unweighted
+sum (assuming the right side is positive). The weights are >=1/L,
+which proves (3). In particular for b<atanh(1/18), choosing a large
+enough even L passes (1) for every boundary. At b=0 the pinned
+gap is exactly 1/L; for example L=22 has
+L(12 T1+3 T2)/S1=7059/7268<1. This is a genuine strong-coupling
+check of the test, not a point on the asymptotically free trajectory.
+
+There is a Wilson obstruction to extending the *uniform pair*
+small-correlation argument to large b. Take two positive links
+in different directions with the same root in the interior. On
+the other five faces touching each, freely prescribe the five
+staples using the link opposite the selected link in each face.
+These ten opposite parallel links are distinct and none occurs
+in the other selected staples or in the shared face. Set all
+remaining spectator links to the identity. On each set of five
+choose unit quaternions with sum zero (equally spaced on a
+great circle suffice, reversing representatives as required).
+The joint conditional density is then proportional to
+exp(b Re(q d^(-1))). Its two single-link marginals are Haar and
+conditional expectation of the quaternion d given q is m(b)q,
+where m(b) is the mean first coordinate under the axial tilt.
+Thus the maximal correlation is >=m(b)->1. Small neighborhoods
+of the chosen exterior have positive Wilson measure and give
+arbitrarily close correlations by continuity. This invalidates
+a uniform small pair-influence bound in the regime of interest;
+it gives no obstruction to the weighted box itself passing (1).
+
+5. How much excess can a nontrivial physical source allow?
+
+The box threshold has an independent upper check on the true
+transfer. At the given regulator let G(t)=<f,exp(-t H_phys)f>
+for a centered Wilson source, choose 0<s0<s and T>0, and set
+
+  u=2 K a^2 G(s0)/[exp(1)(s-s0) T G(s+T)].
+
+When u<1 any uniform pinned box gap delta as above satisfies
+
+  delta <= (12 T1+3 T2)/S1 + (S2/S1) d^2 u/(1-u).                (4)
+
+If gamma<=0 this is immediate. Otherwise apply the global color
+lower bound from section 2 to the time sums of exp(-sH_phys/2)f.
+Their limiting color Rayleigh quotient is bounded above by
+(K/(2Q))a^2 G(s0)/[exp(1)(s-s0)T G(s+T)] by the neighboring-cut
+prediction inequality, eqs. (8)--(11) of
+TwoNeighborRegressionForActualWilsonColorRefresh.txt. Thus
+gamma/(d^2+gamma)<=u, which yields (4) by solving (1).
+
+For a source with nonzero calibrated physical heat at s+T and
+bounded heat at s0, the allowance above threshold is O(a^2).
+In particular for L->infinity with aL->0 a fixed *fractional*
+excess over the local threshold is impossible on such a sequence.
+It would make this source disappear in the continuum. This gives
+a reason to test a fixed nonzero physical side or resolve the
+much finer relative margin O((aL)^2) on smaller boxes. It does
+not exclude a strictly positive coefficient at order a^2.
+
+Background on translated-square criteria and on projection sweeps:
+Lemm and Xiang, https://arxiv.org/abs/2112.07756 ;
+Anshu, Arad and Vidick, https://arxiv.org/abs/1602.01210 .

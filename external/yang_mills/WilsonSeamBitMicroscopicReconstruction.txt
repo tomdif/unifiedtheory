@@ -1,0 +1,351 @@
+Reconstructing the four-replica Wilson seam bit from a nearby cut
+
+17 November 2026. Analytical argument for the original isotropic SU(2)
+Wilson lattice measure. Fix an accepted physical period P. Write N=P/a
+for its spatial side in fine links and n=N=2L for its base time period.
+Write c for the bit marked at the remote seam, E=(-1)^c, and
+v_j=E_law[(E_law[E | S_j])^2] in FourReplicaSeamBitsAndWilsonMassCriterion.
+For some fixed c_0,C>0, all sufficiently fine accepted meshes satisfy
+
+             1-v_(L-2) <= C exp(-c_0 N^3).                         (1)
+
+The constant and onset can be extremely unfavorable. The conclusion also
+holds with L-2 replaced by L-r, for each fixed integer r>=2, with new
+constants depending on r. The estimates below take r=2 and d=3. They do
+not estimate a cut at positive fixed physical distance from the seam.
+In particular they provide no bound for the continuum mass gap.
+
+1. The genuine seam geometry and a single spatial test
+
+Take forward time with the step 0 to 1 wired by t^b, t=(123), and the step
+L to L+1 wired by pi_c=t^(-c)g, g=(12)(34); rightmost maps act first.
+Before the latter seam mark A at time 1+j and after it mark B at time
+-j mod n. These are precisely the two observed slices of S_j. For j=L-2
+their forward separation across the remote seam is d=3. Select replica 1
+at A and replica 2 at B. These choices require no knowledge of b or c.
+
+Following the copies forward gives the monodromy h=t^b pi_c based at A.
+A cycle I of h occupies the labels pi_c(I) at B. Under either fixed pair
+of bits, unfolding the finite link integral gives an independent original
+isotropic periodic Wilson field on each such cycle, of time length |I|N.
+This is a relabeling of variables in the spacetime Wilson integral, with
+all spatial and temporal links kept, also across the seam. Integrating
+temporal transports gives the gauge-projected kernels used in the cut
+definition. The insertions below are invariant under all slice gauges,
+so their law on the cut equals the one from this unprojected integral.
+
+For c=0, pi_c(1)=2, and the marks are three steps apart on the same
+component for both b. For c=1, pi_c maps the labels (1,2,3,4) to
+(1,3,4,2). If b=0, the h-cycle of label 1 is {1} and its B label is 1.
+If b=1, h=g, the h-cycle of 1 is {1,2}, and its B labels are {1,3}.
+Thus the two wrong-wiring marks belong to different components for both
+b. This also eliminates any need to estimate long-distance mixing to
+analyze the wrong-wiring case. The two cases are respectively a product
+of covers of lengths N and 3N, or a product of two covers of length 2N.
+The four prior partition weights are Z_(2N)^2 on b=c and Z_N Z_(3N)
+on b!=c, so c has exactly uniform marginal under their normalized sum.
+
+At each of the spatial sites y used below take the forward spatial 12
+plaquettes p_h based at y+h e1, h=0,...,16. Move their holonomies to y
+by the straight spatial paths to the bases and write Q_h for the results.
+Use the gauge-invariant bounded test
+
+ W_y=product_(h=0)^16 Q_h^[(-1)^h binom(16,h)]  (in increasing h),
+ Phi_y=exp[-beta (1-Re W_y)/v],                       0<=Phi_y<=1. (2)
+
+Re denotes the scalar part of the unit quaternion. The positive constant
+v is given below. Use the identical test in each of the two slices and
+form D_y=(Phi_(y,A,1)-mu)(Phi_(y,B,2)-mu), mu=2^(-3/2).
+The complete decision statistic uses only the two original cut slices.
+
+2. The signal in an infinite Gaussian box limit
+
+In the linearization U_e=exp(i A_e.sigma/sqrt(beta)), the scaled
+plaquette price converges to |dA|^2/2. The scaled logarithm of W_y
+converges to the sixteenth spatial difference X=Delta_1^16(dA)_12(y).
+Transport paths do not alter the linear term. Let Pi be orthogonal
+projection in square-summable lattice two-cochains on Z^4 onto the
+closure of d of the compactly supported one-cochains. For the three
+independent Gaussian colors of covariance Pi, the component variance
+of X is v=k(0) and its covariance at separation d in time is k(d).
+Write D_i=2-2 cos(p_i), w=D_1+D_2+D_3, z=2/(2+w+sqrt(w(w+4))). Then
+
+ k(d)=int_[-pi,pi]^3 D_1^16 (D_1+D_2) z^d / sqrt(w(w+4))
+                                      dp/(2pi)^3,       d>=0.      (3)
+
+Indeed Pi has 12-diagonal Fourier multiplier (D_1+D_2)/sum_(i=1)^4 D_i
+from exterior multiplication by the lattice derivative. Differencing at
+both ends multiplies by D_1^16. The time Fourier coefficient of
+1/(2+w-2 cos p_4) is z^d/sqrt(w(w+4)) for w>0, by the geometric
+series. The integrand is positive on an open set. Thus 0<k(3)/v<1.
+
+In this Gaussian law the limiting single test is exp(-|X|^2/(2v))
+and its mean is mu. For marks in the same box at separation d the
+limiting mean of D_y is
+
+         Delta=(4-(k(d)/v)^2)^(-3/2)-1/8 > 0.                    (4)
+
+For independent boxes it is zero. This uses the ordinary two-vector
+Gaussian transform det(I+Cov/v)^(-1/2), with three independent
+pairs of colors. A mesh quadrature for d=3 gives Delta about 1.04e-7.
+Only its strict analytic positivity is used. This computation by itself
+controls neither the interacting lattice nor jointly many sites.
+
+3. Packing and pricing bad exteriors on the actual covers
+
+Fix 0<rho<Delta/100. Let D_m denote the construction's denominator at
+depth m. Choose the fixed cell width B=D_m and set R=floor(B/8).
+We will take m sufficiently large, then hold all these widths fixed
+as the actual depth q tends to infinity. The physical period P is a
+multiple of four. The recursions D_(q+1)=D_q block_q and N=P D_q imply
+N/B and hN/B are multiples of four at every q>=m and integer h>=1.
+D_m -> infinity, so we can let R grow along these values. This order
+of choices keeps B/R bounded even for arbitrarily large individual
+scale factors. The running inputs needed are beta->infinity and
+(log beta)/N=O(1). They follow, for example, from the granted
+beta/log(1/a) approaching a finite positive slope.
+
+Tile the three spatial axes by site cuts of spacing B. Take one y at
+the spatial center (either rounding) of each of their Q=(N/B)^3 cells.
+In the correct component take an axis-parallel cube of vertices of
+radius R about (y,A), containing both marks at t=A and t=A+d. In the
+wrong geometry take one cube of radius R centered at each marked time
+on its own component. Use R large compared with 16+d. Cubes in the
+same component have separated interiors and a positive gap. Each cube
+lies strictly inside one four-dimensional B-cell after translating the
+temporal tiling to center that time. Within each of the at most two
+families, the Q containing cells are distinct in ONE tiling of ONE
+component. There is no spatial-site or time multiplicity in this count.
+Torus cuts near coordinate origins can be translated across the origin.
+
+In each cube freeze all links tangential to its boundary faces, and all
+links outside the cube. The free links are exactly those of the cube
+that have at least one interior vertex. Every plaquette incident on a
+free link has all its vertices in that cube. Consequently, conditioned
+on this complement and the actual fixed bits, the free link integrals
+are independent across cubes, with the original plaquette action and
+fixed tangential boundary links. A statistic D_y in the wrong case
+uses two independent cubes. Different y use disjoint cubes in both
+cases. Conditioning on a favorable event involving their free links
+would invalidate this step, so we impose the following condition on
+the fixed boundary links alone.
+
+Call a boundary good if some gauge at its vertices brings every one of
+its tangential links within angular distance C R^2 K/sqrt(beta) of I,
+where K=A_rho R^2 and C is a fixed dimensional constant. This is a
+measurable condition by compactness of the boundary gauge group. A
+bad boundary forces at least one plaquette of its cube to have
+beta(1-Re U_p)>K^2. To see it, if every price is at most K^2/beta,
+all plaquette angles are <=pi K/sqrt(2 beta) by 1-cos(theta)>=
+2 theta^2/pi^2. Gauge all cube vertices using coordinate paths from
+one corner, in fixed axis order. Each link in this gauge represents
+the corresponding closed rooted path. Moving the extra step to its
+ordered position and canceling reversed pairs uses at most C R^2
+elementary commutations inside the cube (in fact O(R) suffices for
+these paths). Each multiplies the loop by a conjugated plaquette or
+its inverse. Bi-invariant triangle inequality gives the stated bound.
+Restriction of that cube gauge to the boundary witnesses goodness.
+The cube plaquette implication is used only to bound the probability
+of bad boundaries in the original measure.
+
+For clarity, the bound on that probability is recapitulated here.
+In a torus with time T=hN and W=N^3 T vertices let E_x be the sum of
+prices of all plaquettes strictly inside B-cell x. For any J of the
+cells of ONE tiling,
+
+   E_beta exp[(beta/2) sum_(x in J) E_x]
+              <= (Z_(beta/2)/Z_beta)^(|J| B^4/W)
+              <= exp(C_2 B^4 |J|).                               (5)
+
+The finite rectangular derivation is in
+RectangularWilsonCoversAndPerronSources.txt, lines 10-77. In each
+axis, split plaquettes on the cut slices in half, and integrate a
+B-slab between successive cut slices. Every marked pattern in that
+slab defines a symmetric Hilbert-Schmidt kernel because the interior
+price is invariant under reflection. Schatten Holder with the even
+number of slabs replicates patterns along that axis. Iterating the
+four axes gives the first inequality because the replicated all-cell
+price sum is at most the Wilson action. For the second, tree gauge
+leaves 3W+1 links and restricting each to an angular beta^(-1/2)
+cap gives a lower bound C^(-W) beta^[-3(3W+1)/2] for Z_beta. Dropping
+spatial costs and one closing bond from each spatial-link time chain
+bounds Z_(beta/2) from above by C^W beta^[-9(W-N^3)/2]. The per-site
+log ratio is at most a constant plus (9/(2T)+3/(2W))log beta. This
+is uniform on the fine tail and h=1,2,3. This rectangular argument
+is independent of the upstream equal-side chessboard formalization.
+
+For one family let J consist of its Q containing B-cells. If at least
+rho Q/2 of its boundaries fail, beta sum_J E_x >= rho Q K^2/2,
+so (5) bounds its probability by exp[(C_2 B^4-rho K^2/4)Q].
+Take A_rho uniformly large so this is at most e^(-Q), using the
+bounded ratio B/R. In a wrong pair, if more than rho Q sites fail
+in at least one constituent cube, a family has >=rho Q/2 failures.
+A union bound gives <=2e^(-Q) for either geometry. These estimates
+hold under each pair of bits and have no volume-dependent constants.
+
+4. Uniform finite-box weak-coupling limit for these boundary data
+
+Fix R first. On a good boundary use a witnessing gauge. Extend it to
+the interior, which leaves invariant all test values and the conditional
+integral after changing variables. Scaled boundary logarithms
+sqrt(beta) log U (in quaternion vector coordinates) then range in a
+compact set of radius C A_rho R^4 on each link once beta is large.
+For any convergent sequence of these scaled data with limit A_partial,
+the conditional limit of (2) is the stated bounded Gaussian test,
+with density on interior link coordinates proportional to
+
+                    exp[-||dA||_2^2/2]                            (6)
+
+and with tangential boundary one-form A_partial. One-color and
+one-face factors have the normalization of (2). Here are details of
+this finite-dimensional Laplace step, including the gauge degeneracy.
+
+Inside the cube choose a spanning forest attaching every interior
+vertex to a boundary vertex with a unique path, avoiding any tree
+joining distinct boundary vertices. Gauge those forest links to I,
+fixing the boundary gauges. Successive Haar changes along the trees
+integrate their gauge coordinates to one and leave Haar on the
+nonforest free links. For boundary I the only configuration of zero
+action in this chart is I on every link. Indeed zero plaquette price
+forces flat transport on the contractible cube, hence a vertex
+potential. Its potential is constant on the connected boundary graph,
+and the forest propagates that constant to every vertex. On the other
+hand the quadratic form ||dA||^2 on nonforest free link perturbations,
+with zero tangential boundary conditions, is strictly positive. Any
+closed perturbation integrates to vertex potentials by contractibility,
+constant on the boundary. The zero forest components propagate that
+constant. These two facts give respectively exclusion of remote minima
+and a positive quadratic Hessian in the chart.
+
+More explicitly, compactness gives action >=c_R outside a fixed small
+coordinate neighborhood at identity boundary, also >=c_R/2 there
+for all sufficiently small boundary perturbations. Within the chart
+the Hessian in the free coordinates x stays >=c'_R I. The linear
+coefficient at x=0 is O_R(||log U_partial||), so completion of the
+square gives action >= c''_R |x|^2-C_R||log U_partial||^2. Face terms
+contained in the boundary alone can be included in the action since
+they cancel in normalization. Haar Jacobians converge to constants
+under x=A/sqrt(beta), and Taylor expansion of each plaquette produces
+(6) pointwise. The lower quadratic estimate gives a Gaussian integrable
+bound on the rescaled integrand, uniformly on the compact scaled
+boundary set at fixed R. The region outside the chart is exponentially
+negligible compared with the finite-dimensional Gaussian normalization.
+The numerator with the bounded tests has the same limit procedure.
+Sequential compactness of scaled boundary data gives uniformity in the
+conditional expectations when compared with (6) evaluated at these
+same data. Constants here may depend arbitrarily on R. No limit with
+R increasing at the same rate as beta is used.
+
+The curvature in (6) has mean H=dA_min of the minimizing extension.
+Its covariance in each independent color is the orthogonal projection
+Pi_R onto d of the free one-form variations with zero tangential
+boundary data. The forest makes the coordinates nonsingular without
+changing this image, since gradients with zero boundary potential
+can be used to zero forest components. Extend free one-forms by zero
+off the cube. Their exterior derivatives already vanish on outside
+plaquettes. The resulting image spaces increase as centered boxes
+grow, and contain the derivative of each compactly supported one-form
+on all sufficiently large boxes. Therefore Pi_R converges strongly
+to Pi on every fixed test. In particular the two marked tests in a
+common box have limiting covariance as in (3), and a wrong-wiring
+pair has independent fluctuations. This is uniform over boundary data
+because the finite-box Gaussian covariance is deterministic.
+
+It remains to control the mean, since an arbitrary good boundary
+still has large allowed scaled link coordinates as R grows. Take
+the trial extension equal to zero on free links, giving
+
+    ||H||_2 <= C R^(3/2) max |A_partial| <= C_rho R^(11/2).       (7)
+
+Only O(R^3) plaquettes meet the boundary, and each has at most four
+contributing links. H is closed everywhere in the box and coclosed on
+interior edges by first variation of the full Dirichlet problem. For
+faces a bounded number of layers from the boundary the latter assertion
+is needed only when all neighboring edges are interior. Thus each
+face-orientation component is scalar lattice harmonic sufficiently
+deep inside the cube by the ordinary cochain Hodge Laplacian.
+
+Let T=I-Delta_latt/16 on scalar functions on Z^4, a lazy
+nearest-neighbor random walk. Take q=floor(R/8) and extend the
+component H by zero away from its given face sites. On the support
+of the sixteenth difference stencil at either marked time, the
+q-step mean value identity holds, since all sites traversed remain
+in its harmonic region for large R. For u=Delta_1^(16)* delta_y
+(the adjoint difference), Cauchy-Schwarz and Fourier transform give
+
+ |<H,u>| = |<H,T^q u>| <= ||H||_2 ||T^q u||_2
+          <= C_rho R^(11/2) q^(-16/2-1) <= C'_rho R^(-7/2).     (8)
+
+Indeed the squared Fourier integrand is D_1^16(1-sum D_i/16)^(2q).
+It is bounded by C |p|^32 exp(-c q |p|^2) on [-pi,pi]^4. Its
+integral is O(q^(-18)). This argument applies to every color at
+either marked time. Bound (8) suppresses boundary-induced harmonic
+fields in the detector. A non-differenced plaquette test would
+require a different estimate to justify this step.
+
+5. Original cut posterior and single-link influences
+
+Now fix B, hence R, sufficiently large along the admissible values
+that the Gaussian covariances and bounded tilted means of sections
+2 and 4 make the good conditional expectation of D_y at least
+7Delta/8 on correct pairs, and at most Delta/16 on wrong pairs.
+Existence follows from continuity of the finite-dimensional Gaussian
+transform in its mean and covariance, (8), and the strong projection
+limit. Take the running mesh fine enough that the uniform fixed-R
+Laplace errors relax these bounds to 3Delta/4 and Delta/8. In the
+wrong case use the product of the two bounded expectations after
+conditioning. With at most rho Q failing sites, |D_y|<=1 ensures
+the conditional mean of Q^(-1)sum_y D_y exceeds Delta/2 for c=0,
+and is below Delta/4 for c=1. The failures form a function of the
+conditioned complement. No conditioning on free plaquette prices
+has been used to manufacture independence.
+
+Choose c=0 if this statistic exceeds 3Delta/8 and c=1 otherwise.
+Conditional Hoeffding for the Q independent bounded D_y gives error
+<=exp(-c Delta^2 Q) on these typical complements. Adding their
+exceptional probability and summing the true posterior weights over
+bits yields error <=C exp(-c' Q) in the original annealed experiment.
+The decision rule is the same for all b,c. If m(S)=min{Pr(c=0|S),
+Pr(c=1|S)}, then E m(S) is the optimal error, no larger than the above.
+For f=E[(-1)^c|S], 1-f^2=4m(S)(1-m(S))<=4m(S). This proves (1) since
+Q=(N/B)^3 with fixed B.
+
+Equation (6) of FourReplicaSeamBitsAndWilsonMassCriterion.txt gives
+for the sum D_j of individual link deletion variances in its specified
+Brownian midpoint window (distinct from the local variables D_y)
+
+  0<=D_(L-2)<=10 beta^(3/2)e^(2beta)(v_(L-1)-v_(L-2))
+              <=C beta^(3/2)e^(2beta) exp(-c_0 N^3).              (9)
+
+Consequently D_(L-2)/(a beta^(3/2)e^(2beta) v_(L-2)) -> 0 at
+each fixed P. The all-layer sufficient lower inequality (7) in that
+note therefore fails for the actual Wilson seam bit. For any other
+fixed r>=2, use d=2r-1 in (3)-(4), choose the box anew and repeat.
+Even many fixed fine layers occupy vanishing physical thickness.
+The positive-fraction and accumulated-log criteria in that note
+remain unresolved. This argument is a microscopic obstruction to one
+sufficient estimate and does not give the decay rate of the two seams.
+
+Source and verification scope
+
+Upstream references below are relative to
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/
+at 55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+
+ * YM/Gauge/MatrixGroup.lean:112-117 and YM/Wilson/Law.lean:29,52-74
+   specify normalized price, gauge invariance, product Haar and density.
+ * YM/Lattice/Scale.lean:28-67,99-109 specifies the side, nested
+   divisors, multiple-of-four period and inverse denominator spacing.
+ * YM/RG/History.lean:79,229-240 specifies the reference slope,
+   running control and fine bare law in a selected history.
+ * RectangularWilsonCoversAndPerronSources.txt:10-77 derives (5) on
+   unequal sides. FourReplicaSeamBitsAndWilsonMassCriterion.txt,
+   sections 1-3, gives the annealed transfer and midpoint inequality.
+ * NeutralPlaquetteMicroscopicWardLimit.txt:120-142 works out the
+   underlying Maxwell multiplier. Only elementary Dirichlet lattice
+   Gaussian integrals enter sections 2 and 4 here.
+
+The permutation cycles, Fourier coefficient and Hessian calculation
+can be checked separately from the rectangle estimate and the fixed-box
+Laplace argument. The candidate theorem (1) and its application have
+been derived analytically here. They have no accompanying Lean proof.

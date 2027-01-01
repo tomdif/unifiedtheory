@@ -1,0 +1,175 @@
+Clipped plaquette readings and balanced Wilson replica bits
+19 November 2026
+
+1. A uniform positive error floor for a genuine Wilson observation
+
+Take the homogeneous stationary SU(2) Wilson law at a finite regulator.
+All constants below are uniform in the volume, the time separation and
+large bare coupling b on the aligned geometries of section 14 of
+LocalWilsonActionDefectsAndTheTransferEnergy.txt. Select a fixed number J
+of spatial plaquettes p_j in a retained guard. On each choose one edge
+e_j. No elementary spacetime plaquette meets two selected edges, and
+each p_j uses just its own selected edge. Each observation is a based
+SU(2) plaquette product; an inversion or change of the base vertex
+around that face preserves the estimates below. Fix D>0, independent
+of b. Retain the complete based holonomy if its class angle is at most
+D/sqrt(b), otherwise retain a single erasure symbol. Let X denote the
+whole array of these clipped readings. Let B be ANY record measurable
+without the selected fine edges, in particular a later full Wilson
+record disjoint in time. The result also applies to any gauge-invariant
+function of X, including the complete clipped real traces.
+
+There is kappa=kappa(J,D)>0 such that at all sufficiently large b
+
+             rho(X,B)^2 <= 1-kappa.                                 (1)
+
+Here rho is ordinary centered L^2 maximal correlation. Consequently, for
+any number K of independent replicas, and arbitrary balanced bits F and
+G of the K respective X records and K opposite B records, respectively,
+
+              Pr(F differs from G) >= (1-sqrt(1-kappa))/2.          (2)
+
+This includes all joint processing of the continuous unerased values
+in all K copies. It requires no restriction on the opposite reading
+apart from measurability above. The per-plaquette erasure probability
+is at most C/D^2. The constants in (1) can shrink as D or J grows.
+
+2. A conditional lower density on the whole observation
+
+Write E for every original link except the selected edges. Conditional
+on E these edges are independent because no plaquette meets two of
+them. Their one-edge densities are proportional to exp(b v dot u) on
+S^3, where v is the sum of the six unit staple directions and |v|<=6.
+For each target identify the selected edge isometrically with its based
+target holonomy, using left/right multiplication and inversion with
+the other links fixed. In these coordinates one of the six staple
+directions is e_0, the identity quaternion. The other directions are
+E-measurable. If all six face angles at a selected edge are <=L/(2 sqrt(b)),
+then all the staple directions are within L/sqrt(b) of e_0, by the
+triangle inequality using the actual selected edge value.
+
+The stationary one-face bound E b(1-Re U_p)<=C follows from the
+strict-cell exponential moment used in the cited section 14, applied
+first at finite period and then at stationary period limit. Equivalently
+take one mark and Jensen in its aligned finite-period exponential moment.
+Using theta^2<=pi^2(1-cos theta)/2 and a union bound over at most 6J
+faces, choose a fixed L=L(J) so that with probability >=3/4 all these
+original face angles satisfy the preceding upper bound. Consequently
+the E-measurable event G that all staple directions obey the resulting
+closeness bound also has probability >=3/4. This argument estimates
+G under its actual exterior law, including all endpoint weights.
+
+On G every v has |v|>=3 at large b and v/|v| is within L/sqrt(b) of e_0
+(the corresponding small geodesic cap is convex under normalized
+positive sums). For t>=1 the one-link integral of exp(t Re u) against
+probability Haar is comparable to exp(t)(1+t)^(-3/2). Indeed the
+radial element is (2/pi)sin^2(theta)dtheta, and 1-cos(theta) is
+comparable to theta^2 on [0,pi]; integrate near zero for the lower
+bound. This also gives the unrestricted density upper bound C b^(3/2)
+for 0<=t<=6b using the trivial small-t bound. On G the conditional
+density throughout theta<=(D+2)/sqrt(b) is at least c_(D,L) b^(3/2):
+the angular deviation from v/|v| is at most (D+2+L)/sqrt(b), and
+the concentration lies in [3b,6b]. Integration over the annulus with
+scaled radii [D+1,D+2] supplies a lower probability c'_(D,L)>0
+for the erasure outcome on G.
+
+Use reference measure b^(3/2) times Haar on the within-cap values,
+plus a mass-one erasure atom, independently in each coordinate.
+At EVERY E each clipped one-edge density relative to this reference
+is bounded above by a numerical constant (enlarge it to at least one).
+On G it is bounded below by c_(D,L)>0 including its atom. Taking
+products for the J edges and averaging the unrestricted upper bound
+gives, on G, the simultaneous measure inequality
+
+            Law(X | E) >= eta_(J,D) Law(X).                         (3)
+
+No bound on the likelihood of a macroscopically far point inside the
+erased tail is needed. Discarding only its internal information while
+keeping its indicator is what allows (3) to cover EVERY reading value.
+
+For every square-integrable complex f, minimize the conditional integral
+of |f-z|^2 over constants z. By (3),
+
+  E Var(f(X)|B) >= E Var(f(X)|E)
+                  >= Pr(G) eta_(J,D) Var(f(X)).
+
+This proves (1). On independent copies the centered norm of the
+conditional expectation tensor product equals the largest one-copy
+centered norm: decompose each component as constants plus centered
+L^2, with every nonconstant tensor summand containing a factor of
+norm <=sqrt(1-kappa). Apply this to balanced +/-1 variables to get
+(2). The erasure probability bound is the same one-face action
+estimate and the elementary angle inequality above.
+
+3. Consequence even for bits defined before clipping
+
+Let F be a centered unit-variance bit (taking values +/-1) of arbitrarily
+many independent full records and G such a bit of the opposite records.
+If d=Pr(F differs from G)<=1/2, and Q is conditional expectation onto
+just the indicated clipped local observations in those same copies, then
+
+ ||F-QF||_2 >= sin[(acos sqrt(1-kappa)-acos(1-2d))_+].              (4)
+
+For QF nonzero compare the three real unit vectors F, G, QF/||QF||.
+The last and G have inner product at most sqrt(1-kappa) by (1) and
+tensorization. The angle between F and the last is asin||F-QF||, by
+orthogonal projection; the angle between F and G is acos(1-2d).
+The triangle inequality for unit-sphere angles proves (4). The QF=0
+case is immediate. Thus a nearly perfectly predicted balanced bit
+must have a positive residual variance after projection onto this
+fixed clipped array, quantitatively even as its replica count grows.
+For a bit built solely from the full untruncated versions of those
+arrays the residual is zero conditionally when none was erased; hence
+its squared norm is at most the probability of any erasure.
+
+4. Exactly half-probability neutral tests
+
+In the full stationary two-record test with disjoint time intervals the
+conditional correlation between the records passes through their gauge
+invariants. Site gauge transformations on vertices of one interval
+can be chosen independently of the other. For any two real record
+tests their joint moment therefore equals that of their separately
+gauge-averaged functions, whose norms cannot increase. This permits
+real invariant functions when taking the supremum defining rho.
+
+For any pair of such centered, unit-variance functions f,g of correlation
+r, draw K independent pairs of independent replicas. At the left take
+the sign of sum_i [f(X_i)-f(X'_i)]; break ties by the sign of
+W(X_1)-W(X'_1), where W is the real trace of any retained plaquette.
+Use the analogous rule on the right with g. The single-trace marginal
+has no atoms: conditional on three of its links and the remaining
+exterior the fourth has a bounded Haar density at finite regulator,
+and a real-coordinate level set has Haar measure zero. Thus each
+bit is EXACTLY balanced by exchange of all primed and unprimed copies.
+The bivariate central limit theorem and the zero Gaussian probability
+of either coordinate axis show that disagreement tends to acos(r)/pi.
+This includes a singular limiting pair r=1. No approximation to the
+half-probability constraint or extra external randomization is needed.
+
+On a single infinite spatial Wilson law this replica implementation
+requires additional assumptions. In a translation-clustering phase,
+for any fixed finite K, bounded cylinder tests on the joint pair of
+time records can be sent far enough apart along packing-preserving
+translations to approximate their independent law. Pair clustering
+suffices by iteratively separating one finite cluster from a fixed
+finite union, testing finite products and approximating the tests by
+simple functions. For exact balance choose the SAME spatial packing
+on both intervals with a common lattice reflection preserving it, and
+a phase invariant under this reflection. First separate K packets,
+then use a far-away reflected image of the complete packet as the
+other group. The spatial reflection exchanges both groups exactly.
+Use f,g and their reflected copies in the two groups. Distinct tie
+plaquettes have zero tie probability by finite energy at fixed b.
+For discontinuous f,g their quantizations can be used first, testing
+only finitely many level events; in the subsequent central limit step
+the sign threshold is a Gaussian continuity set. In this construction
+the comparison occurs for remote translates of local tests and one
+takes a diagonal sequence. No uniform separation in b or K is supplied.
+The argument does not replace finite-volume continuum convergence or
+eliminate an invariant phase label in a nonclustering mixture.
+
+The actual error floor (2) controls a specified family of Wilson
+observations. The full halo can contain arbitrarily many jointly
+processed plaquettes, the interior of large-angle tails, and other
+gauge-invariant correlations. Bounds (1)-(4) do not control its full
+maximal correlation or prove a mass gap.

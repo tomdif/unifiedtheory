@@ -1,0 +1,428 @@
+Four long Wilson rectangles recover the neutral plaquette spectrum
+20 November 2026
+
+1. A strictly separated-time singlet measurement on the original Wilson law
+
+Use homogeneous isotropic SU(2) Wilson theory at coupling b>=1 on a
+finite spatial torus (sides at least four) in its stationary vacuum.
+The time circumference tends to infinity first. Fix a simple spatial
+cycle C of length m, for example the four sides of one elementary
+plaquette. Orient its edges cyclically; either traversal of a given
+edge gives the same real rectangular trace. Write X,Y for cuts n
+ticks apart, H_x for the temporal transporter at vertex x, and
+W_e=X_e H_head Y_e^{-1} H_tail^{-1}. Let chi(U)=Tr_fund U=2 Re U.
+Each elementary measurement is the real trace of a thin, genuine
+Wilson rectangle. There is no conditioning and no auxiliary gauge field.
+
+  L_A(n) = E product_(e in A) [2 chi(W_e)],       A subset of C,
+  p(X) = chi(U_C(X)),    c_p=E p,    f=p-c_p,
+  G_f(n)=<f,P^n f>_pi.
+
+There exists a positive measure nu_C on [0,rho_b], with
+rho_b<=exp[-c/(1+b)]<1 independent of volume, such that for all n>=0
+
+  L_C(n) - c_p^2 = G_f(n) + integral lambda^n dnu_C(lambda).       (1)
+
+The total mass of nu_C is at most 4^m. Every nonempty proper subset
+A of the cycle has L_A(n)=integral lambda^n dnu_A with a positive
+measure on that same short-lived band and total mass 4^|A|.
+Consequently the entire spectral measure of (1) at lambda>rho_b,
+including the weight of every spectral atom of the chosen source,
+is exactly the vacuum-subtracted neutral loop's spectral measure.
+No exchange of continuum, spatial-volume or late-time limits enters (1).
+No physical mass threshold is assumed.
+
+2. Why the last edge makes a difference
+
+In temporal gauge the raw cut transfer is K=w C_b w, with positive
+magnetic half weight w and product kinetic convolution C_b. Normalize
+its Perron value to one and write h for its positive normalized vacuum.
+K commutes with independent gauge rotations at spatial vertices;
+the neutral part, after conjugating with h, is P on L2(pi), pi=h^2 dx.
+The stationary open-time path integral of the closed rectangles is
+obtained using K with X,Y in a common temporal gauge, hence the
+rectangles become X_e Y_e^{-1}. This also follows by integrating
+all open temporal transports as Haar changes of variables; the
+stationary boundary vectors h are invariant. At n=0 take identity
+rectangles. Oriented inverse edges are equivalent by unitarity and
+reality of the SU(2) fundamental character.
+
+Let S_A be the finite-dimensional tensor product over e in A of the
+four fundamental matrix-coefficient functions on one cut link, with
+Haar inner product. The four functions sqrt(2) U_ab form an
+orthonormal basis on one SU(2) link. Thus for any orthonormal basis
+(phi_j) of S_A,
+
+   sum_j phi_j(X) conj(phi_j(Y)) = product_(e in A) 2 chi(X_e Y_e^{-1}),
+   L_A(n) = sum_j <h phi_j,K^n h phi_j>_Haar.                     (2)
+
+The trace kernel is real; the stationary symmetric transfer gives
+the same formula with the two conjugations interchanged. In particular
+L_A has a positive spectral measure although products of rectangle
+traces can be negative on individual gauge configurations.
+
+Average a tensor in S_A over the independent gauge rotations of all
+vertices. If A is a nonempty forest, a leaf meets just one fundamental
+leg, whose Haar mean is zero. Hence there is no neutral subspace. On
+a simple oriented cycle, each vertex has precisely one incoming and
+one outgoing leg. The invariant contraction at each vertex is unique,
+by irreducibility of the fundamental representation. Tracing these
+contractions around the cycle gives p, of Haar norm one since the
+cycle holonomy is Haar under product link Haar. Thus the neutral
+part of S_C is exactly span{p}. Choose the basis in (2) to separate
+this vector and its orthogonal complement. Multiplication by invariant
+h commutes with gauge projection, so none of the other basis vectors
+acquires a neutral component in the true vacuum. The p term yields
+c_p^2+G_f(n). The sum of all masses before subtraction is 4^|A| by
+the diagonal kernel in (2), independent of the Wilson vacuum.
+
+For clarity the uniform charged bound used here follows already from
+one conditional link. In a nontrivial vertex-gauge type carried by
+S_A there is a vertex with spin one-half or one. Conditional on
+both spatial cuts and on all other temporal links at one tick, the
+temporal link at that vertex has density proportional to exp(t Re(vq))
+with t<=6b. Its mean representation has norm I_(l+1)(t)/I_1(t),
+l=1 or 2, by Schur and the SU(2) character integral. The norm is
+<=rho_b<=exp[-c/(1+b)]: the fundamental ratio is <1 for finite tilt,
+equals 1-3/(2t)+O(t^-2) at large t, and the spin-one ratio has
+strictly larger leading deficit. Multiplication by all other unitary
+matrices preserves the bound. In the gauge-type representation of
+the transfer this dominates its matrix kernel by rho_b times the
+positive *neutral* scalar kernel (spatial half weights included).
+The norm follows by Cauchy-Schwarz or pointwise kernel domination
+after Perron normalization. Equivalently insert the vertex-gauge
+projector for that type in the raw K matrix element, estimating the
+group integral before integrating the cuts. This is the charged
+estimate of OriginalWilsonTemporalHolonomyAndChargedThreshold.txt,
+section 3. The unmarked K is positive by its product kinetic character
+multipliers and the magnetic sandwich. Thus the entire nonneutral
+measure in (2) is supported on [0,rho_b], proving (1).
+
+3. What the four measurements can and cannot imply about physical time
+
+For an elementary plaquette take the ordinary fourth joint cumulant
+of the four HALF-traces Re W_e. All products entering its subtraction
+involve only proper subsets. The bounds in (1)-(2) give
+
+ cum_4(Re W_1,...,Re W_4)
+     = [c_p^2 + G_f(n)]/256 + O(rho_b^n).                          (3)
+
+The absolute constant is uniform in volume and b; m=4 is fixed.
+On the weak trajectory b comparable to log(1/a), at n=floor(tau/a),
+tau>0, the last error is smaller than every power of a. The true
+single-plaquette moment E[(b(1-Re U_p))^2]<=C holds for the stationary
+rectangular tori by NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt,
+appendix (5)-(6). It gives
+c_p=2+O(1/b) and 0<=G_f(n)<=Var p=O(b^-2). Hence the fourth cumulant
+tends to 1/64 even though every one-, two-, and three-edge moment
+tends to zero. The leading number is a vacuum contribution. Inferring
+a small connected neutral heat from small proper rectangular moments
+would miss the first gauge-invariant spatial cycle.
+
+A single weakly normalized physical calibration suffices to compare
+arbitrarily late heat ratios when only absolute errors are available.
+Write H(n)=L_C(n)-c_p^2. For any integer d0>=1 with G_f(d0)>0 put
+u=G_f(d0)/G_f(0), q=u^(1/d0). Assume q>rho_b (this is an independent
+nontriviality input, unnecessary for the exact identity). For k>=d0
+Jensen on the positive normalized spectral measure gives
+G_f(k)>=G_f(0) q^k. For k<d0 use monotonicity and G_f(k)>=G_f(0)u.
+Thus at any lag k and step d, with positive denominator,
+
+   0 <= [H(k+d)-G_f(k+d)]/G_f(k)
+                     <= 4^m rho_b^d / [G_f(0) u].                  (4)
+
+If d0 and d are fixed positive physical durations in lattice ticks
+and G_f(d0) is bounded below by a power of a, then q>rho_b on the fine
+tail and (4) vanishes uniformly in every preparation k, even when
+G_f(k) tends to zero. This compares the measured cycle with the
+original relative heat at late preparation. The calibration condition
+expresses only a surviving finite-time signal. It is not a gap.
+
+4. A positive observable covering an entire local singlet algebra
+
+On any finite connected spatial edge graph S, use on each rectangle
+the normalized positive SU(2) heat kernel at an auxiliary time t>0,
+k_t(g)=sum_(l>=0)(l+1)e^[-t l(l+2)] chi_l(g), where chi_l is spin l/2.
+Put Z_(S,t)(n)=E product_e k_t(W_e). These are nonnegative path
+observables. In the raw stationary gauge use the product heat kernel
+expansion, the direct sum of the spaces in (2) with all link spins.
+In each tuple of spins choose a Haar-orthonormal basis adapted to the
+vertex-gauge-invariant tensors. The exact formula is
+
+  Z_(S,t)(n)=sum_phi exp[-t D(phi)] <h phi,K^n h phi>,
+  D(phi)=sum_(e in S) l_e(l_e+2).                                 (5)
+
+All spectral weights are positive, with total k_t(1)^|S|. The diagonal
+kernel proves summability, and at fixed finite regulator K^n tends to
+its rank-one Perron projector. Subtracting Z_(S,t)(infinity) removes
+only the squared stationary means, term by term.
+
+For ANY gauge-invariant polynomial F supported on S, expand F in the
+neutral orthonormal basis F=sum c_phi phi, and let F_c=F-E_pi F.
+Applying Hilbert-space Cauchy-Schwarz after P^(n/2) gives
+
+   <F_c,P^n F_c> <= (sum_phi exp[tD(phi)] |c_phi|^2)
+                              [Z_(S,t)(n)-Z_(S,t)(infinity)].       (6)
+
+The factor depends only on the polynomial on product Haar and on t.
+It is independent of b, the rest of the spatial volume, and n. Thus
+a uniform decay theorem for this single positive pin observable
+controls all local polynomials on S, including color-contracted shear.
+For a fixed finite S and t, charged contributions are exponentially
+small at physical separation; the charged threshold for arbitrary spin
+uses the same uniform Bessel bound as the cited original transfer note.
+For the whole finite spatial lattice (5) sees every neutral eigenstate:
+multiplication by h is invertible at fixed regulator and the local
+polynomials are dense in the invariant sector. We obtain no uniform
+observability constant when S or the polynomial changes with the mesh.
+
+On a forest the only gauge-invariant functions are constants, so all
+heat other than the vacuum in (5) is charged. After closing one cycle,
+the neutral part of the graph supports every class function of its
+holonomy. For a single simple cycle of length m the neutral terms in (5)
+are precisely exp[-t m l(l+2)] times the autoheats of chi_l(U_C).
+These positive weights cannot be discarded when taking an upper bound.
+The remaining analytic problem is decay of the pin observable after
+its vacuum value has been subtracted, uniformly at late physical times.
+Equation (3) explicitly rules out obtaining that decay solely from
+smallness of the proper subsets of the first cycle.
+
+5. Two temporal lines suffice for the finite-slab shear detector
+
+The simple-cycle result has an extension to the actual compact stress
+probe, which includes spatial and temporal plaquette traces. Let F be
+any finite real linear combination of based Wilson traces in a past
+cap of finite time thickness, centered in the stationary measure.
+Local traces at different sites may be based at a single vertex s
+on the end cut by adjoining a path and its reverse inside the cap.
+Write F=Tr L with L=sum c_gamma U_gamma at s, including a multiple of
+the identity for centering. Fix a second vertex t on the same end cut
+and a fixed spatial connector B from s to t. Put A=L B. At the far
+wall take the reflected cap, so the following traces join the earlier
+paths to the reverses of the reflected later paths:
+
+ M_F(n)=4 E{Tr[A_- H_t A_+^* H_s^{-1}]
+                    conj(Tr[B_- H_t B_+^* H_s^{-1}])}.             (7)
+
+Conjugation has no effect on the second fundamental SU(2) trace.
+Expanding A at each end makes this an explicit signed sum of products
+of two closed Wilson traces. Both use the original gauge field and
+the same two temporal lines. It requires no unknown endpoint
+wavefunction to specify the observable. Its vacuum contribution
+from the neutral part is zero because F is centered. Let psi_F be
+the ordinary reconstructed cap vector whose stationary heat is
+G_F(n)=<psi_F,P^n psi_F>. Then
+
+ M_F(n)=G_F(n)+integral_[0,rho_b] lambda^n dnu_F(lambda),
+                  nu_F>=0,  nu_F([0,1])<=16 (sum |c_gamma|)^2.     (8)
+
+Proof. Consider at the wall the matrix Y=2 A tensor conj(B), in the
+Hilbert-Schmidt norm on maps between the two color fibers V tensor
+conj(V), V=C^2. Fix temporal gauge on an open interval containing
+both caps. The stationary Markov property gives (7) as the positive
+raw K^n heat of the matrix-valued conditional cap vector (its entries
+are multiplied by the Perron vacuum in Haar coordinates). Reflection
+at the upper wall takes the Hilbert adjoint of the cap. Conditional
+expectation is a contraction and ||Y||_HS<=4 sum |c_gamma|. Gauge
+covariance at s,t survives taking the conditional expectation because
+the raw chain is equivariant. Each V tensor conj(V) at s,t decomposes
+as spin zero plus spin one. With Omega=sum_i e_i tensor conj(e_i)/sqrt(2),
+the scalar-scalar component of Y has coefficient
+   <Omega,Y Omega>=Tr(A B^*)=F.
+Consequently its conditional cap vector is exactly psi_F. Every other
+component has a nontrivial spin at one of s,t and has transfer norm
+<=rho_b by section 2. These sectors are orthogonal even when the two
+vertices are adjacent. Positivity of K completes (8). This argument
+also works at n=0, gluing independent past and future caps at their
+common cut. For a time-even one-tick stress the separated lag n here
+counts the empty ticks *between* the caps.
+
+In particular (8) gives equality of the entire finite-regulator spectral
+measure below E_ch=-log(rho_b)/a for the marked observable and the
+original compact shear, including any moving scalar admixture already
+present in the finite-mesh shear. In a continuum limit with polynomial
+coefficient cost and nonzero, consistently normalized shear heat, the
+two measurements agree at every fixed positive physical separation.
+The estimate never asserts rotation-channel purity for the continuum
+source; that is a separate requirement of any shear-to-gap theorem.
+An upper bound M_F(n)<=C_F exp(-ma n) would directly bound the
+desired heat by positivity in (8). Decaying each trace in (7)
+individually is insufficient: the shared lines carry the exact
+one-dimensional scalar-scalar component F at each end.
+
+6. A tree constraint and the extra cycle constraint
+
+There is also a direct conditional explanation on the elementary
+cycle. For fixed open-time spatial history, the joint density of the
+m temporal holonomies at the cycle vertices relative to product Haar
+lies in [(1-epsilon_n)^m,(1+epsilon_n)^m] when epsilon_n<1, with
+epsilon_n<=C exp[-c n/(1+b)] for n>=C(1+b). At a single vertex
+condition on all links except its temporal run. Its n links are
+independent, even with adjacent columns fixed. Their Fourier
+multipliers in spin l/2 have norm at most exp[-c l/(1+b)]. Summing
+the character inversion bound sum_(l>=1)(l+1)^2 exp[-c n l/(1+b)]
+gives epsilon_n. Conditioning on less information preserves the
+single-column density bounds. The chain rule for the m products
+gives the stated joint density without assuming adjacent columns
+independent. See OriginalWilsonTemporalHolonomyAndChargedThreshold.txt
+for the underlying uniform-in-spin estimate.
+
+Delete one edge from C to get a tree. Given its two endpoint spatial
+configurations, change variables from the m vertex holonomies to the
+root holonomy H and the m-1 tree rectangles W_e. This is triangular
+and product Haar preserving. The true joint density stays within the
+same bounds. Thus pinning every tree rectangle to identity alters
+the spatial-history law by density ratios between (1-epsilon_n)^m/
+(1+epsilon_n)^m and its reciprocal, even for arbitrarily small
+pin neighborhoods. Exact pins use the continuous finite-volume
+disintegration in these coordinates.
+
+At the exact tree pins the scalar part of the final chord rectangle is
+the scalar part of g H h^{-1} H^{-1}, up to cyclic choice of base,
+where g,h are the spatial cycle holonomies at the two walls. Under
+the Haar comparison for H this is
+  cos(theta) cos(eta) + sin(theta) sin(eta) U,
+with U uniform on [-1,1] for class angles theta,eta. The remaining true
+conditional density differs by at most the preceding multiplicative
+factors. Pinning the last rectangle to class angle <=r requires
+|theta-eta|<=r exactly. In particular at large b, choosing r=b^(-1/4),
+it lies in this small class-angle cap with probability tending to
+one on the tree-pinned law: theta+eta<=r suffices, and the uniform
+one-plaquette angle moments apply at both walls to the elementary
+cycle. Meanwhile the Haar measure of this cap is O(r^3).
+The cycle-closing rectangle is therefore far from an independent Haar
+sample even though the tree-only restrictions change the endpoint law
+by a vanishing amount at fixed physical separation. This identifies
+the specific obstruction to a boundary randomization proof for (1).
+
+7. Testing an autonomous scalar evolution on the homogeneous action
+
+Can one iterate a transition kernel for just the recovered elementary
+plaquette? There is a strict obstruction even on the original isotropic
+finite regulator. Take a cubic spatial torus with side N>=5, a face p
+and a neighboring face q sharing exactly one link. Write R for the
+simple six-link outer boundary, F=chi(U_p), Z=chi(U_R). The scalar
+coefficient below uses product Haar on the WHOLE spatial cut, denoted
+by dx. At each fixed integer d>=1, as isotropic b decreases to zero,
+
+    integral Z (P_b^d F) dx
+                  = (b/4)^(4d+3) + O_(N,d)(b^(4d+4)).             (9)
+
+This strong-coupling expansion has a consequence at arbitrarily large
+b by analyticity. At fixed N, outside a countable set of b>0, the
+conditional mean P_b^d F is not measurable in even the complete four
+links of p, at EVERY integer d>=1. The exceptional set for each fixed
+d is discrete in (0,infinity). This result asserts strict failure of
+closure; it gives no bound on its size as b tends to infinity.
+
+Here are the details. Put D=sum_faces Re U_q, w=exp(bD/2), and let
+C_b be the product normalized kinetic convolution. The Perron function
+h of w C_b w can be scaled so l=w h has Haar integral one. The ground-
+state transformed Markov operator is
+                   P_b u=C_b(l u)/(C_b l).
+At b=0 the raw transfer is the rank-one projection on constants.
+Near zero h is analytic as a continuous function: the kernel is
+analytic on continuous cut functions and the isolated simple Perron
+eigenvalue admits a Riesz projection. This applies near every real
+positive b as well (strictly positive continuous kernel and compact
+cut). The order-one correction at zero to h is D/2 modulo constants.
+Indeed the derivative of the normalized convolution annihilates 1,
+and the constant vacuum has zero first-order normalization from
+the centered D. Consequently l=1+bD+O_N(b^2) in supremum norm.
+
+Let r=I_2(b)/I_1(b)=b/4+O(b^3), and Q_0 subtract the product-Haar
+mean. On centered gauge-invariant continuous functions define
+A_b=Q_0 P_b. The kinetic convolution acts by r^4 on the entire
+subspace of total link degree four; the only invariant spin networks
+of this degree are elementary fundamental plaquette characters.
+Indeed the graph of nontrivial legs cannot have a degree-one vertex.
+Every nonempty such graph has at least four edges, and its length-four
+cycles are elementary faces at N>=5. Let Pi_4 denote this Haar
+projection. Then in operator norm from centered invariant bounded
+functions to bounded functions,
+
+                A_b/r^4 = Pi_4 + O_N(b).                           (10)
+
+For the estimate, on the centered invariant sector C_b has leading
+term r^4 Pi_4 and the remaining sup-norm operator is O_N(b^5).
+For example the single-link central Fourier expansion has coefficient
+(l+1) I_(l+1)(b)/I_1(b) in spin l/2. At fixed volume the sup-norm
+sum of absolute kernel tails of total degree >=5 is O_N(b^5), by
+the convergent Bessel series and |chi_l|<=l+1. All lower degrees
+other than zero and four integrate to zero on invariant inputs.
+This proves C_b l=1+O_N(b^5). For an input u remove c_u=integral l u
+before taking the quotient: l(u-c_u) is centered in Haar, so its
+image under C_b is O_N(b^4)||u||_infty. Division by C_b l changes
+that image by O_N(b^9)||u||_infty. For centered u, l(u-c_u) differs
+from u by O_N(b)||u||_infty, proving (10).
+
+The six-link character Z is a kinetic eigenvector of eigenvalue r^6.
+It is orthogonal to constants, to F and to D in Haar. Hence uniformly
+for Haar-centered invariant u of bounded supremum norm,
+
+ integral Z A_b u dx = r^6 [integral Z u dx
+                + b integral Z D u dx + O_N(b^2)||u||_infty].      (11)
+
+The denominator error O_N(b^9)||u|| from above is smaller than the
+claimed remainder. The c_u correction also fits since c_u=O_N(b)||u||
+and integral Z l=O_N(b^2). Now integral Z D F=1/4. Only q can
+contribute by the link-center parities. Its coefficient in D is 1/2
+and integration over the common fundamental link gives Z/2 by Schur
+orthogonality. Finally integral Z^2=1.
+
+Put u_j=A_b^j F/r^(4j) for fixed j. By (10), u_j=F+O_(N,j)(b)
+because Pi_4 F=F. By (11), integral Z u_j=O_(N,j)(b^2) for j>=1,
+and the integral is zero for j=0. Apply (11) to u_(d-1), to obtain
+r^(4d+2)[b/4+O_(N,d)(b^2)] for the left side of (9).
+Haar centering between steps does not change the Z coefficient
+since P_b preserves constants. This establishes (9).
+
+The left side of (9) is real analytic in b>0 by the same Perron
+argument and positivity of the continuous h. It is therefore nonzero
+except at isolated b for each fixed d. Under product Haar, Z is
+orthogonal to every function of the four links of p by integrating a
+fresh link of R. Product Haar and the true cut measure pi_b=h^2 dx
+have the same null sets at fixed regulator (here h is unit normalized).
+Thus a nonzero coefficient in (9) proves the asserted nonmeasurability.
+
+For the conditional projection Q in the stationary cut law onto just
+the plaquette trace, the error in iterating the observed one-step
+transition is exactly
+
+  <F,[P_b^(2d)-(Q P_b^d Q)^2]F>_pi = ||(1-Q)P_b^d F||_pi^2.      (12)
+
+It is strictly positive wherever the coefficient in (9) is nonzero,
+also for the centered F. More quantitatively it is at least the
+square of (9)'s left side divided by integral Z^2/h^2 dx, by testing
+against Z/h^2, which is orthogonal to all plaquette functions in pi.
+The denominator tends to one at strong coupling. Thus the autonomous
+scalar transition obtained by looking only at two consecutive observed
+walls underestimates even the two-step return. Integrating the other
+spatial loops out introduces memory. Equations (1) and (8) recover
+the actual heat; a physical-time upper bound still has to account for
+this memory or control it quantitatively on the weak-coupling trajectory.
+
+There is a quantitative distinction on the WEAK matched trajectory
+as well. For the trace-only conditional projection Q, the one-trace
+estimate of PhysicalHeatLossForTwoPlaquettesAndTheirRelativeColorAngle.txt
+gives ||P_b u||^2 <= (1-alpha_b)||u||^2 for all mean-zero u in ran Q,
+where alpha_b=c b^(-12) exp(-kappa b), kappa<1.182. Hence the
+one-tick stationary scalar regression iterated n times obeys
+
+  0 <= <f,(Q P_b Q)^n f>/||f||^2 <= exp(-n alpha_b/2).            (13)
+
+This uniform contraction itself is too FAST to represent the physical
+plaquette heat. When b/log(1/a) -> 11/(3 pi^2) and n=floor(tau/a),
+tau>0, its upper bound is smaller than every power of a. If the true
+normalized G_f(n)/G_f(0) at that tau is bounded below by any fixed
+power of a, the ratio of (13)'s prediction to the true value tends to
+zero. Thus (1) exposes the correct physical signal but simply iterating
+its observable scalar transition loses the whole surviving signal at that
+physical calibration. We have not established that physical calibration
+for the elementary plaquette. Even if it holds, it is an input at just
+one time and supplies no late-time mass threshold.
+
+The finite quaternion color coefficient in (8) is checked in
+WilsonRectangleColorContraction.lean. The transfer and analyticity
+arguments here are analytic. Neither the charged bound nor (13) bounds
+the surviving neutral heat from above at late physical time.

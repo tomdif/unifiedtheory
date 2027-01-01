@@ -1,0 +1,19 @@
+import UnifiedTheory.Audit.WilsonSpatialEntropyBounds
+
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.circle_correction
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.directional_score
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.ratio_below_one
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.subtract_floor
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.geometric_excess
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.gaussian_ratio
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.gaussian_slack
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.log_ratio_second_moment
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.entropy_tail
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.chain_budget
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.two_sided_cost
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.reverse_cost_sum
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.cap_bound
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.replacement_cost
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.product_upper
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.product_lower
+#print axioms UnifiedTheory.Audit.WilsonSpatialEntropyBounds.total_correlation_cost

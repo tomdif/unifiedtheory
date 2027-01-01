@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonPolynomialWindowBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPolynomialWindowBounds.chart_powers
+#print axioms UnifiedTheory.Audit.WilsonPolynomialWindowBounds.chart_advance
+#print axioms UnifiedTheory.Audit.WilsonPolynomialWindowBounds.terminal_loss
+#print axioms UnifiedTheory.Audit.WilsonPolynomialWindowBounds.propagation
+#print axioms UnifiedTheory.Audit.WilsonPolynomialWindowBounds.product_precision
+#print axioms UnifiedTheory.Audit.WilsonPolynomialWindowBounds.product_length
+#print axioms UnifiedTheory.Audit.WilsonPolynomialWindowBounds.scalar_atom
+#print axioms UnifiedTheory.Audit.WilsonPolynomialWindowBounds.laplace_two_times
+#print axioms UnifiedTheory.Audit.WilsonPolynomialWindowBounds.marginal_normalization
+#print axioms UnifiedTheory.Audit.WilsonPolynomialWindowBounds.tail_tightness

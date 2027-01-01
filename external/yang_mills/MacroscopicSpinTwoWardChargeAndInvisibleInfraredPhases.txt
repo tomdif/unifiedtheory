@@ -1,0 +1,186 @@
+Macroscopic translation response and the compact spin-two spectral weight
+19 November 2026
+
+In a reconstructed four-dimensional relativistic phase, a translation response
+of power-law size between two separated bounded probes at arbitrarily large
+physical scales forces power-law shear weight at arbitrarily small energies.
+The spin-zero stress spectrum may be arbitrary. This gives a test accessible
+through ordinary local observables. Existence of suitable probes in a putative
+gapless pure Wilson phase is an additional hypothesis.
+
+1. A partial Hamiltonian built entirely from the spin-two descendant
+
+Use Minkowski metric (+---), the local translation Ward law, microcausality,
+and the tempered positive stress spectral decomposition in the companion note
+FromAZeroMomentumWilsonShearToTheFullPhysicalGap.txt. Write beta(dM^2) for
+the timelike spin-two rest measure, with the convention that the traceless
+rest projector has unit eigenvalue. Define
+
+ S_mu,nu = Box T_mu,nu - (eta_mu,nu Box - partial_mu partial_nu)Theta/3.
+
+Its vacuum matrix elements annihilate the scalar, null and vacuum stress
+contributions. Let h be a real smooth time test supported in (-1/8,1/8)
+with integral one. Let chi be a real smooth spatial cutoff equal to one on
+|x|<=2 and zero on |x|>=3. For R>=1 in fixed physical units, set
+
+ h_R(t)=h(t/R)/R,        w_R(x)=|x|^2 chi(x/R),
+ D_R=-(R/4) int h_R(t) w_R(x) S_00(t,x) dt dx.                       (1)
+
+Use field words and their common invariant domain for the following identities,
+or bounded local observables for which the Ward implementation and indicated
+products hold as forms. Take A in |x|<R/2, |t|<R/8 and B spacelike separated
+from the entire support of (1), for instance |x-5R e1|<R/4, |t|<R/8.
+Then [D_R,A]=R[H,A]. In fact separated conservation gives
+
+ int w_R S_00 = int (partial_i partial_j w_R) T_ij
+                - int (Delta w_R) T_00 + int (Delta w_R) Theta/3.
+
+In the bulk the integrand is 2 sum_i T_ii - 6 T_00 + 2 Theta = -4 T_00.
+After extracting -4 chi(x/R) T_00, all errors are supported in the annulus
+2R<=|x|<=3R, spacelike to A throughout the time smearing. The usual partial
+charge with time test h_R and spatial plateau chi implements [H,A] there.
+Commuting D_R past B now gives, in the vacuum state omega,
+
+ |R omega([H,A] B)| <= ||D_R Omega|| (||(AB)* Omega|| + ||AB Omega||).   (2)
+
+For contractions the factor in parentheses is at most two. For unbounded
+words the two indicated product norms are retained. A finite time-displacement
+version follows by integrating the derivative so long as the translated A
+stays in the indicated inner region, with a factor (displacement)/R.
+
+2. A lower shear weight from a response between localized probes
+
+At timelike four-momentum (E,p), S_00 tests -M^2 T_00 on the spin-two rest
+space. Under the rotation-free boost the two indices of T_00 contract with
+p_i p_j/M^2. The squared Frobenius norm of their traceless projection, after
+the factor M^2, is (2/3)|p|^4. Thus, up to a fixed momentum convention,
+
+ ||D_R Omega||^2 = c R^12 int beta(dM^2) int d^3p/(2E) |p|^4
+                         |hat h(RE) hat w_1(Rp)|^2
+                 <= C_l R^6 int (1+RM)^(-l) beta(dM^2)                 (3)
+
+for each l>0. To check powers, put k=Rp, v=RM and RE=sqrt(|k|^2+v^2).
+The measures and |p|^4 give R^(-6). Use RE>=v in the rapid decay of hat h
+and RE>=|k| to bound the remaining integrable k factor with hat w_1.
+
+Let F(e) be the vacuum spectral weight up to energy e for the compact shear
+of CompactDiagonalStressTestForTheWilsonGap.txt, with a smooth radial smear
+of nonzero integral and an optional fixed positive-time buffer. That note's
+exact angular formula gives, for all small e,
+
+ F(e) >= c e^6 beta({0<M<=e/2}).                                       (4)
+
+Indeed integrate energy over [3e/4,e], on which the radial momentum is at
+least sqrt(5)e/4 for each such mass, and keep just the positive r^5 term.
+Suppose along R_j -> infinity there are probes in (2) with normalized
+left side (divided by the indicated sum of product norms) >= c R_j^(-d)
+for some fixed d>=0. Fix 0<eta<1, put e_j=2 R_j^(-1+eta), and split the
+last integral in (3) at M=e_j/2. The large-mass part including the R_j^6
+prefactor is O(R_j^(-k)) for any prescribed k on choosing l large. Indeed
+beta has polynomial growth, int(1+M)^(-l_0) beta(dM^2) is finite for some
+l_0, and the remaining decay is bounded by (1+R_j^eta)^(-(l-l_0)). This
+implies beta({0<M<=e_j/2}) >= c' R_j^(-6-2d). Combining with (4) yields
+
+ F(e_j) >= c_eta e_j^[6+(6+2d)/(1-eta)].                               (5)
+
+Consequently for every delta>0 one gets an unbounded sequence of scales
+with F(e_j) >= c_delta e_j^(12+2d+delta), by choosing eta sufficiently small.
+An all-scale normalized response gives the corresponding all-small-e bound.
+
+This is enough to constrain the spatial sign test. Write K(s) for the
+untranslated heat. If its correlation at some displacement of radius R_-(s)
+is zero, positivity of the spectral measure and |p|<=E give
+
+ 1 <= (8/euler^2) [R_-(s)/s]^2 K(s/2)/K(s),      euler=exp(1).          (6)
+
+Use 1-cos(p.x)<=|p|^2|x|^2/2 and sup_u u^2 exp(-u/2)=16/exp(2).
+If R_-(s)=o(s) for all late s, then K(s/2)/K(s) tends to infinity.
+Iteration on dyadic intervals gives K(s)=O(s^(-k)) for every k. This is
+incompatible with (5) since K(1/e_j)>=exp(-1)F(e_j). Thus all-late
+sublinear zeros force every normalized macroscopic response in (2) to be
+smaller than any inverse power, uniformly over its admissible probes.
+The argument does not supply such a response from a bare assertion of
+gaplessness. A fixed finite microscopic Ward identity need not have any
+scale-uniform lower bound on its ratio in (2).
+
+An unconditional application within a specific massless sector is possible.
+Suppose there is a Hermitian local Lorentz scalar with nonnegative connected
+Kallen-Lehmann measure sigma(dM^2). Fix the same real nonnegative unit-mass
+compact spacetime test for A near zero and for B near (R/16,5R e1), translating
+only the second test. The supports are spacelike for large R. For invariant
+spacelike distance l=sqrt(|x|^2-t^2), the fixed-mass scalar kernel and its
+time derivative at t>0 are
+
+ W_M = M K_1(Ml)/(4 pi^2 l),       d_t W_M = t M^2 K_2(Ml)/(4 pi^2 l^2).
+
+Here K_n is the modified Bessel function and the formulas extend at M=0.
+For every pair of support points, t is between two positive multiples of R,
+l is comparable to R, and the derivative is positive. Since z^2 K_2(z) is
+positive and continuous down to z=0 with value 2, restricting to M<=1/R
+gives |R omega([H,A]B)| >= c R^(-2) sigma({0<=M<=1/R}). Smoothing commutes
+with differentiation at spacelike separation; the large-M kernels and their
+derivatives decay exponentially there. The product norms in (2) are bounded
+uniformly in R by locality and Cauchy-Schwarz. In fact A and B are Hermitian
+and commute, so ||AB Omega||^2 = omega(A^2 B^2) <= ||A^2 Omega|| ||B^2 Omega||.
+Both factors are fixed norms of translates. Thus if sigma({0<=M<=1/R_j})
+>= c R_j^(-k) on a sequence, (5) holds with d=2+k. A massless scalar atom
+has k=0 and gives the all-scale lower bound F(e)>= c_delta e^(16+delta)
+for every delta>0. In particular a massless scalar particle interpolated by
+a local scalar field in this sense cannot coexist with an all-late sublinear
+zero of the compact physical shear. This uses spacelike positivity in the
+scalar channel and the local Ward identity; a two-particle crossing theorem
+or an infrared conformal limit is unnecessary. No such scalar atom or
+power-law scalar cumulative in a gapless Wilson phase has been established.
+
+3. A mixed vacuum with actual translation-generating stress and flat weight
+
+For a comparison with the purity hypothesis, take the direct sum of the
+4D free real scalar vacuum nets of masses m_j=2^(-j), j>=1. In the direct
+sum Hilbert space take vacuum vector Omega=(sqrt(w_j) Omega_j)_j, w_j>0,
+sum w_j=1, with w_j <= C 2^(-j) exp(-1/m_j^2). Take the block-diagonal
+canonical normal-ordered free stress and translations. The Ward identity
+holds sectorwise and in the mixed expectation. The Poincare representation
+has forward spectrum and spacelike locality holds sectorwise. Stress words
+with fixed tests have finite norms uniformly over these bounded masses by
+the free Wick expansion in 4D (the massless one-particle phase measure is
+locally integrable and the high energies have common polynomial bounds).
+
+The vacuum shear begins at two scalar particles in each sector. For small
+e its cumulative in any sector satisfies F_j(e)<=C e^12 1_{2m_j<=e}.
+For a direct bound on the two-particle form factor, each of the two momentum
+derivatives in the stress costs O(e) on the contributing region, and the
+two spatial derivatives of the compact probe cost O(e^2). The spin trace
+terms vanish in this probe. Squaring gives O(e^8). Each on-shell measure
+d^3k/(2k^0) integrated on k^0<=e is O(e^2) uniformly in mass. The fixed
+smear and optional buffer are bounded there. Positive weight at every e>2m_j
+follows from the nonzero traceless two-scalar form factor on an open set
+of relative and total momenta arbitrarily close to threshold. Hence
+
+ 0 < F(e) = sum_j w_j F_j(e) <= C' e^12 exp(-4/e^2)     (small e).       (7)
+
+In particular there cannot be a fixed doubling constant at zero, since
+iteration would give an inverse-power lower bound. Nuclearity of each
+individual map A -> exp(-bH)A Omega for bounded localization and b>0 can
+also be preserved in this example. To see this without a uniform-in-mass
+constant, let n_{jk} be the nuclear norm of this one-species map at time
+1/k and on a centered double cone of radius k. The individual norms are
+finite by the massive free scalar nuclearity theorem of Buchholz and
+Wichmann. Before normalizing the weights impose also
+
+ sqrt(w_j^raw) <= 2^(-j)/(1+max_{k<=j} n_{jk}).
+
+The direct sum local algebra may be taken to be the bounded product of
+the sector algebras. Coordinate restriction has norm one. For fixed k
+the direct sum map is a norm-convergent nuclear series with nuclear norm
+bounded by sum_j sqrt(w_j)n_{jk}<infinity. Restrict the algebra, translate
+the region and increase the damping to obtain every fixed parameter pair.
+This statement concerns finiteness of each nuclear norm. No uniform bound
+on its growth in k is needed. See Buchholz and Wichmann's free scalar result
+at https://doi.org/10.1007/BF01454978 .
+
+The center contains the sector projections and the ground space contains
+each Omega_j. Bound (7) therefore tests the logical use of the Ward law
+and finite local phase space outside a pure phase. It gives no example
+with a unique vacuum, and the product construction is distinct from
+independent light fields coexisting in one Fock vacuum. No polynomial
+lower bound or positive spectral threshold for pure Wilson theory follows.

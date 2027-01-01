@@ -1,0 +1,29 @@
+import UnifiedTheory.Audit.WilsonShiftFlow
+
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.signal_bounds
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.terminal_arm
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.arm_exchange
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.terminal_sum
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.normalized_deficit
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.window_scale
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.window_initial
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.square_chain
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.response
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.projection_drop
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.conditional_signal
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.random_pair
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.swap_lower
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.overlap_weight
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.pair_variance
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.normalized_step
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.accumulated
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.lost_square
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.prediction_pythagoras
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.redraw_variance
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.tilted_event
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.favorable_rotation
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.weighted_link
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.weighted_sum
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.weighted_test
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.weighted_error
+#print axioms UnifiedTheory.Audit.WilsonShiftFlow.weighted_witness

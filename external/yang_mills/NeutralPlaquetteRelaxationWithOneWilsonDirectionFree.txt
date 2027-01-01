@@ -1,0 +1,193 @@
+Neutral plaquette relaxation with one Wilson direction free
+19 November 2026
+
+There are compatible exteriors for which a spatially averaged local
+gauge-invariant polynomial has whole-segment heat-bath Dirichlet form
+divided by its variance of order 1/(b N^2). Here b is the SU(2) Wilson
+coupling and N is the number of sites on a spatial side. Each segment
+has update rate one. The estimate has both an upper and a lower bound.
+It also holds when all long straight spatial segment products are pinned
+to the identity. The conditioning fixes links throughout the interior.
+
+1. Exact finite torus and fixed local polynomial
+
+Use an even N^4 Wilson torus, plaquette weight exp(b Re P), b comparable
+to log N. Partition each spatial line into aligned segments of even length
+comparable to B, with B comparable to b^4. It suffices to take a sequence
+with B dividing N. Fix direction 2, direction 3 and all temporal links.
+Call the remaining direction-1 links q_(k,y), where k is the axial
+coordinate and y=(x2,x3,t). Choose k0, k0+1 distinct adjacent layers and
+a time t0. Initially take the fixed exterior to be the identity. Before
+the direction-1 pins the different k layers are independent. Each is
+the three-dimensional nearest-neighbor O(4) model on the transverse torus
+with density proportional to exp(b sum_<yz> q_y.q_z) on (S^3)^(N^3).
+This follows by counting the three kinds of plaquettes containing a
+direction-1 link. All remaining terms are constant.
+
+Even after all direction-1 pins the marginal of the entire k0 layer
+lies between exp(-2 eta) and exp(2 eta) times this same O(4) law, with
+eta <= C N^4 exp[-c B/(1+b)]. Indeed exclude every link in the monitored
+layer from the private selection. At most one link per parent is lost.
+For direction 1 alone one may select sites with k congruent modulo two
+to x2+x3+t. These links are pairwise noncofacial. Use the conditional
+independent-link convolution estimate and normalization at identity
+in PeriodicWilsonSourceCorrelationsWithPinnedLineProducts.txt, section 1.
+Other spatial pins have already been satisfied by the chosen exterior.
+
+Now replace the fixed direction-2 links on the two layers k=k0,k0+1,
+only at time t0, by exp(i delta (-1)^(x2+x3)), delta=1/(b N^2),
+where i is a fixed unit imaginary quaternion. All direction-2 segment
+products remain I by alternation. On both planes P23=exp(2 i delta
+(-1)^(x2+x3)), using the positively oriented plaquette based at the site.
+Only 2N^2 fixed links change by angle delta. By the triangle inequality
+for products of unit quaternions, one changed link changes each of its
+six incident plaquette prices by at most delta. Thus the full conditional
+log weight changes by at most 12 b N^2 delta, independently of the free
+links. The same reference measure on the pinned axial fiber applies.
+The monitored-layer law is bounded above and below by constant multiples
+of the O(4) law. All constants hereafter are independent of b,N.
+
+For a site x on a given cut take
+
+     f_x = Im P23(x) . Ad(U1(x)) Im P23(x+e1).
+
+Both imaginary vectors transform by the adjoint at their own roots,
+so f_x is gauge invariant and neutral under electric center flips.
+This is a fixed-degree polynomial on a fixed spatial stencil. Let F
+be its N^-2 sum over the k0 plane on the cut t0. At the displayed
+exterior it is exactly
+
+       F = h N^-2 sum_y u(q_(k0,y)),   h = sin^2(2 delta),
+       u(q)=i.Ad(q)i,                 y=(x2,x3,t0).                (1)
+
+The zero-spatial-momentum N^-3 sum over the entire cut is F/N, since
+only k=k0 has nonzero plaquette marks at both ends. This extra scalar
+does not affect any relative variance or Rayleigh quotient.
+
+2. Macroscopic variance on the frozen fiber
+
+On the O(4) layer, the finite-torus infrared bound of Frohlich, Simon
+and Spencer implies E|qbar|^2 >= 1-C/b, qbar=N^-3 sum_y q_y. The
+constant is uniform on even cubic tori because N^-3 sum_(p!=0)
+[2 sum_l(1-cos p_l)]^-1 is bounded in three dimensions (sum over
+radial shells). The hypotheses here are the nearest-neighbor
+ferromagnetic action on the actual frozen layer and product Haar S^3.
+See https://math.caltech.edu/SimonPapers/65.pdf and the normalization
+in ChatterjeeCenterCriterionAndPinnedWilsonO4Sheets.txt, section 3.
+Translation invariance then gives E|q_y-qbar|^2 <= C/b. Consequently
+E|q_y-q_z|^2 <= 4C/b at every pair of sites. These use all three
+transverse dimensions, although the statistic uses just one time plane.
+Each q_y is Haar by symmetry, whence Eu=0 and E u^2=1/3. Since
+|u(q)-u(v)|<=2|q-v|, Jensen's inequality makes the plane average of u
+within C/sqrt(b) in L2 of any one u on it. In particular its variance
+is bounded below, uniformly for large b. Under the bounded change
+of density in section 1 this lower bound persists by the variational
+formula Var X = inf_s E|X-s|^2. Squared pair errors retain the upper
+bound C/b. Thus c h^2 <= Var F <= h^2 on the specified pinned fiber.
+
+3. Sharp Dirichlet form for resampling one entire segment at a time
+
+Let D(F) be the sum over remaining axial segments of the mean conditional
+variance of F given all links off the segment, at this fixed exterior.
+Exactly N^2 segments can contribute. For each, predict the monitored
+spin statistic u(q_y) by u(q_z) at a nearest transverse spatial
+neighbor z on a different line. This predictor is retained. The bound
+on the squared prediction error gives D(F) <= C h^2/(b N^2).
+
+For the matching lower bound, condition on all other segments. Along
+the free straight segment the one-link densities before its product
+constraint are independent SU(2) von Mises--Fisher laws of strengths
+at most 6b. No two collinear links on this segment belong to the same
+plaquette. The other B-O(1) links approximate Haar in their product,
+uniformly in the value of the monitored link and the frozen fields.
+This remains true when it is an interior link: for a fixed monitored
+value absorb it into the neighboring increment by a fixed translation.
+The conditional pinned law of q_y is thus bounded above and below by
+exp(±C exp[-cB/(1+b)]) times its one-link law. A bounded change of
+density transfers upper expectations and lower variances.
+
+Here is the single-link estimate needed for that variance. For unit
+imaginary vectors a0,b0, X=a0.Ad(q)b0 and tilt strength k,
+
+             Var X >= c/(1+k) E(1-X^2).                           (2)
+
+Translate the center of the tilt to I, absorbing its adjoint rotation
+into a0, and put d=a0.b0. Write q=t+s n, s=sqrt(1-t^2), with n uniform
+on S^2 independent of t. In Rodrigues' formula the random terms at
+fixed t are 2s^2(a0.n)(b0.n) and 2ts a0.(n cross b0). Their centered
+parts are orthogonal by parity. The variance of (a0.n)(b0.n) is
+(1+2d^2)/15 - d^2/9 = 1/15+d^2/45. The linear term contributes
+4t^2s^2(1-d^2)/3. Thus
+
+        Var X >= (4/15) E s^4 + (4/3)(1-d^2) E(t^2 s^2).
+
+For k>=4 restrict angles to [1/(2 sqrt(k)),1/sqrt(k)]. The probability
+of this interval is bounded below by an absolute constant: the radial
+density is proportional to exp(k cos theta)sin^2 theta, and its full
+normalizer is at most C exp(k) k^-3/2 using 1-cos theta>=2 theta^2/pi^2.
+It follows that E s^4 >= c/(1+k)^2 and E(t^2 s^2) >= c/(1+k);
+bounded k follows from the positive continuous density. Conversely
+k E s^2=3 E t by integration by parts, so E s^2 <= C/(1+k).
+Use |Ad(q)b0-b0|<=2s to bound E(1-X^2)=E|a0 cross Ad(q)b0|^2
+by 2(1-d^2)+8 E s^2. This proves (2).
+
+Apply (2) in every monitored segment conditionally, with the pin
+comparison above. After averaging, each E(1-u(q_y)^2) is bounded
+below by a fixed multiple of its Haar value 2/3 by the layer-law
+comparison. Hence D(F) >= c h^2/(b N^2). Together,
+
+           c/(b N^2) <= D(F)/Var F <= C/(b N^2).                   (3)
+
+For simultaneous checkerboard resampling of whole segments the
+same sum is obtained upon adding the forms of the two colors.
+Given the other color, different lines of one transverse parity do
+not share any plaquette. Segments on one line also factor with
+separate fixed product constraints. Conditional variances of their
+additive contributions to (1) therefore sum exactly. For a full
+sweep the squared change is at most twice the sum of the squared
+changes of its two half-sweeps, by stationarity. At fixed physical
+size P=aN, the upper side of (3) is o(a^2). All finite-dimensional
+integrals defining these quotients are continuous at the specified
+exterior using Haar pivot coordinates on the pins. Var F is positive.
+The upper obstruction persists, say within a factor of two, on a
+positive-measure relative neighborhood of compatible exteriors.
+
+4. The probability paid for this exterior in the actual Wilson law
+
+On either marked plane choose s>=c N^2 disjoint test plaquettes, widely
+spaced on a fixed grid (e.g. spacing 256 with a boundary margin).
+Call the plane event bad if at least s/2 have angle <=1/b. It contains
+the example and a neighborhood for large N. Under the unrestricted
+Wilson specification choose one test edge per plaquette. No two
+selected edges share any plaquette. Given all remaining links the
+test edges are independent, with densities <= C(1+b)^(3/2) relative
+to Haar by the radial normalization estimate. The event for one edge
+is a translated Haar cap of volume <=C/b^3. A binomial union bound
+gives Pr(bad) <= exp(-c N^2 log b), also with both neighboring time
+cuts prescribed since the private edges lie strictly in the middle.
+
+This bound holds up to exp(2 eta) on the middle cut with the long
+parent pins. Reserve all four links of each tested plaquette before
+choosing the private sets for the segment comparison. The tests can
+be spaced so they use <=B/128+O(1) links on each affected parent.
+Section 1 of PeriodicWilsonSourceCorrelationsWithPinnedLineProducts.txt
+then leaves a positive fraction of B private links on every parent,
+uniformly in the end cuts and any fixed temporal connectors. First
+estimate the cap probability in the ordinary two-sided conditional
+law and then change to its segment-pinned middle-cut marginal. This
+requires no independence after the pins. For static fibers with a
+positive normalized transfer M, the two-sided bound p yields
+||M 1_bad M||<=p by kernel comparison with p M^2 and the positive
+kernel norm bound. Every normalized spectral vector with energies
+<=E thus has bad-cut weight <=exp(2aE)p, by applying the inverse of
+M on that band. A union over polynomially many planes keeps this
+superpolynomial suppression.
+
+The power in (3) describes the line heat bath with three directions
+held fixed. It precludes a positive a^2 lower bound uniform over
+such exteriors. Section 4 removes this particular family in the
+true low-energy measure. The missing step is control of slow
+conditional states for the remaining typical exteriors, or a direct
+bound on the response of late states while the other directions
+evolve. No uniform exponential decay of the original connected
+physical heat correlation follows from (3).

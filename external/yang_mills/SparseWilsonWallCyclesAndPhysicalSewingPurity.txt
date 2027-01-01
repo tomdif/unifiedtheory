@@ -1,0 +1,405 @@
+How much can sparse exact Wilson-wall readings change the opposite-wall purity?
+20 November 2026
+
+1. A dimension-independent comparison on two temporal covers
+
+Let K be the gauge-projected Wilson transfer on a finite spatial lattice,
+n even, A=K^(n/2), Z=Tr K^n, rho=K^n/Z and R=Tr rho^2. Use probability
+Haar on full wall configurations. The kernel of A is real and positive.
+The n-period wall law is m(dz)=rho(z,z) dz. Define the unit vector
+u_x(z)=A(x,z)/sqrt(K^n(x,x)) and J_x=|u_x><u_x|. Then E_m J_X=rho.
+For ANY standard Borel record W=W(X) of a wall, set
+
+  d_w=E_m[J_X | W=w],    p=Law_n(W),    r_W=E_p ||d_w||_HS^2.
+
+In particular r_empty=R and r_full=1. The target in this note is the
+absolute increment r_W-R. Compare two classical, measurable experiments.
+Throughout, distances e_i use the full L1 norm (twice the usual TV).
+
+  e1 = ||Law_n(W(X_0),X_(n/2)) - p x Law_n(X_(n/2))||_1,
+  e2 = ||Law_(2n)(W(X_(n/2)),X_0,X_n) - p x Law_(2n)(X_0,X_n)||_1.
+
+In e2 use the ORIGINAL n-period record marginal p. Its possible change
+under doubling is included in the distance. Write L=R e2. Then
+
+                0 <= r_W-R <= 12 e1 + 7 sqrt(L).                    (1)
+
+The constants are nonoptimal. The statement includes exact readings,
+arbitrarily rare events, increasing dimension, and arbitrary processing.
+It compares an operator-valued conditional expectation to two classical
+experiments, without summing the inverses of the record probabilities.
+
+Proof. Normalize wall-pair kernels relative to m x m by dividing by
+sqrt(rho(z,z)rho(z',z')). Denote the resulting kernels of rho and d_w
+by H(z,z') and h_w(z,z'), and set g_w(z)=d_w(z,z)/rho(z,z).
+Positive semidefiniteness and positivity of the path integral give
+
+  0<=H<=1,   0<=h_w<=sqrt(g_w(z)g_w(z')),   E_p h_w=H,
+  integral g_w dm=1,      E_p g_w=1,         integral H^2 dm dm'=R.
+
+One can take these kernels and diagonals directly as the conditional
+integrals of u_x(z)u_x(z') so no version of a diagonal of an arbitrary
+Hilbert-Schmidt kernel is required. The n-period joint law in e1 has
+density g_w relative to p x m. On the 2n circle, conditional on the
+two walls z,z', the middle wall x of one arc has density
+A(z,x)A(x,z')/K^n(z,z') in Haar measure. Thus the density of all three
+records relative to p x m x m is H h_w/R; the product reference has
+density H^2/R. The identities we use are
+
+  e1=E_p integral |g_w-1| dm,
+  L =E_p integral H |h_w-H| dm dm',
+  r_W-R=E_p integral (h_w-H)^2 dm dm'.                            (2)
+
+For each w discard pairs with g_w(z)>2 or g_w(z')>2. Their contribution
+to the last integral is at most 12 e1, since (h_w-H)^2<=2g_w g'_w+2,
+integral g_w dm=1, and integral_(g>2) g dm<=2 integral |g-1|dm.
+On the remaining pairs h_w<=2. For H>=t>0 the cost is at most 2L/t.
+For H<t<=1 use (h_w-H)^2<=h_w^2+H^2 and h_w^2<=2h_w on the retained
+set. Dropping the indicator when averaging h_w gives H by positivity,
+so the cost is at most 2t+t^2. Choose t=sqrt(L) when 0<L<=1. The
+case L=0 follows by t decreasing to zero, and for L>1 use r_W-R<=1.
+This proves (1). In particular the proof applies to continuous records
+without taking limits in a partition of their outcome space.
+
+2. Separated microscopic records on a fixed physical rectangle
+
+Use the homogeneous four-dimensional Wilson family with N=2n sites per
+spatial direction, even n, an tending to s>0, b comparable to log(1/a).
+Use the fixed-cell divisibility and finite-lattice pressure, chessboard
+and Ward estimates in the cited repository notes. Define
+
+       d=floor(b^(1/16)),       eps=b^(-1/240)(log b)^(1/4).
+
+Take k elementary spatial plaquettes with disjoint Ward collars of
+radius C(d+1) on a single wall. Record their full based holonomies
+in their individual local frames; all their traces and nonlinear
+combinations are allowed. Uniformly in the sites and k,
+
+          r_W-R <= C min(1, k eps + sqrt(R k eps)).                (3)
+
+The same statement holds for disjoint copies of any one fixed finite
+contractible microscopic graph with the constants depending on that
+graph and observations of its fundamental holonomies. Each can be
+based at its own tree root. This includes joint observations of the
+gauge orbits of those disconnected graphs. A transporter between
+distinct components would enlarge the graph.
+
+Here are the inputs and their transfer to the two periods. On the cube
+of side 2n, TotalVariationMixingOfNeutralWilsonPatches.txt, sections
+1, 2 and 4, bounds the L1 distance between one rooted record and its
+Gaussian microscopic reference times the complete remote exterior
+law by C eps. For full holonomies one can push the Gaussian forward
+by the positive-real chart inverse of sqrt(b) Im U (extend measurably
+beyond its domain); the complementary actual chart has probability
+O_K(b^-K) for every fixed K. Use the same reference at both periods.
+
+On the n-period rectangle the argument requires no exchange of the
+short time axis with a space axis. Two independent n-period boxes and
+one 2n cube have the same inventory of links. Rewire the two temporal
+seams, changing at most C N^3 bounded plaquette prices. The log
+partition per vertex changes by O(b/n), also at neighboring couplings.
+The pressure expansion and convex secants of
+SU2WeakCouplingPressureAndHarmonicRemoval.txt, section 2, therefore give
+the same sum of six directional mean prices per vertex times b,
+9/2+O(b^(-1/120)sqrt(log b)). The strict-cell moment estimate for this
+rectangle is in RectangularWilsonCoversAndPerronSources.txt, section 1.
+Compact Wilson edge variations in a Ward collar work on either torus.
+For each of the six face planes and three colors, the squared error in
+replacing its rooted curvature B by the compact exact curl B(h) is
+E|B|^2-1/2+O(d^(-2)+d^4/sqrt(b)). This is equation (3) of
+BoundaryUniformMesoscopicWilsonPlaquettes.txt. Sum these nonnegative
+errors at a translated origin and use b|Im U|^2<=2b(1-Re U). The
+sum is O(eps^2), so every component has L2 error O(eps). Translation
+invariance covers every origin. The local integration by parts with
+a bounded exterior-dependent test, private-chord smoothing, and Stein
+estimate of TotalVariationMixingOfNeutralWilsonPatches.txt now apply
+with the same rate. All participating neighborhoods embed, since n
+grows faster than any power of b. This also justifies the fixed-graph
+extension with graph-dependent constants via that note's section 2.
+
+The other k-1 records and all indicated distant walls are measurable
+outside any one collar. Project the one-record estimate, replace that
+record by the independent reference, and repeat on the joint marginal
+of what remains. The total L1 cost is at most C k eps at both periods.
+The same argument without remote walls controls p relative to the
+product reference. Consequently e1+e2<=C k eps. Apply (1).
+
+3. An extensive random set of individual links on one physical wall
+
+Put V=N^3. Reveal each of the 3V spatial links independently, with
+probability theta=(omega/V)^(1/4), independently of the fields. Suppose
+
+                      omega -> infinity,     omega eps -> 0.
+
+Let r(theta) be the mask average of r_S, with S and the exact values
+of its links known. The following conclusion holds on the same mesh:
+
+   r(theta)-R -> 0,     E[number of revealed links]=3 V^(3/4)omega^(1/4),
+   number of fully revealed elementary squares / (3 omega) -> 1
+                                                       in probability. (4)
+
+There are at most C V connected edge sets of cardinality five by bounded
+degree. Their expected retained count is O(V theta^5)=o(1). Except
+on this event all components have at most four edges, and every cycle
+is an elementary square for large N. The square count K has mean
+3V theta^4 and variance <=C V(theta^4+theta^7) by independence for
+edge-disjoint squares. Thus with probability tending to one K<=6 omega
+and K/(3 omega) tends to one in probability. Distinct edge-disjoint
+squares at distance <=C'(d+1) have expected retained pair count
+O(V(d+1)^3 theta^8)=o(1). Pairs sharing an edge already contain a
+connected five-edge set. On the resulting good masks all cycles
+are isolated and have disjoint Ward collars. The statements of small
+probability use omega=o(1/eps) and V exponential in b.
+
+The Wilson marginal and J_X are invariant under each site gauge.
+Haar-averaging a version of E[J_X|X_S] proves that it factors through
+the gauge orbit of the observed graph. Tree components have a single
+orbit, and each isolated square is classified by the half trace of its
+holonomy. Different components allow independent vertex gauges. These
+traces are themselves measurable from the retained links, giving
+equality of the two conditional projections. Apply (3) with k=K
+on good masks and r_S-R<=1 on the exceptional masks. This proves (4).
+If 1-R stays bounded below, the fraction of total impurity explained
+by this growing random record also tends to zero.
+
+4. One third of all raw links, and the conditional cost of long chains
+
+There is also a dense deterministic family requiring no pressure or Ward
+input. Reveal ALL N^3 fine links in spatial direction 1 on the wall
+(the other directions work identically). Every component of this record
+is a circle of N links. Gauge averaging at all its vertices reduces
+the invariant record to the conjugacy class of the ordered product
+around each of the N^2 complete circles. With U denoting the raw
+one-direction record, for sufficiently large N/(1+b),
+
+        r_U-R <= R [exp(2 zeta)-1]^2,
+        zeta=C N^2 exp[-c N/(1+b)].                               (5)
+
+In particular this is smaller than every power of a on the matched
+physical rectangle. One may jointly retain the traces of ALL 3N^2
+straight spatial winding circles in all three directions with the
+same bound, replacing N^2 in zeta by 3N^2. This latter record keeps
+the separate directional gauge orbits. Relative parallel transports
+between intersecting circles are present in the full raw wall.
+
+Here is a more general conditional statement, including densely packed
+parallel chains. Let C=(C_i) be products on M disjoint fine-edge paths,
+with at least d private fine links on each path, no two private links
+OF THAT SAME PATH used by one plaquette. Let B be arbitrary additional
+wall data measurable without any private link. Suppose each C_j for
+j!=i is measurable without the private links of path i. Then for
+d/(1+b) sufficiently large,
+
+       r_(B,C)-r_B <= [exp(2 zeta)-1]^2 r_B,
+       zeta=C_0 M exp[-c d/(1+b)].                                (6)
+
+To prove the conditional comparison, fix one path and condition on ALL
+other fine spacetime links except its private links. Each private link
+has a translated SU(2) spherical exponential law with resultant <=6b.
+They are independent because no Wilson face uses two of this path's
+private links. Fixed transports between them and reversal of a chosen
+orientation are harmless. In representation of dimension l+1 its
+Fourier norm per link is <=exp[-c l/(1+b)]; see
+ExactStraightBlockingAndTheMissingLateWilsonShear.txt, section 2.
+Multiplication and Fourier inversion bound the path density uniformly
+within delta=sum_(l>=1)(l+1)^2 exp[-c l d/(1+b)] of normalized Haar.
+This holds after conditioning on a smaller collection of exterior
+variables, including any previous path products, B, and any specified
+remote walls. Apply the probability chain rule one path at a time.
+The resulting product-Haar density lies between exp(-zeta) and
+exp(zeta), in both time periods and with both remote cuts fixed.
+This step allows neighboring paths' private links to share plaquettes
+WITH EACH OTHER. It never conditioned all the paths to be independent.
+
+Write d_v=E_n[J_X|B=v]. The ratio between the positive kernels
+d_(v,c)(z,z') and d_v(z,z') is the density of C given B=v and
+endpoints z,z' in the n-tick bridge, divided by the density of C
+given B=v in the n-period law. This follows first for events from
+the same inserted-kernel calculation as (2), then by disintegration.
+The ratio is between exp(-2 zeta) and exp(2 zeta) almost everywhere;
+the inequality extends to zeros of the denominator by domination
+of the underlying measures. Therefore the conditional mean-square
+increment is bounded by [exp(2 zeta)-1]^2 E||d_B||_HS^2, proving (6).
+Full rings have N private links each, all collinear, proving (5).
+For a stack of transverse planes at x_1 spaced at least d sites apart,
+one can keep all their transverse fine links as B AND every intervening
+longitudinal fine link. Gauge transformations at the intermediate
+degree-two vertices reduce each longitudinal segment to one product.
+Formula (6) bounds the extra information in these N^3 fine links
+conditional on all the plane data, with M equal to the total number
+of longitudinal segments. The plane data's own r_B need separate control.
+
+5. Why multiplying the three directional estimates fails in this model
+
+Let pi be the true n-period wall law and pi_i its three full raw axis
+marginals. Their product nu=pi_1 x pi_2 x pi_3 is on exactly the
+same wall space. Despite (5), the actual relative entropy satisfies
+
+        D(pi || nu) >= c N^3 [(3/2) log(b/log(2+b))-C]             (7)
+
+at large b. On the matched rectangles the local mean price estimate
+of section 2 allows log b in place of log(b/log(2+b)) inside (7),
+i.e. the bracket can be sharpened to (3/2) log b-C.
+
+Choose m>=cN^3 pairwise vertex-disjoint unit squares in plane
+orientations 12, by taking their lower 1,2 coordinates even
+on each slice in coordinate 3. In each direction their selected
+fine links form a forest. The marginal of any gauge-invariant wall
+law on a forest is exactly product Haar: the compact vertex gauge
+group acts transitively on the tree link variables. Therefore under
+nu all the chosen square products are independent SU(2) Haar.
+In the true wall law each mean price s_p=1-Re U_p is at most
+C log(2+b)/b by the elementary partition lower bound and concavity
+of minus log Z in ExactStraightBlockingAndTheMissingLateWilsonShear.txt,
+section 1. Test the entropy variational inequality with -t sum_p s_p.
+The Haar radial integral int exp(-t s) dHaar is <=C t^(-3/2), t>=1.
+Putting t=b/log(2+b) proves (7); with the matched O(1/b) mean price
+put t=b. In fact TV(pi,nu) tends to one: the empirical mean of these
+prices tends to zero in pi-probability by Markov, whereas under nu
+it tends to the Haar mean 1 by independence. The product approximation
+to the actual joint wall fails even for only two directional arrays
+when both directions of these squares are included. This is an
+equal-time obstruction to that approximation. It gives no lower
+bound on the physical-time impurity of the true wall.
+
+6. Bearing on the gap
+
+There is a sufficient test for the remaining directional dependence.
+Write X=(X_1,X_2,X_3) for the three raw directional arrays and let Z
+be the full antipodal wall in the n-period law. For any law q on X
+write T(q)=D(q || q_1 x q_2 x q_3). The entropy chain rule gives
+
+  I(X;Z) = sum_i I(X_i;Z) + E_Z T(Law(X|Z)) - T(Law(X)).           (8)
+
+For each i, conditional on Z, the raw X_i distribution is still
+invariant under all vertex gauges on the X wall. The compact group
+has a unique invariant conditional law on each orbit. Consequently
+I(X_i;Z) equals the mutual information in its circle conjugacy classes.
+The product-Haar comparison in section 4 holds conditional on Z
+and in the marginal. The ratio of the two densities on the orbit
+quotient is between exp(-2 zeta) and exp(2 zeta). Relative entropy
+is bounded by chi-squared, giving I(X_i;Z)<=[exp(2 zeta)-1]^2.
+All entropies in (8) exist at fixed finite lattice by positivity and
+compactness. The absolute term T(Law(X)) is extensive by (7). Its
+increase under opposite-wall conditioning is the quantity in (8).
+
+For these same two walls, the square root of their true joint density
+is A(x,z)/sqrt(Z_n). Its L2 pairing with sqrt(m(x)m(z)) is the
+Hellinger affinity to the product of the two wall marginals, at least
+exp(-I(X;Z)/2) by Jensen under the true law. Here m(x) denotes the
+Haar density of m and Z_n denotes the partition function, distinct
+from the random wall Z in (8). The largest singular value of A/sqrt(Z_n)
+is at least that pairing; its fourth power is at most R. Therefore
+
+  -log R <= 2 I(X;Z)
+          <= 2 [ E_Z T(Law(X|Z))-T(Law(X)) + 3(exp(2 zeta)-1)^2 ]. (9)
+
+In particular a limsup strictly below 0.025 for the difference in (8)
+at one positive physical side suffices for the 0.05 one-box criterion
+on all sufficiently fine boxes. Bounding this difference by separately
+bounding both large terms would lose the cancellation. None of (1)-(7)
+controls its sign-adjusted excess from above by the required constant.
+
+BoundaryLinkRevelationOnOnePhysicalWilsonBox.txt, sections 1 and 2,
+identifies the full increment 1-R with the total reveal variance.
+On the stated homogeneous family a sufficient one-box estimate is
+R>=exp(-0.05) on an appropriate physical box, with the source and
+continuum passage specified there. Equation (4) controls only the
+initial part of the reveal and holds for any value of R. The further
+increment 1-r(theta) has no upper estimate here. For a test of large
+increments near a full wall in a solvable anisotropic Wilson family,
+see ComplementaryWilsonSheetsAndTheCompletedRectangleEntropy.txt.
+WilsonWallTwoCoverComparison.lean checks the scalar kernel comparison
+and its integration over the labels AND both endpoints for finite spaces.
+The Wilson path identities, growing-graph estimates and continuum
+passage are outside that file.
+
+7. A sufficient joint observation with a volume-explicit precision cost
+
+What observation would retain the full signal? Quantize EVERY raw
+spatial link on both walls in angular cells of diameter O(h). For an
+explicit partition of S^3 take its eight charts from radial projection
+of the faces of the four-dimensional cube. Subdivide each three-cube
+into congruent cubes of side <=h (and comparable to h, for 0<h<=1).
+Assign null chart boundaries consistently. Denote the whole quantized
+wall by Q_h(X). If P_ij is the true n-period joint probability of its
+two antipodal labels, let B_ij=sqrt(P_ij), R_h=Tr((B B*)^2). There
+are explicit bounds independent of the period for these charts:
+
+    1-r_(Q_h) <= (432/pi^2) b V h^2,    0 <= R_h-R <= 38 h sqrt(bV).
+                                                                        (10)
+
+Both inequalities are for the homogeneous Wilson action; there is no
+assumption on R or any physical decay rate. In particular a tolerance
+h=o((bV)^(-1/2)) suffices for complete nonlinear wall information in
+this sense. On a matched mesh one can take h=a^(3/2+epsilon) in fixed
+physical units for ANY fixed epsilon>0. This uses the mixed directions
+jointly. Computing or bounding their full joint probability table
+uniformly along the mesh remains demanding.
+
+Here is the aggregate regularity bound. Put Psi(x,z)=A(x,z)/sqrt(Z)
+as a unit vector in L2 of both Haar walls. For one endpoint link q
+with all other endpoint variables held fixed, the kernel A is a
+positive mixture of exp(h_0 dot q) with |h_0|<=3b. Four spatial
+half-plaquettes and one temporal plaquette are the only terms
+involving q at the first step of the path. The opposite endpoint
+works by symmetry. A^2 is then a positive mixture with tilt <=6b.
+On S^3, integration of the Laplacian of h_0 dot q under its
+normalized exponential law gives integrated squared score
+3 E[h_0 dot q]<=3|h_0|. Fisher information is convex in the law by
+Cauchy-Schwarz on its mixture. Dividing the squared-score inequality
+for A^2 by four yields
+
+        integral |grad_q Psi|^2 <= (18b/4) integral |Psi|^2.
+
+For cube-face chart parameter v in [-1,1]^3 the radial map has
+differential norm <=1 and its area density is proportional to
+(1+|v|^2)^(-2), with ratio of maximum to minimum <=16. Comparing
+to ordinary cubes gives a Neumann Poincare constant <=16 h^2/pi^2
+on each individual cell. Product Haar restricted to a product cell tensorizes
+this bound with the SAME constant (successive conditional variances).
+Hence projection of Psi onto cell averages in one or both arguments
+has squared L2 error <=C b V h^2 by summing the gradient budget.
+
+For one wall choose on each cell the unit ray of the averaged vector
+Psi(x,.). Its mean squared HS loss against the pure J_x is at most
+twice the squared L2 error of the average: the squared ray distance
+is twice the squared distance from the unit vector to the line of
+the other ray. Weight by ||Psi(x,.)||^2, the actual wall density,
+and use the cell mean on that line as a competitor. The mixed-state
+conditional expectation minimizes this squared HS loss. This proves
+the first inequality of (10).
+
+For both walls replace Psi on each product cell by its nonnegative
+root-mean-square value, obtaining Psi_h of Hilbert-Schmidt norm one.
+Its squared L2 error is <=2 times the cell-mean squared error, since
+for any nonnegative variable with mean m and RMS r,
+2r(r-m)<=2(r^2-m^2). In the orthonormal bases of normalized cell
+indicators the operator Psi_h has matrix B. Expanding the fourth
+Schatten moment, changing one factor at a time and bounding operator
+norms by Hilbert-Schmidt norms gives |R_h-R|<=4||Psi_h-Psi||_HS.
+There are 6V endpoint links for this two-wall estimate, giving the
+coefficient 4 sqrt(2*16*6*18/4)/pi < 38. The corresponding one-wall
+squared coefficient is 2*16*3*18/(4*pi^2).
+For the sign, partition the integral of the four true kernels by
+the four endpoint cells: each term is at most the product of the
+four restricted Hilbert-Schmidt norms by Schatten Holder, giving
+exactly the corresponding entry product in R_h. This proves (10).
+
+Thus a strict lower margin over exp(-0.05) for this observable R_h
+on the matched physical rectangles would suffice for the seed after
+the explicit precision error. An alternative sufficient bound on the
+same finite table is I_h=I(Q_h(X);Q_h(Z))<=0.02 with
+h<=10^(-4)/sqrt(bV), for b>0. Indeed the product of the two square
+root marginal vectors has overlap >=exp(-I_h/2) with the unit
+bipartite amplitude B by Jensen. Its top singular value is at least
+that overlap, so R_h>=exp(-2 I_h). This gives
+R>=exp(-0.04)-0.0038>exp(-0.05). For the strict comparison use
+exp(-0.05)(exp(0.01)-1)>=(1-0.05)*0.01>0.0038.
+Neither numerical hypothesis on the joint law has been established
+for the matched family.
+The angular quantizer is fixed in a
+coordinate frame; the estimates use only its cell diameters and Haar
+regularity, and the reported R is gauge invariant. An earlier finite
+observation test using gauge-invariant coordinates and a pointwise
+Lipschitz budget is in AntipodalWilsonReadoutsAndTheSewingEntropy.txt.

@@ -1,0 +1,334 @@
+Eight spatial plaquette patterns and the thermal curvature of the Wilson action
+18 November 2026. Analytical results for the original SU(2) transfer and
+specified modifications of its spatial couplings. The full mass gap is open.
+
+1. A positive estimate uniform in the number of spatial links
+
+Work on an even cubic spatial torus of side N>=4 in lattice units. Keep
+EVERY spatial link, every temporal link with its site gauge integration,
+and every temporal plaquette of the Wilson theory at coupling beta.
+Choose any edge-disjoint collection S of elementary spatial squares.
+Give its spatial faces coupling kappa beta for fixed kappa>0, and give
+the other spatial faces coupling zero. Call its physical transfer K_S,
+its largest eigenvalue lambda_S and its physical time-step gap
+Delta_S=-log(lambda_1/lambda_S), in LATTICE units. Then for all
+sufficiently large beta
+
+          Delta_S >= c_kappa/(1+beta)                                (1)
+
+uniformly in N, S, and the number of relative color orientations that
+can be observed by a globally gauge-invariant state. Moreover
+
+  0 <= log[Tr_phys K_S^n/lambda_S^n]
+      <= C_kappa N^3 (1+beta)^6 exp[-c_kappa(n-1)/(1+beta)].         (2)
+
+Along the matched trajectory beta~c log(1/a), n=P/a=N and any fixed
+physical P>0, the right side tends to zero faster than every mesh
+power. This controls genuine periodic thermal populations, as well as
+the finite-regulator Perron gap, for these modified Wilson actions.
+
+In temporal gauge before projection, write C for convolution on
+SU(2) by the central density exp(beta Re q)/z_beta with probability
+Haar, Re q=Tr q/2. The transfer is M C^(tensor edges) M, restricted
+to the invariant subspace of the product of site gauge groups. Here
+
+  M(U)=prod_(p in S) exp[-kappa beta(1-Re U_p)/2].
+
+The usual inserted temporal gauge integral is exactly this projection;
+the temporal normalization is common to all actions considered below.
+Each link of a selected square belongs to just one factor of M.
+Consequently the UNPROJECTED operator is a tensor product of identical
+four-link operators W and unweighted one-link convolutions C. Its
+strictly positive Perron vector is site gauge invariant by uniqueness.
+It is essential to include all nontrivial endpoint-gauge sectors in
+the tensor bound: different squares may share a vertex and relative
+color charges can combine to make a physical singlet.
+
+2. All sectors of one free spatial square
+
+For W the local symmetry group is SU(2)^4, one group per vertex of
+the square. Its invariant functions are the class functions of the
+single plaquette holonomy. Product Haar induces probability Haar on
+that holonomy. Under the four independent edge convolutions the new
+holonomy is the old one times the product of four independent central
+increments, transported by the fixed old suffixes of the loop word.
+An edge read in reverse orientation has the same symmetric central
+noise law. Thus on these functions the exact action is
+
+  M_0 C^4 M_0,      M_0(q)=exp[-kappa beta(1-Re q)/2].                (3)
+
+Conjugation-invariant one-holonomy functions account for the complete
+local singlet sector. At beta->infinity its second eigenvalue divided
+by the first tends to
+
+            [(1+2 kappa)-sqrt((1+2 kappa)^2-1)]^2 < 1.              (4)
+
+Here are details including control outside the tangent chart. Use
+x=sqrt(beta) log q in principal quaternion angles. In this coordinate
+the normalized single-link increment converges to a unit-covariance
+Gaussian in R^3, since 1-cos(theta)>=2 theta^2/pi^2 on [0,pi]
+and the normalized Haar Jacobian is (1/(2pi^2)) sinc(theta)^2.
+Its group density has supremum O(beta^(3/2)), and on bounded scaled
+coordinates beta^(-3/2) times its density converges uniformly to
+2pi^2 times the Gaussian density. The convolution of four increments
+has the same sup bound. To identify its local scaled density integrate
+the fourth increment against the first three: their joint scaled
+logs converge to independent Gaussians, their group product has
+scaled log equal to their sum plus o(1) on bounded sets, and the
+fourth scaled density is uniformly bounded. Truncating the tight
+first three increments gives a variance-four Gaussian for the result.
+This also applies to q^(-1)p at any fixed scaled coordinates x,y.
+
+Move from Haar to Lebesgue L2 by multiplying by the square root of
+each chart Jacobian, and extend kernels by zero outside the scaled
+chart. The two endpoint factors bound the transformed kernel by
+C exp[-c_kappa(|x|^2+|y|^2)] independent of beta. Dominated convergence
+therefore gives Hilbert-Schmidt convergence to
+
+ (8pi)^(-3/2) exp[-kappa(|x|^2+|y|^2)/4-|x-y|^2/8].
+
+The radial subspace is preserved throughout. The limiting Gaussian
+kernel is a tensor product of one-dimensional Mehler kernels. For
+the exponent -A(x^2+y^2)+Bxy the common ratio r of successive Hermite
+levels solves 2r/(1+r^2)=B/(2A); here B/(2A)=1/(1+2kappa).
+Its Perron eigenvalue is positive. The first radial nonconstant level
+has total degree two (the centered squared length); degree one is a
+color vector. Compact spectral convergence proves (4) and bounds the
+local Perron eigenvalue away from zero in the normalization of (3).
+
+For completeness the other local sectors admit a uniform estimate at
+arbitrary spin. At a vertex v, hold both four-link configurations U,V
+fixed, rotate V by g at v, and average the kernel W(U,gV) over g.
+The magnetic factors are invariant. Exactly two electric plaquette
+exponents vary, so the relative density is proportional to
+exp(k Re(b^(-1)g)), with 0<=k<=2 beta, b a unit quaternion. Its
+Fourier matrix in spin l/2 is a unitary times a scalar. Uniformly for
+l>=1 its norm is <=1-c/(1+k). To see this put
+theta_0=1/(8 sqrt(1+k)). The central radial law gives
+[theta_0,2theta_0] at least constant probability uniformly in k:
+integrate sin^2(theta) exp[-k(1-cos theta)] there and bound its
+normalizer above by C(1+k)^(-3/2). On this interval the normalized
+character satisfies
+
+    |sin((l+1)theta)|/[(l+1)sin theta] <= cos theta.
+
+When (l+1)theta<=pi this follows by decreasing sinc on [0,pi] and
+l+1>=2. Otherwise the left side is at most theta/(pi sin theta)
+which is smaller than cos theta on the stated interval. Elsewhere
+use the bound one. This proves the Fourier estimate.
+
+For a vector-valued function transforming in this nontrivial vertex
+representation, gauge-average the V integration in its quadratic
+form. The matrix norm estimate gives
+
+       |<f,W f>| <= (1-c/(1+2 beta)) <|f|,W |f|>
+                   <= (1-c/(1+2 beta)) lambda_W ||f||^2.
+
+The norm |f| is invariant at v, so replacing the averaged kernel by
+W in the scalar form leaves the integral equal. This argument covers
+isotypic multiplicities: equivalently take transformed components
+in a copy of the irreducible representation and sum their quadratic
+forms. The compact positive transfer commutes with each vertex action,
+so every nontrivial sector has some such vertex. For the unweighted
+one-link factor the same central estimate at k=beta applies directly
+to every nonconstant component by Peter-Weyl. This is the local
+charged-sector estimate also used in OriginalWilsonTemporalHolonomyAndChargedThreshold.txt.
+
+The top product eigenvector is unique. Every other tensor eigenvector
+excites at least one factor; the uniform bound from (4) or the vertex
+estimate proves (1) even before the global gauge restriction. To check
+(2), the trace of W is at most [sup C(q)]^4<=C(1+beta)^6, by its
+diagonal integral. These operators are positive trace class: the
+central electric convolution has a positive character expansion of
+finite diagonal sum, and M is bounded. The one-link trace is at most
+C(1+beta)^(3/2). The Perron eigenvalues are bounded below as proved
+above (one for an unused link). In each normalized factor the sum of
+the nth powers of excited eigenvalues is at most its normalized trace
+times exp[-c_kappa(n-1)/(1+beta)]. Multiply the traces over factors
+and use log(1+x)<=x. The globally projected trace includes the same
+Perron eigenvalue and is no larger than the unprojected trace. This
+proves (2) for the true thermal trace even if S fills a fixed fraction
+of the torus. No vacuum assumption on the unmodified theory follows.
+
+3. Reassembling the full positive action
+
+There is an eight-way partition with no constant spatial Fourier mode
+in the magnetic coupling contrast for ANY spatial orientation. Use
+coordinates modulo two. A base pattern has xy faces anchored at
+(0,0,0), yz faces at (0,1,0), and zx faces at (1,0,1). Repeat by
+even translations. Two faces of the same orientation in a pattern
+cannot share an edge. In the common y direction the xy and yz edges
+have different y parity, in the common z direction the yz and zx
+edges have different z parity, and in x the zx and xy edges have
+different x parity. The eight translates partition every spatial face
+once. Use kappa=8. Each mask then has exactly the original average
+coupling in each orientation on each 2-by-2-by-2 cell. Translation
+identifies all eight masked partition functions.
+
+For the same N,beta denote the full and single-mask time-cover
+partition functions by Z_n and Z_n^M. Retain identical Haar measures,
+additive action conventions and temporal normalization. The POINTWISE
+geometric mean of the eight unnormalized positive path densities on
+the full spacetime torus is the full density. Put D_n=log Z_n^M-log Z_n.
+Holder gives D_n>=0. More exactly exp(-D_n) is the integral of the
+geometric mean of the eight separately normalized path densities.
+For V_n=Z_n Z_(3n)/Z_(2n)^2-1 one has the identity
+
+ log(1+V_n) = log(1+V_n^M) + 2D_(2n)-D_n-D_(3n).                    (5)
+
+The first term on the right goes to zero faster than every mesh power
+at any fixed P by (2): its affine vacuum contribution cancels between
+the three covers. Thus along the actual mesh-first sequence the full
+three-cover log curvature equals the limit of the SECOND DIFFERENCE
+of a positive-density overlap cost. Individual costs need not have
+finite continuum limits. Exponential smallness in physical P of
+the limsup of this combination, with positive rate m_0, suffices for
+a full gap at least m_0 under the original quarter-source estimates.
+Indeed V_n and log(1+V_n) have the same small positive rate; the
+positive low-band measure of each original calibrated source on
+[eta,lambda] in (0,m_0) is bounded by const_F (1+exp(P lambda/2))
+sqrt(V_n)/(1-exp(-P eta/3)), as in ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt,
+sections 1-3. Take mesh, then period limits and use source density.
+This argument permits any number of almost degenerate thermal levels.
+
+There is also an exact formula for D_n on positive interpolating
+Wilson measures. Write X=beta sum_(space faces,all times)
+(8 1_pattern-1) Re U_p, and weight the FULL law by exp(s X),
+0<=s<=1, normalizing at each s. Since the count-weighted contrast is
+zero, using Re U_p or minus its Wilson price gives the same X.
+Spatial translation invariance gives E_0 X=0 at each period. Bounded
+finite-lattice differentiation twice and the integral remainder yield
+
+           D_n = integral_0^1 (1-s) Var_(s,n)(X) ds.                  (6)
+
+All couplings along this interpolation are nonnegative. Equations
+(5)-(6) isolate the remaining interaction in fluctuations of a
+specified spatial plaquette sum. The unresolved bound concerns
+2 Var_(s,2n)-Var_(s,n)-Var_(s,3n) after the common s integration;
+the variable X on each cover is its own full sum. Direct nonnegativity
+of each variance or of D_n does not determine this combination.
+
+4. Testing the missing comparison
+
+Even strict positivity, common kinetic energy and the same unique
+magnetic minimum do not ensure a gap under a geometric mean. Here
+is a finite transfer check. On Z_2 x Z_3 use the common positive
+symmetric stochastic convolution C=(1-e)P_block+e P_all, 0<e<1,
+where the projections average within one three-site block or all six
+sites. In the first block take magnetic amplitudes M_+=(1,a,d) and
+M_-=(1,d,a), 0<d<a<1. In the second block take both amplitudes
+constant r=sqrt((1+2ad)/3). Both have their unique maximum at the
+same site. The transfers M_+ C M_+ and M_- C M_- are related by a
+permutation. At e=0 their top and second eigenvalues are respectively
+(1+a^2+d^2)/3 and r^2. Their ratio stays bounded below one as e
+decreases. In contrast the geometric-mean amplitude M=(M_+ M_-)^(1/2)
+has mean square r^2 on BOTH blocks. Its transfer has exactly two
+nonzero eigenvalues r^2 and (1-e)r^2, by restriction to the two
+blockwise weighted constant vectors. The normalized gap closes.
+If an injective positive kinetic operator is wanted, transfer e^2
+of the weight of P_block to the identity. All entries stay strictly
+positive and the eigenvalues change by O(e^2). At n of order 1/e
+the two fast constituents have vanishing three-cover curvature,
+whereas that of the combined two-level transfer stays positive.
+This tests the direction of the required inequality in (5).
+
+In fact along the actual exponential interpolation
+M_s=M^(1-s) M_+^s, the block mean squares at e=0 are
+[1+2ad cosh(s log(a/d))]/3 and r^2. Every fixed s>0 has a strict
+gap, uniformly for s bounded away from zero. Their difference is of
+order s^2 near zero. Thus even pointwise fast decay at every fixed
+s>0, together with finite-regulator analyticity and equality of the
+two symmetry-related endpoints' partitions, cannot justify passing the
+rate to s=0. In this model the transition scale is s of order sqrt(e).
+
+Oscillating spatial coefficients can affect physical thermal
+curvatures even if their cell average vanishes. For a separate
+soluble comparison, take a massless scalar harmonic lattice on the
+same even N^3 spatial torus, continuous time in lattice units, with
+the constant coordinate removed. Give the x springs the positive
+strength 1+s(-1)^x, |s|<1, and the y,z springs unit strength.
+The perturbation has only the x wavevector pi. Diagonalization of
+the two-site cell gives squared frequencies
+
+ D_y+D_z+2 +/- 2 sqrt(cos^2 k_x + s^2 sin^2 k_x),  |k_x|<=pi/2.
+
+Indeed the two diagonal entries of the x stiffness are both 2;
+the off-diagonal is, up to a unit phase, (1+s)+(1-s)exp(2ik_x).
+The acoustic frequency at small k is |A_s k|+O_s(|k|^3) with
+A_s=diag(sqrt(1-s^2),1,1). Thus a second-order macroscopic change
+of speed already occurs. For time circles N,2N,3N on that same
+spatial lattice the limiting log three-cover curvature is exactly
+
+ sum_(z in Z^3, z nonzero) f(2pi |A_s z|),
+ f(x)=log[(1+exp(-x))^2/(1+exp(-x)+exp(-2x))].
+
+The oscillator geometric series yields f, with vacuum energies
+cancelled. Choose one representative of each folded momentum; the
+optical branch contributes O(N^3 exp(-c_s N)). The acoustic frequency
+is bounded below by c_s |k| on the reduced zone, so exponentially
+summable domination justifies the limit. f is strictly decreasing
+on x>0 (differentiate in exp(-x)). The resulting sum increases
+strictly for 0<|s|<1. Thus the absolute three-cover curvature of
+the difference of modulated and homogeneous log partitions stays
+nonzero on the matched cubes. In this scalar example the sign of
+2D_(2n)-D_n-D_(3n) is negative; it refutes an absolute cancellation
+from high spatial frequency alone, while the six-state example tests
+the opposite sign. Neither example is the original Wilson action.
+
+The currently proved estimates do not establish the upper bound in
+(5) for that action. The spatial dilution and zero coefficients are
+used only for the comparison measures. The left side of (5) and
+the full-law endpoint s=0 in (6) retain every Wilson plaquette.
+
+5. A positive lower bound on the contrast in the homogeneous theory
+
+Nontriviality of the granted homogeneous continuum theory fixes one
+sign that the comparison examples cannot decide. Take any nonzero
+physical time-difference source psi=(1-exp(-hH))G. Write mu for its
+normalized energy law and r=<psi,exp(-t_0 H)psi>/||psi||^2 at any
+fixed t_0>0. Thus 0<r<=1. Define physical band endpoints
+
+   u=log(2/r)/t_0,
+   v=min(u/4, sqrt(r)||psi||/(4h ||G||)).
+
+Then mu((v,u))>=7r/16. Indeed the contribution at E>=u to the
+Laplace transform is <=r/2, so at least r/2 of the probability
+lies below u. The weight at E<=v is <=h^2 v^2||G||^2/||psi||^2
+by the explicit time difference. All constants in this band
+selection concern the homogeneous physical source.
+
+Put w=r||psi||^2/5. Ordered source-Gram convergence for open-band
+tests gives, for all sufficiently large admitted physical periods P,
+liminf_mesh mu_(N,P)((v,u))>=w for the original unnormalized marked
+measure (2) of ThreeCoverThermalCurvatureAndSourceDifferenceBands.
+Its quarter-source bound in section 3 therefore implies
+
+ liminf_mesh V_n >= w^2 (1-exp(-Pv/3))^2 /
+                       [ D_F^4 (1+exp(Pu/2))^2 ].
+
+By (2) and (5), for a constant c_F>0 and all sufficiently large P,
+
+    liminf_mesh [2D_(2n)-D_n-D_(3n)] >= c_F exp(-Pu).                 (7)
+
+This is a lower bound for the overlap costs of the actual compact
+SU(2) path measures. It rules out an identically vanishing or favorable
+nonpositive residual after the mesh limit. In particular, extending the
+reference's divergent physical gap to the homogeneous action by a
+geometric-mean comparison would contradict its nontrivial physical
+source. More generally every u>m, with m the full mixed threshold,
+admits a positive-band witness by density, giving (7) with its own
+constant and sufficiently large P. This uses no knowledge of m's value.
+
+The positive interbox expansion in PositiveInterboxCouplingsAndThreeCoverDecay.txt
+also shows that the terminal strip of width d/[beta(1+beta)] contributes
+zero to (6)'s three-cover combination in the mesh limit. Since
+integral_0^1(1-s)ds=1/2, (7) forces a positive supremum, at least
+of order exp(-Pu), of the signed variance difference off that strip
+in the ordered limits. It gives the opposite inequality to the
+upper exponential estimate that would prove a positive physical gap.
+
+InterboxThermalCovers.lean verifies three supporting real inequalities
+and identities, including the overlap identity and band-to-curvature
+inversion. The transfer, interpolation and continuum arguments above
+are analytical. Finite checks are in
+scripts/probe_yang_mills_spatial_plaquette_partition.py.

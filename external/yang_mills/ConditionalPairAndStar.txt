@@ -1,0 +1,322 @@
+ACTUAL TWO-LINK CONTROL AND A THREE-DIRECTION CONDITIONAL BARRIER
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical intermediate results, not Lean verified or a novelty claim.
+
+PURPOSE AND RESULTS
+AngularConvolutionClosure.txt left the actual generated dependence
+uncontrolled. Here we integrate a genuinely coupled pair of Wilson
+links, with every exterior staple retained. For every beta>=0 its
+conditional product-metric scalar gap is at least
+
+             24/(beta^2+4sqrt(3)beta+16).                 (1)
+
+This is uniform in arbitrary exterior fields. It does not require
+the mixed interaction to be small. The proof uses a geometric
+inequality for a concave density depending on at most TWO Euclidean
+coordinates of S3, followed by a conditional response estimate.
+
+There is a sharp limitation on extending that geometric argument.
+An explicit four-link conditional block of the ORIGINAL4D Wilson
+model produces a concave potential of THREE coordinates. Its scalar
+gap, even tested by a restriction of a gauge-invariant Wilson-loop
+function, tends to zero exponentially as beta grows. This is an
+actual conditional example, rather than an arbitrary effective
+coupling. It is not a full-measure or physical mass-gap counterexample.
+
+1. A WEIGHTED INEQUALITY ON A CONVEX BALL
+For any log-concave probability nu supported in the closed Euclidean
+unit ball, and any smooth f,
+
+ Var_nu f <=(1/2) E_nu[(1-|x|^2)|grad f|^2].            (2)
+
+Only dimension2 is needed below. Here is a direct localization proof
+that also explains the vanishing weight at the boundary.
+
+First take a log-concave density exp(Phi) on an interval[a,b]. The
+one-dimensional inequality is
+
+ Var f <=(1/2) E[(t-a)(b-t)(f')^2].                    (3)
+
+After affine rescaling to[-1,1], set s=1-x^2. The positive generator
+is A=-s d^2+(2x-sPhi')d. Differentiating an eigenfunction produces
+B=-s d^2+(4x-sPhi')d+(2+2xPhi'-sPhi''). The comparison h=exp(-Phi/2)
+obeys exactly
+
+ Bh/h=2-(1/2)sPhi''+(1/4)s(Phi')^2>=2.
+
+B is symmetric in weight s exp(Phi). The ground-state identity and
+the vanishing endpoint term prove (3) for smooth positive densities.
+General interval log-concave measures follow by smooth convex-potential
+approximation and weak limits, keeping f and the weighted derivative
+continuous. A point mass has variance zero.
+
+For completeness, the needed localization can be proved by successive
+cuts. Suppose (2) fails. Center f and choose delta>0 such that the
+expectation of h=f^2-(1/2)(1-|x|^2)|grad f|^2 exceeds delta. In a
+full-dimensional convex support K, choose a hyperplane bisecting its
+Lebesgue volume and also making the integral of f over either half
+zero. Such a plane exists: for each unit normal take its volume
+median; the integral of f on the selected half is continuous and
+changes sign when the normal is reversed. The sphere of normals is
+connected in dimension at least2.
+
+At least one half still has conditional expectation of h above delta.
+Retain it and iterate. The nested convex supports have volumes tending
+to zero. A weak subsequential limit of the normalized conditional
+probabilities is log-concave, has E f=0 and E h>=delta, and is supported
+on a lower-dimensional convex set. Repeat in its affine span if
+necessary. Weak closure and marginalization of log-concave measures
+justify the lower-dimensional passage; in dimension2 the first limit
+is already a segment or a point. Continuity of f,h preserves the two
+integral constraints.
+
+A point gives h<=0 because f=0 there, a contradiction. On a segment
+x=x_perp+t v, with |v|=1 and x_perp perpendicular to v, the enclosing
+unit-ball chord has endpoints t=+/-R, R^2=1-|x_perp|^2. If the limit
+measure's support is[a,b] within that chord, then
+
+ 1-|x|^2=(R-t)(R+t)>=(b-t)(t-a).
+
+Also |grad f|^2>=(d f/dt)^2. Equation (3) therefore makes E h<=0,
+again a contradiction. This proves (2). The argument handles convex
+restrictions rather than assuming a tensor-product density.
+
+2. A CONCAVE TWO-COORDINATE S3 DENSITY HAS GAP AT LEAST1
+Write a unit quaternion as
+
+ q=(x_1,x_2,sqrt(1-|x|^2)cos phi,sqrt(1-|x|^2)sin phi).
+
+Haar measure projects to UNIFORM Lebesgue measure on the unit disk
+in x and uniform circle measure in phi. For density exp(Phi(x)),
+where Phi is concave, the x marginal is log-concave. The round-S3
+Dirichlet integrand is exactly
+
+ grad_x F^T(I-xx^T)grad_x F
+                       +(1-|x|^2)^(-1)|partial_phi F|^2. (4)
+
+The circle-constant sector has gap at least2 by (2), because
+I-xx^T >=(1-|x|^2)I. Every nonzero circle Fourier sector has the
+second term at least its squared norm. Orthogonality of the sectors
+therefore proves
+
+              gap_S3(exp(Phi(x_1,x_2)) Haar)>=1.        (5)
+
+One can first prove this for restrictions of polynomials and extend
+by form density, avoiding any coordinate regularity assertion at the
+collapsed boundary circle. The constant1 is sharp over this class:
+Phi=-K|x|^2 concentrates on the remaining unit circle. The test q_3
+has Rayleigh quotient (1-E q_3^2)/E q_3^2 tending to1.
+
+3. AN ACTUAL COUPLED WILSON PAIR
+On a periodic4D lattice with sides>=4, choose distinct links sharing
+exactly one elementary plaquette. Their exact conditional density,
+after separate orthogonal quaternion changes of variables, is
+
+ exp[A.q+B.r+beta q.r] Haar(dq)Haar(dr).               (6)
+
+The shared face is bilinear and its transport is orthogonal. Every
+other incident face gives one linear staple; they are all included
+in A,B. The proof below allows arbitrary A,B in R4, not merely their
+Wilson bounds. Pairs sharing additional faces are not included.
+
+Integrating q gives the exact r marginal
+
+ exp[B.r] z(|A+beta r|) Haar(dr), z(k)=2I_1(k)/k.      (7)
+
+Its logarithm depends only on the span of A,B, of dimension at most2,
+and is concave as a function of those Euclidean coordinates. Indeed
+log z(sqrt(a+b t)) is concave in t whenever a>=|b|. Its second
+derivative has the sign of m'(k)-m(k)/k<=0, m=I_2/I_1. This is the
+proved tilted-S3 covariance comparison in StripResponseLocalization.txt
+and StripGaugeSectors.txt, including the analytic zero-field limit.
+The linear B term does not change concavity. Thus (5) bounds the
+ACTUAL marginal gap below by1, with no bounded-perturbation loss.
+The q marginal has the same property with the roles reversed.
+
+Each conditional q|r is a tilted Haar law with scalar gap>=3 and
+covariance matrix<=I/4, uniformly in its resultant field. Set
+D_q=E|grad_q F|^2 and D_r=E|grad_r F|^2. For P F=E[F|r], differentiation
+of the actual conditional density gives the score beta q. Hence
+
+ ||grad_r P F||_(L2) <=sqrt(D_r)+beta sqrt(D_q/12).
+
+Here the response norm uses operator covariance<=1/4 and conditional
+Var(F)<=E|grad_q F|^2/3. There is no factor of four from the ambient
+quaternion dimension. Total variance and the marginal gap1 give
+
+ Var F <=D_q/3+(sqrt(D_r)+beta sqrt(D_q/12))^2.
+
+Apply the same inequality in the opposite order and average. Using
+sqrt(D_q D_r)<=(D_q+D_r)/2 gives
+
+ Var F <=[2/3+beta/(2sqrt(3))+beta^2/24](D_q+D_r),
+
+which proves (1). The simpler comparison3exp(-2beta), perturbing
+the independent tilted laws by just the shared face, is separately
+valid and can be used when larger. No global tensorization of pairs
+is asserted. The full4D exterior covariance is still present.
+
+4. THREE CONCAVE COORDINATES CAN PRODUCE AN ACTUAL CONDITIONAL BARRIER
+Use a periodic lattice of sides at least6. All links in transverse
+directions1,2,3 are fixed to identity. Keep exactly four direction0
+links free, based at0,e_1,e_2,e_3. Call them q,u_1,u_2,u_3.
+All other direction0 links are fixed as specified below or to identity.
+These four links have exactly three internal shared plaquettes and
+18 exterior plaquettes. There are no direct leaf-leaf interactions.
+
+For every j<k set the outside direction0 link at e_j+e_k to+1.
+For every ordered j!=k set that at e_j-e_k to-1. Set those at2e_j
+to the unit imaginary quaternion e_j (i,j,k respectively). The five
+exterior neighbors of leaf j sum to e_j: two+1 and two-1 cancel.
+The three remaining exterior neighbors of q are at-e_j. Choose their
+unit quaternion values p_j so that
+
+ sum_j p_j= -c_beta(i+j+k),
+ c_beta=m(sqrt(2)beta)/sqrt(2).                       (8)
+
+This is always possible: the target vector has norm less than sqrt(3/2),
+below3. Take one-third of that vector plus three equal-length vectors
+120 degrees apart in a perpendicular plane. These boundary links are
+distinct from all the preceding ones. The choice may depend on beta,
+as is allowed when testing an exterior-uniform conditional assertion.
+
+The COMPLETE four-link conditional log density, up to a constant, is
+
+ beta sum_(j=1)^3 q.u_j + beta sum_(j=1)^3 e_j.u_j
+                         -beta c_beta sum_(j=1)^3 q_j. (9)
+
+No surrounding plaquette is omitted. Integrating the three leaves
+independently conditional on q gives the exact central marginal
+
+ H_beta(q)=-beta c_beta sum_j y_j
+                  +sum_j log z(beta sqrt(2+2y_j)),
+ q=(x,y_1,y_2,y_3), x^2+|y|^2=1.                    (10)
+
+H_beta is strictly concave in y for beta>0, and its gradient vanishes
+at y=0 by (8). It has two equal spherical maxima, q=+1 and q=-1.
+The projection of Haar to THREE coordinates has density proportional
+to(1-|y|^2)^(-1/2); it is not the log-concave disk law in section2.
+The two lifts of the interior ball are distinct. Thus (5) is not
+extended to three coordinates by the same ambient concavity argument.
+
+5. EXPLICIT EXPONENTIAL UPPER WITNESS, WITH ORIGINAL CONDITIONAL METRIC
+Let chi(x)=sin(pi x) for|x|<=1/2 and sign(x) otherwise. This is C1
+and belongs to the Dirichlet form domain. Equation (10) is invariant
+under x->-x, so E chi=0. With p_beta=Prob(|x|<=1/2),
+
+ Var chi>=1-p_beta,  E|grad_q chi|^2<=pi^2 p_beta.
+
+The full four-link conditional test depends on q alone, so its energy
+is exactly this central energy; no product-holonomy metric factor is
+inserted or dropped. It follows that
+
+ gap_conditional <=pi^2 p_beta/(1-p_beta).             (11)
+
+Here is an entirely explicit upper bound for p_beta. Define
+F(y)=sum_j[sqrt(2+2y_j)-y_j/sqrt(2)]. Since the second derivative
+of sqrt(2+2t) is -(2+2t)^(-3/2)<=-1/8 on(-1,1],
+
+ F(y)<=3sqrt(2)-|y|^2/16.
+
+On|y|<=1/2 the reverse bound F(y)>=3sqrt(2)-|y|^2/2 also holds.
+The one-spin Riccati comparison m(k)>=1-2/k gives
+0<=beta(1-m(sqrt(2)beta))/sqrt(2)<=1.
+The normalized Haar cap of chord radius r<=1 has mass at least r^3/12.
+Using radius(1+k)^(-1/2) in the z integral gives, for k>=0,
+
+ k-1/2-log12-(3/2)log(1+k)<=log z(k)<=k.
+
+Consequently H_beta-beta F is at most sqrt(3) and at least
+-3/2-3log12-(9/2)log(1+2beta)-sqrt(3).
+The middle band has |y|^2>=3/4. A cap of chord radius beta^(-1/2)
+around+1 has |y|^2<=1/beta and Haar mass at least beta^(-3/2)/12.
+For beta>=4 these estimates imply
+
+ p_beta <=12^4 exp(2+2sqrt(3)) beta^(3/2)
+                   (1+2beta)^(9/2) exp(-3beta/64).    (12)
+
+In particular the bound tends to zero exponentially. At beta4096,
+12^4<2^15, exp(2+2sqrt(3))<3^6<2^10, beta^(3/2)=2^18,
+(1+2beta)^(9/2)<2^63, and exp(-192)<2^-192. Thus
+p_beta<2^-86. With pi^2<10, (11) is strictly below2^-81.
+This finite certificate uses elementary rational bounds, not a tiny
+floating-point probability or an assumed asymptotic regime.
+
+The test is the restriction of a genuine gauge-invariant function:
+complete the central link with an outside path going two steps in
+the negative1 direction, across direction0, and back. All links in
+that alternative path are fixed identity in this assignment. Its
+six-link Wilson loop has trace x. Apply chi to that loop trace.
+The pair of maxima is therefore distinguishable by an invariant
+observable under the fixed exterior. These are not two copies of a
+gauge orbit that the observable must identify.
+
+The selected exterior is not asserted typical. The conditional
+Rayleigh quotient is continuous in the exterior at finite beta,
+so it also bounds the essential infimum over exteriors. This does
+NOT bound the full-measure Rayleigh quotient: fluctuations and
+derivatives in the outside links have not been controlled.
+
+There is also a quantitative dependence consequence using the NEW
+pair bound itself. In this four-link conditional law, let P_j resample
+the pair(q,u_j) given the other two leaves, and put K=sum_j(I-P_j).
+Every such two-link conditional satisfies (1), with c_pair its lower
+bound. Nevertheless for the test above,
+
+ <chi,K chi>=sum_j E Var_(q,u_j)(chi)
+         <=(3/c_pair)E|grad_q chi|^2.
+
+Thus gap(K)<=(3/c_pair)pi^2 p_beta/(1-p_beta). If an approximate
+tensorization Var F<=C sum_j E Var_(q,u_j)(F) is asserted, it must have
+
+ C>=c_pair(1-p_beta)/(3pi^2 p_beta).                  (13)
+
+This grows exponentially in beta despite the polynomial pair bounds.
+At beta4096, beta^2+4sqrt(3)beta+16<2beta^2, so c_pair/3>2^-22.
+Together with (11)-(12), (13) requires C>2^59. This concerns the
+actual conditional star and its pair-resampling operator, not the
+full Wilson or physical generator. It identifies a specific large
+dependence cost that cannot be removed by quoting good pair gaps.
+
+6. CONSEQUENCE FOR THE MASS-GAP ATTEMPT
+The new pair bound handles one actual interaction at arbitrary beta
+with a polynomial cost. The star example shows why an all-beta
+constant marginal gap cannot be inferred solely from the ambient
+concavity produced by additional integrations. Exterior-uniform
+four-link constants must allow an exponentially small beta dependence
+for this block geometry. No impossibility for larger blocks, weighted
+estimates, or the physical mass gap follows.
+
+The next required estimate must retain the cost and probability of
+these conditional barriers, or use block variables/updates that avoid
+them. We have not bounded that cost under the full4D law or a low-state
+weighted law. Actual cross-block covariance and physical cutoff scaling
+remain open. The earlier beta<sqrt(14/135) full auxiliary window is
+unchanged. No overall unsurpassable obstruction has been established.
+
+FOLLOW-UP: THIS SPECIFIC BARRIER HAS A CONTROLLED WEIGHTED COST
+WeightedStarBarrierControl.txt identifies three outside anchor links
+whose force is at least4 for every choice of the four free links at
+the boundary above. It proves stronger joint force exponential moments
+under actual low-eigenstate gradient weights, supplies a LOWER gap
+bound for this conditional star, and combines them on a gauge-invariant
+exterior neighborhood of chord radius1/256. The expected inverse gap
+times that neighborhood indicator is at most an explicit polynomial
+factor times exp(-3beta/4), uniformly in volume and fixed assignments
+of such stars to gradient components. Thus the large conditional
+tensorization cost above is real, but this particular family's weight
+can be paid in a low-state argument. Other boundary configurations,
+especially small-force ones, and the physical cutoff target remain open.
+
+Validation: scripts/probe_yang_mills_conditional_pair_star.py.
+Finite quadratures, polynomial Ritz values (upper estimates), exact
+symbolic comparisons, original plaquette checks, and a rational
+barrier certificate supplement the analytical derivations above.
+
+The one-dimensional comparison extends the calculation already in
+StripGaugeSectors.txt. The localization argument is supplied here;
+its use of marginal/weak closure is the usual log-concave integral
+inequality, with marginalization as in Prekopa(1973), Theorem6:
+https://rutcor.rutgers.edu/Prekopa/pdf/SCIENT2.pdf . Bessel recurrences
+underlying the reused tilted-S3 comparison are in NIST DLMF10.29:
+https://dlmf.nist.gov/10.29 . No unrelated literature claim is used.

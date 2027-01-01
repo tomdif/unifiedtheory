@@ -1,0 +1,412 @@
+EXACT HOLONOMY COMPARISON, AND WHY IT DOES NOT YET CONTROL TRAPPING
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical argument with independent diagnostics; not Lean verified.
+
+FOLLOW-UP (2026-11-15): BoundaryProjectiveDiameter.txt proves a genuine
+volume-growing rectangle diameter for the FULL physical boundary kernel,
+including gauge averaging and center-neutral restriction. Ground-state
+normalization leaves that diameter unchanged. This limits global
+pointwise contraction as a route to uniform physical decay; it does not
+invalidate the fixed-cross-section bounds below or disprove an L2 gap.
+
+1. Question and scope
+StableFluxHolonomy.txt gives a nonflat stationary local minimum, a
+constant-action holonomy path to instability, and a localized leading
+Laplace density which favors that escape. The density expansion loses
+control when a normal Hessian eigenvalue vanishes. Can transfer positivity
+give an exact replacement across that boundary?
+
+There is an exact replacement for ONE comparison: trivial spectator
+holonomy maximizes a specified conditional partition function, even with
+a layerwise cutoff around the flux field. This holds at every finite beta
+and through the classical stability boundary. It is not monotonicity in
+the holonomy, a Poincare inequality, or a bound under a low-state weight.
+
+Section6 gives a positive, positivity-preserving, rotation-commuting
+transfer operator for which the same comparison is STRICT away from the
+trivial twist, yet its twist density has an exponentially small diffusion
+gap. Thus the remaining distinction cannot be omitted from this route.
+That example is a circle model, not a Wilson counterexample or a
+counterexample to the physical Yang--Mills mass gap. Section7 adds a
+quantitative Wilson transfer contraction at fixed cross-section, whose
+explicit deterioration with that cross-section is retained. Section8
+gives elementary polynomial-in-beta angular-gap bounds and improves
+their length dependence when the other spectator winding is noncentral.
+Their unfavorable volume dependence and lack of low-state control
+are retained explicitly.
+
+2. Specify the Wilson conditional integral before comparing it
+Use a periodic four-dimensional SU2 lattice, every side at least4,
+  S=sum_p(1-Re H_p), mu_beta proportional to exp(-beta S) Haar.
+Let L=N_2 and h=exp(k phi/L), and FIX every direction2 link to h.
+Also FIX every direction3 link to a common h3=exp(k alpha3).
+Integrate all direction0 and direction1 links with their product Haar
+measure. This is the continuous version of the actual Wilson conditional
+density at this exterior; no plaquettes are deleted. Its unnormalized
+partition function will be denoted Z(phi). It is not the full Wilson
+marginal of a winding-loop trace. In particular, freezing all links in
+two directions is a very restrictive exterior condition.
+The angular gaps below refer to the explicitly defined density
+Z_chi(phi)dphi on phi modulo pi, with a flat-angle prior and unit angular
+metric. No identification with the Haar pushforward of a Wilson loop
+or with the full configuration-space metric is assumed.
+
+Write r=x2 and y=(x0,x1,x3). A layer variable X_r consists of its two
+links X_(y,0),X_(y,1) at each y. There are M=2 N0 N1 N3 such links.
+For unit quaternions, Re(q r^-1)=q dot r. Set C_g q=g q g^-1.
+The action is EXACTLY
+  S=sum_r V(X_r)+sum_(r,l)[1-X_(r,l) dot C_h X_(r+1,l)]. (1)
+The layer action V contains every01,03,13 plaquette. For example,
+  H_(mu,3)(y)=X_(y,mu) h3 X_(y+e3,mu)^-1 h3^-1,
+for mu=0,1. The23 plaquettes are1. Since h and h3 commute, V is invariant
+under simultaneous C_exp(k a) conjugation of every layer link.
+
+We may also insert the SAME bounded, continuous nonnegative cutoff chi
+on each layer, provided chi is invariant under those conjugations and
+is nonzero on an open set. The resulting integral Z_chi(phi) has the
+additional factor product_r chi(X_r). For example, squared distances
+from the Abelian flux layer, or its based01 holonomies, give such
+cutoffs: their reference quaternions commute with k. This localization
+is specified before integration and is not an eigenfunction weight.
+
+3. Remove the distributed twist exactly
+Change variables Y_r=C_(h^r) X_r. Haar measure, V and chi are invariant.
+Every interlayer coupling becomes Y_r dot Y_(r+1), except the seam,
+which becomes Y_(L-1) dot C_g Y_0, where g=h^L=exp(k phi).
+
+On the layer Hilbert space L2(product Haar), define
+  T_beta(X,Y)=exp[-beta sum_l(1-X_l dot Y_l)],
+  W(X)=chi(X) exp[-beta V(X)],
+  K=M_(sqrt W) T_beta M_(sqrt W),
+  R_g f(X)=f(C_(g^-1) X).
+Multiplying kernels around the chain, including the seam, proves
+  Z_chi(phi)=Tr(K^L R_g).                                (2)
+The same statement without a cutoff uses chi=1. The sign convention
+in R_g makes the diagonal kernel in(2) K^L(X,C_g X).
+
+The central kernel e^(beta q dot r) is positive semidefinite: expand
+the exponential, and use
+  (q dot r)^n=<q^(tensor n),r^(tensor n)>.
+The product over links preserves positivity, as does multiplication by
+sqrt W on both sides. Thus K>=0 as a self-adjoint OPERATOR; pointwise
+positivity alone would not prove this. It also has a nonnegative kernel.
+The bounded continuous positive kernel is trace class on this compact
+space (equivalently apply its feature expansion and monotone convergence
+to its diagonal); Tr K=integral W, because T_beta(X,X)=1.
+It commutes with R_exp(k a).
+
+These claims require neither weak coupling nor a positive classical
+Hessian. They apply equally at the soft-mode boundary and on its other
+side. They are finite-volume statements with no hidden Gaussian law.
+
+4. Positive charge coefficients give a strict global comparison
+Conjugation by exp(k(a+pi)) equals conjugation by exp(k a), so the
+representation splits into charge spaces H_n with character exp(2in a),
+n in Z. Write Pi_n for their orthogonal projections and
+  c_n=Tr(K^L Pi_n)>=0.
+The sum of the c_n equals Tr K^L<infinity. Since K has a real kernel,
+complex conjugation exchanges charges n and -n, and c_n=c_(-n).
+Equation(2) therefore gives the absolutely convergent expansion
+  Z_chi(phi)=c_0+2 sum_(n>=1)c_n cos(2n phi),
+  Z_chi(0)-Z_chi(phi)
+       =2 sum_(n>=1)c_n[1-cos(2n phi)]>=0.              (3)
+The defining integral is strictly positive: W is positive on a set of
+positive Haar measure and all interlayer factors are positive. Hence
+  0<Z_chi(phi)<=Z_chi(0)                                (4)
+for all real phi and beta>=0. This also proves positivity of every
+finite Toeplitz matrix [Z_chi(phi_i-phi_j)].
+
+For beta>0 the last inequality is strict unless phi is a multiple of pi.
+To see the needed c_1>0, first note that T_beta is strictly positive as
+a quadratic form on nonzero L2 functions. A zero quadratic form would
+make all polynomial moments vanish in its positive tensor expansion;
+polynomials on a product of spheres are dense. Choose a nonzero charge1
+function f with sqrt(W)f nonzero. Such an f exists because W is positive
+on an invariant open set, which contains configurations with a nonzero
+charged quaternion coordinate. Then <f,Kf>>0, so the positive compact
+operator K restricted to charge1 is nonzero. Consequently c_1>0.
+Its contribution alone makes the right side of(3) positive whenever
+phi is not in pi Z. At beta=0 all nonzero charges vanish instead.
+
+No lower bound for c_1/Tr K^L uniform in beta or volume is established.
+Equation(3) does not make Z_chi decreasing on[0,pi/2]: higher charge
+cosines can have either derivative sign there.
+
+5. What this adds, and what it does not compare
+Take the N4 flux layer from StableFluxHolonomy.txt, keep h3=exp(k pi/8),
+and vary the direction2 winding angle phi. Cutoffs in section2 can
+equal1 at this layer and be supported in any sufficiently small
+conjugation-invariant neighborhood of it. Formula(4) compares the exact
+localized conditional integrals for phi=pi/2 and phi=0, and every
+intermediate phi. It extends an endpoint preference beyond the earlier
+leading determinant calculation, with no expansion error at a zero
+normal eigenvalue. The cutoff integral includes all allowed interacting
+fluctuations of the unfrozen links.
+
+This is a different localization from the full normal tube used in the
+earlier Laplace expansion. The variables frozen here have no fluctuations,
+and the cutoff is a product over layers. One must not identify the two
+densities, or replace either by the full Wilson holonomy marginal.
+
+In particular an actual weight |F(U)|^2 or |dF(U)|^2 need not factor
+over layers into the same nonnegative multiplier. For such a weight the
+operator K^L representation used above is not supplied. An eigenvalue
+equation has not yet given the needed substitute. Even an unweighted
+global maximum comparison would not control bottlenecks, as follows.
+
+6. Test the proposed inference against an exact positive-transfer model
+On the circle theta modulo2pi use the heat semigroup H_t=exp(t d_theta^2)
+and the half-turn Jf(theta)=f(theta-pi). For0<epsilon<1/2 put
+  B_t=H_t[(1-epsilon)I+epsilon J].
+This is a compact positive self-adjoint operator, with a smooth strictly
+positive kernel; it is positivity preserving and commutes with rotations.
+Its Fourier eigenvalues are
+  b_n=exp(-t n^2)[1-epsilon+epsilon(-1)^n]>0.
+For any fixed integer L>=1 put tau=Lt and
+  p=[1+(1-2epsilon)^L]/2, so1/2<p<1.
+The normalized twist trace of B_t^L is the probability density
+  z_tau(theta)=p h_tau(theta)+(1-p)h_tau(theta-pi),      (5)
+where, with respect to Lebesgue measure,
+  h_tau(theta)=(4pi tau)^(-1/2)
+                   sum_(j in Z)exp[-(theta-2pi j)^2/(4tau)].
+Indeed the unnormalized trace is2pi z_tau, and its Fourier coefficients
+are b_n^L=exp(-tau n^2)[p+(1-p)(-1)^n]>0.
+Thus z_tau(theta)<z_tau(0) for theta not in2pi Z, just as in(4).
+It has the stronger strict coefficient property too.
+
+Nevertheless its weighted gradient diffusion gap tends to zero
+exponentially in1/tau. Here is an explicit variational proof.
+Let f be1 on |theta|<=pi/4, -1 on |theta|>=3pi/4 (using[-pi,pi]),
+and linear on the two intervening intervals. It is periodic, Lipschitz,
+and |f'|=4/pi only on the transition intervals. A N(0,2tau) variable
+leaves[-pi/4,pi/4] with probability at most
+  delta=2 exp[-pi^2/(64tau)].
+Wrapping can only lower the bound needed for either peak. Therefore
+  integral |f'|^2 z_tau <=(16/pi^2)delta.
+The two plateaus have masses at least p(1-delta) and(1-p)(1-delta).
+The independent-copy formula for variance consequently gives
+  Var_(z_tau)(f)>=4p(1-p)(1-delta)^2.
+For delta<=1/2, the Rayleigh principle implies
+  gap(z_tau)<=32/[pi^2 p(1-p)] exp[-pi^2/(64tau)].       (6)
+All constants are explicit. For epsilon=1/4,L=4, p=17/32 and
+p(1-p)=255/1024. There are two narrow populated regions separated
+by a very low-density transition, despite the strict global maximum
+at the trivial twist and strictly positive Fourier coefficients.
+
+This proves only that transfer positivity, positive charge coefficients,
+and the strict comparison(4) do not logically entail a uniform gap.
+It does not establish such a bottleneck for the Wilson conditional law.
+Nor is the diffusion in(6) the physical Yang--Mills Hamiltonian.
+
+7. An exact exponential bound at fixed transverse cross-section
+The Wilson kernel supplies more than abstract positivity:
+  a<=T_beta(X,Y)<=1, a=exp(-2beta M), M=2 N0 N1 N3.     (7)
+This gives a quantitative result for any of the layer cutoffs above.
+For beta>0 put rho=1-a. Let kappa0 be K's largest eigenvalue. The
+strictly positive kernel on the support of W gives a simple positive
+ground vector sqrt(W)u. Its equation is
+  kappa0 u(X)=integral T_beta(X,Y)W(Y)u(Y)dY.
+If B=integral W u, (7) gives a B<=kappa0 u(X)<=B.
+The ground-state Markov transform therefore satisfies
+  P(X,dY)=T_beta(X,Y)W(Y)u(Y)/(kappa0 u(X)) dY
+          >=a nu(dY),  nu(dY)=W(Y)u(Y)/B dY.           (8)
+This is a uniform minorization on this fixed layer space; no curvature
+bound for V or location of its minima is required.
+
+Write P=a nu+(1-a)Q. For every bounded real f,
+  osc(Pf)<=rho osc(f).
+Every nonzero-eigenvalue eigenfunction of K becomes bounded after the
+ground-state transform: its integral equation has bounded kernel and u
+has a positive lower bound. Applying the oscillation inequality to it
+proves
+  0<=kappa_j/kappa0<=rho, j>=1.                       (9)
+The zero eigenvalues cause no problem. This also proves simplicity of
+the ground eigenvalue directly. Its positivity and rotation invariance
+put the ground vector in charge0.
+
+If A=integral W, then Tr K=A, and the Rayleigh quotient of sqrt(W)
+gives kappa0>=a A. Combining(3),(9) and Z_chi(0)>=kappa0^L yields
+  0<=1-Z_chi(phi)/Z_chi(0)
+       <=d_L:=2 a^(-1) rho^(L-1).                    (10)
+For clarity, the estimate is
+  Z_chi(0)-Z_chi(phi)
+    <=2 Tr(K^L on the complement of the ground vector)
+    <=2(rho kappa0)^(L-1) Tr K.
+It is uniform in phi, h3, and the invariant layer cutoff. Beta=0 is
+handled directly: K has rank1, and Z_chi is constant in phi.
+
+There is consequently a CONDITIONAL holonomy Poincare bound when d_L<1.
+On the adjoint-twist circle phi modulo pi, give phi density proportional
+to Z_chi(phi) with respect to dphi, and use the unit angular metric.
+Its maximum/minimum density ratio and the Haar-circle gap4 imply
+  gap_phi>=4(1-d_L).                                  (11)
+For example, L-1>=a^(-1)log(4/a) implies d_L<=1/2 and gap_phi>=2.
+This is a specified one-dimensional measure and metric. It is not the
+full gauge-field marginal, nor an induced-metric comparison to the
+physical Hamiltonian. In particular, a winding-angle change in the
+classical flux family has the N^2 metric cost recorded in the earlier
+note; that cost cannot simply be dropped in an attempted lift.
+
+Also, in the stationary ground-state Markov chain of P, (9) gives for
+square-integrable layer observables F,G at separation r
+  |Cov(F(X_0),G(X_r))|
+       <=rho^r sqrt[Var_pi(F)Var_pi(G)],
+  pi(dX)=W(X)u(X)^2 dX/integral W u^2.                 (12)
+This is the infinite-length cylinder limit of the specified conditional
+Wilson model, with fixed transverse sizes and fixed spectator links.
+It is an actual exponential estimate, with rate
+  m_cylinder=-log(1-exp(-2beta M)).
+It applies to this classical conditional transfer problem. It is not
+the requested vacuum-subtracted heat bound for the full four-dimensional
+Yang--Mills theory.
+
+The limitation is explicit. On an isotropic N^4 lattice, L=N and M=2N^3,
+so a=exp(-4beta N^3). The rate from(12) then tends to zero as the
+cross-section grows at fixed positive beta. The sufficient length for
+(11) grows like (4beta N^3+log4)exp(4beta N^3), rather than N. Thus
+(10)-(12) do not provide a positive mass bound surviving the required
+volume/cutoff limit. This is the failure of this estimate, not evidence
+that the physical mass vanishes. The circle example in section6 explains
+why simply discarding the quantitative dependence from(7) is invalid.
+
+8. Charged amplitude, a distributed twist, and polynomial beta bounds
+Write z_l=(X_l,1,X_l,2) for the two quaternion coordinates rotated by
+conjugation about k, and put Q(X)=sum_l |z_l|^2. Only the seam depends
+on phi in(2). The ratio of twisted to untwisted seam factors is
+  exp[beta B_phi(X,Y)],
+  B_phi=sum_l z_(X,l) dot (Rot_(2phi)-I) z_(Y,l),
+  |B_phi|<=2|sin(phi)| sqrt[Q(X)Q(Y)].                 (13)
+This is a pointwise identity and bound, with every neutral coordinate
+unrestricted. Under the normalized untwisted chain, the two seam layers
+have the same Q expectation by cyclic invariance. Jensen followed by
+Cauchy--Schwarz thus gives
+  Z_chi(phi)/Z_chi(0)
+     >=exp[-2beta |sin(phi)| E_(0,chi) Q].              (14)
+Together with(4) and Haar comparison, it implies the unit-metric bound
+  gap_phi>=4 exp[-2beta E_(0,chi) Q].                  (15)
+Here E_(0,chi) is the actual untwisted conditional Wilson chain, including
+its specified cutoff; it is not a Gaussian expectation or a low-state
+weight. No layer independence was used.
+
+For example if an invariant cutoff enforces Q<=R^2/beta, the exact
+conditional holonomy gap is at least4exp(-2R^2), uniformly in beta and L.
+This remains true when the classical flux Hessian is degenerate.
+An R independent of volume restricts the TOTAL charged amplitude: it is
+not a temperature-scale bound per link. Taking a fixed thermal allowance
+per link instead makes R^2 proportional to M. Neither the probability
+nor the low-state weight of such a cutoff has been controlled here.
+
+Distributing the twist improves its length dependence. Compare the
+original action(1), with h=exp(k phi/L), directly with h=1. Under the
+untwisted chain the joint law of consecutive layers X,Y is symmetric
+under exchange, because its density is proportional to K(X,Y)K^(L-1)(Y,X).
+The expectation of sum_l z_X dot J z_Y is therefore zero, where J is
+the antisymmetric quarter-turn matrix. If C=E sum_l z_X dot z_Y, then
+the expected exponent for the distributed twist is exactly
+  -2beta L sin^2(phi/L) C.
+Since C<=E Q, Jensen now gives
+  Z_chi(phi)/Z_chi(0)
+     >=exp[-2beta L sin^2(phi/L) E_(0,chi) Q].         (15a)
+Use the representative |phi|<=pi/2, permitted by(3). In particular
+  gap_phi>=4exp[-2beta L sin^2(pi/(2L)) E_(0,chi) Q].  (15b)
+Reflection of the layer chain, not a presumed sign of a fluctuating
+current, is what removes the term linear in sin(2phi/L).
+
+We can also bound the expectation in(15) for chi=1 without imposing this
+cutoff. Assume the fixed direction3 winding holonomy is noncentral, and
+define its positive charged Laplacian minimum
+  d3=min_(j=0,...,N3-1)[2-2cos(2alpha3+2pi j/N3)]>0.
+For each mu=0,1, the exact mu3 action is
+  (1/2)sum_y |X_(y,mu)-C_h3 X_(y+e3,mu)|^2.
+Fourier transformation ONLY of its charged real two-vector gives
+  sum_(mu3 faces) (1-Re H)>= (d3/2) Q(X).
+The other faces have nonnegative action, so for the full untwisted chain
+  S>=(d3/2)sum_r Q(X_r).                               (16)
+This is an exact bound on the nonlinear compact-group fields: the
+plaquette terms involving a frozen spectator are already quadratic
+chord distances. No normal-Hessian approximation is used.
+
+Here is a crude explicit bound on the actual action expectation.
+For beta>=1 restrict each of the ML integrated links to the geodesic
+ball of radius r=beta^(-1/2) about1. Its normalized S3 Haar volume is
+  (2/pi)integral_0^r sin^2(t)dt>=r^3/(6pi),
+using sin(t)>=t/2 for0<=t<=1. Every01 plaquette has chord distance<=4r
+from1 and action<=8r^2. Each02,12,03,13 plaquette has chord distance<=2r
+and action<=2r^2; the23 faces are1. Counting V=ML/2 sites gives S<=8MLr^2.
+The same small-ball estimate works at EVERY phi: the reference links1
+commute with both spectators, and the two-link plaquette estimates are
+unchanged. Consequently the uncut partition function obeys
+  Z_beta(phi)>=[exp(-8)/(6pi beta^(3/2))]^(ML).         (17)
+
+Nonnegativity of S gives Z_(beta/2)(0)<=1. Its expectation decreases
+with inverse temperature, since d E_beta S/d beta=-Var_beta(S). Thus
+  (beta/2)E_beta S
+    <=log Z_(beta/2)(0)-log Z_beta(0)
+    <=ML[8+log(6pi)+(3/2)log beta].
+Using(16) and translation invariance in r, put
+  C_beta=8+log(6pi)+(3/2)log beta
+to obtain
+  beta E_(0,1) Q <=(4M/d3) C_beta.                    (18)
+Inserting this in(15) proves the explicit polynomial bound
+  gap_phi >=4 exp[-(8M/d3)(8+log(6pi))]
+                         beta^(-12M/d3), beta>=1.    (19)
+
+There are two useful improvements over simply using(19).
+First, since Z_beta(0)<=1, the direct estimate(17) already gives
+  gap_phi>=4exp(-ML C_beta)                            (20)
+without any noncentral-winding assumption. This is an elementary compact
+finite-volume bound, not evidence of a nonperturbative physical mass.
+Second, inserting(18) into the distributed-twist estimate(15b) gives
+  gap_phi>=4exp[-(8M/d3)L sin^2(pi/(2L)) C_beta].       (21)
+For d3>0 we may take the larger of(20) and(21), i.e. use the smaller
+of ML and (8M/d3)L sin^2(pi/(2L)) in the negative exponent.
+Since L sin^2(pi/(2L))<=pi^2/(4L), (21) yields gap_phi>=2 whenever
+  L >= [2pi^2 M/(d3 log2)] C_beta.
+For this conditional angular problem on a sufficiently long cylinder,
+that sufficient length is much smaller than the one following(11).
+It still is not a bound on the full joint Dirichlet form.
+
+The volume limit remains uncontrolled. For winding angle pi/2 in
+direction3, d3=4sin^2(pi/(2N3)). On an isotropic N^4 lattice the power
+of beta in(19) grows like24N^5/pi^2 (about2622.12 at N=4). Formula(20)
+improves that power to3N^4 (768 at N=4), still diverging with volume.
+Its beta-independent prefactor also tends to zero rapidly. Formula(21)
+is useful for a different aspect ratio, not a uniform isotropic bound.
+
+Moreover(17) uses a flat-field neighborhood. It does not lower-bound
+the flux-localized partition function if its cutoff excludes that
+neighborhood, nor does(18) hold automatically under |F|^2 or |dF|^2.
+Those distinctions prevent using(19)-(21) as the missing stable-flux
+low-state estimate.
+
+9. Remaining target and verification
+An effective use of the flux escape still needs a joint estimate for
+holonomy and normal fluctuations under actual low-state weights, with
+the required spatial-volume and cutoff dependence. One possible input
+would be a proved conductance or one-dimensional weighted Poincare
+bound for the appropriate marginal, plus a valid comparison of its
+Dirichlet form to the full one. The fixed-cross-section estimates in
+sections7-8 do not supply the required scaling or state-weight comparison.
+The established low-mean-staple exclusion remains intact; the stable
+positive-mean flux family is still not excluded by that argument.
+
+Primary context for the holonomy-dependent classical stability is
+Ilgenfritz et al., "On the stability of Dirac sheet configurations":
+https://arxiv.org/abs/hep-lat/0402020 . The elementary kernel argument
+above is proved here, rather than imported from a vortex-twist theorem;
+the frozen spectator holonomy is not a center-vortex insertion.
+
+Companion diagnostic: scripts/probe_yang_mills_holonomy_twist.py.
+It compares independent full4D quaternion actions with the seam formula,
+tests finite positive quadrature versions of the transfer identities,
+and checks the explicit circle counterexample. These computations
+do not measure a Wilson low eigenstate, verify a continuum gap, or
+extend the previously proved auxiliary small-beta window.
+
+Follow-up:StableFluxStateTransport.txt uses the full configuration-space
+measure and retains an arbitrary gauge-invariant scalar F throughout
+the escape inequality. It proves actual |F|^2-weight control near a
+four-holonomy stable flux patch at fixed4^4 volume. This is a different
+argument from reweighting the conditional partition functions above.
+The gradient-weight and continuum-uniform estimates remain open.
+

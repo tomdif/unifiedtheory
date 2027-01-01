@@ -1,0 +1,24 @@
+import UnifiedTheory.Audit.WilsonRadialObservation
+
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.variance_order
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.nested_drop
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.conditional_split
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.sphere_second
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.matched_square
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.holder_exponent
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.residual_ratio
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.endpoint_allowance
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.product_step
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.weighted_posterior
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.half_event
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.split_loss
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.coarea_loss
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.limit_loss
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.conditional_slope
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.sharp_coarea
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.tilt_residual
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.tilt_quarter
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.tilt_continuity
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.filtered_even
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.filtered_odd
+#print axioms UnifiedTheory.Audit.WilsonRadialObservation.two_cut_product

@@ -1,0 +1,298 @@
+An explicit weak-coupling gap bound on growing unpinned periodic Wilson boxes
+
+Consider homogeneous SU(2) Wilson theory on a spatial N by N by N torus
+with infinite discrete time. All spatial links, including every winding
+link, are integrated. Let l_0,l_1 be the two largest eigenvalues of the
+one-tick transfer in the physical gauge-invariant Hilbert space. There
+are absolute c,C>0 such that for large b and 2<=N, N^3<=c sqrt(b),
+
+                    1-l_1/l_0 >= exp[-C N^3 sqrt(b)].             (1)
+
+Here the price of one original plaquette is b(1-Re U_p), with Re equal
+to half the fundamental trace. This is an analytic estimate on the
+Wilson action. In particular for N=o(b^(1/6)), a physical spacing
+with log(1/a) comparable to b gives -log(l_1/l_0)/a tending to
+infinity. Section 6 widens this conclusion to N=o(b^(3/17)) for the
+gauge-invariant transfer by spreading the curvature change over time.
+Such tori grow in lattice sites while their physical sides
+aN shrink to zero. A uniform gap at fixed or growing physical size
+does not follow.
+
+1. Kinetic normalization and concentration of the two relevant states
+
+Use unit quaternions, chord distance |q-p| and product probability Haar
+measure. Write n=3N^3 for the number of spatial links, V(x)=sum_p
+(1-Re x_p) for the spatial price, and d(x,y)=sum_e |x_e-y_e|^2/2.
+In temporal gauge the product transfer has kernel
+
+ K(x,y)=z_b^(-n) exp[-b(V(x)/2+d(x,y)+V(y)/2)],
+ z_b=int exp[-b|q-1|^2/2]dq.
+
+The gauge projection, obtained by integrating temporal links, commutes
+with K. Its physical restriction is K on invariant functions. The
+unprojected kernel is compact, positivity improving, symmetric and
+positive semidefinite: exp(b x_e dot y_e) is positive definite by its
+power series. Its positive Perron vector is invariant by uniqueness.
+It suffices to bound the full product-space second eigenvalue. The
+kinetic convolution alone has norm one because it is a symmetric
+Markov convolution.
+
+Put r=b^(-1/2) and p_b=Haar{|q-1|<=r}. Radial integration on S^3 gives
+p_b and z_b comparable to b^(-3/2) with absolute constants. Test K on
+the normalized indicator of the product of these balls about identity.
+In that box bV and bd between two points are <=Cn. Hence, writing
+lambda for its largest eigenvalue and h for its positive L2-unit vector,
+
+              lambda >= exp(-C_1 n)(p_b/z_b)^n >= exp(-C_2 n),
+              lambda <= 1.
+Let G={V<=u} with u=C_0 n/b. The bad-side norm of K is at most
+exp(-bu/2), by the two potential multipliers and kinetic contraction.
+Any L2-unit eigenvector w at eigenvalue >=lambda/2 consequently has
+||1_(G complement)w||_2 <= 2 exp(Cn-bu/2) <= 1/8 after fixing C_0.
+Also ||h||_infty <= z_b^(-n)/lambda <= exp(C n log(2+b)).
+
+2. From small total action to an exactly flat periodic configuration
+
+For each x in G there is a periodic, exactly flat F such that
+
+                    d(x,F) <= C(N^3 u+N^(3/2) sqrt(u)).            (2)
+
+We use this for N u sufficiently small, which follows from N^3<=c sqrt(b)
+with c small and b large. This estimate uses the total spatial plaquette
+price. Gauge transformations preserve the distance when applied to both
+arguments.
+
+Choose a base vertex o and write relative coordinates 0,...,N-1. Gauge
+fix by the canonical tree paths in coordinate order 1,2,3 from o.
+Let H_i be the full i-direction holonomy based at o. Write S(H) for
+identity links except at the wrapping seam in each i direction, where
+every link equals H_i. In this gauge an ordinary edge differs from its
+target in S(H) by a product of conjugated face defects. To see this,
+move the last edge past the suffix of its tree word to put it in order.
+That takes at most 2N elementary adjacent-letter swaps. On a wrap,
+after the same move the i block has N letters. Move this block before
+the prefix to produce the loop H_i at the base followed by the tree
+word to the neighbor. This takes at most 2N^2 additional swaps.
+The commutator of H_i,H_j has the N^2-face square filling on the
+periodic cover. Each swap costs one plaquette chord; the product chord
+is at most the sum of the chords by bi-invariance and telescoping.
+
+Translate the base o uniformly. For a fixed relative edge offset, a
+filling of A faces has expected squared error <= C A^2 u/N^3:
+Cauchy-Schwarz gives A times the sum of the squared face chords,
+and each occurrence visits uniform translates of its orientation.
+This also works when a face occurs several times. There are O(N^3)
+ordinary offsets and O(N^2) wrap offsets. The same argument for the
+three commutator squares gives one choice of base with
+
+  sum_e |x_e^(tree)-S(H)_e|^2 <= C N^3 u,
+  delta^2 <= C N u,      delta=max_ij |H_i H_j-H_j H_i|.          (3)
+
+Use the mean of the sum of the two estimates after dividing each by
+its respective right-hand scale. At u=0 the configuration is flat.
+
+For clarity, forcing every wrap link directly to its nearest commuting
+triple would lose a factor of N in the main squared error. The
+following gauge distributes that correction. Put L=max_i |Im H_i|.
+If delta=0 use S(H) itself. Otherwise choose commuting K_i with
+|Im K_i|<=C L and D_i=K_i H_i^(-1) satisfying
+
+        max_i |1-D_i| <= epsilon <= C min(L,delta/L).
+
+For L<=sqrt(delta) take each K_i to be the nearer central sign. For
+L>sqrt(delta) take the largest imaginary vector as common axis and
+project each quaternion onto its real-axis complex plane, then normalize.
+Its removed perpendicular part is <=delta/(2L), since the quaternion
+commutator chord is twice the cross-product length. These operations
+are valid uniformly for small delta, including near central triples.
+They give epsilon^2<=C delta. Fractional powers D_i^t, 0<=t<=1, are
+within C epsilon of identity. Their commutators with any K_j have
+chord <=C epsilon L<=C delta, and their mutual commutators have chord
+<=C epsilon^2<=C delta.
+
+For a vertex v with relative coordinates x_i define
+g_v=product_(i=1,2,3) D_i^(x_i/N) in that order. The flat field
+F_(v,w)=g_v^(-1) S(K)_(v,w) g_w differs from identity by O(epsilon/N)
+off the seams. On an i seam, move the i factor to the end of g_v at
+cost O(delta); thus g_v is within O(delta) of g_w D_i^(1-1/N).
+Conjugating K_i by g_w costs O(delta). The result is within
+O(delta+epsilon/N) of D_i^(-1)K_i=H_i. The total squared change from
+S(H) is <=C(N delta+N^2 delta^2). Combining this with (3) and undoing
+the tree gauge proves (2).
+
+3. A lower bound for passage between all pairs in G, with no fixed collar
+
+Every F just constructed is a gauge transform of a seam field of a
+commuting triple. It can be connected to identity by exactly flat
+fields, with a path of uniformly bounded speed in the maximum link
+metric. First take the three angles in their common torus to zero with
+the gauge fixed. Next take each vertex gauge to identity along a group
+geodesic simultaneously. Each vertex travels distance at most pi, and
+a link sees at most two such velocities. Concatenation connects the
+two flat approximants belonging to arbitrary x,y in G.
+
+Use k=ceil(sqrt(b)) flat path subdivisions, with one extra jump from
+x to its approximant and one from the last approximant to y; call the
+total number of steps m=k+2. At every interior time integrate over
+the product of radius r balls about the selected flat field. The
+spatial price per intermediate slice is <=Cnr^2 by multiplying the
+four perturbed plaquette letters. The sum of the kinetic prices is
+bounded by C[d(x,F_x)+d(y,F_y)+n/k+mnr^2]. Including the endpoint
+weights and the Haar volume gives on G times G
+
+ K^m(x,y) >= z_b^(-n) (p_b/z_b)^(n(m-1))
+       exp[-Cb(u + N^3 u + N^(3/2) sqrt(u) + n/k + mnr^2)].
+
+In particular for N^3<=c sqrt(b) this is >= exp[-C N^3 sqrt(b)].
+Indeed b N^3 u costs O(N^6), b N^(3/2) sqrt(u) costs O(N^3 sqrt(b)),
+and the normalized Haar ball cost is only O(nm) in the logarithm.
+The pointwise bound permits a different path for every pair of
+endpoints. It requires no smooth or measurable global choice of gauge.
+
+4. Converting the bound on G to a spectral gap
+
+If the second eigenvalue is below lambda/2, (1) holds at once.
+Otherwise take a unit second eigenvector w orthogonal to h and write
+q=lambda_1/lambda in the unprojected space. Using the stationary
+ground state transform, the exact Dirichlet form equals
+
+ 1-q^m = (1/2) int (K^m(x,y)/lambda^m) h(x)h(y)
+                         |w(x)/h(x)-w(y)/h(y)|^2 dx dy.
+
+Restrict to G times G. Since 0<h<=||h||_infty and lambda<=1, the
+bound from section 3 gives a lower bound of exp[-C N^3 sqrt(b)]
+times the restricted Gram determinant
+
+        ||1_G h||^2 ||1_G w||^2 - |<1_G h,1_G w>|^2.
+
+Here the factor ||h||_infty^(-2) is absorbed in the exponential.
+The determinant identity follows by expanding
+|h(y)w(x)-h(x)w(y)|^2/2 and integrating. Both squared norms are
+at least 1-1/64; orthogonality bounds the cross inner product by
+1/64 using the two bad-side norms. The determinant is >=1/2.
+Finally 1-q^m<=m(1-q). The factor m fits the displayed exponent.
+Restriction to the invariant space proves (1).
+
+Taking the FULL midpoint as record in the stationary box gives two
+conditionally independent endpoint preparations. For physical block
+time t equal to an even number of ticks, the innovation in the
+late-time test is then exactly G(s)-G(s+t). From (1) this is at least
+(1-exp[-(t/a) exp(-C N^3 sqrt(b))]) G(s), for every centered source
+and every preparation s with G(s)>0. Thus the relative floor is
+action-controlled on these entire periodic boxes. Applying the floor
+to a subbox of a larger Wilson torus would require controlling its
+induced spatial and temporal boundary fields. The autonomous periodic
+law used in this proof supplies no such comparison.
+
+5. A sharp one-tick price and a cheaper path in the actual SU(2) action
+
+Put U_1=exp(i theta), U_2=exp(j theta), U_3=1 on every edge of the
+indicated direction. Its spatial price is exactly 2N^3 sin(theta)^4.
+For a flat F, its period holonomies in directions 1,2 at each base
+commute. Their imaginary parts lie on one real line, whereas those of
+U have orthogonal directions i,j and length |sin(N theta)|. Projecting
+onto the orthogonal complement of that line gives
+
+   sum_(i=1,2) |Hol_i(U)-Hol_i(F)|^2 >= sin(N theta)^2.
+
+On each straight period loop the squared chord is at most N times the
+sum of the link squared errors on it. Sum over the N^3 bases; each
+edge in the first two directions belongs to N counted loops. Thus
+every exactly flat F has d(U,F) >= N sin(N theta)^2/2.
+When theta=b^(-1/4) and N theta is small, U is in G and its single
+jump to ANY flat field costs b d >= c N^3 sqrt(b). This matches the
+leading exponent of the one-tick comparison, including its N dependence.
+
+The original multiple-step action can bypass this price. Decrease
+theta linearly to zero over k=ceil(1/theta) steps in these same two
+noncommuting directions. The total kinetic and potential price is
+<= C b N^3 (theta^2/k+k theta^4) <= C b N^3 theta^3. On the same
+radius b^(-1/2) Haar balls about these now nonflat intermediates the
+extra action and normalized Haar toll cost <= C k N^3 in the logarithm.
+Indeed a perturbed face chord is O(theta^2+r), and a perturbed
+one-step link chord is O(theta/k+r). For theta=b^(-1/4) both costs
+are O(N^3 b^(1/4)). This improvement is for these explicit histories.
+
+6. Gradual removal of curvature on the entire core in the physical sector
+
+For any sequence 2<=N=o(b^(3/17)), the gauge-invariant transfer obeys
+
+                   -log(1-l_1/l_0) = o(b).                        (4)
+
+Here are the uniform bounds behind the statement. Besides (2), its
+construction yields a maximum link error v and total squared error B:
+
+ B=C(N^3 u+N^(3/2) sqrt(u)),   v=C(N sqrt(u)+(Nu)^(1/4)/N).
+
+For the maximum bound, an ordinary-edge strip uses O(N) faces and a
+wrap comparison uses O(N^2), with bounded multiplicity: it is a union
+of at most a fixed number of rectangles obtained by moving a single
+edge or a whole period past a coordinate block. Each rectangle has
+both side lengths <=N and covers any face at most once. Cauchy against
+the total action therefore bounds the uncorrected respective errors by
+C sqrt(Nu) and C N sqrt(u). The distributed commuting correction adds
+O(epsilon/N+delta), with delta<=C sqrt(Nu) and epsilon<=C(Nu)^(1/4).
+In the stated range v tends to zero.
+
+Between F and x use the linkwise paths F_e exp(t A_e), 0<=t<=1,
+where A_e=log(F_e^(-1)x_e). Then sum |A_e|^2<=CB and max |A_e|<=Cv.
+The quaternion word W_p(t) around a face has second derivative of
+norm <=C sum_(e in p)|A_e|^2: differentiate its four unitary factors,
+including the inverted ones. Subtract its chord between W_p(0)=1 and
+W_p(1). The elementary interpolation remainder bounds
+
+     |1-W_p(t)| <= |1-W_p(1)| + C sum_(e in p)|A_e|^2.
+
+After squaring and summing, V(t)<=C(u+v^2 B). Along L equal steps the
+total kinetic price is <=CB/L. Integration on product radius b^(-1/2)
+balls adds O(Ln/b) in units of b, including the normalized Haar cost.
+Write S=u+v^2 B+n/b and take L=max(1,ceil(sqrt(B/S))). The dimensionless
+cost of this segment is <= C[B/L+LS]. If B>=S this is O(sqrt(BS)).
+If B<S, take one step: there is no intermediate potential slice, the
+endpoint potential is at most u and the cost is O(B+u+n/b).
+Equivalently, since v is small and B<S implies B<=2(u+n/b),
+both cases are bounded by
+
+                  C[u+n/b+sqrt(B(u+n/b))+vB].                     (5)
+
+Using deterministic upper bounds B and v makes the length L the same
+for every core configuration at the given b,N.
+
+Use the physical projection once to connect the two flat ends. A seam
+field of commuting K_i is gauge equivalent to the spatially constant
+links K_i^(1/N), using one common torus logarithm for the three
+angles (also when they are central). Indeed under the gauge with
+vertex value product_i K_i^(x_i/N) the nonwrap and wrap transformed
+links both equal K_i^(1/N). Each link can therefore be joined to
+identity, and then to the other constant triple, along exactly flat
+fields with speed <=C/N. One overall fixed gauge on both paths has
+no cost. Concretely, the projected m-step kernel is the integral of
+the product kernel K^m(x,g y) over product Haar on vertex gauges.
+Choose the central value of g so that F_x and g F_y are in these
+constant-link representatives up to the same gauge. Integrate over
+a product vertex ball of radius b^(-1/2) about this value, paying
+O(N^3 log b) in the logarithm ONCE. The displaced y has exactly the
+same V and each terminal kinetic chord changes by at most C b^(-1/2).
+
+The flat path has total kinetic price O(N/k_2) on k_2 steps. Choosing
+k_2 of order sqrt(b)/N balances this with its normalized Haar and tube
+cost O(k_2 n/b), giving O(N^2/sqrt(b)) in units of b. Use (5) twice.
+With u=C_0 n/b, the negative logarithm of the resulting lower bound
+for the normalized projected kernel on G times G, divided by b, is
+at most a constant times
+
+  N^3 log(2+b)/b + N^(9/2)/b + N^3/b^(3/4) + N^(17/2)/b^(3/2)
+                + N^(11/2)/b + N^6/b^(5/4) + N^2/sqrt(b).
+
+Each term tends to zero when N=o(b^(3/17)). G is gauge invariant.
+The same bad-side norm bound, positive Perron function and restricted
+Gram estimate of sections 1 and 4 hold for the projected operator.
+The number of steps is polynomial in b, so passage back to one tick
+costs only O(log b) in the negative log gap. This proves (4), and
+the last paragraph of section 4 gives the source-relative conclusion
+with exp[-o(b)] in place of its explicit one-tick lower bound.
+
+The real restricted Gram identity and the winding-axis lower estimate
+in section 5 are formalized in UnifiedTheory/Clay/YangMills/WilsonPeriodicCore.lean.
+The action estimates, geometric gauge construction, and transfer-gap
+bounds are analytical proofs.

@@ -1,0 +1,232 @@
+PHYSICAL-TIME SCREENING GIVEN ONLY ADJOINT LINKS OUTSIDE PARALLEL SHEETS
+18 November 2026. Analytical argument on the granted Wilson trajectory.
+The unconditional physical mass gap remains open.
+
+1. Which variables can be integrated
+
+Fix a spatial direction mu in the original periodic four-dimensional
+SU(2) lattice. Write R=floor(beta^(1/1000)). In the two OTHER spatial
+directions partition the torus into intervals of lengths between 2R
+and 4R (integer rounding at a seam is harmless). Use their rectangular
+product grid. For every longitudinal position k and every time, erase
+all mu-links from k to k+1 whose two transverse coordinates lie in
+the interior of a grid rectangle. Keep the mu-links on its grid lines
+and all three other orientations. Observe only the adjoints of kept
+links. Write Y for these observations. The retained proportion within
+the mu orientation is O(1/R).
+
+Let F be any bounded local gauge-invariant observable of the original
+links on a fixed fine stencil. There is a box around its placement
+of vanishing physical diameter, and an observable f of the kept
+adjoints inside this box with ||f||inf<=||F||inf, such that for any
+bounded original exterior test G supported outside the box
+
+  |E [(F-f)G]| <= ||F||inf ||G||inf delta_beta,                          (1)
+  delta_beta = o(a^j) for every fixed j.
+
+The test can also depend arbitrarily on all kept adjoints in the box.
+For such exterior G, after fixing all Y, one also has
+
+  E |Cov(F,G | Y)| <= ||F||inf ||G||inf delta_beta.                      (2)
+
+In particular the bound reaches fixed positive physical time
+separation, under the original periodic law and with the exterior
+signs integrated. The constants and the box construction are uniform
+in placement on a fixed physical torus. The conditional mean f in
+(1) uses the true marginal of the local observations; a formula
+requiring no knowledge of this marginal is not asserted.
+
+2. Positive kernels for the continuous variables at a time face
+
+We use section 6 of MesoscopicAdjointSheetAndTemporalPlaquetteResponse.txt.
+For completeness, fixing the fundamental exterior of a time strip
+leaves a product of independent positive kernels indexed by k and
+by transverse grid rectangle. Any mu-plaquette uses at most two
+parallel variable links in a single such stack. The side links are
+pinned at grid lines. Each stack's closed transverse section has
+widths between 2R and 4R. All bounds (12)-(13) of the cited note
+apply with universal changes of constants for those widths.
+
+In m=ceil(R^5) steps a good exterior block has log cross-ratio
+diameter <=D_beta=C(beta/R+R^7 log beta). Good means its fixed
+transports and side data can be gauged within C m^2 R^(-19) of I.
+The kernel includes the endpoint half-weights. It allows arbitrary
+values for the variable endpoint arrays. In a strip of J blocks
+
+  P(less than J/2 good) <= exp(-c beta R^(-38) J).                      (3)
+
+This is an estimate on the original Wilson measure of an event about
+fixed links. With at least J/2 good blocks its product kernel has
+diameter <= D_beta exp[-(J/2-1)exp(-D_beta)] by the normalized-row
+minorization and log-ratio argument in the cited note. Goodness and
+diameter are invariant under different vertex gauges in each block.
+Take
+
+  J=ceil(exp(beta/sqrt(R))),       H=mJ.
+
+Then log H=o(beta) and J exp(-D_beta) grows faster than any power of
+beta. In fact log J-D_beta is asymptotic to beta/sqrt(R). Even after
+multiplication by any fixed power of R, the diameter bound is o(a^j)
+for every fixed j. The same holds for (3).
+
+3. A separating surface on which the two sign lifts can agree
+
+Draw two original configurations U,V independently conditional on
+Y. Alternatively condition just on those Y observations inside a
+box containing all the shells described below. In either coupling
+each unconditional marginal is exactly Wilson. Only kept links in
+the shells and central regions need to have matched adjoints.
+
+The central region is a four-dimensional cubical box K with spatial
+box B and an interval of times. Choose its transverse sides along
+grid lines and its mu endpoints at lattice planes. It contains the
+source stencil strictly inside. Every edge of its lateral surface
+is kept: on the faces normal to mu all edges are transverse or temporal,
+and the other spatial faces lie on grid lines. Consider each temporal
+face of K. For every k inside B and transverse cell C of B, its missing
+edges are the interior parallel links in the three-prism
+
+                 D=[k,k+1] x C.
+
+All fine edges and faces on the boundary of D are kept. Its open
+interior consists exactly of cells to be omitted from the complex on
+this time face: the fine mu-edges, fine mu-faces and cubes whose
+relative interiors lie inside D. In particular adjacent prisms can
+share their whole retained boundary face. Let S0 be the lateral
+surface of K together with these partially observed time faces, using
+all known cells just specified.
+
+One has H^1(S0;F_2)=0. Indeed completing S0 to the boundary 3-sphere
+of K only attaches closed three-balls D along their entire boundary
+2-spheres. Regard each open D as a single topological three-cell,
+keeping its subdivided boundary. Attaching cells of dimension three
+does not change H^1. This argument permits adjacent holes and needs
+no connectedness assumption about a union of open holes.
+
+At each time face extend its known spatial subcomplex straight out
+in time for H steps, keeping the product complex, including temporal
+edges at its vertices. These two strips are the known parts of the
+wings. Each retracts to its attachment. The resulting agreement
+complex S also has H^1(S;F_2)=0. Every edge in S has matched adjoints.
+If the relative signs of U,V have zero coboundary on each retained
+two-face of S, they are a vertex-center gauge on S. Call this a
+clean shell. The two copies' known links can then be made exactly
+equal on S. Extend the vertex signs arbitrarily to the rest of the
+lattice; all adjoints and gauge-invariant source values are preserved.
+
+4. What is integrated after the shell is chosen
+
+For a fixed shell reveal the fundamental data in each replica except
+for the following variables:
+
+  * all links in the interior of K (kept ones have a free sign at
+    their observed adjoint, erased ones have their full SU(2) value);
+  * the erased mu-links on both inner time faces and on the interior
+    slices of both wings.
+
+At the remote time ends of the wings all erased links are revealed.
+Kept links on the lateral boundary, on the inner time faces, and in
+the wings are all revealed. Thus cleanness is measurable from these
+data. So are the good-block counts in (3). No condition is placed
+on the unrevealed interior paths to obtain those counts.
+
+Suppose the shell is clean and every stack on both wings has at
+least J/2 good blocks. After center gauge alignment, the two
+conditional laws on the central variables have the same base
+measure: counting on each central kept sign and Haar on each erased
+link. Inside K the actions, as functions of those variables, coincide
+in the two copies, since the fixed walls are now identical. Every
+plaquette seeing a free central link is inside K or uses one of
+the two wing ports. A plaquette outside K can use a central time
+face port only through its own stack. All remaining outside terms
+are constant or are included in a wing kernel. One can assign half
+of each spatial endpoint action to each touching part. Positive
+endpoint factors depending only on common data cause no change.
+
+Integrating the two wings therefore leaves the same central density
+in both replicas multiplied by the same two product kernels, evaluated
+at respectively different fixed REMOTE endpoint arrays. The oscillation
+in central variables of the log ratio of these laws is bounded by the
+sum of all wing diameters. This follows directly by comparing each
+kernel at two central ports and the two remote endpoints. Normalizing
+the two central laws adds only a constant to that log ratio. Their
+TV distance is at most one minus the exponential of the negative
+summed diameter. The number of stacks in the boxes below is polynomial
+in R. Hence the two conditional values of E[F] differ by at most
+||F||inf times o(a^j) for every j. This comparison permits every
+central exterior sign to fluctuate. Conditioning on its value in
+both copies would not establish the desired estimate.
+
+5. Selection without biasing the central laws
+
+Use M=floor(R) nested central boxes around F. Increase each pair of
+transverse boundaries by at least one whole grid rectangle each time,
+the longitudinal boundaries by at least two lattice steps, and both
+time radii by at least 2H+2. Start several grid cells from the source,
+with time radius at least H. Their maximum spatial side is O(R^2)
+and maximum temporal length O(RH); aR^2 and aRH tend to zero. On
+the fine tail they all embed in the fixed torus. Their agreement
+complexes have disjoint face sets. For any inner shell all outer
+shell data, including all outer wing-goodness tests, are in its
+revealed data: outer lateral faces are strictly outside its spatial
+box and the time wings of outer shells start beyond its remote ends.
+
+If a shell is not clean, at least one of its known faces has relative
+flux minus one. The two face traces are opposite, so one copy has
+nonpositive trace there. A shell has at most exp(o(beta)) known faces.
+If none of the M shells is clean, choose one witness face and its
+copy for each shell. There are at most exp(o(beta) M) choices.
+For fixed choices, Cauchy-Schwarz on the two replicas and the
+original Wilson joint hot-face estimate (1) of
+CenterLiftSwitchingAndAdjointWilsonRecovery.txt give an upper bound
+exp(-c beta M). Summing choices preserves such a bound with smaller
+c. Correlation between the two replicas was allowed in this step.
+The probability that ANY wing in either replica fails its good-count
+test is <=poly(R) exp(-c beta R^(-38) J) by (3). Consequently the
+probability of no qualifying (clean, good) shell is o(a^j) for every j.
+
+Select the OUTERMOST qualifying shell. For any specified index, the
+event of selecting it is measurable in that shell's revealed data:
+it qualifies and every strictly outer one fails. Nothing about any
+inner shell is used on that event. Conditional on the common projective
+observations and the revealed data in both replicas, their unrevealed
+parts remain independent, with the single-copy conditional laws used
+in section 4. A bounded exterior test of either copy is already fixed
+there. Hence the two-copy covariance formula, split by the disjoint
+selection events, gives (2), also after multiplication by any
+unit-modulus test of Y to take the absolute conditional covariance.
+On failure use the bare bound 2||F||inf||G||inf.
+
+If only the local kept adjoints Y_loc inside the envelope were shared,
+the same proof gives E |Cov(F,G|Y_loc)| with exactly the same bound.
+Take f(Y_loc)=E[F|Y_loc]. The tower property then proves (1). In fact,
+for all bounded tests measurable in (Y_loc, exterior fundamental
+data) the estimate holds, giving the corresponding L1 comparison of
+conditional expectations. No factorization of the exterior marginal
+or periodic holonomy assumption is used.
+
+6. Physical sources and remaining step
+
+For a fixed separated, buffered calibrated source as in
+CalibratedCoreScreeningAndOSRecovery.txt apply (1) at each original
+insertion, including those whose essential link is erased. Use
+disjoint shrinking envelopes for insertions in each word and their
+reflections. The replacements are contractions in sup norm and can
+be taken gauge invariant (the true gauge-invariant marginal transforms
+covariantly) and with reflected envelopes at reflected placements.
+Telescope each reflected Gram expectation with the other factors as
+exterior tests. The bare coefficients and absolute smearing weights
+grow at most as a fixed inverse power of a. The errors from (1)
+overcome that cost. Thus the physical source is recovered in its
+original Osterwalder-Schrader norm at the same placements from these
+local kept-adjoint observations. This result allows all parallel sheets
+of the one orientation to be integrated simultaneously.
+
+The surviving covariance of the two conditional means under the law
+of the kept adjoints still contains the continuum source correlations.
+Iterating this result in a second orientation would require estimates
+for the induced marginal or a new joint argument: the independence
+of stacks after fixing the fundamental exterior used in section 2
+holds for one deleted orientation. Physical clustering of the surviving
+law and a common positive threshold for the Hamiltonian remain open.
+The analytical argument has not been formalized in Lean.

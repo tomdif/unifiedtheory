@@ -1,0 +1,341 @@
+Two independently resampled Wilson links and the contact part of shear
+20 November 2026
+
+1. A covariance bound on the original four-dimensional lattice
+
+Use periodic sides of length at least four, Haar probability on SU(2) links
+and density proportional to exp(b sum_p Re U_p), for b >= 0 with the scalar
+part of a unit quaternion as Re. Fix three different spatial axes i,j,k.
+All physical times are allowed in the coefficient array w. Let L_x=U_i(x),
+u=U_k(x), v=L_x U_k(x+i) L_{x+k}^{-1}, and write
+
+ B_x = Im[U_j(x) U_k(x+j) U_j(x+k)^{-1} U_k(x)^{-1}],
+ E_x = Im(v u^{-1}),
+ F_x = (1/2) E_x . [B_x + Ad(L_x) B_{x+i}].                     (1)
+
+F is gauge invariant, supported on one physical time slice and odd under
+reversing its i-directed bond about the midpoint (parallel transport to
+compare the two endpoint frames). It discretizes a single summand of
+the spatial off-diagonal stress, with continuum leading term proportional
+to F_ik . F_jk on smooth fields. It uses a forward tangential plaquette.
+No renormalized identification of this one-sided observable is required.
+
+For arbitrary complex w_x, the ordinary connected Wilson covariance obeys
+
+ Var(sum_x w_x F_x) >= [ell_b^2/(4 K)] sum_x |w_x|^2,           (2)
+ ell_b = exp(-2)/(4(1+6b)),                    K = 625.
+
+Var is the squared centered L2 norm. In particular (2) holds for an exact
+momentum, including zero normal momentum, on every such torus. The bound
+also holds for the same sum plus the other k' summand of the i,j stress
+(k' distinct from i,j,k). Its links include no k-links and hence do not
+affect the mixed difference used below. That sum can have physical-time
+extent if k' is time. Our cut-local heat statements concern (1).
+
+2. The link pair and the surviving transverse variance
+
+Select the two positive k-links with bases x and x+i+j. They are diagonally
+opposite edges of the stencil. No Wilson action plaquette contains both.
+Conditioned on all other links, their variables u and q are independent
+unit quaternions with densities proportional to exp(h.z), |h|<=6b. This
+follows by writing each of the six incident plaquette scalar parts as a
+linear functional of a unit quaternion. No gauge fixing is used.
+
+At tilt t=|h| the covariance on h-perpendicular vectors is at least
+ell_b times their squared norm. For 0<=t<=1 the density relative to Haar
+is at least exp(-2), and the minimum over constants in the variance
+formula gives exp(-2)/4 in every direction. For t>=1 set m(t)=E_t z_1,
+with the first axis along h. Rotation on the sphere in the 1,2 plane gives
+t E_t z_2^2=m(t). Also m(0)=0 and m'(s)=Var_s(z_1), so m(t)>=exp(-2)/4
+for t>=1. Rotational symmetry supplies the three tangent eigenvectors.
+At h=0 choose any three-dimensional subspace.
+
+Of all marks F_y, only F_x contains both selected variables. In any such
+mark, whose lower and upper slices must be those of x and x+i, one of
+the variables must be in E_y. The only candidate lower bases are x
+and x+j. At x+j the lower face uses k-links at x+j and x+2j, missing u.
+At x the only term using both is E_x . Ad(L_x)B_{x+i}/2. Its dependence
+is u^T M q/2. The real matrix M is a product of quaternion orthogonal
+maps and the rank-three imaginary projection. More precisely it has
+singular values 1,1,1,0: each of u -> E_x and q -> Ad(L_x)B_{x+i} is
+the imaginary projection composed with a real orthogonal map.
+
+Write u0=u-E[u|others] and q0=q-E[q|others]. The orthogonal projection
+of F_x onto the part depending on both variables and centered separately
+in each is H_x=u0^T M q0/2. Conditional independence gives
+
+ E[H_x^2|others] = tr(Cov(u) M Cov(q) M^T)/4 >= ell_b^2/4.        (3)
+
+Indeed there exists a unit vector in the initial isometric space of M
+perpendicular to h_q and with image perpendicular to h_u: at most two
+linear constraints act on the three-dimensional initial space. Thus
+the squared Hilbert-Schmidt norm of P_u M P_q is at least one, with
+P_u,P_q the selected transverse projectors. This avoids the smaller
+radial variance and uses no weak-coupling moment approximation.
+
+3. A removable temporal contact term
+
+Color anchors so two members of a color are at periodic sup-distance
+at least three. Greedy coloring uses at most 5^4 colors, since at most
+5^4-1 other anchors have distance at most two. Fix a color and condition
+on all links other than its pairs. The free variables are jointly
+independent. Distinct selected stencils are disjoint and no incident
+action face of a free link meets another free link. Thus M and the two
+conditional means for any selected pair are the same as in the one-pair
+calculation. The H_x of a color are conditionally orthogonal and
+centered. For every y, E[H_x F_y] is zero for y!=x and equals E[H_x^2]
+for y=x, by separate centering. Summing the projection inequalities
+over colors gives (2).
+
+In fact choose a color C uniformly from K colors, padding with empty
+classes if necessary, independently of all gauge links. Set
+F'_x = F_x - 1_{color(x)=C} H_x. On this extended probability space,
+
+ Cov(F'_x,F'_y)=Cov(F_x,F_y) - 1_{x=y} E[H_x^2]/K.               (4)
+
+For x!=y the two subtracted terms either cannot both be selected, or
+are orthogonal in the independent conditional law for their color.
+This proof identifies an actual positive multiple of the site delta
+inside the Wilson covariance. All correlators between different
+physical times are exactly preserved by (4). Translation invariance
+of the original law makes the subtracted coefficient constant for our
+fixed orientation. The enlarged-space construction is only a covariance
+decomposition; no action or time transfer is assigned to F'. In particular
+there is no inference of a zero eigenvalue of the physical transfer.
+
+For example, in an infinite-time ground state obtained from the periodic
+measures, let f be the centered spatial Fourier cut vector with a unit
+l2-normalized spatial weight. The same lower bound holds for the variance
+of any finite temporal polynomial in its translates. In particular
+
+   <f,(1-P)f> >= ell_b^2/(4K),                                  (5)
+
+where P is the normalized one-tick transfer. Take coefficients +1,-1
+on two neighboring times and use stationarity. But for every n>=1 the
+quantity <f,P^n(1-P)f> is a difference of distinct-time covariances.
+The extracted term (4) contributes exactly zero to it. The same holds
+for the entire heat correlation at every strictly positive separation.
+
+4. A gauge-field test with a known infrared spectrum
+
+Use real noncompact Maxwell links A with quadratic action
+(b/2) sum_p (dA)_p^2 + (eta/2) sum_links A_e^2, b>0 and eta>0, and set
+
+ F_x^M = (dA)_ik(x) [(dA)_jk(x)+(dA)_jk(x+i)]/2.
+
+Conditioned on all other links, the same two k-links are independent
+Gaussians, each of variance (6b+eta)^(-1). Their mixed coefficient has
+absolute value 1/2. The same projection proves (2) and (4), now with
+ell_b=(6b+eta)^(-1). These statements persist for the curls at zero
+mass on taking the infinite-volume and then eta-down-to-zero limit.
+In Fourier variables the curl kills the longitudinal covariance and
+only the transverse inverse b^(-1)(sum_l |e^(ip_l)-1|^2+eta/b)^(-1)
+enters. With the derivatives in the curls this gives dominated
+convergence for all finite tests. The centered link residual in H_x is
+[(b d* d+eta)A]_e/(6b+eta). Its first term is a linear function of
+curls, and the L2 norm of eta A_e is at most sqrt(eta). Gaussian fourth
+moments also give convergence of products of the two residuals.
+
+This comparator has soft two-photon states even at zero total spatial
+momentum, inside the protected plane. For i,j,k=1,2,3, take momenta
+p,-p nearly in the 1,2 plane with p_1 p_2 !=0 and polarization near e_3
+transverse to p. The F_13 F_23 creation amplitude is nonzero on an open
+cone approaching zero, proportional to p_1 p_2/|p| at leading order.
+The upper-slice average in (1)'s analog tends to one in this limit.
+The two-photon energy tends to zero there. In the continuum massless
+model the zero-total-momentum heat per unit spatial volume scales as
+a positive constant times t^(-5): the squared amplitude has degree two
+and the momentum measure adds three powers. This gives a gapless gauge
+theory with both the uniform Fourier floor and the local contact
+decomposition. Hence neither inequality, even tested at every momentum,
+can imply exponential late physical heat decay. The Abelian example
+tests this implication only; it gives no counterexample for SU(2).
+
+5. One exact spatial projection after a positive time step
+
+StrictlySeparatedHeatLossForTheTwoLinkWilsonShear.txt gives a strictly separated
+loss for the cut-local F. Here is an extension to exactly zero momentum
+in the i direction with a fixed tangential anchor. Use an even i-side N
+and the stationary, infinite-time ground-state measure. For a local mark
+h define h_w=N^(-1/2) sum_{r=0}^{N-1} h_{x+r i}. Take g=bF, b>=1.
+Let g_delta denote g with each sqrt(b) Im(Q) replaced by
+(sqrt(b)/k_delta) Im(Q^k_delta), k_delta=floor(delta sqrt(b)), with
+all parallel transports unchanged and b sufficiently large. Both marks
+and their difference are odd under the normal reflection exchanging the
+two cut endpoints. For cyclic distances 2<=r<=N/2 a midpoint reflection
+maps one translate to the negative of the other; their normal supports
+are separated. Homogeneous Wilson spatial site/link reflection positivity
+therefore gives a nonpositive covariance. The zero mode satisfies
+
+ ||h_w||^2 <= 3||h||^2,    h=g, g_delta, g-g_delta.              (6)
+
+This follows by summing the covariances of all normal translations;
+only r=0 and the two nearest neighbors need absolute bounds. The same
+argument applies to the normalized stationary spatial-cut measure by
+taking the periodic physical-time limit on gauge-invariant cut marks.
+
+Use the companion's stationary plaquette moments and inverse half-tick
+bounds on their stated regulator range. In particular ||g||<=C,
+||g-g_delta||<=C delta^2 and g_delta has a volume-uniform local inverse
+half-tick norm at fixed delta. The Gram matrix of P^(-1)-P on translates
+of g_delta vanishes for disjoint link supports (companion's tensor
+calculation). The fixed support and its finite number of overlaps give
+
+ <(g_delta)_w,(P^(-1)-P)(g_delta)_w> <= C_delta.                 (7)
+
+Inequality (5) gives <g_w,(1-P)g_w> >= c0>0 uniformly for b>=1.
+By (6) and 0<=I-P<=I the pairing with (g_delta)_w in place of the
+left g_w differs by at most C delta^2. Fix delta small independently
+of b,N. Since P^(-1)-I <= P^(-1)-P, spectral Cauchy-Schwarz and (7)
+give the separated-time estimate
+
+ D_1(g_w) := <g_w,P(1-P)g_w> >= c0^2/(4 C_delta)>0.             (8)
+
+It follows that at least c b^(-2) spectral weight of F_w is in a fixed
+band alpha<=lambda<=1-alpha for the one-tick transfer. Indeed the total
+g_w mass is <=M by (6); the multiplier lambda(1-lambda) is <=alpha off
+that band and <=1/4 everywhere. Choose alpha<1/2 with M alpha <=D_1/2
+using the uniform lower bound in (8). For all integer n>=0 this also
+gives D_n(F_w)>=c b^(-2) alpha^n (decreasing c to absorb 1-lambda).
+The projection is sharp in the normal momentum only; the two other
+spatial coordinates are fixed. In physical units the certified band
+lies between -log(1-alpha)/a and -log(alpha)/a. Its entire contribution
+to heat at physical time s>0 is <= C b^(-2)(1-alpha)^floor(s/a).
+Thus this band dissipates at a microscopic energy scale.
+
+6. Why a different bounded dual cannot carry the same saving to a physical step
+
+This obstruction applies to the original transfer. Write G=g_w so
+||G||<=M independently of cutoff. Allow ANY cut-dependent comparison
+vector v_d of norm <=K0, with no locality restriction, satisfying
+
+                  |<v_d,(1-P)G>| >= gamma > 0.                    (9)
+
+Take kappa=gamma/(2K0 M); (9) implies 0<kappa<=1/2. The contribution
+from lambda>1-kappa to (9) has absolute value <=K0 M kappa=gamma/2.
+Thus ||1_{[0,1-kappa]}(P)v_d||>=gamma/(2M), since ||(1-P)G||<=M.
+For every d>=1 it follows, allowing an infinite inverse-form norm, that
+
+ ||P^(-d/2) v_d|| >= (gamma/(2M))(1-kappa)^(-d/2).                (10)
+
+For d=floor(tau/a) and fixed physical tau>0 this cost grows
+exponentially in 1/a. Equation (10) covers cutoff-adapted duals as
+well as the sine polynomial in (7). It rules out extending the inverse
+half-tick proof by keeping the same order-one bare saving and demanding
+a bounded inverse at a physical step. A physical one-tick saving of
+order a has kappa of order a in (10), so this obstruction does not
+rule out the desired low-energy estimate itself.
+
+7. Direct test at a fixed physical time with a transported color frame
+
+A different estimate does reach a physical separation for a colored
+quantity in the original Wilson law. Take a straight path of n distinct
+links along physical time with connector U. Take arbitrary covariant
+three-vectors A,B at the initial vertex and C,D at the final vertex.
+For the estimate these vectors must be measurable off the connector
+links, e.g. bounded magnetic clovers on the two endpoint spatial cuts.
+A fixed number of endpoint links may instead be treated as part of the
+vectors by parallel transport. Put R=Ad(U) in the convention carrying
+the final color frame to the initial one.
+
+No elementary plaquette contains two distinct links of this straight
+collinear run. Given all other links, the path links are independent
+and have Wilson tilts of norm <=6b. Their center directions can differ.
+A central law proportional to exp(t Re q), followed by multiplication
+by its modal quaternion, describes each link. In the spin-j irreducible
+representation of SU(2) its central average is scalar
+I_(2j+1)(t)/I_1(t). This follows by integrating
+sin((2j+1)theta)/sin(theta) against exp(t cos(theta))sin^2(theta) and
+using I_(m-1)-I_(m+1)=2m I_m/t. At t=0 take the Haar limit.
+For spin one this scalar is 1-4 E_t[z_2^2], by the adjoint character
+4z_1^2-1 (z_1=Re q and z_2 is a perpendicular quaternion coordinate).
+It is nonnegative by the Bessel series. For spin two the recurrence
+I_3-I_5=8 I_4/t bounds its nonnegative scalar by the spin-one one.
+Multiplication by the modal quaternion only rotates each spin block.
+
+Thus with rho_b=1-4 ell_b<1, conditionally on the rest of the links,
+
+ ||E[R | rest]|| <= rho_b^n,
+ ||E[R tensor R | rest] - Pi_scalar|| <= rho_b^n.                 (11)
+
+Indeed 3 tensor 3 decomposes into spin zero, one and two. Each conditional
+mean is the identity on spin zero and has norm <=rho_b on the other two
+blocks, so the same is true with rho_b^n after multiplication. The scalar
+projector on real 3-by-3 matrices sends X to (tr X/3)I. In particular
+
+ | E[(A.R C)(B.R D)] - E[(A.B)(C.D)]/3 |
+                          <= rho_b^n E[|A||B||C||D|].              (12)
+
+Covariances may be obtained by subtracting the disconnected scalar means
+on both sides. This finite Wilson estimate applies for arbitrary endpoint
+marks satisfying the stated support and covariance conditions, with no
+assumption on their joint distribution.
+
+At n=floor(tau/a), tau>0, and b of order log(1/a), the right-hand
+suppression factor is <=exp(-c tau/[a(1+b)]) for sufficiently fine mesh.
+It beats every power of a for polynomially normalized endpoint marks.
+Individual transported two-point color contractions and their pairwise
+Wick products therefore vanish at positive physical separation on this
+straight connector. But the right-hand scalar channel inside the absolute
+value in (12) has coefficient EXACTLY 1/3, independent of n and b.
+That channel includes precisely the local color contraction in a stress
+two-point function. Consequently attenuation of the open line cannot
+be iterated to attenuate a singlet. It would still take a bound on the
+connected covariance of the scalar endpoint amplitudes (or, equivalently
+after this color averaging, the appropriate connected four-curvature
+correlation) to obtain decay of the shear. The Gaussian Abelian example
+of section 4 tests the microscopic covariance argument; it does not
+satisfy this SU(2) color-transport statement.
+
+One might try to eliminate the surviving scalar by transporting the
+two copies on paths separated by just two spatial lattice steps. On
+the original Wilson law this substitution already fails for the bare
+uncentered reading. Use the original straight connector R and a
+parallel connector R' displaced by two sites in a spatial direction,
+with short spatial end bridges bringing it back to the same vertices.
+Take a side length at least five in that direction. No action face
+contains any pair among the two runs of temporal links. Conditioned on
+all other links (including the end bridges), the two runs are independent
+and the operator norm of E[R tensor R'|rest] is <=rho_b^(2n).
+For C,D at the far end and A,B at the near end, the mixed reading
+E[(A.R C)(B.R' D)] is consequently exponentially small.
+
+In particular let A=B and C=D be the imaginary vectors of one spatial
+plaquette at each of the two times. For n>=2 away from period wraparound,
+choose one link from each plaquette. They share no action face. Given
+all the other links these two links are independent, and the conditional
+expectation of each squared imaginary plaquette norm is >=2 ell_b: its
+imaginary projection has rank three, intersecting the three-dimensional
+transverse tilt space in dimension at least two. Hence
+E[|A|^2 |C|^2]>=4 ell_b^2. The same-path squared reading is therefore
+at least (4/3)ell_b^2-rho_b^n, whereas the split-path one has absolute
+value <=rho_b^(2n). At positive physical separation the two paths are
+only 2a apart, yet their difference multiplied by b^2 is bounded below
+on the matched trajectory. This calculation uses the original Wilson
+law. Its leading scalar includes disconnected endpoint fluctuations;
+vacuum subtraction of that scalar is essential for any gap argument.
+
+The scalar exception in (12) is sharp even for a gapless gauge-invariant
+observable. As a comparison, take independent Haar SU(2) links and an
+independent centered free massless scalar field phi in four dimensions.
+For a spatial plaquette based at each endpoint let X=Im U_p and choose
+the two adjoint marks X and phi X. At different times those Haar
+plaquettes are independent, with E|X|^2=3/4. The connected endpoint
+singlet covariance is exactly (9/16) E[phi(0) phi(t)], with its massless
+power-law tail, while the conditional path averages on spin one and two
+vanish exactly for a nonempty straight path. This comparison has extra
+matter. It isolates the failure of a deduction from open-line mixing to
+singlet clustering; it makes no claim about the spectrum of pure SU(2).
+
+8. Unresolved estimate
+
+For a source family known to detect the relevant continuum threshold,
+a further Wilson estimate must control a separated-time quantity, e.g.
+G(s)-G(s+tau) relative to G(s) for unbounded physical s and a fixed
+physical tau. The existing pair argument annihilates precisely on those
+tests. The finite-volume SU(2) inequality above needs neither continuum
+existence nor a spectral gap; it provides neither as a consequence.
+
+The spectral measure inequalities behind the intermediate band and the
+inverse-clock obstruction are checked in WilsonShearInverseClockCost.lean.
+The Wilson link and transfer derivations here are analytical proofs.

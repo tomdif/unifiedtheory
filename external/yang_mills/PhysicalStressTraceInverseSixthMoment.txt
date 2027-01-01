@@ -1,0 +1,129 @@
+An inverse sixth energy moment of the physical centered stress trace
+
+Work in a constructed relativistic Wilson phase with the stress tensor
+and trace identification described below. H is its positive physical
+Hamiltonian and Q=1-1_{0}(H). For the single centered trace observable
+Theta and each smooth compact spacetime smearing f, the vector
+psi=Q Theta(f) Omega satisfies
+
+    ||H^(-3) psi||^2 = int_(E>0) E^(-6) dmu_psi(E) < infinity.        (1)
+
+In particular mu_psi((0,u])=o(u^6) and <psi,exp(-tH)psi>=o(t^(-6))
+in physical units. The estimates concern a genuine gauge-invariant
+continuum source. They give no empty interval in its spectrum.
+
+1. Inputs from the unmodified construction
+
+EveryPhase/Implement.lean (Implemented stress tensor and its proof,
+lines 85--115) and EveryPhase/Tensor.lean (including tensor_conserved,
+lines 227--237) give Minkowski Lorentz covariance, symmetry, Hermiticity
+and divergence zero for the stress field on its common test domain.
+TraceExtension/Sundial/Grand.lean (pinCentered and opM, lines 19--21)
+identifies the selected scalar with the Minkowski metric trace minus
+the stated scalar vacuum term. Integration/ManuscriptTraceTests.lean
+(Tests.centered and Tests.identified, lines 61--69) gives that operator
+identity on the selected reconstruction. The derivation uses its
+positive-metric vacuum Wightman two-point distributions, spectrum
+condition and invariant vacuum. It works with the full projector Q
+even when discussing a separately chosen zero-energy subspace.
+
+The use of conserved tensor spectral representations is classical.
+Here the normalization and bounds are derived directly. See A. Cappelli,
+D. Friedan and J. I. Latorre, c-theorem and spectral representation,
+Nuclear Physics B 352 (1991), 616--670,
+https://doi.org/10.1016/0550-3213(91)90102-4
+
+2. A boosted stress measurement prices invariant masses near zero
+
+Use metric (+---) and s=(p^0)^2-|p_sp|^2. The vacuum two-point matrix
+of the ten symmetric stress components and Theta has a positive
+semidefinite tempered matrix measure W on the forward cone. For
+example spectral positivity follows by applying a common scalar
+test to a linear combination of the fields, and then by polarization
+of the positive-type translation-invariant distributions. All diagonal
+measures are finite on compacts. Restrict off the origin. Write
+mu=W_(Theta,Theta), which is Lorentz invariant. Positivity implies
+W_(ab,Theta)<<mu. The mixed densities M_ab=dW_(ab,Theta)/dmu transform
+as a Lorentz tensor, obey p^a M_ab=0 by conservation, and have metric
+trace one mu-almost everywhere. The centered identity term has support
+only at p=0, already removed. Using the other metric convention only
+changes the component signs relevant to the unsquared formula.
+
+For precision concerning tensor covariance almost everywhere, disintegrate
+the invariant positive measure into the standard invariant orbit measures
+d^3k/(2sqrt(|k|^2+s)) on the future mass shells against a locally defined
+positive mass measure rho(ds), including a possible light-cone weight.
+This is scalar Kallen--Lehmann disintegration. For almost every mass,
+lift the mixed tensor to the proper orthochronous Lorentz group by
+g -> D(g^(-1)) M(g p_s), with D its tensor representation. Invariance
+of the mass coordinate, covariance, and Fubini in Haar show the lift
+is left invariant for Haar-almost all pairs of group elements, hence
+constant almost everywhere. Right multiplication by a stabilizer of
+p_s leaves g p_s fixed, so the constant belongs to the invariant
+tensors of that stabilizer. This also applies to the punctured null
+orbit, separately from the origin. Shell disintegration can be performed
+on compact exhaustions. Overall Fourier/shell constants are absorbed
+into rho.
+
+On s>0, rotations at rest and transversality leave a multiple of the
+isotropic spatial tensor. Its trace fixes this multiple, so
+
+             M_ab(p) = (eta_ab - p_a p_b/s)/3.
+
+On the nonzero null orbit take a null frame p,n,e1,e2. Transversality
+and transverse rotations leave only A pp+B(e1 e1+e2 e2). The null
+rotations e_i -> e_i+c_i p force B=0. The remaining tensor pp has
+zero trace, contradicting trace one. Thus mu gives zero mass to the
+punctured null cone.
+
+The 2-by-2 positive submatrix for T_00 and Theta gives as measures
+on s>0
+
+       dW_(00,00) >= |M_00|^2 dmu = |k|^4/(9s^2) dmu.             (2)
+
+For example take Radon--Nikodym densities relative to the sum of the
+two diagonal measures and use their nonnegative determinant; the
+singular part of W_(00,00) is nonnegative. Restrict (2) to 1<=|k|<=2
+and 0<s<=1. All these four-momenta are in a fixed compact and the
+shell measure of the annulus is bounded below uniformly in s. Hence
+
+                         int_(0,1] s^(-2) rho(ds) < infinity.       (3)
+
+More explicitly choose a fixed compact test g with |hat g| bounded
+below on this compact bin. For example a smooth compact approximate
+identity suffices. Its positive squared T_00(g) vacuum norm bounds
+the left side of (3) up to a fixed constant. This bound uses no
+mass gap, no finite-period Perron normalization and no new spectral
+regularity assumption at s=0.
+
+3. Actual positive physical time and the order of the inverse
+
+On E=p^0<=1 one has 0<s<=1 except for the null or origin pieces
+already removed. Bound the compact test multiplier by ||hat f||_infty.
+For unnormalized shell measure,
+
+  int_R^3 d^3k/[2(|k|^2+s)^(7/2)] = (4pi/15) s^(-2).
+
+This follows by scaling k=sqrt(s)y and integrating the radial density.
+At E>1 the inverse-sixth multiplier is at most one. It follows from
+(3) that (1) holds, with the quantitative bound
+
+  ||H^(-3) psi||^2 <= ||psi||^2 + C ||hat f||_infty^2 ||T_00(g)Omega||^2.
+
+The fixed test g and C may be chosen independently of f. The positive
+spectral measure theorem shows mu_psi((0,u])/u^6 is bounded by the
+integral of E^(-6) over (0,u], which tends to zero. For t^6 times the
+heat signal use dominated convergence with (tE)^6 exp(-tE) bounded
+against E^(-6)dmu_psi. These statements apply after reconstruction to
+unit-normalized nonzero trace sources as well, dividing by ||psi||^2.
+
+This proof uses a single stress tensor paired with its trace. A product
+of trace insertions or an arbitrary source in the physical core does
+not have this transverse two-index identity. Nor does (3) exclude
+invariant masses tending to zero with small positive weights. For a
+relativistic comparison, the four-dimensional massless free scalar's
+canonical stress trace is proportional to the wave operator applied to
+the Wick square on the equation of motion. It has a continuum of
+two-particle invariant masses reaching zero, consistent with (1).
+This comparison is not a model of the constructed Wilson phase.
+The present argument is analytic; it does not extend a Lean audit.

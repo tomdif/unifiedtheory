@@ -1,0 +1,219 @@
+The original three-cover curvature bounds every positive source window
+18 November 2026. This estimate dispenses with a fixed-clock vacuum
+purity hypothesis, a matched thermal entropy bound, and a quantum
+testing limit. It uses the existing calibrated far-side collision
+bound. It is an analytical result; exponential curvature decay for
+the interacting SU(2) Wilson ensemble remains open.
+
+The continuum implication for s=P was already obtained by a different
+two-endpoint estimate in ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt,
+section 3. The refinements here are finite-cutoff inequalities for
+normalized or unnormalized sources, short clock increments, and the
+single-step pointwise bound in section 5 below.
+
+1. A finite-cutoff bound with no sector identification
+
+At the matched circumference P let q_i=exp(-P E_i)/Z(P) be the Gibbs
+weights of the original gauge-invariant Wilson Hamiltonian in any
+common eigenbasis. All partition functions here are for precisely the
+same spatial cutoff and volume. Let
+
+    c=sum_i q_i^2,        V=Z(P)Z(3P)/Z(2P)^2-1.
+
+Under the probability q, the random variable q_i/c has mean one and
+variance V exactly. Thus the Gibbs weight of the complement of the
+typical set I={j:c/2<=q_j<=2c} is at most 4V, and likewise the
+entire Gibbs weight of {i:q_i<=c/2} is at most 4V. These are upper
+bounds, also valid for large V.
+
+Take any normalized Hilbert-Schmidt source J with tau=J*J and finite
+K=||rho^(-1/4) tau rho^(-1/4)||_2^2, rho=diag(q_i). Prob_J uses the
+true squared matrix weights |J_ij|^2. Then for 0<alpha<=b and
+P alpha>=log 4,
+
+   Prob_J(alpha<=E_i-E_j<=b) <= (2+4 exp(bP/2)) sqrt(K V).         (1)
+
+First the J-weight with j outside I costs at most 2 sqrt(K V):
+pair rho^(-1/4) tau rho^(-1/4) against rho^(1/4) 1_(I^c) rho^(1/4)
+in Hilbert-Schmidt norm. With j in I and the energy difference in
+the stated window, the LEFT Gibbs weight necessarily satisfies
+              c exp(-bP)/2 <= q_i <= 2 c exp(-alpha P) <= c/2.
+Let M project onto these left eigenstates. Its rank r is at most
+8 V exp(bP)/c, by their individual lower weights and total Gibbs
+weight <=4V. This counts multiplicities and is finite at any fixed
+cutoff even on a countably infinite spatial Hilbert space. It need
+not bound the total number of energies below a fixed absolute level.
+
+Set A=J 1_I. Cauchy-Schwarz gives
+       ||M A||_2^2 = Tr(M A A*) <= sqrt(r) ||A A*||_2
+                 = sqrt(r) ||1_I tau 1_I||_2 <= sqrt(2 c K r).
+The last step uses q_j<=2c on I on both sides of the collision
+operator. Substitution and the discarded right tail give (1). The
+factor c cancels exactly. No identification of the typical Gibbs
+energy with zero is involved; typical right indices may be at high
+absolute energy. Both sides and V are invariant under an additive
+shift of all energies.
+
+2. Continuum consequence and a necessary signal of gaplessness
+
+The calibrated buffered source construction gives bounded K=K_F in
+the ordered mesh, then period, upper limits for each fixed nonzero
+source. Its difference-energy measures converge weakly to the actual
+continuum source measure. These are the two receipts in sections 1-2
+of OneCutThermalTestingAndPhysicalSpectrum.txt. If
+
+         V(P)<= exp(-mP+o(P)),   m>0,                               (2)
+
+in the corresponding ordered upper limits, (1) makes the full source
+mass vanish in every compact interval inside (0,m). Equivalently,
+test by continuous functions supported in slightly larger such
+intervals to pass through weak convergence. Dense calibrated centered
+sources then have heat decay at least exp(-m t) in the reconstructed
+space. For a selected phase use the existing full-support phase
+measure and the phasewise continuity of filtered fixed-source norms;
+without such transfer the mixed-space conclusion is the one available.
+Time differences remove the full phasewise vacuum contribution.
+The conclusion is a continuum gap conditional on (2); it permits
+spurious finite-cutoff eigenvalues collapsing to zero.
+
+Conversely, if one fixed calibrated source has limiting mass w>0
+in (alpha,b), for all sufficiently large accepted periods and all
+sufficiently fine accepted meshes at each such period, (1) gives
+
+                   V(P) >= c_(F,w) exp(-bP).                        (3)
+
+Use a continuous compact test capturing, say, w/2 and the fixed
+upper bound on K_F. Thus a gapless contributing phase with the
+calibrated continuity/full-support transfer forces (3) for EVERY
+b>0, with no common constant asserted as b decreases. In particular
+no positive exponential rate for the unconditioned three-cover
+contrast is compatible with genuine gapless states. This is a
+constraint on actual raw partition-function measurements, independent
+of the number of low-energy states at a single cutoff.
+
+The same conclusion follows by taking the left projection {q_i<c/2}
+as a binary quantum test of thermal mass <=4V and applying the
+quantum-testing theorem at any continuity rate r<m; for j typical
+all differences >alpha fall in this projection for large P.
+Inequality (1) supplies a direct alternative with quantitative
+constants at finite cutoff.
+
+3. Which implication goes in the other direction
+
+Even a true continuum gap is not by itself the finite-cutoff
+upper bound (2). A sufficient finite-volume converse uses a genuine
+absolute gap Delta at that regulator and a sparse thermal remainder
+at a cooling clock t_*=o(P). Indeed if Z includes the unique vacuum,
+   X=Z(P)-1 <= [Z(t_*)-1] exp[-(P-t_*) Delta].
+Since Z(2P)>=1 and Z(3P)<=Z(P), one has V(P)<=2X+X^2. Thus
+liminf Delta>=m>0 and log Z(t_*)=o(P) imply decay (2) with m.
+This is a consistency check on what the signal can measure; neither
+this finite-volume gap nor a suitable remainder has been proved for
+the interacting construction. The forward implication (1)-(2)
+requires neither one. A bound on the original homogeneous winding
+contrast that establishes (2) remains the dynamical requirement.
+
+4. A shorter measurable contrast, including one added fine tick
+
+An alternative tests only periods P, P+s and P+2s at the same spatial
+geometry, with s>0 freely chosen. Put
+  V_s=Z(P)Z(P+2s)/Z(P+s)^2-1,     c_s=-(1/s)log[Z(P+s)/Z(P)].
+Under the true Gibbs law rho at P, exp[-s(E-c_s)] has mean one and
+variance V_s. Its concentration controls temperature changes even if
+the absolute center c_s drifts with volume. For 0<delta<alpha<=b,
+
+ Prob_J(alpha<=E_i-E_j<=b)
+  <= sqrt(K V_s) [1/(1-exp(-s delta))
+      + exp(P(b+2 delta)/2)/(1-exp(-s(alpha-delta)))].              (4)
+
+Outside the right window [c_s-delta,c_s+delta] the exponential
+variable differs from one by at least 1-exp(-s delta), giving the
+first term by Chebyshev and the collision bound. Within the window
+the relevant left energies are in [c_s+alpha-delta,c_s+b+delta],
+with total Gibbs mass <= V_s/(1-exp(-s(alpha-delta)))^2. The rank of
+that left projection times the maximum typical-right Gibbs weight is
+at most this mass times exp[P(b+2delta)], by dividing the largest
+right Gibbs weight by the smallest left weight on the two windows.
+The same rank/HS argument as in (1) gives (4).
+
+In particular take s=a, so that the only path partition functions
+needed have lengths n, n+1, n+2, with n=P/a. Then exponential decay
+with positive rate m for V_a/a^2, in the same ordered limits,
+suffices for the physical gap m. For each compact positive difference
+window with b<m choose 2delta<m-b and use
+1-exp(-a delta)>=a delta/2 on its fine tail. This deduction does not
+require information on the Gibbs state at 2P or 3P. It is an
+alternative to proving the wide-cover contrast, not a consequence of
+a bound at just one of its three values. In the continuous increment
+limit at fixed spatial regulator, V_s/s^2 -> Var_rho(H) by
+differentiating the actual trace at P>0, when finite heat traces
+exist on a neighborhood of P. The lattice criterion (4) uses the
+discrete values directly and exchanges no derivatives with the mesh.
+
+Conversely every fixed calibrated source with positive limiting
+weight in (alpha,b) forces V_a/a^2>=c_(F,delta) exp[-(b+2delta)P]
+on all sufficiently fine cutoffs after all sufficiently large accepted
+periods. A gapless contributing phase therefore forces such a
+positive lower bound at every positive exponential rate, with
+source-dependent constants. At present there is no upper estimate
+of the requisite accuracy for these three consecutive original
+Wilson partition functions. Fixed-geometry leading bulk-pressure
+asymptotics alone do not control their normalized second difference.
+
+5. A direct four-quarter proof for all clock increments
+
+Now orient the original positive-half source kernel with the remote
+boundary as ROW j and the near boundary as COLUMN i. At a matched
+period P=4ra, the physical transfer is T=exp(-aH), the positive half
+is A=T^r B, and B is the complete calibrated quarter-source kernel.
+The input in ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt
+section 1 and QuarterSourceWeightedBoundaryExcision.txt equation (1) is
+  Tr[(BB*)^2]=Tr[(B*B)^2]<=D_F^4 Z(P)
+for this actual source, uniformly in the accepted mesh and period.
+Define its UNNORMALIZED positive measure mu_F by assigning
+  w_ji=exp(-P E_j/2)|B_ji|^2/Z(P) to Delta=E_i-E_j.
+Its total mass is ||A||_2^2/Z(P). The probability for the orientation
+of sections 1-4 is mu_F divided by this total mass, equivalently the
+squared matrix probabilities of A*/||A||_2 with NEAR row i. Only
+for a nonzero fixed limiting norm can this normalization be taken
+uniformly in the ordered estimates.
+
+Put g_i=exp(-P E_i)/Z(P), u_i=exp(-sE_i)Z(P)/Z(P+s). Then
+sum_i g_i |1-u_i|^2=V_s. For Delta>0 put d=exp(-s Delta); since
+u_i=d u_j,
+       1-d=(1-u_i)+d(u_j-1) <= |1-u_i|+d |1-u_j|.
+On I=[alpha,b] subset (0,infinity), sum this inequality against w_ji.
+For the ROW term use d<=exp(-s alpha), release the nonnegative sum
+to all pairs and apply Hilbert-Schmidt Cauchy-Schwarz to BB* and
+diag(exp(-P E_j/2)|1-u_j|). After division by Z(P), (Tr[(BB*)^2]/Z(P))^(1/2)
+times (sum g_j |1-u_j|^2)^(1/2) is at most D_F^2 sqrt(V_s).
+For the COLUMN term first use, JUST on the retained pairs in I,
+ exp(-P E_j/2)=exp(P Delta/2)exp(-P E_i/2)<=exp(Pb/2)exp(-P E_i/2).
+Release the sum to all pairs only after this replacement and apply
+the same inequality to B*B. Together these give
+
+ (1-exp(-s alpha)) mu_F(I)
+       <= D_F^2 [exp(-s alpha)+exp(Pb/2)] sqrt(V_s).                (5)
+
+The coefficient exp(-s alpha) may of course be replaced by one.
+No auxiliary energy width or identification of the remote energy
+with the vacuum is required. Unbounded sums follow by positive
+truncation of the absolute-value bounds. In the notation of section 2,
+divide the whole right side by ||A||_2^2/Z(P) when applying (5) to the
+normalized source probability.
+
+There is also a global positive-frequency inequality. Multiply the
+same pointwise identity by exp(-P Delta/2) on Delta>0. The column
+weight is then exactly exp(-P E_i/2)/Z(P), times |B_ji|^2; in the
+row term the extra multipliers exp(-P Delta/2)d are <=1. Therefore
+
+  int_(Delta>0) exp(-P Delta/2)(1-exp(-s Delta)) dmu_F
+                      <= 2 D_F^2 sqrt(V_s).                         (6)
+
+For a sector-preserving source B, both (5) and (6) remain valid with
+sqrt(V_s) replaced by the square root of the optimized thermal
+residual G_s from FractionalCoversAndMarkedColumnRecovery.txt (3).
+Indeed take u_i=A_e exp(-sE_i) in sector e, with the same A_e on
+both endpoints of every nonzero B_ji. The pointwise identity is
+unchanged and minimizing sum_i g_i |1-u_i|^2 over real A_e gives
+G_s. For the single common sector this gives V_s/(1+V_s).

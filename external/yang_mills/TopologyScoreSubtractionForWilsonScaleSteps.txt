@@ -1,0 +1,309 @@
+Subtracting local action fluctuations from the Wilson topology score
+19 November 2026. The physical cube seed and continuum mass gap remain open.
+
+This is an exact finite-regulator certificate for continuing a cube seed
+through an additive change of the ORIGINAL homogeneous Wilson coupling.
+It also records what the existing local Ward and pressure estimates
+actually bound. The limiting estimate below is per site and coupling
+averaged; it is not the absolute certificate needed for a physical step.
+
+1. One positive ensemble, one coupling, and the topology Fisher information
+
+Use probability Haar, plaquette prices s_p=1-Re U_p, and exp(-b S),
+S=sum_p s_p. On the 16-sheet link inventory in section 4 of
+OnePhysicalCubePairAndTheWilsonMassGap.txt take two equal-prior choices:
+
+ B=0: sixteen independent periodic n^4 cubes;
+ B=1: one periodic (2n)^4 cube.
+
+Both choices have V=16n^4 sites and 6V plaquettes. The link variables
+and the bit are jointly random; the conditional action S_B uses the
+specified gluing. Its normalization is [Z_n(b)^16+Z_(2n)(b)]/2.
+No geometry-dependent multiplicative correction is introduced. Set
+
+ w_b(n)=log Z_n(b)-(1/16)log Z_(2n)(b),
+ p_b=Pr_b(B=1)=1/(1+exp(16w_b(n))),
+ theta_b=arctan(exp(8w_b(n))).
+
+Thus p_b=cos^2(theta_b), and positive transfer gives w_b(n)>=0.
+For b>0 let X=b S_B, I=Var_b(X), and mu_j=E_b[X|B=j]. The full
+score for x=log b is -(X-E X); the marginal score of B is its
+conditional expectation. Consequently the EXACT identities are
+
+ I_top=Var_b(E_b[X|B])=p_b(1-p_b)(mu_1-mu_0)^2
+      =256 b^2 p_b(1-p_b) (partial_b w_b(n))^2,
+ |partial_b theta_b|=sqrt(I_top)/(2b).                              (1)
+
+Indeed mu_0=16b E_(n,b) S and mu_1=b E_(2n,b) S, so
+mu_1-mu_0=16b partial_b w_b(n). This also fixes the derivative sign.
+All differentiations are of finite compact-group integrals at fixed n.
+
+2. Exact finite orthogonal subtraction, with local numerators
+
+Choose disjoint interior cells in the sixteen fundamental boxes. Their
+active links are interior to each cell, and no active link of one cell
+occurs in the support of another cell's test. Keep the root paths used
+below inside the closed cell. The same cells embed in either topology;
+alternatively their labels may depend on B with the same disjointness.
+
+Let W_h be a smooth tangent vector field on the active links with zero
+product-Haar divergence, and let X_h be its rooted curvature test.
+The construction in WilsonPressureFisherBudgetAndTimeWeightedAction.txt,
+section 3, gives such fields with root paths avoiding each varied link.
+For every fixed b define the REAL test
+
+             D_h=X_h W_h X-W_h X_h.                               (2)
+
+Integration by parts in the actual density exp(-b S_B) gives exactly
+
+             E[f D_h]=E[X_h W_h f].                               (3)
+
+The bit does not vary during this integration. If f depends only on B
+and on links outside the cell's active links, its derivative vanishes.
+Thus D_h has conditional mean zero given that entire record. The
+fields and tests may depend on b; (3) differentiates links, not b.
+
+Let D_j be a sum of these tests within cell j. Distinct D_j are
+orthogonal, and each is orthogonal to EVERY function of B. Put
+
+       a_j=E[X D_j],    v_j=E[D_j^2].
+
+When v_j=0, D_j=0 almost surely and a_j=0; omit that term. Orthogonal
+projection of X-E X onto the bit and these cell directions proves
+
+       0<=I_top<=R_b:=I-sum_(j:v_j>0) a_j^2/v_j.                 (4)
+
+This is a finite identity/inequality, without a weak-coupling limit.
+In particular R_b is nonnegative. Crucially, each a_j is LOCAL:
+apply (3) with f=X to obtain the sum of E[X_h W_h X] over that
+cell. No approximation of D_j is multiplied by the extensive X.
+One may replace the single test per cell by its full finite covariance
+matrix, using the quadratic form a_j^T G_j^dagger a_j, for a stronger
+certificate. Orthogonal projection gives the same conclusion.
+
+3. A precise test for a fixed additive coupling step
+
+At the parent size n suppose w_b(n)<=w_*=1/1500. The exact doubling
+theorem in OnePhysicalCubePairAndTheWilsonMassGap.txt gives at size
+m=2n, at the SAME coupling,
+
+            w_b(m)<=w_-=1339 w_*^2 < w_*.
+
+Construct (1)--(4) now on the child pair m^4,(2m)^4, keeping m fixed
+as the coupling runs from b to b+Delta. Define the fixed positive margin
+
+ delta_theta=arctan(exp(8w_*))-arctan(exp(8w_-)).
+
+Since d[arctan(exp(8w))]/dw=4/cosh(8w), it lies between
+[644/2250000]/cosh(8/1500) and 644/2250000. Integrating (1) and
+then using (4) proves the finite, directly checkable sufficient test
+
+       (1/2) integral_b^(b+Delta) sqrt(R_y) dy/y <= delta_theta
+          implies w_(b+Delta)(m)<=w_*.                             (5)
+
+The absolute derivative makes (5) valid without monotonicity in coupling.
+It in fact preserves the seed at every intermediate coupling, since each
+prefix integral is at most the full nonnegative integral in (5).
+For example the pointwise certificate R_y<=C y^2, together with
+Delta sqrt(C)<=2 delta_theta, is sufficient. This is a condition on
+the subtraction (4), not an assertion that it holds. A bound on I_top
+or its integrated square root can also be used directly. Extra doublings
+at fixed coupling reduce w_- and increase the available angular margin.
+
+Repeating a fixed positive additive increment Delta while doubling the
+size would allow b to grow proportionally to log m. The exact relation
+to a prescribed continuum running trajectory, and the initial seed,
+must still be supplied. Neither a finite computation at one regulator
+nor an average over unselected couplings establishes that relation.
+
+4. What the existing Ward subtraction actually proves
+
+Here assume precisely the bulk pressure and fixed-cell rooted Ward
+estimates used in WilsonPressureFisherBudgetAndTimeWeightedAction.txt.
+Take b,n to infinity on a sequence where they hold uniformly for
+y in [b,cb], c>1 fixed, on BOTH n^4 and (2n)^4. The matched weak
+trajectory is an allowed case; the cited quantitative pressure range
+requires the small side sufficiently large compared with (cb)^2.
+Keep a cell side L fixed before this limit, and pack all but a negligible
+fraction of each fundamental box with L^4 cells. All constants for the
+local Ward tests are allowed to depend on this fixed L.
+
+The space of exact colored curvature directions supported on a cell's
+active edges has 3r_L dimensions, with
+
+                   r_L=(L-1)^3(3L+1).
+
+Summing (2) over an orthonormal colored basis gives in each cell
+a_j=3r_L+o(1), v_j=6r_L+o(1), uniformly over its position and over
+the two topologies. The number of cells divided by V tends to L^-4.
+The same statements hold in the mixture with ARBITRARY p_b because
+the conditional limits agree and the conditional means of D_j are zero.
+
+Let e(y)=E_y[y S_B]/V. The exact finite-ensemble pressure identity is
+
+                  I_y/V=e(y)-d e(y)/d log y.                      (6)
+
+Both topology-conditional values of e tend uniformly to 9/2, so their
+mixture does as well, without already controlling p_b. Integrating (6)
+over [b,cb] gives Av I/V ->9/2, where Av uses dy/y divided by log c.
+Here I is the TOTAL mixture variance, including the between-topology
+term I_top; it is not replaced by the average conditional variance.
+Equation (4), the local moment estimates, and their local numerators
+therefore give the genuine topology-score bound
+
+ limsup Av R/V <=9/2-3r_L/(2L^4)
+                =12/L-9/L^2+3/(2L^4),
+ limsup Av I_top/V <=12/L-9/L^2+3/(2L^4).                          (7)
+
+In particular Av I_top=o(V), by letting L increase AFTER the first
+limit. This removes the leading extensive Gaussian action fluctuation
+from the information in the single topology bit. It does not bound
+that information by a constant or by O(b^2).
+
+There are TWO separate precision losses in trying to use (7) in (5).
+First, even a pointwise O(V/L) remainder would leave a square-root
+budget of order m^2/sqrt(L), whereas (5) needs an absolute budget.
+The controlled mesoscopic L ranges are only powers of b, while a
+physical child side m is of order exp(constant times b).
+Second, (7) is a fixed logarithmic-width average. The known pressure
+endpoint error is O(b^(-1/120)sqrt(log b)); (6) allows a shrinking
+logarithmic width h only when this error is o(h). A fixed additive
+Delta gives h=log(1+Delta/b) of order b^-1, outside that guarantee.
+No choice of a good coupling on a full-density set controls the
+integral across a prescribed interval without another estimate.
+
+5. A sharper compact subtraction: inverse fourth power of its radius
+
+One can improve the boundary-rank loss in (7) without making a global
+gauge choice. Work first with real cochains on the infinite four-dimensional
+cubic lattice, with coboundary d and its adjoint. The scalar Hodge
+Laplacian Delta has Fourier symbol
+
+             lambda(k)=4 sum_(mu=0)^3 sin^2(k_mu/2),  0<=lambda<=16.
+
+For an integer m>=2 use the second-kind Chebyshev polynomial to define
+
+ h_m(lambda)=[U_(m-1)(1-lambda/32)/m]^4,
+ P_m(lambda)=(1-h_m(lambda))/lambda.
+
+The quotient is a polynomial: h_m(0)=1. Its degree is at most 4m-5.
+On [0,16], 0<=h_m<=1. The elementary identity
+U_(m-1)(cos theta)=sin(m theta)/sin theta and its endpoint limit give
+|U_(m-1)|<=m. Also |U'_(m-1)|<=m(m^2-1)/3 on [-1,1], for example
+by differentiating its generating series and using that same bound.
+Thus 0<=P_m<=(m^2-1)/24. On exact two-cochains the finite-range operator
+
+ A_m=d P_m(Delta) d*=Pi_exact [1-h_m(Delta)]                       (8)
+
+has the indicated symbol; off that space it vanishes. Its range is
+O(m). No square-factorization of the polynomial is required below.
+
+For each oriented one-edge basis vector delta_e put h_e=d delta_e,
+g_e=d P_m(Delta)delta_e. The differential and translations here are
+those of the ACTUAL topology B. For color a let W_(e,a) be the
+normalized one-edge invariant variation for which W_(e,a)X approaches
+the rooted linear curvature B_a(h_e). Its active set is just e; its
+root can be chosen at an endpoint of e, so it has zero Haar divergence.
+Root X_(g_e,a) within a box of radius O(m). Define the MIXED exact test
+
+ D_e=sum_(a=1)^3 [X_(g_e,a) W_(e,a)X-W_(e,a)X_(g_e,a)],
+ D_m=sum_e D_e.                                                   (9)
+
+All edges, including those next to the gluing seams, are included.
+For n sufficiently large compared with fixed m the support lifts to
+a contractible local box in either topology. Topology-dependent tests
+are permitted: the bit stays fixed during Haar integration by parts.
+Equation (3) applies with X_h replaced by X_g. Thus each D_e has
+conditional mean zero given B and every link except e, and E[D_m|B]=0.
+The finite, nonnegative residual
+
+ R_m=Var(X-D_m/2)=I-E[X D_m]+E[D_m^2]/4
+                    satisfies I_top<=R_m.                       (10)
+
+This is another exact certificate usable in (5). It does not require
+orthogonality of the overlapping tests. Conditional on each topology,
+their covariance is exactly zero for disjoint supports, by the stronger
+conditional zero-mean statement. For FIXED m the union of the overlapping
+pairs from the two topologies has only O_m(V) pairs. Both E[X D_m], by
+(3), and these pairs are controlled by finitely supported second and
+fourth Ward moments.
+Summing all three colors removes dependence on a common root rotation;
+for an overlapping pair one can express both rooted curvature sums at
+one root, with fixed-path holonomy errors vanishing in the fixed-box
+limit. Root paths are retained in the supports when applying the exact
+disjointness argument.
+
+In that limit (9) becomes the sum over colors of the centered quadratic
+B^T A_m B-Tr A_m, with covariance Pi_exact. At each nonzero momentum
+Pi_exact has rank three. If a_m(k)=1-h_m(lambda(k)), the local
+calculations and the normalized periodic traces give
+
+ E[X D_m]/V ->9 int a_m(k) dk/(2pi)^4,
+ E[D_m^2]/V ->18 int a_m(k)^2 dk/(2pi)^4.
+
+These two polynomial traces equal their infinite-lattice values already
+when the shortest period exceeds their degrees: a closed walk of that
+length cannot wind. The zero-momentum term in each is zero. In
+particular there is no artificial missing-seam error in this construction.
+
+Keep the same order as in section 4: m fixed, then the fine limit,
+and the logarithmic coupling average for I. Equations (6) and (10)
+give the stronger actual-Wilson estimate
+
+ limsup Av I_top/V <=limsup Av R_m/V
+                 <=(9/2) int h_m(lambda(k))^2 dk/(2pi)^4
+                 <=8pi^2/m^4.                                  (11)
+
+Here is an explicit integral bound. For theta=arccos(1-lambda/32),
+sin(theta)>=sqrt(3lambda)/8. On the principal Brillouin cube,
+lambda(k)>=4|k|^2/pi^2. Thus h_m(lambda(k))^2 is at most
+min(1,[4pi/(sqrt(3)m|k|)]^8). Integrating this upper bound over all
+R^4 with sphere area 2pi^2 and normalization (2pi)^(-4) gives
+16pi^2/(9m^4), proving the last constant in (11).
+
+The multiplier norm of P_m is O(m^2). Since its convolution kernel
+has O(m^4) sites of support, its kernel l1 norm is O(m^4), by
+Cauchy--Schwarz and its l2 norm. Thus exponentially large monomial
+coefficients need not be used in bounding the actual local tests.
+This observation alone supplies no remainder uniform for m depending
+on the regulator. Harmonic zero modes have zero normalized trace
+density in this limit; their finite-volume contribution has NOT been
+shown to vanish in an absolute continuation budget.
+
+The inverse-fourth-power exponent is optimal for this class of compact
+scalar convolution residuals. If h(0)=1 and its convolution kernel kappa
+is supported in a box of radius R, Plancherel and Cauchy--Schwarz give
+int |h|^2=sum |kappa|^2 >=|sum kappa|^2/(2R+1)^4=(2R+1)^(-4).
+For the displayed polynomial R<=4m-4. This is a lower bound on the
+Gaussian residual of that finite-range estimator, not on I_top itself
+and not on more general nonlinear Ward subtractions.
+
+The leading expression V/m^4 improves on V/L, but (11) is still an
+iterated, averaged limit. For V=16n^4, an absolute target R=O(b^2)
+would require a radius comparable to n/sqrt(b), as well as a uniformly
+priced finite-regulator error. The available fixed or mesoscopic Ward
+estimates do not justify that substitution, and the narrow coupling
+window problem from section 4 also remains. The new result is (10)--(11),
+not a certificate that (5) holds on the running trajectory.
+
+6. Sign check and the strong-coupling anchor
+
+The subtraction (4) is quadratic. It gives no sign to mu_1-mu_0,
+and hence no sign to partial_b w. A universal favorable bound
+partial_b w<=0 is false even where the seed holds. The exact fixed-n
+expansion in ComplexCouplingContinuationOfTheWilsonCubeProbability.txt,
+section 1, for n>=5 is
+
+ w_b(n)=12 n^3 (b/4)^(4n)+O_n(b^(4n+1)).
+
+Analyticity gives partial_b w>0 for sufficiently small positive b,
+and (1) gives the matching small-coupling asymptotic
+
+                 I_top ~1024 n^2 w_b(n)^2.                       (12)
+
+This is small in absolute terms and agrees with the verified strong
+anchor; it has no asserted uniform remainder as n grows and b leaves
+that neighborhood. An absolute bound for (4), or a signed response
+estimate that integrates to (5) on the running trajectory, remains
+the missing step. The local Ward subtractions establish (7) and (11),
+not (5).

@@ -1,0 +1,257 @@
+SPATIAL PLAQUETTE FRAMES FOR THE ACTUAL SPARSE VARIANCE
+
+18 November 2026. Analytical estimates on the original homogeneous
+Wilson law. The averaged slice form J is the one in section 1 of
+QuantitativeSparseVarianceOnThePhysicalWilsonBand.txt. We prove a
+volume-uniform lower frame bound for simultaneous spatially smeared
+scaled scalar plaquettes, including adjoint plaquettes and all three
+orientations. This does not transfer the frame to positive physical
+heat or to an energy projection. The exact total-momentum diagonal
+decomposition does transfer, but supplies no lower diagonal value.
+
+1. FORMS AND SOURCES
+
+Let pi be the true stationary spatial slice law at a matched finite
+spatial regulator. Partition the spatial links into k separated
+classes: no spatial plaquette contains two links of one class.
+For example use six classes, one orientation and the parity of the
+sum of the two transverse base coordinates. Translation permutes
+these six classes on an even torus.
+
+For e in a class let h_e be the sum of four spatial opposite staples
+and G_e={|h_e|>=3.9}. This event depends only on off-class links.
+Let R_c contain the off-class slice links and the values of the weak
+class links, and define
+
+ J_c(f)=E_pi Var(f|R_c),             J_avg=(1/k)sum_c J_c.
+
+Choose deterministic complex coefficients w_ij(x), i<j in {1,2,3},
+whose spatial Fourier support has PHYSICAL momenta |p|<=Lambda.
+The Fourier transform is normalized so Parseval gives the ordinary
+sum of squared spatial coefficients. Let a be the physical mesh.
+For r_p=Re U_p define either one of the two centered sources
+
+ F_w^(f)=beta sum_(x,i<j) w_ij(x)[(1-r_p)-E_pi(1-r_p)],
+ F_w^(ad)=beta sum_(x,i<j) w_ij(x)[(1-r_p^2)-E_pi(1-r_p^2)].       (1)
+
+The second is a fixed multiple of the centered adjoint character
+and is invariant under independent center signs on individual links.
+Both are gauge invariant and electric-center neutral. Centering does
+not change J. Constants below are uniform in the total volume and
+the number of Fourier coefficients. On the fine tail with aLambda
+small and beta large,
+
+       J_avg(F_w^(f)) >= c sum_(x,i<j)|w_ij(x)|^2,
+       J_avg(F_w^(ad))>= c sum_(x,i<j)|w_ij(x)|^2.                 (2)
+
+No positivity of the weights, single-mode restriction, or independence
+of the unconditioned plaquettes is assumed.
+
+There is also a direct bare-source bound for the actual sparse-pin
+record Xi', using its innovation I'_avg from the cited quantitative
+note:
+
+ I'_avg(F_w^(f)), I'_avg(F_w^(ad))
+                         >=c sum_(x,i<j)|w_ij(x)|^2.             (2a)
+
+Its constant is independent of volume. In particular there is no
+factor equal to the number of spatial links lost in passing from
+individual insertions to these simultaneous sums.
+
+2. TRUE CONDITIONAL INDEPENDENCE REMOVES CROSS-POSITION TERMS
+
+Condition further from R_c on all spacetime links except the strong
+links of class c at this one slice. Conditioning can only decrease
+the integrated variance. The remaining links are conditionally
+independent, with their original vMF laws of concentration <=6 beta.
+There is no action face containing two of them. Every plaquette in
+(1) contains at most one, so (1) splits into a sum of functions of
+these separate links plus a retained constant. Conditional variance
+is therefore the SUM of the individual conditional variances exactly.
+
+For a unit staple C_(e,p) in the frame of e, the corresponding face
+has r_p=s_e.C_(e,p). For the fundamental source its coefficient is
+
+                     v_e=sum_(p contains e) w_p C_(e,p),
+
+and the variable term is -beta s_e.v_e. The conditional covariance
+matrix of a vMF quaternion at concentration kappa has least eigenvalue
+at least c/(1+kappa)^2. The elementary radial-cap proof is given in
+section 6 of ExponentialTemporalScreeningOfAConditionedWilsonLink.txt.
+It follows that
+
+ J_avg(F_w^(f)) >= c beta^2/[k(1+6beta)^2]
+                           sum_e E[1_(G_e)||v_e||^2].             (3)
+
+For adjoints put T(s)=ss^T-I_4/4 and
+A_e=sum_(p contains e) w_p T(C_(e,p)). Then the variable term differs
+from -beta s_e^T A_e s_e by a retained constant. The analogous bound
+is
+
+ J_avg(F_w^(ad))>=c beta^2/[k(1+6beta)^2]
+                           sum_e E[1_(G_e)||A_e||_F^2].           (4)
+
+Here is a proof of the quadratic covariance input in (4). For every
+complex symmetric traceless 4 by 4 matrix A and every vMF law,
+
+          Var(s^T A s)>=c(1+kappa)^(-2)||A||_F^2.                 (5)
+
+Rotate its tilt to the real axis and restrict to a cap of radius
+r=c_0/sqrt(1+kappa). This cap has probability at least a fixed
+positive constant; its density relative to normalized Haar on the
+cap is bounded above and below by fixed constants. In coordinates
+s=(sqrt(1-|y|^2),y), write A in blocks (a,b; b^T,D+aI). Then
+
+ s^T A s=a+2sqrt(1-|y|^2)b.y+y^T D y.
+
+Tracelessness gives Tr D=-4a, so ||A||^2 is bounded by a constant
+times |b|^2+||D||^2. Under normalized Haar on this symmetric cap the
+odd and even terms are orthogonal, even after centering. The odd
+variance is >=c r^2|b|^2 and the quadratic even variance is
+>=c r^4||D||^2, by radial/angular integration on a three-ball.
+Density comparison and the infimum over the centering constant
+prove (5). Real and imaginary matrix parts give the complex version.
+
+For (2a), condition further from Xi' on all spacetime links except
+its UNPINNED class links at the source slice. Its mask depends only
+on the retained history, and all other revealed pins remain fixed.
+The same independent one-link variance calculation applies, with
+1_(G_e) in (3)-(4) replaced by 1_(e unpinned). The original-law
+probability of a pin is exponentially small in beta, as detailed
+below. The coefficients in this bare problem have deterministic
+bounds in terms of w. This permits paying for pins without a worst
+conditional cap cost and without an unproved source-weighted rarity
+bound.
+
+3. THE ACTUAL PLAQUETTE MOMENTS CONTROL THE FRAME ERROR
+
+The original rectangular strict-cell bound gives, uniformly in the
+temporal cover and hence in the stationary limit,
+
+ E_pi[1-Re U_p]<=C/beta,         Pr_pi(G_e^c)<=C exp(-c beta).     (6)
+
+For the second assertion, G_e^c implies that the sum of four spatial
+prices containing e is at least .1; apply the fixed-cell exponential
+moment estimate. These are unweighted original-law estimates, not
+claims about arbitrary exterior or arbitrary band-vector squares.
+
+The sparse pin at the source cut means that at least one of the two
+adjacent temporal bonds fails. Section 3 of the temporal screening
+note proves that each failure forces a fixed positive sum of at
+most nine original spatial/temporal prices, for EVERY hidden spin.
+The same strict-cell moment estimate therefore gives
+
+                   Pr(e pinned at the cut)<=C exp(-c beta).       (6a)
+
+Define the deterministic unsigned incidence sum
+
+                     b_e=sum_(p contains e) w_p.
+
+Pointwise, v_e=b_e s_e+error. The identity
+||C_(e,p)-s_e||^2=2(1-Re U_p) and Schwarz on at most four terms give
+
+ E||v_e-b_e s_e||^2 <=C/beta sum_(p contains e)|w_p|^2.           (7)
+
+Similarly ||T(s)||_F^2=3/4 and
+||T(C)-T(s)||_F^2=2[1-(C.s)^2]<=2||C-s||^2. Consequently
+
+ E||A_e-b_e T(s_e)||_F^2
+                         <=C/beta sum_(p contains e)|w_p|^2.     (8)
+
+The comparison axis s_e is random, which is harmless: (7)-(8) are
+pointwise algebraic decompositions followed by original expectations,
+after the conditional covariance lower bounds (3)-(4) have been used.
+No independence of s_e from its staples is inferred.
+
+Using ||u+v||^2>=||u||^2/2-||v||^2 and (6), the right sides in
+(3)-(4), before their prefactors, are bounded below by
+
+ c(1-C exp(-c beta)) sum_e |b_e|^2
+                               -C/beta sum_p |w_p|^2.            (9)
+
+Each face meets four spatial links, so the sum of the error budgets
+has a fixed multiplicity. This step retains arbitrary complex signs.
+
+4. LOW PHYSICAL MOMENTUM PREVENTS UNSIGNED-INCIDENCE CANCELLATION
+
+In the convention where p_ij(x) is based at its lower corner,
+
+ (Bw)_i(x)=sum_(j neq i)[w_ij(x)+w_ij(x-e_j)],
+
+where w_ji denotes the same scalar face coefficient as w_ij. Thus
+b=Bw. At Fourier momentum zero the 3 by 3 symbol, with columns
+(12,13,23), is
+
+                   2 [1 1 0; 1 0 1; 0 1 1].
+
+Its singular values are 4,2,2. At physical momentum p each nonzero
+entry becomes 1+exp(-i a p_j). The symbol differs from its zero
+value in operator norm by at most sqrt(6) a Lambda. Parseval yields
+
+ sum_e |b_e|^2 >=(2-sqrt(6)a Lambda)^2 sum_p |w_p|^2.             (10)
+
+Here the fine-tail condition includes sqrt(6)a Lambda<=1, so the
+displayed singular-value lower bound is nonnegative. Insert (10)
+in (9), and then in (3)-(4). The factor beta^2/(1+6beta)^2
+is bounded below on the large-beta tail, proving (2). In particular
+neither summing all spatial positions nor mixing the three scalar
+face orientations creates a vanishing frame in this regime.
+
+For (2a) apply (7)-(10) without restricting to G_e. Deterministically,
+||v_e||^2<=4 sum_(p contains e)|w_p|^2 and
+||A_e||_F^2<=3 sum_(p contains e)|w_p|^2. Hence (6a) shows that
+discarding the pinned events costs at most
+C exp(-c beta) sum_p |w_p|^2 after summation. The surviving frame
+is still bounded below by c sum_p |w_p|^2. This proves (2a)
+directly, with no exponentially small prefactor. No simultaneous
+unpinned event, independence of the masks, or volume union bound is
+used. Bounded local coefficients pay the original-law exceptional
+probability before any physical heat or spectral projection.
+
+5. EXACT TOTAL-MOMENTUM DIAGONALIZATION SURVIVES HEAT PREPARATION
+
+For the six-class partition above, translations permute the records
+R_c. Their conditional-expectation projections on L2(pi) are therefore
+permuted by translation. The bounded positive operator associated
+with J_avg commutes with every spatial translation. It follows that
+for ANY slice state f, including an actual projected or heat-prepared
+state, its different total-momentum components are exactly orthogonal
+for this form:
+
+                     J_avg(f)=sum_p J_avg(f_p).                   (11)
+
+The same identity holds for I'_avg. Indeed embed a slice function
+in the full stationary history at the source cut; its innovation is
+the quadratic form of I minus the compression of the conditional
+projection onto Xi'. Spatial translations permute these history
+records as well. Thus their averaged compressed operator commutes
+with translations, even though it need not itself be a projection.
+
+The physical Hamiltonian commutes with the same translations, so no
+cross-total-momentum cancellation is introduced by heat or spectral
+projection. Formula (11) reduces a finite-momentum frame question to
+its diagonal momentum sectors. It does not lower-bound those entries.
+
+The key structural step (3) or (4) applies to the bare sums (1):
+after conditioning they are affine or quadratic sums in INDEPENDENT
+individual hidden links. Positive physical heat and energy projection
+generally produce a function of the whole slice, with simultaneous
+dependence on many hidden links. Its conditional variance no longer
+has that additive expression. Low total momentum does not remove
+this difficulty: even in the free gauge theory a local quadratic
+zero-momentum source contains pairs of arbitrarily large opposite
+internal momenta. Physical heat removes those pairs and changes the
+microscopic innovation, as quantified in
+HomogeneousGaugeInvariantProjectedVarianceTest.txt.
+
+In particular (2) is not an order-a lower bound in the NORMALIZED
+physical source norm. The comparison between its coefficient norm,
+the heat-prepared norm, and the diagonal projected innovations is
+still needed. The direction I'_c<=J_c alone would not transfer a
+lower bound. Bound (2a) instead uses the direct conditional variance
+sum and its bounded local coefficients to pay the pin probability.
+Those coefficients are precisely what is no longer available for a
+projected state. These limitations are not absorbed into a claimed
+mass-gap proof.
+
+No formal sources, verification reports, or mass-gap status changed.

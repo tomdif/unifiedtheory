@@ -1,0 +1,203 @@
+A spacetime collar for the full spatial Wilson cube algebra
+19 November 2026
+
+1. The true stationary-cut inequality
+
+Use the homogeneous four-dimensional SU(2) Wilson action, Haar mass one,
+unscaled price s_p=1-Re U_p and b>=1. Assume the local marked-transfer
+estimates of TypicalWilsonExteriorsAndPhysicalEnergyOfSpatialCubeReadings.txt
+section 2, on the even torus schedules specified there. Take the stationary
+Perron cut law at this regulator, with Markov operator P=exp(-aH) and
+spatial measure pi. Let Q be a spatial cube of R lattice edges per side,
+r=R+1, and require each spatial period to exceed 6r+8, so the enlarged
+spatial box below embeds. No temporal period limit uniform in the spatial
+cutoff is assumed. For every square-integrable gauge-invariant function
+f of the spatial links of Q at one time, even for b-dependent f,
+
+ L(f)=||f||^2-||P f||^2 >= alpha Var_pi(f),
+ alpha=exp[-C(r^4+r^8/b)].                                            (1)
+
+All constants here are independent of the side lengths, f, b and R. The
+single-cut exp(-C r^5) inequality in the cited note is preferable in
+some parameter ranges. The collar is useful up to r of order b^(1/4),
+where its exponent is O(r^4). In particular a sufficiently small fixed
+c>0 permits r<=c b^(1/4) with alpha/a tending to infinity whenever
+b/log(1/a) stays bounded, a tends to zero and a macroscopic spatial
+side contains the box. The constants and radii are not estimates in
+physical units. No spectral invariance of the local reading space is
+asserted.
+
+2. Exact conditional Wilson action and admissible fillings
+
+Translate Q to [0,R]^3 and set tau=2r+1. Make private every spatial
+link with both ends in [-r,R+r]^3, at each of the times -tau+1,...,
+tau-1. Keep ALL temporal connectors, including those incident on these
+links. Let Y retain the other links in the path from -d through d,
+d=tau+2. In particular both endpoint spatial cuts are retained. Its
+conditional density on the M<=C r^4 private links is proportional
+to exp[-b sum_(p in D) s_p] against probability product Haar, where
+D is the set of all faces touching one or more of them. Every such
+face has its full action coefficient; the half weights combine
+because all private links are strictly inside the path. The Perron
+factors are on the retained ends.
+
+Each spatial location of a private link contributes a time chain of
+2tau-1 variables. Retain only its temporal face going from each hidden
+time to the next cut, including from tau-1 to the pinned cut tau.
+Drop the entering face at -tau and every other unused price. The
+Boltzmann weight can only increase. Integrate hidden times in order
+from -tau+1 upwards. The Haar integral in the one retained outgoing
+face involving the earliest remaining variable is z_b=int exp(-b s(q))dq,
+independent of the next link and both retained temporal connectors.
+Different spatial locations give distinct chains. Consequently for
+every fixed Y the original conditional denominator is <=z_b^M.
+This estimate does not fix temporal gauge in the integration.
+
+All faces in D fit in the contractible vertex box
+[-r-2,R+r+2]^3 times [-tau,tau]. For any witness filling use the
+coordinate tree of this box, with root at its lower corner and paths
+in the order of axes 1,2,3,4 (time last). Transform the witness to
+this tree gauge, including a relabeling of the retained links for the
+calculation. All temporal links in the box become identity. For any
+remaining link e of any D-face, let A_e be a principal imaginary
+quaternion logarithm of its value in this gauge. The extra edge in
+its root path moves to its ordered position by at most C r adjacent
+coordinate swaps. The deterministic filling list F_e of elementary
+faces in the enlarged box therefore gives
+
+ |A_e| <= (pi/2) sum_(p in F_e) sqrt(2s_p),    l_e=|F_e|<=C r.        (2)
+
+Use the positive edge labels for this count and the inverse exponential
+for negatively oriented occurrences. Any logarithm of length pi
+works at -1, and temporal links have A_e=0, with empty list. The
+estimate uses the bi-invariant chordal triangle inequality for the
+conjugated plaquette factors and angle <=(pi/2) chord. There are
+O(r^4) links in D-faces. Define a deterministic positive sum V
+of prices on the WHOLE witness, including possible retained faces,
+
+ V = sum_(p in D) b s_p
+     + r^(-2) sum_e l_e sum_(p in F_e) b s_p
+     + b^(-1) sum_e l_e^3 sum_(p in F_e) (b s_p)^2.                  (3)
+
+The e sums run once over the positive links of D-faces. The total
+weights of bs_p and (bs_p)^2, counting repetitions, are at most
+C r^4 and C r^8/b, respectively. Put W=r^4+r^8/b. By (2) and
+the inequalities (sum x)^j<=l^(j-1)sum x^j for j=2,4,
+b r^(-2) sum_e |A_e|^2+b sum_e |A_e|^4<=C V.
+Call Y good if it admits a witness with V<=T W, for a sufficiently
+large numerical T fixed below. Compact minimization of the continuous
+function (3) makes this an event of the exterior. In particular
+1_bad(Y)<=V/(TW) on every actual filling.
+
+3. Price of a common flat target in the middle
+
+On every edge midpoint (x,t) in the enlarged box set
+eta=min(1,2 dist_infinity((x,t),Q times {0})/r). It lies in [0,1],
+is 2/r-Lipschitz, equals one on all nonprivate spatial links and on
+the temporal endpoint cuts, and vanishes on the central cube. In the
+witness gauge replace each spatial link exp(A_e) by exp(eta_e A_e);
+leave all temporal links at identity. Transform these targets back
+by the SAME fixed witness vertex gauges. Every retained link now has
+exactly its original value. This change defines trial private link
+values only; it is not a gauge condition imposed on the conditional
+measure.
+
+For each oriented face around which the witness logarithms are signed
+A_1,...,A_4 choose any one midpoint value eta_0. The round quaternion
+exponential satisfies |exp(A)-1-A|<=C|A|^2 for |A|<=pi, and multiplying
+four factors shows |prod exp(A_i)-1-sum A_i|<=C sum_i |A_i|^2.
+The same inequality applies after attenuation, without choosing a log
+of their product. Thus for the target face
+
+ |1-prod exp(eta_i A_i)| <= |1-prod exp(A_i)|
+                      +(C/r)sum_i |A_i|+C sum_i |A_i|^2.
+
+Indeed sum eta_i A_i=eta_0 sum A_i+sum (eta_i-eta_0)A_i. Square, sum
+over D, and use the bounded lattice incidence and (3) to obtain
+b sum_D s_p(target)<=C V. These estimates include faces crossing each
+spatial side and both temporal caps. Restrict all M private links to
+the chordal cap of radius b^(-1/2) about their individual targets.
+Telescoping over a face and squaring adds at most C M to this aggregate
+bound, up to a fixed multiple of its original value. Therefore any
+point in these product caps has b sum_D s_p<=C(M+TW) on good exteriors.
+
+In the witness gauge, all links of the central Q are targeted exactly
+at 1. Normalized Haar on the product of caps in the ORIGINAL variables
+pushes forward under these fixed vertex gauges to independent normalized
+Haar caps at 1 on the whole central cube; all other cap variables
+are integrated out. The law nu of the corresponding central cube
+*modulo its vertex gauges* is therefore independent of Y and of the
+choice of witness. The pointwise density bound, the denominator
+z_b^M, and Haar(cap radius b^(-1/2))>=c z_b give, for every good Y,
+
+       Law(central Wilson cube / vertex gauges | Y) >= gamma nu,
+       gamma=exp[-C(M+TW)] >= exp[-C' W].                            (4)
+
+No product assumption on the actual hidden links or their rooted
+chords was used. The common law covers every gauge-invariant
+function on Q, not just functions of individual trace coordinates.
+A function reading additional exterior data is outside this statement.
+
+4. Pricing a bad exterior for the actual tested function
+
+For j=1,2 a single spatial mark (b s_p)^j sandwiched between two
+P^(1/2) factors has uniformly bounded norm. Dominate the multiplier by
+C exp(b s_p) and use the single spatial erasure bound of the cited note.
+For a temporal face the one-tick kernel marked by (b s_p)^j likewise
+has norm <=C: t^j exp(-t)<=C_j exp(-t/2), the single-halved temporal
+convolution has the operator bound there, and kernel domination can
+be tested on absolute values. The physical Hilbert space in spatial link-Haar coordinates is
+equivalent to L2(pi) on gauge-invariant readings via multiplication
+by the Perron function. Both moment estimates include all temporal
+gauge integrations.
+
+Take any unit g in L2(pi) and apply 1_bad<=V/(T W) to the positive
+endpoint weight |g(X_-d)| |g(X_d)| of the original stationary path.
+Every spatial mark in (3) has at least one unused tick on BOTH sides
+before these two endpoints. Thus P propagation on the two sides and
+the padded single-mark bound just stated estimate each term's paired
+expectation by C times its coefficient. Temporal marks use their
+one-tick estimate with the remaining ordinary contractions. Linearity,
+(3) and stationarity give
+
+ E 1_bad |g(X_-d)| |g(X_d)| <= C/T.
+
+For complex g, the endpoint-norm replacement needed here is only for
+the bounded INDICATOR, never for an unbounded moment times the endpoint
+difference. Since ||g(X_t)-g(X_0)||_2^2<=2 |t| D(g), where
+D(g)=<g,(I-P)g>, Cauchy-Schwarz and ||g||=1 yield
+
+ p_g=E 1_bad |g(X_0)|^2 <= C/T+2 sqrt(2 d D(g)),
+ p_0=Pr(bad)<=C/T.                                                    (5)
+
+Only the total weights in (3) have been paid. No simultaneous supremum
+bound on all plaquette prices is required, and there is no logarithmic
+or b-dependent endpoint-replacement cost.
+
+Apply (5) with a centered unit cube reading f. Choose T so C/T<=1/32.
+If d L(f)>=1/2048 the lower bound (1) already holds after enlarging its
+constant. Otherwise D(f)<=L(f) makes p_f<=3/32. For any constant c,
+centering and Cauchy-Schwarz imply
+E[1_good |f-c|^2]>=1-p_f/(1-p_0)>=1/2. For c equal to the nu mean of f,
+the minorization (4) and conditional variance give
+
+ E[1_good |f-c|^2] <= (1+1/gamma) E Var(f|Y)
+    <= (1+1/gamma) (||f||^2-||P^d f||^2)
+    <= (1+1/gamma) d L(f).                                           (6)
+
+The first inequality follows by bounding the squared difference between
+the conditional mean and the common mean by Var(f|Y)/gamma on each
+good exterior. The second is the variance tower since Y includes X_-d
+and the process is reversible; the last uses 1-x^(2d)<=d(1-x^2) for
+0<=x<=1. In particular d L(f)>=c gamma. As d=2r+3, its polynomial
+factor is absorbed by adjusting the universal constant in (1).
+Centering and homogeneity give the general statement.
+
+If g is a centered unit vector in H<=E, its squared distance to this
+cube algebra is at least
+[(sqrt(alpha)-sqrt(1-exp(-2aE)))_+/(1+sqrt(alpha))]^2 by orthogonal
+projection and the contraction seminorm sqrt(L). The same formula for
+a normalized heat-prepared vector substitutes its actual one-step
+loss under the square root. It bounds how closely a slow state can
+be read from the cube. It supplies no lower bound on the energy of
+an arbitrary state which uses the rest of the cut.

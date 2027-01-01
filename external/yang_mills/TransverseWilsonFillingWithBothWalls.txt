@@ -1,0 +1,623 @@
+An SU(2) connector with quadratic transverse cost and a matching obstruction
+
+18 November 2026. Use the original Wilson buffer, the two legal overlapping
+blocks, and identity conditioned links including the time walls in
+TemporalThicknessActionAndExteriorCost.txt, sections 1 and 7. There
+are L longitudinal columns, w by h transverse sites, and n time slices.
+Here L>=3. The transverse sizes and n can vary. The following is an
+analytical estimate on the actual nonlinear SU(2) plaquette action.
+The continuum mass gap remains open.
+
+1. A collar correction can be spread across the entire vertical direction
+
+Write a(q)=1-Re(q)=|1-q|^2/2 on unit quaternions, and Q(k)=k(k+1)/2.
+Let V=V_sp+V_time be the single-column transverse action, C(l;s,I)
+the cross-column cost from s to identity across longitudinal links l,
+and T(l) their temporal cost. The one-port cost is
+
+             g(s)=V(s)/2+min_l [C(l;s,I)+T(l)].
+
+Put kappa=pi^4/6 and
+
+ B(w,h)=2Q(h)+2 kappa h(h+1)+kappa (h+1) Q(ceil(w/2))/h,
+ C_new=1+min[B(w,h),B(h,w)].
+
+Then for all configurations, all n and L,
+
+            g(s) <= (C_new-1/2)V(s),     G >= S/C_new.             (1)
+
+The second implication is the two-port min-plus argument of the preceding
+note and uses the original action S and original two block minima.
+One can take the minimum with its earlier constant, in particular 19
+on the 4 by 3 transverse section. At square width R the new constant
+is O(R^2). No longitudinal or time dimension enters it.
+
+For the construction, take a single Haar-distributed unit quaternion
+b. Define X(q)=log(b^(-1)q) using the principal imaginary logarithm and
+
+              F_u(q)=exp(-u X(1)) exp(u X(q)),     0<=u<=1.
+
+F_0(q)=1, F_1(q)=q and F_u(1)=1. For each finite configuration the
+finitely many ambiguous logarithms are on a null set. With the round
+geodesic distance d on S^3, the derivative norm of the principal log
+at polar radius r is r/sin(r), with the continuous value at zero.
+The Haar radial density is (2/pi)sin(r)^2 on [0,pi]. Along a minimizing
+geodesic from q to q' the translated log is smooth for almost every b,
+since this curve's antipodal image has Haar measure zero. Cauchy--Schwarz
+along the curve followed by integration in b proves
+
+        E_b |X(q)-X(q')|^2 <= (2 pi^2/3) d(q,q')^2.
+
+The quaternion exponential on the radius-pi ball has derivative norm
+at most one. Also |partial_u F_u(q)|=|X(q)-X(1)|, by differentiating
+the two exponentials on their commuting sides. Since d<=pi |q-q'|/2,
+the two estimates in the original action units are
+
+ E_b a(F_u(q)^(-1) F_u(q')) <= kappa u^2 a(q^(-1)q'),
+ E_b a(F_u(q)^(-1) F_v(q))  <= kappa (u-v)^2 a(q).                (2)
+
+At each time write Z(y,j) for the vertical transverse link,
+l0(y,z)=Z(y,z)...Z(y,h-1), B_y=l0(y,0). Put
+
+       l(y,z)=l0(y,z) F_((h-z)/h)(B_y^(-1)),   0<=z<h.           (3)
+
+Use the SAME b at all places and times. External vertices have l=I,
+as do both time walls. At z=0 the product is I, so the lower external
+vertical seam has zero cost. At the top the extended value is I by
+F_0=1. For vertical links the original l0 cancels the transverse link
+exactly. The h differences of F at parameter spacing 1/h therefore
+have total expected cost at most (kappa/h) sum_y a(B_y) per slice.
+
+Between neighboring y rows, including the exterior rows -1,w,
+the difference of B's is a full height-(h+1) unit-width Wilson loop:
+the returning horizontal edges above and below the box and the
+incoming vertical edges at the lower exterior row in z are I. Filling
+it by plaquette swaps and using the bi-invariant chord metric gives
+
+        sum_y a(B_y^(-1)B_(y+1)) <= (h+1) V_sp
+
+in this slice. Connecting each B_y to the nearer exterior row and
+summing the path lengths charges each such row difference at most
+Q(ceil(w/2)) times. This controls the vertical residual in (3).
+
+The horizontal cost of l0 at z>=0 is at most Q(h)V_sp by the unit-width
+rectangle fill to the upper wall. Inserting F adds a horizontal
+difference of F's, with arbitrary conjugations harmless for chords.
+Squaring the two-term triangle inequality costs a factor two. By (2)
+and summing over z, the horizontal cost in expectation is bounded by
+[2Q(h)+2 kappa h(h+1)]V_sp. Adding the vertical residual gives B(w,h)
+times V_sp. Across adjacent times, including both wall bonds, the
+l0 contribution is bounded by Q(h)V_time. Telescoping the h factors in
+B_y across time gives sum_(y,t) a(B_y(t)^(-1)B_y(t+1))<=h V_time.
+Thus the temporal part in (3) has expected price at most
+[2Q(h)+2 kappa h^2]V_time. This is at most B(w,h)V_time. A minimizing
+connector pays no more than the expected total price. Exchanging y
+and z proves (1). The random choice only proves a deterministic
+variational bound; the Wilson integration measure is unchanged.
+
+2. Quadratic growth is necessary for this one-port estimate
+
+Let w=h=R and take a real nonconstant smooth function phi of compact
+support inside the open unit square. On the square grid faces put
+f(i,j)=phi(i/R,j/R), extending by zero. Take the real oriented link
+field v given by the signed boundary of these weighted faces. It is
+divergence free at every vertex, and its supports stay strictly inside
+the free box for R sufficiently large. Its plaquette curl is the
+ordinary square-grid Laplacian of f up to an overall sign. There are
+constants independent of R such that
+
+       0<c<=sum_e v_e^2<=C,        sum_p (curl v)_p^2 <= C/R^2.    (4)
+
+Indeed the first sum is a Riemann sum for int |grad phi|^2 with a
+positive limit, and every Laplacian entry is O(R^(-2)) on O(R^2) faces.
+
+Fix a unit imaginary quaternion X. Set each spatial column link
+s_e=exp(epsilon v_e X), constant at every free time, keeping the time
+and exterior walls I. At a single free time the minimum cross cost
+in the definition of g obeys, for fixed R,
+
+     lim_(epsilon->0) (2/epsilon^2) min_l C(l;s,I) = sum_e v_e^2. (5)
+
+Taking l=I proves the upper bound. At an actual minimizer every
+edge mismatch has chord O_R(epsilon). Following paths from the
+identity exterior then gives l_i=I+O_R(epsilon) at each interior
+vertex. Write l_i=exp(epsilon b_i), take a convergent subsequence of
+the bounded b_i, and expand the finitely many words. The limiting
+quadratic cross cost is sum_e |v_e X-(grad b)_e|^2, with the sign of
+grad fixed by the edge convention. The cross term vanishes by discrete
+summation by parts and divergence freedom. This proves the lower
+bound in (5), even against arbitrary noncommuting connectors.
+
+The commuting original field has spatial action to quadratic order
+n epsilon^2 sum_p (curl v)_p^2/2, and its only temporal prices are the
+two wall bonds, together contributing epsilon^2 sum_e v_e^2 to leading
+order. Dropping the nonnegative T(l) in g bounds its connector cost
+below by n times (5). Consequently for n>=R^2, taking epsilon down
+to zero AFTER fixing R,n, the attainable g(s)/V(s) is at least
+
+   1/2 + n sum v_e^2 / [n sum (curl v)_p^2 + 2 sum v_e^2]
+                         >= c' R^2.                               (6)
+
+Equations (1),(6) determine the optimal square-width order Theta(R^2)
+of an all-thickness bound on g/V. This concerns the auxiliary cost
+of connecting one fixed column to identity in a single longitudinal
+step. It does not bound the best G/S coefficient from above.
+
+3. Consequence at a running cutoff
+
+In the normalized entropy estimate (10) of
+TemporalThicknessActionAndExteriorCost.txt replace C(w,h) by the
+smaller available value from (1) and that note. The Haar integrations
+and their normalization are the same. At fixed L the sufficient cutoff
+on spatial action PER PLAQUETTE is now O(R^2 log(2+R)/beta) up to
+constants. It tends to zero if R^2 log(2+R)=o(beta). At a fixed
+physical transverse width R proportional to 1/a and beta=O(log(1/a))
+this bound is still vacuous. Equation (6) proves that no improvement
+of the one-port interpolation alone can make its constant uniform
+on those widths. To obtain a physical gap through this geometry one
+must control the coupled ports or retain the long transverse modes
+when estimating the exterior conditional means.
+
+4. The two overlapping blocks avoid the one-port obstruction at quadratic order
+
+Let Q be the real quadratic action (one half the sum of squared oriented
+plaquette curls, with identity conditioned links lifted to zero).
+Write F_A,F_B for the minima when varying one block and fixing its
+exclusive opposite fringe, and G_Q=2Q-F_A-F_B. Uniformly in w,h,n,
+
+          G_Q >= (1-rho_L) Q,   rho_L=sqrt(2/[L(L-1)]).            (7)
+
+The proof works for each color. Temporal Dirichlet diagonalization
+gives modes tau>0. Write s_i for the transverse edges at column i and
+l_i for its longitudinal links. In the curvature and temporal price
+of an interface the quadratic terms containing l_i are exactly
+
+       (||D l_i+J(s_(i+1)-s_i)||^2+tau ||l_i||^2)/2.
+
+D is the vertex incidence into ALL interface faces, with zero exterior
+vertices. J inserts the free transverse edges isometrically in those
+faces. The boundary s_L=0 is fixed. The other end has the separate
+left price ||s_0||^2/2. Gaussian integration of l_i replaces the
+interface metric by M=I-J*D(tau I+D*D)^(-1)D*J, with 0<M<=I by
+least squares, since tau>0. It leaves the onsite transverse precision
+V=B*B+tau I for the transverse curl B. With variables M^(1/2)s_i the
+off-diagonal blocks of the port precision are -I. Each diagonal is
+at least 2I: the first has I+M^(-1) plus its nonnegative onsite part,
+and each later diagonal has 2I plus that part.
+
+For columns i and i+1 of the marginal transverse Gaussian, eliminate
+the columns to their left and right. The two diagonal precisions
+satisfy L_i>=(i+2)/(i+1) I and R_(i+1)>=(L-i)/(L-i-1) I. Indeed the
+left recursion starts at >=2I and subtracts the previous inverse
+from the next diagonal; reversing the recursion proves the right bound.
+The cross precision stays -I. Whitening these two blocks bounds their
+linear canonical correlation by
+sqrt[(i+1)/(i+2) * (L-i-1)/(L-i)]. This follows for example by
+singular-value decomposition of the whitened off-diagonal block.
+Gaussian regression along the chain composes the adjacent contractions.
+The full free fringe at column 0 communicates with the last fringe
+through s_1 and s_(L-1), by the displayed local quadratic action.
+Multiplying for i=1,...,L-2 therefore gives the upper bound rho_L
+for the canonical correlation between the actual exclusive fringes.
+Summing orthogonal modes preserves the same bound.
+
+For completeness the Gaussian computation also gives a deterministic
+inequality. In the finite energy norm 2Q the minimizing extension
+of either fringe is the orthogonal projection onto the orthogonal
+complement of the variations that vanish on it. The angle between the
+two projection ranges is the linear canonical correlation just computed:
+the energy Riesz representatives of fringe coordinates have Gram matrix
+equal to their Gaussian covariance (inverse precision). On the direct
+sum of the two ranges the map adding their elements has squared norm at
+most 1+rho_L by Cauchy--Schwarz on the cross term. Thus F_A+F_B<=
+(1+rho_L)Q and (7) follows. No limit in space, time or coupling was
+taken in this proof.
+
+5. A size-independent nonlinear Wilson bound, and its exact hypotheses
+
+Suppose the physical configuration is in a single Cartan subgroup:
+U_e=exp(alpha_e X), where X is one unit imaginary quaternion. Suppose
+there is a real lift alpha with zero conditioned links, including the
+walls, such that every touching plaquette has |(d alpha)_p|<=theta<=pi.
+This hypothesis concerns the lifted curls. Small principal plaquette
+angles alone need not provide such a lift. All spacetime sizes are
+allowed. With c_theta=[sin(theta/2)/(theta/2)]^2, extended at zero,
+one has the genuinely nonlinear, original-action estimate
+
+          G(U) >= [2-(1+rho_L)/c_theta] S(U).                     (8)
+
+The scalar inequalities c_theta Q(alpha)<=S(U)<=Q(alpha) follow
+plaquette by plaquette. For each block exponentiate its real quadratic
+minimizer in the same Cartan. The result has precisely the prescribed
+fringe. Its Wilson action is at most the minimized quadratic price,
+since 1-cos x<=x^2/2 holds for EVERY real x at the competitor. No
+angle or small-amplitude estimate at either minimizer is required.
+Adding the two comparisons and using (7) proves (8). In particular at
+theta=pi/2 the lower coefficient is 2-(1+rho_L)pi^2/8, positive for
+every L>=3 and greater than 0.37 for L=5. This controls curved Cartan
+fields of finite plaquette amplitude, independent of transverse width,
+temporal thickness and longitudinal length >=3. The slowly varying
+co-closed fields of (4) satisfy it for small epsilon, even though their
+one-port coefficient diverges with R.
+
+There is a quantitative version for noncommuting input configurations.
+Take ANY real array alpha with zero conditioned links, and choose
+separate constant unit generators X_A,X_B for the two competitor
+constructions. For each update i=A,B let J_i be its fixed exclusive
+fringe. Measured only on those retained links put
+
+ d_i^2 = (1/2) sum_p
+        [sum_(e in p intersect J_i) |U_e-exp(alpha_e X_i)|]^2.
+
+Count each original letter occurrence. Let d=sqrt(d_A^2+d_B^2).
+Then, with no commutativity hypothesis on the input or restriction
+on its interior whatsoever,
+
+      G(U) >= 2S(U)-[sqrt((1+rho_L) Q(alpha))+d]^2.               (9)
+
+To prove this, first exponentiate the real block minimizer for alpha
+along X_i. Reinstate the actual retained links on the appropriate
+fringe, producing a legal competitor. Chord telescoping in each word
+and the Euclidean triangle inequality across plaquettes bound its
+square-root action by sqrt(F_i(alpha))+d_i. Apply the same triangle
+inequality in the two block indices, then (7). This prices differences
+only on fixed links. One can minimize the right-hand penalty over lifts
+and axes. A lower bound on the physical probability or source-weighted
+norm of the set on which (9) is positive has not been established.
+Action regret itself also needs a transfer estimate and control of the
+conditional means in the original exterior law to imply a mass gap.
+
+6. Testing the raw fringe comparison in the actual Wilson measure
+
+For general conditioned links the proof of (9) still works if d_i
+also includes every conditioned letter of each touching plaquette,
+compared with its identity reference. Call the enlarged error d_raw.
+We can bound it from below under the original periodic Wilson measure.
+Assume the patch fits in the torus without identifying its two fringes,
+and use m0=nwh separate longitudinal links in EACH exclusive fringe.
+In a fringe these edges at the various (y,z,time) have disjoint
+endpoints. Before imposing an exterior they have exactly independent
+Haar SU(2) distributions, for every beta: gauge transformations at
+their distinct sources give independent left invariance of the joint
+marginal. This uses the original gauge-invariant law, without gauge
+conditioning or a change in the action. We only need a union bound
+between the two fringes.
+
+Write a Haar quaternion as (u,v) with imaginary vector v in R^3.
+For any unit axis X the squared chord from (u,v) to its Cartan circle
+is 2[1-sqrt(u^2+(v.X)^2)] >= |v|^2-(v.X)^2. The Haar second moment
+of vv^T is I/4. Hoeffding on its nine entries, each in [-1,1], shows
+that their sample means are all within 1/24 of their expectations
+except with probability at most 18 exp(-m0/1152). The operator-norm
+error is then at most 1/8. The sum of the two smallest eigenvalues
+of the sample covariance without mean subtraction is therefore >=1/4.
+Uniformly even over axes and angles chosen after observing the data,
+the sum of squared chords on this fringe is >=m0/4. Each link occurs
+in a touching plaquette. The square of a sum of nonnegative letter
+errors dominates the sum of the squares. Thus the two fringe errors
+combined give
+
+          d_raw^2 >= m0/4 except with probability <=36 exp(-m0/1152).
+
+The original isotropic running-torus estimate (7) in
+TemporalThicknessActionAndExteriorCost.txt gives mean plaquette price
+<=C/beta. There are at most 18 L m0 touching plaquettes: count the
+3 L m0 free links with at most six incidences each. Consequently
+E S_patch<=18 C L m0/beta and Markov's inequality shows
+
+ Pr[the right-hand side of the raw version of (9) is positive
+    for some alpha,X_A,X_B] <= 36 exp(-m0/1152) + 144 C L/beta.     (10)
+
+Indeed positivity requires 2S_patch>d_raw^2. At fixed L and physical
+width the right side tends to zero. This is an obstruction inside the
+interacting Wilson measure to using the raw-link collar errors to
+pass from (8) to typical exteriors. It leaves the true conditional
+regret unconstrained on that event. Gauge frames adapted to the actual
+exterior can remove Haar randomness on a forest, since there are no
+cycle holonomies on a forest. Equation (10) concerns comparisons in
+one unadjusted frame. Extending (8) requires controlling the remaining
+loop variables after a gauge choice and the physical conditional means.
+
+TwoBlockWilsonPrice.lean checks the scalar transport from quadratic
+minima to (8) and the two-fringe chord inequality in (9).
+
+7. A direct test of the missing exterior estimate
+
+Take the noncompact Gaussian lattice Maxwell action Q itself, with
+real spatial links in temporal gauge and two Dirichlet time walls.
+A finite spatial torus and finite time interval give a normalized
+Gaussian law because the temporal Dirichlet kinetic form is positive
+definite. Its conditional distribution on any one of the buffers above
+has the Hessian of section 4, even when every exterior link is nonzero.
+Changing the conditioned data changes only the conditional mean and
+the constant in the quadratic action. Consequently the actual centered
+conditional maximal correlation of the two exclusive fringes is
+<=rho_L for EVERY exterior and EVERY size. The claim includes nonlinear
+square-integrable sources: in canonical correlation coordinates the
+conditional expectation acts diagonally on products of the normalized
+Hermite polynomials, multiplying each by a product of the coordinate
+correlations. The constant mode is removed by conditional centering.
+
+The same model has a gapless physical magnetic observable. In lattice
+units set k in [-pi,pi]^3, v_i=2 sin(k_i/2), and
+omega(k)=2 asinh(|v|/2). For the 12-plaquette oriented curl B its
+infinite-volume, infinite-time connected correlation at one spatial
+site is
+
+   C_B(t)=int_[BZ] (v_1^2+v_2^2) exp(-|t| omega(k))
+                  /[2 sinh(omega(k))] d^3k/(2pi)^3.               (11)
+
+The curl annihilates the longitudinal and zero-momentum gauge modes.
+In spatial Fourier variables its transverse time precision is the
+one-dimensional time Laplacian plus |v|^2. Its inverse kernel is
+exp(-|t|omega)/(2 sinh omega), as is checked by substitution in the
+three-term difference equation including the delta at t=0. The curl
+inserts the indicated numerator. One may first take the two time walls
+to infinity on the finite spatial torus in the nonzero transverse
+modes, then take the spatial Riemann sum. The integrand is locally
+bounded by a constant times |k| at zero, and the zero mode contributes
+zero. For t>=1, (11) is bounded above and below by positive constants
+times t^(-4): near zero omega is comparable to |k|, and the lower
+bound uses 1/t<=|k|<=2/t with |k_1|>=|k|/2. The complement of any
+fixed neighborhood of zero contributes exponentially little.
+
+The location of the surviving correlation is explicit. Condition on
+the spatial slice at time zero in the time-wall construction. The
+Gaussian past and future are conditionally independent by the original
+nearest-time action. In the limits, the conditional mean of each
+magnetic Fourier mode at either +s or -s is its time-zero value times
+exp(-s omega(k)). This follows either by regression with the covariance
+in (11) or by the Dirichlet boundary solution. The variance of the
+resulting time-zero conditional mean is exactly C_B(2s), hence has
+order s^(-4). Longitudinal components can be discarded before the
+wall limit since the observable and its regression annihilate them.
+
+The countertest survives requiring a global color singlet. Take three
+independent copies of this quadratic action, as in the three color
+components of the SU(2) Hessian. Set O=sum_(a=1)^3 [B_a^2-E B_a^2].
+This local observable is invariant under the adjoint global SU(2)
+rotations of the color components and under addition of spatial
+gradients to the potentials in the linearized gauge symmetry. Wick
+contraction gives Cov(O(0),O(t))=6 C_B(t)^2, of order t^(-8).
+The maximal conditional correlation bound is the same for the three
+copies, since independent Gaussian coordinates take the same largest
+canonical correlation. The entire singlet covariance across time
+still goes through the shared slice by conditional independence.
+
+Thus even a size-independent uniform conditional correlation bound for
+all exteriors can coexist with algebraic decay of the whole physical
+observable. The two boundary means carry the entire signal in this
+calculation. This is a comparison with the explicit Gaussian action.
+It proves a limitation of the proposed inference and gives no
+counterexample to the nonlinear SU(2) physical gap.
+
+8. A gauge-invariant test on the original noncommuting Wilson fringes
+
+A gauge choice removes forest randomness, but cannot remove all of the
+fringe error at leading order in 1/beta. Keep L fixed, let the periodic
+patch fit without winding, and take w,h,n sufficiently large. Set
+m0=nwh. Let d_ad be the infimum of the letter-error length on one
+exclusive fringe in (9), over arbitrary vertex gauge transformations
+of the true links and arbitrary Cartan-valued reference links in
+that frame. Omitting all exterior-letter errors only makes the infimum
+smaller. On the actual isotropic Wilson law for beta>=1 one has
+
+      Pr[d_ad^2 < c m0/beta] <= exp(-c' m0),                      (12)
+
+with absolute positive constants for sufficiently large sides. In
+particular on the running sequence, for every epsilon>0,
+
+      Pr[d_ad^2 <= epsilon S_patch] <= exp(-c' m0)+C_L epsilon.   (13)
+
+This concerns the cost in the sufficient comparison, not the value of
+the actual minimized Wilson action. The constants in (12) do not
+exclude a small fixed fractional error.
+
+At one base vertex strictly inside the exclusive column take the two
+yz squares lying in the ++ and -- quadrants relative to the vertex,
+both based there. Their links all lie in the retained column. Select
+their two far y-edges, at relative (y,z)=(0,1) and (-1,-1). They cannot
+belong to a common original plaquette. Space base vertices five sites
+apart in both transverse directions, keep a margin from every boundary,
+and space their time slices three steps apart. This gives M>=c0 m0
+pairs with no two of the selected edges belonging to any one action
+word. Periodic wrapping is avoided by the margins. Condition on all
+unselected links. The selected links are then independent. Each has
+density proportional to exp(kappa b.q) on the unit S^3 for a unit b,
+0<=kappa<=6 beta, since each of its at most six touching Wilson terms
+is linear in its quaternion coordinates. The plaquette quaternions in
+the selected pairs are independent conditionally and have the same
+form of density: inversion and left and right fixed multiplications
+are orthogonal transformations of the sphere.
+
+For such a quaternion q and any fixed unit imaginary axis X,
+
+      Pr[|proj_(X perpendicular) Im(q)| <= s/sqrt(beta)] <= K s^2   (14)
+
+uniformly in b, beta>=1, 0<=kappa<=6 beta, and 0<s<=1/4.
+Indeed the normalized density against Haar is at most
+K1(1+kappa)^(3/2) exp(-kappa |q-b|^2/2). A spherical cap of angular
+radius (1+kappa)^(-1/2) at b gives the needed partition lower bound.
+Write P=span(1,X) and use coordinates
+q=(sqrt(1-|z|^2) (cos u,sin u), z) in P plus its orthogonal plane.
+For Haar, z is uniform in the two-dimensional unit disk and u uniform
+on the circle independently (equivalently the squared two-plane
+radii of a normalized four-dimensional Gaussian are uniform).
+If |proj_P b|>=1/2 and |z|<=1/4, integration in u of the exponential
+costs at most K2(1+kappa)^(-1/2), by the bound
+|q-b|^2/2 >= sqrt(1-|z|^2)|proj_P b|[1-cos(u-arg(proj_P b))].
+If |proj_P b|<1/2 the same integral is exponentially small for large
+kappa by the positive distance in P. Integrating over the disk of
+radius s/sqrt(beta) now costs at most K3(1+kappa)s^2/beta, giving
+(14). Increasing K covers the specified small values of kappa.
+
+For the two imaginary vectors v,w of one plaquette pair, apply (14)
+twice using conditional independence, first with the axis of v and
+then with the axis of w. A zero vector has conditional probability zero.
+For a fixed sufficiently small absolute s, both perpendicular lengths
+are >=s/sqrt(beta) with conditional probability at least 3/4. On
+this event, uniformly for every common axis X,
+
+ |proj_(X perpendicular)v|^2 + |proj_(X perpendicular)w|^2
+       >= |v cross w|^2/(|v|^2+|w|^2) >= s^2/(2 beta).
+
+The first bound uses the two nonzero eigenvalues of vv^T+ww^T,
+whose product is |v cross w|^2. For the second use both conditional
+perpendicular estimates and max(|v|,|w|)^2/(|v|^2+|w|^2)>=1/2.
+Different pairs are conditionally independent. Hoeffding gives at
+least M/2 successes except with probability exp(-M/8), uniformly
+in the unselected links and therefore under the full Wilson law.
+
+Both holonomies of a pair conjugate by the SAME gauge transformation at
+their base. The perpendicular bound is unchanged even if an axis is
+chosen separately at every base after viewing the entire configuration.
+Holonomies of any Cartan link reference lie in its Cartan circle.
+The squared chord to that circle bounds the squared perpendicular
+component from below. Finally, a sum of letter chords around each
+plaquette bounds its holonomy chord from above, and those plaquette
+terms all occur in the definition of d_i. This gives
+d_ad^2>=s^2 M/(8 beta) off the indicated rare event. Equation (12)
+follows. For (13) use E S_patch<=18 C L m0/beta from section 6 and
+Markov at c m0/(beta epsilon). Thus a vanishing relative
+Cartan-approximation error is impossible in probability for these
+fringes, even allowing arbitrary local gauge frames. A comparison
+which retains both noncommuting curvature components can avoid this
+particular obstruction.
+
+Two refinements use the original strict-cell reflection bound of
+RectangularWilsonCoversAndPerronSources.txt, section 1, on the running
+tori admitting its fixed cell tiling. Partition the patch plaquettes
+by orientation and all four base coordinates modulo the fixed cell
+side b0. Translate the tiling for each class to put its plaquettes
+strictly inside distinct cells. For each class J the reflection bound
+gives E exp[(beta/2)sum_(p in J)a(P_p)]<=exp(C b0^4 |J|). Holder
+over the at most 6 b0^4 classes yields, with constants independent
+of patch size,
+
+             E exp(c1 beta S_patch) <= exp(C1 L m0).
+
+It follows that for each fixed L there is a fixed positive epsilon_L
+such that Pr[d_ad^2<=epsilon_L S_patch]<=2 exp(-c_L m0). Indeed use
+(12) and exponential Markov at c m0/(beta epsilon_L), choosing
+epsilon_L small enough. This concerns typical interacting histories
+in every gauge.
+
+For the same separated pairs let J_comm=sum_pairs a(P Q P^(-1) Q^(-1))
+be the price of their genuine non-Abelian holonomy commutators. The
+quaternion identity a(P Q P^(-1) Q^(-1))=2|Im(P) cross Im(Q)|^2 gives
+
+  Pr[J_comm<c2 M/beta^2]<=exp(-M/8),    E J_comm<=C2 M/beta^2.
+
+The lower bound uses the very same success event: both perpendicular
+inequalities imply |v cross w|>=s^2/beta. For the upper bound use
+2|v cross w|^2<=8a(P)a(Q), Cauchy--Schwarz, and the one-plaquette
+second moment O(beta^(-2)) from the strict-cell exponential estimate.
+On at least M/2 successes S_patch>=c3 M/beta as well, since every
+one of these distinct plaquettes has a(P)>=|Im(P)|^2/2. Therefore
+
+  Pr[J_comm>epsilon S_patch]<=exp(-M/8)+C3/(beta epsilon).
+
+These two error measures behave differently in the actual interacting
+law. The relative squared distance to a common Cartan stays bounded
+away from zero with high probability. The relative price of reversing
+the order of these paired curvatures goes to zero in probability.
+The estimates only concern the specified local pairs. No inequality
+bounding physical propagation errors by J_comm has been proved.
+
+There is also a two-sided price for suppressing this curvature in an
+original Wilson partition function. For every t>=0,
+
+ c4 M min(t/beta^2,1) <= -log E_Wilson exp(-t J_comm)
+                                      <= C2 M t/beta^2.            (15)
+
+The upper bound is Jensen and the mean estimate above. For the other
+direction, conditional on the unselected links each independent pair
+has price at least 2s^4/beta^2 with probability >=3/4. Thus the
+conditional Laplace transform is at most
+[1-(3/4)(1-exp(-2s^4 t/beta^2))]^M; the bound is uniform in the
+conditioning. At Wilson weight t=lambda beta for fixed lambda>0 the
+free-energy change has order M/beta. It therefore diverges on a
+growing physical slab, even though J_comm/S_patch vanishes in
+probability. Equation (15) measures a genuine positive insertion in
+the interacting partition function. Common bulk costs can still cancel
+in normalized observable ratios. No such cancellation is assumed here.
+
+For example adding t J_comm with t=o(beta^2) to the action cannot
+make an aligned fringe typical. For any event A its tilted probability
+is at most exp(C2 M t/beta^2) Pr_Wilson(A), since the unnormalized
+tilt is at most one and (15) bounds its normalization below. Apply
+this to the exponentially rare small-error event following (13).
+
+9. What the original two-boundary source norm assigns to the Cartan region
+
+All of section 8's pair tests can be made on ONE spatial slice. Take
+M comparable to wh using the same two-dimensional thinning, with no
+time thinning needed. Use S_sp,slice equal to the sum of the spatial
+plaquette prices touching the L by w by h spatial patch on that slice.
+It depends only on that slice, and its number of plaquettes is O(Lwh).
+The strict-cell exponential moment bound still applies; the marked
+cells may all have the same time coordinate.
+
+At each pair base with the two imaginary holonomies v,w let
+K_pair=|v|^2+|w|^2-lambda_max(vv^T+ww^T). This is continuous and
+invariant under arbitrary site gauge transformations. Define the
+spatial event
+
+       B = {sum_pairs K_pair <= epsilon_L S_sp,slice}.
+
+Choose a sufficiently small fixed epsilon_L>0. The conditional success
+probability and strict-cell estimates of section 8 give on the original
+periodic Wilson measure
+
+                       Pr(B) <= 2 exp(-c_L wh).                    (16)
+
+Indeed outside an exp(-M/8) event the left side of the defining comparison
+is at least s^2 M/(4 beta). The chance that the right side is that large
+is exponentially small by the patch exponential moment. Any spatial
+fringe admitting a gauge and Cartan link reference with squared
+letter-error price <=epsilon_L S_sp,slice/2 belongs to B, since
+sum_pairs K_pair is bounded above by twice that letter-error price.
+The test even allows each pair its own optimum axis.
+
+On the original time torus of 4r ticks, let A_F=T^k B_F T^(r-k)
+be an admitted complete physical source kernel from
+QuarterSourceWeightedBoundaryExcision.txt with positive buffers,
+and Z=Tr(T^(4r)). Use the SAME one-slice indicator as a boundary
+multiplier. The existing four-copy estimate and (16) give
+
+   ||1_B A_F||_HS/sqrt(Z) <= D_F [2 exp(-c_L wh)]^(k/(4r)),
+   ||A_F 1_B||_HS/sqrt(Z) <= D_F [2 exp(-c_L wh)]^((r-k)/(4r)).   (17)
+
+These are the original finite-period two-boundary norms. The kernel
+still includes the complete source and original normalization. Choose
+a patch of fixed positive transverse physical area in the spatial
+torus, so wh is of order a^(-2). At each fixed period P and fixed
+positive physical source buffers the exponents are bounded below as
+the mesh spacing a goes to zero. Both norms in (17) vanish faster
+than any power of a before the subsequent period limit. The exponent
+near a fixed source may decrease like its physical margin divided by
+P. This order of limits needs no uniform lower exponent as P grows.
+
+For any such source with nonzero limiting norm, restriction to the
+complement on both boundaries preserves its limiting norm, by the
+triangle inequality and (17). Thus the part on which a single Cartan
+fit has vanishing relative error cannot carry the physical source
+through the two-boundary argument. The width-independent estimate
+(8) alone leaves precisely the part carrying its norm uncontrolled.
+
+The same norm statement holds after replacing B by the event that
+fewer than M/2 of the chosen bases have K_pair>=s^2/(2 beta). Its
+original probability is at most exp(-M/8) directly. In particular
+one may omit any M/4 bases chosen after inspecting the configuration:
+at least M/4 noncommuting pairs of this size still remain on the event
+carrying the limiting source norm. The curvature mismatch therefore
+persists at a positive fraction of the tested locations.
+
+Verification scope. In addition to the analytical derivations, 20
+finite spatial Hessian/temporal-mode checks and 20 nonlinear Cartan
+competitor checks passed on five buffer sizes. The independently
+assembled spatial curl on the 5 by 4 by 3 box had 274 rows and 180
+free links. These are consistency checks at finite sizes.
+TwoBlockWilsonPrice.lean compiles in Lean 4.28.0, including the exact
+quaternion identity used for J_comm. The limiting probabilities,
+regression arguments and continuum source estimates are analytical.

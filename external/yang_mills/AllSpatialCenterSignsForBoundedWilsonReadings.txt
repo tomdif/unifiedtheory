@@ -1,0 +1,303 @@
+All spatial center signs of a bounded Wilson reading
+19 November 2026
+
+1. Gauge quotient and a sparse magnetic record
+
+Use the original stationary SU(2) cut on an even spatial N^3 torus
+on the aligned schedule of LowCenterSignDegreeAfterPhysicalWilsonHeat.txt.
+Write V=N^3, m=3V for the number of spatial plaquettes, and pi for the
+Perron cut probability. Assume b>=1. The degree below is in ALL 3V
+raw spatial center signs at once. Coefficients may depend arbitrarily
+on the adjoint of every spatial link, with the physical gauge-invariant
+projection imposed at the end if necessary. Let A_K be the corresponding
+closed subspace of L2(pi) of degree at most K.
+
+For bounded gauge-invariant f and integer 0<=d<m, there is a reading
+f_d in A_(4d+3N) such that
+
+ ||f-f_d||_pi^2 <= 4 ||f||_infty^2
+                 sum_(j=d+1)^m binom(m,j) [9 exp(C_0-b)]^j .           (1)
+
+Here C_0 is the numerical persistent spatial erasure constant per face.
+For center-neutral f the degree is at most 4d. More generally a known
+electric flux character with l nonzero directions costs at most lN extra.
+On a rectangular torus replace lN by the sum of the relevant spatial
+periods. If the degree exceeds the total number of spatial links one
+can use f itself. The result supplies no absolute-amplitude-free
+L2-to-L2 operator norm for the full P^(1/2).
+
+Choose a measurable edgewise lift of the adjoint rotations and write
+s_e for the residual binary link signs relative to this lift (here
+s_e takes values ±1). For each spatial face put t_p=1_{Re U_p<0}.
+Away from trace-zero faces, a Haar-null set,
+ t_p=(1-alpha_p product_(e around p) s_e)/2
+with alpha_p determined by the adjoints. Thus t_p has degree four.
+At fixed adjoints, equal t on the faces of two sign configurations
+means their edge difference is a closed Z2 one-cochain. Quotienting by
+vertex Z2 gauges leaves just its three periods. Retain the three raw
+characters z_j of s_e along fixed fundamental spatial cycles. Equal t
+and equal z imply equality up to a vertex gauge: integrate the closed
+difference along lattice paths, using trivial holonomy on all plaquettes
+and the three period generators. This is an exact lattice identity.
+For complex f in the neutral flux sector all closed changes already
+preserve f. For a fixed electric character, its response to closed
+changes is the product of the corresponding period signs.
+
+At fixed adjoints and z, assign a value f(T,z) for each candidate
+set T of negative faces with |T|<=d: on feasible patterns take the
+actual f, otherwise set zero. The value is well defined modulo center
+vertex gauges. Representatives can be chosen by finite binary linear
+algebra. Take a bounded version of f; all finitely many sign changes
+preserve Haar null sets at fixed regulator and pi is equivalent to
+Haar. On unobservable boundary cases use zero. Measurability in the
+adjoints follows from the measurable lifts and finite choices. For
+a function in a single flux character one can take z=1 and recover
+its other values by that character, using the three closed seam flips.
+
+For each |S|<=d define
+ a_S(z)=sum_(T subset S)(-1)^(|S|-|T|)f(T,z),
+ f_d=sum_(|S|<=d) a_S(z) product_(p in S) t_p.
+On any actual set of w<=d negative faces, Boolean inclusion-exclusion
+gives f_d=f exactly; incompatible intermediate T cancel in this identity.
+At weight w the absolute value is <=||f||_infty sum_(S subset supp t)2^|S|
+=3^w ||f||_infty. Each a_S as a function of three binary z's has a
+multilinear expansion of degree at most three, or just the specified
+character in one flux sector. Substituting the actual raw link variables
+therefore costs the asserted degree. Vertex gauge averaging preserves
+each degree space (only the origins of the center signs change at fixed
+transformed adjoints), fixes f, and contracts L2(pi). This also permits
+working throughout with gauge-invariant approximants.
+
+2. Pricing the exponential growth outside the interpolation region
+
+For any set D of distinct spatial faces the localized persistent
+erasure estimate on the stated geometry gives
+ ||P^(1/2) exp(b sum_(p in D)(1-Re U_p)) P^(1/2)|| <= exp(C_0 |D|).
+This is the spatial-chamber argument of FullSpatialSliceElectricCenterParityAtPhysicalEnergy.txt
+section 1. It permits touching faces since erasure retains every
+temporal bond and counts the number of affected bounded chambers.
+Testing with the stationary unit vector 1 gives the same bound on the
+ordinary pi expectation. On t_p=1 the price exceeds one. For every
+j, event w=j implies some j distinct marked faces, so
+ pi(w=j)<=binom(m,j)exp[(C_0-b)j].
+On w>d, |f-f_d|<=2 3^w ||f||_infty. This proves (1).
+
+For d>=C(1+m exp(-b)) with a sufficiently large absolute C, the sum
+in (1) is O(exp(-c d)): use binom(m,j)<=(em/j)^j. Thus for normalized
+g with ||g||_infty<=K the error in norm is O(K exp(-c' d)), at
+full degree O(d) in the neutral sector. More generally for arbitrary
+centered or uncentered g in L2(pi) truncate its complex modulus at K
+using its phase; the distance to the same subspace is at most
+ ||g-clip_K(g)||_pi+C K exp(-c' d).                                  (2)
+Centering the approximant if required cannot increase the distance
+to a centered g. Both truncation and degree accounting preserve
+a fixed electric character.
+
+For the genuine stationary integer-time heat g=P^n F/||P^n F||_pi
+of a bounded source, its cost K is at most ||F||_infty/||P^n F||_pi
+by Markov contraction (no such contraction is assumed for fractional
+powers). Thus all-color approximation works at the natural
+d=O(1+m e^-b+log(K/epsilon)) for target error epsilon once the constant
+is chosen large enough. This applies to normalized actual eigenfunctions
+when their L-infinity cost or their squared-amplitude tail in (2) is
+controlled. At fixed regulator each nonzero transfer eigenfunction
+is continuous and bounded, since the kernel and positive Perron
+function are smooth on a compact cut. This does not provide a bound
+on K uniform in spatial volume, energy and cutoff. The original
+single-color half-tick result did provide a norm estimate for every
+L2 source. Only the bounded-amplitude conclusion has been established
+for the all-color extension here. The heat or degree bound does not
+control evolution of the retained adjoints.
+
+3. Why single-color flip extrapolation does not simply combine
+
+Here is an exact gauge-quotient obstruction to one proposed stronger
+proof. At the cut U=1 the magnetic half weight pays b |dD| under a
+center flip D, measured in spatial plaquettes. The elementary kinetic
+comparison of the Perron equation charges 2b |D| in the opposite
+direction. After center gauge fixing, or including the symmetry
+of the vacuum under the three spatial center seams, the best such
+count uses l_min(D)=min_(dC=0)|D+C|. Even a flat cut cannot yield
+suppression by THIS comparison when |dD|<=2 l_min(D).
+
+Pack q>=c V constant-size disjoint boxes with separated face
+neighborhoods, for all sufficiently large N. In each box mark the
+L^2 parallel z links from z=0 to z=1 with (x,y) in a square of side
+L=3, translating the construction between boxes. The dual support
+is a filled L by L square. Its curl consists of the 4L perimeter
+dual edges. For any chosen set of active boxes let D(t) be the
+union of their sheets. Then
+
+ |dD(t)|=4L |t|,        l_min(D(t))=L^2 |t|.                        (3)
+
+For the lower bound in (3), for every column in an active box build
+a contractible primal rectangular loop: go vertically in this
+column, return on its distinct translated outside column (shift in
+x by L+1), and close in x at one negative and one positive height.
+Give each of the L^2 rectangles in the box its own bottom and top
+heights straddling the marked z link. All interior vertical columns
+are distinct and disjoint from the distinct outside columns; all
+horizontal connectors run at distinct heights. The loops are
+edge-disjoint even if some vertices meet, and stay in a fixed-size
+box. Each has an odd D(t) intersection and is insensitive to any
+closed center change, by its contractibility. Any representative
+must therefore contain at least one edge on each loop. The sheets
+attain this lower bound. For nonempty t, 4L<2L^2 defeats the
+magnetic-versus-kinetic price, independent of the gauge fixing.
+
+More precisely, consider a lift-independent interpolation kernel on
+flip classes which is nonzero at the identity and vanishes on all
+nonidentity classes except flips priceable by |dD|>2 l_min(D). If
+its Walsh support in raw link signs has degree at most k, restrict it
+to D(t). Since boxes have disjoint edges, every raw degree-k Walsh
+character restricts to a t-character of degree at most k. By (3) the
+restriction is a nonzero multiple of the point mass at t=0. This
+has nonzero Walsh coefficient on the full set of q bits, forcing
+k>=q. The same argument applies if only noncofacial flip supports
+are allowed: their plaquette syndromes are unions of separate four-
+face sets, with |dD|=4|D| if nonempty. One can view this as the
+Fourier dual of an exact high-Walsh-degree extrapolation identity
+whose correction terms use only the listed shifts. It does not
+exclude different relative estimates for the true Wilson kernel,
+approximate interpolation, or the bounded-reading construction
+(1). It shows why discarding the problematic shifts by a vertex
+gauge change does not prove the desired unrestricted band norm.
+
+4. Uniform control of the multiplication operator on every physical low mode
+
+In fact (1) has the stronger operator form. Write M_f for multiplication.
+For the very same approximant f_d,
+
+ ||M_(f-f_d) P^(1/2)||^2 <= 4 ||f||_infty^2
+                 sum_(j>d)^m binom(m,j) [9 exp(C_0-b)]^j.             (4)
+
+Sandwich the pointwise upper bound 4||f||_infty^2 9^w 1_{w>d} by
+P^(1/2). For each j the j-th summand's indicator is bounded by the
+sum over j-face sets D of 1_{D all negative}. Each one in turn is
+bounded by exp[-b j+b sum_D(1-Re U_p)]. Use the norm erasure in
+section 2 and sum. If it is necessary to gauge-average a choice of
+approximant, Jensen's inequality under that compact group preserves
+this invariant pointwise upper bound. Ordinary positive operator
+order is used here for multiplication operators. No fractional
+Markov property is needed.
+
+Put delta_d equal to the square root of the right sum bound in (4)
+including the factor 4 but excluding ||f||_infty^2. Then for every
+unit vector psi in H<=E,
+ ||(f-f_d)psi||_pi<=exp(aE/2) delta_d ||f||_infty.                  (5)
+In particular one sparse-sign polynomial represents the same bounded
+diagonal measurement to this precision simultaneously on the whole
+physical band. Equation (5) approximates measurements ON the state;
+it does not assert that all wavefunctions in the band are close to
+A_K at the same uniform rate.
+
+There is a further genuine band-state approximation for a calibrated
+core. Suppose ||F_a||_2<=C, ||F_a||_infty<=K_a,
+K_a exp(-c' d_a)->0 with the constants of section 2, and phi is a
+fixed continuous function of energy of compact support in [0,E].
+If ||phi(H_a) F_a||_2 stays bounded below, its normalized output
+has distance tending to zero from A_(4d_a+3N), with the indicated
+smaller degree in a fixed flux sector. No supremum bound on this
+exact filtered OUTPUT is needed. At a fixed physical time T>0,
+the function p -> phi(-log(p)/T), defined as zero at p=0, is
+continuous on [0,1]. Approximate it uniformly by a polynomial of
+fixed degree to accuracy epsilon. The substitution p=P^ceil(T/a)
+gives the same uniform multiplier estimate up to o(1), by bounded
+uniform continuity and sup_(x>=0)|exp(-Tx)-exp(-a ceil(T/a)x)|->0.
+Every integer power of P is a contraction in supremum norm. The
+polynomial output thus has supremum at most K_a times a constant
+depending on epsilon and phi, independent of a. Approximate this
+output by section 2, then let epsilon decrease after the mesh limit.
+A sharp energy-window projector also follows if a boundary taper
+has vanishing norm error in the measured spectral laws of the input
+family. There is no uniformity over all prepared core elements.
+
+For a centered real unit band vector u an actual bounded-variance
+test is available even if its own sup or truncation cost is enormous.
+Put x=int|u|dpi. The total variation distance of |u|^2 pi from pi is
+at least 1-x, since min(|u|^2,1)<=|u|. Also the two cut laws of
+(1±u)/sqrt(2) have total variation distance x from one another.
+At least one of the three states psi therefore has distance at
+least max(1-x,x/2)>=1/3 from pi. Take an actual indicator f=1_D
+with E_psi f-E_pi f>=1/3. For complex u, choose a phase zeta with
+int|Re(zeta u)| dpi >=(2/pi_math) x by averaging on the unit
+circle. The same proof gives 1/(1+pi_math) in place of 1/3;
+pi_math is the circle constant. All these states remain in H<=E.
+This argument is also used for real states in
+StationaryWilsonOccupationCostForExactLowEnergyDensities.txt.
+
+Consequently a degree-(4d+3N) polynomial has an expectation in psi
+exceeding its vacuum expectation by at least
+       1/3-(1+exp(aE/2))delta_d                                    (6)
+in the real case, and controlled second moments in both states by (5).
+If u is center neutral the three densities and their distinguishing
+indicator are center neutral, and 4d suffices. The test depends on u
+and can depend on all adjoint variables. It can distinguish an
+interference state or the changed density of u; an off-diagonal
+order-one matrix entry between u and the vacuum alone is not asserted.
+
+5. A globally bounded polynomial for a true occupation field
+
+For a probability reading 0<=f<=1 one can alternatively enforce
+0<=G_d<=1 pointwise on ALL configurations and G_d=f on w<=d,
+at degree O(sqrt(m d)) in the plaquette bits. Here d>=1; add the
+usual factor four in raw link degree and at most 3N for periods.
+The elementary construction below is finite-dimensional linear
+algebra on the labels of plaquettes. It does not modify the
+Yang-Mills physical Hilbert space or use a physical quantum oracle.
+
+For r=d,d-1,...,1 let the yet-unreported bits be the targets and
+set n_r=ceil((pi_math/4)sqrt(m/r)), theta=pi_math/(4 n_r+2).
+Use m coordinate vectors and one dummy. Use a real unit vector v
+whose amplitude on each ordinary coordinate is sin(theta)/sqrt(r),
+the rest on the dummy. Its norm is possible since m sin^2(theta)<=r.
+Apply n_r times (2vv^T-I)(I-2D) to v, where D is diagonal with
+entries t_i at the yet-unreported indices and zero at all others,
+including the dummy. Draw an index with probability its resulting
+squared coordinate. If it is an as-yet unreported true bit, report it;
+otherwise take no action. Given the earlier sampled indices each
+transition probability including verification has polynomial degree
+at most 2 n_r+1 in t. It is nonnegative at all binary inputs.
+
+If there are exactly r remaining ones, the initial marked mass is
+sin^2(theta). In the two-dimensional plane of marked and unmarked
+components the two reflections rotate the vector so that after
+n_r steps the marked probability is sin^2((2 n_r+1)theta)=1.
+When the count was below r, a verified report cannot increase it.
+Induction shows that *every* input with w<=d is decoded correctly.
+On every input the probabilities sum to one and the output is a subset
+of true bits. Return f evaluated on the decoded pattern and the fixed
+winding data when compatible, and zero otherwise. The expected return
+G_d is therefore in [0,1] and exact on w<=d. Summing over complete
+sampling branches shows its polynomial degree is at most
+sum_(r=1)^d (2 n_r+1)<=C sqrt(m d) for d<=m. The finite sum and its
+coefficients need not be computationally efficient. Gauge averaging
+preserves boundedness, degree and equality on the invariant good event.
+
+In (5) this version costs only the square root of the ordinary erased
+tail sum (skip 9^j and the prefactor 4), since |f-G_d|<=1_{w>d}.
+With f the distinguishing indicator, (6) follows with that improved
+tail and the larger degree. Now G_d is an honest bounded occupation
+field even on rare adverse cuts. If u is as above, the stationary
+occupation variational inequality of
+StationaryWilsonOccupationCostForExactLowEnergyDensities.txt (3),(6)
+applied to this same psi gives, for every t>=0,
+ log|| exp[t(G_d-E_pi G_d)/2] P exp[t(G_d-E_pi G_d)/2] ||
+             >= t [1/3-(1+exp(aE/2)) tail] - a E.                   (7)
+Here tail denotes that square root and the real case is displayed.
+Hence a nonvacuum low mode forces a detectable response to a bounded
+low-degree sign field with all adjoint coefficients retained. No
+upper bound on this pressure response, nor a mass gap, follows.
+
+The baseline defect estimate here uses only the original single-price
+erasure factor per negative face. A stronger local interacting estimate
+for its factorial tails can be substituted in the same sums provided
+it covers the exponentially tilted count in (4) where needed.
+ClosedSignDiscrepanciesForEveryBoundedWilsonMeasurement.txt obtains
+the sharper scale m exp(-4b) by interpolating the even dual syndrome
+relative to an adjoint-selected magnetic minimizer. Its pricing can
+likewise be used for the bounded construction above. In particular,
+replace d by a sufficiently large multiple of 1+m exp(-4b)+log(1/a)
+for a chosen power-law accuracy and use its syndrome bits. The
+supremum-bounded degree cost is then O(sqrt(m d)) plus the relevant
+winding contribution.

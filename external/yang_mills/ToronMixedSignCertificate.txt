@@ -1,0 +1,158 @@
+THE MIXED TORON SIGN: AN EXACT BERNSTEIN CERTIFICATE
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Exact finite arithmetic and analytical implications; not Lean formalized.
+
+1. The formerly open finite inequality is certified
+The mixed four-toron block left open in ToronVirialSign.txt is now
+positive, with a quantitative fraction of its diagonal blocks retained.
+The result is for the actual zero-section geometric tensor of the
+specified dilation on the fixed 4^4 flux family. The certificate itself
+is not an eigenstate coercivity estimate or a physical mass-gap theorem;
+FluxFamilyLowStateExclusion.txt gives its subsequent use.
+
+Use the preceding notation, with x the two spectator offsets,
+ f=product_k[-rho+delta_k2+delta_k3], v=-grad_x log f,
+ b=x dot v, S=sum_k1/a_k, q=W-b>=b, A_u=2+q,
+ B_s=q I+xv^T+vx^T.
+For every stable point, the complete four-toron block satisfies
+ [ A_u I, S grad(rho)x^T; S x grad(rho)^T, B_s ]
+                  >=(1/32) diag(A_u I,B_s).                  (1)
+At x=0 the mixed and spectator blocks vanish, and (1) holds directly.
+The actual tensor is f times this matrix. Since A_u>=2 and
+B_s>=|x|^2/32, its retained coefficients include f/16 on the in-plane
+directions and f|x|^2/1024 on the spectator directions. The normal
+coefficient >=3f/5 from the earlier proof is unchanged.
+
+2. A sufficient estimate that separates the angle from the magnitude
+Let R=|x|^2 and V=|v|^2. In coordinates aligned with x,
+ x^T B_s^-1 x=qR/[(q+b)^2-RV].
+The function (1+2/q)[(q+b)^2-RV] increases with q>=b, because its
+derivative is 2q+2b+2+2(RV-b^2)/q^2>0. Thus it is enough to bound
+             C_*=(1+2/b)(4b^2/R-V)/S^2.                    (2)
+The positive plane bands can only improve this sufficient estimate.
+
+The previous exact determinant-ordering proof gives an alignment bound.
+Use rho>21/25 and sqrt(2)>707/500, so each nearest transverse delta
+exceeds d0=127/500. Consequently g_i=dp_i/dx_i satisfies
+ g_i^2>G0=16d0-4d0^2=237871/62500, while g_i^2<=8.
+The established ordering of derivatives in p_i implies
+ b^2/(R V)>=G0/(G0+8).
+Therefore
+ C_*>=[(3G0-8)/(G0+8)] (1+2/b)V/S^2.                       (3)
+
+The new exact polynomial certificate proves, throughout the stable cell,
+                      (1+2/b)V/S^2>=39/20.                 (4)
+Combining (3)-(4) gives
+             C_*>=2776969/4919140>9/16.                    (5)
+This estimate applies uniformly, not just at the sampled points.
+
+3. Removing trigonometric coordinates from the new inequality
+By reflection take x_2,x_3>=0, and set
+ p=2cos(pi/4-2x_2), q0=2cos(pi/4-2x_3), A=4-rho,
+ u=p^2-2, v0=q0^2-2.
+To avoid confusion, v0 here is a scalar polynomial coordinate; v in
+(2)-(4) is the two-component logarithmic gradient.
+The determinant becomes the polynomial F(A,u,v0) equal to
+ product_(sig,tau in {+1,-1})
+ [A^4-8A^2-2A^2(sig u+tau v0)+(sig u-tau v0)^2].             (6)
+This is the same 16-factor spectral determinant as f. In the stable
+region every spectral factor is positive, F_A/F=S, and F_u,F_v0<=0.
+The latter sign follows from the exact one-axis Chebyshev monotonicity.
+
+Define the polynomial quantities
+ T=-u(1+u/8)F_u-v0(1+v0/8)F_v0,
+ Q=16[(4-u^2)F_u^2+(4-v0^2)F_v0^2].                        (7)
+Then Q/F^2=V exactly. Also b<=T/F. To see the latter, p'(x)=g(x)
+decreases on x>=0, so xg(x)<=p-sqrt(2). Hence
+ -x(2pg)F_u <=-2p(p-sqrt(2))F_u
+             <=-u(1+u/8)F_u.
+The last inequality uses
+ 2p(p-sqrt(2))=u[1+u/(p+sqrt(2))^2]<=u(1+u/8).
+Add the corresponding second-coordinate inequality. All signs are
+preserved because -F_u and -F_v0 are nonnegative.
+
+For x!=0, T,b,S are positive. It follows that (4) is implied by
+                 P=20(2F+T)Q-39T F_A^2>=0.                 (8)
+Indeed division by20TF^2 gives
+(1+2F/T)V>=(39/20)S^2, and b<=T/F only increases the left factor
+when 2F/T is replaced by2/b. The center is handled separately by
+continuity and the explicit vanishing of the mixed block.
+
+4. Exact polynomial positivity on a closed simplex
+Put
+ p=sqrt(2)+r, q0=sqrt(2)+s, A=p+q0+h.
+Stability gives r,s>=0 and h>0. The certified rho>21/25 implies
+ A<79/25. Thus every point needed for the proof lies in the simplex
+ Delta={r,s,h>=0: r+s+h<=H}, H=79/25-2sqrt(2).
+Substitution in (8) gives a degree50 polynomial with22,003 nonzero
+power coefficients in Q(sqrt(2)). It has an exact degree50 Bernstein
+representation on Delta.
+
+For beta=(beta_r,beta_s,beta_h), |beta|<=50, let beta_0=50-|beta|.
+The basis polynomial is
+ [50!/(beta_r! beta_s! beta_h! beta_0!)]
+ (r/H)^beta_r (s/H)^beta_s (h/H)^beta_h
+ [1-(r+s+h)/H]^beta_0.
+Every basis element is nonnegative on the CLOSED simplex. Every one
+of the23,426 Bernstein coefficients is exactly nonnegative:
+                 22,550 positive,876 zero,0 negative.       (9)
+Therefore P>=0 on Delta, proving (8) and (4). Zeros on simplex faces
+are allowed; no stable point or limiting double crossing is omitted.
+Strict positivity of P is unnecessary because (5) has its own margin.
+
+Here is the arithmetic conversion used. If c_alpha are the coefficients
+of P(Hr,Hs,Hh), the Bernstein coefficient b_beta is
+ b_beta=sum_(alpha<=beta) c_alpha
+        [product_i binom(beta_i,alpha_i)]/
+        [50!/(alpha_r!alpha_s!alpha_h!(50-|alpha|)!)].
+After multiplying by the common positive factor 8*25^50*50!, this
+is three successive INTEGER binomial transforms. Each stored coefficient
+is a+b sqrt(2) with integer a,b. Its sign is decided by integer signs
+and, when a,b have opposite signs, by comparing a^2 with2b^2.
+No rounded eigenvalue, decimal root, or numerical tolerance enters (9).
+
+The complete coefficient pairs and signs are saved in
+tmp/ym-schur-polynomial-diagnostic.json. Six independent exact evaluations
+reconstruct the polynomial from its Bernstein representation. They
+include interior points, an axis, the center, a single boundary face
+and a double-boundary edge. These reconstruction checks supplement the
+explicit conversion identity and the exhaustive coefficient checks.
+
+5. The retained margin in the actual four-toron matrix
+The earlier exact derivative certificate gives
+ gamma0=163797/313600>|grad_u rho|^2.
+Equation (5) and monotonicity in q imply
+ S^2 |grad rho|^2 x^T B_s^-1 x/A_u <=gamma0/C_*.
+Exact rational arithmetic verifies
+ gamma0/(2776969/4919140)<(31/32)^2.
+Thus the normalized off-diagonal block has norm at most31/32. Applying
+2|<a,Cb>|<=||C||(|a|^2+|b|^2) after the two diagonal changes of scale
+proves (1), retaining1/32 of each diagonal block.
+
+The smooth products f/h_j in the normal lift remove the apparent
+singularities at soft eigenvalues. Consequently the actual tensor,
+rather than its divided expression, extends to the soft boundary.
+Its positive-semidefinite sign there follows by continuity from the
+stable side, including the double crossings. This does not turn a
+vanishing boundary coefficient into a strictly positive one.
+
+6. Scope and next step
+This closes the exact finite mixed-holonomy sign obligation from the
+preceding turn. The resulting tensor still vanishes in specified
+directions at the stable centers and soft boundary. The subsequent note
+FluxFamilyLowStateExclusion.txt combines it with normal confinement,
+the negative-curvature moment, a global construction with paid cutoffs,
+scalar escape and a weighted uncertainty estimate. That result excludes
+this family's weight for gauge-invariant exact scalar states with
+lambda<=exp(-sqrt(beta)); it does not give a global spectral gap.
+
+No positivity on gauge directions or off-manifold coercivity has been
+inferred merely from the coefficient certificate. Other critical
+families, the global auxiliary estimate and the physical volume and
+cutoff limits remain unresolved. The continuum mass gap is unproved.
+
+Reproduction:
+ python3 scripts/probe_yang_mills_schur_polynomial.py
+The script checks the complete polynomial certificate and its rational
+margins. It does not compute a Wilson eigenstate, a physical mass, or
+an infinite-volume limit, and no Lean verification is claimed.

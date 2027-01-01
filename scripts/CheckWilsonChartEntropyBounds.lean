@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonChartEntropyBounds
+
+#print axioms UnifiedTheory.Audit.WilsonChartEntropyBounds.log_margins
+#print axioms UnifiedTheory.Audit.WilsonChartEntropyBounds.prior_volume
+#print axioms UnifiedTheory.Audit.WilsonChartEntropyBounds.net_volume
+#print axioms UnifiedTheory.Audit.WilsonChartEntropyBounds.pay_prior
+#print axioms UnifiedTheory.Audit.WilsonChartEntropyBounds.chart_step
+#print axioms UnifiedTheory.Audit.WilsonChartEntropyBounds.step_budget
+#print axioms UnifiedTheory.Audit.WilsonChartEntropyBounds.finite_tail
+#print axioms UnifiedTheory.Audit.WilsonChartEntropyBounds.local_fraction
+#print axioms UnifiedTheory.Audit.WilsonChartEntropyBounds.cutoff_saving
+#print axioms UnifiedTheory.Audit.WilsonChartEntropyBounds.count_pressure

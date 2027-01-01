@@ -1,0 +1,204 @@
+Hard restriction to sparse wrong Bianchi signs on a physical Wilson slab
+18 November 2026. Original isotropic SU(2) Wilson kernels on the aligned
+rectangular tori of RectangularWilsonCoversAndPerronSources.txt.
+
+1. Uniform joint price at one slice
+
+D is the oriented scalar from NonAbelianBianchiCubicCumulantOnPhysicalWilsonBands.txt.
+Call a unit spatial cube bad if D>=0. Let M be the positive Wilson
+transfer divided by its Perron eigenvalue; it is a contraction. For
+any m separated unit cubes on one central spatial slice, let W_m
+be multiplication by the indicator that ALL are bad. There is a
+constant C independent of m, spacing, volume and placement such that
+on the fine tail
+
+           ||M W_m M|| <= p_beta^m,   p_beta=C beta^(-3/2).
+                                                                        (1)
+
+The same bound holds for the event probability on the original
+matched Wilson circle. Separation by a fixed number of fine edges
+is enough. We use the original Haar path law in both estimates.
+
+Write S_c for the sum over the six faces of cube c of the Wilson
+prices 1-Re P_i. First multiply the two-tick path kernel or the
+periodic law by exp(+alpha beta sum_c S_c), with a fixed small
+alpha>0. These disjoint marked faces now have coupling (1-alpha)beta.
+Inside this tilted integral insert the compensating factor
+product_c [1_(D_c>=0) exp(-alpha beta S_c)]. Use the five private middle
+edges and the variables W_i=g_i g_1^(-1) of the cited cube note
+in each selected cube. All transports in these five changes of
+variable use edges outside the private set. Hold both spatial
+endpoint slices of a two-tick segment fixed. Condition further
+on all original links except the selected private central edges,
+including all temporal links. Given the other private edges
+as well, the conditional law of any one remaining edge under this
+weakened Wilson action is tilted
+Haar on S^3, with tilt of magnitude <=6 beta from its incident
+plaquettes. Its density relative to probability Haar is at most
+C(1+beta)^(3/2): integrate over a cap of radius (1+6 beta)^(-1/2)
+around the tilt maximum to lower bound the normalizer. Given only
+part of the private edges, this same bound persists by conditional
+expectation. The chain rule therefore gives a JOINT density bound
+[C(1+beta)^(3/2)]^(5k) for the five coordinates of each of k
+specified cells. This argument does not assume spin independence.
+The rest-dependent changes of variables are Haar isometries. In
+log coordinates Y_i=sqrt(beta) log W_i on a ball of radius R per
+edge, the five Haar Jacobians thus leave only C^k in the joint
+Lebesgue density. Here 1<=R=o(sqrt(beta)). The cell calculation
+in section 4 of the cited note gives Lebesgue volume at most
+C R^18 beta^(-3/2) per cell for the bad sign in this chart. The
+geometric volume factors across the disjoint coordinate blocks.
+
+For completeness, if a cube leaves this chart, at least one W_i
+has group distance >R/sqrt(beta) from identity. Successive W_i
+are joined by the six face quaternions P_i=W_i W_(i+1)^(-1).
+The triangle inequality, Schwarz and 1-cos(x)>=2x^2/pi^2 for
+0<=x<=pi imply beta S_c>=c R^2. Integrate the compensated bad
+volume for one cube shell by shell. For integer n<=beta^(1/10)
+with n<=max |Y_i|<n+1 its cost, including the conditional density
+bound, is <=C exp(-c alpha n^2)(n+1)^18 beta^(-3/2). The Taylor
+remainder bounds in the cube calculation are uniform here since
+(n+1)/sqrt(beta) tends to zero. For the remaining part use
+C beta^(15/2) exp(-c alpha beta^(1/5)) times the original unit
+product Haar volume. Thus the entire weighted integral is
+<=C_alpha beta^(-3/2) per cube. The weight and the geometry factor
+across all m cells after the mode-independent joint density bound.
+Consequently the original all-bad marked kernel is bounded
+POINTWISE by (C_alpha beta^(-3/2))^m times the positively tilted
+kernel, uniformly in both endpoints. The same statement holds for
+the partition integrals on the ordinary periodic Wilson circle.
+
+The tilted two-tick operator costs at most exp(Cm) after Perron
+normalization, by the exponential moment (1) in
+FrustratedHiddenStaplesInPhysicalEnergyBands.txt. Its finite
+circle partition ratio obeys the same estimate by the rectangular
+cell chessboard bound (1) in RectangularWilsonCoversAndPerronSources.txt:
+partition these faces into a fixed number of orientation and residue
+classes inside translated cells and apply Holder, as in the
+derivation of the two-tick bound. Together these estimates prove
+(1) and its matched thermal counterpart. The pressure estimate
+is only used for a norm or a partition ratio.
+
+2. Monitoring every fine tick in arbitrary initial states
+
+In a box with J spatial elementary cubes let V be the indicator
+that at least a fraction u_beta=A beta^(-3/2) are bad, with a
+fixed sufficiently large A.
+Color the cubes in a bounded number of families so that within
+each family the preceding separation holds (a bounded-degree
+conflict graph suffices on the torus). Some family must then
+contain at least k=ceil(J u_beta / number_of_colors) bad cubes.
+Use the binomial bound (eJ/k)^k on the number of witnesses and
+(1) on each. Choose A so that e J p_beta/k<=1/2. Positive kernel
+domination and the triangle inequality then give for J u_beta large
+
+  ||M V M|| and Pr_thermal(V) <= C exp(-c J u_beta).
+                                                                        (2)
+
+Here the inequality for the norm also follows from the quadratic
+order between indicators after sandwiching with M. Taking the
+operator square root gives ||V M||^2=||M V M||. This estimate
+controls the entire stationary transfer space; it requires no
+energy restriction on the input.
+
+In particular take spatial test boxes of side ceil(beta) fine
+links, whose physical sides tend to zero. Require the fraction
+bound in EVERY such translated box on a cut, and let Q be the
+multiplication projection onto the accepted configurations. There
+are at most N^3 origins on a spatial torus of side N sites. For
+beta comparable to log(1/a) and fixed physical side Na, (2)
+implies, with constants independent of placement,
+
+    ||(1-Q)M||^2 <= C N^3 exp(-c beta^(3/2)).
+                                                                        (3)
+
+As M and QMQ are contractions, ||M-QMQ||<=2||(1-Q)M||. For
+any fixed physical slab duration T, telescoping therefore gives
+
+       || M^floor(T/a) - (Q M Q)^floor(T/a) || = o(a^k)             (4)
+
+for every fixed k. This is a full operator norm. Nonnegative Wilson
+kernels show that QMQ imposes the actual slice condition throughout
+the slab. On the original periodic path the union of failures over
+all spatial origins and all time slices has probability bounded by
+the right side of (3) times the number of fine time slices. At fixed
+physical circumference this is again o(a^k) for every k. Thus even
+a polynomially bounded fixed-source insertion changes its unnormalized
+expectation against the probability law by o(a^k) at any fixed k.
+Conditioning the periodic law on passing all the gates introduces
+the same order of error for such tests. These estimates apply in
+the mesh-first order at each fixed physical period.
+
+The restricted transfer can also be renormalized by its own
+top eigenvalue. Let delta_a=||M-QMQ||, rho_a=||QMQ||. Positivity
+and ||M||=1 give 1-delta_a<=rho_a<=1. Thus
+||rho_a^(-1) QMQ-M||<=2delta_a, and (4) persists for the
+renormalized transfer. At each cutoff the compact positive transfer
+eigenvalues in decreasing order, with multiplicities, change by
+at most 2delta_a by the variational principle. On levels of any
+fixed bounded physical energy, the map x -> -log(x)/a has slope
+bounded in magnitude by 2/a on the fine tail. The low eigenenergies
+of the two separately vacuum-normalized transfers therefore differ
+by o(a^k) for every fixed k. This comparison does not assume any
+isolation or multiplicity bound for a positive excitation.
+
+3. Connected regions of wrong signs
+
+Choose face adjacency of spatial cubes. A connected set of L cubes
+contains at least L/K in a separated color class, for fixed K.
+For a specified set its all-bad marked norm and its thermal probability
+are thus at most p_beta^(L/K) on the fine tail. At most 6^(2L)
+connected sets of size L contain a specified origin: traverse a
+spanning tree out and back and encode its nearest-neighbor steps.
+A larger connected cluster contains one of size exactly L. The
+union over possible origins gives a bound C N^3 exp(-c L log beta).
+Taking L=ceil(beta) retains the o(a^k) bounds at every fixed k,
+even after summing over all ticks of a finite physical slab. The
+same square-root and telescoping argument allows one to impose
+this restriction together with the density restriction in (4).
+The cluster bound also extends to FOUR-DIMENSIONAL connected sets
+of these spatial-cube signs, allowing adjacency at consecutive
+times. On the periodic path, choose a positive fraction of the
+set with disjoint private coordinates and disjoint marked faces,
+using a bounded-degree coloring. The compensated integration
+and the rectangular pressure argument in section 1 apply to
+these spacetime placements without any independence between times.
+For the two-endpoint slab kernel use its strictly interior time
+ticks. Add time parity to the spatial coloring and retain one
+class of at least L/(2K) cells. The selected times are separated
+by at least two ticks. At each selected time insert its all-bad
+two-tick marked kernel from (1); the unmarked intervening transfer
+powers are contractions. Their product has norm <=p_beta^(L/(2K)).
+Dropping the other constraints majorizes the original nonnegative
+kernel pointwise. The walk encoding now has at most 8^(2L) choices.
+After summing over all spatial and temporal origins, the cost is
+at most C N^3 (1+T/a) exp(-c L log beta). With L=ceil(beta) this
+is again o(a^k) for every fixed k. Removing histories with such
+a spacetime cluster is therefore valid in the original fixed-period
+probability and in the physical slab kernel, including signed
+endpoint tests by kernel domination. This history restriction need
+not be a product of identical single-slice projections.
+
+The surviving region enforces a nonlinear SU(2) constraint at
+physical times. The projected transfer agrees asymptotically on
+the vacuum and on excited inputs alike. A common fixed-clock
+contraction within this restricted region is still required for
+a mass gap.
+
+There is also a direct test of a possible connectivity proof.
+Suppose a connected wrong-sign cluster were needed to carry a
+centered heat signal between two fixed supports separated by
+positive physical time T. Its length would be at least cT/a.
+The preceding estimate gives a probability at most
+C N^3 (1+T'/a) exp[-c' (T/a) log beta] at fixed physical period T'
+with room for both reflection buffers and the gap between supports.
+Multiplication by any fixed power of 1/a still gives zero in the
+mesh limit. In contrast for any nonzero reconstructed centered
+source u, <u,exp(-TH)u> is strictly positive at every finite T by
+the spectral theorem. For fixed polynomially bounded Wilson
+representatives the contribution of the spanning event disappears
+before taking the period limit, while the ordinary heat Gram
+survives. Thus a direct bound on the whole correlation by this
+crossing probability, with a polynomial preparation prefactor,
+cannot hold even if the phase is massive. The remaining dynamics
+take place in histories without a macroscopic wrong-sign cluster.

@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonCoulombBoxLaw
+
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.extension_floor
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.pure_gauge_unique
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.inverse_stability
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.moving_color
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.derivative_cross
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.product_remainder
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.truncated_weight
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.same_frame
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.quadratic_scale
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.frame_square_terms
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.frame_product_terms
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.smoothed_norm
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.shared_path_square
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.row_square
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.row_to_hilbert_schmidt
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.stein_residual_split
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.stein_variation
+#print axioms UnifiedTheory.Audit.WilsonCoulombBoxLaw.variance_to_soft_mass

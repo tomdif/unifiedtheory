@@ -1,0 +1,223 @@
+One-tick conditional Wilson screening after observing sparse spins
+
+In the actual stationary finite-spatial-volume Wilson law, consider a
+family of spatial-link worldlines with no common spatial action face.
+Let Xi be their full retained exterior on the two-sided time axis. On
+each line include in Xi' the actual hidden spins at the endpoints of
+every failed good-bond test from ExponentialTemporalScreeningOfAConditionedWilsonLink.txt.
+No deterministic time walls are added. The true Xi'-conditional
+single-tick endpoint maximal correlation, for the ENTIRE family, is
+at most 0.363 on the fine tail. This gives a sufficient innovation
+bound of order a at a single tick. It is a stronger conditioning
+than Xi, and does not prove the innovation bound on the physical band.
+
+1. The records and their conditional law
+
+In the notation of the preceding note the static field h_i is the
+sum of four spatial staples. The time coupling is exp(beta s_i.R_i s_(i+1)).
+Both h_i and R_i are known in Xi for every line, by separation. A
+bond is good if both |h_i|,|h_(i+1)|>=3.9 and the axes h_i/|h_i|
+and R_i h_(i+1)/|h_(i+1)| are at most ten degrees apart. The pin set
+of integer times is therefore Xi-measurable; reveal a spin precisely
+at sites incident to at least one other-than-good bond. Formally the
+new record contains the masked coordinate for every line and time,
+with a separate value denoting an unrevealed spin. Under endpoint
+site gauge rotations the mask is invariant and the recorded spin
+is covariant, so the conditional variances of physical scalars
+are gauge invariant.
+
+At a fixed regulator the conditional line laws given Xi factor.
+The deterministic one-bond Hilbert contraction tanh(beta)<1 forgets
+both temporal boundaries at infinity, even when the remote boundaries
+of different lines are coupled. Conditional on the added record the
+free components of each line have the ordinary nearest-neighbour
+Wilson Gibbs law between the specified pins, and the different lines
+still factor. This follows for finite components from the original
+conditional density and for infinite components by the same wall
+limit. This conditioning uses the ordinary sampled values at the
+selected times; changing the selection based on those values would
+require a different disintegration.
+
+At any specified line and time the original stationary pin probability
+is <=C exp(-c beta). Indeed each of the two failed bond tests entails
+the fixed positive nine-face Wilson price in section 3 of the preceding
+note. Its repeated-mark reflection bound with one specified failed bond
+gives ||K_bad||<=C exp(-c beta)lambda at one tick; also the normalized
+stationary probability is bounded by this quantity divided by lambda.
+The same proof with an even temporal repetition, covers chosen so that
+T is a multiple of the spatial size, permits this single specified
+failure at any fixed regulator on the fine aligned tail. This is a
+per-column spacetime density statement, not a small probability for
+a pin somewhere in an entire macroscopic slice.
+
+In fact either endpoint of each bad bond suffices; the same estimates
+hold if one always records just its earlier endpoint. More generally
+use any Xi-measurable vertex cover of the bad bonds contained in
+their incident sites. Every free run of at least two spins then has
+good internal bonds, so every free site on it has |h_i|>=3.9 and the
+changing free neighbours satisfy the alignment condition. A free
+singleton with a smaller field has only pinned neighbours and cannot
+contribute a centered pair factor at adjacent times. The arbitrary
+fixed-wall bound in section 2 is sufficient at either end of a run.
+
+2. Conditional maximal correlation at one lattice step
+
+For two adjacent free endpoint spins x=s_t and y=s_(t+1), their
+marginal given Xi' includes the genuine messages from their past and
+future along the free run. To compare the two laws of x at different
+y, normalize the past half-run with y fixed. The future factor depends
+only on y and cancels. On each internal update the preceding note,
+section 1, gives influence <=c_0=0.32 from a changing free neighbour,
+in its axis-dependent weighted length metric. The other neighbour
+may be a completely arbitrary fixed pin: the lower field bound used
+in the influence calculation only uses its unit norm. The varying
+neighbour does satisfy the good-bond alignment, as required.
+
+For the two compared half-runs with the same distant wall, couple
+via the random-site heat-bath recursion of that note. If the changed
+boundary distance is D, the expected distances v_i of interior
+spins are bounded by the solution of the nonnegative linear system
+v_i<=c_0(v_(i-1)+v_(i+1)) with zero at the common far wall and D
+at site t+1. More precisely iteration gives the least nonnegative
+upper solution (I-C)^(-1)b, because ||C||_infty<=2c_0<1. The
+supersolution D q^(t+1-i) on the past side gives v_t<=q D with
+
+       q=(1-sqrt(1-4c_0^2))/(2c_0)<0.363.
+
+This proves the Wasserstein Lipschitz bound for x given y. Infinite
+past components follow by taking the common wall to infinity at
+fixed regulator. The reversed half-run proves the identical bound
+for y given x, including the full true messages on the two ends.
+
+Let P be the conditional-expectation channel between these two
+endpoint spin spaces and P* its reverse. Their composition is a
+positive semidefinite, reversible Markov operator with Lipschitz
+contraction <=q^2 in the corresponding weighted metric.
+For each fixed exterior and regulator a free endpoint pair has
+smooth strictly positive marginal densities: each incoming message
+is the integral of one smooth positive kinetic link against a finite
+measure, with bounded derivatives at that regulator. The normalized
+endpoint transition therefore has a continuous smoothing kernel
+on the compact sphere and its nonzero L2 eigenfunctions after
+composition are Lipschitz. The Lipschitz contraction shows that each
+nonconstant eigenfunction of P*P has eigenvalue <=q^2. Compactness
+then proves L2 maximal correlation <=q, including for unbounded L2
+tests. If an endpoint is pinned its centered coordinate factor is
+zero. Tensor-product conditional expectation across the separate
+lines has norm at most q on its centered subspace (a nonconstant
+tensor has at least one centered factor). Conditional maximal
+correlation for arbitrary endpoint functions, with observed data
+held fixed, is thus <=q at ONE tick.
+
+3. Consequence and the cost of revealing a fixed collection of pins
+
+Let M be the true stationary Perron chain, H=-a^(-1)log M in its
+physical L2 realization, and D_1(f)=<f,(I-M)f>. With
+I'(f)=[E Var(f(X_0)|Xi')+E Var(f(X_1)|Xi')]/2 one obtains
+
+                     D_1(f)>=(1-q) I'(f).                         (1)
+
+Take the conditional mean squared difference of the two endpoint
+values, use the correlation bound for the centered pair, and add
+the nonnegative squared difference of conditional means. No bad
+slab error appears. One may average the innovation over a fixed
+collection of separated deletions. In a normalized H<=Lambda input
+this shows I'(f)<=a Lambda/(1-q). A lower bound I'(f)>=gamma a
+for every unit centered low-energy vector would conversely imply
+an energy floor -(1/a)log(1-(1-q)gamma a) on that sector. The new
+one-tick comparison itself supplies no such lower bound.
+
+For a specified subset J of m columns let Xi'_J add pins on J only.
+At time zero the gain from these pins satisfies, for unit H<=Lambda
+input f and integer W>=4,
+
+ E|E(f(X_0)|Xi'_J)-E(f(X_0)|Xi)|^2
+ <= [exp(C m beta (0.64)^(W-O(1)))-1]^2
+                    + C [a(W+2)Lambda+m(W+2)exp(-c beta)].        (2)
+
+Here the constants are uniform on the same aligned trajectory. To
+verify, first suppose ALL bonds on J throughout [-W-1,W+1] pass.
+There are no reveals in [-W,W]. From section 2 of the preceding
+note each good half-buffer has log cross-ratio diameter at most
+C beta (0.64)^(W-O(1)). The log oscillation at zero of the ratio
+between any two incoming messages across it is bounded by this
+diameter, since a positive kernel acts on arbitrary boundary
+measures. Use both temporal directions, at every line in J.
+After normalization the central marginal densities with and without
+far pins therefore differ by a density ratio between exp(-s) and
+exp(s) with s<=C m beta (0.64)^(W-O(1)). Other columns have the
+same conditional law. The resulting change of the conditional
+mean of f is at most (exp(s)-1) times its Xi-conditional L2 norm.
+This holds also when f involves links outside J.
+
+For the complementary Xi-measurable bad-window event, the conditional
+variance decomposition bounds the averaged squared change by
+E[|f(X_0)|^2 1_bad]. On a one-sided window of length W+2 the
+marked operator for any failed bond on J has Perron-normalized
+norm <=C m(W+2) exp(-c beta), by placing the single-bond mark
+between the unmarked powers and taking the union by absolute
+positive-kernel domination. For its endpoint-even second moment use
+E[1_bad(|f_0|^2+|f_(W+2)|^2)]/2
+ = E[1_bad |f_0-f_(W+2)|^2]/2+Re E[1_bad conjugate(f_0) f_(W+2)].
+The first term is <=a(W+2)Lambda; bound the second by the marked
+norm. Discard the other endpoint at cost two and also use the
+backward window. This gives (2). Choosing W comparable to beta
+gives vanishing pin-information gain on every fixed collection of
+worldlines for actual normalized bounded-energy states. It gives
+neither o(a) on all columns nor a proof of (1)'s required lower bound.
+
+4. Fixed-tick obstruction for the original record without pins
+
+There are positive-probability finite blocks of ACTUAL admissible
+retained Wilson histories for which the one-tick conditional maximal
+correlation given Xi tends to one, even with arbitrary external
+messages. To construct them for one selected spatial link, prescribe
+its two neighboring temporal transports as identity throughout the
+block. Set its four spatial staples there to +I,+I,-I,-I. This
+is geometrically attainable: each staple uses a different parallel
+mu-link on the adjacent spatial line, and after fixing its two
+transverse factors this parallel link can realize any prescribed
+unit staple. The four neighbouring parallel links are recorded for
+a separated family. Thus the central hidden line has exactly zero
+spatial field and the ordinary free kinetic kernel on this block.
+
+For an invariant neutral readout prescribe transverse spatial
+plaquettes based at the two endpoints of the hidden link to have
+holonomy i, using, for instance, one marked transverse bond on
+each layer and otherwise identity. For the one-worldline deletion
+these are recorded. Fix them before choosing the four parallel
+links above; their choices still set the desired four staples.
+The gauge-invariant readout Im(W_left).Ad(s)Im(W_right) is then
+f(s)=i.Ad(s)i at both ticks. Use the single-column deletion for
+this explicit readout. The near-free kernel construction itself
+requires only the recorded staples and transports.
+
+With n=ceil(A beta log(2+beta)) free ticks on each side of the two
+central spins, the normalized free product kernel C_beta^n is
+uniformly 1+o(1/beta), for a sufficiently large absolute A. Indeed
+its nontrivial multipliers are r_j=I_(j+1)(beta)/I_1(beta), j>=1.
+Their largest is r_1<=1-c/(1+beta), and the sum of (j+1)^2 r_j^2
+over j is the squared L2 norm of the one-bond kernel, O(beta^(3/2))
+by the S^3 angular integral z(2beta)/z(beta)^2. Uniform character
+bounds give sup|C_beta^n-1|<=C beta^(3/2) r_1^(n-2).
+Arbitrary positive left and right messages consequently produce a
+central pair law differing from the stationary free pair by a
+uniform relative o(1/beta). Haar f has mean zero and variance 1/3.
+Its one-tick correlation coefficient in this free pair is exactly
+r_2=I_3/I_1=1-4r_1/beta, by the Bessel recurrence and spin-one
+character expansion. It tends to one.
+
+Give every prescribed retained link an angular tolerance beta^(-5).
+The total conditional log-weight change throughout the finite block
+is O(n beta beta^(-5))=o(1/beta), uniformly in hidden spins and
+in the boundary messages. The neutral references at the two central
+ticks also change by O(beta^(-5)). Thus the near-unit correlation
+persists on an open event. Under the true stationary Gibbs law the
+event has probability at least exp[-C n(beta+log(2+beta))]: condition
+on all other links and use bounded Wilson oscillation per prescribed
+link, its O(beta^(-15)) Haar cap mass, and O(n) prescribed links.
+This is only a positive-probability obstruction to a uniform almost-
+sure single-tick factor below one. Its lower probability estimate
+does not show appreciable weight at the physical scale a, much less
+in a projected neutral state. The sparse extra observations in
+sections 1-3 identify which further innovation estimate is needed.

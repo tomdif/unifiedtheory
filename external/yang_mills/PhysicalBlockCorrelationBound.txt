@@ -1,0 +1,198 @@
+AN ACTUAL WILSON FAST-CHANNEL BOUND FROM CONDITIONAL CORRELATION
+2026-11-16. Sixth swarm round, independent parent derivation.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Actual operator statement
+Let K be the finite-volume SU(2) Wilson transfer kernel, lambda0 its
+top eigenvalue, and h>0 its normalized ground state. Use the exact
+ground-state Markov operator P and probability pi=h^2 Haar. The
+temporal plaquette convention is exp(beta Re U_p), Re=Tr/2; constants
+independent of fields are immaterial. The Lean slab coupling in the
+older convention is beta/2. Let B contain b>=1 spatial links on one
+slice, and let E_B be actual pi-conditional expectation given every
+link outside B. Write Q_B=I-E_B. No reference vacuum is introduced.
+
+Then, uniformly in the ambient spatial volume and all backgrounds,
+
+ ||P Q_B||_(L2(pi)->L2(pi)) <= k_B, k_B=tanh(beta b),            (1)
+ Q_B(I-P)Q_B >=(1-k_B)Q_B.                                   (2)
+
+There are also GLOBAL form inequalities, not merely compressions:
+
+ I-P^2 >=(1-k_B^2)Q_B,
+ I-P >=(1/2)sech^2(beta b)Q_B.                               (3)
+
+Thus a single prescribed block has a proved actual physical fast
+channel. For A=I-P, the compressed inverse [Q_B A Q_B]^(-1)
+on range Q_B costs at most
+ [1-tanh(beta b)]^(-1).
+The physical time is still one lattice step a. This result does not
+give a spatially uniform full gap or a natural-scale estimate through
+many RG steps. The bound deteriorates exponentially in beta b.
+
+The elementary alternative minorization in
+SwarmConnectedPhysicalComparison.txt proves a weaker e^(-4beta b)
+constant independently. The present argument improves the exponent
+using the conditional correlation of the exact two-slice law.
+
+2. A local rectangle bound for the original kernel
+Write
+ K(U,V)=w(U) C_beta(U,V) w(V),
+ C_beta(U,V)=integral_g exp[beta sum_e Re(g_x V_e g_y^(-1)U_e^(-1))]dg,
+ w(U)=exp[-beta S_sp(U)/2].
+Every output spatial link occurs in exactly one temporal plaquette.
+If V and V' differ only on B, each relevant real trace changes by
+at most2, for every input U and EVERY temporal gauge g. Therefore
+
+ exp(-2beta b)<=C_beta(U,V)/C_beta(U,V')<=exp(2beta b).          (4)
+
+This survives the full positive gauge integral. It does not select
+a gauge-fixing chamber, flatten a background, or omit a temporal
+plaquette. For fixed z=V_(outside B), the rectangular diameter obeys
+
+ log [C_beta(U,(y,z)) C_beta(U',(y',z))
+       / (C_beta(U,(y',z)) C_beta(U',(y,z))] <=4beta b.          (5)
+
+The inverse rectangle is covered by exchanging y,y'. This is a
+LOCAL output-block bound; the analogous unrestricted bound grows
+with the total number of links, as recorded in earlier repo work.
+
+3. Elementary diameter-to-correlation lemma
+Consider a probability with strictly positive continuous density
+ nu(dx,dy)=Z^(-1)a(x)c(x,y)d(y)dxdy on compact spaces. Suppose
+the absolute log rectangle of c is at most Delta. Row/column
+normalizations and the endpoint factors a,d cancel in rectangles.
+Set k=tanh(Delta/4).
+
+For two conditional rows nu(dy|x), nu(dy|x'), the likelihood ratio
+r has mean1 and range [u,v] with v/u<=exp(Delta). Its total variation
+is E(r-1)_+. Convexity of the positive part gives
+
+ E(r-1)_+ <= (v-1)(1-u)/(v-u)
+          <=(exp(Delta/2)-1)/(exp(Delta/2)+1)=k.                (6)
+
+The last maximum is attained at u=exp(-Delta/2), v=exp(Delta/2).
+Limits cover a constant ratio. Hence the conditional expectation
+operator L:f(y)->E[f(Y)|X=x] contracts oscillation by at most k.
+The reverse conditional expectation L* has the same diameter and
+the same oscillation bound. Consequently L*L contracts oscillation
+by k^2.
+
+The Hilbert adjoint here is exactly the reverse conditional
+expectation, with the two TRUE marginal probabilities. L*L is
+self-adjoint and positive on L2(nu_Y), fixes1, and is compact:
+at fixed finite volume its continuous kernel is bounded on a compact
+space relative to strictly positive continuous marginals. Every
+nonzero-eigenvalue eigenfunction is continuous and bounded. For a
+nonconstant real eigenfunction f with eigenvalue lambda,
+ lambda osc(f)=osc(L*L f)<=k^2 osc(f).
+Thus every centered eigenvalue is at most k^2, and compact spectral
+decomposition gives
+
+ ||L f||^2<=k^2||f||^2, integral f dnu_Y=0.                   (7)
+
+This last step proves an L2 singular-value bound, not merely
+convergence in the projective metric. Compactness is used only
+at each finite volume; no volume-uniform bound on a or d is needed.
+The constant in(7) depends solely on Delta.
+
+This argument is the conditional form of the usual Hopf/Birkhoff
+spectral mechanism. Primary references inspected for context:
+ W. Han and G. Han, A New Proof of Hopf's Inequality Using a Complex
+ Extension of the Hilbert Metric, https://arxiv.org/abs/1906.04875 ;
+ T. Georgiou and M. Pavon, Positive contraction mappings for classical
+ and quantum Schrodinger systems, https://arxiv.org/abs/1405.6650 .
+All steps needed for(7), including the integral L2 passage, are
+proved above; no physical mass-gap result is imported from them.
+
+4. Conditioning the true stationary two-slice law
+The exact joint law of consecutive slices is
+
+ nu(dU,dV)=lambda0^(-1)h(U)w(U) C_beta(U,V)w(V)h(V)dUdV.
+
+Its two marginals are pi. Condition on z=V_(outside B). For each
+fixed z, this is the preceding lemma with
+ a(U)=h(U)w(U), d_z(y)=w(y,z)h(y,z), c_z(U,y)=C_beta(U,(y,z)).
+The Y marginal is precisely pi(dy|z); it is not a bare Wilson or
+Haar-Gaussian conditional. Equation(5) gives k<=tanh(beta b).
+
+If E_B f=0, apply(7) to f_z(y)=f(y,z). Conditional Jensen gives
+
+ ||P f||^2
+ =E|E[f(V)|U]|^2
+ <=E|E[f(V)|U,V_(outside B)]|^2
+ <=k_B^2 E|f(V)|^2.
+
+This proves(1). Self-adjointness and Cauchy--Schwarz prove(2).
+
+For arbitrary f, subtract E[f(V)|z] within each conditional fiber.
+The conditional variance identity and(7) give
+
+ E Var(f(V)|U,z)>=(1-k_B^2)E Var(f(V)|z).
+
+Conditioning on more variables can only reduce the averaged
+conditional variance. Reversibility then yields
+
+ <f,(I-P^2)f>=E Var(f(V)|U)
+ >=E Var(f(V)|U,z)
+ >=(1-k_B^2)||Q_B f||^2.
+
+This proves the first global inequality(3). Since P is a positive
+self-adjoint contraction, I-P^2<=(2)(I-P), proving the second.
+No inference from a compressed inequality to a global one was made.
+
+5. Physical sectors, low bands, and the Schur norm
+The outside-link sigma algebra is invariant under every local gauge
+transformation: each transformation acts separately on each link's
+value and does not exchange B with its complement. Since pi is gauge
+invariant, E_B commutes with the gauge action. The same holds for
+the relevant center transformations. Thus(1)--(3) restrict to the
+physical gauge-invariant and center-neutral sectors, and E_B1=1.
+
+For the actual low-transfer band Pi_delta=1_[0,delta](I-P), (3) gives
+
+ ||Q_B Pi_delta||^2<=min(1,2delta cosh^2(beta b)).               (8)
+
+This controls actual-vacuum conditional fluctuations of every low
+physical state. For energy<=E*, delta=1-exp(-aE*). Whether(8) tends
+to zero requires its displayed beta/a scaling; it is not automatic.
+
+Use E_B as the retained projection in SwarmInfraredBridge.txt.
+The actual fast block D_B=Q_B(I-P)Q_B has mu_B=1-tanh(beta b)>0.
+All identities for the Schur form and harmonic-extension norm now
+have a proved single-block inverse, without a Gaussian reference.
+However the retained operator Z^(-1/2)S Z^(-1/2) is not known to
+have an original Wilson kernel. The same constant cannot simply be
+assigned again after each elimination. This is the next comparison
+problem, together with the surviving retained-space gap.
+
+Nor may(3) be summed over arbitrarily many blocks at no cost:
+summing M separate inequalities gives only
+ I-P>=[sech^2(beta b)/(2M)]sum_j Q_(B_j)
+for equal-size blocks. Additional simultaneous-block or low-energy
+structure is needed to remove M; it is not a tensorization theorem.
+
+6. Sharpness of the information used, not a Wilson counterexample
+The two-state positive kernel c(s,t)=exp(beta b s t), s,t=+/-1,
+with uniform endpoint weights has normalized transition eigenvalues
+1,tanh(beta b). It saturates the correlation and fast-gap constants
+in(1)--(2), and saturates the I-P^2 coefficient in(3). A trivial
+outside coordinate may be adjoined. This demonstrates that the
+rectangle information alone cannot give a polynomial-beta bound.
+It is not an SU(2) Wilson physical counterexample; a better actual
+bound could use additional original-Wilson structure.
+
+7. Verification and scope
+The probe independently checks the conditional-singular-value lemma
+on rectangular positive arrays with nonuniform marginal weights;
+computes true Perron vacua and actual conditional projections of
+finite positive quaternion-kernel quadratures; verifies the GLOBAL
+form inequalities, compressed gaps, and all scalar sharpness cases;
+and checks local rectangle bounds from the original SU(2) temporal
+plaquette words with positive temporal-gauge quadrature.
+
+Finite quadrature spectra are diagnostics of the operator algebra,
+not certified eigenvalues of the continuous Wilson transfer. The
+analytic proof of(1)--(8) uses the full Haar integral and true h.
+No physical continuum mass, many-scale terminal gap, or uniform
+nonlinear RG comparison has been established.

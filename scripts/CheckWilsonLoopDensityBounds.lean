@@ -1,0 +1,22 @@
+import UnifiedTheory.Audit.WilsonLoopDensityBounds
+
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.axis_mass_swap
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.axis_rays
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.phase_arc
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.cone_pair
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.cone_three
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.rapidity_jacobian
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.shell_component
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.shell_radius
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.small_radius
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.residual_pairing
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.norm_from_packing
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.diagonal_discrepancy
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.translate_prefix
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.filter_bounds
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.adjacent_square
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.mixed_density
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.channel_error
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.scaled_sum
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.massive_return_decay
+#print axioms UnifiedTheory.Audit.WilsonLoopDensityBounds.massive_band_decay

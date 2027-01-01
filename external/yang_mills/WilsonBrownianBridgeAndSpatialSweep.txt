@@ -1,0 +1,218 @@
+The actual Wilson time step as an ambient Brownian bridge
+
+2026-11-17. Analytical work for the original SU(2) isotropic transfer.
+At one lattice time step, the total response to updating ALL spatial
+midpoint links is bounded by the loss of a physical transfer vector.
+The bound is uniform in the number of spatial links. Its coefficient
+times the temporal mesh tends to zero on the granted running trajectory.
+No uniform many-link relaxation or continuum gap is established.
+
+1. Exact interpolation on the true physical transfer
+
+Use the spatial three-torus of side N>=3 lattice sites and M=3N^3
+oriented links. Each spin is a unit quaternion embedded in R^4.
+Write dU for product probability Haar, w(U)=exp(-beta S_sp(U)/2),
+beta>0, and a for the physical time step. For gauge-invariant states
+use the temporal-gauge product-kernel representative
+
+  K(U,V) = w(U) G_1(U,V) w(V),   G_s(x,y)
+  = (beta/(2pi s))^(2M) exp[-beta |x-y|^2/(2s)].
+
+Here x,y are in R^(4M), and G_s is a density with respect to Lebesgue
+measure when its argument is integrated at an interior time. Restriction
+of G_1 to unit endpoints is exactly the product of temporal Wilson
+plaquette weights times a constant independent of the endpoints.
+All eigenvalue ratios are unaffected by that constant. Local vertex
+gauge transformations act orthogonally on the ambient link coordinates.
+Gauge projection commutes with K. The positive simple Perron vector h
+is gauge invariant and is also the Perron vector of the physical
+transfer. The product representative by itself need not give the full
+periodic gauge-projected trace. Section 5 retains that projection.
+
+Normalize h in Haar L2; let lambda_0>0 be its eigenvalue,
+pi=h^2 dU, and P f=(lambda_0 h)^(-1) K(hf). On the physical sector
+H_a=-log(P)/a. The stationary joint law of two adjacent cuts is,
+with l=wh, proportional to l(U)G_1(U,V)l(V)dU dV. Insert an ordinary
+Euclidean Brownian bridge of diffusivity 1/beta between these unit
+endpoints in each quaternion coordinate. Interior coordinates are
+allowed throughout R^4. Its restriction to the endpoints is the exact
+Wilson law above; no replacement of the action by a heat-kernel action
+on SU(2) occurs. Write X_s for the inserted configuration at 0<s<1.
+
+  L_s(x)=int G_s(x,U)l(U)dU,
+  p_s(dx)=lambda_0^(-1) L_s(x)L_(1-s)(x)dx,
+  u_s(x)=E[f(V)|X_s=x]= int G_(1-s)(x,V)l(V)f(V)dV / L_(1-s)(x).
+
+Conditionally on U,V, X_s is a product Gaussian with mean
+(1-s)U+sV and variance sigma_s^2=s(1-s)/beta in each real coordinate.
+Conditionally on X_s, the two path halves are independent. In particular
+at s=1/2 the two cut endpoints are conditionally identically distributed
+and independent. For B f=u_(1/2) on L2(p_(1/2)), B*B=P. These
+identifications include the true magnetic weights and physical vacuum.
+
+The process u_s(X_s) is the martingale giving the conditional expectation
+of f(V) along this path with known initial U. Its quadratic variation
+integrates the ambient Euclidean gradient squared divided by beta.
+Thus for any f in L2(pi),
+
+  int_0^1 int |grad u_s|^2 dp_s ds = beta [||f||^2-||Pf||^2]
+      = beta <f,(I-P^2)f> <= 2a beta <f,H_a f>.                    (1)
+
+For a proof on interior strips the forward generator is
+(1/(2beta))Delta+(1/beta)grad log L_(1-s) dot grad. The Gaussian
+backward equation for the numerator and denominator cancels the
+drift of their ratio. Ito isometry gives (1) first between two
+interior times. At s=0 and s=1 the L2 martingale limits are Pf(U)
+and f(V), respectively. For bounded continuous f this follows directly
+at the initial boundary from the smooth L_1 ratio and at the final
+boundary from path continuity and conditional expectation. Approximate
+general f in L2(pi) and use contraction. Equation (1) sums all
+4M coordinate derivatives. It permits field-dependent unit directions
+by pointwise Cauchy-Schwarz. For centered f, Var_(p_s)(u_s)>=||Pf||^2
+at every s by the martingale variance identity.
+
+2. A conditional one-link inequality that is independent of volume
+
+Given all midpoint links except e, the conditional distribution of
+(X_s)_e is a mixture of four-dimensional Gaussians of variance
+sigma_s^2 I, with centers in the closed unit ball. This remains true
+after observing the other midpoint coordinates because the Gaussian
+noises are independent conditionally on both endpoints. The mixing
+measure on the centers can depend on the entire outside configuration.
+
+For any such mixture in any dimension its Poincare constant is at most
+
+                 C_s = sigma_s^2 + 2 exp[1/(2 sigma_s^2)].          (2)
+
+Indeed conditional Gaussian variance is bounded by sigma_s^2 times
+the squared gradient integral. The variance of the conditional means
+is half the squared difference averaged over independent centers p,q.
+Differentiate the Gaussian expectation along their joining segment.
+Cauchy-Schwarz costs |p-q|^2<=4. At fractional position v, the shifted
+Gaussian density satisfies
+
+  g_((1-v)p+vq) <= exp[v(1-v)|p-q|^2/(2sigma_s^2)]
+                         [(1-v)g_p+v g_q].
+
+This follows from the exact geometric-mean identity for Gaussians and
+the weighted arithmetic-geometric mean inequality. Integration over
+the centers and v proves (2).
+
+Let Q_e^s be conditional expectation over one ambient midpoint link
+under p_s. Summing (2) over all links uses only the single total
+gradient in (1). Take beta>=1 and the interval
+J_beta={s: |s-1/2|<=1/(4sqrt(beta))}; its length is 1/(2sqrt(beta)).
+There 1/(2sigma_s^2)<=2beta+2/3 and C_s<=5 exp(2beta).
+Writing an overbar for the uniform average over J_beta gives
+
+  overbar sum_e ||(I-Q_e^s)u_s||^2
+       <= 10 beta^(3/2) exp(2beta) <f,(I-P^2)f>
+       <= 20 a beta^(3/2) exp(2beta) <f,H_a f>.                    (3)
+
+This is a bound on the sum of the individual conditional variances,
+with no commutation hypothesis and no factor of the spatial volume.
+It holds for the whole true Perron Hilbert space at finite regulator.
+The midpoint gradients and conditional variances are those of the
+actual posterior u_s, rather than the derivatives of the unmodified
+endpoint f. On the matched beta=(11/(3pi^2)+o(1))log(1/a) trajectory,
+the last coefficient decreases as a^(1-22/(3pi^2)+o(1)).
+
+3. A single complete spatial sweep and its missing relaxation rate
+
+At each s use ANY fixed ordering of all the links and apply their
+orthogonal conditional projections in that order; denote the product
+by R_s. For arbitrary orthogonal projections Q_j on one Hilbert space
+put v_0=v, v_j=Q_j v_(j-1), d_j=v_(j-1)-v_j, and define
+S=sum_j ||(I-Q_j)v||^2. Then D=sum_j||d_j||^2=||v||^2-||v_last||^2.
+Since each d_j is orthogonal to ran Q_j,
+
+  ||v||^2-Re<v,v_last> <= sqrt(SD).
+
+Consequently ||v-v_last||^2<=2sqrt(SD)-D<=S, and D<=4S from
+||v-v_last||^2>=0. This works also in complex Hilbert spaces.
+Each Q_e^s commutes with local gauge transformations on functions, by
+invariance of the joint law, so the sweep preserves physical functions.
+Combining this bound with (3) proves that a complete sweep changes a
+bounded-energy physical eigenfunction's posterior by o(1) on average
+in squared L2, even as the number of updated links diverges.
+
+Suppose a lower relative norm loss gamma>0 per sweep were proved on
+the centered physical posterior space on this window, for example
+
+  overbar [||u_s||^2-||R_s u_s||^2] >= gamma overbar ||u_s||^2
+
+for the indicated centered sources. It is sufficient to verify this
+on each centered physical eigenvector. Then (3) and the martingale
+lower bound imply gamma ||Pf||^2 <= 40 beta^(3/2) exp(2beta)
+<f,(I-P^2)f>. Thus the true finite-regulator Perron gap obeys
+
+   gap(H_a) >= (1/(2a)) log[1+gamma/(40 beta^(3/2) exp(2beta))].   (4)
+
+A rate gamma >= c a beta^(3/2) exp(2beta) would suffice for positive
+physical-scale contraction in this stationary problem. The per-sweep
+norm loss is an additional many-link estimate. Equations (1)--(3)
+are proved here without it. Even a stationary vacuum bound at every
+cutoff needs a thermal-to-continuum argument in the prescribed order.
+
+4. A direct test of global midpoint convexity
+
+At s=1/2, p_s is proportional to L_(1/2)^2. At x=0 the endpoint
+tilt in L_(1/2) is constant on the quaternion spheres, so the endpoint
+law is proportional to wh dU. This is gauge invariant. Each single link
+is Haar by acting at one endpoint; its quaternion-coordinate covariance
+is I_4/4. Two distinct spatial links on a simple spatial graph have
+zero cross covariance by a vertex center flip acting on only one of
+them. The mean is zero. Differentiating the finite Gaussian integral
+therefore gives exactly
+
+       Hess[-log p_(1/2)](0)=(4beta-2beta^2) I_(4M).                (5)
+
+The negative log density has negative curvature in every ambient
+direction there when beta>2. A global positive Hessian bound for this
+particular midpoint density cannot prove (4). This computation does
+not bound a Poincare constant in either direction by itself.
+
+5. An extension on the actual periodic, gauge-projected path law
+
+On an even periodic time circle with n steps reflect about time 0 and
+reveal the pair of physical spatial cuts S_j=(U_j,U_(-j)), for
+1<=j and 2j+2<n. These pairs form an inhomogeneous chain between the
+two reflection planes. The two still open arcs are independent once
+their bounding cuts are fixed. If k_t denotes the FULL projected
+Wilson transfer kernel at integer time t, the positive law of two
+successive pairs (U,V) and (U',V') is proportional to
+
+  k_(2j)(U,V) k_1(U,U') k_1(V,V') k_(n-2j-2)(U',V').             (6)
+
+The kernel with exponent zero is avoided by using only interior
+steps. Symmetry of k_1 allows either orientation on the two branches.
+The left and right arc factors are invariant under independent gauge
+transformations of their two arguments. For gauge-invariant cut
+observables, integrate or absorb the temporal vertex gauges on each
+new edge. Thus one can replace the two central k_1 factors by product
+ambient G_1 factors and put both magnetic half-actions into the
+respective endpoint weights. Every gauge-projected outer arc in (6)
+is retained. The result has the form l_left(S)G_1(S,T)l_right(T)
+in ambient dimension 8M, with different, positive endpoint weights.
+It gives the same expectation of all invariant paired-cut observables
+as (6); the same conditional operator on invariant sources is obtained
+by covariance and changing integration variables on the right cut.
+
+For f(T) let C_j f=E[f(T)|S]. Inserting the ambient bridge between
+S and T proves (1) with right side beta(||f||^2-||C_j f||^2) and
+with the two appropriate endpoint marginal norms. Use l_right in
+the backward ratio and l_left in the forward convolution. The
+conditional Gaussian formula and (2)--(3) still hold, now for all
+2M midpoint links. A per-sweep loss gamma in this paired law would
+give a relative centered contraction factor at most
+
+       [1+gamma/(40 beta^(3/2) exp(2beta))]^(-1/2)
+
+across the single pair step C_j. In stationary physical units each
+branch advances by a. Products of these conditional operators control
+ordinary connected correlations between the centered functions of the
+two terminal arcs, with the respective ordinary L2 endpoint costs.
+For unbounded calibrated insertions a uniform cost on these conditional
+sources in the accepted mesh-then-period limits must also be proved.
+Equation (6) preserves the true finite-period weights. No stationary
+Perron state has been substituted for the periodic law in this extension.

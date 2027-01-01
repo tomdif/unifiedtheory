@@ -1,0 +1,137 @@
+Half-period entropy and a source-level repair for the Wilson curvature gate
+18 November 2026
+
+The fixed reference-clock purity in Wave 11's Gate A is stronger than
+physical vacuum uniqueness. The following finite-regulator estimate
+instead uses three-cover curvature and the purity at one half of the
+MATCHED physical period. It controls the original source's positive
+energy-difference windows and does not require a lower bound on the
+least excited eigenvalue of each regulator. The stronger result in
+HomogeneousWilsonCurvatureBoundsPositiveSourceWindows.txt removes the
+entropy factor entirely for continuum source windows. The estimates
+here separately bound ABSOLUTE finite-regulator windows and give a
+finite dyadic ladder for an independently chosen terminal cooling time.
+
+1. One quantitative inequality for the actual source
+
+At a fixed spatial cutoff write H for the gauge-invariant transfer
+Hamiltonian normalized at its Perron energy zero. At physical times
+t>0 write Z(t)=Tr exp(-tH), f(t)=log Z(t). Use the same spatial
+transfer for all times in a formula. The trace-class hypotheses hold
+at the positive integral tick times needed below; choose the accepted
+matched schedules with P/(2a) integral. Define the two measurable
+dimensionless quantities
+
+    V(P)=Z(P)Z(3P)/Z(2P)^2-1,       R(P/2)=Z(P)/Z(P/2)^2.
+
+Both are invariant under any additive vacuum energy normalization.
+At the matched period P, let J be the normalized actual buffered
+Hilbert-Schmidt source with long empty return arc on the right. Set
+rho=exp(-PH)/Z(P), tau=J*J and K_F=||rho^(-1/4) tau rho^(-1/4)||_2^2.
+Let Prob_J be the measure |J_ij|^2 on pairs (E_i,E_j), with i on the
+left. For 0<alpha<b the true finite-regulator estimate is
+
+ Prob_J(alpha<=E_i-E_j<=b)
+      <= sqrt(K_F) [ e^(Pb) V(P) /
+               ((1-e^(-P alpha))^2 R(P/2)^2) ]^(1/4).             (1)
+
+To prove it use x_i=exp(-P E_i). The numerator Z(P)Z(3P)-Z(2P)^2
+is sum_(i<j) x_i x_j (x_i-x_j)^2, by absolute convergence. One
+index is the true vacuum with x=1. For every E_i>=alpha,
+       e^(-P E_i) (1-e^(-P alpha))^2 <= V(P) Z(2P)^2.
+Hence whenever alpha<=E_i-E_j<=b the RIGHT energy satisfies
+   E_j >= h=P^(-1) log[(1-e^(-P alpha))^2/(V(P) Z(2P)^2)] - b.
+If V=0 no positive excitation contributes and (1) holds directly.
+For a right spectral projector B=1_[h,infinity)(H), Cauchy-Schwarz
+in Hilbert-Schmidt norm gives
+   Tr(tau B)<=sqrt(K_F Tr(rho B))
+      <= sqrt(K_F) exp(-Ph/4) sqrt(Z(P/2)/Z(P)).
+The bound also holds for h<0. Substitution gives the bracket in (1)
+before replacing Z(2P)^2 Z(P/2)^2/Z(P)^2 by R(P/2)^(-2).
+Indeed Z(2P)<=Z(P) and Z(P/2)<=1/R(P/2), since all energies are
+nonnegative. This proves (1). No thermal tail or source normalization
+has been replaced by a vacuum eigenvector probability in this step.
+
+2. The repaired gate and what it would prove
+
+It suffices to have the following estimate on the ORIGINAL matched
+ensemble, in the mesh-first, then growing physical period limits:
+
+         V(P) / R(P/2)^2 <= exp[-m P+o(P)],          m>0.            (2)
+
+Here subexponential factors are allowed in the ordered upper limits.
+For each fixed calibrated buffered time-difference source F with
+nonzero mixed norm, the collision cost K_F is bounded in these
+limits. Its normalized difference-energy measure converges weakly
+to the true continuum measure by OneCutThermalTestingAndPhysicalSpectrum.txt.
+For every compact interval inside (0,m), (1) makes its mass tend to
+zero. Use slightly enlarged intervals or test by continuous functions
+inside (0,m) to pass to the limiting measure. The time difference
+removes the vacuum component. On the dense calibrated centered core
+the common spectral projection on (0,m) therefore vanishes. This gives
+the physical decay with rate m in the reconstructed Hilbert space;
+passage from the mixed measure to a specified phase requires the
+existing full-support phase measure, continuous fixed-source Grams
+and source-density receipts on that phase. Without them the conclusion
+is for the reconstructed mixed space or almost every contributing phase.
+
+One sufficient way to verify (2) would retain Gate A's bound
+V(P)<=exp[-m_A P+o(P)] and replace its fixed-clock purity by
+        limsup_ordered [-log R(P/2)]/P <= s < m_A/2 .
+It gives m>=m_A-2s. In particular -log R(P/2)=o(P) keeps the entire
+rate. This is a condition on the entropy at inverse temperature P/2
+in spatial volume P^3. Purity may tend to zero. A gapless reference
+can meet the entropy condition: for torus Maxwell oscillators with
+harmonic modes removed, the convergent Bose product at t=P/2 or P
+depends only on the discrete integer momenta and t/P. Its entropy
+at these matched clocks is bounded. That example does not satisfy
+exponential curvature decay. See VacuumSubtractedWilsonPressureAndInfraredStateCounting.txt
+for its trace and scope. No comparable entropy or (2) has been derived
+here for the interacting four-dimensional Wilson ensemble.
+
+The result permits extra positive finite-volume levels collapsing to
+zero, even exponentially fast; their limit has energy zero. Thus it
+does not assert Gate A's stronger conclusion about the first regulated
+excitation on every spatial volume. As another view, if f(P/2)=o(P)
+and V(P)<=exp[-m_A P+o(P)], the actual number in a fixed absolute
+window [alpha,b] subset (0,m_A) is bounded by
+ e^(Pb) Z(2P)^2 V(P)/(1-e^(-P alpha))^2 and is eventually zero.
+The right spectral tail above any fixed h>0 then costs at most
+sqrt(K_F) exp(-Ph/4+o(P)). These are statements on the full original
+transfer, without truncating its spectrum to finitely many labels.
+
+3. A finite ladder of measurable covers instead of a fixed start
+
+Let Theta(t)=log(1+V(t))=f(t)+f(3t)-2f(2t) and
+d(t)=f(t)-f(2t). Monotonicity of f gives
+    d(t)=Theta(t)+f(2t)-f(3t)<=Theta(t)+d(2t).
+For any chosen integer J>=1, iterating this inequality and summing
+f(t)-f(2^J t) over the J dyadic increments yields
+
+ f(t)<= sum_(k=0)^(J-1) (k+1) Theta(2^k t)
+           + f(2^J t) + J d(2^J t)
+      <= sum_(k=0)^(J-1) (k+1) Theta(2^k t)
+           + (J+1)[-log R(2^J t)].                                (3)
+
+The last R(s) is Z(2s)/Z(s)^2; f(s)<=-log R(s)<=2 f(s).
+Thus a ladder beginning at t=P/2 and ending at a volume-dependent
+cooling time 2^J t can pay the required sublinear f(P/2) through
+measurable finite-cover data. It suffices that the sum and terminal
+term in (3) be o(P), in addition to the single exponential curvature
+bound at P. The constants/exponents in (1) can also be used by
+retaining an upper bound on f(P/2) directly before its last purity
+substitution. No threshold above one half is needed at the terminal
+clock. For example a polynomially small terminal purity and
+J=O(log P) contribute only O((log P)^2).
+
+At fixed regulator one may alternatively send J to infinity. Its
+Perron root is simple and isolated and the thermal trace at a positive
+time is finite, so f(2^J t)+J d(2^J t)->0 there. For example
+Z(s)-1<=(Z(t)-1) exp[-(s-t)Delta_reg] for s>=t, using its possibly
+very small positive gap Delta_reg only at this one fixed cutoff.
+This yields f(t)<=sum_(k>=0)(k+1)Theta(2^k t). It becomes a uniform
+estimate only if the curvature series itself has the required uniform
+bound. Data obtained by increasing spatial volume together with the
+period do not prove (3) on a single fixed spatial geometry. The
+dyadic cover estimates and (2) remain analytical targets, not claims
+about the existing verification report or new formally proved gates.

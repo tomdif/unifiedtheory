@@ -1,0 +1,376 @@
+The number of negative energy-moment directions measures a physical threshold
+
+18 November 2026. Assume the selected relativistic phase of ym-20261028,
+revision 55ba9fc36293b3f4d52c6b1f813169a0be76ee98. At each fixed positive
+physical time t the negative index of a degree-n moment test satisfies
+
+           N_n(b)/sqrt(n) -> (2/pi) sqrt(t (b-M)_+),                  (1)
+
+where M is the threshold seen by its positive measure and b>=0 is the
+proposed threshold. This applies to an actual compactly supported
+Hermitian stress-trace source and to the radial two-copy ensemble
+which sees the full physical Hamiltonian. The latter result requires
+only a strict improvement on the gapless coefficient (2/pi)sqrt(tb)
+to infer a positive full mass. Such an improvement for the interacting
+ensemble remains unproved. No finite-temperature trace is used.
+
+1. The physical spectral density and moment matrix
+
+Use the centered stress trace with mass measure rho in the standard
+Kallen--Lehmann convention of PhysicalTraceDispersionAndThreshold.txt.
+Alternatively use the vacuum-inclusive ensemble of independent copies,
+local wave-operator insertions and proper Lorentz averaging in
+TwoCopyLocalCubicMassDetector.txt, sections 1--2. In the latter case
+rho(ds)=16 pi^3 s lambda(ds) on s>0 and M is the true full mass,
+including when it is zero. The ensemble uses many original local
+source correlations. It is not one local scalar field. In the former
+case M is the threshold of the trace alone.
+
+Integration over spatial momenta on each mass shell gives the
+unsmeared time-energy density in both cases:
+
+    W(E) = (1/(4pi^2)) int_[0,E^2] sqrt(E^2-s) rho(ds),    E>=0.      (2)
+
+Indeed the angular shell measure is 4pi |k|^2 d|k|/[2E(2pi)^3],
+and |k| d|k| = E dE. Centering has removed the vacuum atom. W is
+nondecreasing, vanishes below M and is strictly positive for E>M.
+It is polynomially bounded on [0,infinity). For the ensemble this
+follows immediately from W(E)<=4pi E^3 since lambda is a probability.
+For the trace use C(1/E)>=exp(-2) E W(E), integrating from E to 2E;
+the constructed short-distance law gives W(E)=O(E^7/log^2 E) at
+large E. The trace law ensures a nonzero measure.
+
+Fix t>0. On the space of real polynomials of degree <n, let N_n(b)
+be the maximal dimension of a subspace on which the form
+
+           q_b[P]=int (E-b) P(E)^2 exp(-tE) W(E) dE                 (3)
+
+is strictly negative. This is computable at each n from the 2n
+ordinary energy moments of orders 0 through 2n-1 at time t. The
+positive Gram matrix is invertible by interval support. In its
+orthonormal polynomial basis multiplication by E compressed to that
+space is the tridiagonal Jacobi matrix. Its characteristic polynomial
+is the degree-n monic orthogonal polynomial, by the three-term
+recurrence and expansion of the tridiagonal determinant. Thus N_n(b)
+is exactly the number of its zeros strictly below b, with any zero at
+b excluded. For the unsmeared trace the positive-time vector is
+well-defined: in e^(-tH/2) Theta(f)Omega take nonnegative unit
+smooth mollifiers f tending to a point. Their bounded Fourier
+multipliers tend to one, and (2) with exp(-tE) gives Hilbert-norm
+convergence. Section 4 instead keeps a genuine fixed compact spacetime
+test and evaluates its ordinary heat correlation at time t.
+
+2. Sharp comparison with the ordinary Laguerre index
+
+Write J_n(x) for the number of ordinary degree-n Laguerre zeros
+strictly below x. The reference form with measure 1_(E>=A)exp(-tE)dE
+at threshold B has index J_n(t(B-A)) by a linear change of variables.
+If b<=M, N_n(b)=0. Suppose b>M. Pointwise for E>=M,
+
+       (E-b)W(E) >= W(b)(E-b).
+
+Consequently N_n(b)<=J_n(t(b-M)). In particular observing j>=1
+negative directions already implies M<b-x_(n,j)/t, where x_(n,j)
+is the jth ordinary Laguerre zero. This finite upper estimate uses
+the radial monotonicity in (2).
+
+For the reverse comparison choose M<L<u<b. Write W(E)<=C(1+E)^D.
+Choose an integer k with 2k>=D sufficiently large that
+
+   C(1+b)^D [(u-L)/(b-L)]^(2k) <= W(L).
+
+Then W(E)/(E-L)^(2k) for E>=b is bounded above by its lower bound
+on L<E<=u. Indeed (1+E)^D/(E-L)^(2k) is decreasing for E>L>=0.
+Take a common positive constant c between those bounds. On E>=L,
+
+      (E-b)W(E) <= c(E-u)(E-L)^(2k).                                (4)
+
+This uses the sign of E-b on [L,u], and the interval [u,b] needs no
+estimate. Below L the original form has only nonpositive contributions.
+Multiplication by (E-L)^k identifies the degree <n space with a
+codimension-k subspace of the degree <n+k polynomials. Intersect it
+with a maximal negative subspace of the reference form at u; at most
+k dimensions are lost. Thus the finite inequalities are
+
+  J_(n+k)(t(u-L))-k <= N_n(b) <= J_n(t(b-M)).                        (5)
+
+Once L,u,b are fixed, k is independent of n.
+
+3. The Laguerre count on a fixed physical interval
+
+For every fixed x>0,
+
+                    J_n(x)/sqrt(n) -> 2 sqrt(x)/pi.                  (6)
+
+Here is a short verification for this particular regime. For the kth
+ordinary Laguerre zero x_(n,k), Szego's lower bound is
+x_(n,k)>j_(0,k)^2/(4n+2), where j_(0,k) is the kth positive Bessel
+J_0 zero. Since j_(0,k)/k->pi, this gives the upper limit in (6).
+References for these two classical inequalities and asymptotics are
+https://dlmf.nist.gov/18.16.E10 and https://dlmf.nist.gov/10.21.vi .
+
+For the lower limit let v(y)=exp(-y/2)sqrt(y) L_n(y). Its equation is
+
+   v'' + [(n+1/2)/y + 1/(4y^2) - 1/4] v = 0,   y>0.
+
+On any fixed interval [a,c] inside (0,x], the coefficient is at
+least omega^2=(n+1/2)/c-1/4 for large n. The continuous argument of
+v'+i omega v has derivative
+omega[(v')^2+Qv^2]/[(v')^2+omega^2v^2]>=omega, with Q the equation
+coefficient. Thus the number of zeros in (a,c) is at least
+omega(c-a)/pi-1, even if an endpoint is a zero. Apply this to the
+intervals of a fixed partition of [epsilon,x], sum, divide by sqrt(n)
+and then refine the partition. The lower limit is at least
+(1/pi) int_epsilon^x y^(-1/2)dy. Let epsilon decrease to zero.
+The differential equation follows from the standard Laguerre equation,
+https://dlmf.nist.gov/18.8 .
+
+Taking limits in (5), then L down to M and u up to b, proves (1)
+without an assumption about a particle at threshold, any power-law
+edge density, or a spectral density lower bound near M uniform in L.
+
+4. A genuine compact local source with the same exact count
+
+There is a real smooth test in any prescribed open box such that its
+trace heat correlation at each fixed positive t obeys (1) with the
+same trace threshold M. An explicit choice also avoids accidental
+Fourier zeros on relevant mass shells.
+
+For c>0 make independent one-dimensional variables supported on
+[0,l_j], l_j=c/j^2, with densities
+exp(-y/l_j)/(l_j(1-exp(-1))) there. Their sum stays in an interval
+of length c sum_j 1/j^2. The Fourier transform of its law is a
+product with factors
+
+   h_j(z)=(1-exp(-1+i l_j z))/[(1-exp(-1))(1-i l_j z)].
+
+For real z its modulus is at least (1+l_j^2 z^2)^(-1/2) and at
+most min(1,C/(l_j |z|)) with C=(1+exp(-1))/(1-exp(-1)). The
+O(sqrt(|z|)) factors with l_j |z|>=2C give a square-root-exponential
+upper tail, so the compact law has a smooth density. For its lower
+tail, set R=c|z|. Monotonicity and integration over [0,infinity) give
+
+  sum_(j>=1) log(1+R^2/j^4)
+      <= sqrt(R) int_0^infty log(1+y^(-4))dy < infinity.
+
+Thus the Fourier modulus is bounded below by exp(-C' sqrt(c|z|)).
+Take the product of four such real densities, shrinking and translating
+their supports to the desired box. On every forward-cone energy E,
+exp(-A sqrt(E))<=|f-hat(p)|^2<=1 for a fixed A. The word Theta(f)
+is a centered Hermitian local probe. Its actual energy density w(E),
+obtained by integrating |f-hat|^2 on the same shells as (2), obeys
+
+                exp(-A sqrt(E)) W(E) <= w(E) <= W(E).                (7)
+
+For this w, the lower half of (5) still works: replace the positive
+lower bound W(L) on [L,u] by exp(-A sqrt(u)) W(L). For the upper
+half one needs an argument that allows w itself to be nonmonotone.
+Choose v>b>M and epsilon>0. The function
+R(E)=exp(epsilon E) w(E) is bounded above on [M,b] and bounded below
+by a positive constant on [v,infinity), by (7). Choose k>=0 large
+enough that the ratio [(b-M)/(v-M)]^(2k) separates these bounds.
+Then R(E)(E-M)^(2k) is bounded above by a common c on [M,b] and
+bounded below by c on [v,infinity). In the three ranges split by
+b and v this gives
+
+   (E-b)(E-M)^(2k) w(E) exp(-tE)
+                  >= c(E-v) exp(-(t+epsilon)E),      E>=M.
+
+Restrict the physical form to polynomials divisible by (E-M)^k,
+at a loss of at most k negative dimensions. The restriction has
+index at most J_(n-k)((t+epsilon)(v-M)) for n>k. Let n tend to
+infinity first, then v decrease to b and epsilon to zero. This
+proves (1) for the actual compact source.
+
+5. How large an improvement implies a positive full gap
+
+For the vacuum-inclusive radial ensemble (1) implies, at any fixed
+b,t>0, that an upper estimate N_(n_j)(b)<=c sqrt(n_j)+o(sqrt(n_j))
+on any unbounded subsequence with c<(2/pi)sqrt(tb) would give
+
+                     m_full >= b-pi^2 c^2/(4t) > 0.                 (8)
+
+In particular a sub-square-root estimate suffices for m_full>=b.
+For the independently centered replicas in section 7 of
+TwoCopyLocalCubicMassDetector.txt the same calculation gives
+2m_full>=b-pi^2 c^2/(4t). For the single compact trace source it
+bounds only its own threshold. The moments in this note are taken
+at one fixed t>0. The bounds do not apply at time zero by taking
+t down to zero in a large-degree asymptotic.
+
+The finite pointwise comparison in (5) automatically gives the
+gapless leading coefficient as an upper bound, even if M is unknown.
+This universal upper bound is sharp for a gapless relativistic
+scalar measure. The required strict improvement on the actual Wilson
+ensemble, in an absolute number of directions of order sqrt(n),
+has not been obtained here.
+
+6. Exact logarithmic count at time zero in a fixed physical box
+
+Changing the explicit compact test in section 4 slightly also settles
+the zero count at time ZERO for this particular family of genuine
+Hermitian local trace probes. It yields the different asymptotic
+
+    N_n^(0)(b)/log(n) -> (a/pi^2) sqrt((b-M)_+),       a>0.          (9)
+
+Here the measure in (3) has density w(E), the source's undamped energy
+density. All entries are local time-zero moments. The constant a is
+specified by the temporal test, and M is the true trace threshold.
+
+For the temporal variable keep l_j=c/j^2 from section 4. Set
+h(v)=(1-exp(-1+i v))/[(1-exp(-1))(1-i v)] and B(v)=-log|h(v)|.
+For v nonzero, B(v)>0 because h is the characteristic function of
+a strictly positive density on an interval. At zero B(v)=O(v^2)
+by its variance, and at infinity B(v)=log|v|+O(1) since its
+numerator is bounded above and below away from zero. Consequently
+
+   -log|f_time-hat(E)|^2/sqrt(E)
+        -> a=2 sqrt(c) int_0^infty B(y^(-2))dy in (0,infty).         (10)
+
+This is the Riemann sum with mesh 1/sqrt(cE). On compact subintervals
+of (0,infinity) its integrand is continuous. At zero its tails are
+uniformly dominated in the sums by a constant times 1+|log y|,
+and at infinity by a constant times y^(-4), using monotone envelopes.
+Translating the test to any desired time does not affect the modulus.
+For example when c=1 the coefficient is approximately 3.174454.
+An exact form for general c is
+
+  a=2 sqrt(c) [pi/sqrt(2)-sqrt(pi/2) sum_(j>=1) exp(-j)/sqrt(j)].
+
+Indeed B(v)=(1/2)log(1+v^2)-sum_(j>=1) exp(-j)(1-cos(jv))/j.
+Under v=y^(-2) the first term integrates to pi/sqrt(2) by integration
+by parts. The integral of 1-cos(j/y^2) is sqrt(pi j/2), by substituting
+j/y^2 and integrating by parts in the elementary Fresnel integral.
+The nonnegative series can be integrated termwise.
+
+For each of the three spatial factors use l_j=c_s/j^3 instead.
+The proof from section 4 supplies a real smooth compact density with
+Fourier modulus at least exp(-C_s |k_j|^(1/3)): substitute
+j/(c_s |k_j|)^(1/3) in the bound on the log product and use the
+integrable function log(1+y^(-6)). Smoothness follows by the
+corresponding upper bound exp(-c'|k_j|^(1/3)) for large |k_j|.
+The three spatial Fourier factors together therefore contribute at
+most O(E^(1/3)) to the negative log modulus, uniformly on the forward
+energy slice. Their supports and the temporal support can all be made
+as small as prescribed. The shell average that defines w from (2)
+preserves both bounds. Since W(E) grows at most polynomially and is
+bounded below by a positive constant for all sufficiently large E,
+
+                  -log(w(E))/sqrt(E) -> a.                           (11)
+
+At finite energies w is bounded on compacts and bounded below on
+every compact subinterval of (M,infinity). In particular its full
+E-moments exist and are determinate by the compact smoothing
+criterion in LocalEnergyMomentsAndFalseThresholds.txt, section 3.
+
+7. A reference count with proof from its orthogonal recurrence
+
+For d>0, A>=0 put
+
+    h_(d,A)(E) = 1_(E>A) /[sqrt(E-A) cosh(d sqrt(E-A))].
+
+The number of degree-n zeros below b>A for this reference satisfies
+
+        J_n^(d,A)(b)=(d/pi^2) sqrt(b-A) log(n)+O_(d,b,A)(1).        (12)
+
+Under x=(d/pi)sqrt(E-A), its degree-n orthogonal polynomials become
+the even degree-2n polynomials of sech(pi x) dx on the whole line,
+up to constants. To verify the count, define Q_j(x) by
+
+    sum_(j>=0) Q_j(x) z^j
+          =(1+z^2)^(-1/2) exp(2x arctan z) = G(x,z).
+
+They are orthonormal: for small real z,w, integrate G(x,z)G(x,w)
+against sech(pi x) dx. The elementary beta integral
+int exp(vx)sech(pi x)dx=1/cos(v/2) for |v|<pi gives 1/(1-zw) by
+the cosine addition formula. Differentiation at zero is valid by
+exponential domination. Q_0=1, Q_1=2x, and differentiating G gives
+
+      (j+1)Q_(j+1)=2x Q_j-j Q_(j-1).                                (13)
+
+These are the symmetric Meixner--Pollaczek polynomials at lambda=1/2.
+Their usual generating function is also in https://dlmf.nist.gov/18.23 .
+The following fixed-interval count needs only (13).
+
+Put V_k=(-1)^k (Q_(2k),Q_(2k-1))^T for k>=1. For 0<=x<=X fixed,
+substitution twice in (13) gives, uniformly as k grows,
+
+    V_(k+1)=[(1-1/(2k)) I + (x/k) [[0,1],[-1,0]]
+                                         + O_X(k^(-2))] V_k.        (14)
+
+For instance its first row is
+[(2k+1)/(2k+2)-4x^2/((2k+1)(2k+2)), 4kx/((2k+1)(2k+2))],
+and its second row is [-2x/(2k+1), 2k/(2k+1)].
+The vector cannot vanish by (13) and Q_0=1. Let theta_k(x) be its
+continuous polar angle as a function of x with theta_k(0)=0; this
+initial value follows from the even polynomial signs at zero. For
+large k, (14) changes the angle by -x/k+O_X(k^(-2)) for every direction
+of V_k, by the first-order expansion of the argument near 1.
+The continuous angle increment agrees with this small branch since
+it vanishes at x=0. Summation gives theta_n(x)=-x log n+O_X(1).
+
+As a function of x this angle is strictly decreasing. Indeed the
+Christoffel--Darboux identity from (13) gives
+n[Q'_(2n)Q_(2n-1)-Q_(2n)Q'_(2n-1)]=sum_(j=0)^(2n-1) Q_j^2>0.
+The derivative of the vector's angle has the opposite sign.
+Positive roots of Q_(2n) occur as theta_n crosses -pi/2 modulo pi.
+Their number in (0,X) therefore equals X log(n)/pi+O_X(1), also
+when X happens to be a root. Taking X=(d/pi)sqrt(b-A) proves (12).
+
+8. Comparison at zero physical time
+
+Suppose b>M and fix 0<epsilon<a. For M<L<u<b, take the reference
+h=h_(a-epsilon,L). The ratio w(E)/[(E-L)^2 h(E)] is bounded above
+on [b,infinity) by (11) and is bounded below by a positive constant
+on (L,u], including near L where the denominator has order (E-L)^(3/2).
+Increasing the integer k>=1 separates the upper and lower ranges of
+w(E)/[(E-L)^(2k)h(E)] by the factor [(u-L)/(b-L)]^(2k-2).
+The signed comparison in (4) now yields
+
+            N_n^(0)(b) >= J_(n+k)^(a-epsilon,L)(u)-k.
+
+For an upper estimate fix v>b and use h=h_(a+epsilon,M). The ratio
+w/h is bounded above on (M,b] and bounded below on [v,infinity);
+the large-energy lower bound follows from (11). Multiplying w/h by
+(E-M)^(2k) separates these intervals as in section 4. Consequently
+
+            N_n^(0)(b) <= k+J_(n-k)^(a+epsilon,M)(v), n>k,
+
+for a possibly different fixed k. Divide by log n, use (12), then
+let L down to M, u up to b, v down to b and epsilon down to zero.
+This gives (9). At b<=M the index is exactly zero. At any false b>M
+the negative index for a genuine compact Hermitian trace thus grows
+logarithmically, even though the nearest real-source diagonal
+inequalities of LocalEnergyMomentsAndFalseThresholds.txt can hold
+with exponentially small apparent defects. The computation of (9)
+does not use the value of the actual lower edge or establish its
+positivity.
+
+The same compact test can be applied to simultaneous translations of
+each boosted pair in the vacuum-inclusive ensemble, AFTER boosting.
+Each individual test is then the usual compact physical smearing and
+multiplies its joint measure by |f-hat(p)|^2. Tonelli for the diagonal
+spectral measures gives exactly the w of (7) and (11), now with the
+ensemble W and M=m_full. The moment integrals at time zero are finite
+by (11) at every order despite the noncompact boost average. Thus (9)
+holds for this aggregate with the full physical threshold, too. For
+any unbounded subsequence on which its index satisfies
+
+       N_(n_j)^(0)(b) <= c log(n_j)+o(log(n_j)),
+       c < a sqrt(b)/pi^2,
+
+one would conclude m_full>=b-pi^4 c^2/a^2>0. Neither a common
+finite index nor a uniform bound on the number of negative directions
+is needed. No strict saving of that logarithmic coefficient has
+been proved for the actual physical ensemble.
+
+Equivalently choose 0<b_1<b_2. Either (1) or (9) proves that a
+subsequential bound N_n(b_1)<=q N_n(b_2) with 0<=q<sqrt(b_1/b_2)
+implies M>=(b_1-q^2 b_2)/(1-q^2)>0. If M<b_1, divide the two
+strictly positive leading counts to get this conclusion. If
+M>=b_1 the lower bound is automatic. This version compares two
+thresholds of the same moment matrices and cancels the smoothing
+constant. By contrast, shrinking the temporal test alone can make
+a arbitrarily small while leaving its source threshold M fixed,
+so the mere smallness of an uncalibrated logarithmic coefficient
+does not give a mass lower bound.

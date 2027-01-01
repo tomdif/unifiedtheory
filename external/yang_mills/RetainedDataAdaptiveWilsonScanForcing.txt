@@ -1,0 +1,120 @@
+Retained-data-adaptive scans and forcing of the actual Wilson heat
+19 November 2026. Exact finite-regulator extension of
+OrderedSpatialVariationsOnTheOriginalWilsonCut.txt, sections 1--3.
+The physical Yang--Mills mass gap remains open.
+
+1. The order may be selected from the retained configuration
+
+Use the true stationary Wilson cut law pi, physical transfer
+M=exp(-aH), and a deterministic spatial color C with no two links
+on a common spatial plaquette. Put Z=X_offC and
+Q_C f=f-E[f|Z]. For a permutation sigma of C, the cited note
+constructs an ordered vector field A_sigma(f), with components only
+on C, and an original-cut correction K_sigma such that
+
+ delta_pi A_sigma(f)=(I-K_sigma)Q_C f,
+ ||coth(aH/2)^(1/2)(I-K_sigma)Q_C f||^2
+                         <= K_b ||Q_C f||^2.                    (1)
+
+Here K_b=1+(4b^2+2b)B_b is allowed, with
+B_b=C(1+b)^3 exp(2b). The inverse in coth is on the centered sector.
+All these operators use the actual Perron density, not a product
+reference measure.
+
+The SAME inequality holds if sigma is any measurable function of Z.
+Require the selection to be invariant under site gauges and the
+electric center when working in the neutral physical sector. No
+derivative bound or locality condition on this selection is needed.
+
+To verify this precisely, fix Z and apply the marginal one-form
+Bochner identity only in the active product of C spheres. For the
+two-cut current fix both retained complements and use the active
+C-times-C product. The permutation is fixed on each such fiber.
+The field is triangular in its active coordinates, so all mixed
+traces cancel exactly as in the deterministic-order proof. Retained
+coordinates are parameters; their derivatives are not part of these
+conditional integration-by-parts identities. The own-link Poisson
+costs sum to K_b Var(f|Z), independent of the permutation. Integrate
+over the actual retained marginal. This also justifies measurable
+selection, without differentiating indicators of selection regions.
+First take smooth f in the active variables and then use the stated
+L2 bounds and closure. At a fixed regulator there are finitely many
+permutations and all conditional densities are positive and smooth.
+
+More generally prescribe any probabilities p_sigma(Z), summing to
+one. Realize the choice with a single independent uniform seed r,
+as sigma=Sigma(Z,r). For EACH fixed r the preceding argument gives
+(1) with the same right side. Hilbert-space Jensen in the norm
+||coth(aH/2)^(1/2) . || therefore proves (1) for
+
+ Kbar f=sum_sigma p_sigma(Z) K_sigma f,
+                 Abar=(I-Kbar)Q_C.                             (2)
+
+There is no factor for the number of possible orders or the
+complexity of their probabilities. Kbar need not be nilpotent:
+averaging triangular operators in different orders can create
+cycles. The assertion is an energy bound, not an inverse bound.
+It does not cover a choice made after inspecting a still-hidden
+color coordinate. Nor can p_sigma depend on the input being varied
+inside a claimed linear operator inequality. A selection may be
+designed using a specified source, then fixed when applying (1).
+
+2. A source-relative estimate after a positive physical time
+
+Since coth(aE/2)>=2/(aE), (1)--(2) give
+
+ <Abar f,H^(-1) Abar f> <= (a K_b/2)||Q_C f||^2.
+
+For t>0, E exp(-tE)<=1/(e t) then gives the genuine original-heat
+operator estimate
+
+ ||exp(-tH/2) Abar f||^2
+                  <= a K_b/(2 e t) ||Q_C f||^2.                 (3)
+
+The conclusion is uniform in the spatial volume, the color size,
+and all retained-data-adaptive scan distributions above. For any
+nonzero late preparation f_s=exp(-sH/2)f it is consequently relative
+to its true norm, even if that norm is arbitrarily small:
+
+ ||exp(-tH/2) Abar f_s||^2/||f_s||^2 <= a K_b/(2 e t).            (4)
+
+No lower bound on the unprepared source norm or on its late heat
+signal has been inserted. The order-selection rule may differ with
+s or t; the bound is uniform provided the rule is fixed for the
+linear operator to which it is applied.
+
+On b/log(1/a)->11/(3 pi^2), a K_b tends to zero because
+22/(3 pi^2)<1. Thus these corrected ordered divergence sources have
+vanishing positive-physical-time heat, uniformly even after late
+preparation. They are not the whole color innovation: the exact
+identity is Q_C f=Abar f+Kbar Q_C f. Equation (3) does not bound
+the second term, which still contains the true temporal predictor.
+If an output Abar f_s is subsequently divided by its own vanishing
+norm, (4) does not control that new normalized heat ratio. Such a
+renormalization needs a separate quantitative receipt.
+
+3. A bounded physical forcing rate does not amplify this sector
+
+For a fixed physical duration T, let Abar_r be any measurable family
+of the operators above with the same K_b bound, and let ||f_r||<=1.
+Consider the Bochner integral in the original physical Hilbert space
+
+             U_T=int_0^T exp(-(T-r)H/2) Abar_r f_r dr.
+
+Minkowski and (3) give the explicit bound
+
+ ||U_T|| <= sqrt(a K_b/(2e)) int_0^T (T-r)^(-1/2)dr,
+                  ||U_T||^2 <= 2 a K_b T/e.                    (5)
+
+The integrable endpoint singularity requires no omitted final time
+layer. Each f_r may itself be a separately normalized late heat
+preparation. Fixed bounded physical rates therefore do not turn
+this forcing into a nonzero infrared source on the logarithmic
+trajectory. Rates growing with the cutoff, other forcing classes,
+and the unbounded inverse of I-Kbar are not covered.
+
+This extension allows genuine retained-data adaptation and keeps
+the complete Wilson conditional laws. It supplies a quantitative
+late-state estimate, but no lower bound for the correction or for
+the full conditional innovation. The mass-gap proof still needs
+that additional interacting infrared control.

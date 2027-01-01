@@ -1,0 +1,269 @@
+A VOLUME-UNIFORM LOWER BOUND FOR THE HARD GAUSSIAN VACUUM CORRECTION
+2026-11-16. Analytical estimate and independent finite checks.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. Result
+The preceding QuantumZeroModeChamberLocalization.txt identified a
+negative quadratic correction from the nonzero-momentum Gaussian
+oscillators. Its local repair had an unspecified box-dependent
+coefficient. Here that coefficient is bounded uniformly, and the
+bound retains the entire commuting-holonomy dependence of the
+Gaussian correction, rather than just its quadratic Taylor term.
+
+For a periodic spatial box of side n>=2, N=n^3, put
+ p_mu(k)=2pi k_mu/n,
+ lambda_alpha(k)=4 sum_mu sin^2((p_mu(k)+2alpha_mu/n)/2),
+ f(lambda)=2asinh(sqrt(lambda)/2),
+ W_n(alpha)=2 sum_(k!=0)[f(lambda_alpha(k))-f(lambda_0(k))]. (1)
+The factor2 includes both charged colors with two transverse
+polarizations, each oscillator contributing f/2 to the vacuum energy.
+The nonzero-momentum set is fixed in this reduced flat-background
+chart. All constant field modes remain outside W_n.
+
+For every alpha with |alpha_mu|<=pi/2,
+
+                     W_n(alpha)>=-24|alpha|^2/n.       (2)
+
+No Taylor remainder is hidden in (2). It is a lower bound for the
+exact Gaussian oscillator sum (1) for all n and the whole stated
+cell. The sharper constant obtained below is less than22.543;24
+has a simple rational certificate.
+
+This is not a bound on the full interacting effective potential.
+In particular it is proved on the commuting flat sector. A value
+bound on that sector alone cannot control a quantum wave function
+on the full nine-dimensional noncommuting constant-mode space.
+Section6 explains exactly which quadratic coefficient does extend
+by symmetry and which physical remainder is still missing.
+
+2. Two elementary heat ingredients
+Let
+ w(t)=exp(-2t)I_0(2t),
+ T_alpha(t)=sum_k exp(-t lambda_alpha(k)),
+ F_alpha(t)=sum_(k!=0) exp(-t lambda_alpha(k)).
+The positive integral identity already derived in the preceding note is
+ f(lambda)=integral_0^infinity [1-exp(-t lambda)] w(t)dt/t. (3)
+The scalar twisted Laplacian has a closed-walk heat expansion. Pairing
+oppositely oriented loops, each winding w contributes a positive
+weight times1-cos(2w dot alpha). Therefore
+                        T_0(t)-T_alpha(t)>=0.          (4)
+This uses the FULL trace, including its k=0 term. It does not assert
+the same inequality for F_0-F_alpha, which can have either sign.
+
+The angular integral for I_0 and
+1-cos(theta)>=2theta^2/pi^2 on[0,pi] give
+ w(t)=(1/pi)integral_0^pi exp[-2t(1-cos(theta))]dtheta
+                         <=sqrt(pi)/(4sqrt(t)), t>0.  (5)
+The singular upper bound at t=0 is integrable in the use below.
+
+For each k!=0 in the specified holonomy cell,
+ lambda_alpha(k)>=lambda_0(k)/4,
+ lambda_0(k)>=16|j(k)|^2/n^2,                         (6)
+where j(k) is its centered integer representative. The first estimate
+was proved in FlatHolonomyGaugeChamberProbability.txt: a shift by at
+most half a grid spacing reduces each nonzero component's distance
+from the origin by at most a factor2, and sin(u/2)>=sin(u)/2.
+
+3. Small heat times: use positivity before subtracting the soft mode
+By (3), W_n=2 integral w(t)[F_0(t)-F_alpha(t)]dt/t.
+Split this integral at t=n^2. The exact identity
+ F_0-F_alpha=T_0-T_alpha-[1-exp(-t lambda_alpha(0))]
+and (4) imply, using1-exp(-u)<=u,
+ F_0-F_alpha>=-t lambda_alpha(0).
+Since lambda_alpha(0)<=4|alpha|^2/n^2, (5) gives
+
+ W_low>=-2lambda_alpha(0) integral_0^(n^2)w(t)dt
+                         >=-4sqrt(pi)|alpha|^2/n.     (7)
+
+Taking absolute values term by term before using the heat-trace
+positivity would lose the cancellation that makes this estimate
+uniform in n. No perturbative smallness of alpha is required in (7).
+
+4. Large heat times: keep the hard spectral floor
+For t>=n^2, symmetry under k -> -k gives grad_alpha F_0(t)=0.
+For a unit direction v, differentiating a single eigenvalue gives
+ |partial_v lambda_alpha|<=4sqrt(lambda_alpha)/n,
+ |partial_v^2 lambda_alpha|<=8/n^2.
+Consequently
+ |partial_v^2 exp(-t lambda_alpha)|
+ <=[(16t^2/n^2)lambda_alpha+8t/n^2] exp(-t lambda_alpha)
+ <=C0(t/n^2)exp(-t lambda_alpha/2),
+ C0=8+32/e<20.                                      (8)
+The last inequality is u exp(-u/2)<=2/e for u>=0.
+Using (6) along the whole segment from0 to alpha yields
+ ||Hess_alpha F_alpha(t)||
+ <=C0(t/n^2)sum_(k!=0)exp[-t lambda_0(k)/8].           (9)
+Taylor's integral identity, with its first derivative zero at0, now
+gives a finite-difference estimate with an explicit remainder bound:
+ |F_alpha(t)-F_0(t)|
+ <=(C0/2)|alpha|^2(t/n^2)sum_(k!=0)exp[-t lambda_0(k)/8]. (10)
+This is applied to the entire heat trace at each t, not as an
+uncontrolled Taylor approximation to W_n.
+
+Equations (5), (6), and t=n^2 s imply
+ |W_high|
+ <=(C0|alpha|^2/n^2)integral_(n^2)^infinity
+                   w(t)sum_(k!=0)exp[-t lambda_0(k)/8]dt
+ <=(C0 sqrt(pi)|alpha|^2/(4n))
+                   sum_(j!=0)integral_1^infinity s^(-1/2)exp(-2s|j|^2)ds
+ <=(C0 sqrt(pi)|alpha|^2/(4n))
+                   sum_(j!=0)exp(-2|j|^2)/(2|j|^2).   (11)
+The infinite integer sum overcounts the finite centered momentum set.
+
+The shell max_mu|j_mu|=r contains at most26r^2 points. Thus
+ sum_(j!=0)exp(-2|j|^2)/(2|j|^2)
+ <=13 sum_(r>=1)exp(-2r^2)
+ <=13 exp(-2)/(1-exp(-6)).                            (12)
+The last inequality uses (r+1)^2-r^2>=3 for r>=1.
+Combining (7), (11), and (12),
+ W_n(alpha)>=-C_* |alpha|^2/n,
+ C_*=4sqrt(pi)+[13sqrt(pi)/4](8+32/e)exp(-2)/(1-exp(-6)). (13)
+
+5. Certifying the rounded constant and the quadratic limit
+The elementary bounds e>8/3, e^2>7, e^6>343, and sqrt(pi)<9/5 give
+ C_*<36/5+9*(637/342)=23.96315789...<24.               (14)
+For example e>8/3 follows already from its first five series terms;
+sqrt(pi)<9/5 follows from pi<22/7<81/25. This proves (2) without
+depending on the numerical value of an integral or a fitted large-n
+asymptotic. Direct evaluation gives C_* about22.5423918832.
+
+For each fixed n the hard sum is smooth at alpha=0, with W_n(0)=0
+and gradient0. Cubic lattice symmetry makes its Hessian h_n I_3.
+Taking the second-order limit of (2) proves
+                             h_n>=-48/n.              (15)
+This includes the previously computed negative n=3 coefficient.
+No upper bound on h_n or full noncommuting effective Hamiltonian is
+inferred from (15). In particular the finite scan n h_n near-2.41
+is not used to replace48 by a sharper unproved constant.
+
+6. What this repairs in the constant-mode quantum comparison
+The preceding reference Hamiltonian is
+ H_1=-Delta_z/2+2sum_(i<j)|z_i cross z_j|^2,
+ H_1>=2|z|.
+Soft scaling is y=beta^(-1/3)z/n, with energy unit
+epsilon=beta^(-1/3)/n. Along the commuting sector alpha=ny,
+the full correction (2) satisfies
+               W_n(alpha)/epsilon>=-24beta^(-1/3)|z|^2. (16)
+Equation (16) is a pointwise statement on commuting configurations;
+it cannot by itself be inserted in a form inequality on L2(R9).
+
+There is a precise statement about the QUADRATIC coefficient on R9.
+Any C2 extension of this hard energy near the origin which is invariant
+under global color rotations, spatial axis reflections and axis
+permutations has quadratic term
+                      (h_n/2)sum_i |alpha_i|^2.        (17)
+Indeed color rotations force the color Hessian to be delta_ab;
+axis reflections remove cross-direction terms; permutations equate
+the three remaining coefficients. Restriction to a common Cartan
+axis fixes that coefficient to the one in (15). This determines only
+the quadratic jet, not the extension or its higher terms.
+
+For this quadratic correction, (15) implies the uniform local form
+comparison, on test functions supported in |z|<=rho beta^(1/3),
+ H_1+(n h_n/2)beta^(-1/3)|z|^2
+ >=H_1-24beta^(-1/3)|z|^2
+ >=(1-12rho)H_1.                                    (18)
+Thus rho<=1/24 retains at least half the reference coercivity,
+independently of n and beta. This supplies the formerly unspecified
+box-uniform coefficient for that particular local quadratic term.
+
+The full interacting potential need not be determined by its values
+on commuting triples. Terms involving commutators vanish on that
+sector and can change the noncommuting dynamics. Effective kinetic
+and measure terms are additional operators, not scalar instances of
+(2). Equations (16)--(18) do not control those missing contributions,
+nor give a global statement by extending a negative polynomial
+outside the specified chart.
+
+7. Energy control does not imply a uniform vacuum-norm comparison
+There is a second issue in replacing the physical vacuum by a fixed
+product reference. It can already be demonstrated in a deliberately
+simpler, fully specified frequency-only oscillator model. For each
+k!=0 take four real oscillator coordinates on FIXED labels, with
+Gaussian width
+ omega_alpha(k)=sqrt(lambda_alpha(k)+lambda_alpha(k)^2/4).
+The ground state is the product of their normalized one-dimensional
+Gaussians. This is an auxiliary comparison on a fixed oscillator
+space, not a claimed global identification of the different physical
+background-transverse gauge slices. Changes in polarization frames,
+quotient metrics and the actual Wilson vacuum are not assessed by it.
+
+For one normalized Gaussian the exact overlap is
+ <phi_omega,phi_omega'>=[cosh((log omega'-log omega)/2)]^(-1/2).
+Therefore the squared product overlap is
+ F_n(alpha)^2=exp[-4 sum_(k!=0)log cosh(delta_k(alpha)/2)],
+ delta_k=log(omega_alpha(k)/omega_0(k)).               (19)
+For n>=8 and alpha=(a,0,0), 0<a<=1/4, this obeys the analytical bound
+
+                    F_n(a)^2<=exp[-(49/73728)n a^2].  (20)
+
+To prove it, keep momenta with p_1 in[pi/4,3pi/4]. There are at least
+N/8 such labels. Throughout the shift 0<=a<=1/4, sin(p_1+2a/n)>=1/2,
+1/2<lambda_alpha<=12, and
+ partial_a log omega_alpha
+ =[4sin(p_1+2a/n)/n]*(lambda_alpha+2)/[lambda_alpha(lambda_alpha+4)]
+ lies between7/(48n) and8/n. Consequently
+ 7a/(48n)<=delta_k<=8a/n<=1/4
+on the chosen labels. For |u|<=1, log cosh(u)>=u^2/4: concavity of
+tanh on[0,1] and tanh(1)>1/2 give tanh(u)>=u/2, then integrate.
+Substitution into (19) gives
+ -log F_n(a)^2>=sum_selected delta_k^2/4
+                              >=49 n a^2/73728,
+which proves (20).
+
+The infinitesimal frequency metric is also explicit:
+ g_n=(1/2)sum_(k!=0)[partial_a log omega_alpha(k)|_(a=0)]^2
+ =(8/n^2)sum_(k!=0)sin^2(p_1)
+             [(lambda_0+2)/(lambda_0(lambda_0+4))]^2
+                              >=49 n/18432.           (21)
+For (21), use the same selected momenta with sin(p_1)>=1/sqrt(2).
+The frequency metric is extensive in n even while the vacuum ENERGY
+correction in (2) is bounded below on the scale a^2/n.
+
+In particular, choosing a=b beta^(-1/3) with fixed b>0 gives
+F_n^2<=exp[-(49b^2/73728)n beta^(-2/3)], once a<=1/4.
+If n beta^(-2/3) tends to infinity, this fixed-label vacuum overlap
+tends to zero. Thus uniform norm closeness to the identity-background
+product state cannot be justified merely by small holonomy and a
+small vacuum-energy correction, even in this frequency model.
+
+This is not a theorem that the actual Wilson vacuum has zero overlap
+with a proposed dressed state. A background-dependent choice of hard
+vacuum, followed by estimates on its derivatives and physical
+couplings, is a different comparison and is not excluded. The prior
+uniform holonomy chamber estimate was already conditional on such
+backgrounds; the remaining task is to control their actual joint law.
+
+8. What must still be proved for the physical gap
+The oscillator estimate supplies a useful uniform ingredient, but
+the physical transfer operator includes all fields and its vacuum must
+be subtracted before an excitation estimate is inferred. Eliminating
+excited hard states also generates off-diagonal/resolvent terms. A
+positive or controlled projected scalar energy is insufficient without
+those terms. The changing gauge slices, constant-mode law, noncommuting
+effective potential, kinetic metric, and sector boundary conditions
+remain part of the same physical comparison obligation.
+
+No estimate here discharges the finite margin across the interacting
+RG regime. No uniform physical transfer contraction or positive
+continuum mass has been proved. Conversely, neither the fixed-label
+fidelity decay nor the earlier failure of a global quadratic Taylor
+model is an unsurpassable obstruction to the physical problem.
+
+9. Verification
+ python3 scripts/probe_yang_mills_uniform_hard_vacuum.py
+The checks compare the exact oscillator sums with the bound through
+n=64, separately integrate the low- and high-heat-time contributions,
+and verify the derivative conventions against the heat Hessian.
+The split integrals are independent of the spectral formula for f.
+The fidelity formula is checked against independent one-dimensional
+Gaussian integrals; finite scans check its explicit lower exponent
+and the frequency metric. The all-size constants and inequalities
+are proved above, not inferred from the scans.
+
+There are56 finite energy cases,12 heat-integral decompositions,
+27 heat-Hessian cases,12 product-frequency fidelity cases, and3
+independent scalar overlap integrals. These are implementation checks,
+not numerical proofs of physical mass generation or interval-certified
+rare-event probabilities. No existing physical model or prior proof
+source is modified by introducing this diagnostic.

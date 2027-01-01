@@ -1,0 +1,566 @@
+Two flat magnetic Wilson vacua and their temporal transfer spectrum
+20 November 2026
+
+1. The center-resolved spectrum at fixed spatial regulator
+
+On an N^3 SU(2) Wilson lattice put a fixed central magnetic twist
+through the 12 plane, denoted m=(0,0,1). Use probability Haar,
+price 1-Re U_p (half trace) and coupling b. Let K_m be the positive
+spatially twisted transfer, with the unit-peak unnormalized temporal
+weight; e and g range over the three electric center bits, with
+P_e=2^(-3) sum_g (-1)^(e.g) U_g. The following is a fixed-N,
+b->infinity spectral limit of the actual K_m. All spatial sizes
+are >=4. It includes the two nearly degenerate lowest states.
+
+Label three colors i,j,k by their spatial antiperiodic directions
+y_i=(0,1,0), y_j=(1,0,0), y_k=(1,1,0); let A_y be the N^3 lattice
+momenta (2pi/N)(l+y/2) modulo 2pi. Define
+
+  gamma(p)=2 asinh(sqrt(sum_d sin^2(p_d/2))),
+  L_m=[(2/pi)^(3/2) b^(-9/2)]^(N^3)
+          exp[-sum_c sum_(p in A_(y_c)) gamma(p)].
+
+For EVERY fixed eigenvalue index, the descending positive eigenvalues
+of P_e K_m/L_m on its sector converge with multiplicities to the
+following oscillator weights. Take two occupation numbers per color
+and momentum p in A_(y_c). Give an occupation unit of color i, j,
+k the two-bit charge (1,0), (0,1), (1,1), respectively. Retain
+exactly those occupation arrays whose total charge modulo 2 is
+(e_1,e_2). The limiting weights are
+
+           exp[-sum_(c,p,polarization) occupancy * gamma(p)].     (1)
+
+They are the same for e_3=0 and 1. In particular, relative to the
+actual Perron energy in lattice time units,
+
+  * the neutral sector and the e=m sector both have lowest edge
+    tending to zero, and their next excitation has limiting energy
+    2 gamma_min, gamma_min=2 asinh(sin(pi/(2N)));
+  * the lowest energies in the (1,0,*) and (0,1,*) sectors tend to
+    gamma_min, and those in (1,1,*) tend to
+    2 asinh(sqrt(2) sin(pi/(2N))).
+
+The first positive level in the neutral limiting list has multiplicity
+20. In either of the two one-antiperiodic colors there are four
+lowest oscillators (two momenta, two polarizations), and two quanta
+of this same color have ten symmetric choices. The color with two
+antiperiodic directions is more expensive. These are statements
+about the indicated order of limits.
+
+Proof. At a spatial minimum the twisted based holonomies are,
+up to conjugation, H_1=i,H_2=j,H_3=+1 or -1. Indeed H_1,H_2
+anticommute, hence are orthogonal imaginary units, and their
+common centralizer is {+1,-1}. The three commuting adjoint
+transports give the spatial sign characters listed above. On a
+circle of r>=4 time steps insert g. For g_3=1 there is no flat
+history: H_0 cannot anticommute with central H_3. Compactness
+gives a positive minimum of the twisted action at fixed N,r,
+so Z_(m,g)/L_m^r tends to zero. For g_3=0 there are four flat
+gauge orbits. At each choice of H_3 sign the two H_0 lifts of the
+required adjoint rotation have signs on i,j,k respectively
+s_i=(-1)^g_1, s_j=(-1)^g_2, s_k=s_i s_j. Tree parallel transport
+on the fundamental box realizes the holonomies and gives gauge
+equivalence precisely for conjugate tuples.
+
+All three adjoint cochain complexes are acyclic (there is a
+nonzero spatial momentum in each), and the stabilizer has two
+elements. The finite-dimensional transverse Gaussian determinant
+at each orbit is given by the orbit Jacobian and three transverse
+polarizations in four Euclidean dimensions, as computed in
+ElectricTwistClockShapeAndItsThermalReversal.txt section 1.
+Explicitly, for spacetime site count V_4, group volume v=2pi^2
+and scalar Laplacians Delta_c with the specified sign conditions,
+the induced orbit volume is (v^V_4/2) product_c(det Delta_c)^(1/2).
+Probability Haar supplies v^(-4V_4), and the normal integral
+supplies (2pi/b)^(9V_4/2) product_c(det Delta_c)^(-3/2).
+Multiplying the four contributions and factoring each scalar
+determinant in time gives
+
+ Z_(m,g)/L_m^r -> 2 product_(c,p) [1-s_c exp(-r gamma(p))]^(-2).
+
+Fourier projection in g leaves precisely the r-th power sum in
+(1), since 2/8=1/4, the normalization of the two-bit charge
+projection. The trace coefficients are positive integers in that
+expansion. In particular there is no diverging prefactor that
+could hide finitely many additional low-energy states.
+
+For detail let y range over the eigenvalues of P_e K_m/L_m within
+the sector. The finite measures sum y^4 delta_y have uniformly
+bounded total mass and compact common support for all large b,
+since sup y <=(sum y^4)^(1/4). Their moments of every integer
+order converge by the preceding trace limits at r=4,5,...
+Polynomial density identifies their weak limit with sum y_*^4
+delta_(y_*) for the oscillator list. On any interval separated
+from zero with endpoints off this list divide by y^4: the count
+converges to an integer and therefore equals it for all sufficiently
+large b. This also excludes all outliers above the first level and
+proves (1). The finite-volume twisted-box setting is discussed in
+Stephenson and Teper, Glueball masses and the string tension in SU(2)
+lattice gauge theory with twisted boundary conditions (1989).
+https://doi.org/10.1016/0550-3213(89)90272-1
+
+2. Exponentially small splitting and what happens to its trial state
+
+At fixed N the true neutral Perron eigenvalue lambda_0 and the
+largest lambda_m in the e=m sector satisfy, for b large,
+
+        0 < 1-lambda_m/lambda_0 <= C_N exp(-c_N b).               (2)
+
+Use K=D C D on the physical Hilbert space after dividing out the
+common one-link normalization z_b per temporal plaquette. Now
+||C||<=1 and D=exp(-b S_sp/2) with the magnetic twist included.
+The normalized lambda_0 tends to exp[-sum_(c,p)gamma(p)]>0 by
+(1) and the Haar estimate z_b~sqrt(2/pi)b^(-3/2). The Perron
+wavefunction psi is positive, unit norm and center invariant.
+Put h=sign(Re W_3) for the direction-3 holonomy along one fixed
+straight circle. Its value at zero is immaterial for Haar integrals.
+Its center character is exactly m. Take small gauge-invariant
+neighborhoods W_+,W_- of the two compact flat orbits in which h
+is constant with the indicated sign and whose closures are disjoint.
+Off them S_sp>=delta_N>0. Thus ||1_out psi||<=exp(-b delta_N/2)/
+lambda_0 by the eigenvector equation. Between the two closures
+the minimum temporal price after arbitrary site gauges is positive:
+zero price would identify the two walls up to gauge. Compactness
+and the positive kernel give 1_(W_+) K 1_(W_-) an operator norm
+at most z_b^(-3N^3) exp(-b delta'_N) by bounding its kernel in
+Haar measure. The polynomial prefactor can be absorbed at fixed N.
+In the Rayleigh quotient of h psi the loss from lambda_0 is twice
+the integral of psi(x)K(x,y)psi(y) over opposite signs. Terms
+touching out are exponentially small by Cauchy-Schwarz and the
+remaining cross terms obey the last estimate. Simplicity of the
+strictly positive Perron eigenvalue gives the strict side of (2).
+
+The same sign has an opposite behavior on the physical mesh. At
+N=2n, an fixed positive and b comparable to log n, write P_E for
+energies <=E above the twisted Perron vacuum (time spacing a).
+For every fixed E and even N,
+
+       ||P_E h P_E|| <= C exp[2aE-cN/(1+b)].                     (3)
+
+In an actual two-step transfer with fixed endpoints, condition on
+all links except the N collinear links of W_3 at the middle wall.
+No plaquette uses two of these. Each link is a translated central
+Haar tilt with concentration <=6b even in the twisted ensemble.
+The product thus has Haar density 1+O(exp[-cN/(1+b)]), uniformly
+over that conditioning, by the SU(2) character convolution in
+WilsonWindingBridgesAndPinnedPhysicalTransfer.txt section 2.
+The sign has zero Haar mean, giving pointwise absolute domination
+of the h-marked two-step kernel by that small factor times K^2.
+Taking absolute values in bilinear forms and inverting K/lambda_0
+on P_E yields (3). It implies ||P_E(h psi)|| tends to zero. This
+specifically excludes using the exponentially accurate fixed-N
+trial from (2) as a bounded-energy trial along the physical mesh.
+It does not exclude another slow vector with the same character.
+
+3. A regulator-uniform action price for exchanging the two vacua
+
+For the trace that exchanges these vacua, use precisely the twists
+B_12=B_03=1 with the other four bits zero. The following deterministic
+bound holds on every N^4 torus, for every configuration, with S_B the
+sum of the original twisted plaquette prices, before multiplication
+by b:
+
+     S_B >= [1-pi^2/(12N^4)] (4pi^2/9).                          (4)
+
+Here 4pi^2/9 is sharp for the four based holonomies in the proof;
+sharpness for the full plaquette action is not asserted. The analogous
+bound for N^3 by r has the right side multiplied by min(r/N,N/r)
+and the Taylor correction uses min(N^2,rN) in place of N^2.
+
+At any common base vertex let H_1,...,H_4 be the four straight
+winding words (index 4 denotes time). For a coordinate plane ij put
+theta_ij=angle(z_ij [H_i,H_j]) in [0,pi]. The product of the
+conjugated signed plaquettes filling a complete fundamental rectangle
+of area A_ij=L_i L_j gives this signed commutator up to orientation.
+The triangle inequality bounds theta_ij by the sum of the individual
+angles. For a total angle >=theta_ij, decreasing the angles to sum
+theta_ij and then averaging pairs can only decrease their total cost
+sum(1-cos angle): each pair now has sum <=pi. Thus the sheet price is
+at least A_ij[1-cos(theta_ij/A_ij)]. Average over the base vertex,
+multiply by the number of parallel sheets and sum the orientations.
+With V_4 the number of spacetime sites this gives
+
+  S_B >= (1-pi^2/(12 min A_ij^2)) E_base sum_ij
+                         (V_4/A_ij^2) theta_ij^2/2.                (5)
+
+The remaining SU(2) inequality is sharp:
+
+        inf_(four unit quaternions) (1/2)sum_ij theta_ij^2
+                              = 4pi^2/9.                          (6)
+
+Relabel to make the two negative signs lie on pairs 12 and 34.
+Write v_i=Im H_i, x=|v_1 cross v_2|, y=|v_3 cross v_4| and
+z_ij=|v_i cross v_j| on the four mixed pairs (here z_ij denotes
+a magnitude). Since Re[H_i,H_j]=1-2|v_i cross v_j|^2, the left
+side for a given tuple is 2 times
+
+        acos(x)^2 + acos(y)^2 + sum_mixed asin(z_ij)^2.
+
+Take A=v_1v_1^T+v_2v_2^T and B=v_3v_3^T+v_4v_4^T. If alpha_1,alpha_2
+and beta_1,beta_2 are their decreasing nonnegative eigenvalues
+(padding zeros), then sum_mixed z_ij^2=Tr A Tr B-Tr(AB) is at least
+alpha_1 beta_2+alpha_2 beta_1 >= 2xy by trace rearrangement and
+alpha_1 alpha_2=x^2, beta_1 beta_2=y^2. The function asin(sqrt u)^2
+is increasing and convex on [0,1], by its nonnegative power series.
+Jensen gives sum_mixed asin(z_ij)^2 >=4 asin(sqrt(xy/2))^2
+=acos(1-xy)^2. Also acos(exp(-s))^2 is concave, nonnegative and
+zero at s=0: its derivative is 2 theta cot(theta), decreasing as
+theta=acos(exp(-s)) increases. It is subadditive, so the other two
+terms sum to at least acos(xy)^2, including zero endpoints by
+continuity. Finally acos(t)^2 is convex for 0<=t<=1 since
+sin(theta)-theta cos(theta)>=0. The last two squares are minimized
+at xy=1/2, giving (6). Equality is attained for an orthonormal unit
+imaginary pair (v_1,v_2), and (v_3,v_4) the same planar pair rotated
+by pi/4 with lengths 1/sqrt(2); take real parts to give unit
+quaternions. Combining (5) and (6) proves (4).
+
+One more bound is uniform for long temporal cylinders, where the
+factor min(r/N,N/r) would sacrifice (4). Along every sequence
+N->infinity and r/N->infinity,
+
+       liminf inf_U S_B(U) >= 2 sqrt(2 c_*),
+       c_* = [2/3+1/(2pi^2)]^(-1).                               (7)
+
+The right side is about 3.34. For a time slice let theta(y) be the
+angle of the third-direction winding at transverse location y and
+u_t its mean over the N^2 lines. Extend it across the negative
+temporal seam by u_(t+r)=pi-u_t for the price comparison below.
+The magnetic price S_t on that slice controls how far u_t can be
+from the two vacuum values. For one triple of based spatial
+holonomies let X=|v_1 cross v_2|^2 and w=|v_3|^2. The sum of the
+three signed commutator prices is at least (3/2)w. Indeed the
+second eigenvalue of A as above is at least 1-sqrt(1-X) since
+Tr A<=2. Half the price sum is therefore at least
+1-X+[1-sqrt(1-X)]w >= w-w^2/4 >=3w/4.
+The squared chord triangle inequality bounds any signed commutator
+price by N^2 times the oriented sheet price. Averaging all bases
+on the spatial cube gives
+
+                 mean_y sin^2 theta(y) <= (2/3) N S_t.
+
+The winding words on adjacent parallel lines differ, up to base
+transport, by a strip of N plaquettes with untwisted sign in the
+13 and 23 orientations. Put h_N=1-pi^2/(12 N^2). The angle and
+cosine averaging argument for (5) gives strip cost at least
+h_N(Delta theta)^2/(2N). These strips are disjoint in the face
+sum. The N by N periodic spatial Poincare inequality hence gives
+Var_y(theta) <= N S_t/[2 h_N N^2 sin^2(pi/N)].
+Since the second derivative of sin^2 is at least -2,
+sin^2(u_t)<=mean sin^2(theta)+Var(theta). Define
+c_N=[2/3+1/(2 h_N N^2 sin^2(pi/N))]^(-1). The temporal strips
+in the 03 orientation give, also at the signed seam by reversing
+the closing angle, the global bound
+
+   S_B >= sum_t [(c_N/N)sin^2(u_t)+(h_N N/2)(u_(t+1)-u_t)^2].
+
+All temporal strips used here are disjoint from the spatial price.
+For a bounded-action sequence some slice has sin^2(u_t)<=N S_B/
+(c_N r); start the antiperiodically extended sum at this slice.
+The sum of the squared increments is <=2 S_B/(h_N N).
+By arithmetic-geometric mean the right side is at least
+sqrt(2 c_N h_N) sum_t sin(u_t)|Delta u_t|. Taylor's theorem for
+cosine bounds this sum below by 2|cos(u_start)|-(1/2)sum(Delta u)^2,
+using u_end=pi-u_start on an interval of length r. This proves (7).
+Unbounded actions need no estimate in the liminf argument.
+
+These estimates apply to the unmodified local Wilson action in the
+specified center-twisted partition. Turning (4) or (7) into a
+relative thermal trace requires controlling the entropy of the
+paths in the twisted and untwisted measures. A lower bound on
+total action gives an upper bound on the *unnormalized* integrand;
+dividing by the Wilson partition at the same large volume can
+lose that entire bound. In particular the constants in (4),(7)
+are not physical excitation energies.
+
+4. A growing torus where the oscillator trace is the true Wilson trace
+
+The fixed-geometry computation in section 1 has a joint range. For
+L=max(N,r)<=b^(1/1000), g_3=0, and N,r>=4, the Gaussian formula for
+Z_(m,g) in section 1 has uniform relative error O(b^(-1/4)). For
+g_3=1, r/N bounded above and below or of order log b, its contribution
+divided by L_m^r tends to zero faster than every power of b. For any
+fixed tau>0, at r/N->tau and N->infinity in this range it follows that
+
+    Tr(P_e K_m^r)/L_m^r = F_e(r,N)+o(1),                           (8)
+
+where F_e is the sum of the rth powers in (1). Moreover if
+N log b=o(b^(1/1000)), the actual Perron value satisfies
+(lambda_0/L_m)^r -> 1 for every such r/N->tau. Thus (8) holds
+with the true vacuum normalization. In the limit F_e is the same
+charge-restricted oscillator trace with r gamma(p) replaced by
+2pi tau |l+y_c/2| on the infinite shifted momentum grids. Uniform
+exponential summability follows from gamma(p)>=c|p| on the
+principal cube; every shifted grid is separated from zero.
+
+Here are the quantitative details of the Gaussian approximation.
+Use seam representatives with sign flips only at the simultaneous
+wraps of the indicated coordinates. Gauge fix the ordered-coordinate
+tree rooted at the origin, so all remaining edges have independent
+probability Haar before inserting the action. The four winding
+words H_mu based at the root are now exactly four distinct wrap
+links there on their respective axes. A nonwrapping link differs
+from identity in chord by at most C L^2 eps if every signed
+plaquette is within eps of 1. This follows by commuting steps of
+the ordered root paths, with each coordinate rectangle filled by
+at most C L^2 plaquettes. For a wrapping link, first move the
+coordinate circle to its axis through at most C L^2 adjacent face
+insertions. Equivalently work in the opened fundamental rectangle
+and compare the two paths at the wrap face; the base transition is
+H_mu. The strips connecting the parallel windings need not wrap
+in a transverse direction, so no second wrap enters their signs.
+Other pieces of the tree path only conjugate by paths differing
+from the chosen transport by O(L^2 eps). This gives distance at
+most C L^2 eps to the corresponding uniform seam H_mu. In particular
+the full coordinate sheets give
+|H_mu H_nu-z_(mu,nu)H_nu H_mu|<=C L^2 eps.
+
+In a common root frame fix H_1=x+i sqrt(1-x^2) and
+H_2=y+sqrt(1-y^2)[t i+sqrt(1-t^2)j]. Their joint Haar integration
+after the common conjugation of the other chord links has density
+const sqrt(1-x^2)sqrt(1-y^2) dx dy dt. Exceptional parallel axes
+are Haar null. If L^2 eps is small the approximate anticommutation
+forces |x|+|y|+|t|<=C L^2 eps. To see this, compactness first
+puts the vectors near orthonormal by the exact zero classification;
+the imaginary part x Im H_2+y Im H_1 of the anticommutator then
+controls x,y, and its real part controls their dot product.
+For H_3,H_0 the two approximate sign relations with i and j are
+linear equations on their four quaternion components. The exact
+joint sign space for either is one coordinate line, so their
+distance to the appropriate signed unit basis quaternion is
+<=C L^2 eps. This leaves the four discrete reference seam fields.
+All non-tree coordinates in the resulting chart lie within
+C L^2 eps of the appropriate reference. At zero the normal
+quadratic form ||dX||^2 in this root frame is positive definite.
+Indeed the same deterministic estimate, linearized along a ray
+at the chosen reference, gives ||X||_infty<=C L^2 ||dX||_infty.
+Here X includes x,y,t and Lie logarithms of remaining chords
+relative to their reference values; d is the signed face derivative.
+
+Take eps proportional to b^(-9/20). The part with some face
+price >b^(-9/10) has original unnormalized integral at most
+exp(-b^(1/10)). A ball of radius b^(-1/2) in every free coordinate
+about a flat point gives at least exp(-C L^4 log b) to both the
+true integral and its Gaussian counterpart. This makes the
+discarded mass negligible even relatively. Inside the above chart
+write rho=C L^2 b^(-9/20). Each price is its quadratic Taylor
+term plus O(rho^3): it is a product of just four links with
+uniformly smooth left coordinates, including the two fixed-axis
+coordinates. The log Jacobian differs from its reference by
+O(L^4 rho^2) using the exact root density and the Haar exponential
+Jacobian. Hence the entire log-density error is at most
+C L^4 b rho^3 + C L^4 rho^2 = O(b^(-1/4)).
+For a lower comparison the Gaussian can be restricted to
+||dX||_infty<=c b^(-9/20). Under its normalized law dX has
+covariance b^(-1) times an orthogonal projection. A union bound
+therefore loses <=C L^4 exp(-c' b^(1/10)), uniformly. The linear
+inverse estimate places this set inside the same regular chart.
+For the upper comparison extend each resulting Gaussian integral
+to the entire tangent space. Its coefficient is exactly the one
+computed by the orbit formula of section 1 at that fixed N,r,
+by uniqueness of the leading finite-dimensional Laplace coefficient.
+These estimates give the claimed uniform relative error.
+
+If g_3=1 the approximate four sign equations have no common zero
+on SU(2)^4 even when g_1,g_2 are nonzero. Compactness, applied to
+the finitely many sign choices, gives a uniform positive lower
+bound for the sum of their squared angles. Equation (5) then gives
+S_B>=c min(N/r,r/N), which suffices against L^4 log b in this
+range. At r of order N or larger the products in the compatible
+sectors divided by L_m^r are bounded. Thus Fourier projection
+preserves an o(1) absolute error, as required in (8).
+Finally take integer R of order N log b in (8)'s finite comparison,
+and also 2R. For these two clocks the neutral oscillator sum is
+1+o(1), by the same momentum exponential summability. If M_r
+denotes the true neutral trace divided by L_m^r, then
+M_(2R)/M_R <= (lambda_0/L_m)^R <= M_R.
+Both outer quantities tend to one. Raising to r/R gives the last
+Perron assertion. The physical sizes of all these twisted boxes
+vanish when a decreases exponentially in b. The growing-box
+calculation supplies no exchange of those limits with r of order 1/a.
+
+5. A true tunneling estimate with an explicit rate on expanding spatial boxes
+
+In the same magnetic twist, take N,b->infinity with N^4 log b=o(b).
+The two largest eigenvalues in the respective e=0 and e=m sectors
+of the genuine Wilson transfer then satisfy
+
+    limsup (1/b) log(1-lambda_m/lambda_0) <= -2 sqrt(2 c_*).        (9)
+
+The constant is the action bound in (7). Here it bounds a
+vacuum-normalized transfer quantity. There is no temporal twist
+in the stationary path law used for (9).
+
+Use the collective sign h_col=sign(u-pi/2) of the mean over the N^2
+third-direction winding angles. It is odd under the third center
+shift and invariant under the first two. The zero set has Haar
+measure zero (disjoint line windings are independent Haar before
+Wilson weighting). Take r/N->infinity sufficiently slowly that
+r N^3 log b=o(b). In a 2r+3 step path whose two middle signs differ,
+the unweighted action is at least 2 sqrt(2c_*)-o(1), uniformly over
+ALL endpoints. Indeed on every bounded-action sequence, in each
+of the two disjoint halves there is an interior slice with
+sin^2 u<=C N/r by the spatial bound of section 3. The middle
+increment is O(N^(-1/2)) by the kinetic bound, so both middle
+angles approach pi/2. Apply the arithmetic-geometric mean and
+cosine telescope of (7) separately from the selected left slice
+to the left middle one, and from the right middle one to the
+selected right slice. Each pays at least sqrt(2c_N h_N)(1-o(1)),
+regardless of which vacuum each far slice approaches. All spatial
+prices used are on interior slices and all used strips are
+disjoint in time. Large total actions already satisfy the bound.
+
+Use the transfer with probability-normalized kinetic factors. Its
+Perron eigenvalue obeys lambda_0>=exp(-C N^3), uniformly for b>=1.
+For example, in the unprojected transfer take the normalized
+indicator of individual link balls of radius b^(-1/2) about any
+flat twisted wall. Its magnetic factor on the product of balls is
+at least exp(-C N^3) by telescoping. For each link starting in its
+ball the normalized convolution puts mass >=c>0 in that ball,
+by its volume and the density bound from below at angles <=2/sqrt b.
+The product and the Rayleigh quotient give the assertion. The
+unrestricted positive transfer commutes with site gauges and has
+the same simple Perron vector as its gauge-invariant restriction.
+
+In a stationary path with endpoint factors psi, the probability
+of opposite middle signs is bounded by the maximal unnormalized
+Boltzmann factor on that event, times z_b^(-3N^3(2r+3)) and
+lambda_0^(-(2r+3)). The remaining integral of the endpoint factors
+is at most one by probability Haar and ||psi||_2=1; all intervening
+gauge variables also have unit Haar mass. The logarithm of this
+normalization cost is O(r N^3 log b)=o(b). Combining with the
+preceding action estimate proves
+Pr_stationary(h_col,0 != h_col,1)<=exp[-(2sqrt(2c_*)-o(1)) b].
+The Rayleigh quotient in h_col psi is lambda_0 times one minus
+twice this flip probability. This proves (9).
+
+For instance if log(1/a)/b->3pi^2/11 as in the coefficient convention
+of VacuumSubtractedWilsonPressureAndInfraredStateCounting.txt,
+then 2sqrt(2c_*)>3pi^2/11 and the energy -log(lambda_m/lambda_0)/a
+actually tends to zero on this family of shrinking physical boxes.
+This is the energy above the magnetically twisted vacuum. The
+comparison to the original untwisted vacuum is a separate energy.
+On the matched physical geometry N comparable to 1/a the same
+variational vector loses its bounded-energy overlap: select a
+checkerboard of private third-direction links, N/2 on each of all
+N^2 lines at the middle tick. No two enter the same plaquette.
+Conditional on all other links every line has relative Haar-density
+error O(exp[-cN/(1+b)]), and these lines are conditionally
+independent. The collective sign has zero product-Haar mean by
+the simultaneous center flip. The proof of (3) therefore gives
+||P_E h_col P_E||<=C exp(2aE) N^2 exp[-cN/(1+b)] on even matched
+boxes. This directly detects the limit in which (9)'s mechanism
+ceases to furnish a low-energy state.
+
+6. Resolving the doublet relative to the ordinary untwisted vacuum
+
+For an explicit growing subrange the absolute reference energy of
+the doublet can also be located. Denote the leading eigenvalue of
+the untwisted transfer by lambda_un and the leading one with magnetic
+twist B_12 by lambda_tw. Use identical kinetic normalization. For
+N->infinity, N<=b^(1/100000),
+
+ N log(lambda_un/lambda_tw) -> kappa_(100)+kappa_(110)/2 >0,       (10)
+ kappa_y = (2/pi^2) sum_(l in Z^3, l!=0)
+                               [1-(-1)^(y.l)]/|l|^4 .
+
+The constant is approximately 5.1041. The e=m partner has the
+same limit by (9). Hence its energy above the original untwisted
+Perron value grows like 5.1041/(aN) on this shrinking-box sequence,
+while its energy above its own twisted vacuum tends to zero in
+the coupling convention specified after (9). Neither behavior
+is a positive physical-size continuum spectral estimate.
+
+Here is the uniform control of the untwisted Perron root used
+in (10). Work with normalized one-link kinetic convolution and
+put R=floor(b^(1/1000)). On the WHOLE torus, with no spatial cuts,
+
+   |log lambda_un + 3 sum_(p in A_0) gamma(p)|
+                    <= C [N^3 log(2+R)+1]/R = o(1/N).             (11)
+
+Use the R-step row and the raw product Gaussian trial of
+OpenWilsonSlabPerronEdgeAndTemporalAnisotropy.txt sections 1,5,6.
+The additional difficulty for the upper bound on the whole torus
+is a possible noncentral almost-commuting triple. At an initial
+wall maximizing the row one has b S_sp<=C R^2 N^3, by the magnetic
+half-weight and the lower bound exp(-C R^2 N^3) for the identity
+row. The latter follows by keeping every normalized increment
+within 1/(R sqrt b) of the identity. Let epsilon be the maximum
+spatial plaquette chord, so epsilon<=C R N^(3/2)/sqrt b.
+In the ordered tree gauge used in section 4 the nonwrapping links
+are within C N^2 epsilon of one, the wrapping ones within that
+distance of their root holonomies, and all three holonomy
+commutator chords are <=C N^2 epsilon=delta. The imaginary parts
+v_i of the holonomies obey |v_i cross v_j|<=delta/2. If all have
+length <=sqrt(delta) the holonomies lie this close up to a factor
+two to central elements. Otherwise use an axis of maximal length;
+every v_i is within sqrt(delta) of its span. Orthogonally project
+each full quaternion to the plane of this axis and 1, and normalize.
+This changes it by at most C sqrt(delta) and gives a commuting
+triple. Thus in this single gauge the wall is within
+C R^(1/2) N^(7/4) b^(-1/4) in maximum link chord of a flat
+seam reference y.
+
+For completeness truncate each scaled increment w=sqrt(b) log g
+at Y=b^(1/128). The true and Gaussian tails are <=C R N^3 exp(-cY^2),
+negligible relative to exp(-C R^2 N^3) in the stated range.
+For every face and tick its evolving rescaled imaginary color
+equals sqrt(b) Im x_p + [d_1(y) sum_(j<=t) w_j]_p with error
+<=C[(RY)^2/sqrt b+RY sqrt(delta)]. This follows from expanding
+the ordered product, then replacing its linear coefficients at x
+by those at y. On the truncation the affine color norm is <=
+C(R N^(3/2)+RY). All plaquettes stay in the positive-real chart.
+Passing to the price costs its color norm to the fourth power
+divided by b beyond the quadratic term. With the specified R,N,Y,
+the affine color norm is O(b^(.009)), the color error is
+O(b^(-.240)), and there are O(RN^3)=O(b^(.0011)) terms. The
+sums of exponent and Haar density errors are O(b^(-1/5)).
+Completing the shifted Gaussian square raises the row when the
+shift is removed. At y the Fourier twist determinant inequality
+of the cited row proof bounds the result by the identity row.
+The Schur test and log cosh(R gamma)>=R gamma-log 2 give the
+upper half of (11).
+
+For the lower half use the normalized product wavefunction
+proportional to exp[-(b/2)sum_e(1-Re U_e)] on the unrestricted
+link Hilbert space. Its R-step Rayleigh bound applies to the
+common Perron root. As in the cited section 6, the initial
+rescaled link logs now have limiting covariance 2I and the final
+Gaussian boundary factor is exp(-||X_R||^2/4). Truncating the
+initial variables also at Y gives the same full-volume error:
+the exact initial normalizer has log error O(N^3/b), and the
+terminal Taylor error is O(N^3[(RY)^3/sqrt b+(RY)^4/b]).
+Restricting all initial variables and steps to scaled radius 1/R
+again lower-bounds the integral by exp(-C R^2 N^3), allowing
+relative use of the tail bound. The scalar Gaussian overlap for
+curvature eigenvalue w has logarithm at least
+-R gamma_w/2-C log(2+R), gamma_w=arcosh(1+w/2), including at w=0.
+Summing over the 9N^3 edge colors gives (11).
+
+Section 4 applied at R'=ceil(N log b) and 2R' gives, for the
+normalized magnetic transfer, log lambda_tw =
+-sum_(c,p in A_(y_c)) gamma(p)+o(1/N); the difference between the
+asymptotic one-link normalization and z_b costs O(N^3/b).
+Subtract (11) and use the spatial sum formula of
+ElectricTwistClockShapeAndItsThermalReversal.txt section 2:
+2N[sum_(A_y) gamma-sum_(A_0) gamma]->kappa_y.
+There are two single-antiperiodic colors and one double-antiperiodic
+color, giving (10). The winding series has nonnegative terms and
+includes strictly positive terms.
+
+On N log b=o(b^(1/1000)), section 4 also gives an actual spectral
+gap above the doublet WITHIN its separate electric sectors. Apply
+the moment/counting argument of section 1 to (K_m/lambda_tw)^N
+on each P_e sector. All positive integer moments converge by (8)
+at r=kN for every fixed k. After weighting the counting measures
+by the eigenvalue they are finite measures on [0,1]; weak limits
+and then interval counts away from zero are fixed by those moments.
+The limiting oscillator energies in units of N ticks have
+frequencies 2pi|l+y_c/2|. In the neutral sector exactly one state
+lies near zero energy and the next 20 approach 2pi. In the e=m
+sector the same multiplicities occur. In particular the second
+eigenvalue within either sector has -N log(lambda/lambda_tw)->2pi.
+On the smaller range of (10), the same 20-state levels lie at
+scaled energy 2pi+kappa_(100)+kappa_(110)/2 above the original
+untwisted vacuum. This resolves the isolated doublet and the
+first oscillator excitations with both energy references. All
+these spatial lengths still satisfy aN->0.

@@ -1,0 +1,193 @@
+Three adjoint cuts and the exact neutral Wilson heat quotient
+19 November 2026
+
+1. Finite-regulator statement
+
+Use the strictly positive finite-volume homogeneous SU(2) Wilson
+transfer at any b>0 on a spatial periodic cubic graph with each side
+>=3, so there are no loops or duplicate unoriented edges in the graph.
+Normalize the Haar Perron vector h to unit norm, set pi=h^2 dHaar, and
+write P=exp(-aH) in its stationary coordinates. Work in the sector
+invariant under spatial vertex gauge and flat spatial center twists.
+Let A denote the following observation on a slab lasting two ticks:
+
+  the adjoints of all spatial links on its three cuts and of all
+  temporal transporters between them, modulo spacetime vertex gauge.
+
+In temporal gauge this is the triple of spatial adjoint arrays in a
+COMMON spatial frame, modulo simultaneous site gauges. Let R take
+a square-integrable reading of A to its conditional expectation at
+the full starting spatial cut X_0, in the true stationary path. Then
+
+   ran R = the entire neutral cut Hilbert space; and
+   ||E[g(X_0)|A]||_2 >= c_(b,V) ||g||_pi   for every neutral g,       (1)
+
+with c_(b,V)>0 for the fixed regulator. No amplitude bound is imposed
+on g. The lower frame constant is not claimed uniform. Section 5
+eliminates it from a variational formula by normalizing with an
+observable reflected correlation in the original adjoint process.
+
+2. The finite sign fibers in temporal gauge
+
+Index the m positive spatial links by e=(v,w). On the full spatial
+Haar space the temporal-gauge kernel has the form
+
+    K(x,y)=w(x) C(x,y) w(y),
+    w(x)=exp[-b S_sp(x)/2],
+    C(x,y)=const exp[b sum_e Re(x_e y_e^(-1))].
+
+It commutes with spatial gauge transformations, and the positive
+Perron vector h is gauge invariant. Its restriction is the physical
+Wilson transfer. Fixing temporal gauge on an open slab is a change
+of Haar variables; observing the temporal adjoints identifies how
+to bring the three cuts to a common frame. In these coordinates the
+stationary three-cut density relative to product Haar, up to a
+positive constant, is
+
+       h(x)w(x) C(x,y) w(y)^2 C(y,z) w(z)h(z).                        (2)
+
+It is continuous and strictly positive at this cutoff. Initially
+consider the whole triple of adjoint arrays before quotient by the
+simultaneous gauges. The posterior mean of gauge-invariant g is
+automatically invariant under those gauges, so passing to the stated
+observation produces the same conditional mean.
+
+Given lifts x,y,z of the adjoint data let eta,xi,tau be independent
+sign indices before the weight (2). Here signs range over the finite
+group L={+1,-1}^m and act on links. Set
+
+  G(eta)=g(eta x) h(eta x) w(eta x),   B_z(tau)=w(tau z)h(tau z),
+  D_y(xi)=w(xi y)^2.
+
+The posterior numerator for g is the sum of
+G(eta) D_y(xi) B_z(tau) times the two kinetic exponentials, with
+sign products rho_1=eta xi and rho_2=xi tau. Its denominator is the
+same sum for g=1 and is strictly positive. Flat center sign changes
+preserve h by uniqueness and gauge covariance of the kinetic kernel
+under a simultaneous change of both cuts. Thus G at fixed x is
+constant on cosets of Z=ker(d_sp:L->plaquette signs), for every
+neutral g: an element of Z is a vertex center gauge times a flat
+winding twist. The root orthogonal to the vacuum is not needed here.
+
+3. Independence upon changing relative spatial gauges
+
+For any fixed link lifts x,y and g_v in SU(2) define
+
+     L_rho(g)=sum_(e=(v,w)) rho_e Re(x_e g_w y_e^(-1) g_v^(-1)).
+
+For b>0 the 2^m functions exp(b L_rho(g)) of the site matrices g_v
+are linearly independent over the complex numbers. Here Re of a
+unit quaternion is equivalently one half of the SU(2) matrix trace.
+Extend this trace expression holomorphically to SL(2,C) at each site.
+A linear dependency zero on the compact real form vanishes on the
+complex group. For instance in exponential coordinates about identity
+the real Lie algebra is a real form of its complexification; the
+holomorphic power series vanishes there coefficient by coefficient,
+and analytic continuation applies on the connected complex group.
+
+To prove independence, restrict to a complex polynomial curve
+
+        g_v(t)=U_v (I+t lambda_v N) V_v,    N=[[0,1],[0,0]],
+
+where U_v,V_v are independent SL(2,C) matrices. The inverse has
+I-t lambda_v N in reversed order between the inverse factors. The
+contribution of edge e to the t^2 coefficient is therefore
+c_e lambda_v lambda_w. For each edge c_e is not identically zero
+in the free matrices: writing N as an outer product of two coordinate
+vectors, its trace expression is a nonzero constant times
+(V_w y_e^(-1) V_v^(-1))_(2,1) (U_v^(-1) x_e U_w)_(2,1).
+The two ends are distinct, so the two entries may each be chosen
+nonzero. A common choice with every c_e nonzero exists by avoidance
+of finitely many proper zero sets on the connected complex group.
+The monomials lambda_v lambda_w are distinct for distinct unoriented
+edges. Generically in the lambdas the quadratic coefficients for
+all rho are therefore pairwise distinct. Choose a ray for t whose
+rotated leading coefficients have distinct real parts. The term with
+largest real part then dominates any combination with nonzero
+coefficient as |t| tends to infinity. This proves independence.
+
+Fix x and arbitrary y,z. The changes y -> u dot y, z -> (u v) dot z
+of spatial frames, with (u dot y)_e=u_tail y_e u_head^(-1), change
+the two signed kinetic factors to functions of u and v independently.
+All spatial w,h factors on their cuts are invariant. In fact
+invariance of C under simultaneous gauge change removes u entirely
+from the second interval. Products of the two independent finite
+families of exponentials are again independent. The observation
+at different relative frames is generally different even when the
+three cuts separately have the same spatial gauge orbits. This is
+why the temporal transporters were retained.
+
+4. Inverting the observation on the neutral sector
+
+Suppose R* g=E[g(X_0)|A] vanishes. For almost every fixed x its
+numerator from section 2 is zero for almost every y,z. For that x
+the sign fiber of g is just a finite vector of complex constants,
+and the numerator is continuous in y,z. It follows that it is zero
+for ALL y,z and for their relative gauge changes. Section 3 then
+forces, individually for all rho_1,rho_2 in L,
+
+     sum_eta G(eta) D_y(eta rho_1) B_z(eta rho_1 rho_2)=0 .
+
+Sum over rho_2 to eliminate the last factor, whose sign sum is
+strictly positive. Specialize y to the identity links. Up to a
+positive scalar the remaining D_1(xi) is
+
+          product_p [1+tanh(b) chi_(boundary p)(xi)] .
+
+Its Walsh Fourier coefficients are strictly positive on every
+product of plaquette-boundary characters and zero elsewhere. Indeed
+its finite expansion has only positive weights and realizes every
+such product. Those characters are exactly the annihilator of Z
+by finite F_2 linear algebra. Therefore the convolution of G with
+D_1 cannot vanish unless G=0: G has no other Fourier indices.
+This yields g=0 in the neutral sector.
+
+The argument proves a positive smallest singular value at each
+fixed x even for arbitrary vectors on its sign fiber that are
+constant on Z cosets. The associated squared-norm Gram matrix is
+continuous in the lifts x. Its entries are integrals in y,z of finite
+sums of the continuous kernel factors and quotients by a strictly
+positive posterior denominator. All bounds needed for continuity
+are finite on the compact space at this fixed regulator. The cut
+input norm uses a continuous positive sign-fiber weight proportional
+to h(eta x)^2. Minimizing over x and the unit sphere of neutral
+fiber vectors gives a strictly positive constant by compactness.
+Using all lifts x avoids requiring a global continuous section to
+SO(3). This proves the lower bound in (1). Its Hilbert adjoint form
+implies surjectivity: R R* is bounded below on the neutral cut
+space and R* (R R*)^(-1) is a right inverse. Covariance makes this
+choice gauge invariant and all slab readings prepare neutral vectors.
+
+5. A regulator-independent equality of normalized heat quotients
+
+Take left and right adjoint slabs reflected about their inner
+endpoints and separated by n unobserved ordinary Wilson time ticks.
+For a slab reading F, center its conditional cut preparation RF.
+In stationary reflected correlations the connected diagonal is
+
+                   C_F(n)=< (RF)_c, P^n (RF)_c >_pi .
+
+C_F(0)=||(RF)_c||^2 is itself a reflected two-slab correlation with
+coincident inner endpoints. Markov gluing through these endpoints
+gives both formulas, including for complex readings by conjugate
+reflection and for L^2 readings by contraction and approximation.
+If r_1 is the norm of P on the neutral vacuum complement, then
+
+       sup_(F of the three-cut adjoints, C_F(0)>0)
+                    C_F(n)/C_F(0) = r_1^n .                          (3)
+
+The upper bound is the spectral theorem. For equality use (1)
+to prepare a top centered eigenvector (or an approximating unit
+sequence for a general spectral supremum). Bounded slab readings
+give the same supremum by truncation and continuity for a nonzero
+denominator. The constant c_(b,V) does not appear in (3).
+
+Thus a uniform upper bound e^(-m an) for THIS normalized quotient at
+one prescribed positive physical duration an per regulator would give
+the corresponding finite-regulator neutral mass bound. The equality
+does not provide that upper bound. Bounded cutoff-adaptive readings
+can have tiny C_F(0) relative to their ordinary path variance.
+Identifying fixed continuum observables or exchanging continuum,
+volume and late-time limits requires separate justification. This
+result controls which states the observation can prepare exactly at
+a finite cutoff, not the continuum existence requirement.

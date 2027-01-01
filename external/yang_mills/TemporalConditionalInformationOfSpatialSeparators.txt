@@ -1,0 +1,248 @@
+TEMPORAL CONDITIONAL INFORMATION IN THE INDUCED WILSON SEPARATOR LAW
+
+Use the original periodic SU(2) Wilson law on a fixed physical torus
+at mesh a on the granted trajectory. Choose any fixed cubic box size
+R and the disjoint spatial packing in SpatialSeparatorRecoveryInThePhysicalSourceNorm.txt.
+Here the box interiors are integrated for the WHOLE time circle. Write Y for
+all remaining separator links, including exterior temporal links. Its
+law is the actual induced marginal, with all original partition weights.
+All statements in this note are analytical.
+
+Choose two disjoint time caps A,B and let W be their complement, made
+of TWO intervening time buffers. Each buffer contains at least L=c a^(-s)
+fine steps, with 0<s<=1. Either cap may be long. Assign the links at
+the cuts to one side only and discard one empty step at each end of
+each buffer when counting good blocks. This permits magnetic endpoint
+half-actions to be included in the appropriate neighboring factors.
+The boundary of every kinetic or potential word depending on variables
+of a changed cap stays out of the retained empty steps. All original
+plaquettes are accounted for. Let sigma_A,sigma_B be the corresponding
+full configurations of the separator in the caps.
+
+For every fixed p>0,
+
+                    I(sigma_A ; sigma_B | Y_W) = o(a^p).             (1)
+
+The time buffers can have physical length of order a^(1-s). The
+quantity in (1) is conditional mutual information in the separator
+marginal, averaged over its own actual buffer data. No conditioning
+on eliminated coordinates is used. This is a bound on direct
+conditional dependence after integration. Correlation transmitted
+through Y_W remains in the physical theory.
+
+Proof. Condition on a particular realization w of the two separator
+buffers. For any values u,v of the two separator caps, all exterior-only
+Wilson factors separate into a function of (u,w) times a function of
+(v,w). Distinct box interiors interact only through separator links.
+The remaining joint density, relative to the original product Haar
+on the two caps, therefore has the form
+
+          l(u;w) r(v;w) product_i Z_i(u,v;w),                        (2)
+
+up to a scalar. For each spatial box its integrated positive periodic
+partition has the form
+
+ Z_i = int A_u(x,x') H_1(x',y) B_v(y,y') H_2(y',x) dx dx' dy dy'.   (3)
+
+The integrations are over the original spatial slice ports. Here H_1
+and H_2 are the empty positive buffer products. The cap kernels include
+all modified weights at their respective cuts and their own internal
+integrations. Interior temporal Haar variables on empty steps give the
+projections described in section 2 of the source-separator proof. The
+trace closure in (3) keeps the second path and the periodic holonomy
+contribution. Endpoint slices shared by two successive kernels are
+integrated once.
+
+View H_1(x',y) H_2(y',x) as a positive kernel from the PAIR (x,x')
+to the PAIR (y,y'). Its log cross-ratio diameter is at most
+Delta(H_1)+Delta(H_2). Integration against arbitrary positive left
+and right weights does not increase a rectangle bound: multiply the
+pointwise four-point rectangle inequality by the four weights for
+the two left and two right endpoints and integrate. This proves
+
+ Delta_(u,v) log Z_i <= Delta(H_1)+Delta(H_2),                       (4)
+
+where the left denotes the supremum of the absolute mixed difference
+of log Z_i under independently changing u and v. This includes cap
+changes of arbitrary size. No small-amplitude derivative is involved.
+
+On each buffer use the good-block theorem of
+FixedSpatialTubeTemporalTransfer.txt sections 7-8 and its arbitrary
+fixed R extension in SpatialSeparatorRecoveryInThePhysicalSourceNorm.txt.
+Let d>0 satisfy c_G d/2<s where beta=(c_G+o(1))log(1/a).
+Choose m and eta for this d. When at least J/2 of J disjoint m-step
+blocks in the buffer are good, its whole image diameter is at most
+
+                  beta*d tanh(beta*d/4)^(floor(J/2)-1).              (5)
+
+Use the first good block's diameter, contraction on subsequent good
+blocks, and nonexpansion on the rest, processing in the product's
+direction. Reversing the kernel gives the same diameter. With J of
+order L/m, (5) is smaller than every power of a. The probability
+of violating the count is bounded by exp(-c_R beta J) on the
+original law. The event is measurable from the conditioned separator
+in the buffer, so its probability is identical in the induced law.
+Taking the union over the two buffers and polynomially many boxes
+preserves superpolynomial smallness.
+
+There is also a uniform bound for atypical buffers. A single time-step
+rectangle has diameter at most 4 beta M_R, where M_R=3 R^3 is the
+number of free spatial links per slice. Each kinetic term contributes
+at most 4 beta. Magnetic weights at the two endpoints cancel, and Haar
+projection cannot enlarge the diameter. A product has no larger
+diameter than any one of its factors. Thus each box contributes at most
+8 beta M_R across both buffers even for atypical w.
+
+By (2)-(4) the diameter of the conditional joint density of (u,v)
+is at most D(w), the sum of the two-buffer bounds over the boxes.
+For any strictly positive joint density with all rectangles bounded
+by exp(D), integration of
+
+             p(u,v)p(u',v') <= e^D p(u,v')p(u',v)
+
+gives p(u,v)<=e^D p_U(u)p_V(v). The inverted rectangle gives the
+reverse bound. Conditional mutual information is consequently at
+most E D(w). On the typical event, D(w) is superpolynomially small.
+On its complement D(w)<=8 beta M_R times the box count, at most
+a polynomial in 1/a on the fixed physical torus. The exceptional
+probability pays this cost. This proves (1). The same calculation
+gives a superpolynomial error in total variation for replacing the
+two caps by their conditionally independent coupling given the two
+buffers, while keeping the actual laws of each cap and the buffers.
+
+One exact distributional consequence concerns a chain of time slabs.
+Keep one buffer W_0 of at least L steps at the periodic seam. Divide the remaining open
+arc into consecutive slabs W_1,...,W_k each containing L steps (or
+more), with k at most polynomial in 1/a. Form the law Q with the
+true marginal of W_0,W_1 and, for j>=2, the ORIGINAL conditional
+distribution of W_j given only W_(j-1) and W_0. Then
+
+ D(P_Y || Q) = sum_(j=2)^k I(W_j ; W_1,...,W_(j-2) | W_0,W_(j-1)).
+
+This is the chain rule for the two positive joint densities. Each
+term is bounded by (1): place the past in one cap and W_j plus the
+remaining future in the other, and marginalize away that future.
+The uniform bounds above use only the buffer lengths and box count,
+so the sum is still smaller than every mesh power. Pinsker then
+gives superpolynomial total-variation accuracy for the whole
+separator history. The seam variable W_0 remains explicitly in Q.
+The equality compares laws of variables on the original temporal
+clock. It supplies no decay rate for the successive transition
+kernels or for their common seam dependence. Even an exact Markov
+law can have arbitrarily slow centered correlations.
+
+Together with the positive-half separator recovery, this reduces
+the residual question to actual conditional laws on sparse spatial
+data with a finite temporal memory at each cutoff and a retained
+periodic seam. To infer a gap one still needs decay of their unconditioned
+physical covariances after the mesh and period limits. No such decay
+follows from small conditional mutual information alone.
+
+Explicit cyclic Gibbs representation with short temporal interactions
+
+There is a positive local replacement with no distinguished seam.
+Divide the whole circle into k slabs of lengths between L and 2L
+fine steps, allowing rounding. Use 0<s<1 so the largest slab has
+vanishing physical length. In box i and slab j denote the actual
+integrated kernel by H_ij(x,y;Y). It depends on the external data
+at that box and slab, including the two boundary slices. With
+probability Haar slice measures define
+
+ a_ij(x)=int H_ij(x,y)dy,   b_ij(y)=int H_ij(x,y)dx,
+ z_ij=int H_ij(x,y)dxdy,    H'_ij(x,y)=a_ij(x)b_ij(y)/z_ij.
+
+The full spatial-port integrals respect local endpoint gauges.
+If Delta(H_ij)<=d_ij, the integrated rectangle inequality gives
+e^(-d_ij)<=H_ij/H'_ij<=e^(d_ij) at every port. Impose the event E
+that each slab of each box has its required good-block count. E is
+an intersection of local predicates on separator variables. They
+can be defined by the gauge minimization of the actual fixed data,
+with a one-step interior margin for cuts. The full-law union bound
+gives P_Y(E^c) smaller than every power of a. On E the sum D of
+all k times box-count diameter bounds is smaller than every power
+as well. This counts EVERY replacement used around the circle.
+
+Keep the original separator-only Wilson plaquette weight w_ext(Y).
+The proposed cyclic law Q_cyc on the SAME Haar coordinates has
+unnormalized density
+
+  1_E w_ext(Y) product_(i,j)
+       [int b_ij(x) a_i,j+1(x) dx] / z_ij ,
+
+where the product applies to each complete bracket divided by its
+own z_ij, and j+1 is cyclic. Indeed this is exactly the trace of
+the product of rank-one kernels H'_ij for each box. No terminal
+or distinguished seam factor has been dropped. All cutoff-dependent
+scalar partition factors are included. The local terms are positive
+on E and the local constraints have zero weight outside E. The
+interaction between two neighboring slabs reads both slabs and both
+outer cut slices. With a disjoint assignment of cut-slice coordinates
+it involves at most three successive slabs. Its spatial support is
+the fixed box shell and its original Wilson plaquette halo.
+
+For Y in E the original unnormalized traces divided by the proposed
+ones lie between exp(-D) and exp(D), by multiplying the pointwise
+kernel bounds before integration. Normalizing on E thus gives
+exp(-2D)<=dP_Y(.|E)/dQ_cyc<=exp(2D). In particular, with TV measured
+as a supremum over events,
+
+        ||P_Y-Q_cyc||TV <= P_Y(E^c)+exp(2D)-1 = o(a^p)
+
+for every fixed p at fixed physical period and R. Restricting Q_cyc to
+the local good-count events prevents unbounded surrogate weight on
+originally rare exterior data. The support distinction explains why
+the displayed conclusion is in total variation, rather than a
+two-sided likelihood bound for the full unconditioned laws.
+
+As a result, fixed products of the recovered separator sources and
+their reflections, with their polynomial suprema, have the same
+mesh-limit expectations under this finite-range cyclic law. Its
+spectral or mixing rate under physical time translation is still
+unknown. Positive local weights and total-variation control at each
+fixed period suffice for this expectation comparison. Reflection
+positivity at a chosen cut or a uniform transfer gap for Q_cyc
+requires further structure. At mesh-aligned equal slab lengths one
+can obtain a self-adjoint transfer as follows.
+
+One repeated transfer on the original physical clock
+
+Let D_N=1/a be the fine denominator in YM/Lattice/Scale.lean and fix
+0<s<1. Take j minimal with log D_j >= s log D_N and use slabs of
+exactly L_N=D_j steps. The Gentle clause of the granted schedule gives
+log D_j/log D_(j-1)->1 since log(D_j/D_(j-1))/log D_(j-1)->0.
+Thus L_N=a^(-s+o(1)), and L_N divides D_N. The temporal size
+period(p) D_N is divisible by 4L_N. In particular there are an even
+number of identical slabs, each of physical length a L_N->0. The
+good-count test can be made invariant under reversal of the slab by
+requiring it both for the forward partition into m-step subblocks and
+its reflected partition. The same probability bound holds by union.
+Half-weights at end slices are reflection symmetric. The good event
+uses actual exterior temporal transports with reversal and inversion
+included, which preserve the chord and the gauge criterion.
+
+Temporarily retain the full spatial slice variables at the cuts. In
+each identical slab integrate all its interior separator data, with
+the original separator-only Wilson weights, one magnetic half-weight
+at each cut, the slab-local good indicators, and the positive box
+factors a_ij(x)b_ij(y)/z_ij. The variables x,y in those factors are
+the box pieces of the two retained spatial slices. This defines a
+repeated real entrywise-nonnegative kernel K' between cut slices,
+with probability Haar for all integrations. At each fixed lattice
+the original continuous positive kernels on compact groups bound
+all denominators away from zero. Thus K' is bounded and HS even
+with the measurable good indicators. Reversing a slab swaps its
+two endpoint functions and preserves its z_ij and spatial weights.
+Haar invariance and the symmetric test imply K'(v,w)=K'(w,v).
+
+Integrating all cut variables around the circle gives exactly
+Tr (K')^k, and taking the separator marginal gives exactly Q_cyc.
+The unconstrained box variables at a cut are just the integration
+variables in the adjacent-slab overlaps. For k even, grouping slabs
+in pairs therefore gives the positive semidefinite transfer (K')^2
+at physical tick 2aL_N. Its spectrum is real nonnegative by the
+self-adjointness just proved. Single-slab positivity in the operator
+order is unnecessary for this statement. This provides an explicit
+operator on which physical decay could be tested. Its local weights,
+normalization, and time tick are specified, but no regulator-uniform
+spectral estimate or thermal source estimate for its low energies
+has yet been obtained.

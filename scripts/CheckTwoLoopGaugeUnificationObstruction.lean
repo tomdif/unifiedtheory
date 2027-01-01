@@ -1,0 +1,8 @@
+import UnifiedTheory.LayerA.TwoLoopGaugeUnificationObstruction
+
+#print axioms UnifiedTheory.LayerA.TwoLoopGaugeUnificationObstruction.rhs_invariant
+#print axioms UnifiedTheory.LayerA.TwoLoopGaugeUnificationObstruction.abs_rate_le
+#print axioms UnifiedTheory.LayerA.TwoLoopGaugeUnificationObstruction.Flow.hasDerivAt_invariant
+#print axioms UnifiedTheory.LayerA.TwoLoopGaugeUnificationObstruction.Flow.invariant_drift
+#print axioms UnifiedTheory.LayerA.TwoLoopGaugeUnificationObstruction.Flow.invariant_endpoint_le
+#print axioms UnifiedTheory.LayerA.TwoLoopGaugeUnificationObstruction.Flow.no_unification

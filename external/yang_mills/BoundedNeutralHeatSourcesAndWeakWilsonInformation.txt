@@ -1,0 +1,230 @@
+Bounded neutral heat sources and weak Wilson information
+
+18 November 2026. An original-Wilson information identity and an exact
+bounded-source gauge-Gaussian test of Gate B3. No positive Wilson
+innovation constant or mass gap is established here.
+
+1. A weak binary experiment in the actual Wilson law
+
+At a finite spatial Wilson regulator use its true stationary Perron
+chain, with invariant law pi and M=exp(-aH). Let F be a real, centered,
+bounded gauge-invariant slice source, |F|<=K. For t=na let f_t=M^n F.
+Then E_pi f_t=0 and |f_t|<=K. The same amplitude bound holds if F is
+initially a bounded positive-time word and its conditional amplitude
+on the initial slice is used. Neither statement replaces the Perron
+vector by a reference vacuum.
+
+Let Xi be ANY actual separator record, including auxiliary observations
+with their original conditional law. At an endpoint s append a bit B
+with
+
+       Pr(B=b | original path)= [1+b epsilon f_t(X_s)]/2,
+               b in {-1,1}, 0<epsilon K=alpha<=1/2.                 (1)
+
+Summing B leaves the complete original path law unchanged. Each sign
+has probability one half. There is an explicitly positive Wilson
+realization using a separate branch: conditional on X_s draw an
+independent n-step future with the TRUE transition M, observe F at
+its end, and draw B with probabilities [1+b epsilon F]/2. Integrating
+this branch gives (1). It must be a separate conditionally independent
+branch when Xi includes the future of the original path; tilting that
+already-observed future would in general give a different experiment.
+
+Put Qf=E[f_t(X_s)|Xi] and
+
+ phi(u)=[(1+u)log(1+u)+(1-u)log(1-u)]/2.
+
+The exact conditional mutual information, in nats, is
+
+ I(B;X_s|Xi)=E phi(epsilon f_t)-E phi(epsilon Qf).                  (2)
+
+Here B-X_s-Xi is a Markov chain in the augmented experiment. Its
+posterior means are epsilon f_t and epsilon Qf; all the expectations
+on the right of (2) are in the original unweighted Wilson law. Since
+phi''(u)=1/(1-u^2), conditional Taylor expansion about Qf gives
+
+ epsilon^2 I_Xi(f_t)/2 <= I(B;X_s|Xi)
+          <=epsilon^2 I_Xi(f_t)/[2(1-alpha^2)],                     (3)
+
+where I_Xi(f)=E Var(f(X_s)|Xi). Likewise
+
+ epsilon^2 ||f_t||_pi^2/2 <= I(B;X_s)
+          <=epsilon^2 ||f_t||_pi^2/[2(1-alpha^2)].                  (4)
+
+For f_t nonzero, (3)-(4) imply
+
+ (1-alpha^2) I_Xi(f_t)/||f_t||^2
+   <= I(B;X_s|Xi)/I(B;X_s)
+   <= I_Xi(f_t)/[(1-alpha^2)||f_t||^2].                             (5)
+
+The comparison factors lie between 3/4 and 4/3. Thus even very small
+epsilon, chosen to accommodate a large calibrated source amplitude,
+does not change the normalized target by more than these constants.
+Both posterior probabilities stay between 1/4 and 3/4. This removes
+the near-certainty saturation of a full replica-wiring bit, but does
+not force the conditional information in (3) to be large.
+
+For the average of the two endpoint innovations in Gate B3, choose s
+uniformly among its two endpoints, reveal this choice, and use (1)
+at that endpoint. Equations (2)-(5) then hold with the corresponding
+endpoint average. No independence of the two endpoint fields is used.
+
+2. A source-local bad-record budget
+
+If Bad is Xi-measurable, its contribution to (2), interpreted as the
+integral of the nonnegative conditional Jensen gap on Bad, obeys
+
+ 0<=I_Bad<=epsilon^2 K^2 Pr(Bad)/[2(1-alpha^2)].                    (6)
+
+This follows from the upper Taylor bound and
+Var(f_t|Xi)<=E[f_t^2|Xi]<=K^2. Similarly, for two endpoints,
+
+ |E[1_Bad conjugate(f_t(X_0)) f_t(X_L)]|<=K^2 Pr(Bad).             (7)
+
+These are actual source-weighted estimates, uniform in t before
+normalization. For normalized heat states the right side is divided
+by ||f_t||^2. On a fixed physical heat orbit with a nonzero limiting
+norm, superpolynomial original-law rarity beats a polynomial cutoff
+growth of K. This can avoid a stronger rarity estimate uniform over
+all arbitrary band-vector squares. It does not remove the need for
+an innovation estimate on that heat orbit.
+
+There is also an exact finite-period amplitude statement. For a bounded
+half-source F with insertion kernel A_F and positive original kernel
+k_L, |A_F(x,y)/k_L(x,y)|<=||F||_infty pointwise. It follows just by
+conditioning the original positive half-path integral on its endpoints.
+After centering the bound is at most twice the original amplitude.
+This uses the actual two-boundary measure nu_L. It does NOT identify
+ordinary paired-cut shifts with physical translation of a source; that
+distinction is proved in TwoWallLocalVarianceOnTheMatchedWilsonCircle,
+section 4. Equations (1)-(5) were stated for the stationary Perron row.
+
+3. An exactly bounded neutral source still has infrared-small innovation
+
+Use the exact homogeneous gauge-Gaussian model and block record of
+TransverseBlockVarianceAndTemporalMemoryForPhysicalGaugeModes.txt,
+sections 1-3. This is a comparison model, not SU(2) Wilson theory:
+three local additive Abelian gauge fields, with global O(3) color
+invariance. Work in its stationary infinite-time law. The physical
+transverse cosine/sine mode gives six independent real coordinates
+X_alpha of variance v. Under the FULL retained history their residual
+covariance is rv I_6 and their conditional means have covariance
+(1-r)v I_6, with independent residual and mean. The original law and
+all conditional normalizers are retained.
+
+Write Z=sum_alpha X_alpha^2/v, so Z has chi-square distribution with
+six degrees of freedom. Define
+
+ sigma^2=1/27-1/64=37/1728,
+             F=[exp(-Z/2)-1/8]/sigma.                              (8)
+
+Then E F=0, ||F||_2=1 and ||F||_infty<=6. The last inequality is
+strict: its largest numerator is 7/8. This source is gauge invariant,
+global-color invariant and unchanged by spatial translations, which
+rotate each cosine/sine pair. It is also insensitive to flat Abelian
+shifts because the nonzero transverse mode is measurable by curvature.
+There is no non-Abelian local gauge symmetry asserted in this model.
+
+For X=m+eta with eta covariance rv I_6,
+
+ E[exp(-Z/2)|record]
+       =(1+r)^(-3) exp[-|m|^2/(2v(1+r))].
+
+Integrating the SQUARED conditional mean under its actual Gaussian
+law gives [(1+r)(3-r)]^(-3). Thus the exact innovation is
+
+ I_record(F)=[1/27-(3+2r-r^2)^(-3)]/sigma^2
+                        =(128/37)r+O(r^2).                        (9)
+
+Boundedness has not produced an energy-independent loss.
+
+4. Exact physical heat and true energy projections
+
+Let omega be the physical one-particle frequency of this mode, and
+let rho=exp(-t omega). Its actual transfer on these coordinates is
+the Ornstein--Uhlenbeck channel with correlation rho. Hence
+
+ M_t exp(-Z/2)=(2-rho^2)^(-3)
+              exp[-rho^2 Z/(2(2-rho^2))].
+
+Set q=rho^4. Direct Gaussian integration gives
+
+ ||M_t F||^2=[(4-q)^(-3)-1/64]/sigma^2,
+
+ I_record(M_t F)=[(4-q)^(-3)
+                   -(4-q(1-r)^2)^(-3)]/sigma^2.                   (10)
+
+In particular every normalized positive-heat state in (10) satisfies
+
+ 2r-r^2 <= I_record(M_t F)/||M_t F||^2 <= (128/37)r.              (11)
+
+For proof put h(q)=(4-q)^(-3)-1/64. Convexity and h(0)=0 give the
+lower bound. The upper bound follows from
+h(q)-h(q(1-r)^2)<=(2r-r^2)q h'(q) and
+
+ q h'(q)/h(q)=192/[(4-q)(48-12q+q^2)]<=64/37,  0<q<=1.
+
+Unnormalized heat preserves the amplitude bound six. At any fixed
+physical t, as omega tends to zero its norm tends to one; normalized
+heat therefore also has a uniform amplitude bound along this infrared
+test. No uniform normalized amplitude claim is made as t omega tends
+to infinity.
+
+For sharp spectral projections use the exact nonnegative chaos weights
+
+          w_n=binomial(n+2,2)/(64*4^n),  n>=1.                     (12)
+
+The source component indexed by n has physical energy 2n omega and
+squared unnormalized norm w_n. Its prediction norm fraction under the
+record is (1-r)^(2n). Different chaos orders remain orthogonal after
+conditional expectation. Therefore (11)'s upper bound also holds for
+ANY nonzero normalized projection to 0<H<=Lambda, with or without
+preceding positive heat: truncating the positive weights or multiplying
+them by q^n cannot increase their mean n. Indeed
+
+           [sum 2n w_n]/[sum w_n]=128/37.
+
+The omitted squared norm above n_max is at most
+C(n_max+1)^2 4^(-n_max), where n_max=floor(Lambda/(2omega)). The
+bounded preparation thus approaches its true fixed low-energy band
+arbitrarily closely as omega tends to zero. A projected polynomial
+wavefunction need not itself be bounded; bounded preparation and a
+uniform amplitude bound on spectral projections are different claims.
+
+For the block geometry in the cited note, on mesoscopic scales
+a(R+1)->0 one has r~q_2 a(R+1)omega, with q_2>0 explicitly there.
+The same small-omega dependence holds at a fixed physical block size
+when that size times omega tends to zero, by the continuum Dirichlet
+sum. Consequently (9)-(11) give I/[a(R+1)]=O(omega). Enlarging the
+block still costs order R temporal ticks, as in that note. The matched
+clock cannot turn this bounded observable's infrared coefficient into
+a positive universal constant.
+
+The ordered test first refines the mesh at each fixed spatial P, then
+takes P to infinity with the optional mass mu(P)=1/P. Its lowest
+omega tends to zero. These are gauge-invariant, neutral preparations
+in the actual Gaussian physical Hilbert space, not bare ultraviolet
+plaquettes substituted for projected states. Their Fourier-mode support
+extends through the spatial torus; a fixed physical support and a fixed
+bounded preparation cost impose separate localization restrictions.
+
+5. Remaining Wilson input
+
+For Wilson, (3)-(7) give a positive weak-source experiment and remove
+an avoidable posterior-saturation and bad-event normalization issue.
+They do not prove a source-uniform lower bound on conditional mutual
+information, or equivalently on innovation. The known bare-plaquette
+and angular-band variance bounds do not apply automatically to M_t F:
+magnetic weighting and the true Perron ratio do not preserve their
+fixed harmonic-band hypotheses. Example (8)-(12) shows that merely
+restricting to bounded neutral preparations, even after physical heat
+and sharp band projection, supplies no replacement for that dynamics.
+
+The finite-row #677 inequality needs only the covariance of the tested
+source, rather than the full conditional channel norm. A proof on a
+dense collection of actual heat-prepared local Wilson sources could
+use this weakening together with (7), but its positive physical rate
+remains the unproved step. The formal ScaleMatchedBlockTubeInnovation
+structure also contains separate hLatBlockDecay and hOSContraction
+fields; those original-law/ordered-limit connections must be supplied,
+not inferred just from its numerical hBlockInnovation field.

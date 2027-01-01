@@ -1,0 +1,237 @@
+Short-clock contraction with moving spatial boundaries in the ambient Wilson law
+
+Let R=floor(b^(1/1000)), j=A R for fixed positive integer A, and
+B=ceil(C_* R log b). Consider the anchored cubic tube and the original
+homogeneous SU(2) Wilson action of ChangingWilsonTubeExteriorsAndTheMatchedEndpointLaw.txt.
+Central ports are j ticks apart, with B further ticks before and after.
+At every regular exterior and regular pair of outer caps in that note's
+section 6, the actual bridge obeys
+
+   maximal correlation of its two central ports
+             <= exp(-j theta_min) + C_A b^(-1/80).                  (1)
+
+The estimate is for all square-integrable anchored-gauge-invariant
+functions, including functions supported arbitrarily far out in either
+port distribution. Here theta_min is the pinned Gaussian transverse
+frequency; liminf R theta_min >= pi sqrt(2)/5. Sections 4-5 apply
+(1) to multiple tubes with the true, possibly coupled, ambient end
+weights. The rate in (1) concerns conditional correlations. Paying the
+remaining conditional variance floor for late physical sources is open.
+
+1. The endpoint normalization that has to be estimated
+
+Fix an exterior gauge selected using only the exterior. Regularity
+means that the participating spatial and temporal external angles are
+at most 2 b^(-1/2+2/15) in this gauge, and both outer cap tree-coordinate
+vectors have scaled Euclidean norm <= b^(7/50). Include the short
+exterior closure paths used in the cited note. Write x,y for the two
+central port coordinates in the same anchored tree gauge; |x| denotes
+the Euclidean norm of all principal logarithms times sqrt(b). Quotient
+Haar is product probability Haar on the free chords. The interior
+temporal gauge variables are integrated with probability Haar.
+
+Let H(x,y) be the j-step middle kernel, l(x),r(y) the actual B-tick
+kernels from the two observed caps. Split the spatial prices into
+endpoint half weights. Drop exterior-only prices in all kernels, since
+they are scalars and cancel. The actual central joint density is
+l(x)H(x,y)r(y)/Z. On Haar spaces conditional expectation is unitarily
+equivalent to the positive-kernel operator
+
+   T(x,y) = H(x,y) sqrt{ l(x)/(Hr)(x) } sqrt{ r(y)/(H^*l)(y) }.    (*)
+
+Its top singular value is one. Its second is the maximal correlation.
+Small total variation of the joint law alone would give no such bound
+for observables with small support. We control (*) on the whole group.
+
+2. The two denominators at arbitrary central port values
+
+For each central x let I_B(x) be the minimum flat-exterior action of
+a B-tick path from x to the identity port with identity outer cap.
+It includes both endpoint spatial half prices. Compactness gives a
+minimizer. One direct jump to the identity followed by identity fields
+gives b I_B(x)<=C |x|^2: the price of every face or link is bounded
+by a constant times the sum of squared incident chord lengths; each
+link occurs a bounded number of times.
+
+For any of the segments with its actual small exterior and cap, compare
+its action S to S_0 with exactly those prescribed link values replaced
+by identity, leaving the central x unchanged. With 0<e<1/2,
+
+ (1-e)b S_0 - C K_b/e <= b S <= (1+e)b S_0 + C K_b/e,
+ K_b=|cap_left|^2+|cap_right|^2+||scaled exterior logs||^2.
+
+This follows from the squared-chord formula, the product triangle
+inequality and bounded face incidence, including cap faces. Temporal
+gauge integrals use the same free variables on both sides. There are
+O_A(R^4 log b) given and free links, so K_b<=C_A b^.28. Reversal
+of a flat path in the comparison preserves its action, interchanging
+temporal transports with their inverses.
+
+Probability Haar now gives log l(x)<=-(1-e)b I_B(x)+C K_b/e.
+For (Hr)(x), which has B+j steps in the other time direction from x,
+follow a minimizing flat B-tick path to identity and continue at
+identity for j ticks. Replacing the right exterior and cap by their
+actual values costs at most the upper comparison just given. Integrate
+all free variables within chord 1/b of these trial values. Bounded
+incidence, Lipschitz prices and S^3 Haar ball volume give
+
+   log (Hr)(x) >= -(1+e)b I_B(x)-C K_b/e-C_A R^4 log^2 b.
+
+Use the same construction in reverse for the other denominator. Thus
+log[l(x)/(Hr)(x)] <= C e |x|^2 + C K_b/e + C_A R^4 log^2 b, with the
+analogous bound for r(y)/(H^*l)(y). No size restriction on x,y is used.
+The flat coercivity estimate of the cited note, section 2, gives
+
+   H(x,y) <= exp[-c R^(-7)(|x|^2+|y|^2) + C ||scaled exterior||^2].
+
+Take e to be a sufficiently small constant times R^(-8). The two square
+roots in (*) then leave a coefficient at least c' R^(-7) on the port
+squares, while all other log costs are O_A(b^.29). On the complement
+of |x|,|y|<=b^(31/200), this is a pointwise upper bound exp(-c b^.303)
+for large b. It is also a Hilbert-Schmidt upper bound in probability
+Haar. The same norm bound holds after the unitary change to scaled
+Lebesgue chart coordinates. This is a tail estimate for a normalized
+conditional operator, so it applies to rare L^2 sources.
+
+3. Relative comparison on the inner ports
+
+Hold fixed either, both or neither of the central ports in the region
+of section 2, and keep the regular caps fixed. Compare the required
+partial partition integral with that of the affine Dirichlet Gaussian
+bridge at the same given fields. Use common scaled Euclidean Lebesgue
+densities for the central ports, with all Haar chart factors retained.
+On the ball of total scaled free and specified chart norm <=2 b^(13/80)
+the bounded face incidences give an absolute log-integrand error
+O_A(b^(-1/2+3(13/80)))=O_A(b^(-1/80)); the Haar log correction is
+O(b^(26/80-1)). Chart normalization constants are the same scalar
+conversion for each free variable and cancel in normalized densities.
+
+For precision one may truncate the whole free tuple, fixed ports
+included, at b^(13/80). The cap and exterior norms are smaller.
+Outside, flat coercivity and the corresponding quadratic Gaussian
+bound give for either integral an upper bound
+exp[-c R^(-7) b^(26/80)+C_A K_b+C_A R^4 log^2 b], after removing the
+Haar scale factors. For the denominator of the relative comparison,
+restrict all unspecified coordinates to unit boxes; the given ports
+cost at most C b^(62/200), the caps and exterior O(K_b), and the box
+cost is O_A(R^4 log^2 b). The negative tail exponent has power .318,
+strictly greater than .310 and .28. Hence all four integrals (including
+the normalization) are relatively accurate to O_A(b^(-1/80)). This
+proves pointwise relative agreement of the central joint density and
+of BOTH marginal densities on their respective inner regions.
+
+The reference can be chosen common to all regular caps at this exterior:
+use its affine Gaussian bridge with zero outer caps. The covariance
+does not depend on these caps. In transverse coordinates each central
+mean shifts by <=C exp(-B theta_min)b^(7/50), by the explicit Dirichlet
+sinh interpolation. The inverse marginal and joint covariances have
+uniformly bounded norms in these coordinates, the zero-cap mean is
+O(R^7 ||scaled exterior||), and the chord-to-transverse map has norm
+<=1. Choosing the constant C_* in B large makes the relative density
+change O(b^(-2)) on the inner regions. All comparisons take place in
+one fixed exterior-selected chart, with no cap-dependent identification
+of the physical observables.
+
+Write T_0 for the common Gaussian normalized operator in the same
+coordinates; its norm is one. On the inner pair of regions we have the
+pointwise kernel bound |T-T_0|<=C_A b^(-1/80) T_0. Positivity and pairing
+absolute values on both sides bound its inner operator-norm error by
+C_A b^(-1/80), with no dimension factor. The compact operator off that
+region has the small norm from section 2. Left/right projection onto
+the inner regions cannot increase the second singular value of T_0,
+by rank-one approximation. For the Gaussian the largest centered
+canonical correlation is sinh(B theta_min)/sinh((B+j)theta_min),
+which is <=exp(-j theta_min). This proves (1).
+
+For a single tube the same bound holds after integrating the unobserved
+good cap values against ANY joint cap prior (equivalently any posterior
+mixing law on cap pairs) supported on the regular region. Inner joint
+and marginal density comparisons survive positive mixtures. On the
+outer region integrate the component Hilbert-space pairing against
+the mixture law and use Cauchy-Schwarz on the two component marginal
+norms. More explicitly split the complement into x outside and x
+inside,y outside; each bound is uniform and the total costs at most
+twice the component tail norm. The Gaussian comparison then applies
+in the identical coordinates. This step admits a binary disclosure of
+regularity in place of recording the numerical cap values.
+
+4. Multiple tubes with the actual Wilson boundaries
+
+Take a separated packing with disjoint guard patches on the stationary
+spatial Wilson torus. First observe the exterior in the full B,j,B
+slab and both entire outer cuts. Then, conditional on this record, the
+tube paths factor across the packing by the original local action.
+Reveal the histories of the tubes failing the exterior or cap test.
+Regular tubes keep their two central ports unobserved. On the remaining
+product, the maximal correlation of the two full central port arrays
+is at most the largest single-tube maximal correlation. This follows
+by splitting each L2 into constants and its orthogonal complement and
+taking the tensor product of the conditional expectation operators.
+If no tube remains, the conditional variances are zero. This proves
+the all-L2 estimate with no additive error under these actual records.
+
+There is a way to dispense with both full outer cuts while keeping the
+central elapsed time j. Append on EACH side a longer buffer of length
+n=M k, k=ceil(C_0 R log b), M=ceil(C_p b/log b). Observe the sparse
+exterior in the whole extended slab and a bit for the pair of cap tests
+on each tube. Reveal the complete history only on tubes failing any of:
+the central short-exterior test, near-cap regularity, or the inexpensive-
+filling test on either long outer buffer. All these decisions depend
+only on this record. No full spatial cut is observed. The added exterior
+spans longer than the two central times and this extra information must
+be retained in the innovation on the right of (3) below.
+
+For a retained tube each long buffer kernel L(a,u) has uniform log
+rectangle diameter <=d_b for ALL of its outer and inner port values
+(ConditionalReplicaExchangeAcrossGrowingWilsonTubes.txt, (8)). Fix
+reference values a_0,u_0. The product L(a,u_0)L(a_0,u)/L(a_0,u_0)
+differs from L(a,u) by a factor in [exp(-d_b),exp(d_b)]. Do this on
+the left and right of every retained tube. After conditioning on the
+observed data, the far-end Perron weights may couple every tube port
+at each end. Replacing the buffer kernels by the displayed products
+separates all far ports from the internal paths. Their integrated
+weight is a scalar. Near-cap regularity is a per-tube restriction, so
+the remaining reference law is a product of tubes, each with an
+unobserved joint mixture of regular near caps as in section 3.
+
+With m retained tubes, the original conditional measure and the
+reference measure have density ratio in [exp(-4m d_b),exp(4m d_b)],
+including their normalizations. For any complex F,G on opposite cuts,
+apply the lower variance comparison to F-wG with |w|=1, the product
+contraction (1), and the upper comparison to the individual variances.
+Optimize phase and rescale the tests to get the true conditional HGR
+
+              rho_actual <= 1-exp(-8m d_b)(1-rho_one),              (2)
+  rho_one=min(1, exp(-j theta_min)+C_A b^(-1/80)).
+
+Here m<=N^3 on the actual macroscopic torus. With log N=O(b), the
+constant C_p in the long buffer can be chosen so that N^3 d_b=o(a^p)
+for any prescribed p. Thus (2) stays strictly below one uniformly at
+the SHORT CENTRAL separation j=AR, even on unbounded endpoint sources.
+The original long-buffer estimate by itself applied at the longer
+separation n. Both the distant end weights and the near cap values
+have been integrated in (2).
+
+5. Consequence for late heat and what remains
+
+For Y equal to the last observation record, let U,V be the two central
+cuts. Let M=exp(-aH) be the actual stationary transfer and let
+g=exp(-sH/2)f for a centered physical cut function f. Define
+G(s)=||g||^2 and I_Y(g) as the average of E Var(g(U)|Y) and
+E Var(g(V)|Y). If q is the uniform bound in (2), then
+
+  G(s)-G(s+aj) >= (1-q) I_Y(g)
+             + (1/2) E |E[g(U)-g(V)|Y]|^2.                         (3)
+
+This follows from total variance and E|g(U)-g(V)|^2/2. It is an
+estimate on the original Wilson probability law with moving induced
+boundaries and physical ambient end weights. There is no source
+supremum or error at scale a in (3). At a specified tube the ordinary
+stationary probability of the short exterior/cap failure is
+<=C exp(-c b^(1/4)), by the cited moving-boundary note, section 6;
+the long-buffer tests have the stronger marked bound (9) in the
+conditional exchange note. These are probabilities under the original
+law. They do not bound the fraction of a given source's innovation
+retained. The unproved input is a source-relative lower bound on (3)
+divided by aj G(s) on sufficiently late actual sources, with a common
+positive rate and with convergence to the continuum diagonals.

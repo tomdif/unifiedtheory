@@ -1,0 +1,196 @@
+Five Wilson periods remove the vacuum action from the fourth-moment test
+19 November 2026
+
+1. A measured bound with both vacuum endpoints removed
+
+Use the positive Wilson transfer K on spatial (2m)^3 at b>0, or the
+positive discrete-theta direct sum of CenterNeutralWilsonSeedFrom-
+TwistedRectangles.txt. Its largest eigenvalue is simple. Write
+Z_r=Tr K^r, p_i=lambda_i^m/Z_m, p=p_0, x=(1-p)/p, d_i=K'_ii/lambda_i,
+u=sum p_i d_i and B=K'-uK. Choose a basis diagonalizing K' within
+each degenerate energy block. In the crossing strip H_m<=0.05 the
+true thermal odds satisfy x<=x_*=0.026. Primes change the coefficient
+of every Wilson plaquette. At separation 1<=d<m use the weights
+
+    w_ij(d)=lambda_i^(m-d-1) lambda_j^(d-1) |B_ij|^2/Z_m.
+
+Their sum is the actual covariance of the whole one-tick actions.
+For c in [1,1+x_*] put
+
+    F_c(d)=sum_ij w_ij(d)(1-c p_i)^2 (1-c p_j)^2,
+    A_*=(1+x_*)/(1-x_*)^4.                                       (1)
+
+The following estimates are exact at finite regulator:
+
+  Var_p(d_i) <= A_* min_c F_c(d)
+             <= A_* sum_(i,j>0) w_ij(d).                           (2)
+
+In the first inequality, each i>0 has c p_i<=x_*: indeed p_i<=1-p
+and p>=1/(1+x_*). Its diagonal contribution to F_c is at least
+(1-x_*)^4 p_i(d_i-u)^2. Also p(d_0-u)=-sum_(i>0) p_i(d_i-u), so
+
+    Var_p(d_i) <= (1/p) sum_(i>0) p_i(d_i-u)^2.
+
+All other contributions to (1) are nonnegative. For the second
+inequality take c=1/p, which lies in the *known* interval. Whenever
+either index equals zero the term vanishes. The remaining factors
+are <=1 because 0<=p_i/p<=1. Thus the success of (2) does not require
+any upper bound on the vacuum-to-excitation action spectrum, on the
+vacuum diagonal, or on a continuum vacuum trace-field inverse moment.
+
+There is no fitted Perron level in the measurement of the minimum.
+If v_0=1,v_1=-2c,v_2=c^2, then exactly
+
+ F_c(d)=sum_(a,b'=0)^2 v_a v_b'
+   Tr[K^(m-d-1+am) B K^(d-1+b'm) B]/Z_m^(1+a+b').                (3)
+
+Here b' is an integer, distinct from the bare coupling. A term in
+(3) is the two-action observation at separation d+b'm on the true
+(1+a+b')m circle, centered at the *base* m-circle mean in B, and
+multiplied by Z_((1+a+b')m)/Z_m^(1+a+b'). All coupling and spatial
+parameters agree. The needed periods are m through 5m. The powers
+of Z_m in (3) compensate any scalar transfer normalization exactly,
+including when the raw partitions are very small. Normalized cover
+partition ratios are simply Tr rho_m^(1+a+b'), all between zero and
+one. The polynomial is quartic, nonnegative, and its minimum can be
+obtained from its endpoints and interior real stationary points. The
+diagonal projection and the unknown p enter only the proof. A
+subtraction of differently centered cover *covariances* by themselves
+would omit the corresponding changes of mean.
+
+Any nonnegative time weights of sum one can replace w_ij(d) on both
+sides of (2). Use the same scalar c at every separation in this
+average. In particular set V=(2m)^3, f_d=(1-cos(2 pi d/m))^3 and
+J_c=V^(-1) sum_(d=1)^(m-1) f_d F_c(d). Since sum f_d=5m/2 for
+m>=8 and the diagonal contribution is independent of d, one gets
+
+ |partial_b Phi(H_m)|^2 <= m^2 Var_p(d_i)
+      <= (16/5) A_* m^4 min_c J_c
+      <= (16/5) A_* m^4 V^(-1) sum_(d=1)^(m-1) f_d
+                                    sum_(i,j>0) w_ij(d).           (4)
+
+The derivative is the exact one in SeparatedWilsonActionAtTheEntropy-
+Crossing.txt, section 1. Its crossing test thus works with this
+finite-cover bound. Uniform boundedness/tightness of the fourth
+time moment of the doubly excited weights alone implies the same
+sufficient result by that note's short-distance and annular split.
+Together the covers have physical periods at most five times that
+of the original box. No infinite-period limit is needed. Controlling
+the signed quartic sum to the precision required by (4), or its
+doubly excited upper bound at weak coupling, is an open estimate.
+
+2. Why homogeneous pressure alone does not control the full fourth moment
+
+All marked kernels in (3) are the canonical Wilson derivative. The
+following comparison uses original Wilson fields to specify precisely
+one obstacle to bounding that derivative from homogeneous partition
+data. It applies to the ordinary positive physical transfer on any
+fixed matched regulator. At any b_0>0 there are gauge-equivariant,
+Haar-preserving local changes of spatial link coordinates W_t for
+which, for every kappa in R, the positive symmetric transfer family
+
+       Ktilde_b=W_(kappa(b-b_0)) K_b W_(kappa(b-b_0))^*
+
+has all the same homogeneous partitions, eigenvalues and thermal
+entropies at every b, and Ktilde_(b_0)=K_(b_0) exactly. Its separated
+positive action covariance, however, can be made arbitrarily large
+at *each* 1<=d<m at b_0. This is a change of derivative when adjacent
+time slabs are allowed to have different couplings.
+
+Here are explicit allowable generators. Write the usual K=M C M
+on gauge-invariant fields, where M>0 is the nonconstant magnetic
+half-weight, and C the positive product of central link convolutions
+normalized to preserve constants. The conclusion also holds with its
+scalar raw normalization. The Perron function h cannot be constant:
+otherwise CM=k/M for k>0, contradicting positivity of C since
+<M-mean M,C(M-mean M)>=k(1-(mean M)(mean 1/M))<0. The transfer
+kernel is smooth on the finite product, so h is smooth as well.
+
+At a link e choose three based spatial plaquette loops at its tail
+using no e and having independent private edges. For example take
+the three elementary plaquettes in the negative coordinate octant.
+Their imaginary quaternions span R^3 on an open dense set of link
+configurations: their determinant is real analytic and can be
+nonzero by setting three private edges to i,j,k with compatible
+orientations and all other edges to I. For any one loop take its
+imaginary component X and act on e by U_e -> exp(t X) U_e. This
+flow is Haar preserving, since X depends only on other links, and
+gauge equivariant, since X transforms at the tail. If every one
+of the three generators at every e annihilated h, its differential
+would vanish on a dense set and hence everywhere. Thus some local
+generator D on functions satisfies Dh!=0. D is skew-adjoint on
+smooth functions and h is real, so Dh is orthogonal to h. The
+commutator kernel is smooth at fixed regulator. At b_0,
+
+     Ktilde'=K'+kappa[D,K],       [D,K]h=(lambda_0-K)Dh!=0.
+
+The commutator has zero compression on each energy eigenspace,
+so u and every diagonal energy-block response stay the same.
+It has at least one nonzero vacuum-to-excited entry. In the exact
+positive spectral sum for each separated covariance the coefficient
+of kappa^2 is therefore strictly positive. The same is true for
+any nonempty positively weighted annulus. This demonstrates the
+lack of a homogeneous-pressure or homogeneous-spectrum determination
+of the full separated response even with local positive one-tick
+kernels. The canonical modulated Wilson pressure chooses a definite
+derivative and is unaffected by this comparison. Equation (4)
+removes exactly the indicated vacuum transitions from its upper
+comparison; excited-to-excited responses can still remain.
+
+3. A uniform fourth moment and annular bound at strong coupling
+
+For the ordinary positive Wilson law there is a direct bound on the
+*unfiltered* moment for q=min(18 tanh b,9b)<1. It is uniform in both
+the spatial volume V and the temporal period. With gamma(d) the
+covariance of the canonical spatially summed one-tick actions, put
+
+   U_4=V^(-1) sum_d d_*^4 |gamma(d)|.
+
+The following estimates in lattice ticks hold on the periodic boxes
+with side lengths >=4:
+
+ U_4 <=1152 [1/(1-q)+q/(8(1-q)^2)+q^2/(6(1-q)^3)],             (5)
+ V^(-1) sum_d exp(theta d_*) |gamma(d)|
+       <=288 exp(theta)/(1-mu(theta)),
+ mu(theta)=(q/18)[12+2cosh(theta)+4cosh(theta/2)]<1.              (6)
+
+For the comparison use the single-link bound from section 5 of
+SeparatedWilsonActionAtTheEntropyCrossing.txt. Let P be the random
+walk from a link to one of the 18 other-link incidences in its six
+plaquettes, uniformly, with multiplicity. Conditional single-link
+influences are bounded by q P. The usual finite-volume comparison
+with the four members of a second plaquette fixed, and the range
+bound for covariance, yield
+
+ |Cov(s_p,s_f)| <= sum_(e in p,l in f) sum_(j>=0) q^j P^j(e,l).
+
+This also holds for overlapping faces: include j=0 for a directly
+fixed link and overcount later visits to the fixed set. The price
+range two on either side cancels the factor four in the range-product
+bound. Sum over the four initial edges and over the initial one-tick
+plaquette weights, whose sum is 6V. Across all final ticks the sum
+of final face weights incident to a given final link is six: each
+spatial face is included twice with weight 1/2. Initial and final
+edge midpoint times lie within one tick of the difference of the
+two mark times. Thus d_*<=1+|X_j|, where X_j is the lifted time
+displacement of a j-step incidence walk.
+
+Every one-step increment has a symmetric conditional distribution.
+For a temporal input link the multiset of time increments consists
+of six zeros and six copies each of +/-1/2. For a spatial input it
+has twelve zeros, one copy each of +/-1, and two copies each of
++/-1/2. The conditional second moment is 1/6 in either case and
+the fourth is <=1/8. Expanding the fourth power at each step gives
+E X_j^2=j/6 and E X_j^4<=j(j-1)/12+j/8. Since
+(1+|X_j|)^4<=8(1+X_j^4), summing the geometric series proves (5).
+The maximum conditional exponential moment times q is mu(theta):
+the spatial row exceeds the temporal row by
+(q/18) 4(cosh(theta/2)-1)^2. Iterating on the lifted walk and
+using exp(theta |X_j|)<=exp(theta X_j)+exp(-theta X_j) proves (6).
+In particular the fourth moment above d_*>=R is at most
+288 exp(theta)(8/(e theta))^4 exp(-theta R/2)/(1-mu(theta)).
+At fixed q<1 this controls the portion with physical separation at
+least r by taking R=r/a. As q approaches one the allowed inverse
+length is of order sqrt(1-q), since mu(theta)/q=1+theta^2/12+
+O(theta^4). These estimates do not control the weak-coupling
+continuum trajectory.

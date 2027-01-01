@@ -1,0 +1,448 @@
+Coarse Wilson graph fibers and positive transfer at a physical clock
+19 November 2026
+
+An entire coarse graph of bare spatial holonomies may be fixed to the
+identity at the middle of an original Wilson slab. The full endpoint
+law, its positive exchange capacities and its variational gap change by
+a relative factor tending to one. Another reversible positive channel
+can be made to forget that graph exactly at each measured cut, with an
+explicit multiplicative comparison to the original positive edge law.
+The dynamics left on the fine links still needs a physical lower bound.
+
+1. Uniform private-link estimate, including prescribed graph values
+
+On a nondegenerate finite periodic spatial lattice take the stationary
+homogeneous SU(2) Wilson process with fine clock a, coupling b, cut
+law pi and symmetric Perron Markov transfer P. A coarse graph G has
+K edge-disjoint segments of length at least d, with at least c d
+private links per segment and no plaquette containing two private links
+anywhere on the chosen cut. A coarse cubic grid with sufficiently long
+edges satisfies this selection requirement. Write nu_H for product Haar
+on oriented segment holonomies and nu for the actual graph marginal.
+Keep all unselected links and temporal connectors in a stationary slab,
+with the selected cut strictly inside. The true conditional law on
+the private links is a product of translated one-link SU(2) densities
+with resultant at most 6b. Equations (1)-(2) of
+LongWilsonGraphHolonomiesAgainstTheFullPhysicalCut.txt give
+
+        exp(-zeta) <= density(G | retained)/dnu_H <= exp(zeta),
+        zeta=C K exp[-c d/(1+b)].                                  (1)
+
+Here and below density notation means Radon-Nikodym derivative. Each
+nontrivial Fourier degree l contributes at most exp[-c l d/(1+b)]
+before its polynomial dimension factor. Products across disjoint
+segments give (1) when d/(1+b) is sufficiently large. It follows that
+the density relative to nu conditional on ANY sub-record of the
+retained variables is between u^(-1) and u, where u=exp(2 zeta).
+This includes either or both entire end cuts, an arbitrary number of
+ticks from the selected cut. To include a prescribed graph value of
+zero Haar probability, use a continuous density version. With all other
+variables fixed trade one private SU(2) link per segment for the
+segment holonomy, holding the remaining private coordinates fixed.
+Left/right products and inversion preserve Haar. Integration of the
+strictly positive continuous finite-regulator integrands gives a
+strictly positive continuous density in z, including at z=(1,...,1).
+The same argument with finite end cuts fixed, or the one-link Fourier
+bound before averaging, gives (1) for this version. Conditional
+prediction statements otherwise hold for almost every cut/graph value.
+
+One may work first on the raw compact link space, lift stationary
+paths with the true temporal connectors, and map endpoints to the
+gauge-orbit space or its flat-center quotient. All pointwise measure
+bounds survive that pushforward, including for a fixed raw middle z.
+One need not posit the center symmetry of a pinned raw graph. When
+G must itself be a cut observable on such a quotient, use the graph's
+gauge/flat-center orbit there. Conditional density bounds given this
+coarser observation follow by averaging (1).
+
+2. A single prescribed graph in the original slab
+
+Fix an integer j>=1. Let M(dx,dy)=pi(dx)P^(2j)(x,dy) be the true
+two-end law. Let M_z be that law conditional on G(X_j)=z, with the
+regular version above. Its two identical marginals are denoted pi_z.
+For ANY prescribed z,
+
+            u^(-1) M <= M_z <= u M,
+            u^(-1) pi <= pi_z <= u pi.                            (2)
+
+Indeed, the likelihood ratio of M_z to M is exactly the posterior
+density of the middle graph at z relative to nu. The two end cuts are
+both retained in (1). Given the complete middle cut, the two ends are
+independent identically distributed j-step Wilson futures by stationarity
+and reversibility. Consequently M_z, disintegrated against pi_z, is
+a reversible positive-semidefinite Markov transfer S_z. The same is
+true on projected endpoints: the quadratic form is the mean conditional
+square of the future source given the complete middle cut. These
+statements refer to the one specified slab, with all fine fluctuations
+integrated. They do not replace a conditioned chain by a homogeneous
+Wilson chain with frozen links at every slice.
+
+Write gap(T) for the infimum of the ratio of
+int |f(x)-f(y)|^2 dM_T/2 to inf_c int |f-c|^2 dpi_T over nonconstant
+functions on the chosen cut space. Then
+
+       u^(-2) gap(P^(2j)) <= gap(S_z) <= u^2 gap(P^(2j)).          (3)
+
+Both numerator and denominator compare by (2), also for unbounded
+square-integrable real or complex sources. If a positive six-cut
+measure has paired-edge capacities C M_z tensor M_z and opposite-node
+lower bounds alpha pi_z tensor pi_z, the SAME measure for the original
+clock has C_true<=u^2 C and alpha_true>=u^(-2)alpha. This transfers in
+both directions. In the notation of SixWilsonCutsAndPositiveExchange-
+Couplings.txt, section 1, a certificate on the one explicitly selected
+flat coarse graph therefore gives
+
+                 gap(P^(2j)) >= alpha/(2 C u^4).                  (4)
+
+There is no paid probability of the identity graph, no trace denominator
+and no factor depending on the duration of this slab. Equation (3)
+also limits what this pin alone can gain. A better contraction order
+than the unconditioned one cannot come from selecting a specially
+favorable coarse holonomy. The missing estimate is on all fine
+endpoint sources for the remaining, fluctuating Wilson degrees of freedom.
+
+3. A reversible positive channel with exactly forgotten graph
+
+Use a quotient-valued G if the endpoint space has been quotiented.
+Put q_x(z)=dLaw(G(X_j)|X_0=x)/dnu(z). By (1) and time reversal
+u^(-1)<=q_x<=u. Disintegrate the true j-step transition and set
+
+    B(x,dy)=P^j(x,dy)/q_x(G(y)),      mu(dy)=int pi(dx) B(x,dy).
+
+For each regular x the row has mass one and gives G(y) law exactly nu,
+independent of x. Also u^(-1)<=dmu/dpi<=u and mu_G=nu. Regard B as
+mapping L2(mu) to L2(pi), so its Hilbert adjoint B* is the reverse
+Markov channel. On the output cuts S=B*B is reversible, positive
+semidefinite and Markov. Its law and exact cancellation are
+
+     M_S(dy,dy')=int pi(dx) B(x,dy)B(x,dy'),
+     u^(-2) M <= M_S <= u^2 M,        S Q_G=Q_G S=Pi_mu,          (5)
+
+where Q_G is now conditional expectation in mu. The first inequality
+follows by comparing each B to its own true j-step transition before
+integrating. The cancellation follows because Bf is constant for every
+graph-measurable f. Relative comparison of M_S controls the paired
+capacities in either direction, including on rare events, and gives
+u^(-3) gap(P^(2j))<=gap(S)<=u^3 gap(P^(2j)). For a six-cut certificate
+the ratio alpha/C transfers at price at most u^6. If S is iterated n
+times, integrate the n two-end laws with the n-1 intermediate marginal
+denominators: the joint path density relative to the true 2j-tick path
+at these cuts is in [u^(-(3n-1)),u^(3n-1)]. For a single physical
+clock choose j near tau/(2a) directly; no accumulated fine-clock
+error is necessary. S is an auxiliary reweighting, and M in (5)
+always denotes the unchanged original Wilson law.
+
+This has a useful sufficient test on actual fiber conditionals.
+Disintegrate B(x,dy)=int nu(dz) B_z(x,dy). B_z(x,.) is exactly
+P^j(x,. | G(y)=z). Let mu_z=int pi(dx)B_z(x,.), and let c_z in [0,1]
+be the centered L2 norm of B_z:L2(mu_z)->L2(pi). For every centered f,
+subtract E_mu[f|G] on each fiber. Its graph part has zero B image.
+Cauchy-Schwarz in z then gives
+
+        gap(S)=1-||B||_centered^2 >= int (1-c_z^2) dnu(z).        (6)
+
+Indeed ||int B_z f_z dnu|| <= int c_z ||f_z|| dnu after the fiber
+means are removed. A positive loss on a positive fraction of graph
+values suffices. In fact each individual c_z has a two-sided test.
+The law of two latent cuts x,x' obtained by reflecting through B_z
+at common y (transfer B_z B_z* on L2(pi)) is the integral of
+p_j(x,y)p_j(x',y) against pi(dy|G=z) times
+
+                 1/[q_x(z) q_x'(z) m_z(y)],
+
+with endpoint reference pi tensor pi, p_j the true j-step density
+and m_z(y)=dmu_z/dpi(.|G=z) in [u^(-1),u]. This last bound follows
+from integrating p_j(x,y)/q_x(z) against pi(dx). Without the three
+denominators the density is exactly M_z in section 2 relative to pi
+tensor pi. Thus this two-latent-cut pair law lies between u^(-4) M
+and u^4 M. The latent marginal is precisely pi, and the squared
+centered norm of B_z equals that of the reflected channel in the
+sense ||B_z B_z*||_centered=c_z^2. Hence, for regular z,
+
+    u^(-4) gap(P^(2j)) <= 1-c_z^2 <= u^4 gap(P^(2j)).             (7)
+
+A physical squared singular-value loss on one regular fiber suffices.
+For a nonsmooth quotient observation a specified exceptional fiber
+requires a chosen regular density version; the raw identity midpoint
+pin in section 2 avoids that issue. A positive estimate of c_z itself
+in the macroscopic Wilson regime is still needed.
+
+4. Exact balancing of slow positive banks, including vanishing masses
+
+Return to the original pi. For any measurable event D of mass 0<p<1,
+let theta_l(D)=Pr(X_0 in D,X_l outside D)/[p(1-p)].
+Choose one contractible elementary plaquette, with four distinct
+edges, and take each graph segment's Haar pivot outside this plaquette.
+Such pivots exist on the long disjoint segments, even when all fine
+links occur in the graph. On each raw graph fiber the nonpivot links
+are independent under conditional product Haar; the true conditional
+cut density is strictly positive relative to this measure. The real
+half trace T of the plaquette is a gauge- and flat-center-invariant
+scalar and has atomless law on every such fiber: after the three other
+plaquette links are fixed the remaining Haar half trace is atomless.
+Mixture also gives atomlessness on the graph gauge/center quotient.
+Restricting the conditional law to D or its complement preserves
+atomlessness.
+
+Let q(z)=pi(D|G=z). Given any l>=1, the absolute difference between
+E[P^l 1_D |G] and p is at most (u-1)min(p,1-p) by (1), applied to
+either D or its complement on the far cut. On D, 1_D-P^l 1_D>=0,
+and on the complement it is nonpositive. Stationarity gives the exact
+L1 difference 2p(1-p)theta_l(D). Therefore
+
+ int |q-p| dnu <= 2p(1-p)theta_l(D)+(u-1)min(p,1-p).             (8)
+
+Make D° by removing the excess q-p from D, or adding p-q from its
+complement, on each fiber. Use a conditional quantile of T restricted
+to the relevant set; a measurable choice follows from its conditional
+distribution function at rational thresholds. Then pi(D°|G)=p exactly
+almost everywhere, and pi(D triangle D°)=int |q-p|dnu. Invariant
+tests and the invariant tie breaker give an invariant D° on the
+chosen quotient. The outgoing flow is half the mean absolute
+difference of the endpoint indicators. Changing the bank changes this
+flow by at most pi(D triangle D°). For every integer j>=1, taking
+l=j in (8) proves
+
+                     theta_j(D°)<=3 theta_j(D)+2(u-1).            (9)
+
+There is no inverse rare-event probability in the additive error.
+More generally the first term is theta_j(D)+2theta_l(D); the
+independence of all graph readings and the D° bit is an exact
+single-cut statement. Thus if every balanced D° satisfies theta_j>=s
+at a common physical clock, then all D satisfy theta_j>=(s-2(u-1))/3.
+For s>2(u-1) the standard reversible Cheeger inequality gives
+
+                   gap(P^j)>=[s-2(u-1)]^2/72.                     (10)
+
+Indeed for p<=1/2 the conductance flow/p is at least half the
+normalized theta lower bound. This reduces the positive-event test
+to sets of equal mass on every graph fiber. It does not control the
+full positive-flow cost on those sets.
+
+5. Why independently filling the fine fibers is a different assertion
+
+Let Q denote the original L2(pi) conditional expectation onto G and
+restrict to centered functions. By (1), ||Q P^k||<=u-1 for every
+integer k>=1. If j>=2, functional calculus gives ||Q P^(j/2)||<=u-1
+as well: use P^(j/2)=P P^(j/2-1). No fractional-power Markov
+interpretation is needed. In quadratic-form order,
+
+    0<= P^j-P^(j/2)(I-Q)P^(j/2) <=(u-1)^2 I.                    (11)
+
+The nonzero spectra of the subtracted approximation in (11) and
+(I-Q)P^j(I-Q) coincide, by exchanging the factors AA* and A*A.
+At finite regulator compactness and min-max show that each ordered
+nonvacuum eigenvalue of P^j differs from the corresponding eigenvalue
+of the fiber-mean-zero compression by at most (u-1)^2, counting
+multiplicity and padding with zero when necessary.
+
+Take an exact coarse six-cut probability with paired-edge law equal
+to the product of the genuine coarse edge law with itself. If, given
+its six labels, one draws all six fine cuts INDEPENDENTLY from their
+pi graph conditionals, the lifted one-edge operator is QP^jQ, and
+the paired-edge law is the product of this edge law with itself. In
+particular each balanced event has the independent Bernoulli flow
+p(1-p) in a lifted edge. If C times the true paired-edge law dominates
+this lift, testing exits on both edges forces C>=theta_j(D°)^(-2).
+For all centered sources there is also the uniform spectral condition
+
+                  C >= [1-||P^j||_centered+(u-1)^2]^(-2).         (12)
+
+Indeed product domination charges at least the square of the essential
+supremum of the single-edge density ratio. The single-edge Dirichlet
+form of the independent lift is exactly the variance on ker Q. Its
+comparison to the true Dirichlet form and (11) give (12). Exact
+C=1 is impossible if ker Q contains a nonzero physical vector and the
+true transfer is injective: total mass forces equality of the two edge
+laws, yet QP^jQ kills ker Q and P^j does not. The tie-breaking plaquette of section 4
+supplies such vectors by subtracting its conditional mean.
+These bounds do not exclude a correlated lift which restores the
+true fine fluctuations, or prove divergence at a fixed physical
+clock in a theory with a genuine gap.
+
+When b is comparable to log(1/a), log N=O(b), K<=C N^3 and
+d>=b^(2+eta) for some eta>0, u-1=o(a^p) for every fixed p. The
+physical grid spacing a d can still vanish. Equations (2)-(12) are
+stationary finite-regulator statements. They require neither ergodic
+clustering in physical infinite volume nor convergence of the
+stationary construction to an ordered thermal continuum limit.
+Establishing that latter connection is a separate requirement for a
+continuum mass claim. No positive limiting gap has been obtained here.
+
+6. The actual homogeneous transfer with the graph pinned at every tick
+
+There is a stronger conclusion for the original bare transfer. Let
+Haar_X be the product Haar law of the fine spatial links. At a
+fixed regulator let K(x,y) be the symmetric positive Wilson kernel
+with the temporal gauge variables integrated out, let h be its strictly
+positive continuous Perron vector normalized in L2(Haar_X), and let
+lambda be its Perron root. Then pi=h^2 Haar_X and
+p(x,y)=K(x,y)/(lambda h(x)h(y)) is the density of P against pi.
+This raw-link operator has physical nonzero spectrum: the kernel is
+separately gauge-invariant in x and y, so the orthogonal complement
+of gauge-invariant functions is in its null space.
+
+Fix a RAW graph value z, e.g. all segment holonomies equal to I.
+Use Haar_X^z for the conditional fine-link Haar measure defined by
+the product-preserving change of coordinates in section 1. Write
+
+ kappa_z=int h^2 dHaar_X^z,      pi^z=h^2 Haar_X^z/kappa_z.
+
+This pi^z is the middle one-cut measure. It differs from the ENDPOINT
+marginal pi_z in section 2. Let T_z on L2(pi^z) have kernel p(x,y)
+against pi^z with x,y both in this same fiber. T_z is compact and PSD:
+the continuous kernel p is positive definite on all finite point sets.
+Indeed its quadratic form on any combination of point masses is the
+limit of positive forms on continuous approximate identities for the
+full-support pi. Restricting such a kernel to a compact fiber preserves
+positive definiteness and hence the PSD operator property. Its continuous
+strictly positive kernel gives a simple top eigenvalue lambda_0(z)>0.
+Under the unitary multiplication by h/sqrt(kappa_z) from L2(pi^z)
+to L2(Haar_X^z), T_z is EXACTLY the bare Wilson kernel K restricted
+to the fiber, integrated against Haar_X^z, times 1/(lambda kappa_z).
+Thus the normalized transfer eigenvalues of T_z describe the model
+with the specified original spatial graph holonomies fixed at EVERY
+fine tick, all other fine links and the temporal connectors integrated.
+The original h restricted to the fiber need not be its Perron vector.
+The scalar and the unitary cancel from normalized eigenvalue ratios.
+
+Define J:L2(pi)->L2(pi^z) by Jf=(Pf) restricted to the fiber. It is
+bounded at fixed regulator by continuity and compactness. Its two
+covariances have kernels
+
+ J*J : k_z(x,y)=int p(x,v)p(v,y) dpi^z(v)         against pi,
+ JJ* : p_2(v,v')=int p(v,x)p(x,v') dpi(x)         against pi^z.
+
+The midpoint posterior bound (2) gives for every raw x,y and fixed z
+
+               u^(-1) p_2(x,y) <= k_z(x,y) <= u p_2(x,y).        (13)
+
+One may first apply it almost everywhere; p_2,k_z and the graph
+marginal are continuous and strictly positive in the raw coordinates,
+so it extends to every x,y,z. In particular it holds for x,y in
+the singular fiber itself. There k_z is the kernel of T_z^2. With
+delta=u-1 and positive kernels acting on the indicated Hilbert spaces,
+pointwise absolute domination implies norm domination by testing |f|,|g|:
+
+ ||J*J-P^2||<=delta,      ||JJ*||=||J*J||<=u,
+                          ||T_z^2-JJ*||<=delta u.                 (14)
+
+J*J and JJ* have identical nonzero eigenvalues with multiplicity.
+Order the nonnegative eigenvalues of P and T_z decreasingly as rho_i
+and lambda_i(z), padding with zeros as necessary. Apply compact
+self-adjoint min-max twice in (14), so with rho_0=1,
+
+      |lambda_i(z)^2-rho_i^2| <= (u-1)(1+u)=u^2-1,
+      |[lambda_i(z)/lambda_0(z)]^2-rho_i^2| <= 2(u^2-1).         (15)
+
+For the second bound use lambda_i/lambda_0<=1 and the first bound
+at i=0. By telescoping powers in [0,1], for every integer n>=1
+the same comparison at time 2na costs at most 2n(u^2-1). Equivalently,
+where either physical excitation energy stays bounded and u-1=o(a),
+the corresponding energy in the other model differs by O((u^2-1)/a);
+use the Lipschitz bound for the logarithm near one. These statements
+compare all ordered transfer eigenvalues, including multiplicities,
+without a claim that the eigenfunctions themselves are nearly equal.
+For a pin with lambda_1/lambda_0<=exp(-a m), (15) gives
+rho_1^2<=exp(-2am)+2(u^2-1), so a fixed positive physical lower
+bound on this pinned model transfers with a vanishing loss. If either
+spectrum has an exact null space, no physical energy is assigned to
+its zero transfer eigenvalues in this comparison.
+
+Gauge and center require care. A literal fixed raw graph reduces the
+available vertex gauges to its stabilizer. The kernel restricted to the
+fiber is separately invariant under that stabilizer; all extra fiber
+functions orthogonal to its invariant space are killed, and (14)-(15)
+control every remaining nonzero eigenvalue. A fixed raw identity graph
+can break the flat electric center when it includes noncontractible
+cycles, so its ordered spectrum above corresponds to the WHOLE original
+physical gauge sector. One should not label its individual eigenvectors
+as representations of a flat-center action that moves the fiber.
+For a center-neutral comparison alone, first use the separately
+center-averaged kernel p_neu(x,y)=average_c p(x,c y) on the original
+raw variables. Its nonzero spectrum is the neutral spectrum because
+P commutes with the center projection. In (13) the product under the
+integral becomes an average of p(c^(-1)x,v)p(v,c' y); apply (13)
+termwise and use center covariance of P^2. Hence (14)-(15) hold for
+that kernel too, with the very same pi, pi^z and u. Its bare realization
+includes the corresponding independent center averages at the TWO
+sides of each kernel (equivalently a center sum at each step); it is
+not automatically the unaveraged identity-pin transfer. A formulation
+on the center-orbit graph, which conditions on the orbit of the
+prescribed graph rather than a chosen raw representative, gives the
+same center-neutral construction after projecting endpoints.
+
+7. What remains coupled across each face of a coarse cube
+
+An identity graph on the ordinary cubic skeleton of spacing d leaves
+the plaquette interactions across every coarse face intact. For a direct
+check choose, away from the coarse one-dimensional edges, two parallel
+fine links in direction 2 on adjacent sides of a plane normal to 1.
+The two links are the opposite sides of a single elementary 12 face.
+At N>=4 it is their only shared face. Neither belongs to the pinned
+graph. Conditional on all remaining links and temporal connectors near
+the identity, the weight of these two variables g,h at this cut is a
+product of individual positive factors times
+exp[b Re(g h^(-1))] at the identity exterior (Re is the half trace).
+Neighbors of that exterior give the continuous perturbation of this
+expression. In the log cross ratio for the four center points
+(g,h)=(I,I),(-I,-I),(I,-I),(-I,I), the individual factors cancel;
+the ratio itself is exp(4b). The dependence can be read by traces
+of small contractible loops returning on their respective sides.
+At the identity exterior these are Re g and Re h. Shrinking caps
+of their values about +/-1 give the same limiting cross ratio.
+Identity neighborhoods inside the fiber have positive conditional
+Haar measure. Thus the bare pinned action does not become a product
+of independent coarse boxes, even when conditioning all otherwise
+unused fine data. No external gauge choice supplies the missing
+face pinning for free.
+
+The error for (15) at a physical clock requires (u-1)/a small.
+On b comparable to log(1/a), N on the order of an inverse power
+of a and K<=C N^3, the choice d>=b^(2+eta) is sufficient with room
+for a graph of physical spacing a d tending to zero. The unrestricted
+shrinking-box gap result for N up to a small multiple of b^(1/5) in
+PeriodicWilsonGapWithSeparatedSeamFaces.txt concerns a different
+geometry and a shorter scale. It cannot be inserted into (15) by
+treating the still-coupled coarse cubes as independent periodic boxes.
+Neither the comparison nor the cross-ratio test controls the physical
+gap of the fine residual system. All conclusions use the true
+stationary finite-regulator Wilson transfer.
+
+8. A gauge-invariant example of the static singular fiber
+
+Section 3 of WilsonWindingBridgesAndPinnedPhysicalTransfer.txt already
+treats simultaneous segment products on all fine lines and interior
+times, exact point pins with free endpoints, and every ordered level
+of the signed double-slab operator on those free endpoints. Here (15)
+concerns a different operator: the one-tick homogeneous transfer acting
+on the same restricted fiber at BOTH ends, with its own Perron root.
+The following closed-loop choice makes the identity fiber invariant
+under the full local vertex gauge group.
+
+For each of the three spatial directions take all N^2 straight
+periodic Polyakov loops, rooted at coordinate zero on their respective
+lines. These 3N^2 closed paths use disjoint fine edges. A simultaneous
+private-link selection also works on an odd torus. For N>=24 take
+phi:Z/N->Z/24 starting at zero with increments +1 or +2, assigning
+at most 23 of the latter so the total increment is divisible by 24.
+Select direction-i edges rooted at x only if
+sum_j phi(x_j)=8(i-1) modulo 24. Two cofacial parallel links have
+residues differing by one or two, and hence cannot both be selected.
+Bases of cofacial perpendicular edges are within two steps, whereas
+different direction residues have cyclic distance eight. On every
+line there are at least floor(N/24)-24 selected links: lift the
+increasing phase to integers for that circuit and charge each skipped
+residue to one of the at most 23 double increments. Thus for N
+sufficiently large, uniformly in parity, one can use
+
+                       zeta=C N^2 exp[-cN/(1+b)].
+
+With every loop prescribed equal to I on every cut the exact static
+model satisfies (15). This can make ALL these straight winding traces
+deterministic while preserving every ordered physical transfer energy
+in bounded windows to o(1) on a fixed physical torus. Gauge conjugation
+preserves I. A nontrivial flat electric center moves identity winding
+values to other fibers, so the sector qualification of section 6 still
+applies. Finely deformed loops and local plaquettes do not in general
+have fixed holonomy in this fiber.

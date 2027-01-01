@@ -1,0 +1,10 @@
+import UnifiedTheory.Audit.WilsonSublinearPowerBounds
+
+#print axioms UnifiedTheory.Audit.WilsonSublinearPowerBounds.chart_margin
+#print axioms UnifiedTheory.Audit.WilsonSublinearPowerBounds.relative_powers
+#print axioms UnifiedTheory.Audit.WilsonSublinearPowerBounds.subscale_reading
+#print axioms UnifiedTheory.Audit.WilsonSublinearPowerBounds.endpoint_pressure
+#print axioms UnifiedTheory.Audit.WilsonSublinearPowerBounds.geometric_recovery
+#print axioms UnifiedTheory.Audit.WilsonSublinearPowerBounds.margin_for_measure
+#print axioms UnifiedTheory.Audit.WilsonSublinearPowerBounds.coefficient_difference
+#print axioms UnifiedTheory.Audit.WilsonSublinearPowerBounds.fourth_price

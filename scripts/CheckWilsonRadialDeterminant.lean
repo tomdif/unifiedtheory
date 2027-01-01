@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonRadialDeterminant
+
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.radial_parameter
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.radial_square
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.fourth_power_loss
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.alias_pair_square
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.alias_pair_cube
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.alias_product
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.principal_product
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.temporal_residual
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.spatial_residual
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.temporal_tail
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.spatial_tail
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.precision_error
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.trace_budget
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.common_margin
+#print axioms UnifiedTheory.Audit.WilsonRadialDeterminant.regularized_margin

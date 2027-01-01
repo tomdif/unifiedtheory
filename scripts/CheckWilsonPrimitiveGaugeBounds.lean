@@ -1,0 +1,9 @@
+import UnifiedTheory.Audit.WilsonPrimitiveGaugeBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveGaugeBounds.adcurl_difference
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveGaugeBounds.internal_cancellation
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveGaugeBounds.vanishing_gradient
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveGaugeBounds.difference_from_integral
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveGaugeBounds.gradient_feedback
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveGaugeBounds.endpoint_factor
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveGaugeBounds.projected_response

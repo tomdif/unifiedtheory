@@ -1,0 +1,164 @@
+LOCAL HAAR-CELL SWEEPS, GLOBAL ERROR, AND THE FINITE-RANK DISTINCTION
+2026-11-16. Ninth swarm round, parent derivation.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Actual geometric ingredients
+At each vertex x of a periodic spatial lattice, n>=4, take the three
+incoming links B_x. These blocks partition all spatial links. The
+construction in GaugeCovariantPositiveCells.txt uses contractible
+detours and two exterior anchors to define cell labels for B_x. All
+links determining those labels have both endpoints in the radius2
+graph ball around x. The frame is defined outside a Haar-null flag set.
+
+Let F_x be conditional expectation for PRODUCT HAAR given the exterior
+and these labels. It is a positive orthogonal projection, preserves
+the Haar constant1, and commutes with gauge and center transformations.
+Its fiber rank is(8k^3)^3. Unlike the earlier actual-pi conditional
+projection, its kernel and normalization are explicit and depend only
+on this finite geometric collar. It need not fix the true vacuum h.
+
+SwarmLocalHaarVacuumSurrogate.txt proves for the actual normalized Haar
+transfer T=K/lambda0, with all temporal gauge factors retained,
+
+ ||(I-F_x)T||^2<=rho_cell^2=243D_0 beta d^2/pi_number^2,
+ D_0=exp(6sqrt(3)d), d=2/k.                                 (1)
+
+The proof uses Haar cell Poincare and the actual all-input Haar
+smoothing estimate. There is no vacuum weight or beta in D_0.
+
+2. A bounded number of exactly commuting geometric layers
+If the root distance between x and y exceeds2, F_x and F_y commute.
+Indeed the selected blocks B_x and B_y are disjoint. Every selected
+link in B_y has target y. Since all link endpoints used in F_x's
+kernel lie in the radius2 ball of x, that kernel is independent of
+B_y. The converse holds too. Their Haar integrations therefore commute
+by Fubini, even if some fixed exterior parameters are shared.
+
+Join two roots when their distance is at most2. This graph has degree
+at most24: six unit displacements, six double displacements, and twelve
+mixed displacements, with coincidences only lowering the count on a
+small periodic torus. Greedy coloring uses at most25 colors. For a
+color class C_j define
+
+                     L_j=product_(x in C_j) F_x.             (2)
+
+Every L_j is again a positive orthogonal projection. It preserves1,
+gauge symmetry and center symmetry. Its member operations commute,
+so there is no ordering ambiguity inside a layer.
+
+Use at most r=25 layers and set R=L_r...L_1, S=R^*R. This produces
+an explicit positive, self-adjoint, positive-semidefinite Markov
+filter S on Haar space. It is a computational filter, not the physical
+transfer. It does not preserve the actual h exactly.
+
+3. Functional locality is proved, without assuming vacuum locality
+Describe the support of an observable by the target vertices of the
+links on which it depends. A layer in (2) changes no active variable
+except those whose targets belong to its color class. Each affected
+kernel can introduce only targets at graph distance at most2 from
+such a root. No other root of the SAME color lies in that enlargement,
+so there is no hidden propagation along arbitrarily many updates
+within one commuting layer.
+
+Consequently one R enlarges root support by at most50 nearest-neighbor
+steps, and one S by at most100. S^j enlarges it by at most100j. The
+filter is gauge and center compatible on the physical subspace.
+This is exact support control for initially local observables. It is
+not a statement that an arbitrary physical state has local support,
+and the filter depth j is not imaginary time.
+
+4. The honest all-input global approximation cost
+For commuting projections, I-product F_x<=sum(I-F_x). Therefore
+
+ sum_j||(I-L_j)Tpsi||^2
+          <=sum_x||(I-F_x)Tpsi||^2
+          <=N rho_cell^2||psi||^2, N=n^3.                   (3)
+
+The projection identity proved in SwarmLocalInnovationSweep.txt gives
+||(I-R)v||^2<=sum_j||(I-L_j)v||^2. Its palindrome also obeys
+I-S<=4sum_j(I-L_j). Hence
+
+ ||(I-R)T||<=sqrt(N)rho_cell,
+ ||(I-S)T||<=2sqrt(N)rho_cell.                              (4)
+
+For the actual vacuum Th=h the same estimates bound its disturbance.
+On an actual physical band T in[p_*,1], divide the right sides by p_*.
+These are actual-vacuum Hilbert-space bounds with a displayed volume
+cost. Replacing N by the number of layers r is invalid: one layer
+contains many projections whose total loss has not been bounded
+independently of their number.
+
+For example, making the second error at most epsilon by (4) requires
+rho_cell<=epsilon/(2sqrt(N)), giving k of order sqrt(beta N)/epsilon
+at fixed block size, in addition to a constant geometric lower bound.
+The fiber dimension then grows with volume. No independent local
+truncation theorem with fixed per-block resolution is inferred.
+
+The global total-Casimir budget in the interacting branch avoids this
+independent per-block overresolution: its allowed total energy still
+scales extensively with N, and its global rank grows exponentially
+with volume. It constrains total high representation energy rather
+than imposing the same cap on every block. Its global spatial
+nonlocality and its volume-dependent complexity remain explicit.
+
+5. Finite fiber rank and finite depth do not imply finite global rank
+Here is an exact two-coordinate test. It uses product Haar on the
+circle torus (x,y) in[0,2pi)^2 and is not a Wilson model. Partition
+the relative coordinate r=x-y mod2pi into I_0=[0,pi), I_1=[pi,2pi).
+
+Let F_x average x at fixed y within its CURRENT relative cell. Let
+F_y average y at fixed x within its current relative cell. Each is
+a positive orthogonal conditional expectation, with fiber rank TWO,
+preserving the constant vacuum. The cell geometry is determined by
+the other, adjacent coordinate, and both commute with common rotations
+(x,y)->(x+t,y+t). This is the minimal example of an exterior-dependent
+moving partition.
+
+For odd nonzero integer k and f_k(x,y)=exp(ikx), let
+a_k=(1/pi)integral_0^pi exp(ikr)dr=2i/(pi k), and let sigma(r) be+1
+on I_0 and-1 on I_1. Direct conditional integration gives
+
+ F_x f_k=a_k exp(iky)sigma(x-y),
+ F_y F_x f_k=|a_k|^2 exp(ikx)=4/(pi^2 k^2)f_k.              (5)
+
+Since F_y f_k=f_k, the positive self-adjoint palindrome
+V=F_y F_x F_y has eigenvalue4/(pi^2 k^2) on every such f_k. These
+functions are orthogonal for distinct k. Thus V has INFINITE global
+rank although every local fiber rank is2 and only three local
+conditional operations were used. Additional finite powers retain
+these nonzero eigenvalues and remain infinite rank.
+
+This does not deny that the local modules have small fibers. It
+disproves an automatic tensor-product interpretation of their repeated
+action when frames depend on coordinates updated by other blocks.
+The test is not a claim about the actual rank of the Wilson filter;
+that rank would need a separate proof.
+
+The conditional expectation onto the single GLOBAL label sigma(x-y)
+is different: its rank is2 and it kills every f_k with k!=0 by
+averaging over the common rotation. It is not V. A projection onto
+all global labels of a lattice likewise requires its own geometric
+diameter, approximation and retained-mode analysis; it is not supplied
+by composing the local fiber projections.
+
+6. What remains for the actual mass-gap route
+We now have explicit local positive gauge-covariant filters and a
+rigorous all-input approximation with its volume cost retained. Their
+construction has no unknown conditional vacuum weights. That does
+not remove the slow dynamics: coarse cell masses, the actual retained
+vacuum amplitudes, and spatial correlations can still encode them.
+
+A finite global tensor cutoff, a finite-depth local filter, and an
+exact-vacuum adapted module are different constructions. Their useful
+properties cannot be combined without proving compatibility. This
+note supplies the local filter and a sharp algebraic limitation; the
+other branches supply an extensive global representation budget and
+exact memory/normalization estimates. The terminal retained physical
+gap through order-one effective coupling remains unproved.
+
+The probe checks the original lattice dependency supports and coloring,
+the full noncommuting projection error inequalities, and independent
+conditional integrations in discretized circle examples. The infinite
+rank conclusion follows from the exact continuous formula (5), not
+from a finite numerical matrix. No continuum Wilson spectrum is
+computed or certified.

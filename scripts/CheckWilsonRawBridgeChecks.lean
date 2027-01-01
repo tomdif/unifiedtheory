@@ -1,0 +1,14 @@
+import UnifiedTheory.Audit.WilsonRawBridgeChecks
+
+#print axioms UnifiedTheory.Audit.WilsonRawBridgeChecks.relative_fixed
+#print axioms UnifiedTheory.Audit.WilsonRawBridgeChecks.commute_reciprocal
+#print axioms UnifiedTheory.Audit.WilsonRawBridgeChecks.move_inverse
+#print axioms UnifiedTheory.Audit.WilsonRawBridgeChecks.finite_reindex
+#print axioms UnifiedTheory.Audit.WilsonRawBridgeChecks.positive_split
+#print axioms UnifiedTheory.Audit.WilsonRawBridgeChecks.weighted_swap
+#print axioms UnifiedTheory.Audit.WilsonRawBridgeChecks.exchange_product
+#print axioms UnifiedTheory.Audit.WilsonRawBridgeChecks.ratio_cost
+#print axioms UnifiedTheory.Audit.WilsonRawBridgeChecks.auxiliary_redraw
+#print axioms UnifiedTheory.Audit.WilsonRawBridgeChecks.projection_variance
+#print axioms UnifiedTheory.Audit.WilsonRawBridgeChecks.clock_difference
+#print axioms UnifiedTheory.Audit.WilsonRawBridgeChecks.gain_exponent

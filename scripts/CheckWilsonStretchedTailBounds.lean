@@ -1,0 +1,10 @@
+import UnifiedTheory.Audit.WilsonStretchedTailBounds
+
+#print axioms UnifiedTheory.Audit.WilsonStretchedTailBounds.clipped_slope
+#print axioms UnifiedTheory.Audit.WilsonStretchedTailBounds.cut_test
+#print axioms UnifiedTheory.Audit.WilsonStretchedTailBounds.reflected_difference
+#print axioms UnifiedTheory.Audit.WilsonStretchedTailBounds.angular_step
+#print axioms UnifiedTheory.Audit.WilsonStretchedTailBounds.bounded_iteration
+#print axioms UnifiedTheory.Audit.WilsonStretchedTailBounds.bad_event_recurrence
+#print axioms UnifiedTheory.Audit.WilsonStretchedTailBounds.gaussian_absorption
+#print axioms UnifiedTheory.Audit.WilsonStretchedTailBounds.normalization

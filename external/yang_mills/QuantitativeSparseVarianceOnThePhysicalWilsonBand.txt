@@ -1,0 +1,272 @@
+Quantitative sparse-observation variance on the physical Wilson band
+18 November 2026. The constants below do not give a continuum mass gap.
+
+The sparse-pinning variance has an exact nonconstant kernel on the
+whole homogeneous slice space. On the actual centered energy band
+it has a strictly positive lower bound, uniform over vectors on that
+band. We give the cutoff dependence and a volume-independent local
+version of the analytic estimate. Throughout there are d spatial links
+at a cut; a is the temporal spacing; pi=h^2 Haar for the normalized
+positive Wilson vacuum h. Xi' is the full retained record plus both
+end spins of each failed temporal bond in the specified deletion.
+
+1. Which spatial changes have zero variance?
+
+Take a partition into k separated spatial colors, fixed with k bounded.
+At one cut and for one color c, the spatial fields h_e of that color
+depend only on its complement. Write G_e for |h_e|>=3.9, where h_e is
+the sum of four spatial opposite staples without beta. Let J_c(f) be
+the integrated conditional variance of f in the ACTUAL slice law pi
+given all links off c plus the values of the weak links e in c with
+G_e false. This record is available inside Xi', so I'_c(f)<=J_c(f).
+Stationarity equates the integrated one-cut variance for the symmetric
+pin rule with the average over both cuts used in the one-step estimate.
+
+For each e in c one also has
+
+  I'_c(f)>=exp[-C(1+beta)] E_pi[1_(G_e) Var_pi(f|all slice
+                                                    links except e)]. (1)
+
+Here is a proof that keeps the conditional probabilities. Condition
+also on all spacetime coordinates other than the one link at time
+zero. Whether e is unpinned at zero depends only on this complement;
+the pins on all other worldlines and times in c are determined by
+the retained record, without consulting e at zero. Thus on the
+unpinned event the conditional law after this additional disclosure
+is still the tilted one-link Haar law with resultant <=6 beta.
+Its variance is half the two-copy squared difference, and replacing
+the second draw by Haar costs at most exp(12 beta).
+
+Given the entire cut on G_e, the two bonds meeting that site both
+pass with probability >=exp[-C(1+beta)]. To see this constrain finitely
+many temporal links near identity and at each of the two neighboring
+time slices choose the transverse staple transports near identity
+and the four parallel opposite links near h_e/|h_e| in the common
+coordinate frame. Leave the hidden link itself free. Fixed small caps
+suffice for magnitude >3.9 there and angular alignment within ten
+degrees with the prescribed central axis. The conditional chance of
+these caps given the cut is bounded below by multiplying the uniform
+one-link Haar-density lower bounds exp(-12 beta) and the fixed cap
+volumes. The caps can depend on the fixed cut. The central spatial
+field is measured as is, including equality at the threshold.
+Integrate over the first draw at the actual cut. Replacing the second
+Haar draw back by the spatial conditional costs another exp(12 beta),
+since the spatial conditional is a mixture of original one-link laws.
+This proves (1), including for complex L2 functions. Every exponent
+here is independent of total volume.
+
+In particular the simultaneous zero set of all I'_c on slice functions
+is exactly the space invariant under resampling each individual e
+where G_e holds (equalities up to the corresponding measure-zero sets).
+For the reverse implication, hold the off-color links and values at
+weak links fixed. The strong set is then fixed. A conditionally
+almost-sure identity for one-link resampling gives constancy on
+almost all fibers in that coordinate. The finite-volume slice
+density is strictly positive, so Fubini in the strong coordinates
+gives constancy on their product. Hence J_c=0 and I'_c=0. The
+readable cubes in ExactlyObservedCubesInEveryWilsonEnergyBand.txt
+give explicit nonconstant gauge-invariant functions in this space.
+
+2. Quantitative restriction of a Wilson energy-band wavefunction
+
+Use physical spatial Haar space. Write L=K/lambda, where lambda is
+the one-tick Perron eigenvalue. Then H=-log(L)/a, Lh=h, ||h||=1.
+For any A in the band [0,Lambda] we have A=L g with
+||g||<=exp(a Lambda)||A||. The positivity estimates below also hold
+with the compact product-group kernel including gauge projection.
+
+Fix m links, and for each choose a target value u_j. At a real slice
+U change those links to u_j exp(z X_j), where X_j is the principal
+logarithm of u_j^(-1)U_j, ||X_j||<=pi. A measurable logarithm suffices
+on the Haar-null cut locus. For complex |z|<=R, the norm of each
+modified matrix and its inverse is at most exp(pi R). The SU(2) real
+plaquette character extends using holomorphic trace and inverse on
+SL(2,C). At most C m original kinetic or spatial factors touch the
+modified links. The real integrand in each positive transfer weight
+therefore bounds the modulus of its complex continuation at these
+values up to exp(C_R beta m). This holds before integration in
+the temporal gauge links. Consequently, in the unchanged real
+background,
+
+  sup_(|z|<=R) |(L g)(U(z))| <= exp(C_R beta m) (L |g|)(U).        (2)
+
+At real arbitrary replacements of those m links h(U')/h(U) lies
+between exp(-C beta m) and exp(C beta m), by the same pointwise
+comparison in both directions and h=Lh. In particular
+exp(-C beta d)<=h(U)<=exp(C beta d) since ||h||=1. We use only
+the finite Wilson kernel and the Perron band, with no regularity
+assumption on an unknown continuum wavefunctional.
+
+Here are details of extrapolation along the single parameter z.
+Fix 0<s_0<s_1<1 sufficiently small that all U(t), s_0<=t<=s_1,
+belong to prescribed fixed radius caps in those m links. The map
+U_j -> u_j exp(t X_j) has Haar Jacobian at least t^3 since
+sin(t theta)>=t sin(theta) for 0<=theta<=pi. Thus integration of
+any square on these contractions is bounded by s_0^(-3m) times
+its Haar integral restricted to the product caps.
+
+For any polynomial p_n of degree n,
+ |p_n(1)| <= B^(n+1) (mean_[s_0,s_1] |p_n(t)|^2)^(1/2).
+For example expand in normalized shifted Legendre polynomials;
+their values at the fixed exterior point grow at most geometrically,
+by the three-term recurrence, and Schwarz bounds the evaluation.
+B depends only on the chosen interval. Truncate the Taylor series
+at zero of the holomorphic output in (2) at degree n. At every
+t in [0,1] the tail is bounded by (1-1/R)^(-1) R^(-n-1) times
+the disk supremum. Taking Haar L2 norms yields
+
+ ||A|| <= s_0^(-3m/2) B^(n+1) ||1_caps A||
+       + C (B/R)^n exp(C_R beta m+a Lambda) ||A||.                 (3)
+
+All unspecified L2 norms here are in spatial Haar. Choose R>2B
+and then n proportional to 1+beta m+a Lambda, large enough that
+the last term is at most ||A||/2. We obtain the band inequality
+
+ ||1_caps A|| >= exp[-C((1+beta)m+1+a Lambda)] ||A||.             (4)
+
+The constant depends on the cap radius. The volume outside the m
+specified links has completely dropped out. Caps need not be gauge
+invariant, since the estimate holds for a physical wavefunction in
+its full spatial Haar realization. A gauge-invariant superset of
+the caps inherits the estimate.
+
+3. A lower bound on the requested form at finite regulator
+
+Take all d spatial links in identical fixed small caps near identity;
+call this product set B_0, with probability Haar conditioned there
+denoted b_0. All four opposite staples throughout this set are
+aligned closely enough to give G_e for every central link. The cap
+radius may be chosen independent of volume. In (1) use the two-copy
+conditional formula, paying at most exp(C beta) to replace one draw
+by Haar, restrict U to B_0 and the resampled link to its cap, and
+lower bound pi by exp(-C beta d) Haar. After dividing by fixed
+cap probabilities, this gives for each e
+
+ I'_(c(e))(f) >= exp[-C(1+beta)d] E_(b_0) Var_(b_0)(f|U_(ne e)).
+
+The tensor variance inequality for the product caps bounds Var_(b_0) f
+by the sum of these d conditional variances. Consequently I'_avg,
+the average over colors, is at least exp[-C(1+beta)d] Var_(b_0) f
+after absorbing k d in the constant. This bound on a small open
+set applies to arbitrary slice functions.
+
+For an actual centered low-energy vector f use A=(f-c_0)h with
+c_0=E_(b_0) f. The vacuum is in the band, so A is STILL in the band
+and ||A||^2=||f||_pi^2+|c_0|^2. Moreover Var_(b_0) f is at least
+exp(-C beta d)||1_(B_0) A||^2 by the upper bound on h (the cap
+normalizer <=1). Apply (4) with m=d. The result for every such state is
+
+           I'_avg(f)>=exp[-C(1+beta)d-Ca Lambda] ||f||_pi^2.       (5)
+
+This proves the projected variance is positive in the full homogeneous
+theory at each finite cutoff and gives an explicit dependence on the
+number of links, up to fixed constants. The bare functions with
+exactly vanishing variance in section 1 do not contradict (5).
+On an N^3 spatial slice d=3N^3 whereas the sufficient continuum
+lower bound is gamma a. The estimate (5) is much smaller on the
+required sequence, so it gives no common positive physical gap.
+
+4. Preparing actual projected local states from exactly readable data
+
+There is a volume-independent consequence of (2) for a fixed local
+patch. Start with the twelve links S of the cube in
+ExactlyObservedCubesInEveryWilsonEnergyBand.txt. More generally take
+S to be the edges of a finite union of complete spatial cubes in a
+coordinate patch, and C the event that each cube in the union passes
+the six-face test there. If the patch wraps, use an even spatial
+torus. There is a product cap of fixed radius on these m=|S| links
+inside C for every such patch. To see it, take x and y links equal
+to identity, and z links with phases
+ alpha 1_(x odd)+2alpha 1_(y odd) in one unit quaternion circle.
+The xz and yz face phases are then respectively +/-alpha and
++/-2alpha, and the xy phases vanish. The fixed face-angle windows
+and the four-link length bound allow the same fixed cap radius on
+each participating link. Every link of S lies on a tested cube.
+Any function of S supported on C is thus exactly measurable for
+every deletion record at the preparation time.
+
+Write b(y)=int h(y,Z)^2 dZ for the actual density of U_S=y relative
+to product Haar and let Jg=h(U)g(U_S), an isometry from local
+L2(b dy) to spatial Haar space. Restrict to physical gauge-invariant
+functions when working on the physical Hilbert space. The real-link
+version of (2) shows exp(-C beta m)<=b<=exp(C beta m); in particular
+nu(C)=int_C b dy>=exp[-C(1+beta)m].
+
+Let T be either the actual spectral projection to [0,Lambda], or
+exp(-sH) for any s>=a. Put D=a Lambda in the first case and D=0
+in the second. For any physical eta, write T eta=L w with
+||w||<=exp(D)||eta||. In local space J* T eta=b_eta(y)/b(y), where
+
+         b_eta(y)=int h(y,Z) (T eta)(y,Z) dZ .
+
+It is the numerator that we continue holomorphically, treating h
+as the continuation of its real restriction. Equation (2) bounds
+its complex values along the contractions toward the interior cap by
+exp(C_R beta m) int h(y,Z)(L|w|)(y,Z)dZ. The Haar L2(dy) norm of
+this majorant is <=exp(C'_R beta m+D)||eta|| by Schwarz in Z and
+the upper bound on b. There is no volume prefactor. Apply the same
+Taylor inequality as in (3) to the numerator in local coordinates,
+and then use the two bounds on the REAL b to restore the local norms.
+For every 0<theta<1 this gives the interpolation inequality
+
+ ||J* T eta|| <= exp[C_theta((1+beta)m+1+D)] ||eta||^(1-theta)
+                                        ||1_C J* T eta||^theta.    (6)
+
+In detail, the two terms before optimization are bounded by
+exp(C(1+beta)m) B^(n+1) times the restricted norm and
+exp(C_R(1+beta)m+D) (B/R)^n times ||eta||. For a positive restricted
+norm optimize the integer n by balancing using log R, increasing R
+first so 1-log B/log R>=theta. The restricted norm is <=||eta||.
+If it vanishes, let n tend to infinity. Constants depend on theta
+and the fixed cap radius. No division by a holomorphic density is
+used.
+
+For any local physical source g and 0<epsilon<=1 there is a local
+g_C supported on C, exactly readable in each sparse record, such that
+
+ ||T J(g-g_C)|| <= epsilon ||g||,
+ ||g_C|| <= exp[C_theta((1+beta)m+1+D)]
+                      epsilon^(-(1-theta)/theta) ||g||.             (7)
+
+One proof takes the scalar product of TJg with an arbitrary eta
+and uses (6) and Young's inequality. For ||g||<=1 it is at most
+epsilon||eta||+K||1_C J*T eta|| with K the second coefficient in
+(7), enlarging C_theta as necessary. This is the support function
+of the sum of the Hilbert error ball of radius epsilon and the
+image under TJ of the local ball of radius K supported on C.
+Both balls are weakly compact and the image is weakly compact, so
+separation gives the assertion including the norm bounds. Gauge
+averaging preserves C and the norms. For a centered target we can
+require a centered, supported control: use a tighter epsilon'
+initially and subtract the mean of g_C times 1_C/nu(C). Its mean
+has absolute value <=epsilon'||g|| because T fixes the vacuum;
+the cost of this correction in either norm is <=epsilon'||g||/
+sqrt(nu(C)). Taking epsilon'=epsilon sqrt(nu(C))/2 and enlarging
+C_theta gives (7) with support and centering together. Bounded
+controls follow to any slightly relaxed tolerance by truncation
+and the same centering procedure.
+
+Thus the two heat-prepared local ranges have equal Hilbert closures
+at each regulator, with a stated preparation cost even for physical
+heat t independent of a. The same is true of the low-energy
+projections; their ranges are finite dimensional and hence already
+closed. For a specified eigenspace, exact orthogonality to every
+readable supported control is equivalent to exact orthogonality
+to the local source space, by applying the zero-error implication
+in (6) to a vector in that eigenspace. This includes the local
+sources which previously had a strictly positive bare innovation.
+Only the preparation at a single cut has zero innovation; T Jg_C
+need not. The cost may grow rapidly and (7) is an absolute error
+relative to ||g||, which can be much larger than ||TJg||.
+
+In fact some cost is inevitable. One high-angle face from C already
+forces an order-one Wilson price on that slice. The original
+strict-cell and repeated-mark estimate bounds
+||P_([0,Lambda]) 1_C||^2<=exp(2ar Lambda-c beta) for a fixed r
+on the fine tail (enlarge the prefactor if needed). Therefore any
+source supported on C preparing a band vector of norm b_*>0 must
+have bare norm >= b_* exp(c beta/2-ar Lambda). This individual
+cost coexists with many such cubes in a fixed physical region.
+It explains why dense projected ranges and exact readability of
+the initial controls do not establish a uniform low-energy
+prediction or a common exponential heat-decay rate.

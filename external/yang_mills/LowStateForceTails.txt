@@ -1,0 +1,246 @@
+EXPONENTIAL FORCE TAILS UNDER THE ACTUAL LOW-STATE GRADIENT WEIGHT
+2026-11-14. The physical continuum Yang--Mills mass gap is UNPROVED.
+Analytical proof; not Lean formalized. This strengthens force control,
+not the lower bound on the physical spectrum.
+
+FOLLOW-UP: ScalarLowBandLocalization.txt proves a direct SCALAR-band
+version: for beta>=1 and ||f||=1 in range1_[0,2](A0),
+integral exp(beta|grad_l S|^2/96)|f|^2 dmu<=2 at each fixed link l.
+No gradient weight or division by an eigenvalue is involved. Combined
+with a one-direction scalar reversal, it confines normalized scalar
+band local limits to stable critical fields, without proving the gap.
+
+FOLLOW-UP: WeightedStarBarrierControl.txt sums the moment recurrence
+in section4 directly. For0<=t<1/sqrt(216), the same arbitrary-target
+moment is at most
+(1-216t^2)^(-1/2)exp[(168/sqrt(216))artanh(sqrt(216)t)].
+This enlarges the exponential-moment range; the bounds below remain
+valid. The follow-up also treats sums of three separated local forces,
+including component-dependent block assignments, and uses them to
+control the actual low-state-weighted inverse-gap cost of the specific
+conditional star barrier from ConditionalPairAndStar.txt. It does not
+prove a full4D gap or remove the small-force remainder described here.
+
+FOLLOW-UP: RootedLowIndexLimit.txt section9 extends the exponential force
+bound to the entire one-form spectral subspace1_[0,2](H1), for beta>=1.
+Its proof takes moment suprema over that invariant band and retains the
+extra8/beta^2 recurrence term. Arbitrary small Rayleigh quotients are
+still insufficient. The same note proves uniform spatial localization
+and joint local-limit concentration, including gradient-weighted roots.
+
+1. Statement and scope
+Use the bare four-dimensional SU(2) Wilson law and unit-S3 link metric
+of GradientForceControl.txt, on a periodic rectangular lattice with
+all sides at least4. Let E be its finite set of links,
+  S=sum_p(1-Re H_p), mu_beta=Z^-1 exp(-beta S) Haar,
+  A=-Delta+beta grad S dot grad, r_l=|grad_l S|,
+and let H1 and Q1 denote the weighted Hodge operator and form on
+one-forms. Suppose beta>0 and H1 omega=lambda omega, omega!=0,
+with lambda<=2. For ANY fixed map T:E->E,
+  E_mu sum_e exp(beta r_{T(e)}^2/192)|omega_e|^2
+       <=2 ||omega||_mu^2.                                  (1)
+More generally, for0<=t<1/96,
+  E_mu sum_e exp(t beta r_{T(e)}^2)|omega_e|^2
+       <= ||omega||_mu^2/(1-96t).                            (2)
+The constants are independent of volume and T. The map T is fixed,
+not chosen as a function of the configuration.
+
+Further small-force result: BalancedCenterLowStateControl.txt proves
+an actual eigenform-weight bound2^(-floor(sqrt(33beta/512))) for a
+FIXED-radius, gauge-invariant balanced-central patch event. It uses
+negative derivative directions and pays the same18beta matrix mixing
+cost as below. It excludes that class of force-zero neighborhoods,
+not all small-force configurations or the near-flat remainder.
+
+For an exact nonconstant scalar eigenfunction AF=lambda F with
+lambda<=2, apply this to omega=dF. Under the probability measure
+  nu_F(dU,e)=|grad_e F(U)|^2 mu_beta(dU)/E_mu|dF|^2,
+the result gives
+  nu_F{r_{T(e)}>=r}<=2 exp(-beta r^2/192).                   (3)
+T may select e itself, a specified neighboring link, or the SAME
+remote link for every e. This last conclusion uses the new argument;
+it did not follow from the earlier same-link second-moment bound.
+For a predetermined neighborhood B(e) with at most k links, a union
+bound over k fixed selections yields
+  nu_F{max_(l in B(e)) r_l>=r}<=2k exp(-beta r^2/192).       (4)
+It does not give a volume-free bound for the event that ANY link in
+the entire lattice has high force. That union has k=|E|.
+
+The exact eigenform hypothesis is essential in the proof below.
+A bound on an arbitrary one-form Rayleigh quotient, or a small
+scalar Rayleigh quotient, is NOT substituted for that hypothesis.
+No gauge invariance is required; gauge-invariant eigenfunctions are
+included. Complex forms use real parts of the sesquilinear pairings.
+
+2. A force estimate at an arbitrarily selected link
+The stronger identity/inequality(6) in GradientForceControl.txt is
+valid for every smooth one-form eta. It retains all derivatives
+nabla_f eta_e with f!=e, in addition to the same-link force term:
+  Q1(eta)>=(2-15beta)||eta||^2
+      +(beta^2/4) E sum_e r_e^2 |eta_e|^2
+      + E sum_(e!=f)||nabla_f eta_e||^2,
+after dropping the other nonnegative terms. For each e with T(e)!=e,
+complete one more covariant square in the coordinate f=T(e):
+  E||nabla_f eta_e||^2
+    >=(beta^2/4)E r_f^2 |eta_e|^2
+                          -(beta/2)E Delta_f S |eta_e|^2.
+The product connection preserves the link summands. This is the
+same integration-by-parts identity as before; f need not equal e.
+Since Delta_f S=3s_f and s_f<=6, its negative contribution is at
+worst-9beta ||eta_e||^2. No derivative square is used twice.
+For T(e)=e, the original force term suffices. Dropping unused force
+terms and using a common lower bound therefore gives
+  Q1(eta)>=(2-24beta)||eta||^2
+           +(beta^2/4)E sum_e r_{T(e)}^2 |eta_e|^2.          (5)
+This is global, volume uniform, and valid for every fixed T and eta.
+In particular, setting eta=omega proves the initial moment bound
+  sup_T E sum_e r_{T(e)}^2 |omega_e|^2/||omega||^2
+       <=96/beta,                                         (6)
+when lambda<=2. The earlier same-link bound60/beta stays valid too.
+
+3. Force regularity and the matrix multiplication identity
+For each link l, the diagonal Wilson Hessian block is s_l I, |s_l|<=6.
+Exactly18 other links share a plaquette with l. Each distinct mixed
+block has operator norm<=1, and no such pair shares two plaquettes
+on the lattices considered here. Consequently, away from r_l=0,
+  |d r_l|^2
+    =sum_f |(Hess_lf S)^* (grad_l S/r_l)|^2
+    <=6^2+18=54.                                         (7)
+The inequality extends in the Lipschitz sense at zeros.
+
+Let h_e>=0 be Lipschitz scalar multipliers, and (h omega)_e=h_e omega_e.
+Write V_ef=Hess_ef S. Integration by parts and the product connection
+give the exact matrix version of the multiplication identity
+  Q1(h omega)=lambda ||h omega||^2
+      +E sum_e |dh_e|^2 |omega_e|^2
+      -(beta/2) E sum_(e!=f)
+          (h_e-h_f)^2 Re<omega_e,V_ef omega_f>.             (8)
+The final term is necessary: a different multiplier on each link
+component does not commute with the mixed Wilson Hessian.
+
+To see its coefficient, symmetrize the off-diagonal part of
+Re< H1 omega,h^2 omega >. Its multiplier is(h_e^2+h_f^2)/2,
+whereas Q1(h omega) has h_e h_f. Their difference is
+-(h_e-h_f)^2/2. Ricci and diagonal potential terms commute with h.
+For smooth approximation use r_{l,epsilon}=sqrt(r_l^2+epsilon^2)
+in multipliers below, then let epsilon decrease to zero. Compactness,
+smoothness of omega, and(7) justify the form convergence.
+
+4. A closed recurrence for all moments, including the mixing cost
+Normalize ||omega||=1 and define, for integers p>=0,
+  M_p=sup_(fixed T:E->E) E sum_e r_{T(e)}^(2p)|omega_e|^2.
+The supremum is over a finite set of maps; M_0=1, and r_l<=6 makes
+all moments finite. It is NOT an expectation of a configurationwise
+maximum over l. Equation(6) gives M_1<=96/beta.
+
+For p>=1 take h_e=r_{T(e)}^p in(8). By(7), its derivative cost is
+  E sum_e |dh_e|^2 |omega_e|^2<=54p^2 M_(p-1).              (9)
+Let e~f mean that distinct links share a plaquette. Since h_e,h_f>=0,
+(h_e-h_f)^2<=h_e^2+h_f^2. Also2|omega_e||omega_f|<=
+|omega_e|^2+|omega_f|^2. The absolute value of the last term in(8)
+is thus at most
+  (beta/2) E sum_(e~f) |omega_e|^2(h_e^2+h_f^2)
+      <=18beta M_p.                                      (10)
+Both sums are ORDERED. The first half uses18 neighbors per link.
+For the second half, fix an enumeration f_j(e), j=1,...,18, of those
+neighbors. Each T(f_j(e)) is another fixed map from E to E, so its
+weighted moment is at most M_p. No independence is used.
+
+Apply(5) to eta=h omega and compare with(8)-(10). Since lambda<=2,
+  (beta^2/4) E sum_e r_{T(e)}^(2p+2)|omega_e|^2
+       <=42beta M_p+54p^2 M_(p-1).
+Taking the supremum proves the CLOSED recurrence
+  M_(p+1)<=(168/beta)M_p+(216p^2/beta^2)M_(p-1), p>=1.    (11)
+This step retains both the true joint law and the coupling between
+different one-form components; neither is replaced by a product law.
+
+Put X_p=beta^p M_p. We claim X_p<=96^p p!. This holds for p=0,1.
+Using the two preceding inductive bounds in(11), it suffices that
+  168+(216/96)p<=96(p+1), p>=1.
+The difference is375p/4-72>=87/4>0. Thus induction proves
+  M_p<=96^p p!/beta^p for every integer p>=0.              (12)
+Sum the nonnegative exponential series and apply(12). The resulting
+geometric series proves(2); t=1/192 gives(1), and Markov gives(3).
+The neighborhood estimate(4) follows by the ordinary finite union
+bound, with its k factor explicitly retained.
+
+5. What this resolves, and what it leaves open
+This establishes exponential suppression of high force under the
+ACTUAL gradient weight of any hypothetical low eigenstate. It needs
+neither a global logarithmic Sobolev inequality nor an unweighted
+rare-event estimate. The improved conclusion is a necessary condition
+on low states; it does not assert that such states exist or exclude them.
+
+For example, the moderate-field strictly local pointwise witness in
+GradientForceControl.txt carries gradient on links with force squared
+at least9/4. Any eigenstate with lambda<=2 has at most
+  2 exp(-3beta/256)
+of its gradient weight on links with force squared at least9/4.
+This is a bound on that force event, not a claim about an eigenstate
+being the earlier trial observable, nor about a whole configuration
+event when its gradient is carried elsewhere.
+
+The near-flat two-axis family remains allowed: on its supported links,
+  r_e^2=2 beta^(-3/2)(1-1/(2sqrt(beta))).
+Then beta r_e^2 tends to zero, so even the exponential estimate does
+not exclude it. Flat fields and central stationary fields have force0.
+Control near these small-force sets still requires the joint derivative
+energy, including collective modes and localization costs. No positive
+global weak-coupling gap or continuum scaling bound is obtained here.
+
+6. A componentwise cutoff with its actual error controlled
+There is a useful conditional reduction, without a global maximum
+over the lattice. Fix predetermined neighborhoods B(e), |B(e)|<=k,
+and put R_e=max_(l in B(e)) r_l. Given r>0, choose a Lipschitz cutoff
+chi_e that is1 for R_e<=r, is0 for R_e>=2r, takes values in[0,1],
+and has slope in R_e at most1/r. Since each r_l is sqrt(54)-Lipschitz,
+so is R_e. Define
+  delta=2k exp(-beta r^2/192).
+For any normalized eigenform covered by the theorem,
+  ||chi omega||^2>=1-delta,
+  E sum_e |dchi_e|^2 |omega_e|^2<=(54/r^2)delta.           (13)
+The first statement follows from(4); the second also uses that the
+cutoff derivative is supported where R_e>=r.
+
+The noncommuting matrix term in(8) is at most18beta delta:
+  (chi_e-chi_f)^2<=1_{R_e>=r}+1_{R_f>=r}.
+After2|omega_e||omega_f|<=|omega_e|^2+|omega_f|^2 and symmetrization,
+one term uses(4) with B(e). The other uses it, under the weight on e,
+with B(f_j(e)) for each of the18 fixed neighbor selections f_j.
+The arbitrary-map quantifier in(1)-(3) is exactly what permits this;
+ordinary same-link force control would not suffice. Hence
+  Q1(chi omega)<=lambda ||chi omega||^2
+                    +(54/r^2+18beta)delta.                (14)
+
+Suppose a NEW estimate could be proved of the form
+  Q1(eta)>=a_beta ||eta||^2                               (15)
+for every one-form eta whose component eta_e vanishes whenever
+R_e>=2r. Then, provided delta<1, every eigenvalue lambda<=2 would obey
+  lambda>=a_beta-(54/r^2+18beta)delta/(1-delta).           (16)
+Indeed apply(15) to eta=chi omega and use(13)-(14). If lambda>=a_beta
+the conclusion is automatic; otherwise divide by ||chi omega||^2.
+All statements extend to these Lipschitz cutoffs by form closure.
+
+Estimate(15) is UNPROVED. Small force does not imply near-center
+plaquettes or a common gauge chart, so the earlier local saddle/center
+lemmas cannot be silently substituted for it. Also, if a_beta itself
+decreases with beta, the explicit error in(16) must be compared with
+that decrease; an exponentially small error is not automatically
+negligible relative to the required continuum scale.
+StableFluxHolonomy.txt gives a further scope check: small force includes
+nonflat stationary local minima with collective constant-action
+holonomy paths. A saddle-only covering argument would miss these.
+
+This is an actual reduction of the cutoff problem, not its completion.
+It retains the link-component dependence, the mixed-Hessian correction,
+and the neighborhood size; there is no union over the entire volume.
+
+7. Verification
+scripts/probe_yang_mills_low_state_force_tails.py checks the added
+cross-link square identity by independent conditional quadrature,
+the selected-link curvature budget on nonlinear full4D fields,
+force-norm derivatives using independent quaternion jets and finite
+differences, the matrix multiplication correction, and exact moment
+induction. The analytic proof above does not infer an infinite moment
+statement from finitely many numerical checks. No low eigenfunction
+is numerically constructed and no physical gap is certified.

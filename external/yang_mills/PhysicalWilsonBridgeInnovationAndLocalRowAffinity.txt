@@ -1,0 +1,170 @@
+19 November 2026. Physical Wilson bridges, local rotations and late singlets
+
+On a finite spatial torus at mesh a, use the stationary homogeneous SU(2)
+Wilson law, with no temporal compactification and coupling b>0. Denote
+the cut by X_t, its law by pi, and its reversible positive Perron transfer
+by M. One can work with full spatial links and the temporally
+gauge-averaged kernel; the nonzero spectrum acts on gauge invariants.
+Distinct oriented elementary faces and the usual six staples per link
+are assumed. Results about local changes use this full-link realization.
+The physical gap is open. Below, local lower bounds hold for the actual
+heat-prepared cut test g=M^k f, as well as arbitrary L²(pi) functions.
+They do not give a cutoff-independent lower bound for its oscillation.
+
+1. A lower bound at the thermal link scale
+
+Fix a spatial link q at time zero and two walls at -m,n (m,n>=1).
+Set I_m,n(g)=E Var(g(X_0)|X_-m,X_n), with squared moduli for complex g.
+Condition further on every field variable except q. Its conditional
+density is rho(q)=exp(H.q)/Z(|H|) relative to Haar on S³, where H
+is the sum of the six quaternion staples times b, |H|<=6b. The same
+local law holds with prescribed distant walls. Let i be a unit imaginary
+quaternion fixed given the complement, set q_±=exp(±delta i)q and
+W=H.(iq). The quantity g_± means g with just q changed to q_±. Then
+
+ I_m,n(g) >= (1/4) E [
+   exp((cos delta-1)H.q) sech(sin(delta) W) |g_+-g_-|² ].         (1)
+
+Indeed at fixed complement write the conditional variance as the minimum
+over c of the mean square error. Average the two Haar changes q -> q_±
+in this error. Minimizing the resulting pair of squares separately at
+every q gives the coefficient rho(q_+)rho(q_-)/(2(rho(q_+)+rho(q_-))).
+The log difference from rho(q) at either endpoint is exactly
+(cos(delta)-1)H.q ± sin(delta)W. This proves (1) before averaging.
+Gauge-invariant tests can use either a fixed coordinate generator or
+average the lower bound over a uniform axis to preserve gauge symmetry.
+
+Conditional on that same complement, W is mean zero and
+ E exp(tW)=Z(|H|sqrt(1+t²))/Z(|H|) <= exp(3bt²).
+Left multiplication by i is orthogonal and skew, and (log Z)'<=1.
+Consequently |W|<=A sqrt(b) has conditional probability at least
+1-2 exp(-A²/12). Taking delta=kappa/sqrt(b) in (1), the coefficient
+on this event is at least exp(-3kappa²) sech(A kappa)/4 for all b.
+The remaining expectation is of the unmarked state's squared difference
+on this actual score event. Its contribution cannot be estimated from
+the event probability alone when g is normalized in L². A lower bound
+uniform in late time for this squared difference, relative to ||g||²,
+is an additional dynamical assertion.
+
+2. A positive lower bound using actual one-sided wall affinities
+
+Let p_m(z,x) denote the m-tick row density relative to pi, and
+ A_m(z,z')=int sqrt(p_m(z,x)p_m(z',x)) pi(dx).
+Choose any extra cut record e=e(X_0), with conditional law pi_e.
+Reversibility and the Markov property give the joint wall likelihood
+L_z(x,y)=p_m(z,x)p_n(z,y). Given e the wall distribution has density
+p_e=int L_z pi_e(dz) relative to pi x pi. The posterior two-sample
+identity for the variance has weight int L_z L_z'/p_e d(pi x pi).
+Cauchy-Schwarz against p_e, of total mass one, gives
+
+ I_m,n(g) >= (1/2) E_e int |g(z)-g(z')|²
+          A_m(z,z')² A_n(z,z')² pi_e(dz)pi_e(dz').                (2)
+
+The conditioning on e only lowers the left-hand variance. Wall
+affinity increases on appending any true Markov transition. An explicit
+volume-independent comparison already holds at one tick. If z,z' differ
+on a set of spatial links, D=b sum_e |z_e-z'_e| (Euclidean chords),
+then A_1(z,z')>=sech(D/2). Indeed, use the original transition with
+the temporal gauges still present; after dropping the initial magnetic
+factor its unnormalized likelihood ratio lies in [exp(-D),exp(D)].
+For Y the square root of the ratio in [l,u], (Y-l)(Y-u)<=0 implies
+EY/sqrt(EY²)>=2 sqrt(lu)/(l+u). Integration over auxiliary temporal
+links increases affinity. This proves the stated estimate.
+
+A different deterministic inequality reaches symmetric thermal
+displacements. In (2) retain all central cut links except one as e,
+write rho_e for pi_e's density for that fixed coordinate with respect
+to Haar, and choose i fixed given e. Pointwise for almost every e,q,
+
+ sqrt(rho_e(q_+)rho_e(q_-)) A_m(q_+,q_-) A_n(q_+,q_-)
+             >= exp(-6b(1-cos delta)) rho_e(q).                   (3)
+
+In this formula each row argument implicitly includes the same exterior
+cut record e. Lift the conditional joint law of q and both walls to all
+intervening fields including the six staples. At the fine level, the
+geometric mean of the joint densities evaluated at q_± is exactly
+the density at q times exp((cos delta-1)H.q). This follows by first
+disintegrating with respect to all variables except q, as in (1).
+Integrating all other variables at fixed e and wall values increases
+the geometric mean by Cauchy-Schwarz. Integrating both walls gives
+(3) by the product likelihood. Its lower factor is >=exp(-3 kappa²)
+at delta=kappa/sqrt b. The cut density ratio in (3) matters; (3)
+does not claim pointwise near equality of all rows at this scale.
+
+3. Exact loss for an additive eigenmode under full physical slab updates
+
+For an integer d>=2 retain the complete cuts X_jd, j in Z; redraw all
+interiors from their original conditional Wilson bridges. An independent
+uniform choice of the cut offset has the same averaged Dirichlet form.
+For finite-variance centered g, let S=sum_(i=1)^(d-1) g(X_i),
+ A=(sum_(i=1)^(d-1) M^i)(I+M^d)^(-1), and put
+
+ R = E[S|X_0,X_d]-(Ag)(X_0)-(Ag)(X_d).                           (4)
+
+By reversibility, E[R|X_0]=E[R|X_d]=0. Thus R is orthogonal to
+every individual wall observable, including more distant ones by
+the Markov property. The R's of distinct blocks are orthogonal,
+including adjacent blocks after conditioning on their common wall.
+Projection of a long sum onto all walls is the sum of these residuals
+and the linear sum of the wall values of (I+2A)g, up to endpoint terms.
+
+For a true centered eigenfunction Mg=lambda g, 0<lambda<1, x=-log lambda,
+F_L=sum_(t=1)^L g(X_t)/sqrt L, this proves the exact limit
+
+ lim E Var(F_L|all walls)/Var(F_L)
+  = 1-tanh(dx/2)/(d tanh(x/2)) - ||R||²/(d coth(x/2)||g||²).     (5)
+
+Indeed the full asymptotic variance is coth(x/2)||g||² by summing
+the covariances. The coefficient of the linear wall sum is
+c_d=1+2 sum_(i=1)^(d-1)lambda^i/(1+lambda^d)=coth(x/2)/coth(dx/2);
+its asymptotic variance per original tick is
+c_d² coth(dx/2)||g||²/d. The residual contributes ||R||²/d.
+An incomplete terminal block gives vanishing error at fixed d as L
+tends to infinity. The same calculation integrates the linear part
+against the spectral measure of g when its integrated variance is
+finite; subtract the single raw defect ||R_g||²/d before dividing.
+
+For x=aE and da -> D the upper bound tends to
+ 1-tanh(DE/2)/(DE/2) <= (DE)²/12.
+In fact the upper bound (daE)²/12 holds at finite d, by tanh u<=u
+and tanh v>=v-v³/3 for v>=0. Independently mixing choices of d
+averages the bounds. Even tight random choices of physical spacings
+give a vanishing upper bound on any hypothetical eigenmodes whose
+physical energies vanish, by truncation and the trivial ratio <=1.
+Thus retaining a vanishing fraction 1/d of the lattice cuts leaves a
+quadratic obstruction at bounded physical slab spacing on this test.
+
+4. Why replacing a Wilson midpoint regression by its linear predictor
+is exact for too few observables
+
+Fix m>=1. One may take the compact connected cut quotient by the spatial
+gauge group and all finite spatial electric center flips, so that all
+tests are neutral singlets. The quotient Markov kernel has continuous
+strictly positive symmetric transfer numerator K^m(x,z) relative to
+the Haar quotient measure. The midpoint law P_xy has density proportional
+to K^m(x,z)K^m(z,y), and is precisely the normalized geometric mean of
+P_xx and P_yy.
+
+If all midpoint regressions were sums of functions of the two walls,
+reversibility and the rectangular four-point identity would imply
+P_xy=(P_xx+P_yy)/2. To justify diagonals, first use the equality
+almost everywhere for each continuous midpoint test, then continue
+the rectangular identity to all four walls by continuity and full
+support. For each x,y, equality of the arithmetic and normalized
+geometric mean forces sqrt(dP_xx/dP_yy) to solve one quadratic with
+constant coefficients. This likelihood ratio is continuous on a
+connected space and hence constant. Thus all K^m(x,.) are
+proportional, contradicting injectivity on the infinite-dimensional
+neutral Hilbert space. Injectivity follows from strictly positive
+single-link electric Fourier multipliers, positive magnetic multipliers
+and restriction to the invariant subspace. In particular some bounded
+centered neutral observable has a nonzero difference from its best
+linear two-wall midpoint predictor. Such a difference also occurs for
+some actual transfer eigenmode: the regression and the linear predictor
+are bounded linear maps on L², and the neutral transfer eigenfunctions
+span this space. Conditioning on the finer, full gauge walls cannot
+eliminate that difference. This midpoint statement applies to every
+m at each cutoff. It neither selects a physical-energy window nor
+implies that the full interior sum in (4) has a nonzero defect for
+every d. The physical-scale oscillation of a calibrated late singlet
+remains undetermined.

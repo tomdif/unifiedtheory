@@ -1,0 +1,132 @@
+DIRECTIONAL INNOVATION AND A PHYSICAL-CLOCK FISHER TEST
+18 November 2026. Finite-regulator identities and an exact Gaussian diagnostic.
+
+1. WHAT IS FORMALIZED
+
+The independent Lean 4.28 module is
+/Users/thomasdifiore/yang_mills_mass_gap/lean428/
+DirectionalInnovationAndPhysicalClockFisher.lean.
+It imports Pillar 61 and uses its EXISTING singletPerronForce,
+projectedScoreCondCovQuad, condInnovationVar and stationary norms.
+No alternate row law or renamed normalization is substituted.
+
+Write S(U)=P_U E[(f(V)-Mf(U)) Psi(U,g,V)|U],
+Psi=T* grad log(w h), and C(U)=P_U Cov(Psi|U)P_U.
+For EVERY input-dependent vector e(U), completing a conditional square gives
+
+  2 <e(U),S(U)> - <e(U),C(U)e(U)> <= Var(f(V)|U).             (1)
+
+Integrating the actual stationary law gives the right side
+||f||^2-||Mf||^2. If Mf=lambda f and S=(lambda I-A)grad f, this is
+
+ int [2<e,(lambda I-A)grad f>-<e,Ce>] dpi
+                 <= (1-lambda^2)||f||^2.                    (2)
+
+These are the row_directional_variational_bound,
+stationary_directional_variational_bound and
+eigenstate_directional_variational_bound declarations. The separate
+row_covariance_solve_bound proves <e,S><=Var whenever <e,Ce>=<e,S>.
+Thus a verified covariance solve, including e=C-dagger S, can be used
+without any scalar maximum. Existence/measurability of a pseudoinverse
+is NOT formalized here. In finite-dimensional classical linear algebra,
+S is perpendicular to ker C by conditional Cauchy--Schwarz; hence the
+pseudoinverse formulation is valid, including singular C. The finite-row
+Lean theorem itself does not formalize the original continuous SU(2)
+integration or the differentiated Wilson-transfer identity.
+
+2. WHY THE SCALAR COVARIANCE MAXIMUM NEEDS A SCALING TEST
+
+Consider the exact stationary Gaussian transfer with action
+beta/2 sum_t [||x_(t+1)-x_t||^2+<x_t,K_sp x_t>].
+This is a diagnostic, NOT a substitution for the interacting Wilson law.
+For a K_sp eigenmode kappa>0 set
+
+ e=2 asinh(sqrt(kappa)/2), rho=exp(-e), Omega=sinh(e).
+
+The exact split transfer has w(x)=exp(-beta kappa x^2/4),
+h(x) proportional to exp(-beta Omega x^2/2), and therefore
+
+ W=w h proportional to exp[-beta(rho^-1-1)x^2/2].
+
+Its true Doob row is Y|X ~ Normal(rho X,rho/beta). Consequently
+
+ Var(grad log W(Y)|X)=beta(rho^-1-1)^2 rho=beta kappa.          (3)
+
+For n independent real amplitudes of the same mode, the normalized
+neutral square f=(sum_j X_j^2-n v)/(sqrt(2n)v),
+v=1/[2 beta sinh(e)], has physical energy E=2e/a and
+
+ ||grad f||^2/||f||^2=2/v=4 beta sinh(aE/2).                 (4)
+
+Using three colors and the cosine/sine pair makes this a color-singlet,
+zero-total-momentum eigenstate. The transverse gauge-invariant version
+is the exact Abelian Stueckelberg model already specified in
+HomogeneousGaugeInvariantProjectedVarianceTest.txt and
+TransverseBlockVarianceAndTemporalMemoryForPhysicalGaugeModes.txt.
+Its transverse block has kappa=4 sum sin^2(k_j/2)+(a mu)^2.
+In particular a nonzero ultraviolet mode gives a full score covariance
+maximum at least c beta. In the scalar Gaussian model it is exactly
+beta kappa_max, where kappa_max tends to 12 on even cubic tori.
+
+For beta growing logarithmically and a fixed positive physical mass,
+the ratio requested by the scalar sufficient condition in #616 is
+
+ DirRatio/[a(1+beta)^2 Sigma_max]
+    =4 sinh(aE/2)/[a(1+beta)^2 kappa_max]
+    ~2E/[kappa_max beta^2] -> 0.                            (5)
+
+This condition is therefore stronger than gap existence in the Gaussian
+diagnostic. The diagnostic lacks the non-Abelian horizontal contraction
+q_A<1, so (5) is NOT a counterexample to #616 or to an SU(2) theorem.
+The formal #616 implication is one-way; an equivalence to physical gap
+existence does not follow from its scalar inequality. Rescaling the
+gradient cannot repair (5): both DirRatio and Sigma_max acquire the
+same squared factor.
+
+3. AN EXACT BOUND USING THE ACTUAL PHYSICAL-CLOCK INPUT SCORE
+
+At finite spatial regulator let p_d(U,V) be the TRUE normalized d-step
+Perron row, with all original intermediate fields integrated. Put
+
+ Xi_d(U,V)=grad_U log p_d(U,V),
+ C_d(U)=E[Xi_d tensor Xi_d|U].
+
+The conditional mean of Xi_d is zero. Exact row differentiation gives
+grad(M^d f)=E[(f(V)-M^d f(U)) Xi_d|U]. If C_d(U)<=Sigma_d I,
+stationarity and Cauchy--Schwarz imply, for Mf=exp(-aE)f,
+
+ exp(-2adE) DirRatio <= Sigma_d [1-exp(-2adE)],
+ E >= log(1+DirRatio/Sigma_d)/(2ad).                         (6)
+
+The declaration eigenstate_input_fisher_norm_bound proves the first
+inequality from Pillar 61's actual finite-row covariance. The declaration
+physical_clock_fisher_rayleigh_bound verifies the final scalar implication;
+stationary_physical_clock_fisher_rayleigh_bound joins these steps, retaining
+the stationary row, positive source norm, score representation and
+covariance hypotheses explicitly. It does not supply a Wilson bound
+on C_d. In particular Xi_d is neither
+the uncentered magnetic force nor the transported one-step W score.
+
+For the exact Gaussian mode, the d-step row has mean rho^d X and
+variance v(1-rho^(2d)). Its input Fisher covariance is exactly
+
+ C_d(kappa)=2 beta sinh(e)/(exp(2de)-1) <= beta/d,  d>=1.      (7)
+
+Indeed exp(2de)-1 >= d(exp(2e)-1) >= 2d sinh(e).
+The bound is uniform over all spatial momenta, including ultraviolet
+modes. At d~L/a it scales as a beta/L, matching (4). Thus the
+physical-clock Fisher version removes the artificial beta^2 loss in
+this exact test. For Wilson, a source- or direction-sensitive analogue
+of (7), together with a gradient lower bound on the physical sector,
+remains to be proved. Neither finite-row algebra nor the Gaussian
+calculation establishes a Yang--Mills mass gap.
+
+No umbrella imports, theorem ledger, verification report or mass-gap
+status were changed.
+
+Verification: the 198-line module compiled with Lean 4.28.0, exit 0,
+without warnings. A separate audit checked all seven public signatures
+and printed only {propext, Classical.choice, Quot.sound} for each.
+It also verified a two-outcome row with force=1, covariance=1 and
+innovation=1, attaining (1) at e=1. Audit source and output are
+/tmp/DirectionalInnovationAudit.lean and /tmp/DirectionalInnovationAudit.log.

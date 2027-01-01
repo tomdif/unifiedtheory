@@ -1,0 +1,520 @@
+A locally flat stopping surface in the original Wilson transfer
+
+18 November 2026. Assume the running SU(2) lattice trajectory of the
+pinned construction. The physical side P is fixed during the mesh
+limit; all measurements below retain the Wilson weight. This result
+replaces a complete flat time cut by a randomly deformed three-
+dimensional collar. It gives a uniform operator bound for the discarded
+histories, preserves bounded physical energies, and allows gluing on
+the good collar with its actual law. The continuum mass gap is open.
+
+1. Local input and the thickness of the search
+
+Write a for the spacing, N=P/a for the even spatial side, beta for
+the bare coupling, with beta/log(1/a)->11/(3 pi^2). K is the
+gauge-projected positive Wilson transfer on a spatial slice, lambda
+its Perron eigenvalue, L=K/lambda=exp(-aH). Use the symmetric split
+of the two boundary magnetic halfweights. We allow time periods kN,
+k>=1, so Perron estimates obtained from periodic covers apply to
+this very K. Rates below are uniform in k for each fixed P.
+
+Fix an integer R>=2 independently of the mesh. A cell column at
+(x,t), x in the spatial three-torus of fine cubes, consists of the
+2R+1 closed elementary four-cubes with spatial base x and time
+bases t-R,...,t+R. Call it bad if even one of their plaquette
+holonomies has chord to I greater than theta. In our application
+ M=exp[(log log beta)^2],   theta=M/sqrt(beta).
+One can use any fixed enlarged local stencil by increasing the cell
+size in the following probability estimate. The geometric stopping
+argument below uses the stated columns. The field strength condition
+is a local holonomy bound. Its interpretation as a connection in a
+single gauge across the whole wall would be an additional condition.
+
+For any finite set D of distinct space-time column anchors on these
+tori the actual correlated Wilson measure obeys
+     Pr(all anchors in D bad) <= p^|D|,   p=exp(C_R-c_R beta theta^2)  (1)
+for sufficiently fine mesh, with C_R finite and c_R>0. To see this,
+use a fixed admissible microscopic width b containing the target
+column strictly within a four-cell, including all its faces. Color
+the column anchors by their four coordinates modulo b. In each color
+use a translated chamber tiling; distinct anchors of that color
+belong to distinct strict cell interiors. A bad anchor has interior
+energy at least theta^2/2 since chord^2=2(1-Re U). The exponential
+chessboard bound (1)-(2) in RectangularWilsonCoversAndPerronSources
+bounds E exp[(beta/2) sum E_c] by exp(C_b k') on any k' marked
+interiors. Exponential Markov on the most numerous of the b^4 colors
+gives (1), with e.g. c_R=1/(4b^4) for sufficiently large beta theta^2.
+This derivation works also when time is reversed; the marked column
+centers can then be translated by one elementary cube. Independence
+of neighboring columns is not required.
+
+2. Building the wall, including its probability cost
+
+Use a D-step slab with
+ J=ceil(beta/M),   D=J+2R+4,   t_0=R+1.
+Start h(x)=0. Inspect the columns at (x,t_0+h(x)). If all are good,
+return h. Otherwise choose the first bad column in a fixed order,
+at x, and replace the profile by
+      h'(y)=max(h(y),h(x)+1-dist(x,y)),
+where dist is the periodic nearest-neighbor spatial graph distance.
+If max h' reaches J declare failure. The profile stays nonnegative,
+integer and 1-Lipschitz; it increases at some site and nowhere by
+more than one per update. The procedure terminates on the finite
+torus. On success the entire band of cubes with time bases from
+t_0+h(x)-R to t_0+h(x)+R is good. It covers the spatial torus
+and separates the upper and lower private links in the sense of
+section 3, including the vertical faces between unequal heights.
+In particular every elementary plaquette of every cube in the band
+obeys the chord bound, also for spatial and temporal orientations.
+
+Here is a direct probability bound. Each raised point (y,h'(y)) has
+a witness path from some (z,0). From an already reached (x,s) step
+up to (x,s+1) only if the column there at level s is bad. Downward
+diagonal steps move to one of six spatial neighbors and drop one
+height freely. After a raise start with its triggering up-step and
+follow a shortest spatial path downward to y. This proves the
+witness assertion by induction. Erase loops, preserving every
+remaining up-step's required bad event. A path first reaching height
+J with u up-steps has u-J down-steps. For a given initial point
+there are at most 24^u step sequences, and its u bad up-step origins
+are distinct. Equation (1) therefore bounds the probability of
+failure by
+       epsilon=N^3 (24p)^J/(1-24p),           24p<1.                  (2)
+The same bound to the kth power holds for failures in any k specified
+disjoint work slabs with either orientation, provided their work
+anchors have disjoint physical time indices. For each choice of the
+k witness paths use (1) on the union of their up-step origins, then
+sum. No conditioning on previously failed slabs occurs. The endpoint
+margins in our D-step slab ensure disjointness under repeated gluing.
+The admissible counts and witness argument follow the geometry of
+Dirr, Dondl, Grimmett and Holroyd's admissible paths for Lipschitz
+percolation; (1) replaces the independent-site law.
+https://arxiv.org/abs/0911.3384
+
+For our choice of J, D a tends to zero and epsilon is smaller than
+every power of a, since J beta theta^2 >= beta M and log N=O(beta).
+For a single spatial column and height j, the probability of ever
+raising it to j is at most (24p)^j/(1-24p). Fix the spatial endpoint
+of a witness instead of the start: its increments determine its
+start uniquely. Most tiles of a successful surface remain on the
+initial plane although requiring the entire plane to be good fails.
+
+3. Ordinary Wilson gluing on a selected surface
+
+On success record Y=(h, links of all the closed cubes of the good
+band). These links include its two boundaries. Events of the search
+do not reveal anything from the private future above this band.
+Precisely, for a proposed final profile f, simulate the algorithm
+and reject as soon as an update would exceed f in any column. Up
+to that rejection every inspected cube lies in the region below or
+in the band for f. Acceptance of f is equivalent to the original
+algorithm returning f. Thus the shape event is measurable in that
+lower region. This includes the checks of all good columns in the
+final scan. There is no implicit conditioning of the future by the
+nonoccurrence of a more favorable surface.
+
+For fixed f, given all links of its band, the private lower links
+and private upper links have independent Wilson conditional laws
+on an open slab with independent endpoint weights. Every plaquette
+belongs to a closed elementary cube. A link shared with any cube
+of the band belongs to the record. At a fixed spatial edge or
+vertex at most eight spatial columns meet; their base heights differ
+by at most three. A link cannot then belong to both a private lower
+and a private upper cube, since the band has 2R+1>=5 layers per
+column. No Wilson action factor uses private links from both sides.
+Assign terms supported wholly on the recorded links once. Haar
+product measure supplies the same factorization, including temporal
+gauge integrations. Conditioning on the shape further restricts
+only the lower side. Hence on each success record the two private
+sides are independent and the conditional upper side is the ordinary
+Wilson integral with its observed boundary. On a time circle one
+must also retain a cut on the complementary arc before making this
+conditional-independence statement. All time-cover estimates below
+use periodic partition functions directly.
+
+4. A bound on the discarded operator, in the true physical norm
+
+Let K_bad be the original D-step kernel with failure inserted, and
+set B=K_bad/lambda^D and G=L^D-B. Both restricted kernels are
+entrywise nonnegative. B need not be self-adjoint. Their definitions
+include all shape choices once, without a sum over externally chosen
+boundaries or a change of ensemble. In the physical slice Hilbert space
+                     ||B|| <= epsilon,       ||G|| <= 1.               (3)
+
+For (3) repeat successively a slab and its time reversal with failure
+required in every slab. Exactly
+ Tr[(K_bad^* K_bad)^k]/Tr K^(2kD)
+is its Wilson probability on that circumference. The common boundary
+halfweights reconstruct each ordinary plaquette. Take k along
+multiples of N, so the rectangular pressure bound in (1) applies.
+The simultaneous witness estimate gives at most epsilon^(2k).
+Hilbert-Schmidt compactness at fixed regulator and positivity of K
+give (3) by the 2kth-root limit. The norm bound on G follows by
+pointwise domination of its kernel by L^D on absolute values.
+This argument upgrades the thermal probability to all input and
+output states. It does not assert a pointwise ratio bound for B
+conditional on arbitrary fixed far endpoints.
+
+In particular replacing any j consecutive full D-step slabs by
+the successful G or its reflected G^* changes the transfer by at
+most j epsilon in operator norm, by telescoping. The positive
+self-adjoint transfer T_good=G^*G for a double slab satisfies
+ ||T_good-L^(2D)||<=2 epsilon. The min-max principle applied to
+each eigenvalue (with multiplicities), including the largest, then
+bounds its absolute change by 2 epsilon. Normalize T_good by its own
+largest eigenvalue. For any fixed physical E, all original physical
+energies <=E and their corresponding ordered eigenvalues in this
+repaired transfer have energy difference O_E(epsilon/(aD)) when
+measured at spacing 2aD. The reverse statement holds for repaired
+energies <=E too: either eigenvalue is bounded away from zero in
+this band and log is Lipschitz there. This includes the case of a
+vanishing first excitation. Thus a centered contraction estimate on
+this particular interacting transfer would apply to the original
+low spectrum with a superpolynomially small mesh error for fixed P.
+A uniform physical gap would still require appropriate period
+control and passage to the continuum physical sources.
+
+5. Every slow state can be recovered from successful wall records
+
+In the stationary path law let h_0>0 be the normalized ground
+wavefunction, pi=h_0^2 Haar the slice law. Functions g of an endpoint
+are identified with h_0 g in the physical Hilbert space. Use the true
+stationary law of success records as a SUBprobability measure, with
+its original total mass. Define J_L g and J_R g as the conditional
+means of g on the left or right deterministic endpoint given such
+a record. Both maps are contractions in the actual endpoint L2 norm.
+The stationary slab has endpoint weights h_0 at both ends. Section 3
+therefore gives the exact bilinear identity
+ <J_L g,J_R f>_success = <h_0 g,G h_0 f>.                             (4)
+Conjugations use the usual complex Hilbert product. In particular for
+every normalized h_0 g in the spectral band H<=E, uniformly over
+coherent superpositions,
+ ||J_R g||_success, ||J_L g||_success >= max(0,e^(-aD E)-epsilon).
+By conditional mean projection, the mean squared error in approximating
+g at either endpoint by its corresponding wall function on success
+and zero on failure is at most
+              1-max(0,e^(-aD E)-epsilon)^2.                           (5)
+Indeed (4) is at least e^(-aDE)-epsilon in real part for f=g, and
+each other factor has norm at most one. This also holds with
+e^(-aDE) replaced by the vector's actual normalized D-step heat
+correlation. No sup norm of g, density lower bound for h_0, bound
+on its unheated preparation cost, or rank estimate is used.
+Equation (5) tends to zero for E=o(1/(aD)), including every fixed
+physical band. The wall record may retain the complete fine links
+on a surface and its random profile. No estimate here recovers g
+from only a bounded list of coarse holonomies or from the shape alone.
+
+6. What still has to contract
+
+All plaquettes on the selected collar are in a shrinking neighborhood
+of I, and replacing the true propagation by the successful-wall
+propagation costs o(a^k) for every fixed k at fixed P. In particular
+a proof can use these walls without discarding the physical singlet
+space. The tangential connection may extend through the entire
+physical wall; a local bound on its curvature is not a contraction of
+its centered boundary functions. For example commuting constant
+spatial links repeated in time give identity on every plaquette and
+arbitrary commuting winding holonomies. Such configurations have zero
+Wilson action. This example concerns pointwise control from curvature
+and gives no claim about their weight in the physical spectrum.
+The remaining issue in this approach is decay under propagation between
+the actual adaptive wall records at positive physical separation,
+uniformly in the ordered limits. The geometric and transfer estimates
+above are analytical, with no new Lean certificate.
+
+7. The wall can also be required to agree with the original cut almost everywhere
+
+There is a stronger replacement in sections 3-5. Let n_0=N^3 and
+p be the explicit upper bound in (1). Put delta=sqrt(p) and require
+that at most delta n_0 columns of a successful profile have h(x)>0.
+This restriction is measurable on the recorded profile itself. The
+additional discarded operator has norm smaller than any power of
+a at fixed P. In particular this is a restriction on EVERY retained
+profile, also for arbitrary input vectors.
+
+Indeed each changed column y was raised directly by some triggering
+bad anchor (x,t_0+s) with dist(x,y)<=J. A trigger influences at
+most V_J=(2J+1)^3 spatial columns over the course of that raise.
+Thus exceeding the budget implies at least
+ q=ceil(delta n_0/V_J) distinct bad anchors somewhere in the slab.
+There are at most n_0 J eligible anchors. The probability is at most
+       binom(n_0 J,q) p^q <= [e J V_J p/delta]^q.                     (6)
+For the asymptotic statement, p->0 faster than every reciprocal
+power of beta and log(1/p)=o(beta). Hence e J V_J sqrt(p)->0,
+whereas q>=N^(3-o(1)). The same bound to the kth power applies to
+k separate slabs by counting their q-element sets and using (1) only
+once on their union. Repeating the trace-norm argument of section 4
+bounds the normalized discarded kernel by the right side of (6).
+Combining the two failure mechanisms adds their bounds by the
+triangle inequality. Hence (3)-(5) apply to the stronger restriction.
+
+The surviving profiles lie in a deterministic menu of at most
+ sum_(i<=delta n_0) binom(n_0,i) J^i
+shapes. Its log divided by n_0 tends to zero, by the binomial entropy
+bound for delta<1/2. This counts shapes; the retained Wilson links
+on those shapes still fluctuate. In particular an identity of the
+profile almost everywhere need not suppress a normalized singlet
+state propagating along the surface.
+
+At the original matched time circumference partition the circle into
+D-step work slabs plus an unaltered remainder shorter than D. The
+ordinary Wilson probability of any rejected slab is bounded by
+(N/D) times the sum of (2) and (6), uniformly over the chosen origin.
+Multiplying by any fixed inverse power of a still gives zero in the
+mesh limit. Thus one can impose the simultaneous hard restrictions
+in the actual thermal correlations of every fixed calibrated word
+whose bare supremum grows polynomially, including the fixed smearing
+sums of CalibratedCoreScreeningAndOSRecovery.txt. Normalizing the
+restricted measure changes these same expectations by a vanishing
+amount. This is performed at each fixed P before the period limit;
+it does not use a comparison of thermal traces by operator norm times
+a formal infinite dimension.
+
+8. A gauge connection on the deformed cut and a growing local chart
+
+There is a gauge-covariant way to carry three-dimensional link data
+on every successful profile. At each spatial vertex v take its lifted
+point (v,t_0+h(v)), with the height of the column based at v.
+For a positive spatial edge from v to v+e_i, traverse the horizontal
+edge at height t_0+h(v), then the vertical path at its endpoint to
+height t_0+h(v+e_i). This path has at most two edges. Its ordered
+holonomy W_i(v) transforms as a link between the two lifted vertices.
+All its links are in the recorded band.
+
+Every elementary plaquette of W has chord at most 3 theta. For a
+base face at v compare the lifted paths to the four spatial edges
+in the plane at height t_0+h(v), using vertical transports at the
+four corners. Two edges start at v and already use that height.
+Each of the other two positive edges starts at a neighbor of v and
+differs by at most one tick. The comparison for each uses at most
+one temporal plaquette. The vertical transports at the corners
+cancel in the closed loop, and the reference horizontal square is
+one spatial plaquette. All three faces belong to the closed cubes of
+the column based at v at time heights within one tick of its center.
+Conjugation preserves the chord and chord(UV)<=chord(U)+chord(V).
+The bound follows without assuming commuting curvature.
+
+In any nonwrapping spatial cube of side r, impose the tree gauge
+given by the coordinate-ordered path from its base corner to each
+vertex. To compare two such paths differing by a single forward step,
+commute that step through the later coordinate runs one square at a
+time. At most 2r elementary squares of W are needed. Hence every
+gauge-fixed W link in the cube has chord to I at most 6r theta.
+In particular one can use r=floor(theta^(-1/2)) growing with the
+cutoff and retain uniformly small links, on EVERY retained profile
+and in every such cube simultaneously (using a separate tree gauge
+in each cube). The estimate permits any r=o(1/theta).
+
+One can include the fine links through the entire recorded thickness
+in this local chart. At each spatial vertex choose the vertical gauge
+based at its lifted point, making the recorded temporal links identity.
+The heights at a vertex covered by the band are one interval: the
+incident spatial cube columns have base heights differing by at most
+three and their time intervals overlap. For any positive spatial edge
+based at v the columns incident on the entire edge include the one
+based at v and have heights differing from h(v) by at most two.
+Their time intervals overlap too. A recorded spatial link on this
+edge is at a time within R+3 of t_0+h(v); the intervening vertical
+strip along this edge consists entirely of good temporal plaquettes.
+In the vertical gauge its difference from W_i(v) has chord <=(R+3)theta.
+After lifting the spatial tree gauge constantly along the vertical
+fibers, the bound for these recorded links is thus (6r+R+3)theta.
+This is a chart on a growing tangential patch of the genuine random
+Wilson separator. Its guaranteed physical diameter a r still tends
+to zero. The construction bounds gauge coordinates in each patch;
+it gives no stiffness or mass bound on their relative long-range
+gauge-invariant fluctuations.
+
+9. The necessary and sufficient search depth for polynomial source accuracy
+
+For the existence of a wall whose discarded kernel is smaller in norm
+than every power of a, the search in section 2 has the sharp asymptotic
+depth criterion
+                 J M^2/log N -> infinity.                             (7)
+Here depth means the number of allowed consecutive height levels per
+spatial column. Work away from the deterministic time endpoints so
+that the target spatial plaquette is an integration variable at every
+allowed level. J=o(N) keeps the search physically thin. Sufficiency
+follows directly from (1)-(3) with general depth J; the choice beta/M
+also gives the geometric sparsity guarantee of section 7.
+
+For necessity use the four-edge Wilson surgery in
+EquatorialWilsonPlaquettesOnPhysicalBlockBoundaries.txt. At a conditional
+minimum of the action on the edges of a specified spatial face, make
+two opposite rotations by lambda'/4 per edge in successively transported
+color frames. Choose their common axis perpendicular to the imaginary
+part of the old plaquette U. Both new target traces equal
+cos(lambda') Re U; the mean trace on each of the 20 neighboring faces
+is cos(lambda'/4) times its old value. Thus one sign has rise in
+the conditional action at most
+  1-cos(lambda')+20[1-cos(lambda'/4)].
+Take lambda'=2 asin(theta/2)+C/beta so chords stay strictly above
+theta inside sufficiently small caps of radius 1/beta on the four
+edges. The log Haar cost is O(log beta), negligible compared with M^2.
+This gives a uniform conditional probability of a bad plaquette at least
+                 q_*=exp[-(9/8+o(1))M^2].                             (8)
+The two signs here are actual changes of the four Wilson variables,
+not a gauge change on an unchanged field.
+
+Fix one tangential plaquette per column in a packing of cN^3 spatial
+columns. Use the same plaquette at each of the J time levels. Its
+four-edge sets at distinct levels and in different packed columns
+are disjoint. Iterated conditioning using (8) gives a probability
+at least q_*^J that any one packed column is blocked at every level,
+uniformly conditional on the other columns and arbitrary endpoint
+fields. No profile, adaptive or otherwise, can use such a column.
+Thus every proposed all-good-wall replacement has failure kernel
+bounded BELOW pointwise by
+       [1-(1-q_*^J)^(floor(cN^3))] K^D.                                (9)
+Test on the true Perron vector for the same normalized-operator lower
+bound. Even one column rules out a superpolynomial error along any
+subsequence where J M^2/log N is bounded. The spatial packing also
+shows that success itself tends to zero if
+J M^2<=(8/3-eta)log N for some eta>0. No sharp coefficient for the
+transition in success probability is claimed. Thus locally flat
+surfaces are available at a cost compatible with physical heat
+propagation, precisely because the search has enough levels to evade
+columns of strongly curved faces. Equation (7) solves a boundary
+geometry cost; it does not provide decay along the resulting wall.
+
+10. Complete singlet observations without a flag choice on the wall
+
+For gauge-invariant endpoint states, the complete wall record in (4)
+can be replaced EXACTLY by the following invariant data. This gives
+a physical observation map on the random separator for which the
+relative bound (5) survives. It still has a growing number of entries.
+
+Take the shape, the three coordinate winding holonomies of the lifted
+connection W based at the same spatial origin, and every elementary
+plaquette of W. Record also the elementary temporal plaquettes needed
+for the vertical strips in section 8. Transport all plaquettes into ONE
+root frame using the vertical fibers and a coordinate-ordered spatial
+tree (first x, then y, then z) of W on the periodic fundamental box.
+For each of these SU(2) quaternions record its real part, all pairwise
+dot products of their imaginary parts, and all oriented scalar triple
+products of those imaginary parts. The curvature matrices have chord
+at most 3 theta, and the three winding matrices are unrestricted.
+All data are gauge invariant. There is no division by a small color
+vector, diagonalization of a plaquette or choice of an eigenvector.
+
+Here is a constructive separation of gauge orbits. First put all
+vertical links of the band equal to identity by the fiber tree gauge
+and put the coordinate-ordered spatial W tree equal to identity.
+The only residual gauge transformation is simultaneous conjugation
+at the root. In this gauge the plaquette data determine W together
+with the three root windings, including periodic seams:
+
+ * The x-axis nonclosing links are identity and its closing link is
+   the given x winding. On the plane z=0, the nonclosing y links
+   are identity. Each xy plaquette below the last y row therefore
+   gives X(x,y+1)=P_xy(x,y)^(-1) X(x,y), also on x-closing edges.
+   At the last y row the face equation gives
+     Y(x+1,N-1)=X(x,N-1)^(-1)P_xy(x,N-1)Y(x,N-1)X(x,0).
+   Start from the y winding at x=0 to obtain the whole last row.
+ * All nonclosing z links are identity, so the iz faces propagate
+   the horizontal links through the z layers by the same inverse
+   plaquette formula. On the last z layer they determine the
+   closing vertical links successively from the z winding at the
+   origin, along a tree in the xy plane, by the last-row formula
+   above with i,z in place of x,y.
+ * Knowing each lifted spatial edge, propagate it to every recorded
+   time on that edge using its vertical strips. In the fiber gauge
+   all intervening vertical links are identity; a temporal plaquette
+   gives exactly the ordered ratio of the two consecutive spatial
+   links. The contiguous incidence statement in section 8 ensures
+   no unobserved temporal gap. This recovers all fine links of the
+   successful band in the same gauge.
+
+For the root-conjugation issue, a common Gram matrix of real color
+vectors defines a unique isometry between their spans that sends
+one indexed family to the other. In dimension below three extend
+this to a proper rotation by the choice on the complementary space.
+In dimension three the sign of the determinant of a spanning triple
+fixes the orientation. Thus the stated invariants determine all the
+quaternions up to SO(3), which is precisely SU(2) conjugation. This
+also covers collinear, zero and commuting color vectors. On each fixed
+finite profile the data are continuous functions on a compact space
+of link configurations (use its closure); orbit separation identifies
+the compact quotient with its image. Measurable gauge-invariant
+functions consequently factor through the data. Restrict this result
+to the good configurations. The success probability measure is the
+pushforward of the actual Wilson law, with all correlations retained.
+
+Both conditional means in (4) are gauge invariant, by changes of
+variables in the conditional Wilson integrations for invariant endpoint
+functions (equivalently average their versions over the finite product
+of compact vertex groups). They therefore factor through precisely
+these data, so (4)-(5) apply without loss. On a torus all three
+winding matrices cannot simply be set to identity. Multiplying the
+spatial links crossing any one noncontractible coordinate seam by
+-I on every time slice is an exact symmetry of every plaquette and
+of the shape search. It flips the corresponding lifted winding and
+leaves the other two root windings fixed up to the usual base gauge.
+Thus, even given a success profile, the probability that all three
+windings have positive real part is at most 1/8. This follows by
+summing the eight equally likely disjoint sign choices and permits
+zero traces. The observation map retains the windings and the joint
+color orientations. Controlling the centered propagation of the
+resulting invariant data is still necessary for a physical gap.
+
+11. A comparison for spatially averaged boundary readings
+
+There is an operator comparison to the original flat-time observations
+even though the probability that the entire fixed time plane passes
+the local test tends to zero. Let F be a real or complex gauge-
+invariant function of the lifted spatial link array W, with
+|F|<=A and finite per-edge oscillations c_e: changing only that
+coordinate can change its value by at most c_e. Compare its marked
+successful D-step kernel to the full D-step kernel with F of the
+ordinary spatial links inserted at t_0, using the same normalization
+lambda^D. Their norm difference is at most
+             A epsilon + 2 [24p/(1-24p)] sum_e c_e.                    (10)
+Use (2) for the basic successful set or add the rejection bound (6)
+to epsilon for the sparse-profile restriction.
+
+Indeed on success an edge of W equals its original flat-time edge
+whenever both endpoint heights vanish. A telescope changing one edge
+at a time bounds the absolute difference by sum_e c_e times the
+corresponding individual endpoint-change indicators (using the sum
+of the two endpoint indicators for each edge). For one specified
+endpoint the first raise to height 1 has a path bound 24p/(1-24p)
+with no N^3 factor. For k distinct time slabs its simultaneous
+version follows by counting witnesses ending at the specified
+spatial points and using (1) on their union. Repeating the reflected
+trace argument bounds the marked D-step operator norm by that same
+one-point bound. Absolute kernel domination, the triangle inequality
+and (3) on rejected histories give (10). No regularity of F beyond
+the stated oscillation bounds is used. For example, any spatial
+average of bounded fixed-stencil plaquette functions with total
+absolute weight at most one has sum_e c_e=O(1), even if all N^3
+locations occur. Arbitrary low-state wavefunctions recovered in
+(5) need not obey such a sensitivity budget. Equation (10) controls
+a class of physical boundary insertions; it does not compare all
+singlet boundary wavefunctions on distinct time planes.
+
+12. The winding signs in neutral and charged sectors
+
+The binary part of the winding data in section 10 has an exact sector
+decomposition. On any fixed success profile a root winding is a
+nonconstant product of original links along a path projecting once
+around the corresponding straight spatial circle. Its real trace
+vanishes on a Haar-null set: condition on its other path links in
+unrestricted product Haar and use one horizontal edge occurring once.
+Absolute continuity of the finite-regulator Wilson law and the finite
+number of profiles at fixed cutoff give the same null statement in
+the selected law. Thus the signs of the three real winding traces
+are defined almost surely. Replace each winding quaternion by its
+representative of positive real part and retain its independent sign.
+The three spatial seam symmetries flip these signs separately, preserve
+the three positive representatives and leave every root-transported
+curvature unchanged (a seam sign in a transport cancels in conjugation).
+It follows that conditional on the profile and the entire remaining
+invariant record the three signs are exactly uniform on {+1,-1}^3.
+
+If an endpoint vector transforms by a spatial electric center character,
+its conditional mean in (4) transforms by the same character on the
+record. It factors into that character of the three winding signs times
+a function of the remaining data. In particular for center-neutral
+physical sources all three signs can be omitted, with (4)-(5) intact.
+This conditional statement is for one observed wall. It provides
+no independence of winding signs at two different walls.

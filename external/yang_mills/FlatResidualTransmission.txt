@@ -1,0 +1,223 @@
+EXACT LONG-WAVELENGTH TRANSMISSION OF THE CONDITIONAL RESIDUAL
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical calculation and finite diagnostics; no Lean verification.
+
+FOLLOW-UP: UniformLocalTransportStrain.txt proves the global bound
+S(u)<=16I, independent of coupling and volume. GaussianSignedResidual.txt
+shows that near-unit quadratic attenuation can have a favorable signed
+expectation on exact Gaussian eigenstates. It does not transfer this
+sign to Wilson states; the pointwise obstruction below remains valid.
+
+RESULT AND SCOPE
+The local conditional transport has the remaining action source
+
+ R_beta(U)=(1/4)sum_e w_e(U)m(beta w_e(U)),
+ m(k)=I2(k)/I1(k), w_e=|W_e|,
+
+as in CouplingTransportContinuation.txt and LocalTransportStrain.txt.
+Here its SECOND VARIATION is computed exactly at a flat configuration
+in the full nonlinear Wilson model. This is a pointwise Taylor
+calculation, not a Gaussian replacement of the Gibbs measure and
+not an estimate on an actual low-energy eigenstate.
+
+Let K=d1^*d1 be the lattice curl energy matrix at U=1, so Hess V=-K
+in the unit-S3 normalization. Then
+
+ Hess R_beta=-c(6beta)K+[c(6beta)/24]K^2,
+ c(k)=m(k)+k m'(k)=k(1-m(k)^2)-2m(k).                    (1)
+
+For a nonzero transverse momentum with K eigenvalue eta, the ratio
+of the negative quadratic variations of R_beta and V is exactly
+
+ q_beta(eta)=c(6beta)(1-eta/24), 0<eta<=16.              (2)
+
+The response factor obeys0<c(k)<1 for k>0, but
+
+ 1-c(6beta)=1/(96beta^2)+O(beta^-3).                    (3)
+
+On the longest nonconstant transverse mode of an N^4 torus,
+eta=4sin^2(pi/N), and
+
+ 1-q_beta=(1-c(6beta))+(c(6beta)/6)sin^2(pi/N).          (4)
+
+Thus a fixed contraction margin for this pointwise quadratic residual
+cannot hold uniformly in both coupling and volume. For example beta=n,
+N=2n^2 gives q_beta->1. This does NOT disprove the desired signed
+residual estimate on exact low eigenstates, nor imply gaplessness.
+
+There is a second useful calculation. At the positive flat background
+the local transport deformation is nonpositive. At an all-negative
+central plaquette background its largest eigenvalue tends to8/3.
+The latter is a necessary lower limit on any pointwise uniform upper
+constant for this particular local transport, not a proved upper bound.
+
+1. FIX THE LATTICE AND NORMALIZATION
+Take an even N^4 periodic lattice with N>=6; the second-variation
+formulas themselves also hold on side4. A link tangent is a vector
+A_e in R3, with U_e(t)=exp(t A_e) in unit-quaternion convention.
+The linearized plaquette holonomy is (d1 A)_p, with the oriented
+sum of the four boundary-link tangents. Since W_p=Re U_p,
+
+ V(U(t))=M-(t^2/2)sum_p |(d1 A)_p|^2+O(t^3),
+ M=6N^4, K=d1^*d1,
+ V''(0)=-<A,K A>, (grad V)'(0)=-K A.                  (5)
+
+Each color has the same real cochain matrix. For momentum p its
+symbol is eta(p)I-a(p)a(p)^*, with a_mu(p)=exp(ip_mu)-1 and
+eta(p)=sum_mu |a_mu(p)|^2=4sum_mu sin^2(p_mu/2).
+Changing cochain Fourier phase conventions conjugates this symbol
+unitarily and does not change its eigenvalues. Gauge directions have
+eigenvalue0; the three transverse polarizations at nonzero p have
+eigenvalue eta(p). Hence0<=K<=16I. No physical particle dispersion is
+being identified with this configuration-space Hessian.
+
+2. KEEP THE FULL STAPLE NORM BEFORE DIFFERENTIATING
+For every configuration define
+s_e=q_e.W_e=sum_(p containing e)W_p and f_e=grad_e V.
+The unit sphere decomposition of W_e gives the exact identity
+
+ w_e^2=s_e^2+|f_e|^2, sum_e s_e=4V.                    (6)
+
+At U=1, s_e=w_e=6 and f_e=0. Along any tangent A, s'_e=w'_e=0
+because each individual plaquette trace is stationary. Differentiating
+(6) twice gives
+
+ w''_e=s''_e+|(K A)_e|^2/6,
+ sum_e w''_e=-4<A,K A>+(1/6)||K A||^2.                (7)
+
+This step retains the variation of all six staples and their cross
+terms. Replacing w_e by s_e before differentiating would miss K^2/24.
+
+For F_beta(w)=w m(beta w), F'_beta(6)=c(6beta). The term involving
+F''_beta(w)(w'_e)^2 vanishes here, since every w'_e=0. Therefore
+
+ R''_beta(0)=(c(6beta)/4)sum_e w''_e
+ =c(6beta)[-<A,K A>+||K A||^2/24].                    (8)
+
+Polarization proves the matrix identity (1) for all tangent directions.
+Subtracting the Gibbs expectation from R does not change this Hessian.
+
+3. PROVE THE SINGLE-LINK RESPONSE FACTOR IS STRICTLY BELOW ONE
+The tilted-S3 mean m satisfies
+
+ m'=1-3m/k-m^2, m(0)=0, m'(k)>0.                     (9)
+
+The positivity is the nonzero variance of x under its positive
+conditional density. Thus c=m+km'>0 for k>0. Equation (9) gives
+c=k(1-m^2)-2m. For0<k<=1, c<1 follows immediately from0<m<1.
+
+For k>1 set
+r(k)=[sqrt(k^2-k+1)-1]/k, so0<r<1 and
+k(1-r^2)=1+2r. We claim m(k)>r(k). At k=1, r=0<m.
+At a hypothetical first downward contact m=r, the Riccati equation
+and the differentiated defining equation for r give
+
+ m'=(1-r)/k, r'=(1-r^2)/[2(kr+1)],
+ m'-r'=(1-r)/[2k(kr+1)(1+r)]>0.                      (10)
+
+A downward crossing is therefore impossible. The expression
+k(1-m^2)-2m decreases strictly with m>=0 and equals1 at m=r,
+so c<1. This is a global comparison proof, not a finite numerical test.
+At k=0 one has c=0 and the limiting small-k expansion c=k/2+O(k^3).
+
+4. THE LARGE-COUPLING MARGIN IS QUADRATICALLY SMALL
+The standard positive-real Bessel expansion gives
+
+ m(k)=1-3/(2k)+3/(8k^2)+3/(8k^3)+O(k^-4).
+
+Substitute into c=k(1-m^2)-2m to get
+1-c(k)=3/(8k^2)+O(k^-3), proving (3). No differentiation of an
+unspecified remainder is used in this substitution.
+Primary reference for the I_nu expansion and its coefficients:
+https://dlmf.nist.gov/10.40.E1 and https://dlmf.nist.gov/10.17.E1 .
+The asymptotic statement here does not provide a finite-k interval
+bound by itself; strict0<c<1 was proved separately in section3.
+
+For a transverse plane wave A_(x,1) proportional to cos(2pi x_0/N)
+in one color, all other link components zero, K A=eta_N A with
+eta_N=4sin^2(pi/N). This gives the exact formula (4), and jointly
+as beta,N grow,
+
+ 1-q_beta=1/(96beta^2)+pi^2/(6N^2)
+          +O(beta^-3+N^-4+beta^-2 N^-2).               (11)
+
+At any fixed beta the flat quadratic comparison is strictly
+contractive. What fails is a common positive margin as beta grows
+and the wavelength grows. In particular, a beta-independent q_*<1
+cannot satisfy -Hess R_beta <= q_*(-Hess V) on every nonzero
+transverse mode of every such lattice. The sequence beta=n,N=2n^2
+is an explicit counterexample to that pointwise quadratic criterion.
+
+This is a SINGLE-PASS response calculation. No assertion is made
+that repeated conditional resummation of the full nonlinear action
+is represented by powers of q_beta. Such an iteration would need a
+separate analysis of the new interactions and the changing measure.
+
+5. LOCAL DEFORMATION AT THE TWO CENTRAL BACKGROUNDS
+The local field can be written
+u_e=(1/4)y(beta w_e,s_e/w_e)grad_e V.
+At a stationary configuration grad V=0, differentiating y produces
+no term, so the derivative is the row-weighted Wilson Hessian.
+
+At U=1 all rows have y=(1-m(6beta))/3. Therefore exactly
+
+ S(u)|_(positive flat)=-(1-m(6beta))K/12 <=0.           (12)
+
+In particular, the growing upper cost in LocalTransportStrain.txt
+is not attained at this flat configuration. Uniform weak-coupling
+control must address what happens away from it under the actual
+state weight, rather than treating this flat Hessian as representative.
+
+On an even torus the center field
+z_(x,mu)=(-1)^[sum_(nu<mu)x_nu] flips every plaquette sign. Its
+pullback C is an isometry, V(CU)=-V(U), and w_e(CU)=w_e(U).
+At U=z, all w_e=6, s_e=-6 and grad V=0. In coordinates transported
+by C the Wilson Hessian is+K. Here y=(1+m(6beta))/3, so
+
+ S(u)|_(negative central)=(1+m(6beta))K/12,
+ max eigenvalue=(4/3)(1+m(6beta)) ->8/3.              (13)
+
+The eigenvalue16 of K is attained at momentum(pi,pi,pi,pi) in a
+transverse polarization, available for every even N. Thus any
+pointwise upper constant uniform over beta and all configurations
+for this particular local field must be at least8/3. This does not
+show that8/3 is an upper bound at general configurations.
+
+Both backgrounds have w_e=6 and force0. Small-staple exclusion and
+force exclusion alone therefore do not remove either pointwise test.
+No assertion is made that a low eigenstate places appreciable weight
+near the all-negative configuration; it has very small bare Gibbs
+weight at large beta. Controlling the state weight is indispensable.
+
+6. IMPLICATION FOR THE ACTIVE PROOF ATTEMPT
+The signed residual estimate still needed is
+
+ E (R-E R)[Gamma(F)-lambda F^2]>=-C(beta)lambda
+
+on exact normalized invariant eigenfunctions with0<lambda<=2,
+with sufficiently good coupling dependence for the physical bridge.
+The pointwise obstruction above does not refute this estimate.
+It does rule out closing it by assuming a fixed, coupling-independent
+attenuation of the local quadratic source near flat configurations.
+
+The precise slow sector is long-wavelength transverse curvature.
+Its quadratic residual margin is order beta^-2 plus wavelength^-2,
+even with perfectly nondegenerate staples and zero background force.
+An argument must use collective/state-weighted cancellation, a
+controlled block construction, or another genuinely interacting input.
+The full nonlinear remainder and the physical cutoff rate have not
+been controlled by this calculation. No physical mass gap or
+unsurpassable physical obstruction is claimed.
+
+FOLLOW-UP: TransportStressAndGaugeFreedom.txt treats the stabilizer
+subtlety at the negative-center configuration. Invariant gradients
+vanish at that exact field, but the gradient of V on nearby fields
+approaches a maximal transverse mode. The same8/3 necessary pointwise
+floor therefore holds when restricting tests to invariant gradients.
+This still does not supply a test on exact low eigenstates.
+
+Diagnostic: scripts/probe_yang_mills_flat_residual.py.
+It checks the Riccati comparison algebra, Bessel coefficients, direct
+full-Wilson second jets, Fourier normalization, both center backgrounds,
+and the explicit near-unit response sequence. These are pointwise
+checks, not Gibbs simulations or an eigenstate construction.

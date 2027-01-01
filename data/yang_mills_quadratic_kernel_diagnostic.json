@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "kernel_checks": [
+    {
+      "first_mode": [
+        0.31,
+        -0.47,
+        0.22,
+        0.63
+      ],
+      "second_mode": [
+        0.0,
+        0.43,
+        0.0,
+        -0.57
+      ],
+      "input_direction_pairs": 16,
+      "output_faces": 6,
+      "original_roll_samples": 6561,
+      "distinct_one_dimensional_moments": 12,
+      "bond_kernel_error": 9.860380650283726e-15,
+      "curl_kernel_error": 1.8432711603804216e-14,
+      "antisymmetry_error": 1.1322097734007353e-15,
+      "reality_error": 4.440892098500626e-16,
+      "opposite_mode_bond_kernel_norm": 19.289208904763147,
+      "opposite_mode_curvature_kernel_norm": 0.0
+    },
+    {
+      "first_mode": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "second_mode": [
+        0.27,
+        -0.51,
+        0.19,
+        0.0
+      ],
+      "input_direction_pairs": 16,
+      "output_faces": 6,
+      "original_roll_samples": 6561,
+      "distinct_one_dimensional_moments": 9,
+      "bond_kernel_error": 2.3092872271859268e-14,
+      "curl_kernel_error": 3.3433753942657614e-14,
+      "antisymmetry_error": 1.1102230246251565e-15,
+      "reality_error": 0.0,
+      "opposite_mode_bond_kernel_norm": 0.0,
+      "opposite_mode_curvature_kernel_norm": 0.0
+    }
+  ],
+  "resonance_checks": [
+    {
+      "rolls": 4,
+      "kernel_root_second_real": -0.2099293327332548,
+      "closed_form_root_second": -0.2099293327332547,
+      "error": 8.326672684688674e-17
+    },
+    {
+      "rolls": 16,
+      "kernel_root_second_real": -0.558209399429089,
+      "closed_form_root_second": -0.5582093994290908,
+      "error": 1.7763568394002505e-15
+    }
+  ],
+  "source_sha256": {
+    "scripts/probe_yang_mills_quadratic_kernel.py": "b2dde50a7f8a2e05b036b5e7c37cd21bd0f1a7e3459ebbb644d1648fecbd5e8f",
+    "scripts/probe_yang_mills_quadratic_symbol.py": "b8571ccac0fe299a8d0be7962564a8e14c5350a7e89fb505fa9c53d827c32cc7",
+    "scripts/probe_yang_mills_quadratic_resonance.py": "2b1b9a744962ee8adf8dbea4724cf6fd9ad4135d0945440097c3c7dd686c8104",
+    "scripts/probe_yang_mills_predictor_branch.py": "e89e799fbeb7761f320271ee4a5356ebc88f43dc9f5d0ce4df747c537b1056e7"
+  },
+  "upstream_source_sha256": {
+    "YM/RG/Patch.lean": "c85cca3ad0fe6c6394a1396f076121f38e254a45b1573126c9560d4c39577e2a",
+    "YM/Lattice/Path.lean": "6bc18bbce32d65bc47db4815c14a1b34d71cd080db62a1e1a460477db8aa4f89"
+  },
+  "uniform_squared_kernel_integral_proved": false,
+  "gaussian_law_identified_with_evolved_law": false,
+  "mass_gap_proved": false,
+  "limitations": [
+    "Only the frame contribution is assembled here; a moment closure must also include the raw predictor correction, their joint correlations, higher orders, and branches.",
+    "Squared-kernel sums with actual covariance weights have not been uniformly bounded.",
+    "A Gaussian fourth-moment identity supplies only a comparison-law criterion, not a bound for the actual evolved Yang-Mills law.",
+    "The expanded monomials require extra numerical care near small nonzero frequencies; sampled checks do not certify the infrared regime."
+  ]
+}

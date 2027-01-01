@@ -1,0 +1,318 @@
+The spatial gauge-orbit metric on the running Wilson tori
+
+18 November 2026. Use the original periodic SU(2) Wilson law at bare
+inverse coupling beta, with spatial side N in lattice units. At fixed
+physical period on the given sequence beta is comparable to log N
+(see SwarmJointThicknessAssessment.txt, section 4). The following
+estimate controls the spatial adjoint connection in a typical cut of
+the interacting law, including in the original two-boundary source
+norm. The continuum Hamiltonian gap remains open.
+
+1. Noncommuting plaquettes pin an adjoint color field
+
+Write v_x in R^3 for a color at each spatial vertex. For the spatial
+links in a cut U, put (D_U v)_(xy)=v_x-Ad(U_xy)v_y in the frame at x.
+Let L_U=D_U*D_U with site and oriented-positive-edge counting measure.
+This is the spatial connection Laplacian or gauge-orbit metric.
+It has spectrum in [0,12] by summing |v_x-R v_y|^2<=2|v_x|^2+2|v_y|^2.
+
+Use two disjoint elementary yz plaquettes based at x in opposite
+quadrants, as in TransverseWilsonFillingWithBothWalls.txt, section 8.
+For their holonomies P,Q and imaginary quaternions p,q, put
+
+    K_x=|p|^2+|q|^2-lambda_max(pp^T+qq^T).
+
+For any real color v, |v-Ad(P)v|^2=4|p cross v|^2 by the unit
+quaternion rotation formula. Thus the two loops give at least
+4 K_x |v_x|^2 in squared discrepancy. Telescoping D_U v around
+each four-edge loop and using Cauchy--Schwarz costs at most four
+times its edge energy. The two loops share no edge. In particular
+
+           K_x |v_x|^2 <= sum_(e in these loops) |D_U v(e)|^2.      (1)
+
+This is deterministic, simultaneously for all color fields, including
+fields chosen after observing U. The gauge-invariant number K_x
+measures obstruction to parallel transport of any one color direction.
+
+Choose base vertices on a sufficiently spaced three-dimensional grid
+away from box boundaries. The far y-edge of each plaquette can be
+conditioned independently, because no original Wilson plaquette
+contains two selected edges. After conditioning on all other links,
+each holonomy is a spherical exponential density with concentration
+at most 6 beta. Section 8 of the cited note bounds the probability
+that its imaginary part lies within radius r of a fixed axis by
+C beta r^2 for r<=1/(4 sqrt(beta)), uniformly in the other links.
+For two conditionally independent holonomies this yields
+
+           Pr(K_x<u | unselected links) <= C' beta u,              (2)
+
+for all u>0 by increasing C'. Indeed K_x is at least
+|p cross q|^2/(|p|^2+|q|^2) and this is at least half the square of
+the smaller of the two perpendicular lengths. Apply the fixed-axis
+bound in both orders. Events for the packed pairs are conditionally
+independent. Neither gauge fixing nor a Gaussian approximation is used.
+
+2. A whole-cut lower bound, including its lower tail
+
+Partition each cyclic spatial coordinate into consecutive intervals
+of lengths between b and 2b, with b>=16 and N>=2b. The rectangular
+boxes so obtained contain at least c0 b^3 disjoint interior pairs
+each, at spacing five in all directions, with fixed margins. Constants
+can be reduced to cover all b>=16. The loops lie within their box.
+Call a box good at u when at least half its packed pairs have K_x>=u.
+For C1 beta u<1, the binomial union bound and (2) give
+
+     Pr[at least one bad box] <= N^3 (C1 beta u)^(c1 b^3).         (3)
+
+This estimate holds for a specified cut in the original four-dimensional
+measure. A union bound handles any specified finite list of cuts.
+
+On a good box let f_x=|v_x|, let fbar denote its arithmetic mean,
+and let B be the successful base vertices. Since |B| is a fixed
+positive fraction of the box, applying the triangle inequality to
+fbar=f_x+(fbar-f_x) on B gives
+
+    sum_box f^2 <= C[sum_box (f-fbar)^2 + sum_B f^2].
+
+The ordinary Neumann box Poincare inequality costs C b^2: the
+one-dimensional path Laplacian on a length-k interval has first
+positive eigenvalue 2-2cos(pi/k), and the three Cartesian factors
+add. Also |f_x-f_y|<=|D_U v(xy)|. Equation (1) bounds the term on
+B by u^(-1) times the interior edge energy because the packed loops
+are disjoint. Summing the boxes proves that on the all-good event
+
+                     L_U >= c2/(b^2+1/u) I.                        (4)
+
+Choose b=ceil(sqrt(beta)), with a fixed lower cutoff of 16, and use
+u=t u0/beta for 0<t<=1 with u0>0 small enough. Equations (3)--(4)
+imply, on the running tori at fixed physical period and sufficiently
+fine mesh, with lambda=lambda_min(L_U),
+
+    Pr[lambda < c3 t/beta] <= exp(-c4 beta^(3/2)) t^(c5 beta^(3/2)).
+                                                                         (5)
+
+The factor N^3 is absorbed because log N=O(beta). This also proves
+invertibility almost surely at each of these regulators. For
+X=max(1,c3/(beta lambda)), integrating (5) gives, for 0<d<c5 beta^(3/2),
+
+     E X^d <= 1+ exp(-c4 beta^(3/2)) d/[c5 beta^(3/2)-d].         (6)
+
+In physical units the lower bound for a^(-2)L_U off the exceptional
+set is c3/(beta a^2). Both the operator and its units differ from the
+Hamiltonian generating evolution of gauge-invariant states.
+
+3. Locality of the exact projection away from gauge directions
+
+In left-trivialized spatial link coordinates, the tangent to the
+site gauge action is D_U. Set
+
+       P_U=I-D_U L_U^dagger D_U*.
+
+Here dagger is the inverse off the kernel and zero on it. P_U is the
+orthogonal projection onto ker D_U* for every configuration and has
+norm at most one. The construction makes its norm and localized
+operator norms gauge invariant. On lambda>=lambda0=c3/beta there
+is a degree-(j-1) polynomial h such that, for j>=1,
+
+    max_(lambda0<=x<=12) |1-x h(x)|
+       <=2 [(sqrt(12)-sqrt(lambda0))/(sqrt(12)+sqrt(lambda0))]^j.
+
+Indeed normalize the degree-j Chebyshev polynomial after mapping the
+interval to [-1,1] so its value at x=0 is one. Subtract from one and
+divide by x to obtain h. Polar decomposition of D_U gives, writing
+q for the bracket,
+
+    ||P_U-(I-D_U h(L_U)D_U*)|| <=2 q^j,
+    ||L_U^(-1)-h(L_U)|| <=2 q^j/lambda0.                          (7)
+
+Products of the nearest-neighbor operators have finite propagation.
+For two disjoint edge sets with minimum graph distance d between
+their incident vertices, or two site sets at distance d, take
+j=max(1,d-1) for d>=2. The polynomial cross terms vanish. Thus
+there are no cardinality factors in
+
+    ||1_A P_U 1_B|| <= C exp(-c d/sqrt(beta)),
+    ||1_A L_U^(-1) 1_B|| <= C beta exp(-c d/sqrt(beta)).           (8)
+
+The first bound is for edge sets, the second for site sets. In
+particular these apply to entire disjoint extended boundary regions.
+All distances here are shortest periodic lattice distances.
+
+4. The actual source-weighted cut estimates
+
+Let A_F=T^k B_F T^(r-k) on the original 4r-tick torus, with the
+complete calibrated source, positive buffers and Z=Tr(T^(4r)).
+For a gauge-invariant spatial event E on the left cut we have
+||1_E A_F||_HS/sqrt(Z)<=D_F Pr(E)^gamma, gamma=k/(4r), by
+QuarterSourceWeightedBoundaryExcision.txt. On the right use
+gamma=(r-k)/(4r). Write dmu_F for the positive measure of the left
+endpoint from the squared kernel |A_F|^2/Z, or the right analogue.
+It has mass <=D_F^2 and mu_F(E)<=D_F^2 Pr(E)^(2 gamma). These facts
+use the original periodic path law; no vacuum replacement occurs.
+
+Set H_bad={lambda<c3/beta}. For any fixed p>0 with
+p<2 gamma c5 beta^(3/2), integration over X in (6) gives
+
+  int_(H_bad) X^p dmu_F <= D_F^2 exp(-2 gamma c4 beta^(3/2))
+                     [1+p/(2 gamma c5 beta^(3/2)-p)].             (9)
+
+Indeed mu_F(H_bad) controls the part up to X=1, and bigger levels
+satisfy (5) raised to the power 2 gamma. This handles the unbounded
+inverse, including close approaches to reducible orbits. For instance
+with p=2, the L2(mu_F) norm of the inverse cross term in (8) is
+bounded by
+
+    C_F beta [exp(-c d/sqrt(beta))+exp(-gamma c4 beta^(3/2))]
+
+at sufficiently fine mesh for each fixed period and physical buffer.
+For the projection cross term drop the leading beta. At a fixed
+positive physical separation d a and with log(1/a) comparable to
+beta these bounds beat every fixed power of a. No common gamma as
+the physical period grows has been assumed. The per-period estimate
+is taken before that limit.
+
+5. A physical test of what this mechanism can transmit
+
+For bounded covariant endpoint probe colors X_A,Y_B supported in the
+respective site sets, their contraction with 1_A L_U^(-1)1_B is gauge
+invariant if the probes transform in the site adjoint representations.
+The preceding bounds allow their l2 norms, their external coefficients
+and finitely many sums to cost any fixed inverse power of a. At fixed
+positive physical separation these contractions still vanish in the
+original L2(mu_F) continuum limit. In particular, no such single
+cross term times polynomial costs can upper-bound the positive
+separated two-point function of the actual constructed stress trace:
+that function has a nonzero positive scalar mass measure by its
+ultraviolet law, and every massive or massless Euclidean shell kernel
+is strictly positive at every positive separation. This last statement
+uses the selected phase of the stipulated reconstruction as in
+PhysicalTraceDispersionAndThreshold.txt.
+
+There is also an exact algebraic reason for a limitation of iterating
+the bound. The tensor-square transport Ad(U) tensor Ad(U) fixes
+delta=sum_i e_i tensor e_i at every link. Restricted to fields
+f_x delta the associated connection Laplacian is IDENTICALLY the
+scalar lattice Laplacian, for every Wilson configuration. Its constant
+mode has eigenvalue zero. The first nonconstant eigenvalue on the
+N-torus is 4 sin(pi/N)^2 regardless of how many of the pairs in (1)
+are good. This is a sector of an auxiliary Laplacian. It exhibits why
+the proved suppression of a single transported color cannot be
+iterated into a singlet physical-time estimate. The evolution of the
+physical singlet boundary means in the original transfer remains open.
+
+6. The contact singlet disappears at every nonzero dipole displacement
+
+Fix ANY r!=0 modulo the spatial torus. At each x take a real matrix
+from the adjoint fiber at x+r to the adjoint fiber at x, with its
+Frobenius norm. Transport across e=(x,y) sends a matrix at y to
+Ad(U_e) M Ad(U_(e+r))^T. Let L^(r) be the resulting nearest-neighbor
+spatial connection Laplacian. On the same running sequence
+
+ Pr[simultaneously for every r!=0, L^(r)>=c/beta I]
+                           >=1-exp(-c' beta^(3/2)).                (10)
+
+This includes one-site and half-period displacements. The proof must
+account for resonances of both factors; the one-color estimate cannot
+be squared to get it.
+
+Choose a coordinate where r is nonzero and put the two loops in its
+perpendicular plane. Each base loop and both partner loops based at
+x+r are on different coordinate planes. In a box as in section 2 pack
+pairs with the far private edge of each first-factor loop selected.
+Require that no selected edge lie in ANY partner plaquette of the
+packing, that first-factor loops are edge disjoint, and that no action
+plaquette contains two selected edges. This can be done with at least
+c b^3 bases uniformly in r. For each candidate the additional
+conflicts are translations by r or -r of a bounded list of offsets.
+A greedy independent set on a graph of bounded degree retains a fixed
+fraction. One may choose a separate packing for each box and r. The
+union bound below needs no independence between these choices.
+
+Condition on all unselected links. All partner holonomies are now
+fixed, while the first-factor P,Q at every base have the independent
+biased spherical laws of (2). One additional bound on such a
+quaternion is needed. Its polar angle theta=acos(Re q) in [0,pi]
+has Lebesgue density <=C sqrt(beta) uniformly in the staple. For a
+staple direction of polar angle phi the density is proportional to
+sin(theta)^2 exp(kappa cos(theta)cos(phi))
+sinhc(kappa sin(theta)sin(phi)). The normalization satisfies the
+cap lower bound from section 1 of the temporal-holonomy note.
+Using sinhc(z)<=C exp(z)/(1+z), the density is at most
+
+ C(1+kappa)^(3/2) sin(theta)^2 exp[-kappa(1-cos(theta-phi))]
+                                  /(1+kappa sin(theta)sin(phi)).
+
+If sin(phi)>=sin(theta)/2 the rational factor is <=C/(1+kappa).
+Otherwise sin(theta)<=2|theta-phi| and the Gaussian bound on the
+exponential gives the same net conclusion after taking the supremum.
+This proves the asserted density bound.
+
+For one good base require the two nontrivial eigenphases exp(+/-2i theta)
+of each first rotation to have chord distance >=s/sqrt(beta) from
+all three inverse eigenphases of its fixed partner. A fixed number of
+forbidden arcs costs O(s) by the polar density bound. Also require that
+each of the two imaginary parts have perpendicular length >=s/sqrt(beta)
+relative to the other axis. These failures cost O(s^2) by (2)'s proof.
+Choose a small constant s so that at least 3/4 of the packed bases
+meet all these conditions except on probability exp(-c b^3), by
+conditional independence and Hoeffding with a success mean >7/8.
+
+In the original unconditional Wilson measure we may also require at
+least 7/8 of the bases to have BOTH imaginary parts of length at most
+C0/sqrt(beta). Each violation forces at least C0^2/(2 beta) in one
+of the distinct spatial plaquette prices. The strict-cell estimate
+for the sum of all O(b^3) plaquettes of this box gives exceptional
+probability exp(-c b^3) for large enough fixed C0. This step uses the
+actual Wilson law; it is not a conditional small-field claim for
+arbitrary staples. A fixed positive density of bases consequently
+meets both requirements. There the angle between the two unoriented
+first-factor axes has sine >=s/C0.
+
+On the complexification, the unitary product transport around the
+first loop has squared defect at least (s^2/beta)(Pi_(p perpendicular)
+tensor I), by the product spectrum and the phase exclusions. The
+corresponding second-loop bound uses q. The sum of the two perpendicular
+projections is >=[1-|p_hat.q_hat|]I >=s^2/(2C0^2) I. Tensoring with I
+therefore pins ALL nine dimensions with squared defect >=c/beta.
+Edge telescoping, scalar-norm box Poincare and b=ceil(sqrt(beta))
+now give (10). Union over displacements and boxes costs at most N^6,
+absorbed on the stated logarithmic coupling scale. The same event has
+vanishing complement in the complete two-boundary norm by section 4.
+
+7. A one-link trial and the exact scalar contribution
+
+For r=e_nu one step in a coordinate direction set R_x=Ad(U_(x,nu))
+and let Jf(x)=f_x R_x/sqrt(3). This is an isometry on scalar site
+functions. Put b_xy=Tr Ad(P_(x,i nu))/3 on a positive edge y=x+e_i,
+with b_xy=1 for i=nu and b_yx=b_xy. From the inner product of R_x
+with the transported R_y one obtains EXACTLY
+
+      J* L^(e_nu) J = L_b+V,   V_x=sum_(y adjacent x)(1-b_xy),
+      (L_b f)_x=sum_(y adjacent x)b_xy(f_x-f_y).                  (11)
+
+Both directions count in the diagonal V. The normalized constant trial
+has quotient 2 sum_(positive edges)(1-b_xy)/N^3 <=
+(16/3) S_sp/N^3, using 1-b=(4/3)|Im P|^2 and |Im P|^2<=2a(P).
+The strict-cell exponential bound gives S_sp<=C N^3/beta except on
+probability exp(-c N^3). Thus at a single link the lowest eigenvalue
+of this genuine random spatial operator has order 1/beta, with both
+sides proved at the matched regulators. Equation (11) displays the
+entire constant-mode price locally. Removing V leaves the constant
+mode exactly at zero. The remaining hopping weights may have either
+sign; subtracting V here is not the Perron normalization.
+
+There is a direct interacting check on the fluctuations of one edge
+contribution. Write s_p=1-Re(P), u_p=1-Tr Ad(P)/3. Then
+u_p=(8/3)s_p-(4/3)s_p^2. The original strict-cell estimate gives
+||beta s_p^2||_2=O(1/beta) uniformly. Thus at time separations
+d<=floor(beta^(1/16)) the original microscopic Ward estimate in
+GrowingDistanceNeutralPlaquetteEstimate.txt gives
+
+   beta^2 Cov(u_p(0),u_p(d))
+      = (32/3) k(d)^2+O(beta^(-1/240)(log beta)^(1/4)+1/beta).
+
+The two plaquettes must have matching orientation and spatial location
+as in that estimate. The time window here shrinks to zero in physical
+units. This identifies an actual neutral plaquette fluctuation inside
+the charged spatial price, without inferring its large-physical-time
+decay.

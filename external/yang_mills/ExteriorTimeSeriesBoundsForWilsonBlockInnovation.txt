@@ -1,0 +1,256 @@
+Exterior time series and the Wilson block innovation at a matched clock
+
+1. A finite-slab estimate in the original interacting law
+
+Take the stationary, two-sided, gauge-invariant Perron chain of the
+finite spatial Wilson regulator. Write M=exp(-aH) for its positive
+self-adjoint Markov transfer, and pi for its stationary law. Let f be
+a centered, norm-one real or complex eigenfunction at physical E>0,
+lambda=exp(-aE). Let Xi be the actual open-slab separator on ticks
+0,...,L, including the retained spatial links on its two cut slices
+as in InteractingTubeEliminationInEveryPhysicalTransferState.txt, sec. 1.
+For a centered gauge-invariant slice function g suppose that g(X_t) is
+measurable in Xi for all ticks used. Write the orthogonal decomposition
+g=c f+h in L2(pi), c nonzero. Let mu_h be the spectral measure of h
+for H, with its full unnormalized mass ||h||^2. Reversibility gives
+
+   E[conj(f(X_s)) h(X_t)]=0,
+   E[conj(h(X_s)) h(X_t)]=int exp(-a E' |t-s|) dmu_h(E').
+
+Use the definition I_Xi(f)=E[Var(f(X_0)|Xi)+Var(f(X_L)|Xi)]/2.
+For 1<=W<=L+1, every omega>0, the original Wilson upper bound is
+
+ I_Xi(f) <= (W-1)(1-lambda)
+    + |c|^(-2) [ mu_h([0,omega))
+      + mu_h([omega,infinity))/(1+(W-1)tanh(a omega/2)) ].         (1)
+
+For W>=2 estimate the left endpoint by sum_{t=0}^{W-1} w_t g(X_t)/c.
+Give each endpoint weight 1, the W-2 interior points weight 1-r
+with r=exp(-a omega), and divide by 2+(W-2)(1-r). The nonnegative
+weights sum to one. Since they are symmetric, the mean time index is
+(W-1)/2. Jensen's inequality bounds the f part of the squared error
+by sum w_t 2(1-lambda^t)<=(W-1)(1-lambda). The h part is independent
+in the covariance sense required here, by the displayed orthogonality.
+For the W by W matrix R_s with entries s^|i-j|, w is R_r^(-1)1
+normalized to sum one. The exact w*R_r w is
+1/[1+(W-1)(1-r)/(1+r)]. For s<=r positivity of w gives w*R_s w
+<=w*R_r w entrywise. For s>r use w*R_s w<=1. Integrating the true
+noise spectral measure proves (1) for the left endpoint, and the
+time-reversed estimator works on the right. W=1 is immediate.
+Conditional expectation minimizes squared error among all Xi estimators;
+the proof never requires the true conditional port law to factor.
+
+The rectangular average instead gives the single unsplit bound
+
+ I_Xi(f) <= (W-1)(1-lambda) + |c|^(-2)
+     int min(1, coth(a E'/2)/W) dmu_h(E'),                         (2)
+
+using the sum of a geometric series for each covariance row. Use the
+value one for the integrand at E'=0. Both estimates are valid before
+any mesh limit. Time visibility of the chosen source is sufficient.
+Appending extra frame or gauge-invariant measurements can only reduce I.
+
+For example, at L=AR and aR tending to a positive fixed width, consider
+a sequence of actual eigenstates with E tending to zero. If on each
+deletion there is a readable g with ||h||/|c| bounded, a cutoff
+omega_j with W tanh(a omega_j/2) tending to infinity, and
+mu_h([0,omega_j))/|c|^2 tending to zero, then (1) makes the actual
+averaged I/(aAR) tend to zero (take W=L+1 with A fixed). This
+conclusion requires the spectral condition. A frame bound by itself
+gives no estimate for these measured source spectral weights.
+
+2. What a fixed physical observation window can resolve
+
+The obstruction to replacing the finite slab by an infinite time
+record can itself be quantified using the true Wilson covariances.
+For 0<r<1 put v_t=lambda^t, 0<=t<W. The exact formula is
+
+ D_W(lambda,r)=v*R_r^(-1)v
+     =1+[(lambda-r)^2/(1-r^2)] sum_{t=0}^{W-2} lambda^(2t).       (3)
+
+Indeed the inverse Markov quadratic is |v_0|^2+
+sum_t |v_(t+1)-r v_t|^2/(1-r^2). For every Borel window J inside
+(0,infinity) define eta=mu_h(J) /
+( |c|^2 sup_{E' in J} D_W(lambda,exp(-aE')) ). When J is nonempty
+and the supremum finite, EVERY complex linear temporal estimator from
+the W values of g, even allowing signed or unnormalized coefficients,
+has squared endpoint error >= eta/(1+eta). To see this write z for
+the response of the estimator to f(X_0), taking g/c as input. Noise
+variance per Fourier eigenmode is at least |z|^2/D_W by Cauchy-Schwarz
+in R_r. The error from the signal part is at least |1-z|^2 by
+projection on f(X_0). Optimize that sum over z. Centering means that
+adding a deterministic constant cannot lower the error.
+
+At fixed W a tending to tau>0, E tending to zero, and E' in any fixed
+compact interval of (0,infinity), D_W=1+tau E'/2+o(1), uniformly.
+Thus a nonvanishing relative noise mass in an ordinary physical band
+gives a positive error floor for this single-probe linear reconstruction,
+even when the target is arbitrarily slow. This concerns a subspace
+of estimators; it supplies no lower bound on the full I_Xi.
+
+3. Simultaneous translated deletions and spatial momentum
+
+For simultaneous energy and spatial-momentum eigenvectors f of the
+homogeneous Wilson transfer, a readable translate of the same g at
+every monitored time has identical input data in (1), up to the phase
+of c. Therefore the same upper bound holds for arbitrary averages
+over such translated deletion families, regardless of their number
+or dependence, including over scales with the same W allowed on each.
+For varying W use the corresponding bounds termwise.
+
+There is also a positive-cost spatial refinement. Let G be the finite
+translation group of a spatial slice, U_x its unitary action, and
+U_x f=chi_p(x) f. For a deletion family j fix any probability weights
+w_j(x) supported on positions where U_x g is readable throughout the
+slab. Use g_j=sum_x w_j(x) conj(chi_p(x)) U_x g. Its f coefficient
+is again c. In (1) or (2) replace mu_h(dE') exactly by
+
+   sum_k |sum_x w_j(x) conj(chi_p(x)) chi_k(x)|^2
+                                       mu_h(dE',k),                (4)
+
+using the joint Wilson spectral measure of time and spatial
+translations. Uniform weights on an entire readable coset of a
+translation subgroup keep precisely the momenta with equal characters
+on that subgroup. In using (4) one must still bound the energy
+distribution at these surviving momenta. No finite-cutoff light cone,
+fixed local overlap with a slow state, or mesh-uniform dispersion
+has been assumed. A retained loop in a seam plane is an admissible
+g when all the links of that loop are recorded on each required tick.
+
+4. When the actual record extends through all times
+
+Only if the exterior really contains g(X_t) for every integer t does
+the following stronger bound apply. Write P_lambda(theta)=
+(1-lambda^2)/|1-lambda exp(i theta)|^2. The spectral density of
+f(X_t) is P_lambda, and that of h(X_t) is
+S_h(theta)=int P_exp(-aE')(theta) dmu_h(E'). The finite regulator's
+unique Perron vector and centering remove E'=0. The time processes
+are cross-orthogonal. The smallest squared error from linear temporal
+filters, hence an upper bound for the full-history innovation, is
+
+  int P_lambda(theta) S_h(theta) /
+     [|c|^2 P_lambda(theta)+S_h(theta)] dtheta/(2pi).              (5)
+
+Indeed the spectral error quadratic at theta is minimized by the
+scalar Wiener multiplier; trigonometric polynomials are dense in
+L2 of the finite observation spectral measure, so two-sided finite
+filters approach this value. This computation uses only second
+moments of the interacting Wilson process.
+
+For 0<delta<1 put kappa=tanh(aE/2). In the real variable
+z=tan(theta/2), P_lambda(theta)dtheta/(2pi) is exactly the Cauchy
+law kappa dz/[pi(kappa^2+z^2)]. Keep g/c on the frequency band
+delta kappa <= |z| <= kappa/delta and set its multiplier to zero
+outside. The signal probability discarded is 4 atan(delta)/pi.
+A noise mode of scale kappa'=tanh(aE'/2) either belongs to
+J_delta=[delta^2 kappa,kappa/delta^2] or contributes at most
+2 atan(delta)/pi to the accepted band, by its upper or lower
+Cauchy tail. Therefore the actual full-history innovation satisfies
+
+  I_full(f) <= 4 atan(delta)/pi +
+      [mu_h({E': tanh(aE'/2) in J_delta})
+          +(2/pi)atan(delta) ||h||^2]/|c|^2.                      (6)
+
+This gives precise recovery when an observable in each exterior has
+bounded relative noise and negligible leakage at comparable energy
+scales as delta tends to zero. Formula (3) explains the time-window
+qualification: in particular (6) cannot simply be inserted in the
+finite-slab gate. None of the spectral leakage hypotheses above is
+established by the rank or singular values of exterior curvature
+frames. The estimates do not prove a positive Wilson mass threshold.
+
+5. Unconditional low-band recovery on the homogeneous weak-coupling
+   Wilson torus in nontrivial spatial-center sectors
+
+Fix a spatial N^3 torus, N>=3, and let beta>=2. This result also permits
+varying N under the size restriction below. It uses the true stationary
+Wilson transfer, finite slab exteriors, and all tested deterministic
+deletions simultaneously. Suppose each retained cut contains three
+straight fundamental spatial winding cycles, one per direction, with
+the SAME base vertex y on that cut. Suppose a fixed reference x has
+spatial lattice distance at most d from such a y for each tested
+deletion and each endpoint. A grid of complete retained guard planes
+at spacing O(R) has this property with d=O(R) by choosing a triple
+intersection. Check edge retention in the actual mask; a list of
+curvature singular values alone is not this record. Set s=log(2+beta)/beta.
+
+First the true stationary measure satisfies uniformly in N, for every
+spatial or temporal plaquette,
+
+                     E |1-U_p|^2 <= C s.                           (7)
+
+Here |.| is Euclidean quaternion norm. Use normalized Haar and weight
+exp[-beta S], S=sum_p(1-Re U_p) on the N^3 by T periodic lattice, T>=3.
+The event that each link has distance <=beta^(-1/2) from I has
+probability at least (c beta^(-3/2))^(4N^3 T). The plaquette chords
+there are <=4 beta^(-1/2), so beta S<=C N^3 T. Thus log Z>=-C N^3 T
+log(2+beta), whereas log Z(beta/2)<=0. Convexity of log Z gives
+E_beta S<=(2/beta)[log Z(beta/2)-log Z(beta)]. Each of the six
+orientations has N^3 T equal expectations by translation invariance.
+Positivity gives (7) for each orientation because |1-U|^2=2(1-Re U).
+At fixed N,beta pass T to infinity: the strictly positive compact
+Wilson transfer has a simple Perron level. The one-slab insertion of a
+bounded plaquette has the stationary Perron expectation in this limit,
+including for temporal plaquettes. This proof requires no uniform
+rate of convergence in T.
+
+Now let U_i be the three based Wilson windings at x on a single cut.
+Set W_e=U_1^(e_1) U_2^(e_2) U_3^(e_3) for e in {0,1}^3. For distinct
+e,b the real word g_eb=Re(W_e W_b^*) is locally gauge invariant and
+has nontrivial center character e+b modulo two. Its stationary mean
+therefore vanishes exactly: on every time cut flip the spatial links
+crossing a fixed spatial seam; all Wilson plaquette weights and Haar
+are unchanged. Importantly the variance has a uniform lower bound for
+at least one member of this finite list. The eight W_e are real unit
+vectors in dimension four. Their Gram matrix has trace eight and
+rank <=4. Consequently Tr Gram^2>=16, so the sum of the squared
+off-diagonal entries is >=8. Taking expectations, some e!=b obey
+
+                    ||g_eb||_pi^2 >= 1/7.                         (8)
+
+No near-commutation, selection of a toron distribution, or fluctuation
+hypothesis is required. The choice of word can depend on N,beta. The
+same word works for every tested deletion at those parameters.
+
+Write g for that word divided by its L2 norm. Use a translated word
+at the readable base y to estimate it on each cut. To pass a based
+direction-i loop through one transverse elementary translation costs
+N plaquette chords by telescoping around the width-one periodic strip,
+after conjugating by the transport on the joining edge. Translation in
+its own direction gives an exact conjugate. Concatenating a path
+from x to y uses the SAME conjugation for all letters. The trace
+removes this final conjugation. Inversion and left/right quaternion
+multiplication preserve distances. Each word has <=6 winding letters,
+so (7), Minkowski and (8) bound the L2 error by C N d sqrt(s), allowing
+repeated plaquettes. Translate in the time direction through ONE tick
+by the same strip calculation using the actual temporal links. The
+common endpoint temporal transport again disappears from the trace.
+This proves the two original-ensemble bounds
+
+  I_Xi(g) <= C N^2 d^2 s,      <g,(I-M)g> <= C N^2 s.             (9)
+
+They apply individually to every one of the indicated slab records,
+for any L. Only the two endpoint measurements from Xi are used here.
+Let Q=1_(0,eta](I-M), eta=N sqrt(s), assumed less than one.
+The unique Perron level is orthogonal to g by the exact center
+selection rule; all spectral projections preserve that character.
+Equation (9) gives ||(1-Q)g||^2<=C N sqrt(s). If N sqrt(s) is
+sufficiently small, put f=Qg/||Qg||. Its squared distance from g
+is <=C N sqrt(s). The square root of I_Xi is a seminorm bounded by
+the L2 norm (use the two endpoint residual projections), so
+
+       I_Xi(f) <= C[ N^2 d^2 s + N sqrt(s) ],  ||f||_pi=1,         (10)
+       f in the true positive transfer band 0<H<=-log(1-eta)/a.
+
+In particular the entire averaged innovation can tend to zero even
+on the true positive low band in tick units, for fixed N or for growing
+N,d with N(1+d)sqrt(s) tending to zero. This is a single band vector
+for all the chosen geometries at a given regulator. The proof does not
+give simultaneous control on an individual eigenvector or on every
+vector in the band. Equations (8)-(10) are specific to nontrivial
+spatial-center sectors. Contractible local sources are center-even
+and have zero overlap with these vectors. Also the size condition
+excludes fixed nonzero physical spatial periods on the matched
+four-dimensional trajectory beta of order log(1/a). The conclusion
+therefore constrains volume- and coupling-uniform arguments that
+ignore center sectors; the neutral physical B3 bound stays open.

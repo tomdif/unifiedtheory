@@ -1,0 +1,193 @@
+Quantitative adjoint recovery of noncommuting readings on a fixed patch
+19 November 2026
+
+Fix a finite spatial edge pattern S in a cubic Wilson lattice with
+all periodic sides >=3. The same incidence pattern, including its
+entirely retained faces, is understood as it is embedded at other
+volumes. Let Z_S be the sign changes preserving the product around
+each wholly retained elementary face. Let F be any bounded measurable
+function on the original links of S, invariant under site gauges
+and Z_S. For every sigma>0, b>=1, there exists a gauge-invariant
+function A of ONLY the spatial adjoint links of S such that
+
+     ||P(F-A)||_(L2(pi)) <= exp(-sigma b)||F||_infty,
+     ||A||_infty <= exp(C_(S,sigma) b)||F||_infty.                  (1)
+
+The same A works on every spatial volume admitting this fixed pattern.
+It can be taken to be a finite Peter-Weyl polynomial with even degree
+at most C_(S,sigma) b on every link (degree is twice the spin).
+The same bounds apply after centering and any further heat. This
+includes noncommuting relative color measurements on adjacent
+plaquettes, such as the fundamental trace of their ordered product
+at a common vertex. The constants depend on the patch; the estimate
+provides no uniformity for patches growing in lattice units.
+
+1. Uniform bounds for the measured probability densities
+
+Normalize ||F||_infty=1. Use the original stationary three-cut law
+as in section 3 of SparseAdjointPlaquettesAndRelativeLossAfterOneLinkDeletion.txt.
+For real gauge-invariant f of L2 norm <=1, integrate out all variables
+except the links of S at the middle cut, inserting f at the next cut.
+Let M denote the resulting signed density in product Haar on S.
+Then <f,PF>=int F M, and ||M||_1<=1. It is invariant under site gauges.
+Factoring the exponential magnetic weights of the fully retained
+faces gives an entire residual on SL(2,C)^S: each original temporal
+face involving S and each partially retained spatial face is an
+exponential of a holomorphic trace, integrated over real omitted links.
+Uniform bounds on compact complex sets follow by deleting all faces
+which meet S, at most 6|S| of them, at cost <=exp(6|S|b) in the
+positive integral with |f|. Reinsert their complex traces afterwards.
+In particular on any fixed compact complex neighborhood of the real
+cut M and its first real derivatives are bounded by exp(C_S b)
+(the constants may depend on the neighborhood).
+
+One may mix these M across f and volumes with arbitrary signed
+coefficients of total variation <=1. All bounds, the magnetic
+factorization and gauge invariance survive. The same statements apply
+in compact-open limits of the M, by normal families and the explicit
+bound on the residual after dividing out the known, nonvanishing
+magnetic factors. Let
+
+        W(x)=2^(-|S|) sum_eta M(eta x)
+
+be the observable adjoint density, summing over all retained link
+signs. It is real gauge and sign invariant on the compact group.
+For fixed S there is, for each K>0, a constant L=L(S,K) such that
+
+              ||W||_1 <= exp(-L b)  implies  ||W||_infty<=exp(-K b).
+
+Indeed its Lipschitz bound is exp(C_S b). A ball of radius comparable
+to the sup norm divided by the Lipschitz bound retains half the sup
+norm and has Haar volume at least c_S times radius^(3|S|) for small
+radius. Constants are absorbed by increasing L as b>=1.
+
+2. Resolving one additional plaquette sign quantitatively
+
+Fix a set of sign patterns specified by the signs of some wholly
+retained faces. Let W_parent be its partial sum, always divided by
+2^|S|. The two children restrict also the sign on a new retained
+face p. For any target sigma there exists K=K(S,sigma) such that
+
+   ||W_parent||_infty <= exp(-K b)
+        implies ||W_child||_infty <= exp(-sigma b) for both children. (2)
+
+Fix a real configuration. By real site gauges diagonalize the
+holonomy of p and arrange its four oriented links as three identities
+and the diagonal holonomy diag(alpha,1/alpha), |alpha|=1. Apply the
+same gauge change to the rest of S. On a complex parameter z in C*
+multiply each oriented boundary link of p by diag(z,1/z), keeping
+the other links fixed. Reverse the prescription on an inversely
+traversed edge. At |z|=1 everything remains unitary, and at z=1
+the real base configuration is recovered up to gauge. The partially
+summed density on this curve has the form
+
+      W_parent(z)=exp(b t(z)) H_+(z)+exp(-b t(z)) H_-(z),
+      t(z)=(alpha z^4+alpha^(-1)z^(-4))/2.
+
+Here H_+, H_- are holomorphic on C*. Every other elementary spatial
+face shares at most one link with p, and each kinetic exponent uses
+at most one varied link. Thus on |z|=r>=1 both |H|<=exp(C_S b(1+r)),
+uniformly in the real starting configuration, sign selection and
+volumes. This follows from the deleted-face integral in section 1,
+and also holds for normalized signed mixtures and limits. At r=1/2,
+both |H|<=exp(C_S b). The parent on |z|=2R is bounded by
+exp(C_S b(1+(2R)^4)). Hadamard's three-circle theorem between radii
+1 and 2R gives a bound <=1 on |z|=R for any fixed R>=4 once K is
+large enough. The weight of the small-radius log bound there is
+log(2)/log(2R)>0.
+
+On an arc of fixed positive length, uniform in alpha, Re t(z)>=c R^4.
+Dividing the identity by exp(b t) gives |H_+|<=exp(-c' b R^4) there
+for R sufficiently large in terms of S. Another arc gives the same
+estimate for H_-. Elsewhere on the outer circle |H|<=exp(C_S b(1+R)).
+The harmonic measure of either good arc on |z|=R, seen from z=1
+before |z|=1/2, is at least c_0/log R. In fact the harmonic measure
+of reaching R/2 before 1/2 is log 2/log R. From any point on R/2
+the probability of hitting the specified outer arc before R/4 is
+bounded below by a positive constant, by scaling the annulus
+[R/4,R] and the minimum principle on its middle circle. Applying
+the harmonic majorant to log|H| yields
+
+      log|H(1)| <= C_S b(1+R) - c'' b R^4/log R.
+
+At z=1 multiplying back the chosen magnetic factor costs at most
+exp(b). Choose R by S and the desired sigma, then choose K for this R.
+This proves (2) on the whole real cut. Degeneracy of a plaquette's
+real holonomy (including either center point) causes no exception
+in the diagonal deformation. Empty sign groups contribute zero.
+
+Iterate (2) over the finitely many fully retained plaquettes. Each
+nonempty final group is a coset of Z_S. For the identity coset,
+2^|S|/|Z_S| times its density is the Z_S-average of M, whose pairing
+with F equals int F M. If there are no fully retained plaquettes,
+Z_S is already all signs. Enlarging constants now gives, for all
+normalized mixtures from section 1,
+
+ ||W||_1<=exp(-L_(S,sigma)b)  implies  |int F M|<=exp(-sigma b).     (3)
+
+3. A single source for all volumes and a finite degree bound
+
+Take the compact-open closure K_S of the above signed densities
+from individual test states, at fixed b. It is compact by the
+normal-family bounds, and integration against any bounded source
+defines a continuous function on K_S. A finite signed measure mu
+of norm <=1 on K_S has barycenter M_mu with the properties above.
+For any such measure, ||M_mu||_1<=1. By (3) or this trivial bound,
+
+ |int F M_mu| <= exp(-sigma b) + exp(L_(S,sigma)b) ||W_mu||_1.      (4)
+
+The supremum of int A M_mu over real adjoint gauge-invariant A of
+sup norm <=1 is ||W_mu||_1, by the sign of W_mu. In real C(K_S),
+(4) and the Hahn-Banach separation theorem imply the function
+M -> int F M is within exp(-sigma b) of the closure of the convex
+set M -> int A M with ||A||_infty<=exp(L_(S,sigma)b). Indeed every
+norm-one separating functional is represented by such a measure mu.
+Use slightly higher internal precision to pick an actual A and leave
+room for its polynomial truncation. This proves (1) before truncation.
+Complex F follows by treating its two real components with the same
+precision adjustment.
+
+For truncation let Pi_(j,e) project the e-th link onto the SU(2)
+representation of degree j (dimension j+1), using product Haar.
+Uniformly on the real cut one has
+
+          |Pi_(j,e) W(x)| <= 2(j+1) exp(C_S b-j).
+
+For detail the projector is left convolution by (j+1) times the
+degree-j character. Parametrize a Haar element by axis n on S^2
+and angle theta, with weight (2/pi)sin²(theta)dtheta on [0,pi].
+After averaging W(g(n,theta)x_e) over n this function of theta is
+even, 2pi-periodic and holomorphic on |Im theta|<=1, bounded there
+by exp(C_S b). This follows from the section 1 estimate since the
+norms of g and its inverse are <=exp(1). Multiplying the character
+by the sine-squared Haar factor gives the difference of cos(j theta)
+and cos((j+2)theta) divided by two. Fourier shifting the contour
+establishes the bound. The normalized W is sufficient since A is
+sign invariant. The orthogonal projection Pi onto degrees <=D on
+every edge then satisfies ||(I-Pi)W||_2<=C_S exp(C_S b-D/2),
+by commutation of the link projections and summation of their tails.
+
+Consequently replacing A by Pi A adds at most ||A||_2||(I-Pi)W||_2
+to every pairing, small enough at D=ceil(C_(S,sigma)b). Odd degrees
+are absent on each link. Gauge invariance survives because each link
+cutoff commutes with left and right translation. The L2-to-sup norm
+of the projection is at most (sum_(j<=D)(j+1)^2)^(|S|/2), by the
+diagonal of its Haar reproducing kernel, and can be absorbed into
+exp(C_(S,sigma)b). This verifies all claims in (1).
+
+The bound applies to spatial sums of translates by the triangle
+inequality, with the sum of the absolute coefficients multiplying
+the error. In particular any fixed-stencil family of polynomially
+renormalized gauge-invariant readings satisfying the Z_S condition
+can be replaced to arbitrary power accuracy in a when b is comparable
+to log(1/a), with polynomially bounded source norms. Neither the
+positive-time contraction of these sources nor continuum existence
+is assumed or obtained.
+
+For a single plaquette the map F -> A can be written explicitly using
+the two jets of a Hermite polynomial. For any absolute precision
+e^(-s), its degree is <=C[b+s/log(2+s/b)] and its norm cost <=exp(C(b+s)).
+See HermiteProjectorForLocalAdjointWilsonPreparations.txt. The two
+polynomial jet cancellations are checked for arbitrary degree in
+WilsonPlaquetteHermiteProjector.lean. The general analytic separation,
+continuum limits and an infrared rate are outside that Lean statement.

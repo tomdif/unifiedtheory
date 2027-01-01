@@ -1,0 +1,217 @@
+Variational characterization of the three-cover curvature in the Wilson law
+
+At each finite regulator the entire three-cover curvature equals the
+largest squared response to doubling the time period, divided by an
+observable's original antipodal covariance. All one-step plaquette
+coupling responses together capture a strictly smaller number on the
+actual isotropic SU(2) Wilson torus. The difference is an exact squared
+distance. Its physical-period dependence is unproved.
+
+1. Geometry, normalization and the response
+
+Take a periodic cubic spatial lattice with each side at least 3, so
+each elementary plaquette uses four distinct oriented link variables.
+The space on one spatial slice is product probability SU(2) Haar, and
+the Hilbert space is its gauge-invariant complex L2 subspace. Use a
+positive finite isotropic plaquette coupling b. Let K be the physical
+one-step Wilson transfer, including both spatial magnetic half-actions
+and integration over the temporal vertex transports. Use an even
+temporal circumference n=2m>=4, and use the identical slice space and
+coupling at n,2n,3n. The Hilbert-space identities in sections 1 and 2
+already hold at n=2 with the usual two-step transfer convention.
+
+An overall positive scalar per time step cancels in all normalized
+expectations and in V. It is convenient to normalize the independent
+temporal one-bond weights before gauge integration:
+
+ z(b)=int exp(b Re q)dq,       Re q=Tr_fund(q)/2,
+ D(x)=exp[-(b/2) sum_p(1-Re U_p(x))],       K=D C_b D.
+
+Here C_b is the normalized gauge-projected kinetic convolution. The
+unnormalized Wilson transfer in price conventions is larger or smaller
+by the common scalar product of exp(-b)z(b) over spatial links.
+Its logarithmic coupling scores therefore differ only by constants.
+The multiplication D and its inverse are bounded at fixed regulator.
+C_b is the physical restriction of a product of central convolutions,
+followed by gauge projection. Its kinetic multipliers on an edge
+with SU(2) label ell are c_ell(b)=I_(ell+1)(b)/I_1(b)>0. In
+particular c_0=1. The convolutions commute with the vertex gauge
+action. Consequently K is compact, positive semidefinite and
+injective on the physical Hilbert space. Its kernel on the full cuts,
+obtained by gauge integration, is continuous and strictly positive.
+All its trace powers starting at power two are finite.
+
+Write Z_k=Tr K^k and
+
+      V=Z_n Z_(3n)/Z_(2n)^2-1.
+
+For any bounded real reflection-symmetric one-step path observable f
+let J_f be its insertion kernel: integrate f times the original
+one-step joint weight over its temporal links, retaining both spatial
+cuts. Use gauge-invariant insertions; reflection symmetry makes J_f
+self-adjoint. A continuous real symmetric function f(x,y) of the two
+cuts invariant under independent vertex gauges is included, with
+J_f(x,y)=f(x,y)K(x,y). Let mu_k(f)=Tr[J_f K^(k-1)]/Z_k, and set
+
+   d_f=mu_(2n)(f)-mu_n(f),
+   C_n(f,g)=Cov_n(f at step 0,g at step m).
+
+The insertions can use both spatial cuts and their respective temporal
+links. At separated steps this definition gives exactly
+
+ C_n(f,g)=Tr[J_f K^(m-1) J_g K^(m-1)]/Z_n - mu_n(f)mu_n(g).
+
+With J'_f=J_f-mu_n(f)K,
+
+ C_n(f,f)=||K^((m-1)/2) J'_f K^((m-1)/2)||_HS^2/Z_n.           (1)
+
+Every power in (1) is nonnegative. The sandwich is Hilbert--Schmidt;
+for example J_f is already Hilbert--Schmidt by its bounded kernel.
+Since K is injective with dense range, C_n(f,f)=0 if and only if
+J_f=mu_n(f)K as a bounded operator on the physical space.
+
+2. Exact full-spectrum variational formula
+
+Choose any orthonormal eigenbasis of K on the physical space, with
+positive eigenvalues lambda_i. Set p_i=lambda_i^n/Z_n,
+w_i=lambda_i^n Z_n/Z_(2n), and alpha_i=(J_f)_ii/lambda_i. The
+individual divisions here define diagonal numbers only. They require
+no inverse transfer as an operator. Direct expansion gives
+
+ d_f=Cov_p(w,alpha),   Var_p(w)=V,   Var_p(alpha)<=C_n(f,f).      (2)
+
+The inequality retains the diagonal terms in the positive expansion
+of (1). In particular any genuine homogeneous or inhomogeneous
+anisotropy score gives d_f^2<=V C_n(f,f).
+
+The optimal centered response is accessible as a bounded observable
+at every finite regulator. Define on a single actual pair of cuts
+
+             g(x,y)=(Z_n/Z_(2n)) K^(n+1)(x,y)/K(x,y).             (3)
+
+It is bounded, continuous, real and symmetric because K has a strictly
+positive minimum on its compact finite-cut space. Its size need not be
+bounded uniformly in the regulator. J_g=(Z_n/Z_(2n))K^(n+1) commutes
+with K and its corresponding alpha_i are w_i. In particular
+
+    mu_n(g)=1,  d_g=V,  C_n(g,g)=V,  C_n(g,f)=d_f.              (4)
+
+The last identity follows either by (1) or direct trace multiplication.
+Thus the actual full curvature, including all physical eigenstates,
+satisfies
+
+             V = sup_(C_n(f,f)>0) d_f^2/C_n(f,f).                (5)
+
+If V=0 take the value zero. Equations (3)-(4) also prove the exact
+nonnegative remainder for any finite named list f_1,...,f_q. With
+Gamma_ij=C_n(f_i,f_j), d_i=d_(f_i), and the Moore--Penrose inverse,
+
+   V-d^T Gamma^+ d
+     = min_a C_n(g-sum_i a_i f_i,g-sum_j a_j f_j).               (6)
+
+The linear functional in (4) vanishes on the covariance null space,
+so d is in the range of the finite Gram matrix and the formula holds
+also if some scores are dependent. The full time-cover criterion
+constrains V itself and not merely its projection onto the list.
+
+In (5) one can restrict the supremum to uniformly approximating
+two-cut Wilson polynomials at each fixed graph. To see separation,
+tree gauge each cut. Its remaining group generators are defined up
+to simultaneous conjugation. Their scalar quaternion parts, pairwise
+vector dot products and triple vector products separate these compact
+orbits. The Gram matrix fixes an isometry of the vector spans; triple
+products fix its orientation in full rank, and otherwise it can be
+extended to a rotation. These invariants are polynomials in the
+fundamental traces of products of one, two and three generator loops.
+Take products from the two cuts, apply the real Stone--Weierstrass
+theorem on their compact orbit product, and symmetrize at the two
+cuts. Uniform approximation to g controls d and C_n at fixed n.
+This argument permits regulator-dependent supports, coefficients
+and degree. No uniform approximation price is asserted.
+
+3. Strict non-saturation by all individual Wilson plaquette couplings
+
+Allow an independent b_e on each one-step temporal plaquette (indexed
+by its spatial edge) and b_p on each elementary spatial plaquette.
+Use the same b_p on both magnetic half-weights. Evaluate all scores at
+b_e=b_p=b>0. Denote by M_p multiplication by Re U_p. Differentiating
+the magnetic weights gives
+
+  partial_(b_p)K
+    = -(1/2)[(I-M_p)K+K(I-M_p)]
+    = -K+(1/2)(M_p K+K M_p).
+
+Its path score is minus the average of the prices at the two cuts.
+For a temporal coupling the normalized one-step score is
+Re q_e - z'(b)/z(b), with
+
+              partial_(b_e)K=D (partial_(b_e) C) D.
+
+It differs from minus the original price by a constant. Thus the signs
+or a convention of using original positive price insertions cannot
+change the linear span modulo constants. The covariance problem sees
+all these scores as actual one-step insertions.
+
+Suppose the right side of (6) vanished for this whole finite list.
+By (1), J_g would be a linear combination of these insertions and K.
+Multiplying both sides by D^(-1), on both the left and right, would
+give an operator identity of the form
+
+     L C B C = A C + sum_e t_e partial_(b_e) C
+                       + (1/2)sum_p s_p(M_p C+C M_p),             (7)
+
+where C=C_b, L=Z_n/Z_(2n)>0, B=D K^(n-1)D is bounded, positive and
+injective, and A absorbs all scalar normalizations. This uses the
+exact factorization D^(-1)K^(n+1)D^(-1)=C D K^(n-1) D C.
+
+Fix a single elementary spatial square c. Let Phi_ell be the
+unscaled trace in representation ell of its holonomy. For ell>=0
+these are gauge invariant and have Haar L2 norm one by character
+orthogonality (its four distinct independent Haar links have Haar
+product). In particular Phi_0=1. They are kinetic eigenvectors:
+
+         C Phi_ell=k_ell Phi_ell,        k_ell=c_ell(b)^4.
+
+Under an individual-edge variation the multiplier is the product
+of the c_ell(b_e) around c, and c_0=1 on all other edges. Thus its
+logarithmic derivative at the isotropic point is partial_b log c_ell
+if e belongs to c, zero otherwise. For every spatial plaquette p,
+
+                      <Phi_ell,M_p Phi_ell>=0.
+
+Indeed multiply one of p's links by the center element -I. Haar is
+unchanged, M_p changes sign, and |Phi_ell|^2 is invariant. If the
+link is on c then Phi_ell itself receives only the scalar (-1)^ell.
+This use of a single-edge center flip concerns Haar matrix elements
+after stripping D and makes no assumption of such a Wilson symmetry.
+
+Take the Phi_ell diagonal element of (7) and divide by k_ell>0:
+
+    L k_ell <Phi_ell,B Phi_ell>
+         = A + (sum_(e in c) t_e) partial_b log c_ell(b).          (8)
+
+At fixed finite b, k_ell->0 and partial_b log c_ell(b)=ell/b+O_b(1)
+as ell->infinity. Both follow from the positive modified-Bessel series,
+or from I'_nu/I_nu=nu/b+I_(nu+1)/I_nu and the fixed-b factorial tail.
+The left side of (8) therefore vanishes. First sum_(e in c) t_e=0
+and then A=0. But the Phi_0 diagonal of (7) now has right side zero
+and left side L<1,B1>>0, since B is positive and injective. This is
+a contradiction. The finite score span is closed in the covariance
+quotient, so the minimum in (6) is strictly positive:
+
+                  d^T Gamma^+ d < V.                             (9)
+
+This holds at the actual isotropic regulator for the span of all
+individual plaquette coupling scores, including the homogeneous
+spatial and temporal scores and their linear combinations. The proof
+gives strictness, with no uniform lower bound for the missed fraction.
+It does not concern nonlinear statistics of those scores or all
+other stress-tensor constructions. It neither implies slow physical
+decay of V nor supplies the exponential upper estimate for a gap.
+
+Related in this checkout: ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt
+identifies the required physical-time decay of V and derives the
+one-bond representative (3) by replica sewing. The variational identity
+(5), the projection defect (6), and strict Wilson calculation (7)-(9)
+use that representative on the original finite Hilbert space. These
+are analytical derivations, not Lean verification claims.

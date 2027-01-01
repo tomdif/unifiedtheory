@@ -1,0 +1,168 @@
+Heat-prepared Wilson Casimir tests and a local electric response
+19 November 2026
+
+Use the stationary homogeneous SU(2) Wilson law on a finite periodic
+spatial cube of side N>=3 and volume V=N^3. Write P=exp(-aH) for its
+physical Perron Markov transfer, pi=h^2 dx for its cut law with
+normalized product Haar dx, and D_e=-Delta_e on one spatial link.
+The degree-l Casimir on the unit sphere S^3 is l(l+2). Use the mixed
+response of (10) in WilsonGraphNodalTestsAndElectricCasimirShells.txt:
+
+   R(f)=sum_J ||P D_J f||_pi^2 / B^|J|,  B=C_0(1+b)^2.
+
+The sum is over nonempty noncofacial sets of spatial links and
+D_J=prod_(e in J) D_e. C_0 is the constant in that inequality.
+In particular R(f)<=||f||^2-||Pf||^2. The estimates below use the
+original Wilson transfer and its original time evolution.
+
+1. A local polynomial can evade every mixed response after heat
+
+At fixed regulator, let A take f to the stack of weighted response
+vectors, so R(f)=||Af||^2. This operator is compact. Indeed write
+K(x,y) for the spatial Wilson kernel before Perron normalization
+and lambda for its Perron eigenvalue. On invariant functions its
+smooth unprojected version gives the same operator. After integrating
+by parts in y, the kernel of P D_J relative to pi(dy) is
+
+        D_(J,y)[K(x,y)h(y)] / [lambda h(x)h(y)^2].
+
+The eigenfunction equation gives smoothness of h and strict positivity
+gives a positive minimum at this finite regulator. Each displayed
+kernel is Hilbert-Schmidt, and there are finitely many J. These are
+also the extensions from smooth functions specified by (10).
+
+Let Q_k be the complement of the first k physical transfer eigenvectors,
+counted with multiplicity and including the vacuum. P is compact and
+injective on the physical space, so Q_k tends strongly to zero and
+||P Q_k||=lambda_(k+1) tends to zero (lambda_i here are eigenvalues
+of P). Hence eta_k=||A Q_k|| tends to zero. In a span of more than k
+distinct positive even-degree characters of ONE elementary spatial
+plaquette there is a real polynomial f orthogonal in L^2(pi) to the
+first k eigenvectors, taken in a real eigenbasis. It is nonzero: links
+on that plaquette give Haar product holonomy under dx, the characters
+are independent there, and pi is equivalent to dx. Scale f to have
+supremum one. It is centered, gauge invariant and neutral under the
+electric center. If zero momentum and cubic symmetry are required, use
+the translation and cubic sums of the same characters in place of the
+single-plaquette functions. Distinct degrees of these sums remain
+orthogonal in product Haar by their distinct link labels.
+
+For every real u>=0, f_u=P^u f is nonzero and remains in ran Q_k.
+For every integer n>=1 it follows that
+
+   sum_(i=0)^(n-1) R(P^i f_u) / ||f_u||^2
+                    <= eta_k^2/(1-lambda_(k+1)^2),
+   1-||P^n f_u||^2/||f_u||^2 >= 1-lambda_(k+1)^(2n).             (1)
+
+The same fixed polynomial works for every preparation and block time
+in (1). Thus even on the true finite regulator no positive lower
+bound for this response fraction holds on all normalized heat-prepared
+centered polynomials. These inputs were selected in high-energy tails.
+Their fractions of the original norm surviving finite positive physical
+time can be arbitrarily small.
+
+2. Inverse half a tick for a true magnetic plaquette test
+
+Write K=w C w with w=exp(-bS/2), S the total spatial action, and C
+the mass-one product kinetic convolution. The single-link density is
+k_b(g)=exp[-b(1-Re g)]/z_b. Both w and C preserve the physical space
+and C is injective. Define u=w h>=0 and phi=C^(1/2)u/sqrt(lambda).
+The Perron equation C u=lambda h/w gives ||phi||=1. For a bounded
+invariant multiplication test F, the following identity holds as
+quadratic forms, including the corresponding inverse-form domains:
+
+            ||P^(-1/2)F||_pi^2=||C^(-1/2) F C^(1/2)phi||_dx^2.    (2)
+
+Indeed the Markov vector F maps to hF in Haar and its inverse norm
+squared is lambda ||C^(-1/2) w^(-1) hF||^2. This follows from
+K=(C^(1/2)w)^*(C^(1/2)w) and polar decomposition, or the dual
+variational formula for the inverse quadratic form. Apply C u=lambda
+h/w and the definition of phi. The factor w is invertible at fixed
+regulator.
+
+A single-link degree label l measured in phi obeys, for every fixed
+t>=0, E_phi exp(t l/sqrt(b))<=C_t uniformly in volume and b>=1.
+To verify this put
+
+       A_l(tau)=sinh((l+1)tau)/[(l+1)sinh(tau)].
+
+The kernel of C times this multiplier on one edge is the conjugacy
+average of the kinetic kernel evaluated at a right rotation through
+imaginary class angle i tau. This follows from the SU(2) character
+formula and Schur averaging; the kinetic character series converges
+absolutely at each fixed complex angle. The rotated holomorphic
+half-trace has real part (Re q)cosh(tau) for original real q, so the
+kernel's modulus is pointwise at most exp[b(cosh(tau)-1)] times the
+original kinetic kernel. Positivity of u at both ends implies
+E_phi A_l(tau)<=exp[b(cosh(tau)-1)]. Taking tau=2t/sqrt(b) gives
+the claimed bound since A_l(tau)>=c_t exp(t l/sqrt(b)): use
+sinh(x)/x>=c exp(x/2) and tau/sinh(tau)>=c_t. Marginal bounds suffice
+jointly on a fixed number of links by Holder; no independence is used.
+
+For M fixed links, suppose ||F||_infty<=1 and its degree in each link
+is <=R_0=ceil(sqrt(b)). Then the right side of (2) is <=C_M. Here are
+the spin-counting details. The convolution outside the M links cancels
+in the conjugation in (2). Group labels on each marked link into bins
+of width R_0. Multiplication by F moves each bin to itself or an
+adjacent one, by the SU(2) tensor product rule. Project onto output
+bins, apply Cauchy-Schwarz to at most 3^M input bins, and use the
+multiplication norm one on each block. The ratio of largest input to
+smallest output kinetic weight on adjacent bins is at most
+
+             exp[C R_0 sum_e(l_e+R_0)/b]
+
+for any input tuple in its bin. In fact the decreasing kinetic
+multipliers c_l=I_(l+1)(b)/I_1(b) obey
+c_l/c_(l+1)<=1+2(l+2)/b by the Bessel recurrence. There are at most
+3R_0 order shifts between the bin extrema on each link. The order
+monotonicity follows also from the tilted beta-integral for
+I_(n+1)/I_n, an average of x on [-1,1]. Summing the squared block
+bounds uses at most 3^M output neighbors per input and the exponential
+spin moment of phi just proved. One may start with finite spin sums
+and pass to the limit using this summable bound and the closed inverse.
+
+3. A quantitative response for the stationary cut-density score
+
+For one spatial link put X_e=(D_e h^2)/h^2. This is a smooth centered
+gauge-invariant cut source. It can depend on the full cut. For every
+smooth F, <X_e,F>_pi=<1,D_e F>_pi by Haar integration by parts. The
+two-tick conditional score of (6) in the graph note has second moment
+<=B and yields the same pairing. Conditioning that score on the
+central cut identifies it with X_e, so ||X_e||_pi^2<=B.
+
+Take a spatial plaquette touching e and its normalized real character
+F=chi_l(U_p)/(l+1), with l=floor(kappa sqrt(b)), kappa>0 small and
+fixed. It has four marked links, sup norm one and D_e F=l(l+2)F.
+One has E_pi b s_p<=C uniformly. Indeed the exact full-cut magnetic
+exponential bound and normalized cap lower bound on lambda in section 1
+of HighElectricHaarShellSuperpositionsInLowWilsonStates.txt give
+E_pi exp(b S)<=1/lambda<=exp(CV). Apply Jensen and the spatial
+translation and cubic symmetries of the unique vacuum. For a class
+angle theta, 1-F<=l^2 theta^2/2 by its finite sum of circle characters,
+and theta^2<=C(1-cos theta). Consequently E_pi F>=1/2 for small fixed
+kappa, giving |<X_e,F>|>=c b for sufficiently large b. Now (2) and
+Cauchy-Schwarz against P^(1/2)X_e prove
+
+    C_e(1)=<X_e,P X_e>_pi >= c b^2,       c b^2<=C_e(0)<=C b^2.   (3)
+
+This bound uses a real four-link Wilson reading and includes the
+vacuum subtraction of X_e. The inverse step applies only to the test
+F; inverse evolution of the input X_e is unnecessary.
+
+Write C_e(v)=<X_e,P^v X_e> for real v>=0. Jensen on the positive
+transfer spectrum gives C_e(v)>=C_e(0)[C_e(1)/C_e(0)]^v for v>=1;
+monotonicity covers 0<=v<=1 with adjusted constants. In R(P^v X_e)
+retain the e-component and test its output against the constant unit
+vector. Its scalar pairing is <X_e,P^v X_e>=C_e(v); the identity
+extends by continuity from smooth inputs. Using C_e(2v)<=C_e(v)
+gives the normalized bound
+
+       R(P^v X_e)/||P^v X_e||_pi^2
+            >= C_e(v)^2/[B C_e(2v)] >= c exp(-C v).                (4)
+
+Constants in (3)-(4) are independent of N and b on the indicated
+fine tail. The time v counts lattice ticks. At fixed positive physical
+preparation time the exponent in (4) is of order 1/a; the estimate
+does not give the order-a response per tick needed for a mass gap.
+Equation (1) explains why expanding to all heat-prepared sources
+without a surviving-energy or denominator condition cannot repair it.

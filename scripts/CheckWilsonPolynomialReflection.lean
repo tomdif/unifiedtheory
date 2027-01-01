@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonPolynomialReflection
+
+#print axioms UnifiedTheory.Audit.WilsonPolynomialReflection.anchor_reached
+#print axioms UnifiedTheory.Audit.WilsonPolynomialReflection.persists
+#print axioms UnifiedTheory.Audit.WilsonPolynomialReflection.support_inside
+#print axioms UnifiedTheory.Audit.WilsonPolynomialReflection.read_radii
+#print axioms UnifiedTheory.Audit.WilsonPolynomialReflection.collar_gap
+#print axioms UnifiedTheory.Audit.WilsonPolynomialReflection.aspect_budgets
+#print axioms UnifiedTheory.Audit.WilsonPolynomialReflection.exponent_budget
+#print axioms UnifiedTheory.Audit.WilsonPolynomialReflection.convex_recovery
+#print axioms UnifiedTheory.Audit.WilsonPolynomialReflection.identity_bit
+#print axioms UnifiedTheory.Audit.WilsonPolynomialReflection.midpoint_enough
+#print axioms UnifiedTheory.Audit.WilsonPolynomialReflection.mesh_tolerance

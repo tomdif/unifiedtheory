@@ -1,0 +1,195 @@
+Typical two-link spectrum in the gauge-invariant Wilson box test
+19 November 2026. Original homogeneous four-dimensional SU(2) Wilson law.
+
+1. The conditional spectrum
+
+Choose two distinct links q,d of a single elementary plaquette on a
+nondegenerate lattice, so that no other face contains both. Freeze
+all remaining links. On a homogeneous weak-coupling trajectory with
+the original local bound E[b(1-Re U_p)]<=C for the finitely many
+nearby faces, the maximal correlation of the two quaternions in their
+actual conditional law converges IN PROBABILITY to 1/6 as b grows.
+The assertion remains true when each test is required to be a
+gauge-invariant function of the private link and the retained links.
+
+More precisely, the singular values of the conditional expectation,
+including the constant singular value 1, tend in square-summable
+sequence norm to 6^(-j) with multiplicity (j+1)(j+2)/2, j>=0.
+The endpoint Hilbert spaces here include every square-integrable
+nonlinear reading of the private link given the retained record.
+This does not assume that limiting first moments control such readings.
+
+Only a finite contractible patch is needed for the probability
+assertion, and the estimates do not depend on the ambient volume.
+The stationary Perron law and matched periodic homogeneous laws
+with the preceding local price bound both qualify. Arbitrary
+fixed pins of the weighted box need not have this spectrum.
+
+2. An explicit conditional kernel and global tail control
+
+Choose paths in the retained graph from a root to all the nearby
+sites. This is possible in a fixed patch avoiding the two deleted
+edges; one can detour around them in a spare coordinate direction.
+Tree gauge, Haar multiplications, and inversion of a private link
+when necessary put the unnormalized pair density in the form
+
+        exp(b V(q,d)),    V(q,d)=h.q+k.d+q.Od,                    (1)
+
+where q,d are unit four-vectors, O is orthogonal, and h,k are sums
+of the other five unit staples at each link. At flat pins these
+coordinates give h=k=5e and O=I, with e=(1,0,0,0). The shared face
+contains each private link once. All remaining factors in the
+conditional density are single-link weights or constants.
+
+To see why near-flat pins are typical, enclose the fixed paths and
+staples in a fixed contractible box. With probability tending to
+one all its face chords are o(1), by the assumed mean price and
+the identity |U_p-1|^2=2(1-Re U_p). In tree gauge every retained
+edge needed in (1) is a bounded-length loop, filled by a bounded
+number of faces in this box. Telescoping the conjugated face words
+bounds its chord by the sum of their chords, independently of the
+conjugations. Thus h,k -> 5e and O -> I in probability using only
+retained coordinates in the resulting kernel. The probability
+proof may look at the original full patch. The conclusion about
+the conditional law is a measurable function of the pins.
+
+We prove the spectrum limit deterministically for every sequence of
+these near-flat parameters. Let q0,d0 be the unique joint maximizer
+of V. For given d the maximizing q is (h+Od)/|h+Od|, and likewise
+d=(k+O^T q)/|k+O^T q|. For parameters close enough to flat,
+|h|,|k|>4. By differentiating normalization along the straight
+chord between two unit inputs, each map is Lipschitz with constant
+at most 1/(min(|h|,|k|)-1)<1/3. Thus the maximizer is unique,
+q0,d0 -> e, and A=|h+Od0|, D=|k+O^T q0| both tend to 6.
+With u=q-q0 and v=d-d0 there is an exact identity
+
+  V(q0,d0)-V(q,d)= A|u|^2/2+D|v|^2/2-u.Ov.                      (2)
+
+Write z(t)=int_S3 exp(t e.q)dq using normalized Haar. For r in a
+fixed compact positive interval, z(br) is bounded above and below
+by fixed multiples of b^(-3/2)exp(br) for b>=1. This follows by
+integrating the density proportional to (1-x^2)^(1/2) in x=e.q.
+With Z=int exp(bV)dq dd, (2) and Gaussian-sized caps give
+Z comparable to b^(-3) exp(b V(q0,d0)), uniformly near flat.
+The first marginal density at q is exp(b h.q) z(b|k+O^T q|)/Z.
+As |k+O^Tq|>=d0.(k+O^T q), this density is bounded below by
+
+            c b^(3/2) exp(-b A|u|^2/2).                           (3)
+
+Likewise p_d(d)>=c b^(3/2)exp(-b D|v|^2/2). The joint probability
+density is p(q,d)=exp(bV)/Z. The integral kernel of the conditional
+expectation after the two unitary marginal square-root identifications
+with unweighted Haar L^2 is
+
+                K_b(q,d)=p(q,d)/sqrt(p_q(q) p_d(d)).
+
+Combining (2) and (3) gives the uniform global bound
+
+ |K_b(q,d)| <= C b^(3/2)
+       exp[-b(A|u|^2/4+D|v|^2/4-|u||v|)]
+             <= C b^(3/2) exp[-c b(|u|^2+|v|^2)].                 (4)
+
+In particular rare endpoints cannot carry missing singular values.
+An asymptotic expansion of the joint density alone would not prove
+that for unrestricted L^2 tests.
+
+Identify the tangent planes at q0,d0 with the imaginary quaternion
+plane by rotations tending to the identity. In each geodesic chart
+write x,y for sqrt(b) times the normal coordinates. Transport Haar
+L^2 unitarily into Lebesgue L^2 on the ball of radius pi sqrt(b)
+by multiplying by the square root of the rescaled Haar Jacobian,
+and extend by zero outside the ball. The Jacobian is at most Cb^-3/2
+and b times the squared chord of a point is at least 4|x|^2/pi^2.
+Consequently the transported kernels in (4) are dominated by a
+constant times exp[-c'(|x|^2+|y|^2)] on all of R^3 x R^3. By (2)
+the rescaled joint density converges to the Gaussian proportional to
+
+                 exp[-3(|x|^2+|y|^2)+x.y].                        (5)
+
+The rescaled marginals converge by Gaussian domination from (2).
+Their limits are positive at finite points. Hence K_b, with the
+two Jacobian factors, converges to the corresponding normalized
+Gaussian kernel in Hilbert--Schmidt norm by (4).
+
+For each coordinate, (5) has covariance matrix
+  [[6,1],[1,6]]/35, so the conditional Gaussian channel on
+standardized endpoints has correlation 1/6. In the orthonormal
+Hermite basis its singular values are (1/6)^j in total degree j;
+this follows by conditional expectation of the Hermite generating
+function exp(t.X-|t|^2/2) for standard normal X. Degree j in three
+coordinates has (j+1)(j+2)/2 monomials. The Hilbert--Schmidt
+singular-value inequality gives the asserted square-summable
+convergence. Alternatively operator-norm convergence alone already
+gives the maximal-correlation limit, since the joint positive
+density has only the constant singular vectors at singular value 1.
+
+3. Why restricting to the physical sector does not square 1/6
+
+Avoiding both private edges, fix two based retained loops in the
+patch with nonparallel imaginary parts. This holds almost surely:
+two elementary plaquettes chosen with separate private edges in
+the retained graph have two independent Haar coordinates before
+weighting, and the finite-cutoff density is absolutely continuous.
+One can transport their axes to the root along paths omitting those
+private edges as well. Orthonormalize their imaginary parts and
+take their cross product as the third axis. This triad transforms
+covariantly under root conjugation even when the two lengths or
+their angle are small. A rooted return loop through q and otherwise
+only the retained tree transforms by the same conjugation. Its real
+part and the three components of its imaginary part in the triad
+are gauge invariant. Given the retained variables these four
+numbers specify q uniquely. The same holds for d, separately.
+
+It follows that at almost every such fiber the conditional maximal
+correlation of gauge-invariant tests with retained coefficients is
+the full-quaternion value. This is valid even under gauge rotations
+at the root, a stronger invariance than fixing all boundary gauges.
+For an explicit first-order witness, use the first retained triad
+axis, transported to the respective tangent planes at q0,d0 by
+the natural rotations between e and these nearby points. Project
+the scaled tangent fluctuations on this common axis, center each
+in its own conditional law, and divide each by its conditional
+standard deviation. These steps are equivariant and measurable
+on the typical set. Their covariance tends to 1/6 uniformly in
+the choice of unit axis by (2),(5). Thus no unobserved fixed color
+vector is used. The full-square-integrable-sector proof needs no
+derivative bound on the retained random frame.
+
+There is a different answer if the ENTIRE complementary lattice is
+fixed to the identity and tests must be invariant under all global
+site gauges. Now simultaneous conjugation stabilizes every retained
+edge. With just one private quaternion in either reading, its physical
+test must be a class function. Conversely every class function is
+realized using its rooted loop, so this is exactly the radial
+subspace. The flat-pair channel commutes with conjugation. The
+rescaled charts and limiting Gaussian in section 2 do as well,
+so restriction to radial functions preserves Hilbert--Schmidt
+convergence. Radial Gaussian chaos in three dimensions has one
+invariant polynomial in each even degree 2j and none in odd degree:
+an invariant polynomial is a polynomial in |x|^2, and orthogonalizing
+its powers removes lower degrees. Thus the largest nonconstant
+radial singular value tends to (1/6)^2 at these EXACT flat pins.
+This exceptional result does not pass to arbitrarily near-flat
+generic pins, whose stabilizer and accessible readings are different.
+Requiring only interior gauge invariance with a fixed external
+boundary frame need not impose radiality even at exactly flat pins.
+
+For example, for such standardized real readings f(q),g(d) with
+correlation rho>0, the two-link sum-of-refreshes Rayleigh quotient
+of f+g is at most 1-rho. The two conditional-variance terms are
+each <=1-rho^2 by predicting one reading linearly from the other,
+whereas ||f+g||^2=2(1+rho). Choosing the sign handles the opposite
+orientation. Already on typical exteriors no physical-sector
+argument can uniformly replace all these correlations by their
+squares 1/36. For all eighteen co-plaquette neighbors of one bulk
+link the same typical conclusion holds simultaneously by a finite
+union bound (invert one quaternion as needed). Their absolute
+maximal correlations sum to 3+o(1) in probability.
+
+The translated-box argument in FiniteWilsonBoxTestAtFixedPhysicalSide.txt
+still allows genuine signed or collective coercivity. The present
+calculation determines the typical local pair spectrum and rules out
+the indicated absolute pairwise mechanism, including an argument
+that merely discards atypical pins. It gives no upper or lower gap
+for a whole interacting box at fixed physical side and no continuum
+mass threshold.

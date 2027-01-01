@@ -1,0 +1,30 @@
+import UnifiedTheory.Audit.WilsonSingleShapeTests
+
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.changed_lags
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.entropy_cost
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.reversal_slack
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.root_triangular
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.entropy_telescope
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.paired_telescope
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.affine_removed
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.two_tilts
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.common_mass_margin
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.three_pressures
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.scaled_secant
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.short_transport
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.control_short
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.growth_product
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.average_bound
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.purity_margin
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.superlevel
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.median_sum
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.agreement_covariance
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.channel_allowance
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.alternation_A
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.alternation_B
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.iterate
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.closing_pair
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.agreement_margin
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.variance_margin
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.sweep_margin_A
+#print axioms UnifiedTheory.Audit.WilsonSingleShapeTests.sweep_margin_B

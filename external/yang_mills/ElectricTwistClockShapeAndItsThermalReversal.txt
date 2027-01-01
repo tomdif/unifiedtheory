@@ -1,0 +1,179 @@
+The electric-twist clock shape and its thermal reversal in the Wilson law
+18 November 2026. Analytical finite-lattice calculation.
+
+1. A twist resolves an explicit signed heat trace
+
+Use the conventions of WeakCouplingShapeOfTheSignedWilsonClock.txt: SU(2)
+with probability Haar, price 1−Re U_p, and the original physical transfer
+on a periodic N³ spatial torus. Fix N,r≥4, use r time ticks, and first
+send β to infinity. Write Z for the ordinary partition and Z_z for a
+nonidentity temporal electric twist with z in (Z/2)^3 minus zero. Thus
+Z_z=Tr(U_z K^r) in the raw transfer conventions. The path integral is
+positive, while the character trace assigns both positive and negative
+signs to eigenvectors. In this note z always denotes the twist insertion.
+
+For y in (Z/2)^3 set A_y=(2π/N)(Z³+y/2) modulo 2π, and
+
+   γ(k)=2 asinh(sqrt[Σ_i sin²(k_i/2)]),
+   d_z=2 (Σ_(A_z) γ(k) − Σ_(A_0) γ(k)).
+
+With c=(2/π)^(3/2), V=N³r, and L_N=(c β^(−9/2))^(N³)
+exp[−3 Σ_(A_0) γ], the genuine twisted trace satisfies
+
+   lim_(β→∞) Z_z/L_N^r = G_(N,z)(r)
+     = 2 e^(−r d_z) Π_(k∈A_z)(1−e^(−2rγ(k)))^(−2)
+                    Π_(k∈A_0)(1+e^(−rγ(k)))^(−2).                 (1)
+
+The zero spatial momentum in the final product supplies a factor 1/4.
+
+Here are the geometric and Haar normalization details. A twisted flat
+history on the fundamental box is specified, up to gauge, by four based
+holonomies: all spatial ones commute and H_0 H_i=(−1)^z_i H_i H_0.
+These are necessary by plaquette transport across the twist sheet.
+Conversely a parallel frame on the unwrapped box with these constant
+transitions realizes them, with the prescribed central corner jumps.
+Two realizations with the same based holonomies differ by a periodic
+gauge: construct the gauge along a tree and extend using the plaquette
+relations. When z_a=1, H_0 and H_a are orthogonal purely imaginary unit
+quaternions. Conjugate the ordered pair to i,j. Its residual stabilizer
+is {±1}. Each of the other two spatial holonomies is ±j if affected
+and ±1 otherwise. There are precisely four classes for every z≠0.
+
+The adjoint sign local systems, in the ordered basis i,j,k, have
+(spatial shift, temporal phase) equal to (z,+),(0,−),(z,−).
+Each cochain complex is acyclic. Indeed, at every allowed momentum
+one component of the lattice gradient symbol e^(ik_mu)−1 is nonzero,
+and wedge multiplication by this vector is an exact Koszul complex.
+Write Δ_1,Δ_2,Δ_3 for the three scalar sign Laplacians on vertices.
+They are all invertible. On transverse link directions the curl Hessian
+has each eigenvalue of Δ_i three times. The flat orbits have dimension
+3V with finite stabilizer and no further null directions.
+
+Let v=2π² be the round group volume. The product metric volume of
+each orbit equals (v^V/2)(Π det Δ_i)^(1/2) by the stabilizer and the
+Gram of the covariant gauge gradient. Multiply by the ambient
+probability-Haar factor v^(−4V), the Gaussian factor
+(2π/β)^(9V/2)(Π det Δ_i)^(−3/2), and the four orbits. Compact
+Morse--Bott Laplace integration gives
+
+       Z_z ~ 2 c^V β^(−9V/2) / Π_i det Δ_i.                       (2)
+
+Off a fixed neighborhood of the four orbits the action has positive
+minimum. For a spatial frequency k and temporal phase ε=±1 the
+product over temporal modes is e^(rγ(k))(1−ε e^(−rγ(k)))².
+Combining (z,+) and (z,−) and then (0,−) gives (1).
+
+2. The apparent rate is positive and of inverse spatial size
+
+In fact d_z>0 for every such torus. With λ=4Σ sin²(k_i/2), the function
+γ=2 asinh(√λ/2) has derivative [λ(λ+4)]^(−1/2), a product of two
+positive Laplace transforms. Integrating their convolution gives
+γ(λ)=∫(1−e^(−tλ))dν(t), with positive density on t>0. The signed
+heat trace for antiperiodic z is strictly below the periodic one at
+every t>0: use the continuous-time nearest-neighbor walk on the
+cover, with signs (−1)^(z·w) on winding w. There are strictly
+positive odd-winding return probabilities. The constant terms
+cancel and subordination proves the sign of d_z.
+
+More precisely, for fixed nonzero z,
+
+   N d_z=κ_z+O(N^(−2)),
+   κ_z=(2/π²) Σ_(ℓ∈Z³,ℓ≠0) (1−(−1)^(z·ℓ))/|ℓ|⁴.                (3)
+
+With unit normalized torus Fourier coefficients, the coefficient of
+γ at j≠0 is −1/(π²|j|⁴)+O(|j|^(−6)) as |j| grows. For a radial smooth
+cutoff χ equal to one near zero, the coefficient of χ(k)|k| is
+(2π²|j|)^(−1) ∫ ρ²χ(ρ)sin(|j|ρ)dρ. Integration by parts yields
+the displayed leading term; all further boundary terms vanish.
+After subtracting χ(k)|k| the remainder is smooth off zero and has
+derivatives of order m bounded by C_m |k|^(3−m) near zero, by
+expanding the analytic trigonometric dispersion in polar coordinates.
+Its dyadic shell of radius h contributes at most
+C h^6 min(1,(h|j|)^(−7)) by integration by parts in direction j.
+Summing gives O(|j|^(−6)). Absolute Fourier summability permits
+sampling on A_z. The difference from A_0 has factors
+N³((−1)^(z·ℓ)−1) on Fourier coefficients at Nℓ. This proves (3).
+
+Numerical check using the original finite Fourier sums for 2N times
+the difference, with extended-precision accumulation:
+
+    N         |z|_1=1       |z|_1=2       |z|_1=3
+    8         3.266767      3.903418      4.303697
+    16        3.223186      3.813659      4.171886
+    32        3.213589      3.793704      4.142527
+    64        3.211255      3.788836      4.135362
+    128       3.210675      3.787627      4.133581
+    κ_z       3.210482      3.787224      4.132988
+
+The final row was calculated separately from (3) by integrating
+t[Σ exp(−t|ℓ|²)−Σ(−1)^(z·ℓ)exp(−t|ℓ|²)] from zero to infinity.
+For t<1, Poisson summation converts the two sums into shifted dual
+Gaussians; t=s² removes the endpoint singularity.
+
+3. A failure of thermal monotonicity at finite β
+
+Let R_z(r)=Z_z/Z at fixed N,β. Put C=π^4/(2π)^(9/2),
+B_N=C N^(9/2)β^(3/2)log β and
+F_N(r)=r^(−9/2)Π_(k∈A_0, k≠0)(1−e^(−rγ(k)))^(−6).
+The untwisted coefficient proved in the companion note gives
+
+   lim_(β→∞) B_N R_z(r)=G_(N,z)(r)/F_N(r).                       (4)
+
+At fixed N this last shape is asymptotic to
+(1/2)r^(9/2)exp(−r d_z) as r→∞. Consequently
+
+   lim_(r→∞) lim_(β→∞) R_z(r+1)/R_z(r) = exp(−d_z)<1.            (5)
+
+For every sufficiently large prescribed integer r and every sufficiently
+large finite β depending on N,r, the original normalized twist trace
+therefore strictly DECREASES between r and r+1. At that same finite
+β it eventually returns to one. Indeed K has a unique strictly positive
+Perron vector invariant under the center flip, and all other eigenvalues
+are strictly smaller. Convergence of normalized high powers follows
+by trace-class domination. Also R_z(r)<1 at each finite period: the
+nontrivial odd sector contains a winding fundamental Wilson character
+and K is positive injective. Thus for some later pair of consecutive
+clocks the ratio strictly increases. Monotone recovery of the vacuum
+center character with increasing circumference fails on the genuine
+finite Wilson lattice, even when the initial clock was chosen very late.
+
+4. The full normalized aspect-ratio shape in the ordered limit
+
+Let r/N→τ>0 through integers, AFTER β→∞ at each fixed N,r. For
+the normalized physical trace the dimensionless shape is
+
+   lim_(N→∞) lim_(β→∞) β^(3/2) log β R_z(r)
+    = (2/C) τ^(9/2) exp(−τ κ_z)
+       Π_(n∈Z³)(1−exp[−4πτ|n+z/2|])^(−2)
+       Π_(n∈Z³)(1+exp[−2πτ|n|])^(−2)
+       Π_(n∈Z³, n≠0)(1−exp[−2πτ|n|])^6.                         (6)
+
+One has rγ((2π/N)(n+z/2))→2πτ|n+z/2| at each fixed n. For the
+principal centered representatives γ(k)≥c|k|, giving summable
+exponential tails in the logarithms at fixed τ. Equations (3),(4)
+then give (6).
+
+As τ→∞ the right side is equivalent to
+(1/(2C)) τ^(9/2) exp(−τ κ_z). On a spatial size P=Na the apparent
+physical decay is κ_z/P in this ordered regime. At small τ the log
+of (6) equals −π²/(12 τ³)+o(τ^(−3)). For this, multiply each log
+sum by τ³ and use its Riemann integral. The possible logarithmic
+singularity at zero is integrable uniformly in these sums: annuli
+inside radius δ contribute O(δ³(1+|log δ|)), up to a vanishing
+O(τ³|log τ|) innermost contribution. Zero is omitted in the sole
+unshifted singular product. The integral of −log(1−e^(−2π|x|)) is
+π²/90 by the power series and radial integration. The integral of
+log(1+e^(−2π|x|)) is 7/8 as large. The coefficients for the three
+products are thus 2/8, −2(7/8), and −6 in units of π²/90.
+
+The first fixed-box limit removes the common toron density proportional
+to B_N. That density is present with identical leading weights in all
+eight electric characters, including the sector of the vacuum. The
+residual signed observable measures a finite-size twist cost while
+the bulk-normalized true neutral density extends down to zero in this
+limit. The calculation neither establishes a matched-trajectory twist
+asymptotic at β comparable to log N nor locates a gap above the true
+Perron energy there. The center-winding comparison in section 4 of the
+companion note gives a concrete obstruction to using its fixed-box
+saddle mechanism on that trajectory. An upper bound for the actual
+neutral source transitions in a fixed physical window remains needed.

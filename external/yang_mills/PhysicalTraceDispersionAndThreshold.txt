@@ -1,0 +1,278 @@
+Physical-time trace decay and a threshold test at Euclidean momentum
+
+Analytical work, 2026-11-17. Assume the pinned ym-20261028 construction
+and use its selected phase and its translation-normalized stress tensor.
+The mass gap remains open. This note derives consequences for one physical
+gauge-invariant observable, the centered stress trace Theta. No new Lean
+verification is claimed.
+
+1. A bound whose constant is another physical correlator
+
+Write C(r) for the connected two-point function of Theta at Euclidean
+distance r>0, and D(tau) for the connected T00 two-point function on
+the Euclidean time axis at tau>0. Use the positive-metric Minkowski
+energy-density insertion for the latter, evaluated at imaginary time.
+Use the standard free-shell normalization
+
+  G_m(r) = m K_1(mr)/(4 pi^2 r),
+  C(r) = int G_sqrt(s)(r) rho(ds).
+
+The joint two-point measure of T and Theta obeys
+dW_00,00 >= |k|^4/(9s^2) dW_Theta,Theta for s=p^2>0. The trace
+measure has no weight on the punctured light cone. The zero-momentum
+vacuum has been projected away. See PhysicalStressTraceInverseSixthMoment.txt
+for the derivation from covariance, transversality, the identity for the
+trace and positivity. The selected pure phase has the vacuum projection
+identity in EveryPhase/Vacuum.lean. For the following argument the
+damped spectral functions at positive time are finite by temperateness,
+forward-cone support and local finiteness.
+
+Write c=1/(4 pi^2), m=sqrt(s), u=mt and v=m tau. The shell
+contributions to C(t) and to the lower bound on D(tau) are
+
+  c t^(-2) u K_1(u),
+  c tau^(-6) [15/(9m^4)] v^3 K_3(v).
+
+Indeed the radial T00 integral introduces |k|^4/(9s^2); with
+x=tau sqrt(s+|k|^2) the remaining integral is
+int_v^infty exp(-x)(x^2-v^2)^(5/2)dx=15v^3 K_3(v).
+For t>=2tau, v<=u/2. Since v^3 K_3(v) is decreasing and
+K_3(u/2)>=K_1(u/2)>=exp(u/2)K_1(u), their ratio divided by
+(tau/t)^6 is at most (24/5)u^2 exp(-u/2) <= 384/(5e^2).
+Integrating over positive rho gives
+
+  C(t) <= [384/(5e^2)] (tau/t)^6 D(tau),      t>=2tau.             (1)
+
+For each fixed positive m the rescaled ratio tends to zero. The same
+domination thus gives t^6 C(t) -> 0. There is a stronger integrated
+bound, which will ensure convergence of the Fourier integral below:
+
+  int_(2tau)^infty t^5 C(t) dt <= (48/5) tau^6 D(tau).           (2)
+
+At fixed mass its left kernel is c m^(-4)[(2v)^4 K_2(2v) +
+2(2v)^3 K_3(2v)], by differentiating x^j K_j(x). Relative to the
+lower kernel for tau^6 D(tau), this is bounded by
+(48/5)(v+1)exp(-v) <= 48/5, using
+K_2(2v)<=K_3(2v)<=exp(-v)K_3(v). Tonelli proves (2).
+
+2. The infrared bound and the ultraviolet law in one integral
+
+In the construction's reference units set
+A=3 dim(g)/pi^4. The checked law is r^8 log^2(1/r) C(r) -> A as
+r decreases to zero. See the upstream review's
+docs/examples/LeadingTrace-20261028.lean. Put z=|p_E|^2>0 and let
+j(y)=2J_1(y)/y, j(0)=1, the spherical average of cos(y omega_1)
+on the unit three-sphere. Define a physical observable from separated
+positions, with both subtraction coefficients specified,
+
+  B(z) = (2pi^2/z^2) int_0^infty r^3 C(r)
+                     [j(r sqrt(z))-1+zr^2/8] dr.                 (3)
+
+The bracket is nonnegative by cos x >= 1-x^2/2 and
+E[omega_1^2]=1/4. At zero it is y^4/192+O(y^6); at infinity it is
+O(y^2) for y>=1. The UV logarithm therefore makes (3) absolutely
+integrable at zero, and (2) proves absolute integrability at infinity.
+This prescription uses only r>0 and fixes its own subtraction
+convention. An independently extended time-ordered distribution can
+carry contact terms.
+
+At each m>0 the four-dimensional Fourier transform of G_m is
+1/(s+z), its integral is 1/s, and int |x|^2 G_m(x) dx=8/s^2,
+the last equality following by the momentum Laplacian at zero.
+Applying Tonelli to the nonnegative angular remainder yields
+
+       B(z) = int_(0,infty) nu(ds)/(s+z),   nu(ds)=rho(ds)/s^2.    (4)
+
+This is a Stieltjes transform of an actual continuum spectral measure.
+The identity holds even when the three individual terms in (3) would
+diverge on integrating the full spectrum. It pays the low-mass end
+with stress conservation and the high-mass end with the measured UV
+logarithm. In particular int nu(ds)/(1+s) is finite.
+
+There is a corresponding vector in the original physical Hilbert space.
+Let M^2=H^2-|P|^2 be the invariant mass squared, defined by joint
+translation spectral calculus, and let psi_f=Theta(f)Omega. For every
+Schwartz test f the following limit exists in Hilbert norm:
+
+       w_f = lim_(lambda down to 0) (M^2+lambda)^(-1) psi_f.        (4a)
+
+To see this, write h_f(s)=int |f-hat(k,E)|^2 d^3k/[2E(2pi)^3]
+on the shell. It is bounded near zero and decreases faster than any
+fixed inverse power as s increases, by the Schwartz bounds (use
+E>=|k| and E>=sqrt(s)). Its integral against nu is therefore finite.
+The squared norm in (4a) uses rho(ds)/(s+lambda)^2, dominated by
+nu(ds); the trace has no null-shell or zero-momentum component.
+Dominated convergence proves (4a), with ||w_f||^2=int h_f dnu.
+Moreover M^2 w_f=psi_f. These vectors and the single-insertion
+trace vectors have the same closed translation-generated subspace:
+the two families are related in each direction by spectral
+multipliers, approximated by bounded multipliers on that subspace.
+Their two-point Euclidean momentum kernel is B(z), as follows from
+(4) by free-shell continuation. This identifies B as an observable
+of the trace's physical spectral subspace. It makes no assertion of a
+new interacting local field on a common operator domain.
+
+The UV coefficient can also be read in momentum space:
+
+               lim_(z->infty) log(z) B(z) = pi^2 A/48.            (5)
+
+To verify it set R=z^(-1/2). On 0<r<R, the leading Taylor term yields
+(2pi^2/192) int_0^R r^7 C(r) dr, asymptotic to
+(2pi^2 A/192)/log(1/R). The Taylor error is bounded by a constant
+times z int_0^R r^9 C(r) dr=O(log(1/R)^(-2)).
+On R<r<r0 for any sufficiently small fixed r0, the remainder is at
+most a constant times z^(-1) int_R^r0 r^(-3)/log^2(1/r) dr
+= O(log(1/R)^(-2)). For r>=r0, (2) bounds the contribution by O(1/z).
+These estimates and log z=2log(1/R) prove (5). For SU(2) the coefficient
+in (5) is 3/(16pi^2).
+
+3. Which limit at fixed Euclidean momentum would yield a threshold
+
+At any fixed positive z define
+
+       a_n = (-1)^n B^(n)(z)/n! = int nu(ds)/(s+z)^(n+1).
+
+Differentiation under the integral is allowed by (4). Set
+s_* = inf supp(nu), allowing zero. The nonzero UV law ensures a_n>0.
+Then
+
+                    a_n/a_(n+1) - z decreases to s_*.             (6)
+
+In fact a_n/a_0 are the moments of y=(s+z)^(-1) under the probability
+nu(ds)/[(s+z)a_0]. Their nth roots tend to the essential supremum of y
+by testing any nonempty neighborhood of that supremum. Cauchy-Schwarz
+makes successive moment ratios nondecreasing in the forward direction
+a_(n+1)/a_n. Their limit equals the root limit, proving (6).
+Thus every finite ratio is an upper bound on the squared threshold
+in this channel. Proving that the ratios minus z stay above a common
+m^2>0 at every order would give a trace threshold. Other physical
+observables would still require control to infer a Hamiltonian gap.
+
+4. Can finitely many exact physical readings give that lower bound?
+
+Even the exact numbers a_0,...,a_N of the constructed trace, its full
+sufficiently-high-mass tail, and the two-point conservation constraints
+leave both possibilities open at the level of the positive spectral
+measure. Here is a construction that does not require knowing their
+numerical values.
+
+The support of nu is unbounded. If bounded, nu would be finite by (4),
+rho=s^2 nu would be finite, and C(r)<=rho((0,infty))/(4pi^2 r^2),
+contradicting the UV law. Choose N+1 disjoint ordered bounded intervals
+I_j away from zero carrying positive nu mass. Choose them with separated
+closures. With y=(s+z)^(-1), the matrix M_nj=int_(I_j) y^(n+1) nu(ds)
+for 0<=n<=N is invertible. Its determinant is the integral of the
+Vandermonde determinant times the product of the y values. Its sign
+is constant and strictly nonzero on these separated intervals.
+
+Remove nu on (0,h] with h below all I_j. This changes the finite
+moment vector by an arbitrarily small amount as h decreases: nu is
+finite near zero and the trace has no massless-shell atom. Compensate
+the change exactly by adding c_j times nu restricted to I_j, with c
+obtained by inverting M. For sufficiently small h, every |c_j|<1/2.
+The resulting measure is positive and has a threshold at least h in
+mass squared. To construct a gapless alternative, additionally insert
+an arbitrarily small positive finite measure with support down to zero
+in (0,h], e.g. a small multiple of Lebesgue measure there. Solve the
+same system again, keeping all |c_j|<1/2. Both measures have the
+same a_0,...,a_N and agree with the original above all chosen bands.
+Multiplying each by s^2 gives its trace mass measure. The changes to
+C(r) are O(r^(-2)) at the origin, preserving the full leading UV
+law. The transverse scalar part of the stress spectral matrix remains
+positive in either case: on each timelike shell it is a positive
+rank-one tensor product of the transverse projector with itself times
+rho/9. Local finiteness in boosted momentum bins follows from local
+finiteness of nu at zero. Any positive, traceless transverse remainder
+can be retained independently in this two-point comparison.
+
+The Lebesgue choice also tests whether (4a) can be iterated. Choose
+a compactly supported smooth f with nonzero integral. Its shell norm
+h_f(s) has a positive lower bound for small s, by continuity of
+f-hat near the origin and restriction to a small fixed momentum
+annulus. A second inverse applied to w_f would require
+int h_f(s) nu(ds)/s^2 < infinity. That integral diverges for this
+choice, despite exact preservation of the specified physical readings.
+No iteration of the inverse on the actual phase follows from them.
+
+This construction concerns two-point constraints and finitely many
+exact derivatives in (3). It does not construct a different Wilson
+theory, preserve all correlators or alter the accepted phase. The
+uncontrolled input is precisely the behavior of (6) at arbitrarily
+high order for the actual theory. The trace Ward identity and the
+UV normalization leave that input free in the spectral comparison.
+
+5. What the full energy density can see that the trace misses
+
+On each timelike orbit, take the stress two-point matrix at rest in
+the space of symmetric spatial three-tensors, with the Frobenius
+inner product. Conservation removes the components with time indices.
+Rotations decompose the remaining tensor into the one-dimensional
+trace and the irreducible five-dimensional traceless part. Positivity
+and rotation invariance give a positive mass measure alpha times the
+trace projector plus a positive mass measure beta times the traceless
+projector. These exist by disintegration of the covariant matrix measure
+on strips away from s=0, using local momentum bins and the rest-frame boost;
+no density with respect to ds is assumed. Squaring the rest trace gives
+rho=3 alpha. On boosting to spatial momentum |k| n, the 00 entry of
+the tensor probes (|k|^2/s) nn. The squared projector norms of nn are
+1/3 and 2/3, respectively. The full T00 diagonal on timelike shells
+is therefore |k|^4/s^2 times the shell measure with mass weight
+kappa=(alpha+2 beta)/3. It sees both positive measures.
+
+On the punctured null orbit the trace of the full matrix measure has
+Lorentz-invariant null sets, since the Lorentz matrices are invertible.
+Averaging its translates with a positive integrable Haar density gives
+an equivalent measure absolutely continuous with respect to the invariant
+shell measure, by transitivity and Fubini on compact exhaustions.
+The tensor density thus has the usual little-group covariance, as in
+the mixed-tensor argument of PhysicalStressTraceInverseSixthMoment.txt.
+The covariance matrix at a reference p
+is positive semidefinite. The stabilizer acts isometrically on its
+range with the induced positive norm (factor the matrix as L L*).
+Null translations act unipotently in the finite-dimensional tensor
+representation, and thus trivially on that unitary range. In a null
+frame transversality leaves pp, the symmetric products pe_i, and
+e_i e_j. Invariance under e_i -> e_i+c_i p for all c_i forces the
+last two sets of coefficients to vanish. The only remaining matrix is
+a nonnegative multiple b of pp tensor pp. Connected correlations
+have already removed the zero-momentum point.
+
+With c=1/(4pi^2), F(t)=t^6 D(t) consequently satisfies
+
+  F(t) = 120 c b + 15 c int (mt)^3 K_3(mt) kappa(ds)/s^2,
+  lim_(t->infty) F(t) = 120 c b.                                  (7)
+
+The null term is the radial integral of E^5 exp(-tE). On positive mass
+shells the Bessel weight decreases to zero and is dominated by its
+integrable value at any earlier positive time. In fact F(sqrt(v)) is
+completely monotone for v>0, since
+x^3 K_3(x)=4 int_0^infty q^2 exp(-q-x^2/(4q))dq. If
+L=-(1/t)d/dt, differentiation twice in (7) gives
+
+                 C(t) <= [3/(5t^2)] L^2 F(t).                      (8)
+
+Each differentiation sends x^j K_j(x) to s x^(j-1)K_(j-1)(x)
+for x=mt. The resulting measure is 15 kappa and
+rho=3 alpha<=9 kappa. Differentiation under the integral follows
+either from positive-time Laplace domination or the preceding
+complete monotonicity formula. Thus a strictly positive limit in
+(7) would demonstrate a massless contribution for the physical
+energy density even though the trace excludes that contribution.
+No value of b is established here. Even b=0 allows a continuum of
+positive invariant masses tending to zero.
+
+Translation charge normalization alone does not force b to vanish. In
+four dimensions one may improve the stress of a free massless scalar by
+g(partial_mu partial_nu-eta_mu,nu Box)phi. The added term is conserved,
+has zero trace by the field equation, and contributes spatial boundary
+derivatives to the integrated charges. It has nonzero vacuum-to-massless
+matrix element proportional to p_mu p_nu. More generally, adjoining an
+independent free Maxwell factor preserves every connected correlator
+of an original trace, since the flat-space Maxwell stress is traceless,
+and supplies gapless gauge-invariant excitations. These are comparisons
+for the charge and trace identities only. The original SU(2) Wilson
+field content and measure remain essential for a full-spectrum result.
+
+Primary spectral background: D. Karateev, Two-point Functions and
+Bootstrap Applications in Quantum Field Theories, section 3,
+https://arxiv.org/abs/2012.08538 .

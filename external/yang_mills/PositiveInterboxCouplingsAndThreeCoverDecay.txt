@@ -1,0 +1,412 @@
+Restoring all spatial Wilson plaquettes around a product of spatial boxes
+18 November 2026. Analytical transfer and cluster-expansion estimate.
+The continuum gap of the homogeneous four-dimensional theory is open.
+
+1. Fully positive comparison measures on the same Wilson lattice
+
+On an even periodic cubic spatial lattice of side N divisible by R,
+partition the vertices into cubic tiles of R^3 vertices, R>=2 fixed.
+Use the spatial edges internal to each tile as one group. Each remaining
+spatial edge is a singleton group. Keep all time links and all electric
+plaquettes with the original coupling beta. Give all spatial plaquettes
+internal to tiles the coupling kappa beta, where kappa lies in any fixed
+compact subinterval of (0,infinity). All remaining spatial faces now
+have arbitrary time-independent couplings 0<=g_f<=g. This includes
+strictly positive couplings at EVERY plaquette of the original lattice.
+For large beta, constants depending on R and the kappa interval give
+
+       g <= c_R/(1+beta)    ==>    -log(lambda_1/lambda_0)
+                                             >= c'_R/(1+beta).          (1)
+
+The eigenvalues are those of the true site-gauge-invariant Wilson
+transfer in fine time units. In particular, the constants are independent
+of the number of tiles and the sizes of the exponentially large tensor
+products of their Hilbert spaces. In the same parameter range, writing
+n for the number of fine time steps and L=ceil(A_R(1+beta)), one has
+for n>=4L, with M=floor(n/L),
+
+  0 <= log[Tr_phys T^n/lambda_0^n] <= C_R N^3 M exp(-c M).             (2)
+
+The estimates also apply to the eight edge-disjoint plaquette patterns
+in SpatialPlaquettePartitionAndWilsonThermalCurvature.txt, with a
+four-link square for each selected plaquette and unused singleton links.
+Equations (1)-(2) are for the indicated positive but anisotropic Wilson
+actions. On the physical trajectory beta~c log(1/a), (2) vanishes
+faster than any power of a at any fixed physical circumference P=na=N a.
+
+2. The unpinned one-tile estimates used in the expansion
+
+In temporal gauge before imposing site gauge invariance the g_f=0
+transfer is a tensor product of positive operators at the above groups.
+At each tile it is W=M_sp C^(tensor edges) M_sp, with the positive
+normalized electric single-link convolution C and the internal magnetic
+half weight. Denote the maximum eigenvalue by lambda_W and put S=W/lambda_W.
+Here the tile has free spatial boundaries, its full interior magnetic
+action, and all vertex gauge transformations, including at boundary
+vertices. We need the trace bound, for any chosen eta>0,
+
+       Tr(S^l-P_W) <= eta,    l>=A_R(eta)(1+beta),                    (3)
+
+where P_W is the projection onto its normalized positive Perron vector.
+It is important that (3) is on the UNPROJECTED edge Hilbert space.
+
+First consider the local gauge-invariant sector. Fix a spanning tree
+of the tile and gauge its links to 1. The remaining d=|edges|-|vertices|+1
+chords have product Haar law under spatial product Haar, by successive
+tree-gauge changes. A physical wave function of the chords is invariant
+under common conjugation. An electric step on them integrates vertex
+gauges h_x with one root value pinned to 1. The otherwise free global
+gauge is absorbed by conjugating all the new chord variables, preserving
+Haar, their spatial action, and the physical test function. No coupling
+at the boundary of a larger lattice is assumed or conditioned in this
+single-tile calculation.
+
+For old and new chord tuples x,y let X_e,Y_e be their extensions by 1
+on tree edges. In quaternion prices a(q)=1-Re q the slab action is
+
+  kappa[V(x)+V(y)]/2 + sum_(e=(v,w)) a(X_e^(-1)h_v Y_e h_w^(-1)).
+
+V is the sum of prices of all tile spatial faces. Its zero set in
+tree gauge consists just of identity since the filled cubical tile
+is simply connected. Vanishing electric prices then force h constant,
+hence identity. The quadratic form at the sole zero is positive
+definite: a curl-free real edge cochain on this tile is exact, and
+if zero on the tree it vanishes; a rooted vertex cochain with zero
+gradient also vanishes. These facts apply to each color. Compactness
+and Taylor expansion give a lower bound c_R times the sum of squares
+of all principal angles of x,y,h on the entire domain. This bound
+and the local Hessian are uniform for kappa in the specified compact.
+
+Rescale all principal logs by sqrt(beta) and move the old and new
+boundary Haar coordinates unitarily into Euclidean L2, as in the
+one-square calculation. The electric normalization grows like
+const beta^(3|edges|/2); the integrated vertex and the two half
+boundary Jacobians together contribute beta^(-3|edges|/2). Integrating
+the rescaled h leaves an integrable Gaussian envelope in x,y. The
+kernel converges in Hilbert-Schmidt norm to the strictly positive
+Gaussian kernel obtained by integrating the positive definite
+quadratic form in h. This applies along every convergent kappa
+subsequence. On the conjugation-invariant subspace the limit is
+positive semidefinite, compact and positivity improving; its leading
+eigenvalue is simple and positive. It follows that the unnormalized
+Perron eigenvalue is bounded below, the normalized second singlet
+eigenvalue is <=q_R<1, and the sum of squared singlet eigenvalues
+is <=C_R, all uniform for large beta and kappa in the given compact.
+The full Perron vector is itself locally invariant by uniqueness.
+For an individual four-link square the more explicit second ratio
+is given by (4) of the spatial plaquette partition note.
+
+To pass to the full thermal trace use the temporal holonomy estimate
+of OriginalWilsonTemporalHolonomyAndChargedThreshold.txt, sections
+1-3. Its proof applies here directly: the tile graph is bipartite,
+its degree is <=6, and conditioning on all spatial links leaves the
+same independent temporal layers with single-site staple strength
+<=6 beta. The spin-l/2 single-site coefficient is <=exp(-c l/beta).
+Condition on either sublattice and multiply over time; Fourier inversion
+on the finite product of vertex groups gives the relative-density
+error at every final temporal holonomy bounded by
+
+     [1+sum_(l>=1)(l+1)^2 exp(-c j l/beta)]^(|vertices|)-1
+
+after j layers (absolute constants may decrease). At holonomy identity
+the density is the unprojected trace divided by the invariant trace;
+this follows by temporal-gauge change of variables, with arbitrary
+magnetic half weights unchanged. For j>=A_R(1+beta) this ratio is at
+most 1+eta/4 upon increasing A_R. The invariant normalized trace is
+at most 1+C_R q_R^(j-2). These two bounds give (3). For an unused
+link, the eigenvalue of a nonconstant matrix coefficient is at most
+exp(-c l/beta) with multiplicity (l+1)^2, so (3) follows directly.
+
+3. Expansion into connected sets at physical time on the lattice
+
+Normalize each factor by its unperturbed Perron eigenvalue. At weak
+faces insert the multiplication 1+B_f=exp(g_f Re U_f) at each fine
+slice, ignoring the scalar action constants that cancel from every
+trace ratio. Then ||B_f||<=exp(g)-1. The symmetric transfer with half
+weights at the endpoints gives the same closed-path trace as alternating
+these multiplication operators and the product of normalized S_i
+from section 2. Partition n steps into M=floor(n/L) slabs with
+lengths j in [L,2L]. On covers repeat the entire base list of lengths.
+
+Expand the factors 1+B_f slice by slice in each slab. Call a distinct
+weak face marked in a slab if it occurs at least once there. It uses
+at most four of the spatial groups. Order transfers and insertions
+in their original order. Consider one connected collection of k
+marked faces in a slab, with U its used groups. For any one choice
+of their nonempty occurrence-time sets, the trace norm of the operator
+on these groups is at most
+
+   prod_(i in U) Tr(S_i^j) times prod_(marked occurrences) ||B_f||.
+
+Indeed there are j copies of tensor_(i in U) S_i in this ordered
+product. Use Schatten Holder with exponent j for each copy and
+infinity for each insertion. The j norms of the transfers multiply
+to the stated product of traces. Summing the bound over all allowed
+occurrence times costs at most
+
+                   [16 (exp(2gL)-1)]^k.                              (4)
+
+Here (1+eta)^(|U|)<=2^(4k) by (3). The sum over one nonempty time
+set has cost (1+||B_f||)^j-1. Sets of faces on disjoint groups
+within one slab factor as operators even before taking traces.
+For an unmarked group choose either the rank-one projection P_i
+or the residual R_(i,j)=S_i^j-P_i, of trace norm <=eta.
+
+Use elementary labels (weak face, slab) and (residual group, slab).
+The latter label cannot share its group with a marked face in that
+slab. Distinct labels are neighbors when they share a spatial group
+in the same or adjacent slabs, with time periodic. Degree D_R is
+finite independent of beta,N,n: a group contains at most 3R^3 edges
+and a spatial edge meets at most four faces. Connected components of
+allowed occupied labels define polymers. Different polymers in a
+configuration are nonneighboring. A configuration's normalized
+trace factors exactly over these components. In detail, a P_i at
+an unoccupied group/slab is the tensor of a Perron ket and bra;
+cutting its two legs produces no contraction from its past to its
+future. Every remaining contraction between occupied operators joins
+neighboring labels. Empty components contribute one. The weight of
+a component does not depend on other components or the number of
+empty time slices separating them. This also handles components
+whose temporal support wraps around the circle.
+
+The modulus of its weight is bounded by the product of (4) and eta
+for its respective face and residual labels. One can see this without
+a local Hilbert dimension factor by decomposing the trace-class
+operators in each slab into rank-one singular vectors. For each choice
+of terms, the scalar contractions between consecutive full slabs are
+inner products of unit tensors, with modulus at most one. The sums
+of absolute coefficients are their trace norms. Equivalently apply
+this argument to the component alone with P_i elsewhere. Thus
+|z_Gamma|<=b^(|Gamma|), b=max(eta,16(exp(2gL)-1)).
+
+4. Uniform convergence and the time-circle comparison
+
+Use the abstract hard-core polymer expansion of R. Kotecky and
+D. Preiss, Communications in Mathematical Physics 103 (1986), 491-498,
+https://doi.org/10.1007/BF01211762. Its criterion in this case is
+sum_(Gamma' incompatible with Gamma) |z_Gamma'| exp(2|Gamma'|)
+<=|Gamma|. One size factor pays the convergence criterion and the
+other is a tilt for exponentially small tails in total cluster size.
+A label belongs to at most (D_R+1)^(2(k-1)) connected sets of size
+k, by tracing an ordered depth-first traversal of a spanning tree.
+An incompatible polymer contains a label in the closed neighborhood
+of the first polymer, of size at most (D_R+1)|Gamma|. Taking b small
+enough in terms of D_R proves the criterion, directly by summing
+the resulting geometric series. This fixes eta, then A_R in (3),
+and finally gL<=epsilon_R in (4). These choices give precisely the
+coupling range (1), with a possibly smaller c_R.
+
+For clarity, the resulting absolute log-partition cluster sum with
+total label count >=K is <= C_R (number of labels) exp(-K), counting
+multiplicities in a cluster. This bound follows for the tilted
+activities by the rooted Kotecky-Preiss estimate and the same sum
+over polymers containing a given label; alternatively adjoin one
+zero-activity test polymer at each label for that pinned estimate.
+There are <=C_R N^3 M labels per base period.
+
+Compare n and 2n on this same spatial torus. Clusters of total size
+<M/4 have connected label support of temporal span <M/4 on the
+unwrapped time line. They lift uniquely up to a deck translation:
+one cannot wind around a circle of M slabs in that many neighbor
+steps. With the repeated slab length pattern, the lifted operator
+weights and all incompatibility edges agree, including across the
+chosen origin of time. Their log-partition contributions on the
+double cover are exactly twice those on the base. For instance root
+each cluster at a label occurrence and divide its rooted contribution
+by its total number of occurrences to count without a choice of seam.
+Only the above exponential tail remains. Hence, for the unprojected
+partition including the unperturbed scalar normalizations,
+
+     |log Z_un(2n)-2 log Z_un(n)| <= C_R N^3 M exp(-M/4).
+
+Iterate with the same slab list repeated on all dyadic covers.
+At fixed regulator log Z_un(2^k n)/(2^k n) tends to log lambda_0
+by positive compact trace-class transfer. The differences telescope
+to (2) for the unprojected trace (alter c,C_R if necessary).
+The true perturbed Perron vector is invariant under all actual site
+gauge transformations because the kernel is strictly positive and
+gauge equivariant. Restriction therefore keeps lambda_0 and can
+only decrease the trace. Finally for fixed regulator
+(lambda_1/lambda_0)^n <= Tr_phys T^n/lambda_0^n-1; letting n grow
+through multiples of L in (2) proves (1). This derivation uses no
+comparison with a trial vacuum or finite field discretization.
+
+5. A curvature problem confined to restoring strong interbox faces
+
+Each tiling retains the fraction p_R=(1-1/R)^2 of the spatial faces
+of each orientation. Translating the tiling by all R^3 offsets includes
+each particular face with that same frequency. Take a common g>0 in
+(1) on the complementary faces. Choose the interior coupling to be
+
+               beta_in = [beta - (1-p_R) g]/p_R .
+
+Its ratio to beta lies in a fixed positive compact set for each R.
+The pointwise geometric mean of the positive translated comparison
+densities, before normalization, is EXACTLY the full Wilson density.
+Translation relates every comparison partition function Z_ref(n).
+Consequently D_n=log Z_ref(n)-log Z_full(n)>=0, and the curvature
+identity (5) in SpatialPlaquettePartitionAndWilsonThermalCurvature.txt
+still holds. Its reference curvature goes to zero at fixed P by (2).
+The variance formula (6) there now uses the signed spatial coupling
+difference beta_in-beta inside tiles and g-beta on their boundaries.
+For fixed R the modulation has zero mean separately in each orientation.
+
+The bulk fraction p_R can be arbitrarily close to one by choosing
+R large before taking the weak-coupling limit. The proof leaves the
+temporal coupling at its full strength and permits a strictly positive
+spatial coupling between every neighboring tile. However the estimate
+requires the interbox coupling times the time length L to be small.
+At the homogeneous value g=beta this expansion parameter grows as
+beta^2, even for fixed R. The density of changed faces can shrink
+with R while their total count on a physical torus still diverges.
+Neither sending R to infinity in (1) nor replacing the overlap
+curvature by the fraction of boundary faces is justified. Exponential
+control in physical P of the remaining 2D_(2n)-D_n-D_(3n), or an
+estimate for the strongly coupled shared faces themselves, is open.
+
+6. The variance difference itself near the diluted end
+
+For the interpolation of the eight-mask note take s=0 for the
+homogeneous action and s=1 for its diluted endpoint. At a selected
+face the interpolating coupling is beta(1+7s); elsewhere it is
+beta(1-s). For the tiled variant replace 8 by 1/p_R in this formula
+for the modulation (the interior coupling is beta[1+s(1/p_R-1)]).
+Choose d_R>0 small. On 1-d_R/[beta(1+beta)]<=s<=1, (1)-(2)
+hold uniformly in s: the interior strength stays in the required
+compact ratio range, and the boundary coupling satisfies (1).
+With n=N, write
+
+   B(s)=log Z_s(n)+log Z_s(3n)-2 log Z_s(2n).
+
+The same spatial geometry is used on each cover. Positivity gives
+B(s)>=0. By (2), B(s)<=E_N=C_R N^3 M exp(-c M) uniformly on this
+whole interval. Its second derivative is exactly
+Var_(s,n)(X)+Var_(s,3n)(X)-2 Var_(s,2n)(X), with the appropriate
+full contrast on each cover. Even this signed, unintegrated variance
+difference vanishes faster than every mesh power there.
+
+Indeed all third derivatives of log Z_s(jn) are third centered
+cumulants of X; |X|<=C_R beta n N^3 for j<=3. Thus |B'''|<=C Y_N^3,
+Y_N=C_R(1+beta)n N^3. Take a one-sided second difference of B in a
+direction remaining inside the above interval at s, with step
+u=E_N^(1/3)/Y_N. For sufficiently fine mesh two such steps fit
+from every point in at least one direction since E_N is exponentially
+small in M. The finite difference bounded by 4 E_N and Taylor's
+remainder give
+
+                   |B''(s)| <= C Y_N^2 E_N^(1/3).
+
+On the matched mesh this also tends to zero faster than every power
+of a at fixed physical P. Consequently the terminal coupling strip
+contributes zero in the mesh limit to the variance integral testing
+the original physical three-cover curvature. The strip width is of
+order beta^(-2). No bound of this size is proved at the homogeneous
+endpoint.
+
+7. Which microscopic tests the positive comparison can also pass
+
+There are choices with R growing for which the comparison reproduces
+the full microscopic Maxwell limit of the original spatial plaquette
+prices at every finite set of fine spacetime offsets about the origin,
+yet its physical transfer gap goes to infinity. This statement concerns
+the scaled quantities beta(1-Re U_p) for spatial p, and finite-dimensional
+weak convergence. It does not assert equality of the Wilson measures
+at finite physical separations.
+
+Here is a construction. Use a fixed physical side P, fine side N,
+beta=c log N, tiles with the central one containing the origin deep in
+its interior, and weak positive boundary couplings g_N=N^(-6).
+Use the p_R-compensated interior strength in section 5. At fixed R
+the path laws on the N-step circle with and without the weak boundary
+terms have total variation distance O(N^4 g_N), keeping the same
+interior strength in this comparison. This follows directly by a
+uniform multiplicative comparison of the two normalized densities.
+The interior strength divided by beta tends to kappa_R=1/p_R.
+
+Consider any finite list of bounded continuous functions of the
+scaled spatial plaquette prices at fixed offsets inside the central
+tile, on finitely many fine time slices. For g=0 the unprojected
+Perron vector factors. In a time-ordered product of bounded spatial
+insertions, the long empty segment projects onto that vector up to
+an error bounded by Tr[(T/lambda)^(N-d)]-1, where d is the fixed
+span in ticks (multiply by the product of the insertion norms).
+This follows by trace norm duality on the empty segment; the
+site-gauge projection commutes with these insertions. Equation (2),
+or the direct product trace bound, makes the error vanish at fixed R.
+Only the single-tile singlet transfer and its Perron vector remain.
+Under the chart convergence in section 2 each multiplication tends
+strongly on Euclidean L2 to its counterpart using |(dA)_p|^2/2 in
+the three colors, by bounded convergence. The normalized transfers
+and Perron projections converge in operator norm. The resulting
+joint law is that of the squared spatial curvatures in the stationary
+Gaussian Maxwell chain on the open spatial tile and infinite fine time,
+with magnetic precision kappa_R.
+
+For detail on sending the tile size to infinity, approximate this
+Gaussian chain at fixed R by a time circle of length J -> infinity.
+The unrestricted Gaussian chord kernel in section 2 has the same
+positive, color-invariant Perron vector, and the insertions preserve
+the invariant sector. Its square is trace class, so this circle
+indeed recovers the Perron expectations for bounded insertions.
+In additive coordinates the circle action is one half the squared
+norm of the curvature with spatial terms weighted by kappa_R and
+electric terms by one. The chord coordinates on each slice and the
+rooted temporal coordinates used in section 2 parameterize its whole
+curl range: gauge away the spatial tree and subtract the root value
+from every temporal component on that slice. The latter subtraction
+is spatially constant and has zero curl. The only remaining potential
+with zero curvature is zero in these coordinates. The linear Gaussian
+therefore induces the usual weighted Gaussian on the exact two-forms.
+Free spatial boundaries include precisely the faces of the tile;
+there is no exterior pinning.
+
+For any finitely supported test two-cochain u the variance of its
+linear curvature pairing for one color has the variational formula
+
+       sup_(v an exact two-form) [ 2<u,v> - ||v||_(kappa_R)^2 ].
+
+At kappa_R=1 this is the squared norm of the exact-form projection
+of u. Altering kappa_R near one changes the value by at most
+C |kappa_R-1| ||u||^2 uniformly in the domain, by comparing the
+two quadratic norms between their largest and smallest weights.
+On spatial tiles exhausting the lattice about the observation and
+time circles with J -> infinity this unweighted variational value
+tends to ||Pi u||^2 for the infinite-lattice Maxwell curl projection.
+For the lower bound use compactly supported curls as tests. For the
+upper bound extend the maximizers by zero to the full lattice after
+cutting the time circle at distance tending to infinity. Their norms
+are bounded by ||u||; any weak subsequential limit is closed since
+every fixed cube eventually lies in the uncut interior. Every closed
+square-summable two-form on Z^4 is in the closed range generated by
+compact curls: in Fourier variables, away from the single zero of
+the difference symbol, the kernel of the next exterior multiplication
+is the range of the previous one; truncate away from zero and
+approximate the resulting square-summable potentials by finite ones.
+Weak lower semicontinuity of the norm gives the upper bound. One
+can choose J at each R sufficiently large to approximate the
+fixed-tile infinite-time variances arbitrarily well; equivalently
+apply the same argument on the open tile times Z. Polarization and
+Gaussianity identify the joint limit of the three-color curvatures,
+and the continuous mapping theorem gives their squared lengths.
+This is exactly the microscopic spatial-price law derived for the
+homogeneous model under the inputs of NeutralPlaquetteMicroscopicWardLimit.txt
+and SU2WeakCouplingPressureAndHarmonicRemoval.txt.
+
+Finally take R_j increasing to infinity and choose successive even
+N_j divisible by R_j sufficiently large at each fixed R_j. A diagonal
+choice handles a countable convergence-determining family for all
+finite lists of prices, while keeping c'_(R_j) N_j/[P(1+beta_j)]>=j
+and making the upper thermal trace excess tend to zero. One can use
+dyadic R_j,N_j for this comparison. The weak boundary couplings stay
+strictly positive, the high-strength face fraction tends to one, and
+the interior strength divided by beta tends to one. The construction
+controls no specified rate for this growth of R_j. It demonstrates
+on actual compact-group lattice path measures why microscopic magnetic
+matching, even on every fixed stencil, does not determine the
+unmodified theory's finite physical gap.
+
+The finite checks in scripts/probe_yang_mills_spatial_plaquette_partition.py
+include the exact tile incidence counts, a finite noncommuting trace
+with overlapping interactions, its factorization over disconnected
+occupied sets, and two magnetic covariances of the open Gaussian tile.
+They do not test an infinite-volume homogeneous gap.

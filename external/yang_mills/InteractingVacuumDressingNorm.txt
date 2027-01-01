@@ -1,0 +1,208 @@
+FIRST INTERACTING HARD-VACUUM CORRECTOR: EXACT JET AND EXTENSIVE NORM
+2026-11-16. Construction granted. Physical continuum mass gap UNPROVED.
+Analytical coefficient bounds with independent Fourier/real-Hermite checks.
+
+1. Why the hard test state needs another distinction
+Transporting the hard Gaussian with its background is different from
+including the interaction correction to that Gaussian. For the original
+central conditional hard transfer jet, the first normalized vacuum
+coefficient is explicitly
+
+ chi_0=-(1/2)coth(H0/2)V3 Omega_vac.                              (1)
+
+Here H0 is the Gaussian oscillator excitation operator, Omega_vac its
+normalized vacuum, and V3 the ORIGINAL spatial Wilson cubic. Then
+for N=n^3,
+
+ ||chi_0||^2<=22508 N, n>=2,
+ ||chi_0||^2>=c N, n>=3217,                                     (2)
+ c=(1/512)^6/[(2pi)^6(8sqrt(3))^3]>0.
+
+More precisely ||chi_0||^2/N has a finite strictly positive limit.
+These are bounds on the exact first perturbation coefficient, not an
+assertion of a uniform perturbation expansion of the physical vacuum.
+In particular the squared size of the first state correction is
+Theta(N/beta). A proof that simply treats that correction as uniformly
+small in global Hilbert norm cannot use the much larger reference
+window log n=O(sqrt(beta)). Connected matrix elements and a dressed
+or resummed state can still have a controlled limit.
+
+No conclusion about the actual interacting vacuum's fidelity follows
+from (2) alone. Such a conclusion would require its remainder to be
+controlled. Nor is this an obstruction to a physical gap. The bound
+identifies a state approximation that the coupled transfer argument
+must avoid silently making.
+
+2. Derivation from the first original transfer variation
+Work in the central transverse hard space, with all constant field
+coordinates excluded from this Gaussian family as in the preceding
+conditional calculations. Set epsilon=beta^(-1/2) after rescaling
+the hard link logarithms. Normalize the free transfer so
+T0=exp(-H0), T0 Omega_vac=Omega_vac.
+
+The spatial Wilson factor on each temporal boundary has weight1/2.
+Consequently its first transfer variation is
+
+ T1=-(1/2)(V3 T0+T0 V3).                                       (3)
+
+This is also the complete first hard transfer jet in this setting.
+The logarithm of the complete quotient density has no linear term:
+the exponential-map Haar factor starts quadratically and tr R=0.
+The temporal cubic has zero conditional Gaussian gauge average.
+Indeed its ordered-word cubic is
+ det(z_x+v_mu, v_mu-z_(x+mu), -z_(x+mu)-u_mu).
+The term with no gauge variable has two identical v_mu columns;
+one or three centered gauge variables have zero expectation; a
+two-gauge contraction pairs identical color indices and vanishes
+against the determinant. This reasoning keeps u,v arbitrary.
+The global temporal gauge factor is removed only on singlets; V3
+and the vacuum are global-color singlets.
+
+Every monomial of V3 uses each color once. V3 Omega_vac is thus pure
+third Hermite chaos, orthogonal to the vacuum. The first eigenvalue
+coefficient is zero, and the normalized first eigenvector equation is
+
+ (T0-I)chi_0=-T1 Omega_vac, <Omega_vac,chi_0>=0.
+
+On a three-quantum component of energy E>0,
+ chi_0(E)=-(1+exp(-E))/[2(1-exp(-E))] V3(E),
+which proves (1). It is the coefficient forced by the bounded first
+Gaussian transfer variation. A globally unstable cubic exponential
+is not used as a definition of the full operator. No uniform
+differentiability in n of the nonlinear Wilson family is assumed.
+
+3. Exact nonnegative Fourier formula
+Use the original vertex of SwarmInteractingTransferRemainder.txt:
+
+ lambda(p)=4sum_i sin^2(p_i/2), a(p)=sqrt(lambda(p)),
+ sigma(p)=1/[2sqrt(lambda(p)+lambda(p)^2/4)],
+ f(p)=2asinh(sqrt(lambda(p))/2),
+ P(p)=I-d(p)d(p)^*/lambda(p), d_i(p)=1-exp(ip_i).
+
+All p=0 blocks are absent. For p+q+r=0 modulo the momentum grid,
+let T(p,q,r) be the exact spatial determinant vertex and
+
+ C(p,q,r)=sigma(p)sigma(q)sigma(r)|T(p,q,r)|_P^2,
+ E(p,q,r)=f(p)+f(q)+f(r).
+
+The norm formula contains no additional color factor:
+
+ ||chi_0||^2=(1/(4N))sum_(p,q,r=-p-q) C(p,q,r)coth^2(E/2).        (4)
+
+The real-field conjugacy is already included in this ordered Fourier
+sum. Equivalently, in real spatial eigenmodes, write the original
+determinant coefficients as v_abc for a<b<c. Then
+
+ ||chi_0||^2=(3/2)sum_(a<b<c) v_abc^2 coth^2((f_a+f_b+f_c)/2).
+
+The factor6 before multiplying by1/4 counts the six distinct color
+assignments of each real spatial triple. These two formulas are
+independently checked, rather than identifying complex Fourier modes
+with independent real oscillators.
+
+4. A uniform extensive upper bound
+The earlier original-vertex estimate gives
+ |T(p,q,r)|_P^2<=11664(a^2+b^2+c^2),
+where a=a(p), b=a(q), c=a(r). Since sigma<=1/(2a),
+ C<=1458(a^2+b^2+c^2)/(abc).
+The phase triangle inequality gives a<=b+c and its cyclic variants.
+Writing s=a+b+c, we therefore have
+
+ (a^2+b^2+c^2)/(abc)<=2(1/a+1/b+1/c),
+ (a^2+b^2+c^2)/s^2<=1.
+
+Also f(p)>=a/2, so coth(E/2)<=1+4/s and
+coth^2(E/2)<=2+32/s^2. It follows that
+
+ C coth^2(E/2)
+ <=1458[4(1/a+1/b+1/c)+32/(abc)].                                (5)
+
+Let F(p)=1/sqrt(lambda(p)) off0 and F(0)=0. The established shell
+estimates give normalized grid means
+ <F><=13/8, <F^2><=13/16.
+For every fixed p, Cauchy--Schwarz and translation invariance give
+
+ (1/N)sum_q F(q)F(-p-q)<=<F^2>.
+
+Thus the normalized double sum of F(p)F(q)F(-p-q) is at most
+<F><F^2><=169/128. The three linear terms in (5) have double mean
+at most3(13/8); exclusions only reduce these positive sums.
+Substitution in (4) proves
+
+ ||chi_0||^2/N
+ <=(1458/4)[4(39/8)+32(169/128)]
+ =180063/8=22507.875<22508.                                     (6)
+
+No minimum-frequency bound was substituted for every denominator.
+That substitution would lose additional powers of n.
+
+5. A positive bulk lower bound, away from all soft poles
+Take
+ p0=(pi/2,0,0), q0=(0,pi/2,0), r0=-p0-q0,
+ u0=e2, v0=e1, w0=(e1-e2)/sqrt(2).
+All three polarizations are transverse at the indicated momenta.
+Direct substitution into the original three plaquette determinants
+gives
+
+ T(p0,q0,r0)(u0,v0,w0)=2sqrt(2)(1-i),                            (7)
+
+whose magnitude is4. Let delta=1/512. In the two independent boxes
+|p-p0|_infinity<=delta and |q-q0|_infinity<=delta, use projected
+polarizations P(p)u0, P(q)v0, P(r)w0. Their norms are at most1.
+All relevant incidence norms remain greater than1. The projector
+and original plaquette row-map bounds are
+
+ ||P(k)-P(k0)||<=2sqrt(3)|k-k0|_infinity,
+ ||B(k)||<=sqrt(6), ||B(k)-B(k0)||<=2|k-k0|_infinity.
+
+Each projected determinant column consequently changes by at most
+11delta,11delta,22delta, respectively. Telescoping three columns
+and summing the three plaquettes bounds the change in (7) by
+3*6*(11+11+22)delta=792delta<2. Hence |T|_P>=2 on these boxes.
+
+For n>=ceil(2pi/delta)=3217, each box contains at least
+N(delta/(2pi))^3 momentum points. Every hard covariance obeys
+sigma>=1/(8sqrt(3)), and coth^2>=1. Restrict the positive sum (4)
+to these two boxes to obtain exactly the lower bound (2).
+It comes from momenta bounded away from0; its extensivity does not
+depend on an infrared divergence.
+
+6. The positive thermodynamic density exists
+The normalized sum (4)/N converges to the corresponding integral
+over two Brillouin zones, with factor1/4. Away from p=0, q=0 and
+p+q=0 the summand is smooth. The positive majorant (5) is uniformly
+integrable on the discrete grids. For example, on a(p)<eta,
+
+ <1_(a<eta)F(p)><=C eta^2+C/n^2,
+ <1_(a<eta)F(p)F(q)F(-p-q)>
+        <=(13/16)<1_(a<eta)F(p)>.
+
+The other linear terms cost O(eta^3)+O(n^-3) there by translation
+invariance, and the same argument applies to each of the three
+singular sets. Delete these neighborhoods, pass to ordinary Riemann
+sums on their complement, then let eta decrease to0. This proves
+existence and finiteness of the limit. The box in section5 makes it
+strictly positive. No finite-n fit is used to infer a limit or power.
+
+7. Consequence and verification
+Equation (2) concerns the FIRST state coefficient. It neither
+establishes physical vacuum orthogonality nor invalidates a connected
+energy comparison. For the normalized linear trial alone,
+|<Omega_vac,(Omega_vac+epsilon chi_0)/||.||>|^2
+=1/(1+epsilon^2||chi_0||^2), but that trial is not identified with
+the exact vacuum. The actual-vacuum remainder and constant-mode
+quartic dynamics remain additional obligations.
+
+The useful constraint is precise: a comparison in the large chamber
+window must keep connected vacuum subtraction and state dressing,
+rather than assuming beta^(-1/2)chi_0 is small in full Hilbert norm.
+This applies alongside the transported-Gaussian Ward identities;
+it does not replace their derivative or second-coordinate-jet terms.
+
+Reproduction: python3 scripts/probe_yang_mills_vacuum_dressing_norm.py
+The23 checks comprise five complete Fourier norm sums, two independent
+real-Hermite computations and first-eigenvector equations, and16
+original-vertex tests in the explicit positive bulk box. All pass.
+The uniform bounds and limiting argument are analytical; these
+finite checks audit coefficients and real/complex normalizations.
+No Lean formalization or physical exponential heat bound is claimed.

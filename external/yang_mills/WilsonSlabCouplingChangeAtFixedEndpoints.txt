@@ -1,0 +1,213 @@
+Changing the Wilson coupling inside a slab with arbitrary fixed endpoints
+19 November 2026
+
+Take the unmodified isotropic four-dimensional SU(2) Wilson action on a
+spatial periodic rectangle of volume V, all sides at least four, over l>=2
+time ticks. Fix any spatial link data on both end slices. Use normalized
+Haar links, integrate all interior links including temporal ones, and take
+half the spatial price on each end slice. Let Z_b be this positive raw
+kernel at bare coupling b. No Perron vector, pressure expansion, small
+field condition, continuum construction or gap enters the following bounds.
+
+1. How much a finite change of coupling costs inside the original slab
+
+There are absolute c>0 and b_0 such that for b>=b_0 and d>=0,
+
+ Z_(b+d/2) / sqrt(Z_b Z_(b+d))
+     <= exp[-c (l-1)V d^2/(b+d)^2].                                  (1)
+
+This is the affinity (integral of the square root of the two probability
+densities) of the normalized Wilson bridge measures at b and b+d with
+the same endpoints. It tends to zero even for a fixed additive step,
+if (l-1)V/b^2 grows. All endpoint spatial weights cancel in this ratio.
+For fixed physical side and time with b of order log(1/a), the exponent
+in this bound grows at least as a^(-4)/log(1/a)^2 for each fixed d>0.
+Equation (1) is about changing the probability of entire histories. The
+same-parameter vacuum-subtracted heat has a different normalization.
+
+2. A two-link estimate uniform over every exterior
+
+At an interior time take two opposite edges of one spatial plaquette.
+Condition on all other links. Identify each edge with a real unit
+quaternion x,y in S^3. Up to a constant independent of x,y the sum of
+the positively signed incident normalized traces has the form
+
+       W(x,y) = x^T J y + A.x + B.y,
+       J orthogonal,          |A|, |B| <= 5.                         (2)
+
+The common plaquette has exactly one occurrence of each variable;
+multiplication by fixed unit quaternions, conjugation and the
+quaternion scalar product are real orthogonal operations. Every other
+incident plaquette contributes a single linear term in one variable.
+The pair density is proportional to exp(bW) with probability Haar base.
+Put h=|J^T x+B|. Conditional on x, y is tilted towards the unit vector
+(J^T x+B)/h with concentration v=b h. The event h=0 has zero pair
+probability. Let t be the inner product of y with that unit vector.
+Uniformly in the fixed exterior, for b>=1,
+
+       |E[b h(1-t)]-3/2| <= C/sqrt(b),
+       |E[Var(bW | x)]-3/2| <= C/sqrt(b).                           (3)
+
+Section 4 improves both errors to C/b and gives an explicit action
+decrease for a collection of weak staples.
+
+Here and below the constants refer to the quaternion and coupling
+normalization in (2). In fact, given x, z=v(1-t) is a Gamma(3/2,1)
+variable reweighted by (1-z/(2v))_+^(1/2). This follows by substituting
+in the S^3 density proportional to exp(vt) sqrt(1-t^2). The first two
+raw moments differ from the Gamma moments by O(1/(1+v)): for v>=2 use
+0<=1-(1-z/(2v))_+^(1/2)<=z/(2v) and its Gamma expectation; for v<2
+use 0<=z<=4. Both its mean and its variance thus equal
+3/2+O(1/(1+v)). Only the y-dependent term h t varies in W given x.
+
+For the uniform averaging in (3), condition in the other order. Given y,
+the concentration of x is <=6b. Its density relative to probability
+Haar is at most C(1+6b)^(3/2): integrate over a cap of radius
+(1+6b)^(-1/2) about the maximizer to lower-bound the normalizer.
+The set h<=u, u<1/2, is empty or lies in a spherical cap of chord radius
+2u (any point in the set can serve as center). Hence its probability
+is <=min(1,C b^(3/2) u^3). Integration of Pr(h^(-1)>s) over s gives
+E[h^(-1)]<=C sqrt(b), for every exterior. This bounds the averaged
+error by C/sqrt(b). A uniform bound on h away from zero for individual
+configurations would be false.
+
+3. Extensive conditional Fisher information and its exact removal
+
+Choose pairs as above on a positive density of the (l-1)V interior
+spatial sites and times, with no plaquette meeting two distinct pairs
+and no shared links. For example start with a translated chosen face
+orientation and pair at every site and tick, draw a conflict whenever
+a plaquette meets both candidates or they share a link, and greedily
+take an independent set. Every candidate conflicts with at most an
+absolute number of others. Denote the number retained by m. Given all
+spectators, the pairs are independent. Now retain the x variable of
+each pair as a spectator as well, and write E for all these retained
+variables. The y variables are independent given E.
+
+With S the full unscaled slab price and P_b its bridge probability,
+the exact finite identity reads
+
+  (log Z_b)'' = Var_b(S)
+              = Var_b(E_b[S|E]) + E_b Var_b(S|E),
+  b^2 E_b Var_b(S|E) = m [3/2 + O(b^(-1/2))].                      (4)
+
+The second line holds uniformly over slab size and both endpoint
+configurations by (3) and conditional independence. In particular
+(log Z_t)'' >= c (l-1)V / (b+d)^2 for every t in [b,b+d] and b>=b_0.
+The midpoint convexity gap is at least d^2/8 times this lower bound.
+Using affinity = Z_(b+d/2)/sqrt(Z_b Z_(b+d)) proves (1).
+
+There is an explicit local change of variables which removes exactly
+the second term in (4) from the comparison. Keep E fixed. Let F_v be
+the conditional distribution function of t with density proportional
+to exp(vt)sqrt(1-t^2) on [-1,1]. Replace t in every y by
+
+             t' = F_((b+d)h)^(-1)( F_(b h)(t) ).
+
+Preserve the angular direction orthogonal to the staple when changing
+the polar coordinate. Use the identity if h=0 and define the poles
+by continuity. At a nonzero staple this change is equivariant under
+the left and right vertex gauge actions, which are orthogonal and also
+transform the staple. The pushed-forward b bridge and the target b+d
+bridge now have identical conditional y laws given E. Their affinity
+is exactly the affinity of their E marginals, by direct disintegration.
+Every endpoint observable is preserved by the map. The ordinary Fisher
+information of the retained distribution is Var_b(E_b[S|E]), since its
+score is the conditional expectation of the full score. This provides
+a finite interacting change of variables without a gauge choice.
+
+For a shape comparison in the periodic trace one can use an identical
+pair pattern in the interior of each cut fundamental box in either
+gluing. The mean contribution of the selected variables to the scaled
+price when written as sum b h(1-t) is 3m/2 + O(m/sqrt(b)) in each
+geometry. The compensating term -b h belongs to the retained action.
+Integrating out the y variables is exact and inserts the local factor
+int exp(b h t) dHaar into the weight on E. In particular (1) by itself
+does not imply an exponentially small overlap of the two endpoint
+marginals. Shape-dependent residual scores can still differ. Even the
+mean error O(m/sqrt(b)) above is extensive for fixed physical boxes.
+A normalized estimate on that residual, or a direct mesh-uniform
+rectangular purity bound, would be needed to propagate the gap seed.
+
+4. A pair move that pays for weak staples, with fixed boundaries
+
+Call a spatial interior edge weak if its full six-face Wilson staple
+has quaternion norm h<=u, for fixed 0<=u<1/6. There is a legal change
+of it and one opposite edge of a spatial plaquette that reduces the
+unscaled Wilson action by at least
+
+                D(u)=(1-6u)^2/[10(1-u)] > 0.                       (5)
+
+All other links can be held fixed. Indeed the best possible trace score
+at fixed x is F(x)=A.x+|x+c| with c=JB. Write h=|x+c| and choose a
+unit v perpendicular to x,c,A in R^4. For x'=x cos(theta)+v sin(theta)
+and t=1-cos(theta), the gain available by optimizing y' at x' is
+
+ F(x')-F(x) >= -5t + sqrt(h^2+2(1-h)t)-h.
+
+Here c.x<=h-1 follows from x.(x+c)<=h. Set
+g=(1-6u)/5 and t=g(2u+g)/(2(1-u)), which lies in [0,1]. For h<=u,
+2(1-h)t>=2hg+g^2, so the square root is at least h+g. Substitution
+gives g-5t=D(u). The old y could already have attained F(x).
+This argument works even when the initial staple vanishes.
+
+The endpoint 1/6 is sharp for this uniform pair estimate: with
+A=5e and c=-(5/6)e for a unit quaternion e, the profile as a function
+of t=x.e is 5t+sqrt(1+25/36-(5/3)t). It is increasing for t<1 and
+is maximized at t=1 with h=1/6. These are allowable exterior staples:
+set the nonparallel links of the chosen pair's incident plaquettes to
+the identity. The five opposite parallel links for each member, all
+distinct on a sufficiently large rectangle, may then be chosen with
+the desired sums (up to the orthogonal changes of variables in (2)).
+For example a set of five unit quaternions in a common circle can
+have sum -(5/6)e by taking -e and two conjugate pairs with cosine
+1/24 relative to e. For A=5e use five copies of e.
+
+Conditional on the exterior of the two links, the weak event therefore
+has probability <= q_b = min(1,C(1+b)^3 exp(-bD(u))). To see the
+prefactor, (5) bounds the maximum of W on the event by max W-D(u).
+At a maximizing pair both tangent derivatives vanish and the joint
+round-metric Hessian is universally bounded by (2). A product of balls
+of radius (1+b)^(-1/2) about that pair has Haar mass >=c(1+b)^(-3)
+and score >=max W-C/(1+b). Dividing gives the stated bound. In (3),
+take a fixed u in (0,1/6); the averaged error 1/(1+bh) is at most
+q_b+1/(1+bu). This improves EVERY O(b^(-1/2)) in (3)-(4) and in
+the mean comparison in section 3 to O(b^(-1)).
+
+For an arbitrary specified set D of interior spatial edges choose an
+opposite spatial partner for each. There is a constant integer K in
+dimension four such that at least |D|/K candidate pairs share no links
+and no face meets distinct chosen pairs. This is the bounded conflict
+degree argument of section 3, now restricted to D. The full staple of
+each selected edge depends only on its partner and exterior. The pair
+scores separate in that conditional law. Therefore
+
+ sup_endpoints Pr(all of D weak | endpoints) <= q_b^(|D|/K).          (6)
+
+For an individual configuration the same pair moves can be made
+simultaneously, lowering its action by at least D(u)|D|/K when every
+edge of D is weak. This also applies inside any block in which both
+links of each retained pair are allowed to move, counting only edges
+with an eligible partner there.
+
+Fix a bounded-degree finite-range adjacency for the interior spatial
+edges in space-time, for example sharing a vertex or a plaquette. A
+connected set of k edges containing its root can be encoded by a walk
+of at most 2(k-1) steps on that adjacency. Any component of size >=k
+contains a connected subset of size k. Summing (6) gives the uniform
+bound C(l-1)V [C_1 q_b^(1/K)]^k on such a weak-staple component.
+The bound also holds for the ratio of the event-marked Wilson kernel
+to the original kernel pointwise at BOTH spatial endpoints. Thus the
+operator norm of the marked kernel is at most the same factor times
+the unmarked transfer norm: dominate the absolute bilinear form by
+the positive kernel acting on the moduli of the two vectors.
+
+In a fixed physical slab with b asymptotic to c_G log(1/a), c_G>0,
+k=ceil(log(2+b)) makes this norm ratio o(a^j) for every fixed j.
+This pays the marked bad-tube error in B3 for the particular event
+of a long connected set of weak spatial staples in the interior.
+It gives no uniform bound on conditional endpoint correlations when
+all staples are strong. Collective slow motion and neutral states
+that remain predictable from the exterior still enter that estimate.
+The result does not supply either the full B3 assumption or the
+mesh-uniform purity of the original transfer.

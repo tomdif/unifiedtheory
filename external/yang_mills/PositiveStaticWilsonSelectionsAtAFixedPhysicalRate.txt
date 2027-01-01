@@ -1,0 +1,181 @@
+Positive static Wilson selections at a fixed physical rate
+19 November 2026. Analytical consequence of the original static-dipole bounds.
+
+The inputs are the charged norm bounds and the full-vector band limit
+in StaticColorDipoleResistanceOnThePhysicalWilsonBand.txt, including
+its stated local marked-cell and Ward assumptions. This note keeps
+the original homogeneous Wilson path and every vacuum normalizer.
+It proves a relative stability result for arbitrary nonnegative
+class-angle selections, including rare bins. It does not prove a
+neutral mass gap.
+
+1. Uniformity over all nonnegative class selections
+
+Fix a microscopic spatial path between distinct sites x,y, a positive
+number u, and k=floor(bu). Let R be their infinite cubic-lattice
+resistance, M the actual neutral Perron-normalized one-tick transfer,
+and H=-log M/a. Use probability Haar on SU(2). Write
+t_l=chi_l/(l+1) for the normalized spin-l/2 character, l>=0.
+Let A_(l,b) be the true k-tick neutral kernel marked by t_l of the
+rectangle swept out by that spatial path. In the static-pair notation,
+
+ A_(l,b)=J_l* C_l^k J_l,  A_(0,b)=M^k,
+ q_l=exp[-l(l+2)uR/2].
+
+The cited full-vector result and the one-charge bound imply, for each
+fixed E and l,
+
+ ||(A_(l,b)-q_l I)P_E|| -> 0,
+ ||A_(l,b)|| <= rho_b^(lk) <= exp(-c_u l),  l>=1,                 (1)
+
+uniformly along the fine tail, where rho_b=I_2(6b)/I_1(6b).
+For l=0 use ||(M^k-I)P_E||<=kaE. The constants may depend on u
+and the fixed path, and are uniform over its spatial translates.
+
+Take ANY nonzero nonnegative central Haar-integrable function w_b,
+possibly depending on the cutoff. An indicator of an arbitrarily
+small class-angle bin is allowed. Let K_w be the original k-tick
+kernel marked by w_b of the rectangle. Its character expansion is
+
+ K_w=sum_(l>=0) gamma_l(w_b) A_(l,b),
+ gamma_l(w_b)=(l+1)^2 int w_b t_l dHaar,
+ |gamma_l(w_b)|<=(l+1)^2 ||w_b||_1.                               (2)
+
+The series converges in operator norm. It is the actual marked
+kernel, including for unbounded L1 marks. One justification is useful:
+condition on all spatial cuts through the strip. The temporal gauges
+on distinct ticks are independent. On each tick integrate one charged
+endpoint conditionally on the other connectors. The resulting pair
+Fourier matrix has norm at most rho_b^l. The endpoint path matrices
+have normalized Hilbert-Schmidt norm one, so the conditional normalized
+character moment has absolute value at most rho_b^(lk). The central
+part of the conditional rectangle law therefore has density bounded
+by sum_l (l+1)^2 rho_b^(lk)<=C_u. Consequently
+
+          0<=K_w(U,V)<=C_u ||w_b||_1 M^k(U,V)                    (3)
+
+pointwise in the original endpoint variables. This gives a bounded
+map from central L1 marks to operators. Approximation by central
+polynomials proves (2); monotone approximation also handles the
+nonnegative unbounded case. No rare-event denominator was discarded.
+
+Let h_q be the SU(2) heat kernel for generator Delta/2 at q=uR,
+and put alpha_w=int w_b h_q dHaar. Since q>0 on the compact group,
+h_*=min h_q>0. Equations (1)-(2), dominated summation, and the same
+character expansion of h_q give
+
+ ||(K_w-alpha_w I)P_E||<=epsilon_(E,b)||w_b||_1,
+ epsilon_(E,b)->0,     alpha_w>=h_*||w_b||_1.                     (4)
+
+This is uniform over ALL the marks w_b. The summable dominating
+sequence is (l+1)^2[exp(-c_u l)+q_l]. Each finite head tends to zero
+by (1). It is a vector-norm estimate, not just a diagonal probability
+comparison.
+
+Use the actual vacuum probability/amplitude
+
+ z_w=<Omega,K_w Omega>,       B_w=K_w/z_w.
+
+Equation (4) on the vacuum gives z_w>=h_*||w_b||_1/2 for all fine
+cutoffs. Combining (3)-(4) therefore proves, with a common finite L,
+
+ ||B_w||<=L,
+ <Omega,B_w Omega>=1,
+ sup_(w_b) ||(B_w-I)P_E|| -> 0.                                  (5)
+
+The supremum includes bins with probabilities tending to zero at an
+arbitrary rate. K_w and B_w are self-adjoint: reversal of the strip
+inverts its holonomy, and every SU(2) central function is invariant
+under inversion. Their integral kernels are nonnegative. They need
+not be positive semidefinite as operators, and no such assertion is
+used below.
+
+2. Accumulation over a full physical time interval
+
+Set Delta=a(k+2), choose a fixed physical intensity theta>=0, and let
+p=theta Delta<1. Define a block transfer of the SAME duration Delta by
+
+ T_w=M[(1-p)M^k+p B_w]M,             Q_b=M^(k+2).                 (6)
+
+This is the original Wilson block with the nonnegative interior mark
+1-p+p w_b/z_w. The two unmarked end ticks are kept. The no-selection
+branch and the selected branch use exactly the same time interval.
+In particular no random change of the physical measurement clock has
+been made. Equation (5) gives, uniformly over w_b,
+
+ ||T_w||<=1+p(L-1),
+ ||(T_w-Q_b)P_E||<=p eta_(E,b),
+ eta_(E,b)=sup_w ||(B_w-I)P_E||+kaE ->0.                           (7)
+
+For n=floor(T/Delta), with fixed finite physical T, telescoping gives
+
+ ||(T_w^n-Q_b^n)P_E||
+       <=n p exp[n p(L-1)] eta_(E,b) ->0.                         (8)
+
+Only ideal factors Q_b to the right of a replaced factor must
+preserve P_E. This proves the estimate without assuming that T_w
+preserves the band. The same proof applies to a product of different
+deterministically chosen marks, or translates of the same fixed path,
+one per block. The uniformity in (5) is why there is no requirement
+that those choices stabilize as the cutoff changes. Independently
+randomized choices can be averaged. Dependence of the choice on the
+observed exterior field is not included.
+
+For a stationary fixed choice w_b the own-Perron normalization also
+has zero additional physical rate. Let lambda_w be the largest
+eigenvalue of T_w. It is its operator norm: T_w is self-adjoint with
+a strictly positive kernel, and |<f,T_w f>|<=<|f|,T_w|f|>.
+The vacuum trial gives lambda_w>=1 exactly. Write
+R_w=B_w-M^k and choose C with ||R_w||<=C uniformly. For a unit f,
+split M f at a fixed energy ceiling E_c. By (7),
+
+ <M f,R_w M f><=3 eta_(E_c,b)+C||(1-P_(E_c))f||^2.
+
+Also <f,Q_b f><=1-(1-exp(-Delta E_c))||(1-P_(E_c))f||^2.
+Choose E_c>2theta C. For fine cutoffs the second deficit absorbs
+p C times that squared tail. Hence
+
+      1<=lambda_w<=1+3p eta_(E_c,b),
+      log(lambda_w)/Delta ->0,                                  (9)
+
+uniformly over the selected marks. Thus (8) remains valid for
+T_w/lambda_w in place of T_w. For a time-dependent sequence use its
+actual vacuum matrix element instead: (8) on Omega shows that this
+positive normalizer tends to one.
+
+3. Relative comparison on arbitrarily late physical preparations
+
+Let f have unit norm and finite mean physical energy at most E_0.
+For every allowed preparation clock s>=0 define
+f_s=exp(-sH)f/||exp(-sH)f||. Exponential spectral reweighting can only
+decrease its mean energy. Therefore
+
+ ||(1-P_E)f_s||^2<=E_0/E,
+ <f_s,Q_b^n f_s>>=exp(-n Delta E_0)>=exp(-T E_0),                 (10)
+
+uniformly in f,s. First apply (8) at a fixed energy cutoff E, then
+bound the omitted vector parts by their norms using (7)'s uniform
+full-time bound, and finally send E to infinity. Equations (8)-(10)
+give
+
+ sup_(f,s: mean energy<=E_0)
+ | <f_s,(T_w/lambda_w)^n f_s>/<f_s,M^((k+2)n) f_s> -1 | ->0.     (11)
+
+One may instead divide the unnormalized marked correlation by its
+own finite-time vacuum matrix element; the same conclusion holds.
+It also applies to the deterministic time-dependent products just
+specified, with that finite-time vacuum normalization. Centered f
+remain centered under the ORIGINAL preparations throughout. No
+lower bound on their unprepared norms or on their late raw heat is
+used: the denominator in (10) is for the normalized prepared state.
+
+Thus these selections provide no strictly positive EXTRA normalized
+singlet slope at any fixed physical clock. Their raw suppressions and
+their rare-bin entropy costs can be nontrivial, but they cancel in the
+original low-energy comparison. This is a conclusion about a specified
+class of actual Wilson insertions, not about every proposed replica
+coupling. It does not cover exterior-dependent class tests, noncentral
+joint observations, a number of dependent rectangles growing inside a
+single mark, or physical intensities theta growing with refinement.
+Those extensions require new estimates. The original neutral heat
+in (11) may have either a positive gap or a threshold at zero.

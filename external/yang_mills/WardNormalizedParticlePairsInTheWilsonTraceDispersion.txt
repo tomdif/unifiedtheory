@@ -1,0 +1,173 @@
+Ward-normalized particle pairs in the physical Wilson trace dispersion
+19 November 2026
+
+This is a conditional particle result for the selected physical Wilson
+phase. The existing construction supplies the stress field, the trace
+dispersion and a local translation Ward identity. It does not supply
+the stable particles, asymptotic scattering states, forward particle
+matrix element or crossed form-factor analyticity hypothesized below.
+In particular no mass gap or completeness of particle scattering is
+being assumed as an input to an unconditional Wilson conclusion.
+
+1. What a positive physical trace threshold would exclude
+
+Use metric (+---), the centered trace Theta, and relativistic state
+normalization <p'|p>=2p^0(2pi)^3 delta^3(p-p'). Consider a stable
+neutral spin-zero particle of mass M>0 with the following properties.
+
+(i) Its regular connected elastic stress matrix element has the
+translation-charge normalization. Equivalently the 0,nu forward row
+is 2 p^0 p^nu in this normalization. The equality can be imposed on
+smooth wave packets first and the diagonal limit then taken. Taking
+the spatial integral of T^(0 nu) between packets gives this row if
+the local charge converges to the global generator on these packets
+and the regular forward limit exists. Lorentz covariance in all
+frames then gives the full forward matrix 2 p^mu p^nu. Thus the
+connected trace there is 2M^2. Improvements with regular elastic
+form factors drop out of the forward limit.
+
+(ii) There is an isometric two-particle scattering subspace for this
+species, and its vacuum-to-pair trace form factor F(s) is the crossed
+continuation of the elastic form factor at momentum transfer zero.
+In particular |F(0)|=2M^2. For the elementary support conclusion
+assume a connected analyticity domain from this normalization to
+the upper boundary on each interior pair interval used below, with
+uniqueness from a vanishing boundary interval. Continuous boundary
+values and Schwarz reflection of a zero boundary value suffice, as
+does bounded-characteristic analytic continuation with the usual
+boundary uniqueness. No completeness of other channels is needed.
+
+Write rho(ds) in squared mass with the free shell G_sqrt(s) normalized
+as in PhysicalTraceDispersionAndThreshold.txt. Projection onto these
+two identical asymptotic particles gives the measure inequality
+
+ rho(ds) >= K sqrt(1-a/s) |F(s+i0)|^2 1_(s>a) ds,
+          a=4M^2,   K=1/(32pi^2).                                      (1)
+
+Indeed the Fourier transform of the scalar Wightman measure is
+2pi theta(p0) rho(p^2), understood distributionally. The two-body
+invariant phase space is sqrt(1-a/s)/(8pi), with a further 1/2!
+for identical particles. Division by 2pi gives (1). For a distinct
+particle/antiparticle pair counted once the coefficient doubles.
+Kallen-Lehmann positivity permits other channels, poles and singular
+positive measures. Inequality (1) discards rather than subtracts them.
+
+Every interval (a,a+eps) has positive trace weight. Otherwise the
+boundary trace form factor there vanishes almost everywhere by (1),
+and uniqueness and crossing imply F(0)=0. Consequently
+
+                 M >= m_Theta/2,                                      (2)
+
+where m_Theta is the actual lower invariant-mass edge of the trace.
+There is no assumed lower bound on the residue of a glueball pole.
+The trace need not create the individual particle from the vacuum.
+In particular a genuine trace gap would exclude a sequence of
+regular massive scalar particle species approaching zero. It would
+give a full gap of at least m_Theta/2 if the infrared Hilbert space
+were spanned by multiparticle scattering states of such positive-mass
+species: sums of future on-shell momenta have invariant mass at least
+the sum of the constituent masses. This particle-coverage input is not
+part of the Wilson construction. The trace forward normalization is
+zero for massless particles and gives no corresponding exclusion.
+
+The pinned upstream separated-insertion Ward identity applies to any
+field and spectator list at positive separation. The Minkowski
+common-domain result generates translations by a localized charge
+on field words with a spacelike reservation. Neither statement by
+itself proves the on-shell passages in (i) or (ii).
+https://github.com/yang-mills-group/YM/blob/b379615f559643d30b49fb2e05e1efb83d755fc8/submissions/openai-20261028/docs/examples/TranslationWard-20261028.lean#L44-L74
+https://github.com/yang-mills-group/YM/blob/b379615f559643d30b49fb2e05e1efb83d755fc8/submissions/openai-20261028/submission/YM/EveryPhase/Implement.lean#L56-L67
+For the particle normalization and the distinct crossing step see
+D. Karateev, Two-point functions and bootstrap applications in
+quantum field theories, section 6 and appendix G, equations (G.3)-
+(G.14). Its metric gives the opposite trace sign, irrelevant to (1).
+https://arxiv.org/pdf/2012.08538
+
+2. A physical dispersion inequality with explicit analyticity conditions
+
+For Q>0 the measured subtracted dispersion of this same Wilson trace is
+
+                 B(Q^2)=int rho(ds)/[s^2(s+Q^2)] < infinity.
+
+For this part assume F has no additional cuts on the plane cut from
+a to infinity. Permit finitely many isolated subthreshold poles,
+removed by a disk Blaschke product P, with P(0)!=0, counted with
+multiplicity. Use P=1 in the pole-free case. Require the product
+with the outer weight below to be Hardy H^2 on the disk; for example
+the pole-cancelled form factor may belong to the Smirnov class, since
+the boundary L^2 norm of the weighted product follows from (1).
+Assume Hermitian analyticity so both sides of the cut have identical
+moduli. These are stronger hypotheses than the boundary uniqueness
+used in (2). A lower intermediate-state cut or singular behavior at
+a boundary point may obstruct this argument.
+
+Map the cut plane by z=(sqrt(a-s)-sqrt a)/(sqrt(a-s)+sqrt a), so
+s=0 maps to z=0. On z=exp(i theta), 0<theta<pi, s=a/sin^2(theta/2).
+Let the outer function O have squared boundary modulus equal to
+
+ V(theta)=cos^2(theta/2) sin^3(theta/2) /
+                         [a(a+Q^2 sin^2(theta/2))],
+
+and reflect evenly to the other semicircle. This is the weight
+sqrt(1-a/s)|ds/dtheta|/[s^2(s+Q^2)]. Its logarithm is integrable,
+and its geometric mean is
+
+ |O(0)|^2=1/[8a(sqrt a+sqrt(a+Q^2))^2].
+
+Indeed the means of log sin(theta/2) and log cos(theta/2) on (0,pi)
+are -log 2, and that of log(a+Q^2 sin^2(theta/2)) is
+2log[(sqrt a+sqrt(a+Q^2))/2]. For the last identity factor the
+positive trigonometric quadratic as a constant times |1-c e^(i theta)|^2
+with 0<=c<1; its logarithmic average is the log of the constant.
+
+The H^2 norm with normalized arclength of P O F is bounded below by
+its value at zero. Multiplication by pi K changes its boundary norm
+squared to the right side of (1) integrated with the dispersion
+weight. Since |F(0)|^2=a^2/4, one obtains
+
+ B(Q^2) >= K pi |P(0)|^2 a/[32(sqrt a+sqrt(a+Q^2))^2].                (3)
+
+The right sides ADD for mutually orthogonal two-body scattering
+channels, using each species' own a and P. This bound is a genuine
+constraint on the strength with which a particle can couple to the
+trace. Suppressing all pair form factors by a freely adjustable
+constant is incompatible with their translation-charge normalization.
+
+If the trace has a gap then B(0)<infinity, by the gap and the positive
+high-mass dispersion at any fixed Q. Let Q decrease to zero in (3).
+Each pole-free channel costs at least K pi/128 independently of M.
+More generally the sum of |P(0)|^2 over identical scalar channels
+is bounded by 128 B(0)/(K pi). No finiteness of B(0) was proved
+at a gapless Wilson threshold. But even without any infrared gap,
+B(Q^2)->0 as Q->infinity by positivity and domination at Q=1.
+Taking Q^2=a already rules out arbitrarily heavy species obeying the
+above clean analyticity assumptions and a common |P(0)|>c>0.
+
+3. Lower spectral weight on a prescribed physical mass interval
+
+A bound on the TOTAL B(Q^2) gives more than (2) under the stronger
+hypotheses in section 2. Choose a finite interval I within the open
+cut (a,infinity), and let omega>0 be the normalized angular measure
+of its two preimage arcs. Write B_I for the restriction of the
+dispersion integral to I. Splitting the logarithmic mean on these
+arcs and their complement, Jensen's inequality for |P O F|^2 gives
+
+ B_I >= omega [pi K |P(0)O(0)F(0)|^2]^(1/omega)
+                    [(1-omega)/B(Q^2)]^((1-omega)/omega).             (4)
+
+In fact Jensen's analytic formula bounds the logarithm of the value
+at zero by the angular mean of log modulus. The two conditional means
+of the squared modulus are bounded by B_I/(pi K omega) and
+B(Q^2)/(pi K(1-omega)). Solve the resulting inequality for B_I.
+For I=[a_1,a_2], a<a_1<a_2, positivity now gives an explicit lower
+bound for the actual trace heat at every t>0:
+
+ C(t) >= G_sqrt(a_2)(t) a_1^2(a_1+Q^2) B_I.
+
+Here G_M decreases with M. This is a lower heat bound conditional
+on that particle; it does not by itself upper bound a late heat ratio.
+Equations (2)-(4) add particle-sensitive, non-Gaussian information to
+the stress covariance. Their on-shell hypotheses and coverage are
+substantial. A massless conformal sector can carry translation charge
+while its scalar trace vanishes, and purely continuous soft spectral
+weight is not an external stable particle for crossing.

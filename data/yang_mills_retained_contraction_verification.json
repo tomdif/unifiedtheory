@@ -1,0 +1,3772 @@
+{
+  "schema_version": 1,
+  "started_at": "20261112T182616.745462Z",
+  "status": "passed",
+  "mass_gap_proved": false,
+  "spatial_decay_proved": false,
+  "continuum_uniform_contraction_proved": false,
+  "scope": "Finite compact Gibbs and actual periodic Wilson retained-response variance estimates",
+  "block_rate": "1-exp(-24*abs(beta)*card(T))",
+  "incident_plaquette_rate": "1-exp(-100)/(4*(1+12*beta)^2), beta>=0",
+  "second_response_block_rate": "1-exp(-432*abs(beta)); integrates the proved support of at most 18 links",
+  "second_response_rate": "1-c/(4*beta^206); singleton first elimination then three controlling spokes, beta>=1",
+  "two_step_block_rate": "(1-exp(-432*beta))*(1-exp(-100)/(4*(1+12*beta)^2)), beta>=0",
+  "two_step_rate": "(1-c/(4*beta^206))*(1-exp(-100)/(4*(1+12*beta)^2)), beta>=1",
+  "small_rotation": {
+    "effective_action_chord_cost": "12*abs(beta)*chord, after arbitrary elimination, n>1",
+    "conditional_rotation_energy": "at most 2*(exp(24)+1)*conditional_variance when abs(beta*t)<=1",
+    "scope": "True evolved conditional law; no nonlinear frame lower bound is assumed or concluded"
+  },
+  "nonlinear_response_shape": {
+    "aligned_path": "R_beta(t)-R_beta(0)>=t^2/48, beta>=1 and 0<=t<=1",
+    "aligned_path_scale": "t=1/(beta+1) gives at least 1/(48*(beta+1)^2)",
+    "global_penalty": "R-Rmin >= beta*exp(-100)/(2*(1+12*beta)^2)*sum_a(norm(staple_a-target)^2)",
+    "global_scope": "Actual first one-link incident-plaquette response, every exterior, beta>=0",
+    "rigidity": "At beta>0, equality with Rmin=2-2*axisMean(12*beta) forces all six staples to align",
+    "remaining_obligation": "Control the further nonlinear response class for repeated integration"
+  },
+  "uniform_local_response_witness": {
+    "scope": "Exact six-staple Haar response, every unit-staple configuration, beta>=1",
+    "constant": "k=exp(-100)/4",
+    "rotation_scale": "t=k/(384*beta*(1+12*beta)^2); beta*t<=1",
+    "moves": "One or two of three selectable non-target unit staples; each chord at most 2*t",
+    "signal": "delta=k^3/(384^2*beta*(1+12*beta)^6)",
+    "polynomial_signal": "delta>=k^3/(384^2*13^6*beta^7)",
+    "patch_radius": "delta/(16*beta)>=k^3/(16*384^2*13^6*beta^8)",
+    "patch_statement": "For any scalar center, one endpoint has response distance at least delta/4 throughout its field-space patch",
+    "selection": "May depend on the configuration; no Haar-preserving adaptive map is claimed",
+    "remaining_obligation": "Extend the proved second-step fractional loss to later nonlinear responses"
+  },
+  "lattice_link_witness": {
+    "scope": "All directions, all six incident target plaquettes, every exterior, n>1 and beta>=1",
+    "realization": "One or two actual transverse links among three available spokes; each step has exactly the staple chord",
+    "locality": "At most two changed links; central link and all opposite staples unchanged; all other spokes may remain fixed",
+    "source_bridge": "Exact equality to the normalized Wilson conditional plaquette source",
+    "action_cost": "At most 48*abs(beta)*t<=48 along the witness",
+    "evolved_cost": "The same bound after arbitrary finite elimination if all three controlling spokes survive",
+    "singleton_case": "All three spokes automatically survive the first central-link elimination",
+    "true_marginal_weight_ratio": "Integrated Wilson weight at the witness is at least exp(-48) times its starting value",
+    "scope_warning": "For additional eliminations the cost theorem does not assert preservation of the original response"
+  },
+  "haar_chord_neighborhoods": {
+    "one_link": "Every SU(2) chord ball of radius 8/K has normalized Haar mass at least (2*K+1)^(-8), K positive integer",
+    "three_links": "Every three-coordinate product of these balls has product Haar mass at least (2*K+1)^(-24)",
+    "method": "Constructed quaternion matrix representation, finite partition, and fixed Haar translations",
+    "application": "Combined with local action and response bounds using a conditional density maximum",
+    "normalized_wilson_patch_integral_proved": true
+  },
+  "polynomial_second_step": {
+    "scope": "Periodic finite SU(2), n>1, beta>=1, singleton first link incident to the target plaquette; second block is three opposite transverse spokes",
+    "constant": "c0=(exp(-100)/4)^3/(384^2*13^6); c=exp(-49)*c0^26/(16*1536^24)>0",
+    "grid": "K=ceil(384*beta/delta), delta=amplitude(beta)",
+    "normalized_patch_bound": "exp(-49)*delta^2/(16*(2*K+1)^24), centered at any scalar",
+    "conditional_variance_floor": "v(beta)=c/beta^206, uniform in every exterior and lattice volume",
+    "law": "Existing blockAction after actual first-link integration; Haar is used only as the reference measure",
+    "averaged_variance_removed": "At least v(beta) under the true retained law",
+    "additive_contraction": "Var(R2)<=Var(R1)-v(beta)",
+    "fractional_contraction": "Var(R2)<=(1-v(beta)/4)*Var(R1), factor in [0,1)",
+    "two_step_contraction": "Var(R2)<=(1-v(beta)/4)*(1-exp(-100)/(4*(1+12*beta)^2))*Var(Fp)",
+    "measure_identification": "The second law is the explicit pushforward of the original interacting Wilson probability",
+    "method": "Choose the action minimum in each three-link fiber, use the pointwise witness, preserve separation on a Haar box, and bound the partition by its peak",
+    "arbitrary_depth_proved": false,
+    "remaining_obligations": "Control the further nonlinear response class, repeated spatial decay, physical-time identification, and continuum limit"
+  },
+  "coupled_two_staple_witness": {
+    "scope": "Central unit quaternion jointly integrated with arbitrary compact neighbors; normalized Gibbs density proportional to exp(-C(y)+2*beta*inner(q,S(y)+H))",
+    "assumptions": "Continuous C,S; probability reference for neighbors; unit target B; norm(S(y)+H)<=6 for every y at the initial H; beta>=1",
+    "neighbor_coupling": "No independence, oscillation bound, or smallness assumption on C",
+    "covariance_floor": "Var(inner(q,B))>=k*norm(B)^2/(1+12*beta)^2, k=exp(-100)/4",
+    "taylor_bound": "Mean remainder at H in direction D is at most 12*beta^2*norm(B)*norm(D)^2",
+    "response_gradient_floor": "norm(grad_H(2-2*mean(inner(q,B))))>=4*beta*k/(1+12*beta)^2 for unit B",
+    "rotation_scale": "t=k/(384*beta*(1+12*beta)^2)",
+    "moves": "Two selectable unit staples, each replacement chord<=4*t; their changes add to H",
+    "signal": "delta2=k^4/(384^3*beta^2*(1+12*beta)^8)",
+    "polynomial_signal": "delta2>=k^4/(384^3*13^8*beta^10)",
+    "mechanism": "If radial projections oppose, rotate the pair preserving its sum, then use a new tangent with a smaller final move",
+    "analytic_bounds_assumed": false,
+    "four_link_wilson_response_identified": true,
+    "two_boundary_link_realization_proved": true,
+    "post_star_variance_loss_proved": true,
+    "prior_three_step_compounded_rate_proved": true,
+    "remaining_obligations": "Establish repeatable relative control of later normalized responses; the current center has no remaining external non-target backward controller after the third step"
+  },
+  "four_link_wilson_boundary_witness": {
+    "scope": "Actual periodic finite SU(2) Wilson action, n>2, beta>=1, all directions and every backward target incident to the central link",
+    "integrated_block": "All four outgoing links at x; exact product Haar coordinates split into three neighbors and the central quaternion",
+    "model_identification": "Literal Wilson action equals C(y)-2*beta*inner(q,S(y)+H); actual target equals 2-2*inner(q,B); norm(S(y)+H)<=6 is proved",
+    "source_identification": "Haar-preserving coordinate equivalence identifies the normalized joint integral with the standard retainedSource for outgoingLinks(x), whose cardinality is four",
+    "boundary_geometry": "Each non-target backward middle parallel link (x-e_nu,mu) shares no plaquette with the other three outgoing links",
+    "field_transport": "A middle-link replacement realizes any chosen unit staple; its link chord equals the staple chord; the neighbor field is unchanged",
+    "outer_action_transport": "The entire outer action changes by a scalar independent of the integrated neighbors; it cancels from the normalized model law at every external H",
+    "signal": "delta2>=k^4/(384^3*13^8*beta^10), k=exp(-100)/4",
+    "locality": "At most two non-target middle parallel links change; both survive the four-link integration",
+    "evolved_action_cost": "At most 96 under the exact four-link marginal; the single-update bound also holds after arbitrary prior elimination retaining that link",
+    "response_chord_bound": "At most 4*beta times the chord of either non-target controlling link, for arbitrary replacement values",
+    "post_star_variance_loss_proved": true,
+    "prior_three_step_compounded_rate_proved": true,
+    "scope_warning": "The post-star contraction is now compounded with the earlier two-step rate through an exact normalized tower identity. Arbitrary-depth closure and heat-time decay remain open"
+  },
+  "polynomial_post_star_step": {
+    "scope": "Actual periodic SU(2) Wilson law, n>2, beta>=1, every backward target incident to the central link",
+    "initial_block": "All four outgoing links at x",
+    "next_block": "Exactly the two non-target backward middle parallel links; both remain after the initial integration",
+    "constant": "d=(exp(-100)/4)^4/(384^3*13^8); c_star=exp(-97)*d^18/(16*1024^16)>0",
+    "grid": "K=ceil(256*beta/delta2), with delta2 the proved two-link response amplitude",
+    "normalized_patch_bound": "exp(-97)*delta2^2/(16*(2*K+1)^16), centered at any scalar",
+    "conditional_variance_floor": "v_star(beta)=c_star/beta^196, uniform in every exterior and lattice volume",
+    "law": "Normalized two-link conditional of the actual four-link evolved Wilson action, including all generated interactions",
+    "averaged_variance_removed": "At least v_star(beta) under the true exterior marginal",
+    "additive_contraction": "Var(R_next)<=Var(R_star)-v_star(beta)",
+    "fractional_contraction": "Var(R_next)<=(1-v_star(beta)/4)*Var(R_star), factor in [0,1)",
+    "source_contraction": "Var(R_next)<=(1-v_star(beta)/4)*Var(Fp)",
+    "measure_identification": "The resulting law is explicitly the original Wilson law pushed forward through both retained-coordinate maps",
+    "normalized_patch_integral_proved": true,
+    "averaged_variance_loss_proved": true,
+    "prior_three_step_compounded_rate_proved": true,
+    "arbitrary_depth_proved": false,
+    "remaining_obligations": "Control later responses relative to their variance after the available central boundary controllers have been integrated; establish spatial, physical-time, and continuum bridges"
+  },
+  "three_step_compounded": {
+    "scope": "Actual periodic SU(2) Wilson law, n>2, beta>=1, every backward target at the selected central link",
+    "blocks": "Central singleton, three other outgoing links, then two non-target backward middle parallel links",
+    "total_integrated_links": 6,
+    "coordinate_identity": "Measure-preserving sum/product equivalence proves normalized successive block integration equals integration over the union",
+    "source_identity": "The prior nested R2 source equals the four-link retained source; the post-star source equals the standard retainedSource for the six-link union",
+    "variance_identity": "Each equality is transported under the corresponding actual pushforward of the original Wilson law",
+    "rate": "(1-v_star(beta)/4)*(1-v_second(beta)/4)*(1-exp(-100)/(4*(1+12*beta)^2))",
+    "v_second": "exp(-49)*d_second^26/(16*1536^24*beta^206), d_second=(exp(-100)/4)^3/(384^2*13^6)",
+    "v_star": "exp(-97)*d_star^18/(16*1024^16*beta^196), d_star=(exp(-100)/4)^4/(384^3*13^8)",
+    "statement": "Variance of the six-link retained source is at most the product rate times the original plaquette variance",
+    "fourth_step_geometry": "Every non-target backward middle controller is in the integrated six-link union; every forward staple contains an integrated outgoing leg",
+    "fixed_center_controller_exhaustion_proved": true,
+    "scope_warning": "This excludes direct reuse of the same external two-staple witness at this center; it is not an obstruction to every possible mass-gap proof",
+    "arbitrary_depth_proved": false
+  },
+  "moving_probe_obstruction": {
+    "scope": "Exact normalized two-quaternion compact Gibbs model, not asserted to be a Wilson marginal",
+    "action": "A(q,y)=-2*beta*inner(q,a*y+H), product Haar reference; observable F(q,y)=inner(q,y)",
+    "normalized_mean": "E[F]=axisMean(2*beta*a), independent of every external field H",
+    "positive_variance": "At a=1 and beta>=0, Var(F)>=k/(1+12*beta)^2>0, k=exp(-100)/4",
+    "nonconstant_family": "For beta>=1, E_at_a=1[F]-E_at_a=0[F]>=1/4",
+    "excluded_inference": "Positive variance of an arbitrary neighbor-dependent probe does not force a nonzero response gradient in H",
+    "scope_warning": "Does not refute a relative contraction estimate for the retained response, Wilson-specific mixed-covariance bounds, or a mass gap"
+  },
+  "wilson_bare_probe_obstruction": {
+    "scope": "Actual periodic SU(2) Wilson law; every non-self edge, every coupling, and every eliminated finite link set",
+    "symmetry": "A local center gauge transformation preserves the normalized Wilson law and gauge-invariant source while reversing a bare link linear probe",
+    "identity": "Cov(R_S,inner(U_e,D))=0 under the true retained marginal for every retained edge e with distinct endpoints and fixed quaternion D",
+    "source_class": "R_S is the normalized retained response of any real linear combination of plaquette sources",
+    "tower": "Pairing R_S with any continuous retained test equals pairing the original source with its pullback under the original Wilson law",
+    "nonvacuous_example": "For n>2 and beta>=1 the four-outgoing-link retained backward plaquette has strictly positive variance",
+    "excluded_frame": "No positive constant times this retained variance is bounded by the sum over retained edges of squared averaged covariances with fixed bare link probes",
+    "scope_warning": "Averaged bare-link covariance is different from conditional rotation energy or a gauge-invariant or configuration-dependent boundary probe. Those alternatives and the mass gap remain open"
+  },
+  "scalar_iteration_barrier": {
+    "envelope": "product_{j=0}^{k-1}(1-r^(j+1))",
+    "proved_floor": "2/3 for every k when 0<=r<=1/4",
+    "scope": "Counterexample to decay from summably small step losses, not a Yang-Mills law"
+  },
+  "limitations": [
+    "The generic oscillation-only block comparison assumes its source is supported in T; the new three-spoke proof uses a conditional fluctuation floor instead.",
+    "The block estimate permits arbitrary prior elimination; its rate depends on beta and card(T).",
+    "The polynomial second-step estimate starts with a singleton elimination incident to one plaquette, beta>=1.",
+    "The first nonlinear response has proved support of at most 18 links after an independent block.",
+    "The second integration need not be independent and is tied to the original Wilson probability.",
+    "No polynomial or uniform fractional loss at arbitrary depth is proved.",
+    "The three finite contractions are compounded under the exact Wilson law. Arbitrary-depth iteration remains open, and the current central non-target backward controllers have all been integrated.",
+    "The fixed-target gradient floor cannot be extended to arbitrary neighbor-dependent probes; an exact compact Gibbs counterexample is checked.",
+    "Under actual Wilson marginals, fixed bare single-link probes have zero averaged covariance with retained plaquette responses, including a response with proved positive variance. This does not exclude conditional or gauge-invariant response controls.",
+    "The global alignment penalty measures response above its aligned value, not variance around its mean.",
+    "The aligned-path finite difference is not a uniform all-exterior rotation frame bound.",
+    "The uniform pointwise witness is realized by actual link changes; the selection is adaptive and not an averaged frame.",
+    "The normalized patch estimates prove finite-block variance losses, not decay at arbitrary separation. A fixed positive additive loss cannot persist indefinitely as the variance decreases.",
+    "The scalar growing-block counterexample concerns the comparison envelope, not YM correlations.",
+    "These conditional integrations are not identified with physical heat-time evolution."
+  ],
+  "run_directory": "tmp/ym-retained-contraction-runs/20261112T182616.745462Z",
+  "source_sha256": {
+    "UnifiedTheory/Clay/YangMills/AffineCellReflection.lean": "d4727ec3a8e5e8a3d6555065bcff145d13842a527f79d616dbb1228e828f2d49",
+    "UnifiedTheory/Clay/YangMills/AffineWilsonSmearing.lean": "a1b935ece2e1d0ebc05d25b0def7d2f401bb4129d4d5962f0913308a4a9d0580",
+    "UnifiedTheory/Clay/YangMills/BareDefectHierarchy.lean": "16bb67a6b7531463cc65c9bdafd92c5b6cef6cdfd64632dbc31cc5071c318ebb",
+    "UnifiedTheory/Clay/YangMills/BoundaryAmplitudeRealization.lean": "7acbfd46a8f09a88ca320d2d9d28eaab9957675f19601452d842b8150d482a13",
+    "UnifiedTheory/Clay/YangMills/BoundaryReflectionGluing.lean": "2883b8551da7265cff10280c82229874beb39ce035c067811d42b9772153f706",
+    "UnifiedTheory/Clay/YangMills/BoundedKernelDistribution.lean": "dfb23be6fcd894b849275d5f85064a50073a4533ed5b317921f6b5f1a2a81466",
+    "UnifiedTheory/Clay/YangMills/BoundedKernelL1.lean": "6008a79968c12c486106092cc11205bf9607e158fe2e0851540d341286646058",
+    "UnifiedTheory/Clay/YangMills/CellReflectionCovariance.lean": "d417653bd5b4ab81ef7bc3dbdabc3c883d323f0711f294d67dda853f1910d7ed",
+    "UnifiedTheory/Clay/YangMills/ClosedHalfSmearing.lean": "e3c6de2912adf49ae69c32c0b913a137c0b8872a2edb37880601d9e143b6981a",
+    "UnifiedTheory/Clay/YangMills/CompactCrossVariance.lean": "b925bc2b8ce740624b99479bc6c1ea25af01cca2957345a68977c5fa7a0e3b42",
+    "UnifiedTheory/Clay/YangMills/CompactDensityEntropy.lean": "4477f6901caf5a229917c07bcb065d17d50919108542dce976b1a86c4286a50b",
+    "UnifiedTheory/Clay/YangMills/CompactGibbsBlockFiber.lean": "4cd1eb5e03eeb7cb132e420c9579e0e962ca5d1ff376f41646d2d79d1e8c1c0d",
+    "UnifiedTheory/Clay/YangMills/CompactGibbsBlockUpdate.lean": "d39b33de2410d44fd552deed3731998654c626e79b6ccadb7fbf8fd61ff5df3c",
+    "UnifiedTheory/Clay/YangMills/CompactGibbsContinuity.lean": "d2a163cd81987514ab3ad88ef166aa988fac000f903d9f5fe7ea1e5c0f7f368d",
+    "UnifiedTheory/Clay/YangMills/CompactGibbsOscillation.lean": "8dd75b5b864616a18b8d4d3712e99a52f78a2c923e47846d3cdabe4e926d2cc3",
+    "UnifiedTheory/Clay/YangMills/CompactGibbsResampling.lean": "f25b395ec7d90e5080fd5889ea0ce3d12a34c3c1086a2d47b4140b69b7fdcaa4",
+    "UnifiedTheory/Clay/YangMills/CompactGibbsSource.lean": "4ae38b1c043cad6800c551ac7b5092abe174a545011f7ae5c9372ae8764160bb",
+    "UnifiedTheory/Clay/YangMills/CompactGroundContraction.lean": "d743cff04b20f61280ba67fe844e83754be1862c6180e5fbbb5c93054c3f9cf3",
+    "UnifiedTheory/Clay/YangMills/CompactKernelOperator.lean": "43f583d6443a34ae9fe91656ac4bf98d1d80b6b1474d9e126df5a3ecdcab90c6",
+    "UnifiedTheory/Clay/YangMills/CompactKernelOperatorPositivity.lean": "aa49af6fb3d72e4ecf7311409eb934709ec8c8496debc7c6ab804a0b3c08a09b",
+    "UnifiedTheory/Clay/YangMills/CompactLikelihoodVariance.lean": "00380006be39da06ebd9956df8bbe3ee9a2d0bde9a959275550cc18b534fcecc",
+    "UnifiedTheory/Clay/YangMills/CompactWeightedCenter.lean": "55899e2ec96e2d5449418890d2d01e9326c9457dc0f4b4f79828c8362640dc41",
+    "UnifiedTheory/Clay/YangMills/ConnectedGramLimit.lean": "81c05963f59f93c5b23b47512061beae69221724fe3a17122e844401442bdff8",
+    "UnifiedTheory/Clay/YangMills/ContinuousBoundaryMoments.lean": "20384ae212e8bf3267f0a79fe4431c26769fc1b9137434620f20b76b8033a892",
+    "UnifiedTheory/Clay/YangMills/ContinuousTestVariation.lean": "bb874f68a8a8c5063d48ebd30f0f6a6faa5d9ce816e23211f934a7e3341b261b",
+    "UnifiedTheory/Clay/YangMills/ContinuousUpdateGap.lean": "6b46cb7ec963090e9cd4206219801166e1b1d9363aed6ded7220534e04b3b9b8",
+    "UnifiedTheory/Clay/YangMills/ContinuumControl.lean": "ca899c3f5ad29be7a0043c2681f4dc0820df7314569bc21baec53f052ea3252c",
+    "UnifiedTheory/Clay/YangMills/ContinuumSpectralWindow.lean": "9416ac1201d73e7f6089e099baab659f18e3d9656336a6f3eb2b9a8eebdf805b",
+    "UnifiedTheory/Clay/YangMills/CountableCorrelationCompactness.lean": "850146feff5f5e69e22ce7b128102814e6b4c7fad6bcee2c11a6fed07bbc9d36",
+    "UnifiedTheory/Clay/YangMills/CouplingTrajectoryRobustness.lean": "3b309c8012dbce3abb648f0eafdaddfcdbe0da47452f21485024990297baf5eb",
+    "UnifiedTheory/Clay/YangMills/FiniteBlockFlattening.lean": "e155bda8865ae38013b677c0d278c63182de0d811193a7dfc100fa72be960364",
+    "UnifiedTheory/Clay/YangMills/FiniteCellSmearing.lean": "e84feb8ff7275ecd7a03f97c5e1ea7815453b7ada7443f0a35cf7c0d5077d583",
+    "UnifiedTheory/Clay/YangMills/FiniteCellWeightBudget.lean": "f8901ae3d325711958d3f80df73714a29c0a9fa7870ecab66797f869fee65e3b",
+    "UnifiedTheory/Clay/YangMills/FiniteFactorConditional.lean": "90c0e73edfce34f69568e519d4f2543822fba7b3ad03566232af3816e4eec0f8",
+    "UnifiedTheory/Clay/YangMills/FiniteFactorElimination.lean": "ab2d51ab223ee8748122e28f9c3d56088e36f0b174ce7c1e77837ea3ff1beace",
+    "UnifiedTheory/Clay/YangMills/FiniteFactorIteration.lean": "a2b9ec81e0b9fea74400b034dc6289a7c4c588cc77dbea24f107a4ac21820491",
+    "UnifiedTheory/Clay/YangMills/FinitePartitionMass.lean": "b47d6bee09ff5b39fe3a9076581884d971426e8ae732d392d235b21e6cbbe39f",
+    "UnifiedTheory/Clay/YangMills/FiniteProductInfluence.lean": "faaad6ba8f971f0507f428d42a543f48284293480cb610ba62b3d9cb454be71e",
+    "UnifiedTheory/Clay/YangMills/FiniteSourceConvolution.lean": "aa332f576f594496be7d89b9d95ae432c211a89cd8a24ffb8ef45085bb6722fc",
+    "UnifiedTheory/Clay/YangMills/GibbsBoundedResponse.lean": "5759db0874d16cf9eeed1b163785df780e0a2e8b147dc2e74415acd1ea06a5f9",
+    "UnifiedTheory/Clay/YangMills/GibbsConstantShift.lean": "05ee612cac9c0d5b6cd5f465e267ba0165d9849b060f637874f7a781097db9ab",
+    "UnifiedTheory/Clay/YangMills/GibbsCoordinateElimination.lean": "73374d1f906fc40e8235f76898b14116a190bdcedbfd579ade197ec5063e054e",
+    "UnifiedTheory/Clay/YangMills/GibbsCoordinateTower.lean": "7c00ecf8ca4904191c74e1b030ba116ba782de6af112ce085e2edea3d6fe25a2",
+    "UnifiedTheory/Clay/YangMills/GibbsCoordinateTransport.lean": "6361ecdb905392a9af4160399f080d205ab447497f62cf00d30f595171db8047",
+    "UnifiedTheory/Clay/YangMills/GibbsCrossCovariance.lean": "401e13e97ed8d1bfdda42f706899348c71fec3075722637de016004b071d511e",
+    "UnifiedTheory/Clay/YangMills/GibbsFreeEnergyBound.lean": "8ed0fc36280513906d6ce48041b167752f41b30d5edcae251ce0815b993d2b2d",
+    "UnifiedTheory/Clay/YangMills/GibbsFullSupport.lean": "3633361dc8f567d316971cc631cf2ac212aa479d6b033592f11d43d220305fe4",
+    "UnifiedTheory/Clay/YangMills/GibbsLowEnergyConcentration.lean": "8a6d55e9f02283d08847e1fd6216fe75a09becdcb214214aa8efb85478326801",
+    "UnifiedTheory/Clay/YangMills/GibbsMarginalTower.lean": "abc603fb5b4838b3a54a39f2ff1c9e2de31530c35f59d8628524e4c50f1ec838",
+    "UnifiedTheory/Clay/YangMills/GibbsMixedInteraction.lean": "38a1a8adfd515c98ae0480c9fc35097af6008f3c2997aca17c19afde00175a87",
+    "UnifiedTheory/Clay/YangMills/GibbsPeakPatch.lean": "6d77bed64c8aa3c4602a99122dfe0b9c1cfa75de96e1c94aecd8d5851ee8a155",
+    "UnifiedTheory/Clay/YangMills/GibbsReflectionTransport.lean": "927f6882c0ebed5419c5d9bb8b28d80c156c5ea2778e45abd983d4829a0d1939",
+    "UnifiedTheory/Clay/YangMills/GibbsResponseContraction.lean": "186be551f1c0b451cc97d2a0f3f378f6b3d9c596ffe80ee6de8aa08f03b3a3a8",
+    "UnifiedTheory/Clay/YangMills/GibbsSuccessiveCovariance.lean": "77272a6b0b0b582cf3f7b073d364fc30462d22160ebdf6465368f44ea9aa5836",
+    "UnifiedTheory/Clay/YangMills/GroundStateDirichlet.lean": "60f4f6653c110150ba6b1232a46a04c6f5ae8110c1de85952a59326e0ebcbb5a",
+    "UnifiedTheory/Clay/YangMills/HaarCenteredFluctuation.lean": "64e04ab126999df466185ce4369a936b4a41087b11638bdae005c4eaa1c23065",
+    "UnifiedTheory/Clay/YangMills/HierarchyCompactness.lean": "28ff83e1d67d2bf10cb1d12a974de1e849984095216f59a7bf3be496336db019",
+    "UnifiedTheory/Clay/YangMills/HybridSourceApproximation.lean": "7beebba97f870ff457f068ba39e5deaca4c3a306cb256271ecefd7cf1a1368e7",
+    "UnifiedTheory/Clay/YangMills/JointHierarchyCoordinates.lean": "c4329433e3d628015a44e61df335bb972a3a1072076c57161f1ba770de801bba",
+    "UnifiedTheory/Clay/YangMills/KernelHilbertCompletion.lean": "e2431f25d7e00081460f0625c5ade86fdca10f020fe16387edff680614a0a7a8",
+    "UnifiedTheory/Clay/YangMills/L1HierarchyCompactness.lean": "5dd43b323b786c4aabb63997d4772cd34748db5983fd42f7603055815d97b2c2",
+    "UnifiedTheory/Clay/YangMills/LocalFields.lean": "974cc40f3f3b49c207f6140262d4f3a109caf41ed97e9fba9159a9c49cdac754",
+    "UnifiedTheory/Clay/YangMills/LocalGibbsComparison.lean": "9e331b6bf58923f58dd57457bc72f01fe34e57ba394780a568564f4aed1475ef",
+    "UnifiedTheory/Clay/YangMills/LocalHaarGibbsVariance.lean": "bc976840bea53d4d48d1a3de90acaaec750e6013d7d82ef99a36ace474c2c7ae",
+    "UnifiedTheory/Clay/YangMills/LocalPotentialElimination.lean": "37413f1ad42b62d8677d7a0037e03eac8b00ded17d76ac8e3d3ef81b05f8b60f",
+    "UnifiedTheory/Clay/YangMills/MovingTestLimit.lean": "d22f208068c1fcd017aca448cd41cb36ae3b4a5ad71f20d1b935391229d9cc43",
+    "UnifiedTheory/Clay/YangMills/NormalizedBoundaryResponse.lean": "ee1dd6b3a5213d6086ea88dd5d403968614e67d4ddcbc18e331145ee35dc5a4a",
+    "UnifiedTheory/Clay/YangMills/ObservableMomentGap.lean": "407223fb337b601b1b2f73be2f9a469da9b8acae4b3ecca4d75f912909dd8b13",
+    "UnifiedTheory/Clay/YangMills/OptimalSourceTruncation.lean": "a5ccc3bcfe878e54246aa16cb3f5763c0ef7aacea48eb7f26abb813c0c1cb59c",
+    "UnifiedTheory/Clay/YangMills/ParallelOscillation.lean": "0d3586980f0fb7537a945feb331bad27dad88734af0a87eb9b76c2b926bf20df",
+    "UnifiedTheory/Clay/YangMills/PeriodicCellSampling.lean": "b3f791996d8f8af72437c086a7b76b1ead1156362756c9ef5d218fa44524bff5",
+    "UnifiedTheory/Clay/YangMills/PeriodicHalfAction.lean": "e24f17d85f62f95fd1789cbb9be8e7869e5e9b99826002c9cd4fbc5d6f4b58c4",
+    "UnifiedTheory/Clay/YangMills/PeriodicHalfGeometry.lean": "6a91a96cbc12809457e139e4bc68c51f65c6ca9117f3f60d86d384461e04c377",
+    "UnifiedTheory/Clay/YangMills/PeriodicHalfSplit.lean": "bdb2da5cdf38e7296f2ef0b523e9e07f835c6c41cd2d754aa13da532a0e023e3",
+    "UnifiedTheory/Clay/YangMills/PeriodicLattice4.lean": "7903e70658e2e0aac71f56eaa42733fa533c68b359b4ba6bd92448aae45068e2",
+    "UnifiedTheory/Clay/YangMills/PeriodicPlaquetteNontriviality.lean": "fc66c21343ce90f1af7bf5e57400c65a1b5581e2fd3e172f689eefd8e41e7d45",
+    "UnifiedTheory/Clay/YangMills/PeriodicPlaquetteReflection.lean": "685cce4c3849790d5bb9429e3292ccfad0f9964d2df70a81570b86c4fa2776ea",
+    "UnifiedTheory/Clay/YangMills/PeriodicSiteReflection.lean": "3fce62f823c2b85b7a7ce1cc37a29d2564c6b33d0408103c44c1ef75f5cd5bcc",
+    "UnifiedTheory/Clay/YangMills/PeriodicSpacetimeTranslation.lean": "8fa655d961e489a3b752d2771478504325214cb4a587c8ce0f0ecc1993eb29b7",
+    "UnifiedTheory/Clay/YangMills/PeriodicTimeReflection.lean": "3d8a271d4613565cfce0bbd7ce8061348535ae4efcb18bd2aeb7bb677624165a",
+    "UnifiedTheory/Clay/YangMills/PositiveKernelForm.lean": "df6b1d2037937bb14cbba8f831a43fad06d52006f78d2a0fc5c1fa2bb2017806",
+    "UnifiedTheory/Clay/YangMills/PositiveKernelGroundState.lean": "94d6a0e3d9871894d021eb511c65eb73f27e7c6a9a666e0451d70543711fd6a6",
+    "UnifiedTheory/Clay/YangMills/PositiveKernelRatio.lean": "d76cf1f2b46e69206723c08baf6c9b57bf452be4d121d4be85ef80e31fabf5ed",
+    "UnifiedTheory/Clay/YangMills/ProbabilityGramCompactness.lean": "f32f940630e6ab7cb2a993a1c2ca9f1b7d1aba7f8a8d6c7c1a1c3f903614c54b",
+    "UnifiedTheory/Clay/YangMills/QuantitativeWilsonConcentration.lean": "e7cffb7df7d46594f4442381689e9a1a9d4979ae32c35c85afe0089b8ef8dce2",
+    "UnifiedTheory/Clay/YangMills/QuaternionPairedRotation.lean": "bcbd44dc481c4d1eb4f48b3306276e9c74fbebb13a94cf9acc2ee2d31054c8f0",
+    "UnifiedTheory/Clay/YangMills/QuaternionResponseWitness.lean": "50abcb1f3f6221b10f020c6e5718ab1c6eb0dd81e5b0f7f712c15449ddb78a91",
+    "UnifiedTheory/Clay/YangMills/QuaternionRotationFrame.lean": "c4b3082afc5fa946f2108a9f43adedf11f4a83e49b961725ea2fc84b73a66fc1",
+    "UnifiedTheory/Clay/YangMills/QuaternionSymmetricChange.lean": "bfdc829a2a7b410f835151f29cd7f39f005ff52185f6c5c7cae0e0cde2e8e3d5",
+    "UnifiedTheory/Clay/YangMills/QuaternionTwoResponseWitness.lean": "8569feae476b10f068d9d159432b8596b07337f04195652a5f49a242948cc35d",
+    "UnifiedTheory/Clay/YangMills/QuaternionTwoRotation.lean": "1fa7a77e9f07d9b6dbe5e27444672f86fe3348a5a895152442afe93d1ee3ef16",
+    "UnifiedTheory/Clay/YangMills/ReflectedWilsonKernel.lean": "75d0054b4bae71e0f230efd4c96e5a060775ac4397331fea4e81aaec44864b45",
+    "UnifiedTheory/Clay/YangMills/ReflectedWilsonRenormalization.lean": "f2db2f0608edbecfc064dfd5b445c1d993449363c774224c5c63c68d105d5fef",
+    "UnifiedTheory/Clay/YangMills/RegulatedGauge.lean": "0b13b7c0f3fd6b7c42f86ab7048c79a3677d15988cb2616ed3b9d1158bc33e8d",
+    "UnifiedTheory/Clay/YangMills/RegulatedGaugeMeasure.lean": "0bb7b6e6bee24ba5351687ebfb13fe9dcc537672400daa7cbb59d749240a06c8",
+    "UnifiedTheory/Clay/YangMills/RegulatedGaugeOrientation.lean": "6b7f5e87ac3723f66da24cd7378a376ee759e3fac689517c88d3dae30e36739d",
+    "UnifiedTheory/Clay/YangMills/ResponseLossIteration.lean": "b853650f8422f839cd5d731e722439da11593b345f133cee32b0767091013e08",
+    "UnifiedTheory/Clay/YangMills/SU2AlignedGaussianApproximation.lean": "f071298c8d9bc33c05c68b96ea901230d57925136d64db695f89057f01857b40",
+    "UnifiedTheory/Clay/YangMills/SU2AnnealedVariance.lean": "1d2aebee140499a1de9fb3177412e6bfc0f39e2b36646a83f380f96bbf6acb0a",
+    "UnifiedTheory/Clay/YangMills/SU2ConditionalInfluence.lean": "22f69c22858ea7ba86584b9d9da173e577a239dabd7fe39cb1e91968e1c5c4ff",
+    "UnifiedTheory/Clay/YangMills/SU2CoupledMeanTaylor.lean": "d97fc9104c671001c5fa4b5bf98f0bb74cd0c8490107808589a918c7daee7dd4",
+    "UnifiedTheory/Clay/YangMills/SU2CoupledResponseWitness.lean": "e9403c240b2dd113aee186844bec81e6a187e2fd9e3e98a95b2609e3c6b91fd6",
+    "UnifiedTheory/Clay/YangMills/SU2CovarianceEllipticity.lean": "56bad94e4e183d3128a65d1e663763807512834667e7ab6155a8ce84f4074347",
+    "UnifiedTheory/Clay/YangMills/SU2HaarChordBall.lean": "ba123f4e522904ecd6cdcc7b28ef46bad9b738b82f208da9cfac8baadd41a8ac",
+    "UnifiedTheory/Clay/YangMills/SU2HaarCovariance.lean": "c727986297b37f46799f4cb26b491d0fe2a62671b2a68108ac51a4d022b88d89",
+    "UnifiedTheory/Clay/YangMills/SU2HaarScalarBridge.lean": "50992b178005f003a8a8f76099b16cb97711ad5773349b9c15cbf093baf8dcc5",
+    "UnifiedTheory/Clay/YangMills/SU2HaarSlice.lean": "5a36f25d6ef2a80a90007e0310b36e0d03972cbd40261ed8efb6869125d081f2",
+    "UnifiedTheory/Clay/YangMills/SU2HaarSphere.lean": "9061df181c25ffd3084faed122b1b109ab9809378da5a799037410b40a7e9f65",
+    "UnifiedTheory/Clay/YangMills/SU2HaarTilt.lean": "8cd962d8d256538c54122967a887a95b6e35fd4055c13b51e209a0f71ee37b62",
+    "UnifiedTheory/Clay/YangMills/SU2InducedAction.lean": "0623963ecc9459f0a6119bf350bf99c3c825f29c20adbe8131e3119962d8e407",
+    "UnifiedTheory/Clay/YangMills/SU2MeanTaylor.lean": "34959de639d355cf04c01d7b01ef5ed58358de81af71b855395cedc5b0ff0432",
+    "UnifiedTheory/Clay/YangMills/SU2MovingProbeObstruction.lean": "13c50543e8a445709a4a0d2436da65a2bae575d7e390d07eaf83af60c3b0b6ce",
+    "UnifiedTheory/Clay/YangMills/SU2NonlinearResponseRotation.lean": "d362d21d243ba96b9eee6ceebf1acbc05ab3b089f202cf08de3243262cfb1f0b",
+    "UnifiedTheory/Clay/YangMills/SU2PairedResponseWitness.lean": "dc4b947125d8ec6443a9e57ac601f863d1398ff5e9100adea260daf70c1730dd",
+    "UnifiedTheory/Clay/YangMills/SU2PeakVariance.lean": "db64099b514a4ccc50c304ad9e4bac2552b05ad843ff5a91047079e431c1dd65",
+    "UnifiedTheory/Clay/YangMills/SU2PlaquetteResponseContraction.lean": "95b317a0942dfa0404b70b5ce4b5f47b296efb7386e38ce77cbf74f97f188f56",
+    "UnifiedTheory/Clay/YangMills/SU2ProductPatch.lean": "b1cf5e11ce53cbfa01239e93804ec461a53ec4c92e0b6899efd01bf6a01f84af",
+    "UnifiedTheory/Clay/YangMills/SU2QuaternionCoordinates.lean": "6dc0e784d139c43a2dc79f45f3dc926f63c1091e55b7573360f04219c20f3ddf",
+    "UnifiedTheory/Clay/YangMills/SU2QuaternionEquivalence.lean": "9240532f5dd291d45d467436d94493fd4dcd736fd8eb6b9d63b3956a0b6fa274",
+    "UnifiedTheory/Clay/YangMills/SU2QuotientRemainder.lean": "bad362a7c09dcc3191e7bcf87db48531c158023fd5665f92c54183adc397d019",
+    "UnifiedTheory/Clay/YangMills/SU2RadialCovarianceLower.lean": "66a5733e4e0da5be15b48201d22ce8ba6ba2d2cf027312f7168560fd3f3214aa",
+    "UnifiedTheory/Clay/YangMills/SU2ResponseAlignment.lean": "233b927e367341e493f01a8fcc51ad17c36f8746d44250d5b386e1877a7ad99f",
+    "UnifiedTheory/Clay/YangMills/SU2RetainedCovariance.lean": "a6bcbb0d6a9f3ed2968183fc0f4b77999a8aff2f20d858330288ad23d057442d",
+    "UnifiedTheory/Clay/YangMills/SU2ScalarTilt.lean": "935107c1cce7912049ce12b5901af6af2473fbfed1b322195bb07529c34ad86b",
+    "UnifiedTheory/Clay/YangMills/SU2SemicircleSlice.lean": "e5fbb47ef5e0dc0dd7025589fa46adfaa9ec0bb2b5fc153acb8aaf57da9a194c",
+    "UnifiedTheory/Clay/YangMills/SU2SourceCoefficients.lean": "89fec84684fdc5c6bad0e5f3b1343907e391d6c917ef422d3e06c364e0e41cea",
+    "UnifiedTheory/Clay/YangMills/SU2SourceQuotient.lean": "3587b4523f72d31b842d17d0d08812fea90e2135cebb7d5b3249146bb22a06f0",
+    "UnifiedTheory/Clay/YangMills/SU2StarEnergy.lean": "228fe9dc21f6693edb9141e7c4e5fb3e505d3db404dd5bf8a030676309e047fa",
+    "UnifiedTheory/Clay/YangMills/SU2TiltMixtureVariance.lean": "caee4598df8b9269c64e0453f2834a65aa504221f65fa02ac04169eecff503c4",
+    "UnifiedTheory/Clay/YangMills/SU2TwoPeakVariance.lean": "bc045a16a55f42e1d61ab17d04a5ec1addfc7ce622b6bc94950bbe08506b4bbf",
+    "UnifiedTheory/Clay/YangMills/SU2TwoResponseWitness.lean": "0af817613320a832c3d8ba4ddf0ecd73fa9ec7ee9e085df6cf55384c92f68a7a",
+    "UnifiedTheory/Clay/YangMills/SU2WeightedRadial.lean": "2e24127f2598845fe22ab5c6fa1f1aed17f5894c4b7145c540fc6cfbc0f71f03",
+    "UnifiedTheory/Clay/YangMills/SU2WilsonAlignedRealization.lean": "37bc11de1f9c35585a16d1986b91cf8224b21d69918823b60bc1d59e0747a8b6",
+    "UnifiedTheory/Clay/YangMills/SU2WilsonBlockApproximation.lean": "2f932928e733e9579408f1a20bba910994344e0cb3842173d8ab8c672e2b2bea",
+    "UnifiedTheory/Clay/YangMills/SU2WilsonBlockEffectiveAction.lean": "e6c47695110fb486bfa9dab0939fd20fee4ab28174ef36db065fbb28af6115bf",
+    "UnifiedTheory/Clay/YangMills/SU2WilsonConditionalInfluence.lean": "fc7b4ba454a126f2e43fdfa362637af922a4dbfa1c23068ef7252ad1b8b0d364",
+    "UnifiedTheory/Clay/YangMills/SU2WilsonConditionalSource.lean": "b7671cbfd9a494a0fa9c6bb8034634c3391411100063dd218161cd77bd561529",
+    "UnifiedTheory/Clay/YangMills/SU2WilsonLocalEquipartition.lean": "0fd97aa11d0060fdff32d24289608a481490260f0f4e4d03bebf68bc176bf068",
+    "UnifiedTheory/Clay/YangMills/SU2WilsonLocalSecondMoment.lean": "efc7a9fb9687da0d5011f7972d23d18751d427f1e43702a9e3492f0965561219",
+    "UnifiedTheory/Clay/YangMills/SU2WilsonMarginalTransport.lean": "5be6e3a8f97a17e57070d4af458422a650f7b69a1c082cd1f88c1bfcd0800278",
+    "UnifiedTheory/Clay/YangMills/SU2WilsonSourceApproximation.lean": "65fb1e5aa829474f31d5094c06334de5b97bb893371e0127077a968d65288f89",
+    "UnifiedTheory/Clay/YangMills/SU2WilsonSourceTheorem.lean": "bc06cecaf9d96aafe53510ec96b4851db70339877f08fd22f2f25459cda77369",
+    "UnifiedTheory/Clay/YangMills/SchwartzConfigurationConjugation.lean": "8151a62ae22a8367a9eb758508c1ce47ab16ff3141e1578eb71a2c4a65161eb6",
+    "UnifiedTheory/Clay/YangMills/SchwartzConfigurationTensor.lean": "549d32550dc8a3148525d9fa6d35f5a31dfdf7710ea82e1da4f950c588b2aee5",
+    "UnifiedTheory/Clay/YangMills/SchwartzProductTensor.lean": "c8191d7a0509cb4580009b9adb9ddcc5cbc3b14ab921c11772ff832d4b15de9b",
+    "UnifiedTheory/Clay/YangMills/SchwartzTranslations.lean": "6be43f75e8381ddda16493e77ab1955badec26f72976c73c5adc6690934ada2e",
+    "UnifiedTheory/Clay/YangMills/SeminormWeakCompactness.lean": "051b310ef3efc97e91b0b3477f61745fb719b621d042d1f37de6e836edf70d6f",
+    "UnifiedTheory/Clay/YangMills/SingleCoordinateProduct.lean": "99b8fda221175215ae020fe8e360183b1f8f26aa2f778596f41f9237f1340928",
+    "UnifiedTheory/Clay/YangMills/SingleLinkWilsonOscillation.lean": "2241a1474f4947a2d64a993fd6f2d0947ba1772958bacacc37f5f3b42c8a4fc1",
+    "UnifiedTheory/Clay/YangMills/SqrtSourceRemainder.lean": "e20fe0116e5d643ff3b86d559179a893b7d021c5192f9ab6250845eb1a8e6481",
+    "UnifiedTheory/Clay/YangMills/SquaredDensityConvergence.lean": "bf5d0517017b9b515f20da33161fb8319d3aaa88eff0fb046c903a29405b5c11",
+    "UnifiedTheory/Clay/YangMills/TransferEnergySurvival.lean": "bd894ea8fdc49920b8cf1bb37e7fe32ad60447e3dca99be612f107dab65b3f9d",
+    "UnifiedTheory/Clay/YangMills/TransferPhysicalRatio.lean": "e637628460202145af2726546b5fd2f263d7598cd80eaaa8def467c0aebfb6cf",
+    "UnifiedTheory/Clay/YangMills/TransferSpectralScale.lean": "697dfb176414a41e52e80b2a94d8472dcdc33db11272c410496b6d4c3b06118c",
+    "UnifiedTheory/Clay/YangMills/UnitaryCharacterObservables.lean": "a11e97da75f4d19aa716dd21c64f96a39e4a6dbbc3318976b154dce76f8e454e",
+    "UnifiedTheory/Clay/YangMills/UnitaryCoordinateGrid.lean": "18184b3b852a3b278605f4fd0a40cc2c1f61fa8e03d30286350f0b9ee5a83e6c",
+    "UnifiedTheory/Clay/YangMills/UnitaryEntryEstimates.lean": "3d4e6603d73277fec4443cfe8dfda1df89d555cf5e3bc7e196f7cefad658a408",
+    "UnifiedTheory/Clay/YangMills/UnitaryHaarNeighborhood.lean": "24e736785a96858a1385a8578d1b76106147416f8a735920882b7c8a720bac0a",
+    "UnifiedTheory/Clay/YangMills/UnitaryHolonomyDefect.lean": "6c9ac2b843ae78df5a1b7208f1d17794eb7c4fe7dbdff4700ecb1b4837bcab53",
+    "UnifiedTheory/Clay/YangMills/VacuumPowerConvergence.lean": "a0aaf76925e60b2e22677420a9606bbfbc9e61a52a320b9ca040fa1def3f1d73",
+    "UnifiedTheory/Clay/YangMills/WilsonAverageDefect.lean": "311c012ba8b445fc54ea9471468eb8af82aff59a19fc2446ccbf55e3e917db23",
+    "UnifiedTheory/Clay/YangMills/WilsonAveragedResponse.lean": "75f237514205bb217545c32be0dc15ebd01294a7c42e20140d1df7a3214b23dc",
+    "UnifiedTheory/Clay/YangMills/WilsonBadStapleProbability.lean": "13cdf22c497057a385f7059e5029b677d6c107a1344ac9de7baf55fe4dee0d95",
+    "UnifiedTheory/Clay/YangMills/WilsonBlockIntegration.lean": "e9f6460bb02db89223049344de649c89789f62066fa51ff34a8f4f660df5e4b5",
+    "UnifiedTheory/Clay/YangMills/WilsonBlockMarginal.lean": "fdc2bdd4a3309a27e2320c7d9557bdc0c8a6e053b5b80837492136c326d93c68",
+    "UnifiedTheory/Clay/YangMills/WilsonBlockNoiseKernel.lean": "8c104bf9ca2e5fe27cd39c1b91cc0d22d19f6f9ffeb7cd49fdbbc447b60622b2",
+    "UnifiedTheory/Clay/YangMills/WilsonBlockWeightBudget.lean": "602b5a8d0a558c9e741567215e4053b085f60663040e8793ced81c5c85c33ab3",
+    "UnifiedTheory/Clay/YangMills/WilsonBoundaryResponse.lean": "38f8401310f4ff0c168befb0dc15a9da4aedc72ad6b9fa980ecffbe2454e4b0a",
+    "UnifiedTheory/Clay/YangMills/WilsonBoundaryTransfer.lean": "1dcff56446399d1c9eba7ea785d29d867eac788d8f1c6ae6dc710c82a15d5fce",
+    "UnifiedTheory/Clay/YangMills/WilsonCellCompactness.lean": "7670df8df2184ca5c5ed159975b21384ee8c6207f8c513111cb7f9eb51c3d0eb",
+    "UnifiedTheory/Clay/YangMills/WilsonCellHierarchy.lean": "1baa42862d556968834a03b86c378e28615d7a95a6353b70c52a749eb52ef035",
+    "UnifiedTheory/Clay/YangMills/WilsonCellWeightLower.lean": "2119a36277402757ee0592194a7a3db460a9ebd64b9021fedc7790257aa85a12",
+    "UnifiedTheory/Clay/YangMills/WilsonCoordinateInfluence.lean": "1df6ef50e0b2f6f9dcb66072e95adbb3e0c2d7013466686bb5bc171c0af21b39",
+    "UnifiedTheory/Clay/YangMills/WilsonCoordinateLaw.lean": "4043e2205d236826e127e96d8aedc6504724d53a662d39229c6048e586e509b0",
+    "UnifiedTheory/Clay/YangMills/WilsonCrossCovariance.lean": "c531524c7075ddcda6c6fc1941619cf6ad5bdf75cc95f0dffc489b510fc55beb",
+    "UnifiedTheory/Clay/YangMills/WilsonCrossingKernel.lean": "1b897ea8b8a80338cf9d4ec6c06f138cc55b78b18f3c527f2ad3f4ab9c4bcc64",
+    "UnifiedTheory/Clay/YangMills/WilsonCylinderGluing.lean": "8117bf72d9899e497593e8dbeca52249e16d53736dd144dd54259d83733a216a",
+    "UnifiedTheory/Clay/YangMills/WilsonCylinderSpectralBridge.lean": "052444122e4701535e3be844b10056315b0f4e8b4012d2dc30b4edee36410eb6",
+    "UnifiedTheory/Clay/YangMills/WilsonCylinderVacuum.lean": "7c8cc281f521cb11cbf28741cfe503ff08298ac6585b530d426959cd2f46b323",
+    "UnifiedTheory/Clay/YangMills/WilsonDissipationIteration.lean": "d0820e742105556e697d1bf06b91e104d1495e167625b3a2c829b02b3ad88ad7",
+    "UnifiedTheory/Clay/YangMills/WilsonEnergyDensity.lean": "60f6cd974665f46ba4bfb3f4309a87e250cb3c8145c9dee2501feb43503a1ab2",
+    "UnifiedTheory/Clay/YangMills/WilsonFactorTower.lean": "b6d42e5c653a6d8eecef55b2e2e14d668b19aa35ee1cb9a28f86e26a71003cc5",
+    "UnifiedTheory/Clay/YangMills/WilsonFiniteCylinder.lean": "b9fa43e6a7999818e89b4cfc32e181cc51563a93eff443336d9b51a1f4a55225",
+    "UnifiedTheory/Clay/YangMills/WilsonGaugeProbeObstruction.lean": "68f857a92f24d9ec93316dab38a1f1a4b391e9427f66716eb1c451cb5020f596",
+    "UnifiedTheory/Clay/YangMills/WilsonGramCompactness.lean": "739f0e7611133f754aee71ab06b130a82449352910c0befa14e96d332a80a1fa",
+    "UnifiedTheory/Clay/YangMills/WilsonGroundHeatBath.lean": "dbdd42607210c1d0b19c5332ba07567cbb45999633820c534cd1ff381542b796",
+    "UnifiedTheory/Clay/YangMills/WilsonGroundHeatBathVariance.lean": "06502629458e44489f7a83c9ed1fc3cb1cb79e710944236373944e9c7ac97648",
+    "UnifiedTheory/Clay/YangMills/WilsonGroundLocalComparison.lean": "e06c27d3443b20fbf6bc734cab1ba1da984fa3a285d70a4df41c70673c1ffbbc",
+    "UnifiedTheory/Clay/YangMills/WilsonGroundSlabEnergy.lean": "32231fbb01ef1873570dda26b68384bb75fda962959bcab9bc61af2b8f6ba365",
+    "UnifiedTheory/Clay/YangMills/WilsonGroundTranslation.lean": "c086eae5138a4924c56d2127a3604302103513a3275c960d0d0cbbdcd3e7e377",
+    "UnifiedTheory/Clay/YangMills/WilsonGroundVarianceBudget.lean": "afd2eee27a79559909c5dc945b92d5b61569f1435db526fa422c2c8efd87eadd",
+    "UnifiedTheory/Clay/YangMills/WilsonHaarLinkResponse.lean": "92001f420115945ad321f5cf41899bfb4461785aabb8ed27e2bd834d723b7515",
+    "UnifiedTheory/Clay/YangMills/WilsonHaarRefresh.lean": "5c9004ad28e21a1330efb60a91d8ca94acac732aae394221732e7005b3cf20db",
+    "UnifiedTheory/Clay/YangMills/WilsonIdentityNeighborhood.lean": "1087eeb71892e0100c0a98b2be49bccaf76ad97a1de79fe16991d57bbb2b06bd",
+    "UnifiedTheory/Clay/YangMills/WilsonIndependentBlocks.lean": "127a1319b250b98c1a8602c79df7942b8a9ad334927eecdd2837e9b1bf3e4416",
+    "UnifiedTheory/Clay/YangMills/WilsonIndependentVariance.lean": "8c4d4b6dad62f9f4979da98ca5e857640d3bbcc4402f37edc3654b1c5ba7785a",
+    "UnifiedTheory/Clay/YangMills/WilsonInducedSupport.lean": "2d9534d75b45befba0566ed18f48766f517e4946f90c455d4c8acec6c471776c",
+    "UnifiedTheory/Clay/YangMills/WilsonInfluenceGeometry.lean": "de33d26be9f049b117b7c156715bdbe4a3402486bbc70d8b015b7cc3be07e95e",
+    "UnifiedTheory/Clay/YangMills/WilsonInteriorVacuum.lean": "6cf5baadd3093b08bf3bd703af0583b67eddd85b7f83dea1d598e52996e60a27",
+    "UnifiedTheory/Clay/YangMills/WilsonJointCompactness.lean": "df3fae98279875139dcfd6ded3474f6d5fe96fd00f7bc40c4ff898acf5ed1db2",
+    "UnifiedTheory/Clay/YangMills/WilsonLatticeResponseWitness.lean": "6a772650036c340fc53d4f563395614e9a097fa67a9c44f492efee1a3638972b",
+    "UnifiedTheory/Clay/YangMills/WilsonLocalOscillation.lean": "92a1ff48b4f9fef0ea7f322a7d1952b757efa3b9430555af548d0a8323cf9bfc",
+    "UnifiedTheory/Clay/YangMills/WilsonMiddleBoundary.lean": "6bda3d92b3bb1d23f2fa51e4c7da8dc88a77edb2b6a0428708720f6249c320b5",
+    "UnifiedTheory/Clay/YangMills/WilsonMomentBounds.lean": "fd1dfa28d372e4cdf6b4b8563a18304238504429e0242ee885e3b1c8a01eaa8b",
+    "UnifiedTheory/Clay/YangMills/WilsonOpenSlab.lean": "c375c8307bc8c5dc5595fd990652861d638b3d2ddeadab02cd808d822ed8086d",
+    "UnifiedTheory/Clay/YangMills/WilsonOpenSlabVacuum.lean": "143fec2a2705c55ff48390582094b88890f4fabbeacf0437a7d9dc9b4b4acc20",
+    "UnifiedTheory/Clay/YangMills/WilsonOutgoingStarModel.lean": "25b3210f1f994bb3a1a8f8681906c27a79994a776a4e68cde5f46c1ad420f540",
+    "UnifiedTheory/Clay/YangMills/WilsonParallelColors.lean": "2b458ed77ce0438f25b6a409026395f2078790c674f6ed5f078c49f2c91fe1f8",
+    "UnifiedTheory/Clay/YangMills/WilsonParallelConditional.lean": "4a3703cccdc29d4a4e75347d185b1ab2598b2796b002fba8539eb13887f3f2bd",
+    "UnifiedTheory/Clay/YangMills/WilsonParallelContraction.lean": "0f1923a2fbfbc281f189552450e433a60a982b18bbf8f6fa139d738dc752871e",
+    "UnifiedTheory/Clay/YangMills/WilsonParallelKernel.lean": "b0534da027345a84b7460f2627b56533e3d91031eb7fec78204b24d3c10df4c6",
+    "UnifiedTheory/Clay/YangMills/WilsonParallelPoincare.lean": "b556191c52571b01afc20f8419dc187c3845771f943b722748384d38da0281a4",
+    "UnifiedTheory/Clay/YangMills/WilsonPhysicalCellWeights.lean": "e5d9ac77c77540f6dabcbdc4617cbcd2342cdc960caec1ac2c92ddd760dc3391",
+    "UnifiedTheory/Clay/YangMills/WilsonPhysicalResponse.lean": "b6ac542a391308dad067ef292a4dc7bdd02c2984ed166d30a5e95bbe48192668",
+    "UnifiedTheory/Clay/YangMills/WilsonPhysicalStencilLocality.lean": "1ada9af44ccd38754199674142319bf9a985be540e73f70ba207d819a9ab43f5",
+    "UnifiedTheory/Clay/YangMills/WilsonPhysicalVariance.lean": "ae876606f3a3a647e37eb770acffc2222c9b35b23f22dceacd4178ab9f631f32",
+    "UnifiedTheory/Clay/YangMills/WilsonPlaquetteResponseSupport.lean": "7501ec6538a8484d13759ed23da6d2d8596048bbc35e8b13ae7ab316ab8b304a",
+    "UnifiedTheory/Clay/YangMills/WilsonPlaquetteTransport.lean": "d7e6496d04150e5d74fff77de5369334406472927d916572e7d9d6d430f93884",
+    "UnifiedTheory/Clay/YangMills/WilsonPolynomialResponseContraction.lean": "7b15d6696a3b7042678697a5f90beb57bcde7b4783182d976805244d534b22c9",
+    "UnifiedTheory/Clay/YangMills/WilsonPositiveGroundState.lean": "dd069abdbafbaa3f10fac430d4dca7027adafe784d9556832d0a593d363e5cc2",
+    "UnifiedTheory/Clay/YangMills/WilsonReflectedJointLimit.lean": "3ed2deac08af788e336799d076fd61d7c1340b79bd4e09be5060ba3e2c338c05",
+    "UnifiedTheory/Clay/YangMills/WilsonReflectedTensor.lean": "d46ff58c0642bcb8b49753b13881b0ab431fe2680c2c6d0daf365cccb99b2a4b",
+    "UnifiedTheory/Clay/YangMills/WilsonReflectionForm.lean": "06c2561860381d7614909ecfa289928c518092cf72f50e5bd7a076ef7a467823",
+    "UnifiedTheory/Clay/YangMills/WilsonResponseL2.lean": "0c86111b8783255f4613877dfc4afa5537854c8793661f0a5ce85b3dea1b7756",
+    "UnifiedTheory/Clay/YangMills/WilsonRetainedBlockContraction.lean": "e12db21bab0a9ebde1bd05b92eb76554e339e9a7df57e70d7dee38d499cfdfd4",
+    "UnifiedTheory/Clay/YangMills/WilsonRetainedLawComparison.lean": "a48ec018aa46e31150215a7a8bbae5de93447ce7204434e93ce2fdbfac3d5f72",
+    "UnifiedTheory/Clay/YangMills/WilsonRetainedSmallRotation.lean": "efafe83a07481d61e07c5162d82923bb72a2099cf7a64e1ac274d08b7c7f20d4",
+    "UnifiedTheory/Clay/YangMills/WilsonRowGeometry.lean": "3f876aea65173b92899bc2e772dca57c2bfa205933de57b01b76f666801e26c3",
+    "UnifiedTheory/Clay/YangMills/WilsonSecondResponseContraction.lean": "34db4cdee712210e5adced0a7e932bb3d69b5c4a2d94905e8fd1b6a9c4678b42",
+    "UnifiedTheory/Clay/YangMills/WilsonSeparatedSources.lean": "2cbab121e1ee1510c945bf27212ff73bc00597483434566ba9121849870dcaf8",
+    "UnifiedTheory/Clay/YangMills/WilsonSingleLinkStaples.lean": "7c97d5dd34323509672e87dec76be0879abb02b18d70d6de4dec4efe3f48c6bb",
+    "UnifiedTheory/Clay/YangMills/WilsonSingletonResponseBridge.lean": "f88abd648e74ed0300c9834f629905ef1c7518f798e070bbdf91e45047ded66a",
+    "UnifiedTheory/Clay/YangMills/WilsonSixLinkResponse.lean": "a87f32051e5f7cf65a268790b1a4b56e732dfe808d2d790ecea972b88dbbac45",
+    "UnifiedTheory/Clay/YangMills/WilsonSlabBounds.lean": "491573b3675042a128ea874cb25c7bdf81abba2e35f6e2bd0aef423c945e364c",
+    "UnifiedTheory/Clay/YangMills/WilsonSlabContinuousRatio.lean": "d04f6bfa33a0767799bd372eb8d38e888eb620c8a47bfcc7b2902a7623185d77",
+    "UnifiedTheory/Clay/YangMills/WilsonSlabContraction.lean": "8455e0e7d93811961f65d71c001e24ce7fc04ea79a0d462d3702ef25e664555a",
+    "UnifiedTheory/Clay/YangMills/WilsonSlabGauge.lean": "4f1565fa3c9e8ee0b784532b0df285f5d6b76d4f94bd86aa16f40ff83a57c3b7",
+    "UnifiedTheory/Clay/YangMills/WilsonSlabLocalComparison.lean": "373eb47f6d5aa146f8061aec9d65113dcaecf1619d0bfab4cf7709466a7a3c22",
+    "UnifiedTheory/Clay/YangMills/WilsonSlabOperator.lean": "0cf0353190044ca9a927ef8f98e3818871387b0034be7e07c672b27a9647c536",
+    "UnifiedTheory/Clay/YangMills/WilsonSlabPositiveOperator.lean": "8590ce6d8b54220fbedc51c5d5eb547ebad8e5ecc17b8a8437af89864084408d",
+    "UnifiedTheory/Clay/YangMills/WilsonSlabPositivity.lean": "ee5f0dc05e9b8a5c3b43a13d68eab857b5aa8959098641d0274134d446697ee2",
+    "UnifiedTheory/Clay/YangMills/WilsonSlabSpectralRatio.lean": "a76611ca06ac4950b7eff114d2d9448f777fb8de72b79b10c41995efc31a67a3",
+    "UnifiedTheory/Clay/YangMills/WilsonSlabTransitionComparison.lean": "cbc3aba828b36c233728adeeee79ce7836e65ba020457fe8aebf930d6361907d",
+    "UnifiedTheory/Clay/YangMills/WilsonSmearedJointLimit.lean": "ca55eb24f624cac8baf83b579ce5e7d99995fe2ebfe4f08f1fda8383d3edff3d",
+    "UnifiedTheory/Clay/YangMills/WilsonSmearedObservable.lean": "9f8607fc578848e8d053c6abd40afb2a0106d09881fb57e9b23776b95638bfb9",
+    "UnifiedTheory/Clay/YangMills/WilsonSplitMeasure.lean": "f6b7bb15cc61f0db2924fd6dec464e09f607dee74b1a8fd3f51d67ad3ce3a269",
+    "UnifiedTheory/Clay/YangMills/WilsonSpokeContinuity.lean": "e4307e78d08ba41b596da8e77a70c0d558fdffefab98ebc279112fa5d1ca1e64",
+    "UnifiedTheory/Clay/YangMills/WilsonSpokeFiber.lean": "b5a9d774fc30e0e5a61e0038b920544f7e1a945bebabf9e94833ac3467fcabf8",
+    "UnifiedTheory/Clay/YangMills/WilsonSpokeVariance.lean": "eab6fa54d4f49b4230930a3837f1b2e1245732addb8e389912667cd3b8aa890b",
+    "UnifiedTheory/Clay/YangMills/WilsonStapleSpokes.lean": "5683c647db437c402e88039d97a871468ee68f9f91dcb7d9a81a4d03abc6272f",
+    "UnifiedTheory/Clay/YangMills/WilsonStarBoundaryTransport.lean": "41f489f69e3af8028066bfa71d12c189ec961b94a98e04bb7514c8fcccec2082",
+    "UnifiedTheory/Clay/YangMills/WilsonStarConditionalBridge.lean": "19048fc2d399f51f5fc6bb1abbf0d6b44793987e0f25bcfe031db08d5a1d5c6d",
+    "UnifiedTheory/Clay/YangMills/WilsonStarContraction.lean": "0177ed77142416340aad6e537ac2763b3d9d3fb4bca03e21b2eb3bebbf8b890d",
+    "UnifiedTheory/Clay/YangMills/WilsonStarFiber.lean": "263c8732b75d94a6b5155a245ae9b2ebe0239714aebcfb74ff301122d6ed60d5",
+    "UnifiedTheory/Clay/YangMills/WilsonStarNestedBridge.lean": "5c3351c6dac42c40f1bdb241c74b317a5b911ea316a26614286da06cee96c919",
+    "UnifiedTheory/Clay/YangMills/WilsonStarResponse.lean": "dd892a06d10344081bf31279ba5d6d67d8024d6e93ebf4aed3e641f3145a459f",
+    "UnifiedTheory/Clay/YangMills/WilsonStarResponseContinuity.lean": "63bb6fbd259e099d2247eb5e29538db0592d8b93a836d39cd27997fb5f8947be",
+    "UnifiedTheory/Clay/YangMills/WilsonStarVariance.lean": "fe7d5dcb6a39e06522cd35e8d688e0790072b970d828c86c0966d1e04a205f22",
+    "UnifiedTheory/Clay/YangMills/WilsonStarWitnessCost.lean": "585228f43f65e60d5e875429767c710dc60438a16ef6d02a3d24ee0907fc040d",
+    "UnifiedTheory/Clay/YangMills/WilsonStationaryEntropy.lean": "5c729769eaaf747a85b3cae267b1b93f0375b9510118d5c4bf99f53a781855e4",
+    "UnifiedTheory/Clay/YangMills/WilsonSymmetricLinkChange.lean": "050f94a1478cde6b0b6d456b343d1da2679b5027d61f46f7d10d979ee47badae",
+    "UnifiedTheory/Clay/YangMills/WilsonTemporalGauge.lean": "06d9b65ca944ad4fa5842247f94fe27a976c3dc3b3e5d3dda5a35deddf64375e",
+    "UnifiedTheory/Clay/YangMills/WilsonTemporalInfluence.lean": "700c5f0b1453ca919bfe7830d7bef333ab51444b08e0cade6174d01ed061c948",
+    "UnifiedTheory/Clay/YangMills/WilsonTensorProduct.lean": "569f8e6cc9022875ddcf161aaa1ea2559063174b167e27ec46574e5d9ae99933",
+    "UnifiedTheory/Clay/YangMills/WilsonTimeSlab.lean": "f5211509974fc069308292096fbcf0300d49e3808c32e79dae9fad762c234a42",
+    "UnifiedTheory/Clay/YangMills/WilsonUniformVariance.lean": "a1016ab943de7105ee2869d3704b1da44164eebcc1cb0a87c5b6536a6650e931",
+    "UnifiedTheory/Clay/YangMills/WilsonVacuumConvergence.lean": "b5b795ac1564b0eb0e1571fa9bf41e70e66a247e0b6ca09da07c86ae6c3d6fd5",
+    "UnifiedTheory/Clay/YangMills/WilsonVarianceResponse.lean": "d9ca33764976ed659855dcfc65f15ee130162c94910c6a15484b96720e1df40b",
+    "UnifiedTheory/Clay/YangMills/WilsonWeakCouplingDefect.lean": "258b3c06e4f585c303b840493d79e96c7ab02dc9c03313887f6d63718cc9abe0",
+    "UnifiedTheory/Clay/YangMills/WilsonWitnessMarginalCost.lean": "5cd4f26277b3ada9fa247e9a09d3f917862685d54806971bd7710142d1e4d840",
+    "lake-manifest.json": "4201230dd8432c335849b1cd31666f52732dde8d1d2eeb4f2456ff0fceb3a627",
+    "lakefile.toml": "005d6050df28a17285d4d1c5f3acd6d5c2a0879946468b77172335501abf03aa",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "scripts/verify_external_yang_mills.py": "4b6e775c43e8a8502c6a0534cf5ceab2bca331850b06216250fdd1cdb757cbad",
+    "scripts/verify_yang_mills_retained_contraction.py": "91195f1f7eabf0db3270f14c72ca0660c6d79cf2db751ec46a728611796d0c40"
+  },
+  "commands": [
+    {
+      "label": "version",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "lake",
+        "build",
+        "UnifiedTheory.Clay.YangMills.GibbsResponseContraction",
+        "UnifiedTheory.Clay.YangMills.WilsonRetainedBlockContraction",
+        "UnifiedTheory.Clay.YangMills.SU2PlaquetteResponseContraction",
+        "UnifiedTheory.Clay.YangMills.WilsonSecondResponseContraction",
+        "UnifiedTheory.Clay.YangMills.WilsonSingletonResponseBridge",
+        "UnifiedTheory.Clay.YangMills.ResponseLossIteration",
+        "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation",
+        "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation",
+        "UnifiedTheory.Clay.YangMills.SU2ResponseAlignment",
+        "UnifiedTheory.Clay.YangMills.SU2MeanTaylor",
+        "UnifiedTheory.Clay.YangMills.QuaternionPairedRotation",
+        "UnifiedTheory.Clay.YangMills.QuaternionResponseWitness",
+        "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness",
+        "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes",
+        "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness",
+        "UnifiedTheory.Clay.YangMills.WilsonWitnessMarginalCost",
+        "UnifiedTheory.Clay.YangMills.SU2HaarChordBall",
+        "UnifiedTheory.Clay.YangMills.GibbsPeakPatch",
+        "UnifiedTheory.Clay.YangMills.WilsonSpokeContinuity",
+        "UnifiedTheory.Clay.YangMills.SU2ProductPatch",
+        "UnifiedTheory.Clay.YangMills.WilsonSpokeFiber",
+        "UnifiedTheory.Clay.YangMills.SU2PeakVariance",
+        "UnifiedTheory.Clay.YangMills.WilsonSpokeVariance",
+        "UnifiedTheory.Clay.YangMills.QuaternionTwoRotation",
+        "UnifiedTheory.Clay.YangMills.QuaternionTwoResponseWitness",
+        "UnifiedTheory.Clay.YangMills.SU2TwoResponseWitness",
+        "UnifiedTheory.Clay.YangMills.SU2TiltMixtureVariance",
+        "UnifiedTheory.Clay.YangMills.SU2CoupledMeanTaylor",
+        "UnifiedTheory.Clay.YangMills.SU2MovingProbeObstruction",
+        "UnifiedTheory.Clay.YangMills.SU2CoupledResponseWitness",
+        "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary",
+        "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel",
+        "UnifiedTheory.Clay.YangMills.WilsonStarBoundaryTransport",
+        "UnifiedTheory.Clay.YangMills.WilsonStarResponse",
+        "UnifiedTheory.Clay.YangMills.WilsonStarConditionalBridge",
+        "UnifiedTheory.Clay.YangMills.WilsonStarWitnessCost",
+        "UnifiedTheory.Clay.YangMills.WilsonStarResponseContinuity",
+        "UnifiedTheory.Clay.YangMills.SU2TwoPeakVariance",
+        "UnifiedTheory.Clay.YangMills.WilsonStarFiber",
+        "UnifiedTheory.Clay.YangMills.WilsonStarVariance",
+        "UnifiedTheory.Clay.YangMills.WilsonStarContraction",
+        "UnifiedTheory.Clay.YangMills.FiniteBlockFlattening",
+        "UnifiedTheory.Clay.YangMills.WilsonStarNestedBridge",
+        "UnifiedTheory.Clay.YangMills.WilsonSixLinkResponse",
+        "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction",
+        "UnifiedTheory.Clay.YangMills.WilsonPolynomialResponseContraction"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "axioms",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "/Users/thomasdifiore/unifiedtheory/tmp/ym-retained-contraction-runs/20261112T182616.745462Z/Audit.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lean_version": "Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)",
+  "axiom_endpoints": [
+    {
+      "name": "UnifiedTheory.Clay.YangMills.GibbsResponseContraction.total_variance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.GibbsResponseContraction.fiber_center_comparison",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.GibbsResponseContraction.variance_le_removed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.GibbsResponseContraction.retained_variance_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.GibbsResponseContraction.contraction_factor_range",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedBlockContraction.blockAction_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedBlockContraction.blockAction_oscillation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedBlockContraction.block_coordinates_preserving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedBlockContraction.block_marginal_eq_map",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedBlockContraction.block_source_variance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedBlockContraction.retained_variance_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedBlockContraction.supported_response_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedBlockContraction.su2_retained_variance_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedBlockContraction.fixed_block_factor_tendsto_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PlaquetteResponseContraction.basis_staple_norm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PlaquetteResponseContraction.fiber_variance_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PlaquetteResponseContraction.removed_variance_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PlaquetteResponseContraction.plaquette_variance_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PlaquetteResponseContraction.retained_plaquette_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PlaquetteResponseContraction.contraction_factor_range",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSecondResponseContraction.first_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSecondResponseContraction.first_supported",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSecondResponseContraction.secondLaw_eq_map",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSecondResponseContraction.second_variance_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSecondResponseContraction.second_variance_eighteen",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSecondResponseContraction.first_variance_le_original",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSecondResponseContraction.two_step_variance_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSingletonResponseBridge.singleton_integral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSingletonResponseBridge.singleton_assemble",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSingletonResponseBridge.first_singleton_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSingletonResponseBridge.first_singleton_variance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSingletonResponseBridge.covariance_self_eq_variance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSingletonResponseBridge.first_singleton_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSingletonResponseBridge.two_step_compounded_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.ResponseLossIteration.envelope_succ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.ResponseLossIteration.envelope_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.ResponseLossIteration.envelope_lower_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.ResponseLossIteration.loss_sum_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.ResponseLossIteration.envelope_positive_floor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.ResponseLossIteration.envelope_not_tendsto_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.ResponseLossIteration.strict_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.ResponseLossIteration.exponential_cost_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.ResponseLossIteration.wilson_cost_envelope_not_vanishing",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation.action_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation.splitAction_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation.integratedWeight_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation.evolvedAction_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation.linkAction_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation.linkDensity_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation.rotation_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation.linkDensity_small_rotation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation.linkLaw_integral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation.rotated_integral_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation.rotation_energy_le_variance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonRetainedSmallRotation.small_rotation_energy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.radial_mean_monotone",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.path_coordinates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.path_norm_square",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.path_norm_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.path_inner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.sine_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.projection_deficit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.mean_six_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.response_at_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.response_even",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.response_deriv_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.response_hasDerivAt_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.aligned_response_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.coupling_scale_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2NonlinearResponseRotation.balanced_target_flat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ResponseAlignment.slope_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ResponseAlignment.radial_increment_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ResponseAlignment.mean_alignment_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ResponseAlignment.response_alignment_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ResponseAlignment.basis_source_constant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ResponseAlignment.conditional_plaquette_alignment",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ResponseAlignment.alignment_energy_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ResponseAlignment.conditional_energy_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ResponseAlignment.conditional_minimum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ResponseAlignment.minimum_forces_alignment",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MeanTaylor.probe_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MeanTaylor.mean_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MeanTaylor.mean_difference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MeanTaylor.covariance_difference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MeanTaylor.mean_taylor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MeanTaylor.gradient_inner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MeanTaylor.gradient_norm_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MeanTaylor.gradient_taylor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionPairedRotation.common_tangent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionPairedRotation.projection_square",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionPairedRotation.projection_orthogonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionPairedRotation.unit_gradient_tangent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionPairedRotation.three_projections_pair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionPairedRotation.gradient_dichotomy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionPairedRotation.move_norm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionPairedRotation.move_distance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionPairedRotation.deficit_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionPairedRotation.paired_displacement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionPairedRotation.paired_distance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionResponseWitness.linear_detection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionResponseWitness.single_direction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionResponseWitness.paired_direction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionResponseWitness.exists_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.constants_positive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.scale_coupling_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.scale_conditions",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.amplitude_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.amplitude_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.response_taylor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.response_gradient_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.mean_response_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.unit_realization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.unit_response_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.selectable_ne_target",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.selectable_injective",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.six_staple_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.response_lipschitz",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.patch_radius_positive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.patch_radius_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PairedResponseWitness.centered_patch",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.transverse_ne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.transverse_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.forward_change_forward",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.backward_change_forward",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.backward_change_backward",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.forward_change_backward",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.active_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.passive_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.stapleSum_active",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.stapleSum_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.change_other",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.change_central",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.chord_mul_right",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.chord_mul_left",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.replacement_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.change_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStapleSpokes.change_action_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.target_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.target_staple",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.response_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.lattice_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.step_local",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.short_path_local",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.step_action_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.short_path_action_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.response_eq_conditional",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.exteriorConfig_exteriorOf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.conditional_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.incident_target",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonLatticeResponseWitness.conditional_witness_incident",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonWitnessMarginalCost.spokeSet_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonWitnessMarginalCost.central_not_spokeSet",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonWitnessMarginalCost.step_outside_spokeSet",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonWitnessMarginalCost.short_path_outside_spokeSet",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonWitnessMarginalCost.singleton_spokes_retained",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonWitnessMarginalCost.step_evolved_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonWitnessMarginalCost.short_path_evolved_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonWitnessMarginalCost.evolved_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonWitnessMarginalCost.weight_ratio",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonWitnessMarginalCost.singleton_weight_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonWitnessMarginalCost.conditional_weight_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2HaarChordBall.representation_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2HaarChordBall.chord_square",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2HaarChordBall.nearIdentity_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2HaarChordBall.ball_measurable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2HaarChordBall.identity_ball_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2HaarChordBall.ball_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2HaarChordBall.box_measurable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2HaarChordBall.box_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.GibbsPeakPatch.peak_partition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.GibbsPeakPatch.patch_numerator",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.GibbsPeakPatch.centered_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.GibbsPeakPatch.variance_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeContinuity.replacement_adjusted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeContinuity.replace_eq_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeContinuity.adjusted_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeContinuity.response_replace_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeContinuity.response_coordinate_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ProductPatch.global_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ProductPatch.continuous_of_coordinate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ProductPatch.box_measurable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ProductPatch.box_mass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2ProductPatch.box_variation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeFiber.block_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeFiber.retained_full",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeFiber.fiberAction_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeFiber.fullConfig_inside",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeFiber.fullConfig_coordinate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeFiber.fiberAction_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeFiber.fiberAction_coordinate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeFiber.fiberResponse_coordinate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeFiber.fiberResponse_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeFiber.fullConfig_reconstruct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeFiber.fiber_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PeakVariance.gridFloor_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PeakVariance.far_endpoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PeakVariance.centered_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2PeakVariance.variance_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeVariance.signalConstant_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeVariance.polynomialConstant_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeVariance.varianceFloor_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeVariance.amplitude_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeVariance.amplitude_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeVariance.gridSize_properties",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeVariance.gridFloor_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeVariance.fiber_centered_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeVariance.fiber_variance_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeVariance.singleton_response_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSpokeVariance.singleton_first_variance_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionTwoRotation.common_tangent_three",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionTwoRotation.sum_or_difference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionTwoRotation.gradient_trichotomy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionTwoRotation.rotate_orthogonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionTwoRotation.null_pair_rotation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionTwoResponseWitness.single_linear_direction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionTwoResponseWitness.single_absolute",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.QuaternionTwoResponseWitness.exists_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TwoResponseWitness.amplitude_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TwoResponseWitness.amplitude_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TwoResponseWitness.amplitude_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TwoResponseWitness.mean_response_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TwoResponseWitness.unit_response_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TwoResponseWitness.six_staple_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TiltMixtureVariance.action_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TiltMixtureVariance.probe_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TiltMixtureVariance.fiber_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TiltMixtureVariance.tilt_variance_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TiltMixtureVariance.tilt_centered_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TiltMixtureVariance.centered_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TiltMixtureVariance.variance_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TiltMixtureVariance.mean_direction_hasDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TiltMixtureVariance.mean_direction_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledMeanTaylor.law_probability",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledMeanTaylor.mean_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledMeanTaylor.expectation_difference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledMeanTaylor.mean_difference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledMeanTaylor.covariance_difference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledMeanTaylor.mean_direction_hasDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledMeanTaylor.mean_taylor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledMeanTaylor.gradient_inner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledMeanTaylor.gradient_taylor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledMeanTaylor.gradient_norm_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MovingProbeObstruction.action_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MovingProbeObstruction.bond_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MovingProbeObstruction.coupled_action_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MovingProbeObstruction.fiber_law",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MovingProbeObstruction.fiber_mean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MovingProbeObstruction.mean_constant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MovingProbeObstruction.mean_direction_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MovingProbeObstruction.bond_centered_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MovingProbeObstruction.bond_variance_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MovingProbeObstruction.no_variance_sensitivity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2MovingProbeObstruction.coupling_separation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledResponseWitness.response_taylor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledResponseWitness.response_gradient_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledResponseWitness.mean_response_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2CoupledResponseWitness.unit_response_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.level_backward",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.level_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.two_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.backward_ne_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.double_backward_ne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.double_backward_ne_backward",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.backward_injective",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.plane_same_transverse",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.central_only",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.middle_star_excludes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.forward_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.backward_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.stapleSum_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonMiddleBoundary.replacement_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.outgoing_selected",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.outgoing_other",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.full_central",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.full_neighbor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.full_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.neighbors_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.full_eq_replace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.backward_full",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.stapleSum_split",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.action_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.field_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.neighborField_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.outerAction_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.outerAction_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonOutgoingStarModel.target_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarBoundaryTransport.replacement_outgoing",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarBoundaryTransport.outgoing_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarBoundaryTransport.neighbors_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarBoundaryTransport.neighborField_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarBoundaryTransport.field_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarBoundaryTransport.neighbors_same_on_middle_star",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarBoundaryTransport.action_increment_neighbors",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarBoundaryTransport.outerAction_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponse.jointAction_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponse.response_eq_model",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponse.model_law_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponse.modelResponse_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponse.response_change",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponse.response_two_changes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponse.two_link_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarConditionalBridge.mem_outgoingLinks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarConditionalBridge.outgoingLinks_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarConditionalBridge.insideEquiv_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarConditionalBridge.jointEquiv_preserving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarConditionalBridge.assemble_joint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarConditionalBridge.retainedSource_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarWitnessCost.change_other",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarWitnessCost.change_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarWitnessCost.middle_survives",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarWitnessCost.controlling_planes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarWitnessCost.change_evolved_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarWitnessCost.two_changes_evolved_cost",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarWitnessCost.two_changes_outside",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarWitnessCost.retained_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponseContinuity.replacement_adjusted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponseContinuity.adjusted_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponseContinuity.model_lipschitz",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponseContinuity.response_replace_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponseContinuity.response_coordinate_chord",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarResponseContinuity.response_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TwoPeakVariance.gridFloor_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TwoPeakVariance.far_endpoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TwoPeakVariance.centered_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.SU2TwoPeakVariance.variance_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.controllerSet_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.controllers_retained",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.block_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.retained_full",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.fiberAction_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.fullConfig_inside",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.fullConfig_coordinate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.fiberAction_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.fiberAction_coordinate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.fiberResponse_coordinate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.fiberResponse_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.fullConfig_reconstruct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.fiber_witness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarFiber.retained_response_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarVariance.signalConstant_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarVariance.polynomialConstant_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarVariance.varianceFloor_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarVariance.amplitude_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarVariance.amplitude_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarVariance.gridSize_properties",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarVariance.gridFloor_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarVariance.fiber_centered_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarVariance.fiber_variance_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarVariance.retained_variance_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarContraction.action_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarContraction.input_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarContraction.nextLaw_eq_map",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarContraction.removed_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarContraction.additive_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarContraction.retained_variance_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarContraction.fractional_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarContraction.factor_range",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarContraction.source_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.FiniteBlockFlattening.insideEquiv_left",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.FiniteBlockFlattening.insideEquiv_right",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.FiniteBlockFlattening.insideEquiv_preserving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.FiniteBlockFlattening.assemble_flatten",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.FiniteBlockFlattening.outside_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.FiniteBlockFlattening.response_flatten",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarNestedBridge.spokeSet_forward",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarNestedBridge.central_subset",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarNestedBridge.block_eq_remaining",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarNestedBridge.block_response_flatten",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarNestedBridge.nested_response_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarNestedBridge.nested_variance_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarNestedBridge.star_two_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonStarNestedBridge.three_step_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSixLinkResponse.outgoing_subset",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSixLinkResponse.block_eq_remaining",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSixLinkResponse.next_response_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSixLinkResponse.next_variance_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSixLinkResponse.backward_controller_integrated",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSixLinkResponse.no_retained_backward_controller",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSixLinkResponse.forward_leg_integrated",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSixLinkResponse.completedBlock_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonSixLinkResponse.three_step_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.probe_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.probe_centerFlip",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.mixed_moment_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.probe_mean_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.covariance_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.source_gaugeInvariant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.no_bare_probe_coercivity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.retained_test_pairing",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.retainedProbe_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.retained_probe_mean_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.retained_covariance_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.star_variance_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonGaugeProbeObstruction.star_no_bare_probe_frame",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonPolynomialResponseContraction.action_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonPolynomialResponseContraction.input_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonPolynomialResponseContraction.nextLaw_eq_map",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonPolynomialResponseContraction.removed_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonPolynomialResponseContraction.additive_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonPolynomialResponseContraction.first_variance_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonPolynomialResponseContraction.fractional_contraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonPolynomialResponseContraction.factor_range",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UnifiedTheory.Clay.YangMills.WilsonPolynomialResponseContraction.two_step_polynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "endpoint_count": 403,
+  "evidence_sha256": {
+    "tmp/ym-retained-contraction-runs/20261112T182616.745462Z/Audit.lean": "e5fd67658dc708f667c0f64afd14e2098f40bac3db66d77158bdd3d40d005530",
+    "tmp/ym-retained-contraction-runs/20261112T182616.745462Z/axioms.log": "108da1095adaf646dacde6935e151acd6b069b166f2aa71b6e2575d8fcbbc993",
+    "tmp/ym-retained-contraction-runs/20261112T182616.745462Z/build.log": "2d29ccd53e0a6a5d69a1e4ca2b5011549946099a565a3f1638634e52a3ac3235",
+    "tmp/ym-retained-contraction-runs/20261112T182616.745462Z/version.log": "f5bb5cdae1d4c482f4c81e730e632aa8c72c0c4c33c646a6846acb5d81862a81"
+  },
+  "finished_at": "2026-11-12T18:30:17.215914+00:00"
+}

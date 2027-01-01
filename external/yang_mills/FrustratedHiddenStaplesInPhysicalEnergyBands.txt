@@ -1,0 +1,181 @@
+Frustrated hidden-link staples in the physical transfer norm
+18 November 2026
+
+This tests the conditional obstruction in PairedWilsonObserversAndUnobservedShapeTree.txt
+against the actual Hamiltonian. An exterior on which the retained
+observers are completely blind can be forced. The near-cancellation
+of the hidden external staples used to force it has a regulator-uniform
+cost in every unit vector in a bounded physical energy band. The cost
+also controls its occurrence anywhere along a slab of fixed physical
+duration. The endpoint data can be arbitrary in the operator estimate.
+
+1. An exponential-moment bound for marked transfer kernels
+
+Let K be the original positive physical Wilson transfer, lambda its
+Perron eigenvalue, a its physical tick, and H=-log(K/lambda)/a.
+Use fixed physical spatial period, N=P/a and the aligned rectangular
+torus schedules of RectangularWilsonCoversAndPerronSources.txt, sec. 1.
+A two-tick segment has one interior spatial slice. Fix M spatial links
+there; at each specify between one and six incident action faces.
+Include each specified occurrence and let S be the sum of the prices
+1-Re(U_p) over this list. Faces may extend to either side in time.
+A face is listed at most four times if sites here index distinct links.
+
+Write B_g for the original two-step kernel weighted by a scalar path
+function g, with the usual temporal-link integration and spatial
+half-weights. For absolute constants alpha>0,C<infinity (depending on
+fixed cell width), on all sufficiently fine meshes,
+
+          ||B_exp(alpha beta S)||_op <= lambda^2 exp(C M).          (1)
+
+This is an operator-norm estimate and does not require a bound on the
+conditional probability of the mark for each pair of fixed endpoints.
+To prove it first take T=hN, divisible by 4, and q=T/2. The kernel is
+nonnegative pointwise, although positive semidefiniteness is not needed.
+Expanding Tr[(B*B)^(q/2)] integrates alternating time-reversed and
+forward copies of the two-step mark on ONE original time circle. Each
+copy chooses the marked spatial slice in the middle of its block.
+Consequently the marked faces have bounded multiplicity across all
+blocks (in this placement their time interiors are distinct).
+The spatial half-weights at block joins reproduce the original action.
+This works on the full slice space with the physical gauge projection
+or on the invariant Hilbert space, since the marks are gauge invariant.
+
+For clarity, split the distinct faces on the entire torus by their six
+orientations and four base coordinates modulo a fixed cell width b>=4.
+For each class translate the cell grid so the marked faces are strictly
+interior to distinct b-cells. Applying the exponential-moment inequality
+of the rectangular note to these cells and using Holder over the fixed
+6 b^4 classes gives
+
+       E_T exp(alpha beta times the sum of all listed prices)
+                                      <= exp(C q M).                (2)
+
+The uniform rectangular pressure estimate is needed here since h is
+unbounded. Choose alpha small enough to absorb both the fixed number
+of classes and the bounded face multiplicity. There are at most 6qM
+occurrences. Equation (2) bounds ||B||_q^q/Z_T. Along arbitrarily
+long covers at the SAME fixed spatial regulator, ||B||_q -> ||B||_op
+and Z_T^(1/q) -> lambda^2. This proves (1) uniformly in the regulator.
+These limits are taken only to bound an operator at that regulator;
+no interchange of continuum and infinite-period limits is used.
+
+For a path mark with |g|<=1 supported on S>=u, use pointwise kernel
+domination and pair against |f|,|h| on the two ends. Moduli of
+gauge-invariant functions are gauge invariant. Thus
+
+               ||B_g||_op/lambda^2 <= exp(CM-alpha beta u).        (3)
+
+2. Cost of a frustrated hidden field
+
+Use the same orientation for all staples around a hidden spatial link s,
+so each selected incident plaquette has scalar part <s,C_p> for its
+opposite unit staple C_p in the link frame. For t selected plaquettes,
+write h=sum_p C_p, without the factor beta. Pointwise in the hidden
+link, the selected prices sum to
+
+                    t-<s,h> >= t-|h|.                             (4)
+
+Take t=4 on the interior of the observed chain and t=5 at either
+endpoint, excluding the plaquettes used for the paired observations.
+In the forced example all these external fields vanish, although the
+observers' own external fields have magnitude five. For a robust
+version, let at least a fixed fraction rho of M sites have
+|h|<=(1-delta)t with fixed delta>0. Without choosing a subset in
+advance, (4) gives S>=4 delta rho M across the specified pattern.
+(1)-(3) then bound the marked norm divided by lambda^2 by
+
+                        exp(-c_(delta,rho) beta M)                 (5)
+
+for large beta. This includes the complete forced pattern and open
+neighborhoods of it without making a fixed-boundary mixing assumption.
+It also gives a price for a single frustrated site. The same argument
+applies to a cycle with four nonobserved staples per hidden link.
+
+3. Propagation through a slab and comparison to its true heat
+
+Let a slab consist of L>=2 lattice ticks. If a marked event is tested
+at any of its interior slices, each instance of the event in (5) has
+an unmarked majorizing kernel K^j B_bad K^(L-2-j) with j>=0. The
+union bound is a POINTWISE bound for the nonnegative path kernels.
+It therefore bounds the norm for arbitrary signed or complex marks
+of modulus <=1 supported on that union as well. For at most Q specified
+spatial placements and orientations per slice, its operator norm is
+at most (L-1) Q lambda^L exp(-c beta M). Overlaps are permitted.
+For every unit vector v in the actual physical energy band [0,E],
+spectral calculus gives <v,K^L v> >= lambda^L exp(-aLE). Dividing,
+
+  |<v,B_union,g v>|/<v,K^L v>
+                <= (L-1) Q exp(aLE-c beta M).                      (6)
+
+This holds for every such mark g simultaneously, even if it depends
+on both slab endpoints. Thus it bounds the total variation restricted
+to the event in the possibly signed normalized path law of v. For
+fixed physical slab duration aL, Q bounded by a polynomial in N,
+and beta comparable to log N, any M->infinity makes (6) smaller
+than every power of 1/N. No vacuum dominance inside the excited band
+is assumed. (6) does not apply to an exponentially growing family of
+placements at the stated polynomial cost.
+
+There is also a finite-period, positive-time consequence for a source
+outside the two-step mark. In the Schatten interpolation proof of
+SamePeriodShortBufferAndSingleLayerColorReduction.txt, secs. 1 and 4,
+the only input about B is ||B||_(T/2)/Z_T^(2/T). The proof of (2)
+and pointwise domination through the even trace power bound that input
+by exp(-c beta M) for any |g|<=1 on this event. Take T=N divisible by
+four, a centered scalar spatial plaquette F=beta(E_p-E_T E_p), and
+place the mark in the middle of its even two-point separation d, with
+d/T tending to a fixed positive value <=1/2. Section 4 then gives
+
+       |E_T[F(0)g F(d)]|/E_T[F(0)F(d)]
+                                <= (1+o(1)) exp(-c beta M).        (7)
+
+This bound also applies to path events involving temporal plaquettes.
+At matched period a single sufficiently frustrated hidden site at the
+chosen location thus has vanishing relative weight in this channel.
+For a thin fixed-physical rectangle the one-step price from
+PhysicalWilsonWordHeatLowerBoundOnTheMatchedCircle.txt gives instead
+a factor at most exp(C(1+N/sqrt(beta))) in (7); e.g. a fixed fraction
+of frustrated sites in a straight segment M=ceil(N/beta) is still
+excluded with exponentially small relative error in that channel.
+
+4. A retained estimate of a hidden link in the actual heat norm
+
+For a single hidden link, h is determined by the retained non-chain
+staples. Put u=h/|h| where h is nonzero. The null set h=0 may use one
+of the selected unit staples for a gauge-covariant fallback. With
+S=t-<s,h>, the following deterministic estimate holds everywhere:
+
+                         |s-u|^2 <= 4 S/t.                         (8)
+
+Indeed put x=<s,u>, r=|h|/t. For x>=0, 1-x<=1-rx. For x<0,
+2(1-x)<=4<=4(1-rx). This also covers h=0. The estimate for a
+single selected pattern, M=1 in (1), and x<=exp(x) for x>=0 give
+
+                ||B_(|s-u|^2)||_op/lambda^2 <= C/beta.            (9)
+
+In fact ||B_(1_{|s-u|>z})||_op/lambda^2 <= C exp(-c beta z^2)
+for every z>=0. The same two estimates in the normalized Schatten
+T/2 norm follow directly before taking the long-cover limit. Thus the
+signed central-segment law in (7), with total variation used inside
+the expectation, assigns a mean-square error <=C/beta to this
+retained estimator. To check total variation, multiply the nonnegative
+squared error by any segment test of modulus <=1 before applying
+the Schatten bound. For low-energy v on a slab of length L, inserting
+one such estimate instead gives error <=C exp(aLE)/beta relative
+to <v,K^L v>. This uses the same energy normalization as (6).
+
+In particular, when a fixed retained return path C^* closes this
+link and f is a Lipschitz class function, f(u C^*) estimates
+f(s C^*) with mean-square cost <=C Lip(f)^2/beta in these norms.
+The estimator uses the opposite staples in the actual exterior.
+The observers in the blind forced chain have aligned staples on
+their own links; its small resultants on the hidden links are what
+invalidate this estimator on that conditional exterior.
+
+For a centered scalar plaquette scaled by beta, the Lipschitz
+constant grows with beta. Equation (9) does not give recovery of
+that scaled excitation or contraction of its heat signal. The
+retained estimator can itself depend on slowly evolving fields.
+The estimate still permits states with energy approaching zero.
+This is an analytical Wilson-transfer result.

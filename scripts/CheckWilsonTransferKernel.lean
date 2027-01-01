@@ -1,0 +1,35 @@
+import UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel
+
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.SlabWeight.meas3
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.slabKernel_meas
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.slabKernel_bdd
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.slabKernel_symm
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.slabKernel_inv
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.slabKernel_symKernel
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.integral_slabKernel_diag
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.abs_mul_le_sq
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.double_weight
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.slabKernel_double
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.comp_inv
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.tr_minus
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.slab_sector_double
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.timePlaquette_reverse
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.timePlaquette_twist
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.stepWeight_reverse
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.stepWeight_twist
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.stepWeight_slab
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.measurePreserving_linkTwist
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.measurePreserving_inv_temporal
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.gauge_sector_double
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.holonomy_cons
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.inv_central
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.signedLink_central
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.holonomy_central
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.signedLink_twist
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.holonomy_twist
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.plaquetteWeight_twist
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.measurable_signedLink
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.measurable_holonomy
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.measurable_plaquetteWeight
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.plaquetteWeight_bdd
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonTransferKernel.wilson_sector_double

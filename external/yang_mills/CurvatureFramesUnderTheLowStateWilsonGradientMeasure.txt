@@ -1,0 +1,564 @@
+Curvature frames under the low-state gradient measure for original Wilson links
+19 November 2026
+
+1. Statement and the physical scale
+
+Use the finite four-dimensional periodic SU(2) Wilson measure mu_b with
+action b sum_p(1-Re U_p) and its positive round-link diffusion generator L.
+All constants below are independent of the torus sides. Let u be a smooth
+scalar in its spectral band (0,2] with E=<u,Lu> positive. Put the actual
+gradient probability on pairs (configuration, link) by
+
+ nu_u(dU,e) = |grad_e u(U)|^2 mu_b(dU)/E.
+
+The estimates also hold for a one-form satisfying the mixed derivative
+budget in (3). A nonempty band is not assumed in asserting the estimates.
+For each e choose a ball of lattice radius R centered at its midpoint.
+Take torus sides >4R+4. Mark M comparable to R^4 links f distinct from e
+in the ball so that no face contains two marks. Assign each a plaquette
+p_f containing it and a path transporting its based holonomy to one common
+root in the ball. All such paths must avoid all marked links. There is no
+length restriction in the estimates. These are deterministic choices of
+indices. For example take positive axis-1 marks at sites in a subcube on
+a grid of spacing four, and their 12 plaquettes. Each removed link has a
+three-edge bypass avoiding all marks, so a connecting tree in the ball
+can use only unmarked links. Discard boundary rows and a mark equal to e.
+For uniform notation one can take the same M for every e by thinning.
+Let Q_f denote the marked holonomy transported to the common root and put
+
+ B_e(U) = sum_f Im(Q_f) Im(Q_f)^T.
+
+It is a real 3 by 3 matrix in the color space of the root; its spectrum
+is exactly gauge invariant. There exist absolute c,C,c'>0 such that,
+for all sufficiently large b and R,
+
+ nu_u{lambda_min(B_e)<c M/b} <= C/M + C b exp(-c' M).              (1)
+
+In particular on the complement, simultaneously for all color vectors v,
+including field-dependent choices,
+
+ sum_f |(Ad Q_f-I)v|^2 >= 8c (M/b) |v|^2.                         (2)
+
+Use Rodrigues' identity for a unit quaternion and the fact that the sum
+of the two smallest eigenvalues of B_e is at least 2c M/b. The result
+uses the thermal curvature scale 1/sqrt(b) and counts independent link
+coordinates only after conditioning on the exterior. It permits arbitrary
+transport dependencies among the retained exterior links and uses the
+original measure in both the numerator and denominator.
+
+The same argument excludes the near-flat fields of section 4 of
+BallWindowWilsonCoercivityAndTheCurvatureShearDirection.txt at a stronger
+rate. If the price on every mark is <=K/b^2, with K fixed, the nu_u
+probability is at most C_K/(M b)+C exp(-c'M), as proved in section 4.
+
+2. A one-link slab estimate at the thermal scale
+
+The marked-spin law conditional on all unmarked links is a product of
+one-link laws dnu_i=rho_i dq_i on the round unit quaternions with
+rho_i proportional to exp(h_i.q_i), |h_i|<=6b. No two marked links
+occur in a common action plaquette. Conditional on the same exterior,
+each Q_i is a left-right translate of q_i or q_i^{-1} by fixed unit
+quaternions. It is an orthogonal isometry of the ambient four-space.
+
+For any unit A in R^4, delta<=1/4 and Haar h in H^1(S^3),
+
+ int_{|A.q|<=delta} |h|^2 dq
+    <= C delta ||h||_2 (||grad h||_2+||h||_2).
+
+For a proof use the variable t=A.q and the unit two-sphere coordinates
+on its levels. On |t|<=1/2 the density is uniformly comparable to dt
+times area, and the normal derivative is bounded by C|grad h|. On this
+fixed interval the supremum of |h|^2 is controlled by its average plus
+twice the integral of |h h'|, by the fundamental theorem of calculus.
+Integrate in the sphere variables and use Cauchy-Schwarz.
+
+For the actual tilted spin apply this to h=sqrt(rho_i)g. Integration by
+parts (LowStateStapleSmallBall.txt, eq. (4)) gives
+
+ ||grad h||^2_{Haar} <= Dir_i(g)+9b||g||^2_{nu_i}.
+
+Thus with P_i=1_[0,b](L_i) and delta=kappa/sqrt(b) at b>=1, the single
+spin operator norm squared ||1_{|n.Im Q_i|<=delta} P_i||^2 <= C kappa,
+uniformly in the unit direction n and the entire exterior. The constant
+also works at twice the width after enlargement. Choose kappa>0 small
+enough that this upper bound p, at the enlarged width, is below 2^-16.
+This statement permits all functions in that spectral band.
+
+3. From conditional products to the actual low-state gradient
+
+If lambda_min(B_e)<kappa^2 M/(2b), some unit n has at least M/2 of
+its readings |n.Im Q_i|<=kappa/sqrt(b). A fixed net of S^2 of mesh
+kappa/sqrt(b) has at most C b/kappa^2 points. Since |Im Q_i|<=1,
+one net direction has at least the same count at twice the width.
+
+On the conditional product, let P_S denote the projection high (>b) on
+the marks in S and low on all other marks. The patterns are orthogonal
+and exhaustive. Let B be the event just described by the net. For each
+|S|<M/4, each net direction, and each choice A of at least M/2 marked
+successes, the product of its cap indicators restricted to P_S has
+squared operator norm <=p^{M/4}. At least M/4 separate low factors
+supply this estimate. Taking exactly ceiling(M/2) successes suffices.
+Using the union bound for indicator expectations, then Cauchy-Schwarz
+on the sum of at most 2^M orthogonal input components, yields
+
+ ||1_B sum_{|S|<M/4} P_S||^2 <= C b 4^M p^{M/4} <= C b exp(-c'M).
+
+On the other patterns the conditional generator sum_i L_i is at least
+Mb/4 by the joint spectral theorem. For each row g_e=|grad_e u| this
+bounds the squared norm of the high portion by 4 Dir_marks(g_e)/(Mb).
+Using ||x+y||^2<=2||x||^2+2||y||^2 and integrating over exteriors, we
+can sum in e even though their marked sets and exterior laws differ.
+Kato's inequality and the true unweighted mixed derivative estimate give
+
+ sum_e sum_{i marked for e} E_mu |grad_i g_e|^2
+ <= sum_{e,i!=e} E_mu ||nabla_i grad_e u||^2 <= 15 b E.          (3)
+
+The last bound is GradientForceControl.txt, eq. (6), applied to du.
+The weighted Hodge Laplacian commutes with d; equivalently
+Q_1(du)=||Lu||^2<=2E by the scalar spectral condition.
+Each ordered pair is used at most once. This proves (1). Choosing a
+common frame, or sampling a gradient-weighted exterior as if it were a
+product, would not justify (3); the integration here is under mu_b.
+
+4. A stronger bound for uniformly ultra-flat balls
+
+For a marked plaquette price <=K/b^2 its link must lie in an exterior-
+determined chord cap of squared radius 2K/b^2. The one-link weighted
+Hardy inequality (LowStateStapleSmallBall.txt, eq. (5)) gives the bound
+
+ ||1_cap 1_[0,T](L_i)||^2 <= (2K/b^2)(4T+36b+7/4).
+
+Choose T=c_K b^2 with c_K>0 sufficiently small and b sufficiently large
+that the right side is p<1/16. For the event where all M caps hold,
+on patterns with fewer than M/2 high coordinates the squared restriction
+norm is <=p^{M/2}. After summing low patterns the bound is (2 sqrt(p))^M.
+On the high portion the generator is >=MT/2. With (3) this proves
+
+ nu_u{all M marked prices <= K/b^2} <= C_K/(Mb)+C exp(-c' M).     (4)
+
+At fixed positive physical aR and b comparable to log(1/a), M is of
+order R^4. Even a rowwise curvature penalty of order b on the bad event
+in (1) costs o(b/R^2) in the gradient average. Equation (4) is stronger
+for the uniformly ultra-flat backgrounds known to give negative pointwise
+curvature. This refers to a penalty bounded by b times the row energy
+on the specified event. Localization to adjacent differently flagged
+rows in a mixed term requires flagging both endpoints or an additional
+comparison; the estimate does not independently bound arbitrary cross
+terms by the energy of only one flagged row.
+
+What the estimate controls is the rotation of a single adjoint vector
+by the marked holonomies. A gauge singlet can depend on contractions of
+several such vectors; common color rotations preserve those contractions.
+No estimate here bounds its conditional variance or the physical late-time
+heat loss. In particular (1)-(4) do not imply an interacting pin gap,
+a uniform physical transfer gap, or constructive continuum existence.
+
+5. Two adjoint factors with one privately resampled side
+
+The slab argument also works in a neutral two-adjoint channel. For
+each mark i let S_i be any SO(3) rotation measurable in the retained
+exterior for that row, for instance the adjoint of a second holonomy
+avoiding every mark. Write R_i=Ad Q_i. Except on an event of nu_u
+weight at most C/M + C b^4 exp(-c'M), simultaneously for ALL real
+3 by 3 matrices Z,
+
+ sum_i ||R_i Z S_i^T-Z||_F^2 >= c (M/b) ||Z||_F^2.               (5)
+
+The constants are uniform in the prescribed rules for S_i. The event
+can depend on those rules. The same statement holds if the two endpoint
+color spaces use different retained frames, with the obvious coordinate
+interpretation. In particular Z=I/sqrt(3) in one common frame represents
+the normalized diagonal-adjoint singlet. Its loss per pair measures
+the squared Frobenius distance between R_i and S_i, divided by three.
+
+Here is a proof that preserves this quantifier order. First fix the
+exterior and a deterministic Z of unit Frobenius norm. On mark i
+choose k maximizing |x| for x=Z S_i^T e_k. Thus |x|>=1/sqrt(3).
+Put y=Z e_k. If ||R_i Z S_i^T-Z||_F<=delta then |R_i x-y|<=delta.
+For delta small this requires y nonzero and implies
+|R_i v-w|<=2sqrt(3)delta for v=x/|x|, w=y/|y|. For any unit imaginary
+v,w, |Ad(q)v-w|=|qv-wq|. The real linear map q -> qv-wq on quaternions
+has singular values 2,2,0,0. Indeed choose unit r with w=rvr^-1 and
+left-translate by r^-1; in coordinates v=i the commutator with i
+doubles the norm of the two perpendicular imaginary components.
+Therefore this event lies in a single S^3 belt of width C delta with
+an exterior-determined normal. The one-link spectral estimate of
+section 2 applies, with p<2^-16 by taking delta=kappa/sqrt(b) for
+a sufficiently small fixed kappa (also for width 2 delta).
+
+Every map Z -> R_i Z S_i^T-Z has norm at most two in Frobenius norm.
+An S^8 net of mesh delta/2 has at most C delta^-8 = C_kappa b^4
+points. Failure of (5) for a unit Z with c sufficiently small forces
+at least M/2 losses <=delta for that Z, hence <=2 delta for a single
+net point. The low/high product decomposition from section 3 proves
+the stated exceptional weight, with the net factor only on its
+exponentially small term. Since (5) holds for all Z on the good
+event, the common Z can itself depend on the whole configuration.
+
+There is a deterministic consequence for varying matrices Z_i. Put
+Zbar=(sum_i Z_i)/M and V=sum_i ||Z_i-Zbar||_F^2. On the same good event,
+
+ sqrt(sum_i ||R_i Z_i S_i^T-Z_i||_F^2) + 2 sqrt(V)
+                    >= sqrt(c M/b) ||Zbar||_F.                    (6)
+
+Apply the triangle inequality in the sum over marks to (5) on Zbar.
+This identifies precisely the price of allowing spatially changing
+polarizations. For example each R_i and S_i has a fixed unit axis.
+The outer product of their respective fixed axes can be used for Z_i
+and gives identically zero loss at every i. It places no bound on V.
+Also if the second holonomy reads the same mark as the first, choosing
+S_i=R_i and Z=I makes the left side of (5) vanish identically.
+An actual late physical scalar has not been shown to carry a common
+component on two legs with the required private links or to have its
+dispersion V paid by its physical Dirichlet form. This identification,
+including its uniformity in the cutoff and spatial volume, is necessary
+to use (5)-(6) for a physical mass estimate.
+
+6. A physical transfer bound on an actual two-time singlet observable
+
+Fix a finite spatial regulator and use the stationary path of the original
+Wilson transfer P=exp(-aH) with stationary law pi. Here P is the normalized
+Perron Markov operator, not the four-dimensional diffusion; it is symmetric
+on L^2(pi). Use spatial marks in a ball on slice 0, so M is now comparable
+to R^3. The full stationary Wilson path satisfies the original one-link
+conditional law; this follows either from its two transfer factors at the
+cut, augmenting the temporal links by their original conditional law, or
+from the finite-period Wilson specification and the stationary limit.
+The lack of cofacial pairs makes the conditional product exact.
+
+Use the frame event of section 1 or the two-adjoint event of section 5.
+Each Q_i uses its designated spatial mark at time 0 and otherwise only
+retained links. All paths and S_i may use present and future retained
+links; they must still be measurable outside every marked link. In
+particular the second member of a pair may be a genuine copy of the
+plaquette at time t>=1. For a gauge-invariant two-time reading at a common
+root, transport the second member back along a retained path (including
+temporal parallel transport), entirely at nonnegative times. Link
+weights, plaquette actions, and temporal gauge integrations stay original.
+
+Let B denote the bad event (failure of (2) via the frame test or failure
+of (5)). Conditional on the full exterior of the marks, its *ordinary*
+probability is at most C b^4 exp(-c'M); for the frame test the prefactor
+is C b. To see this apply the tilted one-link slab estimate to g=1 and
+use product independence directly. For each fixed net point, at least
+M/2 small losses have probability <=2^M p^{M/2} when p is the one-link
+bound. The net is taken before sampling any private links. This bound
+is uniform in the exterior, including every link on slice -1.
+
+Let g be an actual stationary cut observable in the physical spectral band
+[0,E_0], including gauge-singlet observables. Set h=P^-1 g by bounded
+spectral calculus on this band. Reversibility, the Markov property at the
+cut and conditional Jensen give
+
+ E_path[1_B |g(X_0)|^2]
+   <= E_path[1_B |h(X_{-1})|^2]
+   <= C b^4 exp(-c'M+2a E_0) ||g||_pi^2.                        (7)
+
+Indeed the conditional mean of h(X_{-1}) given X_0 and the nonnegative
+future is (Ph)(X_0)=g(X_0). Sampling the outgoing temporal links given the
+spatial path uses a separate kernel on each time interval, depending
+only on its two endpoint slices. Retaining auxiliary outgoing temporal
+links thus preserves this conditional mean. The event B is measurable
+in that future including the present. In the second inequality h(X_{-1})
+is exterior-measurable. This proves (7) with no factor for all spatial
+sites and no use of a physical spectral gap. For a late preparation
+g=exp(-sH/2)F with s>=2a, one can take h=exp(-(s-2a)H/2)F instead:
+the right side is then C b^4 exp(-c'M) G(s-2a), where G(s)=||g||^2.
+For fixed a and a nonzero preparation the ratio G(s-2a)/G(s) is
+nonincreasing with s by Laplace log convexity. In a joint cutoff limit
+one must account for this ratio, or use the prescribed band in (7).
+
+As an explicit gauge-invariant consequence, let S_i be the future
+adjoint holonomies transported back as above. Take the singlet Z=I/sqrt(3).
+For any g in the stated band, (5),(7) give the positive physical
+two-time estimate
+
+ (1/M) E_path [ |g(X_0)|^2 sum_i ||Ad Q_i - S_i||_F^2/3 ]
+   >= (c/b) [1-C b^4 exp(-c'M+2a E_0)] ||g||_pi^2.              (8)
+
+For each pair the integrand divided by three is 8/3 times the squared
+imaginary part of its relative unit quaternion. All normalizations are
+for the four-dimensional homogeneous SU(2) Wilson action. The bound
+holds at every integer separation t>=1 satisfying the private-link
+condition. It holds in particular for g=1. The observable in (8)
+therefore measures local two-time holonomy variation even in the
+vacuum. The desired heat decrement involves the scalar difference
+g(X_t)-g(X_0) itself. No inequality controlling that decrement from
+below by (8) on centered states has been established.
+
+7. Relative exclusion under the actual physical heat decrement
+
+One can change the weighting in (7) to the signed endpoint difference
+squared. This is important when the difference is arbitrarily small.
+Let t>=1 be an integer. Let B be any event measurable on the slab
+[0,t] (outgoing temporal links only up to t-1) with conditional
+probability <=p given the exterior of the selected private links
+on slice 0. Both endpoint copies X_{-1} and X_{t+1} are exterior.
+For every g in the physical energy band [0,E_0] one has
+
+ E_path[1_B |g(X_0)-g(X_t)|^2]
+   <= p exp(2a E_0)(1+2/t) E_path |g(X_0)-g(X_t)|^2.             (9)
+
+Use the same h=P^-1 g as in (7). The conditional mean given the
+entire slab of h(X_{-1})-h(X_{t+1}) is g(X_0)-g(X_t), by the cut
+Markov property forward and backward. Jensen inside the marked
+event and its uniform exterior probability therefore bound the left
+side by p E|h(X_{-1})-h(X_{t+1})|^2. By reversibility this is
+
+ 2p int exp(2aE) (1-exp(-(t+2)aE)) dmu_g(E).
+
+The function (1-exp(-x))/x decreases for x>0, so the last integral
+is at most exp(2a E_0)(1+2/t) times the original integral for t
+before multiplying by 2p. At E=0 both integrands vanish. No additive
+error proportional to ||g||^2 remains. The result also works for
+a genuine late preparation g=exp(-sH/2)F, s>=2a: before the band
+comparison the bound is exactly p times the unrestricted heat
+decrement of exp(-(s-2a)H/2)F at t+2 steps (as an upper bound).
+In the heat convention G(s)=<F,exp(-sH)F>, the two decrements before
+and after moving endpoints are 2[G(s)-G(s+at)] and
+2[G(s-2a)-G(s+at)] respectively.
+
+In particular the bad two-adjoint slab from section 6 loses at most
+a relative epsilon=C b^4 exp(-c'M+2aE_0)(1+2/t) of the true physical
+scalar Dirichlet form. When the heat loss is positive, its normalization
+defines a path probability by weighting with |g(X_0)-g(X_t)|^2. Under
+this probability the singlet mismatch in (8) has mean at least
+(c/b)(1-epsilon). This remains valid along a hypothetical gapless
+sequence whose unnormalized heat loss tends to zero. On a fixed-length
+physical slab and ball, M comparable to R^3 grows independently of how
+small that heat loss is. The estimate controls the *fraction* of the
+loss; it leaves its size relative to the connected heat unbounded from
+below. The stationary proof does not exchange the continuum and
+large-period limits.
+
+The finite-band restriction in the relative estimate can be replaced by
+a calibration at fixed physical preparation times. For 0<h<=h_0, write
+D_s(h)=G(s)-G(s+h). Suppose G(s_0/2)<=A and D_{s_0}(h_0)>=d>0 for fixed
+positive s_0,h_0 and all cutoffs with the same source normalization.
+This permits spectral support down to zero. For s>=s_0 and sufficiently
+small a, log convexity of D_s(h) gives
+
+ D_{s-2a}(h)/D_s(h) <= D_{s_0-2a}(h)/D_{s_0}(h) <= 1+C a.         (10)
+
+In fact D_s(h) has spectral measure (1-exp(-hE))dmu_F(E). Its ratio
+after moving back 2a decreases in s. Concavity in h gives a denominator
+at s_0 of at least h d/h_0. The numerator increment at s_0 is at most
+2ah int E^2 exp(-(s_0-2a)E)dmu_F(E) <= C ah A/s_0^2 using 2a<=s_0/4.
+This proves (10) uniformly even as h shrinks. Comparing h+2a with h
+under the spectral integral yields a loss fraction <=p(1+2/t)(1+C a)
+for all such preparations, since h=at. Any nonnegative weighting over
+these late preparation times retains the same fraction. The calibration
+is an explicit hypothesis for this version.
+
+If B is measurable in a guard record Y, a nonnegative conditional
+innovation J(Y) satisfying J(Y)<=E[|g(X_0)-g(X_t)|^2/2 | Y] obeys
+E[1_B J(Y)] <= E[1_B |g(X_0)-g(X_t)|^2/2]. This accounts for a bad
+event in an actual guard innovation only when that measurability and
+the stated conditional operator bound hold. Adding a mark to a guard
+record can change its conditional correlation; (9) alone does not
+justify doing so.
+
+8. What an exterior guard may learn about the marked plaquettes
+
+There is also a relative estimate directly for a conditional innovation,
+even if the guard reveals some of the marked links. Start with any
+retained exterior, and allow the guard to request at most floor(M/4)
+marked spins, one at a time. Its choice of index and decision to stop
+must use only its exterior, past replies, and independent randomness.
+The partner rotations S_i still obey the retained-exterior hypothesis
+of section 5. For the guard record Y so obtained,
+
+ Pr(B | Y) <= C b^4 exp(-c'M)   almost surely.                    (11)
+
+To see this, first include the full exterior and the independent random
+seed in the conditioning. Given the revealed indices and their answers,
+the remainder has its original conditional product law: each choice of
+the next query is determined by the previous answers. This follows by
+induction on the number of queries, or by conditioning separately on
+each finite transcript of indices and integrating over its observed
+values. For a fixed net point, the event of at least M/2 small losses
+still forces at least M/4 successes among the unqueried spins. With
+the one-link ordinary bound p_0<2^-16, a union bound costs at most
+2^M p_0^(M/4). The direction or matrix net costs at most C b^4.
+Taking conditional expectations down to Y proves (11). This proof
+also covers no queries and deterministic fixed subsets.
+
+Consequently every nonnegative integrable J(Y), including a guard's
+already established weighted conditional variance and squared conditional
+mean difference, satisfies
+
+ E[1_B J(Y)] <= C b^4 exp(-c'M) E[J(Y)].                          (12)
+
+The estimate is relative to the actual innovation even if it is tiny.
+The condition is on the full record used to compute J: a cap that
+inspects unrevealed marks or an auxiliary estimate that already reads
+their joint fluctuations cannot be counted as an exterior observation.
+Section 7 instead bounds the unconditioned physical loss directly.
+Neither (9) nor (12) supplies a lower bound on the good-event innovation.
+
+For marks placed strictly inside a t>=2 slab, keeping both endpoint cuts
+in the exterior, there is an immediate version requiring no stationary
+limit or energy band. Conditional on the exterior, the original product
+bound persists even on a finite periodic time circle. Multiply by any
+nonnegative exterior-measurable weight W and integrate:
+E[1_B W]<=p E[W]. This includes the full squared endpoint difference
+and exterior-prepared squared amplitudes. It makes no lower comparison
+with a signed, cancellation-prone integral. Section 7 handles marks
+placed on the endpoint that the physical observable itself reads.
+
+Section 5 of BallWindowWilsonCoercivityAndTheCurvatureShearDirection.txt
+constructs configurations passing the two-time bound for every common
+matrix Z while the full pointwise Wilson Gamma_2 is negative for an
+actual invariant scalar test. Thus even after the exceptional events
+are discarded, the averaged singlet-energy step remains necessary
+for this method.
+
+9. The scalar plaquette price also varies on the good slabs
+
+A version uses only fundamental Wilson traces, avoiding any temporal
+transport in the two-time observable. On the same private spatial
+marks let X_i=1-Re U_{p_i}(0); fix arbitrary exterior targets Y_i
+in [0,2], for example the original prices at time t. Uniformly over
+these exterior rules, outside an event of ordinary conditional
+probability <=C b exp(-c M),
+
+ inf_{z in R} (1/M) sum_i | b(X_i-Y_i) - z |^2 >= c_0 >0.          (13)
+
+The infimum permits a common shift depending on all the marks. With
+Y_i=0 this excludes coherent, equal-price patches at *any* price,
+including a typical-size price proportional to 1/b. With the future
+prices, (13) lower-bounds the sample variance of the two-time singlet
+increments on the original Wilson path. In particular it tests the
+retained 12 planes of the conditional counterexamples.
+
+For a proof parametrize the marked holonomy by class angle alpha:
+dq proportional to sin^2(alpha) d alpha d omega on the unit sphere.
+For g=sqrt(rho) in this coordinate (after the face isometry) the
+transformed radial function v=sin(alpha)g vanishes at both endpoints.
+Integration by parts gives int |v'|^2=int sin^2(alpha)(|g'|^2+|g|^2)
+on each radial ray. The one-dimensional supremum bound and
+Cauchy-Schwarz in omega give Pr(alpha in I)<=C |I| sqrt(1+b)
+for any union I of angular intervals, using the tilt identity in
+section 2. For any y the set |1-cos(alpha)-y|<=delta/b has angular
+length <=C sqrt(delta/b); this follows from monotonicity of cos on
+[0,pi] and its quadratic behavior at both endpoints. Thus for fixed
+small delta the individual probability is <=C sqrt(delta), uniformly
+in y. If the empirical variance is <delta^2/2 then at least M/2
+readings lie within delta of a single shift; that shift may be taken
+in [-2b,2b] since the mean lies there. A mesh of fixed width delta
+costs O(b/delta) shifts and doubles the window. Product independence
+and the binomial union from section 6 prove (13) for a sufficiently
+small fixed delta. The estimate can be made simultaneously for each
+of finitely many plaquette orientations via a union bound, without
+independence between the different sets of tests.
+
+Applying (9) or (10) to its exceptional event gives the same scalar
+price-dispersion bound outside a small *relative fraction of actual
+heat loss*. Even with (13), a signed spatial average of the increments
+can cancel. Equation (13) supplies no inequality in the other direction
+for a general late scalar preparation.
+
+10. Signed sums with coefficients determined off the private links
+
+One can address cancellation for specified signed combinations under the
+actual Wilson law. Let a_i be any real coefficients measurable off ALL
+the private links, with sum_i a_i^2=1. Let z also be determined by this
+exterior. It can include the corresponding signed sum on the future cut.
+There are absolute A,q>0 such that
+
+ Pr( |sum_i a_i b X_i-z| >= A | exterior ) >= q.                  (14)
+
+There is no sign, volume or maximal-coefficient constraint. In particular
+the conditional variance of sum_i a_i b X_i is >=q A^2. A direct variance
+proof also follows by adding the individual conditional variances. The
+probability formulation in (14) allows transfer to low physical states
+and to heat-loss weighting.
+
+To prove (14), freeze the exterior and sample an independent copy of
+all X_i on this product fiber. Set D_i=b(X_i-X_i'). For sufficiently
+small fixed delta>0 the single-spin angle estimate in section 9 gives
+Pr(|D_i|>=delta)>=3/4 by conditioning on X_i'. Hence with probability
+at least 1/2, sum_i a_i^2 1_{|D_i|>=delta}>=1/2: use that this quantity
+is at most one and its mean is at least 3/4. Each difference is symmetric;
+given their absolute values they may be written using independent fair
+signs, with zero values harmless. The conditional second moment of
+S=sum_i a_i D_i is V=sum_i a_i^2 |D_i|^2; its fourth moment is
+3V^2-2 sum_i a_i^4 |D_i|^4<=3V^2. On the preceding event V>=delta^2/2.
+Applying Paley-Zygmund to S^2 at V/2 gives conditional probability
+at least 1/12 that |S|>=delta/2. Thus its unconditional probability
+is at least 1/24. The triangle inequality for the two copies gives
+(14) with A=delta/4 and q=1/48.
+
+For example let F(X)=sum_i a_i b(1-Re U_{p_i}(X)) with fixed signed
+coefficients as above and translate the same plaquette pattern to
+slice t>=1. The exterior target z=F(X_t) in (14) is admissible.
+In the ordinary stationary path, the *actual scalar energy* of this
+bare Wilson observable satisfies for every t>=1
+
+ <F,(I-P^t)F>_pi = (1/2) E|F(X_0)-F(X_t)|^2 >= q A^2/2.          (15)
+
+Subtracting its vacuum mean preserves the assertion. This is an
+absolute energy for the displayed normalization. A large source norm
+or a mixture of fast and slow spectral components is compatible with
+(15). For this fixed-coefficient example the event is measurable on the observed
+time slab. The same signed probability bound persists in a low physical
+state with good probability >=1-(1-q)exp(2a E_0) by (7). For weight
+proportional to an actual nonzero scalar heat loss, (9) gives good
+probability >=1-(1-q)exp(2a E_0)(1+2/t), which is positive for all
+sufficiently fine meshes at fixed positive physical separation and
+bounded E_0, even if that loss itself tends to zero. For variable weights
+or targets, this transfer requires measurability on the same future or
+slab as in (7) or (9); arbitrary dependence on the past is excluded
+from that transfer. The calibrated
+late-preparation variant uses (10) in place of the band factor.
+
+For a general scalar preparation g(X_0), let A_i(g) denote its conditional
+least-squares coefficients on the centered b X_i in this product fiber.
+The variances are uniformly positive and the features are conditionally
+orthogonal. Since g(X_t) is exterior for t>=1, conditional projection gives
+
+ <g,(I-P^t)g> >= (q A^2/2) E sum_i |A_i(g)|^2.                   (16)
+
+This includes arbitrary signs and arbitrary additional nonlinear
+dependence of g; the residual is orthogonal in the conditional fiber.
+Explicitly A_i(g)=Cov(g(X_0),b X_i | exterior)/Var(b X_i | exterior).
+There is a better physical-clock comparison than using the same set
+of single-tick coefficients once for a long slab. Reversibility gives
+
+ ||g||^2-||Pg||^2=E Var(g(X_0) | X_{-1}).
+
+The full exterior used in the regression includes X_{-1}. Applying total
+conditional variance and projection onto the orthogonal centered features
+b X_i yields a one-tick lower bound q A^2 E sum_i |A_i(g)|^2 without
+a factor of two. Telescoping this identity on P^k g gives the signed
+physical heat estimate, for any t>=1,
+
+ <g,(I-P^(2t))g> >= q A^2 sum_{k=0}^{t-1} E sum_i |A_i(P^k g)|^2.  (17)
+
+No commutation of the regression with P has been assumed. The coefficient
+rules may be translated or use different deterministic private sets for
+each k. For a physical eigenvector of energy E_g the geometric sum
+cancels exactly; the single-tick coefficient mass divided by ||g||^2 is
+at most (1-exp(-2a E_g))/(q A^2). Thus a matching lower bound c a on
+the relevant normalized one-tick coefficients, or the corresponding
+time-averaged lower bound on late preparations across a total physical
+family, is sufficient on this route. To cover spatially translated
+states uniformly one can apply the same fiber comparison to a full
+spatial mask of separated links (the constants in sections 9-10 require
+no spatial diameter), or average the tests over finitely many full masks.
+Their right sides may be averaged since each one is bounded by the same
+one-tick loss. A fixed small ball need not see a distant excitation.
+For example, a one-tick bound
+E sum_i |A_i(g)|^2 >= c a ||g||^2 throughout a centered invariant
+low-energy subspace would give ||Pg||^2 <= (1-q A^2 c a)||g||^2 there.
+Equation (15) handles the bare source exactly. No matching lower bound
+on the actual late coefficients has been obtained. A centered nonlinear
+reading can have vanishing linear coefficients on a given product fiber.
+
+A simple spectral check on the proposed implication from bare loss
+alone is G_a(s)=(exp(-s/a)+(1+s)^(-2))/2. It is the Laplace transform
+of half a unit atom at 1/a plus the density E exp(-E)/2 on positive
+energies. Its unprepared loss at any t>=1 lattice ticks is at least
+(1-exp(-1))/2, uniformly in a. Its late logarithmic decay rate tends
+to zero at every a. This spectral check explains precisely why the
+bare lower bound cannot be substituted for the late one in (17).

@@ -1,0 +1,410 @@
+Four separated position readings for the full physical mass threshold
+
+18 November 2026. Work in the selected positive-energy relativistic phase
+of ym-20261028, revision 55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+The result is analytic. A positive lower bound on the limiting ratio in
+(8) is missing. The four-dimensional Yang--Mills mass gap remains open.
+
+1. A measure built from words inside one physical box
+
+Let (H,P) generate the unitary translations, write p=(p0,k), and let
+s(p)=(p0)^2-|k|^2. Write E(dp) for the joint spectral projection and S
+for its closed support. The forward-cone, Poincare covariance, cyclic
+word domain and vacuum inputs are in YM/Fields/System.lean, lines
+92--135, and YM/EveryPhase/Pack.lean, lines 123--132. The selected
+phase has a unique vacuum Omega. Let m be the infimum of the strictly
+positive energy spectrum; the nonzero trace UV law ensures the theory
+has excitations. The value m=0 is allowed throughout.
+
+Choose nonzero unit vectors v_j from a countable total set of polynomial
+word vectors with all letter tests in one fixed open spacetime box.
+Include v_0=Omega. Any dense choice of test functions and coefficients
+on a countable field family gives such a set by local Reeh--Schlieder.
+See FixedBoxWardEnergyAndComplexSourceCancellation.txt, section 2.
+Normalization is only a scalar multiple. Set
+
+  nu(dp)=sum_(j>=0) 2^(-j-1) <v_j,E(dp)v_j>.                         (1)
+
+This probability has support exactly S. If it vanishes on an open set,
+the corresponding orthogonal projection annihilates every v_j and hence
+their dense span. The measure has a vacuum atom of weight at least 1/2.
+Its weights need no gap or matrix element information. Individual words
+need not transform as spacetime scalars.
+
+Take two independent copies of this same phase, with total translations.
+On v_i tensor v_j the law of total four-momentum is the convolution of
+the two separate laws. The normalized ensemble therefore gives nu*nu.
+Let lambda be its pushforward by s(p). It is supported on [0,infinity).
+The following number equals m:
+
+                  inf { sqrt(s) : s in supp(lambda restricted
+                                         to (0,infinity)) }.          (2)
+
+To check (2), at every timelike point of S the Lorentz orbit contains
+the rest momentum. If S has a punctured null point, its orbit reaches
+arbitrarily small positive energies, so m=0. For m>0 every nonzero
+point of S thus has invariant mass at least m; the reverse Minkowski
+triangle inequality bounds the invariant mass of any sum with one
+nonzero summand below by m. Conversely choose p in S with p0 arbitrarily
+close to m. Then sqrt(s(p))<=p0, and the vacuum atom keeps p in the
+support of the convolution. Neighborhoods at positive s carry positive
+lambda mass. For m=0 the same reasoning applies if timelike masses
+approach zero. Otherwise the soft spectrum entails a nonzero null
+point. Choose two nonparallel null points of arbitrarily small positive
+energy on its orbit. Their sum is timelike with arbitrarily small mass.
+Every product of neighborhoods of the pair has positive nu-cross-nu
+measure, and the sum and mass maps are continuous. This catches a
+purely null soft sector without an assumption on scattering, or on the
+sum of two momenta being in the original one-copy spectrum.
+
+2. Positive boost average of actual local two-copy correlations
+
+Use the diagonal action U(g) of G=SO^+(1,3) on the two copies. Normalize
+Haar so the rotations have unit fiber mass and the pushforward at rest
+mass one is d^3u/u0 on the unit hyperboloid. Write H_2,P_2 for total
+energy and spatial momentum. For v=v_i tensor v_j define
+
+   w=(H_2^2-|P_2|^2)v.
+
+This is minus the total wave operator on simultaneous translations of
+the two local words, as a Hilbert-valued map of the translation. The
+vectors lie in its domain since the compact smooth word tests can be
+differentiated there. Product differentiation keeps all supports
+inside the original box and multiplies a spectral amplitude by s.
+For t>0 average the following matrix element over g and then over
+the two source indices with the weights in (1):
+
+     <U(g)w, exp(-tH_2) exp(i x dot P_2) U(g)w>.                      (3)
+
+At x=0 every term is nonnegative. The absolute value at any x is at
+most its value at x=0. Before the Haar integration, w has exactly
+zero mass on the null cone and at the origin. This order avoids an
+undefined product of zero with an infinite massless stabilizer volume.
+
+On a timelike orbit of mass sqrt(s), Haar pushes to
+(1/s)d^3k/sqrt(s+|k|^2), since k=sqrt(s)u. In Lorentz-invariant
+shell normalization
+
+  G_m(r)=m K_1(mr)/(4 pi^2 r),   r=sqrt(t^2+|x|^2),
+
+equation (3), integrated and summed, equals
+
+  C(r)=16 pi^3 integral_(s>0) s G_sqrt(s)(r) lambda(ds).             (4)
+
+Indeed the square of the wave-operator multiplier is s^2. The usual
+shell uses d^3k/[2(2pi)^3 sqrt(s+|k|^2)], supplying the stated factor.
+At x=0, r=t; after multiplying (4) by t^4 its lambda-integrand is
+4pi u^3 K_1(u), u=t sqrt(s). This bounded function tends to zero
+at infinity. Thus all integrals converge absolutely and t^4 C(t)->0.
+For fixed positive t they can be approximated by finite sums over
+local sources and compact subsets of the group, by monotone convergence
+at x=0 and domination there. Each individual source and its real boost
+is local. The aggregate requires arbitrarily many choices of source
+and arbitrarily large boosts. It is a constructed correlation in the
+continuum, not the correlation of a single bounded Wilson patch at a
+finite regulator. Independent copies only require products of original
+translation matrix elements and their derivatives. Neither a thermal
+trace nor a replica interaction appears.
+
+The positive time-energy measure of C is obtained by integrating the
+positive shell measures in (4). Its lower endpoint is exactly (2):
+each mass shell has energies starting at sqrt(s), and any interval
+strictly above that endpoint that meets the interior of such a shell
+has positive shell measure. The factor s in (4) is positive for s>0.
+
+3. Four measurements and a physical lower bound valid at finite time
+
+For fixed d>0 define the local displacement operation
+D_d=product_(i=1)^3 (tau_(d e_i)-tau_(-d e_i))/2, acting on the
+entire boosted source in (3). Its Fourier multiplier has squared
+modulus product_i sin^2(d k_i). Under a proper cubic rotation the
+operation acquires the sign of the underlying coordinate permutation,
+the one-dimensional A2 character. It maps cubic-invariant source
+vectors into A2. For the boost ensemble (3) individual sources need
+not be cubic-invariant. Equivalently, the radial positive kernel (4)
+defines a scalar two-point spectral representation with a
+rotation-invariant insertion, where the stencil is in A2. The
+calculation does not require every original vector to be in A2.
+
+Write h=4d^2 and F(y)=C(sqrt(y)). The integrated signal with D_d
+applied at both insertions is positive. Multiplying the three sin^2
+factors and using the radial symmetry of (4) gives exactly
+
+   X_d(t)=[F(t^2)-3F(t^2+h)+3F(t^2+2h)-F(t^2+3h)]/8.               (5)
+
+In particular only four radial values of the constructed correlation
+are needed at each t. The factor 1/8 comes from three factors
+(1-cos(2d k_i))/2. For distinct coordinate shifts all choices of
+their signs have the same length.
+
+There is a nonzero lower bound at every finite t. The Schwinger
+representation G_m(r)=(4pi^2)^(-1) int_0^infty
+exp[-r^2 z-m^2/(4z)] dz makes each shell's ratio in (5) equal to
+one eighth of the mean of (1-exp(-hz))^3. Its law is the exponential
+of rate t^2 tilted by exp[-s/(4z)], an increasing function of z.
+Taking covariance of two increasing functions shows that the expectation
+is at least the untilted expectation. Integration over the positive
+mass measure preserves the inequality. Evaluating the elementary
+exponential integrals gives
+
+  (3/4) h^3/[(t^2+h)(t^2+2h)(t^2+3h)] <= X_d(t)/C(t) <= 1/8.       (6)
+
+This bound is sharp for the massless shell. It has order t^(-6);
+the full gap requires order t^(-3) from below. Conversely for 0<c<1,
+using (1-exp(-hz))^3<=h^3 z^3 and bounding
+z^3 exp[-(1-c^2)t^2 z] yields
+
+  X_d(t) <= (h^3/8) [3/(e(1-c^2)t^2)]^3 C(ct).                     (7)
+
+For (4) this gives X_d(t)=o(t^(-10)). Costs of quadrature or
+cancellation to achieve a given relative accuracy are not estimated.
+
+4. Exact large-time limit
+
+For every fixed d>0 the full physical mass is given by
+
+               lim_(t->infty) t^3 X_d(t)/(d^6 C(t)) = m^3.           (8)
+
+To prove it, the positive time-energy measure of (4) has lower endpoint
+m and finite Laplace transform at every positive time. Under exponential
+tilt at time r, each of its first three energy moments tends to m^j.
+Indeed for fixed epsilon>0, the contribution above m+epsilon,
+including the factor E^j, is exponentially small relative to the
+positive mass below m+epsilon/2; temperateness is unnecessary since
+the Laplace transform at one earlier time is finite. Below m+epsilon
+the energies lie between m and m+epsilon. Thus
+(-1)^j C^(j)(r)/C(r)->m^j. In particular the logarithmic derivative
+is bounded at large r, so C(r)/C(t)->1 uniformly over r-t=O(1/t).
+
+The negative third forward difference in (5) is the integral of
+-F'''(t^2+u+v+w) over [0,h]^3. With y=r^2,
+
+   -F'''(y)=-C'''(r)/(8r^3)+3C''(r)/(8r^4)-3C'(r)/(8r^5).
+
+Throughout this cube r-t=O(1/t). Using the preceding moment limits
+and the factor 1/8 from (5), t^3 X_d(t)/C(t) tends to
+h^3 m^3/64=d^6 m^3. This includes m=0 and requires no atom at the
+threshold. Consequently a positive lower limit in (8) would suffice
+for the full gap. Neither (6) nor the existence of the limit yields
+such a positive lower limit.
+
+5. Local gauge-field check with no massless one-particle contribution
+
+As an independent comparison take the charge-conjugation-even local
+observable subnet of the four-dimensional free Maxwell field. Its
+vacuum representation has only even photon numbers. For n>=2 a null
+total momentum requires collinearity of all constituent momenta, a
+set of zero mass for the n-fold product shell measure. The punctured
+null cone has zero spectral projection throughout this subnet. At the
+same time the local gauge-invariant scalar :F_(mu nu)F^(mu nu): has
+the nonzero Euclidean correlator C_0(r)=b/r^8, b>0, by free Wick
+contraction (the field strengths scale as dimension two). Applying
+(5) to this scalar gives X_d(t)~960 b d^6 t^(-14). This comparison
+has physical excitations of arbitrarily small energy in the two-photon
+continuum. The same example can use three free Maxwell copies with
+global adjoint SU(2) and their singlet observable subnet: a singlet
+excludes the one-photon sector, and the sum of the three diagonal
+quadratics is invariant. The global color symmetry here differs from
+the interacting local Yang--Mills gauge dynamics.
+
+Buchholz and Jacobi, Theorem 4.1, establish the phase-space nuclearity
+estimate for free Maxwell, https://doi.org/10.1007/BF00401160 .
+Restricting the domain to the even local observables and projecting
+the range to the even Hilbert space preserves the nuclear map. Thus
+local nuclearity and exclusion of a punctured-null-shell projection
+can coexist with a zero mass threshold in a neutral gauge sector.
+
+6. What fixed local cubic probes can establish on a dense family
+
+In the original single copy, let A be a spatially cubic-invariant
+word polynomial in a box of radius r, and let q>=1 be odd. The source
+F=D_d^q A is in A2. The forward-cone condition and the arithmetic
+mean bound on |k_1 k_2 k_3| imply
+
+   ||1_(0,E](H) F Omega||^2
+     <=1536 r^2 N_A (d/sqrt(3))^(6q) E^(6q+2),                       (9)
+
+where N_A=(||A Omega||^2+||A* Omega||^2)/2. Indeed the squared
+multiplier is at most (d E/sqrt(3))^(6q) on this energy band; use
+the physical light-shell bound in SwarmPhysicalDecayGraphCost.txt,
+section 3. Integrating the distribution function gives the same
+coefficient times Gamma(6q+3)/t^(6q+2) for the heat signal.
+
+For every fixed odd q these sources span a dense subspace of the
+entire physical A2 channel, even with their final supports prescribed
+to lie in one fixed open cube centered at the rotation origin (and
+one open time interval). Start with a smaller invariant box and
+choose d small enough for all shifts. Project its local cyclic set
+onto the cubic-invariant subspace by averaging the 24 images. The
+operator D_d has zero kernel off the vacuum: its zero set in momentum
+is a countable union of planes k_i in (pi/d)Z. For any nonzero
+forward p, almost every Lorentz transformation sends p off these
+planes: the orbit map onto the massive or punctured null shell is
+a smooth submersion, and the plane sections have shell volume zero.
+Use local submersion charts and Fubini on a countable chart cover.
+Integrating the scalar spectral measures against a strictly positive
+integrable Lorentz group density proves that the expectation of the
+nonvacuum plane projection in U(g)v is zero for almost every g, for
+each v. This expectation is continuous in g and hence zero at the
+identity. Finally (D_d^q)* sends A2 into the invariant subspace and
+is injective there on A2. Orthogonal-complement duality proves density
+of D_d^q applied to the local invariant vectors in A2.
+
+Increasing q therefore produces dense families with progressively
+larger algebraic decay powers inside one fixed physical box. A unit
+output F Omega carrying at least half its squared norm below E costs
+
+            ||A Omega|| >= (1/sqrt(2))(sqrt(3)/(d E))^(3q),          (10)
+
+by the same multiplier bound. The bound (9) refers to input norms,
+and (10) quantifies the loss when trying to keep a normalized soft
+state while increasing q. For the original centered scalar trace
+alone, (5) and (7) work directly with its own C_Theta(r), which is
+o(r^(-6)) by PhysicalTraceDispersionAndThreshold.txt. Its eight-corner
+signal thus decays as o(t^(-12)), and its limiting ratio in (8) gives
+the trace threshold. The two-copy ensemble in sections 1--4 is what
+allows that limiting ratio to include the whole physical spectrum.
+
+7. Centered replicas give a uniform physical estimate and isolate null states
+
+There is a second choice in (1) giving more information at small invariant
+mass. Throughout this section replace the ensemble in (1) as follows.
+Omit the vacuum and use unit vectors proportional to A Omega, with A a
+centered Hermitian local word polynomial. Their complex span is dense
+off vacuum: decompose every centered word into its two Hermitian parts
+before discarding zero vectors and normalizing. Use a ball of radius r
+in space and |time|<r. Independently average each local source over
+the proper spatial rotation group SO(3) in each copy, with normalized
+Haar measure. Denote the resulting one-copy probability by nu_c. Its
+support away from zero is the physical support there. To see this for
+an open bin of positive original mass, the squared norm of its open-bin
+projection on a rotated fixed vector is continuous in the rotation and
+positive near the identity. Rotations preserve the original box bounds.
+There is zero probability at the vacuum.
+
+Define lambda_c,C_c,X_c by the same constructions as (3)--(5). Their
+threshold is now exactly 2m. The reverse Minkowski triangle inequality
+gives the lower bound if m>0. A pair of arbitrarily near-threshold
+momenta near the same rest momentum gives the matching upper bound.
+If timelike masses approach zero the same rest-pair construction
+works. If there is a soft null orbit use two nonparallel points as in
+section 1. In every case open neighborhoods have positive product mass.
+Thus (8) for the centered replicas has right side (2m)^3.
+
+Let I_null=int_(p^2=0,p0>0) (1/p0) nu_c(dp). The actual physical
+light-shell bound on every one of the unit Hermitian source vectors,
+including its rotations, implies the following estimates:
+
+   int (p0)^(-1) nu_c(dp) <= 32 sqrt(6) r,
+   lambda_c([0,z]) <= 3072 r^2 z,
+   lim_(z down to 0) lambda_c([0,z])/z = I_null^2/4.                 (11)
+
+For the first inequality integrate min(1,1536 r^2 E^2)/E^2 in E
+over (0,infinity). For the other two, condition on the two energies
+E_i>0 and radii |k_i|. After independent rotation averaging the
+relative directions are uniform, so their cosine x is uniform on
+[-1,1]. An arbitrary independent unit direction can be assigned to
+any zero radius. The total squared mass is
+
+    s_1+s_2+2(E_1 E_2-|k_1||k_2| x).
+
+If z<2E_1 E_2 the event of total squared mass <=z requires
+x>=1-z/(2E_1 E_2), since it entails x>=0. Its probability is at
+most z/(4E_1 E_2). For larger z the trivial probability one suffices
+for a global bound z/(2E_1 E_2). This also covers zero radii. If
+either constituent is timelike the conditional minimum is strictly
+positive at these fixed energies. If both are null the exact conditional
+probability is min(1,z/(4E_1 E_2)). Dominated convergence using the
+first inverse-energy bound gives the limit in (11); there is no atom
+of lambda_c at zero. The invariant set of null momenta has positive
+nu_c mass exactly when its full nonvacuum spectral projection is
+nonzero, by the totality of the Hermitian sources.
+
+In the Haar normalization of (4), (11) yields a physical large-time
+coefficient for the entire observable sector and a uniform bound:
+
+   t^6 C_c(t) <= 256 pi (3072 r^2),
+   lim_(t->infty) t^6 C_c(t) = 32 pi I_null^2.                         (12)
+
+Indeed put L_t(y)=t^2 lambda_c([0,y/t^2]) and
+phi(y)=y^(3/2) K_1(sqrt(y)). Then t^6 C_c(t)=4pi int phi dL_t.
+One has L_t(y)<=3072 r^2 y and L_t(y)->y I_null^2/4. Integration by
+parts is justified by the linear bound, the behavior phi(y)~y at zero,
+and exponential decay at infinity. Explicitly
+
+    phi'(y)=sqrt(y) K_1(sqrt(y))-(y/2) K_0(sqrt(y)).
+
+The absolute derivative times y is integrable. Moreover
+int y(-phi'(y))_+ dy <= (1/2) int y^2 K_0(sqrt(y))dy=64.
+The limit follows by dominated convergence from int phi(y)dy=32.
+The Bessel integrals follow from int_0^infty u^(a-1)K_v(u)du
+=2^(a-2) Gamma((a+v)/2) Gamma((a-v)/2) for a>|v|.
+
+The same residue appears in the four-position signal:
+
+     lim_(t->infty) t^12 X_c(t) = 15360 pi d^6 I_null^2.              (13)
+
+If the residue in (12) vanishes, apply (7). Otherwise write
+F_c(y)=C_c(sqrt(y))~b y^(-3), b=32 pi I_null^2. Its Schwinger
+representation shows -F_c''' is positive and decreasing. Bound
+-F_c'''(y) on either side by the third forward differences divided
+by (epsilon y)^3, starting respectively at y and y-3 epsilon y,
+with 0<epsilon<1/3. Take y to infinity with epsilon fixed, then
+epsilon to zero. The third derivative of b y^(-3) gives
+y^6[-F_c'''(y)]->60b. Integrating over the fixed cube of sidelength h
+in section 4 proves (13).
+
+Equations (11)--(13) price the collinearity of two independent
+physical excitations and give a test of the entire punctured light
+cone. The scalar trace alone has zero spectral projection onto that
+cone by the stress Ward identity. The centered two-copy signal
+vanishes to the higher order in (12) exactly if every one-copy
+physical observable has zero punctured-null-shell projection. Even
+that vanishing permits timelike invariant masses tending to zero,
+as the even Maxwell example in section 5 shows.
+
+8. An explicit error for truncating the physical boosts
+
+In either ensemble the positive source weights can instead be chosen
+proportional to 2^(-j-1)/(1+tau <v_j,H v_j>) with any fixed tau>0.
+They retain the same joint spectral support and all previous threshold
+statements. Each smooth local vector has finite mean energy. The new
+one-copy energy average is finite even if those means grow arbitrarily
+fast with j. Let Ebar be its doubled value, the two-copy mean energy.
+The rotation averaging in section 7 preserves that mean.
+
+Write Y>=0 for a rapidity cutoff on G relative to the original rest
+frame. For all t>0 the absolute error in (3), after averaging, is at
+most
+
+                       64 pi Ebar exp(-Y)/t^3.                       (14)
+
+The same bound holds after the stencil, whose squared Fourier
+multiplier is at most one. To prove it at fixed total p=(E,k) with
+s>0, put k0=|k|. Haar polar coordinates and the angular average of
+exp(-t(gp)^0) give the positive tail
+
+   4pi s^2 int_Y^infty sinh^2(u) exp[-tE cosh(u)]
+                             sinhc(t k0 sinh(u)) du,
+
+where sinhc(z)=sinh(z)/z with its continuous value at 0. If k0>=E/2
+use sinhc(z)<=exp(z)/(2z) for z>0, sinh(u)<=exp(u)/2 and
+E cosh(u)-k0 sinh(u)>=s exp(u)/(4E). The integral is at most
+(4pi E s/(k0 t^2))exp[-ts exp(Y)/(4E)], hence at most
+32pi E exp(-Y)/(e t^3). If k0<E/2 then
+E cosh(u)-k0 sinh(u)>=E exp(u)/4. Bound sinhc(z)<=exp(z),
+s^2<=E^4 and sinh^2(u)<=exp(2u)/4. The integral is now at most
+16pi E^2 (1+a)exp(-a)/t^2 with a=tE exp(Y)/4. Using
+a(1+a)exp(-a)<=1/e+4/e^2<1 gives (14). Null and origin input
+contribute zero before boosting. Integrating over the source probability
+proves the claim, and positive domination permits arbitrary spatial x.
+
+For the other approximation, omitting a set of source pairs of total
+weight delta costs at most 128pi delta/(e^2 t^4), even with full Haar:
+the integrand 4pi u^3 K_1(u)/t^4 from section 2 is bounded using
+K_1(u)<=exp(-u/2)K_1(u/2) and (u/2)K_1(u/2)<=1. Together these are
+absolute errors for finite lists of continuum source Grams over compact
+sets of boosts. Convergence of the finite regulator data and quadrature
+accuracy for those individual Grams are separate inputs. At large t a
+small absolute error can still exceed the full correlation in the
+denominator of (8).

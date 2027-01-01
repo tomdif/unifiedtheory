@@ -1,0 +1,218 @@
+The periodic Wilson transfer gap with separate estimates for seam faces
+19 November 2026
+
+Let lambda_0 and lambda_1 be the largest two eigenvalues of the
+physical SU(2) Wilson one-tick transfer on a periodic spatial N^3
+lattice with infinite time. The coupling is b, V=N^3 and N>=2;
+directed periodic edges retain their usual labels at N=2. For
+either parity, b tending to infinity and N=o(b^(1/5)),
+
+                    -log(1-lambda_1/lambda_0)=o(b).                (1)
+
+The proof treats every spatial link and imposes no spatial boundary
+pin or restriction on the physical states. If log(1/a) is comparable
+to b, the resulting physical energy gap diverges on these boxes of
+shrinking physical size. The unrestricted growing-box conclusion in
+section 6 of UnpinnedPeriodicWilsonBoxesAndFlatHolonomyTransport.txt
+uses N=o(b^(3/17)) with a deterministic core-action estimate.
+We give the changed estimates and their conversion to (1).
+
+1. A common endpoint set for the vacuum and the first excited state
+
+Use unit quaternion chord distance and let theta(q) in [0,pi] be
+the geodesic angle from identity. They are comparable. The price of a
+spatial configuration x is S(x)=sum_p(1-Re x_p). Write K=w C w for
+the nonprojected Haar-space transfer, w=exp(-bS/2). C has product
+kinetic kernel z_b^(-3V) exp[-(b/2)sum_edges |x_e-y_e|^2], with
+z_b=int exp[-b(1-Re q)]dq comparable to b^(-3/2). K commutes with
+vertex gauge transformations and its single positive Perron state h
+is physical. On invariant functions the projected transfer agrees
+with K. Use Haar-normalized L^2 vectors h and v for lambda_0 and
+lambda_1. If lambda_1/lambda_0<1/2 the conclusion already holds.
+Otherwise both are in the physical band of dimensionless energy
+<=log 2. Probabilities and moments below hold under EACH of the
+two cut laws |h|^2 dx and |v|^2 dx.
+
+For a single spatial face p apply the arbitrary-period signed-band
+bound (8) in the appendix of NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt.
+Its one-face operator estimate costs the fixed factor exp(log 2+C_0)
+at threshold u with exponent -bu/8, where C_0<63. Therefore
+
+             Pr(theta(x_p)>s) <= C exp(-c b s^2).                   (2)
+
+Here 1-cos s>=2s^2/pi^2 on [0,pi]. In the appendix, closed unit
+four-cells assign one quarter of each face price to each adjoining
+cell. Each marked one-layer transfer is positive semidefinite because
+the two magnetic endpoint patterns coincide and the kinetic Wilson
+couplings remain nonnegative. Schatten Holder disseminates the mark
+along any integer period. The original Perron normalization is recovered
+by sending the time length to infinity at fixed b,N before using the
+cut bound. For aligned tori section 14, (23), of
+LocalWilsonActionDefectsAndTheTransferEnergy.txt gives an alternative
+proof. Thus every fixed angle moment of order q is <=C_q b^(-q/2).
+In particular E S<=C V/b. Independence is not needed.
+
+Fix one coordinate base on the torus. Tree-gauge the spatial links by
+ordered coordinate paths and let H_i be the three based period loops.
+Call edges of direction i crossing coordinate N-1 to 0 seams. For
+each ordinary edge the error from identity in that tree gauge is
+bounded by a sum of O(N) elementary angles; for a seam edge the error
+from its H_i is bounded by a sum of O(N^2). Indeed commute the last
+letter through the subsequent tree directions; on a wrap move the
+resulting full period word back to the root. Each elementary swap
+introduces one conjugated face. The commutator chord
+delta=max_(i,j)|H_i H_j-H_j H_i| is bounded by the sum of the three
+N^2-face period-square fillings' angles. Thus ||delta||_q<=C_q N^2/
+sqrt(b). These bounds apply at the fixed base by (2).
+
+We recall the flat approximant used in the unpinned-box note, section 2.
+When delta is small choose commuting K_i and D_i=K_i H_i^(-1)
+with |1-D_i|<=C sqrt(delta), |[D_i^s,K_j]_chord|<=C delta and the
+same commutation bound between fractional D powers, 0<=s<=1.
+Specifically, if M=max |Im H_i|<=sqrt(delta) replace each H_i by its
+nearest center sign. Otherwise project into the complex plane of the
+largest imaginary direction and normalize. The error is O(delta/M)
+in the latter case, since the commutator chord is twice the length
+of the imaginary cross product. These choices give O(min(M,delta/M))
+error and preserve |Im K_i|<=C M. At delta=0 use H_i themselves.
+With g_z=prod_i D_i^(z_i/N), gauge the seam-only commuting connection
+S(K) by F_(z,z')=g_z^(-1) S(K)_(z,z') g_z'. This field is exactly
+flat. Its extra chord error against the identity on ordinary edges
+is O(sqrt(delta)/N). Against H_i at a seam it is
+O(sqrt(delta)/N+delta), by commuting the i factor to the end at the
+wrap and commuting K_i past the remaining factors. Undo the original
+tree gauge on F.
+
+Set A_e=log(F_e^(-1)x_e), using principal logs when small. Its norm
+on the small-delta event is bounded by a gauge-invariant majorant Y_e
+formed by a universal constant times the relevant tree filling-angle
+sum plus sqrt(delta)/N and, on seams, delta. Define Y_e on all fields
+by that expression. By (2) and the L^q triangle inequality,
+
+    ||Y_e||_4 <= C d_0 on ordinary edges,   d_0=N/sqrt(b)+b^(-1/4),
+    ||Y_e||_4 <= C d_1 on seams,            d_1=N^2/sqrt(b)+b^(-1/4).
+
+There are O(N^3) ordinary edges and O(N^2) seam edges. Consequently
+E sum_e Y_e^2 <= C B_0,   B_0=N^6/b+N^3/sqrt(b).
+
+2. The spatial action along the path
+
+Join F to x by x_e(t)=F_e exp(t A_e), 0<=t<=1. On the chart where
+all four logs on a face are small, flatness lets us trivialize F at
+its four vertices on that face. The oriented path word there becomes
+W(t)=exp(tA)exp(tB)exp(tC)exp(tD), with signed or conjugated logs
+of unchanged norms. The endpoint has angle theta_p=theta(x_p).
+There are O(N^3) faces with no wrapping directions, O(N^2) with
+exactly one and O(N) with two. A direction wraps precisely when both
+parallel edges in that direction are seam edges.
+
+On any face the uniform product rule for unitary exponentials gives
+sup_t |W''(t)|<=C sum |A_i|^2. Interpolate between W(0)=1 and W(1).
+The squared path chord is bounded by C(theta_p^2+sum |A_i|^4).
+Use this on faces with zero and two wrapping directions.
+
+On a one-seam face order the letters cyclically so A,C denote its
+two seam logs. Cyclic permutation conjugates the product and leaves
+its chord from 1 unchanged at every t. Removing the other two letters
+at t=1 costs at most |B|+|D|, whence
+
+        |A+C| <= C |exp(C)-exp(-A)| <= C(theta_p+|B|+|D|).
+
+Here the first bound is Lipschitz continuity of log near identity.
+It gives |[A,C]|<=C |A|(theta_p+|B|+|D|). All other pairs involve
+B or D. For skew matrices the bound between prod_i exp(tA_i) and
+exp(t sum_i A_i) is <=C sum_(i<j)|[A_i,A_j]| uniformly on [0,1].
+For two terms differentiate exp((t-s)(X+Y))exp(sX)exp(sY);
+its error integrates an inner conjugation difference bounded by
+s|[X,Y]|. Iterate the two-factor estimate. At t=1 the small-log
+chart bounds |sum_i A_i| by C times theta_p plus that commutator
+bound, and then use the estimate at general t. In particular
+
+   sup_t |W(t)-1|^2 <= C[theta_p^2
+          +(sum_i |A_i|)^2 (theta_p+|B|+|D|)^2].                  (3)
+
+This controls the product of the two large seam errors by the actual
+face chord and its two ordinary edges.
+
+Use these deterministic bounds with Y in place of log magnitudes.
+They give a single gauge-invariant random majorant for all the path
+actions on the chart. By Holder, its expectation is bounded by
+C[V/b+N^3 d_0^4+N^2 d_1^2 d_0^2+N d_1^4], as
+||theta_p||_4<=C/sqrt(b). For N<=b^(1/4), this is at most C S_0 with
+
+                 S_0=N^3/b+N^6/b^(3/2)+N^9/b^2.                  (4)
+
+By a union bound in (2), with probability tending to one all 3V face
+angles are <=K sqrt(log b/b) for a sufficiently large fixed K.
+When N=O(b^(1/5)), all tree/seam angle errors and delta on this
+event are O(N^2 sqrt(log b/b))=o(1); the distributed correction also
+tends uniformly to zero. Thus this event lies inside the small-log
+chart with enough room to take the logarithm of the sum in (3).
+Intersect it with the events bounding S by C V/b, sum Y_e^2 by C B_0,
+and the displayed random path-action majorant by C S_0. Taking a
+sufficiently large fixed C, Markov and (2) give a COMMON invariant
+set G of probability >=1-1/64 under both h and v. G is defined by
+the angular majorants; it needs no choice of eigenvector-specific
+base or gauge. For every endpoint in G the total squared log distance
+to F is <=C B_0 and the spatial action on the path is <=C S_0.
+
+3. Positive transfer between the endpoints
+
+Use L=max(1,ceil(sqrt(B_0/S_0))) equal steps for either end segment.
+This is independent of the endpoints. On these steps the total
+kinetic price is <=C B_0/L and total magnetic price <=C L S_0.
+The two flat approximants in the middle can be joined by a flat
+path after one physical gauge projection. Each is gauge-equivalent
+to spatially constant links K_i^(1/N) in a common torus, by spreading
+its commuting seam holonomies over all N parallel steps. Run their
+angles to identity and then back out in k=ceil(sqrt(b)/N) steps.
+Under a common choice of gauge the link speed is O(1/N); thus its
+total kinetic price is O(N/k). More explicitly, in the physical
+kernel integrate the final endpoint over vertex gauges. Select the
+gauge aligning the two constant representatives, and integrate over
+its product vertex ball of radius b^(-1/2). This costs O(V log b)
+in the negative logarithm, once. The displaced terminal configuration
+has the same spatial price and changes the last kinetic chord by at
+most C/sqrt(b) per link.
+
+For every pair in G integrate the 2L+k-1 intermediate spatial cuts
+over product Haar balls of radius b^(-1/2) about the path centers.
+Squared chord comparison bounds the additional magnetic and kinetic
+prices by O(V/b) per step plus a constant times the path prices
+already budgeted. Each such ball costs only O(V) in the negative
+logarithm after its factors z_b^(-3V) in the normalized transfer.
+The two endpoint half actions cost O(V). The number of steps m=2L+k
+is polynomial in b. The resulting uniform bound on the negative log
+of the physical m-step kernel on G times G, divided by b, is at most
+
+     C[ V log(2+b)/b + S_0 + sqrt(B_0 S_0) + N^2/sqrt(b) ].       (5)
+
+Here L V/b<=L S_0 and k V/b+N/k<=C(N^2/sqrt(b)+V/b).
+The square-root products in (5) are bounded by a constant times
+
+  N^(9/2)/b + N^6/b^(5/4) + N^(15/2)/b^(3/2) + N^3/b^(3/4).
+
+All terms in (4)-(5) tend to zero for N=o(b^(1/5)). At the endpoint
+power N<=c_0 b^(1/5), the only possible nonvanishing term in (5)
+is bounded by C c_0^(15/2).
+
+Finally lambda_0<=1, lambda_0>=exp(-CV) by the normalized kinetic
+cap trial, and ||h||_infty<=z_b^(-3V)/lambda_0<=exp(CV log(2+b)).
+The exact stationary Dirichlet form of the eigenfunction v/h at m
+steps, restricted to G times G, bounds 1-(lambda_1/lambda_0)^m
+below by exp[-o(b)] times
+
+      ||1_G h||^2 ||1_G v||^2 - |<1_G h,1_G v>|^2.
+
+Indeed write the integrand as the physical m-step kernel divided by
+lambda_0^m h(x)h(y), times |h(y)v(x)-h(x)v(y)|^2/2. The h supremum
+cost fits (5). Orthogonality and the omitted masses bound the
+determinant below by 1/2. Since 1-q^m<=m(1-q), this proves (1).
+If liminf log(1/a)/b=gamma>0, choose c_0 small enough that
+C c_0^(15/2)<gamma. The same estimates give (1-q)/a tending to
+infinity for N<=c_0 b^(1/5), even though the stronger o(b) claim
+in (1) has only been proved for N=o(b^(1/5)).
+The physical transfer gap bounds the heat decay of every centered
+state on these periodic tori. The argument supplies no comparison
+with the induced boundary conditions of a subbox at fixed physical
+volume.

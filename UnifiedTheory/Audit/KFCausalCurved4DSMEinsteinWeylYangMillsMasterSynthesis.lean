@@ -6,7 +6,7 @@ import UnifiedTheory.LayerC.SMQGLink
 /-! Standard Model Einstein-Weyl-Yang-Mills-Holographic 4D Master Synthesis:
 1. Synthesizes the 4D discreteness scale `discretenessScale rho 4 = rho ^ (-1/4)`
    and one-loop `SU(3)` (`b₀ = 7`) / `SU(2)` (`b₀ = 19/6`) asymptotic-freedom
-   running hierarchy (`0 < inverseCoupling 1 (19/6) 39 < inverseCoupling 1 7 39`).
+   failed perturbative endpoints (`inverseCoupling 1 7 39 < inverseCoupling 1 (19/6) 39 < 0`).
 2. Synthesizes the small-case explicit Wilson-Yang-Mills Feshbach / Volterra
    block-diagonal bridge, closed-form chamber mass-gap candidate
    `yangMillsMassGap = √7 / 15 > 0`, and honest scope ledger (`5 + 4 = 9`).
@@ -38,7 +38,7 @@ open UnifiedTheory.LayerA.GaugeDerived (zeroConnection yangMillsDivergence)
 open UnifiedTheory.LayerA.NonabelianYangMills (covariantDerivF
   yangMillsDivNonabelian satisfiesNonabelianYM)
 open UnifiedTheory.LayerA.CouplingUnification (discretenessScale scale_4d
-  naturalCoupling eFoldings inverseCoupling su3_running su2_running coupling_summary)
+  naturalCoupling eFoldings inverseCoupling su3_running_neg su2_running_neg coupling_summary)
 open UnifiedTheory.LayerB.YangMillsCausalAttack
 open UnifiedTheory.LayerB.Build3_ExplicitFeshbach
 open UnifiedTheory.LayerB.Build2_HamiltonianFromAction (wilsonHamiltonian
@@ -128,30 +128,26 @@ theorem naturalCoupling_and_eFoldings_values :
     naturalCoupling = 1 ∧ eFoldings = 39 :=
   ⟨rfl, rfl⟩
 
-/-- Both nonabelian Standard Model gauge factors `SU(3)` (`b₀ = 7`) and `SU(2)`
-(`b₀ = 19/6`) have strictly positive one-loop inverse couplings after `39`
-e-foldings from `g₀² = 1`. -/
-theorem su3_and_su2_asymptotic_freedom_running :
-    inverseCoupling 1 7 39 > 0 ∧ inverseCoupling 1 (19 / 6) 39 > 0 :=
-  ⟨su3_running, su2_running⟩
+/-- Both proposed nonabelian boundaries pass a one-loop pole before the
+39-e-fold endpoint. These negative formal values are not physical couplings. -/
+theorem su3_and_su2_running_past_pole :
+    inverseCoupling 1 7 39 < 0 ∧ inverseCoupling 1 (19 / 6) 39 < 0 :=
+  ⟨su3_running_neg, su2_running_neg⟩
 
-/-- **Nonabelian RG Running Hierarchy Theorem**: because the `SU(3)` one-loop
-beta coefficient `7` strictly exceeds the `SU(2)` coefficient `19 / 6`, the
-`SU(3)` inverse coupling `inverseCoupling 1 7 39` strictly exceeds the `SU(2)`
-inverse coupling `inverseCoupling 1 (19 / 6) 39` (with exact difference
-`(23 / 6) * 39 / (2 * π) = 299 / (4 * π) > 0`). -/
-theorem su3_running_gt_su2_running :
+/-- The SU(3) formal inverse coupling is lower than SU(2)'s under infrared
+running. Both are negative here, so this does not supply a perturbative match. -/
+theorem su3_running_lt_su2_running :
     inverseCoupling 1 7 39 - inverseCoupling 1 (19 / 6) 39 =
-      299 / (4 * Real.pi) ∧
-    0 < inverseCoupling 1 (19 / 6) 39 ∧
-    inverseCoupling 1 (19 / 6) 39 < inverseCoupling 1 7 39 := by
+      -(299 / (16 * Real.pi ^ 2)) ∧
+    inverseCoupling 1 (19 / 6) 39 < 0 ∧
+    inverseCoupling 1 7 39 < inverseCoupling 1 (19 / 6) 39 := by
   have hdiff : inverseCoupling 1 7 39 - inverseCoupling 1 (19 / 6) 39 =
-      299 / (4 * Real.pi) := by
+      -(299 / (16 * Real.pi ^ 2)) := by
     unfold inverseCoupling
     push_cast
     ring
-  have hpos_diff : 0 < 299 / (4 * Real.pi) := by positivity
-  refine ⟨hdiff, su2_running, ?_⟩
+  have hpos_diff : 0 < 299 / (16 * Real.pi ^ 2) := by positivity
+  refine ⟨hdiff, su2_running_neg, ?_⟩
   linarith
 
 /-! ### 2. Small-Case Explicit Wilson-YM Synthesis & Chamber Mass-Gap Candidate (`LayerB.Build5`) -/
@@ -487,9 +483,9 @@ and holographic layers:
    both `SU(3)` (`g_dim = 8`) and `SU(2)` (`g_dim = 3`) connections satisfy
    `D_λ F_{μν} + cyclic = 0`, and on `conformalPlusGravitationalWaveMetricDerivs4D H K A B`
    the Einstein-Yang-Mills equation forces `box4D H = 0` while `(A, B)` propagate freely in `weylTidalProbe`.
-4. **4D Discreteness Scale & Asymptotic Freedom Running Hierarchy**:
+4. **4D Discreteness Scale & Failed Perturbative Endpoints**:
    `discretenessScale rho 4 = rho ^ (-1/4) > 0` (for `rho > 0`) and
-   `0 < inverseCoupling 1 (19/6) 39 < inverseCoupling 1 7 39`.
+   `inverseCoupling 1 7 39 < inverseCoupling 1 (19/6) 39 < 0`.
 5. **Small-Case Explicit Wilson-YM Synthesis & Honest Scope Ledger**:
    `yangMillsMassGap = √7 / 15 > 0`, `block_PP H_W = J₄`, and `5 + 4 = 9` status flags.
 6. **Standard Model Hilbert Dimensions (`16`, `126`) & Bekenstein-Hawking Area Bounds**:
@@ -539,11 +535,11 @@ theorem sm_einstein_weyl_yang_mills_holographic_master_synthesis
         covariantDerivF sc₂ conn₂ l_ μ ν b +
           covariantDerivF sc₂ conn₂ μ ν l_ b +
           covariantDerivF sc₂ conn₂ ν l_ μ b = 0)) ∧
-    -- (4) 4D discreteness scale & SU(3)/SU(2) asymptotic freedom hierarchy
+    -- (4) 4D discreteness scale & SU(3)/SU(2) one-loop pole obstruction
     (discretenessScale rho 4 = rho ^ (-(1 : ℝ) / 4) ∧
       0 < discretenessScale rho 4 ∧
-      0 < inverseCoupling 1 (19 / 6) 39 ∧
-      inverseCoupling 1 (19 / 6) 39 < inverseCoupling 1 7 39) ∧
+      inverseCoupling 1 (19 / 6) 39 < 0 ∧
+      inverseCoupling 1 7 39 < inverseCoupling 1 (19 / 6) 39) ∧
     -- (5) Small-case explicit Wilson-YM synthesis & honest scope ledger
     (yangMillsMassGap = Real.sqrt 7 / 15 ∧
       0 < yangMillsMassGap ∧
@@ -560,7 +556,7 @@ theorem sm_einstein_weyl_yang_mills_holographic_master_synthesis
       dimFitsRegion 16 (2 * M) M ∧
       S₁₆ ≤ horizonArea (2 * M) / 4 ∧
       S₁₂₆ ≤ horizonArea (2 * M) / 4) := by
-  have hrg := su3_running_gt_su2_running
+  have hrg := su3_running_lt_su2_running
   have hwil := wilson_ym_chamber_spectrum_bridge
   have hcnt := wilson_ym_honest_scope_ledger_counts
   have hsm := sm_hilbert_dimensions_and_entropies
@@ -587,8 +583,8 @@ theorem sm_einstein_weyl_yang_mills_holographic_master_synthesis
 #print axioms discretenessScale_4D_eq
 #print axioms discretenessScale_4D_pos
 #print axioms naturalCoupling_and_eFoldings_values
-#print axioms su3_and_su2_asymptotic_freedom_running
-#print axioms su3_running_gt_su2_running
+#print axioms su3_and_su2_running_past_pole
+#print axioms su3_running_lt_su2_running
 #print axioms wilson_ym_mass_gap_closed_form_and_pos
 #print axioms wilson_ym_chamber_spectrum_bridge
 #print axioms wilson_ym_honest_scope_ledger_counts

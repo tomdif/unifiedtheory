@@ -1,0 +1,330 @@
+EXACT CONDITIONAL RESPONSE, QUANTUM TRANSPORT COST, AND COLLECTIVE SCOPE
+2026-11-17. Analytical derivations, not Lean certificates.
+
+STATUS
+The physical continuum Yang--Mills mass gap remains UNPROVED. This note
+extends PinnedReplicaPathDecayAndHealthyElimination.txt. It retains the
+original Wilson worldline partition functions, temporal transports,
+all representation channels, and complete conditional source norms.
+The parent and agents replica_sdpi and irreducible_cluster independently
+checked the principal identities. The granted upstream construction
+remains pinned at55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+
+FOLLOW-UP: FiniteAmplitudeCovariantConditionalRecovery.txt proves a
+finite-amplitude, even-period extension with arbitrary temporal
+transports, explicit staple-mismatch and low-resultant prices, and
+a paid holonomy remainder. It does not remove the collective physical
+norm/energy and remaining-marginal obligations stated below.
+
+1. FULL TIME-DEPENDENT HEALTHY HESSIAN
+
+Keep temporal transports I and vary the four original spatial staples
+as u_(j,t)(epsilon)=exp(epsilon v_(j,t)), v imaginary quaternions.
+Put vbar_t=(1/4)sum_j v_(j,t). Under the exact h=4 beta pinned circle,
+with N>=2, define
+
+ M_N=E q_t,0,
+ C_N(k)=E[q_0,i q_k,i], i any imaginary component,
+ chi_N(omega)=sum_(k=0)^(N-1) C_N(k)exp(-i omega k),
+ omega=2 pi l/N.
+
+O(3) symmetry sets cross-color correlations to zero and the three
+diagonal correlations equal. Use unitary discrete Fourier transforms.
+Differentiating the exact conditional integral gives the generated
+action Hessian
+
+ Q_N[v]=beta M_N sum_(t,j)|v_(j,t)|^2
+       -beta^2 sum_(t,s) C_N(t-s)
+                     (sum_j v_(j,t)) dot (sum_j v_(j,s)). (1)
+
+Rotating a CONSTANT external field gives the exact finite-period Ward
+identity chi_N(0)=M_N/(4 beta). Hence
+
+ Q_N[v]=beta M_N sum_(t,j)|v_(j,t)-vbar_t|^2
+       +16 beta^2 sum_omega [chi_N(0)-chi_N(omega)]
+                                          |vbar_hat(omega)|^2. (2)
+
+Let B=K_(4beta)/lambda0 and V be multiplication by q_i. Then
+ C_N(k)=Tr(V B^k V B^(N-k))/Tr B^N>=0.
+In a positive-transfer eigenbasis each summand is an eigenvalue product
+times |V_ab|^2. Thus
+
+ chi_N(0)-chi_N(omega)
+       =sum_k C_N(k)(1-cos(k omega))>=0.                 (3)
+
+The entire Hessian (2) is positive semidefinite. Its common static
+rotation mode remains exactly zero. No sign-indefinite covariance has
+been discarded in obtaining this fact.
+
+2. PERIOD-UNIFORM GRADIENT CONTROL
+
+The preceding pinned-kernel note proved globally dominated
+Hilbert--Schmidt convergence to the three-dimensional Mehler kernel
+G(x,y)=exp[-3(|x|^2+|y|^2)/2+x dot y]. Put q=3-sqrt8.
+Multiplication also converges in weighted norms, since in exponential
+coordinates |sqrt(beta)q_i(x)|<=|x_i|. The Perron eigen-equation and
+the same Gaussian domination give a uniform Gaussian envelope for
+the normalized Perron eigenfunction phi.
+
+Consequently, for all sufficiently large beta, one may arrange
+
+ ||B-P_phi||<=rho=1/4, Tr B^2<=2,
+ beta||V phi||^2<=1, beta Tr(V^2 B^2)<=1,
+ beta<V phi,B V phi>>=1/72.                              (4)
+
+The limits justifying these strict choices are respectively
+q<1/4, (1-q^2)^(-3)<2, 1/(2sqrt8)<1,
+(1+q^2)/[2sqrt8(1-q^2)^4]<1, and q/(2sqrt8)>1/72.
+
+The ground contribution in the trace and Tr B^N<=2 imply
+C_N(1)>=1/(144 beta), uniformly N>=2. Expanding B^k=P_phi+R^k,
+where R is positive and ||R||<=rho, gives for1<=k<N
+
+ C_N(k)<=beta^(-1)[rho^k+rho^(N-k)+rho^(N-2)].            (5)
+
+For the residual term, use
+Tr(V R^k V R^(N-k))<=rho^(N-2)Tr(V R V R)
+<=rho^(N-2)Tr(V^2 B^2). The ground-ground term vanishes by O(3)
+symmetry, and the two mixed terms use ||V phi||^2.
+
+For discrete omega let d=min(k,N-k). Then
+1-cos(k omega)<=d^2(1-cos omega). The sum of the first two weighted
+geometric terms in (5) is at most40/27. For the third, use
+rho^(N-2)<=[rho^(2k-2)+rho^(2(N-k)-2)]/2 and bound d^2 by the
+corresponding k^2 or (N-k)^2. Its sum is at most4352/3375.
+Their total9352/3375 is below3. Together with the lower bound this
+proves the explicit, period-uniform comparison
+
+ (beta/9)(1-cos omega)
+ <=16 beta^2[chi_N(0)-chi_N(omega)]
+ <=48 beta(1-cos omega).                                (6)
+
+Combining (6) with M_N>=1-9/(8 beta), and increasing the beta threshold
+so beta>=9/4, bounds (2) above and below by fixed positive multiples of
+
+ beta sum_(t,j)|v_(j,t)-vbar_t|^2
+             +beta sum_t|vbar_(t+1)-vbar_t|^2.
+
+This is gradient coercivity, not a mass term. The upper bound in (6)
+also excludes a uniform positive mass or a stronger |omega|^alpha,
+alpha<2, on this common-staple quadratic mode from this estimate alone.
+
+For each FIXED N the exact weak-coupling limit is
+ beta chi_N(omega) --> 1/(6-2cos omega), M_N -->1,
+
+ Q_N[v]/beta -->sum_(t,j)|v_(j,t)-vbar_t|^2
+       +sum_omega 4(1-cos omega)/(3-cos omega)
+                                          |vbar_hat(omega)|^2. (7)
+
+3. FINITE NORMALIZED RESPONSE FOR ARBITRARY STAPLE HISTORIES
+
+For arbitrary unit staples u_(j,t), set
+s_t=sum_j u_(j,t), h_t=beta|s_t|<=4 beta, d_t=4 beta-h_t.
+Choose n_t=s_t/|s_t| when s_t is nonzero and any unit n_t otherwise.
+The change q_t=n_t r_t preserves Haar exactly and aligns the field to
+h_t r_t,0. Let P be the h=4 beta pinned law and Q the ALIGNED actual
+conditional law. Initially assume original temporal transports I.
+Set
+
+ E(n)=sum_t[1-Re(n_t* n_(t+1))],
+ B_cl=sum_t d_t+beta E(n).
+
+B_cl is exactly the conditional classical Wilson price of following
+q_t=n_t, apart from exterior-only factors which cancel in conditional
+normalization. Put c_N=E_P[r_t dot r_(t+1)] and
+A=log(Z_pinned/Z_actual). Schatten Holder applied to
+C_beta^(1/2)exp(h_t n_t dot q)C_beta^(1/2), followed by evenness and
+convexity of log Z_N(h), gives A>=0. Exact density algebra then gives
+
+ D(P||Q)=M_N sum_t d_t+beta c_N E(n)-A,
+                       0<=D(P||Q)<=B_cl.                (8)
+
+All partition functions and the entire time history are retained.
+For the actual normalized adjoint plaquette F_(j,t)=[4(q_t dot u_jt)^2-1]/3,
+its aligned source differs pointwise from F0(r)=[4r_0^2-1]/3 by at most
+(4/3)sqrt(1-(n_t dot u_jt)^2). Pinsker and its range width4/3 yield
+
+ |E_Q F_(j,t)-E_P F0|
+ <=(4/3)sqrt(1-(n_t dot u_jt)^2)+(2sqrt2/3)sqrt(B_cl).    (9)
+
+For equal unit staple axes and fixed h=4 beta, d_t=0, and (8) also
+proves the exact partition comparison
+
+              0<=log(Z_pinned/Z[n])<=beta c_N E(n).      (10)
+
+4. TEMPORAL GAUGE TRANSPORT HAS AN ADDITIONAL QUANTUM PRICE
+
+The actual temporal Wilson link data act as orthogonal maps R_t on
+quaternions. After alignment define
+Rtilde_t=L(n_t)^* R_t L(n_(t+1)), where L(n) is left multiplication.
+Under P let
+a_N=E[r_t,0 r_(t+1),0], b_N=E[r_t,1 r_(t+1),1].
+Positive-transfer traces show a_N,b_N>=0. O(3) symmetry gives the exact
+cost
+
+ B_full=M_N sum_t d_t
+       +beta sum_t[a_N(1-Rtilde_t,00)
+                    +b_N(3-Tr Rtilde_t,imag)].           (11)
+
+The same normalized-density calculation yields
+D(P||Q)=B_full-A, with A>=0 still valid. To prove this last inequality,
+write the original partition cyclically as Tr product_t(A_t U_(R_t)),
+where A_t=C_beta^(1/2)D_t C_beta^(1/2). Kinetic C_beta commutes with
+orthogonal transport. Schatten Holder and unitary invariance give
+|Tr product(A_t U_Rt)|<=product_t Z_N(h_t)^(1/N)<=Z_N(4 beta).
+The path-integral partition itself is strictly positive. Thus
+
+ 0<=D(P||Q)<=B_full
+       <=sum_t d_t+(beta/2)sum_t||I-Rtilde_t||_F^2.       (12)
+
+If Rtilde fixes the classical axis I, the b_N term can nevertheless
+remain nonzero. Dropping it would falsely price a quantum rotation at
+zero. The classical axis cost alone is insufficient for general
+temporal transports.
+
+There is a complementary exact long-period result for constant h=4 beta
+and stabilizer transports (conjugation rotations fixing I). Reframe them
+to one holonomy W. Since the pinned K commutes with conjugation,
+
+ Z_W=Tr(K^N U_W),
+ epsilon_N=sum_(j>=1)(lambda_j/lambda0)^N
+       <=(lambda1/lambda0)^(N-2)(Tr K^2/lambda0^2-1).
+
+The Perron vector is invariant. Trace norm and positivity therefore give
+
+ 0<=log(Z_N/Z_W)<=log[(1+epsilon_N)/(1-epsilon_N)]
+
+when epsilon_N<1. For sufficiently large beta, the proved pinned limit
+gives epsilon_N<=4^(1-N), and hence
+
+ log(Z_N/Z_W)<=(8/3)4^(1-N), N>=2.                       (13)
+
+For a single bounded insertion, the normalized expectation difference
+is at most4||F||inf epsilon_N/(1-epsilon_N). This controls a partition
+holonomy defect, not the KL cost near a specified twist seam: the latter
+still includes the transverse term in (11).
+
+5. COMPLETE SOURCES AND THE COST OF SUMMING FIBERS
+
+Choose retained worldlines such that no original plaquette contains two
+of them, and condition on their COMPLETE common exterior. Their aligned
+conditional laws factor, Q=product Q_i; take P=product P_i. Then
+
+ D(P||Q)=sum_i D(P_i||Q_i)<=sum_i B_full,i.                (14)
+
+For a complete bounded real joint source F, including sources coupling
+all retained fibers,
+ |E_Q F-E_P F|^2 <=osc(F)^2 sum_i B_full,i/2.
+For an L2 source the safe Hellinger comparison is
+
+ |E_QF-E_PF|^2
+ <=2(E_P|F-c|^2+E_Q|F-c|^2)D(P||Q),                    (15)
+
+for any constant c for which the norms are finite. Both source norms
+appear. An actual-law norm alone does not bound the pinned-reference
+norm, and reverse KL alone does not provide a one-sided chi-square bound.
+
+An apparent factor1/4 from charging one fiber to its four neighboring
+parallel exterior lines does not survive maximal packing. Retain a
+checkerboard of parallel lines in the two transverse directions, keeping
+transverse links I. Every outside line neighbors four retained lines.
+For coherent common axes n_t, each retained fiber has budget beta E(n),
+and equal checkerboard cardinalities make their summed budget equal to
+the ENTIRE outside temporal action. A further margin must retain the
+partition corrections A_i or exploit additional structure.
+
+6. A BETTER QUADRATIC RECOVERY QUANTITY
+
+For common axes n_t(epsilon)=exp(epsilon v_t), fixed h=4 beta and
+identity temporal transports, keep A in the exact identity
+D(P||Q_epsilon)=beta c_N E(n)-A. The second derivative is
+
+ D''(0)=2 beta sum_omega
+  [c_N(1-cos omega)-8 beta(chi_N(0)-chi_N(omega))]
+                                                |v_hat(omega)|^2. (16)
+
+For each fixed N, the exact pinned weak-coupling limit gives
+
+ D''(0)/beta -->sum_omega
+             2(1-cos omega)^2/(3-cos omega)|v_hat(omega)|^2. (17)
+
+Thus its leading low-frequency cost is fourth order, and its limiting
+ratio to beta E'' is at most1/2. Formula (17) at fixed N alone does NOT
+justify its use when N grows with a vanishing lattice spacing.
+
+There is, however, a uniform upgrade. On the common L2(R3) coordinate
+space let X_beta=sqrt(beta)q_i, X=x_i, and normalize B_beta by its
+Perron eigenvalue. The weighted kernel convergence proves
+B_beta --> B_infinity and X_beta B_beta --> X B_infinity in HS norm.
+Perron projection convergence then gives
+psi_beta=X_beta phi_beta --> psi_infinity. Transverse-reflection
+symmetry makes psi_beta orthogonal to phi_beta. With the uniform
+bounds (4), set
+
+ a_beta(k)=<psi_beta,B_beta^k psi_beta>, 0<=a_beta(k)<=rho^k.
+
+These converge for every fixed k and consequently in the weighted
+ell1 norm sum_k k^2|a_beta(k)-a_infinity(k)|, by geometric domination.
+The exact ground/excited decomposition for1<=k<N is
+
+ beta C_N(k)=[a_beta(k)+a_beta(N-k)+e_beta,N(k)]/[1+z_beta,N],
+ 0<=e_beta,N(k)<=rho^(N-2), 0<=z_beta,N<=rho^(N-2).
+
+The first bound uses Tr(X_beta^2 B_beta^2)<=1; the second uses
+Tr(B_beta-P_beta)^2<=1. This gives a uniform O(rho^(N-2)) error
+from the ground-plus-mirror terms. Divide the susceptibility difference
+by1-cos(omega), using d^2 with d=min(k,N-k) as in section2. The total
+thermal error is O(N^3 rho^(N-2)), uniformly in beta and omega.
+On the discrete frequency grid the mirror terms combine exactly to
+
+ 2 sum_(k=1)^(N-1) a_beta(k)(1-cos(k omega))/(1-cos omega).
+
+The infinite-sum tail is bounded by2 sum_(k>=N)k^2rho^k. Weighted
+ell1 convergence therefore controls all sufficiently large periods
+uniformly in frequency. For the finitely many smaller periods, trace
+continuity follows by writing the numerator using the two HS factors
+X_beta B_beta and bounded intervening powers of B_beta.
+
+For the Gaussian limit, the discrete susceptibility quotient is exactly
+1/[4(3-cos omega)] for EVERY N>=2. This proves the genuinely uniform
+limit
+
+ sup_(N>=2, omega!=0 on its discrete grid)
+ |beta[chi_N(0)-chi_N(omega)]/(1-cos omega)
+                   -1/[4(3-cos omega)]| -->0.            (17a)
+
+Choose beta large enough that this error is at most1/32. Since c_N<=1,
+the multiplier of beta E'' in (16) is at most
+(1-cos omega)/(3-cos omega)+8/32<=3/4. The zero mode vanishes exactly,
+and nonnegativity follows from relative entropy at its minimum. Hence
+
+       0<=D''(0)<=(3/4) beta E''(0)                     (17b)
+
+simultaneously for ALL N>=2 and all common-frame perturbations. This
+is a strict quadratic conditional estimate, not a finite-amplitude
+contraction for arbitrary exterior histories.
+
+This recovery quantity tensorizes for a complete conditional L2 source
+without a supremum bound. At epsilon=0, P=product P_i=Q_0 and the
+centered scores s_i of the aligned fibers are independent. For any
+FIXED complete joint F in L2(P),
+
+ |d/depsilon E_(Q_epsilon)F|_(epsilon=0)^2
+       <=Var_P(F) sum_i D_i''(0).                       (18)
+
+Indeed the derivative is Cov_P(F,sum_i s_i), and E_P s_i^2=D_i''(0).
+Up to the common orientation convention, each exact score is
+s_i=beta sum_t(v_(t+1)-v_t) dot Im(q_t q_(t+1)*).
+Using (17b) in (18) gives the period-uniform bound
+
+ |d/depsilon E_(Q_epsilon)F|_(epsilon=0)^2
+ <=(3 beta/4) Var_P(F) sum_(i,t)|v_(i,t+1)-v_(i,t)|^2.    (19)
+
+If the aligned source itself depends on epsilon, its explicit derivative
+must be added; (18) does not discard that term.
+
+These are conditional Euclidean estimates. Identifying their complete
+source norms and frame energies with the constructed theory's physical
+OS norm and Hamiltonian Dirichlet form is an additional obligation.
+Subsequent elimination also changes the remaining interactions. The
+mass gap and the needed collective comparison remain unproved.

@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonLocalProbeBounds
+
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.edge_cost
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.normalize_first_order
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.reciprocal_remainder
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.leading_cancellation
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.three_delays
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.recover_coefficient
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.three_error_budget
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.curvature_floor
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.two_delay_elimination
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.two_delay_recovery
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.loop_error
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.quaternion_dot
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.quaternion_volume
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.half_trace_product
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.anchored_minor
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.vandermonde_pair
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.consecutive_product
+#print axioms UnifiedTheory.Audit.WilsonLocalProbeBounds.translate_band

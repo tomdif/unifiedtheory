@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonCriticalStressBounds
+
+#print axioms UnifiedTheory.Audit.WilsonCriticalStressBounds.vertex_correction
+#print axioms UnifiedTheory.Audit.WilsonCriticalStressBounds.stress_psd
+#print axioms UnifiedTheory.Audit.WilsonCriticalStressBounds.gaussian_precision
+#print axioms UnifiedTheory.Audit.WilsonCriticalStressBounds.residual_pair
+#print axioms UnifiedTheory.Audit.WilsonCriticalStressBounds.orientation
+#print axioms UnifiedTheory.Audit.WilsonCriticalStressBounds.four_orientations
+#print axioms UnifiedTheory.Audit.WilsonCriticalStressBounds.parallel_count
+#print axioms UnifiedTheory.Audit.WilsonCriticalStressBounds.combined_trace
+#print axioms UnifiedTheory.Audit.WilsonCriticalStressBounds.pair_variance

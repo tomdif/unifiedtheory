@@ -1,0 +1,134 @@
+The action cost and entropy of a small-field block in homogeneous SU(2)
+20 November 2026
+
+1. A uniform estimate with the actual conditional normalizer
+
+Let b be the coefficient multiplying sum_p (1-Re U_p) in the Wilson
+action; Re is the normalized half trace. Work on any nondegenerate
+four-dimensional torus with sides >=4, or condition on exterior links
+of an interior block. Choose a positive density packing of m plaquettes
+in a box or a middle spatial slice. Each plaquette has a designated
+private link, these m links have no common action face, and each chosen
+plaquette contains just its own private link. A fixed orientation on
+every third lattice site suffices. Let S_B be the sum of the prices
+over any set B containing the chosen plaquettes. For any exterior to
+the m links and every s>=0,
+
+   Pr(S_B<=s | exterior) <= min(1,[C(1+b)s/m]^(3m/2)).                (1)
+
+Given the rest the private links are independent. Each has law with
+density proportional to exp(h.q) on the unit three-sphere, |h|<=6b.
+A Haar cap of radius (1+|h|)^(-1/2) about the mode has mass at least
+c(1+|h|)^(-3/2) and loses only a constant in the exponent. Hence the
+normalized density is <=C(1+b)^(3/2); this remains true after taking
+the individual plaquette product as the private variable. Under Haar,
+t=1-Re U has density (2/pi)sqrt(t(2-t)) on [0,2]. Integration on
+the simplex sum t_i<=s now gives the upper bound
+  [C(1+b)^(3/2) Gamma(3/2)]^m s^(3m/2) / Gamma(1+3m/2).
+The elementary Gamma factorial bound proves (1). This estimate uses
+the genuine Gibbs law and remains valid under arbitrary exterior
+weights. It also holds with a factor exp(D) after a change of action
+whose conditional oscillation in these private links is <=D.
+
+In particular for fixed s a physical block with m/(1+b)->infinity
+is overwhelmingly unlikely to have total price <=s. If m is of
+order a^(-3) on a middle spatial slice or a^(-4) in a spacetime box
+and b is of order log(1/a), its probability is <=exp[-c m log m].
+To have small-field probability >=delta for a fixed 0<delta<1 one
+must have s>=m delta^(2/(3m))/[C(1+b)]. The same asymptotic failure
+persists under perturbations of conditional oscillation o(m log[m/b]).
+
+There is a matching obstruction to enforcing uniform microscopic
+flatness by such a cutoff. Put one nontrivial link in a block with
+its full 6-face star, all other links equal to identity. If its
+chordal distance to the identity is u, each star face has that
+same chord and its price is u²/2. The total is 3u². Thus for 0<rho<2,
+  S_B<=s implies all plaquette chords <=rho for every field
+requires s<=3rho². (The sufficient inequality s<=rho²/2 follows
+from nonnegative prices.) Together with (1) this yields the necessary
+packing restriction m<=C_delta (1+b)rho² for a deterministic raw
+total-action cutoff which also has nonvanishing probability.
+
+For the small-field amplitude rho=O(log b/b) in Paper II.e,
+Definition 3.2, even one original plaquette lies in its cap with
+probability at most C(1+b)^(3/2)rho³=o(1), by the same normalized
+one-link law. For the total-action replacement in Paper V,
+Definition 3.1, the cutoff s=1/200 allows a concrete single link of
+angle 1/40: its six faces cost 6(1-cos(1/40))<1/200; their chord
+2sin(1/80) stays positive in every gauge. The total-action obstruction
+above applies to any threshold, beyond this particular constant.
+The block-counting assertion in (1) concerns sums over original
+microscopic plaquettes, as opposed to an action on a fixed number
+of already integrated coarse holonomies. No law for the latter is
+inferred by changing the symbol for the coupling. For the primary
+documents, versions and scope see
+PublishedRGDischargeAndTheWilsonMassVariationInput.txt.
+
+2. Even nearly central negative faces occur on a physical spatial cut
+
+In fact the largest plaquette price in any fixed physical spatial
+open cube tends to its absolute maximum, two, on the matched schedule
+b/log(1/a)->c_G=11/(3pi²). This holds uniformly on any fixed physical
+low-energy band and for arbitrary slab endpoints when a middle slice
+is observed. The target is -I in SU(2), distinct from the adjoint
+identity issue: an exactly negative central face looks flat in SO(3).
+For a full adjoint target law see
+UniformAdjointWilsonPlaquetteMinorizationOnPhysicalLines.txt.
+
+Here is a quantitative lower bound. At any fixed four-edge exterior
+the unnormalized trace score is the central plaquette and twenty
+external faces. Take a global conditional maximum, of central angle
+phi in [0,pi]. Use its own axis n so Re(exp(t n) U)=cos(phi+t);
+either axis suffices at the two poles. Move each of its four oriented
+links by the common rotation from section 1 of the adjoint note, with
+step d=(pi-phi)/4. The external score at step t is A cos t+B sin t,
+A<=20. Differentiating the full score at its maximum gives
+B=4sin(phi). At the new product -I the total score loss is at most
+
+  1+cos phi+20(1-cos d)-4 sin(phi)sin d
+    <= 2+20(1-cos(pi/4)) = kappa_- = 22-10 sqrt(2).                  (2)
+
+Uniformly in the pins, for 0<epsilon<=1/(1+b), one obtains
+
+ Pr(|U_p+I|<=epsilon | exterior)
+     >= c (1+b)^(-9/2) epsilon³ exp(-kappa_- b).                      (3)
+
+Indeed take the fiber of target -I and its own constrained maximum.
+Its nine free coordinates (three partial products) have uniformly
+bounded score Hessian. A ball of radius c/sqrt(1+b) about that
+maximum in those coordinates loses O(1) in the exponent. For the
+fourth partial product allow the whole Haar epsilon-cap at -I:
+this changes the score by O(epsilon), uniformly in the other links.
+The full conditional partition function is at most the exponential
+of its maximum score times b. These facts prove (3).
+The cost kappa_- is sharp on the identity exterior in the fixed
+target density. If the four link angles are t_i, reaching -I requires
+sum t_i>=pi. Decrease to sum pi. Averaging a pair at this fixed sum
+cannot increase its total price since cos((t_i+t_j)/2)>=0. Repeated
+averaging gives min sum(1-cos t_i)=4(1-cos(pi/4)), attained on a
+single axis. Each link carries five identity staples and the central
+face costs two, yielding (2) with equality in the Laplace exponent.
+
+There are M>=c a^(-3) disjoint four-edge blocks in each fixed physical
+spatial cube, with no action plaquette meeting two blocks. Given the
+entire complement, (3) and factorization show that the probability
+of no hit is <=exp[-c M(1+b)^(-9/2)epsilon³ exp(-kappa_- b)].
+For epsilon=a^p and 0<p<(3-c_G kappa_-)/3=0.0269056..., this is
+stretched-exponentially small in 1/a. On the event of a hit the
+price is >=2-epsilon²/2. On a four-dimensional physical interior
+box the analogous allowable exponent is (4-c_G kappa_-)/3.
+A polynomial union over prescribed cubes and time slices preserves
+the result. The endpoint-kernel argument in the adjoint note gives
+the same middle-cut failure bound times exp(2aE) for all unit vectors
+on a fixed physical energy band. It also applies to (1) for a
+small-total-action event on a middle slice. Multiple prescribed
+small-action times separated by at least two ticks cost the product
+of the endpoint bounds by the Markov gluing of positive kernels.
+
+These estimates give a constraint on coarse graining. Requiring
+a whole physical region of original links to satisfy a microscopic
+uniform small-field test removes almost all its equilibrium and
+low-energy weight. Integrating the many violating faces with a
+bound on the normalized, connected transfer is an additional step.
+Individual defects on a cut, including defects arbitrarily close to
+-I, do not by themselves imply a positive or a zero continuum gap.

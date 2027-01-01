@@ -1,0 +1,291 @@
+An intermediate time period on the physical Wilson mass-gap box
+20 November 2026
+
+1. A criterion at 8n/7 ticks
+
+Let Z(t,L) be the ordinary untwisted isotropic SU(2) Wilson partition
+with clock t and spatial sides L. Use the same probability Haar and
+action conventions for every partition. On L=(2n)^3 take t=floor(8n/7),
+q_0=2n/t. If on a mesh sequence n -> infinity with an tending to a
+finite positive constant the actual measurements satisfy
+
+   limsup [q_0 log Z(t,L) - log Z(2n,L)] <= 0.0342,                (1)
+
+then there is a uniform positive physical gap in the larger periodic
+spatial transfers and exponentially vanishing outer thermal tails.
+The source and continuum passage are as in OneRectangularWilsonBox-
+UnderPartialSpatialEnlargement.txt. This sufficient hypothesis is open
+on the physical Wilson trajectory. The combination cancels every common
+vacuum energy exactly. No Perron eigenvalue needs to be measured.
+
+The test also increases the range of the existing collision-entropy
+criterion on the original n by (2n)^3 rectangle. In particular
+
+   limsup H_2(n) <= 0.064,   H_2(n)=2 log Z(n,L)-log Z(2n,L),       (2)
+
+suffices, as does liminf lambda_0^n/Z(n,L)>exp(-0.032). The prior
+explicit one-site gate was H_2<=0.05. The direct test (1) can succeed
+for spectral shapes for which H_2(n) is large.
+
+2. Exact extremum for the two entropy terms in the dilation
+
+Write r=-log sum p_i^q for the complete spectrum of rho=K^t/Z(t,L),
+q>1. Define S=-sum p_i log p_i and D_q=-sum p_i^q log(p_i)/sum p_i^q.
+If r<(q-1)log 2 there is a unique d in (1/2,1] with
+
+             d^q+(1-d)^q = exp(-r).
+
+Then the binary distribution (d,1-d) simultaneously minimizes S and
+maximizes D_q over all spectra with this r. For the proof p_max>1/2
+follows from sum p_i^q <= p_max^(q-1). Also sum p_i^q <= p_max^q+
+(1-p_max)^q forces p_max>=d, and all remaining p_i<=1-d. Make a
+random variable X equal to p_i^(q-1) with probability p_i. Its
+mean is exp(-r), and it has no values inside ((1-d)^(q-1),d^(q-1)).
+The binary X has the same mean and sits on the two endpoints.
+The chord of any convex function on this interval minorizes the
+function outside it. Apply this to -log X and X log X to obtain the
+two stated extrema, dividing by q-1 or by (q-1)exp(-r) as necessary.
+Zero p_i carry no probability. Approximation by truncation or the
+same integrated affine bound covers infinite Shannon entropy.
+
+Put x=(1-d)/d and y=log(1/x). The binary entropy terms are
+
+   B_q(x)=q log(1+x)-log(1+x^q),
+   S_bin=log(1+x)+y x/(1+x),
+   D_bin=log(1+x)+y x^q/(1+x^q).
+
+Thus S-4D_q >= F_q(x), where
+F_q(x)=y[x/(1+x)-4 x^q/(1+x^q)]-3log(1+x). The function B_q
+is strictly increasing on 0<x<1. For q=7/4, F_q(x)>0 on
+0<x<=0.0204. The endpoints are F_(7/4)(0.0204)>0.00010
+and B_(7/4)(0.0204)>0.03424. One way to check positivity all
+the way down to zero is to differentiate F_q(exp(-y))/exp(-y)
+in y for y>=3.4. The first term y/(1+x) has derivative >=1/(1+x).
+The magnitude of the derivative of 3log(1+x)/x is <=3x/2, by
+log(1+x)/x=int_0^1 (1+xu)^(-1)du. The derivative of
+y exp(-(q-1)y)/(1+exp(-qy)) is negative on this interval for
+7/4<=q<=2, since 1-(q-1)y+qy x^q/(1+x^q)<0 there. These facts
+give strict increase in y. The critical x is approximately
+0.0204728897, corresponding to B_(7/4) approximately 0.03435829.
+The conservative constants in (1)-(2) allow rounding and strict slack.
+For reproducible rational margins, bisect x^7 to locate its fourth
+and eighth roots between consecutive multiples of 10^(-14). For a
+logarithm of u>=1, remove powers of two and evaluate both log 2 and
+the logarithm on [1,2] with v=(u-1)/(u+1). The first 25 terms of
+2 sum v^(2k+1)/(2k+1) bound it from below, and the remaining tail
+is <=2 v^51/[51(1-v^2)]. Substitution at x=204/10000 bounds
+F_q(x)>0.00010470, B_q(x)>0.03424017 and B_2(x^(7/8))>0.06418968.
+
+3. One-site geometry, with a finite entrance into the small-entropy region
+
+Start with fixed rational q=7/4 at clock m divisible by four and
+spatial side L=qm. Put h(m)=q log Z(m,L^3)-log Z(qm,L^3).
+In the next step increase the three sides from qm to q(m+4), one
+at a time at clock m, then increase the clock from m to m+4.
+For each spatial change set s=1+4/m. Under exchange with the
+changed axis Z(qm,new)=Z(sqm,old), and the positive transfer in
+that direction gives Z(m,new)<=Z(m,old)^s. Concavity of the moment
+exponent R_q=-log Tr rho^q gives exactly
+
+       R_q(new,m)<=R_(qs)(old,m)<=R_q(old,m)+q(s-1) D_q(old,m).
+
+At fixed spatial geometry the clock change obeys exactly
+
+               d R_q/d log t = q(D_q-S).
+
+The formulas use only integer lattice geometries in space and ordinary
+real spectral powers on one fixed spatial geometry for the last
+derivative.
+
+Here are details that avoid assuming spatial differentiability of
+Wilson's finite-volume spectrum. Fix a positive small level h_low
+and an upper level h_hi with h_hi<B_q(0.0204). Suppose h(m) lies
+in [h_low,h_hi]. During the three spatial changes each upward increment
+is O(1/m), uniformly: the binary upper bound for D_q is bounded on
+a slightly larger compact interval reaching down to zero. During
+the clock change R_q is nonincreasing. Choose C large and fixed.
+If any intermediate value drops below h(m)-C/m, all succeeding
+spatial increases total at most C'/m and C can exceed C'+1.
+This gives h(m+4)<=h(m)-1/m. Otherwise all intermediate values
+lie within O(1/m) of h(m). On the positive compact interval the
+two binary entropy functions of r are continuously differentiable.
+The three spatial increments and the clock derivative then give
+
+  h(m+4) <= h(m) - (4q/m) F_q(B_q^(-1)(h(m))) + O(1/m^2).        (3)
+
+This is an upper inequality in the second case, with the error
+uniform on the compact interval. Thus some c>0 gives h(m+4)<=
+h(m)-c/m in either case for sufficiently large starting m. Summing
+the harmonic decrement reaches h<h_low by m<=C_low m_initial with
+C_low fixed and independent of the cutoff. Overshooting the lower
+level costs nothing. This proof handles initial r<h_low directly.
+
+To handle the integral alignment in (1) choose n'=7 ceil(n/7).
+Keeping the original t, raise the three spatial sides from 2n to
+2n', one at a time. Use the spatial increment bound at q_0=2n/t
+for each still unchanged side. Each costs O(1/n) in R_(q_0)
+uniformly in the cutoff by the binary upper bound (q_0 stays near
+7/4). Now use R_(7/4)<=R_(q_0) and heat at the fixed spatial box
+to 8n'/7>=t. The new exact rational-aspect seed still lies below
+B_q(0.0204), with uniform slack on the fine tail.
+
+4. Exponential propagation after the entrance
+
+It suffices to choose h_low small enough once. If x_m denotes the
+TOTAL odds 1/p_max-1 on the matched (qm)^3 box, then small h(m)
+gives x_m<=exp(h(m)/(q-1))-1. For any partial enlargement of a
+single side from qm to sqm, 1<=s<=2 with integral lengths, the same
+spatial inequality gives
+
+             p_new >= p_old^(2q/(q-1)).
+
+Indeed Tr rho_new^q>=Tr rho_old^(qs)>=p_old^(qs) and
+Tr rho_new^q<=p_new^(q-1). Iterating three times gives total odds
+after partial spatial enlargement <=(1+x_m)^A-1, A=[2q/(q-1)]^3.
+Choose a fixed C>=2A with (1+x)^A-1<=Cx near zero and enter at
+x_m<=1/(2C^2). Doubling the clock squares the individual relative
+excited weights, so x_(2m)<=C^2 x_m^2. It follows at dyadic m_j=2^j m
+that x_(m_j)<=2^(-2^j)/C^2. To cover any integer outer side
+N>=qm choose qm_j<=N<2qm_j and enlarge partially. Every individual
+excited eigenvalue of the Perron-normalized N-box transfer raised
+to m_j is <=Cx_(m_j). The sum of its Nth powers is at most
+(Cx_(m_j))^(N/m_j). This gives a physical energy floor >=
+log(2)/(am) and a thermal remainder <=exp[-log(2) N/m]. The entrance
+guaranteed am <= C_low a m_initial. The constants are inefficient
+but are positive uniformly along the original matched physical
+sequence. Only the coarse criterion is assumed.
+
+5. A binary interpolation at the original clock
+
+For an initial n divisible by seven let q=7/4, s=8/7 and M_v=Tr rho_n^v.
+Then h(8n/7)=q log M_s-log M_2. At fixed M_2>1/2 apply the chord
+argument of section 2 to X=p_i and the concave function X^(s-1).
+It proves M_s <= d^s+(1-d)^s for the binary law with the same M_2.
+Hence the target h at the later clock is at most B_q(z^s), where
+B_2(z)=H_2(n). The implication is sharp on general spectra.
+For z=0.0204^(7/8), B_2(z)>0.06418. Consequently (2) puts the
+new h strictly below B_q(0.0204), with uniform slack. At unaligned
+n first enlarge from 2n to 2n' as in section 3 at q=2, then heat
+from n to n'. This raises H_2 by at most O(1/n). Purely in terms
+of the old p_max, H_2<=-2log p_max gives the stated sufficient score.
+Keeping the exact root of F_q instead gives the open H_2 threshold
+0.0643835720... at q=7/4. At q=2 without this interpolation the
+corresponding open threshold is 0.0594257219....
+
+Finally the direct intermediate-period test allows spectra outside
+the original almost-pure-state criterion. At the original n-clock
+take one leading weight and d excited relative weights all equal
+to d^(-alpha), 7/8<alpha<1. The Perron fraction tends to zero.
+At 8n/7 their new sum d^(1-8alpha/7) tends to zero, and h tends
+to zero as well. This is a spectral illustration of the extra
+information in the intermediate partition function. It prescribes
+no Wilson eigenvalue multiplicities and supplies no value for (1).
+
+As a massless gauge check take the zero-mode-removed, three-color
+Maxwell oscillator theory projected to global SU(2) singlets, as
+specified in ContinuousWilsonBoxDilationAndTheSingletThermalStressTest.txt.
+On side L it already has 78 orthogonal two-oscillator color singlets
+of energy 4 pi/L (twelve momentum/polarization choices and their
+unordered pairs). At the intermediate aspect t/L=4/7 its total
+excitation odds are at least 78 exp(-16 pi/7)>0.059. Hence
+R_(7/4)>=(3/4)log(1+78 exp(-16 pi/7))>0.0429. The direct criterion
+also rejects this particular massless comparator. It checks the
+observable on one oriented geometry; no isotropic family assumption
+on the projected oscillator model is needed for this calculation.
+
+6. The actual high-temperature side in every electric and magnetic sector
+
+There is a nonperturbative way of testing what the intermediate
+thermal moment sees before the physical clock. The periodic
+mesoscopic Wilson trace of OpenWilsonSlabPerronEdgeAndTemporal-
+Anisotropy.txt section 7 has the SAME leading coefficient pi^2/15
+in each of the 64 individual electric and magnetic flux sectors,
+even though extracting an electric sector by Fourier cancellation
+of eight positive twisted partition functions can lose precision.
+
+Let m be any of the eight magnetic twists, e any electric character.
+On N^3 choose the center surface representative with at most 3N
+spatial faces per slice. Normalize all one-link convolutions C_b to
+have Haar integral one; z_b=int exp[-b(1-Re g)]dg and k_b(1)=1/z_b.
+Write Z_m(s)=Tr_phys K_m^s, Z_(m,e)(s)=Tr(P_e K_m^s).
+There is an absolute C such that, for b>=1, integer s>=1, N>=5,
+
+       0 <= log [Z_m(s)/Z_(m,e)(s)]
+          <= C [bNs+N log(2+b)].                                 (4)
+
+To see this choose three vertex-disjoint noncontractible elementary
+straight rings, one in each direction. They exist, for example with
+coordinates (x,0,0), (0,y,1), (1,1,z). Let B be their 3N vertices.
+Delete all at most 12N magnetic plaquette factors touching ring edges,
+at every slice. The remaining transfer K' is a tensor product of
+the exterior graph transfer and the 3N free link convolutions prior
+to projection. On each gauge and electric sector K_m=D K' D, with
+exp(-12Nb)<=D<=1. The nonzero eigenvalues are those of
+K'^(1/2) D^2 K'^(1/2). Thus deleting the factors increases all the
+ordered eigenvalues and costs at most exp(24Nbs) in their s-power
+sums. This applies also to twisted spatial plaquettes, whose prices
+still lie in [0,2].
+
+Write Z_ext for the fully gauge-invariant exterior trace at clock s.
+Decompose its Hilbert space by its electric character f. For each
+f embed it isometrically into the desired e of the deleted model
+by tensoring with the fundamental (unnormalized) Wilson character
+of each ring where the bit of e-f is one, and the constant on
+every other ring. Each ordered ring product is Haar under product
+Haar on its N edges. Its fundamental character is normalized in
+L2, invariant under all site gauges, and odd under the center
+sheet crossing that ring. It is a convolution eigenfunction with
+eigenvalue r_1(b)^N, r_1=I_2(b)/I_1(b). The exterior f subspaces
+remain mutually orthogonal. Consequently
+
+                 Z'_(m,e)(s) >= r_1(b)^(3Ns) Z_ext.
+
+The number r_1(b) is bounded below by r_1(1)>0 for b>=1, since
+the derivative of the Wilson mean real part is a variance.
+
+For the upper bound on Z'_m disregard the Gauss constraints at
+B and trace the free links without projection. The free factors
+each cost at most Tr C_b^s<=Tr C_b=1/z_b<=C(1+b)^(3/2). Releasing
+the B Gauss constraints on the exterior graph also costs at most
+[C(1+b)^(3/2)]^(3N) in its trace, independent of s. Indeed on the
+ordinary exterior periodic path let H_x be its temporal Polyakov
+product for each x in B. Their joint density at the identity equals
+the ratio of the relaxed trace to Z_ext. Fixing these products to
+one and transforming links successively by their temporal site
+transports makes every temporal link at B the identity, retaining
+all other temporal gauge integrals; normalized Haar gives no
+Jacobian factor. Equivalently use the commutation of the transfer
+with the vertex actions to move all temporal twists to one seam.
+To bound the density, fix all spatial and temporal links except
+the final-tick temporal links at B. Each site has a conditional
+tilt of magnitude <=6b, whose density with respect to Haar is
+<=C(1+b)^(3/2) by integrating a cap of angle (1+6b)^(-1/2)
+about its maximizer. Averaging preserves the bound when only some
+of these sites are conditioned upon, so the chain rule bounds the
+joint density by the displayed product, even for adjacent sites.
+Temporal products differ from these variables only by fixed group
+translations. This argument works also on the graph with the
+ring edges absent. Combining the lower and upper estimates proves
+(4).
+
+Changing magnetic twist on the original torus changes the s-tick
+action by at most 6Nbs, since at most 3N faces per slice are
+flipped. Hence |log Z_m(s)-log Z_0(s)|<=6Nbs. At fixed N,b the
+corresponding Perron logarithms differ by <=6Nb by taking s-th
+roots; (4) likewise compares each sector's own edge to the magnetic
+Perron root. In particular, for b comparable to log N and
+1<<s<=b^(1/9000), the actual result of section 7 of the open-slab
+note and (4) give, uniformly over the finite set of fluxes,
+
+   (s^3/N^3) log[Z_(m,e)(s)/lambda_(0,0)^s] -> pi^2/15.            (5)
+
+One may instead subtract the actual Perron energy of the selected
+sector with the same limit. Multiplying the error in (4) by s^3/N^3
+costs O(b s^4/N^2+s^3 log(2+b)/N^2), which tends to zero. Thus
+even at m=e=0 a very large population remains above the unique ground
+in this range of clocks. For any fixed q>1 and integer aligned s,qs
+within the window, (5) gives the genuine moment exponent per spatial
+site times s^3 tending to (q-q^(-3))pi^2/15 in EVERY projected
+sector. At clock comparable to N, (4) only controls log ratios up
+to order bN^2; neither (4) nor the short-clock asymptotic supplies
+the order-one physical criterion (1).

@@ -1,0 +1,383 @@
+COMPLEX ZEROS OF THE WILSON SPATIAL CONTRAST ON THREE TIME COVERS
+Analytical research note, 2026-11-18
+
+1. The two inputs and the observable
+
+Use the eight translated masks of SpatialPlaquettePartitionAndWilsonThermalCurvature,
+sections 3 and 5. Fix an admitted physical period P, the same even
+spatial side N on each cover, and n=N=P/a. Take the original coupling
+beta on the matched trajectory, beta comparable to log N at fixed P.
+On the h-fold time cover, h=1,2,3, write
+
+ X_h = beta sum_(space faces, time) (8 1_mask - 1) Re U_f,
+ Z_h(z) = Z_h(0) E_(0,h) exp(z X_h),
+ Q(z) = Z_1(z) Z_3(z)/Z_2(z)^2,       B(s)=log Q(s),  s real.
+
+All the integrals use the original compact Wilson path space. At s=0
+the action is homogeneous. The coordinate z changes a contrast of
+spatial plaquette couplings, keeping the temporal coupling fixed.
+Finite path integration gives entire Z_h, positive everywhere on the
+real line, with |X_h|<=Y=C(1+beta)nN^3. The log on the real axis
+always denotes the real logarithm. Orders of zeros in Q are signed,
+including a factor -2 for the middle cover.
+
+Two previously derived REAL inequalities are the physical inputs.
+PositiveInterboxCouplingsAndThreeCoverDecay, section 6, gives constants
+c,d>0 and a polynomial prefactor such that for sufficiently large N
+
+   0<=B(s)<=E_N=poly(N) exp[-cN/(1+beta)]
+   for 1-delta<=s<=1,            delta=d/[beta(1+beta)].            (1)
+
+The positive-band argument in SpatialPlaquettePartitionAndWilsonThermalCurvature,
+section 5, gives, under the granted homogeneous construction, the
+four-copy source bound, ordered source convergence, and one nonzero
+physical time-difference source, for all sufficiently large admitted P,
+
+                liminf_mesh B(0) >= c_F exp(-Pu) > 0.               (2)
+
+The constants c_F,u depend on the fixed source. The threshold for N
+may depend on P. Nothing below exchanges these limits. The complex
+analysis uses (1) on its real interval only.
+
+2. An actual lower bound on the number of distinct uncanceled zeros
+
+For fixed 0<k<1 and every sufficiently large fixed admitted P, the
+distance-2/(k log N) neighborhood of [0,1] in the contrast plane
+contains at least
+
+                c_k N^(1-k) / [(log N)^2 log log N]                (3)
+
+DISTINCT points where Q has a zero or pole, for sufficiently fine
+meshes. Equivalently, these are partition-function zeros with nonzero
+net order across the covers. Complex conjugates count as distinct.
+The assertion is conditional on (1)-(2). It locates points near the
+interval as a whole. It does not locate them at s=0.
+
+Here are details of the estimate. Put L=k log N, t=exp(-L),
+xi=1-gamma t with 1/3<=gamma<=2/3, and use the disk coordinate
+
+ z(w)=1+log(1-xi w)/L,           w_*=(1-t)/xi,       z(w_*)=0.
+
+Use the principal logarithm. This map is univalent on a neighborhood
+of the closed disk. Its image there (on |w|<=1) has real part between
+-log(3)/L and 1+log(2)/L and imaginary part of modulus <=pi/(2L).
+The distance to [0,1] is therefore <2/L. Choose gamma avoiding
+partition zeros on the image of |w|=1. This is possible because
+the compact tube contains finitely many zeros at each mesh, and each
+zero excludes at most one value of xi by |1-exp(L(z-1))|=xi.
+Also 1-w_* is comparable to t, and |z'|<=3/(Lt) on the disk.
+
+At any real x, |Z_h(x+v)/Z_h(x)|<=exp(Y|v|). Jensen's formula at
+1 with outer radius 3 bounds the total individual zero multiplicity
+in |z-1|<=2 by 3Y/log(3/2) for each h. A limiting outer radius
+handles any boundary zero. The image disk lies in this count for
+large L. In the whole complex plane a zero has |Im z|>=pi/(2Y),
+since Re E_(x,h) exp(i y X_h)>0 for |y|Y<pi/2.
+
+Let A be the divisors of Q in the w disk, counted once per distinct
+point, and m_alpha their signed nonzero orders. Then sum |m_alpha|<=CY.
+For alpha in A set
+
+ d_alpha(w)=(1-w/alpha)/(1-conj(alpha)w).
+
+The zero-free quotient Q(z(w))/prod d_alpha(w)^m_alpha has a
+holomorphic logarithm H with H(0)=B(1). Its coefficients satisfy
+
+                    |[w^j]H|<= C(Y+1),    j>=1.                    (4)
+
+Indeed q_h(w)=Z_h(z(w))/Z_h(1) has q_h(0)=1 and
+log|q_h|<=2Y on the disk. On its boundary the normalized mean of
+log|q_h| is nonnegative by Jensen. Its mean absolute log modulus is
+therefore <=4Y. Also Jensen gives sum log(1/|alpha|)<=2Y for the
+zeros of each q_h counted with their individual multiplicities.
+On the boundary log|d_alpha|=log(1/|alpha|). Combine these facts for
+the three covers and |B(1)|<=E_N to bound the boundary mean of
+|Re H| by C(Y+1). The positive Fourier coefficients of Re H are
+half the corresponding Taylor coefficients of H. This proves (4).
+
+Write f(w)=B(z(w)) on the real diameter, and use f' in the disk for
+the meromorphic logarithmic derivative of Q composed with z (the
+derivative is with respect to w). The function
+
+        G(w)= f'(w) prod_(alpha in A) (w-alpha)/(1-conj(alpha) w)
+
+is holomorphic. Each singularity of the logarithmic derivative is a
+simple pole, regardless of its residue m_alpha. For |w|<=r<1,
+
+             |G(w)|<= C(Y+1)/(1-r)^2.                               (5)
+
+Indeed (4) bounds H' this way. The remaining terms in f' are
+m_alpha (1-|alpha|^2)/[(w-alpha)(1-conj(alpha)w)]. After multiplying
+by the product one factor cancels the pole and the others have
+modulus at most one in the disk. Sum |m_alpha|<=CY.
+
+Choose b=min(1/8,L delta/8), of order 1/log N. For w in [0,b],
+z(w) lies in [1-delta/2,1]. On the real strip |B''|<=4Y^2 by the
+variance formula. A backward difference of step sqrt(E_N)/Y stays
+in [1-delta,1] and gives |B'|<=C Y sqrt(E_N) there at these z(w).
+Since |z'|<=2/L on [0,b], (1) gives |G(w)|<=C(Y+1)sqrt(E_N).
+
+The following real-node interpolation estimate applies to G and H.
+Take K+1 equally spaced nodes x_j=jb/K, j=0,...,K, with Lagrange
+basis l_j. For w in [b,w_*], sum |l_j(w)|<=(2e/b)^K: bound each
+numerator factor by 1 and sum 1/[j!(K-j)!] times (K/b)^K.
+Let r=(1+w_*)/2. For a holomorphic U on the disk and b<=w<=w_*,
+the Cauchy interpolation remainder satisfies
+
+ |U(w)-sum l_j(w)U(x_j)|
+ <= r sup_(|v|=r)|U(v)| /(r-w_*) (w_*/r)^(K+1).                   (6)
+
+On the contour each node contributes a factor
+|w-x_j|/|v-x_j|<=(w_*-x_j)/(r-x_j)<=w_*/r. This proof keeps the
+constants even for closely spaced nodes. In particular log(r/w_*)
+is bounded below by c t.
+
+In (5)-(6) take K=floor(c_0 N/(log N log log N)) with c_0>0
+sufficiently small relative to (1). The node term remains bounded by
+exp(-c_1 N/log N). The contour term is a polynomial in N times
+exp(-c_2 Kt). Including [0,b] using the direct bound gives
+
+  sup_[0,w_*] |G| <= exp[-c_3 N^(1-k)/(log N log log N)].           (7)
+
+By (1)-(2) the real mean value theorem gives an x in [0,w_*] with
+|f'(x)|>=c(P)>0. For any alpha in A, z(x) is real and
+|z(alpha)-z(x)|>=pi/(2Y). Integrate the derivative bound for z
+along the straight segment in the disk. It follows that every
+Blaschke factor at x has modulus >=pi L t/(12Y), using
+|1-conj(alpha)x|<=2. Thus |G(x)|>=c(P)[pi L t/(12Y)]^|A|.
+Combining this with (7) and log(Y/(Lt))=O(log N) proves (3).
+
+For example k=1/2 gives c sqrt(N)/[(log N)^2 log log N] points
+within distance 4/log N. One can also set L=log log N in the same
+proof. Then b is of order (log log N)/(log N)^2, t=1/log N, and the
+same choice of K gives c N/[(log N)^3 log log N] distinct points
+in the wider but still shrinking distance-2/log log N neighborhood.
+
+3. Recovering the homogeneous thermal curvature from the same zeros
+
+Set k=1/2 and K=floor(N^(2/3)) in the same construction. For real
+w and each alpha define the real kernel
+
+ J(w,alpha)=log|d_alpha(w)| - sum_(j=0)^K l_j(w) log|d_alpha(x_j)|.
+
+Then at each fixed admitted P satisfying the real upper input (1),
+for every p>0,
+
+                B(0)=sum_(alpha in A) m_alpha J(w_*,alpha)
+                       + O_P,p(N^(-p)).                              (8)
+
+In fact f=Re H+sum m_alpha log|d_alpha| on the diameter. Subtract
+its interpolant. The interpolation of f from the nodes contributes at
+most E_N(2e/b)^K. For H, (4) gives sup_(|v|=r)|H(v)|<=C(Y+1)/(1-r).
+Apply (6) and take the real part. The remaining error is at most
+C(Y+1)t^(-2)exp(-c Kt). The two error bounds are superpolynomial
+since K log(2e/b)=O(N^(2/3) log log N) and Kt is of order N^(1/6).
+Equation (8) uses only (1) and compact path integration; (2) is
+needed for the lower count. Large extrapolation coefficients make
+(8) an analytical identity with an error estimate, not a stable
+numerical recipe at continuum cutoffs.
+
+There is also an exact full-plane identity at each finite cutoff.
+Every Z_h is entire of exponential type and Z_h(0)>0. The genus-one
+Hadamard product, with exponential polynomial of degree at most one,
+gives its log ratio at 1 as (log Z_h)'(0) plus the sum of
+log|1-1/zeta|+Re(1/zeta) over its zeros. This includes polynomials
+and zero-free factors. Since the tail is O(|zeta|^(-2)), it converges
+absolutely for each h by Jensen's linear counting bound. The first
+derivative vanishes by translation symmetry of each homogeneous cover.
+Thus, with the same signed orders now throughout the plane,
+
+   B(0)=B(1) - sum_zeta m_zeta [log|1-1/zeta|+Re(1/zeta)].          (9)
+
+Zeros of the individual positive measures can be numerous. Equations
+(8) and (9) describe two different ways of retaining their cancellations.
+A positive exponential upper rate in P for the mesh-first signed
+quantity in (8) would prove a gap for the reconstructed Hamiltonian
+under ThreeCoverThermalCurvatureAndSourceDifferenceBands, section 3.
+The count (3) gives neither that upper rate nor its negation.
+
+4. A test of what the zero information implies about physical mass
+
+In the positive six-state example of SpatialPlaquettePartitionAndWilsonThermalCurvature,
+section 4, take 0<d<a_0<1, sigma=log(a_0/d), B_0=(1+2a_0 d)/3.
+Along the actual exponential interpolation of the amplitudes the
+two block mean squares are A=(1+2a_0 d cosh(sigma z))/3 and B_0.
+With mixing parameter e, the two nonzero eigenvalues satisfy
+
+ sum lambda=(1-e/2)(A+B_0),     product lambda=(1-e) A B_0.
+
+This follows from the two-block compression, or from the trace and
+determinant of diag(A,B_0) times the stochastic two-block matrix.
+It holds analytically, so no branch ordering at complex z is needed.
+Choose e=1-exp(-a m), fine step a=P/n, m>0. At z=0 the physical
+excitation energy is exactly m on every mesh. Nevertheless the
+3n-cover contributes uncanceled zeros approaching that very endpoint.
+To see this put theta=pi/(3n), b_e=sqrt(1-e)/(1-e/2), and solve
+
+  A/B_0=exp[2i arccos(b_e cos(theta/2))].
+
+Then (sum lambda)/(2 sqrt(product lambda))=cos(theta/2) for the
+near-positive square root, giving eigenvalue ratio exp(+/-i theta).
+The 3n trace vanishes and the n and 2n traces are nonzero. With
+d_0=a_0 d sigma^2/(1+2a_0 d), the near-zero complex solution obeys
+
+      n z^2 -> i sqrt((mP)^2+(pi/3)^2)/d_0.
+
+Indeed b_e=sech(a m/2) and A/B_0=1+d_0 z^2+O(z^4).
+
+There is a gapless comparison using the SAME positive blocks. On
+mesh a take the tensor product for j=1,...,floor(1/a) with m_j=1/j.
+The single-step transfer depends on a and j, independently of the
+chosen time cover. The contrast is a sum of bounded per-step terms,
+with |X_h|<=C n/a. For real 1/2<=s<=1 the block eigenvalue ratio
+is uniformly below one at small a: at e=0 it is B_0/A(s)<1 and
+0<=e<=a. Thus the real terminal curvature is <=C a^(-1)exp(-c n).
+In the homogeneous model a one-block excitation has energy 1/j for
+each fixed j. After mesh then period limits the finite-subsystem
+vacua define the product ground state; centered one-block sources
+create these excitations and their energies accumulate at zero.
+This test concerns a transfer model, not the Wilson path integral.
+
+More quantitatively set b(x)=log(1+exp(-x))+log(1+exp(-3x))
+-2log(1+exp(-2x)). The exact homogeneous mesh limit of the signed
+curvature is sum_(j>=1) b(P/j). Here b(x)=x^2/4+O(x^4) near zero
+and b(x)=O(exp(-x)) at infinity. As P grows this sum divided by P
+is a Riemann sum tending to
+
+    integral_0^infty b(x)/x^2 dx = (3 log 3 - 4 log 2)/2 > 0.       (10)
+
+For the integral, integrate by parts and write b'=-g(x)-3g(3x)
++4g(2x), g(x)=1/(1+exp(x)). Integrating [g(cx)-g(x)]/x gives
+-g(0)log c by scaling truncated integrals. For the Riemann limit
+use j/P as variable; its integrand is b(1/y), integrable at both
+ends with tail bounded by C/y^2. By contrast one block of fixed mass
+m gives b(Pm) asymptotic to exp(-Pm). This tests the physical-period
+dependence explicitly. Positivity, the real terminal estimate,
+bounded exponential type and the existence of finite-energy sources
+are compatible with both behaviors. Deciding (8) for the isotropic
+four-dimensional Wilson measure requires a further dynamical estimate.
+
+5. The extensive individual terms for the compact Wilson measure
+
+One can estimate the size of the terms before taking the difference
+of covers directly from the SU(2) integration-by-parts bound in
+PlaquetteContactVarianceAndReplicaSeamOverlap, section 1. Write
+V_h=h n N^3. The contrast coefficients have squared sum 21 beta^2
+V_h, using the eight-mask density separately in each of three
+spatial orientations. The real couplings are bounded by 8 beta all
+along [0,1]. The cited finite-volume covariance estimate gives
+
+ (log Z_h)''(s)=Var_(h,s) X_h >=
+  21 beta^2 V_h * 4/[264 * 52^2 * (1+8 beta)^2] >= c V_h
+
+for beta>=1. Since (log Z_h)'(0)=0, the individual contrast cost
+log[Z_h(1)/Z_h(0)] is at least c V_h/2. This extensive contribution
+has to be retained when applying (9) to individual covers.
+
+In fact there are at least c' V_h individual zeros, counted with
+multiplicity, in |z-1/2|<=C(1+beta). To see this, differentiate
+the full-plane product twice on the real segment. Its log second
+derivative is the real part of -sum_zeta (s-zeta)^(-2). Fix a
+nonnegative smooth weight phi of integral one supported in (1/4,3/4).
+The integral of the real second derivative against phi is >=c V_h.
+Each zero contributes at most a fixed constant in absolute value:
+integrate twice by parts to get integral phi''(s)log|s-zeta| ds.
+For bounded zeta the logarithmic singularity has bounded integral
+uniformly over complex centers, by comparison of its negative part
+to log^-(|s-Re zeta|). For large zeta subtract log|zeta| inside the
+integral using integral phi''=0. Furthermore, for |zeta-1/2|>R>=2
+the original weight is O(|zeta-1/2|^(-2)). Jensen at 1/2 gives at
+most C (1+beta)V_h r zeros in any radius-r disk about 1/2, by using
+outer radius 2r. Summing over dyadic annuli bounds the absolute tail
+by C(1+beta)V_h/R. At R=C_0(1+beta) for sufficiently large C_0
+this is at most c V_h/2. The single-zero bound yields the claim.
+This is a separate statement from (3): here multiplicities count,
+the disk grows with beta, and exact cancellations across covers
+are allowed. The covariance floor is a local Wilson estimate; it
+leaves the signed physical-period upper bound undetermined.
+
+One can explicitly test whether adding extensive SU(2) contact
+fluctuations to the examples of section 4 distinguishes their gaps.
+Multiply EACH single-step transfer by the scalar
+
+ [p(beta(1+7z)) p(beta(1-z))^7]^(3N^3/8),
+ p(x)=integral_SU(2) exp(x Re U)dU = 2 I_1(x)/x,  p(0)=1.
+
+The integer power uses even N. These are independent SU(2) Haar
+plaquette variables with the actual positive local Wilson weights;
+their independence is the comparison assumption. If chi=(log p)'',
+each set of eight contributes
+
+    49 beta^2 chi(beta(1+7s)) + 7 beta^2 chi(beta(1-s))
+
+to the second derivative. For x>=0, chi(x)>=c/(1+x)^2. Indeed
+chi is a strictly positive variance and is continuous on compact
+intervals. In the tilted Haar law the density of y=x(1-Re U) is
+proportional to exp(-y) sqrt(y) sqrt(2-y/x) on 0<y<2x.
+Dominated convergence of its first two moments gives
+x^2 chi(x) -> 3/2, the variance of the shape-3/2 gamma distribution.
+Consequently these spectators realize a uniform extensive contrast
+variance floor, and their mean contrast vanishes at s=0. They also
+place zeros at z=1+/-i j_(1,l)/beta where j_(1,l) are the positive
+zeros of J_1. Their contributions to the logarithmic partition
+on cover h are exactly proportional to h, so their divisor cancels
+identically in Q. Both comparison spectra and (10) persist. This
+isolates the physical information that an estimate using individual
+plaquette fluctuations would still have to obtain from shared links.
+
+6. A finite test for the stronger rank-one estimate
+
+Could a sequence of real time covers bypass the signed divisor? At
+fixed spatial regulator let T be the original positive Wilson transfer,
+lambda_0 its simple Perron eigenvalue, S_j=Tr(T/lambda_0)^j-1, and
+V_j=Z(j)Z(3j)/Z(2j)^2-1. If S_n>=1/10 there is a dyadic multiple
+j=2^k n with V_j>=1/32. Indeed S_j decreases to zero. At the last
+multiple before crossing, s=S_j>=1/10 and S_(2j)<=min(s^2,1/10),
+since sum x_i^2<=(sum x_i)^2 for nonnegative excitation weights.
+Then
+
+    1+V_j >= (1+s)/(1+min(s^2,1/10))^2.
+
+If s>=1/4, the right side is at least (5/4)/(11/10)^2>1+1/32.
+For 1/10<=s<=1/4, subtract one; the numerator s-2s^2-s^4 is
+at least (31/64)s, and the denominator is at most (17/16)^2.
+This also exceeds 1/32. Conversely when S_n<1/10 one has
+(7/10)S_n<=V_n<=sup_(k>=0) V_(2^k n)<= (21/10)S_n. The upper
+inequality uses (1+s)^2-1 and the lower follows from
+(s-2s^2-s^4)/(1+s^2)^2 at s=S_n. The result tolerates arbitrary
+finite excitation multiplicity.
+
+For this test there is even a cutoff-explicit last necessary cover.
+In the Wilson-price convention exp[-beta(1-Re U_p)] drop field-
+independent temporal normalizations. With Haar probability as the
+spatial reference law, the one-step integral kernel K after site
+gauge integration is bounded by h<=K<=1, h=exp(-12 beta N^3):
+there are 3N^3 temporal plaquettes and two half-weights for each
+of 3N^3 spatial plaquettes, each price <=2. Restricting to spatial
+gauge invariants retains its strictly positive Perron vector u. On
+the full spatial slice the gauge-averaged kernel acts by zero on
+the orthogonal complement. In particular lambda_0>=h and Tr T<=1
+by its diagonal integral. The probability transition with density
+K(x,y)u(y)/(lambda_0 u(x)) dominates h u(y)/integral u uniformly
+in x because lambda_0 u(x)<=integral u. Subtract the common measure
+to see that the oscillation of any bounded test contracts by 1-h.
+Compactness, continuity and u>0 make all nonzero transfer eigenfunctions
+divided by u bounded. Thus each excited ratio is <=1-h, giving
+
+            S_j <= h^(-1) exp[-h(j-1)].
+
+After j>1+h^(-1)log(10/h), S_j<1/10. It therefore suffices to check
+the dyadic multiples through the first one beyond this explicit
+horizon, at most O(1+beta N^3) such cover lengths for beta>=1.
+Their maximum physical duration grows exponentially in spatial lattice
+volume times beta. The original source estimates at matched periods
+do not provide these upper bounds on the same spatial torus. The
+stronger test also resolves a vacuum multiplet that collapses in the
+mesh limit, which the physical difference-energy criterion can allow.
+Thus performing the algebra at finite cutoff gives no uniform lower
+bound on excitation energies on its own.
+
+The finite comparison and divisor computations are tested in
+scripts/probe_yang_mills_contrast_fisher_zeros.py. The zero-count and
+the Wilson continuum implications in this note are analytical and
+have not been kernel-verified.

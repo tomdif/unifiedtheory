@@ -1,0 +1,180 @@
+Shared line targets and hard exclusions in the original Wilson law
+19 November 2026. Actual finite-period comparisons; physical gap open.
+
+Random or adapted line-product targets can be chosen very freely while
+preserving the calibrated Wilson source correlations. That freedom does
+not supply a coupling of the remaining fields. Uniform conditional Haar
+mixing implies a quantitative obstruction to synchronizing two replicas
+by sharing these targets. For hard exclusions it also identifies the
+entire leading partition cost, including the part that cancels from a
+two-cover test. All pinning normalizers are retained below.
+
+1. Original law and one common private selection
+
+Use the original finite periodic Wilson measure mu and disjoint spatial
+segment products Z as in sections 1-2 of
+PeriodicWilsonSourceCorrelationsWithPinnedLineProducts.txt. Fix ONE valid
+selection of private links, no two on an action face. Let Y be the full
+retained complement. Relative to product probability Haar dz on the
+target array, its original conditional density obeys
+
+       exp(-eta)<=r_y(z)<=exp(eta) for all y,z,
+       eta=C J exp[-c r/(1+b)].                                  (1)
+
+Here J is the number of products over the whole time circle and r is
+the minimum number of private links on each segment. The continuous
+Haar-pivot disintegration in the cited note defines every prescribed
+target, including identity, even though that target has Haar mass zero.
+The remaining private coordinates have their ORIGINAL conditional law
+given Y=y,Z=z. No extra Jacobian is introduced.
+
+Write mu_Y for the actual retained marginal and
+bar r(z)=int r_y(z)dmu_Y(y). The normalized quenched law at fixed z has
+retained density r_y(z)/bar r(z), not just r_y(z). Both r and bar r lie
+in the interval in (1). A test on links avoided by this private selection
+is a function of Y. In applying statements to different fixed local
+source words, the selection may be chosen separately, as in the cited
+periodic comparison. A single adaptive rule depending on Y must use its
+specified selection throughout; selections are not silently changed
+inside that rule.
+
+2. Sharing targets does not synchronize the retained replicas
+
+Start with two independent original retained laws nu=mu_Y tensor mu_Y.
+Let kappa(dz_1,dz_2|y_1,y_2) be ANY measurable probability kernel. It may
+choose deterministic targets, a common target z_1=z_2, an arbitrary
+time-dependent target history, or adapt the target to both retained
+histories. Consider first direct coarea pinning: integrate the original
+conditional densities against this kernel and normalize once at the end.
+The retained weight is
+
+ R(y_1,y_2)=int r_(y_1)(z_1)r_(y_2)(z_2)
+                                      kappa(dz_1,dz_2|y_1,y_2).
+
+It satisfies exp(-2eta)<=R<=exp(2eta). Hence the resulting retained
+probability Q satisfies
+
+             exp(-4eta)<=dQ/dnu<=exp(4eta).                       (2)
+
+Its total variation from nu is at most tanh(eta). To check this sharper
+statement, a positive weight R in [a,b], with mean m, has
+TV(R nu/m,nu)<=(b-m)(m-a)/[(b-a)m]. Maximize over m in [a,b] to obtain
+(sqrt(b)-sqrt(a))/(sqrt(b)+sqrt(a)), and use a=exp(-2eta), b=exp(2eta).
+
+In particular for EVERY real F in L2(mu_Y), including rare or
+cutoff-dependent retained functions,
+
+       E_Q |F(Y_1)-F(Y_2)|^2 >= 2 exp(-4eta) Var_(mu_Y)(F).       (3)
+
+This is a relative variance statement, not a bound paid by ||F||_infty.
+Arbitrary couplings of the leftover private coordinates, with their
+correct conditional marginals given Y and the chosen targets, do not
+change (2)-(3).
+
+There are two other normalization conventions worth distinguishing.
+If already normalized quenched probabilities are mixed, the integrand
+in R is instead
+ [r_(y_1)(z_1)/bar r(z_1)][r_(y_2)(z_2)/bar r(z_2)].
+For an adaptive normalized kappa the final density bound becomes
+exp(-8eta)<=dQ/dnu<=exp(8eta). If kappa is independent of Y, its
+integral already has mass one, improving this to exp(+-4eta).
+Finally an intervention that FIRST draws Y from its original law and
+then replaces the targets using a normalized kernel and normalized
+private conditional laws leaves the retained law EXACTLY nu.
+These are different prescriptions; each excludes an order-one
+synchronization of F(Y) by target sharing alone as eta tends to zero.
+
+This says nothing about a wavefunction depending essentially on the
+private coordinates. An approximation to such a wavefunction only in
+the original unconditioned L2 norm does not control its value on an
+arbitrarily selected zero-measure target fiber. A source receipt or a
+uniform conditional error estimate is needed for that additional step.
+
+3. The exact extra interaction for unnormalized target selection
+
+Now let kappa be a positive finite kernel of mass
+ m(y_1,y_2)=int kappa(dz_1,dz_2|y_1,y_2), with 0<int m dnu<infinity.
+For direct coarea pinning, R/m lies in exp(+-2eta) wherever m>0.
+Consequently the normalized retained law differs pointwise by at most
+exp(+-4eta) from
+
+                    dnu_m=m dnu / int m dnu.                     (4)
+
+For the normalized-quenched convention the bound is exp(+-8eta).
+Thus the unsuppressed interaction is precisely the selection MASS m,
+not the choice of the target within a normalized conditional kernel.
+This statement allows arbitrary dependence of that mass on both full
+retained histories.
+
+For example if m is everywhere positive and osc(log m)<=omega, (3)
+becomes the necessary comparison
+
+ E_Q |F(Y_1)-F(Y_2)|^2 >=2 exp[-omega-4eta] Var(F).                (5)
+
+A proposed contraction to at most 2q Var(F) therefore requires
+omega>=-log q-4eta. For q=1-gamma h+o(h) and eta=o(h), an order-h
+selection interaction must still be supplied. If m vanishes on sets,
+its exact tilt (4), rather than a finite oscillation bound, is the
+required new object. The pinning estimate has not proved its mixing.
+
+4. Hard exclusions and the true partition normalizers
+
+Let Z_n be the original Wilson partition on the n-cut circle. At each
+cut use the same array of spatial products. Let E_n be any measurable
+allowed set of their complete target history, with product-Haar volume
+v_n>0. Integrating (1), now with its n-circle value eta_n, gives the
+relative raw partition bound
+
+       exp(-eta_n) v_n Z_n <= Z_n^(E) <= exp(eta_n) v_n Z_n.       (6)
+
+It is uniform however small v_n is. No bound on a rare-event reciprocal
+or a source supremum norm is used here. The retained law conditioned
+on the hard event has the same exp(+-2eta_n) comparison to mu_Y.
+
+If the exclusion is specified separately on each cut by sets E_t of
+Haar masses v_t, then v_n=product_t v_t. In particular for the SAME
+set E on every cut, with mass v>0, v_n=v^n. Where this is the usual
+cut projection G=1_E, its partition is Tr[(GKG)^n]; operator positivity
+of this compression is preserved. On the double time cover,
+
+ |log { [Z_(2n)^(E)/(Z_n^(E))^2] / [Z_(2n)/(Z_n)^2] }|
+                                      <=eta_(2n)+2eta_n.          (7)
+
+The Haar exclusion cost v^(2n) cancels exactly. A time-dependent
+n-pattern repeated on the two halves has the same cancellation.
+Thus an arbitrarily stringent hard exclusion of these line products
+does not improve the normalized two-cover seed in the accepted limit.
+
+For a hard rule that COUPLES different times the more general formula
+has the explicit extra factor v_(2n)/v_n^2. It must not be discarded.
+If those Haar volumes themselves are the traces of one positive
+reference transfer (or a self-adjoint transfer at even periods), that
+factor is <=1. In that case the target exclusion adds a nonnegative
+collision entropy; it cannot improve purity over the Wilson factor.
+For completely arbitrary time-history events there is no such operator
+claim, only the exact comparison (6) with their known Haar volumes.
+
+If the allowed target set depends on Y, its conditional Haar volume
+v_n(Y) replaces the constant v_n. Equations (4)-(5) give the actual
+tradeoff: this retained-field-dependent volume is a new interaction.
+Normalizing an adaptive allowed set separately at every Y removes
+that interaction and returns to (2).
+
+5. Physical clock and remaining scope
+
+With segment lengths of order b^3, b comparable to log(1/a), and a
+fixed physical time circle and spatial side, eta_n tends to zero
+faster than every fixed mesh power. The same holds on its double
+time cover. Equations (2)-(7) therefore apply directly in the
+mesh-first comparisons of the cited periodic note. Calibrated fixed
+source words may move private links off each finite stencil and pay
+their polynomial coefficient bounds there. No ground-state
+approximation of the finite-period measure is used.
+
+The result does not exclude a physical gap in an appropriately pinned
+Wilson model. Such a gap could transfer to the original calibrated
+correlations by their existing receipts. It excludes obtaining that
+gap solely from sharing nearly Haar targets, their prescribed motion,
+or their target-only exclusion volume. The remaining interacting
+fields, or the explicit extra mass in (4), still require a physical
+contraction estimate. No such full-sector estimate is proved here.

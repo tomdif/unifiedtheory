@@ -1,0 +1,170 @@
+Nine spatial mirrors of a compact off-diagonal Wilson shear
+20 November 2026. Analytical finite-lattice and continuum calculations.
+
+1. A compact probe and an exact Wilson selection rule
+
+Use a homogeneous isotropic SU(2) Wilson lattice with equal spatial
+periods. At each spacetime vertex form the standard clover B_mn by
+taking the mean imaginary unit-quaternion part of the four positively
+oriented mn plaquettes in the four quadrants, each based at that
+vertex. Set B_nm=-B_mn. Reversing an axis reverses the relevant clover
+loop orientations. Site gauge acts by the same adjoint rotation on
+all the B's. For j distinct from k put T_jk=sum_m B_jm dot B_km,
+including the temporal value of m. Thus T_jk=T_kj. This raw clover
+does not include a Ward renormalization factor. Its time reflection
+is even because each term involves zero or two electric clovers.
+
+Use the centered first differences d_i and the centered second
+differences Delta_i. Smear by a fixed real signed-permutation-invariant
+finite spatial stencil phi of nonzero sum. The reading before smearing is
+
+            O=sum_cyclic d_i (Delta_j-Delta_k) T_jk.                    (1)
+
+It is real, gauge invariant and even in time. It occupies a bounded
+number of plaquettes at every lattice spacing. If g is a signed spatial
+permutation, its action about the probe center is gO=det(g) O. Each axis
+reversal changes one of the three index signs in every summand and each
+transposition reverses the cyclic difference. Its vacuum mean is zero.
+Conditional reduction of a buffered insertion to a terminal spatial cut
+and vacuum heat preparation commute with this action.
+
+For a cubic-scalar compact cut reading A, displacement x, and either
+choice of heat buffers on the two sources, there is an exact equality
+
+       <O,P^j tau_x A> = <O,P^j D_x A>,
+       D_x=(1/48) sum_g det(g) tau_(gx).                              (2)
+
+This uses only the 48 translates at radius |x| and follows by averaging
+the genuine Wilson matrix element under its spatial symmetries. It
+also gives zero mixed correlation if any x_i is zero or any two |x_i|
+coincide. For momentum k the absolute multiplier of D_x is
+
+                  |det[sin(k_i x_j)]_(i,j=1..3)|/6.
+
+Indeed the signed sum over each of the three flips gives 2i sin, then
+the permutations give a determinant (the overall sign depends on the
+translation convention). Its modulus is bounded by
+C min(1,(|x| |k|)^9), uniformly in b, spatial size and heat time. In
+the Taylor series of the determinant, the three sine powers must be
+distinct positive odd integers. Their least sum is 1+3+5=9. Absolute
+convergence controls the remainder on |x| |k|<=1; averaging unitaries
+gives the large-argument bound. Thus (2) gives ninth-order suppression
+in a low-spatial-momentum band against any fixed translate of a scalar
+source, without any sharp momentum projection in the measurement.
+This bounds a matrix element in terms of the norms of its two source
+vectors. It is not a uniform bound for inverse reconstruction of an
+arbitrary moving scalar packet from translates.
+
+At a momentum fixed by any of these odd mirrors, the Fourier component
+of O is exactly orthogonal to the mirror-even sector of the true
+transfer, at every b and heat time. At an analytic simple branch near
+rest that transforms as a scalar (choose the equivariant local phase,
+e.g. by projection from an overlapping scalar probe), its overlap with
+O vanishes on all nine mirror planes and to at least order nine at rest.
+Analyticity of an isolated moving pole, or a uniform neighborhood of
+such a pole for the weak Wilson theory, is not an input to (1)-(2).
+
+The ninth-order selection rule still admits a moving scalar. Take
+the actual cubic scalar magnetic plaquette sum A of section 2 of
+TransversePlaquetteMotionInIsotropicWilsonHeat.txt, and take x=(1,2,3)
+in lattice units. D_x A is itself a compact determinant-odd probe made
+only from translations of A. Its multiplier is proportional to
+
+            sin k_1 sin k_2 sin k_3 prod_(i<j)(cos k_i-cos k_j).     (3)
+
+Use sin(mk)=sin(k) U_(m-1)(cos k) for m=1,2,3. The last two polynomial
+leading coefficients are 2 and 4, so the absolute coefficient in (3)
+is 8/6. At generic interior lattice momenta where (3) is nonzero, the
+true strong-coupling scalar glueball component of A persists in D_x A
+for sufficiently small b at fixed torus. The scalar plaquette vector
+and upper-branch eigenvector both have positive components there at
+leading order. Thus even complete reflection protection on the nine
+mirror planes cannot settle the energy support of a compact source.
+
+2. The continuum spin content of (1)
+
+If the clover insertion matches the renormalized off-diagonal stress
+in the relativistic continuum, omit its common imaginary derivative
+factor and write Q_jk=p_i(p_j^2-p_k^2)/2 cyclically, Q_kj=Q_jk, Q_ii=0.
+The scalar and null polarizations disappear because tr Q=0 and
+p^TQp=p_1p_2p_3 sum_cyclic(p_j^2-p_k^2)=0. For timelike mass M>0 the
+spin-two contraction squared is tr Q^2 + 2 |Qp|^2/M^2 by the boost
+identity of CompactDiagonalStressTestForTheWilsonGap.txt. In fact
+
+       tr Q^2=(1/2) sum_i p_i^2 (p_j^2-p_k^2)^2,
+       (Qp)_i=(1/2) p_jp_k (p_k^2-p_j^2).
+
+The spherical angular averages of the two terms are respectively
+(2/35)|p|^6 and (2/105)|p|^8/M^2. These follow from the even spherical
+moments, in particular E n_j^6 n_k^2=1/63 and E n_j^4 n_k^4=1/105.
+Positive weight persists at every nonzero small momentum radius. Under
+the same stress spectral assumptions as for the diagonal probe and
+a nonzero-integral compact radial smear, the lower support endpoint
+is therefore the timelike spin-two edge. The desired continuum stress
+amplitude starts at cubic order, whereas a spatially smooth scalar
+matrix element with the lattice symmetries starts no earlier than
+ninth order. A nonzero leakage at generic momentum still matters at
+arbitrarily long time before the continuum limit.
+
+3. A growing-time sign and heat saving in the original weak Wilson law
+
+Use the hypotheses and fixed lattice smear of section 5 of
+WhichGlueballTheCompactWilsonShearMeasuresAtFiniteSpacing.txt. The
+finite-lattice pressure and rooted fourth-moment estimates of sections
+1-2 of BoundaryUniformMesoscopicWilsonPlaquettes.txt are inputs. Use
+cubic spatial tori on the matched trajectory with room for its b^30
+box and take the Perron vacuum at each spatial cutoff. Write C_b(n,X)
+for the two-mark correlation at separation n fine ticks and displacement
+X. A bounded fixed change of tick convention leaves the limits below
+unchanged. Put n=floor(b^(1/4000)). For |X|/n -> z along the body
+diagonal the normalized limit, uniform on compact z intervals, is
+
+  C_b(n,X)/C_b(n,0) -> [1-13z^2+(283/9)z^4+(25/9)z^6]/(1+z^2)^10.    (4)
+
+In particular the sign at z=1/2 is negative, with value
+-(139/576)(4/5)^10. Also C_b(2n,0)/C_b(n,0)->2^(-14). For
+|X|/sqrt(n)->R>0 on this diagonal, n[1-C_b(n,X)/C_b(n,0)]->23 R^2.
+
+For the Wilson-to-Maxwell comparison, b times T_jk is a finite sum
+of dot products of rooted scaled plaquette colors. The two colors at
+each product have the same base. They can therefore use one common
+transport back to the comparison root without changing the dot product.
+Clover rebasings are fixed-length paths of the same rooted stencil.
+The error for b^2 C_b is O(epsilon_b), epsilon_b=b^(-1/240)(log b)^(1/4),
+uniformly at the indicated separations including 2n. The local moment
+estimate is first averaged over a common interior origin and then
+translation invariance restores each ordinary correlation. It is uniform
+in the exterior, permitting the outer time circumference to tend to
+infinity at fixed regulator. Here n^15 epsilon_b tends to zero.
+
+In the free lattice Maxwell integral each of two cross-mark field
+covariances contributes O(|p| exp(-c n|p|)). The six centered spatial
+differences on the pair of composite tensors supply six further powers
+of momentum. Rescaling p,q by 1/n yields n^(-14) times the continuum
+stress integral at time one, with an integrable polynomial-exponential
+dominating function. Fixed clovers and smears reduce to their values
+at zero momentum. At displacement of order sqrt(n), first take the
+difference of the two free integrals by inserting 1-cos((p+q) dot X).
+Upon multiplication by n this has a bounded quadratic-polynomial
+majorant in the rescaled momenta. Thus the relative discrepancy has
+the quadratic coefficient of (4); the Wilson error is still o(1/n)
+relative to the positive leading heat.
+
+For a check of the continuum polynomial put the Euclidean time equal
+to one, R0=1+|x|^2, J_ab=delta_ab R0-2x_ax_b. Up to the positive
+stress normalization C_T the off-diagonal stress kernel at separated
+points is (J_jm J_kl + J_jl J_km)/(2 R0^6). This is the ordinary
+four-dimensional Maxwell conformal two-point tensor; see Osborn and
+Petkou, Annals Phys. 231, 311-362, https://arxiv.org/abs/hep-th/9307010 .
+Apply the derivatives of (1) twice with a minus sign for the second
+insertion's three derivatives. To reproduce directly, each derivative
+of P/R0^h replaces its numerator by R0 partial_i P - 2h x_i P and
+increases h by one. At x=(q,q,q) the resulting expression is
+
+         6048 C_T [1-39 q^2+283 q^4+75 q^6]/(1+3 q^2)^10.
+
+Substituting q=z/sqrt(3) proves (4). The nonzero value at zero displacement
+also verifies that this free stress descendant is nontrivial. The
+observed loss is on the growing lattice clock n with a n -> 0.
+Establishing a physical-time loss on the interacting late-prepared
+state in the Wilson continuum remains open.

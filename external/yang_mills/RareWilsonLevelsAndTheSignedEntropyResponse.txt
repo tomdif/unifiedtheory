@@ -1,0 +1,236 @@
+Thermally rare Wilson levels and the signed entropy response
+19 November 2026
+
+1. A uniform tail bound on the actual first derivative
+
+Let V=(2m)^3 on the ordinary SU(2) Wilson spatial torus. Let
+p_i=lambda_i^m/Z_m, R=sum p_i^2, H=-log R, and let i=0 be the
+Perron level. Define d_i=K'_ii/lambda_i in an eigenbasis diagonalizing
+the compression of K' at each eigenvalue. All primes change the
+bare homogeneous Wilson coefficient b. For b>=1, m>=2, H<=0.05 and
+ANY subset J of the excited levels with total probability w,
+
+ |(2m/R) sum_(i in J) p_i(R-p_i)(d_i-d_0)|
+     <= 48(m+1)V w + (4/b) w log(1/w).                            (1)
+
+Use zero at w=0. The sum on the left without absolute values, over all
+excited levels, is exactly H'. Indeed the coefficients p_i(R-p_i)
+sum to zero on the full space. On this entropy strip p_0>=R>0.95
+and each excited p_i<R. Equation (1) bounds contributions at the
+specified coupling; it does not differentiate a moving spectral set.
+The bound is uniform all the way to weak coupling, independent of
+how high the energies in J are or how many eigenvalues it contains.
+Thus w=o(m^-4) suffices to discard J with absolute derivative error
+o(1). The same conclusion holds for the derivative of
+2 arccos(exp(-H/4)) on crossing strips near a fixed positive h.
+
+2. Why the very small eigenvalues have finite price
+
+Remove the common scalar in K=M C M, M=exp(-b S_sp/2). The magnetic
+price satisfies 0<=S_sp<=6V. C is the product of normalized positive
+central SU(2) convolutions, restricted to gauge-invariant states.
+Its one-link multipliers are c_l=I_(l+1)(b)/I_1(b) for l>=0; there
+are 3V links. A common normalization drops out of every d_i-d_0.
+
+The Bessel derivative gives
+
+  (log c_l)'=l/b+ I_(l+2)/I_(l+1)-I_2/I_1.
+
+Both adjacent ratios belong to [0,1] (each is a tilted mean of a
+coordinate on [-1,1]). By the positive generating series
+sum_(j in Z) e^j I_j(b)=exp(b cosh 1) and I_1(b)>=b/2, for b>=1
+we have l<=-log c_l+b cosh 1. Thus on the kinetic spin basis
+
+    -3V I <= C^(-1) C' <= 9V I + (-log C)/b.                     (2)
+
+For a unit eigenvector v of K with eigenvalue lambda>0, put
+z=C^(1/2) Mv /sqrt(lambda). It has unit norm and its kinetic
+spectral measure satisfies <C^(-1)>_z=||Mv||^2/lambda<=1/lambda
+as a quadratic form. Scalar Jensen then gives
+<-log C>_z<=-log lambda. In the derivative of K, differentiating
+the two magnetic half-weights gives exactly
+-lambda <v,S_sp v>, and differentiating C uses z in (2). It follows
+that -9V<=d_i<=9V+(-log lambda_i)/b in this normalization.
+The Rayleigh test M^(-1)1 on the gauge-invariant space gives
+lambda_0>=exp(-6bV) since C1=1. Therefore, for epsilon_i=-log(lambda_i/lambda_0),
+
+                    |d_i-d_0|<=24V+epsilon_i/b.                   (3)
+
+These bounds apply to arbitrarily high spin. The normalized one-link
+convolution has value at the identity at most exp(2b), since its
+Haar normalizer is >=exp(-2b). Hence Tr C on the full Haar space
+is <=exp(6bV); the positive gauge-invariant restriction only lowers
+the trace. Tr(MCM)<=Tr C, so Tr(K/lambda_0)<=exp(12bV).
+Writing T=K/lambda_0, Jensen on p conditional on J now gives
+
+  (m-1) E_p[epsilon_i | J]
+   <= log E_p[exp((m-1)epsilon_i) | J]
+   <= log(Tr T/w) <=12bV+log(1/w).
+
+Use (3), 0<=(R-p_i)/R<=1, and m/(m-1)<=2 to obtain (1).
+On any fixed interval 0<b_*<=b<=1 the proof works with constants
+depending on b_*, using -log I_1(b)<=log(2/b_*).
+
+A sharper weak-coupling form follows from the kinetic and magnetic
+comparisons already proved in sections 3 and 5 of
+ChangingTheBareCouplingInTheWilsonCubeCriterion.txt. In precisely
+the normalization above these give -2 E_i<=b E_i'<=E_i for
+E_i=-log lambda_i and E_0<=C V, with an absolute C for b>=1.
+They apply to derivative eigenvectors even at a multiplicity.
+Consequently |b(d_i-d_0)|<=3E_0+2epsilon_i<=C V+2epsilon_i.
+Using the actual gauge projection on the one-tick time circle
+improves the trace estimate. Sections 1-2 of
+AdjacentWilsonPartitionRatiosFromTheOneTickPhysicalTrace.txt give
+Tr T<=exp(CV) z_b^(-3), where the one-link normalizer z_b is
+>=c(1+b)^(-3/2) by the SU(2) Haar cap estimate. Hence
+log Tr T<=CV+(9/2)log b+C.
+The same conditional Jensen proof gives the stronger estimate
+
+  |H'_J| <= (C w/b) [m V + log(2+b) + log(1/w)].                 (4)
+
+Here H'_J denotes just the restricted sum in (1). In particular,
+on the prescribed logarithmic running trajectory the cutoff for
+negligible total population improves to w=o(b/m^4).
+
+A failed fine-mesh step must therefore involve an appreciable total
+thermal population with positive relative eigenvalue slope. On the
+fixed-physical-time trajectory of the crossing note, take m=n+2,
+0<h<=0.05, d=log(1/h)-2.9, and suppose the bare increment is at
+most c_+ log(m/n). If the parent passes and the child reaches h,
+the last excursion from h(m/n)^(-d) to h has a point at which
+H'_m >= [h-h(m/n)^(-d)]/[c_+ log(m/n)]. Fix any
+0<gamma<h d/c_+. At every sufficiently fine failed step this gives
+H'_m>=gamma at some coupling in the narrow entropy strip. There let
+
+ J={i>0 : m(d_i-d_0)>gamma/(4h)}.
+
+The complement contributes at most gamma/2 to the signed derivative
+since 1-p_0<=1-exp(-h)<=h. By (1), for b>=1 the remaining population
+satisfies
+
+                       sum_(i in J) p_i > gamma/(2000 m^4)          (4a)
+
+for large m. Indeed substituting that upper candidate in (1) makes
+the volume term asymptotic to 384 gamma/2000 and the logarithmic
+term o(1). Equation (4) improves (4a) to w>=c_gamma b/m^4 on
+the logarithmic running trajectory: for w<=c_gamma b/m^4 the
+volume term is at most O(c_gamma), and w log(1/w)/b is o(1)
+uniformly on that interval. Take c_gamma sufficiently small.
+Thus an o(b/m^4) upper on the thermal probability of this
+one-sided slope event on a chosen physical corridor rules out such
+failures. It permits large negative slopes and arbitrarily large
+positive slopes on sufficiently rare levels. It does not establish
+the needed probability bound for homogeneous Wilson fields.
+
+In fact the population lower bound holds on AVERAGE across a failed
+physical step. At each b in [t_n,t_m] let W(b) be this same population
+if the child entropy is in [h(m/n)^(-d),h], and set W=0 elsewhere.
+Write Wbar for its ordinary interval average. On the last ascent the
+complement contributes at most gamma/2 per unit coupling. The rise
+in H over that ascent is h-h(m/n)^(-d)>=gamma(t_m-t_n) for large n.
+Consequently its integrated contribution from J is at least
+(gamma/2)(t_m-t_n). Integrating (4) over the whole step and using
+concavity of w log(1/w) gives
+
+ gamma/2 <= (C/t_n) Wbar [mV+log(2+t_m)+log(1/Wbar)].             (4b)
+
+All eigenvalue-slope probabilities used here are measurable, for
+example by analytic branches within the finite clusters at each
+positive eigenvalue and countable summation. No derivative of a
+spectral projection is needed. On the logarithmic trajectory (4b)
+implies Wbar>=c_gamma t_n/m^4. Rare spikes in coupling are therefore
+allowed in the sufficient upper test; their integrated population
+is what matters.
+
+For contrast, the same upper bound cannot hold on EVERY first-crossing
+interval if a nontrivial matched continuum transfers. Assume the
+source convergence of the preceding crossing note, positive finite
+energy in the continuum, and b(a)/log(1/a)->c>0. For the ordinary
+first crossings b_n at this h, liminf_(even n) b_n/log n<=c: a
+strictly greater lower rate would put all fixed physical clocks
+below their crossings, giving the continuum lower bound d/s for
+every s>0. Pick even N tending to infinity with b_N<=2c log N.
+Between the first even index >=sqrt(N) and N, the total bare increment
+is at most 2c log N. The sum of the log(m/n) increments there is
+(1/2+o(1))log N, so some step has b_m-b_n<=5c log(m/n).
+At b_n the child has entropy <=h(m/n)^(-d), and at b_m it equals h.
+The last-excursion argument above applies with c_+=5c. All couplings
+in these selected steps are O(log n); for large n they are >=1/18
+by the proved strong-coupling entropy estimate. Combining (4) for
+b>=1 and the compact-interval version of (1) for b<1 gives a
+subsequence on which, for a fixed gamma in (0,h d/(5c)),
+
+       sum_{i>0 : m(d_i-d_0)>gamma/(4h)} p_i >= c' (1+b)/m^4.
+
+This necessity concerns the first-crossing intervals. A test on a
+single specified physical trajectory uses only its own coupling steps.
+
+3. Why total variation and the second moment can give different answers
+
+Here is a comparison using two genuine Wilson ensembles. The
+comparison adds a single global binary label; it is used only to
+test the inference from reflection positivity and local convergence.
+At any fixed spatial and time geometry set w=m^-7 and mix two
+homogeneous Wilson measures with probabilities 1-w and w. Every
+gauge symmetry, common time or spatial reflection positivity and
+translation invariance on that geometry survives by linearity.
+The total variation distance on ALL Wilson links from the primary
+law is at most w. Let A_t denote the one-tick action of section 1
+of SeparatedWilsonActionAtTheEntropyCrossing.txt. If the two laws
+have mean one-tick actions separated by cV, the covariance of
+the two conditional means is at least w(1-w)c^2 V^2, at every time
+separation. This term sits exactly at zero transfer frequency.
+
+The required contrast can be verified uniformly along even clocks, with both laws
+inside the proved strong-coupling region. Take the primary coupling
+b_h=10^(-6) and the second b_c=1/18. Write X=sum_p Re U_p, with
+half-trace and V_4=mV. Under Haar select all 12-plaquettes with
+both base coordinates 1 and 2 even. There are V_4/4 and their
+boundaries are vertex-disjoint cycles. Every unselected plaquette
+contains a link outside their union. Conditional on the selected
+links its Haar mean is zero. Jensen and independence give
+
+ log E_Haar exp(bX) >= (V_4/4) log E_Haar exp(b Re U)
+                    >= (V_4/4) log(1+b^2/8).
+
+The last inequality uses symmetry and E(Re U)^2=1/4. Convexity
+therefore gives E_(b_c) X/V_4>=log(1+b_c^2/8)/(4 b_c)>0.0017.
+At b_h the conditional law of any one link has density relative
+to Haar between exp(-12 b_h) and exp(12 b_h), because there are
+six incident plaquettes. Centering its chosen plaquette half-trace
+against conditional Haar, averaging, and summing over the six
+orientations bounds |E_(b_h) X|/V_4 <=6(exp(12b_h)-1)<0.000073.
+Time translation now gives c=0.0015 in the one-tick contrast.
+Monotonicity of E_b X also preserves this contrast when the colder
+coupling is any b>=1/18. Thus the same rarity obstruction can be
+placed on top of a prescribed weak-coupling Wilson primary, exchanging
+the roles of the two couplings and keeping the hot law rare.
+
+For an explicit transfer realization on the specified circle, take
+the direct sum of the two RAW Wilson transfers and multiply the
+second block by the positive constant making its trace fraction w.
+Hold that constant and the bare-coupling offset fixed during a common
+coupling variation. The derivative then inserts the very same
+one-tick plaquette action in both blocks. The law of total variance
+for the diagonal score gives
+
+  m^2 Var_p(d_i) >= m^2 w(1-w) c^2 V^2,                           (5)
+
+which grows linearly in m. The full path perturbation is only m^-7.
+Nevertheless the contribution of the entire rare block to the
+SIGNED entropy derivative is O(m^4 w)=O(m^-3) in the indicated
+two-strong-coupling example. To check this, both component thermal
+states have entropy tending to zero by (10) of the crossing note.
+The global Perron vector lies in the primary block for large m
+because its largest thermal probability tends to one. In each
+component (3) and the Jensen bound above with conditional mass one
+give E_p |d_i-d_(block,0)|=O(V). Each raw vacuum score has magnitude
+O(V) at the two fixed positive couplings by (2) and the scalar
+normalization derivative (at most 6V in absolute value). Multiplying
+by w and the factor 2m proves the assertion.
+
+The example diagnoses an inference, not a hidden label in the
+homogeneous theory. For that theory (1) provides a direct signed
+estimate without modifying the action. To continue it through the
+physical trajectory still requires a bound on the positive signed
+response of the excited populations with appreciable thermal mass.

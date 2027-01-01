@@ -1,0 +1,220 @@
+The leading weak-coupling shape of the signed Wilson thermal contrast
+18 November 2026
+
+1. Fixed geometry
+
+Use normalized Haar measure, unit quaternions with their unit round
+metric and the plaquette price 1-Re U_p. Let Z(N,r) be the original
+untwisted Wilson partition on an N^3 by r periodic lattice, N,r>=4,
+V=N^3 r. The following equivalent pertains to beta tending to
+infinity while ALL four side lengths are held fixed. Let Delta be
+the ordinary scalar positive graph Laplacian on this torus. Then
+
+ Z(N,r) ~ C c^V beta^(-9V/2+3/2) log(beta) V^(3/2)/(det' Delta)^3,
+ c=(2/pi)^(3/2),    C=pi^4/(2 pi)^(9/2).                          (1)
+
+The prime omits the one constant eigenvector. This refines the
+two-sided order estimate of FlatQuarticSlowdown.txt, which alone
+cannot determine a subtraction of two partitions with the same
+power of beta. Here is the coefficient computation.
+
+The regular flat set has commuting noncentral holonomies in a common
+torus. Its normal dimension is 9V-3 as in section 2 of that note.
+Any compact part away from central orbits contributes O(beta^(-9V/2+3/2)).
+Away from a neighborhood of the entire zero-action set there is a
+positive minimum of the action. Both bounds hold on the rectangle
+by the same twisted Fourier calculation. There are 16 central flat
+orbits, differing by flat center multiplications. It suffices to
+compute the coefficient at the orbit of the identity.
+
+The stabilizer in SU(2)^V is the diagonal SU(2). Write v=2 pi^2.
+In the product metric the homogeneous quotient volume is
+v^(V-1)/V^(3/2), since the diagonal metric is V times the group
+metric. The infinitesimal orbit map from its horizontal tangent
+has Gram d_0^*d_0=Delta in each color. Hence the induced orbit
+volume is v^(V-1)(det' Delta)^(3/2)/V^(3/2). At the orbit the
+orthogonal slice consists of 12 constant link components a_mu
+and 9(V-1) mean-zero transverse ones w. In Lebesgue da, the
+constant-component Jacobian is V^6. The hard normal Hessian has
+each nonzero scalar Delta eigenvalue nine times. Its Gaussian integral
+gives (2 pi/beta)^(9(V-1)/2) (det' Delta)^(-9/2). The original
+product Haar measure contributes v^(-4V).
+
+To justify using these Jacobians at the orbit, take its small normal
+tube, or local orbit sections and a partition of unity. On the
+translation-invariant slice exp(a_mu+w_x,mu), the first w derivative
+at w=0 vanishes for every sufficiently small a. The parameter Morse
+lemma therefore integrates the hard variables with smooth density
+and leading factor evaluated at a=0 for the logarithmic coefficient.
+The remaining action is exactly 2V Q(b), with b_mu=Im exp(a_mu)
+and Q(b)=sum_(mu<nu)|b_mu cross b_nu|^2. The change from a to b
+has Jacobian one at zero. Any fixed deleted neighborhood of b=0
+in this chart contributes only O(beta^-3) to the soft integral.
+Thus continuity and squeezing the density between its extrema
+near zero justify its value at the orbit for the leading log.
+
+For the explicit soft coefficient write b=R Y with ||Y||_F=1.
+The zero set of Q on S^11 is the set of rank-one unit 3-by-4
+matrices. It has induced volume (4 pi)(2 pi^2)/2=4 pi^3 from
+(S^2 times S^3)/{(x,y)~(-x,-y)}. The normal Hessian is twice
+the identity in its six dimensions. At a matrix supported on
+the (1,1) entry this follows by reading the squared 2-by-2 minors
+in the lower 2-by-3 submatrix, and orthogonal invariance extends
+it to the entire zero set. Ordinary normal Laplace integration
+on this compact manifold gives
+
+    J(t)=int_(S^11) exp(-t Q(Y)) dY ~ 4 pi^6 t^(-3).
+
+Consequently on any ball of fixed radius delta>0,
+
+    int exp(-s Q(b)) db = (4s^3)^(-1) int_0^(s delta^4) t^2 J(t) dt
+                         ~ pi^6 s^(-3) log(s).
+
+Apply this with s=2V beta. Multiplying the induced orbit volume,
+V^6, hard integral, soft coefficient, 16 orbits and Haar normalization
+gives (1). All omitted error constants can depend on N and r.
+
+2. What survives the subtraction
+
+For each spatial lattice momentum k let gamma_k be positive with
+2 cosh(gamma_k)=2+sum_i(2-2cos k_i), taking gamma_0=0. Fourier
+factorization in time gives
+
+  det' Delta = r^2 exp(r sum_(k!=0) gamma_k)
+                       prod_(k!=0)(1-exp(-r gamma_k))^2 .
+
+Indeed the zero spatial mode contributes r^2 after its time zero is
+omitted. Each other mode gives 2(cosh(r gamma_k)-1) by factoring
+over the rth roots of unity. With the UNNORMALIZED spatial transfer,
+set
+
+  L_N=(c beta^(-9/2))^(N^3) exp(-3 sum_(k!=0) gamma_k),
+  B_N=C (N^3)^(3/2) beta^(3/2) log(beta),
+  F_N(r)=r^(-9/2) prod_(k!=0)(1-exp(-r gamma_k))^(-6).
+
+Equation (1) is Z(N,r) ~ L_N^r B_N F_N(r). For even n, 4<=r<n/2
+with all cover lengths admissible, the exact Wilson signed contrast
+C(n,r)=[Z(N,r)Z(N,n-r)-Z(N,n/2)^2]/Z(N,n) satisfies
+
+ lim_(beta->infinity) C(n,r)/B_N
+       = [F_N(r)F_N(n-r)-F_N(n/2)^2]/F_N(n) > 0.                 (2)
+
+The bulk factors cancel. Strict positivity follows from strict
+convexity of log F_N(r), already from -(9/2) log r, with every
+remaining term convex. Thus the subtraction retains a divergence
+of order beta^(3/2) log(beta) in this order of limits.
+
+For the cube-pressure difference in
+IsotropicWilsonPressureAndTheLogarithmicClock.txt, this also gives
+for fixed n<N, v_0=(n/N)^4,
+
+ log Z(n,n)-v_0 log Z(N,N)
+       =(1-v_0)[(3/2)log(beta)+log log(beta)]+O_(n,N)(1).
+
+3. Center-resolved transition counts
+
+A nonidentity temporal electric twist imposes spatial-temporal
+holonomy relations H_0 H_i=(-1)^(z_i) H_i H_0; the spatial
+holonomies commute. These describe zero-action fields by tree
+gauge or by a parallel frame on a fundamental box with twisted
+boundary identifications. For an affected direction the two
+anticommuting SU(2) elements have orthogonal, purely imaginary unit
+axes. Up to conjugation choose this pair as quaternion units i,j.
+Every other spatial winding commutes with the chosen spatial one.
+It equals its positive or negative for an affected direction and
+is central otherwise. These finitely many classes are realized
+by constant transition functions of the twisted fundamental box.
+The stabilizer is finite. In the adjoint representation the four
+commuting transport matrices split into three nontrivial real
+sign characters. The Fourier cochain complex in each such
+character has no zero momentum, hence no H^0 or H^1. The kernel
+of the quadratic curl Hessian is exactly the 3V gauge directions.
+The compact flat orbits are Morse--Bott with normal dimension 9V,
+so the twisted trace is Theta_(N,r)(beta^(-9V/2)). With normalized
+Perron conventions the same ratio of twisted to ordinary traces
+holds. Thus at each fixed r all eight projected character traces
+are asymptotic to one eighth of the ordinary one by Fourier inversion.
+
+There is also a local density-of-states limit. If lambda_j are the
+raw transfer eigenvalues, put x_j=-log(lambda_j/L_N). In any one
+center character the counting measure B_N^(-1) sum_j delta_(x_j)
+converges vaguely, on bounded energy intervals, to one eighth of
+the convolution of the following measures:
+
+    1_(x>0) x^(7/2) dx / Gamma(9/2),
+    sum_(l>=0) delta_(l gamma_k) for each of six copies of each k!=0.
+
+Their Laplace transform is F_N. To see the convergence, weight the
+count by exp(-r_0 x) at any fixed integer r_0>=4 and set y=exp(-x).
+All nonnegative integer moments of this finite measure converge to
+F_N(r_0+h)/8 by (1) and center projection. Its first moment gives
+tightness at infinity and the next higher moment gives uniform
+integrability at each order. Since the limiting moments are bounded
+as h grows, any limit has support on [0,1]. Polynomial density
+there identifies it with the tilted and pushed-forward convolution
+including its total mass. That convolution has no atom at y=0.
+Removing the tilt on bounded x intervals gives the assertion.
+This argument does not locate a possible negligible number of
+outlying Perron-normalized eigenvalues.
+
+The limiting density is positive on (0,infinity). At a fixed integer
+thermal period n>=4, and for any 0<alpha<b in lattice energy units,
+a thermal fraction tending arbitrarily close to one has at least
+c B_N targets in its own character with difference in [alpha,b].
+Here c>0 may depend on the desired fraction, n, N and the window.
+Indeed restrict x_j to a compact subinterval of (0,infinity)
+carrying the desired tilted mass. Subdivide that compact set into
+finitely many intervals shorter than (b-alpha)/3. Select a common
+open target interval with compact closure inside the allowed shifted
+windows for each subdivision. Vague convergence counts its positive
+mass simultaneously in all characters. Thus bounded counts fail in
+the fixed-geometry weak-coupling limit.
+
+4. Why the leading mechanism cannot be carried unchanged to the matched limit
+
+At fixed geometry the event that all the parallel direction-one
+winding holonomies on one spatial cut have distance in angle <=0.2
+from either central element has probability tending to one. It
+contains a neighborhood of every central flat orbit responsible for
+the leading term of (1). In contrast, on the original matched sequence
+with beta comparable to log N, section 2 of
+WilsonWindingBridgesAndPinnedPhysicalTransfer.txt compares these
+N^2 winding matrices jointly to independent Haar links, with
+one-link relative factor 1+O(exp(-cN/(1+beta))). The comparison
+holds with arbitrary slab walls and survives integration. The same
+event then has probability at most exp(-c' N^2), since its allowed
+one-link Haar probability is strictly below one. This is an actual
+loss of the configurations producing the fixed-geometry leading
+coefficient. Neither (1) nor (2) is a matched-continuum asymptotic.
+
+5. Removing these winding configurations from every time slice
+
+Write G for the central winding event on one cut from section 4,
+Q for multiplication by the indicator of its complement, and
+T_keep=QTQ on the range of Q. Both G and Q are gauge invariant
+and invariant under spatial center flips. For even matched N,
+positivity of the periodic Wilson path density gives the exact ratio
+
+ Tr(T_keep^N)/Tr(T^N) = Pr(no visit to G at any of the N slices).
+
+By a union bound its deficit l is <=N exp(-c N^2). The min-max
+principle for a compression gives lambda_j^keep<=lambda_j separately
+in each center character when eigenvalues are sorted in decreasing
+order, padded with zeros if necessary. No commutation between Q
+and T is needed. Thus (3)-(5) of FinitePolynomialWilsonTransfer-
+AndThermalWindows.txt apply to this infinite-rank compression as
+well, since their proofs only use the ordered eigenvalues and
+their trace deficit. In particular, at fixed physical P and
+window I=[alpha,b] with alpha>0, take tolerance h=1/N in fixed
+physical energy units. In either direction the full matching mass
+is bounded by the other matching mass in [alpha-h,b+h] plus
+
+ l + (1+exp(P b)/k) l / [(1-l)(1-exp(-P h))].
+
+This tends to zero as an error, uniformly in the number k>=1 of
+copies. Windows with a fixed interior margin therefore transfer in
+the ordered mesh limit, even when the absolute energies at both
+ends diverge. One can study a thermal matching deficit after
+removing every visit to the winding set that produces (1). The
+estimate does not bound the number of nearby targets on the
+remaining paths. The finite physical mass gap remains open.

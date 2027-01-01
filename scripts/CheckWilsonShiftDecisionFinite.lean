@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonShiftDecisionFinite
+
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.centered_shift
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.overlap_mass
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.centered_lower
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.shifted_norm
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.thermal_pairing
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.shift_comparison
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.endpoint
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.affinity_to_tv
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.common_floor
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.character_cost
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.forbidden_window
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.step_bound
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.crossing
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.whole_path
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.weighted_cost
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.short_gap
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.label_overlap
+#print axioms UnifiedTheory.Audit.WilsonShiftDecisionFinite.coarse_test

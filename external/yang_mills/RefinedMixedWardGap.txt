@@ -1,0 +1,194 @@
+REFINED GLOBAL STRONG-COUPLING BOUND FOR THE ACTUAL SU(2) WILSON LAW
+2026-11-14. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical argument, not a Lean formalization or a novelty claim.
+
+FOLLOW-UP: FourColourDecimationGap.txt proves a larger positive
+auxiliary gap window beta<sqrt(14)/15~0.249443826 on periodic lattices
+whose sides are all EVEN and>=4. It uses an exact four-colour marginal,
+not a revision of the estimates below. The present bound still applies
+to the broader side-length class stated here and can be stronger at
+some couplings. Neither result reaches the continuum regime.
+
+Further improvement: SharpStarMarginalCurvature.txt sharpens that
+four-colour marginal estimate and extends the same even-lattice
+auxiliary window to beta<sqrt(14/135)~0.322030594.
+
+1. Result and normalization
+Use exactly the model in MixedWardGap.txt: a four-dimensional periodic
+rectangular lattice, all side lengths at least4, product unit-S3 link
+metric, S=sum_p(1-Re H_p), dmu=Z^-1 exp(-beta S)dHaar, and
+A=-Delta+beta grad S dot grad. beta is the standard Wilson coupling.
+
+Define
+ d(k)=(2/15)k^2-k^3/125-k^4/2500,
+ c(beta)=25/7+d(6beta)-18beta.
+For every smooth real gauge-invariant F and 0<=beta<=1/4,
+ ||AF||_mu^2 >= c(beta) integral |dF|^2 dmu.             (1)
+When c(beta)>0 this proves a volume-uniform invariant-sector gradient
+Poincare gap at least c(beta). The function c is strictly decreasing
+on [0,1/4]. Its unique zero beta_* lies between209/1000 and21/100;
+numerically beta_*=0.2091436570031167... . A simple exact certificate is
+ c(5/24)=283/21504>0.                                 (2)
+This improves the previous positive interval beta<25/126~0.1984127.
+It still does not reach the reference beta>1 or beta(a)->infinity.
+It establishes no continuum mass gap and no RG margin across that regime.
+
+2. Keep the dependence of the single-link gap on its local field
+The conditional law of a link, given every other link, is
+ dnu_k proportional to exp(k cos t)sin^2(t)dt dOmega, k>=0.
+The existing bound on its scalar Poincare gap a(k) is a(k)>=3.
+Here we also prove
+ a(k)>=3+d(k).                                        (3)
+Although (3) holds for all k, the polynomial becomes unhelpful at
+large k. Only 0<=k<=3/2 is used below. A different comparison gives
+a(k)>=max(3,k-3/4); see tmp/ym-next-staple-gap-audit.txt. The polynomial
+improvement is stronger for the small k relevant to this argument.
+
+Write x=cos t. In angular momentum ell on S2, the scalar operator is
+ L_ell=partial_t^2+(2cot t-k sin t)partial_t
+                           -ell(ell+1)/sin^2 t.
+For psi=sin t exp(a k x+b k^2 x^2), put v=a k+2b k^2 x. Direct
+differentiation gives
+ -L_1 psi/psi=3+kx+(5x-k(1-x^2))v
+                           -(1-x^2)(2b k^2+v^2).
+
+For the nonradial sectors choose a=-1/5,b=1/75. The ratio becomes
+ 3+(2/15)k^2-(2/125)k^3 x(1-x^2)
+                         -(4/5625)k^4 x^2(1-x^2).    (4)
+Use |x|(1-x^2)<=1/2 and x^2(1-x^2)<=1/4. The resulting lower bound
+is at least3+d(k), since1/5625<1/2500. Higher angular momenta add
+the nonnegative potential [ell(ell+1)-2]/sin^2 t.
+
+For a nonconstant radial eigenfunction f, differentiation of
+-L_0 f=lambda f gives
+ (-L_1+k cos t)f'=lambda f'.
+Choose a=-2/5,b=1/50 in the same comparison. Its ratio is
+ 3+k^2/5-k^3 x(1-x^2)/125
+                         -k^4 x^2(1-x^2)/625.         (5)
+It is at least3+k^2/5-k^3/250-k^4/2500, hence at least3+d(k).
+
+For completeness the comparison used here is the weighted identity
+ integral[w(u'^2+V u^2)]
+ =integral[w psi^2 ((u/psi)')^2]
+      +integral[w ((-L_0+V)psi/psi)u^2],
+where w=sin^2 t exp(k cos t). Smooth angular eigenfunctions and
+derivatives of smooth radial eigenfunctions vanish sufficiently fast
+at both endpoints for the boundary term to vanish; psi is positive
+inside and behaves as a nonzero constant times sin t at each endpoint.
+Compact ellipticity supplies the smooth eigenbasis. This proves (3)
+for every nonzero conditional eigenvalue, not just a trial function.
+
+For each link let W_e be its six-staple quaternion field, k_e=beta|W_e|,
+and A_e=-Delta_e+beta grad_e S dot grad_e. The field W_e is independent
+of U_e when the exterior is fixed. The conditional spectral inequality
+therefore gives, after averaging the exterior,
+ ||A_e F||^2 >= integral [3+d(k_e)]|grad_e F|^2 dmu.    (6)
+No global tensorization of conditional variances is assumed.
+
+3. The exact least eigenvalue of a plaquette's mixed Hessian
+Let r=Re H_p, v=Im H_p, |v|^2=1-r^2, and q=|H_p-1|=sqrt(2(1-r)).
+Transport and sign the four link tangent vectors into the ordered
+plaquette word. These transformations are orthogonal separately on
+each link. The energy's full Hessian quadratic form is
+ r|a_1+a_2+a_3+a_4|^2
+                  +2 v dot sum_(i<j)(a_i cross a_j). (7)
+Each diagonal block is rI. In the color direction parallel to v,
+the mixed Hessian is r(J-I), with eigenvalues3r,-r,-r,-r.
+In the perpendicular color plane identify the two real components
+with one complex component. The mixed Hessian becomes a4-by-4
+Hermitian matrix with zero diagonal, entries r+i|v| above the
+diagonal and r-i|v| below, up to complex conjugation. Its characteristic
+polynomial is
+ z^4-6z^2-8rz+1-4r^2
+  =[z^2-2z-1-2r][z^2+2z-1+2r].
+Its eigenvalues are
+ 1 +/- sqrt(2(1+r)),  -1 +/- sqrt(2(1-r)).
+The least is -1-q, which is also no greater than3r and-r for
+-1<=r<=1. Endpoints follow directly or by continuity. Thus the EXACT
+least eigenvalue of the real mixed plaquette Hessian is
+ lambda_min(Hess_off S_p)=-1-|H_p-1|.                 (8)
+This improves the constant-3 estimate away from H_p=-1. The full
+Hessian and mixed Hessian must not be interchanged in this formula.
+
+Summing (8) over plaquettes, with g_e=grad_e F, yields pointwise
+ sum_(e!=f) Hess_ef S(g_e,g_f)
+       >=-sum_e [6+sum_(p containing e)q_p]|g_e|^2.
+Define s_e=sum_(p containing e)Re H_p, so -6<=s_e<=6. Cauchy--Schwarz
+over the six incident faces gives
+ sum q_p<=sqrt(6 sum q_p^2)=sqrt(72-12s_e),
+hence
+ Hess_off S(g,g)>=-sum_e[6+sqrt(72-12s_e)]|g_e|^2.    (9)
+The same staple field satisfies
+ s_e^2+|grad_e S|^2=|W_e|^2, and therefore
+ beta|s_e|<=k_e<=6beta.                              (10)
+The lower conditional gap and the off-diagonal Hessian are thus
+controlled by related local quantities, rather than independent
+worst cases. This relation is the key extra input.
+
+4. Combine the estimates before taking the worst configuration
+The exact global-minus-conditional Bochner identity is
+ ||AF||^2=sum_e||A_e F||^2
+       +integral sum_(e!=f)||Hess_ef F||_HS^2 dmu
+       +beta integral Hess_off S(g,g)dmu.
+The mixed Ward estimate proved in MixedWardGap.txt gives pointwise
+ sum_(e!=f)||Hess_ef F||_HS^2>=(4/7)|g|^2.
+The diagonal curvature and Ricci terms are already included in the
+conditional A_e terms; they are not added again.
+
+For0<=k<=3/2,
+ d'(k)=k[4/15-3k/125-k^2/625],
+ 0<=d'(k)<=4k/15<=2/5<1/2.                           (11)
+For example, the bracket is at least4/15-9/250-9/2500>0.
+If0<=beta<=1/4, (10)-(11) show d(k_e)>=d(beta|s_e|).
+For -6<=s<=6 set
+ f_beta(s)=d(beta|s|)-beta[6+sqrt(72-12s)].
+On -6<s<0,
+ f_beta'(s)=beta[-d'(-beta s)+6/sqrt(72-12s)]
+                  >=beta(1/2-2/5)>=0.
+On0<s<6 the two terms in its derivative are nonnegative. Continuity
+at0 and at both endpoints therefore gives
+ f_beta(s)>=f_beta(-6)=d(6beta)-18beta.                (12)
+Insert (6),(9),(12), and the mixed Ward inequality into Bochner to
+obtain (1). This is global in configuration space, independent of
+volume, and valid for all smooth invariant observables.
+
+5. From the coercivity inequality to a gap, and the coupling window
+At finite volume A has compact resolvent, constants as its only
+kernel, and a reducing gauge-invariant subspace. Apply (1) to each
+positive invariant eigenvalue lambda and cancel lambda to get
+lambda>=c(beta) whenever c(beta)>0. Spectral expansion extends the
+Poincare inequality to the invariant form domain.
+
+By (11), c'(beta)=6d'(6beta)-18<=-78/5<0 on[0,1/4].
+The exact signs c(0)>0, c(209/1000)>0, c(21/100)<0 certify one root
+between0.209 and0.21 and the positive interval[0,beta_*). At beta5/24,
+d(5/4)=589/3072 and c(5/24)=283/21504, proving (2).
+
+This remains an auxiliary equilibrium gradient gap. The conditional
+physical bridge recorded in MixedWardGap.txt requires further
+cutoff-uniform control along beta(a)->infinity. The present theorem
+does not supply it. Nor does it extend automatically to RG-generated
+actions whose one-link conditionals and mixed Hessians differ from
+the bare Wilson law. The user's granted construction is not being
+reintroduced as an extra obstacle; the missing decay estimate remains
+the issue.
+
+6. Checks and scope
+scripts/probe_yang_mills_refined_mixed_ward.py verifies the two new
+conditional differential identities symbolically, the exact mixed
+plaquette characteristic polynomial symbolically, the exact mixed
+plaquette eigenvalue on71 fields (including both central endpoints),
+and (9) on12 nonlinear full4D configurations with sides4,6,8.
+Maximum plaquette eigenvalue discrepancy was3.11e-15. The endpoint
+certificate uses exact rational arithmetic. The written universal
+proof, not these finite diagnostics, supports the theorem.
+Diagnostic:tmp/ym-refined-mixed-ward-diagnostic.json, exited0.
+No Lean verification, physical spectral calculation, or continuum
+mass-gap proof is claimed.
+
+The parallel zero-staple audit shows that at beta2 even the exact
+conditional gaps plus only the4/7 Ward floor cannot give a positive
+all-configuration coefficient. This does not refute use of the full
+mixed Hessian energy or a global integrated coercivity estimate.
+See tmp/ym-next-staple-gap-audit.txt for the exact example and its
+large observable-Hessian cost.

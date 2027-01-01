@@ -1,0 +1,174 @@
+19 November 2026. Signed magnetic and electric responses of low Wilson levels
+
+1. Separate the two actual coupling derivatives
+
+Take an even N^3 spatial torus, N>=6, with the original full SU(2)
+Wilson action. Write s>=0 for the common spatial plaquette coupling
+and t>0 for the common temporal plaquette coupling. Vacuum-subtracted
+energies e=-log(lambda/lambda_0) are in lattice time units. On the
+physical gauge-invariant Hilbert space the transfer has the same
+nonzero eigenvalues, up to a common scalar, as
+
+ W(s,t)=D exp(sB)D,   D=C_t^(1/2),   B=sum_p chi_p/2 .
+
+p ranges over M=3N^3 spatial elementary faces and chi_p is the real
+fundamental trace. C_t is the linkwise electric convolution with
+trivial spin multiplier one. Temporal vertex integration implements
+the gauge projection. On gauge-invariant spin networks its multiplier
+is the product of c_l(t)=I_(l+1)(t)/I_1(t) over spatial edges, with
+l twice the spin. Scalar price or heat-kernel normalizations cancel.
+
+Put u=c_1, v=c_2, r=u^4. At s=0 the first excited eigenspace of C_t
+is the span of the M orthonormal plaquette characters; its eigenvalue
+is r. Every physical nonconstant spin graph contains a cycle: a vertex
+of degree one cannot support an invariant tensor. Hence at least four
+distinct edges are occupied. Exactly four must form an elementary
+square, all spins equal. The nontrivial single-edge multipliers are
+strictly decreasing with l (successive positive Bessel ratios <1).
+Only the fundamental elementary loops attain r. Double visits and
+different intertwiner labels are already resolved by the spin-network
+basis. In particular this entire sector is electric-center neutral.
+
+For ANY t>0 the first s derivatives at s=0 of these relative energies
+are zero. Their second derivatives, including the possible splitting
+of the degenerate cluster, are the eigenvalues of the following
+matrix on the actual plaquettes. Let J_pq be 1 for distinct faces
+sharing an edge and 0 otherwise. Its degree is 12. Write
+
+ f_r(y)=(r+y)/(r-y),   A=(1+r)/(1-r),   B_2=f_r(v^4),
+ D_2=[f_r(u^6)+3 f_r(u^6 v)]/4.
+
+        E_mag''=[(2A-B_2)I-(D_2-A)(12I+J)]/4 .                  (1)
+
+No thermodynamic or small-t limit is used in this formula.
+
+2. Cancellation before any norm bound
+
+All Haar products of three elementary fundamental plaquette characters
+vanish. Independent link sign flips require symmetric difference of
+their edge boundaries to be zero, impossible also for repeated faces.
+In particular PBP=0 on the first excited projection P, and the
+vacuum matrix element vanishes. For an eigenspace at eigenvalue k
+with this first-order property, its log-eigenvalue second-derivative
+matrix on that space equals
+
+           sum_(y != k) [(k+y)/(k-y)] P_k B P_y B P_k .            (2)
+
+This follows by differentiating D exp(sB) D twice, using the reduced
+resolvent of C_t, and dividing by k. The sum over y includes all
+degeneracies. At the vacuum the result is MA/4 since B*1 consists
+entirely of the elementary plaquettes. The energy curvature equals
+this vacuum result minus the excited log-eigenvalue curvature.
+
+For a fixed plaquette character chi_p the same-face term in B chi_p
+is (1+chi_ad,p)/2 and has multipliers 1 and v^4. Each distinct
+nonadjacent q gives chi_p chi_q/2 entirely at multiplier r^2, even
+if a vertex is shared. For an adjacent q, project the common edge
+to spin zero. Integration of its two fundamental matrix elements
+gives one half of the six-edge outer-loop character. Its squared
+norm is 1/4 before the external factor 1/2 of B. The full product
+chi_p chi_q has norm one by integrating private edges. The remaining
+3/4 of its squared norm is the spin-one component of the shared
+edge (one fundamental times one fundamental). Thus its two electric
+multipliers are u^6 and u^6 v. This proves the weights in D_2.
+
+Except for vacuum, two distinct unordered pairs of distinct
+plaquettes cannot give the same center parity of occupied edges:
+a nonempty closed two-cycle of at most four distinct elementary
+plaquettes is impossible here. Each of the four edges of one
+plaquette would need a different second plaquette. Thus the only
+two-plaquette overlap for an off-diagonal pair p,q is its own
+product. The rank-one vacuum contributes -A/4 to every entry of
+the excited matrix (2). For nonadjacent p != q this is cancelled
+by f_r(r²)/4=A/4 from the two-plaquette intermediate state. For
+adjacent p,q the remainder is (D_2-A)/4. On the diagonal of (2)
+the total is [-A+B_2+(M-13)A+12D_2]/4. Subtracting from the
+vacuum gives (1). In particular the extensive contributions cancel
+without a bound on the vacuum pressure.
+
+3. Opposite signs within the first center-neutral multiplet
+
+At large t, u=1-3/(2t)+O(t^-2), v=1-4/t+O(t^-2) by the fixed-order
+Bessel asymptotics. Thus A=t/3+O(1), B_2=t/5+O(1),
+D_2=8t/21+O(1). The uniform zero-momentum tensor has J eigenvalue
+12. At momentum (pi,pi,pi) every orientation vector has J eigenvalue
+-4: the unsigned edge-face incidence matrix annihilates those
+alternating plaquette amplitudes, and its Gram on faces is 4I+J.
+Hence the respective relative energy curvatures are
+
+        -71 t/420 + O(1),            +3 t/140 + O(1).              (3)
+
+At small t, A,B_2=1+O(t^4), D_2=1+O(t²); EVERY curvature in (1)
+is 1/4+O(t²). Thus even the lowest zero-momentum response changes
+sign between parts of the actual anisotropic parameter plane.
+These are derivative statements near s=0. They do not identify the
+sign on the isotropic line at large b=s=t.
+
+4. The actual isotropic line at strong coupling
+
+At each fixed N the elementary cluster persists for small t and s.
+At s=t=b decreasing to zero, every branch in it has
+
+       partial_s e(b,b) = b/4 + O_N(b²),
+       partial_t e(b,b) = -4/b + b/3 + O_N(b²).                    (4)
+
+At degeneracies these bounds hold for the compressed derivative on
+the whole cluster of equal eigenvalues. For the magnetic remainder
+one needs uniformity despite r tending to zero. On |z-r|=r/2, every
+other nonvacuum eigenvalue is <=r/4 for t sufficiently small, since
+total spin label L=sum l is >=5 outside vacuum and the elementary
+sector, and the Bessel recurrence gives c_l <=(t/4)^l. In fact
+I_(nu+1)/I_nu=t/[2(nu+1)+t I_(nu+2)/I_(nu+1)]. Consequently
+||C_t(z-C_t)^(-1)||<=C and ||D(z-C_t)^(-1)||<=C/sqrt(r).
+Apply the resolvent identity to W=C_t+D(exp(sB)-I)D. For all
+complex |s|<=c_N the middle Neumann series converges uniformly.
+Contour integration gives the analytic cluster projection P(s)=P+O_N(s)
+and r^-1 W(s,t)P(s)=P+O_N(s). Conjugate back to P by the analytic
+canonical projection intertwiner, unitary for real s (its direct
+rotation uses the convergent power series for [I-(P(s)-P)^2]^-1/2).
+The logarithm of the resulting matrix divided by r is analytic near
+the identity and uniformly bounded on a smaller s disk. The vacuum
+log eigenvalue has the same elementary uniform analytic control on
+its separated circle. Cauchy bounds the derivative remainder after
+the linear term in s by O_N(s²). Their relative-energy matrix has
+first derivative zero and second derivative (1); any choice of
+analytic unitary frame gives the same first nonzero term. This
+proves the first estimate in (4).
+
+For the temporal derivative, measure the spin multiplier in an
+eigenvector psi on the electric cut W. Its log-eigenvalue derivative
+times t is exactly the expectation of the sum of t partial_t log c_l,
+since tW' is half the anticommutator of W with that sum. The formula
+follows on the spin expansion, with finite expectation by the bounds
+below. On one link
+
+ t partial_t log c_l = l+t[I_(l+2)/I_(l+1)-I_2/I_1] = l+O(t²)
+
+uniformly in l (it vanishes exactly for l=0). For a unit vector at
+eigenvalue lambda in [r/2,3r/2], ||D psi||<=C sqrt(r) by positivity
+of exp(sB) for real small s. The eigenvector equation
+(lambda-C_t)psi=D(exp(sB)-I)D psi gives a vacuum component of norm
+<=C_N |s|sqrt(r). For the remaining complement R excluding vacuum
+and plaquettes it gives
+
+       ||sqrt(L) R psi||² <= C_N s² sup_(R) L c/r <= C_N s² t ,
+
+where c is the full spin network's electric multiplier. At the
+perturbed vacuum the corresponding excited total-spin expectation
+is <=C_N s²r by the separated vacuum equation and sup_(L>=4)Lc=O(r).
+Thus the excited temporal derivative agrees, after vacuum subtraction
+and multiplication by t, with -4t u'/u up to O_N(s²t), including
+the uniformly bounded Bessel corrections on the small complements.
+Using u=(t/4)(1-t²/24+O(t^4)) proves (4).
+
+The full isotropic derivative is -4/b+7b/12+O_N(b²). The corresponding
+leading mass expansion -4log u+2u²+O_N(b³) is consistent with the
+published strong-coupling scalar and tensor glueball expansions;
+see Eq. (3.7) in Langelage, Münster and Philipsen,
+https://inspirehep.net/files/107b89370efd7cf7bf674e249f6e7a2f .
+The sign separation in (4) concerns partial derivatives evaluated at
+the same isotropic action. The exact moment-dependent result (1)
+also applies at arbitrarily large temporal coupling with s=0.
+None of these neighborhoods connects the first level to the
+matched four-dimensional weak-coupling trajectory. In particular a
+signed bound on de/db proportional to e at large b remains open.

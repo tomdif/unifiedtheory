@@ -1,0 +1,269 @@
+JOINT BAD-COLLAR BOUNDS AND THE DISAPPEARANCE OF MACROSCOPIC CLUSTERS
+2026-11-16. Nineteenth swarm round, parent derivation.
+Construction granted. Physical continuum Yang--Mills gap UNPROVED.
+
+1. Main result and why it improves the previous union bound
+
+In the ORIGINAL full4D SU2 Wilson torus, bad microscopic cells satisfy
+a joint chessboard bound with a volume-independent activity
+
+ q_beta=min{1,exp[-beta delta+b^4(6log beta+4log12+48)]}.    (1)
+
+Here b is a fixed integer cell side and delta>0 is a fixed internal
+plaquette-energy threshold. For any k distinct cells of the same tiling,
+the probability they are all bad is at most q_beta^k. This uses the
+accepted original-law reflection inequality, not independence of cells.
+
+Fixed local collar holonomy defects are contained in these energy-bad
+events. A finite coloring extends the joint estimate to bad collars at
+EVERY fine-lattice anchor. A path-counting bound then proves that bad
+collars have no connected component of fixed positive physical diameter
+in the mesh limit, uniformly at each fixed physical period. This result
+does NOT assert that there are no bad microscopic collars: their total
+number can grow, and the crude single-defect union budget still fails.
+
+Together with the actual-source chessboard budgets of
+SwarmContinuumSourceDecay.txt, the result removes signed contributions
+from local macroscopic crossing-cluster events separated from the source
+supports. Thus that type of error can be controlled without summing a
+separate error for every one of order1/a fine steps.
+
+This does not prove that the no-crossing part of a physical correlation
+decays exponentially. An actual correlation-preserving propagation
+inequality on that part remains necessary. The good field region can
+still contain long-wavelength modes; defect sparsity is not a mass term.
+
+2. Exact microscopic tilings in the accepted fine torus
+
+Let the isotropic torus have n sites on a side, V=n^4 vertices, and
+suppose n/b is even. Use link-seam cells whose vertex sets are the
+translated disjoint cubes{0,...,b-1}^4. Let P_c contain exactly the
+original positive-axis plaquettes with all four vertices in cell c.
+Their four links have both endpoints in that cell. Consequently
+
+ E_c(U)=sum_(p in P_c)(1-Re U_p),
+ B_c={E_c>=delta}
+
+are bounded measurable gauge-invariant local observables. The internal
+plaquette sets of different cells are disjoint, and
+
+                       S(U)>=sum_c E_c(U).                (2)
+
+The event is invariant under the prescribed cell reflection, since
+price is invariant under holonomy inversion and conjugation. Its
+reflected copies are therefore the corresponding translated energy
+events, with no change of threshold or omitted orientation.
+
+The general tilings here are legitimate objects of the pinned source:
+YM/Cells/Tiling.lean defines period, units, the even cell count, and
+link-seam chambers; it does not restrict widths to powers of two or
+to a particular RG increment. YM/Cells/Cut.lean Interior requires
+gauge invariance, measurability, locality, and boundedness, all satisfied
+by1_B. YM/Cells/Certificate.lean laws supplies Seam for beta>=0, and
+YM/Cells/Embedded.lean planted supplies the many-cell estimate.
+
+On the accepted schedule n=C.side(N,p)=period(p)D_N, choose ONCE a
+fixed m0 with b=D_m0 large enough to contain the collar's filling box
+and margins. For every N>=m0, b divides D_N and n/b is a multiple of4.
+Thus these fixed-FINE-side tilings exist on every sufficiently fine
+accepted lattice. Their physical side b a_N shrinks to zero. They are
+distinct from the fixed-PHYSICAL source tilings used in section6.
+
+All source paths in this note are relative to the pinned checkout
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/,
+revision55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+
+3. Disseminated energy pays for the entropy, uniformly in volume
+
+There are K=(n/b)^4 cells. If every cell is bad, (2) gives S>=K delta.
+The original normalized probability therefore obeys
+
+ P(all K bad)<=Z_beta^(-1)exp(-beta K delta).              (3)
+
+This upper bound only uses that probability Haar has total mass1;
+it does not replace the actual density by an independent measure.
+StationaryCollarTypicality proves the full-law product-cap lower bound
+
+ Z_beta>=exp[-V L_beta],
+ L_beta=6log beta+4log12+48,               beta>=1.         (4)
+
+For completeness, there are4V Haar links, each angular beta^-1/2 cap
+has mass>=beta^-3/2/12, and each of6V plaquettes has price<=8/beta
+on their product. This gives exactly(4).
+
+The reflected indicator product is precisely1_(all K bad). Its
+chessboard root is at most
+
+             P(all K bad)^(1/K)<=exp(-beta delta+b^4 L_beta).
+
+It is also at most1. Applying the ORIGINAL many-cell inequality to
+the indicators in any distinct set D of cells and1 elsewhere proves
+
+                       P(all c in D bad)<=q_beta^|D|.     (5)
+
+There is no loss1/K in the final exponent per marked microscopic cell.
+The energy contribution replicated in every cell paid the global
+partition entropy BEFORE taking the root. In particular
+
+                      log q_beta / beta -> -delta.       (6)
+
+The constants b and delta are fixed here; increasing them with the
+cutoff without paying for their dependence would invalidate this limit.
+
+4. From energy cells to every translated collar
+
+Fix one finite collar pattern and the actual temporally transported,
+gauge-invariant holonomies of StationaryCollarTypicality. Each cycle
+has a filling with at most A0 original plaquette occurrences in a fixed
+unwrapped box. Suppose that box fits strictly inside a b-cell, with
+every filling plaquette in P_c. The nonabelian chord bound followed
+by Cauchy--Schwarz bounds the squared chord by 2 A0 times the SUM
+WITH MULTIPLICITY of filling plaquette prices. If a plaquette can
+occur at most M_fill times, the general safe bound is
+
+ max_cycle||H-I||^2<=2 A0 M_fill E_c<=2 A0^2 E_c.          (7)
+
+We use the universally safe choice
+
+                     delta=eta0^2/(2 A0^2).               (8)
+
+Then a collar with chi>eta0 necessarily has E_c>delta. A sharper
+explicit nonrepeating filling can improve delta, but is not assumed.
+For the previous3x2x1x2 patch one may use A0=2208 and eta0=10^-12.
+Any fixed b containing its local filling box and margins is sufficient.
+All constants are conservative and can have extremely large onsets.
+
+To cover all fine anchors, use b^4 translated tilings. Give anchor x
+the color x modulo b in its four coordinates. For each color choose
+the cell offset so its associated collar filling lies inside the
+assigned cell. Distinct anchors of one color correspond to distinct
+cells of that tiling. Equation(5), applied to the containing energy
+events, bounds the probability of any k same-color collar defects by
+q_beta^k. Cell-energy events are reflection invariant even if the
+original collar pattern is not.
+
+For any finite anchor set D, one of these C=b^4 colors contains at
+least |D|/C members. The event that every anchor is bad implies that
+same-color event. Therefore
+
+          P(chi_x>eta0 for all x in D)<=q_beta^(|D|/C).    (9)
+
+This is a genuine joint bound for the original full Wilson law. It
+does not use an independently sampled good collar, condition on a
+special exterior, or assume that successive updates preserve a band.
+
+5. Connected bad paths at physical distances
+
+Join nearest-neighbor anchors on the4D fine lattice, of degree8.
+There are at most V 8^(ell-1) self-avoiding paths containing ell
+vertices, including all possible starts. Combining their union with(9)
+gives the finite-cutoff statement
+
+ P(exists an ell-vertex all-bad path)
+             <=min{1,V 8^(ell-1)q_beta^(ell/C)}.           (10)
+
+No connected-component-size claim is inferred just from path length.
+For physical diameter use shortest paths in a connected bad component:
+a component of physical diameter at least r>0 contains a self-avoiding
+path with at least ell_N=floor(r/a_N) vertices, up to an inessential
+fixed endpoint convention. Using the safer ell_N=floor(r/(2a_N))
+suffices for all fine lattices. Work locally within an unwrapped physical
+box, or take r smaller than a quarter of the torus period.
+
+For beta sufficiently large, (6) implies
+
+ log8+C^(-1)log q_beta <= -delta beta/(2C).
+
+At any fixed physical period P, V=(P/a_N)^4, so(10) is at most
+
+ exp[4log(P/a_N)-delta beta_N ell_N/(2C)].                 (11)
+
+For small enough a_N, ell_N>=r/(4a_N). Since a_N log(1/a_N)->0,
+the first term is absorbed by half the negative term. Thus eventually
+
+ P(local bad component spanning physical distance r)
+             <=exp[-delta r beta_N/(16C a_N)] ->0.        (12)
+
+The proof only needs a_N->0 and beta_N->infinity; on the accepted
+trajectory beta_N/log(1/a_N)->11/(3pi^2) the exponent is of order
+-log(1/a_N)/a_N. No equality a_N=exp(-beta_N/c_G) at finite N is
+invented. The volume threshold is allowed to depend on the fixed P,r.
+
+The single-defect union bound need not tend to zero: its cost has the
+factor V and only one microscopic activity. Equation(12) succeeds
+because a spanning connected defect requires order1/a_N bad anchors.
+We do not claim independent defects, empty bad sets, or a gap merely
+from the absence of macroscopic bad components.
+
+The same proof covers any FIXED finite-range propagation graph. If each
+edge has Euclidean lattice length at most R, its degree is at most
+D_R=(2R+1)^4-1. Replace8 by D_R and ell_N by floor(r/(2R a_N)).
+For sufficiently fine lattices the corresponding bound is
+
+             exp[-delta r beta_N/(16 C R a_N)].           (12a)
+
+This includes graphs joining overlapping collars after choosing a fixed
+R covering their interaction range. The proof does not cover a graph
+whose range increases with the cutoff without paying for that change.
+
+6. A local crossing event can be excised from the actual sources
+
+Choose a fixed physical cell Q separated from all insertion supports.
+Inside it choose a smaller compact region with enough positive margin
+that a bad path starting there and first reaching distance r stays
+strictly inside Q, including its fixed microscopic filling halo.
+Let B_Q,N be this crossing event. It is a bounded, gauge-invariant
+local indicator of the SAME full Wilson configuration, supported
+inside Q for sufficiently fine N. It is contained in the path event
+of(10), so(12) bounds its ordinary probability.
+
+The actual-source theorem of SwarmContinuumSourceDecay applies at a
+fixed physical tiling with K_coarse cells, independent of N. For the
+constructed Wcmain source witnesses it gives
+
+ |omega[(product normalized sources)1_(B_Q,N)]|
+       <=A_sources P(B_Q,N)^(1/K_coarse)
+       <=A_sources exp[-delta r beta_N/(16 C K_coarse a_N)] ->0. (13)
+
+The same conclusion holds for the separated source smearings and finite
+source combinations used in the phase-compatible heat differences.
+A fixed finite number of such intermediate physical cells is handled
+by the first-bad-cell partition. The constants may depend on the fixed
+period; the mesh limit is taken first, exactly as in the construction.
+
+This event contains a cutoff-growing number of fine-cell tests, unlike
+the fixed-defect result of the previous round. Its entire indicator is
+still one local bounded input to the coarse chessboard estimate. This
+is the valid way the new joint rarity avoids an order1/a additive error
+sum. A global event overlapping the source cells is not covered by(13)
+without additional localization or a separate estimate.
+
+7. What still prevents an exponential physical bound
+
+Equations(9)--(13) control defects, not the correlations of the remaining
+good configurations. A smooth slowly varying continuum connection has
+plaquette chords of order a_N^2 and satisfies any fixed microscopic
+flatness tolerance at small enough spacing. Thus this good set does not
+kinematically eliminate long-wavelength fields. The Gaussian sewing
+calculation already shows that integrating good quadratic modes alone
+does not generate a positive mass.
+
+An actual proof must now represent the physical heat-difference good
+part by a propagation inequality whose contraction survives in physical
+units. The exact local forest gauge bridge can transfer conditional
+overlap estimates, and the marked RG push can preserve source products,
+but neither identifies a product of local overlap errors with the heat
+correlation. Their remaining costs and the connected posterior terms
+must be controlled. The full-buffer normalized-tail theorem also remains
+open. No such missing estimate is assumed in this note.
+
+Diagnostic: scripts/probe_yang_mills_chessboard_collar_clusters.py.
+19 high-level checks and compilation PASS:3 original four-dimensional
+face/reflection inventories,4 finite Ising chessboard/path bookkeeping
+examples,3 exact repeated-plaquette checks,3 all-anchor coloring checks,
+and6 activity/physical-root checks. Both other analytical branches
+independently reviewed the original-law proof and pinned tilings;
+nonflat_measure also reviewed the diagnostic code. These checks
+supplement the universal analytic argument; no finite diagnostic model
+substitutes for4D Wilson or establishes a continuum mass gap.
+Prior hashed files are unchanged. This note is not Lean-formalized.

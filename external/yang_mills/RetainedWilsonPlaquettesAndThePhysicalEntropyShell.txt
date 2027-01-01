@@ -1,0 +1,296 @@
+Retained plaquette sources and a physical thermal shell
+19 November 2026. Exact quadratic comparator and an original-transfer test.
+
+This checks a proposed closure of the retained entropy after the column
+integration in FullWilsonColumnRotationsAcrossTransverseCycles.txt.
+It does not identify the physical interacting Wilson limit with a free
+field, or establish a lower entropy bound for that limit. The calculation
+uses sources that remain in the retained coordinates, not the rapidly
+mixing conditional angular sector.
+
+1. Which sources are retained
+
+The column transformation conjugates every interior 12 plaquette and
+leaves every 23 plaquette unchanged. Hence their prices and adjoint
+characters are functions of the retained data Y. At quadratic order
+their nonconstant scalar terms are nonzero multiples of
+
+ Q_12(x)=sum_(a=1)^3 :F_12,a(x)^2:,
+ Q_23(x)=sum_(a=1)^3 :F_23,a(x)^2:.
+
+The normal ordering only subtracts the vacuum component. The physical
+quadratic comparator is three transverse Maxwell colors on a periodic
+spatial P^3 box, with harmonic modes fixed or removed, restricted to
+the global SO(3) color-singlet sector. This restriction is essential:
+the following states already satisfy it. No single colored photon is
+counted as a physical trial state.
+
+Let e_i denote the unit lattice momentum vector, in units 2pi/P.
+The lowest nonzero one-photon energy is omega=2pi/P. The four
+oscillator modes seen by F_12 at this energy are
+
+              (+/- e_1,A_2), (+/- e_2,A_1).
+
+For F_23 they are
+
+              (+/- e_2,A_3), (+/- e_3,A_2).
+
+Here A_j is a transverse polarization on the indicated axis. Each
+mode has three colors. The constant-time quadratic sources projected
+onto energy 2omega create pairs with their color indices contracted.
+They are genuine global-color singlets.
+
+2. Eighteen orthogonal states at one physical energy
+
+For orientation ij the possible total momenta in that two-photon
+shell are the nine distinct vectors
+
+             0, +/-2e_i, +/-2e_j, +/- e_i +/- e_j.
+
+Every amplitude is nonzero: the axial cases create two identical
+momentum-polarization oscillators, the mixed cases create two distinct
+oscillators, and the zero case is a sum of opposite-momentum pairs.
+Bose symmetrization and the color contraction do not cancel them.
+Different total momenta give orthogonal states.
+
+The two orientations share total momenta 0,+2e_2,-2e_2, but their
+states there are also orthogonal. On the e_2 axis Q_12 uses A_1 and
+Q_23 uses A_3. At zero total momentum all the unordered oscillator
+pairs occurring in the two sources are distinct. Thus their shell
+projections supply EIGHTEEN orthogonal singlet states, all of energy
+
+                          E_shell=4pi/P.
+
+Removing the two noninterior 12 planes does not remove this rank.
+For spatial side N>=8 there are at least five consecutive retained
+x_2 sites. The characters with frequencies -2,-1,0,1,2 restricted
+to these sites are linearly independent, by the Vandermonde
+determinant. Retained source weights can therefore select any of
+the shell total momenta after shell projection. The other spatial
+coordinates are unrestricted. This is a statement about sources
+supported on retained faces; their spectral projections need not
+remain pointwise Y-measurable.
+
+3. The matched rectangular entropy stays above the target
+
+Normalize the comparator vacuum energy to zero and put
+Z(t)=Tr exp(-tH) in its singlet Hilbert space. At the physical clock
+t=P/2 the eighteen states alone give
+
+             Z(t)>=1+18 exp(-2pi).
+
+Since H>=0, Z(2t)<=Z(t), which already gives the lower bound
+log[1+18 exp(-2pi)]=0.03306136901944677... . There is a stronger
+bound retaining the shell's contribution to the purity numerator.
+Put r=exp(-2pi). There is no one-photon global-color singlet, so
+every nonvacuum state has energy >=2omega and thermal weight <=r.
+If s is the sum of the weights omitted from the eighteen states,
+then
+
+ Z(t)=1+18r+s,       Z(2t)<=1+18r^2+r s.
+
+The ratio (1+18r^2+r s)/(1+18r+s)^2 is decreasing for s>=0:
+the numerator of its derivative is r-2-18r^2-rs<0. Thus the full
+comparator collision entropy, including all other singlet states,
+satisfies
+
+ S(t)=2 log Z(t)-log Z(2t)
+          >=2log(1+18r)-log(1+18r^2)
+          =0.06605996784657149... .                              (1)
+
+This exceeds the 0.02273651 target for the homogeneous retained
+rectangle. The bound holds at every physical P and hence also as
+P increases. It is not a short-distance or coincident-source bound.
+
+The exact isotropic quadratic Wilson transfer gives the same test
+before mesh removal. With even N, a=P/N, its minimum one-photon energy is
+
+             omega_a=(2/a) asinh(sin(pi/N)).
+
+At t=P/2 the shell weight is r_N=exp[-2N asinh(sin(pi/N))], which
+is at least exp(-2pi) and converges to it as N tends to infinity.
+All other singlet weights are <=r_N, so the same argument applies
+with r_N in place of r. The expression in (1) increases with r
+on (0,1), and hence the finite-mesh bound is at least the displayed
+continuum bound.
+This is the mesh-first, then physical-volume limit. The Gaussian
+field normalization, including its bare-coupling factor, does not
+change these normalized oscillator energies or the state count.
+
+4. A direct test on the unmodified Wilson transfer
+
+There is an exact way to test the same obstruction without assuming
+a free spectrum. On any finite homogeneous Wilson spatial lattice
+let T=K/lambda be its original positive physical transfer, with
+unit Perron vector Omega. If eighteen orthonormal trial vectors
+u_i are orthogonal to Omega, then for an integer clock ell
+
+ Tr(T^ell)>=1+sum_(i=1)^18 <u_i,T^ell u_i>,
+ 2log Tr(T^ell)-log Tr(T^(2ell))
+       >=log[1+sum_(i=1)^18 <u_i,T^ell u_i>].                    (2)
+
+For nonorthogonal actual source vectors one may equivalently use
+Tr(G^(-1)H), where G is their positive Gram matrix and H is their
+ell-tick heat Gram. This is a finite-dimensional compression of
+the true transfer. All Perron weights and vacuum subtractions must
+be those of the original Wilson model.
+
+For the sharper necessary condition use the EXACT rectangular seed
+of OneRectangularWilsonBoxUnderPartialSpatialEnlargement.txt:
+
+ x_* =23/2000,
+ H_* =2log(1+x_*)-log(1+x_*^2)
+     =0.02273651399558659... .
+
+Writing x=Tr(T^ell)-1, entropy <=H_* forces x<=x_*. Indeed
+purity<=p, where p=1/(1+x), first forces p>1/2; the stronger
+purity<=p^2+(1-p)^2 then gives p>=1/(1+x_*). The observed heat-
+Gram sum in (2) is at most x. If that sum remained at least
+(1-epsilon)18 exp(-2pi), the seed would therefore require
+
+ epsilon >=1-(23/2000)/[18 exp(-2pi)]
+             =0.6578803311925115... .                            (3)
+
+Thus at least 65.788 percent of this particular quadratic heat sum
+must be lost. A uniformly small relative perturbation of this retained
+physical shell cannot certify the entropy threshold. The nonlinear
+retained dynamics must supply a substantial change in this test,
+or the trial shell must fail to survive in the original norm.
+No interacting Gram bound of the required type is supplied here.
+Equations (1) and (3) are a concrete test of the retained-pressure
+mechanism, not an obstruction to a positive Yang--Mills mass gap.
+
+5. A certified upper comparison requires a complete trace tail
+
+An observed source compression supplies the LOWER bound (2); an
+operator-norm error alone cannot reverse it on an infinite-rank
+space. There is nevertheless an actual Wilson upper certificate
+using the complete finite positive polynomial transfer already
+constructed in FinitePositiveWilsonTransferAndThreeCoverTest.txt
+and FinitePolynomialWilsonTransferAndThermalWindows.txt.
+
+Use the degree-B plaquette weight
+
+ w_B(u)=exp(-2b) sum_(j=0)^B [b(1+u)]^j/j!,
+ d_B=Pr{Poisson(2b)>B},
+
+so (1-d_B)w<=w_B<=w. Let V be the spatial number of sites,
+ell>=3 the clock, F=6V ell the exact face count, and
+
+ A_B=(1-d_B)^(-F),
+ x_B=Tr(K_B^ell)/lambda_B^ell-1.
+
+All weights and the Perron eigenvalue lambda_B refer to this same
+positive approximation of the FULL homogeneous action. The raw
+partition and Perron comparisons give
+
+ Z<=A_B Z_B,       lambda_B<=lambda,
+                 x_true<=A_B(1+x_B)-1.                          (4)
+
+There is no unproved trace estimate in (4). In particular the
+finite matrix is a sufficient seed certificate if
+
+                 x_B<=(1-d_B)^F(1+x_*)-1.                       (5)
+
+Its full nonzero spectrum is preserved by the positive cubature
+in the cited notes. A rigorous lower bound on lambda_B may replace
+lambda_B in the computed upper bound; its clock amplification must
+then be paid in (4).
+
+The same construction explicitly prices the unobserved ordered
+spectral tail. Let R=rank K_B. The termwise character-coefficient
+and magnetic-factor comparison gives lambda_j^B<=lambda_j for
+the ordered raw eigenvalues, numbered starting at j=1, with zeros
+after R. Therefore
+
+ sum_(j>R) (lambda_j/lambda)^ell
+       <=(Z-Z_B)/lambda^ell
+       <=(A_B-1)(1+x_B).                                       (6)
+
+This is not an estimate for the complement of an arbitrary R-source span.
+The complete finite transfer and its eigenvalue ordering are used.
+
+At fixed physical geometry, b=O(log N), ell=O(N), V=O(N^3),
+choosing B=ceil(log N log log N) makes A_B-1 smaller than every
+fixed inverse power of N. Thus (4)-(6) give a regulator-uniform
+relative certificate for the full thermal trace. Their finite
+matrix dimension is exponential in the spatial link count. No
+bound x_B<=x_* with a fixed margin on the physical trajectory is
+proved here. The price of the omitted representation tail is
+controlled; the retained infrared trace remains the open estimate.
+
+6. Precisely what the original low-band observation gives in trace
+
+The contraction O in section 10 of FullWilsonColumnRotationsAcross-
+TransverseCycles.txt also has a trace consequence once a shorter-
+clock tail is supplied. Use the original finite Wilson Hamiltonian
+H=-log(T)/a, the vacuum projection P_Omega, Q=I-P_Omega, and
+
+ x_t=Tr(Q exp(-tH)),
+ x_O(t)=Tr[O Q exp(-tH) Q O*].
+
+The latter is the COMPLETE observed trace, not a trace over a few
+chosen sources. The observation estimate gives
+
+ P_(H<=E) (I-O*O) P_(H<=E) <=epsilon_E P_(H<=E),
+ epsilon_E=6 d a E+2d eta_N.
+
+Here d is the observation-window length and eta_N the original
+relative transfer error from that note. For 0<s<t, splitting the
+positive trace defect into energies at most E and greater than E
+gives the exact finite-regulator inequality
+
+ 0<=x_t-x_O(t)
+       <=epsilon_E x_t+exp[-(t-s)E] x_s.
+
+Consequently, when epsilon_E<1,
+
+ x_t <= [x_O(t)+exp[-(t-s)E] x_s]/(1-epsilon_E).                 (7)
+
+No commutation between O*O and H is used: take the diagonal trace
+in an energy eigenbasis, or compress separately to the two spectral
+subspaces. The vacuum is removed BEFORE applying O, since O Omega
+need not be constant or have norm one.
+
+A finite measured output frame with orthogonal projection R may
+replace O by R O only after proving a corresponding bound on
+I-O*R O for EVERY vector in the low-energy band. Its measured Gram
+entries alone do not bound the missing output directions. Likewise
+an operator-norm reconstruction estimate alone does not pay the
+high-energy term in (7).
+
+A regulator-uniform bound x_s<=C(P,s) at a shorter positive physical
+clock would pay that term by choosing E large but fixed and then
+taking the mesh fine. Such a finite-volume phase-space bound is
+compatible with a massless spectrum and does not assume a mass gap.
+It is not established here for the full Wilson trajectory. The
+existing column observation and the finite collection of retained
+plaquette sources do not by themselves supply either this bound
+or an upper estimate on the complete x_O(t).
+
+There is a different, direct observed-array certificate in section
+4 of ShortScalarWilsonReadingsOnThePhysicalTransfer.txt. Its matrix
+A is the raw Haar-bin compression of the true K, using the complete
+quantized local reading array and three individual winding-sign
+bits. If p bounds a bad cut conditional on all other cuts and q
+bounds the raw endpoint log oscillation within every good bin,
+then for an integer clock ell>=2 with ell p<1,
+
+ Tr(A^ell)<=Z_ell<=exp(2ell q) Tr(A^ell)/(1-ell p).
+
+This uses pointwise kernel comparison on good closed paths and the
+true periodic bad-cut probability. It does not infer trace control
+from (7) or from operator norm alone. In particular, writing x_A
+and H_A with A's own Perron value and powers gives
+
+ x_true<=exp(2ell q)(1+x_A)/(1-ell p)-1,
+ H_true<=H_A+4ell q-2log(1-ell p).
+
+The cited construction makes these relative errors arbitrarily
+small uniformly on the fine physical trajectory. It is therefore
+an actual finite observed-matrix route to the rectangular seed.
+The observed matrix still contains the entire retained neutral
+and center-sector dynamics; its physical seed bound has not been
+established. The eighteen-state test above constrains any proposed
+argument that bounds it merely by a small deformation of the
+quadratic retained spectrum.

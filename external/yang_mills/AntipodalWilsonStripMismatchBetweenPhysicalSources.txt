@@ -1,0 +1,199 @@
+19 November 2026. Pricing a twisted strip in the original Wilson heat
+
+Use distinct spatial coordinates mu,y,x. At one fixed mu coordinate
+and one (x,t) column let q_j be the positive mu-link at transverse
+height j, 0<=j<=n, with n=K+1 and hidden j=1,...,K. Keep the two
+parallel y-edge rails at the bases and tips of these mu-links, and the
+two terminal mu-links q_0,q_n, in the exterior. The embedded strip
+has n different spatial faces; assume no short periodic identifications.
+We allow a periodic x axis, arbitrary retained transports, and arbitrary
+orientations and values of all hidden spins. Use the aligned rectangular
+schedules of FrustratedHiddenStaplesInPhysicalEnergyBands.txt, section 1.
+The following comparisons make no claim of a mass gap.
+
+1. The exterior record is a closed loop and has a sharp action price
+
+Write R_j q=A_j q B_j^(-1), using the two oriented rail edges from
+height j to j+1. The j-th face price is 1-q_j.(R_j q_(j+1)).
+The relative angle theta between q_0 and R_0 ... R_(n-1) q_n
+is determined entirely by the exterior. Its cosine is the normalized
+real trace of the 1 by n perimeter Wilson loop. Equivalently compare
+the two end staples in a common inner-link frame, using the intervening
+R's; changing frame does not change the angle. Merely comparing two
+untransported quaternions at different roots would not define this
+gauge-invariant event.
+
+Let U(theta0) be theta>=theta0, e.g. theta0=pi-epsilon for angular
+tolerance epsilon. For EVERY hidden configuration in this column,
+  sum_(j=0)^(n-1) (1-Re U_pj) >= A_n(theta):=n[1-cos(theta/n)].    (1)
+After successively transporting to the bottom frame, the step angles
+theta_j satisfy sum theta_j>=theta by the geodesic triangle inequality.
+Decrease the nonnegative angles to sum theta<=pi. For two entries a,c
+of this list, cos a+cos c=2 cos((a+c)/2) cos((a-c)/2) implies averaging
+the pair cannot increase total price. Repeated averaging proves (1).
+Equal steps on a shortest great circle attain it in the one-column
+problem for every choice of rail transports and endpoints, including
+antipodal endpoints. Additional faces joining different columns can
+raise the cost, which is immaterial for a lower bound.
+
+2. Source-uniform price for a sparse or dense set of columns
+
+Take M specified distinct columns (x,t) of the same strip, whose faces
+are disjoint, in a J-tick heat slab with their time slices strictly
+interior. Denote by K^J[G] the original unnormalized path integral with
+a path mark G, using Haar and the exp(-b price) normalization, and by
+lambda the Perron value. Let E_r be the event that at least r of these
+M columns satisfy U(theta0). On the stated aligned meshes one has,
+for ANY |G|<=1 supported on E_r,
+ ||K^J[G]||/lambda^J <= min(1, binom(M,r)
+                 exp{-r [alpha b A_n(theta0)-C n]}).                (2)
+Constants are absolute for a fixed reflection mesh. The prefactor
+one follows from domination by the unmarked positive kernel.
+
+For any prescribed r successes (1) gives total price >=r A_n(theta0)
+on nr different faces. The alternating Schatten cover with reversed
+marks in every other copy gives the exponential moment at strength
+alpha b for these faces at cost exp(C n r) per original copy. More
+explicitly, partition placements by orientation and the four root
+residues of a fixed microscopic reflection cell: in each class the
+faces can be placed strictly in separate cells. The rectangular
+strict-cell moment and Holder over the finitely many classes give
+exp(C q n r) for q copies on the unmarked time cover. Choose q even
+with qJ an aligned temporal period, and send q to infinity at fixed
+regulator. Faces strictly on interior slices do not repeat at the
+joins. Dividing [Tr(K_mark K_mark*)^(q/2)]^(1/q) by
+[Tr K^(qJ)]^(1/q) thus uses exactly the normalization lambda^J in the
+limit. This is the two-tick exponential-price proof of the cited note
+with the occurrences instead listed across the entire J-tick slab.
+A pointwise Markov inequality, the choice of r columns, and positivity
+tested on endpoint moduli prove (2), also for signed and complex
+amplitudes. For endpoint norm-one states of physical energy <=E, a
+diagonal heat denominator at physical duration aJ is >=exp(-aJE).
+A union over Q placements of the whole tested pattern costs at most Q.
+
+In particular A_n(theta0)>=2 theta0²/(pi² n). For fixed nonzero theta0
+and n²=o(b), the per-prescribed-column exponent is at least c b/n
+on the fine tail. This specifies a measurable rarity threshold: with
+rho=r/M, one may subtract log(e/rho) from that exponent and require
+the result times r to exceed log Q by the desired margin. At fixed K,
+in a fixed physical region Q=O(a^(-4)) and b comparable to log(1/a),
+any r tending to infinity at fixed positive rho beats all powers of a.
+The same applies to a macroscopic x-by-time strip with both side counts
+growing. If overlapping strips are used one may select disjoint ones,
+or include their maximum face multiplicity in the moment coefficient.
+No condition on the orientations of neighboring retained frames is
+required for (2).
+
+3. Wide strips: a bound in both directions, pointwise at physical cuts
+
+For the same M columns suppose both physical time cuts are away from
+the tested rails. On each selected column consider the n y-links on
+its base rail at the fixed mu coordinate. End-to-end parallel y-links
+do not share an elementary face. Distinct columns whose (x,t) lie in
+the same checkerboard parity likewise have no common action face
+between these private links. Use even periodic x size when wrapping.
+All other links of each selected loop lie off these private base rails.
+After conditioning on ALL other fine links, the private variables for
+one color are independent, each Haar with a vMF linear tilt of length
+<=6b. This holds with arbitrary physical time cuts prescribed.
+
+For SU(2) the nonconstant Fourier matrix of one such spin in degree
+l>=1 has norm I_(l+1)(h)/I_1(h)<=exp[-c l/(1+b)] (h=0 by continuity).
+See CoarseWilsonLinkArraysInEveryPinnedPhysicalBox.txt, section 2,
+and the consecutive-ratio derivation cited there. Multiplication by
+the fixed factors in the perimeter loop and inversion preserve this
+bound. Fourier inversion of a product of n independent such spins
+shows that each loop has a Haar density between 1-zeta and 1+zeta,
+  zeta=sum_(l>=1) (l+1)^2 exp[-c n l/(1+b)].
+The loops in this color are independent given the complement. Put
+p=(epsilon-sin(epsilon)cos(epsilon))/pi, the Haar probability of the
+angular epsilon cap at -1, and p_+=min(1,p(1+zeta)), p_-=max(0,p(1-zeta)).
+For a single column the true kernel with U(pi-epsilon) is between
+p_- K^J and p_+ K^J POINTWISE in its physical endpoints, and for r
+specified columns of one color between p_-^r K^J and p_+^r K^J.
+This lower comparison is for nonnegative kernels and tests; it does
+not imply a lower signed bilinear inequality for arbitrary sources.
+
+Over both colors, conditional on the physical endpoints, Holder applied
+to exp(t times the number of all successes), followed by the preceding
+conditional independence in each color, gives a moment bound
+ (1-p_++p_+exp(2t))^(M/2), t>=0. Consequently for rho>p_+
+ P(count>=rho M | time cuts) <=exp[-(M/2)D_Ber(rho||p_+)].         (3)
+The lower-tail version uses p_- for rho<p_- and t<=0. This result
+transfers to the normalized operator upper bound also for signed marks
+by positive domination. For n/(1+b) tending to infinity, zeta tends
+to zero exponentially in that ratio. A single near-antipodal exterior
+comparison of this long thin rectangle then has nonvanishing cap
+probability, tending to p uniformly even at the physical cuts. A
+large density of such comparisons is still costly at rate (3).
+An estimate exp(-c b) for a single fixed-tolerance mismatch cannot
+hold uniformly at these widths. This concerns only the mismatch
+record; requiring other aligning conditions would test a smaller event.
+
+4. Two bounds in the longitudinal transfer, and their orientation
+
+At equilibrium there is also information in the intermediate regime
+sqrt(b) << n << b. For a periodic y extent P with n<=P, take y as
+transfer time and use temporal gauge on the interval containing the
+loop. Before gauge projection the transfer T0 is a positive
+self-adjoint compact operator (positive magnetic multipliers around
+the positive electric convolution). The full periodic trace closes
+with a Haar gauge projection G commuting with T0. In the three plus
+one remaining coordinates the observed link is q; denote the four
+real quaternion-coordinate multipliers by F_i. The normalized expected
+loop trace at width j, 0<=j<=P, is
+ C_j = sum_i Tr(G T0^(P-j) F_i T0^j F_i)/Tr(G T0^P).
+The two rail parallel transports are included by y temporal gauge;
+the seam integration lies on the other arc. This identity also follows
+by propagating the two endpoint color indices along the rails before
+taking their scalar product. At j=P interpret the zero-th power in
+the usual way, keeping the seam projector. The joint eigenbasis of
+T0,G expands C_j in positive weights times (lambda_s/lambda_r)^j
+with r in the physical sector. Since sum_i F_i²=1 these weights sum
+to one. Positive transfer on the gauge-invariant space and integration
+over all SU(2) Fourier modes on the raw space justify omitting no
+nonzero contribution. In particular Jensen gives C_n>=C_1^n. Thus
+in this unmarked thermal law
+   P(U(theta0)) <= n E(1-Re U_p)/(1-cos theta0).
+A true uniform elementary-plaquette bound O(1/b), as in the rectangular
+moment estimate above, yields O(n/b) for fixed theta0 throughout n=o(b).
+This uses positive spectral weights on the unmarked circle.
+
+In the y-stationary law, or directly between arbitrary open y-cut
+amplitudes, there is a stronger exponential estimate. Write T=T0/lambda
+in temporal gauge, with norm one. For a unit coordinate F of q put
+T_u=exp(uF) T exp(-uF). The normalized one-step kinetic price at the
+observed link is s=1-q.q'. Its exponential mark exp(alpha b s) has
+operator norm <=C, for small absolute alpha on aligned transverse tori.
+To see this for one tick, use the same alternating trace proof and a
+fixed reflection color split for its one face; the joined covers have
+uniform multiplicities. The gauge-averaged marked operator is its
+physical compression. On the raw space the nonnegative marked kernel
+commutes with simultaneous slice gauges. Its largest singular value
+is attained in the invariant subspace, by positive leading eigenvectors
+of its positive integral kernel times its adjoint and averaging over
+gauges. The same holds for T0. This gives the claimed normalization
+in temporal gauge.
+
+Write T_u=T+J_u+R_u, with kernels T sinh(u Delta F) and
+T(cosh(u Delta F)-1) for the skew-adjoint and the symmetric remainder.
+Since |Delta F|<=sqrt(2s), for |u|<=c sqrt(b) the exponential mark
+and positive-kernel domination give
+ ||J_u||<=C |u|/sqrt(b),    ||R_u||<=C u²/b.
+For a unit f, Re<f,J_u f>=0, and ||(I-T)f||²<=1-||Tf||² by positivity
+and contraction. In ||(T+J_u)f||² absorb
+2 Re<(T-I)f,J_u f> by this deficit plus ||J_u f||². Hence
+ ||T_u||<=exp(C u²/b), with no constant raised to the n-th power.
+A perimeter angle >=theta0 implies that at least one of the signed
+coordinate increments is >=sin(theta0/2) (the chord has four
+coordinates). Exponential Markov domination, T_u^n=exp(uF)T^n exp(-uF),
+and optimization over u yield the y-cut norm bound
+   C exp[-c min(sin(theta0/2)sqrt(b), sin²(theta0/2)b/n)].          (4)
+The angle test in raw temporal gauge is invariant under simultaneous
+slice gauge transformations, so this upper bound applies in the
+y-stationary Wilson law as well. In particular it vanishes exponentially
+in b/n at fixed theta0 for sqrt(b)<=n=o(b). Equations (2) and (3) apply
+to arbitrary original time-cut sources. Equation (4) uses y-cut
+amplitudes. Rotating a nonlocal prescribed physical source to a new
+transfer axis is an extra step for which these bounds supply no
+identification.

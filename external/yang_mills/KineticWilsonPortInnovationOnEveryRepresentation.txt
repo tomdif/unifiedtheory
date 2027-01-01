@@ -1,0 +1,348 @@
+Wilson port innovation on every kinetic representation
+19 November 2026
+
+1. A uniform comparison on any number of independent spatial links
+
+Use stationary temporal gauge, SU(2), normalized Haar, and b>=1. Take
+the exact Wilson kinetic step c_b(g)=exp(b Re g)/Z_b, independently on
+each of d spatial links. Let M be this product convolution on the cut.
+Use the positive thermal four-port representation on every temporal face.
+In temporal gauge a face is a chain of four increments with common
+density k=k_(b,1/4) and k*k*k*k=c_b, by section 1 of
+LocalMidpointRemainderForPreparedWilsonHeat.txt. The full temporal
+record includes both quarter-step neighbors of the cut, along each link.
+
+Let sigma_f^2 be the expected conditional variance of a cut function f
+given all temporal ports at all times. For every square-integrable f,
+with no restriction on d or representation, there is an absolute c>0
+such that
+
+  c <f,(I-M)f> <= sigma_f^2 <= <f,(I-M)(I+M)^(-1)f>.              (1)
+
+The bound applies to M^j f at every preparation j with the same c.
+
+Given the two quarter-step neighbors of a cut, the remainder of the
+record is conditionally independent of that cut. Given the cut x, its
+two neighboring quarters on each link have independent laws k(x_e^-1 z)
+under Haar, by stationarity and reversibility of the quarter-step chain.
+For one such draw the score in a unit tangent direction has variance
+<= C_k b, since its mean is zero and its second moment is minus the
+expected log Hessian. Use Hess log k >= -C_k b on the round sphere from
+PositiveIncidenceRepresentationOfTheWilsonPlaquette.txt, section 5.
+The Fisher covariance bound of the complete observation is therefore
+D I, D=2 C_k b. Independence makes this bound independent of d.
+
+For K g(x)=E[g(record)|x] restricted to the sufficient neighboring
+quarter records, differentiation and Cauchy-Schwarz give
+|grad Kg|^2 <= D Var(g|x). Integrating and taking adjoints gives
+KK* <= (I+A/D)^(-1) for A=sum_e(-Delta_e), the product round Casimir.
+In particular
+
+        sigma_f^2 >= <f,A(D+A)^(-1)f>.                               (2)
+
+To compare (2) with the actual heat loss, write m_l for the multiplier
+of c_b on degree l. It lies in [0,1] by the positive quarter-step
+factorization and Markov contraction. The normalized character at angle
+theta averages cos(j theta) over j=-l,-l+2,...,l. Since
+1-cos(j theta) <= j^2(1-cos theta), and the mean of j^2 over these
+weights is l(l+2)/3, it suffices to bound the first Wilson moment.
+Under c_b the variable t=1-cos theta has density proportional to
+t^(1/2) exp(-bt) (2-t)_+^(1/2) on [0,infinity). The final factor is
+decreasing, so its covariance with t under the gamma law is nonpositive.
+Consequently E t <= 3/(2b), and
+
+        1-m_l <= l(l+2)/(2b).
+
+On a product representation put s=sum_e l_e(l_e+2). Its eigenvalue
+for I-M is at most min(1,s/(2b)), hence at most
+(1+D/(2b))s/(D+s). Peter-Weyl and (2) prove the lower part of (1)
+with c=1/(1+C_k). The upper part follows by testing the additive
+predictor from the two half-time midpoints, which belong to the record.
+Its squared error is the right side of (1), as shown in section 2 of
+LocalMidpointRemainderForPreparedWilsonHeat.txt. The same comparisons
+hold on the gauge-singlet subspace by restriction.
+
+2. A magnetic perturbation with bounded density ratios
+
+Write T=w M w for the Haar-space transfer, where w>0 is the square root
+of the magnetic Boltzmann weight. Let h>0 be its Perron function with
+unit Haar L2 norm, pi=h^2 Haar, l=w h, and M_w the normalized Markov
+transfer in L2(pi). Suppose r_h=sup h/inf h and r_l=sup l/inf l are
+bounded. One may also observe the whole magnetic frame at the cut when
+its conditional Fisher covariance given that cut is <= D_mag I. For the
+actual thermal frames of Wilson spatial plaquettes D_mag<=C b whenever
+their couplings are b and the incidence degree is bounded, by the
+conditional score calculation in FlatFrameFisherComparisonForPreparedWilsonShear.txt,
+section 1. Lower spatial couplings in the range [1,b] obey the same
+upper bound. With no magnetic frames take D_mag=0.
+
+Write C_t for product convolution by k_(b,t) on the d links. At the
+central cut all remote data can be discarded once its two temporal
+quarters and its magnetic record are given. Conditional on the central
+cut x the two quarters are independent, each with density proportional
+to C_(1/4)(x,z) g(z), where g=C_(3/4)l. This follows by integrating its
+outer endpoint against the Perron boundary l. Each distribution has
+likelihood ratio <= r_l relative to its product quarter-step law,
+because sup g/inf g <= r_l. Its directional score is the centered
+derivative of log C_(1/4)(x,z). Bounding the second moment before
+centering gives Fisher covariance <= r_l C_k b I. The magnetic record
+is conditionally independent of the temporal quarters given x. Thus
+(2) holds now with L_pi in place of A and D=2 r_l C_k b+D_mag.
+
+For J_pi=L_pi/(D+L_pi), the quadratic form is the infimum over u of
+||f-u||_pi^2+||grad u||_pi^2/D. Since h^2>=r_h^(-2), this yields
+J_pi(f)>=r_h^(-2) <f,A/(D+A)f>_Haar. The stationary law of consecutive
+original cuts under T is the normalized l(x)l(y) tilt of the kinetic
+joint law. Its density ratio is at most r_l^2. Expressing the Markov
+Dirichlet form as half the integrated squared cut difference gives
+
+   sigma_(f,w)^2 >= <f,(I-M_w)f>_pi /
+                         [r_h^2 r_l^2 (1+D/(2b))].                   (3)
+
+There is also a genuine transfer gap in this bounded-ratio regime.
+The kinetic multipliers are I_(l+1)(b)/I_1(b), decreasing with integer
+l by the Bessel order monotonicity used in the thermal-port note. Thus
+the first nonconstant product multiplier is m_1=E cos(theta), for any
+d>=1. The stationary step law has density at least r_l^(-2) relative
+to the kinetic one, and Var_pi(f)<=r_h^2 Var_Haar(f) by minimizing over
+constant centers. It follows directly that the dimensionless Markov gap
+is >=(1-m_1)/(r_l^2 r_h^2). Moreover b(1-m_1) tends to 3/2 by dominated
+convergence in the preceding gamma density after scaling t by b. At
+spacing a this gives a physical energy lower bound of order
+1/(a b r_l^2 r_h^2) for large b.
+
+This estimate requires control of both the stationary and endpoint
+density ratios. A bound on the magnetic potential of one face cannot
+ensure either ratio uniformly. The homogeneous four-dimensional weight
+w is the product over an entire spatial slice, and (3) provides no
+volume-uniform bounds for r_l or r_h in that model. A physical gap also
+requires a lower bound on the actual heat loss relative to surviving heat.
+
+3. An exponential obstruction for the actual homogeneous Wilson slice
+
+In fact both density ratios in (3) necessarily grow. Take even spatial
+periods and V sites. In the all-identity cut x every spatial face has
+trace +1. In the cut y put y_1(v)=I, y_2(v)=(-I)^(v_1) and
+y_3(v)=(-I)^(v_1+v_2). Opposite-link parity in each coordinate face
+gives face holonomy -I in all three orientations. Exactly V links of y
+are -I, half the links in each of directions 2 and 3. For the original
+Wilson coefficient b on 1-Re U_p the half magnetic weight therefore has
+
+                     w(x)/w(y) = exp(3 b V).
+
+For *every* next cut z, the kinetic product density at x relative to
+that at y is at least exp(-2 b V). Indeed each flipped spatial link
+changes its normalized-trace kinetic exponent by at most 2b. This
+bound survives integration against any nonnegative l(z), including the
+true Perron endpoint. The exact identities h=w M l/lambda and l=w h
+give simultaneously
+
+              h(x)/h(y) >= exp(b V),    l(x)/l(y) >= exp(4 b V).
+
+Both ratios are also bounds for their essential oscillations by
+continuity and full support. The Markov transfer on gauge-invariant
+cuts gives the same inequalities since the test configurations belong
+to distinct gauge orbits and integration of the pointwise estimate is
+unchanged. Thus the coefficient 1/(r_l^2 r_h^2) produced by the
+bounded-density argument is at most exp(-10 b V). It cannot yield
+a volume-uniform physical gap for the homogeneous action. This
+obstruction concerns the comparison coefficient. The configurations
+used here can have negligible probability for the true stationary
+law, so the calculation leaves an averaged comparison open.
+
+4. Global density moments diverge even on a low-energy state
+
+Write nu for product Haar on a spatial torus, with sides >=4 and V sites,
+S_mag for the sum of its 3V spatial plaquette actions and w=exp(-b S_mag/2).
+Use the kinetic probability normalization of section 2 and let lambda
+be the Perron eigenvalue of T=w M w. For every unit cut wavefunction
+psi of physical energy supported in [0,E], set mu_psi=|psi|^2 nu in
+Haar coordinates. There is an absolute C such that for b>=1
+
+   D(mu_psi||nu) >= 3(V-1) log b - C V - 2aE - 1,
+   log ||d mu_psi/d nu||_(L^p(nu)) >= (1-1/p) D(mu_psi||nu), p>1.   (4)
+
+The vacuum gives the true stationary law pi=h^2 nu at E=0. The
+entropy bound also holds on the spatial gauge quotient and on the
+joint traces of the selected faces used below. It does not require
+psi to have translation-invariant expectation or an individual energy.
+
+First, lambda>=exp(-C_0 V) in these units, as in
+TwoComplementaryWilsonPlanesInTheOneTickPhysicalTrace.txt. To verify
+it, use the Haar L2-normalized indicator that all links are within
+distance b^(-1/2) of I as a Rayleigh trial. Its support has volume
+at least (c b^(-3/2))^(3V) and w there is at least exp(-12 V).
+For two cuts in the cap the normalized kinetic density is at least
+(c' b^(3/2))^(3V). Indeed the links at either endpoint differ by an
+angle at most 2 b^(-1/2) and the one-link Haar normalizer of
+exp[-b(1-Re U)] is <= C_1 b^(-3/2) by the integral given below.
+The powers of b cancel in the Rayleigh quotient. The whole-space top
+is the physical Perron eigenvalue by strict positivity and symmetry
+under the spatial gauge group.
+
+More generally take any unit psi=(T/lambda)chi and put B=||chi||^2>=1.
+The multiplication operator 1_{S_mag>t} w has norm <=exp(-bt/2).
+Both M and multiplication by w are contractions. It follows that
+
+    mu_psi(S_mag>t) <= min(1, exp(2C_0 V-bt) B),
+    b E_(mu_psi) S_mag <= 2C_0 V + log B + 1.                      (5)
+
+The second inequality follows by integrating the first. On the stated
+physical band the inverse of T/lambda has norm at most exp(aE), so
+log B<=2aE. For the true prepared cut f_j=M_w^j f_0 with
+G_j=||f_j||_pi^2>0 and j>=1, instead use psi=h f_j/sqrt(G_j),
+chi=h f_(j-1)/sqrt(G_j). In this case log B=log(G_(j-1)/G_j).
+Thus (4) applies to the actual normalized late shear with this
+measurable decrement in place of 2aE, even without a hard energy cut.
+
+Choose the 2V-2 plaquettes from the triangular axial-tree construction
+in section 2 of TwoComplementaryWilsonPlanesInTheOneTickPhysicalTrace.txt.
+After fixing the V-1 tree links and setting aside three axial windings,
+each selected face introduces one new independent Haar link. Its
+holonomy in this gauge is that variable, or its inverse, with left and
+right factors determined by the preceding variables. Hence its
+conditional law is Haar and the selected traces are independent under
+nu. A simpler selection of V/2 edge-disjoint faces on even tori also
+works, with a weaker coefficient. For one Haar face, Y=1-Re U has density proportional to
+sqrt(y(2-y)) on [0,2]. Consequently E_nu exp(-bY)<=C_1 b^(-3/2)
+by integration against y^(1/2)dy. Apply the entropy variational
+inequality with the gauge-invariant test -b sum_p Y_p. Its expectation
+under mu_psi is at least -b E_(mu_psi) S_mag. Factorization under
+nu, followed by (5), proves the first inequality in (4).
+For the second, put r=d mu_psi/d nu and use
+log E_(mu_psi)[r^(p-1)] >= (p-1) E_(mu_psi)[log r].
+
+Thus replacing the global supremum by any fixed L^p(nu) density norm
+still loses exponentially in V at sufficiently large fixed b, even
+on the physical low band. An averaged comparison intrinsic to the
+Wilson measure or to a reference with matched magnetic statistics
+remains an independent possibility.
+
+5. What matching the magnetic action removes
+
+Take the cut reference dnu_mag=exp(-b S_mag)dnu/Z_mag. For the unit
+physical prepared wavefunction psi=(T/lambda)chi of section 4, with
+gauge-invariant chi and B=||chi||^2, there is an absolute C such that
+
+            ||d mu_psi/d nu_mag||_infty <= B exp(C V) b^(9/2).     (6)
+
+In particular choosing this reference removes the entire leading
+V log b cost in (4), including for the actual normalized prepared
+shear with B=G_(j-1)/G_j. The remaining volume factor still prevents
+a global comparison on physical boxes.
+
+Indeed, on physical inputs the kinetic convolution can be averaged
+over vertex gauges. Its kernel K_g(x,y) is nonnegative with row
+integral one. Bound its 2V+1 non-tree factors by the maximum of the
+one-link kinetic probability density, at most C b^(3/2). The
+normalizer lower bound for this fact follows by integration on the
+b^(-1/2) Haar cap. Integrating the remaining tree factors over the
+vertex gauges, from leaves to root, gives one at each edge. Hence
+K_g <= (C b^(3/2))^(2V+1), uniformly even at exceptional orbits.
+Cauchy-Schwarz gives |M(w chi)(x)|^2 <= B sup K_g using w<=1.
+Since psi=w M(w chi)/lambda and lambda>=exp(-C_0 V),
+
+   |psi(x)|^2 <= B exp(C V) b^((3/2)(2V+1)) exp(-b S_mag(x)).
+
+Finally Z_mag <= (C_1 b^(-3/2))^(2V-2) by retaining the selected
+plaquettes in section 4. Multiplication gives (6).
+
+Dropping exp(-b S_mag(x)) in the pointwise bound also yields the
+matching entropy upper bound
+
+    D(mu_psi||nu) <= (3V+3/2) log b + C V + log B.
+
+Thus along any joint limit V,b -> infinity and log B=o(V log b),
+both the true vacuum and these preparations have cut relative entropy
+exactly (3+o(1)) V log b against product Haar. There is no corresponding
+extensive log b cost in the upper bound against the magnetic reference.
+Neither estimate controls the physical time correlation of that cut.
+
+For macroscopic tori the finite power b^(9/2) in (6) can also be
+removed. Keep the three coordinate cycles through the origin, which
+meet only at that vertex, and attach the other sites by tree edges.
+This connected graph has V+2 edges. In the integral defining K_g(x,y)
+bound the other 2V-2 edges by C b^(3/2). Integrate the tree leaves.
+At fixed root gauge each of the three cycles of length L contributes
+a central convolution c_b^(*L) evaluated at a translated holonomy.
+Successive Haar integration proves this identity since c_b is central.
+The three factors involve disjoint internal gauges. Their suprema
+are bounded by C[1+(b/L)^(3/2)]. Indeed the degree-l multiplier is
+at most exp[-c min(l^2/b,l)] by the Bessel-ratio estimate in
+TwoComplementaryWilsonPlanesInTheOneTickPhysicalTrace.txt, section 3.
+Sum (l+1)^2 times its L-th power, splitting at l=b. Inserting the
+new K_g bound and the same Z_mag estimate gives
+
+   ||d mu_psi/d nu_mag||_infty <= B exp(C V)
+                                    prod_(i=1)^3 [1+(b/L_i)^(3/2)].
+
+Whenever min_i L_i>=c b, only a constant depending on c multiplies
+B exp(C V). This uses the matching count 2V-2 in the magnetic
+integral and in the temporal edges bounded before cycle integration.
+
+6. A volume-uniform average over small magnetic blocks
+
+Suppose cubic blocks of side R>=2 tile the spatial torus. Assign a
+link to the block of its root. Denote each block's cut marginal by
+mu_Q. For its reference tau_Q, use independent link Haar weighted
+by exp(-b S_Q), where S_Q sums only the spatial faces assigned
+entirely to that block. Let n=V/R^3. For min_i L_i>=c b,
+
+    (1/n) sum_Q D(mu_Q||tau_Q)
+        <= C_c (R^3 + R^2 log b) + (2 log B+1)/n.                  (7)
+
+Indeed the reference with all crossing faces dropped is the product
+of the tau_Q. Its entropy against the actual state, in the order
+D(mu_psi||product_Q tau_Q), is at most
+
+     D(mu_psi||nu) + b E_(mu_psi) S_mag + sum_Q log Z_Q .
+
+The cycle bound gives the first term <=3(V-1)log b+C_c V+log B,
+and (5) gives the second. To bound each Z_Q from above retain
+12 and 13 faces with root coordinates in {0,...,R-2}^3 relative to
+the block. Their other link roots stay in that block. Conditional on
+the direction-1 links and the first layer of transverse links, each
+face introduces one new Haar transverse link in order of increasing
+first coordinate. The 2(R-1)^3 retained traces are independent under
+Haar. Therefore log Z_Q<=-3(R-1)^3 log b + C R^3. Since
+R^3-(R-1)^3<=3R^2, the extensive log b terms cancel up to the stated
+boundary cost. Relative entropy against a product dominates the sum
+of the marginal relative entropies by the chain rule. Division by n
+proves (7). No spatial translation invariance of psi is needed. For
+translation-invariant |psi|^2 each tiled block obeys the same bound.
+
+As a consequence suppose tau_Q(A_Q)<=exp(-kappa b) for a family of
+block events with fixed kappa>0. The binary entropy inequality
+kappa b mu_Q(A_Q)<=D(mu_Q||tau_Q)+log 2 transfers (7) to the mean
+of their probabilities under the *actual* prepared cut. In particular
+this mean tends to zero if R=o(b^(1/3)), log B=o(nb) and b tends
+to infinity. This estimate can discard exponentially rare bad blocks
+in such an average. It supplies neither a bound conditional on every
+exterior nor a positive temporal variance on the surviving blocks.
+
+For a nonzero calibrated shear the preparation condition on B can
+be checked at two fixed physical clocks. Spectral Cauchy-Schwarz on
+the positive transfer gives G_j^2<=G_(j-1)G_(j+1). Consequently
+log B_j=log(G_(j-1)/G_j) decreases and for every j>=v>u
+
+            log B_j <= log(G_u/G_v)/(v-u).
+
+If G_u/G_v stays bounded and a(v-u) tends to a positive physical
+separation, then log B_j=O(a) uniformly for all later preparations.
+Convergence to two finite positive continuum heats suffices. This
+uses no assumption on their late exponential rate.
+
+There is an exact limit to what the equal-time density can tell us
+about an observable. At a fixed regulator let X be the trace of one
+plaquette and F its distribution function in the true vacuum pi.
+Its law is continuous, since pi has a smooth strictly positive
+density relative to Haar and the Haar trace has a density. Therefore
+F(X) is uniform on [0,1]. For integer k>=1 the electric-center-neutral
+gauge singlets g_k=exp(2 pi i k F(X)) are centered and orthonormal.
+Every cut wavefunction h g_k has the very same full equal-time
+probability law as the vacuum. Yet ||M_w g_k||_pi tends to zero,
+since the finite-regulator transfer is compact and g_k is a weakly
+null orthonormal sequence. The vacuum has transfer norm one. This
+example concerns unprepared cut readings. It illustrates exactly the
+information about temporal matrix elements that an equal-time
+probability estimate by itself leaves undetermined.

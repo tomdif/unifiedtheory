@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonMirrorPressureBounds
+
+#print axioms UnifiedTheory.Audit.WilsonMirrorPressureBounds.variational_tilt
+#print axioms UnifiedTheory.Audit.WilsonMirrorPressureBounds.product_tiling
+#print axioms UnifiedTheory.Audit.WilsonMirrorPressureBounds.relative_cost
+#print axioms UnifiedTheory.Audit.WilsonMirrorPressureBounds.sum_kl_bounds
+#print axioms UnifiedTheory.Audit.WilsonMirrorPressureBounds.odd_reflection
+#print axioms UnifiedTheory.Audit.WilsonMirrorPressureBounds.cell_cost
+#print axioms UnifiedTheory.Audit.WilsonMirrorPressureBounds.pay_entropy
+#print axioms UnifiedTheory.Audit.WilsonMirrorPressureBounds.pressure_upper
+#print axioms UnifiedTheory.Audit.WilsonMirrorPressureBounds.double_boxes
+#print axioms UnifiedTheory.Audit.WilsonMirrorPressureBounds.local_selected

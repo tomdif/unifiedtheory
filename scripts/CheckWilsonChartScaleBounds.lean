@@ -1,0 +1,8 @@
+import UnifiedTheory.Audit.WilsonChartScaleBounds
+
+#print axioms UnifiedTheory.Audit.WilsonChartScaleBounds.chart_budget
+#print axioms UnifiedTheory.Audit.WilsonChartScaleBounds.coarse_ratio
+#print axioms UnifiedTheory.Audit.WilsonChartScaleBounds.segment_chord_power
+#print axioms UnifiedTheory.Audit.WilsonChartScaleBounds.coupling_ceiling
+#print axioms UnifiedTheory.Audit.WilsonChartScaleBounds.short_word_cost
+#print axioms UnifiedTheory.Audit.WilsonChartScaleBounds.partition_budget

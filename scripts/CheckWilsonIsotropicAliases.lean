@@ -1,0 +1,25 @@
+import UnifiedTheory.Audit.WilsonIsotropicAliases
+
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.connector_integral
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.polarization
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.diag_avg
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.offdiag_avg
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.offdiag_after_projection
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.diag_after_projection
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.projected_loss
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.chord
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.net_loss
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.row_projection
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.linear_omission
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.small_factor
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.principal_remainder
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.loss_expansion
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.spread_case
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.spread_pole
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.concentrated_left
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.concentrated_right
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.pole_factor
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.lower_iteration
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.upper_iteration
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.inverse_change
+#print axioms UnifiedTheory.Audit.WilsonIsotropicAliases.mask_sum

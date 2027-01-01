@@ -1,0 +1,298 @@
+UNIFORM SPATIAL LOCALIZATION AND ROOTED LOW-INDEX LIMITS
+2026-11-15. Analytical Wilson theorem with independent algebra diagnostics.
+Not Lean formalized. Physical continuum Yang--Mills mass gap UNPROVED.
+
+FOLLOW-UP: ScalarLowBandLocalization.txt section9 removes the final
+16/(c beta) error in(1) by taking a supremum over the invariant band AFTER
+summing the spatial cells. It gives D[2^-j1+72/(cL^2)] with
+j1=floor[(c/576)sqrt(c beta)/64] and an additional beta>=32/c threshold.
+The pointwise eigenstate substitution remains false; the direct-sum band
+supremum is what closes the estimate. The bounds below remain valid.
+That note also treats the SCALAR band directly: one local negative
+direction suffices, and its normalized local limits are stationary and
+stable. Neither argument bounds all local scalar observable overlaps.
+
+1. What is stronger than a defect-density bound
+For a nonzero one-form in the spectral subspace1_[0,2](H1), normalize
+||omega||_(L2(mu_beta))=1. Exact eigenstates with lambda<=2 are included,
+as are superpositions in this band. There are two relevant probabilities:
+ nu(U)=sum_e |omega_e(U)|^2 mu_beta(U),
+ hat_nu(U,e)=|omega_e(U)|^2 mu_beta(U).
+The second marks a link according to its contribution to the one-form
+norm. Translate the configuration so that this link's source is the
+origin, retaining its direction as a finite mark; call this law rho_N,beta.
+
+A defect can have density1/N^4 but carry all the marked weight. Thus the
+previous density theorem did not exclude sparse defects near that mark.
+The result below does, for any fixed block containing TWO uniformly
+negative Hessian directions. It needs neither translation invariance nor
+gauge invariance of omega, and applies in particular to omega=dF.
+
+For a finite set B of links in Z4, let H_B(U) be the compression of the
+bare Wilson Hessian to real variations supported in B, including all
+plaquettes incident to B. It depends on a finite collar of link variables.
+Fix 0<c<=24. For every sufficiently large integer L, there is a finite
+beta0(L,B,c)>=1, independent of the ambient lattice size, such that for
+N>=12L, beta>=beta0,
+ rho_N,beta{lambda_2(H_B)<=-c}
+<=D [2^(-floor[R sqrt(c beta)/(16 sqrt8)])
+                                  +72/(c L^2)+16/(c beta)], (1)
+where R=c/576 and one may take D=7^4. L must also be large enough to fit
+B relative to the marked link in the spatial blocks below.
+
+For an exact eigenstate, the final16/(c beta) term can be omitted.
+The same bound holds under unmarked nu for a fixed block B at any
+prescribed location. Its beta threshold can depend on B but not on its
+location, N, or the distance to a spatial cutoff cell.
+
+Taking first the limsup along ANY sequence N,beta->infinity with fixed L,
+then letting L->infinity, makes the right side zero. Thus (1) is a joint-
+limit exclusion, not only a fixed-volume statement or a spatial average.
+Its finite-beta constants are not claimed uniform when L grows with beta.
+
+2. Coercivity for forms with a bounded set of link components
+Let I be any finite set of link components and let X_I be the variables
+in its finite plaquette collar. Put K_I={lambda_2(H_I)<=-c}.
+At p in this compact local set, write the first two real eigenvalues
+of H_I(p) as-a,-b with a>=b>=c. Freeze the two corresponding normalized
+vectors in the product left-invariant tangent frame. They are supported
+in I, divergence-free, and satisfy nabla_(Ej)Ej=0.
+
+The Wilson word formula gives ||H_I(U)-H_I(p)||<=96d_XI(U,p).
+For every one-form eta whose LINK COMPONENTS are supported in I, the
+Hessian term is therefore bounded below by-(a+96R)||eta||^2 on radius R.
+Reversing the two weighted derivative factors, exactly as in
+LowMorseIndexConfinement.txt, gives
+ Q1(eta)>=[2+beta(b-288R)]||eta||^2
+          >=[2+c beta/2]||eta||^2, R=c/576.                (2)
+Eta may depend on every configuration variable. Derivatives in exterior
+variables remain nonnegative; they have not been removed from the form.
+The product connection preserves link-component summands, which is what
+allows this compression of the Hessian term. This is not an imposed
+spatial boundary condition on the original eigenstate.
+
+Cover K_I in X_I by J balls of radius R/8. Bumps1 on R/2, supported on R,
+with derivative<=4/R, give a square-normalized partition on the R/4 tube.
+The entire IMS cost is <=C_I=16J/R^2. Hence for beta>=4 C_I/c,
+              Q1(eta)>=[2+c beta/4]||eta||^2              (3)
+on that tube, still for forms with components in I.
+J can be bounded by a packing number of SU(2)^(number of collar links).
+Thus if the number of collar links is bounded, the threshold is uniform
+in the ambient volume and in the locations of disconnected parts of I.
+No global configuration-space covering number enters this argument.
+
+3. The spatial cutoff error, including the mixed Hessian
+Let h_e be fixed real numbers depending only on link positions, and let
+chi(U) be a common scalar cutoff. The exact multiplier identity is
+ Q1(chi h omega)=Re<H1 omega,chi^2 h^2 omega>
+  +integral |dchi|^2 sum_e h_e^2|omega_e|^2 dmu
+  -(beta/2) integral chi^2 sum_(e!=f)(h_e-h_f)^2
+                              Re<omega_e,Hess_ef S omega_f> dmu.     (4)
+For an eigenform the first term reduces to lambda||chi h omega||^2.
+The last term cannot be dropped: spatial component multiplication does
+not commute with H1. All configuration derivatives of h are zero.
+
+Each link has18 co-plaquette neighbors, each mixed block has norm<=1,
+and their source sites differ by at most one in each coordinate.
+Choose h in[0,1] with |h_e-h_f|<=1/L on these pairs. If D_h contains its
+support and the neighboring link components, the absolute mixed term is
+at most
+                  (9 beta/L^2) integral chi^2
+                                      sum_(e in D_h)|omega_e|^2 dmu. (5)
+The factor9 follows by applying2|u||v|<=|u|^2+|v|^2 to the ORDERED sum.
+This retains the actual eigenstate weight; no product law or scalar
+probability substitute is introduced.
+
+4. A configuration-distance iteration with a spatial error
+Assume h has components in I. Let M(s) be the normalized weight
+ integral_{dist(X_I,K_I)<=s} sum h_e^2|omega_e|^2 dmu,
+and let n_h=integral sum_(e in D_h)|omega_e|^2 dmu and
+a_h=integral sum_(e in D_h)|(H1 omega)_e|^2 dmu.
+Use a distance cutoff chi equal to1 through s, zero beyond s+t, with
+|dchi|<=1/t. In(4), Young's inequality bounds the first term by
+(1/2)||chi h omega||^2+(1/2)||chi h H1 omega||^2.
+If s+t<R/4, equations(3)--(5) therefore imply
+ M(s)<=4/(c beta t^2) M(s+t)+36/(c L^2)n_h+2/(c beta)a_h.
+Take t=sqrt(8/(c beta)), and iterate j=floor[R/(16t)] times:
+ M(0)<=[2^-j+72/(c L^2)]n_h+4/(c beta)a_h.                (6)
+The geometric series pays the full spatial error. Crucially, the error
+is proportional to LOCAL component mass n_h, so it can later be summed
+with bounded multiplicity. A separate unit upper bound for every cell
+would have incurred a volume factor. For an exact eigenform lambda<=2,
+its first term cancels against the2 in(3), so the a_h term is unnecessary.
+No division by lambda is used. The additional band term is substantive:
+for H=[[1,-9/10],[-9/10,1]], omega=(1,-100), h=(1,0), the spectrum of H
+is contained in[0,2], but <H omega,h^2 omega>=91 whereas2||h omega||^2=2.
+Thus an eigenvalue cancellation cannot simply be reused for a band
+superposition. The local H1 omega mass in(6) is what repairs that error.
+
+5. Sum spatial cells without paying the number of cells
+For N>=12L, partition each periodic coordinate into intervals of integer
+length between L and2L. Their Cartesian products are disjoint core cells.
+For a cell C_i, set
+ h_i(e)=max(0,1-dist_infinity(source(e),C_i)/L).
+It equals1 on all components with source in C_i. Let I_i contain the
+components with source at distance<=L from C_i, and let D_i enlarge this
+by one additional lattice step. The co-plaquette Lipschitz condition in
+section3 holds because the distance function is1-Lipschitz in the
+maximum-coordinate metric.
+
+Each coordinate lies within L+1 of at most seven core intervals. Therefore
+every link belongs to at most D=7^4 of the sets D_i. Hence
+sum_i n_(h_i)<=D and sum_i a_(h_i)<=D||H1 omega||^2<=4D.
+Every I_i and its collar have O(L^4) links. Although there are many cells,
+all their configuration-space cover thresholds can be bounded by one
+beta0(L,c), independently of N.
+
+For the ROOTED assertion, if e has source x in C_i and H_(x+B) has two
+eigenvalues<=-c, then H_(I_i) has two such eigenvalues, by min-max, as soon
+as L is large enough that x+B lies inside I_i. Thus the marked event's
+weight is bounded by sum_i M_i(0). Apply(6) and sum both local masses
+to prove(1).
+The root can be chosen according to the unknown eigenform itself; it is
+not assumed uniformly distributed over lattice sites.
+
+For the UNMARKED assertion at a fixed block B, use I_i'=I_i union B in
+section2, while retaining the same spatial cutoff h_i. The event
+lambda_2(H_B)<=-c implies membership in K_(I_i') by min-max. The number
+of collar variables is still bounded by a function of L and B only,
+even if B and I_i are far apart. Forms chi h_i omega have components in
+I_i', so(3) applies. The same iteration and bounded-overlap sum prove the
+unmarked assertion. This is why a fixed sparse defect cannot evade the
+estimate merely by lying far from most of the one-form's component mass.
+
+6. Every joint local limit is stationary and has index at most one
+Extend each periodic field to Z4. Its law nu, and its translated marked
+law rho_N,beta, are probabilities on a compact metrizable product of
+SU(2) link spaces (and a finite direction mark). Every sequence has a
+locally weakly convergent subsequence. No finite total action is assumed
+for the resulting infinite configuration.
+
+For nu, choose the SAME fixed target link for every component in the
+arbitrary-target force inequality of LowStateForceTails.txt. For the
+rooted law, choose T((x,mu))=(x+y,nu) for any fixed relative link(y,nu).
+Both choices are predetermined maps, not configuration-dependent ones.
+The band extension proved in section9 gives, for beta>=1, respectively
+at every fixed absolute or relative link l,
+ E exp[beta|grad_l S|^2/192]<=2,
+                         E|grad_l S|^2<=96/beta.          (7)
+The local force is a continuous cylinder function. Every locally weak
+limit along N,beta->infinity is therefore supported on grad_l S=0 at
+every link, simultaneously by countability. This means that every
+compactly supported first variation of the infinite-lattice Wilson
+action vanishes; it does not assign a value to a possibly infinite sum S.
+
+For a fixed finite block B and rational c>0, (1) makes the probability of
+lambda_2(H_B)<=-c tend to zero along EVERY joint sequence. The strict
+event lambda_2(H_B)<-c is open and local, so the Portmanteau inequality
+passes its zero bound to every local weak limit. Exhaust the lattice by
+finite blocks and use countably many rational c>0. Almost surely,
+                   lambda_2(H_B)>=0 for every finite B.   (8)
+Equivalently the infinite Wilson Hessian quadratic form has at most one
+negative direction on compactly supported real variations: a negative
+two-dimensional subspace would already fit inside some finite block.
+
+This proves a joint-volume/weak-coupling analogue of the earlier fixed-
+volume low-index reduction, both for unmarked weights and for weights
+rooted at the gradient-carrying link. It requires no density-to-root
+inference and no constraint on the relative growth of N and beta.
+
+In particular the center-defect class in CenterDefectInstability.txt has
+three compact negative directions with margin1/4. Its probability near
+any fixed relative link under rho_N,beta now tends to zero, even if it
+occurs at only one site of each configuration. The previous density
+estimate alone did not provide this conclusion.
+
+7. Why the limit theorem still does not prove the mass gap
+The permitted set includes flat fields, as well as possible stationary
+fields of index one. At a flat field, the Hessian on gauge-transverse
+directions is the ordinary massless discrete Maxwell operator. The next
+section constructs compact transverse variations with Rayleigh quotient
+<=78/L^2. Thus even a proof that all these limiting configurations were
+flat would NOT provide a positive Hessian lower bound at growing scales.
+
+The theorem applies directly to omega=d 1_(0,alpha)(A0)F for alpha<=2,
+by d A0=H1 d. If this gradient is nonzero, normalize it as above. Thus
+the argument is not limited to individual eigenvectors: it constrains
+the gradient of an actual low-band projection of an observable.
+
+These are statements about bare classical configurations and normalized
+auxiliary ONE-FORM weights. They do not estimate the SCALAR low-band
+overlaps in LocalObservableSpectralBridge.txt. The gradient norm weights
+each scalar spectral component by its eigenvalue, so recovering the
+scalar overlap would still require controlling that small divisor.
+Nor do these results give a gap
+for the physical transfer Hamiltonian. A physical-length block occupies
+more and more lattice sites when the cutoff is removed; the dependence
+of beta0(L,c) on L and c is still uncontrolled for that use.
+The exactness/bypass mechanism for index-one regions, the extended soft
+sector, and the scalar-to-physical correlation estimate remain open.
+
+8. An exact compact flat-sector soft-mode calculation
+On Z4 define w_L(j)=j^2(L-j)^2 for0<=j<=L and zero otherwise, L>=2.
+Let f(x)=product_(i=0)^3 w_L(x_i), and let the plaquette2-cochain Phi
+equal f in orientation01 and zero in the other orientations. Put
+v=d1^* Phi in any one color. It is compactly supported, nonzero, and
+d0^* v=0 exactly, since d1 d0=0. This is a nongauge transverse
+variation of the CLASSICAL flat Hessian, not a gauge-invariant quantum
+state or an eigenstate of the physical transfer Hamiltonian.
+
+Set A=sum w^2, B=sum(Dw)^2, C=sum(Delta w)^2. Discrete Fourier identities
+or summation by parts give
+ ||v||^2=2 B A^3,
+ <v,H_flat v>=2 C A^3+6 B^2 A^2,
+ hence R(v)=C/B+3B/A.                                    (9)
+Here H_flat=d1^*d1 and, on d0^*v=0, equals the componentwise scalar
+Laplacian. The exact one-dimensional sums are
+ A=L(L-1)(L+1)(L^2+3)(L^4-2L^2+7)/630,
+ B=L(L-1)(L+1)(2L^4-5L^2+23)/105,
+ C=2(L-1)(L+1)(2L^3-5L^2+2L+5)/5.
+
+The rational difference 78/L^2-R(v) has positive denominator and numerator
+42 P(L), where
+ P(L)=5L^9-L^8-17L^6+166L^4+100L^3-421L^2-105L+897.
+The denominator is
+ L^2(L^2+3)(L^4-2L^2+7)(2L^4-5L^2+23).
+Writing L=x+2, the coefficients of P in descending order are
+5,89,704,3231,9428,18186,23796,21331,11955,3675,
+all strictly positive. The denominator factors are positive for L>=2.
+This proves R(v)<78/L^2 for every L>=2, with no numerical asymptotics.
+
+The example is a precise obstruction to inferring a positive mass from
+stationarity and absence of multiple negative directions ALONE. It is
+not a counterexample to the nonlinear Yang--Mills mass-gap conjecture.
+
+9. Extend the arbitrary-target force moment to the full low spectral band
+This step strengthens LowStateForceTails.txt, which stated its exponential
+bound for individual exact eigenforms. It does NOT extend it to arbitrary
+forms having only a small Rayleigh quotient.
+
+At fixed finite volume let E_low=range1_[0,2](H1), and define
+ M_p=sup_(fixed T, omega in E_low, ||omega||=1)
+              integral sum_e r_(T(e))^(2p)|omega_e|^2 dmu.
+The finite-dimensional band is invariant under H1 and ||H1 omega||<=2.
+For h_e=r_(T(e))^p, Cauchy--Schwarz consequently gives
+ |<H1 omega,h^2 omega>|<=||h H1 omega||||h omega||<=2 M_p.
+The lower force form, derivative cost54p^2 M_(p-1), and mixed-Hessian
+cost18 beta M_p are the same as in LowStateForceTails.txt. Discarding
+the favorable-2||h omega||^2 term safely yields
+ M_(p+1)<=(168/beta+8/beta^2)M_p+(216p^2/beta^2)M_(p-1).   (10)
+The initial bound M_1<=96/beta uses Q1(omega)<=2 directly; M_0=1.
+For beta>=1, write X_p=beta^p M_p. The induction X_p<=96^p p! closes
+because176+(216/96)p<=96(p+1) for every integer p>=1.
+Summing the nonnegative moment series gives, for0<=t<1/96,
+ integral sum_e exp(t beta r_(T(e))^2)|omega_e|^2 dmu
+                         <=1/(1-96t).                    (11)
+At t=1/192 this is the bound2 used in(7). The supremum remains outside
+the integral, and T is never chosen as a function of the configuration.
+Invariance of E_low under H1 is essential to the Cauchy--Schwarz step.
+
+10. Validation
+scripts/probe_yang_mills_rooted_localization.py checks the mixed spatial
+multiplier identity against full quaternion Wilson Hessian word jets on
+18 fields/cutoffs, verifies16 periodic partition/overlap geometries, and
+checks the flat soft-mode formulas with exact integers and symbolic
+finite-sum/polynomial identities. Four direct integer-lattice checks also
+verify divergence zero and the full curl quadratic. The recurrence and local-limit argument above are
+analytical; no actual low Wilson eigenstate was numerically computed and
+no Lean or physical-gap claim is made.

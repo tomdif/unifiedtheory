@@ -1,0 +1,14 @@
+import UnifiedTheory.Audit.WilsonMovingDerivative
+
+#print axioms UnifiedTheory.Audit.WilsonMovingDerivative.derivative_comparison
+#print axioms UnifiedTheory.Audit.WilsonMovingDerivative.triangle
+#print axioms UnifiedTheory.Audit.WilsonMovingDerivative.rate_comparison
+#print axioms UnifiedTheory.Audit.WilsonMovingDerivative.triangular_step
+#print axioms UnifiedTheory.Audit.WilsonMovingDerivative.moving_cancellation
+#print axioms UnifiedTheory.Audit.WilsonMovingDerivative.order_floor
+#print axioms UnifiedTheory.Audit.WilsonMovingDerivative.horizontal_slack
+#print axioms UnifiedTheory.Audit.WilsonMovingDerivative.power_loss
+#print axioms UnifiedTheory.Audit.WilsonMovingDerivative.absorb
+#print axioms UnifiedTheory.Audit.WilsonMovingDerivative.sparse_coefficient
+#print axioms UnifiedTheory.Audit.WilsonMovingDerivative.onset
+#print axioms UnifiedTheory.Audit.WilsonMovingDerivative.seed_rate

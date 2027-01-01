@@ -1,0 +1,151 @@
+Recovering a fundamental plaquette after Wilson heat by an even polynomial
+
+Let P=exp(-aH) be the original stationary SU(2) Wilson transfer, x the
+fundamental half-trace of an elementary spatial plaquette, and b>=1
+the coefficient of the half-trace in the action. All spatial sides are
+at least three. For every s>=0 there is a linear map F -> A on bounded
+Borel functions of x, independent of the spatial volume. A is an even
+polynomial, hence a function of this one adjoint plaquette. With an
+absolute constant C, the following estimates hold at all these volumes:
+
+   ||P(F-A)||_(L²(pi)) <= exp(-s) ||F||_infty,
+   deg A <= C [b+s/log(2+s/b)],
+   ||A||_infty <= exp[C(b+s)] ||F||_infty.                          (1)
+
+The accuracy s may depend on the regulator or the preparation. Section 3
+gives conditions for preserving a normalized positive-time measurement.
+
+1. The two exponential terms
+
+Use the one-plaquette disintegration in section 3 of
+SparseAdjointPlaquettesAndRelativeLossAfterOneLinkDeletion.txt.
+For each real unit test vector f there is an entire H, real on the
+real axis, such that for nu(dx)=(2/pi)sqrt(1-x²) dx on [-1,1],
+
+   <f,PF> = int F(x) exp(bx) H(x) nu(dx),
+   |H(z)| <= exp[50 b(1+|z|^(1/4))].                               (2)
+
+Indeed the source proof deletes at most 21 faces at cost exp(21b).
+Upon complex gauge distribution of the plaquette holonomy, the 20
+remaining incident traces have modulus at most (1+2|z|)^(1/4).
+This gives the displayed constant. Complex tests obey the same bound
+by absolute values in the disintegration, with the test conjugated in
+the Hilbert pairing. All transfer and Perron normalizations are those
+of the stationary law.
+
+Put K(z)=exp(bz)H(z)+exp(-bz)H(-z). In the second-kind Chebyshev
+basis U_j, orthonormal in L²(nu), its coefficients vanish for odd j;
+for even j they have the direct physical meaning
+
+             a_j=int K(x) U_j(x) nu(dx)=2 <f,P U_j>.                (3)
+
+Let d>=1 be an integer, m=2d+1, and take the following polynomial
+implementing Hermite interpolation at the two points -1 and 1:
+
+ P_d(v)=sum_(j=d+1)^m binom(m,j) [(1+v)/2]^j [(1-v)/2]^(m-j).
+
+P_d(-1+u) vanishes to order d+1 at u=0. By the binomial identity,
+P_d(1+u)-1 vanishes to the same order. The coefficient l¹ norms of
+P_d(u), P_d(-1+u) and P_d(1+u) are at most 2^m. For the shifts the
+two affine factors have respective coefficient norms 1/2 and 3/2;
+sum the binomial powers. Subtracting 1 adds at most one.
+
+Write D_x=d/dx. Acting on exp(+/-bx) times a function shifts the
+argument of P_d(D_x/b) by +/-1. On [-1,1], Cauchy's estimate on a
+circle of radius (4k/(50b))^4 centered at x gives, for k>=1,
+
+ b^(-k) |H^(k)(x)| <= exp(100b) [120 b/k]^(3k).                    (4)
+
+Here |x+z|^(1/4)<=1+|z|^(1/4), k!<=k^k, and
+(50e/4)^(4/3)<120. The same bound applies to derivatives of H(-x).
+With r=d/b>=10^5 and m=2d+1, (4) and the two vanishing jets give
+
+ sup_|x|<=1 |P_d(D_x/b)K(x) - exp(bx) H(x)|
+      <= 2 exp(101b)(2^m+1)(120/r)^(3d).                            (5)
+
+2. A finite polynomial in measured moments
+
+Let D=10d and K_D=sum_(j<=D) a_j U_j. On a Bernstein ellipse of
+parameter R>=2 the entire K is bounded by 2 exp(102bR) since |z|<=R.
+The coefficient a_j is the difference of the j-th and (j+2)-nd
+Laurent coefficients of K((w+w^(-1))/2). This follows from
+2 sin(theta)sin((j+1)theta)=cos(j theta)-cos((j+2)theta).
+Cauchy on |w|=R yields |a_j|<=4 exp(102bR) R^(-j).
+Set R=j/(102b) for j>=204b. The entire Chebyshev expansion agrees
+with K on [-1,1] by orthogonality and uniform convergence, and on
+complex disks by analyticity. The recurrence for U_j gives
+sup_(|z|<=2)|U_j(z)|<=5^j. Consequently
+
+  sup_(|z|<=2)|K-K_D| <= 8 (1400 b/D)^D.                            (6)
+
+Indeed 5(102e)<1400 and D>=2800b, so the omitted series is bounded
+by a geometric tail. On [-1,1] the unit Cauchy circle stays in this
+disk. Applying P_d(D_x/b) to (6) costs at most (2m/b)^m because
+its coefficient l¹ norm is <=2^m and k! b^(-k)<= (m/b)^m for
+0<=k<=m. The same argument bounds |P_d(D_x/b)U_j| there by
+5^j(2m/b)^m.
+
+For clarity, (5) has logarithm at most d(17-3log r), using r>=10^5
+and m<=3d. The logarithm of the derivative error from (6) is at
+most d(56-7log r), using D=10d and (2m/b)^m<=(6r)^(3d).
+Both are at most -d log r-log 2 throughout this range. This proves
+
+  sup_|x|<=1 |P_d(D_x/b)K_D(x)-exp(bx)H(x)| <= exp(-d log r).        (7)
+
+For the requested s set
+
+              d=ceil(10^5 b + 2s/log(2+s/b)).
+
+Then d log r>=s. If y=s/b>=2, 2y>=sqrt(2+y) log(2+y), whence
+log r>=log(2+y)/2. If y<=2, the first term in d suffices. Conversely
+d log r<=C(b+s): use r<=10^5+1+2y/log(2+y) and
+log r<=log(10^5+4)+log(2+y). This checks the dependence even when
+s/b grows without bound.
+
+Define the actual adjoint source without any unknown H or measured f:
+
+  A(x)=2 sum_(even j<=D) U_j(x) int F(t) [P_d(D_t/b) U_j(t)] nu(dt).
+
+Equations (3) and (7) now give the first bound in (1) by duality.
+On the real interval |U_j(x)|<=j+1, so
+
+    ||A||_infty <= 2(D+1)^2 5^D (2m/b)^m ||F||_infty.
+
+Its logarithmic cost above ||F||_infty is O(d log r)=O(b+s), proving
+the other two claims. This construction works for bounded complex
+F as well. No smoothness of F or estimate on its Fourier tail enters.
+
+3. Normalization after additional physical heat
+
+Let F^o=F-pi(F), A^o=A-pi(A), assume ||F||_infty<=1, and take
+l>=1 integer ticks. The source polynomial is common across volumes;
+centering uses each volume's vacuum. With u=P^l F^o, v=P^l A^o, (1)
+gives ||u-v||<=exp(-s). If ||u||>=tau>exp(-s) then
+||u/||u||-v/||v||||<=2exp(-s)/tau. This gives absolute error at most
+4exp(-s)/tau for either normalized heat or normalized heat loss at any
+additional clock n>=1. For relative loss let q=||(I-P^n)^(1/2)u||/||u||
+be positive. If exp(-s)<=epsilon tau q with 0<epsilon<1, the two
+normalized losses have ratio between
+[(1-epsilon)/(1+epsilon)]² and [(1+epsilon)/(1-epsilon)]².
+Apply the triangle inequality to the numerator norms before squaring,
+and separately to the denominator norms. An estimate with prescribed
+relative precision therefore requires a lower bound or calibration
+for the relevant signal; (1) allows the accuracy to be chosen once
+such a bound is available.
+
+There is an actual one-plaquette calibration for the norm even if the
+physical heat tends to zero. On the stationary fixed-volume schedules
+and under the microscopic Ward estimates specified in section 3 of
+LatePreparedWilsonInnovationAfterAdjointSourceRecovery.txt, its (5)
+for p_b=-b(x-pi(x)) gives, for J'=floor(b^eta'), 0<eta'<1/1920,
+and 2al>=2aJ',
+
+  ||P^l(x-pi(x))||² >= c b^(-2) (J')^(-8) exp[-C(2al)/(aJ')].
+
+For all such preparations with 2al<=S, one common adjoint polynomial
+of the stated size yields normalized state error <=2epsilon by choosing
+s >= log(1/epsilon)+log b+4log J'+CS/(2aJ')-(log c)/2,
+with 0<epsilon<1. This is a same-plaquette, one-cut replacement in
+the original time evolution. It places no positive lower bound on
+the normalized physical heat loss and does not construct a continuum
+mass gap.

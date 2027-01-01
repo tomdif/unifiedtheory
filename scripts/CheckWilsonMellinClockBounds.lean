@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonMellinClockBounds
+
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.plus_ray_output
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.input_rotation
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.positive_ray
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.zero_ray_spectator
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.line_relation
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.real_kernel
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.chart_radius
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.chart_square
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.chart_argument
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.radius_increment
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.energy_change
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.radial_density_cost
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.spatial_even
+#print axioms UnifiedTheory.Audit.WilsonMellinClockBounds.one_zero_cost

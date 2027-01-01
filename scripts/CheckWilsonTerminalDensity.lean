@@ -1,0 +1,21 @@
+import UnifiedTheory.Audit.WilsonTerminalDensity
+
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.two_widths
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.weighted_variation
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.determinant_three
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.first_joint_term
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.triple_margin
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.move_extremes
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.poisson_residue
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.convolution_six
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.leading_laplace
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.radial_price
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.torus_rank
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.zero_mode
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.secant
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.common_term
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.four_cost
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.maximal_filter
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.window_forcing
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.running_separation
+#print axioms UnifiedTheory.Audit.WilsonTerminalDensity.interval_rank

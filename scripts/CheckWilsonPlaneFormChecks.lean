@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonPlaneFormChecks
+
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.shared_midpoint
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.midpoint_slots
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.twist_linear
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.twist_price
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.twist_kernel
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.twice_product
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.equal_norm_trace
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.detour_square
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.connection_error
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.budget
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.signed_triple
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.symmetric_schur
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.subgaussian_chernoff
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.moment_row
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.signed_margin
+#print axioms UnifiedTheory.Audit.WilsonPlaneFormChecks.averaging_gain

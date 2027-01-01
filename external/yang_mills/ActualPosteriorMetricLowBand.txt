@@ -1,0 +1,285 @@
+ACTUAL TEMPORAL POSTERIOR METRIC AND LOW-BAND REGULARITY
+2026-11-16. Seventh swarm round, parent derivation.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. The same Wilson vacuum and temporal posterior
+Use the finite-volume SU(2) Wilson transfer K=w C_beta w, its positive
+Haar-normalized Perron state h, eigenvalue lambda0, pi=h^2 Haar, and
+ground-state Markov transfer P. Let r=h/w. The exact Perron equation,
+with the original temporal gauge links retained as latent variables,
+gives a positive measure nu independent of U such that
+
+ r(U)=constant integral exp[beta sum_e q_e dot s_e] dnu(s,V,g).
+
+Here s_e is a unit quaternion determined by V and g. Its conditional
+law given U is denoted nu_U. The V marginal of nu_U is P(U,dV).
+All derivatives below are in a fixed product right-invariant frame
+X_i, with i=(edge,color), color=1,2,3. For a deterministic real vector
+a, X_a=sum_i a_i X_i, and T_a=sum_e (X_a q_e) dot s_e.
+
+Define the finite matrix
+
+ C_ij(U)=beta^2 Cov_nu_U(T_i,T_j).                            (1)
+
+This is posterior Fisher information, not an assumed metric of flat
+holonomies. Its dimension is three times the number of spatial links.
+At finite beta>0 the full Wilson posterior has full support and C(U)
+is positive definite: a nonzero linear combination of independent
+quaternion coordinates cannot be constant on that support. Its least
+eigenvalue need not have a useful uniform bound. Pseudoinverses below
+also cover degenerate positive-mixture diagnostics.
+
+2. An exact missing-information identity in the actual vacuum
+Write u_a=X_a log h and V_a=a^T C a. Differentiation of the normalized
+positive mixture, with no Gaussian approximation, gives
+
+ X_a^2 log h=-beta X_a^2 S_sp/2
+             -beta sum_e |a_e|^2 q_e dot E_nu_U s_e +V_a.     (2)
+
+Compact Haar integration by parts applied to h^2 u_a yields
+
+ 2||X_a h||^2+E_pi V_a
+   = (beta/2)E_pi X_a^2 S_sp
+     +beta E_pi sum_e |a_e|^2 q_e dot E_nu_U s_e
+   <=9beta |a|^2.                                            (3)
+
+The original spatial-word bound is X_a^2 S_sp<=16|a|^2; each spatial
+link belongs to four spatial plaquettes. The temporal term is at most
+beta|a|^2. Therefore, as a matrix inequality in this fixed frame,
+
+                        E_pi C(U)<=9beta I.                 (4)
+
+The discarded coordinate Fisher term in (3) is nonnegative. Equation
+(4) controls every deterministic collective direction simultaneously,
+including all nine coherent directions. It is an AVERAGED matrix
+inequality. It is not the pointwise inequality C(U)<=9beta I, nor does
+it permit U-dependent directions to be substituted without a cost.
+
+There is a useful weighted version. For a smooth complex f, integration
+by parts with |f|^2h^2u_a and completing the square give
+
+ E_pi |f|^2 V_a
+ = E_pi |f|^2[beta X_a^2S_sp/2
+              +beta sum_e |a_e|^2 q_e dot E_nu_U s_e]
+   -2||f u_a||^2-2 Re integral conjugate(f)(X_a f)u_a dpi
+ <=9beta |a|^2||f||^2+(1/2)||X_a f||^2.                      (5)
+
+The gradient term in (5) is a real cost. It cannot be replaced by a
+physical transfer energy without another estimate. Section5 supplies
+a separate bound for this weighted posterior on the actual low band.
+
+3. Exact reverse Poincare inequality in the posterior metric
+The spatial factor w cancels from the normalized transition:
+
+ P f(U)= [integral C_beta(U,V)w(V)h(V)f(V)dV]
+          /[lambda0 r(U)].
+
+Differentiation therefore gives
+
+ X_i P f=Cov_nu_U(f(V),beta T_i).                            (6)
+
+For a random vector Z with covariance C and a centered scalar Y,
+the squared norm of the orthogonal projection of Y onto the linear
+span of the centered components of Z is b* C^dagger b, where
+b_i=E[(Z_i-E Z_i)Y]. It cannot exceed E|Y|^2. Apply this elementary
+Hilbert-space fact to (6):
+
+ (grad P f)* C(U)^dagger (grad P f)
+       <=P|f|^2(U)-|P f(U)|^2.                               (7)
+
+The gradient in (7) lies in the range of C, including in a degenerate
+mixture. For the actual Wilson posterior C is invertible at finite
+beta>0. Integrating against the true stationary law proves
+
+ E_C(Pf):=integral (grad Pf)* C^dagger (grad Pf) dpi
+                    <=<f,(I-P^2)f>.                         (8)
+
+This is a bound for the physical transfer using its own posterior;
+it does not substitute an auxiliary diffusion for physical time.
+
+Let g belong to the ACTUAL spectral band P in [p_*,1], p_*>0. Set
+f=P^(-1)g on this band. The smoothing kernel makes g differentiable,
+and spectral calculus in (8) yields
+
+ E_C(g)<=<g,(P^(-2)-I)g>
+                     <=(p_*^(-2)-1)||g||^2.                 (9)
+
+For physical energy at most E_*, p_*=exp(-a E_*), so the factor is
+exp(2a E_*)-1, with the original one-step physical clock a. For a
+transfer-defect band at most delta<1 it is (1-delta)^(-2)-1.
+The stationary vacuum is included and has zero gradient.
+
+4. A polynomial-beta directional bound on actual low states
+Cauchy--Schwarz pointwise in the posterior metric and then in pi,
+combined with (4), gives for every deterministic a and the same g,
+
+ ||X_a g||_L1(pi)
+ <=[E_pi a^T C a]^(1/2) E_C(g)^(1/2)
+ <=3 sqrt[beta(p_*^(-2)-1)] |a| ||g||_L2(pi).                (10)
+
+For the nine distributed velocities a_(x,mu)=v_mu/n this becomes
+3 sqrt[beta n(p_*^(-2)-1)] |v| ||g||. For velocities on three
+chosen seam edges, |a|=|v|, with no loop-length factor. A fixed right
+derivative need not itself be gauge invariant. Equation (10) still
+holds for physical gauge-invariant g; it estimates its coordinate
+regularity, not a newly asserted physical source.
+
+This improves the beta dependence of one kind of low-band regularity.
+It is an L1 gradient bound. Turning it into an L2 conditional-variance
+bound needs an actual-measure functional inequality or transport
+estimate. Neither Haar Poincare nor the averaged matrix (4) supplies
+that step for the unknown vacuum measure.
+
+5. A uniform one-step bound gives L2 smoothing and a local representation cutoff
+The average in (4) can be strengthened after one actual transition.
+For a FIXED output V, the reverse conditional is the actual P(V,dU),
+with Haar density
+
+ rho_V(U)=h(U)w(U)C_beta(U,V)/[lambda0 r(V)].
+
+Thus log rho_V=-beta S_sp+log r+log C_beta(.,V)+constant.
+The last logarithm is another positive temporal mixture, now over
+the original gauge variables with V fixed. Denote its score covariance
+by C^V(U), and its conditional mean of the temporal field by E_V s.
+Haar integration by parts, for this normalized density itself, gives
+
+ E_rho_V[a^T(C+C^V)a]+E_rho_V|X_a log rho_V|^2
+ = beta E_rho_V X_a^2 S_sp
+   +beta E_rho_V sum_e |a_e|^2 q_e dot(E_nu_U s_e+E_V s_e)
+ <=18beta |a|^2.                                            (11)
+
+Every term on the left is nonnegative. Consequently
+
+                  (P V_a)(V)<=18beta |a|^2                 (12)
+
+for EVERY V, with no ambient-volume dependence for a fixed normalized
+direction. This is a one-step average, still not a pointwise bound on
+V_a itself. It remains valid when the gauge mixture has zero covariance.
+
+The scalar covariance inequality in (6) implies
+|X_a Pf(U)|^2<=V_a(U) P|f|^2(U). Reversibility and (12) therefore give
+
+ ||X_a P f||_L2(pi)^2<=18beta |a|^2||f||_L2(pi)^2,
+ ||X_a g||_L2(pi)^2<=18beta p_*^(-2)|a|^2||g||^2             (13)
+
+on the actual band used in (9). Unlike (10), this L2 bound has no
+factor vanishing as the band shrinks to the vacuum. These are distinct
+regularity estimates; an extra small factor must not be inferred.
+
+The same one-step estimate controls the posterior information weighted
+by an ACTUAL low state, improving the scope of the vacuum average (4).
+For g=Pf on this band, Jensen and reversibility give
+
+ E_pi |g|^2 V_a<=E_pi(P|f|^2)V_a
+              =E_pi |f|^2(PV_a)
+              <=18beta p_*^(-2)|a|^2||g||^2.                (13a)
+
+For a nonzero deterministic a and t>0, let
+A_(a,t)={U:V_a(U)>t beta|a|^2}. Then
+
+ ||1_A g||^2<=min(1,18/(t p_*^2))||g||^2.                  (13b)
+
+These estimates retain the same physical band. They are stronger than
+an unweighted probability estimate in the vacuum, but they concern
+specified directional posterior information, not all bad-field events
+or a pointwise matrix bound simultaneously in adaptive directions.
+
+There is a useful consequence on the original Haar Hilbert space.
+Set psi=h g. By integration by parts and (2),
+
+ ||X_a psi||_Haar^2
+ =||X_a g||_pi^2-||g X_a logh||_pi^2
+                    -E_pi |g|^2 X_a^2 logh
+ <=||X_a g||_pi^2+9beta |a|^2||g||_pi^2
+ <=beta(9+18p_*^(-2))|a|^2||psi||_Haar^2.                    (14)
+
+For b chosen spatial links let D_B be the sum of their three right
+Casimirs, D_B=-sum_(e in B,c=1,2,3) X_(e,c)^2. Its one-link SU(2)
+eigenvalues in this convention are l(l+2), l=0,1,2,... . If F_(B,L)
+is the Haar spectral projection of D_B onto eigenvalues at most L>0,
+and Pi_phys is the actual low-energy projection corresponding to
+p>=p_*, (14) proves
+
+ ||(I-F_(B,L)) Pi_phys||^2
+       <=min(1,3b beta(9+18p_*^(-2))/L).                     (15)
+
+This is a local finite-dimensional representation cutoff on the B
+coordinates; the exterior still has its full Hilbert space. Casimirs
+commute with gauge transformations and center actions, so the cutoff
+respects those sectors. It need not preserve the exact vacuum h.
+For physical energies at most E_*, p_*^(-2)=exp(2aE_*).
+
+Equation (15) does not bound spatial wavelength, retained-state count,
+or the dynamics of the many blocks after elimination. A local cutoff
+with small error at each block can accumulate error with the number
+of blocks. This is ultraviolet control in the true physical band,
+not an infrared mass estimate or a ready-made vacuum-preserving RG map.
+
+6. Exact positive-transfer test: small posterior covariance can hide a phase
+The following is an INFORMATION-ONLY counterexample, not the original
+Wilson plaquette transfer. It identifies a false inference that (3)--(10)
+alone cannot justify. On M independent S3 variables put
+
+ S(U)=sum_(e=1)^M Re U_e,
+ K_M(U,V)=cosh[beta(S(U)+S(V))], beta>0.                      (16)
+
+K_M is strictly positive, symmetric and positive semidefinite of rank
+two, since cosh(x+y)=cosh x cosh y+sinh x sinh y. Write
+z(t)=integral_S3 exp(t Re q)dq=2I_1(t)/t, z(0)=1, and
+
+ Z_M=[z(2beta)^M+1]/2, Y_M=[z(2beta)^M-1]/2.
+
+The EXACT normalized Perron vacuum is
+h_M=cosh(beta S)/sqrt(Z_M), with eigenvalue Z_M. The other nonzero
+eigenvalue is Y_M and eigenfunction sinh(beta S). Thus
+
+ gap(I-P_M)=1-Y_M/Z_M=2/[z(2beta)^M+1].                      (17)
+
+At fixed beta>0 this tends to zero exponentially with M. There is no
+approximation or inference from a numerical eigenvalue here.
+
+The Perron mixture has one common latent sign s=+/-1, with posterior
+mean tanh(beta S). If v_i=X_i S, its information matrix is
+
+ C(U)=beta^2 sech^2(beta S) v v^T.
+
+Because pi=cosh^2(beta S) Haar/Z_M, its average is EXACTLY
+
+ E_pi C=beta^2/(4Z_M) I
+       =beta^2/[2(z(2beta)^M+1)] I.                           (18)
+
+Haar orthogonality gives E_Haar v_i v_j=delta_ij/4. Thus even the
+averaged posterior covariance becomes exponentially SMALL while the
+physical transfer gap closes exponentially. The missing collective
+degree of freedom is the common latent sign.
+
+The smooth centered phase observable f=tanh(beta S) has
+||f||^2=Y_M/Z_M and P_M f=(Y_M/Z_M)f. For comparison, the product-sphere
+diffusion Dirichlet form satisfies
+
+ integral |grad f|^2 dpi <=beta^2 M/Z_M,
+ gap(diffusion with pi)<=2beta^2 M/[z(2beta)^M-1].             (19)
+
+The model also satisfies X_a^2 logh>=-beta|a|^2 and the exact same
+missing-information identity with S_sp=0 and the sharper constant
+beta in place of 9beta. It is therefore a strict test of what the
+vacuum curvature/Fisher/posterior estimates actually imply. Its
+kernel couples every coordinate through S and is NOT local Wilson
+Yang--Mills. No obstruction to the physical Yang--Mills mass gap is
+claimed. Locality and actual generated-interaction control must do
+work that positivity and averaged information alone cannot do.
+
+7. Status and verification
+The new actual-Wilson conclusions are (3)--(15): an exact posterior
+information identity, weighted form bound, variable-metric reverse
+Poincare estimate, and polynomial-beta L1 regularity of physical low
+states, a uniform one-step posterior bound, L2 smoothing and a local
+Haar representation cutoff. They retain the true h and all temporal
+gauge variables.
+
+The independent probe checks sphere integrals for both information
+identities, matrix covariance/derivative bounds for original temporal
+words, the low-band spectral passage in a continuous rank-two model,
+and the exact collective-phase counterexample. Finite quadratures
+are algebraic diagnostics, not certified Wilson continuum spectra.
+No positive uniform continuum mass or retained Schur gap is proved.

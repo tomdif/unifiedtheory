@@ -1,0 +1,176 @@
+An upper bound on the full thermal plaquette count in Wilson energy bands
+19 November 2026
+
+Use the finite spatial torus, stationary Wilson path, pressure and Ward
+inputs, and matched meshes of LocalMagneticWilsonAlgebraInEverySlowState.txt.
+Let b be the bare coupling, a the spacing, N the side in lattice units,
+V=N^3, and H the Hamiltonian of the physical Perron transfer. Fix v>0.
+On time zero let W count every spatial 12-face p satisfying
+b(1-|Re U_p|)<=v, with Re the real half-trace. Write
+
+            R=floor(b^(1/16)),    eps=b^(-1/240)(log b)^(1/4).
+
+For every normalized cut function g in L²(pi), H<=E on its spectral
+support, on these meshes the uniform bound is
+
+     Var_(|g|²pi)(W) <= C_v [ V R³ + V² eps² + V² a E R ].          (1)
+
+Here pi is the stationary vacuum marginal. Fixed physical E is allowed.
+As in the cited input the same argument permits E=E_b when aE_b tends
+to zero faster than each inverse power of b. The estimate uses the
+matched spatial boxes on which the quantitative lattice pressure
+input holds. All constants below are independent of the normalized
+band vector and the spatial translation of the face. No momentum or
+reflection invariance of that vector is required.
+
+1. The pressure estimate and a bounded radial test
+
+Put D=ceil(C_* R) ticks for a fixed C_* large enough to lie beyond all
+the Ward boxes used at time zero, including their fixed margins. Let
+P_g be the probability obtained by weighting the original stationary
+path by |g(X_D)|². In the cited local magnetic note the Haar-space
+wavefunction is psi=h g, where h>0 is the normalized Perron vector.
+Thus its E_g is expectation in this P_g. Choose p's base vertex as
+root and write X=sqrt(b) Im U_p in root coordinates. Other faces used
+below are transported to this root by fixed paths inside its box.
+For b>v the indicator I_p counted by W is exactly
+
+                I_p=1{|X|²<=2v-v²/b}.                              (2)
+
+This identity uses the absolute half-trace, so it includes the negative
+real hemisphere. Let p_b be the probability of (2) for X distributed
+as a three-dimensional Gaussian with covariance (1/2)I.
+
+For each target color A, use the compact form h_p=d eta in (5) of
+GrowingDistanceNeutralPlaquetteEstimate.txt. Its support and that of
+the primitive lie within R+O(1) of p, ||eta||_1<=C R, and
+|h_p(p)-1/2|<=C R^(-2). Here h_p(p) denotes the target coordinate
+of the deterministic cochain, unrelated to the vacuum eigenfunction.
+Writing B^A(h_p) for the linear combination of transported curvatures,
+sections 2-3 and (4)-(5) of LocalMagneticWilsonAlgebraInEverySlowState
+give, in P_g,
+
+                     ||X_A-B^A(h_p)||_2 <= C eps.                  (3)
+
+In detail its (4) is the sharp upper bound on the mean total energy
+of a unit four-cell obtained from the isotropic pressure. Its (5)
+expresses the squared replacement error as the target coordinate
+second moment minus 1/2 plus O(R^(-2)+R^4/sqrt(b)). Summing over
+the 24 faces and three colors of the cell pays all 72 nonnegative
+errors with (4). The same source gives uniform fixed moments of b s_q
+for its individual faces in P_g, including temporal ones. These inputs
+use the original g(X_D), with no additional exterior test or
+reweighting, and do not require a fourth moment of g.
+
+Let B_p be a spacetime link box of radius C_1(R+1) about p, enclosing
+all varied edges, their incident faces, all root paths, and every
+short plaquette filling used in the estimates below. Choose C_*>2C_1+10.
+Let E_p denote the sigma-field of all original links outside B_p.
+The following is an L² bound on the conditional bias, in the stated
+positive probability:
+
+            || E_g[I_p-p_b | E_p] ||_2 <= C eps.                    (4)
+
+To prove it take any real exterior test Z, ||Z||_(L²(P_g))<=1 (complex
+tests follow by duality). For each A use the zero-Haar-divergence
+variations V_e of GrowingDistanceNeutralPlaquetteEstimate (3), choosing
+their axes in the common root frame by paths avoiding their own edge.
+Put V_A=sum_e eta_e V_e. Its two coordinate estimates imply
+
+  ||V_A(action)-B^A(h_p)||_2 <= C R³/sqrt(b),
+  ||V_A X_j - 1_(A=j) h_p(p)||_2 <= C R³/sqrt(b).                  (5)
+
+Here action=b sum s_q, and its derivative uses only touching plaquettes.
+The proof of that source's (3) bounds the random coordinate residuals
+in each fixed L^k by transporting frames across O(R²) elementary faces
+and using the local angle moments. The same proof in P_g, as justified
+in section 3 of LocalMagneticWilsonAlgebraInEverySlowState, uses only
+the P_g face moments just noted. Summing the L² residuals over eta
+costs its l¹ norm, not a factor from the spatial volume.
+
+For bounded C¹ test components F_A with bounded derivatives, Haar
+integration by parts inside the box yields
+E_g[Z F_A(X) V_A(action)]=E_g[Z sum_j (d_j F_A)(X) V_A X_j].
+Both the test Z and the remote |g(X_D)|² are functions of coordinates
+outside every varied edge. They need no smoothness. This identity first
+holds for bounded Z by conditioning on the outside links, then extends
+by L² truncation and (3),(5). In particular the coordinate residuals
+are estimated BEFORE multiplying by Z: for example the price of the
+first substitution is <=||Z||_2 ||F_A||_infty ||X_A-B^A(h_p)||_2.
+No pressure claim conditional on an atypical fixed exterior is used.
+Combining the identity with (3),(5) and the deterministic mesh error
+in h_p(p) bounds
+
+  |E_g Z [ (1/2) div F(X)- X.F(X) ]|
+       <= C (eps+R^(-2)+R³/sqrt(b)) (||F||_infty+||dF||_infty).
+
+Use the radial Gaussian equation with sigma²=1/2. For a smooth radial
+test H(s) bounded by one and centered under sigma² chi²_3, take
+F_A(x)=x_A j(|x|²), where
+(3sigma²-s)j+2sigma²s j'=H. Integrating this equation from zero, or
+back from infinity in its upper tail, gives |j|<=C min(1,1/s)
+and |s j'|<=C. Thus F and dF have absolute uniform bounds. Section 3
+of RadialMagneticPacketsAgainstTheWholeWilsonExterior.txt gives the
+integral formula. Approximate the bounded indicator in (2) by smooth
+radial tests with bounded heights, then subtract their Gaussian means.
+The Gaussian has no atom at the threshold. The Wilson law there also
+has no atom: with all other links fixed a face holonomy has an
+absolutely continuous tilted Haar law, and the remote cut weight is
+outside its link. Dominated convergence against |Z| proves the
+bound for I_p-p_b. Taking the L² dual supremum proves (4).
+
+2. Summing the conditional fluctuations
+
+Color the V sites by a graph coloring in which two sites conflict when
+their spacetime boxes overlap or a Wilson plaquette meets edges from
+both boxes. Each site has O(R³) conflicts: all centers have the same
+time coordinate and the spatial conflicts are within distance O(R).
+Greedy coloring therefore needs at most C R³ colors, for either parity
+of the spatial period. In a color c let E_c be the exterior of the
+UNION of its boxes. It is a smaller sigma-field than each E_p in c.
+Consequently t_p=E_g[I_p-p_b | E_c] has ||t_p||_2<=C eps by (4)
+and the tower property in this direction.
+
+Given E_c, these box interiors are independent. Indeed the pure
+Wilson action has no face meeting two interiors, and the remote
+weight |g(X_D)|² is E_c-measurable. In the stationary path the same
+specification follows by placing a finite pair of bounding cuts beyond
+the boxes and keeping them among the exterior data. Thus each t_p is
+the ordinary Wilson expectation from its own boundary minus p_b; a
+single measurable version can be used for all g. Conditional variances
+of the centered indicators within one color add. If m_c is its size,
+the L² norm of their sum is <=sqrt(m_c). By Minkowski across colors
+and Cauchy-Schwarz in their sizes,
+
+    ||W-p_b V - sum_p t_p||_(L²(P_g)) <= C sqrt(V R³),
+    ||sum_p t_p||_(L²(P_g)) <= C V eps.                             (6)
+
+No cancellation among the different t_p is part of this calculation.
+
+The bounded mark A=W/V-p_b has ||A||_infty<=1. Stationary spectral
+calculus gives E|g(X_0)-g(X_D)|²<=2a E D. Therefore
+||A g(X_0)||_2 <= ||A g(X_D)||_2 + sqrt(2aED)
+in the original stationary path measure. Apply (6) to the first term
+on the right, square, and multiply by V². This gives (1), using that
+variance is at most the second moment about the deterministic p_b V.
+
+3. What a physical slow threshold would require of the collar means
+
+On the matched trajectory log(1/a) is comparable to b and R³=o(b).
+Suppose a slow bank produces, as in (1),(4) of
+SlowWilsonThresholdsForceModerateDeviations.txt, a normalized bounded-
+energy vector with positive fixed probabilities of W>=u+d and W<=u-d,
+where d²>=c V log(1/a). These tail probabilities change by o(1) when
+using P_g at time zero. In fact the total variation between the two
+full path measures weighted by |g(X_0)|² and |g(X_D)|² is at most
+||g(X_0)-g(X_D)||_2<=sqrt(2aED) by Cauchy-Schwarz. Apply the first
+bound of (6) and Chebyshev: its fluctuation exceeds d/2 with
+probability O(V R³/d²)=o(1). Thus p_b V+sum_p t_p itself has both
+tails, separated by at least d, with fixed positive probability in
+P_g. In particular the needed large variance must already occur in
+the sum of these individually small conditional biases.
+
+At fixed positive physical side V is of order a^-3, and the term
+V² b^(-1/120) sqrt(log b) in (1) is much larger than V log(1/a).
+Controlling the correlations of the collar means at that smaller
+scale remains open. The argument gives no uniform physical mass gap.

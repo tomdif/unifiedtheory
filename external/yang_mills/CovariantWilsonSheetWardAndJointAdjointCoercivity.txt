@@ -1,0 +1,287 @@
+COVARIANT WILSON SHEETS: EXACT WARD RESPONSE AND JOINT ADJOINT COERCIVITY
+
+18 November 2026. Analytical estimates in the original homogeneous SU(2)
+Wilson law. The continuum mass gap remains unproved. This note audits
+the fixed-length response after a random covariant-Laplacian floor, and
+extends the local private-link test to the full nine-dimensional adjoint
+link representation, with every original conditional normalizer retained.
+
+1. FIXED-LENGTH WARD IDENTITIES AND THE DIAGONAL MASS CANCELLATION
+
+Fix a link direction mu and retain every link in the other directions.
+Each remaining sheet consists of unit quaternions s_x. Its original
+plaquette interactions are s_x dot R_xy s_y, where
+
+             R_xy s=A_xy s B_xy^(-1) in SO(4).
+
+Count each unoriented sheet bond once, with reverse transport R_yx=R_xy^*.
+For periodic sheets, the original conditional price is exactly
+
+ S(s)=sum_(xy)[1-s_x dot R_xy s_y]
+     =(1/2)sum_(xy)|s_x-R_xy s_y|^2
+     =(1/2)<s,Ls>,  L=D^*D.                            (1)
+
+For fixed endpoint spins write the price on free variables instead as
+S=(1/2)<s,L_0s>-sum_x b_x dot s_x+constant. Here L_0 is the free-variable
+Dirichlet matrix and b is the contribution of the fixed neighbors.
+Both cases are covered by
+
+                  r_x=(L_0s)_x-b_x,  c_x=s_x dot r_x.
+
+The conditional Gibbs density is proportional to exp(-beta S) against
+product unit-S3 Haar. Its positive diffusion generator is
+
+             A=-Delta+beta grad S dot grad.
+
+For tangent vectors v_x perpendicular to s_x, the EXACT product-sphere
+Hessian and coordinate generator are
+
+ Hess S(v,v)=<v,L_0v>-sum_x c_x |v_x|^2,
+ A s_x=3s_x+beta[r_x-c_x s_x].                          (2)
+
+The second derivative along a product-sphere geodesic uses acceleration
+-|v_x|^2 s_x, which accounts for the signed c_x term. Equivalently the
+tangent gradient is the ambient gradient r_x projected perpendicular to
+s_x. No convexity of the sphere-constrained action is asserted.
+
+Replacing L_0 by L_0-lambda I changes S only by the CONSTANT
+-lambda times the number of free sites divided by2. Simultaneously
+r_x changes to r_x-lambda s_x and c_x to c_x-lambda. Both expressions
+in (2) are UNCHANGED. Thus the raw spectral floor L_0>=lambda I does
+not survive as a restoring term in the fixed-length Ward operator.
+
+For completeness, put C_xy=E[s_x s_y^T]. Integration by parts gives
+the exact uncentered two-point Schwinger--Dyson equation
+
+ 3 C_xy+beta sum_z (L_0)_xz C_zy
+ -beta b_x E[s_y]^T-beta E[c_x s_x s_y^T]
+                =1_(x=y)[I_4-E(s_x s_x^T)].             (3)
+
+Indeed E[F A s_x^a]=E[grad F dot grad s_x^a], and at x=y the coordinate
+gradient contraction is delta_ab-s_x^a s_x^b. The source-weighted term
+E[c_x s_x s_y^T] is part of the original identity and cannot be dropped.
+The lambda contribution cancels between its two occurrences in (3).
+
+The spin-one link coordinates are linear images of the traceless tensor
+T_x=s_x s_x^T-I_4/4. On S3, -Delta T_x=8T_x, so exactly
+
+ A T_x=8T_x+beta[r_x s_x^T+s_x r_x^T-2c_x s_x s_x^T].   (4)
+
+The diagonal mass cancels in this equation too. Applying it to marked
+correlations produces the full signed response, including its higher
+moments; it does not close a massive Gaussian equation.
+
+2. THE ORIGINAL PRIVATE-LINK CAP ESTIMATE
+
+Write Ad(q) for the three-dimensional rotation of imaginary quaternions.
+Given every link but one private link, its original density is
+exp(H dot q)/z(|H|), with |H|<=6 beta. Fixed left/right quaternion
+multiplications and inversion preserve this conditional class.
+
+The uniform cap estimate in TypicalWilsonGaugeOrbitGapAndHorizontal-
+Projection.txt, section2, implies the following equivalent form: for
+fixed vectors u,w with |u|>=1/sqrt(3),
+
+ Pr(|Ad(q)u-w|<=delta) <= C(1+beta)delta^2,              (5)
+
+for sufficiently small delta. To check the change of target, the event
+is empty unless ||w|-|u||<=delta. Otherwise replace w by the vector of
+length |u| on its ray, at cost another delta. Choose a fixed quaternion
+whose adjoint carries u to that vector and multiply q by its inverse.
+This rotates H without changing its magnitude. The event is then
+|Im q cross (u/|u|)|<=C delta, to which the cited disk-density proof
+applies. If w=0 and delta<|u| the original event is empty.
+
+For the nine-dimensional orthogonal transport
+
+                  T_(P,Q)M=Ad(P) M Ad(Q)^T,
+
+let |M|_F=1 and keep Q fixed. One column u of M Ad(Q)^T has norm at
+least1/sqrt(3). The corresponding column of M is a fixed w. Thus (5)
+gives the source-independent small-ball estimate
+
+ Pr(|T_(P,Q)M-M|_F<=delta)<=C(1+beta)delta^2             (6)
+
+whenever P contains one private link once and its other factors are
+fixed. This includes based holonomies whose connecting paths avoid
+every private link used in the construction. No independence of the
+unconditional Wilson holonomies is assumed.
+
+3. A COMPLETE JOINT-ADJOINT FLOOR WITHOUT AN IDENTITY-TUBE ASSUMPTION
+
+Use one two-dimensional transverse spatial slice inside a sheet. On
+an l-by-l subpatch select b>=c l^2 elementary squares on a spacing-four
+grid, with one private LEFT-layer link in each, all in the same chosen
+transverse direction and at least two sites from the boundary. No
+original action plaquette contains two private links. Square supports
+are disjoint. Retain every other link, including all target sheet spins
+while applying this conditional estimate. Each private law is still
+the ORIGINAL vMF law with |H|<=6 beta, and the private laws factor.
+
+For each root x in the subpatch connect x to each selected square by
+a path avoiding all private links. Use the same geometric paths on the
+left and right layers. The based loop gives T_xi acting on matrices at
+x. All factors of its left holonomy other than its own private link
+are fixed; its right holonomy is fixed as well. Set
+
+             delta=kappa/sqrt(1+beta),
+
+with kappa an absolute small constant. For any fixed root and unit M,
+each small-mismatch event in (6) has probability at most p=C kappa^2.
+The b events use independent private coordinates. In particular the
+probability that at least b/2 mismatches are small is at most
+2^b p^(b/2). The same bound follows by nested conditioning if the
+private-coordinate independence is replaced by its uniform conditional
+version and the other loop events do not read that coordinate.
+
+Take a delta/4 net of the unit sphere in R^9, of size at most(C/delta)^9.
+The map M -> T_xi M-M has norm at most2. A union over the net and all
+O(l^2) roots shows, except with probability
+
+                    C l^2 (C/delta)^9 2^b p^(b/2),
+
+that EVERY root and EVERY M satisfies
+
+           sum_(i=1)^b |(I-T_xi)M|_F^2
+                              >=c b delta^2 |M|_F^2.    (7)
+
+Choose l^2 and b comparable to C_A log(2+beta), with C_A sufficiently
+large. The displayed failure probability is then <=beta^(-A), for any
+fixed requested A. This bound is uniform in all retained data and in
+fixed endpoint values outside these private fibers.
+
+Here is an explicit routing estimate needed to pass from (7) to fields.
+First use horizontal-then-vertical Manhattan paths for every root/target
+pair. Each path has length O(l). On a horizontal edge at most O(l)
+root positions on its row, times b targets, use it. On a vertical edge
+only O(l) targets in its column can occur, times O(l^2) roots. Thus the
+all-root/all-target congestion is O(b l). Detour around each private
+edge along the other three sides of a neighboring elementary square.
+Their spacing ensures no detour uses another private edge and changes
+length and congestion only by absolute factors. Paths remain in the
+subpatch. The selected elementary-square traversals add at most O(l^2)
+uses per private edge, below O(b l).
+
+For a matrix field M_x, telescope its covariant differences around each
+based loop and use Cauchy-Schwarz. Its squared mismatch at x is at most
+the loop length times the sum of its edge energies, with multiplicity.
+Summing all roots and loops and using the routing estimate gives
+
+ sum_(x,i)|(I-T_xi)M_x|_F^2
+       <=C b l^2 sum_(xy in subpatch)|M_x-T_xy M_y|_F^2.
+
+Combining this with (7) proves on each good subpatch
+
+ sum_x |M_x|_F^2
+       <=C(1+beta)l^2 sum_(xy)|M_x-T_xy M_y|_F^2.        (8)
+
+In particular there is no parallel nonzero adjoint-link matrix field
+on a good subpatch. This is the full (1,1) representation of
+SU(2)_left times SU(2)_right, rather than the six-dimensional direct sum
+of their separate Lie-algebra representations.
+
+4. PATCH DENSITY, ENDPOINT RELATIVITY, AND THE ACTUAL SCOPE
+
+Pack a larger square patch of side R with the subpatches above, choosing
+their private links with fixed margins so that none share an original
+action plaquette across subpatches. Given their complete complement,
+the subpatch tests are independent and fail with probability <=beta^(-A).
+There are at least c R^2/log(2+beta) subpatches. A subset union bound
+therefore shows that fewer than a fixed positive fraction are good with
+probability at most exp(-c R^2). The coefficient is positive after fixing
+A and its subpatch size; no independence of different time slices is used.
+
+Let G be the union of the good subpatches. For f_x=|M_x|_F, orthogonality
+gives |f_x-f_y|<=|M_x-T_xy M_y|_F. The ordinary Neumann discrete Poincare
+inequality and |G|>=c R^2 imply
+
+ sum_patch |M_x|_F^2
+ <= C sum_G |M_x|_F^2+C R^2 sum_patch |D_T M|_F^2.
+
+Use (8) on the disjoint good subpatches to obtain the full-patch floor
+
+    L_tensor=D_T^*D_T >= c/[R^2+(1+beta)log(2+beta)] I. (9)
+
+Take R^2=C_p log(1/a), and union over a partition of every interior
+slice and sheet on a fixed physical torus. On the matched trajectory
+beta comparable to log(1/a), (9) gives, except on an event of probability
+at most C_P a^p,
+
+             L_tensor >= c_p/[beta log(2+beta)] I        (10)
+
+simultaneously on those slices. Constants may depend on the fixed
+physical period P; this statement uses the prescribed mesh-first order
+of limits. Patch boundaries are harmless because their internal bond
+energies form a nonnegative sub-sum of the full covariant energy.
+
+The probability bound is also pointwise relative to specified original
+endpoint data: condition those endpoints first, then all coordinates
+except the private INTERIOR links. Their six-plaquette conditional
+densities are unchanged in form. Integrate all other variables only
+after applying the uniform conditional bound. This assertion requires
+that endpoint weights do not themselves depend on the chosen private
+links, as holds for interior links of the original finite bridge.
+An additional signed or unbounded interior source is not automatically
+covered by this probability estimate; paying that mark requires its
+actual source-norm bound or another source-relative argument.
+
+The improvement is a genuine bound on a random covariant operator in
+the original law. It controls charged transport and excludes parallel
+adjoint-link sections. It does NOT yet control the constrained spin
+fluctuations in (2)-(4) or physical singlet correlations.
+
+For example, Ad(s_x) has constant Frobenius norm sqrt(3), and
+|Ad(q)-Ad(r)|_F^2=8[1-(q dot r)^2]<=8|q-r|^2. Inserting these
+specific matrix fields into a floor lambda for L_tensor only gives
+
+                 3 lambda times the number of sites <=16 S(s),
+
+again a scalar price floor. The fixed-length Ward term c_x remains.
+Covariant heat exp(-t L_tensor) has the rate in (10), but it acts on
+matrix sections of a fixed connection, not on the interacting physical
+transfer or its singlet source space.
+
+5. A SHARPER FINITE-LOOP TEST INSIDE AN IDENTITY TUBE
+
+There is a useful deterministic alternative when all four holonomies
+P_1,P_2,Q_1,Q_2 have SU(2) angle <=theta_0<pi/4. Suppose the two right
+holonomies have color-pair floor gamma:
+
+ sum_i |(Ad(Q_i)-I)v|^2 >= gamma |v|^2,
+
+and one pair has angle mismatch at least delta. Then
+
+ sum_i |Ad(P_i)M-M Ad(Q_i)|_F^2
+                          >=c min(gamma,delta^2)|M|_F^2.             (11)
+
+To prove it, first the same right pair has a conjugation gap at least
+c gamma on symmetric traceless 3-by-3 matrices. Write Q_i=exp(theta_i n_i).
+In spin2, |1-exp(2im theta_i)| is comparable to |m sin theta_i| for
+|m|<=2 on the stated tube. The matrix sum sin(theta_i)^2 n_i n_i^T
+has smaller nonzero eigenvalue at least gamma/4. The sum of squares of angular
+momentum along two orthogonal axes is at least2 in spin2 (Casimir6
+minus the remaining squared component, at most4). This proves the gap.
+
+Normalize |M|_F=1 and denote the left side of (11) by E. Orthogonality
+and the product difference identity give
+
+ sum_i |Ad(Q_i)^T M^T M Ad(Q_i)-M^T M|_F^2 <=4E.
+
+Consequently |M^T M-I/3|_F^2<=C E/gamma. Either E>=c gamma, or M has
+singular values bounded above and below by positive absolute constants.
+In the latter case M^(-1)Ad(P_i)M differs from Ad(Q_i) by O(sqrt(E)).
+For a normal matrix B, every eigenvalue of B+E_0 is within ||E_0|| of
+its spectrum, as follows from its resolvent bound. Apply this in both
+directions. The eigenvalues of Ad(Q) are 1, exp(+/-2i angle Q).
+Inside the tube, a mismatch delta therefore forces sqrt(E)>=c delta.
+This proves (11).
+
+Separate left/right irreducibility WITHOUT the tube or a joint spectral
+condition is insufficient. For example P_i=-Q_i with two nonparallel
+Q_i gives fundamental angle mismatch and irreducibility on both sides,
+but the matrix M=I is invariant in the joint adjoint representation.
+The many-loop estimate (10) avoids this center exception by testing
+the joint matrix action itself.
+
+These calculations retain the original action and probability measures.
+No physical mass-gap closure or new Lean verification is claimed.

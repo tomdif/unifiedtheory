@@ -1,0 +1,688 @@
+Distributing one spatial screw over ordinary Wilson time layers
+
+18 November 2026 UTC. On the original isotropic SU(2) Wilson lattice
+fix physical spatial side P and time circumference s. Write N=P/a,
+n=s/a (integer rounding permitted below), and R_s(a)=Tr(T^n U_a)/Tr(T^n)
+for the partition ratio with the time identification shifted one fine
+site along spatial axis 1. On the matched fine weak-coupling schedule,
+
+                      0 <= -log R_s(a) = o(N^3).                    (1)
+
+Thus the cost per fine link on the spatial seam goes to zero, although
+inserting the shear on one step without changing variables has expected
+action cost of order N^3. This is a statement about surface free
+energy. It allows costs tending to infinity and does not give
+1-R_s(a)=O(a^2), a rate in s, or a continuum mass gap.
+
+The needed inputs on the ORDINARY Wilson torus are (a) uniform
+moments ||1-U_p||_p=O_p(beta^(-1/2)) for each face and every fixed
+finite moment exponent, and (b) the microscopic curvature Ward limit
+G+h, with G the three-color lattice Maxwell field and h a stationary
+random constant two-form independent of G. These follow by the
+original rectangular strict-cell bound and local integration by
+parts in NeutralPlaquetteMicroscopicWardLimit.txt, sections 1-2, on
+matched rectangles with all lengths tending to infinity. The original
+n=N meshes satisfy its divisor conditions. For another fixed physical
+s choose n rounded through multiples of twice a fixed permissible
+microscopic cell width. No pressure identity removing h is needed.
+No measure estimate on the screwed torus is assumed.
+
+1. A gauge-covariant orthogonal shift and a Haar-preserving flow
+
+Hold every positive 1-direction link fixed. For each other orientation
+i, including time, let S act on an entire line of positive links V by
+
+             (SV)_(x,i)=U_(x,1) V_(x+1,i) U_(x+i,1)^(-1).
+
+It is a real orthogonal block permutation of the ambient quaternion
+coordinates for each fixed set of the 1-links. It need not be a
+cyclic permutation without holonomy. Define SV=V on 1-links; the
+same formula already gives V there. On rooted face quaternions the
+corresponding shift is BQ_x=U_(x,1) Q_(x+1) U_(x,1)^(-1). Thus
+Q(S^r V)=B^r Q(V) for every oriented based face and integer r,
+simply by cancellation of the vertex transports. This also works
+for temporal faces based on their upper slice. Both shifts preserve
+all spatial sum Lp norms for every configuration.
+
+Fix K. Take a finite real-coefficient skew convolution
+D=sum_(r=1)^K c_r(S^r-S^(-r)) as specified in section 3, and D_B
+the identical expression in B. Apply on each transverse link line
+
+          dot V_theta,e = Proj_(T_(V_theta,e) S^3)(D V_theta)_e,
+                      V_0=V.                                      (2)
+
+All flows are for 0<=theta<=1. They are smooth diffeomorphisms on
+finite compact products. For large N the diagonal blocks of D are
+zero. Given the other links in its own line, (DV)_e is then constant
+as V_e varies. The divergence of its tangent projection on S^3 is
+-3 V_e.(DV)_e. The line sum vanishes by skewness, so (2) preserves
+product Haar conditionally on the 1-links. Parameters may be chosen
+separately at each root time and for each line, with the same
+invariance. This is a change of variables in the original finite
+integral. No perturbative Jacobian or global axial gauge is used.
+
+Write ||Y||_p for (E N^(-3) sum_x |Y_x|^p)^(1/p) on any one spatial
+row of links or faces under the ORIGINAL Wilson measure. Bounds
+below are uniform in position/time, for fixed K,p. The vector field
+in (2) is C_K Lipschitz in this norm even pointwise before expectation:
+the tangent projectors are Lipschitz and |DV_e|<=2 sum |c_r|. It
+commutes with S since the latter is a permutation composed with
+orthogonal link maps preserving the pointwise tangent projection.
+Consequently ||(S-I)V_theta||_p <= exp(C_K)||(S-I)V||_p=O_K(beta^-1/2);
+the last difference is a true elementary (1,i) plaquette chord.
+Use telescoping for S^r-I. It follows that dot V_theta and ddot V_theta
+are O_K(beta^-1/2) in every fixed row Lp, the second estimate by the
+bounded derivative of the vector field. The discarded radial component
+of DV_theta is O_K(beta^-1) in that norm: each inner product
+V_e.(S^r V)_e differs from 1 by minus half its squared chord, and
+the constant terms cancel. Variation of constants gives
+
+                 ||V_theta-exp(theta D)V||_p <= C_K/beta.          (3)
+
+Here and below the exponential is bounded in row Lp for each K
+by its power series and unitary in the spatial sum L2.
+
+2. Curvature and the odd kinetic current along a constant-parameter flow
+
+Temporarily apply the same theta to all temporal and spatial transverse
+links. Write Q_theta for a face based in this configuration. All its
+chords from I have Lp norm O_K(beta^-1/2) by integrating dot V and
+using the original plaquette moment bound. Since the four-link word
+is separately real multilinear in its link quaternions (inversion
+of a unit quaternion is its real-linear conjugation), its first
+variation gives
+
+                 ||dot Q_theta-D_B Q_theta||_p <= C_K/beta.        (4)
+
+Indeed expand Q(S^r V_theta)-Q(V_theta) at the four old factors.
+Every term of order >=2 in the factor differences costs O_K(beta^-1)
+by the link estimates and Holder. Their linear terms, weighted by
+the c_r and their negative-direction counterparts, give precisely
+the word differentiated with DV_theta on each link. Replacing that
+velocity by dot V_theta costs O_K(beta^-1) by the radial estimate.
+This proof includes orienting a temporal face at the upper slice,
+and uses a zero variation of the longitudinal links. Thus
+sqrt(beta) Im Q_theta differs from exp(theta D_B)sqrt(beta) Im Q
+by O_K(beta^-1/2) in row L2. Since 2E(Q)=|Im Q|^2+E(Q)^2, spatial
+unitarity implies, for every individual face orientation at a fixed
+root time,
+
+   beta |E sum_x [E(Q_theta)-E(Q)]|/N^3 <= C_K/sqrt(beta).         (5)
+
+In particular the limsup of the mean beta-weighted row energy of the
+transformed configuration is bounded by the ORIGINAL universal bound
+for every fixed K, independently of the size of C_K.
+
+An extra cancellation is needed for a slowly varying parameter.
+Take T_theta=V_theta (...) to be an upper-based temporal plaquette,
+V an upper transverse spatial link. Let b_theta=Im[(DV_theta)_e
+V_theta,e^(-1)], so dot V_theta=b_theta V_theta. Write W_theta
+for the positive (1,i) face ((SV_theta)_e)V_theta,e^(-1), based
+at the same upper vertex as T_theta. For r>0 the r-link rectangle
+(S^r V_theta)_e V_theta,e^(-1) is the ordered product of B^j W_theta,
+0<=j<r, by telescoping. The negative rectangle is the corresponding
+shifted inverse. Expanding the imaginary part as in (4) gives
+
+      b_theta = L_K(B) Im W_theta + O_K(beta^-1) in L2,
+
+for a fixed Laurent polynomial L_K independent of theta. It commutes
+with D_B. Both W_theta and T_theta use the same upper-root shift.
+Applying (4), the spatial sum inner product of beta b_theta with
+Im T_theta differs in normalized expected value from that at theta=0
+by O_K(beta^-1/2), because exp(theta D_B) is unitary. At zero this
+expected value is EXACTLY zero by spatial reflection in the 1-axis:
+it reverses S, hence D and b, and leaves the transverse kinetic
+face orientation unchanged. Therefore
+
+        |beta E sum_x b_theta.Im T_theta|/N^3 <= C_K/sqrt(beta).    (6)
+
+Now change just the upper V from theta to theta+delta in this row
+of temporal faces, 0<=delta<=1-theta. The multiplier A=V_(theta+
+delta)V_theta^(-1) has E E(A)=O_K(delta^2/beta) in spatial average,
+and Im A=delta b_theta+O_K(delta^2/sqrt(beta)) in L2 by the velocity
+and acceleration bounds. The exact price change is
+E(A)Re T_theta+Im A.Im T_theta. Equations (5)-(6) thus bound its
+beta-weighted expected value per site in absolute value by
+
+                  C_K(delta/sqrt(beta)+delta^2).                   (7)
+
+3. Approximating the integer shift at the final seam
+
+Choose i f_K(k) as the multiplier of D at S=exp(i k), where f_K is
+the Fejer mean of the odd periodic sawtooth equal to k on (-pi,pi).
+It is a real odd trigonometric polynomial of degree at most K.
+Use the Fejer kernel with integral 2pi. Then, with the corresponding
+index convention, f'_K(k)=1-Fejer_K(k-pi); the kernel is O(1/K)
+on |k|<=pi/2. Consequently
+
+   g_K(k)=[exp(i f_K(k))-exp(ik)]/[exp(ik)-1]
+
+extends continuously at 0, is bounded independently of K,k, and
+converges to zero off k=pi. In particular |g_K(0)|=O(1/K).
+The Fejer bound C/[K dist(k,pi)^2] and integration from 0 give
+|g_K(k)|<=C min(1,1/[K dist(k,pi)]) for pi/2<=|k|<=pi.
+Hence int |g_K|^2 dk <= C/K. This does not rely on an operator-norm
+approximation to the lattice shift, which fails at Nyquist.
+
+For a transverse spatial link row put Y=(S-I)V. Let alpha_beta be
+the mean finite positive unit-circle spectral measure of S at Y,
+using the beta/N^3 spatial normalization. Its masses are uniformly
+bounded by (a). The mth Fourier coefficient for fixed m is beta
+times the normalized mean real inner product of Y and S^m Y.
+Using Y=(W-I)V, S^mY=(B^m(W-I))(S^m V), and the moment bounds
+for fixed m, this differs by O_m(beta^-1/2) from the covariance
+pairing of the two sqrt(beta) Im W curvatures transported into one
+frame. Gauge invariance kills the mean color vector. Thus on every
+microscopic subsequence with Ward limit G+h the measure tends weakly
+to the corresponding spatial one-parameter curvature spectrum.
+The Maxwell component has Lebesgue density bounded by an absolute
+constant: it projects the bounded diagonal Fourier multiplier of
+the 4D exact two-form projector (sum of the selected axis symbols
+squared divided by the total) onto the coordinate k_1, with three
+colors. The possible independent harmonic term contributes only
+an atom at 0, uniformly bounded by the local moments. Trigonometric
+polynomial approximation and the mass bound justify weak convergence
+from these fixed coefficients. In particular (3) and the spectral
+theorem give, for every fixed K,
+
+ limsup_mesh beta ||V_1-SV||_2^2
+     <= limsup_mesh int |g_K|^2 d alpha_beta <= C/K.                (8)
+
+No bound uniform in m is required. Here V_1 denotes the flow at
+theta=1, not a longitudinal link.
+
+4. The actual trial in the shifted partition
+
+Fix an integer h>=2, independent of cutoff; eventually n>h+1.
+At root times t=0,...,h-1 transform each line of transverse links,
+including the temporal transports on that step, by (2) at theta=t/h.
+Leave all other times unchanged. Put the integer screw on step h-1.
+In the gauge-aligned Wilson action for that step its upper transverse
+spatial link is SV, with V the original untransformed upper slice.
+The upper longitudinal spatial link is unchanged by S. This is the
+original one-step screw partition, since the adjustment of the
+temporal integration variables is Haar preserving even given all
+spatial fields (ShortPeriodMomentumAndMagneticDispersion.txt (6)).
+The trial change itself is also exactly Haar preserving by section 1.
+
+In the affected h rows, first use the constant-parameter plaquette
+cost (5). Each upper spatial link on a temporal face must then be
+advanced by delta=1/h, paid by (7). This temporarily uses V_1
+at the final upper cut. All other faces outside the h rows exactly
+retain their original words. To replace this final V_1 by SV,
+the change in price on an upper-based face Q_end is bounded by
+|SV-V_1|^2/2+|SV-V_1||Im Q_end|. By (5) and (7), after mesh limsup
+the spatially averaged beta E E(Q_end) is bounded by C+C_K/h^2.
+Thus Cauchy-Schwarz and (8) bound the replacement charge per site,
+in the limit mesh first and h large at fixed K, by C/sqrt(K)
+with an absolute C. This order prevents a growing K-dependent
+energy bound from multiplying the endpoint discrepancy.
+
+Finally Jensen in the transformed ordinary Haar integral gives
+-log R_s(a) at most beta times the mean trial action increase.
+Positivity gives R_s(a)<=1 by unitary trace contraction, and the
+twisted partition is strictly positive. Combining (5),(7),(8)
+and summing the fixed number of face orientations gives
+
+ limsup_mesh [-log R_s(a)]/N^3
+       <= C_K/h + C/K + C sqrt((1+C_K/h^2)/K).                    (9)
+
+The h error from (5) has disappeared because h and K were fixed
+in the mesh limit. Let h tend to infinity first in (9), then K tend
+to infinity. This proves (1). The modification used h fine steps,
+of physical thickness shrinking to zero, at every passage to the
+mesh limit. Reversing the spatial direction gives the same result.
+A fixed integer displacement d can be treated by using d f_K in
+(2)-(8) to approximate S^d and the corresponding length-d upper
+parallel transport in the final step. Constants can depend on fixed d.
+
+5. An explicit log-scale saving on the isotropic tori
+
+On the original matched cubes n=N the quantitative two-point Ward
+estimate gives, for all sufficiently fine meshes at fixed physical P,
+
+                 -log R_P(a) <= C N^3 beta^(-1/2000).             (10)
+
+Here are details to control the increasing approximants in this claim.
+Use the Fejer mean with |c_r|=(1-r/(K+1))/r<=1/r. Set
+L=2 sum |c_r|<=2(1+log K). The Lipschitz constant of (2) is at
+most 3L in every spatial row Lp, from the 2-Lipschitz projector and
+the Lp bound L for D. Hence the Gronwall loss in section 1 is at most
+C K^6. For 0<=theta<=1 one gets in each fixed required Lp
+
+ ||(S^r-I)V_theta|| <= C r K^6/sqrt(beta),
+ ||dot V_theta|| <= C K^7/sqrt(beta),   ||ddot V_theta|| <= C K^8/sqrt(beta),
+ ||dot V_theta-D V_theta|| <= C K^14/beta.
+
+The last inequality sums |c_r| r^2 K^12/beta. The face equation
+error (4) is likewise <=C K^14/beta by the finite multilinear word.
+Variation of constants in spatial row L2 costs no exponential in K
+since D,D_B are skew. For E(Q_theta)^2 use its chord L4 bound
+C K^7/sqrt(beta). Thus the constant-parameter energy error (5)
+is bounded by C K^28/sqrt(beta), conservatively for beta>=1.
+
+For the length-r rectangle velocity expansion there is no combinatorial
+loss exponential in r. For unit quaternions q_j the norm difference
+between their product and 1+sum_j(q_j-1) is at most
+sum_(j<l)|q_j-1||q_l-1|, by telescoping the product and bounding
+each earlier partial product's deviation from I by its sum of chords.
+Each unit rectangle factor is a transported (1,i) face with L4 chord
+<=C K^6/sqrt(beta), by the first link bound above. Thus the velocity
+remainder is <=C K^14/beta in L2, and ||L_K(B)||_(2->2)<=C K.
+Multiplying the two rescaled face approximants in (6) costs at most
+C(K^15/sqrt(beta)+K^29/beta). The Taylor remainder in (7) uses the
+displayed link acceleration. In particular, a single constant C K^32
+bounds all coefficients in (5)-(7), for beta,K>=2. The error in
+(3) in L2 is <=C K^14/beta.
+
+Put m_0=floor(sqrt(K)). On the matched isotropic cube the Fourier
+coefficients of alpha_beta, for |m|<=m_0<=c beta^(1/16), differ
+from the corresponding infinite Maxwell ones by at most
+
+              C[eps_beta+(1+m_0)/sqrt(beta)],
+       eps_beta=beta^(-1/240) (log beta)^(1/4).
+
+Indeed the expansion of Y=(W-I)V against S^mY uses
+||(S^m-I)V||_p<=C |m|/sqrt(beta) under the original law. The
+remaining covariance is the ordinary equal-time two-plaquette
+covariance of the ROOTED COLOR COMPONENTS, with the straight
+spatial root transport. Equations (4)-(6) and the two-point
+specialization at lines 140-150 of GrowingDistanceNeutralPlaquetteEstimate
+apply with that choice of root and with separations up to c beta^(1/16).
+They give the displayed absolute error; no estimate for a bare
+unrooted color observable has been substituted. This quantitative
+input uses the stated isotropic pressure and energy variance estimate.
+
+On the Nyquist arc |k-pi|_(circle)<=1/m_0 the order-m_0 Fejer kernel
+centered at pi is >=c m_0. After division by m_0 its Fourier coefficients
+have bounded sum of absolute values. Comparing integrals against alpha_beta
+and the bounded-density Maxwell measure therefore bounds the mass of
+that arc by C/m_0+C[eps_beta+(1+m_0)/sqrt(beta)]. Off the arc
+|g_K|<=C m_0/K. With the L2 radial remainder (3), the resulting
+beta ||V_1-SV||_2^2 is bounded by
+
+  C[K^(-1/2)+eps_beta+(1+m_0)/sqrt(beta)+K^28/beta].
+
+Take K=floor(beta^(1/400)), h=ceil(K^40), and then the actual fine
+mesh. Eventually n>h+1, N>2K+2 and m_0 lies in the permitted Ward
+range. The h row costs after division by N^3 are bounded by
+C[h K^32/sqrt(beta)+K^32/h]. The last-row beta energy is bounded
+by an absolute constant on this choice, by (5),(7), so the endpoint
+comparison costs at most a constant times the square root of the
+last displayed bound plus that bound itself. All terms are
+O(beta^(-1/2000)); the term K^(-1/4) is already O(beta^(-1/1600)).
+This proves (10). It is an inverse power of the bare coupling
+multiplying the fine-lattice area and still grows in physical units.
+
+6. A sharp obstruction to transporting the spatial slices alone
+
+Keep physical P,s fixed. Consider ANY sequence of Haar-preserving,
+vertex-gauge-equivariant maps F_t on the entire spatial slice,
+0<=t<=n-1, with F_0=I. They may vary arbitrarily with position, time,
+beta and N, and may depend on all links of their OWN slice. Apply
+these maps to the spatial variables in the gauge-aligned one-site
+screw action, with the physical screw across the last step. Keep the
+temporal link variables fixed in this gauge-aligned representation.
+At that step the effective upper map is F_n=Theta, where
+(Theta X)_(x,i)=U_(x,1) X_(x+1,i) U_(x+i,1)^(-1). Here the
+longitudinal U's belong to the input spatial slice X. This is
+exactly the unit displacement used in section 4, with F_0=I.
+The actual deterministic Jensen upper bound on -log R_s(a)
+associated with this class is AT LEAST
+
+        [c_star/2+o(1)] N^3,       c_star>0,                       (11)
+
+uniformly over ALL choices of the n maps. The maps may use the
+whole physical period. Transforming the temporal links in (2)
+is essential to the previous improvement within this setup.
+Other transports that also use temporal links, conditional kernel
+couplings and stochastic importance samplers are outside (11).
+
+For the calculation let X,Y denote two adjacent unshifted spatial
+slices ALIGNED by the intervening temporal vertex transports. Thus
+all temporal plaquette scalar parts on that bond are (X_e.Y_e).
+Put M=3N^3. The two-cut law W in these aligned coordinates has
+density proportional to w(x) exp(beta sum_e x_e.y_e) w(y) k_(n-1)(y,x)
+against two product Haar measures. Here w is the spatial half-action
+weight and k is the true gauge-projected kernel outside the bond.
+This follows by changing variables by the temporal gauge on one
+slice; the remaining arc weight is invariant in each endpoint.
+The W density is a positive semidefinite symmetric kernel on the
+UNRESTRICTED slice space. The exponential dot-product kernel is
+PSD by its tensor-power expansion, k_(n-1) is continuous PSD, and
+their pointwise product is PSD by Schur products of the finite
+point Gram matrices (or Mercer expansions). Endpoint weights and
+positive constants preserve this property.
+
+For quaternion vector maps F,G set (F,G)_W=E_W sum_e F_e(X).G_e(Y),
+a symmetric positive semidefinite form. Let A(F) be the ordinary
+expectation of the full spatial action of F(X) on one slice. Spatial
+gauge equivariance makes the expected kinetic dot sum across any
+unshifted step after applying F,G precisely (F,G)_W: aligning first
+and applying a map gives the same result as applying then aligning.
+The same is true on the transformed last step using F_n=Theta.
+The exact expected beta-weighted change of the FULL original action is
+
+ sum_(t=0)^(n-1) B(F_t) + (beta/2) sum_t ||F_(t+1)-F_t||_W^2
+                       + (beta/2)(||I||_W^2-||Theta||_W^2),
+ B(F)=beta[A(F)-A(I)+||I||_W^2-||F||_W^2].                        (12)
+
+This is elementary polarization of the n kinetic pairings. B(F)>=0
+for every allowed F: apply F on EVERY spatial slice of the ordinary
+untwisted Wilson integral while keeping temporal links fixed. Haar
+invariance keeps its unnormalized partition exactly equal; Jensen
+and time translation give n B(F)>=0. Also A(Theta)=A(I) exactly
+because its spatial faces are translated and conjugated. The last
+term of (12) is B(Theta)/2. No nonnegative terms were discarded
+before this identity. Cauchy even gives an extra positive path
+cost >=beta ||Theta-I||_W^2/(2n).
+
+To evaluate B(Theta) in the true isotropic Wilson law, only bounded
+local face words enter. Tree gauge in each fixed stencil. The scaled
+logarithms of all links needed in that gauge are bounded in every
+fixed Lp by plaquette fillings. Taylor expansion in that gauge and
+the rooted microscopic Ward limit therefore identify the leading
+beta-weighted mean prices with one half of the expected squared
+linear curl, for three colors. In additive notation let d_i=S_i-I
+be the spatial forward differences, d_0 the time difference and
+E_i=d_0 A_i-d_i A_0 the old linear kinetic curvature. Moving all
+spatial links by Theta changes their potentials to S_1 A_i-d_i A_1,
+including i=1 where this is A_1. The TEMPORAL potential is kept
+fixed. Hence on the same local words
+
+                     E'_i=S_1 E_i-d_i E_1.
+
+This expression depends only on old curvatures. A possible constant
+harmonic field is unchanged by this operation; its independent mean
+and covariance make zero difference to the energy. For one color
+integrate the four-dimensional Maxwell curl projection over the
+temporal momentum. At spatial momentum k put d=(exp(i k_i)-1)_i,
+w=|d|^2, D_i=|d_i|^2. The equal-time electric covariance matrix is
+
+   C(k)=A(w) I+B(w) dd*,   B=1/sqrt(w(w+4)),   A=1-wB.
+
+Indeed its preintegration multiplier is (D_0 I+dd*)/(D_0+w).
+For L=exp(i k_1) I-d e_1^T, one has Ld=d, while
+tr(LL*-I)=w-2 Re(exp(-i k_1)d_1)=D_2+D_3. Thus
+
+ lim_mesh B(Theta)/N^3 =
+   c_star=(3/2) int_[−pi,pi]^3 A(w)(D_2+D_3) dk/(2pi)^3 > 0.      (13)
+
+The integrand is bounded and strictly positive on an open set.
+The limit is the same on any subsequence carrying the microscopic
+Ward law, even if the constant field law differed. This proves (11).
+For the telescoped additional cost, the same fixed-stencil
+calculation yields beta ||Theta-I||_W^2/N^3 -> 6 k(1) on the
+isotropic harmonic-free law, where k(1)>0 is the one-color equal-
+orientation spatial plaquette covariance at temporal separation one
+in NeutralPlaquetteMicroscopicWardLimit.txt (section 3). Indeed
+(Theta X-X)_e=(W_(1i,x)-I)X_e for i=2,3. The temporal alignment
+parallel-transports the neighbor curvature, and the difference of
+the aligned final link and initial link costs O(beta^-1/2) in Lp
+in their rescaled pairing. Possible constant harmonic variance
+can only increase the limiting lower bound. In particular the
+extra term itself costs order N^3/n or more, even over a whole
+physical period on the matched trajectory. Neither lower bound
+is a lower bound on the ACTUAL -log R_s(a); (1) strictly separates
+that quantity from these restricted trial estimates.
+
+The leading lower bound (11) extends also to positive randomized
+updates of the temporal links that read no adjacent spatial fields.
+For example, at each step allow an arbitrary conditional kernel on
+the entire temporal slice given only its old temporal links g, under
+equivariance for arbitrary independent gauge transformations at the
+two ends of that step. Its form is g'_x=g_x r_x, where the joint
+increment law is independent of the input g by the left gauge actions
+and invariant under independent site conjugations by the right gauge
+actions. Correlations among the r_x on this slice are allowed.
+Applying these kernels stepwise with independent auxiliary randomness
+preserves product Haar in the unnormalized path integral, including
+when the chosen kernels vary from step to step. The same proof works
+for jointly sampled increments independent of the entire original
+configuration with the stated one-step conjugation invariance.
+
+Inside one kinetic plaquette, conjugation averaging the separate
+increments at its two distinct endpoint sites reduces their insertions
+to scalar parts times identity, even if their radial coordinates are
+correlated. The resulting term in the expected kinetic cost is
+c_e (F_(t,e),F_(t+1,e))_W, c_e=E[Re r_x Re r_(x+i)] in [-1,1].
+Here the unmodified W inner product uses only the indicated quaternion
+edge components. Positivity gives
+
+ c_e (F_(t,e),F_(t+1,e))_W
+          <= (||F_(t,e)||_W^2+||F_(t+1,e)||_W^2)/2.
+
+Thus (12) with its path term discarded is still a lower bound on
+the trial cost, and (11) follows unchanged. This argument does not
+extend to increments selected using the actual adjacent spatial
+fields. For those increments the common W kernel inside this
+one-edge Cauchy estimate need not survive.
+
+7. A physical-time obstruction even when the temporal links move
+
+Apply the actual flow (2) to all transverse directions, including
+time. Use the Fejer coefficients of section 5. Let theta_0=0,
+theta_n=1, 0<=theta_t<=1, and |theta_(t+1)-theta_t|<=L/n, with
+fixed L>=1. On step t use theta_t for the links rooted there,
+including the time links. On the last upper slice implement the
+actual one-site screw as in section 4. At fixed physical P,s the
+beta-weighted expected change J in this normalized Wilson trial obeys
+
+  J/N^3 >= c_L n K^(-17/2) beta^(-4) - C_L K^32,                 (14)
+
+on all sufficiently fine matched rectangles of section 1, uniformly
+for 1<=K<=beta^(1/40). In particular the right side tends to
+infinity when beta=O(log n), including for the actual K in (10).
+The assumption on the increments means a bounded speed in physical
+time. Concentrating the deformation on a vanishing interval, as in
+section 4, has a different cost. J is an upper bound from Jensen;
+(14) is a lower bound on this particular upper bound.
+
+Let V=nN^3, S_0 denote the full price sum, X the vector field (2)
+with one common parameter at all times, and R=X S_0. Define
+
+       b(theta)=(beta/V) E[S_0(Phi_theta U)-S_0(U)].
+
+Haar invariance gives E exp[-beta(S_0(Phi_theta U)-S_0(U))]=1.
+Thus b>=0 for every theta, b(0)=b'(0)=0, and differentiating
+twice at zero gives b''(0)=(beta^2/V) Var(R). All quantities are
+smooth on the compact finite lattice. The following positive lower
+bound uses fluctuations of the original weak Wilson measure:
+
+                Var(R)/V >= c K^(-1) beta^(-3).                   (15)
+
+There is a nonzero mixed THIRD derivative of R at flat links. Take
+a positively oriented (2,3) face in the x_1=0 hyperplane, with
+word A B C^(-1) D^(-1) (bottom, right, top, left). Give A the
+value exp(x I), B the value exp(y J), and the link one site in
+the +1 direction from C the value exp(z Kq). Here I,J,Kq are the
+quaternion units with I J=Kq. All other links are identity, including
+the longitudinal transporters. The three source links lie on three
+distinct parallel-shift rays, including the two close links of
+orientation 2, whose transverse positions differ. The velocity of
+any link depends on at most one source. A term of XS_0 with nonzero
+mixed x,y,z derivative at zero must therefore have two sources on
+two of its undifferentiated face links and must receive the third
+source through its velocity. The other possibility that the same
+source enters multiple factors cannot supply all three derivatives
+without this condition. A and B are the only pair lying on one
+face: no face in the (2,3) plane contains B and the translated C,
+and the parallel A and translated C differ in TWO orthogonal spatial
+coordinates so are not opposite edges of a face. A and B determine
+just the indicated face. At its C the velocity is c_1 Kq sin z.
+The sign from differentiating C^(-1) cancels the minus sign of
+the price 1-Re. Thus the mixed derivative is exactly
+
+                 partial_x partial_y partial_z R(0)
+                    = c_1 Re(I J Kq) = -c_1.                      (16)
+
+This witness has fixed support and |c_1|>=1/2 uniformly in the
+Fejer approximants.
+
+An independent exact Abelian witness has a nonzero fourth derivative.
+Use the same one-dimensional subgroup of SU(2) on every active link,
+with quaternion exp(i theta). Put all 1-links and all links except
+some in direction 2 equal to identity. On a direction-2 row indexed
+by longitudinal coordinate z the angular velocity is
+
+  v_z=sum_(r>=1) c_r[sin(theta_(z+r)-theta_z)
+                         -sin(theta_(z-r)-theta_z)].
+
+Take adjacent angles alpha and 2alpha, with other angles on the
+row zero. The two occupied positions have velocities 2c_1 sin(alpha)
+and c_1[sin(alpha)-sin(2alpha)]. Longer-range terms at those two
+positions cancel. A transverse neighboring row which is identically
+zero has all velocities zero. The derivative of the combined prices
+at their common interface (the 2,3 faces when the row separation is
+in axis 3) is therefore
+
+ c_1 [sin(alpha)+sin(2alpha)] [2sin(alpha)-sin(2alpha)]
+                       =3c_1 alpha^4+O(alpha^6).
+
+The unoccupied positions on the active row make zero contribution
+to this interface because its old face angle there is zero, even
+when their velocities are nonzero. Compare two identical adjacent
+active rows with twice an isolated active row. All contributions
+other than the interfaces in the 3 direction cancel: the (1,2)
+costs add by row, the (0,2) costs add by row, and the other faces
+have zero first variation. The two exterior interfaces are retained
+while two interfaces disappear. The fourth derivative of the
+difference is -2 times 4! times 3c_1. Hence on at least one of the
+two compact patterns a fixed direction v in link logarithm coordinates
+of a fixed small cube satisfies |partial_v^4 R(0)|>=c, uniformly
+in K. The estimate (15) uses the stronger three-link witness (16).
+
+Place copies of this fixed inner cube on a rectangular grid of
+spacing C(K+1) along axis 1 and a fixed large constant along the
+three other axes. Every term of R is supported within a fixed
+transverse distance of its base face: the long transports in S^r
+run only along axis 1. Consequently no term sees free links of two
+cubes. There are at least c V/K cubes when the shortest torus side
+exceeds C(K+1); leave the remaining strips unused. Free links are all
+links of the inner cube except tangential boundary links. Condition
+on all other links of the torus. The interiors have independent
+Wilson Dirichlet distributions, and R is a sum of their individual
+functions W_i plus an exterior constant. Each W_i is the sum of
+terms of R whose support can see a free link in its cube.
+
+For each individual cube the following event of the conditioned
+exterior has ordinary Wilson probability >=1/2. On the portion
+of its bounding C(K+1) neighborhood on which W_i depends, apart
+from its own free links and including its tangential boundary, a gauge
+exists in which all relevant guard links differ from I by at most
+C K^6/sqrt(beta), and the tangential inner boundary by C/sqrt(beta).
+To see this first take a coordinate-path tree on the enclosing
+box, rooted near the fixed inner cube. Filling each link and its
+return tree path uses at most C K^2 plaquettes by coordinate
+commutations. For fixed inner boundary links these paths and all
+their fillings stay in a fixed-size neighborhood of the root and
+use O(1) faces. By the input plaquette L1 chord bound, the sum
+of face chords over the enclosing box has expectation at most
+C K^4/sqrt(beta), and over the small neighborhood at most
+C/sqrt(beta). Markov's inequality with large fixed constants puts
+both sums below their corresponding bounds with probability >=1/2.
+Telescoping the products of conjugated plaquettes gives the stated
+link bounds in this gauge. Restrict the gauge to the exterior. The
+existence of such a restriction is an exterior event, even though the
+construction of a witness may have used inner links. Only individual
+probabilities will be summed; independence of these events is unused.
+
+Choose a witnessing exterior frame on this event and extend it to
+the interior. Gauge fixing a forest in the fixed inner cube now
+leaves its conditional raw measure on nonforest coordinates with
+a density bounded below by a positive absolute constant on a fixed
+ball in the scaled coordinates x=sqrt(beta) log U. The boundary
+logarithms times sqrt(beta) are bounded by an absolute constant.
+The finite-box argument in WilsonSeamBitMicroscopicReconstruction,
+section 4, gives the density bound directly: a unique zero at
+identity for flat boundary in the forest chart, a positive Dirichlet
+Hessian there, an exponentially small compact complement, and a
+uniform upper bound on its scaled partition integral. The density on
+the ball has a uniform lower bound after division by this integral.
+Use a forest avoiding the three active spatial links; the remaining
+graph still connects each interior vertex to the boundary, for
+example using only lines along the time direction terminating on
+one time face. Gauge invariance of the terms in W_i legitimizes the
+forest change for R as well as for the original Wilson measure.
+
+In that chart, on a fixed ball of scaled coordinates, the mixed third
+derivative of W_i in the UNSCALED directions in (16) differs from its
+value at all-flat links by at most C K^10 times the maximum chord in its
+dependency guard and inner cube. For detail, the derivative of a
+plaquette along X is a sum over its four link positions, shifts r,
+and tangent projection terms. Each is a real multilinear contraction
+of O(K) unit quaternion factors, possibly as a product of two real
+inner products. There are O(K^4) candidate base faces. The sum of
+absolute shift coefficients is O(K). Three differentiations of these
+words in the chosen local log coordinates hit at most C K^3 sets of
+positions with multiplicities. The exponential and its first three
+derivatives are Lipschitz on a fixed coordinate ball. Telescoping
+each differentiated word against the identity configuration costs
+at most C K times the maximum chord. All other factors have norm
+one, apart from at most three differentiated factors of bounded norm.
+Multiplication is bounded by the asserted K^10. This derivative at flat
+equals that of R at flat since all free-link dependence lies in W_i.
+The change is thus at most C K^16/sqrt(beta)=o(1) for the indicated
+range of K. In SCALED coordinates, let D_3 be the mixed derivative
+of (16). Then D_3 W_i has fixed sign on the ball and magnitude
+>=c beta^(-3/2).
+
+Take a fixed nonnegative smooth bump phi compactly supported in the
+ball with positive integral. Three ordinary integrations by parts
+against Lebesgue measure show, for every real m,
+
+ |int (W_i(x)-m) D_3 phi(x) dx|
+      = |int (D_3 W_i)(x) phi(x) dx| >= c beta^(-3/2).
+
+Cauchy-Schwarz and the conditional density lower bound imply
+Var(W_i | exterior)>=c beta^(-3) on this event. All three derivative
+directions and the dimension are fixed. Conditional independence
+adds the variances. Taking expectation and using the
+individual good-event probabilities and the total variance identity
+proves (15).
+
+In fact b(theta)=b(-theta) exactly. Reflect the ordinary Wilson
+lattice in a coordinate hyperplane normal to axis 1. The spatial
+transport shift S is thereby exchanged with its inverse, including
+the reversal of longitudinal links. All other positive orientations
+stay positive. This reflection preserves Haar and S_0 and conjugates
+the vector field X to -X. Consequently b'''(0)=0 too. At every theta
+one has |b''''(theta)|<=C beta K^4. Indeed all
+longitudinal links are fixed, D is linear of row sup norm O(K),
+and the tangent projector is smooth with bounded first three
+derivatives on each unit sphere. The jth angular derivative of each
+moving quaternion is bounded by C K^j for j=1,...,4. Differentiating
+one four-link face four times gives C K^4, even along the evolved
+configuration. Taylor, (15), and b>=0 now give
+
+    b(theta)>=c K^(-1) beta^(-1) theta^2  for
+                 0<=theta<=tau=c' K^(-5/2) beta^(-1).
+
+The schedule must spend at least c n tau/L steps in [tau/2,tau]
+on the fine tail: use its first crossing of tau and its last visit
+below tau/2 beforehand. Potential overshoots are at most L/n,
+which is o(tau) on the matched schedule. Translation invariance of
+the untwisted measure identifies the expected homogeneous cost of
+each row at theta_t as exactly N^3 b(theta_t), also for temporal
+links evolved by (2). The other homogeneous rows contribute >=0.
+Summing these costs and dividing by N^3 gives the first term in
+(14). Switching only the upper spatial link parameter between
+successive rows costs in absolute value at most C K^32 times
+(|delta|/sqrt(beta)+delta^2) per site by sections 2 and 5. Their
+Taylor estimates hold with either sign of delta inside [0,1].
+The sum of absolute increments is at most L. For the very last
+step the difference SV-V_1 has row L2 norm <=C K^7/sqrt(beta)
+by the original face chord and the velocity bound of section 5;
+the temporary final face chord has that same bound by comparison
+with its ordinary face. The absolute beta-weighted replacement
+price is consequently at most C K^14 per site by section 4 and
+Cauchy-Schwarz. Together these errors are bounded by C_L K^32
+and prove (14). No conditional distribution for a twisted torus
+enters (14) or (15).
+
+Verification scope. This is an analytical argument for the stated
+original matched Wilson measures. The inputs, in particular the
+microscopic Ward limit, are the repository's analytical results and
+have no new Lean certification here. Equation (1) cancels a leading
+lattice-area cost. The physical shifted-partition criterion requires
+an upper bound many orders smaller than the one in (9).

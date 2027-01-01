@@ -1,0 +1,213 @@
+Recovering the sign of a slow Wilson state after erasing a spatial cube
+19 November 2026
+
+Consider the original isotropic SU(2) Wilson transfer at coupling b >= 1,
+in infinite lattice time on a finite rectangular spatial torus. Erase the
+interior of an embedded closed R x R x R spatial cube on ONE time slice.
+Retain all links outside it and the links tangent to its boundary. Write
+Z for this record. Nothing at any other time is included in Z. There are
+no boundary conditions on the original measure besides periodicity.
+
+Let D and its complement be a gauge-invariant partition of the full
+spatial cut. For i=+,- let r_i be the Perron norm of the transfer
+restricted to the corresponding part, normalized by the unrestricted
+Perron eigenvalue. Put eps_i=-log r_i. Use the stationary cut laws
+mu_i of the two restricted Perron chains and let mu_i^Z be their
+exterior marginals. Define
+
+  omega_Z = 1-TV(mu_+^Z,mu_-^Z),       eps = eps_+ + eps_-.
+
+For equal priors, omega_Z/2 is the minimum probability of assigning
+the wrong part from the one-cut exterior. Uniformly in ambient
+spatial volume, for eps<=1, R>=2 and every t>0,
+
+ omega_Z <= C R^3 exp(-c b/R^4)
+      + C exp(C R^3-c b t/R^2) + C exp(C R^3-c b t)
+      + C sqrt(eps) + 2 exp(3bt/2) eps.                            (1)
+
+All constants are absolute. Suppose liminf log(1/a)/b = gamma > 0
+and eps=O(a). Choose fixed t>0 with 3t/2<gamma. Then omega_Z -> 0
+for R=o(b^(1/5)), also for R<=c_gamma b^(1/5) with a sufficiently
+small fixed c_gamma. In particular this applies to the sign partition
+of a first excited physical eigenfunction with bounded physical energy:
+both its restricted norms are at least exp(-aE) by testing its positive
+and negative parts. The conclusion concerns discrimination between the
+two confined cut laws, including when a part is rare under the vacuum.
+
+1. The original one-step rows and the two confined laws
+
+Write P for the ordinary stationary Perron Markov transfer and pi for
+its vacuum cut law. In temporal gauge its row at x is proportional to
+phi(y) exp(b x.y) dy, with product Haar dy, phi the magnetic half weight
+times the Haar Perron function, and dot the sum of R^4 quaternion dot
+products over links. This unprojected Markov representation acts on
+physical observables as the physical transfer. A vertex gauge moves
+the entire row covariantly. The restricted positive Perron functions
+h_i in L^2(pi) give mu_i=h_i^2 pi. For one ordinary step from mu_i the
+probability of leaving its part is <=1-r_i<=eps_i. Indeed the confined
+chain with kernel 1_i(y)P(x,dy)h_i(y)/(r_i h_i(x)) has relative entropy
+eps_i against that ordinary step, by stationarity of its endpoints.
+It stays in its part with probability one. The variational inequality
+for entropy gives the survival estimate; Pinsker gives total variation
+at most sqrt(eps_i/2) for these two joint one-step laws.
+
+We use the marked-cell estimate (5)-(7) of the appendix to
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt. For any set F
+of distinct spatial faces on the cut or of temporal faces in one step,
+
+    E_conf exp[(b/8) sum_F s_p] <= exp(eps_i + C_0 |F|),            (2)
+
+where s_p=1-Re U_p, C_0 may be taken as 63, with Re the normalized
+quaternion trace. For a spatial mark M=exp[(b/8)sum_F s_p] the appendix
+bounds ||M^(1/2) P^(1/2)||^2 by exp(C_0|F|). The identity
+r_i h_i=1_i P h_i and <h_i,P h_i>=r_i imply (2). For temporal marks,
+repeat the same F in every temporal layer of a finite time circle.
+The tilted physical transfer K_F is positive semidefinite: its
+temporal Wilson convolutions use couplings 7b/8 on the chosen links
+and b elsewhere, retaining the corresponding scalar factors and both
+magnetic half weights. Normalize by the ORIGINAL Perron value.
+The ratio Tr(K_F^T)/Tr(P^T) is bounded by exp[T |F| L_T] by (5)-(6)
+of that appendix, with limsup_(T->infinity) L_T<=C_0. Taking roots
+bounds ||K_F||. The one-step expectation in the confined chain is
+r_i^(-1)<h_i,K_F h_i> in the Perron representation. The marks here
+are gauge invariant when the temporal connectors are reinstated.
+All these estimates are finite-volume before taking time to infinity.
+
+2. A boundary-fixed gauge comparison
+
+Use chord distance |q-q'| on unit quaternions. For x,x' with the same
+Z assume all spatial face chords of both fields in the cube are at most
+c_*/R^2, with c_* a sufficiently small absolute constant. There is a
+vertex gauge g equal to identity on the entire boundary and outside,
+depending measurably on x,x', such that
+
+  d^2 = sum_e |x_e-(g x')_e|^2
+       <= C R^2 sum_(p in cube) (|1-x_p|^2+|1-x'_p|^2).             (3)
+
+Here is a construction retaining the gauge on all six faces. Write
+(t,z) for a vertex, 0<=t<=R and z in the transverse square. For each
+field use the ordered axial transport T_(t,z) along its straight
+column starting at (0,z) to bring links to lower-end frames. All
+axial links now equal 1. The transverse link A_(t,zz') differs from
+the common bottom link B_(zz') by a chord no larger than the sum of
+the t intervening axial-transverse face chords; this follows by
+telescoping with unitary left/right transports. Put
+L_z=T^x_(R,z) (T^x'_(R,z))^(-1). On the transverse perimeter L_z=1,
+since the column is on the fixed boundary. The original top links
+agree, so exactly A^x_(R,zz')=L_z A^x'_(R,zz') L_(z')^(-1).
+Consequently the chord D_(zz')=|L_z-B_(zz') L_(z') B_(zz')^(-1)|
+is at most the sum of the two full strip chord sums. In particular
+each D is <=2 c_*/R. Along a bottom path of length <=R to the perimeter
+this implies |L_z-1|<=2c_*. All L_z therefore lie in a fixed ball
+around 1 on which q -> q^u=exp(u log q) is uniformly Lipschitz for
+0<=u<=1. This map commutes with conjugation; its u-speed is <=C|q-1|.
+
+In the two axial frames transform the second field by k_(t,z)=L_z^(t/R).
+Undo the first field's frame to compare with the original x. The
+resulting relative gauge is 1 at t=0,R and on all lateral faces. Each
+axial chord after correction is <=C|L_z-1|/R. Each transverse chord
+is bounded by the two partial strip sums plus C D_(zz'). Squaring and
+summing the latter costs <=C R^2 times the sum of the squared face
+chords: Cauchy-Schwarz on each strip costs R and there are at most R+1
+partial strips over the same base edge. For the axial estimate the
+scalar function |L_z-1| is zero on the perimeter; its adjacent
+differences are at most D_(zz'). Telescoping along parallel transverse
+lines from the perimeter gives sum_z |L_z-1|^2 <= R^2 sum D^2.
+Also sum D^2 <= C R sum_p (|1-x_p|^2+|1-x'_p|^2). Summing over
+R axial links per column now gives (3).
+
+3. Probability of seeing the same exterior
+
+Maximally couple mu_+^Z and mu_-^Z, then draw each interior from its
+own regular conditional law under mu_i. The probability of equal
+exteriors is omega_Z. Neither marginal is changed. On this equality
+event the chart in section 2 fails with probability at most
+C R^3 exp(-c b/R^4) by the one-face estimate (2). Bound the probability
+of chart success and d^2>t by C exp(C R^3-c b t/R^2), using (3),
+|1-U_p|^2=2s_p, (2) for all cube faces in either marginal and a union
+bound. No independence of the two completions is required.
+
+For each row call its kinetic output typical if
+sum_(e in cube) |y_e-x_e|^2 <= t. Under each confined path these chords
+are twice the corresponding temporal face prices. By (2), Pinsker and
+Markov's inequality, the probability over starts mu_i that the ordinary
+row gives typical outputs mass less than 1/2 is at most
+2 exp(eps_i+C R^3-cbt)+2 sqrt(eps_i/2). This row quality is gauge
+invariant, so it holds after the alignment in (3).
+
+On every remaining matched pair compare the rows at x and x'=aligned
+second input. Their common log likelihood apart from the normalization
+differs by b(x-x').y. If the normalizing integral at x is no larger
+than at x', use the outputs typical for x'. On these,
+
+  (x-x').y >= -d^2/2 - d (sum_(e in cube) |y_e-x'_e|^2)^(1/2)
+             >= -3t/2.
+
+In fact the equal per-link norms give (x-x').x'=-d^2/2, and exterior
+contributions vanish. Thus the row overlap (integral of the lesser of
+the two densities) is >=exp(-3bt/2)/2. If the normalizer order is
+reversed use outputs typical for x. This is where using the true
+kinetic marks improves the price from a linear chord cost to a
+quadratic one, uniformly in the untouched exterior.
+
+For any two rows their overlap is bounded by the sum of their
+misclassification probabilities for the test D at the next cut.
+Gauge alignment preserves the test. Integrating this upper bound over
+the matched good pairs costs at most eps_+ + eps_- by the marginal
+escape estimates. Adding back the discarded pairs proves (1).
+
+4. Several erasures and the remaining spatial question
+
+For an arbitrary deterministic packing of embedded cubes with disjoint
+interiors and with all their boundaries retained, construct g in each
+cube separately. For maximum side R and total number M of cube links
+(counting boundary links is harmless), the same proof replaces C R^3
+in the prefactor of the chart term and in the two extensive exponents
+of (1) by C M. In particular M R^2=o(b), with M R^2>=c R^5, suffices
+for vanishing error when eps=O(a); the chart term then also vanishes.
+The boxes can be separated by any macroscopic distance.
+
+This comparison uses original, fluctuating boundaries. It recovers a
+binary sign under the confined laws, rather than the whole eigenfunction
+in vacuum L^2. The complement still contains almost the entire physical
+volume. For fixed physical volume, erasing enough disjoint cubes in a
+single use of (1) would require M of order a^(-3), beyond its budget.
+Nor does recoverability after each small erasure imply recoverability
+after their union. For instance, two measures supported on the two
+constant bit strings retain perfect distinguishability after every
+proper erasure and none after erasing all the coordinates. This last
+example concerns the inference between estimates, not the Wilson law.
+A mass-gap proof through this argument would need a Wilson-specific
+bound on the storage of a slow sign across the surviving macroscopic
+links, as well as control of the continuum theory.
+
+5. One hidden link for an arbitrary square-integrable wavefunction
+
+For exactly one erased spatial link a different argument gives a
+conditional variance estimate in the full vacuum Hilbert norm. Let
+Z_e retain every other link of that cut. For every physical f in
+L^2(pi), without a positivity, boundedness or spectral-band condition,
+
+  ||f-E_pi[f|Z_e]||^2 <= 2(1+exp(2b)) <f,(I-P)f>.                 (4)
+
+In fact for two completions x,x' the likelihood ratio of their rows
+has essential range in [l,u] with u/l<=exp(2b|x_e-x'_e|)<=exp(4b).
+For a density ratio L of mean 1 in [l,u], bounding the convex function
+(L-1)_+ by its secant gives TV <= (u-1)(1-l)/(u-l). For fixed
+k=u/l the right side is at most (sqrt(k)-1)/(sqrt(k)+1), by
+kl+1/l>=2sqrt(k). The assertion is immediate when the ratio is
+constant. Thus the two rows share a subprobability with mass at least
+p=2/(1+exp(2b)). Integrating
+|f(x)-f(x')|^2<=2|f(x)-f(y)|^2+2|f(x')-f(y)|^2
+against their common submeasure and then over two independent
+pi-completions given Z_e gives (4), since the one-step mean squared
+increment is 2<f,(I-P)f>. At a fine regulator the positive row and
+pi densities ensure choices of versions of f cause no ambiguity.
+
+In a dimensionless energy band [0,aE_*], the right side of (4) is at
+most 2(1+exp(2b))(1-exp(-aE_*))||f||^2. This vanishes for bounded E_*
+when liminf log(1/a)/b>2. This explicit calibration is stronger than
+the positive-gamma assumption in (1). Estimate (4) controls each
+single-link omission, including for cutoff-dependent normalized states.
+Summing it over a physical volume would introduce order a^(-3) links,
+and the conditional projections for different omissions need not commute.

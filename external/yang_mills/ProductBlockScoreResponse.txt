@@ -1,0 +1,271 @@
+LOCALITY IN PRODUCT-BLOCK SCORE RESPONSE
+2026-11-15. The physical continuum Yang--Mills mass gap is UNPROVED.
+The results concern the auxiliary gradient generator of the actual
+bare4D SU2 Wilson law; no physical-time identification is made.
+
+FOLLOW-UP: FourColourDecimationGap.txt constructs a four-layer
+partition on even4D tori with one link of each colour per plaquette.
+Its row degree remains q=6, so the response estimates here apply.
+An exact marginal curvature/Ward argument then supplies a positive
+auxiliary gap up to beta<sqrt(14)/15. This does not assert a contraction
+of the sweeps considered below or permit their uncontrolled iteration.
+
+RESULT AND SCOPE
+Let B be a set of links with at most one link in each plaquette.
+Take beta>=0 in the general bounds and beta>=1 for the stated
+low-state applications, as in the preceding inverse-staple theorem.
+Conditional on its exterior, the actual Wilson law on B is a product
+of single-link tilted-Haar laws. Let P_B be this conditional expectation,
+and define its exterior derivative response
+
+ C_(B,f)F=grad_f P_B F-P_B grad_f F
+         =-beta Cov_B(F,grad_f S), f outside B.
+
+Let q_B be the maximum number of B-links sharing a plaquette with one
+exterior link. On lattices with every side at least4, each interior
+link has18 distinct neighboring links. Then, for every smooth F,
+
+ ||C_B F||^2
+ <=18 q_B beta^2 E_mu sum_(e in B)
+       [v(k_e)/b(k_e)]|grad_e F|^2,                   (1)
+
+where k_e=beta|W_e|, v(k)=I2(k)/(k I1(k)), v(0)=1/4, and
+
+ b(k)=min(max(3,k+1/2),max(3,2k-13/4)).
+
+This has no factor |B|. The observable need not be affine or gauge
+invariant. The response on the left is the full exterior vector,
+including all boundary links and colors.
+
+For a partition into such sets B_j, write q=max_j q_(B_j). With
+D(F)=E|dF|^2 and A=-Delta+beta grad S dot grad, a consequence valid
+for ALL smooth F is
+
+ sum_j ||C_(B_j)F||^2
+ <=(25/6)q||AF||^2
+       +q[(1475/2)beta+925/24]D(F).                  (2)
+
+If Q1(dF)<=2D(F), in particular AF=lambda F with 0<lambda<=2, this
+improves to the low-state statement
+
+ sum_j ||C_(B_j)F||^2
+ <=min((3/2)q beta^2,(75/4)q B0_beta)D(F),
+ B0_beta=(118/3)beta+5/2.                            (3)
+
+The direct bound is quadratic in beta; the new low-state bound is
+linear for large beta. Neither coefficient is a contraction constant.
+The gradient weight and the assumptions in (3) are essential.
+
+1. SINGLE-LINK COVARIANCE IN ITS LARGEST DIRECTION
+For q in S3 with density proportional to exp(k q.h), write
+m(k)=I2(k)/I1(k), E q=m h. Rotational symmetry and elementary
+integration by parts give
+
+ Cov(q)=v(k)(I-h h^T)+m'(k)h h^T,
+ v(k)=m(k)/k, m'=1-3m/k-m^2.
+
+The lower comparison m>=r=k/(2+sqrt(k^2+4)), established in the
+full-mixed-pointwise audit, satisfies r^2+4r/k=1. Consequently
+
+ m'-v=1-4m/k-m^2<=0.
+
+The largest covariance eigenvalue is therefore exactly v. The Bessel
+recurrence I1-I3=4I2/k gives v<=1/4, while m<=1 gives v<=1/k.
+The k=0 limit is Cov(q)=I/4. A primary reference for the recurrence
+is NIST DLMF section10.29, https://dlmf.nist.gov/10.29 . The covariance
+comparison itself is derived here; no mass-gap input is imported.
+
+For every scalar G on this fiber, Cauchy--Schwarz in the direction
+of Cov(G,q) gives
+
+ |Cov(G,q)|^2<=v(k) Var(G)
+             <=[v(k)/b(k)] E|dG|^2.                 (4)
+
+The second inequality uses the proved scalar sector bound in
+ConditionalSectorGap.txt. It implies the convenient uniform estimate
+
+ b(k)>=3, b(k)>=(24/25)k,
+ v(k)/b(k)<=min(1/12,25/(24k^2)).                    (5)
+
+For the linear bound, split at k=25/8 and15/4. Below25/8, 3 suffices.
+Between these values b=2k-13/4 and b/k increases from24/25.
+Above15/4, b=k+1/2>=k. This is a bound on the proved b, not an
+assertion that the optimal conditional gap equals b.
+
+2. KEEP THE SPARSE MATRIX OF BOUNDARY SCORES
+For an exterior link f, the B-dependent part of its vector score is
+
+ grad_f S = constant + sum_(e in B, e adjacent f) M_fe q_e.
+
+Because no plaquette contains two B-links, each summand comes from
+one plaquette. The real3-by-4 matrix M_fe has orthonormal rows, so
+M_fe M_fe^T=I3 and ||M_fe||=1. To see this, the affected unit staple
+is an isometric quaternion function of U_f, and differentiating it
+in the three orthonormal tangent directions gives an orthonormal
+three-frame in R4. The action score is its negative transpose
+applied to q_e. Every surrounding plaquette is retained.
+
+For fixed exterior put G_e=P_(B without e)F. Product independence
+gives Cov_B(F,q_e)=Cov_e(G_e,q_e), while
+
+ E_e|grad_e G_e|^2<=P_B|grad_e F|^2.
+
+The derivative commutes with this partial average because the other
+conditional factors do not depend on U_e. Applying (4) gives
+
+ |u_e|^2<=[v(k_e)/b(k_e)]P_B|grad_e F|^2,
+ u_e=Cov_B(F,q_e).
+
+The exact response is C_(B,f)F=-beta sum_e M_fe u_e. There are at
+most q_B terms in a row, and each e occurs in18 rows. Thus
+
+ sum_f |C_(B,f)F|^2
+ <=q_B beta^2 sum_e sum_(f adjacent e)|M_fe u_e|^2
+ <=18q_B beta^2 sum_e[v(k_e)/b(k_e)]P_B|grad_e F|^2.
+
+Integration over the actual exterior proves (1). Repeated target
+links do not introduce |B|: the argument keeps the separate u_e
+vectors until the incidence bound is applied.
+
+3. WHY THE EARLIER TRACE-RESOLVENT BOUND CAN LOSE BLOCK LENGTH
+For these product fibers the score Poisson equations separate. If
+R_e is the4-by-4 matrix with entries
+<q_e^a-Eq_e^a,A_e^-1(q_e^b-Eq_e^b)>, the sum of the score resolvent
+traces is exactly sum_(e,f)tr(M_fe R_e M_fe^T). It can grow like |B|.
+Multiplying that scalar trace by the ENTIRE block Dirichlet energy
+then loses the correlation between the source link and its derivative.
+
+The loss can be exact. On a product of L Haar S3 fibers, take
+F=L^-1/2 sum_e q_e^0 and score components g_e=q_e^0. Then
+
+ Dir(F)=3/4, sum_e|Cov(F,g_e)|^2=1/16,
+ sum_e<g_e,A_e^-1 g_e>=L/12.
+
+The scalar trace bound is L/16, whereas the per-link estimate (4)
+is exactly1/16. This is a product-fiber comparison of two estimates,
+not a low Wilson eigenfunction or a global gap counterexample.
+
+Equation (1) resolves this length loss for independent blocks only.
+It does not assert a product structure or a controlled resolvent
+for a block containing two links of the same plaquette. Such genuinely
+interacting collective blocks remain outside this theorem.
+
+4. APPLY THE INVERSE-STAPLE FORM BOUND WITH THE CORRECT WEIGHT
+The proof of section7 of LowStateStapleSmallBall.txt, before imposing
+a low-Rayleigh assumption and with target e in component e, gives
+for EVERY one-form omega
+
+ E sum_e w_e^-2 |omega_e|^2
+ <=(2/9)Q1(omega)+[(118/3)beta+37/18]||omega||^2.     (6)
+
+Indeed average its conditional Hardy estimate over18 neighbors and
+use M(omega)<=Q1(omega)+(15beta-2)||omega||^2. The constants follow
+from (4/18)*15beta+36beta=(118/3)beta and5/2-4/9=37/18.
+Singular sets have zero weighted mass as established by that form
+inequality; no pointwise inverse at W_e=0 is assumed finite.
+
+Sum (1) over a partition, use (5), and retain the disjoint interior
+link sets. This gives both
+
+ sum_j||C_(B_j)F||^2 <=(3/2)q beta^2 D(F),
+ sum_j||C_(B_j)F||^2 <=(75/4)q E sum_e w_e^-2|grad_e F|^2.
+
+For omega=dF, Q1(dF)=||AF||^2, so (6) proves (2). If Q1(dF)<=2D(F),
+the same expression gives (3). Small scalar Rayleigh quotient alone
+is not the latter assumption. No unweighted Gibbs average is
+substituted for the gradient-weighted quantity.
+
+For a single independent block B the same low-state bound applies
+to ||C_BF||^2 by enlarging the nonnegative inverse-staple sum to all
+links. Its right side uses D(F), not necessarily D_B(F).
+
+5. ACTUAL BLOCK GEOMETRIES WITH NO VOLUME FACTOR
+A nonwrapping straight line of L>=2 links has q_B=2, independently
+of its length. A singleton has q_B=1. Parallel links along the same
+line never belong to the same plaquette, and an exterior transverse
+link touches at most two successive links of the line.
+
+On a rectangular lattice with all sides EVEN and at least4, partition
+the links into eight sets B_(mu,p): direction mu is fixed and
+sum_(nu!=mu)x_nu has parity p. A plaquette has at most one link from
+each set. An exterior parallel link has six neighboring selected
+parallel links; an exterior transverse link has two. Thus q=6 and
+the eight sets cover every link exactly once. Equations (2)-(3) become
+
+ sum_(j=1)^8||C_j F||^2
+ <=25||AF||^2+(4425beta+925/4)D(F),                  (7)
+
+ sum_(j=1)^8||C_j F||^2
+ <=min(9beta^2,4425beta+1125/4)D(F)                 (8)
+
+under the low-gradient-state hypothesis for (8). The constants do
+not depend on the number of links in any layer or the lattice volume.
+Odd periodic sides require another independent-set partition; the
+eight-layer parity assertion is not made for those lattices.
+
+6. EXACT LOW STATES REMAIN LOW IN SCALAR ENERGY AFTER ONE BLOCK UPDATE
+Let AF=lambda F, 0<lambda<=2, ||F||=1, and write f=P_B F. The exact
+block identity from LowStateTransportAndSinglets.txt says
+
+ lambda||f||^2=D(f)-Re<df,C_BF>.
+
+Set K_B=min((3/2)q_B beta^2,(75/4)q_B B0_beta). Equation (3), for
+one block with its right side enlarged to D(F), gives ||C_BF||^2<=K_B lambda.
+The inequality 2ab<=a^2+b^2 therefore implies
+
+ D(P_BF)<=2lambda||P_BF||^2+||C_BF||^2<=(2+K_B)lambda.
+
+Meanwhile the conditional product gap>=3 gives
+||P_BF||^2=1-||(I-P_B)F||^2>=1-lambda/3>0. Thus
+
+ Rayleigh(P_BF)<=(2+K_B)lambda/(1-lambda/3).          (9)
+
+The mean remains zero. If F is gauge invariant, so is P_BF, since
+gauge transformations preserve the conditional integration fibers
+and their normalized Wilson law. This is a bound for one update,
+independent of its length or number of interior links. Its factor
+grows with beta, and it controls the SCALAR Rayleigh quotient only;
+it does not show that P_BF obeys the original low-gradient hypothesis.
+
+7. WHAT THIS DOES AND DOES NOT SAY ABOUT COLLECTIVE CONTRACTION
+Let Pi=P_8...P_1 be one full eight-layer conditional sweep. The
+conditional product gap>=3 gives
+
+ sum_j||(I-P_j)F||^2 <=D(F)/3.
+
+Telescoping Pi-I=sum_j P_8...P_(j+1)(P_j-I), using contraction of
+each P_j, and Cauchy--Schwarz yield
+
+ ||Pi F-F||<=sqrt(8D(F)/3).                         (10)
+
+If an independent estimate proved ||Pi F||<=r_beta||F|| for every
+centered invariant F, with r_beta<1 UNIFORM IN VOLUME, (10) would
+give the auxiliary gap alpha>=3(1-r_beta)^2/8. No such r_beta has
+been proved here. Finite-volume convergence alone is insufficient,
+and the continuum comparison would still require its proper scaling.
+
+In particular for a normalized exact low eigenfunction, (10) implies
+||Pi F||>=1-sqrt(8lambda/3). The response estimate (8) controls how
+conditional means differentiate, but does not contradict this near-
+invariance: its coefficient grows with beta, and the response-gradient
+cross term has no proved favorable sign. Projecting F also does not
+automatically preserve Q1(dF)<=2D(F), so (8) cannot be iterated under
+that hypothesis without another argument. The all-state bound (7)
+retains the required generator norm instead.
+
+The remaining problem is an actual collective contraction or an
+integrated estimate that controls the response cross term. Neither
+local inverse gaps nor the absence of a block-length loss supplies it.
+
+VERIFICATION
+probe_yang_mills_product_block_response.py checks36 conditional
+covariance/Dirichlet inequalities and their covariance matrices;
+22 actual block/layer incidence cases on N4,N6; and boundary response
+for a product of two actual plaquette traces in three full Wilson
+exteriors. Every exterior link/color response is compared with a
+finite difference of the normalized conditional expectation after
+subtracting the direct observable derivative. Score matrices are
+checked to be isometries. Exact Haar examples verify the trace loss.
+Diagnostic: tmp/ym-product-block-response-diagnostic.json.
+These tests support the derivation, not a global or continuum proof.
+No Lean verification or physical spectral computation is claimed.

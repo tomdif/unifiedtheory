@@ -1,0 +1,188 @@
+Positive physical heat on the vanishing lattice-energy band
+18 November 2026
+
+1. Keeping the actual denominator on the original Wilson lattice
+
+Let T be the positive spatial Wilson transfer divided by its Perron
+eigenvalue, H=-log(T)/a. Work on the matched spatial torus N=P/a
+with b=beta of order log N. In the stationary path take the spatial
+adjoint plaquette Q=(b/8)(3-Tr_ad U_p), centered in its true Perron
+law, and f=Qh, where h is the normalized Perron vector. Put
+C(d)=<f,T^d f>. Use the aligned regulator family of the local
+pressure and Ward estimates. For the periodic N^4 version center
+instead in that periodic ensemble and put
+C(d)=Tr[Q T^d Q T^(N-d)]/Tr T^N. In each version write c=C/C(0).
+Rounding a fixed physical time to whole ticks is understood.
+
+Let J=floor(b^(1/10000)) and choose any fixed gamma>8 log 2.
+For large b, throughout d>=2J (and d<=N/2 on the circle),
+
+      c(d) >= c(2J) exp[-gamma(d-2J)/J],
+      c(2J) ~ 4/(pi^4 (2J)^8).                                     (1)
+
+The stationary two-point input is (6) in LocalMagneticWilson-
+AlgebraInEverySlowState.txt, applied to the vacuum, which is
+allowed irrespective of the larger band used below. On the circle
+use GrowingDistanceNeutralPlaquetteEstimate.txt (1); the difference
+between the two local price conventions b(1-Re U) and
+(b/8)(3-Tr_ad U) is (b/2)(1-Re U)^2 and has L^2 norm O(1/b)
+by the strict-cell moments. The sign and coefficient follow from
+3-Tr_ad U=4(1-(Re U)^2). In both cases C(0)->3/8 and
+C(j)=(3/2)k(j)^2+O(epsilon_b) at j=J,2J, where
+k(j)~1/(pi^2 j^4) and J^8 epsilon_b->0. Hence
+C(2J)/C(J)->2^(-8). Each c(d) is a positive exponential
+moment: in the stationary case of -aE, on the circle of the
+signed transition -a(E_j-E_i). Its log is convex. All rightward
+secants from 2J dominate the preceding J-tick slope. This
+proves (1), as well as
+
+          C(d+k)/C(d) >= exp(-gamma k/J)    (d>=2J,k>=0)           (2)
+
+within the domain of the trace. In particular the negative log of
+the genuine normalized physical reference C(floor(t/a))/C(0) is
+o(1/a) at every fixed t>0 in its allowed range. The conclusion
+uses the measured ratio at two growing microscopic times. A small
+upper bound for C at those times would not suffice.
+
+In the stationary case, let u_d=T^(d/2)f/sqrt(C(d)). For every
+fixed Lambda>gamma its normalized spectral weight satisfies
+
+   ||1_{aH>Lambda/J} u_d||^2
+        <= c(2J)^(-1) exp[-(Lambda-gamma)d/J].                    (3)
+
+Indeed the unnormalized numerator is <=exp(-Lambda d/J)C(0).
+At fixed t=ad>0 this error is exponentially small in 1/(aJ),
+even if C(d) itself vanishes. For the normalized periodic pair
+distribution with weights lambda_i^(N-d) lambda_j^d |Q_ij|^2,
+let l=min(d,N-d)>=2J. Then
+
+   Pr_d(|a(E_j-E_i)|>Lambda/J)
+         <= 2 c(2J)^(-1) exp[-(Lambda-gamma)l/J].                 (4)
+
+On the positive tail pull out exp(-Lambda d/J) and compare to
+C(0); on the negative tail use exp(-Lambda(N-d)/J) and C(N)=C(0).
+The denominator is C(d)=C(l). This treats both sides of the
+actual circle without any absolute-energy cutoff for the remote
+row. It gives a difference window only. The bounds (3)-(4) locate
+the energy in lattice units; Lambda/(aJ) still diverges.
+
+2. Two positive boundary weights remove the old power restriction
+
+The fixed-patch Wilson Ward limit continues to hold for ANY
+normalized stationary cut vector psi_b whose one-step loss
+e_b=1-<psi_b,T psi_b> tends to zero. For bounded local path
+insertions it is its true endpoint quadratic form that enters:
+for an insertion within k fixed ticks replace g(X_0)^* g(X_k)
+as below, where g=psi_b/h. In particular every band with
+a E_*(a)->0 is covered for bounded tests. There is no fixed
+inverse power of b required of the convergence to zero.
+
+Choose R=floor(min(b^(1/16),e_b^(-1/4))) and D=ceil(CR) with
+fixed C large enough to cover the compact Ward stencils; omit
+the second minimum at e_b=0. In the stationary Wilson path
+use the probability law
+
+      dnu=|g(X_(-D))| |g(X_D)| dP_stat / z_g .
+
+Both endpoints are outside all varied links. Positivity gives
+1>=z_g>=<g,T_markov^(2D)g>_pi>=1-2D e_b. For the last inequality
+use 1-x^(2D)<=2D(1-x) on [0,1]. This holds for arbitrary complex g,
+even for approximate slow states without a hard spectral cutoff.
+Against any bounded local mark F within these endpoints the change
+from g(X_i)^* g(X_j) in the original path to the two positive
+weights costs O(||F||_infty sqrt(D e_b)). Indeed increments of g
+have L^2 norms <=sqrt(2|i-j|e_b); insert |g(X_i)|^2 in the
+comparison and use the modulus contraction and Cauchy-Schwarz.
+Normalization by z_g costs O(D e_b).
+
+For the positive cell mark exp(t T_c) with
+T_c=(b/4) sum of the 24 face prices, the two endpoint weights
+give DIRECTLY
+
+   log E_nu exp(t T_c) <= -log z_g+p_N((1-t)b)-p_N(b)
+        <= O(D e_b+delta_b) -(9/2)log(1-t),                      (5)
+
+uniformly at 0<t<=t_0<1, delta_b=b^(-1/60)log b+b/N.
+Outside the one marked transfer in the expectation all normalized
+transfers are contractions and the two |g| endpoints have unit
+norm. Thus the repeated-cell operator estimate of LocalMagnetic-
+WilsonAlgebraInEverySlowState.txt, (2)-(3), applies. In particular
+all fixed local curvature moments are bounded in nu. Jensen in (5)
+with t=sqrt(D e_b+delta_b) gives E_nu T_c<=9/2+o(1), uniformly
+in the cell used. This way of moving the boundary data incurs no
+b^k sqrt(D e_b) penalty on the unbounded insertion. Using a sole
+remote squared weight would have required its own tail estimate.
+
+For completeness, integrate each compact edge derivative in the
+Wilson path with both boundary weights fixed. The frame errors
+and finite moments used in (3)-(5) of the same local magnetic
+note are valid under nu by (5). Approximate each coordinate u
+of curvature by the compact exact two-form h_u=d eta_u of radius R:
+the sum of absolute coefficients of eta_u is O(R) and its projection
+error squared is O(R^(-2)). The Ward tests against B_u and B(h_u)
+give E_nu|B_u-B(h_u)|^2=E_nu B_u^2-1/2+
+O(R^(-2)+R^4/sqrt(b)). The sum of E_nu B_u^2 over one cube's
+three colors and 24 faces is <=8 E_nu T_c. The sharp bound just
+proved then makes every such squared replacement error o(1).
+Fixed-order moment recursion, using the uniformly bounded higher
+moments for tails, identifies the same three-color Gaussian with
+exact-form covariance as in the original local Ward limit.
+
+This also controls cutoff-dependent bounded functions of a fixed
+spatial graph, in total variation. In tree coordinates each
+fundamental loop has a private chord whose conditional law is
+a rotated SU(2) tilt of strength <=6b. Conditioning on the
+remaining links leaves both remote endpoint weights untouched.
+Integration by parts on the unit sphere gives Fisher information
+<=18b for each such conditional. On a positive chart in sqrt(b)
+coordinates this gives a uniform local L^1 derivative bound for
+the graph density, by conditioning and integrating over the
+other variables. The complement of the chart has vanishing
+probability by the fixed filling moments. Mollification then
+upgrades weak convergence to total variation as in
+TotalVariationMixingOfNeutralWilsonPatches.txt, section 2. For
+a purely spatial mark the bounded endpoint comparison transfers
+this to the original |psi_b|^2 law. For a bounded temporal
+mark use its endpoint quadratic form. This argument for arbitrary
+near-stationary vectors makes no claim about their unbounded
+equal-time magnetic moments.
+
+3. Application after normalization at the physical clock
+
+At d=floor(t/a), t>0 fixed, the true u_d in (3) has one-step
+loss 1-C(d+1)/C(d)<=1-exp(-gamma/J). Therefore section 2 applies
+to the already normalized state. In particular all bounded
+observations on any fixed magnetic graph have the same limiting
+law as in the vacuum, uniformly over the bounded tests of norm
+at most one. This remains true even if the original heat norm
+decreases faster than any power of a.
+
+The relative electric spin estimate extends as well, including
+the probability of the rare trivial representation. Let Q_l be
+the midpoint spin projection and p_b(l) the independent reference
+probability from ElectricSpinMeasurementsAndPuncturedWilson-
+Plaquettes.txt. For every fixed finite K, uniformly over
+l<=K sqrt(b),
+
+  <u_d,Q_l u_d>/p_b(l) = 2^(3/2)exp[-(l+1)^2/(2b)]+o(1).         (6)
+
+Indeed the one-tick transfer insertion for that projection is
+T^(1/2)Q_l T^(1/2). Its path mark divided by p_b(l) is
+exp(b E_p) chi_l(U_p)/(l+1). At cutoff exp(b E_p)>L its tail
+has normalized operator norm <=C_delta L^(-delta), uniformly
+in l, for any fixed 0<delta<4/7 by the repeated-time cap bound
+in the cited note. Treat the bounded truncation by section 2.
+The limiting Gaussian tilt then gives the coefficient in (6).
+To remove the two half-ticks at the endpoints, apply this proof
+to u_(d-1) and multiply by C(d-1)/C(d)=1+O(1/J), from (2).
+No absolute error at equal time has been divided by C(d) or
+by the probability of the rare spin. These conclusions hold
+also for coherent inputs in lattice bands shrinking arbitrarily
+slowly, by the same comparison on T^(-1/2)P.
+
+The measured local vacuum profiles therefore persist even at the
+physical normalization that could have amplified a small overlap.
+To infer an infrared gap one still needs a common q<1 for a
+later PHYSICAL step on a dense physical core, or an equivalent
+bound on its small positive physical spectrum. Neither (1) nor
+the vacuum-like profiles of the normalized state supply it.

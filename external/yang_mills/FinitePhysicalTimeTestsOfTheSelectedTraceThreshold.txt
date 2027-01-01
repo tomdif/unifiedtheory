@@ -1,0 +1,82 @@
+What finite physical-time observations fix about the selected stress trace
+
+Assume the selected phase, positive mass representation and separated
+trace ultraviolet law used in PhysicalTraceDispersionAndThreshold.txt.
+Write nu(dE) for the pushforward of rho(ds)/(2 sqrt(s)) under E=sqrt(s)
+for the centered trace, with its vacuum removed. The spatial integral
+of its two-point function at t>0 is J(t)=int exp(-tE)nu(dE). The trace
+has no massless atom and int_(0,1) E^-3 nu(dE)<infinity, using the
+conserved-tensor two-point estimate int_(0,1) rho(ds)/s^2<infinity.
+The ultraviolet law implies unbounded support of nu: a compactly
+supported rho of this type would have finite total mass, and the free
+shell kernel is bounded by 1/(4 pi^2 r^2).
+
+1. Exact physical data, identical high-mass tail
+
+Fix any finite list of positive physical times t_i, with a finite
+number of time derivatives at each. There exist two positive mass
+laws giving precisely these actual values J^(k)(t_i). They can be
+made identical to the given trace law above a finite mass. They can
+also preserve exactly any specified finite set of damped inverse
+moments int E^(-j)exp(-sE)nu(dE), positive s and 0<=j<=3.
+One of the laws has a strictly positive mass threshold m. The other
+has nonzero weight in every interval (0,e) and power-law heat.
+
+Here is an explicit construction, applicable even to a singular or
+pure point input measure. Use the distinct real test functions
+F_i(E)=E^k exp(-t_i E) for all requested data, including the negative
+powers above. Delete duplicates. A nonzero linear combination has
+constant nonzero sign at sufficiently large E. Group it by increasing
+time and take the highest nonvanishing power at the first time.
+The evaluation vectors at support points above any fixed E_0>0 thus
+span the entire finite data space. Choose finitely many of these points
+with spanning vectors and a bounded closed interval K above E_0 which
+contains them in its interior. The Gram matrix
+
+                         A_ij = int_K F_i F_j dnu
+
+is positive definite by continuity and the definition of support.
+For any signed change below E_0 producing data changes v_i, compensate
+on K by multiplying nu there by 1 - F(E)^T A^(-1) v. This corrects
+every data value exactly. The factor stays between 1/2 and 3/2 when
+v is sufficiently small since F is bounded on K.
+
+Remove the input measure on (0,m) for some 0<m<E_0. In the first law
+add m^4 times an atom at m, and in the second add E^4 dE on (0,m).
+Apply the compensation separately to each. For all the chosen tests
+the change tends to zero as m tends to zero, by the integrable
+E^-3 bound at zero. Consequently one common positive m works. The
+first law has threshold exactly m. For the second, J(t) is asymptotic
+to 24/t^5 at infinity. The part supported on [m,infinity) is bounded
+by exp(-(t-s)m)J(s) for fixed s>0. Their normalized heat ratios at
+the specified times also agree whenever both timestamps were included.
+
+All changes have bounded mass support and finite total variation.
+On multiplying nu by 2E to recover rho, the change to its separated
+Euclidean two-point function is O(r^-2) as r decreases to zero. Both
+theories therefore preserve the actual leading trace ultraviolet law,
+including its coefficient. Their high-mass spectral tails are exactly
+the same, not just asymptotic to each other.
+
+2. Conservation and the remaining Wilson information
+
+Each resulting rho defines a positive local generalized free scalar.
+There is also a local conserved symmetric tensor with that trace at
+the two-point level. In four-dimensional Minkowski space take a
+generalized free field S with spectral law rho(ds)/(9s^2) and put
+T_mn=(d_m d_n - eta_mn box)S. The infrared inverse-moment estimate
+makes this law locally finite, and at high mass it is tempered.
+Mixed derivatives commute, so the divergence of T vanishes. Its trace
+is -3 box S, with spectral law exactly rho. This construction tests
+locality, positivity and conservation. Such an improvement tensor by
+itself supplies no translation generator or Wilson source dictionary.
+
+Thus even exact finite observations at genuine physical times with
+a common ultraviolet tail and two-point conservation permit both
+thresholds. For the actual selected source, formula (1) of
+ResolvingTheWilsonTransferThresholdFromHeatMoments.txt at a fixed
+physical stride recovers the threshold as the degrees tend to infinity.
+A uniform lower bound on those tests for a total family of actual
+Wilson sources would control the full vacuum-orthogonal Hamiltonian.
+The two comparison laws do not identify the infrared tail of that
+Hamiltonian. No new formal theorem for the Wilson action is claimed here.

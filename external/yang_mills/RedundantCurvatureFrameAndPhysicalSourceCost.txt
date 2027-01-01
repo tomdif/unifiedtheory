@@ -1,0 +1,256 @@
+Covariant curvature frames, their original Wilson costs, and temporal coherence
+
+18 November 2026. Isotropic SU(2), positive coupling and normalized Haar
+link measures. A link derivative uses the round bi-invariant metric.
+All results below are analytical. They establish neither a continuum
+adjoint propagation estimate nor a physical singlet mass gap.
+
+1. Every exact three-axis frame has infinite full link Dirichlet cost
+
+At a site take two plaquette holonomies based there, with imaginary parts
+v,w. Use the opposite-corner pair and private far edges of section 8 of
+TransverseWilsonFillingWithBothWalls.txt. Conditional on the remaining
+links, each holonomy has a strictly positive smooth density on SU(2),
+independently, and a private edge acts isometrically on its holonomy.
+An orthonormal oriented color triad R determined by the pair and
+transforming as R(Ad_g v,Ad_g w)=Ad_g R(v,w) has infinite one-private-
+link squared Sobolev energy on the original Wilson law. This statement
+also allows dependence on the two real parts of the holonomies.
+
+Fix nonzero v and its unit axis n. Write the second unit quaternion as
+
+ (sqrt(1-r^2) cos phi, sqrt(1-r^2) sin phi n+r(cos theta e1+sin theta e2)).
+
+Here e1,e2 are an oriented perpendicular basis. Haar is proportional to
+r dr dtheta dphi, and the theta tangent has length r. Equivariance under
+rotations fixing n forces R(theta)=Rot_n(theta) R(0) on each circle, up
+to a.e. representatives. For measurable equivariance use Haar averaging
+on the circle to obtain the same identity almost everywhere. The squared
+Frobenius speed in theta is 2. The derivative cost therefore dominates a
+positive constant times int_0^epsilon dr/r, even after insertion of the
+strictly positive finite-regulator conditional density. For a separately
+determined covariant vector V, the same argument gives infinite total
+component energy of the singlet triple R^T V if |V perpendicular n|>0 on
+a positive-measure conditioning set and varying this private link keeps
+V and v fixed. This explains why an a.e. measurable coordinate system as
+in SwarmPhysicalSectorOverlap.txt, section 5, cannot by itself pay a
+Dirichlet estimate that differentiates the reference links.
+
+There is also a global obstruction to improving a true unit triad by
+adding finitely many further original links. Let X=SU(2)^m be their full
+link domain. Under a common constant site change g every link is
+conjugated; an exact site frame obeys R(g.x)=Ad_g R(x). At each finite
+regulator a Wilson marginal has a strictly positive density uniformly
+bounded below on this compact domain, so finite expected full link
+energy would give R in W^(1,2)(X,SO(3)). Since X is simply connected,
+the Sobolev covering-lift theorem gives u in W^(1,2)(X,SU(2)) with
+Ad_u=R. See Bethuel--Chiron, Theorem 1, and the compact-domain treatment
+in J. Van Schaftingen, Sobolev mappings into manifolds, Theorem 6.1,
+https://perso.uclouvain.be/jean.vanschaftingen/oxford/Oxford-Sobolev-Mappings-20190307.pdf .
+For each fixed g the function u(g.x)^(-1) g u(x) takes values in {1,-1}.
+It is Sobolev and hence constant a.e. on connected X (its weak derivative
+vanishes). Call that constant epsilon(g). Composition implies epsilon is
+a homomorphism, using only finitely many null sets for each group product.
+Every element of SU(2) is a square, so epsilon is identically one. But
+-1 fixes all links and gives epsilon(-1)=-1, a contradiction. This is
+an obstruction to the sum of original link Sobolev costs, not to a
+finite-regulator bounded transfer or to individual invariant observables.
+
+2. Exact norm-preserving singlet coordinates from a redundant frame
+
+Use K>=2 pairs of spatial plaquettes in a fixed finite stencil, all
+transported back to one site by paths avoiding their private edges.
+For example translate opposite-corner yz pairs along a common y line
+with fixed spacings of at least four ticks, connect their bases along
+that line, and use the far y edge above and below each base. No face
+contains two private edges; no other chosen loop or connector path
+uses a given private edge. The same stencil fits in a sufficiently
+fine retained fringe, with room for its entire nearest-neighbor star.
+
+For each pair define x=sqrt(beta) Im(P), y=sqrt(beta) Im(Q),
+
+   z=(x cross y)/sqrt(|x|^2+|y|^2),    V_j=[x,y,z],
+   W=[V_1 ... V_K],                  A=W^T (W W^T)^(-1/2).          (1)
+
+Set z=0 when both inputs vanish. This z is globally Lipschitz: its
+derivative away from zero is bounded by a numerical constant, by the
+product rule and |x cross y|<=(|x|^2+|y|^2)/2, and it is continuous
+at zero. The smallest singular value of each V_j is |z|. Indeed its
+out-of-plane singular value is |z| and the smaller in-plane squared
+singular value is >=|x cross y|^2/(|x|^2+|y|^2). The equality holds
+also at rank-deficient inputs.
+
+Conditional on all but the private links the transported plaquette
+quaternions are independent von Mises--Fisher laws of concentration
+<=6 beta. Their uniform transverse small-ball estimate is proved in
+TransverseWilsonFillingWithBothWalls.txt, section 8. Since
+
+ |z| >= min(|x perpendicular y|,|y perpendicular x|)/sqrt(2),
+
+this estimate in both conditional directions gives P(|z|<u)<=C u^2
+for 0<u<=1, beta>=1, increasing C where necessary. It is uniform in
+the exterior. Writing sigma for the smallest of the three singular
+values of W gives sigma>=max_j sigma_min(V_j), and hence
+
+               P(sigma<u | exterior) <= C_K u^(2K).                 (2)
+
+Thus A in (1) is defined a.e., A^T A=I_3, and under a root color change
+it transforms as A -> A Ad_g^(-1). For every covariant vector V at that
+site, AV consists of 3K gauge singlets and |AV|=|V| pointwise. In
+particular this mean-square equality does not require independence of V.
+The redundant isometry takes values in a Stiefel manifold with extra
+rows; it supplies no equivariant SO(3) triad.
+
+The full gradient on the fixed original stencil obeys ||grad W||<=C_K
+sqrt(beta), including derivatives of the connecting paths. The derivative
+of the rectangular polar isometry is bounded in Frobenius norm by
+2||dW||/sigma. To verify, write X=W^T=A D. Its off-range derivative
+obeys (I-AA^T)dA=(I-AA^T)dX D^(-1), and Omega=A^T dA solves
+D Omega+Omega D=A^T dX-(A^T dX)^T. Diagonalization of D proves the bound.
+For a weak derivative across the exceptional null set append epsilon I_3
+to the columns of W. The first 3K rows of its polar isometry converge
+boundedly to A, and its smallest singular value is >=sigma. Equation
+(2) and weak compactness give, on the original path law,
+
+   E ||grad A||^p <= C_(K,p) beta^(p/2),          1<p<2K.           (3)
+
+For almost sure derivative or tail statements use the ordinary smooth
+polar formula off rank loss, and the Lipschitz derivative of each z.
+In particular P(||grad A||>t sqrt(beta))<=C_K t^(-2K), t>=1. Taking
+an extra pair really does change the integrability at squared order.
+
+The exact frame cost can also be inserted at a cut of the original
+calibrated positive-half source kernel A_F. In the four-quarter
+notation of QuarterSourceWeightedBoundaryExcision.txt set b=k/(4r)>0
+for the chosen boundary and Z=Tr(T^(4r)). The gradient norm is a gauge-
+invariant cut multiplier. Its tail plus the source indicator inequality
+give
+
+ ||1_{||grad A||>t sqrt(beta)} A_F||_HS^2/Z <= C_K^(2b) D_F^2 t^(-4Kb).
+
+Integrate 2t dt by layer cake, using the ordinary source norm for t<1.
+For 4Kb>2, || ||grad A|| A_F||_HS/sqrt(Z)<=C_(K,b) sqrt(beta) D_F.
+The right-boundary version uses b=(r-k)/(4r). One may choose K large
+enough to handle both cuts at every fixed physical period before the
+mesh limit. Uniform constants as these source-buffer fractions shrink
+have not been obtained.
+
+3. Local color frames can change at every fine tick on original histories
+
+There is a direct Wilson obstruction to paying a positive error for
+transporting each microscopic frame over a macroscopic time. Fix K and
+pack M separated copies of its stencil on the same spatial cut, leaving
+padding so that all chosen private-edge stars have bounded overlap and
+no Wilson face joins two private edges on one cut. Denote the ranges
+of A at a given stencil at adjacent ticks by L_0,L_1 in R^(3K). There
+are constants c,c',delta>0, independent of mesh and volume on the
+original weak-coupling torus, such that except with probability C exp(-cM)
+at least c'M of the stencils obey
+
+        dist(u,L_1)>=delta for EVERY u in L_0 with |u|=1.            (4)
+
+This statement uses no continuum curvature limit. Here is a proof.
+With failure probability exponentially small in M, at least 7M/8 lower
+stencils have sigma_min(V_1)>=u_0 for a sufficiently small fixed u_0:
+condition on links other than the lower private variables and apply
+the one-pair upper small-ball probability and independence across
+stencils. Also, at all but M/8 lower stencils each ||V_j||<=C_K, except
+with exponentially small probability. For this, use |x|^2<=2 beta a(P)
+and the strict-cell estimate E exp(c beta sum_p a(P_p))<=exp(C_K M)
+on the full finite set of their original plaquettes. It follows by
+coloring faces by orientation and fixed-cell coordinate residues, then
+applying the original Wilson reflection and two-temperature partition
+bound, as in TransverseWilsonFillingWithBothWalls.txt, section 8.
+
+Now designate only the UPPER private edges as unknown and condition
+on all the other links, including the lower frames. For each such
+upper edge use its marked plaquette q, transported to its common base,
+as the Haar coordinate instead of the edge itself. The six incident
+Wilson weights then have real parts Re(q H_j), with H_1=I for the
+marked face. Reversal and cyclicity of the SU(2) trace permit this
+form for both orientations. Each H_j depends only on the fixed rest.
+The chord triangle gives a(H_j)<=2[a(q)+a(q H_j)] on every original
+configuration. After summation all face prices have bounded multiplicity.
+Call an upper stencil good when all these mismatches are <=C_0/beta.
+The same fixed-cell exponential bound shows, by taking C_0 large,
+that at most M/8 stencils are bad except with probability C exp(-cM).
+This event and both lower-cut tests are measurable before drawing the
+upper private edges. Thus at least M/2 stencils pass all three tests
+outside an exponentially small original event.
+
+At a good stencil, each conditional q has density proportional to
+exp(beta <q,xi>) on S^3, where xi is a sum of six unit quaternions
+each O(1/sqrt(beta)) from 1. Its mode is that close to 1 and its
+concentration is between 5 beta and 6 beta on the sufficiently fine
+tail. For any fixed bounded target x_* in R^3 and fixed small radius,
+sqrt(beta) Im(q) lies in the target ball with probability bounded
+below independently of the fixed good exterior. Indeed on its sheet
+near +1 the ball has Haar volume >=c beta^(-3/2), and throughout a
+smaller ball the density is >=c' beta^(3/2), by the vMF normalizer
+z(kappa) comparable to exp(kappa)(1+kappa)^(-3/2). All upper private
+draws are independent given these exteriors.
+
+At a passing lower stencil the first two triples X,Y of coordinates
+of each lower range vector satisfy Y=D X, D=V_2^T(V_1^T)^(-1).
+Here ||D|| is uniformly bounded and |X|>=c for every unit lower
+vector, since all V_j are bounded while V_1 is uniformly invertible.
+Among lambda=1,2,3,4 there is one with sigma_min(D-lambda I)>=c_0>0.
+Indeed the monic cubic det(lambda I-D) cannot vanish on all four;
+compactness gives a uniform lower bound for the maximum on this
+compact family of D. At the upper stencil prescribe x_1=e1,y_1=e2,
+x_2=lambda e1,y_2=lambda e2. Set any remaining targets to fixed bounded
+values. Under (1) this makes the second block lambda times the first;
+the first is uniformly invertible. In sufficiently small target
+balls every unit vector of the upper range has |Y-lambda X|<=epsilon,
+whereas every unit lower vector has |Y-lambda X|>=c_0 c. Equivalently,
+the distance of every unit lower vector to the upper space is bounded
+below uniformly: apply the bounded linear test Y-lambda X to the
+lower vector and to its orthogonal projection into the upper space.
+The latter has norm <=1. These targets have a uniform positive
+conditional probability, independently at the passing stencils.
+Conditional Chernoff yields (4).
+
+Choose a fixed positive transverse physical area, so M is comparable
+to a^(-2), and a fixed time window wholly inside the positive half
+of the original torus. A union bound over O(1/a) neighboring cuts makes
+(4) simultaneous at every tick with superpolynomial accuracy. Let G be
+this whole positive-half event and F_a a fixed calibrated primary word,
+finite combination, or compact separated smear from the covered core.
+Its actual supremum is <=C_F a^(-K_F) by CalibratedCoreScreeningAndOSRecovery.txt,
+equation (7). Reflection Cauchy gives
+
+       ||[F_a 1_(G^c)]||_OS <= ||F_a||_infty P(G^c)^(1/2) -> 0.     (5)
+
+The full limiting source norm therefore survives restriction to histories
+exhibiting (4) at every step. At the successful sites no choice of color
+transport rotation aligns even one unit lower vector with the upper
+range to error tending to zero. Consequently sums of nonnegative,
+site-averaged worst or best unit-frame mismatches along these histories
+are at least of order 1/a over the given interval. This does not bound
+a particular state's matrix elements below at those sites: its local
+amplitude could avoid them, and signed conditional means could cancel.
+Neither the exact singlet isometry nor the full-probability mismatch
+estimate proves temporal decay of the actual remaining physical sources.
+
+4. Repeated projections and the actual transported coordinates
+
+Transport one common root color vector to every stencil of a cut along
+chosen spatial paths. Stack the resulting M isometries A_i Ad(path_i),
+dividing their blocks by sqrt(M), and call the resulting isometry J_t.
+This gives a deliberately delocalized exact representation of the SAME
+vector: every stencil receives squared norm |v|^2/M. On the event (4)
+the full upper range of J_(t+1) is contained in the orthogonal direct
+sum of the local upper ranges. Projecting J_t v onto that direct sum
+loses >=c' delta^2 |v|^2, for every v independently of all the paths.
+Consequently ||J_(t+1)^T J_t||<=sqrt(1-c' delta^2)<1 there. Products
+of these bare overlap matrices over a fixed physical interval shrink
+exponentially in its number of fine ticks on the event carrying the
+original source norm in (5).
+
+The genuine representation of a temporal color transport R_t is instead
+J_(t+1) R_t J_t^T, exactly, for every original history. Its norm is one,
+and products telescope to J_n (R_(n-1)...R_0) J_0^T. Thus the rapid
+decay of the bare change-of-frame products is not a comparison of the
+physical propagators. Any decay of the actual average in these exact
+coordinates must come from its transport and the joint law, including
+the correlations of endpoint insertions with that law.

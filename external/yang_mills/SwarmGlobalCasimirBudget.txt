@@ -1,0 +1,295 @@
+GLOBAL CASIMIR BUDGETS, LOCAL OBSERVABLES, AND THE LIMIT OF PRODUCT CUTOFFS
+2026-11-16. Ninth swarm round, interacting-transfer branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Actual global result
+
+Let T be the normalized actual Wilson transfer on Haar space, 0<=T<=I,
+Th=h, ||h||=1. There are M=3n^3 spatial links. Let D_e be the three-direction
+right Casimir on link e, D_tot=sum_e D_e, and for ell>0 set
+
+                   F_ell=1_[0,M ell](D_tot).
+
+The actual all-input smoothing of the preceding round proves
+
+ ||(I-F_ell)T||^2<=alpha:=81 beta/ell,                       (1)
+ dim ran F_ell <=[C_0(1+ell)^(3/2)]^M,
+ C_0=e_number(1+3sqrt(pi_number)/4).                         (2)
+
+Thus a simultaneous GLOBAL finite-rank approximation is possible with
+no volume factor in its operator error. It uses an extensive TOTAL
+Casimir budget, not a fixed independent cap on every link. Its rank
+has bounded logarithm per unit volume, growing as (3/2)log beta for a
+fixed error. It is not a polynomial-size global state space or a local
+tensor projection.
+
+The join F_ell vee |h><h| preserves the same vacuum, adds at most one
+global dimension, and inherits (1). A sharper global plane rotation
+preserves rank exactly. For alpha<6/7, its complement Q_rot obeys
+
+ ||T Q_rot||^2<=alpha/(1-alpha/6).                           (3)
+
+Consequently ell>=351 beta/2 gives an EXACT-vacuum, exactly finite-rank
+global retained space, a physical two-step fast inverse norm<=2, and
+an induced Schur metric between I and2I. This is actual Wilson input.
+The centered retained Schur gap and spatial structure remain unknown.
+
+2. Derivation and counting with explicit constants
+
+ActualPosteriorMetricLowBand.txt and
+SwarmVacuumAdaptedRepresentation.txt give, for each deterministic
+unit right-Lie direction,
+
+ ||X_(e,c)Tpsi||^2<=27 beta||psi||^2,
+ ||X_(e,c)h||^2<=(9/2)beta.
+
+Summing gives <Tpsi,D_tot Tpsi><=81 beta M||psi||^2 and
+<h,D_tot h><=(27/2)beta M. Spectral Markov inequality proves (1) and
+
+                t^2:=||(I-F_ell)h||^2<=alpha/6.             (4)
+
+The exact cutoff rank is the finite sum
+
+ d_M(M ell)=sum_(l_e>=0, sum_e l_e(l_e+2)<=M ell)
+                                      product_e(l_e+1)^2.
+
+For any s>0, exponential counting bounds it by
+exp(sM ell)[sum_(l>=0)(l+1)^2 exp(-s l(l+2))]^M.
+Put k=l+1. For0<s<=1,
+
+ sum_(k>=1)k^2 exp(-s k^2)
+ <=integral_0^infinity (x+1)^2 exp(-s x^2)dx
+ =sqrt(pi_number)/(4s^(3/2))+1/s+sqrt(pi_number)/(2sqrt(s))
+ <=(1+3sqrt(pi_number)/4)s^(-3/2).
+
+The first inequality holds on each interval[k-1,k] pointwise.
+Taking s=1/(1+ell) combines the exp(sM ell) and exp(sM) factors
+into exp(M), giving (2). No independent-mode or concentration
+assumption about the actual vacuum enters the counting argument.
+
+For a genuine physical band Pi_* with T in[p_*,1], the sharper prior
+low-band estimate is
+
+ <psi,D_tot psi><=beta M(27+54p_*^(-2))||psi||^2,
+ ||(I-F_ell)Pi_*||^2<=beta(27+54p_*^(-2))/ell.               (5)
+
+The actual clock remains p_*=exp(-a E_*). The error in (5) does not
+vanish merely by shrinking the spectral band to the vacuum; exact
+vacuum adaptation is a separate step, performed next.
+
+3. Global adaptation has a better constant than a fiber rotation
+
+Let F=F_ell, Q=I-F, c=||Fh||=sqrt(1-t^2). When t>0 define
+v=Fh/c, w=Qh/t and rotate the plane(v,w) so that v maps to h=cv+tw.
+Let U be this canonical plane rotation and G_rot=UFU^*.
+When t=0 take U=I. It is the same formula as the previous note,
+U=I+J+J^2/(1+c), J=|h><v|-|v><h|.
+
+Every z in ran(I-G_rot) has a unique decomposition
+
+ z=z_0+a(-tv+cw), z_0 in ran Q perpendicular to w.
+ x=z_0+(a/c)w belongs to ran Q,
+ z=(I-|h><h|)x, ||x||<=||z||/c.
+
+Because Th=h, T commutes with |h><h|. Thus
+||Tz||=||(I-|h><h|)Tx||<=sqrt(alpha)||z||/c. Together with(4)
+this proves (3). This improvement uses the GLOBAL Perron eigenvector.
+It cannot be applied to every conditional fiber vacuum separately,
+since h times an arbitrary exterior function is not a T eigenvector.
+
+F, h and this rotation respect gauge and center symmetries. The
+construction does not freeze any constant coordinate. Its dimension
+is exactly dim F. Alternatively the simpler join F vee|h><h| has
+dimension at most dim F+1 and squared fast norm<=alpha, with no
+rotation formula needed. The extensive budget, join and rotation are
+all globally defined; finite spatial support is not asserted.
+
+For either projector G, write rho=||T(I-G)||<1. The exact results of
+SwarmVacuumAdaptedRepresentation.txt give
+
+ (I-G)(I-T^2)(I-G)>=(1-rho^2)(I-G),
+ I<=Z_2<=(1-rho^2)^(-1)I.                                  (6)
+
+The one-step bound is1-rho and the sharp one-step Schur metric has
+the same ceiling. Ell=351 beta/2 makes alpha=6/13, so (3) gives
+rho^2<=1/2. Ell=162 beta suffices for the join, which adds at most1
+dimension. These are ultraviolet fast bounds at clocks a and2a,
+not lower bounds for the retained infrared energy.
+
+The actual low band also has an explicit reconstruction bound. For
+Pi_* with p_*>rho, write psi=T(T^-1 psi) on that band. Then
+
+ ||(I-G)Pi_*||<=rho/p_*,
+ ||Gpsi||^2>=[1-rho^2/p_*^2]||psi||^2.                     (6a)
+
+Thus this GLOBAL truncation is injective on the entire actual low
+band, with its Gram norm controlled. In particular rank Pi_*<=rank G.
+By increasing ell the error can be made arbitrarily small independently
+of M, with the explicit rank entropy cost(2). The bound still permits
+exponentially many retained states in the volume; it does not leave
+only nine coordinates or establish spectral separation near p=1.
+
+4. What can be said about local cap violations without independence
+
+For a fixed per-link cap Lambda>0 let F_e=1_[0,Lambda](D_e),
+Q_e=I-F_e, and N_bad=sum_e Q_e. These projections commute. For every
+input psi and every0<delta<=1,
+
+ <Tpsi,(N_bad/M)Tpsi><=81 beta/Lambda ||psi||^2,
+ ||1_(N_bad>delta M)Tpsi||^2
+                  <=81 beta/(delta Lambda)||psi||^2.        (7)
+
+This controls density of cap violations in actual transferred states.
+It is not a Bernoulli estimate or exponential concentration result.
+Allowing even one violating link without an additional energy budget
+leaves infinite rank, since that link's representation is unbounded.
+The total budget in section1 supplies the finite-rank remedy.
+
+For the strict product F_prod=product_e F_e, the proved union bound is
+
+ ||(I-F_prod)T||^2<=81 beta M/Lambda.                        (8)
+
+No volume-independent improvement of (8) follows merely from the
+individual bounds. The counterexamples below make that limitation
+precise, including when each local projection preserves the vacuum.
+
+5. A near-vacuum band defeats naive composition even with exact vacua
+
+On four states use the normalized vectors
+h=(1,1,1,1)/2, v=(1,1,-1,-1)/2, w=(1,-1,0,0)/sqrt2.
+For0<t<1/2 and epsilon=t^4 define
+
+ T_t=|h><h|+(1-epsilon)|v><v|,
+ q_t=t v+sqrt(1-t^2)w, G_t=I-|q_t><q_t|.
+
+T_t is a strictly positive symmetric PSD Markov matrix. G_t h=h and
+||T_t(I-G_t)||=(1-t^4)t ->0. Take M=ceil(t^-2) independent copies.
+Their G factors COMMUTE and preserve the exact product vacuum.
+Nevertheless, on psi=v^(tensor M),
+
+ T_t^(tensor M)psi=(1-t^4)^M psi,
+ ||(I-G_t^(tensor M))psi||^2=1-(1-t^2)^M ->1-exp(-1),
+ ||(I-G_t^(tensor M))T_t^(tensor M)psi||^2
+       =(1-t^4)^(2M)[1-(1-t^2)^M] ->1-exp(-1).              (9)
+
+The physical transfer eigenvalue tends to1: its defect is asymptotic
+to t^2. Thus even an increasingly low actual band can lose order-one
+norm under the simultaneous product, while every local fast-tail
+norm tends to0. This is an information-only product example, not a
+Yang--Mills configuration. It shows why exact vacuum preservation
+and commutation alone do not justify the desired composition step.
+The missing ingredient concerns the retained low excitations, not
+merely a volume normalization of the vacuum.
+
+6. Original pinned Wilson words already show vacuum accumulation
+
+There is a separate example using original Wilson words. Keep one
+spatial link q free and pin its four spatial staples and all temporal
+gauges to identity. Up to scalar constants its continuous one-link
+transfer is
+
+ K_beta(q,r)=exp(2beta q_0) exp(beta q.r) exp(2beta r_0).      (10)
+
+The temporal factor is PSD by its exponential tensor expansion; the
+whole kernel is strictly positive and has an actual normalized Perron
+state h_beta. That state is not constant at any beta>0. Indeed
+
+ (K_beta 1)(q)=exp(2beta q_0)
+                  z(beta sqrt(5+4q_0)), z(s)=integral exp(s r_0)dr,
+
+is strictly increasing in q_0. The first factor increases strictly and
+z increases for positive argument, so a constant cannot be an eigenstate.
+
+For the constant-representation cutoff F_0, define
+delta_beta=1-||F_0 h_beta||^2>0. Independent distant free edges with
+all exterior words pinned give the product of(10), and
+
+ ||F_0^(tensor M) h_beta^(tensor M)||^2=(1-delta_beta)^M ->0.  (11)
+
+The original-word bounds of the prior notes apply to this pinned
+transfer as well; at small beta the local cutoff error can be small.
+Equation(11) does not rely on a perturbative expansion or a numerical
+Perron estimate. This is a PINNED original-action example, not the
+unconditioned physical vacuum or a gauge-invariant obstruction.
+For any other fixed local projection with nonzero one-link vacuum
+tail, the identical product calculation applies. No claim that all
+such tails are nonzero is needed for the exhibited counterexample.
+
+7. Volume-independent control of local observable data
+
+There is useful actual locality that survives the failure of a global
+product norm. Let S contain s fixed links, F_S=product_(e in S)F_e,
+and A be any bounded operator supported there. For the actual band
+Pi_* in(5),
+
+ ||(I-F_S)Pi_*||^2<=beta s(27+54p_*^(-2))/Lambda,
+ ||Pi_*(A-F_S A F_S)Pi_*||
+ <=2||A|| sqrt[beta s(27+54p_*^(-2))/Lambda].                (12)
+
+The bound depends on the observed support, not the total volume. It
+controls low-band matrix elements of local observables. It does NOT
+insert a low-band projection between arbitrary operator factors or
+assert that multiplication by A preserves that band.
+
+A more directly physical statement concerns connected vacuum
+correlations of smooth local multiplication observables. Set
+
+ A_c=A-E_pi A, a_A=||A_c||_infinity,
+ K_A^2=sum_(e in S,c)||X_(e,c)A||_infinity^2,
+ psi_A=A_c h, psi_A,L=(I-|h><h|)F_S psi_A.
+
+The two vectors have the SAME exact vacuum subtraction. Leibniz and
+the actual vacuum Fisher bound give
+
+ <psi_A,D_S psi_A><=27 beta s a_A^2+2K_A^2,
+ ||psi_A-psi_A,L||<=epsilon_A,
+ epsilon_A=sqrt[(27 beta s a_A^2+2K_A^2)/Lambda].             (13)
+
+The final centering projection only decreases this error. It can
+restore an h component outside ran F_S; the centered approximant
+belongs to ran(F_S vee|h><h|), not necessarily ran F_S itself.
+It remains physical for invariant A because F_S commutes with gauge
+and center actions. For a second observable B and EVERY integer t>=0,
+
+ |<psi_A,T^t psi_B>-<psi_A,L,T^t psi_B,L>|
+                 <=epsilon_A||psi_B||+||psi_A||epsilon_B.    (14)
+
+This follows just from the actual transfer contraction and is uniform
+in physical time t a and total volume. It approximates test vectors
+while keeping the EXACT full transfer. It is not a simulation by a
+finite-state coarse semigroup and does not establish decay of the
+correlations themselves. No unsupported Lieb--Robinson claim or
+finite-range approximation to the unknown vacuum is used.
+The same proof applies to every nonnegative real power of T by
+spectral calculus, hence to every nonnegative physical time.
+
+8. Remaining composition problem
+
+The actual global budget controls the number of retained representation
+states per volume and gives a finite global fast/retained split. The
+local estimates control measured low-band matrix elements and connected
+correlation test vectors. Neither makes the retained spectral sector
+a tensor product of uniformly bounded local spaces with a local coarse
+transfer. Framed-cell projections can also fail to commute; that
+separate issue is studied by the other branch and is not needed for
+the counterexample(9).
+
+After elimination, the harmonic metric and exact temporal memory must
+still be retained. The one-step actual Wilson smoothing estimate has
+not been proved for every generated coarse transfer. Controlling spatial
+connected interactions and the centered retained gap through
+g_eff^2~1 remains the missing infrared step. A global finite-rank
+approximation at a fixed error, even with polynomial-beta entropy
+per link, is not a uniform exponential heat-decay proof.
+
+9. Verification
+
+The companion probe checks finite representation counts against(2),
+global join/rotation norms with the actual Perron state in original-word
+positive quaternion cubatures, and complete finite-matrix fast blocks.
+It independently verifies the low-band product counterexample and the
+pinned original-word vacuum accumulation. Large tensor powers in the
+examples are evaluated by exact factorization formulas, not by treating
+diagonal entries of a matrix as its spectrum. Continuous Wilson
+smoothing, rank bounds, and local observable estimates are analytical;
+finite cubatures are algebra diagnostics, not continuum certificates.

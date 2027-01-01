@@ -1,0 +1,21 @@
+import UnifiedTheory.Audit.WilsonRadialWalkBounds
+
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.radial_coefficient
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.arrival_count
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.vertex_monotone
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.plus_block
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.minus_block
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.matrix_block
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.pair_tail
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.pair_restore
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.delete_mark
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.pair_exponent
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.continuation
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.first_hit
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.transport_product
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.vertex_change
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.tail_ratio
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.path_budget
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.signed_weights
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.two_axes
+#print axioms UnifiedTheory.Audit.WilsonRadialWalkBounds.remove_ends

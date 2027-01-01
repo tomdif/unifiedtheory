@@ -1,0 +1,47 @@
+import UnifiedTheory.Audit.WilsonClockCurvature
+open UnifiedTheory.Audit.WilsonClockCurvature
+
+#print axioms dyad_pos
+#print axioms directional_sum
+#print axioms cube_cost
+#print axioms anchor_cost
+#print axioms spatial_cost
+#print axioms weighted_step
+#print axioms history_cost
+#print axioms recover_trace
+#print axioms recover_energy
+#print axioms geometric_step
+#print axioms geometric_one_step
+#print axioms geometric_upper
+#print axioms geometric_lower
+#print axioms row_nonneg
+#print axioms rescale
+#print axioms row_sum_bound
+#print axioms bounded_history
+#print axioms split_history
+#print axioms absorb
+#print axioms curvature_threshold
+#print axioms curvature_28
+#print axioms energy_14
+#print axioms middle_clock
+#print axioms long_curvature
+#print axioms remove_plane
+#print axioms long_history
+#print axioms long_threshold
+#print axioms long_64
+#print axioms local_residual
+#print axioms local_cancellation
+#print axioms local_seven
+#print axioms local_seven_rescale
+#print axioms local_two
+#print axioms local_weight
+#print axioms local_seven_threshold
+#print axioms local_two_threshold
+#print axioms local_constants
+#print axioms local_margin
+#print axioms next_residual
+#print axioms next_chords
+#print axioms next_chord_gain
+#print axioms next_threshold
+#print axioms next_integral
+#print axioms three_period_signal

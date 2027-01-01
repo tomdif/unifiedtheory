@@ -1,0 +1,328 @@
+The time resolution of finite Euclidean tests of the stress trace
+
+Analytical note, 2026-11-17. Assume the selected four-dimensional
+relativistic phase of ym-20261028 at revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98. The physical Yang--Mills
+mass gap remains open. This note determines which joint limits of the
+five-time scalar-trace tests recover the edge they actually measure.
+
+1. The physical observable and the result
+
+Let C(t) be the connected stress-trace two-point function at zero
+spatial separation and strictly positive Euclidean time. Use the
+positive-energy measure mu such that C(t)=int exp(-tE) dmu(E).
+Let rho be its positive invariant-mass-squared measure. With an
+irrelevant fixed normalization kappa>0, the four-dimensional scalar
+Kallen--Lehmann formula gives
+
+  dmu(E) = g(E) dE,
+  g(E) = kappa int sqrt((E^2-s)_+) drho(s),   E>0.                (1)
+
+This follows by changing the radial shell variable from momentum to
+energy in d^3p/(2 sqrt(|p|^2+s)). The selected connected trace has
+no vacuum or null-shell contribution. The construction's trace law
+in the reference units is t^8 log^2(1/t) C(t) -> A>0 at t down to
+zero. These inputs are located in PhysicalTraceDispersionAndThreshold.txt
+and PhysicalStressTraceInverseSixthMoment.txt, with the upstream sources.
+The energy edge m_Theta=inf supp(mu) equals inf sqrt(s) over supp(rho).
+It is finite since the trace has nonzero positive-energy weight. It
+may be zero. Formula (1) gives strictly positive energy density on
+the whole interval (m_Theta,infinity). The invariant law itself may
+be discrete. This distinction matters for the proof below.
+
+Fix 1<alpha<beta and h>0. Put x=hE, z(x)=cosh(x)-1, and let nu be
+the pushforward of mu by E |-> x. For any n>=1, define
+
+  b_n(h) = inf int z(x)^2 |F(x)|^2 dnu / int z(x)|F(x)|^2 dnu,
+  F(x) = sum_{i=1}^k c_i exp(-s_i x),  k<=n, alpha<=s_i<=beta,
+  m_n(h) = arcosh(1+b_n(h))/h.                                   (2)
+
+Only positive denominators are used. These ratios are precisely the
+five-point pencils from FixedBoxWardEnergyAndComplexSourceCancellation.txt
+sections 6--7, sampled at physical times h(s_i+s_j), with offsets
+0, +/-h and +/-2h. The following statements use exact data.
+
+  (i) At every h and n the infimum in (2) equals the minimum over
+      F(x)=exp(-beta x)P(x) with real polynomials of degree <n.
+  (ii) Write ell_n^(v) for the smallest zero of L_n^(v). Then
+
+      m_n(h) >= max(ell_n^(3)/(2 beta h),
+                    m_Theta + ell_n^(1/2)/(2 beta h)).              (3)
+
+  (iii) Along any sequence h down to zero and integers n=n(h)>=1,
+
+            m_n(h) -> m_Theta  iff  n(h) h -> infinity.             (4)
+
+Both h and physical times here are measured in the chosen reference
+units. The nodes in (2) may approach each other arbitrarily closely.
+With a preset minimum separation or finite measurement precision,
+additional approximation issues arise.
+
+2. Why all optimal nodes approach the latest allowed time
+
+Order n distinct nodes s_1<...<s_n. Separating a complex F into real
+and imaginary parts shows that a real minimizer suffices. Both finite
+matrices are strictly positive definite, since the exponential functions
+are independent on an interval and (1) has positive density there.
+Write w=z dnu, let b be the least generalized eigenvalue, and let
+F=sum c_i exp(-s_i x) be a real minimizer. The eigenvalue equations say
+
+  J(t)=int exp(-t x) (z(x)-b) F(x) dw(x),       J(s_i)=0.          (5)
+
+J is real analytic in an open neighborhood of [s_1,s_n]. Indeed,
+t+s_1>2 there, allowing all polynomial derivatives under the
+integral. The functions under consideration have at most polynomial
+growth in the measure before the exponential tilt.
+
+We give details of the zero counts. A d-dimensional space spanned by
+real exponentials with distinct rates, including derivative factors
+1,x,...,x^(m-1) at a rate of multiplicity m, has the following
+property: a nonzero member has at most d-1 real zeros with
+multiplicities. Divide by one of its exponential factors, differentiate
+to remove one dimension, and apply Rolle's theorem inductively to
+any proposed finite list of zeros. The case where the derivative
+vanishes identically gives a constant after division. In particular
+an interpolation determinant at d increasing distinct points is
+nonzero. Its sign is constant if either ordered list (rates or
+points) varies continuously with no collisions.
+
+A nonzero signed density with at most k sign changes cannot be
+orthogonal to k+1 such functions forming this system. Impose zeros
+at the k sign changes on a k+1 dimensional subsystem. The resulting
+nonzero interpolant has exactly those k simple zeros and no others.
+Choose its global sign to agree with the density. Their integral
+then has strict sign for the measures used here. When a confluent
+system is used, take the subsystem with successive powers at each
+chosen rate. All integrals in this argument converge.
+
+The density (z-b)F relative to w has at most n sign changes on the
+positive-density interval, since z increases strictly and F has at
+most n-1 zeros. Equation (5) forces exactly n sign changes. In
+particular F has n-1 distinct sign-changing roots. Its coefficients
+are therefore all nonzero and alternate in sign. Indeed, the (n-1)
+root equations have a null vector of signed maximal minors. The
+minors without their alternating cofactor signs all have the same
+sign by the ordered-determinant property just proved. The minimizing
+eigenvalue is simple: two independent minimizing coefficient vectors
+would yield a nonzero minimizer with one coefficient zero.
+
+J has no further zero between its ordered nodes and every J'(s_i) is
+nonzero. An extra root would add a distinct exponential to (5).
+A double root at s_i would add x exp(-s_i x). Either would force at
+least n+1 sign changes of (z-b)F, using the confluent zero count.
+The J'(s_i) therefore alternate signs. The simple-eigenvalue
+derivative, obtained by differentiating the Rayleigh quotient and
+using stationarity in the coefficients, is
+
+          partial_{s_i} b = 2 c_i J'(s_i) / int F^2 dw.            (6)
+
+All partial derivatives have the same nonzero sign. Moving all nodes
+by the same small amount multiplies the squared trial function by
+exp(-2 delta x). The sum of the partial derivatives is consequently
+-2 Cov(x,z(x)) in the probability F^2 dw / int F^2 dw. This is
+strictly negative, so every derivative in (6) is negative.
+
+Move each node toward beta along s_i(u)=(1-u)s_i+u beta, 0<=u<1.
+The ordered tuple stays distinct and b decreases. At the endpoint
+use successive Newton divided differences of exp(-s x). Their
+simplex representation gives the pointwise limit
+(-x)^(j-1) exp(-beta x)/(j-1)! and the bound
+x^(j-1) exp(-alpha x)/(j-1)! for the j-th function. Since alpha>1,
+this dominates the products even after multiplication by z^2 and
+integration. The limiting positive definite Grams give precisely
+the polynomial minimum in (i). Conversely this confluent minimum
+is approached by distinct nodes. Padding any smaller set by distinct
+nodes cannot raise its minimum. Repeating the identical measurement
+at the endpoint adds no new data. The new columns are limits of
+divided differences, equivalently derivatives at the endpoint.
+
+An independent finite example checks the direction and confluence.
+Give equal mass to x=j log(2), j=1,...,6. At integer nodes use rows
+V_sj=2^(-js), and j^d 2^(-js) for derivative order d at a repeated
+node (a nonzero row normalization). With the diagonal matrix
+Z_jj=(2^j+2^(-j))/2-1, isolate the smallest real root of
+det(V Z^2 V^T - b V Z V^T) in exact rational arithmetic:
+
+   nodes       interval for b          nodes        interval for b
+   (2,3)       (.27451,.27452)         (2,3,4)      (.25058,.25059)
+   (2,4)       (.25646,.25647)         (3,4,4)      (.25004,.25005)
+   (3,4)       (.25190,.25191)         (4,4,4)      (.25001,.25002)
+   (4,4)       (.25050,.25051)
+
+This is a check of the minimization argument. When a measure has only
+n distinct positive atoms, n independent rows can isolate its lowest
+atom exactly; strict node monotonicity can then disappear. Formula (1)
+excludes that degeneracy for the physical scalar under consideration.
+
+3. A finite-order bound on the actual physical edge
+
+For the gamma weight y^v exp(-d y)dy with d>0, v>-1, the mean of y
+under its tilt by |P(y)|^2 is at least ell_n^(v)/d for deg P<n.
+This is the Rayleigh principle for multiplication by y compressed
+to the first n orthogonal polynomials. Its tridiagonal recurrence
+has characteristic polynomial proportional to L_n^(v)(d y).
+
+First (1) says dnu is proportional to x G(x)dx, where
+G(x)=int sqrt((1-h^2 s/x^2)_+) drho(s) increases with x.
+For an endpoint polynomial the probability proportional to
+|P|^2 exp(-2 beta x) z dnu has density relative to the corresponding
+gamma probability with v=3 proportional to G(x)z(x)/x^2. This
+ratio increases, since the power series of z/x^2 has nonnegative
+coefficients. Multiplying a probability by an increasing function
+and renormalizing increases its mean of x by the covariance identity.
+Thus the mean of x is at least ell_n^(3)/(2 beta). Jensen's inequality
+for z gives the first term of (3).
+
+Next take one mass shell with a=h sqrt(s), set y=x-a, and write its
+energy density proportional to sqrt(y) sqrt(2a+y)dy for y>=0.
+Relative to the gamma law with v=1/2 tilted by |P(a+y)|^2, the
+remaining multiplier is proportional to z(a+y) sqrt(2a+y), also
+increasing. Hence the mean of x on this tilted shell is at least
+a+ell_n^(1/2)/(2 beta). Jensen and a>=h m_Theta apply on each
+shell. Integrating the resulting shell bounds, weighted by their
+positive denominators, proves the second term of (3).
+
+Equivalently, at any h,n exact measurements give the upper bound
+m_Theta <= m_n(h)-ell_n^(1/2)/(2 beta h). A stronger computable
+version compares with a single free relativistic shell at the true
+edge a0=h m_Theta. For x>a0 the density ratio of the mixture to this
+shell is proportional to
+
+       int sqrt((1-(h^2s-a0^2)/(x^2-a0^2))_+) drho(s).
+
+It increases with x. Applying the covariance inequality to z at each
+polynomial gives b_n(h)>=B_n(a0), where B_n(a) is the endpoint
+minimum for the one shell with lower edge a. For two distinct shell
+masses the ratio of their ordered densities is increasing and
+nonconstant, so every nonzero polynomial has strictly higher quotient
+at the higher mass. Evaluating at a minimizer for that higher mass
+proves B_n strictly increases. Dominated convergence of the finite
+Grams proves continuity; B_n(a)>=z(a) makes it unbounded. Its inverse
+therefore also gives m_Theta <= B_n^(-1)(b_n(h))/h. The one-shell
+entries are derivatives of int_a^infty exp(-t x)sqrt(x^2-a^2)dx
+=a K_1(a t)/t, with value t^(-2) at a=0.
+
+By the Laguerre Mehler--Heine formula, n ell_n^(v) tends to
+j_(v,1)^2/4>0, where j_(v,1) is the first positive Bessel zero.
+If n(h)h stays bounded on any subsequence, (3) gives a positive
+lower bound on the excess m_n(h)-m_Theta there. This includes
+bounded n by positivity of each fixed-order zero. If n(h)h tends to
+zero, the excess diverges. These facts prove necessity in (4).
+
+4. Sufficiency using endpoint polynomials for each fixed physical time
+
+Fix T>0. For all small enough h choose
+
+  c=2(beta-1),   x=c h E,   sigma=(T-beta h)/(c h),
+  q=sigma/(1+sigma),   k=11,
+  A_h(E)=exp(-beta hE) (1-q)^(k+1)
+                      sum_{j=0}^{n-1} q^j L_j^(k)(x).             (7)
+
+Here x denotes the Laguerre argument c h E. The z in (2) still
+has argument hE. Since 0<q<1, the infinite form of (7) equals
+exp(-TE) by the Laguerre generating function. We prove convergence
+in the varying squared norm with weight (1+E)^4 exp(2hE) dmu(E).
+
+For E>=1, monotonicity of g in (1) gives
+E g(E)<=e^2 C(1/E) by restricting the heat integral to [E,2E].
+The UV trace law therefore bounds g(E)<=C_1 E^7 on [1,infinity).
+It suffices there to control the squared error in weight
+E^k exp(2hE)dE. Orthogonality computes this integral over the whole
+positive half-line exactly:
+
+  (c h)^(-k-1)(1-q)^(2k+2)
+                    sum_{j>=n} q^(2j) Gamma(j+k+1)/j!.             (8)
+
+Indeed exp(2hE) exp(-2 beta hE)=exp(-x). Put d=1-q, so d/h -> c/T.
+The summands, apart from the prefactor, are bounded by
+C_k exp(-2d j)(1+j)^k. The normalized tail
+d^(k+1) sum_{j>=n} exp(-2d j)(1+j)^k tends to zero when nd tends
+to infinity, by an exponential integral bound or comparison with a
+gamma tail. The remaining factor (d/(ch))^(k+1) stays bounded.
+Thus (8) vanishes whenever nh tends to infinity.
+
+For 0<=E<=1 use exp(-x/2)|L_j^(k)(x)|<=binom(j+k,j).
+After the prefactor in (7), the omitted tail is bounded by
+exp(-hE) d^(k+1) sum_{j>=n} q^j binom(j+k,j), which goes to zero
+uniformly by the same tail argument. Local finiteness of mu completes
+the weighted convergence on [0,1].
+
+Use z(hE)/h^2 <= (E^2/2)exp(hE) and
+z(hE)^2/h^4 <= (E^4/4)exp(2hE). The established convergence and
+the triangle inequality in the corresponding weighted norms allow
+A_h to be replaced by exp(-TE) with errors tending to zero in the
+two scaled squared norms. Dominated convergence on the fixed heat
+probe identifies the limiting numerator as
+(1/4)int E^4 exp(-2TE)dmu and denominator as
+(1/2)int E^2 exp(-2TE)dmu>0. Taking the minimizing quotient and
+using arcosh(1+y)<=sqrt(2y) gives
+
+    limsup m_n(h) <=
+      [ int E^4 exp(-2TE)dmu / int E^2 exp(-2TE)dmu ]^(1/2).    (9)
+
+As T increases the heat-tilted measure E^2 exp(-2TE)dmu concentrates
+at its lower edge m_Theta. The ratio of the weighted contribution
+above m_Theta+epsilon to the contribution below m_Theta+epsilon/2
+decays exponentially, even with E^2 in the numerator, by retaining
+one fixed positive heat time for the tail. Thus (9) decreases to
+m_Theta. Since m_n(h)>=m_Theta always, (4) follows.
+
+The Laguerre inputs are NIST DLMF 18.12.13, 18.14.8 and 18.11.6:
+https://dlmf.nist.gov/18.12.E13
+https://dlmf.nist.gov/18.14.E8
+https://dlmf.nist.gov/18.11.E6
+The recurrence/Jacobi-matrix characterization of the zeros is
+https://dlmf.nist.gov/3.5#vi .
+
+5. Exact ambiguity of every finite set of actual trace data
+
+For any fixed list of distinct pairs (t,k), t>0, k>=0 integer, the
+data (-1)^k C^(k)(t) are positive linear functionals of rho with
+kernels, up to the common normalization,
+
+   K_(t,k)(s)=int_sqrt(s)^infty E^k exp(-tE)sqrt(E^2-s)dE.
+
+All are continuous down to s=0 and bounded on bounded intervals.
+As lambda=sqrt(s) tends to infinity, substitute E=lambda+u to get
+
+  K_(t,k)(lambda^2) ~
+       sqrt(2) Gamma(3/2) t^(-3/2) lambda^(k+1/2) exp(-t lambda).
+
+Domination follows from exp(-tu) times a fixed polynomial times
+sqrt(u)(1+sqrt(u)). Any nonzero real linear combination of these
+kernels is eventually nonzero, dominated by its smallest t and
+then its largest k with nonzero coefficient.
+
+The actual rho has unbounded support. Otherwise its finite mass on
+a compact set, inserted in (1), would give C(t)=O(t^(-2)) at zero,
+contrary to the UV law. Consequently the vectors of kernel values
+on any arbitrarily far tail of supp(rho) span the full finite data
+space. Select a basis there. By continuity choose disjoint compact
+bands I_j about these points, of positive rho mass, whose integrals
+of the kernel vectors are linearly independent. This follows by
+normalizing each band integral by its mass before shrinking the
+bands. Small data changes can now be corrected exactly by multiplying
+rho on I_j by 1+d_j. The unique solution of the finite linear system
+has all |d_j|<1/2 if the changes are small enough.
+
+For a gapped law discard the portion of rho on [0,epsilon). The
+removed data tend to zero because rho is locally finite and has no
+atom at zero. Correct those entries on the selected remote bands.
+For a gapless law add a sufficiently small density proportional to
+s^3 on (0,epsilon) and correct its entries on the same bands. Each
+new measure stays positive. Each modification is supported in a
+bounded set of invariant masses, so it changes C(t) by O(t^(-2))
+and preserves the leading UV law, including its coefficient. The
+low-mass condition int_(0,1) s^(-2) drho(s)<infinity is also
+preserved. In particular every finite actual endpoint pencil admits
+both completions with all its entries exactly matched, including the
+derivatives implicit in node confluence.
+
+These alternative measures specify scalar covariances. The proof
+does not construct alternative Yang--Mills phases satisfying all
+field equations or the joint stress and word Ward identities. The
+n(h)h resolution law concerns exact continuum values and an
+optimization over sampling times. Establishing a positive m_Theta
+would require additional physical information. Proving a gap on
+the full physical Hilbert space would also require control of the
+other source sectors.

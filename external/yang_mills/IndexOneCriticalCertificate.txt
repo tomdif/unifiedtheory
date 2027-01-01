@@ -1,0 +1,130 @@
+AN EXACT FINITE-LATTICE IRREDUCIBLE INDEX-ONE CRITICAL FIELD
+2026-11-15. Computer-assisted analytical proof; not Lean formalized.
+The physical continuum Yang--Mills mass gap remains UNPROVED.
+
+Result and scope
+For the SU(2) Wilson action on the periodic 4^3 lattice, with unit-S3
+link metric, there exists an irreducible critical gauge orbit whose
+Riemannian Hessian has exactly one negative eigenvalue. That eigenvalue
+lies in (-1,-1/2); every other nongauge eigenvalue is strictly positive.
+Every plaquette has real part >19/20 and the action is <431/100.
+Static extension to 4^4 gives an irreducible critical orbit of index one
+and action <431/25. Thus universal two-direction instability is FALSE
+even for small-curvature irreducible four-dimensional Wilson fields.
+This is a finite-cutoff configuration-space theorem, not a statement
+that the physical transfer Hamiltonian is gapless.
+
+1. Exactly specified approximate field
+The certificate tmp/ym-index-one-exact-certificate.json specifies 192
+integer quaternion vectors with denominator 10^14. Normalize each vector
+in R4 to obtain q0 in SU(2)^192. This normalization is part of the exact
+definition, not a floating-point assertion. The search which proposed
+these integers has no role in acceptance.
+
+All quaternion operations, square roots, forces, and Hessian entries
+are enclosed using directed integer intervals of scale 10^40. Write
+g=grad S in left components, H=Hess S in the same orthonormal frame,
+D the real adjoint gauge derivative, K=H+DD^T and L=D^TD. The checker
+proves
+ ||g(q0)|| < epsilon=10^-11,
+ S(q0)<43/10,  Re H_p(q0)>24/25,
+ spec K(q0) consists of one value in (-1,-1/2)
+       and 575 values >1/2048,
+ L(q0)>(1/2)I.                                                (1)
+The actual enclosed action is approximately 4.258602448955.
+
+For a face with holonomy h and its four insertions transported to its
+base point, R=(I,Ad(a),-Ad(abc^-1),-Ad(h)), the Hessian blocks are
+ R_i^T [Re(h)I+sign(i-j)cross(Im(h))] R_j.
+The force contribution is R_i^T Im(h). These follow by differentiating
+the four-factor quaternion word twice. The gauge derivative has blocks
+I at the source and -Ad(U_e) at the target. Each Hessian block has norm
+at most one, so ||H||<=16 in three dimensions; ||D||^2<=12 and ||K||<=28.
+The previously derived bound ||H(U)-H(V)||<=96 d(U,V), comparing left
+frames, is conservative here and valid in three dimensions as well.
+
+2. Why the spectral acceptance is exact
+The interval matrix K is approximated by a symmetric rational Khat of
+denominator 10^8. Its operator error epsilon_K is bounded by the exact
+maximum absolute row sum of the entry errors. A numerical eigensolver
+only proposes rational Q and diagonal Lambda, both denominator 10^8.
+Exact integer products certify
+ zeta=||Q^T Q-I||_op <= an explicit rational row bound <1/100,
+ rho=||Khat Q-Q Lambda||_op <= its rational Frobenius upper bound.
+All int64 products have explicit absolute-sum overflow checks; squares
+of residual entries are accumulated with unbounded Python integers.
+
+The polar factor V of Q is orthogonal, ||V-Q||<=zeta and ||Q||<2.
+Consequently
+ ||K V-V Lambda|| <= rho+2 epsilon_K+(28+||Lambda||) zeta.     (2)
+Weyl's inequality now encloses every ordered eigenvalue of K by the
+corresponding rational diagonal entry plus or minus (2). The error is
+<0.000087, leaving the second eigenvalue >0.000784. The same argument
+with norm bound 12 certifies L>1/2. Acceptance never treats the
+floating eigenvectors or eigenvalues as exact. The --verify-only run
+reconstructs all intervals and checks the stored integer frames without
+running an eigensolver. It passed independently of the proposal run.
+
+3. A critical point exists near q0 despite the gauge zero modes
+Use full exponential coordinates U(a)_e=exp(a_e)q0_e, a in R576, and set
+ f(a)=g(U(a))+D0 D0^T a, where D0=D(q0).
+The derivative of left force at zero differs from H(q0) by a block
+cross-product matrix with norm <=epsilon. Thus Df(0)=K(q0)+C,
+||C||<=epsilon, and (1) gives
+                     ||Df(0)^-1|| < M=4096.
+
+The left differential J of exp has norm <=1 and Lipschitz constant <=1:
+J(a)=integral_0^1 Ad(exp(t a)) dt, using the unit-S3 normalization.
+The left force derivative is (H+cross(g))J, whose norm is <=20 because
+each link force has norm <=4. In a coordinate ball, the variation of H
+costs <=96||a-b||, that of cross(g) <=20||a-b||, and that of J costs
+another <=20||a-b||. Hence Df is Lipschitz with constant <=136, for which
+we safely use B=192. The added D0D0^T term is constant and contributes
+no derivative variation.
+
+On radius r=10^-7, the fixed map T(a)=a-Df(0)^-1 f(a) satisfies
+ Lip(T)<=M B r=0.0786432<1,
+ ||T(a)||<=M epsilon+M B r^2/2=4.489216*10^-8<r.
+The contraction theorem gives an exact root a*, ||a*||<r.
+
+This root is a true stationary field, not a root of an artificial
+gauge force. Gauge invariance gives D(U*)^T g(U*)=0. Also
+ ||D(U*)-D0||<=2r, ||D0||<4,
+so D(U*)^T D0 differs from L(q0) by at most 8r<1/2 and is invertible.
+Multiplying f(a*)=0 by D(U*)^T yields D0^T a*=0 and then g(U*)=0.
+The color Laplacian remains bounded below by 1/2-16r>0, proving
+irreducibility. At a critical point H D=0, so K=H+DD^T replaces the
+gauge zeros by positive eigenvalues and preserves all physical signs.
+
+4. Inertia and extension
+||K(U*)-K(q0)||<=96r+16r=112r<1/2048. Therefore its inertia is unchanged.
+The checker additionally verifies that the first eigenvalue enclosure,
+expanded by 112r, remains inside (-1,-1/2). The critical gauge orbit is
+nondegenerate in its normal directions. Plaquette real parts vary by
+at most 2r, so remain >19/20. Taylor's formula gives
+ S(U*)<=S(q0)+epsilon r+8r^2<431/100.
+
+For the time-independent extension with temporal links I and Nt=4,
+the gauge-augmented Hessian splits into Fourier blocks
+ K3+delta_k I and L3+delta_k I,
+ delta_k=4sin^2(pi k/4) in {0,2,4,2}.
+This is the full static Hessian identity in IrreducibleCriticalSector.txt.
+Only k=0 can retain the single negative spatial eigenvalue. Thus the
+full real four-dimensional Morse index is exactly one. The extension
+is irreducible, and its action is four times the spatial action.
+It cannot be gauge-equivalent to a nonflat homogeneous critical field:
+such a field has some plaquette real part <=1/3 by the earlier exact
+homogeneous classification.
+
+5. What this does and does not settle
+LowMorseIndexConfinement.txt removes index>=2 critical neighborhoods
+from possible low-eigenform concentration at fixed volume. The index-one
+sector is now certified nonempty; removing it requires global information
+about the two descending exits. Neither this certificate nor the search
+establishes a global auxiliary spectral gap or a physical mass gap.
+Volume and cutoff uniformity remain separate, unproved requirements.
+
+Files: scripts/probe_yang_mills_index_one_certificate.py,
+tmp/ym-index-one-exact-certificate.json,
+tmp/ym-index-one-certificate-replay.txt. The result is computer-assisted
+with an analytical existence argument; no Lean formalization is claimed.

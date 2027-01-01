@@ -1,0 +1,413 @@
+Odd Wilson shear currents and the two separated screw seams
+
+Analytical calculation, 17 November 2026. The spatial torus has N sites
+per side, a time step a, and n time steps. Write P=Na, s=na. The action
+is the original isotropic SU(2) Wilson action at beta>0. A temporal
+seam can shift the spatial labeling of its upper slice by one lattice
+site in direction 1. The two signs are denoted + and -. Results below
+concern both a local infinitesimal shear and the actual integer screw.
+
+1. An exact local Ward identity in the original Wilson law
+
+Use unit quaternions, E(q)=1-Re q, and P_{x,e}=U_{x,e}. Let i range
+over directions transverse to 1, including the time direction in the
+full spacetime lattice. Transport the neighboring parallel link to
+the endpoints of P_{x,i} with the directed 1-links:
+
+ A_+(x,i)=U_(x,1) U_(x+1,i) U_(x+i,1)^(-1),
+ A_-(x,i)=U_(x-1,1)^(-1) U_(x-1,i) U_(x+i-1,1),
+ W_±(x,i)=A_±(x,i) P_(x,i)^(-1).
+
+Define the link vector field X by X P_(x,1)=0 and
+
+       X P_(x,i)=b_(x,i) P_(x,i),
+       b_(x,i)=Im(W_+(x,i)-W_-(x,i))/2.                           (1)
+
+Im is understood as a pure quaternion in this product. Under arbitrary
+vertex gauges b transforms by conjugation at x, so (1) is covariant.
+For each fixed i and each line of these links parallel to axis 1
+define c_x=Re W_+(x,i)=Re W_-(x+1,i). With the axis-1 links fixed,
+the round-sphere gradient of c_x in P_(x,i) is the tangent projection
+of A_+(x,i), exactly (Im W_+)P_(x,i); for c_(x-1) it is (Im W_-)P.
+Thus X_x=(grad_x c_x-grad_x c_(x-1))/2. The scalar products c are
+degree-one spherical harmonics in either argument and have Laplacian
+-3c in each. It follows by summing over x that X has Haar divergence
+zero on each line, also when its coefficients depend on the 1-links:
+the vector field has no 1-link component. Further,
+
+ X sum_x c_x = (1/2)sum_x [|grad_x c_x|^2-|grad_x c_(x-1)|^2]=0,
+
+since each squared norm is 1-c^2. Thus the spatial sum of every
+(1,i)-oriented Wilson price is preserved exactly at each time.
+
+For each time t let R_t be the spatial sum of the variations X E(Q)
+over all six face orientations with root time t, including all corners
+in the derivative. Then with fixed finite neighborhoods H(x,t),
+
+            |R_t| <= C sum_x [sum_(p in H(x,t)) E_p]^(3/2).          (2)
+
+To verify (2), only a transverse face Q need be considered. Apply the
+full parallel displacement A_± to all four of its links, with reversed
+links inverted as in the original word. Its value becomes Q_±, the
+neighboring parallel face transported back to the base of Q. Write
+b(Q)=(XQ)Q^(-1). Expand the product Q_± Q^(-1) into four small left
+corrections conjugated by the old prefixes. Each correction's chord
+is the chord of a nearby W_±, including for inverse link occurrences.
+Its imaginary part has exactly the translated tangent velocity with
+the appropriate inverse sign. Upon expanding about I, replacing a
+factor minus I by its imaginary part loses only its price. The norm of
+all terms with at least two chord factors is bounded by C times the
+sum of their squares, since each chord is <=2. Consequently
+
+ |b(Q) - Im[(Q_+-Q_-)Q^(-1)]/2| <= C sum_(incident W) E(W).
+
+This uniform inequality does not impose a small-field cutoff. Write
+Q=(c,B), Q_±=(c_±,B_±). Since X E(Q)=b(Q).B and the cross product
+with B drops out after taking the dot,
+
+  X E(Q) = [c B.(B_+-B_-)-|B|^2(c_+-c_-)]/2
+                         + O(|B| sum_(incident W) E(W)).
+
+For each fixed orientation, sum around the periodic spatial 1-lines.
+The contribution of B.(B_+-B_-) vanishes exactly by changing
+x to x+1 and reversing the same orthogonal adjoint transport. All
+remaining displayed terms have at least four curvature chord factors,
+or at least three in the error. Every finite local sum of prices has
+a fixed upper bound, so all are bounded by the right side of (2).
+
+Let X_eta multiply (1) at the root time of each differentiated link
+by a real eta_t. Divergence still vanishes. In a temporal face based
+at t only its upper spatial link is based at t+1. Let J_t be the
+variation of the temporal price sum on that step under (1) on the
+upper spatial slice alone. Explicitly, in upper-based notation
+T_(x,i)=V_(x,i)g_(x+i)^(-1)U_(x,i)^(-1)g_x,
+
+                  J_t=sum_(x,i=2,3) b_(x,i).Im T_(x,i),
+
+using the upper V to compute b. Product-Haar integration by parts gives
+
+ beta E[F (sum_t eta_t R_t+sum_t(eta_(t+1)-eta_t) J_t)]
+                          = E[X_eta F].                            (3)
+
+In particular let eta equal one on t0,...,t1 and zero elsewhere,
+without filling the time torus. Any bounded observation of links whose
+roots lie outside that interval is unchanged by its flow. Integrating
+the differentiated links conditionally gives exactly
+
+ E[J_(t1)-J_(t0-1) | outside]
+                  = E[sum_(t=t0)^t1 R_t | outside].                 (4)
+
+The identity is valid for arbitrary measurable bounded exterior tests,
+by conditioning, so can be used with a second seam at any disjoint
+physical separation as an observable under the original UNTILTED law.
+The original rectangular plaquette exponential moments and Minkowski
+give, at each fixed physical period, in any fixed finite L^p norm
+with p>=1,
+
+  ||beta R_t/N^3||_p <= C_p/sqrt(beta),
+  ||E[beta(J_(t1)-J_(t0-1))/N^3 | outside]||_p
+                    <= C_p (t1-t0+1)/sqrt(beta).                   (5)
+
+For the two one-step shear increments on ordinary Wilson configurations
+in the notation of ShortPeriodMomentumAndMagneticDispersion.txt (6),
+the following has one additional small curvature factor:
+
+ (D_+-D_-)/2 - J_t
+           = -(1/2) sum_(x,i=2,3) [E(W_+)-E(W_-)] E(T_(x,i)).      (6)
+
+Indeed Re(WT)=Re W Re T-Im W.Im T, and the spatial sum of E(W_+)-
+E(W_-) is zero. The beta/N^3-scaled L^p norm of (6) is O_p(1/beta).
+The target physical momentum instead uses the unaveraged seam
+normalized by 1/a. Also, (5) accumulates a factor of order s/a over
+physical time s. These differences prevent (5)-(6) from giving a
+physical mass or controlling the whole interval of tilted Gibbs laws.
+
+There is a separate original-law cancellation that does not accumulate
+a factor of the number of time steps. On the original matched isotropic
+torus, take R=floor(beta^(1/16)) and eps_beta=beta^(-1/240)
+(log beta)^(1/4). Whenever the other seam's support is separated from
+the first by at least C R fine steps on both time arcs,
+
+ ||E[beta (D_±-E D_±)/N^3 | entire remote seam]||_(4/3) <= C eps_beta,
+ ||E[beta (J_t-E J_t)/N^3 | entire remote seam]||_(4/3) <= C eps_beta. (6a)
+
+The same holds for any exterior information at these temporal distances.
+Indeed, for two oriented plaquettes in the same bounded stencil, use
+the rooted components B=sqrt(beta) Im P of the local Ward estimate
+GrowingDistanceNeutralPlaquetteEstimate.txt. Its equations (4) and (6)
+replace the first colored B by B(h) at error C eps_beta in L2, and
+integrate it by parts against the second B times an arbitrary
+exterior L4 test Y. The remainder is <=C eps_beta ||Y||_4, and the
+main term is a deterministic covariance times E Y; the same estimate
+at Y=1 subtracts the ordinary covariance. Changing fixed root paths
+introduces at most O(beta^(-1/2)) in each fixed L^p by the plaquette
+moments and the finite-loop filling bound. The expression beta J_t is
+a sum of such quadratic terms, and the analogous beta D per face also
+has beta E(W)=|B(W)|^2/2+O_(L2)(beta^(-1)); each beta E(W)E(T)
+costs O_(L2)(beta^(-1)). Every relevant O(R) box misses the specified
+remote sigma algebra. L4 duality on each box followed by the triangle
+inequality for the spatial average gives (6a). The hypotheses on the
+microscopic Ward approximation here are those of the cited isotropic
+estimate. It is not applied on arbitrary interpolating seam measures.
+
+The L4 norm of the comparably normalized, centered opposing insertion
+is bounded by its local moment estimate, uniformly in the separation.
+Thus at the ordinary (u,v)=(0,0) corner, including any fixed positive
+physical separation, beta^2 |Cov_0(D_+,D_-)| <= C N^6 eps_beta.
+A physically normalized bound for the mixed-seam integral would
+require division by a^2 without the displayed volume normalization
+and control under the interpolating measures as well.
+
+2. The exact conserved odd charge and a variance after gauge integration
+
+Write k for the true gauge-projected single-step kernel and T for its
+operator, U for the one-site spatial translation. For an ordinary
+thermal torus put R(d)=Tr(T^n U^d)/Tr T^n, R=R(1). Inserting
+w_±=exp(-beta D_±) at a seam gives TU^(±1) after temporal gauge
+integration. Its complete projection to the two adjacent cut slices
+x,y is k(x,tau_± y)/k(x,y). Either convention for the sign of tau is
+valid if used throughout. Since T and U commute, the cut insertion
+
+       j=[k(x,tau_+ y)-k(x,tau_- y)]/[2 i a k(x,y)]
+
+commutes with propagation after its seam integration. Inside any
+ordinary segment of at least two steps its conditional mean given
+the two segment ends and the complementary spacetime configuration
+is exactly independent of which internal step carries j, by the
+kernel semigroup. In the ordinary positive thermal circle, two
+different steps have exactly
+
+                   E[j_t j_u]=(1-R(2))/(2a^2).                     (7)
+
+This Euclidean product uses the self-adjoint inserted OPERATOR
+T(U-U^*)/(2 i a); inserting an extra complex conjugate in the
+unreflected pointwise product changes the sign. Formula (7) holds at
+any separation of distinct steps, including fixed physical separations.
+The one-step position density of w_±/R has the normalization needed
+for comparison of the alternative cut laws below.
+
+At the regulator sequence of section 3 there are c,C>0 such that
+the two projected Wilson seam alternatives and the ordinary two-slice
+law can each be classified from x,y with error <=C exp(-cN^3).
+In particular if p_0 is the ordinary two-slice law and p_± the
+normalized alternatives on the SAME cuts, then
+
+              ||(p_+-p_-)/p_0||_(L^2(p_0)) >= C^(-1)e^(cN^3).    (8)
+
+For the decision event A for +, p_+(A)>=1-epsilon whereas
+p_0(A),p_-(A)<=epsilon. Its signed mean is at least 1-2epsilon.
+Cauchy-Schwarz gives (8), after reducing c. Any function bounded
+by a polynomial in N,beta,1/a misses at least 1-o(1) in L^1(p_0)
+on that event when used to approximate this normalized signed weight.
+This concerns unconditional original-cut norms and this specific
+charge representation. A different estimator, posterior, or
+renormalized OPE need not approximate its pointwise likelihood.
+
+3. Detecting a one-site screw from two original cuts
+
+Take N=P/a, beta->infinity with beta=O(log(1/a)) on the matched
+trajectory, at each fixed P,s>0. We require a fixed fine width B
+with N/B and n/B even for the rectangle estimates. Choose B from the
+nested spatial denominators as in WilsonSeamBitMicroscopicReconstruction.
+For the isotropic torus n=N this holds throughout the fine tail. For
+a chosen short physical period take the allowed integer rounding
+of s/a in multiples of 2B. Assume spacetime sides exceed the fixed
+boxes and that distinct seam tests are separated by more than those
+boxes on both temporal arcs. This holds eventually at each fixed
+positive physical separation. The constants below permit fixed
+physical aspect ratios and require no physical spectral gap.
+
+In a sewn lattice with displacement d at the marked step, d=0,+1,-1,
+an upper spatial plaquette cluster tested b e1 relative to the lower
+one is at actual spatial offset (b-d)e1 in a locally ordinary chart,
+one tick later. Reversing the convention for upper labels merely
+permutes the classifier names. Use the bounded test Phi of
+WilsonSeamBitMicroscopicReconstruction.txt (2), in both slices.
+It is an exponential of the Wilson price of the same spatial word
+built from a sixteenth spatial difference of rooted 12 plaquettes.
+For the one-color unit lattice Maxwell curvature the covariance of
+the differenced field with itself one time step later at displacement
+j e1 is given by (3) of that note with d=1 and the additional
+multiplier cos(j p_1). Denote it by k(j) and its equal-time zero-
+offset variance by v. The integrand before this multiplier is strictly
+positive on an open set. It follows that k(0)>|k(1)|,|k(2)|. The
+limiting covariance of the bounded tests is
+
+         C(j)=(4-(k(j)/v)^2)^(-3/2)-1/8,
+         gap=C(0)-max(C(1),C(2))>0.                               (9)
+
+Use one spatial site per B-cell at the center of its spatial cube,
+Q=(N/B)^3 sites in total. At each site compute the centered product
+(Phi_lower-mu)(Phi_upper,b-mu) for each candidate displacement b,
+mu=2^(-3/2). The decision chooses the b maximizing the empirical
+mean over sites. All three products for a site lie in a single fixed
+spacetime cube of radius R=floor(B/8), in the true local chart.
+The displacement for each product is at most two and every word
+is fixed. On disjoint Dirichlet cubes conditioned on their complete
+exterior including tangential boundary links, the candidate-vector
+statistics are independent ACROSS sites. The conditional good-
+boundary Laplace argument, convergence of the Dirichlet covariance,
+and harmonic-mean suppression by the sixteenth difference in
+WilsonSeamBitMicroscopicReconstruction.txt sections 3-4 apply to
+each of the finitely many offsets. Their proof uses the ordinary
+cube only. With bounded data C_rho R^4 the residual differenced
+harmonic mean is <=C_rho R^(-7/2); limit beta->infinity is taken
+after fixing R. Thus the true expectations on good cells approximate
+the three numbers C(b-d) to any chosen fraction of the gap in (9).
+
+For completeness, rare bad complements require a modified torus
+estimate, since the global screw may break a rectangular reflection.
+Relabel every time slice by the appropriate spatial translations to
+move all geometric wirings to one step away from the tested row.
+The cut observables are expressed in the transported chart just
+used. The moved screw has total displacement D, with |D|<=2 here.
+Choose the temporal tiling so each tested cube fits in a strict cell,
+and put the residual global screw at a temporal chamber boundary.
+For any subset J of the cells, inserting exp[(beta/2)sum_J E_cell]
+gives a positive partition expressible as Tr(A_1 ... A_m U^D)
+with m=n/B even. Each temporal B-slab A_i is symmetric under time
+reversal because all strict marked cell energies are invariant under
+that reflection. Schatten Holder bounds the trace by the product
+of (Tr A_i^m)^(1/m); the rightmost unitary has norm one. The
+replicated terms are now UNTWISTED tori. Replicate in all three
+spatial axes as in RectangularWilsonCoversAndPerronSources.txt (1).
+With W=N^3 n the resulting normalized bound is
+
+  E_screw exp[(beta/2)sum_J E_cell]
+      <= R(D)^(-1)(Z_(beta/2)/Z_beta)^(|J| B^4/W)
+      <= exp[C N^3+C B^4 |J|].                                   (10)
+
+Here the Z's in the pressure ratio are for the ordinary N^3 by n
+torus. The rectangular tree/open-chain proof gives a uniform per-
+vertex log ratio when (log beta)/n stays bounded, as it does here.
+For the residual R(D) lower bound, implement D=0,±1,±2 at one
+ordinary seam by a path of length |D| of upper 1-links. Each
+transverse kinetic plaquette gains a factor W equal to at most two
+transported 1i squares. Bi-invariant chord and Cauchy-Schwarz bound
+E(W) by a fixed sum of those prices. Furthermore
+|Re T-Re(WT)|<=C(E(W)+E(T)) pointwise. The original rectangular
+first-moment bound and Jensen give log R(D)>=-C N^3. No positivity
+of a thermal momentum coefficient other than the true partition
+integral is needed. Bounds on individual twisted plaquette prices
+were not assumed to prove (10).
+
+A bad Dirichlet boundary forces beta E_cell >= K^2, K=A_rho R^2,
+as in section 3 of the microscopic reconstruction note. If at least
+rho Q cells fail, (10) bounds the probability by
+exp[(C B^3 + C B^4-rho K^2/2)Q]. Since B/R is bounded, take A_rho
+large independently of R, then B large to achieve the needed good-
+boundary accuracy, and finally the fine regulator sufficiently large.
+For rho small compared with (9), conditional independence and
+Hoeffding for each of the three bounded statistics give total
+classification error <=C exp(-cQ) <=C exp(-c' N^3). The same proof
+works uniformly when one other distant seam independently bears
+a ±1 displacement. To classify either individual seam, relocate
+both global wirings away from its local test row, retaining the
+correct local coordinate offset and the total screw in (10).
+In particular the proof applies after ALL temporal transports have
+been integrated at the observed seams, since the tests use only
+gauge-invariant functions of their two spatial slices.
+
+4. What cancels for two seams at physical separation
+
+Anneal a plus or minus one-site screw on each of two distinct
+steps as four equally weighted UNNORMALIZED Wilson integrals. With
+signs b,c in {+1,-1}, the resulting partition weights are proportional
+to R(2) if b=c, and 1 otherwise. Hence
+
+           E b=E c=0,        E[b c]=-(1-R(2))/(1+R(2)).           (11)
+
+Let b_hat,c_hat be the two bounded classifiers in the respective
+seam neighborhoods (use only ± candidates). The conditional error
+per seam, for EACH value of both marks, is <=C exp(-cN^3). Therefore
+
+  |Cov_ann(b_hat,c_hat)+(1-R(2))/(1+R(2))| <= C exp(-cN^3).         (12)
+
+At fixed physical P,s the error still vanishes after division by a^2.
+All residual correlations of a classifier error with any unit-bounded
+observable on the remote seam are likewise O(exp(-cN^3)), including
+under each individual wiring. The unsuppressed term in (12) is the
+unconditioned mixing of the four globally normalized geometries.
+One still has to bound that covariance at the required physical rate.
+The extra short-cover pressure ratio Z(s)Z(2P-s)/Z(P)^2 must also be
+controlled when using the short-period criterion. In using a two-site
+shift for a fixed physical translation, take e.g. a fixed aligned L
+with L/a even (L=2 works on the nested denominator schedule), and
+apply |1-z^(2k)|<=k|1-z^2|. Equations (3)-(12) do not prove
+exponential decay in the physical circumference or a mass gap.
+
+5. Bounds throughout the positive fractional seam interpolation
+
+Use the two positive seam interpolations of
+ShortPeriodMomentumAndMagneticDispersion.txt (7), on the matched
+rectangles of section 3; either orientation may be time reflected.
+Write S_uv=S+u D_1+v D_2. Each D acts on a different step. All four
+corner actions S_ij (i,j=0,1) are original Wilson screws after the
+stated temporal-variable changes. With
+w_ij=u^i(1-u)^(1-i) v^j(1-v)^(1-j) their convex sum is S_uv.
+For any fixed time and orientation let A be the sum of the ordinary
+plaquette prices on that row, over all N^3 spatial roots. There are
+absolute constants C,c>0 on the matched fine tail such that
+
+       E_uv exp(c beta A) <= exp(C N^3),     0<=u,v<=1.           (13)
+
+Indeed Holder bounds each marked unnormalized integral by the product
+of its four equally marked corner integrals with exponents w_ij
+(omit zero weights). After relabeling a corner, an ordinary temporal
+plaquette that lies at a modified seam is the product, up to basepoint
+and conjugation, of a true screw temporal plaquette and at most a
+fixed number of adjacent spatial plaquettes or their inverses. This
+follows also by solving WT for its straight T in the local derivation
+of D. For a time-reflected seam use the analogous other endpoint
+slice. The squared chord inequality bounds its price by a fixed
+multiple of the sum of these true prices, with uniformly bounded
+multiplicity in summing over spatial roots. Spatial faces are just
+relabelled. On an unwrapped chart it thus suffices to price any fixed
+finite set of nearby true faces at each root of a single row.
+
+Choose a fixed B-cell wide enough for this finite support; color all
+spatial roots by their residue vector mod B. In each color translate
+the cuts so that the relevant faces lie strictly inside Q=(N/B)^3
+distinct cells, on an ordinary chart away from the relocated seam.
+For each color use the unnormalized form of (10), before division
+by Z_screw, so its bound divided by the ordinary Z_0 is exp(C B^4 Q).
+Holder over the fixed B^3 colors, now in the correct normalized corner
+law, gives the same type of bound with a smaller fixed mark coefficient.
+Equivalently include a uniform 1/R(D) in the normalized estimates
+before applying Holder. R(D)<=1 and 1/R(D)<=exp(C N^3) by section
+3; either version costs exp(C N^3) at most. Finally
+Z_uv/Z_0>=exp[-beta E_0(uD_1+vD_2)]>=exp(-C N^3) by Jensen and
+the ordinary local price moments. This verifies (13) on the genuine
+interpolated measures, including when u or v is 0 or 1. It gives a
+tail <=exp[-N^3(c z-C)] for beta A/N^3>z; uniformity here is for
+the entire spatial row, with no claim of a per-plaquette tilted
+exponential moment.
+
+In particular E_uv beta |D_i|<=C N^3 throughout the square, since
+|Re T-Re(WT)|<=C(E(T)+E(W)) and these W's are spatial squares.
+Integrating the exact second derivative in u gives at each fixed v
+
+   int_0^1 beta^2 Var_uv(D_1) du
+        = beta(E_(0,v) D_1-E_(1,v) D_1) <= C N^3.
+
+The analogous bound holds after integrating v for D_2. Cauchy-
+Schwarz for each Gibbs covariance and then on the unit square yields
+
+            int_[0,1]^2 beta^2 |Cov_uv(D_1,D_2)| du dv <= C N^3.   (14)
+
+If D_2 is the time-reflected seam and the spacings are equal, the
+diagonal covariance at u=v is nonnegative by the positive Gram
+identity in the short-period note (10). On the diagonal, differentiating
+log Z(u,u) twice gives beta^2 Var(D_1+D_2). Its integrated value
+over u is at most C N^3 by the same endpoint bound. Nonnegativity
+and the variance identity therefore give the extensive upper bound
+C N^3 also for the integrated diagonal covariance times beta^2.
+The constants are independent of the separation on the stated
+rectangles. Equations (13)-(14) control the true interpolating
+surface in regulator units. They remove a spurious quadratic-volume
+cost from the absolute integrated response. They supply neither the
+required factor a^2 nor exponential decay in physical separation.
+
+The Wilson identities, conditional probability estimates and Fourier
+positivity here are analytical. There is no Lean formalization of
+these conclusions.

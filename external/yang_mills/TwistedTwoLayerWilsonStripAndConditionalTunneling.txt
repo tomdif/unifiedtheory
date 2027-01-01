@@ -1,0 +1,290 @@
+19 November 2026. A slow neutral mode in an actual conditioned Wilson strip
+
+In the four-dimensional SU(2) Wilson action with coefficient b on
+the normalized fundamental trace, freeze every link except one
+spatial orientation on a 2P by 2 rectangular array at each time.
+There is a time-independent choice of the exterior such that the
+Perron-normalized temporal transfer of the strip has a centered
+gauge-invariant observable with physical spectral bottom at most
+
+                    C a^(-1) exp(-c b P).                         (1)
+
+Here P can grow with P log(2+b)=o(b), for example P=floor(b^(1/4)).
+The time direction is infinite. Both spatial ends of the array are
+open, embedded inside a larger ordinary four-dimensional lattice.
+P and b need only be sufficiently large for the estimates below.
+Along b comparable to log(1/a) the right hand side tends to zero
+for any such P tending to infinity. The observable is a bounded
+function of two contractible adjoint Wilson rectangles of fixed
+lattice size. The exteriors in (1) are pinned; this is an obstruction
+to using a worst-exterior strip estimate in the homogeneous problem.
+
+1. Original plaquette geometry
+
+Use one fixed mu-coordinate, with mu spatial. At each t the free
+mu-links have x=0,...,2P-1 and y=1,2. All temporal connectors and
+all y connectors are identity. Outside the two y-layers put the
+adjacent parallel mu-link to +1 below and -1 above. In each x
+dimer (2n,2n+1) use identity x transports on layer 1 and the same
+unit imaginary quaternion i on BOTH x transports of the common
+mu-x face on layer 2. All other x transports incident to the strip
+are identity. The twisted internal face thus has normalized trace
+v_left dot R v_right, where R q=i q i^(-1). In coordinates (1,i,j,k),
+R is diag(1,1,-1,-1). It is an orthogonal involution.
+
+At an x end there are TWO external staples on each mobile spin,
+one in y and one in x. Choose their two parallel exterior links to
+sum to +1 on layer 1 and -1 on layer 2, respectively. This is
+possible with two unit quaternions, e.g. real part +/-1/2 and
+opposite j components. These exterior links are separate for
+different end sites. This preserves exactly the same one-site
+field as in the interior, with a free x boundary. Fixed plaquettes
+disjoint from the free variables contribute only constants.
+
+At a given x let u,v be the unit quaternions of layers 1,2, and
+write e=1. The onsite score is e.u+u.v-v.e. It has exact deficit
+
+           3/2 - (e.u+u.v-v.e) = |u-v-e|^2/2.
+
+The action after throwing away constants is b times a sum of
+nonnegative terms. Within a time t and a dimer n its contribution
+is
+  Phi = (|u_left-v_left-e|^2+|u_right-v_right-e|^2)/2
+               + |u_left-u_right|^2/2 + |v_left-R v_right|^2/2 .
+Between adjacent dimers in x, and between successive times, the
+remaining bonds are ordinary squared chord prices divided by two.
+There are exactly two zero-deficit uniform states. In either,
+u=e/2 +/- sqrt(3)i/2 and v=-e/2 +/- sqrt(3)i/2 at both ends of
+every dimer. Even for one isolated dimer these are the only zeros
+of Phi: the two columns must agree and v must be fixed by R.
+
+Call a dimer good when all four |i-components| exceed 1/2 and
+both u real parts exceed 1/4. A bad dimer has Phi>=eta=1/512.
+Indeed if Phi<=eta all four chord defects in Phi have norm <=s=1/16.
+With r=u-v-e one has (u+v).e=-(u+v).r, so |u_0-1/2| and
+|v_0+1/2| are at most 3s/2. Also |v_left-v_right|<=3s, hence
+|(I-R)v|<=4s at either end, using R^2=I. The j,k components
+of v have combined norm <=2s, and those of u have norm <=3s.
+The unit-length identities imply all four |i-components|>1/2.
+
+2. Probability of any prescribed collection of bad dimers
+
+Close time into a circle of T>=3 ticks. Relative to product Haar
+probability the adjusted Boltzmann weight is exp(-b times the
+nonnegative price above). Restrict every spin to a chord cap of
+radius b^(-1/2) around one fixed zero-deficit state. The square
+identities give total price <=C PT/b, and the product of cap
+probabilities is >=(c b^(-6))^(PT) from four S^3 spins per cell.
+Thus the adjusted partition is >=(c' b^(-6))^(PT), b>=1.
+
+For a collection D of cells, let D_t be its specified dimers on
+slice t. The temporal kernel K includes spatial half-weights and
+a product of e^(b q.q') on the temporal bonds. It is positive,
+trace class and self-adjoint: the dot exponential is positive
+definite by its tensor-power series, and the half-weights act by
+positive multiplication. Overall constants have no effect. Write
+I_t for the slice indicator that D_t is bad. Trace Holder applied
+to K^(1/2) I_t K^(1/2) gives
+
+  Pr(all D bad) <= product_t Pr(all D_t bad at EVERY tick)^(1/T).
+
+Empty D_t terms equal one. For each nonempty D_t the adjusted
+partition bound gives a T-th root <=(C b^6)^P exp(-b eta |D_t|).
+For P log(C b^6)<=eta b/2, consequently
+
+             Pr(all D bad) <= exp[-eta b |D|/2].                  (2)
+
+This time-direction estimate does not require periodic spatial
+ends, spatial reflection positivity, or independence of cells.
+All local probabilities pass to the stationary Perron chain as
+T tends to infinity first at fixed b,P. Strict positivity of K
+and compactness give the usual unique top eigenfunction and limit.
+
+3. Conditional signs and paths on the cell grid
+
+Condition on the absolute i-components and on all real,j,k
+components of the mobile spins. Under independent Haar each of
+the remaining i-signs is independently fair before inserting
+the Wilson weight (zero amplitude is null). Under the true weight
+they have a ferromagnetic Ising law of zero field. On every bond,
+including the twisted bonds, their coupling is J=b |q_i| |q'_i|,
+because R preserves the i axis. All external fields are along e.
+Use the elementary Edwards--Sokal representation: independently
+open each bond between equal signs with probability 1-exp(-2J).
+Given the resulting FK bonds, signs are independent fair labels
+on its components, so their two-point function is the connection
+probability. Equivalently the bond law has cluster weight two.
+Given all other bonds the probability a bond is closed is at
+most 2 exp(-2J), by comparing its two possible weights. These
+statements apply with the actual inhomogeneous amplitudes fixed.
+
+Use the layer-1 spin at x=2n as representative of cell (n,t).
+Its path to the next representative in x uses two first-layer
+x bonds, and in time one temporal bond. The fine bond sets for
+different coarse edges are disjoint. Call a coarse edge open if
+its endpoint cells are good and that whole fine path is FK-open.
+For ANY m specified distinct edges, the probability all are
+closed is bounded by delta_b^m, with
+
+       delta_b=4 max(exp(-eta b/8), 2 exp(-b/2)).
+
+Indeed each failed edge supplies at most four choices of witness:
+one of the two endpoint cells is bad, or (when both are good)
+one of at most two designated fine bonds is closed. If k edges
+select bad-cell witnesses, there are >=k/4 distinct marked cells.
+Use (2). The other fine bonds are distinct and their endpoints
+have amplitude >1/2, so sequential conditioning costs at most
+(2 exp(-b/2))^(m-k). The required goodness and badness are
+functions of the amplitudes and other retained components.
+This verifies the joint bound without comparing the random
+environment to an independent Bernoulli field.
+
+4. Spatial width turns the local barrier into a long time scale
+
+Fix representatives at the middle x cell at times 0,d. Work in a
+planar rectangle of the cell grid with all P spatial cells and
+with at least P extra time slices at either end. If there is no
+open path between them, a minimal separating edge cut has a simple
+dual cycle (allow the outer face as one dual vertex). An interior
+cycle surrounds one of the two sites; an interior cycle of length
+l around a fixed site has at most C l^2 3^l choices. A cycle using
+the outer face has an interior dual arc meeting the straight central
+path between the sites. Its distance from the outer boundary there
+is at least P/4 for P sufficiently large. It therefore includes a
+dual path of length at least floor(P/4)-2; the two endpoint boundary
+edges can be dropped. Counting from all interior locations and
+applying the joint edge bound in part 3 gives
+
+  Pr(disconnected) <= C sum_(l>=4) l^2(3 delta_b)^l
+            + C P(d+P) (3 delta_b)^(floor(P/4)-2)/(1-3 delta_b).
+
+A simple dual path or circuit uses distinct fine-grid coarse edges.
+The argument first applies inside a time circle large enough to
+contain the rectangle and then to the stationary cylinder. For
+some absolute c0>0 the right side tends to zero for d up to
+floor(exp(c0 b P)), b,P large and P log b=o(b). The same holds
+for any fixed sufficiently large P at b tending to infinity.
+
+5. A physical, electric-center-neutral readout in the pinned theory
+
+At y=-1,-2 prescribe the two mu-links at the representative's
+x,t to r_+=(1+i)/sqrt(2) and r_-=(1-i)/sqrt(2), respectively.
+Neither touches the mobile strip in a plaquette. With the fixed
+identity y transports the two contractible mu-y rectangles through
+the layer-1 spin q have holonomies q r_+^(-1), q r_-^(-1), up to
+choice of common base point. The difference of their adjoint
+characters, divided by eight, equals q_0 q_i. Use its sign F,
+setting an arbitrary value on the null zero set. This is an
+invariant local function of two original adjoint Wilson loops,
+also defined before pinning. In the conditioned law it is centered
+and has variance one by the exact i-component reflection symmetry.
+
+At a good representative its sign is the Ising sign. Connection
+of the representatives by the coarse path guarantees two good
+endpoints and equal signs. Thus G(d)=E[F(0)F(d)] is at least
+1-2 Pr(disconnected). In particular G(d)->1 even at the above
+exponentially long fine time; this statement is in the stationary
+conditional path with its own Perron endpoint law. For the
+Perron-normalized positive transfer M, G(d)=<F,M^d F>. Its
+centered spectral supremum on the cyclic subspace of F is at
+least G(d)^(1/d), so the bottom physical energy seen by F is
+<= -log G(d)/(a d). Taking G(d)>=1/2 proves (1). Already for
+d=floor(t/a) with fixed t>0 the same local conditional connected
+correlation tends to one when P grows as a positive power of b
+less than 1 and b is comparable to log(1/a).
+
+The two slow signs come from the two minima of a conditioned
+interacting array. This rectangle has two adjacent layers and
+an increasing number of adjacent columns. It is not the isolated
+two-worldline ladder. Nor is it the full spatial R-cube with all
+its original links mobile. Further interior pinning changes the
+transfer law. A continuum lower bound for the unconditioned
+Yang--Mills vacuum cannot be inferred or refuted by (1). The
+result rules out paying for the covariance of conditional means
+by asking for uniform physical contraction through every such
+intermediate strip.
+
+6. Return to the unpinned measure
+
+In each interior x column the y-rectangle connecting the two
+boundary staples has angle pi in these pins; the end columns with
+adjusted staples may be omitted. At any time tick a fixed fraction
+of such angles >=pi-epsilon forces price >=c_epsilon P, since
+each of the columns contains three distinct plaquettes. Thus the
+normalized two-tick kernel marked by this slice event has norm
+<=exp(-c b P) for large b, uniformly on the aligned Wilson
+regulators of AntipodalWilsonStripMismatchBetweenPhysicalSources.txt.
+One can union over polynomially many locations and ticks. This is
+a bound in the homogeneous measure, without conditioning spins
+to be near either of the two minima.
+
+If B is this exceptional event in the retained slab record W, its
+contribution to the covariance of the means satisfies
+ |E[1_B conjugate(E[g(X_0)|W]) E[g(X_n)|W]]|
+   <= ||M_B|| ||g||^2 + ||g||^2-<g,M^n g>.
+Here M_B is the original Perron-normalized marked heat kernel.
+The endpoint polarization proof and union bounds are in
+StoppingAtRareWilsonGuardsInThePhysicalHeatDefect.txt. For any
+putatively soft source with defect o(an ||g||²), such exteriors
+contribute o(an ||g||²) if P grows and b is comparable to log(1/a).
+This explains why even the long plateau proved above leaves
+homogeneous low-energy clustering on the other histories open.
+
+7. Fixed outer time cuts and a scale-matched finite bridge
+
+The slow conditional correlation also occurs on a FINITE open
+time interval with explicitly fixed outer cap configurations.
+At the first and last mobile ticks the missing temporal neighbor
+is an additional external staple. Together with the already
+available y staple choose the two unit staples to sum to the
+original field +e or -e. Where a spatial end is also present
+there are three external staples; three units can have either
+required sum. Each exterior parallel mu-link used in these choices
+adjoins just one boundary spin. All crossing temporal transports
+are identity. Adjust the y (and where necessary x) exterior
+staples only on these end slices. The obtained moving-spin law
+is exactly that of parts 1-3 with free x AND free t ends. The
+fixed mu-links in the two external time slices are the prescribed
+caps. The rectangular adjoint readout uses the same farther-away
+reference staples at both central ports.
+
+Here is a finite-open-time bound that accounts for the end weights.
+Let V(s)>=0 be the total spatial price in a slice after subtracting
+the constants of part 1, w(s)=exp(-b V(s)/2), and
+K(s,s')=w(s) exp(-b d(s,s')) w(s'), with d the sum of temporal
+chord prices. On product Haar, ||w||<=1 and 0<lambda=||K||<=1.
+Testing K on the normalized indicator of the good ground-state caps
+of part 2 gives lambda>=(c b^(-6))^P. For its positive unit Perron
+vector h, lambda h(s)<=w(s)<w,h>, hence <w,h>>=lambda. The
+free-time partition for T ticks is consequently
+  <w,K^(T-1)w> >= lambda^(T-1) <w,h>² >= lambda^(T+1).
+Positivity of the operator is used here, including for odd powers.
+
+If I_t marks D_t bad dimers, the kernel I_t K I_(t+1) has operator
+norm <=exp[-b eta (|D_t|+|D_(t+1)|)/2] by its pointwise bound and
+unit total Haar volume. With no marks it has norm lambda exactly.
+Use I_t²=I_t to factor the open marked product. For every nonempty
+adjacent mark list, division by lambda costs at most exp(C P log b)
+and can be absorbed in half that pair's price under P log b=o(b).
+The endpoint normalization costs at most lambda^(-2), also
+absorbable once when D is nonempty. Every marked time is incident
+to at least one pair if T>=2. Thus, for all such T and large b,
+         Pr(all D bad in the open bridge)<=exp(-eta b |D|/8).
+The bound holds also at the open ends. The FK and planar arguments
+of parts 3-4 apply verbatim with this adjusted constant.
+
+For fixed A>0 choose d=ceil(A P), and keep at least P additional
+ticks on both sides of the two central observations. Their signs
+are centered by the same reflection, of variance one, and their
+connected correlation tends to one. Hence the maximal correlation
+of the two central ports tends to one already in this fully
+specified finite Wilson bridge. At each finite regulator the
+correlation and both endpoint variances depend continuously on the
+exterior and caps: the normalized conditional density is continuous,
+and the zero set of the adjoint readout has Haar measure zero.
+Consequently there are open neighborhoods of such pins with the
+same failure of a uniform contraction factor, of positive original
+finite-regulator probability. No uniform lower probability for the
+neighborhoods is asserted. This strengthens the conditional result
+without changing the distinction between a strip and a fully
+fluctuating spatial cube.

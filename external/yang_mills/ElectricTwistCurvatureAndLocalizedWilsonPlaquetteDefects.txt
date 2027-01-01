@@ -1,0 +1,176 @@
+Electric center-twist curvature and localized Wilson plaquette defects
+
+20 November 2026. All actions below are four-dimensional pure SU(2)
+Wilson plaquette actions with strictly positive coefficients, gauge
+invariance, and time-translation and time-reflection symmetry. The
+coefficients vary in space. This example tests whether estimates on
+all electric center twists, with curvature taken across time periods,
+control the large-time decay of a compact neutral observable.
+The isotropic homogeneous weak-coupling theory is an open case.
+
+1. Statement
+
+Use lattice spacing a=1/q on the cubic spatial torus of even side N,
+with q <= N <= 2q^2. One may keep Na fixed and subsequently increase
+it, or take N=2q^2. Away from O(N^2+log q) plaquette columns per time
+slice the bare action is the isotropic homogeneous one at b=log q.
+The proof permits any prescribed 0<b=b(q)<=C log q, including a
+fixed multiple of log q or a corresponding matched schedule.
+A column consists of the time translates of one plaquette. For
+large q, all seven nonidentity electric center transformations g obey
+
+  0 <= D_g(n) := 1 - Tr(g T^n)/Tr(T^n)
+                <= C N^2 exp[-c n/(1+log q)]                       (1)
+
+for every n with n/q >= T0, for each fixed T0>0. Here T is the
+positive transfer on the gauge-invariant slice Hilbert space.
+For these same actions there are uniformly bounded gauge-invariant
+center-neutral observables F_q in one spatial ball of fixed physical
+size. Their connected infinite-time-vacuum heat converges at every
+fixed T>=0 to
+
+  G(T) = sum_(r>=1) 2^(-r) exp[-2^(-r) T].                         (2)
+
+It clusters, and e^(-1)/(2T) <= G(T) <= 2/T for T>=2. The
+lower bound is one term at r=ceil(log_2 T); the upper follows by
+bounding each term by twice the integral of exp(-Tx) over the
+dyadic interval [2^(-r-1),2^(-r)]. In particular no positive
+physical exponential estimate holds even for this one local source.
+
+2. A bound on the electric twist independent of the interior
+
+Represent every g as a product of spatial center transformations
+multiplying links across coordinate dual planes by -1. Fix one
+plane for each of the three coordinates. At most 3N^2 links are
+used. Temporarily delete the spatial magnetic plaquettes incident
+to these links. Their temporal plaquettes keep their ordinary
+coefficient b. Other spatial and temporal Wilson couplings can be
+arbitrary positive finite numbers in this argument.
+
+In temporal gauge before projecting onto invariant functions the
+transfer is w C w. C is a product of one-link Haar convolutions
+with normalized central densities proportional to exp(b_e Re U);
+Re denotes half the fundamental trace. The magnetic w is the
+positive half-slice weight. Let A be the set of all three planes'
+links. The transfer with the indicated plaquettes deleted factors
+as C_A tensor T_rest. Its restriction to invariant functions is
+formed by inserting the Haar vertex projector in the trace. In
+the resulting integral for Tr(g T_ref^n), each e in A has factor
+
+  k_(n,e)(U_e^(-1) d_tail U_e d_head^(-1) z_e),
+
+where d_v are vertex gauges, z_e=+1 or -1, and k_(n,e) is the
+n-step central convolution density. The remaining kernel is
+nonnegative, by positivity of the original heat kernels and
+magnetic weights. This comparison uses the original gauge
+projection, including the common vertices of the plane and bulk.
+
+The SU(2) Fourier eigenvalues are r_l(b)=I_(l+1)(b)/I_1(b) for
+integer l>=0. The one-link bound r_l(b)<=r_1(b)^l and
+1-r_1(b)>=c/(1+b) are proved in section 1 of
+OriginalWilsonTemporalHolonomyAndChargedThreshold.txt. Thus
+
+  sup |k_(n,e)-1| <= sum_(l>=1) (l+1)^2 exp[-cnl/(1+b)]
+                  <= C exp[-cn/(1+b)]
+
+once n/(1+b)>=1 (enlarging C). Inserting the two signs into the
+same positive integral bounds the relative change by
+exp[C N^2 exp(-cn/(1+b))]-1, uniformly in every bulk parameter.
+There is no bulk dimension or thermal partition prefactor. For
+n/q>=T0 the displayed exponent is small, giving (1) for the
+reference. The sign D_g>=0 follows also from
+D_g=2 Tr_odd(T^n)/Tr(T^n), since g is a commuting involution.
+
+To restore the removed magnetic plaquettes, let epsilon bound the
+absolute log of their half-slice weight. On either parity space
+the positive transfer becomes W T_ref W, where
+exp(-epsilon)<=W<=exp(epsilon). The min-max principle applied
+after substituting y=W x bounds every eigenvalue within
+exp(+/-2epsilon) times its original value. The total and odd
+thermal traces give D_g(n)<=exp(4n epsilon)D_g^ref(n). The same
+argument applies if some additional magnetic plaquettes are also
+deleted in the reference. It proves (1) if epsilon=o(1/(1+b)).
+The quantity epsilon is controlled by the incident spatial
+couplings on the planes, independently of the bulk action.
+
+In particular, write B_g(n)=log[Z_g(n)Z_g(3n)/Z_g(2n)^2],
+Z_g(n)=Tr(g T^n). Positivity of the Wilson path integrals and
+(1) give |B_g(n)-B_1(n)| <= C N^2 exp[-cn/(1+log q)]. This also
+controls any fixed finite linear combination of these relative
+logarithms at positive multiples of n. The conclusion concerns
+the *difference* between twisted and untwisted curvature. It
+places no upper bound on the untwisted three-cover curvature.
+
+3. A bounded elementary-character source and the full vacuum
+
+Take K=floor((log_2 q)/2). Inside a fixed physical ball select
+K disjoint elementary spatial plaquettes away from the three
+planes. For example, choose their locations nearest to distinct
+points along a short segment with displacements 2^(-r)/8 in one
+direction, r=1,...,K, away from the boundary. Their separation
+is at least a constant times q^(-1/2). On all four edges of the
+rth loop choose the temporal coefficient b_r by
+
+  r_1(b_r)^4 = exp[-2^(-r)/q].
+
+This is possible since r_1 is the mean Re U of the one-link
+density, increases strictly by positive variance under tilting, and
+runs from zero to one. Set the spatial coefficient to q^(-12)
+on every plaquette incident to either a chosen loop edge or a
+plane edge. Set all other spacetime coefficients to b=log q.
+The loop temporal coefficients b_r are the only other exceptions.
+In the reference transfer T_ref all these small spatial
+coefficients are temporarily set to zero, so the previous
+epsilon is O((N^2+K)q^(-12))=O(q^(-8)).
+
+On the pre-projection link space the reference is the product
+of kinetic convolutions on the loop edges and a positive transfer
+on the other edges. Normalize by its top eigenvalue, obtaining
+S=C_loops tensor S_rest, with S_rest positive of norm 1. The
+strictly positive kernels have a unique positive vacuum at
+finite cutoff, which is vertex-gauge invariant. This also
+identifies the physical Perron eigenvalue. On the complement of
+the projection P_0 onto constants in all loop links,
+
+  ||S (1-P_0)|| <= max_r r_1(b_r) <= 1-c/q^2.
+
+The Fourier inequality above gives the first bound, and
+2^(-K)>=1/q gives the second. The true normalized transfer V
+satisfies ||V-S||<=C epsilon by the multiplicative perturbation
+W T_ref W and its Perron normalization. Let v be its unit
+positive vacuum. Then <v,(1-S)v><=C epsilon, whence
+
+  ||(1-P_0)v||^2 <= C q^2 epsilon.
+
+Write P_0 v=1 tensor k and k'=k/||k||. Positivity of 1-S in both
+reducing summands also yields <k',(1-S_rest)k'><=C epsilon. Thus
+the true vacuum is within O(q sqrt(epsilon)) in L^2 of
+1 tensor k', and 1-<k',S_rest^n k'><=C n epsilon. This argument
+needs no spectral-gap estimate for the bulk. Also
+||V^n-S^n||<=C n epsilon by a contraction telescope.
+
+Let chi_1 be the ordinary fundamental character. For p_r the
+oriented holonomy of the rth chosen plaquette, use
+
+  F_q = sum_(r=1)^K 2^(-r/2) chi_1(p_r).
+
+Its sup norm is bounded by 2 sum_r 2^(-r/2). The characters are
+orthonormal and centered for product Haar on the loops. Each
+chi_1(p_r) is a kinetic eigenvector with eigenvalue r_1(b_r)^4:
+one independent fundamental matrix coefficient occurs on each of
+its four edges, and that convolution multiplier is unchanged on
+the dual. This local class observable is invariant under every
+electric center transformation, as each loop is contractible.
+
+For n=floor(qT), the preceding estimates imply that the connected
+heat <F_q v,V^n F_q v>-|<v,F_q v>|^2 differs from
+sum_(r<=K) 2^(-r)exp[-2^(-r)n/q] by O(q sqrt(epsilon)+n epsilon).
+Indeed multiplying by F_q is uniformly bounded; on 1 tensor k'
+the mean vanishes and the reference heat is exactly that sum
+times <k',S_rest^n k'>. This proves (2), uniformly over the
+stated spatial sizes at each fixed time. The heat is generated
+by intentionally weak magnetic connections around the selected
+loops. Agreement of almost all plaquette columns with the
+homogeneous action does not establish a continuum field theory
+for these spatially varying couplings or identify a physical
+stress observable of homogeneous four-dimensional Yang--Mills.

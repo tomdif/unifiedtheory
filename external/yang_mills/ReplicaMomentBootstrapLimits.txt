@@ -1,0 +1,144 @@
+LIMITS OF SOURCE REPLICA MOMENT BOOTSTRAPPING
+2026-11-17. Direct source-specific attempt after ReplicaQuarterSourceRecovery.
+
+STATUS
+No Yang--Mills mass gap or improved physical decay rate is proved here.
+The quarter-source recovery theorem remains valid. This note records an
+exact extension of its Holder calculation and the failed step in trying
+to replace its thermal input by source moments and reflection positivity.
+The spectral examples below test an inference; they are NOT counterexamples
+to Yang--Mills or to the granted construction. No diagnostic was run.
+
+1. EXACT 2k-COPY HOLDER BOUND
+
+Take an original finite-cutoff periodic transfer T=K/lambda0 with simple
+Perron vector h, normalized so 0<T<=I. Suppose its actual temporal period
+is 2kr fine steps, k>=2, and the complete source F fits an r-step slab
+with the prescribed positive margins. Let B_F be its normalized complete
+slab kernel and
+ A_F=T^((k-1)r) B_F, Z=Tr T^(2kr), X=B_F B_F*.
+
+Assume this PARTICULAR 2k-copy geometry has been priced under the same
+original law and calibration, giving
+                    Tr X^k <= D_(F,k)^(2k) Z.             (1)
+The trace is the exact alternating F/reflected-F repeated source array,
+with all cross terms and the original partition retained. For k=2, (1)
+is the proved all-period source bound in ReplicaQuarterSourceRecovery.
+
+For any spectral projection Q commuting with T, Schatten Holder with
+exponents k and k/(k-1) gives
+
+ ||Q A_F||_HS^2/Z
+   =Tr[X Q T^(2(k-1)r)]/Z
+   <=(Tr X^k)^(1/k) (Tr Q T^(2kr))^((k-1)/k)/Z
+   <=D_(F,k)^2 [Tr(Q T^(2kr))/Z]^(1-1/k).                (2)
+
+In particular, for Q=I-|h><h|,
+
+ ||Q A_F||_HS^2/Z <=D_(F,k)^2 [(Z-1)/Z]^(1-1/k).          (3)
+
+Thus replication improves the quarter exponent 1/2 toward 1. Even if
+one grants arbitrarily large k and a k-independent D_F, the right side
+still contains the thermal excited fraction. It does not tend to zero
+unless an additional estimate controls that fraction or its source-
+weighted replacement. Source normalization cannot remove it.
+
+There are also real geometry/constant qualifications before (1) can be
+used for growing k:
+ - The accepted schedule guarantees divisibility by FOUR. It does not
+   automatically guarantee a tiling into an arbitrary 2k equal slabs.
+ - A fixed source duration plus margins places a lower physical bound on
+   ar. At a given period this bounds the number of equal replicas.
+ - The generic fixed-arity placement proof has arity 2kq for a q-field
+   word. Its finer margin scale and UV threshold can depend on k, and
+   Wcmain's cost at that finer scale can grow. A regular aligned array
+   might avoid this loss, but its geometry and uniform costs require a
+   proof; the arbitrary-arity statement alone does not provide them.
+ - Any k depending on the cutoff or period must respect the construction's
+   mesh-first order. A collection of fixed-k receipts is not a uniform
+   moving-k receipt.
+
+Equation (2) also controls a specified ABSOLUTE transfer-energy band by
+its actual thermal fraction. A low physical difference energy E_i-E_j
+does not imply either absolute index lies in such a band. No replacement
+of the complete two-boundary physical source by that band is justified.
+
+2. DYADIC LOG-CONVEXITY POINTS IN THE WRONG DIRECTION
+
+For a finite positive spectral measure nu on [0,infinity), write
+ C(t)=integral exp(-tE) dnu(E).
+Cauchy--Schwarz gives
+                    C(t)^2 <= C(0) C(2t).                (4)
+It is a LOWER bound on the later correlation. It cannot supply the upper
+multiplicative contraction required to iterate a one-source polynomial
+bound into exponential decay.
+
+An explicit gapless measure makes the failure exact:
+                dnu(E)=E exp(-E) dE, E>0,
+                C(t)=1/(1+t)^2, C(0)=1.                 (5)
+Its reflected kernel C(s+t) is positive, since every finite Gram form is
+the integral of |sum_j c_j exp(-t_j E)|^2. It has precisely inverse-square
+heat decay and nonzero spectral mass arbitrarily close to zero.
+Moreover
+ C(t+s)/C(t) ->1 as t->infinity for each fixed s>0,
+ C(kt)^(1/k)=(1+kt)^(-2/k) ->1 as k->infinity.             (6)
+Thus small values of C(t) and bounded replica roots do not imply a common
+strict physical-time contraction. Requiring those roots to stay below a
+fixed number less than one would insert the missing exponential estimate.
+
+Even arity-uniform bounded operator moments and Hilbert reflection
+positivity do not repair this particular inference. For an analytic
+spectral test, take H=0 on a vacuum line and H=E on L2(nu), with nu from
+(5). Let psi be the unit constant vector in L2(nu), and
+ A=|psi><Omega|+|Omega><psi|. Then A=A*, ||A||=1, and
+ <Omega,A exp(-tH) A Omega>=C(t).
+Every time-ordered vacuum word of copies of A and positive heat factors
+has absolute value at most one, at every arity. Its reflected Grams are
+positive by the Hilbert-space factorization. The spectrum is still gapless.
+This tests only moment/semigroup/reflection reasoning. It does not assert
+four-dimensional Wilson locality, its transfer trace, or its RG contracts.
+
+3. IMPROVING EVERY POWER WOULD STILL REQUIRE CONSTANT CONTROL
+
+Even a hypothetical improvement from t^-2 to every inverse power would
+not itself prove a gap. For example the finite measure
+                  dnu_flat(E)=exp(-E-1/E) dE, E>0
+has support arbitrarily close to zero. For every integer n>=0,
+ exp(-1/E)<=n! E^n,
+so its low-energy mass is bounded by n! E^(n+1)/(n+1), and its heat
+transform has bounds of every inverse power with n-dependent constants.
+Nevertheless, integrating over E in [t^(-1/2),2t^(-1/2)] gives, for t>=1,
+ C_flat(t)>=t^(-1/2) exp(-3 sqrt(t)-2/sqrt(t)).             (7)
+No fixed positive exponential rate can bound this from above.
+
+To force a spectral interval to be empty by sending an exponent to
+infinity, the constants must have a sufficiently controlled exponential
+root. Repeated SOURCE insertions change the observable and do not by
+themselves give such higher-order energy bounds on the SAME spectral
+measure. The actual arity and separation costs cannot be discarded.
+
+4. WHAT SURVIVES THE CONNECTED SUBTRACTION
+
+At the original four-quarter geometry let Y=T^(2r), X=B_F B_F*, and
+g=Tr(XY)/Z=G(F,F). An exact source-specific Schur residual is
+
+ Tr[(X-gY)^2]/Z = Tr X^2/Z - g^2 >=0.                    (8)
+
+It subtracts the disconnected pair contribution before estimating. The
+proved four-copy budget gives an upper bound D_F^4 for its first term;
+it gives no distance-dependent smallness for the difference in (8).
+Positivity is a sign statement, not a strict contraction. For complex
+source families, polarization requires all mixed pair kernels as well;
+controlling X alone loses their polar/phase information.
+
+The current t^-2 result for the accepted continuum cannot simply be
+applied at a separation proportional to the finite torus period before
+its mesh and volume limits. A uniform finite-torus connected-source
+estimate, or a genuine relative conditional estimate, would be additional
+input. None was obtained in this pass.
+
+The exact failed step is therefore quantitative: separated all-period
+moment budgets control the SIZE of complete replicated sources, while
+the needed common physical exponent requires a STRICT relative bound
+on the surviving connected or low-energy contribution. Equations (2),
+(4), and (8) do not supply that strict bound.

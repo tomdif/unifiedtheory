@@ -1,0 +1,254 @@
+THE FLAT SECTOR: EXACT QUARTIC REDUCTION AND A LOGARITHMIC AUXILIARY SLOWDOWN
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical fixed-volume estimates; diagnostics are not Lean verification.
+
+1. Result and what it changes
+Fix a periodic N^4 lattice, N>=4, with V=N^4 sites. Use the full SU(2)
+Wilson action S=sum_p(1-Re H_p), normalized product Haar measure dU,
+ Z_N(beta)=integral exp(-beta S)dU,
+ A_beta=-Delta+beta grad S dot grad,
+and the unit-S3 link metric. All constants below may depend on N.
+There are positive finite c_N,C_N and beta_N such that
+ c_N beta^(-p_N) log(beta) <= Z_N(beta)
+              <= C_N beta^(-p_N) log(beta),
+ p_N=(9V-3)/2, beta>=beta_N.                              (1)
+These are two-sided order bounds, not a computed leading asymptotic constant.
+
+For F(U)=Re W_0(U), the trace of a straight winding loop of N links,
+ E_beta F=0,
+ c_N/log(beta) <= E_beta(1-F^2) <= C_N/log(beta).           (2)
+In particular Var_beta(F)=1-O(1/log(beta)). Its exact Rayleigh quotient is
+ R_beta(F)=N E_beta(1-F^2)/E_beta(F^2)
+                         =Theta_N(1/log(beta)).           (3)
+Consequently the gauge-invariant scalar auxiliary gap satisfies
+                   alpha_GI,N(beta)<=C_N/log(beta).      (4)
+No LOWER bound on this gap follows from this trial function.
+
+This is an obstruction to a beta-independent positive lower bound for
+the auxiliary gap, even at fixed lattice size. It is not an obstruction
+to the physical mass gap. The fixed-N beta->infinity limit here is not
+the joint volume/cutoff limit required by the original problem. It also
+does not exclude very low eigenstates localized in rare nonflat regions.
+
+2. Classify only the zero-action set
+Since every plaquette term is nonnegative, S=0 exactly when every
+plaquette holonomy is1. A flat field is determined, up to gauge, by four
+commuting SU(2) winding holonomies. Commuting noncentral SU(2) elements
+have a common axis, so these can be simultaneously put in one torus.
+If all four holonomies are central, their signs give16 gauge orbits.
+Write C for the union of these16 compact orbits.
+
+At a noncentral flat field the stabilizer has dimension1; its orbit
+dimension is3V-1. Four toron angles add four independent zero directions.
+The full action Hessian has kernel dimension3V+3, precisely the tangent
+space to the regular flat set, and is positive on its normal complement.
+One way to verify the kernel count is the flat covariant Fourier complex.
+The neutral color has V-1 gauge directions and four harmonic1-cochains.
+The charged complex color has a nontrivial twist in at least one direction,
+so its curl kernel is exactly its V-dimensional gauge image, with no
+harmonic1-cochains. Realifying gives(V-1)+4+2V=3V+3.
+
+Thus the regular flat set is Morse--Bott with normal dimension9V-3.
+On any compact part away from C, ordinary normal-coordinate integration
+is bounded above and below by constants times beta^(-(9V-3)/2).
+All constants here are fixed-volume constants. A uniform lower normal
+Hessian bound is NOT claimed as a central orbit is approached.
+
+The full zero-action set is compact. Outside a fixed neighborhood of it,
+S has a positive minimum, so that region contributes at most exp(-c_N beta)
+to Z and to integrals of bounded observables. This statement concerns
+ordinary Gibbs integrals, not weights involving an unknown eigenstate.
+
+3. A nonsingular coordinate chart at a central orbit
+Work first near the identity flat field. Identify a link logarithm with
+an imaginary quaternion b_e in R^3. Let d0 be the ordinary site-to-link
+difference and use the Euclidean Coulomb slice ker d0*. Split it as
+ b_(x,mu)=a_mu+w_(x,mu),
+ sum_x w_(x,mu)=0 for each mu, d0* w=0.
+There are12 constant coordinates a and h_N=9(V-1) hard coordinates w.
+The latter count follows equally from the three transverse polarizations
+times three colors at each nonzero Fourier momentum.
+
+Take gauge parameters g_x with sum_x g_x=0. The map
+ (g,a,w) -> exp(g_x) exp(a_mu+w_(x,mu)) exp(-g_(x+mu))    (5)
+has invertible differential at zero: im d0 and ker d0* are complementary,
+and d0 is injective on mean-zero site parameters. The inverse function
+theorem gives a genuine local coordinate chart on the FULL configuration
+manifold, with a smooth positive Haar density. Its Jacobian is bounded
+above and below on a sufficiently small fixed box. Gauge parameters are
+integrated, not set to zero in the Wilson probability measure.
+
+The global SU(2) stabilizer has deliberately not been divided out of the
+12 constant coordinates. No singular orbit determinant appears in (5).
+Gauge translates of this chart give a finite cover of the central orbit.
+The other15 central orbits are its images under center-valued flat link
+multiplications, which preserve S, Haar measure, and the product metric.
+
+4. Complete the hard squares exactly, keeping the quartic part
+Translation invariance implies
+          partial_w S(exp(a+w)) evaluated at w=0 is zero
+for EVERY sufficiently small a, including noncommuting a. The derivative
+at a spatially constant field is spatially constant in each link direction,
+whereas w has zero spatial mean in each direction. No equation of motion
+for the soft coordinates is assumed.
+
+At a=0 the hard Hessian is the ordinary curl-square operator. On this
+slice its eigenvalues are
+ eta(p)=4 sum_mu sin^2(p_mu/2), p!=0,
+with three transverse polarizations and three colors. Hence its minimum
+is4sin^2(pi/N)>0. Continuity gives a fixed positive hard Hessian throughout
+a sufficiently small (a,w) box; this box can depend on N.
+
+Taylor's integral formula, using the exact hard critical point w=0, is
+ S(exp(a+w))=S(exp(a))+(1/2)<w,B(a,w)w>,
+ B(a,w)=2 integral_0^1(1-t) partial_w^2 S(exp(a+tw))dt.
+The symmetric matrix B is smooth and positive on that box. Therefore
+ y=B(a,w)^(1/2)w is a local change of variables, with smooth positive
+Jacobian, after shrinking the box. It gives the EXACT identity
+                  S=S_const(a)+(1/2)|y|^2.               (6)
+The coordinate image contains a smaller fixed product box and lies in a
+larger fixed product box. The same is true uniformly after a finite cover.
+This controls integration from both sides; an unbounded coordinate domain
+or an exact factorization of the Haar density is not assumed.
+
+For q_mu=exp(a_mu), put b_mu=Im q_mu=sin(|a_mu|)a_mu/|a_mu|.
+This is another smooth local coordinate change with bounded positive
+Jacobian. The quaternion commutator identity gives
+ 1-Re(q_mu q_nu q_mu^-1 q_nu^-1)=2|b_mu cross b_nu|^2.
+There are V copies of each plaquette orientation, so
+ S_const(a)=2V Q(b),
+ Q(b)=sum_(mu<nu)|b_mu cross b_nu|^2, b in R^12.          (7)
+This is an EXACT quartic polynomial in b, not the first term of a
+truncated action expansion. Combining (5)-(7), the full density in each
+chart is a bounded positive smooth factor times
+                 exp(-2V beta Q(b)-beta |y|^2/2) dg db dy.
+Integrating g and y produces two-sided comparisons with beta^(-h_N/2)
+times the cutoff quartic integral below. The bounded density factor is
+retained through comparison constants; it is not declared independent.
+
+5. An elementary quartic integral estimate
+For a fixed small r>0 define
+ I_r(kappa)=integral_(|b|<=r) exp(-kappa Q(b))db,
+ J_r(kappa)=integral_(|b|<=r)|b|^2 exp(-kappa Q(b))db.
+For sufficiently large kappa, depending on r,
+ I_r(kappa)=Theta_r(kappa^-3 log(kappa)),
+                      J_r(kappa)<=C_r kappa^-3.          (8)
+Here is a direct proof which includes the singular commuting configurations.
+
+Partition into the four choices of largest column b_mu, ignoring tie sets
+of measure zero. Call that column b_0=R n, n in S2. Write the other three
+as b_i=x_i n+y_i with y_i perpendicular to n. Then |x_i|,|y_i|<=R and
+                   Q>=R^2 sum_i |y_i|^2.                (9)
+The measure of b_0 is R^2 dR dOmega; the three x_i have volume at most
+(2R)^3. Integration over the six y-coordinates is bounded by
+ C min(R^6,kappa^-3 R^-6). Thus
+ I_r(kappa)<=C integral_0^r min(R^11,kappa^-3 R^-1)dR.    (10)
+For kappa r^4>=1 the last integral is exactly
+ kappa^-3[1/12+log(r kappa^(1/4))].
+Also |b|^2<=4R^2 on this sector, so the same calculation gives
+ J_r(kappa)<=C integral_0^r min(R^13,kappa^-3 R)dR
+ =C[(1/2)r^2 kappa^-3-(3/7)kappa^(-7/2)]
+ <=C r^2 kappa^-3.                                    (11)
+
+For a lower bound keep b_0=R n, 0<R<r/2, and impose
+ |x_i|<=R/4,
+ |y_i|<=min(R/4,1/(4sqrt(kappa)R)).
+These configurations lie in the ball |b|<=r since |b|^2<=11R^2/8.
+The cross terms of the other three columns obey
+ Q<=2R^2 sum_i |y_i|^2, hence kappa Q<=3/8.
+Integrating this region gives a positive constant times
+ integral_0^(r/2) min(R^11,kappa^-3 R^-1)dR.
+This has the same kappa^-3 log(kappa) order as (10), proving (8).
+The split at R=kappa^-1/4 is essential; continuing a transverse Gaussian
+all the way to R=0 would instead give a divergent integral.
+
+The logarithm reflects the borderline dimension four. The large-R valley
+factor for D constant SU(2) matrices is proportional to R^(3-D)dR; D=4
+gives dR/R. This mechanism is established background, not a novelty claim.
+For primary context on bosonic matrix-integral convergence see Austing and
+Wheater, The Convergence of Yang-Mills Integrals:
+https://arxiv.org/abs/hep-th/0101071 . The finite-cutoff bounds above and
+their use in the full finite-lattice measure are derived here explicitly.
+
+6. Put the full partition function back together
+The hard dimension is h_N=9(V-1). Equations(6)-(8) give central-chart
+contributions of order
+ beta^(-h_N/2) beta^-3 log(beta)
+                    =beta^(-(9V-3)/2) log(beta).          (12)
+One smaller product chart provides a lower bound. Finitely many charts
+give the upper bound near all16 central orbits. The remaining regular
+flat set is compact after these neighborhoods are removed, and section2
+gives a contribution O(beta^-p_N). The complement of a flat neighborhood
+is exponentially small. This proves (1), with no assumption classifying
+positive-action critical points or their low-state weights.
+
+This reasoning uses exact changes of variables, fixed bounded Jacobians,
+and an elementary cutoff integral. No replacement of the full Wilson law
+by a Gaussian probability distribution is made.
+
+7. A global gauge-invariant trial function with a computable energy
+Let W_0 be a straight winding loop at a fixed transverse location and
+F=Re W_0. Multiply every direction0 link crossing the periodic cut by-1.
+Every plaquette contains either zero or two such links, so S and Haar
+measure are unchanged. W_0 changes sign. Thus E_beta F=0 exactly.
+
+Differentiate F in the three unit left-invariant directions at each of
+its N distinct links. For each link the three squared derivatives sum
+to |Im W_0|^2=1-F^2. Hence on the FULL configuration space,
+                        |dF|^2=N(1-F^2).                 (13)
+F is gauge invariant and smooth, and (13) gives its exact Rayleigh quotient.
+
+At every central flat orbit W_0=+1 or-1. The nonnegative function
+G=1-F^2=|Im W_0|^2 vanishes to second order there. In the coordinates
+of sections3-4, uniformly on sufficiently small fixed chart boxes,
+                         G<=C_N(|b|^2+|y|^2).             (14)
+This also follows directly from the Lipschitz product formula for W_0
+and the bounded derivatives of the coordinate maps.
+
+The numerator integral of G over these charts is bounded by
+ C_N beta^(-h_N/2)[J_r(2V beta)+beta^-1 I_r(2V beta)]
+                              <=C_N beta^-p_N.           (15)
+The beta^-1 comes from a hard Gaussian second moment; it is not dropped.
+The regular flat region contributes at most C_N beta^-p_N because G<=1.
+The remaining region is exponentially small. Divide by the LOWER bound
+in(1) to obtain the upper bound in(2).
+
+For the lower bound, choose a regular flat configuration whose direction0
+winding has trace0, with the other three windings equal to1. A fixed
+small patch of its regular flat manifold has G bounded below by a positive
+constant. Its fixed tubular neighborhood contributes at least c_N beta^-p_N
+to the numerator by the positive normal Hessian. Divide by the UPPER bound
+in(1) to obtain the other inequality in(2). Equations(3)-(4) now follow.
+
+More generally, the ordinary Wilson measure outside any fixed neighborhood
+of the16 central flat orbits is O_N(1/log(beta)). By center symmetry,
+disjoint equally chosen neighborhoods of those orbits each have limiting
+probability1/16. These are finite-volume Gibbs statements; they do not
+license the same substitution for an eigenstate-weighted measure.
+
+8. Remaining proof obligation
+The negative-curvature arguments can exclude low-eigenstate weight near
+the named nonflat flux families. The flat calculation above shows why a
+constant-in-beta auxiliary coercivity estimate is the wrong next target.
+A possible route would need a sufficiently strong beta- and N-dependent
+LOWER bound, or a direct estimate for the physical transfer operator.
+Neither is established here. The trial quotient provides an upper bound
+only, and other rare configurations could make the true auxiliary gap
+much smaller. No conclusion about exponential physical-time correlation
+decay or a positive continuum mass has been reached.
+
+FOLLOW-UP IN THIS TURN: FlatSectorLowStateExclusion.txt proves a polynomial
+Poincare bound for the actual Wilson law conditioned on a fixed connected
+neighborhood of ALL flat fields, and uses it to exclude actual gradient
+weight there when lambda is sufficiently small. This is a conditional
+lower bound, not a lower bound for the global auxiliary gap in(4).
+
+Diagnostic: scripts/probe_yang_mills_flat_quartic_slowdown.py.
+Record: tmp/ym-flat-quartic-slowdown-diagnostic.json.
+The script checks the original Wilson commutator identity, hard-coordinate
+stationarity, flat Fourier energy, center symmetry and the exact winding
+gradient identity. It also checks the cone inequalities and evaluates a
+reduced quartic integral as a separate quadrature diagnostic. It does not
+compute coordinate covering constants/Jacobians, simulate the full Wilson
+measure, compute a Wilson eigenstate, or verify the analytical theorem
+in Lean. Volume-uniformity and the physical mass gap remain unproved.

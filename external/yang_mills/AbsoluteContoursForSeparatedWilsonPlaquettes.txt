@@ -1,0 +1,322 @@
+ABSOLUTE CONTOUR ESTIMATES FOR SEPARATED NEUTRAL WILSON PLAQUETTES
+Analytical estimate, 18 November 2026.
+
+Use the original finite four-dimensional SU(2) Wilson weight
+w=exp(beta sum_p tr(U_p)/2), with Haar probability on each positive
+edge, beta>=1, and side lengths at least four. Constants added to the
+action have no effect. Set
+
+           Q_p=beta(1-Re U_p)-c_p,         Q_q=beta(1-Re U_q)-c_q
+
+for any real constants, including the respective actual means. Here
+Re U_p denotes the half trace on SU(2). Its holomorphic extension
+to SL(2,C) is the half trace, with oriented inverses retained. Write
+Z for the real Wilson integral. One may take two distinct spatial
+plaquettes at any fixed positive physical time separation, when both
+fit strictly inside an admitted torus or positive slab. The following
+estimates concern attempts to bound the signed two-point integral by
+integrating the absolute value of its deformed full density.
+
+1. Uniform anticoncentration under real boundary conditions
+
+Condition on every link except one edge of p. Multiplication by fixed
+quaternions and inversion preserve Haar. In coordinates for U_p its
+conditional density on the unit three-sphere is proportional to
+exp(h dot U_p), |h|=kappa<=6 beta. Write theta=acos(Re U_p) and
+phi for the polar angle of h (irrelevant at kappa=0). The normalizer
+is at least c exp(kappa)/(1+kappa)^(3/2): integrate on a cap of
+angular radius (1+kappa)^(-1/2) about the preferred direction.
+The theta density is consequently bounded by
+
+ C (1+kappa)^(3/2) sin(theta)^2 exp[-kappa(1-cos(theta-phi))]
+                         /[1+kappa sin(theta)sin(phi)].               (1)
+
+Indeed the integration over the imaginary direction on S^2 gives
+sinh(z)/z, z=kappa sin(theta)sin(phi), at most C exp(z)/(1+z).
+If sin(phi)>=sin(theta)/2 then sin(theta)^2 divided by the denominator
+is at most C/(1+kappa). Otherwise sin(theta)<=2|theta-phi| and
+1-cos(theta-phi)>=2(theta-phi)^2/pi^2. The Gaussian factor yields
+the same bound for kappa>=1; bounded kappa is immediate. The density
+in (1) is therefore <=C sqrt(1+kappa) uniformly.
+
+For 0<=u<v<=pi,
+cos(u)-cos(v)=2sin((u+v)/2)sin((v-u)/2)>=2(v-u)^2/pi^2.
+Thus an interval of length 2 epsilon for beta(1-cos theta) has
+preimage of length <=C sqrt(epsilon/beta). On the conditioned
+Wilson law, uniformly even at either pole and for any center c,
+
+                 Pr(|beta(1-Re U_p)-c|<epsilon) <= C sqrt(epsilon).
+
+The same holds after removing the conditioning, including when an
+arbitrary other boundary is retained, provided this link of p stays
+free and its six staples have the original bounded couplings. Apply
+the separate estimates at p and q and a union bound, choosing a
+fixed small epsilon so both absolute values exceed epsilon with
+probability at least 1/2. In particular
+
+                           E |Q_p Q_q| >= epsilon^2/2.                (2)
+
+No two-plaquette independence, pressure asymptotic, or mass input
+is used. The bound remains valid for p=q.
+
+2. Every deterministic half-edge complex rotation
+
+Choose any L_(v,e) in SL(2,C) at each endpoint of every spatial or
+temporal edge. Deform each positively oriented edge from v to u by
+U_e -> L_(v,e) U_e L_(u,e)^(-1). The pullback of the holomorphic Haar
+volume form is unchanged. For ANY gauge-invariant holomorphic G on
+the complexified finite lattice, including w times complex centered
+Wilson polynomials, one has
+
+                   integral |G(deformed U)| >= integral |G(U)|.      (3)
+
+All norms in this formula integrate product real Haar on the parameters
+U. Take a polar decomposition L_(v,e)=exp(X_(v,e)) W_(v,e) with X
+Hermitian traceless and W unitary. The two unitary factors on each
+edge can first be absorbed into Haar. Set L=exp(zX) and call the
+deformed integrand G_z. On a vertical line z=s+it the L1 norm
+equals the norm at s, by the same real unitary shifts. The function
+log ||G_s||_1 is convex on the real line: apply the scalar three-lines
+inequality to the pairing of G_z with an L-infinity test of norm one,
+then take the supremum. The factors at finite real s range over a
+compact set, uniformly in t on a fixed vertical strip. Integrability
+and holomorphy in these pairings follow there by compactness.
+
+At s=0 the derivative of ||G_s||_1 equals the integral of the real
+part of (conj G/|G|) times the infinitesimal variation. If G does
+not vanish identically, its real zero locus has Haar measure zero
+by real analyticity on the connected compact group (and uniqueness
+from the real form). Bounded first derivatives suffice for dominated
+convergence. The derivative is real-linear in all traceless X_(v,e).
+Under real site gauges both G and Haar are invariant. Thus its value
+is unchanged by simultaneous independent conjugations X_(v,e) ->
+Ad(g_v)X_(v,e) at each v. Averaging g_v annihilates every generator,
+and linearity makes the derivative zero. Convexity gives (3).
+The same proof works with fixed boundary data for rotations supported
+at free gauge vertices where invariance is available. On a torus it
+allows arbitrary deterministic half-edge data. Equations (2)-(3)
+give a fixed positive lower bound on the absolute marked integral
+divided by Z, independent of physical or lattice separation.
+
+There is also a direct cost for the unmarked density. For a simple
+plaquette its expected complex half trace under the original law after
+L=exp(sX) is its original mean times the product, over its four corners,
+of tr[exp(-sX_in)exp(sX_out)]/2. Insert independent real vertex
+gauges; the resulting corner matrices average to their scalar half
+traces. For X=x dot sigma in Pauli coordinates the real corner
+factor is at least 1+s^2 |x_in-x_out|^2/2. This follows from
+cosh(a-b)-1>= (a-b)^2/2 and sinh(a)sinh(b)>=ab for a,b>=0.
+Jensen for the absolute Wilson weight gives a lower bound on the log
+price of (beta s^2/2) sum_p E Re U_p sum_(v in p)|x_in-x_out|^2
+when E Re U_p>=0. On the matched homogeneous trajectory these means
+are 1-O(1/beta) by the one-face moment bound. The corner graph at
+each vertex is the complete four-partite graph with two half-edges
+per axis. Its first nonzero Laplacian eigenvalue is six. The sum
+therefore controls six times the squared distance from the common
+site-gauge generator at each star. This cost is localized at stars.
+
+3. Adaptive deformations, zero surfaces, and the first variation
+
+The arguments here assume a legitimate holomorphic cycle homotopy
+for the full marked integral, with its actual pullback Jacobian. If
+all marked links are kept real and the deformation acts fiberwise
+on the other variables leaving those marks fixed, apply the triangle
+inequality on each fiber. The undeformed conditional Wilson
+partition is positive, so even a field-dependent interior contour
+has absolute integral at least the original absolute integral. The
+same conclusion holds if the homotopy maps the real nodal boundaries
+of a real marked integrand into its holomorphic zero set throughout.
+Stokes on each sign domain preserves the integral on that domain:
+the holomorphic top form is closed and its pullback vanishes on the
+moving nodal side. Add the absolute values of these separate periods.
+For disjoint Q_p,Q_q with both centers in (0,2beta) the two regular
+level sets give smooth sign domains with corners (a shift by c_p is
+already included in Q_p). Arbitrary remote physical time is allowed.
+
+There is also a local barrier when such a sign boundary does move.
+Let G=Q_p Q_q w be the real marked density relative to real Haar.
+Suppose the contour starts in the imaginary direction of a real
+analytic field X, possibly chosen from all the link variables. For
+the imaginary analytic flow the pulled-back density (including the
+Jacobian) is G_t=G+it div_Haar(GX)+O(t^2) uniformly at small t on
+the compact real manifold. If X crosses any regular portion of G=0,
+div(GX)=XG is bounded away from zero on a smaller open patch of
+that surface. Globally |Re G_t|>=|G|-C t^2. In the patch use r=G
+as a real coordinate normal to the surface. On C_1 |t|<|r|<delta,
+for fixed small delta and large C_1,
+
+            |G_t|-|Re G_t|=(Im G_t)^2/(|G_t|+|Re G_t|)
+                            >= c t^2/|r|.
+
+Integration shows integral |G_t|-integral |G| >=
+c' t^2 log(1/|t|)-C' t^2>0 for small nonzero t. The constants
+depend on the field, marks and cutoff. If the real generator is
+tangent along the regular source level sets everywhere, its real
+analytic flow preserves them; analytic continuation in its small
+flow parameter keeps their images in the holomorphic zero set.
+Neither local conclusion asserts a global minimum over arbitrary
+deformations that move the marked zero sets by a finite amount.
+
+4. Removing one link of each mark before taking absolute values
+
+Take disjoint marked plaquette stars and keep the other data fixed.
+In a common quaternion frame for one marked link q, let v_i, i=1..6,
+be its six unit staple directions, oriented so the six face half
+traces are q dot v_i. They include the marked spatial plaquette,
+with direction v_p. Write H=sum_i v_i and hat H=H/|H| when |H|>0.
+Exactly integrating the marked link gives the residual
+
+   Qbar_p=beta [1-r_1(beta |H|) v_p dot hat H]-c_p,
+       r_1(k)=I_2(k)/I_1(k).                                         (4)
+
+The product involving hat H is taken as zero when H=0. The mean q
+of the vMF link is r_1 hat H, proving (4) without approximation.
+
+For the actual homogeneous centering c_p=E beta(1-Re U_p), (4)
+has a nonconstant limit law on the matched meshes. Use the finite-
+stencil rooted Maxwell limit in NeutralPlaquetteMicroscopicWardLimit
+and its price mean tending to 3/4. Bring the six signed plaquette
+fluxes B_i to the frame of this link, orienting each as the variation
+at q. Equivalently these are the scaled imaginary parts of v_i
+relative to q, up to a common sign and orthogonal frame. Finite
+changes of local root frames cost o(1) in probability. In this
+frame v_i has real component 1-O_P(1/beta) and imaginary part of
+order beta^(-1/2). It follows that |H|=6+O_P(1/beta) and
+
+  beta(1-v_p dot hat H) => |B_p-(sum_i B_i)/6|^2/2,
+  beta(1-r_1(beta |H|)) -> 1/4 in probability.
+
+The first identity uses half the squared quaternion chord, the second
+uses 1-r_1(k)~3/(2k). Per color the limiting covariance of B_p is
+1/2. The sum of the six appropriately signed stencils is the exact
+four-dimensional curl of the unit edge, fixed by the free covariance
+projection. Thus its variance is 6, and its covariance with B_p is
+1. The variance of B_p-(sum B_i)/6 is 1/3 per color, and the three
+limiting colors are independent Gaussian variables. Altogether
+
+                 Qbar_p => (1/6) chi-square(3) - 1/2.                (5)
+
+Its limiting law has variance 1/6; the original one-face higher
+moments and conditional Jensen also give convergence of the variance.
+Equation (5) is for a specified plaquette under the matched Wilson
+law, including its true surrounding staples. The lower bound (2)
+did not need these additional microscopic inputs.
+
+The limit in (5) has no atom at zero. Applying the same single-mark
+anti-small-ball and union argument now gives E|Qbar_p Qbar_q|>=c on
+the fine tail for two separated stars, uniformly in their separation.
+The two selected links are conditionally independent when no plaquette
+uses both. One can therefore deform the selected marked link at each
+star AND any remote unmarked bulk links, even adaptively, retaining
+the other staple coordinates real and fixed. On each such fiber the
+signed undeformed integral is the common Qbar_p Qbar_q times the
+positive unmarked integral. The triangle inequality gives the stated
+positive absolute lower bound once these retained data are averaged.
+There is no lower bound here on the signed physical correlation.
+
+5. Contact fluctuations for arbitrary signed plaquette smearings
+
+The absolute obstruction persists for spacetime averages and for
+linear combinations of plaquette orientations. Let
+
+     X=sum_p a_p beta(1-Re U_p)-c,    Y=sum_p b_p beta(1-Re U_p)-d
+
+with real coefficients and arbitrary real centers. Assume the two
+supports have disjoint fixed-width plaquette neighborhoods (in
+particular no action face joins their private edges below). At every
+beta>=1 in the original Wilson law,
+
+                     E |XY| >= c_0 ||a||_2 ||b||_2.                   (6)
+
+Here ||a||_2^2=sum_p a_p^2 with no change of normalization. The
+constant is independent of the support sizes, positions, coefficients
+and the number of unmeasured links. The proof also applies in a
+real Wilson slab with the marked supports strictly inside; the same
+lower bound holds conditional on the complementary links described
+next. It needs no weak-coupling pressure estimate.
+
+For each p designate two opposite edges, the same choice on translates.
+Color these plaquettes with a bounded number of colors so the pairs
+for different faces in one color are disjoint and no Wilson face
+uses private edges from two such pairs. A greedy coloring works
+since each pair has bounded-degree conflicts. Choose a color in
+each mark carrying a fixed fraction of its squared coefficients.
+Condition on all links except the resulting private pairs. Under this
+conditioning the pairs are independent across both marks. The two
+edges in one pair occur together in precisely their designated
+plaquette. Consequently their nonconstant contribution to the
+corresponding mark is, up to sign,
+
+       Z_i(q,v)=beta [a_i q dot Rv + b_i dot q + c_i dot v],          (7)
+
+where R is orthogonal on quaternions and b_i,c_i are fixed with no
+size or sign restriction. One may absorb inversions into the
+orthogonal coordinates. The marked face supplies a_i; every other
+marked face involving the pair sees at most one of its two links.
+There is a constant independent of all these data such that
+
+       E_pair |Z_i(q,v)-u| >= c_1 |a_i| for every real u.             (8)
+
+Here is a direct proof of the L1 estimate. Take orthonormal imaginary-
+quaternion bases A_i,B_j generating left multiplication at q,v.
+The tangent overlaps satisfy
+
+ sum_(i,j)[(A_i q) dot R(B_j v)]^2
+       = tr[(I-qq^T)(I-(Rv)(Rv)^T)] = 2+(q dot Rv)^2 >= 2.
+
+At the input (q,v) choose one maximizing |.| and fix a deterministic
+tie rule. Choose each of its two signs so the corresponding first
+directional derivative of the conditional log Wilson density is
+nonnegative; the sign at a tie can be chosen arbitrarily. For a
+small universal c_2>0 set h=c_2/sqrt(beta) and make the two changes
+q'=exp(+/-h A_i)q and v'=exp(+/-h B_j)v. For any choice of the
+identity or change on each of the two edges, the value of the
+conditional density at that corner is at least exp(-C beta h^2)
+times its original value. In fact along the product geodesic to that
+corner the initial derivative of the log density is nonnegative,
+and its second derivative, with unscaled unit velocities, has
+absolute value at most C beta. Only the bounded list of original
+plaquettes involving q or v varies, and differentiation of their
+unitary products gives that bound.
+
+On each selector set a corner map consists of fixed Haar rotations.
+There are at most 36 possible index/sign choices. For each corner
+map T and any nonnegative function g, changing variables on each
+such set therefore gives E_pair g(T(q,v))<=36 exp(C c_2^2) E_pair g.
+The absolute mixed difference of Z_i at the four corners is
+
+       beta |a_i| |(q'-q) dot R(v'-v)| >= c_3 |a_i|.
+
+The signed leading term in the last dot product has modulus at least
+h^2 sqrt(2)/3 and the remainder is bounded by C h^3, uniformly in
+the selectors. Choose c_2 sufficiently small. The four-corner signed
+difference kills all the terms linear in one edge, including a
+subtracted constant u. Apply the triangle inequality and the
+bounded change-of-measure estimates to g=|Z_i-u|. This proves (8).
+
+Finally, let Z_i' be independent conditional copies. The symmetric
+differences d_i=Z_i-Z_i' are independent, have the same joint law
+after arbitrary coordinate sign flips, and E|d_i|>=c_1|a_i| by (8).
+For any shift u_0, symmetrization and the scalar Khintchine inequality
+(or the second and fourth moments of a Rademacher sum) give
+
+  E|u_0+sum Z_i| >= (1/2) E|sum d_i|
+                  >= c E sqrt(sum d_i^2)
+                  >= c (sum |a_i| E|d_i|)/sqrt(sum a_i^2)
+                  >= c' sqrt(sum a_i^2).
+
+This holds for every value of the complementary data and allows a
+shift u_0 depending on them. Apply it separately to X and Y; their
+selected pairs are conditionally independent. The choice of colors
+now proves (6). In particular, for a four-dimensional smooth test with
+canonical field factor a^(-4) and Riemann weights a^4 phi(x), the
+coefficient norm is of order a^(-2) for nonzero phi. A pair of such
+smears has absolute cost at least order a^(-4) even at fixed positive
+physical separation. Further scalar normalization factors multiply
+the bound accordingly. No identification of a bare linear combination
+with a particular calibrated continuum field is assumed.
+
+By (3) the same bound holds after any deterministic half-edge complex
+rotation, now applied to the full signed smeared integrand w X Y.
+This fixed-physical-distance lower bound is for absolute integral
+estimates. It does not bound the signed neutral bridge from below.

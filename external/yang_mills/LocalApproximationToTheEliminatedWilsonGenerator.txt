@@ -1,0 +1,196 @@
+19 November 2026. A local approximation to the operator remaining
+after exact elimination in the physical pinned-box test.
+
+1. Bounded replacement of the original stochastic generator
+
+In the pinned four-dimensional Wilson box use the same weighted
+single-link generator H=sum_i w_i h_i as in ReflectedBoxesForTheSamePinnedWilsonGap.txt.
+Here h_i is the conditional mean-zero projection, 0<w_i<=1, and a
+link meets at most d=18 others in action plaquettes. Use K bounded
+colors, with no two same-color links sharing a face. Let H_c be the
+sum from one color. For s>0 define
+
+          H_s=sum_c (I-exp(-s H_c))/s .
+
+Each exp(-s H_c) is one simultaneous random update: independently
+activate each link i of the color with probability 1-exp(-s w_i)
+and draw its actual conditional Wilson value. This identity follows
+from the commutation within a color. On a cylinder function this
+update enlarges its dependence only by one co-plaquette neighborhood.
+In particular ||H_s||<=K/s with no factor from the number of links.
+The following are full operator inequalities:
+
+          H[(1+sd)I+sH]^(-1) <= H_s <= H.                         (1)
+
+Proof. Different-color commuting pairs have nonnegative anticommutator.
+For each noncommuting pair, {h_i,h_j}>=-h_i-h_j. The weights are
+at most one, so expanding H^2 gives sum_c H_c^2 <= H^2+dH.
+The scalar (1-exp(-s x))/s >= x/(1+s x) for x>=0. Completing the
+square on the spectrum of each H_c, for arbitrary f,y, gives
+
+ <f,H_s f> >= 2 Re <f,H y> - <y,(H+s sum_c H_c^2)y>
+             >= 2 Re <f,H y> - <y,H[(1+sd)I+sH]y>.
+
+Take y=[(1+sd)I+sH]^(-1)f. The upper inequality in (1) follows
+from 1-exp(-s x)<=s x. This argument uses no interchange of
+noncommuting color terms in a scalar functional calculus.
+
+In particular, denoting centered gaps by delta and delta_s,
+
+             delta/(1+sd+s delta) <= delta_s <= delta.
+
+The lower bound uses monotonicity of x/(1+sd+s x). For s->0 the
+strict scaled threshold liminf L^2 delta>5/4 is equivalent to
+the same test on H_s. For example take s=1/(1+b) on the weak-
+coupling sequence. The box generator now has norm O(1+b).
+
+2. Positive approximation of the remaining form
+
+Let P be conditional expectation retaining the links outside a
+packing of disconnected interacting clusters, Q=I-P. Assume the
+known unmodified bound H>=g Q. Since x/(1+sd+s x) is operator
+monotone on positive operators (write it as a constant minus a
+positive multiple of the inverse shifted operator), (1) implies
+
+             A=Q H_s Q | ran Q >= g' I,    g'=g/(1+sd+s g).
+
+Write F=K/s, B=Q H_s P. The exact remaining form on ran P is
+S=P H_s P-B^* A^(-1) B. Its gap has the same strict box test
+as H_s whenever L^2 g'->infinity, by the two-subspace variational
+argument in TwoOverlappingWilsonStarsAtPhysicalAccuracy.txt.
+
+For m>=1 with 0<g'<F, choose the degree-m residual
+
+ r_m(x)=T_m((F+g'-2x)/(F-g'))/T_m((F+g')/(F-g')),
+ p_(m-1)(x)=(1-r_m(x))/x.
+
+T_m is the Chebyshev polynomial. The second expression is a
+polynomial since r_m(0)=1. On [g',F],
+ |r_m| <= 2[(sqrt(F)-sqrt(g'))/(sqrt(F)+sqrt(g'))]^m
+       <= 2 exp(-2m sqrt(g'/F)).
+The equal-endpoints case is exactly invertible in one step.
+Lift a retained test v to v-p_(m-1)(A)Bv and evaluate its actual
+H_s energy, defining a positive operator S_m by this quadratic
+form. Completing the square around the true minimizing lift gives
+
+  0 <= S_m-S = B^* r_m(A)^2 A^(-1) B
+            <= 4 exp(-4m sqrt(g'/F)) P H_s P.                    (2)
+
+The last inequality uses S>=0. In particular any fixed desired
+absolute precision epsilon/L^2 is reached at
+m >= (1/4)sqrt(F/g') log(4F L^2/epsilon), rounded up. Constants
+lie in the kernel of S_m; it is self-adjoint on the retained cut
+space. Thus a strictly positive coefficient in the box test can
+be tested on the upper approximant only after subtracting the
+specified two-sided error. One may take epsilon->0 slowly.
+
+3. Range in physical units and two successive eliminations
+
+For each fixed-diameter cluster, its conditional law depends only
+on the incident plaquettes. For a separated packing the joint
+conditional law factors, so P, Q and their adjoints take any
+cylinder function to one supported on a fixed enlarged neighborhood.
+This and section 1 imply S_m applied to a cylinder function
+enlarges its dependence by at most C(m+1) fine spacings. The
+meaning is propagation of dependence; no decomposition of S_m
+as a sum of positive local Markov generators is assumed.
+
+For complete seven-link stars throughout the box,
+g>=c(1+b)^(-10)exp(-2b)/L. With b/log L->c_G=11/(3 pi^2),
+s=1/(1+b), fixed aL, and epsilon=1/log L, it suffices to take
+                  m <= L^(1/2+c_G+o(1)) .
+For two joined stars (thirteen links) in a region where the
+weights are bounded below, one may instead take
+                  m <= L^((5/2)c_G+o(1))
+using g>=c(1+b)^(-21)exp(-5b). Both powers are strictly less
+than one. The quoted lower bounds for g can always be used
+in place of its unknown optimal value. Consequently the norm
+error in (2) is o(L^(-2)) while the additional physical range
+of the approximate remaining operator tends to zero. Bounds
+are uniform in the fixed exterior and in the number of clusters.
+
+For an interior packing of joined stars, first eliminate just
+one seven-link star from each cluster and then the rest (including
+links adjacent to what was already removed). Let P1,P2 project
+onto successively retained variables; P1 P2=P2 P1=P2. If S1
+is the first exact remaining form, then
+S1 >= g'_13 (P1-P2) on ran P1. Indeed every lift f with P1 f=v
+costs at least g'_13 ||(I-P2)f||^2 >= g'_13 ||(P1-P2)v||^2,
+by the original joined-cluster bound. Minimizing proves the
+claim. Successive infima over lifts give exactly the same final
+form as eliminating the joined packing in one step. One can
+therefore approximate the final result directly by section 2;
+the two approximation ranges need not be multiplied.
+
+These statements remove the need to evaluate a spatially unrestricted
+inverse at physical accuracy for the specified packings. They do not
+give a lower bound on the remaining operator acting on all retained
+functions. Continuing to a connected, box-spanning array would
+require a new lower estimate or a proof for that remaining form.
+
+4. Connected intervals whose length grows with the physical box
+
+Fix two distinct axes mu,nu. In a fixed bulk subbox take straight
+rows of positive mu-links with roots varying in nu. Separate the
+rows transversely by at least three lattice steps. In nu use the
+SAME alternating intervals of n active and n inactive positions on
+every row. Discard incomplete active intervals and keep the bulk
+subbox a fixed positive fraction of L away from the boundary.
+For n=o(L), these intervals contain a positive fraction of the
+original box links. The conditional law factors over the intervals
+at fixed retained links: within an interval each neighboring pair
+shares one plaquette. Every other touching plaquette has at most
+one hidden argument. All weights in the selected subbox are >=w0>0.
+
+For a single conditional interval sample independent X,Y. Splice
+Z_k=(Y_1,...,Y_k,X_(k+1),...,X_n). The law of Z_k is dominated
+by C_k times the interval law, C_0=C_n=1 and C_k<=exp(4b).
+Indeed swapping both prefixes in the two-copy density changes
+only the single bond at the cut. Its log weight is between -b
+and b in each copy. Integrate the complementary splice out.
+For any f, the two successive splices have exactly the same
+exterior to site k. Subtract its true conditional mean M_k f at
+that common exterior before taking absolute squares. Thus
+
+ E|f(Z_k)-f(Z_(k-1))|^2
+       <=2(C_k+C_(k-1)) E Var_k(f).
+
+Telescoping from X to Y and Cauchy--Schwarz now give
+Var(f)<=2n exp(4b) sum_k E Var_k(f). This proof treats
+arbitrary single-site fields and does not pay their oscillation.
+It holds in L2 by bounded approximation. Conditional independence
+and tensorization give, for the entire packing,
+
+               H >= g Q,       g=w0 exp(-4b)/(2n).                (3)
+
+Choose n=floor(L^alpha), epsilon=1/log L and s=1/(1+b).
+Then m<=L^(2c_G+alpha/2+o(1)) suffices in (2).
+There is a useful geometric improvement over multiplying m by n.
+Projecting across a hidden interval can jump anywhere inside that
+interval along nu but can only reach an incident boundary link
+beyond it. Orientations do not change an anchor coordinate by
+more than a constant on an incident plaquette. Collapse every
+active nu interval in the infinite periodic pattern to a point
+in a coordinate t; give each fine step outside these intervals
+its usual length. Both P and H_s enlarge support by a bounded
+distance in t and all transverse coordinates. This applies to
+adjoints as well, since these two operators are self-adjoint.
+On any fine interval of length D, at least D/2-O(n) steps are
+outside active intervals. Consequently all monomials in (2),
+including the energy evaluation on both lifts, enlarge ordinary
+fine support by at most C(m+n+1) from its original set. Equivalently
+one may trace a dependency path term by term, apply the preceding
+coordinate estimates to its endpoints and then take their union.
+This use of aligned vacant intervals is essential to this bound.
+
+It follows that for every fixed
+
+           0<alpha<2-4c_G = 2-44/(3 pi^2) = 0.5139... ,
+
+the eliminated connected intervals grow as L^alpha, with
+||S_m-S||=o(L^-2) and added physical range O(a(m+n+1))=o(1).
+For example alpha=1/2 works, with m<=L^(0.99302...+o(1)).
+All of (1)--(3) are for the original Wilson conditional measure.
+They control the energy of motions inside the removed intervals.
+To conclude a mass lower bound by this test one still needs a
+uniform strictly positive excess over 5/4 in L^2 gap(S_m).

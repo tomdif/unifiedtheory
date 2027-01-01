@@ -1,0 +1,292 @@
+EXACT STABLE-TORON DILATION SIGNS, WITH THE MIXED BLOCK STILL OPEN
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical arguments and exact finite arithmetic; not Lean formalized.
+
+STATUS UPDATE2026-11-15: The mixed sign described as open in this
+preceding-stage note is now certified in ToronMixedSignCertificate.txt.
+FluxFamilyLowStateExclusion.txt gives the subsequent actual-state
+exclusion for this family when lambda<=exp(-sqrt(beta)). The historical
+open-obligation wording below records the stage before that certificate.
+The physical mass gap remains unproved.
+
+
+1. What has advanced
+The stable-cap model from SoftDilationVirial.txt can be compared with
+the actual Wilson Hessian and gauge-orbit Jacobian. For a specific
+candidate dilation, the spectator block and the normal block of its
+zero-section stress tensor now have exact positive lower bounds.
+The proof uses the true plane spectrum and the retained orbit-volume
+factor, not a replacement Gaussian state measure.
+
+There is also a mixed block coupling the two in-plane torons to the
+spectator torons. Its formula is given explicitly below and its full
+sign remains UNPROVED. Numerical probes are favorable but do not settle
+it. The result is therefore a restricted tensor sign, not a full
+Wilson coercivity or mass-gap theorem.
+
+2. A sharper uniform lower bound for rho
+The 32 by 32 plane matrix has two equal negative complex eigenvalues
+-rho(u). A new 32 by 32 grid on the spectral fundamental square uses
+angles (i pi/256,j pi/256). At all 1,024 nodes, an outward integer-
+interval factorization of the REDUCED 16 by 16 matrix certifies
+                  K+27/32 I: one negative,15 positive.
+The derivative bound <28/5 from FullToronConfinement.txt gives a
+continuous covering error <11/160. Consequently
+                      rho(u)>31/40                         (1)
+for ALL in-plane angles. The earlier upper bound rho<319/320 remains.
+No numerical eigenvalue derivative enters (1).
+
+In one stable spectator cell write alpha_i=pi/8+x_i, i=2,3. Reflection
+permutes the Fourier branches, so signs may be proved for x_i>=0.
+Let delta_i be the nearest transverse branch. Stability means
+delta_2+delta_3>rho, and delta_i<=2-sqrt(2). Thus
+ delta_i>rho-(2-sqrt(2))>3/16,
+                         |x_i|<pi/16.                      (2)
+For the first inequality use sqrt(2)>113/80. For the second, at
+|x_i|>=pi/16 the sum is at most
+4-sqrt(2)-sqrt(2+sqrt(2))<3/4<31/40, a contradiction.
+The rational bounds sqrt(2)>141/100 and sqrt(2+sqrt(2))>46/25
+suffice for this last strict inequality.
+
+3. Exact determinant geometry, without a probabilistic substitution
+For each spectator Fourier pair let
+ a_k=-rho+delta_k2(alpha2)+delta_k3(alpha3),
+ f=product_(k2,k3) a_k, v=-grad_x log f, Wf=x dot v.
+All factors of f are positive in the stable cell. Each a_k occurs
+twice in the COMPLEX plane spectrum. Let lambda_j be all 32 plane
+eigenvalues and define the exact geometric ratio
+ w=J_M/sqrt(det_R H_normal)
+   =constant(u) product_(j,k2,k3)
+        [lambda_j+delta_k2+delta_k3]^(-1),
+                         W=x dot grad_x log w.             (3)
+The equality is the charged gauge-orbit cancellation proved in
+StableFluxHolonomy.txt. It is used here as a determinant identity on M.
+No claim equating w to a finite-beta eigenstate density is made.
+
+The Chebyshev product identity gives, for each fixed lambda and other
+Fourier index, an outward nonnegative logarithmic derivative. Therefore
+ W>=2Wf>=0. More precisely, every one-axis group contributes a
+nonnegative quantity to W. In W-Wf at least one copy of every plane
+eigenvalue's one-axis group remains.
+
+4. Exact alignment certificate for v
+Set A=4-rho and, for x_2,x_3>=0,
+ p=2cos(pi/4-2x_2), q=2cos(pi/4-2x_3).
+The one-axis adjacency roots are +/-p and +/-sqrt(4-p^2), and similarly
+for q. Hence f is the explicit polynomial
+ F(A,p,q)=Res_X[X^4-4X^2+p^2(4-p^2),
+               (A-X)^4-4(A-X)^2+q^2(4-q^2)].                (4)
+Its 16 linear spectral factors are positive in the stable cell.
+Stability says A>p+q, while p,q>=sqrt(2).
+
+Exact symbolic algebra gives
+ -(F_p-F_q)/(p-q)=16[A^2-(p+q)^2] H(A,p,q).                  (5)
+Substitute p=sqrt(2)+r,q=sqrt(2)+s,A=p+q+h. The polynomial H then
+has 442 nonzero coefficients. Each is a+b sqrt(2), with a,b nonnegative
+rational numbers and a+b>0. All of them are saved in the diagnostic.
+There is no constant coefficient at r=s=h=0, but the coefficient of
+h is 131072 sqrt(2). Thus H>0 for h>0,r,s>=0. The boundary value zero
+does not weaken the strict INTERIOR conclusion needed here.
+
+It follows that L=-log F has
+                  L_p>=L_q>=0 when p>=q.                   (6)
+The ordering follows from (5); nonnegativity of each derivative follows
+from the separate Chebyshev monotonicity. This ordering is sometimes
+called Schur convexity, but (5) is the exact algebraic certificate used.
+
+Write g_i=dp_i/dx_i=4sin(pi/4-2x_i). From (2),
+                 183/64 < g_i^2 <=8.
+If x_2>=x_3>=0, then p>=q, so (6) implies v_3/v_2<=g_3/g_2.
+The angle of x lies between 0 and pi/4 and the angle of v lies between
+0 and arctan(sqrt(512/183)). Their angle difference therefore has cosine
+             (x dot v)/(|x||v|)>sqrt(183/695)>51/100.        (7)
+The other ordering and signs follow by symmetry. At x=0 both vectors
+vanish and subsequent inequalities are understood by continuity.
+
+There is a simple uniform size bound as well. Each Chebyshev denominator
+T4(1+(-rho+delta_k)/2)-cos(8alpha_i) is positive and at most 650.
+Since |x_i|<pi/16, sin(8|x_i|)>=16|x_i|/pi. Summing its four terms gives
+ |v_i| >=512|x_i|/(650pi)>|x_i|/4.                           (8)
+
+5. Candidate dilation and the positive blocks
+Choose on M the vector field
+                      Z_M=-f sum_i x_i partial_(alpha_i),
+with no in-plane or gauge component. In smooth local normal eigenframes
+lift it by scaling a normal mode of eigenvalue h_j by
+                  B_j=(f/2)(x dot grad_x h_j)/h_j.
+The normal quadratic action derivative cancels exactly. For a candidate
+soft mode, f/h_j is a product of the remaining factors and extends
+smoothly across h_j=0. Other normal eigenvalues stay positive near the
+stable closure. Local frames can rotate with their eigenbundles; the
+rotation contributes a skew part to the derivative and does not change
+the symmetric stress tensor. No global eigenbasis is asserted.
+
+The divergence on M, including gauge-orbit volume, is
+                  div Z=-f(2+W-Wf).
+For T=2sym(nabla Z)-(div Z)I, the two spectator directions have
+ T_ss/f=B_s=(W-Wf)I+x v^T+v x^T.
+Its smallest eigenvalue is W-|x||v|. Equations (3),(7),(8) prove
+                      B_s >=(|x|^2/200)I.                  (9)
+This is the ACTUAL two-dimensional spectator block, at fixed in-plane
+parameters, of the geometrically lifted candidate.
+
+For a charged normal eigenvalue h=lambda+delta_k2+delta_k3, put
+ q_h=(x dot grad_x h)/h.
+Every such lambda occurs in the plane spectrum, including the charged
+L01 eigenvalues. The corresponding normal stress eigenvalue divided
+by f is 2+W-Wf+q_h. It satisfies the uniform exact bound
+                         2+W-Wf+q_h>3/5.                   (10)
+Neutral normal eigenvalues are spectator-independent and give >=2.
+
+Here is the elementary one-axis proof of (10). Write x>=0,
+theta=pi/4+2x,s=sin theta,c=cos theta, and h_k=B-2cos(theta+pi k/2),
+with all h_k>0. Let q_k=x h'_k/h_k and G=-sum_k q_k>=0.
+The only potentially large negative q is -4xc/(B-2s).
+The two high-branch q's have nonpositive sum. Therefore, for the low
+negative branch,
+ G+q_k>=-4xs/(B-2c)>=-2xs/(s-c)
+                       =-x(1+cot(2x))>-7/10.
+Use x<pi/16, x cot(2x)<=1/2 and pi/16<1/5. A high negative branch
+has q_k>-2x>-7/10, and a positive branch is harmless. Since W-Wf
+contains at least one copy of each required G in each axis, adding
+the two bounds gives (10). This argument does not approximate the
+other plane bands by their smallest eigenvalue.
+
+6. The retained mixed in-plane block
+Let u=(u0,u1) be the two in-plane link angles, and let
+ S_a=sum_k 1/a_k, A_u=2+W-Wf.
+Their horizontal metric has the same constant scale as the spectator
+link angles. The COMPLETE four-toron block divided by f is
+             [ A_u I_2       S_a (grad_u rho) x^T ]
+             [ S_a x (grad_u rho)^T       B_s    ].          (11)
+Indeed partial_u log f=-(partial_u rho)S_a. This mixed derivative is
+not zero merely because the chosen vector field has no u component.
+The positive diagonal blocks (9)-(10) do not by themselves establish
+positivity of (11).
+
+For x!=0, its exact Schur condition is
+       |grad_u rho|^2 S_a^2 x^T B_s^-1 x <= A_u.             (12)
+At x=0 the mixed block vanishes. A uniform proof of (12), with enough
+margin to retain the required tangential control, is STILL OPEN.
+The current diagnostics evaluate analytic Hellmann--Feynman derivatives
+of the reduced plane matrix, cross-check them by finite differences,
+and inspect (11) at 3,333 stable configurations. This is evidence only;
+neither those samples nor small sampled rho derivatives certify (12).
+
+6a. A rigorous derivative bound from the existing certificates
+An independent bound for the derivative in (12) is now available.
+Differentiating the explicit reduced matrix gives
+ ||K_i'||<28/5, ||K_ii''||<56/5, ||K_01''||<8/5.
+The negative reduced eigenvalue is simple and separated from the next
+by >31/40+9/80=71/80. The differentiated eigenvalue equation therefore
+gives, for rho=-lambda_min,
+ -56/5 < partial_ii rho
+       <56/5+2(28/5)^2/(71/80)<82.                         (13a)
+For a unit direction e in the two in-plane coordinates, the second
+derivative formula also gives
+ partial_ee rho>=-||K_ee''||>-64/5.                         (13b)
+The last bound uses |e0 e1|<=1/2 and the displayed mixed derivative.
+
+One-dimensional linear interpolation, applied in both coordinates,
+has total error at most M h^2/4 if the relevant coordinate curvature
+bound is M. Applying the upper bound in (13a) to the 32-grid LOWER
+values, and the lower bound to the 16-grid UPPER values, proves
+ L=27/32-82(pi/256)^2/4 <rho
+ rho<U=55/64+(56/5)(pi/128)^2/4.                            (13c)
+For clarity: the upper bound on second derivative bounds a function
+from BELOW by its chord minus M h^2/8; the lower bound gives the
+corresponding upper estimate. Periodicity supplies the edge cells.
+Using pi<22/7 in both errors gives rational L0>21/25 and U0<87/100.
+
+If a smooth globally bounded function has directional second derivative
+>=-M, then along its gradient direction
+ rho(x+t e)>=rho(x)+t|grad rho|-Mt^2/2.
+Take t=|grad rho|/M and compare with its global range. Equation (13b)
+and (13c) imply
+ |grad_u rho|^2<2(64/5)(U0-L0)<9/16,
+                         |grad_u rho|<3/4.                 (13d)
+This proof uses certified inertias and exact curvature/interpolation
+bounds, not a sampled derivative. It still does NOT prove (12): the
+remaining sufficient inequality is
+       (9/16) S_a^2 x^T B_s^-1 x < A_u,
+with a suitable margin, uniformly over the stable spectator region.
+
+The stronger rho>21/25 also gives delta_i>1/4 and g_i^2>15/4.
+Thus the alignment bound improves to cos(angle(x,v))>sqrt(15/47)>9/16,
+and (9) improves to B_s>(|x|^2/32)I. This does not justify dropping
+the mixed block: its behavior near the boundary must still be checked.
+
+6b. Reduction of the remaining sign to one explicit three-variable inequality
+Put r2=|x|^2,b=Wf,V2=|v|^2 and q=W-Wf>=b. In coordinates aligned with
+x, one has x^T B_s^-1 x=q r2/[(q+b)^2-r2 V2]. The expression
+ (1+2/q)[(q+b)^2-r2 V2]
+is increasing in q>0: its derivative is
+ 2q+2b+2+2(r2 V2-b^2)/q^2>0.
+Thus all positive plane bands can be removed from a SUFFICIENT test.
+It would suffice to prove, uniformly for the certified range of rho,
+ (b+2)(4b^2-r2 V2)>(9/16) S_a^2 r2 b.                      (13e)
+Only the single 16-factor determinant f remains in this inequality.
+
+There is also a smooth numerator without division by f. With F from
+(4), let G=-grad_x F, B=x dot G, and F_A=partial_A F. Multiplying
+(13e) by f^3 gives
+ (B+2F)(4B^2-r2 |G|^2)-(9/16)F_A^2 r2 B>0.                 (13f)
+This reduces the unresolved mixed sign to an explicit function of
+(rho,x_2,x_3). Equality and degeneracy at the center and double boundary
+must be handled with appropriate limiting estimates, not excluded from
+the domain. The companion script tests (13e) on the same 3,333 samples;
+these tests do not constitute its uniform proof.
+
+7. Why the cubic action error can be improved to quartic
+The 64-real-dimensional bundle built from the negative plane eigenspace
+and all spectator momenta contains every possible soft normal mode.
+Its hard normal complement has a positive uniform Hessian on compact M.
+This permits a smooth partial completion of squares with no inverse
+of a soft eigenvalue. For fixed soft z, solve partial_v S=0 for
+v_c(p,z)=O(|z|^2). Writing w=v-v_c gives
+ S=S_red(p,z)+(1/2)<w,A(p,z,w)w>, A(p,0,0)=H_h(p)>0.
+The smooth matrix
+ L=H_h^(-1/2)[H_h^(1/2) A H_h^(1/2)]^(1/2)H_h^(-1/2)
+satisfies L^T H_h L=A and L=I+O(d). Thus w'=Lw is a local smooth
+coordinate change, with derivative identity on M, making the hard
+part exactly <w',H_h w'>/2.
+
+The residual U(1) stabilizer rotates every soft charged coordinate by
+the same phase. The construction is equivariant, so S_red has no odd
+homogeneous polynomial in z. Consequently
+           S_red=S0+(1/2)sum_k a_k |z_k|^2+O(|z|^4).
+The above dilation, with the hard quadratic cancellation, now has
+                         ZS=O(d^4),                        (13)
+instead of O(d^3). The coordinate change keeps its first jet on M,
+so the zero-section tensor calculations are unchanged. This does not
+assert that the chart is an isometry or has constant volume Jacobian.
+
+For the actual exact scalar state, the normal second moment and a
+cutoff at r_beta=(M log(beta)/beta)^(1/3) give
+ beta E[(nu+sigma) chi^2 |ZS|]<=C r_beta^2.
+Variation of the stress tensor off M contributes O(beta^(-1/2)).
+The normal cutoff is paid by the cubic exponential tail. Thus these
+errors are small enough for the uncertainty route proposed previously.
+SoftNegativeCurvatureMoment.txt separately controls the actual average
+negative curvature by O(beta^(-1/2)), without assuming exponential
+suppression in a shrinking unstable strip.
+
+8. Remaining obligations, without changing the goal
+The mixed sign (12), a globally patched dilation with controlled
+parameter cutoffs, the necessary small scalar weight, and the weighted
+uncertainty estimate have not all been proved. Even exclusion of this
+flux family would leave other critical configurations, global auxiliary
+control, the physical bridge, and volume/cutoff scaling unresolved.
+No positivity on gauge directions is claimed. A full-state use also
+needs gauge invariance and control of the difference between the gauge
+subspaces at U and at its normal projection onto M.
+The physical continuum mass gap is not established.
+
+Reproduction:
+ python3 scripts/probe_yang_mills_toron_rho_margin.py
+ python3 scripts/probe_yang_mills_toron_virial.py
+Data: tmp/ym-toron-rho-margin-diagnostic.json and
+      tmp/ym-toron-virial-diagnostic.json.
+The exact coefficient certificate, rational margins and matrix signs
+are distinguished from numerical probes in those files. No actual
+Wilson eigenstate, geometric constant, or physical mass was computed.

@@ -1,0 +1,168 @@
+The true four-copy Wilson matching posterior and the signed loop sector
+19 November 2026. Exact finite-regulator identities and an obstruction.
+
+Use the stationary homogeneous SU(2) Wilson transfer P_t at an allowed
+physical clock t. Its symmetric positive kernel p_t(x,y) is relative
+to the true Perron law pi. All gauge projections and magnetic weights
+are included. If desired use the quotient by flat spatial center.
+The results below concern independent original copies, without pinned
+exceptional exteriors. No positive uniform physical rate is proved.
+
+1. A positive matching uncertainty with both boundary normalizers
+
+For a=(x,y) and b=(u,v), put
+
+ A=p_t(x,u)p_t(y,v),  B=p_t(x,v)p_t(y,u),
+ dmu_t(a,b)=(A+B) dpi(x)dpi(y)dpi(u)dpi(v)/2,
+ beta_t(a,b)=(A-B)/(A+B).
+
+Both A and B separately integrate to one. Both marginals of mu_t are
+exactly pi tensor pi. It is the positive mixture of two possible
+matchings of two independent stationary Wilson segments. The sign of
+the matching has equal prior probabilities and posterior mean beta_t.
+Swapping either ordered pair changes the sign of beta_t, so beta_t^2
+is independent of those orientations. The actual conditional partition
+A+B must remain in this posterior.
+
+For Jf(x,y)=(f(x)-f(y))/sqrt(2), centered real cut functions satisfy
+
+       <f,P_t g>=E_mu_t[beta_t(a,b) Jf(a) Jg(b)].                (1)
+
+Indeed the A term gives <f,P_t g> and the B term its negative before
+taking their difference and dividing by two. A whole-cut interchange
+cancels the four Perron factors from A/B, but does not remove A+B.
+Equivalently the common positive density min(A,B) contributes zero
+to the antisymmetric source. Partial spatial swaps instead retain
+Perron and interface costs, as proved in
+WilsonReplicaBoundaryFlowAndThePerronSurfacePrice.txt, section 2.
+
+Define the orientation-independent row uncertainty
+
+ delta_t(b)=1-E_mu_t[beta_t(a,b)^2 | b]
+           =2 int A B/(A+B) dpi(x)dpi(y),  0<delta_t(b)<=1.       (2)
+
+Let H_t(u,v)=int sqrt(p_t(u,x)p_t(v,x)) dpi(x) be the affinity of
+the two actual reversed rows. Cauchy-Schwarz gives
+
+                  delta_t(u,v)>=H_t(u,v)^4.                     (3)
+
+To check the power, int sqrt(A B)=H_t(u,v)^2 and int(A+B)=2.
+Thus (int sqrt(A B))^2<=2 int A B/(A+B)=delta_t. This estimate
+uses normalized rows, not unnormalized path weights.
+
+2. What the positive quantity actually proves for the loop detector
+
+Let f_j be bounded real centered cut readings and w_j>0 summable,
+with the norm convergence assumed below. Set
+
+ H_F(s)=sum_ij w_i w_j <f_i,P_s f_j>^2,
+ g_(j,s)=P_(s/2) f_j,
+ L_s(a,a')=sum_j w_j Jg_(j,s)(a) Jg_(j,s)(a').
+
+Take s/2 at an allowed clock. Then
+int L_s^2 d(pi tensor pi)^2=H_F(s). Applying (1) to both independent
+copies and then Cauchy-Schwarz gives the exact positive estimate
+
+ H_F(s+t)^2 <= H_F(s) int [1-delta_t(a)][1-delta_t(a')]
+                        L_s(a,a')^2 d(pi tensor pi)^2.            (4)
+
+All source and both-boundary normalizations are retained. To derive it,
+the unsquared exact expectation is
+E_(mu_t tensor mu_t)[beta_t(a,b) beta_t(a',b')
+                                      L_s(a,a') L_s(b,b')].
+The first Cauchy-Schwarz factor is H_F(s); condition the other on
+b,b' and use (2). Thus source-weighted matching uncertainty would
+give a contraction. Its unweighted average need not control (4).
+In particular the relevant weights are the heated complete-source
+Gram L_s^2, not product Haar, a vacuum replacement, or one loop alone.
+
+There is a paid finite-regulator bound. With M spatial links and
+the kinetic normalization of ReplicaSignedConstraintsAndConditional
+Elimination.txt, section 1, c=exp(-bM)<=C(U,V)<=1. Each one-tick row
+is C(U,V)rho(dV)/int C(U,Z)rho(dZ), with the same positive rho.
+For two such rows, the pointwise ratio of their unnormalized densities
+lies in [c,c^(-1)]. Therefore
+
+ H_a(U,V)>=2 sqrt(c)/(1+c),
+ delta_a(U,V)>=[2 sqrt(c)/(1+c)]^4.
+
+The first inequality follows from a+b<=(1+c)sqrt(ab)/sqrt(c),
+followed by integration and arithmetic-geometric mean for the two
+normalizers. Inserting this floor in (4) gives a true finite-cutoff
+contraction. The resulting one-copy mass lower bound is asymptotic
+to 8 exp(-2bM)/a and vanishes on refinement. The direct Birkhoff estimate in the cited
+note is stronger, of order 2 exp(-bM)/a, and still vanishes. No new
+volume-independent matching-uncertainty bound follows from (2)-(3).
+
+3. Squaring the correlation does not square the independent-copy kernel
+
+The positivity of H_F is sometimes taken to mean that its exact
+four-copy propagation admits a positive kernel after reorienting pair
+labels. It does not. This can be tested on the precise symmetric
+pair-difference sector used by the four-copy loop detector in
+ABalancedWilsonBitForTheEntireExcitationSpectrum.txt, section 7.
+
+Let Q project off constants and regard J as an isometry from Q into
+L2(pi tensor pi). The operator J P_t J* has kernel D_t(a,c)/2, where
+
+ D_t(a,c)=p_t(a+,c+)-p_t(a+,c-)-p_t(a-,c+)+p_t(a-,c-).
+
+It is the restriction of the actual two-copy transfer to range J,
+extended by zero. The restriction of the true four-copy transfer to
+the symmetric square of that range has integral kernel
+
+ S_t((a,b),(c,d))=
+       [D_t(a,c)D_t(b,d)+D_t(a,d)D_t(b,c)]/8.                    (5)
+
+The factor 1/8 includes both 1/2 factors from J and the pair-symmetry
+projection. This is a positive operator; its pointwise kernel can have
+either sign.
+
+At an even clock t=2ma choose a regular physical orbit x, avoiding
+fixed points of a nonidentity center twist if using that quotient.
+The mixed derivative G=partial_x partial_y p_t at (x,x) is the Gram
+of the derivatives of the row p_(ma)(x,.), hence is positive on
+every nonzero transverse direction. The following gives the requisite
+immersion assertion rather than inferring it from injectivity alone.
+If an m-tick row derivative vanishes, factor P^m=P P^(m-1).
+Its one-tick derivative is an L2 row at this finite cutoff. Injectivity
+of P^(m-1) forces that derivative to vanish too. Write
+
+ P f(x)=c_0(x) C*(w h f)(x),  c_0=w/(lambda_0 h)>0.
+
+For any invariant finite Peter-Weyl polynomial k choose
+w h f=C^(-1)k; its finitely many strictly positive multipliers make
+f an L2 function. Then P f=c_0 k exactly. Smooth invariant
+polynomials are C1 dense in smooth invariant functions, by compact
+group convolution and gauge/center averaging. A regular transverse
+coordinate has a smooth invariant bump extension. Thus some such
+P f has a nonzero derivative in every transverse direction, proving
+the claim about G. Nondegenerate spatial Wilson tori have at least
+three independent transverse coordinates.
+
+Choose three G-unit directions v_1,v_2,v_3 at angles 120 degrees
+in one G-plane and a G-unit direction w perpendicular to that plane.
+In a common smooth local chart let
+
+ a_i=(x+epsilon v_i,x-epsilon v_i),
+ b=(x+epsilon w,x-epsilon w),  q_i=(a_i,b).
+
+Taylor expansion gives D_t(a_i,a_j)=-2epsilon^2+o(epsilon^2)
+for i!=j, D_t(b,b)=4epsilon^2+o(epsilon^2), and
+D_t(a_i,b)=o(epsilon^2). Consequently
+
+                  S_t(q_i,q_j)=-epsilon^4+o(epsilon^4)<0
+
+on all three edges for small positive epsilon. The signs persist on
+open sets of independent original configurations. Multiplying each
+pair-label state by any chosen sign leaves the product of the three
+edge signs negative. Fubini on the three open neighborhoods rules out
+even an almost-everywhere choice making the whole kernel nonnegative.
+The base orbit may be chosen arbitrarily near a flat configuration;
+this is not removed by a small spatial-plaquette cutoff.
+
+Identifying the two pairs would produce D_t^2, but independent replicas
+are not so identified. That changes both the measure and the complete
+source norm. The positive matching uncertainty (2) is a legitimate
+alternative to this false squaring step. Obtaining a nonvanishing
+source-weighted physical loss in (4) remains a dynamical problem.

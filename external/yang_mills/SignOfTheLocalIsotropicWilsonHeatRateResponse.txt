@@ -1,0 +1,237 @@
+19 November 2026. The signed local response of a Wilson decay rate
+
+On the actual homogeneous four-dimensional periodic SU(2) lattice use
+the positive weight exp(-b sum s_p), s_p=1-Re U_p. Perturb a set of
+LOCAL isotropic couplings at the homogeneous weak base. Two concentric
+positive perturbations have opposite effects on the decay secant of
+the same centered plaquette. A mesoscopic spacetime cylinder produces
+an order-one signed change in the derivative of the log heat ratio.
+This tests local monotonicity as an ingredient in transporting the
+strong-coupling anchor. It does not estimate the global signed sum at
+a fixed nonzero physical separation.
+
+1. Geometry, true Gibbs derivative, and the order of limits
+
+Take the finite isotropic tori and fixed-stencil weak Ward limit of
+NeutralPlaquetteMicroscopicWardLimit.txt, sections 1-2. Put X_p=b s_p.
+At a lattice site z let A(z) be the sum over all six coordinate planes
+of the mean X_p for the four plaquettes in that plane incident at z.
+This is a nonnegative isotropic perturbation with precisely one unit
+of weight per orientation. The plaquette offsets account only for
+bounded shifts in the asymptotics below. Spatial volume is large enough
+that the tested origins and all stencils embed.
+
+Let p_- and p_+ be identically oriented spatial 12-plaquettes at the
+spatial origin and times -T and +T. For integer J, fixed r>0, define
+A_J(r)=sum_(z=(0,x), |x|<=rJ) A(z). Add -lambda A_J(r) to the log
+Wilson weight. The same positive full-action perturbation is used for
+each of T=J and T=2J. No plaquette source coefficient is varied at the
+endpoints. At each lambda let G_lambda(2T) denote the covariance of
+X_(p_-) and X_(p_+) in that periodic ensemble. The perturbation and
+source placements respect reflection across time zero, with the
+temporal faces paired and the central spatial terms on the mirror.
+At lambda=0 the ordinary centered heat is strictly positive. It is
+the true original periodic measurement (with both arcs retained).
+For any bounded mark A, differentiating this same centered covariance
+under exp(-lambda A) gives
+
+       partial_lambda G_lambda(2T)|_0 = -cum(X_(p_-),X_(p_+),A).    (1)
+
+This includes the normalization of the partition function and the
+two potentially moving one-point means. Every fixed finite aggregate
+uses a positive finite Gibbs measure. In each limit below, first
+take the matched weak mesh limit at fixed integer J and then let
+J tend to infinity. This avoids presuming a sixth-moment error rate
+on growing supports. It also implies the strict signs occur on the
+true finite tori for sufficiently large fixed J and then sufficiently
+fine meshes, and on arbitrarily slowly growing diagonal sequences.
+
+2. The continuum Maxwell kernel in lattice units
+
+At finitely many rooted plaquettes, the Wilson Ward law just cited
+gives moment convergence of X_p to |B_p|^2/2, where the three color
+components are independent centered Gaussian lattice curls with common
+covariance K. In particular for three individual orientations the
+third cumulant converges to
+
+               3 K_(p_-,q) K_(q,p_+) K_(p_+,p_-).
+
+This uses the centered sixth Wick contraction (eight connected
+contractions per color divided by eight); the two-point centered
+covariance converges to (3/2)K_(p_-,p_+)^2. Local pressure and
+strict-cell moments are those assumed in the cited Ward result.
+
+In the large-J evaluation the one-color propagator at separation
+(t,x) of order J is, at leading order, the oriented continuum double
+derivative of 1/[4 pi^2(t^2+|x|^2)]. For example this follows by
+performing the temporal Fourier integral of the lattice curl
+covariance, then rescaling spatial frequencies k by J. The denominator
+is sqrt(W(W+4)), W=sum_i (2-2cos k_i), with exponential
+exp[-|t|2 asinh(sqrt(W)/2)]. The two curl numerators give their
+continuum derivatives to leading order; a temporal lattice difference
+gives the corresponding difference of this exponential. At positive
+macroscopic separation there is no temporal contact. On compact
+ranges |t|/J bounded away from zero and |x|/J bounded the scaled
+error tends to zero uniformly by domination by a polynomial times
+exp(-c|Jk|). Bounded clover shifts have the same limit.
+
+Denote by B_i the oriented spatial plane complementary to i (p_-
+and p_+ correspond to i=3) and by E_j the j4 planes. For D=t^2+|x|^2
+the spatial entries are
+
+ K_(B_i,B_j)(t,x)=[(t^2-|x|^2)delta_ij+2x_i x_j]/(pi^2 D^3).
+
+The mixed entries have magnitude and relative orientation given by
+the components of 2t(x cross e_i)/(pi^2 D^3); overall plane-sign
+conventions drop out of the following same-plane products. When
+the intermediate position is the midpoint time and spatial offset
+x, spatial entries multiply with the same sign and mixed electric
+entries with OPPOSITE sign (reverse x or reverse t, but not both).
+Consequently at t=T, x=T u, the intermediate sum over the six planes
+has continuum leading term
+
+ T^(-8) [1-6|u|^2+|u|^4+8u_i^2]/[pi^4(1+|u|^2)^6].                (2)
+
+For example along e_1 the sign is positive at u=0 and negative
+at u=e_1. Directly the square-sum of the magnetic numerators at
+t=1 is (1-|u|^2)^2+4u_i^2 and the electric contribution is
+-4(|u|^2-u_i^2). The source-to-source covariance factor in (1)
+is K_(B_i,B_i)(2T,0)~1/[16 pi^2 T^4], positive. The full local
+action mark, including the electric faces, has these opposite signs
+in the true homogeneous measure's response.
+
+3. Exact signed response of a spatial ball
+
+Angular integration of (2) replaces the radial numerator by
+1-(10/3)v^2+v^4 at v=|u|. Put
+
+    I(r)=integral_0^r v^2[1-(10/3)v^2+v^4]/(1+v^2)^6 dv
+        =r^3(1/3-r^2/5)/(1+r^2)^5.                                (3)
+
+The equality follows by differentiation. Taking the Riemann sum over
+the entire ball and dividing (1) by the actual source heat gives
+
+          lim J partial_lambda log G_lambda(2J)|_0 = -128 I(r)/pi,
+          lim J partial_lambda log G_lambda(4J)|_0 =  -64 I(r/2)/pi.    (4)
+
+For the constants the single-site logarithmic derivative is minus
+twice the six-plane product in (2) divided by K_(B_i,B_i)(2T,0).
+The spatial sum gives 4 pi T^3 times (3), evaluated at rJ/T.
+In particular at r_*=sqrt(5/3) the leading signed response for 2J
+is exactly zero even though each sign has strictly positive total
+absolute weight at this same order. For r>r_* it has the reverse
+sign to small r. The free continuum spatial integral has zero signed
+total since I(r)->0 as r->infinity; passing from this identity to a
+uniform estimate on ALL remote original Wilson insertions requires
+tail control, and is not used.
+
+For the measured fine-time decay secant
+L_J(lambda)=[log G_lambda(2J)-log G_lambda(4J)]/(2J), (4) gives
+
+  lim J^2 partial_lambda L_J(0) = (32/pi)[I(r/2)-2I(r)].           (5)
+
+The right side is negative for all sufficiently small fixed r>0, and
+positive at r=r_* since I(r_*/2)>0. Thus even the derivative of a
+two-clock decay rate, with common bulk normalization canceled and
+all local isotropic weights increased, does not have a universal
+sign under positive local perturbations of the homogeneous Wilson law.
+
+An order-one log-ratio version uses all central times |t|<=delta J
+for a small fixed delta>0 instead of just t=0 in A_J(r). For T=J,2J
+and delta<1, the two factors in (2) then have time arguments T+t and
+T-t. After rescaling they are continuous, uniformly on the compact
+space-time cylinders. Thus the one-layer limit for J times the
+derivative of log[G_lambda(2J)/G_lambda(4J)] is a continuous function
+of t/J whose sign at zero is given by (5). For one fixed small r and
+for r=r_* choose the same small delta so these two strict signs
+persist throughout the interval. Summing the layers and applying
+the space-time Riemann limit gives nonzero O(1) derivatives of the
+log ratio with opposite signs. Both perturbations are nonnegative
+and time-reflection invariant, and the underlying coupling before
+perturbation is identical.
+
+There is also a simultaneous version when using the quantitative Ward
+and pressure inputs of GrowingDistanceNeutralPlaquetteEstimate.txt,
+sections 1-3. The sixth-order cumulant of three prices differs from
+the Maxwell value by O(epsilon_b), uniformly for offsets in a common
+root chart of diameter at most b^(1/16); epsilon_b is specified in
+section 4 below. The fixed-degree extension is spelled out in
+ExactWilsonDecimationSlopeAndSignedStarResponse.txt, section 5:
+replace one rooted curvature by its compact exact stencil in L2,
+bound the product of the other five in L2 by the plaquette moments,
+and integrate by parts to lower the degree by two at each step.
+The difference X_p-|sqrt(b) Im U_p|^2/2=b s_p^2/2 is O(1/b) in
+every fixed Lp needed here. Centered products require the same
+two- and four-point estimates. For the single-layer spatial sum
+there are O(J^3) errors. Dividing by the heat of order J^(-8)
+and multiplying by J as in (4) costs O(J^12 epsilon_b). The same
+order applies to the O(J^4) terms in the spacetime-cylinder result
+without the additional J. The relative two-point denominator error
+is O(J^8 epsilon_b). Thus all these limits and the opposite strict
+signs hold simultaneously along J=floor(b^eta), 0<eta<1/2880,
+on the aligned weak schedules of the original bounds.
+
+4. The signed homogeneous response cancels on a weak interval
+
+Freeze the geometry and the two fine clocks when changing the
+homogeneous coupling. More explicitly, fix c>1 and an aligned
+periodic torus with shortest length sufficiently larger than
+(cB)^30, and put J=floor(B^eta), 0<eta<1/1920. Vary b throughout
+[B,cB] in this one finite path measure. Under the finite-box
+pressure and Ward inputs of BoundaryUniformMesoscopicWilsonPlaquettes.txt
+(4), averaging over the cube's deep position and then using periodic
+translation invariance yields, for j=2J,4J,
+
+  C_b(j):=b^2 Cov_b(s_(p,0),s_(p,j))
+      =(3/2)k(j)^2+O_c(epsilon_B),  epsilon_B=B^(-1/240)(log B)^(1/4).
+
+The estimate is uniform in the geometry with room for the box
+and in this coupling interval: the conditional estimate uses the
+prescribed b^30 interior and its b-dependent comparison cube, while
+the original torus stays fixed. Its reference subtraction is 3/4;
+the single-point Ward estimate bounds the adjustment to the true
+centered covariance within the same error. The spacings are fine
+time ticks, and k(j) is the same infinite-lattice Maxwell covariance
+at EVERY b, with k(j) asymptotic to 1/(pi^2 j^4).
+
+It follows that for EVERY B<=u<=v<=cB,
+
+ |integral_u^v partial_b log[C_b(2J)/C_b(4J)] db|
+                           <= C_c J^8 epsilon_B.                    (6)
+
+To verify (6), the relative error at each endpoint and each clock is
+O(J^8 epsilon_B)=o(1). Take logarithms and cancel the exact same
+lattice value of log[k(2J)^2/k(4J)^2] at both couplings. At fixed
+geometry the real heat is positive on the interval and its derivative
+exists. This is an all-spacetime action insertion: for the unscaled
+prices, partial_b log Cov_b(s_-,s_+) is minus the sum over every
+plaquette of cum_b(s_-,s_+,s_q)/Cov_b(s_-,s_+) by (1). The common
+derivative of b^2 cancels in the ratio. For a single clock the
+integrated response of the UNSCALED price heat itself is
+-2 log(v/u)+O(J^8 epsilon_B). Thus the true integrated coupling
+response is almost entirely a common source normalization at these
+fine separations. Taking a signed integral is essential: (6) bounds
+neither the integral of the absolute derivative nor its supremum.
+It also compares no different spatial regulators across a coupling
+step. For the fine decay secant it gives the corresponding bound
+C_c J^7 epsilon_B. Large-J lattice discretization errors do not
+enter because the same J is used at both couplings.
+
+5. Comparison with the physical rate
+
+The Dobrushin anchor at b<=1/18 gives a positive full stationary
+energy bound (at least log(2) per fine tick) uniformly over spatial
+tori: the comparison from a cut j steps away has oscillation bounded
+by q^j/(1-q) times the sum of the observed cut function's link
+oscillations, q=9b<=1/2. The j-th time root eliminates this finite
+prefactor at each spatial regulator and bounded cut functions are
+dense. The results above concern the intermediate idea of transporting
+such an anchor by controlling the local signed derivative. They show
+that even summing over an isotropic spatial ball or spacetime cylinder
+can lead to either sign for the decay secant. They do not fix the
+sign of the derivative under a UNIFORM coupling change over all
+space and all times, nor the slope at T of order 1/a and later.
+Here aJ tends to zero in the ordered calculation. A continuation
+for the physical mass requires controlling the signed discrepancy
+of full responses after vacuum subtraction at fixed and large
+physical times, or an estimate accomplishing equivalent cancellation.

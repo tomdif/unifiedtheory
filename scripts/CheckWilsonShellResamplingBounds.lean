@@ -1,0 +1,25 @@
+import UnifiedTheory.Audit.WilsonShellResamplingBounds
+
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.exact_defect
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.mixed_bound
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.polarization
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.shell_cost
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.shell_coefficient
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.dual_square
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.link_square
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.profile_conclusion
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.trace_cost
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.linear_absorption
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.sphere_moments
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.cutoff_cost
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.gain_fraction
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.witness_norm
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.fixed_rate
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.vector_dual
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.maxwell_bare
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.two_scales
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.slice_product
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.slice_lower
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.slice_long
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.overlap_ratio
+#print axioms UnifiedTheory.Audit.WilsonShellResamplingBounds.mixed_cancellation

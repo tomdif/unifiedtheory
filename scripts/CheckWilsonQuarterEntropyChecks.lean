@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonQuarterEntropyChecks
+
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.strip_contact
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.upper_entropy
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.lower_entropy
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.earlier_power
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.density_sum
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.density_split
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.edge_large
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.clipped_tail
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.volume_cancel
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.renyi_identity
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.clock_orders
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.purity_test
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.binary_drift
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.amplification
+#print axioms UnifiedTheory.Audit.WilsonQuarterEntropyChecks.rate_slack

@@ -1,0 +1,206 @@
+Changing the Wilson coupling by observing plaquettes
+18 November 2026
+
+On a finite torus write q_p=(1-s_p,w_p) for the positively oriented,
+based SU(2) plaquette in unit quaternion coordinates, e=(1,0,0,0).
+The homogeneous Wilson density with respect to product Haar is
+proportional to exp(b sum_p e.q_p). All entropies below use natural
+logs. The observation and reconstruction identities in sections 1
+and 4 hold at arbitrary positive coupling and volume. Sections 2-3
+use the local moment inputs itemized there on the matched Wilson tori.
+These are analytical results. No large-time decay assumption enters.
+
+1. An exact interpolation with directional couplings
+
+Fix B>b>0 and a set S of distinct faces. Given the actual links,
+start independent standard four-dimensional Brownian motions at b e,
+with constant unit drift q_p for the motion belonging to p. Stop on
+first hitting the sphere of radius B about the origin. Record its unit
+exit direction Y_p. Write D_p=B Y_p-b e and Q for the one-face exit
+law with drift e. On stopped paths the likelihood relative to drift e is
+
+                 exp((q_p-e).D_p).                                (1)
+
+The two squared drift lengths agree. Before exit the exponential
+change of measure is bounded at fixed b,B, so stopping introduces no
+integrability assumption. Exit is almost surely finite under either
+drift. In particular (1) is also the endpoint likelihood.
+Multiplication by the original Wilson density gives the posterior
+on links given the measured directions. It has density proportional to
+
+        exp(B sum_(p in S) Y_p.q_p + b sum_(p outside S) e.q_p).
+
+The aligned readout at every observed face gives the ordinary
+stronger coupling on those faces, as a continuous version of the
+posterior. A typical readout gives a direction-dependent action.
+Successive concentric spheres give the same outer law by the strong
+Markov property of the drifted motion.
+
+2. One fixed additive step carries little neutral information
+
+Set B=b+d for fixed d>0. Under Q the translated path is te+W_t.
+The translated balls of radius b+d centered at -be increase to the
+half-space x_0<d. Their exit times increase to T, the time the
+longitudinal unit-drift Brownian motion first reaches d. Continuity
+and compactness of every path segment strictly before T justify this
+last assertion. Thus (D_0,D_perp) tends to (d,W_perp(T)). The stopped
+displacement has a b-uniform exponential tail. Indeed T has an
+exponential tail; split at time k proportional to the displacement
+threshold and use the Brownian maximum estimate up to k. In particular
+the convergence holds in every finite moment.
+
+Write O for the gauge orbit of the complete link configuration. The
+conditional law of a representative on its orbit is the Haar orbit
+average. At each base vertex x this rotates all w_p for p based at x
+by the same Haar rotation R. The gauge elements at distinct vertices
+in this average are independent. Conditional on O the readout density
+against product Q therefore factors over base vertices, with factors
+
+  L_x = integral exp(sum_(p based at x)
+                    [-s_p D_(p,0)+D_(p,perp).R w_p]) dR.           (2)
+
+Each factor integrates to one against the corresponding product Q.
+Sharing a base vertex precludes averaging its faces separately.
+No independence of the underlying plaquettes is needed.
+
+For at most six faces at x and max s_p <= eta, with eta sufficiently
+small, ||L_x-1||_2 <= C_d sum_p s_p. To see this expand the
+exponential through its linear term and average over R. The terms
+linear in w_p vanish. The quadratic remainder is bounded by
+C (sum s_p)(sum |D_p|)^2 exp(C sqrt(eta) sum |D_p|), since
+|w_p|^2=2s_p-s_p^2. The uniform exponential tail gives the stated
+norm bound. The entropy against Q is bounded by this norm squared.
+On the complementary event the log likelihood is at most
+2(B+b) times the number of faces. The matched measures satisfy
+E s_p^k <= C_k b^(-k), uniformly in p, by the one-cell moment in
+GrowingDistanceNeutralPlaquetteEstimate.txt, (2). Markov's inequality
+with k=4 bounds the cost of the complementary event by O_d(b^-3)
+per vertex. Adding the conditional entropies gives
+
+ D_KL(Law(O,Y_S) || Law(O) x Q^S) <= C_d |S|/b^2.                 (3)
+
+This bounds the mutual information by the same quantity, and total
+variation from the displayed product by C_d sqrt(|S|)/b. The bound
+holds on an arbitrary selection of faces. Thus a block with O(R^4)
+readings has o(1) total variation when R^4=o(b^2). Absolute variation
+on one block gives no bound on its heat divided by a vanishing
+positive-time normalization.
+
+There is a state-uniform extension. For the gauge-invariant positive
+two-endpoint law |g(X_-D)| |g(X_D)| dP_stat/z_g of
+PositivePhysicalHeatOnTheVanishingLatticeEnergyBand.txt, (5), the
+same local moment bounds hold for faces whose marked cells lie
+between the endpoints, whenever z_g is bounded below. The orbit
+factorization and proof of (3) apply unchanged to this law. In
+particular the observation probabilities for the vacuum and such
+a preparation differ by O_d(sqrt(|S|)/b), by comparison to the same
+Q^S. This is a statement about probabilities of bounded tests.
+
+3. Sharp one-face cost and a finite-fraction step
+
+For a single face the orbit dependence is entirely through s=s_p.
+Its likelihood is
+
+   L_s=exp(-s D_0) sinhc(sqrt(2s-s^2)|D_perp|),
+   sinhc(x)=sinh(x)/x,  sinhc(0)=1.
+
+Its derivative at zero is G=-D_0+|D_perp|^2/3. E_Q G=0 exactly
+by differentiating the normalization. For 0<=s<=eta one has
+L_s=1+sG+O_(L^3(Q))(s^2), uniformly in b. The power series of
+sinhc and the exponential tail bound dominate the remainder by
+s^2 times a fixed polynomial in |D| times exp(C sqrt(eta)|D|).
+The function (1+x)log(1+x) differs from x+x^2/2 by at most
+C|x|^3 on x>=-1, with the continuous value at -1. Apply this
+estimate to each likelihood and to their mixture conditional on
+s<=eta. Subtract the mixture entropy from the average entropy.
+This gives Var(s|s<=eta) E_Q G^2/2 up to O_d(b^-3). The cost of
+discarding the bad label is at most its binary entropy plus its
+probability times 2(B+b). Both are o(b^-2) using the fourth moment.
+
+The elementary hitting-time transform E exp(-uT) is
+exp(d(1-sqrt(1+2u))), obtained by stopping the drifted exponential
+martingale at level d. Thus ET=d and Var(T)=d. Given T the three
+transverse coordinates are independent N(0,T). Consequently
+E_Q G^2 tends to (6d^2+15d)/9. The single-plaquette Ward and moment
+inputs of NeutralPlaquetteMicroscopicWardLimit.txt and
+GrowingDistanceNeutralPlaquetteEstimate.txt give
+bs -> chi-square(3)/4 in moments, so b^2 Var(s)->3/8. Together,
+
+           lim b^2 I(O;Y_p) = (6d^2+15d)/48.                       (4)
+
+Next put B=(1+alpha)b, alpha>0 fixed, keeping exactly the same
+underlying homogeneous b-measure. Write F_b=sqrt(b) w_p. The Ward
+limit gives F_b -> F with F distributed as N(0,I_3/2) and
+bs_p-|F_b|^2/2 -> 0 in L^2 (their difference is b s_p^2/2).
+The exit time divided by b tends to alpha in probability. On
+intervals of length O(b) the position divided by b follows
+(1+t/b)e with o_P(1) uniform error, since q_p->e and the Brownian
+maximum divided by b tends to zero. Brownian scaling and continuity
+then yield the joint convergence
+
+       (bs_p,D_perp/sqrt(b)) -> (|F|^2/2, alpha F+sqrt(alpha) Z),
+
+where Z is an independent three-dimensional standard Gaussian.
+The convergence gives the moments used below. Indeed for q_0>=1/2
+the exit time is dominated by a longitudinal level-alpha b hitting
+time with drift 1/2, with k-th moment O_k(b^k). The Brownian maximum
+up to that time has k-th moment O_k(b^(k/2)) by the maximal
+inequality for stopped Brownian motion. Apply Holder to the time
+times F_b term. For q_0<1/2 the Ward tails cost O_k(b^-k) for every
+fixed k, and |D_perp|<=B.
+
+Regress bs_p on the single observable |D_perp|^2/b. For centered
+isotropic Gaussian vectors the correlation of their squared norms
+equals the square of the component correlation, by Wick's identity.
+The limiting component correlation squared here is alpha/(2+alpha).
+Least squares therefore gives the neutral action bound
+
+ liminf Var(E[s_p|Y_p])/Var(s_p) >= (alpha/(2+alpha))^2.          (5)
+
+At a doubling the fraction is at least 1/9. The limiting scalar pair
+is dependent; lower semicontinuity of relative entropy and data
+processing give liminf I(s_p;Y_p)>0 as well. This explains precisely
+why summing a fresh O(b^-2) estimate at each of O(b) additive shells
+cannot control the accumulated information about this same plaquette.
+After the first observations the input law and the exit starting
+directions must be conditioned on the history.
+
+4. The observations reproduce the true separated heat exactly
+
+There is a bounded reconstruction with a simple local proof. Before
+the outer exit, stop first on a sphere of radius rho=(B-b)/2 centered
+at the starting point be. Let n be that first unit direction. Under
+drift q its density is proportional to exp(rho q.n) against uniform
+sphere measure. Indeed the drift-free exit time and direction are
+independent by rotation invariance and the drift likelihood contributes
+exp(rho q.n-tau/2). Hence E_q n=m(rho) q, where m(rho)>0 is the mean
+cosine for that density. By (1) the conditional law of the whole
+stopped path given the ultimate Y is independent of q. Define
+
+           M(Y) = E_e[n|Y]/m(rho).
+
+This is a single function of the final observation with
+||M||_infty<=1/m(rho) and E_q M(Y)=q for every q. Thus
+h(Y)=1-e.M(Y) is a bounded estimator of s_p, exactly unbiased
+conditional on every hidden link configuration. Rotational symmetry
+about e makes h invariant under conjugating its readout. For two
+distinct temporal placements of a spatial plaquette, conditional
+independence of the two observations gives at every regulator
+
+          Cov(h(Y_p),h(Y_p')) = Cov(s_p,s_p').                     (6)
+
+The same identity holds for separate spatial smearings on disjoint
+time slices and their exact ratio at any two positive reference
+separations when the denominator is nonzero. At coincident faces
+the readout adds conditional noise. Multilinear marks on distinct
+faces are recovered by substituting M independently in each slot,
+with a cutoff-dependent cost for growing degree. No assertion about
+a spanning family of continuum sources is needed for (6).
+
+In particular an exponential bound for the right observational heat
+at true physical time would be an exponential bound for the original
+plaquette heat. A fixed-step entropy bound or a rapidly mixing
+conditional posterior leaves the correlations of the readouts
+uncontrolled at that normalization. The missing estimate concerns
+physical separations of order 1/a and beyond, on a total family
+after vacuum subtraction. Equations (3)-(6) do not supply it.

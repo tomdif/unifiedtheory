@@ -1,0 +1,23 @@
+import UnifiedTheory.Audit.WilsonCriticalWilsonBounds
+
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.weighted_row
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.linear_field
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.variable_field
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.residual_test
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.third_link
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.one_root
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.joint_recenter
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.normal_blocks
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.plane_cost
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.plane_tail
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.plane_leading
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.color_projection
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.pair_sum
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.good_staples
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.shift_ratio
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.signed_cost
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.smoothing
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.resolvent_cost
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.casimir
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.gauge_lower
+#print axioms UnifiedTheory.Audit.WilsonCriticalWilsonBounds.allowance

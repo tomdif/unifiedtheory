@@ -1,0 +1,265 @@
+SINGLE-LINK RESAMPLING OF HOMOGENEOUS WILSON ENERGY BANDS AND MARKED SOURCES
+18 November 2026. Analytical estimates on the original compact SU(2) path law.
+
+1. A conditional Poincare inequality with only two variable staples
+
+Let e be a spatial link on a fixed time slice. Denote its quaternion by q.
+On a spatial slice with probability pi given by the finite-spatial-regulator
+Perron vacuum h^2 times probability Haar, let E_e integrate q conditionally
+on every other spatial link. There is an absolute C such that
+
+ E_pi |f-E_e f|^2 <= C (1+beta)^3 exp(2 beta) E_pi |grad_e f|^2.   (1)
+
+The same bound holds in the original periodic path law for functions of
+one spatial slice and a retained distinct second spatial wall. In that
+case E_e also retains the entire second wall. It holds conditionally on
+the retained data. Use the round unit S^3 gradient and unnormalized
+single plaquette scalar part Re U_p=Tr U_p/2. The matched tori are large
+enough for the six incident faces to be distinct.
+
+Given *all* the other spacetime links the q density is proportional to
+exp(H dot q). The four spatial staples contribute a COMMON vector
+beta s once the other links on this slice are known. The two temporal
+plaquettes contribute beta t_-, beta t_+, each a unit quaternion
+in this linear expression (inversion is an orthogonal map). Upon
+integrating the other space-time variables, the resulting conditional
+q distribution is a positive mixture of normalized densities mu_H,
+all with |H|<=6 beta and |H-K|<=4 beta for any two parameters in the
+same mixture. Further spatial-wall conditioning preserves these facts.
+For the stationary vacuum one may use a finite segment of the bidirectional
+Perron chain containing times -1,0,1. Its path density has Perron weights
+only at the segment ends. Restoring the temporal Haar variables gives the
+same six interior staples. Thus this use of the vacuum requires no uniform
+finite-period convergence to the vacuum.
+
+For two such H,K there is a unit q_0 satisfying
+
+       max(|H|-H dot q_0, |K|-K dot q_0) <= |H-K|/2.
+
+Minimize the left side over the unit ball. By minimax the answer is the
+maximum over 0<=r<=1 of r|H|+(1-r)|K|-|rH+(1-r)K|. The triangle
+inequality bounds this by 2r(1-r)|H-K|. A minimizer's projections on
+H,K can be retained on the unit sphere by choosing its unused orthogonal
+component. On the angular cap of radius 1/(1+6 beta) about that point
+both deficits increase by at most one. The Haar probability of this
+cap is >=c (1+beta)^(-3) and each vMF normalizer is <=exp(|H|).
+Therefore mu_H and mu_K both dominate the same cap probability
+multiplied by alpha=c(1+beta)^(-3)exp(-2 beta). The cap may depend
+on the pair.
+
+Each individual mu_H has Poincare constant <=pi_math^2+1/2 uniformly.
+In polar coordinates its angular S^2 direction is uniform. The variance
+at fixed polar angle is bounded by half the spherical angular gradient
+energy, hence by half the corresponding S^3 gradient energy. The polar
+density w(theta) proportional to sin(theta)^2 exp(|H|cos theta) is
+unimodal. For its mode m and theta>=m one has
+|g(theta)-g(m)|^2<=(theta-m) integral_m^theta |g'(r)|^2 dr. Integrate
+and interchange using integral_r^pi w(theta)dtheta<=(pi-r)w(r).
+The other half interval uses the increasing density. This bounds the
+polar variance of the angular mean by pi_math^2 times its radial
+derivative energy. Approximation gives the stated bound also for
+weighted Sobolev functions.
+
+For any two mixture components, subtract the mean of f under their
+common cap. Cauchy-Schwarz bounds |mu_H f-mu_K f|^2 by
+2 alpha^(-1)(Var_H f+Var_K f). Average over two independent
+parameter draws and use total variance. This proves (1). In
+particular the result uses linearity of the homogeneous spatial
+Wilson action in a single link; a nonlinear block potential can
+change the conditional class.
+
+2. Relative bound for all physical energy-band states at fixed regulator
+
+Use the gauge-invariant transfer K=w C_beta w, true positive Perron h,
+and its normalized reversible Markov operator M. Write Pi_E for the
+spectral projection on [0,E] of -a^(-1)log M. Every physical state in
+this band is nearly unchanged by the conditional resampling in (1):
+
+ ||(I-E_e) Pi_E||^2 <= C (1+beta)^3 beta^2 exp(2 beta)
+                                       [exp(2aE)-1].                  (2)
+
+It is an L^2 operator norm, uniform in the spatial volume. It gives by
+adjunction the same bound for the band projection of every square-
+integrable source with zero e-conditional mean under the true vacuum.
+
+Indeed with spatial U fixed, variation of the normalized row
+Mf(U) is the covariance of f(V) with grad_(U,e) log C_beta(U,V).
+The gradient of the initial magnetic factor cancels in the row
+normalization. In C_beta there is just one differentiated kinetic
+plaquette in each temporal gauge integral, so the score's vector norm
+is at most beta. Cauchy-Schwarz, integrating the conditional variance
+under stationarity, yields for any f
+
+        ||grad_e M f||^2 <= beta^2 (||f||^2-||Mf||^2).              (3)
+
+For bounded smooth f differentiation is under the finite Haar
+integrals; density, contraction and closability give the L^2 bound.
+On the physical band apply (3) to M^(-1)Pi_E f and use spectral
+calculus. Then (1) proves (2). The zero-energy direction is included.
+One also obtains ||(I-E_e) M^m||^2 <=
+C(1+beta)^3 beta^2 exp(2 beta)/m, m>=1, since
+sup_(0<=l<=1) (1-l^2)l^(2m-2)<=1/m.
+
+For fixed E or m=floor(t/a), t>0, these squared estimates are
+O(a^(1-2c_G-o(1))) on the stipulated SU(2) trajectory with
+beta/log(1/a)->c_G=11/(3 pi_math^2)<1/2. They are relative to the
+full norm of the input and allow it to concentrate on rare fields.
+
+For arbitrary orthogonal projections P_i and v_i=P_i...P_1 f, put
+S=sum_i ||(I-P_i)f||^2 and D=sum_i ||v_i-v_(i-1)||^2. Then
+Re <f,f-v_k><=sqrt(S D) by telescoping and orthogonal projection.
+Since D=||f||^2-||v_k||^2, it follows that ||f-v_k||^2<=
+2 sqrt(SD)-D<=S. This proves (2) with an additional factor k for
+the squared error of k prescribed successive conditional updates,
+in any order and with repetitions. Gauge changes, including arbitrary
+vertex color rotations of the tree used to describe the links, leave
+singlet functions invariant. The conditional updates preserve the
+singlet subspace by gauge equivariance. The result permits every
+k<=a^(-theta) for each fixed theta<1-2c_G in the mesh limit.
+
+3. A genuinely finite-period, source-relative two-boundary statement
+
+Fix the actual matched even period n. Let Y=U_(n/2) and take a
+calibrated marked source F on the half path from 0 to n/2, with
+half-kernel A_F. Its normalized conditional mean on the two bounding
+slices is g_0=A_F(U_0,Y)/K^(n/2)(U_0,Y). Reflection gives EXACTLY
+
+                  ||g_0||^2 = ||A_F||_HS^2 / Z_n.
+
+Take 0<J<n/2 so times -J,...,-1 lie in the empty complementary
+half, and keep Y fixed. Define g_j=E[F|U_j,Y] from the Markov
+bridge along the oriented source-containing arc. At finite regulator
+all statements can equivalently be made directly for the half-kernel
+or obtained first for bounded path insertions by conditional expectation
+and then by taking limits in the displayed endpoint norm. Let E_(j,e)
+be resampling of spatial link e at wall j given the other variables
+on that slice and all of Y. For any prescribed edge e(j) at each wall,
+
+ sum_(j=-J)^(-1) ||(I-E_(j,e(j))) g_j||^2
+ <= C(1+beta)^3 beta^2 exp(2 beta)
+                             [||g_0||^2-||g_(-J)||^2].                (4)
+
+The norms use the ORIGINAL Wilson wall laws at their respective
+placements; the walls need not be antipodal for j<0. In fact, on the
+source arc the conditional law of V=U_(j+1) given U=U_j,Y is
+
+  K(U,V) K^(n/2-j-1)(V,Y) dV / K^(n/2-j)(U,Y).
+
+Its application to g_(j+1)(V,Y) gives g_j. The score calculation
+in (3) applies to this row with Y fixed. The K term depending on
+U,V contributes its kinetic score and the U-only magnetic gradient
+cancels. Consequently ||grad_e g_j||^2 <=beta^2 E Var(g_(j+1)|U_j,Y)
+= beta^2 (||g_(j+1)||^2-||g_j||^2). Use the two-wall version of
+(1) and telescope. This derivation retains the complete signed
+source and its physical norm.
+
+For a buffer of fixed positive physical duration t take J=floor(t/a)
+inside the complement. Averaged uniformly over those J wall placements,
+even k prescribed edge updates per wall have a total squared error
+relative to ||g_0||^2 bounded by C k (1+beta)^3 beta^2 exp(2 beta)/J.
+In particular for k<=a^(-theta), theta<1-2c_G, this tends to zero.
+This is an averaged estimate on the actual marked Wilson boundary
+means; it does not assert a pointwise-in-placement rate or eliminate
+the remaining conditional means. Neither the waiting time nor the
+original source is moved during the finite-period integration.
+
+4. A local barrier within the actual compact path law
+
+The exponential factor in the component-overlap argument cannot in
+general be replaced by a polynomial after arbitrary further exterior
+conditioning, even for the homogeneous action. Here is a concrete
+conditional Wilson example. Take the distinguished direction-1 link
+q from 0 at time zero. Freeze all spatial edges there except q to
+central values, with the direction-1 edges based at +e_2 and -e_2
+equal to -I, others I. The two 12 and two 13 staples at q sum to zero.
+At t=+1,-1 use central spatial fields with the copy of e equal to I.
+On each adjacent temporal layer freeze the adjoint of g(0) to I but
+leave its sign free, set g(e_1)=I and set g(y) to a traceless
+quaternion i for y in {-e_1,+e_2,-e_2,+e_3,-e_3}. Freeze every
+remaining link. The other five temporal plaquettes incident to each
+free g(0) have zero scalar part. The two free signs belong to
+different time layers and do not appear together in any plaquette.
+Their sum is therefore exact. The conditional density in q is
+proportional to cosh(beta Re q)^2 relative to Haar.
+
+Use one of the positive-staple 13 plaquettes as a genuine singlet
+readout, clipped linearly between -1 and 1 after multiplying its
+normalized trace by beta. On the specified slice its variable is
+Re q, up to inversion. Its variance tends to one by the two equal
+central wells, while its gradient energy is <=C beta^(5/2)exp(-2 beta).
+Indeed its derivative is supported on |Re q|<=1/beta with squared
+norm <=beta^2; this interval has Haar mass O(1/beta). The partition
+normalizer is >=c beta^(-3/2)exp(2 beta) by either central cap.
+Thus the conditional Poincare constant is >=c beta^(-5/2)exp(2 beta).
+The exact exterior values describe the continuous version of the
+regular conditional density. Neighborhoods of radius O(1/beta) for
+the finitely many pertinent frozen data have positive probability
+at each regulator and bounded density-ratio changes in q. The
+positive-staple trace changes by O(1/beta), which only enlarges
+the gradient strip by O(1/beta). The example tests all-exterior
+claims and the two-temporal-staple mechanism. Averaging the temporal
+environment in the true vacuum link conditional can change this
+behavior; no typical lower bound on that vacuum Poincare constant
+is asserted.
+
+5. Polynomial cost with a controlled fourth moment on the actual law
+
+The homogeneous plaquette pressure estimate improves (1) in the
+original unconditioned average. For every A>0 there are finite C_A,D_A
+independent of the spatial volume and mesh on the matched trajectory,
+such that
+
+ E |f-E_e f|^2 <= C_A(1+beta)^(D_A) E|grad_e f|^2
+                         + C_A(1+beta)^(-A) ||f||_4^2.                (5)
+
+One can also retain a distant second spatial wall as in (4), with
+the true joint marginal norm. For bounded f use ||f||_infinity in
+the last term. This is an unconditioned fourth-moment estimate, not
+a polynomial-cost bound uniform in every frozen exterior.
+
+In the common linear frame for q, denote the six unit staple
+directions by u_i. The scalar part of each incident plaquette is
+q dot u_i. Pick u_* to be its first spatial staple. A component is
+called good if every angle between u_i and u_* is <=2 theta, where
+theta^2=c_A log(1+beta)/beta with c_A fixed sufficiently large.
+Goodness depends on its component data, not on q. The event of a
+bad component implies that some incident plaquette has angular
+distance >theta from I. The single-face exponential moment in
+RectangularWilsonCoversAndPerronSources, (1)-(2), and
+1-cos(theta)>=2theta^2/pi_math^2 therefore give unconditional
+probability <=C_A(1+beta)^(-2A). These estimates are uniform in
+the rectangular time cover, so also hold for its fixed-spatial-
+regulator stationary limit. Marginalizing the retained wall in the
+finite-period version restores exactly the original path ensemble.
+
+For a good component its center satisfies
+|H|-H dot u_* <= 6 beta [1-cos(2theta)] <=C_A log(1+beta).
+All components with the same retained data share u_*. Two good
+components have polynomial common minorization using the cap
+about u_* of radius 1/(1+6 beta). For clarity compute the total
+conditional variance as half the two-draw expectation
+E|f(q)-f(q')|^2, integrating subsequently over the retained data.
+Draw each full local environment and its conditional q independently
+given those data. When both components are good the pair's squared
+difference is bounded in mean by C_A(1+beta)^(D_A) times the
+sum of their component variances by the cap argument in section 1.
+Integrating these variances uses the same individual vMF Poincare
+inequality. The probability that either sampled component is bad
+is <=2 C_A(1+beta)^(-2A). Cauchy-Schwarz bounds the contribution
+there by C_A(1+beta)^(-A)||f||_4^2 since each marginal has the
+original law. This proves (5).
+
+For fixed positive physical heat time, (3) and (5) give decay faster
+than each inverse power of beta of the unweighted resampling error
+of M^floor(t/a)f for inputs with uniformly bounded L^4 norms (the
+polynomial loss in the first term is absorbed by a). Equation (2)
+gives the stronger mesh-power statement without a fourth-moment
+hypothesis. The polynomial coefficient in (5) is useful separately
+as a conditional variance estimate for general f with small local
+gradient energy.
+
+The many-edge estimate still permits phase or coarse dependence
+after all tested updates. A spatial-volume uniform approximate
+factorization for the surviving means, or direct physical exponential
+decay in time of those means, remains open. The results above are
+analytical. The original continuum mass gap is unproved.

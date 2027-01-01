@@ -1,0 +1,30 @@
+import UnifiedTheory.Clay.YangMills.WilsonThermalMarks
+
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.pair_nonneg
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.gram_sq
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.repeated_le_pair
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.repeated_of_normalized_pair
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.project_row
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.project_rest
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.project_difference
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.project_pair
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.project_four
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.corr_le_pair
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.row_cost
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.rest_le_pair
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.project_error
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.pair_of_rows
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.short_of_rows
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.project_limit
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.sources_trace
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.project_matches
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.source_upper
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.project_moment
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.project_corr_le
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.slab_row
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.wilson_slab_row
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.collar_tensor
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.collar_limit
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.collar_cutoff
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.wilson_mean
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalMarks.wilson_pair_limit

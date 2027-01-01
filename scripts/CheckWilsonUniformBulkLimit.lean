@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonUniformBulkLimit
+
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.cube_subtraction
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.double_ratio
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.perron_log_lower
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.square_packing
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.above_one
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.exchange_clock
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.concave_secant
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.three_lengths
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.wall_loss
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.four_walls
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.mixed_error
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.pressure_cauchy
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.cube_recurrence
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.uniform_floor
+#print axioms UnifiedTheory.Audit.WilsonUniformBulkLimit.coercive_tail

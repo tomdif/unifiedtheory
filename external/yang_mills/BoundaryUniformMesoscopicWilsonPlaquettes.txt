@@ -1,0 +1,464 @@
+Local Wilson plaquettes and magnetic forces under arbitrary exterior data
+18 November 2026. Analytical estimate conditional on the finite-lattice
+pressure and microscopic Ward estimates specified below. The observation
+is averaged over its position inside the box. The exterior is arbitrary.
+
+1. A boundary comparison that retains rare source weights
+
+Let b be the bare coupling on the matched four-dimensional SU(2) Wilson
+torus, with b of order log(1/a). Choose a cube of L^4 vertices well
+inside a coordinate chart, L of order b^30 and divisible by twice the
+fixed strict-cell width in RectangularWilsonCoversAndPerronSources.txt.
+Let the free variables be the FOUR forward edges based at each of
+these vertices. Condition on every other edge, with values xi. Use
+the usual positive normalized finite-dimensional conditional law.
+For the comparison, use exactly the same 4L^4 Haar variables as the
+forward edges of a periodic L^4 lattice. Drop exterior-only faces
+from the conditional action S_xi. Only O(L^3) terms differ from the
+periodic action, each between 0 and 2. Uniformly in xi, therefore,
+
+ |S_xi-S_per|<=C L^3,    |log(Z_xi/Z_per)|<=Cb L^3,
+ log(d mu_xi/d mu_per)<=C' b L^3.                                    (1)
+
+Boundary links of the periodic comparison close by relabeling their
+endpoints. The actual interior plaquettes coincide away from the seam.
+No choice of gauge on the conditioned exterior is necessary.
+
+Here is a quantitative uniform-integrability bound. Write X_p=b(1-Re U_p)
+and N_t for the number of periodic p with X_p>t. Partition plaquettes
+of a given orientation into a fixed number of residue classes so that
+in each class the faces belong to distinct strict interiors of a single
+translated fixed-cell tiling. The exponential chessboard bound in
+RectangularWilsonCoversAndPerronSources, section 1, at side L, gives
+Pr_ref(all p in A exceed t)<=exp[(C-c t)|A|] for any subset of one
+class. Its partition ratio bound is uniform since (log b)/L is bounded.
+Expand the product of 1+(exp(c't)-1)1_{X_p>t} in that class, then
+use Holder over the finitely many classes, reducing c'>0. Thus
+
+              log E_per exp(c' t N_t)<=C L^4 exp(-c''t),   t>=1.
+
+Jensen together with (1) bounds E_xi N_t/L^4 by
+C[exp(-c''t)+b/(Lt)]. Integrate this estimate up to 2b. For every
+fixed integer k>=2,
+
+        E_xi L^(-4) sum_p X_p^k <= C_k(1+b^k/L).                       (2)
+
+The first moment is bounded by the k=2 bound when L>=b^2.
+The faces differing at the boundary contribute at most C_k b^k/L
+to their own average. In particular all fixed moments needed below
+(one may use k<=16) are bounded uniformly, even at the worst exterior.
+This is a bound for a random position and does not assert (2) for a
+particular plaquette adjacent to a prescribed defect.
+
+Take K=ceil(b log^2(1/a)) and R=floor(b^(1/16)). Choose a uniformly
+random origin z from the vertices of the box at distance >3K+C R
+from its boundary, independently of the interior links under mu_xi.
+For sufficiently fine mesh this leaves a fraction 1-O(K/L).
+Use an overbar for the deterministic average over these origins.
+Denote expectation jointly over this origin and the interior fields
+by E_*. Any translated plaquette entering a uniformly specified stencil
+around z satisfies the moment bounds (2) under E_*: the shift map is
+injective and the ratio L^4/(number of allowed origins) is bounded.
+This applies also to every separate term of a growing path or filling;
+Minkowski's inequality pays the number of terms when needed.
+
+2. Removing the possible excess local curvature under every exterior
+
+For normalized pressure f_xi(t)=L^(-4) log Z_xi(t), the comparison
+(1) is valid for all nearby fictitious couplings t with xi fixed.
+SU2WeakCouplingPressureAndHarmonicRemoval.txt, section 2, gives on
+the periodic comparison cube
+
+ f_per(t)=-(9/2)log t+C_0+O(t^(-1/60)log t),    L>=4t^2.
+
+Thus two neighboring secant slopes for the convex f_xi at b give
+
+ |b E_xi S_xi/L^4-9/2| <= C b^(-1/120) sqrt(log b).
+
+Use relative secant width b^(-1/120)sqrt(log b); the extra pressure
+error O(b/L) divided by this width is smaller. No isotropy of the
+conditional measure is assumed. Dropping nonnegative faces and changing
+the denominator to the number of allowed origins gives an upper bound
+9/2+O(b^(-1/120)sqrt(log b)+K/L) on the analogous sum of six oriented
+mean prices times b under E_*. This upper bound will suffice.
+
+For a face p in a translated local stencil let B_p be sqrt(b) times
+the imaginary quaternion part transported to the common frame at z.
+For a uniformly shifted origin z+v (|v|<=R+O(1)) one can use the same
+argument since its allowable origins still inject into the box.
+As |Im U_p|^2<=2(1-Re U_p), summing the 18 squared scalar components,
+three colors in six oriented face planes at such a shifted origin,
+gives at most 9+O(b^(-1/120)sqrt(log b)+K/L).
+
+We give the missing lower comparison component by component. For
+the unit two-form delta of a chosen face use the compact one-form eta
+and exact two-form h=d eta of GrowingDistanceNeutralPlaquetteEstimate.txt,
+section 2. Their ell^1 norms are O(R), and
+||Pi delta-h||_2^2<=C R^(-2) for the Maxwell curl projection Pi.
+For each z, compact edge variations with rooted axes avoiding their
+own varied edge have zero Haar divergence and preserve the conditional
+boundary. The integration-by-parts formula of sections 1-2 of that note
+therefore holds after averaging over z with the SAME constants. In
+detail, each frame comparison is a sum of O(R^2) plaquette angles
+with L^p(E_*) size O(b^(-1/2)) each by (2). Variation of a transported
+component differs from its additive curl by O_p(R^2/sqrt(b)); the
+same bound for the varied action uses Holder on the frame error and
+the rooted curvature. The fixed-degree polynomial test errors are
+bounded by these errors times their coefficient sums. All paths and
+their fixed-width detours stay in the interior. Moments through order
+32 of sqrt(b) times a plaquette angle suffice for tests of degree at
+most three here, since the variation errors involve at most two such
+factors, and the remaining tests at most three. These moments follow
+from (2) with k=16 and dist(q,1)^2<=C(1-Re q).
+
+Testing with B_p^A and B^A(h) gives
+
+ E_* |B_p^A-B^A(h)|^2 =
+    E_* |B_p^A|^2 - 1/2 + O(R^(-2)+R^4/sqrt(b)).                    (3)
+
+Indeed the cross term is h_p and the last square is ||h||^2, up to
+the stated variation errors; 2h_p-||h||^2=1/2-||Pi delta-h||^2.
+Sum (3) at the selected origin over all 18 components. The left
+sides are nonnegative and the pressure bound pays the WHOLE sum.
+Consequently the L^2 error for each component is at most C epsilon,
+epsilon=b^(-1/240)(log b)^(1/4). This avoids inferring that boundary
+conditions preserve the equality of the six orientation energies.
+It also works using a common root for faces at different offsets.
+
+Compact integration by parts now gives two- and four-point Wick
+pairings with absolute error C epsilon for every bounded collection
+of roots/offsets of diameter <=R as in the growing-distance note.
+To see this, replace the first factor by B^A(h) using (3) and
+Holder, apply the exact-form Ward identity to the remaining product,
+and replace h_q by (Pi delta)_q at cost O(R^(-2)). Repeat on the
+resulting lower moments. All expectations here include the random
+origin. No estimates at a single worst-case spatial position are used.
+
+3. A neutral two-plaquette test with arbitrary exterior weights
+
+Let s_z=1-Re U_p at a spatial 12-face at z. Define the local neutral
+observable A_j=overbar[(b s_z-3/4)(b s_(z+j time)-3/4)]. Then
+
+     sup_xi | E_xi A_j - (3/2) k(j)^2 | <= C epsilon,   0<=j<=R,       (4)
+
+where k is the oriented one-color Maxwell covariance. Indeed
+b s_p=|B_p|^2/2+b s_p^2/2 and the remainder is O(1/b) in L^2(E_*)
+by (2). Wick pairing uses three colors of variance 1/2, and the
+product of the two means cancels at 3/4. Explicitly,
+
+ k(j)=integral (D_1+D_2) exp(-j theta)/sqrt[W(W+4)] d^3k/(2pi)^3,
+ D_i=2-2cos k_i, W=sum_i D_i, theta=2 asinh(sqrt(W)/2).
+
+As j tends to infinity, j^4 k(j) tends to 1/pi^2 by rescaling.
+In particular for J=floor(b^(1/2000)), J^8 epsilon tends to zero
+and J^8 E_xi A_J tends to 3/(2 pi^4) uniformly in xi. This applies
+even if an exterior mark selects an event of arbitrarily small
+positive probability. More generally (4) paired with any signed
+integrable exterior mark costs only its ordinary absolute first
+moment. The two observations in A_j share their translated origin;
+the product of two separately averaged quantities is a different test.
+
+4. A uniform conditional force tail
+
+Let l_e=grad_e log w denote the three-color spatial force, w the
+magnetic half-weight at one time. Let U_(z,j) be the scalar product
+of l_e(z) and the force at the translated edge j ticks away, carried
+back on the straight temporal line at its source. Use forward or
+backward lines according to the sign of j. In particular U_(z,0)
+=|l_e(z)|^2. For |j|<=J, section 2 applied to the two oriented
+spatial staple stencils gives E_* U_(z,j)/b=Gamma_j+O(epsilon).
+The force is -d_s^* B/2 after division by sqrt(b), up to the
+root-frame filling error O_2(R^2/sqrt(b)). Here d_s is the spatial
+curl. The three-color Maxwell result, after cubic integration, is
+
+ Gamma_j=(1/2) integral W^(3/2) exp(-|j|theta)/sqrt(W+4) d^3k/(2pi)^3,
+ sum_(j in Z) Gamma_j=3,                 j^6 Gamma_j -> 15/pi^2.
+
+For clarity the finite-interval contact identity also holds with the
+lateral exterior fixed. For each z and each unit color A vary U_e
+on times -K+1,...,K-1 by left multiplication with the axis A
+carried from z to that time by the actual temporal links at its source
+vertex. These are spatial variations only. Their axes are independent
+of the varied coordinates, giving zero Haar divergence. Every temporal
+plaquette of the varied edge strictly inside the string is unchanged
+by cancellation of the transported rotations. The spatial log density
+contributes twice the corresponding force. Apply integration by parts
+to the A component of l_e(z) and sum over A. Its divergence at the
+central time is -(3b/2) sum_(p containing e) Re U_p(z). There remain
+two temporal plaquettes at the ends of the varied string. Each
+endpoint derivative is bounded by b in norm before contracting with
+l_e(z), whose norm is at most 2b. Conditional on all spatial links
+and all unneeded temporal links, the K-1 interior temporal links of
+one string at the source vertex belong to distinct time layers.
+They are free inside the box. Each independently has a translated
+central SU(2) law of concentration <=6b. Its adjoint mean has norm
+<=r=I_3(6b)/I_1(6b)<=exp(-c/b). The end plaquette uses the temporal
+link just BEYOND the string of interior transports. Thus each endpoint
+error is O(b^2 r^(K-1)) even with xi fixed. This proves
+
+ | E_xi [ sum_(|j|<K) U_(z,j)/b -
+                 (3/4) sum_(p containing e) Re U_p(z) ] |
+          <= C b r^(K-1).
+
+The averaged contact is 3+O(1/b) by (2). Consequently, writing
+T=overbar[sum_(J<|j|<K) U_(z,j)/b] and c_J=3-sum_(|j|<=J) Gamma_j,
+
+    sup_xi |E_xi T-c_J| <= C[b^(-1)+J epsilon+b r^(K-1)],
+    sup_xi |J^5 E_xi T-6/pi^2| -> 0.                                  (5)
+
+The tail coefficient follows by summing 15/(pi^2 j^6) in the two
+orientations. Its physical time range aK tends to zero. The estimate
+in (5) concerns a conditional mean; the individual force products
+can have either sign. For a single specified origin without averaging,
+MicroscopicWilsonForceTailInThePhysicalSourceNorm.txt establishes its
+own norm result using reflection and two insertions.
+
+5. Products over separated boxes and scope of the result
+
+When no plaquette contains free edges from two different boxes, their
+interiors are independent conditionally on all remaining links. Let
+O_i be the translated J^8 A_J or J^5 T, subtracting its respective
+finite-J Maxwell value. By (4)-(5), |E_xi O_i|<=delta_b ->0 uniformly;
+the same delta_b can be chosen for both. For any integrable mark Y
+outside all boxes,
+
+                |E[Y product_(i=1)^d O_i]| <= delta_b^d E|Y|.           (6)
+
+It is important here that one conditions on the complement of ALL
+the boxes and uses exact conditional independence. At a single box
+the centered variable can fluctuate even when its conditional mean
+is small. One may choose order b such boxes in a line with their
+total physical width still tending to zero. This pays every fixed
+power of a for this particular product on the logarithmic trajectory.
+
+There is also an operator-norm consequence for two arbitrary physical
+endpoints. Place an entire cube in the interior of a slab with n ticks.
+Write K for the positive singlet transfer normalized by its actual
+Perron eigenvalue, and K_O for the slab kernel with one averaged test
+inserted under the same normalization. If |E_xi O-c|<=delta for every
+xi, conditioning at fixed full slab endpoints and integrating the
+positive exterior gives |K_O(U,V)-c K^n(U,V)|<=delta K^n(U,V).
+Taking absolute values of the two test functions before applying
+the positive dominating kernel gives ||K_O-c K^n||<=delta. The
+same argument applies to (6). These are insertion estimates relative
+to the actual physical transfer. A long product of centered tests
+changes an empty slab.
+
+6. A neutral spectral measure on every bounded energy-momentum band
+
+The averaging in (4) can be removed for a single plaquette between
+arbitrary coherent slow physical states of bounded spatial momentum.
+Let H=-log(K)/a, and let P be the joint projection onto H<=E and
+spatial Fourier momenta in a ball of physical radius Lambda about
+any one character. Use the torus momentum modulo the reciprocal
+lattice with angular distance per lattice step <=a Lambda in each
+coordinate. E,Lambda are fixed. Spatial translations commute with K.
+Let Q be multiplication on the physical slice by b s_p-3/4 at ONE
+specified spatial 12-face p. Place the box around p inside an n=O(L)
+slab with an extra layer at each end. Then for 0<=j<=R,
+
+ ||P Q K^j Q P - (3/2) k(j)^2 P||
+       <= C[epsilon+(1+b)^2 a L(E+Lambda)].                           (7)
+
+To check this, the normalized inserted kernel of A_j is exactly the
+average of K^t Q_y K^j Q_y K^(n-t-j), where y is the translated
+spatial face and t the translated observation time. The uniforms in
+(4) and in the slab-kernel bound pay C epsilon in operator norm.
+Compressed to P, each outer K^h differs from the identity by at most
+a h E. Write Q_y as the spatial conjugate of Q; on P this translation
+differs from its chosen scalar character phase by at most C a L Lambda,
+since the displacement has O(L) lattice steps. The phases cancel
+in conjugation. All intervening transfers are contractions, and
+||Q||<=2b+1. The comparison term P K^n P differs from P by at most
+anE. Applying the triangle inequality to the average proves (7).
+For an exact spatial momentum eigenspace the spatial cost is zero,
+irrespective of the momentum. No momentum bound is imposed on the
+intermediate state Q psi. The physical box size aL tends to zero.
+
+At J=floor(b^(1/2000)), put x=aJ H. For every fixed s>0 the following
+compressed spectral projection of that SINGLE neutral slice insertion
+has an asymptotic in operator norm:
+
+ || J^8 P Q 1_[0,s](x) Q P -
+                  [3 s^8/(2 pi^4 8!)] P || -> 0.                       (8)
+
+Indeed for any sequence of unit vectors psi in P, consider J^8 times
+the spectral measure of x in Q psi. Its Laplace transform at fixed
+tau>0 is J^8 <psi,Q K^(tau J) Q psi>. Bracket the real power by its
+neighboring integer powers using positivity and 0<=K<=I. Formula (7)
+applies to both, J^8 epsilon -> 0, and J^8 k(floor(tau J))^2 tends
+to 1/(pi^4 tau^8). This gives the common Laplace limit
+3/(2 pi^4 tau^8). To justify interval convergence, tilt each measure
+by exp(-x). The tilted masses converge and tightness at infinity
+follows from the transform at 1/2. Every weak limit is determined
+by its Laplace transforms and thus has density
+3 exp(-x) x^7/(2 pi^4 7!) on [0,infinity). There is no atom at
+either endpoint of [0,s]. Undo the tilt on this compact interval
+and integrate. This argument holds for every sequence of input unit
+vectors. Applying it to approximate maximizers of the absolute
+quadratic form of the self-adjoint difference proves the norm limit.
+
+One consequence is that this ultraviolet transition can carry the
+entire input state. For fixed 0<s_1<s_2, put I=(s_1,s_2] and
+c_I=3(s_2^8-s_1^8)/(2 pi^4 8!). Then A=J^4 1_I(x)Q P/sqrt(c_I)
+satisfies ||A^*A-P|| -> 0 by taking the difference of (8) at the
+two endpoints. For fine enough mesh A(A^*A|ran P)^(-1/2) on ran P
+is an isometry and is o(1) from A in operator norm. Thus the
+rescaled local insertion, followed by this energy selection, preserves
+inner products between all the initial vectors to vanishing error.
+The scalar spectral profile is compatible with perfect recovery of
+their distinguishing information on that output band.
+
+In particular for EACH fixed physical output energy E_out>=0,
+
+      J^8 || 1_[0,E_out](H) Q P ||^2 -> 0.                            (9)
+
+For fixed s>0 and sufficiently small mesh, aJ E_out<=s. Apply (8),
+take the upper limit and then decrease s to zero. This is a bound on
+how this particular centered plaquette couples any bounded-energy,
+bounded-momentum input to other states of bounded physical energy.
+It holds also if such states have energies converging to zero. The
+nonzero threshold measured by (8) is of order 1/(aJ), which diverges.
+A proof of a physical mass gap would have to exclude weight in (0,m)
+for a physically normalized dense source family. The mesh-dependent
+bare Q estimate (9) does not control those source normalizations,
+and (8) cannot be evaluated at s=aJm using its fixed-s asymptotic.
+
+7. A test of the inference even with all coherent initial states
+
+The limitation of (8) can be checked without hiding an unobserved
+low-energy sector. Use a free three-color lattice Gaussian field and
+its OWN observed neutral curl square. Take spatial momenta on the
+infinite lattice Brillouin zone with normalized Lebesgue measure,
+two independent scalar components per color. For physical mass m>=0
+put z=W+(am)^2, omega=2 asinh(sqrt(z)/2)/a, H_free=dGamma(omega)
+on bosonic Fock space. Choose the curl smearing v with component
+amplitudes the signed spatial differences in directions 1 and 2
+divided by [z(z+4)]^(1/4). Its squared pointwise norm is
+(D_1+D_2)/sqrt[z(z+4)]. Let Q_free=(1/2) sum_A :(c_A(v)+c_A^*(v))^2:
+where c,c^* annihilate/create and the colons denote vacuum normal
+ordering. This is a neutral under common color rotations. Its exact
+vacuum connected heat correlation at j ticks is (3/2)k_(am)(j)^2
+with k_(am)(j)=<v,exp(-aj omega)v>.
+
+In fact (8) holds in this model for ALL initial states at physical
+energy <=E, without a spatial momentum restriction, both for m=0
+and m>0. Here are bounds that account for arbitrarily many soft
+bosons. On this band c(v) equals c(v_low) with v_low=1_{omega<=E}v.
+The energy bound gives ||c(v)P_E||<=sqrt(E)||v_low/sqrt(omega)||_2
+=O_E(a^2): on the allowed ball |k|<=C_E a the squared integrand is
+bounded by C_E a. The output stays in the same energy band, since
+annihilation lowers energy. The full ||v||_2 is bounded independently
+of a, and ||c^*(v)f||^2=||c(v)f||^2+||v||^2 ||f||^2. It follows
+that Q_free on P_E differs in norm by O_E(a^2) from the pure
+two-creation operator C=(1/2)sum_A c_A^*(v)^2; C P_E is uniformly
+bounded, by commuting the two annihilations in its squared norm.
+
+Move exp(-aj H_free) through the two creations to replace v by
+exp(-aj omega)v on that side. Normal ordering C^* times the new
+creation operator gives the scalar (3/2)k_(am)(j)^2. Each remaining
+term has at least one annihilation on the input and one creation on
+the output, and can be bounded between the band vectors by the
+same low-energy estimate (also for the contracted v). Consequently
+the compressed heat has norm error O_E(a^2) from
+(3/2)k_(am)(j)^2 P_E exp(-aj H_free)P_E, uniformly in j. For
+j of order J, both k_(am)(j) and k(j) have j^4 times their value
+tending to 1/pi^2: rescale momentum by j and use amj->0 and
+dominated convergence. The Laplace argument of section 6 proves
+the identical operator-norm spectral limit.
+
+At FIXED positive physical time t, the actual vacuum observable
+instead has the following limit after its field normalization:
+
+ lim a^(-8)<Q_free Omega,exp(-t H_free) Q_free Omega>
+  = (3/2) [ integral_(R^3) (p_1^2+p_2^2) exp(-t sqrt(|p|^2+m^2))
+                      /[2 sqrt(|p|^2+m^2)] d^3p/(2pi)^3 ]^2.
+
+This follows by the change k=a p, exponential domination for t>0,
+and the same explicit dispersion. The positive measure is a
+convolution with lower support endpoint 2m. When m=0 the displayed
+observable has correlation 3/(2 pi^4 t^8) and couples to arbitrarily
+small positive energies. For m>0 the same observable has exponential
+threshold 2m. Positive-time heat preparation gives finite-norm
+states if a Hilbert vector at coincident insertion time is wanted.
+Thus even the input-uniform conclusion (8) can hold while the VERY
+SAME neutral observable, with its physical normalization, is gapless.
+This Gaussian test establishes a limitation of the inference from
+(8). The spatial interacting Wilson field continues to require its
+own physical-time estimate.
+
+The free comparison can also be put in the prescribed order of limits.
+At fixed spatial side P_0 replace the integrals by normalized momentum
+sums with N=P_0/a. For zero scalar mass omit the constant mode, which
+the curl annihilates. The soft ball contains O_(E,P_0)(1) momenta, each
+with normalized weight 1/N^3; the squared annihilation estimate remains
+O_(E,P_0)(a^4). Upon rescaling k by J the grid has spacing 2 pi J/N
+which tends to zero. The same exponentially dominated Riemann sums
+give the spectral coefficient in (8). The finite spatial torus has a
+finite-size energy threshold. Only the subsequent P_0 -> infinity limit
+sends the massless threshold to zero, or the massive curl threshold to 2m.
+
+8. The square of the actual Wilson force without a pressure asymptotic
+
+For the single spatial edge e replace Q by Q_F=|l_e|^2/b-Gamma_0.
+The conditional moment bound in section 1 suffices for the next
+calculation. No leading asymptotic for the plaquette free energy
+is needed. Use the spatial curl dipole u of this edge at both times.
+The compact Hodge decomposition and Bianchi argument in
+MicroscopicWilsonForceTailInThePhysicalSourceNorm.txt, section 2,
+apply under E_*: each translated local angle has the required
+moments by (2), all derivative axes vary interior edges only, and
+the coexact part can be paired with dB at cost O(R^3/sqrt(b)).
+The residual heat dipole has ell^1 norm O(R^(-1/2)). Thus in a
+product of up to four rooted force components one may replace its
+first factor by the compact exact test at L^p cost O(b^(-1/32)),
+using, for example, p=4 and the moments through order 32 above.
+Exact-form integration by parts on the remaining bounded-degree
+stencils pairs that factor, with error O(R^3/sqrt(b)); iterate on
+the remaining pair. Transporting all colors to the common root
+has the same frame error as in section 4; the scalar squares are
+independent of the frame chosen. For equal colors the covariance
+per component is Gamma_j/3. Wick contraction of the two centered
+three-color squares gives (2/3) Gamma_j^2. Consequently (7) holds
+with Q_F in place of Q, main term (2/3)Gamma_j^2, and epsilon
+replaced by b^(-1/32), for j of order J. The outer-cut step uses
+||Q_F||<=4b+Gamma_0. As J^12 b^(-1/32)->0 and
+(2/3) Gamma_j^2 ~ 150/(pi^4 j^12), the same proof as (8) yields
+
+ || J^12 P Q_F 1_[0,s](aJ H) Q_F P -
+                  [150 s^12/(pi^4 12!)] P || -> 0,    s>0 fixed.       (10)
+
+This also demonstrates why rapidly decorrelating individual colors
+cannot be used as an upper bound on a neutral pair of them. The
+pair itself has a strictly positive spectral profile on these scales.
+
+9. An all-orders obstruction to extrapolating heat data at small time
+
+Even matching a vacuum-subtracted heat signal to every algebraic
+order at small physical time can be compatible with different
+thresholds. The following separate calculation concerns positive
+spectral measures; it does not modify the Wilson action.
+
+For c>0 set h(E)=(E/c)^(7/2) J_7(2 sqrt(cE)), with J_7 the ordinary
+Bessel function of the first kind. Its Taylor series starts with
+E^7/7! and gives exactly
+
+       integral_0^infty exp(-tE) h(E) dE = t^(-8) exp(-c/t),   t>0.
+
+Indeed the kth term is (-c)^k E^(k+7)/(k! (k+7)!), and the integrals
+of the absolute terms sum to t^(-8)exp(c/t), finite for each t>0.
+Choose m>0 below the first positive zero of h and put
+f(E)=1_{E>=m} E^7/7!. The positive measures with densities
+f+max(h,0) and f+max(-h,0) have thresholds 0 and m, respectively.
+Each is polynomially bounded (for instance use the integral
+representation |J_7(x)|<=1 for real x). Both can be spectral
+measures of positive Hamiltonians, and physical heat preparation
+at any positive time gives honest finite-norm source vectors.
+Their unprepared, separated heat signals differ by exactly the
+displayed function. At large t the first signal has asymptotic t^(-8)
+and the second has threshold m. At small t their difference is
+smaller than every power of t, as are all its fixed time derivatives.
+Taking t=aJ illustrates how even errors beyond every mesh power
+in such data may leave different physical thresholds. Equality at
+all positive times, or sufficiently strong direct information at
+large physical times for calibrated sources, is a different input.

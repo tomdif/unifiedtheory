@@ -1,0 +1,197 @@
+Wave 12 curvature-frame statistics on a homogeneous Wilson spatial cut
+18 November 2026
+
+1. A rank test in massless three-color Maxwell theory
+
+For two plaquette curvature vectors in a common color frame write
+
+   z = (X cross Y)/sqrt(|X|^2+|Y|^2),   V=[X,Y,z],
+
+with z=0 at the origin. The smallest singular value of V is |z|.
+For the in-plane columns, the smaller squared singular value is at
+least their Gram determinant divided by the trace, namely |z|^2.
+The perpendicular column attains that value.
+
+Consider three independent noncompact Maxwell fields in four Euclidean
+dimensions, with action (1/2) sum_p |dA(p)|^2. Regard the colors as a
+single vector under a common SO(3) rotation. Select the same fixed
+plaquette pairs with separate private edges as in
+RedundantCurvatureFrameAndPhysicalSourceCost.txt. Use a separated grid
+so no action plaquette meets two private edges. The second loop of a
+pair may be based by a fixed connector. Abelian curvature is unchanged
+by that transport. On a finite torus fix a spanning tree and four
+independent winding line integrals avoiding the private edges, to
+remove the gauge and harmonic zero modes. For isolated private edges, replace each deleted edge on a path by the
+other three sides of its face. These detours preserve homology and
+leave the complementary graph connected. One can choose this section
+separately for each anchor. This only fixes variables invisible to the
+curvatures. The global SO(3)-invariant test is applied afterwards.
+
+Condition on every remaining nonprivate edge. Completing a square for
+each private edge gives independent ordinary normals in three colors,
+with covariance I/6 because six unit-coefficient plaquettes contain each edge.
+The two selected curvatures thus have independent noises of covariance
+I/6 and arbitrary conditional means. For a fixed nonzero direction,
+the probability that the perpendicular component of either normal
+has length less than v is at most 3v^2, by bounding its two-dimensional
+density by 3/pi. Since |z| is at least
+min(|X perpendicular Y|,|Y perpendicular X|)/sqrt(2), conditioning
+first on the other member of each pair and using a union bound gives
+
+    Pr(|z|<u | nonprivate edges) <= 12u^2.
+
+Take u=1/8 and M such pairs. The pairs are conditionally independent.
+With probability at least 1-(sqrt(3)/2)^M, at least half have |z|>=u.
+Indeed a specified set of ceil(M/2) failures costs at most
+(3/16)^ceil(M/2), and there are at most 2^M candidate sets. Therefore
+sigma_min([V_1 ... V_M]) >= u sqrt(M/2) with that same probability.
+For M of order beta log beta, with beta comparable to log(1/a), this
+bound allows a union over a polynomial number of anchors with error
+smaller than any fixed power of a. Independence between anchors is
+unnecessary. Here beta labels the comparison schedule. The Maxwell
+action above is already in rescaled fields.
+
+The resulting massless theory has low-energy color singlets. For example
+the sum over the three colors of the Wick squares of F_12 creates
+two transverse photons. At generic opposite nearly zero momenta one can
+choose transverse polarizations with nonzero 12-field components.
+Neighborhoods of those pairs have positive two-photon measure below any
+positive energy threshold. A compact smearing with nonzero transform
+near zero preserves this fact. Thus the quantitative polar-frame
+conditioning itself is compatible with a gapless singlet sector. The
+cross product here is a color-space statistic, not the Lie bracket of
+the Abelian gauge group. This example does not reproduce a nontrivial
+SU(2) plaquette commutator or the original Wilson measure.
+
+2. What the genuine non-Abelian commutator measures on the low band
+
+Use the homogeneous SU(2) Perron spatial Hamiltonian H at a fixed
+physical side length, its spectral projector P_b on [0,E_b], and the
+uniform fixed-graph moment/total-variation results of
+LocalMagneticWilsonAlgebraInEverySlowState.txt. These analytical inputs
+hold at fixed E_b and on the larger band described there. For a fixed
+pair of spatial plaquette holonomies U,V, both based at one root
+along fixed local paths, let X=sqrt(beta) Im U, Y=sqrt(beta) Im V.
+For the actual group commutator, quaternion multiplication gives
+
+   Q = beta^2 (1-Re(U V U^(-1) V^(-1))) = 2 |X cross Y|^2.
+
+Indeed U V U^(-1) rotates Im V by twice the angle of U around Im U.
+Taking its product with V^(-1) gives the identity, also at central U.
+The exact polynomial identity is kernel checked in
+UnifiedTheory/Clay/YangMills/WilsonPlaquetteCommutatorPrice.lean,
+theorem real_commutator_of_unit.
+Suppose the limiting pair of curvatures has per-color variance v,w and
+covariance k, with vw-k^2>0. Private plaquette edges ensure linear
+independence of the two curvature functionals. Wick contraction gives
+the common expectation q=12(vw-k^2)>0. This is a strictly non-Abelian
+Wilson statistic. The price before multiplication by beta^2 is its
+ordinary dimensionless plaquette-commutator price.
+
+For the two distinct unit plaquettes with separated private edges
+above, v=w=1/2 in the isotropic infinite-lattice Maxwell projection.
+Section 1 gives conditional covariance I_2/6 for their two components
+of any fixed color. Total covariance therefore gives |k|<=1/3 and
+5/3<=q<=3, with no need to evaluate k numerically.
+
+There are two useful block observables. Let F_x denote the translate
+of Q, or the bounded indicator 1_(|z|>=u). Let c=q in the first case
+and let c=p be the limiting Maxwell acceptance probability in the
+second. In particular p>=13/16 at u=1/8 for the private-edge pair.
+On a fixed-stride grid average F_x over a cubic array of linear size
+R=R(a) tending to infinity inside the spatial torus. Denote the
+result by F_R. The homogeneous Wilson operator bound is
+
+                    ||(F_R-c I) P_b||_op -> 0.                    (1)
+
+For any fixed array of linear size D, the squared norm tested on a
+unit band state is the expectation of (F_D-c)^2 in its actual spatial
+probability. On that fixed graph it converges uniformly in the band
+state to the corresponding Gaussian expectation. For Q this uses
+the fixed polynomial moment estimates up to degree eight. For the
+indicator the level |z|=u has zero Gaussian probability, so fixed
+joint weak convergence suffices. Any fixed translate has the same
+uniform estimate since spatial translations preserve P_b.
+
+Tile the large array with D-cubes. The remainder has relative size
+O(D/R) and each single-site ||(F_x-c)P_b|| is bounded by the same
+fixed-graph estimate. The triangle inequality for the operator norm
+bounds the large average by the fixed-D bound plus O(D/R). In the
+limiting spatial Maxwell process the curvature covariance tends to
+zero at large separation by the integrability of its Fourier symbol.
+Products of the centered local polynomials therefore decorrelate by
+Wick's formula and bounded threshold tests decorrelate by Gaussian weak
+convergence. The variance of the D-cube average tends to zero as
+D increases. Taking the mesh limit before D tends to infinity proves
+(1). It uses neither joint Maxwell approximation on a growing graph
+nor spatial stationarity of an individual band vector.
+
+In particular the projector on fewer than half the fixed-cut triads
+passing the threshold has norm tending to zero on P_b, bounded by
+||(F_R-p)P_b||/(p-1/2). Also ||[F_R,exp(-tH)]P_b|| is at most twice
+the right side of (1), uniformly in t>=0. These estimates cover the
+Wave 12 block size on ordinary flat cuts and the genuine group
+commutator. The joint law on an adaptive wall remains open.
+They give no rate after division by aR. The mean commutator is positive
+but its empirical value tends to the same scalar in every band state.
+Space-time correlations of the full wall record and the conditional
+innovation of a normalized low-energy state remain dynamical questions.
+
+3. A rate for the group commutator, including blocks of physical size
+
+Use the quantitative degree-eight Wilson moment estimate in section 3
+of LocalMagneticWilsonAlgebraInEverySlowState.txt. Write
+
+  e_beta=beta^(-1/240) (log beta)^(1/4),
+  D=min(R,floor(c beta^(1/16))),
+
+where c>0 is fixed small enough for the stride and the pair stencil.
+For sufficiently fine cutoffs at fixed physical P, the squared norm
+in (1) for F=Q satisfies
+
+                ||(Q_R-q I)P_b||_op^2 <= C(D^(-3)+e_beta).         (2)
+
+First take a block of diameter at most a fixed multiple of D with all
+side lengths at least a fixed multiple of D. For any two anchors in
+it, the expectation of (Q_x-q)(Q_y-q) in a unit band state differs
+from the Gaussian value by O(e_beta), uniformly in the pair. There
+are at most eight factors in the common-root moment expansion.
+Transport both loops of each pair together to the common root. This
+preserves their squared cross product. Changing to the Ward paths
+costs O_k(D^2/sqrt(beta)) in the rooted variables, absorbed by the
+moment error. Replacing the exterior reweighting in that proof by
+the state on the cut costs O(beta^4 sqrt(a E_b beta^(1/16))) since
+Q is bounded by 2 beta^2. This is negligible on the stated band.
+
+The centered degree-four Gaussian polynomial has a summable spatial
+covariance. In Wick's formula for the covariance, the terms with no
+cross pair cancel. The remaining terms have at least two cross pairs,
+since each original monomial has even degree. Each two-point
+coefficient between translated rooted linearized faces is a matrix
+entry of the lattice Maxwell orthogonal projection on two-forms.
+For fixed face indices its squared sum over spatial translates is
+bounded by the full four-dimensional squared column norm, at most
+one. Fixed finite translates and color indices only change constants.
+Use Cauchy--Schwarz on two cross coefficients and bound any remaining
+factors by their uniform suprema. Summing over all relative anchor
+positions bounds the total absolute covariance by a fixed constant.
+Thus averaging over the block costs O(D^(-3)) in squared norm, plus
+O(e_beta) from the uniform Wilson two-anchor estimate.
+
+Partition each side of the full R-cube as evenly as possible into
+ceil(R/D) intervals. Each nonempty length is comparable to D.
+The norm of the full average on a band vector is at most the
+volume-weighted average of the subblock norms. This gives (2) without
+a boundary remainder or a growing-graph Gaussian approximation.
+
+For any scalar Lipschitz readout h, multiplication on the cut gives
+||(h(Q_R)-h(q))P_b|| <= Lip(h) C sqrt(D^(-3)+e_beta).
+For two centered readouts at either end of a heat interval, the
+absolute matrix element between unit band states is bounded by
+C Lip(h_1)Lip(h_2)(D^(-3)+e_beta), uniformly in its duration t>=0,
+by contraction of exp(-tH). Here centered means subtracting h_i(q).
+At aR->ell>0 this error still vanishes after division by aAR with
+fixed A. At the much smaller Wave 12 polylogarithmic block size this
+estimate does not resolve that normalization. A singularly rescaled
+readout, a discontinuous decoder of tiny fluctuations, or the
+spatially resolved matrix record requires separate estimates.

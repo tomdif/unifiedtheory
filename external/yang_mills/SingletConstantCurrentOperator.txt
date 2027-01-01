@@ -1,0 +1,110 @@
+RESTORED CONSTANT-CURRENT SQUARE ON THE COMPLETE LOWEST SINGLET CLUSTER
+2026-11-16. Independent parent derivation, fifth swarm round.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+This proves an identity for a central Gaussian transfer coefficient.
+It does not compare the full interacting Hamiltonian with that coefficient.
+The original-current normalization is that of SwarmCoupledSoftSlab.txt,
+equation(9), and SwarmVacuumTransportWard.txt's Hessian insertion K'_i.
+
+1. The entire singlet space
+Let m=12 for n>=3, m=6 for n=2, and let S be a real symmetric
+m by m matrix. In standardized hard coordinates z with vacuum
+variance I, the normalized quadratic singlet is
+
+ |S> = [sum_color z_color^T S z_color-3 tr S]/sqrt(6) |0>.
+
+Its inner product with |T> is tr(ST). The dimension is therefore
+78 for n>=3 and21 for n=2. In bosonic notation z=a+a^dagger,
+
+ |S>=(1/sqrt(2)) sum_ab W_ab a_a^dagger a_b^dagger |0>,
+ W=S tensor I_color/sqrt(3).
+
+Every such vector has two quanta of frequency theta, and transfer
+eigenvalue rho=q^2, q=exp(-theta).
+
+2. Exact current insertion
+For i=(mu,color), the original spatial Hessian insertion at momentum p is
+
+ K'_i(p)=-4i sin(p_mu) cross(e_color)/sqrt(N), N=n^3,
+
+with the identity on transverse polarizations. In standardized lowest
+band variables put C_i=sigma_* K'_i and M_i=z^T C_i z. In a real
+cosine/sine basis C_i is symmetric: both its spatial and color
+factors are antisymmetric. Its trace vanishes.
+
+The new original spatial cubic is (1/8)sum_i c_i[M_i(v)-M_i(u)].
+Integration of the independent standard Gaussian c therefore adds
+
+             delta T2=(1/128)sum_i [M_i,[M_i,T0]].             (1)
+
+The complement of the lowest band can be retained throughout.
+Each current preserves momentum and the free frequency, hence splits
+into lowest-band and complementary operators. Complement-only
+contributions cancel against the same vacuum; cross terms vanish
+because complementary currents have zero vacuum expectation.
+
+3. Pair-annihilation and the full operator calculation
+Write A_i=a^T C_i a. Then
+
+ M_i=A_i+A_i^dagger+2a^dagger C_i a,
+ [A_i,A_i^dagger]=4a^dagger C_i^2 a+2tr(C_i^2).
+
+The number-preserving term commutes with T0 within this band. Most
+importantly, for EVERY S, not merely the radial S,
+
+ A_i|S>=sqrt(2)tr(C_i W)|0>=0,                              (2)
+
+because the color factor of C_i has trace zero.
+
+For completeness, before using (2), the same-vacuum-subtracted
+energy coefficient of (1) on the two-quantum space is
+
+ -(1-rho)/16 sum_i a^dagger C_i^2 a
+       +(1-rho)^2/(64rho)sum_i A_i^dagger A_i.               (3)
+
+This follows by separating intermediate particle numbers0,2,4;
+the number2 contributions to the double commutator cancel, and the
+vacuum scalar2tr(C_i^2) cancels in the relative eigenvalue.
+
+At a lowest axial momentum, sum_mu sin(p_mu)^2=sin(2pi/n)^2.
+Since sum_color cross(e_color)^2=-2I,
+
+ sum_i C_i^2=32sigma_*^2 sin(2pi/n)^2/N I.                  (4)
+
+Equation(2) kills the second term of(3). Equation(4), and particle
+number2, make the first term a scalar on the ENTIRE singlet cluster:
+
+ delta D_S3square = -4sigma_*^2(1-rho)sin(2pi/n)^2/N I
+                 = -sigma_* q delta(4-delta)/N I,          (5)
+
+where delta=4sin(pi/n)^2 and sigma_*(1-rho)=q.
+
+At n=2 every sine current vanishes. At n=3 or4, momentum-sum
+aliases do not alter(2)--(4); no distinct-total-momentum assumption
+was used. The coefficient in(5) agrees with the earlier radial
+formula but is now an operator identity.
+
+4. Consequence and limits
+The restored quartic changes and the restored temporal cubic square
+are single-covariance-jet terms. Translation symmetry, the transverse
+little-group reflections/rotations, and axis permutations make their
+one-body operators scalar on the lowest band. The density correction
+is scalar for the same reason. Together with(5), this yields
+
+ D_rest_full=D_cond_full-(3/2)Delta_J I+E_n I,
+
+with Delta_J and E_n exactly as in SwarmCoupledSoftSlab.txt.
+The independent interacting-transfer branch gives the remaining
+full-cluster analysis in SwarmFullSingletCluster.txt. This note's
+new result is the explicit current identity(5), not an assumption
+that a radial expectation controls a general symmetric matrix.
+
+5. Verification
+scripts/probe_yang_mills_singlet_current_operator.py constructs all
+21 or78 normalized singlets at n=2,3,4,8,16,64. It checks the entire
+projected operator, the pair-annihilation identity, and the Casimir
+sum. At each n it also compares four arbitrary bilinear entries
+with independent covariance derivatives of the Gaussian moment
+E sum_i(M_i(v)-M_i(u))^2. These are finite arithmetic diagnostics;
+the general-n argument is(1)--(5).

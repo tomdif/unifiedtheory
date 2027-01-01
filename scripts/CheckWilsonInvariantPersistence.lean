@@ -1,0 +1,14 @@
+import UnifiedTheory.Audit.WilsonInvariantPersistence
+
+#print axioms UnifiedTheory.Audit.WilsonInvariantPersistence.nodal_rayleigh
+#print axioms UnifiedTheory.Audit.WilsonInvariantPersistence.opposite_cap
+#print axioms UnifiedTheory.Audit.WilsonInvariantPersistence.compressed_secant
+#print axioms UnifiedTheory.Audit.WilsonInvariantPersistence.one_more
+#print axioms UnifiedTheory.Audit.WilsonInvariantPersistence.sample_bound
+#print axioms UnifiedTheory.Audit.WilsonInvariantPersistence.second_level
+#print axioms UnifiedTheory.Audit.WilsonInvariantPersistence.fast_projection
+#print axioms UnifiedTheory.Audit.WilsonInvariantPersistence.plane_cost
+#print axioms UnifiedTheory.Audit.WilsonInvariantPersistence.balanced_direction
+#print axioms UnifiedTheory.Audit.WilsonInvariantPersistence.compression_threshold
+#print axioms UnifiedTheory.Audit.WilsonInvariantPersistence.low_ratio
+#print axioms UnifiedTheory.Audit.WilsonInvariantPersistence.high_ratio

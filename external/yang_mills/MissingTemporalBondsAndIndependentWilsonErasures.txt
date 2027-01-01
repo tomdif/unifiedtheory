@@ -1,0 +1,219 @@
+Missing temporal bonds on a stationary Wilson cut
+19 November 2026
+
+1. A simultaneous redraw on the original spatial cut
+
+Fix a finite spatial torus, normalized link Haar, b>0 and the homogeneous
+Wilson kernel with spatial weight w, link convolution density
+c(x,y)=exp(b x.y)/z(b) on the unit quaternions, and K=w C w. Write h for
+its positive normalized Perron vector, lambda for its eigenvalue, u=wh,
+and P for its Markov transfer. In the temporal-gauge representative the
+one-step joint law is
+
+  u(x) u(y) product_e c(x_e,y_e) dx dy / lambda,       pi(dx)=h(x)^2 dx.
+
+Gauge-invariant observables give the original physical matrix elements.
+On every temporal bond mark it missing, independently given (x,y), with
+probability p_b/c(x_e,y_e), where p_b=exp(-b)/z(b). This ranges from
+exp(-2b) to one. Given the whole missing set D=d the remaining joint
+density is proportional to
+
+ u(x) u(y) p_b^|d| product_(e outside d) [c(x_e,y_e)-p_b].       (1)
+
+Consequently X_d given d,X_offd has Haar density proportional to
+u(X_d,X_offd), independently of the opposite full cut Y. For the
+record R=(D,X_offD) we have the exact Markov factorization X -> R -> Y.
+Draw R from its conditional law given X and then redraw X_d from the
+specified density. This defines a positive self-adjoint Markov update
+S on the ORIGINAL pi. It resamples all its selected links at once.
+Conditional projection, including for complex f in L2(pi), gives
+
+  <f,(I-S)f> = E Var(f(X)|R) <= ||f||^2 - ||P f||^2.           (2)
+
+There is a sharper exact ONE-tick decomposition. Set
+g_d(z)=integral f(z,v)u(z,v)dv / integral u(z,v)dv. Given d and
+BOTH retained endpoints, the two deleted ends are independent and
+their respective conditional expectations are exactly g_d(x_offd)
+and g_d(y_offd), by (1). Expanding E|f(X)-f(Y)|^2/2 gives
+
+ <f,(I-P)f> = E Var(f(X)|D,X_offD)
+              + (1/2) E |g_D(X_offD)-g_D(Y_offD)|^2.            (2a)
+
+The two conditional variances have the same average by reversibility.
+In particular S>=P as a quadratic form. Conditional on D=d, the
+retained pair has endpoint factors integral u(z,v)dv and a product
+of c-p_b kernels at the surviving links. This product is positive
+semidefinite: the subtraction changes only the constant character
+eigenvalue, from 1 to 1-p_b. The inhomogeneous retained field can
+carry the entire second term in (2a).
+
+For gauge-singlet f, g_d depends only on the spatial gauge orbit
+of the retained links, since both f and u are gauge invariant and
+the integrations in the hidden coordinates preserve product Haar.
+For f invariant under the global electric center, one may also
+quotient by its induced action on the retained links. These changes
+leave the same physical Dirichlet decomposition and true-cut variance.
+
+For instance <f,(I-S)f> <= (1-exp(-aE))||f||^2 on H<=E, with
+P=exp(-aH). This includes any spatial volume, arbitrary interaction
+order and arbitrarily localized input norm. An auxiliary path is just
+one way to sample R. With Z(x)=Cu(x), its cut-only mask law is
+
+ Pr(D=d | X=x) = p_b^|d| Z_d(x_offd)/Z(x),
+ Z_d(x_offd) = integral u(y) product_(e outside d)[c(x_e,y_e)-p_b] dy.
+                                                                    (3)
+
+Thus given the scalar Z(X) and X_offd, learning D=d has no further
+effect on the regular conditional law of X_d. Without that scalar its
+conditional law is u Haar, whereas the ordinary pi redraw at those
+fixed outside links is proportional to u Z Haar. The pattern used
+to choose WHICH coordinates to retain still matters in (3).
+
+The same issue already occurs on the unmodified homogeneous vacuum.
+For any one bond, Pr(e in D | x)=p_b Z_-e(x_offe)/Z(x), where Z_-e
+integrates every OTHER full factor c against u. This is not in general
+a function of x_offe. In fact if Z were independent of one link, spatial
+translations and axis permutations would make it independent of all.
+The product C is injective at b>0 (all its character multipliers are
+positive). Z constant would force u constant, whereas the exact
+Perron identity u=w^2 C u/lambda would force w constant. The spatial
+Wilson action is nonconstant on an ordinary periodic lattice with
+distinct plaquettes. The densities are continuous and positive, so some
+fibers have genuinely varying posterior odds on a positive-measure set.
+Both sides of (3) are invariant under spatial gauge changes.
+
+Using independent uniforms U_e, choose D_e by comparing U_e with
+p_b/c. Then I_e=1_{U_e<=exp(-2b)} is an iid subset of D independent
+of the WHOLE original path. On I_e=1, the original (X,Y) pair law
+is unchanged. In particular one cannot use the bond cancellation in
+(1) after conditioning just on this submask. For the ordinary
+prescribed-block comparison see PhysicalBlockCorrelationBound.txt.
+
+2. Deletions through a physical time interval
+
+In a path of n ticks introduce all the flags independently conditional
+on the path, employing fresh uniforms on every bond and tick. The same
+construction works with fixed physical endpoints, a periodic circle,
+or any nonnegative original path tilt. If there are M spatial links,
+then conditionally on the entire path
+
+ Pr(some link has no deletion in some k-consecutive-tick interval)
+             <= M n exp[-k exp(-2b)],             1<=k<=n.        (4)
+
+The union count also permits intervals wrapping a circle. With
+k=ceil(exp(2b)[log(Mn)+b^2]), the error is at most exp(-b^2).
+If n is of fixed positive physical duration, log(Mn)=O(b) and
+limsup 2b/log(1/a)<1, then ak->0. Thus all spatial lines have
+many kinetic breaks on the same true physical evolution. The
+exceptional path kernel is pointwise bounded by exp(-b^2) times
+the original positive kernel. For signed endpoints this gives the
+corresponding bound with absolute endpoint insertions. A relative
+bound against a small SIGNED matrix element requires its own
+denominator estimate. Spatial plaquettes continue to couple the
+neighboring lines, and the break times need not coincide across lines.
+
+3. Why an independent mask cannot follow from the kinetic product
+
+There is no dimension-free implication from (1)-(2) alone that permits
+replacement by ordinary independent erasures and ordinary stationary
+conditional resampling. The example uses the same positive Wilson
+kinetic product and the SAME positive endpoint profile on both sides.
+Its endpoint profile is chosen, so it does not settle independent
+erasures for the unweighted Wilson vacuum.
+
+First work on the two central signs in m links with pair weights
+mu(dx) exp(b sum_i x_i y_i) mu(dy). Let B+ and B- be the all-sign
+points and let A+ and A- be the uniform level sets sum_i x_i=+k,-k,
+with 0<k<m of the parity of m. Give B+ and B- input masses 1/2 each
+and the two shells input masses t/2 each, t=exp(-bm). Use the same
+unnormalized input measure mu for x and y. Let pi denote their common
+actual marginal, f(x)=sign(sum_i x_i), and P their transfer.
+The normalizer lies between exp(bm)/2 and 4exp(bm). Pairing each A
+with its same-sign B gives
+
+ pi(A+ union A-) >= c exp(-2bm+bk).
+
+Opposite B pairs have total unnormalized weight at most exp(-bm),
+opposite A/B pairs in both orders at most 2t exp(-bk), and ALL A/A
+pairs at most t^2 exp(bm). It follows that
+
+  <f,(I-P^2)f> <= 2<f,(I-P)f> <= C exp(-2bm).                  (5)
+
+Now independently erase each coordinate with probability rho_m<=1/2,
+and observe the mask and every unerased sign. Conditional on bank
+A, both shells have equal probability and are uniform by permutation
+and sign symmetry. Assume m rho_m -> infinity. Given r retained
+coordinates, their plus count is hypergeometric from a population
+with (m+/-k)/2 plus signs. Given the count their arrangement is uniform.
+With probability tending to one, r>=m/3 and m-r is between
+m rho_m/2 and 2m rho_m. On this event the two observed laws have
+total variation at most C k/sqrt(m rho_m). To see this, change one
+population sign at a time. Couple using the same retained subset.
+The changed site is observed with probability r/m. Conditional on
+observing it, the two count laws are H and H+1, where H is
+hypergeometric on the other m-1 sites with r-1 draws and central
+success fraction. Their total variation is at most the largest
+atom of H, by unimodality. The factorial expression for the modal
+probability, using the usual two-sided Stirling bound, is at most
+C/sqrt(m rho_m) in the stated ranges (equivalently, its denominator
+has size sqrt[r(m-r)/m]). Summing the k changes proves the claim.
+
+Choose k of the proper parity with k asymptotic to c_0 sqrt(m rho_m)
+for a small absolute c_0. Even after granting the bank label A, the
+observed TV is then at most 1/2 for large m. For an equally likely
+bit, E Var(f|reading) >= 1-TV by |E(f|reading)|^2<=|E(f|reading)|.
+Granting the bank label only decreases conditional variance. Therefore
+
+ E Var_pi(f|independent mask and retained signs)
+          >= c exp(-2bm+bk).                                      (6)
+
+The required comparison constant relative to (5) grows at least
+as exp(c b sqrt(m rho_m)). In the binary example Z(x) is constant
+on each bank A or B, by symmetry, so granting that scalar still
+leaves (6). This rules out a prior-uniform Blackwell comparison even
+when the expected number of independent erasures grows slowly.
+
+At each FIXED b this locates a threshold for a uniform form comparison
+over endpoint profiles. For a prescribed set of size j, the kinetic
+cross-ratio bound gives Var(f|X_offI), after averaging, at most
+cosh(bj)^2 <f,(I-P^2)f>, as in PhysicalBlockCorrelationBound.txt.
+With the other input links fixed, the forward and backward kernels
+of the remaining two-cut pair each have total-variation contraction
+at most tanh(bj). Their reversible composition has L2 contraction
+at most tanh(bj)^2 on the centered subspace, first on bounded inputs
+by iterating the oscillation contraction and then by spectral calculus.
+This establishes the stated form bound also when the endpoint profiles
+vary. Averaging it for an independent Bernoulli mask gives a constant
+at most [1+rho_m(exp(2b)-1)]^m. Thus a bounded expected cardinality
+suffices at fixed b; (5)-(6) prohibit any dimension-free constant for
+unbounded expected cardinality along a subsequence. The positive
+constant is not uniform in the weak-coupling parameter b.
+
+The compact group version replaces each sign by a uniform Haar cap
+at that center of radius o(1/(bm)). Product weights then differ from
+the sign model times independent cap decorations by multiplicative
+exp(o(1)), including on rare sign pairs. This preserves (5) and (6),
+without also revealing an arbitrary exact real number calculated from
+the cap decorations. For an explicitly Wilson conditional realization,
+choose m separated noncofacial spatial links at two consecutive cuts,
+keep all other links in a surrounding slab at identity, including the
+temporal connectors, and leave those 2m spatial links free. The other
+incident plaquettes then contribute equal one-cut factors at both
+ends, each depending only on the individual Re x_i. Cancel them by
+a bounded positive cut insertion at each end (fixed m,b), and use the
+same cap and bank weight there. Each Re x_i can be read as the
+normalized trace of an isolated contractible plaquette on this
+conditional exterior. These cut insertions can be chosen as
+gauge-invariant and electric-center-neutral functions of the readings.
+Their bounds and normalizations can depend on m and b. Identity pins
+refer to the explicit continuous conditional kernel. Sufficiently
+small open neighborhoods also give the finite-m comparisons by
+continuity, with the events' Haar-null boundaries treated by dominated
+convergence. This construction tests unrestricted endpoint reweightings
+and a specified exterior. It supplies no counterexample to an estimate
+using the actual homogeneous spatial Perron profile or typical exteriors.
+
+The exact all-state inequality (2) controls the variance lost to the
+reported adaptive record. A lower bound for that quantity on
+vacuum-orthogonal long-time Wilson states, of order a times their
+squared norm, is still needed for a physical mass estimate.

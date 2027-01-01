@@ -1,0 +1,289 @@
+An explicit volume-uniform heat bound from Wilson single-link bridges
+20 November 2026 UTC
+
+1. Statement in lattice units
+
+Use the SU(2) Wilson action on a three-dimensional periodic spatial
+lattice of side N>=3 and infinite time, with temporal coupling b>0 and
+spatial coupling g>=0. In common temporal gauge, the raw time transfer
+on spatial link variables is K=w C_b w. Here C_b is convolution on each
+link by the Haar-normalized density c_b(U) proportional to exp(b Re U),
+w=exp(-g S_sp/2), and S_sp=sum_p(1-Re U_p). Let P be its normalization
+by the vacuum eigenvalue, restricted to physical states. Set
+
+                 L=ceil(4(1+b)).
+
+If 224 g L <= 1, then, for every spatial volume, every vector psi
+orthogonal to the vacuum, and every pair of nonnegative integers n,j,
+
+    <P^j psi,P^n P^j psi> <= 2^(-n/L) ||P^j psi||^2.                 (1)
+
+This includes the late-prepared compact shear whenever given as a cut
+vector. It holds on the full temporal-gauge link space too. The source,
+its support, its energy, and its surviving norm do not enter the rate.
+The result is a strong-coupling estimate in the magnetic interaction;
+the kinetic coupling may grow arbitrarily large.
+
+2. Change of variables at fixed action
+
+For one kinetic link channel, the Peter-Weyl multiplier of degree l is
+r_l=I_(l+1)(b)/I_1(b). The modified Bessel Turan inequality gives
+r_l<=r_1^l by monotonicity of the successive ratios. Applying it also
+at order 1 and using I_0=I_2+2I_1/b yields r_1^2+2r_1/b<1, hence
+r_1<exp(-asinh(1/b)). The inequality asinh(u)>=u/(1+u) for u>=0
+follows by integration or differentiation. Therefore the L-step
+single-link transition has Haar density with
+
+ sup |c_b^(*L)-1| <= sum_(l>=1)(l+1)^2 exp(-4l) < 1/8.               (2)
+
+Indeed each degree has dimension l+1 and character modulus <=l+1.
+The sum at x=exp(-4) equals (1+x)/(1-x)^3-1. This is a one-link
+statement and its constants are independent of the total links.
+
+Retain the link x_(e,k) at every time kL. Given its two retained
+endpoints, the reference (g=0) kinetic path on that interval is an
+independent single-link bridge. Represent its L-1 intermediate links
+by a measurable function of the two endpoints and a single independent
+uniform seed u_(e,k). These compact metric spaces have regular
+conditional probabilities; equivalently one can sample successively
+with transition densities c_b times the remaining convolution divided
+by its positive endpoint density. Group (x_(e,k),u_(e,k)) into a
+single site. The reference product at each site is Haar times uniform.
+The nearest-time density between two sites on one link is c_b^(*L).
+
+Restore the ORIGINAL spatial plaquette potential on the recovered
+intermediate paths. For a face p and interval k, the factor is
+exp(-g sum_(i=0)^(L-1)(1-Re U_(p,kL+i))). The price lies in [0,2gL].
+It uses at most eight grouped sites: the four spatial links on each
+of two consecutive retained cuts. The final spatial term on interval
+k belongs to the next interval if its time is (k+1)L. This gives the
+exact Wilson Gibbs law after pushforward, including every temporal
+and magnetic factor. No estimate of a derivative of a bridge sampler
+in its endpoints is necessary.
+
+3. Spatial-volume-independent contraction
+
+If two one-site conditional densities (with the same base measure)
+have log-likelihood ratio of oscillation <=D, their total variation
+is <=tanh(D/4). For example let the likelihood range be [u,v] with
+u<=1<=v and v/u<=exp D. Convexity bounds the TV by
+(1-u)(v-1)/(v-u), maximized at u=exp(-D/2), v=exp(D/2).
+For a changed neighbor, the oscillations from multiple factors add;
+tanh(x+y)<=tanh(x)+tanh(y) for nonnegative x,y.
+
+Each of the two one-link kinetic neighbors gives at most 1/8 by (2):
+the changed log-factor difference has oscillation at most
+2 log((1+1/8)/(1-1/8)). Each spatial face-interval factor gives at
+most tanh(gL)<=gL for each changed neighbor, since its changed
+log-factor difference has oscillation at most 4gL. A spatial link
+belongs to four faces and a grouped site can influence the preceding
+and following intervals. Each of these eight factors contains at
+most seven other sites. Hence the worst row sum of the one-site
+influence matrix is bounded by
+
+                       rho <= 2/8+56gL <= 1/2.                       (3)
+
+Every influence edge moves at most one coarse time unit. The
+Dobrushin comparison theorem, with a changed boundary at coarse
+time d, bounds the oscillation of the expectation of any bounded
+function A of coarse cut zero by C(A,N) rho^d/(1-rho). Indeed the
+telescoping comparison sums the influence walks from the support to
+the changed sites, of length at least d. The sum of all length-k
+walks starting at one site is <=rho^k. One can first use finite open
+intervals, then send distant boundary cuts to infinity by the same
+comparison. Equivalently, condition the stationary cylinder on the
+entire grouped time-d cut and compare any two frozen values. Its
+conditional difference is bounded by this same walk sum, with
+oscillations of A summed over the finite support. Consequently for
+any bounded cut readings A,B the connected covariance from cut 0
+to cut dL is bounded in absolute value by C(A,B,N)2^(-d).
+
+At fixed finite spatial volume the infinite-time cylinder on the
+temporal-gauge link space has stationary law h^2 Haar, h the positive
+vacuum of K. This follows by compact Perron spectral decomposition
+of long open transfer products. Its two-cut covariance is the
+normalized transfer matrix element with the centered cut functions.
+Every positive-eigenvalue eigenvector v of K is continuous and h>0
+has positive minimum on compact configuration space. Thus v/h is
+bounded and, for an excited v, centered. Its covariance at dL equals
+||v||^2 (lambda_v/lambda_0)^(dL). Taking dth roots removes the
+possibly volume-dependent prefactor. All excited eigenvalue ratios
+are <=2^(-1/L). The spectral theorem proves (1) for arbitrary vectors.
+Dobrushin comparison is used only at the retained times; positivity
+of the transfer supplies the intermediate times.
+
+4. An interacting continuous-time consequence
+
+Hold the spatial lattice spacing fixed. Set a_t=1/b and g=eta/b,
+with 0<eta<1/896. The hypothesis holds for all sufficiently large b.
+In temporal physical units, (1) gives the limiting gap
+
+             gap(H_eta) >= (log 2)/4,  uniformly in spatial N,
+             H_eta=(1/2) sum_e (-Delta_e) + eta S_sp.                 (4)
+
+Here Delta is the unit three-sphere Laplacian, with -Delta eigenvalues
+l(l+2). To justify the limit it suffices at EACH fixed spatial N to
+compare the lowest two energies of b(I-K), with normalized kinetic
+C_b. The forms are
+
+ b< v,(I-K)v > = <v,b(1-w^2)v> + <w v,b(I-C_b)w v>.
+
+The first term converges uniformly as a bounded form to eta S_sp.
+On any fixed finite spin sector, b(1-r_l)->l(l+2)/2 by the fixed-order
+large-b expansion of I_(l+1)/I_1. Products give the sum of those
+Casimirs over links. For fixed finite-spin trial v, replacing v by
+w v in the kinetic form costs o(1) by ||w-I||=O_N(1/b) and
+||[b(I-C_b)]^(1/2)||<=sqrt(b). The finite-spin polynomials form a
+form core, giving the min-max upper bounds for the lowest two energies.
+For the lower bounds, in a unit sequence of bounded energy, the
+squared norm of the part of w v above total degree D is at most
+C/[b(1-exp(-D asinh(1/b)))], by the multiplier bound in section 2.
+Since w tends uniformly to 1, these sequences are precompact along
+b tending to infinity: take a finite spin cutoff first, then D to
+infinity. For strongly converging subsequences the liminf of the
+form bounds the sum of the limit's potential energy and any finite
+spin truncation of its kinetic energy. Let D tend to infinity.
+Compactness on a sequence of lowest two orthonormal eigenvectors
+and min-max now give convergence of both eigenvalues of b(I-K).
+This works also on the closed gauge-invariant subspace. Finally
+lambda_0(K)->1 and b(1-2^(-1/L))->(log 2)/4, so (1) passes to (4).
+
+With a fixed spatial mesh (4) treats infinitely many time steps per
+unit time at a strictly positive magnetic interaction. For the
+isotropic continuum trajectory g=b->infinity, the required product
+gL grows like 4b^2. More generally the usual anisotropic Wilson
+scaling multiplies the electric and magnetic plaquette couplings
+by reciprocal time-to-space spacing factors. Their product still
+grows with the square of the isotropic inverse coupling. Adjusting
+the clock by this anisotropy alone cannot meet (3).
+
+5. What happens if the spatial mesh is also removed inside this domain
+
+The same estimate in the original spatial direction gives a stronger
+obstruction than the mismatch of couplings. On a cylinder infinite in
+the x1 direction, take arbitrary finite periodic transverse spatial
+sizes >=3 and an open temporal interval of M L fine steps, M>=1. Use
+free temporal end links and count spatial plaquettes once also on the
+last cut. Let P_x be the vacuum-normalized one-original-spacing spatial
+transfer on its physical cut, which now includes the open time direction.
+In the domain of (1), the whole excited spectrum of P_x is bounded by
+q_x=224gL/3 <=1/3, uniformly in M, the transverse sizes, and b.
+
+To see this, first work with open boundaries at two distant x1 cuts.
+The open temporal direction allows temporal gauge without a residual
+twist. A gauge-invariant observable on an x1 cut depends after this
+change only on the transverse spatial links of that plane at the
+various fine times. Its recovered bridge variables are supported at
+that same x1 coordinate. The extra final-time spatial factors have
+four-site support only, and appear at grouped sites on the last cut,
+where the four following face-interval factors are absent. The bound
+(3) holds also there and at free x1 boundaries. Assign each grouped
+spatial link its tail x1 coordinate. A factor of the coarse Gibbs law
+connects tails differing by at most ONE ORIGINAL x1 spacing. Thus a
+walk from a cut reading at plane 0 to a cut reading at plane d needs
+at least d magnetic steps, whatever the temporal width. Split the
+entrywise influence bound as K_0+S, with temporal kinetic row sum
+t<=1/4 and magnetic row sum u<=56gL. K_0 moves zero spatial distance.
+Summing arbitrarily many K_0 steps before, between and after k magnetic
+steps gives a row bound u^k/(1-t)^(k+1). Summing over k>=d and passing
+to the stationary spatial limit gives a connected covariance bound
+C(A,B,N,M) q_x^d. For g=0 it is zero at every positive separation.
+
+The Wilson transfer can instead be formed directly in direction x1.
+On the physical transverse cut it is a congruence of a product of
+central positive kinetic convolutions by the positive half weights.
+The factors use g for transverse spatial links and b for temporal
+links. When g=0 the constant-density convolutions are rank one on
+those coordinates; positivity and compactness still suffice. Normal
+links impose the usual gauge projection. All finite-volume kernels
+are strictly positive pointwise before or after gauge averaging.
+The positive vacuum and every positive-eigenvalue eigenfunction are
+continuous on the compact cut. Apply the last covariance estimate to
+an eigenfunction divided by the vacuum, using its own finite constant.
+Taking dth roots proves the claimed excited spectral bound. Working
+with open time is essential to the direct change of variables here.
+
+In particular, if a_s decreases to zero inside this region, the
+physical spatial decay rate is at least log(3)/a_s. For the same
+centered spatial-cut state at two separations, its connected heat obeys
+
+                  G_x(k+d) <= 3^(-d) G_x(k).                          (5)
+
+Even with cutoff-dependent source normalization, once G_x(k) has a
+bounded finite calibration, increasing separation by a fixed positive
+physical distance sends the right side to zero. This holds first for
+the stated open-time cylinders at every width; any limit obtained by
+local convergence from them inherits the heat comparison when both
+correlations converge. A finite slab source paired with its spatially
+reflected adjoint also gives a diagonal matrix element once the
+supports are disjoint. For general orientations giving different
+centered cut vectors u,v, Cauchy-Schwarz bounds the absolute matrix
+element by 3^(-d) times the geometric mean of the two reflected
+diagonal calibrations at k.
+Consequently a spatially refined limit in this region cannot give a
+nonzero connected two-point function at two such separated physical
+distances for the same calibrated source. This precludes recovering
+a nontrivial rotation-invariant shear correlator merely by choosing
+a faster temporal clock within the proven range. It leaves open what
+happens along the isotropic weak-coupling continuum trajectory.
+
+6. A direct obstruction to a single-link comparison in the original variables
+
+On the unblocked isotropic four-dimensional lattice with sufficiently
+large periods, a given link shares six plaquettes with eighteen other
+links. For each one of the eighteen neighbors, fix the five other
+staples to five unit quaternions with vanishing sum (e.g. the regular
+pentagon in a common circle). The six staples are built from disjoint
+triples away from the central link. Varying the chosen neighbor can
+turn the sixth staple from +1 to -1. The conditional laws on the
+central link then have densities proportional to exp(plus/minus b x)
+where x=Re U. All eighteen influence coefficients are therefore at
+least d(b)=int |sinh(bx)|dHaar / int cosh(bx)dHaar. This is increasing
+in b: it is the expectation of sign x for the exp(bx)-tilted law,
+whose derivative is Cov(sign x,x)>=0. Since E_Haar |x|=4/(3pi),
+d(b)>=(4b/(3pi))exp(-b^2/2), using cosh b<=exp(b^2/2).
+In particular 18d(1/6)>1. On such periodic lattices even the spectral
+radius of the true nonnegative supremum-influence matrix is >=18d(b)
+(apply its powers to the all-ones vector). Thus at b>=1/6 a weighted
+single-link supremum Dobrushin criterion in the original variables
+cannot propagate (1). This is an obstruction to that specific
+criterion. The different bridge variables in sections 2-3 give a
+sufficient domain only; no necessity claim for those variables is made.
+
+7. An explicit budget for corrections at a fixed physical block scale
+
+Suppose an exact blocking, now at a coarse time spacing tau, gives
+the law of section 2 plus real bounded interactions V_A on finite
+sets of grouped sites. Time k means the k-th retained cut; tau is
+the physical time represented by ONE such step. Write osc for the
+range of V_A on all its arguments. One sufficient correction budget is
+
+ sup_i sum_(A containing i) sum_(j in A minus i)
+        (3/2)^|k_i-k_j| tanh(osc(V_A)/2) < 1/4.                        (6)
+
+This also covers countably many interactions with convergent
+specifications and this uniform summability bound. Changing a single
+other site changes the conditional log factor by oscillation at most
+2 osc(V_A). The weighted row sum for the reference action in (3) is
+at most 3/4 as its time range is one. Condition (6) makes the full
+weighted sum strictly less than one. Products along paths pick up
+at least (3/2)^d between cuts d apart. The same walk comparison
+therefore proves connected exponential decay with physical rate
+log(3/2)/tau. Finite-width slab insertions cost a finite boundary
+factor. A physical gap follows on a calibrated dense source family
+if its fine connected correlations are represented by these local
+insertions with uniformly controlled prefactors through the limit,
+or if the missing conditional connected correlations and projection
+tails have their own uniform exponential estimates. This last point
+does not follow merely from a match of vacuum partition functions.
+
+If the coarse spatial mesh and clock are held at finite physical size,
+section 5 supplies no contradiction to this strategy. It applies when
+the proven strong-coupling family itself is spatially refined. No
+exact physical-scale blocking with (6) and the required source
+matching has been established here for isotropic Wilson SU(2).
+
+Sources for the two standard tools:
+  https://arxiv.org/abs/1308.4117 (R. van Handel and P. Rebeschini,
+  comparison for Gibbs measures).
+  https://arxiv.org/abs/1010.3346 (modified Bessel Turan inequality).

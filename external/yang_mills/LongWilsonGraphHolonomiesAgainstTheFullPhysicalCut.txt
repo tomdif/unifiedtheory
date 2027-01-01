@@ -1,0 +1,213 @@
+Long Wilson graph holonomies against the full physical cut
+19 November 2026
+
+1. Statement and the actual conditional law
+
+Work at a finite spatial regulator in the stationary, original SU(2)
+Wilson transfer. Write M=exp(-a H) for its Perron-normalized physical
+Markov operator, pi for its invariant cut law, and Omega=1. All spectral
+claims below are on the gauge-invariant Hilbert space L^2(pi). This note
+uses the original homogeneous coupling b; no link law is replaced in
+the definition of M or pi.
+
+On cut zero embed a coarse spatial graph with K segments. Each segment
+is a straight fine-link path of length at least d. Distinct segments have
+disjoint fine edges and are separated away from their incident coarse
+vertices, as for a cubic graph of spacing d. Omit fixed neighborhoods of
+the coarse vertices and select at least c d private links per segment so
+that no Wilson plaquette contains two selected links. Let Z be the array
+of oriented segment holonomies and nu the product of K normalized SU(2)
+Haar measures. Arbitrarily many loops sharing these segments are allowed.
+
+Realize cut zero inside a stationary slab, and condition on every other
+spacetime link, including the unselected links of cut zero. Denote this
+retained information by R. The private links are then independent with
+their TRUE Wilson conditional laws. Each is a translated vMF law with
+resultant at most 6b. For the representation of dimension l+1, l>=1,
+its Fourier matrix has norm at most
+
+ I_(l+1)(kappa)/I_1(kappa) <= exp[-c l/(1+b)],  0<=kappa<=6b.     (1)
+
+The adjacent-ratio proof is recorded in PairedWilsonObserversAnd-
+UnobservedShapeTree.txt, section 5, and in CoherentlyObservedWilson-
+StripAndWindingRegression.txt, section 7. Fixed factors, inversion and
+translations between private factors preserve the required Fourier
+norm bounds. Fourier inversion on each segment therefore gives
+
+  ||density(Z_e | R)-1||_infty <= C exp[-c d/(1+b)].
+
+The segment variables are independent given R. Consequently, for
+d/(1+b) sufficiently large, their JOINT conditional density satisfies
+
+ e^(-zeta) <= r_R(z) <= e^zeta,
+ zeta = C K exp[-c d/(1+b)].                                    (2)
+
+Constants absorb the fixed private-link fraction and vertex omissions.
+The statement is uniform in the complete retained configuration, and
+the retained marginal remains exactly the original Wilson marginal.
+This is the one-cut version of MagneticReadingsOnTwoShiftedWilson-
+Separators.txt, section 4. Only cut zero needs private variables here.
+
+2. Independence from the entire opposite cut and spectral projection
+
+Every full cut X_t, for integer t>=1, belongs to R. Averaging (2) while
+conditioning on X_t preserves both bounds. The same bounds hold for
+the actual marginal of Z. Thus the density of (Z,X_t) relative to the
+product of its ACTUAL marginals lies in [e^(-2zeta),e^(2zeta)]. Put
+
+                       alpha=e^(2zeta)-1.
+
+For every actual-mean-zero f in L^2(pi) measurable through Z and every
+g in L^2(pi) on the entire opposite cut, product-measure Cauchy-Schwarz
+gives
+
+ |E[conj(g(X_t)) f(Z)]| <= alpha ||g||_2 ||f||_2,
+                       ||M^t f||_2 <= alpha ||f||_2.             (3)
+
+For example, subtracting the product density in the integral leaves
+a multiplier bounded by alpha. The actual centering of f removes the
+product term. This argument includes arbitrary cutoff-dependent and
+nonlinear square-integrable graph tests. It does not merely compare
+one graph to another graph. One time tick already suffices, since the
+private links occur only at cut zero. Use a longer stationary slab to
+keep that cut interior and both endpoint Perron factors retained.
+
+Let Q_G be the orthogonal projection onto the physical graph-measurable
+subspace, P_Omega the vacuum projection and P_E=1_[0,E](H). The gauge
+equivariance of Z and the stationary law makes conditional expectation
+compatible with the physical subspace. Taking t=1 in (3) and using
+||M f||_2 >= e^(-aE)||P_E f||_2 gives the operator-norm statements
+
+ ||P_E (Q_G-P_Omega)|| = ||(Q_G-P_Omega) P_E||
+                              <= e^(aE) alpha.                   (4)
+
+In particular no normalized centered vector generated solely by these
+bare graph holonomies can have appreciable mass in a fixed physical
+energy band in the scaling regime of section 5. Equation (4) concerns
+the full nonlinear graph algebra, not only a selected Wilson loop.
+
+3. The graph measurements in every low-energy state
+
+There is a stronger two-sided form of the same argument. For a graph
+test F set c_F=int F dnu and epsilon=e^zeta-1. Equation (2) gives
+
+ |E[F(Z)-c_F | R]| <= epsilon ||F||_(L^1(nu)).                    (5)
+
+Use the actual two-tick slab from cut -1 to cut +1, with Z on its
+middle cut. Condition on both full endpoint cuts and on all retained
+middle and temporal links. Endpoint Perron factors are retained, so
+the preceding one-link conditional laws still apply. Integrating the
+pointwise bound (5) against the positive retained kernel proves
+
+ || M (Mult_F-c_F I) M || <= epsilon ||F||_(L^1(nu)).             (6)
+
+To check signs and complex sources explicitly, the absolute inserted
+kernel is bounded by epsilon ||F||_1 times the ordinary two-step
+positive kernel. Its form between independent vectors u,v is bounded
+by epsilon ||F||_1 <|u|,M^2 |v|>, hence by the right side of (6)
+times ||u||_2 ||v||_2. Gauge-invariant F suffices for the physical
+operator statement. Prove (6) first for bounded F; for integrable F
+the inserted form has the indicated bounded extension.
+
+On ran P_E, M has bounded inverse of norm at most e^(aE). Therefore
+
+ ||P_E (Mult_F-c_F I) P_E||
+                   <= e^(2aE) epsilon ||F||_(L^1(nu)).           (7)
+
+For bounded F this is the usual compressed multiplication operator.
+In particular every normalized state in the physical energy band sees
+all bounded gauge-invariant graph measurements close to their product
+Haar expectations, uniformly over the test. This is a statement about
+the measurement law of arbitrary low-energy states, distinct from the
+projection of the graph-generated vectors in (4). Replacing c_F by
+the actual vacuum mean costs at most one more epsilon ||F||_1 by (2).
+There is no division by an individual source's possibly tiny variance.
+For an invariant event A, (7) even bounds its probability error by
+e^(2aE) epsilon nu(A). Thus the state measurement density on the
+gauge-invariant graph sigma-field lies between 1-e^(2aE)epsilon and
+1+e^(2aE)epsilon relative to Haar, including for rare graph events.
+
+4. Retained decorations and overlapping smeared loops
+
+Let D be any cut-zero decoration depending only on retained links, and
+allow F=F(Z,D). Define its conditional Haar average
+
+       HF(D)=int F(z,D) dnu(z),
+       C_F=sup_D int |F(z,D)| dnu(z).
+
+If C_F is finite, the proofs of (5)-(7) give instead
+
+ ||M Mult_(F-HF(D)) M|| <= epsilon C_F,
+ ||P_E Mult_(F-HF(D)) P_E|| <= e^(2aE) epsilon C_F.               (8)
+
+Thus only the residual from its Haar average is removed. HF(D) can be
+nonconstant and can retain the entire physical signal. For example,
+writing h(U)=Tr(U)/2, exact SU(2) orthogonality gives
+
+             int h(z) h(z^(-1) W(D)) dz = h(W(D))/4.             (9)
+
+The two decorated factors are individually centered in Haar z, but
+their product recovers a retained Wilson loop. This identity appears
+also in ConnectedWilsonLoopCumulantsAtTwoPhysicalTimes.txt, section 1.
+One can take z and W to be rooted closed words at the same base, so
+both half traces are physical gauge-invariant observables.
+It prevents extending (7) to all decorated words by discarding their
+Haar average. The decoration must really avoid the private variables.
+For time-dependent decorations one needs the corresponding wider
+inserted slab and its heat-inversion price, not automatically (8).
+
+A linear smearing sum_j a_j F_j can be bounded term by term even when
+the graphs overlap: the price in (6) is at most
+
+             sum_j |a_j| epsilon_j ||F_j||_(L^1(nu_j)),
+
+after subtracting the corresponding Haar constants. Polynomial total
+coefficient costs are harmless against the error in section 5.
+
+A NONLINEAR joint algebra of several overlapping long loops requires
+a different check. Refine their union into edge-disjoint segments.
+Every refined segment must have enough private links for (2). Nearby
+translated loops can share long backbones but differ by short detours;
+their union then has short segments. Products or ratios of such words
+can expose local curvature. The fact that each original loop is long
+does not establish the required independence for the union algebra.
+
+5. Matching, continuum scope and the remaining physical problem
+
+Suppose b is comparable to log(1/a), log N=O(b), K<=C N^3 and
+d>=b^(2+eta) for a fixed eta>0, with enough spatial room for the graph.
+Then
+
+ zeta <= C exp[O(b)-c b^(1+eta)] = o(a^p)
+
+for every fixed p. Equations (4) and (7) consequently vanish uniformly
+on each fixed physical energy band. This also covers graph spacings
+a d tending to zero, while each segment contains a diverging number
+of fine links. A fixed positive physical heat can be used in place of
+P_E: (4) controls e^(-sH)(Q_G-P_Omega), and (7) controls the two-sided
+insertion e^(-sH)(Mult_F-c_F I)e^(-sH). Split at E; the low-energy
+term has the displayed bound and every remaining term contains a heat
+factor at most exp(-s E). Take the mesh limit first at fixed E, then E
+to infinity. For the insertion, bounded F with a uniform multiplication
+operator norm is needed for this simple tail step.
+
+These results exclude this bare graph algebra as a complete low-energy
+observation system. They do not exclude nontrivial continuum states
+and do not establish a mass gap. Fine magnetic dipoles on the complete
+separator, as in MagneticReadingsOnTwoShiftedWilsonSeparators.txt,
+use information outside the present coarse holonomy algebra.
+
+Nor does the result identify the behavior of a proposed renormalized
+or smoothed continuum loop. To apply it one must check its actual
+dependence on the selected private links, the geometry after refining
+all overlapping paths, and the size of its normalization. Coefficients
+growing as fast as the inverse error are not covered by a vanishing
+bound; retained Haar averages in (8) can also carry a physical signal.
+The estimates are for the stationary original transfer. A finite thermal
+circle has an additional opposite arc and needs its own trace-norm or
+endpoint treatment before asserting the same physical-band conclusion.
+
+Independent check: real_transfer_attack verified the full-cut and
+two-sided positive-kernel arguments, including complex independent
+endpoint vectors and inversion only on ran P_E. These are analytic
+finite-regulator estimates; no Lean or numerical verification is claimed.

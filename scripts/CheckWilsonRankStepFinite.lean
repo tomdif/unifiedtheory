@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonRankStepFinite
+
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.shell_exponent
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.count_exponent
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.common_mass
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.rank_one_projector
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.gap_decomposition
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.invariant_line
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.phase_cost
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.nonzero_row
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.parseval_bound
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.covariance_tv
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.mass_and_offset
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.corner_polynomial
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.no_fractional_mass
+#print axioms UnifiedTheory.Audit.WilsonRankStepFinite.restart_half_step

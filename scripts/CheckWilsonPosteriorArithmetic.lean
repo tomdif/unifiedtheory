@@ -1,0 +1,21 @@
+import UnifiedTheory.Audit.WilsonPosteriorArithmetic
+
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.binary_cell
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.chord_return
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.absorb_local
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.energy_step
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.coarse_retention
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.saturated_circle
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.packing_fraction
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.site_contraction
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.heated_bound
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.transport_sign
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.coupled_transport
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.reset_gap
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.first_moment_control
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.restricted_law
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.capped_density
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.residual_loss
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.count_budget
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.higher_power
+#print axioms UnifiedTheory.Audit.WilsonPosteriorArithmetic.cluster_extension

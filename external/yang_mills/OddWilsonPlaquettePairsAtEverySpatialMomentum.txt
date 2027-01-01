@@ -1,0 +1,368 @@
+One-step loss at every spatial momentum for a signed pair of Wilson plaquettes
+20 November 2026
+
+1. A bound on a whole spatial slice
+
+Use the homogeneous four-dimensional SU(2) Wilson action with coefficient
+b of the normalized real trace. Let M be the vacuum Markov transfer on a
+periodic spatial lattice. Work on even matched cubes of side N >= 40, with
+the fixed-cell divisibility and pressure bound in section 1 of
+RectangularWilsonCoversAndPerronSources.txt. The infinite time direction
+may be obtained by letting the length of an even periodic time cover tend
+to infinity at each spatial regulator. Take b >= 1. Constants below are
+independent of b and N along this schedule.
+
+Write X_p=b(1-Re U_p). Take one spatial 12-face A and one spatial 23-face B
+with respective centers u=(1/2,1/2,0) and v=(5,11/2,11/2). For coordinate
+sign reflections s=(s1,s2,s3), put chi(s)=s1 s2 s3 and define
+
+   D_x = sum_s chi(s) X_{x+sA} X_{x+sB},       F_w=sum_x w_x D_x.
+
+The signs act on the entire oriented faces. Inversion preserves their real
+traces. These gauge-invariant variables are odd in each axis about x and
+have zero mean. For arbitrary complex deterministic coefficients on the
+FULL spatial slice one has
+
+   c sum_x |w_x|² <= ||F_w||²-||M F_w||² <= ||F_w||²
+                     <= C sum_x |w_x|².                              (1)
+
+In particular a fixed positive fraction of the bare variance is lost in
+one lattice tick, at every spatial momentum including the exact zero
+mode. No division by a momentum or by the number of sites is involved.
+The source is a signed pair of local action densities. Identification
+with a renormalized stress tensor is not an assumption or a conclusion.
+CommonWilsonResetsForReflectionOddArrays.txt uses related reflection
+and private-edge arguments for a different transported magnetic bilinear.
+Here four private edges isolate a product of two action densities.
+
+2. Upper bound by odd spatial reflections
+
+Smear all translates of D tangential to one coordinate plane by any
+fixed complex coefficients, and call the resulting source V. Set
+C(r)=E[conj(V) V_r], translating r sites perpendicular to the plane.
+The width of the original stencil in this direction is bounded by a
+fixed constant w (one can take half-width 7). Reflection through the
+midpoint, on both sides of the periodic torus, gives C(r)<=0 whenever
+the cyclic distance of r from zero exceeds 2w+2. Indeed reflection
+identifies the two nonoverlapping sources with opposite signs, and their
+reflected Gram is nonnegative. Site and link reflections are available
+for the Wilson action. The same sign applies to complex tangential
+smears since the Gram conjugates their coefficients.
+
+Positive definiteness gives sum_r C(r)>=0. For all r, |C(r)|<=C(0).
+Consequently sum_r |C(r)| <= 2(4w+5) C(0). The Fourier covariance at
+each individual axial momentum is at most this same constant times
+the single-plane covariance, including axial momentum zero. Apply this
+successively in the three axes to a transverse Fourier wave, using the
+single-plane, then single-line, then single-site restrictions. Equivalently
+at each step use unit-normalized plane waves on the remaining directions.
+The bound on the full spatial structure factor is [2(4w+5)]³ E D_0².
+Translation invariance and Parseval give the upper bound for general w.
+
+Finally, E D_0² <=64 sup_p E X_p^4. This last moment is uniformly bounded
+by the fixed-cell Wilson chessboard estimate. Explicitly a translate of
+one fixed reflection tile contains p strictly inside. The all-marked
+partition at exponent b/2 is bounded by Z(b/2)/Z(b). Its log per
+site is uniformly bounded on the rectangular covers by the maximal-tree
+lower and open-chain upper partition estimates in the cited note,
+equations (1)-(2). Dissemination gives E exp(X_p/2)<=C for the single
+tile. The estimates pass to the vacuum time limit. The spatial reflection
+input is the standard reflection positivity of the Wilson measure,
+Osterwalder and Seiler, https://doi.org/10.1016/0003-4916(78)90039-8 .
+
+3. Lower bound by conditioning on four links per pair
+
+For the unreflected pair at x choose two opposite edges on each face.
+Color x with a fixed number K of colors so that the private edges of
+distinct pairs of a color are separated by more than the interaction
+range. For example color the fixed-radius conflict graph greedily.
+No Wilson face meets private links from different selected faces of
+one color. Choose the color carrying at least K^{-1} sum |w_x|².
+At the observation time reveal every link except these private links,
+including the following time slice. The conditional law is a product
+of two-link laws, one per selected face.
+
+On one selected face its normalized trace is q dot R z, with q,z the
+two private unit quaternions and R orthogonal, because the other two
+links are fixed. On this pair let B_p be X_p minus its L² projection
+onto the closed span of functions of q alone and of z alone, in its
+conditional law. Uniformly in the retained links,
+
+                         E[|B_p|² | retained] >= c.                    (2)
+
+Here is the argument for the scale in (2). The conditional log density
+on S³ x S³ has Laplacian and Hessian bounded by Cb since each private
+edge meets only six Wilson terms. Integration by parts bounds the mean
+squared log gradient by Cb. With probability at least one half the
+gradient of the log density has size <=C' sqrt(1+b). Around each such
+center take product Haar caps of radius h=c'/sqrt(1+b). The density
+within each cap is comparable to its value at the center. Averaging
+the normalized cap measures over good centers with their original mass
+gives a measure dominated by C times the original law, by Fubini and
+the constant cap volume. Under the independent uniform caps, the best
+additive fit to q dot Rz leaves (q-Eq) dot R(z-Ez). Its squared norm is
+Tr(Cov(q)R Cov(z)R^T)>=c h^4. The covariance of a uniform cap dominates
+c h² times its three-dimensional tangent projector, by polar coordinates.
+Two three-planes in R^4 have at least two common dimensions. This bound
+holds at every center, for every proposed additive fit. Multiplication
+by b² yields (2) for b>=1. The same cap argument for a Wilson seam is
+given in UniformConditionalWilsonShearNoiseAndImaginaryTemporalSources.txt.
+
+For each x of the selected color use H_x=B_{x+A}B_{x+B}. Conditional on
+the retained links these products are centered and mutually orthogonal
+and have squared norm >=c². Their scalar products with F_w extract
+exactly the coefficient w_x times their squared norm (up to complex
+conjugation according to the inner-product convention). To see this,
+a different pair in the sum must use all four private edges to survive.
+Its individual faces cannot reach both separated edge pairs. An elementary
+face using both opposite edges of either selected face must BE that face.
+The different orientations distinguish the roles A and B. The displacement
+between their centers in the candidate term is s(v-u), with
+2(v-u)=(9,10,11). These eight displacements are distinct modulo the
+periods. Thus the only surviving term is the original pair at x.
+A term missing just one edge is orthogonal by the additive projection,
+also after conditioning on all other selected blocks. The residuals can
+be formed measurably, for example by projecting first onto increasing
+finite spans of continuous one-link basis functions.
+
+Bessel's inequality now bounds the conditional variance of F_w below by
+c² sum_selected |w_x|². Revealing only the next slice increases the mean
+conditional variance. In the stationary vacuum law this gives exactly
+the lower estimate of (1), since E[F(X_0)|X_1]=(MF)(X_1). One may do the
+local calculation first on finite time covers, then take their limit on
+the fixed regulator, or use the same finite-block conditional laws on
+the stationary Wilson path.
+
+4. A physical zero-momentum test of the proposed iteration
+
+The implication from (1) to a late decay rate fails even for a local,
+isotropic, reflection-positive model with a nonzero zero-momentum signal.
+Take two independent nearest-neighbor massless Gaussian scalar fields
+phi and psi on the infinite four-dimensional unit lattice, normalized
+with action sum |grad phi|²/2 for each field. For integer spatial offsets
+u',v' with d=v'-u' nonzero in every component, take the same signed sum
+of products phi(x+s u') psi(x+s v'). The equal-time upper bound above
+applies. The lower bound holds with a fixed constant as well. Choose a
+spatial checkerboard parity carrying at least half the squared weights,
+and retain as private the phi sites x+u' and psi sites x+v' in that parity
+of x. Their conditional variances given all other field values are 1/8
+and the conditional law is a product. Their centered pair products
+are orthogonal and each extracts exactly w_x because the signed
+displacements are distinct. This proves (1) for finite spatial smears
+in this model. Its zero-momentum heat is the spectral density per unit
+spatial volume, avoiding a massless spacetime constant mode.
+
+Let theta(q)=2 asinh(sqrt(sum_i sin²(q_i/2))). At time separation n the
+one-particle propagator is exp(-n theta)/(2 sinh theta). At zero total
+spatial momentum the two particles carry q and -q. The signed vertex
+has modulus 8 |product_i sin(d_i q_i)|. Independence gives exactly
+
+  H(n) = int_[-pi,pi]^3 64 product_i sin²(d_i q_i)
+                    exp(-2n theta(q))/(2 sinh theta(q))² dq/(2pi)^3.
+
+Only q near zero contributes to the leading asymptotic. Rescale q=y/n.
+The angular average of the product of the three squared direction
+cosines is 1/105; the radial integral int_0^infty r^6 exp(-2r)dr=45/8.
+The usual exponential majorant follows from theta(q)>=c|q| on this
+Brillouin zone and |sin(d_i q_i)|<=|d_i q_i|. It yields
+
+    n^7 H(n) -> [3/(7 pi²)] product_i d_i²,
+    n[1-H(n+1)/H(n)] -> 7.                                           (3)
+
+For the second limit insert the factor 1-exp(-2 theta(q)) into the
+same integral. With n=floor(T/a), a^(-7) H(n) tends to a positive
+constant times T^(-7) at every fixed physical T>0. Thus uniform
+one-tick dissipation at every momentum, even at zero momentum for
+arbitrarily extensive signed sources, permits genuine physical
+power-law decay. This calculation is an exact comparison model.
+
+One can turn on a physical mass m for BOTH scalars, with squared
+lattice mass a²m² in the isotropic action. The conditional variance per
+private site becomes 1/(8+a²m²); the one-tick floor still holds uniformly
+as a->0. The same spatial reflections and moment bounds hold. The exact
+dispersion now satisfies 2(cosh(theta)-1)=sum_i hat q_i²+a²m². Rescaling
+q=a p at n=floor(T/a), the physical limit of the same a^(-7) heat is
+
+   16 product_i d_i² int_R³ [product_i p_i²/(|p|²+m²)]
+                        exp(-2T sqrt(|p|²+m²)) dp/(2pi)^3.
+
+At m>0 its long-time asymptotic is
+   [product_i d_i²] m^(5/2)/(4 pi^(3/2)) T^(-9/2) exp(-2mT).
+This follows by p=sqrt(m/T) y and Gaussian integration. At m=0 it
+instead reproduces (3) at all T. The two exact positive-time limits
+exhibit the divergent outcomes for a fixed physical slab. At fixed
+lattice times the two scalar models converge to the same local law.
+
+5. Testing repeated preparation in the original Wilson law
+
+There is also an ordered-limit check with the SAME Wilson source D_0.
+This part uses the project's fixed-stencil weak-coupling Ward limit and
+removal of harmonic curvature in NeutralPlaquetteMicroscopicWardLimit.txt
+and SU2WeakCouplingPressureAndHarmonicRemoval.txt. At any fixed lattice
+time n the heat of D_0 tends to that of its three-color lattice Maxwell
+limit, with X_p replaced by half the squared plaquette curvature. Fixed
+moments of sufficient order are uniformly integrable by section 2.
+
+The Maxwell limit of this local product has four-photon spectral weight
+arbitrarily near energy zero. In the fourth Gaussian chaos choose two
+photons of color 1 and two of color 2. In plaquette-center Fourier
+coordinates the magnetic polarization is transverse to the lattice
+vector (2sin(q_i/2))_i. Choose the first two polarizations with zero
+23 curvature and nonzero 12 curvature, and the other two with zero 12
+curvature and nonzero 23 curvature. These choices exist for generic
+small momenta (one can take the second momentum component nonzero).
+Only the first pair can enter A and only the second pair B in this
+matrix element. With first pair total momentum Q and second pair total
+-Q the reflection sum supplies a nonzero factor proportional to
+product_i sin((v_i-u_i)Q_i), for generic arbitrarily small Q. The
+squares of the curvature components remove their intrinsic signs under
+reflections. Continuity gives nonzero four-particle weight on an open set
+in the unrestricted momenta, as required for the LOCAL observable.
+Lower Gaussian chaoses cannot cancel its nonnegative spectral weight.
+Its mean is zero, and the Gaussian Fock vacuum is the only zero-energy
+vector. In particular all finite-time heat denominators are positive.
+
+For any positive heat with spectral edge zero the ratio H(n+2)/H(n)
+tends to one. Indeed the probability measure tilted by exp(-nE)
+concentrates near zero, by comparing E>=epsilon to any interval
+[0,epsilon/2] of positive mass. There is a stronger Wilson consequence
+than convergence on a slowly growing microscopic window. For EVERY
+sequence of integers k_a -> infinity on the matched trajectory,
+
+       ||M^{k_a+1}D_0||² / ||M^{k_a}D_0||² -> 1.                    (4)
+
+In particular k_a=floor(s/a) for arbitrary fixed physical preparation
+s>0 works, as do sequences with a k_a tending to infinity. To prove
+this, write the ratio r_a(k) as H_a(2k+2)/H_a(2k). Spectral positivity
+and Cauchy--Schwarz make it nondecreasing in k and at most one.
+For any fixed j, its liminf along k_a is at least the Maxwell ratio
+at j by fixed-stencil convergence and positivity of the denominator.
+Let j tend to infinity. This proves (4) without a relative approximation
+to the small Wilson heat at k_a. For each fixed finite regulator the
+transfer on the physical cut is injective (all SU(2) Wilson kinetic
+Fourier multipliers are positive); positivity of the relevant late
+denominators also follows directly from a nonzero finite-time moment.
+
+Equation (4) rules out iterating the constant fractional loss (1)
+even after strictly positive physical preparation, in the original
+Wilson law. A physical mass m would require one-tick loss at least
+1-exp(-2am), of order a. Distinguishing a loss of order a from o(a)
+requires more than (4). No identification of this signed pair with
+a source that detects the full continuum spectrum was established.
+
+6. Uniform projection onto physical energies, including at zero momentum
+
+Let J map the spatial coefficient array w to F_w, and set H=-log(M)/a
+on the physical cut. Put L=floor(b^(1/16)/4) on the fine tail and
+epsilon_b=b^(-1/240)(log b)^(1/4). There is a stronger estimate than
+vanishing of each fixed local overlap:
+
+  ||1_[0,E](H) J||_op² <= C exp(a E L) (L^(-1)+epsilon_b).             (5)
+
+In particular the norm tends to zero uniformly even for E<=1/(aL).
+All spatial momenta are included simultaneously, irrespective of the
+number of lattice sites. The quantitative version uses the fixed-degree
+Ward comparison in GrowingDistanceNeutralPlaquetteEstimate.txt, sections
+2-4, and its stationary version in LocalMagneticWilsonAlgebraInEverySlowState.txt,
+section 3, at the vacuum. The two D insertions comprise four plaquette
+prices. On stencils of diameter <=b^(1/16) their joint moment agrees
+with the degree-eight Gaussian moment to absolute error C epsilon_b.
+Indeed X_p=|sqrt(b) Im U_p|²/2+X_p²/(2b), so the replacement costs
+O(1/b) by the uniform fixed moments. All rooted squared lengths are
+independent of the chosen transports.
+
+In the stationary Wilson path take the normalized temporal average
+V_x=L^(-1) sum_{j=1}^L D_x(j). Each V_x still has the same bounded
+SPATIAL width and all three odd spatial reflection signs. Section 2
+therefore yields E|sum w_x V_x|² <= C ||w||_2² E|V_0|², with a
+constant independent of the number of time slices in this test.
+The local Maxwell connected covariance obeys |G_M(t)|<=C(1+t)^(-8).
+Indeed every cross-time covariance between two spatial magnetic curls
+at these fixed offsets is bounded by C(1+t)^(-4) from its Fourier
+kernel O(|q|)exp(-ct|q|). Gaussian pairing of the even polynomials at
+the two times has at least two cross-time factors after subtracting
+the means. Thus E|V_0|² <= C/L+C epsilon_b, by summing the local
+stationary Ward estimate for all lags <=L-1. With only fixed-stencil
+convergence, the same qualitative limit follows by choosing L tending
+to infinity sufficiently slowly.
+
+On the other hand the time average has spectral weight multiplier
+L^(-2) sum_{i,j=1}^L exp(-a |i-j| H), which is >=exp(-aLE) on [0,E].
+This proves (5). The same comparison shows ||M^k J||_op²<=
+C(L^(-1)+epsilon_b) whenever 2k>=L, including any fixed positive
+physical preparation. By (1), J is bounded below uniformly, so the
+corresponding estimates hold also for the unit sphere of its range.
+They apply to extensive signed waves whose exact zero-momentum norm
+was bounded below at the unprepared cut. At late times both numerator
+and denominator of the normalized heat ratio can therefore be small.
+
+7. Size of the one-tick loss after a growing preparation
+
+For the SAME local pair D_0, the conditional quantitative Ward input of
+section 6 gives a more precise test. For 0<zeta<1/2400 and j=floor(b^zeta),
+
+           j [1-||M^(j+1) D_0||²/||M^j D_0||²] -> 10.                (6)
+
+Here is the coefficient of the power in the local Maxwell heat. In
+face-centered coordinates write B_1=F_23 and B_3=F_12. Their one-color
+cross covariance for A,B is K. In the full four-dimensional lattice
+Fourier integral its multiplier, up to a global sign, is
+hat p_1 hat p_3/(sum_mu hat p_mu²), with hat p_mu=2 sin(p_mu/2).
+At displacement v-u=(9/2,5,11/2) the coefficient K is nonzero.
+Indeed insert the heat integral for the reciprocal denominator. Apart
+from a constant sign the result is the integral over h>0 of
+
+      [k_h(4)-k_h(5)] k_h(5) [k_h(5)-k_h(6)] k_h(0),
+
+where k_h(n)=exp(-2h) I_n(2h) is the one-dimensional lattice heat
+kernel. Its adjacent differences are positive for n>=0,h>0. Their
+evolution is the ordinary half-line discrete heat equation with first
+row d'_0=-3d_0+d_1, initial unit mass at zero, and nonnegative
+off-diagonal entries connecting every site. The exponential series
+after adding 3I to the generator gives strict positivity. Fourier
+factorization is justified by integrability of the absolute multiplier
+with the inverse denominator in four dimensions.
+
+Reflection gives K_s=s1 s3 K. In the second Gaussian chaos the two
+cross-contracted plaquette squares therefore leave a nonzero multiple
+of sum_s s2 :B_3(su) B_1(sv):, summed over colors. For momenta p,q the
+vertex is proportional to cos(u_1 p_1+v_1 q_1) sin(u_2 p_2+v_2 q_2)
+cos(u_3 p_3+v_3 q_3). The contractions internal to a single square
+give vertices vanishing at least cubically at p=q=0, since they carry
+the full three-sign character. The fourth-chaos vertex likewise
+vanishes at least cubically in its four momenta. There is no constant
+term. Each magnetic one-particle creation amplitude has size O(|p|^1/2).
+The leading two-particle term is nonzero on open angular sets. Choose
+one transverse polarization seeing B_3 alone and the second seeing
+B_1 alone, and momenta with u_2 p_2+v_2 q_2 nonzero. This removes the
+exchanged assignment and retains the leading linear vertex. Here
+'alone' concerns the two components in the displayed observable.
+
+In the positive Maxwell heat integral set p=y/t, q=z/t. The squared
+leading vertex costs t^(-2), the two squared magnetic amplitudes cost
+t^(-2), and the two spatial integration measures cost t^(-6). The
+fourth-chaos contribution is O(t^(-22)) by the same count with four
+momenta and a cubic vertex. Exponential time damping and the displayed
+polynomial bounds dominate all rescaled integrals. It follows that
+G_M(t)~c_* t^(-10) with 0<c_*<infinity. This exponent belongs to the
+local product of Wilson prices. Equation (3) concerns two free scalar
+fields at exactly zero total momentum.
+
+The O(epsilon_b) Ward error in section 6 is o(j^(-10)). At every fixed
+x>0, j^10 G_b(floor(jx)) consequently tends to c_* x^(-10).
+Linearly interpolate log G_b on the integer ticks. The result is
+convex, and the rescaled interpolant after adding 10 log j converges
+pointwise to log c_* - 10 log x (both adjacent endpoints have the
+same limit). Convexity squeezes its shrinking secant from 2 to 2+2/j
+between the secants on fixed intervals to either side of 2. Let their
+length tend to zero. The derivative of the limit at 2 is -5, giving
+j log[G_b(2j+2)/G_b(2j)] -> -10, which proves (6). Monotonicity of the
+ratio bounds the loss at EVERY k>=j by (10+o(1))/j. At positive physical
+preparation this is an upper bound, far above the desired order-a floor.
+
+The estimate still required is a relative heat loss on a fixed physical
+time interval that persists through arbitrarily late preparation, for
+sources detecting the full physical spectrum. An absolute upper bound on
+both heats such as (5) does not yield it. WilsonOddPairHeatBounds.lean
+checks the finite absolute-covariance estimate and the moving-preparation
+limit argument. The Wilson and Maxwell estimates themselves are analytical.

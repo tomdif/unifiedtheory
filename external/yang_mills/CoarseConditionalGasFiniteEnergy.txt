@@ -1,0 +1,309 @@
+ACTUAL COARSE CONDITIONAL FINITE ENERGY AND A PINNED FORCED TAIL
+2026-11-17. Direct positive-law attempt following the synthesis design.
+
+STATUS
+The physical continuum Yang--Mills mass gap remains UNPROVED. This note
+derives volume-uniform local density and complete-gas ratios at a FIXED
+retained scale, using the actual final-noise kernel and represented-action
+budgets. It also proves a relative long-forced-label estimate for fields
+differing on finitely many links from a globally flag-free reference.
+This includes identity exterior. It does not establish the corresponding
+estimate with arbitrary exterior flags, a multiport attachment margin, or
+exponential physical-time decay. These are analytical consequences of
+the granted construction, not new Lean verification.
+
+Primary paths below are relative to
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/
+at revision 55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+
+1. FIXED-SCALE NOTATION AND GRANTED RECEIPTS
+
+Fix an actual Selected history, retained level m, and fine endpoint N>m.
+All comparisons use its actual output density h_m with respect to
+probability Haar, and its actual normalized law mu_m. Write
+
+ h_m(U)=exp(v_m V-S_m(U)) G_m(U),
+ S_m=path.inChannels+activities.additive,  G_m=activities.gas.
+
+This is RG/History.lean:165-179,223-239. The actual transition is the
+positive tag mixture of normalized product noises in RG/Block.lean:36-79.
+Every site tag remains shared among its incident bonds. Likelihood is
+nonnegative and sums to1; its definition does not depend on the output U.
+
+Use the following stage parameters, all independent of N and period p:
+  beta_+=2 hatBeta_m;
+  tbar=2 kernel.penalty * hatBeta_(m+1);
+  theta=threshold_m, 0<theta<=1;
+  sigma=width_m>0, P=paths_m>0, Lambda=loopCap_m;
+  delta=allowance_m, w=forcedAllowance_m;
+  c_d=clip.direct, c_l=clip.linear, rho=clip.relaxation;
+  s=supportExponent_m>0, B=coverSize_m, a=a_m.
+
+The represented beta at level m is at most beta_+. The last-noise parameter
+t=kernel.penalty*beta_(N,p,m+1) is positive and at most tbar. Stage bands,
+path bounds and activity bounds are supplied by History.Selected.represents
+and History.Conv, RG/History.lean:213-239. No new law or retuned coupling is
+substituted.
+
+2. EXACT LOCAL OUTPUT DENSITY RATIOS
+
+Let D be a set of positive oriented output links, M=|D|. Suppose U and V
+agree off D. For any fixed latent fine configuration and all tags, the
+ratio of their final-noise products lies in
+
+                       exp[-2tM, 2tM],                       (1)
+
+because each price lies in [0,2]. All one-link noise normalizers cancel
+in this ratio. The tag weights and fine input density are the SAME
+nonnegative weights for both outputs. Summing tags and integrating fine
+variables preserves both inequalities. Consequently
+
+ exp(-2tbar M) <= h_m(U)/h_m(V) <= exp(2tbar M).                (2)
+
+The densities are strictly positive: for every fine input the likelihood
+sums to1 and every noise factor is positive; the original partition is
+positive. This also proves G_m>0 in the actual represented law.
+
+Fix exterior outputs z. With probability Haar on the M interior links,
+the actual conditional density f_D(u|z) therefore satisfies
+
+ exp(-2tbar M) <= f_D(u|z)/f_D(v|z) <= exp(2tbar M),
+ exp(-2tbar M) <= f_D(u|z) <= exp(2tbar M).                    (3)
+
+The second line follows by integrating the first comparison in v. These
+are local constants, independent of the total volume and of N>m. The
+same inequalities survive nonnegative exterior weighting with a finite
+nonzero normalizer. They do not apply to arbitrary signed or complex
+source weights, and are not physical heat contractions.
+
+There is an exact local partition consequence. Define
+Z_D(z)=integral h_m(u,z) du. For any reference interior u0,
+
+ exp(-2tbar M) h_m(u0,z) <= Z_D(z)
+                         <= exp(2tbar M) h_m(u0,z).           (4)
+
+No total-volume lower partition estimate is used in (1)-(4).
+
+3. EXPLICIT LOCAL OSCILLATION OF THE COMPLETE EXTRACTED ACTION
+
+We now prove |S_m(U)-S_m(V)|<=L_m M with an explicit finite L_m. This
+uses value bounds and literal path lengths, not selector derivatives.
+All following constants are conservative.
+
+Put
+  gamma=c_d theta^2/2+2 c_l theta,
+  R_keep=ceil[rho log(2/theta)],
+  v_keep=(2R_keep+1)^4,
+  alpha=s/(2B+1),
+  V4(alpha)=sum_{z in Z^4} exp[-alpha (||z||_infinity-1)_+].
+
+V4(alpha) is finite. For example it is at most
+exp(alpha)*[(1+exp(-alpha/4))/(1-exp(-alpha/4))]^4.
+
+One valid constant is
+
+ L_m = beta_+ [6 gamma +72 P^2 v_keep +48 P^2/sigma
+                                      +15552 P/sigma]
+                     +2592 Lambda/sigma+4 delta V4(alpha).   (5)
+
+Proof of the contributions in (5):
+
+(a) Each changed positive link belongs to at most six positive plaquettes.
+PlaqAxes consists of unordered pairs i<j, Lattice/Faces.lean:13-14. The
+clipped single-face term lies in [0,gamma] for chord in [0,2]. Its total
+oscillation is at most6 gamma M.
+
+(b) Although kept is written as a test of every face, it is automatically
+true for a tested face base at distance greater than R_keep: the allowed
+chord threshold there is at least2. Thus a kept bit can change only at
+one of at most36 M v_keep output faces (six changed faces per link,
+v_keep possible bases, six orientation channels). See
+RG/PathActions.lean:214-226. The row field ell has norm at most2P, so
+changing those bits costs at most72 P^2 v_keep M in the row quadratic.
+
+(c) For one transport slot of literal length l=walk.length+4, at most
+l M translated anchors read a changed link. Its value has norm at most2,
+so its difference has norm at most4. The row budget
+sum_i |c_i| exp(sigma l_i)<=P implies sum_i |c_i| l_i<=P/sigma.
+After summing the six row channels,
+
+        sum_faces ||ell(U)-ell(V)|| <=24 P M/sigma.
+
+Since both row fields have norm at most2P, the remaining quadratic
+oscillation is at most48 P^2 M/sigma. These arguments retain winding
+walk length; periodic support diameter is not substituted for it.
+
+(d) A canonical atom of degree k=2,3,4 has unmasked absolute value at
+most2^k magnitude. Its stencil has at most2 length vertices, because
+each leg has at least four steps and includes its curvature square.
+Inspecting flags enlarges this by at most3^4=81. There are therefore at
+most324 M length translated anchors whose inspected stencil meets an
+endpoint of a changed link. The masked atom's oscillation is bounded by
+twice its absolute value. The literal-length budgets yield
+
+  degree2: 2592 Lambda M/sigma,
+  degree3: 5184 P M/sigma,
+  degree4:10368 P M/sigma.
+
+The last two terms carry beta, at most beta_+. The degree2 loop term
+does not. See RG/PathActions.lean:97-133,164-187,229-248.
+Mask changes are included through the inspected support; no mask is
+differentiated. The signed-channel average preserves all these counts
+because pullback permutes positive links, with possible orientation
+reversal, without changing their number.
+
+(e) For a regular label anchored at x, an endpoint z in its inspected
+support satisfies
+distance(x,z)<=1+(2B+1)coverNumber(B,support).
+The anchored regular budget thus bounds the sum of its possible
+coefficients by delta exp[-alpha(distance(x,z)-1)_+]. Summing anchors
+uses V4(alpha); there are at most2M changed-link endpoints, and each
+regular occurrence changes by at most2b_i. The resulting cost is
+4 delta V4(alpha) M. The primary definitions are RG/Masks.lean:87-110,
+144,164-166 and RG/Activities.lean:98-100,131-132. The geometry and value
+bound are also proved in RegularActivityPhysicalRange.txt.
+
+Absolute summability in the supplied budgets justifies the infinite row,
+atom and regular sums. Periodic displacement representatives inject into
+Z^4, so the displayed upper counts are uniform in the torus size. Adding
+(a)-(e), with the actual coefficients in principal/inChannels, proves
+
+                         |S_m(U)-S_m(V)|<=L_m M.             (6)
+
+4. LOCAL RATIOS OF THE COMPLETE GAS
+
+The field-independent scalar cancels from the represented density ratio.
+Combining (2) and (6), and setting C_m=2tbar+L_m, gives
+
+ exp(-C_m M) <= G_m(U)/G_m(V) <= exp(C_m M)                    (7)
+
+whenever U,V differ only on D. This is a ratio of COMPLETE positive gases
+at two actual field configurations. It is uniform in N>m and period p,
+with m,D fixed. It is not a ratio for a punctured label sum, a deleted-label
+gas, or an arbitrarily interpolated coefficient family.
+
+Integrating (7) against any nonnegative interior weight gives the same
+comparison of the gas integral with G_m(u0,z) times the integral of the
+weight. In particular this gives a local gas-normalizer bound relative
+to a reference value; it does not bound that reference value uniformly
+over every exterior configuration. Formula(4) is the sharper statement
+for the complete density.
+
+5. A POSITIVE HEALTHY COMPONENT AND ITS REVEALMENT SCOPE
+
+Let S be a finite set of output sites and choose D containing every link
+of every plaquette incident to S. If each D-link is in the shell of chord
+radius theta/4, then S is Healthy. The product small-link bound in
+Vac/Shelter.lean:19-46, applied only to these links, gives Haar mass at
+least(theta/16)^(d M), where d=dim_R(G.Mat). Equation(3) therefore proves
+
+ P_mu_m(Healthy(S) | outputs off D)
+             >= epsilon_m(D)
+             := exp(-2tbar M)(theta/16)^(d M)>0.              (8)
+
+This is an actual normalized generated-law bound, not first-bare collar
+rarity. It holds for arbitrary exterior outputs. For disjoint D_i with
+the same lower success probability epsilon, conditioning successively
+on their exteriors proves
+
+ P(all k corresponding S_i are unhealthy) <=(1-epsilon)^k.    (9)
+
+No independence of the generated law is assumed. However epsilon in (8)
+can be extremely small. Equations(8)-(9) do not beat connected-animal
+branching by themselves, do not control overlapping revealment regions
+without further accounting, and do not imply a physical mass gap.
+
+The exact positive decomposition by flag inventory is
+rho_I=1_{flags(U)=I}rho(U), with total normalized mass P(flags=I).
+This keeps all signed label cancellations within each sector. A long
+forced label may have a small inventory and a large support extending
+through healthy fields. Thus deleting long labels is not the same as
+discarding a long connected flag event. No such latent-event
+identification is supplied by the current forced-address interface.
+
+6. RELATIVE LONG-FORCED-LABEL TAIL NEAR A FLAG-FREE REFERENCE
+
+There is nevertheless a useful improvement for a specified boundary
+class. Fix U and let b_U=|flags(theta,U)|. By the permit condition,
+RG/Activities.lean:75-84, every nonzero K_i(U) has a nonempty inventory
+contained in flags(U) and in its support. Restrict the KBound majorants
+b_i to these active labels. Rooting each active label at any flag in
+its inventory and using the nonnegative root sums gives
+
+ sum_{i:K_i(U) != 0} b_i <= b_U w.
+
+For labels whose inspected read diameter is at least physical R, the
+same argument and RegularActivityPhysicalRange.txt give
+
+ sum_{long i:K_i(U) != 0} b_i <= b_U w zeta_R,
+ zeta_R=exp[-mu max(0,R-2a)],  mu=s/[a(2B+1)].                 (10)
+
+Let G_short keep exactly the gas configurations containing no such long
+label, with the ORIGINAL exact-coverage predicate. An absolute finite-set
+product bound, after discarding zero factors, proves
+
+                  |G(U)-G_short(U)|
+                       <= b_U w exp(b_U w) zeta_R.           (11)
+
+This replaces the total-volume factor in the previous absolute estimate
+by the actual flag count. Signed coefficients remain allowed.
+
+Now suppose V0 is globally flag-free and U differs from V0 only on D.
+The actual gas_one identity, RG/Activities.lean:135-147, gives G(V0)=1.
+Equation(7) gives G(U)>=exp(-C_m M). Moreover every flagged face of U
+must contain a changed link. There are at most6M such faces and at most
+four incident vertices per face, hence b_U<=24M. Therefore
+
+ |G(U)-G_short(U)|/G(U)
+    <= b_U w exp(b_U w+C_m M) zeta_R
+    <= epsilon_R(D)
+       :=24M w exp[(24w+C_m)M] zeta_R.                       (12)
+
+The M=0 case has zero error. This is a relative estimate for the actual
+complete gas, uniform in N>m and total volume at fixed m,D. It covers
+arbitrary noncommuting values on D with identity exterior by taking V0=1.
+It also covers another globally flag-free reference when such a reference
+with the required exterior really exists; its existence is not assumed
+for arbitrary boundary data.
+
+If epsilon_R(D)<1, then G_short(U)>0 on this class and
+
+ |log(G_short(U)/G(U))|
+       <= -log(1-epsilon_R(D))
+       <= epsilon_R(D)/(1-epsilon_R(D)).                    (13)
+
+The same relative bound survives any nonnegative integration supported
+in this class, with all other action factors retained. It does not give
+a relative bound for signed or complex physical source insertions.
+The constants are not asserted uniform as m varies with a fixed physical
+region: M then grows, and the exponential prefactor in (12) must be paid
+before any UV sum can be claimed.
+
+7. PRECISE LIMITS OF THE RESET AND FORCED-TAIL REPAIR
+
+For arbitrary exterior flags, neither a local reset nor (7) sets the
+complete gas to1. Resetting a core can create or retain flags at its
+outer collar. A forced support can cross a healthy collar while carrying
+its nonempty inventory outside that collar. The exact disjoint-cover
+condition then prevents silently factoring out a common outside gas.
+Deleting a label is not an actual local change of output fields.
+
+A full reset of the inspected support of a label can require up to
+4(2B+3)^4 coverNumber(B,P) changed links: cover P by B-balls, inspect by
+one more layer, and include the four positive links based at each site.
+Paying (7) at that scale would cost up to
+exp[4 C_m(2B+3)^4 coverNumber(B,P)]. A proof using precisely this
+worst-case cost would need the support-price budget to absorb it.
+Fits.deepExp does not supply the inequality
+s>4 C_m(2B+3)^4 or any corresponding strict margin. This does not prove
+such an inequality is necessary for every possible approach.
+
+Most importantly, even paying that numerical cost would not establish
+the missing signed-completion factorization. The needed arbitrary-boundary
+normalized forced-tail estimate, or a positive revealment replacement
+that controls the SAME long-range contribution, remains unproved.
+No attachment contraction or physical exponential rate is inferred from
+the finite-energy property.
+
+Only this new note was written. No diagnostics, Lean edits, frozen-file
+changes, remote jobs, commits, pushes, or external messages were made.

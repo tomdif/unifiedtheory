@@ -1,0 +1,287 @@
+AN A POSTERIORI FINITE-MATRIX CERTIFICATE FOR THE ACTUAL TRANSFER GAP
+2026-11-16. Tenth swarm round, interacting-transfer branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. What can be certified without knowing the vacuum
+
+Work in a physical symmetry sector containing the actual vacuum. Let K
+be the known, unnormalized, positive-semidefinite compact finite-volume
+Wilson transfer. Write its top eigenvalues lambda0>lambda1>=0. Its
+physical Hamiltonian is -log(K/lambda0)/a; its gap is
+
+                      a^-1 log(lambda0/lambda1).
+
+No vector is substituted for the true Perron vacuum in this definition.
+Let F be the GLOBAL Casimir cutoff of SwarmGlobalCasimirBudget.txt,
+with total budget M ell, and Q=I-F. The finite retained dimension is
+bounded explicitly in that note. Define the RAW finite matrices
+
+ C=FKF, W=FK^2F, M_0=W-C^2=FKQKF.                           (1)
+
+These are integrals of the original Wilson kernel and known finite
+representation functions. They require neither h nor lambda0 as input.
+The proved actual smoothing and vacuum Fisher estimates provide
+
+ ||QK||<=rho lambda0, rho^2=alpha=81 beta/ell,
+ ||Qh||^2<=eta=alpha/6.                                    (2)
+
+Sections2--5 turn (1)--(2), or finitely many additional raw moments,
+into explicit spectral inequalities. A successful certificate bounds
+the TOP TWO ACTUAL eigenvalues and hence the physical gap. It does not
+infer a gap merely from the curvature of a Galerkin potential, a trial
+vacuum residual, or a compressed fast inverse.
+
+The strongest version uses two finite spectral-parameter tests. For
+known d>=||QKQ||, b>=||FKQ||, and p>d, define
+
+ M_k=FKQ(QKQ)^kQKF,
+ F_m(p)=pI-C-sum_(k=0)^(m-1) p^(-k-1)M_k,
+ epsilon_m(p)=b^2(d/p)^m/(p-d).                              (3)
+
+If d<p2<p0 and, with VERIFIED matrix errors included,
+
+ smallest eigenvalue of F_m(p0) <0,
+ second-smallest eigenvalue of F_m(p2)-epsilon_m(p2)I >0,    (4)
+
+then lambda0>p0, lambda1<p2 and the actual physical gap exceeds
+a^-1 log(p0/p2). For retained dimension1 the second condition is
+automatic once p2>d. This is a finite-volume certificate schema,
+not an assertion that (4) has been verified for the target continuum
+sequence. The raw kernel, matrix integration errors, and truncation
+tail are all part of the certificate.
+
+2. Relative Perron normalization from a computable Galerkin eigenvalue
+
+Let c0 be the largest eigenvalue of C. Rayleigh--Ritz gives c0<=lambda0.
+Because K is PSD, K>=lambda0|h><h|. Therefore
+
+ C>=lambda0|Fh><Fh|,
+ c0>=lambda0||Fh||^2>=lambda0(1-eta),
+                  c0<=lambda0<=c0/(1-eta).                 (5)
+
+This uses the established vacuum regularity bound, not a computed or
+assumed vacuum. It avoids the severe loss from a volume-independent
+absolute bound ||K||<=1 when lambda0 itself is exponentially small.
+With a verified upper enclosure c0^+, take
+
+ U=c0^+/(1-eta), d=rho U.
+
+Any independently known upper bound on lambda0, such as ||K||<=1
+for the normalized product-kinetic convention, can reduce U further.
+The measured finite matrix M_0 gives the sharper b=sqrt(||M_0||),
+or one can use b=rho U. Hence an unknown normalization causes no
+circularity. For example alpha=1/2 gives eta=1/12 and
+d<=sqrt(1/2)c0^+/(11/12), about0.772c0^+.
+
+All statements remain valid if the same known positive scalar rescales
+K,C,p0,p2,U,d,b. Gap ratios are unchanged. Numerical underflow in an
+extensive vacuum normalization must not be treated as spectral evidence.
+
+3. A simple two-by-two complement enclosure
+
+Take any explicit unit vector v in ran F. It need not be the exact
+Galerkin eigenvector, positive, or the physical vacuum. Let R=F-|v><v|,
+
+ r=<v,Cv>, c_perp=||RCR|| on ran R,
+ b_perp^2=||R M_0 R||.
+
+On the full orthogonal complement of v, the compression of K has
+retained/complement blocks bounded by c_perp,b_perp,d. Its quadratic
+form is bounded by the scalar two-by-two matrix with those entries.
+Courant--Fischer therefore gives
+
+ lambda1<=u2=(c_perp+d+sqrt((c_perp-d)^2+4b_perp^2))/2.      (6)
+
+If ran R is zero, use u2=d instead. Similarly
+
+ lambda0<=(c0+d+sqrt((c0-d)^2+4b^2))/2.                     (7)
+
+The scalar majorant eigenvalue is exact for the corresponding two-by-two
+block; admissible PSD examples attain it. No diagonals of a full matrix
+are being misidentified as its eigenvalues. If a verified r_->u2^+
+holds, the actual physical gap is at least
+
+                         a^-1 log(r_-/u2^+).               (8)
+
+Equations(6)--(8) use only C,W and the proved omitted-space bound.
+The raw-Galerkin Rayleigh quotient can nevertheless be too low to
+separate lambda0 from lambda1 when a fixed cutoff loses part of h.
+The next test avoids that problem completely.
+
+4. Exact spectral counting and finite moment brackets
+
+Write K=[C,B;B^*,D] on ran F plus ran Q, where0<=D<=dI. For p>d,
+the exact retained Schur map is
+
+             F_K(p)=pI-C-B(p-D)^(-1)B^*.                    (9)
+
+Completing the block quadratic form gives
+
+ <(x,y),(p-K)(x,y)>
+ =<x,F_K(p)x>
+  +<y-(p-D)^(-1)B^*x,(p-D)[y-(p-D)^(-1)B^*x]>.
+
+The change of variables is bounded and invertible. Thus the number of
+eigenvalues of K STRICTLY above p equals the number of negative
+eigenvalues of F_K(p), including multiplicities. The positive omitted
+block contributes no negative direction. This proves spectral counting
+without first identifying or projecting out h.
+
+Already C,W give a useful matrix bracket:
+
+ pI-C-M_0/(p-d) <=F_K(p)<=pI-C-M_0/p.                       (10)
+
+It retains the matrix direction of the coupling and can improve the
+scalar two-by-two bound. More generally the positive resolvent expansion
+gives, for (3),
+
+             F_m(p)-epsilon_m(p)I <=F_K(p)<=F_m(p).          (11)
+
+Every M_k is PSD. The omitted tail has norm at most the geometric sum
+in (3), and its sign is essential. A negative eigenvalue of the UPPER
+matrix proves an actual eigenvalue above p; positivity of the second
+eigenvalue of the LOWER matrix proves at most one actual eigenvalue
+above p. Applying these at p0,p2 proves (4). Positivity of the whole
+lower matrix also gives an upper bound on lambda0. Two negative
+eigenvalues of the upper matrix give a lower bound on lambda1.
+Thus repeated finite tests produce two-sided top-two enclosures.
+
+There is no inaccessible infinite basis inside the required moments.
+Put X_j=FK^jF, X_0=I, X_1=C. Exact block evolution gives recursively
+
+ M_k=X_(k+2)-C X_(k+1)-sum_(j=0)^(k-1) M_j X_(k-j).         (12)
+
+Order matters: these matrices need not commute. Alternatively M_k
+can be evaluated directly with the known F,Q insertions. Each X_j
+is a finite matrix of finite-slab original-kernel integrals. A rigorous
+implementation must bound their quadrature and arithmetic errors;
+the recursion by itself does not certify numerical precision.
+
+For example, if ||C-Chat||<=delta_C, ||W-What||<=delta_W, then
+Mhat_0=What-Chat^2 has the enclosure
+
+ ||M_0-Mhat_0||<=delta_M
+       :=delta_W+delta_C(2||Chat||+delta_C).                 (13)
+
+Subtract delta_C+delta_M/(p-d) from the lower approximation in(10),
+and add delta_C+delta_M/p to the upper approximation. For general
+moments ||M_k-Mhat_k||<=delta_k, the form error is
+
+             delta_C+sum_(k<m)p^(-k-1)delta_k.              (14)
+
+This must be subtracted from the lower matrix and added to the upper
+one in(11), in addition to epsilon_m. Validated finite matrix eigenvalue
+bounds then make(4) a rigorous mathematical certificate. Floating-point
+test success alone is not such a certificate for continuous Wilson.
+
+5. An explicit trial and a certified residual, after spectral counting
+
+The same finite data construct a vacuum trial instead of presuming one.
+For a known retained vector u and p>d define the finite extension
+
+ Y_m(p)=sum_(k<m)p^(-k-1)D^kB^*,
+                 z_m=(u,Y_m(p)u).                          (15)
+
+This is an explicit finite polynomial word in the original K and F
+applied to u, even though it need not lie in ran F. It has the EXACT
+residual identity
+
+ (p-K)z_m=(F_m(p)u,-(D/p)^mB^*u),
+ ||(p-K)z_m||^2=||F_m(p)u||^2+p^(-2m)<u,M_(2m)u>.         (16)
+
+The second term is at most b^2(d/p)^(2m)||u||^2. Its normalization
+is also finite moment data:
+
+ ||z_m||^2=<u,[I+sum_(i,j<m)p^(-i-j-2)M_(i+j)]u>.           (17)
+
+There is no substitution of a mean-field state for h in(15)--(17).
+The true harmonic metric would sum the whole series; (17) is the
+exact norm of the finite trial actually used.
+
+If ||u||=1 and <u,F_m(p)u><=-gamma<0, then positivity of D shows
+that the Rayleigh quotient of z_m exceeds p. More quantitatively,
+
+ <z_m,(p-K)z_m>
+ =<u,F_m(p)u>-sum_(s=m)^(2m-1)p^(-s-1)<u,M_s u>
+ <=-gamma,
+ ||z_m||^2<=1+b^2/(p-d)^2,
+ Rayleigh(z_m)>=p+gamma/[1+b^2/(p-d)^2].                    (18)
+
+The formulas also cover m0 with an empty extension. Thus the lower
+Schur eigenvalue test has an explicit variational witness.
+
+Let v=z_m/||z_m||, r=<v,Kv>, and s^2=||(K-r)v||^2, all enclosed
+from finite moments. ONLY AFTER a certificate lambda1<=p2<r is known,
+the top-state Temple and angle bounds give
+
+ r<=lambda0<=r+s^2/(r-p2),
+ 1-|<h,v>|^2<=s^2/(r-p2)^2.                                (19)
+
+For the first inequality, the spectral sum of
+(lambda0-K)(K-p2) is nonpositive, yielding
+(lambda0-r)(r-p2)<=s^2. For the angle, every spectral component other
+than h is at distance at least r-p2 from r. A tiny residual WITHOUT
+the spectral separation could instead describe an excited state.
+Hence using a trial as the vacuum before (4) or (8) would be circular.
+
+With r in a verified interval[r_-,r_+] and variance upper s_+^2,
+replace the upper bound by r_++s_+^2/(r_--p2) and the angle denominator
+by(r_--p2)^2. All error bars must be included before claiming separation.
+
+6. Error scale and resource requirements
+
+At physical gap m_phys the normalized top-two separation is
+1-exp(-a m_phys), of order a m_phys. A fixed absolute spectral error
+is not enough as a tends to zero. In (6), when c_perp>d,
+
+ u2-c_perp<=b_perp^2/(c_perp-d).
+
+Using only b<=rho lambda0 and d of order rho lambda0 gives a worst
+normalized uncertainty of order rho^2/(1-rho). A direct cutoff-only
+certificate therefore needs rho^2 much smaller than a m_phys unless
+the measured coupling matrix is substantially better. With (2), this
+costs ell of order beta/(a m_phys). The rank entropy then grows as
+
+ log(dim F)/M <=log C_0+(3/2)log(1+ell).
+
+This is exponential in volume, despite polynomial beta/cutoff cost per
+link. No practical polynomial-time algorithm is claimed.
+
+Retaining memory offers a different tradeoff. Hold rho<1 fixed, use
+the relative normalization(5), and choose p near lambda0 with d/p<1.
+Then epsilon_m(p)/lambda0 decays geometrically in m. To reach an
+additive error below a m_phys it suffices to retain O(log(1/a)) moments,
+with constants depending on d/p and the desired margin. The finite
+matrix integration errors(14) must reach the SAME physical scale.
+In the raw normalization that means absolute errors of order
+a m_phys lambda0, not merely order a. One may first rescale K by
+a certified positive Galerkin eigenvalue bound to keep the numerical
+scale near one; its error must also be enclosed. The cancellation
+in the moment recursion(12) can amplify interval widths.
+The two-threshold test can then overcome a fixed raw-Galerkin vacuum
+loss; using c0 alone as a lower bound might not.
+
+This controls a logical and quantitative certification route. It does
+not prove that the required inequalities hold uniformly in physical
+volume or through intermediate coupling. High-dimensional original
+kernel integration, the exponential retained dimension, possible
+small spectral margins, and uniform infrared coercivity remain real
+obligations. The new test contains no assumption that a generated
+operator again has Wilson form.
+
+7. Diagnostics and status
+
+The companion probe checks the two-by-two enclosure, complete Schur
+inertia and finite-moment error signs, raw-normalization bootstrap,
+explicit trial residual and Temple bound, and a family with a tiny
+physical separation hidden by raw-Galerkin vacuum loss. Positive
+quaternion cubatures of original Wilson words use only C,W and known
+tails for the proposed certificate; full dense eigenvalues serve only
+as an independent diagnostic oracle. They are not input to the test.
+
+No continuous-Wilson matrix integral has been interval-certified here,
+and no continuum mass-gap certificate is claimed. This note supplies
+the finite, reviewable conditions and error budgets that such a
+certificate would have to satisfy. The true vacuum is located by
+spectral enclosure and can then be approximated with a certified
+residual, rather than being silently replaced at the outset.

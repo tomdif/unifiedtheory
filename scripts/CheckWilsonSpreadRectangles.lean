@@ -1,0 +1,21 @@
+import UnifiedTheory.Audit.WilsonSpreadRectangles
+
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.residual_gram
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.gaussian_compare
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.short_strip
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.load_numerator
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.load_budget
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.load_square
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.phase_derivative
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.phase_cost
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.pulse_entropy
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.pulse_tv
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.pulse_error
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.good_rotation
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.phase_variance
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.frequency_budget
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.spectral_tail
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.spectral_residual
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.retained_mass
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.entropy_price
+#print axioms UnifiedTheory.Audit.WilsonSpreadRectangles.trace_lower

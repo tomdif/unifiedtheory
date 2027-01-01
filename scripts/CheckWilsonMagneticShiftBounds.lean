@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonMagneticShiftBounds
+
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.modtwo_add
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.carry_rule
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.face_repair
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.lift_j
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.lift_i
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.spatial_period
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.matching_period
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.swap_pair
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.shear_pair
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.rotate_pair
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.opposite_nontrivial
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.purity_price
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.match_tolerance
+#print axioms UnifiedTheory.Audit.WilsonMagneticShiftBounds.shifted_error

@@ -751,8 +751,25 @@ Osterwalder–Seiler needs the non-abelian character expansion plus a cluster ex
   Positivity of the transfer operator is not needed, only symmetry plus even time extents. This covers SU(2), with
   X = SU(2)^{spatial edges} and product Haar measure.
 
-**Still by hand:**
-- that the full lattice integral equals tr(K_s∘K_s) (Fubini over time slices plus integrating out temporal links);
-- that the gauge-averaged one-step kernel is symmetric and Ω-invariant.
+**Formalized 2026-11-09 (`Twisted/WilsonTransferKernel.lean`, 33 theorems, standard axioms only):**
+- the full lattice integral equals the kernel trace: `integral_slabKernel_diag` (periodic or twisted closure) and
+  `slabKernel_double` (Fubini over time slices; the kernel of two stacked slabs is K∘K);
+- the gauge-averaged one-step kernel is symmetric (`stepWeight_reverse`, from φ a class function with φ(h⁻¹)=φ(h) and
+  inversion invariance of the measure) and Ω-invariant (`stepWeight_twist`, Ω a central involution on spatial links);
+- `gauge_sector_double`: Z_e(4) ≤ Z_e(2)² for the lattice partition functions themselves; `slab_sector_double` gives
+  Z_e(4s) ≤ Z_e(2s)² for a slab of any thickness.
+
+- `wilson_sector_double`: the same with the slice weight a product over spatial plaquettes (lists of oriented links).
+  Its twist invariance is derived (`holonomy_twist`, `plaquetteWeight_twist`) from one geometric condition: the twist
+  has trivial holonomy around every spatial plaquette.
+
+- `Twisted/WilsonFiniteGroup.lean`: the measure hypotheses are discharged for every finite gauge group with its uniform
+  measure (`finiteGroup_wilson_sector_double`), so the theorem has concrete instances (Z₂, Z_N, finite subgroups of SU(2)).
+
+- `Twisted/WilsonCubicLattice.lean`: the periodic cubic spatial lattice (ℤ/N)³ with its elementary squares, and the
+  plane twist (multiply by a central z the direction-0 links leaving x₀ = 0). `planeTwist_holonomy` proves the twist has
+  trivial holonomy around every elementary square; `cubic_wilson_sector_double` is the resulting inequality.
+
+**Input that remains abstract:** Haar measure on a compact Lie group (SU(2) itself is not instantiated). None of this bounds any partition function.
 
 Both are explicit integral identities, not missing theory. They are the next formalization target.

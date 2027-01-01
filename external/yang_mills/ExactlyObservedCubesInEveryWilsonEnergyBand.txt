@@ -1,0 +1,245 @@
+Exactly observed cubes in the homogeneous Wilson measure
+18 November 2026. Analytical estimates on the aligned SU(2) trajectory.
+
+1. An exact spatial observable shared by the different records
+
+At time zero choose one elementary spatial cube, with axes x,y,z.
+For each face p let d_p=arccos |Re U_p| in [0,pi/2]. This is its
+angular distance to the center of SU(2). Fix alpha=2/3 in radians
+and delta=.005. Let C denote the event that the two xy faces have
+d_p within delta of 0, the two xz faces within delta of alpha, and
+the two yz faces within delta of 2alpha. These are open conditions
+in the topology of the link configuration, including at d_p=0.
+They depend only on the twelve spatial links of the cube and are
+invariant even under separate changes of sign of those links.
+
+For any one of the twelve links s, let C_1,C_2 be the two opposite
+staples belonging to the incident faces of the cube, both in the
+same link frame. The projective angular distances from s to C_i
+are exactly the two d_p, unaffected by inversions and changing a
+base point of the plaquette. The triangle inequality on S^3/{+1,-1}
+therefore gives d(C_1,C_2)>=alpha-2delta. Regardless of the two
+other spatial staples outside the cube, the total dimensionless
+spatial field satisfies
+
+         |h_s|<=2+2 cos((alpha-2delta)/2)<3.9 on C.                 (1)
+
+Use the full sparse record Xi' of OneTickWilsonScreeningWithSparseObservedSpins.txt,
+with both ends of failed bonds revealed. The earlier-end-only version
+works here too, since |h_s|<3.9 already fails the outgoing bond.
+For ANY separated family of deleted worldlines, h_s is known for
+all its deleted links without observing their time-zero values.
+First test if all deleted cube links have |h_s|<3.9. If this test
+fails, C is false by (1). If it passes, Xi' includes every missing
+cube link and one can evaluate C and every function of its links.
+Thus for every deletion, C and the cube values restricted to C are
+exactly measurable, including for gauge-invariant observables.
+Any function of the collection of these marked cubes has zero
+unexplained variance in the one-tick criterion at either cut. A
+nonconstant example is 1_C minus its actual stationary expectation.
+
+2. The cost of one such cube at a specified site
+
+Temporarily take all links to be identity except the four positive
+z-links of this cube at time zero. At transverse bases x,y in {0,1}
+choose their quaternions exp(i[alpha(x-1/2)+2alpha(y-1/2)]).
+Their phases are -3alpha/2, -alpha/2, alpha/2, 3alpha/2. This makes
+the target angles exact. The sum of the ORIGINAL action prices
+touching the four private links is
+
+ S_* = 2(1-cos(alpha))+2(1-cos(2alpha))
+             +8(1-cos(3alpha/2))+8(1-cos(alpha/2)) < 6.1.          (2)
+
+Indeed there are four internal faces with phase differences alpha
+or 2alpha. Each selected link also has two outward spatial and two
+temporal faces, each containing just that link from the selected set.
+No xy face carries any of the private links.
+
+Take a fixed finite coordinate box containing the cube and every
+touching plaquette with a margin. Select a spanning tree of this
+box avoiding the four private links. Deleting those four links
+leaves a connected graph, for example by detours on the previous
+time slice. Use that tree to put the retained links in a common
+local gauge. Call the complement good if the retained links needed
+for (2) and the six cube faces are all within delta_0 of identity
+in that gauge. This event uses only retained links. It is gauge
+invariant since the remaining root gauge acts by conjugation. For
+small enough fixed delta_0, if in this gauge the four private
+links are in sufficiently small fixed caps about their four target
+values, the cube test C passes and the touching price is <6.2.
+All statements follow from continuity on a fixed finite patch,
+so one pair of tolerances works for all patches and cutoffs. A root
+frame may be chosen for these caps; their Haar volumes and the
+conditional lower bound are independent of that choice.
+
+Conditional on all the other spacetime links the four private links
+are integrated with their exact joint Boltzmann factor for these
+touching prices. Its integral in normalized Haar is <=1 since all
+the prices are nonnegative. On a good complement this proves
+
+                  Pr(C | retained links)>=p_beta,
+             p_beta=c_0 exp(-6.2 beta), with fixed c_0>0.          (3)
+
+A bad complement entails a fixed positive sum of plaquette prices
+in the local box. Indeed each tested retained link in tree gauge
+is the holonomy of a fixed contractible loop. Inside a fixed larger
+box this loop is a product of finitely many conjugated plaquettes.
+Bi-invariance and triangle inequality bound its angular deviation
+by the sum of the corresponding plaquette angles. If it exceeds
+delta_0, at least one plaquette has price >=c(delta_0)>0.
+
+3. Many cubes on a physically shrinking patch, with the true norm
+
+Work at spatial period P, N=P/a, and use the given running
+beta=(11/(3 pi^2)+o(1)) log(1/a). Fix a spatial box of side comparable
+to N^(4/5) in lattice steps. At time zero place J>=c N^(12/5)
+candidate cubes there with a sufficiently large fixed spacing:
+the enlarged local boxes above are disjoint. For the operator proof
+also place copies of that pattern on q time slices spaced 2r
+ticks apart around a periodic circle of length T=2rq=hN, where r
+is a fixed integer large enough to keep the enlarged boxes disjoint
+across time including the seam. Choose q even and use arbitrary
+long aligned covers. Spatial periodic seams can be avoided by
+translations, or treated as identified links.
+
+Given the complement of all qJ private four-tuples, their
+conditional Wilson laws are independent since no action face
+touches private links in two different patches. Good complements
+refer only to these retained links. The probability that fewer
+than qJ/2 complements are good is <=exp(-c beta qJ) on the fine
+tail. For detail, failure for that many patches costs a fixed price
+times qJ in the union of their fixed boxes. The rectangular
+strict-cell moment estimate bounds E exp(alpha_0 beta sum prices)
+by exp(C qJ) for some fixed alpha_0>0. This follows by splitting
+the fixed face locations into orientations and coordinate residues
+and applying Holder to the finitely many strict-cell tilings, as in
+FrustratedHiddenStaplesInPhysicalEnergyBands.txt, section 1. The
+large-deviation bound is uniform in the temporal cover. The identity
+of the bad patches need not be selected in advance.
+
+If at least qJ/2 complements are good, the count of C over all cuts
+stochastically dominates the count of qJ/2 independent Bernoulli
+trials of success probability p_beta (round counts to integers).
+The elementary exponential Markov bound for this lower tail gives
+probability <=exp(-c p_beta qJ) for fewer than p_beta qJ/8 successes.
+Consequently if B denotes fewer than p_beta J/8 successes on a
+single marked slice, then
+
+   Pr_T(B at every marked slice)<=2 exp(-c p_beta qJ).             (4)
+
+This is the correct direction of implication: few successes at
+every slice gives few in total. It makes no independence assumption
+on the random original complements.
+
+For the physical transfer K, let A=K^r 1_B K^r, Z_T=Tr K^T and
+lambda be its one-tick Perron eigenvalue (that of K). Gauge
+integration and the half-weights at cuts reproduce the usual trace
+law. A is positive semidefinite, and (4) is exactly an upper bound
+on Tr A^q/Z_T. Send q to infinity at fixed spatial regulator through
+the indicated covers. Then
+
+                       ||A||/lambda^(2r)<=exp(-c p_beta J).
+
+On the actual low-energy band 0<=H<=Lambda, the inverse of
+(K/lambda)^r has norm <=exp(ar Lambda). Thus for EVERY unit band
+vector v in the spatial Haar realization,
+
+           <v,1_B v> <= exp(2ar Lambda-c p_beta J).                (5)
+
+The same finite matched-period one-slice probability bound follows
+directly before replication from the good-complement and count
+arguments on just one slice. The operator bound adds arbitrary
+band states, including those orthogonal to the vacuum. In particular
+p_beta J >= N^(12/5-6.2*11/(3 pi^2)+o(1)), with strictly positive
+power (>0.096). Simultaneous failure in the sense of ANY insufficiently
+populated box on a grid of O(N^(3/5)) boxes has a bound tending to
+zero faster than any inverse power of N by the union bound. The
+same holds for any prescribed polynomial number of box placements.
+Integer rounding of box sides changes only fixed constants.
+
+4. Implication for low-energy reconstruction
+
+Each box has physical side O(P N^(-1/5)). With the probability
+bound (5), every box has many recorded full cubes, whichever of
+the separated families was deleted. This supplies an explicit
+spatially dense collection of exactly readable local data under
+the homogeneous law and in every normalized bounded-energy slice
+state. It also exhibits a nontrivial exact kernel of the averaged
+sparse variance acting on the unconstrained slice Hilbert space.
+The statistic 1_C is neither constant nor itself a low-energy
+band vector. Knowing these cube data at random places does not
+give an estimator for an arbitrary continuum observable at the
+accuracy o(sqrt(a)). Its conditional law between the cubes and
+the heat projection of a readable function still matter. The
+calculation proves no zero-energy excitation or physical gap.
+
+5. A noncommuting configuration improves the observable spacing
+
+There is a less expensive cube test. For each of its twelve edges e
+let C_(e,1),C_(e,2) again be the two opposite three-link staples
+inside the cube, oriented in the common frame of e. Mark a cube if
+for EVERY edge |C_(e,1).C_(e,2)|<4/5. Each absolute dot product is
+a gauge-invariant function of two paths with the same endpoints,
+and is invariant under sign changes of individual links. The bound
+
+             |h_e| <= 2+sqrt(2+2*4/5)<3.9
+
+proves exactly the same simultaneous record measurability, with
+no condition on the individual face angles. This new marker uses
+noncommuting configurations to achieve a much smaller action price.
+
+Specify all twelve positive links of the cube at t=0, and initially
+take its exterior to be identity. Index the axes by 0,1,2 with
+imaginary quaternion units in that order. For an edge of direction u
+based at x in {0,1}^3, x_u=0, put j=u+1, k=u+2 modulo 3. Its real
+component is 287/291. Its k-component is 34(2x_j-1)/291, its
+j-component is -34(2x_k-1)/291 and its u-component vanishes.
+These are unit quaternions since 287^2+2*34^2=291^2. Direct
+multiplication gives, at every face and edge respectively,
+
+ Re U_face=80206081/88529281,
+ C_(e,1).C_(e,2)=642387371329/832972004929 < 4/5.
+
+There are six internal faces and 48 exterior faces touching exactly
+one of the twelve links (two exterior spatial and two temporal per
+edge). The FULL touching price is therefore
+
+      6(1-80206081/88529281)+48(1-287/291)
+                   =108350272/88529281 <1.224.                      (6)
+
+The exact finite quaternion products, orientation conventions and
+incidence counts can be reproduced with the companion Fraction
+script. For the original spacetime measure take all twelve cube
+links as private. Removing them still leaves the finite buffered
+patch connected through the neighboring time slice, permitting the
+tree-gauge argument of section 2 unchanged. Small fixed caps around
+these rational matrices enforce the marker with total touching
+price <=1.30 on every good complement. Thus the conditional
+Bernoulli lower bound is now p_*=c_* exp(-1.30 beta).
+
+In (4) and (5) the array of candidates can have ANY geometry with
+the same fixed separation. In particular place J>=c N^(.49)
+candidates along a coordinate line segment of length N^(.49) fine
+steps. Since 1.30*11/(3 pi^2)<.483, we now have J p_*>=N^(.007+o(1)).
+Consequently every such segment on any prescribed polynomial grid has
+at least J p_*/8 exactly readable cubes with failure probability
+smaller than any inverse power of N, even in the squared slice law
+of an arbitrary normalized H<=Lambda state at fixed physical Lambda.
+One may use overlapping test segments when applying the union bound.
+The physical displacement to a readable cube is O(P N^(-.51)), which
+is o(sqrt(a)) at fixed P. The powers in this assertion come from
+the exhibited original action price and the running coupling.
+
+This has one limited application to spatial interpolation. For a unit
+vector f in a bounded PHYSICAL momentum band at fixed P, expand
+f=sum_k f_k over the M band momenta (M is bounded at fixed P), so that
+translations give factors exp(i k.x). At a configuration-dependent
+displacement |x|<=r, the pointwise triangle inequality and Schwarz
+bound the integrated squared error in substituting the translated f
+by M (sup |k|)^2 r^2 ||f||^2. On the preceding successful search
+this is o(a); on failure one may use zero and price the missing
+norm by (5) if f is also energy-bounded. The estimate concerns
+translation of f itself. The record supplies twelve actual links
+at the new position, not the value of a general energy-projected
+wavefunction there. That measurement issue survives the improvement
+in spatial resolution. See also LowMomentumAnchorsAndObservableCubeCountNoise.txt.

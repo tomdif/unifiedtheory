@@ -1,0 +1,129 @@
+Flat Cartan wall response in a Wilson time slab
+20 November 2026 UTC
+
+1. A signed correction that can be computed in the true wall experiment
+
+Work on the periodic spatial N^3 lattice with n time steps, N>=4, n>=2.
+Use common open temporal gauge and the original raw Wilson kernel K_b^n
+with its two spatial walls fixed. In a spatial direction choose
+
+    H_1=exp(i phi/(2N)),   H_2=H_3=1,   Omega=H_1^N.
+
+Each wall consists everywhere of these same three links. All its
+magnetic faces are flat. Define the dimensionless endpoint free energy
+
+    Gamma_(b,n,N)(phi) = -log[K_b^n(H,H)/K_b^n(1,1)].
+
+The Perron normalization per tick cancels. This tests the response to
+a uniform commuting connection. It probes the signed sum of the score
+variance and the action Hessian in the same interacting integral.
+
+2. The sign and the spatial winding sector at finite b
+
+On the spatial universal cover use g(x)=H_1^(x_1) simultaneously at
+all time layers. Both walls transform to identity. Interior links are
+quasiperiodic in x_1 under conjugation by Omega on going once around.
+All action factors and the product Haar Jacobian are unchanged. This is
+an exact change of integration variables with a twisted gluing at the
+spatial seam. On an open spatial interval with free lateral boundary the
+same change removes H altogether, so the response there is identically
+zero at every b and n.
+
+Slice the new integral in direction 1. A transverse cut contains the
+direction-2,3 links at hidden temporal layers r=1,...,n-1 on its two-torus.
+Let T denote its one-step transfer with the temporal end walls fixed to
+identity. It is a positive semidefinite operator. To see this explicitly,
+the normal links L_(r,v) across the step, with transverse site v, have
+integration weight
+
+    W(L)=prod_(r,v) exp[b Re(L_(r,v) L_(r+1,v)^(-1))],
+    L_(0,v)=L_(n,v)=1.
+
+Apart from transverse positive half-weights, the step is Q_W C, with C
+the product of central Wilson convolutions on transverse links and
+Q_W=int W(L) U(L) dL. U is their unitary vertex-gauge representation.
+The choice between U and its inverse gives the same integral by symmetry.
+C commutes with U. The function W is positive definite on the full
+product group: Re(gh^-1) in the fundamental representation is a matrix
+coefficient of the tensor representation at (g,h) in its normalized
+maximally entangled vector. Exponentiation and products preserve
+positive definiteness, and fixing some group arguments to identity is
+restriction to a subgroup. Hence all Fourier blocks of Q_W are
+positive semidefinite. Both C and the transfer obtained by multiplying
+Q_W C by its two equal positive half-weights are positive semidefinite.
+
+Let R_Omega conjugate all transverse links by Omega. It commutes with
+T. Spatial twisted gluing now gives the exact finite-b identity
+
+    exp(-Gamma_(b,n,N)(phi)) = Tr(T^N R_Omega) / Tr(T^N).              (1)
+
+The original integral is strictly positive. By trace positivity and
+unitarity the ratio is <=1 at every phi. It is the characteristic
+function of the integer color-rotation generator J under the probability
+weights Tr(T^N 1_(J=j))/Tr(T^N). The center acts trivially and a global
+conjugation sends J to -J. The raw finite-volume integral is twice
+differentiable in phi. Fatou applied to (1-cos(j phi))/phi^2 first
+gives a finite second moment; dominated convergence then gives
+
+    Gamma_(b,n,N)''(0) = Tr(T^N J^2) / Tr(T^N) >= 0.                 (2)
+
+This transfer concerns color conjugation in the slab with its two raw
+walls fixed. Its charge is distinct from the physical singlet shear.
+
+3. Evaluation of the full quadratic fluctuation determinant
+
+At fixed n,N and b tending to infinity the unique zero-action interior
+configuration has every link constant in time and equal to its wall H.
+Indeed all temporal plaquette deficits are nonnegative and equality
+forces every time neighbor to agree. In variables U_i(x,r)=exp(A_i(x,r))H_i
+with A zero on the walls, the kinetic Hessian is the temporal Dirichlet
+Laplacian and the magnetic Hessian is the covariant lattice curl squared
+about H. The temporal Hessian alone is positive definite. Ordinary
+finite-dimensional Laplace asymptotics apply. Link Haar volume in these
+coordinates has the same value at zero for every H, and endpoint magnetic
+half-weights equal one. At fixed n,N the same expansion can be differentiated
+twice locally in phi: the critical point is identically zero in these
+charts, the Hessian is uniformly positive, and away from a common
+neighborhood the action has a uniform positive minimum. Rescaling by
+sqrt(b) and Gaussian domination also control the first two derivatives.
+
+The spatial covariant forward shifts rotate the two charged colors
+by phases exp(+/-i phi/N) in direction 1. On spatial momentum p and
+either charged color the link curl squared has eigenvalues (W,W,0),
+where W=D(p_1+/-phi/N)+D(p_2)+D(p_3), D(p)=2-2cos(p). This remains
+valid when W=0. It follows by writing the curl as exterior product
+with the three Fourier differences. The neutral color and the one
+longitudinal branch per charged color cancel from the determinant ratio.
+The temporal eigenvalues are mu_m=2-2cos(pi m/n), 1<=m<n. For each m
+and transverse pair p_2,p_3 put
+
+    cosh omega = 1+(mu_m+D(p_2)+D(p_3))/2.
+
+All momenta p_i are 2 pi k_i/N. Multiplying the N factors over p_1
+uses 2(cosh omega-cos q)=exp(omega)|1-exp(-omega+iq)|^2 and the
+Nth roots of unity. Accounting for the two transverse branches per
+charged color and the one-half power of a real Gaussian determinant
+gives the full leading signed response
+
+    Gamma_G(phi)=lim_(b->infinity) Gamma_(b,n,N)(phi)
+       = 2 sum_(m,p_2,p_3) log[(cosh(N omega)-cos phi)/
+                                    (cosh(N omega)-1)].                (3)
+
+In particular
+
+    Gamma_G''(0) = 2 sum_(m,p_2,p_3) 1/(cosh(N omega)-1)
+                <= C n N^2 exp(-c N/n),             N/n >= 1.        (4)
+
+The last inequality uses min omega=2 asinh(sin(pi/(2n)))>=c/n.
+Each summand in (3) is nonnegative. Its dependence on phi comes
+entirely from charged windings: expanding its logarithm gives
+2 sum_(k>=1) exp(-kN omega)(1-cos(k phi))/k before the outer factor 2.
+
+Taking a nonnegative local commutator-square term alone would miss
+its cancellation against the other fluctuations. Formula (4) is
+exponentially small when the spatial period is large relative to the
+hidden slab width. The determinant concerns the iterated, fixed-box
+weak-coupling limit. The exact finite-b relation (1) does not give a
+uniform replacement of the matched physical-volume transfer by (3).
+Nor does the response of these uniform walls bound the heat remaining
+in a normalized late vacuum shear preparation.

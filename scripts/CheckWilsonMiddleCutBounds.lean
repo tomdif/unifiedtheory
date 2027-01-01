@@ -1,0 +1,19 @@
+import UnifiedTheory.Audit.WilsonMiddleCutBounds
+
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.conditional_state
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.additive_minimum
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.additive_cap
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.additive_norm
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.polynomial_remainder
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.positive_hole
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.longer_pair
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.excess_at_half
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.predictive_loss
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.double_commutator
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.diagonal_fraction
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.classify_failure
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.two_or_more
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.single_lower
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.bit_denominators
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.odd_mode
+#print axioms UnifiedTheory.Audit.WilsonMiddleCutBounds.endpoint_error

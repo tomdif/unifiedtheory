@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonJointShiftMoments
+
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.residual_at_cap
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.one_eigenvalue
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.sum_to_sector
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.convex_power_remainder
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.reflection_loss
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.perron_scaled
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.first_moment_reading
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.signed_interpolation
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.two_clock_bound
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.two_signs
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.three_axis_average
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.output_budget
+#print axioms UnifiedTheory.Audit.WilsonJointShiftMoments.rate_comparisons

@@ -1,0 +1,292 @@
+PHYSICAL-WINDOW SCREENING FOR ORIGINAL WILSON CONDITIONAL FIBERS
+2026-11-17. Analytical results; not Lean certificates.
+
+STATUS
+The physical continuum mass gap remains UNPROVED. This note proves a
+normalized source-window comparison for original Wilson worldlines. It
+replaces an extensive conditional holonomy error by a rapidly vanishing
+buffer error and localizes the finite-amplitude conditional entropy
+budget. Its operator norm is the ACTUAL EUCLIDEAN L2 norm, not the OS
+quotient norm. No physical recovery theorem is inferred from it.
+
+The construction is granted at revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98. Its frozen artifacts are not
+modified or replayed here. The finite-amplitude input is the analytical
+theorem in FiniteAmplitudeCovariantConditionalRecovery.txt.
+
+1. KEEP THE ORIGINAL EXTERIOR MARGINAL
+
+Fix one original finite Wilson lattice and coupling beta>0. Retain
+spatial-link worldlines such that no spatial plaquette contains two
+retained links, and condition on EVERY other original link, denoted xi.
+The retained worldlines are conditionally independent. The exterior
+distribution throughout this note is their ORIGINAL marginal mu_ext.
+It is never replaced by product Haar or by an auxiliary exterior law.
+
+On each retained worldline, the original conditional transfer kernels
+have the form
+
+ K_t(q,r)=l_t(q) exp(beta q dot R_t r) r_t(r),
+
+with positive endpoint weights and R_t in SO(4). These weights include
+the complete spatial fields; putting all the field at one endpoint or
+splitting it between endpoints gives the same cyclic path law. All
+finite conditional partition functions are retained.
+
+Let I be a proper time interval containing every retained-coordinate
+dependence of the source under consideration. The source may depend
+arbitrarily on xi, including variables far outside I. It may NOT depend
+on retained worldline coordinates outside the protected intervals.
+For several retained fibers use intervals I_i. A complete joint source
+can couple all their retained coordinates and the entire exterior.
+
+2. TWO-SIDED POSITIVE-MESSAGE SCREENING
+
+For a positive function define the Hilbert distance
+
+ d_H(f,g)=sup log(f/g)-inf log(f/g).
+
+Endpoint weights cancel from a kernel rectangle. Since
+|q-q'|<=2 and |r-r'|<=2, every original one-step kernel satisfies
+
+ Delta(K_t)<=4 beta,
+ d_H(K_t f,K_t g)<=rho d_H(f,g),  rho=tanh(beta).
+
+The image diameter bound also gives d_H(K_t f,K_t g)<=4 beta for
+arbitrary positive inputs. Therefore a product A of ell>=1 unchanged
+kernels has image diameter at most 4 beta rho^(ell-1). The same facts
+hold for transposed kernels. No stationary Perron vector, bounded
+exterior field, or common temporal transport is required.
+
+Suppose two cyclic laws agree on I and on unchanged left and right
+buffers of lengths ell_L,ell_R>=1. They can differ arbitrarily on the
+remaining exterior arc. After integrating that arc, the two boundary
+kernels seen by I have the form
+
+                 H=A B C,       H'=A B' C,
+
+where A,C are the common buffers and B,B' are arbitrary positive
+exterior kernels. For each fixed right endpoint y, the two functions
+H(.,y),H'(.,y) are outputs of A on positive inputs. Their log ratio
+therefore has oscillation at most 4 beta rho^(ell_L-1). Applying the
+transpose argument at fixed left endpoint bounds its oscillation in y
+by 4 beta rho^(ell_R-1). A two-coordinate telescope gives
+
+ osc_(x,y) log[H(x,y)/H'(x,y)]<=delta,
+ delta=4 beta[rho^(ell_L-1)+rho^(ell_R-1)].              (1)
+
+The internal path density on I is identical in the two laws. Its
+normalization subtracts a scalar between the minimum and maximum
+unnormalized log ratio. Thus their NORMALIZED window marginals obey
+
+              exp(-delta)<=dQ_I/dQ'_I<=exp(delta).       (2)
+
+This explicitly retains both partition normalizers. If the only
+change is one temporal twist bond, the ratio of its two original
+kernels lies in [exp(-2 beta),exp(2 beta)]. Propagating that initial
+ratio gives the slightly sharper replacement
+
+ delta=4 beta[rho^ell_L+rho^ell_R].                     (3)
+
+Equation (1), which allows arbitrary positive exterior replacements,
+is sufficient below.
+
+3. COMPLETE JOINT SOURCES AND THE ACTUAL L2 NORM
+
+Apply (2) conditionally on xi, uniformly in that exterior. For several
+conditionally independent retained fibers, use
+delta_tot=sum_i delta_i. Keep mu_ext unchanged and replace only the
+normalized conditional fibers. The resulting joint marginals on
+(xi, retained coordinates in I_i) still have density ratio between
+exp(-delta_tot) and exp(delta_tot).
+
+Consequently, for ANY complete source F measurable in those variables,
+
+ E_aux |F|^2<=exp(delta_tot) E_original |F|^2.            (4)
+
+No supremum bound on F or on its exterior-dependent factors is used.
+Let QF=E_original[F|xi] and Q'F=E_aux[F|xi]. Writing their conditional
+density ratio as r, Cauchy--Schwarz gives pointwise
+
+ |Q'F-QF|^2
+   =|E_original[(r-1)F|xi]|^2
+   <=[exp(delta_tot)-1]^2 E_original[|F|^2|xi].
+
+After integrating the SAME original exterior marginal,
+
+ ||Q'F-QF||_L2(mu_ext)
+       <=[exp(delta_tot)-1] ||F||_L2(mu_original).       (5)
+
+This uses the full joint source norm, not a product or sum of separate
+source norms. It is a relative operator estimate on the indicated
+local-source subspace of original Euclidean L2.
+
+For any other window reference P_I, (2) also gives
+
+ D(P_I||Q_I)<=D(P_I||Q'_I)+delta.                       (6)
+
+These conclusions do not require the auxiliary fibers to arise from
+another accepted RG history. They are normalized positive comparison
+laws, with their own complete conditional partition functions.
+
+4. LOCALIZE THE FINITE-AMPLITUDE ENTROPY BUDGET
+
+Let J be a padded interval containing I with ell unchanged bonds on
+each side. Align each actual field h_t n_t to the quaternion identity.
+Use stabilizer rotations successively on J so that every internal
+transport becomes a minimal-plane rotation. This is an OPEN interval
+construction; there is no cyclic closing condition on these frames
+inside J. Extend the frames periodically outside J in any measurable
+way, retaining the actual law during this change of variables.
+
+Define Q_loc to agree with the aligned actual fields and transports
+inside J. Outside J put the field equal to 4 beta times the identity
+and all remaining transports equal to I, including the artificial
+interface bonds. All these outside changes are screened by (1).
+
+For Q_loc every nontrivial transport is a minimal-plane rotation.
+Its imaginary-block price is exactly its covariant axis price.
+The proved finite-amplitude theorem therefore gives, for beta large
+enough and even period N,
+
+ D(P||Q_loc)<=B_J,
+ B_J=sum_(t in J)(4 beta-h_t)
+       +(7 beta/8) sum_(b internal to J)(1-n_t dot R_t n_(t+1))
+       +sum_(t in J)(2 beta-h_t)_+.                    (7)
+
+Here P is the pinned N-cycle law. The exact original axes and
+transports appear in (7); their covariant defect is unchanged by
+the frame transformations. Outside J the comparison law has no
+field deficit or transport cost. Its exterior is artificial, but
+its normalization is exact. No claim is made that it is an accepted
+represented RG history.
+
+Combining data processing, (6), and (7) yields
+
+             D(P_I||Q_actual,I)<=B_J+8 beta rho^(ell-1). (8)
+
+Thus both the retained holonomy error and the energy ledger can be
+localized to a source buffer. Equation (5) compares the corresponding
+conditional projections using only the ACTUAL Euclidean source norm.
+The cost B_J remains a conditional Euclidean configuration-energy
+budget. It has not been identified with physical Hamiltonian energy.
+
+5. THE ACCEPTED RUNNING SCALE PAYS THE BUFFER ERROR
+
+The source locations below are in the pinned checkout
+P=/Users/thomasdifiore/unifiedtheory/tmp/ym-20261028-upstream/
+  submissions/openai-20261028/submission/.
+
+ * P/YM/Lattice/Scale.lean:39-41 defines the denominator product;
+   lines99 and115 define a_N=denominator_N^(-1) and scale_N=log(1/a_N).
+ * P/YM/RG/History.lean:79 defines
+   hatBeta_m=bar+slopeConstant*scale_m.
+   Lines229-240 define Running and Selected.running: for every
+   epsilon>0, eventually in m, uniformly in N,p with m<=N,
+   |beta_(N,p,m)-hatBeta_m|<=epsilon*scale_m.
+ * P/YM/Source/Construction.lean:38 identifies the original bare
+   endpoint coupling as beta_(N,p,N); lines44-45 retain Selected.
+ * P/YM/Gauge/Colors.lean:180-184 defines
+   C_A=-(sum trace(ad(e_i)^2))/dim and c_G=11 C_A/(24 pi^2).
+   The concrete matrices and commutators in
+   P/YM/Examples/SU2.lean:16-18,49-51 give C_A=8 in the normalized
+   trace convention used for the Wilson price 1-Re q.
+
+Thus the GRANTED accepted history has
+
+ beta_(N,p)=[c_G+o(1)]log(1/a_N), uniformly in p,
+                 c_G=11/(3 pi^2)<1/2.                 (9)
+
+This uses Selected.running, not merely its weaker factor-two band.
+No exact finite-cutoff equality a=exp(-beta/c_G) is assumed.
+
+Since log(tanh beta)<=-2 exp(-2 beta), M protected fibers with a
+common buffer ell obey
+
+ delta_tot<=8 M beta exp[-2(ell-1)exp(-2 beta)].          (10)
+
+For a fixed positive physical buffer, ell is of order 1/a. Equation
+(9) gives
+
+ ell exp(-2 beta)=a^(-kappa+o(1)),
+                  kappa=1-22/(3 pi^2)>0.
+
+For any polynomial M(a), (10) tends to zero faster than every power
+of a. Hence the relative operator error in (5) does too. If M includes
+the whole spatial volume, first hold that physical volume fixed in
+the mesh limit, then take the accepted period limit. A growing-volume
+factor must not be discarded by interchanging those limits.
+
+6. ACTUAL PRIMARY-SOURCE SUPPORT AND THE OS LIMITATION
+
+The original primary cylinders have a direct locality receipt:
+
+ P/YM/Source/Construction.lean:109-112 proves
+ LocalOn ((C.localSection d).footprint o) (C.O N p v o).
+
+P/YM/Source/Insertion.lean:77-87 defines the cylinder as a scalar
+multiple of a placed finite-stencil source. Its normalization scalars
+do not enlarge its support. Finite products of these ORIGINAL primary
+cylinders, and smearings over a fixed compact source window, therefore
+satisfy the retained-variable support condition whenever their full
+footprints lie inside the protected intervals.
+
+Arbitrary dependence on the conditioned exterior xi is allowed in
+(4)-(5). Dependence on retained coordinates outside the intervals is
+not allowed. In particular, a complete posterior or forced-gas-ratio
+source obtained after conditioning on RG markers must have its full
+read dependence checked; the bare-cylinder locality theorem does not
+automatically prove its locality. No forced marker is discarded here.
+
+Finally, ordinary Euclidean L2 control is not OS-quotient control.
+Changing a conditional law can change the actual vacuum boundary
+amplitude and need not preserve the null space of the ORIGINAL OS
+seminorm. Equations (4)-(5) do not assert that Q_loc descends to a
+bounded operator on the physical OS Hilbert space. A physical recovery
+claim still requires an amplitude-level comparison with the actual
+Perron weights, or a proof of OS-null-space preservation. Neither is
+supplied by the positive-density comparison alone.
+
+The screening theorem removes a specific conditional holonomy and
+source-norm loss. It does not prove contraction of the evolving actual
+exterior marginal, identify a conditional sweep with physical heat,
+or establish the continuum mass gap.
+
+7. OPEN SEGMENTS AND ACTUAL PERRON BOUNDARY AMPLITUDES
+
+The message proof also applies to a finite retained-worldline segment
+whose actual endpoints are conditioned. Dirac endpoint messages become
+strictly positive functions after the first original positive kernel;
+its image diameter is already bounded by 4 beta. The subsequent
+unchanged buffer kernels supply the same powers of rho as in (1).
+Positive endpoint weights, including the TRUE physical Perron factors,
+are equally admissible. No lower bound on their minimum is used.
+
+For an OS application, place the entire updated segment and its
+incident exterior collar inside the positive time half, with its
+endpoints conditioned. Then both the actual and localized updates
+remain positive-half measurable. If A is the ORIGINAL map taking a
+positive-half source to its conditional boundary amplitude, the tower
+property gives A Q_actual F=A F. In contrast, no identity A Q_loc=A
+is asserted at a finite cutoff.
+
+With the actual boundary measure and actual exterior bridge marginal
+retained, the screened amplitude difference satisfies
+
+ ||A Q_loc F-A F||_L2(actual boundary measure)
+       <=[exp(delta)-1] ||F||_L2(actual Euclidean measure),
+
+and is at most [exp(delta)-1]||F||_infinity when F is bounded.
+The latter is an ABSOLUTE OS-seminorm error for this positive-half
+construction. It vanishes for any fixed core family whose ordinary
+supremum has a proved polynomial cutoff bound, because (10) is
+superpolynomially small. This does not supply a uniform relative
+OS-norm estimate for arbitrary cutoff-dependent sources.
+
+Actual Perron weights do not remove that distinction. Given both
+physical boundaries, their endpoint factors cancel in the normalized
+interior bridge. Reweighting interior contributions can still change
+an amplitude that was exactly zero by cancellation. If one instead
+inserts an actual boundary representative A*psi before an interior
+update R, then R fixes it and A R A*=I. This preserves the quotient
+but produces the identity, not a physical decay mechanism.

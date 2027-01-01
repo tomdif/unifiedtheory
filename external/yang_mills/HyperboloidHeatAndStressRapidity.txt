@@ -1,0 +1,183 @@
+Invariant heat averages and sharp rapidity estimates for the physical stress trace
+
+18 November 2026. Work in the selected constructed phase. Put c=hbar=1 and
+fix physical reference units in logarithms. The results for the stress trace
+use the conserved, nontrivial physical stress tensor and the positive scalar
+mass measure of its centered trace. They do not establish a full mass gap.
+
+1. A positive ordinary-heat representation of the inverse invariant mass
+
+Write p=(E,p_vec), k=|p_vec|, M=sqrt(E^2-k^2) and remove the vacuum.
+Use the forward joint spectrum and the positive Lorentz-direction average
+G_y(tau) at proper heat time tau>0 from AngularBoostHeatAndLogarithmicMassTest.txt.
+Its multiplier is g_y=exp(-tau E cosh y) sinhc(tau k sinh y). Let
+
+              Q_tau = int_0^infty sinh^2(y) G_y(tau) dy.             (1)
+
+The integral is an increasing positive form. At finite cutoff it is a
+bounded positive operator. On timelike momenta its multiplier is
+
+             q_tau(M)=K_1(tau M)/(tau M),                           (2)
+
+and it is infinite on the punctured null cone. Indeed sinh^2(y)dy times
+normalized solid angle is the invariant measure on the future unit
+hyperboloid, up to its constant normalization. Evaluate at rest and
+integrate by parts to get
+
+ int_0^infty sinh^2(y) exp(-x cosh y) dy = K_1(x)/x, x=tau M.
+
+Here K_j(x)=int_0^infty exp(-x cosh y) cosh(j y) dy. For null p,
+exp(y)g_y tends to 1/(tau E)>0, which proves divergence of (1) there.
+The ordinary Gram expansion and finite-cutoff quadrature of the angular
+heat note apply to the weight sinh^2 on each fixed finite interval;
+choose the approximation error with that interval's finite weight in
+mind. The mesh and chosen-period limits at fixed finite data precede the
+infinite-rapidity limit. Standard Bessel integral formulas are recorded
+at https://dlmf.nist.gov/10.32#E9 .
+
+On a centered vector psi in Dom(M^(-2)) supported on timelike momenta,
+
+       tau^2 Q_tau psi --> M^(-2) psi in norm as tau decreases to 0. (3)
+
+In fact tau^2 Q_tau psi=(tau M)K_1(tau M) M^(-2) psi. The factor xK_1(x)
+is at most one and tends to one at zero: substitute v=x sinh y in its
+integral to obtain int_0^infty exp(-sqrt(x^2+v^2)) dv. This also proves
+monotonicity and exponential decay at infinity up to polynomial factors.
+Thus dominated convergence proves (3). If the centered spectrum contains
+null states, (1) is not a densely defined form on the whole centered
+space. On a timelike subspace with threshold m>0 its norm is q_tau(m).
+On the full centered space a common finite normalized bound on (1) is
+equivalent to a positive gap, by (2), its divergence at zero and the
+invariance of the joint spectrum under boosts.
+
+For the *actual* source psi=Theta(f)Omega, with the vacuum removed and f
+a smooth compactly supported spacetime smearing, the construction gives
+no null component and int_(0,1] rho(ds)/s^2<infinity, s=M^2. Its scalar
+mass-shell representation has measure |f-hat(p)|^2 d^3p_vec/(2E) rho(ds),
+up to a fixed absorbed normalization. In particular M^(-2)psi exists in
+Hilbert norm. See PhysicalStressTraceInverseSixthMoment.txt, section 2,
+and PhysicalTraceDispersionAndThreshold.txt, equation (4a). Formula (3)
+therefore realizes the latter vector by positive heat measurements. It
+also gives o(tau^(-4)) as tau grows for the expectation <psi,Q_tau psi>:
+multiply (2) by tau^4, use that x^3 K_1(x) is bounded and tends to zero
+at infinity, and dominate by a constant times M^(-4). This expectation
+is invariant under every Lorentz transformation of the source vector.
+
+2. Sharp rapidity truncation on the actual stress orbit
+
+Let B_tau=int_0^infty G_y(tau)dy denote the ordinary angular integral
+of the main note. At fixed tau>0 and for any nonzero stress vector above,
+
+ sup_Lambda int_Y^infty <U(Lambda)psi,G_y(tau) U(Lambda)psi>dy
+                            is of order exp(-2Y) as Y tends to infinity. (4)
+
+The upper bound follows from <psi,Q_tau psi>/sinh^2 Y, independently
+of the boost. For the lower bound take a bounded timelike momentum set
+with strictly positive psi-measure and M>=m_0>0 there; one exists by
+countable exhaustion. On this compact bin E+p_3 is bounded above and
+bounded below away from zero. Boost by rapidity Y along the third axis.
+Uniformly on the bin the boosted E' and k' are of order exp(Y) for big Y,
+while E'-k'=M^2/(E'+k')=O(exp(-Y)). For y in [Y,Y+1], the exact formula
+
+ g_y(E',k') = exp[-tau(E'cosh y-k'sinh y)]
+                 (1-exp(-2 tau k' sinh y))/(2 tau k' sinh y)
+
+is >=c exp(-2Y): the exponent is bounded, the numerator tends to one and
+the positive denominator is O(exp(2Y)). Integrate on this unit interval
+and over the chosen bin. The same calculation gives lower bound
+c exp((d-2)Y) for the boost supremum of int exp(d y)<G_y> dy whenever
+d>2. Thus such faster weights cannot give a finite common Hilbert norm
+even in a theory of a single positive mass.
+
+For the invariant weight in (1) finite rapidity gives only strong
+sourcewise approximation on its operator domain. At every fixed Y,
+the bounded integral up to Y tends to zero in expectation along the
+above sequence of boosts of psi: all timelike E' tend to infinity and
+g_y<=exp[-tau exp(-Y)E'] on [0,Y]. Apply bounded convergence. The full
+Q_tau expectation is positive and fixed. In fact on any nonzero fixed
+compact positive mass band its tail after Y has the FULL norm q_tau(m_b),
+with m_b the bottom of the mass support in the band. For the lower bound
+take normalized vectors with masses arbitrarily close to m_b then boost
+them as above; the upper bound is Q_tau itself. Finite boosted-direction
+data thus cannot approximate (1) in operator norm on that band.
+
+3. A stronger estimate for each fixed interacting stress smearing
+
+Despite the boost obstruction, for a fixed compact smearing one has
+
+ int_0^infty exp(3y) <psi,G_y(tau)psi>dy < infinity,
+       exp(3y) <psi,G_y(tau)psi> -> 0 as y tends to infinity.       (5)
+
+For y>=1 the positive kernel obeys, with numerical c,C>0,
+
+ g_y(E,k) <= C exp(-y)/(tau E) exp[-c tau exp(y) M^2/E].           (6)
+
+For k>=E/2 use the exact formula above with E-k=M^2/(E+k). For k<E/2
+drop the sinhc prefactor by bounding the spherical average by its
+largest exponent. This gives exp(-c' tau exp(y) E), which absorbs
+the factor tau exp(y) E after decreasing c' and using M^2/E<=E.
+Integrating (6) against exp(3y)dy uses int u exp(-u)du and costs at
+most C tau^(-3) E/M^4 at each timelike p. The latter is integrable
+for psi: near M=0 the shell integral of E|f-hat|^2 is uniformly
+bounded by rapid decrease, and int rho(ds)/s^2 is finite. At large M
+use rapid decrease on energy shells and temperedness. Similarly for
+the pointwise limit in (5), exp(3y)g_y is bounded by the same integrable
+function times a bounded multiple of v^2 exp(-v), v=c tau exp(y) M^2/E,
+which tends to zero at each timelike p. The part 0<=y<=1 is bounded.
+
+The exponent 3 is an endpoint for (5) under these spectral inputs.
+For a test with |f-hat| bounded below in a small spatial annulus away
+from zero on near-null shells, keep y in [log(1/s),log(1/s)+1] there
+for 0<s<<1. Then g_y is at least c exp(-y) by the exact formula and
+the uniform bounds on k,E. Integration with exp((3+delta)y), delta>0,
+costs at least c s^(-2-delta). Finite int rho(ds)/s^2 need not pay
+this higher inverse mass moment. This is a limitation of the available
+spectral estimates, not a claim about the actual unknown IR density.
+
+4. Physical proper-time decay uniformly over all boosts of the source
+
+In the ordinary rapidity integral, pairing opposite angular directions
+and translating the signed rapidity variable on the whole real line
+yields
+
+ b_tau(E,k)=int_0^1 K_0(tau sqrt(M^2+k^2(1-t^2))) dt.              (7)
+
+Since 1-t^2>=1-t, a substitution and (v K_1(v))'=-v K_0(v) give, for
+k>0 and x=tau M,
+
+                     b_tau(E,k)<=2 x K_1(x)/(tau^2 k^2).           (8)
+
+The k=0 point has zero scalar mass-shell measure. Uniformly in Lambda,
+the shell integral of k^(-2)|f-hat(Lambda^(-1)p)|^2 is bounded by
+C_f[1+log^+(1/M)] for M<=1. On k<=1 bound f-hat by its supremum and
+integrate dk/sqrt(k^2+M^2). On k>=1 bound k^(-2) by one and use the
+Lorentz invariance of the unweighted full shell norm of f-hat. For
+M>=1 the small-k estimate is O(1/M), and the second term is rapidly
+decreasing. Thus for tau->infinity one gets on the actual interacting
+stress source
+
+ sup_Lambda <U(Lambda)psi,B_tau U(Lambda)psi> = o(tau^(-6) log tau). (9)
+
+Indeed, multiply (8) by tau^6/log tau. Against the finite low-mass
+measure s^(-2)rho(ds), the majorant is a constant times
+x^5 K_1(x)[1+log^+(1/M)]/log tau. It is uniformly bounded for tau>=e:
+use log^+(1/M)<=log tau+log^+(1/x) and x K_1(x)<=1, with exponential
+decay at large x. For each M>0 it tends to zero. On M>=1 the exponential
+decay absorbs the fixed polynomial growth of the tempered mass measure.
+These bounds hold before taking the supremum over boosts.
+
+With only the input int rho(ds)/s^2<infinity the log cannot generally
+be dropped to give O(tau^(-6)). For a positive-measure countertest put
+M_n=exp(-n^3), s_n=M_n^2, and add mass s_n^2/n^2 to rho at s_n. This
+preserves the required inverse mass moment. Take f-hat nonzero near
+zero, no boost, and tau_n=1/M_n. For C M_n<=k<=c at that single shell,
+formula (7), now using 1-t^2<=2(1-t), gives b_tau>=c'/(tau_n^2 k^2):
+the substituted integral of v K_0(v) from 1 to sqrt(1+2 tau_n^2 k^2)
+is bounded below by a positive constant. The shell integral therefore
+contains int_(C M_n)^c dk/k. Thus tau_n^6 <B_(tau_n)> is at least a
+constant times log(1/M_n)/n^2, which diverges. These added low-mass
+shells can have arbitrarily small total inverse mass weight and preserve
+the leading UV stress trace law. They are a test of the spectral
+inference only. The interacting stress estimates (3)-(5),(9) concern
+specified sources and their boosts; they do not give a common bound
+relative to physical norm over the full Yang-Mills Hilbert space.

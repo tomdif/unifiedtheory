@@ -1,0 +1,379 @@
+Finite-range vacuum trials on the physical Wilson rectangle
+20 November 2026
+
+1. Attempting a direct trace bound
+
+Let K be the homogeneous SU(2) gauge-projected Wilson transfer on a
+spatial torus of side N=2n. Put rho=K^n/Tr K^n, R=Tr rho^2 and
+m(x)=rho(x,x) in product Haar measure on the wall. The physical mesh
+has an tending to a positive constant, b comparable to log(1/a),
+with the microscopic reflection tilings of the wall comparison notes.
+For a unit Haar-L2 trial vector v, the sufficient test
+
+                    <v,rho v> >= exp(-0.025)                       (1)
+
+implies R>=exp(-0.05). It is natural to use a wave function whose
+squared modulus is a three-dimensional local Gibbs density. There
+is an obstruction uniform in all its interaction strengths.
+
+Fix ANY finite range D in lattice units. Suppose that under the trial
+law |v|^2 dx the conditional distribution of each link given the rest
+depends only on links within distance D. This includes positive
+Gibbs densities with interactions of diameter at most D, with arbitrary
+mesh-dependent spatial couplings and arbitrary phases of v. Then,
+using the cited finite-graph Wilson Ward and pressure estimates,
+
+     sup_v <v,rho v> -> 0  as a -> 0.                              (2)
+
+For general densities with zeros, assume the corresponding conditional
+product property on separated links stated in section 4, as follows
+directly for densities given as products of local nonnegative factors.
+The proof tests the actual thermal marginal, and uses no prior gap,
+heat-trace bound, or assumption that the trial is gauge invariant.
+It applies also to convex mixtures of the corresponding rank-one
+operators when evaluating their individual, mixture-averaged scores.
+The full linear span of trial vectors is not bounded by (2).
+
+2. Strict conditional variance loss in the three-color Maxwell wall
+
+Work in fine lattice units and consider one spatial link e from the
+origin in direction i. In a spatial cube of radius D around it observe
+all other links, using a spanning tree avoiding e to define the
+missing chord. Increase D by a fixed amount if needed so the tree
+can connect its endpoints. In the one-color equal-time Maxwell law
+let v_D be the conditional variance of that chord given the observed
+cycles. The same e-chord, with its return path in the smaller cube,
+can be used in any larger cube.
+
+For k in the spatial Brillouin torus set d_j=exp(i k_j)-1,
+W=sum |d_j|^2, s=sqrt(W(W+4)), and P_T the projection perpendicular
+to d. All integrals below have normalized Brillouin measure.
+A finite real divergence-free spatial current j has one-color
+variance ||j||_M^2=int |jhat|^2/s. This follows by integrating
+the fourth momentum in the lattice Maxwell curl covariance. Hence
+v_D is the minimum of ||j||_M^2 over currents supported in the cube
+with coefficient 1 on e: the allowed differences are precisely cycles
+using the other edges. In the infinite plane the unique minimizer is
+
+   jhat_* = s P_T e_i / I,       I = int s |P_T e_i|^2,    v_*=1/I.
+
+Indeed its inner product in this norm with a transverse j equals
+j_i(0)/I. This also gives exact orthogonal splitting of the squared
+norm into v_* + ||j-j_*||_M^2 for every admissible j. The finite
+minimizer cannot equal j_*: on the line k_i=0 with only one other
+coordinate varying, its i component has a |k|-cusp at zero. A
+finite current has trigonometric polynomial components. Equality
+almost everywhere would imply pointwise equality by continuity of
+s P_T at zero. In particular v_D>v_* for every finite cube. Convergence
+to v_* was established in BoundaryLinkRevelationOnOnePhysicalWilsonBox.txt,
+section 10. The following estimates give a rate and a witness in a
+larger finite cube. With absolute positive constants for large D,
+
+       c D^(-4) <= v_D-v_* <= C D^(-4).
+       v_D-v_(A D) >= (c/2)D^(-4)                                (3)
+
+for a sufficiently large fixed integer A. No continuum limit in
+the gauge coupling is taken in this calculation.
+
+3. Derivation of the two rates
+
+For the upper bound express j_*=d_sp^* F, where Fhat equals
+(s/(WI)) times the exterior product of d and e_i, with the
+conjugation convention of the spatial cochain differential. Indeed
+d_sp^* d_sp e_i = W P_T e_i in Fourier space. The symbol Fhat is of
+order zero at the origin: its derivatives of order l are bounded
+by C_l |k|^(-l). The Fourier coefficients satisfy
+|F(x)|<=C(1+|x|)^(-3) and |grad_discrete F(x)|<=C(1+|x|)^(-4).
+For completeness a smooth dyadic partition on 0<|k|<1 gives on
+shell radius r the bound C_M r^(3+p)(1+r|x|)^(-M) at symbol order
+p=0 or 1, by rescaling and integration by parts. The part away from
+the origin is smooth and rapidly decreasing in x. Sum with M>4.
+Multiply F by a smooth spatial cutoff equal to one on |x|<=D/3 and
+zero by 2D/3. The omitted part G has square norm O(D^(-3)) and
+square discrete gradient norm O(D^(-5)), by these coefficient and
+cutoff-derivative bounds. Its contribution to the Maxwell norm costs
+
+   ||d_sp^*G||_M^2 <= C int sqrt(W)|Ghat|^2
+                     <= C ||G||_2 ||grad_discrete G||_2 <= C D^(-4).
+
+The retained current is transverse, lies in the cube and has exactly
+the original coefficient at e. The norm splitting proves the upper.
+
+For the lower bound, there is a real smooth test one-form psi with
+compact support outside the unit cube for which the pairing with the
+inverse Fourier transform of |k| P_T^cont(k) e_i is nonzero. Here
+P_T^cont=I-kk^T/|k|^2. One justification is that a distribution
+supported only at zero has a polynomial Fourier transform, whereas
+the displayed homogeneous symbol is not polynomial. Homogeneity
+allows dilating any nonzero test away from the whole unit cube.
+Define a_D(x)=psi(x/D). Poisson summation and k=xi/D give
+
+  D <a_D,j_*> -> (2/I) int conj(psihat(xi)) |xi| P_T^cont(xi) e_i
+                                               dxi/(2pi)^3 != 0,
+  int s(k) |ahat_D(k)|^2 dk/(2pi)^3 <= C D^2.
+
+In these two formulas the second integral displays its normalization
+explicitly. Indeed ahat_D=D^3 sum_l psihat(D(k+2pi l)); the aliases
+are rapidly decreasing and s(k)<=C|k|. The scaled main integral uses
+D s(xi/D)->2|xi| and P_T(xi/D)->P_T^cont(xi) away from zero.
+For every j supported in the D-cube, <a_D,j>=0. Weighted Fourier
+Cauchy-Schwarz now gives ||j-j_*||_M^2 >= c D^(-2)/D^2. Combining
+both rates at D and A D proves (3).
+
+4. Turning the Maxwell calculation into a uniform trial bound
+
+Take a fixed D large enough to contain the one-link interaction
+neighborhood. Take L>D with v_L<v_D, e.g. L=A D for large D.
+Use many translates of this fixed spatial L-box on the true n-period
+wall, separated by the Ward collars of radius C_L(1+b^(1/16)).
+In each translate write C for all D-box edges except its central
+edge. Write Y for the additional L-box edges and X for the central
+chord. Change to tree coordinates with a tree of C extended to the
+L-box without the central edge. The coordinate of X uses only its
+edge and C. All remaining coordinates use no central edge, and C
+can be reconstructed from its own tree and chord coordinates.
+Transform the chords to scaled imaginary coordinates together with
+their real-part signs; the null equator can be assigned arbitrarily.
+The tree frames are retained.
+
+For each fixed number k of such boxes, the joint true law of these
+records approaches, in TV, k independent copies of their Maxwell
+chord Gaussian with independent Haar tree frames and positive signs.
+This is the finite-graph and separated-array comparison of
+TotalVariationMixingOfNeutralWilsonPatches.txt, sections 2 and 4,
+on both physical geometries as in
+SparseWilsonWallCyclesAndPhysicalSewingPurity.txt, section 2.
+Tree frames can be left in the experiment: the independent site
+gauges fixing each tree root act transitively on its tree values
+without changing based chords or any of the other observed graphs.
+This gives the same independent Haar frames exactly in the true
+law. Denote the Maxwell single-box law by P. Its conditional law
+of X at fixed C is a three-color Gaussian with covariance v_D I_3;
+at fixed C,Y the covariance is v_L I_3. The sign of X is positive
+in this reference. Conditional means in the latter experiment vary,
+given C, as a Gaussian with covariance (v_D-v_L)I_3.
+
+Under ANY of the local trial laws, in these same coordinates,
+
+     Law(X_1,...,X_k | C_1,Y_1,...,C_k,Y_k)
+                         = product_j Q_j(dX_j | C_j).              (4)
+
+Indeed conditional on all fine links except the central edges,
+the factors involving each central edge depend only on its own
+blanket and separate across boxes. This conditional remains the
+same after integrating unused exterior variables. The kernel Q_j
+may depend on location, coupling, and all raw tree coordinates in
+C_j. This argument also proves the assertion for positive densities
+with the indicated full conditional property by successive
+disintegration. It places no restrictions on the trial joint
+marginal of all (C_j,Y_j).
+
+The affinity of P^k to ANY trial record law satisfying (4) is at most
+
+                             (v_L/v_D)^(3k/8).                     (5)
+
+To see it, integrate the X_j first. Cauchy-Schwarz in the remaining
+records bounds the squared affinity by a product of P-expectations
+of Aff(P(X|C,Y), Q_j(X|C))^2, allowing an arbitrary correlated trial
+marginal. At fixed C this expectation is a Rayleigh quotient of the
+mixture of unit square-root Gaussian density vectors indexed by the
+conditional means. Its operator norm is bounded by its Hilbert-Schmidt
+norm. Two independent means differ by N(0,2(v_D-v_L)I_3), and their
+squared affinity is exp[-|mean-mean'|^2/(4v_L)]. The mixture's squared
+HS norm is precisely (v_L/v_D)^(3/2). A trial law putting mass on
+negative charts or on singular sets only reduces the overlap. This
+proves (5).
+
+True-wall affinity to a trial is bounded above by affinity after
+recording the boxes, by data processing. Replacing the true record
+law by P^k changes the affinity by at most sqrt(2 TV) via the
+Hellinger metric, uniformly in the trial. First let a tend to zero
+with D,L,k fixed, then let k increase. Equation (5) forces the
+supremum of Aff(m dx, |v|^2 dx) to zero. Finally
+|rho(x,y)|<=sqrt(m(x)m(y)) by positivity, so
+<v,rho v><=Aff(m dx,|v|^2 dx)^2. This proves (2).
+
+The order of limits matters. Equation (3) gives a polynomial tail
+for the equal-time Maxwell precision; extension of the Wilson
+comparison to arbitrary prescribed growing D is a separate problem.
+A nonlocal trial, a trial with increasing interaction range, or a
+trial with latent fields after marginalization can evade (4).
+Equation (2) excludes this class of certificates even if the true
+thermal state is already near its vacuum. It makes no assertion
+that the unmodified Wilson theory itself has a gapless excitation.
+
+5. An extensive lower bound on the relative entropy of the actual wall
+
+Let q be any such spatial trial density. For each sufficiently large
+fixed D the original homogeneous n-period wall satisfies
+
+       liminf_(a->0) inf_q [D_KL(m || q)/V] >= c D^(-7).           (6)
+
+Unlike the affinity argument, this estimate can use closely packed
+boxes of side O(D) with no Ward collar between the boxes. Take L=A D
+from (3) and choose M>=c V/L^3 disjoint L-boxes, with target links X_i
+at their centers. Let Y be all raw wall data outside these target links.
+Under the trial, conditional on Y, the targets have product law
+product Q_i(dX_i|C_i). The chain rule and convexity give
+
+  D_KL(m||q) >= sum_i E_m D_KL(m(X_i|Y,X_1,...,X_(i-1))||Q_i(.|C_i))
+             >= sum_i I_m(X_i;Y_i|C_i).
+
+Here Y_i consists of the extra edges out to radius L, as in section 4.
+Changing the target link to its chord with the tree in C_i is an
+invertible conditioning-dependent change of variables. Every summand
+is the same by translation. On a FIXED box, joint TV convergence to
+Maxwell gives liminf of conditional mutual information at least its
+Gaussian value (3/2)log(v_D/v_L). Indeed the comparison distribution
+which samples the two groups independently conditional on C converges
+in TV as well, by marginal contraction and disintegration; relative
+entropy is lower semicontinuous in the pair of laws. Equations (3)
+and the packing count prove (6). The lower bound for infinitely many
+boxes uses only one fixed-box convergence and translation invariance.
+It does not assert a joint Gaussian law for a full densely packed wall.
+
+6. A positive local-auxiliary trial matching the complete Gaussian wall
+
+There is a concrete way around the finite-range conditional-independence
+obstruction. On the periodic Gaussian comparison with spatial N^3 and
+period n, omit the spatial zero momentum and work on transverse modes.
+The true one-color precision of a mode with eigenvalue W>0 is
+
+  s_n(W)=W J_n(W),     J_n(W)=[(1/n) sum_(k=0)^(n-1)
+                              W/(W+4 sin^2(pi k/n))]^(-1).         (7)
+
+This is time-frequency integration of the free periodic covariance.
+It also gives s_n=s tanh(n omega/2), with 2 cosh(omega)=2+W.
+Crucially J_n is a positive sum of simple resolvents:
+
+                    J_n(W)=1+sum_d c_d/(W+t_d),
+                           c_d>0, 0<t_d<=4.                       (8)
+
+For a proof put f=1/J_n and combine repeated positive eigenvalues
+lambda=4 sin^2(pi k/n). Between its consecutive poles -lambda the
+rational function f has derivative sum_(lambda>0) lambda/[n(W+lambda)^2]
+with multiplicities, hence is strictly increasing. It goes from
+minus to plus infinity across each inner interval. On the interval
+from its last pole to zero it goes from minus infinity to f(0)=1/n.
+These give as many simple zeros as distinct positive lambdas, the
+full degree of its numerator. Inverting gives positive residues
+1/f'(-t_d), and the constant is one by the limit at infinity.
+
+The number of auxiliary fields needed for high GLOBAL Gaussian
+affinity is O((log N)^2), independent of n>=2. Let w=4 sin^2(pi/N),
+the minimum nonzero spatial W. Split the positive measure in (8)
+into its parts on [0,w], [w,2w], [2w,4w], ... up to 4; use a
+disjoint endpoint assignment. On each nonempty panel use positive
+Gaussian quadrature of order p (or keep all its atoms if fewer).
+For example this quadrature follows by taking the roots of the
+p-th monic orthogonal polynomial of the panel measure. Its roots
+lie in the support interval; polynomial division and orthogonality
+give exactness through degree 2p-1. Each weight is the integral
+of the square of its Lagrange polynomial and is positive. All
+resulting nodes lie strictly above zero.
+
+Expand (W+t)^(-1) about the midpoint of a panel. For every W>=w
+the geometric-series ratio in absolute value is <=1/3, including
+the first panel. The integrated Taylor error through degree 2p-1,
+both in the original positive measure and in its quadrature, is
+at most C 3^(-2p) times the original panel integral. Thus replacing
+the sums in (8) by O(p log N) positive weights w_j and nodes t_j
+gives J_app with uniform relative error <=C 3^(-2p).
+
+Put L=d_sp^*d_sp on link one-forms. For each resolvent in W J_app
+use an auxiliary link one-form B_j and the local positive quadratic
+action (with the full exponent equal to minus one half the action)
+
+    ||d_sp A||^2 + sum_j w_j [ ||A-B_j||^2 + ||d_sp B_j||^2/t_j ].
+
+Gaussian integration over each B_j adds precision w_j L/(L+t_j)
+to the observed A, by completing the square. A common gauge volume
+can be removed before normalization; the transverse nonzero momenta
+are exactly those of (7). For one real Gaussian coordinate with
+precision ratio r, minus log affinity is (1/2)log cosh((log r)/2)
+<= (log r)^2/16. Summing over at most 9V real coordinates for
+three colors proves a full-wall fidelity estimate
+
+         -log Aff(Gaussian_true, Gaussian_trial) <= C V 3^(-4p)     (9)
+
+for sufficiently large p. Taking p=ceil(2 log N/log 3) makes (9)
+vanish at least as fast as O(N^-5). It is a calculation for the
+entire Gaussian wall, including its finite-period dependence.
+
+The same trial architecture is available in compact SU(2). Use
+one auxiliary SU(2) link field per layer, trace plaquette actions
+for the curl terms, and 2(1-Re(U_e B_(j,e)^(-1))) for the alignment
+terms, with 2(1-Re U_p) for the curl normalization. The joint action
+is local, positive and invariant under the simultaneous site gauge
+on all layers; its observed marginal is generally spatially nonlocal.
+In Lie-algebra coordinates about the identity its quadratic form is
+the one above (with the common overall Wilson coupling). Thus it
+evades (4) and matches the periodic quadratic theory to the stated
+accuracy. The compact nonlinear fidelity and actual Rayleigh score
+(1) have not been bounded by (9). In particular (9) does not pay
+for nonperturbative interactions or compact flat holonomies.
+
+7. A covariant trial whose compression error is uniform on SU(2) walls
+
+Independent compact auxiliary layers can lose their intended effect
+at weak alignment. CompactWilsonAuxiliaryLayersWithTheSameGaussian-
+Precision.txt gives a vanishing actual score for several such
+realizations. There is another implementation with a provable uniform
+error on the NONLINEAR wall, including its long wavelengths.
+
+Let F_p(U)=Im U_p be the quaternion color vector at the plaquette
+base. Let D_U map a left-trivialized infinitesimal spatial link
+variation to the left-trivialized variation of each plaquette
+holonomy (differentiate the group product, then right-multiply by
+U_p^(-1)). Both F and the range of D_U transform by the adjoint action
+at the face base. Put L_U=D_U D_U^*, a positive operator on the
+3V face color vectors. Define a trial density proportional to
+
+ exp[-b S_sp(U) -(b/2) <F(U), [J_n(L_U)-I] F(U)>].                (10)
+
+This is a positive gauge-invariant function of genuine SU(2) links.
+The operator function is well defined even on a zero eigenvalue
+since J_n(0)=n. At the identity, D_U is the spatial curl, F=d_sp A
+to first order, and (10)'s quadratic precision is (7) on nonzero
+transverse modes. Magnetic-field wavefunctionals using covariant
+operators have been studied, for example by J. Greensite and
+S. Olejnik, https://arxiv.org/abs/1311.4341 . Formula (10) here is
+a specific lattice trial based on the finite-period kernel; we do
+not identify it with the Yang-Mills vacuum.
+
+One can replace J_n-I by the positive quadrature of section 6 with
+a uniform bound on all actual density ratios. The exact smallest
+pole in (8) is 4sin^2(pi/(2n)), equal to w on N=2n, as shown in
+CompactWilsonAuxiliaryLayersWithTheSameGaussianPrecision.txt (1).
+Use dyadic panels starting at this strictly positive pole up to 4.
+The same midpoint Taylor ratio <=1/3 now holds on every panel for
+EVERY spectral value W>=0. It gives relative error <=C 3^(-2p) for
+J_n-I on this entire interval. Positivity of L_U and ||F||^2<=3V
+bound the difference of the two unnormalized log densities by
+
+                     E_N <= C b V (n-1) 3^(-2p).                   (11)
+
+The bound survives normalization with factor two. For example
+p=ceil(3 log N/log 3) uses O(log^2 N) shifted sparse linear solves
+and E_N=O(log N/N^2) on the physical schedule. The normalized
+square-root trials differ in Haar L2 by <=exp(E_N)-1, and changing
+one for the other changes its actual Rayleigh score against rho by
+<=2(exp(E_N)-1). These are bounds for the compact wall at every
+configuration; they require no expansion of U about the identity.
+
+Each resolvent term has the local positive variational representation
+
+  <F,(t+D_U D_U^*)^(-1)F>
+            = min_c [ ||c||^2 + ||F+D_U c||^2/t ].
+
+The adjoint link vector c transforms in the frames of U, so this
+minimization is gauge covariant. Splitting a quadrature weight
+among repeated copies of the same node leaves the nonlinear trial
+exactly invariant. A bare Gaussian INTEGRAL over c would introduce
+a U-dependent determinant; the minimization has no such factor.
+Thus (11) avoids the loss of the small weights in the independent
+compact-layer implementation. It establishes the accuracy with
+which a nonlocal trial can be represented, not its thermal score.
+In particular (10) itself is constant on all exactly flat walls;
+the fixed-regulator true-kernel ratios and the limitation of a
+proposed correction are in TemporalHolonomyInTheDiagonalWilsonWallKernel.txt.

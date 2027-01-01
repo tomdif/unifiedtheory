@@ -1,0 +1,323 @@
+AN EXACT WORD-SQUARE CERTIFICATE FOR SIMULTANEOUS WILSON THICKNESS
+2026-11-16. Seventeenth swarm round, interacting-transfer branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Actual jointly thick geometry and positive result
+
+The updated union Y has roots
+
+ x=0,1,2; y=0,1; z=0; t=1,2,
+
+and ALL three positive spatial orientations at every root. Thus36 SU2
+links, or108 real coordinates, remain dynamical. The common temporal
+walls are t0,t3; the transverse and remaining spatial exterior is fixed.
+Use a large enough ambient periodic lattice that these faces and walls
+are distinct. This is a complete3 by2 by1 by2 rectangle, with genuinely
+simultaneous transverse width2 and temporal thickness2.
+
+Let block A contain columns x0,1 and block B contain columns x1,2,
+at both y values and both times. Both are COMPLETE2 by2 by1 by2 blocks;
+their overlap is the complete middle column, containing12 SU2 links.
+Write E_A,E_B,E_Y for their exact original conditional expectations.
+
+For every fixed M0, uniformly over all original collars at chord distance
+at most M0/sqrt(beta) from I, sufficiently large beta obey
+
+                         ||E_A E_B-E_Y||<=4/9.             (1)
+
+An explicit continuous-kernel error and sufficient inequality are given
+in section5. Both true marginal normalizers and every rare configuration
+are retained. Static gauge images under a single common-in-time gauge
+have the same norm. No Gaussian vacuum is substituted for the true one.
+
+The new input is an EXACT rational sum-of-squares identity in original
+quaternion WORDS. It keeps the four-letter plaquettes which obstructed
+combining the previous separate width and time estimates. A numerical
+semidefinite calculation was used only to discover the coefficients;
+the final proof needs neither its status nor any numerical tolerance.
+
+The spatial length is3 in this theorem. There is no assertion that the
+finite certificates below hold at every M, for wider rectangles, or at
+arbitrary collars. The resulting physical extents remain3a,2a,a,2a.
+No fixed-physical-size recursion or continuum mass gap is established.
+
+2. Complete original words and the spatial comparison
+
+At one time slice label the18 free links by
+
+              i=1+3(2x+y)+mu,
+        x=0,1,2; y=0,1; mu=0,1,2.
+
+Let U_i be its unit quaternion and a_i=1-Re U_i. Set A_sp=sum_i a_i.
+The original spatial action S_sp is the sum of1-Re U_p over ALL40
+plaquettes touching this updated set, with every exterior letter I.
+There are four spatial incidences per free link. No original plaquette
+or boundary face is removed. At a cut k=1 or2, partition the columns
+into X={x<k}, Z={x>=k}, and put
+
+ J_sp,k=2S_sp(X,Z)-S_sp(X,I)-S_sp(I,Z).                     (2)
+
+The comparison contains all within-block interactions once. Its
+crossing faces include genuine four-letter words, for example
+U_(x,0,1) U_(x+1,0,2) U_(x,1,1)^-1 U_(x,0,2)^-1 in
+one-based direction notation. A cumulative frame in direction1 alone
+does not turn the transverse products into independent differences.
+We do not make that replacement.
+
+Our exact certificate proves, separately for BOTH cuts,
+
+                           J_sp,k>=-(43/50)A_sp.          (3)
+
+The central quadratic comparison was checked before seeking this bound:
+it is positive after the T2 temporal contribution. That check motivated
+the search but is not the proof of(3).
+
+3. Finite rational word-square certificate
+
+The companion file
+
+       external/yang_mills/SwarmJointThicknessCertificate.json
+
+contains two symmetric32 by32 rational matrices R^(1),R^(2), one for
+each cut. All their entries have common denominator100. Each is given
+by96 nonzero upper-triangle entries; lower entries are filled symmetrically.
+There is no fitted or floating-point coefficient in this certificate.
+
+The ordered word basis consists of the18 single-link words (1),...,(18),
+followed by these14 ordered two-letter words:
+
+ (1,8),(1,9),(2,4),(2,6),(4,11),(4,12),(7,14),
+ (7,15),(8,10),(8,12),(10,17),(10,18),(14,16),(14,18).
+
+For word w let U_w be its ordered quaternion product and v_w=U_w-I,
+an R4 vector. The exact polynomial identities are
+
+ J_sp,k+(9/10)A_sp
+                 =sum_(u,v) R^(k)_(u,v) Re(v_u^* v_v),
+                 R^(k)>=(1/50)I_32,            k=1,2.     (4)
+
+Here star is quaternion conjugation. It acts on the WHOLE word before
+multiplication. All four real chord components are retained. The right
+side is a positive Gram form in actual product words, so it includes
+the full nonlinear curvature of every four-letter face.
+
+For clarity, these finite assertions are reproducible without an SDP
+solver. The independent verifier does the following in exact arithmetic:
+
+1. Enumerate the40 touching original plaquettes. Their oriented words
+   are the two forward letters followed by the two inverse letters.
+   Replacing opposite-block variables by I gives the two comparisons
+   in(2), with weights2,-1,-1. Add(9/10)sum_i(1-Re U_i).
+2. Expand every Gram term by
+   Re(v_u^*v_v)=Re(U_u^-1 U_v)-Re U_u-Re U_v+1.
+3. Freely cancel adjacent inverse letters; cyclically reduce and identify
+   cyclic rotations and inversion. These operations preserve the real
+   quaternion trace. Compare EVERY resulting word coefficient, including
+   the constant and all non-original words. They agree exactly, using
+   integers and rational numbers. There are492 generated word classes;
+   words absent on one side must have coefficient zero on the other.
+4. Subtract I/50 from each displayed rational Gram matrix and perform
+   unpivoted exact rational LDL decomposition. Every diagonal pivot is
+   greater than1/20. In particular the shifted matrices are positive
+   definite. This is an exact sign check, not a rounded eigenvalue test.
+
+These steps are a finite certificate proof of(4). The matrix data are
+part of the artifact; the verifier reconstructs the original target
+from the lattice words and does not trust saved constraint matrices or
+the semidefinite program. Its random quaternion checks are supplementary.
+
+Because the basis contains each single U_i, equation(4) gives
+
+ sum_(u,v) R_(u,v) Re(v_u^*v_v)
+       >=(1/50)sum_w|U_w-I|^2 >=(1/25)A_sp.
+
+Subtracting9A_sp/10 proves(3). The bound uses only unit quaternion
+algebra and positive finite rational matrices. No Haar transformation,
+Gaussian approximation, or assumption about typical fields enters it.
+
+4. Adding the ORIGINAL time direction and classifying normalized tails
+
+Apply the spatial certificate independently at each of the two free
+times, for the same spatial cut. Every original temporal bond stays
+within one block, so its energy survives ONCE in
+
+              J_k=2S-S(X,I)-S(I,Z).
+
+Each of the18 spatial links has its complete two-time Dirichlet chain
+with identity walls. Its exact R4 chord form has lowest eigenvalue
+lambda_2=1 and therefore contributes at least the sum of its deficits.
+With A=sum over all36 free links, equation(3) implies globally
+
+                 S_0>=A,
+                 J_k>=(7/50)A,
+                 F_k:=2S-min_Z S-min_X S>=J_k.             (5)
+
+Thus the only mutual global conditional minimum at the flat collar is
+the joint minimum I, for each of the two cuts. This proves the required
+control of ALL normalized sectors. Ordinary joint concentration alone
+would not have supplied this implication.
+
+The time dependence of this particular spatial certificate is explicit:
+with T free times its sufficient coefficient would be
+lambda_T-43/50. It is positive for T1,T2. A negative value for T3 is
+not a physical obstruction; it says this certificate does not prove a
+positive comparison there. Neither F nor the actual centered angle is
+identified with this particular block-to-I lower comparison.
+
+For generic noncommuting collar fields at distance at most eta from I,
+mixed word telescoping bounds S_b-S_0 relative to its value at I by
+14eta per changed free chord. The bound for J is checked separately:
+for a factor with j original exterior letters, its action perturbation
+relative to all free letters I is at most j eta times their chord sum.
+A noncrossing factor therefore costs j in J. For a crossing factor,
+subtract its all-I constant and use the triangle inequality in
+2D(U)-D(X,I)-D(I,Z); the cost is at most3j per free chord. Fully free
+four-letter faces have j0 and hence no collar perturbation.
+
+Enumerating these weighted ORIGINAL incidences and adding the one
+temporal wall per free variable at each of the two free times gives,
+in the eighteen-link order of section2,
+
+ cut1: 10,8,11,10,12,10,8,5,9,6,10,8,10,6,8,9,9,7;
+ cut2: 8,8,9,6,10,8,10,5,9,10,10,8,10,6,10,9,11,9.
+
+Their maxima are12 and11, so the retained coefficient14 is safe for
+both J comparisons as well. The exact verifier reconstructs these
+incidences from the original faces. Here sum|U_e-I|<=sqrt(72A).
+Young's inequality therefore gives, for both cuts,
+
+ S_b(U)-S_b(I)>=A/2-7056eta^2,
+ F_(b,k)>=J_(b,k)>=(7/100)A-50400eta^2.                    (6)
+
+These inequalities hold on the entire product group. For
+eta<=M0/sqrt(beta) their negative constants are uniformly controlled
+after multiplying the action by beta. No rare subset is discarded.
+
+5. An explicit full normalized-kernel bound
+
+The original tangent precision H has I<=H<=20I, and d=108 real
+coordinates. The quadratic limit of the comparison in(5) has doubled
+cross block:
+
+             [[H_XX,2H_XZ],[2H_ZX,H_ZZ]]>=(7/50)I.
+
+Whitening its diagonal blocks, which are at most20I, gives the full
+Gaussian canonical-correlation bound
+
+                       sigma<=993/2000<1/2.              (7)
+
+At each cut there are four crossing spatial faces per time, and each
+has one right-block variable. Thus the full three-color cross rank
+is at most24, and the Gaussian normalized kernel has Hilbert--Schmidt
+norm at most G=(4/3)^12. This is a bound on the complete operator,
+not just a radial matrix element.
+
+For beta>1 and eta<=M0/sqrt(beta), the following explicit constants
+give a sufficient quantitative condition for(1):
+
+ c=1/pi^2, b=7/(50pi^2), V=84M0,
+ R0^2=log(beta)/b,
+ U0^2=[14112M0^2+108log(40/c)+20R0^2+2V R0+4log(beta)]/c,
+ t=[9M0 U0^2+12U0^3]/sqrt(beta)+U0^2/beta,
+ nu=exp(t)-1+2beta^-2,
+ A_*=[12exp(10)/(2pi^2)]^36,
+ B_*=sqrt(A_*)exp(25200M0^2)(2pi/b)^27,
+ epsilon=2(4/3)^12 nu/(1-nu)+2B_* beta^-1/4.             (8)
+
+If U0^2<=beta, nu<1 and epsilon<=1/6, each ACTUAL normalized adjacent-
+cut kernel has centered norm at most993/2000+epsilon<2/3. These
+conditions hold for every fixed M0 at all sufficiently large beta.
+The constants are conservative, not practical coupling thresholds.
+
+Here are the full normalization details behind that assertion. Use
+unitary rescaled principal Haar coordinates xi=sqrt(beta)log U and
+extend by zero outside the chart. Original word derivatives give
+||grad S_b(I)||<=84eta, ||Hess S_b(I)-H||<=18eta and cubic action
+remainder<=12||a||^3. The product Haar log Jacobian is bounded by
+||a||^2 on ||a||<=1. On the radius-U0 ball the exact weight differs
+relatively from the Gaussian of precision H and linear term
+sqrt(beta)grad S_b(I) by at most exp(t)-1.
+
+Equation(6) and the same quadratic bounds give the global joint-weight
+envelope exp(7056M0^2)exp(-c||xi||^2) for both weights. For fixed
+opposite coordinates of norm at most R0, the Gaussian conditional
+integral in m real coordinates is at least
+(2pi/20)^(m/2)exp[-10R0^2-VR0]. The choice of U0 bounds the two
+relative conditional tails by2beta^-2. Thus BOTH complete conditional
+normalizers have relative error at most nu, and the normalized kernels
+on the radius-R0 ball differ relatively by at most2nu/(1-nu).
+
+For the normalized tails, at ANY original conditional global minimum
+an angular cap beta^-1/2 in each of m free links gives
+
+ I_m>=12^-m exp(-10m) beta^-3m/2 exp(-beta min S_b).
+
+The first variation vanishes, the original second-derivative bound is20,
+and each normalized Haar cap has mass at least beta^-3/2/12. This
+bound integrates the whole fiber and assumes neither uniqueness nor a
+chosen branch of its minimum. Both factors enter
+C_beta=exp(-beta S_b)/sqrt(I_X I_Z); their beta powers cancel the two
+unitary Haar Jacobians. From(6), the global squared-kernel envelope is
+
+           C_beta^2<=A_*exp(50400M0^2)exp(-b||xi||^2).     (9)
+
+The Gaussian obeys the same envelope. Its comparison quadratic is at
+least(7/100)||xi||^2; including the bounded linear term and completing
+the square is stronger than(9), and its determinant prefactor is at
+most(20/(2pi))^54<A_*. Each exterior Hilbert--Schmidt tail is at most
+B_*beta^-1/4. The interior error uses the complete Gaussian HS bound
+G=(4/3)^12. This proves the full operator error epsilon in(8).
+
+Both normalized operators have top singular value1 with their OWN
+actual marginal vacuum vectors. Singular-value min--max therefore
+gives s_2(C_beta)<=s_2(C_G)+epsilon. No additional equality of vacua
+is assumed. The estimate controls all inputs, including ones supported
+on rare configurations, and hence also every genuine invariant input.
+
+6. Genuine overlap, exact Markov composition, and remaining scope
+
+The original union is an exact three-column spatial Markov chain.
+Its full column has12 quaternion variables, and all temporal and
+transverse interactions remain within that state. Every four-letter
+plaquette crossing a spatial cut couples only two adjacent columns.
+The normalized whole-cut kernel factors through the adjacent-column
+joint law by isometries of the true conditional marginal spaces.
+All actual boundary messages are retained.
+
+The two independent certificates control both adjacent channels. The
+exclusive fringes of the overlapping blocks A,B are columns0 and2;
+integrating the middle column composes TWO centered edge transitions.
+Their norms are at most2/3 under(8), proving(1). This is the actual
+normalized angle of two complete overlapping jointly thick blocks.
+
+One common static gauge across all times may be used to put the collar
+into the required near-identity family. It preserves the original
+action, product Haar, both normalizers and the operator norm. The
+tree-holonomy formulation of SwarmGaugeCovariantCollarControl supplies
+a sufficient invariant test, with counts recomputed for this geometry.
+Independent per-time gauges are not substituted for that static gauge.
+
+The new finite rational identity is a genuine nonlinear extension to
+simultaneous thickness. Its finite spatial shape and collar dependence
+remain explicit. It is not yet a uniform family at a nonperturbative
+physical length, an arbitrary-collar certificate, or a gap for a sum of
+collective updates. The original temporal and spatial lattice spacing
+a remains the physical clock and length; a conditional refresh clock
+cannot replace it. The unrestricted continuum Yang--Mills gap is unproved.
+
+Certificate: external/yang_mills/SwarmJointThicknessCertificate.json.
+Verifier: scripts/probe_yang_mills_joint_thickness_overlap.py.
+The verifier uses exact rational word coefficients and LDL signs.
+No SDP solver or numerical optimization result is required to verify
+the theorem. Prior hashed artifacts remain unchanged; no Lean,
+remote job, commit, or push is added.
+
+Verification completed:20 high-level cases PASS. The two exact certificate
+cases contain984 exact word-coefficient comparisons and64 exact shifted
+LDL-pivot checks; those nested checks are not counted as separate cases.
+Original collar-incidence maxima12 and11 are independently reconstructed.
+Compilation PASS and all17 prior aggregate hashes unchanged. Parent and
+noncommuting-sources independently reconstructed both certificates from
+the original faces and completed the full normalization/overlap audit:
+PASS. All discovery and verification processes have terminated. Numerical
+optimization was a discovery aid only; the final verifier does not use it.

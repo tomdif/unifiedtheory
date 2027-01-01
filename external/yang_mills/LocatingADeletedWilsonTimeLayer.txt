@@ -1,0 +1,122 @@
+Removing and locating two time slices in the homogeneous Wilson measure
+18 November 2026
+
+Fix a physical circumference P on the accepted homogeneous cubic sequence.
+Let N=P/a be even, n=N-2, m=n/2, K the original physical, symmetric,
+strictly positive Wilson transfer kernel, and Z_j=Tr K^j. Work on the
+gauge quotient or integrate all temporal vertex links in the kernel.
+Write p_n for the normalized n-step cyclic law of spatial slices, using
+the original spatial torus and coupling. No local limit is assumed for p_n.
+
+1. An observable that locates the omitted layers
+
+In an ordinary N-step path erase two consecutive intermediate spatial
+slices, retaining the two endpoints. In the retained n-step sequence,
+all bonds have kernel K except the resulting bond j with kernel K^3.
+Its density relative to p_n is the positive normalized function
+
+   g_j=(Z_n/Z_N) K^3(X_j,X_{j+1})/K(X_j,X_{j+1}).
+
+Let q_j=g_j p_n. Distances across the special bond and an ordinary bond
+are respectively 3 and 1 in the original, unmodified Wilson law.
+Take parallel spatial 12-plaquettes at their two ends, with common
+spatial location x. The bounded, gauge-invariant statistic is the product
+of exp[-beta(1-Re U_p)] on those plaquettes. In the original matched
+fixed-stencil limit of NeutralPlaquetteMicroscopicWardLimit.txt and
+SU2WeakCouplingPressureAndHarmonicRemoval.txt, its mean at distance d is
+
+   u_d=[(1+1/2)^2-k(d)^2]^(-3/2).
+
+Indeed, one color of the two rescaled curvatures has Gaussian covariance
+with diagonals 1/2 and off-diagonal k(d). The single-color Gaussian
+integral is det(I+cov)^(-1/2). The three colors are independent. The
+repository's positive Fourier integral for k(d) averages r(W)^d with
+0<r(W)<1 almost everywhere and a positive weight. Thus u_1>u_3.
+
+Average the statistic over the spatial translates. Its variance goes
+to zero for each of these two distances, without assuming uniform
+physical-time clustering. For the whole plane or three-torus average,
+Jensen bounds the centered squared norm by that of any fixed spatial
+block average, using translation invariance. Take the mesh limit first.
+The lattice Maxwell spectral covariance has an integrable Fourier
+symbol, hence the separated finite Gaussian blocks decorrelate at
+large spatial translation. Bounded continuous functions of those
+blocks also decorrelate. The variance of the limiting block average
+therefore tends to zero as its linear size tends to infinity. The
+same conclusion holds for a spatial cube of side R_N with R_N->infinity
+and R_N/N->0. Average translated fixed blocks within that cube, at a
+boundary error O(B/R_N) for fixed block width B. In particular the
+measurement can occupy a shrinking physical neighborhood.
+
+Fix any k distinct candidate positions in the retained temporal sequence.
+Under q_j their k averages tend in probability to u_3 at j and u_1
+at the others. The decoder that selects the smallest average, breaking
+ties deterministically, has disjoint decision events A_1,...,A_k and
+min_j q_j(A_j)->1. Only finitely many tests are used before refining
+the mesh. Their spacings may be fixed in ticks. No joint assumption
+at increasing time separation is needed.
+
+2. Exactly which fluctuations this rules out as a gap estimate
+
+The distances TV(q_j,p_n) are equal by cyclic symmetry. Their sum is
+at least sum_j[q_j(A_j)-p_n(A_j)] >= k(1-o(1))-1. First refine the
+mesh, then take k arbitrarily large. The total variation between the
+ordinary and single-insertion retained laws tends to one at every
+fixed P. Temporal links and the two missing slices have already been
+integrated out in this assertion.
+
+Now keep just two opposite spatial cuts (X_0,X_m), whose density under
+p_n is K^m(x,y)^2/Z_n. For EVERY j the exact conditional expectation is
+
+   h(x,y)=E_p[g_j | X_0=x,X_m=y]=(Z_n/Z_N) K^(m+2)(x,y)/K^m(x,y).
+
+Integration on whichever arc contains the insertion gives this formula.
+Symmetry equates the two arc orientations. Define
+
+   W=Z_(N-2) Z_(N+2)/Z_N^2-1.
+
+Then E_p h=1 and Var_p(h)=W by the trace of K^(2m+4). All kernels
+are positive continuous on compact cuts at fixed regulator. Orthogonal
+projection gives R=Var_p(g_j)-W=E_p[(g_j-h)^2], independent of j.
+Using the same decoder,
+
+   k(1-o(1))-1 <= sum_j int_(A_j)(g_j-h) dp_n <= sqrt(k R).
+
+The first inequality uses sum_j int_(A_j) h dp_n<=1. The second is
+Cauchy--Schwarz and disjointness. Thus R tends to infinity at every
+fixed P in the mesh limit, even after subtracting the entire target
+thermal variance W. An upper bound that uses the unconditioned
+single-insertion variance as a substitute for W consequently fails.
+The argument leaves W unrestricted. Both alternatives for the
+location of the extra ticks have exactly the same two-cut marginal.
+
+3. Relation to physical energy
+
+In the Gibbs state at the central matched clock P, let E,E' be two
+independent energies. Exact spectral summation gives
+
+   W = E[cosh(2a(E-E'))-1] >= (2a)^2 Var_P(E).
+
+This controls the variance at the original clock without passing a
+derivative through a limit. For the unnormalized difference-energy
+measure of a buffered source with quarter matrix B, its pair weights
+are exp(-P E_j/2)|B_ji|^2/Z_N and Tr[(BB*)^2]<=D_F^4 Z_N.
+For 0<alpha<=E_i-E_j<=b, bound alpha by
+|E_j-E_P E|+|E_i-E_P E|. Summing the first term by Hilbert--Schmidt
+Cauchy costs D_F^2 sqrt(Var_P(E)). In the second move the weight to
+index i at cost exp(Pb/2) before enlarging the sum. Hence
+
+   alpha mu_F([alpha,b]) <= D_F^2(1+exp(Pb/2)) sqrt(Var_P(E))
+                         <= D_F^2(1+exp(Pb/2)) sqrt(W)/(2a).
+
+Exponential decay of the middle-clock energy variance, or of W/(2a)^2,
+at a common positive rate would exclude low positive energies under
+the ordered source and phase hypotheses of the cited construction.
+The marked single-seam likelihood loses an unbounded squared norm
+when projected to the two cuts. A homogeneous bound on the remaining
+two-cut variance at the required physical rate is still missing.
+
+The local Gaussian limit used in section 1 is the analytical matched
+Wilson result cited there. The arguments above are analytical. The
+two-cut integration works for any symmetric positive transfer, while
+the spatial decoder uses the original homogeneous SU(2) plaquette law.

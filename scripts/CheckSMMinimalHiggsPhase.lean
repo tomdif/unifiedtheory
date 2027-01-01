@@ -1,0 +1,31 @@
+import UnifiedTheory.LayerA.SMMinimalHiggsPhase
+
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.ColourSystem.one_le_dim
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.ColourSystem.conj_ne_one
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.ColourSystem.ne_one_of_conj_ne_one
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.three_le_sum
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.sum_add_le_of_notMem
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.exists_coloured_doublet
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.four_dim_le_weyl
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.skeleton
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.weyl_ge_fifteen
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.colour_dim_eq_three_of_weyl_eq_fifteen
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.charges_of_weyl_eq_fifteen
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.oneGeneration_weyl
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.oneGeneration_witten
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.oneGeneration_colour
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.oneGeneration_anomalies
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.oneGeneration_dim
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.bound_is_sharp
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.weyl_ge_fifteen_of_complex
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.complex_triplet_of_weyl_eq_fifteen
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.colours_eq_three_of_weyl_eq_fifteen
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.smOneGeneration_weyl
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.smOneGeneration_colour_anomalies
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.so3Twin_attains_bound
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.smOneGeneration_complex
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.so3Twin_not_complex
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.bSO3_one_pos
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.bSO3_neg_of_two_le
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.bSU3_pos_iff
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhase.oneGeneration_yukawa

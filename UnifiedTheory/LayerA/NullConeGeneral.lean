@@ -186,4 +186,51 @@ theorem null_cone_general {n : ℕ} (hn : 1 < n)
    spatial_uniform (by omega) M hSym h_null,
    time_space_relation (by omega) M hSym h_null⟩
 
+/-! ### Nine normalized null readings in 3+1 dimensions
+
+In an orthonormal frame, take the six spatial axis directions and the
+three directions with components 3/5 and 4/5 in a coordinate plane.
+Store just the independent entries of the symmetric form. -/
+
+/-- Contraction with the null vector with time component one and
+spatial component `s eᵢ`, for an axis sign `s = ±1`. -/
+def axisReading (t v d s : ℝ) : ℝ := t + 2*s*v + d
+
+/-- Contraction with the null vector with spatial component (3 eᵢ + 4 eⱼ)/5. -/
+noncomputable def mixedReading (t v w d e z : ℝ) : ℝ :=
+  t + 6*v/5 + 8*w/5 + 9*d/25 + 16*e/25 + 24*z/25
+
+theorem mixedReading_reconstruct (t v w d e z : ℝ) :
+    24*z = 25*mixedReading t v w d e z
+      - 12*axisReading t v d 1 + 3*axisReading t v d (-1)
+      - 18*axisReading t w e 1 + 2*axisReading t w e (-1) := by
+  unfold mixedReading axisReading
+  ring
+
+/-- Componentwise stability for any symmetric tensor, modulo its metric
+component. At zero error these nine readings determine it up to the metric. -/
+theorem nine_null_readings_bound (t δ : ℝ) (v d : Fin 3 → ℝ)
+    (z : Fin 3 → Fin 3 → ℝ)
+    (hp : ∀ i, |axisReading t (v i) (d i) 1| ≤ δ)
+    (hm : ∀ i, |axisReading t (v i) (d i) (-1)| ≤ δ)
+    (hb : ∀ i j, i < j → |mixedReading t (v i) (v j) (d i) (d j) (z i j)| ≤ δ) :
+    (∀ i, |v i| ≤ δ/2) ∧ (∀ i, |d i + t| ≤ δ) ∧
+    (∀ i j, i < j → |z i j| ≤ 5*δ/2) := by
+  have axis : ∀ i, |v i| ≤ δ/2 ∧ |d i + t| ≤ δ := by
+    intro i
+    obtain ⟨p₁, p₂⟩ := abs_le.mp (hp i)
+    obtain ⟨m₁, m₂⟩ := abs_le.mp (hm i)
+    unfold axisReading at p₁ p₂ m₁ m₂
+    constructor <;> apply abs_le.mpr <;> constructor <;> linarith
+  refine ⟨fun i => (axis i).1, fun i => (axis i).2, ?_⟩
+  intro i j hij
+  have h := mixedReading_reconstruct t (v i) (v j) (d i) (d j) (z i j)
+  obtain ⟨pi₁, pi₂⟩ := abs_le.mp (hp i)
+  obtain ⟨pj₁, pj₂⟩ := abs_le.mp (hp j)
+  obtain ⟨mi₁, mi₂⟩ := abs_le.mp (hm i)
+  obtain ⟨mj₁, mj₂⟩ := abs_le.mp (hm j)
+  obtain ⟨b₁, b₂⟩ := abs_le.mp (hb i j hij)
+  apply abs_le.mpr
+  constructor <;> linarith
+
 end UnifiedTheory.LayerA.NullConeGeneral

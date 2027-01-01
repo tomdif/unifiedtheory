@@ -1,0 +1,153 @@
+Uniformly small changes of Wilson links that randomize a segment product
+19 November 2026
+
+In the original Wilson conditional law, one can give a long ordered
+link product an order-one rotation by moving each of n private links
+by at most 4 pi/n. The update preserves the full conditional Gibbs law.
+Its probability of carrying out the prescribed terminal rotation has
+a positive lower bound even for the worst starting configuration and
+exterior when n/(1+b) is large. A variant using Haar rotations can
+erase almost all memory of the old holonomy with a larger microscopic
+step whose size still vanishes. A tent profile does the same for a
+midpoint while respecting both pinned ends.
+
+1. A circle action on the genuine Wilson link fiber
+
+Fix all links except n private variables on an oriented spatial path
+in one cut. Assume no action plaquette meets two private links; a
+whole straight nonwrapping row also has this property. Absorb any
+retained factors into the neighboring increments, with a possible
+fixed endpoint factor. Product Haar remains product Haar, and each
+actual conditional weight is proportional to exp(w_j.q_j), for unit
+quaternions q_j and |w_j|<=6b. Inversions and fixed translations
+are orthogonal changes of quaternion coordinates. Put Y_0=I and
+Y_j=q_1 ... q_j. The triangular change to the Y_j preserves product
+Haar. With Y_n pinned, the first n-1 cumulative coordinates still
+have product Haar as their reference, weighted by all n factors.
+
+Fix a unit imaginary quaternion T. For integers k_j with k_0=0
+and successive differences 0 or ±1, act on the cumulative products by
+
+                      Y_j -> exp(k_j theta T) Y_j .
+
+For a free endpoint take k_j=j and read Y_n. For two pinned ends
+take k_j=min(j,n-j) and read the maximum of this tent. Write K for
+the exponent at the reading (n or floor(n/2)). The induced change to
+q_j is left multiplication by Y_(j-1)^-1 exp((k_j-k_(j-1))theta T)
+Y_(j-1). Along an orbit each link price is therefore a scalar affine
+function of cos(theta) and sin(theta). The conditional orbit density
+in a Haar angle coordinate is
+
+                   w(theta)=exp(kappa cos(theta-theta_0)),
+                   0<=kappa<=6bn.                                 (1)
+
+To disintegrate, the compact circle preserves the reference measure.
+Its conditional reference on an orbit is its unique invariant
+probability. A coordinate of exponent 1 makes the action free
+(n>=2 in the pinned case). A measurable choice of phase origin
+suffices. If a fixed endpoint factor was absorbed, changing the
+base convention merely conjugates the resulting reading rotation.
+
+2. A bounded move with a uniform success probability
+
+Take an integer 1<=d<=K and put Delta=2pi/K. Draw an auxiliary
+height U uniformly in (0,w(theta)). In the joint stationary law the
+angle given U and the orbit invariants is uniform on the arc w>=U.
+A full circle can be cut at an orbit-measurable origin. With constant
+density use a uniform random origin or a fixed measurable one.
+Write L for the arc length. If L<d Delta, keep the point fixed.
+Otherwise partition into floor(L/(d Delta)) equal intervals, keep
+the interval containing the point, and update only within it. All
+these intervals have length between d Delta and 2d Delta. The
+partition is fixed given the augmented slice and the orbit.
+
+Inside the chosen interval propose a change gamma in the folded
+angle phi=K theta modulo 2pi, using a symmetric law of gamma.
+Choose a lift of the proposed folded angle uniformly among the
+m(phi') lifts in the interval. Here m(phi) is either the integer
+part of interval length/Delta or that integer plus one, up to
+irrelevant endpoints. Use half-open bins and consistent endpoint
+conventions. Accept with probability min(1,m(phi')/m(phi)).
+This is the Hastings ratio for uniform angle on the bin: in folded
+coordinates its density is proportional to the number of lifts,
+and its conditional distribution over the lifts is uniform.
+This argument also works for a symmetric pair of atomic proposals
+(with the usual orbitwise convention on bin endpoints).
+The accepted physical distance of every fine link is at most
+2 d Delta, and a rejection has zero displacement. Conditional
+reversibility in this augmented Gibbs update gives reversibility
+in the original link law after integrating the height.
+
+The slice is long enough if U is below
+exp(kappa cos(d Delta/2)). Since w(theta)<=exp(kappa), conditional
+on any starting point and T this has probability at least
+exp[-kappa(1-cos(pi d/K))]. Inside such a slice acceptance is at
+least d/(d+1). Consequently, for every attempted symmetric rotation,
+the success probability conditional on its proposal is at least
+
+              c_d = [d/(d+1)] exp[-3 pi^2 b n d^2/K^2].           (2)
+
+On acceptance the measured product changes by exp(gamma T) on the
+left. For a fixed prescribed h, take the two proposals h and h^-1.
+For h=-I both proposals implement exactly the same center flip.
+With d=1 and K proportional to n the bound approaches 1/2 as
+n/(1+b) grows. Thus even a center flip on a long product has an
+exact reversible implementation with per-link distance O(1/n).
+
+Alternatively choose T uniformly on the sphere and gamma with
+density sin^2(gamma)/pi on [-pi,pi]. Then exp(gamma T) is Haar SU(2).
+The lower bound (2) is independent of both random choices, so the
+conditional law of the new product given the entire starting field
+dominates c_d times Haar. New link values and the old fine state
+may still be correlated. Choosing d of order (n/(1+b))^(1/3) gives
+1-c_d=O(((1+b)/n)^(1/3)) and max link displacement O(d/n).
+For a static product pin, the tent updates the midpoint and leaves
+the entire segment product fixed throughout.
+
+3. What this controls in physical time
+
+The construction may be applied independently on cofacially disjoint
+private sets for many segments, keeping the complete retained
+spacetime variables. For fixed retained data the initial segment
+families are independent, including a separate product constraint
+on each when present. A center-flip attempt on each of many
+disjoint loop sides thus makes a positive fraction of their
+holonomies change sign with exponentially high probability when
+c_d is bounded below. This holds even on a specified starting field.
+The comparison concerns actual matrix products; a trace initially
+near zero has a small numerical change under the sign flip.
+
+There is a dimension-independent conditional L2 consequence for
+functions of the measured array. When each segment output dominates
+c_d Haar and the stationary reading marginal is <=u Haar, its
+channel, from old full segment to new reading, has minorization
+c_d/u relative to that stationary marginal. Subtract the constant
+channel and divide the residual by 1-c_d/u: it is Markov with the
+same pair of marginals, hence an L2 contraction. For independent
+segments, the channel tensorizes. The centered product-space norm
+is at most 1-c_d/u by the orthogonal decomposition into tensor
+products of centered and constant factors. One may take u close
+to one from the independent-private-link Fourier estimate for
+a long segment. In the tent case use the corresponding midpoint
+law in its Haar bridge; both halves must have sufficient length.
+Unconditional conclusions require keeping track of retained data.
+
+More generally apply this stationary conditional update to the
+middle spatial cut in the original path. If f is any real or complex
+function of that cut and f' its value after the update, then
+
+       E|f'-f|^2 <= 4 E Var(f | retained)
+                  <= 4 <f,(I-M^2)f>                              (3)
+
+in the stationary Perron coordinates of the original one-tick
+transfer M, whenever the previous full cut is retained. The first
+bound subtracts the common conditional mean and uses both actual
+marginals. The second is total variance and self-adjointness
+of M. The fresh holonomy in (2) can therefore certify physical loss
+only to the extent that this update changes the tested wavefunction.
+For example with the symmetric tent the same exponent occurs at
+i and n-i. The relative product Y_i^-1 Y_(n-i) is exactly invariant
+under every chosen axis, and may be closed by a retained return path
+to give an invariant loop. Other retained links are fixed as well.
+Mixing of the full neutral complement still requires a lower bound
+across overlapping rows and their interacting exteriors.

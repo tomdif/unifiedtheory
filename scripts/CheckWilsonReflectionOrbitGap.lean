@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonReflectionOrbitGap
+
+#print axioms UnifiedTheory.Audit.WilsonReflectionOrbitGap.orbit_dirichlet
+#print axioms UnifiedTheory.Audit.WilsonReflectionOrbitGap.orbit_pair
+#print axioms UnifiedTheory.Audit.WilsonReflectionOrbitGap.normalize_skew
+#print axioms UnifiedTheory.Audit.WilsonReflectionOrbitGap.normalize_bound
+#print axioms UnifiedTheory.Audit.WilsonReflectionOrbitGap.modulus_from_gap
+#print axioms UnifiedTheory.Audit.WilsonReflectionOrbitGap.single_projection
+#print axioms UnifiedTheory.Audit.WilsonReflectionOrbitGap.max_loss
+#print axioms UnifiedTheory.Audit.WilsonReflectionOrbitGap.channel_threshold
+#print axioms UnifiedTheory.Audit.WilsonReflectionOrbitGap.information_threshold
+#print axioms UnifiedTheory.Audit.WilsonReflectionOrbitGap.exchange_budget
+#print axioms UnifiedTheory.Audit.WilsonReflectionOrbitGap.long_test

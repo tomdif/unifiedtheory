@@ -1,0 +1,135 @@
+ACTUAL LOW-EIGENFORM WEIGHT CONCENTRATES NEAR LOW-INDEX CRITICAL FIELDS
+2026-11-15. Analytical fixed-volume Wilson theorem; not Lean formalized.
+Physical continuum Yang--Mills mass gap remains UNPROVED.
+
+FOLLOW-UP: RootedLowIndexLimit.txt combines this two-direction argument
+with compression to finitely many link components and a spatial cutoff.
+It pays the mixed-Hessian cutoff error and derives joint N,beta->infinity
+local-limit concentration on stationary fields of finite-support index
+at most one, both at fixed locations and at a link selected by the
+one-form's own weight. It also applies to the full H1 spectral band[0,2].
+The fixed-volume claims below remain unchanged.
+
+1. General two-negative-direction estimate
+Use the actual SU(2) Wilson action S and unit-S3 link metric on any fixed
+periodic four-dimensional lattice with sides>=4. Let lambda_1(U)<=
+lambda_2(U)<=... be the real Riemannian Hessian eigenvalues, including
+gauge directions. For any0<c<=24, set
+                  K_c={U:lambda_2(U)<=-c}.
+This is a compact set. Its definition requires neither stationarity nor
+reducibility. If empty, all the following weight assertions are trivial.
+
+At p in K_c, write lambda_1=-a,lambda_2=-b, where a>=b>=c. Choose the
+two REAL orthonormal minimizing eigenvectors and freeze their coefficients
+in the product left-invariant frame. They stay orthonormal, divergence
+free, and satisfy nabla_(Ej)Ej=0. The full Hessian changes by at most96d
+in operator norm within product distance d. On radius R=c/576,
+ Hess S>=-(a+96R)I,
+ Hess S(E1,E1)<=-a+96R, Hess S(E2,E2)<=-b+96R.
+
+In the conjugated weighted one-form quadratic form, reversing just these
+two derivative factors gives
+ Q1(eta)>=[2+beta(a+b-192R-a-96R)]||eta||^2
+          =[2+beta(b-288R)]||eta||^2
+          >=[2+(c/2)beta]||eta||^2.                            (1)
+This proves that EQUAL negative eigenvalues were unnecessary. The lower
+full-Hessian bound uses the first eigenvalue-a, which cancels; the second
+negative magnitude b supplies the coercivity. There is no smooth-eigenbasis
+or gauge-slice assumption. This covers irreducible fields as well.
+
+Cover K_c by J balls of radius R/8, use bumps1 on R/2 and supported in R,
+with derivative<=4/R, and square-normalize them. On the R/4 tube the
+complete IMS cost is C_cover<=16J/R^2. For beta>=4 C_cover/c, equation(1)
+gives Q1>=2+(c/4)beta on forms supported in that tube.
+
+For any nonzero one-form satisfying H1 omega=lambda omega exactly, lambda<=2,
+let nu_omega=|omega|^2 mu_beta/||omega||^2. The common-cutoff identity
+ Q1(f omega)=lambda||f omega||^2+integral|df|^2|omega|^2
+and distance cutoffs of step h=sqrt(8/(c beta)) imply
+ nu_omega{dist(U,K_c)<=R/16}
+             <=2^(-floor[R sqrt(c beta)/(16 sqrt8)]).           (2)
+All constants here are fixed-volume constants. In particular the finite
+cover size and beta threshold are not claimed uniform in volume.
+
+2. A global reduction without a classification of all stationary fields
+Define the compact set
+ C_<=1={U:grad S(U)=0 and lambda_2(U)>=0}.                       (3)
+These are critical fields with at most one strictly negative Hessian
+direction, including all zero-mode degeneracies. Let O be ANY fixed
+open neighborhood of C_<=1. On the compact complement of O the continuous
+function
+     [||grad S||^2+((-lambda_2)_+)^2]^(1/2)
+has a positive minimum eta, since its zero set is exactly(3).
+Choose kappa=min(eta/2,1). Every U outside O then satisfies either
+             ||grad S(U)||>=kappa or lambda_2(U)<=-kappa.
+
+The actual low-state force moment from LowStateForceTails.txt, with
+Jensen's inequality over fixed target links, gives
+       E_nu exp[beta||grad S||^2/(192|E|)]<=2.
+Apply this to the first event and(2), with c=kappa, to the second:
+ nu_omega(X\O)<=2 exp[-beta kappa^2/(192|E|)]
+             +2^(-floor[R sqrt(kappa beta)/(16 sqrt8)]),        (4)
+for large beta, R=kappa/576. No numerical classification is involved.
+No gauge invariance or closedness of omega is needed. In particular,
+it applies to the actual gradient of any exact scalar eigenfunction
+with0<lambda<=2.
+
+Thus any weak limit of these probability measures as beta tends to
+infinity is supported on C_<=1. At fixed4^4, for gauge-invariant scalar
+eigenstates with lambda<=exp(-sqrt beta), the previously proved flat,
+homogeneous, and full reducible small-curvature exclusions remove their
+respective neighborhoods from the possible concentration set as well.
+The remaining attack can target index-zero/index-one critical fields
+and their degeneracies; arbitrary higher-index saddles need not each
+be individually cataloged.
+
+3. Why the index-one case needs genuinely different information
+For the exact Euclidean quadratic potential
+ S(x,y)=-a x^2/2+sum_j b_j y_j^2/2, a,b_j>0,
+the weighted harmonic one-form
+                 omega=exp(-beta a x^2/2) dx
+satisfies d omega=0 and d_mu^* omega=0. It is locally exact, and its
+weighted squared norm has Gaussian density in ALL coordinates.
+Equivalently the conjugated one-form is
+ exp[-beta(a x^2+sum b_j y_j^2)/4] dx.
+It is a zero mode of the quadratic one-form oscillator. The underlying
+weighted scalar measure on the whole noncompact space is not a finite
+probability measure; this is a local saddle model, not a Wilson gap
+counterexample or a globally admissible scalar eigenfunction.
+
+More generally the bottom one-form oscillator energy is
+ beta*(sum of negative Hessian magnitudes - their largest magnitude).
+It is positive of order beta for index>=2 and zero for index one,
+exactly matching the cancellation in(1). Local exactness alone does
+not remove the index-one possibility. A global scalar primitive must
+match across both descending exits; their connection to other regions
+is additional information not contained in the local Hessian.
+
+The static-extension identity in IrreducibleCriticalSector.txt also
+shows that an extra periodic time direction does not automatically pair
+or duplicate a negative mode. A spatial mode-a has shifts
+-a+4sin^2(pi k/N_t); only k=0 remains negative if
+a<4sin^2(pi/N_t). Assuming universal paired instability for irreducible
+fields would therefore leave a real logical gap.
+
+4. Physical bridge audit
+The existing Hodge-to-transfer argument gives the conditional implication
+ m_phys(a)>=(1/a)asinh sqrt[alpha_a/(36 beta_a)],
+where alpha_a is an auxiliary scalar gap uniform in all required spatial
+and temporal volumes. A sufficient target is
+                 alpha_a>=36 beta_a sinh^2(a m_*)
+for one fixed m_*>0. See CompactHeatFlowAttempt.md, the square-root
+Hodge bridge, and CutRotationGap.txt for its equivalent resampling target.
+The auxiliary operator and physical Hamiltonian remain distinct.
+
+Neither(4), nor the existence of irreducible critical fields, supplies
+that global lower bound or its required uniformity. The next concrete
+missing information is control of index-zero/index-one regions and of
+transport between their descending regions, together with growing-volume
+constants. A global instability claim cannot replace those estimates.
+
+Validation: probe_yang_mills_static_extension.py checks the full4D
+Hessian/block identities against quaternion word jets, plus the exact
+two-negative-direction margin and quadratic-oscillator cancellation.
+No actual low Wilson eigenstate, global auxiliary gap, or physical mass
+was computed. The proofs here are analytical, not Lean formalized.

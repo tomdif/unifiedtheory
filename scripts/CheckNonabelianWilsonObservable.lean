@@ -1,0 +1,14 @@
+import UnifiedTheory.LayerA.NonabelianWilsonObservable
+
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonObservable.unit_chord_identity
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonObservable.tangent_projection_normsq
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonObservable.coordinate_error_identity
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonObservable.coordinate_error_bound
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonObservable.pole_error_exact
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonObservable.sharp_jet_value
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonObservable.sharp_jet_square_completion
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonObservable.sharp_jet_upper
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonObservable.sharp_coefficient_attained
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonObservable.smaller_coefficient_fails
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonObservable.gradient_energy_square_completion
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonObservable.relative_gradient_energy_upper

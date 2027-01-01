@@ -1,0 +1,132 @@
+SMOOTH PATCH WINDOWS: THE BOUNDARY GAIN AND ITS LOCAL-GAP COST
+2026-11-16. Twelfth swarm round, parent derivation.
+Construction granted. Physical continuum Yang--Mills gap UNPROVED.
+
+1. Exact weighted finite-size identity in the original projection graph
+Use the original product-kinetic periodic path law and conditional
+projection defects P_i=I-E_i from SwarmWilsonFiniteSizeGap.txt. A site
+is one spatial-link variable with base point in four-dimensional
+space-time and one of three spatial orientations. Put H=sum_i P_i.
+Nonneighbor projections commute. Neighbor pairs satisfy
+
+ {P_i,P_j}>=-kappa(P_i+P_j),
+ kappa=beta/sqrt(beta^2+4 max(1,3exp(-beta^2/8))).
+
+Let w(z)>=0 have finite support, the same for all three orientations.
+Translate it over the original torus, large enough to avoid wrapping
+the support against itself, and define
+
+ H_x^w=sum_i w(base(i)-x)P_i,
+ s1=sum_z w(z), s2=sum_z w(z)^2,
+ c_w(d)=sum_z w(z)w(z+d).
+
+The sums and inner products are in the SAME actual path law. Suppose
+the exact weighted patch Hamiltonian has conditional gap at least nu_w
+uniformly in its original exterior collar. It has the same fiber kernel
+as the unweighted patch if w is strictly positive on that patch. Thus
+
+ sum_x(H_x^w)^2>=nu_w s1 H,
+ sum_x(H_x^w)^2=s2 H+sum_(i<j)c_w(base(j)-base(i)){P_i,P_j}.
+
+Cauchy--Schwarz gives c_w(d)<=s2, even for nonneighbors. Their positive
+anticommutators can therefore be discarded in the upper comparison.
+If w is symmetric under coordinate reflections about its center and
+coordinate permutations,
+the missing-neighbor coefficient is independent of site and orientation:
+
+ D_w=sum_(j neighbor i)[s2-c_w(base(j)-base(i))]
+     =10[s2-c_w(e1)]+2[s2-c_w(e1-e2)].                     (1)
+
+The two same-base perpendicular neighbors contribute zero; the remaining
+ten single-coordinate and two mixed-coordinate displacements give(1).
+Hence
+
+ H^2>=[nu_w s1/s2-kappa D_w/s2]H.                          (2)
+
+This is a valid weighted criterion with the weighted gap nu_w. It does
+not permit replacing nu_w by an unweighted gap multiplied by a guessed
+average weight. The projection algebra is unchanged, and no measure
+has been flattened or new interaction removed.
+
+2. A smooth discrete window with an inverse-square boundary term
+On z in{0,...,L-1}^4 take the integer distance to the cube boundary,
+
+ w(z)=min_alpha(z_alpha+1,L-z_alpha),
+
+and zero outside. This is a discrete tent window, with minimum positive
+weight1. Let m=ceil(L/2) and l_j=L-2j+2 for j=1,...,m. Its superlevel
+sets are nested four-dimensional cubes of side l_j. Layer counting gives
+
+ s1=sum_j l_j^4,
+ s2=sum_j(2j-1)l_j^4.                                    (3)
+
+The window changes by at most1 under a single-coordinate unit shift
+or under e1-e2. Its squared difference is therefore its absolute
+difference. Summing the symmetric differences of the superlevel cubes
+gives the exact discrete Dirichlet identities
+
+ s2-c_w(e1)=sum_j l_j^3,
+ s2-c_w(e1-e2)=sum_j(2l_j^3-l_j^2),
+ D_w=sum_j(14l_j^3-2l_j^2).                               (4)
+
+Consequently, as L grows,
+
+ s1~L^5/10, s2~L^6/60, D_w~7L^4/4,
+ s1/s2~6/L, D_w/s2~105/L^2.                               (5)
+
+The missing-neighbor term in(2) really improves from order1/L to
+order1/L^2. But the coefficient multiplying the local weighted gap
+also changes. Keeping it is essential for a valid physical conclusion.
+
+3. What the existing unweighted gap alone actually yields
+Let nu_L be the unweighted original-patch conditional gap. Since w>=1
+on the cube, H_x^w>=H_x and their kernels coincide; hence nu_w>=nu_L.
+Using only that information, condition(2) becomes
+
+                  nu_L>kappa D_w/s1,
+                 D_w/s1~35/(2L).                          (6)
+
+This still has inverse-linear threshold, with leading constant17.5
+instead of the indicator-window constant14. It would be incorrect to
+retain the inverse-square boundary term but silently drop s1/s2.
+
+There is no universal improvement nu_w>=c L nu_L based only on these
+assumptions. For independent conditional projections with product law,
+the unweighted gap is exactly1. The weighted gap is exactly min w=1:
+a centered function of a single boundary variable attains it. The
+example also respects positivity and finite-range commutation. It is
+not an interacting Wilson counterexample. It refutes that automatic
+replacement of the weighted gap by an average-rate estimate.
+
+For the actual Wilson problem, a better weighted criterion would need
+additional control of where the low modes live. Extended interior modes
+can benefit from the larger interior update weights; modes localized
+near the boundary may not. A proved such localization estimate, or a
+weighted treatment of rare bad collars, could supply information beyond
+nu_L. Equation(2) leaves that possibility open rather than assuming it.
+
+4. Relation to stronger general finite-size results
+Inverse-square finite-size methods do exist. Lemm and Lucia prove a
+critical inverse-square scaling with logarithmic corrections for general
+finite-range frustration-free systems, using refined projection-overlap
+estimates. Their stated setup has finite-dimensional local Hilbert
+spaces and gaps over families of subdomains, with boundary conditions
+explicitly distinguished. Our single-site space is L2(SU2), and our
+current input is a conditional block gap uniform over its collar. Those
+differences must be handled before importing their conclusion:
+https://arxiv.org/html/2409.09685v2
+
+This note neither asserts that such an extension is impossible nor
+claims it already follows from(2). It isolates the elementary weighted-
+window calculation, including its exact local-gap cost. The independent
+Chebyshev branch improves the passage from an auxiliary gap to physical
+time; that improvement does not on its own supply nu_w or nu_L.
+
+5. Verification and use in the next proof
+The companion probe reconstructs the four-dimensional windows directly,
+checks their autocorrelations against(3)--(4), independently enumerates
+the original14-neighbor displacements, and verifies exact weighted gaps
+in finite product projection models. All continuous-Wilson claims in
+this note are the algebraic implication(2) and its stated hypotheses.
+No continuum spectral computation or lower bound on a large-beta
+conditional Wilson block is supplied.

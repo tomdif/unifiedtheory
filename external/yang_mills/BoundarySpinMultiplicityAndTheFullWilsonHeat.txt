@@ -1,0 +1,263 @@
+Boundary spin multiplicity and the full Wilson heat
+
+Consider the original homogeneous, isotropic SU(2) Wilson measure on
+the aligned physical rectangle with N=2n spatial sites per direction
+and clock n or 2n. The fixed microscopic reflection-cell width L is
+chosen as in ElectricSpinMeasurementsAndPuncturedWilsonPlaquettes.txt,
+with even cell counts in the four directions. The coupling b tends
+to infinity like log N. The relevant estimates concern full thermal
+traces and the physical polar representation V of the original transfer
+K. Let T=K/lambda_0 be the Perron-normalized transfer and let a be the
+mesh. The spatial tensor factors below are the actual polar link
+factors, before passing to a representation with gauge singlet indices
+contracted. All constants are independent of N,b on this sequence.
+
+1. An area bound on the largest half-cut probability
+
+Use the spatial bipartition A,B by the tail of each positively oriented
+link. A consists of tails with 0<=x_1<N/2. At each vertex x_1=N/2
+just one A link is incident, namely the incoming first-direction link.
+Choose one such link over each of a fixed positive fraction of the
+transverse L by L cells. Use common interior residues so the temporal
+plaquette of every chosen link and its four adjacent three-cube caps
+lie strictly inside its own cell under one translated tiling. Call
+m the number chosen, m>=c_L N^2. They have distinct endpoints. At
+the clock n and its antipode the same choice is compatible with the
+periods of the tiles.
+
+Write rho_t=V K^t V^*/Tr K^t, t=n or 2n. In operator norm, both
+partial traces satisfy
+
+   ||Tr_B rho_t||, ||Tr_A rho_t|| <= (C_L/b)^m.                   (1)
+
+In particular the min-entropy (-log of the largest eigenvalue) on
+either half is at least m log(b/C_L). This bound can hold even if
+the entire physical heat is almost pure. Its two ingredients are
+the actual Wilson probabilities of the boundary labels and the
+dimensions imposed on both halves by Gauss's law.
+
+Use integer spin labels l=2j, dimension l+1. If alpha denotes a
+complete label string on the m edges, the electric insertion formula
+and the complete-deletion moment on separated cells give
+
+             Pr_(rho_t)(alpha) <= C_L^m prod_i p_b(alpha_i),
+    p_b(l)=z_b(l+1)^2 c_l(b),   c_l(b)=I_(l+1)(b)/I_1(b),        (2)
+
+where z_b=int exp[-b(1-Re U)]dU with probability Haar. Indeed each
+mark multiplies the path integral by p_b(l) exp[b s(p)] chi_l(p)/(l+1).
+The normalized character has modulus at most one, and the true
+expectation of exp[b sum s(p)] is <=C_L^m on the stated tiling.
+This is the positive disjoint-cap estimate in section 1 of the
+punctured-plaquette note; it allows m increasing. The rectangular
+two-temperature comparison used there works at aspect ratio 1:2:
+one can also separate the three long spatial directions into n-sided
+cubes by cutting their seams. This changes the log partition per site
+by O(b/n) at both temperatures. This supplies the same uniform constant
+in the original rectangular chessboard. No independence of the actual
+label outcomes has been assumed.
+
+Two bounds on the reference distribution are
+
+       sup_l p_b(l) <= C/sqrt(b),    sup_l p_b(l)/(l+1) <= C/b.   (3)
+
+For example, z_b<=C b^(-3/2) by the SU(2) Haar angle integral.
+The adjacent Bessel-ratio bound from OrthogonalWilsonSheetsAndThe-
+PhysicalCubeEntropySeed.txt, section 1, gives
+c_l<=exp[-sum_(j=1)^l asinh((j+1/2)/b)]. Up to l<=b this is at
+most exp(-c l^2/b); for l>b the remaining factors cost exp(-c)
+per additional order. These bounds imply (3).
+
+At the m selected vertices the site group G=SU(2)^m acts on A by
+the product of the single endpoint actions on the m crossing links.
+By Peter-Weyl, label alpha therefore carries an irreducible G
+representation of dimension d_alpha=prod_i(alpha_i+1), with an
+unrestricted multiplicity space. The physical vectors are fixed by
+the diagonal G acting jointly on A,B. Thus the label on the B side
+is its dual (equivalent for SU(2)). On either half the reduced state
+commutes with G, so its block is (I_(d_alpha)/d_alpha) tensor
+sigma_alpha, with Tr sigma_alpha=Pr(alpha). Consequently its largest
+eigenvalue is bounded by sup_alpha Pr(alpha)/d_alpha. Equations
+(2)-(3) prove (1). The representation decomposition is the standard
+boundary-representation mechanism for lattice gauge states; see
+W. Donnelly, Phys. Rev. D 85 (2012) 085004,
+https://doi.org/10.1103/PhysRevD.85.085004 . The weak-coupling
+operator bound (1) also uses the homogeneous Wilson estimate (2).
+
+2. Direct suppression in the unmodified transfer
+
+For ANY rank-D orthogonal projection R on either half (shown on A),
+
+       || T^(1/2) V^* (R tensor I) ||^2 <= D (C_L/b)^m.           (4)
+
+This is an operator bound. It does not require a nonzero lower
+bound on the thermal purity or a bound on the number of slow states.
+In fact the unnormalized pure state of V T^(1/2) v, for any physical
+unit v, has the same label bound (2), now with an inequality for
+unnormalized masses. To prove it, insert the joint electric projection
+inside the kinetic convolution between the two magnetic half-weights.
+The resulting one-step kernel divided by lambda_0 is the quadratic
+form for exactly these unnormalized masses. Its absolute path kernel
+is dominated by prod_i p_b(alpha_i) times the nonnegative kernel K_del
+inserting exp[b sum_i s(p_i)] at one interface.
+
+The repeated-time argument in section 5 of the punctured-plaquette
+note gives ||K_del||/lambda_0<=C_L^m for this packed set. More
+explicitly, repeat the same pattern at every tick of a long even
+time cover q. Apply the three spatial chessboards with m marked
+spatial cells. The fully spread pattern is one marked edge per
+spatial cell at every tick. The four transverse caps and their shared
+end faces give 4 S_mark<=7(S_all-S_mark), so deletion is bounded by
+the partition at coupling (4/11)b in the unnormalized path integral.
+The normalized log-partition change per site is O(1) on the large
+even covers by the same two-temperature estimate. The chessboard
+power m L^3/N^3 yields an upper bound exp(C_L m q) on the repeated
+marked/unmarked ratio. Even q-th roots recover the stated operator
+bound. The marked temporal kernel with those prices deleted is
+self-adjoint; comparison on absolute input/output wavefunctions
+also bounds the original signed spin insertion. All scalar factors
+in the normalized kinetic transfer cancel in the trace comparison.
+
+The half-state of V T^(1/2)v is invariant under G in the same
+way as in section 1, proving that its reduced operator norm is at
+most (C_L/b)^m. Its weight on R is therefore at most D(C_L/b)^m.
+Taking the supremum over v and using the adjoint proves (4).
+
+As consequences, every normalized physical vector of H=-log(T)/a
+in the band [0,E] has polar half-state operator norms bounded by
+exp(aE)(C_L/b)^m, by applying the result to its T^(-1/2) pullback.
+For every ambient unit vector f of Schmidt rank D across this split
+and any clock t>=1 in fine steps, its true Perron-normalized heat obeys
+
+        <f, V T^t V^* f> <= D (C_L/b)^m.                         (5)
+
+Take R to support the A factors of f and use T^t<=T. A projection
+R tensor I also captures at most D(C_L/b)^m of the complete
+normalized thermal trace in (1), independently of the dimension
+on the other side. The same statements hold with A and B reversed.
+They cover spatially separable trials with arbitrary basis functions
+on each half. A contracted singlet tensor already carries many spatial
+Schmidt directions and is not subject to a bound in terms of the
+number of parameters in its formula.
+
+The area bound also survives normalization at a positive physical
+reference for a calibrated preparation. For f in the original physical
+space put C(t)=<f,T^t f> and assume C(t)>0. The unit heat state
+u=V T^(t/2) f/sqrt(C(t)) has half-state operator norm at most
+
+   (C_L/b)^m C(t-1)/C(t) <= (C_L/b)^m [C(0)/C(t)]^(1/t).        (5a)
+
+Indeed use the unnormalized half-state estimate for one remaining
+half-tick with v=T^((t-1)/2)f. The last inequality is log convexity
+of the positive spectral moments. If t is of order 1/a and the log
+preparation cost is o(1/a), the last factor tends to one, including
+when C(t) itself vanishes at cutoff-dependent normalization. It
+follows that a fixed-fidelity spatial Schmidt approximation to these
+already normalized true heat states needs rank growing at least as
+(b/C_L)^m up to constants. In particular, (4) cannot be evaded by
+moving such a row truncation past the positive reference-time filter.
+
+2a. The original spatial wavefunction and the full clock
+
+These conclusions also apply directly to the magnetic (original link
+coordinate) cut without using V. In this representation a second
+transfer half-step is used, and the boundary multiplicity exponent can
+be made explicit. At x_1=N/2 select the crossing positive links over
+the checkerboard sites x_2+x_3 even. At the other boundary x_1=0
+repeat the construction: now the incoming first-direction link is
+the sole B link and the five others belong to A. In both cases the
+selected link's spin gives the common representation label of the two
+halves at that vertex. No two of the selected links share a magnetic
+face, including across the torus seam, for even N>=6. There are exactly
+m_0=N^2 links on the two boundaries combined.
+
+WeakElectricRotationsAndPhysicalAdjointPlaquetteExcitations.txt,
+sections 1-3, gives for the unnormalized magnetic wavefunction Tv,
+||v||<=1, the following mass of a prescribed joint spin string,
+
+     Pr_(Tv)(alpha) <= prod_e
+       [C d_e^2 b^(-3/2) exp(-c min(d_e^2/b,d_e))],  d_e=1+alpha_e.
+
+In that note the factor exp(2aE) arises solely when one writes a
+normalized band wavefunction as T v with ||v||<=exp(aE). Its analytic
+rotation and character inversion already give the displayed bound for
+any Tv with ||v||<=1. Divide by prod d_e as in section 1, using the
+G-singlet condition on the two halves. The maximum resulting bound
+over every full string is (C/b)^m_0. The half-state norm and its adjoint
+consequences thus hold in the original wavefunction variables:
+
+    ||T (R tensor I)||^2 <= D (C/b)^(N^2),
+    <f,T^t f> <= D (C/b)^(N^2),           t>=2,                 (5b)
+
+for R of rank D on either half or f normalized of Schmidt rank <=D.
+Here T is understood to be extended by zero away from the physical
+space. A normalized original heat state at t>=2 has half-state norm
+bounded by (C/b)^(N^2) times C(t-2)/C(t), which is at most the same
+bound times [C(0)/C(t)]^(2/t). A band state instead incurs exp(2aE).
+
+For the true thermal state T^t/Z_t in these original magnetic cut
+coordinates write Z_s=Tr T^s (Perron-normalized). Decompose T^t into
+unnormalized vectors T v from the spectral decomposition of T^(t-2).
+For t=n or 2n and sufficiently large n this gives the marginal norm
+upper (C/b)^(N^2) Z_(t-2)/Z_t. Log convexity on [1,t] yields
+
+   log[Z_(t-2)/Z_t] <= 2[log Z_1-log Z_t]/(t-1)
+                     <= 2 log Z_1/(t-1).
+
+The one-tick Haar-pivot estimate of AdjacentWilsonPartitionRatios-
+FromTheOneTickPhysicalTrace.txt, section 2, gives log Z_1<=C N^3+
+(9/2)log b+C. At t of order N the cost is only exp(C' N^2), which
+can be absorbed into the constant raised to the power N^2. Hence on
+the actual homogeneous rectangular heat in its original wavefunction
+cut both partial traces have operator norm <=(C'/b)^(N^2). This
+argument uses the even spatial torus assumptions of the cited magnetic
+rotation bounds and does not use the electric-polar placement of the
+observed spin projectors.
+
+3. Which off-diagonal electric rows feed the actual heat norm
+
+Here one can pack a positive density of the full spatial slice,
+m>=c_L N^3, as in ElectricDephasingAndPostselectionAtThePhysical-
+WilsonPurity.txt, section 3. Write P_alpha for the complete chosen
+spin string on a cut. The normalized physical Hilbert-Schmidt weight is
+
+ W_(alpha,alpha')=||P_alpha V K^n V^* P_(alpha')||_HS^2 / Tr K^(2n).
+
+It is the positive joint probability of the two exact polar insertions
+at antipodal interfaces in the doubled N^4 torus. For any subset J of
+the packed edges the cited two-interface deletion bound, summing out
+all other labels from the observables before applying the bound, is
+
+ Pr_W(alpha_J=l,alpha'_J=k)<=C_L^(2|J|) prod_(i in J) p_b(l_i)p_b(k_i).
+
+The cited note uses this to bound loss on exact dephasing. More
+generally, each row alpha may select an arbitrary set of at most D
+output label strings, even when that selection depends on the full
+alpha. Summing first over outputs and using (3), then over the input
+strings in their product reference, gives
+
+   sum_(alpha,selected alpha') W_(alpha,alpha')
+                                  <= D (C'_L/sqrt(b))^m.           (6)
+
+The rule here depends on the indicated incoming labels and includes
+all unobserved multiplicity spaces of the selected output strings.
+It makes no assumption of a band in spin, or of a common output
+list for different inputs. For a width h>=0 and an integer 1<=k<=m
+the fraction on histories with |alpha_i-alpha'_i|<=h at at least
+k sites is at most
+
+             binom(m,k) [ C'_L (2 floor(h)+1)/sqrt(b) ]^k.        (7)
+
+For a prescribed k-site subset, sum each outgoing p_b within that
+window, then sum the incoming product probabilities. The subset union
+bound proves (7). Even a rule permitting arbitrary changes on most
+of the slice has vanishing weight if it requires such a window of
+width o(sqrt(b)) on a fixed positive fraction. These are relative
+estimates with the actual full physical-clock denominator. They
+apply before any assertion of a small or large global purity.
+
+Equations (4)-(7) constrain reductions to small spatial row spaces
+or explicit lists of electric histories. They do not control the
+coherent sum of the remaining off-diagonal blocks. A relative
+empty-slab correlation bound for calibrated sources or a thermal
+entropy upper below the physical rectangular threshold still requires
+that interacting estimate. No continuum mass gap is inferred.

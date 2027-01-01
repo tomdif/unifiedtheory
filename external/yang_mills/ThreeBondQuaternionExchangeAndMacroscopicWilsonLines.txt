@@ -1,0 +1,486 @@
+19 November 2026. A pinned SU(2) Wilson path of arbitrary length
+
+Let a row consist of positive mu-links at consecutive roots in a
+transverse direction nu. Freeze all other links in the original
+four-dimensional Wilson measure. There is one shared plaquette
+per neighboring pair and no other pair interaction. On this open
+path independent changes of orthogonal coordinates on S^3 absorb
+the bond transports. The conditional density is consequently
+proportional to exp(sum h_i.x_i + b sum x_i.x_(i+1)). The h_i
+are the actual exterior fields. An endpoint can include a fixed
+neighbor, and a three-site interior conditional center has |h_i|<=4b.
+
+There are absolute c>0 and k<infinity such that, for any length
+N, every choice of pins, and b>=0, its unit-rate single-site
+conditional refreshes have spectral gap
+
+                   gap >= c (1+b)^(-k) exp(-9b/2).                (1)
+
+The following proof gives k=7 using the three-site input specified
+in part 2. This also holds for a conditional subinterval of the
+same row. No periodic closing bond is included.
+
+1. Three bonds, two copies, and one imaginary quaternion
+
+K(x,z) denotes the three-bond kernel obtained by integrating two
+intermediate spins with any prescribed linear fields. Its positive
+cross ratio obeys, uniformly over all four endpoints and both fields,
+
+     K(x,z) K(x',z') / [K(x,z') K(x',z)] <= A_b,
+                 A_b = C (1+b)^2 exp(3b).                        (2)
+
+To see this, in each interior pair of two independent Haar paths
+write the replicas as c+v,c-v and c'+w,c'-w. Conditional on the
+midpoints, the lengths of v,w are fixed and their directions are
+independently uniform on the unit two-spheres in the respective
+orthogonal three-spaces. This follows from rotation invariance of
+Haar probability on S^3. Degenerate midpoints form a null set.
+Write u=(x-x')/2, d=(z-z')/2. Both pairings of the endpoints have
+the same midpoint action and the same linear-field terms. The only
+variable score in the numerator, with common factor 2b, is
+
+                   M = u.v + v.w + w.d.
+
+Swapping the right endpoints replaces d by -d. Take a maximizer
+for the numerator at the given midpoints. Choose a unit imaginary
+quaternion j perpendicular, as a vector of three real components,
+to the two linear equations c.(j v)=0, c'.(j w)=0. Such a j exists
+by dimension. Left multiplication by j is skew and orthogonal.
+For either common sign rotate v by left multiplication with
+exp(+/-j pi/3) and w with exp(+/-2j pi/3). The rotated choices are
+admissible with the same midpoints and lengths. The mean swapped
+score across the two signs is M/2: the first bond has mean cosine
+1/2, the middle bond sees the relative angle pi/3, and the last
+bond sees cosine -1/2 together with the endpoint sign change.
+Thus the difference between the two maximal scores is <=M/2<=3/2.
+On the two unit direction spheres the swapped score has uniformly
+bounded Hessian, including when the difference lengths are small.
+A pair of caps of radius (1+b)^(-1/2) around its own maximizer
+has product probability >=c(1+b)^(-2), and the exponent there
+is within a universal constant of its maximum by Taylor's theorem.
+Upper-bound the numerator by its maximum, lower-bound the denominator
+by these caps, and integrate both sides in their common midpoints
+and common positive weight. This proves (2).
+
+The exponential coefficient in (2) is sharp. Set both fields to
+zero and take x=z=-x'=-z'. The maximal single-path dot sum is 3
+for coincident endpoints and 3/2 for antipodal endpoints. For the
+latter, consecutive spherical distances have sum >=pi; they can
+be decreased to sum pi, then cos A+cos B+cos C=1+4 sin(A/2)
+sin(B/2)sin(C/2)<=3/2. Equal angles on a great circle attain it.
+The compact Laplace principle gives a cross-ratio exponent of 3.
+
+2. Splicing across a two-site conditional buffer
+
+On an n-site interval take independent samples X,Y. For k=0,...,n
+form Z_k by taking sites <=k from Y, sites >k+2 from X, and drawing
+the remaining one or two sites from their TRUE joint conditional
+given those two fragments. Include X and Y as the endpoints of
+the sequence (Z_n is already Y). For interior k the fragments have
+the product of their true marginals. In the actual fragment law the
+only interaction between them is precisely K of (2). To compare
+the product marginals to their actual joint law, exchange fragments
+in two independent copies, use the pointwise cross-ratio bound (2),
+and integrate the complementary pair. Filling the buffer with the
+actual conditional preserves this domination. At the ends only
+one fragment is present, giving domination constant 1. Draw all
+buffers with the same X,Y, independently conditionally on X,Y.
+
+Adjacent splices differ on at most three consecutive sites and
+share the exact exterior to those sites. Thus after subtracting
+the SAME true three-site conditional mean on each side, the mean
+squared change is <=4 A_b times the associated conditional variance,
+integrated under the original law. The first transition out of X
+uses at most two sites. By Cauchy--Schwarz on n+1 changes and the
+independent endpoint identity for variance, one obtains
+
+        Var(f) <= C (n+1) A_b (1+b)^4 sum_i E Var_i(f).           (3)
+
+Here each site occurs in a bounded number of consecutive triples.
+The three-site input is the following argument. Given its middle
+q the two leaves are independent. The true q marginal has density
+exp(H.q) Z(|K_-+bq|) Z(|K_++bq|), |H|<=4b. The two-axis spherical
+Poincare bound in TwoOverlappingWilsonStarsAtPhysicalAccuracy.txt,
+part 1, is <=C(1+|H|^2). For a function f of the leaf pair,
+|grad E[f|q]|^2 <= 2 b^2 Var(f|q) by differentiation and the
+trace covariance of the two conditionally independent unit spins.
+Total variance gives squared maximal correlation <=1-1/[1+
+2C b^2(1+16b^2)]. The gap for the two-block sum is at least half
+this deficit; the individual leaf projections dominate the joint
+leaf update by conditional product structure. This gives
+c(1+b)^(-4) for every triple. One and two links satisfy this
+bound as well, by UniformTwoLinkRelaxationForAllWilsonPins.txt.
+
+3. Every length using overlapping interval updates
+
+For a positive kernel with cross ratio bounded by A, the total
+variation distance of two normalized rows with an arbitrary common
+positive terminal weight is at most rho=(sqrt(A)-1)/(sqrt(A)+1).
+Indeed the density ratio lies in [l,u] with l<=1<=u and u/l<=A.
+Bounding its absolute deviation by the secant on [l,u] gives
+TV<=(u-1)(1-l)/(u-l), maximized at l=1/sqrt(A), u=sqrt(A).
+Set A=A_b from (2). In an interval with the same right boundary
+and changed left boundary, sample consecutive three-bond endpoints
+from left to right. The conditional row is K multiplied by a common
+right message. Use maximal coupling until the endpoints agree, then
+draw coincident endpoints thereafter. Given the endpoints fill in
+the two intermediate spins, coupling identically when both endpoints
+agree. Each full triple starting after j triples contributes at most
+3 rho^j expected disagreements. A terminal stretch of one or two
+sites has the same bound with coefficient 2. The right-to-left
+argument is identical. One changed exterior neighbor therefore
+creates at most xi=5/(1-rho) expected site disagreements in any
+length. This estimate allows the single-site fields at the ends to
+include the unchanged opposite pin.
+
+Let M=ceil(4xi). Use all intervals [u,u+M-1] intersected with
+[1,N], u=2-M,...,N, updating each at rate 1/M. Every site belongs
+to M updates, counted with multiplicity near the ends. For two
+configurations differing at one site those M updates coalesce the
+disagreement. At most two other intervals see it as an adjacent
+exterior pin and each causes at most xi extra expected Hamming
+disagreements. All other intervals can be coupled identically.
+Choosing one interval uniformly (J=N+M-1 choices) gives expected
+Hamming factor <=1-(M-2xi)/J. The triangle inequality for the
+coupling metric extends this to all starting pairs. Iteration gives
+osc(P^t f)<=2 N ||f||_infty [1-(M-2xi)/J]^t for bounded f.
+For the self-adjoint positive random-update P the spectral
+theorem on bounded centered f then gives a centered L2 spectral
+radius <=1-(M-2xi)/J; bounded functions are dense. Accordingly
+the rate-1/M interval generator (J/M)(I-P) has gap >=1/2.
+This transfer from the coupling estimate does not require a
+uniform lower bound on point probabilities of continuous spins.
+
+By (3) in each conditioned interval and the exact M-fold coverage,
+the interval generator is <= C(M+1) A_b (1+b)^4 times the original
+single-site generator. Since M<=C sqrt(A_b), this proves (1).
+
+4. Consequences at fixed positive physical side
+
+Take a positive-density packing of parallel separated rows in a
+fixed bulk subbox of the original pinned L^4 box. Their lengths
+can be proportional to L. Their conditional measure factors at
+fixed retained variables. If w>=w0>0 there, (1) and tensorization
+give H >= g(I-P) with g=c w0(1+b)^(-7) exp(-9b/2). Here P averages
+all of these complete rows, for every exterior of the pinned box.
+With b/log L -> c_G=11/(3 pi^2) and aL -> R>0, one has
+
+               L^2 g >= L^(2-33/(2 pi^2)+o(1)) -> infinity.
+
+A unit state with stochastic energy <=D/L^2 thus has squared
+distance from the retained subspace <=D/(L^2 g). The Schur
+comparison of LocalApproximationToTheEliminatedWilsonGenerator.txt
+continues to hold after eliminating whole rows of positive physical
+length. The constant 5/4 still must be exceeded by the remaining
+interacting generator. This estimate is for rows deep in the box;
+weights of order 1/L do not give the same physical margin by (1).
+
+Alternatively use aligned active intervals with n=floor(L/log L)
+in those rows and equal intervening vacant intervals as in part 4
+of that note. Part 2 there gives norm error o(L^-2) using
+m<=L^((9/4)c_G+o(1)) layers, independently of n. The actual added
+physical range O(a(n+m)) tends to zero. For whole macroscopic rows
+the exact conditional projection itself has macroscopic range.
+
+These conclusions use the stated coupling normalization and are
+finite-regulator statements for the homogeneous Wilson action.
+The single-link generator is a stochastic sampler. A uniform
+lower estimate for collective modes of the retained interacting
+links and the continuum reconstruction remain independent issues.
+
+5. Eliminating a connected path through a three-dimensional bulk region
+
+Straightness is unnecessary in (1). The exact sufficient geometric
+condition is that the incidence graph on the hidden links be an
+induced open path, with one shared face per successive pair, and
+all other incident faces unary. With all links parallel to mu this
+is exactly an induced nearest-neighbor path of roots in one
+transverse three-dimensional coordinate plane. A right-angle turn
+does not change its heat-bath or three-bond analysis. The bond
+transports may differ on every step and can be absorbed recursively.
+
+In an interior transverse cube place a coarse cubic grid of M^3
+vertices at spacing 2, M comparable to L. Traverse all vertices
+once along a nearest-neighbor Hamilton path (snake each row, reverse
+the ordering on successive layers). Subdivide each traversed edge
+at its midpoint. The resulting 2M^3-1 selected roots form an
+induced fine-lattice path. Two distinct midpoints have even
+coordinate-sum parity, so cannot be neighbors. Two distinct coarse
+vertices are also nonadjacent. The only coarse vertices adjacent
+to a midpoint are the two endpoints of its chosen edge. Thus the
+only edges induced on these roots are precisely those of the path.
+Repeat in each interior mu layer, selecting mu-links. Distinct
+layers do not have a common plaquette with two selected mu-links.
+One consequently eliminates a fixed positive fraction of all box
+links, in connected components each of size of order L^3 and
+diameter of order L. The floor g and the distance-to-retained
+estimate in part 4 are unchanged. This construction does not
+turn a transverse sheet with all its bonds active into a chain.
+
+6. A finite-range test after eliminating whole macroscopic components
+
+Use the color-thinned full H_s of LocalApproximationToTheEliminatedWilsonGenerator.txt,
+with norm <=F=K/s, s=1/(1+b). Let delta be its centered gap.
+Independently thin the sum of just the hidden original terms
+with the same colors, obtaining J_s with kernel exactly ran(P).
+Both H_s >= g' (I-P) and J_s >= g'(I-P) hold for
+g'=g/(1+18s+sg) by the comparison in that note. Set
+
+  t=(log L)^2/g',       D_t=H_s(I+tH_s)^(-1),
+  lambda_t=inf { <v,D_t v>: Pv=v, v centered, ||v||=1 }.
+
+Here t g' tends to infinity and t/L^2 tends to zero. Always
+lambda_t>=delta/(1+t delta). For delta<g', the other direction is
+
+    lambda_t <= delta (1+1/sqrt(tg'))^2 / (1-delta/g').           (4)
+
+Take a centered unit approximate minimizer f for H_s, of energy d.
+Then ||(I-P)f||^2<=d/g' and <f,D_t f><=d. Since ||D_t||<=1/t,
+the triangle inequality for ||D_t^(1/2)Pf|| gives the numerator
+in (4) with d in place of delta. Divide by ||Pf||^2>=1-d/g'
+and let d decrease to delta. On any subsequence where either
+scaled gap is bounded, these inequalities force the other to be
+bounded and give the same limiting scaled gap. If neither has a
+bounded subsequence both diverge. Thus the strict threshold
+liminf L^2 gap>5/4 is equivalent for H_s and this retained test.
+H_s itself preserves the same test as the original generator.
+
+There is a positive polynomial approximation to P D_t P in the
+ambient operator norm. For the line generator approximate P by
+U=r_k(J_s), with residual r_k at zero equal to 1 and its norm on
+[g',F] <=eta via the Chebyshev polynomial in part 2 of the local
+approximation note. For D_t use the analogous residual r_m on
+[1/t,F+1/t]. Put p(y)=(1-r_m(y))/y and V(x)=x p(x+1/t)/t.
+Thus V(x)=(x/(1+tx))(1-r_m(x+1/t)) is nonnegative on [0,F],
+vanishes at zero and differs from x/(1+tx) by at most eta/t.
+Fix eta=L^-4. Then ||U-P||<=eta and ||U V(H_s) U-P D_t P||
+<=C eta/t=o(L^-2). The approximation annihilates constants
+exactly. It tests the centered retained space used in (4).
+It need not approximate the high-energy spectrum of the Schur
+complement. The needed degrees are O(sqrt(F/g') log L) and
+O(sqrt(1+tF) log L), respectively. Acting on cylinder functions
+the radii add, since U is applied twice and V once. The total
+radius in fine spacings is at most
+
+                 L^(33/(4 pi^2)+o(1)) = L^(0.8359...+o(1)).
+
+It therefore vanishes in physical units, including for the winding
+open paths of part 5. This bound uses the original coplaquette
+metric for both polynomials, without an effective adjacency
+assumption on the remaining variables. A lower bound for (4)
+over those variables at fixed positive physical box size remains
+to be proved.
+
+7. One neighboring link can change order b center-neutral readings
+
+The next putative contraction would update a whole row in response
+to a change on a neighboring parallel row. The ordinary disagreement
+count from part 3 cannot be used for this step uniformly in pins.
+There are actual exterior choices differing on ONE link such that
+every coupling of the two conditional row samples has expected
+disagreements on at least c min(N,b) local adjoint plaquette readings
+for b>=16 and N>=3.
+The bound applies even when disagreements are counted only if the
+two gauge-invariant, electric-center-neutral readouts are unequal.
+
+To realize this choose a straight interior row of N parallel links.
+Set all transverse transports to the identity. Each non-chain
+face contributes one freely chosen parallel exterior link as a
+unit staple; these are distinct across all the row sites, including
+the two endpoints. At every site other than a selected middle site
+choose these four external staples (five at the endpoints) to sum
+to zero, keeping one equal to 1; this is possible by pairing the
+remaining terms or using three coplanar unit vectors summing to
+zero. At the middle site choose three staples summing to zero,
+one of them 1, and take the remaining staple equal to 1 in the
+first configuration and to a fixed unit imaginary quaternion i
+in the second. The two exteriors differ only on this parallel
+link. Now the row has linear field b e, e=1 or i, at the middle
+site and zero elsewhere. The fixed unit staple at each site
+gives a local adjoint plaquette reading X(q)=4 Re(q)^2-1 there.
+
+The unconstrained row has Haar marginal at its middle and,
+conditionally there, successive independent isotropic increments
+with density exp(b Re q)/Z(b) along both arms. The additional
+middle-site field gives it the same one-increment law translated
+by e. The adjoint representation has dimension 3; the normalized
+character multiplier of one increment is
+
+       r_2=I_3(b)/I_1(b)=1-4 I_2(b)/(b I_1(b)) >= 1-4/b .
+
+This follows either by the S^3 character integral and the Bessel
+recurrence, or by integrating sin^2(theta) exp(b cos(theta)) by
+parts. At distance d the two expected readings are respectively
+3 r_2^(d+1) and -r_2^(d+1), since these are the adjoint characters
+at 1 and i. As X ranges from -1 to 3, any joint realization must
+disagree there with probability at least r_2^(d+1). For b>=16
+and d+1<=b/8 this probability is >=1/2. Summing across the row
+proves the claimed lower bound, with an absolute constant for
+N>=3. It is a worst-case conditional statement in the original
+Wilson law. A suitably averaged multirow contraction could still
+hold. Unit Hamming influence with a uniform O(1) price for a
+single transverse update is already contradicted by these actual
+neutral plaquettes. The path estimate controls rapid conditional
+mixing along a row without controlling this transfer between rows.
+
+8. Closed paths, including a winding row on the physical torus
+
+If an induced path closes with precisely one final pair bond,
+the twists of its transports need not multiply to identity. For
+N>=M+2, with M as in part 3, (1) still holds with the same absolute
+constants for this closed system, including arbitrary total twist.
+Use the N circular windows of length M. Each is an open interval
+with both outside neighbors pinned and its transports can be absorbed
+within that interval. Its comparison (3) and the two boundary
+influence estimates of part 3 are uniform in these two fixed values.
+Each starting discrepancy is overwritten by M windows and neighbors
+exactly two additional windows. The Hamming and L2 proof now goes
+through with J=N and the same coverage M. In particular a straight
+cycle of parallel links wrapping a transverse periodic direction of
+N comparable to 1/a obeys (1), since M=O((1+b)exp(3b/2))=o(N)
+along the stated trajectory. This is a statement about conditional
+relaxation of actual periodic variables including their winding
+dependence, with no seam term estimated by a density comparison.
+
+9. Exponential decay in Euclidean time for the integrated histories
+
+One can use the Euclidean time direction itself as nu. In a pinned
+slab choose a separated packing of open time histories of spatial
+links, with one fixed spatial link per history. Condition on the
+remaining links W (including the temporal links). Given W, different
+selected histories are independent. Fix F on the past and G on the
+future at a separation of d time ticks in that slab. They may also
+depend arbitrarily on W. Uniformly in W, in L^2 one has
+
+  |Cov(F,G | W)| <= rho^floor(d/3)
+       sqrt[Var(F|W) Var(G|W)],     rho=(sqrt(A_b)-1)/(sqrt(A_b)+1).
+
+Indeed a three-step conditional transition has the kernel in (2)
+with left and right messages. Its forward and reverse conditional
+expectations each contract the oscillation of bounded functions by
+rho from the normalized-row estimate in part 3. Their round trip
+is a positive self-adjoint Markov operator; iteration and the
+spectral theorem as in part 3 give centered L2 operator norm <=rho^2
+for the round trip, thus <=rho for the one-way regression. Compose
+the three-step transitions along the Markov chain. The remaining
+one or two steps have norm at most one. Conditional regressions of
+the two endpoint histories onto their facing slices also have norm
+at most one. Finally the centered tensor product transition norm
+is at most the maximum of the individual centered norms, by the
+orthogonal decomposition into constant and centered factors for
+independent histories. This accounts for nonlinear readings of the
+entire selected array with no factor for the number of histories.
+
+Consequently the difference between Cov(F,G) and
+Cov(E[F|W], E[G|W]) is bounded by the same exponential times
+sqrt(E Var(F|W) E Var(G|W)), by total covariance. For d of order
+T/a the exponential rate in physical time is at least
+c/[a(1+b)exp(3b/2)], which tends to infinity on the stated
+trajectory. The residual covariance of the two conditional means
+is the part for which there is no such estimate. This inequality
+is about separation in Euclidean time of the actual conditional
+Wilson law; (1) separately measures relaxation of a stochastic
+sampler. Confusing the two gaps would lose the residual covariance.
+
+10. Interacting four-dimensional slabs joined by the actual Wilson paths
+
+The temporal estimate survives arbitrary interactions and arbitrarily
+slow internal dynamics inside intervening full slabs. Here is one
+geometry, with its required conditioning specified explicitly.
+In a finite open time box alternate full Wilson slabs with corridors
+of h=3k bonds. Leave all fine variables inside the full slabs free.
+In the interior of each corridor leave a separated collection of
+spatial-link time histories free, a fixed positive fraction is
+possible. Fix its remaining links W, including the temporal links
+of every corridor bond. Choose the intermediate spatial links so
+that different histories have no common plaquette. Each history
+joins one spatial link on the left full slab to one on the right.
+The action then has internal slab factors with arbitrary strengths,
+and, after integrating the intermediate histories, only the product
+of their h-bond kernels couples successive full slabs. Unary terms
+at both ends can be included in the respective slab actions.
+
+For clarity, the log cross-ratio of one such h-bond kernel is at
+most (A_b-1)rho^(k-1). In its last three-bond segment fix the two
+possible terminal values z,z'. The ratio of its kernels, as a
+function of the penultimate endpoint, can be scaled to lie in
+[1,A_b] by (2). With the common terminal message for z', the
+penultimate distributions for different initial values have total
+variation <=rho^(k-1), by the forward couplings in part 3.
+The absolute difference of their expectations of that ratio is
+<=(A_b-1)rho^(k-1), and each expectation is >=1. This bounds
+their log ratio as claimed. The argument is uniform in the
+inhomogeneous fields of the whole corridor.
+
+For p paths across one corridor the log cross-ratio of the transfer
+between ENTIRE microscopic slab configurations is consequently
+<=p(A_b-1)rho^(k-1). Each internal slab action cancels in this
+ratio. Arbitrary incoming or outgoing slab messages also cancel.
+The same forward/reverse L2 argument as in part 9 gives, per
+corridor, a centered contraction factor at most
+
+         q = tanh(p(A_b-1)rho^(k-1)/4).
+
+There is no assumption on the gap of an internal slab. Past/future
+tests on collections of full slabs separated by j such corridors
+therefore have conditional maximal correlation <=q^j. For p<=C L^3
+and the stated logarithmic trajectory, h/[(1+b)e^(3b/2) log L]
+tending to infinity suffices to make q smaller than every power
+of L. For instance choose h near L^0.65 and full slabs of duration
+near L^0.8 fine ticks. Then the conditioned corridors occupy a
+vanishing fraction of space-time and many of them fit in a fixed
+positive physical time interval. A separator that conditions on
+a complete time slice already gives exact conditional independence
+by the Markov property. The point of this comparison is that all
+selected histories transmit between fully fluctuating slabs and
+the bound accounts for that transmission. It still leaves the
+correlation of the means conditioned on the retained corridor
+variables W. Their density tending to zero does not bound that
+correlation.
+
+11. Why the straight coarse-link estimate does not remove that last term
+
+One might try to replace the fine corridor readings W by the long
+straight-link products Z, using the upper bound on slow-state
+projection proved in CoarseWilsonLinkArraysInEveryPinnedPhysicalBox.txt.
+The replacement fails uniformly on gauge-invariant L2 functions of W.
+Take any elementary plaquette in W consisting of four freely sampled
+links of the original finite box. Center and normalize its adjoint
+trace X in the true Wilson measure. Its variance is positive at finite
+b by full support and nonconstancy. For any array of edge-disjoint
+straight segments of lengths >=h with h/[(1+b)log L] tending to
+infinity, its centered projection satisfies, for every p>0,
+
+       ||P_Z X||_2 <= C_p L^-p,       ||X||_2=1,    P_W X=X.
+
+Indeed use one staggered private group from part 2 of the coarse-link
+note, removing the four plaquette links from that group if present.
+Conditional on the complement, X is known. Each segment still has
+at least floor(h/8)-4 independent private links with vMF tilt <=6b.
+Their product Fourier estimate implies that the entire conditional
+Z density and its marginal both differ from product Haar by
+O_p(L^-p) uniformly. For centered unit F(Z) this bounds the
+conditional mean of F; pairing with X gives the estimate even
+after normalizing its variance. In particular the norm of
+(I-P_Z)(P_W-P_1) is at least sqrt(1-C_p^2 L^(-2p)) in the
+invariant sector (interpreting P_Z on invariant inputs for arrays
+of open paths, with the usual gauge-covariant endpoint action).
+
+The row influence example in part 7 also survives equality of the
+coarse array as a function of a given row configuration. If the
+changed exterior mu-link is observed, compensate its change on
+another collinear mu-link in the same observed segment, adjusting
+that link by the group product equation. The other link has a
+different mu-coordinate from every member of the fluctuating row,
+so it meets none of its links in a plaquette. It enters no other
+observed segment by edge-disjointness. Thus the two exteriors have
+the same coarse products for every common choice of row links and
+still induce the different conditional neutral readings of part 7.
+If the changed exterior link is unobserved, no compensation is
+needed. This concerns a single disjoint array at a time.
+
+These two facts rule out directly substituting Z for W on all
+sources. The local normalized plaquette in the first test has
+no asserted small stochastic energy. A bound on the retained
+component specifically of physical low-energy sources is still
+compatible with both examples.

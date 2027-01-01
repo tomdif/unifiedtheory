@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "status": "row_forcing_gaussian_obstruction_checks_passed",
+  "script_sha256": "0c715193e1538a76dda48ba8876c4e32c4be84c4cadbbbf073409de89956845b",
+  "dependency_sha256": {
+    "scripts/probe_yang_mills_axis_frame.py": "83c285239ab64ad81c365e9edcf8e22ec6f4218c72fc4863b3e085db78fa738e"
+  },
+  "numpy_version": "1.26.4",
+  "lean_verified": false,
+  "nonabelian_wilson_law": false,
+  "actual_evolved_law": false,
+  "mass_gap_proved": false,
+  "actual_predicted_loop_moment_refuted": false,
+  "actual_wilson_forcing_moment_refuted": false,
+  "uniform_forcing_gaussian_moment_refuted_analytically": true,
+  "weighted_forcing_gaussian_moment_refuted_analytically": true,
+  "model": "Commuting SU2 phases from a periodic real Gaussian link potential with covariance delta_mu_nu*(-Delta)^+/beta and zero modes removed.",
+  "forcing": "Use the center-rooted axial reference in order (0,1,2,3). The closed-loop current J_xyk is route(0,x,reference)+route(x,y,k)-route(0,y,reference). Averaging inverse outgoing and incoming transports gives F_x=average_(y,k) exp(-i*circulation(J_xyk))-1, because reversing the coordinate order reverses the path. Write G=uniform_average_x |F_x|.",
+  "current": "K_x=average_(y,k) J_xyk. If x_0>=ceil(R/2) and x_1,x_2,x_3 are all nonzero, its coefficient on edge ((n,0,0,0),0), 0<=n<x_0, is exactly ((R+n+1)/(2R+1))*(1-1/(4*(2R+1)^3)). Its square is >=1/5, so ||K_x||^2>=R/10. The current is conserved and has zero constant mode in each direction.",
+  "axis_counting": "The reference route 0->x contributes 1. The averaged reference route 0->y contributes -(R-n)/d. A route x->y can traverse the physical transverse-zero axis only if axis zero is last (probability 1/4) and all three target transverse coordinates are zero (probability d^-3). It then crosses this edge backward when y_0<=n, contributing -(R+n+1)/(4*d^4). These sum to the stated coefficient.",
+  "variance": "Every nonzero four-dimensional lattice Laplacian eigenvalue is <=16. Thus beta*Var(circulation(K_x))>=||K_x||^2/16>=R/160, for every nonoverlapping ambient period, including arbitrarily large valid YM buffers.",
+  "high_beta_argument": "For each fixed finite patch and torus, sqrt(beta)*F_x converges in L1 to -i*X_x, where X_x is the beta=1 Gaussian circulation of K_x. The chord bound |exp(i*t)-1|<=|t| supplies domination. Qualifying x have uniform fraction at least 2/27. Therefore lim_{beta->infinity} beta*(E G)^2 >= (2/27)^2*(2/pi)*(R/160)=R/(14580*pi). Jensen gives liminf log E exp(t*beta*G^2)>=t*R/(14580*pi) for every t>0.",
+  "weighted_argument": "Let W=sum_x original_roll_weight(x)*|F_x|. A one-coordinate J-fold odd L-block roll has variance v=J*(L^2-1)/12 and fourth moment <=3*v^2. Cauchy-Schwarz (Paley-Zygmund) and symmetry give P(S>=sqrt(v/2))>=1/24. Each transverse coordinate is nonzero with probability >=1-1/L>=2/3, since convolution does not increase the maximum point mass. Hence the independent roll mass with x_0>=a=sqrt(J*(L^2-1)/24) and all transverse coordinates nonzero is >=1/81. The exact current coefficient argument gives Var(X_x)>=x_0/80>=a/80 there. Consequently lim beta*(E W)^2 >= a/(262440*pi), and liminf log E exp(t*beta*W^2)>=t*a/(262440*pi). Since a>=L*sqrt(J)/sqrt(27), this diverges as L*sqrt(J) grows, even with the original weights.",
+  "small_branch": "For fixed finite geometry and any positive frame cutoff, all finitely many reference-loop phases tend to zero as beta->infinity. Thus the actual usesMin condition eventually holds almost surely under the scaled Gaussian coupling. Multiplying G by the usesMin indicator has the same high-beta L1 limit. This does not identify a Wilson or evolved input law.",
+  "interpretation": "The analytic frame bootstrap remains valid, but separately requiring a uniform exponential moment of either its uniform or its original-roll-weighted forcing term is too strong in this Gaussian comparison model, even with arbitrarily large beta for each radius. The reference-path fluctuations must be cancelled across neighboring frames and actual connectors before taking norms. This does not refute the actual predictor loop, the refined/automatic cost, or a Wilson/evolved-law moment.",
+  "cases": [
+    {
+      "radius": 1,
+      "sample_point": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "diagnostic_period": 5,
+      "enumerated_paths": 1944,
+      "nonzero_current_edges": 216,
+      "positive_axis_coefficients": [
+        0.6604938271604939
+      ],
+      "averaged_loop_current_norm_squared": 3.1104252400548695,
+      "beta_times_linearized_forcing_variance": 0.44421025298833394,
+      "variance_lower_from_current": 0.19440157750342935,
+      "universal_class_variance_lower": 0.00625,
+      "valid_stepdata_sizes": false
+    },
+    {
+      "radius": 2,
+      "sample_point": [
+        1,
+        1,
+        -1,
+        2
+      ],
+      "diagnostic_period": 7,
+      "enumerated_paths": 15000,
+      "nonzero_current_edges": 2000,
+      "positive_axis_coefficients": [
+        0.5988
+      ],
+      "averaged_loop_current_norm_squared": 3.908,
+      "beta_times_linearized_forcing_variance": 0.6074001704041049,
+      "variance_lower_from_current": 0.24425,
+      "universal_class_variance_lower": 0.0125,
+      "valid_stepdata_sizes": false
+    },
+    {
+      "radius": 3,
+      "sample_point": [
+        2,
+        -2,
+        1,
+        3
+      ],
+      "diagnostic_period": 9,
+      "enumerated_paths": 57624,
+      "nonzero_current_edges": 8232,
+      "positive_axis_coefficients": [
+        0.571012078300708,
+        0.713765097875885
+      ],
+      "averaged_loop_current_norm_squared": 6.176037762043593,
+      "beta_times_linearized_forcing_variance": 1.0944223080351272,
+      "variance_lower_from_current": 0.38600236012772454,
+      "universal_class_variance_lower": 0.01875,
+      "valid_stepdata_sizes": false
+    },
+    {
+      "radius": 4,
+      "sample_point": [
+        2,
+        -1,
+        4,
+        3
+      ],
+      "diagnostic_period": 11,
+      "enumerated_paths": 157464,
+      "nonzero_current_edges": 22368,
+      "positive_axis_coefficients": [
+        0.5553650358177107,
+        0.6664380429812529
+      ],
+      "averaged_loop_current_norm_squared": 8.476214669173059,
+      "beta_times_linearized_forcing_variance": 1.617431240262399,
+      "variance_lower_from_current": 0.5297634168233162,
+      "universal_class_variance_lower": 0.025,
+      "valid_stepdata_sizes": false
+    }
+  ],
+  "valid_scale_analytic_lower_bounds": [
+    {
+      "block_length": 3,
+      "averaging_depth": 4,
+      "radius": 21,
+      "qualifying_uniform_site_fraction": 0.23837830865265336,
+      "uniform_high_beta_log_moment_lower_per_exponent_coefficient": 0.0004584710294828261,
+      "roll_variance": 2.6666666666666665,
+      "roll_fourth_moment": 18.666666666666668,
+      "positive_roll_threshold": 1.1547005383792515,
+      "positive_roll_tail_mass": 0.18518518518518512,
+      "qualifying_weighted_site_mass": 0.08304744047752208,
+      "weighted_high_beta_log_moment_lower_per_exponent_coefficient": 1.400520488293939e-06
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 16,
+      "radius": 57,
+      "qualifying_uniform_site_fraction": 0.2456525012417766,
+      "uniform_high_beta_log_moment_lower_per_exponent_coefficient": 0.0012444213657390993,
+      "roll_variance": 10.666666666666666,
+      "roll_fourth_moment": 330.6666666666667,
+      "positive_roll_threshold": 2.309401076758503,
+      "positive_roll_tail_mass": 0.22330934335277236,
+      "qualifying_weighted_site_mass": 0.15180551698120548,
+      "weighted_high_beta_log_moment_lower_per_exponent_coefficient": 2.801040976587878e-06
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 64,
+      "radius": 201,
+      "qualifying_uniform_site_fraction": 0.24875931284076291,
+      "uniform_high_beta_log_moment_lower_per_exponent_coefficient": 0.004388222710764192,
+      "roll_variance": 42.666666666666664,
+      "roll_fourth_moment": 5418.666666666667,
+      "positive_roll_threshold": 4.618802153517006,
+      "positive_roll_tail_mass": 0.2457631759735444,
+      "qualifying_weighted_site_mass": 0.2035435316086247,
+      "weighted_high_beta_log_moment_lower_per_exponent_coefficient": 5.602081953175756e-06
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 256,
+      "radius": 777,
+      "qualifying_uniform_site_fraction": 0.2496784567245748,
+      "uniform_high_beta_log_moment_lower_per_exponent_coefficient": 0.016963428090864565,
+      "roll_variance": 170.66666666666666,
+      "roll_fourth_moment": 87210.66666666667,
+      "positive_roll_threshold": 9.237604307034012,
+      "positive_roll_tail_mass": 0.23363428498156047,
+      "qualifying_weighted_site_mass": 0.21289206009956746,
+      "weighted_high_beta_log_moment_lower_per_exponent_coefficient": 1.1204163906351512e-05
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 1024,
+      "radius": 3081,
+      "qualifying_uniform_site_fraction": 0.2499188706819995,
+      "uniform_high_beta_log_moment_lower_per_exponent_coefficient": 0.06726424961126605,
+      "roll_variance": 682.6666666666666,
+      "roll_fourth_moment": 1397418.6666666667,
+      "positive_roll_threshold": 18.475208614068023,
+      "positive_roll_tail_mass": 0.23947547799169971,
+      "qualifying_weighted_site_mass": 0.2286745350852151,
+      "weighted_high_beta_log_moment_lower_per_exponent_coefficient": 2.2408327812703025e-05
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 4096,
+      "radius": 12297,
+      "qualifying_uniform_site_fraction": 0.24997967066480287,
+      "uniform_high_beta_log_moment_lower_per_exponent_coefficient": 0.268467535692872,
+      "roll_variance": 2730.6666666666665,
+      "roll_fourth_moment": 22366890.666666668,
+      "positive_roll_threshold": 36.95041722813605,
+      "positive_roll_tail_mass": 0.24244128423373476,
+      "qualifying_weighted_site_mass": 0.23693112663420213,
+      "weighted_high_beta_log_moment_lower_per_exponent_coefficient": 4.481665562540605e-05
+    },
+    {
+      "block_length": 3,
+      "averaging_depth": 16384,
+      "radius": 49161,
+      "qualifying_uniform_site_fraction": 0.24999491471985244,
+      "uniform_high_beta_log_moment_lower_per_exponent_coefficient": 1.0732806800192958,
+      "roll_variance": 10922.666666666666,
+      "roll_fourth_moment": 357903018.6666667,
+      "positive_roll_threshold": 73.9008344562721,
+      "positive_roll_tail_mass": 0.2409445519594037,
+      "qualifying_weighted_site_mass": 0.2381958965729621,
+      "weighted_high_beta_log_moment_lower_per_exponent_coefficient": 8.96333112508121e-05
+    }
+  ]
+}

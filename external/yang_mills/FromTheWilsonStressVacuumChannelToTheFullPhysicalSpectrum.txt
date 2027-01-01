@@ -1,0 +1,267 @@
+From the Wilson stress vacuum channel to the full physical spectrum
+19 November 2026
+
+In the selected relativistic Wilson phase, a uniform positive vacuum
+mass threshold for the full stress tensor is sufficient for a positive
+gap of the entire physical Hamiltonian. The proof uses one insertion of
+the energy density between arbitrary field words, two different
+directions of Euclidean propagation, and the translation Ward identity.
+It requires no asymptotic particles, scattering completeness or crossed
+on-shell form factors. It is conditional on the stress threshold. A
+strictly positive value for that threshold has not been established.
+
+Let M>0 be any lower bound on nonvacuum invariant masses in the full
+connected stress vacuum two-point matrix. Let H be the physical
+Hamiltonian, with the vacuum projected out in the final statement.
+There is a numerical c>0 independent of the word, M and the phase such
+that spec(H) on this complement lies in [cM,infinity).
+
+1. Inputs and the three-point function
+
+Use the continuum reconstruction on the registered field family, its
+Euclidean separated kernels, coordinate-plane reflection positivity and
+transfer, its positive-energy tempered Wightman distributions Wick
+rotating to those kernels, the forward translation spectrum, and the
+separated translation Ward identity for field words. Use a unique
+vacuum, or project out the whole zero-energy space at the end if it
+equals the vacuum sector for the kernels used. The argument is in a
+single phase after reconstruction. It does not use a forward light
+cone for a lattice transfer at finite mesh.
+
+For the common hierarchy and coordinate reflections see OS/Schwinger.
+The forward spectrum, cyclic field domain and temperateness, and
+the exact translation identity are pinned here.
+https://github.com/yang-mills-group/YM/blob/b379615f559643d30b49fb2e05e1efb83d755fc8/submissions/openai-20261028/submission/YM/OS/Schwinger.lean
+https://github.com/yang-mills-group/YM/blob/b379615f559643d30b49fb2e05e1efb83d755fc8/submissions/openai-20261028/submission/YM/Fields/System.lean#L39-L46
+https://github.com/yang-mills-group/YM/blob/b379615f559643d30b49fb2e05e1efb83d755fc8/submissions/openai-20261028/submission/YM/Fields/System.lean#L124-L135
+In the byte-for-byte raw file at this pin, lines 133 and 134 are the
+spectral translation PVM and forward cone assertions, respectively:
+https://raw.githubusercontent.com/yang-mills-group/YM/b379615f559643d30b49fb2e05e1efb83d755fc8/submissions/openai-20261028/submission/YM/Fields/System.lean
+https://github.com/yang-mills-group/YM/blob/b379615f559643d30b49fb2e05e1efb83d755fc8/submissions/openai-20261028/docs/examples/TranslationWard-20261028.lean#L44-L92
+
+Take an ordinary OS word A with its insertions in a fixed bounded
+positive-time region, with strictly ordered, distinct times and all
+insertions away from the reflection plane. The ket v is its OS state;
+use the reflected adjoint for the bra. Finite linear combinations
+are allowed. Translate the two halves apart in time by L, keeping
+their internal coordinates fixed. Their unmarked expectation is
+
+              G(L)=<v,exp(-L H)v>.
+
+At the temporal midpoint insert the centered Euclidean component
+corresponding to the physical energy density, at spatial position x.
+Call the resulting three-point function (with the words grouped)
+F_L(x). The energy convention is fixed by the Ward identity below;
+an overall sign has no effect on any bound. Work first with point
+words strictly separated in Euclidean time or in compact disjoint
+time slots with strictly positive gaps, and L larger than a fixed
+source margin. Smooth compact superpositions in these slots follow
+by integration. Pairings at disjoint Euclidean points are ordinary
+smooth functions. In particular no composite contact at a coincident
+insertion is required.
+
+2. The stress channel bounds space dependence uniformly in L
+
+For any one spatial coordinate i choose a fixed plane at x_i=R0
+beyond every source insertion in both time halves by a positive
+margin. The two original source groups are entirely to its left.
+In the i-direction OS Hilbert space their common vector W_L has
+squared norm given by the four source groups consisting of these two
+and their reflected adjoints about that plane. Reevaluate this norm
+in the ORIGINAL time direction: at each end the original group and
+its spatial reflection form one fixed group. These groups are disjoint
+in space, their internal positions stay fixed, and the time separation
+between the two ends is L. Thus the four-group expectation is bounded
+in modulus by the product of two fixed time-OS norms because the
+intervening transfer is a contraction. This proves sup_L ||W_L||<infinity.
+Equal-time points in a reflected group are spatially distinct, and
+the norms of buffered groups are finite by separated smoothness and
+reflection positivity. Fixed compact test supports can be chosen with
+the same positive margins.
+
+If x_i>R0+1, put the insertion on the right of the spatial plane,
+with one fixed positive spatial propagation buffer at that insertion.
+Its i-direction OS state is a centered stress state. The two transverse
+spatial coordinates and the original time coordinate only translate
+this vector unitarily in that reconstruction. Its norm is bounded and
+the gap hypothesis bounds its spatial transfer norm by exp(-M times
+the remaining spatial separation). Apply Cauchy-Schwarz to W_L and
+this propagated vector. The same proof on negative sides, and at i
+of maximal |x_i|, gives
+
+ |F_L(x)| <= C_A exp(-M |x|/sqrt(3))       for |x|>C'_A.                (1)
+
+The locations of the words, their sizes and the fixed buffers enter
+the prefactor. The exponent is independent of A. A real compact
+average of the midpoint time over a fixed interval is also allowed.
+
+For bounded x the ordinary time-direction Wightman representation
+bounds F_L(x) by C_A(1+L)^n_A, as detailed next. Thus the ordinary
+spatial Fourier transform f_L(k)=int exp(-ik.x)F_L(x)d^3x extends
+holomorphically to |Im k|<M/sqrt(3). On any narrower tube its modulus
+and each fixed order of its real derivatives are bounded by a polynomial
+in L, with constants and polynomial orders allowed to depend on the
+fixed source. This assertion includes k=0 and uses absolute integration.
+
+3. The original physical cone forces decay at nonzero transfer momentum
+
+For every smooth compact test eta(k) supported in a fixed bounded
+annulus |k|>=q>0,
+
+ |int eta(k) f_L(k)d^3k| <= C_A (1+L)^n exp(-qL/4)
+                       sum_(|alpha|<=n) ||partial^alpha eta||_infty.   (2)
+
+The order n may depend on the word and the support neighborhood of eta.
+To see this, write the Wightman distribution in Fourier variables of
+successive coordinate differences. Its support has each intermediate
+four-momentum in the closed future cone. The independent momenta p,p'
+on the two sides of the stress insertion have E+E'>=|p_sp-p'_sp|.
+The spatial transform inserts eta at p_sp-p'_sp up to reflection of
+its sign. The two temporal gaps give exp[-L(E+E')/2]. All OTHER
+time differences, including fixed positive buffers in these two
+gaps, give strictly positive fixed damping. Wick rotation at strictly
+ordered Euclidean times gives exactly this Fourier-Laplace pairing.
+For the vacuum word distributions, separate continuity of each test
+variable follows by moving the other left fields to the bra by the
+domain adjoint identity and using the stated field-test continuity.
+The Schwartz kernel theorem (continuous multilinear forms on Schwartz
+tests) gives a tempered distribution of all differences after removing
+the translation center. The standard forward partial-momentum support
+follows by translating all fields on one side of each intermediate
+cut and using the forward spectral projection there.
+
+For a precise distribution estimate, multiply the test multiplier by
+a smooth cutoff equal to one on a fixed small open neighborhood of
+each future cone, supported where E>=|p_sp|-epsilon. One may take a
+smooth cutoff of E-sqrt(epsilon^2+|p_sp|^2) with suitable margins.
+Use the same cutoff on every intermediate momentum and choose
+epsilon<q/8 (reducing further for the equality-one margin). On this
+support and the annular momentum test, E+E'>=q-2epsilon. The fixed
+buffers control all polynomial weights in all momenta by exponential
+decay. Differentiating the multiplier only costs fixed test
+seminorms and a polynomial in L. The tempered distribution bound
+now yields (2), allowing the stated smaller exponent. Fourier phases
+from fixed spatial word positions and the integration over compact
+slots preserve these estimates. The disconnected constant-stress
+subtraction corresponds to a zero-transfer insertion and hence
+vanishes identically in (2).
+
+For the polynomial bound on bounded real-space x without a transfer
+test, avoid losing exp(epsilon L) on the enlarged cone: choose the
+two enlarged cones adjacent to the insertion with epsilon=(1+L)^(-1)
+instead. Their cutoff derivatives cost powers of L; the possible
+negative energies produce only a constant in the exponential. The
+other fixed buffers still dominate every integration variable.
+Bounded x gives bounded derivatives of its spatial Fourier phase.
+
+4. Passing from a real momentum interval to zero
+
+Set b=M/(2 sqrt(3)) and choose q0=b/4. Take eta to be a fixed
+nonnegative smooth bump chi centered at q0 e1, supported in the ball
+of radius q0/4, multiplied by the complex conjugate of f_L on real
+momenta. Choose chi>=1 on the concentric ball of radius q0/6. Section
+2 bounds every fixed seminorm of this L-dependent test polynomially.
+Applying (2) with q>=3q0/4 gives
+
+  int_(|k-q0 e1|<=q0/6)|f_L(k)|^2 dk
+                         <= C_A (1+L)^n exp(-3q0 L/16).                (3)
+
+On the ball of radius q0/8 this gives a pointwise bound
+C_A(1+L)^n exp(-3q0 L/80). Indeed the real first-derivative bound
+from the tube is polynomial. A value of magnitude h persists at
+magnitude >=h/2 on a three-dimensional ball of radius min(c q0,
+h/(2 sup|grad f_L|)), giving the fifth power of h in the small-ball
+case. The other case only improves the exponential rate.
+
+Restrict to the complex line k=z e1 and disk |z|<2q0 inside the
+fixed tube. On the real slit [15q0/16,17q0/16] the preceding
+pointwise bound holds. The whole disk has a polynomial modulus bound.
+The subharmonic maximum principle for log|f_L(z e1)| on the slit
+disk gives at its center
+
+     |f_L(0)| <= C_A(1+L)^n exp[-(3q0/80) omega L],                    (4)
+
+where omega>0 is the harmonic measure at zero of that slit in the
+disk (exit probabilities can equivalently define it). After scaling
+by q0 this is one fixed numerical constant. Zeros of f_L cause no
+problem, by regularization or the two-constants theorem. The dimension
+and the amount of analytic propagation cost a fixed fraction of M;
+no word-dependent distribution order enters the exponent. The constants
+and polynomial prefactors in (2)-(4) need not be common across words.
+
+An elementary lower bound is omega>=log(32/17)/(1+log 32).
+Indeed average the disk Green functions
+log|(4-y z)/(2(z-y))| against the uniform probability on
+I=[15/16,17/16]. This potential vanishes on |z|=2, is harmonic off
+I and continuous on I, and at zero is >=log(32/17). On I it is at
+most the mean of log(2/|x-y|), whose supremum is attained at the
+midpoint and equals 1+log(4/|I|)=1+log 32. Comparing this normalized
+potential with harmonic measure by the maximum principle proves the
+bound. In particular c=1/2700 is permitted by the constants here.
+
+5. Zero momentum is the same word's physical energy, by the local Ward law
+
+At any fixed L integrate the separated translation Ward identity
+in a smooth window equal to one near all early-source insertions
+and zero near all late-source insertions. On the support of the
+words make this window a temporal plateau rising from zero in the
+far past and falling smoothly in the empty middle time region.
+Initially multiply by a spatial bump of radius R equal to one near
+the sources. Sum the single-insertion Ward identities over the lower
+word. A partition into disjoint small windows around the finitely many
+lower insertions gives that sum. The difference between their sum
+and the plateau window is supported away from ALL insertions, where
+stress conservation makes its integrated gradient zero. Vacuum
+subtraction of the stress likewise makes no change to a compactly
+supported integrated gradient.
+
+Send R to infinity first at fixed temporal support and fixed L.
+The spatial derivative sides vanish by the spatial-cut proof (1)
+applied to T_i0, for any insertion time in this compact window.
+The far past cap vanishes as its time tends to minus infinity. For
+that cap the same spatial estimate is uniform in its insertion time
+(the time translation is transverse to every spatial OS cut).
+Ordinary time propagation, now with the single stress exterior to
+the two source groups, gives independently C_(A,L) exp(-M |t|)
+uniform in x as t->-infinity. The minimum of these two bounds is
+integrable in x with vanishing integral, by taking their geometric
+mean. No limit interchange uniform in both L and the cap is needed.
+
+Only the falling middle cap remains. Choose its derivative to be any
+smooth compact unit-integral profile in the empty middle interval;
+its width stays fixed as L grows. The resulting f_L(0) in (4),
+with that midpoint time average, equals -G'(L) in the energy
+convention: summing the time derivatives at all lower insertions
+shifts the entire lower word toward the upper one and differentiates
+its transfer separation with the minus sign. The centered subtraction
+of a constant from G has zero derivative. If Euclidean stress signs
+are changed, the absolute value in (4) is invariant.
+
+Consequently the positive energy measure E dmu_v(E), whose Laplace
+transform is -G'(L), has no support in (0,3 omega q0/80).
+Otherwise any compact interval of positive mass with upper end
+strictly below this number contradicts (4) as L grows. The word
+v has precisely the same positive energy support as E dmu_v.
+Strictly ordered positive-time word states form a total family in
+the vacuum OS reconstruction. Equivalently, a vector orthogonal to
+all of them has zero vacuum-word Fourier-Laplace matrix elements
+on the open set of strictly ordered Euclidean points. Tube
+analyticity and holomorphic uniqueness on this totally real open
+set give zero Wightman boundary distributions. Cyclicity of the
+full word fields then forces the vector to vanish. One can test on
+compact disjoint time slots before taking boundary values. Finite
+linear combinations are handled by the same bounds or by continuity
+of the spectral projection from a total set. This proves the claimed
+full gap with, for example, c=3 omega/(640 sqrt(3)).
+
+The full stress assumption can be phrased as a gap of the actual
+T00 vacuum channel sampled with a nonvanishing spacetime filter.
+Its nonzero spatial momentum diagonal sees both timelike spin-zero
+and spin-two measures and all allowed punctured-null stress weight,
+by the positive decomposition in PhysicalTraceDispersionAndThreshold.txt
+section 5. Vanishing of its low-energy weight therefore eliminates
+all these matrix components there. The scalar trace channel alone
+does not see an independent spin-two measure or punctured-null stress
+weight. This result reduces the required coverage from a total family
+of arbitrary measurements to the vacuum stress channel. No Wilson
+estimate excluding low energies from that channel has been proved.

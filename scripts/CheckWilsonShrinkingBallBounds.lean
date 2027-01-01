@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonShrinkingBallBounds
+
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.exact_remainder
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.matching_coefficients
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.nonnegative_remainder
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.partial_cover
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.simultaneous_loss
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.bounded_losses
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.recover_response
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.balanced_patch
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.scale_energy
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.scale_second
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.physical_bound
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.zero_energy
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.high_second_moment
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.discard_charge
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.atom_bound
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.selected_coefficient
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.finite_tilt
+#print axioms UnifiedTheory.Audit.WilsonShrinkingBallBounds.tail_power

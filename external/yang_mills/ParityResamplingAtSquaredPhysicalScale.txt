@@ -1,0 +1,101 @@
+19 November 2026. A four-dimensional resampling estimate sufficient
+for a mass gap, on the homogeneous Wilson law.
+
+For a spatial torus of side N and infinite stationary Euclidean
+time, let M be the gauge-invariant one-tick Perron transfer at mesh
+a and positive coupling b. Color the spatial edges within each
+slice in K colors with no plaquette meeting two links of a color.
+Use separate copies of these colors at even and odd times. Color
+the temporal links with finitely many other colors so no action
+face contains two links of one color. A finite degree bound on
+the co-plaquette graph suffices, independently of a,b,N. Write Q
+for the total number of colors (including both time parities).
+
+Choose one of the Q colors uniformly and redraw all its links from
+their conditional distributions given everything else. These laws
+factor because no face contains two links of the chosen color; the
+infinite product is well defined and for cylinder tests only finitely
+many replacements enter. The resulting heat-bath Dirichlet form is
+
+   D(F)=(1/Q) sum_c E Var(F | all links outside c).
+
+This is a random update of actual four-dimensional Wilson variables.
+Let g be a centered physical transfer eigenfunction, normalized in
+the cut norm, Mg=lambda g with 0<lambda<1. Put F_L equal to the
+sum of g(X_t) from t=1 to L divided by sqrt(L). Then
+
+  limsup_(L->infinity) D(F_L)/Var(F_L)
+     <= (K/Q) (1-lambda)^2/(1+lambda^2)
+      = (K/Q) [1-sech(aE)],              lambda=exp(-aE).         (1)
+
+Proof. For one spatial color/parity the selected variables at its
+different times are conditionally independent. Given the complement,
+the conditional variance of F_L is the sum of the individual
+conditional variances divided by L; other-parity summands are
+fixed. For each varying t, both neighboring *whole* spatial slices
+are in the complement. Predict g(X_t) by
+
+      alpha [g(X_(t-1))+g(X_(t+1))],     alpha=lambda/(1+lambda^2).
+
+Its squared error averaged over the original law is
+1-4 alpha lambda+2 alpha^2(1+lambda^2)=(1-lambda^2)/(1+lambda^2).
+This follows solely from stationarity and the exact correlations
+<g,M^j g>=lambda^j. Conditional expectation does at least as well.
+Summing the spatial colors counts each t exactly K times. Temporal
+refresh contributes zero, so D(F_L)<=(K/Q)(1-lambda^2)/(1+lambda^2)
+for every L. Meanwhile
+
+  Var(F_L)=1+2 sum_(j=1)^(L-1) (1-j/L) lambda^j
+          -> (1+lambda)/(1-lambda).
+
+Dividing yields (1). The two powers of 1-lambda come from different
+places: the predictability from neighboring cuts and the variance
+accumulated by adding times. The proof works for complex singlets.
+
+Consequently, suppose for each sufficiently fine cutoff one proves
+
+    liminf_(L->infinity) D(F_L)/Var(F_L) >= kappa a^2              (2)
+
+with kappa>0 independent of mesh and spatial volume, for every
+centered physical transfer eigenfunction g. A Poincare bound at
+this rate for all gauge-invariant cylinder functions also suffices;
+only the additive tests in (2) are used here. Then every physical
+excitation has E >= sqrt(2 Q kappa/K), uniformly. In fact
+1-sech(x)<=x^2/2, since its derivative is sech(x) tanh(x)<=x
+for x>=0. At a finite spatial cutoff M is compact with strictly
+positive electric multipliers on the gauge-invariant sector. The
+excited eigenfunctions exhaust its positive spectrum. Passing a
+uniform heat bound to a calibrated nontrivial continuum theory
+would preserve the gap. With variable bounded color counts one
+uses a common lower bound for Q/K in the conclusion.
+
+The distinction between (1) and (2) is essential: (1) is an
+unconditional *upper* bound for the stochastic relaxation of a
+hypothetical low-energy Wilson state. No lower bound (2) follows
+from independence of the refreshed links. This approach asks for
+coercivity of a four-dimensional sampler at order a^2, more weakly
+just on additive tests, and does not assume any gap for it.
+
+A check of the squared scale on a neutral state. For the three-color
+Gaussian lattice field of section 5 in UnmarkedHeatFromSingleAndDoubleWilsonResampling.txt
+on an even spatial torus, color sites by two spatial parities (K=2)
+and split again by time parity (Q=4). For the normalized centered
+square of the spatial zero mode use the notation there: its
+transfer eigenvalue is lambda=exp(-2 omega), where
+omega=arcosh(1+mu^2/2). Put rho=mu sqrt(4+mu^2)/(8+mu^2).
+On resampling one spatial color, the fraction of the zero mode's
+one-time variance supplied by its conditional Gaussian noise is
+rho/K because each color has exactly V/K sites. The expected
+conditional variance of the normalized square is therefore
+2 rho/K-(rho/K)^2. Indeed the variance retained by the conditional
+mean of that square is (1-rho/K)^2, by the Gaussian fourth moment.
+Independent conditional addition over time gives exactly
+
+   lim_(L->infinity) D(F_L)/Var(F_L)
+       = (K/Q)[2 rho/K-(rho/K)^2] tanh(omega)
+       ~ mu^2/(2Q)                      as mu decreases to zero.
+
+In particular this neutral example realizes the quadratic power in
+(1). A physical mass of order one (mu proportional to a) corresponds
+to a sampler rate of order a^2, while taking mu/a to zero makes
+that coefficient vanish.

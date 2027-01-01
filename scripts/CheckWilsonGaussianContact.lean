@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonGaussianContact
+
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.density_cs
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.moment_step
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.factor_average
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.links_per_cell
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.projection_floor
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.tree_growth
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.tail_crossover
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.geometric_start
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.density_split
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.response_budget
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.numerical_kp
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.two_derivatives
+#print axioms UnifiedTheory.Audit.WilsonGaussianContact.coincident_derivatives

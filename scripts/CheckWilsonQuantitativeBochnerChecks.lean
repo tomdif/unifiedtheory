@@ -1,0 +1,14 @@
+import UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks
+
+#print axioms UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks.finite_projection
+#print axioms UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks.divergence_loss
+#print axioms UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks.defect_cost
+#print axioms UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks.three_filters
+#print axioms UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks.cube_constant
+#print axioms UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks.scaled_field
+#print axioms UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks.norm_transfer
+#print axioms UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks.empirical_loss
+#print axioms UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks.path_loss
+#print axioms UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks.length_error
+#print axioms UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks.length_gain
+#print axioms UnifiedTheory.Audit.WilsonQuantitativeBochnerChecks.residual_sign

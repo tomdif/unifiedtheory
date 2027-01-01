@@ -1,0 +1,364 @@
+FINITE-MOMENTUM WILSON CANCELLATION AND A CONDITIONAL O(log n/n) REMAINDER
+2026-11-16. Third swarm round, analytical derivation and finite checks.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. Result and unchanged conditional scope
+Use exactly D_cond(n) from SwarmGroupedWilsonCancellation.txt: the
+radial-singlet cluster quadratic form of the local conditional hard
+kernel, with BOTH boundary constant-coordinate values fixed at I,
+the global temporal gauge group factored only in singlet matrix
+elements, and the complete moving-constant Haar Jacobian retained.
+This is not a coefficient of the full periodic physical spectrum.
+
+Put
+ N=n^3, delta=4sin^2(pi/n), theta=2asinh(sqrt(delta)/2),
+ sigma_*=1/sqrt(delta(delta+4)), c=cosh(theta)=1+delta/2.
+The earlier moving-constant term is
+ Delta_J(n)=4sigma_*[2/(3N)+8/(Ndelta)].
+There is a SECOND nonvanishing term, from a missing gauge momentum:
+
+                 B_n=16sigma_* c/(Ndelta).                        (1)
+
+For an absolute constant C, independent of n,
+
+ |D_cond(n)-Delta_J(n)-B_n| <= C(1+log n)/n, n>=2.                (2)
+
+In particular,
+ Delta_J(n)->2/pi^3, B_n->1/pi^3,
+                         D_cond(n)->3/pi^3.                       (3)
+
+These limits follow from exact finite-momentum algebra and a uniform
+remainder estimate. They are not fits to finite-n coefficients.
+The proof below establishes the rate with an absolute constant, but
+does not optimize or give a practically useful numerical value for C.
+
+An exact useful corollary is
+ B_n-Delta_J(n)/2=20sigma_*/(3N),
+ D_cond(n)=(3/2)Delta_J(n)+20sigma_*/(3N)+R_n,
+                        |R_n|<=C(1+log n)/n.                    (3a)
+The displayed additional term is O(n^-2). In particular
+D_cond=(3/2)Delta_J+O((1+log n)/n). This identifies the coefficient
+to compare with restored soft-volume terms. Equality of coefficients
+does not establish a hard-vacuum-projected cancellation: the soft
+propagation, its coupling and the common physical vacuum still have
+to be treated in the same operator.
+
+The surviving B_n comes from the explicitly excluded gauge p=0 block.
+Deleting it while replacing a shifted sum by an unshifted integral
+would miss its finite limit. This is a coefficient in a conditioned
+operator; its positive limit is not a physical mass gap, an eigenvalue
+of the full split cluster, or a uniform finite-beta estimate.
+
+2. Notation and the exact single-source temporal vertex
+For p on the spatial momentum grid, let
+ lambda(p)=4sum_mu sin^2(p_mu/2), sigma(p)=1/sqrt(lambda(lambda+4)),
+ f(p)=2asinh(sqrt(lambda)/2), q(p)=exp(-f(p)),
+ P(p)=I-d(p)d(p)^*/lambda(p), d_mu(p)=1-exp(ip_mu).
+All hard field and residual gauge p=0 blocks are absent, as specified
+in the conditional construction. Let K be the minimum-momentum set.
+For n>=3 it consists of +/-2pi e_i/n and m=12 real spatial modes;
+at n2 there are three distinct such momenta and m=6.
+
+Fix k in K along axis i and a temporal orientation mu!=i. Write
+ lambda=lambda(p), lambda'=lambda(p+k),
+ u=4sin^2(p_mu/2), H=4-u, P_mu(p)=1-u/lambda.
+Because k_mu=0, u and H are the same at p and p+k. The hard loop
+domain is I_k={p:p!=0,p+k!=0}.
+
+The normalized mixed soft covariance, after division by the
+excitation eigenvalue rho=q_*^2, has its u/v boundary block
+proportional to
+                   [1,c; c,1] tensor P(k).                       (4)
+This follows exactly from q_*+q_*^(-1)=2c, not from setting q_*=1.
+P(k) is the diagonal projection I-e_i e_i^T. Consequently different
+temporal orientations have zero soft covariance jets; only equal
+orientations enter the temporal cubic-square correction.
+
+For the cubic triple (z_x+v_mu, v_mu-z_(x+mu), -z_(x+mu)-u_mu),
+the scalar source matrix corresponding to (4) is
+                         [1,1,-c; 1,1,-c; -c,-c,1].
+Contracting it with the two original cubic vertices gives exactly
+
+ C_mu(k,p)=(1+c)uH/(lambda lambda')
+   +H/lambda (1-u/lambda') sigma'(1-c q')
+   +H/lambda' (1-u/lambda) sigma(1-c q).                         (5)
+
+Primes in (5) mean evaluation at p+k, not differentiation.
+The first term contracts the two gauge legs. The other two contract
+one gauge leg and one boundary leg. Formula(5) can also be obtained
+by expanding the determinant of the three-by-three covariance:
+the gauge part is a rank-one matrix with vector
+(1,-exp(ip_mu),-exp(ip_mu)); the boundary part lies in the span of
+(0,0,-1) and(1,1,0). Both Wick orderings are included.
+
+With the original coefficient and color normalization, the temporal
+cubic SINGLE-source contribution is
+
+ D_T3^(1)=-(4sigma_*/(mN)) sum_(k in K) sum_(mu!=i) sum_(p in I_k)
+                                      C_mu(k,p).                (6)
+
+The script checks (5) against original determinant contractions at
+48 generic momenta and checks (6) against the preceding inverse-FFT
+calculation. No positive surrogate vertex is used.
+
+3. An exact finite-momentum cancellation of the gauge denominators
+The elementary identity sigma(1-q)=(1-lambda sigma)/2 implies
+
+ sigma(1-cq)=c/2-[(c lambda+delta)/2]sigma.                        (7)
+
+The finite-k gauge/gauge Jacobian loop, after factoring4sigma_*,
+has the summand uH/(lambda lambda')/(mN). Substitute (7) into (5).
+Its complete bare-gauge part is
+
+          uH/(lambda lambda')+(cH/2)(1/lambda+1/lambda').          (8)
+
+The first term of (8) cancels the Jacobian loop EXACTLY at nonzero
+external momentum. No absolute estimate has been taken yet.
+The remaining hard contribution, after exchanging p and -p-k in
+one of the two identical sums, is
+
+ T_n=(1/(mN))sum_(k in K)sum_(mu!=i)sum_(p in I_k)
+       H sigma' [c(lambda'-u)+delta(1-u/lambda')]/lambda.         (9)
+
+For the remaining bare sum, shifting momentum is legitimate only
+while retaining the excluded point. Since H(-k)=4 for mu!=i,
+
+ (1/(mN))sum_(k,mu!=i,p in I_k)H/lambda
+   =(1/(3N))sum_(p!=0)(12-lambda)/lambda -4/(Ndelta).             (10)
+
+The last term in (10), multiplied by c and4sigma_*, is precisely
+B_n in(1). It is a finite-mode contribution of order1. It cannot
+be included in an O(1/n) error or restored as a gauge inverse at0.
+
+The temporal QUARTIC single-source response also retains c exactly:
+
+ Q_T4(c,p)=(19-3c)/2-36c/lambda
+                         -[(5-3c)lambda+2delta]sigma,
+ D_T4^(1)=-(4sigma_*/(9N))sum_(p!=0)Q_T4(c,p).                   (11)
+
+For a direct derivation, the temporal word is
+(z_x,v_mu,-z_(x+mu),-u_mu). Its real covariance has gauge off-diagonal
+-cos(p_mu)/lambda, boundary off-diagonal -sigma q P_mu, and zero
+mixed gauge/boundary block. Differentiating the complete fourth-word
+polynomial in the boundary covariance(4) gives, per orientation,
+ sigma P_mu[(7-5c)+(3c-5)q]+[(9+3c)u/2-12c]/lambda.
+Summing mu and applying(7) gives(11).
+
+Combining(10), (11) and the gauge-only Jacobian base
+5/9-2/(9N), all bare inverse powers cancel except B_n. The identity is
+
+ D_T3^(1)+D_T4^(1)+D_J-Delta_J
+       =B_n+4sigma_*[d_n+T_n+V_n],                              (12)
+ d_n=delta/4+(5/6-c/2)/N,
+ V_n=(1/(9N))sum_(p!=0)[(5-3c)lambda+2delta]sigma.
+
+The N^(-1) term in d_n keeps the missing p=0 contribution when the
+remaining constant terms are summed. Equation(12) is exact at every
+n>=2, including n2's smaller soft multiplicity.
+
+4. Exact double-soft temporal term and the other finite-source terms
+The two-boundary-source temporal cubic correction also has a closed
+formula. Let k,l run over K and p=-k-l!=0. Its exact soft-pair sum is
+
+ D_T3^(2)=-(2/(mN))sum_mu sum_(k,l in K,p!=0)
+                     P(k)_mu,mu P(l)_mu,mu |1+exp(ip_mu)|^2/lambda(p).
+                                                                    (13)
+The frequency factors cancel identically:
+             sigma_*^2(1-q_*^2)^2/q_*^2=1.
+This is the two-vertex antisymmetric wedge cancellation, retaining
+both sources and the original excitation denominator.
+
+For n>=3, count the soft pairs in the two axes transverse to mu.
+Equal-axis equal-sign pairs have lambda(p)=delta(4-delta);
+different-axis pairs have lambda(p)=2delta; opposite pairs have p=0
+and are absent. Their multiplicities give
+
+ D_T3^(2)=-8(5-delta)/[Ndelta(4-delta)], n>=3;
+ D_T3^(2)=-1/8 at n2.                                           (14)
+
+The formula handles the n3 and n4 momentum aliases with their actual
+ordered-pair multiplicities. In particular D_T3^(2)=O(1/n).
+
+Split the connected spatial cubic exactly into its single-soft
+formula and its remaining multiplicity h-1, where
+h=1+1_(p in K)+1_(-p-k in K). Explicitly,
+ D_S3^(1)=-(sigma_*/(mN))sum_(k in K,p in I_k)
+  |T(k,p,-p-k)|_P^2 sigma(p)sigma(p+k)
+  *[coth((f(p)+f(p+k)+theta)/2)
+     +coth((f(p)+f(p+k)-theta)/2)].                              (15)
+T is the original spatial determinant vertex, projected on all
+three transverse legs. The remainder D_S3^(mult) retains h-1 times
+the second coth in(15). Thus no multiple-soft triad is lost.
+
+For each quartic word, distinguish its covariance derivative C_st
+from products of C_s and C_t. Let D_S4^(1),D_T4^(1) denote the first
+part and D_S4^(2),D_T4^(2) the second. Both spatial boundary weights
+remain1/2; their equal contributions combine to one copy.
+The full exact conditional coefficient is therefore
+
+ D_cond=Delta_J+B_n+D_S3^(1)+D_S4^(1)
+             +4sigma_*[d_n+T_n+V_n]+E_n,                        (16)
+ E_n=D_S3^(mult)+D_S4^(2)+D_T4^(2)+D_T3^(2).
+
+There are only finitely many multiple-soft triads. Each has all
+three momenta O(1/n), vertex squared O(n^-2), three covariances
+O(n^3), and coth at most O(n); division by N gives O(1/n).
+The quartic double-source terms are bounded by C sigma_*^2/N,
+also O(1/n). Their original word coefficients are finite, their
+soft-source count is fixed, and rho^(-1) is uniformly bounded for
+n>=2. Together with(14), this proves
+                              |E_n|<=C/n.                       (17)
+
+5. The remaining hard symbol and its zero-external-momentum value
+Set h=2pi/n, so delta<=h^2, theta<=h, and sigma_*<=pi/(4h).
+For each external axis the projector P(k)=I-e_i e_i^T is independent
+of h, including its limiting directional value. It is not replaced
+by a zero-momentum physical field covariance.
+
+At zero external momentum and delta=theta=0, the four hard pieces
+in(16), after division by4sigma_*, have the following integrands:
+ L_S3=(16/3)s2 f''(lambda),
+ L_S4=-(1/9)sigma[-48+14lambda-6B2/lambda],
+ L_T=(sigma/3)[8-lambda+A2/lambda],
+ L_V=(2/9)lambda sigma,
+ where A2=sum_mu a_mu^2, B2=sum_(mu<nu)a_mu a_nu,
+ a_mu=4sin^2(p_mu/2), s2=sum_mu sin^2(p_mu).
+Their exact sum is
+
+       L_S3+L_S4+L_T+L_V=(4/3)Delta_p f(lambda(p)).              (18)
+
+Unlike the ungrouped expressions, each piece in(18) has infrared
+size at most C/sqrt(lambda). The exact shifted expression(9) has
+the same size when its shifted and unshifted momenta are comparable.
+This is why a second-order symmetric estimate now gives a logarithm
+rather than a remaining order-one infrared loss.
+
+6. Uniform finite-momentum error bound
+This section supplies the rate, not just pointwise convergence.
+Constants C below are absolute finite constants, allowed to increase
+between estimates; they depend only on the finite original vertices.
+Let a=sqrt(lambda(p)). Split the grid into a<8h and a>=8h.
+
+Low region. Centered integer momenta satisfy a>=4|j|/n. Thus a<8h
+contains a bounded number of grid points, independently of n.
+Every retained nonzero momentum has a>=sqrt(delta)>=2h/pi.
+For a loop shifted by k, its other momentum is at most9h here and
+has the same lower bound when nonzero. The original vertex estimate
+ |T(k,p,-p-k)|_P^2<=11664[delta+lambda(p)+lambda(p+k)]
+and f(p)+f(p+k)-theta>=theta>=h/pi bound the integrand of(15),
+after removing sigma_*, by C/h. The grouped hard integrand(9) and
+the zero-external-momentum hard integrands obey the same C/h bound.
+The low-region normalized sum therefore costs at most C h^2;
+multiplication by sigma_* costs at most C h. Missing p=-k hard
+terms are in this region. Only AFTER B_n has been removed in(12)
+is it legitimate to assign those remaining hard terms this size.
+
+High region. For |s|<=h and p+s e_i,
+ 7a/8<=sqrt(lambda(p+s e_i))<=9a/8.
+All derivatives below are along s, with loop p fixed. Differentiating
+the explicit trigonometric symbols and using these inequalities gives
+for j=0,1,2
+ |partial_s^j sigma(p+s e_i)|<=C_j a^(-1-j),
+ ||partial_s^j P(p+s e_i)||<=C_j a^(-j),
+ ||partial_s^j T(s e_i,p,-p-s e_i)|_P||<=C_j a^(1-j).             (19)
+The last statement follows by differentiating the finite determinant
+vertex, using its zero-at-all-zero-momenta bound above, and applying
+the projector bounds. Bare vertex derivatives of order1 or2 are
+bounded sums of phase derivatives; only projector differentiation
+adds the displayed inverse powers.
+
+Also |partial_s f|<=C, |partial_s^2 f|<=C/a. Throughout this region
+the two coth arguments in(15) are bounded below by a/4. The elementary
+bounds coth x<=1+1/x, |coth' x|<=x^-2 and
+|coth'' x|<=2(1+1/x)x^-2 therefore control their derivatives through
+order2 by C_j a^(-1-j). The products in(19) then show that the second
+s derivative of the normalized spatial-cubic loop is <=C/a^3.
+The sum of its two coth terms is EVEN in theta. Its second theta
+derivative has the same bound. Since K contains both +h e_i and
+-h e_i, the integral Taylor formula, with the linear term canceled,
+gives
+
+ |paired spatial-cubic loop - its s=theta=0 value|
+                              <=C h^2/a^3.                      (20)
+
+For the shifted hard loop(9), first set delta=0,c=1. Its second
+s derivative is bounded by C/a^3: sigma has order a^-1, the numerator
+lambda'-u has order a^2, and the fixed denominator is a^2.
+The explicit delta term has size at most C delta/a^3; changing c
+from1 to1+delta/2 costs no more. Pairing +k and-k therefore gives
+the same bound(20). The temporal quartic hard part V_n changes by
+at most C h^2/a.
+
+For the spatial quartic single-source term, division by rho cancels
+its q_* factors exactly. Its only external-momentum dependence is
+the finite word covariance at k, whose symmetric second difference
+is O(h^2). The loop covariance is sigma(p)P(p). Differentiating the
+complete finite fourth-word covariance polynomial therefore gives
+an error <=C h^2/a, with every signed word retained.
+
+The shell estimate is
+ (1/N)sum_(p!=0)lambda(p)^(-3/2)
+                      <=(13/32)H_floor(n/2)<=C(1+log n).           (21)
+Bounds(20)--(21), and the low-region estimate, imply that the hard
+part of(16), after division by4sigma_*, differs from the discrete
+average of(18) by at most C h^2(1+log n).
+This proof keeps the shifted propagators until their exact bare-gauge
+cancellation, pairs the signed external modes before estimating,
+and never interpolates an inverse through an omitted zero mode.
+
+7. Quantitative discrete divergence estimate
+Let G(p)=Delta_p f(lambda(p)), p!=0. Its torus integral is zero, as
+proved by excluding a small ball and letting its bounded-gradient
+flux vanish. Direct differentiation gives
+ |G(p)|<=C/sqrt(lambda(p)),
+                  ||D_p^2 G(p)||<=C/lambda(p)^(3/2).              (22)
+For example f^(j)(lambda)=O(lambda^(1/2-j)), j=1,...,4,
+and the first derivatives of lambda are O(sqrt(lambda)); higher
+trigonometric derivatives are bounded. These facts give(22) near0;
+away from0 all factors are smooth on a compact set.
+
+Partition the torus into cubes centered at the momentum grid points.
+The zero cube contributes at most C h^2 to the integral, using the
+first bound in(22). In every other cube the momentum distance from0
+is comparable to that of its center, with absolute constants. The
+linear Taylor term integrates to zero, and the second-derivative
+remainder, summed using(21), is C h^2(1+log n). Hence
+
+       |(1/N)sum_(p!=0)G(p)|<=C h^2(1+log n).                   (23)
+
+Combining(16)--(23), sigma_*<=C/h, d_n=O(h^2), and(17) proves(2).
+The finitely many small n are included by enlarging the same absolute
+constant. No finite-n fitted exponent or inferred sign is used.
+
+8. Implication for the beta comparison, and what it does not imply
+The conditional Gaussian singlet energy is2theta asymptotic to4pi/n.
+The remainder in(2), divided by beta in the coefficient expansion,
+is at most C(1+log n)/(beta n). Relative to that Gaussian energy,
+the grouped residual thus costs only C(1+log n)/beta. This is much
+smaller than the n^2/beta loss from separately absorbing the original
+linear spatial-cubic coefficient.
+
+Both positive order-one terms Delta_J and B_n have been retained
+explicitly. Their limits are elementary consequences of delta and
+sigma_*, giving(3). Nevertheless this is still one conditional
+cluster QUADRATIC FORM, not the minimum of the full split cluster.
+The omitted constant-field propagation, its non-Gaussian quartic
+dynamics, and same-vacuum normalization of the full periodic theory
+must be restored. No uniform bound on higher powers of1/beta is
+proved by the coefficient calculation. One cannot exchange the
+large-n and weak-coupling limits of the full physical operator on
+the basis of(2)--(3).
+
+9. Independent finite checks
+ python3 scripts/probe_yang_mills_swarm_grouped_remainder.py
+The script compares(5) with48 original determinant contractions,
+checks15 symmetric infrared differences, reconstructs the complete
+finite coefficient through n64, compares the temporal expressions
+with the preceding original-word/FFT formulas through n16, and
+checks(14) against the explicit finite soft-pair sum at every n.
+All moving-constant, missing-momentum, multiple-soft and double-
+source terms are separately reported.
+
+The analytical rate has an absolute constant, not a fitted one.
+The finite differences test its structure and normalization; they
+do not provide a proof of a uniform constant or a physical mass.

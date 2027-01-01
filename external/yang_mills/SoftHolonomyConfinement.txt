@@ -1,0 +1,325 @@
+ACTUAL GRADIENT-WEIGHT CONFINEMENT THROUGH THE SOFT HOLONOMY REGION
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical proof and exact finite arithmetic; not Lean formalized.
+
+1. Result and scope
+HolonomyTransportIdentity.txt isolated an unpaid normal-annulus term.
+The present result controls that term at a CUBIC scale, rather than
+assuming a uniform linear force-distance estimate at the soft point.
+
+Work on the full4^4 SU2 Wilson configuration space with the unit-S3
+product metric. Let M be the full gauge-saturated four-toron unit-flux
+family. Keep the two in-plane toron parameters in a sufficiently small
+fixed band about0, and allow BOTH spectator toron angles to range over
+their entire circles. In a fixed neighborhood O of an inner such band,
+there are finite constants c,C,r0>0 such that every exact scalar
+eigenfunction AF=lambda F,0<lambda<=2, satisfies
+  nu_dF{U in O:dist(U,M)>=r}<=3 exp(-c beta r^3), beta>=1, (1)
+  nu_dF=|dF|^2 mu_beta/||dF||^2.
+The same bound holds for sigma_F=|F|^2 mu_beta/||F||^2.
+In particular the event uses the ACTUAL full eigenfunction weight, with
+all links fluctuating and all gauge copies included. The result covers
+stable, unstable, and degenerate normal Hessians in this band.
+
+There is also a normal second-moment estimate of order1/beta. Combining
+it with(1) and the earlier exact transport identity PAYS the normal
+boundary term at r_beta=(M0 log(beta)/beta)^(1/3), for a suitable fixed
+M0. With a gauge-invariant, flow-invariant cutoff chi_beta,
+  integral chi_beta^2 |d(YF)|^2 dmu_beta/||dF||^2
+       <=C beta^(1/3)(log beta)^(2/3), beta>=beta0.    (2)
+Here Y is the gauge-equivariant holonomy flow constructed in the earlier
+note. The cutoff equals1 in an inner tube and an inner in-plane band;
+no spectator holonomy is cut off. Section8 specifies this construction.
+
+The geometric constants, M0 and beta0 are proved finite at this fixed
+volume but are NOT numerically bounded. Neither(1) nor(2) transports
+smallness from the unstable region to the stable source. A directional
+energy budget is not an observability theorem. No physical time decay,
+global coercivity, or volume/continuum-uniform gap is established.
+
+2. A general stress estimate that retains both state weights
+Let mu=Z^-1 exp(-beta S)dvol on a compact boundaryless Riemannian
+manifold, A=-div_mu grad, and AF=lambda F with lambda>0. Write
+ omega=dF, N=||omega||^2=lambda||F||^2,
+ nu=|omega|^2 mu/N, sigma=lambda F^2 mu/N, rho=(nu+sigma)/2.
+Both nu and sigma, and hence rho, are probability measures.
+Real F is used below; real parts give the complex version.
+
+For any smooth vector field W, integration by parts gives
+ beta integral(WS)lambda F^2
+    =integral(div W)lambda F^2+2lambda integral F WF,
+ beta integral(WS)|omega|^2
+    =integral(div W)|omega|^2
+       -2integral sym(nabla W)(omega,omega)+2lambda integral F WF.
+The second identity is the exact-state stress identity already proved
+in TransportStressAndGaugeFreedom.txt. Adding and dividing by2N yields
+ beta E_rho[WS]
+   =E_rho[div W]-(1/N)integral sym(nabla W)(omega,omega)
+                    +(2lambda/N)integral F WF.       (3)
+There is no derivative-energy remainder or inverse eigenvalue.
+
+Pointwise2lambda|F||omega|<=sqrt(lambda)(lambda F^2+|omega|^2).
+Thus(3) implies the useful positive upper bound
+ beta E_rho[WS]
+   <=E_rho[|div W|+2||sym(nabla W)||+2sqrt(lambda)|W|]. (4)
+Approximate eigenfunctions have an additional defect term; they are
+not substituted for exact eigenfunctions in this argument.
+
+3. Positive action drift implies a cubic exponential moment
+Suppose a beta-independent smooth field V and smooth Q>=0 obey globally
+  VS>=c0 Q, |dQ|<=L_Q sqrt(Q), c0>0.                 (5)
+V and Q may be cut off in a local region; outside it require VS>=0.
+Let lambda<=2 and put
+ C0=||div V||_infinity+2||sym(nabla V)||_infinity
+                                      +2sqrt2||V||_infinity,
+ C1=3||V||_infinity L_Q,
+ K=2(C0/c0)^(3/2)+3C1/c0.
+These constants are finite on the compact configuration space.
+
+Apply(4) to W=Q^p V. If M_p=E_rho Q^p, then
+ beta c0 M_(p+1)<=C0 M_p+C1 p M_(p-1/2), p>=1/2,    (6)
+and beta c0 M_1<=C0 for p=0. The derivative of the multiplier produces
+the p M_(p-1/2) term; it is not discarded. Lipschitz multipliers at
+half-integer powers follow by regularization and dominated convergence.
+
+For n>=1 set s=3n/2. Holder gives
+ M_(s-1)<=M_s^(1/3) M_(s-3/2)^(2/3).
+Using C0 x^(1/3)<=(beta c0/2)x+C0^(3/2)/sqrt(beta c0)
+in(6), with p=s-1 and beta>=1, gives
+ M_(3n/2)<=(Kn/beta) M_(3(n-1)/2).
+The displayed Young bound follows after rescaling from the elementary
+identity y^3/2-y+1=(y-1)^2(y+2)/2+y/2>=0 for y>=0.
+Induction and summing a nonnegative series prove
+  E_rho exp[beta Q^(3/2)/(2K)]<=2.                   (7)
+Since both nu and sigma have mass1 and exp>=1, each separately obeys
+  E_nu exp[beta Q^(3/2)/(2K)]<=3,
+  E_sigma exp[beta Q^(3/2)/(2K)]<=3.                 (8)
+In addition the p=0 estimate gives
+  E_nu Q, E_sigma Q <=2C0/(c0 beta).                 (9)
+This is an actual eigenstate estimate, not a Gibbs-probability estimate
+subsequently reweighted by an uncontrolled eigenfunction.
+
+4. Exact plane spectral signs over an in-plane parameter band
+Use K01 from StableFluxHolonomy.txt. Two NEW outward-rounded integer
+interval LDL factorizations certify the following complex inertias:
+  K01+(13/16)I:2 negative,30 positive eigenvalues;
+  K01-(1/4)I:  2 negative,30 positive eigenvalues.    (10)
+The32 pivot intervals in each factorization avoid0. Negative pivots
+are divided using a signed outward interval division, and complex
+Hermitian congruence preserves inertia. This is not a rounded eigensolve.
+Together with the earlier lower certificate, there are exactly two
+negative complex eigenvalues, both in
+  (2sqrt2-15/4,-13/16),
+and all other plane eigenvalues exceed1/4.
+
+Put epsilon=1/1024 and change the two in-plane torons u0,u1 by at most
+epsilon each. The plane Hessian diagonal blocks are unchanged; its six
+mixed neighbors per link change by at most4epsilon, giving24epsilon.
+For D01, ||D01||<=2sqrt2 and ||Delta D01||<=2sqrt2 epsilon. Therefore
+  ||Delta K01||<=40epsilon+8epsilon^2<41epsilon.
+Eigenvalue comparison gives exactly two negative eigenvalues throughout
+this band. If rho_j=-lambda_j for either of them, then
+  791/1024<rho_j<15/4-2sqrt2+41/1024<1.              (11)
+Every positive plane eigenvalue remains>1/4-41/1024>0.
+The charged gauge block is positive: a covariantly constant charged
+site field is ruled out by the noncentral01 plaquette. The neutral
+normal block is the positive weighted curl form from the earlier note.
+
+5. Every soft kernel has a common, strictly positive holonomy unfolding
+For arbitrary spectator angles alpha2,alpha3, Fourier decomposition gives
+  lambda_j+delta_k2(alpha2)+delta_k3(alpha3),
+  delta_k(alpha)=2-2cos(2alpha+pi k/2), k=0,1,2,3.
+All possible nongauge zero modes therefore use a negative plane
+eigenvalue and satisfy delta_k2+delta_k3=rho_j from(11).
+
+For one angle, only its two nearest phase branches can have delta<1.
+Call their values m,n, with
+  0<=m<=d_*=2-sqrt2, n>=d_*, m+n>=4-2sqrt2>1.
+The other two branches are>=2. A zero block cannot use(n,n), since
+2d_*>1. Nor can zero blocks of BOTH types(n,m) and(m,n) occur at the
+same field: adding their equations would give a left side at least
+2(4-2sqrt2)>2 and a right side rho_i+rho_j<2.
+
+Thus either all zero blocks have a single Fourier index pair, or only
+one index varies and the other is a common nearest branch. In the
+single-pair case choose an axis whose delta>=rho_min/2. In the varying
+case the common axis has delta>=rho_min-d_*. Since rho_min=791/1024,
+both choices give delta>1/6, while delta<1. A sign of that axis makes
+  partial_t delta=4|sin(2alpha+pi k/2)|
+       =4sqrt(delta-delta^2/4)>sqrt23/3>3/2.         (12)
+Here t is a signed spectator link angle. It acts with the SAME sign
+on the ENTIRE soft kernel, including simultaneous Fourier degeneracies.
+
+At a zero eigenvalue the charged vector is horizontal, because the
+gauge-corrected operator is positive on gauge directions. Derivatives
+of its gauge correction vanish when contracted with that vector.
+Consequently(12) is also the derivative of the true Wilson Hessian
+on its nongauge kernel. No horizontal projection is differentiated.
+This argument covers both spectator circles, not just the diagonal
+path or a single nondegenerate soft eigenvector.
+
+6. Constructing a full-configuration ascent field near the whole band
+The gauge/toron family M has dimension771, with a common U1 stabilizer.
+The noncentral plaquette fixes its color axis; the four winding
+coordinates detect the torons independently. Equivalent toron
+representations differ by discrete winding shifts and the same gauge
+orbit. Thus the compact family has ordinary local embedded charts and
+a normal tube. This does not assert constant orbit rank OFF M.
+
+There is a direct construction without changing the metric or measure.
+At a soft point, take the signed spectator rotation Z from(12), extended
+to full fields with the smooth01 plaquette axes used in the preceding
+transport note. Use just the selected direction and unit link-angle
+speed here. This field is gauge equivariant, preserves M, and is smooth
+after the same harmless regularization away from noncentral plaquettes.
+Consequently ZS=d(ZS)=0 on M.
+
+At the point, write H for the normal Wilson Hessian and B=Hess(ZS).
+On E=ker H, differentiating the Hessian along the critical family gives
+  B|_E>= (3/2)I.                                    (13)
+Terms involving derivatives of Z are multiplied by H on E and vanish.
+For example, differentiate Hess S along the flow on M: its extra
+pullback terms are H(nabla_v Z,v)+H(v,nabla_v Z), zero for v in E.
+
+The other normal eigenvalues of H may have either sign. Let mu>0 be
+their smallest absolute value, and write B/2 in E plus E-perp blocks
+as [A,C;C*,D], with A>=aI, a=3/4. Choose a finite L satisfying
+  L mu^2>=||D||+2||C||^2/a+1.
+Then ordinary Cauchy--Schwarz gives
+  B/2+L H^2 >= min(a/2,1) I                         (14)
+on the ENTIRE normal space. The H^2 term handles negative as well as
+positive hard modes. If there is no extra kernel, H^2 alone is positive.
+
+Now set V_local=Z+L grad S at a soft point, or V_local=grad S at a
+nondegenerate point. Its action derivative is exactly
+  V_local S=ZS+L|grad S|^2.                         (15)
+Both terms vanish to second order on M; their normal quadratic form
+is B/2+L H^2. Equations(14)-(15), continuity along M, and Taylor's
+formula in its normal tube give V_local S>=c_local dist(U,M)^2
+on a sufficiently small full neighborhood. No force-distance bound,
+Gaussian measure, hard-mode integration, or differentiated mechanical
+projection has been inserted. The Hessian can be indefinite.
+
+Cover the compact gauge-saturated band with finitely many such charts,
+using the interior of the larger in-plane box |u0|,|u1|<epsilon and retaining a smaller
+closed band, for example |u0|,|u1|<=epsilon/2. Multiply the local fields
+by nonnegative smooth cutoffs supported where their positive lower
+bounds hold, then add.
+This gives a global smooth field V with VS>=0 everywhere and
+  VS>=c0 dist(U,M)^2
+in a fixed neighborhood of the smaller band. The derivatives of these
+fixed cutoffs contribute to the finite constants C0,C1 in section3.
+They are not treated as zero. Gauge averaging V preserves positivity,
+the lower bound on a gauge-invariant inner neighborhood, and bounded
+derivatives. No mechanical gauge projection is used.
+
+Choose a smooth gauge-invariant cutoff eta supported inside that
+neighborhood and equal1 on a still smaller one O. Let
+  Q=eta^2 dist(U,M)^2,
+extended by0 outside the normal tube. This is smooth and nonnegative;
+|dQ|<=L_Q sqrt Q follows directly by differentiating it. The construction
+gives VS>=c0 Q globally. Applying(8)-(9), and Q=dist(U,M)^2 on O, proves
+(1) and the corresponding weighted normal second-moment bound.
+
+In particular no other stationary configurations lie sufficiently near
+this inner band but outside M: VS>0 there would contradict stationarity.
+This local conclusion does not classify critical configurations elsewhere.
+
+7. What scale has actually been proved
+The exponential in(1) is beta r^3. It does NOT give an exponential
+bound in beta r^2. The derivative of the moment multiplier in(6) is
+what produces the cubic scale. The separate first moment(9) is stronger
+than one would obtain by integrating only the cubic exponential bound;
+both estimates are used in the next step.
+
+The construction includes the true soft points where force is only
+quadratic in normal distance. It is therefore compatible with the
+failure of a uniform LINEAR force-distance bound proved previously.
+It supplies a different argument using the full eigenfunction equation.
+No independent-noise approximation or fixed quartic oscillator is used.
+
+8. Paying the earlier normal boundary term and improving its bulk cost
+Use the gauge-equivariant Haar-preserving flow Y from
+HolonomyTransportIdentity.txt. It fixes all01 links. Choose a smooth
+gauge-invariant cutoff psi01 depending only on01 plaquettes and winding
+loops, supported in an inner in-plane band and equal1 on a smaller band.
+Those observables are unchanged by Y, so Y psi01=0 exactly.
+Their values on M detect u0,u1. For sufficiently small normal radius,
+the support near M lies strictly inside O from section6.
+
+Let chi_n be the invariant normal cutoff constructed from
+max_(0<=t<=T0)dist(Phi_t U,M) in the previous note, with outer radius r.
+It equals1 through radius r/(2L_*), vanishes beyond r, and satisfies
+|dchi_n|<=D_*/r. Put chi=psi01 chi_n. Then Y chi=0. Derivatives of
+psi01 are uniformly bounded and have no beta-dependent normal scale.
+Whenever dchi_n contributes on the support of psi01, the actual normal
+distance is at least r/(2L_*), within O. Thus(1) bounds that contribution
+by a fixed constant times
+  (r^-2+r^-1+beta r) exp[-beta r^3/(16K L_*^3)].      (16)
+This uses the actual normalized gradient weight. No unknown boundary
+probability is left in(16).
+
+There is also a useful improvement over taking a supremum in the bulk.
+On the support of chi, Q=d^2, d<=r, and the previous note gives
+|YS|<=A_*d^2, |Y^2S|<=B_*d^2. By(9),
+  beta^2 E_nu[chi^2(YS)^2]
+       <=A_*^2 beta^2 r^2 E_nu Q<=C beta r^2.        (17)
+Every bulk term with only beta d^2 is bounded by a constant, under
+either nu or sigma. The metric deformation tensors remain bounded.
+Terms involving dpsi01 are similarly bounded by(9). Consequently the
+EXACT identity, before the earlier supremum estimate, yields
+  integral chi^2 |d(YF)|^2/N
+   <=C(1+lambda+beta r^2)
+       +C(r^-2+r^-1+beta r)exp[-beta r^3/(16K L_*^3)]. (18)
+All constants are fixed-volume, beta-independent and uncomputed.
+
+Choose M0=64K L_*^3 and r_beta=(M0 log(beta)/beta)^(1/3). For sufficiently
+large beta this lies in the allowed tube. The exponential factor in(18)
+is beta^-4, so the entire boundary contribution tends to0. The remaining
+bulk is O(beta^(1/3)(log beta)^(2/3)), proving(2). This improves the crude
+O(beta) directional budget and pays the normal boundary at this larger
+radius. It does not claim the earlier fixed-R thermal-radius estimate
+has acquired a vanishing boundary term.
+
+9. What remains open
+The result confines low-state gradient weight NORMAL to a particular
+critical family. It does not eliminate weight ALONG that family.
+Equation(2) alone cannot propagate the exponentially small weight in
+the unstable region to the stable one: a smooth profile can have a
+bounded derivative norm while vanishing on an endpoint neighborhood.
+A quantitative corridor coercivity/observability argument using the
+full eigenform equation is still required. This estimate may be an
+input to it, but that implication is not asserted here.
+
+Other critical families, the vacuum region, global coercivity, growing
+volume, physical transfer comparison and the continuum mass remain
+unresolved. The geometric constants and chart sizes have not been
+computed; the noncentral plaquette and parameter bands have no proved
+volume-uniform control. The established small-beta window is unchanged.
+
+10. Verification and sources
+scripts/probe_yang_mills_soft_holonomy_confinement.py checks the two
+integer-interval inertia certificates, toron perturbations and common
+soft-kernel unfolding, independent full4D Wilson jets, the augmented
+stress identity on exact eigenfunctions, and the positive matrix
+completion. An exact polynomial example tests the gradient correction
+with both signs of a hard mode and a negative quartic term. That last
+example checks the local algebra, not the Wilson measure.
+No actual Wilson low eigenfunction or its probability was computed.
+
+The stress identity is proved in TransportStressAndGaugeFreedom.txt;
+the existing exact Fourier/gauge decomposition is retained from
+StableFluxHolonomy.txt. The construction in section6 uses a direct
+quadratic completion rather than a parametric Morse reduction. The
+moment proof is written out above. No external semiclassical spectral
+theorem is invoked at a degenerate point.
+
+FOLLOW-UP 2026-11-15: FULL TORON RANGE AND A LOCAL DILATION
+FullToronConfinement.txt proves a uniform plane spectrum using 768 exact
+interval certificates and an analytical continuous covering estimate.
+The common soft-kernel unfolding extends this note to ALL four toron
+circles; the in-plane window is no longer needed. SoftDilationVirial.txt
+uses these actual state moments to pay a cubic action error and a normal
+cutoff in a new local projected-gradient estimate. Its scalar weight and
+parameter-boundary terms remain, as do four soft components at a single
+crossing. No mass gap or global tangential coercivity is claimed.

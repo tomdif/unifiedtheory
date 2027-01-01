@@ -1,0 +1,19 @@
+import UnifiedTheory.Audit.WilsonGaugeProbeDecay
+
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.gauge_coercivity
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.contraction
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.inverse_locality
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.jacobian_count
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.curl_divergence
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.derivative_gain
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.noisy_square
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.face_cross
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.transported_product
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.shift_telescope
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.commutator_recovery
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.absorb_transport
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.even_rectangle
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.gain_exponents
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.tail_exponents
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.retained_path
+#print axioms UnifiedTheory.Audit.WilsonGaugeProbeDecay.path_slack

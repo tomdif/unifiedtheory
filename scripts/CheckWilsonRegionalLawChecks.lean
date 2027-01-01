@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonRegionalLawChecks
+
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.copied_density
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.retain_future
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.summed_decisions
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.path_length
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.edge_compare
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.mean_path
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.path_constant
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.tolerated_growth
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.covering_margin
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.loss_total
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.one_heat_test
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.two_rates
+#print axioms UnifiedTheory.Audit.WilsonRegionalLawChecks.obstruction

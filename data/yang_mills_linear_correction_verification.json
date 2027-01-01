@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "implemented": "Fully two-dimensional rational Fourier/Hermite linear correction, explicit adjoint remainder certificate, and a stronger tube about the corrected trajectory with its time component.",
+  "analytic_results": [
+    "Full corrected residual identity r_U=s-Q_V(z,D_Vz)-C(z).",
+    "Bound R_U<=S+6ZD+4Z^3 and curvature bound M_U<=M+K+Z^2.",
+    "Second-order unitary midpoint path quadrature allowance."
+  ],
+  "geometry": "SU(2) classical Yang-Mills heat flow on (R/2pi Z)^2; unit rectangular loop at T=1/10; finite exact initial Fourier polynomial.",
+  "noncollinear_curvature_norm_modes": [
+    [
+      -4,
+      -2
+    ],
+    [
+      -4,
+      -1
+    ]
+  ],
+  "correction_generation": "Untrusted floating DOP853 solve; rounded rational endpoints and slopes define the candidate.",
+  "verification_arithmetic": "Standard-library-only exact rational Fourier and Bernstein bounds plus outward dyadic interval transport.",
+  "targeted_build": "PASS without warnings",
+  "targeted_build_command": "lake build UnifiedTheory.LayerA.YangMillsLinearCorrection",
+  "axiom_audit_command": "lake env lean scripts/CheckYangMillsLinearCorrection.lean",
+  "new_theorem_count": 2,
+  "new_theorems": [
+    "linearization_one",
+    "linearization_two"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "formal_scope": "Two full ring-valued linearization identities. PDE continuation, recentering theorem, adjoint analysis, transport and Python verification are analytic/code arguments, not fully formalized.",
+  "commands": [
+    "python3 scripts/verify_yang_mills_linear_correction.py",
+    "python3 scripts/verify_yang_mills_recentered_correction.py",
+    "python3 scripts/check_yang_mills_linear_correction.py"
+  ],
+  "exact_structure_and_rejection_checks": 19,
+  "exact_Hermite_endpoint_checks": 160,
+  "gauge_check_windings": [
+    4,
+    16,
+    64
+  ],
+  "gauge_check_scope": "Exact covariance of curvature and full base/linear residuals at one reconstruction endpoint; analytic transfer through known exact gauge changes.",
+  "floating_diagnostics": "Four independent matrix-transport comparisons and cutoff-4/cutoff-5 continuum proxies, all inside the appropriate certified intervals. Not proof premises.",
+  "comparisons": [
+    {
+      "time_segments": 8,
+      "before_actual_error_lower": "66751434817153595370737115529787365780172436042282389037560546218058447836282728878432488516535843885197016984478881811263/757036881974377868239746364800289996800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after_actual_error_upper": "5800594203797555540965810601412634219827563957717610962439453781941552163717271121567511483464156114802983015521118188737/757036881974377868239746364800289996800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "actual_error_improvement_factor_lower": "11.507689",
+      "uncertainty_width_reduction_factor_lower": "8059.946457",
+      "continuum_interval_outward": [
+        "0.997674960990",
+        "0.997674976315"
+      ]
+    },
+    {
+      "time_segments": 32,
+      "before_actual_error_lower": "46458321015497215614414213893575427775656432736971283265942243412106591429476050834396195808690998786833831113747338661/519229685853482762853049632922009600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after_actual_error_upper": "3302983070125315761051053306424572224343567263028716734057756587893408570523949165603804191309001213166168886252661339/519229685853482762853049632922009600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "actual_error_improvement_factor_lower": "14.065564",
+      "uncertainty_width_reduction_factor_lower": "6087.644628",
+      "continuum_interval_outward": [
+        "0.997674962291",
+        "0.997674975014"
+      ]
+    }
+  ],
+  "prior_manifests_preserved": {
+    "data/nonabelian_yang_mills_global_verification.json": {
+      "sha256": "f9a61c95c3b7cb0ccc4ddeb361d527ff2ababe29dfcad9cba1445c60c23548f1",
+      "dependencies_checked": 11
+    },
+    "data/nonabelian_wilson_certificate_verification.json": {
+      "sha256": "c4797e96547faa4b12bcf80efe9cacf89c076b1e92f9d5bbf5a0e8dada9e4fda",
+      "dependencies_checked": 15
+    },
+    "data/wilson_observable_refinement_verification.json": {
+      "sha256": "c007d58e68c9001e9713fc1163ea9a89c3333be219a16e5f34814035f08d8b21",
+      "dependencies_checked": 11
+    }
+  },
+  "novelty_status": "Not established. Strong benchmark improvements over this project baseline; no independent review or competing validated-solver benchmark yet.",
+  "limitations": [
+    "One smooth finite-time initial-value problem; no general empirical scaling or controlled speed comparison.",
+    "Gauge-invariant intrinsic theorem; Fourier coefficient upper bounds are not generally gauge invariant.",
+    "Timing values are machine-dependent diagnostic metadata and may change on reproduction."
+  ],
+  "sha256": {
+    "YANG_MILLS_LINEAR_CORRECTION.md": "5ea787572dad26ab9fa69329454f3fbd2fe7a3cf84b1d9a02360c1d26580ab64",
+    "scripts/yang_mills_fourier_2d.py": "7728e8057416481eeb97d693070a9917e988cd52bf1d4a81d53dff539fc7dbad",
+    "scripts/generate_yang_mills_linear_correction.py": "920eb2779cbd0f4e2eb85f73425c8469cf6f4e1f56511c226fcf6f649c577a35",
+    "scripts/verify_yang_mills_linear_correction.py": "2824fb3ac429de1a4c205b7480a1158eebe6fa9048c5cf876488b34f923b995b",
+    "scripts/verify_yang_mills_recentered_correction.py": "c79b96de1e706a712383cb65858d6c057a0029f1e8de2e95d576911742095b9e",
+    "scripts/check_yang_mills_linear_correction.py": "e1d236f3a07602911f41f70a075060c06a998c80e1bee82090230b1912e2d016",
+    "UnifiedTheory/LayerA/YangMillsLinearCorrection.lean": "fbfd2ae597923d4980cc33defcd88efe2b176611246202baedf22da459d4e198",
+    "scripts/CheckYangMillsLinearCorrection.lean": "326ae227f8f8d1fdf8c8b7647f287133034e5056326b074d24c214c414b7e824",
+    "data/yang_mills_linear_correction_axioms.txt": "59d21ef1069f0f5fa55e46db3c0c1f51f348cf5010026aafa9301de74fd8ebd0",
+    "data/yang_mills_linear_correction_candidates.json": "1bc1ddb34534536f8c848e361c0e0cf39af1ff840382cb073a1d613f8907940d",
+    "data/yang_mills_linear_correction_audit.json": "a146ffcd0c8e91021963c760e7ad9201144a2708acdfb8fb852723b2686fe11d",
+    "data/yang_mills_recentered_correction_audit.json": "0a691484df4161cd167553bd6113a86bfa0f7e5b0d24ffc4b6ac1cc5a12161c2",
+    "data/yang_mills_linear_correction_diagnostics.json": "f81eedcb0523b163c82ce0378cc8f9ebe64e56ba82ab28a0d89f9675f71d0ab7",
+    "scripts/verify_yang_mills_wilson_certificate.py": "6379013a7f581ec210b3f276f455f20114dcae5ca4aeb96e625b423ea8b0cff2",
+    "scripts/wilson_observable_refinement.py": "2d9f3ec6261f56c9e3056627fca369bacb3e4ec6550ef9b3b9eee49d2e0214a2",
+    "UnifiedTheory/LayerA/NonabelianWilsonObservable.lean": "23de20c78986618831a8ab1717a1028f51712df714076c9fcefae619823f6fdd",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "4201230dd8432c335849b1cd31666f52732dde8d1d2eeb4f2456ff0fceb3a627"
+  }
+}

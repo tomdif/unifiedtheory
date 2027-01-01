@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonPairedGaugeBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.root_color_norm
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.signed_pair
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.cutoff_leibniz
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.gradient_sign
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.balance_forces
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.optimum_margins
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.annular_commutator
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.root_error_margin
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.cutoff_depth
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.ward_lower
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.resampling_charge
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.retained_interval
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.saturation_loss
+#print axioms UnifiedTheory.Audit.WilsonPairedGaugeBounds.endpoint_constants

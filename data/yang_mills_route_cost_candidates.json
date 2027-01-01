@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "mass_gap_proved": false,
+  "formal_obstruction_proved": true,
+  "upstream_revision": "55ba9fc36293b3f4d52c6b1f813169a0be76ee98",
+  "candidates": [
+    {
+      "status": "historical_unverified_candidate_replaced_by_proved_periodic_variant",
+      "field": "Diagonal SU2 element g on the R axis-0 edges from (0,0,0,0) to (R,0,0,0), all other links identity; fine period >2*(R+1).",
+      "element": "q=R^2; g=diag((q^2-1+2qi)/(q^2+1),conjugate).",
+      "selected_route": "x=(R,1,0,0), y=center, reference/order=identity. Axial via candidate g^R: outward axis-0 segment hits all R links, return at transverse row 1 hits none.",
+      "candidate_bounds": "routeMaximum>=chord(g^R)^2; energy=6*R*price(g)=12*R/(q^2+1); GammaMaxCap>=2*min(3200*chord(g^R)^2,4) on support containing an edge whose source center is the line origin. Ratio grows asymptotically like (6400/3)*R.",
+      "pending": "Prove exact route/torus identities, action face count, and small-angle or rational-power lower bound in Lean. Then compare to a fixed kernel and admissible step family. This may obstruct maximum-based moments too, without obstructing actual kernel contraction or mass gap. No full Calendar or prescribed running-coupling diagonal claim.",
+      "integer_route_checks": [
+        {
+          "radius": 1,
+          "route_exponent": 1,
+          "affected_face_candidates": 6
+        },
+        {
+          "radius": 2,
+          "route_exponent": 2,
+          "affected_face_candidates": 12
+        },
+        {
+          "radius": 3,
+          "route_exponent": 3,
+          "affected_face_candidates": 18
+        },
+        {
+          "radius": 7,
+          "route_exponent": 7,
+          "affected_face_candidates": 42
+        },
+        {
+          "radius": 21,
+          "route_exponent": 21,
+          "affected_face_candidates": 126
+        },
+        {
+          "radius": 100,
+          "route_exponent": 100,
+          "affected_face_candidates": 600
+        }
+      ],
+      "rational_arithmetic_checks": [
+        {
+          "radius": 21,
+          "max_capped_lower": 8.0,
+          "candidate_exact_action": 0.0012957497351940026,
+          "ratio_lower": 6174.0317460317465
+        },
+        {
+          "radius": 100,
+          "max_capped_lower": 2.5599146507389077,
+          "candidate_exact_action": 1.199999988e-05,
+          "ratio_lower": 213326.22302817117
+        },
+        {
+          "radius": 1000,
+          "max_capped_lower": 0.025599991466650738,
+          "candidate_exact_action": 1.1999999999988e-08,
+          "ratio_lower": 2133332.622223028
+        }
+      ],
+      "note": "The verified witness is a complete periodic line with an action upper bound; this earlier candidate and any exact-action or numerical claim here are not promoted to Lean evidence."
+    },
+    {
+      "status": "historical_unverified_candidate_replaced_by_proved_periodic_variant",
+      "field": "Links g on axis 0 at row x1=0 modulo the fine period; all other links are identity. g=diag((q^2-1+2qi)/(q^2+1),conjugate), q=R*(R+1)^2.",
+      "selected_pairs": "x=(1,k,u,v), y=(0,0,p,q), 1<=k<=R, 0<=u,v,p,q<=R. There are R*(R+1)^4 distinct pairs; candidate via=g.",
+      "candidate_bounds": "chord(g)^2=4/(q^2+1); energy<=48*f^4*chord(g)^2; GammaCap>=2*min(3200*R*(R+1)^4*chord(g)^2,4). For f proportional to R the ratio GammaCap/energy diverges.",
+      "scope": "Would obstruct the capped route-energy surrogate on general growing steps too, not the actual kernel or mass gap. Need Lean proof of matrix membership, torus/cover route identities, counting and cost bounds. No entire Calendar claim.",
+      "exact_integer_route_checks": [
+        {
+          "radius": 1,
+          "selected_pairs": 16,
+          "all_via_powers": 1
+        },
+        {
+          "radius": 2,
+          "selected_pairs": 162,
+          "all_via_powers": 1
+        },
+        {
+          "radius": 3,
+          "selected_pairs": 768,
+          "all_via_powers": 1
+        },
+        {
+          "radius": 4,
+          "selected_pairs": 2500,
+          "all_via_powers": 1
+        }
+      ],
+      "illustrative_ratios": [
+        {
+          "radius": 21,
+          "gamma_cap_lower": 8.0,
+          "energy_upper": 43537414.54454875,
+          "ratio_lower": 1.8375000177868087e-07
+        },
+        {
+          "radius": 1000,
+          "gamma_cap_lower": 8.0,
+          "energy_upper": 19200.0,
+          "ratio_lower": 0.0004166666666666667
+        },
+        {
+          "radius": 1000000,
+          "gamma_cap_lower": 0.0256,
+          "energy_upper": 0.0192,
+          "ratio_lower": 1.3333333333333333
+        },
+        {
+          "radius": 1000000000,
+          "gamma_cap_lower": 2.56e-05,
+          "energy_upper": 1.92e-08,
+          "ratio_lower": 1333.3333333333333
+        }
+      ],
+      "note": "The verified witness is a complete periodic line with an action upper bound; this earlier candidate and any exact-action or numerical claim here are not promoted to Lean evidence."
+    }
+  ],
+  "formal_obstruction_scope": "Uniform weak-coupling moments of the maximum-based capped surrogate over admissible growing steps at fixed positive penalty; not the actual kernel, a fixed Calendar diagonal, or mass gap.",
+  "verified_periodic_variant": {
+    "proof": "external/yang_mills/MaxMomentObstruction.lean",
+    "endpoint": "UnifiedTheory.Clay.YangMills.ExternalMaxMomentObstruction.viable_max_obstruction",
+    "field": "rotation(pi/R) on every link of one complete periodic axis-0 line; identity elsewhere",
+    "exact_holonomy": "g^R=-I along the selected patch route",
+    "proved_action_bound": "energy<=48*f*(pi/R)^2",
+    "proved_cost_bound": "GammaMaxCap>=8 on supports containing the origin edge, for every continuous frame",
+    "step_family": "L=3, J=j+4, R=3*(j+7), f=300*(j+8); 100*(R+1)<=f<=200R",
+    "scope": "Every fixed kernel admits a sufficiently large j with an exponentially growing moment as beta grows. Actual viable choices exist for every prescribed positive penalty. No entire fixed Calendar or running-coupling diagonal realization is asserted.",
+    "earlier_candidate_not_identical": true,
+    "verification_record": "data/yang_mills_frame_alignment_verification.json"
+  }
+}

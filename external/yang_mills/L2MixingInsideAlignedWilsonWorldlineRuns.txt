@@ -1,0 +1,133 @@
+L2 MIXING INSIDE AN ALIGNED WILSON WORLDLINE WITH FIXED OUTER SPINS
+
+18 November 2026. An analytical consequence of the actual conditional
+Wilson influence estimate in sections 1-2 of
+ExponentialTemporalScreeningOfAConditionedWilsonLink.txt. This result
+has no beta prefactor in its conditional L2 correlation estimate.
+It does NOT allow an arbitrary mixture of the two fixed outer spins,
+nor does it prove a mass gap of the full Wilson transfer.
+
+1. ACTUAL CONDITIONAL MEASURE AND ITS HEAT-BATH GAP
+
+Use n free consecutive spatial-link spins s_1,...,s_n in S^3, with
+outer spins s_0,s_(n+1) fixed arbitrarily. The temporal transports
+R_i and the four-staple spatial fields h_i are the actual conditioned
+Wilson exterior. Suppose |h_i|>=3.9, and neighboring field axes are
+within 10 degrees after the corresponding R_i transport. The density
+is the normalized positive Wilson product
+
+ exp{beta sum_(i=1)^n h_i.s_i
+              +beta sum_(i=0)^n s_i.R_i s_(i+1)} product_i ds_i.
+
+The constants implicit below require beta above the fixed threshold
+in the cited influence estimate, and are uniform in n, all these
+fields/transports, and both fixed outer spins.
+
+Let Q_i be the original one-spin Gibbs conditional expectation and
+A=sum_i(I-Q_i), a bounded positive self-adjoint operator on L2 of
+this measure. The weighted site metrics from the cited note have
+each directed nearest-neighbor influence at most .32. Their weights
+are between one and two. Couple continuous-time heat-bath chains,
+with each site updated at rate one, using the same update clocks and
+optimal conditional couplings. For the SUM of the site distances,
+the column-sum bound .64 gives
+
+             W1(P_t(x,.),P_t(y,.))<=exp(-.36t) d(x,y).
+
+Finite-partition approximations suffice if one does not select exact
+optimal couplings. Thus Lip(P_t f)<=exp(-.36t)Lip(f). For a centered
+Lipschitz function, compactness gives
+||P_t f||_2<=diam(d)Lip(f)exp(-.36t). The spectral theorem then puts
+its spectral measure for A in [.36,infinity): any mass strictly below
+.36 would contradict this bound for large t. Lipschitz functions
+are dense in L2. Consequently the whole heat-bath gap is at least
+.36, or equivalently
+
+          Var(f)<= (25/9) sum_i E Var(f | all other spins).        (1)
+
+The diameter is allowed to grow with n in the intermediate decay
+bound; it disappears from the spectral lower bound. This is an
+auxiliary Gibbs heat-bath gap, not a physical Hamiltonian gap.
+
+2. A UNIFORM JOINT SPHERE POINCARE CONSTANT
+
+The one-site conditional field has magnitude
+|h_i+R_i s_(i+1)+R_(i-1)^(-1)s_(i-1)|>=1.9. The unit-S3 vMF
+scalar gap for concentration kappa is at least kappa+1/2 once
+kappa>=15/4; see ConditionalSectorGap.txt, sections 1-4. Therefore,
+on the sufficiently large-beta tail, each term in (1) is at most
+(1/(1.9 beta)) E|grad_i f|^2. It follows that
+
+       Var(f)<=250/(171 beta) E sum_i|grad_i f|^2
+              <=3/(2 beta) E sum_i|grad_i f|^2.                   (2)
+
+Both the full chain and every prefix conditioned on its next spin
+have exactly the same bound. Every single-spin marginal inherits
+the same constant by applying (2) to a function of that spin alone.
+No small coordinate chart or Gaussian approximation is used in (2).
+
+3. NORMALIZED CONDITIONAL SCORE GIVES A STRICT L2 EDGE CONTRACTION
+
+Cut between s_j and y=s_(j+1), and let f be a function of the prefix
+s_1,...,s_j. Define T f(y)=E[f | y]. The Markov property of the
+original chain means that integrating the suffix produces only a
+factor depending on y, which cancels in this conditional expectation.
+Differentiating the normalized prefix partition gives the exact score
+
+       grad_y T f = beta projection_(T_y S3)
+                         Cov(f,R_j^(-1)s_j | y).                  (3)
+
+The prefix has (2) with arbitrary right boundary y. In any unit
+direction v, the function v.R_j^(-1)s_j has gradient norm at most
+one. Covariance Cauchy-Schwarz, taking the supremum over v, gives
+
+                  |grad T f|^2 <= (3 beta/2) Var(f | y).          (4)
+
+There is no factor of the number of colors in this vector estimate.
+Apply the inherited marginal Poincare bound (2) to T f. Combining
+with the exact variance decomposition yields
+
+ Var(T f)<= (9/4) E Var(f | y),
+ Var(T f)<= (9/13) Var(f).                                       (5)
+
+Thus the maximal correlation across this edge is at most
+q=3/sqrt(13)<.833, uniformly in beta. The statement includes all
+L2 prefix functions. By the chain Markov property, adjoining the
+suffix cannot increase this maximal correlation.
+
+Normalized one-edge conditional-expectation maps compose between the
+actual, possibly inhomogeneous, single-time marginals. Every map has
+centered L2 norm at most q. Hence for j<k and arbitrary centered
+single-time readouts,
+
+ |Cov(f(s_j),g(s_k))|
+           <=q^(k-j) sqrt[Var(f(s_j)) Var(g(s_k))].                (6)
+
+All variances and marginals in (1)-(6) are from the SAME true Wilson
+conditional chain with its two fixed outer spins.
+
+4. WHAT FIXING THE WALLS DOES, AND WHAT IS STILL MISSING
+
+This avoids the beta factor in a Hilbert-diameter estimate when the
+desired norm is L2 under a completely aligned chain with fixed walls.
+It also applies to the unique all-good infinite chain, by taking
+arbitrarily distant fixed walls and using the one-dimensional positive
+kernel uniqueness argument; local finite-window laws converge and
+the constants are uniform.
+
+An arbitrary mixture of the fixed wall laws is a different measure.
+Its variance contains the variance of the wall-dependent conditional
+mean. Neither (1) nor (2) bounds that additional term. Thus (6) may
+not be applied to a good run embedded between unread bad spins merely
+by integrating over those spins. Conditioning on their values restores
+the result, but changes the exterior sigma field and the innovation
+variance that is needed for the full theory.
+
+In particular this refinement does not prove the averaged lower bound
+on low-energy projected Wilson states in section 5 of the screening
+note. ProjectedGaussianStatesAndWorldlineVarianceScale.txt supplies an
+exact continuum-scaling test for that remaining step: the corresponding
+innovation is O(aE) on a neutral exact eigenstate, even when all its
+conditional worldlines screen at a fixed rate per fine tick.
+
+No formal sources or verification reports have been changed.

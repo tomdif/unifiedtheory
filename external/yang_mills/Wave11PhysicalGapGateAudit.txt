@@ -1,0 +1,242 @@
+Wave 11 and the homogeneous four-dimensional SU(2) mass gap
+18 November 2026
+
+1. A three-period test at a single lattice increment
+
+Fix the spatial regulator, bare coupling, spatial boundary conditions and
+transfer on all three path integrals. Write P=na for the original matched
+time circumference and a for its fine spacing. Define
+
+       V_a(P) = Z(P) Z(P+2a) / Z(P+a)^2 - 1.
+
+The partition functions can use the same arbitrary shift of energy origin.
+Only the original P torus carries a marked source. The other two traces
+are unmarked and may have an odd number of fine ticks.
+
+For a fixed buffered source F, mu_F is its unnormalized two-boundary
+measure on near energy minus remote energy. Its mass has the units of the
+squared OS norm of F. The original quarter bound is Tr[(BB*)^2] <= D_F^4 Z(P).
+For 0 < alpha <= b one has
+
+  (1-exp(-a alpha)) mu_F([alpha,b])
+      <= D_F^2 (exp(-a alpha) + exp(P b/2)) sqrt(V_a(P)).
+
+The proof and its global version are in section 5 of
+HomogeneousWilsonCurvatureBoundsPositiveSourceWindows.txt. The finite
+algebra and the marginal Cauchy inequalities, with the first exponential
+on the right bounded by one, are kernel-checked in
+UnifiedTheory/Clay/YangMills/WilsonShortThermalCurvature.lean.
+For general positive increments both proofs apply with a replaced by s.
+The earlier unmarked P,2P,3P gap criterion is in section 3 of
+ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt.
+
+A sufficient remaining estimate for this test is
+
+  limsup_(P->infinity) (1/P) log(limsup_(mesh at P) V_a(P)/a^2) <= -m
+
+for some m>0 along the accepted periods. If this holds, fix b<m and
+divide the displayed source inequality by a. Its right side vanishes
+in the ordered limits. Positivity and density of the calibrated source
+core exclude the entire open energy interval (0,m). Passage from the
+mixed source tables to a chosen phase uses the existing phase support
+and continuity argument. This deduction does not require convergence
+of a thermal derivative with the cutoff. Conversely, positive weight
+of a fixed source in the interior of [alpha,b] forces V_a(P)/a^2 >=
+c_F exp(-bP) on the fine tail for every sufficiently large accepted P.
+
+This converse also weakens the required quantifiers. Put
+L(P)=liminf_(accepted mesh at P) V_a(P)/a^2, with log(0)=-infinity.
+It suffices that limsup_(accepted P->infinity) [-log L(P)]/P >= m.
+Indeed, positive source weight strictly below b<m would give
+L(P)>=c_F exp(-bP) for every sufficiently large P, implying that the
+last limsup is at most b. Thus arbitrarily late periods with arbitrarily
+fine qualifying meshes at each of those periods suffice. A single mesh
+chosen at each changing volume does not implement these nested quantifiers.
+
+2. Testing three possible ways to prove this estimate
+
+The cluster expansion for positive weak interbox spatial plaquette
+couplings gives log[Z(P)/lambda_0^n] <= poly(N) exp[-c n/(1+beta)]
+at fixed tile size. Normalize to lambda_0=1. Then Z(P+2a)<=Z(P) and
+Z(P+a)>=1, so V_a(P)<=Z(P)^2-1. The expansion beats every power of a
+at each fixed P, including the two powers needed here. This proves the
+short-increment estimate in that comparison model. The homogeneous
+coupling g_f=beta lies outside g_f<=c_R/(1+beta) of the expansion.
+See PositiveInterboxCouplingsAndThreeCoverDecay.txt, equations (1)-(2).
+
+A direct kinetic comparison also has a test on an actual Wilson family.
+At a fixed compact regulated transfer with simple leading eigenvalue,
+write r for its first excited eigenratio and d for its multiplicity,
+with 0<r<1. Summing the remaining trace-class tail gives, at n ticks,
+
+  Z_n Z_(n+2)/Z_(n+1)^2 - 1 = d (1-r)^2 r^n + o(r^n).
+
+WilsonMagneticGapMonotonicityCountertest.txt proves r_g>r_0 for some
+strictly positive small magnetic couplings and large temporal coupling
+on a fixed cubic torus. The ratio of the interacting short-increment
+defect to its kinetic-only counterpart therefore grows without bound
+with n. This rules out domination by a clock-independent constant
+throughout that anisotropic family. Extending an estimate to g_f=beta
+requires further information on the homogeneous Wilson law.
+
+On a matched massless free torus keep one physical transverse oscillator
+of frequency omega=2pi/P. Its thermal levels are l omega. Put
+x=exp(-P omega), h=exp(-a omega). The three geometric sums give
+
+   V_a(P) = x (1-h)^2 / [(1-x)(1-x h^2)].
+
+Thus its mesh limit after division by a^2 is
+[(2pi)^2 exp(-2pi)/(1-exp(-2pi))^2] / P^2. The same calculation holds
+for the lattice frequency tending to 2pi/P. Independent oscillators
+multiply 1+V_a by factors >=1. The one-mode identity is also checked
+in WilsonShortThermalCurvature.lean. Positivity of the transfer and
+correct continuum scaling accommodate this polynomial signal.
+
+For the actual eight translated Wilson masks there is an exact way to
+locate the missing estimate. At one fixed spatial regulator let p_0 be
+the homogeneous n-tick path density and p_j the normalized translated
+reference densities. Use a contrast with mean coupling beta across
+the eight translations, including a contrast in the terminal strip
+if positive weak faces are desired. The pathwise mean of their log
+unnormalized densities is the homogeneous log density. All reference
+partitions are equal by translation. Set D_n=log Z_mask(n)-log Z_0(n).
+Then for any joint reference density q with finite divergences
+
+   (1/8) sum_j KL(q || p_j) = KL(q || p_0) + D_n.
+
+At q=p_0 all eight divergences are equal by translation. In particular
+D_n=KL(p_0 || p_j). Substituting in the consecutive-period contrast
+gives without any interpolation in the couplings
+
+   log(1+V_full) = log(1+V_mask) + 2D_(n+1)-D_n-D_(n+2).
+
+At the terminal reference the first term is smaller than every power
+of a at fixed P. Thus it suffices to upper bound the positive part of
+the signed second difference of these actual Wilson relative entropies
+at order a^2 exp(-mP) in the stated limits. Since log(1+x)/x tends to
+one as x decreases to zero, this controls V_full/a^2 directly. The
+nonnegativity of each relative entropy gives no such estimate.
+
+There is a direct eight-mask test of an attempted interpolation argument.
+Take a particle on the eight sites of the cube G=(Z/2)^3. Let Pi be the
+two-state uniform projection, C1=Pi+y(I-Pi), C=C1 tensor C1 tensor C1,
+where y=exp(-a omega). This is positive time evolution by independent
+nearest-neighbor flips. Mask k puts the diagonal multiplier
+D_k(x)=exp[h 1_(x=k)/2] at the two ends of a tick, h>0 fixed. The eight
+masked kernels K_k=D_k C D_k are translated copies. Their occupation
+potentials have disjoint spatial support. The entrywise geometric mean
+of the eight kernels is exactly exp(h/8) C, hence the same relation
+holds for every path weight, raised to the appropriate path length.
+
+Since 0<=C<=I, the second eigenvalue of K_k is at most the second
+eigenvalue of D_k^2, which is one. Testing the delta vector at k gives
+lambda_0(K_k)>=exp(h)[(1+y)/2]^3. For all sufficiently fine meshes each
+mask therefore has eigenratio <=exp(-h/2). Its normalized n-step trace
+excess is at most 7 exp(-hn/2). For the geometric-mean model the
+scalar factor cancels exactly. At a spatial scale L choose omega=2pi/L,
+keep it fixed on the three covers, and evaluate at P=L. Writing
+x=exp(-P omega), the unmasked normalized partition is (1+x)^3 and
+
+  1+V_a(P) = [1 + x(1-y)^2/(1+xy)^2]^3.
+
+Consequently V_a(P)/a^2 tends to 3(2pi)^2 x/[(1+x)^2 P^2]. Even on
+arbitrarily late periods this gives zero exponential rate. This small
+transfer tests a specific inference from strict positivity, eight
+translated disjoint masks, and their fast reference trace bounds. Its
+eight-site geometry with scale-dependent hopping does not implement
+the four-dimensional Wilson plaquette action. A Wilson proof through
+these masks needs a quantitative comparison of their path-law overlap.
+
+3. What the Wave 11 hypotheses establish
+
+Gate A's fixed-clock field hvac_unique bounds the purity R of a finite
+table below by 1/2+delta, uniformly over all geometries. It already
+bounds every listed excitation energy from below. For any listed
+q=exp(-P0 E) the extremal table consists of the vacuum and this level.
+Writing S for the sum of the remaining q_i in [0,1], their squared sum
+is at most S. Then R <= (1+q^2+S)/(1+q+S)^2 <= (1+q^2)/(1+q)^2.
+It follows that
+
+  E >= log[(1+sqrt(2 delta))/(1-sqrt(2 delta))]/P0 > 0.
+
+A two-level table attains equality. With the actual full Perron-normalized
+trace, R<=1/Z(P0), while section 10 of PhysicalWilsonKernelBetweenFlatTwistedWalls
+proves divergence of Z(P0) at each fixed P0 along the increasing-volume
+ordered sequence under the granted physical receipts. Truncations avoid
+this contradiction but require their own identification with physical
+source measures. Section 1 bypasses the fixed-clock premise entirely.
+
+Gates B1 and B2 each take a one-time contraction on all reflected source
+superpositions as a separate field. For B1, a physical substitute is now
+checked in UnifiedTheory/Clay/YangMills/OSSparseSourceDecay.lean. For each
+canonical source label, identify fiber covariance plus covariance of its
+conditional means with its actual connected reflected diagonal in the
+mesh limit. Suppose the fiber term vanishes and the means have the same
+positive decay exponent, with source-dependent prefactors and thresholds.
+The module obtains one-time contraction and full OS spectral requirements
+at that exponent using the existing OSPhysicalDecay theorem. The needed
+exponential bound on the surviving Wilson conditional means remains open.
+
+For B2 the finite-row direction-sensitive innovation bound and the physical
+slab input Fisher calculation are documented in
+DirectionalInnovationAndPhysicalClockFisher.txt. The Wilson physical-time
+Fisher and gradient estimates needed there remain open.
+
+The later local verification report lists 683 flagship theorems and
+still marks the unconditional gap false. Its #682 retains Gate A,
+extends B1 to adaptive walls, and adds Gate B3 for scale-matched block
+innovations. The ScaleMatchedBlockTubeInnovation structure in
+MultiscaleBlockWorldlineCancellationAnd683TheoremClaySynthesis.lean
+separately requires hLatBlockDecay and hOSContraction. The Hamiltonian
+step in #682 consumes hOSContraction directly. Its invariant scalar
+measure hypotheses are the same ones as in #622. This was a source
+inspection of the later closure statement, not a replay of the ledger.
+
+4. A nontrivial scalar spectral test
+
+In #622 the scalar measure E is invariant under boosts, is supported in
+the forward cone, and has finite positive-energy weight by its t=0
+Laplace bound. FiniteLorentzScalarMeasureCollapse.lean in the Wave 11
+workspace proves that these hypotheses force E to vanish off the origin,
+even before any of the three gates. The Hamiltonian conclusion and this
+scalar-measure conclusion are logically distinct.
+
+There is a physical scalar choice when the positive-energy Hilbert space
+is separable and the joint energy-momentum projection-valued measure Q
+is given. Choose a sequence of unit vectors v_k with dense span in the
+positive-energy subspace, starting at k=1, and put
+
+       nu(S) = sum_k 2^(-k) <v_k,Q(S)v_k>.
+
+It is finite. On the positive-energy subspace, nu(S)=0 exactly when
+Q(S)=0, since every term is nonnegative and projections are bounded.
+Covariance of Q therefore makes the null sets of nu invariant under
+boosts. Its numerical values may change under boosts. The heat signal
+of this one particular scalar measure detects the full positive spectrum.
+If it is <=D exp(-m t) along even an unbounded sequence of t, then every
+band (0,b] with b<m has zero weight by multiplying the bound by exp(bt).
+Conversely a spectral gap m gives the heat bound with D=nu(all). To use
+this scalar in lattice data, its weighted diagonal sum must be identified
+with genuine continuum sources. The B1 module instead works directly
+with the source labels supplied by the OS reconstruction.
+
+LorentzNullClassMassGap.lean in the Wave 11 workspace proves that a
+positive energy strip hole excludes the subthreshold invariant-mass
+region under boost preservation of null sets. The upstream integration's
+HeatGap.lean uses the selected phase's actual momentum.region and
+momentum.diagonal on its own Hilbert space. Identifying a given continuum
+covariance with those physical data remains part of applying a gate.
+
+The massless one-particle representation in 3+1 dimensions supplies
+an exact check. On p0=|k|>0 its invariant shell measure is d^3k/(2|k|).
+Weighting it by exp(-|k|)/(2pi) gives a probability with the same null
+sets and energy density E exp(-E) dE. Its heat signal is (1+t)^(-2)
+and every positive interval adjacent to zero carries weight. Thus even
+a faithful scalar with the correct Lorentz null sets and inverse-square
+heat decay needs new dynamical information to acquire a positive
+exponential rate.
+
+The infinite-dimensional Wilson estimates and continuum passages described
+above use the construction and source-recovery inputs stated in the cited
+notes. No bound of the required exponential rate for the homogeneous
+four-dimensional SU(2) ensemble was obtained.

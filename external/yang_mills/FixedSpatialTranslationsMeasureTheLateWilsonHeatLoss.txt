@@ -1,0 +1,260 @@
+Fixed spatial translations measure the late heat loss of a local Wilson source
+19 November 2026
+
+Let v be the centered scalar stress trace, or the energy density T00, in
+the reconstructed relativistic Wilson phase specified in section 1 of
+PhysicalStressTraceInverseSixthMoment.txt. Use one fixed spacetime smearing.
+Write d=3 for the trace and d=7 for T00. At any fixed physical displacement
+r>0, three translate differences of this same source measure its entire
+instantaneous late logarithmic heat loss to relative accuracy O(1/s).
+The error constant can be calibrated at just three fixed positive physical
+times. The smearing may be smooth and supported in an arbitrarily small
+fixed spacetime box. No large spatial orbit, moving source, fitted mass
+or thermal-to-vacuum substitution enters this statement.
+
+1. Observables and exact Gaussian calculation
+
+Let G(s)=<v,e^(-sH)v>, h_s=-G'(s)/G(s)>0, Q=|P|^2, and let brackets
+denote expectations in e^(-sH/2)v / sqrt(G(s)). For spatial translations
+U(y) set
+
+  D_r(s)=sum_(i=1)^3 ||(U(r e_i)-I)e^(-sH/2)v||^2/G(s),
+  A_r(s)=s D_r(s)/(d r^2).                                          (1)
+
+Assume v is nonzero, with its zero-energy part projected out. The
+scalar spectral law on each mass shell has weight d^3p/(2E), where
+E=sqrt(m^2+|p|^2). For T00 it has weight |p|^4 d^3p/(2E), including
+any nonzero null orbit, by conservation, covariance and positive metric.
+See ConservedWilsonEnergyDensityAtPositiveReference.txt section 1 for
+the tensor calculation and the upstream hypotheses. Both laws have a
+positive measure over masses, possibly without a mass density.
+
+First use a Gaussian Schwartz test with power spectrum
+exp(-delta^2 E^2-R^2|p|^2), delta,R>0, and put w^2=R^2+delta^2.
+For every integer k>=0 an integration by parts in the three spatial
+momentum coordinates of a single shell gives
+
+ (d+2k)<E Q^k> = s<Q^(k+1)> + 2w^2<E Q^(k+1)>.                    (2)
+ s<EQ> + 2w^2<E^2 Q> = d<E^2> + <Q> <= (d+1)<E^2>.               (3)
+
+For (2), integrate the divergence of p |p|^(d-3+2k) times the
+exponential. Converting d^3p back to the shell law inserts E. Insert
+another E before taking the divergence for (3). The surface term
+vanishes at the origin even on the null orbit. The scalar factor
+exp(-delta^2 m^2) is fixed on this orbit. Integrating the identities
+over the positive mass measure is justified by temperateness and
+positive-time damping.
+
+Since 0<=z^2-2+2cos(z)<=z^4/12 and sum p_i^4<=Q^2, (2) at k=0,1
+and (3) imply
+
+ 0 <= d h_s-s D_r(s)/r^2
+    <= [2w^2+(d+2)r^2/12]<E Q>
+    <= [2w^2+(d+2)r^2/12](d+1)<E^2>/s.
+
+The ratio <E^2>/<E> is the mean under the positive measure E dmu
+tilted by exp(-sE); it decreases with s by its variance. Thus for
+s>=s0>0,
+
+  0 <= 1-A_r(s)/h_s <= C0/s,
+  C0=[2w^2+(d+2)r^2/12](d+1)G''(s0)/(d[-G'(s0)]).                 (4)
+
+One may replace G''(s0)/[-G'(s0)] by the upper bound
+(16/(e^2 s0)) G(s0/2)/[G(s0)-G(2s0)]. Indeed
+E^2 exp(-s0 E/2)<=16/(e^2 s0^2) and 1-exp(-s0 E)<=s0 E.
+For the Gaussian source one has the physical finite-time inequality
+
+ -log(G(s+T)/G(s)) >= T A_r(s+T)   for every s,T>0.                  (5)
+
+This follows by monotonicity of h and the lower side of (4).
+
+2. An unchanged, strictly local smooth source
+
+Choose a real, nonnegative product test in the four spacetime coordinates
+with power spectrum W(E) w(p), nowhere zero on real arguments. Choose it
+so the following constants are finite
+
+ B=sup |(log W)'|,   J=sup |grad log w|,   L=sup ||Hess log w||.
+
+The gradient of log w at the origin is zero. Such tests exist in any
+prescribed box. Take the single-coordinate probability density
+exp(-x) 1_(0,1)(x)/(1-exp(-1)). Its characteristic function is
+(1-exp(-1+i t))/[(1-exp(-1))(1-i t)]. Its power spectrum is positive,
+with globally bounded first and second logarithmic derivatives, as
+follows directly from this formula. Convolve independently scaled
+copies of the density at scales 2^(-j), j>=1. The random sum is
+supported in [0,1]. Its Fourier transform decays faster than every
+power, by retaining any fixed number of factors and bounding the rest
+by one. It therefore has a smooth compactly supported density. At
+each fixed frequency the product is nonzero since the sum of the
+absolute deviations from one is finite and no factor vanishes. The
+logarithmic derivatives of the power spectrum are bounded by summing
+constants times 2^(-j) or 2^(-2j), respectively. Translation and
+rescaling fit the desired coordinate interval; use the product of
+four such tests for v. This uses ordinary real Minkowski spacetime
+test fields in the reconstructed theory. A separately specified
+Euclidean cylinder implementation requires its field dictionary.
+
+Let m_j=<E^j> at clock s, with m_1=h_s. For n=0,1,2 the divergence
+calculation with an extra factor E^n gives
+
+ (s-B)<E^n Q> <= (d+n)m_(n+1) + J m_(n+2) =: u_n.                    (6)
+
+Differentiating the power multiplier introduces <(log W)' E^n Q>
+and <E^(n+1) p.grad log w>. Use |p|<=E and
+n E^(n-1) Q<=n E^(n+1). Similarly, inserting Q gives
+
+ (s-B)<Q^2> <= (d+2)<E Q> + J<E^2 Q>.
+
+Using |p.grad log w|<=L Q in the original unmultiplied identity,
+one obtains |s<Q>-d h_s|<=B<Q>+L<EQ>. The same chord estimate as in
+section 1 then shows, for s>=s0 and s>0 with s>=2B,
+
+ |d h_s-s D_r(s)/r^2|
+ <= [2 B u_0+2 L u_1+(r^2/3)((d+2)u_1+J u_2)]/s.                    (7)
+
+All u_n/h_s are bounded by their values at s0: each ratio m_j/m_1
+is the mean of the increasing function E^(j-1) under E dmu tilted
+by exp(-sE). Use the constant C_loc obtained by evaluating the
+square bracket in (7) at s0 and dividing by d h_(s0). With only
+three original positive clock readings one can upper bound
+m_j(s0)/h_(s0) for j=2,3,4 by
+
+ (2j/(e s0))^j s0 G(s0/2)/[G(s0)-G(2s0)].
+
+The first-moment ratio is one. This proves |A_r(s)/h_s-1|<=C_loc/s.
+In particular for s>=max(s0,2B) and s>C_loc,
+
+ T A_r(s+T)/(1+C_loc/(s+T)) <= -log(G(s+T)/G(s))
+                              <= T A_r(s)/(1-C_loc/s).                (8)
+
+Both sides involve fixed spatial translations at just one endpoint
+clock each. The constants use a nonzero connected signal, and may
+depend on the source. No uniform lower bound on its norm is presumed.
+
+3. A positive bound on the fixed local physical observable
+
+On each nonzero shell integrate the divergence of p times its FULL
+density, including the denominator E. The origin surface term vanishes
+on the null shell because d>=3. After averaging over the masses this gives
+
+ d-<Q/E^2> = <(s-(log W)')Q/E> - <p.grad log w>.
+
+At positive energy, Q/E^2<=1 and both Q/E and |p| are <=E. Therefore
+(s+B+J) h_s >= d-1 for EVERY s>0. Together with (7), for s larger
+than s0, 2B and C_loc, this gives a fixed physical spatial estimate
+
+ s^2 D_r(s) >= d(d-1)r^2 (1-C_loc/s) s/(s+B+J).                     (9)
+
+The true fixed-lag heat ratio satisfies
+-log(G(s+T)/G(s)) >= (d-1) log(1+T/(s+B+J)) for all s,T>0.
+On a null shell alone, scaling p by 1/s and using the nonzero test
+at the origin gives s h_s -> d-1; (9) then has the sharp kinematic
+asymptotic coefficient. This check does not assert that the scalar
+Wilson trace has null-orbit weight.
+
+The actual scalar trace has the stronger inverse sixth energy moment
+for every smooth compact spacetime test (PhysicalStressTraceInverseSixthMoment.txt
+sections 1-3). Thus s^6 G(s)->0 by dominated convergence on E>0.
+If s h_s <=6-eps eventually for some eps>0, integrating -G'/G would
+give G(s)>=const s^(-6+eps), a contradiction. For the unchanged
+compact trace preparation one obtains the recurrent improvement
+
+ limsup_(s->infty) s^2 D_r(s)/r^2 >= 18.                             (10)
+
+This follows from (7) at d=3. Likewise the limsup of
+s[-log(G(s+T)/G(s))]/T is at least 6, by (11) below. Both
+statements allow the limsup to be infinite. For T00, d=7 in (9)
+already gives a liminf of at least 42 r^2 for s^2 D_r(s).
+
+4. Late limit and the remaining physical estimate
+
+Let m_v be the lower edge of the positive energy measure of v. Since
+the chosen smearing is nowhere zero, m_v is the lower invariant-mass
+edge of this field, including zero as a possible infimum. Spectral
+concentration gives h_s -> m_v and, even when m_v=0,
+
+               h_(s+T)/h_s -> 1     for each fixed T>0.
+
+For the latter assertion take the ratio of the fixed-increment heat
+ratios for E dmu and dmu; both supports have the same lower edge
+because the vacuum was removed. Equations (4) or (7) thus give
+
+ lim_(s->infty) s D_r(s)/(d r^2) = m_v,
+ -log(G(s+T)/G(s)) ~ T A_r(s) ~ T A_r(s+T).                        (11)
+
+The relative limit remains valid when all three quantities vanish.
+These statements concern fixed physical clocks in the reconstructed
+infinite-volume phase. For this local source a limsup of s D_r(s)
+greater than zero would already certify a positive lower spectral
+edge in its channel. Neither the field's actual value of this limsup
+nor its coverage of all neutral states follows from the representation
+of its two-point function.
+
+For comparison, the fixed positive single-copy boost ensemble in
+ConservedWilsonEnergyDensityAtPositiveReference.txt section 5 has
+exactly the d=7 Gaussian spatial shell law with delta=0. Inserting
+the translation multiplier 2-2cos(r p_i) at the output preserves
+the weighting there, since it commutes with H and is a scalar joint
+translation multiplier. Thus (2)-(5) and (11) also apply to that
+fixed ensemble with G and the numerator in (1) averaged separately.
+If its inputs have full spectral coverage, m_v in (9) is then the
+full neutral threshold. Use of a positive ensemble does not make
+one specific stress tensor cyclic. An estimate for the displacement
+of the normalized late state in the homogeneous dynamics is still
+required to prove a mass gap.
+
+5. The full spatial profile at separations proportional to sqrt(s)
+
+For the SAME compact local preparation of section 2, or the Gaussian
+of section 1, the tilted law of sqrt(s) P converges weakly. Its limit
+is zero if m_v=0. If m_v>0 its squared radius has law m_v times
+chi-square with d degrees of freedom, with independent uniform angle
+on the ordinary two-sphere of spatial directions. In particular, for
+each fixed vector u in physical units with u sqrt(s) a length, put
+z=m_v |u|^2. Then
+
+ lim_(s->infty) <v,e^(-sH)U(u sqrt(s))v>/G(s)
+     = exp(-z/2)                                    for the trace,
+     = exp(-z/2)(1-2z/3+z^2/15)                     for T00.          (12)
+
+The separation varies in (12) while the source, vacuum, spacetime
+test and dynamics stay fixed. No isolated particle or density at
+the invariant-mass threshold is required.
+
+For m_v=0, (6) with n=0 gives s<Q> <=2(d h_s+J m_2) eventually.
+Both moments go to zero by spectral concentration. For the Gaussian
+use (2). Markov's inequality then gives sqrt(s) P -> 0 in probability.
+For m_v>0, condition on the invariant mass M of a shell. Uniformly for
+M in [m_v,m_v+1], substitute p=y/sqrt(s). After canceling the common
+factor exp(-sM)s^(-d/2), the density in y, with respect to d^3y, is
+proportional to
+
+  |y|^(d-3) exp[-|y|^2/(sqrt(M^2+|y|^2/s)+M)]
+      W(sqrt(M^2+|y|^2/s)) w(y/sqrt(s)) /sqrt(M^2+|y|^2/s).
+
+The two test factors converge to W(M) w(0)>0 on compact y-sets,
+uniformly on this compact mass interval. For s>=1 a constant times
+|y|^(d-3) exp[-|y|^2/(2(m_v+1)+|y|)] dominates the integrands.
+Uniform dominated convergence bounds the error in each shell's
+normalized density in L1, because the limiting normalizers have a
+strictly positive minimum. These limits are proportional to
+|y|^(d-3) exp(-|y|^2/(2M)) and vary continuously with M. In the
+original tilted law M tends to m_v in probability since m_v<=M<=E
+and E tends to m_v. This proves the asserted profile for the actual
+mixture. For d=7 its density is the three-dimensional Gaussian
+times its fourth radial moment weight. Applying the momentum
+Laplacian twice to the Gaussian characteristic function and dividing
+by the fourth moment gives the second expression in (12). A positive
+limiting spatial decorrelation at this scale for the scalar would
+therefore certify a positive channel mass. Establishing that inequality
+from the Wilson interaction remains open.
+
+The d=7 expression in (12) also applies to the fixed full-coverage
+ensemble in section 4, by its same shell density with delta=0. For
+any one u!=0 the limiting characteristic function has real part <1
+when m_v>0, since its spatial projection has a continuous, nonconstant
+law, and equals one when m_v=0. Thus a subsequence with an order-one
+decorrelation at that separation suffices for the ensemble's full
+mass threshold; the finite-cutoff and volume limits at each fixed
+physical s precede the late-time limit throughout.

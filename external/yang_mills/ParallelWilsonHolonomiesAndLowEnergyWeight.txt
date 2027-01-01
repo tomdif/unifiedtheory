@@ -1,0 +1,215 @@
+Uniform bounds on low-energy weight for Wilson-line observations
+
+Use the actual periodic four-dimensional SU(2) Wilson law on a spatial
+torus with N=P/a even, n>=4 time slices and coupling beta. The original
+period has n=N. At every fixed physical P on the granted trajectory,
+beta=(11/(3 pi^2)+o(1)) log(1/a). All statements through section 4
+concern the original action. They do not assume the mass gap.
+
+1. A relative source bound, with the true equal-time normalization
+
+Let F be a square integrable gauge-invariant spatial slice observable.
+Write K/lambda_0=exp(-aH), H v_i=E_i v_i, p_i=exp(-na E_i)/Z',
+and F_ji=<v_j,F v_i> for its multiplication operator in this basis.
+At a finite regulator start with bounded F. The original thermal trace
+and its equal-time version give, for 2<=d<=n-2,
+
+  C_n(d;F)=E[conj F(X_0) F(X_d)]
+          =sum_i p_i sum_j exp[-da(E_j-E_i)] |F_ji|^2 >=0,
+  C_n(0;F)=E|F(X_0)|^2 =sum_i p_i sum_j |F_ji|^2 .
+
+Translation, reversal and the PSD Wilson transfer give these identities.
+For a complex multiplication operator the placement with its conjugate
+first has precisely the displayed weights. Therefore
+
+  sum_i p_i sum_(j:E_j-E_i<=E_*) |F_ji|^2
+                  <= exp(2a E_*) C_n(2;F).                          (1)
+
+Negative differences are included. In the stationary limit n->infinity
+at fixed cutoff the analogous left side is the squared norm of the
+low-energy spectral projection of Fh, where h is the actual Perron
+vector and the energy is measured from its eigenvalue. The periodic
+statement (1) never exchanges this limit with the continuum limit.
+
+2. A fixed representation on each selected edge, arbitrary intertwiners
+
+Choose M spatial edges in the support of F such that no elementary
+plaquette contains two selected edges. Assume F lies in a given
+nontrivial matrix-coefficient space of label ell_e>=1 on each chosen
+link, with all other spatial arguments fixed. This includes arbitrary
+linear combinations of intertwiners and arbitrary dependence on the
+unselected links. Condition on every spacetime link except these edges
+in the two separated slices. The selected links are mutually independent
+because a plaquette contains at most one. Each has conditional density
+proportional to exp(t x) relative to SU(2) Haar, where x=Re(q) in a
+translated frame, and 0<=t<=6 beta by the six staples.
+
+The squared norm of the conditional mean, as a functional on that
+one-link subspace with its CONDITIONAL L2 norm, is at most
+
+          9 t^2/[9 t^2+ell_e^2(ell_e+2)^2].                         (2)
+
+Use the round S^3 Laplacian and w=exp(t x). The function
+W=-Delta w/w=3t x-t^2(1-x^2) has zero mean under w Haar.
+Integration by parts with the vector field (1-x^2) grad x gives
+t E(1-x^2)^2 =5 E[x(1-x^2)]. Hence
+
+     E W^2 = 9t^2 E x^2-t^3 E[x(1-x^2)] <= 9t^2 .
+
+For any f of the fixed label, -Delta f=ell_e(ell_e+2) f. Integrate
+against w to obtain ell_e(ell_e+2) E f = E[(f-E f)W]. Cauchy-Schwarz
+gives (2), including complex f; at t=0 the Haar integral is zero.
+The independent integration functionals tensorize on the product of
+these subspaces with their true product conditional measure. Apply this
+at each slice, then conditional and exterior Cauchy-Schwarz. With a
+nonzero equal-time denominator,
+
+   0<=C_n(d;F)/C_n(0;F)
+      <= product_e [1+ell_e^2(ell_e+2)^2/(18 beta)^2]^(-1)
+      <= [36 beta^2/(1+36 beta^2)]^M.                              (3)
+
+This is a relative bound without an intertwiner coefficient or a
+supremum-norm charge. A spin network of nontrivial electric flux in
+direction mu has an odd number of half-integral spins across EACH plane
+of mu-directed links at fixed mu start coordinate. This follows either
+from the parity Gauss law or equivalence of parallel center seams.
+Pick one odd link in each of the N planes. Two parallel mu-links in one
+plaquette must have the SAME mu start coordinate, so all N choices are
+eligible for (3). Equations (1) and (3) exhibit a vanishing fraction of
+low-energy norm for each such fixed-label source on fine physical tori.
+Equal-time orthogonality across labels in interacting thermal measure
+cannot be inferred from Haar Peter-Weyl orthogonality.
+
+3. Arbitrary functions of ALL straight spatial winding holonomies
+
+There is a stronger conclusion for a different but large class,
+including arbitrary coherent mixtures of spin labels. At a slice
+take all 3N^2 coordinate-parallel winding lines, one distinguished
+basepoint on each, and the ordered holonomy around each. Each oriented
+positive spatial edge belongs to precisely one of these lines. The
+entire collection, conditionally on a large set of actual exterior
+data, is close in DENSITY RATIO to independent Haar variables.
+
+To select links on all lines at once, for k in Z/N define
+b(k)=min(k,N-k) using representatives 0,...,N-1. Its increments are
+always +/-1 on the even periodic lattice. At root x put
+B(x)=sum_i b(x_i) mod 12. Select direction-i spatial links (i=1,2,3)
+only when B(x)=4(i-1). Parallel links in the same plaquette have
+adjacent roots, so their residues differ by 1. Roots of perpendicular
+links on that plaquette differ in at most two coordinates by one step;
+their residues differ by at most 2 cyclically. Thus no plaquette
+contains two selected links. Each straight line contains at least
+floor(N/12)-2 selected links because b climbs and descends by one over
+two runs of length N/2. Repeat on two slices separated by d>=2 and
+n-d>=2. Condition on all other links. Every selected link on all
+these lines and both slices is then an independent one-link variable.
+
+For a single line the unselected group elements along it are now fixed.
+After translations, centrality moves all the staple orientations and
+these fixed factors into one deterministic translation of the product
+law. For the label ell, dimension ell+1, the central convolution of a
+one-link conditional has normalized Fourier coefficient
+c_ell(t)=I_(ell+1)(t)/I_1(t), with its continuous zero-field limit.
+For ell>=1 this is between zero and r_beta=I_2(6 beta)/I_1(6 beta)<1.
+Indeed the positive-order Bessel ratios I_(v+1)/I_v are <1 by the
+integral representation as the mean of x on [-1,1] with weight
+exp(t x)(1-x^2)^(v-1/2); c_1(t) is increasing since its derivative
+is a variance. For any M>=1 independent chosen links on the line,
+Fourier inversion and |chi_ell|<=ell+1 bound the conditional density
+of its ordered holonomy, relative to Haar, between 1-delta and 1+delta,
+where
+
+      delta <= C (1+beta)^(3/2) r_beta^(M-1).                       (4)
+
+Use one coefficient in the product to sum all representations:
+sum_(ell>=0) (ell+1)^2 c_ell(t) is the density at the identity of
+the one-link conditional in its central frame. It is at most
+C(1+t)^(3/2), by integrating a cap of angular radius (1+t)^(-1/2)
+in its normalizer. The other M-1 coefficients give r_beta^(M-1).
+At large beta, 1-r_beta=1/(4 beta)+O(beta^(-2)), either by the
+large-argument Bessel expansion or Laplace expansion at the identity.
+
+Distinct lines use disjoint links. Their holonomies are independent
+conditioned on the common exterior, EVEN when their geometric lines
+meet at sites. Thus the single-slice joint density relative to the
+product Haar law H_0 on ALL 3N^2 holonomies differs from 1 in sup norm
+by at most
+
+       D_a = exp(3N^2 delta)-1,       M >= floor(N/12)-2.           (5)
+
+For lower bounds use (1-delta)^(3N^2)>=1-3N^2 delta when delta<=1.
+At fixed P, D_a is smaller than every power of a. Its bound is
+uniform over all conditioned configurations, the time circumference
+and the two admissibly separated slices. It is an estimate on the
+original Wilson law; no heat-bath dynamics in algorithmic time is used.
+
+For any complex function F of these holonomies with H_0 mean zero,
+|E[F|exterior]|<=D_a ||F||_(L2(H_0)) and
+E[|F|^2|exterior]>=(1-D_a)||F||_(L2(H_0))^2. The two arrays at the
+two slices are conditionally independent. For gauge-invariant F and
+D_a<1, combining with (1) proves
+
+   [sum_i p_i sum_(j:E_j-E_i<=E_*) |F_ji|^2] / E|F(X_0)|^2
+            <= exp(2a E_*) D_a^2/(1-D_a).                         (6)
+
+The right side is uniform over ALL these functions; there is no bound
+on the number or sizes of coefficients in a spin expansion. Bounded
+truncation and centering extend the estimate to L2(H_0). Center-odd
+functions have Haar mean zero automatically. For functions centered
+under the actual law the Haar constant is O(D_a) in these same units,
+which yields the analogous bound with a fixed numerical factor.
+
+4. Thin straight coarse links and the physical limitation
+
+The same selection works for disjoint consecutive segments on these
+lines. A segment of length L has two monotone runs of b if it contains
+a turning point, or at most three if it wraps the time-independent
+coordinate seam. It contains >=L/12-O(1) eligible links, uniformly
+in its start. The number of edge-disjoint segments in all orientations
+is at most 3N^3. Thus (4)-(6) still give superpolynomial smallness if
+their minimum length grows faster than beta log(1/a). This includes
+ordinary straight Wilson transports on any mesh-aligned fixed coarse
+physical lattice. Gauge-invariant functions of these raw transports
+with their Haar constant removed carry vanishing bounded-energy
+weight relative to their equal-time Wilson norm.
+
+There is a quantitative obstruction to reconstructing local curvature
+from the windings. Declare a set B of links off limits for selection.
+Suppose every winding line has a contiguous arc of at least kappa N
+steps disjoint from B, with fixed kappa>0. For example the links of B
+on the observed slice can be confined to a spatial box with all side
+lengths at most (1-kappa)N minus a fixed margin. Data at other times
+can also be included. Discarding candidate links in B leaves at least
+kappa N/12-O(1) selected links on each line. Equations (4)-(5) then
+hold with this smaller M and with all data in B in the exterior.
+
+Write W for the array of winding holonomies and Z for that exterior.
+For g(W) centered in its true marginal,
+|E[g|Z]-int g dH_0|<=D_a ||g||_(L2(H_0)) pointwise. Variance is at
+most squared distance from any fixed constant, and the marginal
+density is >=1-D_a. Cauchy-Schwarz consequently gives
+
+ |Cov(f(Z),g(W))| <= [D_a/sqrt(1-D_a)] sd(f) sd(g).                 (7)
+
+This holds uniformly over functions of both sets of variables in their
+actual L2 spaces, including mesh-dependent ones. In particular the
+least squared error in predicting a centered local slice observable f
+from all straight windings is at least
+[1-D_a^2/(1-D_a)] Var(f). This concerns the equal-time Wilson law.
+A physical OS norm would additionally require its reflected source
+gram. It identifies the precise failure of substituting these bare
+long paths for a complete local observation. In the primary block
+map YM/RG/Block.lean the actual connector also reads the two endpoint
+frames, and its prediction and likelihood involve additional tags.
+No estimate for its fully dressed output follows simply by dropping
+these factors.
+
+A general low-energy vector can depend jointly on local curvature
+variables and on links within the lines. Also, identifying
+the original thermal low-energy projector with a basis sum over all
+charged spin networks would require a uniform frame bound in the
+interacting thermal norm. Neither (3) nor (6) supplies it. For local
+calibrated glueball sources the number of eligible links need not
+grow at all. This proves a spectral-weight exclusion on the stated
+observations, not an empty interval in the spectrum of the full theory.
+No Lean formalization is asserted.

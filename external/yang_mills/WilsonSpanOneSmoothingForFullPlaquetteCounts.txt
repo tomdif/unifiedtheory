@@ -1,0 +1,158 @@
+Span-one binomial smoothing for full spatial Wilson plaquette counts
+19 November 2026
+
+Take the original homogeneous SU(2) Wilson path at coupling b, with
+spatial torus side N>=8, V=N^3 and stationary Perron transfer P.
+Normalize the vacuum eigenvalue to 1. On an interior spatial cut let
+W count ALL faces p in the 12 orientation for which
+
+                         b(1-|Re U_p|)<=v,
+
+where Re is the real half-trace and v>0 is fixed. Alternatively count
+all three spatial orientations, each face once. These readings depend
+only on adjoints. Constants below may depend on v. All estimates apply
+at sufficiently large b independently of the side, with at least one
+temporal tick between the counted cut and each outer endpoint. We use
+the notation K[G] for the original normalized n-tick slab integral
+marked by G, so K[1]=P^n. Bounds on its norm allow arbitrary signed
+or complex physical endpoint wavefunctions of unit L² norm.
+
+1. Two independent consecutive count values inside a private pair
+
+Select m>=cV spatial plaquettes in the 12 orientation separated by a
+fixed lattice distance, e.g. from every fourth spatial site leaving a
+buffer at the periodic seams. On each selected face A take two incident
+perpendicular edges e,f. No action face meets two of the private pairs.
+Only A contains both e and f. Their original spacetime star comprises
+eleven distinct faces (six for each edge, one shared). Freeze all links
+except these pairs, including all temporal connectors and both outer cuts;
+call the retained record R. Conditional on R the pairs are independent.
+For each pair let Y count the tested spatial faces touching e or f.
+Every counted face enters exactly one such variable or is fully retained,
+so W=W_R+sum_i Y_i, with W_R determined by R.
+
+Call a pair healthy if its star admits some filling (e_0,f_0) with total
+price b sum_star (1-Re U_p)<=K, for a fixed large constant K chosen
+below. For every healthy pair and every such retained record,
+
+                Pr(Y=0|R)>=eta,       Pr(Y=1|R)>=eta                  (1)
+
+with eta=eta(K,v)>0. The consecutive values in (1) matter: two changed
+plaquette readings on one link could otherwise contribute only an even
+increment.
+
+Here are the details. Use the projective quaternion distance
+d(q,q')=arccos |q.q'|, dot the Euclidean inner product on S^3. The test
+on any exclusive face touching e, with all its other links fixed, is a
+projective cap about a fixed center, of radius r_b=arccos(1-v/b).
+The same holds for the f-only faces. Every such center lies within
+A_K/sqrt(b) of its own witness coordinate by the price bound, where
+A_K is fixed. On the common face the center c(f) for the e-test is an
+isometry of the projective f-coordinate: left/right multiplications
+and possible inversion are isometries, because the two links each
+occur just once. It satisfies d(c(f_0),e_0)<=A_K/sqrt(b).
+
+Choose f_* at distance D/sqrt(b) from f_0, where D is a fixed constant
+much larger than 3A_K+10 sqrt(2v)+10. For large b this is below the
+projective injectivity radius, and r_b sqrt(b) tends to sqrt(2v).
+All exclusive f-tests now fail by a fixed multiple of 1/sqrt(b)
+beyond their threshold. The common-face cap center c(f_*) is at
+distance between (D-A_K)/sqrt(b) and (D+A_K)/sqrt(b) from e_0.
+For the Y=1 filling take e=c(f_*). For Y=0 choose e at distance
+3r_b from c(f_*). Both choices miss every exclusive e-cap, by the
+preceding distance estimates. In each case these conclusions persist
+when both coordinates vary in product balls of radii epsilon_v/sqrt(b)
+about the chosen centers, for a sufficiently small fixed epsilon_v>0.
+
+Choose the actual SU(2) lifts near the original witness on each
+coordinate. The raw link displacements are then <=C_(K,v)/sqrt(b).
+By telescoping the original plaquette words, all eleven unprojected
+face prices on these product balls are <=C_(K,v)/b. Their unnormalized
+conditional weights, in price convention and normalized Haar, are
+therefore >=c_(K,v) b^-3. The conditional normalization is at most
+z_b²<=C b^-3, where z_b=int exp[-b(1-Re q)]dq: retain only one
+exclusive face on e and one on f; their integrations separate and all
+dropped prices are nonnegative. This proves (1), uniformly in R.
+
+2. Removing the unhealthy record and extracting a binomial
+
+The marked-slab bound in sections 2 and 5 of
+WholeNeutralWilsonCutsFromAdjointSlabsAndOccupationPressure.txt gives
+||K[exp((b/8) sum_(p in S)(1-Re U_p))]||<=exp(C_0 |S|) on any
+padded set of distinct spacetime faces. One proof repeats the event
+slab and its reflection in the trace of (K_mark* K_mark)^q, then uses
+the finite-cell dissemination estimate (5)-(6) of
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt and sends q to
+infinity at fixed regulator. Here no spatial face on an outer cut is
+marked, and temporal faces of the reflected copy occupy different
+intervals, so all repeated marks are disjoint. Take S equal to the
+union of the m stars. If at least m/2
+exteriors are unhealthy then EVERY filling has b sum_S s_p>=Km/2.
+Consequently the norm of this event kernel is
+<=exp[(11 C_0-K/16)m]. Fix K>16(11 C_0+1). Positivity of path weights
+also bounds the contribution against absolute endpoint functions.
+
+For each healthy pair, split its conditional Y law as 2 eta times the
+fair law on {0,1}, plus a nonnegative residual of mass 1-2 eta. Decrease
+eta if needed. Independently select the fair part or the residual in
+each healthy row. If at least m/2 are healthy then at least
+ell=floor(eta m/2) fair parts are selected except with probability
+<=C exp(-c_v m), by the binomial lower-tail bound. Conditional on the
+selectors, keep the first ell such fair coins in a fixed order; they
+are mutually independent and independent of all remaining count terms.
+The selectors do not depend on the coin values.
+
+It follows that there exists an exterior-dependent probability nu_R
+on the integers such that W has, up to an event of padded operator
+norm <=C exp(-c_v m), the conditional law
+
+                         nu_R * Bin(ell,1/2).                         (2)
+
+Precisely, on the success event take nu_R to be the conditional law
+of the retained plus residual sum given R and success (including the
+mixture over selectors). Extend it arbitrarily on the other records.
+Replacing the conditional law by (2) in any test of (R,W) of absolute
+value <=1 changes its marked operator by at most C exp(-c_v m);
+this follows by conditioning and then testing against absolute endpoint
+functions. The independent binomial is an exact component of the true
+resampling on success. Its mean does not prescribe the mean of nu_R.
+
+3. The occupation-pressure consequence
+
+For integer h>=2 and ell/h²>=1, the law of Bin(ell,1/2) modulo h has
+total variation distance at most C exp(-c ell/h²) from the uniform law.
+Indeed Fourier inversion gives the bound
+(1/2) sum_(j=1)^(h-1) |cos(pi j/h)|^ell. Using the distance of j to
+{0,h} bounds this sum by C sum_(j>=1) exp(-c ell j²/h²). Convolution
+with any nu_R preserves the estimate. For a [0,1]-valued reading
+G=G(R,W mod h) whose uniform-word average is a fixed g_0 for each R,
+the original slab therefore satisfies
+
+       ||K[G]-g_0 P^n|| <= delta,
+       delta=C_v exp(-c_v V)+C exp(-c_v V/h²).                      (3)
+
+The sites, times, period h and the accepted residues may vary with the
+regulator. The latter may also vary with the full retained exterior
+as long as its uniform-residue average stays fixed. For an adjoint
+pressure reading impose gauge, center and time-reflection invariance
+as in section 4 of the cited whole-neutral-cut note. Formula (3) also
+implies |E G-g_0|<=delta by vacuum endpoints. For 0<=u<=1 expand
+exp(uG)=1+uG+O(u²); the remainder's absolute kernel is bounded by
+C u² P^n. With psi(u)=log ||K[exp(uG)]||, this gives
+
+                   psi(u)-u E G <= 2u delta+C u².                   (4)
+
+At physical block width tau=na tending to zero, put u=s tau for any
+fixed s>0. For h=o(sqrt V) the centered pressure divided by tau tends
+to zero. For all h<=c'_v sqrt V, a sufficiently small fixed c'_v ensures
+delta<1/12 on the fine tail, giving the upper bound s/6+o(1) in the
+physical occupation test. Thus the original dynamics supplies this test
+for a family at a fixed fraction of the count fluctuation scale, with
+every overlapping plaquette included in the count.
+
+An interval of H consecutive counts also has marked norm at most
+C_v H/sqrt V+C_v exp(-c_v V), by the maximal binomial atom in (2).
+For a one-sided threshold extending over many more than sqrt V values,
+the retained law nu_R can determine which side is occupied. The
+argument leaves its time correlation uncontrolled, along with the
+supremum over unrestricted adjoint decisions and the physical mass gap.

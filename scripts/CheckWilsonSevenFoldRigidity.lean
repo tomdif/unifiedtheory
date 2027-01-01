@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonSevenFoldRigidity
+
+#print axioms UnifiedTheory.Audit.WilsonSevenFoldRigidity.even_mass
+#print axioms UnifiedTheory.Audit.WilsonSevenFoldRigidity.first_moment
+#print axioms UnifiedTheory.Audit.WilsonSevenFoldRigidity.drop_small
+#print axioms UnifiedTheory.Audit.WilsonSevenFoldRigidity.weighted_gaps
+#print axioms UnifiedTheory.Audit.WilsonSevenFoldRigidity.separate_pair
+#print axioms UnifiedTheory.Audit.WilsonSevenFoldRigidity.one_product
+#print axioms UnifiedTheory.Audit.WilsonSevenFoldRigidity.selected_node
+#print axioms UnifiedTheory.Audit.WilsonSevenFoldRigidity.switch_power
+#print axioms UnifiedTheory.Audit.WilsonSevenFoldRigidity.cost_powers

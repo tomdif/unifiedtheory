@@ -1,0 +1,189 @@
+Bulk Wilson pressure and a time-weighted susceptibility of the action
+19 November 2026
+
+Take the original isotropic SU(2) Wilson measure on the matched periodic
+N^4 lattice. Write S=sum_p (1-Re U_p), with normalized real trace. Use
+the pressure mean and the rooted finite-box Ward estimates of
+SU2WeakCouplingPressureAndHarmonicRemoval.txt and
+GrowingDistanceNeutralPlaquetteEstimate.txt. Fix c>1, keep N fixed in
+each coupling integration, and set
+
+  Av X = (log c)^(-1) integral_b^(cb) X(t) dt/t.
+
+Take N and b to infinity on the fine schedule, hence cb/N->0. The
+coupling t multiplies the whole original isotropic action. This is
+an analytic result conditional on the two estimates cited above.
+
+1. The positive time profile of the actual coupling derivative
+
+Let A_j be t times the sum of all temporal face prices between times j
+and j+1, plus t/2 times the spatial face prices on each end slice.
+Thus sum_j A_j=tS. Set
+
+  g_t(d)=N^(-3) Cov_t(A_0,A_d),     d_*=min(d,N-d).
+
+For 1<=d<N, g_t(d) is nonnegative. The one-slab insertion of A_0
+in the Wilson transfer is a self-adjoint kernel B, since the two
+magnetic weights are equally split and time reflection preserves the
+temporal prices. Replace B by B-E_t[A_0]K for the centered kernel.
+The covariance times the partition function is then
+Tr(B K^(d-1) B K^(N-d-1)), nonnegative by positivity of K and the
+Hilbert-Schmidt norm formula. This remains valid for contiguous slabs.
+The equal-tick covariance is the ordinary path variance.
+
+For every fixed positive integer M,
+
+  limsup_(mesh) Av sum_(d=1)^(N-1) min(M,d_*) g_t(d) <= 3.       (1)
+
+In particular the unweighted off-diagonal susceptibility carried at
+d_*>=M is at most 3/M in this limit superior. The constant is an
+upper bound from the number of missing curl directions at both ends
+of an M-tick slab. No sign for covariances of individual spatially
+separated plaquettes is needed.
+
+2. The total pressure response and the finite-slab subtraction
+
+Put e_N(t)=t E_t[S]/N^4. The input gives e_N(t)->9/2 uniformly on
+[b,cb] in the stated joint limit, by applying it along any sequence
+of such t. At this same finite N,
+
+  Var_t(tS)/N^4 = e_N(t) - d e_N(t)/d log t.
+
+Integrating shows Av Var_t(tS)/N^4 -> 9/2. For N>=2M, stationarity
+and counting ordered pairs within the first M consecutive ticks give
+
+  Var_t(tS)/N^4 - Var_t(A_0+...+A_(M-1))/(M N^3)
+          = sum_(d=1)^(N-1) min(1,d_*/M) g_t(d).                (2)
+
+There is no variable-time wrap or divisibility requirement in (2).
+
+3. The interior Ward variations recover the bulk coefficient
+
+Pack the spatial box with disjoint L by L by L cubes, with the
+same time interval [0,M] on each. L and M are fixed before the mesh
+limit. Use only cells embedded without wrapping and drop an outer
+spatial margin if needed. Their number divided by N^3 tends to L^-3.
+Active edges are those not contained in the boundary of their
+four-dimensional cell. All faces incident to any active edge lie in
+its cell. The boundary edges may be shared between adjacent cells.
+No active edge of one cell occurs in another cell.
+
+The space of plaquette curls d eta of real one-cochains eta supported
+on the active edges has rank
+
+  r=(L-1)^3+3 L (L-1)^2 (M-1).
+
+Indeed there are M(L-1)^3 temporal and 3L(L-1)^2(M-1) spatial active
+edges. A zero-curl extension by zero is an exact gradient on the
+infinite lattice, and its potential is constant on the connected
+complement of the strictly interior vertices (using the inactive
+edges). Modulo the constant this gives (L-1)^3(M-1) independent
+potentials. The same rank applies on the embedded cell. Choose an
+orthonormal basis of these curls and include three orthogonal colors.
+
+For a colored basis direction h=d eta use the rooted curvature
+linear functional X_h=B(h) of the cited Ward note. Use the tangent
+vector field W_h=sum_e eta_e V_e in its assigned color, acting only
+on the active edges. Each V_e uses a root path to its axis avoiding
+e itself, hence has zero product-Haar divergence. All paths can be
+chosen within the cell, as a plaquette detour avoiding an active edge
+exists inside it. Write U_M=A_0+...+A_(M-1). The exact identities and
+the fixed-box estimates in every fixed L^p give
+
+  W_h U_M = W_h(tS) = X_h+o(1),     W_h X_h=1+o(1).
+
+The end-slice magnetic half-weights cause no loss here because none
+of the varied spatial edges lies in either end slice. The estimates
+are uniform in position and t in [b,cb] for each fixed L,M.
+
+Define the real test D_h=X_h W_h(tS)-W_h X_h. Integration against
+Haar with its true Wilson density gives, for smooth f,
+
+  E_t[f D_h]=E_t[X_h W_h f].
+
+Thus E_t[D_h]=0, and the conditional mean of D_h given all variables
+outside the active edges of the cell is zero. Tests from different
+cells are orthogonal, since they use only edges in their respective
+closed cells. For all 3r directions inside a cell the fixed-box
+joint second and fourth moments of X_h converge to those of independent
+standard real Gaussians. Indeed all h are exact forms, so their
+Maxwell covariance is precisely their orthonormal Gram matrix.
+Also D_h=X_h^2-1+o(1) in L^2. Hence for D_cell=sum_h D_h,
+
+  E_t[D_cell^2]=6r+o(1),    E_t[U_M D_cell]=3r+o(1).
+
+The latter follows directly from E_t[X_h W_h U_M], without
+multiplying a local approximation error by the extensive action.
+Bessel's inequality for the centered slab action and these mutually
+orthogonal actual tests gives
+
+  liminf_(mesh) inf_(t in [b,cb]) Var_t(U_M)/(M N^3)
+                     >= (3/2) r/(M L^3).
+
+Let L increase after the mesh limit at fixed M. The right side tends
+to 9/2-3/M. Substitution in (2) proves (1).
+
+4. The spectral second inverse moment and its units
+
+For each t let nu_(N,t) be the nonnegative measure of the centered
+slab kernel at one empty-step exponent zero, normalized per spatial
+site and by the true period partition function. More explicitly, if
+K has positive physical eigenvalues lambda_i, give x=log(lambda_i/
+lambda_j) weight |B_ij|^2 lambda_i^(N-2)/(N^3 Tr K^N), with the
+already centered B of section 1. Work on the gauge-invariant transfer
+space. Then g_t(d)=int exp(-(d-1)x) dnu_(N,t)(x). For d<=M with
+N>2M, g_t(d)=g_t(N-d), so (1) implies
+
+  limsup_(mesh) int sum_(d=1)^M d exp(-(d-1)x) d(Av nu)(x) <= 3/2.
+
+Thus every vague fine-frequency limit nu has zero mass at x<=0 and
+obeys int_(x>0) (1-exp(-x))^(-2) dnu(x) <= 3/2. To pass to the limit
+use nonnegative compact cutoffs on each of the finite sums, followed
+by monotone convergence in the cutoff and in M. In particular even
+at finite mesh the averaged unnormalized weight of x<=1/M has limit
+superior at most 3e/[M(M+1)] for each fixed M. Tiny positive physical
+energies can still carry tiny positive weights. No lower bound on
+g_t(1) has been used to divide the spectral measure by its total.
+
+5. Scope and a boundary information bound
+
+The quantified pressure input also allows intervals of logarithmic
+width h_b=log c shrinking to zero, if
+b^(-1/120) sqrt(log b) =o(h_b). Indeed this is precisely the bound on
+the uniform endpoint error in e_N relevant to the integrated derivative
+in section 2. The underlying t still varies at fixed mesh and volume.
+A full-density selection is possible. The same cell tests for tS in
+four-cells of growing fixed width give a uniform liminf of 9/2 for
+Var_t(tS)/N^4, first taking the mesh limit and then the cell width to
+infinity. Its convergence of interval means therefore gives convergence
+in interval L1 to 9/2. Discarding a proportion tending to zero leaves
+couplings where Var_t(tS)/N^4 tends uniformly to 9/2, by Chebyshev with
+a sufficiently slowly decreasing tolerance. On any sequence in those
+sets, the covariance profile bound (1) holds without averaging, for
+every fixed M by the pointwise slab variance lower bound. This does
+not single out a prescribed value of the bare coupling.
+
+One may increase M after the fine limit in (1). Along weak limits of
+the unscaled, coupling-averaged lattice-clock profiles on the positive
+integers, the resulting first time moment is finite. The proof does
+not give a uniform first moment for an arbitrary M increasing with N
+before that limit. In particular the clock d is in fine ticks, the
+source is the homogeneous spatial action sum, and the pressure
+identity only evaluates a coupling average. It does not give a
+heat-normalized bound on a continuum source or on a dense class.
+
+For a related Fisher-information statement, tile all four directions
+by fixed-width L cells up to negligible remainders. Retain all the
+cell boundary links and any leftover links. All the tests in section
+3 are orthogonal to every square-integrable function of this record
+R. The full score for log t, apart from sign, is tS-E_t[tS].
+The marginal score is its conditional expectation given R.
+Using the same orthogonal estimates with U_M replaced by tS yields
+
+  limsup_(mesh) Av Var_t(E_t[tS | R])/N^4
+          <= 9/2 - (3/2) [(L-1)^3+3L(L-1)^3]/L^4 = O(1/L).
+
+At fixed L this statement allows every bounded or square-integrable
+observable of the entire retained record simultaneously. It controls
+information per four-dimensional lattice site about the bare coupling,
+and supplies no bound in units of a renormalized pressure response.

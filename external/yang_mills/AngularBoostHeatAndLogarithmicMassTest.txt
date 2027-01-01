@@ -1,0 +1,196 @@
+Angular averages of physical heat and a logarithmic test of the full gap
+
+18 November 2026. Work in a selected phase of the granted SU(2)
+construction with a unique vacuum and its forward-cone translation
+spectrum. There is a positive heat test for a mass gap using ordinary
+time-separated, spatially translated sources. It asks for a finite
+bound in the Hilbert norm. For the interacting phase the existing local
+light estimate gives a bound with only a logarithmic loss in the
+adjoint-word preparation norm. The common Hilbert bound is open.
+
+1. Average a fixed proper heat time over boosted directions
+
+Use energy E, spatial momentum p, k=|p|<=E, and project out the
+vacuum. Fix a physical proper time tau>0. Let y>=0 be rapidity and
+average exp[-tau(E cosh y - n.p sinh y)] over unit spatial directions
+n with normalized surface area. The resulting positive contraction
+G_y has multiplier
+
+   g_y(E,k)=exp(-alpha E) sinhc(b k),
+   alpha=tau cosh y,     b=tau sinh y,     sinhc(z)=sinh(z)/z.     (1)
+
+Set sinhc(0)=1. Before taking the angular average each heat operator
+is a Lorentz transform of the physical heat at time tau. In ordinary
+unboosted Euclidean observations the time separation in (1) is alpha.
+All Lorentz statements apply after reconstruction.
+
+For E>0 write x=tau E. Since sinhc is increasing on the nonnegative
+axis, the smallest fixed-E value in the forward cone is at k=0 and
+the largest at k=E. For y>0 this gives the explicit comparisons
+
+ e^(-x cosh y) <= g_y(E,k)
+     <= [e^(-x exp(-y)) - e^(-x exp(y))]/[2x sinh y]
+     <= min(1,1/[2x sinh y]).                                    (2)
+
+At fixed p, e^y g_y tends to 1/(tau E) if k=E>0 and zero if k<E.
+The second assertion follows from the strictly positive coefficient
+E-k of exp(y) in the exponent, including k=0. Equation (2) dominates
+the rescaled multiplier for y>=1 by C/(tau E). If mu_psi is the joint
+spectral measure of a centered state and int E^(-1) dmu_psi is finite,
+
+ lim_(y->infty) e^y <psi,G_y psi>
+    = (1/tau) int_(E=|p|>0) E^(-1) dmu_psi(E,p).                 (3)
+
+In particular (3) distinguishes weight on the punctured light cone
+from timelike masses accumulating at zero. Vanishing of the left-hand
+limit for a dense set would exclude a null shell, while a full gap
+also excludes arbitrarily small timelike masses.
+
+2. The operator test and the precise unresolved source cost
+
+Fix any nonincreasing nonnegative w<=1 on [0,infinity) with divergent
+integral. Write W(T)=int_0^T w(y)dy. Consider positive bounded forms
+B_Y=int_0^Y w(y) G_y dy on the centered space, and their increasing
+form limit B. For every positive forward momentum the scalar multiplier
+b_w of this limit is finite and obeys
+
+ W(log^+(1/x)) - 1/2 <= b_w(E,k) <= W(log^+(1/x)) + 3.           (4)
+
+For T=log^+(1/x), the lower comparison loses at most
+int_0^T (1-e^(-x cosh y))dy <= x sinh T <=1/2. In the upper estimate
+use g_y<=1 up to max(1,T); beyond that point use (2) and
+1/(2 sinh y)<=exp(-y)/(1-exp(-2)). The tail is at most
+1/(1-exp(-2)), and increasing the splitting point costs at most one.
+These estimates also apply to x>=1, for which T=0. The constants are
+independent of the weight and momenta. At a finite upper cutoff Y the
+lower estimate uses W(min(Y,T)); the same upper estimate still holds.
+
+Consequently a finite common bound <psi,B_Y psi><=C||psi||^2 for all
+Y on a Hilbert-dense centered linear source space is equivalent to a
+positive full mass gap. Each B_Y is already bounded, so the uniform
+inequality extends by continuity. A gap gives the bound immediately
+from (4). Conversely a gapless centered spectrum has nonzero projections
+at arbitrarily small positive E, where (4) diverges uniformly in k.
+For w=1 the implication gives explicitly
+
+                        m >= exp(-C-1/2)/tau.                      (5)
+
+This conclusion tests every physical state. It involves no absolute
+heat trace at positive temperature. The weight can for instance be
+1/(1+y), in which case (4) measures log(1+log^+(1/x)) to bounded
+additive error. Using a slower divergent W further weakens the
+low-energy singularity tested in (4), while still requiring a
+uniform inequality on the centered Hilbert space.
+
+There is an exact norm calibration. For the full centered spectrum let m
+be its lower energy edge. It is also the lower invariant-mass edge:
+a massive orbit has a rest point and a nonzero null orbit reaches
+arbitrarily small energies. The Lorentz-invariant joint spectral support
+contains each such orbit. For any Y and w as above,
+
+           ||B_Y|| = int_0^Y w(y) exp[-tau m cosh(y)] dy.           (5a)
+
+To prove the upper bound, average over the directional cosine u in
+[-1,1]. For timelike p, pair u with -u and integrate on the full
+rapidity interval with symmetric weight w(|y|)1_(|y|<=Y)/2.
+The exponent E cosh(y)-u k sinh(y) equals A cosh(y-y0) with
+A=sqrt(E^2-u^2 k^2)>=sqrt(E^2-k^2) and tanh(y0)=uk/E.
+The convolution of two integrable even decreasing nonnegative functions
+has its maximum at shift zero: write both as integrals of indicators of
+centered intervals and maximize their intersection lengths. Apply this
+to the symmetric weight and exp[-tau A cosh(y)]. The gapless upper
+bound follows immediately from G_y<=1. At a timelike rest momentum
+equality holds for its mass. Approach the lower edge by rest momenta
+in spectral support or by soft null momenta if these supply the edge.
+Continuity of the multiplier at any finite Y gives equality in norm.
+For w=1, monotone convergence gives ||B||=K_0(tau m) as an extended
+norm, with K_0(0)=infinity and K_0(z)=int_0^infty exp[-z cosh(y)]dy.
+A source-independent finite bound C would give m>=K_0^(-1)(C)/tau.
+
+For genuine centered compactly supported physical word polynomials
+A in a spacetime box |t|,|space|<=r, put psi=A Omega, V=||psi||^2>0
+and D=(||A Omega||^2+||A* Omega||^2)/2. Here A* is the actual reversed
+adjoint. The construction's light estimate in its scale-correct form
+is mu_psi((0,u])<=min(V,1536 r^2 u^2 D); see the source audit in
+SwarmPhysicalDecayGraphCost.txt, sections 1--3. Integration gives
+int E^(-1)dmu <= 2 sqrt(1536) r sqrt(DV). Thus (3) already applies
+to every such word in the selected interacting phase.
+
+There is a uniform estimate on the full rapidity integral on this
+same physical local class. Put L=(sqrt(1536)r/tau)sqrt(D/V).
+By layer cake under mu/V,
+
+ E_mu log^+(1/(tau E))
+   <= int_0^infty min(1,L^2 e^(-2v))dv <= log^+(L)+1/2.
+
+Since W is increasing and concave, the upper half of (4) and Jensen give
+
+    <psi,B psi>/V <= 3 + W(log^+(L)+1/2).                         (6)
+
+In (6) the normalized expectation E_mu uses mu/V. For self-adjoint
+words D=V, so the same constant works at every degree in this real
+class in a fixed box. For complex linear combinations the remaining
+loss at w=1 is at most logarithmic in the adjoint preparation ratio.
+Making W diverge as slowly as desired does not turn (6) into the
+uniform bound in (5). In fact if a unit physical state has probability
+at least 1/2 at 0<E<=u, the lower half of (4) gives expectation at
+least [W(log^+(1/(tau u)))-1/2]/2. This diverges as u decreases for
+any particular admissible W.
+
+3. Computing the test with positive ordinary Euclidean source Grams
+
+Each cutoff in rapidity admits a positive approximation with a common
+spatial support radius. Fix y<=Y and let D_(i,h) be the central spatial
+difference (U_(h e_i)-U_(-h e_i))/(2h) on translated sources. Denote
+the three-coordinate multi-index operator by D_h^gamma. In (1) expand
+sinhc at zero, retain terms 0<=j<J and replace p_i by sin(h p_i)/h.
+Then the resulting quadratic form is precisely
+
+  sum_(j<J) b^(2j)/(2j+1)! sum_(|gamma|=j) [j!/gamma!]
+        <D_h^gamma psi, exp(-alpha H) D_h^gamma psi>.             (7)
+
+All terms are ordinary nonnegative heat Grams. At fixed J they use only
+finite linear combinations of spatial translates of the original source.
+This formula also applies to centered positive-time OS source vectors
+of the construction. The Wightman word cost in (6) is a separate
+statement for that word class. Identifying those two preparations
+word for word is unnecessary.
+
+On the entire positive-energy Hilbert space the pointwise multiplier
+of (7) is below g_y. Its operator error is at most
+
+     (tanh Y)^(2J) + 27 b h^2/[6 exp(3)(alpha-b)^3].              (8)
+
+For the tail move out (b/alpha)^(2J) and bound the remaining full
+series at alpha E by exp(alpha E). For the spatial error use
+||p|-|p_h||<=h^2 |p|^3/6 and |sinhc'(v)|<=exp(v), the latter
+from its spherical mean of exp(v n_1). The supremum of
+E^3 exp[-(alpha-b)E] is 27/[exp(3)(alpha-b)^3]. This proves (8)
+without estimates on high derivatives of the original source.
+
+For 0<epsilon<1 choose
+ J=max(1,ceil(exp(2Y) log(2/epsilon)/4)),
+ h<=tau sqrt(epsilon) exp(-2Y), choosing h positive and mesh-aligned.
+Then (8) is <=epsilon on [0,Y]: -log tanh Y>=2 exp(-2Y) when Y>0,
+b<=tau exp(Y)/2 and alpha-b>=tau exp(-Y). All translates needed in
+any one source of (7) have displacement at most
+
+       J h <= tau sqrt(epsilon)[1+log(2/epsilon)/4].               (9)
+
+The radius in (9) does not increase as Y grows. The number and
+coefficients of the translates, the lab time separations and the
+precision demanded of the correlations do grow. In particular (9)
+does not justify an exchange with a regulator limit.
+
+Quadrature in rapidity introduces no singular endpoint. At every fixed
+direction |partial_y(u.p)|<=u.p for p in the forward cone. Hence the
+operator norm Lipschitz constant of G_y is at most 1/exp(1), uniformly
+in y. On finite intervals evaluate (7) at a finite partition, weighting
+each sample by the integral of w on its subinterval. For admitted OS
+sources take mesh, physical period and phase limits with all nodes,
+translations and J fixed, before increasing Y. The usual source Grams
+provide these finite entries. The errors from (8) and quadrature can
+be made summable over unit intervals, still with bounded spatial radius
+by (9). This yields a way to test (5) through ordinary positive
+correlators. The required uniform bound on their weighted sum relative
+to V for arbitrary complex source combinations remains unproved.

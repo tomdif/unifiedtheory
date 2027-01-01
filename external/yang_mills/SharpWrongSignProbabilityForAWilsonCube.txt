@@ -1,0 +1,199 @@
+Sharp wrong-sign probability and the cost of erasing all Wilson cube defects
+18 November 2026. Use the original stationary SU(2) transfer on the aligned
+lattices of BianchiSignSparsityAcrossPhysicalWilsonSlabs.txt. Write
+t=beta^(-1/2), M=exp(-aH). A state is a normalized physical vector of
+energy <=E, with aE=o(beta^(-k)) for every fixed k, as allowed by the
+rooted Ward and price bounds of NonAbelianBianchiCubicCumulantOnPhysicalWilsonBands.txt.
+This includes fixed E and E=a^(-1+eta), 0<eta<1. Probabilities below
+use this vector's actual squared slice wavefunction in spatial Haar.
+
+1. A positive density near an explicit sign-changing configuration
+
+Use the five private coordinates W_i=exp(tY_i), i=2,...,6, with
+Y_1=Y_7=0. The six face words are P_i=W_i W_(i+1)^(-1),
+B_i=Im(P_i)/t, C_t=sum_(i<j) B_i cross B_j, D=(sum_i B_i).C_t.
+Let f_(t,psi) denote the joint Lebesgue density of the five Y's.
+Uniformly over these unit band vectors, on every fixed compact,
+
+                   f_(t,psi) -> the full Gaussian density f_0.      (1)
+
+Indeed the cited six-face Ward law gives a Gaussian on sum_i b_i=0
+with positive covariance on that 15-dimensional space. Tightness of
+beta times each face price puts P_i in its identity chart with
+probability tending to one. Finite product expansion of
+W_(i+1)=P_i^(-1) W_i gives Y_i=-sum_(j<i) B_j+o_probability(1).
+This linear map of the limiting Gaussian onto the five coordinates
+is invertible, giving weak convergence for every allowed sequence.
+
+For density control, keep the remaining links in the Hilbert fiber
+L2(rest). The separate left/right Haar translations from private
+edges to W preserve the five Casimirs. At a tuple of representation
+degrees l_i, evaluation costs product(l_i+1) in norm. For one unit
+left-invariant derivative on coordinate i the L2 norm on this tuple
+costs at most sqrt(D_i), D_i=l_i(l_i+2), and it preserves the tuple.
+Use weighted Cauchy--Schwarz with numerical sum
+sum_l product(l_i+1)^2/(1+sum t^2 D_i)^10 <= C t^(-15).
+The expectation of (1+sum t^2 D_i)^10, also with the extra factor
+t^2 D_i for a scaled derivative, is bounded by the single-edge
+spin envelope and the power-sum inequality on the five commuting
+labels. Thus t^(15/2) Psi(W) and its first t-scaled invariant
+derivatives are uniformly bounded in L2(rest), pointwise in W.
+The estimates pass from spectral truncations by summability.
+Differentiating W=exp(tY) in Y costs t times a bounded combination
+of invariant derivatives on any compact. The exact joint density is
+
+ ||t^(15/2) Psi(exp(tY))||_fiber^2
+         times product_(i=2)^6 [(2 pi^2)^(-1) sinc(t|Y_i|)^2].
+
+Here sinc(0)=1 and Haar is normalized on the unit three-sphere.
+The density and its first derivatives are therefore bounded locally,
+uniformly on the band. Equicontinuity upgrades the weak convergence
+to (1), including a uniform positive lower bound on each compact.
+
+Write E_t=(sum_i B_i+t C_t)/t^2. This quotient extends smoothly
+to t=0 on bounded Y: the constant and linear coefficients of its
+numerator vanish by the ordered cube identity in quaternion coordinates.
+Also C_0=sum_i Y_i cross Y_(i+1). The exact sign condition is
+
+                D>0  iff  |C_t-t E_t/2| < t |E_t|/2.              (2)
+
+Consider (Y_1,...,Y_7)=(0,e1,e1,0,e2,-e2,0) for orthogonal unit
+vectors e1,e2. The first collinear run has zero total B, the second
+is along e2, and C_t=0 exactly. Their total B is
+(sin(2t)-2sin(t))e2/t. Thus E_0=-e2 at this configuration.
+In X=Y_2-Y_4, S=Y_3, V=Y_4-Y_6, T=Y_5, C_0=X cross S+V cross T.
+Here S=e1, T=e2, so the derivative in (X,V) is onto R^3. The
+inverse function theorem with parameter t supplies local coordinates
+(C_t,12 complementary coordinates) with uniformly comparable volume.
+On a fixed smaller 12-dimensional patch take C_t in the ball of
+radius t/8 about -t e2/2; shrink the patch to have |E_t+e2|<1/8.
+All these points obey (2). Their volume is at least c t^3, and (1)
+gives the same lower probability. The compensated upper bound in
+the sparsity note gives at most C exp(2aE) t^3. Thus the exponent
+3/2 in beta is sharp on every allowed physical band input.
+
+2. The leading coefficient
+
+In fact Pr_psi(D>=0)/t^3 tends uniformly on the same band to
+
+ c_*=(pi/6) int_(C_0=0, S cross T !=0)
+             f_0(Y) |E_0(Y)|^3 / J_(C_0)(Y) dH^12(Y),            (3)
+
+where J_(C_0)=sqrt(det(dC_0 dC_0^T)) uses all 15 Euclidean variables.
+To verify, first insert a smooth compact cutoff in the regular
+region. In a finite collection of the coordinates used for (2),
+rescale C_t=t z. The Jacobian and density converge uniformly there.
+The z-section tends almost everywhere to a ball of radius |E_0|/2,
+of volume (pi/6)|E_0|^3, also zero if E_0=0. Integration over the
+remaining coordinates gives (3) by the ordinary coarea formula.
+The same proof permits either sign convention at equality.
+
+On |Y_i|<=R wrong sign implies |C_0|<=C_R t. Integrating first in
+(X,V) as in the cube note bounds the normalized contribution of
+the near-singular set j<=delta by C_R int_(j<=delta) j^(-1) dS dT
+on a bounded domain, j=sqrt(|S|^2+|T|^2)|S cross T|. Polar coordinates
+show this integrand is integrable; the bound tends to zero with delta.
+Finally the compensated shell estimate of the sparsity note applies
+with the additional restriction max |Y_i|>R. After division by t^3
+the upper limit of its band probability is bounded by a constant
+times sum_(n>=floor R) (n+1)^18 exp(-c n^2). This vanishes as R grows.
+These two removals justify (3) and show c_* is finite. The regular
+patch above shows c_*>0. The formula specifies a coefficient without
+requiring a numerical quadrature.
+
+3. A gate with too few defects eliminates the physical heat
+
+In a spatial box containing J unit cubes take a separated subfamily
+of j>=cJ same-oriented cubes and let X count its wrong signs. By
+(1)-(3) and the one- and two-cube norm estimates in the sparsity note,
+
+ E_psi X >= c j t^3,    E_psi X^2 <= C(j t^3+j^2 t^6).
+
+The band factor exp(2aE) is bounded on the fine tail: sandwich the
+marked transfer with M^(-1)psi to apply that note's full norm bound.
+Paley--Zygmund gives Pr_psi(X>=c' j t^3)>=c'' whenever j t^3>=1.
+Thus a density of order beta^(-3/2) has a fixed positive chance in
+EVERY such band vector, with no independence assumption.
+
+Let Q be the cut projection allowing fewer than a sufficiently small
+constant times J beta^(-3/2) bad cubes in the whole box. In particular
+the following applies if Q requires none. Then ||Q P_E||^2<=1-c''
+uniformly. Every unit vector supported by Q has at least c'' of
+its squared norm above E, by adjointness. Positivity of M gives
+
+            ||Q M Q|| <= 1-c''(1-exp(-aE)).                        (4)
+
+Choose E=a^(-1+eta). At any fixed physical time tau>0,
+||(QMQ)^floor(tau/a)||<=exp(-c_eta tau a^(-1+eta)) on the fine tail.
+In contrast, allowing a sufficiently large constant times the same
+density preserves the full physical transfer to every power of a
+by BianchiSignSparsityAcrossPhysicalWilsonSlabs.txt. The distinction
+applies to the vacuum and the low excitations alike. Equation (4)
+uses the Perron normalization of the original transfer. Dividing
+QMQ by its own largest eigenvalue changes the physical question;
+no bound on the excitation gap relative to that new leading
+eigenvalue follows from the norm of the whole heat tending to zero.
+The ungated continuum mass gap remains open.
+
+4. The weak positive penalty shifts the vacuum energy
+
+Take V_a=beta^(3/2) 1_(D>=0), or its spatial average over any
+normalized nonnegative weights on identically oriented cubes.
+At each finite spatial cutoff penalize the original Wilson
+transfer by the actual positive multiplication weights
+
+       A=exp(-lambda a V_a/2) M exp(-lambda a V_a/2),  lambda>=0 fixed.
+
+The baseline M has Perron eigenvalue one. For every fixed tau>0
+and n=floor(tau/a), the full operator norm satisfies
+
+             || A^n - exp(-lambda c_* tau) M^n || -> 0.             (5)
+
+To prove it let P=P_(E_*) at E_*=a^(-1/2), R=I-P. Uniformity of
+(3) over unit vectors gives ||P(V_a-c_*)P||=o(1), also for the
+spatial averages. The full size is ||V_a||<=beta^(3/2). Since
+a beta^(3/2)->0, Taylor expansion of both bounded multiplication
+factors gives
+
+ ||P A P - exp(-lambda a c_*) P M P||
+               <= C_lambda a[||P(V_a-c_*)P||+a beta^3+a] = o(a).
+
+Here P commutes with M, which places a P on each side of V_a in
+the terms linear in a. Write b=||R A P||=O_lambda(a beta^(3/2))
+and r=||R A R||<=exp(-a E_*)+O_lambda(a beta^(3/2))<=1-c a E_*.
+Both estimates follow from ||A-M||=O_lambda(a beta^(3/2)).
+
+Starting a unit vector in P, the high component after j steps has
+norm <=b/(1-r), by the high-component recurrence and ||A||<=1.
+Replacing the low evolution by (P A P)^n costs at most n b^2/(1-r),
+the sum of the n possible returns of that high component. For a
+high initial vector, ||P A^j R||=||R A^j P||<=b/(1-r) by
+self-adjointness. Its final high component therefore costs at most
+r^n+b^2/(1-r)^2. In comparison ||R M^n R||<=exp(-n a E_*).
+Now b/(1-r)=O_lambda(beta^(3/2)/E_*) and
+n b^2/(1-r)=O_(lambda,tau)(beta^3/E_*), both vanishing. The low
+block's o(a) one-step error telescopes to o(1). These bounds prove
+(5) including arbitrary high initial vectors.
+
+Let ell_a=||A|| be its own Perron eigenvalue. The penalty is strictly
+positive at fixed cutoff, and A is compact, positive and has a
+strictly positive transfer kernel. Taking norms in (5) gives
+ell_a^n -> exp(-lambda c_* tau) since ||M^n||=1. Consequently
+
+   -log(ell_a)/a -> lambda c_*,      ||(A/ell_a)^n-M^n|| -> 0.     (6)
+
+The finite added energy at this penalty strength is a vacuum-energy
+shift. After normalization by the new vacuum, the same positive-time
+transfer survives on the whole Hilbert space. This compares operators
+on the same finite spatial cutoffs along the indicated trajectory;
+no uniform thermal trace bound or positive excitation energy follows.
+
+There is also an occupation law in the original stationary vacuum.
+Write h for its unit Haar wavefunction and v_a=<h,V_a h> -> c_*.
+Then ||(V_a-v_a)h||^2=O(beta^(3/2)) since V_a^2<=beta^(3/2)V_a,
+while ||P(V_a-v_a)h||=o(1). The covariance at j ticks is
+<(V_a-v_a)h,M^j(V_a-v_a)h>, between zero and
+o(1)+C beta^(3/2) exp(-j a E_*). Summing over pairs of times
+shows a sum_(j=1)^n V_a(X_j) -> tau c_* in L2 of the stationary
+Wilson law: its variance is <=o(1)tau^2+C tau beta^(3/2)(a+1/E_*).
+This concerns physical durations held fixed as the mesh tends to zero.

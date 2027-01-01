@@ -1,0 +1,169 @@
+Gradient-weighted local spectra of actual low Wilson modes
+19 November 2026
+
+This is a finite-regulator analytical consequence of the existing
+weighted Hardy estimate. It does not prove a physical mass gap or
+bound the coupled pinned-box gap. The new statement keeps the actual
+local spectral projections, rather than replacing them by an
+unweighted frequency of small staples.
+
+1. Original measure, band and local generators
+
+On a periodic rectangular four-dimensional SU(2) lattice with sides
+at least four use S=sum_p(1-Re U_p), mu_b proportional to exp(-bS),
+b>=1, and L=-Delta+b grad S dot grad in the product round-S3 metric.
+Let L_e be its one-link component. Fix a proper coloring of the graph
+joining distinct links in the same face. Its degree is at most 18,
+so at most 19 colors suffice. Write C for a color and L_C=sum_(e in C)L_e.
+
+Conditioning on every link outside C leaves independent original vMF
+laws, with concentration b w_e, w_e the norm of the six-staple sum.
+Each w_e is measurable on that retained exterior. The independent
+conditional generators commute, and their one-link positive gaps obey
+
+             gap_e >= max(3,b w_e-3/4).                         (1)
+
+These are the original conditional diffusions, with all incident
+faces retained. The references for (1) are ConditionalSectorGap.txt
+and LowStateStapleSmallBall.txt, section 7c.
+
+Let u be a nonzero vector in the global scalar spectral band (0,2].
+Constants may first be subtracted. Intertwining puts du in the
+one-form band (0,2], and the actual same-link Hardy estimate of
+LowStateStapleSmallBall.txt, section 7b, gives
+
+ sum_e E[w_e^(-2)|grad_e u|^2]
+     <= B0(b) <u,Lu>,       B0(b)=(118/3)b+5/2.                (2)
+
+In particular the singular sets w_e=0 have zero gradient weight.
+A small scalar Rayleigh quotient alone is not substituted for the
+spectral-band hypothesis in (2).
+
+2. A volume-independent local spectral-fraction estimate
+
+For tau>0 put
+
+ J_tau(u)=sum_C ||1_(0,tau)(L_C) L_C^(1/2)u||^2 / <u,Lu>.
+
+The projections are the full direct-integral conditional spectral
+projections, with their actual exterior-dependent generators. Then
+
+ J_tau(u)=0                                      if tau<=3,
+ J_tau(u)<=min(1,B0(b)(tau+3/4)^2/b^2)            if tau>3.       (3)
+
+Here is the conditioning argument. On a fixed off-C fiber, call a
+link strong when max(3,b w_e-3/4)>=tau. Every product eigenmode with
+total eigenvalue in (0,tau) is constant on every strong link. Write
+P for this product spectral projection. Since P commutes with each
+L_e on the fiber,
+
+ ||L_C^(1/2) P u||^2
+   =sum_(e weak) ||L_e^(1/2) P u||^2
+   <=sum_(e weak) ||L_e^(1/2)u||^2.
+
+The same statement follows by joint spectral calculus without
+selecting eigenvectors depending on the exterior. For tau>3 every
+weak link has w_e<(tau+3/4)/b. Integrating the fibers, summing the
+colors and applying (2) proves (3). No color factor is paid: each
+original link appears in exactly one color. The upper bound one
+uses sum_C L_C=L.
+
+For example tau=b^(1/4) gives J_tau(u)=O(b^(-1/2)) as b tends to
+infinity, uniformly in every lattice side and in the choice of u
+inside the stated band. More generally J_tau tends to zero for
+tau=o(sqrt(b)). Thus actual global low modes cannot put a fixed
+fraction of their Dirichlet energy in these slow independent-color
+spectral components.
+
+The same estimate holds after averaging unweighted translated balls
+or boxes, still with the colors kept separate. Let B_v be deterministic
+link sets such that every link belongs to exactly k_B translates, and
+put L_(v,C)=sum_(e in B_v intersect C)L_e. Applying the preceding
+fiber proof to B_v intersect C, then summing v,C, gives
+
+ sum_(v,C)||1_(0,tau)(L_(v,C))L_(v,C)^(1/2)u||^2
+       / (k_B <u,Lu>) <= min(1,B0(b)(tau+3/4)^2/b^2),          (3a)
+
+for tau>3, and zero for tau<=3. The constant is independent of the
+ball radius. This is NOT a bound for 1_(0,tau)(sum_C L_(v,C)).
+
+For deterministic translated weights alpha_(v,e)=w(x_e-v)>0 on
+their support, write S1=sum_x w(x) and use instead
+L_(v,C)=sum_(e in C)alpha_(v,e)L_e. The analogous fraction is at
+most one and at most
+
+ [B0(b)/(b^2 S1)]
+   sum_(x:0<3w(x)<tau) w(x)[tau/w(x)+3/4]^2.                  (3b)
+
+The weighted local spectral interval is empty on a link when
+3alpha_(v,e)>=tau. Otherwise its possible excitation implies
+w_e<(tau/alpha_(v,e)+3/4)/b. This proves (3b) by the same Hardy
+bound and translation counting. There is no derivative of the
+geometric weight. In particular the weighted color fraction is
+exactly zero when tau<=3 min_(w>0) w.
+
+3. Relation to the signed curvature remainder and the limitation
+
+For a link e let s_e=sum_(p contains e)Re U_p and let dnu_u be the
+probability on configurations and links with weight
+|grad_e u|^2/<u,Lu>. The eta(u) of section 4 of
+FlatFrameFisherComparisonForPreparedWilsonShear.txt satisfies the
+elementary exact bound
+
+ eta(u)^2 <= (1/6) E_nu sum_(p contains e)|1-U_p|^2
+           = 2-(1/3)E_nu s_e.                                  (4)
+
+Writing r_e=|grad_e S|, the quaternion staple decomposition also
+gives w_e^2=s_e^2+r_e^2. LowStateForceTails.txt controls r_e under
+this same gradient weight; (2) controls very small w_e. Neither
+estimate forces s_e close to six. They do not establish eta(u)->0.
+
+Nor does (3) control the slow spectral projection of a coupled box
+operator L_v. The different color generators do not commute after
+the exterior is unfrozen. A projection onto a slow pinned-box mode
+need not preserve the global band assumed in (2). Reapplying (2)
+to that projected vector would be an unjustified step.
+
+There is a simple scale check. The box weights in the cited note
+are at least 1/(2R). Each individual colored box generator therefore
+already has positive gap at least 3/(2R), even at hostile pins.
+For R much larger than b this exceeds the target b/R^2. Nevertheless
+the SUM over these noncommuting colors can have much softer collective
+modes. A uniform angle or collective coercivity estimate is still
+needed. The proven local fraction (3) is a restriction on possible
+carriers of such modes, not a closure of that estimate.
+
+4. Precise norm direction for a long-wave shear
+
+The fraction in (3) is normalized by the GLOBAL DIRICHLET ENERGY,
+not by ||u||^2. It says the energy is in fast spectral components of
+the individual color operators. It gives no positive lower bound
+for that global energy relative to the norm of a constant-spatial-
+momentum shear.
+
+In fact the earlier conditional comparison, equation (15) of
+LowStateStapleSmallBall.txt, gives the opposite useful norm direction.
+Let Q_C be original conditional expectation given all links off C.
+Product Poincare, summed over the colors, proves
+
+ sum_C ||u-Q_Cu||^2 <= c0(b)<u,Lu>,
+ c0(b)=1/max(3,b/sqrt(B0(b))-3/4)=O(b^(-1/2)).                 (5)
+
+For ||u||=1 in the band (0,eps], eps<=2, the right side is at
+most c0(b)eps. Thus these actual low modes are simultaneously well
+predicted in L2 from the different color complements. The almost
+common retained predictions can still carry the full norm. Applying
+the slow-box spectral projection before (5) is not justified unless
+one independently controls its global spectral support.
+
+The Gaussian transverse shear in section 5 of
+FlatFrameFisherComparisonForPreparedWilsonShear.txt illustrates the
+distinction: its independent-color conditional generators have fast
+local gaps while its neutral zero-spatial-momentum quadratic modes
+have arbitrarily low global eigenvalues on growing tori. That is a
+check on the proposed inference, not a counterexample to the
+non-Abelian Wilson mass gap. No suppression of the actual long-wave
+constant Wilson shear has been derived from (3) or (3a).
+
+Independent read-only audit of the conditional spectral projection,
+weak-link measurability and use of the full scalar band: passed.

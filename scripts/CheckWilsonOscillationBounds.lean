@@ -1,0 +1,8 @@
+import UnifiedTheory.Audit.WilsonOscillationBounds
+
+#print axioms UnifiedTheory.Audit.WilsonOscillationBounds.absorb
+#print axioms UnifiedTheory.Audit.WilsonOscillationBounds.compact_difference
+#print axioms UnifiedTheory.Audit.WilsonOscillationBounds.first_filter_bound
+#print axioms UnifiedTheory.Audit.WilsonOscillationBounds.integrated_term
+#print axioms UnifiedTheory.Audit.WilsonOscillationBounds.dual_exponent
+#print axioms UnifiedTheory.Audit.WilsonOscillationBounds.terminal_oscillation

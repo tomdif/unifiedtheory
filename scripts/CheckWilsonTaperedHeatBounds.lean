@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonTaperedHeatBounds
+
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.gradient_identity
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.pair_budget
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.ordered_edge_budget
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.source_integral
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.row_limits
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.one_way_optimum
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.two_way_optimum
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.interpolation_order
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.relative_rate
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.relative_difference
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.quartic_slope
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.endpoint_scale
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.split_integral
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.wave_distances
+#print axioms UnifiedTheory.Audit.WilsonTaperedHeatBounds.logarithmic_balance

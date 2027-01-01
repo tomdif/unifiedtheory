@@ -1,0 +1,587 @@
+Physical Wilson heat moments and the weighted Hardy inequality
+
+19 November 2026. Grant the selected relativistic phase and the radial
+two-copy observable ensemble in TwoCopyLocalCubicMassDetector.txt.
+All clocks in this note are continuum physical clocks. Fix one s>0
+throughout. An all-orders diagonal bound on the inverse energy follows
+from positivity and the mass-shell formula. A weighted Hardy inequality
+identifies exactly the extra control necessary for a full spectral gap.
+Sections 6-7 recover the threshold from a trace of two moment
+matrices at fixed physical times. Sections 8-9 prove a finite-order
+comparison for the original single-copy correlations and bound its
+sensitivity to a small gapless admixture. Section 10 bounds the
+original low-energy weight from a finite moment index. The necessary
+uniform improvement for the interacting Wilson action remains open.
+
+1. Use a measure whose lower endpoint is the full physical threshold
+
+Let W(E)dE be the positive unprepared time-energy measure of the radial
+ensemble, up to an overall constant. In the conventions of
+EnergyMomentZeroCountAndPhysicalMass.txt, sections 1-2,
+
+            W(E) = c int_[0,E^2] sqrt(E^2-v) rho(dv),   E>=0.
+
+Here rho is the timelike invariant-mass measure from the earlier
+two-copy construction. It builds on a vacuum-inclusive countable
+total ensemble of local one-copy words. Adding two momentum supports
+and applying the wave-operator multiplier retains the exact lower
+threshold even for a purely null one-copy sector: two nonparallel
+soft null momenta have small positive timelike sum. We use the
+existing result M=inf supp(W dE)=inf spec(H on the one-copy vacuum
+complement); this is not an assumption that the single trace field is
+cyclic. Using a scalar trace alone gives its channel threshold instead.
+The argument here uses the Hilbert space of the positive radial energy
+measure. Its multiplicities need not equal those of the full theory.
+
+W is polynomially bounded, and W(E)/E is nonnegative nondecreasing
+for E>0: each shell contributes sqrt((1-v/E^2)_+). In particular W
+is locally of bounded variation, W(0)=0 for this ensemble, and as
+Stieltjes measures dW >= (W(E)/E)dE. Normalize
+
+       dmu = Z^(-1) exp(-sE) W(E) dE,      Z=int exp(-sE)W(E)dE.
+
+This probability has an exponential moment, no atom at zero and
+finite int dmu/E. Its moments are physical time derivatives of one
+radial two-point function at s, divided by Z, with alternating signs.
+No stationarity assumption on a finite thermal circle is used.
+
+2. Uniform physical bounds for every orthogonalized time derivative
+
+Let p_n denote the real orthonormal polynomials for mu with positive
+leading coefficient k_n, so p_0=1. The infinite support gives all
+degrees. The vectors p_n(E) in L2(mu) are the normalized derivative
+combinations after the SAME physical preparation. Integration by
+parts, with the exponential weight controlling all boundary terms at
+infinity, gives for every real polynomial f
+
+  Z^(-1) int exp(-sE) f(E)^2 dW(E) = s int f^2 dmu - 2 int f f' dmu.
+
+For f=p_n the derivative has smaller degree, hence is orthogonal.
+Since dW >= W dE/E,
+
+         D_n := int p_n(E)^2 dmu(E)/E <= s,       every n>=0.     (1)
+
+D_n is the integral over ALL additional physical times t>=0 of the
+normalized heat int exp(-tE) p_n^2 dmu. In particular Jensen and
+1-exp(-tE)>=t/(t+1/E) give a one-step relative bound <=s/(s+t)
+on this heat, uniform in n. Every finite n refers to actual physical
+derivatives of the same ensemble correlator.
+
+Write a_(n+1)=k_n/k_(n+1)>0 for the adjacent coefficient of
+multiplication by E. Apply the nonnegativity of the same integration
+by parts expression with f=p_n+p_(n+1). The norm squared is two, and
+int f f' dmu=(n+1)/a_(n+1) by the leading coefficient and lower degree
+orthogonality. Thus independently of n and of the unknown mass,
+
+                          a_(n+1) >= (n+1)/s.                      (2)
+
+Both statements may be applied at any fixed physical s. Varying s
+changes the orthogonal polynomials. Uniform diagonal control need
+not be an operator bound on their superpositions.
+
+3. The missing estimate on coherent sums, with constants
+
+Put h_n=(-1)^n p_n(0)>0. The roots of p_n are strictly positive:
+the finite compression of multiplication by E is positive definite
+and its characteristic polynomial is the monic p_n. Set
+
+ pi_n=h_n^2,   c_n=a_(n+1) h_n h_(n+1),     S_N=sum_(i=0)^N pi_i,
+ R_N=sum_(i=N)^infty 1/c_i,                 B=sup_N S_N R_N.
+
+Then, with 1/infinity interpreted as zero,
+
+                    1/(4B) <= M <= 1/B.                            (3)
+
+For details, expand an arbitrary polynomial as
+f=sum_n (-1)^n h_n u_n p_n, for a finitely supported sequence u.
+The three-term recurrence evaluated at E=0 gives b_n h_n =
+a_(n+1) h_(n+1)+a_n h_(n-1), dropping the last term at n=0.
+Consequently its exact squared norm and physical energy are
+
+  int |f|^2 dmu=sum_n pi_n |u_n|^2,
+  int E |f|^2 dmu=sum_n c_n |u_n-u_(n+1)|^2.
+
+Polynomials are dense for the (1+E)dmu norm. For example orthogonality
+of a function to their span makes the Fourier--Laplace transform of
+its measure times (1+E)dmu analytic in a strip about zero with all
+derivatives there zero, by Cauchy--Schwarz and the exponential moment.
+Fourier uniqueness proves density. The infimum of the quotient of
+the two forms is therefore precisely M.
+
+For the upper bound on M take u_i=1 through N, then decrease to zero
+by index T+1 with successive drops proportional to 1/c_i, N<=i<=T.
+The energy equals 1/(sum_(i=N)^T 1/c_i) and the norm squared is at
+least S_N. Send T to infinity. For the lower bound assume B finite.
+Cauchy--Schwarz on u_i=sum_(k>=i)(u_k-u_(k+1)) gives
+
+ |u_i|^2 <= 2 sqrt(R_i) sum_(k>=i) c_k |u_k-u_(k+1)|^2 sqrt(R_k).
+
+Indeed sum_(k>=i) (R_k-R_(k+1))/sqrt(R_k)<=2 sqrt(R_i).
+Also sum_(i<=k) pi_i sqrt(R_i)<=2 sqrt(B S_k)<=2B/sqrt(R_k)
+by the analogous telescoping bound for S_i. Summing proves the
+factor 4 in (3). This is the discrete weighted Hardy inequality;
+a reference for the general theory is M.-F. Chen, Eigenvalues,
+Inequalities, and Ergodic Theory,
+https://math0.bnu.edu.cn/~chenmf/files/books/BK2/NewBK2-1.pdf .
+
+The finite lower-bound inequality with factor four is kernel-checked in
+UnifiedTheory/Clay/YangMills/PhysicalHeatHardy.lean, theorem
+finite_weighted_hardy. Take A(i)^2=sum_(j<i) pi_j, B(i)^2=R_i,
+and L^2 a bound on S_i R_i. The analytic identifications and limits
+in this note are mathematical arguments outside that Lean theorem.
+
+The tail resistance here is itself an actual physical reading:
+
+                   R_N=D_N/h_N^2.                                 (4)
+
+Indeed q_N=p_N/p_N(0) minimizes int q^2 dmu/E among degree<=N
+polynomials with q(0)=1. Every allowed change is E times a polynomial
+of degree <N, orthogonal to p_N under mu. Put L_N=int q_N^2 dmu/E.
+Since (q_N-q_(N+1))/E has degree N and leading coefficient
+-k_(N+1)/p_(N+1)(0), orthogonality gives
+
+  L_N-L_(N+1) = int q_N (q_N-q_(N+1)) dmu/E = 1/c_N.
+
+L_N tends to zero. Polynomials are dense for delta_0+dmu/E by the
+same exponential-moment argument; approximate the indicator of the
+point zero and rescale the values there to one. This proves (4).
+In particular R_0<=s unconditionally by (1). An equivalent expression
+for B is sup_N [(sum_(j<=N)h_j^2)/h_N^2] D_N. Individually small
+inverse-energy diagonals can combine coherently. In fact, for j<=n,
+orthogonality applied to (p_j(E)-p_j(0))/E gives exactly
+
+             int p_j p_n dmu/E = [p_j(0)/p_n(0)] D_n.
+
+4. One sufficient interacting bound at one physical separation
+
+By (2), it would suffice to show that at the selected s there are
+gamma>0 and n0 with
+
+       log(h_(n+1)/h_n) >= gamma/sqrt(n+1),       n>=n0.           (5)
+
+This involves consecutive orders of physically separated derivatives.
+To check it, (5) implies S_N<=C_gamma sqrt(N+1) h_N^2 in the tail
+by summing the backwards geometric majorant for h_i^2/h_N^2.
+Also h_n^(-2)-h_(n+1)^(-2)>=c_gamma h_n^(-2)/sqrt(n+1).
+With (2), 1/c_n <= s h_n^(-2)/(n+1) there. Summing forward by
+telescoping gives R_N<=C_gamma s/[sqrt(N+1) h_N^2]. So B<infinity
+including the finitely many initial N. Equations (3)-(4) then prove
+a full physical mass gap in the granted phase. Condition (5) is
+sufficient; no necessity for irregular interacting measures is claimed.
+
+All h_n and a_n are accessible from the positive moments at s. With
+Delta_n=det[m_(i+j)] and Delta_n^+=det[m_(i+j+1)] for 0<=i,j<n
+(both empty determinants equal one), h_n=Delta_n^+/sqrt(Delta_n
+Delta_(n+1)). The moments are those of the normalized mu above.
+Both determinants also have nonnegative independent-copy expressions:
+integrate the squared Vandermonde, with an extra product of energies
+for Delta_n^+, and divide by n!. This sign information supplies no
+uniform rate of growth for the ratio in (5).
+
+5. A condition using only positive, individually normalized physical heats
+
+The adjacent coefficients also have an upper bound a_(n+1)<=C_s(n+1).
+Here and below the constants are for this fixed physical clock and
+ensemble. Set x=sE and disregard the constant normalizer. The weight
+in x is exp(-x)V(x) where V grows at most polynomially and is bounded
+below by a positive constant for all sufficiently large x, by the
+monotonicity and nontriviality of W. For any polynomial of degree <=n,
+let T be its maximum modulus on [n,2n]. Markov's polynomial derivative
+inequality there gives an interval of length at least c/n on which
+the modulus is >=T/2. Hence T^2<=C n exp(2n)||p||^2. For x>=2n,
+expand p in Chebyshev polynomials on this same interval, with each
+coefficient bounded by 2T. The finite Chebyshev expansion yields
+|p(x)|<=2(n+1) T(C x/n)^n. With a large fixed A and x>=An,
+2n+2n log(C x/n)<=x/2. Integrating x|p(x)|^2 exp(-x)V(x) on this
+tail costs at most a constant times ||p||^2, since the remaining
+exp(-x/2) beats the fixed polynomial and powers of n. On x<=An
+the cost is at most An||p||^2. Enlarging constants on the finitely
+many early n proves b_n=int E p_n^2 dmu<=C_s(n+1).
+Cauchy--Schwarz with weight E gives a_(n+1)<=sqrt(b_n b_(n+1)).
+This establishes two-sided linear growth of the adjacent coefficients
+without assuming a gap or a density lower bound near its threshold.
+
+Consequently a second sufficient Wilson target is
+
+         sup_k sum_(j=k^2)^((k+1)^2-1) D_j < infinity.             (6)
+
+This is an UNWEIGHTED sum of positive, normalized inverse energies.
+Pointwise D_n<=C/sqrt(n+1) would suffice. Here is why the weaker
+sum condition works. By (4) and the exact difference of resistances,
+
+  log(R_j/R_(j+1)) =
+       2 asinh(1/[2 a_(j+1) sqrt(D_j D_(j+1))]).
+
+Indeed (R_j-R_(j+1))/sqrt(R_j R_(j+1)) equals the reciprocal of
+a_(j+1) sqrt(D_j D_(j+1)). In block k with 2k+1 indices, (6) forces
+all but at most k/4 of the D_j to be <=4L/k for L a positive upper
+bound in (6). After deleting the exceptional indices, their preceding
+neighbors and the last index of the block there remain at least k
+adjacent pairs with both bounds for all large k. On each such pair
+a_(j+1)<=C_s(k+1)^2, hence log(R_j/R_(j+1))>=c_(s,L)/k.
+The resistance therefore falls by at least one fixed factor q<1
+across every sufficiently large complete block. For N in block k
+use S_N R_N=sum_(j<=N) D_j R_N/R_j. The current and preceding
+partial contributions cost at most 2L. Earlier complete blocks cost
+at most a geometric sum L sum q^l, apart from finitely many fixed
+initial terms. This proves B finite, and (3) gives a strictly
+positive mass. In particular a truly gapless spectrum must violate
+(6) for the actual normalized derivative states, even though each
+single D_j is at most s.
+
+Condition (6) has a fixed-clock formulation with no integration over
+late preparation times on its left. The exact identity of section 2 is
+
+  D_j = s - Z^(-1) int exp(-sE)p_j(E)^2 [dW(E)-W(E)dE/E].
+
+The bracket is positive. In the shell representation its density for
+positive E is c int_(v<E^2) v/[E sqrt(E^2-v)] rho(dv), with the
+identity understood as a measure by Tonelli and local integrability
+of the square-root edge. Thus (6) asks for a bounded SUM of the
+deficits from s for this timelike-mass insertion on a block of
+successive derivative orders. The proved individual bound would only
+give s(2k+1). Positivity of each invariant mass cannot supply the
+required uniform estimate if their support accumulates at zero.
+
+For calibration, consider dmu proportional to E^alpha exp(-sE)dE,
+alpha>0, with bottom zero. For alpha>=1 it satisfies dW>=W dE/E.
+Laguerre orthogonality gives h_(n+1)/h_n=sqrt(1+alpha/(n+1)),
+a_(n+1)=sqrt((n+1)(n+1+alpha))/s and D_n=s/alpha, the last also
+direct from integration by parts. The exact Hardy product is
+S_N R_N = s (N+alpha+1)/[alpha(alpha+1)], which diverges. Thus even
+the all-order physical bounds (1)-(2) permit zero threshold. What
+is missing from this route is a Wilson-specific bound uniform in N
+on S_N R_N or a sufficient endpoint ratio such as (5). Continuum
+construction hypotheses have been used throughout. No proof of the
+unconditional four-dimensional Yang--Mills gap is obtained here.
+
+6. Exact mass from averaged heats at just two physical times
+
+There is a weaker, necessary AND sufficient condition than (6), and
+one can measure it without integrating observations to infinite time.
+Write G(s)=int exp(-sE)W(E)dE. At the same fixed s>0 let
+
+        H_j(s,t) = int exp(-tE) p_j(E)^2 dmu(E),   t>0.
+
+Each term is the normalized ordinary heat of one orthogonalized
+derivative. The full physical lower threshold M of section 1 obeys
+
+  lim_(N->infty) (1/sqrt(N)) sum_(j<N) H_j(s,t)
+                  = sqrt(s/(pi t)) exp(-t M),      s,t>0.          (7)
+
+Thus any fixed fractional saving below sqrt(s/(pi t)) along even one
+unbounded sequence of orders gives M>0. A factor q<1 gives
+M>=-log(q)/t. In physical data this is the trace of one pair of
+finite matrices. Define C_N(v)_(i,j)=(-1)^(i+j) G^(i+j)(v) for
+0<=i,j<N. Since C_N(s) is strictly positive definite,
+
+       sum_(j<N) H_j(s,t) = Tr[C_N(s)^(-1) C_N(s+t)].
+
+Indeed the orthonormal basis for the polynomial norm at s whitens
+C_N(s)/G(s), and the heat form in that basis has the factor
+C_N(s+t)/G(s). This cancels the normalization. The formula requires
+derivatives only at s and s+t, both fixed positive physical times.
+
+For the proof, also consider z>=0 and the positive matrix
+
+       K_N(z)_(i,j)=int p_i(E) p_j(E)/(E+z) dmu(E).
+
+It is the Gram matrix for dmu/(E+z) in the first N polynomials.
+The form of E+z in that basis is the identity. The eigenvalues of
+K_N(z) are therefore 1/(x_j+z), where x_j are the eigenvalues of
+multiplication by E compressed in the MODIFIED norm dmu/(E+z).
+Orthonormalizing for the modified norm and using the tridiagonal
+characteristic polynomial identifies the x_j as its degree-N
+orthogonal zeros. For z=0 the modified norm is finite by (1).
+
+Let n_(N,z)(b) count these zeros strictly below b. The modified
+weight multiplying exp(-sE) is, up to normalization,
+
+       W(E)/(E+z) = (W(E)/E) E/(E+z),      E>0.
+
+Both factors are nondecreasing, and the product is polynomially
+bounded, zero below M and strictly positive for every E>M. These
+are all the weight hypotheses used in sections 2-3 of
+EnergyMomentZeroCountAndPhysicalMass.txt. To recall that argument,
+comparison of the sign-changing form at b with the constant
+weight starting at M bounds its negative index above by the
+ordinary Laguerre zero count J_N(s(b-M)). For M<L<u<b a lower
+comparison on [L,infinity) multiplies by (E-L)^k for a fixed k
+large enough to dominate the polynomial tail and loses at most k
+dimensions. It gives J_(N+k)(s(u-L))-k as a lower bound. Then
+J_N(y)/sqrt(N) tends to 2 sqrt(y)/pi at each y>0. Also J_N(y)
+is at most C sqrt(Ny) for all y>=0, N>=1, by the ordinary Laguerre
+zero bound x_(N,k)>j_(0,k)^2/(4N+2) and j_(0,k)>=c k for the
+Bessel zeros. See https://dlmf.nist.gov/18.16.E10 and
+https://dlmf.nist.gov/10.21.vi . Consequently
+
+    n_(N,z)(b)/sqrt(N) -> (2/pi) sqrt(s (b-M)_+),
+    n_(N,z)(b)/sqrt(N) <= C sqrt(s (b-M)_+).
+
+Integrating the count divided by (b+z)^2 yields Tr K_N(z), exactly,
+by integrating from each zero to infinity. For z+M>0 the majorant
+is integrable. The elementary integral from M to infinity of
+sqrt(b-M)/(b+z)^2 equals pi/(2 sqrt(M+z)). Thus
+
+   lim_(N->infty) Tr K_N(z)/sqrt(N) = sqrt(s/(M+z)).              (8)
+
+For M=z=0 the limit is positive infinity by Fatou. In particular
+Tr K_N(0)=sum_(j<N) D_j. Some common finite C with this sum <=
+C sqrt(N) along an unbounded sequence is necessary and sufficient
+for M>0. It yields the quantitative lower bound M>=s/C^2.
+
+For completeness, let dnu_N=N^(-1/2) sum_(j<N) p_j(E)^2 dmu(E).
+The finite measures deta_N=dnu_N/(1+E) on the compact interval
+[0,infinity] have bounded mass by (8) at z=1. Their integrals
+of (1+E)/(z+E), continuously extended at infinity, converge by
+(8) for each z>0. The unique measure with the given readings is
+
+   deta(E)=sqrt(s) 1_(E>M) dE / [pi (1+E) sqrt(E-M)],
+   eta({infinity})=0.
+
+Indeed the integral giving its transform reduces to
+int_0^infinity dx/[sqrt(x)(x+M+z)]=pi/sqrt(M+z).
+For uniqueness use x=1/(1+E) in [0,1]. The test then becomes
+1/(1+(z-1)x). For |z-1|<1 its uniformly convergent power series
+determines every ordinary moment on [0,1], including total mass.
+Polynomial density proves uniqueness, and compactness proves weak
+convergence of the whole sequence. The continuous test
+(1+E)exp(-tE), zero at infinity, now gives (7) by the integral
+of exp(-tx)/sqrt(x). This proves the claimed heat limit even when
+the interacting threshold vanishes or its edge has no atom.
+
+For example, (1) gives sum_(j<N) D_j<=sN. With the gapless model
+W(E)=E^alpha in section 5 this sum equals sN/alpha at every N.
+Positivity cannot improve that result to O(sqrt(N)) for arbitrary
+radial data. The exact positive-time finite-data comparisons in
+FiniteRadialWilsonDataAndUndeterminedMassThreshold.txt also
+preserve every finite prefix of the two-clock trace in (7).
+The Wilson-specific step is to prove a strict saving uniformly
+along unbounded orders. Neither the comparison measures nor the
+finite Hardy theorem control that saving for the Wilson action.
+
+7. Direct formula for a single-copy Wilson transfer correlation
+
+The two-copy detector is optional for (7). In any given Wilson
+transfer Hilbert space let sigma be the positive time-energy law
+of a total ensemble on the vacuum complement, normalized to one.
+For instance take a positive summable combination of spectral
+measures of a countable total set there, normalizing each term.
+One can use time differences to remove the entire zero eigenspace as
+in FixedWidthWilsonHeatDeterminant.txt. Then inf supp sigma=M by
+spectral projection and totality. Write C(v)=int exp(-v x) sigma(dx).
+Process this observable by the explicit factor G(v)=C(v)/v^2. Its
+unprepared energy density and shell monotonicity are elementary:
+
+     W(E)=int (E-x)_+ sigma(dx),
+     r(E)=W(E)/E=int (1-x/E)_+ sigma(dx),     0<E<infinity.
+
+Tonelli verifies G=Laplace(W); in particular this operation uses
+only derivatives of C at the same two times. The weight W vanishes
+below M, is positive throughout (M,infinity), and is bounded by E.
+The function r increases from its limit at zero to one. All
+arguments giving (1)-(8) apply verbatim to this processed
+single-copy observable. No boost averaging or invariant-mass
+disintegration is needed. At a finite Wilson cutoff they apply to
+H=-log(T/lambda_0)/a in the positive transfer sector, after removal
+of the Perron eigenspace. In the continuum they apply to the
+reconstructed positive-energy space whenever it exists. Each
+statement is at its own cutoff or limiting law, and supplies no
+interchange of growing polynomial order with a cutoff limit.
+
+8. A finite-order Wilson inequality and an exact positive deficit
+
+For the single-copy law section 7 yields a sharp finite-order
+comparison with an explicit reference. Write T_N(W) for the sum
+of the H_j(s,t) for j<N. Suppress exp(-sE) in the weight notation.
+Then
+
+       T_N(W) <= exp(-tM) T_N(E),       N>=1.                      (9)
+
+Here T_N(E) uses the weight E exp(-sE) on [0,infinity), the
+ordinary Laguerre weight with parameter one after scaling. For
+the unshifted comparison M=0 the following computation gives
+the deficit in (9) as an integral of nonnegative terms.
+
+On x>=0 interpolate the base measure by
+ dmu_l(x)=x exp(-sx) [1-l+l r(x)] dx,    0<=l<1.
+Let K_l(x,y) be its real reproducing kernel for degree <N,
+formed from the orthonormal polynomials of this UNnormalized
+measure. Write f(x)=exp(-tx) and
+ g_l(x)=(r(x)-1)/(1-l+l r(x)).
+Then f is decreasing and g_l is increasing and bounded at each
+l<1. Differentiation of Tr[Gram^(-1) Gram_f] gives
+
+  -d T_N(dl)/dl = (1/2) int int [f(x)-f(y)] [g_l(y)-g_l(x)]
+                                  K_l(x,y)^2 dmu_l(x)dmu_l(y) >= 0.
+
+Here T_N(dl) denotes the heat statistic for dmu_l. The finite-sum
+symmetrization and sign are kernel-checked as finite_heat_deficit
+in UnifiedTheory/Clay/YangMills/PhysicalHeatHardy.lean. For details
+use the fixed monomial basis and (B^(-1))'=-B^(-1) B' B^(-1).
+The derivative is int f g_l K_l(x,x)dmu_l(x) minus
+int int f(x) g_l(y) K_l(x,y)^2 dmu_l(x)dmu_l(y). Symmetrize,
+using int K_l(x,y)^2 dmu_l(y)=K_l(x,x). Every finite moment is
+continuous up to l=1 and the terminal Gram is positive definite.
+Integrating the nonnegative expression therefore gives exactly
+T_N(E)-T_N(W), including when r vanishes on a full interval.
+
+For the sharper (9), translate E=M+x. The starting tilted weight
+becomes x exp(-sx), since W(M+x)/x=int (1-(y-M)/x)_+ sigma(dy)
+is nondecreasing and bounded by one. Translation preserves the
+degree filtration, and the heat acquires its factor exp(-tM).
+The single-atom law sigma=delta_M gives equality at every order.
+In particular the universal finite-cutoff inequality T_N(W)<=
+T_N(E) is valid without using any candidate positive mass.
+
+This proof also locates precisely where a gain of order sqrt(N)
+could enter the interpolation. At every fixed l<1 both the base
+and interpolated weights have bottom zero and the formula (7)
+holds for them. Thus the nonnegative integrated deficit over any
+fixed [0,l] is o(sqrt(N)). All of an order-sqrt(N) gain would
+have to come from l approaching one. Strictness of the finite
+comparison alone cannot produce this. For example take
+sigma(dx)=x exp(-x)dx. It is centered in the spectral sense
+(no atom at zero), has C(v)=1/(1+v)^2, and gives strictly
+increasing r on (0,infinity). The deficit is strictly positive
+for every N and s,t>0, since the nonzero polynomial K_l cannot
+vanish on an open rectangle. Yet (7) gives zero fractional
+saving in the limit. This example meets the polynomial heat law
+of the original question. It does not model Wilson dynamics.
+
+For an exact-arithmetic check take s=t=1. Direct inversion of the
+moment matrices for G(v)=1/[v^2(1+v)^2] gives T_20(W)/T_20(E)
+between 0.76493 and 0.76495. The moments used at v=1,2 are
+sum_(j=0)^k binom(k,j)(j+1)!(k-j+1)!/[v^(j+2)(v+1)^(k-j+2)].
+Thus a finite observation 23 percent below the reference is
+consistent with threshold zero. The limit in (7) still agrees
+exactly with the reference.
+
+9. The size of the endpoint layer can be bounded
+
+The preceding interpolation obstruction also holds as l tends to
+one with N. Let W_N(E)=epsilon_N E+(1-epsilon_N)W(E) with
+0<epsilon_N<=1. If log(1/epsilon_N)=o(sqrt(N)), then at ANY fixed
+s,t>0, even for a different underlying single-copy law at each N,
+
+            T_N(W_N)/sqrt(N) -> sqrt(s/(pi t)).                    (10)
+
+In particular a polynomially small admixture of the explicit
+reference restores the whole gapless leading coefficient. This is
+a statement about adding that specific positive spectral weight.
+It does not identify truncation error in a Wilson computation with
+such an admixture.
+
+To prove (10), for each fixed z>0 the modified weight V_N=W_N/(E+z)
+is nondecreasing, <=1 and >=epsilon_N L/(L+z) on E>=L>0.
+For any fixed 0<L<u<b choose an integer k_N>=0 with
+
+   [(u-L)/(b-L)]^(2k_N) <= epsilon_N L/(L+z),
+   k_N=O_(L,u,b,z)(1+log(1/epsilon_N)).
+
+There is then a common c_N such that V_N/(E-L)^(2k_N) is >=c_N
+on L<E<=u and <=c_N on E>=b. Comparing the sign-changing forms
+exactly as in section 6 bounds n_(N,z)(b) above by J_N(sb) and
+below by J_(N+k_N)(s(u-L))-k_N. Since k_N=o(sqrt(N)), divide by
+sqrt(N), then take L down to zero and u up to b. The gapless zero
+count limit and uniform majorant follow. Integrating, then testing
+the limiting measure as in section 6, proves (10). The proof also
+works with E replaced in the added component by a fixed ramp
+convolution of any gapless probability off the vacuum. On E>=L
+its ratio to E has a positive lower bound depending on L, so the
+same k_N estimate holds. No added vacuum atom is required.
+
+Conversely, for a FIXED underlying law sigma, the physical value in
+(7) persists if
+
+          liminf log(1/epsilon_N)/sqrt(N) > 4 sqrt(s M).           (11)
+
+For each fixed D>M, c=sigma([0,D])>0 gives W(E)>=c(E-D)_+.
+For polynomials p of degree <N, the reference and true norms obey
+
+   int |p|^2 E exp(-sE)dE <= F_N int |p|^2 W exp(-sE)dE,
+   F_N <= C_(s,D,c) (N+1)^2 exp(4 sqrt(sDN)).
+
+Above 2D this follows from E<=2(E-D). On [0,2D] use evaluation in
+the shifted norm (E-D)_+ exp(-sE)dE. Its orthonormal polynomials
+are constants times L_n^1(s(E-D))/sqrt(n+1), the common constant
+depending only on s,D. On |y|<=sD the Laguerre binomial series gives
+|L_n^1(y)| <= (n+1) sum_(k>=0) (n sD)^k/(k!)^2
+<= (n+1) exp(2 sqrt(n sD)). Here binom(n+1,k+1) is at most
+(n+1)n^k/k!, and the squared exponential series bounds the last
+sum termwise by including nonnegative cross terms. Summing the
+squares of the first N orthonormal polynomials bounds evaluation
+on the entire interval and proves the asserted F_N.
+
+Rescale W_N by 1/(1-epsilon_N), which leaves T_N invariant, and put
+delta_N=epsilon_N/(1-epsilon_N). For 0<=f=exp(-tE)<=1, the Rayleigh
+quotient of the f-form changes by at most delta_N F_N at every
+nonzero polynomial: the new quotient is a weighted mean of the old
+quotient and the reference quotient. By min-max, every eigenvalue
+of the compressed f-form changes by at most that amount, hence
+|T_N(W_N)-T_N(W)|/sqrt(N) <= sqrt(N) delta_N F_N. Choose D>M
+sufficiently close to M in (11) to make this tend to zero. The same
+proof covers an added ramp from any probability, whose weight is
+<=E. The constant in (11) is sufficient. The behavior for general
+weights at the intermediate exponential rates is left open.
+
+Thus finite-order strict inequalities and even a strict integrated
+deficit throughout l<=1-exp(-o(sqrt(N))) cannot establish the
+desired order-sqrt(N) saving. On the other hand, exponentially
+accurate comparisons as in (11) do preserve a genuine saving.
+Nothing in (9)-(11) bounds the terminal deficit from below for
+the actual unmodified Wilson dynamics.
+
+10. A finite-data upper bound on the original low-energy weight
+
+Although a finite two-clock reading cannot exclude all hidden soft
+states, an index deficit at a single positive clock yields a
+quantitative bound on the ORIGINAL one-copy probability of such
+states. This step concerns sigma itself, before the ramp convolution.
+Write I_N(b) for the negative index of
+
+                  -C_N'(s)-b C_N(s).
+
+Here C_N(s) is the moment matrix of the processed scalar G=C/s^2
+as in sections 6-7. Differentiation is entrywise. Thus a finite
+certificate uses the ordinary derivatives through order 2N-1 at s.
+Fix 0<=m<L<u<b, N>=1, and an integer k>=1. Then
+
+   I_N(b) < J_(N+k)(s(u-L))-k
+    ==>  sigma([0,m]) < [b/(L-m)] [(u-L)/(b-L)]^(2k).            (12)
+
+Indeed let theta=sigma([0,m]). For E>=L we have W(E)>=theta(E-m),
+whereas for all E>=0 we have W(E)<=E. On L<E<=u this gives
+W(E)/(E-L)^(2k)>=theta(L-m)/(u-L)^(2k); on E>=b the same quotient
+is <=b/(b-L)^(2k) since E/(E-L)^(2k) is decreasing. If theta were
+at least the right side of (12), the two bounds would admit an
+intermediate positive constant c. On E>=L it would follow that
+
+           (E-b)W(E) <= c (E-u)(E-L)^(2k).
+
+On E<L only negative contributions occur in the original form.
+After integration against p(E)^2 exp(-sE), the reference form
+on [L,infinity) is the ordinary Laguerre form on degree <N+k
+restricted to polynomials divisible by (E-L)^k. The restriction
+loses at most k negative directions, which contradicts the
+hypothesis in (12). This proves the stated quantitative bound.
+
+For example, in fixed energy units take s=m=1, L=2, u=4, b=12,
+N=20 and k=3. The ordinary Laguerre count J_23(2)=4. This can be
+checked by Sturm's rule using the sign changes of L_0(2),...,L_23(2):
+they occur at indices 1,4,10,18. Hence a positive semidefinite
+matrix -C_20'(1)-12 C_20(1) would certify sigma([0,1])<12/15625.
+This is an illustrative finite implication. Positivity of that
+matrix for the actual Wilson ensemble has not been established.
+
+Taking k proportional to sqrt(N) turns a sufficiently large
+observed deficit in the zero count into an exponentially small
+upper bound on the original soft weight. Repeating (12) with
+the same m,L,u,b at unbounded k would force sigma([0,m])=0.
+For one normalized Wilson word this would exclude its spectral
+weight in that interval. For a total ensemble it would exclude
+the full vacuum-complement spectral projection there. The finite
+inequality is deterministic and does not assume a gap, a local
+spectral density, or a physical lower bound on source overlap.
+A sequence of such deficits for the actual four-dimensional
+Wilson measure has yet to be established.

@@ -1,0 +1,195 @@
+Deleting one spatial magnetic stack separates the physical low-energy bands
+
+Fix a finite periodic spatial cubic SU(2) Wilson lattice with side lengths
+at least four. Work in the common Haar Hilbert space of gauge-invariant
+spatial wavefunctions. Fix the original positive temporal Wilson coupling.
+For a real vector v of spatial plaquette couplings use
+
+   T_v=w_v C w_v,    w_v(x)=exp[(1/2)sum_p v_p Re U_p(x)],
+   lambda_v=||T_v||, P_v=T_v/lambda_v=exp(-a H_v).
+
+Re denotes half the fundamental trace. C is the original electric
+convolution restricted to gauge invariants. Each T_v is positive,
+injective and trace class, with a simple positive normalized Haar
+vacuum h_v. Subtracting 1 from each plaquette trace in the action
+only changes a scalar that cancels from all normalized formulas below.
+The common Hilbert space matters: Doob cut functions at different
+couplings correspond to Haar wavefunctions after multiplication by
+their own h_v.
+
+1. An exact operator midpoint formula
+
+Let m=(v+z)/2. Since w_m^2=w_v w_z, multiplication L=w_v/w_m gives
+T_v T_z=L T_m^2 L^(-1). At each fixed regulator L and its inverse
+are bounded. The nonzero spectra of AB and BA agree for bounded
+operators, and the positive self-adjoint operator
+T_z^(1/2) T_v T_z^(1/2) has spectral radius equal to its norm. Thus
+
+       ||P_v^(1/2) P_z^(1/2)|| = lambda_m/sqrt(lambda_v lambda_z).    (1)
+
+This holds for any positive magnetic wall weights at their geometric
+midpoint; the next quantitative estimate uses the additive spatial
+plaquettes of the actual Wilson action.
+
+Suppose all spatial couplings along the segment and the fixed temporal
+coupling have absolute value <=B. At temporal period n>=4, the contact
+variance bound (1) of PlaquetteContactVarianceAndReplicaSeamOverlap.txt
+implies, at every interpolation parameter s,
+
+ d_s^2 log Tr T_((1-s)v+s z)^n
+       =Var(sum_(time t, spatial p)(z_p-v_p) Re U_(t,p))
+       >= gamma_B n ||z-v||_2^2,
+ gamma_B=4/[264 * 52^2 * (1+B)^2].
+
+The contact proof differentiates the two opposite links of each target
+face; it permits inhomogeneous and signed real plaquette couplings.
+Midpoint convexity, division by n and n->infinity on THIS fixed
+spatial lattice give
+
+       ||P_v^(1/2) P_z^(1/2)|| <= exp[-gamma_B ||z-v||_2^2/8].       (2)
+
+Indeed (Tr T^n)^(1/n)->lambda by the positive compact spectral theorem.
+The full-history partition affinity alone would not bound a single
+pair of cut wavefunctions. Identity (1) turns its thermodynamic rate
+in the time direction into the exact Hilbert space norm.
+
+2. Consequences for the actual compact shear and for the vacuum
+
+With Pi_v(E)=1_[0,E](H_v), bounded inverses on the indicated bands yield
+
+ ||Pi_z(E_z)Pi_v(E_v)||
+       <= exp[a(E_v+E_z)/2-gamma_B ||z-v||_2^2/8].                   (3)
+
+In particular, start at the homogeneous action v_p=b, with temporal
+coupling b>=1. For one magnetic stack take every xy square at fixed
+x,y and arbitrary z on the spatial torus: it has N faces when the
+third direction has side N. Delete precisely those couplings at every
+time step. More generally delete any k spatial faces. Then B=b and
+gamma_b ||z-v||^2=gamma_b b^2 k>=c k with an absolute c>0.
+The two low subspaces have overlap at most exp[-c'k+O(aE_v+aE_z)].
+For an actual unit input in Pi_v(E_v), Jensen also yields the energy
+injection estimate <H_z> >= gamma_b b^2 k/(4a)-E_v, allowing an
+infinite outgoing mean. To see it apply (2) to P_z^(1/2) on that
+band, square, and use exp(-a<H_z>)<=<exp(-aH_z)>.
+
+More directly let F be the genuine centered compact homogeneous shear
+wavefunction, or any physical source, and write psi_s=exp(-sH_v/2)F,
+K_v(s)=||psi_s||^2>0. For s>=a and EVERY n>=1,
+
+  <psi_s,P_z^n psi_s>/K_v(s)
+         <= exp[-gamma_b b^2 k/4] K_v(s-a)/K_v(s).                    (4)
+
+Use P_z^n<=P_z, (2), and P_v^(-1/2)psi_s=psi_(s-a). The adjacent
+clock ratio is decreasing in s by Laplace log convexity. After any
+fixed buffer s_0 with finite nonzero calibrated heat it is uniformly
+bounded for all s>=s_0 and sufficiently fine meshes. For the original
+vacuum the ratio is identically one. Thus even the unchanged vacuum
+has exponentially small normalized transfer through just one step
+with that stack deleted. Such a large apparent loss is therefore
+consistent with a complete absence of information about the genuine
+late-time mass edge. This conclusion is pointwise in the incoming
+state on a whole low spectral band and includes its spin-two sector.
+
+3. Gradual deletion has a minimum duration for nonvanishing overlap
+
+For arbitrary deterministic real bounded spatial couplings
+v_0,...,v_L, with the same temporal kinetic kernel and bound B,
+split each normalized transfer into its two square roots and apply
+(2) between neighbors. The two endpoint half powers are contractions:
+
+ ||P_(v_0) P_(v_1) ... P_(v_L)||
+    <= exp[-(gamma_B/8) sum_(i<L) ||v_(i+1)-v_i||_2^2]
+    <= exp[-gamma_B ||v_L-v_0||_2^2/(8L)].                          (5)
+
+The second inequality is vector Cauchy-Schwarz, so spatially staggered
+changes and temporary alterations of other spatial couplings obey it
+as well. For complete deletion of k faces with B=O(b), the upper
+bound tends to zero if L=o(k). On a fixed physical torus with N
+comparable to 1/a, deleting the dual stack of N faces needs switching
+duration of at least order aN to avoid vanishing norm under this
+comparison. For a spatial layer of N^2 faces the required duration
+is at least of order aN^2, which diverges. These are necessary
+conditions; (5) supplies no lower bound for a slower interpolation.
+
+Finally, positivity fixes the phases of h_v. On a differentiable
+coupling path, (3) on the two vacua and the normalized vector Taylor
+expansion imply ||d h_v/ds||^2 >= (gamma_B/4)||d v/ds||_2^2.
+All statements use a common bare Haar identification. They leave open
+a dynamical comparison with a compensating identification of states,
+as well as a uniform mass gap for the homogeneous transfer itself.
+
+4. One cut distinguishes all low states, including mixtures
+
+The small common-Haar overlap in (3) persists on taking absolute
+values before integration. Write d=exp[-gamma_B ||z-v||_2^2/8] and
+let rho_v,rho_z be arbitrary trace-one density matrices supported on
+the two bands in (3). Denote their probability densities for measuring
+the spatial links in the common Haar coordinates by p_v,p_z. Then
+
+                 int sqrt(p_v p_z) <= d exp[a(E_v+E_z)].               (6)
+
+To prove this, write rho_v=sum_j |psi_j><psi_j| including the weights
+in the vectors, and put psi_j=P_v f_j by inversion on the band. Then
+sum_j ||f_j||^2<=exp(2aE_v). Apply the triangle inequality in the
+coefficient Hilbert space to the positive integral kernel of P_v:
+
+          sqrt(p_v(x)) <= P_v[(sum_j |f_j|^2)^(1/2)](x).
+
+Use the same inequality for z. The norm of P_v P_z is <=d by (2),
+since the extra two half-powers are contractions. This proves (6)
+without a rank or a signed-interference cost. In particular, every
+bounded multiplier A of the common spatial links satisfies
+
+       ||Pi_v(E_v) A Pi_z(E_z)|| <= ||A|| d exp[a(E_v+E_z)].           (7)
+
+Thus no bounded magnetic rephasing, even one using the entire cut,
+changes the orthogonality conclusion when its right-hand side vanishes.
+
+At fixed regulators a single gauge-invariant classifier suffices for
+all the states in the two bands. For a measurable randomized test
+0<=t(x)<=1 consider its sum of the two classification errors
+int t p_v + int (1-t) p_z. For each pair of states its minimum over t
+is int min(p_v,p_z), at most the right-hand side of (6). The families
+of density matrices on these finite-dimensional spectral bands are
+compact and convex, and the displayed risk is affine in the pair of
+states and the test. The randomized tests form a weak-star compact
+convex subset of L-infinity, with each cut density in L1. The minimax
+theorem therefore gives one test whose worst sum of errors is bounded
+by the same number. Gauge averaging the test leaves the risks unchanged.
+Thresholding the averaged test at 1/2 gives a deterministic invariant
+classifier with worst sum of errors at most twice that number.
+No localization of this classifier to a neighborhood of the stack is
+assumed or proved.
+
+Even for the two positive vacua the natural matching of the same
+scalar observable multiplies its Haar amplitude by h_z/h_v, which
+is different from a bounded rephasing. The cut probability likelihood
+R=(h_z/h_v)^2 satisfies E_(h_v^2) R=1 and E_(h_v^2) sqrt(R)<=d.
+Holder gives 1<=(E sqrt(R))^(2/3) (E R^2)^(1/3). In particular the
+second moment of that exact vacuum likelihood is at least d^(-2).
+
+5. Restoring translation or cubic symmetry by superposition
+
+Consider J different placements or orientations of the deleted stack,
+each with k faces, and suppose their face sets are pairwise disjoint.
+On the cubic torus one can take all J=3N^2 stacks of k=N faces in the
+three orientations. For a common energy bound E write Pi_i for their
+distinct low subspaces, Pi for the original homogeneous low subspace
+and d=exp(-gamma_b b^2 k/8). Inequality (3) gives
+
+         ||Pi Pi_i|| <= exp(aE)d,    ||Pi_i Pi_l||<=exp(aE)d^2
+                                                       for i!=l.
+
+Let P_span project onto the span of ALL these low subspaces. When
+(J-1)exp(aE)d^2<1,
+
+       ||Pi P_span|| <= sqrt(J) exp(aE)d /
+                                  sqrt(1-(J-1)exp(aE)d^2).            (8)
+
+Indeed the synthesis map W from the Hilbert direct sum sends (f_i)
+to sum f_i. Its block Gram W^*W has identity diagonal and off-diagonal
+norm at most exp(aE)d^2, hence W^*W>=[1-(J-1)exp(aE)d^2]I by the
+row-sum bound. Cauchy-Schwarz gives ||Pi W||<=sqrt(J) exp(aE)d.
+Combining proves (8), which remains exponentially small for all 3N^2
+stacks. It covers normalized cubic-shear and momentum projections
+of arbitrary superpositions of the deleted-stack low states.

@@ -1,0 +1,282 @@
+Four local observations of a neutral plaquette in the Wilson transfer
+19 November 2026
+
+Let F be one spatial plaquette's fundamental real trace divided by two.
+At large Wilson coupling b, observing its four links at precision v near
+b gives a squared neutral response between c/b^3 and C/b^3, pointwise
+in v after averaging over the actual observations. The constants are
+independent of spatial volume. Integrating over a fixed fraction of b
+therefore recovers order b^(-2), the scale of the bare plaquette
+variance. The mixed estimate (3) below also applies to physically
+heat-prepared states. Its right side contains their overlap with F.
+
+1. Stationary geometry and the observation schedule
+
+Use two consecutive cuts X,Y of the original stationary isotropic
+SU(2) Wilson law on a finite spatial cubic torus. In temporal gauge
+their density is proportional to phi(X) phi(Y) exp(b X.Y) on product
+Haar space. Here phi is the magnetic half-weight times the Haar Perron
+function, P is the Perron-normalized Markov transfer, and pi is its
+stationary law. Choose a plaquette p with four distinct spatial edges.
+Use the four actual temporal plaquettes between corresponding X and Y
+links. Their prices are 1-X_e.Y_e. For any original face its price is
+s=1-Re(U_p), using unit quaternions. The moment input needed is
+
+                E s^k <= C_k b^(-k)                                  (1)
+
+for the spatial plaquette on either cut and the four temporal plaquettes,
+for fixed k. In particular ||Y_e-X_e||_k <= C_k/sqrt(b) there. One
+explicit admissible geometry has spatial side N divisible by 8, N>=8.
+Use a rectangular time cover of side T divisible by 8, then T tending
+to infinity at fixed b,N. A translate of a width-4 strict-interior
+chamber contains any selected face. Equations (1)-(2) of
+RectangularWilsonCoversAndPerronSources.txt bound E exp(bs/2) by
+exp(4^4 [C+C log b/T+C log b/(N^3 T)]). This gives (1) in stationarity
+uniformly on these grids and b>=1. A uniform (1) suffices on any other
+geometry. Tiny tori with identified edges are excluded.
+
+Condition initially on X. For each link e independently add an
+observation W_e(v)=bX_e+vY_e+B_e(v), with standard four-dimensional
+Brownian noise independent of (X,Y). First complete precision b on the
+other links. Increase the four precisions on p together through v<=b.
+The record at v includes X and the indicated observations through their
+current precisions. Any earlier ordering with the same attained
+precisions gives the same posterior law at that point. The likelihood
+depends only on the terminal field vector W, since each |Y_e|=1.
+Explicitly q_W(dy) is proportional to phi(y) exp(W.y) dy. This uses
+only these observations, without additional information about Y.
+At the endpoint write W_* for the full field at precision b. Given
+W_* alone, X and Y are independent with common law q_(W_*), by
+completing the square in the original pair density. Given the entire
+record including X, the posterior law of Y is still q_(W_*).
+
+For a real f in L²(pi), set D(f,g)=<f,(I-P)g> and
+
+ Q_v(f) = sum_(e in p) E |Cov_(q_W)(f(Y),Y_e)|²,
+ I_alpha(f) = integral_((1-alpha)b)^b Q_v(f) dv,    0<alpha<=1.
+
+With all other link precisions fixed, this integral is the mean squared
+increment of the conditional mean of f on this interval. This follows
+by the Brownian innovation isometry in
+GaussianObservationsOfHeatPreparedWilsonStates.txt, section 1. In
+particular E Var_(q_(W_*))(f)=D(f,f).
+
+2. A singlet test at the upper precision
+
+Extend F as the real multiaffine polynomial of its four quaternion
+arguments in cyclic orientation. Inversely traversed edges use quaternion
+conjugation, a real linear isometry. Its absolute value on arbitrary
+arguments is at most the product of their lengths. For unit arguments
+|partial_e F(X)|=1 and X_e.partial_e F(X)=F(X). Put
+
+ A_e^* = partial_e F(W_*/(2b)) - W_{*,e}/(2b)    (e in p).
+
+Here partial_e differentiates F in its own argument before evaluation.
+All inner products below sum the four quaternion components of each
+marked edge. Set m=(X+Y)/2, d=Y-X locally. Conditional on X,Y the
+Gaussian substitutions in W_*/(2b) have independent mean-zero errors
+across these four distinct links. Thus
+E[A_e^*|X,Y]=partial_e F(m)-m_e and d_e.m_e=0. Multiaffinity gives
+
+ F(Y)-F(X) = sum_e d_e.partial_e F(m) + R,
+ R = (1/4) sum_(J subset p, |J|=3) F(d on J, m on its complement).
+
+By Holder and (1), ||R||_2<=C b^(-3/2). Testing the posterior
+covariances against A^* and using conditional independence at W_* gives
+
+ S_* := sum_e E Cov_(q_(W_*))(f,Y_e).A_e^*
+       = D(f,F) - (1/2) E[(f(Y)-f(X))R].                            (2)
+
+The remainder in (2) is at most C b^(-3/2) sqrt(D(f,f)), since
+E|f(Y)-f(X)|²=2D(f,f). No derivative or supremum bound on f is needed.
+
+3. The mixed estimate on a finite interval of precision
+
+For each edge in p form the adapted vector A_e^v by replacing W_*
+on p in the definition of A_e^* by W(v)+(b-v)X. Uniformly in
+(1-alpha)b<=v<=b,
+
+       ||A^v||_4 <= C b^(-1/2),
+       ||A^v-A^*||_4 <= C sqrt(alpha/b).
+
+Indeed each argument [W(v)+(b-v)X]/(2b) differs from X by
+v(Y-X)/(2b)+B(v)/(2b). Its difference from the final argument uses
+(b-v)(Y-X)/(2b) and a Gaussian increment of variance (b-v)/(4b²).
+These bounds hold in every fixed L^k via (1). Telescope the fixed
+degree polynomial and apply Holder to its remaining bounded-moment
+arguments. At X the squared initial error |partial_e F(X)-X_e|²
+is exactly 2(1-F(X)).
+
+Write m_v^g=E[g(Y)|record at v]. Since X_e is already observed,
+||m_*^(Y_e)-m_v^(Y_e)||_4<=2||Y_e-X_e||_4<=C/sqrt(b).
+Also ||tr Cov_(q_(W_*))(Y_e,Y_e)||_2<=C/b, either by conditional
+independence at W_* or by taking X_e as predictor in the full record.
+Conditional Cauchy-Schwarz followed by Holder therefore bounds
+the error of replacing A^* by A^v in S_* by
+C sqrt(alpha) sqrt(D(f,f))/b. The covariance tower gives exactly
+
+ sum_e E Cov_(q_(W_*))(f,Y_e).A_e^v
+   = sum_e E Cov_(q_W)(f,Y_e).A_e^v
+     - sum_e E[(m_*^f-m_v^f)(m_*^(Y_e)-m_v^(Y_e)).A_e^v].
+
+The last sum costs at most C sqrt(I_alpha(f))/b by Cauchy-Schwarz,
+Holder, and the observation martingale increment identity. The first
+sum is at most C sqrt(Q_v(f)/b) in absolute value. Average this last
+bound over the interval of length alpha b and combine with (2). For
+absolute c,C and b>=1 this proves
+
+ I_alpha(f) >= c alpha b²
+   ( |D(f,F)| - C [b^(-3/2)+sqrt(alpha)/b] sqrt(D(f,f)) )_+².       (3)
+
+4. A pointwise two-sided Wilson estimate for F
+
+On conditioning a single Y edge of the original full Wilson path on
+all other links, the resulting SU(2) density is proportional to
+exp(h.u) with |h|<=6b. The trace F(Y) is a unit linear projection
+in this edge, while F(X) is fixed. This resampling can be done in
+the original gauge path, since both traces are gauge invariant. Every
+real projection onto a unit direction under this one-link law has
+variance >=c/(1+|h|)². For t=|h|>=2, t(1-cos theta) has density
+proportional to exp(-s) sqrt(s) sqrt(2-s/t) on (0,2t). It has
+uniform positive probabilities in [1/4,1/2] and [1,3/2]. This gives
+axial variance >=c/t² and transverse variance E(sin² theta)/3>=c/t.
+For t<=2 use the bounded density ratio with Haar. Consequently
+D(F,F)>=c/b². Its upper bound C/b² follows from (1). Equation (2)
+now gives S_*>=c'/b² for all sufficiently large b.
+
+At every v on the stated schedule, independently of alpha,
+
+ E Var_(q_W)(F)² <= E(1-F(Y))^4 <= C/b^4,
+ E [tr Cov_(q_W)(Y_e,Y_e)]² <= E|Y_e-X_e|^4 <= C/b².
+
+In the second line the square is inside the outer expectation. These
+follow by taking the predictors 1 and X_e and conditional Jensen.
+Conditional Cauchy-Schwarz then gives Q_v(F)<=C/b³ and
+I_alpha(F)<=C alpha/b². The two replacement errors in section 3 are
+thus <=C sqrt(alpha)/b² for f=F. Choose an absolute alpha_0>0 small
+enough to absorb these into S_* for the entire final interval. Applying
+Cauchy-Schwarz to the surviving covariance pairing with A^v gives
+
+       c/b³ <= Q_v(F) <= C/b³,       (1-alpha_0)b <= v <= b.         (4)
+
+In particular I_alpha(F) is between c alpha/b² and C alpha/b² for
+0<alpha<=alpha_0. The pointwise statement concerns the precision
+parameter. The expectation over the actual records in Q_v is essential.
+The simple bounds D(F,F)<=2 Var_pi(F) and
+Var_pi(F)<=E(1-F)^2 show that Var_pi(F) is also between constants
+times b^(-2). Centering F leaves all these estimates intact.
+
+There is a finite-cutoff spectral consequence for this neutral source.
+Complete the observation schedule from zero to b on every link. The
+full integral is <F,P(I-P)F>, so it dominates I_(alpha_0)(F). Let mu
+be the normalized centered spectral law of F for x=P, with x in [0,1].
+It follows that integral x(1-x) dmu >= k for some uniform k>0. With
+delta=k/2, outside [delta,1-delta] the integrand is <=delta, and it
+is <=1/4 everywhere. Thus mu([delta,1-delta])>=2k. A fixed positive
+fraction of this actual singlet's variance has physical energies
+between -log(1-delta)/a and -log(delta)/a at lattice spacing a.
+
+Equation (4) controls four genuine observation channels for a bare
+neutral lattice plaquette. For a heat-prepared local source f, (3)
+retains its signed Dirichlet pairing with that plaquette. The estimates
+give no lower bound on that pairing relative to the late heat norm and
+do not establish a positive continuum mass threshold.
+
+Appendix. A marked-face estimate on rectangular Wilson tori of any parity
+
+The moment input in section 1 also holds without any congruence condition
+on the spatial periods. This argument proves a signed physical-band
+bound for any finite set of distinct spatial plaquettes on one cut.
+Use the homogeneous four-dimensional Wilson action S=sum_p s_p,
+probability Haar and lengths N_1,N_2,N_3,T all at least 2. Set
+V=N_1 N_2 N_3 and W=VT. Edges on periodic sides of length 2 retain
+their usual directed lattice labels. Associate with each closed unit
+four-cell c the energy
+
+           E_c=(1/4) sum_(24 two-faces of c) s_p.
+
+Each lattice plaquette belongs to exactly four cells, so sum_c E_c=S.
+For an arbitrary set J of cells one has the finite-cylinder estimate
+
+ E_b exp[(b/2)sum_(c in J) E_c] <= (Z_(b/2)/Z_b)^(|J|/W).           (5)
+
+Here Z_b=int exp(-bS) is the original partition. To see why odd
+lengths are allowed, slice the marked integral in any coordinate
+direction. Separate the two equal half weights of each static plaquette
+on a shared cut. In a single unit-thickness chamber each marked cell
+reduces the coefficient of each of its 24 faces by b/8. Its static
+face pattern is identical on the two ends. For a plaquette running
+between the ends, the new coupling is b-(b/8)k, where 0<=k<=4.
+With the temporal links integrated out, the physical chamber transfer
+therefore has the form w C w. Here w is multiplication by the same
+positive static weight on each end. The kinetic C is a product of
+single-link central Wilson convolutions at those individual couplings,
+with the commuting vertex-gauge averaging projection. To check
+positivity before projection, the single-link kernel is proportional
+to exp(g x.y) with g>=0 and unit quaternions x,y. Its power series is
+a nonnegative sum of tensor-power Gram kernels. Each factor is
+positive semidefinite, so the chamber transfer is positive
+semidefinite for every transverse marking pattern. All chamber
+kernels are Hilbert-Schmidt at fixed b and volume.
+
+For k chambers around this coordinate, Schatten Holder bounds the
+absolute partition trace by product_i (Tr A_i^k)^(1/k), also when k
+is odd, by the proved positivity of each A_i. The left partition is
+positive. Each factor repeats one whole transverse mark pattern in
+all k layers and uses the unchanged homogeneous Wilson weights.
+Divide by the unmarked trace and repeat along the other three axes.
+Marks constant in an earlier axis stay constant there. The terminal
+patterns are empty or completely marked, with the latter occupying
+fraction |J|/W of the resulting average of log partitions. Their
+partition ratios are 1 and Z_(b/2)/Z_b, respectively. This proves (5).
+
+An explicit two-temperature bound for b>=1 is
+
+ W^(-1) log(Z_(b/2)/Z_b)
+ <= 48+(3+1/W)log 12+3(1-1/T)log 9+
+               [9/(2T)+3/(2W)]log b.                                (6)
+
+In tree gauge there are 3W+1 unfixed links. Each Haar cap of angular
+radius b^(-1/2) has mass at least b^(-3/2)/12 by the S^3 radial
+density (2/pi)sin²(theta). Restricting to those caps puts each face
+price at most 8/b; there are 6W faces. For the upper bound on
+Z_(b/2), retain only the open temporal chains for the spatial links,
+dropping their closing bonds. Given the temporal transports, each
+of the 3(W-V) retained bonds integrates with factor z_(b/2).
+Radial integration with 1-cos(theta)>=2 theta²/pi² gives
+z_(b/2)<=pi^(5/2)b^(-3/2)/2 <=9 b^(-3/2). These are (6).
+
+For any finite set D of distinct faces, choose one containing cell
+for each. At most |D| cells then cover them with coefficient at least
+1/4 in sum_(c in J) E_c. Thus the moment of exp[(b/8)sum_D s_p]
+is <=exp[|D| W^(-1)log(Z_(b/2)/Z_b)]. This also applies to temporal
+faces. Taking the ordinary stationary cylinder limit at fixed b,N_i
+first gives the section 1 moments on any side lengths as above.
+
+For a set D on one spatial cut put A_D=sum_D s_p, M=exp(b A_D/8).
+Now mark D on EVERY one of the T cuts, so |J|<=T|D|. Denote the
+positive physical transfer normalized by its original Perron value
+by K. By the cyclic trace of the periodic path integral,
+
+ E_b product_t M(X_t) = Tr[(K^(1/2) M K^(1/2))^T]/Tr(K^T).
+
+At fixed b,N_i both operators are positive and Hilbert-Schmidt, with
+||K||=1. Taking T-th roots in this identity and (5)-(6), then taking
+T to infinity at these fixed parameters, yields
+
+      ||K^(1/2) M K^(1/2)|| <= exp(C_0 |D|),
+      C_0=48+3log 12+3log 9 <63.                                     (7)
+
+For P_e the spectral projection of K on [exp(-e),1], the inverse
+square root on that band has norm <=exp(e/2). For every band vector
+psi, write psi=K^(1/2)xi, with ||xi||<=exp(e/2)||psi||. Markov's
+pointwise inequality followed by (7) gives, without a positivity
+assumption on psi,
+
+    ||1_{A_D>=u} P_e||² <= exp[e+C_0 |D|-(b/8)u].                   (8)
+
+Here e is dimensionless energy per fine step. The coefficient b/8
+can be raised to b/2 with 4C_0 replacing C_0 by marking all four
+cells containing each face. Both estimates concern the undeformed
+physical transfer as the reference. The original aligned-grid proof
+in section 1 gives a separate route to its local moments.

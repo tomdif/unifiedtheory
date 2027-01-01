@@ -1,0 +1,341 @@
+COLLECTIVE CUTS CLOSE ALL STATIC CENTERS AND ALL SINGLE-RUN CENTER PULSES
+2026-11-16. Twenty-sixth swarm round, interacting-transfer branch.
+Construction granted. The physical continuum Yang--Mills gap is UNPROVED.
+
+1. Main theorem and exact scope
+
+Keep the COMPLETE original5x4x3x4 Wilson buffer with720 free SU2 spatial
+links,274 touching spatial plaquettes per time,900 temporal bonds,
+identity spatial collars and both identity time walls. A updates root
+columns0..3, B updates1..4; each has576 links and their overlap has432.
+All statements use their ACTUAL global conditional minima.
+
+Every NONIDENTITY STATIC center field admits a legal A or B escape.
+Here the180 spatial links have arbitrary signs+I/-I, repeated at all
+four free times. The theorem includes all2^180-1 nonidentity patterns;
+it is not restricted to previously selected cubes or vertex stars.
+
+More generally, take ANY nonidentity180-link center pattern, place it
+on one consecutive run of r free times,1<=r<=4, and put all other
+free-time links atI. Every such center pulse admits a legal escape.
+The arbitrary time-varying2^720 center class is NOT thereby classified:
+different patterns at different times and separated repeated runs are
+outside this theorem unless an earlier escape test already applies.
+
+The new step is a finite rational certificate for spatially collective,
+NONCENTRAL SU2 moves. It treats the boundary-only curvature left by the
+previous center analysis. No numerical PSD test is promoted to a global
+minimum. Every saved vector is checked directly against the original
+face inventory using integers; floating inversions only discovered
+candidates and are absent from the proof checker.
+
+There are quantitative nonlinear consequences. Define squared chord
+distance eta(U,z)=sum_free_links[1-Re(z_e^-1 U_e)]. On the UNION of
+tubes around all nonidentity STATIC centers,
+
+ eta<=2^-40  ==>  G(U)>=2^-17,
+ ||C_beta^R||_HS<=K_beta exp[-beta/2^18].                       (1)
+
+On the union around all nonidentity ONE-RUN center pulses,
+
+ eta<=2^-48  ==>  G(U)>=2^-19,
+ ||C_beta^R||_HS<=K_beta exp[-beta/2^20].                       (2)
+
+Here G=2S-min_A S-min_B S is the true regret and
+K_beta=12^576 exp(5760) beta^864, beta>=1. Both actual576-link marginal
+normalizers are retained. There is NO multiplicity penalty for either
+finite union. These fixed-buffer tail estimates are not a bound on
+the complete centered fringe operator or the physical mass gap.
+
+An additional exact reduction identifies the optimal STATIC CENTER
+vertex-gradient trial in either block with an ordinary Dirichlet
+ferromagnetic minimum cut. This is useful computationally but is NOT
+identified with the full SU2 conditional minimum. The noncentral
+certificate supplies the new all-pattern conclusion.
+
+2. Original vertex graph, boundary graph, and legal minimum cuts
+
+Use the free graph G from SwarmBoundaryCenterWorldlines:107 vertices,
+180 edges, consisting of the60 root-box vertices and47 terminal leaves.
+Let E be its180x107 oriented incidence matrix. Positivity of the98
+fully-free spatial plaquettes is equivalent, for center fields, to
+
+                         z_(u,v)=g_u g_v,  g_v in{+1,-1}.      (3)
+
+The176 remaining touching spatial faces have a free path whose
+holonomy is the endpoint product. Let B be their endpoint multigraph,
+with original-face multiplicities. The integer identity D_sp E has
+zero rows on the98 fully-free faces and one+1, one-1 on every B row.
+
+B consists of ONE connected83-vertex component and24 isolated vertices.
+The isolated vertices are exactly
+Q={1,..,4}x{1,..,3}x{1,..,2}, the interior gauge domain of
+SwarmGenuineFringeClosure. Thus all B signs positive implies that g is
+constant on the83 boundary vertices. Divide out that common center
+sign; then g=I outside Q. This verifies directly that the boundary-
+positive case is precisely an earlier spatially-flat center template,
+with the SAME original geometry and time walls.
+
+For arbitrary STATIC SU2 vertex spins the exact original action is
+
+ S_static(g)=4 sum_(B faces)[1-Re(g_u g_v^-1)]
+                 +2 sum_(G edges)[1-Re(g_u g_v^-1)].           (4)
+
+The first term retains all176 boundary faces at four times; the second
+retains the two original temporal walls. Internal temporal bonds and
+fully-free spatial faces areI. Aggregate parallel graph edges, putting
+
+        w_uv=4 multiplicity_B(u,v)+2 multiplicity_G(u,v).
+
+There are262 unique edges:98 of weight2,82 of weight4,70 of weight6,
+and12 of weight10. All164 unique B-coupled edges have weight>=4.
+
+For A, unchanged outside links are exactly the36 free edges with root
+x=4. Their graph has ONE31-vertex connected component and76 isolated
+vertices. The analogous root-x=0 outside graph for B has the same
+component counts. For center vertex spins g', preserving every outside
+link says g'_v/g_v is constant on that31-vertex component. A single
+global sign change of g' changes no link, so fix this ratio to+1.
+The remaining76 vertex signs are unconstrained.
+
+Consequently the exact optimum among legal static CENTER GRADIENT
+trials is an ordinary ferromagnetic Ising cut with31 fixed signs and
+76 variable signs. Put a directed capacity2w_uv in each direction of
+every unique edge, pin positive boundary spins to a source and negative
+ones to a sink. Pin capacity2129 suffices: every feasible original
+static center action is at most2 sum w=2128. The minimum cut has
+exactly the original action of its center trial. Integer feasible
+flows and equal-capacity cuts provide checkable optimality certificates.
+
+This reduction covers the complete static center-gradient trial family
+with the actual outside links preserved. It does not constrain the
+true conditional vacuum to that family. In particular center-cut
+minimality alone would not establish global Wilson minimality.
+
+3. A signed-Laplacian identity and universal noncentral separators
+
+Let L be the ordinary weighted Laplacian with weights w_uv. At a center
+spin field g define its signed static Hessian
+
+ J_g=sum_(edges uv) w_uv g_u g_v (e_u-e_v)(e_u-e_v)^T.
+
+Let D_g=diag(g_v) and let c_v be the total weight of edges at v whose
+endpoint signs disagree. Direct calculation gives the exact identity
+
+                    D_g J_g D_g=L-2 diag(c_v).                (5)
+
+If a specified edge e=(u,v) of weight w_e is negative, then c_u,c_v
+are each at least w_e. For ANY vector y supported on the76 free
+vertices of one block, (5) implies
+
+ (D_g y)^T J_g(D_g y)
+        <=Q_e(y):=y^T L y-2w_e(y_u^2+y_v^2).                 (6)
+
+No other center signs are assumed. In particular further negative
+edges can only improve this upper bound.
+
+The NEW saved certificate
+external/yang_mills/SwarmCollectiveCenterCutsCertificate.json contains
+one legal vector for EVERY one of the164 unique B-coupled edges.
+Every coordinate has denominator10000. The exact checker verifies
+
+ Q_e(y)<=-1/64,
+ sum_(all262 edges ij) w_ij(|y_i|+|y_j|)^4<=2,
+                              ||y||^2<=1/2,                  (7)
+
+and y=0 on the actual31 fixed vertices of its recorded block. Thus
+there is a strict legal separator whichever boundary edge is negative.
+
+For transparency, after multiplying by the corresponding powers of
+10000, the largest checked quadratic numerator is-1,753,702 (threshold
+-1,562,500); the largest quartic numerator is10,199,116,188,729,740
+(threshold20,000,000,000,000,000); and the largest norm numerator is
+45,227,138 (threshold50,000,000). These are INTEGER comparisons.
+
+The discovery used a Dirichlet Green vector for e_u+e_v, but no inverse
+is an assumption of the theorem or the verifier. The rational vectors
+themselves and the original edge sums prove(7). The verifier rebuilds
+all274 original spatial faces, the107-vertex graph, the176 boundary
+rows, and both legal fixed sets independently of the certificate.
+
+To turn(7) into a finite original action decrease, set xi=D_g y and
+change static vertex spins to g_v exp(i theta xi_v), in one fixed Lie
+axis. All outside-block free links remain exactly unchanged. The
+exact original action difference is
+
+ sum_(edges ij) w_ij g_i g_j[1-cos(theta(xi_i-xi_j))].         (8)
+
+Its quadratic coefficient is bounded by(6),(7); its absolute fourth-
+order remainder is bounded by the quartic sum in(7), because
+|xi_i-xi_j|<=|y_i|+|y_j|. With theta=1/4, the action drop is at least
+
+        theta^2/128-2theta^4/24=1/6144>2^-13.                 (9)
+
+This is a finite nonlinear move for EVERY static center field with
+boundary curvature and positive fully-free plaquettes. It does not
+assume that the actual field is close to a Gaussian minimum.
+
+4. Exact two- and three-time pulse extension by a boundary tree
+
+Put one spatial vertex-gradient pattern g on a consecutive run of r
+free times and the identity pattern elsewhere. A vertex variation
+constant within that run andI outside it has the EXACT action
+
+ S_r(g)=r sum_B[1-Re(g_u g_v^-1)]
+                       +2 sum_G[1-Re(g_u g_v^-1)].            (10)
+
+There are always TWO actual temporal interfaces, including when one
+or both coincide with the fixed walls. They account for the factor2;
+no temporal term or time-dependent normalization is dropped.
+
+For r=2,3 use weights w^(r)=r B+2G. The signed identity(5),(6) remains
+exact with these weights. A single-edge separator need not work for
+every boundary edge at r=2. Instead the certificate supplies one
+82-edge TREE spanning ALL83 boundary vertices for each of r=2 and3.
+Every tree edge is an actual B-coupled edge, with its full aggregated
+weight. If any boundary face is negative, g is not constant on these
+83 vertices. Therefore some tree edge must be negative. Equivalently,
+along the tree path between the endpoints of any negative B edge,
+the product of endpoint sign differences is negative.
+
+For each of the82 tree edges at each r the saved legal vector obeys
+
+ Q_e^(r)(y)<=-1/256,
+ sum_(all262 edges ij) w_ij^(r)(|y_i|+|y_j|)^4<=4,
+                              ||y||^2<=9/8.                  (11)
+
+Both trees and all inequalities are verified exactly. There are164
+static separators plus82+82 pulse separators,328 in total. For r=2
+the worst quadratic numerator is-649,084 (threshold-390,625), the
+worst quartic numerator is38,167,624,041,274,132 (threshold4*10^16),
+and the worst norm numerator is108,552,474 (threshold112,500,000).
+For r=3 the corresponding maxima are-5,942,998,
+18,131,856,890,380,596, and66,399,622. Connectivity of each83-vertex
+tree is checked against the independent original boundary inventory.
+
+Using theta=1/16 in the exact pulse action(10) gives a legal original
+action drop of at least
+
+       theta^2/512-4theta^4/24=1/196608>2^-18.                 (12)
+
+This argument is uniform over the sign pattern and the position of
+the consecutive run, with all fields outside it set toI. It does not
+apply to distinct patterns on successive slices or to disconnected
+runs merely by reusing the static coefficient.
+
+5. Classification of all static and all one-run center patterns
+
+Partition an arbitrary nonidentity spatial center pattern q into
+three cases; no vertex-gradient assumption is imposed initially.
+
+I. Some fully-free spatial plaquette is negative. The original
+negative-run/Bianchi theorem in SwarmCurvedCenterEscape supplies a
+legal finite action decrease>2^-16, for any run length or position.
+Its squared-chord tube eta<=2^-40 has true regret>=2^-17.
+
+II. All fully-free plaquettes are positive and some boundary face is
+negative. Then the free-graph representation(3) is exact. At r=4 use
+the164 separators and(9); at r=2,3 use the tree certificate and(12).
+At r=1, a negative boundary face has an odd number of negative free
+edges, hence at least one. That edge has two negative temporal faces
+because the adjacent slices or walls areI, and also the chosen
+negative spatial face. The preceding round's three-negative-incident-
+faces theorem therefore supplies a legal escape. This is an original
+incidence argument, not a Gaussian assertion.
+
+III. ALL touching spatial plaquettes are positive. By the exact83+24
+boundary decomposition, divide out the common boundary vertex sign
+and obtain a center gauge field supported on Q, with fixed boundaryI.
+This is exactly the full spatially-flat center family in section5 of
+SwarmGenuineFringeClosure. Its two legal gauge resets give G>=24 for
+every nonidentity history, and G>=23 on eta<=1/64 with the present
+identity walls. That theorem retains the same actual A/B blocks.
+
+These three cases exhaust every nonidentity static center field, and
+every nonidentity one-run center pulse. The identity field itself has
+zero regret and is correctly excluded.
+
+For the new static moves, the original link velocity repeats E xi
+four times. Since the maximum degree of G is6, ||E||^2<=12 and(7)
+gives ||v_links||^2<=4*12*(1/2)=24. The original action has global
+Riemannian Hessian norm at most20. For U=z exp(iX), shortest logarithms
+satisfy ||X||^2<=5eta. Apply the same legal trial V(U)=V exp(iX), where
+V is the center-to-noncentral trial in(9). Then
+
+ S(U)-S(V(U))>=2^-13-55sqrt(eta)-100eta.                       (13)
+
+Indeed20*(1/4)*sqrt24*sqrt5=5sqrt120<55. At eta<=2^-40 the right side
+exceeds2^-14. Combining with the weaker case-I bound proves the
+ALL-STATIC tube conclusion in(1).
+
+For r=2,3, (11) gives ||v_links||^2<=3*12*(9/8)=81/2. With theta=1/16,
+20theta sqrt(81/2)sqrt5<18, so
+
+ S(U)-S(V(U))>=2^-18-18sqrt(eta)-100eta.                       (14)
+
+At eta<=2^-48 this exceeds2^-19. The earlier cases have larger tube
+radii and stronger regret bounds, so(14) proves the full ONE-RUN tube
+conclusion in(2). These nearby fields U need not themselves be center
+valued, static, vertex gradients, or constant on their time run.
+
+6. True marginal normalization and what remains open
+
+For a region R of FULL configurations, define the restricted genuine
+fringe kernel by inserting its indicator into the actual overlap
+integral:
+
+ C_beta^R(x,z)=integral_O 1_R(x,u,z)exp[-beta S(x,u,z)]du
+                                  /sqrt[I_A(z) I_B(x)].        (15)
+
+I_A and I_B each integrate ALL576 updated links; O has432 links and
+each exclusive fringe144. At the actual conditional global minima,
+the original Hessian20 and product Haar caps imply
+
+ I_A>=K_beta^-1 exp(-beta min_A S),
+ I_B>=K_beta^-1 exp(-beta min_B S),
+                 K_beta=12^576 exp(5760) beta^864, beta>=1.
+
+A pointwise true regret lower bound G>=c on R therefore gives
+||C_beta^R||_HS<=K_beta exp(-beta c/2). All integration measures are
+probability Haar. Apply this to the unions in(1),(2), BEFORE integrating
+the overlap. Neither a center count nor an ordinary joint probability
+tail replaces either rare marginal normalizer.
+
+No nonidentity static center or single-run pulse is a common GLOBAL
+A/B conditional minimum. This closes those entire original-action
+classes, including fields that passed all earlier separate worldline
+and geometric necessary tests. The general time-varying center class
+is still open, as is the noncenter curved complement away from the
+certified tubes. The finite static Ising mincut is not equated with the
+full Wilson minimum, and the certificate does not depend on that
+equation being true.
+
+All constants refer to this fixed lattice buffer, with identity collars
+and walls and the convention exp(-beta S). No growing-buffer estimate,
+uniform physical-scale propagation, full centered fringe contraction,
+or continuum mass gap follows merely from these finite constants.
+
+7. Reproducible certificate and diagnostics
+
+Owned artifacts:
+ external/yang_mills/SwarmCollectiveCenterCutsCertificate.json
+ scripts/probe_yang_mills_collective_center_cuts.py
+ tmp/ym-collective-center-cuts-diagnostic.json
+
+The verifier contains NO floating matrix inverse. It reconstructs the
+original spatial words and both legal pin graphs, checks328 rational
+separators using Python integers, verifies both boundary spanning
+trees, and checks all quantitative Taylor/tube budgets with fractions.
+The certificate records the candidate discovery method separately.
+
+There are15 high-level diagnostic cases, with328 nested exact-vector
+checks. Seven cases evaluate the original SU2 pulse words directly,
+including both ends of the time interval and actual outside-link
+preservation. Three integer maximum-flow/minimum-cut primal-dual
+checks give static actions144->0 in A and288->112/144 in A/B for
+the earlier cube and cylinder. A final noncommuting perturbation tests
+the legal nearby trial. These floating quaternion checks supplement,
+rather than replace, the exact original-action proof and certificate.
+
+No previously finalized diagnostics are rewritten or rerun. No Lean
+formalization or continuum spectral computation is claimed.

@@ -1,0 +1,227 @@
+19 November 2026. Rare exterior records in the physical heat deficit
+
+For the original stationary reversible Wilson path on a finite spatial
+torus write M=exp(-aH) for the positive Perron transfer on L2(pi).
+Take n>=1 time ticks and any complex cut amplitude g. Write
+  d_n(g)=||g||^2-<g,M^n g>.
+
+Direct endpoint identity, including space-time marks. Let B be ANY
+event measurable in both the slab path and its retained record W.
+Write M_B for the n-tick kernel marked by 1_B, normalized by the
+same vacuum eigenvalue as M^n, and m_j=E[g(X_j)|W]. Then exactly
+
+  E[1_B (|m_0|²+|m_n|²+Var(g(X_0)|W)+Var(g(X_n)|W))]/2
+   = Re <g,M_B g> + E[1_B |g(X_0)-g(X_n)|²]/2
+   <= ||M_B|| ||g||² + d_n(g).                                   (*)
+
+The first equality is conditional total second moment and the
+polarization identity, and the inequality uses the unmarked
+endpoint squared difference. In particular the right side bounds
+|E[1_B conjugate(m_0)m_n]|, including when the source is complex
+and the record is not reflection symmetric. There is no loss of
+a square root, number of candidate bad times or inverse heat norm.
+The physical defect has coefficient one. The estimate is meaningful
+even for arbitrarily late, normalized preparations.
+
+For a union of hitting events with a known heat norm at each
+location, the marked FULL slab kernel is pointwise bounded by the
+sum of the marked kernels for separate locations. Test on endpoint
+moduli to bound its operator norm. Surround interior marks with
+unmarked contractions. For a single spatial-slice A priced by
+epsilon=||M 1_A M||, its full-slab cost is <=epsilon if at least
+one tick remains on either side; at an endpoint it is <=sqrt(epsilon)
+since ||1_A M||²=epsilon. A mark spanning multiple time slices
+can instead use its directly estimated operator norm. Thus (*)
+applies immediately to an adaptively selected occurrence whenever
+its event is contained in such a union and is W-measurable.
+
+One consequence is especially useful for a proof by contradiction:
+if ||M_B||=o(an) and the proposed soft state has
+d_n(g)=o(an ||g||²), its exceptional conditional-mean covariance
+is o(an ||g||²) as well. More quantitatively, suppose the full
+heat correlation after subtracting that exceptional mean term
+is <=(1-m an)||g||² on every centered g. Then (*) implies
+  d_n(g) >= (m an-||M_B||) ||g||²/2 .
+If one has a good-event heat LOSS at least m an times the endpoint
+second moment there, both bad and good true losses are nonnegative;
+(*) gives the sharper coefficient
+  d_n(g) >= [m an/(1+m an)](1-||M_B||) ||g||² .
+Neither premise on the good-event dynamics is established here.
+
+The following maximal argument keeps the unrooted sum of individual
+cut costs even for marks at the slab endpoints. It also controls
+an adaptively timed state inside the slab on a physical energy band.
+At each t=0,...,n let A_t be a gauge-invariant measurable set of
+spatial cut configurations. The sets can include many spatial translates.
+Suppose the genuine marked two-tick norms obey
+            ||M 1_(A_t) M|| <= epsilon_t,     Eps=sum_t epsilon_t.
+Here 1_(A_t) acts by multiplication. These hypotheses are stronger
+than small unweighted equilibrium probabilities. Put B_hit={X_t in
+A_t for at least one t}. No independence of the marks is assumed.
+
+For either endpoint j=0,n, with D=1-exp(-1),
+
+  ||1_(B_hit) g(X_j)||_2
+        <= e^(1/n) sqrt(Eps) ||g|| + 6 sqrt(d_n(g)/D).            (1)
+
+The heat deficit is for exactly the full n-tick slab. It is paid
+once, even if the number of potential hitting times diverges. This
+uses neither a physical energy cutoff on g nor a pre-existing gap.
+
+1. A maximal estimate along the actual reversible path
+
+For u in L2(pi) set v=(I+M)^(-1)u. This is well-defined since M>=0.
+The forward increments v(X_k)-Mv(X_(k-1)) are martingale differences,
+and the backward increments v(X_(k-1))-Mv(X_k) are martingale
+differences for the reversed filtration. Their difference is
+u(X_k)-u(X_(k-1)). Each increment has second moment
+  <v,(I-M^2)v> = <u,(I-M)(I+M)^(-1)u> =: e(u).
+Orthogonality and the L2 maximal martingale inequality give at most
+2 sqrt(n e(u)) for the L2 norm of the largest forward partial sum.
+A partial sum of backward increments from 1 to k is their total
+backward sum minus a reverse-filtration partial sum; the corresponding
+maximal norm is <=3 sqrt(n e(u)). Therefore
+
+   ||max_(0<=k<=n) |u(X_k)-u(X_0)| ||_2 <= 5 sqrt(n e(u)).       (2)
+
+The positive transfer and the use of (I+M)^(-1) remove any extra
+endpoint remainder in this identity. Doob's maximal inequality is
+applied to the modulus of each complex martingale.
+
+2. Pay high energies only at the endpoint where the source is evaluated
+
+Let u=1_[exp(-1/n),1](M)g and v=g-u. Then ||v||^2<=d_n(g)/D.
+For exp(-1/n)<=x<=1 write x=exp(-z/n), 0<=z<=1. One has
+n(1-x)/(1+x)<=z<=(1-exp(-z))/D. Consequently n e(u)<=d_n(g)/D.
+Also u=M w with ||w||<=exp(1/n)||g||. At time t, stationarity and
+the marked norm imply E[1_(A_t)(X_t)|u(X_t)|^2]<=epsilon_t ||w||^2.
+On B_hit choose the first hitting time tau. The sum over all marks
+bounds E[1_(B_hit)|u(X_tau)|^2] by exp(2/n) Eps ||g||^2. Transport
+u back to X_0 via (2), and bound v(X_0) on B_hit by its full L2 norm.
+This gives (1). Time reversal proves the other endpoint. One could
+equally select any hitting time; the selection need not pay a separate
+maximal estimate for each tested tick.
+
+3. The actual covariance of the conditional means
+
+Let W be any retained record in the same path and B a W-measurable
+event contained in B_hit. With m_j as above, Jensen, followed
+by (1), gives
+
+  |E[1_B conjugate(m_0) m_n]| <= 2 e^(2/n) Eps ||g||^2
+                                      + (72/D) d_n(g).            (3)
+
+The same upper bound applies to E[1_B |m_j|^2] and to
+E[1_B Var(g(X_j)|W)]. For two different endpoint sources apply the
+product of their respective right sides in (1). In particular if a
+candidate soft sequence has d_n(g)/||g||^2=o(a n) and Eps=o(a n),
+the exceptional records contribute o(a n)||g||^2 to the surviving
+covariance. This remains true for cutoff-dependent or late prepared
+sources. Testing just the vacuum probability of B would not establish
+this statement.
+
+There is also a version that does not pass to contradiction. Suppose
+there were, for all centered test states, a lower loss h m, h=a n,
+for the UNMARKED part of the actual heat correlation after discarding
+the indicated bad contribution, for instance
+
+ Re <g,M^n g> - Re E[1_B conjugate(m_0)m_n]
+                              <= (1-h m)||g||^2 .
+
+Then (3) gives d_n(g)>=[h m-2 e^(2/n) Eps]||g||^2/(1+72/D).
+Any separately bounded conditional-covariance error is added to
+the numerator's deduction. Thus the loss proportional to d_n in
+(3) is absorbable. This calculation does not prove the displayed
+contraction on the complementary histories.
+
+4. Apply to the two-layer example of the actual Wilson action
+
+Use the spatial 1-by-3 rectangular perimeter, with the two fixed y
+rails and end mu-links described in
+AntipodalWilsonStripMismatchBetweenPhysicalSources.txt. A perimeter
+angle >=theta0 for any fixed 0<theta0<pi forces total plaquette price
+>=3[1-cos(theta0/3)]>0, independent of every hidden link. At each
+time slice test a positive fraction of the 2P-2 interior x columns
+of the strip in TwistedTwoLayerWilsonStripAndConditionalTunneling.txt.
+Their vertical faces are distinct. The original aligned-volume
+marked heat estimate in the mismatch note then gives
+
+    ||M 1_(A_t) M|| <= Q exp(-c_theta b P)
+
+for large b, including the union over Q placements and the choice
+of a fixed positive fraction of mismatching columns. It uses the
+original Wilson transfer with the plaquette-price mark on its
+middle slice, so its Perron representation is precisely M 1_A M.
+The inequality is for signed and complex state amplitudes. It applies
+also when only the gauge-invariant mismatch, and none of the specially
+chosen transverse twists, is required.
+
+For P tending to infinity, b comparable to log(1/a) and Q(n+1)
+polynomial in 1/a in a fixed physical volume, Eps is smaller than
+every power of a. Equations (1)-(3) therefore control all records
+which exhibit this strip mismatch at any tick of the measured slab.
+They include the exteriors producing the long conditional plateau.
+The remaining task is a physical decay estimate on the retained
+conditional means outside these priced events; the marked estimate
+does not bound fluctuations common to typical exteriors.
+
+For a source u in the lower band of part 2, an additional bound
+controls its value at ANY (even anticipatory) choice of time within
+the slab. On B_hit the maximum |u(X_k)| is at most |u(X_tau)| plus
+twice the maximum |u(X_k)-u(X_0)|. Therefore
+  ||1_(B_hit) max_k |u(X_k)| ||_2
+     <= e^(1/n) sqrt(Eps) ||u|| + 10 sqrt(d_n(u)/D).
+This is a pathwise-source estimate in addition to the endpoint
+polarization formula (*).
+
+5. Permanently forbidding the strip at every tick preserves the
+   physical spectral gap to o(1)
+
+Take the union A of the specified strip mismatches over all chosen
+spatial placements on ONE cut. This is gauge invariant and invariant
+under global electric center transformations, since the perimeter is
+contractible. Let Q=1-1_A, and epsilon=||M 1_A M||. The genuine
+transfer for the action that forbids these configurations at every
+time is Q M Q on Q L2(pi), divided by its new Perron value. Indeed
+each intermediate factor is Q^2=Q. The use of the original pi
+is a unitary representation of the unnormalized Wilson transfer;
+the new stationary cut law incorporates its new Perron function.
+Strict positivity of the unmodified compact kernel on the allowed
+pairs gives a simple positive top eigenvalue for each regulator.
+
+Let 1=r_0>=r_1>=... be the eigenvalues of the original transfer
+and tilde_r_j the unnormalized compressed ones, within the full
+gauge-invariant electric-neutral sector including the vacuum.
+For every r_j>0 with epsilon<r_j^2/2,
+
+                 r_j-2 epsilon/r_j <= tilde_r_j <= r_j.           (4)
+
+The upper bound is the min-max principle for compression. For
+the lower bound take any f in the first j+1 dimensional spectral
+subspace. Write f=Mv in that subspace, ||v||<=||f||/r_j. Since
+||1_A M||^2=epsilon, one has ||1_A f||<=sqrt(epsilon)||f||/r_j
+and ||1_A M f||<=sqrt(epsilon)||f||. The map f->Qf is injective
+there. Expand its energy:
+  <Qf,M Qf> >= <f,M f>-2 |<1_A f,1_A M f>|
+             >= (r_j-2epsilon/r_j)||f||^2 .
+The omitted last term is nonnegative. Using ||Qf||<=||f||
+and min-max proves (4). Other symmetry sectors preserved by Q
+obey the corresponding unnormalized bounds.
+
+In particular tilde_r_0>=1-2epsilon. For r_j>=1/2 the physical
+energies -a^(-1) log r_j and -a^(-1) log(tilde_r_j/tilde_r_0)
+differ by at most C epsilon/a for small epsilon. Values r_j<1/2
+are also bounded away from the normalized top after compression.
+For the strip union above, epsilon is smaller than every power
+of a, so a cutoff-uniform positive first excitation threshold
+is equivalent for the original transfer and this hard constraint.
+There is no union bound over infinite time and no prior estimate
+on the gap between the first two eigenvalues. In particular one
+may excise this measured class of slow exteriors at every tick
+before seeking the remaining dynamical estimate.
+
+This is a spectral statement at finite regulator and along the
+specified sequence of spatial volumes. It does not establish a
+gap for either operator. It removes the measured mismatch pattern,
+not all geometries capable of carrying a slow state; it also does
+not construct the nontrivial continuum field theory.

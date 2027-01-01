@@ -1,0 +1,292 @@
+Radial momentum at diffusive separation for the compact Wilson shear
+20 November 2026
+
+Take the continuum compact shear and its nonzero timelike spin-two
+measure beta(dM^2) as in CompactDiagonalStressTestForTheWilsonGap.txt.
+At physical time t>0 write P_t for its normalized positive joint
+energy-mass law. At each M>0 its unnormalized density in E>M is
+
+  e^(-tE) g(r) [(4/5) r^5+(8/35) r^7/M^2] dE,     r=sqrt(E^2-M^2),
+
+where g=|hat phi|^2 for a fixed real radial compact smooth spatial
+bump, g(0)>0. Let m2 be the mass edge, K the connected heat, and
+h(t)=-K'(t)/K(t)=E_t[E]. Then h(t) decreases to m2 by exponential
+tilting. Each interval above m2 has positive energy weight at its
+lower end because g is positive near zero. The earlier note
+ParabolicZeroOfTheCompactWilsonShear.txt gives the full vector
+characteristic-function limit. Below are finite radial bounds which
+do not assume a density or a lower power law for beta at its edge.
+
+1. A sharp gamma comparison on every point shell
+
+First omit g. Set v=tM, x=t(E-M) and Y=sqrt(t) r, so that
+Y^2=2M x+x^2/t. Up to positive shell-dependent factors, the
+conditional x-density is a positive sum of
+
+                e^(-x) x^a(x+2v)^a,       a=5/2, 7/2.
+
+For each of these terms its likelihood ratio to Gamma(a+1,1) is
+increasing, and its likelihood ratio to Gamma(2a+1,1) is decreasing.
+The resulting stochastic orders survive mixing: every conditional x
+lies between Gamma(7/2,1) and Gamma(8,1). The first order means that
+the gamma variable is stochastically smaller than x. For the upper
+order the gamma tail is explicitly
+
+                   Q8(l)=exp(-l) sum_(j=0)^7 l^j/j!.
+
+The shape endpoints occur as v tends to infinity and zero, respectively,
+after including the relative coefficients in the two shell terms.
+In particular the upper estimate remains uniform when M is so small
+that the 1/M^2 term dominates.
+
+2. A finite physical-clock bound in the full compact-source mixture
+
+Choose delta,g*>0 with g(r)>=g* for 0<=r<=delta, and set
+Cg=2 sup(g)/g*. If eta,t>0 satisfy
+
+                Q8(t[sqrt(eta^2+delta^2)-eta]) <= 1/2,
+
+then every shell M<=eta has point-shell probability at least 1/2
+of r<=delta. Its g-weighted normalization is at least g*/2. Thus,
+for every y>0,
+
+   P_t(Y>y) <= h(t)/eta
+             + Cg Q8( y^2/[sqrt(eta^2+y^2/t)+eta] ).                (1)
+
+Indeed on M<=eta use the point-shell gamma tail and
+x=t[sqrt(M^2+y^2/t)-M] at the event boundary. On the rest use M<=E
+and Markov's inequality in the actual g-weighted joint law. For
+0<tau<t the h(t) in (1) can be replaced by the measured earlier-clock
+secant log[K(t-tau)/K(t)]/tau, by Laplace log convexity.
+
+If m2=0 select eta=sqrt(E_ref h(t)) for any fixed positive reference
+energy. Then h/eta->0 and, for every fixed y>0, the argument of Q8
+in (1) tends to infinity. Consequently sqrt(t)|p| tends to zero in
+probability. This includes measures with e^(-1/M) or arbitrarily
+faster suppression near zero: there is no estimate on how quickly
+h approaches its limit in this deduction.
+
+For a lower-observation version, suppose P_t(Y>y)>=p>0. Choose l>0
+with Cg Q8(l)<=p/2. Whenever
+
+    eta=y^2/(2l)-l/(2t)>0
+
+satisfies the preceding normalization condition, (1) gives
+h(t)>=p eta/2. A single physical spatial translation also suffices.
+If the normalized real connected heat at displacement L sqrt(t) n,
+|n|=1, is at most 1-d, then P_t(Y>sqrt(d)/L)>=d/4 for d>0. This
+follows from 1-cos(z)<=min(z^2/2,2). The same lower bound on h then
+bounds the measured earlier-clock saving from below by
+1-K(t)/K(t-tau)>=1-exp[-tau p eta/2]. These are finite estimates
+conditional on that actual Wilson translation or tail observation;
+no positive separated-time deficit at arbitrarily late t is assumed.
+
+3. Massive shells and a finite error after mixing
+
+For M>0 compare the full g-weighted x density with Gamma(7/2,1).
+Relative to that gamma probability, before renormalization the factor
+with its constant value at x=0 divided out is
+
+   [g(r)/g(0)] (1+x/(2v))^(5/2)
+                   [1+(2/7)(2x/v+x^2/v^2)].                         (2)
+
+For v>=1 the difference of the two polynomial-power factors from
+1 has gamma L^1 norm <=C/v. This follows by the mean value theorem
+and bounding powers of 1+x by fixed gamma-integrable polynomials.
+Radial smoothness and boundedness give |g(r)-g(0)|<=C_g r^2 for
+all r. Since r^2=2M x/t+x^2/t^2, this factor changes the gamma L^1
+bound by <=C_g(M/t+t^(-2)), including the polynomial products.
+Renormalizing gives the same bound up to an absolute factor when
+the error is small; otherwise the bound follows by enlarging C_g.
+For v<1 the term 1/v already dominates any probability difference.
+
+Under the gamma variable X0, sqrt(2M X0) has law sqrt(M) chi_7.
+Replacing 2M X0 by 2M X0+X0^2/t in its square changes its CDF by
+at most C/v: a gamma CDF interval in this comparison is
+[x,x+x^2/(2v)], and sup_x x^2 sup_(w>=x) f_Gamma(w) is finite.
+Thus for every shell the Kolmogorov distance between the conditional
+law of Y and sqrt(M) chi_7 is at most
+
+                     C_g [1/(Mt)+M/t+1/t^2].                       (3)
+
+For m2>0 average (3) over the actual tilted shell distribution. Since
+M>=m2 and E_t[M]<=h(t), the distance between the full law of Y and
+sqrt(m2) chi_7 is at most
+
+    C_g [1/(m2 t)+h(t)/t+1/t^2] + C_chi [h(t)-m2]/m2.              (4)
+
+For the second term use the mean value theorem in log M for the
+scaled chi CDF: its derivative is bounded by sup_z z f_chi(z)/2.
+Then log(M/m2)<=(M-m2)/m2. The constants in the g estimates are
+in fixed physical units set by the chosen spatial source; (4) makes
+no rate assumption on the convergence of the mass distribution to
+its edge. It proves the asserted massive chi limit for an atom,
+a continuous threshold, or a singular spectral law.
+
+These continuum deductions require the calibrated compact stress
+and its shell representation. The positive-mass implication for the
+whole theory additionally uses the translation Ward comparison
+m2/3500<=m<=m2. Neither (1) nor (4) supplies the missing strictly
+positive late Wilson observation.
+
+4. A single fixed spatial translation and a finite time calibration
+
+All fixed even moments of Y converge to those of sqrt(m2) chi_7,
+with zero moments interpreted at m2=0. Here are explicit tail
+controls to justify using unbounded functions in the weak limit.
+Choose a positive calibration clock t0 and a finite a>=h(t0); the
+earlier-clock secant in section 2 gives one such a directly from two
+heat measurements. Choose eta>a. When the normalization condition in
+section 2 holds, the conditional moments on M<=eta are bounded, for
+each fixed integer k>=1, by
+
+  E_t[Y^(2k) | M] <= Cg E[(2M Z + Z^2/t)^k],   Z~Gamma(8,1).
+
+This follows by bounding the smeared density above by Cg times
+the point density and using stochastic order on increasing functions.
+For (t-t0)eta>=2k the remaining shell contribution is at most
+
+   E_t[Y^(2k) 1_(M>eta)]
+       <= t^k eta^(2k) exp[-(t-t0)(eta-a)].
+
+Indeed r<=E, and E^(2k) exp(-(t-t0)E) decreases beyond eta. Use
+the finite heat at t0 and Jensen's lower bound
+K(t)/K(t0)>=exp[-(t-t0)h(t0)]. Thus higher even moments are uniformly
+bounded at late t. Uniform integrability and sections 2--3 prove the
+moment assertion. In particular t E_t[r^2]->7m2 and
+t^2 E_t[r^4]->63 m2^2.
+
+For the compact diagonal shear the spectral density is invariant under
+signed spatial coordinate permutations after taking its squared
+matrix element with the radial smear. Thus E_t[p_1^2]=E_t[r^2]/3.
+Take any fixed physical displacement ell>0, set
+
+             D(t)=1-Re C(t,ell e_1)/K(t).
+
+The elementary bound 0<=z^2/2-(1-cos z)<=z^4/24 and the preceding
+moment control give a formula requiring no moving spatial insertion:
+
+                    m2 = [6/(7 ell^2)] lim_(t->infty) t D(t).      (5)
+
+The fourth moment controls the error of the quadratic translation
+approximation by ell^4 t E_t[r^4]/24, which tends to zero.
+The analogous fixed-translation calculation for the scalar trace and
+energy density has different angular weights; see
+FixedSpatialTranslationsMeasureTheLateWilsonHeatLoss.txt.
+
+There is also an explicit finite lower bound on the logarithmic heat
+loss whenever this fixed displacement is measured. With the above
+eta,t0,a, (t-t0)eta>=2 and the normalization condition, use
+E Z=8, E Z^2=72 in the k=1 upper bound and E_t[M]<=h(t). Then
+
+   t E_t[r^2] <= Cg [16h(t)+72/t]
+                    + t eta^2 exp[-(t-t0)(eta-a)].
+
+Cubic symmetry and 1-cos(z)<=z^2/2 give 6 t D(t)/ell^2
+<= t E_t[r^2]. Consequently
+
+  h(t)>=3 t D(t)/(8 Cg ell^2) - 9/(2t)
+                  - t eta^2 exp[-(t-t0)(eta-a)]/(16 Cg).            (6)
+
+All calibration quantities in (6) can be chosen from the known
+spatial bump and two fixed physical heat measurements. A positive
+limsup of t D(t) along the actual Wilson continuum would suffice for
+a full gap under the earlier Ward comparison. The fixed-translation
+estimate retains that dynamical requirement.
+
+5. A smooth compact source with a constant-free bound at every clock
+
+The spatial test can be chosen within the original compact shear
+class to give a simpler bound for ALL physical t>0:
+
+       -K'(t)/K(t) >= [2t/(3 ell^2)] D(t),       ell>0.               (7)
+
+Here is an explicit admissible choice. Start with a nonzero,
+nonnegative real radial smooth compact bump k on ordinary Euclidean
+R^5. Let f=k*k_tilde, k_tilde(x)=k(-x), and on R^3 take
+phi(x)=f(x,0,0). This is a smooth compact radial spatial smear of
+positive integral. Let F_5 be the Fourier transform of f with kernel
+exp(-ip.x), so F_5=|hat k|^2>=0. Fourier inversion in the last two
+coordinates gives, in radial coordinates,
+
+      hat phi(r) = (1/(2pi)) int_r^infty s F_5(s) ds .
+
+In particular g=|hat phi|^2 is nonnegative and nonincreasing, with
+r g'(r)<=0 on the entire ray. The five-dimensional auxiliary integral
+is just a way to choose a three-dimensional test; the Wilson theory
+and its action are unmodified.
+
+In the r-coordinate each of the two positive compact shear terms has
+the form g(r) exp(-tE) r^(d-1) dr/E, for d=7 and d=9 (the latter also
+has a mass-dependent prefactor). Integrating the derivative of
+r^d g(r) exp(-tE) gives
+
+ t int r^2 g(r) exp(-tE) r^(d-1) dr/E
+       = int [d g(r)+r g'(r)] exp(-tE) r^(d-1) dr
+       <= d int E g(r) exp(-tE) r^(d-1) dr/E .
+
+Both end terms vanish at positive t; temperateness and the stated
+inverse mass bound justify integration over beta. Summing the two
+d values yields t E_t[r^2]<=9 h(t). Combining this with cubic symmetry
+and the cosine bound proves (7). For any 0<tau<t, log convexity gives
+the directly testable separated-clock consequence
+
+       K(t)/K(t-tau) <= exp[-2 tau t D(t)/(3 ell^2)].               (8)
+
+The deficit D(t) is strictly positive at each finite t for the nonzero
+spin-two measure: near r=0 the radial Fourier weight is positive and
+the angular polarization is nonzero on open sets with cos(ell p_1)<1.
+Its rate as t increases remains the decisive question for the gap.
+
+6. A two-sided comparison with a compact smear and fixed calibration
+
+A compact source can in addition be chosen with a global logarithmic
+derivative bound
+
+                     -A r^2 g(r) <= r g'(r) <= 0.                    (9)
+
+For an explicit construction repeat section 5 first with k the
+indicator of the five-dimensional unit ball. Write h0(r) for the
+resulting three-dimensional Fourier profile normalized to h0(0)=1.
+It is positive and nonincreasing. The five-dimensional ball Fourier
+transform equals a nonzero constant times
+(3/s^5-1/s^3)sin(s)-3 cos(s)/s^4, with the removable value at zero.
+Consequently its squared modulus is O((1+s)^(-6)), and its integral
+against s ds from r to infinity is asymptotic to a positive constant
+times r^(-4). For the latter replace sin^2(s) by (1-cos(2s))/2 and
+integrate the oscillatory tail by parts. The slice identity in section
+5 now gives 0<=-h0'(r)/(r h0(r))<=B uniformly for some finite B,
+and h0(r)<=C(1+r)^(-4).
+
+Convolve infinitely many copies of the normalized three-dimensional
+base density at scales a_j=2^(-j), j>=1. The random sum converges
+absolutely with compact support since each summand has bounded length
+and sum a_j<infinity. Its radial characteristic function is the positive
+product H(r)=prod_j h0(a_j r). It is strictly positive at fixed r
+since 1-h0(a_j r)=O(a_j^2 r^2) in the tail. Each arbitrarily long
+finite prefix gives an arbitrarily large inverse power bound at
+infinity; the remaining factors are <=1. Fourier inversion thus gives
+a real nonnegative smooth compactly supported density phi. With
+g=H^2, logarithmic differentiation yields (9) with
+A=2B sum a_j^2. Overall spatial dilations give the corresponding
+rescaled compact test and constant.
+
+Now repeat the integration by parts with r^d E g exp(-tE) and with
+r^(d+2) g exp(-tE). Using r g'<=0 and r^2<=E^2 gives
+
+    t E_t[E r^2] <= 10 E_t[E^2],
+    t E_t[r^4]   <= 11 E_t[E r^2] <= (110/t) E_t[E^2].
+
+The lower side of (9) in the original identity also gives
+t E_t[r^2]>=7h(t)-A E_t[E r^2]. By cubic symmetry,
+E_t[p_1^4]<=E_t[r^4]/3. Thus for every physical t,ell>0 one has
+
+    7 h(t) - (10/t)(A+11 ell^2/12) K''(t)/K(t)
+             <= (6t/ell^2) D(t) <= 9 h(t).                         (10)
+
+For t>=t0>0, K''(t)/[-K'(t)] is nonincreasing, as the mean energy
+in the positive E-weighted heat measure. Its t0 value is bounded by
+16 K(t0/2)/[e^2 t0 (K(t0)-K(2t0))], using
+E^2 exp(-t0 E/2)<=16/(e^2 t0^2) and 1-exp(-t0 E)<=t0 E.
+This gives a finite three-clock calibration for the relative error
+in the lower side of (10). It applies even if h(t) tends to zero.

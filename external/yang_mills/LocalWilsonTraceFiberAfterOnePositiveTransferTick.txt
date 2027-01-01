@@ -1,0 +1,262 @@
+A local neutral Wilson source outside the one-tick spatial trace span
+
+Consider the homogeneous finite spatial SU(2) Wilson torus, with enough
+room for the fixed box below, bare coupling b≥1 and stationary transfer.
+Let h>0 be the Perron vector normalized in product-Haar L². Cut-law
+observables f embed isometrically as hf. Write M for the physical
+transfer divided by its Perron eigenvalue. There exists a fixed real
+bounded local gauge-invariant polynomial W, built entirely from
+contractible loops, with the following property. Leave nine parallel
+spatial links unobserved, reveal ALL other spatial links, and also
+reveal the fundamental real trace of EVERY elementary spatial plaquette.
+Call the resulting sigma-field R. There are constants c,C>0 depending
+only on the finite stencil such that
+
+   inf_(φ∈L²(R,h²dU)) ||M[hW]−M[hφ]||_Haar ≥ c exp(−Cb).           (1)
+
+One may restrict φ to physical observables. If gauge-dependent
+functions of the known links are allowed, use the gauge-projected
+one-tick transfer on hφ. The proof works for this larger class. One
+may center W and φ, since constants belong to R. This is a statement
+at one genuine positive fine time. Its lower bound vanishes toward
+the continuum and asserts no obstruction to recovering W by using
+observations on several different time slices.
+
+1. A strictly contractible spatial fiber
+
+Take the nine 1-directed links from (0,y,z) to (1,y,z) for
+1≤y,z≤3 in a local Cartesian chart. Their variables have 27 real
+dimensions. On changing them, the only nonconstant elementary traces
+come from the 12- and 13-faces that touch the patch. Each orientation
+contributes 3·4=12 possible faces, including the boundary. Let
+F=(F_1,...,F_24) collect these normalized real traces. Its components
+are real polynomials on the ambient product of quaternion spheres.
+Write J=dF restricted to the 27 left-invariant coordinate tangents.
+
+The exterior links in a slightly enlarged fixed box connect all the
+endpoints: one may pass between the two planes via an unmarked
+parallel edge one site outside the 3×3 patch. For each unobserved
+edge choose a closed walk L_e from a common exterior root traversing
+that edge once and otherwise using only those exterior paths. Each
+walk is contractible in the ambient lattice box. Choose at the same
+root two exterior plaquette holonomies, parallel transported by
+exterior paths, whose two private edges can be independently varied.
+Let a,b' be their imaginary parts and take v_1=a, v_2=b',
+v_3=a×b'. The three form a basis on an open dense set. The polynomials
+
+              W_(e,i,j)=v_i · Ad(L_e)v_j
+
+are bounded local gauge invariants and invariant under electric-center
+twists in all spatial directions. At fixed exterior with noncollinear
+frame, observing all of these matrices is an immersion on the 27
+free tangents. The adjoint map is a local isomorphism; all exterior
+transports and the frame are fixed. Consequently at any maximal-rank
+point of J with such a frame, at least one polynomial W in this fixed
+finite list changes along ker J, whose dimension is at least three.
+Fix one such W, the local configuration, and an independent selection
+I of r=max rank J rows there. These choices can be made independently
+of b and of the ambient volume. Maximal rank and noncollinearity
+hold together by real analyticity on the connected local product.
+
+Put B=J_I J_Iᵀ and
+
+           P=det(B)·Id−J_Iᵀ adj(B) J_I,       V=P∇_patch W.
+
+On the open dense set where det(B)>0, P is det(B) times the
+orthogonal projector onto ker J. Elsewhere it continues polynomially.
+Thus P≥0, JV=0 everywhere. The scalar
+Γ=⟨∇_patch W,P∇_patch W⟩ is strictly positive on a fixed product
+neighborhood of positive Haar measure. Only the nine unspecified links
+carry components of V. This is an equivariant smooth tangent vector
+field: the left-coordinate frames transform by orthogonal adjoints
+under a vertex gauge change, and J_I and ∇W transform accordingly.
+Its coefficients and its Haar divergence are finite-stencil
+polynomials. The entire construction is center equivariant.
+
+2. The orthogonal witness belongs to the range of physical heat
+
+In product-Haar coordinates let
+
+       χ=h^−1 div(h² V)=2Vh+h div V.
+
+For any smooth function of F and the exterior, integration by parts
+shows ⟨χ,hφ⟩=0. Equivalently the smooth flow of V fixes all those
+readings. Smooth functions of their finite Euclidean coordinates are
+dense in the corresponding L² pushforward by compactness, so this
+orthogonality covers every square-integrable measurable φ in (1).
+In contrast,
+
+                 ⟨χ,hW⟩=−∫h² Γ dU<0.                                (2)
+
+The raw physical transfer is K=w C w on gauge invariants, up to a
+harmless scalar, w=exp(−b S_sp/2). C is the product of the normalized
+central temporal Wilson convolutions on spatial links. Take precisely
+this normalization and write Kh=λ h, M=K/λ. Since V annihilates all
+spatial plaquette traces it annihilates w. Put L=2V+div V acting on
+functions. Then the candidate raw vector
+
+                 ψ=w^−1 (C^−1 L C)(wh)
+
+is gauge invariant and satisfies Mψ=χ. The apparent inverse convolution
+here is well defined. In each of the finitely many stencil edges let
+l=0,1,... denote twice the representation spin. C has positive
+eigenvalue c_l=I_(l+1)(b)/I_1(b). Each polynomial coefficient of L
+mixes only a fixed finite set |l'−l|≤d, and each invariant derivative
+preserves l, with operator norm ≤C(1+l). For a bounded spin shift
+both ratios c_l/c_l' are bounded by C_d(1+l)^d for b≥1. Indeed
+I_ν/I_(ν+1)=2(ν+1)/b+I_(ν+2)/I_(ν+1) and the second ratio is ≤1.
+Tensoring over the stencil and summing its finitely many shifts
+therefore gives
+
+    ||C^−1 L C f||₂ ≤ C ||f||_(local Sobolev order D)
+
+for a fixed integer D. This estimate follows by first truncating the
+spin labels and summing the squared orthogonal components. It extends
+by local Sobolev approximation. All spectral factors from links off
+the fixed stencil cancel exactly. This constructs an actual L²
+preimage, beyond the spatial fiber argument without heat.
+
+For volume uniformity write w=w_far w_loc, with w_far containing only
+plaquettes disjoint from the complete coefficient and derivative
+stencil. The operator C^−1LC acts on that stencil only and commutes
+with w_far; hence ψ=w_loc^−1 (C^−1LC)(w_loc h). The multiplier
+w_loc^−1≤exp(C b). For each fixed local derivative word of order j,
+|∂^j h|≤C_j(1+b)^j h, uniformly in ambient volume. To see this,
+differentiate the positive Wilson integral formula Kh=λh at the
+first endpoint. At any specified endpoint edge only its magnetic
+star and one temporal score depend on that variable. Their fixed
+order derivatives are bounded on SU(2), so chain and product rules
+bound the absolute integrand by C_j(1+b)^j times the unaltered
+positive integrand. This works before any temporal gauge average.
+The same derivative bounds apply to w_loc. Since ||h||₂=1, we get
+
+                       ||ψ||₂ ≤ exp(C b).                             (3)
+
+To lower-bound the right hand side of (2), changing any or all links
+of the fixed stencil changes the positive one-tick kernel at a fixed
+second endpoint by a ratio between exp(−C b) and exp(C b). The
+same holds after integrating against h. Hence the cut's conditional
+Haar density h² for this fixed stencil, given its entire complement,
+is bounded below by exp(−C' b) after normalization. On the fixed
+neighborhood of §1 we have Γ≥c_0. Its Haar volume is fixed positive,
+so |⟨χ,hW⟩|≥c exp(−C b). Finally
+
+   |⟨ψ,M[h(W−φ)]⟩|=|⟨χ,hW⟩|
+
+by self-adjointness and the orthogonality above. Equations (2),(3)
+prove (1).
+
+3. Interpretation for source-pressure approaches to a gap
+
+All equal-time derivatives or bounded biases involving only the
+elementary scalar spatial plaquette traces generate functions in R,
+even if the full exterior is supplied. At any fixed regulator their
+one-tick prepared linear span misses the specific local contractible
+observable above, in the true Wilson Hilbert norm. Thus completeness
+of those particular pressure readings cannot follow from positivity
+or heat smoothing over one tick. Since the positive transfer is a
+contraction, (1) holds unchanged at every fractional 0≤t≤1 fine
+ticks as well. Adding temporal plaquette data or using the full
+calibrated field family changes the issue.
+
+4. Every fixed clock with positive or cost-controlled preparations
+
+Shift W by a sufficiently large constant so it is strictly positive.
+The witness in (2) is unaffected. At any finite regulator and EVERY
+integer p≥1, including p=ceil(t_phys/a) at that regulator,
+
+   dist(M^p[hW], {M^p[hφ] : φ∈L²(R,π), φ≥0}) > 0,                  (4)
+
+where π=h²dU. The same strict statement holds if the set ranges over
+signed φ with ∫|φ|dπ≤B for any fixed finite B. In particular, if
+unrestricted signed approximants approach this source after p ticks,
+their preparation total variations must tend to infinity. No
+volume- or cutoff-uniform size of (4) is asserted.
+
+Here are the compactness and injectivity details. Write T for M in
+the stationary cut representation, with T1=1. If T^p φ_n approaches
+T^p W in L²(π) with φ_n≥0, the positive measure masses are bounded
+because ∫φ_n dπ=∫T^p φ_n dπ. In the signed budget case bounded total
+variation is already given. On the compact configuration space take
+a weak-* subsequential limit μ of φ_nπ. Gauge-average these measures
+before taking the limit when unphysical approximants are allowed.
+The continuous invariant function X=χ/h has integral zero against
+every measure in the sequence by §2, hence also against μ.
+
+For any continuous physical f, T^p f is continuous. Self-adjointness
+and the assumed L² convergence show
+
+               (T^*)^p μ=(T^*)^p(Wπ)
+
+in the continuous-test dual. The stationary one-tick operator is
+T=λ^−1 h^−1 w C w h on functions; all multiplication factors are
+continuous and strictly positive at this finite regulator. Its dual
+is injective on finite gauge-invariant signed measures. Indeed the
+convolution C has nonzero multiplier on every finite Peter–Weyl
+sector. If C^*ν=0, ν annihilates every representation coefficient,
+hence every continuous function. When using invariant tests one
+may gauge-average each test against the invariant measure. This
+also proves injectivity after composing p times. Consequently
+μ=Wπ, contradicting ∫XW dπ≠0. This proves (4). A lower bound at
+the next integer clock also gives strict separation at shorter
+fractional spectral times by contraction.
+
+An explicit multi-tick lower bound is available under the stronger
+preparation condition ||φ||_(L²(π))≤B_2. For v=h(W−φ),
+the positive spectral measure and Hölder give
+||M v||≤||M^p v||^(1/p)||v||^(1−1/p). Hence
+
+   ||M^p[h(W−φ)]|| ≥ [c exp(−Cb)]^p/(||W||∞+B_2)^(p−1).           (5)
+
+This bound is uniform in spatial volume. With p of order 1/a the
+right-hand side can vanish extremely rapidly toward the continuum.
+
+There is a quantitative version for positive or L¹-controlled
+approximants, too. Suppose W and φ depend on at most m specified
+spatial links in all. The stationary one-tick joint marginal on those
+edges at the two ends has density ≤exp(Cbm) relative to the product
+of its single-cut marginals. To verify it, hold all other spatial
+links fixed in the stationary kernel density proportional to
+h(U)K(U,V)h(V). Changing the specified links on the two slices
+changes this density by a ratio ≤exp(Cbm): bounded incidence gives
+this before temporal gauge averaging for K, and the one-sided Perron
+comparison in §2 gives it for each h. Thus the conditional density
+at both ends is ≤exp(Cbm) relative to product Haar. The one-cut
+marginal density on the specified edges is ≥exp(−Cbm) relative to
+Haar, by the same comparison. Marginalization proves the claim with
+an absolute change in C. Therefore
+
+    ||M^(1/2)[h(W−φ)]|| ≤ exp(Cbm)(||W||∞+||φ||_(L¹(π))).
+
+This is the square root of the ordinary positive ONE-tick pairing;
+it requires no stochastic fractional transition law. With a
+gauge-averaged transfer and a gauge-dependent test, take its
+invariant projection throughout (the projected test still depends
+only on the same edge set and has no larger L¹ norm). Hölder now
+interpolates 1 between 1/2 and p:
+
+  ||M^p[h(W−φ)]|| ≥ (c exp(−Cb))^(2p−1)
+                    /[exp(Cbm)(||W||∞+||φ||₁)]^(2p−2).             (6)
+
+For φ≥0, either the final error already exceeds one or the Perron
+pairing bounds ||φ||₁≤||W||∞+1. Thus (6) is an explicit quantitative
+version of (4). For the full observed exterior take m=3N³. For
+approximants using only a fixed local stencil, m is independent of
+volume. The cost grows with clock p and still supplies no positive
+continuum separation.
+
+The explicit inverse in §2 only commutes one electric convolution
+through a finite-band differential operator. A second inverse must
+also pass the intervening magnetic factor. Its Peter–Weyl support
+is unbounded. Nothing in the finite-band estimate proves that
+χ belongs to the range of M², or that unrestricted signed
+preparations at all later clocks have positive distance. The
+measure argument for (4) avoids requiring such an inverse. None
+of these statements proves a slow mode, continuum non-density or
+a physical mass gap.
+
+The transfer convention and SU(2) electric eigenvalues can also be
+read in GrowingPinnedWilsonCubeAtTheStationaryClock.txt and
+ElectricRepresentationsOnTheLowWilsonTransferBand.txt. The extensive
+static spatial seam fiber and the distinct effect of the next-time
+observations are in SpatialTraceFibersAndTemporalWilsonResponse.txt.

@@ -1,0 +1,455 @@
+A conditional Gaussian law for changes in the retained Wilson reading
+19 November 2026
+
+Consider the actual SU(2) Wilson bridge, the retained local readings
+B_i=Q_(e_i)(bF_i), and the spatially constant average
+A=sum_(x,t) B_(x,t)/(m sqrt(V)) in
+ThermalFluctuationsOfTheRetainedWilsonPlaquetteMean.txt. Use its
+matched logarithmic coupling trajectory, V=N^3 at fixed positive
+physical spatial side, and m interior slices spanning at least a
+fixed positive physical duration. This note uses the uniform
+conditional-cell Ward and moment estimates used in sections 2,4
+of that note. Both full end cuts may be arbitrarily prescribed.
+
+The following update changes a fixed positive density of interior
+links simultaneously. Give each oriented positive link an independent
+continuous random priority. Fix a finite integer R large enough that
+any two links in one action face or in one support of B_i have roots
+within R in maximum-coordinate distance. Activate an interior link
+when its priority is the largest among all four orientations with
+roots within R of its root. Use independent dummy priorities outside
+the temporal ends, without updating any fixed links. On sufficiently
+large tori a given link activates with probability
+
+                   p=1/[4(2R+1)^4].
+
+Sample all active links afresh from their exact Wilson conditional
+laws given the rest. Let A' be the resulting measurement. Write G
+for the record consisting of all priorities and ALL unselected
+link values. Given G, the original active links and the replacement
+links are independent draws from the same product of one-link
+Wilson distributions. This assertion uses the absence of a common
+action face and holds in each pinned bridge.
+
+Set X=sqrt(m)(A'-A). Let Phi_v be the centered normal distribution
+function of variance v. With gamma_0>0 from (5) of the retained
+Wilson note, the result is
+
+ sup_(two end cuts) E_bridge [
+    sup_(z real) |Pr(X<=z | G)-Phi_(2p gamma_0)(z)| ] -> 0.        (1)
+
+In particular the observed change becomes independent, at the level
+of interval probabilities, even of cutoff-dependent bounded tests
+of the whole unselected record. The statement allows the threshold
+z itself to depend on that record. It concerns this single
+simultaneous sparse update at equilibrium, not the distribution of
+the retained field A at one time.
+
+1. The conditional variance concentrates without spatial mixing
+
+For each free link l put S_l=sum_(i: l in supp B_i) B_i, and let
+v_l=Var_(Q_l)(S_l) depend on its local exterior. Every list has
+bounded size. The v_l are nonnegative, bounded by C b^2, and have
+a fixed finite stencil including the staples for the Q_l update.
+By the Dirichlet form identity,
+
+             m <A,L A> = (mV)^(-1) sum_l E_bridge v_l.
+
+The proof of section 4 in the retained Wilson note gives a stronger
+local input than the convergence of this expectation alone. In a
+complete L^4 forward-link cell, L of order b^30, restrict to roots
+deep enough that every indicated stencil and its Ward buffer are
+inside. Write Y_C for the sum of their v_l over all orientations
+divided by L^4. Uniformly in the actual links outside that cell,
+
+            |E[Y_C | outside C]-gamma_0| <= epsilon_b -> 0.        (2)
+
+Indeed v_l=(1/2) E[(S_l(U')-S_l(U''))^2 | all links except l],
+where the two conditional draws are independent. The finite
+branching update and random-origin fourth-moment calculation for
+this expression is the one in (6)-(7) of the cited note. All four
+orientations are summed before taking the cell mean. The deep
+interior occupies 1-o(1) of the cell. The normalization of (2)
+is per spacetime base, just as for gamma_0.
+
+Tile by disjoint complete cells. A different cell's deep Y_C' is
+measurable outside C. Thus by (2), conditional also on the fixed
+end cuts,
+
+   |E[(Y_C-gamma_0)(Y_C'-gamma_0)]|
+        <=epsilon_b E|Y_C'-gamma_0| <= C epsilon_b     for C!=C'.
+
+The crude diagonal bound C b^4 suffices: the number of complete
+cells is of order mV/L^4, which dominates every fixed power of b.
+Deep layers and leftover strips change the full mean by at most
+C b^2(k_0/L+L/N+L/m), tending to zero with the same Ward layer
+k_0 as in the cited proof. These estimates establish
+
+            (mV)^(-1) sum_l v_l -> gamma_0 in L^2,                (3)
+
+uniformly in the end cuts. They use no independence of neighboring
+cells and no bound on a physical mass.
+
+Let I_l be the priority activation indicator. At fixed original
+configuration the v_l are deterministic. The indicators are
+independent beyond distance 2R and have constant expectation p.
+The conditional variance over priorities of (mV)^(-1)sum I_l v_l
+is <=C_R b^4/(mV). Combined with (3), this gives convergence in
+L^2 to p gamma_0, still uniform in the full end cuts. Each
+selected v_l uses only G: none of the other active coordinates is
+in a shared reading or a shared action face with l.
+
+2. Conditional central limit and signed operator consequence
+
+Given G, X is a sum over active l of independent centered
+(S_l(U')-S_l(U))/sqrt(mV). Every affected summand B_i involves
+exactly one active link, so this accounts for the entire change.
+Its conditional variance is 2 sum_l I_l v_l/(mV), converging in
+probability to v=2p gamma_0>0. Each summand has absolute value
+<=C b/sqrt(mV)->0. These facts imply (1). In detail, for any
+sequence of conditional arrays whose variances converge to v,
+Taylor expansion of the characteristic functions and logarithms
+gives log E[exp(i t X)|G]->-t^2 v/2 at each fixed t. The sum of
+third absolute moments is at most the maximum summand bound times
+the sum of variances, and the quadratic remainder in the
+logarithm also vanishes. Convergence to a continuous Gaussian
+distribution function is uniform over thresholds. Since the
+actual conditional variances converge in probability uniformly in
+the pins, the same deterministic-array argument gives convergence
+in probability of the conditional Kolmogorov distance under every
+sequence of pins. Boundedness by one gives the uniform L^1 limit.
+
+For any G-measurable threshold Z and any complex G-measurable
+test U with |U|<=1 it follows that, in every pinned buffer,
+
+            |E[U (1_(X<=Z)-Phi_v(Z))]| <= o(1),                   (4)
+
+uniformly in both choices. Multiplying by the true positive buffer
+kernel and applying domination by that contraction makes the signed
+marked operator error o(1) on all unit endpoint states, including
+arbitrarily late normalized ones. A fixed threshold z has mark
+operator Phi_v(z) M_a^n + o(1). For finite fixed z the coefficient
+is positive. The coherent determinant comparison (8)-(9) in
+WilsonMassFromAFixedIntervalOfIntegerTimeCorrelations.txt then
+applies at every order on a positively calibrated ensemble. For
+thresholds sent far into a tail, (1) is an absolute error and
+supplies no relative rare-event statement.
+
+The Gaussian variability of this local refresh is therefore fully
+present with arbitrary physical end conditions. Even thresholding
+it adaptively against the untouched links leaves the reference
+Gaussian probability in (4). The low-energy covariance of the
+retained means across macroscopic intervals is still unknown.
+
+3. The corresponding one-copy field on physical spacetime
+
+Take a fixed limiting physical torus side and fixed limiting buffer
+duration, with the coordinates identified proportionally if rounding
+to lattice sites is required. For real smooth test functions f on
+this box define
+
+   Y_a(f)=a^2 sum_i f(ax,at) B_i(U),
+   Z_a(f)=Y_a(f)-E[Y_a(f)|G].
+
+This normalization is the square root of a four-dimensional
+cell volume. The ORIGINAL single-copy centered readings Z_a
+converge in finite-dimensional distribution to white noise of
+intensity p gamma_0, independently in the limit of bounded
+G-measurable records. More precisely the conditional characteristic
+functions converge in L^1, uniformly in end cuts, for every fixed
+finite set of tests and coefficients. Two copies conditionally
+independent given G have independent limiting centered fields.
+
+To check this, all summands depending on no active link cancel in
+Z_a. The contribution from active l is a single independently
+centered local sum. Replace f at each of its finitely many bases
+by f at the link root. The difference has conditional squared
+norm at most C_f a^2 b^2, after summing over all l, and vanishes.
+The resulting conditional variance is a^4 sum_l I_l f(l)^2 v_l.
+In each complete cell, replace f(l)^2 with a cell sample. The
+uniform error is O_f(a L) and the crude cost per link C b^2 is
+permitted. Apply the covariance estimate of section 1 to the
+bounded deterministic cell weights, then take the ordinary
+Riemann sum. The result tends in probability to
+p gamma_0 int |f(x,t)|^2 dx dt. Each centered summand is
+bounded by C_f a^2 b->0. The same independent-array proof and
+linear combinations give the stated finite-dimensional result.
+
+For a distribution-valued formulation identify opposite faces
+in time as a coordinate convention for Fourier analysis. For
+every spacetime Fourier mode, the second moment of the centered
+field is uniformly bounded. Indeed the bounded multiplicity of
+the stencils and conditional independence bound it by C a^4 times
+sum_i E_bridge |B_i|^2, uniformly in frequency. That sum is
+O(mV) by section 2 of the retained Wilson note. The sum of
+(1+|k|^2)^(-r) is finite in dimension four for r>2. Hence the laws
+are tight in H^(-r) for every r>2, using a bound in H^(-r') for
+2<r'<r and compact embedding. The finite-dimensional limit
+identifies white noise in these spaces.
+
+This yields a one-copy Wilson insertion on the unmodified bridge.
+If U is any |U|<=1 test measurable in G, and t is fixed real, then
+
+ E[U exp(i t Y_a(f))] =
+   exp[-p gamma_0 t^2 ||f||_2^2/2]
+      E[U exp(i t E[Y_a(f)|G])] + o(1),                           (5)
+
+uniformly in the pins and in U. There is no tightness assumption
+on that conditional mean: its phase has modulus one. In
+particular removing this local white noise leaves the same
+question about the long-range field carried by the conditional
+mean. Multiplying a characteristic insertion by the positive
+factor in (5) is distinct from multiplying the unmarked physical
+transfer by a strict factor for each propagation interval.
+
+The same conclusion holds for the ORIGINAL raw plaquette-pair
+reading bF_i. Replace B_i by bF_i throughout sections 1-3.
+The cell calculation now uses only the actual plaquette pair and
+a single updated link, a special case of the same finite-stencil
+Ward calculation. Its limiting Dirichlet coefficient gamma_raw
+is strictly positive by the original double-centered private-pair
+bound in section 5 of LongWilsonPreparationsOnTypicalPlaquetteHistories.txt.
+The bound |bF_i|<=b and the required bridge-averaged second moments
+hold there as well. A single choice of R works for both readings.
+
+For either reading and two tests f,g with disjoint physical time
+supports separated by a positive distance, the linear connected
+correlation is carried EXACTLY, at fine enough cutoffs, by
+bar Y(f)=E[Y_a(f)|G] and bar Y(g). Given G the two raw sums vary
+in disjoint sets of independent active links. The law of total
+covariance gives Cov(Y_a(f),Y_a(g))=Cov(bar Y(f),bar Y(g)).
+For their bounded phase observables one gets the stronger explicit
+factorization (write Cov without conjugating the second argument):
+
+  Cov(exp(i t Y_a(f)),exp(i u Y_a(g))) =
+     exp[-v_1 (t^2||f||^2+u^2||g||^2)/2]
+       Cov(exp(i t bar Y(f)),exp(i u bar Y(g))) + o(1),
+
+where v_1=p gamma_0 or p gamma_raw. Apply (5) separately and to
+the sum of the two tests. All these comparisons hold uniformly
+in prescribed physical end cuts. The error is absolute at fixed
+physical tests. No long-time relative error is asserted.
+
+There is a direct consequence in the original reflection-positive
+Hilbert space. Put f a fixed positive physical distance from the
+reflection plane in a reflection-symmetric Wilson law (for example
+a reflected stationary or periodic preparation to which the pinned
+estimates apply by integration). For O=exp(i t Y_a(f)) define two
+ordinary link observables by averaging the auxiliary priorities:
+
+   O_1(U)=E_priority E[O | G],
+   O_2(U)=E_priority exp(i t E[Y_a(f)|G]).
+
+Both observables still have support in the positive-time half for
+fine a. Only selected links in the finite stencils of the observable
+can enter its conditional expectation; their staples and the
+priority neighborhoods enlarge that support by O(a).
+For every bounded negative-time observable D, condition on G.
+The active variables that O and D use are disjoint and independent.
+Consequently E[D O]=E[D O_1] after integrating priorities, exactly
+at each such cutoff. In particular [O] and [O_1] represent the
+same Osterwalder--Schrader vector. The conditional characteristic
+function result in section 3 gives
+
+    ||O_1-exp(-v_1 t^2 ||f||_2^2/2) O_2||_(L^2) -> 0.
+
+Indeed the phase of the conditional mean is bounded and the
+conditional error tends to zero in L^1 and is bounded by two.
+Jensen permits the final priority average. By reflection and
+Cauchy--Schwarz the OS norm is at most this L^2 norm. Thus (5)
+also identifies the whole prepared physical vector, up to the
+stated scalar and an error vanishing in OS norm, for either the
+raw or retained plaquette reading. Since this scalar is independent
+of a later time translation, it cancels in a nonzero normalized
+physical heat ratio.
+
+4. Moderate deviations of the original paired reading
+
+The fixed-threshold limit in (1) can be sharpened for the paired
+increment X. Let K be the number of complete L^4 cells, of order
+mV/L^4. For each fixed eta>0 the conditional variance V_G of X
+satisfies, uniformly in both end cuts for all sufficiently fine a,
+
+    Pr(|V_G-2p gamma_0|>eta) <= 4 exp(-c_R eta^2 K/b^4).          (6)
+
+For the cell averages in (2) expose the deep Y_C successively.
+Their past is measurable outside the current cell. Their
+conditional means given the past stay within epsilon_b of gamma_0,
+and their ranges are bounded by C b^2. The exponential
+martingale bound for these successive centered differences gives
+the first tail, after absorbing the deterministic omitted strips.
+Conditionally on the original path, changing one independent
+priority changes only O_R(1) indicators. Hence bounded differences
+gives an exponential tail for the remaining priority fluctuation
+with exponent at least c_R eta^2 mV/b^4. The same bound accounts
+for the dummy priorities in finitely many extra end layers.
+
+Consequently, for z=z_a->infinity with z^2=o(K/b^4),
+
+  z^(-2) log Pr_bridge(X>=z) -> -1/(4p gamma_0),                  (7)
+
+uniformly in the pins. To verify (7), restrict to the good
+conditional variances in (6) for fixed 0<eta<p gamma_0. Put
+d=C b/sqrt(mV). For the independent centered array of section 2,
+the log moment generating function at t=O(z) is
+t^2 V_G/2+O(|t|^3 d V_G), uniformly. Its tilted mean is
+t V_G+O(t^2 d V_G), and its tilted variance is V_G[1+O(|t|d)].
+These expansions follow termwise from |summand|<=d and the
+exponential Taylor remainder for |t|d=o(1). The upper bound uses
+t=z/V_G. For the lower bound take t=(1+delta)z/V_G for fixed
+delta>0. Chebyshev under the tilted law assigns probability
+1-o(1) to [z,(1+2delta)z]. Undo the tilt there. After taking
+limits, send delta and eta to zero. The bad-variance probability
+is exp(-omega(z^2)), so it cannot change either exponential rate.
+
+In particular z proportional to sqrt(log(1/a)) gives the same
+leading logarithmic tail rate in arbitrary physical end cuts.
+Control of multiplicative prefactors at that scale does not
+follow from (7). It would require sharper information on the
+rate of convergence of the random conditional variance.
+
+5. Every free link can be updated at a fixed positive update time
+
+Use the constant spatial profile for the retained B_i. Run the full
+unit-rate heat baths in the stationary bridge for fixed update time
+u>0. All free interior links, including links between boxes, are
+eligible. At fixed positive physical spatial side and duration put
+
+     X_full=(mV)^(-1/2) sum_i [B_i(U_u)-B_i(U_0)].
+
+Let S denote the INITIAL link record on thin separating walls between
+disjoint mesoscopic cells described below. Then, with gamma(u)>0
+from (9) of the retained Wilson note,
+
+ sup_(end cuts) E[ sup_z |Pr(X_full<=z | S)-Phi_(gamma(u))(z)| ]
+                            -> 0.                                  (8)
+
+The conditioning here retains the separator, not the entire old
+configuration. Its fraction of links can tend to zero. This is a
+different update and a different intensity from (1).
+
+Tile the open buffer by complete forward-link cells of side L
+comparable to b^30, separating them by full layers of root vertices
+with all four forward links frozen, of width at least two. No
+action face then uses free links from two different cells. Include
+in S the layer and the leftover strips at the ends of the tiling.
+The separator fraction is O(1/L+L/m+L/N). Given S the original
+interior laws factor as the respective pinned cell Wilson laws.
+Couple the full clock evolution to another evolution in which
+the separator is never updated. Use identical clocks and fresh
+uniforms in each cell, and identical conditional draws whenever
+the staple fields agree. The pinned evolution preserves the
+conditional law in every cell.
+
+Keep readings with supports at graph distance at least r from the
+frozen region, r of order b^2; changing r by a fixed factor to
+pass between the graph and coordinate distance has no effect.
+The probability of any discrepancy between the two evolutions
+on any such reading by u is <=C mV sum_(k>=r) (Cu)^k/k!.
+As mV=exp(O(b)) at fixed physical dimensions, this tends to zero
+faster than every inverse power of mV. This conclusion follows
+from the ordered-clock influence paths of the retained Wilson
+note, including when initial separator values are prescribed.
+It does not require a uniform contraction of any single-link
+conditional density.
+
+The omitted bases occupy a fraction
+O(r/L+L/m+L/N). In the actual full bridge let A_omit be their
+unnormalized sum. The bounded incidence and |B_i|<=b imply
+<A_omit,L_hb A_omit> <= C b^2 #omitted. Stationarity in the full
+bridge and 1-exp(-u lambda)<=u lambda give
+
+ E|A_omit(U_u)-A_omit(U_0)|^2/(mV)
+                     <= C u b^2 #omitted/(mV) -> 0.
+
+This estimate is uniform in the physical end cuts and integrates
+over the initial separator. No such worst-case assertion on that
+separator for the full dynamics is needed.
+
+In the evolution with the separator frozen, conditional on S the
+core increments D_C in different cells are independent and centered.
+Their conditional variances divided by L^4 tend to gamma(u),
+uniformly in the pins of each complete cell. We give the scope of this
+local application because the physical-buffer result alone would not
+imply a pinned-cell estimate. For the sum A_C of B_i in its core,
+write 2<A_C,(1-exp(-u L_C))A_C>/L^4 using the Dirichlet integral
+(10) in the retained Wilson note, with free links in this one cell.
+The averaged squared B_i are uniformly bounded by the arbitrary-cell
+face price moments, using local conditional Jensen for the retained
+construction. The two Schur sums of the fixed-u clock influence
+tails are uniform on subgraphs, hence (11) of that note permits the
+same truncation to finitely many nearby links and update schedules
+with arbitrary prescribed accuracy. For each fixed truncation,
+discard bases within the local Ward layer or the core margin;
+their contribution is bounded by C b^2(k_0+r+O(1))/L=o(1).
+On the remaining bases the random-origin finite-branching Ward
+calculation is uniform given the exterior of this cell. It yields
+the same local Gaussian value as in the full-buffer proof. Sending
+the truncations to their limits gives gamma(u). The approximations
+are in this order; no Ward estimate at radius b^2 is needed.
+
+Every |D_C| is <=C b L^4, so its ratio to sqrt(mV) tends to zero.
+The sum of the independent cell variances divided by mV tends to
+gamma(u), uniformly over initial separator values. Thus the pinned
+core sum divided by sqrt(mV) has a Gaussian conditional
+distribution limit uniformly in the separator and the end cuts.
+The full increment differs from it by a quantity tending to zero
+in probability uniformly in end cuts after integration over S.
+For any delta>0, sandwich the conditional full distribution by
+the core distribution at z+delta and z-delta with the conditional
+error probability added. The Gaussian CDF is uniformly continuous.
+Integrating that comparison and then sending delta to zero proves
+(8). In particular even nonlinear thresholding of a full finite
+update has a universal leading probability in the true Wilson
+buffer at this fluctuation scale. Its dependence on update times
+growing to the relaxation time is an open dynamical question.
+
+6. A strict physical transfer bound for confined one-copy paths
+
+There is a positive physical cost for a path that keeps its
+one-copy spacetime reading inside a band predicted from the
+unselected record. Use the sparse update record G of section 1
+but now make NO update to the measured Wilson field. Put
+T=sum_i B_i/sqrt(mV) or use the raw bF_i in its place. For fixed
+delta>0 let z be ANY real G-measurable center, possibly depending
+on the end cuts. The conditional one-copy central limit in section
+3, with constant spatial and temporal profile and normalization
+1/sqrt(mV), gives
+
+   sup_(end cuts,z) Pr_bridge(|T-z|<=delta) <= q_delta+o(1),
+   q_delta=2 Phi_1(delta/sqrt(v_1))-1 < 1.                       (9)
+
+Indeed T-E[T|G] has limiting conditional variance v_1=p gamma_0
+or p gamma_raw. Among translates of an interval of length 2 delta
+the centered one has the greatest Gaussian probability. The
+uniform integrated conditional CDF bound tolerates the random
+shift z-E[T|G], even when the latter has no limiting law.
+
+Average priorities in the marked path integral and let K_delta
+denote the resulting unnormalized, vacuum-normalized-as-for-M
+transfer through the physical buffer with this event imposed.
+Its nonnegative kernel is bounded pointwise by
+(q_delta+o(1)) M_a^n. In particular its L^2 operator norm is
+<=q_delta+o(1), also between arbitrary signed endpoint vectors.
+This is an actual propagation bound on restricted Wilson paths.
+With independent priorities in consecutive buffers and each
+center chosen from its own unselected record, the Markov
+composition for k such events has norm <=(q_delta+o(1))^k.
+For physical buffer duration tau_a=an->tau>0 the asymptotic
+decay rate for this restriction is at least -log(q_delta)/tau.
+The error in (9) is per buffer; no exchange of k with the local
+central-limit proof is required to state this rate.
+
+For a concrete implication, let K_delta be symmetrized under
+time reflection, or take real parts. Every unit state supported
+at physical energies in [0,E_*] then satisfies
+
+   Re <f,(M_a^n-K_delta)f> >= exp(-tau_a E_*)-q_delta-o(1).
+
+Whenever this right side is positive, a slow state necessarily
+propagates with nonnegligible amplitude on histories escaping
+the adaptively centered band. This concerns signed quadratic
+forms without assuming an endpoint source is nonnegative. To
+transfer the restricted rate to a mass gap would require control
+of those escaping histories for the vacuum-subtracted states.
+The anti-concentration estimate makes no such identification.

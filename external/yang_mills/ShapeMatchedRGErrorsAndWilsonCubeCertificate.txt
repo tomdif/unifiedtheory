@@ -1,0 +1,221 @@
+Shape-matched approximation errors and the Wilson cube certificate
+
+18 November 2026. Exact finite-regulator comparisons for the original
+SU(2) Wilson integral. These do not certify the running-coupling cube
+seed. They distinguish a computably small approximation error from
+the unproved geometry-dependent infrared remainder.
+
+1. One finite positive discretization controls EVERY rectangular cover
+
+Let the base torus be n^4, V=n^4, and let a rectangular cover have
+sides q_i n with q_i positive integers and Q=product_i q_i. All
+four directions have the same bare coupling beta and original Haar
+normalization. Define
+
+ Delta_Q=log Z(n^4)-Q^(-1)log Z(q_0 n,q_1 n,q_2 n,q_3 n).
+
+Use the same positive polynomial on every face of every geometry:
+
+ w_J(u)=exp(-2beta) sum_(k=0)^J [beta(1+u)]^k/k!,
+                u=Re U_p,  -1<=u<=1.
+
+As in FinitePositiveWilsonTransferAndThreeCoverTest.txt,
+(1-epsilon) exp[-beta(1-u)]<=w_J(u)<=exp[-beta(1-u)], where
+epsilon=Pr(Poisson(2beta)>J). Set d=-log(1-epsilon). A four-torus
+with W sites has exactly 6W face weights, so
+
+           0<=log Z(W)-log Z_J(W)<=6W d.
+
+Both deficits, after division by Q for the cover, lie in the SAME
+interval [0,6Vd]. Therefore the sharper difference estimate is
+
+                       |Delta_Q-Delta_Q^J|<=6Vd.                   (1)
+
+The constant is independent of Q and all aspect ratios. The same
+argument applies to other positive boundary-identification integrals
+with the same local face inventory. Common scalar factors per face
+or per site cancel identically; a geometry-dependent nonextensive
+normalization would not cancel and is not allowed.
+
+For a prescribed error budget 0<eta<=1 there is also a completely
+finite choice, with no eventual running-coupling qualification:
+
+       J=ceil([2beta+log(12V/eta)]/log2).                           (1a)
+
+Markov's inequality for 2^(Poisson(2beta)) gives
+epsilon<=exp(2beta)2^(-J)<=eta/(12V). Thus d<=2epsilon and
+the right side of (1) is at most eta, simultaneously for every
+rectangular cover. This specifies the required truncation degree
+before evaluating the finite sums.
+
+The polynomial has nonnegative SU(2) character coefficients. The
+positive per-link cubature in the cited note, exact to coordinate
+degree 6J, evaluates these partition functions EXACTLY as finite sums
+on the SAME finite link alphabet for all covers. Gauge invariance
+comes from this exact Haar integration, not from treating the alphabet
+as a finite gauge group. The finite polynomial action still has the
+original four-dimensional interactions.
+
+On the stated running trajectory let l=log(1/a), J=ceil(12l), and use
+beta<=l on the fine tail. Chernoff at log 6 gives
+epsilon<=a^q, q=12log6-10>11.5. For a n tending to fixed s>0,
+
+ sup_(all rectangular covers) |Delta_Q-Delta_Q^J|
+                   <=12 n^4 a^q=O_s(a^(12log6-14)).                (2)
+
+In particular the original cube seed w(n)=Delta_16, all four q_i=2,
+is certified if a deterministic upper enclosure for w_J(n), plus
+6n^4d, is at most 1/1500. The equal-prior sixteen-box gluing
+probability p=1/[1+exp(16w)] differs from its finite-model version
+by at most 24n^4d, since that logistic function has derivative at
+most four in absolute value. These are fixed-precision finite
+quantities. Neither exact quadrature nor (2) gives an efficient
+summation/mixing algorithm, a small value of w_J, or an enclosure
+uniform over an infinite sequence of meshes.
+
+2. An exact strong-coupling representation can hide the whole seed
+
+Here is a diagnostic using the Wilson actions themselves, not a
+synthetic finite-state transfer. Hold the original beta fixed in
+this section. Write f_infty(beta) for its thermodynamic pressure
+with the price convention exp[-beta sum_p(1-Re U_p)]. Directional
+reflection positivity and the thermodynamic limit give
+
+ d_beta(n)=log Z_beta(n^4)-n^4 f_infty(beta)>=0,
+                         d_beta(n)/n^4 ->0.                       (3)
+
+Define the reference function, with its bulk constant removed,
+
+       g_n(alpha)=log E_Haar exp[alpha sum_p Re U_p], alpha>=0.
+
+It is continuous, g_n(0)=0, strictly increasing on alpha>0, and
+unbounded. Indeed its second derivative is the positive variance
+of the nonconstant sum of face traces in a full-support law, and
+its first derivative at zero vanishes. A neighborhood of all links
+equal to identity proves unboundedness.
+
+Consequently there is a unique alpha_n>=0 satisfying
+
+  g_n(alpha_n)=d_beta(n),
+  Z_beta(n^4)=exp[n^4 f_infty(beta)] Z_ref,n(alpha_n).              (4)
+
+The bulk factor is COMMON to every geometry. Nevertheless alpha_n
+depends on n. The following bounds show explicitly that alpha_n
+tends to zero as n tends to infinity at ANY fixed original beta.
+Thus merely obtaining exact partition representations whose scalar
+reference couplings enter strong coupling cannot certify the seed.
+
+3. Explicit volume-uniform bounds for the reference matching
+
+Take even n>=4. There are V/4 vertex-disjoint 12-plaquettes: put
+their first two base coordinates at even values and allow their
+other coordinates to vary freely. The union of their edge sets
+is a disjoint union of four-cycles. Tilt only these faces by
+exp(alpha Re U_p), normalized by z(alpha)=E_SU(2) exp(alpha Re U).
+Under this trial probability every unselected face has zero mean:
+it contains an edge outside that union, which is still independent
+Haar and appears linearly. Gibbs' variational inequality therefore
+gives
+
+                  g_n(alpha)>= (V/4) log z(alpha).                (5)
+
+The Haar scalar has mean zero, variance 1/4 and symmetric law, so
+z(alpha)>=1+alpha^2/8. For 0<=alpha<=1,
+log(1+alpha^2/8)>=alpha^2/(8+alpha^2)>=alpha^2/9.
+The twelve face classes used in OnePhysicalCubePairAndTheWilsonMassGap,
+section 5, give the upper bound g_n(alpha)<=9V alpha^2 for all
+alpha>=0. Hence
+
+        V alpha^2/36 <= g_n(alpha) <=9V alpha^2,
+                                      0<=alpha<=1.               (6)
+
+For any fixed epsilon>0, (5) is bounded below by a strictly positive
+multiple of V at alpha>=epsilon. Equations (3)-(5) thus force
+alpha_n->0. Eventually (6) also gives
+
+ d_beta(n)/(9V)<=alpha_n^2<=36d_beta(n)/V.                          (7)
+
+Convexity and g_n(0)=0 imply g_n'(alpha)>=g_n(alpha)/alpha.
+For the other direction use
+g_n'(alpha)<=[g_n(2alpha)-g_n(alpha)]/alpha<=36Valpha.
+Thus, integrating between 0<=u<v<=1,
+
+ V(v^2-u^2)/72 <= g_n(v)-g_n(u) <=18V(v^2-u^2).                  (8)
+
+No perturbation expansion or correlation estimate is needed in
+(5)-(8). The normalization and packing are the original Wilson ones.
+
+4. The missing precision is geometry matching, even after bulk cancellation
+
+Compare the original cube excess to the reference at ONE common
+coupling alpha_n:
+
+ w_ref(n;alpha_n)=g_n(alpha_n)-(1/16)g_(2n)(alpha_n).
+
+Equation (4) gives the exact discrepancy
+
+ w_beta(n)-w_ref(n;alpha_n)
+          =[g_(2n)(alpha_n)-g_(2n)(alpha_(2n))]/16.                (9)
+
+When both matched couplings are at most one, (8) yields
+
+ (V/72)|alpha_n^2-alpha_(2n)^2|
+    <= |w_beta(n)-w_ref(n;alpha_n)|
+    <=18V|alpha_n^2-alpha_(2n)^2|.                                (10)
+
+In particular alpha_n->0 does not price this error. Squared-coupling
+matching to o(V^(-1)) is sufficient to make it vanish, and (10)
+makes that scale necessary for this scalar representation. At
+a fixed positive reference coupling, the equivalent local accuracy
+is o(V^(-1)) in the coupling itself. An O(V^(-1)) statement with
+an uncontrolled coefficient can still contain the whole small
+dimensionless seed one is trying to prove.
+
+The reference really can have a uniformly certified seed. On the
+dyadic sizes n=4*2^j, once alpha_n<=1/2000, the certified strong-
+coupling bound at side four and the doubling theorem in the cube
+note give
+
+ w_ref(n;alpha_n)<=x_*^(n/4)/1339,
+          x_*=1339*(2304/4000000)<1.                              (11)
+
+The original excess in (9) still requires (10)'s separate control.
+This example is a scalar partition matching, NOT a local RG map and
+NOT a proof that the matched-running Wilson measure is close to the
+reference measure. The convergence alpha_n->0 held beta fixed; it
+has no asserted uniformity on beta~log(1/a), n~1/a. Knowledge of
+the original f_infty(beta) is also not a computable local blocking
+algorithm. The purpose is to make the missing assumption explicit
+within the genuine Wilson partition functions.
+
+5. Relation to approximate decimation and a usable error ledger
+
+For a proposed approximate RG identity
+
+ log Z_Lambda=b |Lambda|+log Z_ref_(Lambda/coarse)+E_Lambda,
+
+the scalar b cancels from every normalized cover ratio. The error
+needed for the cube seed is E_base-E_cover/Q. A mere pressure-density
+bound |E_Lambda|/|Lambda|<=delta gives at best 2Vdelta. If all errors
+are in the same one-sided interval [0,Vdelta], the factor improves
+to Vdelta as in (1), but the base volume remains. Scale-by-scale
+errors obey the corresponding SUM of these base-volume budgets.
+One cannot use separate exact interpolation parameters on the two
+geometries and then discard their difference.
+
+Primary antecedents address precisely this issue for vortex ratios.
+Kanazawa, arXiv:0805.2742, Theorem 1 and section 3, gives exact
+representations with differing numerator/denominator couplings and
+explains why their O(1/volume) discrepancy does not determine the
+phase. Ito and Seiler, arXiv:0901.4246, section 4(b), identify the
+unproved global continuation needed for a common interpolation
+parameter. These are not substitutes for a cube-seed theorem:
+
+ https://arxiv.org/html/0805.2742
+ https://arxiv.org/html/0901.4246
+
+The positive-polynomial approximation in (1)-(2) supplies the requested
+shape-uniform, mesh-vanishing computable remainder. It preserves the
+hard interacting infrared problem. No approximate blocking with a
+solvable SAME-coupling reference and a sufficiently small residual
+in (9), or its general RG counterpart, has been established here.

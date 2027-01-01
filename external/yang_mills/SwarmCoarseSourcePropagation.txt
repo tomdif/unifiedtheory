@@ -1,0 +1,343 @@
+EXACT COARSE PUSH, RENORMALIZED SOURCE LOCALITY, AND THE REMAINING PROPAGATOR
+2026-11-16. Nineteenth swarm round. Continuum mass gap UNPROVED.
+
+1. Result and scope
+
+The accepted RG history does permit an exact fixed-coarse-level rewrite
+of the physical source correlations, with no sum over microscopic time
+steps. It retains the ORIGINAL Wilson law through its actual stochastic
+RG kernel and retains the full joint inserted density. It does not turn
+that law into Wilson at an effective coupling.
+
+Three useful conclusions are proved below from the accepted receipts:
+
+* At fixed coarse level and period, a normalized single-marker posterior
+  is bounded uniformly in the fine cutoff. On the entirely healthy
+  coarse region it has an exponentially localized, gauge-invariant
+  approximation, with constants independent of volume and fine cutoff.
+* A fine-law cluster defect can be attached BEFORE pushing. Any signed
+  source error known to vanish in the actual fine law still vanishes
+  after this exact push; there is no additional microscopic error sum.
+* Conversely, an event of the noisy COARSE field has a positive local
+  conditional probability floor independent of the fine cutoff. Fine
+  plaquette typicality cannot be silently reused as coarse typicality.
+
+The exact remaining propagation term is specified in sections3 and7:
+a covariance under the pushed law PLUS a joint posterior connected
+coefficient. Neither source locality nor the RG activity bounds supplied
+here have yet bounded this sum by one common physical exponential.
+
+All source references below are under the pinned upstream revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98, in
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/.
+Construction is granted; no new Lean theorem is asserted. The source
+family is the constructed witness carrying Wcmain when chessboard source
+budgets are used, not an arbitrary C.Makes alone.
+
+2. The actual coarse probability and its Bayesian channel
+
+Write h_j(U)=Rep(N,p,j).eval(U), with h_N the bare original Wilson
+density, and write k_j(U,V) for StepData.density at beta(N,p,j+1).
+RG/Block.lean proves k_j>=0 and integral_V k_j(U,V)dHaar_j(V)=1.
+Its actual formula is a finite mixture, over the SAME site/bond tags,
+of product penalty-noise densities about the predictions. Define the
+composite fine-to-coarse Markov density K_(N,m) by integrating all
+intermediate levels. RG/History.Selected.steps and partition_eq give
+
+ h_m(V)=integral K_(N,m)(U,V) h_N(U)dHaar_N(U),
+ integral h_m dHaar_m=Z_(N,p).                              (1)
+
+Thus the probability
+ mu_m(dV)=h_m(V)dHaar_m(V)/Z_(N,p)
+is the EXACT push of the original mu_N. It depends on N,p and the
+accepted history, even when m is fixed. Its displayed Rep consists of
+path-channel actions, regular remainders, a forced gas and the common
+vacuum scalar. None of these can be discarded or fitted to a new Wilson
+law merely from the scalar band for beta(N,p,m).
+
+On the joint probability mu_N(dU)K_(N,m)(U,dV), define
+
+ C f(V)=E[f(U)|V]
+       =push_(N,m)(h_N f)(V)/h_m(V),
+ C* g(U)=integral K_(N,m)(U,V)g(V)dHaar_m(V).               (2)
+
+The denominator is strictly positive: each last noise density is
+strictly positive and its tag probabilities sum to1. C and C* are
+positive, unital contractions on their actual L2 spaces, are adjoints,
+and preserve the respective means. This quotient is a mathematical
+conditional expectation used to interpret the exact density; it does
+not alter the source calibration or the unnormalized recurrence.
+
+For arbitrary bounded cutoff observables f,g,
+
+ Cov_muN(f,g)=Cov_mum(Cf,Cg)+E_mum kappa_(f,g),
+ kappa_(f,g)=C(conj(f)g)-conj(Cf)Cg.                       (3)
+
+Here covariance is sesquilinear. Equivalently, with
+D=I-C*C on L2(mu_N),
+
+ E_mum kappa_(f,g)=<f,Dg>_muN,  0<=D<=I,  D1=0.          (4)
+
+These identities are exact and retain all normalizers. In particular,
+products of separately pushed one-marker coefficients do not equal the
+joint coefficient. The residual is not an optional higher-order term.
+
+3. Joint marked coefficients and the dyadic physical signal
+
+Source/Insertion.Based.encode and unnormalized give, for a source label
+v of degree d with fixed reference r and r<=m<=N,
+
+ D_(m,v)=a_m^d push_(N,m)[h_N O_(N,p)(v,0)],
+ C O_(N,p)(v,0)=a_m^(-d)D_(m,v)/h_m.                      (5)
+
+Indeed product_(j=m)^(N-1) L_j^d=(a_m/a_N)^d. The same partition Z
+is used at every step. Source/Preservation.integral_marked records the
+integrated version. At reference r the COEFFICIENT readout equals v;
+it is not an assertion that the posterior in(5) is just a bare coarse
+field. Aligned coarse translations follow from the exact block symmetry.
+General placed products can always be pushed jointly by(2); no product
+of translated singleton formulas is substituted for that operation.
+
+For a finite marker set I with dimensions d_i, the exact joint density
+is
+
+ D_(m,I)=a_m^(sum_i d_i) push_(N,m)[h_N product_i O_i].     (6)
+
+This is also the normalization used by Overlay/Engine.Lane.from_ and
+Extra/MULTISOURCE_TRAJECTORIES/Signals.total. The latter divides its
+complete coefficient polynomial by the common POSITIVE vacuum density
+before taking connected coefficients. The two-marker connected part
+is exactly the conditional covariance in(3), up to the displayed
+physical powers and complex-conjugation convention.
+
+Let R be ordinary Euclidean time reflection on functions and tau_t
+the actual translation of an entire positive-time smeared word F.
+The finite uncentered correlation is
+A_N,p,F(t)=<RF,tau_t F>_muN. For fixed physical t, (3) gives
+
+ Delta_N,p,F(t)=A(t)-A(2t)
+   = <C(RF),C(tau_t F)-C(tau_(2t)F)>_mum
+     +<RF,D(tau_t F-tau_(2t)F)>_muN.                      (7)
+
+There is no mean-subtraction error: the means of the two translates
+are equal. Formula(7) uses only TWO terms independent of N. For times
+in a fixed coarse lattice a_m Z, the RG symmetries also intertwine
+these translations and the aligned reflection. Such an unbounded
+time sequence already suffices for the spectral-band exclusion in
+SwarmContinuumSourceDecay; one need not create a physical time step
+by reinterpreting a stochastic RG step.
+
+Crucially, D>=0 in ordinary Euclidean L2 does NOT imply that the second
+term of(7) is nonnegative or negligible in the reflected OS form.
+No reflection-positive coarse time transfer or OS isometry of C is
+assumed. Full equality of(7) is available without either assertion.
+
+4. An actual fixed-level posterior-source estimate
+
+This section specializes to SU2 and uses only the actual kernel and
+the accepted singleton source/representation budgets. Let
+V_m=number of coarse sites, E_m=4V_m, c_m=columns_m,
+P_m=paths_m, Lambda_m=loopCap_m, delta_m=allowance_m,
+w_m=forcedAllowance_m, and kappa>0 the fixed kernel penalty.
+Throughout sections4--5 take N>m, so the last m+1 to m noise step
+exists. This is automatic eventually in the fixed-m mesh limit.
+Put
+
+ tbar_m=2 kappa hatBeta_(m+1),
+ X_m(v)=coeffSize(v) product_(j=r+1)^m columns_j,
+ A_m=2hatBeta_m[3clip.direct+12clip.linear+12P_m^2+24P_m]
+                                      +4Lambda_m+delta_m. (8)
+
+All these are fixed before N tends to infinity. Coefficient.back,
+reads and the terminal inverse give coeffSize(x_m)<=X_m(v).
+Core removal decreases coeffSize. The remBound budget is at most
+c_m X_m(v). The basis price in Family.Makes.priced cancels the powers
+of threshold in Frame.scaled(threshold^-1); therefore the canonical
+masked core has absolute value at most c_m X_m(v). The regular source
+sum is bounded by the same quantity, so its full exponential entry is
+bounded by (1+2c_m)X_m(v).
+
+For completeness the gas denominator also admits an actual bound.
+Each one-link SU2 noise factor is
+exp[-t(1-Re(VQ^-1))]/z(t), with t=kappa beta(N,p,m+1)<=tbar_m.
+For fixed predictions its ratio at two coarse configurations lies
+between exp(-2tbar_m E_m) and exp(2tbar_m E_m). Mixtures and integration
+preserve these inequalities, hence
+
+ exp(-2tbar_m E_m)<=h_m(U)/h_m(I)<=exp(2tbar_m E_m).        (9)
+
+At I there are no flags, gas=1 and every action curvature/remainder
+vanishes. Thus h_m(I)=exp(v_m V_m). The represented action excluding
+that scalar has absolute value at most A_m V_m: rows have norm<=2P_m;
+each of6 faces/site contributes at most
+clip.direct/2+2clip.linear+2P_m^2;
+cubic/quartic atoms contribute at most24P_m per site, loop atoms at
+most4Lambda_m, and the regular vacuum sum at mostdelta_m. This explains
+every coefficient in(8), including the period-independent path budget.
+Consequently
+
+                   1/gas(U)<=exp[(A_m+8tbar_m)V_m].       (10)
+
+The total absolute forced-vacuum coefficients are at mostw_m V_m.
+The forced source coefficients sum to at mostsqrt(w_m)c_m X_m(v).
+Dropping only compatibility constraints in an ABSOLUTE upper bound,
+the complete marked gas is at most
+sqrt(w_m)c_m X_m(v) exp(w_m V_m).
+Combining(5),(8)--(10) proves the cutoff-uniform estimate
+
+ ||C O_v||_infinity <=a_m^(-d) X_m(v)
+   [1+2c_m+sqrt(w_m)c_m exp{(A_m+8tbar_m+w_m)V_m}].        (11)
+
+This is a genuine fixed-coarse-level, fixed-period estimate for the
+actual posterior source. Its extensive exponential cost is displayed;
+it is NOT a volume-uniform decay or inverse-source estimate.
+
+There is a better bound on the entirely healthy COARSE region
+G_m={flags(threshold_m,U)=empty}. The only admissible gas collection is
+empty, so gas=1 and the marked forced sum is ZERO. The posterior there
+is exactly the canonical core plus the anchored regular source terms.
+
+For a coarse radius R containing the core stencil, discard regular
+terms whose support is not contained in B_R(0). In
+Lattice/Support.coverNumber, the price is the minimum number of native
+B_m-balls with CONNECTED union covering the support. A union of k such
+balls has diameter at most k(2B_m+1)-1 in the native max-distance graph.
+Since every singleton source support contains its origin, a discarded
+support has coverNumber>=R/(2B_m+1). The accepted weighted SumBudget
+therefore gives a gauge-invariant truncated source O_(m,R) satisfying
+
+ sup_(U in G_m)|C O_v(U)-O_(m,R)(U)|
+  <=a_m^(-d)c_m X_m(v) exp[-supportExponent_m R/(2B_m+1)].  (12)
+
+The truncation reads only the radius R+2 inspected halo, accounting
+for the final flag tests in RG/Masks.inspected. Countably many terms
+remain absolutely summable; locality passes to their sum. Constants
+in(12) are independent of N and period whenever the core fits and the
+displayed ball does not wrap. This is an actual good-region source
+locality statement. It proves neither clustering of the pushed law
+nor decay of the joint conditional coefficient in(7).
+
+5. A strict coarse-noise floor, uniform in the cutoff and exterior
+
+The last RG step is a mixture of product link noises conditional on
+its latent finer configuration and its actual tags. Conditional on ANY
+coarse exterior V_(B^c), the remaining links B still have this product
+law, with only the latent mixing distribution changed. For b=|B|,
+0<=price<=2 and z(t)<=1 imply
+
+ mu_m(A_B | V_(B^c)) >=exp(-2tbar_m b) Haar_B(A_B).        (13)
+
+This is valid for every conditional density of the strictly positive
+kernel, and hence almost surely under the same actual law. It is
+independent of N, p, the finer vacuum and the tag choices. It also
+shows why a simple global Doeblin bound is costly: for the full coarse
+configuration the lower factor is exp(-8tbar_m V_m).
+
+For four distinct links of an elementary SU2 plaquette and 0<eta<2,
+the Haar holonomy is Haar. With theta=2asin(eta/2),
+
+ mu_m(chord(U_p)>eta | exterior)
+ >=exp(-8tbar_m)[1-(theta-sin(2theta)/2)/pi] >0.            (14)
+
+Thus the corresponding coarse bad probability cannot tend to zero
+solely by removing the fine cutoff at fixed m. These are the ACTUAL
+accepted coarse fields, not an artificial example. This is no gap
+obstruction: a gapped law can have positive local defect probabilities.
+It rules out only substituting the fine-law vanishing-rarity estimate
+for the noisy coarse law's event.
+
+6. Push fine cluster defects before making a coarse approximation
+
+Let B_(N,p) be an actual FINE-law gauge-invariant bad-cluster event in
+a fixed physical intermediate cell, separated from the source supports.
+For example it may assert a connected microscopic bad cluster crossing
+a positive-width physical buffer. Suppose an actual ordinary-probability
+bound makes P_muN(B)->0 in the mesh-first fixed-period limit, as in the
+parent's joint-chessboard cluster construction. Last round's Wcmain
+source estimate then gives, separately at t and2t,
+
+ |E_muN[theta F tau_t F 1_B]|
+                         <=A_(F,t,p,m) P_muN(B)^(1/K)->0. (15)
+
+The coarse physical cell count K is fixed before the mesh. A growing
+number of microscopic links INSIDE this cell does not invalidate
+locality or the bounded-indicator chessboard argument. The cell must
+still be disjoint from all source supports, including their reflected
+and translated copies. This is a signed expectation estimate.
+
+Now define the complete pushed good and bad coefficients
+
+ J_t^good=C[theta F tau_t F 1_(B^c)],
+ J_t^bad =C[theta F tau_t F 1_B].                          (16)
+
+Their mu_m integrals equal the corresponding original-law integrals
+EXACTLY. Therefore Delta=E_mum[J_t^good-J_(2t)^good]+R,
+where R vanishes by(15). There is no fine-time defect count multiplying
+this error. A finite collection of physical buffer cells is treated by
+the same first-bad partition, at fixed t and period.
+
+This is a valid finite-in-N defect representation. In particular, it
+does not require B to be a function of the noisy coarse field. Replacing
+J_t^good by C(theta F)C(tau_t F) times a guessed coarse good indicator
+would lose both the connected posterior coefficient and correlations
+between the source and B. The normalized conditioning in(2) must remain.
+
+7. The exact unresolved good-part estimate
+
+For ONE m_phys>0 common to the dense renormalized smeared class, what
+is still needed is
+
+ lim_(p volume) lim_(N mesh)
+ |E_mum[J_t^good-J_(2t)^good]|
+                          <=D_F exp(-m_phys t),           (17)
+
+for an unbounded physical time sequence and a finite D_F independent
+of t. Equivalently one may estimate the two exact terms in(7), with
+the same fine-law defect cut. The coarse law, its normalized multipoint
+posterior, and the physical translation all remain specified objects.
+No unknown vacuum is replaced and no scalar effective beta is guessed.
+
+The accepted singleton back/cap bounds prove(11)--(12), but do not
+bound multipoint posterior connected coefficients by their separation.
+Extra/MULTISOURCE_TRAJECTORIES/Localization constructs an EXACT signed
+finite Haar inclusion/exclusion localization of such coefficients and
+explicitly asserts no uniform cluster decay. Its Service.Sale/Expenses
+and Offers ask for additional connected support estimates; they are
+criteria, not consequences of exactness or C.Makes. Thus merely choosing
+a local presentation cannot discharge(17).
+
+Likewise a principal action with short-range curvature couplings can
+still have long-range correlations. The represented metric-zero and
+loop-jet normalizations specify its kinetic readout; they do not prove
+coarse infrared mixing. Stochastic RG smoothing bounds and positivity
+are not estimates on the physical heat semigroup. A complete argument
+must control the retained coarse covariance AND the eliminated joint
+posterior term, or bound their exact sum directly.
+
+All continuum passages retain the order from SwarmContinuumSourceDecay:
+mesh first at each fixed physical period, then the accepted volume
+sequence, then large physical time. The physical lattice limit is the
+possibly mixed table S. Using uncentered dyadic heat differences kills
+every zero-energy sector. Once(17) is proved, the earlier spectral-band
+argument and full-support continuous character decomposition transfer
+the same positive gap to every selected phase. None of those last steps
+requires falsely centering the mixed table by a selected phase mean.
+
+8. Verification
+
+Run python3 scripts/probe_yang_mills_coarse_source_propagation.py and
+python3 -m py_compile scripts/probe_yang_mills_coarse_source_propagation.py.
+All28 high-level cases and compilation pass:4 complete probability-push
+checks,4 physical-marker normalization checks,8 conditional-noise checks,
+5 defect/reflection-scope checks, and7 accepted source-budget checks.
+The finite Q8 model uses Wilson plaquette words and product-noise kernels;
+its chosen predictors are not claimed to be the accepted branch algorithm.
+It tests the normalization and algebra, not a continuum spectral gap.
+
+Parent full analytical review: PASS. Independent swarm analytical review,
+including the primary local source, kernel, support and activity receipts:
+PASS. The last-noise estimates explicitly assume N>m. The parent cluster
+note and local temporal-gauge bridge were independently reviewed as well.
+Finite tests do not establish the missing physical estimate(17).
+Prior hashed artifacts are preserved; no Lean edits, remote jobs,
+commits or pushes are made.

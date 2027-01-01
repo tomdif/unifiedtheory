@@ -1,0 +1,153 @@
+A finite change of Wilson coupling by sparse marks
+18 November 2026
+
+Can a connected-defect estimate propagate strong-coupling mixing into
+the weak-coupling Wilson regime? The following construction implements
+a positive fractional change of coupling and proves a uniform
+exponential bound on the lengths of its marked clusters. The same
+binary marks then give a counterexample to bounding their two-point
+functions by that connectivity. This uses the original SU(2) Wilson
+action and its matched weak-coupling tori.
+
+1. Exact positive change of coupling
+
+Set s_p=1-Re(U_p) in [0,2]. In the homogeneous Wilson measure
+mu_b(dU) proportional to exp(-b sum_p s_p) dHaar, generate
+conditionally independent N_p with Poisson mean d s_p on any
+selected set S of distinct plaquettes, for d>0. Set M_p=1_{N_p>0}.
+Given the mask M, the conditional density on links is proportional to
+
+ exp(-b sum_(p outside S) s_p -(b+d) sum_(p in S) s_p)
+                   times product_(p marked) (exp(d s_p)-1).        (1)
+
+Thus suppressing all marks on S changes exactly those couplings from
+b to b+d. Given counts instead of occupancy the factors on S are
+(d s_p)^(N_p)/N_p!. All weights are positive or zero.
+
+The probability of the homogeneous change on S can be bounded on
+both sides, for weak b along the matched trajectory:
+
+ exp(-C d |S|/b) <= Pr(all S unmarked)
+                      <= exp(-c d |S|/(1+b+d)).                    (2)
+
+Indeed the probability is E_b exp(-d sum_S s_p). Jensen and the
+one-face bound E_b s_p<=C/b give the lower estimate. Its logarithmic
+derivative in d is -sum_S E_(b+d on S) s_p. For any incident link,
+conditioning on the other links gives a spherical exponential density
+with field of length k<=6(b+d). The conditional expected scalar part
+of the plaquette is at most m(k), the mean cosine under this density.
+For S^3 one has 1-m(k)>=c/(1+k): m is continuous and strictly below
+one at finite k, and k(1-m(k))->3/2 by scaling its elementary angular
+density exp(k cos(theta)) sin(theta)^2 dtheta. This proves the upper
+bound on integration. At d=alpha b, alpha>0 fixed, conditioning on
+a common clean change across S therefore costs exponentially in |S|.
+
+2. Subcritical marked clusters at a fractional change
+
+RectangularWilsonCoversAndPerronSources.txt, (1)-(2), gives the strict
+cell exponential estimate in the original homogeneous measure.
+Partition all faces into K fixed classes by orientation and base
+residue modulo a fixed admissible cell width. In a class one can use
+a translated tiling with at most one tested face per cell, strictly
+inside it. For any finite set D of distinct faces apply Holder over
+the K classes and the rectangular bound in each class. This gives,
+for mesh-independent u>0 and C_1,
+
+                  E_b exp(u b sum_D s_p) <= exp(C_1 |D|).           (3)
+
+The cell constants and K are fixed on the matched sequence. Conditional
+independence, 1-exp(-x)<=x, and x<=exp(u x)/(e u) for x>=0 imply
+
+               Pr(all faces in D marked) <= (C_2 d/b)^|D|.          (4)
+
+Use any fixed local plaquette adjacency of uniformly bounded degree z,
+for example sharing an edge. For d=alpha b with z C_2 alpha<1,
+union bounding simple paths of n or more marked faces from a specified
+face gives at most C exp(-c n), uniformly in the regulator. Faces a
+distance J apart in lattice time therefore have marked connection
+probability <= C exp(-c' J). This holds on the torus for J below half
+the temporal circumference. Face independence after averaging over U
+has not been assumed.
+
+3. The same binary marks have a polynomial two-point function
+
+Take parallel spatial plaquettes at temporal separation J. Let k(J)
+be the matching one-color lattice Maxwell covariance, k(0)=1/2
+and k(J)~1/(pi^2 J^4). With d=alpha b, fixed small alpha>0, and
+J=floor(b^eta), 0<eta<1/1920, one obtains on the original matched tori
+
+ Cov(M_p,M_p') ~ [3 alpha^2/(2 pi^4 (1+alpha/2)^5)] J^(-8).       (5)
+
+Here are details of the uniform approximation. Root the two scaled
+imaginary plaquettes sqrt(b) Im U_p in a common color frame as in
+GrowingDistanceNeutralPlaquetteEstimate.txt. Let V be their joint
+six-vector. The covariance matrix Sigma of the limiting Maxwell
+pair has diagonal three-blocks I/2 and cross blocks k(J)I. Set
+epsilon_b=b^(-1/240)(log b)^(1/4). Sections 1-2, (3)-(6), of the
+cited estimate imply for characteristic-function tests
+
+ E[V_j exp(i t.V)] = i (Sigma t)_j E exp(i t.V)
+                                      + O(epsilon_b (1+|t|)).     (6)
+
+Indeed replace V_j by its rooted compact exact-form approximation
+in L^2 using (6) there. Vary each edge against exp(i t.V), which
+has modulus one and coordinate derivative bounded by |t|. The
+Haar integration by parts of (3)-(4) there uses only the first
+test derivative. Its error is bounded by C(1+|t|)R^3/sqrt(b),
+where R=floor(b^(1/16)); replacing h at the tested faces by its
+Maxwell projection adds O(|t| R^-2). The two selected face roots and
+all varying edges use the same enlarged contractible box.
+Differentiate E exp(i lambda t.V) on 0<=lambda<=1. The main term is
+-lambda (t.Sigma t) times that characteristic function. Since Sigma
+is positive semidefinite the integrating factor for the inhomogeneous
+evolution from lambda to 1 has modulus <=1. Thus the difference from
+exp(-t.Sigma t/2) is bounded by C epsilon_b (|t|+|t|^2).
+
+Integrate the characteristic function against a centered Gaussian t
+of covariance alpha I, for either one or both of the two selected
+faces. This evaluates the expectation of exp(-alpha |V|^2/2)
+within O_alpha(epsilon_b). Replacing each |V_p|^2/2 by b s_p costs
+O_alpha(b^-1) by the one-face second moment. From conditional
+independence, Cov(M_p,M_p')=Cov(exp(-alpha b s_p),exp(-alpha b s_p')).
+The joint Gaussian integral and the product of the marginal integrals
+therefore give
+
+ [(1+alpha/2)^2-alpha^2 k(J)^2]^(-3/2)
+                 -(1+alpha/2)^(-3) + O_alpha(epsilon_b).
+
+Taylor expansion in k(J)^2 yields (5) since J^8 epsilon_b tends to
+zero. For fixed J the same formula in the b limit follows directly
+from the fixed-stencil Ward law, without its quantitative version.
+
+Combining (4) and (5) proves that even these binary, single-face
+observables have no cutoff-uniform covariance bound by a constant
+times their probability of marked connection. The exponential cluster
+bound survives a coupling increase of order b; the fluctuating
+background communicates between its disconnected components. Indeed
+condition on the event that the two faces have NO marked connection.
+For each of the three [0,1]-valued tests M_p, M_p', M_p M_p' this
+alters its expectation by at most the original connection probability,
+by splitting the expectation according to that event. The conditional
+covariance therefore differs by at most three times that probability
+and has exactly the same leading coefficient in (5).
+
+4. At all physical times the counts carry the original Wilson heat
+
+For distinct faces the exact identity
+
+                 Cov(N_p,N_q)=d^2 Cov_b(s_p,s_q)                  (7)
+
+holds at every b, separation, and volume. For any finite spatial
+smearing with coefficients w_p, use centered N_p/alpha as an
+estimator of the correspondingly centered b s_p. Conditional
+Poisson variance adds precisely
+
+           alpha^(-1) sum_p |w_p|^2 E_b[b s_p]
+
+to the equal-time squared norm. At disjoint time slices there is
+no such term. Thus the smeared count heat relative to its true
+positive reference is identical to the original smeared Wilson heat
+whenever that reference is nonzero. This equality needs no Ward
+input and holds at physical separations as well. Equation (5)
+tests only aJ -> 0. None of these results estimates that heat at
+large physical time or proves a continuum mass gap.

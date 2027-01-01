@@ -1,0 +1,415 @@
+Whole center-neutral Wilson cuts from an adjoint slab
+19 November 2026
+
+Let P be the stationary, Perron-normalized original SU(2) Wilson
+transfer on a finite spatial torus T_N^3 (N>=8), with coupling b
+multiplying the real half-trace. Work in infinite lattice time.
+Let B=T_N^3 x [-L,L] with L>=4, and let n=2(L+1). Use n ordinary
+ticks with endpoints at -(L+1), L+1; the extra ticks keep all the
+faces of B away from the endpoint insertions. Let F be a bounded
+measurable function of the ENTIRE middle spatial cut, invariant under
+vertex gauge and the three flat spatial center twists. It may depend
+on b,N and on arbitrarily many interacting links. Define f_F(A_B)
+by observing all spacetime adjoints in B and averaging F over a free
+Wilson sign lift IN B, with no fundamental links fixed on either
+temporal boundary. Section 1 specifies this finite average.
+
+Write K[g] for the n-step original path transfer with the bounded
+insertion g, so K[1]=P^n. With absolute constants on the fine tail,
+
+ || P^(L+1) M_F P^(L+1) - K[f_F] || <= ||F||_infty delta_(N,L,b),
+ delta_(N,L,b) <= C(1+N^3(1+L))^4 exp[-c b min(L,N)].             (1)
+
+The norm is on the physical Hilbert space, and signed or complex
+endpoint functions are allowed. The estimate controls a bounded
+operator even if the endpoint functions concentrate on rare cuts.
+It includes full-volume, nonlocal decisions. The switch compares
+signed expectations on its good event; individual free and actual
+lifts need not have the same middle-cut values. For fixed physical
+side, N comparable to 1/a, b comparable to log(1/a), take for
+example L=ceil(sqrt(b)). Then delta=o(a^j) for every fixed j and
+a L -> 0. A sufficiently large FIXED L suffices for any prespecified
+finite power along a trajectory with bounded log(1/a)/b. This is
+a mesh-first estimate; the volume prefactor is explicit.
+
+1. A signed-lift comparison without extra winding observations
+
+On the actual path U let A_e=Ad(U_e). Fix any section to SU(2).
+Given A on B, a free lift V is obtained by summing over one binary
+sign on every link of B, including those tangent to its time
+boundaries, with density proportional to exp[b sum_(p in B) w_p Re V_p].
+Use w_p=1 internally and w_p=1/2 for spatial faces on the temporal
+boundary. Here Re is normalized half-trace. The sum with F(V_0)
+inserted, divided by the same sum without F, defines f_F(A_B).
+It is independent of the section and gauge invariant.
+
+Draw V this way conditional on A_B. Conditional on all adjoints in B,
+on its exterior and on its raw boundary links, the U signs in its
+interior have the genuine Wilson conditional with boundary pinned.
+The V signs have the free conditional just described. Write their
+relative link signs as epsilon and D=d epsilon over F_2. Join two
+disagreeing faces when they belong to one elementary three-cube in B.
+Every connected component is a closed face cochain on B, including
+at the temporal boundary, because every three-cube meets D evenly
+and all of its D faces are connected to each other.
+
+Start at the spatial faces of the middle cut. Call the configuration
+bad if a connected component meeting any of them has at least
+k_0=max(1,floor(c_0 min(L,N))) faces for a sufficiently small absolute
+c_0. Off the bad event, every such component fits strictly inside a
+contractible four-dimensional box in B with a one-cell margin and
+no spatial wrap. This follows by lifting to the covering lattice:
+each adjacency changes coordinates by at most a bounded distance.
+Choose the boxes and primitives by a fixed deterministic rule
+depending only on D. A closed degree-two cochain supported in the
+interior of such a box has a primitive vanishing on the boundary
+because H^2(box,boundary;F_2)=0. Extend each primitive by zero.
+The sum h of the primitives has d h equal to the union of exactly
+the components meeting the middle faces. Simultaneously multiply U
+and V by (-1)^h. This changes no pinned boundary, preserves A,D,
+and at every changed face exchanges the two opposite half-traces;
+the joint Wilson weights are unchanged. Its inverse is itself.
+On the middle cut epsilon+h is now a CLOSED one-cochain, hence a
+vertex coboundary plus a flat class in H^1(T_N^3;F_2). It follows
+that the switch exchanges the two values of F. This step uses
+center neutrality. It would fail, for example, for a single
+fundamental winding trace. No winding ribbon is observed.
+
+2. Suppressing long components with arbitrary endpoint states
+
+Some large components may represent nonzero classes in H^2(B;F_2)
+and cannot individually be erased by changing V. Since D is exact,
+the sum of the classes of all components is zero. The group has
+dimension three as B retracts onto T_N^3. Given any chosen component
+C_1, at most three OTHER components suffice to express its class as
+their sum: select a basis of the span of the remaining classes. For
+zero class none are needed. The union W of the resulting one to four
+disjoint components is an absolute coboundary on B. For a prescribed
+list of these components choose one fixed primitive. With U fixed,
+flip V alone by that primitive on the event the prescribed sets are
+whole components. This is an injection to unrestricted free lifts;
+the primitive may act on boundary links, as permitted by the reference.
+The original weight divided by its flipped weight is precisely
+
+                      exp[-2b sum_(p in W) w_p Re U_p].
+
+Let k=|W|. If sum_W (1-Re U_p)<=k/4 then
+sum_W w_p Re U_p>=k/2-sum_W (1-Re U_p)>=k/4.
+On all remaining U an exponential moment controls the contribution.
+
+Specifically for any set W of k faces in B, the padded n-step
+physical kernel marked by exp[(b/8)sum_W (1-Re U_p)] has norm
+<=exp(C_0 k), C_0=63 suffices. To see this apply the arbitrary-period
+closed-cell moment (5)-(6) in the appendix of
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt. If K_W is
+the marked kernel, Tr[(K_W^* K_W)^j]/Tr[P^(2nj)] is the ordinary
+periodic Wilson moment for the pattern repeated forward and reflected
+in time, with 2j disjoint copies of W (the end padding prevents
+duplicate marks). The estimate there bounds this ratio by exp(2jk C_T)
+with limsup_(j->infinity) C_T<=C_0 at fixed spatial regulator. Taking
+2j-th roots gives the claimed norm for mixed temporal and spatial
+marks, with no constraint on the signs of endpoint test functions.
+
+Therefore the total probability weight for the prescribed components,
+against arbitrary nonnegative unit L^2(pi) endpoint functions at
+the padded cuts, is bounded by
+
+            exp(-bk/2)+exp[C_0 k-bk/32].                            (2)
+
+The unmarked endpoint pairing is <=1 by contraction. This estimate
+does not divide by that pairing or assume vacuum endpoints.
+
+There are at most C N^3 starting faces on the middle cut. Each of up
+to three companions can be rooted at any of O(N^3(1+L)) faces of B.
+On this bounded-degree graph the number of connected sets of size j
+containing a given root is at most C^j by traversal of a spanning
+tree. Compositions of total size k among at most four components
+also cost at most C^k. Summing (2) for k>=k_0 gives the error in
+(1), allowing the constants to cover the floor for small L. On the
+complement of this event the simultaneous switch makes the signed
+integral of F(U_0)-F(V_0) vanish while preserving all endpoint
+insertions. On the bad event take their absolute values and pay
+2||F||_infty. Finally integrate V out. This proves (1).
+
+The same construction controls joint observations at many times.
+Use k disjoint slabs with middle cuts separated by at least 2(L+1)
+ticks; keep the full adjoint path, and at each middle time observe
+the physical spatial configuration modulo the flat center twists.
+In a second experiment keep exactly the same adjoint path, independently
+draw one free sign lift in each of the k slabs conditional on that
+path, and use their middle-cut records. For every bounded joint test
+of all these data the difference of path expectations, also with unit
+L^2 endpoint insertions, is at most k delta ||test||_infty. Indeed
+on the common good event perform all k switches at once. Conditional
+on pinned boundaries these switches preserve the joint weights, and
+they exchange the values of the two entire joint tests. The remaining
+weight is bounded by the sum of the k estimates (2); all unmarked
+propagation farther out is contractive. In particular the two
+stationary data laws have total variation distance <=k delta. With
+L=ceil(sqrt(b)) this tends to zero at fixed physical duration even
+when every available nonoverlapping slab is used. This is closeness
+of two joint laws; the independently sampled signs can differ from
+the original ones on many links.
+
+3. What an entire physical sequence of weak cut fields costs
+
+For a neutral cut indicator F, 0<=f_F<=1. Write tau=n a and let
+u=tau s for a fixed physical field strength s>0. The symmetric block
+transfer P^(n/2) exp(uF) P^(n/2) generates the original occupation
+pressure over nonoverlapping blocks. Its top eigenvalue equals the
+top of exp(uF/2)P^n exp(uF/2). Equation (1) compares it in operator
+norm, to error (exp(u)-1)delta, with the actual block kernel having
+adjoint-only weight 1+(exp(u)-1)f_F(A_B). Pointwise this last weight
+lies between exp(u f_F) and exp(u f_F+u^2/8), by the Bernoulli
+log-moment inequality. These positive kernels have spectral radius
+at least one and commute with spatial gauge and global center.
+They are symmetric by time reflection about the middle slice.
+Their strictly positive Perron eigenvectors are neutral.
+
+Denote by psi_F^cut(u) the first log Perron value and by psi_g^adj(u)
+the log Perron value for the original n-step slab with insertion
+exp(u g(A_B)). Both equal the per-block long-time log growth of the
+successive positive insertions along the stationary Wilson path;
+the latter only requires the actual induced adjoint history law.
+Equation (1) on vacuum endpoints also gives |pi(F)-E f_F|<=delta.
+The centered pressures therefore satisfy
+
+ |[psi_F^cut(u)-u pi(F)] - [psi_(f_F)^adj(u)-u E f_F]|
+                  <= (exp(u)-1+u) delta + u^2/8.                   (3)
+
+This holds uniformly over ALL neutral cut sets F. Dividing by tau
+costs o(1) on the schedule above. There is no division by a possibly
+vanishing connected two-point function, no sum of errors over the
+number of physical time blocks, and no replacement of the induced
+adjoint measure by independent SO(3) Haar links.
+
+There is also a readout for arbitrary slowly confined neutral signs.
+For a neutral partition D with stationary confined paths Q_i and
+per-tick confinement costs eps_i, the adjoint-only f_(1_D) can be used
+as a randomized decoder on each slab. Under Q_i its expected error is
+
+             <= 2[1-exp(-n eps_i)] + exp(n eps_i) delta',           (4)
+
+where delta' has the same form as delta up to absolute constants.
+To check this, the reference Wilson path starts at the SAME confined
+marginal. Its n-step relative entropy cost under Q_i is n eps_i.
+Given all adjoints in B, its raw temporal boundaries and the exterior
+of B through the two padded endpoints, the ordinary sign conditional
+restricted to survival is the Q_i conditional (the Doob endpoint
+factors are then fixed). Denote the ordinary survival probability
+for the unobserved cuts by p. The entropy chain rule gives
+E_Q[-log p]<=n eps_i. Replacing the interior by ordinary signs changes
+the joint law by E_Q(1-p)<=1-exp(-n eps_i). Independently draw the
+free lift V given A_B. The retained-observation comparison between
+the resulting pinned/free pair and the original Q_i/free pair costs
+at most the same total variation. The bad-component bound (2)
+applies to Q_i/free with a factor exp(n eps_i): in its positive path
+integral remove all survival indicators, retaining the two unit
+confined Perron functions at the padded ends. The good switch then
+proves (4). This comparison is independent of the vacuum probability
+of either sign bank. With eps_i=o(a) at each fixed physical side,
+choose L a sufficiently large fixed integer so the crossing term is
+o(a) on the given trajectory. The total misclassification probability
+over O(1/a) prescribed cuts tends to zero by a union bound, even if
+their adjoint slabs overlap. One may use the deterministic decision
+f_(1_D)>=1/2 with at most twice the randomized one-cut error.
+
+4. The remaining neutral spectral question in the induced adjoint law
+
+At each regulator let G range over all gauge-invariant, time-reflection-
+symmetric readings of A_B taking values in [0,1]. The following is a
+single-strength test sufficient for a uniform neutral physical gap:
+
+ for some fixed s>0, on the fine tail and uniformly in the desired
+ physical-volume limit,
+ sup_G [psi_G^adj(tau s) - tau s E G]/tau <= s/6 + o(1).             (5)
+
+Indeed apply (3) and the criterion in
+StationaryWilsonOccupationCostForExactLowEnergyDensities.txt to
+the genuine block transfer P^n, of spacing tau and first neutral
+energy E_1. A state at distance >=1/3 from its block vacuum witnesses
+an excess at least tau(s/3-E_1) in a neutral cut occupation field
+when E_1 is small. Thus (5) implies liminf E_1>=s/6.
+
+Conversely, if there is a uniform neutral gap m>0, (5) holds for
+s sufficiently small depending only on m. Here G may be a whole
+slab reading, not just f_F. Write B_0=P^n, gamma=1-exp(-tau E_1)
+and B_u=K[exp(uG)]. For 0<u<=1 the kernel inequality on positive
+functions gives ||K[G]||<=1 and ||B_u-B_0-uK[G]||<=e u^2/2.
+Writing a unit neutral vector as alpha 1+w, ||w||=x and w centered,
+its B_0 form is at most 1-gamma x^2 and its K[G] form is at most
+E G +2x+x^2. For u<=gamma/2 optimize the quadratic in x to get
+log ||B_u|| <= u E G + (2/gamma+e/2)u^2. The norm equals the top
+Perron eigenvalue since the kernel is symmetric and pointwise
+positive. For tau->0, gamma>=m tau/2 on the fine tail. Taking
+s>0 sufficiently small proves the assertion.
+
+Establishing (5) still requires an infrared estimate on propagation
+by the continuous adjoint variables of the original Wilson measure.
+The finite-lattice replacement (1) and transfer of the occupation
+pressure in (3) eliminate the magnetic lift information for this neutral
+test. The argument supplies neither the required adjoint susceptibility
+bound nor the separate construction and identification of a nontrivial
+four-dimensional continuum theory.
+
+5. An unconditional test on the remaining adjoint law
+
+The weak-pressure test can itself be verified for global nonlinear
+parities of ordinary, thermal-scale ADJOINT plaquette readings. This
+part uses the homogeneous spatial action. Fix any number v>0, for
+example v=1. Choose m>=c V microscopic separated spatial plaquettes
+on the middle cut, with private links such that no action face
+contains two private links and no other tested loop uses one. Put
+
+       T_i = 2 * 1_{ b(1-|Re U_(p_i)|)<=v } - 1.
+
+The absolute half-trace is an adjoint observable (its square equals
+(1+Tr Ad U_p)/4). The threshold is at the scale of ordinary plaquette
+fluctuations. For any subset I and bounded coefficient C depending
+on the entire remaining slab except the private links of I, there
+are constants c_v>0,C_v<infinity, independent of b,N and I, such that
+
+          ||K[C product_(i in I) T_i]|| <= C_v ||C||_infty
+                                                    exp(-c_v |I|)   (6)
+
+for b sufficiently large and I nonempty. The operator norm in (6)
+uses arbitrary unit endpoint wavefunctions. It is not a pointwise
+estimate for every conditioning by a hostile outer configuration.
+
+Proof. Condition on all other links, including temporal connectors
+and the padded outer cuts. The private holonomies are independent,
+each with an S^3 density exp(h.q)/Z(h), |h|<=6b, after absorbing
+the fixed staples and orientation into its field. Fix a large
+absolute K_0 with K_0/32>C_0+1. Call a row good if it gives
+b(1-|Re q|)<=K_0 probability at least 1/4. If at least |I|/2 rows
+are bad, the conditional expected number of failures of this large-cap
+test among the bad rows is at least 3/4 of their number. With probability
+at least 1/2 at least half these rows fail (by the mean, without using
+independence). Thus sum_(i in I) b(1-Re U_(p_i)) >= K_0 |I|/4 with
+conditional probability >=1/2. The padded marked operator moment
+bounds the unnormalized endpoint weight of such environments by
+
+           2 exp[(C_0-K_0/32)|I|].
+
+Here and below arbitrary endpoint functions are bounded by their
+absolute values in the path integral. They are measurable outside
+the private links.
+
+On each good row BOTH outcomes of the target test at v have probability
+at least eta_v>0. For details write t=|h|. Cap estimates on S^3 give
+sup density <=C(1+t)^(3/2). The large-cap set is two caps at +/-1
+of angular radius <=C sqrt(K_0/b) and volume <=C(K_0/b)^(3/2).
+Goodness forces t>=c_(K_0)b at large b. The law concentrates within
+D/sqrt(b) of its mode h/t with probability >7/8 for fixed large D
+depending on K_0: in polar coordinates around the mode, bound the
+density times radial measure by C t^(3/2) theta^2 exp(-c t theta^2).
+As the large caps have probability >=1/4, the mode must be within
+C_(K_0)/sqrt(b) of one of +/-1. In the smaller cap of radius
+sqrt(v/b) around the selected center (+1 or -1) the density is >=c_(K_0,v)b^(3/2):
+use the upper bound C exp(t)t^(-3/2) on Z(h) and the angular distance
+from the mode. This cap lies in the target event and its Haar mass
+is >=c(v/b)^(3/2), giving the positive lower bound for success.
+For failure use, about the same center, the angular annulus from
+3 sqrt(v/b) to 4 sqrt(v/b). For large b it lies outside both target
+caps; its mass is >=c_v b^(-3/2) and the same density lower estimate
+applies with another fixed constant. This proves both bounds even
+for v much smaller than K_0.
+
+On the remaining environments at least |I|/2 rows are good. Conditional
+independence now bounds the modulus of the sign-product mean by
+(1-2 eta_v)^(|I|/2). Adding back the bad-environment estimate proves
+(6). No constants proportional to the surrounding spatial volume enter.
+
+Take k independent binary combinations of the m readings such that
+each nonconstant word character uses at least d>=m/4 readings. The
+random-code existence argument in MacroscopicMagneticParitiesInTheFullWilsonHistory.txt
+permits k=c' m for any sufficiently small constant c'>0. Taking c'
+also below c_v/(8 log 2) gives delta_v=C_v(2^k-1) exp(-c_v d) tending
+to zero exponentially in m. For any bounded joint decision G of those
+k bits and arbitrary retained adjoints outside the private links,
+let q be its average over uniform words at the same retained record.
+One-cut Walsh expansion with (6) gives
+
+                    ||K[G]-K[q]|| <= ||G||_infty delta_v.          (7)
+
+This removes a number of independent parity tests proportional to the
+spatial volume. The conclusion concerns combinations of the thermal
+threshold bits; the original individual readings need not be fair.
+For time-symmetric indicators G the same calculation as (3) gives
+the replacement of their block pressure by that of q, with delta_v
+in place of delta. A balanced decision has q=1/2 and its centered
+pressure excess divided by tau tends to zero for every fixed s.
+Thus (5) holds for these nonlocal tests with access to the other
+adjoint data as side information. It still permits biases residing
+in q or in collective statistics of the original bits with low
+Fourier weight, such as their empirical mean. The proof does not
+control all the supremum in (5).
+
+
+6. Spatially averaged adjoint action tests on the matched trajectory
+
+There is a separate estimate for a more ordinary collective statistic.
+Here invoke the additional microscopic Ward and pressure inputs of
+LocalMagneticWilsonAlgebraInEverySlowState.txt, at fixed physical
+spatial side on its matched meshes. The necessary statement there
+is joint convergence of each FIXED finite rooted spatial graph in
+every normalized state with H<=E, for each fixed physical ceiling E.
+The limit is the common stationary three-color lattice Maxwell field,
+uniformly over all these states and graph translations. No spatial
+long-distance mixing hypothesis for the Wilson ensemble is added.
+
+Let B_N be the fraction, among ALL spatial 12-plaquettes on the cut,
+satisfying b(1-|Re U_p|)<=v for fixed v>0. Put
+p_v=Pr(chi^2_3<=4v) in the normalization in that note. Then
+
+       sup_(||f||=1, H<=E) E_(|f|^2 pi) |B_N-p_v|^2 -> 0.          (8)
+
+In fact tile most of the spatial torus by disjoint boxes of a fixed
+large side R. Any face crossing a box boundary may also be dropped:
+the discarded fraction is O(1/R+R/N). The square of the average of
+the kept block discrepancies is bounded by the average of their
+squares by convexity, even for a spatially inhomogeneous state.
+For each fixed R, the expectations of those squares converge uniformly
+to their single-box Maxwell value. The threshold boundary has Gaussian
+measure zero, since each local scaled curvature has three components
+of variance 1/2 and scaled price |X|^2/2. The discarded plaquettes change the global average
+by at most their fraction. The Maxwell block variance tends to zero as R tends to
+infinity: its spatial covariances of separated plaquette components
+tend to zero by Fourier transformation of the bounded four-dimensional
+transverse projector and the Riemann-Lebesgue lemma. The separated
+finite Gaussian vectors thus tend to independent ones; their bounded
+threshold-indicator covariances tend to zero as well. Averaging these
+bounded covariances over pairs in a growing box gives the assertion.
+Take the mesh limit first, then R to infinity. This ordering avoids
+assuming uniform microscopic Gaussian errors for a volume-sized
+array or any correlation bound between different Wilson boxes.
+
+Consequently the adjoint weak-pressure criterion holds for every cut
+field G=g(B_N) with g:[0,1]->[0,1] uniformly equicontinuous on the
+chosen family, and for one-sided threshold indicators a fixed distance
+from p_v. To verify this in the actual clock, (8) implies
+||Pi_E (M_G-pi(G)) Pi_E||->0 for each fixed E, uniformly over such g
+(with a common margin in the threshold case). For a fixed s>0 denote
+this norm by e_E. Splitting a unit vector into its H<=E and H>E parts
+with high norm x gives the following variational bound for E>s:
+
+ sup spec(s M_G-H)-s pi(G)
+     <= s e_E + sup_(x>=0)[2sx-(E-s)x^2]
+      = s e_E + s^2/(E-s).
+
+For the n-step slab pressure take a unit vector z, w=exp(-tau H/2)z.
+One has 1-||w||^2>=tau <w,Hw> by spectral calculus. Also
+exp(tau s M_G)<=1+tau s M_G+(exp(tau s)-1-tau s)I.
+Using the preceding variational bound and sup spec(sM_G-H)>=0 gives
+
+ psi_G^cut(tau s)/tau <= sup spec(s M_G-H)
+                              +(exp(tau s)-1-tau s)/tau.
+
+The stationary exponential-moment Jensen bound gives the lower value
+s pi(G). At fixed E first pass to the fine mesh and then send E to
+infinity. Hence the centered pressure excess divided by tau tends to
+zero for these spatially averaged adjoint tests. The argument leaves
+open thresholds approaching p_v inside the shrinking fluctuation
+window, readouts of B_N sensitive to vanishing changes, and signals stored
+in other macroscopic correlations. In particular microscopic
+self-averaging does not establish an exponential late-heat bound.

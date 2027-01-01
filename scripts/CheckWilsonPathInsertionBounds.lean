@@ -1,0 +1,9 @@
+import UnifiedTheory.Audit.WilsonPathInsertionBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPathInsertionBounds.endpoint_charge
+#print axioms UnifiedTheory.Audit.WilsonPathInsertionBounds.removed_middle
+#print axioms UnifiedTheory.Audit.WilsonPathInsertionBounds.derivative_charge
+#print axioms UnifiedTheory.Audit.WilsonPathInsertionBounds.short_test
+#print axioms UnifiedTheory.Audit.WilsonPathInsertionBounds.restored_partner
+#print axioms UnifiedTheory.Audit.WilsonPathInsertionBounds.same_term
+#print axioms UnifiedTheory.Audit.WilsonPathInsertionBounds.missing_power

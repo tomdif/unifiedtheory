@@ -1,0 +1,159 @@
+PROJECTED CONTINUUM STATES AND THE WORLDLINE CONDITIONAL VARIANCE SCALE
+
+18 November 2026. An exact Gaussian diagnostic for section 5 of
+ExponentialTemporalScreeningOfAConditionedWilsonLink.txt. This is not
+a Wilson counterexample and makes no claim about the Yang--Mills gap.
+It tests the proposed averaged lower bound I >= gamma a log(beta)
+on physical low-energy states, with the complete retained history
+observed. The diagnostic includes a neutral, zero-momentum EXACT
+transfer eigenstate; it is not a bare ultraviolet source estimate.
+
+1. A LOCAL, ISOTROPIC, REFLECTION-POSITIVE CONTINUUM REGULATOR
+
+Take an even periodic spatial cubic lattice of side N=P/a, infinite
+integer time, and three independent real fields phi_x^A(t), A=1,2,3.
+For mu>0 use the original positive Gaussian action
+
+ (beta/2) sum_(t,x,A) [(phi_x^A(t+1)-phi_x^A(t))^2
+       +sum_(j=1)^3 (phi_(x+e_j)^A(t)-phi_x^A(t))^2
+       +(a mu)^2 phi_x^A(t)^2].                                  (1)
+
+The transfer is obtained by splitting the spatial potential equally
+between adjacent slices. Its Perron transform is the stationary
+Gaussian Markov chain. Beta>0 is arbitrary and may follow
+beta=c log(1/a). Rescaling every field by sqrt(beta) removes beta
+from all normalized formulas below; no asymptotic replacement of
+the interacting law or of its normalizers is involved.
+
+For a normalized real spatial Laplacian eigenvector of eigenvalue
+lambda_sp, put kappa=lambda_sp+(a mu)^2 and let X(t) be its field
+mode in one color. Elementary Fourier integration in time gives
+
+ v(kappa)=E X(0)^2=1/[beta sqrt(kappa(kappa+4))],
+ E X(0)X(n)/v(kappa)=exp[-e(kappa)|n|],
+ e(kappa)=2 asinh(sqrt(kappa)/2).                                 (2)
+
+For example the time precision is beta[kappa+2-2 cos(omega)];
+integrating its reciprocal gives (2). Thus the normalized Hermite
+polynomials of X are exact eigenfunctions of the ground-state
+Markov transfer, with eigenvalues exp[-j e(kappa)], j=0,1,... .
+Physical Hamiltonian energies divide e by a. At fixed mu the
+one-particle threshold tends to mu, independently of beta.
+
+2. AN EXACT NEUTRAL STATE ALREADY INSIDE THE PHYSICAL BAND
+
+Use the zero spatial mode X_A=V^(-1/2) sum_x phi_x^A(0), V=N^3,
+and set kappa_0=(a mu)^2 and v=v(kappa_0). The slice function
+
+        f=[sum_(A=1)^3 X_A^2-3v]/(sqrt(6) v)                     (3)
+
+has mean zero, norm one, is invariant under global O(3) color
+rotations and phi->-phi, and has spatial momentum zero. It is an
+EXACT eigenfunction with physical energy
+
+              E_a=2 e(kappa_0)/a -> 2 mu.                        (4)
+
+Consequently every spectral cutoff above E_a leaves f unchanged.
+Positive physical heat preparation multiplies f by a scalar, which
+also disappears on renormalizing it to norm one. These operations
+cannot improve the conditional-variance calculation by eliminating
+ultraviolet components: there are no such components in (3).
+
+3. OBSERVE THE ENTIRE COMPLEMENT OF AN INDEPENDENT COLOR CLASS
+
+Let S be an independent set of the spatial nearest-neighbor graph.
+Let Xi_S contain ALL field values at all times on its complement.
+Conditioning (1) on Xi_S leaves independent scalar time chains at
+the sites x in S and in each color. Their forcing depends on the
+actual observed history, but their conditional covariance does not.
+Their time precision is beta[8+(a mu)^2-2 cos(omega)], so their
+time-zero conditional variance is exactly
+
+        c_a=1/[beta sqrt((6+(a mu)^2)(10+(a mu)^2))].               (5)
+
+It follows that the conditional variance of each X_A is
+w_S=(|S|/V)c_a. Write r_S=w_S/v. The three conditional means of X_A
+are independent centered Gaussians of variance v-w_S; their residuals
+are independent Gaussians of variance w_S. Therefore the law of total
+variance, with no upper bound or comparison loss, gives
+
+ I_S(f):=E Var(f | Xi_S)=1-(1-r_S)^2=2r_S-r_S^2,
+
+ r_S=(|S|/V) sqrt[(a mu)^2((a mu)^2+4)] /
+                         sqrt[(6+(a mu)^2)(10+(a mu)^2)].          (6)
+
+For the two bipartite classes |S|/V=1/2, so their averaged variance
+has the same value and
+
+ I_avg(f)=2a mu/sqrt(60)+O(a^2)
+        =a E_a/sqrt(60)+O(a^2).                                  (7)
+
+Stationarity makes the average over the two source times in the
+Wilson definition of I identical to this single-time quantity.
+More generally for any partition into k independent classes,
+the first term in the average (6) is 2/k times the common covariance
+ratio. The sum of squared fractions changes only the O(a^2) term.
+
+For L=ceil(A log(2+beta)), fixed A>0, beta->infinity, and fixed
+physical mu>0, equations (4)-(7) imply
+
+                  I_avg(f)/(a L) -> 0.                           (8)
+
+This holds even though the model has a strictly positive physical
+gap. The desired lower bound by gamma a log(beta) is consequently
+substantially stronger than the existence of a gap. It does not
+follow from locality, isotropy, reflection positivity, neutral color
+invariance, exact low-energy projection, or strong screening of
+each conditioned worldline. Varying mu through arbitrarily small
+positive values also shows that these structures do not supply
+a common positive physical coefficient in (7).
+
+The band quantifier matters: the test uses any fixed spectral band
+that CONTAINS E_a. It says nothing against a statement restricted
+to an empty band below an existing gap. For a direct uniform-volume
+low-energy test one may choose mu(P)=1/P, first take a->0 at each
+fixed P, and then let P->infinity. The exact neutral energy tends
+to zero as 2/P and I_avg~2a/(sqrt(60)P), while the conditioned
+independent-worldline mass and its fine-time screening rate remain
+uniformly positive. This is an ordered-limit diagnostic, not an
+exchange of the mesh and volume limits.
+
+4. EXACT RANDOM-DELETION AND SPATIAL-BLOCK FORMULA
+
+There is a useful generalization which identifies the length scale.
+For ANY deleted spatial subset S, let D_S be the principal minor
+of the full nearest-neighbor spatial Laplacian. The observed boundary
+is retained, so this is the Dirichlet matrix, not the Laplacian with
+deleted boundary bonds. Set K_S=D_S+(a mu)^2 I and u_S=V^(-1/2)1_S.
+The conditional covariance at time zero is exactly the matrix
+
+       C_S=beta^(-1)[K_S(K_S+4I)]^(-1/2).                         (9)
+
+For the state (3), replace w_S in (6) by u_S^T C_S u_S; the same
+formula I_S=2r_S-r_S^2 remains exact. This includes averaging over
+a random deletion S chosen independently of the Gaussian field.
+It does not assume that the conditional field values are independent.
+
+If all deleted components satisfy lambda_min(D_S)>=c/R^2, as for
+disjoint boxes of at most R sites per side with their full boundaries
+retained, functional calculus in (9) gives
+
+ C_S <= C R/beta,
+ r_S <= C a mu R |S|/V                         (a mu <=1).         (10)
+
+Thus bounded microscopic components give innovation O(a E_a),
+not O(a log(beta)). Enlarging them to R~log(beta) can supply that
+factor, but also changes their conditional temporal scale: the
+smallest hidden frequency is of order 1/R. For an R-cube this follows
+from the exact Dirichlet eigenvalues; its lowest conditional mode
+correlates over O(R) fine time ticks. The spatial innovation and
+the conditional temporal memory must be estimated together.
+
+Equations (6) and (9) give concrete tests for proposed randomized
+deletions, capacities, and multiscale variance inequalities. They
+do not rule out additional non-Gaussian Wilson information. They
+show precisely where such information must enter an estimate on
+the projected physical states rather than on bare local words.
+
+All statements are analytical. No formal source, verification report,
+or repository mass-gap status has been changed.

@@ -1,0 +1,14 @@
+import UnifiedTheory.Audit.WilsonSeamFluctuations
+
+#print axioms UnifiedTheory.Audit.WilsonSeamFluctuations.deletion_fraction
+#print axioms UnifiedTheory.Audit.WilsonSeamFluctuations.deleted_product
+#print axioms UnifiedTheory.Audit.WilsonSeamFluctuations.root_square
+#print axioms UnifiedTheory.Audit.WilsonSeamFluctuations.pair_bound
+#print axioms UnifiedTheory.Audit.WilsonSeamFluctuations.omitted_tuple_tail
+#print axioms UnifiedTheory.Audit.WilsonSeamFluctuations.upper_tilt
+#print axioms UnifiedTheory.Audit.WilsonSeamFluctuations.lower_tilt
+#print axioms UnifiedTheory.Audit.WilsonSeamFluctuations.signed_budget
+#print axioms UnifiedTheory.Audit.WilsonSeamFluctuations.truncation_exponents
+#print axioms UnifiedTheory.Audit.WilsonSeamFluctuations.local_growth
+#print axioms UnifiedTheory.Audit.WilsonSeamFluctuations.quadratic_margin
+#print axioms UnifiedTheory.Audit.WilsonSeamFluctuations.restoration_margin

@@ -1,0 +1,211 @@
+Local signed Wilson observations from the isotropic cube excess
+
+1. A relative entropy bound with no outer-volume factor
+
+Use raw homogeneous isotropic SU(2) Wilson partition functions at
+the same cutoff and coupling. Take an n^4 torus with n=2l and a
+rectangle with sides N_i=q_i n, q_i positive integers; put Q=prod q_i.
+Work with site reflections in the boundaries of cells of side l.
+The reference cube contains m=16 cells and the rectangle contains
+m Q. A given cell function on the larger lattice is identified with
+the same function of the original links on the reference cell. Call
+the corresponding expectations E_L and E_s. Define
+
+  delta_L=log Z(n^4)-Q^(-1)log Z(N_0,N_1,N_2,N_3)>=0.
+
+By directional Schatten monotonicity (IsotropicWilsonPressureAndThe-
+LogarithmicClock.txt, sec. 1), if N_i<=N then delta_L<=delta_b(n,N).
+The relative entropy of the COMPLETE local marginal obeys
+
+    D_KL(mu_L^cell || mu_s^cell) <= delta_L.                       (1)
+
+In particular a bounded signed test has expectation difference at most
+its oscillation times sqrt(delta_L/2) by Pinsker. This uses a total
+cube free-energy excess. No additional (N/n)^3 or (N/n)^4 multiplies it.
+
+For proof, start with any bounded real numerical cell test f and
+disseminate it by alternating site reflections in all four directions.
+Use the reflected orientation of the entire test (including oriented
+links and any tensor signs induced by that reflection). Insert the
+factor exp(f_cell/m) in every cell. In any axis a two-cell-period
+transfer of the marked integral has the form A A* (or A* A):
+the two half-slab insertions are site reflections. Assign to each
+boundary the two usual magnetic half-weights. All insertions lie in
+the respective closed slabs; shared spatial cut data may appear in
+both adjacent factors. Reverse the oriented links on reflection.
+Ordinary unprojected cut integration with the temporal gauge links
+retained gives precisely the slab kernel and its adjoint. Equivalently
+one may use the physical Hilbert space for gauge-invariant insertions.
+Changing the number of two-cell periods in that axis decreases the
+log partition per two-cell period by Schatten norm monotonicity.
+Apply successively in the four axes. Thus the fully marked log partition
+on the rectangle divided by Q is <= the fully marked log partition
+on the reference cube. Jensen on the large unmarked law bounds
+Q^(-1)log E_L exp(sum f_cell/m) below by E_L f. Holder on the small
+unmarked law bounds log E_s exp(sum f_cell/m) above by log E_s exp(f).
+Spatial and temporal reflections and translations preserve the
+unmarked expectations. Subtract the unmarked partitions, obtaining
+E_L f-log E_s exp(f)<=delta_L. The variational formula for relative
+entropy now gives (1). No trial deformation is applied to the
+continuum theory.
+
+2. A signed estimate in terms of separated copies
+
+For a real cell test X, write
+
+    B_s(X)=[ E_s prod_(m reflected cells) X_cell ]^(1/m).
+
+The radicand is nonnegative by reflection, including for signed
+tests. The homogeneous Wilson chessboard inequality gives for every
+local real F, x=F-E_s F,
+
+   |E_L F-E_s F| <= K(delta_L) B_s(x),
+   K(v)=2 exp(v) sqrt(1-exp(-v)) <=2e sqrt(v) for 0<=v<=1.        (2)
+
+This estimate can be used for cutoff-dependent signed stencils when
+the right side is bounded after their physical normalization. The
+moment in B_s uses geographically distinct reflected source copies;
+if the stencil is buffered off the reflection planes there are no
+coincident products. No bound on a coincident raw sixteenth moment
+is part of (2).
+
+Here are details of the two reflection steps for signed insertions.
+For any placement of possibly different real tests, cut perpendicular
+to one coordinate. Their product inside each successive strip defines
+a real, possibly signed, transfer A_i. Schatten Holder gives
+|Tr(prod A_i)| <= prod_i [Tr |A_i|^t]^(1/t), where t is the even
+number of strips in that coordinate. Each factor is the same strip
+and its reflected adjoint repeated t/2 times. A cyclic change interchanges
+A_i A_i* and A_i* A_i. Repeat down the other axes, reflecting the
+whole already disseminated strip at each step. Site reflections in
+distinct coordinates commute. Thus each original block contributes
+one factor of its fully disseminated partition to the reciprocal
+power of the number of blocks. Dividing by the positive unmarked
+partition gives the normalized chessboard bound. This argument does
+not require cell weights to be positive functions. All tests at
+finite Wilson cutoff in this note can first be taken bounded. For
+unbounded raw tests one must justify approximation of the relevant
+integrals or work with the stated finite-cutoff bounded stencils.
+
+Apply chessboard on the large rectangle to the single test 1+t x
+and empties. The fully disseminated signed transfer along every axis
+is again A A*, hence its partition satisfies the SAME cycle comparison
+as in sec. 1. On setting d=E_L F-E_s F these two operations give
+
+     |1+t d|^m <= exp(delta_L) E_s prod_cells (1+t x_cell).        (3)
+
+For the small-cube polynomial on the right the constant is one, the
+linear coefficient is zero, and the absolute jth coefficient is
+at most binom(m,j) B_s(x)^j: apply the small-cube chessboard bound
+to each subset before summing. If B=B_s(x)>0 choose t of the sign
+of d with m |t|B=sqrt(1-exp(-delta_L)). Bernoulli bounds the left
+from below by 1+m |t d|. The polynomial is at most
+1+exp(m|t|B)-1-m|t|B <=1+(m|t|B)^2 for m|t|B<=1. Rearranging gives
+(2). If delta_L=0 let t tend to zero; if B=0 allow every t in (3).
+Both give d=0 in the corresponding case. By applying the inequality
+to real and imaginary parts one also controls complex source tests.
+
+For real A,B supported collectively in the cell let A_0=A-E_s A,
+B_0=B-E_s B, Y=A_0 B_0. With covariance in the indicated true law,
+
+ |Cov_L(A,B)-Cov_s(A,B)|
+  <= K(delta_L) B_s(Y-E_s Y)
+         + K(delta_L)^2 B_s(A_0) B_s(B_0).                         (4)
+
+This follows by expanding the two means around the small-cube means.
+Any nonzero common normalization can be divided out explicitly.
+The claim is not an unrestricted comparison of unbounded source
+probabilities after division by a vanishing source norm.
+
+For the actual different-clock comparison take intermediate sides
+(n,N,N,N) and (N,N,N,N) with n dividing N. They are both covered by
+secs. 1-2 with the SAME reference n^4 and delta_L<=delta_b(n,N).
+Triangle comparison of (2) or (4) bounds the signed local difference
+of these two circles without a growing factor in the outer spatial
+volume. The complete collection of marks must fit in one reference
+cell, up to the buffered finite refinements described next. This
+argument does not equate independent energy spectra on different
+spatial volumes. If divisibility is used on a cofinal subsequence the
+original source limits must apply to that same subsequence.
+
+3. Uniform receipts from fixed separated stencils
+
+For (2) only B_s(x) is needed; for (4) the displayed three seminorms
+suffice. Chessboard and the expansion of a fully disseminated sum
+give the triangle inequality B_s(F+G)<=B_s(F)+B_s(G). In particular
+B_s(F-E_s F)<=2 B_s(F). This also follows by applying chessboard
+to each mixed subset of F and G copies. When all the required
+unnormalized disseminated moments are already uniformly bounded,
+no other continuum input for their use in (2)-(4) is needed.
+
+The following gives a way to verify that boundedness using fixed,
+separated physical source receipts. Suppose a cell contains a single
+compact physical mark, buffered by fixed positive physical margins
+along any axis that is to be compressed. After full dissemination
+in those axes there can be large gaps between reflected copies around
+the growing small torus. One may close the gaps before invoking fixed-
+source convergence. In one chosen axis the partition has the form
+
+     ||T^(g_0/2) S T^(g_1/2)||_(2m')^(2m'),
+
+where there are 2m' alternating copies of a marked strip operator S
+and S*, g_0,g_1>=0 are the alternating empty lengths, and T is the
+unmarked positive transfer in this direction. S includes fixed
+positive margins on BOTH sides of the mark and all its disseminated
+copies in the transverse directions. Put q=g_0/(g_0+g_1) if both
+gaps are positive. Then the last display is at most
+
+   [Tr T^(m'(g_0+g_1)) (SS*)^m']^q
+       [Tr T^(m'(g_0+g_1)) (S*S)^m']^(1-q).                       (5)
+
+For proof, polar-decompose S=V|S|, and write it as
+(SS*)^(q/2) V (S*S)^((1-q)/2). Holder uses Schatten exponents
+2m'/q and 2m'/(1-q), with ||V||<=1. For the first factor the
+Araki--Lieb--Thirring trace inequality, at exponent m'/q>=1, gives
+
+ ||T^(g_0/2)(SS*)^(q/2)||_(2m'/q)^(2m'/q)
+      <= Tr T^(g_0 m'/q) (SS*)^m'.
+
+Apply the corresponding inequality to the second factor and use
+g_0/q=g_1/(1-q)=g_0+g_1. Zero gaps follow directly by cyclicity or
+the one-sided inequality; if both are zero there is nothing to
+compress. Nonintegral intermediate powers are used only in operator
+inequalities. The traces at the two ends of (5) have integral
+physical path lengths whenever the original gaps and marked strip
+do, and the *total period is unchanged*. The empty steps now form
+one gap, and all marked copies remain separated by their fixed
+buffers. Upper-bound the geometric mean by the larger endpoint.
+
+Carry out (5) successively in every required axis. Each operation
+moves an entire array in one direction coherently and leaves
+alternating reflection in the other directions intact. In the end
+only finitely many compact arrangements of the original mark and
+its reflected translates remain, with all relative distances fixed
+in physical units (use aligned margins or the admitted rounding
+receipts). Thus uniform absolute expectations of these fixed,
+separated multiple-source words on the original growing tori
+suffice. The hypothesis is about those specific Euclidean words;
+an OS norm bound for a single source alone is not such a receipt.
+
+If the original cell mark is a product of several separated compact
+stencils, with distances growing with the comparison period, it need
+not have fixed width. Instead refine the cell grid in the separating
+direction into a FIXED number of equal reflection cells so that each
+stencil lies with fixed positive margins in a distinct refined cell.
+Use the multi-function chessboard bound on the small torus to bound
+the old disseminated product by the product of the refined individual
+seminorms, with the powers given by how often each factor is used.
+The empty positions cost one. Reflected placements of each component
+give identical single-component estimates up to reflection or choice
+of orientation. Each individual stencil now has fixed width and a
+fixed number of copies. Apply (5). For example, two time-separated
+marks in different subcells need only separately controlled compact
+reflected preparations, rather than a new uniform estimate on their
+variable separation. If such a fixed buffered refinement or uniform
+moment information is unavailable, retain the explicit right sides
+of (2)-(4).
+
+All bounds concern the original interacting Wilson measures. The
+conditional gain is the removal of the factor (N/n)^3 in the local
+signed comparison. No exponential upper bound for the isotropic
+total cube excess on the matched continuum trajectory is proved here.

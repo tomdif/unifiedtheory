@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "status": "diagnostic_checks_passed",
+  "script_sha256": "c2038111d60cac138b164ab070ea018d66812c65bf2524f2abb6a0f259ab812e",
+  "numpy_version": "1.26.4",
+  "model": "4D periodic Gaussian link potential; zero modes removed",
+  "covariance": "delta_mu_nu * inverse_lattice_laplacian / beta",
+  "nonabelian_wilson_law": false,
+  "actual_evolved_law": false,
+  "lean_verified": false,
+  "mass_gap_proved": false,
+  "actual_predicted_loop_moment_refuted": false,
+  "weighted_majorant_gaussian_obstruction": "For C>=2R and normalized frame weights, log M >= 8*beta*penalty*(1-exp(-L/(8*beta))). This diverges when both beta and L diverge, independently of J.",
+  "derivation": "The loop current is conserved, has squared norm 4L and zero constant modes. Nonzero lattice-Laplacian eigenvalues are <=16. Thus Var(theta)>=L/(4beta). Gaussian E cos(theta)=exp(-Var(theta)/2). Translation invariance and normalized weights give E R=2*(1-exp(-Var(theta)/2)). Apply C>=2R and Jensen to M.",
+  "averaged_proxy_uniform_bound": "For the circulation averaged before exponentiation, sigma^2=beta*Var(mean theta)<=1: |loop_current(k)|^2<=L^4*lambda(k), and Parseval gives mean_k |sampling_filter(k)|^2=sum_y weight(y)^2<=L^-4. For 0<penalty<1/8, E exp(4*beta*penalty*chord(exp(i*mean theta))^2)<=(1-8*penalty)^(-1/2). This is a Gaussian proxy, not the nonlinear YM predictor, and is not Lean verified.",
+  "averaged_proxy_uniform_moment_upper": 1.0425720702853738,
+  "group_average_radial_barrier": "For the actual cancellation-preserving SU2 cost evaluated under this Gaussian comparison input, real(encode(connector_loop))=cos(theta), even with tag-dependent conjugating frames. Jensen yields Mavg>=exp(4*beta*penalty*(1-exp(-L/(8*beta)))^2). In the regime L/beta->0 this lower exponent is asymptotic to penalty*L^2/(16*beta). This is a necessary-condition diagnostic, not a uniform upper bound, not a Wilson/evolved-law obstruction and not Lean verified.",
+  "fixed_frame_directional_bound": "Let Z=sum_y w_y exp(i theta_y), m=E Z=exp(-v/(2 beta)), v=beta Var(theta_y), with fixed commuting frames. Set H=|Z/|Z|-1|^2 for Z!=0 and H=4 at zero. If K=beta*||Cov(theta)||op*sum_y w_y^2<=1 and 64*penalty*K<m^2, then E exp(4*beta*penalty*H)<=(1-64*penalty*K/m^2)^(-1/2). Thus v/beta<=B and penalty<exp(-B)/64 suffice uniformly, using K<=1. This analytic argument is not Lean verified and does not control actual configuration-dependent connector frames or squared dispersion.",
+  "fixed_frame_directional_derivation": "Each real coordinate of Z has Euclidean gradient norm <=||w||2. Gaussian concentration gives centered coordinate sub-Gaussian proxy K/beta. For a centered sub-Gaussian X with this proxy, an auxiliary normal integral gives E exp(c*beta*X^2)<=(1-2*c*K)^(-1/2). Cauchy-Schwarz controls the two coordinates without independence. Radial projection gives H<=4*|Z-m|^2/m^2, including Z=0. Taking c=16*penalty/m^2 yields the bound. The covariance eigenvalue is |loop_current(k)|^2/(beta*lambda(k))<=L^4/beta, and sum w^2<=L^-4.",
+  "gaussian_concentration_source": "https://elliotpaquette.github.io/high-dimensional-probability/lectures/11-gaussian-concentration.html",
+  "directional_law_bridge_proved": false,
+  "refined_dispersion_necessary_condition": "Cref=min(Cavg,Cdir)>=(50+4/predictor_cut^2)*B2. Under the normalized joint input/frame-tag law nu, Jensen therefore gives log Mref>=2*beta*penalty*(50+4/predictor_cut^2)*sum_e (E_nu D_e)^2. Radial projection removes one loop-term obstruction but leaves a squared-dispersion moment requirement. This displayed consequence is not a separately audited Lean endpoint.",
+  "straight_connector_scope": "Fixed identity frames and commuting Gaussian straight open transports only; not actual selected connector frames. For C(y)=beta Cov(eta_0,eta_y), exact E D=sum_y (w autocorrelation)(y)*(1-exp(-(C(0)-C(y))/beta)). Finite FFT values check the formulas; the separate analytic lower-bound argument is not Lean verified. No Wilson/evolved-law counterexample follows.",
+  "straight_connector_geometric_lower": "For every period>L, J>=1, beta>0 and L>1 in this fixed-frame Gaussian model, E D>=(1-L^-3)*(1-exp(-L/(16*beta))). Two translated straight currents on different transverse lines have disjoint support; their difference has norm squared 2L and zero constant modes. Since lambda<=16, Var(eta_y-eta_z)>=L/(8*beta). Independent sampling has transverse-line collision probability <=L^-3. The Gaussian cosine formula gives the bound. Consequently a model cost Cref>=K2*sum of four D_e^2 obeys log E exp(2*beta*penalty*Cref)>=8*beta*penalty*K2*(1-L^-3)^2*(1-exp(-L/(16*beta)))^2. When L/beta->0 this is asymptotic to penalty*K2*L^2/(32*beta); along beta,L->infinity, uniform boundedness requires L^2/beta bounded. This model result is analytic, not Lean verified, and does not identify the actual selected frames.",
+  "straight_connector_diagnostics": [
+    {
+      "period": 32,
+      "block_length": 3,
+      "averaging_depth": 4,
+      "beta_times_straight_phase_variance": 0.5997928946914164,
+      "beta_times_averaged_straight_phase_variance": 0.018652412386528528,
+      "sampling_transverse_collision_probability": 0.004803222991130965,
+      "results": [
+        {
+          "beta_power": 1,
+          "beta": 3.0,
+          "expected_dispersion": 0.17605932704692803,
+          "geometric_expected_dispersion_lower": 0.05834297654998628,
+          "beta_times_squared_geometric_lower": 0.010211708738136748,
+          "beta_times_squared_expected_dispersion": 0.0929906599206515
+        },
+        {
+          "beta_power": 2,
+          "beta": 9.0,
+          "expected_dispersion": 0.06252483430288942,
+          "geometric_expected_dispersion_lower": 0.019854195755102066,
+          "beta_times_squared_geometric_lower": 0.003547701801737216,
+          "beta_times_squared_expected_dispersion": 0.035184194141434
+        },
+        {
+          "beta_power": 3,
+          "beta": 27.0,
+          "expected_dispersion": 0.02129307541730498,
+          "geometric_expected_dispersion_lower": 0.006664076861177172,
+          "beta_times_squared_geometric_lower": 0.0011990678511152786,
+          "beta_times_squared_expected_dispersion": 0.012241666639630017
+        }
+      ]
+    },
+    {
+      "period": 32,
+      "block_length": 5,
+      "averaging_depth": 4,
+      "beta_times_straight_phase_variance": 1.0767828705040714,
+      "beta_times_averaged_straight_phase_variance": 0.015066189119695327,
+      "sampling_transverse_collision_probability": 0.0009326435607762682,
+      "results": [
+        {
+          "beta_power": 1,
+          "beta": 5.0,
+          "expected_dispersion": 0.19129899360157773,
+          "geometric_expected_dispersion_lower": 0.06010224168903202,
+          "beta_times_squared_geometric_lower": 0.018061397280234093,
+          "beta_times_squared_expected_dispersion": 0.18297652476488238
+        },
+        {
+          "beta_power": 2,
+          "beta": 25.0,
+          "expected_dispersion": 0.041578856784138786,
+          "geometric_expected_dispersion_lower": 0.012322821910069623,
+          "beta_times_squared_geometric_lower": 0.003796298495682299,
+          "beta_times_squared_expected_dispersion": 0.0432200332868981
+        },
+        {
+          "beta_power": 3,
+          "beta": 125.0,
+          "expected_dispersion": 0.008457736909875198,
+          "geometric_expected_dispersion_lower": 0.0024769025817195566,
+          "beta_times_squared_geometric_lower": 0.0007668807999161257,
+          "beta_times_squared_expected_dispersion": 0.00894166420458316
+        }
+      ]
+    },
+    {
+      "period": 32,
+      "block_length": 9,
+      "averaging_depth": 4,
+      "beta_times_straight_phase_variance": 2.05025446686157,
+      "beta_times_averaged_straight_phase_variance": 0.008790108314832495,
+      "sampling_transverse_collision_probability": 0.00015373506548036994,
+      "results": [
+        {
+          "beta_power": 1,
+          "beta": 9.0,
+          "expected_dispersion": 0.20293943946536439,
+          "geometric_expected_dispersion_lower": 0.06050382753331911,
+          "beta_times_squared_geometric_lower": 0.03294641831563461,
+          "beta_times_squared_expected_dispersion": 0.3706597448146467
+        },
+        {
+          "beta_power": 2,
+          "beta": 81.0,
+          "expected_dispersion": 0.024888256815247967,
+          "geometric_expected_dispersion_lower": 0.006910894522702253,
+          "beta_times_squared_geometric_lower": 0.003868597511417196,
+          "beta_times_squared_expected_dispersion": 0.05017345151144069
+        },
+        {
+          "beta_power": 3,
+          "beta": 729.0,
+          "expected_dispersion": 0.0027964445671524573,
+          "geometric_expected_dispersion_lower": 0.000770249292988948,
+          "beta_times_squared_geometric_lower": 0.0004325040165721312,
+          "beta_times_squared_expected_dispersion": 0.005700854516307085
+        }
+      ]
+    },
+    {
+      "period": 32,
+      "block_length": 15,
+      "averaging_depth": 4,
+      "beta_times_straight_phase_variance": 3.5221497944753377,
+      "beta_times_averaged_straight_phase_variance": 0.001799618502825315,
+      "sampling_transverse_collision_probability": 3.9319054130461446e-05,
+      "results": [
+        {
+          "beta_power": 1,
+          "beta": 15.0,
+          "expected_dispersion": 0.2091825047726499,
+          "geometric_expected_dispersion_lower": 0.06056898550143191,
+          "beta_times_squared_geometric_lower": 0.05502903007009003,
+          "beta_times_squared_expected_dispersion": 0.6563598045443955
+        },
+        {
+          "beta_power": 2,
+          "beta": 225.0,
+          "expected_dispersion": 0.015524229593363158,
+          "geometric_expected_dispersion_lower": 0.004156766155436755,
+          "beta_times_squared_geometric_lower": 0.003887708595971503,
+          "beta_times_squared_expected_dispersion": 0.0542253835051768
+        },
+        {
+          "beta_power": 3,
+          "beta": 3375.0,
+          "expected_dispersion": 0.0010425228760598303,
+          "geometric_expected_dispersion_lower": 0.00027765690800623816,
+          "beta_times_squared_geometric_lower": 0.00026019008515209803,
+          "beta_times_squared_expected_dispersion": 0.003668132071489703
+        }
+      ]
+    }
+  ],
+  "limitation": "This comparison law is not Wilson or an RG history. Averaging the real circulation first is not the nonlinear nonabelian predictor. Numerical periods check Fourier identities; the analytic lower bound holds for every period>L, including periods satisfying the YM patch buffer.",
+  "penalty": 0.01,
+  "results": [
+    {
+      "period": 32,
+      "block_length": 3,
+      "averaging_depth": 4,
+      "beta": 9.0,
+      "beta_times_raw_phase_variance": 2.3051537965525326,
+      "beta_times_averaged_phase_variance": 0.024624731393127198,
+      "beta_times_loop_covariance_operator_norm": 78.93810167971968,
+      "folded_sampling_weight_l2_squared": 0.0008104203400673646,
+      "beta_times_nonlinear_coordinate_concentration_proxy": 0.06397304320755062,
+      "squared_expected_group_mean": 0.7740427304496804,
+      "fixed_frame_directional_moment_upper": 1.027545031084561,
+      "fixed_frame_directional_moment_universal_proxy_upper": 2.4030390884596393,
+      "expected_raw_rectangle_squared_chord": 0.24040603496183763,
+      "expected_averaged_phase_squared_chord": 0.002734210583883196,
+      "averaged_phase_exponential_moment_upper": 1.0009864469547023,
+      "log_weighted_moment_lower": 0.08654617258626154,
+      "log_group_average_moment_radial_lower": 0.0052015555481465066,
+      "universal_log_moment_lower": 0.0293835908814205
+    },
+    {
+      "period": 64,
+      "block_length": 3,
+      "averaging_depth": 4,
+      "beta": 9.0,
+      "beta_times_raw_phase_variance": 2.305190632887079,
+      "beta_times_averaged_phase_variance": 0.02466156626995289,
+      "beta_times_loop_covariance_operator_norm": 80.48078520745725,
+      "folded_sampling_weight_l2_squared": 0.0008104203400673642,
+      "beta_times_nonlinear_coordinate_concentration_proxy": 0.06522326531671599,
+      "squared_expected_group_mean": 0.7740395623565003,
+      "fixed_frame_directional_moment_upper": 1.028106367597503,
+      "fixed_frame_directional_moment_universal_proxy_upper": 2.403062569033183,
+      "expected_raw_rectangle_squared_chord": 0.2404096359021509,
+      "expected_averaged_phase_squared_chord": 0.0027382977485535397,
+      "averaged_phase_exponential_moment_upper": 1.0009879247176285,
+      "log_weighted_moment_lower": 0.08654746892477432,
+      "log_group_average_moment_radial_lower": 0.005201711373114429,
+      "universal_log_moment_lower": 0.0293835908814205
+    },
+    {
+      "period": 64,
+      "block_length": 5,
+      "averaging_depth": 4,
+      "beta": 25.0,
+      "beta_times_raw_phase_variance": 4.228811113058907,
+      "beta_times_averaged_phase_variance": 0.021334257579932767,
+      "beta_times_loop_covariance_operator_norm": 613.0427475937092,
+      "folded_sampling_weight_l2_squared": 9.112151423238735e-05,
+      "beta_times_nonlinear_coordinate_concentration_proxy": 0.055861383449922024,
+      "squared_expected_group_mean": 0.844380172442045,
+      "fixed_frame_directional_moment_upper": 1.0218670309045115,
+      "fixed_frame_directional_moment_universal_proxy_upper": 2.0325892893446906,
+      "expected_raw_rectangle_squared_chord": 0.16219677610246316,
+      "expected_averaged_phase_squared_chord": 0.0008531882688700847,
+      "averaged_phase_exponential_moment_upper": 1.0008544642204804,
+      "log_weighted_moment_lower": 0.16219677610246316,
+      "log_group_average_moment_radial_lower": 0.006576948544508142,
+      "universal_log_moment_lower": 0.049380175943334666
+    },
+    {
+      "period": 64,
+      "block_length": 9,
+      "averaging_depth": 4,
+      "beta": 81.0,
+      "beta_times_raw_phase_variance": 8.154888371613096,
+      "beta_times_averaged_phase_variance": 0.02004021958241913,
+      "beta_times_loop_covariance_operator_norm": 6150.0442377288455,
+      "folded_sampling_weight_l2_squared": 8.235609443181019e-06,
+      "beta_times_nonlinear_coordinate_concentration_proxy": 0.050649362400220686,
+      "squared_expected_group_mean": 0.9042244769386583,
+      "fixed_frame_directional_moment_upper": 1.018421323955812,
+      "fixed_frame_directional_moment_universal_proxy_upper": 1.8499142852850676,
+      "expected_raw_rectangle_squared_chord": 0.09818562741927069,
+      "expected_averaged_phase_squared_chord": 0.00024739481599080884,
+      "averaged_phase_exponential_moment_upper": 1.0008025739378057,
+      "log_weighted_moment_lower": 0.318121432838437,
+      "log_group_average_moment_radial_lower": 0.007808738119689831,
+      "universal_log_moment_lower": 0.08937788349942291
+    },
+    {
+      "period": 64,
+      "block_length": 15,
+      "averaging_depth": 4,
+      "beta": 225.0,
+      "beta_times_raw_phase_variance": 14.115844895344134,
+      "beta_times_averaged_phase_variance": 0.01826902040856606,
+      "beta_times_loop_covariance_operator_norm": 42146.3392854668,
+      "folded_sampling_weight_l2_squared": 1.051688652180251e-06,
+      "beta_times_nonlinear_coordinate_concentration_proxy": 0.044324826757464145,
+      "squared_expected_group_mean": 0.9391903652517117,
+      "fixed_frame_directional_moment_upper": 1.0154532755083816,
+      "fixed_frame_directional_moment_universal_proxy_upper": 1.7717523291962738,
+      "expected_raw_rectangle_squared_chord": 0.06176331140728668,
+      "expected_averaged_phase_squared_chord": 8.119399809935468e-05,
+      "averaged_phase_exponential_moment_upper": 1.0007315628102345,
+      "log_weighted_moment_lower": 0.5558698026655801,
+      "log_group_average_moment_radial_lower": 0.008583089930985305,
+      "universal_log_moment_lower": 0.14937673250023276
+    },
+    {
+      "period": 64,
+      "block_length": 5,
+      "averaging_depth": 8,
+      "beta": 25.0,
+      "beta_times_raw_phase_variance": 4.228811113058907,
+      "beta_times_averaged_phase_variance": 0.00633960661583181,
+      "beta_times_loop_covariance_operator_norm": 613.0427475937092,
+      "folded_sampling_weight_l2_squared": 2.374438803002962e-05,
+      "beta_times_nonlinear_coordinate_concentration_proxy": 0.01455632487786054,
+      "squared_expected_group_mean": 0.844380172442045,
+      "fixed_frame_directional_moment_upper": 1.0055625723335067,
+      "fixed_frame_directional_moment_universal_proxy_upper": 2.0325892893446906,
+      "expected_raw_rectangle_squared_chord": 0.16219677610246316,
+      "expected_averaged_phase_squared_chord": 0.00025356818906788057,
+      "averaged_phase_exponential_moment_upper": 1.000253680762887,
+      "log_weighted_moment_lower": 0.16219677610246316,
+      "log_group_average_moment_radial_lower": 0.006576948544508142,
+      "universal_log_moment_lower": 0.049380175943334666
+    }
+  ],
+  "scaling_lower_bounds": [
+    {
+      "block_length": 8,
+      "beta_power": 1,
+      "beta": 8.0,
+      "old_log_moment_lower": 0.07520198234585894,
+      "group_average_log_moment_radial_lower": 0.0044182329287085
+    },
+    {
+      "block_length": 8,
+      "beta_power": 2,
+      "beta": 64.0,
+      "old_log_moment_lower": 0.07937824253230896,
+      "group_average_log_moment_radial_lower": 0.0006153227917498109
+    },
+    {
+      "block_length": 8,
+      "beta_power": 3,
+      "beta": 512.0,
+      "old_log_moment_lower": 0.07992192583780465,
+      "group_average_log_moment_radial_lower": 7.79725858108343e-05
+    },
+    {
+      "block_length": 32,
+      "beta_power": 1,
+      "beta": 32.0,
+      "old_log_moment_lower": 0.30080792938343576,
+      "group_average_log_moment_radial_lower": 0.017672931714834
+    },
+    {
+      "block_length": 32,
+      "beta_power": 2,
+      "beta": 1024.0,
+      "old_log_moment_lower": 0.31937581300797524,
+      "group_average_log_moment_radial_lower": 0.00062256414754947
+    },
+    {
+      "block_length": 32,
+      "beta_power": 3,
+      "beta": 32768.0,
+      "old_log_moment_lower": 0.3199804695447044,
+      "group_average_log_moment_radial_lower": 1.9528865983972452e-05
+    },
+    {
+      "block_length": 128,
+      "beta_power": 1,
+      "beta": 128.0,
+      "old_log_moment_lower": 1.203231717533743,
+      "group_average_log_moment_radial_lower": 0.070691726859336
+    },
+    {
+      "block_length": 128,
+      "beta_power": 2,
+      "beta": 16384.0,
+      "old_log_moment_lower": 1.27937520340086,
+      "group_average_log_moment_radial_lower": 0.000624389995985791
+    },
+    {
+      "block_length": 128,
+      "beta_power": 3,
+      "beta": 2097152.0,
+      "old_log_moment_lower": 1.2799951171999175,
+      "group_average_log_moment_radial_lower": 4.882775247262808e-06
+    }
+  ]
+}

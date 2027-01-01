@@ -1,0 +1,401 @@
+Four Wilson replicas and a bounded observable for the physical gap
+
+17 November 2026. Analytical derivation. The thermal ratios and finite
+contraction below are unconditional identities or bounds for the finite
+Wilson transfer. The physical implication uses the construction and
+the source estimates specified in section 5. The required positive rate
+on its continuum trajectory remains unproved.
+
+1. Encoding three covers by two bounded observations
+
+Fix the original spatial lattice and coupling. Let k_r be the symmetric,
+gauge-projected r-step Wilson kernel, Z_r its trace, n=2L>=4 the base
+time circumference, a its time step and P=na. Use four independent
+copies of each spatial slice. Wire the outputs of the step from 0 to 1
+by t^b, where t=(123) and b=0 or 1. Wire the step from L to L+1 by
+t^(-c) g, where g=(12)(34) and c=0 or 1. Choose the convention in
+which cycle type on going around the ring is that of t^b t^(-c) g;
+the product in the opposite order is conjugate. Sum the four positive
+path weights with equal prior weights and normalize once after summing.
+All other steps have the original four product transfers.
+
+Following each strand around the circle gives one Z_(hn) for each
+cycle of length h. If the bits agree the permutation has type (2,2).
+If they disagree, t g and t^(-1)g both have type (3,1). Consequently
+the two diagonal partition weights are A=Z_(2n)^2 and the other two
+are B=Z_n Z_(3n). Both sign variables D=(-1)^b and E=(-1)^c are
+centered with variance one, and
+
+   E_law[D E] = (A-B)/(A+B) = -V/(2+V),
+   V = Z_n Z_(3n)/Z_(2n)^2 - 1 >= 0.                            (1)
+
+The inequality follows from Cauchy applied to the positive spectrum.
+The identity uses no sign-changing path weight, density division by a
+rare source, scalar vacuum purity, or change of spatial regulator on
+the covers. The observables mark seams crossing the entire spatial torus.
+
+2. Original Wilson cuts and a single posterior
+
+Let S_j=(U_(-j),U_(1+j)), j=0,...,L-1, with four ordinary slices in
+each U. The marked steps lie across S_0 and S_(L-1). Conditional on
+these cuts the intervening regions factor in their time order. Thus
+D,S_0,...,S_(L-1),E form a Markov chain. Set
+
+ f_j(S_j)=E_law[E|S_j],  v_j=E_law[f_j^2],   0<=v_j<=1.
+
+The forward conditional operator C_j from future functions to present
+functions satisfies C_j f_(j+1)=f_j. Both the mean and the bit bounds
+are valid under the summed law, not just on one wiring. In particular
+v_0<=...<=v_(L-1)<=1 and |E_law[D E]|^2<=v_0, by conditioning on S_0.
+If any v_j vanishes then V=0.
+
+The normalized endpoint law of a single bulk transition has form
+l_left(S) G_1(S,T) l_right(T) dS dT on (S^3)^(8M) at each end,
+where M is the number of spatial links on ONE slice. Here and below
+each full slice has product Haar measure. G_s is the ambient product
+Gaussian of covariance s/beta. This representative agrees with the
+projected Wilson expression on invariant endpoint functions. Indeed both
+outer arc factors have independent endpoint gauge invariance and the
+central temporal transports can be absorbed by changing endpoint gauges.
+The magnetic half-weights w at each end are included in l_left,l_right.
+All outer arc factors retain their true gauge projection. Adding fixed
+or summed seam permutations preserves independent gauge invariance.
+
+More explicitly put r=n-1-2(j+1)>=1. At the right end T=(u_i,v_i)
+the two alternatives for l_right have factors
+
+    product_(i=1)^4 w(u_i) k_r(u_i,v_(pi_c(i))) w(v_(pi_c(i))).
+
+The permutations pi_c are determined by the remote wiring, up to inverse
+or a common relabeling when the order of cut endpoints is changed. They
+differ by a three-cycle. Integrating the left bit similarly produces the
+left arc weight. Inside a bulk transition insert Euclidean Brownian
+bridges of diffusivity 1/beta as in WilsonBrownianBridgeAndSpatialSweep.
+For x=(x_i,y_i) in the eight ambient slices at 0<s<1 define
+
+ D_s(x,y)=int G_(1-s)(x,u) w(u) k_r(u,v) w(v) G_(1-s)(y,v) du dv,
+ H_c(x)=product_i D_s(x_i,y_(pi_c(i))),
+ u_s(x)=E_law[E|X_s=x]=(H_0(x)-H_1(x))/(H_0(x)+H_1(x)).         (2)
+
+In D_s the Gaussian covers one slice only. The matched pair common to
+pi_0 and pi_1 drops out of the odds. For example the derivative of
+log(H_0/H_1) in x_i is just the difference of two gradients of log D_s
+at the two candidate partners of that slice. The left weight enters the
+distribution of X_s throughout. Dropping it from that distribution would
+give the wrong variance.
+
+3. Two finite integral criteria with no source amplitude cost
+
+The conditional martingale for this one bit gives
+
+ v_(j+1)-v_j = (1/beta) int_0^1 E_law[|grad u_s|^2] ds.           (3)
+
+At its endpoints the martingale equals f_j(S_j) and f_(j+1)(S_(j+1)).
+One can also integrate (3) using ordinary endpoint means and positive
+weights alone. Write m_c(x)=E[T | X_s=x, remote bit=c] for all eight
+future endpoint configurations in quaternion coordinates. Differentiation
+of H_c gives grad log H_c=beta(m_c-x)/(1-s). Therefore
+
+ v_(j+1)-v_j = (beta/4) int_0^1
+     E_law[(1-u_s^2)^2 |m_0-m_1|^2] ds/(1-s)^2.                 (4)
+
+This identity holds first on interior strips and then by the L2
+martingale endpoint limits. The integrand is a sum over all spatial
+links. It explicitly suppresses configurations where the bit is
+already virtually certain. For v_0>0 put d_j equal to (4) divided
+by v_j. Telescoping and (1) give
+
+   V/(2+V) <= exp[-(1/2) sum_(j=0)^(L-2) log(1+d_j)].            (5)
+
+It suffices that this sum have a strictly positive lower rate per full
+physical circumference on the ordered sequence. This allows layers
+where the bit is highly redundant and the loss is tiny.
+
+A variant uses deleting one noisy spatial link. Let R_e average that
+link conditional on all other ambient links at the current s. Let
+D_j be the sum over links of E[(u_s-R_e u_s)^2], averaged uniformly
+over |s-1/2|<=1/(4 sqrt(beta)), beta>=1. The one-link Gaussian mixture
+bound in WilsonBrownianBridgeAndSpatialSweep, (2)-(3), gives
+
+   D_j <= 10 beta^(3/2) exp(2 beta) [v_(j+1)-v_j].               (6)
+
+For clarity, if p_0,p_1 are the densities of X_s conditioned on c,
+with their equal marginal priors, E[u_s^2] is
+(1/2) int (p_0-p_1)^2/(p_0+p_1). The deletion variance at e is the
+difference between this quantity and its value on the two marginal
+densities after integrating link e out. All terms concern just the two
+known wirings in (2). The sum of deletion variances in (6) need not
+tensorize the variance of other functions.
+
+For example, a sufficient inequality at each relevant step would be
+     D_j >= c a beta^(3/2) exp(2 beta) v_j                         (7)
+with c>0 independent of mesh and physical period. Then d_j>=ca/10,
+and L-1=P/(2a)-1. By (5) the ordered rate of (1) per P is at least
+c/40. The same result with a proportional loss follows if (7) holds
+on a fixed positive fraction of the steps. On the granted trajectory
+a beta^(3/2) exp(2 beta) = a^(1-22/(3 pi^2)+o(1)) tends to zero.
+WilsonSeamBitMicroscopicReconstruction.txt derives on the matched
+Wilson tori that 1-v_(L-2)<=C exp(-c N^3). At a separation of three
+steps across the remote seam, spatial plaquettes in a positive density
+of separate boxes can detect which copies are joined. Equation (6)
+therefore rules out (7) at that layer. The argument also covers every
+fixed microscopic depth. The averaged criterion (5) remains open.
+
+4. Attempt at the lower bound using positivity of the true kernel
+
+There is an unconditional bound in the correct original finite-volume
+law. In the reverse direction of a single paired transition, sample T
+first. Given T the density of S relative to q(dS) proportional to
+l_left(S)dS is exp(beta S dot T) divided by its q-mean. Each of the
+8M corresponding unit quaternions contributes a dot product in [-1,1].
+Hence every such conditional law dominates delta q, where
+delta=exp(-16 beta M). With independent probability delta draw S from q;
+use the positive residual conditional law on the other branch. On the
+independent branch T keeps its true marginal and carries no information
+to S. Revealing the branch can only lower conditional variance, so
+
+    v_(j+1)-v_j = E Var(f_(j+1)(T)|S) >= delta v_(j+1).
+
+For general invariant f the same proof uses its centered variance.
+Gauge absorption does not affect the argument on the invariant f_j.
+Combining all bulk steps proves
+
+    V/(2+V) <= [1-exp(-16 beta M)]^((L-1)/2).                     (8)
+
+At fixed spatial lattice and beta this is a positive exponential rate.
+At fixed physical P on the construction's schedule, M=3(P/a)^3.
+The physical rate -log(1-exp(-16 beta M))/(4a) from (8) tends to zero
+as a goes to zero. A bound on the likelihood ratio over all cuts loses
+the volume precisely at this step. The normalized integral in (4)
+tests typical spatial cuts under the correct law and could be larger.
+
+5. Recovering the physical Hamiltonian
+
+Write rho(P)=limsup_mesh V/(2+V). The map V=2rho/(1-rho) is increasing.
+If rho(P)<=exp[-(m-o(1))P] at large accepted P for some m>0, the
+ordered upper exponential rate for V is at most -m. Use the ORIGINAL
+isotropic quarter-source Schatten estimate for a dense calibrated
+core and the ordered convergence of its translated Grams. For every
+0<2d<eta<=lambda<m its transfer difference measure obeys
+
+  mu_F([eta,lambda]) <=
+      D_F^2 (1+exp(P lambda/2)) sqrt(V)/(1-exp(-Pd)).
+
+The proof, including the Boltzmann shift and cutoff conventions, is in
+ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt, sections 1-3,
+and ReplicaQuarterSourceRecovery.txt. The ordered limit of the displayed
+upper bound is zero. This removes all energies in (0,m) for the mixed
+reconstruction. Under the granted full-support phase barycenter and
+continuity for the dense compact separated source class, nonnegative
+continuous spectral tests supported in (0,m) then vanish in every
+selected phase; see SwarmContinuumSourceDecay.txt, sections on phases.
+
+The rate is measured per FULL period. If the two marks decorrelate with
+rate kappa per unit of their half-period separation, this yields m=kappa/2.
+All auxiliary bit observables have unit L2 cost. The source theorem is
+still required for the last continuum implication, and this derivation
+is specific to the stated SU(2) construction.
+
+6. Bypassing a layerwise lower bound by an ordinary single-link response
+
+This gives an alternative exact expression for the same thermal quantity,
+on ordinary Wilson time covers with no random wiring. Use the known
+antipodal-cut affinity in FinitePositiveWilsonTransferAndThreeCoverTest.txt,
+section 4. Put r=n/2 and let p_1,p_2,p_3 be the following densities of a
+pair (u,v) of full slices with respect to their two product Haar laws:
+
+   p_1=k_r^2/Z_n,    p_2=k_r k_(3r)/Z_(2n),    p_3=k_(3r)^2/Z_(3n).
+
+Here p_2 is the genuine 2P circle viewed across arcs P/2 and 3P/2.
+Write D(p||q)=int p log(p/q). The three densities are positive and
+smooth on this finite compact product group. The identity
+
+    D(p_2||p_1)+D(p_2||p_3)=log(1+V)                              (9)
+
+follows because p_2^2/(p_1 p_3) is pointwise equal to 1+V. For any
+other law p with a density and finite entropies, the sum on the left
+with p replacing p_2 equals log(1+V)+2D(p||p_2).
+
+Apply independent round S^3 heat kernels of generator Delta/2 to
+each of the 2M cut links. Let p_(h,t) denote the resulting density;
+t is the noise time on group coordinates and has no physical time
+interpretation. For one specified oriented spatial link e on the first
+cut, write grad_e in the round unit-quaternion metric. Integration
+by parts gives
+
+   log(1+V) = M int_0^infty sum_(h=1,3) E_(p_(2,t))
+            |grad_e log[p_(2,t)/p_(h,t)]|^2 dt.                   (10)
+
+In detail the derivative of D(p_t||q_t) along the same heat equation
+on both densities is minus half the integral of the full squared
+gradient of log(p_t/q_t) against p_t. At infinity both densities
+tend to one. Translations and the cubic rotations make the summands
+equal for every spatial link orientation and location; symmetry in
+u,v makes the two cuts equal, including in p_2. Thus the factor from
+2M links and the heat generator is M. The gradient in (10) measures
+the response to rotating one link given BOTH noisy spatial boundaries.
+Replacing this conditional response by the one-link marginal would
+make the score identically zero by gauge symmetry.
+
+The two noise extremes can be removed with explicit original-action
+bounds. For fixed Euclidean unit tangent direction at one endpoint
+link, |grad_e log k_j|<=3 beta independently of j>=1. Indeed four
+spatial plaquettes contribute at most 2 beta in the magnetic half
+weight, and the adjacent temporal Wilson factor contributes at most
+beta even after taking a gauge average and integrating all later
+time steps. Each log density therefore has gradient norm <=6 beta
+per link. The bi-invariant heat commutes with invariant vector fields
+and preserves positivity; its smoothed log gradient is a conditional
+average of these gradients in the same invariant frame. Thus t<=t_0
+contributes at most 288 M beta^2 t_0 to (10).
+
+For large t the one-link Haar heat kernel satisfies sup |H_t-1|<=
+C exp(-3t/2). This follows from the S^3 eigenvalues k(k+2)/2 and
+multiplicities (k+1)^2, bounding each reproducing kernel by its
+constant diagonal. For H_t>=1/2 the KL divergence between the one-link
+outputs from any two inputs is bounded by their chi-square divergence
+and hence by C exp(-3t). Take any coupling of the two cut inputs.
+Joint convexity of KL and additivity for the product output given
+those inputs give D(p_(2,t)||p_(h,t))<=C M exp(-3t). This bounds the
+entire tail of (10) past t. Both constants are independent of P,a,M.
+
+For instance measure a in fixed units and take a<1. In the mesh-first
+limit at each fixed physical P the exact expression (10) may be
+restricted to a^4 <= t <= 2 log(1/a) with an additive error tending
+to zero, since M=3(P/a)^3 and beta=O(log(1/a)). A sufficient
+remaining estimate is a per-link integrated squared score on this
+window at most a^3 A(P) exp(-m P)+o_P(a^3), with log A(P)=o(P).
+The finite prefactor 3P^3 does not change the period exponent.
+This is an upper bound on one conditional spatial response under
+ordinary Wilson covers, avoiding the lower bound (7) near a seam.
+The unconditional bounds above remove the two extremes of t; they
+do not supply this middle-range estimate.
+
+At exactly zero noise the score has an additional Wilson cancellation.
+Both log ratios have gradient, up to sign, grad_e log(k_(3r)/k_r).
+The spatial magnetic forces at the cut cancel. The remaining vector is
+beta times the difference of two conditional expected temporal plaquette
+forces, one on each actual arc in the 2P circle conditioned on u,v.
+Here the derivative is always with respect to the SAME endpoint in
+each kernel, using a consistent left-invariant frame and reversed
+orientation when necessary. Its constituent force has norm
+|Im U_temporal_plaquette|. Conditional Jensen and |Im q|^2<=2(1-Re q)
+bound the raw squared score under p_2 by C beta, using the uniform
+beta E(1-Re U_plaquette)<=C from the rectangular Wilson cell bound.
+This improves the beta^2 worst-case estimate at the single point t=0.
+It does not give a time-integrated bound for the two differently
+reweighted noisy posteriors.
+
+7. A sharper upper bound at high noise using local gauge invariance
+
+For a cubic spatial side N>=4, the time-t tail of (10) is at most
+C M exp(-12t) once t exceeds an absolute constant. This estimate is
+uniform for all independently gauge-invariant two-slice input laws.
+It holds even conditional on arbitrary previously observed noisy
+links in the following precise sense.
+
+Regard the two cuts as two disjoint spatial graphs, of maximal degree
+Delta=6 and girth at least four. Fix arbitrary original links x. Apply
+independent Haar vertex gauges g, then independent heat noise to the
+resulting links. For a subset B of noisy observed edges and fixed
+outputs y_B, its output density is a vertex integral
+
+  Z(B)=int product_(e in B) [1+u_e(g_tail,g_head)] dg,
+
+where 1+u_e is the normalized one-link heat density based at the
+gauge transform of x_e evaluated at y_e. It has |u_e|<=eps with
+eps<=C exp(-3t/2), and the Haar integral of u_e in EITHER vertex
+variable vanishes for every value of the other variable. Expand the
+finite product by occupied edges. Every component with a leaf integrates
+to zero. Each surviving connected nonempty component gamma thus has
+at least four edges. Its integrated weight w_gamma has absolute value
+at most eps^m for m edges. Components with disjoint vertex sets factor.
+
+Uniformly over subgraphs B, deleting a vertex z satisfies
+Z(B)/Z(B-z)>=1/2 for eps small enough. To prove this, induct on the
+number of vertices. In the exact expansion of Z(B), configurations
+with no component at z sum to Z(B-z). For each possible gamma through z,
+the other components contribute Z(B-V(gamma)). By induction the ratio
+of this to Z(B-z) is at most 2^(|V(gamma)|-1). There are at most
+Delta^(2m) connected m-edge sets containing z: doubling their edges
+admits a walk starting at z of length 2m which recovers the edge set.
+Since |V(gamma)|<=m+1, the absolute correction divided by Z(B-z) is
+at most sum_(m>=4)(2 Delta^2 eps)^m, less than 1/2 for small eps.
+
+Now add one observed edge e. In Z(B+e)-Z(B) its component must
+contain e. The same deletion bound gives Z(B-V(gamma))/Z(B)<=
+2^|V(gamma)|. Summing from m=4 gives
+
+        |Z(B+e)/Z(B)-1| <= C_Delta eps^4.
+
+This ratio is exactly the conditional Haar density of y_e given y_B.
+For an arbitrary gauge-invariant input law, sample x from it before
+applying the random vertex gauges; the original law is preserved.
+Mixing the last conditional bounds with the posterior law of x given
+y_B preserves both inequalities, for every past observation. Thus for
+any two such input laws their noisy one-link conditional KL is at
+most C eps^8 by the chi-square bound. The relative-entropy chain
+rule over all 2M outputs proves the claimed tail bound for (9)-(10).
+No Wilson mixing assumption, diagram sign assumption, or control of
+a gauge-fixed prior is used here.
+
+For any fixed delta>0 this permits reducing the upper end of the
+unresolved noise window to (1/4+delta) log(1/a), since the contribution
+beyond it at fixed P is O(P^3 a^(12 delta)). Gauge symmetry enforces
+the fourth-order onset in a single noisy link's conditional density.
+The estimate does not cover the lower-noise regime of (10).
+
+The exponent 12 cannot be increased on the basis of gauge invariance
+alone. Start with two fixed configurations whose ordered products
+around a positive density of disjoint elementary squares are respectively
+I and -I. They can be made by reversing one distinct central edge per
+chosen square in the second configuration; randomize both by Haar
+vertex gauges. After independent link noise, the holonomy on each
+chosen square has the round-group heat law at time 4t from its original
+central product. Indeed condition on the gauges and move the four
+independent central heat noises along the product by conjugation,
+inverting any backwards noise. Disjoint squares give independent
+observations and their output laws do not depend on the gauges.
+Re of one holonomy is bounded by one and its two means are
++exp(-6t) and -exp(-6t), by the degree-one S^3 eigenvalue. Their TV
+distance is at least exp(-6t). Pinsker, additivity on the squares
+and data processing therefore give KL >= c M exp(-12t) between the
+two full output laws. This example tests the gauge-only estimate;
+neither input is asserted to be a thermal Wilson cut law.
+
+On actual Wilson inputs the high-noise tail admits a further refinement,
+O(M [beta^(-2) exp(-12t)+exp(-15t)]). Here N>=5 suffices. To see it,
+compare two fixed gauge orbits x and x'. In the conditional density
+R_x=Z_x(B+e)/Z_x(B), expand the component through e as above, putting
+z=exp(-3t/2). The sum of components with at least five edges is O(z^5)
+uniformly in all fields and B. The four-edge components are elementary
+squares. For such a square gamma the remaining vertex-deletion ratio
+is 1+O(z^4) by the same induction, since only four vertices are removed.
+The heat kernel expansion on SU(2) begins 1+2 z chi_(1/2)+O(exp(-4t))
+uniformly; chi_(1/2) is the unnormalized fundamental trace. Inserting
+this into the four edge factors u gives a leading term of order z^4,
+with error O(z^5). Successive Haar integration at three vertices
+contracts the four fundamental characters along the square. The last
+vertex averages conjugation, giving a fixed multiple of
+chi_(1/2)(hol_gamma x) chi_(1/2)(hol_gamma y). This also follows by
+tracing representation matrices and using Schur orthogonality once at
+each vertex; inverse orientations complex conjugate a real character.
+Consequently, with s_gamma(x)=1-Re hol_gamma(x),
+
+  |R_x-R_(x')| <= C z^4 sum_(squares gamma through e)
+                     |s_gamma(x)-s_gamma(x')| + C z^5.
+
+Only a bounded number of squares touch each link. The denominator
+in the one-link chi-square bound is uniformly >=1/2 by section 7.
+Apply the KL chain rule to noisy fixed gauge orbits, then integrate
+over a coupling of the two underlying Wilson priors and use joint
+convexity. Every slice in p_h has an ordinary rectangular Wilson
+marginal. The strict-cell exponential moment in the rectangle note
+gives E s_gamma^2<=C/beta^2 for each square, uniformly on these
+covers. Thus the expected squared difference of two square prices
+is <=C/beta^2 even for independent priors. Summing the squared
+conditional bound over 2M outputs proves the refinement. For every
+fixed c<1/6 with c>=0, the high-noise contribution already vanishes
+in the mesh-first limit beyond t=(1/4)log(1/a)-c log beta. This
+removes a logarithmic margin in noise time. The intermediate integral
+still lacks the requisite physical-period decay.

@@ -1,0 +1,290 @@
+STAR OVERLAP, THE EXACT HAAR GAP, AND EXTERIOR RESPONSE
+2026-11-14. Analytical results for the actual SU(2) Wilson lattice law.
+Physical continuum mass gap UNPROVED. No Lean verification claimed.
+
+Setup. Work on a positively oriented four-dimensional periodic lattice
+with every side at least four. S(U)=sum_p(1-Re H_p), mu_beta proportional
+to exp(-beta S) times product Haar. K_star is the sum of I-bar P_x from
+CutRotationGap.txt, with one update per vertex, each at rate one. bar P_x
+averages the gauge conjugates of a common right-rotation conditional
+expectation on the eight links incident to x. The results here concern
+this auxiliary reversible operator, not the physical Hamiltonian.
+
+1. Gauge averaging gives an outgoing-block representation
+Let the four incoming links at x share a right-rotation axis n_0, and
+let the four outgoing links have axes n_1,...,n_4. These five axes are
+independent uniform points of S^2: a conjugated right rotation transforms
+at the TARGET of each link. Put q_j(alpha)=exp(alpha n_j).
+
+After rotating these eight links, gauge-transform at x by q_0(alpha).
+This removes q_0 from all incoming links and leaves the outgoing rule
+  U_(x,mu) -> q_0(alpha) U_(x,mu) q_mu(alpha).             (1)
+All other links are unchanged. Thus both the action and EVERY GI
+observable agree exactly along the original and outgoing curves.
+Their orbit conditional weights and expectations agree too. Consequently
+bar P_x F=Q_x F for GI F, where Q_x is the independent five-axis average
+of the actual Gibbs conditional expectations along(1).
+
+For fixed axes, (1) is a group action: left and right multiplications
+commute, and each factor is its own one-parameter subgroup. It preserves
+product Haar, and has period pi since both factors at pi are -1. Its
+Gibbs orbit expectation is an orthogonal Markov projection, also for
+functions which are not GI. Axis averaging preserves self-adjointness
+and commutes with gauge transformations. Only the four outgoing links
+are updated. Distinct vertices' outgoing link sets are disjoint.
+
+At beta=0 their kernels are exterior-independent and commute. At beta>0
+the Wilson plaquettes couple the blocks, so disjoint updated sets DO NOT
+make these conditional kernels commute. This is the overlap issue in
+another representation; it has not disappeared.
+
+2. Exact spectrum at product Haar
+Use product Peter-Weyl matrix elements, with outgoing spins j_1,...,j_4
+at x, and recouple their left/source indices to total spin J. The right
+axis averages are scalar on each spin, while the common left axis
+average is scalar on each total-J summand. Schur's lemma gives
+  integral_S2 D^j(exp(alpha n)) dn
+       = [chi_j(alpha)/(2j+1)] I,
+  chi_j(alpha)=sum_(m=-j,...,j) exp(2 i m alpha).
+Thus Q_x at beta=0 has eigenvalue
+  r(j_1,...,j_4;J)
+   = integral_0^(2pi) chi_J(alpha)/(2J+1)
+                  product_mu[chi_j_mu(alpha)/(2j_mu+1)] d alpha/(2pi)
+   = Pr(M_J+M_j_1+...+M_j_4=0),                          (2)
+where M_j is independent uniform on {-2j,-2j+2,...,2j}.
+This also handles multiplicities in the recoupling decomposition.
+
+If any j_mu>0, condition on all the other weights in the probability:
+  0 <= r <= 1/(2j_mu+1) <= 1/2.                         (3)
+If all j_mu=0, then J=0 and r=1. Hence the gap of a single outgoing
+block kernel at Haar is exactly 1/2, achieved by one spin-1/2 edge.
+No cutoff on spin labels is used in this argument.
+
+To restrict the joint spectrum to GI functions, choose spin-network
+intertwiners recoupled to total outgoing J_x at each vertex. Incoming
+and outgoing total spins must match at that vertex. This choice
+simultaneously diagonalizes all the Q_x at beta=0. The standard basis
+construction is reviewed in J. Baez, Spin Network States in Gauge Theory,
+https://arxiv.org/abs/gr-qc/9411007 . Formula(2) and the gap below are
+calculations for the specific update defined here, not claims from that
+paper.
+
+A nonconstant spin network has a nonempty subgraph of nontrivial edge
+labels. Every vertex of this subgraph has degree at least two, since
+there is no invariant vector in a single nontrivial irreducible SU(2)
+representation. This finite graph therefore contains a cycle.
+
+Every cycle of our lattice has at least three distinct tail vertices.
+Indeed, if all its edges had at most two tails, every other vertex on
+the cycle would be a sink. A cycle would then be either a triangle
+through the two tails, or a quadrilateral using two common outgoing
+neighbors of those tails. There are no triangles when all sides>=4.
+Two distinct lattice vertices have at most one common positive outgoing
+neighbor: equality x+e_mu=y+e_nu determines the ordered distinct pair
+(mu,nu) uniquely modulo side lengths>=4. Thus neither cycle is possible.
+
+Each active tail contributes at least 1/2 by(3). Therefore
+  gap(K_star on centered GI functions, beta=0) >= 3/2.  (4)
+A fundamental plaquette trace attains this bound. Its base has two
+outgoing spin-1/2 edges coupled to J=0, giving r=1/2. Each of its two
+mixed corners has one outgoing spin-1/2 edge and J=1/2, again r=1/2.
+Its sink has no outgoing nontrivial edges and r=1. All other vertices
+give r=1. Hence
+  gap(K_star on centered GI functions, beta=0) = 3/2.   (5)
+This is uniform in volume at Haar. It is NOT its continuation to the
+weak-coupling regime, and it is NOT a physical excitation energy.
+
+3. An actual conditional comparison for every beta and exterior
+There are eighteen distinct plaquettes meeting the four outgoing links:
+six use two of them and twelve use one. With the exterior fixed, their
+action has oscillation at most36 on the SU(2)^4 block. Write h for the
+normalized conditional density relative to product Haar, with bounds
+m<=h<=M and M/m<=exp(36 beta).
+
+For fixed axes let V_axes be the space of orbit-invariant functions.
+This space depends on the flow, not on beta or the density. The exact
+variational formula for conditional expectation gives
+  <F,(I-P_axes,beta)F>_h
+    =inf_(G in V_axes) ||F-G||_h^2
+    >=m inf_(G in V_axes) ||F-G||_Haar^2.
+Average the axes, use the block Haar gap1/2, and use
+Var_h(F)<=M Var_Haar(F). The actual outgoing block kernel satisfies
+  <F,(I-Q_x)F>_conditional
+       >=(1/2) exp(-36 beta) Var_conditional(F).        (6)
+The reverse inequality with coefficient1 holds since constants belong
+to each V_axes. These statements require no pinning assumption beyond
+fixing the actual exterior in this four-link conditional law.
+
+Let E_x resample all four outgoing links from their actual joint
+conditional distribution, and K_out=sum_x(I-E_x). Integrating(6) yields
+  (1/2)e^(-36 beta) K_out <= K_star <= K_out            (7)
+on GI functions. This proves that the rotation updates explore each
+local block; it supplies NO volume-uniform gap for the interacting
+operator K_out. The factor in(7) also deteriorates at large beta.
+
+4. Small forces do not control fixed-circle exterior response
+For a fixed-axis star circle let P denote its actual Gibbs expectation.
+An exterior right derivative d_e commutes with this star flow, so
+  d_e(PF)=P(d_e F)-beta Cov_circle(F,d_e S).             (8)
+Even though every such circle has conditional gap>=4 on GI functions,
+its exterior response need not be bounded uniformly in beta.
+
+Here is an exact Wilson example on the periodic4^4 lattice. Put
+  z_(y,mu)=(-1)^[y_mu sum_(nu!=mu)y_nu], U_e=z_e 1.
+Then H_(mu,nu)(y)=(-1)^(y_mu+y_nu). Every staple and every action
+gradient vanishes. Choose x=(1,0,0,0), its eight-link star C, and
+right-rotate C by exp(k alpha).
+
+For an oriented plaquette p let epsilon_p be one half the sum of its
+selected edge orientations, using (+,+,-,-). Twelve faces have
+epsilon_p=+/-1; their original signs sigma_p comprise six of each sign.
+The other faces are alpha-independent. Thus the star action is flat.
+
+Take the following faces, specified by (base vertex; plane):
+  p = ((0,0,0,0);01), sigma_p=+1, epsilon_p=+1;
+  q = ((1,0,0,3);13), sigma_q=-1, epsilon_q=-1;
+  p0= ((0,0,0,0);02), sigma_p0=+1, epsilon_p0=+1.
+Take exterior links
+  e=((0,1,0,0);0), orientation -1 in p;
+  f=((1,0,0,3);1), orientation +1 in q.
+They share no plaquette; neither belongs to p0 or C. Each exterior
+link belongs to at most one face containing x, so only p and q among
+the active faces are changed if we set
+  U_e(t)=z_e exp(-k t), U_f(t)=z_f exp(-k t).             (9)
+All other links retain their center values.
+
+Under the star rotation, Re H_p=cos(2alpha+t), whereas
+Re H_q=-cos(2alpha+t). They cancel exactly in the action. All other
+active signs still sum to zero. Thus S(R_alpha U(t)) is independent
+of alpha for every t, and its orbit conditional law is exactly uniform
+for every beta. The GI observable F=Re H_p0 is independent of e,f
+and satisfies F(R_alpha U(t))=cos(2alpha).
+
+Now vary e by a further right exp(k h). Only p contributes an
+alpha-dependent term to d_e S, namely -sin(2alpha+t). All its other
+incident plaquettes contribute alpha-independent terms. Equation(8)
+therefore gives the exact identity
+  d_e(PF)(U(t))=(beta/2) sin(t).                         (10)
+This derivative varies e alone: the matched perturbation of f is held
+fixed. Varying both together would keep the circle flat and would not
+give(10).
+
+The forces of the two modified links remain zero: their staples use
+only original central links, since e and f share no plaquette. For
+any other link l, a mixed Hessian block with either modified link
+has operator norm at most1, because distinct links share at most one
+plaquette. Starting with all forces zero and integrating the two
+rotations proves
+  max_l |grad_l S(U(t))| <= 2|t|.                       (11)
+This is a bound on ALL link forces, not merely the two modified ones.
+
+For beta>=1 set t=beta^(-3/4). Then
+  beta max_l |grad_l S|^2 <=4 beta^(-1/2) ->0,
+  |d_e PF| >=(1/4) beta^(1/4) ->infinity.               (12)
+The last bound uses sin t>=t/2 for0<=t<=1. Thus even the shrinking
+force scale supplied by the low-state force estimates cannot give a
+uniform POINTWISE exterior-response bound for each fixed circle.
+
+Scope is essential. These configurations contain negative central
+plaquettes and are not near-flat positive-plaquette vacuum fields.
+They are not a sequence of actual low eigenstates. Other estimates
+may suppress their low-state weight. This calculation also does NOT
+establish unbounded response after averaging the five gauge axes.
+That average could cancel or regularize the fixed-axis response.
+It does not refute integrated coercivity or the physical mass gap.
+
+Follow-up: ProjectiveStarFiberGap.txt, section7, shows that the same
+matched perturbations keep the ENTIRE common SU2 star orbit Haar.
+Its exact exterior response is(beta/4)sin(t), so the pointwise
+small-force obstruction persists for the larger fiber too. The
+gauge-average estimate below is not contradicted by that calculation.
+
+5. A positive result: the gauge average controls this response at the center
+At the EXACT central configuration U(0) used above, a uniform bound on
+the axis-averaged absolute conditional response can be proved. This is
+stronger than just cancellation of the signed average, although its
+restriction to U(0) is substantial.
+
+Use the outgoing representation(1), with axes n_0 and n_1,...,n_4,
+where n_1 corresponds to outgoing direction0. Put s=(-1,1,1,1) and
+  H=-3n_1+n_2+n_3+n_4,
+  b=(1/2)[sum_(i<j) s_i s_j n_i.n_j + n_0.H].          (13)
+The actual circle action is a+b cos(2alpha), with no sine term. To
+check(13), the six plaquettes with two outgoing links have signs s_i s_j
+and traces cos^2(alpha)+sin^2(alpha)n_i.n_j. The twelve faces with one
+outgoing link have total signed coefficient -(sum_(j!=i)s_i s_j) on
+link i, since its central staple vanishes. Their transformed link trace
+is cos^2(alpha)-sin^2(alpha)n_0.n_i. Expanding gives(13).
+
+Condition on the four outgoing axes. Since n_0 is uniform on S^2,
+b is uniform on an interval of length |H|, hence its density is 1/|H|
+on that interval. Furthermore
+  |H| >=3-sum_(i=2,3,4)n_1.n_i =X_2+X_3+X_4,
+where, conditional on n_1, the X_i are independent uniform[0,2]. The
+exception H=0 has probability zero. Thus the unconditional density of b
+is bounded everywhere by
+  C_0=E[1/(X_2+X_3+X_4)]
+     =(9/4)log3-3log2 =0.3924361078... .               (14)
+For example, integrate the density
+[s^2-3(s-2)_+^2+3(s-4)_+^2]/16 on0<s<6 after dividing by s.
+
+At a central field, any single plaquette observable along this curve
+has the form f_0+f_1 cos(2alpha), with |f_1|<=1. If the observable does
+not use exterior link e, it has no direct e derivative. That link is
+in at most one face containing x. Its conditional score therefore has
+the form a'+b'cos(2alpha)+c'sin(2alpha), with |b'|<=1. Reflection of
+alpha makes Cov(cos(2alpha),sin(2alpha)) zero. Hence
+  |d_e P_axes F(U(0))|
+      <=beta Var_(exp[-beta b cos(theta)])(cos(theta)). (15)
+
+Let R(k)=I_1(k)/I_0(k), using modified Bessel functions. Direct
+differentiation of the circle partition function gives R'(k)=Var(cos
+theta)>=0. Also R(+infinity)=1 and R(-infinity)=-1. Thus(14)-(15) give
+  integral_axes |d_e P_axes F(U(0))|
+      <= C_0 integral_R beta R'(beta b) db
+      =2C_0 <0.785                                      (16)
+for every beta>0; beta=0 gives zero response directly. This bound uses
+the actual conditional law and the exact Haar gauge-axis distribution.
+It does not assert that the individual conditional responses are small.
+
+The signed averaged derivative is in fact zero at U(0): Q_x F is GI,
+and global conjugation fixes every central link, so its differential
+would have to be an invariant color vector; such a vector is zero.
+Equation(16) additionally controls absolute responses before this
+cancellation. It shows concretely why the fixed-axis obstruction in
+section4 cannot simply be transferred to the averaged operator.
+
+There is still no estimate uniform in a neighborhood U(t) with
+beta-dependent t, no estimate on arbitrary low-force configurations,
+and no low-eigenstate-weighted bound. Those extensions would have to
+retain the sine coefficient and its correlations with the other axes.
+
+6. What remains to prove
+The exact Haar theorem settles the reference update overlap. The
+conditional comparison settles local exploration for each finite beta.
+The anti-concentration calculation controls absolute averaged response
+at one stationary central background. None of these results propagates
+the reference gap through increasing beta. A useful
+next input would control the gauge-averaged joint conditional variance,
+or its response on the actual low-state measure, uniformly over the
+required volumes and with the required cutoff dependence.
+
+As specified in CutRotationGap.txt, the existing conditional physical
+bridge would require gamma_star,a>=15 beta_a sinh(a m_*)^2 for some
+common m_*>0. No such estimate has been obtained here. The granted
+physical construction is not being reintroduced as an obstacle.
+
+Verification: scripts/probe_yang_mills_star_overlap.py checks the exact
+curve equivalence, Fourier orbit law, rational character-weight counts,
+independent trigonometric integrals, the cycle support geometry, actual
+Wilson action/force identities, and covariance versus direct finite
+differences of the conditional expectation. It also checks the exact
+central-axis coefficient and the density integral in(14). Finite spin enumeration
+is a diagnostic; the unrestricted proof is(2)-(3). Floating-point
+checks likewise support, rather than replace, the analytical identities.
+
+Follow-up: AveragedStarResponse.txt proves that the entire matched
+family preserves the outgoing-block conditional law, bounds its signed
+averaged response by(2/3)|sin t|, and proves a logarithmic response bound
+on an open configuration set. A further extension treats smooth
+observables using supremum derivatives. The physical gap stays open.

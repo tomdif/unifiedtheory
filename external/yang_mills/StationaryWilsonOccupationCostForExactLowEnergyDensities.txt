@@ -1,0 +1,198 @@
+A stationary Wilson occupation cost at a fixed distance from the vacuum
+19 November 2026
+
+Work first at a finite spatial regulator in infinite lattice time.
+Use the compact gauge-orbit space and, if desired, its further quotient
+by global spatial center, so functions in the chosen sector include
+constants. Write pi for the Perron vacuum probability and P for the
+actual one-tick reversible Markov transfer. Its density against pi
+is continuous, strictly positive and bounded above and below at this
+fixed cutoff. P is positive semidefinite and injective, with simple
+top eigenvalue 1. Let r be its next eigenvalue on the chosen sector,
+H=-(log P)/a, and E_1=-(log r)/a. No bounds on the kernel's pointwise
+density uniform in the cutoff are used.
+
+For a probability mu on cut configurations define
+
+ I_P(mu) = min_(Gamma_1=Gamma_2=mu) D(Gamma || mu(dx)P(x,dy)),
+ J(P) = inf_(TV(mu,pi)>=1/3) I_P(mu).                               (1)
+
+The minimization in I_P is over ordinary two-cut probability laws.
+It asks how much relative entropy per tick is needed for a stationary
+path to keep the prescribed cut distribution. Then
+
+              (1-r)/9 <= J(P) <= -log r.                            (2)
+
+Thus a vanishing physical gap is equivalent along a mesh sequence to
+J(P)/a tending to zero. A uniform positive lower bound on J(P)/a is
+sufficient for a uniform physical gap. The alternative ensemble need
+only differ from the ACTUAL vacuum by a fixed amount on one cut. Its
+time paths may cross any proposed partition. This criterion uses the
+true Wilson transfer and original vacuum, in contrast to the usual
+rare-event question for two separately killed chains.
+
+1. Exact prescribed cut laws
+
+For mu=|f|^2 pi, ||f||_2=1, including arbitrary signed or complex f,
+one has the sandwich
+
+ -log <|f|,P|f|> <= I_P(mu) <= <f,-log(P) f> = a <H>_f.             (3)
+
+The right side is the spectral form and may be infinite. Here are the
+duality and operator details. For a fixed first marginal mu, the
+minimum relative entropy of a pair with terminal marginal nu is a
+proper, convex, lower semicontinuous function of nu in the weak
+topology. This follows from compactness of the pair space and lower
+semicontinuity of relative entropy. Its convex conjugate at continuous
+v is int log(P exp(v)) dmu: the entropy variational bound row by row
+is attained by normalizing exp(v(y))P(x,dy) at each x. Convex duality
+at nu=mu therefore gives the discrete-time Donsker-Varadhan formula
+
+                 I_P(mu)=sup_(w>0 continuous) int log(w/Pw) dmu.    (4)
+
+The minimum in (1) is attained if finite. Finite I implies absolute
+continuity and finite D(mu||pi), since data processing bounds
+D(mu||mu P) by I and mu P has bounded density relative to pi at this
+regulator. The minimizing pair is symmetric: for equal marginals
+D(Gamma||mu P)=D(Gamma||pi P)-D(mu||pi), which is unchanged by
+reversal. Strict convexity gives uniqueness. Disintegrating the
+minimizing pair defines a reversible stationary Markov chain with
+EXACT one-cut law mu at every tick. Against the ordinary Wilson chain
+started from this same mu its n-step relative entropy is n I_P(mu).
+
+The lower bound of (3) also avoids regularizing a density that can
+vanish. Given any equal-marginal competitor of finite cost, its
+relative entropy against the probability proportional to
+|f(x)| |f(y)| pi(dx)P(x,dy) is I_Gamma+log<|f|,P|f|>. The two
+endpoint log-amplitude terms cancel in the integral. Finite marginal
+entropy gives the needed integrability on the occupied support.
+Nonnegativity proves the bound.
+
+For the upper bound, multiplication by Pw/w dominates P in quadratic
+form. The difference on v is exactly half the integral of
+w(x)w(y)|v(x)/w(x)-v(y)/w(y)|^2 against pi(dx)P(x,dy). Add eta times
+identity on both sides and apply operator monotonicity of the logarithm
+(equivalently integrate the reversed resolvent inequality). As eta
+decreases to zero, spectral calculus gives
+<f,log(P)f> <= int log(Pw/w)|f|^2 dpi. This remains valid for a kernel
+with spectrum accumulating at zero. The multiplier has a strictly
+positive lower bound for each chosen continuous positive w on the
+compact space. Taking the supremum in (4) proves (3). This argument
+uses log P directly on f, without any positivity assumption on
+fractional powers of P.
+
+2. A fixed-amplitude witness for the global gap
+
+For u=sqrt(dmu/dpi), write m=<u,1>. Spectral decomposition and the
+Cauchy-Schwarz bound TV(mu,pi)<=sqrt(1-m^2) imply
+
+   I_P(mu) >= 1-<u,Pu> >= (1-r)(1-m^2) >= (1-r)TV(mu,pi)^2.       (5)
+
+For the opposite direction take a real unit r-eigenfunction f with
+mean zero, and write x=int |f| dpi. The state f^2 pi is at total
+variation distance at least 1-x from pi, since the integral of the
+lesser of f^2 and 1 is at most x. The two additional unit vectors
+(1+f)/sqrt(2), (1-f)/sqrt(2) have densities differing by 2 f, so
+their total variation distance from each other is x. One must be at
+least x/2 from pi. As max(1-x,x/2)>=1/3, one of the three states is
+admissible for J. Their dimensionless energies are -log r, -(log r)/2,
+and -(log r)/2, respectively. Apply (3). This proves (2), including
+for eigenfunctions concentrated on rare cuts or with essentially
+constant modulus. Looking only at f^2 can miss a sign or a phase;
+interfering f with the vacuum supplies the additional two witnesses.
+
+3. A single weak occupation field
+
+For any measurable gauge-invariant cut set D and real t define the
+positive transfer with a small occupation field and its pressure
+
+ P_D(t)=exp(t 1_D/2) P exp(t 1_D/2),     psi_D(t)=log ||P_D(t)||.
+
+If a stationary path of cut law mu and entropy rate I_P(mu) exists,
+Gibbs' inequality along n ticks yields
+
+           psi_D(t) >= t mu(D)-I_P(mu).                             (6)
+
+The reference path starts with mu. Its exponential moment has nth-root
+limit ||P_D(t)|| by strict kernel positivity. At fixed regulator and
+bounded t the top Perron function for the tilted transfer is positive
+and essentially bounded above and below, also for measurable D. This
+justifies taking the same rate for any initial probability with finite
+cost. In fact equality holds in the supremum over mu in (6): the
+stationary Perron chain of the tilted transfer has per-step log
+likelihood t(1_D(x)+1_D(y))/2 - psi_D(t) plus a Perron endpoint
+difference. The latter has zero stationary mean. Its two-cut law
+therefore attains the reverse inequality in that supremum. All fields in (6) act on the ORIGINAL
+homogeneous transfer; no thermodynamic limit is taken in the inequality.
+
+For example, a uniform estimate for ONE fixed positive physical
+strength s>0,
+
+     sup_D [psi_D(a s)-a s pi(D)] <= a s/6,                         (7)
+
+implies J(P)>=a s/6 and hence E_1>=s/6. For each mu at distance >=1/3
+select the positive Hahn set of dmu-dpi so mu(D)-pi(D)>=1/3.
+Equation (6) then proves the implication. It is essential that (7)
+includes nonlocal cut sets and has a common s in all volumes. Tests of
+a finite menu of plaquette fields or of the 64 center twists do not
+cover these sets. The condition involves a single finite-strength
+positive source; proving its uniform bound for the Wilson action
+remains open. Conversely, (5) and the pressure supremum give
+psi_D(t)-t pi(D)<=sup_(v>=0)(|t|v-(1-r)v^2)<=t^2/[4(1-r)].
+If E_1 is uniformly bounded below by m>0 then 1-r>=a m/2 on the
+fine tail, and (7) holds for any fixed 0<s<=m/3. Thus (7) for some
+common positive s is also necessary in the uniform-gap regime.
+No total-variation estimate for an unsmoothed empirical
+measure on a continuous cut space is inferred from (6).
+
+4. What actual conditional Wilson resampling controls
+
+For any f of finite energy, use the stationary chain in section 1 with
+mu=|f|^2 pi. Lift its steps with the ORIGINAL conditional temporal
+connectors; equivalently work with gauge-averaged spatial representatives
+and sample endpoints' relative gauges and temporal links by the
+ordinary Wilson conditional given their gauge orbits. The orbit-Markov
+kernels admit this lift, with independent Haar representatives for
+each cut and the true conditional connectors between representatives.
+With an electric-center quotient, lift first to the gauge-orbit law
+by the original conditional transition of the finite center variables,
+using the invariant conditional initial center. Symmetry ensures
+stationary lifts and preserves the exact cut amplitude. The path
+entropy against the ordinary Wilson chain from mu is unchanged because
+the conditional lift kernels are the same. One can also work directly
+on the full links with the gauge-invariant densities and transfer.
+
+Retain the outer cuts at times -1 and +1, their temporal connectors,
+and all but a noncofacial matching of spatial links on the middle cut.
+Write Y for this record, Q for the lifted stationary law, and Q_Y^e
+for each hidden single-link conditional. For every such matching,
+
+ E_Q [ TC_Q(hidden links | Y)
+      + sum_e D(Q_Y^e || vMF(h_e(Y))) ] <= 2 I_P(mu) <= 2a <H>_f.  (8)
+
+Here TC is relative entropy from the joint law to the product of its
+own marginals, and vMF(h) is the SU(2) Haar density proportional to
+exp(h.q). Indeed each private link sees only its six Wilson staples,
+and the reference conditional is their exact product, even with
+arbitrary law on the initial cut. Disintegrate the two-step entropy
+over Y, discard the nonnegative record entropy, and expand relative
+entropy to a product. There is no factor equal to the number of
+hidden links in (8). The same argument works for many disjoint blocks
+whose links meet no common plaquette between blocks, using their
+ordinary interacting conditional measures.
+
+For example turn each link into a bit by splitting its vMF law at the
+median of a continuous scalar component, using a measurable frame or
+simply a fixed coordinate in the lifted gauge. Against the true local
+conditional and given Y these are independent fair bits. For m private
+links the actual stationary optimizer obeys
+D(Q_(bits,Y) || Uniform_m times Q_Y)<=2a <H>_f by data processing.
+All the conditional correlations of these m bits are covered at once.
+The bits are functions of a two-sided spacetime record, and the
+optimizer is allowed to depend on f. Its Y marginal can still carry
+a macroscopic deviation from pi's path records. Bounding that channel
+on the original Wilson law is the global question in (2) and (7).
+
+For background on the dual occupation functional, see
+https://soner.princeton.edu/sites/g/files/toruqf4216/files/soner/files/6-soner-_ergodic_markov_process.pdf
+(Remark 6.4). Sections 1-2 give the proof used here.

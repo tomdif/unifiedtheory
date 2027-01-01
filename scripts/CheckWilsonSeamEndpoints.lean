@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonSeamEndpoints
+
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.twisted_ratio
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.disjoint_color_budgets
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.tangent_bound
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.nonnegative_response
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.difference_one_sided
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.square_coefficient
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.chord_identity
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.product_chords
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.chord_cost
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.centered_two_faces
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.score_contrast
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.two_cutoff
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.three_cutoff
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.middle_intervals
+#print axioms UnifiedTheory.Audit.WilsonSeamEndpoints.threshold_rescale

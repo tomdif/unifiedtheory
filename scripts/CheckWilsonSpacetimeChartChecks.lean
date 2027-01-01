@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonSpacetimeChartChecks
+
+#print axioms UnifiedTheory.Audit.WilsonSpacetimeChartChecks.count_tally
+#print axioms UnifiedTheory.Audit.WilsonSpacetimeChartChecks.nonzero_residue
+#print axioms UnifiedTheory.Audit.WilsonSpacetimeChartChecks.degree_cost
+#print axioms UnifiedTheory.Audit.WilsonSpacetimeChartChecks.coefficient_charges
+#print axioms UnifiedTheory.Audit.WilsonSpacetimeChartChecks.good_coefficient
+#print axioms UnifiedTheory.Audit.WilsonSpacetimeChartChecks.adjacency_bound
+#print axioms UnifiedTheory.Audit.WilsonSpacetimeChartChecks.average_derivative
+#print axioms UnifiedTheory.Audit.WilsonSpacetimeChartChecks.parameter_reserve
+#print axioms UnifiedTheory.Audit.WilsonSpacetimeChartChecks.nonrelation

@@ -1,0 +1,208 @@
+POSITIVE VACUUM-PRESERVING CELLS FOR THE ACTUAL WILSON TRANSFER
+2026-11-16. Eighth swarm round. Physical mass gap UNPROVED.
+
+1. Concrete result and scope
+Let P be the actual Wilson ground-state Markov transfer on L2(pi),
+pi=h^2 Haar, with its original temporal gauge integrations and the
+same normalized Perron vacuum h. For b chosen links, or the three
+terminal links in the exact global holonomy seam coordinates, there
+is a positive orthogonal conditional projection E with finite rank
+per fixed exterior, preserving1 exactly, for which
+
+ ||(I-E)P||^2 <= eta^2:=54 D beta b d^2/pi_number^2,
+ D=exp[(6beta+2)sqrt(3)b d], d=2/k.                         (1)
+
+Here pi_number denotes the number3.14159..., not the vacuum measure.
+The fiber rank is (8k^3)^b. In particular it is polynomial in beta
+and inverse target error at fixed b. The Haar conjugate h E h^(-1)
+is positive and preserves the EXACT h. This is not a spectral cutoff
+with an approximately preserved vacuum, and no unknown Gaussian
+reference vacuum enters.
+
+The projection retains the ENTIRE exterior. Its conditional weights
+depend on the true h, and no finite-range dependence on exterior
+variables or practical method for computing those weights is proved.
+Fixed coordinate cells are not gauge equivariant. Exact gauge
+averaging repairs equivariance and positivity but generally loses
+the finite-partition projection. These limitations matter for RG.
+
+2. Pointwise density regularity from original Wilson words
+For any single spatial link e, four spatial plaquettes contain e.
+Each real quaternion word has gradient norm at most1 in that link,
+so |grad_e S_sp|<=4. The exact Perron representation r=h/w, with
+w=exp(-beta S_sp/2), is a positive mixture of exp(beta q_e dot s_e),
+where |s_e|=1 and all temporal gauge variables remain integrated.
+Therefore |grad_e log r|<=beta and
+
+ |grad_e log h|<=3beta, |grad_e log pi|<=6beta.               (2)
+
+These are pointwise coordinate bounds, not the stronger averaged
+O(beta) Fisher statement. No functional inequality is inferred from
+Fisher information alone. In seam coordinates, a right derivative
+of H_mu at fixed exterior R is exactly the terminal-link derivative,
+so (2) also holds in all nine seam directions, without loop length.
+
+3. Explicit cells and their conditional Poincare estimate
+Partition S3, up to Haar-null ties, by its dominant absolute quaternion
+coordinate i in{0,1,2,3} and its sign s. The eight patches have maps
+
+ q_i=s/sqrt(1+|x|^2), q_j=x_j/sqrt(1+|x|^2), j!=i,
+ x in[-1,1]^3.                                             (3)
+
+Their metric is g_x=I/(1+|x|^2)-xx^T/(1+|x|^2)^2. Thus the
+chart derivative has norm at most1. The Haar Jacobian is a constant
+times (1+|x|^2)^(-2), with |grad_x log J|<=2. Subdivide each
+coordinate interval into k equal pieces of side d=2/k. For b links,
+the product cell is a 3b-dimensional Euclidean cube of side d.
+
+Fix the exterior R and a product cell C. The exact conditional
+density in x is proportional to h(U(x,R))^2 product_e J(x_e).
+Its logarithmic gradient has norm at most (6beta+2)sqrt(b).
+Any two points in the cube can be joined by its straight segment,
+of length at most sqrt(3b)d. Therefore the supremum-to-infimum
+density ratio is bounded by D in(1), uniformly in R and the cell.
+
+The uniform probability law on a cube of side d has Neumann
+Poincare constant d^2/pi_number^2, by its cosine expansion. Comparing
+the maximum and minimum of the normalized conditional density gives
+for every smooth f, without boundary restrictions on f,
+
+ Var_(pi|C,R) f
+ <=D d^2/pi_number^2 E_(pi|C,R)|grad_x f|^2
+ <=D d^2/pi_number^2 E_(pi|C,R)|grad_B f|^2.                 (4)
+
+This is a SMALL-CELL inequality derived from an actual pointwise
+density ratio. It is not a global Poincare inequality for pi or a
+claim that a global vacuum Fisher bound controls conditional mixing.
+Patch boundaries and cell ties have zero Haar and pi measure.
+
+4. Exact normalized positive projection and approximation
+Let E be conditional expectation under pi given R and the cell label.
+In Haar coordinates, with p_C(R)=integral_C h(H',R)^2 dH',
+
+ (E f)(H,R)=p_C(R)^(-1) integral_C h(H',R)^2 f(H',R)dH'.
+ (hEh^(-1)psi)(H,R)
+   =h(H,R)p_C(R)^(-1) integral_C h(H',R)psi(H',R)dH'.       (5)
+
+The denominator is strictly positive at finite volume and beta.
+Equations(5) prove positivity, exact normalization, orthogonality,
+and rank1 in each cell fiber; all boundaries are fixed and no
+moving-domain source occurs. Summing(4) over the exact conditional
+law gives
+
+ ||(I-E)f||_pi^2<=D d^2/pi_number^2 sum_(e,c)||X_(e,c)f||^2.
+                                                                  (6)
+ActualPosteriorMetricLowBand.txt proves for EVERY input f that
+ ||X_(e,c)Pf||^2<=18beta||f||^2.
+The3b right directions form an orthonormal product-sphere frame.
+Putting Pf into(6) proves(1). On the actual band P in[p_*,1],
+
+ ||(I-E)Pi_band||<=eta/p_*.                                 (7)
+
+Choose an integer
+ k>=max(1,2(6beta+2)sqrt(3)b,
+              2sqrt(54e beta b)/(pi_number epsilon)).      (8)
+Then D<=e and eta<=epsilon. The integer ceiling is understood.
+The same construction with b=3 quantizes all nine seam directions
+while retaining the full exterior; its rank per exterior is(8k^3)^3.
+This is a positive finite local-fiber approximation to ACTUAL P,
+not a computation of the unknown normal holonomy vacuum.
+For fixed b the count is O_b((1+beta+sqrt(beta)/epsilon)^(3b));
+for the three seams and fixed error it is O(beta^9) as beta grows.
+
+5. A genuine fast compressed channel, with memory retained
+Write Q=I-E. If eta<1, positivity of P and(1) imply
+
+ Q(I-P)Q>=(1-eta)Q,
+ ||P-EPE||<=2eta.                                          (9)
+
+Thus this positive vacuum-preserving projection has a true fast
+compressed channel. The retained Markov compression EPE is positive,
+self-adjoint, positive semidefinite, and preserves1. For integer t>=1,
+the actual clock is unchanged and telescoping contractions gives
+
+ ||P^t-(EPE)^t||<=min(2,2t eta).                            (10)
+
+The corresponding exact Schur correction for A=I-P obeys
+
+ ||EPQ[Q(I-P)Q]^(-1)QPE||<=eta^2/(1-eta).                  (11)
+
+Equation(11) controls the size of memory at zero energy in operator
+norm. It does not make the effective Schur operator Markov, supply a
+retained gap, or justify replacing a near-zero spectral scale by an
+absolute error. EPE is the positive Markov compression; the exact
+Schur operator is a different object. Nor does a fast COMPRESSED
+inverse imply the FULL inverse bound for every source in ran Q:
+coupling to a slow retained channel remains in the full inverse.
+
+When several block projections are applied, they need not commute
+under the true pi. Their individual errors cannot be converted to a
+volume-independent global error without another argument. No such
+tensorization, retained-state-count bound, or uniform RG step is
+claimed. The finite rank above is only a rank per fixed exterior.
+These are bounded transfer-space statements for A=I-P. Cell-constant
+functions, or their h multiples, can jump across interfaces. No
+claim is made that E preserves the form domain of the unbounded
+physical Hamiltonian -log(P)/a or of a differential kinetic operator.
+
+6. Gauge covariance and the precise locality limitation
+The cells in(3) use fixed quaternion coordinates. The resulting E
+need not commute with gauge transformations or preserve the invariant
+subspace. Denote the actual unitary gauge action on L2(pi) by U_g.
+Since P and pi are gauge invariant, the exact average
+
+ E_av=integral U_g E U_g^(-1) dg                            (12)
+
+is positive, self-adjoint, a Markov contraction, preserves1, commutes
+with gauge transformations, and satisfies ||(I-E_av)P||<=eta.
+Center averaging can be included as well. It still modifies only
+the selected link block, but is generally not a projection and does
+not retain the finite-cell rank bound. The bounds in(9)--(11) using
+Q as an orthogonal projection must not be assigned to E_av.
+
+A simple structural reason explains the finite-partition difficulty.
+On one S3 Haar fiber a finite conditional partition projection that
+commutes with every right translation must be the constant projection.
+Indeed translations preserve its finite-dimensional algebra of
+cell-constant functions and permute its minimal idempotents. Strong
+continuity of the connected group makes that finite permutation
+action trivial; every cell function is then translation invariant
+and constant almost everywhere. This rules out a nontrivial fixed
+finite partition with full independent link-translation covariance.
+It is not a no-go theorem for partitions depending covariantly on
+the exterior, invariant loop variables, or nonprojective positive
+kernels. Such choices require their own locality and error control.
+
+Finally, even before gauge averaging, the kernel(5) uses the full
+conditional vacuum density h(H,R)^2. Changing a remote component of
+R can change its weights. Nothing here bounds that dependence by a
+finite collar or an exponentially decaying influence. Positivity,
+vacuum preservation, support on a chosen block, and finite-range
+dependence are distinct properties. The first three are proved;
+the last is not.
+
+7. Status and verification
+This provides a constructive finite-cell theorem with polynomial
+beta/error count, an exact positive vacuum-preserving local-fiber
+projection, and a fast compressed channel for the actual transfer.
+It does not close the normalized seam-fiber full source inverse,
+control the retained exterior, or establish a physical mass gap.
+Diagnostics and independent review are recorded separately below.
+
+Reproduce with python3 scripts/probe_yang_mills_positive_vacuum_cells.py.
+All26 high-level cases pass: eight chart metric/Jacobian checks;
+nine original spatial-word and positive temporal-mixture coordinate
+gradient checks; six normalized positive-transfer cell, approximation,
+fast-compression and Schur identities; and three circle averaging
+examples illustrating the loss of a finite projection. Python
+compilation also passes. Positive-mixture, rank-two-transfer and circle
+examples are explicitly diagnostic models, not numerical evaluations
+of the unknown full Wilson vacuum. The actual result(1) is analytical.
+Outputs: tmp/ym-positive-vacuum-cells-diagnostic.json and
+tmp/ym-positive-vacuum-cells-verification.json.
+
+Parent full analytical review: PASS. Independent interacting_transfer
+review of sections2--6: PASS. This result is not Lean formalized.
+The sharper harmonic-norm and finite-memory estimates in
+SwarmRepresentationMemory.txt also apply to this orthogonal projection
+with rho=eta, keeping its exact vacuum and the same locality limits.

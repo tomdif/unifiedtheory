@@ -1,0 +1,205 @@
+MOVING CHART BOUNDARIES AND THE HAAR-WEIGHTED VACUUM DERIVATIVE
+2026-11-16. Conditional analytical theorem, exact endpoint model,
+and an actual augmented-chart numerical diagnostic.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. The issue tested
+The preceding swarm proved convex-moment domination for the geometric
+reference measure j_C(A) times a hard Gaussian, restricted to the
+positive augmented chart. It did NOT identify the derivative of its
+normalized vector with the Mehler Gaussian derivative. Besides the
+centered log-Jacobian source, the domain of the chart itself varies.
+
+There is a concrete reason not to assume this derivative is in L2:
+a SIMPLE moving zero of the coordinate determinant gives a logarithmic
+divergence in its square-root-density derivative. Any finite positive
+Gaussian weight, however small at that boundary, leaves this local
+divergence intact. A weak inverse-generator energy may still be finite.
+These are different claims. The earlier fixed-fiber projection argument
+cannot be invoked without adaptation. Section6 below records a weighted
+form version that can use a form-dual source instead.
+
+The local theorem below is conditional on a regular simple moving
+boundary. An n8 diagnostic finds such a candidate in the actual
+augmented matrix, including the normal-bundle transport used by the
+Gaussian calculation. The diagnostic is floating point, NOT an interval
+certificate of that condition. It is not promoted to an unconditional
+theorem about every Wilson chart or the physical vacuum.
+
+2. A local square-root-density lemma
+Let s be a real base parameter and x a fixed local fiber coordinate.
+Suppose near x0 the selected chart is r_s(x)>0, with r_s smooth,
+ r_0(x0)=0, grad_x r_0(x0)!=0, partial_s r_s(x0)|0!=0.
+Assume the probability density there has the form
+ rho_s(x)=Z_s^(-1) w_s(x) [r_s(x)]_+^kappa,
+where w_s is smooth and strictly positive, Z_s>0 has a finite first
+derivative, and kappa>0. Extend its square root by zero outside the
+chart, in this fixed L2 fiber identification.
+
+Inside the positive side, the pointwise derivative is
+ partial_s sqrt(rho_s)
+ =sqrt(rho_s)[(kappa/2)(partial_s r_s)/r_s
+              +(1/2)partial_s log w_s-(1/2)partial_s log Z_s].
+Use r_0 and tangential coordinates near x0. Their volume Jacobian is
+smooth and nonzero. On a sufficiently small tangential patch, the
+nonzero boundary speed stays bounded away from zero. The squared
+derivative therefore has leading integral proportional to
+                       integral_0^epsilon r^(kappa-2) dr.
+For kappa=1 it diverges logarithmically; for0<kappa<1 it diverges as
+a power. Bounded normalization and smooth Gaussian-width derivatives
+cannot cancel this singular term. By Fatou's lemma applied to the
+squared difference quotients, no strong L2 parameter derivative exists.
+For kappa>1 this particular local integral is finite; no global
+differentiability theorem is asserted by that observation alone.
+
+For a real symmetric augmented matrix M_s(x), a simple zero eigenvalue
+lambda_s(x), with all other eigenvalues positive, gives
+ det M_s=lambda_s product_(j>1)lambda_j.
+Away from the link-logarithm boundary, the other Haar and Gaussian
+factors are smooth and positive. A regular moving simple determinant
+zero therefore has kappa=1 and meets the lemma's local mechanism.
+For an Abelian field, extra symmetries may keep two real eigenvalues
+paired. Their simultaneous zero has kappa=2; one cannot apply the
+simple-zero conclusion without checking the multiplicity.
+
+3. An exact model separates L2 and inverse-generator control
+For t>0 take
+ rho_t(x)=2(t-x)/t^2 on0<x<t, and0 otherwise.
+At t=1 its interior density score is
+             F(x)=partial_t log rho_t|1=1/(1-x)-2.
+It has mean zero. Cutting off epsilon from the moving endpoint gives
+
+ integral_0^(1-epsilon) rho_1 F^2 dx
+              =-2log epsilon-4+8epsilon-4epsilon^2.       (1)
+
+Thus F is not in L2(rho_1), and the zero-extended square-root vector
+has no L2 parameter derivative. The factor1/4 converts (1) to the
+square-root derivative norm squared.
+
+Nevertheless take the natural weighted Neumann form
+ E(u,u)=integral_0^1 rho_1 |u'|^2 dx,
+ L u=-rho_1^(-1)(rho_1 u')'.
+The weak equation Lu=F has the mean-zero solution
+                    u=x^2/2-1/12, u'=x.
+Its flux rho_1 u'=2x(1-x) vanishes at both endpoints. Hence
+
+ <F,L^(-1)F>_weak=E(u,u)=1/6.                          (2)
+
+This is a bounded mean-zero form-dual source, despite the divergent
+Fisher norm. For the half-score square-root source the weak energy is
+1/24. Equations (1)-(2) are exact elementary integrations, independently
+checked by quadrature. A finite H^-1-type estimate does not create an
+ordinary L2 derivative. It can nevertheless be useful in the modified
+weighted projection argument described in section6.
+
+The endpoint model also shows this is a representation issue, not a
+physical impossibility: the boundary-following unitary change x=t y
+maps sqrt(t) sqrt(rho_t(t y)) to sqrt(2(1-y)), independent of t.
+Its derivative in that moving identification is zero. In a physical
+application the corresponding transport and its kinetic cost must be
+derived; a convenient reparametrization cannot be inserted for free.
+
+4. Actual augmented-chart diagnostic
+The script constructs M_B(A) from SwarmNonflatQuotientMeasure.txt
+as a matrix-free symmetric operator. It retains every mean-zero gauge
+coordinate and all nine constant coordinates. Three artificial constant
+gauge input coordinates form an identity block, so they cannot produce
+a near-zero eigenvalue. Dense n2,n3 comparisons, including a noncentral
+holonomy, check the entire operator action and its symmetry.
+
+At B=I, n8, start with the mean-zero transverse field
+ A_(x,1)^3=cos(2pi x2/n), all other components zero,
+add0.4 times a fixed seeded generic transverse field, then renormalize
+so max_link|A|=1. The perturbation breaks the color and translation
+symmetries that otherwise pair real eigenvalues. The first observed
+zero of M(tA) occurs at
+             t=0.670451451133002 <1.
+The four lowest computed eigenvalues there are approximately
+ (2.1e-12, 1.82062475e-4, .27699050, .27717543).
+The eigensolver residual is below1.4e-15, and the radial eigenvalue
+derivative is approximately -1.53079627. M is positive in the lower
+sampled radial range and has a negative mode at t=.75.
+
+To vary the background use B_mu(s)=exp(s v_mu e3/n). The field is
+transported first by the moving hard projection. The Cartan eigenvalue
+derivatives in that Kato identification are approximately
+       (.00074919, -.00001330, .00170572).
+The actual temporal-Hessian NORMAL-BUNDLE connection additionally
+rotates the field by -P_H C(T)A, T_mu=v_mu e3/n. Including that first
+derivative gives approximately
+       (.00076403, -.00002040, .00169798).
+Thus this diagnostic does not rely on dropping the Lie-group rotation.
+This is the connection of the linear normal bundle at the constant
+field, not an identified nonlinear quotient transport at every finite A.
+
+The separation and speeds strongly indicate a simple moving boundary
+in this specific finite chart. They remain numerical observations.
+No interval proof of the eigenvalue separation, radial root or nonzero
+parameter speed is claimed. The analytical lemma in section2 must be
+read with its stated hypotheses, not with the diagnostic substituted
+for a theorem establishing those hypotheses in Yang--Mills.
+
+5. Implication for the active proof attempt
+The normalized convex-moment estimate alone cannot justify smooth
+parameter differentiation of the zero-extended chart vacuum. Even an
+exponentially small chart-boundary weight is not a bound on the local
+integral1/r. A weak resolvent bound and a kinetic derivative bound also
+cannot be interchanged.
+
+Possible repairs must be concrete: a fixed common buffered domain,
+a boundary-following identification with a controlled kinetic term,
+an adapted weighted-form projection, or a smooth compatible cover of
+physical quotient charts. Restricting
+to a moving buffered chart and then zero extending a nonzero boundary
+density merely creates another boundary-differentiation problem.
+The actual interacting vacuum need not vanish on this coordinate
+boundary at all. None of these chart effects proves a massless physical
+state, excludes a mass gap, or supplies an unsurpassable obstruction.
+
+6. A weighted projection repair, not an ordinary L2 derivative
+The second swarm round supplied a valid alternative formulation in
+section10 of SwarmGeometricVacuumSource.txt. Retain the physical
+weighted kinetic form integral j_s |partial_s u|^2. Let h_s be
+normalized in L2(j_s), phi=<h_s,u>_(j_s), u=phi h_s+chi, and
+ell=partial_s log j_s. On a justified common smooth core, with zero
+weighted boundary term, differentiation gives
+
+ <h,partial_s u>_j
+   =phi'-(E_(j h^2)ell/2)phi-<Q(partial_s h+ell h),chi>_j. (3)
+
+Thus the off-diagonal source contains the FULL centered ell, and
+the scalar derivative has a density-induced drift. If this source
+is bounded in the centered hard quadratic-form norm k,
+ |<Q(partial_s h+ell h),chi>|^2<=R k[chi],
+then the same Hilbert-space square completion in the form domain
+retains the factor1/[1+a R/sigma] multiplying
+a|phi'-(E ell/2)phi|^2, after allocating sigma k[chi].
+This statement requires the core identity and its closed-form
+extension; it is not inferred from a formal divergent score.
+
+In fixed Lebesgue variables psi=sqrt(j_s)u, the physical soft
+derivative is the COMBINED operator
+                   D_s psi=(partial_s-ell/2)psi.
+For smooth physical u the two singular terms cancel. Requiring both
+terms to lie separately in L2 would incorrectly exclude such states.
+This operator is defined through the weighted core and its closure,
+not by silently subtracting arbitrary infinite quantities.
+
+For j_s(x)=s-x on0<x<s, h_s=sqrt(2)/s, the density j_s h_s^2 is
+the model of section3. Its full centered source is
+ [1/(s-x)-2/s]h_s and has hard-form dual norm squared R=1/6 for
+unit diffusion. The scalar derivative is phi'-phi/s. Formula (3)
+holds for smooth physical functions: the moving-boundary term
+vanishes because j_s is zero there. This proves that the failure of
+ordinary half-density differentiability is NOT by itself a barrier
+to every projection estimate.
+
+For Yang--Mills, the corresponding uniform full-source estimate,
+the legitimate core/closure on its charts, and identification with
+the actual nonlinear kinetic form remain open. The corrected next
+task is to establish those facts, rather than demand ordinary Fisher
+regularity as a prerequisite for all possible arguments.
+
+Reproduction:
+ python3 scripts/probe_yang_mills_moving_chart_source.py
+Evidence: tmp/ym-moving-chart-source-diagnostic.json.

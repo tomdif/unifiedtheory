@@ -1,0 +1,14 @@
+import UnifiedTheory.Audit.WilsonPeriodicClockBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPeriodicClockBounds.order_bound
+#print axioms UnifiedTheory.Audit.WilsonPeriodicClockBounds.high_label_error
+#print axioms UnifiedTheory.Audit.WilsonPeriodicClockBounds.ordinary_casimir
+#print axioms UnifiedTheory.Audit.WilsonPeriodicClockBounds.two_link_difference
+#print axioms UnifiedTheory.Audit.WilsonPeriodicClockBounds.absorb_spin_tail
+#print axioms UnifiedTheory.Audit.WilsonPeriodicClockBounds.combined_error
+#print axioms UnifiedTheory.Audit.WilsonPeriodicClockBounds.centered_period
+#print axioms UnifiedTheory.Audit.WilsonPeriodicClockBounds.fixed_ball
+#print axioms UnifiedTheory.Audit.WilsonPeriodicClockBounds.strict_reserve
+#print axioms UnifiedTheory.Audit.WilsonPeriodicClockBounds.normalized_solution
+#print axioms UnifiedTheory.Audit.WilsonPeriodicClockBounds.low_sector_saving
+#print axioms UnifiedTheory.Audit.WilsonPeriodicClockBounds.rate_split

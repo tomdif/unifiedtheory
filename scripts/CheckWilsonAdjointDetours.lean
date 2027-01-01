@@ -1,0 +1,37 @@
+import UnifiedTheory.Audit.WilsonAdjointDetours
+
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.supports
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.winding
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.four_path
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.coefficient
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.pair_of_faces
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.telescoping
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.power_bound
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.node_sum
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.row_sum
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.simple_rest
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.branch_rest
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.neutral
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.odd
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.aggregate
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.conversion
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_0
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_1
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_2
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_3
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_4
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_5
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_6
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_7
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_8
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_9
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_10
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_11
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_12
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_13
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_14
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_15
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_16
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_17
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.vertex_18
+#print axioms UnifiedTheory.Audit.WilsonAdjointDetours.price

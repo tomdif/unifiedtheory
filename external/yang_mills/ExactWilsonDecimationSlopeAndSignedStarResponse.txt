@@ -1,0 +1,548 @@
+The action slope and the surviving signed source after exact Wilson link integration
+
+18 November 2026. Original homogeneous four-dimensional SU(2) Wilson
+measure on the matched even periodic tori, beta tending to infinity at
+fixed physical side before the period limit. The continuum mass gap
+is open. This note tests the idea that eliminating a color of links
+lowers the local stiffness seen by the surviving plaquettes. The
+flat-field and actual thermal answers differ even in the term of
+order one. A partial derivative of a local potential is not a
+renormalized physical coupling.
+
+1. Integrate the links without changing the separated source inner product
+
+Use the edge coloring in FourColourDecimationGap.txt, section 1:
+every elementary plaquette has exactly one edge in each of four
+colors. Remove all links in one color, with retained array R.
+Given R the removed links q_e are independent. Write s_1,...,s_6
+for the six open unit-quaternion staples oriented so that the
+plaquette at e has half-trace q_e dot s_i. Set
+ r=|sum_i s_i|,   Q=sum_(i<j)(1-s_i dot s_j)=(36-r^2)/2,
+ D_e=beta(6-r),  z(t)=int exp(t Re q)dq=2 I_1(t)/t,
+ m(t)=d log z(t)/dt=I_2(t)/I_1(t).
+Then the exact density of R is proportional to exp[-sum_e V_beta(Q_e)]
+against product Haar, where
+ V_beta(Q)=log z(6 beta)-log z(beta sqrt(36-2Q)), 0<=Q<=18.            (1)
+No conditional normalizers are dropped. Each 1-s_i dot s_j is the
+Wilson price of an ordered closed six-link walk. The potential depends
+on the sum of all fifteen prices.
+
+For observables F,G using disjoint sets of removed links,
+ E[conj(F)G]=E_R[conj(E[F|R]) E[G|R]].                               (2)
+Retained variables need not have disjoint supports. Conditioning only
+enlarges the link support of an insertion by the staples touching its
+removed links. In particular (2) holds for separated reflected words
+in the original finite-period inner product, at every regulator,
+also for signed functions and after any finite smearing. Site-plane
+time reflection preserves the color: parity coordinates are unchanged
+under sign reflection; reversal of a positive temporal edge shifts its
+root by its own direction, along which the color is constant. Thus
+reflected conditional markers agree with the reflected versions of
+the markers. The finite positive separation leaves a buffer for the
+one-link enlargement in the continuum. This use of disjoint conditional
+variables is distinct from any assumption of independence of the
+retained Wilson fields.
+
+2. Flat and thermal stiffness have opposite shifts
+
+Normalize the scalar derivative as b_e=6 V_beta'(Q_e). This gives
+coefficient beta for the reference pair potential beta Q/6, which is
+the quadratic minimum of the original six-link star action at the
+identity. By (1) the actual derivative is
+             b_e=(6 beta/r) m(beta r).                                (3)
+It extends continuously to r=0, where it is 3 beta^2/2. At the flat
+configuration and in the original thermal law, respectively,
+       b_flat=beta-1/4+O(1/beta),
+       E b_e=beta+1/4+o(1).                                           (4)
+
+Here are the input and error estimates. The original local energy
+bound gives all fixed moments of D_e, since it is at most the sum of
+the six beta-weighted incident prices. At r>=3, Laplace expansion of
+the tilted SU(2) Haar density gives m(t)=1-3/(2t)+O(t^(-2)).
+Taylor expansion in D_e/beta then yields, for every fixed finite p,
+    b_e - beta = D_e/6 - 1/4 + O_(L^p)(beta^(-1)).                    (5)
+Indeed the pointwise remainder here is O((1+D_e^2)/beta); on r<3
+the exponentially small probability and the global O(beta^2) bound
+on (3) suffice. The global bound follows from m(t)/t<=1/4, e.g.
+the Bessel recurrence in SharpStarMarginalCurvature.txt. Conditional
+integration gives
+ E[sum_(p incident to e) beta(1-Re U_p) | R]
+      = beta(6-r m(beta r)) =: Abar_e.
+On r>=3, Abar_e=D_e+3/2+O(1/beta), with the same error in each
+fixed L^p after handling the complement. The original pressure and
+local moment estimates give mean 3/4+o(1) per beta-weighted face
+on the isotropic trajectory. Therefore E D_e->3. These inputs,
+including the bound at small r, are proved in
+StraightBlockedWilsonLinksAndSourceRecovery.txt, section 4. They
+give (4). The same section's growing-line L2 averaging of D_e makes
+the line-average shift of (5) tend to +1/4, even for a straight
+nonwrapping line of positive physical length on the matched torus.
+This statement concerns the arithmetic average of local slopes.
+
+There is also an order-1/beta correction to the action itself.
+Uniformly in each fixed L^p of the original marginal,
+ beta [V_beta(Q_e)-beta Q_e/6]=D_e^2/12-D_e/4+o_(L^p)(1).            (6)
+Use beta Q_e/6=D_e-D_e^2/(12 beta) and
+ V_beta(Q_e)=int_(6 beta-D_e)^(6 beta) m(t)dt
+            =D_e-D_e/(4 beta)+O((D_e+D_e^2)/beta^2)
+on r>=3. Again the rare part is bounded by a polynomial times its
+exponentially small probability. A bound per star in (6) does not
+justify dropping the sum of remainders in a divergent volume.
+
+3. Distribution of the shift and a signed contact estimate
+
+In the common frame of the edge orient the six plaquette logarithmic
+tangents by its incidence signs. Their scaled imaginary parts
+converge in all fixed moments to three independent copies of a
+Gaussian six-vector with covariance K. This is the six-face submatrix
+of the lattice exact-two-form projection Pi with the incidence signs.
+Let 1 be the length-six ones vector and H=I-11^T/6. The limiting
+D_e is the positive quadratic
+             D_infty=(1/2) sum_(a=1)^3 B_a^T H B_a.                   (7)
+This follows either by expanding the length of the staple sum or
+from the exact identity in section 4 of the straight-link note.
+Pi fixes d delta_e, which has exactly these six nonzero signed
+coordinates. Hence K1=1 and K has diagonal entries 1/2.
+On 1-perp the form K is bounded below by 3/16: a two-cochain
+supported on the six signed faces with vector w has squared
+boundary norm 3||w||^2+(sum w)^2 because their three outer edges
+are private, and ||d||^2<=16. Since d^* annihilates the orthogonal
+complement of exact two-forms, ||Pi w||^2>=||d^*w||^2/16.
+
+For an explicit law, set
+ c=int_[-pi,pi]^4 [(1-cos k_2)(1-cos k_3)/W(k)] dk/(2pi)^4,
+ W(k)=sum_(j=1)^4 (2-2cos k_j),
+ lambda_o=4c,  lambda_e=1-6c.
+Take the star direction to be 1. Off-pair entries for faces in
+different transverse directions equal c: in the exact-form symbol
+the common direction-1 edge contributes the product of the two
+transverse difference factors divided by W, with incidence signs
+chosen positive on the central edge. Its real integral is as written
+by separate reflections in k_2,k_3. Permutation and reflection of
+the transverse coordinates exchange the three pairs and their
+members. The opposite-side entry in each pair is 1/2-4c by K1=1.
+Thus the three pair-odd directions have eigenvalue lambda_o and the
+two pair-even differences have eigenvalue lambda_e. In particular
+       D_infty has law (lambda_o X_9 + lambda_e X_6)/2,               (8)
+where X_9,X_6 are independent chi-square variables of the indicated
+degrees. Both eigenvalues are positive, and 3 lambda_o+2 lambda_e=2.
+There is positive limiting probability of EACH sign of b_e-beta.
+The limiting mean in (6) is Var(D_infty)/12>=1/10, since the five
+positive eigenvalues of HKH have sum two and their squares sum to
+at least 4/5. This uses the original thermal measure in (6).
+
+For real deterministic weights w_j define the signed one-star source
+F_w=beta sum_j w_j(1-q_e dot s_j). Its innovation removed by the
+conditional integration has mean square
+ lim E Var(F_w | R)= (1/2)w^T K w-(sum_j w_j)^2/24.                  (9)
+To check it, split s_j into its radial component c_j along sum(s)/r
+and its tangent b_j. The conditional covariance of q has eigenvalue
+m'(beta r) along the radius and m(beta r)/(beta r) on its orthogonal
+space. Accordingly the conditional variance equals
+ beta^2[m'(beta r)(sum w_j c_j)^2+
+                 (m(beta r)/(beta r)) |sum w_j b_j|^2].
+At large beta, c_j->1, beta^2 m'(beta r)->1/24 and the tangent
+Gram of sqrt(beta)b_j tends in moments to that of the three centered
+Gaussian components HB_a. The derivative asymptotic follows from
+the variance of 1-Re q under the tilted Haar density, or by Laplace
+expansion in the ratio. The overall tangent term tends to
+(1/2)w^T(K-11^T/6)w. Exponential tails of the six prices justify
+these averages. This proves (9). Its smallest eigenvalue is at least
+3/32; on the scalar common direction it is 1/4. A single face loses
+5/24 from its limiting variance 3/8, i.e. a fraction 5/9.
+By disjoint conditional integration the innovations of any sum of
+stars of the selected color are conditionally orthogonal. For all
+real weight arrays the limiting quadratic form applies with error
+o(1) sum_(e,j) w_(ej)^2, uniform in the arrays by translation and
+hypercubic symmetry of the one-star covariance matrix at each mesh.
+This definite reduction in equal-time or spacetime sampling variance
+is a contact term: (2) keeps the full signed response at separation.
+
+4. What propagates after the exact elimination
+
+The centered score for varying beta uniformly on a star is precisely
+Abar_e minus its mean. Indeed beta partial_beta V_beta(Q_e) differs
+from Abar_e only by a configuration-independent scalar. Take parallel
+1-directed stars separated by d ticks along the fourth direction. Take
+even d to keep the same removed color. Their action covariance equals
+the covariance of the two Abar's by (2). On the matched weak-coupling
+tori, uniformly along even d->infinity with d<=beta^(1/2500),
+ Cov(Abar_e,Abar_f) = [18+o(1)]/(pi^4 d^8),
+ Cov(b_e,b_f)       = [1/2+o(1)]/(pi^4 d^8).                          (10)
+
+For the first equality sum the 36 original signed centered
+plaquette-price covariances. The quantitative four-point Ward
+replacement from GrowingDistanceNeutralPlaquetteEstimate.txt is
+uniform over these fixed-degree placements within its window
+beta^(1/16), with error O(beta^(-1/240)(log beta)^(1/4)).
+Wick gives (3/2) times the sum of squared entries of the Maxwell
+cross-covariance. For the leading Green function 1/(4 pi^2 |x|^2),
+the (1j,1k) kernel at displacement d along direction 4 vanishes at
+order d^(-4) for j!=k. For j=k the coefficient is +1/pi^2 when
+j=2,3 and -1/pi^2 for j=4, from -(partial_1^2+partial_j^2) of
+the Green function. Fixed offsets and lattice derivatives give
+O(d^(-5)) remainders as in ExteriorPredictionOfANeutralWilsonPlaquette.
+For each of the three equal orientations there are four choices of
+the two sides of the corresponding faces. Thus the sum of squared
+entries is 12/(pi^4 d^8)+O(d^(-9)); incidence signs do not affect
+the squares. The Ward error times d^8 goes to zero in the stipulated
+window. For the second equality use (5) and Abar_e=D_e+3/2+O_L2(1/beta)
+with uniform variances. The covariance difference after rescaling by
+1/36 is O(1/beta), also o(d^(-8)) in this window.
+
+This supplies an interacting, signed check on the proposed downward
+blocking step. A flat evaluation of (3) lowers the local slope; taking
+the actual retained measure reverses that shift. Removing the independent
+one-link noise leaves the measured neutral response (10). This neither
+computes the large-distance renormalized coupling nor precludes a
+different block transformation flowing to strong coupling. All d in
+(10) have a d tending to zero in physical units. The inequalities
+required at fixed and then growing physical separations remain open.
+
+5. Determine the coefficient from connected correlations, without using a flat field
+
+One can choose the putative coarse coefficient by asking that the
+linear pair action reproduce a signed correlation of the actual
+interacting field. For the two separated stars in (10) write C_d
+for their connected covariance operator, i.e. C_d(X,Y)=Cov(X_e,Y_f).
+For fine enough mesh in that window define
+ b_action(d) = 6 C_d(V_beta,Abar)/C_d(Q,Abar),
+ b_source(d) = 6 C_d(Abar,Abar)/C_d(Q,Abar).
+The first choice matches the local coarse potential V_beta against a
+distant physical action insertion. The second matches the actual
+conditioned beta-derivative insertion against that same probe. An
+additive constant on a local observable is immaterial. Neither ratio
+is simply the one-star partial derivative in (3). In the specified
+ordered small-mesh/growing-fine-distance window one obtains
+  b_action(d)-beta -> 1/4 + lambda_o/6,
+  b_source(d)-beta -> 1/2 + lambda_o/6.                               (11)
+In particular even the linear coefficient selected by signed
+separated-response matching goes UP for this exact elimination and
+this retained variable. These numbers do not measure the flow at
+a fixed physical blocking distance.
+
+For the proof use the estimates of sections 2-4 one order further,
+in L^p at fixed p:
+ beta[V_beta-beta Q/6] = D_e^2/12 - D_e/4 + O(1/beta),
+ Abar_e = D_e+3/2-1/(16 beta)+O(1/beta^2).
+For the second formula use m(t)=1-3/(2t)+3/(8t^2)+O(t^(-3)),
+t=6 beta-D_e, and the exponential star-energy moments. Thus after
+discarding constants,
+ beta[Abar_e-beta Q/6]=D_e^2/12+O(1/beta).
+Also beta Q/6=D_e-D_e^2/(12 beta) exactly. All these errors are
+o(d^(-8)) even after taking the displayed covariances with Abar_f.
+The denominator in each ratio is positive in the stated window:
+beta C_d(Q,Abar)/6=C_d(D,D)+O(1/beta), with the strictly positive
+leading term from (10).
+
+It remains to compute C_d(D^2,D)/C_d(D,D), which tends to
+6+2 lambda_o. The sixth-moment Ward replacement uses the same
+microscopic bound O(beta^(-1/240)(log beta)^(1/4)) as the four-point
+case, with a different fixed degree constant. For clarity, replace
+the first common-root curvature in a monomial by its compact exact
+stencil using the L2 replacement estimate and Holder on the remaining
+factors. Integrate by parts to pair the stencil with the remaining
+factors, using their bounded moments, then repeat on the products
+of degree two less. These are equations (3)-(6) of the growing-
+distance note and the fixed-degree recursion in
+LocalMagneticWilsonAlgebraInEverySlowState.txt, section 3. No test
+degree grows with the cutoff. The root for each star may be transported
+to a common root; changing a short face comparison along a path
+changes the rescaled field by O_Lp(beta^(2/16)/sqrt(beta)) or less.
+The scalar in (7) is invariant under any common rotation of its
+three colors. Its approximation to D_e has O_Lp(1/beta) intrinsic
+error before changing the short frames. This follows from
+ Re(q^(-1)s_i)=1-s_p, |Im(q^(-1)s_i)|^2=2s_p-s_p^2 and the
+denominator r+sum_i Re(q^(-1)s_i)=12+O_Lp(1/beta) in the length
+formula on the typical set; use the exponential tail elsewhere.
+All errors above multiplied by d^8 vanish.
+
+In the Gaussian calculation let A=HKH and M_d=H K_ef H be the
+single-color covariance blocks for the transverse fluctuations. Then
+ C_d(D,D)=(3/2)Tr(M_d M_d^T),
+ C_d(D^2,D)=2 E[D] C_d(D,D)+3 Tr(A M_d M_d^T).
+These follow from Wick pairing or differentiating the finite Gaussian
+quadratic moment generating function; the connected third cumulant
+retains the three directed color copies. Terms in M_d of order d^(-4)
+are supported on the three pair-odd vectors. Indeed in each matched
+orientation the opposite sides of a star have opposite edge-incidence
+signs, whereas the unoriented long-distance covariance agrees to
+order d^(-5). Unequal orientations have no leading term along the
+fourth-axis displacement. On this range A=lambda_o I and E[D]=3.
+Taking the ratio gives 6+2 lambda_o. Substitution into the two
+covariances proves (11).
+
+As a different criterion, the least-squares fit of the action on
+one thermal star has coefficient 6 Cov(Q,V_beta)/Var(Q). It has
+shift 1/4+kappa_3(D_infty)/(12 Var(D_infty)) relative to beta,
+where kappa_3 is the third cumulant. This follows from (6) and
+(8); the denominator stays strictly positive and the third
+cumulant is positive. This separate coefficient illustrates the
+importance of specifying what a proposed effective coupling matches.
+No iteration law for these coefficients has been assumed.
+
+6. Can two replicas exchange the eliminated innovations coherently?
+
+Consider two original independent Wilson replicas. On each of q
+consecutive collinear edges of the selected color write U=n u, with
+n=sum_i s_i/r. Outside the null set r=0 this is defined at every
+regulator (or use an arbitrary convention when r=0). Conditional on
+both retained fields, their u's are independent with central density
+exp(k Re u)/z(k), k=beta r. The change of coordinates is a Haar
+translation at each edge. Define the involution that exchanges the
+two residual u's in their chosen common matrix coordinates, retaining
+both staple directions. One may conjugate either residual into a
+chosen exterior-dependent frame first, because its conditional law
+is central. This is an aligned alternative to swapping raw Wilson
+link matrices, whose relative gauge frames obstruct unsigned bounds.
+
+For one edge let k_1,k_2 be the two concentrations. The Hellinger
+affinity (integral of the square root of the two densities' product)
+between the original conditional pair and its exchanged law equals
+   a_e=z((k_1+k_2)/2)^2/[z(k_1) z(k_2)].                             (12)
+The affinity of the whole joint law, including the two retained
+fields, is exactly E product_e a_e. This retains every normalizer.
+In the thermal Wilson law, with two independent D_e,D'_e from
+section 2, for any fixed finite p
+ beta^2[-log a_e]=(D_e-D'_e)^2/96+o_(L^p)(1).                        (13)
+Indeed for f=log z, f''(k)=3/(2k^2)+O(k^(-3)); a second central
+difference f(k_1)+f(k_2)-2f((k_1+k_2)/2) supplies the factor 1/4
+on the squared difference. Expand on k_i>=3 beta and use the
+uniform moments of D_e,D'_e. On the complement |-log a_e|<=12 beta
+by the original integral bounds, and its probability is exponentially
+small. Formula (13) is independent of the arbitrary relative
+orientation of the color coordinates.
+
+For q->infinity with q<=N on a straight line let v=Var(D_infty)>0.
+Then in probability and in L1,
+    (beta^2/q) sum_e [-log a_e] -> v/48.                              (14)
+To verify averaging without any physical mixing assumption, divide a
+line into intervals of a fixed number k of edges. The squared L2
+error of any one block average converges, on sending beta to infinity,
+to the fixed-block Maxwell error from (7), with two independent copies.
+The original bound is uniform over block positions by translation.
+Minkowski bounds the error of the full average by the error of one
+block plus an O(k/q) remainder using uniform second moments. Then
+increase k: in the two-copy Gaussian, cross covariances of separated
+local fields tend to zero by the Fourier representation of Pi, and
+Wick gives the same for the fourth-degree polynomial in (13). Thus
+its block variance tends to zero, and the limiting mean is v/48.
+
+It follows that for q/beta^2->s in [0,infinity), the actual joint
+affinity tends to exp(-s v/48). If q/beta^2->infinity it tends to
+zero and the two joint laws have total variation distance tending
+to one. Bounded q also gives affinity tending to one. In particular
+on a line of fixed positive physical length the two fields are
+distinguishable with probability of testing error tending to zero
+even after their staple DIRECTIONS have been aligned. A residual
+mismatch of thermal widths on every edge accumulates. This conclusion
+concerns the specified transformation of the joint fields; it is
+not a lower bound on a gauge-invariant two-point function.
+
+There is an exact way to remove this last discrepancy. In each
+conditional central SU(2) law use the cumulative distribution of
+its class angle and the direction of its imaginary part. These
+coordinates have the product law Uniform[0,1] times uniform area
+on S^2, for every concentration including zero. The map is invertible
+outside the zero-probability poles. Exchanging these coordinates
+and converting back using each recipient's OWN concentration preserves
+the full two-replica Wilson law, for any subset of the color edges
+at once. Gauge-covariant color frames for the axes can be taken
+from the retained field when needed; Haar averaging the relative
+axis orientation also preserves the conditional law. This exchange
+fully randomizes the assignment of the local conditional noise if
+an independent exchange coin is used per site. Averaging a quantity
+of just one of the two innovations over those coins gives their
+empirical mean, not a fresh independent sample. Every retained
+function, in particular b_e and Abar_e, is identical before and
+after the exchange. The signed physical covariance (10) survives
+even this exact alignment. Subsequent control must involve the
+retained interactions as well as the independent conditional noise.
+
+7. Keeping the generated interaction through the first step
+
+There is a quantitative remedy to the linear-fit error, at this
+step only. Put y=Q/6. In the true original marginal, every fixed L^p
+satisfies
+ V_beta = (beta-1/4)y + (beta/12)y^2 + O_(L^p)(beta^(-2)).           (15)
+Insert y=D_e/beta-D_e^2/(12 beta^2) into section 2's expansion.
+The quadratic term is essential. In particular
+ lim beta inf_(b,c) ||V_beta-c-b y||_2
+  = (1/12) dist_(L^2)(D_infty^2,span{1,D_infty}) > 0.               (16)
+To check this, remove the known beta y term, use (6), and project the
+remaining scaled observable onto 1 and beta y. Their 2-by-2 Gram and
+all cross terms converge by the moment estimates to the corresponding
+ones for 1,D_infty. The limiting Gram is invertible; (8) has continuous
+infinite support, so the distance in (16) is strictly positive. A local
+L^2 error of order beta^(-2) still cannot be summed freely over a
+fixed four-dimensional physical region.
+
+For that volume issue a positive Taylor expansion of the local ACTION
+does give uniform precision. Let j_n be the positive zeros of J_1,
+t_n=18+j_n^2/(2 beta^2). The Bessel product at imaginary argument
+gives, for all allowed Q,
+ V_beta(Q)=sum_(k>=1) C_k Q^k,     C_k=(1/k) sum_(n>=1) t_n^(-k)>0.
+See NIST DLMF, equation 10.21.15, https://dlmf.nist.gov/10.21.E15 .
+If V_[K] is its partial sum, term positivity and a shift in the
+inner -log(1-Q/t_n) series give the two-sided uniform remainder bounds
+ (Q/t_1)^(K+1)/(K+1) <= V_beta(Q)-V_[K](Q)
+                     <= (Q/t_1)^K V_beta(Q) <= 6 beta (Q/t_1)^K.     (17)
+Keeping the first omitted t_1 term proves the lower bound. For the
+upper one replace (Q/t_n)^K by (Q/t_1)^K after shifting the degree.
+V_beta(Q) is increasing and V_beta(18)=log z(6 beta)<=6 beta.
+
+If one uses this particular Taylor expansion on ALL fields, its worst
+local error is smaller than every positive power of a precisely when
+K/beta^3 -> infinity. Evaluate (17) at Q=18 and use
+-log(18/t_1)~j_1^2/(36 beta^2). For necessity consider a subsequence
+K<=C beta^3, where log(K+1)=o(beta). A cheaper rigorous choice keeps
+the exact scalar potential on exceptional stars D_e>M^2, with
+M=exp[(log log beta)^2], and uses V_[K] on the others. For this
+hybrid rule the worst local error is smaller than every power of a
+precisely when K log(beta)/beta -> infinity. Indeed its maximum
+Taylor argument is Q=(6M^2/beta)-(M^4/(2beta^2)), so log(t_1/Q)
+is asymptotic to log beta. This value is attainable by six unit
+staples; they can be varied independently on their private edges.
+The exact exceptional part is retained and its probability does
+not enter the error bound. The necessity statements concern uniform
+error of the specified positive Taylor series, not best polynomial
+approximation or necessity for convergence of a physical spectrum.
+
+For clarity on physical positivity, choose an open slab of fixed
+integer thickness at least four. Integrate only color edges whose
+full stars have unit Wilson weight multiplicity in the interior and
+do not meet a fixed endpoint link. Keep boundary factors and all
+other integrations exact. Form the modified slab U by the above
+weight replacement e^(-V) to e^(-V_[K]) (including the unchanged
+factor z(6 beta)). If delta is the per-star bound and M_s the
+number of approximated stars, its real nonnegative kernel obeys
+ K_s <= U <= exp(M_s delta) K_s pointwise, where K_s is the
+original slab, M_s=O(N^3) here. For Haar endpoint L2 this gives
+ ||U-K_s|| <= (exp(M_s delta)-1)||K_s|| by testing absolute values.
+No positive-semidefinite order between the two kernels is assumed.
+Use U^*U on a reflected double slab: it is positive self-adjoint,
+and relative to the ORIGINAL squared Perron scale the operator
+error is <=exp(2M_s delta)-1. Normalization by its own largest
+eigenvalue changes bounded physical energies by O(M_s delta/a)
+for fixed slab thickness, by min-max and the Lipschitz log near one.
+Thus this first decimation can retain its generated nonlinear terms
+at physical accuracy, independently of the boundary fields. At fixed
+P on the matched torus the same comparison of positive densities
+pays O(N^4 delta) before integration. Fixed calibrated markers with
+polynomial bare bounds can be kept by integrating them in the
+original conditional law at each star. Equivalently evaluate the
+same conditional expectations in the two retained measures.
+The comparison proves fidelity at this first step. It gives no
+closed iteration for the more complicated retained interactions
+and no estimate on their largest centered eigenvalue.
+
+8. Signed mixing of the four link directions
+
+At one time neighborhood choose one removed star in EACH link direction,
+with their centers displaced from a reference vertex by fixed offsets.
+This can be done inside a fixed microscopic box using the periodic
+four-color pattern. Translate this whole array d even ticks in the
+fourth direction. Let A_v=sum_mu v_mu Abar_(e_mu) for any real
+four-vector v, and write A_v(d) for the translated field. Define
+V_v,Q_v,b_v by the same signed combination. Then uniformly in real
+v, including mesh-dependent choices, throughout the window in (10),
+ pi^4 d^8 Cov(A_v(0),A_v(d))
+      =12 ||v||^2+6(sum_mu v_mu)^2+o(1)||v||^2.                      (18)
+The same matrix divided by 36 gives the leading covariance of b_v.
+For distinct central directions mu,nu the two stars have precisely
+one common face orientation instead of three. At leading order the
+axis-displacement Maxwell tensor is diagonal on the six coordinate
+two-planes: the Fourier formula consists of signed mixed second
+derivatives, all off-diagonal spatial derivatives vanish there, and
+each diagonal two-plane entry is +/-1/(pi^2 d^4). Thus the squared
+cross entries give four matching sides times 3/2 for each common
+orientation. Parallel directions give 18 and distinct directions
+give 6. The bounded star offsets affect only the remainder. There
+are sixteen entries, giving the uniform quadratic-form error in (18).
+
+The potential-matching and source-matching coefficients in (11)
+also hold uniformly when V,Q,Abar there are replaced by V_v,Q_v,A_v,
+for v nonzero. For each ordered pair of central directions the leading
+cross matrix M is supported on the pair-odd subspaces at both ends.
+The sixth-order connected ratio in section 5 is therefore the same
+constant for every entry at leading order. The positive lower
+eigenvalue 12 in (18) permits the division uniformly after summing
+with v_mu v_nu. In particular even a traceless directional combination
+(sum v_mu=0) retains a signed quadratic signal at this scale. The
+statement concerns four local directional star sums; more general
+signed multipole sources can cancel a leading moment.
+
+9. A signed retained source that cancels the surviving leading correlation
+
+The nonlinear terms supply a way to cancel the d^(-8) signal in an
+ACTUAL gauge-invariant source from the decimated Wilson action.
+Let P_o project the six oriented staple indices onto differences of
+the two opposite sides in each of the three transverse directions.
+Let P_e=H-P_o. These projections act on the index of six R^4 unit
+quaternions s=(s_1,...,s_6); Euclidean inner products are invariant
+under the common left and right endpoint gauge transformations. Put
+ T_o=(beta/2)||P_o s||^2, T_e=(beta/2)||P_e s||^2, T=T_o+T_e.
+Exactly T=beta Q/6. At a spatially directed star form
+  F = T^2-(6+2 lambda_o) T_o-(6+2 lambda_e) T_e,
+and subtract its actual thermal expectation when measuring covariance.
+At even temporal separations d->infinity, d<=beta^(1/5000), the
+signed, connected response of this same source at both ends satisfies
+     Cov(F(0),F(d))=[792+o(1)]/(pi^8 d^16).                           (19)
+The leading coefficient is strictly positive. The cancellation thus
+leaves a detectable faster-decaying channel. No extrapolation of
+(19) to fixed physical separation is involved.
+
+For details, multiply all s_i by the common inverse central link to
+express T_o,T_e through plaquettes. The scaled real-component
+differences have L^p size O(beta^(-1/2)); the scaled imaginary parts
+are the common-root curvature variables. Consequently their two
+quadratics agree with the corresponding Gaussian-polynomial tests
+of those curvature variables to O_Lp(1/beta), before the frame and
+Ward comparisons in section 5. At two sites the required joint
+moments have degree at most eight, still fixed. Their error is
+O(beta^(-1/240)(log beta)^(1/4)) plus the smaller frame and
+real-component errors. Multiplication by d^16 makes this vanish
+in the specified window.
+
+In the Gaussian comparison X=HB, including all three colors, has
+covariance A with eigenvalues lambda_o,lambda_e on the two subspaces
+and D=|X|^2/2 has mean 3. Pairing two of the four variables in D^2
+leaves its centered degree-two term
+  (6+2 lambda_o)(T_o-E T_o)+(6+2 lambda_e)(T_e-E T_e).
+This is the reason for the particular signed coefficients in F.
+After the actual mean subtraction, its Gaussian counterpart is the
+pure Wick polynomial :D^2:. If M_d is the covariance from X to
+its translated counterpart including color indices, the remaining
+four-to-four pairings give
+  E[:D^2:(0) :D^2:(d)]
+     = (1/2)[Tr(M_d M_d^T)]^2 + Tr[(M_d M_d^T)^2].
+For instance diagonalize M_d by independent orthogonal bases on the
+two color-staple spaces and count the pairings of two squared
+coordinates at each end. There are nine nonzero leading singular
+values, each 2/(pi^2 d^4): the pair-odd components for each of the
+three colors and each of the three transverse planes. All other
+components are O(d^(-5)). This yields 36^2/2+9*16=792 and proves
+(19). It also makes the limiting equal-site variance of F strictly
+positive, by the same formula with M=A.
+
+There is a finite-period spectral consequence. For a spatial star
+the centered F is invariant under site-time reflection about its
+own slice: the two temporal staples are exchanged, and each of the
+two projections is invariant under this exchange. Its insertion B
+across a two-tick open slab is self-adjoint; include the usual boundary
+halfweights and divide by the squared Perron eigenvalue. With L the
+Perron-normalized transfer and n=N the matched circumference,
+ C(d)=Cov(F(0),F(d))=Tr(B L^(d-2) B L^(n-d-2))/Tr L^n
+for d>=2 and n-d>=2. Choose one sufficiently large fixed even d_0
+so the Gaussian cross matrix there is nonzero by its asymptotic, and
+then take the mesh fine. By the finite-d Wick limit C(d_0) has a
+strictly positive limit. At this buffering the normalized squared
+matrix entries have probability weights proportional to
+ exp[-a(n-d_0-2)E_i-a(d_0-2)E_j]|B_ij|^2. Hence for d>d_0
+  Pr_(d_0)(E_j-E_i<=Lambda)
+       <= exp[a(d-d_0)Lambda] C(d)/C(d_0).
+For a d Lambda<=1 the right side is O(d^(-16)) throughout (19).
+The estimate is relative to the measured, microscopically buffered
+norm. At any fixed positive PHYSICAL buffer its denominator may
+shrink too. Excluding low physical energies after that normalization
+and controlling the other sources both remain necessary for a gap.

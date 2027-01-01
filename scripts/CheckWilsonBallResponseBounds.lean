@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonBallResponseBounds
+
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.resolvent_remainder
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.response_tangent
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.fischer_degree
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.active_second
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.response_gap
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.response_first
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.coefficient_minimum
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.normalized_radial
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.weighted_residual
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.sum_bound
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.scaled_rate
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.localization
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.witness
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.response_margin
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.pair_combine
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.pair_rate
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.paired_response
+#print axioms UnifiedTheory.Audit.WilsonBallResponseBounds.response_norm

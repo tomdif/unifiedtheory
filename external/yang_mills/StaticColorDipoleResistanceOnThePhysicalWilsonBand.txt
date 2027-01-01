@@ -1,0 +1,356 @@
+The static color dipole and lattice resistance on the Wilson low-energy band
+19 November 2026
+
+Work on the original homogeneous four-dimensional SU(2) Wilson model
+on the matched finite spatial tori of LocalMagneticWilsonAlgebraInEverySlowState.txt.
+Write b for the plaquette coupling, a for the time spacing, b comparable
+to log(1/a), and keep the spatial side fixed in physical units while
+removing the mesh. Normalize all transfers by the same neutral Perron
+eigenvalue. We use two analytical inputs from sections 1-3 of that note:
+the one-step marked closed-cell exponential bound and the fixed-stencil
+rooted curvature second moments in bounded-energy inputs. The result
+below is conditional on those local estimates; no neutral gap is used.
+
+Let two distinct sites x,y have fixed separation in lattice units.
+Put external sources in spin l/2 and its dual with integer l>=1.
+C is the normalized charged transfer on the corresponding multiplicity
+space. Let J transport this representation along any fixed spatial
+path from x to y, multiplying a physical cut wavefunction, with
+normalized Hilbert-Schmidt norm on the matrix. This is an isometry.
+Let M be the neutral transfer and P_E its projection onto physical
+energies <=E. Let R(x,y) be the effective resistance in the infinite
+unit-conductance cubic spatial lattice. Write
+
+            kappa = l(l+2) R(x,y)/2.
+
+Then, on the stated trajectory, for every fixed E<infinity and u>0,
+
+    b(1-||C||) -> kappa,
+    ||[C^floor(bu) J - exp(-kappa u) J] P_E|| -> 0.               (1)
+
+The equivalent rest energy in lattice units is -log||C||~kappa/b.
+For neighboring fundamental charges kappa=1/2. The static charges
+are auxiliary probes of the original measure. The physical duration
+of floor(bu) ticks is going to zero. The second result is stronger
+than an energy upper bound from a vacuum trial state: it controls
+the norm of the whole transported vector including directions
+orthogonal to the embedded neutral space.
+
+1. A uniform one-tick bound in the full charged Hilbert space
+
+Fix a finite cubic patch of vertices containing x,y well inside. At
+one tick condition on the initial and final spatial cuts U,V. The
+temporal connectors g_z have positive density proportional to the
+product of temporal Wilson factors. For an edge z->w the real
+half-trace is that of W=g_z V_e g_w^(-1) U_e^(-1) in this orientation.
+Call these cuts good if every elementary lower spatial face needed
+inside the patch has price s=1-Re(W_p)<=d_b and every internal
+temporal face has conditional mean price <=d_b. Set d_b=b^(-1/4).
+The criterion is gauge invariant and depends on the two cuts only.
+
+The neutral transfer restricted to the complementary cuts has norm
+O_patch(exp(-c b d_b)). For a lower spatial face this follows
+pointwise by exponential Markov domination. For a temporal face,
+Jensen bounds its bad indicator by exp(-c b d_b) times its conditional
+exponential moment. Multiply by the true neutral kernel to recover
+the one-step kernel with the exponential mark. In either case the
+mark is bounded pointwise by exp(t T_cell), where T_cell=(b/4)
+times the sum of the 24 face prices of a closed four-cube at this
+tick, and c=t/4 for any fixed permitted 0<t<1. The cited marked
+cell estimate bounds its normalized operator norm uniformly. Sum
+over finitely many required faces. Positive kernel domination suffices
+also for the norm of the bad part of the matrix-valued charged kernel.
+No bound on a minimum eigenvalue of a thermal density is needed.
+
+On good cuts use a tree gauge in the lower spatial patch. Every
+internal U_e is within O_patch(sqrt(d_b)) of the identity since
+the finitely many chord cycles have fillings by these small spatial
+plaquettes in the box. Endpoint gauge transformations preserve singular
+values. Write D_i for the left-invariant derivative on one temporal
+connector in one of three unit imaginary quaternion directions. The
+real Fisher matrix of scores for all three directions at all patch
+sites obeys the following quadratic form bound:
+
+    Fisher <= b [L_patch + epsilon_b I] tensor I_3,   epsilon_b->0, (2)
+
+where L_patch is the Dirichlet graph Laplacian with zero extension
+outside. Indeed take a direction v=(v_z) supported on the patch,
+and use the flow g_z -> exp(t v_z)g_z. The expected negative second
+derivative of the log density equals the expected squared score,
+by invariance of Haar under that flow. At an internal edge the
+half-trace on this flow is the real part of
+exp(tv_z) W exp(-t Ad(U_e)v_w). At t=0 its negative second derivative
+is bounded above by
+
+   |v_z-Ad(U_e)v_w|^2 + 2 |v_z||v_w| |Im(W)|.
+
+This follows by quaternion multiplication; the commutator of the
+two independent axes contributes the second term. Its conditional
+mean uses E|Im W|<=sqrt(2d_b). The lower tree-gauge error and this
+term cost O_patch(sqrt(d_b)) sum |v_z|^2. At a boundary edge with
+one variation zero the exact bound is the square of the remaining
+variation, independent of the exterior. Summing gives (2), including
+the mixed color entries that a one-axis Fisher estimate would omit.
+
+For a unit representation vector v set Z=D_l(g_x) tensor
+conjugate(D_l(g_y)) v, w=E Z under these conditional cuts. Let T_i
+be the corresponding infinitesimal representation operators, zero at
+uncharged sites. Integration by parts gives
+E[(Z-w) score_i]=-T_i w. Regard the complex representation as a
+real Hilbert space when taking these covariances. The squared norm
+of a centered random vector dominates the sum of the squared
+covariances after whitening the scalar scores by the inverse square
+root of any positive upper bound on their Gram matrix. This is
+Bessel's inequality for a contraction from the coefficient space
+to L2: its adjoint applied coordinatewise to Z-w has norm at most
+||Z-w||_2. Thus with G=(L_patch+epsilon_b I)^(-1) one obtains
+
+  1-||w||^2 >= [l(l+2)/b] [G_xx+G_yy-2G_xy] ||w||^2.             (3)
+
+Here the sum of squared generator norms at either charged site is
+l(l+2)||w||^2 for the quaternion normalization. The sum of the real
+cross inner products is >=-l(l+2)||w||^2 by Schwarz. The coefficient
+G_xy is nonnegative by the Dirichlet maximum principle. None of
+these facts requires a factorized or locally singlet vector w.
+
+Inequality (3) bounds the norm of the conditional Fourier matrix
+uniformly on good cuts. Multiply by the positive neutral kernel,
+use its norm one, and add the norm of the bad kernel. At fixed patch,
+first take the regulator limit. Then exhaust space by larger patches.
+The Dirichlet dipole Green form tends to R(x,y), by the Dirichlet
+variational principle or the infinite-lattice Fourier formula below.
+This proves liminf b(1-||C||)>=kappa. The bounds were on the full
+charged operator, not just on its compression by the path J.
+
+For this side of the estimate the marked-cell bound can even grow
+as a fixed power of b: the exceptional cost exp(-c b^(3/4)) absorbs
+it. For example the closed-cell reflection inequality in the cited
+source bounds this norm by exp[p_N((1-t)b)-p_N(b)] in raw price
+normalization. Product Haar caps of angular radius b^(-1/2) at all
+four links per spacetime site give p_N(b)>=-6 log b-O(1) and
+p_N((1-t)b)<=0. Hence this use of reflection does not need the
+sharp coefficient of the microscopic pressure. The trial argument
+below still needs the stated local curvature Ward estimates.
+
+2. A matching lower bound from short Wilson rectangles
+
+The matrix element <J psi,C^j J psi> for fixed integer j>=1 is the
+actual j-tick Wilson path with its two endpoint amplitudes and the
+normalized spin-l/2 trace around the strip swept out by the chosen
+spatial path. No transfer divides by a charged partition function.
+Write u_j for the spatial-path times j-step temporal strip, regarded
+as a finitely supported signed lattice two-cochain. The microscopic
+estimate for every unit psi in P_E implies, uniformly there,
+
+    b(1-<J psi,C^j J psi>) -> c_j=(l(l+2)/2)<u_j,Pi u_j>.          (4)
+
+Pi is the orthogonal projection onto lattice curls in four dimensions.
+For clarity, the part b(1-<psi,M^j psi>) is <=bajE. For the remaining
+price insertion write psi=h f in the neutral Perron representation.
+Against the bounded mark b(1-t_l(W_strip)), move both endpoint values
+of f to |f(X_D)|^2 at a nearby exterior time. The L1 error is bounded
+by O_l(b sqrt(aE |D|))=o(1) using the polynomial-in-b buffer in the
+cited local estimate. In that positive law, the sum of the finitely
+many rooted sqrt(b) imaginary plaquettes has squared norm tending
+in expectation to 3<u_j,Pi u_j>. Multiplication of the plaquette
+quaternions changes this scaled first-order sum by o(1) in L2,
+by the bounded fixed-stencil higher moments. The same moment bounds
+control the hemisphere error. Finally for class angle alpha,
+1-t_l= l(l+2)alpha^2/6 + O_l(alpha^4). These steps give (4) in
+the true wavefunction norm, uniformly in the spatial placement.
+
+At time frequency zero, the electric block of the lattice curl
+projection is the longitudinal spatial projection. For the spatial
+path current h_path, its discrete divergence is a unit source at one
+endpoint and a unit sink at the other. Therefore
+
+  lim_(j->infinity) <u_j,Pi u_j>/j =
+    int_(T^3) |exp(i k.x)-exp(i k.y)|^2 /
+                         [sum_m (2-2 cos k_m)] dk/(2pi)^3 = R(x,y).
+
+Indeed the squared Fourier transform of the j successive time ticks,
+divided by j, is the Fejer kernel. For nonzero spatial momentum the
+integrand from the projection is continuous at time frequency zero,
+and bounded by the squared norm of the finite spatial path transform
+at all frequencies. Dominated convergence applies. The spatial
+integral equals the dipole Green form. For neighboring sites the
+three coordinate contributions sum to one, so R=1/3. In particular
+the answer is independent of the fixed finite path between the charges.
+
+Since ||C||^j is at least (4)'s matrix element, taking b large at
+fixed j and then j large gives the matching upper bound on
+b(1-||C||). For k=floor(ub) and fixed j with k>=j, spectral Jensen
+gives <J psi,C^k J psi> >= <J psi,C^j J psi>^(k/j).
+The liminf is >=exp(-u c_j/j), and then >=exp(-u kappa) on sending
+j to infinity. The reverse inequality follows from ||C||^k.
+This is uniform on P_E. Expanding the squared norm in (1) and
+bounding its first term by ||C||^(2k) proves the vector assertion.
+The same statements hold for direct sums of translates of the
+same path with the normalized isometry of the recombining-pair note.
+
+There is a direct consequence for the original neutral loop signal
+at arbitrarily late preparation times. Put k=floor(ub). For real or
+complex f of unit norm and bounded mean physical energy <=E, and any
+integer s>=0, the stationary middle-strip ratio is
+
+  <M^s f, J* C^k J M^s f> / <M^s f, M^k M^s f> -> exp(-kappa u),  (4a)
+
+uniformly in such f and s. The numerator is an ordinary Wilson
+path integral with one gauge-invariant rectangle and the two true
+end sources; it uses the same vacuum normalization as the denominator.
+Indeed normalizing M^s f can only decrease its mean energy, by
+exponential reweighting of its spectral law. Its squared mass above
+a physical energy cutoff L is <=E/L, while its denominator after
+normalization is >=exp(-kaE). Use (1) on P_L and contractivity on
+the tails, then send L to infinity. A centered f remains centered
+throughout. The true vacuum f has the identical limiting ratio.
+This gives an explicit relative attenuation of a late neutral signal
+under a Wilson insertion, with identical attenuation of the reference
+vacuum even when the bare signal is arbitrarily small.
+
+3. What the result does to a neutral mass test
+
+For the positive operator S_b in RecombiningStaticPairsInTheNeutralWilsonTransfer.txt,
+replace its charged pair by the one above. Summing (1) in k gives
+
+    || (S_b - (1/kappa) I) P_E || -> 0.                           (5)
+
+One justification uses the norm bound (1/b)||C(1-C)^(-1)||
+<=1/kappa+o(1) globally. On a bounded-energy unit input the normalized
+quadratic forms of the sum converge to int_0^infinity exp(-kappa u) du.
+Use (1) at k=floor(bu), with the exponentially integrable majorant
+from the full charged norm; the two factors M^(1/2) tend uniformly to
+identity on P_E. Finally a positive operator bounded by L and whose
+quadratic form tends to L on a whole band acts as L times the identity
+there in vector norm, since S_b^2<=L S_b. This proves (5).
+
+In particular the critical excursion correction for neighboring
+fundamental charges is 2 theta a times the identity on each bounded
+physical band, to error o(a). It shifts the vacuum and the low-lying
+excitations together. More precisely the ordered eigenvalues at
+bounded physical energies of M+theta a S_b differ from the matching
+eigenvalues of M by theta a/kappa+o(a), uniformly on a fixed band.
+For the upper bound use the global upper norm of S_b; for the lower
+bound test on the corresponding top eigenspan in P_E using (5).
+Schur counting at thresholds 1+O(a) transfers the assertion to T/r
+using (4)-(5) of the recombining-pair note. The ratio to its own
+ground transfer eigenvalue therefore reproduces the original neutral
+physical energies to o(1), also for a sequence of energies tending
+to zero. The limits concern the matched lattice, not the existence
+of a continuum Hamiltonian. Neither the Coulomb coefficient for a
+fixed microscopic dipole nor this common shift settles the neutral
+infrared gap.
+
+4. When the static charges are separated by a physical distance
+
+If the lattice separation tends to infinity (minimum periodic
+distance), take two disjoint translates of a fixed Dirichlet patch
+centered at the two charges. For sufficiently large separation there
+is no edge between the patches. The preceding Fisher bound uses the
+block-diagonal Green function: its cross entry is zero and both
+diagonal entries tend to the origin Green function G(0) of the
+infinite cubic lattice as the two patches exhaust their neighborhoods.
+For this growing separation the lower estimate is therefore
+
+    liminf b(1-||C||) >= l(l+2) G(0),
+    G(0)=int_(T^3) [sum_m (2-2 cos k_m)]^(-1) dk/(2pi)^3.
+
+This applies at nonzero fixed physical separation. For fundamental
+charges the lower coefficient is strictly above 1/2 because
+G(0)-G(e_1)=1/6 and the random-walk Green function G(e_1)>0.
+It is a bound on the bare pair energy before subtracting its two
+static self energies. The fixed-path trial in section 2 is not
+uniform for these growing separations. No string tension or neutral
+excitation energy is extracted by this argument.
+
+5. Distribution of the gauge-invariant strip readings
+
+There is also a distributional consequence for the original unmodified
+path. Let H_q be the SU(2) heat kernel at Brownian time q, for the unit
+quaternion metric and generator one half the Laplacian. Its normalized
+spin-l/2 character moment is exp[-l(l+2)q/2]. By (4a) the law of
+the k-tick rectangle in the vacuum converges to H_(u R(x,y)) Haar.
+In the centered endpoint experiment (4a), use the signed measure
+given by the two endpoint amplitudes divided by the unmarked positive
+heat. Its conjugation-invariant distribution converges to the SAME
+density, uniformly with respect to Haar. This is an assertion about
+the actual nonlinear rectangle at k growing like b. The fixed-j
+Gaussian Ward approximation alone cannot be applied at this length.
+
+Indeed at fixed cuts, integrate the temporal link at one charged
+site, conditionally on the others. In spin l/2 the norm is at most
+m(6b)^l by the SU(2) Bessel ratio bound in
+OriginalWilsonTemporalHolonomyAndChargedThreshold.txt, section 1.
+Thus the absolute normalized character moments for k=floor(ub) are
+bounded by exp(-c_u l) divided by the lower bound exp(-kaE) for
+the unmarked heat of the normalized prepared state. The dimension
+squared (l+1)^2 in Fourier inversion is summable with this bound,
+uniformly along the fine tail. Fixed-l convergence and dominated
+summation prove the uniform convergence of central densities.
+
+The same holds jointly for any FIXED number of nonoverlapping
+successive rectangles with fixed positive u_i and fixed spatial
+paths, possibly sharing an end cut. Suppose the intervening neutral
+gaps have bounded total physical duration. Products of normalized
+characters are measured by composing J_i* C_i^k J_i with the
+ordinary neutral transfers. On a fixed energy band (1) replaces
+each such factor by exp(-kappa_i u_i) M^k in vector norm with o(1)
+error. A finite telescoping sum and the contraction bounds suffice;
+only the ideal factors to its right must preserve the band.
+Approximate a normalized state of bounded mean energy by a fixed
+band as in (4a), using a positive lower bound for its full unmarked
+heat. Fourier tails are bounded by a constant times the product
+of exp(-c_(u_i) l_i). Gauge invariance gives separate conjugation
+invariance when each rectangle is based at its own distinct time
+vertex. Thus the joint density tends uniformly to the product of
+the central heat kernels at times u_i R(x_i,y_i). In particular
+the same conclusion holds for the gauge-invariant class angles.
+The group heat kernels at positive time have strictly positive
+minimum on SU(2), so even cutoff-dependent measurable bins have
+relative error o(1) when their limiting reference probability is
+positive at each cutoff. Color axes parallel transported to a
+common base would require additional noncentral observations.
+There is no exchange of this fixed number of rectangles with a
+number growing like 1/(ab) in a physical slab.
+
+6. Single rectangle on the original matched time circle
+
+The unweighted thermal measurement has the same single-rectangle
+law before passage to a Perron vacuum. Take an unmodified matched
+Wilson torus of n time ticks with n/b tending to infinity, with
+the homogeneous one-face price and rooted fixed-stencil Ward bounds
+of NeutralPlaquetteMicroscopicWardLimit.txt and its isotropic pressure
+input. With Z_n=Tr M^n and k=floor(ub), the character mean is exactly
+
+          L_n(k)=Tr[M^(n-k) J* C^k J]/Z_n.
+
+In neutral and charged eigenbases this is the k-th moment of
+nu_j/mu_i under the probability with weights
+mu_i^n |<v_j,J e_i>|^2/Z_n, where mu_i,nu_j are the respective
+transfer eigenvalues. Injectivity of the physical neutral transfer
+permits the quotient. There is no comparison of Z_(n-k) with Z_n.
+At a fixed j the homogeneous Ward expansion gives
+b(1-L_n(j))->c_j for the same strip as in (4). Jensen gives
+L_n(k)>=L_n(j)^(k/j), hence the same lower limit exp(-u kappa).
+
+For the upper bound, condition on ALL spatial cuts in this original
+periodic path. The temporal gauges are independent between ticks.
+On good cuts the charged Fourier factor is bounded by (3) and on
+other cuts by one. For a fixed patch the expected fraction of bad
+ticks among the k is o(1): each actual spatial or temporal face
+has mean price O(1/b), conditional temporal mean prices have the
+same expectation, and Markov's inequality pays d_b^(-1). Thus this
+fraction tends to zero in probability. The absolute conditional
+character mean is bounded by the product of these one-tick norms.
+For k/b->u, bounded convergence in probability gives the upper
+limit from the Dirichlet patch, then let the patch grow. This
+proves L_n(k)->exp(-u kappa) with the actual finite-period thermal
+normalizer. The uniform high-spin one-charge bound of section 5
+again gives convergence of the central Haar density. This argument
+does not assume that typical thermal energy is bounded in physical
+units or that the time circle already projects onto the vacuum.
+
+The finite-score variational inequality underlying (3) and its
+Green-form Casimir comparison have separate Lean statements in
+UnifiedTheory/Clay/YangMills/WilsonDipoleFisher.lean. The
+functional-integral estimates and their limits above are analytical.

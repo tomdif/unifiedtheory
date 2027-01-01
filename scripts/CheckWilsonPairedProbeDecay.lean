@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonPairedProbeDecay
+
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.radial_substitution
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.radial_loss
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.pair_expansion
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.paired_score
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.signal_hessian
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.tangent_curvature
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.even_remainder
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.face_curvature
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.scale
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.symmetric_error
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.weighted_sum
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.spread
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.telescope
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.indicator
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.series_bound
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.spacing
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.trace_shift
+#print axioms UnifiedTheory.Audit.WilsonPairedProbeDecay.exponent_slack

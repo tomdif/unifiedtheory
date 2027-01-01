@@ -1,0 +1,234 @@
+Four temporal faces per tick in a connected Wilson boundary correlation
+
+1. A homogeneous spectral estimate
+
+Consider the original positive SU(2) Wilson transfer on a periodic
+spatial three-torus with all sides >=4 and V vertices. Haar measure
+has mass one and b>0 multiplies the real half-trace. In the stationary
+physical Hilbert space let P be the Perron-normalized one-tick transfer
+and r its norm perpendicular to the vacuum in the gauge-invariant,
+flat-center-neutral sector. Set
+
+ z_b=int exp(b Re g) dg,   q_b=exp(b)/z_b-1,   u=1/(800e).
+
+If q_b<u, then, uniformly in the spatial volume,
+
+                 r <= (q_b/u)^4.                                    (1)
+
+For example exp(b)-1<u suffices. The mass in lattice units is at least
+4 log(u/q_b). With i the inclusion of the centered spatial-adjoint
+readings and C_j=i*P^j i, this gives the positive comparison
+
+        C_(2l)-C_(2l+n) >= [1-(q_b/u)^(4n)] C_(2l)                 (2)
+
+for all integers l>=0 and n>=1, including the pair C_2,C_3. The
+proof applies to every centered physical source without any amplitude
+bound, even before restricting to the flat-center-neutral sector.
+Strong-coupling mass generation and its leading logarithm are
+established results; the estimate below derives the uniform operator
+inequality directly from the original boundary kernels.
+
+2. Uniformly convergent expansion with arbitrary raw boundary fields
+
+Fix n>=1 and two spatial link fields x,y at times 0,n. In the genuine
+n-tick physical kernel keep EVERY temporal gauge integral and every
+interior spatial link. Remove the two endpoint magnetic half-weights,
+which cancel in a four-entry kernel ratio. Apart from a scalar the
+remaining kernel is Z(1;x,y), where
+
+  Z(z;x,y)=int product_p (1+z t_p) dHaar,   t_p=exp(b Re U_p)/z_b-1.
+
+Use all temporal plaquettes and all interior spatial plaquettes.
+There are at most 6nV of them. Each ||t_p||_infty<=q_b since
+z_b=E cosh(b Re g)<=cosh b. Its integral over a single Haar link of
+p vanishes for any fixed values of the other links.
+
+Join two faces sharing a link. The graph degree is at most 20.
+For a finite face set S write Z(S) for the integral over its factors.
+Expand in occupied faces. An occupied connected set gamma has activity
+z^|gamma| E_Haar product_(p in gamma)t_p. Separated connected sets
+factor because their free integration links are disjoint; adding
+adjacencies at a fixed boundary link is harmless. Different components
+are disjoint and nonadjacent in this graph.
+
+Here are zero-free estimates without any volume-dependent assumption.
+For |z|q_b<=u, induction on |S| gives for p in S
+
+               |Z(S)/Z(S-p)-1| <= 1/400.                            (3)
+
+Use Z(empty)=1. In a nonempty configuration occupying p let gamma be
+its component, and remove its closed graph neighborhood N[gamma] from
+S before summing over the rest. Divide the resulting exact expansion
+by Z(S-p). The ratio Z(S minus N[gamma])/Z(S-p) costs at most
+exp(|gamma|) by induction: remove at most 21|gamma| sites, and each
+smaller inverse ratio is <=exp(1/21) by (3). A size-j connected set
+through p is determined by some tree traversal of 2j-2 steps, giving
+at most 400^(j-1) choices. Hence the sum of the absolute terms is
+at most sum_(j>=1)400^(j-1)(e u)^j=1/400. This proves (3) including
+nonvanishing. The branch of log Z equal to zero at z=0 obeys
+|log Z(S)|<=|S|/399: telescope in any order and use the log series
+of each single-face ratio.
+
+3. Why even repeated terms in the log cost four faces at every tick
+
+Work first with a separate formal variable per face. In the multivariate
+log, any coefficient whose set of distinct faces is disconnected is
+zero. To see this, set all other variables to zero. The partition then
+factors over the disconnected components, so its formal log is their
+sum. This proof includes arbitrary positive multiplicities of the faces
+in a power-series monomial. For a connected face support to contribute
+to a four-wall log rectangle, it must see both endpoint fields. If
+it misses all temporal faces of a layer, supports strictly to either
+side use disjoint links, so it cannot see both endpoints while
+remaining connected.
+
+It remains to price a layer where the support is nonempty. Expand
+the formal log as powers of Z-1. In any nonzero product, at least
+one of its Haar integrals uses a temporal face in that layer. In
+that one integral, view its occupied temporal faces as edges of a
+graph on the spatial vertices. A degree-one vertex makes the factor
+zero: the temporal link there occurs in precisely one centered face
+and is integrated over Haar. The simple nearest-neighbor spatial
+torus has no cycles of length below four for sides >=4. Thus this
+one integral contains at least FOUR distinct temporal faces in the
+layer. Applying the argument separately in all n layers gives degree
+at least 4n. Repetition of a lower-order non-crossing family in the
+log cannot evade this argument.
+
+Let D_n(z) be the sum of the two diagonal log Z's minus the two
+crossed log Z's for any four endpoints x,x',y,y'. The preceding
+two paragraphs show D_n(z)=O(z^(4n)). On |z|<=u/q_b, (3) bounds
+|D_n(z)|<=24nV/399. Apply the maximum principle to the analytic
+quotient by z^(4n) and evaluate at z=1. This yields, for the full
+positive kernel including its half-weights,
+
+ sup_(x,x',y,y') |log(K^n(x,y)K^n(x',y')/[K^n(x,y')K^n(x',y)])|
+                   <= (24nV/399) (q_b/u)^(4n).                     (4)
+
+Perron normalization and the true change to stationary measure cancel
+in each rectangle. If the right side is D, any two normalized rows
+have likelihood ratio between exp(-D) and exp(D), since that ratio
+has mean one and its maximum divided by its minimum is <=exp(D).
+Consequently the rows differ in total variation by at most exp(D)-1.
+On a continuous nonconstant eigenfunction, the oscillation inequality
+now gives r^n<=exp(D)-1. The kernel is strictly positive and compact
+at fixed spatial size, so an eigenfunction at the top centered
+eigenvalue exists and is continuous when that eigenvalue is nonzero.
+Take n-th roots at the FIXED volume first. Since q_b/u<1, (4) proves
+(1) without a surviving volume prefactor. Positivity and spectral
+calculus give (2).
+
+4. Sharp logarithmic order and literature
+
+The exponent four is optimal as b goes to zero. In fact the following
+simple lower bound holds for every finite b>0 and all the stated sizes:
+
+              r >= exp(-26b) [I_2(b)/I_1(b)]^4.                     (5)
+
+On the raw spatial Haar space in temporal gauge write K=w C w, with
+each single-link convolution of C normalized to preserve constants.
+It is enough to restrict this product-space transfer to gauge-invariant
+functions since it commutes with all site gauges. Delete from w the at
+most 13 distinct spatial plaquettes meeting the four edges of a fixed
+elementary square p (four incident faces per edge, with p counted four
+times). Write K=D K_0 D where exp(-13b)<=D<=1. This multiplication
+preserves gauge invariance and all three flat center symmetries.
+K_0 factors as the kinetic convolution on the four private links
+times the transfer on the exterior graph. The latter has a strictly
+positive Perron vector h_ext, invariant under site gauge and flat
+center transformations by uniqueness. Its top eigenvalue lambda_ext
+is also the top of K_0. Multiplying h_ext by either 1 or the
+fundamental square character gives two orthogonal neutral vectors
+with K_0 eigenvalues lambda_ext and lambda_ext [I_2(b)/I_1(b)]^4.
+This uses the degree-one kinetic multiplier at each of the four edges.
+
+Use D^(-1) times this two-dimensional space as a trial space for K.
+Its numerator is the K_0 form on the original space and its norm
+squared costs at most exp(26b). The min-max principle gives the stated
+lower on the second neutral eigenvalue after dividing by the Perron
+eigenvalue of K, since ||K||<=||K_0||=lambda_ext. Thus (5) applies
+to the relative energy, with the original vacuum subtraction. As
+I_2(b)/I_1(b)=b/4+O(b³) and q_b=b+O(b²), (1) and (5) imply
+
+                    -log r = 4 log(1/b) + O(1)
+
+uniformly in volume. They do not identify the same additive constant.
+The adjacent-cut plaquette covariance b^4/1024+O(b^5) gives an
+independent perturbative check in WilsonTimeDecimationAndGlobalReplicaRecognition.txt,
+section 3.
+
+Osterwalder and Seiler developed the rigorous strong-coupling expansion
+for lattice gauge theory. Münster calculated the glueball mass expansion,
+whose elementary-tube term gives this logarithm. Primary references:
+K. Osterwalder and E. Seiler, Gauge field theories on a lattice,
+Ann. Phys. 110 (1978) 440-471, https://doi.org/10.1016/0003-4916(78)90039-8 .
+G. Münster, Strong coupling expansions for the mass gap in lattice
+gauge theories, Nucl. Phys. B 190 (1981) 439-453,
+https://doi.org/10.1016/0550-3213(81)90570-8 .
+
+5. What exact time blocking permits
+
+Allow positive spatial coupling b_s and temporal coupling t. Let
+c_t(g)=exp(t Re g)/z_t. At an integer blocking length k set
+
+  q'=max( ||c_t^(*k)-1||_infty, exp(k b_s)-1 ),    u'=1/(180000 e).
+
+If q'<u', the actual anisotropic transfer has
+
+                   r^k <= q'/u'.                                    (6)
+
+To see this, use n consecutive k-tick slabs. In each block gauge
+transform the k-1 interior slices to set the first k-1 temporal links
+per site to identity. Successive Haar changes leave one independent
+Haar temporal product g per spatial site in the block. Given the
+coarse endpoints and g, with no spatial interaction the interior
+spatial paths are independent k-step c_t random-walk bridges, one
+on each spatial link. Their endpoint densities are exactly
+c_t^(*k)(x_e^(-1)(g.y)_e), up to inversion/ordering of the central
+argument. Generate each bridge with its own independent uniform
+variable, measurably in its two endpoints. This is possible since
+SU(2) is compact metric and its transition densities are positive.
+
+The exact blocked integral now uses independent base variables:
+interior coarse spatial links, coarse site gauges on every interval,
+and the bridge seeds. Insert one kinetic factor c_t^(*k) per link
+and interval. For each spatial plaquette and interval use one
+factor equal to the product of its magnetic exponentials at its k-1
+fine interior cuts with half weights on the two coarse boundaries.
+The outermost endpoint weights can be kept or removed. The sum of
+coupling weights in a face factor is at most k b_s. Thus BOTH kinds
+of factors differ from one by at most q'. No approximation of the
+interior bridge or replacement of its Wilson spatial action was made.
+
+Join factors that use a common seed, gauge or spatial link, counting
+fixed endpoint links as possible dependencies as well. A coarse
+face factor uses at most 16 variables (eight endpoint links, four
+gauges, four seeds). A coarse site gauge is used in at most six
+kinetic and twelve face factors. An endpoint link is used by at most
+ten factors over its two adjacent slabs, and a bridge seed by at
+most four. The maximum graph degree is therefore <=300. The proof
+of (3) applies with 20 replaced by 300 and u'=(2e*300²)^(-1):
+the series is 1/300² and the successive inverse ratio is bounded by
+exp(1/301). A connected term touching both ends must use at least one
+factor in every coarse interval. The zero order in the log rectangle
+is now at least n, giving (6) after the same n-th root limit.
+
+In particular there are absolute c,c'>0 such that whenever
+b_s(1+t)<=c, the gap in fine ticks satisfies -log r>=c'/(1+t),
+including arbitrarily large temporal t. Indeed the degree-l normalized
+kinetic multiplier is I_(l+1)(t)/I_1(t). For t>=1 the adjacent-ratio
+barrier I_(nu+1)(t)/I_nu(t)<=exp[-asinh((nu+1/2)/t)] for nu>=1
+gives the l-th multiplier <=exp(-l/t); see section 5 of
+PairedWilsonObserversAndUnobservedShapeTree.txt. For 0<t<=1 the
+positive Bessel recurrence bounds each adjacent ratio by 1/4.
+The addition formula bounds ||c_t^(*k)-1||_infty by the sum over
+l>=1 of (l+1)² times the l-th multiplier to power k. Choose
+k=ceil(C(1+t)) to make this sum <u'/2, then take c small enough
+for the magnetic factors to satisfy the same bound. This proves
+the claim with strictly positive spatial coupling at every cutoff.
+
+At homogeneous weak coupling b_s=t=b increasing to infinity, the
+spatial factor in (6) is large already at k=1. Choosing a longer
+kinetic bridge makes its mixed spatial interactions more expensive in
+this estimate. Equations (1) and (6) supply no physical lower bound
+on that trajectory.

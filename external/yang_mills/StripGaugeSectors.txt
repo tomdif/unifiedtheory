@@ -1,0 +1,317 @@
+GAUGE-INVARIANT STRIP RESPONSE: A LOCAL SPECTRAL REPAIR AND ITS CLOSURE TEST
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical arguments with finite diagnostics; not Lean verified.
+
+QUESTION AND RESULTS
+StripResponseLocalization.txt found an allowed exterior with generated
+curvature beta^2/4, and complete marginal curvature beta^2/4-5beta.
+Can gauge invariance and the exact density overcome this failure of
+a uniformly small pointwise Hessian? For that one-link conditional
+the answer is YES: its scalar gradient gap is at least2, and its
+gauge-invariant trace sector has gap at least3, at every finite beta.
+Neither constant deteriorates with the length of the integrated strip.
+
+The proposed proof mechanism is concavity in x=Re U. It has a precise
+limitation. Two independent local conditional laws, realizable in
+two disjoint actual Wilson strips, each have this concavity, but the
+SU2 product giving a gauge-invariant Wilson-loop trace does NOT.
+This failure occurs for every beta>0 and follows from an exact second
+moment, without a simulation or large-beta approximation.
+
+A weaker property does survive one such convolution: the TRACE
+probability density with respect to dx is log-concave. A convex Gram
+matrix calculation and Prekopa's marginal theorem prove this, and
+give a scalar gradient gap>=2 for the product-holonomy law. This is
+one rigorously controlled combination step, not an iteration theorem
+for the interacting exterior Wilson measure.
+
+All spectral gaps here use the unit S3 gradient metric. They are
+conditional or pushforward auxiliary gaps, not the physical H.
+
+1. A JACOBI COMPARISON FOR CONCAVE TRACE POTENTIALS
+Let s=1-x^2 and p_n(x) proportional to s^((n-2)/2) exp(Phi(x)) on
+[-1,1], where n is2 or3 and Phi is smooth and concave. The positive scalar
+Jacobi generator and its derivative intertwining operator are
+
+ A f=-s f''+[n x-s Phi']f',
+ R u=-s u''+[(n+2)x-s Phi']u'
+                         +[n+2x Phi'-s Phi'']u.          (1)
+
+If A f=lambda f is nonconstant, then u=f' is nonzero and
+R u=lambda u. The derivative operator is symmetric for rho=s p_n.
+Choose h=exp(-2Phi/(n+2)). Direct differentiation gives
+
+ (R h)/h=n-[n/(n+2)]s Phi''
+                +[2n/(n+2)^2]s(Phi')^2 >= n.            (2)
+
+The exact ground-state square identity is
+
+ integral [s(u')^2+(n+2xPhi'-sPhi'')u^2]rho dx
+ =integral s[u'-(h'/h)u]^2 rho dx
+      +integral [(R h)/h]u^2 rho dx.                     (3)
+
+For the smooth cases used here the boundary term
+s rho(h'/h)u^2 vanishes. Smooth radial eigenfunctions have bounded
+u at the endpoints. Therefore the nonconstant radial gap is>=n.
+The smooth compact spherical eigenbasis justifies applying this
+comparison to all radial modes; the resulting inequality extends
+to the radial form domain. We use n3 and n2 below, not an unproved
+interacting spectral comparison.
+
+For a central SU2 density exp(Phi(Re U)) relative to Haar, n=3.
+In the S2 angular sector of degree ell>=1, the Dirichlet form adds
+ell(ell+1)/s>=2 to the nonnegative radial derivative energy. Thus
+
+ gap_radial>=3,  gap_all_scalar>=2.                     (4)
+
+This is not a one-form/coexact-sector assertion. No unproved extension
+of the earlier linear-tilt one-form identity is used.
+
+2. THE EXACT ONE-LINK MARGINAL AT THE BALANCED EXTERIOR
+Keep the balanced exterior of StripResponseLocalization.txt, except
+let its marked exterior link q vary freely and integrate the entire
+strip. The other outside fields cancel, and the companion link at
+the unique adjacent strip spin is -1. O4 invariance makes that spin's
+unperturbed marginal Haar, so the generated factor is exactly
+
+ z(beta|q-1|)=z(beta sqrt(2-2x)), x=Re q,
+ z(k)=2 I_1(k)/k, z(0)=1.                              (5)
+
+All other exterior links are central. Each of the five outside-only
+plaquettes through q contributes plus or minus x. Hence the COMPLETE
+one-link conditional density is proportional to
+
+ exp(a beta x) z(beta sqrt(2-2x)) dHaar(q),             (6)
+
+where a is the sum of five signs. The balanced configuration checked
+previously has a=5. This is an actual conditional of the exact exterior
+marginal; outside-only bare plaquettes have not been dropped.
+
+More generally consider
+
+ Phi(x)=a beta x+sum_j log z(beta sqrt(A_j+B_j x)),
+ A_j>=|B_j|,                                          (7)
+
+with finitely many factors and real a. Put m(k)=I_2(k)/I_1(k), b=m/k.
+The previously proved one-spin inequality m'<=b gives
+
+ d^2/dx^2 log z(beta sqrt(A+B x))
+ = (beta^4 B^2/4) [m'(k)-b(k)]/k^2 <=0.                (8)
+
+At k=0 the bracket divided by k^2 tends to -1/48. Thus (7) is smooth
+and concave even when A=|B|. Applying (4) proves the asserted gap2
+and radial gap3, uniformly in a, beta and the number of factors.
+
+If F is gauge invariant, its strip conditional mean P F is also
+gauge invariant: change variables in the integrated Haar factors.
+With every other exterior link fixed to a central value, simultaneous
+global conjugation fixes those links and sends q to g q g^-1.
+Therefore P F on this one-link fiber is a function of Re q. The
+stronger radial bound3 applies to it. In particular, its first
+derivative at q=1 vanishes; the beta^2/4 Hessian direction by itself
+was not a gauge-invariant low-energy state.
+
+This repairs the specific balanced-exterior spectral test. It does
+not show that arbitrary noncentral exteriors have density (7).
+
+3. A REALIZED CONDITIONAL LAW THAT TESTS COMPOSITION
+Use the same flat retained links and balanced boundary fields on
+one diamond strip. Pin all backbone spins except j_0; choose the
+two adjacent backbones j_1=+1 and j_(L-1)=-1 in the fixed quaternion
+frames. Integrate all middle spins. The two adjacent diamonds give
+the exact remaining j_0 density
+
+ f_beta(x) proportional to
+ [z(beta sqrt(2+2x)) z(beta sqrt(2-2x))]^2              (9)
+
+relative to Haar. Every other cell contributes a constant. This is
+a further conditioning of the actual Wilson strip, with all original
+boundary faces retained. Its log is concave by (8), and it is even.
+
+For x>0 and beta>0, the derivative of log f_beta is
+
+ 2 beta^2[b(beta sqrt(2+2x))-b(beta sqrt(2-2x))]<0.      (10)
+
+Strict decrease of b follows from the strict single-spin comparison
+m'<b for k>0. Reweighting the Haar x law by this strictly decreasing
+function of |x| gives, by the two-copy covariance identity,
+
+ a_beta:=E_(f_beta Haar) x^2 < E_Haar x^2=1/4.         (11)
+
+Here a_beta>0 at every finite beta, and E x=0 by evenness.
+
+Two such laws occur independently in two disjoint conditional strips
+on the actual torus (4,12,4,4), with backbones at transverse coordinate
+x_1=1 and x_1=7. The translation by6 preserves the colouring. Their
+touched plaquette sets and boundary conditional links are disjoint.
+Balance their boundary fields separately, pin their other backbones
+as above, and condition on every remaining original link. No original
+plaquette couples their remaining variables.
+
+The rectangle in the0-1 plane joining the two j_0 links has those
+two links as its horizontal sides. Its vertical sides consist only
+of fixed central exterior links. Its holonomy is consequently
+H=plus-or-minus U V^-1, with U,V independent and distributed as (9).
+Its normalized trace X=Re H is a genuine gauge-invariant Wilson-loop
+observable. The overall central sign is irrelevant to its even law.
+
+4. THE STRONGER CONCAVITY CLASS IS NOT CLOSED
+Centrality and evenness give the exact coordinate covariance matrix
+
+ C=diag(a_beta,(1-a_beta)/3,(1-a_beta)/3,(1-a_beta)/3).
+
+Since Re(U V^-1)=U.V in quaternion coordinates, independence gives
+
+ E X=0,
+ M_beta:=E X^2=tr C^2
+   =a_beta^2+(1-a_beta)^2/3
+   =1/4+(4a_beta-1)^2/12 >1/4.                        (12)
+
+If the product law had a concave log density relative to Haar as a
+function of X, (4) applied to the radial test function X would imply
+3 E X^2<=E(1-X^2), contrary to (12). Equivalently its exact radial
+Rayleigh quotient in the unit-S3 HOLONOMY metric is
+
+ R_beta=(1-M_beta)/M_beta <3.                          (13)
+
+Thus the concavity hypothesis giving radial gap3 is not preserved
+under even this independent combination, at any beta>0. A claim
+that the full gauge-invariant exterior lies in that class would be
+false without additional hypotheses.
+
+There is no metric sleight of hand here: in the product metric of
+the two original remaining links U,V, the energy of a function of
+H=UV^-1 is TWICE its unit-S3 holonomy energy. Thus its original-link
+Rayleigh quotient is 2R_beta. Equation (13) is a concavity-closure
+test, not a counterexample to tensorization or to the full Wilson gap.
+
+5. A WEAKER CONVEXITY PROPERTY DOES SURVIVE ONE CONVOLUTION
+Let f,g be any smooth positive normalized central Haar densities
+whose logarithms are concave in their trace coordinate. For independent
+U,V, write a=Re U, b=Re V. Conditional on a,b, their imaginary directions
+are independent uniform S2 vectors, and their dot product is uniform
+on[-1,1]. Therefore X=Re(U V^-1) has Lebesgue density
+
+ p_H(x)=(2/pi^2) integral_[-1,1]^2 f(a)g(b)
+     1_{1+2abx-a^2-b^2-x^2>=0} da db, |x|<=1.        (14)
+
+The support in (a,b,x), including the coordinate bounds, is exactly
+the convex set of positive-semidefinite matrices
+
+             [1 a b]
+       G =   [a 1 x] >=0.                              (15)
+             [b x 1]
+
+Thus f(a)g(b)1_{G>=0}, extended by zero, is log-concave in R3.
+Prekopa's marginal theorem shows that p_H is log-concave in x.
+The theorem used here is Theorem6, printed p342, in the original
+1973 paper cited below. This is a statement about density relative
+to dx, not about the Haar-relative density p_H/sqrt(1-x^2).
+
+Apply the n=2 version of (1)-(3), with Phi=log p_H. The generator
+for radial functions is -s f''+[2x-s(log p_H)']f', exactly the radial
+generator of the product-holonomy measure. It has gap>=2.
+
+Endpoint justification is needed: since f,g are smooth and positive
+on compact SU2, their convolution has smooth positive Haar-relative
+density h_H. Thus p_H is a positive smooth factor times sqrt(s),
+so Phi'=O(1/s) at the endpoints. In (3), rho=s p_H and h=e^-Phi/2;
+the boundary term s rho(h'/h)u^2 is O(s^(3/2)) for smooth radial u
+and vanishes. The square and comparison terms are integrable.
+Hence the singular endpoint logarithms do not invalidate the bound.
+
+Nonradial angular sectors again have potential ell(ell+1)/s>=2.
+Consequently
+
+ gap_all_scalar(product-holonomy law)>=2.               (16)
+
+In the explicit example (9), (12) gives M_beta<1/3, so
+2<R_beta<3. There is no conflict between the lower bound2 and the
+upper test quotient below3. The strict failure of the stronger class
+has been separated from loss of a positive spectral bound.
+
+The constant2 in (16) is optimal uniformly in beta for this product-
+holonomy family. Indeed log z(beta r)/beta converges uniformly to r
+for0<=r<=2: the upper bound is immediate, and integrating only the
+fixed Haar cap u_0>=1-delta gives the lower bound
+(1-delta)r+log(cap_mass)/beta. Let delta decrease to zero.
+Thus beta^-1 log f_beta, up to its irrelevant normalization, tends
+uniformly to2[sqrt(2+2x)+sqrt(2-2x)], whose unique maximum is at0.
+The elementary Laplace concentration argument gives a_beta->0.
+Equations (12)-(13) then give R_beta->2, while (16) gives the matching
+lower bound. This sharpness statement uses the holonomy metric,
+not the original two-link metric or physical time.
+
+6. THE FOUR-DIMENSIONAL TERM IS STILL OPEN
+The actual exterior covariance Cov_(mu_exterior)(P F,P G) is not
+a convolution of independent central factors. The scalar Gram
+matrix argument does not represent its shared non-Abelian plaquette
+constraints or correlations. In addition, the output Haar-relative
+density of (14) need not satisfy the INPUT concavity hypothesis for
+another application. No unrestricted repeated-composition theorem
+has been proved by (16).
+
+There is an additional exact obstruction to extending (15) by simply
+introducing all joint pairwise traces and declaring their support
+convex. Five unit quaternion holonomies H_1,...,H_5 have the
+gauge-invariant Gram variables G_ij=Re(H_i H_j^-1). Their Gram matrix
+must have rank at most4. Both lists
+
+ (1,i,j,k,1) and (1,i,j,k,-1)
+
+are allowed and have Gram matrices G_+,G_- of rank4. Their midpoint
+is I_5, of rank5, and cannot be the Gram matrix of five quaternions.
+Thus the exact joint support is not convex, although its PSD
+relaxation is convex. On a lattice with at least five independent
+cycles, fix a spanning tree: five chord links give five arbitrary
+based fundamental holonomies. The finite-beta Wilson density is
+strictly positive, so both displayed configurations belong to the
+support of actual gauge-invariant joint trace variables.
+
+This rules out joint log-concavity in ALL these pairwise trace
+coordinates, even at beta0. It does not rule out other coordinates,
+nonlinear pushforwards, partial marginals, or a spectral inequality.
+Replacing the rank-constrained support by its convex relaxation
+would change the actual measure and is not licensed by Prekopa's
+theorem. The successful three-variable convex calculation in (15)
+cannot simply be used as a representation of the full lattice.
+
+The next needed input is a stable joint-measure or gauge-invariant
+coercivity estimate controlling that exterior covariance, with a
+volume-uniform constant and the eventual physical cutoff rate.
+The present results do not extend the beta<sqrt(14/135) auxiliary
+gap window, supply the intermediate-coupling RG margin, or establish
+the common-rate physical heat bound. No overall unsurpassable
+obstruction has been established.
+
+FOLLOW-UP: REPEATED INDEPENDENT COMBINATION IS NOW CONTROLLED
+AngularConvolutionClosure.txt proves that even the weaker dx-trace
+log-concavity can fail after three smooth independent factors. It
+then identifies a CLOSED alternative: log[sin(theta)f(cos theta)]
+concave in the group angle theta. An exact convex angle-polytope
+formula proves closure under any number of independent convolutions,
+and a new ground-state comparison gives scalar gap>=2 throughout.
+Every finite-beta Wilson kernel enters that class after an explicit
+finite convolution power, with all harmonics controlled.
+
+The follow-up also gives a local-dependence sufficient margin
+2exp(-K_loc)-kappa and an exact spanning-tree chord-coordinate bridge
+to original gauge-invariant Wilson observables. The required positive,
+volume-uniform remainder margin has NOT been proved in4D. A separate gauge-invariant example
+with Haar marginals and a slow neutral joint variable demonstrates
+why the dependence input cannot be inferred from the marginals.
+No physical mass gap or extension of the full auxiliary window follows.
+
+PRIMARY SOURCES AND CHECKS
+The Bessel recurrence/differentiation identities supporting (8) are
+recorded in NIST DLMF10.29, https://dlmf.nist.gov/10.29 . Their needed
+comparison inequalities were proved in the preceding repository notes.
+The marginalization theorem used in (14)-(16) is A. Prekopa,
+On logarithmic concave measures and functions, Acta Sci. Math.34
+(1973),335-343, Theorem6:
+https://rutcor.rutgers.edu/Prekopa/pdf/SCIENT2.pdf .
+
+Diagnostic: scripts/probe_yang_mills_strip_gauge_sectors.py.
+Finite quadratures, symbolic identities, actual plaquette geometry,
+and Wilson-loop checks supplement the arguments; they do not prove
+the physical mass gap or certify the statements in Lean.

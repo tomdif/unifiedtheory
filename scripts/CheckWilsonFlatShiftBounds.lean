@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonFlatShiftBounds
+
+#print axioms UnifiedTheory.Audit.WilsonFlatShiftBounds.compressed_ratio
+#print axioms UnifiedTheory.Audit.WilsonFlatShiftBounds.log_derivative
+#print axioms UnifiedTheory.Audit.WilsonFlatShiftBounds.charged_cancellation
+#print axioms UnifiedTheory.Audit.WilsonFlatShiftBounds.marked_quadratic
+#print axioms UnifiedTheory.Audit.WilsonFlatShiftBounds.cutoff_one
+#print axioms UnifiedTheory.Audit.WilsonFlatShiftBounds.cutoff_two
+#print axioms UnifiedTheory.Audit.WilsonFlatShiftBounds.cutoff_three
+#print axioms UnifiedTheory.Audit.WilsonFlatShiftBounds.surface_cost
+#print axioms UnifiedTheory.Audit.WilsonFlatShiftBounds.point_scale

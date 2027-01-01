@@ -1,0 +1,177 @@
+19 November 2026. Admissible return times in the original SU(2) transfer
+
+Let M be the positive, reversible Perron Markov operator of the
+homogeneous Wilson theory at spatial volume N^3 and spacing a. Work in
+L²(pi), pi the original Perron cut law. Let A be a gauge-invariant
+spatial cut event, invariant under all three electric center twists.
+Put G=A^c. Use unnormalized restrictions of pi to G and A in every
+operator formula below. In blocks G,A write
+
+                M = [ B   T ] ,    epsilon = ||M 1_A M||,
+                    [ T*  D ]
+                d = ||D|| <= sqrt(epsilon),  ||T||² <= epsilon.
+
+These inequalities follow from ||1_A M||²=epsilon. Assume d<1.
+The restriction to gauge-invariant center-neutral functions is allowed
+throughout. For statements using paths the kernels can first be taken
+on the entire slice modulo vertex gauges.
+
+1. The physical integrated heat is preserved source by source
+
+The exact next-visit kernel from G to G, including arbitrarily long
+excursions through A, and its harmonic extension are
+
+        S=B+T(I-D)^(-1)T*,             L=(I-D)^(-1)T*.
+
+The Neumann series counts paths with their original weights. It has
+nonnegative kernels, S1_G=1_G and L1_G=1_A by M1=1. Reversibility
+and S>=0 follow from the block formula. S has the original conditional
+stationary law pi(.|G). The first-return construction is classical
+(C. D. Meyer, SIAM Review 31, 240-272, 1989,
+https://doi.org/10.1137/1031050). PhysicalReturnChainGap.txt used
+a uniform transition-probability bound. Here only the two-tick
+marked operator estimate from the original Wilson action is needed.
+
+For every centered cut amplitude f=(u,v) put f_G^eff=u+L* v. It is
+centered on G since L1_G=1_A. Define the integrated physical heat
+  X_M(f)=a sum_(k>=0) <f,M^k f>.
+Use the same factor a and the restricted inner product in X_S. This
+assigns a physical spacing to the return count for the comparison;
+the actual duration between visits is random. Exactly
+
+  X_M(f)=X_S(f_G^eff)+a<v,(I-D)^(-1)v>.                          (1)
+
+For the proof use the variational inverse form
+sup_y [2 Re<f,y>-<y,(I-M)y>]. This gives the heat sum divided by a,
+including value +infinity, by the spectral theorem. Write y=(z,Lz+w).
+Completing the square gives the sum of the independent terms
+  2 Re<f_G^eff,z>-<z,(I-S)z> and 2 Re<v,w>-<w,(I-D)w>.
+Optimization proves (1). The contact contribution is nonnegative and
+at most a||v||²/(1-d). This applies to a unit state normalized after
+any positive reference time, without dividing by a raw source norm.
+If the conditional probability measure on G is used in its inner
+product, its susceptibility in (1) must be multiplied by pi(G).
+
+The entire subspace f_G^eff=0 has X_M(f)<=a||f||²/(1-d). There
+f=(I-M)(0,(I-D)^(-1)v). If P_E is the spectral projection of
+M=e^(-aH) to physical H<=E, then
+
+  ||P_E f|| <= (1-e^(-aE)) e^(aE) sqrt(epsilon) ||v||/(1-d).       (2)
+
+Indeed ||P_E 1_A||<=e^(aE)||M 1_A|| by inversion on this band.
+This excludes a finite physical susceptibility carried purely by
+excursions for any unit vector in the display's subspace as a->0
+with d bounded below one. The effective source u+L*v can fluctuate.
+Bounds on a separately normalized heat preparation of an excursion
+source require its own positive normalization.
+
+For 0<r<1 and sources supported on G there is a relative bound on
+the complete discounted heat, uniform down to zero discount:
+
+  (I-rS)^(-1)/(1+c_r) <= 1_G(I-rM)^(-1)1_G <= (I-rS)^(-1),
+  c_r = r epsilon /[(1-d)(1-rd)].                                  (3)
+
+The inverse of the middle compression on G is I-rS plus
+  r(1-r) T(I-D)^(-1)(I-rD)^(-1)T*.
+This positive term is at most c_r(1-r)I, and (1-r)I<=I-rS.
+
+2. All low eigenvalue deficits have a relative comparison
+
+Write r_j, s_j, b_j for descending ordered eigenvalues of M,S,B,
+including the vacuum and multiplicity, on the full or invariant
+space specified. S and B are compact at fixed finite regulator.
+Since S>=B, b_j<=s_j. For the other inequality, the test vector
+(z,Lz) has Dirichlet form <z,(I-S)z> and norm at least ||z||.
+Min-max for I-M therefore gives
+
+                         b_j <= s_j <= r_j.                         (4)
+
+Put e_j=1-r_j, g_j=1-s_j. For e_j<1-d,
+
+           e_j <= g_j <= e_j [1+epsilon/((1-d)(1-d-e_j))].         (5)
+
+To check multiplicities, take 0<x<1-d. Eliminate A in (1-x)I-M.
+Its A block is strictly positive. The remaining Schur form on G is
+ I-S-x[I+T((1-x)I-D)^(-1)(I-D)^(-1)T*].
+Consequently the maximum negative dimension equals that of this
+form. Its bracket is between I and [1+epsilon/((1-d-x)(1-d))]I.
+For x decreasing to e_j from above, at least j+1 eigenvalues of M
+exceed 1-x (indexing from zero). Min-max on G and passage to the
+limit give the upper bound in (5), and (4) gives the lower one.
+This resolves deficits arbitrarily smaller than epsilon, including
+multiplicities. For instance, if d<=1/4 and e_j<=1/4 their ratio
+for e_j>0 is at most 1+(8/3)epsilon. No prior lower gap is used.
+
+3. A comparison at the matched thermal period, including center projection
+
+Let n be the actual number of ticks on the circle. Products of the raw
+M kernels with the measure pi give its original normalized loop law:
+the Perron factors telescope. Write Z_M=Tr M^n, and define Z_S and
+Z_B on G accordingly. Equation (4) implies Z_B<=Z_S<=Z_M. On an
+n-step circle introduce the unnormalized B^n loop measure. It is the
+original loop measure restricted to all n cuts in G. It is also a
+submeasure of the S loop measure, since every S transition contains
+the direct B transition with its exact nonnegative kernel. Thus the
+normalized path laws on the recorded n cut configurations satisfy
+
+   ||law_M-law_S||_TV <= 1-Z_B/Z_M = Pr_M(some cut in A).          (6)
+
+TV is the supremum of event-probability differences. The same bound
+holds after retaining the original fine links on any direct transition:
+use the true Wilson bridge on a direct segment in both path laws,
+and include an excursion flag if its extra links are to be retained.
+The intact n-tick paths still furnish the common submeasure.
+
+The center-neutral trace has an equally positive representation. Sum
+the eight loops twisted at their terminal spatial cut by z in the
+electric center group, with weight 1/8 before normalizing. This gives
+Tr(P_neutral M^n). Each twisted integral is nonnegative and the
+identity contributes Z_M/8. All three transfer operators commute with
+the twists and preserve their invariant Hilbert space, so (4) holds
+sectorwise. The intact paths are common submeasures also for each
+twist, and the same proof gives (6) for the total neutral mixture,
+with its own Z_B and Z_M. In that law, stationarity at the cuts for
+center-invariant events and the union bound give
+
+   Pr_neutral(some cut in A)
+     <= n Tr(P_neutral M^(n/2)1_A M^(n/2))/Tr(P_neutral M^n)
+     <= 8n Pr_periodic(X_0 in A).                                  (7)
+
+The second numerator is bounded using the trace of a positive
+compression. A bound on the moments of an individual nonidentity
+twist and a comparison of a Perron state to a thermal state are
+unnecessary. No ordering of kernels between M and S is being used.
+
+4. Applied to the physical Wilson strip obstruction
+
+Use the union A of the one-cut strip mismatch events defined in
+StoppingAtRareWilsonGuardsInThePhysicalHeatDefect.txt, section 4.
+For fixed angle threshold and positive fraction of mismatched
+columns among order L disjoint columns, there are constants c,C
+so that both epsilon and Pr_periodic(X_0 in A) are at most
+C Q exp(-c beta L) on the admissible meshes. Q counts placements.
+For the ordinary matched torus probability apply the strict-cell
+moment bound directly on that same torus to the distinct spatial
+faces in a prescribed set of mismatching columns, and sum the column
+choices. Each tested 1-by-3 perimeter forces a fixed positive price;
+the exponential moment costs only a constant per face. The identical
+moment on long reflected time covers gives epsilon. Details of the
+price and tiling are in AntipodalWilsonStripMismatchBetweenPhysicalSources.txt,
+sections 1-2. The event is gauge and electric-center invariant.
+
+At each fixed physical period on a matched torus with beta comparable
+to log(1/a), Q and n growing at most polynomially in 1/a, and L->infty,
+the error in (7) is smaller than every fixed power of a. Thus the
+true neutral matched-circle correlators of any fixed finite product
+of polynomially bounded measurements and those in the return process
+have the same mesh limit (also for connected correlators by expanding
+their finite subtraction). Ratios have the same limit when the
+reference denominator is bounded below by an inverse polynomial and
+the numerator is polynomially bounded. This controls every fixed
+physical period separately. The energy statements (1)-(5) concern
+the original stationary transfer at each spatial volume.
+
+A positive gap estimate still requires control of the effective
+admissible-cut fluctuations. Equations (1) and (6) show separately
+how those fluctuations enter the integrated stationary signal and
+the original finite-period source measurements.

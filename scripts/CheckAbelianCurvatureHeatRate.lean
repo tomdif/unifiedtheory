@@ -1,0 +1,14 @@
+import UnifiedTheory.LayerA.AbelianCurvatureHeatRate
+
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatRate.sub_cube_le_sin
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatRate.sq_sub_sin_sq_bounds
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatRate.spectralSymbol_error
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatRate.discreteEigenvalue_error
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatRate.abs_exp_neg_sub_le
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatRate.coefficientError_window_bound
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatRate.one_le_of_not_window
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatRate.coefficientError_tsum_rate
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatRate.series_rate
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatRate.planeWave_sub_norm_le
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatRate.cellCoefficient_rate
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatRate.cellAverage_series_rate

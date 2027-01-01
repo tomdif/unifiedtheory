@@ -1,0 +1,492 @@
+Late Wilson guard innovation and the energy threshold on one momentum shell
+19 November 2026
+
+1. What the full exterior record recovers
+
+Use the original stationary, vacuum-normalized Wilson transfer on the
+spatial torus. Use its spectral powers to prepare g=exp(-sH/2)f for a
+centered boundary source f. The two measured cuts U,V are separated by
+h=aAR, an integer number of ticks. Set G(s)=||g||^2. The normalizations
+give E|g(U)-g(V)|^2/2 = G(s)-G(s+h). A periodic trace has a different
+endpoint law. Applying the result there requires its own calibration or
+period-limit argument.
+
+Use the complete exterior record in ShortWilsonTubeContractionFromExteriorLinksAlone.txt,
+including the exposed links of every rejected cube. The input used below
+is two-sided: on a conditional law y, absolute maximal correlation of the
+remaining endpoints is at most r(y) <= q < 1. Fully exposed fibers have
+zero conditional variances and may be assigned r=0. Let X=g(U), Z=g(V),
+v=(Var(X|y)+Var(Z|y))/2, c=Re Cov(X,Z|y), and
+d=|E[X-Z|y]|^2/2. Then |c| <= r v by conditional Cauchy-Schwarz and
+the definition of maximal correlation. Let J=E[(1-r)v+d], the actual
+Wave 14 innovation with the complete record. Put k(q)=(1-q)/(1+q).
+
+    k(q)[G(s)-G(s+h)] <= J(s) <= G(s)-G(s+h).                    (1)
+
+The true loss is E[v-c+d]. On each fiber the lower estimate after
+multiplying by 1+q has remainder
+
+    2(q-r)v + (1-q)(rv+c) + 2qd >= 0.
+
+The upper estimate uses c<=rv. Both hold for complex sources. One cannot
+apply (1) to an arbitrary good event with discarded conditional variance.
+If a partial record gives the bound only on D and J includes the entire
+drift, the lower bound is k(q)(G(s)-G(s+h)-E[1_{D^c}(v-c)]).
+The numerical bound on r over D and the one-sided coupled-loss field of
+the abstract Gate B3** structure alone do not imply (1).
+
+2. Reading the fine-block innovation from two fixed physical clocks
+
+For fixed t>0 write D_j(u,t)=(log G_j(u)-log G_j(u+t))/t. At regulator
+j, for 0<h_j<=t, convexity of log G_j gives
+
+  J_j(u)/(h_j G_j(u)) >= k(q_j)(1-exp(-h_j D_j(u,t)))/h_j.       (2)
+
+Indeed the secant of log G_j from u to u+h_j is at most its secant
+from u to u+t. This comparison involves no difference of two measured
+heat values at a separation that shrinks with the mesh. For an upper
+bound at late preparations s>=u+t the ordered secants reverse roles:
+
+    J_j(s)/(h_j G_j(s)) <= D_j(u,t).                              (3)
+
+This follows from J_j <= the one-block loss and 1-exp(-x)<=x. The same
+upper bound holds after weighting numerator and denominator by the same
+positive measure supported on such times.
+
+3. What optimizing the actual ratio computes
+
+Assume h_j->0 and fixed-clock calibration G_j(u)->G(u) for every u>0
+to the positive Laplace transform of a nonzero continuum source measure
+sigma on [0,infinity). Define lambda=inf supp sigma. One may allow
+locally finite sigma if its positive-time heat is finite. For a fixed
+integer aspect A>=1 assume limsup q_j<=q_A=exp(-A pi sqrt(2)/5), as in
+the exterior-record estimate. Let W_A(f) be the supremum over admissible
+positive late-preparation weights of liminf_j int J_j/(h_j int G_j).
+Admissibility means support above S_j->infinity, both integrals finite,
+and denominator positive. Then
+
+       k(q_A) lambda <= W_A(f) <= lambda,
+       sup_{A a fixed positive integer} W_A(f) = lambda.           (4)
+
+For fixed t, D(u,t)->lambda as u->infinity. To see this, the probability
+law proportional to exp(-uE)d sigma concentrates in
+[lambda,lambda+epsilon] for every epsilon>0. The upper tail divided by
+the weight below lambda+epsilon/2 decays exponentially, using finiteness
+of heat at one fixed positive time. Its expectation of exp(-tE)
+therefore tends to exp(-t lambda). For the upper bound in (4), apply
+(3) to any late weights, pass to j->infinity at fixed u,t, then let
+u->infinity. No uniformity in the late-time calibration is used.
+
+For the lower bound fix t=1. For each n choose j_n strictly increasing
+so |D_j(n,1)-D(n,1)|<=1/n once j>=j_n. Use point mass at preparation
+s=n for j_n<=j<j_{n+1}. Give the finite initial segment any positive
+preparation. Now D_j(s,1)->lambda. In (2) the divided exponential
+tends to lambda since h_j->0. This gives the first inequality and
+letting fixed A increase gives the equality. There is no estimate
+uniform in a regulator-dependent aspect A_j. For a countable calibrated
+core a single staircase per A is obtained by requiring the estimate
+for the first n nonzero sources at stage n. The thresholds of individual
+sources need not coincide. Labels of zero continuum norm are outside
+(4); the argument does not furnish lattice witnesses for those labels.
+
+For any nonempty family of such sources with finite infimum lambda_*,
+the same sandwich gives sup_A inf_f W_A(f) = lambda_*. In particular
+one fixed aspect suffices for any specified lower rate <lambda_* when
+lambda_*>0. Even with perfect conditional independence, lambda_*=0
+would allow arbitrarily small normalized late innovation.
+
+4. A strict test on one bounded shell
+
+Assume separately an infinite-volume positive-energy Poincare-covariant
+continuum reconstruction with unique translation-invariant vacuum and a
+nontrivial vacuum complement. Use units with light speed one. Also assume
+calibration of a family whose linear span is dense in the spectral
+subspace kappa<|p|<kappa+eta, where kappa,eta>0 are fixed. For instance,
+one can use shell-supported smooth momentum multipliers applied to a
+total core when the Wilson joint translation tables calibrate those
+sources. Scalar heat calibration for the original labels alone gives no
+joint-momentum calibration. At fixed clocks such filtered vectors can
+be approximated by finite sums of spatial translates if the translated
+source correlations converge, translations are strongly continuous in
+the continuum, and the regulated smearing approximation is controlled
+in heat norm.
+
+Let m be the infimum of the nonvacuum continuum energy, and define
+L_kappa=sup_A inf_f W_A(f) for the stated shell family. Then
+
+                  L_kappa = sqrt(kappa^2+m^2).                     (5)
+
+To prove this, the joint spectral support on the vacuum complement is
+Lorentz invariant and lies in the closed forward cone. The origin has
+no atom there. The infimum of invariant masses of nonzero support
+points equals m: each timelike point boosts to rest and null points
+boost to arbitrarily small positive energy. A possible accumulation at
+the origin also gives masses tending to zero. Each nonzero orbit of
+mass M has points with |p| just above kappa and energy arbitrarily
+close to sqrt(kappa^2+M^2). Open neighborhoods within the shell have
+nonzero spectral projection by definition of support. The forward-cone
+bound gives the converse inequality. Totality of the shell sources
+detects every nonzero such projection. Apply (4) to conclude (5).
+No isolated lowest particle or delta function on the mass shell is
+required.
+
+In particular k(q_A) kappa is a lower bound on W_A(f) on this shell
+even with zero mass. A uniform lower bound kappa+epsilon, epsilon>0,
+for the actual ratios of a total shell family at a single fixed aspect
+would give
+
+                  m >= sqrt(2 kappa epsilon + epsilon^2).          (6)
+
+The common excess is the part requiring new Wilson dynamics. There is
+no requirement of an additive margin at all momenta. Ratios for a
+single field can miss an entire lighter spectral sector.
+
+For an exact gapless check choose a radial massless packet with energy
+law proportional to dE on [kappa,kappa+eta]. For s>0 its heat is
+proportional to exp(-kappa s)(1-exp(-eta s))/s. Every fixed-
+time forward secant is strictly above kappa. Their limit is kappa.
+Even strictly positive excess at every finite clock gives no uniform
+late excess. The tube contraction, the dynamical excess, and the
+continuum construction enter (5)-(6) as separate mathematical inputs.
+
+5. A strict excess from registered stress at a fixed preparation
+
+In FixedMomentumWilsonStressAndTheObservedSpatialGuard.txt the calibrated
+trace response at fixed q=|p|>0 is C_q(s)=int exp(-sE)dnu_q. Conservation
+identifies 3X_q(s)/q^2=int M^(-2) exp(-sE)dnu_q, where M^2=E^2-q^2.
+These finite, positive quantities concern the timelike trace measure.
+Let L(q,s)=q^2 C_q(s)/(3X_q(s)). The heat-tilted mass law obeys
+E_s M >= 1/sqrt(E_s M^(-2)) = sqrt(L(q,s)) by convexity.
+The Euclidean triangle inequality for the mean vector (q,M) gives
+
+        -d log C_q(s)/ds = E_s E >= sqrt(q^2+L(q,s)) > q.          (7)
+
+For each fixed s, take the lower regulator limit in (2) with t fixed,
+then t down to zero. The resulting bound for the actual normalized J
+is k(q_A) sqrt(q^2+L(q,s)). It exceeds q for any fixed aspect with
+q_A < (sqrt(q^2+L(q,s))-q)/(sqrt(q^2+L(q,s))+q).
+Here fixed-momentum per-volume readings require the calibrated envelope
+limits in the cited note and a stationary guard realization of the heat.
+The mass-edge question enters when s tends to infinity. The measured
+L(q,s) then tends to the square of the trace mass edge, which could be
+zero even though (7) is strict at every fixed s.
+
+6. A complete test using two positive heat correlations
+
+One can avoid both an assumed overlap of the stress trace with the
+lowest state and a fixed-momentum plane-wave limit. The required new
+Wilson estimate below involves two derivative orders of the same
+source ensemble on two independent copies. Use an infinite-volume
+covariant continuum phase and the calibrated countable total family
+and vacuum of TwoCopyLocalCubicMassDetector.txt, section 1. Normalize
+the vectors and sum their joint translation laws with positive weights
+adding to one, including a positive vacuum weight. Call the measure
+nu. It has full joint spectral support. Under the original product law
+the corresponding product ensemble has total energy-momentum law
+mu=nu*nu. No independence of adjoining cells of a single copy is used.
+
+Set x=E^2-|p|^2 on total translations. Take a smooth radial multiplier
+chi(p) supported in the closed shell and positive throughout its open
+interior. For l=1,2, define the positive diagonal heats
+
+     C_l(s) = int exp(-sE) |chi(p)|^2 x^(2l) dmu(E,p).            (8)
+
+The initial source for C_l is obtained by applying the total wave
+operator l times to the two-word source and filtering spatial momentum.
+Heat buffering makes all expressions finite for s>0. Terms with a
+vacuum in one copy must be kept. The denominator C_1 is positive:
+each nonzero timelike spectral orbit appears with the vacuum summand.
+If the nonzero one-copy spectrum is purely null, two nonparallel null
+momenta in independent copies give a timelike sum. In particular the
+infimum of timelike invariant masses in supp mu is exactly m. When
+m>0 the reverse triangle inequality for forward momenta gives the
+lower bound m for any nonzero sum. When m=0 either timelike masses
+approach zero or two nonparallel null points can be chosen arbitrarily
+soft. The support of mu is invariant under simultaneous boosts, even
+if its weights are not. Thus the timelike support selected in (8) has
+energy edge e0=sqrt(kappa^2+m^2) for BOTH derivative orders.
+
+For the continuum detector one has an equality with no unknown
+overlap constant and with just this one choice of shell:
+
+                     lim_{s->infinity} C_2(s)/C_1(s) = m^4.        (9)
+
+Indeed the ratio is the mean of x^2 in the C_1 heat-tilted probability.
+There m^4<=x^2<=(E^2-kappa^2)^2. Energy concentrates at e0, and the
+polynomial upper bound is uniformly integrable as s->infinity: for
+each delta>0, the contribution above e0+delta divided by the heat
+below e0+delta/2 is exponentially small, using a fixed positive
+heat clock to absorb E^4. The squeeze proves (9). It uses no single
+particle pole, Lorentz-invariant ensemble weights, or prescribed rate
+of approach to the edge. Hence C_2(s)>=m0^4 C_1(s) along arbitrarily
+late physical clocks would suffice for m>=m0. The inequality is for
+two individually positive source norms. At a regulator center the final
+derived two-copy source for each source-index pair. Centering both
+one-copy factors before taking their product would remove the terms
+that preserve the one-copy mass edge. It remains to derive the lower
+bound in Wilson theory. At finite shell width C_2/C_1 need not be
+monotone, since invariant mass is not ordered by energy alone.
+
+There is a measurable finite-clock advantage even for this complete
+detector. Write pbar_2(s) for the tilted mean of |p| using C_2. Then
+
+   -d log C_2(s)/ds >= sqrt(pbar_2(s)^2 + sqrt(C_2(s)/C_1(s))).   (10)
+
+Indeed M=sqrt(x)>0 almost surely in the C_2 law and its mean inverse
+fourth power is C_1/C_2. Convexity gives E M >= (C_2/C_1)^(1/4).
+Apply the triangle inequality to the mean vector (|p|,M). Comparison
+with the mean momentum itself removes the finite bandwidth effect in
+the massless-packet example. Independent complete guard records in
+the two copies have the same maximal-correlation upper bound q_j:
+the conditional endpoint operator is a tensor product, and off the
+constant-constant sector its norm is at most q_j. When randomizing the
+source indices, condition on them and average the individual fiber
+losses. A shared unconditioned index would be a spurious conserved
+observable. Consequently (1)-(2) apply with G_j the calibrated
+regulated C_2 ensemble.
+
+For clarity about realization, fixed-clock calibration for (8)
+requires the actual translated, heat-prepared Wilson core in the
+stationary product law. One finite-test approximation is to insert an
+extra common heat buffer delta>0 and approximate x^l exp(-delta E)
+chi(p) uniformly on the forward cone: the finitely many spatial
+multipliers |p|^(2k)chi are smooth on the shell and have integrable
+Fourier kernels; approximate the bounded energy factors E^k exp(-delta
+E) by polynomials in exp(-tau E), tau>0, by continuity in exp(-tau E)
+on [0,1]. Spatial integrals can use a cutoff of their L1 tails followed
+by quadrature in the continuum heat norm. Each resulting finite
+translate and heat combination is used at fixed regulator before
+taking the calibration limit for that finite test. Then choose the
+finite approximation by a slow diagonal, including finitely many
+source indices and clocks at each stage. The product ensembles use
+independent Wilson copies. This computes the continuum heats with a
+common time shift 2delta, which preserves (9)-(10) at shifted times.
+It does not infer uniform convergence at growing times or joint
+calibration from scalar calibration of an unrelated source.
+
+Write d_n for the right side of (10) at s=n. For each n one can
+choose a finite integer A_n with k(q_{A_n})d_n>pbar_2(n), and then
+choose j_n so large that all j>=j_n meet the strict inequality for
+the normalized actual innovation at this fixed n,A_n, with h_j<1/n.
+This follows by (2), taking a sufficiently short fixed forward secant,
+and fixed-clock calibration. Taking successively larger j_n yields
+late, shrinking-clock preparations on which normalized innovation is
+strictly above pbar_2(n). Both the excess and its regulator tolerance
+may go to zero. This varying-aspect statement is weaker than the
+fixed-aspect positive uniform excess needed for a mass conclusion.
+At a fixed preparation no choice of a small stencil can substitute
+for the two-copy heat comparison at arbitrarily late physical clocks.
+
+7. Testing the proposed source of a positive lower bound
+
+Could the mixed derivatives between the independent copies alone pay
+for the lower bound in (9)? On two forward momenta the invariant is
+x=x_1+x_2+2(E_1 E_2-p_1.p_2). Every term displayed is nonnegative
+when the last term is grouped as shown. Two nearly parallel massless
+momenta, however, make the last term arbitrarily small inside the
+fixed shell. The following calculation quantifies its contribution for
+the very two orders used in (8).
+
+Take independent massless one-particle packets with momentum weight
+proportional to exp(-d|k|) d^3k/(2|k|), d>0. Each may also have a vacuum
+summand. In this example the derivatives kill the purely null and
+vacuum summands. The two-particle total law in the timelike interior
+is proportional to exp(-dE) dE d^3p. Indeed the convolution of two
+invariant positive null-shell measures has rest-frame density
+4 pi int r^2/(4r^2) delta(M-2r) dr=pi/2. Lorentz invariance extends the
+identity to all timelike points. The energy weight factors through the
+sum. Thus, with T=s+d, r=|p| and l=1,2, (8) is proportional to
+
+  int |chi(p)|^2 exp(-Tr) sum_{i=0}^{2l} binom(2l,i) (2r)^(2l-i)
+                                (2l+i)!/T^(2l+i+1) d^3p.
+
+This follows from x=(E-r)(E+r) by integrating E-r from zero. The first
+term has relative error O(1/T) uniformly on the bounded shell since
+r>=kappa>0. The tilted spatial weights concentrate at its inner edge
+for every allowed chi, even when chi vanishes to infinite order there.
+Consequently C_2/C_1 ~ 48 kappa^2/T^2. Thus the mixed derivative is
+positive on almost every contributing pair and its ratio still tends
+to zero. This is a spectral comparison on two independent massless
+packets. It settles the inference from the derivative and product
+structure alone.
+
+Could the classical SU(2) equations supply the estimate pointwise?
+Take two Maxwell plane waves in one fixed Cartan generator, of equal
+frequency w and angle theta>0, with common polarization normal to the
+plane of propagation. The embedded field solves the source-free
+Yang--Mills equations because all Lie brackets vanish. Each separate
+wave is null. Their gauge-invariant scalar tr F^2 has a nonzero
+sum-frequency component proportional to the Minkowski product of the
+two null wavevectors. Choose 2w cos(theta/2) in the shell. For small
+theta the difference harmonic has momentum 2w sin(theta/2)<kappa.
+On the isolated sum harmonic the invariant mass squared is
+x=2w^2(1-cos(theta)), so the ratio of the squared amplitudes after
+two and one wave operators is x^2, arbitrarily small. This classical
+solution tests a deterministic use of the field equations only.
+A bound in the quantum Wilson measure would need to control the
+weight of small invariant masses relative to the prepared state.
+
+8. A quantitative bound on the original heat clock
+
+There is a positive rate with an explicit power loss for one complete
+detector. Use the additional, source-side boost average constructed in
+TwoCopyLocalCubicMassDetector.txt, sections 1-2: apply the total wave
+operator to the local two-word source before positive Lorentz averaging.
+The calibrated measure then has the invariant shell disintegration
+d^3p d rho(x)/(2 sqrt(|p|^2+x)), up to a fixed overall normalization,
+with rho(dx)=constant * x lambda(dx) for x>0 and lambda a finite mass
+squared law. This operation keeps all positive-mass support needed to
+detect m. Apply the two derivative orders and the same shell multiplier
+of (8) to this choice of detector, denoting the heats by C_l^av. All
+boost and source limits use positive heat buffering as in the cited
+construction. The transfer time and Wilson action have not changed.
+One obtains
+
+          limsup_{s->infinity} s^2 C_2^av(s)/C_1^av(s) >= 48 kappa^2. (11)
+
+First fix r=|p|=kappa. Set E=sqrt(kappa^2+x), z=E-kappa and
+g(s)=int exp(-sz) x^3/(2E) d lambda(x), omitting overall constants.
+Then g>0 and sup_{s>=1} s^3 g(s)<infinity: x=z(2kappa+z), lambda is
+finite, and the polynomial factors are controlled by exp(-sz) for
+s>=1. For example split the exponential in half and use
+sup_{v>=0} v^3 exp(-v/2)<infinity with v=sz. Since the positive
+measure defining g is supported on z>0, Tonelli gives
+g(s)=int_s^infinity (t-s)g''(t)dt. If g''(t)<=c g(t)/t^2 eventually
+for any c<12, then D=sup_{t>=S}t^3 g(t) satisfies D<=cD/12, using
+int_s^infinity (t-s)t^(-5) dt=1/(12s^3). This contradicts 0<D<infinity.
+Thus limsup s^2 g''/g>=12. In the C_1^av law at kappa the mean of
+x^2 is at least 4kappa^2 times the mean of z^2, giving (11) at r=kappa.
+
+It also gives (11) on the original FIXED shell, with no growing momentum
+reweighting. For r>=kappa the ratio of x-densities in C_1^av at r and
+at kappa is increasing in x: the derivative of the logarithm of the
+unnormalized density in r is -r(s/E+1/E^2), increasing with x. Tilting
+by an increasing function can only increase the mean of x^2, by the
+two-independent-sample covariance identity. The shell ratio is a
+positive C_1^av-weighted average of these fixed-r ratios and hence is
+at least the value at kappa at each s. No monotonicity in s of the
+finite-width ratio is required.
+
+There is a quantitative consequence for the actual late guard innovation.
+Fix 0<c<48 kappa^2 and choose arbitrarily large s_n>=1 with
+C_2^av(s_n)/C_1^av(s_n)>=c/s_n^2. Write K=kappa+eta and
+B=sqrt(c)/(sqrt(K^2+sqrt(c))+K)>0. Equation (10) gives a true heat
+slope at least pbar_2(s_n)+B/s_n. For each n choose the integer aspect
+A_n>=1 such that q_{A_n}<=B/[8(K+B)s_n]. This takes A_n=O(log s_n).
+Because k(q)>=1-2q, the source-normalized innovation lower limit at
+that fixed clock and aspect exceeds pbar_2(s_n)+B/(2s_n).
+This uses (2) with a fixed forward secant and then sends the secant
+length down to zero. With stationary calibration choose j_n so that
+the same lower bound holds (with B/3 in place of B/2) at each regulator
+j>=j_n, and h_j<1/n there for that aspect. Use s_n,A_n up to the next
+stage. This constructs genuine late preparations with an excess at
+least B/(3s_n) over the detector's continuum mean momentum. It uses a
+succession of fixed-aspect convergence statements. No uniform guard
+estimate as a function of a moving aspect has been assumed. For fixed A,
+the same argument gives arbitrarily late excess of order 1/s_n above
+k(q_A) pbar_2(s_n), with any strictly smaller coefficient than k(q_A)B.
+The time-independent excess needed for a positive mass is still absent.
+
+Both the power and coefficient in (11) are sharp using only the stated
+finite mass-law input. Choose the abstract probability
+d lambda(x)=1_{0<x<exp(-1)} dx/[x log^2(1/x)]. It has positive mass
+in every neighborhood of zero. At fixed r, z=sqrt(r^2+x)-r gives
+dx=2E dz, cancelling the shell denominator. For l=1,2 one gets,
+uniformly for r in the closed shell,
+
+   exp(sr) C_l^av(s,r) ~ (2r)^(2l)(2l)!/[s^(2l+1)(log s)^2]
+
+up to the same normalization. To check uniformity put y=sz. On
+y<=sqrt(s), log(1/x) is bounded below by a fixed multiple of log s
+for large s, so the integrand is dominated by an integrable polynomial
+times exp(-y). On the remaining range log(1/x)>=1, and the exponential
+absorbs the additional log factors. The normalized shell average
+concentrates at r=kappa. Hence s^2 C_2^av/C_1^av tends to exactly
+48 kappa^2 in this example. This shows sharpness over finite lambda
+and makes no claim that this chosen measure is the Wilson mass law.
+Adding a positive finite tail on [exp(-1),infinity) and renormalizing
+gives unbounded support with exactly the same limiting ratio.
+
+The time-independent Wilson floor needed in (9) cannot be obtained by
+increasing the derivative order with the clock. For an exact check
+use the massless two-particle density of section 7 at fixed r=kappa.
+At l=floor(v s), v>0, the exponential rate of the integral over E is
+-E+2v log(E^2-kappa^2); it has a unique maximum at
+E_*=2v+sqrt(kappa^2+4v^2). The positive tilted measures concentrate
+there by Laplace's method (the exponent tends to minus infinity at
+both ends). Thus C_{l+1}/C_l tends to (4vE_*)^2>0 in this gapless
+example. A growing derivative order changes the states whose
+low-energy threshold is being tested.
+
+For comparison, direct Wilson mixing gives a time-independent floor in
+the known strong-coupling regime. The original single-link comparison
+in SeparatedWilsonActionAtTheEntropyCrossing.txt, section containing
+(10), gives row sum q<=9b_0 for all b<=b_0. For b_0=1/18, q<=1/2.
+At finite spatial volume, influences between two spatial cuts j ticks
+apart require paths of at least j steps, since the base time of a link
+changes by at most one along an influence edge. The comparison series
+therefore bounds the time covariance of any centered bounded cut
+function by C_{f,N} 2^(-j). The prefactor may depend on volume and
+on the function. At each fixed N, taking time roots first and using
+density and positivity of its transfer spectral measure gives
+E_nonvac >= log(2)/a uniformly in N. Hence at nonzero total momentum
+in the chosen shell at least one copy is excited and, for
+a(kappa+eta)<log(2), its lattice ratio for the spectral multipliers
+defined by x=E^2-|p|^2 is bounded below by
+[(log(2)/a)^2-(kappa+eta)^2]^2. No Lorentz covariance is needed for
+this finite-lattice algebra, and p denotes a chosen representative
+of the total lattice momentum in the shell. The weak-coupling
+continuum sequence eventually leaves this interval. A bound for
+that sequence which is uniform at late times is still missing.
+
+9. A spatially local version for testing the actual mass threshold
+
+The nonzero momentum shell is needed for the comparison with |p| in
+(10)-(11). It can be dropped when the goal is to determine m itself.
+With the SAME complete two-copy ensemble of section 6 put
+
+          C_l^loc(s)=int exp(-sE) x^(2l) d(nu*nu),   l=1,2.
+
+In the timelike support the ENERGY edge is now m: each near-threshold
+timelike orbit reaches rest, and if null modes are the only soft
+sector, independent nonparallel null momenta give timelike points of
+arbitrarily small total energy. Conversely every contributing point
+has E>=sqrt(x)>=m. The C_1^loc probability concentrates at E=m,
+and m^4<=x^2<=E^4 there with a uniformly integrable upper bound
+by fixed positive-time buffering. Hence C_2^loc/C_1^loc tends to m^4.
+
+Take a total calibrated local word family with its translation
+derivatives. In the positive-time representation the multiplier
+H_total^2-|P_total|^2 is the simultaneous Euclidean Laplacian on the
+two compactly smooth word preparations (with the cross derivatives
+from simultaneous translation). These derivatives keep the supports
+of the original tests. One needs scalar heat calibration for the
+derived source labels, with real polarization as appropriate, and
+totality of the starting continuum family. No momentum filter or
+calibration of a Fourier shell is required for this version.
+
+There is an explicit error when keeping finitely many source pairs.
+For weights 2^(-i-1), i starting at zero, keep both indices below N,
+without renormalizing their weights. Write tau_N=2^(1-N)-2^(-2N).
+Then
+
+   0<=C_1^loc(s)-C_(1,N)^loc(s)<=tau_N [4/(e s)]^4,
+   C_2^loc(s)>=C_(2,N)^loc(s).
+
+The vectors are normalized and x^2<=E^4; the maximum of E^4 exp(-sE)
+is [4/(e s)]^4. Thus the positive inequality
+
+  C_(2,N)^loc(s)>=m_0^4 [C_(1,N)^loc(s)+tau_N(4/(e s))^4]
+
+at arbitrarily late clocks, with N allowed to depend on s, would
+certify m>=m_0 for the complete family. The absolute truncation
+error is explicit; a lower bound relative to the actual late heat
+on the homogeneous Wilson trajectory remains to be established.
+
+Formalized in UnifiedTheory/Clay/YangMills/WilsonGuardInnovationComparison.lean
+are the finite-regulator comparison (1), the forward estimate (2), the
+heat-tilt concentration step for (9), and the cubic Volterra curvature
+estimate with constant 12 used in (11). The weighted version of (3) is
+in WilsonLateBlockInnovation.lean. The spectral identification, Wilson
+realization, and step from fixed momentum to a shell are analytic
+arguments under the stated continuum and calibration assumptions.

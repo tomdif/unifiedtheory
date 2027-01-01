@@ -1,0 +1,10 @@
+import UnifiedTheory.Audit.WilsonPrimitiveRecoveryBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveRecoveryBounds.telescoping
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveRecoveryBounds.cutoff_polynomial
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveRecoveryBounds.absolute_row
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveRecoveryBounds.transport_box
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveRecoveryBounds.shifted_log
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveRecoveryBounds.rough_term
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveRecoveryBounds.wall_radius
+#print axioms UnifiedTheory.Audit.WilsonPrimitiveRecoveryBounds.canonical_bound

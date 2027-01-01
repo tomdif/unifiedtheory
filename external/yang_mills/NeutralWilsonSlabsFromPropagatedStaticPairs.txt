@@ -1,0 +1,188 @@
+Neutral Wilson slabs from static pairs propagated for a growing time
+19 November 2026
+
+Let P=K/lambda_0 on the gauge-invariant spatial Hilbert space of the
+original isotropic SU(2) Wilson transfer, in its Haar representation.
+The kinetic kernel on one link is proportional to exp(b Re g); Re g
+is the real half-trace. The norm of P is one. On finite periodic
+spatial tori assume b tends to
+infinity, log(1/a) is comparable to b, and N^3 >= C sqrt(b) with
+enough room for the matching below. Constants in the comparison can
+depend on bounds for log(1/a)/b.
+
+For each fixed p>0 there is an explicitly specified signed sum S_J of
+compressions of original static-charge transfers such that, with
+J=floor(c sqrt(b)), n=J+2,
+
+                    ||P^n-S_J|| <= a^p                              (1)
+
+on the entire gauge-invariant space. The charges in each summand
+propagate for J consecutive ticks with no reset in that interval.
+The two outer ticks are ordinary neutral padding. There are O_p(J)
+fixed spatial bonds, the character expansions converge absolutely,
+and the sum of absolute coefficients is exp(O_p(sqrt(b) log b)).
+For p>1 the repeated signed operator consequently recovers the
+original transfer at fixed positive physical time to o(1) in norm.
+
+1. Identity for an open rectangular strip
+
+Use a matching of k vertex-disjoint oriented spatial bonds e. On the
+middle J open ticks let G_e be the rectangular Wilson holonomy that
+closes the two endpoint copies of e with the straight temporal lines
+at its two vertices. The orientation is immaterial to its real trace.
+For t>0 define L_t=int exp(t Re g) dg over probability Haar and
+q_t(g)=exp(-t Re g)/L_t. In normalized SU(2) characters
+q_t=sum_l a_l(t) chi_l/(l+1), with a_0=1 and
+sum_l |a_l(t)|=exp(t)/L_t<=C(1+t)^(3/2). This is the center
+translation of the positive-character Wilson kernel, as derived in
+WilsonNeutralTransferFromStaticChargeInsertions.txt, section 3.
+
+In the original n-tick path insert 1-prod_e q_t(G_e). Denote its
+operator by S_J. In temporal gauge along the middle interval, G_e is
+the relative group element of its two endpoint spatial links. Thus
+the term in the product indexed by a tuple of spins is exactly
+
+             P I_l^* (K_l/lambda_0)^J I_l P
+
+on the physical space, where I_l multiplies by the endpoint link
+matrices in the indicated representations and K_l propagates the
+static charges. Equivalently contract their free indices along the
+two temporal sides before integrating the temporal gauge links. The
+all-zero-spin term cancels the 1. The coefficients of the remaining
+terms are -prod_e a_(l_e)(t), with sum of absolute values bounded
+by (exp(t)/L_t)^k. All isometries have norm one. This identity holds
+with the intermediate spatial action present at every time step.
+
+2. Suppressing the residual in the original Wilson path
+
+Factor a rectangular holonomy into the ordered product of the J
+parallel-transported elementary plaquettes in its strip. The chord
+distance to the identity in unit quaternions is bi-invariant and
+satisfies |1-g|^2=2s(g), s(g)=1-Re g. Telescoping and Cauchy-Schwarz
+give, for every field configuration,
+
+                    s(G_e) <= J sum_(p in strip_e) s(U_p).
+
+Every temporal face occurs at most once across the strips. The
+remainder P^n-S_J has nonnegative path weight prod_e q_t(G_e).
+Since q_t(g)=(exp(t)/L_t) exp(-2t) exp(t s(g)), choose
+t=b/(8J). The mixed marked-face estimate from section 2 of
+WholeNeutralWilsonCutsFromAdjointSlabsAndOccupationPressure.txt
+on the kJ distinct faces gives, against arbitrary unit endpoints,
+
+   ||P^n-S_J|| <= [C (1+t)^(3/2) exp(-b/(4J)+C_0 J)]^k.          (2)
+
+The two outer padding intervals place every mark in the interior.
+Take absolute values of the endpoints before the positive kernel
+comparison. This proof does not use quadratic-form positivity of
+the signed sum or of the residual. If the marked-slab reference is
+stated for an even length, choose J even, by rounding down to the
+nearest even integer; n is then even as well.
+
+Choose c>0 small enough that C_0 J^2<=b/16, and use
+log(C(1+t)^(3/2))<=b/(16J) on the fine tail. Then the bracket is
+<=exp(-b/(8J)). With k=ceil(KJ) and K/8 sufficiently larger than
+p limsup log(1/a)/b one gets (1). Require space for this k-bond
+matching for the chosen p. At fixed positive physical side there is
+ample room. The coefficient sum is at most exp(O_p(J log b)).
+
+A finite sum gives the same precision, after allowing a larger K.
+For t of order sqrt(b), cut each integer representation label at
+D=ceil(A b/log b). The positive Bessel generating series implies
+I_(l+1)(t)<=exp(t cosh u-u(l+1)) for any u>0. Take
+u=(log b)/2-log log b. Since I_1(t)>=c exp(t)/sqrt(t), the tail of
+sum_l (l+1)^2 I_(l+1)(t)/I_1(t) beyond D is at most
+exp[-(A/2-o(1))b]; the polynomial factor and t cosh u=O(b/log b)
+are absorbed by o(b). Multiply this by k(exp(t)/L_t)^(k-1) for the
+union of the k omitted tails. This adds exp(o(b)) to the factor,
+so taking A/2>p limsup log(1/a)/b with slack still gives (1).
+The finite expression has at most (D+1)^k=exp(O_p(sqrt(b) log b))
+terms. It allows operator-norm estimates on the actual finite sum.
+
+A separate proof of (1) removes the mixed marked-face hypothesis.
+Fix 0<gamma<1 and take t=gamma b/J. In the exponential upper bound
+for the strip residual the new weight on those k temporal plaquette
+columns is exactly exp(gamma b sum s_p). In the price convention
+z_b=exp(-b)L_b, this changes each of their one-link kinetic factors
+to (z_((1-gamma)b)/z_b) times the normalized convolution at (1-gamma)b.
+The latter is dominated in quadratic-form order by the normalized
+convolution at b: each spin multiplier I_(l+1)(b)/I_1(b) increases
+in b (section 1 of the static-charge insertion note). Tensor the
+commuting positive factors, sandwich them between the same spatial
+weights and restrict to gauge-invariant states. The tilted one-tick
+transfer has norm at most lambda_0 (z_((1-gamma)b)/z_b)^k. It is the
+same operator at all J steps. Taking powers in norm, one obtains
+
+    ||P^n-S_J|| <= [(exp(-t)/L_t)(z_((1-gamma)b)/z_b)^J]^k.
+
+Indeed the positive path kernels may be compared with absolute
+endpoints before taking their norms. No order for noncommuting
+powers is used. As b->infinity the z ratio tends to (1-gamma)^(-3/2),
+while log(exp(-t)/L_t)=-2t+O(log t). Thus any c>0 satisfying
+c^2<4 gamma/[3(-log(1-gamma))] gives a bracket <=exp(-c' sqrt(b))
+for J of order c sqrt(b) with J/sqrt(b)->c. Any fixed c<2/sqrt(3)
+is attainable by choosing gamma small. Taking k of order sqrt(b)
+gives the same power a^p with slack. Padding may be retained or
+omitted in this second proof. It works on both spatial parities and
+only uses the transfer's actual one-link kinetic kernel. It also
+holds with any fixed gauge-invariant positive spatial half-weight w.
+
+For time T>0 let d=floor(T/(an)) and propagate by d copies of S_J.
+Telescoping the two products gives
+
+        ||S_J^d-P^(nd)|| <= d a^p (1+a^p)^(d-1)=o(1)  (p>1).
+
+Possible remaining fine ticks up to floor(T/a) may be propagated by
+P. Comparing the unaltered semigroup at a positive T to its nearest
+fine tick is also o(1) in norm by the spectral theorem. All charges
+in the expansion are external representations. Projection onto a
+fixed global electric-flux sector commutes with the aggregate slab.
+There is no inference of an excitation energy from a static rest cost.
+
+3. Cost of keeping the same nonzero charge for a full physical slab
+
+On the even tori of OriginalWilsonTemporalHolonomyAndChargedThreshold.txt,
+its (4) gives ||(K_l/lambda_0)^j||<=exp(-c_1 j/b) for every nontrivial
+static sector. Consequently any sum of terms U_l (K_l/lambda_0)^j V_l,
+with coefficient-weighted sum of ||U_l|| ||V_l|| equal to A, has
+operator norm <=A exp(-c_1 j/b). Approximating P^j to norm error
+delta<1 this way requires A>=(1-delta) exp(c_1 j/b), from the vacuum.
+With the vacuum supplied separately the same bound holds with
+1-delta replaced by exp(-a j E)-delta if there exists a physical
+nonvacuum eigenstate of energy <=E. At j=floor(T/a) this excludes
+coefficients polynomial in b, or even polynomial in 1/a, for direct
+full-slab reconstruction with nonzero target norm. It does not apply
+to (1), which reinstates the isometries between successive slabs.
+
+For any product of several such reconstructions with a nonzero charge
+in each interval, the bound on its norm is exp(-c_1 j_tot/b) times
+the product of the separate coefficient budgets, where j_tot is the
+total number of charged propagation ticks. This follows directly
+from submultiplicativity; arbitrary intervening contractions are
+allowed. A physical contraction estimate on the centered component
+of the signed product in (1) is still missing. The original Wilson
+mass gap and continuum construction do not follow from (1)-(2).
+
+4. A single physical-time test of the finite signed sum
+
+There is a vacuum-independent way to state the remaining estimate.
+Restrict to the chosen gauge-invariant sector containing the simple
+vacuum and let E_1 be its first positive physical energy. Write U=S_J^d,
+D=P^(nd), and T_a=a*n*d in section 2. On the antisymmetric two-vector space,
+
+     | ||exterior^2 U|| - exp(-T_a E_1) |
+                             <= (||U||+1) ||U-D|| = o(1).           (3)
+
+Indeed exterior^2 D has largest singular
+value equal to the product of D's two largest singular values, and
+these are 1 and exp(-T_a E_1). For the error restrict
+(U-D) tensor U + D tensor (U-D) to antisymmetric tensors in the
+difference of the two tensor squares. This proof also applies to the
+finite spin cutoff above. Consequently, a common q<1 bounding the
+limsup of the left operator norm ||exterior^2 U|| at one physical
+time T gives liminf E_1 >= -log(q)/T. The same estimate in the
+opposite direction follows from (3) if a uniform gap is given.
+These are operator norms in the physical Wilson inner product; the
+vacuum trace and its multiplicities never enter. The individual
+charge energy estimates from section 3 cannot supply q through
+the triangle inequality alone.

@@ -1,0 +1,262 @@
+CONDITIONAL SWEEPS, SCALAR OVERLAP, AND THE PHYSICAL BOUNDARY RESPONSE
+2026-11-15. Analytical Wilson estimates; not Lean formalized.
+Physical continuum Yang--Mills mass gap UNPROVED. Construction is granted.
+
+FOLLOW-UP: PhysicalLowBandConditionalLocalization.txt uses the actual
+stationary ground-state path law to pass conditional Gibbs estimates
+directly to physical transfer-band weights. It preserves the boundary
+state and avoids treating reflection-null innovations as excitations.
+The resulting local exclusions leave stable-sector contraction unproved.
+
+FOLLOW-UP: BoundaryProjectiveDiameter.txt tests a direct physical-boundary
+contraction approach. It proves the actual center-neutral Wilson transfer
+kernel has rectangle diameter>=beta N^3-2log8 for beta>=20, unchanged by
+ground-state normalization. Thus unrestricted global Hilbert-projective
+contraction retains a genuine volume loss. This does not bound the actual
+weighted L2 contraction, which remains the physical target.
+
+1. What this attempt establishes
+Let A0=d_mu^*d be the scalar generator for the actual4D SU(2) Wilson
+measure, and let P_alpha=1_(0,alpha](A0), optionally restricted to GI
+functions. For each link e let Q_e be the actual conditional expectation
+given every other link. For ANY ordered finite sequence of these updates,
+ S=Q_(e_m)...Q_(e_1),
+in which every link occurs at most r times, the following bounds hold:
+ ||(I-S)P_alpha|| <=sqrt(r alpha/3),
+ ||P_alpha(I-S)|| <=sqrt(r alpha/3).                    (1)
+There is no factor equal to the number of updated links or the volume.
+The statement holds at all beta>=0. It does not say S mixes quickly.
+
+For a centered observable F it follows that
+ ||P_alpha F||<=||S F||+sqrt(r alpha/3)||F||.            (2)
+This makes the residual conditional response explicit. It cannot be
+dropped. If all updates and their plaquette collars are strictly within
+the positive-time half, then [S F]_OS=[F]_OS exactly. The part F-SF
+removed by those interior updates has zero OS norm, while the entire
+physical state remains in the retained response.
+
+A full-volume sweep, including the reflection boundary, is different:
+it need not preserve the positive-time algebra, and is not physical time
+evolution. If such a sweep satisfies a uniform centered GI L2 norm bound
+||S||<=q<1, then it DOES imply the auxiliary gap
+            gap_GI(A0)>= (3/r)(1-q)/(1+q).              (3)
+No such volume/cutoff-uniform q is proved here. A finite-volume bound
+with an explicit exponential volume loss is recorded in section5.
+
+2. A Hilbert-space projection inequality without an accumulation factor
+Let Q_1,...,Q_m be arbitrary orthogonal projections on a complex Hilbert
+space. They need not commute. For v_0=v, v_j=Q_j v_(j-1), put
+ d_j=v_(j-1)-v_j, D=||v||^2-||v_m||^2=sum_j||d_j||^2,
+ epsilon=sum_j||(I-Q_j)v||^2.
+Every d_j belongs to ker Q_j. Telescoping and Cauchy--Schwarz give
+ Re<v,v-v_m>
+ =Re sum_j <(I-Q_j)v,d_j> <=sqrt(epsilon D).
+Consequently
+ ||v-v_m||^2+D<=2sqrt(epsilon D),
+ ||v-v_m||^2<=epsilon, and D<=4epsilon.                 (4)
+This uses the projection defects of the ORIGINAL vector, not defects
+of the successive intermediate vectors. It is why no factor m occurs.
+The argument works directly in infinite-dimensional Hilbert spaces.
+
+One useful refinement, for v!=0 and y=||v_m||/||v||<1, is
+ epsilon/||v||^2 >= (1-y)/(1+y).                       (5)
+Indeed ||v||^2-Re<v,v_m>>=(1-y)||v||^2, while the preceding upper bound
+is sqrt(epsilon)||v||sqrt(1-y^2). Square and divide. If y=1, all d_j=0
+and no positive lower bound is asserted.
+
+This is the elementary pure-vector projection mechanism behind known
+noncommutative union bounds, not a novelty claim. Relevant primary sources:
+J. Gao, Quantum union bounds for sequential projective measurements,
+https://arxiv.org/abs/1410.5688 ;
+R. O'Donnell and R. Venkateswaran, The Quantum Union Bound made easy,
+https://www.cs.cmu.edu/~odonnell/papers/quantum-union-bound.pdf .
+Equations(4)--(5) are proved above, so no finite-dimensional density-matrix
+assumption is imported into the Wilson Hilbert space.
+
+3. Apply it to the true Wilson conditionals
+With every other link fixed, the conditional density of q=U_e is
+ proportional to exp(beta q.W_e) Haar(dq), |W_e|<=6.
+Its scalar unit-S3 Poincare gap is at least3, for arbitrary field W_e.
+A direct all-coupling proof is recorded in FourColourDecimationGap.txt,
+section5: angular-sector ground-state comparison uses a=-1/5, and the
+differentiated radial comparison uses a=-2/5. Both leave a nonnegative
+quadratic term above the constant3, including zero resultant field.
+
+Integrating this actual conditional inequality gives
+ ||(I-Q_e)f||^2<= (1/3) integral |d_e f|^2 dmu,
+ sum_e||(I-Q_e)f||^2<=Q0(f)/3.                         (6)
+Every Q_e is an L2(mu) orthogonal Markov projection. It commutes with
+fixed site gauge transformations, since they preserve the conditional
+sigma algebra and the Gibbs law. Hence Q_e preserves the GI sector.
+This avoids treating a gauge-averaged orbit kernel as a projection.
+
+With multiplicities n_e<=r, (4) and(6) prove for every form-domain f
+ ||f-Sf||^2 <=r Q0(f)/3,
+ ||f||^2-||Sf||^2<=4r Q0(f)/3.                         (7)
+Thus the first part of(1) follows from Q0(P_alpha f)<=alpha||P_alpha f||^2.
+The reverse ordered sequence S^* has the same multiplicities and also
+obeys(7). Taking adjoints proves the second part of(1), and then(2).
+No assumption that the iterates S f remain in the low band is made.
+For k full sweeps with each link updated once per sweep, use r=k, not
+k times the square root of the number of links.
+
+At fixed alpha the error in(2) grows with the number of repeated sweeps.
+Sending the number of sweeps to infinity while retaining a small error
+is invalid. It is precisely a quantitative response estimate at a
+controlled number of sweeps that would be useful.
+
+4. A concrete sufficient sweep-contraction target
+Suppose an ordered update sequence with maximum multiplicity r>=1
+satisfies ||S f||<=q||f|| for every centered GI f, with q<1. Apply(5),
+then(6), to get
+ r Q0(f)/(3||f||^2)>=(1-y)/(1+y)>=(1-q)/(1+q).
+This proves(3) by the Rayleigh principle. It is stronger than inferring
+only a lower bound proportional to (1-q)^2 from the triangle inequality.
+
+Using the existing conditional auxiliary-to-correlation bridge, a
+sufficient physical-scale target for a mass m_*>0 at cutoff a is
+ (1-q_a)/[r_a(1+q_a)] >=12 beta_a sinh^2(a m_*),         (8)
+uniformly in the required volumes, together with the established route's
+observable normalization and continuum/OS passage requirements. Here
+the auxiliary lower bound(3) is substituted into
+m_lat>=asinh sqrt[gap(A0)/(36beta)].
+The full-volume mixing estimate in(8) is UNPROVED. Neither the constant3
+in each fiber nor(1) supplies it. Also, this is a sufficient route, not
+an assertion that all finite-volume auxiliary modes must have a gap
+whenever the physical continuum theory does.
+
+5. What unconditional positivity actually yields at finite volume
+Let E be the number of links and consider one complete sweep, r=1.
+Every single-link conditional density relative to Haar is at least
+exp(-12beta), since its tilt has magnitude at most6beta. The sweep's
+joint transition density is therefore at least exp(-12beta E) relative
+to product Haar. In4D there are(3/2)E plaquettes, so 0<=S<=3E and
+the full normalized Wilson density relative to Haar is at most exp(3beta E).
+Thus the transition kernel minorizes
+                       epsilon mu, epsilon=exp(-15beta E).
+Because the sweep preserves mu, subtracting epsilon times the constant
+expectation projection and dividing by1-epsilon leaves a stationary
+Markov contraction. On centered L2,
+ ||S||<=1-epsilon,
+ gap(A0)>=3epsilon/(2-epsilon).                        (9)
+At beta=0 the sweep is exactly the constant expectation and the bound
+reads3; treat this endpoint directly instead of dividing by zero.
+This explicit finite-volume estimate is valid but decays exponentially
+in the number of links. It does not satisfy the uniform target(8).
+
+6. Why interior innovations carry no physical state
+Work in a reflection-positive finite Wilson geometry, with positive-half
+observable algebra A_+ and reflection theta. Take an updated link e
+strictly in the positive interior such that every plaquette incident to e
+is contained in the positive half. For F in A_+, the conditional formula
+then shows Q_e F is again in A_+: it depends only on F's unintegrated
+variables and the positive-half staples. For G in A_+, theta G is
+independent of U_e, so Q_e(theta G)=theta G. Therefore
+ E[conj(theta G)(F-Q_e F)]
+  =E[conj(theta G) Q_e(F-Q_e F)]=0.                    (10)
+In particular F-Q_e F has zero reflection norm. The positive-half collar
+condition is indispensable; a conditional expectation crossing the
+reflection plane need not define a positive-half observable.
+
+Finite products of such interior updates remain in A_+. Apply(10) at
+each step and telescope to obtain
+                 [F-SF]_OS=0, [SF]_OS=[F]_OS.          (11)
+Reflection invariance and Cauchy--Schwarz then give the quantitative floor
+                         ||SF||_L2 >= ||[F]||_OS.
+For a nonzero physical state, no sequence of these interior sweeps can
+make the retained ordinary L2 norm vanish. Thus the strategy of closing
+(2) merely by driving that norm to zero fails for such interior sweeps.
+The conditional innovations estimated by(1) are therefore not, in
+general, nonzero physical test states. Their small auxiliary band norm
+cannot be promoted to a dense family of controlled physical excitations.
+
+There is a differential version. If H is smooth and supported with its
+full plaquette collar in the positive interior, then A0 H is positive-half
+supported, and integration by parts gives for every positive-half G
+ E[conj(theta G) A0 H]=E<d(theta G),dH>=0,               (12)
+because the derivative supports are disjoint. Thus [A0 H]_OS=0.
+The tempting estimate ||P_alpha A0H||<=alpha||H|| controls an equation-
+of-motion null observable. Density of the range of A0 in ordinary
+centered L2 does not establish density of these interior images in the
+physical Hilbert space.
+
+7. The retained boundary quantity is already identified in the repo
+For a reflection gluing law with boundary b and independent reflected
+halves x_+,x_- conditional on b, let
+ R_F(b)=E[F(b,x_+)|b],
+and let nu_B be the ACTUAL normalized boundary marginal. Then
+ <[F],[G]>_OS=integral conj(R_F) R_G dnu_B,
+ ||[F-EF]||_OS^2=Var_(nu_B)(R_F).                      (13)
+This identity is already formalized in
+UnifiedTheory/Clay/YangMills/NormalizedBoundaryResponse.lean,
+including the null criterion and the squared half-partition in nu_B.
+It is reused here, not claimed as a new result.
+
+The full conditional expectation integrating a positive interior leaves
+the boundary response. Repeated finite interior sweeps approximate that
+operation at fixed volume under usual positive-density ergodicity; the
+rate is not uniform here. Equations(10)--(13) explain exactly why the
+retained term in(2) is substantive: it contains the physical state.
+This also supplies the reflection/support compatibility missing from a
+bare separated-source covariance identity.
+
+8. An exactly solvable physical comparison rules out another shortcut
+Uniform local conditional gaps and a stable quadratic action do not by
+themselves give uniform physical decay. Consider a free real scalar on
+Z(time) times a spatial3-torus of side L, with action
+ (1/2)sum[(phi_(t+1,x)-phi_(t,x))^2
+          +sum_j(phi_(t,x+e_j)-phi_(t,x))^2+mu^2 phi_(t,x)^2], mu>0.
+Every single-site Gaussian conditional has precision8+mu^2, hence a
+scalar conditional diffusion gap at least8, independent of L and mu.
+The action is strictly convex, so there are no unstable critical regions.
+
+For a real spatial Fourier mode k, define
+ Omega_k^2=mu^2+4sum_j sin^2(k_j/2),
+ gamma_k=2 asinh(Omega_k/2),
+ C_k(t)=exp(-gamma_k |t|)/(2sinh gamma_k).
+Substitution in the temporal precision recurrence proves this covariance:
+ (2+Omega_k^2)C_k(t)-C_k(t+1)-C_k(t-1)=1_(t=0).
+For the centered EVEN observable O_t=q_t^2-C_k(0), Wick's rule gives
+ E[O_0 O_t]/E[O_0^2]=exp(-2gamma_k |t|).               (14)
+It is invariant under the global sign symmetry. Take mu=L^-2 and
+k=(2pi/L,0,0). Then2gamma_k~4pi/L tends to zero. Even the neutral
+quadratic channel has no uniform positive decay rate in this sequence.
+
+For a FIXED LOCAL observable, the same obstruction survives the spatial
+thermodynamic limit. At mu=0 in infinite spatial volume,
+ C(t,0)=(2pi)^-3 integral_[-pi,pi]^3
+                   exp(-gamma_k |t|)/(2sinh gamma_k) dk.
+Near k=0, gamma_k=|k|+O(|k|^3). Set p=t k in this integral. The bounds
+gamma_k>=c|k| and sinh(gamma_k)>=c|k| on the compact Brillouin zone
+give an integrable dominating function proportional to exp(-c|p|)/|p|.
+Dominated convergence and the spherical integral therefore prove
+ C(t,0)~1/(4pi^2 t^2).
+For the centered local square O_(t,x)=phi_(t,x)^2-E phi_(t,x)^2,
+ E[O_(0,0) O_(t,0)]=2 C(t,0)^2~1/(8pi^4 t^4).         (15)
+The lattice coincident variance is finite, so this is a well-defined
+fixed local even observable, not only a changing Fourier-mode family.
+It admits no positive exponential time-decay bound. This comparison
+shows why local neutrality cannot by itself remove all small energies.
+
+This is a solvable comparison theory, not a Yang--Mills state or a
+counterexample to its mass gap. It demonstrates the exact extra input
+needed by this route: a quantitative contraction of the boundary/collective
+response, beyond local conditional ellipticity and stable-set localization.
+
+9. Validation and unfinished work
+scripts/probe_yang_mills_conditional_sweep.py checks the projection
+inequality with exact rational and noncommuting matrix examples; actual
+finite Ising conditional projections with reflection-compatible supports;
+and the Gaussian covariance recurrence and neutral decay formula. A
+separate quadrature checks the local asymptotic constant in(15); the
+asymptotic proof above, not that quadrature, establishes polynomial decay.
+The Ising and Gaussian models are explicitly comparison diagnostics.
+No Yang--Mills sweep-contraction q, low eigenstate, or physical mass is
+computed. The all-beta Wilson application uses its exact conditional law
+and the previously proved tilted-S3 inequality, not those toy models.
+
+The previous scalar stable-region bound remains valid. This attempt pays
+the accumulation cost of local conditional averaging and identifies its
+physical null directions. The missing estimate is the surviving response
+contraction on normalized physical observables through the relevant
+volume and cutoff limits. No common positive physical mass is proved.

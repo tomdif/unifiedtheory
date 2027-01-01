@@ -1,0 +1,295 @@
+19 November 2026. A two-sided comparison at the Wilson thermal scale
+
+1. Actual operators
+
+Use the finite homogeneous four-dimensional SU(2) Wilson measure on
+a rectangular torus of sides >=4, with action b S, b>=1, and
+S=sum_p (1-Re U_p), Re=Tr/2. Let L=d* d be the round-gradient scalar
+Langevin generator on the product of unit three-spheres with this
+measure. Put H=sum_e h_e where h_e=I-E_e and E_e is the true conditional
+link mean. Let K map a flat-frame reading to its conditional expectation
+given the original links, using the four thermal ports per face in
+PositiveIncidenceRepresentationOfTheWilsonPlaquette.txt. Write
+
+       J=L/(D+L),     T=I-KK*,     Hcap=H/(1+H),     D=C_0 b,
+
+with fixed C_0 sufficiently large for the earlier forward Fisher
+comparison. There are absolute constants independent of b and all sides
+such that, in quadratic form order on every scalar function,
+
+                      J <= T <= C J,      c J <= Hcap <= C J.         (1)
+
+All statements are at finite regulator and include arbitrary nonlinear
+superpositions. The lower bound J<=T follows from the conditional
+score comparison in FlatFrameFisherComparisonForPreparedWilsonShear.txt.
+The reverse comes from the original link measure. Given the frames
+the original links are independent, so the product variance inequality
+and then conditioning on fewer variables give
+
+       <f,Tf> <= sum_e E Var(f | frames, all links except e)
+               <= <f,Hf>.                                            (2)
+
+Given the links off e its law is a translated central tilt on S^3 of
+concentration b w_e, with w_e the norm of the sum of six unit staples.
+The spherical Poincare bound of ConditionalSectorGap.txt therefore gives
+
+       <f,Hf> <= C int sum_e |d_e f|^2/(1+b w_e) dmu.                (3)
+
+The estimate <f,Hf><=C||df||^2 alone loses one
+power of b relative to the requested thermal scale. The following
+localization removes this loss where L is small.
+
+2. Two descending directions at a link with weak resultant
+
+For link e choose one opposite parallel link j in an incident face.
+This is a unique common face. The diagonal Hessian blocks of S at e
+and j are scalars times the identity. Their upper bounds are w_e
+and 6 respectively. The mixed block has norm one and is isometric
+on a two-dimensional subspace. To see this, freeze the other two
+links of their common face. Its varying trace is an ordinary Euclidean
+quaternion inner product after left/right isometries and possible
+inversion. The mixed derivative is the inner product of tangent
+vectors on two three-planes in R^4. Their intersection has dimension
+at least two. Signs are absorbed into the choice of the isometry O
+from this subspace at e to the subspace at j. The pair (v,-Ov/6)
+therefore has Hessian quadratic form at most
+      (w_e-1/6)|v|^2
+and squared norm 37|v|^2/36. When w_e<=1/12, every compression of
+the bare Hessian to a link ball containing the pair has second
+eigenvalue <=-3/37. This fact holds at each individual configuration.
+
+Let L_1 be the nonnegative weighted Hodge operator on one-forms.
+In the round product metric its form is
+
+  Q_1(omega)=||nabla omega||^2+2||omega||^2
+                    + b int Hess S(omega,omega) dmu.
+
+In left-invariant frames the bare Hessian norm is <=24, and its
+variation in operator norm on a link ball with one plaquette collar
+is at most C times the maximum link-coordinate distance on that
+collar. Indeed each mixed block is obtained by differentiating one
+four-factor word, the diagonal by differentiating at most six such
+words, and there are at most 18 off-diagonal neighbors per row.
+Use block row sums on the symmetric matrix. The constants are
+independent of the ball radius.
+
+Fix e. Take I to be all links with root within periodic maximum
+distance R of its root. For a one-form v with link components in I
+and configuration support in {w_e<=1/12}, there is a uniform bound
+
+       Q_1(v) >= [c_1 b-C_1(1+R)^4] ||v||^2,       R>=2.            (4)
+
+Here is the localization cost for growing R. Use a squared partition
+of unity on each S^3 coordinate by finitely many smooth bumps of
+fixed small diameter rho. On the collar take all products of these
+bumps. Their squares sum to one and the sum of their squared
+derivatives is bounded by C times the number of coordinates, since
+each derivative falls on one product factor. Every patch meeting
+the support contains a reference configuration with w_e<=1/12.
+Freeze the two most negative eigenvectors of the Hessian compression
+there in the product left-invariant tangent frame. Write their
+eigenvalues as -a_1<=-a_2<=-3/37. Both fields have zero divergence
+in the round reference volume, are orthonormal everywhere and satisfy
+nabla_X X=0. For each of these fields, on weighted one-forms,
+||nabla_X v||^2-||nabla_X^* v||^2=-b int Hess S(X,X)|v|^2 dmu
+by weighted integration by parts. Dropping the two adjoint squares
+in the rough energy gives at least b(a_1+a_2-O(rho))||v||^2.
+The Hessian term costs at most b(a_1+O(rho))||v||^2 because v has
+components in I. Choose rho sufficiently small once. Summing the
+localized bounds subtracts only the partition derivative cost
+C(1+R)^4. This proves (4) and also explains why one negative
+direction alone would not suffice for a one-form.
+
+3. Suppression of small staples in the entire low gradient band
+
+The following estimate is relative to the total one-form norm.
+For some absolute kappa>0 and C and all b>=1,
+
+  int sum_e 1_{w_e<=1/24} |omega_e|^2 dmu <= C b^(-2)||omega||^2
+        for omega in range 1_[0,kappa b](L_1).                     (5)
+
+Details of the cutoff argument matter for its uniformity in volume.
+Fix a sufficiently large absolute length l. For each target e let
+h_i^e=exp[-dist(root i,root e)/l] through integer radius R, and zero
+outside. As an operator on one-forms h^e multiplies component i.
+Take m=ceil(K log(2+b)) and R=ceil(K' l log(2+b)) with fixed large
+K,K'. Use thresholds s_j=(1+j/m)/24, j=0,...,m. Let p_j be the
+supremum, over unit vectors omega in the indicated spectral band, of
+
+        sum_e int 1_{w_e<=s_j} |h^e omega|^2 dmu.
+
+The terminal p_m<=C_l uniformly: for each component the sum of
+squared profiles over all roots and directions is bounded by the
+corresponding infinite-lattice sum. Fix chi_e=1 for w_e<=s_j,
+zero for w_e>=s_(j+1), with gradient norm <=C m, supported for
+its derivative in the expanded event. Such a Lipschitz cutoff
+uses only the finitely many links in the staples. The Lipschitz
+multiplier identity follows from smooth approximation or the weak
+product rule.
+
+Apply (4) at root e to v=chi_e h^e omega. For large enough b its
+right side is >=c_2 b ||v||^2 since R=O(log(2+b)). On expanding
+Q_1(v), the first term is Re<L_1 omega,chi_e^2 (h^e)^2 omega>.
+The scalar cutoff term is int |d chi_e|^2 |h^e omega|^2. The
+remaining term is
+
+   -(b/2) int chi_e^2 sum_(i,j) (h_i^e-h_j^e)^2
+                      Re<omega_i,(Hess S)_ij omega_j> dmu.
+
+The rough connection preserves component subbundles, which gives
+this identity even though multiplication by h^e need not commute
+with the Hessian. After summing over e, the first term is bounded
+by kappa b p_(j+1): apply Cauchy-Schwarz to omega and L_1 omega
+in the same band with the same expanded events and profiles.
+The second term costs C m^2 p_(j+1). On interacting pairs inside
+the profile support, h_i^e and h_j^e differ by at most
+(exp(1/l)-1) min(h_i^e,h_j^e). Applying the product inequality
+to the two one-form components bounds the interior mixed cost
+by C b l^(-2) p_(j+1). At the truncation shell the squared jump
+is exp(-2R/l). At most C(1+R)^4 target roots place a fixed
+component on this shell or its immediate neighbors. Consequently
+
+   p_j <= C[kappa + m^2/b + l^(-2)] p_(j+1)
+                     + C(1+R)^4 exp(-2R/l).                         (6)
+
+Choose l large, kappa small, then b sufficiently large to make the
+first coefficient <=1/2. Choose K,K' so that both 2^(-m) and the
+shell error are O((1+b)^(-2)). These choices are compatible since
+the lower bound on b can be increased after fixing K,K'. Iterate
+(6) and use h_e^e=1. On the remaining bounded interval of b enlarge
+C in (5). Truncating balls on the torus incurs no boundary cost if
+the whole torus already lies inside. For the Gibbs and one-form
+operators this proof only needs sides >=4.
+
+4. Reverse comparison, and the measured cut variance
+
+Intertwining dL=L_1 d sends the gradient of any scalar field in
+0<=L<=kappa b into the one-form band of (5). Insert (5) in (3).
+On w_e>1/24 the reciprocal is <=24/b. Thus, on this scalar band,
+
+                  <f,Hf> <= (C/b) <f,L f>.                         (7)
+
+The estimate is independent of the dimension of the band. On it
+L/b<=(C_0+kappa)J. On the remaining spectral subspace J is bounded
+below by kappa/(C_0+kappa). Both T and Hcap are positive contractions
+and bounded above by H, by (2) for T and functional calculus for
+Hcap. Apply the triangle inequality to each square root on the two
+parts of f. This gives T<=C J and Hcap<=C J. Conversely J<=I and
+J<=T<=H. For any g,
+<f,Jf><=2(||f-g||^2+<g,Hg>).
+The infimum over g is <f,Hcap f>. This proves (1).
+
+There is also a bounded-color version. Let P_c be joint conditional
+refresh of one proper color of links, and R_col=sum_c(I-P_c), with
+a fixed bounded number q of colors. Then R_col and Hcap are comparable
+with universal constants. The upper comparison follows from R_col<=H,
+R_col<=q I and the same infimum. For the reverse, set g=P_q ... P_1 f.
+In the ordered sweep by individual links let B_loss=||f||^2-||g||^2.
+Then <g,Hg><=18^2 B_loss: after a link's projection it has zero
+fluctuation, and a later noncommuting step can increase its residual
+norm by at most the norm lost in that step (the correction vector).
+Each link has at most 18 such neighbors and each step's squared loss
+is counted at most 18 times. Also ||f-g||^2<=q B_loss by the q color
+increments. Finally B_loss<=4<f,R_col f> by pairing each increment
+with the initial f and using its orthogonality to its color range,
+as in FiniteWilsonBoxTestAtFixedPhysicalSide.txt, section 2. Apply
+the infimum for Hcap.
+
+In particular let f_t be the translate to cut t of one cut reading f
+and V=P^(-1/2)sum_t c_t f_t on the temporal circle of period P, with
+|c_t|=1. For color c, the chosen original links have a product law
+given their complement. The fluctuations of the disjoint cut terms
+in V are conditionally independent. Thus <V,R_col V> is EXACTLY
+
+  P^(-1) sum_(t,c) E Var(f_t | every link except color c on cut t).
+
+The right side is independent of the phases c_t. Together with (1)
+this gives two-sided comparability of J(V), T(V), the cut variance
+sum above and J(f_0) for translation-compatible schedules (or the
+period average of J(f_t)). In particular the Fisher cost on the
+constant and alternating sums is comparable, although their full
+Hilbert norms can differ without bound. For thermal flat frames
+T(V)=E Var(f_0|frames) exactly, by conditional independence on
+all links. The argument for R_col also applies to distinct cut
+readings with arbitrary scalar coefficients, weighting each
+variance by the squared modulus of its coefficient.
+
+5. The outstanding physical estimate
+
+At fixed spatial cutoff pass through even periods to the stationary
+path for bounded cut functions. The joint color conditional on a
+given cut only uses that cut and its adjacent intervals. Thus its
+integrated variance has the stationary limit before any late-time or
+continuum limit. Put f_k=M^k f_0 for the true physical one-tick
+transfer M. The period-liminf Fisher numerator of the prepared-cut
+time sum is comparable to the stationary cut color-variance sum
+at EVERY preparation k, with the same constants independent of
+mesh, volume and k. Hence the physical-window test in section 6 of
+FourPlaquetteOverlapFivePlaquetteObstructionAndPreparedShear.txt
+can be tested entirely with true color refreshes. Neither a loss
+of b in this substitution nor a new time susceptibility is required.
+
+To obtain the mass in this way, the sum of these actual variances
+over the late physical window must dominate eta ||M^(k+n) f_0||^2
+with a uniform eta>0 on the calibrated shear. Inequality (1) has
+no positive lower bound on the nonconstant spectrum by itself.
+All operators in (1) act on the same Euclidean Wilson measure.
+The physical transfer energy requires the separate window estimate.
+
+6. Checks on locality, boundary pins and physical low levels
+
+For rectangular tori, including odd spatial sides, color direction-mu
+positive links by mu and the sum mod 3 of proper three-colorings of all
+transverse coordinate cycles. Perpendicular links have different direction
+labels, and opposite parallel face partners differ on just one transverse
+coordinate. A time shift of a spatial cut merely permutes these three
+labels inside each direction. This gives at most twelve colors as used
+above.
+
+There is an independent direct check on Fisher additivity which controls
+its mixed matrix elements. Take D>24b and set
+A=D+nabla* nabla+2 on one-forms, delta=24b/D. The product connection
+preserves each link subbundle and so does A^(-1/2). The norm of
+W=A^(-1/2) b Hess S A^(-1/2) is <=delta. By intertwining,
+
+   <f,J g>=<A^(-1/2) df,(I+W)^(-1) A^(-1/2) dg>.
+
+For a sum of functions on disjoint link sets the corresponding
+A^(-1/2) df are orthogonal. Hence the Fisher form of the sum lies
+between (1-delta)/(1+delta) and (1+delta)/(1-delta) times the sum
+of the individual Fisher forms. At support distance d in the graph
+of cofacial links, the mixed form is bounded in absolute value by
+delta^d/(1-delta) times the two norms ||A^(-1/2) df|| and
+||A^(-1/2) dg|| multiplied together. The first d terms of the
+Neumann expansion vanish because W only couples neighboring link
+components. The argument first uses smooth functions and extends
+the bounded scalar forms by density.
+
+The proof of (1)-(7) also works on ordinary pinned boxes with all
+positive links from the L^4 root sites free, L>=2, and unweighted
+refresh rates on those free links. Every free e has an opposite
+parallel free partner by choosing an inward transverse direction.
+The Gibbs conditional laws and the Hessian formulas retain all
+touching plaquettes. All local summations only decrease at the
+boundary. Conditional frames include the fixed links' port factors.
+This comparison of operators up to constants transfers estimates
+of scale. A specific sharp numeric box threshold still requires
+its original coefficient.
+
+The partner condition matters. Leave just one link free and pin its
+six staples to three +I and three -I (use their distinct opposite
+parallel links with the other staple links I). The free link then has
+the Haar law, H is the mean-zero projection, and L is the round scalar
+Laplacian. On its first spherical harmonics Hcap=1/2 whereas
+J=3/(D+3). Thus a uniform equivalence for arbitrary isolated free
+link geometries fails, already for the original Wilson action.
+
+For a genuine normalized physical cut state f with spectrum in [0,E],
+the earlier staggered estimate bounds the stationary limit of T(V)
+by <f,tanh(a H_phys/2) f><=aE/2. By (1) and the disjoint-cut result
+it also bounds the limsup of J(f_0) up to a fixed factor, with f_0
+the same function on the circle. For 0<tau<=1, spectral projection
+of this cut function onto L>tau b has squared norm <=C aE/tau in
+the corresponding limsup. One can first use bounded cut functions
+at fixed cutoff and then stationary L^2 approximation. This supplies
+no uniform lower bound on the physical energies as the mesh is removed.

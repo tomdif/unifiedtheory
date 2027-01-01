@@ -1,0 +1,168 @@
+An inelastic Wilson shear line after spatial projection, and a one-sided cure
+19 November 2026
+
+This concerns the actual isotropic SU(2) transfer at fixed even spatial
+N>=16 as u=b/4 decreases to zero (lattice spacing one). The source is
+the compact, time-reflection-symmetric, fundamental electric and magnetic
+diagonal clover F in ElasticThermalLineForTheCompactDiagonalWilsonShear.txt
+section 1. Take a real cubic-invariant profile phi with nonzero Fourier
+value at k=(2pi/N,0,0); the point profile is allowed. No coupling
+normalization multiplies chi=Tr in this calculation. The example tests
+two ways of using the same finite Wilson circles. Its constants and
+strong-coupling range depend on N. It does not concern a continuum
+trajectory.
+
+1. Full spatial symmetry averaging of the thermal spectator
+
+Let M=K/lambda_0 have vacuum Omega and unit Perron eigenvalue, and
+A=K_F/lambda_0, a self-adjoint one-tick source. Let J be the projector
+onto vectors invariant under all spatial translations, cubic symmetries
+and the three spatial center twists. This is a finite group average on
+the gauge-invariant cut, so it commutes with M and contains the vacuum.
+The unmarked terms in the corresponding seam average are genuine
+nonnegative Wilson partition functions. Let Q=P_k(1-S23)/2, where S23
+exchanges spatial axes 2 and 3, and P_k is the usual complex momentum
+projector. These factors commute, and Q commutes with M. Projection at the
+near end is a signed Fourier and reflection combination of spatially
+twisted copies; spectral weights below are nonnegative.
+
+Even if one restricts the remote end to J AND removes all equal-energy
+pairs, the midpoint thermal difference distribution for this F has an
+inelastic line of strictly positive frequency
+
+               omega=(26-2 cos k1)u^4+O_N(u^5).                       (1)
+
+Both ends are physical gauge singlets in the trivial electric flux
+sector. The line already occurs with the additional near projection Q.
+The vacuum excitation gap on the same spatial lattice is
+4 log(1/u)+O_N(u) in these units. Hence an interval of forbidden
+*vacuum* energies gives no corresponding interval of forbidden
+positive thermal differences after these repairs.
+
+We use the finite-volume strong-coupling calculation in
+TransversePlaquetteMotionInIsotropicWilsonHeat.txt sections 2-3.
+Its four-edge plaquette cluster has common electric leading factor
+(I_2(b)/I_1(b))^4, with the rest apart from the vacuum O_N(u^6).
+The first momentum-dependent splitting of its normalized eigenvalues
+is u^4 L(k) inside that common factor, with a common scalar tending
+to one, L_ii=2 sum_h cos k_h and L_ij=8 cos(k_i/2)cos(k_j/2).
+The remainder is O_N(u^5) there. In the original magnetic cut the
+eigenvectors of an isolated reduced branch approach their face-center
+Fourier vectors in norm, with O_N(u) error. The only four-edge vector
+in J is the equal-orientation rest scalar v=(1,1,1)/sqrt(3) at k=0;
+L(0)v=22v. In Q the only one is w=(0,1,-1)/sqrt(2) at k, with
+L(k)w=(2 cos k1-4)w. The real cosine and sine partners may equivalently
+be grouped on the ±k star. Denote the two actual states by v_b,w_b,
+their eigenvalues of M by lambda_v,lambda_w. Taking their log ratio
+gives (1). In particular the difference is strictly nonzero for small b.
+
+The relevant matrix element is not inferred from the energy splitting.
+On noncoincident momenta it has magnitude
+
+ |<w_b,A v_b>|=
+    [2 d(k)|cos(k1/2) phihat(k)|/(sqrt(6) N^3)] u^3 + O_N(u^4),
+                 d(k)=2(1-cos k1).                                 (2)
+
+Indeed the Fourier coefficients of the three weights Q_i=(Delta_j-
+Delta_l)phi at k are (0,d(k),-d(k))phihat(k). The weight of the
+temporal plaquette based on spatial edge (x,j) is the average of
+Q_j at its ends. Summing those edge weights on each magnetic face
+in plane jl gives -2 cos(k_j/2)cos(k_l/2) Qhat_i(k), where i is the
+complementary spatial direction. This identity counts the four
+actual perimeter edges in their midpoint phases. On a plaquette
+network with four half spins the marked temporal convolution
+multiplies that weight by (b/4)^4(2/b+O(b)); the marked vacuum
+degree is zero because the coefficients sum to zero. Higher kinetic
+degrees together give O_N(u^5) in trace norm by the differentiated
+Bessel series as in the elastic note. The magnetic half weights
+on both sides change this temporal operator by O_N(u^4), including
+in the presence of the vacuum admixture of v_b. The remaining magnetic
+mark is exactly (F_mag M+M F_mag)/2 and costs O_N(u^4) between
+these actual two eigenvectors. Pairing the four-edge weights on v,w
+and using lambda_0=1+O_N(u) gives (2).
+
+For fixed even circumference P>=2, put the two identical marks at
+its midpoint with the J spectator. The positive weight of this one
+pair is (lambda_v lambda_w)^((P-2)/2) |<w_b,A v_b>|^2 divided by
+the chosen partition in normalized-transfer units (ordinary Tr M^P
+or projected Tr J M^P, both tending to one as b decreases at fixed
+N,P). In particular it is of order u^(4P-2), strictly positive but
+small. Symmetrizing ends gives the same line at absolute frequency.
+On circles long enough to keep all reflected placements disjoint, a
+first time difference applied at both ends multiplies its pair by the
+squared nonzero filter at omega; it removes the exact elastic atom
+but preserves this inelastic one. There is no claim
+that this small weight dominates an unfiltered midpoint measurement.
+
+2. Increasing a single arc recovers the true vacuum rate in this sector
+
+With the same J,Q,A define positive two-ended readings, for integers
+m,d>=0,
+
+    X_m(d)=Tr[J M^m A Q M^d A],
+    V(d)=<A Omega,Q M^d A Omega>.
+
+The underlying finite circle has m+d+2 ticks. X_m(d) is the numerator
+in normalized-transfer units; division by Tr M^(m+d+2) gives a
+direct normalized marked expectation on that period. A fixed m is
+allowed even as d tends to infinity. The difference between this
+experiment and varying d around a fixed-period midpoint is essential.
+
+There are constants C_N and eta_b<=C_N u^2<1 such that, for every
+m,d>=0, with constants also depending on the fixed profile,
+
+   X_m(d)=lambda_w^d [x_m+O_N(eta_b^d)],       x_m>=c_N>0,
+   V(d)  =lambda_w^d [v_0+O_N(eta_b^d)],       v_0>=c_N>0.         (3)
+
+For the proof M on Q has one maximal eigenvalue lambda_w~u^4; all
+of its other eigenvalues are <=C_N u^6 by the separated four-edge
+cluster. The actual magnetic endpoint creates w already at b=0:
+F_mag 1 is the sum of the orientation-plaquette characters with
+Fourier coefficients -cos(k_j/2)cos(k_l/2) Qhat_i(k)/sqrt(N^3) at
+k. Its projection on w is nonzero. The two endpoint average gives
+one half in the vacuum-to-plaquette limit since M tends to the
+vacuum projector. The marked temporal part tends to zero, Omega
+tends to 1, and w_b tends to w. Thus v_0=|<w_b,A Omega>|^2>=c_N
+for all sufficiently small b. Positivity gives
+x_m=sum_(i in J) lambda_i^m |<w_b,A i>|^2>=v_0, regardless of m.
+The rest after extracting lambda_w^d is at most
+eta_b^d ||A||_HS^2, uniformly bounded at small b, fixed N: the
+magnetic insertion is bounded multiplication on either side of a
+uniformly trace-class transfer and the marked temporal convolution
+has the bounds above. This proves (3), also at m=0.
+
+For fixed h>=1, the relative error of X_m(d+h)/X_m(d) as an estimate
+of the genuine vacuum ratio V(d+h)/V(d) is O_N(eta_b^d) as d grows,
+uniformly over all remote lengths m (held the same in that ratio).
+The ordinary finite-period normalization changes this conclusion by
+at most O_N((C_N u^4)^(m+d+1)), by the unmarked vacuum-plus-tail
+trace estimate at fixed N. This proves recovery of the absolute
+vacuum energy -log(lambda_w) seen in this projected shear without
+taking a long spectator first, although its SAME-circle difference
+spectrum has (1). No analytic continuation or unknown sign of a
+spectral coefficient is used in (3).
+
+Applying this mechanism on a physical continuum path would require
+control of the lowest near-channel spectral weight actually created
+by the renormalized vacuum insertion and of any competing near states,
+or another uniform comparison of their measures. Neither cluster
+separation nor a nonvanishing residue uniform in N,b follows from
+this fixed-volume strong-coupling computation.
+
+The axial projection has a precise physical target if matched in a
+relativistic continuum phase. For any fixed spatial momentum (kappa,0,0)
+with kappa>0 and phihat(kappa,0,0) nonzero, the compact diagonal
+multiplier there is proportional to kappa^2 (T22-T33). A boost along
+axis 1 leaves both transverse indices unchanged. Its positive
+spectral measure at that momentum therefore has support exactly at
+energies sqrt(kappa^2+M^2) for timelike spin-two masses in the stress
+channel (and their support limits); the scalar and possible null pp
+components have zero weight. This uses the stress decomposition and
+momentum-density interpretation in FromAZeroMomentumWilsonShearToTheFullPhysicalGap.txt.
+Thus a true-vacuum heat ratio below exp(-h kappa) by a fixed positive
+margin at arbitrarily late physical times would imply a positive
+spin-two edge. For
+finite spatial side, (1)-(3) hold with any axial lattice momentum
+strictly between 0 and pi for which phihat(k) is nonzero. Their
+constants need not survive a sequence tending to a fixed physical
+momentum in the ordered limits.

@@ -1,0 +1,443 @@
+A soft neutral physical-time source in a conditional Wilson orientation
+19 November 2026
+
+In the four-dimensional homogeneous SU(2) Wilson model, condition on
+the displayed time-independent compatible values of all non-1 links.
+Even if every length-B spatial segment additionally has exact identity
+product, a gauge-invariant, center-even, equal-time polynomial source
+in this conditional model has positive spectral weight at energies
+
+                     0 < E <= C/(a b N^2).                          (1)
+
+Here the spatial torus is N^3, a its mesh, and b large. The result also
+holds without the segment pins under the same exterior conditioning.
+For fixed physical spatial side aN the upper bound goes to zero. This
+excludes a mass estimate uniform over such conditioned exteriors. These
+exteriors are prescribed, the normalized source can have very small
+unscaled variance there, and no such upper bound on the unconditional
+Yang-Mills Hamiltonian follows.
+
+1. The exact transverse magnet, including the singular segment fiber
+
+Use even N, initially an even temporal circumference T>=N in ticks.
+Let B>=4 be even, dividing N. Use aligned spatial segments of length
+B on all fine lines, or omit all segment pins in the unpinned version.
+One may take B of order b^4 along admissible meshes. Start with every
+link in directions 2,3,4 fixed to I (4 denotes time). The dynamical
+link q_(k,y) in direction 1 begins at axial coordinate k and transverse
+site y=(x_2,x_3,t). Every 1,nu plaquette is q_(k,y) q_(k,y+nu)^(-1).
+Other plaquettes at this exterior are I. Put
+sigma_y=(q_(0,y),...,q_(N-1,y)) as a single vector in R^(4N).
+The exact remaining law is
+
+     product_y nu(ds_y) exp[-(b/2) sum_<yy'> |sigma_y-sigma_y'|^2]/Z.  (2)
+
+In the version with no axial pins, nu is product Haar on SU(2)^N
+and the axial layers k are independent O(4) magnets. With the pins,
+nu is the product over the axial parents of their conditional Haar
+laws at ordered product I, realized by solving for the last link.
+The O(4) sheets are then coupled by this on-site measure. The
+transverse sites still have identical independent reference measures;
+the action in (2) is unchanged. These are canonical continuous-fiber
+restrictions of the actual Wilson weight; the fixed links in other
+directions already meet all their segment pins.
+
+Choose k=k_0 strictly inside an axial parent, with k_0+1 also an
+interior axial vertex. For any constants h_k in SU(2) with h=I at
+the parent endpoints, transform q_(k,y) to h_k^(-1) q_(k,y) h_(k+1)
+at all y. The Haar fiber and the energy in (2) are unchanged. The
+two rotations at k_0 and k_0+1 can be arbitrary. Consequently the
+one-site law of the monitored q_y=q_(k_0,y) is Haar, including WITH
+all the axial segment pins.
+
+2. Infrared bounds on one monitored layer
+
+Write Delta for the positive scalar nearest-neighbor Laplacian on the
+transverse torus. Gaussian domination in (2) gives, for each of the
+four coordinates of the monitored q and every real mean-zero test g,
+
+               E exp(sum_y g_y q_y^c)
+                    <= exp[<g,Delta^+ g>/(2b)].                    (3)
+
+There is no dimension factor 4N in this component estimate. The
+single-site prior may be supported on the parent fiber. For clarity,
+tilt the bond-gradient energy by substituting sigma_y-h_y for sigma_y,
+where h is an arbitrary site array in R^(4N). The resulting integral
+attains a maximum modulo constant h since nu has bounded support and
+a divergent bond gradient drives the integral to zero. Pick a maximizer
+with least squared gradient. Reflection in opposite bond midplanes gives
+Z(h)^2<=Z(h_+) Z(h_-) by Cauchy-Schwarz: each crossing Gaussian kernel
+exp[-b|u-v|^2/2] is a positive Gram kernel, with u=sigma-h on its
+respective half. Identical single-site priors reflect into each other.
+Both reflected choices must again maximize. Their combined gradient
+energy is twice the original with twice the energy of crossing gradients
+removed. Thus all crossing gradients must vanish for every such mirror.
+Every bond is covered on an even torus, so a constant h maximizes.
+Expanding the bond squares with b Delta h supported only in the chosen
+component gives (3). This is the standard Gaussian domination argument
+of Frohlich, Simon and Spencer, Theorems 2.1-2.3, in the normalization
+of (2): https://math.caltech.edu/SimonPapers/65.pdf .
+
+Let m_t=N^(-2)sum_x q_(x,t) average over the TWO fine spatial
+transverse coordinates. Put lambda_p=4sin^2(p_2/2)+4sin^2(p_3/2),
+lambda_omega=4sin^2(omega/2). Differentiating (3) and using unitary
+Fourier normalization gives
+
+ E N^(-2) sum_x |q_(x,t)-m_t|^2
+   <= [4/(b N^2 T)] sum_(p!=0,omega)(lambda_p+lambda_omega)^(-1)
+   <= C/b.                                                        (4)
+
+Translation invariance in y makes the same bound hold at each chosen
+x,t. For the last inequality the normalized temporal sum is at most
+C/(T lambda_p)+C/sqrt(lambda_p): separate omega=0 and bound the
+remaining decreasing inverse-quadratic sum by an integral. Summing
+in two spatial dimensions gives N^(-2)sum_(p!=0)lambda_p^(-1)
+<=C(1+log N) and N^(-2)sum_(p!=0)lambda_p^(-1/2)<=C, by radial
+shells. In particular the bound is uniform for T>=N and stays valid
+as T goes to infinity at fixed finite spatial regulator.
+
+For the omitted spatial zero momentum apply (3) to m_n-m_0; its
+constant Fourier mode vanishes because it is a time difference. For 0<=n<=T,
+
+ E|m_n-m_0|^2 <= [4/(b N^2 T)]sum_(omega!=0)
+                           |1-exp(i n omega)|^2/lambda_omega
+                = 4 n(1-n/T)/(b N^2).                            (5)
+
+Indeed the quotient is the squared modulus of a sum of n consecutive
+characters. Including omega=0 in its continuous value gives normalized
+sum n by orthogonality, then subtract n^2/T. This order of summation
+avoids the unbounded one-dimensional zero-mode contribution to the
+un-differenced spacetime magnetization when T grows.
+
+3. A long correlation at the genuine temporal clock
+
+Fix the unit imaginary quaternion i. On the unit sphere write
+A(q)=i dot Ad(q)i, the corresponding real adjoint matrix entry.
+Extend by the homogeneous quadratic A(q)=q_0^2+q_i^2-q_j^2-q_k^2
+on R^4. This function is 2-Lipschitz on the unit ball. Its Haar
+mean is zero and its Haar variance is 1/3, since Ad(q)i is uniform
+on the two-sphere. Set F_t=N^(-2)sum_x A(q_(x,t)). Equations (4)
+and the triangle inequality give E|F_t-A(q_(x,t))|^2<=C/b. Also
+|F_t-A(m_t)|<=N^(-2)sum_x |q_(x,t)-m_t|^2=1-|m_t|^2<=1, by
+the quadratic identity, so E|F_t-A(m_t)|^2<=C/b. Consequently,
+
+ Var F_t >= (1/sqrt(3)-C/sqrt(b))^2 for sufficiently large b,
+ E |F_n-F_0|^2 <= C [1/b+n(1-n/T)/(bN^2)].                       (6)
+
+Both bounds hold for every even T>=N and 0<=n<=T in (2), with the
+same C before and after the axial pins. A finite-time expectation in
+(6) is an actual periodic correlation; it is not identified with a
+vacuum spectral measure at finite T.
+
+The temporal transfer at fixed spatial regulator is the positive
+kernel K_0 obtained by integrating (2) one tick and splitting the
+spatial potentials by halves. Its electric part is a product
+exp[-b(1-q.q')] with positive Fourier/power-series expansion. It
+stays PSD on the product of the singular axial fibers: the continuous
+Gaussian kernel is positive definite on this compact subset as well.
+Strict positivity gives a simple positive Perron eigenfunction h_0
+normalized in L2 of the one-cut reference measure. The operator is
+Hilbert-Schmidt. Thus the periodic moments converge as T->infinity
+at fixed b,N,B,n to the stationary moments with transfer
+L_0=K_0/lambda_0. Use n=N^2 (T arbitrarily larger), so that the
+second bound in (6) is <=C/b. The raw reading A(q) at this point
+uses a reference color axis; section 4 makes it the restriction of
+a genuine gauge-invariant Wilson polynomial.
+
+4. Nonzero, static, pin-compatible color references
+
+At both axial layers k_0,k_0+1 on EVERY time slice replace the
+frozen direction-2 links by exp[i delta (-1)^(x_2+x_3)] with
+delta>0. Keep all other non-1 links at I. Alternation on the even
+torus and B even give identity products on every frozen spatial
+segment. At the two selected layers each positive 23 plaquette has
+imaginary part i sin(2 delta)(-1)^(x_2+x_3); on other layers it
+is identity. The original equal-time observable
+
+ O_t=N^(-3) sum_(k,x) Im P_23(k,x,t) dot
+            Ad(q_(k,x,t)) Im P_23(k+1,x,t)                         (7)
+
+is invariant under arbitrary original vertex gauges and flat-center
+flips, since each based plaquette transforms at its base point and q
+transports the other color to that point. It is a fixed-stencil
+polynomial averaged at zero spatial momentum. At this exterior its
+EXACT value is sin^2(2 delta) F_t/N; for large N only k_0 contributes.
+The local formula, its support around each site and its polynomial
+degree do not depend on b, B, N or delta. Dividing by its conditional
+norm is important below.
+
+A fixed finite time-window comparison alone would not justify sending
+T to infinity with an arbitrarily fixed perturbation. Here is an
+explicit static delta with a stationary guarantee. Drop configuration-
+independent factors from the kernel K_delta. The number of changed
+frozen links per spatial cut is 2N^2; a link occurs in a bounded
+number of affected plaquettes. A one-link rotation by delta changes
+a face half trace by <=delta. Even with several rotations in a face,
+telescoping gives an upper bound C b N^2 delta on the absolute
+change to the single-tick action. Hence
+ exp(-v) K_0<=K_delta<=exp(v) K_0 pointwise, v=C b N^2 delta.
+The temporal bonds are unchanged and the split spatial potential
+remains positive; K_delta is also PSD. Perron normalization and
+positive operator domination in absolute value imply
+
+               ||L_delta-L_0||<=C v        when v<=1.             (8)
+
+The Perron vectors for these two reference-space transfers need not be
+equal. For the zero-background model one may take
+ exp(-6bN^3)<=K_0<=1, because at most 2N^3 spatial transverse
+couplings and N^3 temporal ones enter one tick, with per-face price
+<=2. Both the unpinned and pinned reference measures have mass one.
+The eigen-equation gives max h_0/min h_0<=exp(6bN^3), hence max h_0
+<=exp(6bN^3) by normalization. With lambda_0<=1 its Doob kernel
+relative to pi_0=h_0^2 times the one-cut reference is
+K_0(x,y)/(lambda_0 h_0(x)h_0(y))>=exp(-18bN^3). This gives
+
+              1-||L_0|_(h_0 perpendicular)|| >= exp(-18bN^3).
+
+The decomposition of a probability kernel dominating c times the
+stationary law as c Pi+(1-c) R proves this elementary lower bound.
+Choose, for instance,
+
+       delta=[(1+b)N^2]^(-1) exp[-40(1+b)N^3].                     (9)
+
+By (8) the unit positive h_delta satisfies
+||(I-L_0)h_delta||<=C v. Projecting perpendicular to h_0 and fixing
+the positive sign gives ||h_delta-h_0||<=C v exp(18bN^3).
+Since ||F||_infinity<=1, for n<=N^2 its stationary means, variances
+and n-tick correlations change by at most
+ C [v exp(18bN^3)+n v]=o(1/b). Use triangle inequalities on
+<F h,L^n F h> and telescope the n contractions. Uniformity in
+temporal period for (6) was needed at delta=0; at (9) this final
+comparison is directly between the two infinite-period Perron
+states. For finite even T, the elementary alternative is a density
+factor exp(+-2vT), useful when vT is controlled, without any
+identification of the finite-period state with the vacuum.
+
+For n=N^2 and large b, let psi be the centered normalized (7) in
+the actual h_delta Perron law. Its n-tick heat obeys
+
+                   <psi,L_delta^n psi> >= 1-C/b                   (10)
+
+in the usual representation psi=(O-E O)h_delta/||(O-E O)h_delta||.
+There is a nonzero variance by (6),(8)-(9). Spectral positivity,
+simplicity of the Perron eigenvalue and (10) imply (1), since the
+normalized nonvacuum spectral measure cannot have all its energy
+above -log(1-C/b)/(a N^2). This is a source-specific statement in
+both conditional models, not just an ordered eigenvalue comparison.
+The same argument gives an order 1/b heat loss upper bound throughout
+bounded positive physical times when aN stays fixed.
+
+All non-1 links, including temporal connectors, were conditioned in
+this construction. The whole endpoint polynomial is a physical
+gauge-invariant function of the unrestricted link variables; its
+nonzero realization uses the stated frozen magnetic references. Its
+conditional variance is proportional to sin^4(2delta)/N^2, and need
+not give any nonzero continuum norm in the homogeneous state.
+Nothing bounds the probability of these exteriors from below in the
+unconditioned original theory. The example rules out a lower physical
+gap estimate uniform over ALL these compatible exteriors, regardless
+of whether each axial parent is pinned; it does not decide what
+happens after the actual exterior is averaged.
+
+5. A polynomial-sized static reference at the physical clock
+
+The exponential smallness in (9) can be removed, without a lower
+bound on any Perron spectral gap. For example one may take
+
+                delta=(1+b)^(-4) N^(-4).                           (11)
+
+The same (1),(10) hold. The reference in the original local polynomial
+(7) now has polynomial size, and its stationary conditional variance
+is between absolute positive multiples of (1+b)^(-16) N^(-18).
+The argument below is uniform on the even finite circles on which
+its time difference is taken and passes to the stationary limit.
+
+First, the change of total action on the monitored full magnet path,
+after dropping constants, is bounded by v T with v=C b N^2 delta.
+This bound is on the COMPLETE constrained or unconstrained axial
+spin array, with the same on-site reference. Only the monitored q
+coordinate is used in the following Gaussian estimates. Write
+ A_sp=sum_(t,x)|q_(x,t)-m_t|^2,
+ A_n=N^2 sum_t |m_(t+n)-m_t|^2,             1<=n<T.
+Both are sums of squared linear measurements of q that annihilate
+the constant mode. Equation (3) applies simultaneously to their real
+linear combinations, with four independent component directions in
+the Gaussian comparison; it does not assert that the actual four
+components are independent.
+
+For such a linear map L put C_L=b^(-1)L Delta^+ L*, componentwise.
+Gaussian linearization gives
+ E_0 exp[s||Lq||^2] <= det(I-2s C_L)^(-1/2)
+whenever 2s||C_L||<1. Indeed integrate exp[sqrt(2s)G.Lq] over a
+standard real Gaussian G in the range, then apply (3) before the
+Gaussian integral. If 2s||C_L||<=1/2 the log is <=2s Tr C_L.
+For the map in A_sp the operator norm is at most C N^2/b, and
+its trace at most C N^2 T/b by the sum in (4). For the map in A_n,
+only p=0, omega!=0 survives: the eigenvalue in each color is
+b^(-1)|1-exp(i n omega)|^2/lambda_omega. The factor N in the
+map precisely cancels the spatial mean-vector norm 1/N.
+The norm is <=n^2/b and the trace equals 4 T n(1-n/T)/b, by (5).
+
+The periodic density at nonzero delta relative to the zero field is
+<=exp(2vT). Jensen therefore bounds each E_delta ||Lq||^2 by
+2vT/s+2 Tr C_L. Choosing respectively s=c b/N^2, s=c b/n^2,
+then dividing by T N^2, proves
+
+ E_delta N^(-2)sum_x |q_(x,t)-m_t|^2 <= C(1+v)/b,
+ E_delta |m_(t+n)-m_t|^2 <= C[n(1-n/T)+v n^2]/(bN^2).            (12)
+
+Static fields preserve time translation invariance. Spatial translation
+invariance at nonzero delta is not needed for the averaged first
+bound. The estimates hold for every even T>=N with n<T.
+
+It remains to rule out strong alignment with the two very weak external
+color references. This step concerns the actual perturbed law. For any
+g=exp(theta J) in SU(2), choose unit imaginary J, |theta|<=pi, and
+take a temporal ramp theta_t which goes from zero to theta at the
+observed tick and back to zero in 2L ticks. Its squared-gradient sum
+is <=C/L and its support is <=2L+1. If T>=4L+4 this ramp fits on the
+time circle. At the one axial vertex k_0 put h_(k_0,t)=exp(theta_t J),
+the SAME at every transverse spatial site. At all other axial vertices,
+including every segment endpoint, put h=I. Apply
+          q_(k,x,t) -> h_(k,t)^(-1) q_(k,x,t) h_(k+1,t)
+to the free spins, keeping all the frozen links fixed. Denote the two
+changes with opposite ramps by U_+,U_-. They preserve the on-site
+Haar reference, including its exact identity product fibers. Only
+the monitored sheet and its preceding sheet change. This is a change
+of integration variables in the conditional model; it does not rotate
+the given non-1 link background.
+
+For the unperturbed action all spatial bonds are unchanged. On the
+temporal bonds of the two affected sheets the two opposite ramps
+average the transformed real scalar product to the original scalar
+product times cos(theta_(t+1)-theta_t). For left multiplication
+this follows by averaging the quaternion inserted between q_t and
+q_(t+1); for right multiplication use cyclicity of the real part.
+The change in the averaged temporal action is thus <=C b N^2/L.
+The delta-dependent action differs from the zero-reference action by
+<=v on each affected time slice, so its change costs at most
+C v L for either ramp. Consequently, pointwise on all spin paths,
+
+ [S_delta(U_+ q)+S_delta(U_- q)]/2-S_delta(q)
+                              <= C b N^2(L^(-1)+delta L).
+
+Taking expectations gives the same upper bound on the mean of the
+two relative entropies D((U_+/-)_*mu_delta || mu_delta), by preservation
+of the Haar fiber reference. Since each divergence is nonnegative,
+the bound holds with an extra factor two for either one. Choose
+L=ceil(delta^(-1/2)). At the central tick the law of q_(k_0,x,t)
+and its left rotation by ANY prescribed g then have TV distance
+
+                          <= C (b N^2 sqrt(delta))^(1/2)            (13)
+
+by Pinsker. This is uniform in the transverse site x and the angle.
+If N<=T<4L+4, the direct finite-period density ratio exp(+-2vT)
+instead has vT<=C b N^2 sqrt(delta), so its one-site law is close
+to the zero-background Haar with this latter error whenever the
+right side is small. In the long-circle case average the left
+rotation in (13) over Haar to conclude that the one-site law itself
+is close to Haar. For (11) the TV error is O(b^(-1/2)), uniformly
+for all sufficiently large b and all these even temporal periods.
+
+For clarity let X be an independent uniformly chosen transverse
+spatial site. By the first bound in (12),
+ E_delta |F_t-A(q_(X,t))|^2 <= C(1+v)/b;
+to see this average squared differences over two spatial sites and
+use their common m_t. By (13) and the shorter-circle comparison the
+bounded random variable A(q_(X,t)) has variance 1/3+O(b^(-1/2)).
+Thus F_t retains a variance bounded below by an absolute positive
+constant. The quadratic identity in section 3 and (12) give
+
+  E_delta |F_(t+n)-F_t|^2
+       <= C[(1+v)/b + (n(1-n/T)+v n^2)/(bN^2)].                  (14)
+
+At n=N^2, v N^2<=C b N^4 delta=O(b^(-3)) for (11).
+The loss in (14) is O(1/b), uniformly for even T>n. In the
+stationary T->infinity limit, reversibility makes half this loss
+the variance minus the centered covariance. Dividing by the positive
+variance proves (10), now with the polynomial reference (11), and
+hence the claimed spectral support (1). The much smaller reference
+(9) is no longer necessary. One may also choose a small enough
+absolute c_0>0 and delta=c_0(1+b)^(-2)N^(-4): (13) then gives a
+small constant TV loss instead of convergence to Haar, still enough
+for the required variance and (14). All results remain conditional
+on the specified non-1 exterior.
+
+6. Just four references and one elementary source
+
+There is a fixed local version without a spatial smearing. At each
+time and at each of the same two axial layers k_0,k_0+1 replace only
+TWO positive direction-2 links by exp(+i delta), exp(-i delta).
+Place them at distinct axial-2 coordinates inside the SAME parent
+interval and on the SAME direction-2 line (same x_3). For B>=4 one
+can take their offsets 1 and 3, with all other frozen links I.
+The two modified links on each line have product I, so every other
+orientation's required length-B segment is compatible. Take y_* at
+the base of the +delta link. The 23 plaquette based there contains
+that link, while its opposite direction-2 link at x_3+1 is unchanged.
+The -delta link at another x_2 is not in this face. Its based
+holonomy is exp(i delta) at both layers, including with periodic
+spatial sides. For the ONE fixed stencil
+
+ O_*(t)=Im P_23(k_0,y_*,t) dot Ad(q_(k_0,y_*,t))
+                                  Im P_23(k_0+1,y_*,t)
+
+the value is exactly sin^2(delta) A(q_(y_*,t)). No connectors to
+remote reference plaquettes, normalized color axes, or division of
+the local formula by a plaquette fluctuation are involved. Since the
+orientations and stencil are fixed, this is an actual gauge-invariant
+and center-even local Wilson polynomial on any unconstrained field
+as well. The energy estimate below is only in the specified
+conditional model.
+
+Here the per-tick perturbation cost v is at most C b delta. The
+temporal mean estimate in (12) holds with this smaller v. For a
+fixed site in place of the averaged first estimate, apply the same
+Gaussian linearization to the time sequence q_(y_*,t)-m_t. The
+Fourier eigenvalues of its zero-field covariance proxy per color are
+
+      [1/(bN^2)]sum_(p!=0) (lambda_p+lambda_omega)^(-1).
+
+The largest is <=C(1+log N)/b by the 2D sum; the trace over times
+and colors is <=C T/b by (4). Thus at s=c b/(1+log N), Jensen with
+the same finite-period density tilt and time translation invariance
+give uniformly on even T>=N
+
+        E_delta |q_(y_*,t)-m_t|^2 <= C[1+v(1+log N)]/b.           (15)
+
+For angular control, the very same axial change of variables as
+in section 5 still pays C b N^2/L on temporal bonds but only
+C b delta L at the modified spatial bonds. Use L=ceil(N/sqrt(delta)).
+The KL cost is <=C b N sqrt(delta) in both long-circle ramps.
+For shorter circles direct finite-period comparison costs
+vT<=C b N sqrt(delta). Set
+
+                       delta=(1+b)^(-4) N^(-2).                    (16)
+
+Then q_(y_*,t) is O(b^(-1/2))-close in TV to Haar uniformly in
+even T>=N. Thus Var_delta A(q_(y_*,t)) is bounded below. Moreover,
+Lipschitz continuity, (15) and the second inequality in (12) give
+
+ E_delta |A(q_(y_*,t+n))-A(q_(y_*,t))|^2
+ <= C[1+v(1+log N)]/b + C[n(1-n/T)+v n^2]/(b N^2).
+
+At n=N^2, vN^2=O(b^(-3)), uniformly in N, and the right side is
+O(1/b). Pass to the infinite-period Perron state at fixed regulator.
+Consequently the normalized centered single-stencil source obtained
+from O_* satisfies (10), with unscaled conditional variance between
+absolute positive multiples of (1+b)^(-16) N^(-8). Either choice of
+the axial constraint, imposed or omitted, is allowed.
+
+Finally let mu_psi denote the normalized nonvacuum spectral measure
+of any of these stationary sources. For every u>0, (10) gives
+
+       mu_psi([u,infinity)) <= C/[b(1-exp(-a N^2 u))].            (17)
+
+For each fixed 0<alpha<1 and b sufficiently large depending on alpha,
+at least 1-alpha of the source mass lies below C'/(alpha a b N^2);
+use 1-exp(-s)>=s/2 for s<=1. With aN fixed and increasing N, the
+mass at or above any fixed positive physical energy is O(1/b).
+Thus the very low energies carry the bulk of the conditional
+source, in addition to the support assertion (1). These estimates
+do not promote a conditioning on all the spectator links to the
+unconditioned homogeneous Wilson state.

@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonCompatibleFrameChecks
+
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.shifted_product
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.face_gradient
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.line_refinement
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.binary_summation
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.gauge_uniqueness
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.gauge_endpoint
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.relative_multiplier
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.gauge_error_power
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.center_error_power
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.pin_error_power
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.projected_tail
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.covariance_reduction
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.normal_summation
+#print axioms UnifiedTheory.Audit.WilsonCompatibleFrameChecks.error_absorption

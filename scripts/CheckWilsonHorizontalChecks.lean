@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonHorizontalChecks
+
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.ordinary_inverse
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.bounded_inverse
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.mean_correct
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.divergence_zero
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.dimension_cost
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.penalty_square
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.penalty_nonnegative
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.horizontal_unchanged
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.projection_square
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.localization_pair
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.two_derivative_cancellation
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.orthogonal_test
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.explicit_box_four
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.explicit_box_three
+#print axioms UnifiedTheory.Audit.WilsonHorizontalChecks.limit_count

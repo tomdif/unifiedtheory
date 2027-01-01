@@ -1,0 +1,10 @@
+import UnifiedTheory.Audit.WilsonFutureTestBounds
+
+#print axioms UnifiedTheory.Audit.WilsonFutureTestBounds.bridge_derivative
+#print axioms UnifiedTheory.Audit.WilsonFutureTestBounds.later_cancellation
+#print axioms UnifiedTheory.Audit.WilsonFutureTestBounds.future_list
+#print axioms UnifiedTheory.Audit.WilsonFutureTestBounds.weak_error
+#print axioms UnifiedTheory.Audit.WilsonFutureTestBounds.fixed_row_step
+#print axioms UnifiedTheory.Audit.WilsonFutureTestBounds.second_row_step
+#print axioms UnifiedTheory.Audit.WilsonFutureTestBounds.finite_iteration
+#print axioms UnifiedTheory.Audit.WilsonFutureTestBounds.smoothing_power

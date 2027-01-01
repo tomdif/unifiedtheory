@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonMomentumParallelogram
+
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.retained_diagonal
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.isolation
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.two_pair_cases
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.circle_cover
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.grid_bound
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.cauchy_margin
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.shell_ratio
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.gap_squares
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.convex_endpoint
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.reflected_pair
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.common_invariance
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.conditional_square
+#print axioms UnifiedTheory.Audit.WilsonMomentumParallelogram.split_tail

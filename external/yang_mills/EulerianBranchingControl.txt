@@ -1,0 +1,335 @@
+BRANCH PARITY, EULER TOURS, AND THE SECOND MARGINAL
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical proofs with finite diagnostics; not Lean verified.
+
+FOLLOW-UP: DiamondCycleResummation.txt proves that the original
+absolute polymer sum, including its termwise retained Hessians,
+cannot be uniform in volume at all beta: an explicit cycle family
+already obstructs it for beta>=5. It also resums that diamond strip
+and controls spatial boundary influence with its actual exterior
+fields restored. These are method-specific and strip results; the
+small-coupling disk below remains valid and the physical gap is open.
+
+RESULTS AND SCOPE
+Use the exact two-colour law of TwoColourLoopExpansion.txt on even
+periodic4D SU2 lattices, with all sides at least4. Retain its notation
+H(beta,s)=log Z(beta,s)-M log z(beta) and its fourth coefficient T4.
+
+The uniform complex coupling disk for the retained Hessian now includes
+
+ |beta|<=r,   r=1/14, approximately0.0714285714.                    (1)
+
+This is over13 times the preceding explicit radius0.0054083388.
+All branching polymers and clusters are included in this statement.
+Set
+
+ c=1-r^2 exp(r)/8,
+ q=6 exp(5/16)|beta|/c,
+ D1(q)=4q^4/(1-q^2)+2q^6/(1-q^2)^2.
+
+For real retained tangents v at any real retained field,
+
+ |Hess_s H(beta,s)[v,v]|<=(192/exp(1)) D1(q)|v|^2.                (2)
+
+In particular the bound on the disk is less than75, and for real
+|beta|<r,
+
+ ||Hess_s(H-beta^4 T4)||
+ <=75 (14|beta|)^6/[1-(14|beta|)^2].                              (3)
+
+These bounds are independent of volume and exterior field. They improve
+the second-marginal remainder, but DO NOT extend the existing auxiliary
+gap window beta<sqrt(14/135), approximately0.32203. Nor do they reach
+the weak-coupling continuum limit or the physical Hamiltonian gap.
+
+Separately, section7 proves an all-coupling bound for theta graphs,
+which have two degree-three junctions. This is an exact controlled
+branching family, not a bound for every graph at arbitrary coupling.
+
+1. CENTER THE POWER SERIES BEFORE TAKING ABSOLUTE VALUES
+For a conditional bond b, write X_b=q_i^T R_b(s)q_j. Its Haar moment
+at either endpoint with the other fixed is a constant mu_n:
+
+ mu_(2j)=(2j)!/[4^j j!(j+1)!],  mu_(2j+1)=0.
+
+Define P_n(X)=X^n-mu_n. The normalized bond factor has the EXACT series
+
+ h_b=exp(beta X_b)/z(beta)-1
+    =z(beta)^(-1) sum_(n>=1) beta^n P_n(X_b)/n!.                  (4)
+
+For real X in[-1,1], |P_n(X)|<=1. For odd n this is immediate; for
+even n both X^n and mu_n belong to[0,1]. Centering term by term also
+preserves the zero integral at either endpoint. Any support with a
+degree-one vertex therefore vanishes at every decoration, not merely
+after summing the series.
+
+2. EVERY SURVIVING DECORATION IS EULERIAN
+A decorated polymer eta=(gamma,(n_b)) consists of a connected simple
+bond support gamma with minimum degree at least2 and integers n_b>=1.
+Its activity is
+
+ w_eta=beta^N/[z(beta)^k product_b n_b!]
+       *integral product_(b in gamma) P_(n_b)(X_b) product_i dq_i,
+ N=sum_b n_b, k=|gamma|.                                         (5)
+
+This refinement is exact: summing decorations recovers the original
+polymer activity. Two decorated polymers are incompatible when their
+supports share a vertex, including when they have the same support.
+
+Under a spin inversion at vertex i, P_(n_b)(X_b) changes by
+(-1)^(n_b) for every incident bond. Therefore (5) is identically zero
+unless
+
+ sum_(b incident i) n_b is even for EVERY vertex i.               (6)
+
+The same cancellation holds after any retained derivatives. Condition
+(6) says that the multigraph with n_b copies of each bond is Eulerian.
+Because the underlying graph is bipartite, N is even. Because its
+simple support has no leaf and no triangle, N>=k>=4.
+
+This yields a useful local order test. Let T be the set of odd-degree
+vertices of gamma. A T-join is a subset J of its edges whose set of
+odd-degree vertices is T; let tau(gamma) be the minimum size of one.
+Reducing n_b-1 modulo2 gives a T-join, so N>=k+tau(gamma). Conversely
+choosing n_b=2 on a minimum T-join and1 elsewhere attains that parity
+bound. Thus
+
+ w_gamma(beta,s)=O(beta^(k+tau(gamma)))                           (7)
+
+at fixed finite support, uniformly over the compact retained variables.
+The coefficient at that order may vanish further. Equation(7) alone
+is not an all-volume remainder; sections3--6 supply that bound.
+
+For a theta graph with three internally disjoint paths of lengths
+a,b,d between two junctions, T is the pair of junctions and
+tau=min(a,b,d). Its first possible order is a+b+d+min(a,b,d),
+strictly above its number of bonds. For example, lengths(2,2,4)
+give order10 instead of8. Such a graph occurs in the actual6^4
+conditional lattice; its explicit vertices are checked in the script.
+
+3. COUNT THE SURVIVORS BY THEIR OWN EULER TOURS
+For a decorated polymer containing a fixed vertex x, choose a
+deterministic Euler tour of its connected multigraph starting at x.
+It is a closed walk of length N in the original degree6 graph.
+The walk recovers every bond multiplicity, hence both gamma and its
+decoration. This is an injection, giving at most6^N decorations of
+total order N at x. The previous36^k estimate doubled every edge
+before encoding; here the parity condition already supplies a tour.
+
+Let r=1/14 and c=1-r^2 exp(r)/8. The earlier exact Haar remainder
+estimate implies |z(beta)|>=c>0 on |beta|<=r. Since k<=N and c<1,
+equation(5) has the absolute majorant
+
+ u_eta=(|beta|/c)^N/product_b n_b! <=(|beta|/c)^N.                (8)
+
+The factorials can be retained in future improvements; dropping them
+here is a valid upper bound. Infinite decoration families are handled
+by finite truncation and the uniform absolute bounds below.
+
+4. VERIFY THE CLUSTER HYPOTHESIS
+Use the Kotecky--Preiss pinned estimate stated and sourced in
+TwoColourLoopExpansion.txt. Its hypothesis and conclusion were checked
+directly in Fernandez--Procacci, equations(2.7),(2.14),(2.15):
+https://arxiv.org/html/math-ph/0605041
+The theorem is an explicit standard input, not newly proved here.
+
+Set size a_eta=N/4 and inflated activity rho_eta=u_eta exp(N/16).
+With q=6 exp(5/16)|beta|/c, the Euler-tour count gives
+
+ sum_(eta contains x) rho_eta exp(a_eta)
+ <=sum_(N>=4, N even) q^N=q^4/(1-q^2)=:D(q).                   (9)
+
+On the disk(1), q<3/5. For an elementary check, exp(5/16)<11/8
+and c>999/1000, hence q<6(11/8)/(14*999/1000)<3/5. Explicitly,
+exp(r)<=1/(1-r) gives c>=1455/1456>999/1000. For x=5/16, use
+exp(x)<=1+x+x^2/[2(1-x/3)]=1881/1376<11/8, since
+n!>=2*3^(n-2) for n>=2. Therefore
+
+ D(q)<=D(3/5)=81/400<1/4.
+
+Summing (9) over a polymer's support vertices gives at most
+|V_gamma|/4<=N/4=a_eta. This is the required incompatibility sum,
+including self-incompatibility. The pinned absolute cluster sum
+Pi_eta(rho) is consequently at most exp(a_eta). This controls ALL
+decorated branching supports and their clusters on(1).
+
+5. DIFFERENTIATE WITH MULTIPLICITIES KEPT
+Along a product geodesic of retained fields, let
+p_b=|v_e|+|v_f| for the two retained links in bond b. The quaternion
+product bounds give |X_b'|<=p_b and |X_b''|<=p_b^2. Consequently
+
+ |P_n'|<=n p_b,  |P_n''|<=n^2 p_b^2.                            (10)
+
+For a product of decorated activities in a cluster, let N_total be
+its total decoration order, and let nu_b be the multiplicity of bond b
+including both n_b and repetitions between polymer occurrences.
+Leibniz and weighted Cauchy--Schwarz give
+
+ |(product_eta w_eta)''|
+ <=product_eta u_eta (sum_b nu_b p_b)^2
+ <=2 N_total product_eta u_eta
+              *sum_b nu_b(|v_e|^2+|v_f|^2).                    (11)
+
+This does not divide by an activity or assume the external links in
+different factors are distinct. Integrals for separate activities
+may use separate copies of their internal spins.
+
+6. MARK AN OCCURRENCE AND CLOSE THE VOLUME-UNIFORM SUM
+Using N_total<=16 exp(N_total/16)/exp(1), a fixed bond b contributes
+at most
+
+ sum_clusters N_total nu_b |phi^T| product_eta u_eta/n!
+ <=(16/exp(1)) sum_(eta contains b) n_b rho_eta Pi_eta(rho)
+ <=(16/exp(1)) sum_(N>=4, N even) N q^N
+  =(16/exp(1)) D1(q).                                          (12)
+
+The mark chooses a polymer occurrence and then one of its n_b copies
+of b. In the second inequality fix an endpoint of b, use n_b<=N,
+the tour count, and the pinned cluster bound. Repeated identical
+decorations in a cluster are permitted and counted by the mark.
+
+Each retained link occurs in six original bonds. Combining (11),(12)
+gives2*6*16/exp(1)=192/exp(1), proving(2). The same majorants justify
+the differentiated series and the decoration limits uniformly.
+
+At q=3/5, D1(q)=3321/3200. Therefore the right side of(2) on unit
+tangents is at most(192/exp(1))*(3321/3200)<75. For example exp(1)>8/3
+already suffices for the strict inequality. The actual formula at
+r gives a smaller bound, approximately64.1262, but75 is a simple
+rigorous constant independent of numerical rounding.
+
+The retained Hessian is analytic and even in beta, has no terms of
+degree0 or2, and its fourth coefficient remains Hess T4. Cauchy's
+coefficient bound on successively larger circles below r, followed
+by summing even powers from degree6 onward, proves(3). This is a
+Hessian bound, not a bound on the extensive free energy itself.
+
+7. EXACT ALL-COUPLING CONTROL OF A THETA JUNCTION
+For real beta>=0, put r_l=I_(l+1)(beta)/I_1(beta). A path of length
+L whose internal vertices have degree2 integrates exactly to the
+kernel
+
+ K_L(q,r;R)=sum_(l>=1) r_l^L sum_j Y_(l,j)(q)Y_(l,j)(Rr),
+
+where Y_(l,j) is a real orthonormal degree-l spherical harmonic basis
+and R is the ordered orthogonal transport along the path. Constants
+are absent because the original bond factor was centered.
+
+For three such paths with lengths a,b,d, integrate their two endpoint
+spins. For each triple(l,m,n), the contraction is
+
+ <T_(lmn), [D_l(R1) tensor D_m(R2) tensor D_n(R3)] T_(lmn)>,
+ T_(lmn)=integral Y_l(q) tensor Y_m(q) tensor Y_n(q)dq.
+
+The matrices D are orthogonal. Cauchy--Schwarz bounds the absolute
+contraction by ||T_(lmn)||^2. The spherical addition formula and
+Chebyshev-U product rule give
+
+ ||T_(lmn)||^2=(l+1)(m+1)(n+1) N_(lmn),
+ N_(lmn)=1 if |l-m|<=n<=l+m and l+m+n is even, and0 otherwise.
+
+Indeed U_l U_m=sum_(j=|l-m|, step2)^(l+m) U_j, and these polynomials
+are orthonormal for the S3 scalar-coordinate Haar distribution.
+All r_l are nonnegative, so for arbitrary transports
+
+ |w_theta|<=sum_(l,m,n>=1) (l+1)(m+1)(n+1) N_(lmn)
+                              r_l^a r_m^b r_n^d.               (13)
+
+Equality holds when all three transports are identity. This is an
+all-orders bound on a genuine branching graph, rather than a product
+of assumed independent loop activities. The Bessel-series bound
+r_l<=(beta/2)^l/(l+1)! makes the series and its tensor manipulations
+absolutely convergent for every finite beta and positive path lengths.
+
+The forbidden triple(1,1,1) exhibits the junction parity cancellation.
+For lengths(2,2,2) the flat activity starts beta^8/4096; for the actual
+lengths(2,2,4) example it starts beta^10/98304. These are exact leading
+coefficients from the permitted triples(2,1,1) and permutations of
+minimal total order, not fitted numerical powers.
+
+8. ANOTHER BRANCHING FAMILY: TWO CYCLES JOINED BY A PATH
+Let A_L(beta)=sum_(l>=1)(l+1)^2 r_l^L, the previous cycle majorant.
+A cycle of length a attached at q gives a diagonal path kernel F(q)
+with |F(q)|<=A_a, by the addition formula and Cauchy--Schwarz. It is
+even under q->-q. For two cycles of lengths a,b joined by a path of
+L>=1 bonds, its activity is an L2 pairing of their diagonal kernels
+through the centered length-L transfer operator.
+
+On even mean-zero functions that operator has norm
+[sup_(l>=2 even) r_l]^L; an orthogonal transport preserves parity.
+For0<=beta<=1 the factorial bound gives sup_(l>=2 even) r_l<=beta^2/24.
+It follows that the barbell activity obeys
+
+ |w_barbell|<=(beta^2/24)^L A_a A_b,   0<=beta<=1.                (14)
+
+Its leading possible order a+b+2L agrees with the T-join rule.
+At identity transport both cycle diagonals are constant, so the
+centered connecting path makes the barbell activity exactly zero.
+No such vanishing is assumed at a general retained exterior.
+
+9. A BOUND FOR EVERY FINITE BRANCHING CORE
+The same idea gives a finite-support bound for arbitrary branching,
+although a useful all-volume sum at order-one beta is not yet proved.
+Integrate degree-two paths exactly. Each resulting core edge e has
+length L_e and orthogonal transport R_e. To avoid self-loops, retain
+one degree-two auxiliary vertex on any path returning to the same
+junction. A pure cycle is handled by its exact trace formula instead.
+The core is a multigraph without self-loops; parallel edges are allowed.
+
+At a vertex incident to labels l_1,...,l_d, put
+
+ M_v=integral product_(j=1)^d U_(l_j)(t) dnu(t),
+ dnu(t)=(2/pi)sqrt(1-t^2)dt.
+
+Repeated use of the Chebyshev-U product rule shows that M_v is a
+nonnegative integer: the coefficient of U_0 in that product. Define
+T_v=integral tensor_(j=1)^d Y_(l_j)(q)dq. The addition formula gives
+
+ ||T_v||_F^2=product_j(l_j+1) M_v.                               (15)
+
+An orthogonal edge action can be absorbed into one endpoint tensor,
+preserving its Frobenius norm. The contraction of a tensor network
+without self-loops has absolute value at most the product of these
+norms. A direct proof repeatedly merges two adjacent tensors,
+contracting ALL their shared indices: after reshaping, this is a
+matrix product A^T B, whose Frobenius norm is at most ||A||_F||B||_F.
+All shared edges are removed at each merge, so no uncontracted
+self-loop is created. Eventually one obtains the scalar contraction.
+
+Consequently the exact polymer activity has the all-coupling bound
+
+ |w_gamma| <= sum_(l_e>=1)
+     product_(core edges e) [(l_e+1) r_(l_e)^(L_e)]
+     *product_(core vertices v) sqrt(M_v).                      (16)
+
+This is uniform in the retained exterior for each support, and it
+retains the length of EVERY integrated degree-two path. A label with
+M_v=0 removes its entire contribution; in particular the parity and
+triangle restrictions at degree-three junctions remain exact.
+
+The sum is absolutely convergent for every finite beta and core:
+M_v<=product_j(l_j+1), since |U_l(t)|<=l+1 on[-1,1]. Its terms are
+therefore dominated by the product of independent convergent edge
+series sum_(l>=1)(l+1)^2[(beta/2)^l/(l+1)!]^(L_e).
+For a theta core, the two identical multiplicity factors combine
+to M=N_(lmn), so(16) recovers(13), without an extra junction loss.
+
+This is an explicit majorant for EVERY finite branching support,
+not a theorem that the majorants sum over all such supports in the
+infinite lattice at arbitrary beta. The square-root multiplicity
+factors and the number of embedded cores still have to be summed.
+
+10. REMAINING OBSTRUCTION TO THIS ROUTE
+Parity and the Euler encoding improve a uniform bound for the whole
+second marginal. Theta and barbell estimates additionally retain
+spherical contraction gains at substantially larger beta, but a
+general dense branching graph is not a collection of independent
+theta or barbell pieces. The core bound(16) now includes those graphs
+individually. A convergent sum retaining its gains over all supports
+and clusters near order-one coupling is still missing.
+The existing auxiliary gap window, the continuum cutoff requirement,
+and the unproved physical heat-decay bound are unchanged.
+
+Diagnostic: scripts/probe_yang_mills_eulerian_branches.py.
+Finite graph enumeration and quadrature test the formulas; they do
+not replace the universal analytical argument or prove the mass gap.

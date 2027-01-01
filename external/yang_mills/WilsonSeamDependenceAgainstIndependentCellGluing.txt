@@ -1,0 +1,193 @@
+Wilson seam dependence against independent-cell gluing
+19 November 2026. No positive physical mass gap is proved.
+
+1. Statement and scope
+
+Let P be the original isotropic SU(2) Wilson law at coupling b on the
+matched rectangular tori of RectangularWilsonCoversAndPerronSources.txt.
+Choose m elementary faces with opposite parallel private links a_i,b_i,
+so that no face contains private links from different selected pairs.
+Let E contain every other link. Partition the private links into the
+a-side and b-side. Suppose a reference Q has conditional law
+
+         Q(da,db|E)=Q_A(da|E) Q_B(db|E).                            (1)
+
+Arbitrary correlations within each side are allowed, as is any marginal
+law of E. There are absolute c>0 and b_0 such that for b>=b_0,
+
+          Affinity(P,Q)<=2 exp(-c m),
+          TV(P,Q)>=1-2 exp(-c m).                                  (2)
+
+The reference may depend on b and on the entire geometry. The assertion
+is about the complete path laws. It applies to independent periodic-cell
+references on the same forward-link variables: choose the pairs across
+seams between two checkerboard classes of cells. Conditioning on E
+preserves independence between the two classes. For spatial cell side L
+dividing an even number of cells per spatial period, a fixed packing
+gives m>=c N^3 T/L using one direction of cell interfaces alone.
+
+Periodic rewiring changes boundary gauge incidence. Consequently (2)
+for such a reference does NOT by itself assert separation after quotient
+by the original gauge group. Section 4 gives a gauge-invariant version
+when Q is invariant under that ORIGINAL group, as happens for ordinary
+face-deletion references with arbitrary gauge-invariant refitting.
+
+2. The exact conditional pair and a healthy exterior
+
+Conditional on E, the original private pairs are independent. The i-th
+pair has probability density on S^3 times S^3 proportional to
+
+              exp[b(h.a+g.b+a.Rb)],                               (3)
+
+where R is orthogonal and h,g are sums of the five other unit staples
+at each link. These are the actual Wilson coefficients; no continuum
+Gaussian law has replaced the measure. See section 4 of
+FullWilsonCycleCostAndTheMatchedCubeSeed.txt for the exact incidence
+and the conditional normalization.
+
+Fix a sufficiently small constant eta>0. Call E healthy at this pair
+if some filling a,b makes all eleven incident original face prices at
+most eta. The definition depends only on E. The existence of this
+filling implies that h,g have lengths within C sqrt(eta) of five and
+their directions, after R transport, differ by at most C sqrt(eta).
+By separate orthogonal changes of a,b variables, (3) has R=I and
+h,g within C sqrt(eta) of 5e_0.
+
+The maximizing pair (a*,b*) is unique in this neighborhood. At any
+maximizer, h+b*=c_a a* and g+a*=c_b b*, with c_a,c_b>3. The exact
+identity
+
+ V*-V=(c_a/2)|a-a*|^2+(c_b/2)|b-b*|^2-(a-a*).(b-b*)
+
+dominates |a-a*|^2+|b-b*|^2. It proves both uniqueness and a uniform
+Gaussian envelope in tangent charts centered at the maximizer.
+Scaling tangent variables by sqrt(b) gives convergence of the normalized
+square-root density in Hilbert--Schmidt norm, uniformly on a sufficiently
+small compact neighborhood of these parameters. The proof is the usual
+finite-dimensional Laplace argument with this explicit domination;
+the chart complement is exponentially small uniformly in the parameters.
+
+At h=g=5e_0 the tangent probability density is proportional to
+
+                    exp[-3(|x|^2+|y|^2)+x.y].                     (4)
+
+The square-root density, regarded as an integral kernel from the b-side
+to the a-side, has HS norm one. Its three one-dimensional Mehler factors
+have singular-value ratio q=6-sqrt(35), so its top singular value is
+
+                       rho=(1-q^2)^(3/2)<1.                        (5)
+
+Indeed the scalar square-root kernel has exponent
+-3(x^2+y^2)/2+xy/2; its ratio is 1/(6+sqrt(35)). HS normalization
+then gives top squared singular value 1-q^2 in each coordinate.
+Continuity of the limiting Gaussian kernel and uniform Laplace convergence
+give a fixed rho_1<1 bounding the actual pair norm on every healthy E,
+for all sufficiently large b. The norm is at most one on every other E.
+
+3. Tensorization keeps the actual exterior marginal
+
+For a normalized joint density p(a,b), its maximum affinity with any
+product law q_A(a)q_B(b) is the operator norm of the kernel sqrt(p).
+The square roots of q_A,q_B are nonnegative unit vectors. Conversely
+the top singular vectors can be chosen nonnegative for this positive
+kernel, although only the upper bound is needed here.
+
+Given E, the true kernel is the tensor product of the m pair kernels.
+Equation (1) therefore bounds its affinity with Q(.|E) by
+rho_1^(number of healthy pairs). This allows arbitrary dependence
+among all a-links under Q_A and among all b-links under Q_B.
+
+If a pair exterior is not healthy, EVERY filling has at least one of
+its eleven prices greater than eta. For any prescribed set J of such
+pairs, the strict-cell exponential moment and bounded multiplicity of
+their stars give
+
+          P(all i in J unhealthy)<=exp[(C-c_0 b)|J|].              (6)
+
+To check the normalization, insert exp(alpha b times the sum of these
+original star prices), distribute the fixed stencils among finitely
+many translated strict-cell tilings, and apply Holder. Equations (1)-(2)
+of RectangularWilsonCoversAndPerronSources.txt bound this moment by
+exp(C|J|); the actual matching schedule bounds its log(b)/T correction.
+Exponential Markov proves (6), without conditioning on or changing the
+law of E. A union bound over subsets shows that fewer than m/2 healthy
+pairs has P-probability at most exp(-c_1 b m), after increasing b_0.
+
+Disintegrate the global affinity over E. On the good exterior set its
+conditional factor is at most rho_1^(m/2). On the complement,
+Cauchy--Schwarz gives
+
+ integral_bad sqrt(dP_E dQ_E)<=sqrt(P_E(bad))<=exp(-c_1 b m/2).
+
+This proves (2). In particular no bound on the reference exterior
+likelihood or the conditional tube normalizers was assumed. Also
+1-TV<=Affinity because min(p,q)<=sqrt(pq).
+
+4. A neutral version when both laws have the original gauge symmetry
+
+Suppose additionally that Q is invariant under the original vertex
+gauge group. Remove the private links and choose a spanning tree in
+the remaining graph; the sparse packing can ensure this graph stays
+connected. Tree gauge fixing uses only E and has the usual unit Haar
+Jacobian. Record the gauge orbit of E. For either invariant law,
+conditioning on that orbit gives the same law of invariant private
+readings as conditioning on any gauge-fixed representative. Thus (1)
+continues to factor the two private sides for these readings.
+
+On a healthy exterior use the unique maximizing links in section 2 to
+define bounded readings
+
+ X=exp[-beta(1-a.a*)],       Y=exp[-beta(1-b.b*)].                   (7)
+
+Here beta denotes the coupling called b elsewhere, while a,b are the
+private unit quaternions. Both readings are gauge
+invariant: the maximizer transforms by the same endpoint actions as
+its corresponding link. Assign arbitrary invariant readings on the
+unhealthy set, whose contribution is already paid by (6).
+
+At the central parameter value, the Gaussian (4) has covariance
+(1/35)[[6,1],[1,6]] tensor I_3. The limiting covariance of (7) is
+
+       d=(35/48)^(3/2)-(35/41)^3>0.                                (8)
+
+The joint expectation follows from the determinant of I+Sigma;
+the two marginal expectations are (35/41)^(3/2). Strict positivity
+also follows from (41/35)^2>(48/35). By taking eta smaller and b_0
+larger, the actual conditional covariance is at least d/2 uniformly
+on healthy E.
+
+Any product law for two [0,1]-valued readings has covariance zero.
+Changing a joint law by TV distance t changes their covariance by at
+most 3t. Consequently its TV distance from the healthy pair law is
+at least d/6, and their affinity is at most sqrt(1-d^2/36)<1.
+Apply the square-root-kernel tensor argument to these pair reading
+laws and repeat section 3. The analogue of (2) therefore already holds
+after recording only the orbit of E and the neutral readings (7).
+This proves separation on an original gauge-invariant observation.
+
+The residual common root conjugation in tree gauge does not create a
+mixture loophole here: the distributions of these radial readings are
+identical at every representative of the same E-orbit, for both invariant
+laws. This argument would be invalid for noninvariant private coordinates.
+
+5. Consequence for the proposed periodic-box gluing
+
+The gap estimate for an autonomous periodic box controls that specified
+box law. A change-of-law step that discards the actual coupling across
+many seams cannot be a uniformly small comparison of complete source
+laws: (2) gives the opposite conclusion, and section 4 is physical for
+original-gauge-invariant face-deletion references.
+
+Keeping a common correlated separator can evade (1), as can averaging
+a periodically rewired reference over the original boundary gauges.
+Neither operation is an independent-cell law, and neither has been
+shown here to inherit the autonomous gap. The unresolved term is the
+source-normalized dynamics of that retained boundary. This obstruction
+does not preclude comparisons of selected observables, cancellations in
+normalized source ratios, or a new boundary interaction estimate.
+
+Independent audit by real_transfer_attack checked the conditional
+square-root-kernel product bound, exterior disintegration, the uniform
+healthy Laplace requirements, and the invariant radial-reading treatment
+of the residual root gauge. Generic periodically rewired references are
+explicitly excluded from the original-gauge-invariant refinement.

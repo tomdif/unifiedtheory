@@ -1,0 +1,319 @@
+FULL-TORON SPECTRAL CERTIFICATE AND REMOVAL OF THE IN-PLANE CUTOFF
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical arguments and exact integer intervals; not Lean formalized.
+
+1. Result and scope
+On the fixed periodic 4^4 SU(2) lattice, let M be the full gauge-saturated
+unit-flux family, with all four neutral link angles allowed to vary over
+their complete circles. The plane operator K01(u0,u1) has, uniformly in
+both in-plane angles, exactly two negative complex eigenvalues. Their
+magnitudes rho satisfy
+                 27/40 < rho < 319/320 < 1.                   (1)
+Every other complex plane eigenvalue is greater than 9/80.
+
+This removes the small in-plane band from SoftHolonomyConfinement.txt.
+For the actual full Wilson law and any exact scalar eigenfunction
+AF=lambda F, 0<lambda<=2, there is a fixed neighborhood O of ALL of M
+such that
+ nu_dF{U in O: dist(U,M)>=r} <= 3 exp(-c beta r^3),             (2)
+and the same holds for sigma_F, beta>=1. Here
+ nu_dF=|dF|^2 mu_beta/||dF||^2, sigma_F=|F|^2 mu_beta/||F||^2.
+All links fluctuate. A separate normal second moment is O(1/beta).
+The gauge- and flow-invariant cutoff used in the paid directional bound
+now needs ONLY a normal cutoff; there is no in-plane parameter cutoff.
+
+There is also an unstable observation region covering both entire
+in-plane circles. Its actual one-form eigenstate weight is at most
+2^(-floor(rho0 sqrt(beta)/(8 sqrt(2)))) for sufficiently large beta;
+rho0>0 is a fixed geometric radius, not an eigenvalue magnitude.
+
+The geometric constants are finite at this fixed volume and have not
+been numerically bounded. No propagation from this observation region,
+global auxiliary gap, volume-uniform estimate, or physical gap follows
+from the results here. The last section identifies the remaining step.
+
+2. Exact magnetic reduction of the plane operator
+Use site indices (x,y) in Z4^2 and unitary operators
+ (Uf)(x,y)=p0(x,y) f(x+1,y),
+ (Vf)(x,y)=r^x f(x,y+1), r=exp(i pi/4),
+where p0=(-1)^y if x=3 and p0=1 otherwise. Direct multiplication gives
+ UV=r VU. Put U_u=exp(2i u0)U, V_u=exp(2i u1)V.
+Below U,V denote these twisted operators when angles are present.
+
+Let theta=pi/8, c=cos(theta), e+=exp(i theta), e-=exp(-i theta).
+Expanding the four charged insertions in each 01 plaquette and adding
+the gauge term D D*, D=(I-U,I-V)^T, gives the exact block formula
+ K00=2(1+c)I-U-U*-e+ V-e- V*,
+ K11=2(1+c)I-e- U-e+ U*-V-V*,
+ K01=(e--1)(U+V*)+(1-e+)(I+UV*), K10=K01*.          (3)
+For example the four mixed plaquette terms are e- U, -e+ I,
+-e- V*U and e- V*. Since V*U=r UV*, their sum with
+(I-U)(I-V*) gives precisely K01 in (3). The diagonal plaquette terms
+are 2c I-e+ V-e- V* and 2c I-e- U-e+ U*, respectively.
+Thus the reduction concerns the original gauge-corrected Wilson
+Hessian, rather than a fitted matrix with the same sampled eigenvalues.
+
+Use the UNTWISTED U in R=diag(i^y)U^2, and let
+ (Jf)(x,y)=f(x,y+2).
+One verifies R*=R, R^2=I, [R,U]=[R,V]=0, [J,U]=[J,V]=0,
+and RJ=-JR. For example U^2 V=r^2 VU^2=i VU^2; multiplication
+by i^y compensates exactly for V's shift of y. R has zero trace,
+so its two eigenspaces both have dimension 8. J exchanges them and
+commutes with (3). Therefore the 32 by 32 plane matrix is the direct
+sum of two unitarily equivalent 16 by 16 matrices.
+
+On R=+1 an orthonormal embedding P has columns
+ [e_(x,y)+(-i)^y e_(x+2,y)]/sqrt(2), x=0,1; y=0,1,2,3.
+The reduced operators, with row indices (x,y), are monomial matrices:
+ U_(0,y),(1,y)=exp(2i u0),
+ U_(1,y),(0,y)=exp(2i u0)(-i)^y,
+ V_(x,y),(x,y+1)=exp(2i u1) r^x.                    (4)
+Substitution in (3) is the 16 by 16 matrix used by the certificate.
+The eigenvalues of the original matrix are precisely those of this
+reduced matrix, each repeated twice. This degeneracy is exact.
+
+Conjugation by V sends U to r^-1 U, and conjugation by U sends V to r V.
+Consequently the spectrum of (3) has period pi/8 in each toron angle.
+This is spectral unitary equivalence. It does not assert that the
+underlying SU(2) configurations have this gauge-equivalence period.
+
+3. Exact finite grid and the continuous covering bound
+For either parameter the diagonal-block derivatives in (3) have norm
+at most 4. The off-diagonal derivative has norm at most
+ 4|e--1|=8 sin(pi/16).
+Writing the Hermitian block derivative as a block diagonal plus a
+block off-diagonal matrix proves
+       ||partial_(u_j) K|| <= 4+8 sin(pi/16) < 28/5.            (5)
+The last strict inequality uses sin(t)<t and pi<22/7.
+
+On a fundamental square of side pi/8, take the 16 by 16 periodic grid
+ u0=i pi/128, u1=j pi/128, 0<=i,j<16.
+At every grid point, outward integer-interval Hermitian elimination
+certifies the following inertias of the REDUCED matrix:
+  K+55/64 I: 0 negative, 16 positive;
+  K+13/16 I: 1 negative, 15 positive;
+  K-1/4 I:   1 negative, 15 positive.                         (6)
+All 12,288 pivot intervals avoid zero. There are 768 factorizations.
+The interval scale is 10^40. cos(pi/64) and sin(pi/64) are enclosed
+using four exact interval half-angle square roots from cos(pi/4),
+and powers enclose all required phases exp(i j pi/64). Arithmetic
+uses integer floor/ceiling bounds. Signed division handles negative
+pivots. Symmetric row/column pivoting is a congruence and preserves
+inertia. Exact Hermitian diagonals are real; discarding their interval
+imaginary width uses this identity, not a numerical approximation.
+
+Every angle pair lies within periodic coordinate distance pi/256 of
+a grid point in each direction. Periodicity and (5) therefore give
+ ||K(u)-K(grid)|| < (28/5)(2pi/256) < 11/80.                  (7)
+The variational characterization of ordered Hermitian eigenvalues
+then turns (6) into the continuous bounds
+ negative magnitude >13/16-11/80=27/40,
+ negative magnitude <55/64+11/80=319/320,
+ positive eigenvalue >1/4-11/80=9/80.
+Duplicating the reduced spectrum proves (1). The finite grid alone
+would not establish a statement between grid points; (7) is essential.
+
+Reproduction:
+ python3 scripts/probe_yang_mills_full_toron_spectrum.py
+The complete pivot intervals and permutations are saved in
+ tmp/ym-full-toron-spectrum-diagnostic.json.
+The run passed with minimum pivot separation >0.07724475 and maximum
+pivot interval width <2.136e-34. These printed decimal summaries are
+diagnostics; the integer interval signs are the certificates.
+Twelve independent floating-point structural cases also checked the
+projection of the original 32 by 32 matrix, duplicated spectra, and
+periodicity, with maximum error <9.77e-15. They are not used to infer
+the exact continuous spectral inequalities.
+
+4. Common unfolding on every soft kernel, now for all in-plane angles
+The exact full charged spectrum has the transverse shifts
+ delta_k(alpha)=2-2cos(2alpha+pi k/2), k=0,1,2,3.
+The other charged blocks are L01+delta_2+delta_3, L01=D01*D01>0.
+Strict positivity follows because a covariantly constant charged site
+field would be fixed by the noncentral 01 plaquette. The neutral normal
+curl block is positive; neutral gauge and four toron directions are
+tangent to M. Thus any additional normal kernel satisfies
+             delta_k2(alpha2)+delta_k3(alpha3)=rho,
+with rho in (1).
+
+For each angle the two relevant branches obey
+ 0<=m<=d*=2-sqrt(2), n>=d*, m+n>=4-2sqrt(2)>1;
+the other branches are >=2. A zero cannot use (n,n), because 2d*>1.
+Simultaneous zero blocks of both types (n,m) and (m,n) are impossible:
+adding their equalities would give a left side >2 and a right side <2.
+Therefore either a single Fourier index pair occurs or one axis has
+the same nearest branch for every vector in the full soft kernel.
+In the first case choose an axis with delta>=rho_min/2. In the second
+case its common delta is at least rho_min-d*. Both choices satisfy
+ delta >27/40-(2-sqrt(2))>3/40, and delta<1.
+One sign of the common spectator rotation consequently has, on the
+ENTIRE extra kernel,
+ partial_t delta=4sqrt(delta-delta^2/4)>sqrt(471)/20>1.         (8)
+Here t is the signed spectator LINK angle. The gain need not be 3/2,
+as in the old narrower band; the lower bound 1 suffices for the proof.
+
+At a zero eigenvalue the vector is horizontal. Contracting derivatives
+of D D* with such a vector gives zero. Hence (8) is also the derivative
+of the true Wilson Hessian on the extra kernel. No differentiation of
+a mechanical horizontal projection is required.
+
+5. Consequence for the actual eigenstate normal weight
+Repeat the ascent-field construction of SoftHolonomyConfinement.txt,
+now on the compact family M with all four torons unrestricted. At a
+soft point let Z be the signed plaquette-axis spectator rotation in (8),
+H the normal Hessian, and B=Hess(ZS). On E=ker H, B|E>=I.
+In E plus its hard complement, write B/2=[A,C;C*,D], A>=I/2.
+For sufficiently large finite L,
+                    B/2+L H^2 >=(1/4)I.                    (9)
+For example if mu is the smallest hard absolute eigenvalue, choose
+L mu^2>=||D||+4||C||^2+1. Cauchy--Schwarz proves (9), including
+negative hard modes. At nondegenerate normal points use grad S alone.
+
+The field Z+L grad S has action derivative ZS+L|grad S|^2. Its normal
+quadratic term is (9). Continuity, Taylor expansion in a normal tube,
+and a finite smooth partition produce a global smooth field W with
+WS>=0 everywhere and WS>=c0 dist(U,M)^2 near all of M. Gauge averaging
+preserves the bound. M has the same constant orbit rank 767 and four
+independent torons as before; noncentral plaquettes and winding loops
+give its local embedded charts. The torons' discrete identifications
+do not introduce parameter boundaries. This argument is on M and
+does not assume that orbit rank stays constant off M.
+
+Let Q=eta^2 dist(U,M)^2, with a fixed smooth cutoff eta equal to one
+near M and supported where the positive lower bound holds. Then
+ WS>=c0 Q, |dQ|<=L_Q sqrt(Q).
+The exact augmented stress identity from the preceding note yields
+ E_nu exp[beta Q^(3/2)/(2K)]<=3,
+ E_sigma exp[beta Q^(3/2)/(2K)]<=3,
+ E_nu Q, E_sigma Q <=2C0/(c0 beta),                          (10)
+where C0,K are the finite norms of W and its derivatives defined there.
+All fixed chart and cutoff costs are included. This proves (2).
+There are no other stationary fields sufficiently close to M outside
+M itself, because WS>0 there. This does not classify other families.
+
+The Haar-preserving spectator flow Y in HolonomyTransportIdentity.txt
+is periodic near M and leaves M invariant. Its invariant normal cutoff
+chi_beta can now be used with psi01=1: no in-plane window is needed.
+The identical estimates, with r_beta=(64K L_*^3 log(beta)/beta)^(1/3),
+give
+ integral chi_beta^2 |d(YF)|^2 dmu_beta/||dF||^2
+                  <=C beta^(1/3)(log(beta))^(2/3).           (11)
+The boundary lies in a genuine normal annulus whose weight is paid
+by (10). This is a bound on directional energy, not observability.
+
+6. A uniformly unstable observation region over the full in-plane torus
+At each C(u0,u1) with trivial spectator holonomies, (1) supplies four
+real orthonormal negative directions E_1,...,E_4, with
+ Hess S(E_i,E_i)<-27/40, while the full Hessian is >=-I.
+Lift the negative plane vectors constantly in the spectator coordinates
+and normalize. Extend them with constant coefficients in a product
+left-invariant link frame. They remain orthonormal, divergence free,
+and satisfy nabla_(E_i) E_i=0. A global eigenbasis over the torus is
+unnecessary: the local argument uses a basis at each center, and the
+partition below pays localization costs.
+
+Permit independent spectator angles |alpha2|,|alpha3|<=epsilon=1/1024.
+The four chosen curvatures increase by exactly
+ Delta=4-2cos(2alpha2)-2cos(2alpha3)<=8 epsilon^2.
+All transverse shifts remain nonnegative, so the full Hessian remains
+>=-I at these centers. Moving an arbitrary full field a product-geodesic
+distance d from a center changes its Hessian by at most 96d in operator
+norm in the fixed link trivialization. This is the quaternion product
+telescoping bound already established in FluxGradientWeightBridge.txt.
+
+Reverse four kinetic factors in the weighted one-form quadratic form,
+using these four constant directions. Ricci=2 for the unit-S3 product
+metric. On a center ball of radius d the lower bound is
+ Q1(omega) >= [2+beta(17/10-32 epsilon^2-480d)]||omega||^2.
+For d<=1/1024, the coefficient is at least
+                       201723/163840 > 1.                   (12)
+This statement holds for arbitrary supported one-forms, not just dF.
+
+Let M_exit consist of all gauge copies, all in-plane torons, and the
+inner spectator box |alpha2|,|alpha3|<=epsilon/2. Choose rho0<=1/1024
+small enough for the finite cap estimates, and average center balls
+over the full in-plane torus and a larger spectator box. The normalized
+scalar partition in FluxGradientWeightBridge.txt has a finite,
+beta-independent derivative cost D0. On
+Omega={dist(U,M_exit)<rho0/4}, scalar IMS and (12) imply
+ Q1(omega)>=(2+beta-D0)||omega||^2
+           >=(2+beta/2)||omega||^2, beta>=max(1,2D0).         (13)
+No gauge kinetic energy has been subtracted. The constants rho0 and
+D0 are not numerically bounded.
+
+For an exact H1 omega=lambda omega, lambda<=2, scalar cutoff IMS gives
+ (beta/2) M(r)<=ell^-2[M(r+ell)-M(r)],
+ M(r)=nu_omega{dist(U,M_exit)<=r}, r+ell<=rho0/4.
+Choose ell=sqrt(2/beta) and iterate from rho0/8 to rho0/4:
+ M(rho0/8)<=2^(-floor(rho0 sqrt(beta)/(8 sqrt(2)))).           (14)
+All in-plane angles and all gauge copies are covered. Both spectator
+angles in the stable source pi/8 remain outside this small exit box.
+
+6a. Extension to every compact unstable region
+In fact the observation estimate need not be restricted to the small
+spectator box. Define the largest negative curvature on M by
+ D(u,alpha)=max(0,rho(u)-min_k delta_k(alpha2)-min_k delta_k(alpha3)).
+For any fixed kappa>0 with a nonempty set, let K_kappa be all points
+of M with D>=kappa, including all gauge copies. This is compact.
+At each of its points the full Hessian is >=-D I and has at least four
+orthonormal real eigenvectors of eigenvalue -D. Reversing these four
+directions gives 2+3 beta D at the center. On a center ball of radius r
+the exact Hessian perturbation bound gives
+               Q1 >=2+beta(3kappa-480r).
+Choose 0<r_kappa<=kappa/480, so the local coefficient is >=2kappa.
+
+A finite r_kappa/4 net of K_kappa suffices for localization. Take scalar
+cutoffs equal to one on each center's r_kappa/2 ball and supported on
+its r_kappa ball, and normalize their sum of squares. On the r_kappa/4
+neighborhood of K_kappa the denominator is bounded below by one.
+If there are N0 centers, the partition derivative cost is at most
+4N0/r_kappa^2. This finite-cover argument requires no smooth boundary
+of the set D>=kappa and no smoothly selected eigenframe across ties.
+For sufficiently large beta, IMS therefore gives
+              Q1 >=2+beta kappa
+on that neighborhood. The same eigenstate cutoff recurrence now yields
+ nu_omega{dist(U,K_kappa)<=r_kappa/8}
+       <=2^(-floor(r_kappa sqrt(beta kappa)/8)).               (15)
+The covering number and beta threshold have not been computed.
+This controls every fixed region with a negative normal eigenvalue
+bounded away from zero. It still does not cover the soft locus D=0
+or the stable region; kappa cannot be sent to zero uniformly here.
+
+7. What is still required
+Equations (2), (11), and (14) do not show that gradient weight elsewhere
+along M is small. A function can have a finite directional derivative
+budget and vanish on a prescribed interval while being nonzero away
+from it. The eigenform equation, with its normal-mode coupling, must
+be used to rule out this behavior for the Wilson eigenstate.
+
+One possible next estimate is a relative coercivity/observability
+inequality on the full tube using the unstable region as observation.
+The present result removes artificial in-plane boundaries from that
+problem. It does not bound the normal operator, justify projecting onto
+a normal ground state, or estimate the resulting projection residual.
+The normal operator is unbounded. An abstract bounded-potential ODE
+cannot be inserted in its place merely from (11).
+
+Other critical families and global control remain unresolved. Even
+an auxiliary fixed-lattice gap would still require the physical bridge
+and control of growing volume and vanishing lattice spacing. Neither
+the established small-beta window nor a physical mass bound is changed
+by this note. This is progress on a local finite-volume obstruction,
+not a proof of exponential imaginary-time decay or the mass gap.
+
+FOLLOW-UP 2026-11-15: SHARPER BAND AND SHRINKING UNSTABLE STRIPS
+ToronVirialSign.txt adds1,024 exact inertias and interpolation bounds,
+proving rho>21/25 and |grad_u rho|<3/4 uniformly. It proves restricted
+normal and spectator dilation signs but retains an unresolved mixed
+four-toron block. SoftNegativeCurvatureMoment.txt proves the actual
+weighted estimate E[chi^2 D]<=C beta^-1/2 for exact scalar gradients;
+it controls shrinking unstable strips without asserting a mass gap.
+
+FOLLOW-UP2026-11-15: ACTUAL FULL-FAMILY GRADIENT EXCLUSION
+ToronMixedSignCertificate.txt closes the mixed tensor sign exactly.
+FluxFamilyLowStateExclusion.txt combines that tensor with the present
+normal moments,negative-curvature control,scalar escape and uncertainty.
+For gauge-invariant exact scalar states with lambda<=exp(-sqrt(beta)),
+the actual gradient weight in a fixed neighborhood of all M tends to
+zero as O(beta^-1/12(log beta)^1/3), at this fixed volume. Other critical
+families and the physical mass gap remain unresolved.

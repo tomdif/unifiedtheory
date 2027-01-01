@@ -1,0 +1,270 @@
+GLOBAL NONLINEAR WILSON BLOCK COERCIVITY BY AN EXACT COLLECTIVE PROPOSAL
+2026-11-16. Thirteenth swarm round. Physical continuum gap UNPROVED.
+
+1. The positive result and its operator
+Use the ORIGINAL product-kinetic Wilson patch of
+SwarmWilsonPatchLowModes.txt: three spatial link orientations at the
+bases of a side-L four-dimensional cube, all exterior spatial links
+and both temporal end walls fixed. There are m=3L^4 free SU2 links and
+D=3m real coordinates. All spatial plaquettes and temporal bilinear
+bonds touching these links are retained. Write pi_b(dU)=Z_b^-1
+exp(-beta S_b(U)) dHaar(U) for its exact conditional law.
+
+This note proves a lower bound for an EXPLICIT COLLECTIVE Metropolis
+update M_b of this entire patch. At the identity collar, a simple
+product proposal gives, for every beta>=0,
+
+ gap(I-M_b)>=(lambda/20)^(3m/2),
+ lambda=4sin^2(pi/[2(L+1)]).                                (1)
+
+A Gaussian-plus-broad-proposal repair gives a much stronger result.
+For every fixed M0<infinity, for collars whose every fixed link is
+within chord distance eta<=M0/sqrt(beta) of I, uniformly over
+2<=L<=beta^(1/50) as beta->infinity, it constructs M_b with
+
+ ||M_b-E_b||_(L2(pi_b)->L2(pi_b)) <=1-c_b ->0.               (2)
+
+Here E_b is exact conditional averaging over the WHOLE patch. The
+explicit c_b in(12) below approaches1. This is a GLOBAL operator-norm
+bound: arbitrary functions concentrated in exponentially rare regions
+are included. It does not infer coercivity from a small Gibbs tail.
+Every coefficient and acceptance ratio uses the original action and
+its finite derivatives; no unknown physical vacuum h occurs.
+
+The original single-link heatbath gap is NOT lower-bounded by(1) or(2).
+Exact full-block refresh already has conditional gap1; the result here
+is an implementable approximation with a proved all-state error. A gap
+of a SUM of overlapping collective updates remains a separate task.
+The growing patch support and its physical-time comparison must be
+retained. No continuum mass gap is established.
+
+2. Exact global action comparisons, including generic nonflat collars
+Put A(U)=sum_e(1-Re U_e), and assume every collar link has chord
+distance at most eta from I. No commuting-color assumption is made.
+Then
+
+ S_b(U)<=20 A(U)+54L^3 eta^2,
+ S_b(U)>=(lambda/2) A(U)-(lambda/2)m eta^2.                 (3)
+
+At eta=0 the stronger lower bound S_I>=lambda A holds.
+To see the lower bound, write each temporal chain as quaternion vectors
+q_t in R4. Its exact action is (1/2)sum|q_t-q_(t-1)|^2. At a flat
+wall q_0=q_(L+1)=I, the vector Dirichlet inequality immediately gives
+lambda sum(1-Re q_t). For perturbed endpoints let h_t be their affine
+interpolation after subtracting I. Discrete integration by parts gives
+E(q)=E(q-I-h)+E(h). Since |h_t|<=eta,
+ E(q)>=(lambda/2)sum|q_t-I-h_t|^2
+      >=(lambda/4)sum|q_t-I|^2-(lambda/2)L eta^2.
+Sum all3L^3 chains. Spatial action terms are nonnegative.
+
+For the upper bound telescope each quaternion word and apply
+|sum_{i=1}^k v_i|^2<=k sum|v_i|^2. A spatial face costs at most
+4 sum_free(1-Re U_e)+2 sum_fixed|b_e-I|^2. Every free link belongs
+to four such faces. Temporal bonds cost at most2 sum_free(1-Re U_e)
+plus sum_fixed|b_e-I|^2; there are two per free link. The exact exterior
+occurrence counts are24L^3 spatial and6L^3 temporal. Thus the coefficients
+are16+4=20 and2*24+6=54. These are global group inequalities, including
+principal-log cut loci and all large fields.
+
+Let
+ Z1(k)=integral_SU2 exp[-k(1-Re q)] dq=e^-k 2I1(k)/k,
+ Z1(0)=1.
+For0<a<=d and beta>=0,
+
+             Z1(d beta)/Z1(a beta)>=(a/d)^(3/2).            (4)
+
+There is an elementary proof not requiring a Bessel asymptotic. The
+Haar variable s=1-Re q has density(2/pi)sqrt[s(2-s)] on[0,2]. Therefore
+k^(3/2)Z1(k)=(2/pi) integral_0^(2k) e^-u sqrt(u)sqrt(2-u/k) du
+is nondecreasing in k. The beta0 statement follows by continuity.
+
+At a flat collar choose the normalized independent product proposal
+nu_lambda(dU)=Z1(beta lambda)^(-m)exp[-beta lambda A(U)]dHaar(U).
+Equation(3) gives
+ pi_I/nu_lambda <=Z1(beta lambda)^m/Z1(20beta)^m
+                 <=(20/lambda)^(3m/2).
+The independence-Metropolis lemma in section5 proves(1). This bound
+is independent of beta but extremely costly in L; it is not an
+inverse-square lower bound for the original heatbath operator.
+
+3. A pointwise broad tail cover
+For the sharper proposal fix beta>=2, p=50, delta=beta^(-p), and put
+ a=lambda/4,
+ B=(3m/2)log(20/a)+beta[54L^3+(lambda/2)m]eta^2.
+The normalized broad product law nu_a has the exact pointwise bound
+
+ pi_b(U)/nu_a(U) <=exp[B-beta a A(U)].                      (5)
+
+Indeed Z_b>=exp(-54beta L^3 eta^2) Z1(20beta)^m, and the lower bound
+in(3) leaves beta a A in the exponent after division by nu_a. No
+normalizing factor is omitted. With principal logarithms
+xi_e=sqrt(beta)log U_e, and 1-cos(theta)>=2theta^2/pi^2,
+
+ ||xi||>r and r^2>=pi^2[B+p log beta]/(2a)
+                 imply pi_b(U)<=delta nu_a(U).             (6)
+
+This is density domination at EVERY point outside the chart, not just
+a probability estimate. It is the step that controls rare-state traps.
+The log cut locus has Haar measure zero; the inequalities themselves
+are valid there by the group formula(5).
+
+4. The exact collar Hessian and local proposal
+Let b0=grad_A S_b(exp A)|_0, and H_b=Hess_A S_b(exp A)|_0 on all D
+real coordinates. At a flat collar H_I=H_sp tensor I+I tensor L_t,
+including all colors, H_I>=lambda I and H_I<=20I. Finite word
+estimates, without a gauge quotient, give
+
+ ||H_b-H_I||<=18eta,
+ ||b0||^2<=612L^3 eta^2.                                  (7)
+
+For the first bound a face with k free and j fixed positions has its
+second directional derivative changed by at most
+j eta (sum_free|v_e|)^2<=jk eta sum_free|v_e|^2. Here jk<=4.
+Four faces per variable contribute16eta and the two temporal bonds
+contribute2eta. For the gradient, a face force is at most j eta at
+each free position. Cauchy--Schwarz across six incident interactions
+bounds the squared total by6 sum_faces k j^2 eta^2. Spatially
+k j^2<=4j, so this is6(4*24+6)L^3 eta^2=612L^3 eta^2.
+
+Assume18eta<=lambda/2. Then H_b>=lambda I/2 and the completely
+specified Gaussian gamma_b=N(mu,H_b^-1) has
+
+ mu=-sqrt(beta) H_b^-1 b0,
+ ||mu||<=(2sqrt(612)/lambda)L^(3/2)sqrt(beta)eta.
+
+Choose
+ r=max{sqrt(pi^2[B+p log beta]/(2a)),
+        ||mu||+sqrt[(2/lambda)(2D+4p log beta)]}.            (8)
+Let G={xi:||xi||<=r}, and require r<=sqrt(beta). Its exponential map
+is one-to-one except irrelevant boundary choices, since every link
+angle is at most1<pi. Gaussian covariance domination and
+E exp(|Z|^2/4)=2^(D/2) for standard Z show
+ gamma_b(G^c)<=delta: Markov's inequality at
+|Z|^2>=2D+4p log beta gives at most
+exp[D(log2-1)/2]beta^-p<=delta.
+
+The COMPLETE original Taylor remainder obeys, for any A,
+ |S_b(exp A)-S_b(I)-b0.A-(1/2)A^T H_b A|
+                  <=12||A||^3.
+To verify the constant, a k-position word has third directional
+absolute derivative at most(sum_free|A_e|)^3
+<=k^2 sum_free|A_e|^3. Its four spatial and two temporal incidences
+contribute4*16+2*4=72 per variable; divide by3!=6. Fixed collar
+quaternions have norm1 and do not change this estimate.
+For |A_e|<=1, the log Haar Jacobian satisfies
+ |sum_e 2log(sin|A_e|/|A_e|)|<=sum_e|A_e|^2.
+Consequently on G, with
+
+                 epsilon=12r^3/sqrt(beta)+r^2/beta,        (9)
+
+the unnormalized xi density differs from its full quadratic Taylor
+expression by a logarithm of absolute value at most epsilon. The
+constant term and completion-of-square scalar may be large, but cancel
+in the NORMALIZED conditional density on G. Thus, if k_b denotes the
+normalized Gaussian restricted to G and pushed to group coordinates,
+
+                pi_b(U)<=exp(2epsilon) k_b(U), U in G.    (10)
+
+This retains the actual target normalization: pi_b restricted to G
+has mass at most1, while its normalized restriction has density ratio
+at most exp(2epsilon) to k_b. No claim is made that its unnormalized
+Gaussian expression alone is the physical vacuum.
+
+5. Exact normalized proposal and full operator lower bound
+An implementation need not compute the truncated Gaussian probability.
+Let g_b be the pushforward of the FULL Gaussian density, restricted to
+G WITHOUT renormalizing. Its total mass is gamma_b(G)>=1-delta and
+its formula uses the Gaussian determinant and the exact exponential
+Haar Jacobian. Set
+
+ C0=exp(2epsilon)/(1-delta),  C=C0+delta,
+ t_b(U)=[C0 g_b(U)1_G+delta nu_a(U)]/C.                    (11)
+
+Then integral t_b<=1 and (6),(10) imply pi_b(U)<=C t_b(U) globally.
+To propose, with probability C0/C draw xi from the full known Gaussian.
+If xi is outside G, hold the current state. Otherwise propose exp(xi/
+sqrt(beta)). With probability delta/C draw independently from nu_a.
+The off-diagonal proposal density is t_b; its missing mass is a
+state-independent hold. This avoids an unknown truncation denominator.
+
+Use the EXACT acceptance probability
+ min{1,exp[-beta(S_b(V)-S_b(U))] t_b(U)/t_b(V)}.
+The target partition function Z_b cancels; no h, row ansatz or approximate
+Wilson action is used. The broad component is strictly positive on the
+whole group product. Thus the reversible off-diagonal transition
+ density is min{t_b(V),pi_b(V)t_b(U)/pi_b(U)}>=pi_b(V)/C.
+It follows that
+
+ M_b>=c_b E_b as Markov kernels,  c_b=1/C,
+ M_b=c_b E_b+(1-c_b)R_b,
+ ||M_b-E_b||<=1-c_b,
+ c_b(I-E_b)<=I-M_b<=(2-c_b)(I-E_b).                         (12)
+
+Here R_b is a reversible Markov contraction. The norm is on the full
+L2(pi_b), and constants are fixed exactly. If a nonnegative-spectrum
+update is desired, use (I+M_b)/2 and retain the factor2 in the gap.
+The same minorization proof gives(1). Every conditional denominator
+is either an explicit one-link Z1, the full Gaussian normalization,
+or canceled exactly in the Metropolis ratio.
+
+6. Controlled weak-coupling and near-flat window
+For fixed M0 and eta<=M0/sqrt(beta), equation(7) gives
+18eta<=lambda/2 eventually uniformly on2<=L<=beta^(1/50), because
+lambda>=1/L^2. Equations(7),(8), with D=9L^4, give
+
+ r<=C_(M0) L^(7/2)sqrt(log beta),
+ epsilon<=C_(M0)[L^(21/2)(log beta)^(3/2)/sqrt(beta)
+                         +L^7 log beta/beta]
+         <=C_(M0)[beta^(-29/100)(log beta)^(3/2)
+                         +beta^(-43/50)log beta] ->0.      (13)
+
+Also r/sqrt(beta)->0 uniformly, so all chart conditions are met.
+The constants are finite and the conditions(7)--(9) are directly
+checkable at finite parameters; no useful numerical beta threshold
+is asserted. Equation(12) now proves(2), including generic
+noncommuting near-flat collars at their beta^-1/2 fluctuation scale.
+The choice p50 is arbitrary; it is retained in all formulas.
+
+7. What remains before a mass-gap argument
+At a prescribed near-flat collar, the collective sampler globally
+escapes rare traps and approximates the exact block projection in
+operator norm. This closes the outside-chart defect for THIS operator.
+It does not prove that the actual conditional single-link heatbath
+form dominates its collective form. There is no omission of large
+fields from that distinction.
+
+Likewise, small errors ||M_B-E_B|| on individual fibers do not prove a
+volume-independent gap of sum_B(I-E_B). Overlap angles and collective
+vacuum modes remain. If a collective projection-sum bound is proved
+and the same c holds on every relevant collar, (12) transfers it to
+the implemented samplers. An averaged good-collar statement requires
+its own all-state weighted estimate; a small unweighted collar
+probability cannot replace that step. Generic actual collars have not
+been placed in the near-flat family proved here.
+
+The construction uses a chosen flat reference gauge. Simultaneously
+transforming that reference, collar and free links by a static spatial
+gauge transformation conjugates the entire theorem by a Haar isometry.
+No global gauge-fixing chart or derivative through its flags is assumed.
+The proposal has full-patch support; it is not a fixed-range update as
+L grows. Neither its iteration count nor its conditional gap is
+identified with physical imaginary time.
+
+8. Reproduction and independent review
+Run python3 scripts/probe_yang_mills_nonlinear_patch_coercivity.py.
+The saved tmp/ym-nonlinear-patch-coercivity-diagnostic.json records17
+passing cases: three original-action/global-field checks, two original
+noncommuting-collar Hessian/gradient/Taylor checks, four exactly
+normalized original one-link proposal cases, three finite-quadrature
+Metropolis operator checks, and five scaling checks. The quadrature
+cases verify the operator algebra; they are not numerical certificates
+for a full compact-group patch spectrum. The full theorem is the
+analytical density domination and exact kernel argument above.
+
+The parent reviewed all analytical steps, and interacting_transfer
+independently reviewed sections2--6; both PASS. The script also passes
+Python compile. The companion verification JSON records the final
+source/script/diagnostic SHA256 hashes and scope. No Lean formalization,
+practical weak-coupling implementation, actual collar-cover probability,
+single-link patch lower bound, collective-sum gap, or continuum mass
+gap is claimed.

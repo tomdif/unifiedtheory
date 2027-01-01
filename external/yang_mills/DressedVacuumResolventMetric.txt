@@ -1,0 +1,230 @@
+DRESSED GAUSSIAN VACUUM: LOGARITHMIC RESOLVENT COST AND EXACT PROJECTION BOUND
+2026-11-16. Analytical derivation with finite checks; not Lean formalized.
+Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Results and scope
+For the canonical transverse Gaussian family over commuting flat
+backgrounds B_mu=exp(alpha_mu e3/n), n>=2, |alpha_mu|<=pi/2, the
+vacuum-derivative excitation resolvent satisfies
+ R_n(alpha)<=26n H_floor(n/2) I_3.                    (1)
+Here H_m=sum_(j=1)^m 1/j is the harmonic sum.
+An exact square completion therefore retains a fraction
+ kappa_n(beta)=1/[1+26H_floor(n/2)/beta]               (2)
+of the slow kinetic coefficient in the projection bound below.
+The fraction is a positive denominator, not a truncated1-correction.
+At the central background the logarithm is genuine:
+ R_n(0)=[n log(n)/(6pi^2)+O(n)]I_3.                   (3)
+The ordinary derivative metric also obeys
+ ||g_n(alpha)-g_n(0)||<=3000|alpha|^2                 (4)
+uniformly in n. Its large background-independent part can thus be
+removed before assessing the diagonal scalar energy CHANGE.
+
+These statements concern a specified Gaussian transverse bundle and
+slow kinetic form. Their identification with the actual Wilson
+quotient metric, kinetic connection and interacting hard vacuum is
+unproved. The full noncommuting constant-mode dynamics, physical
+vacuum subtraction and RG margin are not solved here.
+
+2. A defined transport of the transverse modes
+At charge s=0,+1,-1 and k!=0, define
+ d_(s,mu)=exp(-2is alpha_mu/n)-exp(2pi i k_mu/n),
+ lambda_s=|d_s|^2, Pi_s=I_3-d_s d_s^*/lambda_s.
+The transverse hard field bundle has real dimension6(n^3-1).
+Every zero-momentum FIELD coordinate remains outside it. The bound
+lambda_s>=lambda_0/4 ensures constant rank, even at enhanced gauge
+stabilizers. It does not delete a small positive eigenvalue.
+
+For a path of projectors define A=[dot(Pi),Pi] and dot(U)=A U.
+A is skew-adjoint and [A,Pi]=dot(Pi); hence U is unitary and
+Pi(t)=U(t)Pi(0)U(t)^*. Realifying charge-conjugate blocks gives
+orthogonal transport. The connection is Pi d and acts separately
+on each momentum/charge block. It is a canonical REFERENCE connection,
+not an assumed identity for the nonlinear physical gauge reduction.
+
+The block covariance is Gamma=sigma Pi, where
+ sigma=1/(2omega), omega=sqrt(lambda+lambda^2/4).
+Its covariant derivative is exactly
+ dot(Gamma)-[A,Gamma]=dot(sigma)Pi.                   (5)
+Thus transport of the polarization plane adds no width change.
+The induced fiber L2 transport preserves volume. The normalized
+positive isotropic Gaussian vacuum h_alpha has zero Berry connection;
+its covariant derivative is given by the oscillator widths.
+
+3. The exact excitation denominator
+For charged modes put
+ lambda_alpha(k)=4 sum_mu sin^2((2pi k_mu+2alpha_mu)/(2n)),
+ omega_k=sqrt(lambda_alpha+lambda_alpha^2/4),
+ f_k=2asinh(sqrt(lambda_alpha)/2), u_k=grad_alpha log omega_k.
+The centered Mehler hard operator K_alpha has energies f_k N_k.
+The Gaussian width omega_k is NOT the excitation energy f_k.
+Neutral modes have alpha-independent widths and no vacuum derivative.
+There are four real charged oscillator coordinates per retained k,
+including both charged colors and both transverse polarizations.
+
+For one oscillator phi_omega=(omega/pi)^(1/4)exp(-omega x^2/2),
+ partial_mu phi_omega=-(u_mu/(2sqrt(2)))|2>_omega.      (6)
+This follows by expanding (u_mu/4)(1-2omega x^2)phi in Hermite states.
+The source has two quanta and excitation energy2f_k. Therefore,
+with Q=I-|h><h|,
+ g_(mu,nu)=<nabla_mu h,nabla_nu h>
+                  =(1/2)sum_(k!=0)u_(k,mu)u_(k,nu),
+ R_(mu,nu)=<nabla_mu h,(K_alpha|Q)^(-1)nabla_nu h>
+                  =(1/4)sum_(k!=0)u_(k,mu)u_(k,nu)/f_k. (7)
+This keeps each excitation energy instead of replacing all inverses
+by the inverse of the smallest gap. Equation (7) is an exact Gaussian
+resolvent, not an assumed adiabatic error formula.
+
+4. Uniform logarithmic bound and its asymptotic size
+Write rho(lambda)=(lambda+2)/[lambda(lambda+4)]. Then
+ u=rho(lambda)grad_alpha lambda,
+ rho<=1/lambda, |grad_alpha lambda|^2<=16lambda/n^2.
+For0<lambda<=12,
+ f(lambda)>=sqrt(lambda)/sqrt(1+lambda/4)>=sqrt(lambda)/2.
+It follows that
+ ||R_n||<=(8/n^2)sum_(k!=0)lambda_alpha(k)^(-3/2)
+         <=(64/n^2)sum_(k!=0)lambda_0(k)^(-3/2).       (8)
+For centered integer momenta j, lambda_0>=16|j|^2/n^2. The shell
+max|j_mu|=r contains at most26r^2 points. Hence
+ n^(-3)sum_(k!=0)lambda_0(k)^(-3/2)<=(13/32)H_floor(n/2),
+which proves (1) throughout the residual holonomy cell.
+
+At alpha=0 reflection and permutation symmetry make R_n scalar.
+Near p=0, p=2pi j/n, its summand is
+ (1/4)u_mu u_nu/f
+ =p_mu p_nu/(n^2|p|^5)+O(1/(n^2|p|)).                (9)
+The error summed over momenta, and the region away from p=0, cost O(n).
+The leading diagonal sum is
+ n/(8pi^3)sum_(0<|j|<=c n)j_mu^2/|j|^5
+                        =n log(n)/(6pi^2)+O(n).      (10)
+Compare unit cubes with the radial integral: the gradient decays as
+|j|^(-4), giving a bounded total cell-comparison error away from0;
+the angular integral is4pi/3. A fixed cutoff shape changes only O(1)
+in that sum. This proves (3). At n2 the central first derivatives
+vanish exactly; this does not affect the large-n result.
+
+5. Exact projection-form lemma
+Consider any metric-compatible Hilbert bundle with normalized h,
+<h,nabla_mu h>=0, and K>=0 with kernel spanned by h and positive
+spectrum on Q. For Psi=phi h+chi, chi perpendicular to h, define
+ A chi=(<nabla_mu h,chi>)_mu, R=A K_Q^(-1)A^*.
+Metric compatibility gives exactly
+ ||nabla Psi||^2=|grad phi-A chi|^2+sum_mu||Q nabla_mu Psi||^2. (11)
+For a>0 and0<sigma<1, pointwise square completion gives
+ a|v-A chi|^2+sigma<chi,K chi>
+                 >=a v^*[I+(a/sigma)R]^(-1)v.        (12)
+Indeed put z=K^(1/2)chi, B=A K^(-1/2). The minimizer is
+ z_*=(a/sigma)B^*[I+(a/sigma)BB^*]^(-1)v.
+Substitution yields the right side of (12) plus
+<z-z_*,[sigma I+a B^*B](z-z_*)>. No expansion in a, soft eigenstate
+assumption, or inverse physical mass gap is used.
+
+For the reference form
+ q[Psi]=integral[a||nabla Psi||^2+<Psi,K_alpha Psi>+W||Psi||^2],
+equations (11)--(12) yield
+ q[Psi]>=integral {
+   a(grad phi)^*[I+(a/sigma)R]^(-1)(grad phi)
+   +(1-sigma)<chi,K_alpha chi>
+   +a sum_mu||Q nabla_mu Psi||^2
+   +W(|phi|^2+||chi||^2)}.                           (13)
+Start with smooth finite-oscillator sections and extend by form
+closure, initially using compact support in the slow coordinates.
+The vacuum derivative sources lie in finite two-quantum
+spaces, so the stated bounded inverses are justified directly.
+
+6. Consequence for the Gaussian reference kinetic term
+The flat slow coordinate alpha=n y has coefficient a=1/(2beta n).
+Choose sigma=1/2. From (1) and (13) the projected gradient term is
+bounded below by
+ a/[1+26H_floor(n/2)/beta] integral|grad phi|^2.        (14)
+If log n<=c beta, its retained fraction is at least
+1/[1+26c+26/beta]. This remains positive without a first-order
+perturbative truncation of the inverse matrix.
+
+This derivative estimate does NOT improve the previously established
+chamber probability window, whose sufficient range remains
+log n=O(sqrt(beta)). It also does not identify an interacting running
+coupling at log n=O(beta). The coefficient1/(6pi^2) in (3) is not
+being asserted to be the Yang--Mills beta-function coefficient.
+
+K_alpha|Q>=1/n, because lambda_alpha>=4/n^2 and f>=sqrt(lambda)/2.
+Taking W=W_n from UniformHardVacuumCorrection.txt and restricting to
+|alpha|<=rho<=1/12 gives W_n>=-24rho^2/n and
+(1/2)K_alpha+W_n>=1/(3n) on Q. Dropping the remaining positive term,
+ q[Psi]>=a kappa_n(beta)||grad phi||^2
+                   +integral W_n|phi|^2+||chi||^2/(3n). (15)
+This is a reference projection bound, not an estimate above the true
+physical vacuum. This three-coordinate form alone does not represent
+the other constant-mode coordinates or their quartic dynamics.
+
+7. Uniform change of the diagonal geometric scalar
+On Psi=phi h the exact diagonal kinetic contribution is
+a|grad phi|^2+a tr(g_alpha)|phi|^2. The same shell count gives
+||g_alpha||<=26n, so absolute vacuum-derivative size need not be small.
+The useful comparison first removes the constant a tr(g_0).
+
+For a unit direction v put b=grad lambda, c=partial_v b,
+d=partial_v^2 b. Direct differentiation gives
+ |b|<=4sqrt(lambda)/n, |c|<=8/n^2, |d|<=16sqrt(lambda)/n^3,
+ |partial_v lambda|<=4sqrt(lambda)/n, |partial_v^2 lambda|<=8/n^2.
+Since rho=1/(2lambda)+1/[2(lambda+4)],
+ rho<=lambda^(-1), |rho'|<=lambda^(-2), rho''<=2lambda^(-3).
+For u=rho b the product rule consequently gives
+ |partial_v u|<=24/(n^2 lambda),
+ |partial_v^2 u|<=416/(n^3 lambda^(3/2)).              (16)
+The second bound uses lambda<=12 for its last term; it is not a
+small-lambda series. Differentiating g=(1/2)sum u u^T twice yields
+ ||partial_v^2 g_alpha||
+ <=(2240/n^4)sum_(k!=0)lambda_alpha(k)^(-2)
+ <=140sum_(j!=0)|j|^(-4)
+ <=1820pi^2/3<6000.                                 (17)
+Here lambda_alpha>=lambda_0/4, lambda_0>=16|j|^2/n^2 and the shell
+bound give sum|j|^(-4)<=26sum_(r>=1)r^(-2)=13pi^2/3.
+The rounding follows from pi<22/7, not from numerical fitting.
+
+Inverting all momenta gives g_alpha=g_(-alpha), hence derivative0
+at the origin. Taylor's integral identity in (17) proves (4).
+Taking the trace gives the diagonal scalar bound
+ |a tr(g_alpha-g_0)|<=4500|alpha|^2/(beta n).          (18)
+Combining with the exact commuting hard-energy lower bound gives
+ W_n(alpha)+a tr(g_alpha-g_0)
+                     >=-(24+4500/beta)|alpha|^2/n.    (19)
+This is an exact bound on the DIAGONAL projection of the reference
+operator after the specified constant subtraction.
+
+It is not valid to insert (19) into (15) as a lower bound for the
+full operator. The Q-derivative term in (13) contains cross terms
+with chi; it is not merely tr(g)|phi|^2. Keeping this distinction
+is necessary for a vacuum-subtracted spectral-gap comparison. The
+constant removed in (18) is not the full interacting vacuum energy.
+
+8. Remaining physical obligation
+The Gaussian calculation removes two apparent volume losses: the
+derivative resolvent grows as n log n, rather than the power from
+using one minimum denominator; the diagonal metric CHANGE has a
+uniform bound after its central value is subtracted.
+
+For Wilson theory one must identify the actual kinetic connection
+and quotient measure, retain all nine constant coordinates and their
+interactions, control the interacting hard resolvent, and estimate
+the complete coupling above the SAME physical vacuum. A positive
+slow kinetic coefficient alone is not exponential time decay or a
+positive mass threshold. Assigning the reference connection to the
+physical theory or discarding the residual Q-derivative term would
+not discharge these obligations. No physical gap or unsurpassable
+physical obstruction has been established. The goal remains active.
+
+9. Verification
+ python3 scripts/probe_yang_mills_dressed_vacuum_resolvent.py
+Three independent Gaussian integrations verify the Hermite source.
+Twenty-one cases through n64 compare the explicit excitation-space
+resolvent with (7), and check (1) and (4). The central n2 exact zero
+is recorded separately from its floating-point sine residual.
+
+Twenty-seven square-completion cases compare the explicit minimizer,
+an independent full-matrix inverse and the exact positive remainder,
+including complex sources. Twelve transport cases integrate the
+projector connection and check unitarity, covariance transport and
+the covariant derivative. Six metric-Hessian cases compare the
+analytical derivatives with finite differences. These check the
+implementation; the all-size bounds are analytical, not inferred
+from finite scans. No numerical eigenvalue is a physical-gap premise.

@@ -1,0 +1,221 @@
+KEEP THE WHOLE STAR: A SHARPER EXACT MARGINAL CURVATURE BOUND
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical proof with finite diagnostics, not Lean verified.
+
+RESULT
+In the four-colour decimation of FourColourDecimationGap.txt, the
+exact retained marginal satisfies the improved all-field estimate
+
+ Hess Hbar <=27 beta^2 I.                             (1)
+
+The former45beta^2 estimate bounded fifteen six-link loops separately.
+Their shared-star structure gives a sharper bound without discarding
+any generated interaction. All zero-staple configurations are included.
+
+Consequently, on4D periodic SU2 lattices whose four side lengths are
+even and at least4, put
+
+ kappa_*(beta)=14/5-27beta^2.
+
+The actual invariant-sector AUXILIARY gradient gap obeys
+
+ alpha_GI(beta)>=12kappa_*/[kappa_*+9(1+sqrt(3)beta)^2]>0
+ for0<=beta<sqrt(14/135), approximately0.322030594.    (2)
+
+The proof of lifting and four-partition averaging is unchanged from
+FourColourDecimationGap.txt. The Ricci contribution2, retained-graph
+Ward floor4/5, conditional gap3 and response bound9beta^2 are the
+same. Only the marginal Hessian estimate is improved.
+This is still a bounded strong-coupling interval, not an arbitrary-
+coupling or physical continuum mass-gap theorem.
+
+1. THE LOCAL STAR PROBLEM
+Let n>=2 unit quaternions u_j be products of THREE independent unit
+quaternion variables, one path for each j. The n paths have disjoint
+variables within this local problem. Define
+
+ W=sum_j u_j, w=|W|, Phi=(1/2)|W|^2.
+
+In the product unit-S3 metric on its3n links,
+
+ Hess Phi <=3n I.                                    (3)
+
+For the Wilson star n=6, (3) gives18. This is sharp for that local
+problem. It is not a Gaussian approximation or a small-field bound.
+
+To write its Hessian, transport and sign the tangent of each of the
+three path links so a product geodesic becomes
+
+ u_j(t)=exp(t a_(j,1)) exp(t a_(j,2)) exp(t a_(j,3)) u_j.
+
+These changes of tangent frames are orthogonal, also for inverse
+letters. Let E_j:R3->R4 send a to the quaternion(a u_j), where a
+is identified with a pure imaginary quaternion. Thus E_j is an
+isometry onto the tangent space at u_j. Put
+
+ s_j=W.u_j, h_j=E_j^T W, |h_j|^2=w^2-s_j^2,
+ sum_j s_j=w^2.                                     (4)
+
+Write C_h a=h cross a, e=(1,1,1)^T, and
+
+ L=[[0,-1,-1],[1,0,-1],[1,1,0]].
+
+In these frames the Hessian of Phi is exactly
+
+ H=J^T J + blockdiag(B_j),
+ J_j=E_j(e^T tensor I_3),
+ B_j=-s_j ee^T tensor I_3 + L tensor C_(h_j).          (5)
+
+Indeed W' has j contribution E_j sum_l a_(j,l). Its second
+derivative contributes
+-s_j|sum_l a_(j,l)|^2+2h_j.sum_(l<r)(a_(j,l) cross a_(j,r)),
+which is precisely the quadratic form of B_j. Adding |W'|^2 proves
+(5), including the noncommutative mixed terms.
+
+2. REDUCE THE HESSIAN BOUND TO A FOUR-DIMENSIONAL MATRIX
+First assume w<n and set lambda=3n. Each B_j is the Hessian of the
+linear function W.u_j along a three-link word, with W held fixed.
+Its diagonal and mixed3-by-3 block norms are at most w. The row
+bound gives ||B_j||<=3w<lambda. Thus
+
+ D_j=lambda I_9-B_j >0.
+
+It suffices to prove
+
+ sum_j J_j D_j^(-1) J_j^T <=I_4.                    (6)
+
+For then |Ja|^2<=sum_j a_j^T D_j a_j, by the norm identity for
+J D^(-1/2), and (5) gives a^T H a<=lambda|a|^2.
+
+The required compressed inverse can be computed exactly. In the
+colour direction parallel to h_j its coefficient is
+
+ f_parallel=3/(lambda+3s_j)=1/(n+s_j).
+
+In either perpendicular complex colour direction its coefficient is
+
+ f_perp=(3lambda^2-|h_j|^2)/
+  [lambda(lambda^2-3|h_j|^2)+s_j(3lambda^2-|h_j|^2)]
+       =1/[n+s_j-8n|h_j|^2/(27n^2-|h_j|^2)].         (7)
+
+At h_j=0 these coincide. One direct derivation is to first invert
+lambda I_3 plus or minus i|h_j|L. Its quadratic form on e is
+(3lambda^2-|h_j|^2)/[lambda(lambda^2-3|h_j|^2)]. The rank-one
+addition s_j ee^T gives (7). Both denominators are positive, since
+D_j>0. Also f_parallel<=f_perp.
+
+3. A SCALAR CHORD BOUND CLOSES THE SUM EXACTLY
+For s=s_j and h^2=w^2-s^2, with |s|<=w<n,
+
+ f_perp <=(n-s)/(n^2-w^2).                            (8)
+
+To check this, note
+(n^2-w^2)/(n-s)=n+s-h^2/(n-s). Comparing with the reciprocal of
+(7), the claim reduces (when h!=0) to
+
+ 8n(n-s)<=27n^2-h^2.
+
+Its left side is at most16n^2, while the right side is at least
+26n^2. The h=0 case is equality. Thus (8) follows without an
+optimization or sampled bound. Since E_j is an isometric embedding,
+the whole compressed inverse satisfies
+
+ J_j D_j^(-1)J_j^T <= f_perp I_4
+                    <=[(n-s_j)/(n^2-w^2)]I_4.
+
+Sum and use (4): the scalar coefficients add to
+(n^2-sum_j s_j)/(n^2-w^2)=1. This proves (6), hence (3).
+The case w=n follows by continuity; equivalently, all u_j coincide
+there and Phi attains its global maximum, so its Hessian is
+nonpositive. The zero-sum case w=0 is already included in the proof.
+
+For sharpness at n=6, take three u_j=1 and three u_j=-1, so W=0.
+Set every one of the three transported tangents in path j equal to
+sign(u_j) a/sqrt(18), for a fixed unit imaginary a. The full tangent
+has norm1 and |W'|^2=18, while W.W''=0. Thus Hess Phi=18 on it.
+We claim sharpness only for the isolated star, not for the final
+global lattice constant27.
+
+4. APPLY THE STAR BOUND TO THE EXACT WILSON MARGINAL
+For each integrated colour-I link, its six exterior paths use18
+distinct retained links. This is precisely the n=6 local problem.
+With m(k)=I_2(k)/I_1(k) and b(k)=m(k)/k<=1/4,
+FourColourDecimationGap.txt proved exactly
+
+ (log z(beta w_i))''
+ =beta^2 b(beta w_i) Hess Phi_i(v,v)
+   +beta^2[m'(beta w_i)-b(beta w_i)](w_i')^2.          (9)
+
+The second term is nonpositive; at W_i=0 the smooth limit is
+beta^2|W_i'|^2/4. Equations (3) and (9) imply
+
+ Hess log z(beta w_i)(v,v)
+   <=(18/4)beta^2 sum_(e in star_i exterior)|v_e|^2.
+
+Each retained link belongs to exactly SIX such exterior stars, so
+summing gives(18/4)*6 beta^2=27beta^2, proving (1).
+There is no sign reversal when b is bounded by1/4: Hess Phi is
+first bounded above by the nonnegative18 times local tangent energy.
+No separate pointwise gauge chart is needed for the local frames.
+
+The retained graph and score matrix are unchanged, so substituting
+kappa_* for kappa throughout the proved lifting argument gives (2).
+The positivity threshold is exact because kappa_*>0 is equivalent
+to beta^2<14/135. Statements about odd side lengths are not added.
+
+5. WHAT A SECOND COLOUR ACTUALLY DOES
+The next integration is not another product of independent tilted
+links. With two colours retained and two integrated, every original
+plaquette contains exactly two integrated links. At fixed exterior,
+its action is a bilinear unit-quaternion interaction
+q_i^T R_(ij)(s) q_j, where R_(ij) is orthogonal. The conditional
+interaction graph is bipartite between the two integrated colours,
+and every variable has degree6. It is a coupled continuous-spin
+system, not a collection of bounded isolated blocks.
+
+For example, for colours0 and1, take the colour1 direction0 links
+j_x based at(x,1,0,0). Consecutive j_x and j_(x+1) are joined in
+the interaction graph through the colour0 link based at(x+1,1,0,0),
+of direction3 when x is even and direction2 when x is odd. This
+gives a cycle of2L_0 distinct variables for every even side L_0;
+component sizes are therefore not bounded independently of volume.
+
+There is nevertheless a useful boundary-uniform conditional bound:
+its auxiliary gap on ALL functions is at least3-6beta for beta<1/2.
+Each single-site conditional still has the tilted-S3 gap3; the exact
+global-minus-conditional Bochner identity retains nonnegative mixed
+derivatives, and the six mixed-Hessian blocks per row each have
+norm<=beta. This proves the displayed bound without assuming gauge
+invariance of a fixed-boundary function. It does NOT bound the
+new two-colour marginal or prove a full-lattice gap up to1/2.
+
+There is also an exact finite-volume Taylor cancellation. At product
+Haar on these two colours, every bond has mean0 and square mean1/4;
+two different bonds have product mean0 because the graph is simple
+and an unpaired spin remains. Flipping all spins in one colour shows
+the conditional partition function is even in beta. Therefore, with
+M the number of original plaquettes,
+
+ log Z_(two colours)(s)=M beta^2/8+O_(volume)(beta^4).
+
+The beta^2 coefficient is independent of the retained exterior. This
+identifies a possible fourth-order start for the next effective
+interaction, but this argument alone is NOT a volume-uniform remainder
+bound. The subsequent TwoColourLoopExpansion.txt proves the exact
+four-cycle coefficient and a uniform Hessian remainder for
+|beta|<exp(-1/4)/144, approximately0.00540834. The later
+EulerianBranchingControl.txt extends that uniform Hessian disk to
+|beta|<=1/14. Neither interval extends (2). Control at the larger
+couplings needed for a gap extension remains unproved.
+
+The first strengthened marginal bound still fails to be positive
+beyond sqrt(14/135). Extending the actual marginal control, or
+controlling the next coupled integration with its generated law,
+remains necessary. Neither (1), (2), nor the conditional1/2 threshold
+proves a physical continuum mass or the required UV cutoff rate.
+
+Diagnostic: scripts/probe_yang_mills_sharp_star.py. It checks the
+exact Hessian and compressed inverses, the scalar inequality, a
+sharp configuration, the inherited full-lattice jet cases, and the
+new bound formula. Numerical optimization suggested the lemma but
+is not used as evidence for its universal validity.

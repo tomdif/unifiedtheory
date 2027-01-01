@@ -1,0 +1,205 @@
+What every translated sparse Wilson record can reveal in the same history
+19 November 2026. Exact finite-cutoff constructions; physical mass gap open.
+
+1. A local event that certifies its own disclosure
+
+Use the axis-aligned R-cube packing and exterior-only test of
+ShortWilsonTubeContractionFromExteriorLinksAlone.txt on the stationary
+Wilson path. Hidden tubes are initially omitted at all times. If
+the exterior test fails, their entire histories in the interval are
+disclosed. Passing requires one gauge in which the tested exterior
+link angles are <=eta=2 b^(-1/2+1/64). Use its full-collar version:
+the tested patch contains several complete fixed outer layers of
+the cube, including the exterior-only faces there (see part 5 of
+ConditionalReplicaExchangeAcrossGrowingWilsonTubes.txt). For
+definiteness take at least eight layers in max distance, increasing
+the separation between cubes accordingly. A larger fixed microscopic
+target may use a thicker fixed collar or use several parallel stacks.
+This choice is about this particular observation rule.
+
+At a strictly interior tick, put 23-plaquettes at consecutive
+1-coordinates along a straight segment, all with the same transverse
+coordinates. Let m=2R+C_0 with a sufficiently large fixed C_0
+(e.g. 40) and r=5 eta. Assume N>4m so the local interval can be
+unwrapped. Define A by angle U_p>r at EVERY one of its m faces.
+
+For every translation of the packing, A and every local link in
+the immediate one-link neighborhood of the stack ON A are readable
+from the record. To verify this, consider a candidate cube with
+a hidden spatial or temporal link within that neighborhood. Its
+transverse intervals come within a fixed number (at most three)
+of the transverse coordinates of each corner of a stack face.
+Its interval in direction 1 has length at most R plus fixed endpoint
+conventions. A plane of the stack lies just outside at least one
+end of that interval: if they overlap, the stack length >2R+20
+allows going out on a side containing several extra planes; if
+they just miss, use the nearest plane. All four edges of that
+23-face are in the fixed tested exterior collar, including when the
+transverse coordinates protrude by a couple of units. In a passing
+gauge its angle would be <=4 eta by bi-invariance. Thus on A every
+such tube is disclosed. To read A, output zero if any relevant tube
+passes; otherwise the entire stack is available and can be tested.
+The tube decisions apply at every time in the tested interval.
+This is the same event and the same value in the intersection of
+all the translated records, without using the packing origin in
+the definition of A. In particular A at a central port is a cut
+event with exactly zero innovation under every such record.
+
+2. Cost and abundance in the genuine Wilson measure
+
+Select one spatial private edge on each face. The faces are disjoint
+as link sets. Given all other links except one selected edge, the
+corresponding plaquette is a translate, possibly with inversion, of
+an SU(2) density proportional to exp(H dot q), |H|<=6b. Uniformly
+the probability its angle exceeds r is >=exp(-C b r^2) for r as
+above and large b. Indeed a cap has its highest mass when centered
+at the mode and the concentration is 6b (layer cake then monotone
+likelihood ratio). In this worst case integrate sin^2(v)exp(6b cos v)
+over [r,r+1/(br)] and use the normalizer <=C exp(6b)b^(-3/2).
+This is also equation (4) of WilsonMovingExteriorDensityAndShortCapCost.txt.
+All other tested face events are measurable without that one link.
+Peeling the single-link inequalities by conditional expectation gives
+
+       p(W)=Pr(A | W) >= q_b=exp(-C theta_b),
+       theta_b=m b r^2 = O(b^(1/1000+1/32)),                     (1)
+
+for W equal to all links except the m selected edges. Adjacent
+selected edges may have a Wilson interaction; no independence among
+them was used. The estimate remains true conditional on arbitrary
+pinned outside cuts, with a complete star about each trigger link.
+On log(1/a) comparable to b, q_b^(-1)=a^(-o(1)).
+
+There is also a matching order in the exponent for the ordinary
+stationary probability p_0. Put S_D=sum over the m stack prices.
+On A, S_D>=m(1-cos r)>=c m r^2. The bound
+ ||M^(1/2) exp(b S_D) M^(1/2)||<=exp(C m)
+follows by erasing exactly those spatial magnetic couplings, with
+all kinetic terms retained, on the aligned spatial tilings in
+FullSpatialSliceElectricCenterParityAtPhysicalEnergy.txt, part 1.
+Here M is the Perron-normalized original spatial transfer. Thus
+
+ ||1_A M^(1/2)||^2 <= exp(-c theta_b),   q_b<=p_0<=exp(-c theta_b).
+                                                                    (2)
+Use M1=1 in stationary coordinates for the upper probability. For
+the normalized centered f=(1_A-p_0)/sqrt(p_0(1-p_0)), (2) gives
+ ||M^(1/2) f||<=C exp(-c' theta_b).
+Indeed apply the adjoint bound for M^(1/2)1_A to 1_A/sqrt(p_0),
+and bound the subtracted vacuum by sqrt(p_0/(1-p_0)).
+For some c_1,c_2>0 the spectral theorem now yields
+ ||1_[0,c_1 theta_b/a](H) f||<=C exp(-c_2 theta_b).
+In particular if ||exp(-sH)u-f||<=1/4 for fixed physical s>0,
+then ||u||>=c exp(c_1 s theta_b/a) for sufficiently fine meshes.
+The same bound applies when approximating by a normalized heat
+image and expressing the input cost per unit output. Thus an exact
+null vector of all the observations with event probability a^o(1)
+requires extremely costly preparation at positive physical time.
+This concerns this particular vector, not every function of the
+full flag array.
+
+Although a specified stack is rarely flagged, the flags are dense
+in PHYSICAL units. For M_0 disjoint stacks with nonoverlapping link
+sets and a complete time star, (1) implies a lower success bound
+q_b even given all the other flags. Thus conditioning in sequence,
+ Pr(fewer than q_b M_0/2 successes | outside cuts)
+                                  <= exp(-c q_b M_0).
+For example apply the exponential moment of minus the number of
+successes to variables with conditional success probability >=q_b.
+In a spatial box of side S=ceil(exp(K theta_b)) one can place at
+least c S^3/m^3 disjoint stacks. For fixed K large enough,
+aS tends to zero and the probability a box is empty is smaller
+than any power of a, even after union over O(N^3/a) boxes and
+ticks at fixed physical time, when log N=O(b). This assertion is
+for N large enough to contain the boxes, including fixed physical
+spatial size. Kernel domination on absolute endpoint vectors gives
+the same negligible normalized transfer cost. Sparsity at one
+specified fine-lattice site and abundance inside every physical
+neighborhood are consistent.
+
+3. Unbiased recovery from a common record with a local probability
+
+Put a measured stack at an auxiliary tick distinct from the source
+cut, BOTH in the same tested time interval. Let F depend on a central
+link or a fixed local stencil fully in the region of guaranteed
+disclosure on success. The same construction for a fixed stencil of
+any diameter d uses a finite transverse array of parallel stacks,
+one at each transverse site needed by the target. The trigger event
+is then their intersection. All faces are still distinct on each
+stack, but different stacks should be chosen as follows if their
+transverse plaquettes share edges: use transverse grid spacing three
+and keep every target point within two units of a selected stack.
+Faces on different stacks are then disjoint as link sets. The
+immediate stars of all private edges remain within a few collar
+layers, and all constants may depend on fixed d. The total number
+of faces is O_d(m). For a fixed local observable its longitudinal
+support can be placed well inside the stack interval. Multiple
+stacks centered this way keep the same geometry at their ends.
+
+In the specification (1), p(W) depends only on the nonprivate
+links in plaquettes incident to the trigger edges and the nonprivate
+parts of the tested faces. This follows by cancellation of all
+other Gibbs factors in the normalized finite integral. On A these
+links are themselves disclosed, at their correct times, by part 1.
+Take the trigger tick with both neighboring times in the buffer.
+Consequently the following SINGLE random variable is measurable
+in each translated observation:
+
+        Z_F = 1_A F / p(W),         E[Z_F | W]=F.                 (3)
+
+Here F uses no trigger edges. On failure simply set Z_F=0. No
+unobserved conditional probability is needed to evaluate a nonzero
+reading. In particular E[Z_F | source cut]=F and
+ E[|Z_F-F|^2 | W] = |F|^2(p(W)^(-1)-1).
+The cost at the source cutoff is bounded by a^(-o(1)) times its own
+second moment. This construction uses the actual normalized local
+Wilson law including temporal plaquettes, not independently sampled
+triggers or an independence assumption between the trigger and F.
+
+For finitely many translated copies F_x at one cut, form an estimator
+for their spatial linear combination by summing their Z_(F_x)
+with the same complex weights c_x. Color the placements with O_d(m^3)
+colors so that in each color the trigger sets and their one-link
+neighborhoods are disjoint and no action plaquette meets private
+links of two different sets. A greedy coloring using their bounding
+boxes suffices, including across the torus seam. Conditional on all
+nonprivate links of one color, its local specifications factor and
+all its target variables are known. Therefore its estimation errors
+are orthogonal. Cauchy--Schwarz over colors gives
+
+ E|sum_x c_x (Z_(F_x)-F_x)|^2
+           <= C_d m^3 exp(C_d theta_b) sum_x |c_x|^2 E|F_x|^2 .  (4)
+
+This is an absolute actual equal-cut recovery estimate on the
+buffered record. For a bounded fixed-stencil observable with weights
+a^3 times a bounded spatial test on a fixed physical volume, it is
+O(a^(3-o(1))), hence o(aR). More generally the weighted sum of the
+individual second moments on the right is the relevant normalization.
+A physical composite field can have a large cutoff-dependent
+normalization, and the centered heat signal may be much smaller
+than its one-cut second moment. Formula (4) does not discard either
+factor when used as a relative estimate.
+
+At separated times there is an exact stronger conclusion about
+source REPRESENTATION. In a pairing against any test not involving
+the private edges, (3) reproduces the original correlator. If two
+cuts have disjoint trigger stars and neither estimator depends on
+the other's private edges, apply (3) at both ends. Their centered
+two-point function equals the original one exactly, with no small
+error divided by a potentially small positive-time signal. Each
+estimator has a local representative given by its trigger, target,
+and trigger stars, although it can also be read from every much
+larger observation Y. This argument transfers source identities,
+not measurability of a heat-prepared wavefunction on the central cut.
+
+4. What this changes for the gap strategy
+
+The intersection of the translated record algebras carries locally
+certified information at a dense set of physical locations and can
+represent separated local Wilson sources by (3). Thus one cannot
+assign a uniform lower innovation to an observable just because
+its microscopic support was not on a prescribed guard. Conversely
+the explicit common null vector f itself has negligible low-energy
+weight by (2). The residual physical question is whether the
+unmarked normalized g_s(X_0) can be predicted from the common
+record to squared error o(aR ||g_s||^2) along late preparations.
+Neither a small vacuum probability for one trigger nor the exact
+positive-time source identity (3) decides that question.

@@ -1,0 +1,176 @@
+REDUCIBLE SMALL-CURVATURE FIELDS: CLASSIFICATION AND ACTUAL FORCE CONFINEMENT
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical finite-lattice argument with full-field diagnostics; not Lean verified.
+
+1. Precise scope and result
+On the periodic N^4 SU(2) Wilson lattice, N>=4, call a field reducible if
+there is a unit color vector n_x at each site with
+                  Ad(U_(x,mu)) n_(x+mu)=n_x.               (1)
+The set Red of such fields is compact: it is the projection of a closed
+subset of the compact configuration space times(S2)^V.
+For a plaquette let theta_p^abs=arccos(Re H_p), in[0,pi].
+
+Every reducible CRITICAL field with theta_p^abs<pi/3 for every plaquette
+is gauge equivalent to an Abelian constant-curvature field, with six
+integer flux labels m_(mu,nu) and four toron parameters. The labels obey
+                         |m_(mu,nu)|<N^2/6.               (2)
+On side4 each label belongs to{-2,-1,0,1,2}, giving5^6=15,625 labels
+before gauge identifications. This is a finite list of continuous
+families, not15,625 isolated configurations or distinct physical orbits.
+
+Let M_flux be the compact union of these labeled constant-curvature
+families, including all torons and all gauge copies. Set
+ eta_N=4sin^2(pi/N), A_N=2/eta_N, B_N=1+24A_N.
+For any configuration U satisfying
+ max_p theta_p^abs<=delta_0<pi/3,
+ epsilon_U:=dist(U,Red)<=(pi/3-delta_0)/4,
+one has the actual full-configuration distance bound
+        dist(U,M_flux)<=A_N ||grad S(U)||+B_N epsilon_U.  (3)
+In particular A_4=1 and B_4=25. No gauge projection is differentiated.
+
+For an exact one-form eigenstate H1 omega=lambda omega with lambda<=2,
+let nu=|omega|^2 mu_beta/||omega||^2. If epsilon<=(pi/3-delta_0)/4 and
+r>B_N epsilon, then
+ nu{max theta_p^abs<=delta_0, dist(U,Red)<=epsilon,
+                                  dist(U,M_flux)>r}
+ <=2 exp[-beta(r-B_N epsilon)^2/(192|E| A_N^2)].           (4)
+This is an actual eigenstate-weight confinement bound to the entire
+finite flux catalog on the specified near-reducible region. It does not
+assert that low eigenstates are near reducible fields, nor exclude their
+weight near the as-yet untreated members of M_flux.
+
+2. Reduce to an Abelian field without a singular moving gauge slice
+Given(1), choose a rotation of k to n_x separately at each vertex.
+Conjugating by those fixed site rotations makes every link commute with k,
+so it has the form exp(k a_e). This is an existence argument for a single
+configuration, not a smooth gauge choice over configuration space.
+It preserves action, force norm and product-geodesic distance.
+
+Choose the principal oriented Abelian plaquette angles theta_p in(-pi,pi).
+The small-curvature hypothesis says |theta_p|<pi/3. On each oriented
+elementary cube the product of the six Abelian face holonomies is1.
+Thus the signed sum of its principal angles is an integer multiple
+of2pi. Its absolute value is strictly less than6(pi/3)=2pi. Therefore
+                           d2 theta=0                    (5)
+as a REAL lattice cochain. This step uses both reducibility and the
+angle bound; the non-Abelian Bianchi identity alone would not imply(5).
+
+On every coordinate two-torus the plaquette product telescopes to1.
+Its angle sum is2pi times an integer. Equation(5) makes this integer
+independent of the transverse coordinates. Consequently the harmonic
+part of theta is the constant two-form
+                h_(mu,nu)=2pi m_(mu,nu)/N^2.             (6)
+It lies in(-pi/3,pi/3), since it is an average of the corresponding
+plaquette angles, which proves(2).
+
+3. The real cochain estimate, including its explicit size dependence
+Let F=theta-h. It is closed and has zero harmonic part. The finite
+periodic Hodge complex gives a real1-cochain a with
+ d1 a=F, d0* a=0, zero harmonic part,
+                       ||a||<=eta_N^(-1/2)||F||.          (7)
+For example, at nonzero momentum p, put z_mu=e^(ip_mu)-1.
+The curl is(z wedge a)_(mu,nu)=z_mu a_nu-z_nu a_mu.
+On closed2-cochains take a=(z wedge)^*F/|z|^2. The identity
+(z wedge)(z wedge)^*F=|z|^2 F for closed F proves(7), since
+min_(p!=0)|z|^2=eta_N. The zero mode of F is absent by construction.
+
+For a reducible field, the full Wilson force is neutral and is exactly
+                         f=d1* sin(theta).               (8)
+Charged variations have zero first derivative because every plaquette
+imaginary part has the common parallel color axis. The unit-S3 force
+norm therefore agrees with ||f|| in the Abelian gauge.
+
+Since cos(t)>=1/2 on[-pi/3,pi/3], monotonicity gives
+ (1/2)||F||^2
+ <=<theta-h,sin(theta)-sin(h)>
+ =<d1 a,sin(theta)-sin(h)>=<a,f>.                         (9)
+The constant two-form sin(h) has zero divergence. Equations(7)-(9) imply
+ ||theta-h||<=2 eta_N^(-1/2)||grad S||,
+                     ||a||<=2 eta_N^-1||grad S||.         (10)
+If the field is critical, f=0 and hence theta=h: the curvature is constant.
+This proves the claimed rigidity without a Hessian positivity assumption
+in the full SU(2) configuration space.
+
+4. Correct the link field and retain all torons
+For a possibly noncritical reducible field obeying the angle bound, define
+                    U'_e=U_e exp(-k a_e).
+Its plaquette holonomy is exactly exp(k(theta-d1 a))=exp(kh).
+The product-geodesic distance satisfies dist(U,U')<=||a||, even when
+an individual real angle a_e passes a branch cut: a specific rotation
+path of that length provides the upper bound. Thus(10) implies
+               dist(U,M_flux)<=A_N ||grad S(U)||         (11)
+for reducible U.
+
+For completeness an explicit periodic representative for flux m is
+obtained by adding, for each mu<nu, the following link angles:
+ a_mu(x) += -N h_(mu,nu) x_nu 1_{x_mu=N-1},
+ a_nu(x) += h_(mu,nu) x_mu.
+The flux quantization N^2 h=2pi m makes the corner seam consistent.
+All other contributions commute, so their sum realizes all six fluxes
+simultaneously. Arbitrary constant angles alpha_mu may then be added.
+Two Abelian fields with the same plaquette holonomies have a flat
+Abelian ratio, which is a site-gauge transform of four constant winding
+angles. This proves that U' lies in the stated catalog with all torons
+retained. The labels can have gauge redundancies; uniqueness is not used.
+
+5. Extend the distance estimate to nearby irreducible configurations
+For arbitrary U choose a closest R in the compact set Red, with
+d=dist(U,R). A plaquette uses four distinct links, so
+ dist(H_p(U),H_p(R))<=sum_(e in p)dist(U_e,R_e)<=2d.
+Distance to the identity on S3 is1-Lipschitz. The hypotheses in section1
+therefore imply
+ theta_p^abs(R)<=delta_0+2d<pi/3.
+Apply(11) to R. The full global Hessian estimate ||Hess S||<=24 makes
+the gradient norm24-Lipschitz along product geodesics, giving
+ ||grad S(R)||<=||grad S(U)||+24d.
+The triangle inequality now gives exactly
+ dist(U,M_flux)<=d+A_N||grad S(R)||
+                  <=A_N||grad S(U)||+(1+24A_N)d,
+which is(3). No derivative of a closest-point selection or of a parallel
+color section is needed. The argument remains valid at flat fields with
+larger stabilizers and at nonunique closest points.
+
+6. Use the actual force tail, with its volume cost retained
+LowStateForceTails.txt proves, for every fixed target link l,
+                    E_nu exp(beta |grad_l S|^2/192)<=2.
+Convexity, applied pointwise before integrating, gives
+ exp[beta ||grad S||^2/(192|E|)]
+                 <=|E|^-1 sum_l exp(beta |grad_l S|^2/192).
+Hence
+                 nu{||grad S||>=a}<=2exp[-beta a^2/(192|E|)]. (12)
+The fixed-target estimates have not been turned into an adaptive link
+selection. The factor |E| is explicitly retained.
+
+On the event in(4), equation(3) forces
+                  ||grad S||>(r-B_N epsilon)/A_N.
+Substituting this into(12) proves(4). On side4, |E|=1024, so the bound is
+                 2exp[-beta(r-25epsilon)^2/196608].       (13)
+It applies to all exact one-form eigenstates with lambda<=2, and in
+particular to their exact scalar gradients. No small scalar Rayleigh
+quotient is substituted for an exact eigenstate.
+
+7. What remains
+The finite flux catalog includes all reducible critical fields in this
+curvature range. The subsequent ReducibleFluxCatalogExclusion.txt treats
+the entire side4 catalog:105 symmetry classes, with uniform instability
+certificates for103 and the earlier flat/unit-flux arguments for the
+remaining two. Its combined estimate excludes very-low-state gradient
+weight near all reducible small-curvature fields at that fixed size.
+This does not certify every eigenvalue of every flux Hessian.
+Irreducible critical fields and fields with larger plaquette angles also
+remain outside this classification. The small-curvature condition alone
+does not supply a common parallel color axis.
+
+The explicit coefficients A_N grow as N^2, and the force tail retains
+|E|=4N^4. No volume-uniform estimate or continuum mass follows. This is
+a reduction of a substantial remaining class to explicit flux/toron
+families, plus an actual near-reducible eigenstate-weight bound; it is
+not the global mass-gap theorem.
+
+Diagnostic: scripts/probe_yang_mills_reducible_classification.py.
+Record: tmp/ym-reducible-classification-diagnostic.json.
+It checks explicit multi-flux representatives, cube closedness, the
+Fourier primitive, the nonlinear force pairing, correction to constant
+curvature, and gauge-transformed/nearby full configurations. It does
+not enumerate or certify every flux spectrum, classify irreducible fields,
+compute a low Wilson eigenstate, or Lean-verify the analytical argument.

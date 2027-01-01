@@ -1,0 +1,193 @@
+LOW-MOMENTUM ANCHORS AND THE COUNT NOISE OF EXACTLY OBSERVED CUBES
+
+18 November 2026. Two analytical facts in the actual homogeneous
+Wilson theory. The cube construction, private variables and rare-event
+price are those of ExactlyObservedCubesInEveryWilsonEnergyBand.txt.
+Neither fact below proves recovery of a genuine low-energy state.
+
+1. RANDOM ANCHORS DO NOT REQUIRE A UNION BOUND OVER ALL FINE SITES
+
+At fixed physical spatial period P, let pi be the actual stationary
+Wilson slice law. Spatial translations act unitarily on L2(pi).
+Suppose f has momentum support |p|<=Lambda, with zero or nonzero
+physical energy. Write f=sum_p f_p for its orthogonal momentum
+decomposition, and let M(P,Lambda) count the allowed momenta. At
+fixed P,Lambda this number is bounded independently of the fine mesh.
+For every configuration and every spatial displacement |x|<=r,
+
+ |tau_x f-f| <= Lambda r sum_p |f_p|.
+
+The decomposition uses only finitely many momenta, so it has a common
+pointwise version and applies to every fine-lattice displacement in
+the ball simultaneously. Cauchy-Schwarz and momentum orthogonality
+give the ACTUAL slice norm estimate
+
+ || sup_(|x|<=r) |tau_x f-f| ||_2
+                  <= Lambda r sqrt(M(P,Lambda)) ||f||_2.          (1)
+
+Thus (1) holds for any configuration-dependent selection of an anchor
+within r, without assuming that the anchor and f are independent.
+If a selection is only defined on a success event, define displacement
+zero on its complement; (1) still holds, though observability there
+has not been supplied. In particular r=O(P N^(-1/5)) gives an error
+tending to zero in every fixed joint energy-momentum band.
+
+The improved noncommuting cube of section 5 of the cube note supplies
+r=O(P N^(-.51)) and superpolynomial failure probability in the square
+of every bounded-energy vector. If the translated f value is readable
+on success and zero is used on failure, (1) and that operator bound
+would therefore give an estimator with norm error o(sqrt(a)). This
+is a genuine sampling accuracy improvement. Its measurability premise
+is still the one in the following paragraph.
+
+This avoids a spurious factor counting N^(12/5) possible fine sites.
+It is useful ONLY when the translated quantity tau_anchor f is itself
+measurable from the observed data. Knowing a full elementary cube
+does not make a projected global slice function measurable there.
+The energy projection of a local word is generally a function of
+the whole slice. Replacing that projected function by its bare local
+representative in (1) would change the norm and is not justified.
+
+There is a related exact limitation. The common sigma field generated
+by all translates of the marked cubes is spatially translation
+invariant. Consequently
+the spatial momentum projection of any function of those records
+remains measurable from them. In particular their centered total
+count has momentum zero and exactly zero sparse-record innovation.
+Spatial homogeneity alone therefore cannot provide the needed positive
+innovation. The physical TIME spectral projection is the additional
+operation whose compatibility must be established.
+
+2. THE ORIGINAL CONDITIONAL COUNT HAS A QUANTITATIVE NOISE FLOOR
+
+Let J candidate cubes have the disjoint private four-tuples from the
+cube note, and let R contain all remaining spacetime links. Conditional
+on R their flags B_i=1_(C_i) are independent Bernoulli variables with
+their exact probabilities p_i(R). This is a disintegration of the
+homogeneous original Wilson law, not an independent-cube replacement.
+
+On each good retained complement the cube note proves
+p_i>=p_beta=c_0 exp(-6.2 beta). There is also a uniform small upper
+bound on such a complement, after making its fixed flatness tolerance
+smaller if necessary. The cube event requires two faces with
+projective angle >=alpha-delta and two with angle >=2alpha-delta,
+where alpha=2/3 and delta=.005. Its touching price is therefore at
+least the positive fixed constant
+
+ s_C=2[1-cos(alpha-delta)]+2[1-cos(2alpha-delta)]>0.
+
+For private links near identity on a good complement, the touching
+price can be made smaller than s_C/4. Integrating each of the four
+private links over a beta^(-1/2) Haar cap gives a denominator at least
+c beta^(-6) exp[-beta s_C/4-C sqrt(beta)]. The sqrt(beta) term is
+a safe consequence of bounded first derivatives and is harmless.
+The event numerator is at most exp(-beta s_C), since Haar is
+normalized. Hence on every good complement
+
+                    p_i<=C beta^6 exp(-c beta)<=1/2               (2)
+
+for all sufficiently large beta. No claim of (2) for arbitrary
+frustrated complements is needed.
+
+Write N_C=sum_i B_i. Whenever at least J/2 retained complements
+are good, conditional independence gives
+
+       Var(N_C | R)=sum_i p_i(1-p_i)>=J p_beta/4.                 (3)
+
+There is also conditional anti-concentration. For a Poisson-binomial
+sum with variance V, its characteristic function obeys
+|E exp(it N_C)|<=exp[-2V sin^2(t/2)]. Fourier inversion and
+sin(t/2)>=|t|/pi for |t|<=pi yield
+
+      sup_k Pr(N_C=k | R)<=C/sqrt(V)
+                        <=C/sqrt(J p_beta).                     (4)
+
+The exceptional complement probability is at most exp(-c beta J)
+by the original strict-cell argument. In particular (3), integrated
+with the TRUE retained marginal, proves Var(N_C)>=c J p_beta on
+the fine tail. Equations (3)-(4) are not automatically valid after
+reweighting the private variables by an arbitrary band-vector square;
+such a source changes their conditional law. No such reweighting is
+silently performed here.
+
+3. WHY THIS DOES NOT YET DECIDE THE PHYSICAL HEAT PROJECTION
+
+The count's exact variance decomposition is
+
+ Var(N_C)=E Var(N_C|R)+Var(E[N_C|R]).                               (5)
+
+The first term has the lower bound above. The second can contain
+long-wavelength collective fluctuations. Neither abundance nor the
+conditional independent noise estimates its size or its physical
+spectral profile. Moreover J p_beta tends to infinity in the cube
+construction, so relative sampling noise can tend to zero; a positive
+count-noise floor is not by itself a reconstruction obstruction.
+
+To use the observed cubes for actual projected states one must either
+construct an estimator whose TRANSLATED PROJECTED value is measurable,
+as required by (1), or control the heat projection of the conditional
+mean in (5). The estimates here do not replace either task by a claim
+of independence or by the momentum-zero property of a count.
+
+4. DENSE FULL-CUBE ANCHORS STILL NEED NOT REVEAL A PROJECTED STATE
+
+There is an exact homogeneous gauge-Gaussian test of the remaining
+measurement premise. Use the model, neutral curvature eigenstate f,
+and baseline deleted parity class of direction-2 worldlines from
+HomogeneousGaugeInvariantProjectedVarianceTest.txt. Its unobserved
+cosine/sine covariance is W_0=w I_2 in each of the three colors,
+and r=w/v is of order a E. Its innovation is I_0=2r-r^2.
+
+Place candidate cubes on a fixed-spacing spatial grid. Independently
+mark each candidate with probability p_N=N^(-alpha), alpha=.483.
+In addition to the baseline exterior, reveal EVERY spatial-link
+worldline of each selected cube, for ALL times. This supplies more
+data than its twelve links at the source slice. The marks are also
+recorded. No action or covariance is changed. The candidates may be
+spaced so that each hidden link belongs to at most one cube; thus
+the chance that any specified hidden link is additionally revealed
+is at most p_N.
+
+Every coordinate segment containing c N^(.49) candidate cubes has
+no marked cube with probability at most exp(-c N^(.007)). A union
+over polynomially many prescribed segments preserves this bound.
+The selected full cubes are consequently within physical distance
+O(P N^(-.51))=o(sqrt(a)) in this sense. Segments on a fixed-spacing
+grid are sufficient; their transverse displacement is O(a).
+
+Despite this density the exact projected state's innovation is NOT
+o(a). To see this, condition on the independent mask. Remaining
+hidden chains are still independent, so in each color their two-mode
+covariance is W=W_0-Delta W, with
+
+ 0<=Delta W<=W_0,              E_mask Delta W<=p_N W_0.
+
+Put R=W/v, Delta R=Delta W/v. The Gaussian square identity now gives
+I_mask=Tr R-(1/2)Tr R^2; it allows a nonscalar two-mode covariance.
+Since R_0=r I_2 and 0<=Delta R<=r I_2,
+
+ I_0-I_mask=(1-r)Tr Delta R+(1/2)Tr(Delta R)^2,
+ 0<=E_mask(I_0-I_mask)<=2p_N r.                                  (6)
+
+Thus E_mask I_mask=I_0(1+o(1)) at fixed physical P and positive
+mode energy. Averaging the six spatial-link deletion classes gives
+the same leading a E/(3 sqrt(32)) as in the gauge diagnostic.
+The sources are exact neutral physical eigenstates; heat preparation
+or further projection in a containing band leaves them unchanged.
+
+For independently revealing each hidden link with probability p,
+rather than revealing cubes, there is also an exact finite-size
+formula, with V=N^3:
+
+ E_mask I_mask=2(1-p)r-(1-p)^2 r^2-4p(1-p)r^2/V.                  (7)
+
+The cube construction (6) is the stronger observation relevant here.
+It demonstrates why a short distance to a readable microscopic cube
+does not identify the value of a GLOBAL projected wavefunction at
+that cube. These masks are independent probes in a homogeneous
+Abelian Gaussian gauge model; the actual Wilson markers are
+field-dependent and have not been assigned this law. Further
+Wilson information could change the conclusion, but density and
+small translation errors alone cannot supply it.
+
+No formal sources, verification reports, or mass-gap status changed.

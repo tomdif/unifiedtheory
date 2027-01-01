@@ -1,0 +1,192 @@
+One-site dilation of the homogeneous Wilson rectangle
+19 November 2026
+
+Use the original homogeneous isotropic Wilson action, probability Haar
+on all links, and positive spatial and temporal transfer operators.
+For spatial side 2n and clock n let H_n=-log Tr rho_n^2, with rho_n
+the true normalized thermal state. If n>=4000 and 0<H_n<=1/20, set
+
+      d_n=exp[-1/(n-1)] [log(1/H_n)-2.9] > 0.
+
+For EVERY integer m>=n and every actual spatial N>=2n, at this bare
+coupling, we obtain
+
+ H_m <= exp[-2.9-(m/n)d_n],
+ lambda_exc(T_N) <= exp[-d_n/n],   Tr(T_N^N)-1 <= exp[-d_n N/n].   (1)
+
+T_N is the Perron-normalized transfer at spatial side N. This uses
+thermal entropies, including contributions of the entire excited tail.
+There is no doubling in the proof or interpolation among fictitious
+noninteger spatial lattices. Temporal spectral powers at fractional
+clocks are used only on one fixed spatial regulator. The input is
+still a sufficient condition: its weak-coupling physical value has
+not been proved. With a uniform physical seed an->s and H_n<=1/20,
+the limiting energy bound is at least (log 20-2.9)/s.
+
+1. Shape and clock derivatives of the thermal moments
+
+For any rectangular spatial box at clock t let
+
+ R_q=-log Tr rho_t^q,    D_q=partial_q R_q=-E_(rho_t^q/Tr rho_t^q) log rho_t,
+ S=-Tr rho_t log rho_t.
+
+For q>1 the moment exponent R_q is increasing and concave. If one
+spatial side L=q t is enlarged to sL, s>=1, keep clock t fixed, with
+all geometric lengths integral. The exact axis swap and Schatten bound
+give
+
+ R_q(new,t) <= R_(sq)(old,t) <= R_q(old,t)+q(s-1)D_q(old,t).       (2)
+
+Indeed Z(t,new)<=Z(t,old)^s as seen in the changed direction, whereas
+Z(L,new)=Z(sL,old) by interchanging the two axes. Dividing actual
+partition functions removes all extensive scalar normalizations.
+At a fixed spatial box the exact temporal derivative is
+
+        partial_(log t) R_q = q(D_q-S).                           (3)
+
+This follows by differentiating q log Z(t)-log Z(qt). These derivatives
+are finite for the positive Wilson heat at the stated clocks: smaller
+positive integer trace powers bound each energy-polynomial insertion.
+D_q<=S by concavity or monotonic energy in inverse temperature.
+
+2. Uniform estimates on the complete spectrum near a pure state
+
+For q=2 write H=R_2 and denote excitation weights relative to the
+largest by w_i, i>0. Put x=sum w_i and y=sum w_i^2. Then
+
+ H=2log(1+x)-log(1+y),
+ D_2=log(1+x)+sum_i w_i^2 log(1/w_i)/(1+y),
+ S=log(1+x)+sum_i w_i log(1/w_i)/(1+x).
+
+For 0<x<=0.026 these imply
+
+ D_2/H <= A(x)=[1+x(1+x)log(1/x)]/[2-x(1+x)] <= 0.55610=:A,
+ S/H   >= 1/2 + log(1/x)/[2(1+x)],       H>=1.92 x.              (4)
+
+In fact y<=x^2. The function w log(1/w) increases up to x here,
+so its sum with weights w_i is at most x^2 log(1/x). Use
+x/(1+x)<=log(1+x)<=x. The maximum in the bound for A(x) is at
+the stated upper endpoint. Conversely H below
+2log(1.026)-log(1+0.026^2)>0.05065 implies x<0.026. For clarity,
+Tr rho^2<=p_max initially guarantees p_max>1/2 at such H; then
+2log(1+x)-log(1+x^2) is increasing on the relevant branch x<1.
+
+3. An exponential rate on every integral scale
+
+Starting with H_m<=1/20, enlarge each spatial side 2m to 2(m+1)
+at fixed clock m. Use (2) separately three times. All intermediate
+values are <=(1+2A/m)^3 H_m<1.001 H_m for m>=4000, by (4) and
+induction; this upper bound stays below 0.05065. During the subsequent
+heating m to m+1 at the enlarged spatial box H decreases by (3).
+Every state on this step therefore has x<=1.001H_m/1.92. Also
+x log(1/x)<=0.026 log(1/0.026)<0.095. It follows from (4) that
+twice the lower bound on S/H, minus 8A, is at least
+
+     1+log(1/H_m)+log(1.92/1.001)-0.095-8A >= log(1/H_m)-2.9.
+
+Since 2A>1, 1+2A/m<=(1+1/m)^(2A). Multiplying the three spatial
+inflation bounds and integrating (3) on the clock step gives
+
+   H_(m+1) <= H_m (1+1/m)^(-[log(1/H_m)-2.9]).
+
+The right side is smaller than H_m since log 20>2.9. Thus all the
+steps stay in the gate. Y_m=log(1/H_m)-2.9 increases by a factor
+at least 1+log(1+1/m). The product of those factors from n to m-1
+is at least (m/n) exp[-1/(n-1)]: divide by prod(1+1/j), use
+u-log(1+u)<=u^2/2 for u=log(1+1/j), and sum j^-2. This proves
+the first inequality in (1).
+
+For N=2m+1, perform instead the three shorter spatial changes of
+factor 1+1/(2m), with no heating. At clock m on this box the entropy
+is <=1.001H_m and the excitation odds are <=1.001H_m/1.92.
+The same is true for N=2m. Each excited eigenvalue of T_N to the
+power m is dominated by these odds, and their N-th power sum is at
+most the (N/m)-th power of the odds. Dropping the factor
+1.001 exp(-2.9)/1.92<1 proves the remaining assertions of (1).
+The case H_n=0 propagates with zero entropies directly by (2).
+The continuum transfer using source convergence and the vanishing
+outer thermal remainder is the same as in OnePhysicalCubePairAnd-
+TheWilsonMassGap.txt, section 4.
+
+4. A necessary shape condition for a scale-invariant comparator
+
+Suppose a smooth scale-invariant continuum family of normalized
+finite-volume spectra is to satisfy (2) with the original isotropic
+axis exchanges on all nearby rectangular shapes. At spatial cube
+side L and clock t=L/q, the derivative of R_q when a single spatial
+side is enlarged is <=qD_q, by (2). Sum these three derivatives and
+the time derivative (3). Under uniform dilation the left side is
+zero by scale invariance. Consequently it is necessary that
+
+                         S <= 4D_q.                                (5)
+
+This tests the normalized spectra at one aspect together with their
+interpretation as an entire scale-invariant rectangular family. In
+particular an arbitrary shape-dependent choice of additive vacuum
+energy cannot change this obstruction. No smooth continuum box
+dependence is needed for the finite interacting theorem (1).
+
+5. A massless singlet oscillator stress test
+
+Take precisely the comparator of RetainedWilsonPlaquettesAndThePhysical-
+EntropyShell.txt: remove zero spatial momentum, quantize the two
+transverse oscillators of each nonzero k in Z^3 with three adjoint
+colors, and restrict to global-color singlets. Set L=1, omega_k=2pi|k|.
+Its thermal trace Z(v), with the vacuum normalized to energy zero,
+is the rotation average
+
+  Z(v)=int_0^pi [(1-cos theta)/pi] prod_(k!=0)
+        [(1-z_k)(1-2z_k cos theta+z_k^2)]^(-2) dtheta,
+                  z_k=exp(-v omega_k).
+
+This is the bosonic generating function for the adjoint rotation
+eigenvalues 1,exp(+i theta),exp(-i theta), squared for the two
+polarizations. The SO(3) class measure has the displayed Haar density.
+At v=1/2 the full numerical sum gives approximately x=Z(1/2)-1=0.81427,
+H_2=1.19100, and S/D_2=9.57986. The elementary bounds below already
+show H_2>1/20 and S>4D_2 rigorously.
+
+There are twelve oscillator choices on the lowest momentum shell,
+before color. Every unordered pair admits an adjoint color contraction,
+giving 78 orthogonal two-particle singlets at energy 4pi. There is
+no one-particle singlet. Therefore x>=78 exp(-2pi)>0.144 and
+E_(1/2)>=4pi x/(1+x), where E_v is the thermal energy expectation.
+
+For an upper bound on x, use z_k=exp(-pi|k|). Direct lattice sums
+give A0=2 sum z_k<1, B0=3 sum z_k^2/(1-z_k)<0.05 and
+6 sum omega_k z_k^2<0.54. A reproducible elementary bound is to
+sum |k|_infty<=5 with d=floor(100 sqrt(k.k)), replacing z_k by
+the reciprocal of sum_(j=0)^90 (3.14 d/100)^j/j!, rounded UP at
+12 decimal places, and omega_k by 2(22/7)(d+1)/100. The three finite
+upper sums are <0.980, 0.0411 and 0.534. The remaining infinity shell
+r has 24r^2+2 sites, z_k<=0.044^r and omega_k<11r. Their contributions
+are <0.00002 to each bound, by geometric summation.
+
+In the integrand log at v=1/2 retain the term A0(1+2cos theta);
+the remaining absolute series is <=B0. The mean of 1+2cos theta
+under Haar is zero, so its exponential moment increases with positive
+argument by convexity. At A0<=1 this gives
+Z(1/2)<=exp(1+B0)[I_0(2)-I_1(2)]<2.27. The final bounds
+I_0(2)<2.29 and I_1(2)>1.5 follow directly from their series.
+At v=1 the all-color unprojected bosonic trace is <=exp(2B0).
+Discard all single-particle terms from its energy numerator. This
+upper bounds the singlet numerator, yielding
+
+   E_1 <= [exp(2B0)/(1-exp(-2pi))-1] (6 sum omega_k z_k^2) <0.06.
+
+The full singlet denominator is >=1. Since E_v>=0, H_2>=log(1+x)
+already excludes the new seed. Moreover
+
+ S-4D_2 = E_(1/2)/2 -2 E_1 -3 log(1+x)
+       >= 2pi x/(1+x) -3log(1+x)-0.12 >0.26.
+
+The last expression before subtracting 0.12 exceeds 0.38 at both
+ends of [0.144,1.27]; its only interior critical point is a maximum.
+Thus the specified Gaussian singlet comparator fails the full
+shape condition (5), in addition to its ordinary shell obstruction
+at one clock. Removing spatial zero modes and imposing a global-color
+projection relative to a designated time direction cannot stand in
+for a whole family of normalized isotropic Wilson partitions on all
+these nearby shapes. This does not invalidate its oscillator count
+as a fixed-box stress test, or provide the still missing interacting
+entropy estimate.

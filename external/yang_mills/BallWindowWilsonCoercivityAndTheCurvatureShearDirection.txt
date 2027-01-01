@@ -1,0 +1,374 @@
+The quadratic ball window and an interacting SU(2) shear direction
+19 November 2026
+
+1. The localization price of a ball
+
+Use the four-dimensional homogeneous Wilson measure with action b S,
+S=sum_p(1-Re U_p), on unit round quaternions. Re is half the fundamental
+trace. The positive diffusion generator L is the sum of the weighted
+Laplacians of the individual links. In a four-ball of radius R in lattice
+units use the midpoint weight
+
+ w(x) = 1_{|x|<=R} (1-|x|^2/R^2+1/R).
+
+The boundary floor keeps every positive weight at least 1/R. Assume each
+torus side exceeds 4R+4. Sum translations v over the half lattice, set
+w_e=w(x_e-v) for the geometric midpoint x_e, and put L_v=sum_e w_e L_e.
+Let S_i=sum_x w(x)^i where x runs over (one-half times the integer
+lattice)^4 modulo the torus.
+Write C(r)=sum_x w(x)w(x+r), alpha=S_2-C(e_1), z=S_2-C((e_1+e_2)/2).
+The two displacements correspond to opposite and adjacent edges of a face.
+
+With E(u)=<u,Lu> and eta(u)=sum_p E_mu[|1-U_p| sum_{e in p}|grad_e u|^2]
+/(6 E(u)), the signed localization estimate in section 4 of
+FlatFrameFisherComparisonForPreparedWilsonShear.txt applies unchanged:
+
+ sum_v ||L_v u||^2 <= S_2 ||Lu||^2 + b W E(u),                     (1)
+ W = 6 min{alpha+2z, max(alpha,2z-alpha)+(alpha+2z)eta(u)}.
+
+Indeed autocorrelating the weights reduces each nonnegative squared
+Hessian term in the integrated Bochner identity, and leaves diagonal Ricci
+unchanged after subtraction. On each face the flat signed off-diagonal
+cycle matrix has top eigenvalue max(alpha,2z-alpha) and the holonomy
+remainder costs at most |1-U_p|(alpha+2z) in that face's gradient energy.
+Absolute row sums also give alpha+2z without the holonomy factor.
+
+Write V_4 for the volume of the unit four-ball. S_1/(16R^4) -> V_4/3,
+S_2/(16R^4) -> V_4/6 and (S_2-C(r))/(16R^2) -> |r|^2 V_4/3 for either
+displacement. For the last assertion take half the squared difference
+of the translated weight. The boundary shell has O(R^3) points, with
+differences O(1/R). In the interior the rescaled differences converge
+to the directional derivative of 1-|x|^2. Its squared integral is
+2|r|^2 V_4/3. Thus R^2 W/S_1 tends to 12 for the absolute estimate and
+to 6 for the signed estimate on families with eta(u)->0.
+At a fixed physical radius aR, a uniform positive excess over the
+applicable localization price in the pinned spectral estimate would
+give a positive diffusion gap on the b a^2 scale by (1). This remains
+a conditional sufficient test, including its requirements on the states.
+
+2. The flat constant and the next linear modes
+
+For the continuum Maxwell pin in B_R let w=1-|x|^2/R^2 and div j=0.
+All norms are Euclidean and the exterior derivative norm counts each
+unoriented pair once. The exact integration by parts identity is
+
+ int |d(wj)|^2 = (6/R^2) int w|j|^2
+            + int w^2[|grad j|^2 - (1/2) sum_ik (d_i j_k)(d_k j_i)].
+
+Section 3 of TypicalPinnedWilsonGradientBoxesAndTheQuadraticBallWindow.txt
+gives the boundary domain, inverse covariance, and equality on constant j.
+There is a quantitative improvement after removing the weighted mean jbar:
+
+ int |d(wj)|^2 >= (6/R^2) int w|j|^2 + (2/R^2) int w|j-jbar|^2.    (2)
+
+For a proof the square bracket bounds half the gradient norm. For the
+remaining scalar Poincare inequality scale to R=1. The symmetric weighted
+operator -w^-1 div(w^2 grad)=-w Delta+4x.grad preserves polynomials.
+On |x|^(2n)h_k with h_k homogeneous harmonic of degree k its top-degree
+coefficient is 4(k+2n)+2n(2k+2n+2); the other term lowers the degree
+by two. The harmonic decomposition makes this triangular on each finite
+polynomial space. All eigenvalues except the constant are at least 4.
+Integration by parts has no boundary term. Polynomial approximation in
+C^1 on the closed ball and closure extend the resulting form inequality.
+Scaling restores the factor 4/R^2. Symmetric traceless linear currents
+j=Mx attain (2) at 8/R^2. The four constant directions per color remain
+exactly at 6/R^2. This is a statement about the free linear current;
+it supplies no lower bound for the nonlinear Wilson measure.
+
+3. A contractible shear observable and its exact Wilson second variation
+
+Let U_1=exp(s i), U_2=exp(s j), and U_3=U_4=1 on a periodic lattice,
+with i,j perpendicular unit imaginary quaternions and 0<s<pi/4.
+Take the sum over all basepoints of Re of the 2 by 1 rectangle in
+plane 12 less that of the 1 by 2 rectangle. This smooth observable
+is gauge invariant, center neutral, translation invariant, and odd
+under interchange of axes 1 and 2 accompanied by reversal of axis 3.
+For constant links exp(a n_1), exp(b' n_2), its value per basepoint is
+
+ 8 [1-(n_1.n_2)^2] sin^2 a sin^2 b' (sin^2 a-sin^2 b').
+
+Indeed the real part of the rectangular commutator with side m,n
+is 1-2[1-(n_1.n_2)^2]sin^2(ma)sin^2(nb'). At a=b'=s the angular
+derivatives vanish. The two radial derivatives are +/-8 sin^4(s)sin(2s).
+Translation invariance identifies each per-link derivative with the
+per-basepoint derivative along the corresponding constant variation.
+Rescale this observable by its positive radial derivative at this s.
+Its actual gradient at U, in right trivialization, is exactly
+
+ j_1=i,  j_2=-j,  j_3=j_4=0.
+
+It is horizontal for the ordinary product metric. The vector used
+for the pinned second variation is wj. Move the first two positive links
+along their product geodesics by changing their angles to s+t w_1(x)
+and s-t w_2(x). For the four positive-coordinate angles a,b',c,d of a
+single 12 face, direct quaternion multiplication gives
+
+ Re(exp(ai)exp(b'j)exp(-ci)exp(-dj))
+     = cos(a-c)cos(b'-d)-2 sin a sin c sin b' sin d.
+
+At the common angle s, differentiating the price twice gives the two
+squared opposite-edge differences, -2 sin^2(s) times the sum of the
+four squared weights, and +2 sin^2(s)cos^2(s) times the square of the
+signed weight sum. The other incident faces involve only one active
+axis. Counting each plaquette once yields the exact identity
+
+ Hess S_U(wj,wj)
+  = sum_{x, mu=1,2, nu!=mu} |w_mu(x+e_nu)-w_mu(x)|^2
+    -4 sin^2(s) sum_{e parallel 1,2} w_e^2
+    +2 sin^2(s)cos^2(s) sum_{p parallel 12} D_p^2,                (3)
+
+where D_p is the sum of the two axis-1 weights less the sum of the
+two axis-2 weights on p. Uniformly |D_p|=O(1/R), including the shell.
+The normalization T=sum_e w_e|j_e|^2 satisfies T/R^4 -> 2V_4/3.
+The squared-weight sum over active edges divided by T tends to 1/2.
+The first sum divided by R^2 tends to 4V_4 by the same difference
+calculation as in section 1 (six unit transverse displacements).
+Consequently for each fixed sigma,
+
+ R^2 Hess S_U(wj,wj)/T -> 6-2 sigma^2,     s=sigma/R.             (4)
+
+At sigma=2 the limit is -2. The individual plaquette prices are zero
+or 2 sin^4(s), and the largest plaquette chord is 2 sin^2(s).
+The price gradient on an active edge has length 2 sin(2s)sin^2(s).
+In particular this signed effect arises even at uniformly small
+plaquette price and small force, on a path connected to the flat field.
+
+4. Failure of a pointwise Bochner bound on physical balls
+
+There is a stronger test including both sphere Ricci curvature and the
+configuration derivatives forced by gauge invariance. Let the torus have
+equal sides n>4R+4, b->infinity and R/b->infinity. Choose s=(K+o(1))/sqrt(b)
+with K>0 fixed. One may avoid sin(ns)=0 and cos(ns)=0 by an arbitrarily
+small perturbation. The weighted Ricci term is 2 sum_{e active} w_e^2.
+By (3) its sum with b Hess S divided by T tends to 1-2K^2. The curvature
+contribution now has order one, even though every face price is O_K(b^-2).
+
+Here is an invariant smooth test whose weighted squared Hessian also
+stays bounded by C T, with an absolute C independent of K. Its first
+derivative is j above. It can depend on the entire finite lattice.
+Let V=n^4, let phi be a site gauge algebra field and write the infinitesimal
+orbit map in quaternion coordinates as
+
+ (D phi)_e = phi_x U_e - U_e phi_y,       e=(x,y).
+
+The stabilizer at our configuration is the global center. For example,
+the two straight winding holonomies at the origin have axes i,j since
+sin(ns) is nonzero. Their centralizers intersect in the center and
+parallel transport fixes the entire stabilizer field from that site.
+On a normal tubular neighborhood of the compact gauge orbit, define f
+by pairing the normal exponential coordinate with the gauge translates
+of j, and multiply by a smooth cutoff equal to one near the orbit.
+The center acts trivially, so this is well defined and extends smoothly
+by zero. At U, grad f=j and the horizontal-horizontal Hessian is zero:
+along any normal geodesic at this point f is exactly linear near zero.
+Write H for this Hessian as an operator. Gauge invariance forces
+
+ <H D phi,v> = -<j, nabla_v (D phi)>.
+
+The right side is the pairing of v with a vector C phi of norm squared
+<=8||phi||^2. In fact the derivative on each active edge is the tangent
+projection of phi_x v_e-v_e phi_y. Its pairing with j_e has coefficient
+of length <=|phi_x|+|phi_y|. Squaring and counting the four active
+incidences at a site gives the bound. Since H is symmetric with zero
+horizontal-horizontal block,
+
+ ||H||_HS^2 <= 2||H|_{im D}||_HS^2 <= 16 Tr[(D*D)^-1].            (5)
+
+For small s, in right trivialization each Fourier block of D*D is
+bounded below by c(s^2+r(k)^2)I, r(k)^2=sum_mu 4 sin^2(k_mu/2).
+For r(k)>=4sqrt(2)s compare the stacked symbol to the scalar difference
+symbol: its operator-norm change is at most 2sqrt(2)s. Otherwise pass
+to a subsequence of k/s in a compact set, choosing k in [-pi,pi]^4.
+The rescaled first two blocks of D converge, up to an overall sign,
+to i xi_1 I + ad_i and i xi_2 I + ad_j. A common null vector would
+be a simultaneous complex eigenvector of ad_i and ad_j. Their
+commutator forces the vector to lie along the third quaternion axis;
+ad_i does not preserve that line. Compactness gives the uniform lower
+bound there as well. The four-dimensional sum of 1/r(k)^2 over
+nonzero grid momenta is <=C V, by counting integer shells with O(l^3)
+points at radius l and using r(k)>=c l/n. Hence the trace in (5) is
+bounded by C(V+s^-2). Here V s^2->infinity.
+
+Translations preserve U and j and hence H (choose the normal construction
+translation equivariantly, or average over translations). Thus at any one
+root the sum of squared Hessian row norms in all four orientations equals
+||H||_HS^2/V, bounded by an absolute constant for each fixed K and all
+sufficiently large b. As sup w<=2 and O(R^4) roots meet the window, this
+proves sum_{e,f} w_e w_f ||H_ef||_HS^2 <= C T as asserted. One may
+retain the shear parity by antisymmetrizing under the axis swap and
+axis-3 reversal: its image of U is globally gauge conjugate to U and
+the transformed j acquires the minus sign after this conjugation.
+Translations and this symmetry preserve the zero horizontal-horizontal
+block. If center neutrality is required, take the cutoff sufficiently
+small and sum its images under the global electric center shifts.
+Their orbits are distinct since all straight Polyakov traces are
+nonzero; only the identity image has a nonzero jet at U.
+
+For the usual diffusion sign convention the weighted iterated carre
+du champ Gamma_2 at U is precisely the weighted Hessian-square term,
+the weighted Ricci term, and b Hess S_U(wj,wj), while Gamma=T. Thus
+for fixed K sufficiently large its ratio to Gamma is negative at U
+for all sufficiently large b. This rules out a uniform positive
+POINTWISE Bakry-Emery lower bound even on this symmetry subspace of
+the original Wilson theory with arbitrarily small plaquette prices.
+
+The rectangular observable in section 3 realizes the first derivative
+explicitly. The test with controlled second derivative in section 4
+uses a different observable. Neither is asserted to be a late physical
+heat preparation. The signed Bochner form integrated against the
+stationary Wilson law equals ||L_v f||^2 and is nonnegative. What these
+examples leave open is an averaged lower bound on the coupled pinned
+spectral weight of the actual physical sources and its persistence in
+the mesh and large-volume limits. This work does not establish an
+unconditional continuum construction or a Yang-Mills mass gap.
+
+5. The negative curvature survives a thermally sized, nondegenerate
+   three-color frame and a two-time singlet test
+
+One can test directly whether the good frame in the companion note repairs
+the pointwise lower bound. Choose an equal-sided torus with n between
+5R and 6R, R/b->infinity. Keep U_1,U_2 as in section 4 and retain U_4=1.
+Modify only the positive axis-3 links in a fixed noncofacial, spatially
+separated set in a radius-R patch at time zero. There are M comparable to
+R^3 such links. Use one 13 plaquette per mark, root paths on unmarked
+links, and its time-one copy as the second member of the physical pair.
+Before inserting any marks both holonomies are exactly I. For each i,
+the based, transported first holonomy is a separate isometry of the
+corresponding marked variable sending I to I. Choose that link so the
+transported Q_i is exp(tau u_i/sqrt(b)), with the unit colors u_i chosen
+from an orthonormal triad in equal counts (thin M to a multiple of three).
+The second holonomies are all I, even after transport back to the root.
+The constant tau>0 may be fixed, for instance tau=1. Thus
+
+ B = (M/3) sin^2(tau/sqrt(b)) I_3,
+ sum_i ||Ad(Q_i) Z-Z||_F^2 = (8M/3) sin^2(tau/sqrt(b)) ||Z||_F^2.
+
+These pass the thermal-size frame and the paired singlet lower bounds
+of the companion note for every common matrix Z. Marked links differ
+from I by O(tau/sqrt(b)). Every plaquette price is O_K,tau(1/b).
+
+The unweighted j of section 3 is still horizontal since only inactive
+links changed. The 12 faces have exactly their old Hessian along wj and
+faces in 34 never read the variation. On a mixed active/passive face
+at most one of the two passive links is nonidentity. Cyclicity of Re
+therefore combines the opposite active rotations about their common
+axis, with their old s angles canceling. The price second derivative
+is precisely (w_mu(x+e_nu)-w_mu(x))^2 Re V, where V is the single
+passive quaternion or its inverse (I allowed). This is at most its
+old value at V=I. Thus the full action Hessian in (3) only decreases.
+This calculation works for arbitrary rotations on these private links.
+
+It remains possible to control the Hessian-square cost of an actual
+gauge-invariant scalar test here. Write D' for the modified orbit map.
+In right trivialization ||D'-D||<=C tau/sqrt(b). The singular-value
+lower bound in section 4 is c s for D with s=(K+o(1))/sqrt(b).
+Choose K sufficiently large compared to tau and the reciprocal of c;
+then ||D' phi||>=||D phi||/2 for every phi, and
+Tr[(D'^*D')^-1]<=4 Tr[(D*D)^-1]<=C n^4. There is no infinitesimal
+stabilizer, hence only the center fixes the connection (the centralizer
+of a set of SU(2) holonomies is either the center, a circle, or SU(2)).
+Use its normal orbit construction with the same j. Inequality (5)
+applies with D' in place of D as its derivative estimate never depended
+on the background. No translation invariance of the modified field is
+required: sum w_e w_f ||H_ef||^2 <=4 ||H||_HS^2 <= C n^4 <= C' T
+by the chosen torus size. The constants after this comparison do not
+grow with K. Choosing K larger if needed gives negative full pointwise
+Gamma_2/Gamma on these good-frame configurations for all sufficiently
+large b. This last construction uses a smooth gauge-invariant test
+with specified jet; it does not identify it with a prepared physical
+eigenstate. It also does not estimate how frequently the retained links
+lie near this specific homogeneous background.
+
+Thus the new physical frame estimate and the new curvature obstruction
+are compatible even on the same configurations. A proof using the good
+event alone would still need a genuinely averaged scalar coercivity
+estimate, or further information about which singlet gradients occur.
+
+6. The same scalar test on the entire conditional private-link fiber
+
+In fact one smooth gauge-invariant f works simultaneously for arbitrary
+changes of all the marks in section 5. Construct it first on the product
+of only the links of orientations 1,2,4, and lift by ignoring every link
+of orientation 3. The retained graph consists of n disconnected
+three-dimensional slices at separate x_3. Each retained slice has the
+same homogeneous links as before. The stabilizer consists of one center
+element per slice and acts trivially on the complete retained product.
+The retained j is horizontal. Apply the normal-orbit construction in
+section 4 on this smaller product and lift. At the fixed retained field
+both its gradient j and its entire Hessian are independent of every
+axis-3 link. In particular no derivative falls on a privately sampled
+spin in this test.
+
+The retained orbit map has Fourier lower bound
+c(s^2+r_124(k)^2), r_124(k)^2=sum_{mu=1,2,4}4 sin^2(k_mu/2), by the
+same two-generator comparison as before. There are n copies of each
+three-dimensional momentum. The nonzero momenta in three dimensions
+have sum 1/r_124(k)^2 <= C n^3, using O(l^2) grid points per integer
+shell and r_124(k)>=c l/n. Counting also zero momenta gives inverse
+trace <=C(n^4+n/s^2)<=C' n^4 when n^3 s^2>=1. The test's weighted
+Hessian-square cost is thus at most C T on the full private-link
+fiber for n comparable to R, with an absolute C independent of K.
+Together with the exact mixed-face calculation, this yields, uniformly
+in every value of all the private links,
+
+ Gamma_2(f)(U)/Gamma(f)(U) <= C + 1-2K^2 + o(1).
+
+Here Gamma_2 and Gamma refer to the full weighted ball generator. The
+exterior is fixed as in section 5. For large fixed K the right side is
+strictly negative. Averaging over the original conditional Wilson law
+of all the marks preserves this strict inequality, even when restricting
+that average to the configurations satisfying the frame test. The uniform
+product bound of the companion note shows this latter event has conditional
+probability at least 1-C b^4 exp(-c'M). At each finite regulator the
+smoothness and compactness of the marked product also give an open
+neighborhood of the specified exterior with negative conditional average.
+Its full Wilson probability and its weight for an actual low-energy
+state are not estimated here. Integration over the other ball variables
+is essential in the full Bochner identity; holding them fixed is not an
+integration over the law stationary for the full ball generator.
+
+7. Measuring the remaining coherence in this example
+
+The 13-frame test sees typical-size rotations while every 12-face price
+still equals 2 sin^4(s). This gives a second test on the *retained*
+geometry that excludes this whole family at negligible physical cost.
+In a spatial ball pick M' comparable to R^3 separated axis-1 marks
+with a 12 plaquette each. For any fixed K' let B_12 be the event that
+every such price is <=K'/b^2. The uniform original conditional Wilson
+probability given their complement satisfies
+
+ Pr(B_12 | off these marks) <= (C_K' b^(-3/2))^M'.
+
+In fact a one-link vMF density has supremum <=C(1+b)^(3/2) relative to
+Haar when its field has length <=6b. Lower-bound its partition integral
+on the radius (1+|h|)^(-1/2) cap about its mode. A Haar chord cap of radius
+sqrt(2K')/b has mass <=C_K' b^-3. The conditional product proves the
+claim, including arbitrary values on all axis-3 marks from section 5.
+For K' larger than 2K^4 by a fixed margin this covers the constructed
+fiber and the indicated small perturbations preserving the price bound.
+Section 7 of CurvatureFramesUnderTheLowStateWilsonGradientMeasure.txt
+now bounds its fraction of the actual physical heat decrement by this
+same small number times exp(2a E_0)(1+2/t) on a low physical band.
+One can similarly discard cold marked subsets in each of the six
+plaquette orientations, with a finite union cost and appropriately
+placed marks. This is why the counterexample, including its conditional
+average, does not settle the sign or size of the averaged coercivity
+on the configurations still carrying physical heat loss.
+
+Verification scope. WilsonFourAngleShearHessian.lean computes the second
+derivative of the four-quaternion product in section 3 and of the
+one-passive-link mixed face in section 5 in Lean 4.28.0. Sample finite
+balls with the boundary floor of section 1 give the following direct
+sums for sigma=2 (the column headings are R, flat R^2 Hess/T, and
+Wilson R^2 Hess/T). Values are diagnostics of (3)-(4).
+
+  R       flat         Wilson
+  8       6.959322    -2.108266
+ 16       6.587989    -1.945596
+ 32       6.316826    -1.943546
+ 48       6.217801    -1.953845
+
+RelativeWilsonHeatDecrement.lean proves the scalar finite-tick factor
+used in section 7 of the companion note. The orbit construction, Wilson
+conditional probability, and transfer arguments in the two notes are
+analytical proofs; these two Lean files do not formalize those arguments.

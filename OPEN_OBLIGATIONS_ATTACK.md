@@ -47,9 +47,7 @@ differentiating the infinite series and verifies the limiting heat equation.
 The [new verification record](data/abelian_curvature_heat_cell_average_verification.json)
 covers this extension separately from the earlier Fourier checkpoint.
 
-The L² initial trace and continuum uniqueness, quantitative estimates uniform
-over positive time intervals, and assembly of the continuum transport bounds
-in the [analytic model proof](ABELIAN_CURVATURE_HEAT_LIMIT.md) still require formalization.
+The [L² module](UnifiedTheory/LayerA/AbelianCurvatureHeatL2.lean) now proves existence, the L² initial trace, L² contraction, and uniqueness in `C([0,T]; L²(𝕋²))` for the coefficient-level heat flow, and the [uniform-time module](UnifiedTheory/LayerA/AbelianCurvatureHeatUniformTime.lean) proves grid-to-continuum convergence uniformly on every `[t0,T]` with `t0>0`. The [rate module](UnifiedTheory/LayerA/AbelianCurvatureHeatRate.lean) gives an explicit `O(h)` bound, uniform on `[t0,T]` and in space, for cell-average data of any integrable datum. The [pointwise module](UnifiedTheory/LayerA/AbelianCurvatureHeatL2Pointwise.lean) identifies the L² flow at positive time with the continuous function whose values are the series of the PDE module. The [transport module](UnifiedTheory/LayerA/AbelianCurvatureHeatTransport.lean) proves uniqueness of the axial potential and the abelian path bound (20) with constant `2L` in place of `L`, taking the nodal error and the Lipschitz constant as hypotheses. Still open: instantiating those two hypotheses from the heat theorems in one statement, and identifying the Fourier grid series with the node values of the finite grid ODE inside that statement. See the [analytic model proof](ABELIAN_CURVATURE_HEAT_LIMIT.md).
 This model supplies deterministic Abelian
 diffusion and open-square gauge reconstruction. It does not provide a
 four-dimensional quantum gauge measure, relativistic dynamics, or the

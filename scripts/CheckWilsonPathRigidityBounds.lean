@@ -1,0 +1,23 @@
+import UnifiedTheory.Audit.WilsonPathRigidityBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.force_trace
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.force_compatibility
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.adjacent_rigidity
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.mixed_difference
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.green_cancel
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.reverse_diagonal
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.square_area
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.edge_occurrence
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.perimeter_count
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.trace_distance
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.contraction_trace
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.lower_residual
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.density_transfer
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.local_bound
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.upper_absorb
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.ordered_step
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.ordered_force
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.four_rotation_defect
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.three_rotation_defect
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.weighted_split
+#print axioms UnifiedTheory.Audit.WilsonPathRigidityBounds.shell_sum

@@ -1,0 +1,559 @@
+The Perron edge and time anisotropy in the open Wilson slab
+20 November 2026
+
+1. The largest row of a finite Wilson slab
+
+Let V=N^3, N>=5. The temporal Wilson coupling is b and the spatial
+coupling is xi b with xi>0. Write S(x)=sum_p(1-Re x_p) on a wall,
+z_b=int exp[-b(1-Re g)] dg with probability Haar, and K=D C D,
+where D=exp[-xi b S/2] and C is convolution independently on each
+spatial link with the normalized density exp[-b(1-Re g)]/z_b.
+The physical transfer is the restriction of K to site-gauge-invariant
+states. Its Perron value equals that of the unrestricted K because
+the strictly positive kernel has a unique positive Perron state and
+commutes with the compact gauge action. Gauge projection does not
+change K^r 1. Put M_r(x)=(K^r 1)(x) and omega(u)=arcosh(1+u/2).
+For every fixed integer r>=1 and fixed N,
+
+ lim_(b->infinity) sup_x M_r(x) = lim M_r(I)
+   = exp[-3 sum_k log cosh(r omega(xi W(k)))],                        (1)
+
+where k runs over the spatial torus momenta and W=4 sum sin^2(k_i/2).
+This identifies the supremum over arbitrary curved starting walls.
+The freely integrated terminal wall is part of the definition.
+
+In temporal axial gauge the wall after step j is obtained by
+multiplying each initial link on the left by j independent central
+increments. The increments on different links are independent.
+M_r is the expectation of the magnetic price with weight one at
+interior times and one half at its two endpoints. Each
+sqrt(b) log g tends to a standard three-dimensional Gaussian by
+Laplace scaling in the Haar radial measure. For a fixed finite graph
+and fixed r this holds jointly. Starting at I gives a strictly
+positive limiting Gaussian integral.
+
+Take a maximizing sequence x_b. The initial magnetic half-weight
+implies b S(x_b) is bounded, since the other factors are at most one
+and the value at I stays positive. Pass to a subsequence with
+x_b->x_* flat and with every sqrt(b) log(x_b)_p -> h_p, using the
+principal logarithm of each plaquette. The boundedness concerns the
+plaquettes, so no link-distance estimate to the flat variety is
+required. In the successive increments write W_j for the Gaussian
+partial-sum link field. The rescaled curvature at time j tends in
+law to h + d_1(x_*) W_j, where d_1 is the derivative of the
+plaquette word in left-trivialized link/face coordinates. This follows
+by Taylor expansion at x_b uniformly on bounded rescaled increments,
+then Gaussian tightness. The bounded magnetic Boltzmann factor
+converges in mean to the corresponding tilted Gaussian integral.
+In that integral setting h=0 can only increase the result:
+for centered Gaussian Z and fixed h', the integral of
+exp(-|Z+h'|^2/2) equals the value at h'=0 times
+exp[-<h',(I+Cov Z)^(-1)h'>/2]. Stack the weighted face observations
+over all times to apply this formula.
+
+At h=0 diagonalize d_1^*d_1. For an eigenvalue lambda, the scalar
+path starts at zero and has independent unit normal increments.
+Its magnetic quadratic form costs xi lambda at each interior site
+and xi lambda/2 at the free end. In the path positions its precision
+has interior diagonal 2+xi lambda, end diagonal 1+xi lambda/2 and
+off-diagonal -1. The determinant is cosh(r omega(xi lambda)) by
+the tridiagonal recurrence, including the value one at lambda=0.
+Its inverse square root is the row factor.
+
+For flat x_* the three commuting spatial holonomies diagonalize in
+adjoint color over C, including the trivial case. After gauging to
+the universal cover, the curl in each color character is the
+ordinary Fourier curl at k+alpha, where N alpha_i is a twist phase
+of that character. Its squared singular values are W(k+alpha)
+twice and zero once, also when W vanishes. This counts three real
+colors by using the paired complex characters. At integer r,
+cosh(r omega(xi w)) is a polynomial in w with constant coefficient
+one and roots -4 sin^2((2l-1)pi/(4r))/xi, l=1,...,r. For every t>0,
+sum_k log(1+W(k+alpha)/t) is minimized at zero twist: use
+log(1+w/t)=int_0^infty exp(-ts)(1-exp(-ws)) ds/s. The scalar
+heat trace sum_k exp[-s W(k+alpha)] is bounded above by its untwisted
+value, by expanding the nearest-neighbor exponential in walks on the
+torus. Each closed walk has its positive untwisted weight multiplied
+by a phase of modulus one. Summing the log factors proves (1).
+
+2. Closing the fixed-geometry Perron outlier
+
+Let xi=1, and let K_raw=z_b^(3V) K on the gauge-invariant space.
+In the notation L_N,B_N,F_N of WeakCouplingShapeOfTheSignedWilsonClock.txt
+sections 1-3, the fixed-geometry Wilson trace has
+Tr K_raw^r ~ L_N^r B_N F_N(r) for every fixed integer r>=4.
+The moment result there allowed an outlier of vanishing thermal
+fraction in its spectral edge. The open row supplies the missing upper
+bound. For fixed r the norm of the positive transfer to the power r
+is at most sup M_r by Schur's test. Thus (1) bounds limsup ||K|| by
+exp[-(3/r)sum_k log cosh(r omega(W(k)))]. Taking r to infinity gives
+exp[-3 sum_k omega(W(k))]. For the reverse bound use
+||K_raw|| >= Tr K_raw^(r+1)/Tr K_raw^r, then the fixed-geometry
+asymptotic at those two clocks. F_N(r+1)/F_N(r) tends to one as
+r tends to infinity. Finally z_b~sqrt(2/pi)b^(-3/2), so that
+z_b^(3V) exp[-3 sum_k omega(W(k))] ~ L_N. This proves
+
+       ||K_raw||/L_N -> 1,
+       ||K_raw||^n / Tr K_raw^n ~ 1/[B_N F_N(n)].                    (2)
+
+Here n is fixed, so the absolute vacuum fraction is of order
+b^(-3/2)/log b. In the same fixed box every center character has
+arbitrarily many eigenvalues within any fixed positive tick energy
+of the Perron edge at sufficiently large b. Indeed its rescaled
+counting law from the cited note puts positive weight on every
+interval strictly inside (0,infinity), and (2) gives the common
+energy origin. This order of limits cannot be substituted into the
+continuum mass-gap question.
+
+3. Genuine Wilson short slabs on growing spatial tori
+
+For every fixed r and xi, let N and b tend to infinity in ANY joint
+order, in particular along b comparable to log N. Then
+
+  (1/V)log sup_x M_r(x), (1/V)log M_r(I) -> q_r(xi)
+    = -3 int_[-pi,pi]^3 log cosh(r omega(xi W(k))) dk/(2pi)^3.      (3)
+
+The spatial limit here is simultaneous with weak coupling. Here are
+the estimates avoiding any Gaussian approximation on a growing graph.
+Fix a cell side L>=4. Partition each coordinate circle into intervals
+with lengths in [L,2L] for large N, then assign every oriented link to
+the cell of its tail. Remove the O(V/L) plaquettes with link tails in
+more than one cell. The remaining link interactions within each cell
+are exactly its open-box magnetic faces. Outgoing boundary links that
+occur in no such face carry only their independent random increments.
+Dropping the removed positive prices bounds the supremum by the
+product of finite-cell row suprema. The proof in section 1 at fixed
+cell size applies also to the open box: its flat connection is gauge
+equivalent to identity on its used links. There are finitely many cell
+shapes for each L, so their log errors divided by V are o_L(1) as
+b grows uniformly in N.
+
+For the lower bound start at I. Restrict the rescaled temporal link
+increments to a fixed unit ball on the links of all removed
+plaquettes, at every time. At most C V/L links are involved. The
+successive walls on each such link have angle at most r/sqrt(b);
+telescoping the plaquette product bounds every omitted price times
+b by C r^2. Thus reinstating all mixed faces costs at most C_(r,xi)
+V/L in the logarithm. The retained block integrals with the cap
+restrictions are independent products. In their fixed-block Gaussian
+limits the magnetic tilt adds a positive quadratic form to the
+identity precision of the independent increments. The marginal
+covariance on any selected increments is consequently at most the
+identity. A centered Gaussian with this covariance has at least
+the standard Gaussian probability of the symmetric convex product
+of balls: add independent Gaussian noise up to identity covariance
+and use the fact that translations decrease the Gaussian mass of a
+centered convex symmetric set. Thus the total cap restriction costs
+at most C_r V/L in negative log after the fixed-L limit. The individual
+cap boundaries have zero limiting probability. This uses Anderson's
+Gaussian translation inequality, T. W. Anderson, Proc. AMS 6 (1955).
+https://doi.org/10.1090/S0002-9939-1955-0069229-1
+
+For the Gaussian log row, restoring the missing faces adds positive
+matrices to d_1^*d_1 of rank O(V/L), with every eigenvalue uniformly
+bounded by the finite incidence norm. Spectral interlacing bounds
+the change in Tr log cosh(r omega(xi d_1^*d_1)) by C_(r,xi)V/L.
+The full torus trace is precisely the Riemann sum in (1). This
+proves (3) by first taking N,b large at fixed L, then L large.
+
+The pressure of the actual identity-pinned, terminally free Wilson
+slab is convex in xi. Applying two real secants in xi to (3) gives
+the magnetic response at every xi>0, since its limit is differentiable:
+
+ (b/V) E_(I,free) [sum_(j=1)^(r-1) S(X_j)+S(X_r)/2]
+       -> (3r/2) int W(k) tanh(r omega(xi W(k)))/sinh(omega(xi W(k)))
+                          dk/(2pi)^3.                                (4)
+
+The same secants apply to any subgradient of the largest-row
+pressure. At xi=1 (4) is for the homogeneous Wilson action.
+
+4. The clock term left after both extensive cancellations
+
+Put I_xi=int omega(xi W(k))dk/(2pi)^3. Equation (3) gives exactly
+
+  q_r = -3r I_xi + 3log 2 - 3 int log(1+exp(-2r omega(xi W(k))))
+                                             dk/(2pi)^3 .
+
+For integer r tending to infinity AFTER (3), the last subtracted
+term is asymptotic to 7 pi^2/(1920 xi^(3/2) r^3). In fact
+omega(xi W(k))~sqrt(xi)|k| near zero and is bounded below by
+c_xi |k| on the momentum cube. Rescaling k by r and expanding the
+logarithm in a convergent radial integral gives
+int_0^infty x^2 log(1+exp(-2x)) dx = (1/4)(1-2^(-3)) zeta(4).
+Consequently the measurable three-clock difference from the true
+open-slab log rows has
+
+ r^3 [q_r+q_(3r)-2q_(2r)] -> - (85/108) 7 pi^2/(1920 xi^(3/2)).    (5)
+
+The linear vacuum term and the fixed boundary contribution cancel.
+This is a nonzero massless power in microscopic clock units. In
+particular one can choose a diagonal schedule r->infinity sufficiently
+slowly along a matched physical mesh so that (5) still holds for
+the actual Wilson rows, while ar->0. This follows by prescribing
+error o(r^-3) at each finite triple in (3) and increasing the mesh
+indices, also requiring ar small. It gives no uniformity at
+r proportional to a^(-1). Exponential saving at positive physical
+time would require information surviving that change of scale.
+
+5. A quantitative mesoscopic range on the original mesh
+
+The finite-block comparison can be made uniform. For each fixed
+xi>0, all large b, 2<=t<=3 b^(1/2000), and N>=4 ceil(t^8), the
+discrepancy between (1/V)log M_t(I) and q_t(xi) is at most
+
+                  C_xi (t^(-5) + b^(-1/4) + t/N).                  (6)
+
+The same holds for the supremum row. The small power 1/2000 is a
+convenient explicit choice. It is sufficient to put (5) on the
+genuine joint limit for EVERY r->infinity with r<=b^(1/2000)
+along b comparable to log N.
+
+Details on the uniformity in (6) follow. Use cells of side between
+L=ceil(t^8) and 2L. Each contains O(L^3) links. Normalize temporal
+increments exactly by z_b. On a cell at identity, even with all
+collar caps imposed, each increment may be restricted to angle
+<=1/(t sqrt(b)). This costs at most C t L^3 log(2t) in negative
+log probability by the uniform small-ball lower bound for the
+Wilson one-link density. All resulting magnetic prices times b
+are bounded per face. Thus the reference row is at least
+exp(-C_xi t^2 L^3); the same argument works for the Gaussian
+reference with caps. An unrestricted cell maximizer consequently
+obeys S(x)<=C_xi t^2 L^3/b by its initial half-weight.
+
+On the used cell links take an axial spanning-tree gauge. In a
+rectangular open grid the holonomy of an individual edge completed
+by the two ordered coordinate paths from the root bounds its chord
+to identity by C L^2 times the maximum plaquette chord. Indeed the
+two paths can be reordered by at most C L^2 adjacent coordinate
+swaps inside the rectangle, each inserting a conjugated elementary
+plaquette. Thus in this gauge
+max_e |x_e-I|<=C_xi t L^(7/2)/sqrt(b). Outgoing orphan links can
+be discarded. Switching to that static gauge does not affect the
+independent central increment law or its radial cap tests.
+
+Truncate all scaled Lie algebra link increments |w|=sqrt(b)|log g|
+at Y=b^(1/64). Their joint exceptional probability in the true
+model or the independent standard Gaussians is at most
+C t L^3 exp(-c b^(1/32)), by the radial Haar density and
+1-cos(theta)>=2theta^2/pi^2. As t^2 L^3<=C b^(26/2000), this
+is negligible even relative to the preceding lower row bounds.
+On the truncation the logarithm of the one-increment density
+relative to the standard Gaussian has magnitude at most C(1+Y^4)/b.
+This follows from the Taylor expansion of b(1-cos(|w|/sqrt(b))),
+the radial Haar Jacobian sinc^2, and the single-link normalized
+Gaussian integral with relative remainder O(1/b). The latter follows
+by the same Taylor expansion inside |w|<=b^(1/16), bounding the
+integrated error by Gaussian fourth moments, and the radial tail
+bound outside.
+
+Write h_p=sqrt(b) Im x_p and W_j=sum_(s=1)^j w_s on each edge.
+Uniformly within the truncation, the evolving scaled imaginary
+plaquette color differs from h_p+(d_1(I) W_j)_p by at most
+
+             C_xi [t^2 Y^2+t^2 L^(7/2) Y]/sqrt(b).
+
+Indeed replacing each time-ordered product of t exponentials by
+its linear sum costs C(tY)^2/b in the unscaled quaternion word.
+Replacing its linear coefficient on the spatial plaquette word
+at x by that at identity costs C(tY/sqrt(b)) max_e |x_e-I|.
+Remainders are uniform since tY/sqrt(b)=o(1). The initial
+|h_p|<=C_xi t L^(3/2). All involved plaquettes have positive real
+part close to one, hence b(1-Re U)=|sqrt(b) Im U|^2/2 plus
+O(|sqrt(b) Im U|^4/b). Inserting the preceding bounds, and counting
+at most C t L^3 terms, makes the ENTIRE difference in the cell
+magnetic exponents O_xi(b^(-1/4)). For clarity, t L^(7/2) is
+O(b^(29/2000)), t L^3 is O(b^(25/2000)), and both tY and
+max |h_p| are O_xi(b^(1/40)) for all large b. The same accuracy
+absorbs the summed increment density errors.
+
+At the maximizer complete the shifted Gaussian square as in (1)
+to bound the true row above by the flat Gaussian cell row times
+exp(O_xi(b^(-1/4))), absorbing the discarded absolute tail by
+the flat-row lower bound. At identity the matching lower bound
+holds also with collar caps, using the lower reference estimate
+there. Upon restoring mixed faces their price is at most C_xi t^3
+per face integrated over time since each collar increment has
+angle <=1/sqrt(b). The Gaussian cap price is O(t) per collar link
+and the finite-rank correction of the log Gaussian row is O_xi(t)
+per missing face. Divide by V and use t^3/L<=t^(-5).
+Finally log cosh(t omega(xi W(k))) is C_xi t-Lipschitz in k
+(the cusp of omega at zero in k is Lipschitz), so its torus
+Riemann-sum error is O_xi(t/N). This proves (6).
+
+In (5) the three remainders from (6), multiplied by r^3, go to
+zero throughout the stated growing-clock window. Along the
+physical trajectory this certifies the nonzero clock correction
+at times up to an explicit growing power of log(1/a) in lattice
+units. The smooth time crossover at an order-one physical clock
+is beyond the proven range.
+
+6. Uniform Perron pressure of a cube and a spatial film
+
+The following estimate uses the actual finite-volume Perron root,
+and is uniform even when ONE spatial side is short. Let the two
+long spatial sides have size N and the third size m>=3, m<=N.
+Write V'=N^2 m and I_(N,N,m) for the normalized discrete momentum
+sum of omega(xi W) on this torus. Use R=floor(b^(1/2000)) and
+L=ceil(R^8), at large b and N>=4 L. Then the normalized kinetic
+transfer on the film satisfies
+
+ | (log lambda_(N,N,m))/V' + 3 I_(N,N,m) |
+                              <= C_xi log(2+b) b^(-1/2000).          (7)
+
+For m>=2L divide all axes into intervals of lengths in [L,2L]
+as previously. For m<2L retain the ENTIRE short circle in each
+cell, cutting only the two long axes. In either case cell volume
+is <=8L^3, total number of removed faces is <=C V'/L, and seam
+links number <=C V'/L. No Riemann sum approximation is needed in
+this assertion.
+
+For the upper bound apply the Schur test to K^R. In a cylindrical
+cell the initial x of a maximizing open-time row need not gauge
+to a field near identity. Use the same root coordinate paths on a
+rectangle opened at the short seam. They put ordinary used links
+within C L^2 max_p|x_p-I| of identity. Choose H as the short
+winding along the base column at the root. At every other column,
+its loop transported along the coordinate path in the first two
+axes differs from H by <=C L^2 max_p|x_p-I|: move the winding
+over each transverse edge by the strip of m plaquettes; total strip
+area is <=4Lm. Use root paths traveling in the first two axes
+before going up the short column. All nonwrapping short column
+links are thus exactly one in tree gauge, and the wrapping edge
+has the transported column winding. Consequently the used links
+are within C L^2 max_p|x_p-I| of the flat reference y with one
+uniform short seam H. For the open edges the coordinate swaps
+above never cross that seam.
+
+The quantitative Taylor argument in (6) now uses the magnetic
+linear coefficient d_1(y) rather than d_1(I). Adjoints of unit
+quaternions have norm one, so all its error estimates hold uniformly
+in H. Completing the affine Gaussian square costs nothing in the
+upper bound. Identify the outward long-axis edge slots with periodic
+wrap edges of the cell. Restoring the O(surface) omitted face rows
+closes each cylinder to a torus, and keeps the same flat reference
+with the single short-axis holonomy H. The positive rank comparison
+in section 3 costs at most C_xi R per added face. On this torus
+the largest Gaussian row over H is at identity by the twist proof
+in (1), which applies to all rectangular side lengths. Removing
+the added rows and reassembling all identity blocks proves
+
+ (1/V')log sup_x M_R(x)
+   <= -(3/V') sum_k log cosh(R omega(xi W(k)))
+                              + C_xi (R^(-5)+b^(-1/4)).
+
+For the lower bound use a unit trial in the unrestricted operator
+on raw spatial links,
+
+ v_b(x)=product_e z_b^(-1/2) exp[-b(1-Re x_e)/2].
+
+Its Rayleigh bound is valid for the common Perron eigenvalue by the
+positive-kernel argument in section 1. In <v_b,K^R v_b> the starting
+links have independent law with tilt b/2. A factor z_(b/2)/z_b per
+link remains, as well as the terminal factor exp[-(b/2)sum_e(1-Re
+x_(R,e))]. The independent rescaled starting logs now have Gaussian
+covariance 2I, the increments still have covariance I, and the
+terminal quadratic factor is exp[-|x_R|^2/4] in rescaled variables.
+z_(b/2)/z_b=2^(3/2)(1+O(1/b)) supplies the scalar product normalization.
+
+Repeat the lower-bound block proof of (6), including an initial cap
+|sqrt(b)log x_0|<=1 on the seam links. This changes the seam prices
+only by a bounded extra step. Conditional block Gaussian covariances
+are bounded by those of the independent initial variables and increments,
+so the symmetric product cap costs O(R) per boundary link. A reference
+lower bound exp(-C R^2 L^3) again results by restricting initial
+positions and increments to radius 1/R; this also pays for the
+terminal Gaussian. The one-link density approximation and truncated
+magnetic exponent bounds have the same accuracy when a further
+initial random increment of covariance 2I is included. The terminal
+compact price incurs O(R^3Y^3/sqrt(b)+R^4Y^4/b) error per link on
+that truncation by the same product expansion. Thus the cell errors
+including terminal factors are O(b^(-1/4)) per cell before restoring
+spatial interfaces, as in (6).
+
+In one spatial eigenmode of curvature lambda (including the xi
+coefficient), the normalized Gaussian boundary vector is
+v(x)=(2pi)^(-1/4) exp(-x^2/4). Its R-step overlap A_R(lambda) is
+
+ A_R^(-2)=cosh(Rw)+[sinh(w)+1/(4sinh(w))]sinh(Rw), w=omega(lambda),
+ A_R(0)=(1+R/4)^(-1/2).
+
+Indeed the scalar Mehler kernel has normalization sqrt(c/(2pi))
+and exponent -u(x^2+y^2)/2+cxy, where c=sinh(w)/sinh(Rw),
+u=sinh(w)coth(Rw). This follows from the same tridiagonal recurrence
+and harmonic bridge as in section 1. The two boundary Gaussian
+integrals give A_R^(-2)=[(1/2+u)^2-c^2]/c, yielding the formula.
+For 0<=lambda<=16xi it implies
+ -Rw/2-C_xi log(2+R) <= log A_R(lambda) <= -Rw/2.
+Use sinh(Rw)/sinh w<=R exp(Rw) and s+1/(4s)>=1. The scalar log
+overlap is decreasing with lambda by its Gaussian path integral.
+Reinstating O(V'/L) deleted rows therefore costs <=C_xi R per row
+by interlacing. Comparing <v_b,K^R v_b> to lambda^R and summing
+over the same 9V' eigenmodes proves the lower half of (7).
+The upper half uses the preceding Schur bound and
+0<=Rw-log cosh(Rw)<=log 2.
+
+7. The actual periodic thermal trace in the joint mesoscopic limit
+
+Return to homogeneous xi=1. Let Z_s=Tr_phys K_N^s on the N^3
+torus, with kinetic normalization as in section 1. For all sequences
+b comparable to log N and 1<<s<=b^(1/9000) in integer ticks,
+
+       (s^3/N^3) log[Z_s / lambda_(N,N,N)^s] -> pi^2/15.            (8)
+
+Unlike (5) this concerns a fully periodic Wilson partition at both
+ends and the actual zero-temperature Perron normalization. To prove
+it, treat a long axis as time in the original N^3 by s Wilson
+integral. It is the Nth trace power on the spatial film N by N by
+s. The scalar undone kinetic normalizations are identical, since
+the four-volume is identical in both descriptions. On the film
+
+ 0<=log[Tr_phys K_film^N/lambda_film^N]
+     <=log[Tr_phys K_film/lambda_film] <= C (s N^2) log(2+b).
+
+The first upper bound follows by dividing the nonnegative eigenvalues
+by the Perron root. For the second upper bound, the physical trace
+is bounded by the raw-space one-step trace, with normalized kernel
+diagonal <=z_b^(-3sN^2) since D<=1. Estimate (7) bounds the film
+Perron value from below. After division by N^3 this entropy error
+is O(s log(2+b)/N). Applying (7) on the film and the full spatial
+cube gives
+
+ (1/N^3) log[Z_s/lambda_cube^s]
+      = 3s [I_(N,N,N)-I_(N,N,s)]
+            +O(s log(2+b)b^(-1/2000)+s log(2+b)/N).
+
+Replace all long spatial momentum sums by torus integrals at cost
+O(s/N) by the uniform Lipschitz property of omega(W). The remaining
+scalar difference has an exact representation. For w>=0,
+omega(w) is the circle average of log(w+2-2cos p), using
+w+2=2cosh(omega). Fix the two long momenta and insert this auxiliary
+circle. Averaging the short momentum continuously gives omega(W(q))
+with q now ranging over three continuous variables; averaging at
+the s roots gives omega(W(q))+(2/s)log(1-exp(-s omega(W(q)))).
+This is the factorization of |1-exp(-omega+i p)|^2 over the roots
+of unity. Zeros at q=0 do not affect the integrals; the logarithmic
+singularity is integrable. Thus the principal term equals exactly
+
+        -6 int log(1-exp(-s omega(W(q)))) dq/(2pi)^3.
+
+After rescaling by s^3, dominated convergence near q=0 gives the
+limit 6/(2pi^2) int_0^infty -x^2 log(1-exp(-x)) dx=pi^2/15.
+Use omega(W(q))>=c|q| and the positive logarithmic series.
+The Perron estimate's error multiplied by s^3 vanishes since
+4/9000<1/2000. This proves (8) for the unmodified Wilson theory.
+For example the genuine three-cover log contrast per spatial site
+at s,2s,3s, times s^3, tends to (85/108)pi^2/15 if 3s is in
+the stated range. The corresponding absolute thermal vacuum
+fraction decays as exp[-(pi^2/15+o(1))(N/s)^3].
+
+At 1<<s<=b^(1/13000) the same quantitative estimate resolves the
+first lattice correction to this coefficient:
+
+  (s^3/N^3)log[Z_s/lambda_cube^s]
+          = pi^2/15 + 8pi^4/(315s^2) + o(s^(-2)).                   (9)
+
+For q of length u and angular direction h, expand
+omega(W(q))=u-u^3(1+sum_i h_i^4)/24+O(u^5) uniformly in h.
+The angular mean of the cubic coefficient in three dimensions is
+1/15. In the radial variable x=su the first correction to the
+integrand -log(1-exp(-x)) is
+x^3 (1+sum_i h_i^4)/[24s^2(exp(x)-1)]. Taylor expansion first on
+x<=C log s is uniform with an integrable O(s^(-4)) remainder after
+multiplication by x^2: use the bounds O(1/x) and O(1/x^2) on the
+first and second derivatives near zero and their exponential decay
+away from zero. On the rest, omega>=c u makes the tail o(s^(-2))
+on choosing the fixed C large. The correction integrates to
+6/(2pi^2) times (1/15) Gamma(6) zeta(6)=8pi^4/315.
+The error from (7) is o(s^(-2)) after multiplying the pressure by
+s^3, since 6/13000<1/2000. Formula (9) concerns the total unmodified
+thermal trace, which includes the projection to local gauge singlets.
+
+This is an explicit microscopic-to-mesoscopic window where a power
+law survives the exact vacuum subtraction. It neither prescribes
+nor excludes the needed crossover at s of order N, with positive
+physical clock. The error in (7) is larger than N^(-4) there.
+
+8. Consequences at a physical period and for the thermal energy
+
+The result gives a one-sided bound at the actual target clock.
+For N=2n and b comparable to log N, monotonicity of Tr (K/lambda)^t
+for t>0 yields, at r=floor(b^(1/9000)),
+
+    lambda^n/Z_n >=
+       exp[-(pi^2/15+o(1)) N^3 b^(-1/3000)].                       (10)
+
+Thus the logarithm of the reciprocal vacuum fraction is subextensive
+in the spatial site count, with an explicit rate. For any fixed
+bounded physical energy window H_tick<=a E, its dimension is at most
+exp(r a E) Tr (K/lambda)^r and obeys the same exponential upper scale.
+An order-one entropy bound is stronger than (10).
+
+The true energy contributing to the shorter thermal traces can also
+be located. Write C=pi^2/15. For 1<<s=o(b^(1/9000)) put v=V/s^3 and
+X=s^4 H_tick/V under the canonical spectral probabilities at s, with
+H_tick=-log(K/lambda) on the physical space. For every fixed h<1,
+
+     (1/v) log E_s exp(v h X) -> C[(1-h)^(-3)-1].                   (11)
+
+This is (8) at s and (1-h)s; noninteger periods are squeezed between
+their neighboring integers by monotonicity. Applying exponential
+Markov bounds at sufficiently small positive and negative h shows
+that for each delta>0, Pr_s(|X-3C|>delta)<=exp(-c_delta v) for
+large volumes. In particular the multiple-clock information in (8)
+probes total thermal energies of order V/s^4 in tick units. It
+places the trace on that energy scale even without differentiating
+asymptotic remainders. It does not locate the lowest nonvacuum energy
+on the much smaller order-a scale.
+
+9. Closed Wilson response to a finite time anisotropy
+
+The leading periodic result has a version at arbitrary fixed xi>0,
+with all temporal couplings b and all spatial couplings xi b. The
+rotation in section 7 needs different one-link normalizers and a
+different determinant. Including both gives
+
+  (s^3/V) log[Tr K_(xi)^s/lambda_(xi)^s] -> pi^2/(15 xi^(3/2))      (12)
+
+on the same mesoscopic clocks. Thus the finite change of the true
+thermal pressure, with its own actual vacuum subtraction at each
+anisotropy, is determined without differentiating a pressure error.
+
+Take the original direction x as the rotated transfer time. The
+rotated spatial link directions (original t,y,z) have respective
+kinetic coupling multipliers k=(1,xi,xi). The three rotated
+magnetic face multipliers are h_ij=k_i k_j/xi, from the original
+temporal and spatial plaquette prices. The proof of (7) applies
+with the finitely many fixed nonsingular rescalings sqrt(k_i) in
+the link coordinates and sqrt(h_ij) in the face colors. All
+small-ball, matrix, perturbation and cap estimates change by
+constants depending only on xi. The product trial uses z_(k_i b)
+and exp[-k_i b(1-Re U_e)/2] for each corresponding edge. For a
+flat Fourier mode with ordinary difference factors d_i, the
+whitened curl on coordinates X has ij-entry
+
+      [sqrt(k_i)d_i X_j-sqrt(k_j)d_j X_i]/sqrt(xi).
+
+Its nonzero squared singular values are therefore W_rot=W_y+W_z+
+W_t/xi, repeated twice per color, with W_i=2-2cos q_i. The twisted
+scalar heat trace argument works with these positive coordinate
+walk rates. This establishes the uniform film Perron estimate (7)
+with omega(W_rot).
+
+The two rotations of the original partition undo different factors.
+The extra term in (1/V)log[Z_s/lambda^s] is
+2s log(z_(xi b)/z_b)=-3s log(xi)+O_xi(s/b). For the two infinite
+momentum integrals, I_orig=int omega(xi W_sp) and
+I_rot=int omega(W_y+W_z+W_t/xi) satisfy I_orig-I_rot=log(xi):
+after inserting the auxiliary momentum they integrate log(W_t+
+xi W_sp) and log((W_t+xi W_sp)/xi) over the same four-torus.
+This cancels the extra kinetic normalization. In the remaining
+film difference the short momentum is in W_t/xi. Its roots-of-unity
+factorization leaves the principal finite-clock term
+
+      -6 int log(1-exp(-s omega(xi W(q)))) dq/(2pi)^3 .
+
+Here the three continuous directions are the original spatial ones.
+The same Lipschitz and error bounds apply, and the linear dispersion
+near q=0 has slope sqrt(xi), giving (12). This comparison controls
+finite changes at genuine positive couplings on all six face
+orientations. It supplies no uniform absolute target at s=N/2.

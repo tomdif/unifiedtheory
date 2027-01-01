@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonLocalWallInformation
+
+#print axioms UnifiedTheory.Audit.WilsonLocalWallInformation.two_expansions
+#print axioms UnifiedTheory.Audit.WilsonLocalWallInformation.increment_identity
+#print axioms UnifiedTheory.Audit.WilsonLocalWallInformation.chain_cost
+#print axioms UnifiedTheory.Audit.WilsonLocalWallInformation.drop_padding
+#print axioms UnifiedTheory.Audit.WilsonLocalWallInformation.patch_sum
+#print axioms UnifiedTheory.Audit.WilsonLocalWallInformation.local_clock
+#print axioms UnifiedTheory.Audit.WilsonLocalWallInformation.long_wall
+#print axioms UnifiedTheory.Audit.WilsonLocalWallInformation.cell_radius
+#print axioms UnifiedTheory.Audit.WilsonLocalWallInformation.farther_end

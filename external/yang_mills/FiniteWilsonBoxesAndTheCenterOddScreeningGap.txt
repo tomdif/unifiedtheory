@@ -1,0 +1,178 @@
+Finite Wilson boxes and the center-odd spatial screening gap
+20 November 2026
+
+1. A genuine finite-volume collapse on an anisotropic SU(2) Wilson lattice
+
+Take four-dimensional pure SU(2) with periodic boundaries. Restrict the
+first direction to one thermal lattice layer. Give every plaquette
+touching that direction coupling b, and each of the other plaquettes the
+same fixed coupling b_s>0, with prices 1 minus the normalized real trace.
+The three remaining lengths are n,N,N. Use one of these spatial axes,
+of extent n, as the transfer direction. Its finite spatial cut thus has
+the original thermal extent one and transverse cross section N by N.
+Let Delta_-(N) be the lowest transfer energy of the global thermal-center
+odd sector, relative to the true Perron vacuum, in spatial lattice units.
+
+For each fixed b_s>0 there is a finite b_0(b_s) such that at any fixed
+b>=b_0, there are c,C>0 for which, on dyadic N sufficiently large,
+
+                  0 < Delta_-(N) <= C exp(-c N^2).                     (1)
+
+The limit n to infinity in this statement is the Perron limit at each
+fixed N. The probe is a bounded gauge-invariant function of the thermal
+Wilson line. The winding line is charged under the global center. The
+screening direction, anisotropy, and single compact layer are essential
+specifications. The Clay question concerns neutral local observables
+of the isotropic zero-temperature continuum theory.
+
+The setting is related to the high-temperature Polyakov-line theorem of
+Tomboulis and Yaffe and their contour chessboard estimate. Their cubic
+two-point bound alone does not permit sending n to infinity at fixed N.
+Below the one-layer calculation provides the rectangular estimate that
+is needed for this order of limits. See their original paper,
+https://doi.org/10.1103/PhysRevD.29.780 .
+
+2. Probability of a prescribed set of center interfaces
+
+Write the compact-direction link as Omega_x=(a_x,v_x) in unit quaternion
+coordinates. Its Wilson line is a_x. Define its sign s_x=sign(a_x), with
+any convention on the Haar-null equator. Under the center flip all s_x
+change sign. Each remaining spatial link U between x and y occurs in one
+compact-direction plaquette. Its temporal interaction is exactly
+
+       exp[b(a_x a_y+v_x dot Ad_U v_y-1)].
+
+In an upper bound on a constrained numerator discard the purely spatial
+plaquette weights, all <=1. Each spatial link then integrates separately.
+Put u=sqrt(1-a^2)sqrt(1-c^2). Haar integration of the adjoint direction
+on its two-sphere gives the one-edge kernel
+
+       J(a,c)=exp[b(ac-1)] sinh(bu)/(bu),
+
+using the continuous value 1 for the quotient at bu=0. For b>=1 the
+following two estimates hold with numerical c_0>0:
+
+  ac<=0  gives  J(a,c)<=C b^(-1) exp[-c_0 b(a^2+c^2)],
+  all a,c give  J(a,c)<=C_epsilon b^(-1) exp[epsilon b(a^2+c^2)]
+
+for every fixed epsilon>0. In the first case and u>=1/2, use
+1-u>=(a^2+c^2)/2 by arithmetic-geometric mean. When u<1/2, the
+factor exp(-b/2) pays both b^(-1) and a smaller fixed c_0. For the
+second estimate and u>=1/2 use ac+u<=1. In the remaining case
+a^2+c^2>=1/2, so J<=1 implies the stated bound after fixing C_epsilon.
+
+Fix one perfect matching consisting of the disjoint spatial bonds in a
+single direction with one parity of the starting coordinate. Force a
+sign disagreement on all its bonds. They cover every vertex once.
+In the product of all the J use the first bound on these bonds and the
+second on the others. Choose 6epsilon<c_0/2. At every vertex there
+remains exp[-c_0 b a_x^2/2]. The marginal Haar density of a is bounded,
+so its integral costs O(b^(-1/2)). There are 3V spatial bonds on V=nN^2
+vertices. The constrained numerator is at most [C b^(-7/2)]^V.
+For the unrestricted denominator take all Omega_x in the radius b^(-1/2)
+cap around +1, of Haar mass >=c b^(-3/2) per vertex. Every compact-
+direction plaquette then has price <=C/b for every spatial link, and each
+of the 3V spatial plaquettes has price <=2. Thus Z>=[c(b_s)b^(-3/2)]^V.
+Consequently the probability of the fully forced matching is <=q^V,
+with q=C(b_s)b^(-2), independently of n,N.
+
+For n,N powers of two use the spatial Wilson chessboard inequality on
+2 by 1 by 1 bricks whose two sites are one matching bond. The event of
+unlike signs on the pair is unchanged on reflecting the marked brick,
+including exchanging its endpoints. Reflecting a brick on every site
+of the brick tiling disseminates the forced matching. For a subset A
+of these V/2 bricks, repeated reflection positivity and Cauchy-Schwarz
+give probability of all the events <=(q^V)^(|A|/(V/2))=q^(2|A|).
+Equivalently this is the standard chessboard inequality with that event
+on the marked bricks and 1 on all others. All cuts are through spatial
+bond midplanes and the compact-direction links live at spatial sites.
+Positive Wilson character coefficients give the usual spatial reflection
+positivity also for these anisotropic positive couplings. A one-layer
+direction parallel to the reflected plane leaves those spatial cuts
+unchanged. For example, see Osterwalder and Seiler,
+https://doi.org/10.1016/0003-4916(78)90039-8 .
+
+Every set of s distinct spatial bonds includes at least s/6 from one of
+the three directions and two parities. It follows for ANY such set that
+
+    Pr(all its edges have unlike endpoint signs) <= kappa^s,
+                              kappa=q^(1/3).                           (2)
+
+3. The elongated box and the actual Perron state
+
+Join (0,0,0) to (k,0,0) by a straight path of k bonds, with k<=n/2 and
+n>=N>=4. Regard the interface 1_{s_x!=s_y} as a mod-two 1-cochain.
+It is closed on each plaquette. Join interface bonds into components
+when they belong to a common plaquette. Each component is itself closed,
+because all the interface bonds at a given plaquette belong to the same
+component. If the endpoint signs differ, some component has odd pairing
+with the path. There are at most D^(2s) connected bond sets of size s
+through any prescribed root bond for an absolute D, by a depth-first
+traversal on the bounded-degree cofacial adjacency graph.
+
+A component of size s<N^2 is exact. Indeed any nonzero period of a
+closed 1-cochain has the same value on every parallel coordinate cycle.
+There are at least N^2 disjoint such cycles in each of the three possible
+directions, so a nonzero period requires at least N^2 marked bonds.
+For an exact component write gamma=d h with h valued in Z/2. The
+longitudinal projections of its bonds lie in a periodic arc of length
+at most C s, since the component is connected by cofacial steps.
+Enlarge this arc to include its incident slices. On all slices in its
+complement h is constant, with the same value on every such slice by
+connectedness of the complementary arc. If the two endpoints have
+distinct h values then at least one lies in the enlarged arc. A possible
+root on the path is therefore at longitudinal distance <=C' s from an
+endpoint. If the arc fills the circle, n itself is <=C' s. In either
+case at most C''s of the path bonds can be the root. For s>=N^2 allow
+all k roots.
+
+For B=D^2 kappa, (2) and the union bound now give
+
+  Pr(s_0!=s_k) <= C sum_(s>=1) s B^s + k sum_(s>=N^2) B^s.           (3)
+
+First take b sufficiently large that the first term is <1/8 and B<1.
+Fix c>0 with exp(c)B<1 and take k=floor(exp(cN^2)). For large N the
+second term is <1/8, uniformly in dyadic n>=2k. Sending n to infinity
+then gives <s_0 s_k> >=1/2 on the stationary screening cylinder.
+
+Indeed at each finite cut the gauge-invariant Wilson transfer has a
+continuous strictly positive integral kernel and is positive as an
+operator. This follows either from the usual gauge-integrated kernel or
+from symmetric spatial weights sandwiching a product of positive SU(2)
+one-link convolutions before the gauge projection. The Perron vacuum
+Omega is unique and center-even, and periodic finite-cylinder expectations
+of any fixed pair converge to its vacuum correlation. The vector s_0 Omega
+has norm one and is center-odd. For the normalized transfer P the last
+inequality reads 1/2<=<s_0 Omega,P^k s_0 Omega><=exp(-k Delta_-(N)),
+which proves (1). This step pays no thermal state-counting factor.
+
+4. What cubic thermal data alone imply
+
+There is a separate calculation for the finite-temperature Wilson regime
+covered by the Tomboulis-Yaffe theorem, on periodic spatial cubes of even
+side N and an admissible thermal period. Their lower bound for two
+normalized Polyakov lines half a spatial box apart is C>=m(T)^2>0,
+with m(T) tending to one at high temperature, uniformly in N. Use the
+same spatial screening transfer and let p_j^+,p_j^- be its Boltzmann
+probabilities at spatial period N in descending order in each center
+sector. The Polyakov line F is a self-adjoint odd contraction. Thus
+
+  C = 2 sum_(i,j) sqrt(p_i^+ p_j^-) |F_(ij)|^2
+    <= 2 sum_j sqrt(p_j^+ p_j^-).
+
+The entries |F_(ij)|^2 form a doubly substochastic array. The inequality
+follows by layer-cake integration of the two decreasing sequences, since
+the sum on any rectangle with sides m,n is <=min(m,n). In particular
+sum_j(sqrt(p_j^+)-sqrt(p_j^-))^2<=1-m(T)^2. At paired rank j the
+ratio of twice the geometric mean to p_j^++p_j^- is exactly
+sech(N(E_j^+-E_j^-)/2). Therefore the Gibbs weight of all pairs with
+N|E_j^+-E_j^-|>=d is <=[1-m(T)^2]/[1-sech(d/2)] for d>0.
+
+Also q_-=sum_j p_j^->=[1-sqrt(1-m(T)^4)]/2 by Cauchy-Schwarz.
+With the true Perron energy set to zero and Z_r=Tr exp(-rH) for this
+same box, q_-<=[Z_(N/2)/Z_N]exp[-N Delta_-(N)/2]. Thus a uniform
+positive screening threshold on these boxes would require at least
+exponential growth in N of the vacuum-subtracted half-period trace.
+This cubic thermal implication by itself leaves the rank-one Perron
+weight unknown. The independent rectangular proof in sections 1-3
+supplies an exponentially closing finite-cut gap in its stated regime.

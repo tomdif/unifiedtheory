@@ -1,0 +1,283 @@
+Physical source recovery on a sparse deterministic Wilson grid
+
+18 November 2026. We work on the original four-dimensional SU(2)
+Wilson tori, conditional on the construction at the pinned revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98 and its original source
+receipts. The estimates for literal Wilson links do not require a
+continuum construction. The statements about its dense source class
+use those receipts. No continuum spectral gap is assumed or derived.
+
+1. The observations and their conditional law
+
+At each coarse vertex v keep the gauge orbit of the fine connections
+on a small connected box about v of radius r fine steps (sup norm).
+Equivalently, choose a tree of the box rooted at v. Record the
+fundamental loop matrix h_j for each non-tree fine edge, modulo
+simultaneous conjugation at v. Indeed gauge-transform the tree to the
+identity. The other links then equal these loop matrices and the
+residual gauge freedom is simultaneous conjugation. This describes
+all gauge-invariant functions supported on the box. It also works
+by retaining the full rooted h_j if covariant observations are wanted.
+Each h_j can be measured as the ratio of two path transporters:
+beside a reference coarse edge Y_v starting at v, use h_j Y_v and
+take their quotient. The paths share all the reference edge. A
+coordinate tree can keep each loop length O(r). For positive-half
+source vertices use a spatial reference edge in that half.
+
+Write Z for the array of these local loop observations and Y for the
+straight reference edges of the spacetime coarse grid. Use coordinate
+partitions with fine lengths between B and 2B, including across the
+torus seams. Choose r to tend to infinity with r=o(B). The fraction
+of all fine edges needed for the boxes is O(((1+r)/B)^4); this
+counts the actual edges supporting Z, before quotient by gauge.
+
+On each reference segment place the seven-link stars of section 5 in
+StraightBlockedWilsonLinksAndSourceRecovery.txt, omitting r+6 fine
+positions at each end. Every star then misses every observation box.
+Its longitudinal coordinate is separated by more than r from every
+coarse plane in that direction, and its transverse offsets leave
+that coordinate unchanged. Consequently all Z are measurable in
+the retained fine data, however many non-tree loops are recorded.
+At fixed retained data the reference densities are independent and
+within delta of Haar, with
+
+   T=[r_1(6 beta) r_1(30 beta)]^(B-2r-12),
+   delta=sum_(l>=1)(l+1)^2 T^l,       r_1(x)=I_2(x)/I_1(x).
+
+After conditioning only on Z the global density of Y with respect to
+product Haar differs from one by at most eta=exp(M delta)-1, where
+M is the number of reference edges. Mixtures preserve the bound.
+Equivalently the joint law of (Y,Z) has relative error <=eta with
+respect to independent Haar Y times the EXACT marginal law of Z.
+Given Z and the other reference edges, the single reference density
+is still within delta of Haar. Its conditional Dobrushin row sum for
+changes in other reference edges is <=(M-1)delta. This row sum treats
+the complete mark array as fixed. The conditional law of one mark
+given other marks is not estimated here.
+
+For example, at fixed physical period let B=ceil((log N)^3) and
+r=floor(sqrt(B)), with N the fine side in lattice units. On the
+matched weak meshes beta=O(log N), aB tends to zero and eta is
+smaller than any power of the physical mesh a. The fraction of fine
+edges supporting Z is O(B^(-2)). The same stars also give a vanishing
+row sum at B=(C+o(1)) beta log N for C>40/3.
+
+2. Moving the dense smeared source core onto the marked vertices
+
+Let F be an admitted compact smooth smearing of a fixed separated
+word of q calibrated primaries, with positive distance from both
+reflection boundaries. Its lattice version uses the original
+Riemann weights and cutoff-dependent calibrated primary coefficients.
+For each placement, move each insertion to a nearest coarse vertex,
+keeping its orientation and coefficients. Call the resulting sum
+F_round. Keep the ORIGINAL fine Riemann weights, or sum the weights
+of placements with the same image. There is no quadrature factor to
+estimate at this stage. The physical displacement is O_q(aB), and
+the fixed insertion stencils fit inside their boxes for large N.
+Original placed primaries are gauge invariant (Source/Local.lean,
+placed_invariant); tree gauge at each box therefore makes F_round an
+exact function of the stated observations Z. The boxes around the
+rounded anchors remain in the positive half and distinct within each
+point word for fine enough mesh.
+
+For every sufficiently large fixed physical period and along its
+granted mesh sequence,
+
+                  ||Phi(F-F_round)||_OS -> 0.                      (1)
+
+The following proof covers spatial and time displacements together
+and does not assume pointwise equicontinuity at coordinate ties.
+Expand the true reflected Gram on the left squared into four
+double sums. The two tuples x,y of original anchors are summed with
+independent Riemann weights, before or after the rounding carried
+out INSIDE the integrand. The four integrands are the same finite
+Schwinger table of 2q fixed labels evaluated at the four choices
+(theta x,y), (theta x_round,y), (theta x,y_round) and
+(theta x_round,y_round), with the original conjugated/reflected
+labels. The fine reflection may have a fixed lattice offset; use
+the actual affine reflection in all four evaluations. All these
+arrays belong to a compact subset with no coinciding pair on the
+physical torus: within each copy the support was separated, and
+between copies the positive buffers guarantee cyclic separation.
+The original uniform fixed-period bound for such arrays, including
+coordinate ties, applies to all four integrands.
+
+Temporarily remove from the original x,y sums the strip where ANY
+coordinate of one of the reflected 2q anchors lies within delta_0
+modulo the period of the same coordinate of another. The sum of
+absolute Riemann weights in the strip is <=C_(F,P)(delta_0+a).
+Indeed each constraint fixes one coordinate to intervals of this
+total length up to a constant and endpoint cells. The independent
+smooth integration variables have bounded densities on a fixed
+compact. In particular the literal x=y diagonal does not get the
+mass it would have in a point-word self-Gram. The uniform separated
+bound pays its contribution, including ties introduced by rounding.
+
+Off the strip, for aB sufficiently small compared with delta_0 all
+four arrays lie in one compact subset of the cyclic coordinate-tie-free
+domain for that period. Any two arrays differ by at most O_q(aB).
+The regulated compact equicontinuity estimate makes their pairwise
+differences tend uniformly to zero at fixed delta_0 along the mesh
+sequence. The total absolute Riemann weight is bounded. The four
+signs sum to zero, proving that the limsup of the squared norm is
+<= C_(F,P) delta_0. Now take delta_0 to zero. The finite-period
+ports used here are Bound.cyclic in Extraction/Integrate.lean
+(supplied by Extraction/Held.lean, size_done) and TransferLip.grid
+in Extraction/Lipschitz.lean (supplied by Extraction/Equicontinuity.lean,
+completed). They follow on the granted sequence from the original
+Makes and centered book receipts. Wcmain.projects and CenterPort.book
+in Extraction/Center.lean allow Order.full at fixed period, so no
+further extraction is needed even for the finite-mesh error. The
+older equicontinuity estimate
+alone cannot be evaluated at the self-reflected tie of a point word.
+
+Linearity gives (1) for finite complex sums. Centering also gives
+convergence because the vacuum has norm one. Compact smooth separated
+smearings generate a dense core in the constructed physical space,
+as detailed in ReplicaQuarterSourceRecovery.txt. The proof takes the
+mesh limit first at each sufficiently large fixed period. The zero
+error then passes to the ordered volume limit, also for any fixed
+finite list of translated sources by polarization. There is no
+uniform claim for moving time separations or all unit vectors.
+
+3. The remaining estimate is about the marks in physical time
+
+Equation (1) recovers a dense source core by an explicit observer
+on a deterministic grid. It can coexist with faster-than-polynomial
+conditional Haar convergence for all its straight reference links.
+The cutoff-dependent polynomial calibration costs in
+CalibratedCoreScreeningAndOSRecovery.txt continue to apply after
+rounding, since the original absolute Riemann weights and coefficients
+were retained. Conditioning on the marked grid is a different
+operation from the upstream nonlinear RG observation and posterior.
+
+One can detect the remaining interaction directly. Take any F for
+which the true centered reflected norm stays >=v>0 on the regulator
+sequence in question. By (1), eventually the reflected covariance
+of the two copies of F_round is >=v^2/4. Each depends only on its own
+set of local marks with fixed positive physical separation between
+the two sets. If ||F_round||_infty<=C a^(-K), total variation between
+the joint law of these two sets and the product of their marginals
+is at least
+
+                         v^2 a^(2K)/(8 C^2).                       (2)
+
+This follows by testing the difference of laws with the uncentered
+product and using the bound twice the product supremum times total
+variation. The lower bound is compatible with decay in physical
+separation; it holds at the fixed source placement of the norm test.
+It prevents replacing the entire mark law by an independent law at
+the superpolynomial accuracy achieved for the reference transporters.
+
+A common positive exponential rate for the connected correlations
+of these actual calibrated, rounded mark functions, surviving the
+mesh-then-period limits on the dense core, would imply a physical
+mass gap by the spectral theorem. Neither the conditional density of
+Y nor the absolute reconstruction estimate (1) supplies that rate.
+
+4. A necessary range for a Dobrushin estimate on the recovered fields
+
+The nonzero source used in (2) gives a constraint on any proposed
+Dobrushin proof at this blocking scale. Regard one complete local
+mark tuple as a site. Suppose its actual joint law has total-variation
+single-site influences c_ij and a weighted row sum
+
+          k(lambda)=sup_i sum_j c_ij exp(lambda d(i,j)) < 1,
+
+where lambda>=0 and d is graph distance in coarse grid steps. Let I,J be the supports
+of the positive and reflected marked sources. They are separated by
+d(I,J)>=c tau/(aB) when their physical time separation is at least
+tau>0. Constants allow for the unequal grid intervals and rounding.
+For bounded functions f,g on I,J respectively the finite-volume
+comparison estimate gives
+
+ |Cov(f,g)| <= 2 ||f||_infty ||g||_infty |I|
+                        exp[-lambda d(I,J)]/(1-k(lambda)).         (3)
+
+For completeness, compare the site-update laws outside J with two
+different pinned values on J by maximal coupling. A change at one
+outside site costs at most the sum of its c_ij times the present
+disagreement indicators, using a one-coordinate telescoping path.
+Keep J disagreements bounded by one. Iterating the site comparison
+bounds the limiting discrepancy at i outside J by
+sum_(n>=1)(c^n 1_J)_i. Equivalently use random-scan refreshes: the
+outside recurrence is bounded by its convex combination with the
+old discrepancy, and its transient tends to zero since k(0)<1.
+Start the two chains in their respective conditional equilibrium
+laws so that convergence of the coupling marginals is not needed.
+The distance triangle inequality and weighted row sum bound the
+series at i in I by exp[-lambda d(I,J)] k(lambda)/(1-k(lambda)).
+Union bound over I and the oscillation bound for conditional f give
+(3), also for complex f,g. Conditional versions need only be applied
+where the proposed influence bounds and pinning laws are defined.
+
+With ||F_round||_infty<=C a^(-K), |I|<=C_P a^(-4) at fixed
+period, and true centered norm >=v/2, (3) forces
+
+ lambda c tau/(aB)
+       <= (2K+4) log(1/a) + log[1/(1-k(lambda))] + O_(F,P,v)(1).  (4)
+
+One can replace 4 log(1/a) on the right by 4 log(1/(aB)), since
+the actual number of coarse vertices is O_P((aB)^(-4)).
+In particular if the final factor 1/(1-k(lambda)) grows at most
+polynomially in the cutoff, a fixed positive exponential weight per
+coarse step is impossible on B=ceil((log N)^3). For example an
+unweighted margin k(0)<=gamma<1 and a finite influence range R>0
+give k(log(1/gamma)/(2R))<=sqrt(gamma) for 0<gamma<1. Such an R
+must grow at least on the order of 1/[aB log(1/a)] on this sequence.
+This applies to the marked variables with their true law. A fixed
+physical mass corresponds instead to a weight proportional to aB
+per coarse step, and (4) permits it. The exponential rate at that
+physical scale is the unresolved estimate.
+
+5. Recovery with a physical energy weight on the same two boundaries
+
+For a fixed smearing keep spare positive physical time on BOTH sides
+of its support in the positive half. In the physical transfer basis
+write A_F and A_round for its half-period insertion matrices divided
+by sqrt(Z), whose Hilbert--Schmidt norm is the reflected norm. Put
+D=A_F-A_round, and let L act on entries by (L D)_ki=(E_k-E_i)D_ki.
+Choose s>0 strictly smaller than both spare buffers. Translate BOTH
+observables forward or backward by the physical time s_N=a floor(s/a),
+or floor(s/a) fine time steps. The two insertion
+differences are exactly exp(-s_N L)D and exp(s_N L)D, as seen by
+moving the corresponding transfer powers between the two ends of the
+half-period kernel. The centered version obeys the same identity,
+since the identity-source matrix is diagonal.
+
+Both translated errors converge to zero in Hilbert--Schmidt norm at
+each fixed sufficient period. To see this, use the same four-term
+Riemann proof as in (1) with the anchors translated together. The
+rounded anchors in this verification need not be on the original
+grid after the translation. Their separation from the corresponding
+translated fine anchors is still O(aB). The shifts tend to +s or -s.
+The source and its reflection remain separated on one fixed compact,
+and the count for strips about coordinate ties is uniform under the
+two shifts. No assertion of operator-norm continuity of an unbounded
+transfer inverse has been used.
+
+Consequently for EVERY fixed k>=0 and 0<=s'<s,
+
+    ||(1+|L|)^k exp(s'|L|) D||_HS -> 0.                            (5)
+
+Indeed for all fine enough meshes and real omega, the square of
+(1+|omega|)^k exp(s'|omega|) is bounded by a fixed constant times
+exp(2s_N omega)+exp(-2s_N omega). Summing (5) follows from the two
+translated Grams. In particular the marked source recovers the
+original finite-period energy-difference quadratic form, including
+the |L|^(1/2) seminorm, on each fixed buffered smearing. For example
+the difference between the two unnormalized forms for |L| tends to zero:
+apply Cauchy--Schwarz to the difference of squared seminorms. The
+necessary bound on the original seminorm follows from the translated
+source bounds by the same argument. The estimates apply in the
+prescribed mesh-first order, with the source fixed. Comparable
+separate energies E_k and E_i can be large while their difference
+is small. Equation (5) supplies neither a separate bound on those
+two energies nor a contraction uniform over the entire low-energy
+neutral subspace.
+
+BlockedHolonomySourceBounds.lean checks the supporting finite-sum
+tie-strip and opposite-buffer energy inequalities, along with the
+spin and conditional-density bounds used by the reference-link
+analysis. The lattice gauge integration, source recovery theorem
+and ordered limits in this note are analytical arguments.

@@ -1,0 +1,187 @@
+Compact Wilson flux and the cost of additive segment pins
+19 November 2026
+
+Fix all length-B spatial segment products to the identity on every
+fine lattice line and at every time, with aligned block endpoints in
+each coordinate. In the compact SU(2) theory there are configurations
+with nonzero principal curvature averaging exactly 2 pi per tile and
+all fine plaquette prices of order B^(-4). In noncompact Gaussian
+Maxwell theory the ADDITIVE zero line-sum constraints instead give
+a transfer energy lower bound of order 1/(aB). The calculations
+identify a failure of linearization for these original Wilson pins.
+
+1. A uniform Cartan flux satisfying every original compact pin
+
+Let the periodic spatial cube have side N in fine units. Take integer
+B>=2 with B^2 dividing N. Identify SU(2) with the unit quaternions,
+fix any unit imaginary T, and put theta=2 pi/B^2. On every time cut
+use the same links in representatives 0,...,N-1:
+
+       U_1(x)=exp(-T theta x_2),       U_2=U_3=U_0=I.
+
+The exponential is periodic because theta N is a multiple of 2 pi.
+For the orientation +1,+2,-1,-2 each 12 plaquette equals exp(T theta),
+including at either wrapping face. All other plaquettes are identity.
+Use the site gauge transformation U'_i(x)=g(x)^(-1)U_i(x)g(x+e_i),
+
+      g(x)=exp(T theta x_2 x_1) when x_1 is a multiple of B,
+      g(x)=I otherwise.
+
+It is periodic and time independent. On a direction-1 segment from
+x_1=mB to x_1+B the original product exp(-T theta B x_2) is
+cancelled by the endpoint gauge ratio. On a direction-2 segment the
+ratio is I off those x_1 planes; on a plane it is exp(T theta B x_1)
+which is again I. Direction 3 and time are unchanged. This verifies
+all segment constraints for ALL fine transverse coordinates, including
+segments crossing the torus seams. The gauge is Cartan-valued, so it
+also leaves the displayed plaquette matrices unchanged.
+
+Every aligned B by B tile in a 12 plane has group-valued boundary
+holonomy I and sum of the principal plaquette logarithms exactly
+2 pi T. Each nontrivial fine price is
+
+            1-cos(2 pi/B^2) <= 2 pi^2/B^4.                        (1)
+
+The total bare action per time slice is b N^3[1-cos(2 pi/B^2)].
+For instance B on the order of (1+b)^3 makes b times the worst
+single-plaquette price tend to zero. This says nothing about the
+probability or the total free energy of this flux under the pinned
+Wilson law. It demonstrates directly that every elementary plaquette
+can be much smaller than its thermal scale without giving zero
+additive flux on each tile. No noncommutative error estimate is
+needed for the example: the compact Cartan subgroup alone permits
+the 2 pi contribution.
+
+There is a local-in-the-12-plane variant without B^2 dividing N.
+Let B divide N, N>=2B. On the coordinate circle set s_x=1 on
+[0,B), s_x=-1 on [B,2B), zero elsewhere, and f_x=sum_(k<x)s_k;
+also f_N=f_0=0. Similarly define s_y,f_y for coordinate 2.
+Set U_1=exp(-T theta s_x f_y), others I. The only nonzero principal
+flux is theta T s_x s_y: four adjacent B by B tiles have fluxes
+2 pi T,-2 pi T,-2 pi T,2 pi T, with zero net flux on the torus.
+Use g=exp(T theta f_x f_y) at x in B Z, I otherwise. For a direction-1
+segment the exponent theta(f_(x+B)-f_x)f_y in the gauge ratio cancels
+the raw segment exponent. For a direction-2 segment starting at y in
+B Z, both f_x and f_(y+B)-f_y are multiples of B wherever g is used.
+All pin values are I, and each price still obeys (1). This version
+extends through direction 3 and time; it is not a four-dimensional
+compactly supported excitation.
+
+2. The zero block average in noncompact Gaussian Maxwell theory
+
+Replace spatial links by real one-cochains A on a periodic 3D lattice
+with the usual counting inner product. Fix the SUM of A_i to zero on
+every segment in direction i at every fine transverse coordinate.
+The partitions in a direction are the same on every parallel line:
+they may have unequal lengths, with longest segment length L<=2B.
+For F=dA use F_ij(x)=A_j(x+e_i)-A_j(x)-A_i(x+e_j)+A_i(x).
+On each aligned i,j tile at EVERY fixed fine value of the remaining
+coordinate, the sum of F_ij is the oriented sum of the four boundary
+segments. Hence this sum is exactly zero. Write Q for the orthogonal
+projection of each two-form component onto functions constant on
+those tiles. Then QF=0. The spatial harmonic part of A is also
+zero: summing the segment constraints around every line gives zero
+total in each direction.
+
+For every 2-form phi take its three components as site arrays, and
+let grad phi collect ALL ordinary forward differences of all components.
+The tile Poincare inequality, with free ends on each tile, gives
+
+                    ||(I-Q)phi|| <= (L/2)||grad phi||.            (2)
+
+Indeed on an interval of m vertices,
+sum |u-mean(u)|^2 = m^(-1) sum_(s<t)|u(t)-u(s)|^2.
+Bound each difference by (t-s) times the sum of the squared nearest
+increments along [s,t]. For each edge, (t-s)/m<=1 and at most m^2/4
+pairs straddle it. This proves the interval bound m^2/4. Variance
+decomposition on the product of two intervals (and Jensen for the
+derivative of an average) gives at most L^2/4 times the sum of the
+two directional increment energies on a tile. Sum over disjoint
+tiles, perpendicular coordinates and plaquette components to obtain
+(2). Coordinate placement shifts for oriented lattice forms only
+translate the counting arrays.
+
+Let A_T be the orthogonal projection of A onto divergence-free
+one-forms (the harmonic part already vanishes). Thus d A_T=F. Let
+Delta be the positive cubical Hodge Laplacian, which acts componentwise
+as the scalar periodic lattice Laplacian; Delta^+ is its mean-zero
+inverse. For phi=Delta^+F,
+
+      <F,phi>=||grad phi||^2=||A_T||^2.                            (3)
+
+For the last identity, at each nonzero Fourier momentum put
+D_i=exp(i k_i)-1. The exterior differential is exterior multiplication
+by D, its adjoint is contraction by the conjugate D, and
+lambda(k)=sum |D_i|^2. On transverse vectors D* A_T=0, whence
+|d A_T|^2=lambda(k)|A_T|^2. Also F has zero harmonic part.
+This proves (3), with no uniform lower bound on lambda(k) assumed.
+Using QF=0, (2) and (3) now gives
+
+     ||A_T||^2=<F,(I-Q)phi> <= (L/2)||F|| ||A_T||,
+                       ||d A_T||^2 >= (4/L^2)||A_T||^2.           (4)
+
+3. The true temporal kinetic metric of this Gaussian comparison
+
+Use the noncompact spacetime Maxwell action
+ b/2 sum_t [||A(t+1)-A(t)-d alpha_t||^2+||dA(t)||^2],
+where alpha_t is the temporal site potential. Remove its constant
+null direction. Orthogonally split the temporal increment into a
+gradient and its divergence-free projection. Gaussian integration over
+alpha_t removes the gradient part exactly and costs a determinant
+independent of A. The kinetic term left is
+b||A_T(t+1)-A_T(t)||^2/2. This calculation retains the temporal
+gauge integration even though the spatial segment constraints select
+some representatives of ordinary spatial gauge orbits.
+
+More explicitly let V be the linear subspace of allowed spatial A,
+and W=projection_T(V). The kernel of V->W is the subspace of allowed
+gradients. Choose any linear complement of that kernel in V. Changing
+variables to A_T in W has a constant Jacobian, independent of the
+configuration and time; the remaining free gradient volume is fixed
+or quotiented at each cut. Every element of W has zero harmonic
+part and satisfies (4). Thus on W with its ordinary transverse
+metric the potential is exactly ||d A_T||^2, with squared stiffness
+eigenvalues lambda>=4/L^2. W need not be invariant under the original
+unconstrained curl Laplacian; it suffices to diagonalize its compressed
+positive quadratic form on W.
+
+Each resulting oscillator with a symmetric split of its spatial
+action has Gaussian transfer kernel proportional to
+exp[-b(x-y)^2/2-b lambda(x^2+y^2)/4]. Its Mehler parameter gives
+cosh(a E)=1+lambda/2: the ratio of the mixed coefficient to twice
+the negative quadratic coefficient is 1/(1+lambda/2)=sech(aE).
+Tensorization and removal of the null gauge volume yield the gap
+lower bound, whenever there is a nonconstant state,
+
+                 E_min >= (2/a) asinh(1/L).                        (5)
+
+For equal segment lengths B>=3 dividing N, the scale in (5) is sharp
+up to an absolute constant. Take k=(2 pi/B,2 pi/B,0), with component
+A_1=cos(k.(x+e_1/2)), A_2=-cos(k.(x+e_2/2)), A_3=0. The polarization
+is transverse and all B-step sums vanish at every transverse location.
+This field lies in W and is an unrestricted curl-Laplacian eigenvector
+of eigenvalue 8 sin^2(pi/B), hence also an eigenvector of its compression.
+Consequently E_min<=(2/a)asinh(sqrt(2) sin(pi/B)). A centered
+square of this transverse Gaussian mode gives a vacuum transfer state
+of twice that energy if an even observable is desired. Thus the one-
+particle scale really is of order 1/(aB).
+
+If aB tends to zero, this lower bound diverges. It is a statement
+about the noncompact model with ADDITIVE pins on every segment of
+every fine line. For full windings only, L=N and the bound permits
+massless transverse Maxwell modes as the physical side aN grows;
+see PeriodicWilsonSourceCorrelationsWithPinnedLineProducts.txt,
+section 3. On a sparse one-dimensional coarse skeleton the Stokes
+condition QF=0 at every perpendicular fine coordinate need not hold.
+
+The noncompact Gaussian model with only EXPONENTIATED constraints
+would also include nonzero integer tile fluxes. Choosing additive
+zero sums has discarded these contributions. Equations (1) and (4)
+therefore apply to different constraint equations. In actual compact
+SU(2), even a uniform bound b s_p much smaller than one everywhere
+does not imply Q log(U_p)=0 in a common Cartan frame. For a fixed
+weak-coupling Wilson torus the same-fiber spectral comparison in
+CoarseWilsonGraphFibersAndPositivePhysicalTransfer.txt, section 6,
+treats the original group-valued products, retaining all such
+configurations. Their contribution to the physical transfer spectrum
+has not been estimated by (1), and (5) proves no Yang-Mills mass gap.

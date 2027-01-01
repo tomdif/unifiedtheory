@@ -1,0 +1,232 @@
+19 November 2026. A sharp annealed transverse influence and its gradient cost
+
+Use exactly the open spatial row, the one neighboring parallel pin y, the
+retained W, and the actual two-tick positive kernels of
+AnnealedTransverseWilsonInfluenceBetweenPhysicalCuts.txt. Let y,y' be
+independent from their true conditional marginal GIVEN W, with the row
+integrated out. For fixed W,y,y', couple the two conditional row laws
+and count unequal full SU(2) spins. Define I_b(W) as the conditional
+average over y,y' of the minimum expected total count, where b is the
+original Wilson coupling. All coordinates are fine links. This is gauge
+invariant. Each finite-path coupling problem uses a bounded lower
+semicontinuous cost on a compact space and continuous conditional
+densities; equivalently one may use the measurable lower and explicit
+upper comparisons in the proof. Let lambda be the physical Perron value.
+
+If both distances from the changed site to the ends tend to infinity,
+  ||K^(2)[ |I_b-c_inf| ]||/lambda² -> 0,   c_inf=0.2202584738... .    (1)
+For all choices of lengths the upper limit is <=0.221841 in the sense
+that the marked norm of the positive excess over this constant vanishes.
+For a fixed finite row the same conclusion as (1) holds with its own
+Gaussian coefficient below. These statements allow the signed or complex
+amplitudes on the two original physical cuts by kernel domination.
+They do not give a uniform coefficient for arbitrary pairs of pin values
+or for a squared-gradient-weighted change. Section 4 gives a neutral
+counterexample to the last extension in the actual Wilson measure.
+
+1. Gaussian row and a single coupling exact on both arms
+
+On scaled tangent coordinates, for one color component the row precision
+with y FIXED is the tridiagonal Dirichlet matrix with diagonal 6 and
+neighbor entries -1. Let G be its inverse. Including y adds diagonal 6
+and entry -1 to the middle site 0. Thus the marginal variance of y is
+ v=(6-G_00)^(-1). Conditional on y the i-th spin mean has coefficient
+G_i0 y; its variance is G_ii. Each covariance has three identical color
+components. Affine terms may be arbitrary throughout.
+
+For y,y' the expected Hamming cost must be at least the sum of marginal
+TV distances, whose i-th term is 2 Phi(G_i0 |y-y'|/(2 sqrt(G_ii)))-1.
+This sum is attainable. Use maximal reflection coupling first for the
+central normal distributions. Their means differ along the direction
+of y-y'. Match their common part; the unmatched positions are reflections
+in the midplane, with the positive residual on its own side. Given
+the center, propagate along each independent Markov arm. The next
+conditional means are scalar-positive affine functions of the current
+coordinates, with equal isotropic covariance. Couple by matching the
+common Gaussian part and reflecting the residuals. The reflection plane
+at the next site is the deterministic image of the preceding midpoint
+plane under the mean map (translated by its constant). For unmatched
+positions on opposite sides, the signed difference of their output
+densities is nonnegative on the positive side and nonpositive on the
+negative side, regardless of the input distance to its plane. Hence
+mixing these signed differences introduces no cancellation; the residual
+mass remains precisely the TV of the two unconditional one-site normals.
+Matched paths stay matched. Run the two arms independently given the
+coupled center; both marginal row laws and every one-site optimum hold.
+
+Writing k_i=G_i0 sqrt(v/(2 G_ii)), independent y,y' give the mean
+ d_i=(2/pi)[arctan(k_i)+k_i/(1+k_i²)]. To check it, the argument of
+Phi is k_i times a chi_3 variable. In four independent real standard
+normals, this is the probability |Z_0|<=k_i times the norm of the
+remaining three; the direction's first-coordinate density on S³ is
+(2/pi)sqrt(1-u²). Integrating gives the formula.
+
+On the infinite line G_ij=g r^|i-j|, g=1/sqrt(32), r=3-sqrt(8);
+k_i=r^|i| sqrt(g/[2(6-g)]). Then c_inf=sum_i d_i. On a finite row,
+G_00<=g and Corr(i,0)<=r^|i|. For example, the Dirichlet Green function
+is proportional, at i<=j, to sinh(theta(i-l))sinh(theta(u-j)), where
+l,u are the walls and exp(-theta)=r. Dividing by the square roots of
+the two diagonal entries gives the correlation bound; G_00<=g follows
+also by killing the positive walk Green series at the walls. Thus the
+same infinite sum bounds each finite-row cost. The simpler analytic
+upper bound sum_i(4/pi)k_i <=(4/pi)sqrt(g/[2(6-g)])(1+r)/(1-r)
+=0.221840534... is already below one quarter. In contrast an equal
+deterministic tangent shift along one entire neighboring row has linear
+coefficient sum_i G_i0=1/4 in the infinite Gaussian interior. Simultaneous
+equal shifts along all four nonlongitudinal neighboring rows add to one.
+The extra strict margin comes from the independent one-pin redraw and
+Hamming observable and is not a stricter bound on this coherent linear
+response.
+
+2. Why this conditional Gaussian comparison transfers to physical heat
+
+Fix integers d<R-2. Temporarily keep as auxiliary walls the actual
+row spins at +/-R if that far inside the row; stop earlier at the true
+fixed outside endpoint when an arm ends. The hidden tree consists of
+the indicated row interval plus y attached to 0 by its single face.
+Use the known SO(4) face transports along this tree to put all its
+internal bonds into ordinary quaternion dot-product form in one frame.
+Use one unchanged exterior unit staple of site 0 as the common unit
+reference E. No gauge choice or coordinate for any hidden spin enters
+the definition of this frame. All other faces give unit linear staples,
+three or more at every free site, including five at y. Walls contribute
+one more linear term to the adjacent site.
+
+For T>=1 test the O(R) actual plaquette chords of all incident face
+terms of this finite tree, including the bonds to the walls. The
+complement of the test |1-U_p|<=T/sqrt(b) on each such face costs at
+most C R exp(-c T²) in the normalized two-tick operator by the true
+one-plaquette moment of the earlier influence note. If the test passes,
+triangle along the known transports shows every recorded staple and
+every wall in the common frame is within B/sqrt(b) of E, B=C(R+1)T.
+The same bound applies to the W-only event that a recorded staple or
+prescribed short-arm wall violates this conclusion: every hidden
+realization then fails a plaquette test. When walls are sampled from
+their true conditional law given W, the W-average of their conditional
+failure probability costs at most the same operator bound. This uses
+the tower property with the physical endpoints held and is valid when
+they are tested by arbitrary moduli. We only need this deterministic
+upper bound on B and never assume convergence in law of the staples.
+
+For fixed R,T and these good records and walls, make principal-log
+charts at E scaled by sqrt(b). The conditional JOINT law of the
+interval and y converges in TV uniformly to the Gaussian determined by
+the quadratic Taylor action, with its actual affine forcing retained.
+Indeed each chord-square price times b on bounded scaled coordinates
+converges uniformly to half the squared Euclidean difference. The Haar
+Jacobians converge uniformly to the constant Jacobian there. Uniform
+integrable tails follow from the three or more recorded staples near
+E at each site: their total price times b is >=c sum_i |z_i|²-C_R B²
+for the scaled principal logarithms z_i, using the chord lower bound
+2 dist(E,q)/pi. Integrating a fixed product of unit balls gives a
+uniform positive lower bound on the scaled normalizing integral for
+fixed R,B. This proves the TV assertion including Gaussian first
+moments when needed. Each site has precisely six incident faces.
+The Hessian is therefore the stated matrix, independent of the affine
+terms. These estimates are at FIXED R,T before sending b to infinity.
+
+Replace artificially sampled walls in this Gaussian by the reference
+E. Keep any true earlier fixed endpoint as it is. On the central
+window |i|<=d and y, this changes only the means, by at most
+C_d B r^(R-d-1). Indeed after eliminating y the row Green function
+is G+G_.0 G_0./(6-G_00); entries to the inner neighbor of an artificial
+wall have the stated exponential bound by the finite Green formula.
+The pin y's mean changes by one sixth of the middle-site change.
+All these Gaussian marginal covariance matrices have smallest eigenvalue
+bounded below by an absolute constant since the full joint precision has
+bounded norm. TV between the two central Gaussian marginals therefore
+has the same upper bound. This comparison permits averaging the sampled
+walls OUT, without letting y retain information about either wall.
+Writing delta(W) for TV between the true joint central-window-and-y
+law and this ONE reference Gaussian pushed through the charts, its
+normalized marked norm is bounded by
+ C R exp(-c T²) + C_d B r^(R-d-1) + o_(b->infinity,R,T fixed)(1).
+One may use a measurable principal chart with a harmless extension
+outside its injectivity ball: the lost Gaussian tail is part of the
+fixed-R,T error. For a given d send R to infinity with T=sqrt(R)
+after the fine-mesh limit. Both displayed bounds vanish. The finitely
+many short-arm patterns for each R do not affect uniformity.
+
+3. Cost of passing from the fixed central window to the entire row
+
+If two joint probabilities of y and a window differ in TV by delta,
+their y marginals differ by at most delta, and the true-y average
+of the TV of their window conditionals at the same value y is at
+most 2 delta, by inserting the product of the true y marginal and
+reference conditionals. Start with independent true marginals y,y',
+generate their reference window by the Gaussian pair coupling, and
+repair each window marginal by maximal coupling to the true conditional.
+This has error O(delta) per site, also accounting for replacing the
+two pin marginals. Marginalizing the Gaussian coupling on the entire
+reference interval gives the sharp coupling on the central window.
+Conversely the sum of true one-site TVs is a lower bound for any
+coupling and differs from the corresponding Gaussian sum on that
+window by at most C(2d+1) delta. These arguments are conditional on
+W and may be integrated against nonnegative physical cut amplitudes.
+
+Extend the repaired window coupling to each original arm using its
+true Markov conditional given its terminal window spin. For the next
+d sites use the arm coupling that sticks once equal; the chance of
+inequality at any such site is <=the window boundary mismatch chance,
+at most C r^d+C delta(W). On sites further than d beyond the window
+boundary the simultaneous common-suffix construction of the earlier
+influence note has total normalized marked cost <=C exp(-c d) on each
+arm. Its proof there applies to ANY coupling of the two starting
+spins with the correct one-replica marginals, including this repaired
+pair: the thermal distance of both spins to the same unchanged staple
+is paid in their true marginal, and all downstream fields and
+transitions agree. The same suffix coupling sticks at once when the
+boundary inputs agree, so both bounds hold for one choice of extension.
+If an arm ends inside the window, it requires no extension. First
+send b->infinity, then R->infinity as above, then d->infinity. The
+errors O(d r^d)+O(exp(-c d)) vanish. On diverging arms the finite
+Gaussian Green functions converge to the infinite ones, while on
+short arms the uniform upper bound of section 1 applies. This proves
+(1). Sandwiching by remaining normalized transfer powers gives the
+same absolute error in longer heat matrix elements. For a fixed
+physical energy band and fixed total physical duration it also gives
+the limit relative to nonvanishing genuine positive diagonal heat.
+
+4. Squaring a neutral gradient changes the coefficient in the true law
+
+A three-site hidden row with its source attached to the center already
+gives an obstruction. This time test the above minimum Hamming cost
+with the square of f(y,W)-f(y',W). The scalar local observable
+ f(y,W)=min(B_0,b |y-E[y|W]|²)
+is gauge invariant: y and its true conditional mean transform together
+under the two endpoint rotations. In this three-site setting the mean
+is determined by a fixed finite neighborhood. It is also invariant
+under any simultaneous electric center transformation of this record.
+The clipping level B_0 will be fixed and large.
+
+Before clipping, in the conditional Gaussian the difference of the two
+centered squared radii is (y-y').(y+y'-2 mean). The independent sum and
+difference of the two Gaussian draws therefore give a mean squared
+difference, at fixed y-y', proportional to |y-y'|². The radial input
+variable chi_3 is replaced by chi_5 after dividing by the expected
+squared gradient. A finite-row calculation gives at its center
+k_0=1/sqrt(66) and at each leaf k_1=1/sqrt(2310). Consequently the
+ratio of the gradient-weighted Hamming cost to the gradient weight is
+ E[2 Phi(k_0 chi_5)-1]+2 E[2 Phi(k_1 chi_5)-1]=0.27647... .
+It is rigorously >0.27: use exp(-t²/2)>=1-t²/2 in the normal integral,
+E chi_5=8 sqrt(2)/(3 sqrt(pi)), and E chi_5³=6 E chi_5. The lower
+bound is (16/(3pi))[(k_0-k_0³)+2(k_1-k_1³)]>0.27. The Gaussian
+denominator is positive. Dominated convergence as B_0 increases gives
+a FIXED finite B_0 with ratio still >0.26.
+
+The true three-site joint conditional law and its moments converge
+as in section 2, with both endpoints actual fixed pins and no artificial
+walls. This also gives the corresponding expansion of E[y|W] in the
+scaled chart, uniformly on the good finite records with bounded B.
+For the fixed clipped test the bad-record contribution is bounded by
+a constant times its marked norm. Comparing the numerator via the
+sum of one-site TVs yields the same strict lower bound on the limiting
+ratio, for example for the positive stationary law. Thus a coefficient
+below 1/4 for all such squared neutral gradients is false already on
+the honest finite Wilson conditional system. This is a regulator-
+dependent observable and is not asserted to be a fixed continuum
+observable or a low physical-energy vector. For physical transfer
+contraction one would need a justified estimate on the specific
+gradient weights of calibrated states, or another way to control
+coherent changes of the retained fields. The unweighted coefficient
+(1) supplies neither bound on its own.

@@ -1,0 +1,154 @@
+A bounded odd vote on temporal Wilson rectangles at physical time
+19 November 2026
+
+Use the finite spatial SU(2) Wilson transfer P=K/lambda_0 with b
+multiplying 1-Re Tr(U_p)/2. Work on the physical gauge-invariant
+space, with log(1/a) comparable to b and room for O(sqrt(b))
+vertex-disjoint spatial bonds. On a block of J=floor(c sqrt(b))
+ticks, let G_i be the J-by-one rectangle along bond i. The constant
+c>0 below is small and fixed. For each p>1 there is a real class
+function F of k=O_p(J) such rectangles, k odd, with these properties:
+
+  * |F|<=1 at EVERY configuration. Its finite character expansion
+    uses only labels l<=O_p(sqrt(b)) (spin l/2), and every term
+    propagates an odd number of half-integer static pairs for all J
+    ticks. The total absolute coefficient is <=exp(C_p k).
+  * S=K_J[F], the marked normalized Wilson block, obeys ||S||<=1
+    and ||P^J-S||<=a^p. Products over d=floor(T/(aJ)) successive
+    blocks approximate P^(Jd) in norm to <=d a^p=o(1). The actual
+    product of the path marks lies in [-1,1] for every history.
+  * Summing absolute charged contributions loses at least exp(c' k)
+    per block on every fixed physical low band. This loss also occurs
+    on two independent low states after antisymmetrization, if such
+    states exist. The signed sum must be retained to test a gap.
+
+1. A finite spin bit with an almost flat response at identity
+
+Write x(g)=Re Tr(g)/2. Choose a fixed smooth odd nondecreasing map
+from [-1,1] to [-1,1] equal to 1 on [1/2,1], and denote its value
+at x(g) by u(g). Its expansion in t_l=chi_l/(l+1) has an absolutely
+summable coefficient sequence, of sum of absolute values A. For
+example apply Cauchy-Schwarz to the orthonormal central characters
+after one application of 1 minus the S^3 Laplacian. The factor sum
+is sum_l (l+1)^2/(1+l(l+2))^2<infinity.
+
+Convolve u against the central probability density proportional
+to ((1+x(g))/2)^M, for integer M>=1. Call the result u_M. The
+density is a polynomial of degree M in x, hence has no spin labels
+above M by the SU(2) character recurrence. Its normalized Fourier
+multipliers have absolute value <=1. Thus u_M has the same budget A
+and only odd labels l<=M. It is real and |u_M|<=1. Its l=1
+coefficient A_1 tends to 4 int x(g) u(g) dg>0 as M grows.
+
+At every rectangle with x(g)>=3/4, u_M(g)>=1-C exp(-c_0 M)
+with fixed positive constants. Multiplication by an element in a
+fixed ball about identity keeps x>=1/2 there. The smoothing density
+gives the complement of that ball probability <=C exp(-c_0 M):
+its unnormalized mass there decays exponentially in M, while its
+normalization is >=c M^(-3/2) by the ball of radius 1/sqrt(M).
+
+2. Bounded vote and its entire charge expansion
+
+Given the k rectangles, introduce independent signs with means
+u_M(G_i). Let F be the expectation of the sign of their sum. Odd k
+excludes ties. This defines a deterministic multilinear polynomial
+in those k means, bounded in absolute value by 1. In the Walsh
+expansion of Boolean majority, F=sum_D c_D prod_(i in D) u_M(G_i),
+where c_D are its Fourier coefficients under independent fair signs.
+Only odd-size D occur, and sum_D c_D^2=1. On expanding into SU(2)
+characters the total absolute coefficient is therefore at most
+
+           sum_D |c_D| A^|D| <= (1+A^2)^(k/2).                     (1)
+
+The support consists entirely of tuples with an odd number of odd
+labels, the rest zero. There are at most (M+1)^k tuples. For each
+tuple the open-block transfer is the compression I_l^*(K_l/lambda_0)^J I_l
+by the two endpoint link matrices. See section 1 of
+NeutralWilsonSlabsFromPropagatedStaticPairs.txt for this identity.
+This parity statement is about abstract static representation labels;
+it does not assert an extra gauge symmetry of a rectangular loop.
+
+3. The original Wilson error in operator norm
+
+If at least 3k/4 of the rectangles have x>=3/4, the auxiliary vote
+can be negative only if at least k/4 such independent signs fail. Its
+probability is <=2^k (C exp(-c_0 M))^(k/4). On the other configurations
+sum_i s(G_i)>=k/16, where s=1-x. The quaternion chord inequality
+gives sum_i s(G_i)<=J sum_(k strips) s(U_p). Mark every temporal
+plaquette in the k strips by exp(gamma b s(U_p)), with fixed
+0<gamma<1. As proved in section 2 of the cited slab note this
+entire mark has normalized norm <=[z_((1-gamma)b)/z_b]^(kJ),
+z_b=int exp(-b s(g)) dg. The proof uses the exact weakened one-tick
+convolution and the positive Wilson character multipliers and applies
+against arbitrary unit endpoint functions. Exponential Markov gives
+for the operator bearing the bad-rectangle indicator the bound
+
+        exp[-gamma b k/(16J)] [z_((1-gamma)b)/z_b]^(kJ).           (2)
+
+The ratio tends to (1-gamma)^(-3/2). Choose c sufficiently small
+that (2) is <=exp(-c_1 k sqrt(b)). Take M=ceil(C_2 sqrt(b)) and
+k the next odd integer above K sqrt(b), with fixed constants large
+enough for the required p. The two error bounds and 0<=1-F<=2
+prove ||P^J-S||<=a^p on the fine tail. Also |K_J[F]| is dominated
+against absolute endpoints by P^J, giving ||S||<=1. Telescoping
+with both operators contractions yields the claimed physical-time
+error. These estimates hold on the full sector and for its further
+restriction to the neutral global electric flux.
+
+4. A lower bound on actual absolute charged matrix elements
+
+Write B for the sum of the same compressed charged operators with
+the absolute values of their coefficients. Every summand is a
+positive semidefinite operator. Let f be any unit vector supported
+on physical energies <=E, r=exp(-aE), m_b=I_2(b)/I_1(b). For a
+subset of s matching bonds all with l=1 and all others zero, the
+one-tick form on the equivariant trial I_D f is >=r m_b^s, by the
+one-link multiplier order (1) in WilsonNeutralTransferFromStaticChargeInsertions.txt.
+Spectral Jensen on that unit vector gives a J-tick form >=r^J m_b^(Js).
+
+For completeness let k=2n+1 and c_k=binom(2n,n)/2^(2n).
+For |D|=2j+1 the magnitude of its majority Walsh coefficient is
+
+                   c_k binom(n,j)/binom(2n,2j).
+
+Differentiate majority in one of the coordinates of D using its
+half-difference on the cube. The result is the indicator that the
+other 2n signs sum to zero. Conditional on that event the product
+expectation of 2j specified signs is the coefficient of z^(2j) in
+(1+z)^n(1-z)^n divided by binom(2n,2j), proving the formula.
+The all-fundamental tuple on D has coefficient c_D A_1^|D|.
+There is no other Walsh term with that support because u_M has zero
+constant coefficient. Taking only these positive contributions to
+the absolute sum gives
+
+  <f,Bf> >= r^J c_k x sum_(j=0)^n [k/(2j+1)] binom(n,j) x^(2j)
+           >= r^J c_k x (1+x^2)^n,      x=A_1 m_b^J.               (3)
+
+For fixed E and J,M of order sqrt(b), x is bounded below by a
+positive constant, since m_b=1-O(1/b). As c_k is of order k^(-1/2),
+(3) gives B compressed to this entire low band >=exp(c' k) times
+its identity for all sufficiently fine meshes. Bound (1) gives the
+matching order exp(O(k)) above. Thus the improvement in coefficient
+size over the exponential class function in the slab note is real,
+while using absolute values still incurs an exponential cost.
+
+In fact the limiting coefficient is at least
+4 int |x| 1_{|x|>=1/2} dg=2 sqrt(3)/pi by the S^3 semicircle
+marginal of x. Hence the liminf of k^(-1)log <f,Bf> on the indicated
+band is at least (1/2)log(1+12/pi^2), independently of the chosen
+smooth transition. The finite Walsh coefficient formula was also
+checked by exact enumeration for every odd k from 1 through 13.
+
+If the band contains orthonormal f_1,f_2, Jensen first gives the
+compression of B^d to their span >=exp(c'kd) times identity. Its
+2-by-2 determinant is >=exp(2c'kd). This determinant is the form
+of B^d tensor B^d on the unit antisymmetric pair. Expanding both
+copies and using the triangle inequality lower bounds the sum of
+absolute scalar matrix elements in the individual charged histories
+by exp(2c'kd). At physical T, kd is of order T/a. In contrast the
+actual combined vote operator has norm <=1 at all these times.
+Its exterior-square norm differs by o(1) from exp(-aJd E_1), for
+the first nonvacuum energy E_1. Proving a uniform q<1 for this
+combined norm still requires a signed estimate on the neutral
+dynamics. The argument gives no such q and assumes no continuum
+construction.

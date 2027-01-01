@@ -1,0 +1,24 @@
+import UnifiedTheory.Audit.WilsonTiledForceBounds
+
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.color_skew
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.parallel_trace
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.bracket_transport_error
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.prefix_force_sign
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.skew_cutoff
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.green_product
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.source_coefficient
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.shift_difference
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.adjoint_product
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.kernel_split
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.local_cubic
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.local_square
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.projection_row_cost
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.norm_absorption
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.cutoff_count
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.weighted_contraction
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.force_exponents
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.cutoff_exponents
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.past_obstruction
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.annulus_lower
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.combined_constant
+#print axioms UnifiedTheory.Audit.WilsonTiledForceBounds.coefficient_gain

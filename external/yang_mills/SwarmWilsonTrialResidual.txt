@@ -1,0 +1,314 @@
+AN ORIGINAL WILSON LOOP TRIAL: RESIDUAL CANCELLATION AND CONNECTED CONTROL
+2026-11-16. Eleventh swarm round. Pure SU(2); mass gap UNPROVED.
+
+1. Actual candidate and results
+Separate the temporal coupling beta from the magnetic strength lambda,
+and write the actual product-kinetic representative on physical states as
+ K=w_lambda C_beta w_lambda, w_lambda=exp(-lambda S/2),
+ S=P-W, W=sum_p w_p, w_p=Re U_p, P=3n^3.
+Here C_beta is the product of normalized original SU(2) convolutions.
+The temporal gauge projection is the identity on the gauge-invariant
+trial vectors and observables used below. No physical operator is
+replaced by a Gaussian; kernel computations use this specified product
+representative, not an assertion about an extra gauge-averaged quotient.
+
+Put h1=I2(beta)/I1(beta), h2=I3(beta)/I1(beta), a=h1^4. We construct
+an explicit positive gauge- and center-invariant trial
+
+ phi_2=exp[-t_* lambda S+lambda^2 B],
+ t_*=(1+a)/[2(1-a)], u=lambda/(1-a),                         (1)
+
+where B is a finite sum of known one- and two-plaquette spin networks,
+given in section3. This is a wavefunctional of the original links;
+no new dynamical field is introduced.
+
+The original-Wilson row multiplier r=Kphi_2/phi_2 has no nonconstant
+term through order lambda^2 at FIXED temporal beta. The remaining
+finite-volume Taylor error is explicitly bounded below. More than a
+Taylor statement is proved: in a stated strong-coupling region the
+FULL nonlinear row has a volume-independent connected spatial response
+bound, and the actual trial reference Markov operator has a uniform
+gap. In particular its gap is at least1/8 for isotropic beta=lambda
+in(0,1/32]. The residual-form domination needed for the true physical
+gap is NOT proved. The coefficient growth at weak/intermediate coupling
+and the distinction between connected log-row response and that form
+are kept explicit.
+
+2. Exact first-order cancellation using the Wilson convolution
+For the single-parameter trial phi_t=exp(-t lambda S), direct algebra
+gives the exact identity
+
+ log(Kphi_t/phi_t)
+ =[(t-1/2)lambda-(t+1/2)lambda]P
+  -(t-1/2)lambda W(U)
+             +log E_U exp[(t+1/2)lambda W(V)].              (2)
+
+E_U denotes independent original temporal convolutions on all links,
+conditional on U. Every plaquette uses four distinct fundamental
+representations, so C_beta W=aW. The coefficient of W(U) at order
+lambda vanishes precisely when t=t_* in(1). Consequently, for
+phi_1=exp(-t_*lambda S),
+
+ log r_1(U)=-lambda P
+       +log E_U exp[u(W(V)-aW(U))].                         (3)
+
+This is exact at every lambda, not a weak-field approximation. Jensen
+gives log r_1>=-lambda P. Changing one independent noise link changes
+W by at most8, since four plaquettes meet that link. The bounded-
+differences exponential bound therefore gives
+ log r_1<=-lambda P+8P u^2.
+This last bound is extensive and is NOT a uniform gap certificate.
+
+3. Exact connected quadratic residual and its finite-loop repair
+Under E_U, disjoint-edge plaquettes are independent, even when they
+share a vertex. Thus Var_U W is a sum of self covariances and pairs
+sharing one edge. On n>=4 such pairs share at most one edge.
+
+For one plaquette, w_p^2=(1+chi_adj(U_p))/4, hence
+ Cov_U(w_p,w_p)
+ =[1-h1^8+(h2^4-h1^8)chi_adj(U_p)]/4.                     (4)
+
+For an unordered edge-sharing pair p,q, set F_pq=w_p w_q and let
+ R_pq be its Haar projection in the common link. The SU(2) contraction
+identity gives R_pq=(1/4)Re U_outer, where U_outer is the closed six-link
+contour obtained by removing the shared edge, with its induced
+orientation. The contour can be planar or bent. The two components
+have exact convolution eigenvalues
+
+ C_beta R_pq=h1^6 R_pq,
+ C_beta(F_pq-R_pq)=h1^6 h2(F_pq-R_pq).
+
+Therefore the original covariance is exactly
+ Cov_U(w_p,w_q)
+ =(h1^6h2-h1^8)(F_pq-R_pq)+(h1^6-h1^8)R_pq.                (5)
+
+The quadratic term of(3) is lambda^2 Var_U W/[2(1-a)^2]. Its
+nonconstant part is canceled by adding lambda^2B to log phi, because
+the resulting row correction at this order is lambda^2(C_beta-I)B.
+Explicitly,
+
+ B=b_s sum_p chi_adj(U_p)
+             +sum_{p~q}[b_m(F_pq-R_pq)+b_r R_pq],           (6)
+ b_s=(h2^4-h1^8)/[8(1-a)^2(1-h2^4)],
+ b_m=(h1^6h2-h1^8)/[(1-a)^2(1-h1^6h2)],
+ b_r=(h1^6-h1^8)/[(1-a)^2(1-h1^6)].                       (7)
+
+Every term is gauge invariant and center neutral. Its support is
+one plaquette or the union of two edge-sharing plaquettes. Its Haar
+mean is zero. The inverses in(7) act on explicitly identified finite
+representation modes, not on an unknown interacting operator.
+
+For a planar1-by-2 rectangle, the pure six-edge fundamental component
+of B has coefficient
+ h1^6(1-h1^2)/[4(1-h1^4)^2(1-h1^6)]>0.                    (8)
+A further adjustment of the single scalar t cannot cancel this mode:
+changing t at the next order only adds a single-plaquette component.
+Thus (6) is a concrete repair of a specific original interaction,
+rather than a declaration that the one-parameter ansatz closes.
+
+4. Exact full row and an honest finite-volume Taylor remainder
+For the repaired trial the exact formula is
+
+ log r_2(U)=-lambda P-u a W(U)-lambda^2B(U)
+                         +log E_U exp[uW(V)+lambda^2B(V)]. (9)
+
+Its expansion at lambda0 is
+
+ log r_2(U)=-lambda P
+       +lambda^2 P(1+a)/[8(1-a)]+Rem_3(U).                 (10)
+
+Here is a completely explicit, conservative remainder, so the omitted
+term is not silently identified with the full residual. Each plaquette
+has at most12 edge-sharing neighbors, hence at most6P unordered pairs.
+Set
+ B_max=P[3|b_s|+6(5|b_m|/4+|b_r|/4)].
+For |lambda|<=ell, put L=P/(1-a)+2ell B_max. Then
+
+ |Rem_3(U)|<=|lambda|^3[(4/3)L^3+L B_max].                 (11)
+
+To prove it, differentiate log E exp[X_lambda] three times, where
+X_lambda=lambda W/(1-a)+lambda^2B. Its third derivative is
+kappa_3(X_lambda')+3Cov(X_lambda',X_lambda''). Bounds
+|X_lambda'|<=L, |X_lambda''|<=2B_max give8L^3+6L B_max.
+Taylor's integral remainder yields(11). This crude bound grows like
+P^3. It proves finite-volume perturbative cancellation, not a uniform
+bound on the full residual form or a license to set lambda=beta large.
+
+5. Full connected response: a volume-independent original-law estimate
+Formula(9) uses the explicit conditional law
+
+ dmu_U(V) proportional to product_e c_beta(U_e,V_e)
+                             exp[uW(V)+lambda^2B(V)] dV.   (12)
+
+This is an exact original-noise tilt, not the unknown vacuum. A change
+of one neighboring variable changes a one-link conditional log weight
+by oscillation at most4 times its interaction amplitude. The total-
+variation influence is at most tanh(one quarter of that oscillation).
+For the W term each link has12 neighbors and influence tanh|u|.
+
+A convenient symmetric majorant for the additional B terms has row
+sum bounded by lambda^2 L_B, where
+
+ L_B=36|b_s|+360|b_m|+60|b_r|,
+ c_B=12tanh|u|+lambda^2L_B.                                (13)
+
+The constants count actual supports: four self plaquettes per link,
+three other edges and |chi_adj|<=3; at most48 unordered sharing pairs
+containing a fixed link in their union, six other edges and
+|F-R|<=5/4; and at most48 six-edge terms, five other edges and
+|R|<=1/4. The48 count is an upper bound, so double counting is harmless.
+All new interactions have range at most2 in the original plaquette-
+neighbor graph of links. Combining base and added interactions uses
+tanh(x+y)<=tanh x+y for x,y>=0.
+
+Assume c_B<1. The usual finite conditional coupling argument can be
+proved directly: if H is this symmetric influence majorant, a changed
+single-site weight of oscillation d produces disagreement probabilities
+bounded by(I-H)^(-1)d/4 to first order. Coordinate telescoping gives
+ |Cov(A,B_j)|<=osc(B_j)/4 sum_i osc_i(A)(I-H)^(-1)_ij.
+This is the same elementary stationary heatbath coupling derivation
+spelled out in SwarmSpatialMemoryQuotient.txt; no vacuum gap is used.
+
+Let e,f be distinct input links with original plaquette-graph distance
+R>2, and deterministic right velocities v,z. The explicit local terms
+in(9) have no mixed derivative there. Only the normalized expectation
+contributes, and exactly
+
+ D_(e,v)D_(f,z) log r_2(U)=Cov_mu_U(s_e,s_f),
+ s_e=beta D_(e,v)Re(U_e V_e^-1), osc(s_e)<=2beta|v|.
+
+Since an interaction step advances at most two original graph edges,
+symmetry and the row sum give the full nonlinear bound
+
+ |D_(e,v)D_(f,z)log r_2|
+ <=beta^2|v||z| c_B^ceil(R/2)/(1-c_B).                     (14)
+
+This controls an actual connected log-row response uniformly in volume
+and in every input U. It is stronger than an extensive oscillation
+bound. It remains a specified response norm; it is NOT yet the
+one-sided residual multiplication-form bound on r_2-q.
+
+6. A proved actual trial-reference gap at explicit strong coupling
+The trial reference R_phi(U,dV)=K(U,V)phi_2(V)/(Kphi_2)(U)
+is exactly(12) in the product representative. Its invariant law is
+the normalized marginal of the symmetric two-layer density
+ exp[uW(U)+lambda^2B(U)] C_beta(U,V)
+                            exp[uW(V)+lambda^2B(V)].
+It is not phi_2^2 and is not the physical vacuum law h^2.
+
+Changing an input U_e changes just one temporal field, whose conditional
+TV influence is at most tanh beta. Coupling the spatially interacting
+output law with the majorant H therefore gives
+ osc_e(R_phi f)<=tanh beta sum_i (I-H)^(-1)_ie osc_i(f).
+The sum of coordinate oscillations contracts by at most
+
+                    gamma=tanh beta/(1-c_B).               (15)
+
+If gamma<1, every nonconstant eigenfunction has eigenvalue of modulus
+at most gamma: nonzero eigenfunctions are continuous on the compact
+link space, and their finite oscillation seminorm is nonzero. Thus
+the reversible positive reference gap obeys
+ delta_ref>=1-gamma, uniformly in volume. Restriction to the physical
+sector retains this bound, because the trial and row multiplier are
+gauge invariant and the product representative agrees there with the
+actual temporal-gauge transfer.
+
+There is an elementary explicit isotropic range. Bessel positive-series
+comparison gives h1<=beta/4 and h2<=beta^2/24. For0<beta=lambda<=1/32,
+the denominators in(7) imply |b_s|,|b_m|,|b_r|<=1. Therefore
+ c_B+tanh beta
+ <=12beta/[1-(beta/4)^4]+456beta^2+beta <7/8.
+Consequently gamma<1 and
+
+                         delta_ref>=1/8.                   (16)
+
+This proves an actual mixing input for a fully explicit repaired Wilson
+trial. It does not prove the remaining residual-form hypothesis of
+SwarmTrialVacuumComparison.txt. In particular (14) cannot be converted
+to that hypothesis by treating logarithmic derivatives, coarse masses,
+or a trial stationary law as the true vacuum.
+
+7. Weak coupling and anisotropy do not justify extrapolating this bound
+The small-beta expansions are h1=beta/4+O(beta^3),
+h2=beta^2/24+O(beta^4). At large temporal beta, the original S3 Laplace
+integral gives h1=1-3/(2beta)+O(beta^-2), h2=1-4/beta+O(beta^-2).
+Hence
+ t_*=beta/6+O(1), u=lambda beta/6+O(lambda),
+ b_s~-beta^2/1152, b_m~-beta^2/468, b_r~beta^2/108.         (17)
+In particular the rectangle coefficient(8) grows like beta^2/432.
+For isotropic lambda=beta, u~beta^2/6 and the correction in log phi
+is of order beta^4 per loop. The sufficient condition(13) is then
+lost, and (11) is not a small remainder. No weak-coupling conclusion
+is taken from this finite-order lambda expansion.
+
+Temporal anisotropy alone does not fix this particular parameter.
+At tree-level quadratic matching, U_mu=exp(i g a_mu A_mu^a sigma_a/2)
+gives 1-ReTr U_munu/2=g^2 a_mu^2a_nu^2 F_munu^2/8+...
+Matching the coefficient1/2 per unordered continuum field-strength
+pair yields beta_t=4a_s/(g^2a_t), lambda=4a_t/(g^2a_s), so
+ beta_t lambda=16/g^4 and u~8/(3g^4).
+This is only bare quadratic matching, not a renormalized identity.
+Along its weak-coupling trajectory the same connected-control condition
+still fails. It does not rule out a resummed, more nonlocal trial.
+
+8. What was closed and what remains
+The one-parameter Jastrow residual was computed for the actual Wilson
+kernel, its first nontrivial extra interaction identified, and a local
+finite-loop repair constructed. A full nonlinear connected-response
+bound and a trial-reference gap were proved in an explicit original-
+coupling region, with all weights and denominators retained. This is
+not another generic conditional certificate.
+
+The physical residual-form domination, with constants at the infrared
+scale uniformly through intermediate/weak coupling, remains open.
+Neither the strong-coupling reference gap nor cancellation through a
+finite number of loop orders establishes it. Diagnostics and independent
+reviews below check these stated identities; no physical mass is claimed.
+
+There is also a structural limitation of a global codimension-one trial
+certificate. Even for a gapped product K_1^tensor N and an imperfect
+product trial, q_N/lambda0_N=(q_1/lambda0_1)^N tends to zero. Eventually
+q_N lies below the actual second eigenvalue, making a positive
+Q_phi(q_N-K)Q_phi bound impossible. Thus more accurate local row
+coefficients alone need not fix the volume problem. Local spectral
+comparisons or a multidimensional retained space, with its actual
+vacuum amplitudes, remain necessary candidates for the next step.
+
+9. A well-defined next trial and a Gaussian check of its mass parameter
+A possible resummation is the positive gauge-invariant functional
+ Phi_m(U)=exp[-c sum_i <B_i,(-Delta_adj(U)+m^2)^(-1/2)B_i>],
+where B_i(x) is the imaginary part of an oriented plaquette based at x,
+and -Delta_adj(U) is the positive covariant nearest-neighbor Laplacian
+on adjoint vertex fields. At finite compact lattice and m>0, the matrix
+function is smooth and bounded; covariance makes the exponent gauge
+invariant, and center transformations leave it unchanged. All three
+magnetic directions and all three colors remain present. This defines
+a legitimate pure-link trial, not a proof of its reference or physical
+gap and not a new dynamical mass field.
+
+Its Gaussian content is easy to misidentify. In canonically normalized
+transverse free coordinates, choose the coefficient to match the UV
+vacuum. A mode of Laplacian eigenvalue kappa^2 then has trial width
+ Omega(kappa)=kappa^2/sqrt(kappa^2+m^2),
+not sqrt(kappa^2+m^2). Its free local-energy quadratic residual is
+ +(1/2)[m^2 kappa^2/(kappa^2+m^2)]|A_kappa|^2.
+The reference frequency itself tends to zero at small kappa. A different
+trial with width sqrt(kappa^2+m^2) would instead have the compensating
+negative residual -m^2|A_kappa|^2/2. Neither prescription produces a
+free physical gap merely by selecting m. A successful non-Abelian
+argument must control the actual curvature and field-dependent kernel
+contributions to the Wilson residual and the retained dynamics. No
+such domination is assumed here.
+
+10. Reproduction and review
+Run python3 scripts/probe_yang_mills_wilson_trial_residual.py.
+All22 high-level cases pass: twelve continuous SU(2) original-word
+convolution/fusion checks; four exactly enumerated seven-link Q8 patch
+checks of the repaired nonlinear row and its Taylor remainder; and
+six strong-region/large-beta coefficient checks. The Q8 patch is
+explicitly a finite quadrature diagnostic, not the continuous Wilson
+vacuum. Python compilation passes. Parent full analytical review and
+independent interacting_transfer review of sections3--7 both PASS.
+No Lean formalization or continuum spectral certificate is claimed.
+Records: tmp/ym-wilson-trial-residual-diagnostic.json and
+tmp/ym-wilson-trial-residual-verification.json.

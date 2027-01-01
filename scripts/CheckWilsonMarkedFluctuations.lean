@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonMarkedFluctuations
+
+#print axioms UnifiedTheory.Audit.WilsonMarkedFluctuations.split_pair
+#print axioms UnifiedTheory.Audit.WilsonMarkedFluctuations.crossing_count
+#print axioms UnifiedTheory.Audit.WilsonMarkedFluctuations.crossing_bound
+#print axioms UnifiedTheory.Audit.WilsonMarkedFluctuations.surface_sum
+#print axioms UnifiedTheory.Audit.WilsonMarkedFluctuations.tilted_pivot
+#print axioms UnifiedTheory.Audit.WilsonMarkedFluctuations.moment_bound
+#print axioms UnifiedTheory.Audit.WilsonMarkedFluctuations.surface_split
+#print axioms UnifiedTheory.Audit.WilsonMarkedFluctuations.per_cut
+#print axioms UnifiedTheory.Audit.WilsonMarkedFluctuations.cut_average
+#print axioms UnifiedTheory.Audit.WilsonMarkedFluctuations.price_absorption

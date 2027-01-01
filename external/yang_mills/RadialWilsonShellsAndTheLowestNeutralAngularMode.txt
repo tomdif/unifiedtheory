@@ -1,0 +1,166 @@
+Radial transport across disjoint adjoint Wilson shells
+20 November 2026
+
+1. A block-boundary test under the unconditioned Wilson measure
+
+Consider the original homogeneous four-dimensional SU(2) Wilson theory
+on the matched large tori, with the stationary vacuum limit in one
+direction allowed as in BoundaryUniformMesoscopicWilsonPlaquettes.txt.
+Assume the quantitative microscopic rooted Ward, pressure and moment
+bounds used there. The torus has room for its b^30 comparison box,
+b tends to infinity, and b is of order log(1/a). Each spherical
+annulus here contains original lattice links, with an independent
+gauge quotient on each annulus. In fact only their adjoint matrices
+will be observed. There are no paths between the shells in the data
+supplied to either observer, and no conditioned, pinned, or publicly
+transmitted labels.
+
+Let r=floor(b^(1/10000)), η=1/log r and h=1/sqrt(log r). Consider
+concentric four-dimensional lattice shells of relative log thickness
+at most 6η around radii r and exp(h)r. There are scalar readings Z_1,
+Z_2, one in each shell, with mean zero and variance one, satisfying
+
+                    E[Z_1 Z_2] = 1-4h+o(h).                          (1)
+
+The distance between the supports in fine lattice units is comparable
+to r/sqrt(log r) and diverges. This gives a lower bound on the
+maximal L² correlation of the two separately gauge-reduced shell
+records, by one explicit pair of neutral observables. It does not
+follow from a total variation comparison of many small correlations.
+With any fixed log spacing h>0 in place of the shrinking h, their
+correlation tends to exp(-4h). Physical radii ar still shrink here.
+
+2. An angular harmonic that survives the gauge quotient
+
+First use one real Maxwell color in R⁴. Fix a nonzero antisymmetric
+matrix K, for example the generator of rotations in the 12 plane.
+On the unit three-sphere put ξ_ω(v)=〈Kω,v〉. This is a divergence-free
+Killing one-form. It obeys δdξ=4ξ since the Ricci tensor is twice
+the metric on the unit sphere and the Bochner identity on a Killing
+one-form gives Δ_H ξ=2 Ric ξ. For a sphere of radius s the tangential
+connection pullback a_s satisfies d_S a_s=s² times the tangential
+pullback in orthonormal unit directions of the ambient curvature F.
+Consequently the mode
+
+ X(s)=s∫_(S³) A(sω)·Kω dω
+     = (s²/4)∫_(S³) 〈F_tan(sω),dξ(ω)〉 dω                            (2)
+
+depends only on the boundary curvature. Use normalized surface
+measure in both expressions. At a single radius (2) can be defined
+in mean square by radial smoothing and a limit; it does not require
+that every unsmeared component of F restrict to the surface.
+
+Its covariance is exactly v exp(-2|log(s'/s)|), v>0. To see this
+directly, use the independent Feynman-gauge potentials with covariance
+δ_ij/(4π² |x-y|²); the conserved tangential test eliminates the gauge.
+For q=min(s,s')/max(s,s'), expand (1-2q ω·ω'+q²)^(-1) in the
+Gegenbauer polynomials C_l^(1)(ω·ω') q^l. On S³ the components of
+Kω are degree-one spherical harmonics. Only C_1=2ω·ω' contributes;
+its convolution with Kω' is Kω/2 under normalized surface measure.
+The additional factor ss'/max(s,s')² is q. Hence v=∫|Kω|²dω/(8π²)
+in this convention and the covariance ratio is q². At equal radii
+the angular kernel singularity is integrable on the three-sphere.
+Equivalently, the formula defines the mean-square limit. Independent
+Maxwell colors give three independent copies of X. The normalized
+centered squared norm has covariance ratio q⁴ by Wick contraction.
+
+For smooth radial shells choose a nonnegative smooth density φ on
+(-1,1) with integral one and φ_η(u)=φ(u/η)/η. Average X(s exp u)
+against φ_η(u) du. At disjoint log intervals of center separation
+h>2η the vector correlation divided by its one-shell variance is
+
+ exp(-2h) [∫φ_η(u)exp(2u)du][∫φ_η(v)exp(-2v)dv] /
+                 ∫φ_η(u)φ_η(v)exp(-2|u-v|)du dv
+                 = exp(-2h)[1+O(η)].                                 (3)
+
+The variances at the two radii agree. Squaring gives exp(-4h)+O(η)
+for the neutral price. The shell is topologically simply connected.
+Neither winding flux nor a center degree of freedom supplies this mode.
+
+3. An actual adjoint-only SU(2) implementation
+
+Use the curvature expression in (2). In scaled coordinates y=x/s
+the smooth two-form test has components
+  Ψ_η(y)= c |y|^(-2) φ_η(log |y|) [dξ(y/|y|)]_tan ,
+extended by zero outside the annulus. The constant includes the
+factor 1/4, unit sphere area normalization, and the conventional
+two-form inner product. This formula follows by writing the four-
+volume element as |y|⁴ dlog|y| dS. All derivatives through any
+fixed order k are O_k((log r)^(k+1)). For a shell centered at s in
+lattice units, sample the coefficients s^(-2) Ψ_η(z/s) on positively
+oriented plaquettes of each type. Their combined l¹ norm is O(s²)
+or, more crudely, O(s² log r). Use a single deterministic root in
+each annulus and transport every sampled plaquette to that root
+along links in the slightly thicker |log(|x|/s)|<3η shell. Paths
+of length O(s) exist: join along radial segments and a shortest
+great-circle arc at radius s, digitizing within a fixed number of
+lattice spacings. Subdivide such a curve in steps of length at most
+one, round vertices and join by axis steps of uniformly bounded
+length. Loops in a path may be erased. The margin ηs diverges.
+
+Use the transported color vector B'_p=(sqrt(b)/2) Im(U_p²), in
+quaternion conventions, and sum it against these coefficients to
+make X_b(s). Observing its centered squared norm, normalized by
+its standard deviation, defines Z_s. Both the local vector before
+transport and transport by conjugation are unchanged when any link
+is multiplied by its central sign. A site gauge only rotates the
+final vector at the root. Thus Z_s is a function of the separate
+adjoint gauge orbit on that annulus. The measurement never needs a
+relative global color rotation between the two annuli.
+
+For the second and fourth rooted-field moments needed for the
+means and covariances of the scalar readings,
+one may transport the two sums to a common root without changing
+either squared norm. The resulting paths still have length O(s).
+Relative to coordinate paths any resulting closed path can be
+filled by O(s²) elementary faces in an enclosing coordinate chart:
+commute the axis steps and cancel backtracks. By the uniform price
+moments, replacing its color transport costs O_k(s²/sqrt(b)) on
+a bounded rooted curvature product in fixed L^k. With the same
+moments, B'_p differs from sqrt(b) Im U_p by O_k(1/b), since the
+factor relating them is Re U_p. The actual centered expectations
+of products of two and four rooted fields can now be compared
+term by term to the infinite lattice Maxwell curl projection by
+sections 1-3 of GrowingDistanceNeutralPlaquetteEstimate.txt and
+BoundaryUniformMesoscopicWilsonPlaquettes.txt, with
+ε_b=b^(-1/240)(log b)^(1/4). Common-origin averaging is legitimate
+under the stationary translation-invariant law. The total error in
+the fourth-degree expansions is
+  O((s² log r)^4[ε_b+s²/sqrt(b)+1/b]),   s<=C_h r .
+It tends to zero faster than any inverse power of log r on the
+chosen schedule. All augmented stencils fit in the b^(1/16) chart.
+This step uses only moment comparisons under the genuine Wilson law.
+
+For completeness the lattice Maxwell calculation tends to (3) with
+error O((log r)^C/r) in the covariance, for some fixed C. Measure
+length in units r and absorb the rescaling of the second profile
+(s/r between positive fixed bounds) into its test. The covariance
+multiplier of the lattice curl is d(k)d(k)^*/sum|exp(ik_j)-1|²
+where d(k) maps one-forms to two-forms. It is uniformly bounded.
+At rescaled frequency k it differs from its continuum multiplier
+by O(|k|/r) throughout the cube |k_i|<=πr, by Taylor expansion near
+zero and boundedness elsewhere. Poisson summation replaces the
+sampled transform r^(-4)∑_z Ψ(z/r)exp(-ik·z/r) by the periodization
+of Ψhat with period 2πr. Repeated integration by parts for the
+smooth compact profile gives |Ψhat(k)|<=C_j(log r)^(j+1)(1+|k|)^(-j);
+thus the extra periods and the discarded continuum tail give the
+stated error, taking a fixed sufficiently large j. The strength
+normalization r^(-2) in X cancels the spectral volume factor r^(-4)
+in each covariance. Wick's rule transfers this to the neutral price.
+The limiting variances of the price are positive (six v² for three
+independent colors with unweighted squared norm), so normalization
+does not magnify the errors. Equation (3), η=h², proves (1).
+
+4. Why the choice of collar matters
+
+At fixed dilation r→λr, these specific Wilson readings have limiting
+correlation λ^(-4) on the controlled scales. It is compatible with
+a power of radius reproduced by doubling at every step. Conversely
+the two thin, disjoint shells in (1) have maximal correlation tending
+to one despite their diverging separation in fine units. Thus no
+single contraction factor <1 can hold uniformly over such diverging
+sublinear collars for separate adjoint shell algebras throughout
+the weak-coupling scales. A uniform principle at fixed positive
+physical collar width remains compatible with (1), since a r h→0.
+No upper bound for the complete Wilson shell-to-shell operator, or
+positive Yang-Mills mass threshold, is proved by this example.

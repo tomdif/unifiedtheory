@@ -1,0 +1,161 @@
+Physical suppression of separated spatial parity measurements after matched local fills
+19 November 2026
+
+1. The two-sided measurement and the genuine late-state estimate
+
+Use the original stationary four-dimensional SU(2) Wilson transfer
+P=exp(-aH), with price 1-Tr(U_p)/2 and coupling b. There are numerical
+r>0 (a fixed integer), c>0, and sigma=5.38<6 pi^2/11 with the
+following property on sufficiently large aligned even spatial tori.
+Take B marked spatial links on the central cut, lying in separated
+translates of the same fixed large spacetime box, each marked link
+well inside its box. The orientation can be changed by a lattice
+symmetry. Let F be ANY bounded central-cut reading changing sign
+under EACH of the B individual center flips. Its other dependencies
+may be arbitrary. Then
+
+  || P^r M_F P^r || <= ||F||_infty eps_B,
+  eps_B = exp[-c B exp(-sigma b)] + exp[-c b B]                       (1)
+
+for sufficiently large B and b (absolute prefactors can be absorbed
+or retained). M_F denotes multiplication between physical endpoints;
+for a gauge-variant test this is its gauge-averaged compression. In particular
+
+  ||1_[0,E](H) M_F 1_[0,E'](H)|| <= exp[ra(E+E')] ||F||_infty eps_B. (2)
+
+The estimate controls even rare or signed low-energy states at their
+own norm. It uses no bound on the amplitudes of these states. It also
+holds between normalized heat preparations, with the product of
+sqrt(G(s-2ra)/G(s)) for the two respective inputs, for s>=2ra.
+Since the vacuum is the constant vector, (1) implies
+||P^r F||_pi<=eps_B ||F||_infty. The same-cut assumption on F
+matters: the fills can change adjoints on neighboring time slices.
+
+In particular take B comparable to N^2 isolated marked plaquettes
+on a two-dimensional grid of fixed large spacing on a three-torus of
+side N. Pick one link of each plaquette as its mark, and take the
+product of signs of their traces. Its modulus is one a.e.; its
+physical heat norm is already <=eps_B after r ticks. This example
+uses disjoint plaquettes. On the trajectory Na fixed,
+b/log(1/a)->11/(3 pi^2), the inequality sigma<6 pi^2/11 makes
+B exp(-sigma b) grow as a positive power of 1/a. Thus the right
+side of (1) vanishes faster than every power of a. This is an
+improvement for a same-cut reading on the full-history exponent 6
+from MacroscopicMagneticParitiesInTheFullWilsonHistory.txt.
+
+2. The matched pair and the common fair sign
+
+Here is the needed local pair in detail. In a fixed Cartan direction
+start from a single spatial link cochain e of norm one at t=0.
+At time t take the spatial potential theta q^|t| e, with q=1/9 and
+theta=pi/2. Choose a temporal potential subtracting the longitudinal
+(gradient) part of the difference between successive spatial links.
+The orthogonal projection of e to divergence-free spatial cochains
+on Z^3 has squared norm 2/3 and central coefficient 2/3. Indeed
+on the Fourier torus the gradient projection has diagonal symbol
+a_i/(a_1+a_2+a_3), whose integral is 1/3 by permutation symmetry.
+The projection onto gradients belongs to the closure of gradients
+of compactly supported scalar potentials. Truncate the spatial
+scalar potential in this sense, and use a finite truncation of
+q^|t| in time. These operations approximate the full quadratic
+action and the two specified temporal fluxes arbitrarily well.
+They leave every other spatial link on the central cut at identity.
+
+The full quadratic price before truncation is
+
+  theta^2 [2(1+q^2)/(1-q^2)+(2/3)(1-q)/(1+q)] .
+
+The first term sums the four spatial star flux squares at every time.
+The second sums the temporal differences with the transverse norm
+2/3. At time zero replace 2 theta^2 by the exact four-face price 4.
+On the two adjacent temporal plaquettes of the central link, replace
+their combined squared-price bound d^2 by 2(1-cos d), where
+d=(2/3) theta (1-q)=8 pi/27. All other Wilson prices are bounded by
+their quadratic prices. This gives total spacetime price at most
+5.37854 before truncation. For a rational check, at q=1/9 the
+coefficient of theta^2 after subtracting its central 2 theta^2
+is 7/12. Since d^2-2(1-cos d)>=d^4/12-d^6/360 for 0<=d<=1,
+one can bound the total by 4+(7/12)(pi/2)^2-d^4/12+d^6/360
+using a tight rational enclosure of pi. It is <5.3786. The explicit
+finite truncations L=128, T=3 in TwoWilsonFillingsAndTheNecessaryGlobalSignDegree.txt
+section 2 leave the total strictly below sigma, with the joint rational
+bound verified by matched_fill_margin in WilsonFourFaceStarPrice.lean.
+Negate the ENTIRE finite Cartan field to get a second trial of equal
+action. On the central cut their only nonidentity links are +i and
+-i at the central e, exactly related by the center flip.
+
+As in PerimeterThresholdForTheMinimumActionCenterLift.txt section 3,
+condition on all links outside the private interiors of disjoint boxes
+and at both full physical endpoints. The conditional fillings factor.
+On a good box exterior use the same near-flat witness in tree gauge
+for both trials. Multiply its spatial and temporal links by the two
+trial histories and undo the fixed gauge. The two central cuts still
+agree exactly except for the marked central sign. Haar balls of
+fixed sufficiently small radius around the two sets of targets have
+touching price <=sigma for all their fillings. The balls are pairwise
+disjoint as product sets for the two branches. Identify them by
+the fixed Haar-preserving coordinate translations sending the plus
+targets to the minus targets. At the central cut this translation
+is the exact sign flip and fixes EVERY other spatial link. Thus the
+true conditional law dominates a branch of mass p>=c exp(-sigma b)
+in which this sign is fair given paired cap coordinates and branch
+membership. Moreover the complete central-cut adjoints are identical
+on the two sides. This is a probability minorization, not an equality
+of the unconditioned probabilities of the two candidate paths.
+
+3. Cancellation and the physical endpoint estimate
+
+On any exterior with >=B/2 good boxes independently expose their
+minorization flags. If any one succeeds, average its fair sign last.
+Oddness makes the conditional integral of F zero there. Therefore
+the contribution from these exteriors against arbitrary complex
+endpoint vectors is bounded by exp(-pB/2)||F||_infty times the
+unmarked endpoint norm product, by positivity and P contraction.
+On the other exteriors at least floor(B/2) disjoint enlarged boxes
+have a face of price >=epsilon, with fixed epsilon>0, in every filling.
+Choose one such face in each. Padded mixed-face erasure costs at most
+(2+b)^(C B) in norm while the marks give exp(-epsilon b floor(B/2));
+the face choices and box subset cost at most C_box^B. As in section 5
+of the cited perimeter note this is <=exp(-c b B) for large b,B.
+This proves (1). Both estimates concern the original Perron transfer
+with its endpoint factors. Inverting only on the indicated spectral
+bands gives (2).
+
+4. Joint words, the rest of the cut, and a sector exclusion
+
+Let R denote the record of all other spatial links and the adjoints
+of the marked ones. For one neutral binary word S built as the product
+of the B marked plaquette trace signs, multiplication by any bounded
+function of R preserves its required oddness. In the cut law of
+EVERY unit [0,E] vector, (2) bounds the total variation distance of
+(R,S) to its own R marginal with an independent fair sign by
+exp(2raE) eps_B, up to a universal constant. This follows by expanding
+a bounded test in its two sign coefficients. The same argument works
+with R modulo spatial gauge on the physical space.
+
+For either event S=+1 or S=-1, (1) bounds
+||P^r 1_{S=+/-1}P^r|| <= (1+eps_B)/2.
+Hence every unit wavefunction supported on either decision has
+||P^r f||^2<=(1+eps_B)/2, even when its amplitude is unbounded.
+This excludes a bounded-energy state confined to either decision
+on the stated schedule. It does not assert that this decision by
+itself exhausts the physical Hilbert space.
+
+One can also take B comparable to the spatial volume. Use a binary
+linear code with k independent rows and every nonzero combination
+of Hamming weight at least B/4. Such codes exist for k<=c_0 B,
+sufficiently small c_0: for independent fair rows the probability
+of a bad nonzero combination is <=2^k exp(-c_1 B) by the binomial
+tail. The resulting k words are products of the marked plaquette signs.
+For each nontrivial Fourier character, (1) applies to the marked
+subset of size >=B/4. Its coefficient in a bounded joint test of R
+and all words is R-measurable and bounded by the test supremum.
+The total variation error on the same energy band is therefore at
+most C exp(2raE) 2^k eps_(floor(B/4)), relative to the original
+R marginal times k independent fair signs. With k a sufficiently
+small constant times B exp(-sigma b) this tends to zero. For B
+comparable to N^3 the allowed number of fair words grows faster than
+N on the matched trajectory. These fluctuations are present in
+the vacuum as well as in hypothetical soft states. Their suppression
+between physical endpoints leaves the evolution of the surviving
+continuous field open.

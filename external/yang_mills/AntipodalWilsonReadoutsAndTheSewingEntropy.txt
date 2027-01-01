@@ -1,0 +1,204 @@
+Two physical cut readouts give an upper sewing-entropy certificate
+19 November 2026. Original homogeneous SU(2) Wilson action throughout.
+
+1. The actual rectangle and its two-cut law
+
+Use the original raw, gauge-projected, positive Wilson transfer K
+on a periodic spatial N^3 lattice, N>=5. All plaquette couplings
+equal b>0 and every Haar measure is a probability measure. Let
+n>=4 be even and put
+
+ A=K^(n/2),   Z_n=Tr A^2,   Z_(2n)=Tr A^4,
+ R=Z_(2n)/Z_n^2,   H=-log R.
+
+The ordinary n-period torus, with two opposite cuts retained, has
+joint density
+
+                    nu(dx dy)=A(x,y)^2 dx dy/Z_n.
+
+Thus H is the actual rectangular collision entropy. No vacuum
+vector, selected phase, center restriction or altered coupling is
+used. The target geometry has N=2n and physical clock n a.
+
+The same proof sews a SINGLE SPATIAL direction: use the positive
+transfer in that direction, with the original time circle among
+its three transverse sides. For an unequal transverse rectangle
+replace N^3 in the bounds below by its site count V and replace N
+in the winding-error condition by its largest side. All transverse
+sides should be at least five. This is an exact coordinate
+permutation of the original isotropic action, not a change in the
+physical couplings or in the other periods. The cubic notation
+below displays the entropy used by the rectangular seed directly.
+
+For two independent copies of nu, exchanging the right endpoints
+has Hellinger affinity exactly R:
+
+ R=integral A(x,y) A(x',y') A(x,y') A(x',y)/Z_n^2.
+
+The entire interacting bulk has already been integrated into A.
+This is not the overlap of the two unintegrated seam actions,
+whose local fluctuations can make them almost distinguishable.
+
+2. Finite scalar readings and two quantitative inputs
+
+Use the good scalar bins of section 4 of
+ShortScalarWilsonReadingsOnThePhysicalTransfer.txt. They contain
+the complete local trace array and the THREE INDIVIDUAL signs of
+the coordinate winding traces. Include the local frame, face and
+winding threshold flags. The individual winding signs retain all
+spatial center sectors, not only the neutral sector.
+
+Let E_i be the good bins, with positive Haar volumes v_i. Write
+G=union_i E_i. The two inputs from that construction are:
+
+ (a) On every true periodic Wilson path of length at least two,
+     the probability that a specified cut is bad, even conditional
+     on all the other cuts, is at most p.
+
+ (b) For x,x' in one good bin, after vertex gauges alone,
+     exp(-q)<=K(x,z)/K(x',z)<=exp(q), uniformly in z.
+
+An explicit version uses angular SU(2) distance, 0<eta<=1/4,
+delta<=eta/4, and
+
+ d_b=e (3pi^3/8)(1+6b)^3,
+ u=2300 delta/eta^4,           N u<=eta/4,
+ p=3N^3 d_b^2 sqrt(eta)+2(3N^3+3)d_b eta,
+ q=9bN^3 u.
+
+The per-link endpoint log-Lipschitz constant of K is 3b. Integrating
+the first factor of K^r against its remaining positive factors
+shows that (b) holds with the SAME q for A=K^(n/2), independently
+of n. Reflection gives it at the other endpoint as well. Thus on
+each good bin pair E_i times E_j the ratio of the maximum and
+minimum of A is at most exp(2q).
+
+These inputs use only finite-link Haar bounds, deterministic scalar
+reconstruction and the original positive kernel. They do not
+assume weak long-distance correlations.
+
+3. A normalized observed law at the physical separation
+
+Set
+
+ g=nu(G times G)>=1-2p,
+ P_ij=nu(E_i times E_j)/g,
+ B_ij=sqrt(P_ij),
+ R_read=sum_(i,j,k,l) sqrt(P_ij P_kl P_il P_kj),
+ H_read=-log R_read.
+
+Assume p<1/2. P is the actual normalized joint reading law given
+only that the TWO DISTINGUISHED cuts are good. It is symmetric,
+and sum P_ij=1. There is no requirement that any intervening cut
+be good. B is the entrywise square root, not a matrix square root.
+It need not be positive semidefinite. Nevertheless
+
+            R_read=Tr[(B B*)^2]=Tr B^4 in [0,1].
+
+Equivalently, for the multiplication indicators M_i and M_G,
+
+ P_ij=Tr(M_i A M_j A)/Tr(M_G A M_G A).
+
+Every quantity on the right is a positive insertion in the SAME
+original n-period torus. The unknown raw Z_n cancels; neither
+Z_(2n) nor a ground-state normalization is needed to specify P.
+
+The following upper certificate holds on the unmodified rectangle:
+
+ H <= H_read+4 log cosh(q)-2 log g
+   <= H_read+4 log cosh(q)-2 log(1-2p).                         (1)
+
+The error is O(q^2+p). In particular there is NO factor n in (1).
+
+4. Proof by a positive half-transfer compression
+
+Compress A to the orthonormal Haar vectors 1_(E_i)/sqrt(v_i), and
+denote the finite matrix by C. Explicitly
+
+               C_ij=sqrt(v_i v_j) average_(E_i times E_j) A.
+
+It is positive semidefinite, being a genuine compression of A.
+Its ordered eigenvalues are bounded by those of A, so
+
+                         Tr C^4<=Tr A^4.
+
+For any positive scalar variable X in [l,h],
+
+ (E X)^2/E X^2 >=4lh/(l+h)^2.
+
+Indeed X^2<=(l+h)X-lh; minimizing the ratio of the squared mean
+to this upper bound gives the minimum at 2lh/(l+h). If h/l is
+at most exp(2q), then E X/sqrt(E X^2)>=sech(q).
+
+Apply this to A on every bin pair with its conditional product
+Haar measure. Since
+
+ v_i v_j average_(E_i times E_j) A^2=g Z_n P_ij,
+
+one obtains the entrywise bound
+
+                  C_ij>=sech(q) sqrt(g Z_n) B_ij.
+
+Every term in the four-cycle expansion of Tr C^4 is nonnegative.
+Consequently
+
+ Tr A^4>=Tr C^4>=sech(q)^4 g^2 Z_n^2 R_read.
+
+Dividing by Z_n^2 and taking logarithms proves (1). The proof
+neither uses an operator norm to control a trace nor introduces
+the number of bins as an error factor.
+
+5. Mutual information and positive relative variance versions
+
+Let r_i=sum_j P_ij be the observed marginal, and define
+
+ I_read=sum_ij P_ij log[P_ij/(r_i r_j)],
+ X_read=sum_ij (P_ij-r_i r_j)^2/(r_i r_j).
+
+Discard zero-marginal labels. These are respectively the actual
+mutual information and chi-square divergence of the two conditioned
+readouts. Their reference is the PRODUCT OF THEIR OWN MARGINALS,
+so independent local cut normalizations are removed exactly.
+
+The product vector sqrt(r_i r_j) has overlap
+f=sum_ij sqrt(P_ij r_i r_j) with B as a unit Hilbert--Schmidt vector.
+The largest squared Schmidt coefficient is at least f^2, hence
+R_read>=f^4. Jensen gives f>=exp(-I_read/2). Also concavity of
+log in the P law gives I_read<=log(1+X_read). Therefore
+
+ H <=2 I_read+4 log cosh(q)-2 log(1-2p)
+   <=2 log(1+X_read)+4 log cosh(q)-2 log(1-2p).                 (2)
+
+X_read is a full relative-variance sum over the observed law. A
+bound on a single observable or on the largest canonical correlation
+does not bound this sum without accounting for all remaining modes.
+
+6. Fine-mesh accuracy and the actual remaining estimate
+
+Along b=O(log N), choose eta=N^(-s), delta=N^(-r). For any fixed
+desired power D, it is enough to take s>2D+8 and r>5s+D+5.
+The sign condition N u<=eta/4 holds eventually, and the additive
+error in (1)-(2) is O(N^(-D)). Only O_D(log N) reading bits per
+fine site are used, together with the three winding bits. This is
+a complete cut array whose number of labels grows rapidly.
+
+At the physical geometry N=2n, it now suffices to certify
+
+ H_read+4 log cosh(q)-2 log(1-2p)
+       <=2log(1+23/2000)-log[1+(23/2000)^2].                    (3)
+
+Alternatively use the mutual information or relative variance upper
+bound in (2). Formula (3) has the exact physical seed implication
+of OneRectangularWilsonBoxUnderPartialSpatialEnlargement.txt.
+It compares the two-cut readout law on the original n-period torus
+directly to the original n versus 2n partition ratio. No retuning,
+repeated retained history, or trial Perron function is substituted.
+
+This is a new upper comparison, not a proof that its observed
+right-hand side is small. ShortScalarWilsonReadingsOnThePhysical-
+Transfer.txt section 4 instead uses a raw one-step bin matrix and
+a good event at every tick, giving an error with a clock factor.
+The present comparison needs just the actual joint probabilities
+at the two physical cuts and avoids that factor. Obtaining a
+uniform infrared upper bound for their COMPLETE observed law is
+still necessary. The mass gap is not established by this note.

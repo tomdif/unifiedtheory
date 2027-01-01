@@ -1,0 +1,202 @@
+20 November 2026 UTC. Interior action scores for an actual Wilson time bridge
+
+1. A physical-slab bound with a one-sided measurement for late preparations
+
+Use the stationary finite-spatial-volume SU(2) Wilson path in open temporal
+gauge. Let b multiply 1-Re, where Re is the normalized fundamental trace.
+On the product of unit quaternion spheres write x_e.y_e=Re(x_e^(-1)y_e),
+U(x) for the whole spatial magnetic action including b, and
+V(x,y)=b sum_e(1-x_e.y_e). Write pi for the stationary cut law and P for
+the full Perron-normalized Markov transfer. Gauge-invariant observables of
+this chain have the physical law. The unconstrained full transfer is
+positive semidefinite too, since the positive one-link Bessel multipliers
+tensorize and the magnetic half-weights multiply on the two sides.
+Use the product round metric, grad_e in the ambient four-dimensional
+tangent realization, and the Laplacian Delta with nonpositive spectrum.
+
+For a real smooth gauge-invariant cut test F use the scalar action score
+
+ S_r=-Delta F(X_r)+
+   <grad F(X_r), grad_r[U(X_r)+V(X_(r-1),X_r)+V(X_r,X_(r+1))]>.
+
+For real cut functions g in H^1(pi), or complex ones by sesquilinearity,
+put I(g,F)=int <grad conjugate(g),grad F> dpi. Let
+
+ A=E[S_0^2],       B=b sum_e <grad_e F, P grad_e F>_pi.             (1)
+
+The last inner products sum the four real ambient components per link.
+They use the temporal-gauge transfer on all cut functions, including
+the components transforming nontrivially under endpoint vertex gauges.
+Their contracted sum is invariant under the remaining time-independent
+gauge. For two raw cut walls at arbitrary integer distance t>=1 let
+
+ V_t(g)=E Var(g(X_0) | X_(-t),X_t).
+
+The same lower estimate applies when only physical wall data are kept,
+since their sigma-field is smaller. Then
+
+ V_t(g) >= |I(g,F)|^2 d_t(A,B),                                    (2)
+
+ d_t= tanh(t theta)/(2B sinh(theta)),    cosh(theta)=A/(2B)
+
+when A>2B>0. At A=2B>0 take d_t=t/(2B), and at B=0<A take d_t=1/A.
+If A=0 the score vanishes and contributes no estimate. All quantities
+are in the interacting Wilson law. In particular d_1=1/A. The factor
+d_t/d_1 is bounded by t for fixed A,B, and tends to t as A/(2B)
+decreases to one for fixed t. Equation (2) does not assume spectral
+support bounded away from zero.
+
+Given the time-slab exterior except cut r, its conditional density on
+that cut is proportional to exp[-U-V_left-V_right] relative to product
+Haar. Integration by parts gives E[S_r | all other cuts]=0 and
+E[conjugate(g(X_0)) S_r]=1_(r=0) I(g,F). Hence every linear combination
+of interior scores has conditional mean zero given the two walls.
+Scores at separation at least two are uncorrelated since the score at
+one time is measurable away from the other. At consecutive times apply
+the same integration by parts with S_(r+1) for the other factor. Its
+only r dependence comes from the mixed Hessian of V. For tangent
+vectors u at x_e, v at y_e that mixed Hessian is exactly -b u.v.
+Therefore E[S_r S_(r+1)]=-B, with B>=0 by full-transfer positivity.
+The variance of an arbitrarily long unweighted time sum gives A>=2B.
+These identities only use the local conditional law and stationarity.
+They apply at infinite stationary time on each finite spatial lattice.
+
+The covariance matrix of the 2t-1 scores is thus tridiagonal with A on
+the diagonal and -B on adjacent positions. Its inverse diagonal at the
+center is d_t. Indeed its central Green function is proportional to
+sinh((t-|r|)theta) with zero Dirichlet values at r=+/-t. The jump
+equation at r=0 gives the displayed coefficient. Linear interpolation
+gives the A=2B case. Cauchy-Schwarz for the centered bridge residual
+against the optimal linear combination gives (2).
+
+For an actual late preparation g=P^j f_0 there is a one-sided raw
+measurement of I at every j>=0. Define
+
+ R_F(x,y)=-Delta F(x)+<grad F(x),grad[U(x)+2V(x,y)]>,
+
+where grad on the right acts on x. The past and future neighboring
+cuts are identically distributed given X_0 by reversibility. Thus
+E[R_F(X_0,X_1)|X_0]=E[S_0|X_0]. The future and past are independent
+given X_0, and E[f_0(X_(-j))|X_0]=P^j f_0(X_0). Consequently
+
+       I(P^j f_0,F)=E[conjugate(f_0(X_(-j))) R_F(X_0,X_1)].        (3)
+
+This uses one original stationary path and includes signed sources.
+A buffered past insertion can be used in place of f_0 at its terminal
+cut by the same conditional expectation. The score measurement requires
+only two slices and no derivative of the Perron eigenfunction.
+
+For any centered g, testing the sum v(X_(-t))+v(X_t) with
+v=P^t(I+P^(2t))^(-1)g bounds V_t(g) above by
+<g,(I-P^(2t))(I+P^(2t))^(-1)g> <= ||g||^2-||P^t g||^2.
+For physical walls with at in a fixed compact subinterval of (0,infty),
+a uniform lower bound rho>0 on d_t |I(P^j f_0,F)|^2/||P^j f_0||^2
+at successive late j therefore gives decay per such slab by 1-rho in
+squared norm. The test F may vary with the cutoff and preparation.
+Equation (3) does not establish that lower bound for the late compact
+diagonal stress source.
+
+A concrete sufficient coherence test is 2B/A >= 1/cosh(1/t). It gives
+t theta<=1 and A d_t=tanh(t theta)/tanh(theta)>=(tanh 1)t, with the
+same conclusion at theta=0. In this case only an order 1/t lower bound
+on |I|^2/(A||g||^2) is needed for a constant physical-slab saving.
+Both parts can be measured separately by (1) and (3).
+
+2. A bare spatial plaquette shear has bridge variance at every wall distance
+
+Let F=sum_p c_p Re U_p on the middle spatial cut, with distinct unoriented
+elementary spatial faces, and A_c=sum_p |c_p|^2. Allow an additive
+constant and complex coefficients. Assume spatial periods >=4 so the
+edge incidences used below have no self-identifications. For b>=1
+
+           V_t(F)>=c A_c/(1+b)^2,       every t>=1,                 (4)
+
+with c absolute. This includes arbitrary spatial smear and signed
+plaquette combinations defining a bare spatial part of a shear. It
+does not identify a temporally buffered full stress with such a sum.
+
+Here is a proof independent of (2). Color the middle-cut links using a
+bounded number k of colors so no spatial face contains two of one color.
+The link conflict graph has bounded degree and greedy coloring suffices.
+For a color C reveal all spacetime links except those cut links. On its
+conditional fiber the remaining link laws are independent tilted Haar
+densities proportional to exp(t_e z), where z is a suitable quaternion
+coordinate and 0<=t_e<=6b. The fixed magnetic and two temporal staples
+give this conditional law in temporal gauge. Each plaquette intersects
+C in at most one link, so F is a constant plus a sum of independent
+affine functions of those quaternions after conditioning.
+
+For any linear form L on a single sphere with tilt s>=0 one has
+
+      Var_s(L)>=c/(1+s) E_s |grad L|^2.                            (5)
+
+For completeness set m(s)=E_s z. The longitudinal variance is m'(s)
+and its gradient energy is E_s(1-z^2)=3m(s)/s by integration by parts.
+Each transverse coordinate has variance m(s)/s and energy 1-m(s)/s.
+Cross terms vanish by rotational symmetry. At zero take the Haar limits.
+At large s the variable s(1-z) has mean and variance tending to 3/2,
+since its density is proportional to u^(1/2)e^(-u)(2-u/s)_+^(1/2).
+Dominated convergence includes the first two moments. The two ratios of
+variance times 1+s to energy tend respectively to 1/2 and 1. Positivity
+and continuity on bounded s prove (5). Real and imaginary parts add.
+
+Conditional variance decreases upon revealing the extra data, so
+V_t(F)>=c/(1+b) sum_(e in C) E |grad_e F|^2. Average over the k colors.
+For each incident face p of e reveal all but its opposite parallel edge j
+when estimating grad_e F. No other face through e uses j. Its contribution
+to the derivative is a three-dimensional orthogonal projection of a
+rotated unit quaternion at j in a fixed left frame. The remaining terms
+are fixed. The conditional tilt at j has three transverse covariance
+eigenvalues m(s)/s >=c/(1+b). The three-dimensional range of the input
+projection intersects the transverse space in dimension at least two.
+This gives E|grad_e F|^2>=c |c_p|^2/(1+b). Average over the bounded
+number of incident faces and sum e. This proves (4), including in the
+stationary path where the conditional law at every interior link is
+the original Wilson conditional law.
+
+The centered bridge residual is an orthogonal projection in path L2;
+its norm is Lipschitz in the cut L2(pi) norm. Thus for any actual
+normalized preparation g the right side lower bound on sqrt(V_t(g)) is
+the supremum over plaquette-linear F of
+
+              [sqrt(c A_c)/(1+b)-||g-F||_pi]_+.
+
+It can vanish for preparations with poor overlap. Equations (2)-(3)
+permit unrelated local or collective tests even then. No positive
+cutoff-uniform estimate for the late compact shear is proved here.
+
+3. All translates can be used in the same lower bound
+
+Take a spatial torus with V vertices and a smooth real cut template F.
+For each lattice momentum k set
+ F_k=V^(-1/2) sum_x exp(-ik.x) F_x,
+where F_x is the translate by x. Let A(k)=E|S_0(F_k)|^2 and define B(k)
+by (1) with complex inner products. Translation invariance makes
+different momenta orthogonal in the score Gram matrix. For each k the
+adjacent-time covariance is -B(k), real and nonpositive by positivity
+of the full transfer on complex ambient components. The conditioned
+bridge residual of the same g can therefore be projected on ALL these
+scores simultaneously. For g=P^j f_0 the result is
+
+  V_t(g) >= sum_k d_t(A(k),B(k))
+               |E[conjugate(f_0(X_(-j))) R_(F_k)(X_0,X_1)]|^2.     (6)
+
+Omit zero-variance modes. The unitary Fourier convention gives this
+sum without dividing the bound by the number of momenta. Equivalently
+one optimizes a spatial smear separately on every interior time cut.
+The optimum can change as the momenta occupied by the preparation
+narrow. Formula (6) requires no lower estimate on any Fourier mode.
+
+There is a reason to retain this freedom after removing the regulators.
+For any positive-time semigroup, if the bottom E_* of the spectral
+support of the source has no atom in its spectral measure, the unit
+vectors exp(-sH)f/||exp(-sH)f|| converge weakly to zero. Their spectral
+weight above E_*+epsilon tends to zero by comparing to the positive
+source mass below E_*+epsilon/2. Against a fixed vector test its
+strictly-above-edge projection on (E_*,E_*+epsilon] tends to zero
+as epsilon decreases to zero, and the prepared state is orthogonal to
+any eigenspace at E_*. Thus a fixed finite bank of fixed Hilbert-space
+tests with bounded coefficients cannot retain a positive late normalized
+overlap in this situation, even if E_*>0. This observation concerns
+fixed limiting tests. It gives no upper bound on (6) with its changing
+optimal smear, or when its score cost itself varies with the regulator.

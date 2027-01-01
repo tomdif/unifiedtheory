@@ -1,0 +1,248 @@
+LOCAL POSITIVE HAAR CELLS: ACTUAL TRANSFER ERROR AND VACUUM NORMALIZATION
+2026-11-16. Ninth swarm round. Physical mass gap UNPROVED.
+
+1. Main result
+The gauge-framed contractible cell geometry of
+GaugeCovariantPositiveCells.txt admits an explicit HAAR conditional
+projection F0. Its weights are known cell volumes, independent of the
+unknown Wilson vacuum. It is positive, orthogonal, gauge and center
+equivariant, and a genuinely finite-range operator on the radius2
+collar. It fixes the Haar constant1, but generally does not fix h.
+
+For the ACTUAL normalized Haar Wilson transfer T, the all-input bound
+is stronger than a comparison with the vacuum-weighted projection:
+
+ ||(I-F0)T||^2<=rho0^2:=81 D0 beta b d^2/pi_number^2,
+ D0=exp(2sqrt(3)b d), d=2/k.                                (1)
+
+For the explicit gauge-covariant three-link block b=3, the constant
+is243 and the fiber rank is(8k^3)^3. At fixed target error epsilon,
+the cell count is O((1+sqrt(beta)/epsilon)^9), and hence O(beta^(9/2))
+at large beta. The theorem keeps the same actual h, temporal gauge
+integrations and physical clock; it does not substitute a model T.
+
+The exact vacuum error is ||(I-F0)h||<=rho0. This is a norm statement,
+not exact vacuum preservation. The unknown masses in different coarse
+cells and the true retained vacuum amplitudes are not computed. An
+explicit strictly positive transfer example below shows why replacing
+them by the Perron state of the instantaneous compression can change
+the vacuum almost orthogonally despite rho0 tending to zero.
+
+2. Exact local definition, weights, and symmetry
+Use the three incoming links at0, the exterior contractible detours,
+and two-anchor Gram--Schmidt frame of GaugeCovariantPositiveCells.txt.
+Write R for the exterior, and C_label(R) for a product of three of
+its gauge-invariant quaternion cells. The exceptional frame set is
+Haar-null; no frame derivative is used. Set
+
+ v_label=integral_(C_label(R)) dU_B,
+ (F0 psi)(U_B,R)=v_label^(-1)
+                       integral_(C_label(R)) psi(V_B,R)dV_B. (2)
+
+All integrals in this note use Haar on B at fixed R. The cell volume
+v_label is independent of R: left multiplication by the exterior
+detours and rotation by the frame preserve Haar. It is a known
+integral of product chart Jacobians over fixed Euclidean cubes.
+Equation(2) is a normalized Haar conditional expectation. Its kernel
+is nonnegative, symmetric, and idempotent. It preserves1 exactly.
+
+The labels are gauge and center invariant, and the retained-exterior
+sigma algebra is stable under both actions. Product Haar invariance
+therefore proves that F0 commutes with those actions. The rank per
+fixed R is exactly(8k^3)^3. Only the nine incoming-link coordinates
+are integrated; all of them remain resolved by the finite cells.
+
+More strongly, (2) depends on exterior variables only through the
+radius2 anchor/detour collar. Thus F0 is a bounded operator on that
+finite collar tensored with the identity outside it. Its locality is
+exact and involves no unknown h. This does not make T, its Schur
+complement, or an iterated retained dynamics a finite-range Markov
+operator. The locality assertion here concerns F0 itself.
+
+3. Direct all-input estimate without a beta-dependent density ratio
+In a dominant-coordinate chart q=(+/-1,x)/sqrt(1+|x|^2),
+x in[-1,1]^3, the Haar Jacobian is proportional to(1+|x|^2)^(-2),
+and |grad_x log J|<=2. The chart derivative has norm at most1.
+For a product cube of side d in3b coordinates, the conditional Haar
+density ratio is at most D0 in(1). Cube Poincare and density comparison
+give, with no boundary restriction on psi,
+
+ ||(I-F0)psi||^2_Haar
+ <=D0 d^2/pi_number^2 sum_(e in B,c)||X_(e,c)psi||^2_Haar.   (3)
+
+All R-dependent rotations preserve the SUMMED nine-color norm. No
+adaptive directional posterior-information estimate is used. The
+actual all-input Haar smoothing theorem gives
+ ||X_(e,c)Tpsi||^2<=27beta||psi||^2.
+Summing its3b directions proves(1).
+
+An integer ceiling of
+ k>=max(1,4sqrt(3)b,18sqrt(e beta b)/(pi_number epsilon))    (4)
+makes D0<=e and rho0<=epsilon. For the gauge construction b=3.
+The general b notation also applies to unframed product cells on a
+chosen b-link block; the explicit local gauge frame here is the
+three-link construction, not an unproved frame for arbitrary B.
+
+If desired, D0 can be reduced to the exact worst-cell Jacobian ratio:
+for each one-link chart cube let r_min^2 and r_max^2 be the minimum
+and maximum of |x|^2 there. Its ratio is
+ [(1+r_max^2)/(1+r_min^2)]^2.
+The product worst-case bound is the b-th power of the largest such
+one-link ratio and is no greater than D0. The simpler D0 suffices
+for all stated rates.
+
+4. Sharp comparison with the exactly vacuum-preserving projection
+Let Gh=h E_pi h^(-1) use the SAME cell geometry and the actual
+conditional law pi=h^2 Haar. On one cell its normalized vector is
+ e_h=h 1_C/sqrt(M_C), M_C(R)=integral_C h^2,
+whereas F0 uses e_0=1_C/sqrt(v_C). Thus
+
+ ||Gh-F0||_cell^2
+       =1-[(E_C^Haar h)^2/(E_C^Haar h^2)].                  (5)
+
+If m<=h<=M on this cell, the elementary inequality
+ h^2<=(m+M)h-mM
+implies (E h)^2/E h^2>=4mM/(m+M)^2. The two rank-one projections
+therefore obey the SHARP bound
+
+ ||Gh-F0||_cell <=(M-m)/(M+m)
+                         =tanh[osc_C(log h)/2].             (6)
+
+Equality is attained by a two-valued h with values m,M and Haar
+probability m/(m+M) for the value M. Smooth densities approach this
+extremizer. The constant is not a linearization assumption.
+
+The original-Wilson pointwise bound |grad_e logh|<=3beta and the
+cube diameter give osc_C logh<=3sqrt(3)beta b d. Hence globally
+
+ ||Gh-F0||<=kappa:=tanh[(3sqrt(3)/2)beta b d].               (7)
+
+The previous bound ||(I-Gh)T||<=eta also implies
+ ||(I-F0)T||<=eta+kappa.
+The direct estimate(1) is substantially better at d~beta^(-1/2):
+the worst-case kappa need not be small there, while rho0 is controlled.
+There is no contradiction: (7) is a worst-case operator comparison
+on ALL inputs, whereas (1) concerns the actual smoothing image of T.
+
+The normalized within-cell actual probability h^2/M_C also differs
+from normalized Haar by total variation at most(M-m)/(M+m).
+To verify it, set z=E h^2 and use the secant bound on |h^2-z|;
+the resulting ceiling is
+ [(M^2-z)(z-m^2)]/[z(M^2-m^2)],
+maximized at z=mM. The same two-valued extremizer attains(6).
+This is shape control INSIDE a fixed cell, not a comparison of the
+probabilities or correlations of DIFFERENT cell labels.
+For two exterior configurations agreeing in the geometric collar,
+the same reference cell is available. Their within-cell probability
+laws then differ by at most min(1,2kappa) in total variation, and their
+normalized rank-one projectors by at most min(1,2kappa). This is only
+a uniform AMPLITUDE bound. It has no factor decaying with the distance
+of the changed exterior links and does not control coarse cell masses.
+
+5. Exact weighted normalization and the unknown retained amplitudes
+The exactly vacuum-preserving Haar kernel is
+
+ (Gh psi)(U_B,R)=h(U_B,R) M_C(R)^(-1)
+                      integral_C h(V_B,R)psi(V_B,R)dV_B.     (8)
+
+Both endpoint factors and the denominator matter. Replacing them by
+the Haar volume gives(2), which preserves a different vector. A row
+normalization using h rather than h^2 would produce the within-cell
+law proportional to h, not the actual pi conditional law. There is
+no local scalar correction in(2) that silently supplies(8).
+
+The quantities M_C(R) are the true unnormalized conditional cell
+masses. Their normalized ratios are M_C(R)/sum_D M_D(R), and their
+square roots are the amplitudes of h in the e_h cell basis. They can
+depend on the entire exterior R. The exact decomposition is
+
+ h=sum_C sqrt(M_C(R)) e_(h,C),
+ F0 h=sum_C [integral_C h/sqrt(v_C)] e_(0,C).                (9)
+
+The within-cell angle controls each coefficient ratio in(9), but
+does not COMPUTE the M_C, compare distant labels, or bound their
+connected correlations. Arbitrarily small shape error does not imply
+spatial decay of influence, a coarse Poincare inequality, or a gap.
+
+6. Actual vacuum control, compression, and the correct memory
+Since Th=h, (1) proves alpha:=||(I-F0)h||^2<=rho0^2. If alpha<1,
+the normalized retained vector h_ret=F0h/sqrt(1-alpha) has
+
+ <h,h_ret>=sqrt(1-alpha),
+ ||h-h_ret||^2=2[1-sqrt(1-alpha)]<=2alpha.                  (10)
+
+It is close to the true h but remains unknown. It is generally not
+the Perron vector of C=F0 T F0 on ran F0. Positivity and Th=h imply
+T>=|h><h|, hence
+
+                 1>=lambda_max(C)>=1-alpha>=1-rho0^2.      (11)
+
+The top spectral value is therefore stable to order rho0^2. Without
+a retained separation, that does not make its eigenvector stable.
+The exact strictly positive compression has its own Perron pair
+(lambda_C,h_C). Dividing by lambda_C and conjugating by h_C makes
+a Markov transfer, but generally changes the vacuum to h_C.
+
+For rho0<1 the true eliminated block is fast:
+ Q(I-T)Q>=(1-rho0)Q, Q=I-F0.
+All exact memory, reconstruction-norm, and physical-time error
+estimates of SwarmRepresentationMemory.txt apply with rho=rho0.
+They retain eta=F0h, restore h by harmonic extension, and keep its
+induced norm. Replacing the exact memory by C^t can lose the vacuum.
+Neither this fast COMPRESSED channel nor(11) proves a full source
+inverse bound or a centered retained gap. All statements concern
+bounded transfer operators; cell jumps do not assert membership in
+the unbounded physical Hamiltonian's form domain.
+
+7. A strictly positive finite example: normalization can switch phases
+This is an information-only operator counterexample, NOT the original
+Wilson transfer. In R4 set
+ a=(1,1,0,0)/sqrt2, a_perp=(1,-1,0,0)/sqrt2,
+ b=(0,0,1,1)/sqrt2, u=cos(phi)a+sin(phi)a_perp,
+with0<phi<=1/4. Put delta=phi^4, epsilon=phi^8, and
+
+ R=|u><u|+(1-delta)|b><b|
+                     +epsilon(|u><b|+|b><u|),
+ T=R/lambda_+(R), F0=|a><a|+|b><b|.                        (12)
+
+Every matrix entry of R is strictly positive; it is PSD because
+1-delta-epsilon^2>0. F0 is the positive conditional Haar average on
+the two two-point cells. The actual Perron state is
+ h=cos(theta)u+sin(theta)b,
+ tan(2theta)=2epsilon/delta, theta~phi^4.
+Moreover
+
+ ||(I-F0)T||=sin(phi)sqrt(1+epsilon^2)/lambda_+(R)~phi.      (13)
+
+The retained matrix, before the scalar lambda_+ normalization, is
+ [[cos(phi)^2,epsilon cos(phi)],
+  [epsilon cos(phi),1-delta]].
+Its top vector is h_C=sin(chi)a+cos(chi)b, with
+ tan(2chi)=2epsilon cos(phi)/(sin(phi)^2-delta), chi~phi^6.
+Consequently <h,h_C>=O(phi^4)->0, while(13)->0. The original
+vacuum mass approaches cell A and the renormalized compressed vacuum
+mass approaches cell B. The within-cell distortion tends to zero.
+This isolates the distinction between known local shape and unknown
+coarse mass. It is not evidence that the same phase switch occurs
+in Wilson Yang--Mills, and it supplies no physical mass-gap obstruction.
+
+8. Verification and remaining task
+The companion probe tests direct Haar-cell constants, the exact
+rank-one angle and probability normalization, positive local kernel
+properties, and the strictly positive Perron-switch family. Actual
+Wilson input is used analytically in(1), not replaced by the models.
+The missing task remains controlling the generated retained dynamics
+and its spatial connected structure at the required physical scale.
+No continuum mass gap or full normalized seam-fiber source inverse
+has been established.
+
+Reproduce with python3 scripts/probe_yang_mills_local_haar_cells.py.
+All14 high-level cases pass: four sharp angle/TV and normalization
+extremizers; six positive rank-two quadrature cases checking the direct
+Haar-cell estimate, true-vacuum loss and compressed eigenvalue; and
+four strictly positive Perron-switch examples. Python compilation
+passes. The model cases are explicitly not the original Wilson vacuum.
+Outputs are tmp/ym-local-haar-cells-diagnostic.json and
+tmp/ym-local-haar-cells-verification.json. Independent interacting_transfer
+analytical review of sections3--7: PASS. Parent full analytical review:
+PASS. No Lean formalization is claimed.

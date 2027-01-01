@@ -1,0 +1,152 @@
+Turning on the homogeneous Wilson magnetic action lowers the first odd shear energy
+20 November 2026. Finite-volume Hamiltonian calculation.
+
+1. The physical transfer rate near the kinetic endpoint
+
+On a periodic cubic spatial lattice of side N>=5 use the gauge-invariant
+subspace of product SU(2) Haar L2. Write chi_l for the character of the
+spin-l/2 representation (unnormalized; its Haar squared norm is 1).
+In particular chi_1(U)=2 Re U. The Wilson Hamiltonian, in the normalization
+of WilsonBridgeSamplingAndTheAnisotropicTransferGap.txt, is
+
+       H_eta = (1/2) sum_e (-Delta_e) + eta sum_p (1-Re U_p).
+
+All elementary spatial faces have the same magnetic coupling. Work at
+zero spatial momentum, odd under interchange of coordinate axes 2 and 3.
+Write Delta_odd(eta) for its lowest energy minus the full vacuum energy.
+At each FIXED N,
+
+                 Delta_odd(eta) = 6 - (11/840) eta^2 + O_N(eta^3).       (1)
+
+This is the physical imaginary-time decay rate of the stationary shear
+F=sum_x[chi_1(U_12(x))-chi_1(U_13(x))] at small positive eta. The compact
+spatial lattice is fixed. The expansion proves a negative change in the
+energy as magnetism increases. It gives no uniform-in-volume error or
+isotropic continuum mass estimate.
+
+2. The isolated kinetic level
+
+The one-link kinetic energy in degree l is l(l+2)/2. Each term in the
+gauge-invariant Peter-Weyl decomposition has an invariant intertwiner
+at every vertex. The subgraph of nonzero link degrees therefore cannot
+have a vertex of degree one. Its nonempty components contain cycles;
+on the simple N>=5 cubic graph there are no cycles of length <4 and
+each simple four-cycle bounds an elementary plaquette. Indeed a four-
+step closed walk has zero displacement without winding, since N>=5.
+To be simple it must use one forward and backward step in each of two
+directions. Thus there are at least four nonzero links and their kinetic
+energy is >=4(3/2)=6. Equality requires precisely these four links all
+in degree one. At their bivalent vertices the invariant contraction is
+unique up to scalar, giving exactly the elementary character chi_1(U_p).
+All such characters are mutually orthonormal by integration over an
+exclusive link. Averaging over spatial translations leaves one sum per
+unoriented coordinate plane, since reversing the loop gives the same
+SU(2) character. Swapping 2 and 3 exchanges planes 12,13 and fixes 23.
+Thus the zero-momentum odd part of the entire energy-six eigenspace is
+one-dimensional, spanned by F. The full vacuum is simple at energy zero.
+
+The kinetic operator has compact resolvent at fixed N, and the magnetic
+perturbation is bounded. Both these simple levels therefore have analytic
+perturbations near zero, in their respective symmetry sectors, and remain
+the lowest in those sectors. Equivalently expand the eigenvalue equation
+on the complementary spectral subspace using its bounded reduced
+resolvent. The positive normalized vacuum h_eta tends in L2 to 1, and the
+unit odd eigenvector tends to F/||F||. Therefore h_eta F creates that
+odd energy from the vacuum with nonzero weight for all small eta; F is
+bounded at fixed N. The transfer heat accordingly has edge Delta_odd.
+
+3. The second-order coefficient with the vacuum energy subtracted
+
+Drop the common constant eta times the number M=3N^3 of plaquettes and
+put V=-(1/2)sum_p chi_p, where chi_p=chi_1(U_p). Write c_p=1 on 12,
+-1 on 13 and zero on 23, and C=sum_p c_p^2=2N^3. Then sum_p c_p=0.
+The vacuum first derivative and the odd first derivative both vanish.
+For the second derivative calculation use coefficients of eta^2 (half
+the second derivative): each squared transition matrix element is divided
+by the unperturbed initial energy minus the intermediate energy.
+
+Since V1=-(1/2)sum chi_p, the vacuum coefficient equals -M/24. For F the
+character identity chi_1^2=1+chi_2 gives
+
+    -2 V F = sum_p c_p chi_2(U_p)
+                      + sum_(p<q) (c_p+c_q) chi_p chi_q.              (2)
+
+The omitted constant is sum c_p=0. The first sum consists of orthogonal
+states at energy 16 (four degree-two links). Each term in the second
+sum is orthogonal to these states by its nonempty center parity on
+individual links. Distinct unordered pairs in the second sum are mutually
+orthogonal for the same reason. A nonempty union of at most four distinct
+elementary faces cannot have empty boundary mod 2: all four edges of any
+one face would need partners, while no other elementary face on this
+lattice shares two edges with it. This parity distinction holds for
+their kinetic spectral components as well.
+
+Each chi_p chi_q has squared norm 1, by integrating the two distinct
+exclusive edge coordinates. For disjoint link sets the product has
+energy 12, including when the faces meet at a vertex. For faces sharing
+an edge there are six unshared degree-one links. At the common edge,
+two fundamental matrices can be in degree 0 or degree 2. Haar-averaging
+the common link projects to degree 0. The SU(2) identity
+int chi_1(AU)chi_1(U^{-1}B)dU=chi_1(AB)/2 gives a simple six-edge
+loop character divided by two. The orientation can be arranged using
+chi_1(W)=chi_1(W^{-1}). Thus the two components have squared norms 1/4
+and 3/4 at energies 9 and 13 respectively. These facts also show directly
+that (2) has no component at energy 6.
+
+In the odd eigenvalue coefficient disjoint pairs contribute the factor
+-1/6 inside the overall 1/(4C). The shared-edge factor is
+-(1/4)/3-(3/4)/7=-4/21, a further -1/42. Since
+sum_(p<q)(c_p+c_q)^2=(M-2)C, the difference of the odd and vacuum
+coefficients is exactly
+
+       7/120 - [sum_(p,q sharing an edge; p<q)(c_p+c_q)^2]/(168 C).
+
+Every face has four distinct edge-sharing neighbors of EACH orientation.
+The adjacency sum of c_q around every face therefore vanishes. Its total
+degree is 12, so the numerator is 12 C. This proves (1): 7/120-12/168=
+-11/840. Analyticity also shows the gap is strictly decreasing throughout
+a sufficiently small positive interval, at each fixed N.
+
+4. A one-face comparison all the way to strong magnetic coupling
+
+There is a second, nonhomogeneous comparison that permits arbitrarily
+large eta. Couple only the 12 face q at the origin by eta(1-Re U_q),
+leaving every link dynamical. The vacuum h_eta depends only on q's four
+links: the unconstrained Hamiltonian separates from all outside free
+rotors and its unique positive vacuum is gauge invariant. Those outside
+links hence remain independent Haar in the true stationary density.
+Put z=<Re U_q>_(h_eta^2). Then z>0 at every eta>0. Indeed after dropping
+the additive eta the vacuum energy is negative, by testing 1+epsilon
+Re U_q with small positive epsilon, whereas it is at least -eta z.
+
+On the adjacent 13 face p, let L_0 be its fundamental character. Replace
+the shared q edge by q's complementary three-edge path to define L_1,
+the corresponding six-link loop character. Use F_alpha=(1-alpha)L_0+
+alpha L_1. The squared norm is (1-alpha)^2+alpha^2+2alpha(1-alpha)z:
+integrating the common three-edge outside path leaves the overlap Re U_q.
+The vacuum mean is zero. The Rayleigh quotient above the vacuum is
+
+      9/2 + (3/2)[(1-alpha)^2+3alpha^2]
+                         /[(1-alpha)^2+alpha^2+2alpha(1-alpha)z].     (3)
+
+For the ground-state transformed Dirichlet form use half the gradient
+squared integrated against h_eta^2. Each of the three outside links is
+in degree one for both terms, contributing 3/2 times the squared norm.
+Inside q the paths have disjoint edges. On each such edge the derivative
+of the character has mean squared length 3 upon integration of the
+outside Haar transporter: its three inserted imaginary directions each
+have Haar squared norm 1. This gives the numerator for q in (3).
+
+Subtract the dressed 23 face constructed by interchanging axes 1,2. Its
+outside link parity differs from that of the first term, a symmetry of
+both the kinetic term and the single-face magnetic weight. Thus the
+norms and energies add and (3) is also the quotient of an axis-exchange-
+odd gauge-invariant state. This comparison uses no spatial translation
+restriction because the coupling at q breaks those translations.
+For 0<alpha<z/(1+z), (3) is strictly below 6, the free first odd energy.
+As eta tends to infinity, z tends to 1. For example a smooth radial
+bump in U_q supported in a cap of radius eta^(-1/4), rescaled to unit
+Haar norm, has total kinetic cost O(sqrt(eta)) on its four links and
+potential cost O(sqrt(eta)). Positivity of the true kinetic energy then
+gives eta(1-z)<=C sqrt(eta). At alpha=1/4 this proves the variational
+upper bound limsup Delta_odd<=45/8 in this single-face model.

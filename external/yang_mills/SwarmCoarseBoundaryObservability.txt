@@ -1,0 +1,400 @@
+EXACT REMOVAL OF THE FINAL RG NOISE AND PHYSICAL BOUNDARY OBSERVABILITY
+2026-11-16. Twenty-second swarm round, noncommuting-sources branch.
+Construction granted. Continuum Yang--Mills mass gap UNPROVED.
+
+1. Main positive result
+
+The final independent SU2 group noise in the ACTUAL RG step causes NO
+loss of the CLOSED physical probe image. It can be removed exactly on
+every finite representation polynomial. After closure, the physical
+image and its reconstruction projection are identical to those of the
+complete random-predictor channel, with ALL tags and fallback branches
+still present. The predictor law may be singular; no density comparison
+to Haar is needed for this theorem.
+
+This does not prove that the predictor channel sees every fine physical
+state. We formulate that remaining question at the actual Wilson time
+boundary, where the physical adjoint really IS a conditional expectation.
+This is different from declaring the global RG Bayesian posterior to
+be an OS adjoint. At fixed finite spatial cutoff, capture of a finite
+physical energy band is equivalent to a positive finite-window boundary
+observability bound. The kernel and finite-probe matrix in that criterion
+are specified in the original stationary law.
+
+The known source budgets and invertibility of the noise do not provide
+the required predictor bound. Finite-cutoff full completeness, a uniform
+relative reconstruction estimate, and the continuum mass gap remain
+unproved. Earlier internal noises cannot be deleted: they feed the
+subsequent nonlinear branch tests and predictors.
+
+Primary definitions are at revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98 under
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/.
+RG/Block.lean44--72 supplies prediction, likelihood, penaltyZ, noise and
+density. Patch.lean148--179 supplies both frame branches and both
+predictor branches. The argument uses those complete definitions.
+
+2. Exact factorization of the actual last noise
+
+Fix one actual step j+1 to j and its actual beta>0. For SU2 put
+t=kernel.penalty*beta>0 and use a(q)=1-Re q. On a finite output edge
+set E define independent central convolution
+
+ (N_t g)(Q)=integral g(V) product_(e in E) n_t(V_e Q_e^-1)dV,
+ n_t(w)=exp[t Re w]/z_t,
+ z_t=integral exp[t Re w]dw=2 I_1(t)/t.                         (1)
+
+Normalized Haar is used. The exp(-t) in the original penaltyWeight
+cancels from penaltyZ, giving exactly(1), not a changed noise law.
+
+Let M_j be the actual random-predictor observable map
+
+ (M_j g)(U)=sum_(site tags s,bond tags r)
+                      likelihood(U,s,r) g(prediction(U,s,r)).   (2)
+
+Unused tags still sum to1. Shared endpoint site tags, eligibility tests,
+all branch probabilities and every fallback are retained in(2). The
+original kernel is EXACTLY
+
+                            P_j=M_j N_t.                        (3)
+
+For a local output g, the sum may first be marginalized over unused
+tags; it must not be replaced by independent edge-predictor mixtures.
+The full input dependency halo of M_j is the same safe halo used for
+P_j in ForwardRGPhysicalTimeBridge. The last independent noise adds no
+input dependency.
+
+For a composite P_(N,j), write A=P_(N,j+1), retaining every earlier
+actual kernel. Then P_(N,j)=A M_j N_t. This note removes N_t only.
+Replacing A by a succession of noiseless predictors would change the
+intermediate input laws and nonlinear branches; it is not justified.
+
+3. Exact inverse on finite gauge-invariant representation polynomials
+
+Index SU2 irreducibles by l=0,1,..., of dimension l+1. Central convolution
+acts on each matrix coefficient by
+
+                        a_l(t)=I_(l+1)(t)/I_1(t)>0.             (4)
+
+For completeness, with Haar class coordinate theta and
+chi_l(theta)=sin((l+1)theta)/sin theta, the scalar coefficient is
+1/(l+1) times the integral of n_t chi_l. The identity
+2 sin theta sin((l+1)theta)=cos(l theta)-cos((l+2)theta), followed by
+I_l-I_(l+2)=2(l+1)I_(l+1)/t, gives(4) and z_t in(1).
+Strict positivity follows directly from the convergent positive series
+
+ I_n(t)=sum_(k>=0) (t/2)^(2k+n)/(k!(k+n)!),  t>0.                (5)
+
+For a finite edge set, a tensor representation polynomial has multiplier
+product_e a_(l_e)(t). Every such multiplier is nonzero. Consequently
+N_t has an EXACT inverse on the algebra of finite representation
+polynomials, with unchanged finite edge support.
+
+The convolution commutes with independent left/right multiplication on
+each link, inversion, complex conjugation and lattice signed symmetries.
+Its inverse on these polynomials therefore preserves gauge invariance,
+the required reflection covariance, and positive-time support. In
+particular, for every finite local gauge-invariant polynomial q,
+
+              P_j(N_t^-1 q)=M_j q,
+       P_(N,j)(N_t^-1 q)=A M_j q.                               (6)
+
+This equality is pointwise in the fine field. It holds on minimizing,
+fallback and boundary configurations alike. It is not an approximate
+deconvolution on a high-probability branch.
+
+If desired, covariance of M_j can also be recovered from the accepted
+covariance of P_j: apply it to N_t^-1 q, use commutation with the gauge
+action, and then approximate continuous functions by representation
+polynomials. No tag-by-tag gauge-equivariance claim is needed.
+
+4. Closed physical images and kernels are unchanged
+
+Use first the actual finite torus with its buffered reflection window.
+Let nu be the law of the random predictor Q after drawing its ACTUAL
+finer input and tags. It may be singular on the product group. For any
+bounded local gauge-invariant g, choose invariant representation
+polynomials q_n converging to g in L2(nu). This is justified as follows:
+continuous functions are dense in L2 of a finite Borel measure on the
+compact product group; matrix-coefficient polynomials are uniformly
+dense in continuous functions; averaging over the compact local gauge
+group preserves locality and polynomial degree and gives the invariant
+approximation. The predictor law is invariant, by actual covariance.
+Equivalently one can perform this approximation on its compact orbit
+space. Absolute continuity of nu is unnecessary.
+
+Conditional Jensen and OS Cauchy--Schwarz give
+
+ ||[A M_j(g-q_n)]||_OS^2
+       <=||A M_j(g-q_n)||_L2(mu_N)^2
+       <=||g-q_n||_L2(nu)^2 ->0.                               (7)
+
+All input cones stay in the permitted positive half. Equation(6) puts
+each [A M_j q_n] in the original noisy-probe span. Conversely every
+noisy probe is A M_j(N_t g), and N_t g is a bounded local invariant
+function. Thus the CLOSED physical spans are equal:
+
+ cl{[P_(N,j)g]}=cl{[A M_j g]}.                                 (8)
+
+The same proof holds in the stationary Wilson application at fixed
+finite spatial cutoff. The established finite-buffer independence then
+makes(8) an equality of its reducing physical spaces K_(j,N), with the
+same projection Pi_(j,N). In particular their optimized reconstruction
+defects and the relative bound Q_j<=eta(I-e^(-a_j H_N)) are identical.
+There is no additional physical error term from the final output noise.
+
+Only a CLOSED span is asserted for a general bounded measurable g.
+An exact bounded inverse N_t^-1 g need not exist. At finite polynomial
+degree the inverse in(6) is exact, but its ordinary norms can be large.
+
+The same conclusion can be phrased directly in terms of conditional
+laws. For any finite, possibly complex measure xi on a product of SU2 groups,
+N_t xi=0 implies xi=0: all tensor Fourier coefficients vanish by(4),
+and the uniformly dense polynomial algebra separates finite measures.
+For invariant tests it is enough to apply this argument to the gauge
+average of xi. Hence adding this noise to a finite predictor window
+cannot create a new zero physical-boundary observation functional.
+Section6 states the relevant boundary functional precisely.
+
+In particular, for ANY finite predictor probability nu, the posterior
+of this final noise alone is injective:
+ C_noise f(v)=N_t(f nu)(v)/N_t nu(v).
+Its denominator is everywhere positive. If C_noise f=0, with
+f in L2(nu), then the finite complex measure f nu has zero convolution
+and hence is zero. This is a special theorem for the independent final
+noise; it does not establish injectivity of the preceding random
+predictor map, or identify the complete Euclidean RG posterior with
+a physical adjoint.
+
+5. Range closure is different from a bounded inverse estimate
+
+Let n=l+1. The positive series(5) gives the elementary bounds
+
+ (t/2)^n/n! <= I_n(t)
+       <=(t/2)^n/n! exp[t^2/(4(n+1))].                          (9)
+
+Thus at each fixed t>0, a_l(t)^-1 grows as
+ I_1(t)(l+1)!(2/t)^(l+1) as l tends to infinity.
+On a simple closed loop of b distinct edges the invariant character
+q_l=chi_l(product_loop U_e) has Haar L2 norm1 and is an eigenfunction
+of N_t with eigenvalue a_l(t)^b. Its inverse has exact Haar L2 norm
+a_l(t)^(-b). There is no bounded inverse on all local invariant L2
+functions, even though the closed physical image in(8) is unchanged.
+
+For finite representation degree one has an explicit bound. If every
+edge label in q has l_e<=L and b=|E|, put
+ alpha_(t,L,E)=min_(0<=l_e<=L) product_e a_(l_e)(t)>0.
+Then
+ ||N_t^-1 q||_L2(Haar)<=alpha^-1 ||q||_L2(Haar).
+The actual noisy output law has density at most u_t^b relative to Haar,
+where u_t=t e^t/(2 I_1(t)). Therefore
+
+ ||N_t^-1 q||_L2(actual noisy law)
+                  <=u_t^(b/2) alpha^-1 ||q||_L2(Haar).           (10)
+
+These are upper bounds for an explicit reconstruction algorithm in
+ordinary norms. They neither imply nor obstruct a physical relative
+energy estimate: the latter depends only on the unchanged closed image.
+Likewise, varying only the final noise at a FIXED input law/predictor
+does not change that image; changing the physical Wilson coupling or
+earlier RG kernels is a different operation.
+
+6. The actual physical boundary observer
+
+Now work ONLY in the actual infinite-time stationary Wilson path law
+at fixed spatial/fine cutoff. Let X_0 be its time-zero spatial field,
+pi(dX)=h(X)^2 dHaar(X), with the true Perron h normalized in L2.
+After the usual ground-state transform, the physical Hilbert space is
+the gauge-invariant part of L2(pi). The actual heat step is its Doob
+Wilson transition P_phys=e^(-a_N H_N). Temporal gauge variables, when
+kept in the augmented path, are integrated in their original conditional
+law. Past and future are independent given X_0.
+
+For a bounded gauge-invariant fine FUTURE cylinder F, the physical OS
+map is therefore exactly
+
+                        JF=E[F|X_0].                            (11)
+
+Indeed the reflected Gram factors, conditionally on X_0, into the
+product of its two conditional means, proving the L2(pi) identity.
+This is a stationary boundary theorem; an isotropic finite torus is
+not silently assigned the prior pi or an unlimited-time semigroup.
+
+Fix a finite buffered future output window W. Draw the entire actual
+input path and all tags used by that window. Let Y_W denote the
+gauge-invariant observation sigma algebra of its NOISELESS random
+predictor values, with earlier RG steps still actual. Shared tags are
+drawn jointly; this is not a deterministic single-branch map. Define
+
+ O_W g(X_0)=E[g(Y_W)|X_0],
+ B_W phi=E[phi(X_0)|Y_W].                                       (12)
+
+These are contractions on the respective ACTUAL probability spaces,
+O_W=B_W*. Equation(11) identifies O_W g with the physical state of
+the corresponding forward random-predictor probe. Thus B_W really is
+its physical adjoint. It is NOT the global posterior C from the entire
+fine field to the RG field. The h^2 boundary prior and all conditional
+fine interactions are retained in(12).
+
+The projection onto the observation algebra avoids assuming that a
+gauge-covariant predictor value itself is a gauge-invariant coordinate.
+One can use its full orbit data or equivalently all invariant local
+polynomials. Enlarging W enlarges this algebra. Independent final noise
+produces the corresponding noisy observer B_W^noise; equations(4),(6)
+and density imply the EXACT equality
+
+                    ker B_W^noise=ker B_W.                      (13)
+
+One direct proof pairs phi with every invariant polynomial of the
+noisy window, then applies its finite inverse N_t^-1 to test every
+invariant predictor polynomial. A signed predictor law weighted by
+phi is finite by L2(pi), so polynomial density finishes the argument.
+This remains valid when the predictor distribution is singular.
+
+Let W increase through all finite buffered future windows and let
+B_infinity be conditioning onto their generated observation algebra.
+The orthogonal complement of the actual coarse physical image is
+
+ K_(j,N)^perp=intersection_W ker B_W=ker B_infinity.               (14)
+
+Equivalently, with D=I-B_infinity*B_infinity, 0<=D<=I,
+
+                    Q_(j,N)=strong-lim_(k->infinity) D^k.        (15)
+
+This follows from the scalar spectral limit x^k->1_{x=1} on[0,1].
+Finite windows give the same formula for their own range complements;
+their kernel projections decrease to Q_(j,N). The powers in(15) are
+auxiliary observation iterations, not physical time and not a mass.
+
+7. A finite-window criterion for low-energy capture
+
+At finite spatial cutoff the original Wilson transfer on the physical
+sector is compact and strictly positive. The kernel is continuous on a
+compact configuration space, and its unprojected kinetic convolution
+has the positive coefficients(4); multiplication by the positive spatial
+weights preserves injectivity on the invariant sector. Therefore the
+physical spectral band
+ E_Lambda=1_[0,Lambda](H_N)H_N
+is finite dimensional for every finite Lambda. Its energies are measured
+with the original a_N clock; coarse translations still use a_j.
+
+The following three statements are EQUIVALENT at this fixed cutoff:
+
+ (i) E_Lambda is contained in K_(j,N).
+ (ii) B_infinity is injective on E_Lambda.
+ (iii) For some finite buffered W and kappa>0,
+       ||B_W phi||^2>=kappa||phi||^2 for every phi in E_Lambda.   (16)
+
+For (i)<->(ii), use(14) AND the fact that K_(j,N) reduces H_N.
+If the band is not contained, its nonzero orthogonal projection into
+K^perp lies in that same band. For (ii)->(iii), injectivity on the finite
+dimensional band gives a positive minimum of ||B_infinity phi|| on
+its unit sphere. The increasing conditional-expectation forms
+||B_W phi||^2 converge to that form. Convergence is uniform on the
+finite-dimensional unit sphere, by polarization and a finite basis.
+The reverse direction follows immediately from(14).
+
+The finite-window kernel in(12) is thus an actual-law sufficient target,
+not an assumption that the nonlinear predictors are injective. It may
+also be tested with finitely many invariant polynomial probes: if
+
+ sum_(alpha=1)^r |<phi,O_W q_alpha>|^2>=kappa||phi||^2
+                                  for phi in E_Lambda,           (17)
+
+then the band is captured. Conversely, if(iii) holds, finite polynomial
+tests suffice after approximation on this finite-dimensional band.
+The same noiseless tests are exact original noisy tests by(6). Applying
+Cauchy--Schwarz with their inverse norms gives the explicit noisy bound
+
+ ||B_W^noise phi||^2
+ >= kappa ||phi||^2 /sum_alpha ||N_t^-1 q_alpha||_L2(noisy law)^2. (18)
+
+This is a quantitative way to retain the noise cost in an ordinary
+finite-window observer. It does not alter the zero-kernel equivalence
+or the physical capture statement. At different cutoffs the band
+dimension, W, kappa and the inverse norms may all deteriorate; no
+uniformity is supplied by their finite-dimensional existence.
+
+There is also a directly sufficient RELATIVE estimate, independent of
+band dimension. Since Q_j vanishes on every O_W range and
+0<=B_W*B_W<=I, one has Q_j<=I-B_W*B_W. Thus an actual conditional
+variance inequality on a dense physical core,
+
+ E Var(phi(X_0)|Y_W)
+       <=eta <phi,(I-e^(-a_j H_N))phi>,                          (19)
+
+would imply the exact band capture below
+ -a_j^-1 log(1-1/eta) for eta>1, by SwarmCoarsePhysicalCompleteness.
+For eta<=1 it would imply full completeness. An estimate with a
+different physical time tau must use tau in this conclusion instead.
+Neither (16) nor(19) is proved for the actual complete predictor here.
+
+Time buffering has a useful precise effect. Shifting a window by a
+physical aligned time s gives O_(W+s)=e^(-s H_N)O_W and
+B_(W+s)=B_W e^(-s H_N), by the actual Markov property. On a captured
+band at energies<=Lambda, (16) therefore retains a lower bound
+kappa e^(-2s Lambda). Closed images remain unchanged, but a stable
+observer can become badly conditioned. This is the physical clock;
+the number of predictor tags or observation iterations is irrelevant.
+
+8. What remains from the original RG and source construction
+
+The previous original-Q_E null theorem allows a future source F to
+be replaced by Q_E F whenever the updated region and its full original
+interaction halo remain in the future. It preserves the physical vector
+and every mixed observation pairing. On the minimizing branch the
+stronger parent regression also preserves the complete RG posterior.
+Those are valid ways to remove physically null fiber fluctuations before
+testing(16)--(19).
+
+They do not say that the resulting conditional boundary representative
+is a function of Y_W. Its exterior dependence can remain. On fallback
+branches M_j is a convex mixture of distinct predictors with input-
+dependent shared tag weights. Injectivity of each group convolution
+cannot undo that mixture or reveal which tag was drawn. The inverse in
+(6) acts only on the independent FINAL noise. A physical observability
+argument must use the complete joint law in(12).
+
+The source calibration reads local Taylor coefficients, and the current
+budgets bound regular localization and one forced source against a
+separate local probe. They do not supply a lower singular value for
+the physical observer on E_Lambda, a relative boundary variance bound,
+or a representation of complete dense smeared source words in its range.
+The exact reflected reconstruction defect in the preceding note is an
+equivalent source-based place to seek that missing control.
+
+The simultaneous SwarmForcedPhysicalDefect now additionally bounds the
+COMPLETE mixed physical density Y_S=E[theta CF|the buffered future
+invariant algebra] in L2 by the original source OS norm A. Its actual
+last-noise score gives weighted gradient energy<=4|S|t^2 A^2 and a
+fixed-scale Haar-Casimir approximation with the displayed density costs.
+These are useful upper bounds on mixed observation rows and permit
+controlled amplitude truncation for bounded trial probes. They do not
+give the lower observation bound(16), nor convert a small ordinary-L2
+tail into a small inverse-coarse-Gram reconstruction defect.
+
+On a finite torus, (3)--(8) and mixed Gram identities hold in their
+nonwrapping windows; (11)--(19) are the separately specified stationary
+boundary interpretation. Passing these results to the accepted continuum
+requires mesh first at fixed physical period and then its accepted volume
+limit, along with the joint OS identification described previously.
+Uniform low-energy capture or dense continuum completeness is not proved
+by a finite-cutoff range closure. Even complete capture would still
+require an independent common physical gap for the retained dynamics.
+
+Owned diagnostic: scripts/probe_yang_mills_coarse_boundary_observability.py.
+Thirteen high-level cases and compilation PASS: three actual SU2 noise
+character/matrix integrations, three complete shared-tag polynomial
+inverse checks, three positive-series inverse-cost checks, and four
+exact rational boundary-observer kernel/range checks. The last four and
+the tag mixtures are finite algebra models, explicitly not the accepted
+nonlinear predictor or continuum theory.
+
+Parent analytical review of sections1--8 PASS; independent interacting-
+transfer and nonflat-measure reviews of sections2--7 PASS. No mathematical
+correction was required. Diagnostic and receipt:
+ tmp/ym-coarse-boundary-observability-diagnostic.json
+ tmp/ym-coarse-boundary-observability-verification.txt.
+All four owned twenty-first-round hashes were revalidated unchanged.
+No background process, earlier artifact, primary source, Lean file,
+remote job, commit or push is changed or left running.

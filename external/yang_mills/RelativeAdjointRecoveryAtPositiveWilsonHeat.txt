@@ -1,0 +1,156 @@
+Local adjoint links recover a normalized Wilson preparation at physical time
+19 November 2026
+
+1. Exact conditional link-sign removal
+
+In the original stationary SU(2) Wilson path let a be the spacing, b the
+bare coupling of order log(1/a), V=N^3 the spatial site count, and M the
+normalized physical transfer. Use the strict-cell compatible spatial
+tori of CenterLiftSwitchingAndAdjointWilsonRecovery.txt. That note's
+(5),(6) apply also on the stationary path by first making the even time
+period large at fixed spatial size. No different action for the
+remaining SO(3) links is used here.
+
+Let h be a bounded vertex-gauge-invariant F of links on a fixed inner
+contractible stencil T. In a concentric link box B with collar R fine
+ticks/steps, write f_R for (4) of that note: fix arbitrary lifts of the
+observed adjoint links on B, average h over all independent link signs
+weighted by all Wilson plaquettes internal to B, with free boundary
+signs, and divide by the same partition sum. This is an explicit bounded
+function of the adjoint links in B. With
+ H_B=sigma(all adjoint links, original SU(2) links outside the interior of B),
+ d=h-f_R, and u=E[d|H_B], the exact conditional sign-switch implies
+
+              ||u||_2^2 <= C_T ||h||_infty^2 exp(-c bR).           (1)
+
+Indeed the pointwise conditional error is bounded by twice the source
+supremum times a conditional crossing probability in the coupled sign
+system. Its average is at most C_T exp(-cbR); its square is bounded by
+itself. The prefactor in the crossing count can be taken proportional
+to the number of possible starting faces in the filled inner stencil,
+with universal constants on sufficiently fine meshes.
+
+The variable u is LOCAL despite the definition of H_B. Given all
+adjoints and exterior lifts, the conditional density of the remaining
+finite sign variables contains only the plaquettes incident on those
+remaining links. Thus u is a function of the adjoints in B and of the
+original links in its one-plaquette boundary, together with f_R.
+It transforms under any reflection with the same parity as h when the
+box prescription is reflected as well. The canonical finite sign sums
+give reflection-covariant versions. Crucially, (1) bounds this conditional
+variable, not ||h-f_R|| in the unreflected single-cut L^2 norm.
+
+2. The complete fine zero-momentum Wilson pseudoscalar
+
+Use the stationary source h_x of FineZeroMomentumWilsonMagneticPseudoscalar.txt.
+Its fixed inner stencil is gauge invariant, real, odd under every spatial
+axis reflection, and ||h_x||_infty<=C b. Set F=V^(-1/2)sum_x h_x.
+Prepare F at tick n>R+C and replace each translated mark by f_(x,R)
+in its own box centered at the same tick. Denote the two resulting
+stationary OS vectors by psi_n and psi'_n,R, the latter formed with the
+actual four-dimensional adjoint marginal and lifted into the same
+Wilson Hilbert space. Their norms satisfy
+
+        ||psi_n||^2=G_b(2n)=<F,M^(2n)F>,
+        ||psi_n-psi'_n,R||^2 <= C R^3 b^2 exp(-c bR).              (2)
+
+For the second inequality condition on the full spatial cut at tick
+zero. In the stationary Markov path the OS squared norm of a
+positive-half path mark is the ordinary squared norm of its conditional
+expectation on this cut: given the full cut the two reflected halves
+are independent with matching laws. The cut is contained in every H_B,
+so the projection of each d_x=h_x-f_(x,R) there agrees exactly with that
+of its local u_x in (1). Their sum need not be conditionally independent.
+
+Bound the ordinary L^2 norm of sum_x u_x before conditioning. Color each
+spatial cycle into O(R) classes of one parity and cyclic separation >CR.
+The Cartesian products give at most C R^3 subarrays. In each subarray,
+the covariance of two distinct parallel layer sums is nonpositive:
+spatial site reflection about their midpoint sends the whole transverse
+sum to its negative on the other side and both supports miss the two
+periodic reflection planes. Drop those covariances and repeat in the
+two remaining spatial directions. This proves
+||sum_(x in I)u_x||^2<=|I| max_x ||u_x||^2 for each subarray I.
+Cauchy-Schwarz when recombining classes gives, after division by V, at
+most C R^3 max_x ||u_x||^2. This proves (2) without a volume prefactor.
+The boxes must embed and the spatial periods are even; no divisibility
+by the growing collar size is required.
+
+For J=floor(b^eta), with 0<eta<1/240, the actual interacting heat
+of this same source satisfies G_b(J)~kappa J^(-15) and
+G_b(2J)/G_b(J)->2^(-15), with kappa>0. Log convexity of the positive
+stationary spectral transform, using the secant between J and 2J,
+therefore yields for all n>=J
+
+                G_b(2n) >= c J^(-15) exp(-C n/J).                 (3)
+
+Fix physical preparation times in a compact interval [s0,s1] inside
+(0,infinity), n=floor(s/a). Choose R=ceil(K s1/(a b J)) for a large
+constant K. Then bR dominates n/J with an arbitrarily large numerical
+factor, as well as log(R^3 b^2 J^15) on this trajectory. Since
+aR=O(1/(bJ))+O(a), the collar fits before the reflection plane and in
+every fixed positive spatial side length at fine mesh. Equations (2),(3)
+give uniformly in these physical reference times and in the available
+spatial volumes
+
+             ||psi_n-psi'_n,R|| / ||psi_n|| -> 0.                   (4)
+
+Both vectors are centered by parity. Their unit normalizations differ
+in Hilbert norm by at most twice the left side. Consequently every
+spectral-projection probability differs by o(1), uniformly over Borel
+energy sets, and all subsequent normalized heats differ by o(1) as
+absolute probabilities, uniformly over later times. For a relative
+comparison of the two heat values at two fixed positive separations,
+apply (2),(3) to each corresponding preparation separately, enlarging
+s1 to contain those references. At an odd separation 2p+1 pair the two
+preparations at p and p+1. Cauchy-Schwarz applies to their norm errors;
+the ratio sqrt(G_b(2p) G_b(2p+2))/G_b(2p+1) is at most exp(C/J)
+by monotonicity and the same log-convex secant estimate on each later
+single-tick slope. The original and adjoint-only operators
+are evaluated with the unchanged intervening Wilson path.
+
+3. A whole class without using an ultraviolet heat asymptotic
+
+There is a second, single-region result for arbitrary nonzero centered
+real gauge-invariant one-slice polynomials F with fixed per-link spin
+bound L, involving m links within a connected region of diameter O(m).
+The coefficients can vary freely with the mesh. This result uses the
+original stationary path or the original matched finite time circle.
+Equations (8),(9) of PositiveHeatCostAndRareSheetHistoriesForWilsonLoops.txt
+give, writing C_F(d) for the corresponding centered heat and r for
+d in the stationary path or min(d,T-d) on the T-tick circle,
+
+      C_F(d)/||F||_infty^2 >= exp[-C_L m(r+1)log(2+b)].           (5)
+
+Use a filled contractible inner box around the region; its number of
+faces is polynomial in m. Formula (1) is thus uniform up to such a
+factor. For a stationary OS preparation at n, a single remote cut and
+the same conditional contraction give squared norm error at most
+poly(1+m)||F||_infty^2 exp(-cbR). On a finite time circle one can
+instead compare two marks at separation d directly. The support of
+either marked box is outside the other one if both intervening times
+exceed 2R plus the fixed-stencil margin. Replacing either mark in turn
+in the ordinary expectation by its f_R uses (6) of the switching note
+against the bounded remote mark. This gives absolute correlation error
+at most C poly(1+m)||F||_infty^2 exp(-c' bR); the same bound pays the
+difference between the original and replacement means if re-centering
+is desired. For the matched OS squared norm when the marked preparation
+lies strictly on one half-circle, conditional expectation on the two
+reflection cuts gives the identical norm proof. Both intervening arcs
+must accommodate the boxes in that application.
+
+For fixed positive physical separations bounded away from both periodic
+coincidences take R of order K m(r_max+1)log(2+b)/b, with K sufficiently
+large, and center both marks in the law in question. If m=o(b/log b),
+the physical collar shrinks, the spatial and temporal boxes fit, and
+(5) makes the error negligible RELATIVE to the actual centered heat.
+This remains true for arbitrarily small unprepared source amplitudes,
+with no new lower norm assumption. The stationary normalized prepared
+vectors and their energy laws obey the analogue of (4). This statement
+does not extend the stationary pseudoscalar estimate (3) to a matched
+finite circle.
+
+This removes uncertainty from the SU(2) link-sign lifts even after
+normalization at positive physical time. It retains all interactions in
+the true adjoint marginal. No mass estimate for that surviving marginal
+or strict contraction of the normalized physical heat follows here.

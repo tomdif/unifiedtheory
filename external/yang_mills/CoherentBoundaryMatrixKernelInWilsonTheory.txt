@@ -1,0 +1,330 @@
+The boundary weight of a Wilson cell and its time-dependent constant modes
+19 November 2026. Analytical proof on finite lattices. Physical gap open.
+
+Question. Conditional correlation estimates divide out the partition
+function of the unobserved links. What interaction does that partition
+function actually put on the observed links? For nearly homogeneous
+boundary data it produces both terms of the non-Abelian matrix
+Hamiltonian. The statements below concern the original compact group
+integral and specify precisely which boundary histories they sample.
+
+1. The cell and its boundary density
+
+Write SU(2) as unit quaternions, identify imaginary quaternions with
+R^3, and put [A,B]=2 A cross B. The Wilson price is 1-Re U_p and its
+coefficient is b. Let R=floor(b^(1/1000)). Use the lattice cube
+[0,R]^4. Freeze the tangential boundary links: a positive i-link is
+frozen if some transverse coordinate is 0 or R. Integrate all other
+links against normalized Haar measure. Give a plaquette in the ij-plane
+weight w_p=2^(-k), where k counts its transverse coordinates equal to
+0 or R. Call the resulting integral Z_b(D) for boundary assignment D.
+If the cube tiles a torus, each global face receives total weight one.
+A free link belongs to a unique cube. Consequently the exact marginal
+density of the boundary network, relative to product Haar and up to a
+constant, is the product of these Z_b. This is the boundary partition
+of BoundarySkeletonDecimation.txt with its boundary-only faces
+distributed among cells. It also applies to a Dirichlet slab with
+half weight on its two outside spatial cuts.
+
+For bounded A_1,...,A_4 in R^3 prescribe every i-link on the boundary
+to equal exp(s A_i), s=b^(-1/4)/R. Then, uniformly on bounded sets,
+
+ log[Z_b(D)/Z_b(1)] = -2 sum_(i<j) |A_i cross A_j|^2 + o(1).    (1)
+
+For commuting A_i the ratio is exactly one for any angles. On a
+periodic lattice (1) is the log density ratio PER CELL, independently
+of the number of cells. In particular it applies to a boundary
+connection carrying a nontrivial commuting periodic holonomy. This
+statement about a density does not assign positive mass to single
+configurations. Part 5 gives a version using positive-measure events.
+
+2. Uniform compact integral estimate used below
+
+Boundary vertex gauge changes preserve Z_b by a change of interior
+variables. On each vertical line with spatial coordinates strictly
+interior, fix the links rising from height 0 through height R-2 to
+one by successively changing gauge at interior vertices. This is a
+forest rooted on the bottom face, with one edge per interior vertex.
+The last link to the top is integrated. Product Haar on the remaining
+free links is the quotient integration formula: successively multiplying
+the neighboring variables by a tree variable preserves Haar and removes
+that variable from the integrand. There is no stabilizer determinant.
+
+Assume in a boundary gauge that eta=sqrt(b) log D satisfies
+||eta||_2 <= R (log b)^C times a fixed constant, with C fixed.
+Norms of link arrays sum over links and three colors. Let d be the
+ordinary oriented lattice curl, use ||u||_w^2=sum w_p |u_p|^2 on faces,
+and put
+
+ H(eta) = (1/2) min_{z|boundary=eta} ||d z||_w^2 .
+
+The minimum is unchanged on fixing the tree entries of z to zero:
+subtract a vertex gradient which vanishes on boundary vertices and
+integrates the given tree entries. Uniformly on these data,
+
+ log[Z_b(D)/Z_b(1)] = -H(eta) + O_C(b^(-13/32)).                (2)
+
+Here and below an asymptotic inequality is for sufficiently large b.
+The following tail and normalization details matter because an additive
+error in a normalized local correlation would not give (2).
+
+In the fixed forest write h=max_boundary angle(D_e), S=sum w_p(1-Re U_p).
+Every free link angle is at most C R^2 sqrt(S)+C R h. To see this
+for a horizontal link, compare to its translated bottom edge using
+the vertical ribbon of at most R faces. Vertical side paths are
+tree paths or boundary paths. For the last free vertical link its
+line product equals that link. Compare that product with the one on
+a spatial side by a rectangle of width <=R, with connectors on the
+top and bottom faces. Each face can be transported to the root and
+used once; the angle of its conjugate is bounded by C sqrt(S)
+because w_p>=1/4. The triangle inequality gives the stated estimate.
+Thus for the entire free log array v,
+ ||v||_2 <= C R^4 sqrt(S)+ C R^3 h. At the allowed h this last
+term is o(b^(-1/2+1/32)). The same argument with oriented sums gives
+the real linear inequality and full column rank of d on zero-boundary,
+zero-tree free cochains.
+
+Truncate the scaled free log array x=sqrt(b) v at ||x||_2=b^(1/32).
+The discarded compact integral is at most exp(-c b^(1/16) R^(-8)).
+The full integral is at least exp(-C R^4 log b - C ||eta||_2^2)
+by putting each free chord in its radius b^(-1/2) Haar ball and using
+the four-edge triangle bound. These exponents leave a power margin.
+For the Gaussian integral its center has norm O(R^4 ||eta||_2+R^3
+max|eta_e|), by comparison with the zero free extension and the linear
+ribbon estimate. The covariance norm is O(R^8) by that same estimate
+at zero boundary. For a standard Gaussian vector of dimension O(R^4),
+the exponential moment of its squared norm at 1/4 is 2^(O(R^4)).
+This gives a superpolynomially small relative Gaussian tail as well.
+
+On the retained ball the complete array has scaled norm O(b^(1/32)).
+Taylor expansion of each four-factor plaquette yields
+ b S = (1/2)||d(x,eta)||_w^2 + O(b^(-1/2) ||(x,eta)||_2^3).
+The constant is dimension independent: the sum of the local cubes
+of norms is bounded by a constant times the cube of the global norm
+by bounded plaquette incidence. The logarithm of the Haar Jacobian
+relative to its value at zero is O(b^(-1)||x||_2^2), from
+(sin |v|/|v|)^2. These estimates compare integrals multiplicatively.
+Completing the square gives one determinant, independent of eta,
+which cancels on division by the identity integral. This proves (2).
+
+For use in evaluating H, let P be orthogonal projection, in weighted
+face norm, onto curls of zero-boundary cochains. For any extension z,
+ 2 H(eta) = ||d z||_w^2 - ||P d z||_w^2.                       (3)
+Every face array constant in x in each orientation lies in ker P.
+Indeed at a free i-link both adjacent ij-plaquettes are present
+and have equal transverse weight. They occur with opposite signs.
+For each orientation the exact sum of cell weights is
+ R^2 [(R-1)+1/2+1/2]^2=R^4.
+
+3. Evaluation of the static boundary data
+
+On the whole cell change gauge by
+ g_x=exp(s x_1 A_1) ... exp(s x_4 A_4),
+ with a link transformed to g_x U_i g_(x+e_i)^(-1).
+Its angle is O(s^2 R) since commuting a single exp(s A_i) past
+the later factors costs O(s^2 R). Thus the scaled full log array z
+has norm O(R). With one consistent face orientation, its scaled
+plaquette logs are b^(1/2) s^2 [A_i,A_j] plus O(b^(-1/4)/R^2)
+pointwise. Indeed the original plaquette is a group commutator,
+with log s^2[A_i,A_j]+O(s^3), conjugated by g_x=1+O(sR).
+Replacing its log by the oriented sum of the four transformed link
+logs costs O(b^(-1/2)/R^2) after scaling. Hence d z is within
+O(b^(-1/4)) in weighted norm of the face array [A_i,A_j]/R^2.
+That array is orthogonal to Ran P. Equations (2),(3) give (1),
+with error O(b^(-1/4)). For commuting inputs g_x removes every
+link exactly. These vertex gauges may be used separately to
+evaluate the scalar Z_b in each tile, including across periodic seams.
+
+4. Time-dependent boundary data at the quantum scale
+
+Set epsilon=b^(-1/3), B=log b. At height k=0,...,R prescribe the
+spatial i-links to have value exp[(epsilon/R) y_i(k)], i=1,2,3,
+where y(k)=y+(k/R)delta and delta=y'-y in (R^3)^3. All temporal
+links are identity. Only the boundary is prescribed in the integral.
+For |y|, |y'|<=B and |delta|<=sqrt(epsilon) B, uniformly,
+
+ -log[Z_b(y,y')/Z_b(1)] =
+   |delta|^2/(2 epsilon) + 2 epsilon Q(y) + r_b(y,y'),           (4)
+ Q(y)=sum_(i<j<=3)|y_i cross y_j|^2,     sup |r_b|=o(epsilon).
+
+Keeping an error smaller than a time step in (4) is necessary for
+the next part. In particular a relative o(1) for a single cell
+would not justify the heat kernel limit.
+
+Use the spatial gauge of part 3 built from the BOTTOM value y and
+held fixed at all times. The temporal links remain one. Let z
+be the scaled log array of this full transformed configuration.
+Each link is O(B^c/(sqrt(b) R)) before scaling: the commuting
+error costs O(epsilon^2 B^2/R), the interpolation costs
+O(epsilon |delta|/R). Here and below c denotes some fixed exponent
+independent of b,R. Both ||z|| and ||z|boundary|| are O(R B^c).
+So (2) applies. In (3) the gain from optimizing free links is small
+to SECOND order. To verify this, take the face array constant in x
+whose spatial values are sqrt(epsilon)[y_i,y_j]/R^2 and whose
+electric values are delta_i/(sqrt(epsilon) R^2), with orientation
+chosen consistently. Then
+
+   dist_w(d z, {face arrays constant in each orientation})
+                              <= C epsilon B^c.                  (5)
+
+For the spatial faces, replacing [y_i(k),y_j(k)] with
+[y_i,y_j] costs O(sqrt(epsilon) B |delta|/R^2) pointwise.
+The unscaled cubic commutator remainder is O((epsilon B/R)^3).
+For the temporal faces the two spatial exponents differ by
+epsilon delta_i/R^2. Their group difference has this log up to
+O((epsilon B/R) epsilon |delta|/R^2), by the smooth derivative
+of exp at a small angle (with opposite sign if the face is reversed).
+Conjugating at x rotates either scaled face by O(epsilon B).
+Replacing transformed plaquette logs by scaled linear curls adds
+O(b^(-1/2) B^c/R^2) pointwise. Multiplying by O(R^2) to take the
+weighted face norm proves (5). It follows that ||P d z||_w^2 is
+O(epsilon^2 B^c), even though the electric face array itself has
+norm of order one for typical allowed endpoints.
+
+The first term in (3), divided by two, equals the original action
+of the displayed full configuration times b up to O(b^(-1/2)R^3 B^c).
+This follows from the same cubic Taylor estimate as (2). Compute that
+action before the gauge change. For a spatial face its price is
+exactly 2 sin^2 |u| sin^2 |v| sin^2 angle(u,v), with
+u=epsilon y_i(k)/R, v=epsilon y_j(k)/R, interpreted continuously
+at zero. The sum is 2 epsilon Q(y)+O(epsilon B^c |delta|+
+epsilon^3 B^c). Here the weights sum to R^4 in each orientation
+and sup_k |y(k)-y|<=|delta|. For a temporal face its price is
+half the squared quaternion chord between exp(u) and exp(u+h),
+h=epsilon delta_i/R^2. This is (|h|^2/2)(1+O((epsilon B/R)^2)).
+For example the upper estimate follows from the metric of exp and
+the lower from its inverse on a small geodesically convex ball,
+followed by the angle-to-chord comparison. The temporal sum is
+|delta|^2/(2 epsilon) with absolute error O(epsilon^2 B^c).
+Combining these estimates gives
+
+ sup |r_b| <= C[b^(-13/32)+b^(-1/2) R^3 B^c+
+                         epsilon^(3/2) B^c+epsilon^2 B^c].
+
+Every term is o(epsilon). This derivation uses the absolute price of
+a full extension followed by the squared projection loss. Bounding
+the energy's change only to first order in (5) loses this conclusion.
+
+5. A positive-measure restriction of the actual Wilson integral
+
+Take a periodic spatial torus of side R, with a Dirichlet time slab
+of K R ticks where K=floor(t/epsilon) and fixed oscillator time t>0.
+Use one spatial cell per direction. In applying part 1 the opposite
+spatial faces are prescribed the SAME links. Free cell variables are
+still disjoint and Haar integrated. Fix the entire two outer spatial
+cuts to the fields exp[(epsilon/R)y_i] and exp[(epsilon/R)z_i]
+for fixed endpoints y,z. Interior time cuts between cells are
+integrated. Denote by W_b(t;y,z) the following restricted Wilson
+partition function, retaining the original action on every face.
+
+* On each intermediate cut read three anchor links, one per spatial
+  direction, based at the chosen origin. Define y_{j,i}=(R/epsilon)
+  log U_{anchor,i} in the principal chart. Set y_0=y, y_K=z.
+  Require |y_j|<=B and |y_(j+1)-y_j|<=sqrt(epsilon) B.
+* On all remaining integrated guard links require angular distance
+  <=h_b=b^(-2) from the field of part 4 interpolating the anchors.
+  Count shared-cut links once. Every strictly interior free link
+  remains unrestricted. These are genuine positive-Haar-volume
+  conditions for all large b. They use a specified boundary frame.
+
+There are constants c_b(t)>0 independent of y,z such that
+
+ W_b(t;y,z)/c_b(t) --> (exp(-t H))(y,z),
+ H = -(1/2) Delta on R^9 + 2 Q .                                (6)
+
+Indeed changing any retained link by at most h_b alters the log
+density per cell by at most C b R^4 h_b, since a link touches a
+bounded number of unit-Lipschitz plaquette prices. This applies
+before integration, hence also after it. K b R^4 h_b=o(1).
+With anchors fixed, the allowed balls for other guards have a product
+Haar volume independent of the anchors. Their radii can therefore
+stay positive throughout. On each intermediate anchor triple the
+Haar Jacobian relative to Lebesgue dy_j times its constant at zero
+has log O((epsilon B/R)^2); multiplying K such factors costs o(1).
+Equation (4) now gives, up to a common constant and a uniform
+relative 1+o(1), the integral over the allowed y_j of the product
+of nine-dimensional Gaussian transition densities of covariance
+epsilon I, times exp[-2 epsilon sum_{j=0}^{K-1} Q(y_j)].
+The common constant absorbs Z_b(1)^K, the ball volumes, the anchor
+Haar constants and the Gaussian normalizers.
+
+For a Gaussian bridge from y to z in K epsilon time, the positions
+stay below B with probability tending to one, by tightness. Each
+step has mean (z-y)/K and variance <=epsilon I, hence a union bound
+over K steps gives failure O(K exp(-c B^2)) for the increment test.
+Coupling by time rescaling to a continuous Brownian bridge gives
+convergence of the potential Riemann sums and of the Gaussian
+endpoint density. The potential weight lies in [0,1]. The Brownian
+bridge Feynman--Kac formula gives (6) for each fixed y,z,t.
+In particular ratios of these restricted integrals converge to
+ratios of heat kernels without knowing c_b(t).
+
+6. A gauge-invariant upper bound on the coherent contribution
+
+Even allowing arbitrary vertex gauges in the event of part 5 does
+not remove its rarity. On the spatial wall x_1=0 look at 23-plaquettes
+strictly between the two outer cuts. For the event to occur, each such
+plaquette has angle <=d_b=C(epsilon^2 B^2/R^2+h_b). Indeed its four
+links are on the guard, its coherent spatial commutator has this
+angle by the formula in part 4, and the four link errors add. The
+necessary plaquette condition is gauge invariant.
+
+On this wall choose separated 23-plaquettes, one per 3 by 3
+spatial square every third tick, staying away from identified seams
+by two lattice units. There are at least c K R^3 of them for large R.
+Designate one direction-2 edge of each face. No elementary plaquette
+contains two designated edges. Conditional on all undesignated links
+and the Dirichlet endpoints, the designated links are independent.
+Each has a spherical density proportional to exp(H dot q) on S^3,
+with |H|<=6b. Its normalized density is at most C(1+b)^(3/2)
+uniformly: the radius (1+|H|)^(-1/2) cap around the maximizer has
+Haar measure >=c(1+|H|)^(-3/2) and pays at most a fixed log loss.
+For each chosen face the small-angle condition restricts its one
+designated link to a ball of radius d_b, all other factors fixed.
+Hence for the original stationary or Dirichlet path, uniformly in
+the outer endpoint data,
+
+ Pr(all chosen plaquettes pass | endpoints)
+           <= [C b^(-1/2) (log b)^6 / R^6]^(c K R^3) =: p_b.    (7)
+
+The same bound holds conditional on all undesignated links. In
+particular the ratio of the part-5 restricted kernel to the full
+Dirichlet kernel is <=p_b, before the special normalization c_b(t).
+For any endpoints, even if the restriction is widened to allow any
+boundary frame and compatible anchor data, it still obeys (7).
+The corresponding positive kernels satisfy
+ |<f,T_event g>| <= p_b <|f|,T_full |g|>
+for arbitrary square-integrable endpoint vectors when the same
+unrestricted endpoint factors are included. Thus the oscillator
+sector has quantitatively small full-transfer weight in operator
+norm as well as in the vacuum. Integrating over gauge frames does
+not restore that weight. This does not bound the dynamics of the
+complementary, rough guard records.
+
+7. What would allow the calculation to reach a physical gap?
+
+The transverse-oscillator inequality in QuantumZeroModeChamberLocalization.txt
+shows that H in (6) has compact resolvent and a strictly positive
+excitation gap. Equation (6) connects that operator to an explicitly
+conditioned compact Wilson integral. It holds even for increments of
+Brownian size, where the one-cell kinetic action is of order one.
+
+The transverse gauge links on all the retained faces were constrained
+close to one common interpolant. Equation (7) leaves almost all the
+unrestricted vacuum weight on the complementary guard records. The
+transfer on those records remains to be bounded relative to the
+vacuum in centered, heat-prepared states. Also, the spatial size is
+aR and t oscillator units
+use physical time a R floor(t b^(1/3)). Both shrink to zero on the
+logarithmic Wilson trajectory. A volume- and cutoff-uniform comparison
+of the full transfer on physical slabs would be needed to exclude
+states of arbitrarily small physical energy. The constant commuting
+boundary family in part 3 has exactly zero static price and illustrates
+why a pointwise quartic potential alone cannot give this comparison.
+No continuum reconstruction or physical excitation bound follows here.
+
+Finite-volume boundary free energies have long been used to probe
+non-Abelian gauge theory. For the background-field Schrödinger
+functional with time boundaries see Lüscher, Narayanan, Weisz and
+Wolff, https://arxiv.org/abs/hep-lat/9207009 . The present geometry,
+conditioning event and normalization are specified in parts 1 and 5.

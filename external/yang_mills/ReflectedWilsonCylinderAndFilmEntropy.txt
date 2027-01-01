@@ -1,0 +1,346 @@
+A reflected Wilson cylinder and the thermal entropy of an ordinary cylinder
+
+18 November 2026 UTC. At every positive bare coupling and fixed even
+temporal thickness, the odd spatial-reflection sector of a sufficiently
+long SU(2) Wilson cylinder has thermal weight tending to 1/2. This follows
+from a two-point lower bound on the original periodic Wilson law and a
+change of transfer direction. There is also a finite-size upper bound
+for the mirror deficit which can be used in the opposite physical order
+of limits. Neither result supplies a positive continuum mass.
+
+1. A single mirror and a physical translation
+
+Take the untwisted Wilson torus with lattice lengths (2M,Y,W,n), n even,
+and let K denote its time transfer on the physical gauge-invariant
+slice. Use probability Haar and plaquette weight exp(beta Re U), with
+Re U=Tr_fund(U)/2. Set Z=Tr K^n, let S be site reflection across x=0,
+and write R=Tr(S K^n)/Z. Here S inverts the orientation of x-links.
+Thus 0<R<=1 and the normalized odd weight is (1-R)/2. For a second
+site mirror S_d translated by d ticks, S_d S is translation by 2d.
+All mirrors related by a translation have the same thermal trace. From
+I-S_d S=(I-S_d)+S_d(I-S) and the Hilbert--Schmidt triangle inequality,
+
+  1-Re Tr(U_(2d) K^n)/Z <= 4(1-R).                              (1)
+
+This permits a displacement 2ad that stays nonzero in physical units
+on a fixed aligned mesh sequence. It does not require an estimate for
+a derivative divided by a. In the notation of
+ShortPeriodMomentumAndMagneticDispersion.txt, a rate -m per physical s
+for (1-R) Z(s)Z(2P-s)/Z(P)^2 suffices for the reconstructed gap m,
+under that note's marked-source and phase hypotheses. Only the
+translation needs to act on the selected phase in this implication.
+
+2. Changing transfer direction in the same integral
+
+In the oriented double cover use x mod 2M and t mod 2n. Identify
+(x,y,z,t) with (-x,y,z,t+n). This free identification gives precisely
+the positive reflected trace. Take 0<=x<=M as fundamental strip. At
+x=0,M the tangential links repeat after n time steps. All interior
+tangential links and the positively oriented x-links in 0<=x<M use
+the full 2n-period, independently. The identification reverses
+x-links and the Haar measure is invariant under inversion.
+
+Let K_d denote the symmetric transfer directed along x, on a cut of
+dimensions (Y,W,d). We use the raw Wilson normalization throughout.
+A tangential plaquette has one half-weight at each endpoint of each
+x step. On the two strip walls the plaquettes at t and t+n coincide.
+Their two half-weights give exactly one original full weight. Each
+plaquette containing x occurs in one of the M slabs, with full weight.
+Let nu be product Haar on the tangential n-cut pushed forward to
+the 2n-cut by repetition. If k_d^(j) is the kernel of K_d^j, then
+
+  A_M = Z R = integral k_(2n)^(M)(u,v) dnu(u) dnu(v),
+  Z = Tr K_n^(2M).                                               (2)
+
+The boundary measure can be singular. For M>=2 write A_M as
+<b,K_(2n)^(M-2)b> with b=K_(2n) nu, a bounded positive function.
+Each finite transfer has continuous strictly positive kernel and a
+simple top eigenvalue lambda_d>0. It is nonnegative as an operator
+by the Wilson character expansion and gauge projection. Consequently
+the numerator has leading term lambda_(2n)^M (integral h_(2n) dnu)^2
+at fixed Y,W,n, where h_(2n)>0 has unit norm. The denominator has
+leading term lambda_n^(2M). Holding Y,W,n fixed gives
+
+  lim_(M->infty) [-log R]/M = 2 log lambda_n - log lambda_(2n)
+    = lim_(M->infty) S2(M,n)/M,                                 (3)
+  S2(M,n) = log[Z_(M,n)^2 / Z_(M,2n)].
+
+Here Z_(l,d) is the ordinary periodic integral with x length l and
+time length d, and S2 is the order-two Renyi entropy of the genuine
+time-transfer Gibbs state. In (3) both original and rotated cut
+spaces are from finite, compact SU(2) link integrals.
+
+There is an all-size comparison, including growing Y and W. For M>=3,
+in the folded geometry remove every plaquette incident on either
+spatial boundary. In the ordinary M by 2n cylinder remove every
+plaquette incident on x=0. The two remaining integrals are identical
+open interiors times normalized free link integrals. Each deletion
+removes 18 n Y W plaquettes (12 n Y W normal and 6 n Y W tangent).
+Likewise cutting the 2M by n torus at x=0,M and the two independent
+M by n tori at x=0 leaves two equal open interiors and removes the
+same number of faces. Each removed weight lies between exp(-beta)
+and exp(beta). Subtraction yields the explicit finite estimate
+
+  | -log R - S2(M,n) | <= 72 beta n Y W.                         (4)
+
+A gauge-fixed wall with all tangential links set to identity would
+give a different answer in (2). Independently enumerating the link
+orbits and full noncommutative face words modulo cyclicity and
+reversal gave the same two collections in the unfurled and folded
+description for (2M,Y,W,n) equal to (6,3,4,4), (8,4,3,5),
+(10,3,5,6), and (12,4,4,8). These checks cover both link orientations
+at the mirror. The general proof is the cell identification above.
+For the folded cylinder interpretation in other lattice models see
+https://arxiv.org/abs/1707.05812 and
+https://doi.org/10.1007/s10955-022-02914-6 .
+
+3. A positive finite-period two-point lower bound at every beta>0
+
+Fix a spatial yz plaquette with four distinct edges, write F=Tr_fund
+of its holonomy (real, |F|<=2), and center f=F-E F under the original
+n-periodic measure. Assume n>=4 even and all spatial sizes >=3.
+For the link reflection between slices 0 and 1, gauge-fix the
+normal links on its two crossing time interfaces to the identity.
+These edges are a matching, so integrating the corresponding vertex
+changes of variables preserves normalized Haar and all original
+gauge-invariant expectations. Delete just the four temporal faces
+crossing from the marked plaquette to its reflected copy at time 1.
+The remaining measure mu' is reflection positive: its two halves
+have reflected internal weights and each retained interface link
+kernel has a nonnegative SU(2) character expansion. This argument
+holds for functions on one half in the gauge-fixed variables.
+
+Write z=int exp(beta Re u)du, r=I_2(beta)/I_1(beta), q=r^4. The
+removed four-link convolution has eigenvalue z^4 on constants,
+and z^4 q on the marked plaquette F, whose Haar norm is one and
+whose four fundamental labels give eigenratio q. The functions
+1 and F are orthogonal. All remaining eigenvalues are nonnegative.
+Each omitted spectral term in the integrated reflected quadratic
+form is itself nonnegative under mu'. Reflection Cauchy--Schwarz
+with the constant gives, for C1=E[f(0)f(1)],
+
+  C1 >= z^4 exp(-4 beta) [(E' f)^2 + q (E' fF)^2].              (5)
+
+The prefactor bounds z^4 Z'/Z from below. Conditional on all other
+links in mu', the density of one of the four spatial plaquette links
+is at least exp(-12 beta) relative to Haar, since at most six faces
+touch it. The Haar variance of Tr(u V) for fixed V in SU(2) is one.
+The variational characterization of variance and conditional variance
+decomposition give Var' F >= exp(-12 beta). Now E' fF equals Var' F
+plus (E' f)(E' F). Apply weighted Cauchy--Schwarz using |E' F|<=2:
+
+  C1 >= c_beta = z^4 exp(-28 beta)/(4+1/q) > 0.                 (6)
+
+For each lattice separately C_j=Tr(K^(n-j) f K^j f)/Z is log-convex
+in j, by the positive spectral sum and Cauchy--Schwarz. K is positive
+on the physical space. Since C0<=4, for 1<=j<=n/2,
+
+  C_j >= C0 (C1/C0)^j >= 4(c_beta/4)^j.                        (7)
+
+The bound refers to the finite-period centered covariance itself.
+It pays for deleting four faces rather than a number of faces
+growing with spatial volume. It is a lower bound in lattice ticks.
+In particular it cannot be used as an upper bound in physical time.
+
+4. Strictness in the long direction
+
+Let Phi(u,v)=k^(n/2)(u,v)/sqrt(Z). The joint density on two antipodal
+cuts is Phi^2 relative to cut Haar. Take two independent copies.
+Swapping only their final cuts gives a second probability law on
+four cuts. Integrating the geometric mean of the two densities gives
+
+  Affinity = int Phi(u,v)Phi(u',v')Phi(u,v')Phi(u',v)
+           = Tr K^(2n)/(Tr K^n)^2 = exp(-S2).                   (8)
+
+Under the first law the mean of F(u)F(v) exceeds the swapped-law
+mean (E F)^2 by C_(n/2), bounded below by (7). Translate this test
+along x, using the same transverse plaquette in every x-cut. At
+fixed Y,W,n, exponential concentration about each limiting mean
+holds. Indeed in two independent full histories the observable is
+a bounded function of ONE x-cut, using either the same or opposite
+histories for its two factors. The log moment generating function
+per unit length converges to the difference of the log Perron roots
+of K_n tensor K_n tilted by the half-weights exp(t F_1 F_2/2) and
+the untilted operator. The positive root is simple, analytic at
+t=0 with the limiting mean as derivative. Chernoff at small fixed
+positive and negative t separates the two means with error exp(-c M).
+Applying Cauchy--Schwarz on either side of the separating event
+bounds (8) by 2 exp(-c M/2). Thus the two equivalent rates in (3)
+are strictly positive for every beta>0 and fixed even n. In
+particular the reflected odd fraction tends to 1/2 in this order.
+
+WilsonFilmPressureFromPlaquetteBits.txt gives an independent and
+stronger volume estimate using many disjoint plaquettes in the
+stationary Perron process. It establishes an extensive lower bound
+for S2 even when both transverse dimensions grow. With (4) this
+also controls the mirror at fixed beta,n on spatial cubes. In the
+mesh-first physical limit n=s/a grows, and the lattice lower bound
+in (7) decreases too fast to constrain the physical gap.
+
+5. Extending a finite spatial size without a bare boundary-area cost
+
+At fixed n,Y,W and even reference length l>=4 write B_l for the
+reflected integral at x length l, O_l for the ordinary integral,
+and R_l=B_l/O_l. By (2) and positivity of the crossed transfer,
+B_l is log-convex on these equally spaced lengths. For k>=2,
+
+  B_(k l) >= B_(2l)^(k-1)/B_l^(k-2),
+  O_(k l) <= O_(2l)^(k/2).
+
+The second inequality is monotonicity of the sequence norms of the
+eigenvalues of K_n. Combining them and R_l<=1 gives
+
+  -log R_(k l) <= (k-1)(-log R_(2l))
+                  +(k-2)/2 log[O_l^2/O_(2l)].                   (9)
+
+The entropy in (9) is in the x-transfer direction. This is a finite
+upper bound in the direction needed by (1); it incurs no explicit
+cutoff area. It still requires estimates of both terms at reference
+width and of the short-cover thermal normalization. Positivity alone
+places no adequate upper bound on these two inputs.
+
+6. A solvable check of the two orders of limits
+
+For a free real scalar on a spatial torus of side P, the mirror
+pairs oscillator momenta (k1,k_perp) and (-k1,k_perp). For k1>0 put
+q_k=exp[-s sqrt(m^2+|k|^2)]. The reflected two-oscillator trace ratio
+is (1-q_k)/(1+q_k); fixed k1=0 modes cancel, including an independently
+regulated massless constant oscillator. Therefore
+
+  -log R = 2 sum_(k1>0) artanh(q_k).
+
+At m=0 and P/s tending to infinity this is asymptotic to
+(pi^2/96)(P/s)^3. The Riemann integral uses
+sum_(j odd >=1) j^(-4)=pi^4/96. At m>0, s tending to infinity and
+P/sqrt(s) tending to infinity it is asymptotic to
+P^3 [m/(2 pi s)]^(3/2) exp(-m s). A strictly positive massive theory
+can consequently have almost equal mirror sectors at fixed short
+time and large volume. Distinguishing the rates at growing physical
+time is essential to the gap test.
+
+7. All cubic rotation channels in the interacting short film
+
+The same entropy bound tests the proposed A2 mechanism on the actual
+Wilson measure. Take a cubic spatial torus of side N. Let G be its 24
+proper rotations about a site, and let g!=1 have order d in {2,3,4}.
+Sever a set of at most C n N^2 plaquettes as follows. Represent each
+coordinate by its signed shortest displacement from the origin. Remove
+a two-tick neighborhood of the sign and wrap planes and of the planes
+|x_i|=|x_j|. This invariant spatial wall has O(N^2) vertices: there
+are finitely many planes, each with O(N^2) vertices in a fixed-width
+strip. Delete every face touching the wall at any time, including the
+temporal seam. No retained spatial edge crosses between different signs
+or orderings of absolute coordinates. Unused links integrate to one.
+
+The remaining 48 chambers are permuted simply transitively by the full
+signed permutation group. A nonidentity proper rotation permutes them
+in cycles of length d; no chamber can be stabilized by a nonidentity
+signed permutation. Link inversions under these isometries preserve
+Haar. The untwisted integral after deletion is the product of 48 open
+chamber traces Z_n^w. In the twisted integral each d-cycle gives one
+copy of Z_(dn)^w: relabel the successive chambers by powers of g;
+their final identification is g^d=1. The magnetic and kinetic face
+weights in the open chamber are those of the retained graph. The
+finite-link argument for (1) in WilsonFilmPressureFromPlaquetteBits.txt
+uses only the single-link incidence bound and the packing. It applies
+to this open graph as well. One chamber contains a rectangular box of
+side cN in each direction: in x>y>z>0 one can use coordinates between
+3N/8 and 7N/16, N/4 and 5N/16, and N/8 and 3N/16, respectively,
+discarding two exterior lattice layers. Hence it contains at least
+c' N^3 elementary plaquettes with pairwise disjoint edge sets.
+
+Write p_i=lambda_i^n/Z_n^w for the chamber's thermal probabilities
+and p_0 for their maximum. Then sum_i p_i^d<=p_0^(d-1), and
+-log p_0 >= c' N^3 eta_beta^(2 ceil(n/2))/32 by the film estimate.
+Restoring the deleted faces costs at most C beta n N^2 in the log
+of either ratio. Therefore, for constants independent of N,n,beta
+and of the nonidentity rotation,
+
+  0<R_g<=exp[C beta n N^2 - c N^3 eta_beta^(2 ceil(n/2))].      (10)
+
+In particular, for fixed beta>0,n every nonidentity twisted ratio
+vanishes exponentially in the spatial volume. If sigma is any proper
+cubic irrep of dimension d_sigma, the ordinary normalized isotypic
+thermal probability consequently satisfies
+
+  lim_(N->infty) p_sigma(N,n) = d_sigma^2/24,                    (11)
+
+with the same exponential accuracy at large N (use the finite
+character projector). For A2 the limit is 1/24. This excludes an
+exponential upper bound tending to zero for A2 in this order of
+limits, at every positive coupling. It also holds on schedules for
+which c N eta_beta^(2 ceil(n/2)) dominates C beta n and the total
+negative exponent in (10) tends to minus infinity. The uniform one-step
+constant eta_* in section 5 of WilsonFilmPressureFromPlaquetteBits.txt
+applies on the same chamber graph. Thus for 1<=beta=O(log N) (11) also
+holds at all lattice thicknesses n<=k log N with k |log eta_*|<1. Here
+the volume loss grows at least as N^(3-k |log eta_*|), and restoring
+the wall costs O(N^2 (log N)^2). Even these growing lattice times have
+zero limiting physical length if the spatial physical size is fixed.
+
+In the physical construction n=P/a at the original circumference,
+and beta tends to infinity. The right side of (10) then supplies no
+small upper bound. Under the construction's phase and source inputs,
+CubicRotationSectorMassCriterion.txt shows that a negative exponential
+rate per physical P for this same A2 probability in the mesh-first
+limit would give a full physical gap. The fixed-thickness result in
+(11) explains why the order of limits in that criterion matters.
+
+The ordering issue persists along some sequences on which even the
+physical time tends to infinity. For example, take lattice spacing
+a=1/j for even j, n=j^2, and even N within two of exp(j^3). Allow
+any inverse coupling 1<=beta<=C log j. The elementary eta in (3) of
+the plaquette-bit note has -log eta=O(1+beta): its fundamental
+Bessel ratio stays bounded below for beta>=1 by continuity and its
+limit one, z>=1, and the other factors are explicit exponentials.
+Thus n |log eta|=O(j^2 log j)=o(log N). Formula (10) forces the
+A2 fraction to 1/24 although a tends to zero and physical time
+a n=j tends to infinity. Here the physical spatial side a N grows
+exponentially faster than the time extent. This example uses genuine
+rectangular Wilson integrals. It is outside the equal physical
+periods, or the specified short covers of those periods, used for
+source reconstruction. Mere divergence of both physical lengths
+would be an insufficient replacement for the order of limits.
+
+Formal scope. ReflectedFilmMoments.lean proves the two-mode scalar
+estimate used in (6), finite spectral moment propagation as used in
+(7), and the finite spectral version of the numerator growth estimate
+in (9). The Wilson transfer, Haar, thermodynamic and continuum
+arguments in these notes are analytical.
+
+8. A spatial comparison using only bounded aspect ratios
+
+Formula (9) can be iterated in all three spatial directions without
+introducing a bare interface cost. Let l>=4 be even, k>=2 an integer,
+and keep the time circumference n fixed during this comparison. In
+boxes with spatial sides chosen from {l,2l}, let H be the maximum of
+the following finite collection:
+  * the mirror cost -log R on the box (2l,2l,2l);
+  * the directional entropy 2 log O_l - log O_(2l), for each spatial
+    direction, with either choice of length in the other two directions.
+All these integrals use the same n, coupling and mesh. Then
+
+             -log R_(kl,kl,kl) <= (2k)^3 H.                       (12)
+
+Indeed the mirror numerator has a positive transfer spectral measure
+in x by (2). In y or z it is an ordinary positive transfer trace on a
+spatial section with the (x,time) mirror gluing. The gluing leaves the
+transfer direction unchanged; the Wilson kinetic part on this cut is
+again a product of positive single-edge convolutions followed by the
+vertex gauge projection. Its tangential magnetic factors are positive
+multipliers. Thus (9) applies in any of the three directions.
+
+More generally consider a directional entropy, with denominator two
+independent copies of the ordinary shorter box and numerator the
+doubled box. When extending a different spatial side, (9) applies
+to this ratio of positive traces, since it too is at most one before
+taking minus the log. The cost from the denominator in (9) is now
+twice the directional entropy of the single shorter box. In either
+case one replacement of a side kl by l or 2l multiplies the maximum
+remaining cost by at most (k-1)+(k-2)<=2k. Apply this successively
+in x,y,z, each time to the remaining large directions. This proves
+(12) with only the stated small boxes. For example l may be chosen
+comparable to the time circumference of a short film before passing
+to physical units. The power k^3 and the separate thermal factor in
+(1) must still be paid on the original schedule. No estimate on H in
+that schedule follows from the finite-size comparison itself.

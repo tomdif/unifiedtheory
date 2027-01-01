@@ -1,0 +1,396 @@
+EXACT ASYMMETRIC SPATIAL BRIDGE AND ITS PINNED TRANSFER
+2026-11-17. Analytical derivation; not a Lean certificate.
+
+The physical continuum mass gap remains UNPROVED. For the original
+720-link identity-collar buffer, there exists beta_*<infinity such that
+every beta>=beta_* satisfies the ALL-SOURCE bound
+
+ rho(E0,E4)<=1-tau/40<1, tau=(3-sqrt5)/2.                 (0)
+
+Equivalently this bounds the norm of the two overlapping conditional
+projections after subtracting the full-buffer conditional expectation.
+The proof preserves the actual asymmetric endpoint weights, controls
+both marginal normalizers, and includes rare L2 endpoint sources. Its
+key input is polynomial padding at the identity, followed by relative
+Laplace estimates on expanding logarithmic cutoffs. No pointwise global
+noncenter-regret theorem is assumed. The geometry is FIXED and all
+collars are identity; no physical-scale or continuum gap follows.
+
+1. ORIGINAL INVENTORY AND EXACT CONDITIONAL-INDEPENDENCE REDUCTION
+
+Use the identity-collar 5x4x3x4 buffer of SwarmCurvedFringeAnalysis.txt.
+At longitudinal column x let s_x contain the two transverse orientations
+(96 SU(2) variables over four times), and l_x the longitudinal links
+(48 variables). All original outgoing links and touching faces remain.
+
+Write V(s) for the transverse (2,3) plaquettes and all temporal bonds of
+s, T(l) for all temporal bonds of l including both identity walls, and
+C(l;s,t) for the 31 cross-column faces at each of four times. The latter
+includes the lower transverse boundary bases, with fixed letters I.
+Put sigma(s)=sum a(s_e), a(q)=1-Re q. The EXACT original action is
+
+ S=sum_(x=0)^4 [V(s_x)+T(l_x)]+sigma(s_0)
+                  +sum_(x=0)^3 C(l_x;s_x,s_(x+1))+C(l_4;s_4,I). (1)
+
+In particular l_4 is conditionally independent of all other free
+variables given s_4. Conditional expectation from L2(s_4,l_4) to
+L2(s_4), using the TRUE marginal law, is a contraction and is onto on
+the subspace of functions already depending only on s_4. It preserves
+constants. Therefore the centered maximal correlations satisfy
+
+ rho(E0,E4)=rho(E0,s_4)<=rho(s_1,s_4).                    (2)
+
+The inequality uses the exact Markov chain E0 -> s_1 -> s_4 -> E4.
+It applies to all square-integrable fringe sources, including sources
+concentrated on rare events; no bounded-source restriction is used.
+It is a statement in these conditional Euclidean marginal Hilbert
+spaces, not an identification with a continuum OS source norm.
+
+2. ONE POSITIVE SPATIAL TRANSFER AND THE ACTUAL ENDPOINT WEIGHTS
+
+With probability Haar on all variables, define
+
+ M_beta(s,t)=integral_l exp[-beta(T(l)+C(l;s,t))] dl,
+ w_beta(s)=exp[-beta V(s)/2],
+ K_beta(s,t)=w_beta(s)M_beta(s,t)w_beta(t),
+ v_beta(s)=w_beta(s)exp[-beta sigma(s)].                  (3)
+
+The transformation l -> l^(-1) and cyclicity of the real trace show
+M_beta(s,t)=M_beta(t,s). More strongly it is positive semidefinite:
+form the ordinary gauge-integrated Wilson kinetic kernel on the
+(y,z,time) slice, with gauge variables l at its 48 free vertices and
+identity gauge transformations outside. Restrict BOTH boundary
+arguments of that positive kernel to temporal links I and the stated
+fixed transverse collar. Its remaining kernel is exactly M_beta.
+Restriction preserves pointwise positive definiteness. Equivalently,
+the positive Peter-Weyl expansion may be restricted term by term.
+Multiplication by w_beta preserves positivity, so K_beta is a positive
+compact self-adjoint operator. Its kernel is strictly positive.
+
+Integrating the other variables in (1), WITHOUT changing either
+boundary weight, gives the normalized marginal
+
+ p_beta(s,t)=(K_beta v_beta)(s) K_beta^3(s,t) K_beta(t,I)
+                       / <v_beta,K_beta^5 delta_I>.      (4)
+
+Here K_beta(t,I) and the denominator mean evaluation of the continuous
+kernels at I; delta_I need not belong to the Haar L2 space. All kernel
+integrals in (4) are finite and strictly positive. Thus (2) reduces
+the original fringe problem to this explicitly pinned open bridge.
+
+The left boundary v_beta uses a FIXED identity longitudinal connector;
+K_beta(.,I) INTEGRATES that connector. They are not equal. Replacing
+K_beta v_beta by K_beta^2(.,I) is not a symmetry of (1). In particular,
+the restriction to temporal-link arguments I does not permit inserting
+the full slice gauge projection into an integral over s alone.
+
+3. AN ALL-BETA BOUND RETAINING EVERY RARE ENDPOINT SOURCE
+
+The integral defining M_beta contains 124 transverse face bonds and
+60 temporal bonds of l, hence 184 bonds in total. Each bond has distinct
+endpoints and at least one Haar-integrated gauge variable. Its real
+trace has Haar mean zero even when s,t are arbitrary. Jensen therefore
+gives, in the price normalization used in (3),
+
+                  exp(-184 beta)<=M_beta(s,t)<=1.        (5)
+
+Its projective cross-ratio diameter is at most 368 beta. The positive
+multipliers w_beta cancel from every cross ratio. The maximal correlation
+of each adjacent-column marginal, with its ACTUAL boundary messages,
+is consequently at most
+
+                  theta_beta=tanh(92 beta).
+
+The three adjacent centered conditional operators compose along the
+actual Markov chain s_1 -> s_2 -> s_3 -> s_4. Their operator norms
+multiply. This proves, including the actual endpoint weights in (4),
+
+                  rho(E0,E4)<=rho(s,t)<=theta_beta^3<1.  (6)
+
+For completeness, a cross-ratio diameter Delta bounds the likelihood-
+ratio range of any two normalized conditional rows by exp(Delta).
+Their total-variation distance is at most tanh(Delta/4), obtained by
+optimizing over the minimum and maximum likelihood ratios. Apply this
+both to the forward and backward conditional kernels. Their product
+has Dobrushin coefficient at most tanh(Delta/4)^2; its nonconstant
+eigenvalue is the squared maximal correlation. At fixed beta the
+continuous strictly positive compact kernels justify using bounded
+eigenfunctions. This proves the endpoint-weight-independent claim.
+
+Bound (6) becomes one as beta tends to infinity. It is NOT the desired
+uniform large-beta overlap estimate or a physical continuum rate.
+
+4. A ONE-SIDED, POLYNOMIAL ENDPOINT COMPARISON
+
+For beta>=1 integrate l over the product of 48 angular caps of radius
+1/beta about I. Each cap has Haar mass at least beta^(-3)/12. Each
+longitudinal link has four cross-face and two temporal incidences.
+Unitarity bounds the change in T+C by at most six times the sum of
+the link chord displacements. Therefore throughout those caps
+
+ beta[T(l)+C(l;s,I)-sigma(s)]<=6*48=288.
+
+This proves, uniformly over EVERY transverse configuration s,
+
+ M_beta(s,I)>=12^(-48)exp(-288)beta^(-144)exp[-beta sigma(s)],
+ v_beta(s)<=B_beta K_beta(s,I),
+ B_beta=12^48 exp(288) beta^144.                         (7)
+
+Positivity also yields K_beta v_beta<=B_beta K_beta^2(.,I).
+This is a valid global endpoint estimate, including noncenter fields.
+By itself it supplies no reverse comparison of the two true marginals.
+The next padding argument supplies exactly the needed lower bounds on
+the LONGER marginal messages, without asserting a reverse inequality
+between v_beta and K_beta(.,I).
+
+For a change in one transverse endpoint, the original word telescope
+gives
+
+ |log K_beta(s,u)-log K_beta(s,I)|
+                           <=3 beta sum_e |u_e-I|.       (7a)
+
+Each transverse link has two (2,3)-face and two temporal incidences
+in V, contributing two after its factor1/2, and one occurrence in C.
+The same bound holds for |log v_beta(u)|. Integrating over the other
+arguments preserves (7a), so it holds with K_beta^j in place of K_beta
+for every integer j>=1.
+
+Let Bcap_beta require all 96 transverse endpoint links to have angular
+distance at most beta^(-1) from I. Put
+
+ m_beta=12^(-96)beta^(-288), alpha=exp(-288).
+
+The cap has Haar mass at least m_beta, and throughout it
+K_beta^j(s,u)>=alpha K_beta^j(s,I), v_beta(u)>=alpha.
+Moreover T(l)+C(l;I,I)<=12 A(l): each of the 48 longitudinal variables
+has six pair-bond incidences, and a(uv*)<=2a(u)+2a(v). On their angular
+caps beta^(-1/2), beta[T+C]<=288. Thus
+
+ K_beta(I,I)>=k_beta=12^(-48)exp(-288)beta^(-72).
+
+Set
+
+ r_beta=m_beta alpha^2=12^(-96)exp(-576)beta^(-288),
+ p_beta=r_beta k_beta=12^(-144)exp(-864)beta^(-360).
+
+Integration of the last variable over Bcap_beta proves, globally in s,
+
+ K_beta^(j+1)(s,I)>=p_beta K_beta^j(s,I),
+ (K_beta^j v_beta)(s)>=r_beta K_beta^j(s,I), j>=1.         (7b)
+
+These are polynomial padding bounds at a fixed identity endpoint.
+Writing f=K_beta v_beta and g=K_beta(.,I), (7),(7b) give
+
+ K_beta^4(s,I)>=(p_beta^2/B_beta) f(s),
+ (K_beta^4 v_beta)(t)>=r_beta p_beta^3 g(t).              (7c)
+
+The ACTUAL normalized bridge kernel is exactly
+
+ C_p(s,t)=K_beta^3(s,t)
+       sqrt[f(s)g(t)/(K_beta^4(s,I)(K_beta^4 v_beta)(t))]. (7d)
+
+Consequently every endpoint, including every rare noncenter endpoint,
+obeys
+
+ 0<=C_p(s,t)<=L_beta K_beta^3(s,t),
+ L_beta=sqrt[B_beta/(r_beta p_beta^5)]
+                    =12^432 exp(2592)beta^1116.          (7e)
+
+The large polynomial is harmless for logarithmic tail cutoffs. It is
+NOT treated as a beta-independent dominated-convergence envelope.
+
+5. GLOBAL LARGE-BETA SPECTRAL CONTROL OF K_beta ITSELF
+
+There is nevertheless a uniform large-beta gap for the spatial Perron
+transfer K_beta at this FIXED 4x3x4 cross-section. This is stronger than
+weak convergence of its ordinary Gibbs law, but is still a different
+operator from the normalized finite-bridge kernel in (4).
+
+Set tau=(3-sqrt5)/2. The original temporal chord inequalities imply
+
+ V(s)>=tau A(s), T(l)>=tau A(l), C(l;s,t)>=0.
+
+Thus the full one-step port action
+
+ Phi(s,l,t)=V(s)/2+T(l)+C(l;s,t)+V(t)/2
+
+has the unique global minimum (I,I,I) and obeys
+
+ Phi>=tau[A(s)+A(t)]/2+tau A(l).                         (8)
+
+Use principal exponential coordinates s=exp(x/sqrt(beta)),
+l=exp(y/sqrt(beta)), t=exp(z/sqrt(beta)). There are 288 real x and
+z coordinates and 144 real y coordinates. Since
+a(exp u)>=2|u|^2/pi^2 for |u|<=pi, (8) supplies the GLOBAL envelope
+
+ exp(-beta Phi)<=exp[-tau(|x|^2+|z|^2)/pi^2
+                                      -2tau|y|^2/pi^2]. (9)
+
+The Haar exponential-coordinate density is
+(2pi^2)^(-1)(sin|u|/|u|)^2 per quaternion. Use its square roots in
+the boundary unitary rescaling and extend the kernels by zero outside
+the principal chart. Multiplying the rescaled operator by
+
+                    (2pi^2)^144 beta^216
+
+gives the pointwise limit
+
+ K_G(x,z)=integral_(R^144) exp[-(1/2)(x,y,z)^T H_0(x,y,z)]dy, (10)
+
+where H_0 is the Hessian of the ORIGINAL Phi at identity. The integrated
+Gaussian envelope (9) is square-integrable in (x,z); its constants do
+not depend on beta. Dominated convergence therefore proves convergence
+to (10) in Hilbert-Schmidt norm on the ENTIRE rescaled space, including
+all original endpoint tails. No conditional marginal denominator has
+been divided out in this argument.
+
+The original temporal lower bound and the six-incidence word estimate
+give tau I/2<=H_0<=20I. The boundary Schur complement after integrating
+y has the same lower and upper bounds. Symmetry gives its block form
+[[A,B],[B^T,A]]. Consequently every singular value of A^(-1/2) B A^(-1/2)
+is at most 1-tau/40. The Gaussian Mehler eigenvalue ratio for such a
+singular value r is r/(1+sqrt(1-r^2))<=r. Hence the positive Gaussian
+operator has a unique Perron eigenvalue and second ratio at most
+1-tau/40. Hilbert-Schmidt convergence and spectral min-max imply that,
+for all sufficiently large beta,
+
+        lambda1(K_beta)/lambda0(K_beta)<=1-tau/80<1.      (11)
+
+The threshold exists at this fixed geometry; no numerical value or
+uniform family in cross-section size is claimed. This proof concerns
+K_beta, with its SINGLE Perron normalization and all its L2 states.
+
+6. GLOBAL NORMALIZED BRIDGE CONVERGENCE, INCLUDING RARE SOURCES
+
+Let U_beta be the boundary Haar unitary rescaling used in section5,
+extended by zero to L2(R^288). Put c0=tau/pi^2. The chain action for
+K_beta^3 has the same endpoint coercivity as (8) and positive temporal
+coercivity for every integrated variable. Integrating its global
+Gaussian envelope gives a fixed finite C such that
+
+ |(U_beta K_beta^3 U_beta^(-1))(x,z)|
+             <=C beta^(-648) exp[-c0(|x|^2+|z|^2)].
+
+Together with (7e), the normalized kernel therefore satisfies
+
+ 0<=Ccal_beta(x,z)<=C beta^468 exp[-c0(|x|^2+|z|^2)].     (12)
+
+Choose a FIXED A with c0 A^2>940, and set R_beta=A sqrt(log beta).
+The squared Hilbert-Schmidt norm outside |(x,z)|<=R_beta is at most
+
+ C beta^936 exp(-c0 R_beta^2)
+                         =C beta^(936-c0 A^2) ->0.       (13)
+
+Here one half of the squared Gaussian exponential bounds the tail
+indicator and the other half is integrated. This step is global and
+does not assume that ordinary rare-event probability controls L2 tails.
+
+It remains to compare BOTH exact denominators relatively on the growing
+ball. The five integrals are K_beta^3(s,t), K_beta v_beta(s),
+K_beta(t,I), K_beta^4(s,I), and K_beta^4 v_beta(t). Each is an integral
+of the original finite chain action, with the stated fixed endpoints
+or with the exact seed v_beta. Every integrated variable has temporal
+Dirichlet coercivity. Each joint action has unique zero at identity,
+positive Hessian, and a bounded cubic remainder on a fixed logarithm
+chart. The action with a v_beta endpoint includes the EXTRA positive
+term sigma there; it is not replaced by an integrated connector.
+
+The following direct relative estimate applies to all five integrals.
+Call the scaled endpoint coordinates x and internal coordinates y.
+After removing its explicit Haar factor, write its Gaussian integral
+as I_G(x)=integral exp[-(1/2)(x,y)^T H(x,y)]dy. All five Hessians obey
+tau I/2<=H<=20I by the original incidence count. If y has D real
+coordinates, its conditional Gaussian integral has the lower bound
+
+ I_G(x)>=(2pi/20)^(D/2) exp(-10|x|^2).
+
+The original rescaled action has the global bound
+beta S>=c0(|x|^2+|y|^2). Choose a fixed B sufficiently large that
+
+                  c0 B^2/2>10 A^2+4.
+
+For |x|<=R_beta the original integral over |y|>B sqrt(log beta),
+divided by I_G(x), is then O(beta^(-4)); the Gaussian tail has the same
+bound. This follows by integrating its Gaussian envelope and dividing
+by the DISPLAYED lower bound, not by an unknown actual denominator.
+
+On the remaining joint ball, Taylor expansion of the actual action
+and the logarithm of the Haar density gives a uniform relative
+integrand error exp(+-epsilon_beta), where
+
+ epsilon_beta=O((A+B)^3(log beta)^(3/2)/sqrt(beta)
+                                +(A+B)^2 log(beta)/beta) ->0.
+
+The constants are fixed finite derivative bounds for the five original
+actions. A and B may be large but are chosen once, independent of beta.
+The two tail estimates then give a uniform RELATIVE expansion
+I_beta/I_G=1+o(1) on |x|<=R_beta, after its explicit Haar prefactor.
+This proves the expansions for the full marginal integrals, rather
+than for a chosen local conditional critical branch.
+
+All prefactors cancel in (7d) after the boundary unitary rescaling.
+For an explicit count, the five original internal SU(2) dimensions
+are respectively 336,144,48,480,576. Thus their Haar factors are
+(2pi^2)^(-n)beta^(-3n/2). The normalized ratio leaves
+(2pi^2)^96 beta^144, exactly canceled by the boundary kernel unitary.
+The endpoint Haar Jacobians also have relative error o(1) on this ball.
+Consequently
+
+            Ccal_beta=(1+o(1)) C_G
+                 uniformly on |(x,z)|<=R_beta,           (14)
+
+where C_G is the TRUE normalized joint Gaussian kernel of the original
+buffer's transverse ports s_1,s_4. In particular it keeps its actual
+asymmetric Gaussian boundary weights. No Perron vacuum is substituted.
+Since C_G has finite Hilbert-Schmidt norm, (14) controls the interior
+HS difference. Equation (13) controls the actual exterior; the Gaussian
+exterior tends to zero because R_beta tends to infinity. Therefore
+
+                  ||Ccal_beta-C_G||HS ->0.               (15)
+
+This is convergence of the normalized operator on its entire Hilbert
+space, including arbitrary beta-dependent rare endpoint sources.
+
+7. EXPLICIT STRICT CENTERED CONTRACTION AT THIS FIXED GEOMETRY
+
+Let H_S be the Hessian of the COMPLETE original 720-link action at I.
+Its temporal walls give H_S>=tau I. Every variable has four spatial
+plaquette incidences with at most four free letters, and two temporal
+incidences with at most two free spatial letters. Thus H_S<=20I.
+The Gaussian marginal precision on (s_1,s_4) is its
+Schur complement and inherits these bounds. Writing its diagonal
+blocks as A,D and cross block B gives
+
+ [[I,A^(-1/2)BD^(-1/2)],
+  [D^(-1/2)B^T A^(-1/2),I]] >= (tau/20)I.
+
+Its largest canonical correlation is at most 1-tau/20. For jointly
+Gaussian vectors this is also the maximal correlation over ALL centered
+L2 functions, by the Hermite expansion; higher degrees give products
+of canonical correlations. Thus the second singular value of C_G is
+at most 1-tau/20. Each actual normalized kernel has top singular value
+one with its OWN marginal vacuum vectors. Singular-value min-max and
+(15) therefore give, for all sufficiently large beta,
+
+                  rho(s_1,s_4)<=1-tau/40.
+
+Combining with the exact all-source reduction (2) proves (0). The usual
+two-projection identity identifies this rho(E0,E4) with
+||E_A E_B-E_full-buffer|| for the original overlapping updates.
+
+8. SCOPE
+
+The original asymmetric bridge and both true marginals are retained.
+The proof needs no global pointwise G(U)>0 theorem; it can therefore
+bypass difficult full-configuration conditional sectors whose sources
+are removed by exact regression. No full-fringe operator HS convergence
+is claimed: (15) concerns the reduced transverse-port kernel, while
+(2) transfers its norm bound to the complete original fringes.
+
+The threshold beta_* is proved to exist, not numerically bounded.
+The 5x4x3x4 geometry, identity collars and four free times are fixed.
+Uniform healthy-collar perturbations, a family at fixed physical size,
+the conversion from update norms to the constructed physical clock,
+complete continuum source comparisons and mass gap remain separate.
+
+No numerical probes, builds, or remote jobs were used for this note.

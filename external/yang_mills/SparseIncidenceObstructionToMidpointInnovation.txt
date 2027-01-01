@@ -1,0 +1,104 @@
+Sparse incidence and the loss of midpoint innovation
+19 November 2026
+
+Consider a stationary alternating chain of cuts X_t and observed frames A_t.
+There are finite examples in which the physical transfer gap tends to 2,
+yet the accumulated conditional cut variance on every fixed physical-time
+window is negligible relative to the surviving heat. This tests which
+midpoint-innovation estimates require properties specific to Wilson theory.
+
+1. The finite chain
+
+Fix a prime p and an integer n >= 3. Cuts (u,v,z) and frames (a,b,y) both
+range over F_p^2 x (Z/n). A cut is adjacent to a frame precisely when
+
+    v = au + b in F_p,       y = z + 1_{a=u} in Z/n.
+
+For each k in F_p, a-u = k is a perfect matching. In particular, the
+incidence graph is p-regular on both sides. Two distinct base lines meet in
+at most one base point. Two different lifts of the same line have disjoint
+neighbors. It follows that distinct frames have at most one common cut.
+
+Use the uniform neighbor transition in each direction. Let R send functions
+on frames to their neighbor mean on cuts. Its adjoint R* takes neighbor
+means in the reverse direction. The stationary single-cut transfer M=RR*
+is positive semidefinite and reversible under the uniform measure.
+
+2. The exact fraction of heat dissipation seen by midpoint innovation
+
+Conditioned on all frames, cuts are independent and each cut is uniform
+among the common neighbors of its two adjacent frames. Distinct adjacent
+frames determine their shared cut exactly. The probability of repeating a
+frame is 1/p, and that frame is uniform. For every centered f this gives
+
+    sigma_f^2 = E Var(f(X_0) | all frames)
+              = (||f||^2 - ||R*f||^2)/p = <f,(I-M)f>/p.             (1)
+
+On a normalized centered eigenfunction Mf=lambda f with 0 <= lambda < 1,
+the variance per term of the long alternating sum of cut readings tends
+to Y_f = 1 + 2 sum_{d>=1} (-lambda)^d = (1-lambda)/(1+lambda).
+Thus sigma_f^2/Y_f=(1+lambda)/p. Preparation by M^k multiplies both
+variances by lambda^(2k).
+
+For theta=2 pi/n, take f(u,v,z)=exp(i theta z). Then R*f equals
+exp(i theta y) times the conjugate of alpha=(p-1+exp(i theta))/p. Hence
+
+    lambda = |alpha|^2 = 1 - 2(p-1)(1-cos(theta))/p^2.              (2)
+
+For n=p and lattice spacing h=1/p, this mode has physical energy
+-p log(lambda) ~ 4 pi^2/p^2. It supplies a gapless sequence.
+
+3. A full positive limiting gap with vanishing midpoint signal
+
+Instead set n=4, retaining h=1/p. Write B for the normalized base incidence
+matrix on points and lines of F_p^2. BB* has diagonal 1/p and off-diagonal
+entries 1/p^2 for different point abscissae, zero otherwise. The subspace
+of functions of conditional mean zero for each abscissa has eigenvalue 1/p.
+Functions of abscissa alone with total mean zero have eigenvalue zero.
+The norm of B on the orthogonal complement of constants is therefore
+p^(-1/2). On the Fourier sector of angle theta, the incidence matrix is
+B+(exp(i theta)-1)P_0/p, where P_0 is the k=0 matching permutation.
+Its row and column sums equal alpha, so the base-mean-zero space remains
+invariant and its operator norm is at most p^(-1/2)+2/p.
+
+For all sufficiently large primes, the largest nonvacuum eigenvalue of M
+is consequently lambda=1-2(p-1)/p^2 from the angles +/-pi/2. The angle pi
+has the smaller eigenvalue (1-2/p)^2. The full gap -p log(lambda) tends to 2.
+
+Write G_k=||M^k f||^2. Fix T>0 and let ell=floor(T/(2h)). Summing (1)
+as a geometric series gives, for the angle pi/2 eigenfunction and every k,
+
+    sum_{j=0}^{ell-1} sigma_{M^(k+j)f}^2 / G_{k+ell}
+       = (lambda^(-2ell)-1)/(p(1+lambda)) -> 0,                      (3)
+    G_{k+ell}/G_k = lambda^(2ell) -> exp(-2T).
+
+Equivalent real tests follow by taking the normalized cosine or sine.
+
+4. Strictly positive transition entries
+
+Replace R by R_eps=(1-eps)R+eps Pi, where Pi is the uniform hop. Every
+transition is strictly positive and the centered transfer is (1-eps)^2 M.
+Use the original conditional mean of f given its two adjacent frames as
+an estimator, extended by zero to impossible frame pairs. Its modulus is
+at most one for f=exp(i theta z). Given the middle cut, the two hops use
+the original transitions with probability (1-eps)^2. The squared error
+on the complementary event is at most 4, so optimality of the conditional
+mean gives sigma_{f,eps}^2 <= (1-lambda)/p + 8 eps. Taking
+0 < eps <= (1-lambda)/p^2 preserves both limits in (3) and the limiting
+full gap 2 in the n=4 model.
+
+5. Independent finite count
+
+An exact rational enumeration at n=4 grouped all ordered frame pairs by
+common cut, summed their conditional squared residuals for f=i^z, and
+checked Mf pointwise by summing over all p^2 two-hop choices at each cut.
+
+    p   number of cuts   max common cuts, distinct frames   lambda   sigma^2   sigma^2/Y
+    3         36                       1                     5/9      4/27      14/27
+    5        100                       1                    17/25     8/125     42/125
+    7        196                       1                    37/49    12/343     86/343
+
+Equations (1)-(3) show that a bounded-below midpoint signal would require
+additional information about how much of a Wilson cut is observable from
+its neighboring frames. These finite models give no verdict on that
+quantity for the SU(2) Wilson law.

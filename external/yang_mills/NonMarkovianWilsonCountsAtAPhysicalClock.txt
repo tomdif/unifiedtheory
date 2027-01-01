@@ -1,0 +1,219 @@
+Non-Markovian Wilson counts at a physical clock
+19 November 2026
+
+1. A strict statement in the original finite Wilson model
+
+Fix a finite spatial SU(2) Wilson torus, b>0, and use its original
+stationary physical transfer M=exp(-aH), normalized by the true Perron
+eigenvalue. Its invariant cut law is pi=h^2 dU, h>0. Work with real
+gauge-invariant functions in L^2(pi). Let W be ANY nonconstant finite-
+valued gauge-invariant function of a spatial cut. In particular W can
+be the unencoded, all-plus scalar magnetic count in
+SignedSpatialSusceptibilityAndRawWilsonMagneticCounts.txt. There is
+no restriction to a signed or spatially oscillating count.
+
+Let Q be conditional expectation onto W. For any integer n>=1 put
+T=M^n and R=(I-Q)TQ. On the centered count space one has
+
+                 ||Rf||_2>0  whenever f!=0,                       (1)
+        Q T^2 Q = (Q T Q)^2 + R*R.                               (2)
+
+The finite clock n may be ceil(t/a) for any fixed positive physical
+t. These statements require neither a mass gap nor a weak-coupling
+approximation. They give a concrete obstruction to replacing the
+observed scalar process by its one-step count transition matrix.
+
+Here are the Wilson-specific inputs. At this finite regulator the raw
+physical kernel is real analytic in both boundary configurations on the
+connected compact manifold SU(2)^(3V). Spatial multiplication factors
+are exponentials of finite plaquette sums. Temporal convolution and
+gauge averaging integrate analytic integrands over compact groups, with
+a uniform local holomorphic extension. Consequently the kernel maps
+L^2 into real analytic functions. Its positive Perron function satisfies
+h=Kh/lambda_0, so h and 1/h are real analytic, and the same smoothing
+holds for M and every positive integer power.
+
+On the physical subspace the transfer is injective. The spatial weights
+are invertible at fixed regulator and all temporal SU(2) Peter-Weyl
+multipliers are strictly positive for b>0. Gauge projection restricts
+to the physical subspace rather than supplying an extra kernel there.
+These are the same injectivity facts used in section 4 of
+EvenWilsonPacketDriftAndItsZeroMomentumMaximum.txt.
+
+If Rf=0 for a centered count function f, then Tf is W-measurable and
+therefore has finite essential range. It is continuous, while pi has
+full support on a connected configuration manifold. Thus Tf is constant
+everywhere. Stationarity makes that constant zero and injectivity then
+forces f=0. This proves (1); inserting I=Q+(I-Q) between the two T's
+proves (2). In fact continuity suffices for this argument.
+
+There is a stronger consequence of analyticity. For every nonzero
+centered f(W), Tf is a nonconstant analytic function. Each positive-
+probability count bin has positive Haar measure. An analytic function
+which equals a constant on such a set is constant identically. Hence
+
+            Var_pi(Tf | W=w)>0                                  (3)
+
+for EVERY positive-probability bin w. No interior or regularity of the
+threshold bins needs to be assumed. This uses the standard local
+power-series fact that the zero set of a nonzero real analytic function
+on a connected manifold has volume zero.
+
+2. Exact conditional memory and a test using three count laws
+
+Let X_t denote the full stationary spatial cut and W_t=W(X_t).
+Given X_0, the cuts at -n and +n are independent, and reversibility
+gives both conditional means Tf(X_0). Conditioning further on W_0
+therefore gives the exact identity
+
+ Cov(f(W_-n),f(W_n) | W_0)=Var(Tf(X_0) | W_0)>0.                 (4)
+
+For two different real count tests the right side is their conditional
+covariance. In particular it is a positive semidefinite conditional
+Gram matrix, not an assumed attractive interaction. The strict diagonal
+statement in (4) follows from (3).
+
+The count transition P_1(w,w')=Pr(W_n=w'|W_0=w) is a strictly positive
+reversible finite Markov matrix on its positive-probability bins.
+Its centered L^2 contraction coefficient is strictly below one. Its
+operator in the actual count norm is QTQ. However the actual two-clock
+transition P_2 is QT^2Q and, by (2),
+
+       <f,P_2 f> = ||P_1 f||_2^2 + ||Rf||_2^2
+                              > ||P_1 f||_2^2                    (5)
+
+for every centered nonzero f. Thus P_2 is not P_1^2. A one-step SDPI
+for the observed count cannot be iterated by treating W_t as a Markov
+chain. Ordinary data processing remains valid for an actual Markov
+chain with its complete state; the count does not supply that state.
+
+Equation (5) is directly evaluable from the original one- and two-clock
+count joint laws, with the same true stationary count weights. It does
+not compare a surrogate measure or a refitted action. For a real test
+|f|<=1 put D_f=||Rf||_2^2. Conditional Pinsker gives
+
+                I(W_-n;W_n | W_0) >= D_f^2/2 >0.                (6)
+
+Indeed at each middle count the difference between the joint endpoint
+expectation of f(w_-)f(w_+) and its product-law expectation is the
+nonnegative variance in (4). Its absolute value is at most twice the
+conditional TV distance, hence at most sqrt(2 KL). Integrate and use
+Cauchy-Schwarz. This is compatible with an almost sufficient binomial
+description of one count: that description retains the random scalar
+mean and does not assert that the mean evolves autonomously.
+
+3. Heat preparation and the size of the missing estimate
+
+A nonconstant finite-valued physical cut function has infinitely many
+distinct nonzero Wilson eigenvalues in its spectral support. Otherwise
+it would be a finite linear combination of analytic eigenfunctions of
+the compact injective transfer, and thus continuous and finite-valued,
+forcing it to be constant. Compactness makes every nonzero eigenspace
+finite dimensional; gauge-null modes are not part of this assertion.
+
+For centered f(W), heat preparation f_s=exp(-sH)f, s>=0, preserves
+all its nonzero spectral components. Consequently its scalar heat
+correlation C_s(t)=<f_s,exp(-tH)f_s> is strictly log-convex:
+
+             C_s(2t) C_s(0) > C_s(t)^2,       t>0.               (7)
+
+This is Cauchy-Schwarz for the positive spectral measure, with strictness
+because that measure is not concentrated at one energy. It is valid for
+functional-calculus physical times as well as integer lattice ticks.
+For positive reference heat the normalized later/reference ratio
+C_s(t)/C_s(0) increases strictly as s increases: its derivative is
+-2 Cov_s(E,exp(-tE)), which is positive on a non-point spectral measure.
+
+None of (1)-(7) supplies a regulator-uniform LOWER bound on D_f or on
+the conditional mutual information. These quantities can become small.
+Nor do these strict inequalities rule out a mass gap; a gapped system
+can have precisely this memory. They identify the additional estimate
+needed for this attempted proof: either control the true drift process
+at a physical clock with its retained memory, or control the entire
+sequence of actual count transitions rather than powers of P_1.
+
+Physical temporal smearing followed by normalization does not remove
+this issue. Equation (7) explicitly retains the original source after
+heat preparation. If the limiting count sector is identified with its
+scalar exterior-mean sector through the Gaussian-noise OS isometry,
+that is an identification of states and spectra, not a claim that the
+scalar coordinate becomes a Markov process. No physical mass threshold
+or continuum completeness is concluded here.
+
+4. An exact positive memory budget at the chosen physical clock
+
+There is a quantitative upper bound, although it does not furnish the
+missing exponential tail. Keep T=M^n at any chosen integer clock and
+write its blocks relative to Q and I-Q as
+
+          T = [ B  C* ],   B=QTQ, C=(I-Q)TQ,
+              [ C  D  ]   D=(I-Q)T(I-Q).
+
+The Wilson transfer is a positive self-adjoint contraction, so D is a
+positive contraction. On the centered physical space its norm is
+strictly below one at each fixed regulator; no uniform size of this
+finite-regulator gap is used. Put K_r=C*D^r C for r>=0. The exact
+compression A_m=QT^mQ, A_0=I on ran Q, obeys
+
+ A_m=B A_(m-1)+sum_(r=0)^(m-2) K_r A_(m-2-r),   m>=2.          (10)
+
+This follows by iterating the lower block of T. Every K_r is positive
+semidefinite, though distinct K_r and B need not commute. Schur
+complement of I-T>=0 gives the actual source-norm inequalities
+
+ sum_(r>=0) K_r = C*(I-D)^(-1)C <= I-B,
+ K_0 <= B-B^2,
+ K_r <= [r^r/(r+1)^(r+1)] (I-B),                r>=1.            (11)
+
+The middle inequality is the upper-left block of T^2<=T. For the last
+one use x^r(1-x)<=r^r/(r+1)^(r+1) on [0,1], followed by the first
+inequality. These are operator inequalities on the true count norm;
+they hold also on the vacuum, where both sides vanish. At a limit
+without a known gap, increasing partial sums retain the first form
+bound. Thus the total memory has a finite innovation budget, and each
+kernel has an unconditional O(1/r) upper envelope. The estimate does
+NOT assert that the remaining sum after r large tends to zero uniformly
+over regulators or sources.
+
+At a fixed regulator the unspent part of this budget is exactly
+
+ I-B-sum_(r>=0)K_r
+          = [Q(I-T)^(-1)Q]^(-1)
+          = [sum_(m>=0) A_m]^(-1),                               (12)
+
+on the centered count space. In particular a strict uniform fraction
+left in the budget would already control an integrated true heat
+quantity. It cannot be obtained merely by discarding the positive
+memory terms in (10). No bound on the tail of these terms at physical
+time follows from (11).
+
+These statements also apply with Q replaced by the orthogonal projection
+Q_s onto the finite-dimensional HEAT-PREPARED count space exp(-sH)ran Q,
+including the vacuum. This is an orthogonal projection in the true
+physical norm, not in general a conditional expectation. Strict memory
+persists in every centered direction: if T exp(-sH)f belongs to that
+prepared space, injectivity and commutation of exp(-sH) imply that Tf
+is a count function. Section 1 then forces f to be constant. Therefore
+heat preparation does not justify setting any of the kernels to zero.
+
+Finally, near-unit hidden modes have a precise physical interpretation.
+For u in ran(I-Q), the quadratic forms satisfy
+
+ <u,(I-D)u>=<u,(I-exp(-anH))u>.
+
+Hence if u lies in the D-band [1-eta,1], then for every E>0,
+
+ ||1_(E,infinity)(H)u||_2^2
+             <= eta ||u||_2^2/[1-exp(-anE)].                    (13)
+
+This prevents interpreting slow memory as a harmless change of scalar
+coordinates: it is concentrated in genuine low physical energies.
+Conversely (13) supplies no exclusion of those energies. The scalar
+Wilson mean still needs a dynamical estimate at the original physical
+clock, after the true heat normalization.
+
+Independent audit: real_transfer_attack checked the analytic smoothing,
+positive-measure bin argument, conditional Markov factorization and
+Pinsker constant in (6), and independently checked the block recurrence,
+Schur budget, heat-prepared subspace and energy-tail claims in section 4.
+No numerical or Lean verification is claimed.

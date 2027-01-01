@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonClockShellBounds
+
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.cosine_mass
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.common_edge
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.common_frame
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.cap_lower_bound
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.lower_ratio
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.small_energy_mean
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.quadratic_loss
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.double_deficit
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.odd_poisson
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.force_shell
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.spectator_gain
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.shell_test
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.reverse_shell_test
+#print axioms UnifiedTheory.Audit.WilsonClockShellBounds.visible_mass

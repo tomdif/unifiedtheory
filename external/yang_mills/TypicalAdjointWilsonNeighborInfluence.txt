@@ -1,0 +1,200 @@
+ONE NEIGHBOR AT THE THERMAL SCALE IN THE ACTUAL ADJOINT WILSON LAW
+18 November 2026. Analytical derivation. The physical mass gap remains open.
+
+1. A one-link calculation that does not fix a rare exterior
+
+Take the isotropic four-dimensional periodic SU(2) Wilson measure and
+its pushforward under linkwise Ad to SO(3). Use normalized half-traces
+and the unit S^3 quaternion metric. Let e be an oriented link and f
+any of its 18 other links sharing a plaquette, on side N>=4. There is
+exactly one plaquette containing both e and f. Let Q_e(A) be the actual
+law of A_e conditional on all other adjoint links. Its argument omits e.
+Let A' differ at f by left multiplication by Ad(exp(i s/sqrt(beta))),
+where i is a fixed unit imaginary quaternion and s a fixed real number.
+
+Along the weak-coupling tori of CenterLiftSwitchingAndAdjointWilsonRecovery,
+with beta tending to infinity, the following limit holds under the
+original Wilson distribution of the exterior:
+
+ E TV(Q_e(A), Q_e(A')) --> 2 Phi(|s|/(2 sqrt(6))) - 1.                 (1)
+
+Phi is the standard normal cumulative distribution function and
+TV is half the L1 distance. The effect in (1) has positive magnitude
+even as the displacement of f tends to the identity. For s=1 each
+neighbor contributes about 0.162, giving about 2.91 for their sum.
+For fixed, sufficiently large s each contribution is arbitrarily
+close to one in the limit. This rules out direct microscopic contraction
+by a row sum of absolute single-neighbor TV influences of the full
+adjoint links. The usual Dobrushin coefficient takes a supremum over
+exteriors and changes, so in fact each of these 18 coefficients tends
+to one. Formula (1) also specifies what happens to a typical starting
+exterior under a prescribed perturbation. A displacement by a chosen
+rotation is not the same experiment as resampling f.
+
+2. Which conditional law is concentrated?
+
+Orient every incident plaquette so the link e is read positively.
+From the other three links form its open staple u_j in S^3, with the
+convention that the plaquette trace if U_e=q is <q,u_j>. This uses
+the Euclidean inner product in R^4. Given all other SU(2) links the
+conditional law of q has density proportional to exp(beta <q,v>),
+v=sum_(j=1)^6 u_j. This is the von Mises-Fisher law on S^3. Given only
+the adjoints of the other links, the six projective points [u_j] are
+known. Their common SU(2) signs and their relative signs need care.
+
+Define K_e from these six projective points. Choose a lift of the first.
+Lift each of the others with positive inner product with the first;
+break ties measurably. Compute v from those lifts and push the above
+law forward by q -> [q]. The result is independent of simultaneous
+reversal. Define any bounded probability kernel on the exceptional tie
+set if needed. In a sufficiently tight cluster this construction is
+independent of the reference staple.
+
+Fix tau in (0,pi/4). If each of the six actual plaquettes has angle at
+most tau from I, the true u_j are all within tau of the same U_e.
+Every pair then has positive inner product. K_e(A) is exactly the
+projected SU(2) heat bath given the actual remaining SU(2) links in
+that realization. The equality concerns kernels, although this
+sufficient event can be tested using the full sampled configuration.
+By the tower property Q_e is the conditional mean of that projected
+heat bath given A_except_e. Convexity of TV, the last equality on the
+good event, and the single-face energy chessboard bound give
+
+ E TV(Q_e(A), K_e(A)) <= P(any incident angle > tau)
+                       <= C_tau exp(-c_tau beta).                         (2)
+
+For the last bound take cell threshold 1-cos(tau) rather than 1/2.
+Constants are uniform in the meshes. In particular (2) uses no Perron
+approximation and no assumption on the signs at a fixed exterior.
+
+Left-multiplying one fundamental link by h changes each of its six
+incident traces by at most |h-1| in the quaternion chord metric. The
+Radon-Nikodym density of the rotated law relative to the original law
+is therefore at most exp(6 beta |h-1|). Pushing forward by Ad and
+discarding e preserves this domination. Applied to (2) with
+h=exp(i s/sqrt(beta)), this adds exp(O_s(sqrt(beta))). Thus
+
+ E TV(Q_e(A'), K_e(A')) --> 0.                                          (3)
+
+This comparison is why a statement about the true adjoint conditional
+survives changing the neighbor. Proximity for the original random
+exterior alone would not imply (3).
+
+3. The scale and coefficient of the response
+
+The original six staple angles relative to U_e converge to zero in
+probability. This follows by applying the same single-face bound at
+each fixed positive threshold. Work in a quaternion frame centered at
+U_e and choose coherent lifts. The seven relevant representatives
+(the six staples and the modified one) then lie near 1 with probability
+tending to one. Five staples are unchanged. The remaining one moves
+by geodesic distance |s|/sqrt(beta), exactly, by bi-invariance even
+when f is traversed backwards in the open staple. Write v and v' for
+the two sums, n=v/|v| and n'=v'/|v'|. In probability,
+
+ |v|, |v'| --> 6,       sqrt(beta) dist(n,n') --> |s|/6.                (4)
+
+Indeed the chord difference of the changed unit vectors has length
+2 sin(|s|/(2 sqrt(beta))). Its angle to the tangent plane at n tends
+to zero, since both endpoints and n converge to the same point in
+this frame. The derivative of v -> v/|v| is perpendicular projection
+divided by |v|, with a bounded quadratic remainder here. No rate of
+convergence of the original staples to their common direction is
+needed in (4). For s=0 the assertion is immediate.
+
+For completeness consider deterministic sequences satisfying (4).
+Use coordinates y=sqrt(beta) times exponential normal coordinates
+of q at n. Rotate one tangent axis toward n'. For the first oriented
+S^3 law the unnormalized density, after dividing out exp(beta |v|),
+is exp(beta |v|(cos(|y|/sqrt(beta))-1)) times
+(sin(|y|/sqrt(beta))/(|y|/sqrt(beta)))^2 on |y|<pi sqrt(beta).
+It converges after normalization in L1 to the centered Gaussian
+with covariance I_3/6. The same coordinates give for the second law
+the Gaussian with covariance I_3/6 translated by |s|/6 on that axis,
+using (4) and the spherical cosine formula. Dominated convergence
+follows from 1-cos t>=2t^2/pi^2 on [0,pi] and the bounded scaled
+separation of the two centers; Haar Jacobians are <=1. The two laws
+give exponentially small mass outside a common open hemisphere on
+which the projection to SO(3) is injective. Pushing them forward
+therefore changes their TV distance by o(1). The equal-covariance
+Gaussian TV distance is 2 Phi(|s|/(2 sqrt(6)))-1, by the optimal
+half-space test. The subsequence criterion for convergence in
+probability applies to (4), and TV<=1 permits taking expectations.
+Equations (2) and (3) prove (1) for the actual Q_e.
+
+4. The perturbed exterior remains typical, and a plaquette can detect it
+
+The crude domination in (3) suffices for (1). There is also a uniform
+moment comparison at this displacement scale. Sections 1-2 of
+RectangularWilsonCoversAndPerronSources.txt give, for each fixed
+plaquette, sup E exp(beta(1-u_p)/2)<infinity on this trajectory, by
+putting it strictly inside a single fixed fine cell. With h as above,
+the log likelihood ratio of the rotated and original full laws satisfies
+
+ |log L| <= 3s^2 + sqrt(2) |s| sum_(p incident to f) sqrt(beta(1-u_p)).
+
+Indeed rotate the plaquette word cyclically to put f first, and use
+|Im U_p|<=sqrt(2(1-u_p)), |sin x|<=|x| and 1-cos x<=x^2/2.
+The same bounds apply for inverse traversal and for h inverse. Young's
+inequality and Holder over the six incident plaquettes bound E L^r by
+a finite constant for every fixed r>1 and s, uniformly along the mesh.
+Reverse the rotation for the opposite comparison. Thus a sequence of
+events with vanishing probability under either law also has vanishing
+probability under the other. This mutual contiguity passes to the
+adjoint exterior. It does not assert invariance of the law under h.
+
+There is a readout using just one gauge-invariant plaquette. For any
+eta>0, one can choose finite M and s, independent of the cutoff, such
+that the same test
+
+ G=1{projective S^3 angle of A_p from identity <= M/sqrt(beta)}
+
+has expected conditional acceptance at least 1-eta on the original
+exterior and at most eta on the rotated exterior, asymptotically.
+Here p contains e but not f, so its three other links in the test
+are unchanged. First use the plaquette exponential moment to choose
+M so that all six true staple angles from U_e are <=M/sqrt(beta)
+except with probability <eta/4. Also choose M large enough that
+the probability outside M/sqrt(beta) from a coherent heat-bath center
+is <eta/4 for all sufficiently large beta when |v| is near 6. This
+follows from the Gaussian limit or the spherical density in section 3.
+The original test accepts except possibly on the first bad event.
+On its complement the unperturbed coherent center is within
+2M/sqrt(beta) of the staple of p. For fixed s>36M, (4) implies that,
+with probability tending to one, the displaced center is farther than
+5M/sqrt(beta) from the old center. A draw within M/sqrt(beta) of the
+displaced center then fails G. Apply (3) to transfer its acceptance
+from the coherent heat bath to Q_e(A'). This proves the claim after
+enlarging M if necessary. The test concerns a microscopic curvature;
+there is no asserted nonzero limiting energy-state overlap for it.
+
+5. What this tests about a mass-gap proof
+
+Linkwise adjoints retain the original positive-time source core by
+the sign-switch argument in CenterLiftSwitchingAndAdjointWilsonRecovery.
+Exponential locality of a one-link specification does not imply a
+Dobrushin row sum below one: (1) computes the actual surviving
+near-neighbor response. The obstruction already occurs for typical
+original exteriors and for perturbations of order beta^(-1/2). It is
+specific to absolute one-link influences at the fine scale. It does
+not determine the response after physical-scale blocking, cancellations
+on gauge-invariant observables, or the long-time energy spectrum.
+Those distinctions matter for the proposed downward RG argument.
+
+Squaring and adding the individual linear responses would give 18/36,
+which is less than one. This prescription cannot account for coherent
+neighbors even in the exact Gaussian tangent model. With precision
+d*d + mu^2 I on real periodic link cochains, the diagonal is 6+mu^2
+and the 18 signed off-diagonals have absolute value 1 on a torus of
+side >=4. Thus the one-link conditional means have squared coefficient
+sum 18/(6+mu^2)^2. Yet their simultaneous conditional-mean update on
+X_2(x)=cos(2 pi x_1/N) has eigenvalue
+1-(4 sin^2(pi/N)+mu^2)/(6+mu^2). It approaches 1 as N increases and
+mu decreases to zero. This transverse mode has nonzero plaquette curl.
+The example isolates the cross terms an argument from separate local
+responses must pay. It does not fix those cross terms in SU(2) dynamics.
+
+Numerical and finite-complex diagnostics for this calculation and the
+companion center-switch argument are in
+scripts/probe_yang_mills_center_lift_and_adjoint_influence.py.
+Neither analytical argument has been formalized in Lean.

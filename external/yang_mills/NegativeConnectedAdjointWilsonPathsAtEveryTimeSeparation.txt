@@ -1,0 +1,273 @@
+Negative connected adjoint Wilson paths at every time separation
+20 November 2026
+
+Use the original isotropic four-dimensional SU(2) Wilson action at
+coefficient b>0 on a finite spatial three-torus, with spatial sides
+at least four; take the time period to infinity at fixed spatial torus.
+Let U_n be the holonomy around a fixed ordinary spatial plaquette on
+slice n. Write chi_j for the UNnormalized character of spin j and set
+A_k(U)=chi_1(U^k), k>=1. These are single, contractible, basepoint
+gauge-invariant Wilson paths in the adjoint representation. Each A_k
+is also invariant under an independent center flip on ANY link.
+They provide an obstruction to general connected-character positivity
+even at strictly separated times in the homogeneous Wilson theory.
+
+1. The exact sign sum in the original Wilson measure
+
+For each integer n>=1 let
+
+              a_k(n)=Cov(A_1(U_0),A_k(U_n)).
+
+At every b>0 and every n>=1,
+
+              a_1(n)>0,          sum_(k>=2) a_k(n) = -a_1(n).        (1)
+
+The sum converges absolutely. In particular the total magnitude of
+the negative cross-character terms is at least the same-loop heat.
+
+To prove this, write U=cos theta + u sin theta. Then
+
+       A_k(U)-1=2cos(2k theta)=chi_k(U)-chi_(k-1)(U).
+
+The identity holds also at the centers by continuity. Thus
+sum_(k=1)^N a_k(n)=Cov(A_1(U_0),chi_N(U_n)). To bound the remainder,
+condition on all links except one chosen edge of the later plaquette.
+The earlier A_1 does not use this edge. The conditional distribution
+of U_n relative to Haar has a von Mises weight proportional to
+exp(t Re(V^(-1) U_n)) for some V in SU(2) and 0<=t<=6b, since at
+most six Wilson staples meet the edge. Central convolution gives
+
+   E[chi_N(U_n)|exterior] = [I_(2N+1)(t)/I_1(t)] chi_N(V).
+
+The ratio is taken by continuity at t=0. For integer l>=0, the
+positive Bessel series, compared term by term, yields
+I_(l+1)(t)/I_1(t)<=(t/2)^l/(l+1)!. Since |chi_N|<=2N+1,
+
+  |sum_(k=1)^N a_k(n)| <=4 (3b)^(2N)/(2N)!
+                      <=4 [3e b/(2N)]^(2N).                          (2)
+
+The bound passes to the stated infinite-time vacuum limit. It
+also bounds individual large-k terms by the sum of two neighboring
+remainders. Meanwhile a_1(n)=<f,P^n f>_pi for the centered real
+f=A_1-E A_1 and the stationary physical transfer P. Its variance
+is positive since the finite-volume vacuum marginal has full support.
+The Wilson transfer on the physical space is injective: its electric
+convolution has strictly positive Bessel multipliers at b>0, the
+magnetic half-weights are strictly positive, and the Perron transform
+is unitary between the usual two Hilbert-space representations.
+The spectral measure of this nonzero f gives a_1(n)>0 for all n.
+This proves (1). Taking N>=3e b sufficiently large that
+4*2^(-2N)<=a_1(n)/2 proves for some 2<=k<=N
+
+                     a_k(n)<=-a_1(n)/[2(N-1)].                      (3)
+
+Hence one may take N<=C[1+b+log_+(1/a_1(n))]. No sign assignment
+of negative local terms in a spin-network basis enters this proof.
+
+2. A single winding remains negative at arbitrarily late times
+
+At fixed b and fixed finite spatial torus, the transfer is compact
+on the physical space. Let lambda_* be the largest eigenvalue in
+the spectral support of f, and let psi be the corresponding nonzero
+projection of f. The connected vacuum is removed. Then
+
+       lim_(n->infty) a_k(n)/a_1(n)=<psi,A_k>/||psi||_pi^2.
+
+The marginal of U_n has a bounded density w relative to Haar by the
+one-link conditional density bound at fixed b. For psi in L^2(pi)
+the function E[psi|U_n] w is Haar-L^2 by conditional Jensen and
+boundedness of w. Orthogonality of the Haar characters consequently
+gives <psi,chi_N(U_n)>->0. Here the expectation denotes the pairing
+on a single stationary time slice, using its plaquette law. Telescoping
+as above shows that the first N limiting ratios sum to a quantity
+tending to zero while the first ratio is one. Some fixed k therefore
+has a strictly negative limiting ratio. Its winding and the onset of
+this sign can depend on the torus and on b.
+
+3. A volume-independent size bound at b>=1
+
+There are constants c,C>0, 0<q<1, independent of the spatial
+volume, b>=1 and n>=1, for which
+
+   a_1(n)>=c q^n/(1+b)^2,      k<=C(1+b+n),
+   a_k(n)<=-c q^n/[(1+b)^2(1+b+n)] for some such k.                (4)
+
+Here are the inputs and proof. On a Haar conditional von Mises
+cap centered at its unit staple direction let a be the projection of
+the real quaternion coordinate on the cap axis and v its tangential
+projection, a^2+|v|^2=1. Parametrize the cap by tangent coordinates y
+on the three-ball of radius R=c0/sqrt(1+t) for a small fixed c0.
+There Re U=a sqrt(1-|y|^2)+v.y. The conditional measure dominates
+a fixed multiple of normalized uniform ball measure there, uniformly
+in t. Indeed its normalization is <= C exp(t)(1+t)^(-3/2), by the
+ordinary radial Haar density sin^2 theta and the Gaussian cap bound;
+on that ball its unnormalized weight is >= c exp(t).
+
+The even part in y of (Re U)^2 is exactly
+a^2 + y^T(vv^T-a^2 I)y. The matrix has squared Frobenius norm
+(1-2a^2)^2+2a^4>=1/3. Under uniform ball measure the variance of a
+real quadratic form is >=c R^4 times this squared norm, by scaling
+and positive definiteness of variance on the finite-dimensional space
+of homogeneous quadratic forms. Its odd part is orthogonal to all
+even functions. Taking the infimum over constant centers, the
+conditional variance of (Re U)^2 is therefore >=c/(1+t)^2.
+Since A_1=4(Re U)^2-1, conditional variance proves
+Var_pi(A_1)>=c/(1+b)^2.
+
+For the uniform lower time propagation use the already derived
+Wilson estimates in StrictlySeparatedHeatLossForTheTwoLinkWilsonShear.txt,
+sections 3--4: E_pi[(sqrt(b)theta)^8]<=C and a bounded
+fixed-support gauge-invariant cut polynomial of per-link degree
+<=ceil(sqrt(b)) has inverse half-tick norm <=C times its supremum.
+The cited proof also covers a fixed larger degree on bounded b
+intervals inside [1,infinity).
+
+Center g=b sin^2 theta. Its L^2 norm after centering is bounded above
+by the thermal angle bound and bounded below by the preceding cap
+variance. For small fixed delta and large b put j=floor(delta sqrt(b)).
+Approximate g by the centered (b/j^2) sin^2(j theta). The sine Taylor
+bound and |sin(j theta)|<=j theta give a pointwise uncentered error
+<= C b j^2 theta^4; hence the centered L^2 error is <=C delta^2.
+The new polynomial is bounded by C/delta^2 and has per-link degree
+<=2j<=ceil(sqrt(b)). Choose delta small once so that its inner product
+with g is bounded below by a positive constant. The inverse half-tick
+estimate and Cauchy--Schwarz then give <g,Pg>>=c. On the remaining
+bounded interval of b>=1 use g itself, of bounded norm and fixed
+degree. Jensen on the transfer spectral measure now gives
+<g,P^n g> >= ||g||^2 [<g,Pg>/||g||^2]^n >=c q^n.
+Since f=-4g/b this proves the first bound in (4), and (2)--(3)
+give the rest. The rate q per lattice tick is insufficient to infer
+a positive physical spectral gap.
+
+4. Relation to the translated Wilson shear
+
+For any bounded cut-local early F_0 and late G_n of fixed polynomial
+degree on a marked later plaquette path, the same telescoping gives
+
+ sum_(k>=1) E[F_0 G_n (A_k(U_n)-1)] = -E[F_0 G_n]                 (5)
+
+at n>=1; in this formula the early observable must omit the conditionally
+integrated edge. To check convergence use the one-link conditional
+Fourier series, or Haar character orthogonality: multiplying a fixed
+polynomial on the edge shifts representation labels by a bounded
+amount, and the conditional Bessel coefficients decay factorially.
+Constants may now depend on the polynomials. In particular for a
+centered cut-local shear f and its spatial translate, choosing both
+insertions to be f-U(ell)f gives twice the positive heat difference
+K(n)-Re C(n,ell) on the right with a minus sign. This is an identity
+for those lattice representatives before any continuum passage.
+
+Equations (1)--(4) specifically disprove independent nonnegativity
+of all connected center-blind character path propagations, including
+at late times. They do not settle any proposed comparison restricted
+to simple non-overlapping loops or a sum with cancellations kept.
+A positive lower bound for t[1-Re C(t,ell)/K(t)] on the physical
+continuum Wilson shear still needs additional dynamics.
+
+5. The translated deficit has the same sign obstruction
+
+Fix a spatial translation L that carries the plaquette to a distinct
+elementary plaquette on the finite torus. Let f_k=(1-U(L)) A_k and
+b_k(n)=<f_1,P^n f_k>_pi. Translation invariance centers all f_k.
+One has at every b>0 and n>=1
+
+  b_1(n)=2[K_adj(n)-Re C_adj(n,L)]>0,       sum_(k>=2)b_k(n)=-b_1(n).
+
+Indeed f_1 is nonzero: there is an edge private to the first of the
+two translated plaquettes, and its full-support conditional law makes
+the first term nonconstant while leaving the second fixed. Strict
+positivity of the transfer applies. In the finite partial sum the
+later source is just (1-U(L)) chi_N. Applying (2) to both later
+plaquettes gives the same factorial remainder with a larger constant.
+The fixed-winding late-time argument in section 2 applies componentwise.
+
+The constants in (4) may also be chosen volume independent for this
+translated test, including as L varies subject to distinctness. Apply
+the cap variance bound on the private edge; the fixed term from the
+other plaquette does not change the conditional variance. The thermal
+upper moments and L^2 approximation error of the difference are bounded
+by twice the single-face bounds. The approximating cut polynomial has
+at most eight involved links; on shared links the difference has the
+same degree bound as each summand. This proves (4) for b_k after a
+change of constants. Thus the negative terms occur even when testing
+the same translated spatial deficit at both ends of the clock.
+
+6. Negative winding at the natural weak-coupling scale
+
+Use additionally the matched isotropic periodic Wilson cube limit
+proved in NeutralPlaquetteMicroscopicWardLimit.txt, section 2, using
+the pressure input in SU2WeakCouplingPressureAndHarmonicRemoval.txt.
+Here the torus sides in lattice units tend to infinity with b, and
+the separation d in lattice ticks is kept fixed first. In a common
+tree-transported frame sqrt(b) Im U_0 and sqrt(b) Im U_d of equal
+oriented plaquettes converge to a jointly isotropic Gaussian pair
+X,Y in R^3 with component variance v=1/2 and component cross covariance
+c=k(d). The single-plaquette exponential moment gives uniform
+integrability for the finite moments used below. These hypotheses
+concern fixed microscopic stencils, not positive physical separations.
+
+For j=floor(z sqrt(b)), z>0 fixed, put s=2z. Then
+ b(A_1-3)=-4b sin^2 theta -> -4|X|^2,
+ A_j -> 1+2 cos(s |Y|).
+The angle itself may replace sin theta in the last limit: theta
+concentrates near zero and sqrt(b)(theta-sin theta)->0 in probability.
+Under the Gaussian law
+
+ F(s)=E cos(s|Y|)=(1-v s^2) exp(-v s^2/2),
+ Cov(|Y|^2,cos(s|Y|))=-F''(s)-3vF(s)
+                     =v^2 s^2(vs^2-3) exp(-v s^2/2).
+
+Condition on Y to replace |X|^2 by a constant plus (c/v)^2 |Y|^2.
+Consequently for each fixed microscopic d,
+
+   lim_b b Cov(A_1(U_0),A_j(U_d))
+          = -8 c^2 s^2(vs^2-3) exp(-v s^2/2).                       (6)
+
+For z=2 the right side is -640 exp(-4) k(d)^2, strictly negative.
+By comparison b^2 Cov(A_1(U_0),A_1(U_d))->96 k(d)^2. Thus the
+mixed correlation is negative and larger in absolute value by order
+b than the ordinary adjoint correlation in this normalization.
+
+For a fixed nonzero microscopic spatial translation L, the same
+calculation on the four plaquettes gives (6) for the two-ended
+translated difference with c^2 replaced by
+2[k(d,0)^2-k(d,L)^2]. It is positive inside the brackets: k(d,L)
+is the Fourier coefficient of the positive same-plaquette spatial
+momentum density at clock d, given explicitly in the cited note.
+Its modulus is strictly smaller than the zero-displacement coefficient
+since that density is positive on an open set and exp(i p.L) is
+nonconstant there. These signs concern actual integer-spin Wilson
+paths at winding proportional to sqrt(b), without taking arbitrarily
+large winding after measuring an unknown small covariance.
+
+7. A sharper finite-winding estimate before the microscopic limit
+
+For b>=1 set L=n+log(2+b). In (4) and its translated version one can
+replace the winding upper bound C(1+b+n) by
+
+                     N <= C [sqrt((1+b)L)+L],                       (7)
+
+and the denominator 1+b+n of the magnitude bound by this same
+bracket. This gets within a square-root logarithm of the thermal
+winding at a fixed clock without taking the weak-coupling limit.
+
+For t>0 and integer j>=1 put R_j=I_(j+1)(t)/I_j(t). The integral
+representation for t^(-j)I_j(t) on [-1,1] with weight
+(1-u^2)^(j-1/2) shows that R_j is the tilted mean of u and R_j'
+its nonnegative variance. The Bessel recurrences give
+R_j'=1-R_j^2-(2j+1)R_j/t. Solving this quadratic inequality gives
+
+                  R_j<=exp[-asinh((j+1/2)/t)].
+
+Since asinh(y)>=y/(1+y) for y>=0, multiplying these bounds for
+j=1,...,2N yields
+
+  I_(2N+1)(t)/I_1(t)
+      <= exp[-(2N)(2N+1)/(2(t+2N+1))].
+
+Multiply by 2N+1 for the conditional character bound and use
+t<=6b. Choosing N equal to a sufficiently large constant times
+sqrt((1+b)L)+L makes this estimate, including the prefactor, less
+than half the lower bound c q^n/(1+b)^2 for the same-source heat.
+Indeed N^2/(6b+2N+1) then dominates any fixed multiple of L,
+and log(2N+1)=O(L). The sign extraction in (3) proves (7).

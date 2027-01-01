@@ -1,0 +1,22 @@
+import UnifiedTheory.Audit.WilsonStaticOrbitBounds
+
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.reflected_pair
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.local_mass
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.width_threshold
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.norm_exception
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.good_profile_fraction
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.level_choice
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.center_length
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.occurrence_count
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.missing_offset
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.product_replacement
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.mean_survival
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.zero_event
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.profile_ratio
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.rescaled_test
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.cut_phase
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.modulation_cost
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.two_sign_bound
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.band_average
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.high_weight
+#print axioms UnifiedTheory.Audit.WilsonStaticOrbitBounds.sector_slack

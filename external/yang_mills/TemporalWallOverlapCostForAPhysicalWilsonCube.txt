@@ -1,0 +1,283 @@
+Temporal wall overlap for a physical Wilson cube
+18 November 2026. The estimates apply to the true SU(2) Wilson measure.
+
+1. A volume cost independent of the choice of reference
+
+Keep the exterior Z of a cube on one spatial cut, delete the interior
+links B, and write R for all path links except these central values.
+Use the interior axial tree gauge of SpatialLinkDeletionOnThePhysicalWilsonBand
+to discard redundant interior vertex frames. Denote by K_R the original
+conditional law on the remaining missing spins. For a cube of side l
+fine links one may place m>=c l^3 interior, non-tree edges in a single
+transverse orientation at mutual lattice distance >=4, away from the
+surface. The size condition here is l sufficiently large. The estimates
+also apply with B consisting only of such separated edges.
+
+In the axial gauge R includes the adjacent temporal links in their
+transformed frames. This is the experiment on the remaining physical
+shape coordinates. There is also a version with the literal untransformed
+wall data and ALL missing central links: keep the tree variables among
+the remaining y coordinates in section 3. These are two different
+conditionings, and the shape-only conclusion here uses the first.
+
+For each selected edge keep private one outgoing temporal link at its
+base vertex at time zero. Write W for R minus these m temporal links.
+For ANY reference probability Q_W on the missing central spins determined
+by W (in particular Q_Z), the squared Hellinger affinity satisfies
+
+    E[ Aff(Q_W,K_R)^2 | all links except the private temporal links ]
+                          <= exp(-c m),                              (1)
+
+on the sufficiently large beta tail, with an absolute c>0. Here
+Aff(P,Q)=int sqrt(dP dQ). The conditioning in (1) includes the actual
+central spins. Thus (1) remains valid on reweighting the original path
+by any normalized nonnegative function of the full central cut. The
+kernel K_R inside (1) is the original one. This distinguishes the
+thermal widths of the temporal walls even on typical homogeneous inputs.
+
+2. One fluctuating temporal staple
+
+At any private temporal link, given all other original links its
+conditional quaternion is tilted Haar with concentration at most
+6 beta, because precisely six elementary faces touch it. The m draws
+are independent under the conditioning in (1). The outgoing staple
+that this draw contributes to its selected spatial edge is a left/right
+translate, possibly with inversion, hence is also a spherical variable
+V with some tilt of norm at most 6 beta. Its other two transport factors
+are fixed. Holding all other missing spins fixed for the moment, the
+selected spatial spin has conditional density proportional to
+exp(beta (A+V).s), with |A|<=5. The four spatial staples and one incoming
+temporal staple give A, independently of all private temporal draws.
+
+Let V,V' be two conditionally independent draws with the same temporal
+tilt. Uniformly in that tilt and A, the expected affinity between the
+spatial posteriors with V and V' is <=1-delta, for an absolute delta>0.
+Here are the quantitative ingredients. Set b=(V+V')/2, d=(V-V')/2.
+Conditional on b, the direction of d is uniform on the unit two-sphere
+in b-perp, with |d|^2=1-|b|^2. This follows first for Haar by rotation
+invariance and then for a common tilt because the likelihood depends
+only on V+V'. The exceptional zero-radius pairs have probability zero.
+With probability at least one half, |d.(A+b)|<=|d| |A+b|/2, also if
+A+b=0. For each fixed large D, the event |d|>=D/sqrt(beta) has
+probability at least a positive constant depending only on D on the
+fine tail. Indeed a cap of geodesic radius 2 asin(D/sqrt(beta)) about
+V contains V' with probability at most the mass of the cap about
+the tilt axis at concentration 6 beta. Spherical rearrangement for
+one cap follows by integrating the nested cap level sets of the
+density. The centered cap probability increases with concentration
+by monotone likelihood ratio in cos(theta). Under concentration
+6 beta, sqrt(beta) theta has a limiting density proportional to
+t^2 exp(-3t^2) on t>0 by polar integration. It gives positive mass
+outside that fixed scaled cap. The two events just described therefore
+occur together with probability bounded below independent of A.
+
+Write B0=A+b and let z(k) be the normalized S^3 integral of exp(k s_0).
+The exact affinity is z(beta|B0|) divided by the geometric mean of
+z(beta|B0+d|) and z(beta|B0-d|). Uniformly z(k) is comparable to
+exp(k)/(1+k)^(3/2), by polar integration. If |B0|>=2|d| and the
+angle test holds, the Jensen gap
+
+             (|B0+d|+|B0-d|)/2-|B0|
+
+is >=c |d|^2/|B0|. In fact the second derivative of |B0+t d| for
+|t|<=1 is |B0 wedge d|^2/|B0+t d|^3. All three lengths here are
+comparable, so the ratio of the algebraic normalization factors is
+bounded. The affinity is <=C exp(-c beta |d|^2), since |B0|<=6.
+If |B0|<=2|d|, the same gap is >=c |d| by scaling and compactness:
+equality in the triangle inequality with the angular restriction
+is impossible, and at B0=0 the gap is |d|. The affinity in that case
+is <=C(1+beta|d|)^(3/2) exp(-c beta|d|). Choosing D sufficiently
+large gives affinity <=1/2 on the joint event for fine beta.
+This proves the one-coordinate expected deficit.
+
+3. The spatial interactions inside the hole
+
+Write y for the nonselected missing coordinates and x for the m selected
+ones. Conditional on y,R the original spatial law for x is a product
+of the single-spin conditionals of section 2, even for a connected B.
+No face contains two selected links. The y-marginal itself can depend
+on all the private temporal links. In the following calculation y is a
+test argument; it need not agree with the sampled central coordinates
+used to specify the temporal tilts. For every fixed y the one-coordinate
+estimate is uniform in the resulting A_i(y). Averaging two independent
+copies of the private temporal draws at the fixed actual conditioning,
+the product posterior affinities for x have expectation <=(1-delta)^m.
+
+For fixed y put k_q for this product density as a function of x, with
+q the private temporal draws. For any fixed reference law Q(dx|y),
+Cauchy--Schwarz in the Haar square-root density representation gives
+
+ E_q Aff(Q(.|y),k_q) <= || E_q sqrt(k_q) ||_2
+     = [E_(q,q') Aff(k_q,k_q')]^(1/2) <= (1-delta)^(m/2).
+
+A singular part of a reference contributes zero against the Haar
+density and can only decrease this bound. Now disintegrate BOTH full
+spatial laws over y. Cauchy--Schwarz against their y marginals gives
+Aff(Q,K_R)^2 <= int Q(dy) Aff(Q(.|y),k_q)^2. The second marginal
+integrates to at most one even if the first has a singular part.
+Integrating over q, using Aff^2<=Aff and the fixed Q(dy), proves (1).
+In particular the proof does not tensorize the interacting y law.
+The axial tree gauge only fixes spatial links of a different orientation.
+Its vertex rotations at time zero reparameterize the temporal Haar
+links, leaving their local tilted conditionals and the path prices
+above intact. Boundary frame changes apply the same isometries to both
+posteriors. No interior vertex-frame entropy is needed in (1).
+
+Choose an independent replicate q' conditional on the same actual
+central cut and other variables, and take Q=K_(W,q') while averaging q.
+It is fixed for that average, so (1) applies also to this pair of
+genuine typical walls. For any family of J reference laws allowed to
+depend on W and any A>=0, the probability that some reference has
+reverse KL <=A is at most J exp(A-c m). Indeed Jensen gives
+Aff(Q,K_R)^2 >= exp[-KL(Q||K_R)]. The same price holds under any
+central-state reweighting. More generally a set of wall values at a
+fixed Z whose every pair has affinity >=exp(-A) has original conditional
+probability <=exp(A-c m/2), up to an absolute change in c. To see this
+use the independent private resamples above: given everything except q,
+the probability that both hit the set is the square of its conditional
+probability. Integrate the bound, then condition down to Z.
+
+4. A bound in the reweighted physical channel itself
+
+For a normalized slice state f define P_f by density |f(X_0)|^2 relative
+to the original path. Its central posterior K_R^f has density
+|f|^2 / E(|f|^2|R) relative to K_R when the denominator is positive.
+The average squared Hellinger distance, with convention
+H^2=2(1-Aff), is bounded by 2 E Var(f|R). Indeed its expectation under
+P_f is twice the original mean of
+E(|f|^2|R)-sqrt(E(|f|^2|R)) E(|f||R), which is <=2 E Var(f|R)
+after including the factor two. Since R contains both neighboring
+spatial slices, E Var(f|R)<=<f,tanh(aH)f><=a Lambda on H<=Lambda.
+Consequently the average total variation distance between the two
+posteriors under P_f is <=sqrt(2a Lambda).
+
+In (1) take Q_W=P_f(X_B in . |W), a fixed reference under the private
+resampling. Choose c_1>0 sufficiently small relative to c in (1).
+For each R let E_R be the likelihood test dK_R > exp(c_1 m) dQ_W,
+using the sum of the two laws as dominating measure. Q_W(E_R)<=
+exp(-c_1 m), and K_R(E_R^c)<=exp(c_1 m/2) Aff(Q_W,K_R). Equation
+(1) under the middle-slice reweighting therefore gives
+
+   E_(P_f) K_R^f(E_R) >= 1-exp(-c_2 m)-sqrt(2a Lambda).
+
+Applying the binary relative entropy inequality at each R yields
+
+ I_(P_f)(X_B ; q | W) >=
+       c_1 m [1-exp(-c_2 m)-sqrt(2a Lambda)]-log 2.                (2)
+
+Thus even with a bounded-energy physical input, the unrecorded
+temporal links in a physical cube carry an amount of conditional
+information about the central coordinates proportional to its fine
+spatial volume. Here W includes the rest of the original path; this
+is information about sampled fields under |f|^2, not information for
+distinguishing the state f from the vacuum. It holds for the vacuum
+itself. The argument at (1) uses the vacuum conditional to make a
+test; (2) concerns the actual conditional law in the new state.
+
+For a cube of fixed nonzero physical side, m is of order a^(-3).
+No refitting of one common spatial reference, or of exp(o(m)) such
+references, gives the typical reverse-entropy cost O(log(1/a))
+required by the one-tick comparison of SpatialLinkDeletionOnThePhysicalWilsonBand.
+This obstruction is independent of that note's bypass congestion.
+It is not an impossibility result for state-specific L2 contraction,
+for a time buffer at fixed physical duration, or for a continuum mass
+gap. An exponentially small affinity for high-dimensional product
+samples can coexist with a dimension-independent centered L2 channel
+norm. The physical estimate still needs to isolate the part of the
+signal distinguishing very low energies.
+
+5. An explicit gauge-invariant amount of local information
+
+The extensive lower bound can also be witnessed by bounded scalar
+observations. Condition on (W,y), where y consists of the nonselected
+missing spatial coordinates. Under the unreweighted Wilson law this
+leaves m independent two-spin pairs. On pair i fold the private
+temporal link into its outgoing staple v in the frame of the central
+spatial spin s. The exact pair density is proportional to
+
+           exp[beta(A.s+B.v+s.v)],      |A|,|B|<=5.                 (3)
+
+Folding is an isometry at fixed remaining links. Select the cells
+with the stated spacing so that plaquettes touching distinct private
+pairs are disjoint. Both vector resultants in (3) use only (W,y).
+In this subsection B in a dot product is a four-vector, separately
+from the set of deleted edges.
+
+At a specified pair mark all eleven incident plaquettes, including
+the shared one. On the event that each of their prices is <=beta^(-1/2),
+all five staples of A are close to s, those of B close to v, and
+s close to v. Thus, after a common frame rotation, (A,B) approaches
+(5e_0,5e_0) uniformly on that event. The probability of a failure
+at a specified pair in any normalized H<=Lambda cut state is
+O(a Lambda+exp(-c sqrt(beta))) on the tail. Apply the marked
+two-step exponential moment to the original faces between times
+-1 and 1, and the endpoint comparison used in SpatialLinkDeletionOnThePhysicalWilsonBand,
+equation (4). No independence of the failure events is required.
+Under the reweighted law the EXPECTED fraction of (W,y) with
+atypical local resultants, averaged over cells, is accordingly o(1)
+at fixed Lambda.
+
+Let D be the orthogonal complement of span(A,B), of dimension d=2
+or 3 on the typical set. The two scalars ||proj_D s||^2 and
+||proj_D v||^2 are gauge invariant. Independently report a binary
+one for each with respective probabilities
+exp[-beta||proj_D s||^2/(2 sigma^2)] and
+exp[-beta||proj_D v||^2/(2 sigma^2)], where sigma^2=6/35.
+Degenerate or atypical pairs can use this same projection rule.
+The coins provide bounded probes of the two continuous observations.
+
+For typical resultants the rescaled pair of D coordinates in (3)
+converges in law to d independent bivariate Gaussian pairs, each
+with variances 6/35 and correlation rho=1/6. To verify, at the
+limiting fields the maximizer is uniquely (e_0,e_0), and the negative
+tangent Hessian in each direction is [[6,-1],[-1,6]]. A fixed small
+neighborhood has uniformly negative definite Hessian in smooth
+coordinates and the complement has a strict action deficit. For
+nearby fields the implicit function theorem and compactness give
+one smoothly varying global maximum. Simultaneous rotations fixing
+A and B fix that maximum, so each of its two D projections is zero.
+Gaussian rescaling in the uniform maximum charts, with a quadratic
+majorant for the density and exponentially small outside mass,
+proves the claimed limit. For a sequence of changing D, rotate
+to align a basis of D, passing to fixed dimension subsequences.
+Every such limit has the same Hessian and Gaussian law; this gives
+uniform convergence on the shrinking typical-resultant neighborhoods.
+
+Consequently the covariance of the reported binary variables under
+the unweighted pair conditional tends to
+
+           (4-rho^2)^(-d/2)-2^(-d),                                  (4)
+
+which exceeds 0.001 at both d=2 and d=3. This follows by the elementary
+Gaussian determinant integral for the two exponentials. In the binary
+joint table the total variation distance to the product of the
+marginals is twice the absolute covariance. Pinsker's inequality
+therefore gives conditional mutual information >=8 Cov^2, in nats.
+For example a uniform lower bound of 0.000002 nats holds on these
+typical pairs at sufficiently large beta by (4).
+
+To transfer the whole vector of binary reports to P_f, at fixed
+(W,y) compare its joint law with the product of the original
+two-spin channels. Before the independent binary reports the
+comparison costs in averaged total variation at most sqrt(2a Lambda):
+the conditioning (W,y) still contains the two complete neighboring
+slices. Apply the same squared-Hellinger argument as in section 4
+to the whole remaining configuration (s_i,v_i), followed by data
+processing. For two distributions at total variation distance u on
+at most K points, a maximal coupling gives entropy difference at
+most h_2(u)+u log K. Use K=2^m for each side and K=4^m for the joint
+law, and Jensen for the averaged binary entropy. The resulting cost
+in mutual information per pair tends to zero on the fixed physical
+energy band, uniformly in m>=1. Under the original conditional
+product the mutual informations add. Integrating against the
+actual reweighted distribution of (W,y) and retaining its typical
+fraction gives, on the sufficiently fine tail,
+
+ I_(P_f)(spatial bit vector ; temporal bit vector | W,y)
+                         >= 0.000001 m  nats.                       (5)
+
+The bits are defined with the locally known resultant planes after
+conditioning. By data processing and the chain rule, the same
+lower bound applies to I_(P_f)(X_B ; q | W). Equation (5) prices
+an explicitly gauge-invariant part of the uncertainty at the fine
+thermal scale; it is not a lower bound on the energy of an excitation.

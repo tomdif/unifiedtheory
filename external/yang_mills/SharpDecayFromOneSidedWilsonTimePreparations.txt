@@ -1,0 +1,212 @@
+Sharp decay from one-sided Wilson time preparations
+19 November 2026
+
+Can one obtain the missing exponential bound by a better choice of
+imaginary-time preparation, while still seeing every positive energy?
+There is a uniform stretched-exponential bound on the actual Wilson
+transfer using only forward translations at a fixed physical clock.
+The square-root power of time is optimal for a universal bound by
+an absolutely summable preparation of this kind. No relativistic
+spectrum condition, spatial smearing, or prior mass threshold enters.
+
+1. A source with an explicit bound
+
+Fix tau>0 and c>0. At finite regulator take tau equal to an integer
+number of ticks times the spacing. Put P=exp(-tau H) for the true
+Perron-normalized positive Wilson transfer at this clock. For |z|<1
+define
+
+          B(z)=(1-z)^2 exp[-c(1+z)/(1-z)] = sum_k b_k z^k.       (1)
+
+The coefficients are real and absolutely summable. The Cayley
+fraction has positive real part and
+
+    B'(z)=[-2(1-z)-2c] exp[-c(1+z)/(1-z)].
+
+Thus |B'|<=4+2c. Parseval on circles of radius r<1 followed by
+r increasing to one gives sum_(k>=1) k^2 |b_k|^2 <= (4+2c)^2.
+Cauchy-Schwarz with sum k^-2 proves the assertion. The continuous
+radial value B(1) is zero. For every real 0<=z<1, B(z)>0.
+Therefore B(P) removes the vacuum and preserves exactly the positive
+energy support and null sets of each original source's spectral law.
+More explicitly, its measure is |B(exp(-tau E))|^2 times the original
+measure. On the vacuum complement B(P) has dense range. These claims
+also apply to a degenerate vacuum after removing the full zero space.
+
+For a source psi with finite norm set v=B(P)psi. For t>=0 one has
+
+          <v,exp(-tH)v> <= ||psi||^2 exp[-4 sqrt(c t/tau)].       (2)
+
+Indeed at E>0 write y=tau E. The Cayley term on exp(-y) is
+coth(y/2)>=2/y, because tanh(x)<=x for x>=0. The polynomial
+prefactor is <=1. The integrand multiplier is bounded by
+exp[-(t/tau)y-4c/y]. Arithmetic-geometric mean proves (2),
+including arbitrary positive lattice clock ratios t/tau. At E=0
+the multiplier vanishes. For an integer number of ticks use exactly
+that integer Wilson transfer at the measurement clock. One may
+round tau to tau_a->tau in a sequence of regulators.
+
+This is a new source. For its nonzero unit normalization the
+prefactor is ||psi||^2/||v||^2. No fixed positive lower spectral
+threshold follows from (2). For the multiplier in (1), evaluation
+at y=2 sqrt(c tau/t) yields the same leading exponent in the
+supremum over E>=0, with only O(log(2+t/tau)) in its logarithm.
+This last assertion is a scalar sharpness test, not a claim about
+the presence of any such energies in the Yang-Mills spectrum.
+
+2. How to prepare a bounded reading
+
+The series sum_k b_k P^k psi is norm convergent, with truncation
+error <=||psi|| sum_(k>K)|b_k| uniformly in the regulator. Every
+term is the SAME source translated a nonnegative integer number
+of physical clocks farther into its preparation half-space. For a
+bounded real Wilson reading f, one can implement the sum in a drawn
+history by selecting K with probability |b_k|/sum |b_k|, and reading
+sgn(b_K) f at its displaced time. Independently sample K at the two
+reflected insertions; multiply by the common normalization for an
+unnormalized Gram, or cancel it before limits in a heat ratio.
+This uses no negative Euclidean times in the preparation half and
+no inversion of the transfer operator.
+
+For a spatial-cut reading the sample index can be supplied by the
+conditional CDF of a free temporal plaquette in a collar, as in
+ABalancedWilsonBitForTheEntireExcitationSpectrum.txt, section 2.
+It is independent of all spatial cuts, including the displaced
+ones. Use distinct outward/reflected collars for the two ranks.
+For extended readings all selected stencils have to avoid the
+private links, or use the ordinary absolutely convergent linear
+combination of translated sources instead. On a finite periodic
+path truncate at K before increasing the circumference. A limiting
+construction uses convergence of each finite list of translated
+Grams and the uniform tail estimate on the physical norms. The
+uniform estimate presupposes bounded norms of the original
+calibrated sources. It does not construct the four-dimensional limit.
+
+The waiting-time distribution may even be chosen to have all
+polynomial moments finite. Multiply (1) by exp[-(1-z)^(-p)], with
+0<p<1 and the principal power. On the unit disk its modulus is at
+most exp[-cos(p pi/2)|1-z|^(-p)]. Each derivative of the new
+multiplier is bounded because this controls every rational-power
+singularity from differentiating the two exponentials. Parseval on
+successive derivatives then gives sum_k k^j |b_k|<infinity for all
+fixed j. The multiplier remains positive at every real z<1 in [0,1),
+and (2) still holds. Its additional cost at the scalar saddle in
+section 1 is O((t/tau)^(p/2)), of lower order than sqrt(t/tau).
+
+3. A finite-time bound for every stable one-sided preparation
+
+Allow any finite signed or complex measure of physical waiting times
+on [0,infinity). Its multiplier F(z)=int exp(-sz) dmu(s) is analytic
+and bounded by M=||mu||_TV on Re z>0. This includes absolutely summable
+integer-clock filters and permits a new filter for each observation
+time. Suppose |F(E_0)|>=d>0 at a reference energy E_0>0. For 0<r<E_0,
+define omega=(2/pi) arcsin(r/E_0). Then
+
+   sup_(0<E<=r) |F(E)| >= M (d/M)^(1/omega).                     (3)
+
+Indeed slit the right half-plane along (0,r]. The map
+w=sqrt(z^2-r^2), chosen positive at E_0, maps it conformally onto
+the right half-plane. Its inverse is sqrt(w^2+r^2) with positive
+real part. Its two slit banks correspond to the imaginary interval
+[-ir,ir]. At w_0=sqrt(E_0^2-r^2), integrating the half-plane
+Poisson kernel w_0/[pi(w_0^2+y^2)] over this interval gives exactly
+omega. If the supremum on the slit is A, the subharmonic maximum
+principle gives log d <= omega log A + (1-omega)log M. One can
+apply this to log|F| with boundary majorants log(A+delta) and
+log(M+delta), then send delta to zero. Zeros cause no difficulty.
+The single point at infinity has zero harmonic measure, and boundedness
+above justifies the Poisson majorant. This proves (3).
+
+For the universal squared heat multiplier, (3) and
+arcsin(r/E_0)>=r/E_0 imply at every t>0
+
+   sup_(E>0) exp(-tE)|F(E)|^2
+       >= M^2 exp[-tr - pi E_0 log(M/d)/r].                       (4)
+
+In particular choose r=sqrt(pi E_0 log(M/d)/t) whenever it is in
+(0,E_0). The right side becomes M^2 exp[-2 sqrt(pi E_0 log(M/d)t)].
+If d=M the maximum principle gives a constant multiplier and the
+same conclusion follows directly. Thus even on a subsequence of
+late times no fixed nonzero bounded time filter has a universal
+decay exponent growing faster than sqrt(t). This finite bound
+continues to apply when the filters vary but their budgets and
+their reference calibration stay controlled: in (3)-(4) one may
+use the same common upper bound M>=||mu||_TV throughout.
+
+In particular, try to obtain the target sup_(E>0) exp(-tE)|F_t(E)|^2
+<=C exp(-m t) at just ONE late time, allowing a different preparation
+at each t. Fix 0<r<min(m,E_0). Its slit supremum is then bounded by
+sqrt(C) exp[-(m-r)t/2]. The same harmonic measure inequality forces
+
+ ||mu_t||_TV >= d^(1/(1-omega)) C^(-omega/(2(1-omega)))
+                        exp[omega(m-r)t/(2(1-omega))].             (5)
+
+The absolute coefficient budget must grow exponentially with time to
+retain that calibration when demanding an action-independent exponential
+bound. The obstruction also allows reference energies varying in a
+compact positive interval: choose r below its lower end and use the
+resulting uniform lower bound on omega. When a normalized input's
+energy laws converge to a probability on (0,infinity) and a filtered
+vector norm stays bounded below with a common multiplier budget,
+some energy in such a compact interval must retain a fixed nonzero
+calibration. This follows by tightness away from zero and infinity
+and the bound on the integral of |F|^2 off that interval.
+
+The supremum in (4) tests arbitrary scalar energies E>0. It does not
+give a lower bound on a Wilson correlation unless the tested energies
+carry sufficient actual Wilson spectral weight. The square-root
+upper bound (2), in contrast, holds for the original filtered Wilson
+transfer. A rate exp(-mt) on a total calibrated family still needs a
+restriction on its original infrared weight. The finite-scalar bound
+for (2), including the Cayley estimate, is verified separately in
+UnifiedTheory/Clay/YangMills/WilsonCausalHeatFilter.lean.
+
+4. A lower bound for an actual gapless four-dimensional gauge source
+
+The energy attaining the supremum in (4) might carry negligible
+spectral weight. The slit also gives a bound on a true correlation
+when a particular input has spectral density at least A E^(p-1) dE
+on (0,r_0), with A,p>0. Fix 0<r<min(r_0,E_0/2). On rescaling E=ru,
+let lambda be the probability distribution of the hit location on
+the slit, conditional on hitting it. Changing variables from the
+imaginary axis in the preceding Poisson kernel gives
+
+  d lambda/du =
+   [2 r sqrt(E_0^2-r^2)/(pi omega (E_0^2-r^2 u^2))]
+                           u/sqrt(1-u^2),       0<u<1.
+
+Its ratio to u/sqrt(1-u^2) is bounded above and below by universal
+positive constants for r<E_0/2. Let beta_p(du)=p u^(p-1)du.
+The relative entropy D(lambda||beta_p) is bounded by a constant
+C_p independent of r and E_0: integrate terms bounded by constants
+plus |2-p||log u|+|log(1-u^2)|/2 against u/sqrt(1-u^2).
+The harmonic measure argument before taking the slit supremum gives
+
+    int log |F(ru)| d lambda >= log M - log(M/d)/omega.
+
+Jensen's inequality applied to |F(ru)|^2 d beta_p/d lambda gives
+log int |F(ru)|^2 d beta_p >= 2 int log |F(ru)| d lambda - C_p.
+Consequently the true filtered heat of this source satisfies
+
+  int exp(-tE)|F(E)|^2 d sigma(E)
+     >= (A/p) r^p M^2 exp[-C_p-tr-pi E_0 log(M/d)/r].            (6)
+
+For example take the four-dimensional free Maxwell vacuum and a
+spatially smeared magnetic component B_3 with a real Schwartz
+smearing f and nonzero f-hat(0). In the transverse one-photon
+representation its norm measure is proportional to
+
+    |f-hat(k)|^2 (k_1^2+k_2^2)/(2|k|) d^3k,     E=|k|.
+
+Indeed the magnetic curl supplies the factor k cross polarization;
+summing over its two orthogonal transverse polarizations gives the
+displayed numerator. Angular integration and continuity of f-hat
+give the required lower density with p=4 for some r_0>0. A fixed
+positive heat preparation multiplies that density by exp(-sE) for
+some s>0 and preserves the lower bound up to a constant. Thus in
+this actual gapless gauge theory (6), with r proportional to
+1/sqrt(t), bounds the heat below by a constant times
+t^(-2) exp(-C sqrt(t)). The constants are uniform for a common
+calibration and a common coefficient budget. This example is a test
+of a time-filter-only proof. No such Maxwell lower density is assumed
+for SU(2) Yang-Mills.

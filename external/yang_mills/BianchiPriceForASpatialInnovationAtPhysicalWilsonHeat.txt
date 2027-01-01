@@ -1,0 +1,223 @@
+A Bianchi price for spatial-link innovation at positive Wilson heat
+19 November 2026
+
+1. One free direction in the actual stationary path
+
+Let X be a central spatial cut in the homogeneous SU(2) Wilson law,
+with sufficiently many sites to avoid periodic identifications in four
+neighboring 3-cubes. Let q be one unobserved spatial link e. Write Z for
+the other spatial links on X, and W for ALL other links in a bidirectional
+segment with X in its interior. Include the raw temporal gauge links in
+W. The segment has true Perron factors on its two exterior spatial cuts.
+For an arbitrary complex scalar cut function f in L^2(pi), define
+
+        J_e(f) = E Var(f(X)|Z),      I_e(f) = E Var(f(X)|W).
+
+If every variable of a tube record Y is measurable without q, then
+E Var(f(X)|Y)>=I_e(f) by monotonicity of conditional variance. There
+is no selection of independent samples from a surrogate cut measure.
+
+The six-face Wilson action gives q|W a vMF distribution on S^3,
+proportional to exp(H dot q), H=b s+t. Here s=C_1+C_2+C_3+C_4 is the
+sum of the four unit spatial staples, all oriented as three-link paths
+from the base to the end of e. They are fixed by Z. The two unit temporal
+staples contribute t, with |t|<=2b. The conditional law of q|Z is the
+actual positive mixture of these vMF distributions with the same s.
+These mixture and overlap arguments alone also hold in the original
+matched periodic law (and with an additional distant cut retained in Z).
+The transfer statements below use the stationary vacuum.
+
+Let r=|s| and fix 1<=d<4. On {r>=d}, take q_*=s/r. For every temporal
+staple choice the vMF exponent deficit at that SAME point satisfies
+
+       |bs+t|-(bs+t) dot q_* <= 2b/r.                              (1)
+
+Indeed maximize (bs+t) dot (v-q_*) over |v|=1. Putting u=|v-q_*|
+gives an upper bound -br u^2/2+2b u. The vMF normalizer is at most
+exp(|H|) against Haar probability. On the angular ball of radius
+1/(1+6b) about q_* the deficit increases by at most one. Every component
+therefore dominates alpha_d times the same uniform ball probability,
+where alpha_d=c(1+b)^(-3) exp(-2b/d).
+
+For such a mixture, J_e(f|Z)<=C alpha_d^(-1) E[Var(f|W)|Z]. To check,
+subtract the average of f under the common ball probability when bounding
+the difference between any two component means. By Cauchy--Schwarz the
+squared difference is <=2 alpha_d^(-1) times the sum of their variances.
+Average independent component parameters conditionally on Z and use total
+variance. This proof works for any measurable square-integrable function
+of q and Z, in particular a true heat-prepared wavefunction, without a
+smoothness or a spin-degree requirement.
+
+2. Twenty actual magnetic faces pay for a weak spatial resultant
+
+Around e in three spatial dimensions denote the staples by C_y+, C_y-,
+C_z+, C_z- in the two transverse directions. For each of the four
+cross-pairs C_yi,C_zj, their six-edge loop is the boundary of the four
+OTHER faces of the corresponding elementary 3-cube. The noncommuting
+plaquette products can be based along a spanning tree of that disk;
+successively adding the faces cancels their common edges. The SU(2)
+chord is bi-invariant, and the chord of a product is at most the sum of
+its factors' chords. Thus the sum of the four complementary face prices
+is at least |C_yi-C_zj|^2/8. The four sets of complementary faces are
+disjoint. In each quadrant they are the two y-z faces at the endpoints'
+x coordinates, and the x-y and x-z faces on the sides opposite e.
+
+Put A=C_y++C_y-, B=C_z++C_z-. Then
+
+ sum_(i,j) |C_yi-C_zj|^2 = 8-2 A dot B >= 8-|A+B|^2/2.
+
+The four incident faces have price sum 4-q dot s>=4-r. Writing S_D for
+the total price of these four and the sixteen complementary faces yields
+
+                  S_D >= D(r) := 5-r-r^2/16.                      (2)
+
+This implication holds on each original compact configuration, for every
+value of the central link. In the absence of the complementary faces
+one only gets 4-r. A check on commuting configurations is r=4, for which
+(2) only requires the nonnegative lower bound zero.
+
+For this fixed set D, the original physical transfer has
+
+          || M^(1/2) exp(b S_D) M^(1/2) || <= exp(C |D|),           (3)
+
+where M=exp(-aH) is Perron-normalized and stationary. In Haar coordinates
+K=w C_kin w. The squared norm of exp(b S_D/2) K^(1/2) is equivalently
+the norm of exp(b S_D/2) K exp(b S_D/2), the transfer with exactly these
+magnetic couplings erased. Dividing by the original Perron eigenvalue
+and using the persistent purely magnetic erasure bound in §1 of
+FullSpatialSliceElectricCenterParityAtPhysicalEnergy.txt gives (3).
+That bound is obtained on long time covers at fixed spatial regulator
+using the aligned site-plane chessboard geometry and retaining ALL
+temporal kinetic terms. We use that same spatial regulator schedule.
+The change of Hilbert space by the positive original Perron vector
+preserves multiplication by S_D.
+
+For f in the domain of M^(-1/2), integrate the fiber variance from §1
+on r>=d. On r<d its discarded spatial variance is at most
+E[1_(r<d)|f(X)|^2]. Since D decreases, (2),(3) show that this is at most
+exp(C-b D(d)) ||M^(-1/2)f||^2. Absorbing absolute constants gives
+
+ I_e(f) >= c(1+b)^(-3) exp(-2b/d)
+          [ J_e(f) - exp(C-b D(d)) ||M^(-1/2)f||^2 ].            (4)
+
+Applied to g_s=exp(-sH/2)F, s>=a, with the vacuum removed, the last
+norm squared is precisely the ordinary positive heat G_F(s-a), and
+||g_s||^2=G_F(s). For a unit state on H<=E it is at most exp(aE).
+This cost does not use a fourth moment, a uniform upper bound on a
+wavefunction, heat of a new Hamiltonian, or a momentum restriction.
+The inequality lower-bounds the innovation of any tube record deleting
+e as well. A restriction to an extra spacetime event needs its own
+weighted estimate; (4) uses the full original path average.
+
+For example d=5/2 gives 2/d=0.8 and D(d)=2.109375. The subtracted
+error in (4) has an exponential factor exp(-2.909375 b), smaller than
+a on the trajectory b/log(1/a)->c_G=11/(3 pi^2). For fixed positive
+s and a calibrated nonzero heat at s and s/2 the ratio G_F(s-a)/G_F(s)
+is bounded, by monotonicity. The same is true at arbitrarily later
+preparations by log-convexity. Thus the error is o(a G_F(s)) there.
+The coefficient multiplying J_e still decreases.
+
+There is an unconditional physical-band consequence. W includes the
+previous full spatial cut, so I_e(f)<=||f||^2-||M f||^2 by the
+stationary Markov law. For unit f of energy at most E and fixed E,
+
+  J_e(f) <= C(1+b)^3 exp(2b/d)(1-exp(-2aE))
+                               + exp(C-b D(d)+aE).                  (5)
+
+The powers balance at the unique d in (5/2,8/3) solving
+D(d)+2/d=1/c_G; numerically d=2.63398077... . This gives
+J_e(f)<=a^(theta+o(1)) with theta=1-2c_G/d=0.71790909... . The
+previous all-state single-link bound by the general two-component
+mixture in SingleLinkResamplingOfPhysicalWilsonSources.txt §2 gave
+theta=1-2c_G=0.25697798... . The same exponent applies to normalized
+fixed-positive-time preparations when G_F(s/2)/G_F(s) is bounded:
+log-convexity gives 1-G_F(s+2a)/G_F(s)=O(a), uniformly on that
+family. By the elementary successive-projection inequality in §2 of
+the same note, any prescribed sequence of o(a^(-theta+epsilon))
+single-link spatial conditional resamplings changes such a vector by
+o(1) in its actual L^2 norm, for every fixed epsilon>0.
+
+The bound provides an action-priced relative floor if a state has a
+sufficiently large J_e. For example on the j=A R clock a single missing
+e would suffice if J_e(f)/||f||^2 exceeded a fixed positive multiple of
+(1+b)^3 exp(0.8b) a j at d=5/2, with the calibrated error bound above.
+No such lower bound has been shown for a neutral soft state. In particular,
+link variances cannot in general be summed with coefficient one when
+the same nonlinear function depends on many independent coordinates.
+
+3. Sharp one-link projective barrier for adjoint cut readings
+
+If f(q,Z)=f(-q,Z), it descends on the free link to real projective
+three-space. Then at all r and without the energy assumption there is
+another true variance lower bound
+
+ I_e(f) >= c(1+b)^(-3) exp[-2(sqrt(2)-1)b] J_e(f).                (6)
+
+For each pair H,K of conditional parameters at fixed Z, replace K by
+-K if necessary, so H=h u and the chosen K=k v have unit axes at an
+angle 0<=theta<=pi/2. Negation represents exactly the same projective
+probability and cannot increase |H-K| from its original value <=4b.
+Zero parameters give immediate overlap with deficit zero at the other
+mode. On the arc between u,v balance h(1-cos phi)=k(1-cos(theta-phi)).
+Solving for tan(phi/2) gives
+
+ h(1-cos phi) = hk(1-cos theta)/(h+k+2 sqrt(hk)cos(theta/2))
+              <= sqrt(hk)(1-cos(theta/2))
+              <= [tan(theta/4)/2] |h u-k v|.
+
+Here |h u-k v|>=2 sqrt(hk)sin(theta/2). Thus even the two larger
+mode deficits are <=2(sqrt(2)-1)b at a common projective point.
+Integrate the same small ball as in §1, then push forward to projective
+space. The ball may depend on the pair. The variance comparison only
+uses it for that pair, so averaging proves (6). Local sign evenness is
+needed at the slice where f is tested. Evolution of a remotely placed
+adjoint mark by the original Wilson transfer need not preserve this
+local property; (4), in contrast, applies directly after evolution.
+
+The exponential in (6) is sharp if one asks for uniformity under
+further choices of true Wilson exterior data. Here is a conditional
+lattice witness. Let e be the positive x-link at time zero. Set its four
+spatial staples to three identities and one minus identity, by using a
+single center-valued neighboring parallel x-link; choose all other
+nearby spatial data central. The spatial resultant is 2I. As in §4 of
+SingleLinkResamplingOfPhysicalWilsonSources.txt, keep the sign of the
+temporal link at the base of e free in each adjacent temporal layer,
+fixing its adjoint to identity. The link at the other endpoint of e is
+fixed to identity in both layers. Set the five other neighboring temporal
+transports at the base to a traceless i, so the other five incident
+kinetic plaquettes have zero real part for either sign. On the two
+adjacent time slices set the copy of e to i, the remaining near links
+central. No face contains both free signs. With all other variables
+fixed their two sums give exactly the density in q
+
+                 proportional to exp(2b q_0) cosh(b q_1)^2,        (7)
+
+where q=q_0+q_1 i+q_2 j+q_3 k. Possible inversions of i only reverse
+a summed sign. The remaining time-zero spatial links can supply two
+longer disjoint return paths to close e, with fixed connectors chosen
+as (1+i)/sqrt(2) and (1-i)/sqrt(2). Use two opposite rectangles
+extending at least three transverse sites from e. A distal edge on each
+can set its desired connector without changing any of the local actions
+above. On a sufficiently large torus these are contractible loops.
+Since chi_ad(U)=4(Re U)^2-1, the sign of their adjoint-character
+difference equals sign(q_0 q_1), up to the chosen order. This is a
+bounded physical cut reading, even in the tested link.
+
+The q_1 reflection symmetry of (7) makes the reading centered, with
+variance one. Given both signs the component vector is (2b,2b),
+(2b,-2b) or (2b,0) in this two-coordinate plane; the middle field
+(2b,0) has two sign assignments. For an extreme component, the optimal
+exponent on the wrong-sign set q_0 q_1 having the wrong sign is no
+greater than 2b. Its partition function is at least
+c b^(-3/2) exp(2 sqrt(2)b) by a radius b^(-1/2) cap at its mode.
+The combined probability of the two middle assignments is bounded by
+the same ratio of exp(2b) to that extreme partition. Therefore the
+mean conditional variance with both signs revealed is at most
+C b^(3/2) exp[-2(sqrt(2)-1)b]. This proves sharpness of the exponent
+for the all-exterior comparison. The exact frozen data specify the
+continuous conditional kernel. They can be approximated by positive
+measure neighborhoods as closely as needed at each cutoff (the sign
+readout discontinuities have conditional Haar measure zero).
+This witness does not estimate how often those data occur in a true
+low-energy state, and it is compatible with the stronger weighted
+estimate (4) after the homogeneous spatial law is restored.

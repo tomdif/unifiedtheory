@@ -1,0 +1,231 @@
+The conserved Wilson energy density across an empty physical-time slab
+19 November 2026. Analytical results in a selected reconstructed phase.
+
+For a nonnegative spatial smearing of RMS radius l and s,t>0, the true
+centered energy-density heat satisfies
+
+             D_g(s+t)/D_g(s) <= [(s+40l)/(s+t+40l)]^6.         (1)
+
+This includes compactly supported smearings of fixed physical size.
+The denominator is the heat of the same source at a positive physical
+reference. No new operator is inserted in the intervening slab. The
+number 40 is a convenient uniform constant. At Gaussian spatial
+thickness the entire reference energy distribution has a sharper
+comparison, and a strict margin uniform over mass filters gives a
+threshold test. These are not estimates on the original coupling flow.
+
+1. The actual conserved tensor, including possible null weight
+
+Work in the relativistic Wilson phase with a symmetric, Hermitian,
+translation-normalized conserved stress tensor, its positive-metric
+vacuum two-point measure, the spectrum condition and vacuum removal.
+The construction inputs are identified in
+PhysicalStressTraceInverseSixthMoment.txt, section 1. Interpret a
+sharp time reading through its positive-time heat: damp the field on
+each side by half the reference before taking its squared norm.
+Temperateness and the forward cone make the resulting moments finite.
+The constructed nonzero centered stress trace makes the total
+energy-density measure nonzero. For any additional filter below assume
+its heat denominator is nonzero.
+
+Let m denote the invariant mass of one orbit and k its spatial momentum,
+E=sqrt(m^2+|k|^2). Section 5 of PhysicalTraceDispersionAndThreshold.txt
+derives the energy-density shell law. At timelike rest momentum,
+conservation kills every component with a time index. Rotations split
+the remaining symmetric spatial tensor into trace and traceless parts
+with positive mass measures alpha and beta_T. A boost in direction n
+turns T00 into the component probing (|k|^2/m^2) n tensor n. Therefore
+the diagonal T00 measure equals
+
+    |k|^4 [d^3k/(2E)] d sigma(m),   m>0,
+
+where sigma is proportional to the pushforward of (alpha+2 beta_T)/(3m^4)
+and absorbs Fourier normalization constants. At a nonzero null momentum
+the stabilizer acts isometrically on the positive range of the tensor
+spectral matrix. Its unipotent translations act trivially there.
+Conservation and this invariance leave only p tensor p, as checked in
+the cited proof. The null diagonal is accordingly a nonnegative constant
+times |k|^4 d^3k/(2|k|). Include it as sigma({0}); its value is unknown.
+The zero-four-momentum vacuum term is removed independently. No division
+by m^4 on a null orbit occurs. Multiplying a source by a function of
+invariant mass multiplies sigma by its squared modulus. All the
+comparisons below are pointwise in the mass before positive integration.
+
+Write g for a nonnegative normalized smooth spatial smearing,
+l^2=int |x-xbar|^2 g(x)dx. Its power multiplier is |ghat(k)|^2 with
+ghat(0)=1. The isotropic shell energy density before spatial smearing
+is proportional to (E^2-m^2)^(5/2) dE for E>=m. The exponent uses both
+the spatial shell Jacobian and the four powers of |k| from conservation.
+For nonradial g take the spherical average of its squared multiplier.
+
+2. A compact source at positive spatial and temporal thickness
+
+For the bare shell at reference s write E_s for expectation in the
+probability normalized from exp(-sE)(E^2-m^2)^(5/2) dE. Its mean
+energy is >=6/s: the density relative to E^5 exp(-sE)dE is proportional
+to (1-m^2/E^2)_+^(5/2), an increasing function. Also
+
+ E_s |k|^2 = 7(m/s) K_4(sm)/K_3(sm) <= 42/s^2+7m/s,
+ E_s[E |k|^2]/E_s |k|^2 = 8/s + m K_3(sm)/K_4(sm) <= 8/s+m. (2)
+
+The first identity is the ratio of the shell integrals with powers
+7/2 and 5/2. The second is the negative logarithmic s derivative of
+the first integral, proportional to (m/s)^4 K_4(sm). For the bounds
+use K_4=K_2+6K_3/(sm) and the monotonicity of K_nu(sm) in nu>=0.
+The identities at m=0 are their limits, or direct gamma integrals.
+Thus when sm<=6 the mixed moment in (2) is at most 1176/s^3.
+
+For independent positions X,X' of law g,
+1-|ghat(k)|^2=E[1-cos(k.(X-X'))]<=l^2 |k|^2. The denominator of the
+smeared shell mean relative to E_s is <=1. Its numerator is at least
+E_s E-l^2 E_s[E|k|^2]. For sm<=6 the resulting mean is >=6/s-1176l^2/s^3
+(if the right side is negative the inequality is immediate). For sm>6
+the spectral support itself gives mean energy at least m>6/s. These
+inequalities pass to every nonzero positive shell mixture. Write
+h_g(s)=-d log D_g(s)/ds for its mean energy. It decreases with s,
+since h_g'(s) is minus the reference energy variance.
+
+For s>=20l, (1-196(l/s)^2)(1+40l/s)>=1; hence h_g(s)>=6/(s+40l).
+For 0<s<=20l use h_g(s)>=h_g(20l)>=0.153/l>=6/(s+40l). For l=0
+use the bare comparison directly. Integration over [s,s+t] proves (1).
+In particular at fixed l the limsup of the true doubling ratio is at
+most 1/64; the resulting effective energy scale is of order 1/s.
+The unsmeared case also follows from the decreasing Bessel function
+t^6 D(t) in PhysicalTraceDispersionAndThreshold.txt, section 5.
+
+One may use a compact positive Euclidean time smearing f supported
+in [0,w] away from zero, on each side of the empty slab. The vector
+is the ordinary heat superposition int f(u) exp(-uH) T00(g)Omega du,
+with its zero-energy component removed. Its heat is the double integral
+of D_g(s+u+v) against f(u)f(v). Applying (1) inside this positive
+integral proves (1) with 40l replaced by 40l+2w. This uses the same
+source at both clocks. Arbitrary signed temporal smearings are not
+covered by this positive integration argument.
+
+3. The sharp Gaussian comparison and the regulated observation errors
+
+Now take |ghat(k)|^2=exp(-l_G^2 |k|^2). This is a Gaussian width
+parameter; for a normalized isotropic Gaussian g the RMS radius used
+in section 2 is sqrt(3) l_G. Define positive one-dimensional integrals
+
+                   J_n(u)=int_0^infty E^n exp(-uE-l_G^2 E^2)dE.
+
+At reference s the likelihood of any shell relative to the probability
+E^5 exp(-sE-l_G^2 E^2)dE/J_5(s) is proportional to
+
+             exp(l_G^2 m^2) (1-m^2/E^2)_+^(5/2).                (3)
+
+It is increasing in E. Thus the true normalized law stochastically
+dominates this explicit probability: every bounded decreasing energy
+test has smaller or equal expectation. The assertion holds for every
+positive shell mixture and after any invariant mass filter with finite
+nonzero reference norm. In particular
+
+            D_g(s+t)/D_g(s) <= q_0 := J_5(s+t)/J_5(s).          (4)
+
+The unfiltered constructed energy density has some timelike weight
+because its trace does, making (4) strict for that source at t>0.
+This individual strictness need not persist uniformly under filters.
+At l_G=0, the reference benchmark is the gamma law of shape 6
+and rate s, and q_0=(s/(s+t))^6.
+
+The estimates start with continuum correlation functions in the stated
+phase. At any fixed finite collection of physical times where the
+admitted cutoff approximants converge to these readings, one first
+takes the prescribed mesh and period limits for the same sources and
+their true normalizers. For clarity, let h=D_g(s)>0 and h'=D_g(s+t).
+If both measured readings differ from these by at most lambda<h,
+then the error in their ratio is <=(1+h'/h)lambda/(h-lambda), at most
+2lambda/(h-lambda). With two separate absolute error bounds replace
+the numerator by lambda_later+(h'/h)lambda_ref and the denominator
+by h-lambda_ref. This estimate also covers fixed-source numerical
+quadrature or compact-test approximations once their errors have been
+bounded. It does not grant a relative comparison for sources varying
+with the cutoff, nor for a growing time with an unpriced vanishing h.
+
+4. What uniform improvement at two physical clocks would imply
+
+Let R(m) be the single-shell ratio in (4) at invariant mass m. For
+m_2>m_1 the second-to-first likelihood quotient on E>m_1 is proportional
+to [(E^2-m_2^2)_+/(E^2-m_1^2)]^(5/2), increasing in E. Thus R(m) is
+strictly decreasing and continuous, R(0)=q_0, and R(m)<=exp(-tm).
+Let m_T be the infimum of the support of the positive energy-density
+mass law. The actual filtered ratios are reference-weighted averages
+of R(m). Their supremum over invariant-mass filters equals R(m_T).
+For example the bounded filters exp(-u M^2/2) multiply the reference
+law by exp(-u m^2), concentrating it at its lower endpoint as u grows.
+These spectral filters may involve the full translation representation;
+compact support of the filtered measurement is a different issue.
+
+An observed uniform ratio <=(1-delta)q_0, delta>0, would therefore give
+
+                 m_T^2 >= (2 delta/5) J_5(s+t)/J_3(s+t).        (5)
+
+After canceling exp(l_G^2 m^2) in the ratio, its numerator is at least
+J_5(s+t)-(5/2)m^2 J_3(s+t), by (1-x)_+^(5/2)>=1-(5/2)x. Its denominator
+is at most J_5(s); if the lower numerator is negative the resulting
+inequality for R(m) is automatic. Apply it at m_T. At zero Gaussian
+width (5) reads m_T^2>=8 delta/(s+t)^2. A massless null shell or
+positive masses accumulating at zero yield supremum q_0. No uniform
+positive delta has been established, and T00 alone need not see every
+physical singlet.
+
+5. A single-copy preparation if full spectral coverage is required
+
+This last step uses boosts of the continuum phase and changes the
+preparations at the endpoints. The transfer across the empty slab is
+still exp(-tH). Write k=|P| and let f(E)=E exp(-h_0 E), h_0>0,
+k_0(E)=f(E)/sqrt(E), k_1(E)=E^2 k_0(E), both zero at E=0. For a
+bounded-norm input psi prepare, for each Lorentz transformation g,
+
+ v_g=k^2 exp(-l_G^2 k^2/2) H^(-1/2)
+              [U(g)k_1(H)+k^2 U(g)k_0(H)] psi,        l_G>0.
+
+Interpret the two products separately as bounded operators, both
+vanishing at the origin: k<=H and each Gaussian times a fixed power
+of k is bounded at infinity. Average their ordinary positive heat
+Grams over the probability of SpacelikeWilsonReadingsForThePositiveTimeHeat.txt,
+section 1, with input spectral law nu. If necessary take a positive
+weighted sum over a countable total family, or one of the local
+vectors shown there to see every nonzero joint spectral neighborhood.
+
+For input four-momentum q of energy E>0 and mass m, that boost law gives
+output momentum density E/[pi^2(E^2+|p|^2)^2]. The output energy is
+E'=sqrt(m^2+|p|^2). Conjugating by U(g) makes each output translation
+multiplier a function of the original joint momentum, so the two
+amplitudes add coherently. Their squared multiplier is
+
+   |p|^4 exp(-l_G^2|p|^2) f(E)^2 (E^2+|p|^2)^2/(E E').
+
+The denominator of the Cauchy density cancels exactly. The averaged
+true heat at s is consequently
+
+  pi^(-2) int_(E>0) f(E)^2 dnu(q) int_R3
+       |p|^4 exp(-l_G^2 |p|^2) exp(-s E') d^3p/E'.               (6)
+
+This includes the null orbit by the same pushforward identity.
+The inner integral has precisely the shell energy density used in (3).
+The new mass law is the pushforward of f(E)^2 dnu on E>0. Full joint
+support and Lorentz covariance make its mass infimum the full positive
+energy threshold: a timelike point can be boosted to rest, and a
+nonzero null point can be boosted to arbitrarily small energy.
+Consequently (4) and the sharp implication (5) now apply with the
+full threshold, using the same positive ensemble for both clocks.
+At zero Gaussian width (6) remains a positive-time limit taken after
+forming the integrals; the bounded sharp-time preparation above was
+only asserted at positive width.
+
+One can also use polynomial mass filters at each fixed degree. The mass
+law at a positive reference time has a finite exponential moment of
+the mass itself at a smaller positive exponent, by decreasing that
+reference slightly. Symmetrize the measure in m on the full real line.
+Any L2 function orthogonal to all polynomials has an analytic Fourier
+transform after multiplication by this measure, since Cauchy-Schwarz
+retains a smaller exponential moment. Vanishing of all derivatives
+at zero forces a zero transform and a zero function. Even polynomial
+approximations thus give L2 density of polynomials in m^2 on [0,infty),
+including approximation of indicators near m_T or the full threshold.
+No cutoff-uniform polynomial degree or preparation cost follows. In
+particular (4), while physically normalized and uniform, retains the
+massless benchmark. The interacting improvement needed in (5) remains
+unproved.

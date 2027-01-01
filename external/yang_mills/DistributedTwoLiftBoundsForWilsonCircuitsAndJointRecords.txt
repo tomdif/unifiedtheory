@@ -1,0 +1,266 @@
+Distributed two-lift bounds for Wilson circuits and joint records
+
+20 November 2026. All conditionals below use the homogeneous four-dimensional
+SU(2) Wilson action, with density proportional to exp(b sum_p Re U_p).
+The single-face estimate in UniformAdjointWilsonPlaquetteMinorizationOnPhysicalLines.txt
+and the Fourier estimate for long coarse segments in
+LongWilsonGraphHolonomiesAgainstTheFullPhysicalCut.txt are complementary.
+Here a local incidence count handles short circuits, shared plaquettes and
+arbitrarily folded simple circuits. A separate joint-record obstruction
+uses actual exterior pins in the same homogeneous model.
+
+1. A full-group fiber estimate for an arbitrary circuit
+
+On a spatial cut take an oriented edge-simple circuit, with fixed base.
+One can retain any chosen edges, provided at least one edge is private.
+Let d_e>=0 be supported on the private edges with sum d_e=1. Put
+
+  Q(d) = sum_p (sum_(private e on p) d_e)^2.                            (1)
+
+The sum uses actual spacetime Wilson plaquettes. Retain every other link,
+including both adjacent time slices. The conditional density rho on the
+group of the circuit product has the pointwise ratio
+
+  rho(V)/rho(U) >= exp[-b (pi^2/2) Q(d)]         on SU(2),
+  rho(v)/rho(u) >= exp[-b (pi^2/8) Q(d)]         on SO(3).             (2)
+
+The symbol rho on the second line denotes the pushforward by Ad.
+Take the infimum of Q over the allowed d to improve either price.
+Arbitrary exterior-measurable frames or transports at the root are
+allowed, since they preserve Haar and the uniform likelihood ratio.
+
+Here is the proof when a face meets several private edges. Absorb fixed
+segments between the private edges into the adjacent Haar factors by
+translations. Write h_j for the prefix product up through factor j,
+D_j for the sum of the d's up to j, with D_0=0 and D_final=1. At fixed
+original product U the nonterminal h_j are independent Haar before
+weighting by the action. Let V U^(-1)=exp(theta n), |n|=1 imaginary.
+Translate each h_j on the left by exp(D_j t n). The new total product
+is exp(t n)U. Each changed edge is a fixed unit quaternion times
+exp(d_e t n) times a fixed unit quaternion (or the oriented inverse
+of that expression). Thus its first and second derivatives on S^3,
+in the ambient quaternion norm, are bounded by d_e and d_e^2. This
+also follows directly by conjugating exp(d_e t n) by the original
+prefix. All retained edges stay fixed. On the fixed fiber, the maps
+preserve the product prior Haar measures, including when D_j=0.
+
+For a Wilson face, the product rule and multiplicativity of quaternion
+norm give |(Re U_p(t))''| <= (sum_(e on p)d_e)^2. Hence for the
+affected score S=sum Re U_p one has S(t)>=S(0)+t S'(0)-t^2 Q(d)/2.
+In the SU(2) case take D=2pi and theta in [0,pi]; both t=theta
+and t=theta-D reach the desired product. Give the two t's probabilities
+1-theta/D and theta/D. Their mean is zero and their second moment
+is theta(D-theta)<=D^2/4. Convexity of exp and Haar-preserving changes
+of fiber variables now give the first line of (2). In the SO(3) case
+take the nearest lift V and D=pi, so theta in [0,pi/2] and the two
+targets are V,-V. For the fiber over -U the same turns and probabilities
+have targets -V,V. Adding the two integral inequalities cancels the
+probabilities and gives the second line of (2). The endpoints theta=0
+give direct equality of the initial and target group readings.
+
+2. A common physical one-tick loss for all simple spatial circuits
+
+For uniform d_e=1/L on all L edges write k_p for the number used on p.
+Assume the circuit is vertex-simple, the sides are at least six and
+the spatial torus is even. Then
+
+   sum_p k_p^2 <= 12 L.                                                (3)
+
+There are 6L diagonal incidences. For each traversed edge, at most
+two other traversed edges meet its endpoints on a common face, since
+the circuit has degree two there. Each such pair has at most one
+common face. Opposite parallel edges can appear on at most four spatial
+faces. The two temporal faces have no second traversed edge. This
+bounds the ordered off-diagonal incidences by 6L, regardless of folds.
+
+Consequently the SO(3) exponent in (2) is <=3pi^2/(2L); every L>=6
+has cost <=pi^2/4<3pi^2/11. The only shorter simple circuits in the
+stated geometry are elementary faces. Their sharp two-lift cost is
+kappa_4=1+20(1-cos(pi/8))<3pi^2/11, as in the single-face note.
+Take kappa_*=max(kappa_4,pi^2/4). Every centered square-integrable
+physical function F of a single oriented simple adjoint circuit obeys
+
+  ||F||_pi^2 - ||M F||_pi^2 >= 4R/(R+1)^2 ||F||_pi^2,
+  R=exp(b kappa_*).                                                     (4)
+
+Here M is the stationary Perron Markov transfer. A frame, if used,
+must avoid the private links. To verify the loss, the conditional
+channel from the whole retained exterior to the measured group has
+within-row likelihood ratio <=R. Its cross-ratio is <=R^2, unchanged
+on reversing the conditional channel. Each Markov kernel has row
+total-variation diameter <=(R-1)/(R+1). Their composition is
+self-adjoint positive; bounding the oscillation of its powers and
+using the spectral theorem gives centered L^2 norm at most the
+square of that diameter, as in section 3 of the single-face note.
+Reveal the full exterior after the adjacent time slice to get (4).
+For b/log(1/a)->11/(3pi^2) the right coefficient divided by a tends
+to infinity, uniformly in the circuit and the physical spatial size.
+
+For SU(2) itself the cost is <=6pi^2/L. In particular all L>=24
+also lie below 3pi^2/11. Fundamental traces of contractible loops
+are electric-center-neutral. Equation (4) applies to source functions
+of the measured group. Heat preparation can leave that subspace.
+
+3. Exact exponent when only pairwise noncofacial edges are private
+
+Suppose the s private edges of a circuit have no common plaquette in
+pairs. Each now appears linearly in precisely six incident face scores.
+Use the same prefix translations with d_e=1/s. Weight t=theta and
+theta-D by probabilities proportional to sin((D-theta)/s) and
+sin(theta/s), respectively. With D=pi take s>=2, and with D=2pi
+take s>=3. The exterior sine terms cancel, and the common averaged
+cosine is
+  cos(D/(2s))/cos((2theta-D)/(2s)) >= cos(D/(2s)).
+It is at most one, being an average of two cosines. The sum of the
+initial affected scores is <=6s, including negative scores.
+The exact uniform Boltzmann exponent for this private-edge experiment is
+
+  c_s(D) = 6s(1-cos(D/(2s))).                                         (5)
+
+For sharpness choose the entire retained exterior to be identity.
+The six independent-in-the-score staples per private edge then give
+total score 6 sum_i Re q_i. When the target product has SU(2) angle
+alpha=D/2, both lifts for the adjoint test have that same angle.
+By the triangle inequality sum_i dist(q_i,I)>=alpha. Decrease angles
+to have sum alpha<=pi. Replacing any two angles by their average
+cannot reduce their sum of cosines since their sum is at most pi.
+Iteration gives maximum s cos(alpha/s), attained by equal coaxial
+factors. The Laplace principle on compact fixed product fibers therefore
+gives limiting negative log density ratio per b exactly (5) at that
+target versus identity, even after summing lifts. In particular just
+three independent private links give cost 18(1-cos(pi/6))<3pi^2/11
+for the full adjoint reading, with arbitrary intervening fixed pieces.
+
+4. Several measured circuits
+
+Choose private edges for each circuit that are traversed once by that
+circuit and avoided by every other measured circuit. Other words and
+root transports can share retained pieces. For circuit i use either
+price c_i from (2) or (5) for its chosen private edges. Conditional
+on everything other than its private edges the ratio for its group
+value is <=exp(b c_i) on the whole target. Every other group reading
+is in that exterior. By averaging the conditional inequality it also
+holds on fixing all other readings and any common retained data.
+The joint conditional density with respect to product Haar therefore
+has within-row ratio <=exp(b sum_i c_i), by changing one coordinate
+at a time. Equivalently, prior product coordinates can be obtained
+by pinning all but one private link per reading. The positive bounded
+finite-lattice densities allow these disintegrations. The argument
+does not require the face sets for different circuits to be disjoint.
+
+Thus (4) applies to arbitrary nonlinear functions of the entire joint
+record when R=exp(b sum_i c_i). For edge-disjoint vertex-simple
+circuits measured in SO(3), a sufficient uniform physical criterion is
+limsup sum_i 1/L_i <2/11 using (3). On sufficiently long separated
+graphs Peter--Weyl mixing gives stronger bounds; the incidence result
+also covers short words and does not require cofacial privacy. If all
+private edges in the union meet distinct faces in the sense of (5),
+the all-identity exterior factorizes, and the limiting worst joint
+log density ratio per b is exactly the sum of the c_s(D) from (5).
+This shows why a growing record can destroy a likelihood-ratio bound.
+
+5. A gauge-invariant Wilson test that distinguishes two joint rows
+
+Take M separated elementary spatial plaquettes with disjoint one-link
+exterior neighborhoods, all at the middle time slice. Their four-link
+conditional laws given all remaining spacetime links factor. Consider
+only the M conjugacy classes of the adjoint holonomies. There are two
+actual exterior rows whose total-variation distance on these classes is
+
+  at least 1 - exp(-c b M)                                             (6)
+
+for large b, with c>0 and no dependence on M. In particular the
+optimal common minorizing probability between these rows is at most
+exp(-c b M). No axes or choice of color frame is needed.
+
+For one target let A mean that its adjoint holonomy lies within a fixed
+small delta of the identity, using the smaller lift distance. In the
+identity exterior the score maximum 21 is attained at four identity
+links; on the complement of A the central face alone loses at least
+1-cos(delta). Hence row 0 has Pr(A^c)<=C exp(-c b), by integrating
+over a fixed neighborhood of the maximizing tuple for its denominator.
+
+In row 1 set the five exterior staples of each private edge to favor
+g_i=exp(pi n/8) in its oriented traversal convention. These assignments
+are simultaneously realizable: set the five exterior opposite parallel
+edges for each private edge to give its desired staple and all connectors
+to identity. In this one-plaquette geometry all twenty opposite edges
+are distinct and none is a connector for another such staple. Choose
+separated neighborhoods for different target plaquettes. The tuple
+q_i=g_i has exterior score 20 and central score zero. For any tuple
+in A the SU(2) distance of its product from g_1...g_4 is at least
+pi/2-delta. The bi-invariant triangle inequality and the angle-averaging
+argument of section 3 give total score <=1+20 cos((pi/2-delta)/4).
+Choose delta>0 small enough that this is strictly below 20, possible
+since 20(1-cos(pi/8))>1. A neighborhood of the favored tuple in the
+integral for the denominator now gives Pr_1(A)<=C exp(-c b).
+
+The one-plaquette Hellinger affinity is at most
+sqrt(Pr_1(A))+sqrt(Pr_0(A^c)) by Cauchy--Schwarz on A and its
+complement. Affinities multiply under the true conditional product laws.
+Total variation is at least one minus affinity, giving (6) after adjusting
+c and taking b large. In particular the binary near-identity flags already
+suffice. Finite-dimensional densities depend continuously on the exterior
+pins, so the row-diameter lower bound also holds with essential suprema
+after slightly decreasing c. Each flag is gauge invariant, so replacing
+the retained exterior by its complete gauge orbit leaves these conditional
+event probabilities unchanged.
+
+Equation (6) obstructs uniform minorization arguments across all
+exteriors for a collecting record. It uses special pins and does not
+bound below their probability in a late-prepared state or disprove
+contraction in the actual stationary L^2 law.
+
+6. Equal-length simple circuits can collect a complete local Wilson algebra
+
+There is also a statement about the actual unconditioned observation
+algebra, without imposing either of the special exteriors used in (6).
+Embed a rectangular spatial box B in a larger torus, leaving room for
+an exterior detour of H links in each needed direction. Write B in
+nonnegative integer coordinates with root o=(0,0,0) at its lower corner;
+put J=max_(w in B)|w|_1. Use a spanning tree whose root paths are
+coordinatewise nondecreasing, for example a comb tree. For every edge
+e=(v,w) outside the tree orient it toward the increasing coordinate.
+Both paths P=(tree path to v) followed by e and Q=(tree path to w) are
+simple monotone paths from o to w of the same length |w|_1, contained
+in the box [o,w].
+
+Use the following detour A from o to w, omitting zero-length segments.
+Write h=H+J-|w|_1. Its successive corners are
+
+  o, (-H,0,0), (-H,0,-h), (w_1+H,0,-h), (w_1+H,w_2,-h),
+  (w_1+H,w_2,w_3), w.
+
+A is simple and its interior misses [o,w]. The argument is in a
+nonwrapping coordinate patch; choose the surrounding torus accordingly.
+Then P A^(-1) and Q A^(-1) are simple contractible circuits. BOTH
+have exactly 6H+2J edges, the same length for every e. If their full
+oriented matrices are observed at o in a common frame, their product,
+with the second matrix inverted, is exactly U_P U_Q^(-1). This is the
+fundamental tree holonomy for e. Doing this for every chord recovers
+all such variables, using at most 2(|edges B|-|vertices B|+1) circuits.
+
+Fixing a tree to identity identifies all remaining chord matrices up
+to simultaneous root conjugation. Hence even if only the simultaneous
+conjugacy orbit of the whole observed array is supplied, its sigma-field
+contains EVERY gauge-invariant local cut observable supported on B.
+The statement is exact for every original Wilson configuration. Using
+adjoint matrices instead gives the complete local SO(3)-link quotient;
+it discards the choice of individual SU(2) lifts. Traces reported
+separately for the two circuits need not retain their relative axes.
+
+For comparison, take H of fixed positive physical length, b=O(log(1/a)).
+Each circuit *individually* has an H-link straight outside leg with at
+least cH noncofacial private links, even with the root frame taken from
+inside B. Fourier convolution on the selected links gives its conditional
+Haar-density error O(exp(-c H/(1+b))) against the full opposite cut,
+as in LongWilsonGraphHolonomiesAgainstTheFullPhysicalCut.txt, sections 1-2.
+This bounds the norm of the projection of its individual centered
+observation algebra onto any fixed physical energy band by the same
+error times exp(aE). Jointly the detour cancels exactly. In particular
+an estimate suppressing every centered function of the whole observed
+array at low energy would suppress the whole local gauge-invariant cut
+algebra on B. Separate estimates at one common physical perimeter
+cannot supply that conclusion. This identifies the incidence issue
+that persists under the true stationary law, independently of the
+worst-row obstruction (6).

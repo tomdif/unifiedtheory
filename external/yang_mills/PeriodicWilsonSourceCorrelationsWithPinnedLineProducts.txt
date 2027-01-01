@@ -1,0 +1,353 @@
+Periodic Wilson source correlations with prescribed line products
+19 November 2026
+
+All straight spatial winding holonomies may be fixed to the identity on
+every time slice of the original even Wilson torus without changing the
+mesh limits of its calibrated finite-stencil Schwinger correlations.
+The comparison holds directly in the periodic path law, first at fixed
+physical circumference. It covers signed and reflected products. Any
+exponential bound on the resulting connected limiting sources would
+therefore also hold for the corresponding homogeneous sources. The
+estimate below supplies neither that decay nor continuum existence.
+
+1. A local marginal on the very same torus
+
+Use original SU(2) link variables with product Haar reference and action
+b sum_p (1-Re U_p). In every spatial direction, on every transverse
+line and at every time, take either the full winding product based at
+a specified vertex or successive, edge-disjoint segment products of
+length at least B. All specified products use disjoint edges. Write Z
+for the joint array and J for its number of products. An individually
+prescribed open segment uses a choice of endpoint frames. Identity
+targets on closed winding loops are invariant under site gauge changes.
+
+Fix a set K of fine links used by a test. One may choose private links
+avoiding all of K, still with at least
+
+       r = floor(B/16) - C - max_segment |K intersect segment|
+
+on every segment. Here and below the bound is used only at r/(1+b)
+sufficiently large. For an explicit common selection on even periodic
+sides take the sum of the four cyclic distances of the root from zero,
+modulo 16. In direction i select only roots of residue 4(i-1). Opposite
+parallel edges in a face have root sums differing by one and two
+perpendicular cofacial bases differ by at most two. Thus no face
+contains two selected links, including across the temporal seam.
+The distance along one straight line is piecewise linear with slopes
++1 and -1 and at most a bounded number of turns on a single segment.
+Each segment has at least floor(B/16)-C private edges before deleting
+those in K. This is the periodic version of the selection in section 3
+of WilsonWindingBridgesAndPinnedPhysicalTransfer.txt.
+
+Given all remaining links Y, the private links have independent
+original one-link Wilson laws of staple strength at most 6b. The SU(2)
+character/convolution estimate in LongWilsonGraphHolonomiesAgainstTheFullPhysicalCut.txt
+section 1 gives a conditional density r_Y(z), relative to product Haar:
+
+              exp(-eta) <= r_Y(z) <= exp(eta),
+              eta = C J exp[-c r/(1+b)].                           (1)
+
+Write mu^z for the full periodic field conditioned at Z=z. It uses the
+continuous density convention relative to product Haar of Z. For every
+nonnegative measurable function F of the links K one then has
+
+          exp(-2 eta) E_mu F <= E_(mu^z) F <= exp(2 eta) E_mu F.    (2)
+
+Indeed the law of Y at fixed z is multiplied by
+r_Y(z)/E_mu r_Y(z). F is measurable in Y. The marginal density ratio
+in (2) holds for arbitrarily rare local events. For a complex F the
+corresponding absolute error is <=(exp(2 eta)-1)E_mu |F|.
+
+Different tests can use different private selections, at the same
+exact target including z=1. To specify this at a zero-Haar-mass value,
+choose one pivot on each product and solve algebraically for that fine
+link given z and all nonpivots. Haar translation and inversion give
+unit Jacobian. Integrate the original positive action density on this
+fiber and normalize. Exchanging two choices of pivot preserves the
+conditional product Haar integral for each z, by Haar invariance with
+all other coordinates fixed. Thus one may move pivots off K when
+applying (1), without changing the pinned probability. This defines
+one measure for all the terms in a signed smearing.
+
+2. Pass the calibrated sources through the pins
+
+In the cited construction, a single original insertion at a placement
+is a polynomial on a fixed finite stencil with the actual terminal
+inverse, threshold factors and physical power of a. See its
+YM/Source/Local.lean (SectionData, places) and YM/Source/Insertion.lean
+(initial, TransferData.cylinder, Based). The terminal coefficient
+estimate in CalibratedCoreScreeningAndOSRecovery.txt sections 1-2
+gives the following bound at fixed word length. Write a compactly
+smeared word as a sum over lattice placements v with weights c_v
+and corresponding products F_v. Then
+
+    sup_v |supp_links(F_v)| <= k,       sum_v |c_v| ||F_v||_inf
+                                           <= C_F a^(-K_F).         (3)
+
+The first k is a fixed number of links and the second K_F is a
+fixed exponent. The absolute Riemann weights are bounded on a
+fixed compact smearing domain. One applies (2) term by term using
+the same pin. Treating the support of the entire sum as one small
+stencil would give an invalid private-link count.
+
+At a fixed physical periodic side P, take a to zero, b comparable to
+log(1/a), J<=C(P/a)^4, with either full windings or, for example,
+B of order (1+b)^3. The loss k in the private count is fixed.
+It follows from (1)-(3), for every fixed power n, that
+
+                sup_z |E_(mu^z) F - E_mu F| = o(a^n).              (4)
+
+Fixed products of such sources obey the same bound by expansion of
+their placements, including translated, reflected and conjugated
+sources. Subtractions forming connected two-point functions cost
+at most extra fixed polynomial factors, absorbed by (4). Thus every
+fixed-period mesh limit of these original correlations agrees with
+the corresponding pinned one, for arbitrary sequences of prescribed
+targets. One may take the same subsequent limit in P. This argument
+does not require a thermal ground-state approximation or a bound on
+an individual source's unreflected norm uniform in the mesh. It also
+does not identify arbitrary nonlocal or cutoff-selected observables.
+
+For always-identity winding constraints the law remains invariant
+under time translations and the same spatial constraint appears in
+every transfer step. More generally an arbitrary array varying with
+time can destroy finite-cutoff symmetries. Equation (4) concerns just
+the stated moments. For a positive stationary operator and its ordered
+eigenvalues with the same fiber on both ends see
+CoarseWilsonGraphFibersAndPositivePhysicalTransfer.txt section 6.
+A positive stationary spectral gap alone does not establish a thermal
+source estimate in the ordered limits of (4).
+
+3. Test the remaining degrees of freedom for a mass
+
+Even pinning every full spatial winding on every time slice leaves
+long-wavelength transverse curvature. On the spatial N-cube put
+k=(2 pi/N,2 pi/N,0) and use the real field
+
+    A_1(x)= cos(k.(x+e_1/2)),     A_2(x)=-cos(k.(x+e_2/2)),
+    A_3(x)=0.
+
+For N>=3 the sum along every complete line in its own direction
+vanishes. For ANY real temporal profile v_t and any fixed unit
+imaginary Cartan generator T the actual SU(2) configurations
+U_i(x,t)=exp(T v_t A_i(x)), U_0=1 therefore obey all these exact
+identity winding pins. The linear spatial divergence vanishes
+because k_1=k_2 and the two polarizations have opposite signs.
+The 12 curl is nonzero. The spatial Wilson action Hessian on this
+direction, divided by its link squared norm and by b, is
+
+              |k_hat|^2 = 8 sin^2(pi/N).
+
+Indeed in this commuting family the plaquette angle is the ordinary
+discrete curl and the second derivative of 1-cos at zero is one.
+This supplies actual constrained configurations of arbitrarily small
+normalized spatial curvature cost.
+
+There is an exact comparison for noncompact Gaussian Maxwell theory
+with these same zero line-sum constraints. Fix the harmonic/gauge
+null directions in defining the Gaussian measure. The constraints
+on direction i only restrict Fourier modes with k_i=0. The displayed
+transverse oscillator is untouched at every time. Discrete time gives
+2(cosh(aE)-1)=|k_hat|^2. Applied to the Maxwell vacuum, the centered
+quadratic product of its curvature modes at k and -k has energy 2E,
+by the Gaussian four-point formula. A finite thermal trace can also
+have number-preserving matrix elements of this product. The vacuum
+excitation energy obeys
+
+            2E=(4/a) asinh(sqrt(2) sin(pi/N)) -> 0
+
+as the physical spatial side aN tends to infinity (along N->infinity).
+All complete straight windings can hence be trivial even in a system
+with arbitrarily soft, neutral curvature excitations. This test
+concerns full windings; prescribing each shorter segment separately
+imposes more constraints. In interacting SU(2), the Cartan calculation
+is a Hessian and yields no bound on the true excitation energy. A
+positive pin-based proof must control the fluctuations of the remaining
+interacting fields at physical separations. No such estimate follows
+from (2) or from triviality of the prescribed windings.
+
+4. Noncommuting loops inside every identity-pinned spatial tile
+
+At fixed physical spatial side take integer lengths ell of order b^3
+and B of order b^4, both much smaller than N. On each coordinate
+circle partition into parent intervals of lengths between B and 2B,
+then partition each parent into child intervals of lengths between
+ell and 2ell (tile by floor(length/scale) and distribute remainders).
+Use that coordinate's partition on all parallel spatial lines.
+Prescribe every parent product on all those lines, at every fine time.
+Identity targets make every loop of parent edges trivial.
+
+Condition first at one interior time, with the adjacent full cuts,
+temporal links and all nonprivate middle-cut links retained. Apply
+(1) to the CHILD products. Their joint density is within exp(±eta_c)
+of independent Haar, with eta_c<=C N^3 exp(-c ell/(1+b)). Under
+independent Haar, conditioning at prescribed ordered parent products
+leaves every child except the last in each parent independent Haar;
+the last child is determined by the product. The exact same
+disintegration of the true conditional law changes density by at
+most exp(±2 eta_c) relative to this Haar fiber, uniformly in the
+parent targets and retained variables. The product map and the
+Haar pivot in section 1 provide this statement at the identity too.
+Pins on other time slices are retained or can be imposed through
+endpoint factors. For the periodic path probability one may instead
+use (1) at all times with J=O(N^4) on a fixed physical torus.
+
+In a coordinate spatial plane take any rectangle of two parent
+intervals, at any fine transverse coordinate. In its child grid,
+omit the terminal child in both directions. At a child grid vertex
+use two diagonally opposite elementary child rectangles with the
+same base vertex. Their two holonomies U,V use eight different
+child edges. Pack these pairs on a stride-three subgrid away from
+the boundary, obtaining m>=c(B/ell)^2 pairs with disjoint edge
+sets. All tested child edges are nonterminal on their respective
+parents, even on different fine lines. Under the Haar fiber the
+2m loop products are independent Haar variables.
+
+Call a pair successful if 1-Re(UVU^-1 V^-1)>=1. This condition
+is gauge invariant since the two loops have the same base. Its
+Haar probability is exactly p_*=1/pi. Indeed the character of the
+n-dimensional irreducible representation has commutator mean 1/n,
+by two Haar integrations and Schur orthogonality. The class density
+therefore has character series sum_(n>=1) sin(n theta)/(n sin theta)
+in Haar L^2. The sine series sums to (pi-theta)/(2 sin theta) for
+0<theta<pi. Multiplying by the Haar angle density gives
+(pi-theta)sin(theta)/pi. Its integral on [pi/2,pi] is 1/pi.
+For positivity alone, small neighborhoods of the quaternions i and
+j already give a commutator near -1. The probability
+that fewer than p_* m/2 pairs succeed in a tile is therefore at
+most exp(2 eta_c) exp(-p_* m/8) under the Wilson conditional
+law, by the binomial lower-tail bound. A union over at most
+3N^3 spatial parent tiles on the middle cut shows that its bad
+event, meaning some tile fails, has conditional probability at most
+
+      delta_b = 3N^3 exp[2 eta_c-c (B/ell)^2] = o(a^k)             (5)
+
+for every fixed k at fixed physical spatial side with b comparable
+to log(1/a). This does not require independence among tiles.
+
+For time-independent identity pins, let M be the actual positive
+Perron-normalized pinned transfer. At its middle cut Bad denotes
+multiplication by the bad-event indicator. The endpoint density
+argument above gives the pointwise positive-kernel inequality
+
+                    0 <= (M Bad M)(x,y) <= delta_b M^2(x,y).
+
+Absolute values of left and right test vectors give
+||M Bad M||<=delta_b even for signed states. On its physical energy
+band [0,E], for M=exp(-aH_pin), inversion only on that band yields
+
+             <f,Bad f> <= e^(2aE) delta_b ||f||^2.                (6)
+
+Thus dense noncommuting pairs in each tile hold also in every
+bounded-energy state of the pinned transfer. Inserting Good=I-Bad
+at every interior time of an n-tick open slab changes its full
+operator norm by at most (n-1)delta_b: replace one insertion at
+a time and bound M Bad M between contractions. This error is
+superpolynomially small on bounded physical clocks. Fine
+interacting fields in all these good tiles still fluctuate. The
+probability and operator bounds do not estimate their neutral
+correlation at separated physical times.
+
+This restriction also works directly for the periodic Schwinger
+functions. In the finite periodic pinned law, condition on all other
+time slices to apply the same one-cut estimate. A union over N_t
+fine times gives Pr(some bad cut)<=N_t delta_b. At fixed physical
+circumference N_t=O(1/a). Conditioning the pinned law on every
+cut being good therefore changes E F by at most
+2||F||_inf N_t delta_b, still o(a^k) for every calibrated fixed
+word and every k. The elementary inequality follows by decomposing
+E F over the good history and its complement. Hence (4) holds
+even for the additional hard restriction on every time slice.
+For static pins and the same tile test on every cut, inserting the
+good projection on both sides of the pinned transfer preserves
+operator positivity. The one-spin density in section 5 below is
+for the law before adding this hard restriction.
+
+One can also enforce the opposite behavior. Apply (4) at the CHILD
+scale ell, which itself grows as b^3. Set every child product to
+I on every time slice. All parent products still equal I. Every
+tested child loop is now exactly I and the number of successful
+pairs is identically zero. Nevertheless the calibrated correlations
+again differ from the original ones by o(a^k) for every k at each
+fixed physical period. On the other hand there exists a single
+time-independent assignment of child products, with parent products
+I, that satisfies every tile success test on every cut: draw one
+spatial child array in the parent Haar fiber. The union bound before
+(5) is strictly less than one on a sufficiently fine mesh, so such
+an array exists. Prescribe this same array at every time. By (4)
+its correlations have exactly the same limiting values as well.
+
+The two prescriptions have mutually exclusive geometric properties
+on every cut while agreeing on the limiting fixed physical sources.
+They can therefore be used interchangeably in testing (7). If a
+strict contraction is obtained in either one, the mechanism must
+bound propagation of the remaining fields. Counting these particular
+commutators, even perfectly and on all time slices, does not compare
+the two sides of (7). The same uniform conditional estimate works
+for mixtures of child targets, including conditioning on arbitrarily
+rare positive-probability events depending only on the child array,
+with the parent targets kept fixed via the common Haar disintegration.
+
+5. An exact local spin model for all the segment constraints
+
+For identity pins on the spatial segments of section 4 (including
+the option of one complete winding per line), each fine spatial
+link is fixed by all the others on its segment.
+Its one-link conditional update on the constrained link space
+therefore has zero variance. There is a local parametrization
+that avoids treating this update as a refresh.
+
+For each spatial direction i at each time introduce one SU(2) spin
+S_i(x) at each interior vertex of each segment. At the two ends
+put S_i=I and set U_i(x)=S_i(x)^-1 S_i(x+e_i). Along a segment
+of length D give its D-1 interior spins independent Haar reference.
+The map to its first D-1 link differences preserves product Haar
+by successive translations. The last difference is the inverse
+of their ordered product. Adjacent segments share only a fixed
+endpoint spin. Give the temporal links their ordinary Haar
+reference. Weighting by the original Wilson action in the displayed
+differences produces exactly the pinned periodic law, without any
+Jacobian or extra dynamical boundary variable. This representation
+also covers a periodic full winding by taking one fixed base spin.
+
+One spatial spin refresh changes only the two consecutive links
+meeting there on that line. In replacing the spin by S_i(x)g they
+change as U_- -> U_- g and U_+ -> g^-1 U_+. On nondegenerate tori
+these collinear links share no plaquette. Each of the at most
+twelve incident faces contributes a linear form in the four real
+quaternion coordinates of the refreshed spin, since quaternion
+inversion is conjugation. Thus given all other spins and temporal
+links the exact spin update is a translated SU(2) von Mises--Fisher
+law of strength at most 12b. Each temporal-link update has strength
+at most 6b. The resulting compact spin model is local even at the
+segment boundaries and has the same calibrated correlations as (4)
+in the prescribed ordered limit. On the plane of endpoints for
+direction i, the tangential spins of a different direction still
+vary. Plaquettes connect neighboring tiles through those variables.
+The fixed spin endpoints and local refresh formulas do not provide
+a volume-uniform relaxation rate.
+
+6. A physical-time inequality that would finish the spectral step
+
+Suppose the original ordered limits exist with a positive-energy
+OS representation and a total family of centered source vectors.
+For a source F from this family let C_F(s) be its connected
+reflected two-point function at physical heat time s. By sections
+2 and 4 it can be calculated entirely in the periodic spin model
+with identity parent products and with the good history imposed,
+taking mesh first, then period, for each fixed s.
+
+It would suffice to prove there are one physical time tau>0 and
+one q<1 such that for each F of nonzero norm
+
+                C_F(s_k+tau) <= q C_F(s_k)                        (7)
+
+on a sequence s_k->infinity, which may depend on F, with 0<q<1
+common to the family. These are the limiting source correlations.
+The spectral representation makes C_F a positive Laplace transform.
+Log convexity makes its ratio C_F(s+tau)/C_F(s) nondecreasing in
+s, so (7) gives the same bound at every earlier time. Iteration
+excludes spectral weight at energies less than -log(q)/tau in that
+centered source. Totality yields a gap on the physical complement
+of the vacuum. This proof uses no spectral-hole assumption. The
+one-tile and one-spin calculations above leave (7) undecided.

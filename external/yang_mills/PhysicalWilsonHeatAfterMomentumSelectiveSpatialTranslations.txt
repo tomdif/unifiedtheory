@@ -1,0 +1,235 @@
+A fixed physical heat lag after spatially translated Wilson preparations
+19 November 2026
+
+This construction implements a choice of spatial momentum by averaging
+original translated Wilson sources on a grid of fixed PHYSICAL spacing.
+The total absolute coefficient budget is at most one on each endpoint.
+For a total centered continuum source family, a fixed-lag VACUUM heat
+ratio can distinguish zero mass from every strictly positive mass,
+however small, by an order-one margin in the ordered limits below.
+The interacting estimate that selects the outcome remains open.
+
+1. The inputs and the actual preparations
+
+Assume an infinite-volume relativistic reconstruction with strongly
+continuous translations (H,P), forward spectrum, and a nonzero
+excitation space after removal of the full vacuum projection. Let
+mu be the probability obtained by averaging the joint translation
+measures of a countable total set of normalized genuine centered
+preparations with positive summable weights. Its support is the
+joint spectrum on that space: the sum is positive on every open set
+whose spectral projection is nonzero. Lorentz covariance implies
+the lower energy at momentum p is sqrt(m^2+|p|^2), in the sense of
+closure of joint support, where m is the infimum of invariant masses.
+Massive shells can be boosted to any fixed spatial momentum. If the
+infimum is zero the punctured null orbits, or a sequence of massive
+orbits of decreasing mass, give the same lower envelope at all p.
+Use fixed finite-list vacuum Gram convergence for positive heat and
+real spatial translates whenever implementing this reconstruction
+from lattice regulators. No lattice dispersion bound is assumed.
+
+Fix a length l>0, momentum p0=pi/(2l), and physical heat lag T>0.
+Let d(x)=arcsin(sin x), the odd periodic triangle function. Its
+Fourier sine coefficients on the odd integers j are
+4(-1)^((j-1)/2)/(pi j^2), by elementary integration over its linear
+pieces. Convolve d on the circle with the nonnegative even kernel
+K_n(x)=c_n(1+cos x)^n, normalized to integral one. For each n>=1
+the resulting d_n is a trigonometric polynomial of degree at most n.
+Its odd sine coefficients have the same signs as those of d: the
+nonzero Fourier multipliers of K_n are positive binomial coefficient
+ratios no greater than one. Denote their absolute values by a_(j,n).
+Thus with B_n=sum_j a_(j,n)/l,
+
+  V_n(p)=B_n-d_n(l p_1)/l
+        =sum_(j odd<=n) (a_(j,n)/l) [1-cos(j(l p_1-pi/2))] >=0,
+  0<B_n<=p0,                 B_n -> p0.                            (1)
+
+The kernels concentrate at zero, so d_n converges uniformly to d.
+Dominated summation of its absolute coefficients gives the limit B_n.
+For any fixed physical preparation time s the bounded multiplier
+F_(s,n)=exp[-s V_n(P)/2] is implemented by the following ordinary
+translation average. Independently for each odd j draw symmetric
+positive and negative jumps of j grid sites with total Poisson mean
+s a_(j,n)/(2l). For their total signed displacement M in grid units
+use the source translated by M l e1 with phase exp(-i pi M/2).
+Its expectation has Fourier multiplier F_(s,n), by the elementary
+Poisson characteristic function. The average can be split into four
+classes M mod 4, with a fixed phase in each class. Independent
+displacements at the two ends, with conjugated endpoint coefficient,
+give the ordinary heat Gram of the averaged source. No path is
+reweighted by a changed Yang-Mills coupling. Complex polarizations
+can alternatively be evaluated through real and imaginary parts.
+
+At a finite cutoff use an integer spatial step converging to l, the
+actual Wilson translations and Perron-normalized physical heat.
+This implements precisely the analogous lattice multiplier without
+exceeding the same coefficient budget, even if the walk wraps.
+For the continuum interpretation first fix n,s,T and truncate the
+Poisson walk to a finite list of translates before taking the
+prescribed Gram limits. The omitted probability controls the vector
+norm error by contractivity of translations. The source-family sum
+is also a finite-list limit using the summable normalized weights.
+Then remove the truncations. The reference denominator is positive
+at each fixed s,n. Neither a relative error bound uniform in s nor
+a continuum reconstruction follows from these elementary operations.
+
+2. What the fixed-lag ratio measures
+
+Use the SAME preparation F_(s,n) at both measurements, in particular
+when the tested observation time is increased by T. Define
+
+  D_n(s)=int exp[-s(E+V_n(p))] dmu(E,p),
+  R_n(s,T)=int exp[-s(E+V_n(p))] exp(-T E) dmu(E,p) / D_n(s).     (2)
+
+At fixed n the tilted measure concentrates at the unique energy and
+momentum minimizing E+V_n(p) on the joint spectral support. Indeed
+this function is proper on the forward cone, V_n is bounded, and
+every neighborhood of a minimizing support point has positive
+measure. Comparing an outside compact set with a smaller neighborhood
+gives an exponentially vanishing probability for any positive
+excess over the minimum. This needs no density lower bound near a
+mass threshold. It also gives the exponential rate of D_n(s).
+
+The two perpendicular momenta vanish at the minimum. In the axial
+momentum it suffices to take 0<=p<=pi/l by folding and positivity of
+d_n in this half-period. In fact d_n' is a positive convolution of
+sign(cos x), so |d_n'|<1 everywhere. It is strictly decreasing on
+(0,pi), because d_n'' has the sign of
+K_n(x+pi/2)-K_n(x-pi/2)<0. Also d_n'(0)>0 and d_n'(pi/2)=0.
+These assertions follow from evenness of K_n and its strict decrease
+on (0,pi); they imply positivity of d_n in (0,pi) using its zero
+values at 0 and pi. Unfolded momenta of larger absolute value
+increase the energy at identical or less favorable d_n.
+
+If m=0, |p|-d_n(l p)/l has its unique minimum at zero. If m>0,
+the function sqrt(m^2+p^2)-d_n(l p)/l is strictly convex on the
+indicated half-period and has a unique minimizer p_n in (0,p0):
+
+              p_n/sqrt(m^2+p_n^2) = d_n'(l p_n).                 (3)
+
+Uniform convergence of d_n gives p_n->p0 when m>0. Indeed in the
+limit the function subtracts p up to p0 and then subtracts pi/l-p
+from p0 to pi/l. Its unique positive-mass minimum is at p0. Thus
+for the ORIGINAL physical heat at an added fixed time T, (2) gives
+
+  lim_(n->infinity) lim_(s->infinity) R_n(s,T)
+         = 1                          if m=0,
+         = exp[-T sqrt(m^2+p0^2)]     if m>0.                     (4)
+
+The observable is a ratio of source-normalized Euclidean Wilson
+correlations in the specified order of limits. The two outcomes
+are separated by 1-exp(-T p0), uniformly over all strictly positive
+mass thresholds. In particular any proof that the left hand side
+is strictly less than one would imply a positive full gap. A single
+non-faithful source need only detect the portion of the joint support
+it actually sees. Truncating to one finite set of lattice momenta
+before the infinite-volume limit need not give (4).
+
+3. A normalization price and its sharpness
+
+For every n, on the forward cone E-d_n(l p_1)/l>=0. Consequently
+
+                    D_n(s)<=exp(-s B_n).                          (5)
+
+In a gapless excitation spectrum its exponential rate is exactly
+B_n, by the minimizing support at the origin. Hence in the outer
+limit the null experiment spends a rate p0 on the normalization
+of its positive reference heat. Restoring that scalar before
+measurement exponentially amplifies absolute errors by exp(s B_n).
+The random-translation realization has bounded coefficients but an
+additive estimate by itself may be much larger than the reference
+signal, especially for signed or centered source Grams.
+
+This cost is necessary for the stated change of minimizing momentum
+within the following class. Consider any continuous nonnegative
+spatial penalties V_n(p), with preparations exp(-sV_n(P)/2).
+Suppose the gapless minimum is at zero for each n and, for each
+arbitrarily small positive test mass m, there are minimizing momenta
+p_n(m) whose limiting inferior absolute value is >=p0. Evaluating
+the massive minimization also at rest gives
+
+                V_n(0)>=sqrt(m^2+|p_n(m)|^2)-m.
+
+Taking the two limits gives liminf V_n(0)>=p0. Thus the null
+reference heat rate of any such penalty must reach at least p0,
+and (1) attains exactly this limiting cost. This is an obstruction
+to transferring cutoff-independent ABSOLUTE Wilson estimates
+through this particular macroscopic amplification. It is not a
+general lower bound on the computational cost of every possible
+measurement or on other families of preparations. Equation (4)
+supplies no independent dynamical bound deciding its two outcomes.
+
+For a positive spatial random walk with no carrier phases, the
+corresponding penalty is nonnegative with V_n(0)=0. Its minimum
+over the lower cone is at rest for all masses; it cannot produce
+the moving positive minimizer in (4). Also, even if the true
+centered sector has m>0, any nonzero vacuum component in (2)
+contributes exactly its squared norm times exp(-sB_n). The minimum
+of E-d_n(l p_1)/l on the positive-mass spectrum is then strictly
+positive at each fixed n, so that contamination would make the ratio
+tend to one. Genuine time differences (I-exp(-tH))v eliminate the
+vacuum exactly and preserve every positive-energy spectral null set.
+
+4. A strict relative bound on the genuine smeared trace
+
+There is a second, directly one-sided result for a specific source
+without assuming a mass threshold. Use the real scalar centered
+stress trace Theta in a reconstructed Wilson phase admitting the
+operator and positive Kallen-Lehmann description specified in
+PhysicalStressTraceInverseSixthMoment.txt. Remove its full zero
+component. Smear in physical spacetime by a nonzero Gaussian test
+with squared Fourier form exp(-delta^2 E^2-R^2 |p|^2), at any
+fixed R,delta>0, and take L directional spatial derivatives of
+the test, L any nonnegative integer. Such Schwartz tests are in
+the tempered field domain. Denote by G_L(s) the true vacuum heat
+of this source after squared preparation time s. For finite L,
+s>=0 and T>0 one has the explicit physical-lag inequality
+
+   G_L(s+T)/G_L(s)
+      <= Z_L(s+T)/Z_L(s) < 1,
+   Z_L(s)=int_0^infinity E^(2L+1)
+                    exp[-s E-(delta^2+R^2) E^2] dE.               (6)
+
+Indeed on invariant mass m the shell measure is d^3p/(2E).
+Integrating |p_1|^(2L) over angles contributes a constant independent
+of m. Changing the radial variable to E gives a density proportional
+to (E^2-m^2)^(L+1/2) for E>m. Including the Gaussian and the initial
+heat, its density relative to the integrand of Z_L(s) is
+exp(R^2 m^2) times (1-m^2/E^2)_+^(L+1/2), an increasing function of E.
+The covariance of this function with the decreasing exp(-TE) under
+the normalized Z_L(s) is nonpositive, by testing two independent
+samples and multiplying their opposite differences. This proves
+the ratio comparison on each shell, strictly for m>0. The complete
+ratio is an average of these shell ratios with their OWN positive
+denominators. No uniform finite total spectral mass or density
+bound is needed. The integrals defining the smeared vector are
+finite by temperedness. For any nonzero source and T>0 the right
+side is strictly below one; the equality with this envelope on an
+individual massless shell describes its kinematic origin.
+
+There is even a late experiment with the same T and the same Gaussian
+physical widths for which the upper bound stays below one. If
+L=L_s and L_s/s->alpha>0, then
+
+             limsup_(s->infinity) G_(L_s)(s+T)/G_(L_s)(s)
+                                  <= exp(-2 alpha T).             (7)
+
+The positive comparison probability in (6) concentrates at E=2alpha:
+its leading logarithm divided by s is 2alpha log E-E, with this
+unique maximum. Compact intervals away from the maximum are
+exponentially smaller. For E large use (2L+1)log E-sE<=-sE/2
+beyond a fixed cutoff on the fine sequence; the Gaussian only
+helps there. Near zero the increasing power E^(2L+1) controls the
+remaining tail. This proves convergence of the bounded observable
+exp(-TE) to its value at the maximum. In particular (7) is a bound
+on the original heat with its OWN late normalization, not a bound
+with an unheated norm in the denominator.
+
+Each finite-L derivative retains every positive invariant mass seen
+by this scalar source: the planes p_1=0 have shell measure zero and
+the Gaussian factor is everywhere positive. Nevertheless L changes
+with s in (7), so this fixed, strictly subunit ratio remains possible
+in the presence of soft masses. For fixed L, (6)'s upper envelope
+instead tends to one as s increases. This distinction and the cost
+in (5) give explicit obstructions to two ways of extracting a
+common positive threshold from physically smeared Wilson sources.

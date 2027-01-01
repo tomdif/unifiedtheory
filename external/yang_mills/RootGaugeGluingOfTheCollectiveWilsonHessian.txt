@@ -1,0 +1,265 @@
+Root-gauge gluing of the collective Wilson Hessian
+
+18 November 2026. This is an exact finite-regulator calculation for
+the homogeneous SU(2) Wilson measure. It locates the variance which
+absorbs the positive collective sheet Hessian of
+CollectiveAngularHessianOnActualWilsonSheets.txt when the oriented
+exterior is integrated. The identities hold on original finite
+bridges, before any continuum or infinite-period limit.
+
+1. Three coordinates and one actual local gauge transformation
+
+Use an R by R by n patch of hidden mu-links on a single sheet and
+the two rooted trees of the collective Hessian note. The left root
+o is strictly interior to the slab, including its time endpoints.
+Let Y denote all links except the patch's hidden links, including
+the two measured layers, their trees, and the neighboring sheets.
+Let L_x(Y),R_x(Y) be the parallel transports from the left and right
+roots to the endpoints of the hidden link u_x. In the convention
+U_xy -> k_x U_xy k_y^(-1), define
+
+       s_x=L_x u_x R_x^(-1),   q=s_o,   sigma_x=q^(-1) s_x.
+
+Products of Haar in u_x become dq times product of d sigma_x over
+x distinct from o, for every fixed Y. Indeed each first change is
+a Haar isometry, and conditional on s_o=q each of the remaining
+changes is a left translation. In particular there is no Y-dependent
+Jacobian. The prescribed spatial links at the two ends of the full
+slab stay fixed. The original interior temporal links are integrated.
+In transfer notation this gives a Gauss-projected kernel, which acts
+as the Wilson transfer on physical endpoint states. Setting every
+temporal link to identity while holding both nonaveraged temporal-gauge
+endpoint frames fixed is a different pointwise kernel.
+
+Apply the original site gauge k at the SINGLE left root, identity
+elsewhere. It preserves the endpoint configuration and all Haar
+factors. Along any tree path interior site factors telescope.
+Consequently, writing k.Y for the transformed remaining links, the
+effect on the new coordinates is
+
+                    (q,sigma,Y) -> (kq,sigma,k.Y).                 (1)
+
+In particular holding sigma fixed while changing Y in (1) is legal.
+It would not be legal to change q in the conditional posterior while
+simultaneously regarding all the oriented left measurements as
+unchanged by this gauge transformation.
+
+Write A(q,sigma,Y)=beta S_Wilson for the complete dimensionless
+action, with plaquette price 1-Re holonomy. The action and hence the
+full original unnormalized weight obey
+
+                     A(kq,sigma,k.Y)=A(q,sigma,Y).
+
+Let w(Y)>=0 be any integrable retained-only mark invariant under
+this left root gauge; fixed full endpoints need no w. At this finite
+cutoff assume its normalization is nonzero. For any sigma the
+change Y -> k.Y gives exactly
+
+       Z_sigma,w(q)=int w(Y) exp[-A(q,sigma,Y)] dY = constant(q). (2)
+
+Thus q itself is Haar after gluing the oriented retained variables.
+It is independent of sigma and of invariant retained-only statistics.
+Regular conditional versions follow by testing bounded measurable
+weights w of such statistics. Right-root gauge changes conjugate the
+sigma's and need not be used. Several disjoint blocks on the same
+sheet, using distinct interior left roots and no common hidden links,
+give separate independent Haar q_B after this gluing. A transformation
+at an interior vertex of another tree telescopes there as well.
+
+2. The Hessian and the score on the very same original bridge
+
+For unit imaginary quaternion X, set q(t)=exp(tX)q. With sigma,Y fixed
+this gives unit-speed sphere geodesics simultaneously at every hidden
+u_x. The product metric acceleration is treated via those geodesics.
+Put D_X=dA(q(t),sigma,Y)/dt at zero and H_X=d^2A/dt^2 at zero.
+Writing J and v as in the collective Hessian note, the q-dependent
+log weight at FIXED full data is Tr(J^T Ad(q))+v(q), with
+
+        J=beta sum_int Im(a_xz) Im(sigma_x b_xz sigma_z^*)^T.
+
+Here a_xz,b_xz are retained transports in the respective root
+frames. v(q)=b.q comes from crossing bonds, |b|<=beta times their
+number B. This part is retained in A, D_X and H_X. For example if
+the signed singular-value decomposition puts the bulk log weight in
+the form const-2 q^T H q, H=diag(0,h1,h2,h3), in those coordinates
+
+        H_X = 4[(q')^T H q' - q^T H q] + v(q).                   (3)
+
+The last term follows from q''=-q. The formula includes the
+constraint term at the sampled spin and both magnetic and temporal
+sheet plaquettes. It makes no replacement by an ambient Laplacian.
+The complete bounds |D_X|,|H_X|<=C beta V hold for V=R^2 n.
+
+At fixed cutoffs differentiation in (2) is justified under the
+integral by compactness, bounded derivatives of A and integrable w.
+Expectations below first fix q,sigma, the slab endpoints and the
+specified w, then integrate Y with its TRUE normalized law. Thus
+
+              E[D_X]=0,     E[H_X]=E[D_X^2]=Var(D_X).             (4)
+
+This holds at each prescribed q. Ordinary integration by parts in q
+at fixed Y would establish an identity averaged over q, whereas (4)
+integrates the observed fields at that specified q. Polarization
+gives the symmetric mixed Hessian and the corresponding score
+covariance. For block directions at distinct roots the derivatives
+commute. Since the original action is nearest-neighbor in the hidden
+spins at fixed Y, mixed scores from nonadjacent blocks have zero
+covariance under this conditional integration. Products of endpoint
+marks, as well as signed insertions independent of the rotations
+and invariant under (1), satisfy the unnormalized linear identities
+whenever the integrals exist. A signed mark does not define a
+conditional variance.
+
+In particular the slab kernel marked with H_X-D_X^2 is IDENTICALLY
+zero for every pair of full endpoints, without a thermal or perimeter
+cost. It stays zero against any admissible signed endpoint sources
+and upon gluing the other arc of a matched periodic circle. The
+positive Hessian alone is not a positive residual mass insertion.
+
+3. When the two sides are extensive
+
+For the original bridge and R,n>=C_0(1+beta), the collective Hessian
+note proves H_X>=c V for every unit X simultaneously, outside a
+single event of bridge probability <=exp(-c'V). Two strengthened
+conditioning statements follow from its proof. The private pairs
+can be chosen outside the trees. Conditional on sigma and the
+remaining links Y0 other than those pairs, their normalized pair
+likelihood at each q has the same uniform estimation-error bound,
+regardless of the prior on q. The comparison with the conditional
+posterior at fixed full Y and sigma, followed by its angular-tail
+bound, therefore gives the same exceptional probability conditional
+on sigma,Y0 (almost everywhere), at every full endpoint choice. It
+may then be integrated against any nonnegative weights depending
+only on these data. This step does not condition on the private
+measurements themselves.
+
+The bad event "the weakest sampled collective Hessian is <cV" is
+invariant under (1): the three-dimensional space of collective
+tangents is merely rotated. After integrating Y, the bad-event
+probability conditional on q,sigma and the endpoints is therefore
+independent of q, by the same change of variables. More generally
+this applies to invariant w(sigma,Y0) as above. Combining with
+|H_X|<=C beta V and (4) gives, at every q in the unweighted
+original bridge, conditional on sigma up to null sets,
+
+          Var(D_X | q,sigma,endpoints)
+               = E[H_X | q,sigma,endpoints] >= c V/2               (5)
+
+for each unit X on the fine tail. The error in the lower bound is
+at most (c+C beta)V exp(-c'V). Thus the score variance subtracted
+when forming the effective negative-log density is itself extensive.
+If the checks are united over polynomially many patches, the
+original failure probabilities have the corresponding union price.
+
+Equation (4) holds for arbitrary invariant retained-only weights.
+The extensive lower bound in (5) needs the original experiment or
+a paid reweighting. For instance an invariant weight may require ALL
+internal left-layer transported bonds to have |Im(a_xz)|<=delta.
+At flat slab endpoints this is a retained event of positive measure
+by the open neighborhood of identity links. On it ||J||<=C beta V
+delta for every sigma. The absolute collective Hessian is then at
+most C beta V delta+beta B by (3). Taking delta sufficiently small
+and the side lengths large compared with beta makes this smaller
+than any prescribed constant times V. Invariance of the mark alone
+cannot transfer the probability estimate past this conditioning.
+For signed states on a fixed spectral band one may pay the
+unweighted pointwise bridge failure via its marked-kernel norm, as
+in section 5 of the collective Hessian note. Pointwise positive
+kernels by themselves do not give positive-semidefinite order.
+
+4. What changes for a moving neutral reference
+
+Suppose a retained reference t(Y) transforms to k t(Y) at the left
+root. A retained path from left to right root is an example whenever
+one is available. The dressed variable u=t(Y)^(-1)q is invariant
+under (1), with right-root conjugation if that end is also varied.
+At fixed u its negative-log marginal Hessian is still E[H]-Var(D)
+for the derivatives of A(t(Y)u,sigma,Y) in the chosen u coordinate.
+But the root change of variables now fixes u, so it does not imply
+that its marginal is constant. In a left angular derivative the
+generator in the q frame becomes Ad(t(Y))X and varies with Y.
+A mark that explicitly depends on q at fixed Y likewise generates
+terms from differentiating that mark in (2).
+
+Already for one original link this distinction can be measured
+exactly. Given all other links its law is proportional to exp(b.q).
+The unit staple direction t=b/|b| transforms in the same two-end
+representation as q. Conditional on the exterior, Re(t^(-1)q)
+has mean z'(|b|)/z(|b|)>0 for |b|>0, z(h)=int exp(h Re v)dv.
+The strict inequality follows by pairing v with -v; the event
+|b|>0 has positive probability, e.g. near identity exterior.
+At b=0 set this scalar to zero. Its mean is positive in the actual
+measure, while q is Haar after the unframed exterior closes. Thus
+the compensating score in (4) cannot be discarded or transferred
+unchanged to a physical reference. Transfer decay of the dressed
+reference and relative shape is a further dynamical estimate.
+
+5. Several block rotations and gently varying tangent profiles
+
+Partition a region of one sheet into disjoint boxes with three
+side lengths comparable to L, with separate trees confined to the
+respective boxes. All tested private links and left roots are in the
+interior of the full time slab. For each block B use an arbitrary
+generator X_B in its own left root frame. Let V_B be its volume,
+and let v be the sum of these block-constant tangent vectors. At
+fixed full configuration, the diagonal Hessian within each block is
+the one-block Hessian, including the terms from its boundary bonds.
+Only bonds with endpoints in both blocks have a mixed derivative.
+Directly differentiating their bilinear unit-spin interactions gives
+an absolute bound beta |X_B| |X_C| per common bond. As a result, on
+the simultaneous one-block good event,
+
+ Hess A(v,v) >= sum_B (c V_B - C beta |boundary B|) |X_B|^2
+             >= (c/2) sum_B V_B |X_B|^2,    L>=C' beta.           (6)
+
+This form estimate is uniform in all block-constant directions. The
+exception probability is <=number_of_blocks times exp(-c'' L^3)
+on the unweighted endpoint bridge. No net over the block directions
+is needed. The full Hessian on hidden-sheet tangent vectors, with
+all retained coordinates fixed, has deterministic operator norm
+<=C beta: each site meets at most six bonds, whose sphere diagonal
+and bilinear mixed second derivatives are bounded by C beta. Let P
+be orthogonal block averaging of the angular coefficient vectors in
+each of these frames, using v_x represented by X_x s_x. Perturbing
+(6) therefore retains a positive floor on every tangent satisfying
+
+                 ||(I-P)v|| <= c_*/beta ||v||.                     (7)
+
+For example the ordinary Neumann Poincare inequality on each box
+gives a sufficient test
+
+ L [sum_B sum_(xz in B) |X_x-X_z|^2]^(1/2) <= c'_*/beta ||v||.
+
+This is smoothness in the actual chosen random tree trivializations.
+Bounded physical energy of a transfer state gives no such estimate on
+its configuration gradient. Nor does (7) cover arbitrary microscopic
+angular sequences. Even a fixed-physical Wilson rectangle involving
+only retained link directions has identically zero derivatives in
+every one of the hidden-sheet directions in (6).
+
+After gluing, (4) identifies (6) on block constants with noise of
+the same size in the joint exterior scores. To see this at prescribed
+q_B and sigma_B, the simultaneous bad event is invariant under the
+independent left-root transformations. The individual conditional
+failure bounds given all shapes follow as in section 3: the other
+blocks' shapes use their own trees and hidden links, already among
+the fixed data of the one-block private-pair experiment. Integrate
+at fixed shapes and then use the root transformations to prescribe
+the q_B. As long as beta times the joint failure bound tends to
+zero, the deterministic full Hessian norm controls its negative
+part on failure. Polarizing (4) now gives extensive conditional
+joint-score covariance on the entire space of block constants.
+
+There is an exact finite-range feature even before this estimate.
+For pairwise nonadjacent blocks and independent variations t_B, the
+action difference at fixed exterior is the sum of the individual
+action differences: no plaquette touches two varying blocks. The
+integrated density is constant jointly in all q_B, by (2).
+Differentiating once or twice in each chosen t_B proves that the
+conditional expectation of the product of the corresponding factors
+(-D_B or D_B^2-H_B) is zero. This holds at prescribed q_B, shapes and
+full endpoints after gluing, with any invariant retained-only weight.
+In particular even the neutral trace sum over the three orthogonal
+axes of H_X-D_X^2 gives a zero signed insertion. These contact
+identities pertain to the full differentiated Wilson weight; they
+give no decay bound on an arbitrary neutral Wilson reading.

@@ -1,0 +1,288 @@
+A balanced Wilson bit for the excitation spectrum
+19 November 2026
+
+1. Which paths escaped the retained-field band?
+
+Write M for the Perron-normalized Wilson transfer, n for the ticks in
+a slab, and Q for orthogonal projection off its vacuum. Use the
+one-copy reading T, retained sigma-field G and positive variance v
+in sections 3 and 6 of ConditionalGaussianLawOfTheRetainedWilsonRefresh.txt.
+In each pinned bridge use the particular predictor z=E[T|G].
+Its conditional distribution estimate, uniform after integration over
+G in the two end cuts, implies
+
+     Pr(|T-z|<=d | end cuts) = q+o(1),
+     q=2 Phi(d/sqrt(v))-1,                                  (1)
+
+uniformly for fixed d>0. Both endpoints of this interval are
+continuity points of the limiting Gaussian. Thus the marked operator K
+satisfies |K(x,y)-q M^n(x,y)| <= o(1) M^n(x,y). Domination by the
+positive contraction gives operator-norm convergence of that difference
+to zero. In particular the histories that escape have centered transfer
+
+           Q(M^n-K)Q = (1-q) Q M^n Q + o(1).                (2)
+
+Here the error is absolute at a fixed physical slab length. A claim
+uniform in the number of slabs or in a receding tail threshold would
+require another bound. Equation (2) uses this specific center.
+
+2. A finite-cutoff identity for the original Wilson path
+
+Consider a usual nondegenerate finite lattice with a free interior
+temporal link e lying once in a plaquette p. Keep all the other links.
+Given this record the law of e is proportional to exp(b h.g) times
+Haar probability on SU(2)=S^3, with the staple vector h fixed. The
+normalized real trace X=tr(U_p)/2 is a unit linear coordinate of g on
+S^3, up to an orthogonal change of coordinates. Its conditional CDF
+C is continuous and strictly increasing on [-1,1]: the density with
+respect to Haar is everywhere strictly positive, and every interior
+coordinate interval has positive Haar mass with atomless endpoints.
+Consequently U=C(X) is uniform given ALL other links. Gauge changes
+preserve the conditional distribution of X after transforming the
+record, so U is a gauge-invariant reading on this actual path.
+It uses only p and the staples at e. This remains true in bridges with
+arbitrary prescribed spatial end cuts. For any finite collection of
+such links sharing no action face, with each measured plaquette
+avoiding the other designated links, the corresponding U's are
+independent uniforms conditional on the remaining links. This follows
+by factorization of the Wilson density on the selected coordinates.
+
+For any [0,1]-valued measurable function w on the physical end-cut quotient,
+the slab with event U<=w(x,y) has kernel exactly w(x,y)M^n(x,y).
+In particular a constant threshold 0<q<1 gives q M^n and (1-q)M^n for
+the event and its complement. Projecting on both sides by Q gives
+q Q M^n Q and (1-q) Q M^n Q exactly. Every power of either marked
+transfer has precisely the original eigenvalue ratios at the matching clock.
+This exact example uses a single plaquette rank. Equation (2) is the
+separate conclusion for the previously studied many-plaquette band.
+
+More generally let g be a real observable of retained variables with
+|g|<=1. The sign S_g=2 1_{U<=(1+g)/2}-1 has conditional mean g and
+conditional variance 1-g^2. Select a fresh temporal link for each
+separated insertion, using disjoint action stencils. For cut functions
+all targets depend only on spatial links, so none uses a selected
+link. Then ALL separated sign product expectations equal the
+corresponding product expectations of the targets. In particular,
+if E g=0 the sign is balanced. No persistent random selector has been
+shared between the two measurement times.
+
+3. A deterministic binary test on two independent Wilson copies
+
+Work first at finite spatial regulator in the stationary vacuum path.
+Write H=-log(M)/a on the chosen real physical cut space and let
+m=inf spec(H|Q). Assume Q is nonzero. Choose a countable total family
+of real centered bounded cut functions f_j in Q, with |f_j|<=1.
+Existence follows from truncation, centering and separability on the
+gauge quotient. For a symmetry sector use a total family in that
+sector for which the indicated bounded functions are dense. On two
+independent original copies use positive weights w_j summing to one:
+
+ F(x,y)=sum_j w_j f_j(x)f_j(y),
+ C_ij(t)=<f_i,exp(-tH) f_j>,
+ H_F(t)=sum_ij w_i w_j C_ij(t)^2.                               (3)
+
+F is centered in each variable, |F|<=1, and (3) is its actual
+autocorrelation on the two copies, by independence and absolute
+convergence. Choose any 0<epsilon<=1 and encode g=epsilon F by the
+sign of section 2 using just one temporal link in the first copy.
+Its connected autocorrelation at separated allowed clocks is exactly
+epsilon^2 H_F(t). At any two such times,
+
+   Pr(signs agree) - 1/2 = (epsilon^2/2) H_F(t).                 (4)
+
+There is no replica interaction. The doubled transfer restricted to
+Q tensor Q gives H_F(t)<=||F||^2 exp(-2mt). Conversely, given any
+D>m the physical spectral projection below D in Q is nonzero.
+Totality gives a j with c=||1_[0,D)(H) f_j||^2>0. The nonnegative
+diagonal term in (3) alone gives H_F(t)>=w_j^2 c^2 exp(-2Dt).
+These bounds prove
+
+          lim_{t->infinity} -log H_F(t)/t = 2m.                  (5)
+
+This includes a continuous threshold and m=0. A vacuum-degenerate
+sector requires projecting away the whole intended zero-energy
+space in defining the core. Equation (5) then applies to its
+orthogonal complement. In the usual finite lattice the Perron vacuum
+is simple. No existence of a lowest excited eigenvector is required.
+
+Equation (4) permits a raw agreement arbitrarily close to 1/2 and
+single-link resampling variance at least 1-epsilon^2 at EVERY cutoff,
+even when the calibrated decay exponent is arbitrarily small. It also
+gives a sufficient dynamical estimate with deterministic positive
+coefficients: for one fixed positive time step T, a bound
+H_F(s+T)<=q_* H_F(s) with one q_*<1 for all sufficiently late s
+implies m>=-log(q_*)/(2T) by iteration. Conversely a positive m
+gives this bound with q_*=exp(-2mT) by the spectral theorem.
+The time variable in these assertions takes the allowed lattice
+times at finite regulator. A test using (4) divides out the small
+amplitude before comparing different cutoffs.
+
+4. Keeping all calibrated sources in the continuum test
+
+The previous finite-regulator conclusion can detect cutoff states
+that have zero continuum norm. For a continuum conclusion make an
+explicit physical assumption. Suppose calibrated centered real
+preparations with vectors v_(j,a) have convergent finite-list Gram
+entries at times 0 and at each fixed positive clock under discussion:
+
+    <v_(i,a), M_a^n v_(j,a)> -> <v_i, exp(-tH) v_j>,   an->t.
+
+Use the ordered volume and mesh limits belonging to those receipts.
+Assume the v_j span a dense subspace of the intended continuum
+excitation space. At each cutoff the representatives used in a finite
+list must be bounded Wilson readings. For extended OS preparations
+use aligned reflected placements at the two ends and compute the true
+source Gram. An unused temporal link in an outward collar at each
+insertion can implement the conditional sign, provided the opposite
+stencils are disjoint and the two unsquared source readings use
+neither link. No application here proves these continuum receipts.
+
+Let J=J(a) tend to infinity and set w_(j,a)=2^(-j)/(1+||v_(j,a)||^2),
+j>=1. The finite vector sum F_a=sum_(j<=J) w_(j,a) v_(j,a) tensor
+v_(j,a) has tail norm <=sum_(j>K)2^(-j), uniformly in a and J.
+Use the two-copy product of the corresponding real readings as its
+bounded representative. Divide the entire finite sum of readings by
+one constant L_a>=max(1,its sup norm) before encoding the sign.
+For reflected prepared sources center in the actual vacuum, or use
+true time-difference sources with the required null component removed.
+The sign has zero mean whenever the underlying representative does.
+
+The positive factors epsilon^2/L_a^2 cancel EXACTLY in the ratio of
+the measured correlations at s+t and s for s>0, before limits. For
+any fixed K the finite vector autocorrelations converge by the Gram
+assumption. The difference from the full sum is bounded by 2 times
+the geometric tail because the transfer is contractive and both
+tensor-sum norms are <=1. Thus this ratio converges to
+
+   H_F(s+t)/H_F(s),  F=sum_j [2^(-j)/(1+||v_j||^2)] v_j tensor v_j.
+
+The denominator is positive since the family is total in a nonzero
+space and each diagonal term in (3) is positive for a nonzero vector.
+In this argument all finite lists must be admissible on the common
+regulator at their specified placements; an inadmissible late label
+can be omitted if every fixed label is eventually admitted. The
+uniform tail estimate then still applies. There is no claim that the
+unnormalized sign correlation survives removal of its cutoff. This
+order of operations gives the exact doubled exponent of the continuum
+sector even when there is no uniform sup bound on its preparations.
+
+5. A one-copy alternative
+
+For the bounded total family of section 3 put f_z=sum_(j>=1)
+2^(-j) z^(j-1) f_j for 0<z<1. For any spectral interval I with
+nonzero projection in Q, the Hilbert-valued analytic function
+1_I(H) f_z is not identically zero: one Taylor coefficient is
+nonzero. Pair with that coefficient and apply isolatedness of the
+zeros of a nonzero scalar analytic function. Thus only countably many
+z miss any of the nonempty rational open intervals meeting the
+spectrum. A common z works for any preassigned countable list of
+finite regulators. For such z the single-copy sign encoding epsilon
+f_z has the actual threshold m itself as its long-time exponent.
+This assertion concerns spectral support. It does not certify that
+a particular preassigned rational z works. The doubled test (3)
+removes this choice.
+
+6. The direction of the infrared bound
+
+In a calibrated total continuum family the missing estimate can now
+be stated as a strict, late-time relative loss in (4), or as the
+exponential UPPER bound d_N<=exp(-m_* N v_N), m_*>0, on the
+normalized heat determinant along an admissible growing sequence in
+WilsonMassFromAFixedIntervalOfIntegerTimeCorrelations.txt, section 3.
+In particular a lower bound on d_N has the opposite direction.
+Neither (1) nor the exact private-link law supplies a relative
+loss in (4). They permit either mass threshold. Existence of a
+nontrivial four-dimensional continuum Yang-Mills theory and the
+strict Wilson estimate both remain to be established.
+
+7. A direct implementation reading one spatial loop per copy
+
+On a finite connected spatial graph the real linear span of single
+SU(2) Wilson loop traces and constants is dense in the real continuous
+functions of a gauge orbit. Here loops can revisit vertices and edges.
+To see separation, fix a spanning tree. The residual action on the
+chord holonomies is simultaneous conjugation. For their unit quaternions
+(a_i,v_i), scalar parts of words of lengths one, two and three recover
+a_i, v_i dot v_j and (v_i cross v_j) dot v_k. Equal Gram matrices
+give an isometry on the spans. If they span three dimensions, the
+triple products fix its orientation. Otherwise extend the isometry
+to a proper rotation on R^3. Every such rotation comes from SU(2)
+conjugation. Based words on this graph are actual closed Wilson paths.
+Furthermore tr(A)tr(B)=tr(AB)+tr(AB^-1) for unnormalized SU(2) traces.
+Thus the real linear span is a unital separating algebra on the
+compact quotient, and Stone-Weierstrass gives the claimed density.
+For a sector invariant under electric center flips, average over the
+flips: the surviving traces are precisely those with neutral parity
+when testing the center-invariant sector.
+
+Let h_j=tr(U_loop_j)/2, enumerate these paths, and choose positive
+weights summing to one. The four-copy implementation below needs no
+vacuum expectation as input. At one time obtain U from one temporal
+plaquette as in section 2. Partition [0,1] into intervals of lengths
+w_j. Its interval index J and its rescaled position V inside that
+interval obey Pr(J=j)=w_j, V uniform independent of J, conditionally
+on all spatial cuts. Measure just loop J in each of four independent
+original copies. With d_j(x,y)=(h_j(x)-h_j(y))/2 set
+
+       S=2 1_{V<=(1+epsilon d_J(x1,x2)d_J(x3,x4))/2}-1.
+
+Fresh ranks at the two times make the loop indices there independently
+sampled. Let C_ij(t) be the connected covariance of h_i and h_j.
+For one pair of copies E[d_i(0)d_j(t)]=C_ij(t)/2. For the four copies
+the reading is balanced and the observable agreement has the exact law
+
+       Pr(S_0=S_t)-1/2 = (epsilon^2/8) sum_ij w_i w_j C_ij(t)^2.   (6)
+
+Every time slice readout queries one loop in each copy plus the local
+stencil computing the rank in one copy. Selected loops can be large.
+There is no coherent sum of exponentially many Wilson traces to
+evaluate on an individual sample. No background vacuum fit or physical
+Hamiltonian diagonalization is needed to define this finite-cutoff
+measurement. Density and section 3 give it exponent 2m. The continuum
+conclusion still needs the calibrations of section 4. A fixed weighting
+of bare loops need not have a nonzero continuum denominator.
+
+For the two-copy centered construction of section 3 there is also
+an exact information test. Write Z_t for its entire doubled spatial
+cut at a separated clock. Then E[S_0|Z_t]=epsilon M_2^n F(Z_t)
+by the conditional rank and the reversible cut Markov property, with
+M_2=M tensor M. Since S_0 is balanced binary, its maximal correlation
+with Z_t squared is the variance of this conditional mean, namely
+epsilon^2 H_F(2t). Put
+
+      phi(c)=((1+c)log(1+c)+(1-c)log(1-c))/2.
+
+The mutual information is E phi(E[S_0|Z_t]). The Taylor series of phi
+has nonnegative even coefficients, first coefficient 1/2 and sum log 2
+at c=1, so c^2/2<=phi(c)<=(log 2)c^2 including the endpoints. Thus
+the information lies between epsilon^2 H_F(2t)/2 and
+(log 2)epsilon^2 H_F(2t). It has exponent 4m. A loss between separated
+physical cuts still has to be proved for the original transfer.
+
+In fact this statement also controls the physical-step innovation in
+both directions. Take 0<epsilon<1. For an additional T>0 let
+u=E[S_0|Z_t], v=E[S_0|Z_(t+T)]. Place the private stencil before
+both cuts. The spatial-cut Markov property then gives
+v=E[u|Z_(t+T)] and S_0 -> Z_t -> Z_(t+T). The conditional mutual
+information I(S_0;Z_t|Z_(t+T)) equals E[phi(u)-phi(v)]. Taylor's
+formula and 1<=phi''(c)<=1/(1-epsilon^2) on the admitted range give
+
+  (epsilon^2/2) D <= I(S_0;Z_t|Z_(t+T))
+                    <= epsilon^2 D/[2(1-epsilon^2)],
+          D=H_F(2t)-H_F(2t+2T).                                  (7)
+
+The linear Taylor term has mean zero by conditional expectation.
+This is relative to the genuinely heat-prepared state, at every
+separated finite lattice clock. A uniform positive lower bound on
+I(S_0;Z_t|Z_(t+T))/I(S_0;Z_t) would prove the required physical
+contraction in that sector: a lower bound eta gives
+D/H_F(2t)>=(1-epsilon^2)eta. Conversely D/H_F(2t)>=delta gives
+an information fraction at least delta/(2 log 2). Integrating out
+the private link computes both sides of (7) but supplies no positive
+lower bound on this fraction.
+
+The finite real eigenbasis expansion of (3) and a separate lower bound
+from every individual energy direction are kernel-checked in
+UnifiedTheory/Clay/YangMills/WilsonReplicaHeatSupport.lean. These
+two algebraic statements do not formalize the probability or continuum
+arguments above.

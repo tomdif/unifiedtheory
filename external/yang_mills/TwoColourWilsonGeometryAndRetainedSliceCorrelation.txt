@@ -1,0 +1,188 @@
+Two-colour SU(2) Wilson decimation and two correlated retained slice observables
+
+This calculation uses the four-colour partition in FourColourDecimationGap.txt.
+TwoColourLoopExpansion.txt and DiamondCycleResummation.txt describe loop
+expansions for two deleted colours. Here the complete interaction graph is
+determined, together with an obstruction in the actual Wilson marginal to
+contracting between its two retained networks. The limits used for the
+obstruction have vanishing physical time separation. No fixed-positive-time
+continuum estimate follows.
+
+1. Connectivity of retained, deleted and interaction graphs
+
+Use even side lengths at least four, with coordinate 3 the time direction,
+and take the colour pair 0,1 for deletion in the ordering of the four-colour
+note. Write u=x0+x1, v=x2+x3 modulo two. At each site the two deleted
+directions are v and 3-u, and the two retained directions are 1-v and 2+u.
+Both signs on an axis have the same status at that site. These rules follow
+by evaluating the high bit of the four-colour formula. Define the bits
+
+ phi=x0+x3+uv,                 psi=phi+x0+x1+x2+x3.
+
+Checking the four coordinate increments shows that retained edges preserve
+phi and toggle psi, and deleted edges preserve psi and toggle phi. Each
+level of phi is connected using retained edges. For instance the components
+on the 16 parity cells are the following two cycles (close each at its start):
+
+ 0000 0100 0101 1101 1111 1011 1010 0010
+ 1000 1100 1110 0110 0111 0011 0001 1001.
+
+Any displacement by two steps along a coordinate takes at most four
+retained steps. For an inactive axis first move along the active axis in
+the opposite coordinate pair, perform the two steps, and undo the first.
+Thus the parity computation lifts to arbitrary even tori and to Z^4.
+Translation by e0+e2 interchanges the retained and deleted edge sets.
+Accordingly the deleted site graph likewise has two connected components.
+
+The hidden interaction graph has the 2V deleted links as vertices and one
+bond for each of the 6V original plaquettes, V the number of sites. At each
+original site its four incident deleted links form a K_(2,2) square of
+bonds, one plaquette for every pair of perpendicular incident deleted
+links. These V squares have disjoint bonds, and the squares of each fixed
+phi separately partition the hidden vertices. Every other bond joins
+parallel deleted links across the other direction of the same coordinate
+pair. In symbols the neighbours of (x,mu) of this type are
+(x +/- e_(mu xor 1),mu). These bonds form periodic straight lines.
+
+The square bonds alone connect the link vertices of each deleted site
+component, since any two incident deleted links can be connected in its
+four-cycle. A parallel bond crosses a retained edge, so joins opposite
+psi components. Hence the entire hidden graph is connected. It extends
+on the scale of every lattice direction with uniformly bounded detours
+(use the two-step paths above for the deleted graph, lifting each vertex
+turn through its square). Integrating colours 0 and 1 jointly therefore
+leaves one coupled conditional integral on a connected four-dimensional
+graph even when all retained links are fixed.
+
+2. The integral and a surviving local curvature cost
+
+Orient each deleted link i from phi=0 to phi=1, and denote it by q_i.
+For an oriented interaction bond i->j its plaquette consists of q_i,
+q_j and two retained paths connecting like endpoints. Let A_ij connect
+the source sites of i and j and let B_ij connect their target sites,
+both oriented i->j. The two path lengths sum to two. In these conventions
+the scalar part of the plaquette is Re(q_i^(-1) A_ij q_j B_ij^(-1)).
+The exact conditional integral in the price convention is
+
+ Z_h(A,B) = integral product_(ij)
+   exp[-beta(1-Re(q_i^(-1) A_ij q_j B_ij^(-1)))] product_i dq_i.   (1)
+
+This is the product central Wilson convolution kernel on the abstract
+bonds with a Haar integration over vertex gauge transformations. On the
+space of arbitrary bond configurations it is positive semidefinite:
+the one-bond kernel has nonnegative coefficients (or use the power
+series of exp(beta x.y) on S^3), and the gauge projection commutes with
+the product kernel. Its two arguments here are constrained pullbacks
+from two interlaced retained site components.
+
+At the interaction four-cycle centered at an original vertex z, one path
+product is identity, and the other W_z is its retained eight-link 2 by 2
+plaquette boundary in the plane of the two deleted axes there. Set
+theta(W)=arccos(Re W). Bi-invariance and the triangle inequality force
+the sum of the four bond discrepancy angles to be at least theta(W_z).
+Their total action is consequently at least 4(1-cos(theta(W_z)/4)).
+Indeed one can decrease the angles to total theta<=pi; pair averaging
+then lowers the sum of the prices, by the cosine addition identity for
+two angles with sum at most pi. Repeated averaging proves the claim.
+Spend a fraction epsilon of the action on the disjoint square bonds.
+Bound the rest from below by its restriction to a hidden spanning tree.
+Tree Haar integration is exact by integrating off its leaves. Thus for
+0<epsilon<1 and j(t)=integral exp[-t(1-Re q)] dq,
+
+ Z_h(A,B) <= j((1-epsilon)beta)^(2V-1)
+     exp[-4 epsilon beta sum_z (1-cos(theta(W_z)/4))].            (2)
+
+3. Actual single-slice signals on separate retained components
+
+On the spatial slice x3=0 the two phi levels remain internally connected.
+At even u there is a retained vertical spatial edge in direction 2, and a
+retained horizontal axis 1-v. An e2 step switches the active horizontal
+axis, so all two-step translations are accessible there within four steps.
+At even u the parity representatives in one phi level have
+x0=x1=phi+x3 mod 2 and can differ only in x2. Every odd-u site adjoins
+an even-u site by its retained horizontal edge. This proves connectivity.
+
+Take z=(1,0,0,0); its two deleted directions are 0 and 2. Its centered
+2 by 2 boundary is a retained loop on phi=0. The shift tau=e0+e1
+preserves u,v and switches phi. Thus a translated copy lives on phi=1.
+Translate each design further by all even spatial vectors 2h. In each
+network transport each oriented loop back to a fixed root using entirely
+retained slice paths. Let L_(b,h) be the resulting rooted holonomy on
+network b=0,1. For f nonzero real in C_c^infinity(R^3), take
+
+ Y_(b,R)=R^(-1) sum_h f(2h/R) sqrt(beta) Im L_(b,h),
+ F_(b,R)=exp(-|Y_(b,R)|^2).                                      (3)
+
+Each F is bounded and independently gauge invariant, and depends only on
+the relevant network on the specified time slice. It is also center-flip
+neutral because the loops are contractible and transport enters by
+conjugation. Fix R, choose all the finite paths first in the infinite
+graph, and use them on a sufficiently large periodic lattice.
+
+Apply the fixed-neighbourhood Wilson Ward limit from
+NeutralPlaquetteMicroscopicWardLimit.txt and the harmonic-mode removal
+from SU2WeakCouplingPressureAndHarmonicRemoval.txt. We use isotropic
+periodic four-tori with N,beta->infinity, beta/N->0 in the matched
+regime, which includes fixed physical period P along the stated mesh.
+For fixed R this gives joint convergence of the two F values to the
+corresponding functions of the microscopic three-colour Maxwell field.
+The four oriented elementary plaquettes filling each loop add at first
+order. For comparing the two rooted vectors in the proof one can join
+the roots by any fixed original-lattice path: conjugating the second
+sum preserves its Euclidean norm exactly. Fixed rooted paths differ by
+fixed contractible holonomies tending to identity in the Ward limit.
+These observations also permit any fixed even time translate d of the
+second design, before sending R to infinity.
+
+4. The equal-time alias estimate and the time range
+
+Use D_j=2-2cos k_j, D_s=D_0+D_1+D_2. The spatial spectral density of
+one colour of the square's linearized 02 curl on a single slice is
+
+ H(k)=|1+exp(i k_0)|^2 |1+exp(i k_2)|^2
+                   (D_0+D_2)/sqrt(D_s(D_s+4)).                    (4)
+
+Indeed the Maxwell plaquette covariance has symbol
+(D_0+D_2)/(D_s+D_3); integrate over the temporal Fourier variable and
+multiply by the 2 by 2 square's form factor. At time offset d its
+symbol is H(k) exp[-d arcosh(1+D_s/2)], by the Fourier coefficients
+of (D_s+2-2cos k_3)^(-1). A spatial shift tau contributes exp(i k.tau).
+
+At zero, H(k)=8(k_0^2+k_2^2)/|k|+O(|k|^3). At every nonzero alias
+eta in {0,pi}^3, H(eta+k)=O(|k|^2). Either a plane-coordinate form
+factor vanishes there or the numerator does so with positive denominator.
+Poisson summation for (3) gives the weight multiplier
+R^2/8 times sum_(eta in pi Z^3) fhat(R(k-eta)), up to Fourier sign.
+The Fourier transform uses Lebesgue measure with no prefactor.
+Rapid decay removes off-peak contributions to any power in R.
+The origin contributes the limiting one-colour variance
+
+ v_f=(1/8) integral |fhat(l)|^2 (l_0^2+l_2^2)/|l| dl/(2pi)^3 >0.
+
+Every remaining alias costs O(1/R). The expected squared difference
+of the two Gaussian linear signals at the same time is O(1/R):
+at zero the shift factor |1-exp(i k.tau)|^2 gains another two powers
+of k, while it is uniformly bounded elsewhere. Since exp(-|y|^2) is
+globally Lipschitz and has nonzero limiting variance, it follows that
+
+ lim_(R->infty) lim_(matched mesh) Corr(F_(0,R),F_(1,R))=1.       (5)
+
+The normalized centered sources are uniformly bounded along this iterated
+limit, because their variances tend to Var(exp(-|G|^2))>0, with
+G~N(0,v_f I_3). In particular the supremum of absolute correlation
+between single-slice gauge-invariant sources on the two retained
+networks tends to one along the matched mesh.
+
+More generally take d_R even with d_R/R->s in [0,infinity), retaining
+the same spatial pattern at its time translate. At fixed R take the
+Wilson mesh limit first. In the subsequent R limit the cross-covariance
+of one colour is v_f g(s), where g(s) is the average of exp(-s|l|)
+under the probability density proportional to
+|fhat(l)|^2 (l_0^2+l_2^2)/|l|. This follows by rescaling the central
+peak in (4), using arcosh(1+D_s/2)=|k|+O(|k|^3); other peaks still
+contribute at most O(1/R). For the F variables the limit of the joint
+uncentered product expectation is [(1+2v_f)^2-4v_f^2 g(s)^2]^(-3/2).
+The individual mean is (1+2v_f)^(-3/2). In particular (5) survives
+at d_R->infinity with d_R=o(R) in the ordered limit. Actual physical
+time still vanishes. There is no inference here for d proportional
+to the inverse spacing, which is the regime needed for a mass gap.

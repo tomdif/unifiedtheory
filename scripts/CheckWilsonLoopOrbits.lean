@@ -1,0 +1,31 @@
+import UnifiedTheory.Audit.WilsonLoopOrbits
+
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.pressure_mixed
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.mixture
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.quadratic_charge
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.schur_factor
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.weighted_schur
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.trace_sum
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.positive_sum
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.row_0
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.row_1
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.row_2
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.row_3
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.row_4
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.row_5
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.row_6
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.row_7
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.row_8
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.row_9
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.row_10
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.row_11
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.vertex_0
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.vertex_1
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.vertex_2
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.vertex_3
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.vertex_4
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.vertex_5
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.vertex_6
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.vertex_7
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.vertex_8
+#print axioms UnifiedTheory.Audit.WilsonLoopOrbits.budget

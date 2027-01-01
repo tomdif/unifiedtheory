@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonCutVelocityChecks
+
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.inserted_lengths
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.forward_backward
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.entropy_normalization
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.root_triangle
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.swap_identity
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.root_weight
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.swap_schwarz
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.orthogonal
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.martingale_sum
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.velocity
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.common_subtraction
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.grid_norm
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.endpoint_step
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.endpoint_sum
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.stopped_total
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.prefix_absorption
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.difference_test
+#print axioms UnifiedTheory.Audit.WilsonCutVelocityChecks.band_test

@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonPressureProgram
+
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.ratio_extension
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.midpoint_derivative
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.tangent_slope
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.from_ratio
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.linear_tangent
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.raw_convex
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.raw_entropy
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.dual_combination
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.residual
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.dual_conclusion
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.scaled_charge
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.rescale_threshold
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.endpoint_margin
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.endpoint_direct
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.fourth_power
+#print axioms UnifiedTheory.Audit.WilsonPressureProgram.finite_rates

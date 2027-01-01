@@ -1,0 +1,325 @@
+GAUSSIAN GAUGE-CHAMBER CONTROL UNIFORM OVER COMMUTING FLAT HOLONOMIES
+2026-11-16. Analytical derivation with independent finite checks.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. Result and scope
+The preceding GaussianGaugeChamberProbability.txt fixes the spatial
+harmonic field to zero and expands at the identity background. Here
+the same type of probability estimate is extended to every commuting
+flat SU(2) background, with uniform constants near enhanced stabilizers.
+Small charged constant GAUGE eigenvalues are retained, not discarded.
+Zero-momentum FIELD coordinates are kept outside the Gaussian law.
+A separate deterministic tube admits some noncommuting constant fields.
+
+Let N=n^3, n>=2, and choose a constant flat spatial background
+ B_mu=exp(theta_mu e_3), theta_mu=alpha_mu/n,
+ |alpha_mu|<=pi/2, mu=1,2,3.                         (1)
+The generators use the quaternion convention [u,v]=2u cross v.
+Define the background incidence and endpoint-sum operators by
+ (D_B xi)_(x,mu)=O_mu xi_x-xi_(x+mu),
+ (H_B xi)_(x,mu)=O_mu xi_x+xi_(x+mu),
+ O_mu=Ad(B_mu^(-1)), G_B=D_B^*D_B.                   (2)
+All gauge inverses below invert the positive spectrum of G_B and
+vanish on its exact kernel. For alpha!=0 this kernel is the neutral
+constant direction; for alpha=0 it consists of all three constants.
+In particular, an arbitrarily small positive eigenvalue is not zeroed.
+
+Let A be the centered, transverse Gaussian field defined in section 3,
+with A_hat(0)=0, and put X=A/sqrt(beta), beta>0. In the right coordinates
+U_(x,mu)=B_mu exp(X_(x,mu)), let F_B(X) be the exact logarithmic
+gauge-fixing differential. Define the event
+ E_B={max_e |X_e|<=1/2 and F_B(tX)>=(3/8)G_B
+                                  for all 0<=t<=1}.
+Then, uniformly in alpha in (1),
+
+ P(E_B^c)<=min{1,
+   3n^3 exp[-beta/(116 H_floor(n/2))]
+             +6sqrt(2)n^3 exp[-beta/26]},             (3)
+
+where H_m=sum_(j=1)^m 1/j. In particular this tends to zero uniformly
+over n<=exp(c sqrt(beta)) for every fixed c<1/sqrt(348).
+The weaker constants relative to the identity-background theorem pay
+for a uniform comparison over charged spectra and their soft gauges.
+No sharpness of these constants or this sufficient size window is claimed.
+
+The estimate also holds for any chosen mixture of these specified
+conditional Gaussian laws over B. This is not an identification of
+the Wilson-vacuum conditional law. Its nonlinear weight, its physical
+soft-mode distribution, and a physical transfer contraction are not
+proved by (3). Positive gauge differential is a local chart property;
+global uniqueness of gauge representatives is not asserted.
+
+2. Why the cell (1) covers commuting flat backgrounds
+On a periodic lattice a flat connection has commuting holonomies and
+can be transformed to constant commuting links. Simultaneous SU(2)
+conjugation puts their common axis along e_3. Periodic gauge changes
+shift each total angle alpha_mu by integer multiples of 2pi.
+There is also an exact spatial center transformation: multiply every
+link crossing one wrapping plane in direction mu by -1. Every spatial
+plaquette is unchanged, and the transfer kernel is unchanged when the
+same transformation is made on both time slices.
+
+Explicitly, g(x)=exp(pi*x_mu*e_3/n), defined on the n periodic site
+labels, changes a constant theta_mu to theta_mu-pi/n except for a
+minus sign on the wrapping links. A center transformation cancels
+those signs. Repeating this reduces alpha_mu modulo pi to (1).
+Keep the three center labels, rather than identifying distinct
+physical center sectors as gauge copies. The theorem can be applied
+in each of the eight labeled sectors and transported back by these
+exact symmetries. The selected zero-momentum subspace is defined in
+this reduced background chart, not in an unreduced chart with a
+different charged momentum labeling.
+
+3. Charged Fourier symbols and the hard covariance
+Write p_mu=2pi*k_mu/n. The color cross-product matrix C_3 has eigenvalues
+0,+i,-i, with Hermitian orthogonal projectors P_0,P_+,P_-. For charge
+s=0,+1,-1 define
+ d_(s,mu)(k)=exp(-2is theta_mu)-exp(ip_mu),
+ h_(s,mu)(k)=exp(-2is theta_mu)+exp(ip_mu),
+ lambda_s(k)=sum_mu |d_(s,mu)(k)|^2,
+ lambda_0(k)=4 sum_mu sin^2(pi*k_mu/n).               (4)
+The 9-by-3 symbols D_B(k),H_B(k) have mu blocks
+sum_s d_(s,mu)P_s, sum_s h_(s,mu)P_s, respectively.
+
+For k!=0, every charged eigenvalue satisfies
+ lambda_s(k)>=lambda_0(k)/4.                         (5)
+To see this, represent k_mu by a centered integer j_mu. The shifted
+circle distance of j_mu+s*alpha_mu/pi from nZ is at least |j_mu|/2:
+for |j_mu|>=1, its distance can decrease by at most 1/2; for j_mu=0
+the assertion is automatic. Sine is increasing up to pi/2 and
+sin(u/2)>=sin(u)/2 for 0<=u<=pi/2. Squaring and summing gives (5),
+including the wrapping endpoint when n is even.
+
+Set, for k!=0,
+ Pi_s(k)=I_3-d_s(k)d_s(k)^*/lambda_s(k),
+ sigma_s(k)=1/[2sqrt(lambda_s(k)+lambda_s(k)^2/4)],
+ Gamma_B(k)=sum_s sigma_s(k) Pi_s(k) tensor P_s,
+ Gamma_B(0)=0.                                      (6)
+The tensor order is spatial direction followed by color. These
+symbols satisfy Gamma_B(-k)=conjugate(Gamma_B(k)), so (6) defines a
+real Gaussian law. Its real dimension is 6(N-1), and D_B^*A=0.
+No zero-momentum oscillator, including any whose frequency is
+positive at a noncentral B, is included in this reference covariance.
+
+The physical quadratic Wilson curl on right link coordinates is,
+after an orthogonal transport of each plaquette,
+ (curl_B A)_(mu,nu)=d_(s,nu)A_mu-d_(s,mu)A_nu.
+Its transverse Hessian is lambda_s Pi_s. Thus (6) uses the exact
+discrete Mehler frequency of that quadratic spatial transfer problem,
+restricted to the indicated nonzero momenta. It is not the Hessian
+or conditional covariance at a general noncommuting soft field.
+
+Since Pi_s<=I and sigma_s<=1/(2sqrt(lambda_s)), (5) gives the simple
+operator domination
+ 0<=Gamma_B(k)<=lambda_0(k)^(-1/2) I_9, k!=0.        (7)
+The right side has independent spatial and color components. It is
+used to bound covariance contractions, not to assert a stronger
+pointwise domination of field samples or interacting densities.
+
+4. Exact logarithmic differential and Ward identity
+For an edge field Z let C(Z) be block diagonal, with C(Z_e)v=Z_e cross v.
+Differentiating log(B_mu^(-1)g_x B_mu exp(Z_e)g_y^(-1)) gives exactly
+ F_B(Z)=D_B^*[b(Z)D_B-C(Z)H_B],
+ b_e(Z)=I+[(1-r_e cot(r_e))/r_e^2] C(Z_e)^2,
+ r_e=|Z_e|.                                        (8)
+The coefficient at r_e=0 is defined by continuity. The endpoint-sum
+operator H_B is not the entrywise absolute value of D_B.
+
+An exact vertex identity, using covariance of the cross product under
+O_mu in SO(3), is
+ D_B^* C(Z) H_B+H_B^* C(Z)D_B
+                   =2 diag_x C((D_B^*Z)_x).         (9)
+The off-diagonal endpoint terms cancel; the source diagonal is
+2 C(O_mu^T Z_e), and the target diagonal is -2 C(Z_e).
+For a transverse field, (9) is zero. It follows that F_B(Z) is
+self-adjoint and annihilates ker G_B. Its normalized linear part is
+ R_B(Z)=-G_B^(-1/2)D_B^* C(Z)H_B G_B^(-1/2)
+        =G_B^(-1/2)H_B^* C(Z)D_B G_B^(-1/2).         (10)
+
+The equality in (10) is essential near an enhanced stabilizer.
+Define T_p=G_B(p)^(-1/2)D_B(p)^*, J_p=H_B(p)G_B(p)^(-1/2).
+Then ||T_p||<=1, whereas J_0 can diverge as alpha tends to zero.
+For the Fourier block carrying fluctuation momentum k=p-q,
+ R_pq=-T_p C(A_hat(k))J_q/sqrt(N)
+      =J_p^* C(A_hat(k))T_q^*/sqrt(N).                (11)
+If q=0,p!=0, use the second expression: its soft factor is T_0,
+which is bounded. If p=0,q!=0, use the first expression. The p=q=0
+block is zero because A_hat(0)=0. Thus no inverse small holonomy
+eigenvalue remains in the estimates that follow.
+
+5. Uniform matrix variance
+Translation invariance makes E R_B(A)^2 diagonal in vertex momentum.
+Self-adjointness gives its p block as sum_q E[R_pq R_pq^*]. This is a
+positive linear function of each covariance Gamma_B(p-q). Therefore
+(7) can be used separately for each block, even though its isotropic
+dominating field would not be transverse and would not itself define
+a self-adjoint R. We bound RR^*, and use R^2=RR^* only for the actual
+transverse field. This distinction avoids an invalid matrix-square
+monotonicity step.
+
+For q!=0, (5) gives G_B(q)^(-1)<=4/lambda_0(q). Also
+||H_(B,mu)(q)||<=2. The mu diagonal block of J_q J_q^* is consequently
+at most 16/lambda_0(q). For an isotropic complex vector z with
+E zz^*=s I_3 and any positive Hermitian matrix M,
+ E[C(z)M C(z)^*]=s[tr(M)I_3-M^T]<=2s||M|| I_3.      (12)
+The independent directions in the dominating covariance kill its
+off-diagonal spatial blocks. Inserting T_p, whose norm is <=1, gives
+ sum_(q!=0) E[R_pq R_pq^*]
+ <=(32/N) sum_q lambda_0(p-q)^(-1/2)
+                        lambda_0(q)^(-1) I_3
+ <=32 S_n I_3,
+ S_n=(1/N)sum_(k!=0)lambda_0(k)^(-3/2).              (13)
+Zero-frequency summands are set to zero. The last step is Holder on
+the finite momentum group with exponents 3 and 3/2.
+
+For q=0 and p!=0 use the second expression in (11). Since T_0^*T_0<=I_9,
+and H_B(p)^*H_B(p)=12 I_3-G_B(p), (7) and (12) imply
+ E[R_p0 R_p0^*]
+ <=(2/N)lambda_0(p)^(-1/2) J_p^*J_p
+ <=96/[N lambda_0(p)^(3/2)] I_3 <=(3/2)I_3.          (14)
+Here lambda_0(p)>=16|j|^2/n^2 and |j|>=1. At p=0 there is no q=0
+contribution. The exact stabilizer is removed, but charged constant
+gauge directions at every nonzero alpha are still included.
+
+The centered-integer shell max_mu |j_mu|=r has at most 26r^2 points.
+It follows that S_n<=(13/32)H_floor(n/2), and (13)--(14) prove
+ v_B=||E R_B(A)^2||<=32 S_n+3/2
+                         <=(29/2)H_floor(n/2).      (15)
+This is uniform as alpha tends to zero. The normalized variance need
+not converge to its value at alpha=0: two gauge directions disappear
+from the inverted space precisely at that point. Uniform boundedness,
+rather than artificial continuity across different dimensions, is
+what (15) establishes.
+
+The local 3-by-3 covariance of any edge of A is at most c I_3, where
+ c<=(1/N)sum_(k!=0)lambda_0(k)^(-1/2)
+   <=13 M(M+1)/(4n^2)<=13/8, M=floor(n/2).           (16)
+This uses the same shell count. Different edge colors need not be
+independent, and no such independence is used in the probability bound.
+
+6. From variance to the exact finite-field event
+For max_e |Z_e|<=a<pi/2, equation (8) gives
+ G_B^(-1/2)D_B^*[b(Z)-I]D_B G_B^(-1/2)>=-a^2 I/2
+on the positive gauge subspace. Hence R_B(X)>=-I/2 and max|X_e|<=1/2
+imply, simultaneously for every 0<=t<=1,
+ G_B^(-1/2)F_B(tX)G_B^(-1/2)
+                 >=[1-t/2-t^2/8]I>=(3/8)I.         (17)
+No nonlinear Taylor remainder is dropped.
+
+Use the one-sided self-adjoint Gaussian-series inequality of
+Joel A. Tropp, User-Friendly Tail Bounds for Sums of Random Matrices,
+Theorem 4.1, equations (4.2)--(4.3):
+https://tropp.caltech.edu/papers/Tro11-User-Friendly-preprint.pdf
+For a Gaussian sum Y=sum_j g_j M_j in dimension d, it gives
+P(lambda_max(Y)>=u)<=d exp[-u^2/(2||sum_j M_j^2||)].
+Apply this to -R_B(X); here d=3N-1 or 3N-3, hence d<=3N. From (15),
+ P(lambda_min(R_B(X))<-1/2)
+                       <=3N exp[-beta/(116 H_M)].   (18)
+
+If Sigma_e<=c I_3 is the edge covariance of A, its Gaussian moment
+ E exp(beta |X_e|^2/(4c))
+                 =det(I-Sigma_e/(2c))^(-1/2)<=2^(3/2)
+and a union bound over 3N edges give
+ P(max_e |X_e|>1/2)<=6sqrt(2)N exp[-beta/(16c)]
+                          <=6sqrt(2)N exp[-beta/26]. (19)
+Equations (17)--(19) prove (3). Independence between edges or between
+the two failure events is unnecessary. The size window follows from
+H_M<=1+log n: the first exponent is at most
+ [3c-1/(116c)]sqrt(beta)+O(1) when log n<=c sqrt(beta).
+This is negative for the stated c<1/sqrt(348).
+
+7. A small noncommuting constant-field tube
+There is a useful extension before solving the soft-mode distribution.
+Let Y_(x,mu)=y_mu be constant, with y_mu perpendicular to e_3 and
+D_B^*Y=0. Assume
+ max_mu |y_mu|<=1/(4sqrt(3)n).                       (20)
+Generically these are four real transverse noncommuting coordinates;
+at alpha=0 their dimension increases to six in the chosen perpendicular
+subspace. The commuting components are instead represented by B.
+
+The matrix R_B(Y) is diagonal in vertex momentum. Its p=0 block is
+zero: C(y_mu) maps the charged color plane to the neutral line and
+vice versa, while G_B(0)^(-1/2) kills the neutral line. At alpha=0 it
+kills all three constant directions. For p!=0, (5) gives
+ ||J_p||^2<=48/lambda_0(p)<=3n^2.
+Consequently
+ ||R_B(Y)||<=sqrt(3)n max_mu |y_mu|<=1/4.            (21)
+The exact Ward identity still gives self-adjointness, since Y is
+background-transverse. This bound does not require Y to commute with B
+or with its other spatial components.
+
+For Z=Y+A/sqrt(beta), with the Gaussian A of (6), impose
+ lambda_min R_B(A/sqrt(beta))>=-1/4,
+ max_e |A_e|/sqrt(beta)<=1/4.
+Together with (20)--(21), these imply R_B(Z)>=-1/2 and max|Z_e|<=1/2.
+Equation (17) therefore holds along tZ. Repeating (18)--(19) yields,
+uniformly in B and every specified Y satisfying (20),
+ P(certificate failure for Z)
+ <=min{1, 3n^3 exp[-beta/(464H_M)]
+                        +6sqrt(2)n^3 exp[-beta/104]}. (22)
+This gives the sufficient size window c<1/sqrt(1392).
+
+Any chosen mixture supported in this tube inherits (22). The actual
+Wilson-vacuum probability of (20) is unknown. The covariance in (22)
+remains the explicit reference covariance at B; it is not asserted
+to equal the interacting covariance conditional on Y. Thus this
+extension specifies a soft sector that can be admitted, not a proof
+that the physical soft sector lies there with sufficient probability.
+
+8. Why simply adding arbitrary constant fields fails
+The stabilizer issue is real even on exactly flat fields. Let only
+B_1=exp(theta e_3) be nontrivial, 0<theta<pi/(2n), and consider the
+constant background-transverse path
+ Z_1(t)=-2t theta e_3, Z_2(t)=Z_3(t)=0, 0<=t<=1.
+Every plaquette is exactly the identity, so the spatial Wilson action
+is zero throughout. The physical links are exp((1-2t)theta e_3).
+On either charged constant gauge direction, the relative FP eigenvalue is
+ f(t)=2t theta cot(2t theta)-2t theta cot(theta),      (23)
+with the first term interpreted as 1 at t=0. Thus
+ f(0)=1, f(1/2)=0, f(1)=-2theta/sin(2theta)<0.
+The middle point has an enhanced stabilizer, and the endpoint is a
+global-gauge copy of the initial flat background. The field amplitude
+2theta can be arbitrarily small as the background approaches the center.
+
+Therefore a positive, background-independent radius for ALL constant
+fluctuations in one fixed chart is impossible, even at zero spatial
+action. This is a chart obstruction, not an obstruction to the physical
+mass gap. Reabsorbing commuting motion into B and using appropriate
+charts for different stabilizer strata is compatible with (3). It
+does not justify treating the remaining noncommuting modes as free.
+
+9. Verification and remaining physical problem
+Reproduce with
+ python3 scripts/probe_yang_mills_holonomy_chamber.py
+The script checks 12 Fourier variance cases at n=2,3, including cell
+boundaries and alpha=(1,2,-1)*10^(-8). Near zero it uses the exact
+Ward-stabilized source expression, rather than numerically deleting
+small positive gauge eigenvalues. At the central background it
+recovers the preceding independent identity-background formula.
+
+Six independent real-space coefficient-square calculations explicitly
+sum all 42 or 156 real Gaussian coefficient matrices. They check
+self-adjointness and agree with the Fourier matrix variance. Eighteen
+finite-field cases compare (8) with derivatives of the actual
+quaternion gauge action and compare (6)'s spatial Hessian with original
+Wilson plaquettes. The latter uses two finite-difference steps and
+Richardson cancellation of the O(step^2) truncation error. It does not
+relax the assertion to hide that error. Eighteen further cases check
+the deterministic noncommuting tube, and fifteen check the exact flat
+crossing formula (23).
+
+These finite computations check implementations and conventions. The
+all-size and all-holonomy bounds are the analytical estimates above;
+they are not inferred from sampled fields or rare-event simulations.
+Numerical diagnostics are not interval certificates or Lean proofs.
+
+This removes the small-global-gauge-eigenvalue singularity from the
+specified Gaussian chamber estimate and admits a controlled tube of
+noncommuting constant fields. It leaves three physical requirements:
+ - control the actual soft-mode law, including changes of stabilizer;
+ - compare the interacting vacuum to the conditional estimates across
+   growing scales, with the nonlinear effective weight retained;
+ - prove a contraction or energy lower bound for the physical transfer
+   operator, not just positivity of a gauge-coordinate differential.
+None is assumed solved by (3) or (22). The full mass-gap goal remains
+active; no unsurpassable physical obstruction has been established.

@@ -1,0 +1,160 @@
+Transverse spread of the same Wilson plaquette on the weak trajectory
+18 November 2026
+
+1. An original matched Wilson observable
+
+Use the even isotropic N^4 Wilson tori and the mean and moment
+assumptions of GrowingDistanceNeutralPlaquetteEstimate.txt. The mesh
+is a and the bare coupling is b. Let O_y be exactly the slice mark of
+TransversePlaquetteMotionInIsotropicWilsonHeat.txt: 1/4 of the sum of
+the fundamental characters of the twelve spatial faces incident on y.
+Set X_y=(b/2)(O_y-E O_y) in the matched periodic ensemble. This
+rescaling drops out of all ratios. Take J=floor(b^eta), 0<eta<1/1920.
+For a convenient explicit error rate below use eta=1/10000.
+
+Fix a nonnegative nonzero smooth compact spatial function phi. At
+each finite L>0 put phi_L(y)=phi(y/L). Use the actual slice source
+sum_y phi_L(y/J) exp(i k.y) X_y, with the conjugate at the other end
+of J empty time steps. Its normalized heat relative to k=0 is R_b.
+The common overall Riemann or L^2 normalization is immaterial. The
+support of the spatial packet is O_phi(LJ); place it inside a torus
+chart. For fixed L, J grows much more slowly than N. Every real k is
+permitted for this compact test, without taking a full-torus Fourier
+transform. The exact matched transfer makes each such heat a
+nonnegative squared HS norm. For k near zero the mark is nonconstant
+and the heat is positive by injectivity of the Wilson transfer.
+
+Put A_L(v)=integral phi_L(y) phi_L(y+v) dy. In the mesh limit, for
+fixed q in three dimensions, the following statements hold:
+
+ R_b(J,q/J;L) -> integral A_L(v) f(v) exp(i q.v)dv / integral A_L f,
+
+ R_b(J,kappa/sqrt(J);L) -> 0                    (fixed kappa != 0),
+
+ -J^(-2) partial_(k_i)^2 R_b(J,0;L)
+                  -> integral v_i^2 A_L(v)f(v)dv / integral A_L f. (1)
+
+The last constant is positive. Here
+
+  f(v)=[3/(2 pi^4)] [3-2|v|^2+3|v|^4]/(1+|v|^2)^6.              (2)
+
+These are positive, signal-normalized heat measurements of the
+original interacting theory, including the true thermal subtraction.
+
+2. Ward control at combined spatial and temporal displacements
+
+The four-point recursion in sections 1-3 of
+GrowingDistanceNeutralPlaquetteEstimate.txt applies to any bounded
+collection of oriented faces of diameter <=b^(1/16) in a common root
+frame. The component replacement error of (6) there, the test derivative
+and the Fourier supremum remainder do not depend on a pure-time
+displacement. Wick pairing gives, for any spatial orientations alpha,beta,
+
+ b^2 Cov(s_alpha(0),s_beta(J,x))=(3/2)|K_alpha,beta(J,x)|^2
+                                      +O(epsilon_b),
+ epsilon_b=b^(-1/240)(log b)^(1/4),
+
+uniformly on the packet and its bounded corner offsets. K is the exact
+one-color lattice Maxwell curvature covariance. Identify the three
+spatial face orientations with magnetic components.
+The temporal Fourier integral in K has spatial numerator quadratic in
+the lattice differences exp(i p_i)-1, denominator sqrt(W(W+4)) and
+factor exp[-J theta(p)], with W=sum_i(2-2cos p_i),
+theta=2 asinh(sqrt(W)/2). It follows uniformly in x that
+
+   J^4 K_ij(J,x)=K_ij^cont(1,x/J)+O(J^(-1)).
+
+For a verification put p=q/J. The denominator is 2|p|+O(|p|^3),
+the numerator approaches |p|^2 delta_ij-p_i p_j with O(|p|^3)
+error, and theta(p)=|p|+O(|p|^3) near zero. The estimates
+theta(p)>=c|p| and exponential domination by a polynomial times
+exp(-c|q|) make the integrated error O(1/J). Orientation convention
+signs cancel on squaring. Bounded offsets cost O(1/J) after scaling.
+Writing D=t^2+|v|^2, the continuum kernel is
+
+   K_ij^cont(t,v)=(partial_i partial_j-delta_ij Delta_sp)
+                     [1/(4pi^2 D)]
+                 =[(t^2-|v|^2)delta_ij+2v_i v_j]/(pi^2 D^3).
+
+Each spatial orientation occurs four times in X_y=-(b/4)sum(s_p-E s_p).
+Thus J^8 Cov(X_0,X_(J,x)) equals f(x/J)+O_L(J^-1+J^8 epsilon_b)
+on the support, with f=(3/2)sum_ij (K_ij^cont(1,v))^2. This yields
+(2). Summing the translates of the two masks gives the discrete
+autocorrelation of phi_L, which after division by J^3 differs
+uniformly from A_L(x/J) by O_L(1/J) on its support. Hence after
+common scaling the three measurements in (1) are compact Riemann
+sums against A_L f, with absolute error O_L(J^-1+J^8 epsilon_b).
+For the curvature insert (x_i/J)^2. For k=kappa/sqrt(J), discrete
+summation by parts twice in any coordinate with kappa_i !=0 bounds
+the smooth leading sum by O_(L,kappa)(1/J): each difference costs
+O(1/J), each geometric denominator costs O(sqrt(J)). The zero-momentum
+limiting denominator is strictly positive. In particular at the explicit
+eta=1/10000 the second ratio in (1) is O_(L,kappa)(1/J).
+
+3. The coefficient and the physical momentum convention
+
+In (1) subsequently let L grow. A_L(v)/A_L(0) tends to one and is
+bounded by one. Both f and |v|^2 f are integrable. The normalized
+transverse Fourier shape tends to
+
+     exp(-|q|) [1+|q|+|q|^2/3+|q|^4/45],                        (3)
+
+whose variance per axis is 1/3. For example (2) is proportional to
+3(1+|v|^2)^(-4)-8(1+|v|^2)^(-5)+8(1+|v|^2)^(-6); their radial
+Fourier integrals give (3). Independently the integrals of
+r^2 (3-2r^2+3r^4)/(1+r^2)^6 and of r^4 times the same rational
+factor both equal 3pi/64. This proves the variance coefficient.
+
+The effective transverse diffusion coefficient per fine step, defined
+as minus the second k_i derivative divided by 2J, is therefore
+asymptotic to J/6 in the indicated mesh-then-window limits.
+The physical clock in this test is t=aJ->0. A momentum of
+kappa/sqrt(t) in physical units has fine momentum k=kappa sqrt(a/J).
+Taylor expansion of the compact packet at this much smaller k gives,
+first on the mesh at fixed L and then at L increasing,
+
+    [1-R_b(J,kappa sqrt(a/J);L)]/(aJ) -> |kappa|^2/6.            (4)
+
+Indeed after reflection the linear term vanishes. The quadratic
+coefficient is the measured spatial covariance in (1), including its
+mixed components. Its window limit is delta_ij/3. The fourth-order
+Taylor error is O_L((aJ)^2) by the compact support and the uniform
+absolute covariance bounds. Thus (1) at fine momentum kappa/sqrt(J)
+does not contradict the desired estimate at late physical times.
+The window is removed only after the matched mesh limit; no
+uncontrolled spatial Fourier tail of the Wilson correlation is used.
+
+4. A coupling derivative cost in the actual finite theory
+
+For each final weak-coupling box and J above, hold its full geometry,
+packet and kappa/sqrt(J) fixed and sweep the SAME isotropic Wilson
+coupling b' from zero to b. Center at each b' and drop the irrelevant
+scalar normalization of X. The small-b' thermal ratio at this fixed
+N,J tends to its plain Haar single-face overlap ratio. To verify, the
+nonvacuum plaquette cluster has eigenratios (b'/4)^4[1+o_(N,J)(1)]
+and its physical projection tends to the Haar face space, with the
+rest O_N((b')^6) in transfer norm. These are the fixed-volume block
+estimates of TransversePlaquetteMotionInIsotropicWilsonHeat.txt.
+The stationary centered O lies in that space in the limit.
+Nonvacuum remote rows of the matched circle contribute at most
+O_(N,J)((C_N(b')^4)^(N-J-1)), negligible since N>2J+1.
+After canceling the common J-tick power, the remaining covariance
+is the number of characters of the same plaquette shared by O_x
+and O_0, with their positive coefficients. This is supported on
+|x_i|<=1. Hence the limiting strong ratio at that k is 1-O_kappa(1/J),
+and the strong transverse variance is bounded independent of J.
+
+At eta=1/10000, equation (1) forces on these very same finite boxes
+
+   integral_0^b [-partial_(b') log R_(b')(J,kappa/sqrt(J);L)]_+ db'
+                      >= log J-O_(L,kappa)(1).                    (5)
+
+This is the fundamental theorem of calculus on positive real heat
+integrals, followed by b' decreasing to zero. Likewise the positive
+variation of the variance divided by 2J across that coupling interval
+is >=c_(phi,L) J for all large b. No sign of a coupling derivative
+has been assumed. A fixed integrated derivative cost or a
+coupling-independent fine-lattice diffusion coefficient cannot
+continue the strong-coupling estimate through this weak UV regime.
+Equations (1)-(5) do not control the subsequently needed transverse
+response at an increasing physical clock, or a dense continuum detector.

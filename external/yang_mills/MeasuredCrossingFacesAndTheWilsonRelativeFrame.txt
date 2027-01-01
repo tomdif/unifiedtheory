@@ -1,0 +1,160 @@
+Measured crossing plaquettes and the relative frame of two Wilson cuts
+20 November 2026. Finite-volume analytical calculation, not Lean checked.
+
+1. A local Wilson variance that survives likelihood conditioning
+
+Consider the physical one-tick Wilson kernel on a periodic spatial cubic
+graph, with at least three sites in each direction. Choose representatives
+x,y of the two intrinsic spatial gauge orbits. Integrate one temporal
+frame g_v in SU(2) at every site. For the oriented edge e=(v,w) the
+temporal plaquette in the frame at its base is
+
+              p_e = x_e g_w y_e^{-1} g_v^{-1}.
+
+The conditional density on the g's is proportional to
+exp(b sum_e Re p_e) relative to product Haar. The endpoint magnetic and
+Perron factors depend only on the chosen orbits and cancel here. A change
+of representatives is absorbed by left and right changes of the g's.
+Thus these formulas also apply to a tick of the stationary vacuum path
+conditional on both cut orbits. A vector direction below is specified
+in these coordinates. Its variance transforms covariantly with them.
+
+Fix the other temporal frames. Write q=g_v as a unit quaternion. The six
+incident real plaquette traces, in the convention Re=Tr/2, are a_i dot q
+for six unit vectors a_i in R^4. This includes the incoming orientations
+by cyclicity and inversion of the real trace. Put t n=b sum a_i, where
+t is the length and n a unit vector when t>0. The conditional density
+of q is now exp(t n dot q)/Z(t) on S^3, with t<=6b. Suppose the traces
+on a set of these faces have been measured. Let L be the span of their
+vectors a_i and let e be any unit vector perpendicular to L and to t n.
+Reflection in e-perp preserves Haar on S^3, the density and all the
+measured traces. Consequently, in this fixed environment,
+
+  E[e dot q | measured traces] = 0,
+  E Var(e dot q | measured traces) = I_2(t)/(t I_1(t))
+                                  >= 1/(4+t) >= 1/(4+6b).              (1)
+
+Here and below E in a within-environment formula integrates q in its true
+conditional Wilson law. The t=0 ratio equals 1/4. To check the identity,
+Z(t)=2 I_1(t)/t and (log Z)'=I_2/I_1, by integration against radial Haar
+on S^3. The Hessian of log Z(|s|) transverse to s has eigenvalue
+(log Z)'(t)/t and is the covariance matrix of q. From the integer
+Bessel recurrence, I_1/I_2=4/t+I_3/I_2, and I_3/I_2<1 since it is
+the mean of the axial coordinate under the spherical tilt on S^5.
+Polarization gives the full covariance multiple of the identity on
+(L + span(t n))^perp. One measured trace therefore leaves at least
+two orthogonal directions satisfying (1), and two measurements leave
+at least one. The lower bound averages over the measured values. Near
+the extreme trace values the pointwise residual spread can be small.
+
+More explicitly, fixing one trace u=a dot q leaves
+q=u a+sqrt(1-u^2) z, z in S^2 in a-perp. Conditional on u, z has the
+ordinary spherical tilt with tilt vector sqrt(1-u^2) proj_(a-perp)(t n).
+A single full oriented plaquette p_e determines q when the other frames
+are given. The whole group value contains more than its real trace.
+
+2. The loss of the lower bound after three trace measurements is sharp
+
+Take the first three measured vectors to be e_1,e_2,e_3. For each of
+the three remaining incident vectors choose the same unit quaternion
+(-1/3,-1/3,-1/3,sqrt(2/3)). Then t n=t e_4 with t=sqrt(6)b. These are
+possible environments of the homogeneous Wilson kernel. One can set
+all y links and the neighboring temporal frames to identity and choose
+the six distinct incident x links individually, with the appropriate
+inverse on incoming edges. Magnetic factors are strictly positive.
+Finite-cutoff neighborhoods of the example have positive probability.
+
+The three readings determine (q_1,q_2,q_3) and |q_4|. Given |q_4|=v,
+the two signs have weights exp(+/- t v). The unmeasured coordinate has
+conditional variance v^2 sech^2(tv). Its integrated variance is exactly
+
+  int_0^1 v^2 sech(tv) sqrt(1-v^2) dv
+     / int_0^1 cosh(tv) sqrt(1-v^2) dv
+                   comparable to t^(-3/2) exp(-t) for t>=1.           (2)
+
+The numerator is comparable to t^-3 by the change r=t v and integration
+over a fixed interval of r bounded away from zero, for t>=2. The
+denominator is comparable to exp(t)t^(-3/2) by r=t(1-v). Continuity
+handles the remaining compact interval. All conditional fluctuations
+of the quaternion vector are in this fourth coordinate. Thus no
+polynomial lower bound like (1) can hold for a remaining linear direction
+uniformly in the environment after three independent trace measurements.
+Four spanning measurements determine q. This example concerns the
+worst environment and gives no estimate on the frequency of its geometry
+under physical late shear reweighting.
+
+3. What forest measurements leave at an entire interface
+
+For a connected spatial graph choose a spanning tree T and a root. In
+the Haar integral at fixed x,y, change variables from (g_v)_v to the
+root frame r and the full oriented plaquette values p_e for e in T.
+This is a bijection preserving product Haar. Traversing a forward tree
+edge solves g_w=x_e^{-1}p_e g_v y_e; traversing it backward is equally
+invertible. Each step uses only multiplication and inversion of Haar.
+In particular g_v=A_v r B_v for known matrices depending on x,y and
+the observed tree products. For a chord e=(v,w) outside T put
+
+      u_e=A_v^{-1} x_e A_w,       v_e=B_w y_e^{-1} B_v^{-1}.
+
+Then Re p_e=Re(u_e r v_e r^{-1})
+=Re(u_e)Re(v_e) - Im(u_e)^T Ad(r) Im(v_e). Conditional on x,y and
+the oriented tree face values, the last relative rotation O=Ad(r) has
+exact density proportional to exp(Tr(M^T O)) against Haar on SO(3),
+with M=-sum_(chords e) b_e Im(u_e) Im(v_e)^T. The two lifts to SU(2)
+are equiprobable. This is valid for arbitrary nonnegative bond weights
+b_e, including the homogeneous original action. The matrices are in
+the chosen representatives. Observing a bare matrix without its base
+frame is a different experiment.
+
+If all crossing real traces are measured instead, the factor
+exp(sum_e b_e Re p_e) is fixed. The conditional law of the relative
+frames is exactly the Haar fiber conditional law for these measurements
+and these endpoints. This follows by tilting and disintegration, even
+when the trace map has singular fibers, for almost every observation.
+Neither the distribution of the observations nor the distribution of
+the two endpoint orbits is independent of the action.
+
+4. A positive comparison for the true late heat and its physical scale
+
+Let B_T=sum_(e outside T) b_e. Integrating just the tree exponent gives
+the constant c_T=prod_(e in T) Z(b_e), independent of x,y. The genuine
+kinetic kernel K(x,y) with all chords present therefore satisfies
+
+            exp(-B_T)c_T <= K(x,y) <= exp(B_T)c_T.                    (3)
+
+In particular a crossing graph that is a tree has a rank-one physical
+transfer after arbitrary positive endpoint magnetic factors. In the
+full Wilson kernel the endpoint-dependent coupling survives in the
+cycle factors. Equation (3) gives a quantitative finite-volume test.
+Let P be the stationary Perron transform of the full symmetric positive
+Wilson transfer. Two of its transition rows have density ratio, before
+their separate normalizations, K(x,y)/K(x',y) in [1/R,R], R=exp(2B_T).
+The common positive factor in y cancels. Their TV distance is at most
+(R-1)/(R+1)=tanh(B_T). Indeed for a positive likelihood L in [l,u] of
+mean c against the reference row, TV=E|L-c|/(2c). Convexity bounds this by
+(u-c)(c-l)/(c(u-l)), maximal at c=sqrt(ul). Thus P contracts oscillation
+of bounded real functions by tanh(B_T). Every nonzero eigenfunction of
+the compact transfer is bounded at this fixed cutoff by kernel smoothing
+and the strictly positive continuous Perron vector. Oscillation on an
+eigenfunction, followed by the spectral theorem on the mean-zero sector,
+proves for the ACTUAL centered late preparation f_j=P^j f_0,
+
+     <f_j,P^n f_j>/||f_j||^2 <= tanh(B_T)^n,   n>=1, f_j nonzero.    (4)
+
+This comparison includes the normalized gauge-invariant shear, at every
+preparation time, without a source amplitude assumption. A maximum-weight
+tree minimizes the sum of omitted couplings in (3). For the homogeneous
+spatial N^3 torus B_T=b(2N^3+1). At n of order 1/a and N of order 1/a on
+the logarithmic weak-coupling trajectory the right side of (4) tends to
+one. Thus (4) yields a genuine finite-cutoff heat saving and loses its
+positive physical rate under that scaling.
+
+Finally, a heat-bath refresh conditional on the two separate cut orbits
+acts trivially on any gauge-invariant reading at either endpoint. Both
+f_j(X_0), f_j(X_1), and their product are fixed pointwise. In a longer
+slab this applies separately at every interface on which the endpoint
+orbit labels are fixed. The nonzero local resampling variance (1) cannot
+be used as a Dirichlet lower bound on these endpoint observables.
+Proving a uniform mass from this comparison requires actual contraction
+of the orbit labels after integrating the frustrated cycle weights, in
+place of the extensive estimate for B_T. The continuum gap remains open.

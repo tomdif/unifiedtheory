@@ -1,0 +1,218 @@
+ANNEALED PINNED-REPLICA PATH DECAY AND HEALTHY WILSON ELIMINATION
+2026-11-17. Analytical results, not Lean certificates.
+
+STATUS
+The continuum Yang--Mills mass gap remains UNPROVED. This continues
+ReplicaSignedConstraintsAndConditionalElimination.txt. It proves a
+strict annealed replica-path bound on one actual pinned Wilson fiber,
+and a uniform-in-period healthy stiffness estimate after exact fiber
+integration. Neither estimate controls the remaining collective field.
+The replica and elimination derivations were checked independently by
+the parent and agents replica_sdpi and irreducible_cluster. The granted
+construction is still pinned at55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+
+1. ORIGINAL HEALTHY CONDITIONAL KERNEL
+
+Fix all exterior links to I and retain one spatial-link worldline
+q_t in SU(2)=S^3, on spatial tori with sides at least4. Its four spatial
+staples supply field4 beta. Omitting only scalar normalizations, its
+EXACT symmetric transfer is
+
+ K_beta(q,r)=exp[2 beta(q0+r0)+beta q dot r].              (1)
+
+It is continuous, strictly positive and positive semidefinite on
+L2(probability Haar). Denote its eigenvalues by lambda0>lambda1>=...>=0.
+No representation channel is truncated.
+
+2. EXACT ANNEALED OCCUPIED-PATH IDENTITY
+
+Use two independent copies of the conditional worldline measure.
+Let nu be the pushforward of product probability Haar to unordered
+pairs. Choose any measurable ordering of each pair, and put
+
+ a(x,y)=K(x1,y1)K(x2,y2), b(x,y)=K(x1,y2)K(x2,y1),
+ S(x,y)=(a+b)/2, D(x,y)=(a-b)/2, L(x,y)=|D(x,y)|.         (2)
+
+The halves are essential with the PUSHFORWARD measure nu. These S,D
+are unitarily equivalent to K tensor K restricted to its symmetric
+and antisymmetric subspaces. In particular D has nonnegative operator
+spectrum even though its kernel can have either sign, and
+
+ (Tr K^N)^2=Tr S^N+Tr D^N.                              (3)
+
+Changing the measurable ordering conjugates D by a +/-1 multiplication
+operator and leaves L and all the following traces unchanged.
+
+The conditional spin exchange coupling is J=(1/2)log(a/b). Under the
+signed parity expansion of the previous note, an occupied transition
+has symmetric eigenvalue |D| and antisymmetric eigenvalue D. An unrestricted
+transition has eigenvalues S,D. Consequently, for a specified proper
+contiguous path of r bonds on an N-cycle,
+
+ P(path occupied)=
+ [Tr(L^r S^(N-r))+Tr D^N]/[Tr S^N+Tr D^N].              (4)
+
+This is annealed over the ACTUAL original pair of worldlines, including
+the swap partition function. To check it pointwise, set
+u_t=|D_t|/S_t=tanh|J_t| and s=product_t sign(D_t).
+The occupied-bond distribution on the cycle is independent Bernoulli
+(u_t) tilted by (1+s 1_all_occupied)/(1+s product_t u_t).
+Multiplying its path probability by the true orbit weight
+product_t S_t+product_t D_t cancels the denominator, leaving
+product_path |D_t| product_complement S_t+product_all D_t.
+Integration is exactly (4). Dropping Tr D^N would discard the original
+replica sewing rather than merely simplify a bound.
+
+3. A SPECTRAL BOUND ON THAT ACTUAL PROBABILITY
+
+Define scale-invariant quantities
+
+ Z2=Tr K^2/lambda0^2, Z4=Tr K^4/lambda0^4,
+ c_beta^2=(Z2^2-Z4)/2, C_beta=(Z2^2+Z4)/2.               (5)
+
+Exterior/symmetric-square trace identities give
+ ||L||op<=||L||HS=||D||HS=c_beta lambda0^2,
+ Tr S^2=C_beta lambda0^4.
+For k=N-r>=2, positivity of S gives
+ Tr S^k<=lambda0^(2k-4) Tr S^2,
+ |Tr(L^r S^k)|<=||L||op^r Tr S^k.
+The nonnegative eigenvalues of D give Tr D^N<=||D||HS^N
+for N>=2. The denominator of (4) is at least lambda0^(2N).
+Therefore
+
+ P(path occupied)<=C_beta c_beta^r+c_beta^N,
+                      r>=1, N-r>=2.                    (6)
+
+This bound has paid the path's annealed action cost. It remains a
+conditional-fiber statement, not a full-field connection estimate.
+
+4. RIGOROUS WEAK-COUPLING CONTROL OF THE CONSTANTS
+
+Use exponential coordinates q_beta(x)=exp(x/sqrt(beta)) for imaginary
+quaternions x with |x|<pi sqrt(beta). Probability Haar has density
+
+ j_beta(x)=beta^(-3/2)/(2 pi^2)
+           [sin(|x|/sqrt(beta))/(|x|/sqrt(beta))]^2.
+
+Conjugate K_beta by the unitary coordinate map, extend its kernel by
+zero outside that ball, and multiply by
+2 pi^2 beta^(3/2) exp(-5 beta). This gives the kernel
+
+ G_beta(x,y)=sinc(|x|/sqrt(beta)) sinc(|y|/sqrt(beta))
+   exp{beta[q_beta(x) dot q_beta(y)-1]
+       +2 beta[q_beta(x)_0-1+q_beta(y)_0-1]}.             (7)
+
+For every fixed x,y this converges to
+
+ G(x,y)=exp[-3(|x|^2+|y|^2)/2+x dot y].                  (8)
+
+There is a global, beta-independent domination, including antipodal
+tails. Since q dot r<=1 and 1-cos(theta)>=2 theta^2/pi^2 on[0,pi],
+
+ |G_beta(x,y)|<=exp[-4(|x|^2+|y|^2)/pi^2].              (9)
+
+The right side is square integrable on R3 tensor R3. Dominated
+convergence gives Hilbert--Schmidt and operator-norm convergence.
+The top eigenvalue converges. Moreover Tr G_beta^2 converges, and
+||G_beta^2-G^2||HS<= (||G_beta||op+||G||op)||G_beta-G||HS
+gives convergence of Tr G_beta^4. Thus both ratios in (5) converge.
+
+The Gaussian integral operator (8) is an exactly diagonalizable
+three-dimensional Mehler operator. Its eigenvalues, normalized by
+its top eigenvalue, are q^|alpha|, alpha in N^3, with
+
+ q=3-sqrt(8)<1/5.
+
+It follows that
+ lambda1(K_beta)/lambda0(K_beta) --> q,
+ Z2 --> (1-q^2)^(-3), Z4 --> (1-q^4)^(-3).                (10)
+
+In particular c_beta<1/2 and C_beta<2 for all sufficiently large beta.
+For an entirely rational margin, (1-q^2)^(-6)<(25/24)^6<3/2,
+while (1-q^4)^(-3)>1, so the limiting c_beta^2 is strictly below1/4.
+Also (1-q^4)^(-3)<(625/624)^3<3/2, which bounds the limiting C_beta
+strictly below3/2. No numerical spectrum is used in this argument.
+
+Combining these strict limits with (6) proves: there exists beta_* such
+that for every beta>=beta_*, every r>=1, and every N>=r+2,
+
+                 P(path occupied)<=3 * 2^(-r).         (11)
+
+This is a genuine fixed per-bond rate in the original pinned theory.
+We have not computed a numerical beta_* and do not claim (11) for
+arbitrary replica exteriors or for the full unconditioned Wilson law.
+
+5. EXACT HEALTHY STATIC-STAPLE STIFFNESS AFTER INTEGRATION
+
+Let the four static staples be unit quaternions u_1,...,u_4, all other
+conditional data being temporal transports I. The retained worldline
+has constant external vector beta sum_j u_j. Rotational invariance
+reduces its partition function to a function of h=beta|sum_j u_j|.
+Use normalized kinetic C_beta=e^(beta q dot r)/z(beta), where
+
+ z(h)=integral exp(h q0)dq, m(h)=z'(h)/z(h)=I_2(h)/I_1(h),
+ K_h(q,r)=exp[h(q0+r0)/2] C_beta(q,r),
+ F_N(h)=N^(-1)log Tr K_h^N, M_N(h)=F_N'(h), N>=2.
+
+Writing the periodic path integral as an expectation under independent
+von Mises--Fisher variables of parameter h gives, by Jensen and the
+bound q dot r<=1,
+
+ log z(h)-log z(beta)+beta m(h)^2
+       <=F_N(h)<=log z(h)-log z(beta)+beta.              (12)
+
+F_N is convex. Hence
+ M_N(4 beta)>=[F_N(4 beta)-F_N(2 beta)]/(2 beta)
+       >=m(2 beta)+(m(4 beta)^2-1)/2
+       >=1-9/(8 beta),                                  (13)
+
+where the last inequality is used for beta>9/8. The Bessel estimate
+m(s)>=1-3/(2s) follows directly from
+m'=1-3m/s-m^2. For s<=3/2 it is immediate. At a hypothetical first
+crossing with g=1-3/(2s), (m-g)'=3/(4s^2)>0, precluding a downward
+crossing. This proves the bound used in (13), uniformly in N.
+
+Now set u_j(theta)=exp(theta v_j), v_j imaginary quaternions, and
+vbar=(1/4)sum_j v_j. The exact norm expansion is
+
+ |sum_j u_j(theta)|
+       =4-theta^2/2 sum_j |v_j-vbar|^2+O(theta^4).
+
+The Hessian of the generated action -log Tr K_h^N at theta=0 is
+
+ N beta M_N(4 beta) sum_j |v_j-vbar|^2
+       >=N(beta-9/8) sum_j |v_j-vbar|^2.                (14)
+
+The classical conditional minimization has Hessian
+N beta sum_j |v_j-vbar|^2. Thus exact integration retains at least
+1-9/(8 beta) of that healthy classical stiffness. This is a statement
+about the generated action; other exterior action factors have not
+been replaced by it. Common staple rotations remain exact null
+directions. Equation (14) is local relative-gradient control, not a
+positive lower bound on every collective physical excitation.
+
+6. WHY THE PROVED RATE DOES NOT YET GIVE THE FULL MASS GAP
+
+Two independently sampled FULL Wilson replicas generally have
+different exterior links. Upon conditioning on those exteriors, their
+worldline fields b_t^(1),b_t^(2) differ. With q_t^+=A_t+sigma_t B_t,
+q_t^-=A_t-sigma_t B_t, the field exponent contains the ODD term
+
+              [(b_t^(1)-b_t^(2)) dot B_t] sigma_t.
+
+Different temporal transport matrices introduce further asymmetry.
+The pinned component-flip law used in (4) cannot simply be reused.
+In the full constraint graph these effects are attachments to the
+exterior variables, rather than harmless omitted constants.
+
+Equivalently, for the original measure and exterior sigma-algebra E,
+
+ Cov(F,G)=E[Cov(F,G|E)]
+               +Cov(E[F|E],E[G|E]).                    (15)
+
+Even uniform conditional decay would leave the second term. The
+estimate (11) is currently proved for the common all-I exterior;
+(14) controls only relative static-staple stiffness. A mass-gap proof
+still needs a paid contraction of the collective conditional means,
+with its physical rate and source norms uniform in the accepted
+mesh-first, period-second limits. No such estimate is proved here.

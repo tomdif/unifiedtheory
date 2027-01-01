@@ -1,0 +1,396 @@
+AN EXPLICIT HAAR-TILTED HARD OPERATOR AND THE VACUUM-SOURCE OBSTRUCTION
+2026-11-16. Swarm analytical results with independent operator diagnostics.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. Outcome and exact scope
+The normalized geometric law of SwarmNonflatQuotientMeasure.txt now
+has one specified reversible hard operator. Its diffusion is chosen
+so that the unweighted, untruncated Gaussian case is EXACTLY the
+previous discrete Mehler excitation operator after ground transform.
+The geometric operator satisfies the uniform-in-volume reference gap
+
+ gap(L_geom)>=f_min+1/(12beta).                       (1)
+
+This follows from a stronger consequence of the earlier concavity
+proof: Hess_A(-log j_C)>=2I/3 on the positive chart. It concerns this
+constructed reflecting diffusion, not the physical Wilson transfer.
+Section4 gives the exact extra potential needed for the construction;
+it cannot be silently omitted in a physical comparison.
+
+For a square-integrable centered Jacobian score the operator provides
+a valid resolvent bound. A weighted flux identity gives a second,
+anisotropic bound which does not use inverse-square monotonicity.
+Neither result establishes the required all-mode Jacobian-score
+bound for the full moving Wilson chart. In particular, a moving
+simple Jacobian zero can make the vacuum derivative fail to belong
+to L2 even when a generalized inverse-generator norm is finite.
+Section10 proves a modified weighted projection inequality that can
+use such a form-dual source. Ordinary half-density differentiability
+is therefore not a prerequisite for every version of this argument.
+
+A two-coordinate Gaussian counterexample proves that log-concavity
+and convex-moment domination alone do NOT preserve individual
+Gaussian source-resolvent bounds. The counterexample has decreased
+score variance but a resolvent increase unbounded as the slow
+reference frequency tends to zero. It is a counterexample to that
+generic inference, not to the specific Haar family or Yang--Mills.
+
+2. One operator, measure, and boundary condition
+Fix n>=2 and a commuting flat C=B in the audited residual holonomy
+cell. Work in real orthonormal coordinates A on the hard space E_C.
+Let Omega_C be the positive Gaussian precision and f_C its commuting
+excitation-frequency matrix. On each hard mode,
+ lambda>0, omega=sqrt(lambda+lambda^2/4),
+ f=2asinh(sqrt(lambda)/2), omega=sinh f.
+The Gaussian probability density is proportional to
+ exp(-beta<A,Omega_C A>), with covariance(2beta Omega_C)^(-1).
+
+Use the exact density j_C(A) from the preceding note and its convex
+positive chart
+ D_C={A in E_C: max_e|A_e|<1, M_C(A)>0}.
+Set
+ rho_C(A)=Z_C^(-1) j_C(A) exp(-beta<A,Omega_C A>),
+ B_C=f_C/(2beta Omega_C),
+ E_C(u,v)=integral_(D_C) <grad u,B_C grad v> rho_C dA.  (2)
+The form domain is the closure of restrictions of smooth ambient
+functions in the norm ||u||_(L2(rho))^2+E_C(u,u). Constants are in
+this domain and have zero energy. This defines the natural reflecting,
+weighted-Neumann realization of the nonnegative self-adjoint operator
+
+ L_C u=-rho_C^(-1) div(rho_C B_C grad u).              (3)
+
+At a smooth boundary portion with positive density this means
+normal dot B_C grad u=0. At det M=0 the density degenerates; the
+closed form, rather than a guessed pointwise boundary condition,
+specifies the operator. The form is closable because the density is
+smooth and strictly positive on every compact interior subdomain.
+The chart is connected and bounded, contains a neighborhood of0,
+and rho is integrable. The constant function1 is its stationary state.
+No absorbing/Dirichlet condition is imposed.
+
+If j=1 and the domain is the ENTIRE hard vector space, (3) reduces to
+ L_0=-B_C:Hess+<f_C A,grad>.
+The product Hermite polynomials have energies sum_i f_i m_i.
+Multiplication by the normalized Gaussian vector h_0 proportional to
+exp(-beta<A,Omega_C A>/2) maps it to the exact centered Mehler
+excitation operator on Lebesgue L2. With a truncated domain, even
+j=1 is a reflecting Gaussian problem, not the full-space Mehler
+spectrum. This distinction is retained throughout.
+
+3. Strong geometric curvature and the reference gap
+For one edge write q(t)=(1-sqrt(t)cot sqrt(t))/t. The previous
+partial-fraction proof gives q>=1/3 and q'>=0 on0<=t<1.
+For the edge Haar potential v(x)=-2log(sin|x|/|x|),
+ grad v(x)=2q(|x|^2)x,
+ Hess v(x)=2q I+4q' xx^T >=(2/3)I.                  (4)
+Compression to the orthonormal hard slice preserves this lower bound.
+The other contribution -log det M is convex on D_C by the audited
+matrix-concavity argument. Therefore the FULL geometric factor obeys
+
+ Hess_A(-log j_C)>=2I/3.                             (5)
+
+Let V=-log rho, so Hess V>=2beta Omega_C+2I/3. Change variables
+A=B_C^(1/2)y. In the y coordinates the diffusion is the identity,
+the domain is still convex, and its potential W satisfies
+
+ Hess_y W >= f_C+(2/3)B_C.                          (6)
+
+The usual integrated Bochner identity for a reflecting diffusion on
+a smooth convex domain is
+ integral(Lu)^2 rho
+ =integral||Hess u||_HS^2 rho
+  +integral<grad u,Hess W grad u>rho
+  +nonnegative convex-boundary term.
+It yields the Poincare bound with constant at most the reciprocal
+of the smallest eigenvalue in (6). The same inequality passes to
+the present chart by extending the potential to +infinity outside
+the convex domain, approximating its convex remainder by smooth
+convex potentials, and retaining the fixed positive quadratic part.
+The variance and energy inequalities pass first for restrictions
+of smooth ambient functions, then to the specified closed form.
+This is a lower bound
+on the reflecting operator's positive spectrum, not a claim that
+its eigenvalues equal the Gaussian eigenvalues individually.
+
+For the commuting flat cell0<lambda<=12. The elementary inequalities
+ f>=sqrt(lambda)/2, omega<=2sqrt(lambda), f<=omega
+give
+ I/(8beta)<=B_C<=I/(2beta).
+Hence
+ gap(L_C)>=lambda_min[f_C+(2/3)B_C]
+             >=f_min+1/(12beta),                    (7)
+which proves (1). The earlier hard spectral floor also gives
+f_min>=1/n. This reference result does not require dividing a bad
+event probability by the potentially extensive normalization Z_C.
+
+4. Why (7) is not already the Wilson mass gap
+An invariant density does not determine the physical transfer or
+its time scale. Equation (2) chooses a particular constant diffusion
+matrix, matching the exact quadratic Mehler limit. The full Wilson
+kinetic metric away from the normal origin and its nonlinear transfer
+are not identified with (2).
+
+There is an exact way to exhibit the missing operator comparison.
+First work in the physical coordinate Hilbert space L2(j_C dA),
+and multiply by h_0=exp(-beta<A,Omega_C A>/2). The ground transform of
+(3) is
+
+ h_0 L_C h_0^(-1)
+ =-j_C^(-1)div(j_C B_C grad)
+   +beta^2<A,Omega_C B_C Omega_C A>-beta tr(B_C Omega_C)
+   -beta grad(log j_C) dot B_C Omega_C A.             (8)
+
+The last term in (8) is additional to a bare quadratic oscillator
+potential. It is selected by prescribing h_0 as a ground vector in
+the j_C-weighted Hilbert space. There is no proof that the physical
+Wilson Hamiltonian has precisely this term, or that its difference
+from it is small in the required vacuum-subtracted form norm.
+Convexity of -log j alone does not determine the sign of that term
+when its gradient is paired with the anisotropic matrix B_C Omega_C.
+Products of noncommuting positive matrices do not justify a sign.
+
+In a fixed Lebesgue fiber, multiplication instead by sqrt(rho_C)
+gives
+ -div(B_C grad)+(1/4)<grad V,B_C grad V>
+                   -(1/2)tr(B_C Hess V),              (9)
+with its induced boundary form. This includes the usual extra
+half-density terms. Equations (8)--(9) make explicit why the
+reference curvature gap cannot be called a physical Wilson gap.
+
+5. The source and two valid resolvent estimates
+On a fixed common domain with a specified smooth identification of
+the hard fibers, isolate the extra centered Haar score
+
+ s_v=(1/2)[partial_v log j_C-E_nu partial_v log j_C].  (10)
+
+The derivative of the whole normalized vector also contains the
+centered Gaussian log derivative, and any moving-domain transport
+terms. Equation (10) only labels the extra Haar contribution.
+If s_v is in L2(nu), its corresponding vector in the ground-transformed
+space is sqrt(rho_C)s_v and its resolvent quadratic form is
+
+ R_j(v)=<s_v,(L_C|constants-perp)^(-1)s_v>_(nu).       (11)
+
+With kappa=lambda_min[f_C+(2/3)B_C] and D=2beta Omega_C+2I/3,
+the valid bounds are
+ R_j(v)<=Var_nu(s_v)/kappa,
+ R_j(v)<=kappa^(-1) E_nu<grad s_v,D^(-1)grad s_v>.     (12)
+The second inequality is the anisotropic curvature/Poincare estimate
+applied using diffusion D^(-1); its transformed potential Hessian is
+at least the identity. Only ordinary positive inverse monotonicity
+is used. Formula (12) does not retain each Mehler pair denominator
+and is NOT asserted to reproduce the preceding n log n source bound.
+In particular its use still requires a quantitative bound on this
+specific nonlinear score, not only on the Gaussian width source.
+
+A different, often more useful, criterion retains the diffusion
+anisotropy without any inverse-square order claim. Suppose a vector
+field w_v satisfies, in the weak sense including the boundary,
+ s_v=-rho_C^(-1)div(rho_C w_v),
+ E_nu<w_v,B_C^(-1)w_v><infinity.                     (13)
+The weak formulation is E_nu(s_v u)=E_nu<w_v,grad u>; it includes
+the appropriate zero weighted normal flux. Then the variational
+formula for the inverse and Cauchy--Schwarz imply
+
+ R_j(v)<=E_nu<w_v,B_C^(-1)w_v>.                      (14)
+
+Indeed maximize2E(s_v u)-E(grad u B_C grad u), complete its square
+pointwise, and use (13). This argument also defines an H^(-1)
+bound for a distributional score that is not in L2. Such a generalized
+bound does not establish ordinary Hilbert-space differentiability.
+Section10 instead shows how it can enter a modified weighted kinetic
+projection, with its scalar drift and core conditions retained.
+An explicit uniformly controlled flux for the full Yang--Mills
+Jacobian score has not been constructed here.
+
+6. Moving domains cannot be ignored
+The outer chart D_C depends on C. Differentiating a zero-extended
+sqrt(rho_C) in one fixed L2 space is not the same as differentiating
+an interior density formula. Near a regular boundary point where
+a simple eigenvalue lambda(C,A) of M_C crosses zero, the local
+density has the form positive_smooth_factor times lambda_+.
+If partial_C lambda is nonzero at that point, the square of the
+interior state derivative contains a positive multiple of1/lambda.
+Integration in the normal coordinate diverges logarithmically.
+An arbitrarily small but positive Gaussian weight does not remove
+that divergence. This is a conditional local theorem; an actual
+boundary witness requires its own regularity/nonvanishing verification.
+
+Two possible formulations avoid silently assuming away this issue:
+ (a) Use a fixed common buffered convex domain K on which all nearby
+     transported M_C>=delta I and all link norms stay below1. Use
+     reflecting conditions on K and include its restriction explicitly.
+ (b) Specify a boundary-following unitary transport and compute the
+     added transport velocity, divergence, and kinetic connection.
+Neither formulation has been shown here to preserve the desired
+growing-volume high-probability comparison with the actual vacuum.
+Section10 gives a third option: retain the original weighted form
+and justify its projection identity with a form-dual source.
+
+The natural generator (3) is well defined for each fixed C even if
+the parameterized vacuum family lacks that differentiability. These
+are separate mathematical questions. A finite H^(-1) score bound
+also need not imply finite Fisher norm or finite derivative L2 norm.
+
+7. A precise counterexample to the generic denominator bridge
+In diffusion-whitened coordinates y in R2, let
+ F=diag(epsilon,1),
+ Q=[[epsilon,sqrt(epsilon)],[sqrt(epsilon),1]]>=0,
+ A=F+Q, epsilon>0.
+Start from the centered Gaussian with precision F. Tilt it by
+ j_t(y)=exp[-(1/2)y^TQy+t y2], a log-concave factor for every t.
+At t=0 the normalized tilted law is centered Gaussian with precision
+A. Its reversible generator is L_A=-Delta+Ay dot grad.
+The centered parameter score is y2 (or y2/2 for the vacuum vector).
+
+The Gaussian-reference score variance and resolvent are both1.
+For the tilted law direct inversion gives
+ A^(-1)e2=(-1/(3sqrt(epsilon)),2/3),
+ Var(y2)=2/3,
+ <y2,L_A^(-1)y2>=e2^T A^(-2)e2
+                  =1/(9epsilon)+4/9.                (15)
+
+Thus convex-moment domination and a smaller variance coexist with
+an arbitrarily increased source resolvent as epsilon tends to0.
+This is exactly where the false inference
+ A>=F implies A^(-2)<=F^(-2)
+would fail. The example is compatible with the present Gaussian
+normalization: in the original coordinates take f=F, omega=sinh F,
+B=F/(2beta sinh F), then whiten the diffusion to obtain y.
+It does not claim that Q or j_t is the actual Wilson Haar Jacobian.
+It proves that log-concavity alone cannot supply the missing specific
+source/resolvent comparison.
+
+The failure also persists with an explicit additional curvature:
+replace Q by Q+epsilon I. Its negative logarithm is then
+epsilon-strongly convex,
+but the same source has resolvent
+ (epsilon^(-1)+9)/(5+3epsilon)^2,
+which still diverges as epsilon tends to0. Taking beta=1/(3epsilon)
+makes that curvature at least(2/3)B in the diffusion-whitened variables,
+since B<=I/(2beta). Thus even a curvature floor of the size proved
+in (5)--(7) does not justify retaining the original individual
+Gaussian source denominators. It supplies its own bound (12).
+
+8. A genuine fixed-domain Haar-source calculation
+As a fully specified one-coordinate check, on K=(-a,a), a=.8, set
+ j_t(x)=sinc(x+t)^2,
+ rho_t proportional to j_t(x) exp(-beta omega x^2),
+ omega=sinh f, B=f/(2beta omega).
+For small t this is a smooth log-concave family on a fixed domain.
+At t=0 its centered full density score is
+ s(x)=2(cot x-1/x), continuously s(0)=0.
+It is odd and rho_0 is even. The weighted-Neumann Poisson equation
+has flux
+ F(x)=integral_(-a)^x rho_0(t)s(t)dt,
+ u'(x)=-F(x)/(B rho_0(x)).
+Hence its exact source-resolvent quadratic form is
+
+ <s,L^(-1)s>=integral_(-a)^a F(x)^2/(B rho_0(x))dx.   (16)
+
+This controls an actual Haar-score derivative in an explicitly
+defined operator. It is only a one-coordinate model: the full
+augmented determinant and its background dependence are absent.
+The corresponding vacuum half-score has one quarter of (16).
+The calculation verifies both the flux criterion and the curvature
+upper bound Var(s)/(f+2B/3), with no moving boundary.
+
+9. Verification and next obligation
+Run:
+ python3 scripts/probe_yang_mills_swarm_geometric_source.py
+There are41 high-level checks:
+ -18 exact full-geometric potential curvature differences in the
+  n2,n3 hard spaces, including central and noncentral flat holonomies;
+ -9 Gaussian Hermite stiffness matrices verifying the exact diffusion
+  normalization against excitation energies m f;
+ -9 fixed-domain Haar-source flux integrals, independently checked
+  against a four-polynomial variational solve;
+ -5 two-coordinate convex-tilt source counterexamples.
+These are finite floating-point diagnostics, not formal or interval
+certifications. The dimension-independent inequalities are derived
+in sections2--5, and the limitations in sections4,6,7 are essential.
+
+The concrete remaining task is to choose and justify the physical
+fiber/domain transport, then bound the FULL centered log-Jacobian
+source in an excitation operator actually comparable to the Wilson
+transfer under the same vacuum. The geometric reference gap, static
+convex domination, and a generalized boundary score bound each solve
+a different subproblem; none closes that operator comparison.
+
+10. A legitimate repair: projection in the original weighted kinetic form
+Failure of the ordinary half-density vacuum derivative in L2 is not,
+by itself, an obstruction to EVERY projection inequality. There is
+a useful modified statement in the physical weighted kinetic form.
+Let <.,.>_s be L2(j_s dA), let h_s be real and normalized there,
+let u=phi h_s+chi with <h_s,chi>_s=0, and put
+ ell=partial_s log j_s, m=<h_s,ell h_s>_s.
+Assume the following differentiation identity is valid on a physical
+smooth core, with boundary terms absent or explicitly transported.
+Normalization gives <h_s,partial_s h_s>_s=-m/2, and therefore
+
+ <h_s,partial_s u>_s
+ =phi'-(m/2)phi-A_s chi,
+ A_s chi=<Q_s(partial_s h_s+ell h_s),chi>_s.          (17)
+
+The sign and coefficient are important: if h_s varies only through
+normalization, the off-diagonal source is the FULL centered ell,
+not one half of it. Let k_s be a closed hard form with kernel h_s.
+Suppose A_s is defined on its Q-form domain and obeys
+ |A_s chi|^2<=R_s k_s[chi].                          (18)
+It is not necessary that A_s be represented by an L2 vector.
+Riesz representation in the hard energy space and exact square
+completion yield, for a>0 and0<sigma<1,
+
+ a||partial_s u||_s^2+k_s[chi]
+ >= a/[1+a R_s/sigma] |phi'-(m/2)phi|^2
+    +a||Q_s partial_s u||_s^2+(1-sigma)k_s[chi].      (19)
+
+This follows directly by applying the scalar completion to
+a|z-A_s chi|^2+sigma k_s[chi], z=phi'-m phi/2.
+It does not differentiate chi or expand a divergent ||partial h||^2.
+On intervals where R_s and m are bounded, (17)--(19) extend from the
+core by closure of the physical soft-plus-hard form: (18) makes the
+source pairings Cauchy, so the projected coefficients acquire the
+stated weak derivative. This extension requires the actual core
+identity, not only a formal interior logarithmic derivative.
+The scalar connection m/2 must be retained; (19) is not an ordinary
+unweighted |phi'|^2 estimate or a vacuum-subtracted gap by itself.
+
+In Lebesgue variables u_tilde=sqrt(j_s)u, the SAME kinetic form uses
+ D_s=partial_s-ell/2,
+ D_s u_tilde=sqrt(j_s)partial_s u.                   (20)
+The two singular terms can cancel. Define this combined operator
+on the unitary image of the physical core and close its form; do
+not require its two summands separately to lie in L2, which would
+incorrectly exclude admissible physical states. The source in (17)
+becomes Q_s(partial_s h_tilde+ell h_tilde/2), not just the ordinary
+derivative of h_tilde.
+
+There is an exact moving-boundary model verifying the repair. Take
+0<x<s, j_s(x)=s-x, h_s=sqrt(2)/s, unit hard diffusion, and smooth
+physical functions u(s,x) on the closed wedge with s bounded away0.
+The moving endpoint contributes no term in (17) because j_s(s)=0.
+Here
+ m=2/s, ell-m=1/(s-x)-2/s,
+ A_s chi=<h_s(ell-m),chi>_s.
+The full source is not in L2. Under rho_s=2(s-x)/s^2 its Poisson
+solution is r_s(x)=x^2/(2s)-s/12, with r_s'=x/s. Its energy is
+ integral rho_s |r_s'|^2 dx=1/6.
+Thus (18) holds with R_s=1/6 and the retained kinetic fraction is
+1/[1+a/(6sigma)], despite the infinite ordinary Fisher norm.
+Meanwhile D_s h_tilde=-h_tilde/s has finite norm1/s.
+The full score norm truncated at s-x=delta is exactly
+ (2/s^2)[log(s/delta)-2+4delta/s-2delta^2/s^2],
+which diverges as delta tends to0. These facts are compatible because
+the weighted projection uses a form-dual source and the combined
+derivative (20).
+
+The script now includes nine additional endpoint cases checking the
+weak projection identity for nontrivial smooth physical functions,
+the exact Poisson energy, and the saturating scalar Schur completion.
+There are50 high-level checks in total. This repairs a particular
+projection mechanism, not the full Yang--Mills argument: the uniform
+form-dual bound for its actual source, the correct physical kinetic
+metric and cross terms, and its full boundary/core treatment remain
+unproved. A cutoff boundary with nonzero j can contribute a boundary
+term and is not covered merely by the vanishing-Jacobian example.

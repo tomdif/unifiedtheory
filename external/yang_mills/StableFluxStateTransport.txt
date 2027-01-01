@@ -1,0 +1,325 @@
+ACTUAL SCALAR LOW-STATE TRANSPORT OUT OF A STABLE FLUX NEIGHBORHOOD
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical proof, not Lean formalized. This is a fixed4^4 lattice result.
+
+1. Result: the weight is now the actual state weight
+Use the FULL four-dimensional SU2 Wilson measure on the periodic4^4
+lattice, with unit-S3 link metric:
+  mu_beta=Z_beta^-1 exp(-beta S) Haar,
+  S=sum_p(1-Re H_p), A=-Delta+beta grad S dot grad.
+No link is frozen and no independent or Gaussian law replaces mu_beta.
+There are V=256 vertices,1024 links, and3072 real configuration directions.
+
+Let B be the stable flux field of StableFluxHolonomy.txt: unit flux in01,
+theta=pi/8, and B2=B3=exp(k pi/8). For delta in R4 define
+  B_delta,(x,mu)=B_(x,mu) exp(k delta_mu).
+Put epsilon=1/1024, K=[-epsilon,epsilon]^4, K_in=[-epsilon/2,epsilon/2]^4,
+and let M_in be ALL gauge copies of B_delta with delta in K_in.
+The source event is the product-Riemannian tube
+  T_r={U:dist(U,M_in)<=r/2}.
+This retains a fixed-width patch in all FOUR holonomy directions;
+only the directions normal to the critical family shrink with r.
+
+There exist finite constants C_flux>0 and r_flux>0, independent of
+beta, r and F, such that for every nonzero smooth gauge-invariant F,
+every beta>0, and0<r<=r_flux,
+
+  E_mu[1_(T_r)|F|^2]/||F||_mu^2
+    <=C_flux exp(11544 beta r^2)
+       [ exp(-pi^2 beta/16)
+          +(2sqrt2 pi+sqrt(40pi/beta))^2 R_beta(F) ],    (1)
+  R_beta(F)=E_mu|dF|^2/||F||_mu^2.
+
+The geometric constants are proved to exist below; numerical values
+for them are NOT supplied. In particular no uniformity in lattice
+volume is claimed. Equation(1) is an actual state-weighted statement,
+not merely a bound on ordinary Gibbs probability. It needs no exact
+eigenfunction hypothesis. If AF=lambda F, then R_beta(F)=lambda.
+
+For r=R/sqrt(beta), (1) implies that any sequence with fixed R,
+beta tending to infinity, and scalar Rayleigh quotient tending to0
+has vanishing |F|^2 weight in this stable flux tube. More quantitatively,
+if its weight is at least eta, then
+  R_beta(F)>=[eta C_flux^-1 exp(-11544 R^2)-exp(-pi^2 beta/16)]
+                    /(2sqrt2 pi+sqrt(40pi/beta))^2,    (2)
+whenever R/sqrt(beta)<=r_flux. A negative right side has no force.
+R bounds TOTAL configuration distance, not a per-link distance.
+
+There is also a FIXED-radius consequence for exponentially low states.
+Let a>0, b=pi^2/16, and choose a fixed
+  0<r<=r_flux, 11544r^2<=min(a,b)/2.
+For beta>=1 and R_beta(F)<=exp(-a beta), (1) gives
+  E[1_(T_r)|F|^2]/||F||^2
+     <=C_flux[1+(2sqrt2 pi+sqrt(40pi))^2]
+                            exp[-min(a,b)beta/2].     (2a)
+Thus a hypothetical exponentially slow scalar state cannot retain a
+fixed fraction of its norm in this fixed neighborhood. The radius and
+geometric constants are still for this4^4 lattice; they have not been
+controlled uniformly in volume.
+
+This does not control the normalized gradient weight |dF|^2, all
+critical configurations, or the physical imaginary-time Hamiltonian.
+The remaining limitations are detailed in section9.
+
+2. A genuinely stable four-holonomy patch
+Every B_delta is stationary and has the same action256(1-c), where
+  c=cos(theta), s=sin(theta), theta=pi/8.
+All plaquettes stay exp(k theta) in01 and1 in the other planes; opposite
+incident forces cancel. The exact certificate in StableFluxHolonomy.txt
+gives Hess S>=1/4 transverse to the gauge and four toron directions at B.
+
+This stability extends with a quantitative margin to the whole K.
+In fixed orthonormal left link frames, the diagonal Hessian blocks are
+s_l I, s_l=sum_(p containing l)Re H_p, and do not change along B_delta.
+A mixed block for two distinct cofacial links is obtained by inserting
+one unit generator in each of two factors of a four-quaternion word.
+Telescoping its four factors, each changed in chord distance by at most
+epsilon, bounds the change of its bilinear form by4epsilon. Each link
+has18 distinct cofacial neighbors. The block-row norm bound therefore is
+  ||Hess S(B_delta)-Hess S(B)||<=72epsilon=9/128.        (3)
+
+The stabilizer of B_delta has Lie dimension1: a gauge transformation is
+determined by its value at one vertex, the noncentral01 holonomy restricts
+that value to U1, and the constant U1 transformations do stabilize the
+Abelian field. Hence the gauge orbit has dimension3V-1. The four constant
+neutral toron tangents are horizontal, mutually orthogonal, and independent
+of the gauge tangents. The critical family thus supplies3V+3=771 Hessian
+zero modes at every B_delta. Weyl's eigenvalue inequality and(3) give
+  every remaining eigenvalue >=1/4-9/128=23/128.        (4)
+There can be no negative eigenvalues:771 zero modes plus a negative one
+would contradict positivity of the772nd ordered eigenvalue. The family
+is locally embedded by the rank computation in section5. Normal Taylor
+expansion gives a genuine local minimum about each interior point.
+
+The referenced certificate is a real64-dimensional integer-interval LDL
+calculation for the charged block; its proof that it controls all4D normal
+directions is retained in the earlier note. No new large numerical Hessian
+is substituted for that certificate here.
+
+3. One fixed isometric path works for the whole source patch
+First right-multiply ALL direction2 and3 links by exp(-k t),
+  0<=t<=T=pi/8.
+Call this product isometry R_t. It preserves Haar measure. Every center
+R_t B_delta is stationary, has the same action, and its generator has
+squared norm2V=512. This leg has length
+  L_0=sqrt(512)*(pi/8)=2sqrt2 pi.                      (5)
+At its end the spectator links are exp(k delta2),exp(k delta3).
+
+Now on the sheet x1=0 left-multiply direction0 links by exp(j u(v))
+and direction1 links by exp(i v), where
+  u(v)=arctan[(s/(2c))sin(2v)], 0<=v<=pi/4.
+Call this isometry Psi_v, and use Phi_v=Psi_v R_T. These are isometries
+of the ENTIRE configuration space, not maps defined only on the
+Abelian family. Each map preserves product Haar measure.
+Since |u'(v)|<=tan(theta)=sqrt2-1<1/2, the speed of this leg obeys
+  |X_v|^2=64[1+u'(v)^2]<=80.                          (6)
+
+Direct quaternion multiplication gives the full action change at its center:
+  D_delta(v)=S(Psi_v R_T B_delta)-S(B_delta)
+   =64{2c(1-cos u)
+       -sin(theta-delta0)[sin u cos(delta0) sin(2v)
+                          +2cos u sin(delta0) sin^2 v]
+       +2(sin^2 delta2+sin^2 delta3)(sin^2 u+sin^2 v)}. (7)
+There is no delta1 term. On the x1=0 faces its two neutral direction1
+phases cancel; the x1=3 faces contribute c(1-cos u). All other changes
+are the displayed commutators with the spectator links.
+
+At delta=0 the earlier exact path gives
+  D_0(v)=64[2c-sqrt(4c^2+s^2 sin^2(2v))]<=-3v^2.     (8)
+Indeed the denominator after rationalizing is<=4, sin(2v)>=4v/pi,
+s>=3/8, and pi^2<12. The delta0 change in(7) is bounded above by
+192|delta0|v^2: use
+  sin(theta-delta0)cos(delta0)-sin(theta)
+       =-sin(delta0)cos(theta-delta0),
+|u|<=v/2, and |sin(2v)|<=2v. The spectator contribution is<=320epsilon^2 v^2.
+Since192epsilon+320epsilon^2=3077/16384<1,
+  D_delta(v)<=-2v^2 for EVERY delta in K.              (9)
+This is a uniform nonlinear action decrease, not a Hessian extrapolation.
+
+4. Compare the actual Gibbs densities in full neighborhoods
+Globally ||Hess S||<=24: the diagonal blocks have norm<=6 and each
+row has18 mixed blocks of norm<=1. This is the product Riemannian Hessian.
+For U in the geodesic ball B(B_delta,r), stationarity at both centers
+of the first leg and Taylor's theorem give
+  S(R_t U)-S(U)<=24r^2.                               (10)
+
+For the second leg set f_v(U)=S(Phi_v U)-S(U). Its Hessian has norm<=48,
+because Phi_v is an isometry. At B_delta its value is(7), and
+  |d f_v(B_delta)|=|grad S(Psi_v R_T B_delta)|
+       <=24sqrt(80) v.
+The last estimate follows by integrating Hess S along the second leg,
+starting from the stationary R_T B_delta. Taylor expansion at B_delta
+and(9) give
+  f_v(U)<=-2v^2+24sqrt(80)vr+24r^2
+         <=-v^2+11544r^2.                            (11)
+Here(24sqrt80)^2/4+24=11544. No positive normal Hessian is required
+along this leg or at the classical soft-mode boundary.
+
+Since all maps preserve Haar, the density ratio needed to transport an
+integral is exactly
+  dmu(U)/dmu(Phi U)=exp[beta(S(Phi U)-S(U))].
+Thus we may use q_t=exp(24beta r^2) on the first leg and
+  q_v=exp(11544beta r^2-beta v^2)                     (12)
+on the second. These compare the FULL Wilson measure at the paired
+configurations, without removing any fluctuation directions.
+
+5. Gauge and holonomy averaging without a temperature-dependent loss
+For either leg, write B_delta,t=Phi_t B_delta and define
+  kappa_(r,t)(U)=integral_(delta in K) integral_G
+                      1_{dist(U,g B_delta,t)<r} dg ddelta/|K|,
+where G=SU2^V has normalized Haar measure. There are constants
+0<c_0<=C_0<infinity and r_flux>0, independent of r and t, for which
+  kappa_(r,0)(U)>=c_0 r^771 on T_r,
+  kappa_(r,t)(U)<=C_0 r^771 for EVERY U and t,          (13)
+when0<r<=r_flux. The same power occurs on both sides and will cancel.
+The averaging is over an actual indicator with its actual orbit volume;
+it is not an unweighted union over gauges.
+
+Here is the rank verification, including the stabilizer change after
+the charged deformation. Fix the base vertex b=(1,1,0,0). Its01 plaquette
+P stays exp(k theta) for the whole path: none of its links lies on the
+modified sheet. Thus the stabilizer has Lie dimension at most1 and the
+gauge-orbit rank is at least3V-1=767, everywhere along both legs.
+
+Let W_mu be the four positive winding loops based at b, and define the
+gauge-invariant complex observables
+  Z_mu=Re W_mu+(i/s)[Re P Re W_mu-Re(P W_mu)].          (14)
+On the first leg their values are
+  Z_0=exp[i(-pi/2+4delta0)],
+  Z_1=exp[i( pi/2+4delta1)],
+  Z_2=exp[i(pi/2+4delta2-4t)],
+  Z_3=exp[i(pi/2+4delta3-4t)].
+On the second leg they are
+  Z_0=exp[i(-pi/2+4delta0)],
+  Z_1=cos(v) exp[i(pi/2+4delta1)],
+  Z_2=exp(4i delta2), Z_3=exp(4i delta3).              (15)
+For W1 only one link is changed by exp(i v); its neutral components
+acquire the common factor cos(v). That factor is>=1/sqrt2 throughout.
+Thus the derivatives of these observables in the four delta directions
+are independent, and they vanish on gauge tangents. The map
+  (g,delta) -> g B_delta,t
+has rank at least767+4=771 for all t. At t=0 its rank is exactly771,
+since the stabilizer is precisely U1. No smooth mechanical projection
+at nearby, possibly irreducible configurations is being assumed.
+
+For completeness, the elementary small-ball argument proving(13) is
+as follows. On the compact parameter domain G x K x{path times}, select
+at each point771 input coordinates from G x K and771 smooth ambient coordinates
+whose Jacobian minor is nonzero. The parametric inverse function theorem
+gives a neighborhood where these input coordinates, with the remaining
+coordinates held fixed, map injectively with inverse Jacobian bounded.
+The preimage of an ambient r-ball has measure at most a constant times
+r^771 in those coordinates; integrating the remaining bounded-coordinate
+ranges preserves that bound. A finite cover of the compact domain gives
+the uniform upper bound, even where the rank increases to772.
+
+At the source the rank is constantly771. The constant-rank coordinate
+theorem gives a smooth771-dimensional image chart with one fiber
+coordinate. Its positive smooth parameter density, integrated over a
+fixed interior fiber interval, gives a lower bound times r^771 in a
+ball about its image point. The inner box K_in leaves a fixed margin
+from the parameter boundary. Compactness makes the lower bound uniform
+over G x K_in. If U is within r/2 of that image, the image ball of radius
+r/2 lies within the r-ball about U, proving the first inequality in(13).
+Shrink r_flux if needed to use these charts. The constants are finite
+but have not been numerically bounded. This proof does not presume that
+the image has constant orbit type along the escape path.
+
+6. Transport the function, retaining its Dirichlet energy
+Let a(t) be an upper bound on the speed of the isometry path: sqrt512
+on the first leg and sqrt80 on the second. Put
+  I_r=integral_path a(t) sqrt(q_t) dt.
+For any starting U, the fundamental theorem of calculus and weighted
+Cauchy--Schwarz give
+  |F(U)|^2<=2|F(Phi_end U)|^2
+       +2 I_r integral_path |d_t F(Phi_t U)|^2/[a(t)sqrt(q_t)] dt. (16)
+Integrate over B(B_delta,r) with mu_beta. The image is exactly
+B(B_delta,t,r), since every Phi_t is a global isometry. Use(10)-(12)
+to change variables, and |d_t F|<=a(t)|dF|. Average over delta and gauges.
+Gauge invariance of F, S, and |dF| makes the ball integrals precisely
+the kappa-weighted integrals. Apply(13):
+  c_0 r^771 E[1_(T_r)|F|^2]
+    <=2 C_0 r^771[q_end ||F||^2+I_r^2 E|dF|^2].       (17)
+The gauge/holonomy volume factor cancels. In particular there is no
+unpaid factor r^-771 or beta^(771/2).
+This averaging occurs after the scalar energy bound has been applied;
+it does not assume that Phi_t commutes with arbitrary gauge transformations.
+
+Let K_r=exp(11544beta r^2). Equations(5),(6),(12) imply
+  q_end<=K_r exp(-pi^2 beta/16),
+  I_r<=sqrt(K_r)[2sqrt2 pi+sqrt80 integral_0^infinity exp(-beta v^2/2)dv]
+       =sqrt(K_r)[2sqrt2 pi+sqrt(40pi/beta)].           (18)
+Divide(17) by c_0 r^771 ||F||^2. Taking C_flux=2C_0/c_0 proves(1).
+The proof also applies to complex F, and extends by form closure to
+gauge-invariant functions in the weighted Sobolev form domain.
+
+7. Why this addresses a previous missing step
+The earlier holonomy partition comparisons held some directions fixed,
+used a flat angular prior, and could not simply be reweighted by a low
+eigenstate. Here F stays inside the integrals throughout. The error is
+its actual full Dirichlet energy, and every normal fluctuation in the
+source tube is included. The source has a fixed patch in all four
+holonomy zero modes, so its vanishing weight is not obtained merely by
+shrinking an omitted flat holonomy coordinate to zero.
+
+The constant-action path alone did not prove this. The proof additionally
+uses a uniform nonlinear descent, quantitative Gibbs density comparison,
+and the equal-power small-ball bounds(13). These are what allow the
+classical path to constrain the actual scalar state weight.
+
+8. Verification
+The companion script scripts/probe_yang_mills_flux_state_transport.py
+checks the perturbed stationary family, the exact nonlinear sheet
+formula including all four holonomy parameters, the four winding
+observables that certify rank, gauge copies, independent quaternion
+Hessian jets, and full-configuration neighborhood density comparisons.
+It also checks the explicit arithmetic constants and reads the existing
+integer-interval reference certificate. These diagnostics do not
+numerically estimate C_flux or r_flux, construct a low eigenfunction,
+or verify the full spectral or continuum conclusions.
+
+The original stable flux motivation and its classical holonomy mechanism
+are discussed in Ilgenfritz et al. (2004):
+https://arxiv.org/abs/hep-lat/0402020 . The state-transport and rank arguments
+needed here are written out above rather than assumed from that source.
+
+9. What remains open
+Equation(1) removes one scalar trapping mechanism at fixed volume. It
+does NOT give a global lower spectral bound: a low state could put its
+mass elsewhere. The geometric constants and normal-radius condition
+are not controlled as the lattice size or cutoff changes. A fixed R
+also means total normal distance of order beta^-1/2; no uniform claim
+about the typical radius in a growing-dimensional normal space follows.
+
+The |dF|^2-weighted version needed for the earlier one-form partition
+is still unproved. Applying the same path estimate to |dF| would use
+the rough derivative budget ||nabla dF||^2, not lambda||dF||^2. The
+available Bochner bound allows that budget to be of order beta||dF||^2;
+substituting lambda for it would be invalid. No such substitution is
+made here.
+
+Nor is the auxiliary generator A the physical Hamiltonian. The joint
+global coercivity, physical transfer comparison at the required scale,
+and continuum-uniform positive mass remain unresolved. No extension of
+the established small-beta global auxiliary window is claimed.
+
+Follow-up (2026-11-15): FluxGradientWeightBridge.txt proves direct
+actual one-form/gradient-weight suppression at the UNSTABLE flux exit
+and over an explicit region of both spectator holonomy angles. It uses
+two exactly certified negative directions, full one-form factor reversal,
+and a normalized gauge/parameter partition with its cost included.
+The bounds are fixed-volume and of order exp(-c sqrt(beta)), with finite
+but uncomputed geometric constants. They do not reach the stable source.
+The same note proves that converting this scalar result to a gradient
+result by Caccioppoli loses1/lambda, and gives a separate smooth exact
+eigenfunction example where scalar weight tends to0 while gradient
+weight tends to1. The transport through the soft-mode region is still
+unproved. No physical time-decay or mass-gap conclusion follows yet.
+
+FOLLOW-UP2026-11-15: FULL FOUR-TORON SCALAR ESCAPE
+FluxFamilyLowStateExclusion.txt section8 extends this scalar estimate to
+all toron parameters. Each source patch is reset by a constant-action
+neutral rotation in all four link directions, of length<=32pi, then
+uses the identical charged sheet descent. The rank771 cap powers still
+cancel. Combining this with the new virial and uncertainty bounds excludes
+the full family gradient weight for lambda<=exp(-sqrt(beta)), at fixed volume.

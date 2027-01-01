@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonSeparatedInsertions
+
+#print axioms UnifiedTheory.Audit.WilsonSeparatedInsertions.distance_gap
+#print axioms UnifiedTheory.Audit.WilsonSeparatedInsertions.unchanged_height
+#print axioms UnifiedTheory.Audit.WilsonSeparatedInsertions.last_motion
+#print axioms UnifiedTheory.Audit.WilsonSeparatedInsertions.gap_survives
+#print axioms UnifiedTheory.Audit.WilsonSeparatedInsertions.polynomial_at_origin
+#print axioms UnifiedTheory.Audit.WilsonSeparatedInsertions.cancelling_error
+#print axioms UnifiedTheory.Audit.WilsonSeparatedInsertions.nested_error
+#print axioms UnifiedTheory.Audit.WilsonSeparatedInsertions.separated_node_product
+#print axioms UnifiedTheory.Audit.WilsonSeparatedInsertions.first_margins
+#print axioms UnifiedTheory.Audit.WilsonSeparatedInsertions.second_margins
+#print axioms UnifiedTheory.Audit.WilsonSeparatedInsertions.interpolation_margin

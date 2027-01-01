@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ribbon_congestion_checks_passed",
+  "script_sha256": "39a1d4f81e847045bd5106745043ac8be0298b5fc97ad59f105775c212db6fa4",
+  "dependency_sha256": {
+    "scripts/probe_yang_mills_noncommuting_axis.py": "704340d12e6cccbfcddbd7c861376573cc460c65daab21dac6981b1fd2437999",
+    "scripts/probe_yang_mills_axis_frame.py": "83c285239ab64ad81c365e9edcf8e22ec6f4218c72fc4863b3e085db78fa738e"
+  },
+  "lean_verified": false,
+  "mass_gap_proved": false,
+  "uniform_actual_law_moment_proved": false,
+  "analytic_statement": "For coordinate paths in [-R,R]^4 and translation L along a coordinate axis, let Qbox be the sum of squared plaquette chords in the filled ribbons, counted once per geometric face. With a product source distribution and a product target distribution whose one-coordinate point masses are <=p, the averaged squared ribbon chord is <=8*R*L^2*p^3*Qbox. The same applies to the symmetric row average. For the original roll/uniform endpoints, p=max(roll_peak,1/(2R+1))=roll_peak, and the uniform case uses p=1/(2R+1).",
+  "argument": "A ribbon telescopes into conjugated one-step ribbons, including inverses for negative steps; each fills with L plaquettes, and there are <=8R steps. Squared chord is <=8RL times its sum of squared plaquette chords, with multiplicities. At a given face (i,j), i!=j, crossing the i edge has probability <=1. Each of the other three coordinates is taken from one independent endpoint and has point mass <=p. Summing its j coordinate over L strip positions costs at most Lp, so expected face multiplicity <=Lp^3. Averaging gives 8R L^2 p^3. No factor proportional to the number of faces is discarded.",
+  "domain": "Cover-lattice local energy, or a torus whose translated patch box embeds without overlap. In terms of local Wilson plaquette prices, multiply every displayed Qbox coefficient by 2. This controls both-minimizing-frame connector dispersion only after the analytic coupled stability argument; generic fallback and probabilistic bounds remain open.",
+  "exhaustive_congestion": {
+    "radius": 1,
+    "length": 2,
+    "directed_paths": 157464,
+    "faces": 216,
+    "max_formula_error": 5.190292640122607e-15,
+    "weighted_and_uniform_max_congestion": [
+      0.06672592592593113,
+      0.03292181069959018
+    ],
+    "weighted_and_uniform_bounds": [
+      0.43199999999999994,
+      0.07407407407407407
+    ],
+    "valid_stepdata_sizes": false
+  },
+  "noncommuting_filling": {
+    "cases": 48,
+    "max_telescoping_error": 3.18935598425068e-15,
+    "covers_negative_steps": true,
+    "covers_parallel_steps": true,
+    "valid_stepdata_sizes": false
+  },
+  "original_roll_scales": [
+    {
+      "averaging_depth": 4,
+      "block_length": 3,
+      "radius": 21,
+      "roll_peak": 0.23456790123456783,
+      "uniform_ribbon_energy_coefficient": 0.019017193454664367,
+      "weighted_ribbon_energy_coefficient": 19.514504902707902,
+      "weighted_peak_envelope_coefficient": 189.0,
+      "connector_dispersion_energy_coefficient": 625.0727070772022
+    },
+    {
+      "averaging_depth": 16,
+      "block_length": 3,
+      "radius": 57,
+      "roll_peak": 0.12072062352902539,
+      "uniform_ribbon_energy_coefficient": 0.0026984466179008795,
+      "weighted_ribbon_energy_coefficient": 7.220242131036625,
+      "weighted_peak_envelope_coefficient": 64.125,
+      "connector_dispersion_energy_coefficient": 231.13409848494481
+    },
+    {
+      "averaging_depth": 64,
+      "block_length": 3,
+      "radius": 201,
+      "roll_peak": 0.06089641541266011,
+      "uniform_ribbon_energy_coefficient": 0.00022111256134318977,
+      "weighted_ribbon_energy_coefficient": 3.2681632453320346,
+      "weighted_peak_envelope_coefficient": 28.265625,
+      "connector_dispersion_energy_coefficient": 104.58829945258809
+    },
+    {
+      "averaging_depth": 256,
+      "block_length": 3,
+      "radius": 777,
+      "roll_peak": 0.030515291486117653,
+      "uniform_ribbon_energy_coefficient": 1.4878609143659835e-05,
+      "weighted_ribbon_energy_coefficient": 1.5896667243938989,
+      "weighted_peak_envelope_coefficient": 13.658203125,
+      "connector_dispersion_energy_coefficient": 50.86981129609736
+    },
+    {
+      "averaging_depth": 1024,
+      "block_length": 3,
+      "radius": 3081,
+      "roll_peak": 0.015266032719640357,
+      "uniform_ribbon_energy_coefficient": 9.476493990954164e-07,
+      "weighted_ribbon_energy_coefficient": 0.789228502888104,
+      "weighted_peak_envelope_coefficient": 6.769775390625,
+      "connector_dispersion_energy_coefficient": 25.255342417200097
+    },
+    {
+      "averaging_depth": 4096,
+      "block_length": 3,
+      "radius": 12297,
+      "roll_peak": 0.007634064773620264,
+      "uniform_ribbon_energy_coefficient": 5.9510169710254926e-08,
+      "weighted_ribbon_energy_coefficient": 0.39391198174053305,
+      "weighted_peak_envelope_coefficient": 3.377471923828125,
+      "connector_dispersion_energy_coefficient": 12.605185320022489
+    },
+    {
+      "averaging_depth": 16384,
+      "block_length": 3,
+      "radius": 49161,
+      "roll_peak": 0.0038171634397943027,
+      "uniform_ribbon_energy_coefficient": 3.72381280891876e-09,
+      "weighted_ribbon_energy_coefficient": 0.196868155162503,
+      "weighted_peak_envelope_coefficient": 1.6878089904785156,
+      "connector_dispersion_energy_coefficient": 6.299781084362106
+    }
+  ]
+}

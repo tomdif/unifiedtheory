@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonAngularScoreChecks
+
+#print axioms UnifiedTheory.Audit.WilsonAngularScoreChecks.combined_inverse
+#print axioms UnifiedTheory.Audit.WilsonAngularScoreChecks.size_budget
+#print axioms UnifiedTheory.Audit.WilsonAngularScoreChecks.differentiated_budget
+#print axioms UnifiedTheory.Audit.WilsonAngularScoreChecks.score_identity
+#print axioms UnifiedTheory.Audit.WilsonAngularScoreChecks.one_pair
+#print axioms UnifiedTheory.Audit.WilsonAngularScoreChecks.gradient_test
+#print axioms UnifiedTheory.Audit.WilsonAngularScoreChecks.frequency_cost
+#print axioms UnifiedTheory.Audit.WilsonAngularScoreChecks.spectral_frequency
+#print axioms UnifiedTheory.Audit.WilsonAngularScoreChecks.variance_floor
+#print axioms UnifiedTheory.Audit.WilsonAngularScoreChecks.translation_sum

@@ -1,0 +1,22 @@
+import UnifiedTheory.Audit.WilsonRotationThreshold
+
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.divergence_numerator
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.division_cost
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.divergence_remainder
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.regulator_estimate
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.regulator_finite
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.sharp_tail
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.tail_trace
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.sharp_radial
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.density_difference
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.shell_bound
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.zero_mixed
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.twice_rotated
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.compact_endpoint
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.weighted_endpoint
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.binomial_center
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.binomial_range
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.binomial_symmetry
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.binomial_tail
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.resolvent_weight
+#print axioms UnifiedTheory.Audit.WilsonRotationThreshold.mixed_cutoff

@@ -1,0 +1,174 @@
+Exact Wilson heat moments and reconstruction at a positive physical reference
+19 November 2026
+
+1. Information preserved by the reconstruction
+
+Use the actual stationary Wilson pseudoscalar A and physical transfer H
+of FineZeroMomentumWilsonMagneticPseudoscalar.txt, sections 1–6. Set
+b asymptotic in order to log(1/a), fix a physical unit of inverse length
+equal to 1, and use the unnormalized heat per spatial lattice site
+
+  G_b(n)=V^(-1)<A,exp(-naH)A>=integral z^n dmu_b(z),  z=exp(-aE).
+
+The mass G_b(0) stays between fixed positive constants. This note proves
+an obstruction to reconstructing a positive-time mass from the current
+heat data and general spectral inequalities. The measures constructed
+below are positive alternative spectral measures for that inverse
+problem. They are not asserted to be measures of other Wilson actions.
+
+Fix any positive, nonzero, locally finite physical spectral measure rho
+on [0,infinity) whose mass up to E has at most polynomial growth.
+It can have a gap m>0 or have support accumulating at 0 with no
+vacuum atom. There exist alternative measures mu'_b such that, for
+k=floor(c log b) with a fixed sufficiently small c>0,
+
+  (i)   G'_b(l)=G_b(l) EXACTLY for integers 0<=l<=k;
+  (ii)  sup_(0<=n<=b^M) |G'_b(n)-G_b(n)|=O_(M,epsilon)(a^(1-epsilon))
+        for each fixed M>0 and epsilon>0, including real n;
+  (iii) for s>0,  a^(-15) G'_b(s/a) -> integral exp(-sE) drho(E).
+
+In (iii) all fixed orders of physical-time derivatives converge as well,
+uniformly for s in compact subsets of (0,infinity). Thus at any fixed
+positive physical reference s, the limiting normalized heat thereafter
+is exactly the Laplace transform of rho at s+t divided by that at s.
+All the reconstructed heats are Laplace transforms of positive measures
+at every cutoff; alternating derivative signs, log convexity and
+positive polynomial Gram inequalities hold exactly.
+
+The original regulator-scale sources have positive variance and the
+same growing string of Wilson autocorrelations, including the true
+mass normalization at n=0. An integer-time heat Gram up to total
+degree k is unchanged by (i). No assertion of equality for arbitrary
+multipoint Wilson path observables is made.
+
+2. A quantitative interior bound for the TRUE heat moments
+
+The established Wilson result gives |G_b(l)-G_M(l)|<=C b^(-1/16)
+uniformly for integers up to a positive power of b, hence for all
+0<=l<=2k. G_M is the one-tick spectral transform of the positive
+infinite-lattice Maxwell measure nu for this exact cubic pseudoscalar.
+This input is needed to restore the original Wilson values exactly.
+
+The measure nu in the variable z has density bounded from below on a
+fixed interval I inside (0,1), in the sense nu>=c1 1_I(z) dz. In the
+Maxwell formula z=exp(-2 gamma(kappa)), where
+gamma=2 asinh(|2 sin(kappa/2)|/2) and the sine is componentwise.
+Near kappa=(pi/2,0,0) the positive angular weight is strictly positive
+and the derivative of z in kappa_1 is nonzero. Restrict to a small
+rectangular chart; a smaller z interval is common to all nearby
+transverse kappa, and a change of variables proves the lower bound.
+
+For a degree at most k polynomial P(z)=sum_j v_j z^j, one has
+
+       integral |P|^2 dnu >= exp(-C(k+1)) sum_j |v_j|^2.          (1)
+
+To see this, expand P on I in the orthonormal rescaled Legendre basis.
+The coefficient l1 norm (in powers of z) of its jth member is bounded
+by C_0^(j+1): use the usual three-term recurrence after the fixed affine
+change of variable, then its sqrt(2j+1) normalization. Applying
+Cauchy-Schwarz to the basis expansion gives the result with another
+constant. Consequently the (k+1) by (k+1) matrix of true Wilson moments
+[G_b(i+j)] has minimum eigenvalue at least half the right-hand
+coefficient in (1): its norm difference from the Maxwell matrix is at
+most (k+1) C b^(-1/16), and c in k is chosen small. The exponential
+bound is in k; its inverse costs only a fixed power of b. No spectral
+density for the interacting Wilson transfer has been assumed.
+
+3. Positive interpolation and the two time scales
+
+First push the actual Wilson measure forward by E -> max(E,b^2);
+equivalently replace z by min(z,exp(-a b^2)). Denote the resulting
+measure, positive and of the same mass, by mu_h. Every one of its
+physical energies is at least b^2. For all real n>=0,
+
+   |integral z^n dmu_h - G_b(n)| <= C n a b^2.                     (2)
+
+Indeed exp(-naE) is Lipschitz in E with constant na on [0,infinity)
+and the increase of E is at most b^2. Equivalently this follows from
+1-exp(-na b^2)<=na b^2. The point z=0, if present, is unchanged.
+The (k+1) by (k+1) moment matrix H of mu_h differs from the true
+matrix by at most C (k+1)^2 a b^2 in norm, so H still has minimum
+eigenvalue >=exp(-C'(k+1)) for all large b.
+
+Next add the measure a^15 rho restricted to physical energies [0,b],
+in the z coordinates z=exp(-aE). Its mass is O(a^15 poly(b)).
+Restore the exact first k+1 moments by replacing mu_h with
+(1+P_b(z))mu_h in this sum. The real polynomial coefficients c_j
+of P_b of degree <=k solve
+
+    sum_(j=0)^k H_lj c_j
+      = G_b(l) - integral z^l dmu_h
+               - a^15 integral_[0,b] exp(-l a E) drho(E), 0<=l<=k. (3)
+
+Each right-hand entry is bounded by C k a b^2 + O(a^15 poly(b)).
+The inverse of H costs poly(b). Since 0<=z<=1, this proves
+
+                ||P_b||_infinity <= a poly(b) = o(1).             (4)
+
+Thus the restored hard measure is nonnegative, indeed its factor lies
+between 1/2 and 3/2 for large b. The chosen soft component is unchanged.
+Equations (2)-(4), the bounded original mass and the mass of the added
+component bound the heat error on 0<=n<=b^M by a poly_M(b). On the
+given schedule this implies (ii). Exact agreement (i) follows directly
+from (3), including i=0. This uses no extrapolation of the original
+Wilson comparison from its measured time window.
+
+At fixed physical time s the hard measure contributes at most
+C exp(-s b^2), negligible relative to a^15. At derivative order l
+use sup_(E>=b^2) E^l exp(-sE)<=C_(l,s0) exp(-s0 b^2/2) for s>=s0>0.
+The soft contribution divided by a^15 is exactly the truncated Laplace
+transform of rho, converging with its derivatives by the polynomial
+growth assumption. This proves (iii); the limiting denominator at
+each s>0 is strictly positive. Floors to integer lattice ticks make
+no difference at positive physical time by monotonicity or the same
+derivative bound.
+
+For example, for fixed m>0, take the two densities [kappa/14!] E^14
+on E>0 and on E>=m, respectively, with kappa the independently computed
+pseudoscalar coefficient. Both have the same physical ultraviolet
+asymptotic kappa s^(-15) as s decreases to zero and the same a^15
+normalization in (iii). One gives the massless ratio (s/(s+t))^15;
+the other has threshold m and ratio <=exp(-mt). Both meet (i),(ii)
+for the same actual Wilson observations. A mass proof must distinguish
+such possibilities using additional interacting structure at the
+reference time. It cannot follow from the stated heat moments, their
+ultraviolet ratios and positivity alone.
+
+4. An exact finite positive transfer realization
+
+One may insist at each cutoff on discrete spectrum, a unique stationary
+vacuum, a strictly positive reversible Markov kernel, and a bounded
+real mark. All conclusions above survive these requirements for the
+alternative spectral models.
+
+Before solving (3), discretize the pushed hard measure in the lattice
+energy u=-log z. It has no atom at z=0 since the actual positive Wilson
+transfer is injective. Select a finite upper cutoff in u beyond which
+the measure has mass at most a^2, and move this tail to that cutoff.
+Round the other energies upward on a grid of width a^2 in u, keeping
+the lower bound a b^2. The change of the heat is at most C n a^2+a^2
+at every real n>=0, by the derivative of exp(-nu) and the tail mass.
+The Gram lower bound and the price (4) still hold for this finite hard
+measure. Independently discretize rho restricted to [0,b] in physical
+energy bins of width 1/b, pushing each mass to its positive upper bin
+endpoint. This keeps its mass and converges to its prescribed Laplace
+transform with all derivatives at positive physical times, by dominated
+convergence. Solve (3) using these two discretized measures. Exact
+equality in (i) is restored and (ii),(iii) follow as before.
+
+Write the resulting finite positive measure as sum_s w_s delta_(z_s),
+with 0<z_s<1 and w_s>0. On one sign variable per atom use the independent
+product of the two-state kernels
+                 T_s(v,w)=(1+z_s v w)/2,   v,w=+/-1.
+The uniform product law is stationary, every transition probability is
+positive, and all transfer eigenvalues are positive. The constant has
+eigenvalue one only once. Each sign coordinate is a centered unit
+eigenfunction of eigenvalue z_s, orthogonal to the other coordinates.
+The bounded real reading F=sum_s sqrt(w_s) v_s therefore has exactly
+the desired heat for every nonnegative real clock via spectral calculus.
+It is odd under simultaneous reversal of all the signs. The construction
+does not impose a uniform bound on the number of variables or on
+||F||_infinity. It does not have the local SU(2) Wilson action. It shows
+why transfer positivity, finite-cutoff compactness and a unique vacuum,
+even together with the true short moment data, cannot supply the missing
+physical-time estimate.

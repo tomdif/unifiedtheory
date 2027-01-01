@@ -1,0 +1,302 @@
+DIRECT SCALAR LOW-BAND LOCALIZATION NEAR STABLE CRITICAL FIELDS
+2026-11-15. Analytical result for the finite-volume SU(2) Wilson measure.
+Not Lean formalized. The physical continuum Yang--Mills mass gap is UNPROVED.
+
+FOLLOW-UP: PhysicalLowBandConditionalLocalization.txt now derives direct
+localization for the actual PHYSICAL transfer band using the stationary
+ground-state path law. Fixed-block conditional negative-Hessian events
+have a paid exponential-in-beta bound, and low-energy time-shift control
+transfers it to physical state weights. Joint local limits of those
+weights are stable as well. This does not bound stable-sector overlaps
+or turn the scalar-band conclusions below into a physical mass gap.
+
+FOLLOW-UP: BoundaryProjectiveDiameter.txt also constructs a rectangle of
+flat, classically stable boundary fields whose center-neutral transfer
+diameter diverges along beta=4N^4. This is not the physical logarithmic
+coupling trajectory. It shows that merely restricting all boundary
+arguments to flat fields does not give a bound uniform in both parameters
+for the unrestricted global projective metric. Weighted physical L2
+contraction and contractible local responses are not ruled out.
+
+FOLLOW-UP: ConditionalSweepAndPhysicalBoundary.txt controls whole sequences
+of actual single-link conditional projections with band error sqrt(r alpha/3),
+where r is the maximum per-link update count, without a volume factor.
+It also proves that reflection-compatible interior innovations are OS-null:
+the physical state remains in the retained boundary response. This does
+not suppress the stable-sector contribution left open below.
+
+1. Result and its exact scope
+Use the product unit-S3 metric, the periodic four-dimensional Wilson action
+S=sum_p(1-Re H_p), and mu_beta=Z^-1 exp(-beta S) Haar. All side lengths
+are at least4. Let A0=d_mu^*d be the scalar auxiliary generator, and let
+Pi=1_[0,alpha](A0), 0<=alpha<=2. The same estimates hold for any reducing
+subspace of this band, including the centered gauge-invariant band.
+
+For a fixed nonempty finite set B of links, let H_B be the compression of the bare
+Wilson Hessian to real variations supported in B. Include every incident
+plaquette; no boundary term is discarded. Both H_B and the forces on B
+depend only on a finite collar X_B of link variables. Put
+ K_(B,c)={lambda_min(H_B)<=-c}, 0<c<=24, R=c/192.
+There is a finite beta0(B,c), independent of the ambient lattice volume
+and of exterior link values, for which
+ ||1_(K_(B,c)) Pi||^2 <= 2^(-j),
+ j=floor[R sqrt(c beta)/64], beta>=beta0(B,c).              (1)
+The norm is the operator norm on L2(mu_beta). The collar must embed
+without accidental periodic identifications; every fixed B does so for
+all sufficiently large side lengths. Empty events need no threshold.
+
+At every fixed link l, for beta>=1,
+ ||1_{|grad_l S|>=r} Pi||^2 <=2 exp(-beta r^2/96).           (2)
+These are SCALAR band bounds. There is no division by a scalar eigenvalue,
+no replacement of a gradient weight by a scalar weight, and no assumption
+that a band superposition is an eigenfunction. Constants are included.
+
+Consequently every joint infinite-volume/weak-coupling local limit of
+the probabilities |f|^2 mu_beta, where ||f||=1 and f belongs to this band,
+is supported on stationary Wilson fields whose Hessian is nonnegative
+on EVERY compactly supported real variation. There is no condition on
+the relative rates at which the volume and beta tend to infinity.
+This sharpens the index-at-most-one conclusion for one-form weights,
+but concerns a different weight. It does not assert that the stable
+fields are flat, or that the scalar projection norm of an arbitrary
+local observable tends to zero.
+
+2. Scalar force control and the invariant-band moment argument
+Write Q0(f)=integral |df|^2 dmu. Completing a derivative square at a
+specified link l, and retaining nonnegative derivatives at other links,
+gives for every scalar f in the form domain
+ Q0(f)>=(beta^2/4) integral r_l^2 |f|^2 dmu-9 beta||f||^2,
+ r_l=|grad_l S|.                                          (3)
+Indeed Delta_l S=3s_l, where s_l is the sum of the real holonomies of the
+six incident plaquettes and s_l<=6. In Haar coordinates u=Z^-1/2
+exp(-beta S/2)f, the link contribution is
+ integral [|grad_l u|^2+(beta^2 r_l^2/4-beta Delta_l S/2)|u|^2].
+Dropping its first term proves(3). No one-form Hessian matrix is present.
+
+The Wilson Hessian has diagonal block s_l I, eighteen mixed neighbors
+of block norm at most1, and hence |dr_l|^2<=6^2+18=54 in the Lipschitz
+sense. This is the same full-action bound as in LowStateForceTails.txt.
+
+For this fixed link define
+ M_p=sup_(f in range Pi, ||f||=1) integral r_l^(2p)|f|^2 dmu.
+These numbers are finite because r_l<=6. Band invariance and ||A0 Pi||
+<=alpha<=2 imply, for h=r_l^p,
+ |<A0 f,h^2 f>|<=||h A0 f||||h f||<=2 M_p.
+The scalar multiplier identity has no mixed-component error:
+ Q0(hf)=Re<A0 f,h^2 f>+integral |dh|^2 |f|^2 dmu.          (4)
+Use(3), (4), and |dh|^2<=54 p^2 r_l^(2p-2) to obtain
+ M_1<=36/beta+8/beta^2,
+ M_(p+1)<=(36/beta+8/beta^2)M_p
+                         +(216 p^2/beta^2)M_(p-1), p>=1. (5)
+At r_l=0 use Lipschitz approximation; all quantities are bounded at
+fixed volume, so the form-domain multiplier limit is legitimate.
+
+For beta>=1 put X_p=beta^p M_p. Then X_0=1, X_1<=44 and
+ X_(p+1)<=44 X_p+216p^2 X_(p-1).
+Induction gives X_p<=48^p p!, since
+ 48(p+1)-44-(216/48)p=4+(87/2)p>0.
+Summing nonnegative moments gives, for0<=t<1/48,
+ sup_(unit f in range Pi) integral exp(t beta r_l^2)|f|^2 dmu
+                                      <=1/(1-48t).        (6)
+Choose t=1/96 and use Markov's inequality to prove(2). The supremum over
+the invariant band, rather than just an energy bound for a trial state,
+is essential to the higher-moment argument.
+
+3. Reverse one scalar derivative near a negative direction
+At p in K_(B,c), choose a unit real vector E supported in B with
+Hess S_p(E,E)<=-c. Freeze its coefficients in the product left-invariant
+frame. It is divergence-free and satisfies nabla_E E=0. Complete E to
+an orthonormal left-invariant frame on the entire product group.
+
+Under the unitary map f -> u=Z^-1/2 exp(-beta S/2)f, the scalar form
+is the sum of the squared operators E_j+(beta/2)E_j S. For the chosen E,
+ ||[E+(beta/2)ES]u||^2
+  =||[E-(beta/2)ES]u||^2-beta integral Hess S(E,E)|u|^2.
+Thus if Hess S(E,E)<=-c/2 on the support of f,
+                         Q0(f)>=(c beta/2)||f||^2.        (7)
+All other derivative squares remain nonnegative. In particular this
+argument works for a scalar function depending on every exterior link.
+
+In the same fixed frame, the Wilson word bounds give
+ ||H_B(U)-H_B(p)||<=96 d_(X_B)(U,p).
+Only collar variables enter this difference; the bound is independent
+of the number and the values of exterior variables. With R=c/192, the
+chosen E still has Hess S(E,E)<=-c/2 on the radius-R ball about p.
+
+4. Pay for the configuration-space cover
+Take an R/8 net of K_(B,c) in its compact collar space, with J centers
+in K_(B,c). At every center use a Lipschitz bump equal to1 on radius R/2,
+supported in radius R, with derivative at most4/R. Their squares sum
+to at least1 on the R/4 tube about K. Square-normalize there. The sum
+of the squared derivatives of the resulting partition is at most
+                         C_B=16J/R^2.
+The scalar IMS identity and(7) yield, for functions supported in this tube,
+ Q0(f)>=(c beta/2-C_B)||f||^2
+        >=(c beta/4)||f||^2 when beta>=4 C_B/c.            (8)
+The cover uses only SU(2)^(number of collar links). One may bound J by
+a packing number of that fixed compact space. This proves that the
+threshold is uniform in ambient volume. Neither the threshold nor J
+is asserted uniform when B grows or c shrinks.
+
+5. A supremum over the band closes the localization iteration
+Set
+ S(s)=sup_(unit f in range Pi)
+          integral_{dist(X_B,K)<=s}|f|^2 dmu <=1.
+Use a scalar distance cutoff chi equal to1 through s, zero at and beyond
+s+t, with |dchi|<=1/t. Take s+t<R/4. Since A0 maps the band into itself,
+ ||chi A0 f||<=alpha sqrt(S(s+t)),
+ ||chi f||<=sqrt(S(s+t)).
+Equations(4) and(8) therefore imply
+ (c beta/4) S(s)<=(alpha+t^-2)S(s+t).                    (9)
+This is a supremum inequality. It does NOT assert the generally false
+pointwise bound <A0 f,chi^2 f><=alpha||chi f||^2.
+
+Choose t=4/sqrt(c beta), and beta>=16 alpha/c. The coefficient on the
+right after division by c beta/4 is at most1/2. Iterating
+j=floor[R/(16t)] times stays strictly inside the R/4 tube and gives
+ S(0)<=2^-j S(jt)<=2^-j.
+For alpha<=2, beta0=max(1,4C_B/c,32/c) suffices. This proves(1).
+
+6. The exact scalar overlap consequence
+Taking adjoints in(1) gives ||Pi 1_K||=||1_K Pi||<=2^(-j/2).
+Thus a scalar source supported in K satisfies
+                         ||Pi F||^2<=2^-j ||F||^2.       (10)
+For any F, the directly justified estimate is only
+ ||Pi F||<=2^(-j/2)||1_K F||+||1_(K^c)F||.               (11)
+The second term is essential. Most Wilson probability at large beta can
+lie in the allowed stable region, and(11) supplies no suppression there.
+
+If P=1_(0,alpha](A0) in the centered GI sector and PF is nonzero, the
+normalized scalar g=PF/||PF|| obeys all the preceding localization bounds.
+This conclusion concerns the distribution |g|^2 mu. It does not bound
+the normalization ||PF||, since it allows g to live in stable regions.
+In particular it does not establish the thermodynamic overlap hypothesis
+of LocalObservableSpectralBridge.txt, which is at fixed cutoff/beta.
+
+7. Localization near the local stable critical set
+In the finite collar space define
+ C_B={grad_l S=0 for every l in B, H_B>=0}.
+Let O be any open neighborhood of C_B. If O is not the entire collar
+space, continuity and compactness give a positive eta such that on O^c
+ max(max_(l in B) r_l, [-lambda_min(H_B)]_+)>=eta.
+If C_B is empty the same argument applies to the whole collar space.
+The event O^c is contained in the union of |B| force events and the
+negative-Hessian event with margin eta. Hence, for sufficiently large
+beta depending only on B and O,
+ ||1_(O^c) Pi||^2
+ <=2|B| exp(-beta eta^2/96)
+        +2^(-floor[(eta/192)sqrt(eta beta)/64]).           (12)
+This is direct concentration of the scalar low-band weights near C_B,
+with no volume factor. If the complement is empty the conclusion is
+immediate and no eta is needed.
+
+8. Joint local limits are stationary and stable
+Periodically extend a lattice field to Z4. Compactness of the countable
+product of SU(2) spaces gives local weak subsequential limits of
+sigma_(N,beta)=|f_(N,beta)|^2 mu_(N,beta), ||f_(N,beta)||=1,
+along any N,beta->infinity with f in the band above.
+
+Equation(5) makes the second moment of every fixed local force tend to
+zero. Its square is a continuous cylinder function. Countably many links
+therefore have zero force almost surely under any such limit. This means
+stationarity under finite-support variations; no infinite total action
+is being assigned a value.
+
+For a fixed B and rational c>0 the probability of lambda_min(H_B)<=-c
+tends to zero by(1). The strict event lambda_min(H_B)<-c is open and
+local, so the Portmanteau inequality passes its zero bound to the limit.
+Exhaust the lattice by finite blocks and use rational c. Almost surely
+H_B>=0 on every block. Any compactly supported negative variation would
+contradict one of these statements. Thus all such limits are stable.
+This proof requires no translation invariance or gauge invariance of f.
+
+9. The band-supremum argument also sharpens one-form localization
+The extra16/(c beta) term in RootedLowIndexLimit.txt(1) is unnecessary
+if the supremum over the band is taken AFTER summing the spatial cells.
+Retain that note's component cutoffs h_i, compressed negative events K_i,
+collar distances, overlap bound D=7^4, and one-form radius R1=c/576.
+Define, for E1=range1_[0,alpha](H1), alpha<=2,
+ T(s)=sup_(unit omega in E1)
+       sum_i integral_{dist(X_i,K_i)<=s} h_i^2 |omega|^2 dmu <=D.
+The cutoffs and the sets K_i are fixed independently of omega. Applying
+Cauchy--Schwarz in the DIRECT SUM over cells and using band invariance,
+ |sum_i <H1 omega,chi_i^2 h_i^2 omega>|<=alpha T(s+t).
+The derivative cost is at most t^-2 T(s+t). The full mixed-Hessian
+error, retained exactly as in that note, is at most9 beta D/L^2.
+Its paid local coercivity thus gives
+ T(s)<=[4alpha/(c beta)+4/(c beta t^2)]T(s+t)+36D/(cL^2).
+With t=4/sqrt(c beta), beta>=16alpha/c, and
+j1=floor[R1 sqrt(c beta)/64], iteration yields
+                 T(0)<=D[2^-j1+72/(cL^2)].                (13)
+All rooted and fixed-location comparisons in the previous note apply.
+The previous bound remains valid; (13) removes its algebraic band error
+at the cost of a slightly weaker exponential constant. Its 2x2 example
+still disproves a pointwise eigenstate cancellation. Taking a supremum
+over the invariant band, as done here, is a different argument.
+
+10. Polar normalization clarifies what gradient control can and cannot do
+At each fixed finite volume, define J=d A0^(-1/2) on centered scalars.
+Its closure is an isometry: J^*J=I, ||Jf||=||f||, and H1 J=J A0.
+Thus omega=JPF belongs to the one-form low band and
+                         ||omega||=||PF|| exactly.
+The operator norm of J is1 even when the first scalar eigenvalue is tiny.
+This is a useful normalization, and(13) applies to omega after division
+by its norm. However, J is nonlocal. The exact source pairing is
+ ||PF||^2=<JF,JPF>,
+and support of dF does not imply support of JF. Neither the isometry nor
+one-form localization controls the part of JF in the allowed region.
+The direct scalar argument above avoids this small-divisor/locality
+tradeoff for the excluded events, but not for all local sources.
+
+11. An explicit check against overinterpreting stable concentration
+Consider ONLY AS A COMPARISON MODEL the circle diffusion with
+ S(theta)=sin^2(theta), mu_beta proportional to exp(-beta S)dtheta,
+ A=-d^2/dtheta^2+beta S'(theta)d/dtheta.
+Its only stable critical points are0 and pi, both strictly nondegenerate
+minima with S''=2. Set f(theta)=clip(2cos(theta),-1,1). This Lipschitz
+form-domain function has zero mean by theta -> theta+pi symmetry.
+Its derivative is supported where |cos(theta)|<1/2, where S>=3/4,
+and |f'|<=2. The total transition length is2pi/3. Consequently
+ integral |f'|^2 exp(-beta S)dtheta <=(8pi/3)exp(-3beta/4).
+For beta>=1, the two arcs of radius1/(2sqrt(beta)) about the minima
+have total length2/sqrt(beta), f^2=1, and beta S<=1/4. Thus
+ integral |f|^2 exp(-beta S)dtheta >=2exp(-1/4)/sqrt(beta).
+The Rayleigh principle gives the rigorous auxiliary gap upper bound
+ lambda_1(A)<=(4pi/3)exp(1/4)sqrt(beta)exp(-3beta/4).       (14)
+All low-band localization near strictly stable critical points is
+compatible with this vanishing gap.
+
+More directly, for the centered P=1_(0,alpha](A), fixed alpha>0,
+ ||P f||^2>=||f||^2-Q(f)/alpha.
+The probability concentrates at the two minima, ||f||^2->1, and(14)
+makes Q(f)->0. Hence ||P f||->1. The same holds for the fixed smooth
+observable cos(theta), because ||cos(theta)-f(theta)||->0 in this measure.
+Thus scalar stable-set concentration need not suppress even a smooth
+observable's low-band overlap. This is an exact logical test of that
+inference, not a Yang--Mills counterexample. In particular the known
+connectedness of the flat Wilson set is a distinction that this toy
+model does not address; soft collective motion also still needs control.
+
+12. Remaining physical obstruction and validation
+The remaining scalar sector consists of locally stable critical fields
+and their soft collective fluctuations. The flat field is allowed; its
+classical transverse Hessian has compact Rayleigh quotients <78/L^2,
+as proved in RootedLowIndexLimit.txt. Stability alone supplies no positive
+large-scale coercivity. These classical variations are not physical
+quantum excitations and do not disprove the Yang--Mills mass gap.
+
+Nothing here proves vanishing overlap for the full family of centered,
+properly normalized local physical observables. Nor is beta0(B,c)
+controlled for physical-size blocks whose lattice size grows as the
+cutoff is removed. The auxiliary generator A0 is not the physical
+transfer Hamiltonian. A physical exponential heat bound with a common
+positive mass has not been derived.
+
+scripts/probe_yang_mills_scalar_low_band.py checks exact SU(2) Haar
+integration-by-parts/reversal identities for polynomial test functions,
+the full Wilson single-link trace and force derivative bounds against
+independent quaternion word jets, invariant-band Cauchy estimates for
+noncommuting finite matrices, and the recurrence constants. These checks
+also evaluate the comparison-model integrals against the proved bound(14).
+They do not compute actual Wilson low eigenstates, establish the compactness
+argument by numerical sampling, or constitute a Lean formalization.

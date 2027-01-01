@@ -1,0 +1,283 @@
+When can a nearly Abelian collar obstruct the physical Wilson gap test?
+19 November 2026
+
+1. An estimate in the original homogeneous Gibbs measure
+
+Use the positive four-dimensional isotropic SU(2) Wilson measure on a
+finite periodic lattice, with coefficient b>=1 on the fundamental
+half-trace and sides large enough for the boxes below. Let h_i=I-E_i
+where E_i is the true conditional refresh of link i given all other
+links, and let H=sum_i h_i. This bounded auxiliary generator admits
+a separate comparison to the physical transfer. Write E(psi)=<psi,H psi>.
+
+For a box of side L, mark M separated links in its pinned exterior
+on a positive face, with one wholly exterior plaquette per mark.
+Choose one common root and retained paths in that face transporting
+all these plaquettes to the root. No path or other chosen plaquette
+uses a given mark. Denote the transported plaquette holonomies by Q_j.
+Write B_box=sum_j Im(Q_j) Im(Q_j)^T in the root frame. Declare the
+box bad if lambda_min(B_box)<c_0 M/b, with an absolute small c_0>0.
+The flag is gauge invariant and depends only on actual pins. The
+marks lie in one color of a fixed proper coloring of the link
+interaction graph (at most 19 colors). Each box may use a different
+color. A family with M>=c L^3 is available for all sufficiently
+large boxes: take spaced parallel marks on the outward tangential
+plane, with their plaquettes away from the rim. The four links of
+each such face are among the pins entering spatial or temporal
+plaquettes of the box. A removed mark has a three-edge bypass, so
+one can connect all bases inside the pin plane while avoiding the
+marks. Keep the most numerous global color and discard surplus marks.
+
+For the weighted box refresh H_v=sum_i w_(v,i) h_i of
+FiniteWilsonBoxTestAtFixedPhysicalSide.txt, let S1=sum_v w_(v,i).
+For any unit eigenmode H psi=lambda psi with 0<lambda<=1 one has
+
+  sum_(v,i) w_(v,i) ||1_bad(v) h_i psi||²
+              <= C b exp(-c M) S1 lambda.                           (1)
+
+The constants do not depend on volume, b, L, the eigenvalue or the
+size of the wavefunction. The same inequality holds in the limit on
+any normalized approximate eigenvectors at each fixed finite torus.
+Thus the error is relative to the full refresh energy even if that
+energy is arbitrarily small. The mechanism is exponential control of
+the number of conditional fluctuations on an entire color class.
+A small probability for the bad event in the vacuum would not on
+its own give (1).
+
+2. Exponentially weighted conditional fluctuations
+
+This step works for any finite sum of orthogonal projections h_i with
+noncommutation graph of degree at most d-1, taking here d=19. For
+a color C put X=sum_(j in C) h_j. Its summands commute. Put
+u=d^(-1)log(1+1/(8 sqrt(d))) and B=exp(uX). For every i let X_i
+sum the projections in C among i and its graph neighbors. The rest
+commutes with h_i. Thus B h_i B^(-1)=B_i h_i B_i^(-1), B_i=exp(uX_i).
+If J_i=1_(X_i>0), then J_i<=X_i and sum_i J_i<=d X<=d H.
+Both B_i-I and B_i^(-1)-I take any v to a vector of norm at most
+eta ||J_i v||, eta=1/(8 sqrt(d)).
+
+Expand the real part of <B_i v,h_i B_i^(-1)v> about <v,h_i v>.
+Summing the two cross terms by Cauchy-Schwarz and the last error
+term by the projection contraction yields, for all v,
+
+ |Re <v,B H B^(-1)v> - E(v)|
+       <= (2 eta sqrt(d)+eta² d) E(v) < E(v)/2                     (2)
+
+when E(v)>0, with zero error on the kernel. For v=B psi and exact
+eigenvalue lambda<=1, this gives E(v)<=2 lambda ||v||². The scalar
+inequality exp(y)<=1+y exp(y) for y>=0 gives
+||v||²<=1+2u<Xv,v><=1+4u lambda||v||². At d=19, 4u<1/2, so
+E(v)<=4 lambda. Finally, the triangle inequality in the direct sum
+over links gives
+
+ sum_i ||exp(uX) h_i psi||²
+  <= exp(2ud)(1+eta sqrt(d))² E(v) <= 7 lambda.                    (3)
+
+Here ||B_i h_i B_i^(-1) v||<=exp(ud)(||h_i v||+eta||J_i v||).
+For approximate eigenvectors with residual tending to zero, the
+error in the eigenvalue use of (2) tends to zero: at each fixed
+finite torus B is bounded. First take this residual limit, then
+use (3) with its volume-independent constants. This order avoids
+assuming a volume-independent norm bound for exp(uX).
+
+3. Conditional product and the actual Wilson curvature event
+
+Given links off any set S of noncofacial marks of one color, the
+marks are conditionally independent. Each true link law is tilted
+Haar on S^3 with concentration k<=6b. The transported Q_j is an
+orthogonal transform of that link on this fiber. For every fixed
+unit n in R^3, uniformly in k, tilt direction, and exterior,
+
+      Pr(|n.Im Q_j|<=2 kappa/sqrt(b) | exterior) <= p<=1/16         (4)
+
+by taking absolute kappa small. For completeness the normalized
+density rho proportional to exp(k v.q) has
+int |grad sqrt(rho)|²=(3k/4) int v.q rho <=9b/2, by integration
+by parts on S^3 and Delta(v.q)=-3 v.q. Haar measure on the strip
+|A.q|<=1/2 has coordinates with uniformly comparable density and
+normal derivative to dt d(area on S^2). The elementary one-dimensional
+Sobolev bound on this strip gives
+int_(|A.q|<=delta) |g|² <= C delta ||g||_2 (||g||_2+||grad g||_2).
+Apply it to sqrt(rho) and A given by the transported linear functional.
+This proves (4) at the thermal width even when conditioned staples
+cancel. Equivalently use the single-spin estimate in
+CurvatureFramesUnderTheLowStateWilsonGradientMeasure.txt, section 2.
+
+Here is a product bound retaining the exponential in (3). Let D_j be
+the indicator of the strip in (4), X_S=sum_(j in S) h_j, and let
+delta=1-exp(-2u), k=delta/2, z=log(1+k). On one conditional factor
+E_j projects onto constants. For a unit vector write t for the norm
+of its centered part. Then
+
+ <v, exp(-u h_j) exp(z D_j) exp(-u h_j) v>
+       <=1-delta t²+k(sqrt(p)+t)²
+       <=1+k p delta/(delta-k) =1+2pk.
+
+This uses exp(zD_j)=I+kD_j. Tensor products on the conditional
+fiber and the exponential bound for an indicator give, for M marks,
+
+ ||1_(sum D_j>=M/2) exp(-u X_S)||²
+       <= exp(-z M/2) (1+2pk)^M <= exp(-c_1 M).
+
+Indeed z>=2k/3 and 2p<=1/8. All inequalities hold on arbitrary
+conditional fibers, with a common c_1>0. If lambda_min(B_box)
+<kappa² M/(2b), at least half the marks have
+|n.Im Q_j|<=kappa/sqrt(b) for some unit n. A deterministic net
+of mesh kappa/sqrt(b) on S^2 has at most C b elements; since
+|Im Q_j|<=1 this yields the enlarged strip (4) for a net direction.
+Summing squared norms over the net gives
+
+               ||1_bad exp(-u X_S)||² <= C b exp(-c_1 M).           (5)
+
+For each offset of a link i in a translated box v, apply (5) to
+h_i psi. The squared norm of exp(uX_S) h_i psi is <=the squared
+norm for the global color, since its commuting sum dominates X_S.
+Partition by the possible colors and use (3), which sums over all
+links. Summing over offsets with the weights w proves (1):
+for each spatial offset and link direction it suffices to sum the
+bound over all links, costing at most a fixed factor of four and
+the number of colors. Dependencies among different boxes never
+enter this estimate.
+
+4. Finite-box consequence for the physical transfer
+
+Take the tent weights and S1,S2,T1,T2 exactly as in
+FiniteWilsonBoxTestAtFixedPhysicalSide.txt. Let delta_good be any
+nonnegative common lower bound for the conditional weighted box
+refresh gap on the exterior pin configurations where
+lambda_min(B_box)>=kappa² M/(2b). On the complementary pins use
+only positivity. If epsilon=min(1,C b exp(-c M)), then the gap
+of H above the constants is at least max(0,gamma), where
+
+ gamma=min(1, (S1/S2)[(1-epsilon)delta_good-(12T1+3T2)/S1]).        (6)
+
+Indeed the flag is pinned, so it commutes with H_v and every
+weighted interior h_i. On each good fiber H_v²>=delta_good H_v.
+The translated-square inequality gives
+S2 H²>=sum_v H_v²-(12T1+3T2)H. Test it on a normalized sequence
+of approximate eigenvectors for any 0<lambda<=1. Equations
+(1) and sum_v H_v=S1 H give (6) after division by lambda.
+At finite regulator strict positivity of the Gibbs density on the
+compact torus gives a positive refresh gap, e.g. by comparison
+with product Haar. Taking the bottom positive spectrum is legitimate.
+
+In the temporal period limit the physical comparison from section 2
+of the cited finite-box note yields, when gamma>0, for a centered
+excitation of energy E,
+
+                 E >= (1/a) sqrt(gamma/[2K(18²+gamma)]),
+
+where K is the fixed number of refresh colors per temporal parity
+in that comparison. The box premise must be uniform over the
+periodic tori under consideration. At a fixed positive physical
+side aL, M>=c L³ makes the loss in (6) smaller than any power
+of a if b=O(log(1/a)); delta_good<=1 since a single-coordinate
+test has weighted quotient at most one. The purely geometric
+threshold is still asymptotic to 45/(2 L²). A positive excess
+of order a² on these good pins suffices.
+
+This removes all exactly flat collars and any collar whose transported
+plaquette axes lie in a single color subspace of rank <=2, together
+with the stated thermal neighborhood, from the required pinned test.
+A lower bound for delta_good exceeding the threshold for homogeneous
+weak coupling is still missing. The rank condition acts on color
+vectors and does not prove relaxation of all singlet functions.
+Continuum OS existence is also a separate requirement.
+
+5. Haar averaging long boundary loops in the energy of a slow mode
+
+There is another form of the pinned test using the original, unsmeared
+holonomies around macroscopic loops in the pin face. Choose r loops
+there with at least m private links traversed once in each loop.
+All selected links belong to one proper color, each loop avoids the
+private links of the others, and connectors use only retained links.
+Joint tests may be gauge invariant and may depend arbitrarily on other
+retained links Y (all coordinates except the private links).
+These are constraints on the placement, not independence under the
+original Wilson measure. A long rectangular side admits a constant
+fraction of its links as marks. For several loops a periodic
+direction/parity coloring can be used with parallel marked strides.
+Use aligned tori for this choice.
+
+Write U_1,...,U_r for the holonomies expressed in the chosen frames.
+Consider any real |A(U,Y)|<=1 with int A(u,Y) du=0 under independent
+Haar for the r group arguments and every Y. For a normalized
+approximate eigenmode of the full refresh with 0<lambda<=1, on
+the same box/offset schedule as before,
+
+ |sum_(v,i) w_(v,i) <h_i psi,A_v h_i psi>|
+     <= C r exp[-c m/(1+b)] S1 lambda + o(1).                       (7)
+
+The error o(1) is taken at fixed torus along the approximate eigenmode.
+In (7) one may choose A independently for each pair (v,i); hence it
+also bounds the corresponding sum of absolute discrepancies. The
+claim compares the joint holonomies and the other pins to independent
+Haar holonomies with the same energy-weighted marginal on those other
+pins. A rare conditioning on Y is not divided out.
+
+First condition on all links off the selected set S of one color.
+In these fibers E_j integrates the jth link alone under its true
+tilted Haar law. Write T_S=exp(-uX_S), using section 2. Expand it
+as the average of products E_I over random subsets I of marks,
+selecting each with probability 1-exp(-u). Use independent subsets
+I,J on the two sides of the multiplication operator A. For
+D=I intersect J, the remaining projections have norm at most one and
+
+                 E_D A E_D = E[A | complement of D] E_D.
+
+On each loop, the conditional law of its product after integrating k
+private links of D has total variation distance from Haar <=C
+exp[-c k/(1+b)] in the dual sup norm convention. Indeed the true
+conditional one-link density is a left or right translate of
+exp(t Re q) / z_t with 0<=t<=6b. Inversion or deterministic intermediate
+multipliers change only the translations since the normalized kernel is
+central. At degree j>=1 its Fourier multiplier in absolute value is
+I_(j+1)(t)/I_1(t)<=exp[-c j/(1+b)], uniformly, interpreted by continuity
+at zero. This follows from the adjacent-ratio estimate in section 5
+of PairedWilsonObserversAndUnobservedShapeTree.txt (or the Bessel
+recurrence when t<=1). For k>=1+b times a sufficiently large fixed
+constant, summing (j+1)^2 exp(-c jk/(1+b)) proves the claim in sup
+norm of densities; for smaller k the dual total variation is <=2.
+Distinct loops are independent conditional on the complement of D.
+Hence the conditional residual is at most C sum_l exp[-c k_l/(1+b)].
+Here k_l is binomial with at least m trials and parameter
+p_0=(1-exp(-u))². Taking the mask averages yields
+
+             ||T_S A T_S|| <= C r exp[-c' m/(1+b)].                  (8)
+
+This is a bound on all vectors, with Y frozen if desired; no moment
+or positivity assumption on A was used. The constant c' includes p_0.
+Conjugate the estimate back on h_i psi at cost
+||exp(uX_S)h_i psi||². As in (5), the sum is paid by (3) for the full
+color. This proves (7), including complex tests with a fixed absolute
+factor. The vacuum conditional convolution by itself would not allow
+the h_i psi factors to depend on the private links.
+
+For example, suppose that for the conditional box refresh gap there
+is a lower bound d(u,Y) in [0,1] whenever the actual pin data produce
+these arguments. All dependence on the untested private links must
+be covered by this lower bound. Suppose only that int d(u,Y)du>=delta_av
+for all other pins Y. Then in (6) the factor (1-epsilon)delta_good
+can instead be replaced by
+
+                   delta_av - C r exp[-c m/(1+b)].                  (9)
+
+Apply (7) to d minus its conditional Haar mean. In a useful geometry
+m is proportional to L, and the additive cost is o(a^k) for every
+fixed k when aL stays fixed and b=O(log(1/a)), even for polynomial r.
+In particular, if there are enough such loops, arbitrary poor box
+behavior restricted to a Haar-rare set of coarse boundary holonomies
+costs its Haar fraction times the tested gap scale, plus the error
+in (9). The premise still tests the remaining fine pin data. Bare long
+Wilson loops randomize by perimeter fluctuations also in models with
+different infrared spectra, so their Haar distribution supplies no
+lower bound on delta_av by itself.
+
+The same removal of bad pins applies to the stronger reflected
+threshold in ReflectedBoxesForTheSamePinnedWilsonGap.txt. Apply
+the bounds above separately on each of its 16 reflected schedules
+and average; (1) and (7) cost the same absolute error. Its
+sufficient leading coefficient at fixed physical side is 5/4.
+AnOpenWilsonLineBelowTheReflectedBoxThreshold.txt gives an actual
+counterexample to passing that threshold on rank-good pins in the
+growing mesoscopic range L<=b^(1/100).

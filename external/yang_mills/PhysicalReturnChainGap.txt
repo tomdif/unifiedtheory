@@ -1,0 +1,221 @@
+REMOVING RARE BOUNDARY EVENTS WITHOUT AN ADDITIVE MASS-SCALE ERROR
+2026-11-16. Analytical comparison for the actual physical transfer law.
+Not Lean formalized. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Result and what remains open
+Let P be the actual Wilson ground-state Markov operator on L2(pi),
+pi=h^2 Haar, and let Q=P^s, s>=1. Its physical time spacing is tau=sa.
+Assume a boundary event A satisfies
+                 Q 1_A <= b <1 pointwise.                 (1)
+Write G=A^c, and take all restricted L2 norms initially with the
+UNNORMALIZED restrictions of pi. Define the exact return operator on G:
+ Q_ret=Q_GG+Q_GA(I-Q_AA)^(-1)Q_AG.                         (2)
+It includes all excursions through A. It is a positive self-adjoint
+Markov operator with invariant probability pi_G=pi|G/pi(G).
+
+Let gamma be the gap of I-Q on mean-zero states, and g the gap of
+I-Q_ret. The same statement holds in the gauge-invariant or additionally
+center-neutral sectors when A is invariant under those symmetries.
+Then 0<=g<=1 and
+ F(g,b) <= gamma <= g,
+ F(g,b)=[1+g-sqrt((1-g)^2+4bg)]/2
+       =2g(1-b)/[1+g+sqrt((1-g)^2+4bg)].                   (3)
+In particular
+                  (1-sqrt(b))g <= gamma <= g.            (4)
+For small g, F(g,b)=(1-b)g+O(g^2). Thus a small g need not compete
+with an ADDITIVE error of size sqrt(b).
+
+This improves the sufficient criterion in section10 of
+PhysicalLowBandConditionalLocalization.txt. That note's estimate
+||T^s-P0||<=||G(T^s-P0)G||+2sqrt(b) remains valid, but its additive
+error is avoidable by retaining the exact return excursions and their
+stationary measure. A lower bound on g itself is still UNPROVED at the
+required physical scale. Equation(3) is a comparison, not a gap proof.
+
+2. The return operator is standard; keep its actual weights
+The block expression(2) is the usual stochastic complement / censored
+chain construction. A primary reference for that framework is C. D.
+Meyer, Stochastic Complementation, Uncoupling Markov Chains, and the
+Theory of Nearly Reducible Systems, SIAM Review31(1989),240--272,
+https://doi.org/10.1137/1031050 .
+We give the needed estimates below rather than assume a gap theorem
+for this constructed chain. No novelty claim is made for the framework.
+
+By reversibility, the substochastic Q_AA is self-adjoint. Its row sums
+are at most b, so the weighted Schur bound gives ||Q_AA||_2<=b. One
+can also prove this directly from conditional Jensen and reversibility:
+ ||Q_AA f||_2^2 <= b integral_A Q_AA(|f|^2)dpi
+                  <=b^2||f||_2^2.
+Consequently the inverse in(2) exists and its Neumann series converges
+in operator norm. Set
+                   H=(I-Q_AA)^(-1)Q_AG.                  (5)
+This H is a harmonic extension operator, not the physical Hamiltonian.
+Its nonnegative kernel satisfies H1_G=1_A, because
+Q_AG 1_G=(I-Q_AA)1_A. Thus Q_ret 1_G=1_G. Detailed balance follows
+from the adjoint block relations. The true stationary law is pi_G.
+
+Because Q>=0 as a Hilbert-space operator, Q_GG>=0, and
+Q_GA(I-Q_AA)^(-1)Q_AG>=0 as well. Thus Q_ret>=0, and its spectrum is
+contained in[0,1]. In Haar-L2 coordinates the SAME expression is
+ T_ret=(T^s)_GG+(T^s)_GA[I-(T^s)_AA]^(-1)(T^s)_AG.        (6)
+Its ground vector is h_G/||h_G||, not an arbitrary restricted reference
+weight. The Doob transform of(6) is exactly(2).
+
+3. Uniform control of the extension and excursion clock
+The adjoint of H in the restricted pi inner products is
+H*=Q_GA(I-Q_AA)^(-1). Positivity and(1) imply
+ (I-Q_AA)^(-1)1_A<=1_A/(1-b),
+                  H*1_A<=b/(1-b) on G.
+Since H is a Markov kernel from A to G, Jensen gives
+        ||H u||_(pi|A)^2<=b/(1-b)||u||_(pi|G)^2.         (7)
+
+Starting at any configuration in G, let L>=1 be the number of Q steps
+until the next visit to G. Each of the first n steps must be in A for
+L>n, so(1) and the Markov property give
+ Pr(L>n)<=b^n, n>=1; E L<=1/(1-b).                      (8)
+For theta>=0 with b exp(theta)<1, the same tail bound gives
+ E exp(theta L)<=(1-b)exp(theta)/(1-b exp(theta)).
+The return process does have a different random clock. The spectral
+comparison below pays for it; one must not identify a return step with
+a physical time step without that comparison.
+
+4. Exact Dirichlet decomposition
+For any f, first subtract its pi_G mean on G. This changes neither
+the full variance nor either Dirichlet form. Write
+ u=f|G, integral_G u dpi=0,
+ v=f|A-Hu,
+ x=||u||_(pi|G), y=||v||_(pi|A), k=sqrt(b/(1-b)).
+Completing the block square gives the exact identity
+ <f,(I-Q)f>_pi
+ =<u,(I-Q_ret)u>_(pi|G)
+              +<v,(I-Q_AA)v>_(pi|A).                   (9)
+The identity retains every cross-boundary term. By the trace gap and
+||Q_AA||<=b, its right side is at least
+                         g x^2+(1-b)y^2.               (10)
+By(7) and the definition of variance as the best constant subtraction,
+ Var_pi f <=||f||_pi^2
+           =x^2+||Hu+v||_(pi|A)^2 <=x^2+(kx+y)^2.       (11)
+Here f denotes the shifted function; it need not have zero full mean.
+
+The largest uniform number lambda for which
+ g x^2+(1-b)y^2 >=lambda[x^2+(kx+y)^2]
+is the smaller generalized eigenvalue of
+ D=diag(g,1-b), M=[[1+k^2,k],[k,1]].
+Since det M=1 and (1-b)(1+k^2)=1,
+             det(D-lambda M)=lambda^2-(1+g)lambda+g(1-b).
+Its smaller root is F(g,b). Combining(9)--(11) proves gamma>=F.
+This proof works for complex functions using real parts in the block
+square and the norm triangle inequality in(11).
+
+For the reverse comparison, take pi_G-centered u and its harmonic
+extension f=(u,Hu). Then the second term of(9) vanishes. For ANY
+constant c, ||u-c||_(pi|G)^2=x^2+pi(G)|c|^2>=x^2, so
+Var_pi f>=x^2. Its full Rayleigh quotient is therefore at most the
+trace quotient. Taking the infimum gives gamma<=g.
+
+In an invariant sector, Q, multiplication by1_A, H and constant
+subtraction all preserve that sector. The same argument applies
+without importing non-invariant test functions.
+
+5. A convenient multiplicative form and the continuum limit
+Put r=sqrt(b). Substitute lambda=(1-r)g in the quadratic above:
+ lambda^2-(1+g)lambda+g(1-b)=r(1-r)g(1-g)>=0.
+This lambda lies below the smaller root (the larger root is>=1),
+which proves(4). The endpoint cases follow by continuity.
+
+Suppose tau_a=s_a a->0 and uniformly in spatial volume the return gap
+obeys g_a>=1-exp(-tau_a m0), while b_a->0. Then monotonicity of F in g
+and (4), or the explicit formula, gives
+ liminf_a [-log(1-gamma_a)]/tau_a >=m0.                  (12)
+For example, use the lower bound (1-sqrt(b_a))(1-exp(-tau_a m0))
+inside -log(1-x). Its ratio to tau_a tends to m0.
+No condition b_a=o(tau_a^2), b_a=o(tau_a), or beta-to-a comparison
+stronger than b_a->0 is needed for THIS removal step.
+For each fixed positive m*<m0, sufficiently small cutoffs therefore
+satisfy the desired physical rate m*, IF the return-gap hypothesis holds.
+This implication does not establish that hypothesis or the passage of
+the physical spectral inequality to the reconstructed continuum theory.
+
+If tau_a approaches a fixed positive tau and g_a has a uniform lower
+bound g0>0, then F(g0,b_a)->g0, giving the corresponding rate
+-log(1-g0)/tau. Keeping a fixed physical slab does not resolve the
+unproved lower bound on its actual return gap.
+
+6. Relation to the previous compressed operator
+Let R=Q-|1><1| on L2(pi), with pi a probability, and compare operators
+on L2(pi|G). Put
+ C=G R G=Q_GG-|1_G><1_G|,
+ R_ret=Q_ret-|1_G><1_G|/pi(G).
+Then
+ R_ret-C=E-[pi(A)/pi(G)]|1_G><1_G|,
+ E=Q_GA(I-Q_AA)^(-1)Q_AG.
+The operator E is positive and its row sum is Q_GA1_A<=b. Hence
+0<=E<=bI. Also pi(A)=integral Q1_A dpi<=b, and the rank-one operator
+subtracted above has norm pi(A)<=b. Therefore
+                     ||R_ret-C||<=b.                   (13)
+There is no replacement of the true vacuum projector. This also shows
+why simply normalizing a truncated state and discarding return paths
+would be an incomplete argument.
+
+7. Apply the hypothesis to actual Wilson boundary events
+PhysicalLowBandConditionalLocalization.txt proves in the actual
+stationary Wilson path law that, for a central spatial link e,
+ A_e,c={sum of its four spatial Re plaquettes<=-2-c}, 0<c<=2,
+                    P1_(A_e,c)<=exp(-beta c).
+Thus (1) holds for every s>=1 with b=exp(-beta c). Temporal links
+and the two temporal plaquettes at e remain in this statement.
+
+For a union of M such events the justified bound is only
+b<=min(1,M exp(-beta c)); this may fail to be useful uniformly in volume.
+For a POSITIVE DENSITY event, the proved six-color estimate instead gives
+ A={at least rho M bad links},
+ b=exp[-(M/6)D(rho||exp(-beta c))], rho>exp(-beta c),
+on even spatial tori. This can be useful uniformly in M. Its complement
+still permits isolated defects and collective modes. These two event
+choices must not be confused.
+
+The generated return kernel(2) includes paths of every excursion length.
+It need not have a finite-range Wilson form. Neither single-link
+conditional Poincare estimates for the original Wilson action nor its
+strong-coupling bounds can simply be asserted for this return kernel.
+The remaining inequality is explicitly
+ Var_(pi_G) u <=g_a^(-1)<u,(I-Q_ret)u>_(pi_G),
+                  g_a>=1-exp(-tau_a m0),                (14)
+on the chosen centered physical sector, with constants uniform in volume
+and cutoff. Equation(14) remains UNPROVED.
+
+8. Two exact comparisons delimit what the argument establishes
+(a) Let a slow two-state chain have eigenvalues1,q and let an independent
+refresh coordinate have rare probability p. Their product has physical
+gap gamma=1-q and satisfies Q1_A=p, where A is the rare coordinate.
+Its return operator on the two good states is
+ Q_ret=(1-p)Q_slow(I-p Q_slow)^(-1),
+with excited eigenvalue (1-p)q/(1-pq) and gap
+                    g=(1-q)/(1-pq).
+Thus gamma/g=1-pq->1-p as q->1. The leading small-gap factor1-b in(3)
+cannot be replaced by a uniformly larger factor using hypothesis(1)
+alone. The slow eigenvalue remains arbitrarily close to1 even as p->0.
+This comparison is not a Wilson counterexample.
+
+(b) Small STATIONARY probability alone is insufficient. On states
+G={+,-}, A={r}, take pi=((1-p)/2,(1-p)/2,p). From either good state,
+refresh uniformly in G with probability1-r and enter A with probability
+r=p epsilon/(1-p). From A, stay with probability1-epsilon and jump
+uniformly to G otherwise. For0<epsilon<=1-p this is reversible and
+positive, with eigenvalues1,0,1-epsilon/(1-p). Its return chain is the
+uniform refresh on G and has gap1, but the full gap is epsilon/(1-p).
+Taking p->0 and epsilon=p^2 gives a vanishing full gap. Here
+sup Q1_A=max(r,1-epsilon) approaches1: hypothesis(1) correctly detects
+the long-lived rare trap. Vacuum rarity must not replace conditional
+rarity in this argument.
+
+9. Verification and status
+The accompanying probe checks the exact generalized-eigenvalue identity,
+the multiplicative factor, explicit return kernels and stationary laws,
+the full Dirichlet square with complex functions, the excursion clock,
+and comparison spectra. Random finite kernels include nonuniform ground
+weights; product and rare-trap examples have exact symbolic formulas.
+None of these finite comparison spectra are Wilson transfer spectra.
+No physical mass or new Lean verification is claimed. The advance is
+a sharper, scale-compatible removal of events satisfying(1); the stable
+collective-state inequality(14) remains the unresolved target.

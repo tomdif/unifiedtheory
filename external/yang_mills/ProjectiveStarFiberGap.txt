@@ -1,0 +1,315 @@
+THREE-DIRECTION COLLECTIVE CONTROL IN A NEAR-FLAT WILSON PATCH
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical intermediate estimates, not Lean verified or a novelty claim.
+
+1. RESULT AND SCOPE
+For a vertex x of a periodic four-dimensional SU(2) lattice with
+all sides at least4, let C_x be its eight incident links. Right
+multiply every stored link in C_x by the SAME q in SU(2). This is
+a three-dimensional collective update, not independent resampling
+of eight links. Product Haar measure disintegrates into Haar measure
+on its free SU(2) orbits. The exact Wilson conditional density is
+
+             exp(-beta q^T A q) Haar(dq), q in S3,          (1)
+
+for a real symmetric4-by-4 matrix A retaining all24 touched faces.
+Gauge-invariant observables restrict to antipodally even functions
+of q: changing q to-q is a center-valued gauge transformation at x.
+
+Suppose an orbit has a representative for which EVERY link in the
+24 touched faces lies within quaternion chord distance delta<=1 of
+identity, in one fixed gauge. Then its conditional even-sector gap,
+in the UNIT-S3 parameter metric, obeys
+
+             gamma_orbit >= (23/6) exp(-640 beta delta^2). (2)
+
+This is an actual conditional Wilson estimate, uniform in the
+volume, with no Gaussian replacement. In particular, at
+delta=1/sqrt(640 beta)<=1 it gives gamma_orbit>=23/(6e).
+The orbit's INDUCED product metric is8 times the unit-S3 metric;
+its corresponding gap lower bound is23/(48e), not23/(6e).
+
+The estimate controls all three collective directions together.
+CutRotationGap.txt already controlled each one-dimensional cut
+rotation, but did not establish the gap of this full SU(2) fiber.
+Equation(2) is restricted to the stated near-flat patch. It does
+not give a global gap of the interacting star-update process.
+
+There is a second exact fiber theorem: a quadratic sphere tilt with
+two equal pairs of eigenvalues has even-sector gap>=4, independently
+of the separation between the pairs. It covers coherent directional
+rotations of Abelian backgrounds, including StableFluxHolonomy.txt.
+It does not require positivity of the normal Hessian of that field.
+
+2. AN AXIAL QUADRATIC TILT: A UNIFORM EVEN-SECTOR GAP
+For k>=0, consider exp(k x^2) Haar on S3, with
+q=(x,sqrt(1-x^2)n), n in S2. We prove
+
+           gamma_even(exp(k x^2) Haar) >=23/6.           (3)
+
+This does NOT hold for the unrestricted sector: the two opposite
+peaks can give slow odd functions. The antipodal restriction is
+essential, not a discretionary removal of a physical state.
+
+Write s=1-x^2. The x density is proportional to sqrt(s) exp(k x^2).
+S2 spherical harmonics separate the positive generator into
+
+ A_l u=-s u''+(3x-2kxs)u'+l(l+1)u/s.                   (4)
+
+Antipodal evenness requires u(-x)=(-1)^l u(x). For l>=2, the
+angular energy alone is at least6 times the squared norm.
+
+For l=1 use the half interval0<x<1, where u(0)=0, and the positive
+comparison function h=x sqrt(s)/(1+k x^2). Put z=k x^2. Direct
+differentiation gives
+
+ (A_1 h/h-4)(1+z)^2
+    = (k-z)[2(z-1/2)^2+7/2]
+      +2(z-2/3)^2(z+1/3)+100/27 >=0.                  (5)
+
+Here0<=z<=k. The weighted ground-state identity therefore gives
+the entire l=1 sector a lower bound4. At x=0, both a regular odd
+u and h vanish linearly. At x=1, both have the usual sqrt(s)
+behavior. The boundary term s sqrt(s) exp(kx^2)(h'/h)u^2 vanishes
+at both ends. Form-domain approximation extends the inequality.
+
+For l=0, a nonconstant even eigenfunction f has derivative u=f',
+which is odd and nonzero. Differentiating its eigenvalue equation
+gives B u=lambda u, where
+
+ B=-s d^2+(5x-2kxs)d+(3-2k+6kx^2).                    (6)
+
+B is symmetric in weight s^(3/2) exp(k x^2). Choose
+h=x/[1+(2k/3)x^2]^2 and now put z=(2k/3)x^2. Exactly,
+
+ (B h/h-23/6)(1+z)^2
+                  =4k(z-1)^2+(7z-5)^2/6 >=0.         (7)
+
+The ground-state boundary term again vanishes: u,h vanish linearly
+at0, while at1 u,h are finite and the coefficient is s^(5/2).
+The k=0 case is included. Thus every nonzero l=0 eigenvalue is
+at least23/6. Smooth compact ellipticity gives the usual complete
+spectral decomposition; combining the three sectors proves(3).
+
+No numerical eigenvalue estimate is used to prove(3). The constant
+23/6 is a sufficient lower bound, not a claimed optimal constant.
+
+3. TWO EQUAL PAIRS: AN INDEPENDENT UNIFORM BOUND
+After a rotation and a constant shift, a paired quadratic density
+is exp(-k t), with
+
+ q=(sqrt(t)cos phi,sqrt(t)sin phi,
+             sqrt(1-t)cos psi,sqrt(1-t)sin psi),
+ 0<=t<=1, k real.
+
+Haar measure is uniform dt dphi dpsi. The round metric gives energy
+
+ 4t(1-t)|partial_t f|^2
+                  +|partial_phi f|^2/t+|partial_psi f|^2/(1-t).
+
+Antipodal evenness allows precisely Fourier pairs(m,n) with m+n
+even. For each nonzero pair, |m|+|n|>=2, and
+
+       m^2/t+n^2/(1-t)>=(|m|+|n|)^2>=4.                (8)
+
+In the angularly constant sector, the weighted interval inequality
+from ConditionalPairAndStar.txt applies to the log-concave density
+exp(-k t): Var u<=(1/2) E[t(1-t)(u')^2]. Its radial gap in the
+present metric is at least8. Orthogonality proves
+
+               gamma_even(paired quadratic tilt)>=4.  (9)
+
+The constant4 is sharp over this class: as k tends to+infinity,
+the polynomial q_3^2-q_4^2 has Rayleigh quotient tending to4.
+This proof includes the collapsing-circle limits; it does not
+approximate the normal directions by an independent Gaussian.
+
+4. COMPUTABLE CERTIFICATES FOR A GENERAL QUADRATIC FIBER
+Let a1<=a2<=a3<=a4 be the eigenvalues of A in(1). Bounded density
+comparison on the EVEN subspace, with the same round metric, gives
+
+ gamma_even >=(23/6) exp[-beta(a4-a2)],                 (10)
+ gamma_even >=4 exp[-beta max(a2-a1,a4-a3)].            (11)
+
+For(10), retain the a1 eigendirection and replace the other three
+eigenvalues by a2. Up to a constant its density is the axial law
+in(3), with k=beta(a2-a1)>=0. The residual quadratic has range
+[0,a4-a2]. For(11), replace each adjacent eigenvalue pair by its
+mean. The residual has eigenvalues +/- (a2-a1)/2 and
++/- (a4-a3)/2, so its oscillation is max(a2-a1,a4-a3).
+
+For clarity, the comparison loses exp(osc V), not its square:
+choose the reference-law mean as a trial centering constant in
+the perturbed variance and compare the density once in variance
+and once in energy. The ratio of its maximum to minimum is
+exp(osc V). Antipodal symmetry preserves the function space.
+
+These are sufficient computable bounds. A coupling-independent
+gap for every possible four-eigenvalue quadratic is NOT proved.
+
+5. THE ACTUAL LOCAL STAR: THE SPLITTING IS QUADRATIC IN DISTANCE
+For the vertex-star cut, every touched face contains exactly two
+selected links, hence its trace is homogeneous quadratic in q
+and its quaternion conjugate. Constants are represented by |q|^2.
+At the identity field,12 of the24 faces have holonomy1 for every q;
+the other12 have trace Re(q^2). Thus, for the touched action,
+
+                 A0=diag(0,24,24,24).                 (12)
+
+Write the nearby links as U_e(t)=exp(t X_e), with |X_e|<=r on
+every touched link,0<=t<=1. Other links can be arbitrary: their
+faces do not change with q. Let A(t) be the exact quadratic matrix.
+For a product of four unit factors, its second derivative in t has
+norm at most (sum_e |X_e|)^2<=16r^2. The same bound holds with
+inverse factors and with the inserted q and q^-1. Taylor's formula
+therefore gives
+
+ A(1)=A0+A'(0)+E,             ||E||_op<=192r^2.         (13)
+
+The first derivative has only the off-diagonal scalar/vector block:
+
+                 A'(0)=[0 b^T; b 0_(3x3)].            (14)
+
+Indeed at q=1 every reference plaquette is central, so the first
+action variation vanishes. At ANY purely imaginary unit q, the
+reference holonomies are also all+1 or-1. The same first variation
+vanishes for every such q. A quadratic form with these restrictions
+has exactly the shape(14).
+
+Only the12 faces with reference trace Re(q^2) contribute to the
+first derivative. On each its absolute value is bounded by
+4r |Im(q^2)|=8r |q_0| |Im q|. It follows that
+
+                         |b|<=48r.                    (15)
+
+The eigenvalues of A0+A'(0) are lambda_-,24,24,lambda_+, where
+lambda_+=(24+sqrt(24^2+4|b|^2))/2. In particular,
+lambda_+-24<=|b|^2/24<=96r^2. The min--max eigenvalue comparison
+in(13) now proves for the ACTUAL matrix, without dropping E,
+
+                      a4-a2<=480r^2.                  (16)
+
+If |U_e-1|<=delta<=1, then |X_e|=2 asin(|U_e-1|/2)
+<=2delta/sqrt(3). Equations(10) and(16) prove(2).
+The loss is beta delta^2. A crude direct density comparison to
+the identity field would instead retain a beta delta loss.
+
+The assertion is about an entire orbit if it contains one such
+representative: replacing the representative multiplies q on one
+side, an orthogonal transformation of R4 preserving the eigenvalues.
+A fixed gauge change gives the same theorem for the conjugated
+update. A configuration-dependent gauge choice is NOT silently
+identified with a Haar-preserving fixed update.
+
+6. APPLICATION TO THE NONFLAT ABELIAN STATIONARY FAMILY
+On an even periodic lattice, the set of all direction-mu links is
+a vertex cut. Apply the same common right SU(2) rotation to it.
+If the background links all lie in one quaternion U(1), every
+touched plaquette, after cyclically moving its factors, has trace
+
+                 Re[V q W q^-1], V,W in that U(1).
+
+Writing its common imaginary axis as n, the action is a constant
+plus a multiple of n.Ad_q n. Since
+n.Ad_q n=1-2|q_perpendicular_to_span(1,n)|^2, the quadratic matrix
+has two equal eigenvalue pairs. Equation(9) therefore applies to
+the actual three-dimensional conditional, for any Abelian link
+angles, including the stable flux and its soft-holonomy transition.
+
+For a direction cut of |C| links, the induced metric is |C| times
+the unit-S3 metric. Thus this theorem supplies4/|C|, not a
+volume-independent kinetic rate for a winding-direction update.
+For the N4 field in StableFluxHolonomy.txt, |C|=256.
+
+7. THE LARGER FIBER STILL HAS A SMALL-FORCE RESPONSE OBSTRUCTION
+The fixed-circle example in StarOverlapAndResponse.txt extends to
+the FULL SU(2) orbit. Thus replacing the circle by the new larger
+fiber does not by itself bound its pointwise exterior response.
+
+On the4^4 lattice set
+ z_(y,mu)=(-1)^[y_mu sum_(nu!=mu)y_nu], U_e=z_e 1,
+and take the star at x=(1,0,0,0). Every original force is zero.
+Use the three plaquettes, specified by (base;plane),
+
+ p=((0,0,0,0);01), p'=((1,0,0,3);13), p0=((0,0,0,0);02),
+
+and exterior links e=((0,1,0,0);0), f=((1,0,0,3);1).
+They share no face, neither is in the star or p0, and each is in
+only its designated touched face. Right multiply both e and f by
+exp(-k_axis t), keeping every other link central.
+
+Under an arbitrary common star quaternion q, the two affected
+traces are exactly opposite:
+
+ Re H_p=Re[q^2 exp(k_axis t)],
+ Re H_p'=-Re[q^2 exp(k_axis t)].
+
+The other nonconstant touched traces have equal positive and
+negative multiplicities. The ENTIRE conditional action is therefore
+constant in q, for every t. Its actual fiber measure is Haar and
+its even-sector gap is8, independently of beta and t.
+
+The GI observable F=Re H_p0 is independent of e and f and restricts
+to F(q)=2q_0^2-1. Vary e alone by a further right exp(k_axis h),
+holding the matched link f fixed. Up to a q-independent constant,
+the action derivative is
+
+             d_e S=-sin(t) F(q)-cos(t) 2q_0 q_k.
+
+Haar S3 has E q_0^2=1/4, E q_0^4=1/8, and the mixed odd moments
+vanish. Consequently Var F=1/4 and Cov(F,2q_0 q_k)=0. Differentiating
+the actual conditional expectation P gives the exact formula
+
+                   d_e(PF)= (beta/4) sin(t).           (17)
+
+All full-lattice forces remain bounded by2|t|. To see this, each
+modified link's staple is unchanged and remains zero. For every
+other link, each of the two mixed Hessian blocks has norm at most1;
+integrate along the two link rotations from the force-zero field.
+Thus, for beta>=1 and t=beta^(-3/4),
+
+ beta max_l |grad_l S|^2 <=4 beta^(-1/2) ->0,
+                  |d_e(PF)| >= beta^(1/4)/8 ->infinity. (18)
+
+The same conclusions that limited the earlier circle example apply:
+these are nonflat configurations with negative plaquettes, not actual
+low eigenstates and not near-identity positive-plaquette patches.
+The calculation does not refute gauge-averaged or state-weighted
+response control. It does refute deriving a pointwise uniform
+response bound for this full fiber from small forces and a good
+conditional spectral gap alone.
+
+8. WHAT THIS DOES NOT CLOSE
+The local result has fixed support and a temperature-scale patch,
+but there is no proved estimate placing all relevant low-state
+gradient weight in such patches, or covering the other small-force
+configurations by equally useful updates. Even a favorable fiber
+gap on every orbit would still leave the interacting conditional
+expectations and the global variance to control.
+
+For a GI F, (2) controls its conditional variance by its THREE
+collective derivatives on that fiber. It does not imply a reverse
+global variance inequality by summing over vertices. The known
+near-flat neighboring-block correlation obstruction is still present.
+
+In particular, this note proves neither a global Wilson diffusion
+gap nor a physical heat-correlation bound D_psi exp(-m t). It does
+not extend the earlier0.32203 full auxiliary coupling window. The
+physical construction remains granted; continuum scaling and the
+global nonperturbative estimate remain separate open obligations.
+
+Verification is recorded in tmp/ym-next-projective-star-audit.txt
+and scripts/probe_yang_mills_projective_star.py. Its finite Ritz
+values are upper estimates used as diagnostics, not lower-bound
+certificates. Equations(5),(7),(8),(13)-(16) provide the analytical
+lower bounds. No full low eigenstate or continuum mass is computed.
+
+Follow-up: BalancedCenterLowStateControl.txt controls a fixed-radius,
+gauge-invariant neighborhood of the balanced central response family
+in section7 under the ACTUAL low-eigenstate gradient weight. Its
+tail is2^(-floor(sqrt(33beta/512))), uniformly in volume and fixed
+component-to-patch assignment. It pays both the response-squared
+cost and componentwise cutoff mixing. The pointwise divergence in
+section7 remains true; its weighted contribution on that neighborhood
+now tends to zero. Complementary coercivity and physical scaling
+remain unproved.

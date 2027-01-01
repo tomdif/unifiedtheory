@@ -1,0 +1,231 @@
+Conditional Gaussian smoothing for the full overlapping Wilson plaquette count
+19 November 2026
+
+This is an analytical finite-regulator result for the original homogeneous
+SU(2) Wilson law. It does not prove a physical mass gap. The count below
+contains EVERY spatial 12-plaquette, not just a separated sample.
+
+1. Setup and the actual marked input
+
+Use a spatial torus of side N>=8, V=N^3, coupling b, and infinite lattice
+time. Let P=exp(-aH) be the stationary Perron-normalized Wilson transfer
+on the physical Hilbert space, with stationary probability pi. Retain
+the original temporal connectors when conditioning individual links.
+All constants below are independent of b,N and endpoint amplitudes.
+They may depend on the fixed target v>0; b must exceed a v-dependent
+constant. No uniformity as v tends to zero or infinity is claimed.
+
+For an original two-tick path mark A write K[A] for the kernel defined by
+
+ <f,K[A]g> = E_pi[conj(f(X_-1)) A g(X_1)].
+
+Thus K[1]=P^2 and K[F(X_0)]=P M_F P. This includes all magnetic factors,
+temporal gauge integrations and the original Perron normalization.
+
+The only collective Wilson input is the appendix of
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt, equations (7)-(8).
+For every deterministic set D of distinct spatial faces on the middle
+cut, with A_D=sum_(p in D)(1-Re U_p), it implies
+
+       ||P exp(b A_D/8) P|| <= exp(C_0 |D|),       C_0=63.          (1)
+
+Here Re is half the defining trace. The cited stronger half-tick
+sandwich yields (1) by an additional contraction on either side.
+Its proof uses the original rectangular closed-cell Wilson moment and
+then takes the time period to infinity at fixed spatial regulator.
+It permits arbitrary spatial parity on the stated nondegenerate tori.
+The good-row/bad-row device in section 5 of
+WholeNeutralWilsonCutsFromAdjointSlabsAndOccupationPressure.txt is used
+below with the same constants. No boundary-conditioned chessboard
+estimate and no replacement of the retained marginal are assumed.
+
+Put
+
+ W = sum_(all spatial 12 faces p at time 0)
+                        1_{b(1-|Re U_p|)<=v}.                     (2)
+
+Each summand is an adjoint observable. The absolute value is essential
+to this definition. There are V summands.
+
+2. Exact conditional decomposition despite the overlapping faces
+
+Choose m>=c_* V direction-1 spatial links at time zero so that no
+action face contains two chosen links. A fixed-spacing packing or
+bounded-degree greedy selection gives an absolute c_*>0. Let R contain
+both outside spatial cuts, the temporal connectors, and all unchosen
+middle links. These are all the remaining variables of the two-tick slab.
+
+Given R, the chosen links are independent. Each has its TRUE Haar
+density exp(h_e.q)/Z(|h_e|), with |h_e|<=6b. Each chosen link occurs
+in exactly two of the counted 12-faces, and no counted face contains
+two chosen links. Therefore, exactly,
+
+                  W = W_R + sum_(e=1)^m Y_e,                       (3)
+
+where W_R is R-measurable, Y_e is the number of successful tests among
+those two incident faces, and Y_e takes values in {0,1,2}. The Y_e are
+conditionally independent. This accounts for all overlaps in (2).
+
+Use one incident face p_e as a distinguished face, and change the Haar
+coordinate of the private link to its holonomy q. The other counted
+face has half-trace q.v_e for some R-measurable unit quaternion v_e,
+up to an immaterial sign. Thus its target set is another pair of
+antipodal caps. The conditional field still has norm at most 6b.
+
+Fix K_0=2080, so K_0/32=C_0+2. Call a row good when its conditional
+probability of b(1-|Re q|)<=K_0 is at least 1/4. Let G be the event
+that at least m/2 rows are good. These are conditions on R alone.
+
+3. Both count outcomes have a uniform price on a good row
+
+There is eta_v>0 such that every good row, at sufficiently large b,
+satisfies
+
+           Pr(Y_e>=1 | R)>=eta_v,    Pr(Y_e=0 | R)>=eta_v.
+           Consequently Var(Y_e|R)>=eta_v^2.                       (4)
+
+Here is a geometric proof that also handles arbitrary relative
+positions of the TWO counted-face caps. For t=|h_e|, the S^3 Haar
+normalizer satisfies Z(t) comparable to exp(t)/(1+t)^(3/2), by radial
+integration about its mode. Thus its density is at most C(1+t)^(3/2).
+The large-cap set at K_0 has volume at most C(K_0/b)^(3/2). Goodness
+forces t>=c_(K_0)b for large b. Radial Gaussian tails then put more
+than 7/8 of the probability within D_(K_0)/sqrt(b) of the mode.
+Since the large caps have mass at least 1/4, the mode lies within
+C_(K_0)/sqrt(b) of one of their centers, denoted z=+1 or -1.
+
+On every ball within C_(K_0,v)/sqrt(b) of z the normalized density
+is bounded below by c_(K_0,v)b^(3/2). Indeed t<=6b bounds the loss
+in exp(h_e.q), and the upper normalizer bound gives its prefactor.
+A ball of radius sqrt(v/b)/2 about z lies inside the first target
+set and has Haar mass at least c_v b^(-3/2). This proves success.
+
+For simultaneous failure put r=sqrt(v/b). At small r, place three
+balls of radius r/10 with centers exp_z(10r n_j), using three
+orthonormal tangent directions n_j. Their centers are separated by
+more than 8r. All three balls miss the target caps about +/-1,
+whose angular radii are at most 2r on the fine tail. Each of the
+two target caps associated with the second face can meet at most
+one of these three balls. At least one ball therefore misses BOTH
+face target sets. It stays in the same fixed scaled neighborhood
+of the mode and has probability at least c_v>0 by the preceding
+density lower bound. This proves the second assertion in (4).
+Finally Var(Y)=E[(Y-Y')^2]/2>=Pr(Y=0)Pr(Y>=1) for independent copies.
+
+4. The exceptional retained environments cost exponentially in volume
+
+If G fails, more than m/2 rows are bad. Under their conditional product
+law each fails the large-cap test with probability greater than 3/4.
+Even without independence, the elementary mean bound gives probability
+at least 1/2 that at least half these bad rows fail. On that event
+
+              sum_(e=1)^m b(1-Re U_(p_e)) >= K_0 m/4.
+
+Indeed 1-Re q>=1-|Re q|. The distinguished faces are distinct. After
+conditioning R, this probability statement implies the pointwise
+positive-kernel domination
+
+ K[1_(G^c)] <= 2 P 1_{b A_D>=K_0 m/4} P,       D={p_e}.
+
+Markov's exponential bound and (1) give
+
+                    ||K[1_(G^c)]|| <= 2 exp(-2m).                  (5)
+
+Kernel domination is used against absolute values of the two endpoint
+functions, so (5) permits arbitrary signed or complex L^2 endpoints.
+It is not a pointwise probability estimate for every hostile exterior.
+
+5. Uniform Gaussian CDF approximation and anti-concentration
+
+Define the actual conditional mean and variance
+
+ M_R = E[W|R] = W_R+sum_e E[Y_e|R],
+ S_R^2 = Var(W|R) = sum_e Var(Y_e|R).
+
+On G, equation (4) and 0<=Y_e<=2 give c_v V<=S_R^2<=m<=V.
+The Berry--Esseen inequality for independent, not necessarily identical,
+summands states that the Kolmogorov error is at most a universal
+constant times sum_e E|Y_e-EY_e|^3/S_R^3. The numerator is at most
+8m. Hence, uniformly over real z and every retained configuration in G,
+
+ |Pr(W<=z|R)-Phi((z-M_R)/S_R)| <= C_v V^(-1/2).                    (6)
+
+This CDF statement does not require lattice span one: some Y_e can
+take only the values 0 and 2. No total-variation comparison with a
+continuous Gaussian, or with a span-one lattice Gaussian, is asserted.
+
+Let q_z(R)=Phi((z-M_R)/S_R) on G and set q_z=0 on G^c. Conditional
+integration of the private links, followed by (5), proves
+
+        ||K[1_{W<=z}-q_z(R)]|| <= delta_V,
+        delta_V=C_v V^(-1/2)+2 exp(-2c_* V).                       (7)
+
+The same estimate holds with any R-measurable real threshold z(R)
+and a bounded R-measurable coefficient multiplying the difference,
+at cost equal to the coefficient's supremum. The threshold and
+coefficient do not change the conditional laws of the private links.
+
+Subtract two CDFs in (6), using an interval of length h+1 to include
+integer endpoints. For every deterministic real z and h>=0,
+
+ ||P 1_{W in [z,z+h]} P||
+           <= C_v (h+1)/sqrt(V) + 2 exp(-2c_* V).                  (8)
+
+The constants are uniform in the location of the interval. This is
+an estimate for the whole count (2), not for a sparse partial count.
+
+For the true physical projection Pi_E=1_[0,E](H), write a unit band
+vector f=P g with ||g||<=exp(aE). Equation (8) yields
+
+ E_(|f|^2 pi) 1_{W in [z,z+h]}
+       <= exp(2aE)[C_v(h+1)/sqrt(V)+2 exp(-2c_* V)].                (9)
+
+No regularity or size bound on f besides the spectral restriction is
+needed. In particular this covers rare-state superpositions. At each
+fixed physical E on the fine tail, taking an interval of sufficiently
+small fixed multiple of sqrt(V) around the state's own count mean
+proves Var_(|f|^2 pi)(W)>=c_v V, uniformly over these unit states.
+
+At a fixed positive physical side, V is comparable to a^(-3). The
+operator error in (7) is O_v(a^(3/2))=o(a). For B=W/V, an interval
+of width d has probability at most C_v(d sqrt(V)+V^(-1/2)) on fixed
+physical bands, up to the displayed exponential term and heat factor.
+
+6. Physical-clock scope and the retained scalar
+
+For deterministic z the geometry is invariant under time reflection:
+q_z is a gauge-invariant, center-neutral, reflection-symmetric two-tick
+reading in [0,1]. It keeps the full original retained law. In particular
+it is not a Gaussian approximation in which M_R or S_R is replaced
+by its vacuum average. The cutoff-dependent threshold can lie anywhere
+inside the shrinking fluctuation window.
+
+There is also a uniform weak-pressure consequence. For tau=2a, u=tau s,
+s>0 fixed, replace the indicator F_z=1_{W<=z} in its symmetric block
+transfer by q_z. Since exp(uF_z)=1+(exp(u)-1)F_z, (7) costs only
+(exp(u)-1)delta_V in operator norm. The intermediate positive weight
+1+(exp(u)-1)q_z lies between exp(u q_z) and exp(u q_z+u^2/8).
+The positive symmetric kernels have Perron values at least one.
+Their vacuum means differ by at most delta_V. Therefore their centered
+log Perron values, divided by tau, differ by at most
+
+        [(exp(u)-1+u)delta_V+u^2/8]/tau
+                       = O_v(s V^(-1/2)+a s^2).                  (10)
+
+This applies to every threshold uniformly. These are stationary
+long-period Perron pressures, not uncontrolled finite-period trace
+ratios. Equation (10) uses the same original Wilson path between blocks.
+
+The unresolved variable is the dynamics of the conditional mean M_R,
+and potentially of S_R, on the sqrt(V) scale. The retained record
+contains both neighboring cuts and most middle links. Gaussian
+smoothing at the scale sqrt(V) can coexist with persistent fluctuations
+of M_R at that same or a larger scale. Thus (6)-(10) do not give a
+fixed positive-time contraction or a mass gap. They do give an actual
+all-threshold reduction and rule out count atoms or narrower intervals
+carrying large probability on physical low-energy bands.
+
+Verification: the link incidence, the two-cap avoidance argument, the
+conditional Berry--Esseen step and the all-endpoint operator passage
+were independently reviewed analytically. No Lean formalization or
+numerical substitute for these estimates is asserted.

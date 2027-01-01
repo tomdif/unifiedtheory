@@ -1,0 +1,550 @@
+Flat-frame Fisher comparison for heat-prepared Wilson sources
+19 November 2026
+
+1. A differential comparison on the unmodified four-dimensional law
+
+On a finite periodic nondegenerate four-dimensional SU(2) Wilson
+lattice write mu for the probability on original links q with face
+factor exp(b Re U_p), b>=1, Re=Tr/2. Let A be the four Haar frames
+on each face in PositiveIncidenceRepresentationOfTheWilsonPlaquette.txt,
+sections 4 and 5. Their positive joint law has the specified Wilson
+marginal. Write K g(q)=E[g(A)|q], K* f(A)=E[f(q)|A], B=KK*. These
+are contractions between the actual probability spaces. Put L equal
+to the nonnegative weighted Laplacian of mu on the product of round
+three-spheres. Its quadratic form is the mean of the sum of squared
+link gradients, with no division by the number of links. All these
+operators preserve gauge invariance in the appropriate representations.
+There is an absolute D=C b independent of every lattice side such that
+
+        0 <= B <= (I+L/D)^(-1),
+        <f,L(D+L)^(-1)f> <= E Var(f|A).                         (1)
+
+For the proof, the conditional frame density given q is the product
+of the incidence port densities divided by the product of the
+normalized Wilson face weights. Its score is the q-gradient of its
+logarithm. Its conditional covariance matrix is
+
+   I(q)=Hess_q log(prod_p W_p)
+              - E[Hess_q log(prod_(p,e) k(q_e^(-1)z_pe)) | q].
+
+This covariant identity follows by differentiating the normalized
+density twice along product geodesics. The gradient has conditional
+mean zero. Each incidence log Hessian in its own link is >=-C b I
+by the thermal-port bound in section 5 of the cited note. Each link
+has six incidences. Along a product geodesic with edge speeds |v_e|,
+the absolute second derivative of Re U_p is bounded by
+(sum_(e in p)|v_e|)^2 <=4 sum_(e in p)|v_e|^2 by the product rule.
+Thus the first Hessian is bounded above by 24 b I, with the mixed
+derivatives included. Together the two bounds give I(q)<=D I.
+
+For each unit tangent v, the derivative of Kg along v pairs the
+centered g with the directional score. Cauchy-Schwarz and the
+supremum over v give |grad Kg|^2<=D Var(g|q) pointwise. Using an
+operator norm here avoids a factor of the number of links. Integration
+gives ||Kg||^2+||L^(1/2)Kg||^2/D <= ||g||^2. Thus
+(I+L/D)^(1/2)K is a contraction and (1) follows by multiplying its
+operator product inequality on both sides by the inverse square root.
+Start with bounded tests and extend by density and closedness of the
+Dirichlet form. The proof also holds conditional on any fixed
+ordinary exterior, with L on the unfrozen product, retaining every
+face incident on the chosen links. Constants are unchanged.
+
+For example pick a set of links sharing no plaquette, and condition
+on all other original links. Each conditional spin is now a separate
+von Mises-Fisher variable with field h_e=b times the oriented staple
+sum. Its round-gradient gap is >=c(1+|h_e|) uniformly, by
+ConditionalSectorGap.txt, sections 1-3. For any fixed eta>0 keep
+those e with |h_e|>=eta b and additionally freeze the rest. Selection
+depends only on the original exterior of the independent set. By
+tensorization its conditional L has gap >=c(1+eta b). Applying (1)
+fiberwise, then dropping the extra conditioning from the left
+conditional variance, gives for every f
+
+   E Var(f|A) >= c_eta E Var(f|off the selected original links).   (2)
+
+There is no factor for the size of this selected set. The right
+side includes all the other spacetime links. For the full set
+without staple selection the same proof costs c/(1+b).
+In particular (2) applies to an arbitrary signed heat-prepared
+function on a cut without a polynomial or a regularity assumption.
+The size of its actual conditional variance still matters.
+
+2. A local replacement preserving every buffered physical matrix element
+
+If f depends on original links supported on U, K*f depends only on
+frames on the incident faces. Given q, different faces have independent
+frames. Consequently Bf depends only on original links sharing a face
+with U (and U itself). If an original g has disjoint link support from
+f, the conditional product on original links given A gives exactly
+
+       <Bf,g>_mu = <K*f,K*g> = <f,g>_mu.                         (3)
+
+Complex tests use the Hilbert-space inner product. Thus Bf on a
+one-slice source is supported in a three-slice neighborhood. It can
+replace f in correlations across a buffer even when f is a nonlinear
+function of every link on its cut. Also
+
+   ||(I-B)f||^2 <= E Var(f|A),
+   <Bf,L Bf> <= D(<f,Bf>-||Bf||^2) <= D E Var(f|A).             (4)
+
+These follow from 0<=B<=I and the gradient estimate for K with g=K*f.
+In particular this gives a differentiable representative with the
+same separated correlators as the original source, directly from
+one local conditional resampling. The subtracted residual in the
+joint frame space has only coincident-time covariance.
+
+On the finite four-torus there is a related direct decay estimate.
+Suppose L has gap at least ell>0 on a centered symmetry sector
+invariant under B (the full centered sector is allowed), and f
+lies in it. Let d>=1 be the distance of the link supports of f,g
+in the graph joining two links of the same face. Then
+
+   |<f,g>| <= ||f|| ||g|| / cosh(2 d asinh(sqrt(ell/D))).        (5)
+
+For j<=d use (3) repeatedly on B^(j-1)f, whose support is still
+disjoint from g at that step. Thus any degree-d polynomial p with
+p(1)=1 can replace f by p(B)f in the pairing. On this sector (1)
+gives 0<=B<=rI, r=D/(D+ell). Choose
+p(x)=T_d(2x/r-1)/T_d(2/r-1), with T_d the Chebyshev polynomial.
+Its maximum absolute value on [0,r] gives (5). This works across
+any coordinate and also for extended supports. It is conditional on
+the elliptic gap; the degree of the polynomial pays only for the
+number of face neighborhoods separating the two supports.
+
+3. Time-summed physical preparations and a restricted converse test
+
+Fix spatial side N and b, an even time period P, and bounded real
+centered spatial cut function f (center under the period law here).
+Define V_+ and V_- as P^(-1/2) times the sum of f(X_t) with constant
+and alternating signs, respectively. Write sigma_f^2=E Var(f(X_0)|A).
+Given A the original cuts are independent. Stationarity then gives
+
+   <V_+,L(D+L)^(-1)V_+> <= sigma_f^2 <= ||V_-||^2,              (6)
+   ||V_+-B V_+||^2 <= ||V_-||^2,
+   <B V_+,L B V_+> <= D ||V_-||^2.                              (7)
+
+In (6) both signed sums have conditional variance exactly sigma_f^2.
+Equations (4) give (7). B V_+ is explicitly the time sum of the
+three-slice replacements of section 2. This removes the need to
+differentiate the actual heat preparation.
+
+Now use the true normalized positive physical transfer M=exp(-aH);
+choose f centered in its stationary finite-spatial-volume law and
+recenter it in each finite period for (6). Let nu_f be its physical
+energy measure, normalized by ||f||^2. At fixed N,b the limit is
+
+   lim_(P even ->infty) ||V_-||^2/||V_+||^2
+     = [int y dnu_f]/[int y^(-1) dnu_f],  y=tanh(aE/2).          (8)
+
+Indeed the fixed-cutoff transfer is compact, has a simple vacuum,
+and its centered spectrum lies in [0,r_0] for some r_0<1. On the
+time circle decompose each factor M^n and M^(P-n) in the two-point
+trace into vacuum projector and complement. For 1<=n<P the term
+with both on the complement is O_f(r_0^(P-2)) by Cauchy-Schwarz
+for Hilbert-Schmidt operators and ||M||_HS<infinity. The periodic
+mean, partition and endpoint errors have the same exponential
+control up to polynomial factors in P. The limiting zero and pi
+frequency sums of lambda^|n| are (1+lambda)/(1-lambda) and its
+reciprocal. Bounded f suffices, including each bounded bare source
+and every Markov power of it. No rate uniform in N,b is used in (8).
+
+Let q_f be a lower bound on the liminf over even P of the left side
+of (6) divided by ||V_+||^2. For 0<=q_f<1, there is the one-tick
+physical inequality, at this very preparation,
+
+        <f,Mf>/||f||^2 <= (1-sqrt(q_f))/(1+sqrt(q_f)).            (9)
+
+In fact put r=sqrt(q_f). Then (8) gives int(y-r^2/y)dnu_f>=0.
+For 0<y<=1 the following exact remainder is nonnegative:
+
+  2y/(1+y) - 2r/(1+r) - (y-r^2/y)/(1+r)^2
+       = (1-y)(y-r)^2/[y(1+y)(1+r)^2].
+
+Integrating proves (9) since 1-exp(-aE)=2y/(1+y). Equality is
+possible for a single energy. For a same-source heat g(s) use the
+normalized f=exp(-sH/2)f_0, so the left side is g(s+a)/g(s).
+The integral implication, including its pointwise remainder, is
+formalized in PreparedHeatFromWilsonFrequencyMoments.lean.
+Markov powers give this directly at even lattice preparation ticks.
+At fixed regulator (6)-(9) also apply after bounded approximation
+of a stationary L^2 preparation, using the stationary frequency
+forms in (8); any use of the finite-circle liminf requires testing
+the same approximants with their actual circle normalizations.
+
+For example ell>=c D a^2 on the relevant symmetry sector uniformly
+would imply q_f>=ell/(D+ell) and physical decay rate at least
+2 asinh(sqrt(ell/D))/a. It suffices instead to control the restricted
+forms on the actual prepared family, respecting the mesh, volume
+and late-time limits. In the other direction, if f has energy E,
+(7)-(8) exhibit explicit centered four-dimensional functions whose
+relative error from V_+ is at most tanh(aE/2) asymptotically, and
+whose squared gradient divided by ||V_+||^2 is at most
+D tanh^2(aE/2). Dividing by ||B V_+||^2 costs at most
+(1-tanh(aE/2))^(-2). These functions are gauge invariant when f
+is, and retain any cubic symmetry of f. Thus a putative E->0 gives
+an actual low-gradient mode at scale o(b a^2), with its temporal
+support and physical overlap specified. Prior parity-resampling
+estimates work with a different generator (conditional heat baths).
+The comparison above uses the gradient of the unmodified Wilson
+action and has the true signed prepared heat as numerator in (9).
+No lower bound q_f>=c a^2 along the required late Wilson family,
+or construction of the continuum theory, follows here.
+
+4. Locating the required elliptic estimate in finite boxes
+
+Here is a finite-box test using the original gradient operator L. It
+also specifies what must go wrong locally for a very soft physical
+state to evade it. Take an even or odd box width R>=4 in lattice
+units and all torus sides >2R+4. Double the geometric midpoint
+coordinates of each link to obtain integer coordinates x_e on the
+doubled torus. Sum over every integer translate v on that torus.
+Write n=2R, w(x)=min_i(x_i+1,n-x_i)/n on {0,...,n-1}^4 and zero
+outside, periodized. All positive boundary and corner weights are
+at least 1/n. Put L_v=sum_e w(x_e-v)L_e, where L_e is the component
+of the positive mu-weighted Laplacian differentiating only link e.
+Conditional on the exterior this is an elliptic operator on the
+positive-weight links. All incident action faces are kept. Weights
+are constant in configuration space. Let
+
+   s_k=n-2k+2 (k=1,...,R),    S1=sum_k s_k^4/n,
+   S2=sum_k (2k-1)s_k^4/n^2,  T1=sum_k s_k^3/n^2,
+   T2=sum_k (2s_k^3-s_k^2)/n^2,    W=24 T1+12 T2.
+
+For every smooth configuration-space test u,
+
+   sum_v ||L_v u||^2 <= S2 ||L u||^2 + b W <u,L u>.             (10)
+
+Here is the derivation. The integrated Bochner formula expands
+||L_v u||^2 as the sum of the squares of the covariant Hessian
+blocks ef with weights w_e w_f, plus the diagonal sphere Ricci
+terms 2 w_e^2 |grad_e u|^2, minus the Hessian of log mu with the
+same pair weights. This follows by rescaling each factor metric
+by 1/w_e on the positive-weight subproduct, conditionally on the
+other coordinates. The unweighted formula uses w_e=1. After
+adding the translates gives pair weight C(r)=sum_x w(x)w(x+r),
+r=x_f-x_e, while any diagonal weight is S2. Since C(r)<=S2, the
+difference of the squared-Hessian terms contributes with the right
+sign for the upper bound (10), and the Ricci terms cancel.
+
+The remaining mixed Hessian of log mu vanishes except for links
+in a common face. For a single face its mixed block has operator
+norm <=b (differentiate two distinct unit-quaternion factors).
+For an edge direction mu, in its two faces of each transverse
+direction nu there are two parallel neighbors with doubled midpoint
+displacement of two units along nu and four crossing neighbors
+with displacement one unit in each of two coordinates. Write n w
+as the sum of indicators of the nested cubes of sides s_k. After
+a shift by one in j=1 or 2 coordinates, distinct layers still nest;
+for a layer of side s its overlap with its shift has size
+s^(4-j)(s-1)^j. This gives sum w=S1, sum w^2=S2, and S2-C(r)
+equal to T1 or T2 respectively. For two units along a single axis,
+triangle inequality on the shift difference gives S2-C(r)<=4 T1,
+using S2-C(r)=||w(.+r)-w||^2/2. The neighbor row cost is therefore
+at most 6(4 T1)+12 T2=W. Bound each mixed product by half the
+sum of the two squared gradients to obtain (10).
+
+If every one of these pinned weighted box operators has a common
+positive gap delta over its constants, it satisfies L_v^2>=delta L_v.
+Since sum_v L_v=S1 L, (10) gives, on the centered full torus,
+
+      gap(L) >= (S1/S2) [delta - b W/S1].                         (11)
+
+Here S1/n^4->1/10, S2/n^4->1/60, T1/n^2->1/8 and T2/n^2->1/4
+by sums of powers. In fact
+
+  R^2 W/S1 = 15R(12R^2+10R-1)/[2(2R+1)(3R^2+3R-1)] < 15.
+
+The exact positive margin before division and the strict upper
+bound on the actual layer sums are in WilsonMidpointBoxThreshold.lean.
+In particular R^2 W/S1->15. At aR tending to
+fixed physical length, delta>=(15+c)b/R^2 for some fixed c>0
+would suffice at all large R by (5) or (9) on larger tori. This is an
+elliptic test, with different boundary weights and operators from
+the conditional-refresh test in FiniteWilsonBoxTestAtFixedPhysicalSide.txt.
+Compactness alone gives no such excess.
+
+There is an explicit restriction on attempts at much smaller boxes.
+An unrestricted uniform pinned gap is at most 3/(2R). Choose a
+translate for which one vertex has doubled coordinates (1,1,1,1)
+in the box. All eight incident link midpoints lie inside it, and
+one negatively directed incidence corresponds to a positive link e
+with a zero midpoint coordinate in the box. Then w_e=1/(2R).
+A gauge rotation at this vertex preserves every exterior pin and
+acts transitively on q_e. Its pinned marginal is Haar. For the
+test Re q_e the variance is 1/4 and the mean square gradient 3/4,
+with only the one link differentiated. Its weighted Rayleigh ratio
+is exactly 3/(2R). Thus the unrestricted criterion cannot pass if
+R grows but R/b stays below 10 by a fixed margin.
+
+One can remove precisely these gauge degrees of freedom from the
+pinned test. A globally gauge-invariant u, on each pinned fiber,
+is invariant under all vertex rotations fixing the exterior links.
+The weighted operator L_v preserves this invariant fiber subspace
+by covariance of the action and bi-invariance of each link metric.
+For a global gap claim restricted to gauge singlets, the local
+square inequality is only required on that subspace. The same
+proof of (11) then applies to the global invariant space. The
+single-link test just used is absent from that local subspace.
+
+There is also a physical upper ceiling even on the invariant
+criterion. If the stationary finite-spatial-volume transfer has a
+centered singlet with energy <=E0 and delta is uniform in the large
+temporal periods at this cutoff, (8)-(11) imply
+
+   delta <= b W/S1 + (S2/S1) D sinh^2(a E0/2).
+
+When the candidate global lower bound in (11) is nonpositive this
+is immediate; otherwise apply (8) to the physical eigenfunction
+and solve ell/(D+ell)<=tanh^2(a E0/2) for ell. An actual finite
+heat ratio bounded below on a fixed positive physical interval
+already supplies an upper estimate for some contributing energy.
+Thus on subphysical boxes aR->0 with a bounded-energy excitation
+and R->infinity, the scaled excess over R^2 W/S1 is at most
+O((aR)^2). A fixed fractional excess on such boxes would also
+eliminate finite-mass states in a nontrivial massive theory.
+
+A weaker test can ignore pinned slow modes invisible to the physical
+symmetry sector. For any u in the full centered L-band (0,eps]
+in that sector and tau>0, equation (10) implies
+
+  sum_v ||1_(0,tau)(L_v) L_v^(1/2) u||^2 / (S1 <u,L u>)
+       >= 1 - (S2 eps+b W)/(S1 tau).                             (12)
+
+Use ||L_v u||^2>=tau ||1_[tau,infty)(L_v) L_v^(1/2)u||^2 on each
+fiber, and ||Lu||^2<=eps <u,Lu>. If (6)-(8) exhibit normalized
+V_+ with filtered form <eps/(D+eps), its centered L-projection
+onto (0,eps] is nonzero; it retains the sector of V_+. Thus a
+putative E=o(1) gives, on sufficiently long finite tori, modes as
+in (12) with eps=o(b a^2) (choose eps/D above the measured ratio
+by a fixed factor). For R comparable to 1/a and tau a sufficiently
+large fixed multiple of b/R^2, the fraction in (12) is bounded
+away from zero. The missing estimate is on local spectral weight
+or on the pinned box gap at this scale. Existence of some badly
+pinned box alone gives no estimate of that fraction.
+
+The signed Wilson Hessian gives a sharper version on the actual
+candidate modes. For a nonconstant real u put
+
+  eta(u)=sum_p E[|1-U_p| sum_(e in p)|grad_e u|^2]/(6 <u,Lu>).
+
+Here the chord is in unit quaternion coordinates. In (10) and (12),
+for this u one can replace W by
+
+              min(W, 24 T1 + W eta(u)).                           (12a)
+
+To see this let alpha=S2-C(2e_mu) and zeta=T2, the respective
+overlap losses for opposite and adjacent edges on a face. Along
+link geodesics, transport each left-trivialized tangent to the root
+of the face in traversal order, incorporating the inverse sign for
+a reversed edge. The exact perturbed holonomy is then the ordered
+product of four exp(t_e v_e) times U_p with |v_e|=|grad_e u|.
+The mixed Hessian divided by b for two distinct ordered incidences
+is Re(v_e v_f U_p). Its difference from -v_e.v_f is bounded by
+|1-U_p| |v_e| |v_f|. The signed identity contribution to the Bochner
+error is the negative of the face adjacency matrix with neighbor
+weight zeta and opposite weight alpha. Its largest eigenvalue is
+max(alpha,2 zeta-alpha), using the four Fourier modes on the cycle.
+This is at most 4 T1, since 0<=alpha<=4 T1 and zeta<=2 T1.
+The remaining absolute row cost on that face is bounded by
+(alpha+2 zeta)|1-U_p|. Each link has six faces. Summation gives
+24 T1+W eta(u), proving (12a). Real and imaginary parts give the
+same conclusion for complex u with their combined energy weight.
+
+In particular R^2 (24 T1)/S1 -> 15/2. On any sequence of putative
+low modes for which eta(u)->0, the finite-box threshold in the
+weighted energy test (12) is reduced by a factor of two in its
+leading term. This is conditional on the distribution weighted
+by the actual eigenfunction gradients. A vacuum plaquette estimate
+E|1-U_p|->0 on its own does not bound that distribution.
+
+5. A finite numerator test and a massless gauge-field check
+
+For a smooth real cut f at period P>=6 put
+
+  A_f=E |grad f(X_0)|^2,
+  B_f=E (L f(X_0))^2 + 2 E [(L f(X_0))(L f(X_1))].
+
+In this display L acts on the cut function as a function on the
+whole path, so the result can depend on adjacent temporal plaquettes.
+Integration by parts gives <L f(X_0),L f(X_j)>=0 for cyclic
+separation >=2: the derivatives of f(X_0) are on its own spatial
+links, and L f(X_j) uses no such link. Therefore <V_+,L V_+>=A_f
+and ||L V_+||^2=B_f. Cauchy-Schwarz in the spectral measure gives
+
+    <V_+,L(D+L)^(-1)V_+> >= A_f^2/(D A_f+B_f)                  (13)
+
+when A_f>0. The test uses at most two adjacent evaluations of the
+four-dimensional generator and applies after smooth preparation on
+the entire spatial cut. It gives an explicit lower bound in (6).
+The conditional kernel alone has supplied no uniform lower bound
+for (13) relative to the physical late state.
+
+For a check specific to gauge fields, consider the Gaussian Maxwell
+plaquette model on a periodic four-torus. To make its noncompact
+measure a probability, work in the linear space of divergence-free
+edge potentials orthogonal to the constant harmonic modes, with its
+induced Euclidean metric. The action is (b/2)||d q||^2 with d the
+lattice curl. As in the Maxwell control of the incidence note,
+integrate four real incidence ports of variance 1/(4b) subject
+to the oriented zero-sum on each face. The product induces exactly
+this Gaussian action. Given all ports, restricting the Gaussian
+conditional on links to the transverse subspace gives covariance
+(24b)^(-1) times the identity on that subspace: each edge has six
+incidences. No independence of all original coordinate links after
+this global gauge choice is required for this calculation.
+
+The map B on the first Gaussian chaos is therefore I-d*d/24, where
+d*d denotes the curl adjoint times the curl. Indeed B maps linear
+coordinates to linear coordinates by Gaussian conditioning, and the
+residual quadratic form of a linear coordinate v.q is |v|^2/(24b)
+against stationary covariance (b d*d)^(-1). On transverse lattice
+momentum k its eigenvalue is 1-l(k)/24, with
+l(k)=4 sum_i sin^2(k_i/2); the Langevin eigenvalue is b l(k).
+Using complex Fourier coordinates with their conjugate reality
+condition, the transverse identity follows by taking d to be
+exterior multiplication by the Fourier difference vector and d*
+its adjoint. On the square of a real normalized eigenmode, centered
+by its variance, B has the square of the linear eigenvalue and the
+Langevin generator has twice the linear eigenvalue. These follow
+from the conditional second moments of a jointly Gaussian pair
+and the Gaussian generator applied to a quadratic. Equivalently,
+two independent real sine/cosine modes at opposite momenta give a
+translation-invariant centered quadratic by summing their squares.
+A difference with its spatially rotated copy can have cubic shear
+symmetry (choose inequivalent wave-vector directions interchanged by
+the rotation). On growing spatial tori these exact modes approach
+arbitrarily small l(k). Thus neither removal of the Abelian gauge
+zero modes nor passage to the neutral, translation-invariant
+quadratic sector provides the positive volume-uniform local weight
+needed in (12). The non-Abelian Wilson dynamics must enter a proof
+of such a bound.
+
+6. Testing a non-Abelian version of the long-wavelength Maxwell probe
+
+The zero-momentum diagonal shear is odd under the proper spatial
+rotation (x1,x2,x3)->(x2,x1,-x3). Tests depending only on
+proper-rotation-invariant global numbers, including a topological
+charge defined with this symmetry, are orthogonal to it and its
+preparations. Another possible soft probe uses curvature vectors
+at two distant sites joined by a thin adjoint parallel transporter.
+For this probe one can bound the actual low Langevin spectral weight.
+
+Let F=A.Ad(U_path)C with real adjoint vectors A,C, for instance the
+imaginary parts of plaquettes at the two endpoints in their local
+color frames. Freeze all original links except m distinct links J
+appearing once each in the path; require that no face contains two
+of J and that A,C contain none of J. On an edge-simple path away
+from the endpoint stencils one can select a fixed fraction by the
+bounded degree of the co-plaquette graph. Intervening path factors,
+orientations, and both endpoint vectors are fixed on each fiber.
+For m/(1+b) sufficiently large and any eps>=0 the true four-volume
+Langevin spectral projection satisfies
+
+  ||1_[0,eps](L)F||/||F|| <=
+      C [exp(-c m/(1+b)) + sqrt(eps) sqrt(1/m+exp(-c m/(1+b)))]. (14)
+
+In particular at physical path length proportional to 1/a,
+b comparable to log(1/a), and eps=O(b a^2), the right side is
+O(sqrt(b) a^(3/2)). This controls overlap with the actual
+low-gradient modes in (12). It uses the unmodified SU(2) action.
+
+Condition on the frozen links. The remaining links are independent
+von Mises-Fisher spins with concentrations h_i<=6b and arbitrary
+modes. Write R_i=Ad(q_i) or its transpose according to orientation.
+E R_i=r_i O_i where O_i is orthogonal and r_i=I_3(h_i)/I_1(h_i).
+For h=0 use the continuous value. The degree-four multiplier for
+the traceless symmetric square representation of SO(3) is
+s_i=I_5(h_i)/I_1(h_i). For either of these two nontrivial degrees,
+1-multiplier>=c/(1+h_i) by the fixed-order Bessel asymptotic at
+infinity and continuity and strict attenuation on compact h
+intervals. The asymptotic reductions and conditional law are also
+used in LongWilsonGraphHolonomiesAgainstTheFullPhysicalCut.txt.
+Thus |E_J F|<=exp(-cm/(1+b))|A||C|. Since (a.Rc)^2 equals
+[1+2 P_2(a.Rc)]/3 for unit endpoint vectors and P_2 is a normalized
+spin-two matrix coefficient, E_J F^2>=
+(1-2 exp(-c m/(1+b)))|A|^2|C|^2/3. This gives a uniform comparison
+of ||F||^2 with E |A|^2|C|^2 in the stated long-path regime.
+
+On this fiber run each independent stationary round-gradient
+diffusion at time s, with joint generator L_J. Its i-th gap lambda_i
+is >=c(1+h_i). The two-copy matrix obeys
+
+  ||E[R_i(0) tensor R_i(s)]||_op
+    <= r_i^2 + (1-r_i^2) exp(-lambda_i s).
+
+Indeed subtract each mean and pair (R_i(0)^T tensor I)x with
+(I tensor R_i(s))y for unit test vectors x,y in the tensor space,
+using their centered versions. Their squared L^2 norms are both
+1-r_i^2 since R_i is orthogonal. The diffusion contracts on centered
+vector-valued functions componentwise. The product of these bounds
+over the ordered path controls |<F,exp(-sL_J)F>| by
+|A|^2|C|^2 exp[-c m min(s,1/(1+b))], because each individual loss
+is >=c min(s,1/(1+b)). Fixed connector factors are isometries.
+Subtract the fiber mean from F to form F_c. At times s>=1/(1+b)
+continue the preceding centered heat upper bound using the product
+gap >=c, now giving exponential decay in s-1/(1+b). Integrating
+the two time ranges proves
+
+    <F_c,L_J^(-1)F_c>
+      <= C |A|^2|C|^2 [1/m+exp(-c m/(1+b))].
+
+For any unit test u in the full band [0,eps], pair F_c with its
+fiber gradient using Cauchy-Schwarz for L_J and L_J^(-1), then
+integrate the fibers. The total partial gradient cost of u is at
+most <u,Lu><=eps. The preceding mean and second-moment bounds give
+(14) by spectral duality. This argument controls a possible tiny
+low band even if F has substantial ultraviolet energy.
+
+The same bound holds for a sum of n such lines with the first
+exponential term multiplied by sqrt(n), if the private sets J_i
+are disjoint, their union has no cofacial pair, and each summand
+reads only its own private set among that union. Use m as the
+smallest private count. Conditional on the common exterior, the
+centered summands belong to orthogonal subspaces invariant under
+the product fiber diffusion. Their inverse-generator costs add,
+and their variances lower-bound the squared norm of the sum by a
+constant times the sum of endpoint-amplitude squares. Only the sum
+of the conditional means needs Cauchy-Schwarz over n terms.
+This includes polynomially many separated lines of fixed physical
+length along the logarithmic trajectory.
+
+One can also allow overlapping transporters. For each individual
+line i choose m admissible links J_i as above and let chi count
+the largest number of J_i containing any one link. They need only
+be noncofacial within each J_i. For each distinct pair i,j require
+that at least one of its lines has d separately selectable noncofacial
+links read by the other line nowhere (including its endpoint factors).
+These pair-dependent selections need not belong to the chosen J_i.
+They must also avoid their own endpoint factors as before. When
+n exp(-c d/(1+b)) is sufficiently small, the signed sum satisfies
+
+   ||1_[0,eps](L) F||/||F|| <= C [
+       sqrt(n) exp(-cm/(1+b))
+       + sqrt(eps chi) sqrt(1/m+exp(-cm/(1+b))) ].                (15)
+
+To check the denominator, condition on the complement of a pair's
+d selected links. Attenuation of the spin-one mean bounds its cross
+inner product by exp(-c d/(1+b)) times the product of the two L^2
+endpoint-amplitude norms. Combining every such off-diagonal bound
+with the single-line diagonal lower bound gives ||F||^2 at least
+a fixed fraction of the sum of squared amplitude norms, for all
+choices of the signed coefficients (incorporate them in A_i).
+For the numerator decompose each line separately using its J_i.
+The mean terms cost at most sqrt(n) times their common attenuation
+times the square root of the amplitude sum. Apply Cauchy-Schwarz
+to the inverse-generator pairing over the lines and all original
+configurations. The sum of the inverse-generator costs is bounded
+by the single-line estimate times the sum of squared amplitudes.
+The sum of partial gradient costs of the common band test u is at
+most chi <u,Lu>, proving (15). There is no independence assumption
+on the different lines. For example at physical lengths m of order
+1/a, polynomial n, d/(b log(n+2)) tending to infinity and chi=O(m),
+the band eps=O(b a^2) has relative projection norm O(a sqrt(b)).
+
+There is no such conclusion for an arbitrary sum of lines sharing
+their long transporters. For example sum_(ij) Ad(U_path)_ij^2=3
+identically, so multiplying that sum by a local shear reproduces
+the local shear itself. Equally, band exclusion for a bare probe
+does not bound the energy of its normalized arbitrarily late heat
+preparation. Controlling the overlapping gauge-invariant
+observables generated by the actual prepared shear remains open.

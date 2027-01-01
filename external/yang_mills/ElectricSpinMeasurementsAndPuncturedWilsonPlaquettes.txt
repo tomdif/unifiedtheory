@@ -1,0 +1,426 @@
+Electric spin measurements and deletion of a plaquette in the Wilson law
+18 November 2026
+
+Work on the matched isotropic SU(2) Wilson N^4 torus with normalized
+Haar measure, b=beta tending to infinity, and b comparable to log N.
+Use a fixed microscopic rectangular chessboard tiling from the aligned
+schedule of RectangularWilsonCoversAndPerronSources.txt. Sums over
+irreducible representations use the integer label l=2j and d_l=l+1.
+All physical assertions here concern the original unmodified action.
+
+1. Crossing the full plaquette-deletion exponent
+
+Let E_p=1-Re U_p, where Re means the normalized fundamental trace.
+For each 0<=alpha<9/5 there is a constant, uniform in N,b on the
+fine tail, such that
+
+                 E_b exp(alpha b E_p) <= C_alpha.                   (1)
+
+For any m marked plaquettes whose four adjacent three-cubes fit
+strictly inside distinct cells of a common translated tiling of
+fixed width L, E_b exp(alpha b sum_marks E_p)<=C_(alpha,L)^m.
+This joint assertion allows cells far from one another, including
+on opposite sides of a physical time interval.
+
+For each marked p use both cubes in each of its two transverse
+directions. The other five faces on each cube form a filling of p.
+The based holonomy of p is a product of the five transported face
+holonomies or their inverses; take a tree on the disk or peel the
+five-face cap. The quaternion chord to identity is sqrt(2E).
+Bi-invariance, triangle and Cauchy-Schwarz give E_p<=5 sum_cap E.
+The four caps have no face in common. With one mark per cell all
+the replicated fillings can also be kept disjoint across cells.
+Thus for S the complete price and A the sum of the marked prices,
+4A<=5(S-A), or A<=(5/9)S. This is deterministic even for large
+noncommuting fields. The fully replicated partition tilted by
+alpha b A is therefore at most Z((1-5alpha/9)b).
+
+For clarity, arbitrary strict-interior marks do not need to be
+symmetric about each cell midplane. Across any one coordinate
+with an even number m_0 of cells, Schatten Holder bounds the
+absolute trace of the product of slab kernels by the product
+of their Schatten m_0-norms. Raising each norm to m_0 uses the
+alternating reflected pair (A_s A_s^*)^(m_0/2). These are genuine
+reflected torus partitions. Repeat in all four axes, including
+when different cells have different offsets of their plaquette.
+Only one original cell pattern and its reflections occur in each
+terminal partition. The log-expectation carries weight L^4/N^4 per
+original cell. The two-temperature estimate in section 1 of
+RectangularWilsonCoversAndPerronSources.txt bounds
+N^(-4) log[Z(c b)/Z(b)]<=C_c for every FIXED c>0 below 1:
+the same open-chain upper bound there uses z_(c b)<=C_c b^(-3/2)
+and the lower bound is unchanged. Taking c=1-5alpha/9 proves (1).
+The bound also holds for the rectangular temporal covers satisfying
+that tiling and temperature comparison. The limit laws below use
+the isotropic torus for which the Ward covariance is known.
+
+Deleting one plaquette has an exact free-energy price. The local
+Ward and pressure theorems in NeutralPlaquetteMicroscopicWardLimit
+and SU2WeakCouplingPressureAndHarmonicRemoval give
+Y=sqrt(b) Im U_p -> N(0,(1/2)I_3) and Re U_p->1 in probability.
+Thus bE_p -> |Y_lim|^2/2 since |Y|^2=b E_p(1+Re U_p).
+Equation (1) supplies uniform integrability through every fixed
+alpha<9/5 (use a strictly larger exponent there). Consequently
+
+      E_b exp(alpha b E_p) -> (1-alpha/2)^(-3/2),  0<=alpha<9/5.
+      Z(one p deleted)/Z(original) -> 2^(3/2).                     (2)
+
+Here deletion means setting the coefficient of the full price on p
+to zero, with the identical Haar normalizations. This endpoint
+requires more than convergence of every fixed polynomial moment.
+No assertion at alpha=9/5 is needed.
+
+2. Resolving a single electric spin in the original time transfer
+
+In temporal gauge write K=M C M on the gauge-invariant Hilbert
+space, with magnetic half-weight M and normalized product kinetic
+convolution C. On an oriented spatial edge e its Haar kernel is
+k_b(q)=exp[-b(1-Re q)]/z_b, z_b=int exp[-b(1-Re q)]dq. In degree l
+the multiplier is c_l(b)=I_(l+1)(b)/I_1(b). Insert the orthogonal
+spin projection P_(e,l) in C at one interface in the original time
+trace. Its normalized weight
+
+     pi_b(l)=Tr[M C P_(e,l) M K^(N-1)]/Tr K^N
+
+is nonnegative and sums to one: the projection commutes with C and
+the physical gauge average. Orthogonality of matrix entries gives
+the replacement kernel d_l c_l chi_l(q) on this one bond, with the
+temporal site gauges still integrated. With p its temporal face set
+
+    p_b(l)=z_b d_l^2 c_l(b),     phi_l(q)=chi_l(q)/d_l.
+
+The first expression is a probability law by the character expansion
+of k_b at the identity. Exactly on the actual periodic Wilson measure,
+
+       pi_b(l)/p_b(l) = E_b[exp(b E_p) phi_l(U_p)].                 (3)
+
+If a bounded remote path observable Y is inserted, its marked
+expectation has the same right side with Y inside the average.
+The insertion in that version can be signed. Treating its path
+representative as a conditional probability would be unjustified.
+
+Let s=(l+1)/sqrt(b). Uniformly for s in a fixed compact interval
+of [0,infinity), including fixed l as b grows,
+
+              pi_b(l)/p_b(l) = 2^(3/2) exp(-s^2/2)+o(1).          (4)
+
+To see this along any convergent sequence of s, use
+phi_l=sin((l+1)theta)/[(l+1)sin theta], theta=arccos(Re U_p).
+On bounded Y in the positive chart this converges to sinc(s|Y|)
+as a function of the scaled coordinate. Its modulus is <=1
+everywhere. The extra exponential in (3) is uniformly integrable
+by (1). The limiting integral is the angularly averaged
+characteristic function of N(0,I_3) times 2^(3/2), from tilting
+the original N(0,(1/2)I_3) by exp(|Y|^2/2). Compactness proves
+the uniform version. In particular pi_b(0)~4/(sqrt(pi)b^(3/2)),
+using z_b~sqrt(2/pi)b^(-3/2). All l have pi_b(l)<=C p_b(l).
+
+For scaled l the integer-order Bessel integral gives c_l(b)->
+exp(-s^2/2) uniformly on compact s intervals. Indeed after
+theta=x/sqrt(b), exp[b(cos theta-1)] is Gaussian-dominated and
+the cosine has frequency (l+1)/sqrt(b); use the same calculation
+for I_1 in the denominator. See https://dlmf.nist.gov/10.32.E3 .
+The distribution of l/sqrt(b) under pi_b thus tends to density
+
+                  (4/sqrt(pi)) s^2 exp(-s^2),    s>=0.            (5)
+
+This follows by a Riemann sum on compacts and unit total mass of
+the limiting density. It describes a kinetic measurement, distinct
+from observing an ordinary real plaquette under the Euclidean law.
+
+3. Joint measurements, including a complete gauge star
+
+At one common time interface choose any fixed finite list of
+DISTINCT spatial edges, allowing edges that meet and all six
+incident edges of a vertex. Their commuting spin projections
+give an ordinary joint probability by the trace in section 2.
+Let Sigma be the one-color matrix obtained by restricting the
+orthogonal projection onto exact square-summable two-forms on Z^4
+to the corresponding oriented temporal faces (closure of exact
+compact forms). In a fixed shared frame the local Euclidean Ward
+law has covariance Sigma in each of three independent colors.
+The electric spin vector (l_i/sqrt(b)) converges jointly to
+
+           ( |X_i| )_i,      Cov(X_i^A,X_j^B)
+                              =delta_AB (I-Sigma)_ij.               (6)
+
+This accepts singular I-Sigma. An entire spatial star supports
+the curl of the temporal edge cochain and thus a null vector
+of that complementary covariance. Its signed Gaussian color
+vectors sum to zero, the linear gauge constraint in the limit.
+Equation (6) identifies joint radial data; no simultaneous
+non-Abelian color-component measurement is asserted.
+
+For a direct proof choose fixed small t_i>0 and change the
+normalized kinetic factor only on edge i to b_i=b/(1+t_i). In
+the electric basis this computes the mean of the product of
+c_(l_i)(b_i)/c_(l_i)(b). On the path integral it is exactly
+
+    product_i (z_b/z_(b_i)) E_b exp[sum_i (b-b_i) E_(p_i)].
+
+For t_i in a sufficiently small common interval, Holder and (1)
+give uniform integrability even when the caps enforcing (1)
+overlap. Joint local Ward convergence and the Gaussian square
+integral give the limit
+
+    product_i (1+t_i)^(-3/2) det(I-Sigma D)^(-3/2)
+       = det(I+(I-Sigma) diag(t_i))^(-3/2),
+              D=diag(t_i/(1+t_i)).                                 (7)
+
+The left ratios of Bessel multipliers differ from
+exp[-t_i l_i^2/(2b)] by o(1) uniformly over every integer l_i.
+On l_i<=K sqrt(b) this follows by the Bessel integral. Beyond
+K sqrt(b) the ratio is decreasing in l_i: its successive factors
+are r_v(b_i)/r_v(b)<=1, r_v=I_(v+1)/I_v increasing by its tilted
+mean derivative. Both tails are bounded by their values at the
+threshold; increase K. The one-site limits give joint tightness
+on this fixed list. The Laplace transform on the positive open
+box in (7) determines every subsequential law of the squared
+radii; analytic continuation in the positive orthant and
+uniqueness of the Laplace transform suffice. The Gaussian
+formula on the right of (7) proves (6). Even if deleting a
+complete star would leave a free temporal gauge coordinate,
+this argument changes every affected coupling by only a small
+fraction and avoids that singular deletion.
+
+4. A relative estimate even for a rare fixed spin
+
+Put R=floor(b^(1/16)), eta_b=b^(-1/240)(log b)^(1/4).
+TotalVariationMixingOfNeutralWilsonPatches.txt, section 1, bounds
+the joint law of the scaled local curvature and the entire link
+exterior of its C(R+1)-neighborhood against the product of its
+marginals in total variation by O(eta_b). The isotropic torus
+permits rotating its single spatial plaquette statement to the
+temporal plaquette p. The same holds for the full scalar angle
+by using its positive real chart; the discarded event has
+exponentially small probability by (1).
+
+For any remote |Y|<=1 and any l, with U_l=exp(b E_p) phi_l(U_p),
+truncate the multiplier at magnitude K_0. Its covariance with Y
+is bounded by C K_0 eta_b plus C K_0^(-delta) for any
+0<delta<4/5, from (1) with alpha=1+delta. Taking
+K_0=eta_b^(-1/(1+delta)) gives
+
+  |E_b[U_l Y]-E_b U_l E_b Y| <= C_delta eta_b^(delta/(1+delta)).
+
+After multiplication by p_b(l) and division by pi_b(l), (4)
+gives the same bound up to C_(delta,K) for every l<=K sqrt(b).
+It applies to the normalized insertion of an arbitrarily rare
+individual spin in this range, including the trivial spin of
+probability O(b^(-3/2)). There is no inverse-probability loss.
+For two distinct temporal marks with disjoint C(R+1) collars,
+tilings with both strict caps exist by shifting a sufficiently
+wide fixed grid (avoid both boundary residues in each direction).
+The joint form of (1) bounds E exp[(1+delta)b(E_p+E_q)].
+The joint pair of angles is O(eta_b) in total variation from
+the product of its actual marginals. Truncating the product
+U_l(p)U_k(q) as above shows that its expectation divided by the
+product of its two individual expectations is 1+O_(delta,K)
+(eta_b^(delta/(1+delta))) uniformly for l,k<=K sqrt(b). This is
+an actual two-insertion partition ratio at fixed physical time,
+with both small probabilities cancelled. It controls the ratio
+to uncentered probabilities. The centered positive-time source
+norm needed to turn this estimate into a physical transfer gap
+may still vanish faster. No infrared mass is proved here.
+
+5. The electric measurement in arbitrary physical low-energy states
+
+The one-link law can also be measured on EVERY slow coherent state,
+including ones orthogonal to the vacuum or inhomogeneous in space.
+Write lambda_0 for the true Perron eigenvalue on this spatial N^3
+box, T=K/lambda_0, and P for its physical energy band [0,E_*].
+Assume a E_*=o(b^(-k)) for every fixed k, as in
+LocalMagneticWilsonAlgebraInEverySlowState.txt; E_*=a^(-1/2)
+is allowed. On this band define the isometric electric interface
+map V=C^(1/2) M K^(-1/2). It extends to a unitary on the physical
+space by polar decomposition since both the product and its adjoint
+are injective (M invertible, C injective). Let Q_l=V^* P_(e,l) V.
+These are the genuine mutually orthogonal interface projections.
+There is an operator-norm version of (4):
+
+   || P Q_l P / p_b(l) - 2^(3/2) exp[-(l+1)^2/(2b)] P || -> 0    (8)
+
+uniformly for l<=K_0 sqrt(b) at each fixed K_0. All l satisfy
+||P Q_l P||<=C p_b(l). Here and below finite b Perron vacuum
+subtraction in defining the band uses the original transfer.
+
+First the one-tick kernel K_alpha with insertion exp(alpha b E_p)
+has ||K_alpha||/lambda_0<=C_alpha for every 0<=alpha<11/7. Repeat
+it at every time step on an even cover with fixed spatial lattice.
+The insertion of the temporal face price at a given spatial edge is
+reflection symmetric in the time midpoint, so this kernel is
+self-adjoint. Replicate the marked spatial cell by the three spatial
+chessboard operations of section 1, at fixed sufficiently large L.
+All four caps around each temporal mark stay inside a spatial cell.
+Now the two end spatial faces of neighboring time steps can
+coincide. The three temporal faces of each cap are used once.
+Weighted Cauchy-Schwarz gives E_p<=7(sum_tem E+sum_sp E/2)
+on each cap, since the sum of the inverse weights is 3+2*2=7.
+Summing gives 4A<=7(S-A) and S-alpha A>=(1-7alpha/11) S.
+The fully disseminated partition is bounded by Z((1-7alpha/11)b).
+The spatial chessboard power is L^3/N^3;
+the rectangular pressure per site is bounded at that fixed temperature
+ratio uniformly on large even covers. Divide the original marked
+trace by the unmarked trace and take q-th roots as the time length
+q tends to infinity at fixed N,b. The traces of the even powers
+recover the operator norms, proving the claim. Scalar factors in the
+normalization of C cancel by starting with the unnormalized path
+integral at BOTH ends of the marked/unmarked comparison.
+
+For D_l=M C P_(e,l) M, the signed insertion D_l/p_b(l) has path
+representative U_l from section 4. Its tail above exp(b E_p)>K_1
+is bounded in operator norm, after division by lambda_0, by
+C_delta K_1^(-delta) for 0<delta<4/7. Indeed its absolute kernel
+is dominated by K_1^(-delta)K_(1+delta); domination of integral
+kernels bounds the operator norm by comparison on absolute test
+vectors. In particular ||D_l||/lambda_0<=C p_b(l) uniformly.
+
+For the bounded truncated insertion and a unit psi in the band,
+write g=psi/h for the normalized positive Perron vector h. In the
+stationary Wilson path its quadratic form has the endpoint factor
+conjugate(g(X_0))g(X_1). Replace this by |g(X_D)|^2 with D a large
+constant times b^(1/16), outside the local Ward stencil; the
+expectation error is O(K_1 sqrt(D a E_*)). Indeed two endpoints
+of g separated by q ticks have squared L^2 difference <=2 q a E_*
+by spectral calculus and stationarity, and Cauchy-Schwarz bounds
+the two product errors. The positive law with remote weight
+|g(X_D)|^2 has joint Maxwell moments for the temporal curvature,
+uniformly over unit psi, by sections 2-3 of the cited local magnetic
+algebra note. Even though the measured edge is electric, the
+bounded path calculation uses the TEMPORAL plaquette of that Ward
+estimate. Along any l/sqrt(b) convergent in a compact interval,
+weak convergence, the positive real chart and a fixed continuous
+truncation thus give the Gaussian truncated integral in (4). The
+cutoff can use a smooth taper between K_1 and 2K_1. Finally send
+K_1 to infinity using the operator tail above and the Gaussian
+integrability at exponent one. This establishes (8) first for
+P D_l P/lambda_0. The unitary identity
+
+     D_l/lambda_0=T^(1/2) Q_l T^(1/2)
+
+and ||(T^(-1/2)-I)P||<=exp(a E_*/2)-1 transfer the result to Q_l.
+The argument compares all quadratic forms of self-adjoint operators,
+which supplies the asserted norm uniformity.
+
+Even an unbounded function of the one-link electric spin cannot
+prepare a sizeable slow excitation when normalized at equal time.
+All unit band vectors have label distributions at total variation
+distance o(1) from the same discrete reference distribution:
+use (8), retaining the factor p_b(l) when summing the errors,
+and bound the tail by C sum_(l>K_0 sqrt(b)) p_b(l)<=3C/K_0^2.
+The last estimate uses the exact reference Casimir mean 3b;
+the common reference may be chosen as the vacuum distribution.
+For orthogonal unit band vectors psi,u let q_psi,q_u be the
+distributions and z_l=<u,Q_l psi>. Polarization of the uniformly
+close distributions gives sum |z_l|=o(1). Pointwise
+|z_l|^2<=q_psi(l)q_u(l). On q_u<=2q_psi bound the sum
+of |z_l|^2/q_psi by sqrt(2) sum |z_l|; on the complement use
+sum q_u<=2 sum |q_u-q_psi|. Consequently for ANY complex function
+F of the label with finite variance in psi,
+
+  ||P (F(Q)-E_psi F) psi|| <= o(1) ||(F(Q)-E_psi F) psi||,        (9)
+
+uniformly over F and psi. Here F(Q)=sum_l F(l) Q_l; take the
+supremum against u perpendicular to psi and use weighted
+Cauchy-Schwarz. For a specific l<=K_0 sqrt(b), (8) yields the
+stronger relative bound o(1) sqrt(p_b(l)) in (9), because the
+unprojected norm for Q_l is sqrt(q_psi(l)(1-q_psi(l))) and (8)
+both upper and lower bounds q_psi(l)/p_b(l) on that range.
+
+In particular with E_*=a^(-1/2), at any fixed physical time t>0
+the heat of every equal-time normalized centered one-link electric
+source from the vacuum is o(1)+exp(-t/sqrt(a)), with no rare-event
+loss. This excludes the whole microscopic one-link electric algebra
+as an equal-time normalized preparation of finite-energy states.
+It does not price renormalization by a vanishing positive-time
+norm or show density of this one-link algebra in the continuum.
+
+6. Which larger electric patches admit full deletion
+
+Let S be a fixed finite set of spatial edges such that Z^3 remains
+connected after deleting S. Associate to these edges the temporal
+faces at a single interface. For some delta_S>0 the one-step kernel
+with insertion exp[(1+delta_S)b sum_(p in S) E_p] has norm at most
+C_S lambda_0 on aligned tori with a fixed cell large enough for the
+following fillings. For each marked edge choose a finite detour
+between its endpoints avoiding ALL of S. The ribbon of that path
+across the time step uses only unmarked temporal plaquettes. Close
+the two resulting spatial loops by finite spatial face diagrams
+on the two boundary slices (use coordinate commutations and remove
+backtracks). The based product of the resulting conjugated face
+words gives the marked temporal holonomy. Squaring the chord bound
+costs only the fixed number of occurrences. In the spatially and
+temporally replicated pattern these finite diagrams have bounded
+multiplicity independent of N,b; all their faces are unmarked.
+Hence A<=C'_S (S_full-A) for the total marked price. Choose
+0<delta_S<1/C'_S. The same chessboard and even-time trace proof
+as section 5 applies. It also gives thermal exponential
+integrability on the matched circle.
+
+For these S, I-Sigma is strictly positive definite. If a vector
+supported on the selected temporal faces had unit projection
+eigenvalue, its extension by zero would be an exact-limit two-form
+and therefore closed. Its only nonzero components could be the
+temporal faces on this one interface. Closure on spatial-temporal
+cubes makes the resulting spatial edge cochain curl-free. On Z^3
+it is a gradient (integrate along finite paths). The potential is
+constant on the connected graph missing S, hence constant and the
+vector vanishes. Thus the Gaussian reweighting at full deletion
+is nonsingular, as also follows from the uniform integrability.
+
+In particular for any such S the ratio of the partition after
+deleting ALL its indicated prices to the original partition tends
+to det(I-Sigma)^(-3/2). More generally for fixed scaled spin radii
+s_i=(l_i+1)/sqrt(b) in compacts, divide the joint electric law by
+product_i p_b(l_i). The analogue of (8) for the corresponding
+joint projection has limiting scalar
+
+  det(I-Sigma)^(-3/2) int exp[-v^T ((Sigma(I-Sigma)^(-1)) (x) I_3)
+                                               v /2] d omega,     (10)
+
+where v_i=s_i omega_i and the omega_i are independent uniform unit
+vectors in R^3; (x) denotes the tensor product. Indeed the exact
+path mark is the product of the U_(l_i). The preceding operator
+integrability controls its joint tail. Repeat the bounded endpoint
+comparison and joint Ward limit in section 5. Gaussian tilting
+followed by the angular characteristic-function integrals gives
+(10), strictly positive uniformly on compact radii. Outside the
+compacts the exact joint probabilities are bounded by C_S times
+the product reference probabilities. Summation and polarization
+therefore give (9) for ANY function of the joint labels on S.
+
+Every fixed matching is an example: removing finitely many disjoint
+edges leaves Z^3 connected. Outside a large box there is one
+infinite component, and in any finite component a vertex maximizing
+the sum of coordinates has three missing outgoing edges, contrary
+to disjointness. On a matching, functions of the joint labels are
+the ENTIRE bounded gauge-invariant quantum operator algebra supported
+on those edges in the electric interface coordinates. Indeed each
+edge carries the left/right action of its two distinct endpoint
+groups. Peter-Weyl decomposes this action without multiplicities
+as the direct sum of V_l tensor V_l^*. All endpoints in a matching
+are distinct, so the joint decomposition is also multiplicity-free;
+Schur's lemma gives exactly the joint scalar multipliers. The
+unitary V in section 5 relates this statement to the usual cut
+representation; it need not preserve geometric support on that cut.
+
+There is a different and exact outcome at one complete spatial star
+S_6. Delete five of its six temporal faces first, leaving a connected
+spatial complement, and let Sigma_5 correspond to those five. With
+only the sixth face remaining on the central temporal link, its Haar
+integral is exactly z_b independently of all other links. Therefore
+
+     Z(delete six)/Z(original)
+             = z_b^(-1) Z(delete five)/Z(original)
+             ~ z_b^(-1) det(I-Sigma_5)^(-3/2).                    (11)
+
+The full deletion cost diverges as b^(3/2). Equivalently the joint
+probability of all six zero spins is asymptotic to
+z_b^5 det(I-Sigma_5)^(-3/2), exactly equal at every regulator to
+the probability that the designated five spins vanish. A gauge
+singlet with five trivial representations cannot carry a nontrivial
+sixth representation at that vertex. This exhibits the missing
+factor in a product estimate and explains why the small positive
+coupling changes in (7) also apply to patches where full deletion
+fails. Nothing in the argument asserts independence of the edges
+of a gauge star or a lower bound on continuum excitation energies.

@@ -1,0 +1,26 @@
+import UnifiedTheory.Audit.WilsonSlabFilterProof
+
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.bounded_score
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.polynomial_pair
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.moment_pair
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.scaled_prediction
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.surface_order
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.four_dimension
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.face_overlap
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.sine_example
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.class_matrix
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.window_lower
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.geometric_sweep
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.truncate_weight
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.reverse_probability
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.independent_difference
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.parity_estimate
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.parity_specialization
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.solve_parity
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.local_ratio
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.sine_adjacency
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.tilt_absorption
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.ising_slope
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.ising_threshold
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.positive_tilt
+#print axioms UnifiedTheory.Audit.WilsonSlabFilterProof.cosine_weight

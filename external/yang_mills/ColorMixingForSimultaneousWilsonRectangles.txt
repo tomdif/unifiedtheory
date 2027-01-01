@@ -1,0 +1,263 @@
+Color mixing for simultaneous Wilson rectangles
+19 November 2026
+
+Do several color contractions distinguish the physics missed by one
+static dipole? In a four-charge singlet there are two different rates.
+The full matrix of rates can be derived on the original Wilson measure,
+including on a matched time circle. It acts on the external color
+indices identically for all bounded-energy neutral inputs.
+
+Use the homogeneous matched weak-coupling SU(2) tori, coupling b, time
+spacing a, with the local estimates and reflection geometry of
+StaticColorDipoleResistanceOnThePhysicalWilsonBand.txt. In particular,
+we assume its one-tick marked-cell bound and fixed-stencil Wilson
+curvature covariance and moment bounds, either in its stated slow
+states or in the homogeneous periodic law as appropriate. We are not
+assuming a four-dimensional continuum construction or a neutral gap.
+
+1. The finite color matrix
+
+Fix a finite set of distinct vertices x_i at fixed lattice separations
+and a finite spatial tree joining them to a root. Write V for the
+tensor product of fixed unitary SU(2) representations there, S for its
+singlets under simultaneous rotation, and Q_i^A for the Hermitian
+generators in the three unit quaternion directions. In spin l_i/2,
+sum_A (Q_i^A)^2=l_i(l_i+2)I. The cubic lattice Green function G is
+the inverse of the nearest-neighbor positive Laplacian on Z^3, with
+Fourier symbol 1/sum_mu(2-2cos k_mu). Set
+
+          A = (1/2) sum_(i,j,A') G(x_i-x_j) Q_i^A' Q_j^A'.       (1)
+
+A is positive and commutes with simultaneous rotations. The same
+letter denotes its restriction to S. Let M be the physical transfer
+and C the charged transfer divided by the SAME neutral Perron value.
+Both are positive contractions. For a neutral wavefunction psi and
+v in S, J(psi tensor v)(U)=psi(U) P(U)v, with P(U) the unitary tensor
+of tree transports from root to charges. J is an isometry, including
+on superpositions with different neutral components. For P_E the
+neutral physical spectral band [0,E], the assertion is
+
+ ||(C^floor(ub) J - J(I tensor exp(-uA)))(P_E tensor I_S)|| -> 0  (2)
+
+at every fixed E,u>0. This controls excited color channels too. At
+each fixed u the duration a floor(ub) tends to zero.
+
+2. The Fisher lower bound as an operator on color
+
+In a fixed large Dirichlet patch containing the tree, transport the
+conditional temporal-gauge Fourier matrix F(U,V') at a tick to the
+tree frames, denoting the result by F. It maps the upper root frame to
+the lower one. On good pairs of spatial cuts the joint score estimate
+in section 1 of the dipole note bounds the Fisher matrix by
+b(L_patch+epsilon_b I) tensor I_3, epsilon_b->0. Its inverse bound
+in the score inequality can be retained as a color quadratic form.
+For every color vector z the conditional variance of its unitary
+image is ||z||^2-||Fz||^2. Integrating its derivatives gives
+
+  ||z||^2-||Fz||^2 >= (2/b)<Fz,A_(patch,b) Fz>.                  (3)
+
+Here (1) uses the vertex entries of (L_patch+epsilon_b I)^(-1).
+This is precisely the whitened vector covariance bound of the
+dipole proof before replacing the cross terms by scalar lower bounds.
+The bad cuts cost o_patch(1/b) in neutral kernel norm from the
+exponential closed-cell mark. Both statements are uniform in the
+spatial volume at fixed patch. The same fixed tree extends to the
+larger patches; changing coordinates at its root does not change A.
+
+Let Atilde be multiplication on the charged space by P(U)A P(U)*,
+using the FULL tensor color operator (1); define its patch version
+likewise. Equation (3) bounds the norm of the one-tick marked matrix
+after multiplying on the LEFT by (I+2 Atilde_(patch,b)/b)^(1/2).
+After integration, domination by the true scalar kernel and the bad
+cut estimate give
+
+     ||(I+2 Atilde_(patch,b)/b)^(1/2) C|| <= 1+o_patch(1/b).
+
+Since C is self-adjoint this implies an upper bound on C^2 by
+(1+o_patch(1/b))^2 (I+2 Atilde_(patch,b)/b)^(-1). Take the operator
+monotone square root, expand the bounded color factor, then enlarge
+the patch. Finite Dirichlet Green entries converge to G. Thus with
+B_b=b(I-C) there exist eta_b>=0 tending to zero such that, in form
+order on the full charged space,
+
+                  D_b=B_b-Atilde+eta_b I >= 0.                    (4)
+
+Here eta_b can be the positive part of the negative spectral bound;
+the successive patch limit asserts convergence without giving a
+rate. Atilde J=J(I tensor A). A lower bound only on the smallest
+eigenvalue of A would lose the other singlet channels.
+
+3. Recovering equality with short original Wilson strips
+
+For each fixed integer j>=1 let h_i be the oriented spatial path
+current from root to x_i and u_(i,j) its strip across j time ticks.
+With Pi the four-dimensional lattice curl projection, define on S
+
+   A_j = (1/2) sum_(i,h,A') <u_(i,j),Pi u_(h,j)> Q_i^A' Q_h^A',
+   A_0=0.                                                         (5)
+
+The fixed-stencil calculation gives, on compression to P_E tensor S,
+
+             b[I-J* C^j J] = I tensor A_j + o_j(1).               (6)
+
+Here and below identities on compressed spaces include the matching
+projectors. To verify (6), factor out the common temporal transporter
+at the root in the product matrix element. It fixes the singlet.
+Each remaining group element is a closed strip holonomy with the
+electric plaquettes transported to the root. Write it locally as
+exp(i X_i/sqrt(b)) in generators Q_i. Its first-order term vanishes
+between any two singlets, since P_S Q_i^A' P_S=0 by simultaneous
+rotation symmetry. This also kills the linear term of any error in
+the logarithm, including an internal commutator from the choice of
+paths. The quadratic term has the covariance (5): the scaled logs
+agree in L2 with the sums of rooted imaginary plaquettes and their
+fixed-order moments are bounded. The Taylor remainder after
+multiplication by b tends to zero by these moment bounds (including
+the exceptional log chart). For endpoint factors use the true
+one-sided positive law as in the dipole note, with replacement cost
+O_j(b sqrt(aE times the local buffer length))=o(1). The free term
+b(I-M^j) on the low band is O(bajE). Polarizing first in the finitely
+many color directions and then in the neutral states gives (6),
+uniformly even for vectors entangling these two indices. The same
+fixed-j matrix expansion for an unweighted periodic expectation uses
+the homogeneous rooted-curvature estimates and needs no endpoint
+replacement.
+
+The Fejer kernel in the time variable gives A_j/j -> A on S.
+At zero time frequency the electric projection is onto longitudinal
+spatial fields. The divergence of h_i is delta_(x_i)-delta_root.
+Consequently the limiting covariance entries are
+G(x_i-x_h)-G(x_i-root)-G(root-x_h)+G(0); all extra terms vanish
+on S because sum_i Q_i^A' annihilates S (the same-component
+generators commute). Dominated convergence uses fixed finite paths.
+Moreover A_(j+1)-A_j decreases in positive order by (6) and
+C^j(I-C)>=C^(j+1)(I-C)>=0. Its Cesaro limit is A, so the
+differences themselves converge to A in the finite-dimensional S.
+
+4. Passing to the whole charged semigroup
+
+Write Y_j=C^(j/2)J. For fixed j on P_E tensor S one has
+||Y_j-J||=O_j(b^-1/2), since (1-x^(j/2))^2<=1-x^j for 0<=x<=1.
+The compression of Y_j* B_b Y_j tends to I tensor (A_(j+1)-A_j)
+by (6). Hence (4) gives
+
+     lim_(j->infty) limsup_b ||D_b^(1/2) Y_j(P_E tensor I_S)||=0.
+
+For z>0 write R_b=(z+B_b)^(-1). The norm of R_b D_b^(1/2) is
+uniformly bounded, by taking adjoints and using 0<=D_b<=B_b+eta_b I.
+For v in the input band put w=(I tensor (z+A)^(-1))v. In
+
+ R_b Jv-Y_j w
+   =R_b[Jv-(z+Atilde-eta_b I)Y_j w]-R_b D_b Y_j w
+
+the first term tends to zero at fixed j by the intertwining of Atilde
+and J. The preceding form estimate controls the second term. This
+proves the vector-norm resolvent comparison uniformly on the band.
+Polynomials in one resolvent extend this to continuous functions
+vanishing at infinity: telescope powers, noting the ideal resolvent
+preserves the band, and approximate uniformly. Apply to exp(-u x).
+On [0,b], (1-x/b)^floor(ub) converges uniformly to exp(-ux) for
+u>0; split at a fixed large x and bound the tail exponentially.
+This proves (2).
+
+5. The same matrix on the original matched thermal circle
+
+Take the isotropic n-tick circle, n/b->infinity, with its actual
+partition Z_n=Tr M^n, and use the homogeneous periodic Ward inputs.
+No assumption on the remote neutral thermal energy is required.
+For a spatial history condition on all its cuts. Distinct ticks'
+temporal connectors are independent. In each tree frame let F_t
+be their conditional color Fourier matrix, and define
+
+                B_t=exp(A/b) F_t                                 (7)
+
+using the full color matrix. For k<=Lb, L fixed, put
+K=max(1, sup over consecutive subintervals I of [0,k) ||prod_I B_t||).
+Products are ordered from lower time to upper time. Then
+
+                      E(K^2-1) -> 0.                              (8)
+
+Indeed (3) bounds each good factor by exp[(d_patch+o_patch(1))/b],
+where d_patch can be chosen tending to zero as the patch grows;
+Taylor expansions compare exp(A/b) to the square root in (3).
+Every other factor has norm <=exp(||A||/b). The expected bad-tick
+fraction is o_patch(1): for the finite set of faces needed in the
+patch, true mean prices are O(1/b), conditional temporal mean
+prices have identical expectation, and Markov costs b^(1/4).
+Thus K<=exp(L||A||) and the bad count divided by b tends to zero
+in probability at fixed patch. Send the patch to infinity to
+obtain (8). Retained histories themselves were never altered.
+
+For v in S, ||v||=1, compensate symmetrically by using the positive
+charged operator Csharp=exp(Atilde/(2b)) C exp(Atilde/(2b)).
+Its periodic diagonal L_v(j)=Tr[M^(n-j) J_v* Csharp^j J_v]/Z_n
+is the j-th moment of the nonnegative charged/neutral eigenvalue
+ratio under the normalized weights mu_i^n |<v_h,J_v e_i>|^2/Z_n.
+In particular L_v(k)>=L_v(j)^(k/j) for n>=k>=j. Fix j. Expansion
+of the j compensation factors to first order and (6)'s periodic
+counterpart give
+
+         b(1-L_v(j)) -> <v,(A_j-jA)v>.
+
+For the first-order insertions each fixed unweighted segment sends
+v to v in mean-square up to o(1), since its conditional product is
+a contraction and the unweighted diagonal expectation is 1-O_j(1/b)
+by the strip calculation. The same holds for its adjoint. Thus each
+single inserted color A has limiting expectation <v,Av>. This
+justifies the expansion also when the conditional matrices do not
+commute with A. The two endpoint half insertions sum to a whole.
+
+For k/b->u>0 Jensen followed by j->infinity gives liminf L_v(k)>=1.
+For k/b->0 use j=1 or the identity at k=0. The symmetrized conditional
+product differs from prod B_t by conjugation with exp(A/(2b)), a
+norm error o(1) on this time window. Combined with (8) this gives
+
+      sup_(|I|<=Lb) E ||(prod_I B_t) v-v||^2 ->0                  (9)
+
+for deterministic intervals in the circle. Uniformity follows by
+stationarity and testing sequences of lengths whose ratio to b
+converges. The conclusion is uniform on unit vectors of the finitely
+dimensional S. It does not assert convergence on nonsinglets.
+
+Remove the compensations by writing F_t=(I+D)B_t with
+D=exp(-A/b)-I. Expand in insertion positions of D. For any fixed
+number m of such insertions, (9) and a telescoping sum allow each
+intervening B segment to be replaced by identity, when evaluated on
+a singlet, with an expected vector error o_L(1)||D||^m per choice
+of positions. To see this, already-replaced segments on the right
+and D preserve S; the norms of the remaining segment products are
+bounded by exp(L||A||) because their total length is at most k.
+The sum over m large has a uniform factorial tail since k||D||=O_L(1).
+Thus the full conditional product on S converges in expected vector
+norm to (I+D)^k restricted to S. In particular for k/b->u,
+
+    Tr[M^(n-k) J_v* C^k J_w]/Z_n -> <v,exp(-uA) w>.               (10)
+
+The same proof with neutral Perron endpoints yields (10) for the
+stationary path. Equation (10) on the matched circle is useful when
+rotating the lattice to interpret spatial separation as physical time.
+It is independent of the separate proof of vector convergence (2).
+
+6. Two different decay rates already on a unit square
+
+Take four fundamental charges at consecutive square corners. Identify
+duals via the SU(2) invariant antisymmetric tensor. Write R_s=1/3 for
+the resistance along a side, R_d for a diagonal. In the two-dimensional
+total singlet space first couple each of the two opposite-corner pairs.
+They have equal combined spin, either 0 or 1. Their contributions
+Q_1.Q_3+Q_2.Q_4 are -6 and 2 respectively. The sum over all six
+pair inner products is -6. With Green entries G_s,G_d for side
+and diagonal, the matrix in (1) therefore has eigenvalues
+
+            alpha_0=3 R_d,             alpha_1=4 R_s-R_d.
+
+They are distinct: G_s-G_d>0 follows by writing the Green function
+as the integral of the cubic heat kernel. Its integrand difference
+is p_t(1)p_t(0)[p_t(0)-p_t(1)]>0 for the one-dimensional factors
+(the last difference has Fourier integrand (1-cos k)exp(-tD(k))).
+Thus (2) and (10) resolve two separate exponential rates within
+one total-color-zero measurement. Both multiply the identity on the
+neutral physical input. Color recoupling changes the probe response;
+it does not supply a neutral excitation threshold. Applications to
+the connected heat of two ordinary spatial Wilson loops use their
+edge-pair singlet and both channels.

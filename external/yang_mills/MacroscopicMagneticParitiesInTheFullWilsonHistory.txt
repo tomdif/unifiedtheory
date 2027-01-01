@@ -1,0 +1,249 @@
+Global magnetic parity observations in the original Wilson path
+19 November 2026
+
+Consider the original homogeneous SU(2) Wilson measure on a periodic
+spatial three-torus with V sites, time in integral ticks, and coupling
+b multiplying the real half-trace of each plaquette. Side lengths may
+be taken >=4. Each actual spatial link can be multiplied by its own
+central sign. A bounded observable with parity vector alpha changes
+by (-1)^(alpha.s) when those links are multiplied by (-1)^s. The
+support |alpha| counts links with odd parity. Signed fundamental
+plaquette traces or their signs have this transformation law. A
+gauge-invariant observable requires alpha to be a cycle, and a
+contractible elementary loop gives a center-neutral example. Use
+signs of traces off their Haar-null zero sets.
+
+1. A conditional path estimate
+
+Choose any finite spacetime collection of distinct odd spatial links,
+with one vector alpha_t of odd links at each designated interior cut.
+Let F be an arbitrary complex bounded function of the ENTIRE path, odd
+under a sign flip at each of these links. All other dependencies may
+be arbitrary. Conditional on both outer cuts of the original path
+one has, apart from null choices of endpoints,
+
+  |E[F | outer cuts]| <= ||F||_infty exp[-(2p_b/19) sum_t |alpha_t|],
+  p_b = Prob_{6b}(x<0),                                             (1)
+
+where the scalar x has density proportional to exp(6b x) sqrt(1-x^2)
+on [-1,1]. The same assertion holds on a time circle, and after
+inserting any bounded multiplier invariant under signs of the tested
+links (use its supremum norm). The single-link probability is the
+one identified in WhichWilsonLoopSignsCanAdjointDataRecover.txt.
+
+Join two tested links when they share an action plaquette, including
+temporal plaquettes between adjacent slices. The maximum degree is at
+most 18. A greedy independent set has at least sum_t |alpha_t|/19
+members. Freeze all links other than these private spatial links,
+including the temporal connectors. Their exact conditional laws are
+independent S^3 densities proportional to exp(h_e.q_e), with
+|h_e|<=6b from the six Wilson staples. Freezing also each private
+adjoint leaves a binary sign with absolute conditional mean
+|tanh(h_e.q_e)|, independent across the private links. Since F is
+odd in each private sign, its dependence on the signs is their product
+times a bounded function of the frozen record and private adjoints.
+Averaging over the private adjoints gives one factor
+E|tanh(h_e.q_e)|=1-2 Prob_(|h_e|)(x<0) for each link. Indeed the
+less likely lift is exactly the hemisphere opposite h_e. The error
+probability decreases with the tilt by scalar likelihood-ratio order,
+so each factor is at most 1-2p_b. This proves (1) after integrating the
+remaining links. The bound is averaged over the private adjoints;
+arbitrary conditioning on their values would change the exponent.
+Endpoint Laplace asymptotics give p_b~sqrt(12b/pi) exp(-6b).
+
+2. Repeated decisions with access to every adjoint link
+
+At every tested cut choose k binary readings S_j in {+1,-1}, with
+the above transformation law at that cut. For a subset I of readings
+write alpha(I) for the mod-two sum of their parity vectors. Suppose
+every nonempty I has |alpha(I)|>=d. Every product of signs of genuine
+Wilson loops is allowed; the loops need not have disjoint supports.
+Let A_t consist of ALL spatial adjoints at that time. Allow a cut
+decision D_t(A_t,S_t) whose fraction of accepted words among the 2^k
+words is a fixed number q_t, for each A_t, up to null sets. Its choice
+of the words and the underlying observable signs can depend on the
+adjoints. For the latter choice assume the same fixed parity vectors.
+Then for n successive tested cuts put
+
+  delta = sum_(I nonempty) exp[-(2p_b/19) |alpha(I)|]
+        <= (2^k-1) exp[-2p_b d/19].
+
+Conditional on the two outer cuts, or on a Wilson time circle, the
+probability of passing every test satisfies
+
+ |Pr(all D_t) - product_t q_t| <= [product_t q_t][(1+delta)^n-1].    (2)
+             Pr(all D_t) <= product_t [q_t(1+delta)].
+
+To see this, expand the word-indicator at each cut in characters of
+the k binary signs, with coefficients depending on the adjoints.
+The constant coefficient is q_t and each coefficient has modulus
+<=q_t, by positivity of the indicator. Use (1) on every nonconstant
+spacetime term; its coefficient is invariant under the private flips.
+Summing the absolute bounds factorizes in the time labels. Simultaneous
+private links were chosen separately for each term across the WHOLE
+spacetime collection. Independence of all observations in the Wilson
+measure is unnecessary.
+
+A stronger single-sample interpretation at fixed n is available.
+For any event B depending jointly on all the adjoints and on the n
+words, expand its indicator as a function of the nk bits. Its constant
+coefficient is its probability given the adjoints if the words are
+independently uniform. All other coefficients have modulus <=1. Hence
+the joint law of the adjoints and the words is within (1+delta)^n-1 in
+total variation of the SAME adjoint marginal with independent uniform
+words. This also holds with a bounded endpoint weighting by using the
+conditional version. It is an averaged statement about correlations
+with adjoints. The history version permits the observer to use all
+adjoint links in a finite slab, with the words tested on interior cuts.
+
+This history estimate also has a one-cut, signed-wavefunction form.
+For any bounded test G(A,S), let G_bar(A) be its uniform-word average.
+The nonconstant coefficients have modulus <=||G||_infty. On one
+middle cut, (1) therefore bounds the absolute kernel of
+P M_(G-G_bar) P by delta ||G||_infty times the ordinary two-step
+kernel P^2. P is the original stationary Perron Markov transfer and
+M denotes multiplication. By testing against absolute values and
+inverting P on the physical energy bands,
+
+ ||Pi_E M_(G-G_bar) Pi_E'|| <= exp[a(E+E')] delta ||G||_infty.       (2a)
+
+In particular for ANY normalized signed or complex band vector psi
+of energy <=E the total variation distance between the actual
+(A,S) law in |psi|^2 pi and its OWN adjoint marginal times uniform
+bits is at most exp(2aE) delta. This stronger bound has no cost for
+a rare value of the wavefunction norm or an unconditioned vacuum
+replacement. The same proof works for bounded operator-valued tests
+on an auxiliary Hilbert space: after conditioning, bound the norm
+of each signed average by its scalar absolute-value integral as in
+(1), and compare endpoint vector norms against P^2. It gives (2a)
+with an additional identity on that Hilbert space.
+
+For a balanced static test D, q=1/2, let r_D be the physical transfer
+norm confined to D, normalized by the unrestricted Perron value.
+Applying the UPPER inequality in (2) to the full time-circle survival
+probability and taking n-th roots at each fixed regulator gives
+
+        max(r_D,r_(D complement)) <= (1+delta)/2.                   (3)
+
+For the physical confined norm take D gauge invariant. The survival
+probability is Tr[(1_D K 1_D)^n]/Tr[K^n], with K the positive
+physical transfer. For gauge-frame-dependent decisions the circle
+interpretation instead uses the gauge-projected kernel extended to
+the full link space. One may take even n tending to infinity.
+In particular if D is the sign partition of a real physical eigenstate
+of energy E, its positive and negative parts each have transfer
+Rayleigh quotient at least exp(-aE). Hence
+
+                   aE >= log 2 - log(1+delta).                      (4)
+
+For a general low-energy state the test need not equal its sign.
+There is a quantitative form of the obstruction. Let a stationary
+path in a sign bank have entropy cost eps per tick against the
+original law started from the same cut marginal, as for a confined
+Perron path. Let u be its one-cut probability of passing D. Replace
+1_D in the expansion by exp(t 1_D), t>=0. Its average over words is
+q_t'=(1+exp(t))/2 and every coefficient has modulus <=q_t'.
+The original n-cut exponential moment is at most
+[q_t'(1+delta)]^n, uniformly over the preceding cut; insert one
+extra terminal step for the last interior test. Relative entropy
+then implies t u -log q_t' <=eps+log(1+delta) in the long-path
+limit. The same holds for the complement. Optimizing t gives
+
+  KL(Bernoulli(u) || Bernoulli(1/2)) <= eps+log(1+delta).           (5)
+
+Thus even an approximate balanced decoder using these signs and every
+adjoint has probability at most 1/2+sqrt[(eps+log(1+delta))/2] of
+choosing its intended answer in either low-cost bank. If the decoder
+has appreciable bias that already varies with the adjoint field, its
+zero Fourier coefficient transmits that information, outside (3)-(5).
+
+3. A family extensive enough to probe collective storage
+
+On a cubic torus choose m>=c V edge-disjoint elementary 12-plaquettes
+in separated cells. A product of selected trace signs has odd parity on
+exactly four times the selected number of faces in links. Take k binary
+linear combinations of the m sign bits. There exists a k by m binary
+matrix for which every nonzero row combination has weight >=m/4 when
+k<=c_0 m: for iid fair entries each fixed combination has binomial
+(m,1/2) weight and the lower-tail probability is <=exp(-m/8) by
+Hoeffding. A union bound over 2^k-1 choices proves existence. The
+resulting loop readings are simultaneously gauge invariant and
+electric-center neutral, and d>=m.
+
+Choose k=floor(c_1 m p_b) for a sufficiently small absolute c_1>0.
+Then delta<=exp(-c_2 m p_b) on the fine tail when m p_b tends to
+infinity. At fixed physical side N comparable to 1/a, and
+liminf log(1/a)/b>2, the product m p_b grows at least exponentially
+in b (and faster than log(1/a)). This last assertion also follows
+directly from log(m p_b)=3log(1/a)-6b+O(log b). For the trajectory
+b/log(1/a)->11/(3pi^2), its growth power in 1/a is
+3-22/pi^2=0.7709... . The complete joint histories of these k bits
+over n=floor(T/a) physical ticks, even alongside all the adjoints,
+satisfy the total-variation conclusion of section 2 with vanishing
+error. Formula (4) excludes a bounded physical-energy sign encoded
+as any balanced adjoint-dependent decision in these readings.
+
+The sparse choice is only for constructing an explicit-size family.
+The criterion itself uses Hamming weights of parity vectors on the
+full lattice. It distinguishes magnetic trace observations from
+electric parity operators acting by link translations on states.
+It does not identify all lift information with random bits. Dense
+Fourier support with large total weight in the bound, low-weight
+cycles, or a sign stored entirely in the adjoint marginal can escape
+(4). Positive-time correlations of an individual bare observable may
+also retain a small projection on a soft state even when the sign of
+that whole state cannot be read by the observable. These are limits
+of the argument for the homogeneous Wilson mass gap.
+
+
+4. Erasure from a weak physical occupation field
+
+Let D(A,S) now be ANY gauge-invariant word decision, with word-average
+q(A) in [0,1] allowed to vary arbitrarily with all the adjoints.
+The pressure test of StationaryWilsonOccupationCostForExactLowEnergyDensities.txt
+uses log ||exp(t D/2) P exp(t D/2)|| for t=a s. There is a direct
+comparison with the adjoint-only potential log[1+(exp(t)-1)q(A)].
+It needs no time-series independence and holds in both directions.
+
+First ||P (M_D-M_q) P||<=delta by the one-cut kernel bound. Also
+||M_D-M_q||<=1. The positive contraction P is injective. For any
+bounded operator C the three-lines inequality on the strip 0<=Re z<=1
+applied to matrix elements of P^z C P^z gives
+
+    ||P^(1/2) C P^(1/2)|| <= sqrt(||C|| ||P C P||).
+
+On the two boundaries use that P^(it) is unitary and commutes with P.
+One may first restrict both matrix elements to vectors spectrally
+supported away from zero, then use density. Thus the two positive
+transfers P^(1/2) exp(tD) P^(1/2) and
+P^(1/2) [1+(exp(t)-1)q] P^(1/2) differ in norm by at most
+|exp(t)-1| sqrt(delta). This bounds every ordered eigenvalue difference
+by the same quantity. Their top eigenvalues coincide with the tops of
+the usual symmetrically field-weighted transfers, by the AA* and A*A
+identity. Both are at least exp(min(0,t)). Since
+0<=log[1+(exp(t)-1)q]-tq<=t^2/8 for Bernoulli(q), we get
+
+ |psi_D(t)-psi_q(t)| <= (exp(|t|)-1) sqrt(delta)+t^2/8,            (6)
+
+where psi_q uses the genuine potential t q(A) in the same Wilson
+transfer. The last t^2/8 bound follows as well by twice differentiating
+in t: the second derivative of the log is at most 1/4. The vacuum
+averages of D and q differ by at most delta by (2a). Consequently
+at t=a s, for fixed s, the centered pressure excess divided by a is
+unchanged in the limit on replacing D by q whenever delta tends
+to zero. Balanced tests have constant q and satisfy (7) of the
+occupation-cost note with room to spare. This verifies that physical
+pressure bound for a large class of genuinely nonlocal decisions
+and removes the extracted bits even from unbalanced tests mixed
+arbitrarily with all the adjoints. The pressure of q(A) still
+contains the actual interacting adjoint marginal.
+
+More side information can be kept in (1)-(6). Designate a deterministic
+pool L of hidden links on each cut. In all coefficient functions allow
+the original raw links outside L as well as all the adjoints. Require
+|alpha(I) intersect L| in place of |alpha(I)| in delta and in d.
+Only sign flips on the private subset inside L are used; every allowed
+coefficient is invariant under those flips. This extension permits
+a spatially distributed erasure with an arbitrarily large revealed
+exterior. If the observer additionally knows the other raw lift bits
+inside L, those flips need not preserve the new record.

@@ -1,0 +1,318 @@
+Finite Wilson readings relative to an arbitrarily small physical heat loss
+19 November 2026
+
+1. A row-normalized finite representation of the original cut
+
+Fix a finite spatial torus with each side at least three, its homogeneous SU(2) Wilson transfer K with
+original spatial and temporal couplings b, its strictly positive Perron
+vector h_0, and the stationary Markov operator P=exp(-aH) on pi=h_0^2 dx.
+Use the invariant cut space, where dx is product Haar. Write w for the
+spatial half weight. The unprojected kernel w(x)w(y) product_e exp(b x_e.y_e)
+acts identically on invariant functions, by integrating gauges against
+invariant Haar and the invariant input. Alternatively keep the temporal
+gauge integrations throughout. The energy origin is the true vacuum.
+Use L(g)=||g||_pi^2-||Pg||_pi^2 for the one-tick prediction loss.
+
+Mark B containing M spatial links, which can be the entire cut (3N^3).
+Only on these temporal kinetic factors replace exp(b z) by
+
+ p_j(z)=exp(-b) sum_{r=0}^j [b(1+z)]^r/r!.
+
+The positive polynomial approximation from PositiveFiniteSpinTransferAtPhysicalGapAccuracy.txt
+has relative error at most d=Pr(Poisson(2b)>j), uniformly in z in [-1,1].
+The ratio R(x,y) of the modified kernel to the original belongs to [1-eta,1]
+where eta=1-(1-d)^M <= M d. R is symmetric; after temporal-gauge
+integration it is the ratio of the two positive integrated kernels.
+Define s(x)=int R(x,y)P(x,dy), and define S h(x)=int h(y) R(x,y)P(x,dy)/s(x).
+Then S1=1. Its exposed normalizer is a scalar function shared by all
+sources. The elementary but important point is that for each row
+
+ |(S-P)h(x)|^2 <= k^2 Var_{P(x,.)}(h),     k=eta/[2(1-eta)].        (1)
+
+Indeed the difference is Cov_{P(x,.)}(R,h)/s(x); Var R<=eta^2/4 by
+the bounded range, and s(x)>=1-eta. Consequently ||(S-P)h||^2<=k^2 L(h).
+The sharp row constant has square eta^2/[4(1-eta)]. Indeed, with
+l=1-eta and m=E R, Var R<=(1-m)(m-l), and
+4l(1-m)(m-l)<=(1-l)^2 m^2 by [(1+l)m-2l]^2>=0. This sharpening
+for arbitrary real L^2 readings on a probability space is checked in
+WilsonRowLikelihoodVariance.lean. All bounds below also hold with the
+smaller k. This controls an error relative to a true prediction variance even if
+it is much smaller than a. It also applies to complex h by Cauchy-Schwarz.
+
+For given retained spatial links x_off, every Sh(x) is a polynomial
+in the real quaternion coordinates of x_B, degree at most j in each
+mark, divided by the same strictly positive polynomial D_j(x). To
+obtain D_j integrate the modified kinetic factors times w(y)h_0(y)
+over y, retaining the nonmodified kinetic factors off B. Both the
+starting magnetic weight and h_0(x) cancel in the row normalization.
+The numerator uses the extra factor h(y). For all marked links this
+gives a finite-dimensional physical space V_j of observables with
+this common denominator and gauge-invariant polynomial numerators.
+The denominator is gauge invariant and belongs to the numerator space,
+so V_j contains constants. Its coefficients use the original vacuum.
+For partial masks, numerator and denominator coefficients can depend
+on x_off. These expressions are associated to the true physical
+stationary law; replacing h_0 by an unrelated trial vacuum would
+require another estimate. The resulting S has no asserted physical
+interpretation as an independently constructed vacuum evolution.
+
+2. Recovery of the full one-tick innovation and of the relevant gap
+
+For any g=Ph, ||g-Sh||^2<=k^2 L(h). If g belongs to the physical
+spectral band [0,E_*], take h=P^-1g there. Then L(h)<=exp(2aE_*) L(g).
+In the stationary one-tick pair (X_-,X_0), write
+delta g=g(X_0)-Pg(X_-), whose squared norm is L(g). For the full mask,
+let R_j be the squared projection of delta g onto the span of
+v(X_0)-Pv(X_-) for v in V_j. This is a finite-dimensional fixed
+space of true one-tick differences. Conditional regression allowing
+arbitrary X_--dependent coefficients only increases that projection.
+Choosing v=Sh and using contractivity of f -> delta f gives
+
+ (1-k^2 exp(2aE_*)) L(g) <= R_j(g) <= L(g).                        (2)
+
+There is no assumption on the size of a possibly vanishing gap. At
+fixed positive s with g=exp(-sH/2)F and s>=2a, the absolute squared
+residual bound is k^2 [G(s-2a)-G(s)], where G(s)=<F,exp(-sH)F>.
+The denominator L(g) is G(s)-G(s+2a). Section 7, equation (10), of
+CurvatureFramesUnderTheLowStateWilsonGradientMeasure.txt gives a
+uniform ratio <=1+O(a) for all late s under its fixed-time calibration.
+For a masked conditional fiber with record Y containing x_off the
+squared conditional projection error in reconstructing
+g(X_0)-E[g(X_0)|Y] is bounded by the same k^2 L(h): centering the
+approximating Sh in the fiber is a contraction in the full path L^2
+space. This latter estimate uses additive error measured in L(h);
+the conditional variance on a particular mask may be much smaller.
+
+There is also a two-sided relative Rayleigh-Ritz estimate. Set
+D(f)=<f,(I-P)f>, and let delta be the smallest centered Rayleigh
+quotient of D. On the finite lattice it is attained, with eigenvalue
+lambda=1-delta of P. Define delta_j using the same original moments
+but with centered trial space V_j. Suppose lambda>=1/2 and
+epsilon=k sqrt(1-lambda^2)/lambda <1. For a normalized gap state
+choose v=Sh, h=g/lambda, and subtract its pi mean. Then
+||v-g||<=epsilon. Writing e=v-g gives exactly
+D(v)-delta||v||^2=D(e)-delta||e||^2, since g is an eigenvector.
+Positivity of P gives D(e)<=||e||^2. Hence
+
+ delta <= delta_j <= delta + epsilon^2/(1-epsilon)^2.               (3)
+
+In particular epsilon^2/delta=k^2(1+lambda)/lambda^2<=6k^2 on
+lambda>=1/2. For eta<=1/10 this gives delta_j<=(1+8k^2)delta.
+The finite trial need only have fixed small relative accuracy even
+if delta/a is arbitrarily small. If lambda<1/2, the lattice gap
+itself already exceeds 1/2. The analogous sector test uses a full
+mask and symmetry-invariant truncation, hence S preserves that sector.
+
+One may evaluate delta_j from the centered equal-time Gram matrix of
+a basis and the Gram matrix of its one-tick differences, divided by
+two, with respect to the true stationary path. Remove all actual
+null directions first. For comparison, the finite-rank Markov S
+itself is reversible for pi_j=s pi/int s dpi. Its conductance measure
+before normalization is R pi(dx)P(x,dy). The variational comparison
+using inf_c int |f-c|^2 s dpi gives
+
+ (1-eta) delta <= gap(I-S) <= delta/(1-eta).                       (4)
+
+This is a bound for the row-normalized operator, not for the physical
+transfer of a new magnetic action. Formula (3) uses P itself in every
+Rayleigh quotient and its relative error is quadratic in eta. The
+standard positive finite-spin replacement of the untransformed Wilson
+kernel instead gives an additive error in all eigenvalue ratios and
+can be constructed independently of the unknown original h_0.
+For a fixed relative accuracy in (2)-(4) it suffices that j+1>=4e b
+and j+1>=log_2(M/eta_target), by the Poisson tail bound. Nontrivial
+denominator and Gram estimates under the original vacuum remain.
+
+3. Can the finite dictionary prove a positive physical mass?
+
+Equation (2) makes every arbitrarily soft physical loss visible to a
+joint finite rational Wilson dictionary at each cutoff, to uniform
+relative tolerance. This removes the possible explanation that all the
+loss is hiding in arbitrarily high spin on that cut. The number of
+joint components still grows with spatial volume: the numerator is
+contained in a product of M spherical harmonic spaces of individual
+dimensions sum_{l=0}^j(l+1)^2. No lower bound delta_j>=c a uniformly
+in cutoff and volume follows from finite dimensionality. Single linear
+plaquette regressions are substantially smaller spaces; (2) does not
+provide a reverse comparison for them. Neither the continuum construction
+nor its physical spectral gap is obtained by these estimates.
+
+4. Ordinary plaquette polynomials on a mask, with no vacuum denominator
+
+On a fixed deterministic mask B of M noncofacial spatial links let Y
+be all original links off the marks, including the other times. The
+conditional spin laws are independent, dnu_i=rho_i dq_i with
+rho_i proportional to exp(H_i.q_i), |H_i|<=6b. Here dq denotes Haar
+on the unit round quaternions. Let W_d(Y) consist of all polynomials
+in the four adjacent spatial plaquette prices per mark, of degree at
+most d in the group of readings at EACH mark. All joint products of
+these readings are allowed. Projection is in the true conditional
+product probability, with coefficients allowed to depend on Y.
+The basis consists of ordinary readings; there is no Perron function
+in its definition. Write T_d(g) for the mean squared conditional
+projection of the centered g on the centered W_d(Y).
+
+For every 0<epsilon<1 and every g=Ph one has
+
+ 0 <= E Var(g(X_0)|Y) - T_d(g) <= epsilon L(h)                      (5)
+
+when d>=C(1+b) log(C M/epsilon), with an absolute constant C. In
+particular the error is <=epsilon exp(2aE_*) L(g) on a bounded-energy
+band, even for an arbitrarily small loss. The same late-time calibrated
+version as in section 2 applies. A proof follows.
+
+First fix all spatial coordinates except a mark q, and take a scalar
+v fixed on its conditional fiber. In temporal gauge, g(q)-v is the
+ratio of the integrals of e^(b q.y_i)(h(y)-v) and e^(b q.y_i) against
+the same positive measure of the past cut y; all other kinetic factors
+and w(y)h_0(y) enter that measure. All other spatial coordinates can
+enter these integrals, including other marks. This representation is
+valid for invariant cut functions on the true transfer. Use the
+function g(q) itself in this gauge, so the variations need not leave
+the cut fixed up to a vertex gauge. For a unit imaginary quaternion n
+continue left rotation q -> exp(t n)q to t=i tau, 0<tau<=1/[8(1+b)].
+The complex coordinate is z=cosh(tau) q+i sinh(tau) n q, with ordinary
+scalar i. Relative to the row at q each denominator summand acquires
+a phase of magnitude <=b sinh(tau)<1/4 and a real exponential ratio
+between exp(-b(cosh(tau)-1)) and exp(b(cosh(tau)-1)). Hence the denominator is zero-free
+throughout this strip, and by Cauchy-Schwarz
+
+ |g(z)-v|^2 <= C E_{P(X_0=q,x_off;dy)}|h(y)-v|^2.                  (6)
+
+For arbitrary square-integrable h all the finite-volume kernel integrals
+and their local analytic continuations exist (the positive vacuum is
+bounded above and below at fixed regulator). The constants in (6)
+are independent of volume, b and the field. The same proof applies at
+any real rotation followed by this imaginary displacement.
+
+Now consider F(q)=sqrt(rho_i(q))(g(q)-v), holding the full other links
+fixed on the fiber in question. The exponential tilt has an entire
+square root, and |sqrt(rho_i(z))|^2 <= C rho_i(q), since |H_i|<=6b.
+The squared Haar norm of the tail above sphere-harmonic degree l_0
+is bounded by
+
+ C exp(-tau l_0) int dq dn ( |F(exp(i tau n)q)|^2
+                            +|F(exp(-i tau n)q)|^2 ).
+
+For clarity, take the circle Fourier series in the real left angle.
+Contour shifting inside the above strip and Parseval weight its
+m-th squared norm by exp(+-2m tau). Averaging the unit axis n and
+integrating q acts on each degree l by the average of cosh(2m tau)
+for m=-l,-l+2,...,l: the left action on each such summand is the
+(l+1)-dimensional SU(2) irreducible representation, and averaging
+conjugates gives its normalized trace. At least a fixed fraction of
+these weights have |m|>=l/2, giving the stated estimate. One can take
+tau=1/[16(1+b)] so both contours lie strictly inside the proven strip.
+
+Let p be the Haar degree-l_0 orthogonal projection of F. Then
+p/sqrt(rho_i) approximates g-v in L^2(nu_i) to the resulting error.
+Convert it to an ordinary polynomial: sqrt(rho_i)^(-1) is a known
+constant times exp(-H_i.q/2). Approximate the latter by the shifted
+positive polynomial of section 1 at parameter |H_i|/2<=3b and axis
+-H_i/|H_i|, with relative error delta_0 and degree k_0<=C(b+1+
+log(1/delta_0)). For H_i=0 only a constant is needed. Multiplying p
+by this polynomial adds at most delta_0 ||p||_Haar in conditional
+root mean squared error, after including the known constant. By
+Jensen and (6), the squared residual of the *orthogonal* degree
+l_0+k_0 polynomial projection on this coordinate is therefore <=
+
+ C [exp(-tau l_0)+delta_0^2] E_{nu_i} E_{P(X_0;dy)} |h(y)-v|^2.
+
+Choose v=h(X_1); it is constant on every marked fiber. Integrated
+over the stationary path the last expectation is 2 L(h): conditional
+on X_0 one has two independent samples from P(X_0,.) (the auxiliary
+y and the actual next cut X_1). No restriction of the past law to
+the original path's fixed exterior is made in (6). The representation
+uses a separately integrated past and the last average uses the
+true distribution of X_0,X_1.
+
+On each product fiber the per-coordinate orthogonal projections
+commute. The squared residual of their product is at most the sum
+of the one-coordinate squared residuals. Set exp(-tau l_0) and
+delta_0^2 smaller than epsilon/(C' M). This proves the indicated
+degree bound. Constants belong to the space, so subtracting the
+conditional mean gives (5). Finally, conditioned on the off-mask
+coordinates each of the four spatial plaquette traces through
+a mark is a linear coordinate q.C_k; their four staples have rank
+four almost surely, since their determinant is a nonzero analytic
+function (FourPlaquetteReadingsAndWilsonInnovation.txt, section 1).
+All these staples are off the mask. Thus the ordinary quaternion
+polynomial space just used equals the stated space of ordinary
+plaquette polynomials on each fiber. No inverse condition number
+is used in the orthogonal projection estimate. This equality does
+not promise numerical stability of monomials in four nearly equal
+prices or small norms of their individual regression coefficients.
+
+Equation (5) rules out a specific loss mechanism: on a physical soft
+state, unbounded representation degree cannot hide a substantial
+fraction of the total one-tick heat loss inside the conditional
+variance of a mask. Variation in retained variables and high-order
+products across *different* marks are still possible. At fixed physical
+volume M=O(a^-3) with b=O(log(1/a)), the per-mark degree required here
+is O(log^2(1/a)) for fixed epsilon. This is an upper bound, without
+any sharp-degree claim.
+
+5. Actual exponential decay in the sector invisible to the readings
+
+Use the full-cut space V_j and its pi-orthogonal projections Pi onto
+V_j and Q=I-Pi. Constants belong to V_j. The row estimate (1) gives
+a global operator inequality on the original physical cut:
+
+                 P Q P <= k^2 (I-P^2).                             (6)
+
+In fact ||Q P h||<=||P h-S h|| for every h. This includes sources
+with no assumed energy band. Set alpha=k/sqrt(1+k^2)<1.
+For every unit f in ran Q, positivity of P and Cauchy-Schwarz give
+0<=x=<f,Pf><=||QPf||<=k sqrt(1-||Pf||^2)<=k sqrt(1-x^2).
+In particular Q P Q<=alpha Q. Let U be the orthogonal complement of
+the closed span of all P^n V_j, n=0,1,... . It is invariant under
+the true P by self-adjointness. The compression bound therefore
+gives, on this entire invariant sector,
+
+ ||P|_U||<=alpha,    <f,exp(-tH) f><=exp[-t log(1/alpha)/a]||f||^2. (7)
+
+The invisible subspace U may be zero; the conclusion then means that
+the time translates already see every sector. For eta=1/10 one can use the sharp k=eta/(2 sqrt(1-eta)); then
+alpha=eta/(2-eta)=1/19 exactly. Thus every state invisible to the
+time translates of the finite family has physical energy at least
+(log 19)/a. These are the time translates of a cutoff-dependent
+global family with its original vacuum denominator. No fixed finite
+local continuum family is asserted to have the same property.
+
+There are gap-independent estimates even when a source is orthogonal
+to V_j on just ONE cut. On the centered space at fixed regulator,
+multiply (6) on both sides by (I-P^2)^(-1/2). Factor the result
+as A^* A<=k^2 I with A=Q P (I-P^2)^(-1/2), and use A A^*<=k^2 I.
+The fixed-cutoff inverse is bounded by compactness and the strict
+Perron property; its norm is absent from the answer. Equivalently
+one can first regularize the inverse and use monotone convergence.
+For every f in ran Q this proves
+
+ sum_{n>=1} ||P^n f||^2 = <f,P^2(I-P^2)^(-1)f> <= k^2 ||f||^2.  (8)
+
+In particular the integrated positive-time continuum heat in lattice
+units of length is bounded by 2a k^2||f||^2 for the even-tick sum,
+and ||P^n f||^2<=k^2||f||^2/n for each n>=1. It is important to
+distinguish the single-cut hypothesis of (8) from the invariant
+hypothesis in (7). Separately, directly from (6), if E_*>=0 then
+
+ ||Q 1_[0,E_*](H)||^2 <= k^2 (exp(2aE_*)-1).                     (9)
+
+This tends to zero at every fixed physical energy with fixed eta.
+There is no factor for the rank or multiplicity of the low band.
+
+One can also avoid any prior case distinction about the first excited
+level in a Galerkin lower certificate. For arbitrary centered f=u+v,
+u=Pi f and v=Q f, both components are centered. By (6),
+|<v,Pu>|<=k||v|| sqrt(2D(u)), and D(v)>=(1-alpha)||v||^2.
+Young's inequality yields, for 4k^2<1-alpha,
+
+ D(f)>=[1-4k^2/(1-alpha)] D(u) + [(1-alpha)/2] ||v||^2.           (10)
+
+This proves a lower bound on the FULL centered physical gap from any
+lower bound on the actual, pi-centered D-Gram matrix on V_j, with
+an explicit relative factor on the low part. For eta=1/10 the first
+factor is 1-(1/90)(19/18)=1601/1620. The unconditional coercivity on
+the orthogonal complement in (7)-(10) leaves precisely the joint
+low-degree matrix to estimate uniformly at order a. A near-zero
+eigenvalue inside V_j would be consistent with all of these bounds.

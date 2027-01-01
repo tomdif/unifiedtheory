@@ -1,0 +1,250 @@
+GLOBAL STRONG-COUPLING COERCIVITY FROM MIXED-LINK WARD IDENTITIES
+2026-11-14. Physical continuum Yang--Mills mass gap remains UNPROVED.
+The statements below are analytical proofs, not Lean formalizations.
+Subsequent refinement:RefinedMixedWardGap.txt retains the staple
+dependence and extends the positive window to beta_*~0.209143657.
+The estimates and proofs in this file remain valid.
+Further extension: InvariantOneFormLocalization.txt proves the mixed
+Ward floor and conditional-Hodge coercivity for all gauge-invariant
+one-forms, including nonclosed cutoffs, by adding the source and target
+identities before estimating. Its positive coupling range is unchanged.
+Diagnostic:tmp/ym-mixed-ward-diagnostic.json (script exited0).
+No claim is made that these strong-coupling constants are literature-optimal.
+
+1. Result: an actual global invariant-sector bound
+Consider a four-dimensional rectangular periodic lattice with every
+side at least4. Links carry SU(2), with the product round unit-S3
+metric and the actual bare Wilson law
+  S=sum_p(1-Re H_p), dmu_beta=Z^-1 exp(-beta S) dHaar,
+  A=-L=-Delta+beta grad S dot grad, beta>=0.
+Here beta is the standard real-quaternion Wilson coupling; the older
+local Lean transfer parameter b uses beta=2b.
+
+For every smooth real gauge-invariant observable F,
+  integral(AF)^2 dmu_beta
+    >= (25/7-18beta) integral|dF|^2 dmu_beta.             (1)
+Consequently the invariant-sector gradient Poincare constant satisfies
+  alpha_GI(beta)>=25/7-18beta                            (2)
+whenever0<=beta<25/126. This is global in configuration space and
+independent of lattice volume. It has no neighborhood-support or
+typical-configuration restriction.
+
+The previous bound159/64-24beta remains valid but is weaker. The
+new positive window25/126 is approximately0.1984127, compared with
+the previous53/512, approximately0.1035156. Neither reaches the
+reference coupling above1 or the ultraviolet continuum trajectory.
+
+A second result, valid at arbitrary beta if a gradient gap alpha>0
+is supplied, compares the actual resampling gap gamma to it:
+  gamma>=alpha/(alpha+18beta).                           (3)
+This holds on the full centered space or a reducing invariant sector,
+and on conditional blocks with the corresponding sector/gap premise.
+It does not assert that the needed alpha is known at weak coupling.
+
+2. Mixed-link derivatives forced by gauge invariance
+Let g=grad F and H=Hess F in the orthonormal right-invariant link
+frame, using tangent increments exp(t h_e)U_e. Write H_ef for its
+3-by-3 link blocks. Each H_ee is symmetric. For e=(x,y), put
+R_e=Ad_(U_e). The site-gauge tangent map is
+  (D a)_e=a_x-R_e a_y.
+Differentiating gauge invariance along a fixed site-gauge Killing
+field gives the exact geometric Ward identity
+  H D=B,
+  (B a)_e=(a_x+R_e a_y) cross g_e.                      (4)
+It holds at all configurations, including singular gauge orbits.
+No inverse of D*D or gauge slice is used. The connection calculation
+for (4) is also in tmp/ym-next-gauge-hessian-coercivity-plan.txt.
+
+Let cross(g_e) denote the matrix a -> g_e cross a. At the SOURCE x
+of e, the block of (4) reads
+  H_ee+sum_(f incident to x, f!=e) H_ef D_fx
+      =-cross(g_e).
+Taking the skew-symmetric part removes H_ee. There are seven other
+incident links, and D_fx is either I or- R_f, hence orthogonal.
+Since ||cross(g_e)||_HS^2=2|g_e|^2, Cauchy--Schwarz yields
+  sum_(f incident to x, f!=e)||H_ef||_HS^2
+      >=(2/7)|g_e|^2.                                  (5)
+
+At the TARGET y, multiply the corresponding block equation on the
+right by R_e^-1. The diagonal contribution becomes- H_ee, again
+symmetric, and the right side again becomes- cross(g_e). The same
+argument gives
+  sum_(f incident to y, f!=e)||H_ef||_HS^2
+      >=(2/7)|g_e|^2.                                  (6)
+
+The two sets of seven links are disjoint: the lattice graph has no
+parallel edge joining x and y. Adding (5)-(6), then summing rows e,
+proves the POINTWISE mixed-link inequality
+  sum_(e!=f)||H_ef||_HS^2>=(4/7)|g|^2.                  (7)
+The sum is over ORDERED pairs, as in the Hilbert--Schmidt norm of the
+full Hessian. No factor of two is omitted. Extra nonincident blocks
+are nonnegative and may be discarded. The argument uses symmetry of
+the diagonal Hessian blocks and gauge invariance, not probabilistic
+independence or positivity of the Wilson Hessian.
+
+3. The exact single-link conditional input
+Fixing all links except e makes the Wilson conditional density on
+SU(2)=S3 proportional to exp(<s,q>), with |s|<=6beta. Its Poincare
+gap is at least3 for EVERY s. This is the previously established
+single-link result in tmp/ym-next-finite-block-plan.txt; a short
+self-contained verification is included here to specify the input.
+
+Rotate s to the real quaternion axis and write kappa=|s|. In polar
+angle t, the radial weight is w(t)=sin^2(t)exp(kappa cos t). For angular
+momentum ell on S2, the scalar radial operator is
+  L_ell=d^2/dt^2+(2cot t-kappa sin t)d/dt
+                         -ell(ell+1)/sin^2(t).
+For psi_a=sin(t)exp(a kappa cos t), direct differentiation gives
+  -L_1 psi_a/psi_a
+    =3+(5a+1)kappa cos t-a(a+1)kappa^2 sin^2(t).
+At a=-1/5 this is3+(4/25)kappa^2 sin^2(t)>=3. Higher angular
+sectors add a nonnegative potential. For a nonconstant radial
+eigenfunction f, differentiation gives
+  (-L_1+kappa cos t)f'=lambda f'.
+Use a=-2/5 to bound this operator by3+(6/25)kappa^2 sin^2(t)>=3.
+The weighted ground-state identity proves both comparisons. Smooth
+angular eigenfunctions, and derivatives of smooth radial functions,
+make the endpoint boundary terms vanish. Compact ellipticity provides
+the smooth eigenbasis. Thus every nonzero conditional eigenvalue is
+at least3, including kappa=0 where the bound is attained.
+
+Define the actual one-link positive generator
+  A_e=-Delta_e+beta grad_e S dot grad_e.
+Its conditional mean is zero. Applying the conditional spectral gap
+and averaging the exterior yields
+  ||A_e F||_mu^2>=3 integral|grad_e F|^2 dmu.             (8)
+Summing (8) is valid despite the dependence between links. It does
+not presume that conditional variances tensorize globally.
+
+4. An exact decomposition that keeps the mixed derivative energy
+The global and one-link conditional Bochner formulas give
+  ||A F||^2
+    =sum_e||A_e F||^2
+       +integral sum_(e!=f)||H_ef||_HS^2 dmu
+       +beta integral sum_(e!=f)
+                      Hess_(ef) S(g_e,g_f)dmu.          (9)
+The diagonal Ricci terms2|g_e|^2 and the diagonal Hess S terms cancel
+when subtracting the sum of the conditional formulas from the global
+one. Thus the first term in (9) already includes their exact effect;
+no extra Ricci or Ward contribution may be counted a second time.
+
+For a single plaquette and two DISTINCT links e,f in it, the mixed
+Hessian block of its energy has operator norm at most1. This follows
+by differentiating the four-quaternion word once in each of the two
+link directions: the absolute real part is at most |v_e||v_f|.
+If n_ef is the number of shared plaquettes, then
+  ||Hess_(ef) S||<=n_ef, sum_(f!=e)n_ef=18.
+Indeed each link belongs to six plaquettes with three other links.
+Symmetry and2ab<=a^2+b^2 therefore imply
+  sum_(e!=f) Hess_(ef) S(g_e,g_f)>=-18 sum_e|g_e|^2.     (10)
+
+Insert (7),(8),(10) in (9):
+  ||A F||^2>=[3+4/7-18beta] integral|dF|^2,
+which is (1). Without gauge invariance, merely retaining nonnegativity
+of the mixed derivative term gives the separate full-space bound
+  alpha_all>=3-18beta when beta<1/6.                     (11)
+Equation (1) uses an actual derivative-energy contribution absent from
+the earlier pointwise-curvature approach.
+
+5. From integrated coercivity to a global gap
+At finite volume the density is smooth and strictly positive on a
+connected compact manifold. A is self-adjoint, has compact resolvent,
+and constants are its only kernel. Gauge transformations preserve the
+measure and metric, so the invariant subspace reduces A. For a positive
+invariant eigenvalue lambda, (1) gives
+  lambda^2 ||F||^2>=(25/7-18beta)lambda||F||^2.
+When the coefficient is positive, cancellation yields (2). Spectral
+expansion gives the corresponding Poincare inequality for every
+invariant function in the form domain. Complex functions follow by
+their real and imaginary parts. All constants above are volume uniform.
+
+For example, at standard beta=1/6,
+  alpha_GI>=4/7.
+The earlier conditional Hodge-to-transfer bridge then supplies the
+fixed-cutoff rate
+  m_lat>=asinh sqrt[(4/7)/(36/6)]
+        =asinh sqrt(2/21), approximately0.30390694.
+This invocation retains that bridge's transfer/construction hypotheses.
+It is not a positive mass in the required continuum limit: beta(a)
+eventually leaves the proved coupling interval.
+
+6. A reverse gap comparison through the resolvent
+Let E_e be actual single-link conditional expectation, h_e=I-E_e,
+and K=sum_e h_e, the continuous-time resampling generator. Each h_e
+is a bounded orthogonal projection; A_e is unbounded. A direct upper
+form comparison A<=C K is false even at Haar: a spin-j plaquette
+character has A-eigenvalue16j(j+1) and K-eigenvalue4. The ratio grows
+without bound. This does not prevent a comparison of the LOWEST gaps.
+
+Discard the nonnegative mixed derivative term in (9), using (10):
+  sum_e||A_e u||^2<=||A u||^2+18beta <u,A u>.            (12)
+Suppose A has gap at least alpha>0 on a centered reducing sector
+preserved by every E_e and A_e. The global gauge-invariant sector is
+one example. For a smooth centered f in that sector put u=A^-1 f.
+Conditional integration by parts gives E_e(A_e u)=0. Consequently
+  ||f||^2=<f,A u>=sum_e <h_e f,A_e u>
+    <=<f,K f>^(1/2) [sum_e||A_e u||^2]^(1/2).
+By (12) and the inverse bound,
+  sum_e||A_e u||^2
+     <=||f||^2+18beta<f,A^-1f>
+     <=(1+18beta/alpha)||f||^2.
+Cancel ||f||^2 to obtain
+  <f,K f>>=[alpha/(alpha+18beta)]||f||^2,
+which proves (3). Smooth approximation extends the inequality. The
+resolvent, not an invalid reverse form comparison, removes high modes.
+
+For the bare Wilson law the known conditional Poincare inequality
+also gives A>=3K as forms, hence alpha>=3gamma. Together,
+  alpha/(alpha+18beta)<=gamma<=alpha/3
+when alpha,gamma denote the corresponding actual gaps. These are
+comparisons, not an equality of the auxiliary dynamics with physical
+time. Using the certified alpha from (2) gives the additional global
+invariant resampling lower bound
+  gamma_GI>=1-(126/25)beta,  beta<25/126.                 (13)
+
+7. What this changes in the finite-block route
+Equation (12) and the resolvent argument also hold after conditioning
+on exterior links of a finite block. Mixed Hessian row sums are still
+at most18; boundary one-link fields are retained. They apply to the
+interior-gauge-invariant reducing sector used in the earlier block
+criterion. Thus an EXTERIOR-UNIFORM conditional gradient gap alpha_n
+would yield gamma_n>=alpha_n/(alpha_n+18beta).
+
+For the existing sine-weighted finite-size criterion, let
+  t_n=delta_n/eta_n,
+  eta_n=[2cot^2(pi/(2(n+1)))/(n(n+1))]^4,
+  delta_n=3[1-cos(pi/(n+1))][5+cos(pi/(n+1))].
+If t_n<1, the sufficient block-gradient target becomes
+  alpha_n>18beta t_n/(1-t_n).                           (14)
+It must hold uniformly over the ACTUAL exterior-conditioned laws and
+the required invariant functions. The unpinned torus estimate (2)
+cannot simply be inserted for this conditional alpha_n: the Ward
+argument at a boundary lacks the same endpoint gauge symmetries.
+No claim is made that (14) has been proved at intermediate/weak coupling.
+
+8. Remaining physical obstruction and verification
+The main objective requires a volume-uniform invariant gap with the
+necessary cutoff scaling, e.g. alpha_a>=36beta_a sinh(a m_*)^2 for
+some common m_*>0 under the recorded physical bridge, or a direct
+physical heat contraction. The new strong-coupling interval ends
+below0.2; the reference beta>1 and beta(a)->infinity remain outside it.
+No generated-action extension is asserted without its actual mixed
+Hessian and conditional-measure bounds. The physical mass gap is open.
+
+scripts/probe_yang_mills_mixed_ward.py passed on24 nonlinear full4D
+configurations and a nonlinear invariant observable supported on10
+links. Multivariate quaternion jets check the source/target skew Ward
+identities, the mixed Hessian bound, and actual Wilson off-diagonal
+blocks. An independent full-action second jet checks the latter
+Hessian. Maximum skew Ward error4.45e-16; maximum independent action
+jet error8.89e-16. The two single-link differential identities were
+also checked symbolically. These finite checks support, but do not
+replace, the universal proofs above. No Lean or continuum-gap claim.
+
+Goal audit: the preceding two continuations did not extend global
+coercivity. This turn does extend an actual global invariant-sector
+bound into a wider explicit coupling interval and proves the resolvent
+gap comparison. It is progress on the chosen route, not completion.
+The prior no-progress count therefore does not continue into a blocked
+decision. Keep the full goal active. No agents, commits, pushes,
+messages, remote jobs, or live command sessions remain.

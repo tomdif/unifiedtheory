@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy
+
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.coset_volume
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.diagonal_coordinates
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.sign_alternation
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.telescoped_source
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.separate_scalar
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.large_source
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.entropy_array
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.rectangular_cost
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.signed_row
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.contact_bound
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.shifted_moment
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.line_budget
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.line_difference
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.length_split
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.length_margin
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.bridge_square
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.pressure_comparison
+#print axioms UnifiedTheory.Audit.WilsonPlaquetteSourceEntropy.transfer_cost

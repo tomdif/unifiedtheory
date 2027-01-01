@@ -1,0 +1,305 @@
+FINITE-AMPLITUDE COVARIANT RECOVERY FOR THE ORIGINAL WILSON WORLDLINE
+2026-11-17. Analytical theorem, not a Lean certificate.
+
+STATUS AND MAIN RESULT
+The physical continuum Yang--Mills mass gap remains UNPROVED. This note
+extends HealthyConditionalResponseAndCollectiveCost.txt beyond tangent
+response. Parent and agents replica_sdpi and irreducible_cluster checked
+the three angle regimes and their uniformity in the period independently.
+The later covariant and frame-cost extensions were independently checked
+by the parent and replica_sdpi.
+
+There exists beta_*<infinity, independent of the EVEN period N>=2,
+such that the following holds for every beta>=beta_*.
+Let the four actual spatial staples at time t have resultant h_t n_t,
+where0<=h_t<=4 beta, |n_t|=1, and let R_t be the original SO(4) temporal
+transport on quaternions. Define
+
+ d_t=4 beta-h_t,
+ E_cov=sum_t[1-n_t dot R_t n_(t+1)],
+ L_low=sum_t(2 beta-h_t)_+.
+
+For constant maximal magnitude h_t=4 beta, the EXACT partition functions
+obey
+
+ log(Z_pinned/Z[n,R]) >= (beta/8) E_cov.                 (1)
+
+For general magnitudes, the right side loses at most L_low. There is
+a periodic choice of aligned quaternion frames such that, for the
+pinned reference law P and the aligned ACTUAL conditional law Q,
+
+ D(P||Q)<=sum_t d_t+(7 beta/8)E_cov+L_low+pi^2/(8N).    (2)
+
+The last term improves to pi^2/(12N) when N>=4. If all h_t>=2 beta,
+then L_low=0. If the original transports are I, left-quaternion
+alignment gives the stronger bound with NO pi^2/N remainder.
+The threshold beta_* is proved to exist; no numerical value is claimed.
+
+These are conditional Euclidean estimates with the full normalizers.
+They do not establish a physical Hamiltonian gap or the needed
+comparison to the constructed continuum OS norm and energy.
+
+1. REDUCE THE PARTITION ESTIMATE TO TWO ALTERNATING AXES
+
+Use probability Haar on S3. Let C_beta(q,r)=exp(beta q dot r); its
+scalar normalization is irrelevant here. For a unit axis n define
+
+ A_n=C_beta^(1/2) exp(4 beta n dot q) C_beta^(1/2).
+
+These positive trace-class operators are unitarily conjugate under
+orthogonal changes of quaternion coordinates. The pinned positive
+transfer has the same nonzero spectrum as A_I.
+
+For an EVEN Schatten exponent N and any n,m,
+
+ ||A_n^(1/2) A_m^(1/2)||_N^N
+       =Tr(A_n A_m)^(N/2)=Z_alt,N(n,m),                 (3)
+
+where the last expression is the original N-cycle partition with
+alternating axes n,m, after the same harmless scalar normalization.
+We will prove, uniformly in even N and in n,m,
+
+ log[Z_pinned,N/Z_alt,N(n,m)]
+                       >=(beta N/8)(1-n dot m).         (4)
+
+Write n,m as exp(+i alpha),exp(-i alpha) by a common orthogonal
+coordinate change,0<=alpha<=pi/2, and put a=1-cos(2alpha).
+The following three regimes establish (4).
+
+2. A TEMPERATURE BOUND AND THE LARGE-ANGLE REGIME
+
+For any axes n_t and unit spins q_t define the dimensionless price
+
+ J_n(q)=4 sum_t(1-n_t dot q_t)+sum_t(1-q_t dot q_(t+1)).
+
+Weighted chord Cauchy--Schwarz, with weights2,1,2 for
+n_t-q_t, q_t-q_(t+1), q_(t+1)-n_(t+1), gives globally
+
+             J_n(q)>=E(n)/2.                            (5)
+
+For the pinned price J_I,0<=J_I<=10N. Moreover its exact Gibbs mean
+at coupling s>0 satisfies
+
+                         E_s J_I<=9N/s.                 (6)
+
+The auxiliary temperature partition here is explicitly
+Z_price(s)=integral exp(-s J_I) dq. The unnormalized transfer partition
+is exp(5sN)Z_price(s); that scalar is retained when changing s. Only
+equal-temperature ratios cancel it automatically.
+
+For s>9/8 this follows from the proved M_N(4s)>=1-9/(8s) and
+1-E(q_t dot q_(t+1))<=4(1-M_N). For small s, monotonicity
+d E_s J_I/ds=-Var_s(J_I)<=0 and E_0 J_I=5N prove (6) for s<=9/5.
+The two ranges overlap. This includes N=2.
+
+For alternating axes E(n)=Na. Since J_I<=10N, (5) implies
+
+              J_alt>=Na/4+(a/40)J_I.                    (7)
+
+Integrating (7) and paying the temperature change using (6) yields
+
+ A_alt/N:=N^(-1)log(Z_pinned/Z_alt)
+                  >=beta a/4-9log(40/a).                (8)
+
+For alpha>=1/6, put a0=1-cos(1/3)>0. Equation (8) is at least
+beta a/8 whenever beta>=72 log(40/a0)/a0. This treats large angles
+without assuming a nondegenerate classical saddle.
+
+3. AN EXACT INTERMEDIATE-ANGLE COMPARISON
+
+In the word prices below a(g)=1-Re g; the scalar a above is a(n* m).
+For0<alpha<=1/6, let phi in(0,alpha) solve
+2sin(alpha-phi)=sin(2phi). The left-minus-right expression decreases
+strictly between opposite endpoint signs, so this phi exists uniquely.
+Write s_t=(-1)^t and change variables
+q_t=exp(s_t i phi)r_t, r_t=r_t,0+v_t, p_t=1-r_t,0.
+
+Set c_f=cos(alpha-phi), s_f=sin(alpha-phi),
+c_g=cos(2phi), s_g=sin(2phi), and
+j=4(1-c_f)+(1-c_g).
+Direct quaternion multiplication gives
+
+ J_alt=Nj+4c_f sum p_t+c_g sum a(r_t* r_(t+1))+s_g R,
+ R=sum_t s_t[-p_(t+1)v_t+p_t v_(t+1)-v_t cross v_(t+1)]_i.
+
+The omitted linear expression is EXACTLY zero: its coefficient is
+-4s_f+2s_g. The calculation only uses s_(t+1)=-s_t, so it also
+applies to the doubled bond when N=2.
+
+Since |v_t|<=1 and |v_t|^2<=2p_t, |R|<=4sum p_t. Therefore
+
+ J_alt>=Nj+kappa J_I(r),
+ kappa=min(c_f-s_g,c_g)>=1-3alpha>=1/2.                  (9)
+
+This also proves that the chosen alternating configuration is a global
+classical minimizer in this regime. Equation (5) gives j>=a/2.
+The Haar change has Jacobian1. Paying its temperature ratio by (6),
+
+ A_alt/N>=beta a/2-9log(1/kappa)>=beta a/2-54alpha.       (10)
+
+On this interval a=2sin(alpha)^2>=alpha^2. Consequently
+216/beta<=alpha<=1/6 implies A_alt/N>=beta a/4.
+
+4. A PERIOD-UNIFORM ANALYTIC ESTIMATE FOR TINY ANGLES
+
+Put z=sqrt(beta)alpha. Use the original alternating half-field kernels
+
+ S_+(z)(q,r)=exp{beta q dot r
+       +2 beta[n_+(z/sqrt(beta)) dot q+n_-(z/sqrt(beta)) dot r]},
+ S_-(z)=S_+(z)^T.
+
+Here transpose, rather than complex adjoint, is used for complex z.
+After exponential-coordinate unitary conjugation, divide these kernels
+by the pinned Perron eigenvalue. Their product W_beta(z) is holomorphic
+in trace norm, and Z_alt,N/Z_pinned,N is
+Tr W_beta(z)^(N/2)/Tr W_beta(0)^(N/2).
+
+This analyticity is uniform in beta on a fixed complex z-disc. Relative
+to the pinned kernel, the exponential factor is
+
+ exp{2 beta[(cos(z/sqrt(beta))-1)(q0+r0)
+                         +sin(z/sqrt(beta))(q_i-r_i)]}.
+
+In exponential coordinates its modulus is bounded by a constant times
+exp(C|z|(|x|+|y|)+C|z|^2). The previous global pinned Gaussian envelope
+therefore supplies an integrable HS bound on each fixed complex disc.
+It follows that ||W_beta(z)-W_beta(0)||_1<=C|z| uniformly for large beta.
+
+At z=0, W_beta(0)=B_beta^2, with top eigenvalue1 and
+Tr(B_beta^2-P_beta) tending to(1-q^2)^(-3)-1<1/4,
+q=3-sqrt8. A common small disc has an analytic rank-one Riesz
+projection P_beta(z), eigenvalue lambda_beta(z) near1, and remainder
+
+ R_beta(z)=W_beta(z)-lambda_beta(z)P_beta(z),
+                  ||R_beta(z)/lambda_beta(z)||_1<1/2.
+
+This follows from the uniform isolated spectral gap, the trace-norm
+continuity above, and finite-rank continuity of the Riesz projection.
+Thus, for EVERY k>=1,
+
+ Tr W_beta(z)^k=lambda_beta(z)^k
+                 [1+Tr(R_beta(z)/lambda_beta(z))^k],
+
+and the bracket stays in the disc |w-1|<1/2. There are no complex
+zeros on this common disc for ANY even period N=2k. The normalized
+per-site logarithm is consequently holomorphic and uniformly bounded.
+It is even in z because interchanging n_+ and n_- translates the circle.
+
+Cauchy's estimate now gives
+
+ A_alt/N=[A_alt''(0)/(2N)]alpha^2+O(beta^2 alpha^4),       (11)
+
+with a remainder constant independent of beta and even N. The previously
+proved PERIOD-UNIFORM susceptibility limit gives A_alt''(0)/N>=beta
+for all sufficiently large beta: this is its alternating frequency pi.
+Choose a fixed z0>0 small enough in (11). Then
+
+ alpha<=z0/sqrt(beta) implies A_alt/N>=beta alpha^2/4
+                                             >=beta a/8. (12)
+
+For beta>=(216/z0)^2 this window overlaps the intermediate regime.
+Taking the maximum of the finitely many beta thresholds proves (4)
+for every angle, uniformly over all even periods. No limit N then beta
+has been substituted for a uniform estimate.
+
+5. ARBITRARY AXES AND TEMPORAL TRANSPORTS
+
+Define U_R f(q)=f(R^(-1)q). Then C_beta U_R has kernel C_beta(q,Rr),
+and U_R A_n U_R*=A_(Rn). For the original temporal transports R_t set
+
+                   B_t=A_nt^(1/2) U_Rt A_n(t+1)^(1/2).
+
+Their cyclic trace product is exactly the original partition
+Tr product_t(A_nt U_Rt). Right unitary invariance and (3),(4) give
+
+ ||B_t||_N<=||A_I||_N
+           exp[-(beta/8)(1-n_t dot R_t n_(t+1))].
+
+Schatten Holder on this ordered product proves (1). No commuting-
+transfer assumption or temporal gauge variable is dropped.
+
+For variable h_t, conditional on both neighboring spins the local vMF
+vector is
+h_t n_t+beta R_t q_(t+1)+beta R_(t-1)^T q_(t-1).
+Its n_t projection is nonnegative if h_t>=2 beta. Hence
+partial_(h_t)log Z=E(n_t dot q_t)>=0 in that range. Raising every such
+field to4 beta can only increase Z. A field below2 beta costs at most
+2 beta-h_t to raise, by the bound |partial_(h_t)log Z|<=1. Therefore
+
+              log(Z_pinned/Z[h,n,R])>=beta E_cov/8-L_low. (13)
+
+6. THE EXACT ENTROPY PRICE IN ALIGNED FRAMES
+
+Align q_t=L(n_t)r_t, retaining all resulting transports Rtilde_t.
+Under the pinned reference define M_N=E r_t,0,
+a_N=E(r_t,0 r_(t+1),0), b_N=E(r_t,1 r_(t+1),1).
+All are nonnegative, and c_N=a_N+3b_N<=1. The exact identity from the
+conditional-response note is
+
+ D(P||Q)=M_N sum d_t+beta a_N E_cov+beta b_N E_spin-A,
+ E_spin=sum_t[3-Tr Rtilde_t,imag],
+ A=log(Z_pinned/Z_actual).
+
+Using (13) retains the necessary quantum stabilizer term:
+
+ D(P||Q)<=M_N sum d_t+beta(a_N-1/8)E_cov
+                                     +beta b_N E_spin+L_low. (14)
+
+It has an exact, beta-independent coefficient bound. The transverse
+Ward identity gives sum_k C_N(k)=M_N/(4 beta), all C_N(k)>=0, and
+C_N(0)>=C_N(1)=b_N. Hence beta b_N<=M_N/8<=1/8 for N>=2.
+For N>=4, also using C_N(N-1)=b_N improves it to beta b_N<=1/12.
+
+7. PAY THE REMAINING FRAME HOLONOMY
+
+There is additional freedom to rotate aligned imaginary coordinates
+by SO(3) matrices fixing e0. Factor each aligned SO(4) transport as
+Rtilde_t=K_t H_t, where K_t is a minimal-plane rotation taking e0 to
+Rtilde_t e0, and H_t fixes e0. At antipodes choose any such plane.
+Set g_0=I, g_(t+1)=H_t^(-1)g_t and W=g_N. Choose an SO(3) logarithm
+X of W with rotation angle at most pi, and set
+O_t=exp(-tX/N), ghat_t=g_t O_t. Then ghat_N=ghat_0=I.
+
+The periodically reframed transports have the form K''_t V, where K''_t
+is still a minimal-plane rotation and V=exp(-X/N) fixes e0. The
+covariant axis defect is unchanged. If c_t=Rtilde_t,00, the imaginary
+block D_t of K''_t is symmetric with eigenvalues1,1,c_t, so D_t<=I.
+Writing V_im for the3x3 imaginary block of V, I_3-sym(V_im)>=0, so
+
+ E_spin(K''_t V)
+ =1-c_t+Tr[D_t(I_3-V_im)]<=1-c_t+Tr(I_3-V_im).
+
+The SO(3) rotation angle of V is at most pi/N. Summing therefore gives
+
+                    E_spin<=E_cov+pi^2/N.                (15)
+
+All these changes are Haar isometries, with a periodic closing frame;
+the holonomy is priced rather than discarded. Combining (14),(15),
+a_N+b_N<=1, and beta b_N<=1/8 proves (2). Measurable choices of the
+minimal planes and logarithms suffice; no globally smooth gauge section
+is being asserted.
+
+8. WHAT IS STILL REQUIRED FOR THE MASS GAP
+
+Select retained worldlines such that no original plaquette contains
+links from two selected worldlines, and condition on their complete
+common exterior. Their conditional relative entropies add. Their
+holonomy remainders also add: for M fibers the paid term is
+M pi^2/(8N). With M of order a^(-3) and N of order a^(-1), it need not
+vanish in the mesh limit. The exponentially small pure-stabilizer
+PARTITION defect from the preceding note cannot automatically replace
+this full-path KL cost for arbitrary complete sources and varying axes.
+Bounds for complete joint sources must use their full conditional
+norms, as in the preceding response note. Stabilizer reframing leaves
+the common-axis adjoint source q0^2 unchanged. Other complete sources
+must be transformed exactly; no locality or pinned-reference norm is
+inferred from their original support or actual-law norm.
+
+The estimates price relative-staple mismatch, covariant temporal
+variation, low-resultant fields and the residual holonomy. They concern
+the ORIGINAL conditional Wilson law, not an automatically equivalent
+RG represented history with signed forced-gas ratios. Summing them does
+not by itself compare their Euclidean energies with the full physical
+Hamiltonian Dirichlet form or control the remaining conditional means.
+Those collective and continuum obligations remain open. No positive
+continuum mass, or unsurpassable obstruction to one, is claimed here.

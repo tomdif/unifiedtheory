@@ -1,0 +1,25 @@
+import UnifiedTheory.Audit.WilsonHalfShiftBounds
+
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.shifted_lower
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.shifted_upper
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.drop_later_trace
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.two_distinct_labels
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.orbit_square
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.join_squares
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.fourier_positive
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.quadratic_replacement
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.fourier_value
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.shift_sum_one
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.shift_sum_two
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.shift_sum_three
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.scalar_first_bound
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.old_corner
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.interpolation
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.variable_length
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.corner_sequence
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.fourth_clock
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.final_clock
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.merge_purity
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.purity_test
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.original_rate
+#print axioms UnifiedTheory.Audit.WilsonHalfShiftBounds.relaxed_rate

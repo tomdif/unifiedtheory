@@ -1,0 +1,91 @@
+19 November 2026. A sharper finite-box threshold for the very same
+weighted conditional Wilson sampler used in FiniteWilsonBoxTestAtFixedPhysicalSide.txt.
+
+Keep the tent w, box side L, and sums S1,S2,T1,T2 of that note.
+Write U=2T1-T2=L^(-2) sum_k s_k^2 and c0=S2-T1+U/4. If delta
+is a uniform pinned gap for the original weighted box then the
+global sum of single-link forms on a periodic lattice (side lengths
+>=2L+2) has gap at least
+
+        gamma_ref = [S1 delta - T1 -(5/4)U]/c0.                  (1)
+
+In particular for fixed physical side aL->R>0 the sufficient
+condition on the original box becomes
+
+               liminf L^2 delta > 5/4.                            (2)
+
+The previous comparison gave 45/2. The local box, rates, boundary
+pins, and physical transfer are the same in (1) and the earlier
+test. A positive excess in (2) gives gamma_ref>=c a^2, and hence
+a uniform physical excitation gap by the color-sweep and parity
+arguments of the earlier note. This is an improvement of the
+sufficient condition, not a calculation of delta at weak coupling.
+
+1. Symmetrize the comparisons before bounding a pair
+
+Let H=sum_e h_e be the global stochastic generator. Translate the
+original box and reflect its four axes independently. In positive
+edge coordinates, the weight assigned to an edge in direction mu
+rooted at x is w(x+sigma_mu e_mu-v) for some translate v, with
+sigma_mu in {0,1}. When a direction is reflected the root of the
+reflected positive representative is at the other endpoint.
+The spatial profile of the tent itself is reflection-invariant
+up to a common translation. Each reflected box uses the same
+pinned inequality because plaquette real parts and Haar are
+invariant, including the inversion on a reversed edge. Independent
+choices of the four bits mean exactly 16 copies of that inequality.
+This also works for the interior gauge-invariant version.
+
+Average the squares of these local operators over bits and sum over
+translations. Call the result B. The diagonal coefficient of h_e^2
+is S2, and B>=delta S1 H. For distinct e,f the coefficient of the
+anticommutator is the bit-averaged overlap C of the two edge
+profiles. Two parallel links of a common plaquette have overlap
+S2-T1, since they receive the same shift. For two perpendicular
+links at one of its corners the two choices of endpoints on either
+edge are independent. The four offsets have respectively zero,
+one, one, and two nonzero coordinates of magnitude one. The mean
+overlap is S2-(2T1+T2)/4=c0 at every corner.
+
+For a pair which shares no face, every overlap is <=c0. Two
+different parallel links always have distinct sampled anchors. Two
+perpendicular links can have the same sampled anchor only when they
+share a vertex, in which case they belong to a common face. For any
+nonzero torus displacement the tent overlap is at most S2-T1:
+expand in nested cubes, use that unequal-cube overlap never exceeds
+its zero-shift value, and for equal side s the largest nonzero-shift
+overlap is <=s^3(s-1). This holds with the stated periodic side
+condition. The corresponding projections for nonincident links
+commute and their anticommutator is nonnegative.
+
+Expand c0 H^2-B. All perpendicular face-pair terms vanish and all
+nonincident terms are nonnegative. The diagonal costs S2-c0=T1-U/4.
+Each edge has just six opposite parallel face partners, each with
+coefficient c0-(S2-T1)=U/4. Using {h_e,h_f}>=-h_e-h_f costs at
+most an additional 6U/4 per edge. This proves (1); c0>0 since
+the one-step tent overlap is positive. As L->infinity,
+T1/L^2->1/8, U/L->1/6, S1/L^4->1/10, c0/L^4->1/60.
+Consequently L^2(T1+5U/4)/S1->5/4 and S1/c0->6.
+
+If the pair estimate {h_e,h_f}>=-rho_b(h_e+h_f) is used for the
+remaining opposite-edge pairs, 5U/4 can be replaced in (1) by
+(6rho_b-1)U/4. For example one may use the lesser of tanh(b) and
+the square-root bound of UniformTwoLinkRelaxationForAllWilsonPins.txt.
+This further correction is subleading at fixed physical side.
+
+2. Checks on scope
+
+For L=2n, the scaled threshold in (1) equals
+
+   L^2(T1+5U/4)/S1
+       = 5n(12n^2+22n+5)/[8(2n+1)(3n^2+3n-1)].
+
+The displayed rational expression uses the sums of the fourth,
+third and second powers of the even integers from 2 to L. In
+particular the leading constant is independent of the normalization
+of the four-dimensional random-color Dirichlet form; that normalization
+is used only after (1). At b=0 the true pinned gap is 1/L, giving
+a direct positive check. For an existing nonzero calibrated source
+the same neighboring-cut upper check as before confines delta to at
+most (T1+5U/4)/S1+O(a^2) along its regulator sequence. This upper
+check cannot establish the strict excess required in (2).

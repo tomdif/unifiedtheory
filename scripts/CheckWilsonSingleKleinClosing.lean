@@ -1,0 +1,10 @@
+import UnifiedTheory.Audit.WilsonSingleKleinClosing
+
+#print axioms UnifiedTheory.Audit.WilsonSingleKleinClosing.signed_cubic
+#print axioms UnifiedTheory.Audit.WilsonSingleKleinClosing.signed_seventh
+#print axioms UnifiedTheory.Audit.WilsonSingleKleinClosing.odd_clock
+#print axioms UnifiedTheory.Audit.WilsonSingleKleinClosing.from_width
+#print axioms UnifiedTheory.Audit.WilsonSingleKleinClosing.log_drop
+#print axioms UnifiedTheory.Audit.WilsonSingleKleinClosing.lost_mean
+#print axioms UnifiedTheory.Audit.WilsonSingleKleinClosing.propagated_cost
+#print axioms UnifiedTheory.Audit.WilsonSingleKleinClosing.odd_extension

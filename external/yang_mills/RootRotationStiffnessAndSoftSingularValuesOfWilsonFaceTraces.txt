@@ -1,0 +1,286 @@
+One Wilson interface: stiffness of its three residual root rotations and
+small singular values of the full real-trace measurement
+
+On a spatial cubic torus of side N>=6 write V=N^3. For two successive
+cuts with spatial connections x,y, put p_e=x_e g_w y_e^{-1} g_v^{-1}
+for e=(v,w). Conditional on the two orbit representatives, the temporal
+frames g have density proportional to exp(b sum_e Re p_e) against
+product Haar. Re denotes half the fundamental trace. Use b>=1 and a
+time interior with distinct neighboring layers whenever spatial links
+of both cuts are integrated. All estimates concern the original Wilson
+plaquette action. The tangent and edge norms below use counting measure.
+
+1. Predictable relative-frame perturbations and their actual Hessian
+
+Under g_v(t)=exp(t eta_v)g_v let D_x eta_e=eta_v-Ad(x_e)eta_w. Direct
+cyclic differentiation gives the real-trace differential and log score
+
+     J_e eta = Im p_e . D_x eta_e,       X log p=b sum_e J_e eta.       (1)
+
+For eta measurable on the lower cut, write ell=b sum_e Re p_e. Then
+in the stationary Wilson measure, also under lower-cut weights,
+
+ E[||J eta||^2 |x] >= c/(1+b) ||D_x eta||^2,
+ E[-X^2 ell |x]=E[(X ell)^2|x] >= c b^2/(1+b)^2 ||D_x eta||^2.       (2)
+
+For a single row freeze everything except y_e. Its law, also in the
+orthogonally transformed quaternion coordinates p_e, is a spherical
+tilt exp(h.q)/Z(h) with |h|<=6b. Its uncentered second moment in every
+unit direction is >=c/(1+b), while its covariance in every such direction
+is >=c/(1+b)^2. For the latter, the transverse variance along the tilt
+is m(t)/t, t=|h|, m(t)=E(q.h/t). The axial variance is m'(t). After
+setting z=t(1-q.h/t), z has density proportional to exp(-z)sqrt(z(2-z/t))
+on [0,2t], hence t^2 m'(t)->3/2. Positivity and compactness cover bounded
+t. The axial uncentered moment is >=1/4 by weighting Haar by cosh(t q_0).
+These facts prove the first assertion. For the score use a proper coloring
+of the bounded-degree cofacial graph of upper spatial edges. Given all
+other links including g, a color has independent single-link laws. Its
+contributions to the score are separate affine readings, while the other
+rows are fixed. Take its conditional variance, use the covariance bound,
+and choose a color with at least a fixed fraction of ||D_x eta||^2.
+The Haar integration identity in (2) is first applied at fixed x,y:
+X is a left-invariant vector field of zero Haar divergence.
+
+The estimate on the original spatial covariant Laplacian in
+TypicalWilsonGaugeOrbitGapAndHorizontalProjection.txt, sections 2-3,
+gives D_x^*D_x>=c/(1+b)I on typical cuts. Thus (2) controls all
+predictable site directions, including the root site. In particular
+the constant in front of ||eta||^2 for the mean action Hessian is
+at least c/(1+b) there. This use of the covariant Laplacian alone
+would not cover a direction defined from the already measured faces.
+
+2. Many weak singular values at EVERY pair of endpoints
+
+Write s_1<=...<=s_(3V) for the singular values of J. For 0<d<=1/4 put
+q=c d^3 exp[-3b/2-6bd]. If Vq is sufficiently large, uniformly at
+every x,y the probability in the conditional frame law satisfies
+
+   Pr[ #{k:s_k<=sqrt(2)d} >= c Vq |x,y ] >= 1-exp(-c' Vq).             (3)
+
+Select >=cV sites of graph distance at least four from one another. A
+prescribed fixed root can be avoided. Freeze g off those sites. At each
+selected vertex its free unit quaternion h has six observed traces
+a_i.h with |a_i|=1 and density exp(t n.h)/Z(t), t n=b sum_i a_i.
+The selected sites are conditionally independent. For at least one i,
+n.a_i>=t/(6b) when t>0. Selecting one such index uses only the frozen
+data. Its tilt deficit from the modal value at h=a_i is at most
+t(1-t/(6b))<=3b/2. At t=0 any index works. The Haar cap of chord radius
+d about a_i has probability >=c d^3, its exponent varies by <=6bd,
+and Z(t)<=exp(t). Thus with probability >=q there is an incident row
+with Re p_e>=1-d^2/2, giving |Im p_e|<=d. A binomial lower tail gives
+the stated number of successful sites. The resulting rows have disjoint
+vertex supports, and their lengths in (1) are at most sqrt(2)d. On the
+span of their row-coordinate vectors the quadratic form JJ^* is <=2d^2.
+The square Jacobian has the same singular spectrum on its domain and
+codomain, so min-max proves (3). Fixing the root and deleting its three
+domain columns costs at most three of the weak directions by interlacing.
+The argument also works under the conditional frame law with g_root
+pinned, by omitting it from the packed sites.
+
+For b/log N -> c_b<2 choose d=N^(-alpha) for any 0<alpha<1-c_b/2.
+Then Vq diverges as N^(3-3alpha-3c_b/2+o(1)). This excludes a lower
+singular-value floor of inverse-polynomial order in b with probability
+tending to one. For c_b=11/(3 pi^2), alpha can approach 0.814 from
+below. Since (3) is pointwise in the orbits, every normalized source
+reweighting on the two endpoints leaves its lower probability bound
+intact. It does not say a fixed prepared direction targets the weakest
+singular vector of each already observed sample.
+
+3. A tree whose remaining chords uniformly constrain root rotations
+
+Choose a spatial tree T containing every nonwrapping direction-1 row
+from the plane x_1=0 and a spanning tree within that plane. Every 23
+plaquette based in x_1!=0 consists of chords. At >=cV well-separated
+bases there choose the northeast and southwest elementary squares of
+the 23 plane, both rooted at that base. The two squares meet only at
+their root. Each can be assigned a private spatial link and the two
+links can be chosen noncofacial (for example opposite far direction-2
+edges, two units apart in direction 3). With grid spacing sufficiently
+large no face touches private links at two different bases.
+
+For constants c,C>0 there is a lower-cut event G with the following
+property, uniform even conditional on the two neighboring time layers:
+
+   Pr(G^c | neighboring cuts) <= C exp(-cV);
+   on G, sum_(e outside T) |D_x eta_e|^2 >= c V/(1+b)
+                        for EVERY site field with |eta_v|=1.           (4)
+
+Indeed, condition on everything except the private lower links. Each
+pair of based holonomies has independent tilted Haar laws, |h|<=6b.
+The estimate Pr(|Im Q cross n|<=r)<=C(1+b)r^2 for a fixed color axis
+is proved by integrating the two transverse quaternion coordinates
+in TypicalWilsonGaugeOrbitGapAndHorizontalProjection.txt, (2). Apply
+it first to each member conditional on the other. With probability
+at least 15/16 the two rotations displace every unit color in sum of
+squares by >=c/(1+b) as in that note's (3). Independence across bases
+gives >=cV successful bases except with probability exp(-cV). At each
+such base telescope D_x eta around its two loops. Orthogonal transport
+and loop length four bound the summed squared holonomy displacement by
+a constant times their chord energy. Edge multiplicity is bounded and
+|eta|=1 at every base, proving (4). No transport paths between distinct
+bases are compared.
+
+Keep all oriented temporal tree plaquettes p_T fixed in their chosen
+frames. The change of Haar variables g <-> (r,p_T) with r=g_root gives
+g_v=A_v r B_v, A_v,B_v known from x_T,y_T,p_T. See
+MeasuredCrossingFacesAndTheWilsonRelativeFrame.txt, section 3. A unit
+left root rotation exp(t zeta)r gives eta_v=Ad(A_v)zeta. These directions
+have constant site norm one, preserve the tree plaquettes exactly, and
+may depend on the temporal data of the tree. For each chord e the upper
+link y_e remains private. Thus the squared-response and score-variance
+arguments for (2), restricted to chords, apply for a fixed root axis
+zeta or one chosen from x,y_T,p_T. The root derivative treats those
+quantities as fixed. On G the squared trace-Jacobian response is
+>=c V/(1+b)^2 in conditional mean given x, while the mean actual
+root Hessian is >=c V/(1+b). The latter Haar identity is now in
+r at fixed x,y,p_T. The next estimate controls the sampled root Hessian.
+
+The trace measurement itself also has a simultaneous sampled bound:
+on good x, except with conditional probability
+C(1+b)^3 exp[-cV/(1+b)], its root-coordinate Jacobian satisfies
+
+         J_root^* J_root >= c V/(1+b)^2 I_3.                          (4a)
+
+For a fixed root axis choose a noncofacial upper chord color carrying
+a fixed fraction of the sum in (4); condition on its complement and
+the temporal frames. In each row with weight w_e=|D_x eta_e|^2>0,
+the chance that |J_e eta|>=c sqrt(w_e/(1+b)) is at least 3/4. This is
+the uniform one-coordinate spherical-tilt small-ball bound of
+SpatialTraceFibersAndTemporalWilsonResponse.txt, section 4, applied to
+the private upper spatial link. The selected laws are independent and
+w_e<=4. The chance of obtaining less than half the total weight on
+successful edges is <=exp(-c sum w_e) by the bounded-variable Chernoff
+bound (rescale weights to [0,1]). On G the weight sum is >=cV/(1+b).
+For each field the upper operator norm is <=C sqrt(V) by (1), hence
+a net of unit axes of mesh c'/(1+b), with at most C(1+b)^3 points,
+extends the lower bound from this finite set to every unit root axis.
+
+4. Positive sampled Hessian on the residual three-dimensional rotation
+
+Let H_root be the constrained Hessian of -b sum Re p_e in the unit
+quaternion root coordinate holding all oriented p_T fixed. With
+universal c,C>0 and a polynomial prefactor, for every x in G,
+
+  Pr[ H_root >= c V/(1+b) I_3 | x ]
+              >= 1-C(1+bV)^C exp[-cV/(1+b)].                         (5)
+
+This is in the ordinary path with the upper cut sampled. For its proof
+fix x,y_T,p_T and outside fields, leaving only r and the upper chords
+free. A change of the conditional law of r can come from subsequently
+integrating these chords, but at fixed prescribed r their normalized
+law is well-defined. On chord e the original crossing term is
+b z_e(r).y_e, where
+
+       z_e(r)=B_v^(-1) r^(-1) u_e r B_w,    u_e=A_v^(-1) x_e A_w.
+
+For r'=exp(theta zeta)r with |zeta|=1, direct quaternion rotation gives
+
+     |z_e(r')-z_e(r)|^2
+         =sin^2(theta) |D_x eta_e|^2,    eta_v=Ad(A_v)zeta.          (6)
+
+This also supplies a global stability statement for the real chord
+traces themselves. With the realized x,y,p_T regarded as given define
+F(r)_e=z_e(r).y_e for all chords. Except with conditional probability
+C(1+b)^C exp[-cV/(1+b)] on good x, the SAME recorded x,y,p_T satisfies
+for EVERY two candidate roots simultaneously
+
+ c sqrt(V)/(1+b) sin(theta) <= ||F(r')-F(r)||_2
+                                         <= C sqrt(V) sin(theta).     (6a)
+
+Here theta is the quotient quaternion angle, in [0,pi/2]. For each
+candidate pair the normalized difference is a reading linear in the
+private y_e with coefficient (z_e(r')-z_e(r))/sin(theta). Its squared
+length is exactly the right-hand weight of (6) with sin^2 removed.
+At fixed actual root, fixed tree values and good x, choose the proper
+color with maximum weight for the specified candidate axis zeta and
+condition its complement as in (4a). Regardless of the true root the
+selected upper chord laws have tilt <=6b. The identical weighted
+small-ball argument therefore gives the lower bound for the specified
+candidate pair, with failure <=exp[-cV/(1+b)]. For uniformity over
+all pairs before and after the observations, parameterize by
+(r,zeta,theta). The normalized coefficient extends to theta=0 with
+a uniform Lipschitz constant in all these parameters: on the imaginary
+part of u_e, the rotation difference divided by sin(theta) is a sum
+of -2 cos(theta) zeta cross Im(u_e) and -2 sin(theta) times the part
+of Im(u_e) perpendicular to zeta, followed by unit quaternion rotations.
+The real component vanishes before the fixed endpoint multiplications.
+A net of mesh c'/(1+b) on this compact parameter space has polynomial
+cardinality and the error in the whole vector of readings is <=C sqrt(V)
+times its mesh size. Choose c' sufficiently small and apply a union
+bound. The upper bound follows directly from (6) and |y_e|=1.
+This proves (6a). Conditional integration removes the true root from
+the side information used in the proof. If a real chord-trace vector
+has Euclidean measurement error <=epsilon, minimizing its distance to
+F(r) then recovers the rotation with sin(theta)<=C(1+b)epsilon/sqrt(V).
+This statement assumes exact oriented tree records in the chosen frames.
+
+For each pair r,r' choose a proper chord color carrying a fixed fraction
+of the summed squared difference. This selection depends on the prescribed
+parameters and the fixed data and precedes observation of the upper
+chords. Given the other colors, its one-link laws are independent Wilson
+tilts with field k_e+b z_e(r), |k_e|<=5b, and k_e independent of r.
+The Haar affinity of two one-link laws with fields h,h' is
+Z((h+h')/2)/sqrt(Z(h)Z(h')). Along the segment the Hessian of log Z is
+the tilted covariance, >=c/(1+b)^2 I by section 1. Multiplying affinities
+therefore bounds the conditional affinity by
+exp[-c sum_color |z_e(r')-z_e(r)|^2] for b>=1. Integration over the
+complement contributes at most one by Cauchy-Schwarz, irrespective of
+the two different marginal laws there. Equations (4),(6) prove that the
+full chord likelihoods have affinity <=exp[-cV sin^2(theta)/(1+b)].
+
+Use the quotient distance on SO(3), equivalently theta in [0,pi/2] up to
+a constant. A net of mesh (1+bV)^(-1) has polynomial size. The
+normalized chord log likelihood is Lipschitz in r with constant CbV:
+differentiate the action at fixed chords, then its normalizer by averaging
+that derivative. A nearest net point thus changes the likelihood by a
+bounded factor. The maximum-likelihood net estimator has probability
+<=C(1+bV)^C exp[-c_u V/(1+b)] of missing any fixed small angular
+resolution u. Indeed a distant winning point has likelihood at least a
+fixed multiple of the true one, and testing its square-root likelihood
+ratio costs at most the affinity. This bound is uniform in the true
+root and therefore in its conditional prior.
+
+After all chords are observed the conditional law of r is exactly the
+matrix Fisher law exp Tr(M^T Ad r) against Haar, because all other
+plaquettes are independent of r. In proper left and right singular
+frames its negative log weight is, up to a constant, 2D(q) with
+D(q)=h_1 q_1^2+h_2 q_2^2+h_3 q_3^2, 0<=h_1<=h_2<=h_3<=CbV.
+In these principal coordinates q_0+iq_1=sqrt(R) exp(i theta),
+q_2+iq_3=sqrt(1-R) exp(i phi). Haar makes R uniform. At fixed angles
+the likelihood is increasing in R, so Pr(R>=1/2)>=1/2. On that event,
+two small arcs of theta near zero separated by a sufficiently large
+multiple of u give rotations separated by >2u. Either arc has
+conditional mass >=c_u exp(-C_u h_1) since its density is proportional
+to exp[-2R h_1 sin^2(theta)]. Thus EVERY estimator at resolution u
+has conditional error >=c_u exp(-C_u h_1). Comparing with the preceding
+upper bound yields h_1>=c V/(1+b) outside the exception in (5).
+Finally a cap of radius c/sqrt(1+bV) around q_0=1 contributes mass
+>=c(1+bV)^(-3/2) to the unnormalized integral. The posterior chance
+that D>h_1/4 is <=C(1+bV)^(3/2) exp(-h_1/2). At D<=h_1/4, a unit
+tangent w satisfies w_0^2<=1-q_0^2<=D/h_1 and hence
+Hess(2D)(w,w)=4(sum_i h_i w_i^2-D)>=4(h_1-2D)>=2h_1. This proves (5).
+
+5. Uniformity on true low states and the scope of the estimates
+
+For the lower-cut exception in (4), the uniform conditional bridge
+estimate gives the positive-kernel domination P 1_(G^c) P<= C exp(-cV)P^2
+pointwise, with P the original stationary Perron Markov step. Hence
+||1_(G^c) P||^2<=C exp(-cV) by taking the operator norm and using absolute
+values inside the positive kernel bound. For arbitrary normalized
+psi in the spectral interval 0<=H<=E_0, P=exp(-aH), write psi=P v with
+||v||<=exp(aE_0). Thus the failure probability in (5) under |psi(x)|^2
+is at most C(1+bV)^C exp[-cV/(1+b)]+C exp(2aE_0-cV). For a prepared
+psi=P^j f, j>=1, normalized by its own norm, substitute
+||P^(j-1)f||^2/||P^j f||^2 for exp(2aE_0). This ratio decreases with j
+by log convexity and is bounded at any fixed positive physical buffer
+with nonzero, finite calibrated heat. Analogous lower-cut control for
+general unit predictable eta in (2) follows using the exceptional bound
+of the cited spatial covariant Laplacian test on two-sided bridges.
+
+Equations (3) and (5) concern different experiments. A large collection
+of weak directions survives when all measured data are just real traces.
+Once complete oriented tree faces are supplied, the actual three remaining
+root directions are stiff in the sampled action. Neither estimate bounds
+the physical transfer loss of the two endpoint orbit labels. In particular
+a root rotation with those labels fixed has zero effect on a shear reading
+of either endpoint alone. The physical mass gap remains open.

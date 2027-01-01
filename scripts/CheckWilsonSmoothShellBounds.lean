@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonSmoothShellBounds
+
+#print axioms UnifiedTheory.Audit.WilsonSmoothShellBounds.filter_bounds
+#print axioms UnifiedTheory.Audit.WilsonSmoothShellBounds.shell_factor
+#print axioms UnifiedTheory.Audit.WilsonSmoothShellBounds.next_shell
+#print axioms UnifiedTheory.Audit.WilsonSmoothShellBounds.interpolate
+#print axioms UnifiedTheory.Audit.WilsonSmoothShellBounds.bridge_covariance
+#print axioms UnifiedTheory.Audit.WilsonSmoothShellBounds.bridge_minor
+#print axioms UnifiedTheory.Audit.WilsonSmoothShellBounds.terminal_variance
+#print axioms UnifiedTheory.Audit.WilsonSmoothShellBounds.short_insertion
+#print axioms UnifiedTheory.Audit.WilsonSmoothShellBounds.long_insertion
+#print axioms UnifiedTheory.Audit.WilsonSmoothShellBounds.filter_moment

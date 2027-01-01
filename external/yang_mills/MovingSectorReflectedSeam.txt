@@ -1,0 +1,240 @@
+Removing the invariant spatial-momentum sector from the reflected Wilson seam
+
+At a fixed finite spatial volume the projected reflected seam estimate has
+exactly the large-time exponential rate of the actual one-step spatial shift
+deficit. On an isotropic Wilson cube at small bare coupling the unprojected
+estimate can overestimate the deficit by an arbitrarily large factor. A
+zero-momentum elementary plaquette couples to the vacuum along the interpolated
+path even though both endpoints act diagonally there. The projection removes
+this coupling and restores the correct power of the bare coupling on the same
+cube. A uniform estimate on the running four-dimensional mesh is still open.
+This is an analytic finite-volume calculation.
+
+1. The projected positive quadratic form
+
+Fix the Wilson transfer, a spatial lattice of side N and the one-site
+translation U along axis 1. Normalize the transfer K so its simple Perron
+eigenvalue is one, and let H0 be the Perron unit vector. The translation
+fixes H0. Let n=s/a>=4 be even and h=n/2-1. Let A(v), 0<=v<=1, be the
+gauge-aligned one-step shear interpolation in sections 5--7 of
+ShortPeriodMomentumAndMagneticDispersion.txt, with the same normalization
+as K. Its endpoints are K and KU (up to reversing U). It commutes with U
+at every v because the interpolation sums over the entire spatial seam.
+Use the real Hilbert--Schmidt curve
+
+    T(v)=K^(h/2) A(v) K^(h/2),    b(v)=T(v)/||T(v)||_HS.
+
+Write P_fix=(1/N) sum_(j=0)^(N-1) U^j and Q=I-P_fix. It suffices to
+remove states with U eigenphase one, including every transverse momentum
+with trivial component along this one-site shift. Endpoints of b(v) agree
+exactly on P_fix. Consequently
+
+   1-R_s(a) = (1/2) ||Q(b(1)-b(0))Q||_HS^2
+      <= (1/2) [int_0^1 ||Q b'(v) Q||_HS dv]^2
+      <= (1/2) int_0^1 ||Q b'(v) Q||_HS^2 dv.                     (1)
+
+No normalization by the norm of a projected curve is made. Its endpoints
+have the original common normalization sqrt(Z(s)). The positive integrand
+has a signed Wilson-trace expression. Put C=b'(v), which commutes with U.
+Then
+
+   ||Q C Q||_HS^2 = ||C||_HS^2 -(1/N) sum_j Tr[U^j C C*]
+                   = (1/(2N)) sum_j ||C-U^j C||_HS^2.              (2)
+
+To compute the traces, use C=K^(h/2)[A'-(partial_v log||T||)A]
+K^(h/2)/||T|| and cycle the fractional powers across the commuting U^j.
+All intervening powers are the actual integer K^h. These are original
+reflected marked-seam integrals with a prescribed spatial translation on
+one cut, together with the displayed scalar normalization. Formula (2)
+retains their cancellation. No positivity of a fractional-power kernel or
+fixed sign of each twisted connected covariance is used. The last equality
+is a positive expression as a squared Hilbert--Schmidt distance.
+
+Let r_Q be the largest eigenvalue of K on Q. At fixed volume on the
+nonempty moving space, compactness and positivity give 0<r_Q<1. Each
+nontrivial U eigenphase has 1-Re(z)>=1-cos(2 pi/N)>0. The denominator
+Tr K^n tends to one. Therefore 1-R_s(a)>=c_N r_Q^n for large n,
+and it is <=C_N r_Q^n using any fixed finite trace power. Meanwhile
+||T(v)||>=<H0,A(v)H0> has a strictly positive minimum for the fixed
+box and couplings. The positive Wilson kernel and the continuity in v
+give this bound. Both A and its derivative have bounded Hilbert--Schmidt
+norm on this parameter interval, so partial_v log||T(v)|| is uniformly
+bounded in n. Multiplying the two outer moving-sector powers gives
+
+                     ||Q b'(v)Q||_HS <= C_(N,beta) r_Q^h.
+
+Together with (1) both projected upper bounds have order r_Q^n as
+n tends to infinity at fixed geometry and couplings. This rate applies
+also to the original isotropic Wilson coupling; by itself the argument
+gives no control of the constants or r_Q as the spatial regulator grows.
+
+2. An explicit vacuum-to-plaquette matrix element
+
+First set the spatial coupling to zero and keep temporal coupling B>0.
+The gauge-invariant transfer C_B is the product temporal convolution with
+top eigenfunction 1. Its one-link multiplier in the fundamental is
+r=I_2(B)/I_1(B). Temporarily use unnormalized A'(0)=-B J_B, with the
+same temporal normalization as C_B. It inserts the actual price difference
+D between the old temporal plaquette and the three-upper-link detour.
+Write S(X)=sum_(x,i=2,3) Re W_(1i,x)(X). Then exactly
+
+       J_B 1(U)=2N^3 r-r^3 S(U),     J_B* 1(V)=2N^3 r-r S(V).     (3)
+
+In temporal gauge the conditional upper links given the lower links are
+independent, each with mean r U_l. In the displaced term the three upper
+links are distinct, giving r^3 times the lower plaquette. In the reverse
+conditioning the only random lower link in that term has mean r V_l,
+giving r times the upper plaquette. Straight temporal terms contribute r.
+This computation is valid on the gauge-invariant transfer after integrating
+the temporal transports by independent vertex changes of variables.
+
+Take N>=6. The real mean-zero vector S is nonzero, has momentum zero and
+belongs to the top excited plaquette eigenspace of C_B of ratio q=r^4.
+The elementary plaquette characters form an orthonormal system on product
+Haar by Peter--Weyl and an edge unique to either of two distinct plaquettes.
+Our Re is half the fundamental character. In particular ||S||^2=N^3/2.
+Equation (3) proves nonzero overlap with a vacuum-to-excited transition
+on which a half-period arm gives q^(h/2) in the amplitude. All these
+matrix elements vanish at both endpoints of the interpolation itself.
+
+3. The obstruction on the actual isotropic cubic Wilson lattice
+
+Put both couplings equal to B and send B down to zero at fixed even N>=6.
+All estimates in this section allow constants depending on N. The true
+transfer before Perron normalization is K_raw=M C_B M with
+M=exp[(B/2) sum_p Re W_p]. Removed positive scalars are common for every
+shear parameter. Let P be projection onto constants. By Peter--Weyl,
+R=C_B-P has norm q=(B/4)^4(1+O(B^2)). Its top eigenspace is the
+span of elementary fundamental plaquettes. Every other ratio is o(q):
+a gauge-invariant nontrivial spin network needs at least four edges,
+the only four-edge cycles are the elementary squares, and higher labels
+on such a square are O(B^8). Supports with at least five nontrivial
+edges cost O(B^5). The one-link multipliers decrease with label here.
+
+With m=M1/||M1||, K_raw=||M1||^2 |m><m|+M R M. Rotate m to 1 by a
+unitary W that acts only on their real span and is I+O(B). The span
+consists entirely of translation invariants, so W commutes with U. Then
+
+   W K_raw W* = ||M1||^2 P + R + O(Bq) in operator norm.
+
+Its Perron value tends to one and H0=1+O(B). A circle of radius q/3
+about q separates the plaquette cluster from all other energies in
+the unrotated comparison operator for sufficiently small B. The resolvent
+identity on that circle, followed by undoing W, proves the interacting
+cluster projector differs in operator norm from the plaquette projector
+by O(B). The same is true after intersecting with P_fix. Eigenratios in
+the cluster are q(1+O(B)); the top moving ratio has this same asymptotic.
+Nontrivial momentum plane waves of plaquette characters show that the
+cluster has a moving subspace. These are eigenvalue-ratio statements in
+the finite spatial Hilbert space.
+
+Denote the invariant part of the interacting cluster projector by L.
+For the gauge-invariant kinetic seam J_0=0: an unpaired open spatial
+path has vanishing endpoint gauge average at B=0. Bounded integrands
+on a fixed graph give ||J_B||_HS=O(B) on the gauge-invariant space by
+Taylor expansion. Thus replacing M H0=1+O(B) by 1 in J_B* costs O(B^2).
+After restoring the magnetic halves and the common Perron normalization,
+(3) gives ||L A'(0)* H0|| >= c_N B^2. In detail, J_B*1 is O(B);
+M-I changes it by O(B^2), the O(B) projector error times its constant
+and plaquette components costs O(B^2), and the leading projection is
+-r S. The extra B factor is from differentiating the interpolated action.
+
+Uniformly on 0<=v<=1, ||A'(v)||_HS+||A''(v)||_HS=O_N(B^2): the first
+derivative has the same vanishing order-zero price insertion after its
+initial B, and the second has an explicit B^2. Also ||T(v)||>=c_N and
+is bounded above, uniformly in small B and n. Since L A(0)*H0=0,
+normalizing the curve changes its pre-sandwich projected derivative
+by the term (partial_v log||T||) L A(v)*H0=O_N(B^4). It follows on a
+fixed sufficiently short interval 0<=v<=v_0(N) that
+
+       ||L b'(v)* H0|| >= c_N B^2 [q(1-O_N(B))]^(h/2).
+
+At n=N fixed this gives a lower bound c_N B^4 q^h for both squared
+length and integrated squared speed of the unprojected path.
+
+4. The improvement at fixed n=N before any long-time limit
+
+After removing both magnetic halves, each temporal term, whether straight
+or displaced, depends on precisely one bottom spatial link. Every coefficient
+of degree at most three in the B expansion of the gauge-integrated kinetic
+interpolation is a sum of terms with at most three bottom links. They form
+a forest even when a link is repeated. Gauge transformations on the vertices
+of a forest are transitive on its link assignments. The gauge average of
+each such term on the bottom slice, for a fixed upper slice, is therefore
+constant in the bottom link variables. The same property holds for the
+derivative in v. This shows that Q annihilates all these coefficients on
+the bottom side. The upper variables may still enter through a detour.
+Uniform Taylor remainders in the Hilbert--Schmidt norm follow by compactness
+and bounded action at this fixed graph. The two M factors commute with Q.
+Hence
+
+       ||Q A(v) Q||_HS+||Q A'(v) Q||_HS <= C_N B^4 = O_N(q).     (4)
+
+In particular ||QKQ||_HS=O_N(q). The moving spectral sum at time n
+is at most r_Q^(n-2)||QKQ||_HS^2=O_N(q^n) at fixed n. A moving
+eigenvector in the plaquette cluster, with 1-Re(z)>=1-cos(2 pi/N),
+gives the matching lower bound on 1-R_s(a). Equations (1) and (4)
+show that the two projected costs also have order q^n. In contrast,
+the unprojected costs divided by 1-R_s(a) are at least
+
+        c_N B^4 q^(n/2-1-n) >= c'_N B^(-2n),     n=N.             (5)
+
+Thus a positive reflected covariance at the interpolating shear can
+have the wrong bare-coupling order for the true deficit on the original
+isotropic finite Wilson cube. Projection is useful before a period
+limit as well. This result does not assign a physical continuum mass
+to the strong-coupling lattice excitations.
+
+5. Which energy pairs the seam actually detects at a fixed regulator
+
+At a fixed spatial size the quantity
+
+    ||(I-|H0><H0|) A'(0)* H0||^2
+
+is real analytic as a function of the isotropic coupling B>0. Indeed
+the raw Wilson kernels are analytic in the Hilbert--Schmidt norm locally
+in B by bounded integration, and the strictly positive compact physical
+transfer has a simple isolated Perron eigenvalue at every such B. Its
+spectral projector and the real positive unit eigenvector are real
+analytic locally by the resolvent. A continuous positive sign fixes
+the eigenvector consistently. Section 3 proves this squared response
+is at least c_N B^4 near zero. Real analytic uniqueness now implies
+that it can vanish only at isolated B in (0,infinity), at each fixed
+geometry. The whole vector has trivial spatial momentum by translation
+invariance. Thus a generic isotropic finite coupling excites the
+zero-momentum sector through this derivative. Where the first excited
+response lies in energy at large B is a further spectral question.
+
+One can separate the two questions with a different scalar normalization
+that preserves the original chord exactly. Put d(v)=<H0,A(v)H0>>0,
+X(v)=A(v)/d(v), so that d(0)=d(1)=1. Use the path K^(h/2)X(v)K^(h/2)
+divided by the constant sqrt(Z(s)). Its integrated squared speed equals
+
+    [1/Z(s)] sum_(i,j) exp(-ah(E_i+E_j)) int_0^1 |X'(v)_ij|^2 dv.    (6)
+
+In every joint energy and U eigenbasis all weights are nonnegative,
+summable at fixed geometry, and independent of the observation time s.
+Their ground-ground weight is zero. With nonempty active set the exact
+upper-bound rate per s as n tends to infinity is half the smallest sum
+E_i+E_j with nonzero weight. Compactness makes the spectrum discrete
+below any bounded energy, so this minimum exists. Factor its exponential
+from (6) and apply dominated convergence to obtain the leading constant.
+On the moving block all contributing endpoints have energy at least
+the moving gap, and every top moving eigenvector has differing diagonal
+values of X(0),X(1), so the moving exponent is exactly that gap. A vacuum
+coupled at intermediate v to a fixed-sector level of energy E below twice
+the moving gap necessarily slows the unprojected upper bound (6). This
+criterion can be checked entirely on the true finite Wilson transfer.
+
+6. The remaining physical estimate
+
+For the original running isotropic torus, paste (1) into the short-cover
+momentum test as in ShortPeriodMomentumAndMagneticDispersion.txt. An
+upper physical rate -m per s for the projected cost times
+Z(s) Z(2P-s)/(a^2 Z(P)^2) suffices for the selected mass gap m,
+with the stated marked-source and phase inputs. The Q projection itself
+uses only the one-site translation symmetry and positive transfer, at
+every mesh and coupling. The comparison constants proved above depend
+on the finite box, and the explicit Taylor estimate is at B down to
+zero. Neither supplies that uniform rate for B increasing on the
+four-dimensional matched continuum sequence.

@@ -1,0 +1,193 @@
+A one-tick Wilson estimate for arbitrary external staples
+18 November 2026. Analytical work at finite regulator.
+
+1. Maximal correlation of the actual pair
+
+Two original SU(2) links sharing exactly one plaquette, conditional on
+all other links, have density proportional to
+
+       exp[ beta (g.x+h.y+x.Ry)] dx dy,       x,y in S^3,          (1)
+
+with probability Haar, R orthogonal, and fixed exterior staples g,h.
+This includes two consecutive copies of a spatial link in physical
+time. Let rho be maximal correlation between functions of the two
+links, with their ACTUAL marginal means subtracted and variances
+normalized. For every field and beta>=0,
+
+       1-rho^2 >= 1/[1+16 min(beta^2/4,beta)].                     (2)
+
+In particular decorrelation per bond is bounded below by order
+1/beta even with maximally frustrated or vanishing external fields.
+The previous estimate rho<=beta/sqrt(beta^2+4) yields only order
+1/beta^2 at weak coupling; for small beta keep the better constant
+of the two estimates. We prove (2) by weighting the marginal gradient
+precisely where one conditional spin is poorly pinned.
+
+2. A weighted inequality for the two-dimensional projection
+
+Let y in S^3 have density proportional to exp(Phi(z)), where z is
+its projection onto a two-plane, identified with the closed unit
+disk, and Phi is concave. Put w=1-|z|^2. Then
+
+         Var f <= 16 E[w |grad_(S^3) f|^2].                        (3)
+
+Here is a proof including behavior near the rim. First, let p be a
+log-concave probability density on a segment [a,b], F its distribution
+function, S=1-F, and d(t)=min(t-a,b-t). The hazard p/S is increasing:
+S(t)/p(t) is an integral of the nonincreasing ratios p(t+v)/p(t)
+over a shrinking interval in v>=0. Therefore
+-log S(t)<= (t-a)p(t)/S(t). If S>=1/2 use -log S>=1-S, and if
+S<=1/2 use -log S>=log 2, to obtain min(F,S)/p<=2(t-a). Reflection
+gives min(F,S)/p<=2 d(t). Subtract from f its value at a median
+point. On the right half, integrate f^2 p by parts against S to
+obtain 2 integral f f' S. Schwarz and S/p<=2d give the right-half
+bound by 16 integral d^2 |f'|^2 p. On the left use F instead.
+Subtracting the mean can only decrease the squared norm. Thus
+
+      Var_p f <= 16 integral d(t)^2 |f'(t)|^2 p(t) dt.             (4)
+
+For the disk with any log-concave density, (4) gives
+
+  Var m <=16 E[(1-|z|^2) grad m^T(I-zz^T)grad m].                  (5)
+
+To see this, localize an alleged strict counterexample with mean
+zero to a log-concave segment inside the disk. More explicitly,
+in dimension two choose a line that bisects the area of the convex
+support and keeps the integral of m zero on each side. For each
+normal the area median is continuous in the normal; reversing it
+reverses the signed integral on the two halves. Keep the half
+sustaining the strict violation with its original positive margin.
+Iterate, normalize, and take a weak limit on the nested convex
+sets of areas tending to zero. Log concavity is preserved by convex
+restriction and weak limits. The limiting measure is a point or has
+a log-concave density on a segment. The integral constraints pass
+to the limit for smooth m on the closed disk. A point contradicts
+the strict margin since m vanishes there. For a segment in direction
+v write z=z_perp+t v, |v|=1, with full disk chord [-b_0,b_0],
+b_0^2=1-|z_perp|^2. On its interior,
+
+    [v^T(I-zz^T)^(-1)v]^(-1)=(b_0^2-t^2)/b_0^2.
+
+Thus the energy integrand in (5) is at least
+[(b_0^2-t^2)/b_0]^2 |d m/dt|^2. This multiplier is at least the
+squared distance to the nearer end of the full chord, hence to the
+nearer end of the limiting subsegment. Equation (4) rules out the
+violation. A tangent chord consists of a point.
+
+Haar on S^3 projects to uniform disk measure, and the remaining
+angle phi is uniform around a circle of radius sqrt(w). The metric
+gradient squared is grad_z f^T(I-zz^T)grad_z f+|d_phi f|^2/w.
+For the circular mean use (5) and Jensen. For variance around that
+mean use the unit-circle Poincare inequality with coefficient one.
+Their sum proves (3). One can start with restrictions of polynomials
+in the four ambient coordinates: averaging in phi leaves a disk
+polynomial, including at the rim, since surviving circular degrees
+are even. Smooth approximation extends (3) on the sphere.
+
+3. Applying the weight to the Wilson interaction
+
+Choose a two-plane containing h and R^T g, even if these vectors are
+linearly dependent. The marginal density of y relative to Haar is
+proportional to exp(beta h.y) z_0(beta |g+Ry|), with z_0(t)=2I_1(t)/t.
+Its log is concave in the two projection coordinates. Indeed |g+Ry|^2
+is affine in y, while s -> log z_0(beta sqrt(s)) has derivative
+proportional to m(t)/t, t=beta sqrt(s), m(t)=I_2(t)/I_1(t).
+This quotient decreases: its quotient of two positive power series
+in t^2 has coefficient ratios 1/[2(n+2)] decreasing with n. Pairing
+cross terms after differentiation proves the sign. This calculation
+also gives m'(t)<=m(t)/t. The conditional covariance matrix of the
+tilted spin X at fixed y has transverse eigenvalue m(t)/t and radial
+eigenvalue m'(t) by differentiating its mean. Each is at most
+min(1/4,1/t), with the limit 1/4 at t=0.
+
+For T f(y)=E[f(X)|y], differentiating the actual conditional
+normalizer gives the tangential covariance with beta R^T X.
+For a unit tangent take Schwarz and then the supremum; there is no
+sum over coordinate directions. Consequently
+
+    |grad Tf|^2 <= beta^2 min(1/4,1/t) Var(f(X)|y).
+
+The component perpendicular to the chosen plane gives |g+Ry|>=sqrt(w).
+Multiplication by w makes the coefficient at most min(beta^2/4,beta).
+Applying (3) proves Var(Tf)<=16 min(beta^2/4,beta) E Var(f(X)|y).
+Total variance proves (2) for every square-integrable real f;
+complex functions follow by the same real operator norm. At finite
+beta the smooth positive pair density on the compact product
+justifies differentiating first for bounded functions, then using
+L2 density.
+
+With g=h=0 and R=I, the degree-two (adjoint) character has correlation
+I_3(beta)/I_1(beta)=1-4I_2(beta)/(beta I_1(beta)). Thus 1-rho
+can be O(1/beta) even on a center-neutral source. This is an actual
+allowed full exterior for a temporal pair: set the transverse transport
+links to identity and on the five nonshared opposite staples at
+each site prescribe the five fifth roots of unity in a common unit
+quaternion circle. These two sets of opposite parallel links are
+distinct on a nondegenerate torus. Their sums vanish. Use the identity
+member for a spatial return plaquette at each time so its adjoint
+readout is precisely the indicated character. The special exterior
+establishes optimal order for a uniform bound; it makes no assertion
+about its weight in the unrestricted measure.
+
+4. A weighted one-step condition on physical states
+
+Use the stationary ground-state transform M=exp(-aH) at fixed spatial
+regulator. Hide one separated color class of copies of spatial links
+at time zero AND one, retaining all other path links, including
+temporal links and all spatial links at times -1 and 2. Denote the
+retained information by Y. Hidden pairs are conditionally independent
+and each has law (1), with the adjacent hidden-free time walls now
+fixed and with all spatial half-weights reassembled. For a slice
+function f let I_2 be half the sum of the integrated variances at
+times zero and one conditional on Y. Let I_s be the same quantity
+after also revealing both endpoints of every pair with |g|<2.9 or
+|h|<2.9; the list of revealed pairs is itself Y-measurable.
+
+For the other pairs rho<=0.6 for all beta sufficiently large. For
+completeness, the conditional tilt before multiplying by beta is
+H_0=g+Ry, with |H_0|>=1.9. An input of unit angular speed moves
+the tilt direction at speed <=1/1.9. Coupling by rotations and
+differentiating the concentration, the unweighted one-site Wasserstein
+Lipschitz coefficient is <=1/1.9+O(beta^(-1/2)), and similarly in
+reverse. The radial error uses Var(f)<=C/beta for a round 1-Lipschitz
+f and Var(X.Hhat)<=C/beta^2, from the tilted spherical angular
+integral. The reversible forward-backward operator contracts Lipschitz
+seminorms by the square of this coefficient. Every nonconstant
+eigenfunction with nonzero eigenvalue is smooth by the finite-beta
+positive smooth kernel, so its eigenvalue has the same upper bound.
+Compactness gives the claimed L2 maximal correlation.
+
+Let r_w=sqrt(1-1/[1+16 min(beta^2/4,beta)]). For every f,
+
+  <f,(I-M)f> >= 0.4 I_s + (1-r_w)(I_2-I_s).                       (6)
+
+To check (6), condition on Y and decompose each endpoint function
+orthogonally into product terms indexed by subsets of the pairs,
+using constants versus centered factors. Distinct subsets have zero
+cross pairing. A nonempty subset's correlation is at most the
+product of its individual maximal correlations. Those hitting any
+unrevealed strong pair have bound 0.6. The sums of their variances
+are exactly the additional-condition variances defining I_s: after
+fixing the weak variables the terms depending only on weak variables
+form the conditional mean. The remaining nonempty subsets have
+bound r_w. Apply twice the geometric-mean bound to the two endpoint
+norms and integrate over Y. Differences of conditional means
+contribute a nonnegative term to the Dirichlet form.
+
+Equation (6) holds under averaging over any fixed set of eligible
+deletions. A uniform lower bound (gamma-o(1))*a on its right-hand
+side for centered unit vectors at low physical energies, through
+the physical limits, would give the corresponding mass threshold.
+One must account for how much information this particular record
+already gives. It contains the entire slices at -1 and 2. Simply
+predicting f(X_0) by f(X_(-1)) and f(X_1) by f(X_2) gives
+I_2<=2<f,(I-M)f> by stationarity. This elementary full-wall energy
+bound is stronger than the displayed weak-coupling coefficients in
+(6). The new content of (2) is a sharp-order conditional correlation
+bound at EVERY fixed exterior, including rare weak pairs. For a
+one-tick physical argument retaining less information, the sparse
+observations in OneTickWilsonScreeningWithSparseObservedSpins.txt
+do not give access to those two full slices. Neither record currently
+has the required uniform lower variance bound on projected states.
+The projection onto low energies does not commute with fixing the
+path exterior. These comparisons leave the continuum gap open.

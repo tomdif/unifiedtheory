@@ -1,0 +1,261 @@
+Compact Wilson auxiliary layers with the same Gaussian precision
+20 November 2026
+
+On the homogeneous finite SU(2) Wilson lattice let rho=K^n/Tr K^n and
+m(U)=rho(U,U). Take N=2n sites per spatial direction, V=N^3, an tending
+to a positive physical period, and b comparable to log N. Use the mesh
+and finite-patch Wilson comparisons of FiniteRangeVacuumTrialsAndThe-
+WilsonWallPrecision.txt, sections 1–5. We exhibit a positive spatial
+trial of O(log^2 N) compact auxiliary layers with the Gaussian precision
+of section 6 of that note. Its Gaussian wall affinity tends to one,
+while its Rayleigh score against the actual rho tends to zero.
+
+1. Explicit finite-period weights and the softest compact layer
+
+For W>0 put 2 cosh omega=2+W. The exact Gaussian transverse precision
+is W J_n(W), with
+
+ J_n(W)=coth(omega/2)tanh(n omega/2)=1+sum_j c_j/(W+t_j),
+ alpha_j=(2j+1)pi/n, t_j=4 sin^2(alpha_j/2),
+ c_j=(8/n)cos^2(alpha_j/2),  0<=j<floor(n/2).                      (1)
+
+The reciprocal of the average n^-1 sum_k W/(W+4sin^2(pi k/n))
+is rational in W, with the first expression in (1) by summing the
+periodic one-dimensional Green function. At omega=i alpha_j the residue
+in W is (2/n)coth(omega/2)(2sinh omega)=c_j. For odd n the formal
+endpoint alpha=pi has zero residue. These poles account for the full
+denominator degree; the limit at infinity is one. Also sum c_j=2 from
+the 1/W coefficient (the mean temporal eigenvalue is 2 for n>=2).
+
+For the first spatial momentum w=4sin^2(pi/N), t_0=w exactly.
+The fraction of its precision contributed by the first atom is
+
+          c_0/[2w J_n(w)] -> 2/[pi tanh(pi/2)] = 0.6941265... .     (2)
+
+Now use the compact implementation. A weight v at mass t has alignment
+exp[kappa sum_e Re(U_e B_e^-1)], kappa=bv, against a three-dimensional
+compact auxiliary layer B with plaquette coefficient bv/t. Re denotes
+the half trace; field-independent scalars cancel. For an arbitrary
+gauge-invariant probability of B define its normalized observed factor
+
+ F_kappa(U)=E_B prod_e exp[kappa Re(U_e B_e^-1)]/h(kappa),
+ h(kappa)=int_SU(2) exp(kappa Re g) dg.
+
+Two bounds hold uniformly in this probability, in U and in N>=5.
+For small kappa and U,U' differing on one link they are
+
+ |F_kappa(U)-1| <= exp(C V kappa^4)-1,
+ |log F_kappa(U)-log F_kappa(U')| <= C kappa^4.                     (3)
+
+To prove them, freeze B and average over independent Haar site gauges
+of B. Expand each normalized alignment factor as 1+z_e, |z_e|<=C kappa.
+In a chosen simple-edge set, a vertex of degree one occurs only in
+one z_e, whose integral there is zero. The surviving connected sets
+have at least four distinct edges. The gauge integral factors over
+vertex-disjoint components. There are at most C^s connected sets
+of s edges through a specified vertex, by a bounded-degree tree walk.
+Dropping the exclusion gives the first estimate. For the second take
+the logarithm of this finite hard-core polymer partition at fixed B.
+The rooted cluster sum through a specified edge is O(kappa^4): at a
+small fixed kappa_0 the sum of absolute polymer weights incident to a
+vertex, times exp(3 times the number of vertices), is small by the
+same count. The hard-core cluster bound then gives a finite absolute
+rooted log sum. Its majorant scales by (kappa/kappa_0)^4 since every
+term has at least four edge occurrences. Only clusters containing the
+changed edge can differ. Exponentiate this uniform log bound and
+integrate fixed B against the original positive law to obtain (3).
+The rooted polymer estimate is the one in FourMixedWilsonOrientations-
+AndTheRectangularHeat.txt, sections 3–5, here used directly on spatial
+edges. Primary cluster bound: https://doi.org/10.1007/BF01211762
+
+For the lowest layer kappa=b c_0=O(log N/N). By (3) deleting it changes
+the normalized compact marginal density, with all remaining layers
+kept, by a relative O(log^4 N/N) uniformly in U. This proves the
+claimed disappearance on the physical schedule, in spite of (2).
+
+In the O(log^2 N) dyadic Gaussian quadrature compression of the cited
+section 6, choose p=ceil(2log N/log 3) and keep exact atoms whenever
+a panel has at most p atoms. The lowest atom is retained. Entire low
+panels containing K of order p fully resolved atoms may be removed
+simultaneously: use a dyadic right endpoint of order (p/n)^2 with
+a small fixed prefactor. By (1) the number of enclosed atoms is then
+between c p and p for large n. Deletion changes the full compact
+density by a uniform relative O(K log^4 N/N). At W=w, the residual
+Gaussian J is at most 1+C n/K: t_j>=c(2j+1)^2/n^2, c_j<=8/n, and
+on the remaining panels positive quadrature has a uniformly bounded
+relative error. The full J is of order n. Therefore deletion leaves
+only O(1/K) of the Gaussian precision at that momentum. On one real
+transverse coordinate alone the affinity between the two Gaussian laws
+is at most C K^(-1/4), from Aff=(2sqrt(r)/(1+r))^(1/2) for precision ratio r.
+The two complete compact marginals have affinity tending to one.
+
+2. A trial of the same width with vanishing true Rayleigh score
+
+Denote the positive quadrature weights and nodes by v_j,t_j. Their
+weights sum to 2 because quadrature integrates constants exactly.
+Take P=ceil(log^2 N) and replace each layer (v_j,t_j) by ceil(Pv_j)
+independent copies at the same t_j with equal weights summing to v_j.
+The number of layers is at most the original count plus 2P. This
+preserves J_app(W) exactly at every momentum. In particular the
+Gaussian affinity after this operation still satisfies
+-log Aff<=C N^3 3^(-4p)=O(N^-5) on all transverse nonzero modes.
+
+Every new weight v'_i is <=1/P. Thus all alignments b v'_i vanish
+and sum_i (b v'_i)^4 <= 2 b^4/P^3=O(1/log^2 N). After independently
+integrating the compact layers the trial density is proportional to
+the bare local spatial Wilson density q_loc times prod_i F_(b v'_i).
+By the second bound in (3), the log of this multiplier changes by at
+most epsilon_N=O(1/log^2 N) when one observed link changes, uniformly
+in all other observed links and the internal plaquette coefficients.
+
+Take k separated target links and fix the rest. Under q_loc their
+joint conditional kernel is the product of their individual kernels
+given the respective local Markov neighborhoods. The conditional
+density for the compact split trial differs from this same product
+by a ratio between exp(-k epsilon_N) and exp(k epsilon_N): changing
+k links costs at most k epsilon_N in the log multiplier. The same
+bounds hold after integrating exterior links while retaining those
+neighborhoods. They also hold after the invertible local tree changes
+of coordinates used in section 4 of the wall-precision note.
+
+For completeness, that fixed-box comparison uses the Maxwell
+conditional variances v_D,v_L of a central chord given the other links
+within nested boxes D<L. Choose D containing the bare Gibbs
+neighborhood and L with v_L<v_D. At fixed k the true Wilson records on
+the separated boxes converge in TV to k independent Maxwell records.
+Their affinity to any record law whose target conditionals are local
+products is at most (v_L/v_D)^(3k/8)+o(1), uniformly over the other
+record marginal. For the split law take its actual other-record
+marginal and use the preceding conditional product comparison. This
+costs at most the multiplicative exp(k epsilon_N/2) on its affinity.
+First take the physical mesh limit with k fixed, then send k to
+infinity. Data processing gives Aff(m,q_split)->0 on the full wall.
+For any unit trial vector with |v|^2=q_split, operator positivity gives
+|rho(U,U')|<=sqrt(m(U)m(U')), hence <v,rho v> <= Aff(m,q_split)^2 ->0.
+
+The extensive KL bound of section 5 also survives: condition on all
+links outside M disjoint target links for radius-L boxes. Replacing
+the trial target kernel by the bare product costs at most M epsilon_N
+in conditional KL. The chain rule then gives the same lower bound by
+the sum of the M true single-box conditional mutual informations,
+less M epsilon_N. Consequently liminf D(m||q_split)/V>=c D^-7 for
+each sufficiently large fixed D. The exact uncompressed representation
+(1) has the same vanishing-score conclusion, since its unsplit sum
+of fourth powers of alignments is O(b^4/n^3).
+
+The positive site-gauge factor proposed in section 4 of
+TemporalHolonomyInTheDiagonalWilsonWallKernel.txt also admits an
+independent physical-mesh test. Normalize each factor in
+H_(b/n)(U)=int prod_e exp[-(b/n)(1-Re(g_x U_e g_y^-1 U_e^-1))] dg
+by its Haar one-link mean. For fixed U each centered factor then
+integrates to zero in either endpoint gauge. The first argument in
+(3) applies verbatim and proves a uniform relative O(log^4 N/N)
+deviation from the field-independent scalar. Multiplying any compact
+trial density by this site factor and normalizing changes it by o(1)
+uniformly in relative density on the physical mesh. Its fixed-geometry
+large-b stabilizer effect therefore does not transfer to this schedule.
+
+The counterexample establishes failure of the specified compact trials
+on the original homogeneous Wilson wall, using its finite-patch limit.
+The true score of the unsplit O(log^2 N) compressed trial remains open.
+The argument supplies no continuum mass estimate.
+
+3. Unsplit positive quadrature of sufficiently high order also fails
+
+One can rule out a class of UNSPLIT compressed trials on the matched
+homogeneous Wilson mesh. Use precisely the Gaussian quadratures of
+FiniteRangeVacuumTrialsAndTheWilsonWallPrecision.txt, section 6, with
+p=ceil(A log N), a sufficiently large fixed A. No splitting or
+repetition of a positive-weight node is needed. Then
+
+           Aff(m,q_unsplit)->0,    <v,rho v>->0 for |v|^2=q_unsplit. (4)
+
+This follows under the same finite-graph Ward inputs and the
+three-dimensional pressure asymptotic specified below. A only has
+to exceed a constant depending on the upper bound for b/log N and
+the cluster constants; this result does not determine whether the
+smaller particular order ceil(2 log N/log 3) also fails.
+
+First, every quadrature weight on every panel is <=C/p, including
+exact atoms on a sparse panel. To see this for a Gaussian node t*,
+set t=2-2cos(theta), t*=2-2cos(phi). Take the sum of the two Fejer
+kernels of order p at theta-phi and theta+phi, divided by its value
+at theta=phi. The denominator is at least p. This is a real polynomial
+in cos(theta) of degree <=p-1 and equals 1 at t*. The squared
+polynomial has integral <=C/p in uniform angular measure, by Parseval
+and the O(p) squared L2 norm of each Fejer kernel. The discrete
+measure in (1) is dominated, on these squared polynomials, by a
+constant times the uniform measure on the n angular roots of -1:
+use c_j<=8/n and nonnegativity to extend to the full circle. Such
+uniform discrete averages equal continuous averages at degree
+2p-2<n. Quadrature is exact on the square and the positive panel
+measure is dominated by the full discrete measure. Its contribution
+from this single node proves the bound. Exact atoms are <=8/n.
+Consequently max_i kappa_i<=C b/p and
+sum_i kappa_i^4 <= 2b (C b/p)^3.
+
+A price-sensitive version of the rooted expansion in section 1, for
+one layer and small kappa, is
+
+  |log F_kappa(U)-log F_kappa(1)|
+       <= C kappa^4 S_sp(U) + C V exp(-c N),                        (5)
+
+where S_sp=sum of spatial Wilson prices. Here the auxiliary pure law
+can be arbitrary and gauge invariant. Work first at fixed B inside
+the relative gauge integral. Every integrated polymer is invariant
+under site gauges on U. For a connected short log cluster of m total
+edge occurrences, choose a tree on its support and set its tree
+links to one. Each resulting chord is a loop of length O(m), with
+a filling by O(m^2) elementary faces (counted with multiplicity)
+in a box of diameter O(m). For m<c_0 N this follows by sorting
+coordinate steps in a lift of the chart. A face may repeat at most
+O(m^2) times, still only a polynomial cost. Squared chord distance
+is bounded by a polynomial in m times the sum of the unweighted
+prices in that box, by the triangle inequality and Cauchy-Schwarz.
+At the identity, constant color conjugation in U annihilates each
+first derivative of the cluster. Taylor's bound along the short
+link geodesics costs at most a polynomial in m times its absolute
+cluster majorant times the sum of those prices: each of up to two
+derivatives on an edge factor is O(kappa), the same power as the
+centered factor, since h(kappa) is independent of U. This is the
+fixed-link flat subtraction in FourMixedWilsonOrientationsAndThe-
+RectangularHeat.txt, section 6, here on the spatial graph. Summing
+anchors capable of charging a given face costs another polynomial
+in m. The absolute rooted cluster majorant with these polynomial
+weights is O(kappa^4), with an exponentially small tail m>=c_0 N,
+by working inside a smaller fixed convergence disk. This proves (5)
+for every fixed B. Exponentiating the two inequalities and then
+integrating B with its unchanged positive weight proves (5) as stated.
+
+Increase A so the total slope C sum kappa_i^4 is <=eta b with
+eta=0.001. The number of layers is O(log^2 N). Up to a field-independent
+factor the trial density before normalization lies between
+exp[-(1+eta)b S_sp-o(V)] and exp[-(1-eta)b S_sp+o(V)]. Under the
+bare three-dimensional periodic spatial Wilson model, the normalized
+log partition at coupling t is -3 log t+C_3+o(1) when t~b~log N.
+Use the d=3 open-box asymptotic (1) of
+SU2WeakCouplingPressureAndHarmonicRemoval.txt and the bounded
+periodic-boundary log cost O(t/N) per site. The same asymptotic
+holds for every fixed positive multiple of b.
+
+For E={b S_sp/V <= 5/2}, exponential Markov with tilt b/5 and (5)
+give
+
+    limsup (1/V) log q_unsplit(E)
+      <= 1/2 - 3 log[(1-eta+1/5)/(1+eta)] < 0.                     (6)
+
+In the original four-dimensional Wilson wall m, b S_sp/V instead
+tends to 9/4 in probability. Each spatial face price times b has
+limiting Maxwell mean 3/4 and uniformly bounded moments on these
+rectangles. For concentration, truncate each scaled price at a
+fixed level and apply the separated-two-face TV comparison at all
+separations beyond twice the Ward collar. The exceptional close
+pairs are a vanishing fraction of the double sum; the bounded
+truncated average therefore has variance tending to zero. Uniform
+integrability handles the truncation upon increasing its level,
+and there are 3V spatial faces. Thus m(E)->1. The two-event
+affinity upper bound sqrt(q_unsplit(E))+sqrt(m(E^c)) gives (4).
+
+The pressure input adapts the U(N) calculation to SU(2), as detailed
+in the cited repository note. The original U(N) theorem is
+S. Chatterjee, https://doi.org/10.1016/j.jfa.2016.04.032 .

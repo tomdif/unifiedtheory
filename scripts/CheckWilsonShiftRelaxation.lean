@@ -1,0 +1,31 @@
+import UnifiedTheory.Audit.WilsonShiftRelaxation
+
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.split
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.scale
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.left_nonneg
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.right_nonneg
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.rate_nonneg
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.rate_pos
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.midpoint_variance
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.split_optimally
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.increment
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.mean_coeff
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.total_cost
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.terminal
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.closing_point
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.closing_average
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.comparison
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.absorb
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.anchor_lower
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.normalized_tail
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.best_pair
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.normalize_pair
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.two_neighbors
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.ordinary_pair
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.survival
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.loss_product
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.signed_penalty
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.corrected_loss
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.relative_decrement
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.averaged_loss
+#print axioms UnifiedTheory.Audit.WilsonShiftRelaxation.remove_penalty

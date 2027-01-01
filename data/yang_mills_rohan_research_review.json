@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-11",
+  "repository": "https://github.com/rohanarun/yang-mills-mass-gap-auto-research",
+  "revision": "3e4346626680f8ef782d0e2daca99056428d9c7d",
+  "status": "source_review_and_finite_controls_passed",
+  "mass_gap_proved": false,
+  "new_yang_mills_decay_bound_proved": false,
+  "independent_lean_replay": false,
+  "upstream_wrapper_revision": "55ba9fc36293b3f4d52c6b1f813169a0be76ee98",
+  "upstream_source_revision_reported_by_repository": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "upstream_source_hash_matches": {
+    "YM/EveryPhase/Average.lean": true,
+    "YM/EveryPhase/Light.lean": true,
+    "YM/EveryPhase/Polynomials.lean": true,
+    "YM/Distribution/Tests.lean": true,
+    "YM/RG/Patch.lean": true,
+    "YM/RG/Block.lean": true,
+    "YM/RG/Measurable.lean": true,
+    "YM/Lattice/Box.lean": true,
+    "YM/Gauge/MatrixGroup.lean": true
+  },
+  "evidence_directory": "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d",
+  "checks": {
+    "convolution_certificates": 12,
+    "rational_remainder_cases": 792,
+    "radial_integrals": 12,
+    "buffered_chain_cases": 10,
+    "symbolic_posterior_identity_residual": "0",
+    "symbolic_layer_cake_identity_residual": "0"
+  },
+  "findings": [
+    {
+      "topic": "Common exponential rate",
+      "conclusion": "The conditional spectral implication is sound: a common m>0 on a family spanning the vacuum complement excludes (0,m). State-dependent prefactors are allowed. This overlaps our checked gap criteria and does not supply a new dynamical estimate.",
+      "source": "https://github.com/rohanarun/yang-mills-mass-gap-auto-research/blob/3e4346626680f8ef782d0e2daca99056428d9c7d/README.md"
+    },
+    {
+      "topic": "Variable-time localization",
+      "conclusion": "The written rescaling argument optimizes (4r+T)^3/T at T=2r, yielding F(u)<=768 r^2 M u^2 for r>0, u>0, 2ru<=1 and M=||A Omega||^2+||A* Omega||^2. The inspected Lean file checks scalar algebra and explicitly assumes the rescaled bound; its measure/locality/actual-PVM bridge was not independently formalized by this review. The estimate remains polynomial and preparation costs are uncontrolled.",
+      "source": "https://github.com/rohanarun/yang-mills-mass-gap-auto-research/blob/3e4346626680f8ef782d0e2daca99056428d9c7d/auto-research/general/2026-11-11-T03-variable-time-average/AveragingScale.lean"
+    },
+    {
+      "topic": "Retained covariance",
+      "conclusion": "At the same retained law, the integrated connected coefficient equals the expectation of the conditional mixed cumulant plus Cov(r_alpha,r_beta). Local coefficient decay alone leaves the latter term unbounded. The buffered-posterior controls independently verify the analogous normalization identity in finite models, not a Yang-Mills mixing theorem.",
+      "source": "https://github.com/rohanarun/yang-mills-mass-gap-auto-research/blob/3e4346626680f8ef782d0e2daca99056428d9c7d/auto-research/general/2026-11-11-T03-connected-source-bridge/README.md"
+    },
+    {
+      "topic": "SU(2) predictor endpoint",
+      "conclusion": "The written connector-space argument yields predictor_cut<=1 from predictor uniqueness, without a strict margin. Geometric truncation below one and conditional small-ball approximation at one still require spatial correlation control for the retained masked observables. Finite controls passed; no physical fine-law small-ball or spatial-decay estimate was proved.",
+      "source": "https://github.com/rohanarun/yang-mills-mass-gap-auto-research/blob/3e4346626680f8ef782d0e2daca99056428d9c7d/auto-research/general/2026-11-11-T03-cutoff-endpoint/README.md"
+    }
+  ],
+  "next_bounded_target": "Derive a separation-dependent bound for the actual normalized retained-field covariance, including source normalization, predictor masks, degree/support costs and the required cutoff/volume uniformity. The variable-time measure bridge is a useful formalization task but does not by itself prove a gap.",
+  "local_relevance": [
+    "external/yang_mills/Infrared.lean",
+    "external/yang_mills/CommutatorShell.lean",
+    "external/yang_mills/HeatGap.lean",
+    "UnifiedTheory/Clay/YangMills/WilsonClusterCompression.lean"
+  ],
+  "evidence_sha256": {
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/NOTICE": "20db2b70a6ad5154d4a708d87b670c8f513ffc8815a407d2a67a7b682027b0ca",
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/auto-research/general/2026-11-11-T03-buffered-posterior/check_posterior.py": "f0d9a4ffbf079276f0e508712367389342063483158ad5e3598b746b7d364b45",
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/auto-research/general/2026-11-11-T03-cutoff-endpoint/check_endpoint.py": "8fe86d543177b5e57d93a8147c5db3ecc973a9dfd512320d69f475863535f94b",
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/auto-research/general/2026-11-11-T03-cutoff-endpoint/provenance.json": "8cdeb2f15517d5beeb7970c6c4e29aef59508449bd254849cb0b51f9c91eab22",
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/auto-research/general/2026-11-11-T03-variable-time-average/AveragingScale.lean": "932364666a829f04e439b946749eeb6950ab123728eebde24cfe569be57fd5f2",
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/auto-research/general/2026-11-11-T03-variable-time-average/provenance.json": "289511c64b14d74b55849a56619fc8636e058d0f11cdf7eb34b263879dcc9639",
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/endpoint.json": "d634403502164a6ab45a71e237f700db7aff2c8af8ad92310eb11986e4f9842e",
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/endpoint.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/fetch-metadata.json": "d5ab45fc3e7c3459d197c3f1442defbbfda66e6b7c7d54747cd4139f36e96fb4",
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/posterior.json": "b07adfd1e74ef7fdf678440b1c76c3ab5f8f3dc083f94cad1bee05411f7b5487",
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/posterior.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tmp/rohan-mass-gap-review/3e4346626680f8ef782d0e2daca99056428d9c7d/replay.json": "6d2d12735511c1953e4d5c38528de27ac02e14cc688ce5585f55fa79e918bf65"
+  }
+}

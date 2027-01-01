@@ -1,0 +1,266 @@
+CONDITIONAL GIBBS ESTIMATES IN THE ACTUAL PHYSICAL TRANSFER BAND
+2026-11-15. Analytical derivation; not Lean formalized.
+Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Result and conventions
+Let K be the full finite-spatial-volume SU(2) Wilson transfer operator,
+lambda0 its top eigenvalue, and h>0 its Haar-L2-normalized ground state.
+Set T=K/lambda0 and H_a=-log(T)/a on the positive physical sector. Write
+ Pi_delta=1_[1-delta,1](T), 0<=delta<1.
+We use S=sum_p(1-Re H_p), Re=Tr/2. The Lean WilsonTimeSlab coupling is
+beta/2 in this convention. All spatial side lengths are at least4.
+
+If a boundary event A has conditional Gibbs probability at most b after
+updating a finite link block B, and B contains no spatial links on slice s,
+where s>=1, then
+ ||1_A T^s||^2 <= b,
+ ||1_A Pi_delta||^2 <= min(1,b(1-delta)^(-2s)).             (1)
+For energies at most E*, this becomes
+ ||1_A 1_[0,E*](H_a)||^2 <= min(1,b exp(2saE*)).           (2)
+These are estimates in the ACTUAL physical Haar-L2 space, and apply also
+to its gauge-invariant and center-neutral reducing sectors. The event
+must be measurable on the boundary slice. A different bound below is
+needed for events involving other slices or temporal links.
+
+For a spatial boundary link e, let s_sp,e be the sum of the real
+holonomies of its FOUR incident spatial plaquettes. For0<c<=2, put
+ A_e,c={s_sp,e<=-2-c}.
+The full temporal plaquettes are retained, and nevertheless
+ ||1_(A_e,c) Pi_delta||^2 <= min(1,exp(-beta c)/(1-delta)^2). (3)
+This suppresses the strongly frustrated boundary configurations used in
+BoundaryProjectiveDiameter.txt in the physical low-energy norm. It does
+not suppress every stable configuration or prove a physical mass gap.
+
+There is also an explicit conditional bound for ANY fixed block B of
+k>=1 space-time links. Let H_B be the bare full-Wilson Hessian compressed
+to variations in B, with every incident plaquette retained. For0<c<=24,
+ beta>=1, define
+ d(c)=c^3/27648,
+ b_B,c=min(1,exp(12)*(54pi/25)^k*(k beta)^(3k/2)*exp(-beta d(c))). (4)
+Uniformly over all exterior configurations,
+ Prob(lambda_min(H_B)<=-c | exterior of B) <= b_B,c.       (5)
+This is exponential in beta for FIXED B,c. No block-size-independent
+threshold or growing-block estimate is claimed.
+
+2. Exact ground-state path law, including temporal links
+The Doob transform and stationary probability are
+ P f(U)=integral K(U,V)h(V)f(V)/(lambda0 h(U)) dV,
+ pi(dU)=h(U)^2 dU.
+Multiplication f -> h f is a unitary L2(pi)->L2(Haar), intertwining P,T.
+The full Wilson T is self-adjoint and positive, with norm1. Its positive
+ground state and actual slab law are the existing constructions in
+WilsonVacuumConvergence.lean and WilsonGroundSlabEnergy.lean.
+
+Take the stationary two-sided Markov chain U_t with transition P, and
+condition each slab's temporal links g_t using the ORIGINAL Wilson slab
+integrand. On a window[-L,L] its joint density is exactly
+ lambda0^(-2L) h(U_-L)h(U_L)
+ exp[-beta( S_sp(U_-L)/2 + sum_(-L<t<L) S_sp(U_t)
+             + S_sp(U_L)/2 + sum_(-L<=t<L) S_tem(U_t,U_(t+1),g_t))]. (6)
+All reference measures are product normalized Haar. The intermediate h
+factors telescope. Consistency follows from K h=lambda0 h. No bare Gibbs
+measure is substituted for the vacuum-weighted boundary measure.
+
+Consequently a finite link block strictly inside this time window has
+conditional density exp(-beta S_B)/Z_B, with S_B the sum of ALL plaquettes
+meeting B. The h factors lie at the endpoints and do not depend on B.
+Increasing L as necessary justifies every conditional operation below.
+
+3. Conditional probability gives an operator bound
+Write Q_B for conditional expectation given all links outside B in(6).
+Assume A is slice0-measurable and Q_B 1_A<=b. Since U_s is outside B,
+ E[1_A(U_0)|U_s]<=b.
+Reversibility and stationarity identify the left side with P^s 1_A(U_s).
+For arbitrary f in L2(pi), conditional Jensen and self-adjointness give
+ integral 1_A |P^s f|^2 dpi
+ <= integral 1_A P^s(|f|^2) dpi
+ = integral (P^s 1_A)|f|^2 dpi <= b||f||^2.               (7)
+Thus ||1_A P^s||<=sqrt(b). Conjugate by multiplication by h; this
+commutes with 1_A and yields the first estimate in(1).
+
+On range Pi_delta, T^s is invertible with inverse norm at most
+(1-delta)^(-s). Apply the first estimate to T^(-s)Pi_delta to obtain
+the second. This inverse is bounded near the TOP transfer eigenvalue1;
+there is no division by a small excitation energy. Setting
+delta=1-exp(-aE*) proves(2). Taking adjoints gives the same bound for
+||Pi_delta 1_A||: it also controls overlap of sources supported in A.
+
+More generally, for any bounded nonnegative slice observable V with
+Q_B V<=b, replace 1_A by V in(7) to obtain
+ ||sqrt(V) Pi_delta||^2 <= b(1-delta)^(-2s).              (8)
+
+4. General path events: retain the time-shift error
+Let psi be a unit vector in range Pi_delta, f=psi/h, and F_t=f(U_t).
+The isometry and transfer representation give
+ ||F_s-F_0||^2=2<psi,(I-T^s)psi><=2s delta.              (9)
+If U_s lies outside B, then Q_B F_s=F_s, so
+ ||(I-Q_B)F_0||<=sqrt(2s delta).
+If Q_B 1_A<=b for an arbitrary path event A, orthogonally split
+F_0=Q_B F_0+(I-Q_B)F_0. The conditional probability bound applies to
+the first summand, and multiplication by 1_A contracts the second:
+ E[|F_0|^2 1_A] <= min(1,(sqrt(b)+sqrt(2s delta))^2).     (10)
+If F_0 is already outside B, the error is zero. For arbitrary unit psi,
+the same proof uses s<psi,(I-T)psi> instead of s delta, since T>=0.
+
+Equation(7) CANNOT be applied to a general path event: moving a
+non-boundary indicator through Jensen at U_0 would be unjustified.
+This distinction is essential for force and full-Hessian events.
+
+5. An explicit full-Wilson boundary event
+Condition on all links except a central spatial link e. Identify U_e
+with q in S3. The six incident plaquettes have summed real holonomy
+ s_e=q.W, |W|<=6,
+and the exact conditional density is exp(beta q.W)/z(beta|W|).
+Here z>=1 by Jensen and the zero Haar mean of q.W. The two temporal
+plaquettes contribute at most2. On A_e,c, therefore, s_e<=-c for EVERY
+exterior, including arbitrary temporal fields. Its conditional numerator
+is at most exp(-beta c), since normalized Haar measure has total mass1.
+Thus Q_e 1_(A_e,c)<=exp(-beta c). Slice1 is outside {e}; (1) proves(3).
+The event is gauge and center invariant. No temporal gauge is fixed.
+
+6. A direct action-lowering proof for conditional negative curvature
+Fix the exterior of B, and let S_B attain its minimum m_B on SU(2)^B.
+Two uniform word bounds hold along any product geodesic with unit tangent
+E supported in B:
+ |d^2 S_B/dt^2|<=24, |d^3 S_B/dt^3|<=96.                 (11)
+Indeed the j-th derivative of a plaquette word has absolute real part
+at most (sum_(e in p)|E_e|)^j, by the product rule and unit quaternion
+norm. There are four links per plaquette and six plaquettes per link.
+For j=2 use (sum_1^4 a_i)^2<=4 sum a_i^2; for j=3 use
+(sum_1^4 a_i)^3<=16 sum a_i^3 and sum_e |E_e|^3<=1.
+The same bounds hold if some of these velocities are zero. They are
+uniform in B, the ambient volume, and every exterior link value.
+
+Suppose lambda_min(H_B(x))<=-c and choose a unit negative direction E.
+Taylor's theorem in both geodesic directions gives
+ [S_B(x(t))+S_B(x(-t))]/2
+ <=S_B(x)-c t^2/2+16t^3.
+At t=c/96, at least one endpoint has action at most S_B(x)-d(c), where
+ d(c)=c*(c/96)^2/2-16*(c/96)^3=c^3/27648.
+Consequently every point in the event satisfies S_B(x)>=m_B+d(c).
+This argument does not assume that x is a critical point.
+
+At a minimizer the B-gradient is zero. By(11), S_B<=m_B+12r^2 on a
+product-geodesic ball of radius r<=1. A Haar S3 ball of radius u<=1 has
+mass (2/pi) integral_0^u sin^2(t)dt >=25u^3/(54pi), using sin t>=5t/6.
+The product of k such balls of radius r/sqrt(k) lies in the radius-r
+ball. Choose r=beta^(-1/2), beta>=1. It follows that
+ Z_B >= exp(-beta m_B-12)*(25/(54pi))^k*(k beta)^(-3k/2).
+The numerator of the negative-curvature event is at most
+exp[-beta(m_B+d(c))]. Division proves(4)--(5), with all constants paid.
+This improves the sqrt(beta) exponent one gets by a conditional cutoff
+iteration; it uses the conditional constant state, not an unknown
+auxiliary eigenfunction. It does not replace the scalar-band theorem
+in ScalarLowBandLocalization.txt, which concerns a different weight.
+
+Combining(5) with(10), for any slice s outside B, gives for physical psi
+ E[|f(U_0)|^2 1_{lambda_min(H_B)<=-c}]
+ <= min(1,(sqrt(b_B,c)+sqrt(2s delta))^2).                (12)
+
+There is also a boundary-only application of(1). Let B consist of
+spatial links at slice0 and let H_B^sp be their spatial-action Hessian.
+Each temporal plaquette contains just one of these spatial links, so
+ H_B=H_B^sp+diag_e(t_e I_3), -2<=t_e<=2.
+Thus A={lambda_min(H_B^sp)<=-2-c} forces lambda_min(H_B)<=-c for EVERY
+temporal exterior. Its conditional probability is bounded by(4), and
+ ||1_A Pi_delta||^2 <= min(1,b_B,c/(1-delta)^2).          (13)
+The temporal allowance2 cannot be omitted from this argument.
+
+7. Direct force control in the physical band
+For the one-link conditional law above put s=q.W, w=|W|<=6 and
+r^2=|grad_e S|^2=w^2-s^2. On the unit S3, Delta S=3s and
+grad(r^(2p)).grad S=2p s r^(2p). Integration by parts therefore gives
+ beta E_cond r^(2p+2)=(2p+3)E_cond[s r^(2p)]
+                         <=6(2p+3)E_cond r^(2p).
+Induction and the binomial series imply
+ E_cond r^(2p)<=(12/beta)^p (3/2)_p,
+ E_cond exp(t beta r^2)<=(1-12t)^(-3/2), 0<=t<1/12.
+In particular E_cond r^2<=18/beta and
+ Q_e 1_{r>=u}<=b_force=min(1,2sqrt(2) exp(-beta u^2/24)). (14)
+
+For a spatial link at time0 apply(10) with s=1. Alternatively apply
+the same orthogonal split to multiplication by r<=6, obtaining
+ (E[|F_0|^2 r_e^2])^(1/2)<=sqrt(18/beta)+6sqrt(2delta).   (15)
+For a temporal link or a spatial link at another time, Q_e F_0=F_0;
+the error in(14)--(15) is then zero. These events depend on the full
+plaquette collar and are not generally boundary-measurable.
+
+8. Exponentially unlikely density of frustrated boundary links
+For even spatial side N, the spatial links have a six-coloring
+ color(x,mu)=(mu, sum_(nu!=mu) x_nu mod2).
+No spatial plaquette contains two links of the same color. Thus A_e,c
+is measurable outside any OTHER same-color link. Repeated conditional
+expectation in the ACTUAL path law, with U_1 retained in the exterior,
+gives for any r distinct same-color links
+ Prob(intersection A_e,c | U_1)<=p^r, p=exp(-beta c).
+No independence is assumed.
+
+Let X count these bad events in a chosen collection of M spatial links.
+Expanding the exponential product gives the binomial moment bound within
+each color. Conditional Holder across the six colors then gives
+ E[exp(t X)|U_1] <= [1+p(exp(6t)-1)]^(M/6), t>=0.
+Chernoff optimization implies, for p<rho<=1,
+ P 1_{X>=rho M} <= exp[-(M/6) D(rho||p)],
+ D(rho||p)=rho log(rho/p)+(1-rho)log((1-rho)/(1-p)).
+The endpoint rho=1 uses the continuous extension. Hence(7) gives
+ ||1_{X>=rho M} Pi_delta||^2
+ <=min(1,exp[-(M/6)D(rho||p)]/(1-delta)^2).              (16)
+This avoids a crude union bound for a positive density of bad links.
+It does not exclude isolated defects or control long-wavelength modes.
+
+9. Joint local limits of physical low-band weights
+Consider any sequence N,beta->infinity and delta->0, with unit
+psi in range Pi_delta. Weight the full stationary path law by
+|psi(U_0)/h(U_0)|^2. These are probabilities, and compactness of the
+countable product of SU(2) link spaces gives local weak subsequences.
+Equation(15) forces every fixed link's bare force to vanish in a limit.
+For any fixed finite B and c>0, choose one fixed slice outside B.
+Equations(4),(12) make the probability of lambda_min(H_B)<=-c vanish.
+The open event lambda_min(H_B)<-c and Portmanteau, followed by countably
+many blocks and rational c, show that every limit is stationary and
+stable under every compactly supported variation of the bare action.
+
+This holds directly for PHYSICAL band weights, unlike the prior scalar
+A0 statement. It requires no relative rates for N,beta,delta. For a fixed
+physical E* and a->0, delta=1-exp(-aE*) also tends to zero. Consequently
+the statement applies to ALL bounded physical energy bands. It loses
+the rescaled fluctuations and cannot by itself distinguish a gapped
+continuum theory from one with arbitrarily soft excitations.
+
+10. Exact reduction to the remaining weighted L2 estimate
+Let P0=|h><h|, R=T^s-P0, G=1-1_A, and assume ||T^s 1_A||^2<=b.
+Since T is positive, R>=0 and R^2=T^(2s)-P0<=T^(2s). Thus
+ ||R 1_A||<=sqrt(b),
+ ||G R G||<=||R||<=||G R G||+2sqrt(b).                  (17)
+The last inequality follows from R-GRG=1_A R+G R 1_A.
+This retains the EXACT vacuum projector; replacing it by a separately
+normalized restricted vacuum would require another argument.
+
+To prove a physical gap m*>0 by this reduction it would suffice to prove
+ ||G(T^s-P0)G||+2sqrt(b)<=exp(-sa m*)                    (18)
+uniformly in spatial volume and along the required continuum sequence.
+We have not proved this. Small b alone places no bound below1 on the
+first term. At a shrinking time spacing the error must also be paid
+relative to the desired O(a) contraction (or an appropriate longer slab).
+
+An exact comparison makes the limitation explicit. Take a two-state
+slow reversible chain with eigenvalues1,q, and an independent two-state
+refresh chain with stationary rare probability p. Their symmetric
+transfer product has eigenvalues1,q,0,0. The rare-coordinate event A has
+conditional probability p even given both neighboring times. Its weight
+in the normalized slow excited state is exactly p, while its excitation
+energy is -log(q)/a, arbitrarily small independently of p. The centered
+good-region compression has norm(1-p)q. This is a finite comparison
+chain, not a Yang--Mills counterexample. It proves that the local rarity
+mechanism alone leaves the stable-sector contraction as real missing work.
+
+11. Verification and next obligation
+scripts/probe_yang_mills_physical_localization.py checks exact symbolic
+constants and conditional force identities, finite comparison transfer
+matrices and their ground-state path laws, full 4D quaternion Wilson
+plaquette/Hessian identities, the six-coloring, and the independent slow
+mode counterexample. Numerical checks are diagnostics; the operator and
+Wilson probability arguments are the analytical proofs above.
+No Wilson transfer eigenvalues, physical mass, or new Lean verification
+are claimed. The remaining obligation is(18), or another genuinely
+uniform bound on stable, collective, vacuum-orthogonal physical states.

@@ -1,0 +1,377 @@
+EXACT STRIP INTEGRATION: UNIFORM RESPONSE LOCALIZATION
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+
+This continues DiamondCycleResummation.txt. It concerns that actual
+embedded SU(2) diamond strip, with EVERY exterior original link fixed,
+at any finite beta>=0. No exterior plaquette is deleted. We prove
+decay of cell covariances and of generated mixed second derivatives
+along the strip, including its periodic closure. We do NOT prove that
+interactions between different strips are small or that iteration
+preserves a coercive four-dimensional marginal.
+
+MAIN ESTIMATES
+Put
+
+ x(beta)=min(2 beta,beta^2/2),
+ rho=tanh x, epsilon=1-rho=2/(exp(2x)+1)>0.                 (1)
+
+Every normalized forward or backward transfer kernel of the actual
+conditioned strip, with arbitrary future messages, contracts total
+variation by at most rho. This improves the earlier coarse coefficient
+1-exp(-16 beta). In particular rho=O(beta^2) at small beta, and
+epsilon is asymptotic to 2 exp(-4 beta) at large beta.
+
+Let f_i be a real observable supported on diamond cell i, including
+its two endpoint backbone spins and its two middle spins, with
+|f_i|<=A_i. For an open chain with fixed endpoints,
+
+ |Cov(f_i,f_j)|<=A_i A_j rho^(j-i-1), i<j.                 (2)
+
+For a periodic strip of L cells, i!=j and d=(i-j) mod L in{1,...,L-1},
+put a=rho^(d-1), b=rho^(L-d-1). Then
+
+ |Cov(f_i,f_j)|<=A_i A_j min(1,a+b+rho min(a,b)).           (3)
+
+The covariance is for the FULL periodic conditional law; no backbone
+spin remains pinned in (3). At beta=0 use rho^0=1. Consequently
+
+ Var(sum_i f_i)<=3/(1-rho) sum_i A_i^2.                    (4)
+
+Let Z_strip(s) integrate all 3L strip links, leaving all other original
+links s fixed. Include all 14L plaquettes touching the strip in its
+exponent. With the unit S3 product metric on exterior links,
+
+ ||Hess_s log Z_strip|| <= 18 beta+684 beta^2/(1-rho).      (5)
+
+This constant is independent of strip length and of the exterior.
+The sharper, position-dependent estimate (3) controls separated
+mixed responses; (5) is only a coarse operator-norm consequence.
+There is also an ACTUAL balanced exterior and a unit exterior-link
+tangent v for which, exactly at every beta,
+
+ Hess log Z_strip(v,v)=beta^2/4.                          (5a)
+
+Thus uniform smallness of the generated unrestricted Hessian cannot
+hold at large beta. Section7 proves this without a simulation.
+
+1. ONE-SPIN COVARIANCE, WITH NO FIELD-SIZE RESTRICTION
+Write z(k)=integral_S3 exp(k u_0)du=2 I_1(k)/k, z(0)=1,
+and f(v)=log z(|v|), for v in R4. Differentiation under this compact
+integral gives grad f(v)=E_v u and Hess f(v)=Cov_v(u). Therefore
+|grad f|<=1, and Hess f is nonnegative.
+
+The radial and transverse covariance eigenvalues are m'(k) and
+b(k)=m(k)/k, respectively, where m=I_2/I_1. They obey
+
+ 0<=m'(k)<=b(k)<=1/4.                                    (6)
+
+For completeness, the positive power series for I_n gives the
+recurrence I_1-I_3=4 I_2/k, hence b<=1/4. Its differential identities
+give m'=1-3m/k-m^2. Put r=k/(2+sqrt(k^2+4)). Then r^2+4r/k=1.
+Writing zeta=sqrt(k^2+4), at any contact m=r,
+
+ m'-r'=(zeta-2)/[zeta(zeta+2)]>0, k>0.
+
+The same series gives m-r=k^3/192+O(k^5)>0 near zero. Thus m>=r
+by the first-crossing argument. This implies
+m'-b=1-4m/k-m^2<=0. At zero both eigenvalues are 1/4.
+These are the single-site identities already used in
+FourColourDecimationGap.txt; no interacting gap enters (6).
+
+2. THE CROSS RATIO CANCELS THE BACKBONE FIELDS
+The exact kernel after integrating both middle spins of cell i is
+
+ F_i(q,r)=exp[(b_i.q+b_(i+1).r)/2]
+   product_(sigma=+,-) z(|beta A_sigma q+beta B_sigma r+h_sigma|), (7)
+
+where A_sigma,B_sigma are orthogonal, and b_i,h_sigma are the actual
+fixed exterior fields. The following argument allows arbitrary field
+magnitudes, so the geometric bounds 2beta and4beta are unnecessary.
+
+For q,q',r,r' in S3 consider the alternating rectangle
+
+ D=log F_i(q,r)-log F_i(q',r)-log F_i(q,r')+log F_i(q',r').
+
+All backbone-field terms cancel exactly. For one middle-spin factor,
+the Lipschitz bound |grad f|<=1 gives |D_sigma|<=4beta. Alternatively,
+integrate its mixed derivative along the two ambient linear chords.
+By (6),
+
+ |D_sigma|<=(beta^2/4)|q-q'| |r-r'|<=beta^2.
+
+The chords need not lie in S3: f is defined and smooth on all R4.
+There are two middle factors, so
+
+ |D|<=Delta:=min(8 beta,2 beta^2).                        (8)
+
+Multiplying F by any positive function of q alone or of r alone
+does not change (8). In particular one may assign the whole backbone
+field b_i.q to cell i instead of splitting it between adjacent cells.
+On a ring these conventions give exactly the same partition function.
+
+3. ELEMENTARY LIKELIHOOD-RATIO CONTRACTION
+Let Q be any probability measure and R a positive function with
+a<=R<=b. Set mu=E_Q R. Convexity of |R-mu| gives
+
+ TV(R Q/mu,Q)<= (b-mu)(mu-a)/[mu(b-a)]
+              <=(sqrt(b)-sqrt(a))/(sqrt(b)+sqrt(a)).       (9)
+
+For the last inequality, divide by a, put b/a=u^2 and mu/a=v.
+The difference between its right side and the middle expression is
+(v-u)^2/[v(u^2-1)]>=0. Constant R is handled by continuity.
+
+Now take Q=P_(q'), where
+
+ P_q(dr)=F_i(q,r)h(r)dr / integral F_i(q,s)h(s)ds,
+
+and h is any positive backward message. The likelihood ratio before
+normalization is R(r)=F_i(q,r)/F_i(q',r); h cancels. Equation (8)
+gives log(b/a)<=Delta, so (9) gives
+
+ sup_(q,q') TV(P_q,P_(q'))<=tanh(Delta/4)=rho.              (10)
+
+This works for any reference measure, including finite quadrature
+measures, and for arbitrary positive terminal weights. If the final
+spin is fixed, its last transition is deterministic, while preceding
+messages are positive. Transpose the kernels for the reverse bound.
+No simultaneous common minorization is inferred from (10).
+
+The elementary oscillation inequality
+osc(Pg)<=rho osc(g) follows immediately from (10). Composing it
+gives decay rho^d across d transitions. This uses actual conditional
+messages, not normalized zero-field kernels substituted for them.
+
+4. CELL COVARIANCES ON AN OPEN SEGMENT
+Given all backbone spins, the middle pairs in distinct cells are
+independent. For i<j, the past up through cell i and the future from
+cell j are conditionally independent given q_(i+1). Set
+g(q_(i+1))=E[f_j|q_(i+1)], with the right boundary fixed. The
+conditional expectation of f_j at its left endpoint q_j has
+oscillation at most 2A_j. There are j-i-1 intervening transitions.
+Thus osc(g)<=2A_j rho^(j-i-1).
+
+By conditional expectation Cov(f_i,f_j)=Cov(f_i,g(q_(i+1))).
+For any real bounded X,Y, Cauchy--Schwarz and the elementary variance
+bound Var(X)<=(osc X)^2/4 give
+|Cov(X,Y)|<=osc(X) osc(Y)/4. This proves (2).
+It includes observables depending on the unintegrated middle spins;
+they are not silently replaced by independent backbone observables.
+
+5. UNPINNING THE PERIODIC STRIP, WITH BOTH ARCS RETAINED
+Relabel j=0, i=d, where 1<=d<=L-1. Pin q_0 and cut the ring there.
+The conditional chain has endpoints both equal to q_0, but after
+conditioning it is an ordinary open segment. Equation (2) gives
+
+ |E Cov(f_d,f_0|q_0)|<=A_d A_0 rho^(d-1).                (11)
+
+For the other term in total covariance, vary the common pin value.
+First change the left endpoint while holding the right fixed, then
+change the right. The cell-d conditional mean changes by at most
+2A_d rho^d and 2A_d rho^(L-d-1), respectively. Hence
+
+ osc E[f_d|q_0]<=2A_d(rho^d+rho^(L-d-1)).                 (12)
+
+Also osc E[f_0|q_0]<=2A_0, by boundedness alone. Total covariance
+and the bounded-range covariance inequality therefore give
+
+ |Cov(f_d,f_0)|<=A_d A_0[(1+rho)a+b].                     (13)
+
+Pin q_1 instead. In the new open order, cells d and0 are separated
+by L-d positions; the same argument gives A_d A_0[a+(1+rho)b].
+Taking the smaller of these two bounds, and the trivial A_d A_0,
+proves (3). This is a proof for the unpinned periodic law, not a
+claim that its spectral gap equals that of a fixed-endpoint segment.
+
+Let K_ii=1 and K_ij=a+b+rho min(a,b). Its nonnegative symmetric
+row sums obey
+
+ sum_j K_ij <=1+2/(1-rho)+rho/(1-rho)=3/(1-rho),           (14)
+
+since sum_(d=1)^(L-1) a<=1/(1-rho), the same holds for b, and
+min(a,b)<=a. Expanding the variance and using
+2A_i A_j<=A_i^2+A_j^2 proves (4). No length-dependent pinning
+remainder is left over.
+
+6. EXACT EXTERIOR RESPONSE AND ITS GEOMETRIC CONSTANTS
+Let V_touch be the sum of normalized real quaternion plaquette
+traces over ALL faces touching the strip. Assign each of the four
+internal faces of a diamond to its cell. Assign the two outside
+faces attached to backbone j_i to cell i, and the four outside faces
+at each of its two middle links to the same cell. Thus each cell
+has14 distinct faces: four with two strip links and ten with one.
+
+An internal face contains two exterior original links; a boundary
+face contains three. There are therefore 4*2+10*3=38 exterior link
+occurrences per cell. An exterior original link lies in at most six
+original plaquettes in four dimensions. Occurrences are counted with
+multiplicity within a cell; distinctness of those exterior links is
+neither needed nor assumed. The even periodic sides are at least4.
+
+Take an exterior product geodesic with tangent v, using the unit S3
+metric. A plaquette derivative is bounded by the sum of the norms
+of its varied exterior link tangents. Its second derivative has
+absolute value at most the square of that sum, by the product rule
+and the unit norm of all quaternion factors. Inverse factors obey
+the same estimate.
+
+Write S_i=beta d_v V_i and
+B_i(v)=sum_(faces in cell i) sum_(exterior links in face) |v_e|.
+Then |S_i|<=beta B_i and Cauchy--Schwarz gives
+
+ sum_i B_i(v)^2 <=38 sum_(all exterior occurrences) |v_e|^2
+                <=228 |v|^2.                            (15)
+
+Since at most three exterior links occur in a touched plaquette,
+
+ |beta d_v^2 V_touch|<=3 beta sum_occ |v_e|^2
+                    <=18 beta |v|^2.                    (16)
+
+Compact integration permits exact differentiation of the original
+strip partition, before or after eliminating the middle spins:
+
+ Hess log Z_strip(v,v)=E[beta d_v^2 V_touch]
+                         +Var(sum_i S_i).                (17)
+
+Combining (4),(15),(16) proves (5) in absolute quadratic-form norm.
+The Hessian is a real symmetric bilinear form, so this also bounds
+its operator norm. It does not replace an upper Hessian bound by an
+unjustified entrywise estimate.
+
+For two exterior variations v,w, the exact mixed formula is
+
+ Hess log Z_strip(v,w)=E[beta Hess V_touch(v,w)]
+                          +sum_(i,j) Cov(S_i(v),S_j(w)).  (18)
+
+If no touched plaquette contains varied links from both supports,
+the direct term vanishes. For i!=j use (3) with amplitudes
+beta B_i(v), beta B_j(w); for i=j use their product. This proves
+explicit exponential localization of the generated mixed responses
+along BOTH arcs of the periodic strip. In particular, long range
+derivative terms created by this exact integration are summable
+uniformly in L at each finite beta.
+
+Outside-only plaquettes remain in the exterior bare action. Equation
+(5) bounds the generated log partition, not that full exterior action.
+Nor does it prove a convergent expansion over overlapping strips.
+
+7. AN EXACT POSITIVE-CURVATURE TEST AT A BALANCED EXTERIOR
+The boundary conditional links of this particular strip are all
+distinct: no outside colour0/1 link couples to two strip variables.
+Here is a coordinate verification, in addition to the finite checks.
+Let j_i=((i,1,0,0),0), w=(i+1,1,0,0), nu=3 for even i and2 for
+odd i, and tau the other one of2,3. Coordinates are periodic.
+The two outside conditional neighbours of j_i are
+
+ ((i,0,0,0),0), ((i,2,0,0),0).
+
+The four neighbours of k_i^+=(w,nu) outside the strip are
+
+ (w-e_1+e_nu,1), (w+e_nu,1), (w+e_tau,nu), (w-e_tau,nu).
+
+The four neighbours of k_i^-=(w-e_nu,nu) outside the strip are
+
+ (w-e_1-e_nu,1), (w-e_nu,1),
+ (w-e_nu+e_tau,nu), (w-e_nu-e_tau,nu).
+
+Each pair with its attached strip link belongs to its unique
+plaquette, as follows directly from the four-colour formula. All
+these boundary links are distinct: different middle-cell indices
+have different first coordinates; backbone neighbours have direction0
+while middle neighbours do not; the displayed offsets distinguish
+the remaining links on transverse sides at least4.
+
+Set every retained colour2/3 link to the identity. Use the fixed
+quaternion frames Q_e=D_e q_e from DiamondCycleResummation.txt, with
+D_e=diag(1,(-1)^eta,(-1)^eta,(-1)^eta),
+eta=x_0+x_3+(x_0+x_1)(x_2+x_3) modulo2. Every conditional bond,
+including each boundary bond, then has interaction Q_e.Q_f.
+
+At each strip variable, choose half its outside conditional neighbours
+to be +1 and half to be -1. The distinctness just proved makes these
+choices compatible for the entire strip. Quaternion inversion fixes
+these central signs. Hence ALL exterior fields on the strip vanish
+exactly. Its remaining law is the zero-field O(4) diamond-strip law,
+whose simultaneous O(4) invariance makes EACH individual spin marginal
+exactly Haar on S3, for every beta and L.
+
+Choose e=((0,0,0,0),0) to have sign+1. Its only strip neighbour is
+j_0, and its companion boundary link there has sign-1. Vary just e
+along q_e(t)=exp(t a), where a is any unit imaginary quaternion;
+this is a unit-speed exterior product geodesic. At these particular
+coordinates both D_e and D_(j_0) are the identity. No internal strip
+transport changes, and the only change in V_touch is
+
+ Q_(j_0).[(cos t-1)1+sin t a].
+
+Integrating over the unperturbed marginal of Q_(j_0) therefore gives
+the exact identity
+
+ Z_strip(t)/Z_strip(0)=z(2 beta |sin(t/2)|).               (19)
+
+Since log z(k)=k^2/8+O(k^4), its second derivative at t=0 is beta^2/4.
+This proves (5a), independently of the strip length and its internal
+correlation strength. It also shows explicitly that cancellations
+of the outside fields do not make exterior derivatives small.
+
+Equation (5a) is a pointwise obstruction to a uniformly small bound
+on the ENTIRE generated Hessian. The outside-only bare action cannot
+cancel its quadratic growth: the marked link belongs to six original
+plaquettes, exactly one of which touches the strip. The other five
+each have second derivative at least -1 in this unit-link direction.
+For the COMPLETE exterior marginal logarithm
+H_eff=beta V_outside+log Z_strip, it follows that
+
+ Hess H_eff(v,v)>=beta^2/4-5 beta.                       (20)
+
+Thus its unrestricted upper Hessian bound also cannot stay uniformly
+small at large beta. This is not a low-energy state or a counterexample
+to gauge-invariant coercivity. Gauge-adapted, weighted, or non-pointwise
+estimates remain possible. In particular a pointwise curvature failure
+does not imply failure of a global Poincare inequality.
+
+8. WHAT THIS DOES AND DOES NOT RESOLVE
+The earlier absolute expansion had exponentially many individual
+cycles whose differentiated absolute sum grows without a uniform
+bound for beta>=5. The present estimate concerns the EXACTLY RESUMMED
+strip with all boundary fields retained; its generated Hessian stays
+uniform in length. Thus that particular cycle-entropy obstruction
+does not force long-range response within one integrated strip.
+
+But 1/(1-rho)=(exp(2x)+1)/2 grows exponentially at large beta. The
+bound (5) is not small and supplies no positive curvature margin for
+the full exterior measure. Equation (5a) proves that making the whole
+generated Hessian uniformly small cannot repair this route at large
+beta merely by improving (5). Couplings through different strips and
+all interactions generated by further integrations must still be
+controlled. Even such an auxiliary lattice bound would need the
+physical Hamiltonian bridge with a cutoff-uniform physical scale.
+The previous small-beta auxiliary gap window is NOT extended here.
+
+Precisely, for the full Wilson measure mu, write P F=E[F|exterior].
+The exact total-covariance identity is
+
+ Cov_mu(F,G)=E_mu[Cov_strip(F,G|exterior)]
+                +Cov_(mu_exterior)(P F,P G).             (21)
+
+For observables in separated strip cells, (3) controls the first
+term exponentially. The second term can carry correlations through
+the rest of the four-dimensional lattice. Its decay has NOT been
+proved here. Bounding that term without assuming the desired full
+gap is the next necessary step; conditional mixing cannot simply
+be substituted for unconditional mixing in (21).
+
+FOLLOW-UP ON THE CURVATURE OBSTRUCTION
+StripGaugeSectors.txt proves that the COMPLETE one-link conditional
+at the balanced exterior of section7 nevertheless has scalar gap>=2
+and gauge-invariant radial gap>=3 at all finite beta. This uses the
+exact concavity of its trace potential, not its pointwise Hessian.
+An actual two-strip Wilson-loop combination loses that stronger
+concavity class, while a convex Gram-matrix integration retains a
+weaker product-holonomy gap>=2 for one independent combination.
+The full exterior covariance in(21) remains unproved; joint quaternion
+rank constraints prevent simply extending that convexity argument.
+
+This is an analytical intermediate result, with numerical checks in
+scripts/probe_yang_mills_strip_response.py. Finite-state transfers and
+derivative checks are diagnostics of the formulas, not a continuum
+or Lean proof. No physical mass-gap conclusion is made.

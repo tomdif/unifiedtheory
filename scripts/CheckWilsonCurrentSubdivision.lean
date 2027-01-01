@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonCurrentSubdivision
+
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.singleton_balance
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.pair_balance
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.pair_tally
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.triple_balance
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.square_gain
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.mean_channel
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.adjacent_even
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.adjacent_one
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.adjacent_two
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.adjacent_worst
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.two_step_gain
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.propagate
+#print axioms UnifiedTheory.Audit.WilsonCurrentSubdivision.normalization

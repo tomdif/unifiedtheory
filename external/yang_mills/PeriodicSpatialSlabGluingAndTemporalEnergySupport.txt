@@ -1,0 +1,99 @@
+Periodic spatial slab gluing and temporal energy support
+19 November 2026
+
+1. A volume-independent comparison on the full original Wilson torus
+
+Choose one coordinate as the spatial transfer direction in the
+homogeneous Wilson law. Let its period be JR ticks, J>=2, and keep
+all transverse periods, including the physical-time period, unchanged.
+Let T be the R-tick positive physical transfer in the chosen direction.
+Use its symmetric two-wall kernel with the same half-wall conventions
+at every interface. Gauge-invariant bounded marks F_j are translates
+of one reading F on slab j. Its reflection through the spatial middle
+of that slab changes its sign. Marks supported strictly inside avoid
+any allocation of boundary factors. R can be a fixed physical width
+divided by the mesh.
+
+Insert F into the slab integral and call the resulting kernel A_F.
+Reflection and invariance of Haar give A_(conjugate F)=-A_F^*.
+For Z=Tr(T^J), mean zero follows from reflection. At every distinct
+slab displacement n=1,...,J-1 the exact periodic correlation is
+
+  E[conj(F_0) F_n]
+    = -Tr[A_F^* T^(n-1) A_F T^(J-n-1)]/Z
+    = -||T^((n-1)/2) A_F T^((J-n-1)/2)||_HS^2/Z.                  (1)
+
+The kernel is bounded in modulus by ||F||_infty times the positive
+transfer kernel, so all these products are well defined, including
+adjacent slabs. This derivation retains the entire fluctuating wall
+configuration. It needs neither a uniform lower bound on a wall
+density nor an approximation by independent Wilson cells.
+
+Writing C=E|F|^2, positivity of the uniform sum variance gives
+sum_(n=1)^(J-1) |E[conj(F_0) F_n]|<=C. Thus, exactly at finite cutoff,
+
+  E|sum_j F_j|^2/J <= C,
+  E|sum_j w_j F_j|^2 <= 2 C sum_j |w_j|^2.                          (2)
+
+The second statement follows by convolution on the finite spatial
+circle. F may be any common linear combination of temporal translates
+of the same odd mark. Thus (2) is an order bound on ordinary Euclidean
+time covariances for all test profiles. It applies in the original
+gauge-invariant sector at the chosen regulator and aspect ratio.
+
+In the stationary limit along this spatial direction, let Y_j be the
+walls, P the normalized spatial transfer and a(y)=E[F_j|Y_j=y].
+Then E[F_j|Y_(j+1)=y]=-a(y) and (1) becomes -<a,P^(n-1)a>. At fixed
+finite transverse geometry the Perron gap is positive. For real or
+complex F the asymptotic uniform-sum variance per slab is
+
+          ||F||^2 - 2 <a,(I-P)^(-1)a>.
+
+Equivalently subtract from F the wall difference h(Y_j)-h(Y_(j+1)),
+where (I-P)h=a on the centered space. The remainder has zero conditional
+mean at either endpoint and mutually orthogonal translates. Its squared
+norm is the displayed variance. Reflection alone permits it to vanish.
+
+2. Why this gluing does not give an Osterwalder-Schrader gap comparison
+
+For a rigorous distinction take the massive real Gaussian field on the
+infinite square lattice with quadratic action
+(sum_edges |phi_x-phi_y|^2 + m^2 sum_sites |phi_x|^2)/2, m>0.
+It has positive transfers in both directions. Its single
+spatial-momentum temporal covariance is proportional to
+exp(-|t|E(p))/sinh(E(p)), cosh E(p)=1+m^2/2+1-cos(p).
+This follows by Fourier inversion of the temporal nearest-neighbor
+quadratic form. The Haar momentum integration here is on the circle.
+
+Take integers R>=3 and 0<r<R/2 with sin(2 pi r/R) nonzero. Center the
+slabs at jR and take F_j=sin(phi_(jR+r))-sin(phi_(jR-r)) at one time.
+The marks are bounded and spatially reflection odd. For one such mark
+the temporal energy measure is absolutely continuous. Indeed the
+Hermite expansion of sin under the one-site Gaussian has a nonzero
+linear coefficient. Each odd order n has Wick covariance with temporal
+energy sum_i E(p_i), integrated against a bounded density on the
+n-momentum circle, including the factor 4 sin^2(r sum_i p_i).
+For fixed other momenta, the nonconstant analytic E(p_1) has nonzero
+derivative except at finitely many points, which implies absolute
+continuity of this pushforward. The sum of the finite positive measures
+has finite total mass and remains absolutely continuous.
+
+In contrast the uniform slab sum, normalized in squared norm per slab
+and extended to infinitely many slabs, selects total momentum 2 pi k/R.
+For its linear component the Fejer kernel convergence on the spatial
+circle gives a positive temporal energy atom at E(2 pi/R), since the
+sine difference has nonzero Fourier multiplier there. The higher Hermite
+components cannot cancel a positive point mass. The limiting summed-mark
+temporal energy measure therefore fails domination by any fixed multiple
+of the one-mark measure. A universal order inequality on all reflected
+positive-time tests would imply precisely such measure domination.
+Indeed the reflected combinations test squared polynomials in exp(-E).
+Approximate continuous tests by polynomials on [0,1], using a positive
+time buffer if required. The positive-atom contradiction survives.
+
+This counterexample obeys the direction-wise reflection positivity
+used in (1). It identifies the extra step for a physical Wilson
+argument. A temporal estimate for one slab must control the reflected
+positive-time forms of the spatially assembled readings. Inequality
+(2) by itself only compares ordinary time covariances. At fixed physical
+width it incurs no area cost and gives no positive excitation threshold.

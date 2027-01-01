@@ -1,0 +1,405 @@
+Six Wilson cuts and a positive test for full-sector physical contraction
+19 November 2026
+
+Let P_tau be the original vacuum-normalized Wilson Markov transfer at
+a physical clock tau=ja, pi its true vacuum law on gauge orbits.
+One may quotient the flat spatial center as well. Write p(x,y)>0
+for the symmetric kernel against pi, and p_j for the kernel of its
+jth power throughout this note. Put
+
+                  M(dx,dy)=pi(dx) p(x,y) pi(dy).
+
+The new test seeks a single positive measure on six spatial cuts.
+It admits singular joint couplings. It uses the operator norm on all
+centered sources and requires no bound on an infinite-volume heat
+trace. The construction below gives an explicit finite-Wilson trial
+and identifies a dimension-dependent failure of that particular trial.
+
+1. The positive six-cut inequality
+
+Arrange (X_0,...,X_5) cyclically. Set Z_i=(X_i,X_(i+3)), i=0,1,2.
+Pair the edge from each Z_i to the next by connecting each X_j
+to X_(j+1) modulo six. The edge from 2 back to 0 thus swaps the
+two slots of the destination. Let Gamma be any positive finite
+joint measure on the six cuts. Suppose
+
+  (i) each paired-edge marginal in its matched order is <=C M tensor M;
+ (ii) each Z_i marginal dominates alpha pi tensor pi.
+
+Then for every centered physical cut wavefunction h,
+
+             <h,(I-P_tau)h> >= alpha/(2C) ||h||^2.                (1)
+
+Proof. Set F_i=(h(X_i)-h(X_(i+3)))/sqrt(2), and F_3=-F_0.
+With one negative closing sign the triangle satisfies pointwise
+sum_(i=0)^2 |F_i-F_(i+1)|^2 >= sum_(i=0)^2 |F_i|^2. Indeed changing
+the sign at the middle vertex makes all three edge terms sums;
+the difference of the two sides then equals the squared modulus of
+the sum of the three sign-adjusted vertex values. Under M tensor M
+each edge energy is 2<h,(I-P_tau)h>, since the two independent
+increments have mean zero. Under pi tensor pi each |F_i|^2 has
+expectation ||h||^2. Integrate and compare to get (1). If (ii)
+only holds on average over the three nodes, the same proof works.
+It is also enough to dominate these particular difference forms;
+pointwise domination by pi tensor pi is stronger than necessary.
+
+In particular tau bounded away from infinity and alpha/C bounded
+away from zero give a regulator-uniform positive physical energy
+floor in the tested sector. No positivity is required of a
+determinant kernel. Actual antisymmetric pair increments are paid
+along an exchange cycle before taking any absolute transfer estimate.
+
+2. An explicit trial made from the homogeneous Wilson circle
+
+With indices modulo six let Gamma_0^raw have density
+prod_(j=0)^5 p(X_j,X_(j+1)) against pi^6, with no trace denominator.
+For i=0,1,2 put
+
+ w_i=p_2(X_(i+1),X_(i+3)) p_2(X_(i+4),X_i),
+ dGamma_i = dGamma_0^raw / w_i,
+ dGamma   = dGamma_0^raw / max_(i=0,1,2) w_i.
+
+At fixed regulator these are ordinary finite positive Wilson integrals.
+Integrating the two omitted vertices of paired edge i gives exactly
+w_i times M tensor M for the raw measure. Each Gamma_i is consequently
+a probability, and Gamma has every desired edge marginal <=M tensor M.
+The three node marginals of Gamma are related by cyclic permutation
+and slot reversal. At a fixed node Z=(x,y) its density b(x,y) relative
+to pi tensor pi is
+
+       p_3(x,y)^2 E_bridges[1/max_i w_i | x,y],       0<b(x,y)<=1. (2)
+
+Conditionally the raw disintegration consists of two independent
+three-step bridges from x to y and back. Time reflection gives the
+same formula at all nodes, and reversing slots preserves it. Every
+object in (2) uses the actual Wilson Markov kernel at this cutoff.
+Even without a uniform lower bound on b, the six-cut argument gives
+
+ <h,(I-P_tau)h> >= (1/4) int b(x,y)|h(x)-h(y)|^2 dpi(x)dpi(y).    (3)
+
+This is a positive weighted complete-graph estimate for arbitrary
+centered sources. Compactness and strict kernel positivity give a
+positive minimum bound at a fixed finite regulator; their quantitative
+bounds here can go to zero. A uniform lower bound on the Poincare
+constant of the right-hand form, or a better exchange coupling, is
+required for a continuum-uniform conclusion.
+
+3. A sharp dimension-independent benchmark
+
+Take independent standardized Gaussian oscillators, each with
+one-clock correlation rho between its two cuts, 0<=rho<1. Allow the
+rho to vary over oscillators. There exists a six-cut probability
+with C=alpha=1 as above if and only if every rho<=1/2.
+For necessity use (1) on the single normalized linear coordinate
+of each oscillator. For sufficiency work separately in each mode.
+Choose independent triples of centered Gaussian variables A and B.
+Their covariance matrices have unit diagonal. For A all off-diagonal
+entries are rho. For B the 01 and 12 entries are rho while 20 is
+-rho. The B eigenvalues are 1+rho,1+rho,1-2rho, so a Gaussian
+exists even at equality. Define the two slots at i by
+(A_i+B_i)/sqrt(2), (A_i-B_i)/sqrt(2). They are independent at each
+node. Across ordinary edges the matched variables have correlation
+rho and all cross correlations are zero. At the closing edge this
+holds after swapping the destination slots. Joint normality gives
+exactly M tensor M at every edge. Take the product over oscillators.
+
+For noncompact free fields this argument applies after diagonalizing
+the physical nonzero modes. A positive mass permits one fixed physical
+tau with every rho<=1/2. A massless photon as its spatial wavelength
+increases violates this test at each fixed tau. More generally the
+pair-difference variables of an r-node exchange cycle have lowest
+discrete angular frequency pi/r. The same inequality yields
+<h,(I-P_tau)h> >= (alpha/C)(1-cos(pi/r)) ||h||^2 for r>=3.
+The Gaussian exact-coupling threshold is rho<=cos(pi/r): on the
+difference variables take a Gaussian rotation through pi/r per edge
+using two independent real normals with total variance one per node,
+and blend with independent node noise to reduce the correlation.
+For the sum variables take a common normal of variance rho plus
+independent noise of variance 1-rho. The coupling test is sufficient
+in the interacting case. Gaussian necessity and sufficiency do not
+establish its converse for a general Wilson measure.
+
+4. Why clipping a single thermal circle can lose the entire signal
+
+The trial (2) is the common part of Gamma_0,Gamma_1,Gamma_2, each
+of which individually gets its designated edge exactly right. In a
+product of d independent systems the three individual probability
+measures are d-fold products of their one-system versions. If the
+first two one-system laws differ, their Hellinger affinity H is
+strictly less than one. Integrating the minimum of the products
+then gives total mass Gamma<=H^d. This is a loss for this particular
+positive trial even when the physical transfer gap is fixed.
+
+For example take identical scalar Gaussian oscillators with
+0<rho<1/2. Then p_2 is the Mehler density against the Gaussian at
+correlation rho^2. The two candidate measures differ: w_0 contains
+p_2(X_1,X_3) whereas w_1 contains p_2(X_2,X_4)p_2(X_5,X_1).
+Their logs have different nonzero mixed X_1 X_3 coefficients and
+the raw density is positive everywhere. Thus H<1. For a bounded
+centered unit h depending on just one coordinate, (3)'s right side
+is at most ||h||_infty^2 H^d. Nevertheless section 3 gives the same
+many-oscillator process an exact positive coupling with alpha=C=1.
+The common thermal-circle trial and the optimized joint coupling
+are mathematically different. No Wilson estimate in this note
+gives a common positive alpha/C in the ordered continuum limits.
+
+5. Why choosing an ordering cannot make the Wilson determinant positive
+
+There is an actual Wilson obstruction at every even clock j>=2.
+At a regular orbit choose a smooth two-dimensional local patch of
+spatial configurations modulo gauge, also avoiding stabilizers of
+the finite flat-center quotient if that quotient is used. Such a
+patch exists on the nondegenerate tori here: fixing a spatial tree
+leaves independent cotree SU(2) links up to common conjugation;
+near noncommuting links the center acts trivially by conjugation
+and there are at least two ordinary transverse shape coordinates.
+At a generic point no nonidentity flat twist is gauge equivalent.
+
+Use the unnormalized Haar kernel K^(2m)(x,y), m=j/2, projected to
+gauge orbits and also averaged over the flat center when using that
+quotient. Its value is the inner
+product of the row functions phi_x=K^m(x,.) and phi_y in Haar L².
+At y=x the mixed derivative of log K^(2m) in tangent directions
+v,w equals the pullback metric
+
+      <(I-Phi) d_v phi_x,(I-Phi) d_w phi_x>/||phi_x||^2,
+      Phi = orthogonal projection onto the line through phi_x.
+
+This metric is positive definite on the chosen shape coordinates.
+Indeed K=w C w on invariant distributions on the compact product
+group. Both multiplications by the smooth strictly positive spatial
+factor are invertible, and C is injective on distributions: every
+Peter-Weyl multiplier is a product of strictly positive Wilson
+multipliers and the Fourier coefficients determine a distribution.
+The same holds after restricting to distributions invariant under
+the finite center quotient. If d_v phi_x were proportional to
+phi_x, injectivity would equate the derivative of the orbit-averaged
+point measure with a multiple of that measure. Testing on the
+constant gives a zero multiple; testing on a smooth invariant
+shape coordinate with nonzero v derivative gives a contradiction.
+Local coordinates may be extended by a bump supported within the
+regular stratum. All differentiations of the kernel are legitimate
+at the finite regulator by smoothness on the compact group. Adding
+Perron endpoint factors to log K does not change its mixed derivative.
+
+In this two-plane choose three unit tangent vectors v_i at 120
+degrees in that metric. For each i form the ordered pair of points
+on a smooth chart at displacements +epsilon v_i,-epsilon v_i.
+For i different from j, the log ratio between the matched and
+crossed product kernels on these two pairs is
+
+                4 epsilon^2 g(v_i,v_j) + o(epsilon^2) < 0.
+
+Therefore the three off-diagonal antisymmetric two-copy kernels
+all have negative sign in this orientation. Negativity persists on
+an open neighborhood of each pair-pair edge. Reversing any one
+slot ordering changes two signs; their product remains negative.
+Thus even an almost-everywhere measurable choice of orientation
+cannot make the full determinant nonnegative. A product of the three
+positive-measure neighborhoods gives the contradiction by Fubini.
+This establishes genuine signed cancellation for the interacting
+physical transfer at finite cutoff and any even clock. It supplies
+no regulator-uniform mass for these neighborhoods in (1).
+
+The integrated real triangle bound of section 1 is kernel checked
+in UnifiedTheory/Clay/YangMills/WilsonSixCutExchange.lean. It also
+applies separately to the real and imaginary parts of complex tests.
+
+6. What it takes to pass a positive test from bins to whole Wilson cuts
+
+For a finite partition with probabilities pi_i let M_ij be its
+true joint table at clock tau. The six-cut test with C=1 is a finite
+linear program: nonnegative entries on six bin indices, each of its
+three four-index edge marginals <= the appropriately paired product
+M_ij M_kl, and each of the three opposite-pair marginals >=alpha pi_i pi_k.
+No Markov assumption is imposed on the observed bins. At a fixed
+regulator, if the tests hold with a common alpha along nested finite
+partitions of arbitrarily small diameter, then a whole-cut measure
+with those bounds exists. Indeed lift each feasible array to the
+compact six-cut space using any representative of each occupied
+bin. The lifted masses are <=1 by the edge constraint. Take a weakly
+convergent subsequence; the atomic lifts of both reference tables
+converge weakly to the true reference measures by uniform continuity
+of every continuous test. Thus the lower and upper marginal bounds
+pass to the limit by nonnegative continuous tests. Conversely push
+any whole-cut measure down to the bins. This argument removes any
+need to choose compatible optimizers across refinements.
+
+There is an original homogeneous-Wilson partial application even
+without access to arbitrary fine partitions of a whole physical cut.
+For the local graph and matched Ward/pressure inputs of
+LocalMagneticWilsonAlgebraInEverySlowState.txt, take the vacuum as
+input in its (1). For EVERY centered measurable observable f on that
+fixed fine graph one has ||Pi_[0,E_b] f||<=epsilon_Gamma(b)||f||,
+uniformly over changing choices of f, with epsilon_Gamma(b)->0.
+Take an allowed growing E_b, e.g. a^(-1/2) in fixed physical units.
+At tau_a=a*floor(tau/a) for fixed tau>0 the one-clock table on its
+entire local algebra therefore has centered operator norm at most
+
+              eta_b=epsilon_Gamma(b)^2+exp(-tau_a E_b).
+
+This follows by splitting the true spectral quadratic form at E_b.
+In a finite partition of the local graph reading one consequently has
+|M_ij-pi_i pi_j|<=eta_b sqrt(pi_i pi_j), by the centered indicator
+forms. For every mesh-dependent partition with minimum positive bin
+mass at least 10 eta_b the table density M_ij/(pi_i pi_j) is >=0.9.
+In particular even numbers of bins tending to infinity are permitted,
+with the stated mass floor. These data have an EXACT six-cut
+probability with alpha=C=1: write p=M_ij/(pi_i pi_j) on the bins,
+and take density sum_(i=0)^2 p(X_i,X_(i+1))p(X_(i+3),X_(i+4))-2
+against pi^6. It is nonnegative since 3*(0.9)^2>2. Integrating
+against any designated edge gives its desired product kernel since
+each of the other two terms integrates to one for that fixed edge.
+Integrating to any node gives density one. This construction works
+in general whenever the one-clock density is at least sqrt(2/3).
+
+The entire physical cut has growing spatial support. Finer bins of
+one microscopic graph never generate that cut, and the Ward theorem
+controls each fixed graph with its own error. The unresolved limit
+for (1) requires a common alpha for full-cut refinements and across
+the Yang-Mills regulators.
+
+7. Separate binary couplings suffice for the gap
+
+A relaxation removes the requirement that the couplings for different
+observables be compatible. At a fixed physical clock consider every
+measurable neutral cut event A, 0<p=pi(A)<1. Let
+
+ r_A = Cov(1_A(X_0),1_A(X_tau))/(p(1-p)).
+
+This is in [0,1] by the positive self-adjoint Markov transfer. The
+two-state joint table has exactly the form (1-r_A) times product
+Bernoulli(p) plus r_A times the diagonal law. Consequently:
+
+ * If the physical lattice has a uniform gap m, then at any clock
+   long enough that exp(-tau m)<sqrt(2)-1, every bit has an exact
+   six-cut probability, uniformly even for arbitrarily rare events.
+   Apply the matching construction of
+   MatchingSixWilsonCutsFromAStationaryMinorization.txt with
+   one-clock stationary minorization 1-r_A. The couplings can be
+   chosen independently for different A.
+ * Conversely, suppose every bit has a six-cut measure with a common
+   lower ratio alpha/C>=s>0, at ONE common bounded physical clock.
+   Equation (1) on its centered bit gives 1-r_A>=s/2. For pi(A)<=1/2
+   the stationary exit flow is p(1-p)(1-r_A)>=(s/4)p. The whole-cut
+   conductance Phi, the infimum of this flow divided by p, is >=s/4.
+   Thus the centered L² spectral radius of P_tau is at most 1-s²/32.
+
+For the last implication, for real nonnegative f supported on a
+set of mass <=1/2 integrate the exits of {f²>t} over t. This gives
+int |f(x)^2-f(y)^2| dM >=2 Phi ||f||_2^2. By Cauchy-Schwarz the
+left side is <=sqrt(8 <f,(I-P_tau)f>) ||f||_2. For arbitrary real
+h apply the result to both parts about a median. Their energies sum
+to at most the energy of h, while their squared norms sum to at
+least Var_pi(h). Separate real and imaginary parts for complex h.
+This proves the stated bound without a smoothness or rarity assumption.
+
+Accordingly, uniform binary feasibility at some physical clock is
+equivalent to a uniform neutral lattice gap, with the clock allowed
+to increase for the converse construction. This equivalence does
+not demand a common coupling of the complete spatial data. The
+fixed-graph Wilson estimate in section 6 now gives an exact coupling
+for every individual bit of that graph on the fine tail, regardless
+of its positive probability: r_A<=eta_b and the binary minorization
+is 1-eta_b. The unresolved tests may be cutoff-dependent and may
+use the entire spatial cut. Finite collections of local graph tests
+do not exhaust that uniform supremum.
+
+8. Testing only levels of the actual late-prepared source
+
+For a real centered heat-prepared cut vector f one can weaken section
+7 further. Choose a median m, write g_+=(f-m)_+, g_-=(m-f)_+, and
+test A_t^+=(g_+^2>t), A_t^-=(g_-^2>t). For each family of these
+levels let s_t be any measurable certified lower ratio alpha/C in
+its own binary six-cut problem (set it to zero on untested levels).
+For either sign p_t=pi(A_t)<=1/2 almost everywhere in positive t.
+The exit flow is >=s_t p_t/4. The same coarea calculation gives
+
+     <g,(I-P_tau)g> >= (int_0^infty s_t p_t dt)^2/(32 ||g||^2).
+
+Omit a zero-norm part. Sum both signs and apply Cauchy-Schwarz to
+obtain, with the level integrals from the respective signs,
+
+ <f,(I-P_tau)f>/||f||^2  >= (1/32)
+     [(sum_+,- int s_t p_t dt) / (sum_+,- int p_t dt)]^2.          (4)
+
+Here sum int p_t dt=||f-m||^2>=||f||^2. Thus even a fixed positive
+WEIGHTED coverage of these levels is sufficient. Couplings of the
+different levels need neither agree nor exist where the test ratio
+is set to zero. Both the level sets and their weights come from the
+same actual heat-prepared Wilson vector.
+
+Concretely let G_j(u)=<v_j,exp(-u H_j)v_j> for calibrated centered
+real sources and f=exp(-S_j H_j/2)v_j, S_j->infinity. If the
+right-hand square bracket in (4) is >=s>0 uniformly on these
+preparations, then G_j(S_j+tau_j)/G_j(S_j)<=1-s^2/32.
+Take tau_j integer ticks tending in physical units to tau>0.
+Log convexity of G_j orders the secant slopes of log G_j on any
+earlier fixed positive-time interval and on [S_j,S_j+tau_j].
+Consequently calibration at fixed times carries the exponential
+bound of rate -log(1-s^2/32)/tau to that continuum source. A common
+rate on a total family excludes nonvacuum spectrum in (0,m_gap).
+Real and imaginary parts may be tested separately when the
+transfer preserves conjugation. The positive weighted coverage is
+still unproved for general late Wilson sources. This is an alternative
+physical-clock test of the heat loss, not a claim that it supplies
+the particular small-block innovation variables in Gate B3**.
+
+For a shrinking physical block h_j=a_j A R_j the same finite-regulator
+inequality reads
+
+ [G_j(S_j)-G_j(S_j+h_j)]/[h_j G_j(S_j)] >= s_j^2/(32 h_j),
+
+where s_j is exactly the weighted coverage in (4) at this block.
+Thus the sufficient input here is of order sqrt(h_j), with a common
+positive coefficient, even though the desired heat loss is of order
+h_j. If liminf s_j^2/(32 h_j)>=m>0, the logarithmic secant dominates
+the fractional heat loss since -log x>=1-x, and yields decay at
+every rate below m, hence at m after passing to the limit at fixed
+times. A proved lower bound for the entire heat loss need not give
+a lower bound for the particular component J_j of that loss.
+
+9. An unconditional restriction on levels of real Wilson low states
+
+The one-tick coarse-segment estimate in section 3 of
+MatchingSixWilsonCutsFromAStationaryMinorization.txt yields a
+quantitative consequence for the FULL spatial wavefunction. Let f
+be real, centered, normalized, with <f,H f><=E. Keep both sets of
+superlevel events and their weights from section 8. Call a positive-
+mass level A recognizable if there is an event B in ANY one of the
+screened long-segment graph arrays there, with
+pi(A symmetric_difference B)<=pi(A)/32. The graph, spatial position,
+and decision may be selected separately for every level. Each such
+graph must satisfy the stated exact one-tick coupling condition.
+For any measurable selection of recognizable levels put
+
+  W_rec = (sum of int_recognizable p_t dt)/(sum of int_all p_t dt).
+
+For EVERY such full Wilson vector on the indicated tori,
+
+                         W_rec <= sqrt(128 a E).                    (5)
+
+Indeed write Q(A)=Pr(X_0 in A,X_1 outside A). By reversibility
+Q(A) is half the expected absolute increment of its indicator.
+Thus |Q(A)-Q(B)|<=pi(A symmetric_difference B). The exact six-cut
+graph coupling gives Q(B)>=pi(B)(1-pi(B))/2. With p=pi(A)<=1/2
+and delta<=p/32 one has pi(B)>=(31/32)p, 1-pi(B)>=31/64. Hence
+Q(A)>=p/8. In the coarea calculation of section 8 one can directly
+use s_t=1/2 on these levels and zero elsewhere, since that
+calculation only needs Q(A_t)>=s_t p_t/4. It gives the energy
+ratio >=W_rec^2/128. The spectral inequality I-exp(-aH)<=aH in
+form proves (5). One common graph never has to approximate f.
+Measurability can also be enforced by taking a countable family of
+candidate decisions on the finite-dimensional compact graph spaces.
+
+At bounded physical energy the fraction in (5) vanishes even with
+this level-by-level choice of graphs. The weighted coverage needed
+for a shrinking-clock gap must be of order sqrt(a), so (5) is
+consistent with such a gap. An upper bound of this kind supplies
+no matching positive lower coverage of arbitrary low-energy states.
+
+The relative-error exit bound in section 9 and the two-level-integral
+combination in section 8 are also kernel checked in WilsonSixCutExchange.lean
+as exit_floor_of_recognition and combine_level_coverage. The Wilson
+application and the layer integrals themselves are the analytic
+arguments above.

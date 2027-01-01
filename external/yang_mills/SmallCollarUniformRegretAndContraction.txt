@@ -1,0 +1,255 @@
+UNIFORM REGRET AND NORMALIZED CONTRACTION FOR SMALL ACTUAL COLLARS
+2026-11-17. Analytical continuation; not a Lean certificate.
+
+STATUS
+The continuum Yang--Mills mass gap remains UNPROVED. The theorem here
+extends Global720LinkConditionalRegret.txt from the exact identity
+collar to a fixed, sufficiently small neighborhood of actual conditioned
+collar data. It is a finite-geometry result. The extension below was
+derived by the parent; the identity-regret input was independently
+reviewed by three agents. No independent formal check of this extension
+or numerical value for its neighborhood is claimed.
+
+1. PRECISE CONDITIONED LAW
+
+Keep exactly the 720 free spatial links, all touching Wilson plaquettes,
+and blocks A=columns0,...,3, B=columns1,...,4 of the companion note.
+Let theta consist of ALL fixed links appearing in those plaquettes:
+spatial collars, spatial links at both time walls, and the actual
+temporal transport links. Each is an SU(2) variable. S_theta(U) is the
+original dimensionless Wilson action with these links conditioned.
+Theta=I denotes the exact reference collar, not an averaged collar law.
+
+Use probability product Haar for the free variables. This is the genuine
+conditional Wilson density proportional to exp(-beta S_theta). Its
+conditional normalization is never replaced by the identity-collar one.
+Let d be product geodesic distance on the free SU(2) factors.
+
+There exist eta0>0, c0>0, beta0<infinity, independent of theta and beta,
+such that whenever every conditioned link has chord distance at most
+eta0 from I:
+
+ (a) S_theta has one global minimizer U_theta;
+ (b) its TRUE overlapping-block regret obeys
+       G_theta(U)>=c0 d(U,U_theta)^2 for every U;
+ (c) the actual centered fringe maximal correlation obeys
+       rho_theta(E0,E4)<=1-tau/160<1 for beta>=beta0,
+       tau=(3-sqrt5)/2.
+
+No free link is required to be close to I in these statements. The
+configuration restriction is solely on the conditioned collar. The
+minimizer U_theta is the one selected by that collar and is not set
+equal to I by hand. The constants are existential at this fixed geometry.
+
+2. GLOBAL PERTURBATION AND A SINGLE LOCAL MINIMUM
+
+The fixed finite Wilson inventory is smooth on a compact product of
+groups. Telescoping each product of unitary letters gives a constant C
+such that, uniformly over all free configurations,
+
+             |S_theta(U)-S_I(U)|<=C eta,                (1)
+
+where eta is the maximum conditioned-link chord. Every constrained
+minimum changes by at most C eta as well. Hence
+
+                  |G_theta(U)-G_I(U)|<=4C eta.          (2)
+
+For the identity action, temporal Dirichlet coercivity gives
+S_I>=tau A_total, and the companion theorem gives G_I>=A_total/20.
+Both vanish only at I. Thus (1) places every global minimum of S_theta
+inside any prescribed small chart about I once eta is sufficiently
+small. Equation (2) gives a positive uniform regret bound outside that
+chart. Compactness, not a local stationary-point test, pays these tails.
+
+Use product exponential coordinates u near I. The original Hessian at
+I satisfies tau I<=Hess S_I(I)<=20 I. The lower bound is temporal
+Dirichlet coercivity. For the upper bound, each spatial link has four
+spatial incidences with at most four free letters and two temporal
+incidences with at most two free letters, giving 4*4+2*2=20.
+
+Choose a convex coordinate ball and eta0 small enough that throughout
+a slightly larger ball, for all allowed collars,
+
+          m I<=Hess S_theta<=M I, m=tau/2, M=40.        (3)
+
+This follows by continuity in finitely many variables. Shrink eta0
+further so all global minimizers lie strictly inside the smaller ball.
+Strong convexity gives uniqueness there, hence global uniqueness.
+The implicit function theorem gives smooth U_theta; its coordinate
+vector u_theta tends uniformly to zero as eta0 is shrunk.
+
+3. LOCAL BLOCK DESCENT AND GLOBAL REGRET COERCIVITY
+
+For u in a sufficiently small ball around u_theta, the legal block-A
+coordinate update u_A -> u_A-(grad_A S_theta)/M stays in the larger
+ball of (3). Taylor's upper Hessian bound gives
+
+ D_A(U):=S_theta(U)-min_A S_theta
+                        >=|grad_A S_theta(u)|^2/(2M).
+
+The analogous B update gives the same estimate. Because A and B cover
+EVERY free coordinate, with the overlap counted twice,
+
+ G_theta>=|grad S_theta(u)|^2/(2M)
+                       >=m^2|u-u_theta|^2/(2M).          (4)
+
+For clarity, the first descent step remains in the chart because
+|grad S_theta(u)|<=M|u-u_theta|; choose the inner radius with a factor
+three margin in the outer chart. The second inequality in (4) uses
+strong monotonicity of the full gradient and grad S_theta(u_theta)=0.
+No assumption about where the block's global minimizer lies is needed
+for this lower bound: the displayed step itself is a legal competitor.
+
+Outside that inner coordinate ball, U_theta remains close to I and
+A_total has a fixed positive lower bound. Equation (2), after another
+fixed reduction of eta0, supplies G_theta>=epsilon0>0 there. Since the
+whole product group has finite diameter, this also bounds a positive
+constant times d(U,U_theta)^2. Coordinate and group distances are
+uniformly comparable in the inner chart. Combining the two regions
+proves (b), with one c0>0 for the entire closed collar neighborhood.
+
+This proves that sufficiently small arbitrary collar perturbations do
+not create another mutual GLOBAL conditional minimum. It does not
+make a claim about arbitrary distant collars or metastable stationary
+points of a different update rule.
+
+4. ACTUAL NORMALIZED FRINGE TAILS
+
+Write x=E0, y=E4, o=the full 432-link overlap, and set
+
+ F_theta(x,y)=min_o S_theta(x,o,y),
+ f_theta(x)=min_(o,y) S_theta, g_theta(y)=min_(x,o)S_theta.
+
+Since f_theta and g_theta do not depend on o,
+
+ 2F_theta-f_theta-g_theta=min_o G_theta(x,o,y)
+             >=c0[d(x,x_theta)^2+d(y,y_theta)^2],        (5)
+
+where x_theta,y_theta are the true minimizer's fringes. This uses the
+full regret, so there is no need to impose a homogeneous spatial
+transfer or a reflected endpoint on the perturbed action.
+
+Let J_theta(x,y)=int_o exp(-beta S_theta)do, and let J_x,J_y be its
+unnormalized marginals. The original normalized conditional operator,
+unitarily moved to ordinary endpoint Haar spaces, has kernel
+
+                  C_theta=J_theta/sqrt(J_x J_y).         (6)
+
+Uniform action Lipschitz bounds and beta^(-1) Haar caps around each
+marginal minimizer give, for beta>=1,
+
+ C_theta(x,y)<=C2 beta^1728
+  exp[-beta c0(d(x,x_theta)^2+d(y,y_theta)^2)/2].          (7)
+
+Both marginals integrate 576 quaternions. Their 1728 real dimensions
+explain the power; no partition scalar or denominator is omitted.
+All constants are uniform over the allowed closed collar neighborhood.
+
+5. UNIFORM NORMALIZED LAPLACE LIMIT, INCLUDING RARE SOURCES
+
+Rescale endpoint variables by U_e=(U_theta)_e exp(v_e/sqrt(beta))
+and use square roots of the exact Haar Jacobians for unitary changes
+of endpoint Hilbert spaces. Each fringe has 432 real dimensions.
+The global envelope (7) becomes a fixed Gaussian times a finite power
+of beta (at most beta^1296 after the two endpoint square roots).
+
+Choose an endpoint cutoff |v|+|w|<=A sqrt(log beta). For sufficiently
+large fixed A, the square-integral of the complementary envelope tends
+to zero, uniformly in theta. The polynomial prefactor is included
+when choosing A; a beta-dependent bound alone is not dominated
+convergence on the whole rescaled space.
+
+Inside that cutoff, the numerator and both marginal denominators have
+uniform RELATIVE finite-dimensional Laplace expansions. Here are the
+needed controls rather than an appeal to ordinary weak convergence:
+
+ - All constrained minimizers with these endpoints lie in the strongly
+   convex chart. A fixed action gap excludes the complement, uniformly
+   in theta; within the chart the minimizers vary smoothly with endpoints.
+ - After rescaling all integrated variables, the limiting positive
+   Gaussian integrals are bounded below by c exp(-C(|v|^2+|w|^2)).
+   On the endpoint cutoff this lower bound is only a power of beta.
+ - Use a larger internal cutoff B sqrt(log beta). Choose fixed B large
+   enough to make the Gaussian/strong-convexity tail negligible after
+   division by that endpoint lower bound. Outside the fixed chart,
+   the uniform fixed action gap gives an even smaller exponential tail.
+ - On the retained domain the action Taylor remainder in the exponent
+   is O((log beta)^(3/2)/sqrt(beta)); the Haar relative remainder tends
+   to zero uniformly. The collar family has uniformly bounded higher
+   derivatives and Hessian bounds (3).
+
+These statements apply to the ORIGINAL numerator and both ORIGINAL
+denominators. Dividing their relative expansions therefore gives a
+uniform relative expansion of (6). The Haar and beta powers cancel:
+the numerator integrates 1296 real overlap coordinates, each marginal
+integrates 1728, and the two endpoint unitary factors contribute 432.
+The common action value S_theta(U_theta) cancels as well.
+
+Let C_theta^G be the normalized joint Gaussian fringe kernel obtained
+by marginalizing the full quadratic Hessian at U_theta. The preceding
+core estimate bounds the squared HS error there by o(1)||C_theta^G||HS^2.
+The exterior estimates pay all remaining normalized tails. The Gaussian
+HS norms and tails are uniform because the Hessians obey (3). Hence
+
+               sup_theta ||C_theta,beta-C_theta^G||HS ->0. (8)
+
+This is operator control on all endpoint L2 sources, including rare
+ones. An ordinary weak Laplace limit would not suffice for (8).
+
+6. UNIFORM CENTERED CONTRACTION AND GAUGE SCOPE
+
+The full Gaussian precision lies in [m I,M I]. Schur complementation
+onto the two fringes preserves these bounds. Write its two blocks as
+[[A,B],[B*,D]]. Then
+
+ [[I,A^(-1/2)BD^(-1/2)],[D^(-1/2)B*A^(-1/2),I]]
+                                                    >=(m/M)I.
+
+Thus the largest Gaussian canonical correlation is at most 1-m/M.
+For a jointly Gaussian pair, expansion in Hermite polynomials shows
+that this is also the maximal correlation over all centered L2 sources.
+The normalized Gaussian kernel has top singular value one and second
+singular value at most 1-tau/80.
+
+The actual normalized kernel likewise has top singular value one;
+its top vectors are the square roots of its own marginal densities.
+Singular-value continuity from (8) proves, for one uniform beta0,
+
+                  rho_theta(E0,E4)<=1-tau/160.           (9)
+
+No reference marginal is substituted when centering. Conjugating the
+entire configuration, including ALL conditioned temporal and spatial
+links, by a fixed lattice gauge transformation transports the theorem
+and preserves Haar, the action, and the conditional L2 norm. Consequently
+the same conclusion holds for gauge images of the specified collar
+neighborhood. This is not a license to transform only selected links or
+discard temporal transports.
+
+7. WHAT IS STILL NEEDED FOR A MASS GAP
+
+The result is uniform in beta and in a FIXED small collar neighborhood
+at a FIXED geometry. It supplies no uniform constants when physical
+slab dimensions grow in lattice units. At fixed transverse section
+the optimal unquotiented n-slice regret coefficient has order n^(-2)
+by TemporalThicknessActionAndExteriorCost.txt, section 9. The collar
+neighborhood and Laplace threshold still lack growing-dimension control.
+
+Actual collars are random. To average (9) into the physical argument,
+the complement must be paid in the COMPLETE source-weighted norm,
+including correlations with the collar and any original forced markers.
+For a conditional law, total covariance includes both the average
+conditional covariance and the covariance of the conditional means;
+(9) alone does not control the latter.
+
+The existing formal bad-collar theorem explicitly ASSUMES its L4
+source bound: see MultiPulseTimeVaryingCenterEscapeAndUnifiedClayFrontier.lean,
+the statement of bad_spatial_collar_gibbs_rarity_and_low_energy_superpolynomial_suppression.
+It supplies a valid Holder consequence and scalar limiting estimates;
+those statements must not be read as a new uniform L4 estimate for
+arbitrary actual continuum states or as an automatic two-boundary
+source gluing theorem. No such assumption is discharged by (9).
+
+Therefore the local noncenter and small-collar problems are separated
+from, but do not settle, the physical-scale propagation and complete
+source observation problem. An unconditional mass-gap proof has not
+been supplied; no counterexample to the mass-gap claim is asserted.

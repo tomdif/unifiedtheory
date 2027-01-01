@@ -1,0 +1,10 @@
+import UnifiedTheory.Audit.WilsonChartRowBounds
+
+#print axioms UnifiedTheory.Audit.WilsonChartRowBounds.moment_bound
+#print axioms UnifiedTheory.Audit.WilsonChartRowBounds.symmetric_cost
+#print axioms UnifiedTheory.Audit.WilsonChartRowBounds.line_budget
+#print axioms UnifiedTheory.Audit.WilsonChartRowBounds.midpoint_defect
+#print axioms UnifiedTheory.Audit.WilsonChartRowBounds.rotation_trace
+#print axioms UnifiedTheory.Audit.WilsonChartRowBounds.attenuation_formula
+#print axioms UnifiedTheory.Audit.WilsonChartRowBounds.product_telescope
+#print axioms UnifiedTheory.Audit.WilsonChartRowBounds.noise_replacement

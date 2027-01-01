@@ -1,0 +1,383 @@
+Relative late heat after projecting out one Wilson source at each physical step
+19 November 2026
+
+1. An experiment on the same source at all times
+
+Fix a physical sampling time T>0. Let A=exp(-TH) in the vacuum-orthogonal
+Hilbert space, f a unit vector, P=|f><f|, Q=I-P, B=QAQ on QH, and
+h=QAf. In a direct-integral realization one can equally use a single
+unit vector representing a positive ensemble of prepared sources. Write
+
+    c_n=<f,A^n f>,       k_n=<h,B^n h>,        alpha=c_1.
+
+The k_n are positive moments. They remove the original direction f
+every time the evolution passes an intermediate sampling point. The
+centering is kept fixed through all the clocks. At finite lattice
+spacing the same construction applies to the true transfer raised to
+an integer number of ticks, on its stationary physical Hilbert space.
+At any finite order the numbers are determined by its usual source
+heats. Indeed, with c_0=1, resolving the identity into P+Q at the
+first return to the P direction gives
+
+      c_n=alpha c_(n-1)+sum_(j=0)^(n-2) k_j c_(n-2-j),   n>=1.   (1)
+
+The empty sum vanishes. In particular k_0=c_2-c_1^2. Formula (1)
+recovers each k_n without implementing a signed projection on paths.
+Finite-order convergence of all the necessary calibrated Wilson
+heats passes to k_n. It does not justify a joint continuum/late-time
+limit at unspecified rates.
+
+2. What the experiment measures in a reconstructed relativistic phase
+
+Fix a strictly positive reference preparation s. Use a nonzero radial
+four-dimensional scalar Kallen-Lehmann heat with time-energy density
+
+     W(E) = const int sqrt((E^2-v)_+) rho(dv),     E>=0,
+
+where rho is positive and locally finite, and exp(-sE)W(E) is integrable.
+Normalize exp(-sE)W(E)dE to a probability and represent it by f.
+This applies to the point stress trace after the positive time buffer.
+It also applies to the radial two-copy ensemble constructed from a total
+family in TwoCopyLocalCubicMassDetector.txt. For the trace alone m below
+is its own threshold. For that ensemble it equals the infimum of the
+full physical vacuum-complement spectrum under the reconstruction and
+source-coverage hypotheses of that note. No Wilson continuum existence
+is obtained here.
+
+Let m=inf supp(W(E)dE), r=exp(-Tm), and let mu be the law of
+x=exp(-TE) under the prepared probability. Write its density as w(x).
+It is strictly positive on (0,r) and vanishes at r. Define
+
+       S(z)=int mu(dx)/(z-x),    S_1=S(1)=sum_(n>=0) c_n,
+       S_r=int mu(dx)/(r-x).                                      (2)
+
+The endpoint integrals are finite. For any fixed positive integer l,
+the following *relative* limits hold:
+
+       lim_(n->infty) k_n/c_n = 1/S_r^2,
+       lim_(n->infty) (k_n-k_(n+l))/(c_n-c_(n+l)) = 1/S_r^2.    (3)
+
+In particular the second limit measures the actual late heat LOSS
+after repeatedly removing f. No atom at the bottom or lower bound on
+the size of that loss is required.
+
+Proof. Work in the cyclic space of f, on which 0<=A<=r. If nu is
+the (unnormalized) B-spectral measure of h, a block inversion gives
+
+       int nu(dx)/(z-x) = z-alpha-1/S(z).                         (4)
+
+This is the scalar resolvent identity for removing the first Jacobi
+coordinate, also known as coefficient stripping. For a general
+derivation see Damanik, Pushnitski and Simon, The analytic theory
+of matrix orthogonal polynomials, section on coefficient stripping,
+https://web.ma.utexas.edu/mp_arc/mp_arc/c/07/07-278.pdf .
+The extra endpoint control needed for (3) uses the physical radial
+density explicitly. For E,E' in a fixed bounded range,
+
+ |sqrt((E^2-v)_+)-sqrt((E'^2-v)_+)| <= sqrt(|E^2-E'^2|).
+
+The measure of the relevant compact v-interval is finite. Including
+the time buffer and changing variables to x shows that w, extended
+by zero above r, is 1/2-Holder in a neighborhood of r. In particular
+w(r-u)=O(sqrt(u)). Thus S_r is finite and strictly positive. The
+boundary values S(x+i0) exist continuously near r and tend to S_r.
+For example, insert a smooth local cutoff and take the principal value
+on a symmetric interval. Subtract the density at its center inside
+the singular integral. The omitted |x-y|<=epsilon part is bounded
+by O(sqrt(epsilon)) uniformly, while the remaining regularized part
+is continuous. The imaginary part tends to -pi w(x); the same bounds
+give convergence from the open upper half-plane. The complementary
+part away from r is analytic there.
+
+Hence (4) has bounded continuous boundary values on an open interval
+about r. Stieltjes inversion on compact subintervals (equivalently,
+integration of its bounded Poisson kernels) excludes singular measure
+there, including an atom at r. It gives
+
+          nu(dx)=w(x) dx/|S(x+i0)|^2                  near r.     (5)
+
+In particular every interval directly below r carries positive mass.
+Tilting mu by x^n concentrates at r: contributions supported below
+r-epsilon are exponentially smaller than those on any positive-mass
+interval lying strictly higher. The same argument works with
+(1-x^l)mu, including at r=1, since it is positive on every open
+interval directly below r. In either case the part of nu away from
+r is finite and negligible by the same comparison. Equation (5)
+now proves both limits.
+
+3. A quantitative target at a single reference preparation
+
+Put L equal to either limit in (3) and define D=1-S_1 sqrt(L).
+Then
+
+           D=0 if m=0,            D>=1-exp(-Tm)>0 if m>0.         (6)
+
+Indeed r/(r-x)>=1/(1-x) for 0<=x<r. The normalization S_1 is a
+positive sum of the original heat at physical times. It admits an
+explicit uniform truncation bound. Since W(E)/E is nondecreasing,
+weighting the Gamma(shape 2, rate s) law by W(E)/E can only lower
+the expectation of exp(-nTE). Therefore
+
+      c_n <= (s/(s+nT))^2,     sum_(n>N)c_n <= (s/T)^2/N, N>=1.
+
+For example, when T=s a gapless radial source must retain at least
+36/pi^4 (about 0.370) of its unprojected late heat loss after all
+the successive projections. When T/s becomes large this necessary
+gapless fraction approaches one uniformly, since
+S_1<=1+(s/T)^2 pi^2/6. For any fixed s,T the precise necessary
+fraction is S_1^(-2). A proof of a strictly smaller upper fraction
+on the full-threshold ensemble would force positive mass.
+
+The conversion can be made uniform over radial mass measures. In
+units T=1 write sigma=s/T, d=1-r. When mT<=1/2 there is a finite
+constant C_sigma depending only on sigma such that
+
+                   d <= D <= C_sigma d log(e/d).                  (7)
+
+To prove the upper bound absorb fixed factors of T into the spectral
+measure and write y=TE. Upon normalization the total scalar mass
+measure on squared masses [0,4] divided by int exp(-sigma y)W(y)dy
+is bounded by a constant depending only on sigma: use y in [3,4]
+in this last integral. Absorb the prefactor of W into this measure.
+For x=r-u, 0<u<1/8, one has y-mT<=C u, mT<=C d and x bounded away
+from zero. Each contributing shell has
+sqrt(y^2-v)<=sqrt((y-mT)(y+mT)). Consequently the normalized density
+satisfies w(r-u)<=C_sigma sqrt(u(u+d)) uniformly over all such laws.
+Subtracting the two transforms in (2) gives
+
+ S_r-S_1 = int d mu(dx)/[(r-x)(1-x)]
+      <=64d + C_sigma int_0^(1/8) d du/sqrt(u(u+d))
+      <=C'_sigma d log(e/d).
+
+Here the numerator in the first integral means the number d times
+the measure mu. Divide by S_r>=1 to get (7). For d=0 the equality
+follows directly from (2). In particular a uniform D>=delta>0 gives
+mT>=c_sigma delta^2, after lowering the constant for mT>1/2.
+
+4. Test against the first-step estimate
+
+On a single massless scalar shell c_n=(s/(s+nT))^2 exactly.
+Its initial return k_0=c_2-c_1^2 tends to zero like s^2/(4T^2)
+at large T/s. Yet by (3) its return LOSS divided by the actual
+late heat loss tends, first as n grows and then as T/s grows, to one.
+Repeatedly removing the same source can thus leave nearly the
+entire long-time response even after a very small first return.
+This calculation tests the inference from a small initial return;
+it is not an assertion that the Wilson stress field is a free scalar.
+
+The fixed-cutoff Wilson recurrence in (1), the spectral calculation,
+and the calibrated use of the radial ensemble are distinct claims.
+I do not have a Wilson estimate making D strictly positive. In
+particular the conditional contact variance of a bare plaquette
+does not upper-bound the left side of the second limit in (3).
+
+5. Linear calibration from a second integrated heat
+
+There is a sharper conversion using just one extra scalar number
+from the same physical measurements. Set
+
+   A_2=int mu(dx)/(1-x)^2 = sum_(n>=0) (n+1)c_n.
+
+If 0<d=1-r<=1/10, then uniformly over radial mass measures,
+
+     d A_2 <= S_r-S_1 <= C_sigma d A_2,       sigma=s/T.          (8)
+
+For the lower bound use r-x<=1-x. For the upper bound put u=r-x.
+On u>=d one has 1/[u(d+u)]<=2/(d+u)^2. On 0<u<=2d,
+x>=7/10 and y=-log x satisfies y-y_0 comparable to u, y_0=-log r
+comparable to d. The two factors x^(-1) exp(-sigma y) and their
+reciprocals are bounded there in terms of sigma. Moreover
+
+       W(y)/sqrt(y^2-y_0^2) is nondecreasing for y>y_0.
+
+For each contributing squared mass v>=y_0^2 the ratio is the
+positive-part square root of 1-(v-y_0^2)/(y^2-y_0^2). Integration
+preserves monotonicity. Comparing to u=d therefore yields
+
+  w(r-u) <= C_sigma w(r-d) sqrt(u/d) for 0<u<=d,
+  w(r-u) >= c_sigma w(r-d)           for d<=u<=2d.
+
+Thus int_0^d w(r-u)/[u(d+u)]du <= C_sigma w(r-d)/d,
+whereas int_d^(2d) w(r-u)/(d+u)^2 du >= c_sigma w(r-d)/d.
+This proves (8). Equivalently the measurable quantity
+
+      (S_1/A_2) D/(1-D)
+
+lies between d and C_sigma d. If A_2 is finite it gives a linear
+calibration of a small physical gap using the same source as (3).
+When m=0 and A_2 is finite, both the quantity and d vanish exactly.
+
+For the full-threshold two-copy ensemble the input bound is available
+without a mass hypothesis: its scalar mass measure is proportional
+to v lambda(dv) for a probability lambda, and its unnormalized heat
+obeys C(t)<=B/t^4 with B=4 pi sup_(u>=0) u^3 K_1(u) in the
+normalization of TwoCopyLocalCubicMassDetector, section 2. Hence
+
+    sum_(n>N) (n+1)c_n <= B/[C(s) T^4 N^2],     N>=1,
+
+using n+1<=2n and the integral bound on sum_(n>N)n^(-3).
+This supplies a finite-calibration upper bound on A_2. It relies
+on the calibrated nonzero reference heat C(s). The sign of D still
+depends on the late heat-loss ratio (3).
+
+6. Why a finite lattice run all the way to late time gives a false signal
+
+Consider a true finite spatial lattice and its compact positive
+physical transfer raised to an integer number of ticks. In the
+cyclic subspace of a nonzero centered source the top support point
+r is an isolated eigenvalue. Let p>0 be its normalized weight and
+r'<r the next distinct support point if there is one. For p=1
+h vanishes identically. Otherwise S(z) has one zero b_* between
+r' and r since its strictly negative derivative there and its
+opposite infinite endpoint values force a unique one. The pole of
+-1/S there is the top point of the spectral measure of h. At r the
+original pole is removed in (4). More explicitly,
+
+    p/(r-b_*) = int_(x<=r') mu(dx)/(b_*-x).
+
+Bounding the last denominators between b_*-r' and b_* gives
+
+           p(r-r') <= r-b_* <= p r.                               (9)
+
+For fixed spatial lattice and centered source r<1 by strict
+positivity of the stationary kernel. For each integer l>=1,
+
+   (k_n-k_(n+l))/(c_n-c_(n+l))
+       <= ||h||^2/[p(1-r^l)] (b_*/r)^n -> 0.                     (10)
+
+The same zero limit holds for a single-atom source directly.
+Thus taking the late-time limit FIRST always yields zero projected
+fraction for the original finite Wilson regulator. In the radial
+continuum calculation (3) the fraction is strictly positive, even
+in a gapped phase. This is an explicit disagreement of the two
+limit procedures. The small weight p and level spacing r-r' in
+(9) can also delay the spurious finite-lattice decay. Fixed-order
+continuum calibration followed by late time is essential here.
+
+7. A finite end window removes that finite-volume false positive
+
+Change the experiment: apply QA only L times near each endpoint,
+for a FIXED integer L>=1, and use unmodified physical heat in the
+entire intervening interval. At regulator j take its actual unit
+centered source f_j and physical-time transfer A_j. Define
+
+    v_(j,L)=(Q_j A_j)^L f_j = F_(j,L)(A_j) f_j,
+    R_(j,n,L)=<v_(j,L),A_j^n(I-A_j^l)v_(j,L)>
+                      /<f_j,A_j^n(I-A_j^l)f_j>,        l>=1 fixed.
+
+This ratio uses the same central time interval and the same loss
+weight on numerator and denominator. Its only modified transfers
+are the L endpoint steps. Write t_1=c_1 and t_i=k_(i-2) for i>=2
+at the regulator of interest. Then
+
+    F_0(x)=1,   F_L(x)=x^L-sum_(i=1)^L t_i x^(L-i).             (11)
+
+Indeed subtracting P after multiplying by A removes exactly
+<f,A(QA)^(i-1)f>=t_i at step i. Thus F_(j,L) converges uniformly
+on [0,1] as soon as the first L ordinary source heats converge.
+
+Suppose the normalized physical-clock spectral measures mu_j have
+the calibrated radial continuum limit mu of section 2, possibly
+after a spatial volume limit. Convergence of each fixed-order heat
+is enough for weak convergence here, by polynomial approximation
+on [0,1]. If that continuum is gapless, for EVERY choice of integers
+n_j->infinity one has the rate-independent relative limit
+
+            lim_j R_(j,n_j,L) = F_L(1)^2 >= S_1^(-2).             (12)
+
+To see this, tilt mu_j by x^(n_j)(1-x^l) and normalize by its own
+positive integral. For any 0<eps<1 choose an open interval whose
+closure lies strictly between 1-eps/2 and 1. Gaplessness and radial
+phase space give positive mu mass on that interval. Weak convergence
+bounds its mu_j mass below eventually, and 1-x^l has positive minimum
+there. The tilted probability of [0,1-eps] is therefore bounded by
+a fixed constant times [(1-eps)/(1-eps/2)]^(n_j), tending to zero.
+The ratio in (12) is the tilted expectation of |F_(j,L)(x)|^2. This
+proves its limit even for times far beyond the regulator's relaxation
+time. For the inequality, sum the nonnegative renewal recurrence (1)
+at a real power-series parameter increasing to one. Since S_1<infty,
+one obtains sum_(i>=1)t_i=1-1/S_1. Partial sums are no larger.
+
+For T=s the lower bound in (12) is at least 36/pi^4 independently
+of L and of the radial mass measure. For L=1 it is even simpler:
+the exact required limit is (1-c_1)^2>=9/16. Under the calibration
+hypothesis, a rigorous sub-threshold liminf for a fixed L on any
+actual lattice sequence n_j->infinity would therefore exclude a
+gapless continuum for this source. Equations (10) and (12) explain
+why a long series of projections cannot be used in place of the
+fixed end windows. The theorem gives no rate for moderate j without
+lower bounds on the continuum mass of the specified intervals.
+
+In the gapped case small spurious finite-volume spectral weights
+could lie above the continuum transfer edge r. They could raise the
+late endpoint response. Such weights cannot fabricate a violation
+of the gapless implication (12). I have no proof that the Wilson
+end-window response violates (12) for the full-threshold ensemble.
+
+There is also a one-sided quantitative bound for the simplest window
+that tolerates such spurious levels. With L=1 and an arbitrary radial
+threshold, let U=liminf_j R_(j,n_j,1). Then
+
+       m >= -(1/T) log(min(1,c_1+sqrt(U))).                        (13)
+
+Indeed the same interval argument puts asymptotically zero tilted
+probability below r-eps, whether or not additional mass lies above r.
+Its tilted mean of x has liminf at least r. For every j the variance
+inequality bounds this mean above by c_(j,1)+sqrt(R_(j,n_j,1)),
+since F_(j,1)(x)=x-c_(j,1). Take a subsequence attaining U and
+use c_(j,1)->c_1. At finite j the tilted mean is just the ratio of
+the two consecutive unmodified heat losses. Thus (13) concerns the
+actual later-time behavior; a bound on ||Q_j A_j f_j|| in the
+initial norm does not provide the required bound on U.
+
+8. A finite-time upper bound on the end-window response
+
+For the radial continuum and L=1, the direction needed in (13) can
+already be proved at each finite late time. Let sigma=s/T and
+B_n=(sigma+n)^(-2)-(sigma+n+l)^(-2). When c_1<=1/2,
+
+ R_(n,1) <= (1-c_1)^2-(1-2c_1)(1-B_(n+1)/B_n).                 (14)
+
+Here R_(n,1) uses the continuum in numerator and denominator.
+Under the normalized heat-loss tilt x^n(1-x^l)mu, the difference
+(1-c_1)^2-R_(n,1) is exactly E[(1-x)(1+x-2c_1)]. Bound the
+second factor below by 1-2c_1. The time-energy density of the tilt
+is the massless-shell density E exp(-(s+nT)E)(1-exp(-lTE))
+multiplied by the nondecreasing W(E)/E. Thus the expectation
+of the decreasing exp(-TE) is bounded by its massless-shell
+expectation B_(n+1)/B_n. This proves (14) without a mass assumption.
+For T=s the condition c_1<=1/4 always holds.
+
+At fixed l and sigma the explicit improvement term
+1-B_(n+1)/B_n is 3/n+O(n^(-2)). Its vanishing scale cannot be
+improved uniformly over radial mass measures: on a massless
+shell R_(n,1)=B_(n+2)/B_n-2c_1 B_(n+1)/B_n+c_1^2, so that
+(1-c_1)^2-R_(n,1)=6(1-c_1)/n+O(n^(-2)). To infer a nonzero
+Wilson mass via (13), the strict upper deficit must persist at
+late time. Equation (14) shows exactly how much of a finite-time
+deficit can already be due to spatial momentum in a gapless theory.
+
+The 1/n scale also occurs with purely timelike mass spectrum and the
+inverse-mass budget used for the stress covariance. Take, for instance,
+rho(dv)=v^2 dv on 0<v<1 with any fixed positive compact upper-mass
+part supported above 1. Then int_(0,1) v^(-2)rho(dv)=1, and
+rho(dv)/v is finite as in the two-copy measure. For E<1 substitute
+v=E^2 z to obtain W(E)=const E^7. At late time the ordinary heat is
+a constant times t^(-8) up to an exponentially small error times a
+polynomial, by comparison with the full integral of E^7 exp(-tE).
+Consequently the analog of B_n has power n^(-9), and
+
+      (1-c_1)^2-R_(n,1) = 18(1-c_1)/n + O(n^(-2)).
+
+This is a spectral example, with no massless particle. The construction
+in AllOrdersShortDistanceMatchingOfTheWilsonStressCovariance.txt gives
+a version with a v^2 dv low-mass tail that also matches specified UV
+stress covariance data. Neither construction supplies a competing
+interacting Wilson measure.
+
+Formal verification. UnifiedTheory/Clay/YangMills/WilsonLateHeatSpectralWindows.lean
+proves the normalized low-interval estimate, its diagonal convergence
+for arbitrary varying probability laws with a higher-band mass floor,
+and an explicit bound on the fixed-end response for a normalized loss
+law. Sections 2, 5 and the Wilson continuum calibration are analytic
+arguments or hypotheses as indicated above.

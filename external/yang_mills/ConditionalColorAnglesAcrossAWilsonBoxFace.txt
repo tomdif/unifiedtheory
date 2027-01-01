@@ -1,0 +1,527 @@
+Conditional color angles across a Wilson box face
+20 November 2026
+
+The original homogeneous four-dimensional SU(2) Wilson action leaves
+a calculable continuous angle channel across a shared face. On a
+packing of m disjoint crossings, the residual angular mutual information
+grows proportionally to m from below. A port selected from the left
+side alone, and identified to the receiver, can transmit an angular
+reading with correlation tending to one. Both effects are local to the
+specified pinned interface. They do not establish the physical mass gap.
+
+1. A nonlinear channel computed exactly
+
+On a torus of side lengths >=4 choose two parallel spatial links on
+opposite sides of one elementary normal-tangential plaquette. Freeze
+all other links. Use its two fixed connecting links to put the private
+variables q,d in common S^3 coordinates. The shared Wilson term is
+b q.d. The remaining ten incident plaquettes supply fields H,K with
+|H|,|K|<=5b. Thus the true conditional density is proportional to
+
+                     exp(H.q+K.d+b q.d).                             (1)
+
+The same representation is derived in UniformTwoLinkRelaxationForAllWilsonPins.txt.
+Take a two-dimensional plane L containing H,K. At full rank this is
+their span. Complete it when necessary. In the orthogonal decomposition
+write q=(x,r u), d=(y,s v), where x,y are in L, r=sqrt(1-|x|^2),
+s=sqrt(1-|y|^2), and u,v are unit vectors in the common plane L^perp.
+The zero radii have probability zero. Reveal x and y as well as the
+exterior. The two residual angles then have uniform marginals and
+joint density relative to independent uniform circles
+
+           exp(kappa cos(theta_u-theta_v))/I_0(kappa),
+           kappa=b r s.                                               (2)
+
+The remaining terms in (1) depend only on the labels; Haar measure
+also has uniform azimuth on each fiber. Fourier modes l have singular
+values R_l(kappa)=I_|l|(kappa)/I_0(kappa). The largest nonconstant
+one is R_1. On the quotient identifying opposite transverse vectors
+the first is R_2. These assertions follow by Fourier expansion and
+the standard order monotonicity for positive modified Bessel functions.
+In particular R_2=1-2R_1/kappa >=1-2/kappa. The conditional mutual
+information in natural units is exactly
+
+               J(kappa)=kappa R_1(kappa)-log I_0(kappa).              (3)
+
+Since J'(kappa)=kappa Var_kappa(cos)>0 for kappa>0 it is strictly
+increasing there. Even on the unoriented circle the conditional
+information is >=R_2(kappa)^2/2: use cos(2(theta_u-theta_v)) as a
+bounded witness for total variation, then apply Pinsker's inequality.
+The equivalence here concerns reversal of a private transverse vector
+at fixed labels. A center flip on a retained link can change the labels.
+
+There is also an exact one-sided formula. With only x retained and y
+left as part of the receiver's observation, u is uniform independently
+of y. The least-squares estimator of exp(i l theta_u) given d and x
+is R_l(b r s) exp(i l theta_v). Orthogonality in theta_v makes the
+singular values sqrt(E[R_l(b r s)^2 | x,exterior]). No independent
+uniform-color approximation is needed in this calculation.
+
+For gauge-invariant readings, root the two endpoint paths using
+retained links. A triad made from two nonparallel retained rooted
+plaquette axes gives real gauge-covariant coordinates, as in
+TypicalTwoLinkWilsonSpectrumOnTheGaugeInvariantBox.txt, section 3.
+It supplies a measurable orientation of L^perp by projecting frame
+vectors and orthonormalizing on the usual measurable patches. Such
+references are available for almost every actual exterior by absolute
+continuity. On degenerate pins the quaternion channel formulas hold
+in any chosen frame. At an exactly flat exceptional exterior an
+arbitrary color axis need not be gauge observable.
+
+2. A lower bound uniform even in rough exterior fields
+
+Let z on S^3 have density proportional to exp(t z.e), t>=0. For any
+two-plane L and any unit e, there are absolute c,C,r0>0 such that
+
+        Pr(|Pi_(L^perp) z|>=r) >= c exp(-C t r^2),     0<=r<=r0.  (4)
+
+One direct cap proof is as follows. Put h=c0/sqrt(1+t) for a small
+absolute c0. If |Pi_perp e|>=r+2h take a radius-h chord cap at e.
+Otherwise rotate e toward the direction of its perpendicular projection,
+or any perpendicular direction when that projection vanishes. In the
+two-dimensional section the projection length is sin(angle); for
+r0,c0 small the needed displacement to attain r+2h is <=C(r+h).
+The chord cap of radius h there lies entirely above r. Its Haar volume
+is >=c h^3. The weight in it is >=exp(t-Ct(r+h)^2), while integration
+of the Haar radial density sin^2(theta) gives the normalization bound
+C exp(t)(1+t)^(-3/2). Combining these proves (4).
+
+Conditional on d in (1), q has just such a law with t<=6b; the same is
+true with the roles reversed. Thus, uniformly in the pinned exterior,
+
+  Pr(b r^2>=D|exterior) >= c exp(-C D),
+  Pr(kappa>=D|exterior) >= c exp(-C D),     1<=D<=r0^2 b.           (5)
+
+For the second inequality require both r,s>=sqrt(D/b). Bound the
+probability of the first event conditionally on d, then bound the
+probability of the second by averaging its conditional law given q.
+
+Now take m pairs in a grid separated by at least three sites along
+the interface, arranged so that no elementary face meets private
+links of different pairs. Such pairs have positive density in the
+area of a large three-dimensional interface. Freeze the common full
+complement. Distinct pairs become independent conditionally, exactly,
+since the Wilson action has only plaquette terms. Thus
+
+ Pr(max_i kappa_i<D |exterior) <= exp[-c m exp(-C D)]               (6)
+
+in the range of (5), and likewise for max_i b r_i^2. With D a small
+constant times min(b,log m) the failure is <=exp(-c sqrt(m)) for
+large b,m. On fixing both sets of labels the angular channels form
+a product; Fourier expansion shows its largest nonconstant singular
+value is the largest constituent value. Even after taking only even
+harmonics it is >=1-2/D with that probability. A lower bound on the
+relative-entropy data processing coefficient for the uniform input
+reference is the square of this correlation: perturb the input by
+1+epsilon cos(2 theta) and expand both relative entropies to second
+order. This statement refers to contraction inside a fixed fiber.
+
+The conditional informations (3) add. Taking D=1 in (5) gives
+E[sum_i J(kappa_i)|exterior]>=c m for all b>=r0^(-2). A binomial
+lower-tail bound similarly shows that a positive fraction of the
+ports exceed D=1 with high probability. For each unrevealed pair
+the exact KL chain rule also gives
+
+  I(q;d | pins fixed)=I(x;y | pins fixed)+E[J(kappa)|pins fixed].
+
+This follows by dividing (1) by its marginals: the angular marginal
+on either side is uniform independently of its within-side labels,
+and the residual joint density is (2). Thus the area lower bound
+also applies before revealing x and y, conditional on the fixed
+exterior. Additivity of mutual information does not make the
+maximal correlation of an unlabelled product approach one.
+
+3. Only a port index from the left is needed
+
+The obstruction to a uniform conditional contraction is visible under
+a weaker disclosure. Given the exterior, at the left choose the
+smallest index i attaining the largest r_i. Announce only that index
+I, using at most ceil(log_2 m) bits; do not use any right label, angle,
+or cap. Given q at one port, d has a von Mises law with field K+bq,
+norm t<=6b and mode e=(K+bq)/t. For r>0 one has t>0 and
+Pi_perp e=b r u/t. The spherical chord variance satisfies
+E[|d-e|^2 |q]<=C/(1+t). For example integrate
+2(1-cos theta) exp(t cos theta) sin^2 theta dtheta and divide by the
+normalization, using the same upper and lower Gaussian cap estimates.
+For a nonzero vector a the distance of its normalization to the
+normalization of a reference w is <=2|a-w|/|w|. Therefore
+
+  E[1-u.v |q,pins] <= C t^2/[(1+t)b^2 r^2] <= C/(b r^2).          (7)
+
+Replacing the angle by twice itself enlarges this error by at most
+four. Conditional on the announced index, the angles on that port
+still have uniform marginals, by simultaneous rotations in its
+transverse plane; the index depends only on the left radial labels.
+Thus sqrt(2) cos(2 theta_u) and sqrt(2) cos(2 theta_v) are conditional
+mean-zero, unit-variance readings with correlation equal to the mean
+of cos(2(theta_u-theta_v)). Average (7), using (6) with b r_i^2 in
+place of kappa_i and the trivial bound 2 on the exceptional event.
+The resulting correlation, averaged over the announced index at fixed
+exterior, obeys
+
+         corr >=1-C/min(b,log m)-C exp(-c sqrt(m)).                (8)
+
+Both tests are defined separately from their own link and the known
+index and frame. The index itself carries no azimuth and contributes
+no direct covariance to these conditionally centered readings.
+Equation (8) does not assign a uniform estimate to each unlikely
+value of the announced index. Without disclosure a receiver does
+not automatically know which private link was chosen.
+
+4. Typical single-port information remaining after the labels
+
+On the weak-coupling trajectory with the observed local face bound of
+TypicalTwoLinkWilsonSpectrumOnTheGaugeInvariantBox.txt, the conditional
+law on ordinary pins has its two-link saddle near the aligned flat
+one. Its unique maximizers lie in L by symmetry under rotations fixing
+H,K (in the common coordinates of (1)). At generic pins dim L=2. Each
+of the two axes in L^perp is tangent to both maximizers. The normal
+coordinate calculation there gives, along typical near-flat pin
+sequences, a two-dimensional Gaussian pair X,Y as the limit of
+sqrt(b) Pi_perp q, sqrt(b) Pi_perp d. The per-coordinate covariance
+has diagonal 6/35 and off diagonal 1/35, hence rho=1/6. Changing the
+choice of orthonormal transverse frame does not affect the limit.
+The Gaussian envelope on those pin sequences bounds all fixed moments
+of the scaled transverse lengths, so (3) is uniformly integrable
+there (J(kappa)<=kappa). Consequently the conditional mean of the
+residual information converges in probability over pins to
+
+                  E J(|X| |Y|).
+
+This constant lies between log(37/36) and log(36/35) nats. Indeed the
+unconditioned two-dimensional Gaussian mutual information is
+-log(1-rho^2). The two squared radii, normalized to exponential means
+one, have Laguerre orthonormal polynomials L_j with conditional
+expectation multiplier rho^(2j). This follows by conditioning the
+Gaussian and applying sum_(j>=0) z^j L_j(x)
+=(1-z)^(-1) exp[-zx/(1-z)]. Thus the chi-square divergence of the
+joint radial law from the product is sum_(j>=1)rho^(4j), by the
+orthonormal density expansion. Radial mutual information is at most
+log(1+chi-square)=-log(1-rho^4). Subtract it using the KL chain
+rule above. There is a nonzero, explicitly bounded residual even
+after both staple projections have been measured.
+
+The microscopic transfer direction, the full frozen complement and
+the optional public choice of port are part of these statements.
+On a fixed physical interface with log m comparable to b, (6)--(8)
+rule out a volume- and cutoff-uniform strict conditional contraction
+for these revealed channels. Correlation can nevertheless be lost
+over many successive faces; their exterior fields and selected labels
+do not constitute an independent serial chain. No decay estimate for
+the compact physical Wilson shear follows from this local calculation.
+
+5. A binary channel remains after the Wilson conjugacy classes are known
+
+In the common rooted coordinates let e=1 be the real quaternion axis.
+This time use L'=span(e,H,K) and disclose the projections of q,d on L'.
+This also discloses Re q and Re d, hence the conjugacy classes of the
+two rooted endpoint loops, in addition to all four scalar alignments
+with the staple fields. At generic exteriors L' has dimension three.
+For example, one retained opposite link in an outward normal staple
+at q and another in the outward normal staple at d enter H and K
+respectively and no other staple in the pair. Choose the common
+rooting path avoiding these two links. Absolute continuity relative
+to link Haar then excludes parallel imaginary parts of the two fields
+almost surely. The packing may leave a fixed spatial buffer for these
+references. On exceptional exteriors the following quaternion
+calculation works after a chosen completion to a three-plane.
+
+The remaining coordinate is the sign in the direction orthogonal
+to L', with absolute length r or s. On a generic exterior the signs
+are precisely those of det(e,H,K,q) and det(e,H,K,d), consistently
+oriented. They are gauge invariant: root conjugation acts by a proper
+three-dimensional rotation on imaginary quaternions. Call the signs
+epsilon and delta'. Conditional on both sets of scalar labels (1)
+reduces exactly to
+
+       Pr(epsilon=a,delta'=c | labels,exterior)
+                    = exp(kappa a c)/(4 cosh kappa),    a,c=+/-1.
+
+Both bits are uniform. Their correlation is tanh(kappa), their
+disagreement probability 1/(1+exp(2 kappa)), and their information
+kappa tanh(kappa)-log cosh(kappa). This is a nonlinear residual
+between two gauge-invariant endpoint readings. The bit carries an
+orientation; it need not be invariant under a private-link center flip.
+
+The uniform cap proof (4) also holds for this codimension-one
+projection. Thus (5)--(6) apply. Even if the right labels are not
+revealed one can transmit the bit with exponentially small error on
+the index chosen using only left lengths r_i. Conditional on q,
+the sign of the normal projection of the mode (K+bq)/t agrees with
+the left, and its magnitude is br/t. Receiving the wrong sign forces
+|d-(K+bq)/t|>=br/t. For a spherical von Mises variable of tilt t
+the upper tail of this chord is <=C exp(-c t z^2) at z in [0,1],
+by integrating the angular Gaussian bound and dividing by the cap
+normalization. Therefore the conditional sign error is
+<=C exp(-c b^2 r^2/t)<=C exp(-c' b r^2). Select the port with
+maximal left residual length. At fixed exterior and averaged over
+the index, the bit error obeys
+
+       P_error <= C exp[-c min(b,log m)]+C exp(-c sqrt(m)).         (9)
+
+The bits are still unbiased conditional on the selected index by
+simultaneous reflection of the two transverse signs in (1); this
+is invariance of the conditional density, not a local gauge
+transformation. The binary entropy bound gives conditional mutual
+information at least log 2 minus H_binary(P_error).
+
+6. Information in the one-sided circular message
+
+Returning to the angular port of section 3, (8) also holds for the
+fundamental harmonic by the same proof. For every integer l,
+1-cos(l theta)<=l^2(1-cos theta). Thus all fixed harmonics and all
+|l|=o(sqrt(min(b,log m))) pass with correlation tending to one.
+Write Delta for the principal wrapped angular error on [-pi,pi]
+on that port (or for the doubled angular error for an unoriented
+axis). From Delta^2<=pi^2(1-cos Delta)/2 its averaged squared
+error is <=C/min(b,log m) at large b,m. The receiver angle is
+uniform conditional on the index and the pins. Its uncertainty
+conditional also on the input angle is bounded above by the
+entropy of the wrapped error, at most (1/2)log(2 pi e E Delta^2)
+by Gaussian maximal entropy and concavity of log. The single
+selected port therefore carries at least
+
+                  (1/2) log min(b,log m) - C  nats
+
+of conditional angular information. The announcement is charged only
+as a left-side index of at most ceil(log_2 m) bits. No accuracy
+claim about recognizing this index from the right in its absence
+is part of this result.
+
+7. Actual screening of residual chiralities through a physical slab
+
+There is a positive serial result for the residual two-point
+coordinates just identified. Take a slab of d tick intervals in the
+normal direction and m packed parallel columns of tangential spatial
+links through it, including both end slices. Use an open segment in
+that direction, or a periodic volume with at least one complete fixed
+layer between the endpoints around the other side. Freeze every link
+outside those columns. Distinct columns do not share any plaquette.
+A single column has unnormalized conditional action weight
+
+   exp[sum_t h_t.q_t + b sum_(t=0)^(d-1) q_t.O_t q_(t+1)],
+
+where O_t are the fixed orthogonal quaternion transports, and the
+arbitrary linear fields include the bonds to the fixed exterior at
+the ends. No assumption on their alignment or strength is needed.
+
+At each position choose a unit vector n_t from the frozen exterior,
+and record a_t=Pi_(n_t^perp) q_t. For instance in rooted coordinates
+one can span n_t^perp by the real axis and two independent retained
+staple or loop references, retaining the conjugacy class of q_t and
+two gauge scalar projections. The directions can vary and the
+orthogonal transports need not map one to the next. At almost every
+position the missing coordinate is q_t=a_t+r_t sigma_t n_t with
+r_t=sqrt(1-|a_t|^2)>0 and an initially uniform Haar sign.
+Condition on these records at all sites. Expanding every actual bond
+gives independent Ising chains on the columns with arbitrary
+one-site fields and nearest neighbor couplings exactly
+
+                  J_t=b r_t r_(t+1) n_t.O_t n_(t+1).               (10)
+
+Terms linear in a sign, including those from the other site's
+recorded coordinates, simply enter its one-site field.
+
+In any one column fix this record. A neighboring pair of signs has
+cell weights A,B,C,D in the usual two-by-two order, with AD/(BC)
+=exp(4J_t), since summation on the open chain only adds left and
+right single-site factors. Their absolute Pearson correlation is
+
+   |AD-BC|/sqrt((A+B)(C+D)(A+C)(B+D)) <= |tanh J_t|.
+
+Both row- and column-product factors are >=(sqrt(AD)+sqrt(BC))^2
+by AM--GM. The centered function space of each bit is one-dimensional,
+so in this Markov chain the endpoint correlation is exactly the
+product of the neighboring correlations. Tensorization of maximal
+correlation for the conditioned product of columns now gives
+
+  conditional maximal correlation of the endpoint arrays
+                        <= (tanh b)^d,
+  conditional mutual information of the endpoint arrays
+                        <= m (tanh b)^(2d).                         (11)
+
+For the second estimate, the chi-square divergence of a binary pair
+from its product marginals equals its squared Pearson correlation.
+Use KL<=log(1+chi-square) and add over independent columns. Both
+bounds are uniform in the frozen exterior and all recorded
+coordinates. Single-face chiralities can therefore be almost
+perfectly correlated while positive-physical-distance endpoint
+residual information is small.
+
+For d>=T/a with T>0 fixed, m<=a^(-C), and
+liminf [log(1/a)/b]>2, the bounds in (11) vanish faster than any
+fixed power of a. This uses log tanh b<=-2exp(-2b) at b>0. For
+square-integrable end-slice readouts F,G in the original law,
+the expected conditional covariance is accordingly bounded in
+modulus by (tanh b)^d sqrt(Var F Var G), by conditional maximal
+correlation and Cauchy--Schwarz. The total-covariance formula leaves
+Cov(E[F|record],E[G|record]), where the record includes the frozen
+complement and continuous projections. No bound on that term
+follows from this Ising calculation. In particular (11) does not
+establish the desired fixed positive physical gap.
+
+8. How much continuous single-cap innovation is seen by random signs
+
+There is a quantitative comparison to actual continuous link
+resampling. At each column site in section 7 choose n independently
+uniform on S^3, in exterior frame coordinates if needed, and make
+these independent directions part of the record. At a given endpoint
+condition temporarily on every original link except the packed
+private links on that cap. They now have independent one-link
+von Mises densities pi_i relative to Haar, with tilts <=6b.
+
+For one such link and normal n the two possible lifts of the
+projection are q and q'=q-2(q.n)n. The heat bath resampling the
+remaining sign uses alternative probability pi(q')/[pi(q)+pi(q')].
+For n uniform the proposal q' has Haar density |q-q'|^(-2).
+Indeed at spherical angle theta from q one has |q.n|=sin(theta/2).
+The density of |q.n| in [0,1] is (4/pi)sqrt(1-u^2), giving the
+theta density (2/pi)cos^2(theta/2), while the Haar theta density
+is (2/pi)sin^2 theta. Their ratio is the asserted squared-chord
+inverse. Consequently the averaged sign conditional variance of any
+square-integrable f is exactly
+
+  (1/2) int dq dq' |f(q)-f(q')|^2
+          pi(q) pi(q')/[|q-q'|^2 (pi(q)+pi(q'))].
+
+Since |q-q'|<=2 this is >=Var_pi(f)/(8 sup pi). The cap lower bound on
+the one-link normalization gives sup pi<=C(1+b)^(3/2), uniformly in
+the exterior. Each averaged projection operator is positive,
+self-adjoint and fixes constants. Under independent directions and
+the cap product measure their tensor product is the averaged
+projection on the full cap. On the perpendicular complement of
+the joint constants it has norm <=1-c(1+b)^(-3/2), as can be seen
+by decomposing into centered and constant coordinates. This proves
+the same variance comparison for every joint packed-cap reading,
+with no factor counting the number of links.
+
+On the actual slab removing the temporary information about the
+other column signs can only increase the expected residual variance.
+Thus the screened sign channel in (11), when chosen with random
+normals, captures at least c(1+b)^(-3/2) times the full continuous
+packed-cap innovation conditional on all other original links.
+This comparison concerns the specified residual channel. As an
+unfiltered relaxation estimate, K_F(0)-K_F(d) for d>=2 already
+dominates that one-cap conditional innovation: positivity gives
+K_F(d)<=K_F(2), and K_F(0)-K_F(2)=E Var(F|next complete time slice)
+on the stationary Markov chain. Neither argument supplies a lower
+bound on this innovation relative to a late prepared physical state.
+
+9. Sharp cost of replacing a full continuous refresh by a random sign
+
+The single-link gap in section 8 is in fact bounded above and below by
+constant multiples of (1+t)^(-1/2), where t is the local staple tilt.
+Consequently the area-independent lower comparison on a continuous
+packed cap improves from c(1+b)^(-3/2) to c(1+b)^(-1/2).
+
+Let dq be Haar probability, let r(q)=|q-e| be the chord to the mode
+and write pi(q)=exp(-t r(q)^2/2)/Z. The Dirichlet form E of the
+averaged random sign is bounded below by
+
+       (1/4) int dq dq' min(pi(q),pi(q')) |f(q)-f(q')|^2/|q-q'|^2.
+
+For small bounded t the previous bounded-density result applies.
+Otherwise fix a large absolute A and take R=A/sqrt(t)<=1. On the
+core B={r<=R}, both densities are within a fixed A-dependent factor
+of their maximum, its Haar measure is >=c R^3 and its diameter is
+<=2R. Restricting both integrals to B and using Jensen in q' yields
+
+       int_B pi(q)|f(q)-m_B|^2 dq <= C_A E/R ,
+
+where m_B is the unweighted Haar mean on B. For q outside the core,
+restrict q' to r(q')<=r(q)/2, and let J_q denote normalized Haar
+on this inner ball. There min(pi,pi')=pi(q), |q-q'|<=3r(q)/2 and
+the inner Haar volume is >=c r(q)^3. Therefore
+
+    int_(r>R) pi(q) int |f(q)-f(y)|^2 J_q(dy) dq <= C E/R.
+
+The incoming measure int_(r>R) pi(q) J_q(dy) dq has density relative
+to pi(y) dy bounded by
+
+       C int_(r>=R) exp(-3t r^2/8) dr/r .
+
+Indeed on the integrand's actual domain r>=2r(y), the ratio pi(q)/pi(y)
+is <=exp(-3t r^2/8); the radial Haar measure is <=C r^2 dr and the
+inner volume is >=c r^3. The displayed bound tends to zero as A
+increases, independently of t. Fix A to make it below 1/4. Integrate
+|f(q)-m_B|^2<=2|f(q)-f(y)|^2+2|f(y)-m_B|^2 against the outside
+transition and add the core estimate. The incoming term absorbs into
+the full integral, proving Var_pi(f)<=C E/R. This proves the lower
+gap bound.
+
+For sharpness, the stationary probability of an actual sign flip is
+at most the double integral of min(pi(q),pi(q'))/|q-q'|^2. Order
+the points so that r(q')<=r(q), and multiply by two. The inner
+integral of |q-q'|^(-2) over such q' is <=C r(q) by integrating
+over the larger chord ball about q of radius 2r(q). The real
+von Mises cap estimate gives E_pi r(q)<=C/(1+t)^(1/2). A median
+sign test has variance one and Dirichlet form at most twice this
+flip probability, proving the upper gap bound. The sharpness concerns
+a single link; this auxiliary refresh gap is distinct from the
+physical Wilson transfer gap.
+
+10. Precisely which terms still carry a physical source
+
+Let E be the frozen exterior, including any independent choice of
+frames, and R the larger record also containing the continuous
+projections along the columns. For arbitrary square-integrable
+end-slice readings F,G define J_F=E Var(F|R), J_G=E Var(G|R).
+The ordinary connected Wilson correlation is exactly the sum
+
+  Cov(E[F|E],E[G|E])
+    + E Cov(E[F|R],E[G|R] | E)
+    + E Cov(F,G | R).
+
+Only the last term has the bound (tanh b)^d sqrt(J_F J_G) from (11).
+The first includes propagation through all the frozen links. The
+second contains information in the paths of the measured continuous
+coordinates after their exterior is fixed. Near-perfect prediction
+from those records is consistent with tiny residual bit correlation.
+
+There is an unavoidable loss of end-source variance in the geometry
+of section 7. At the LEFT outer endpoint its immediately preceding
+complete time slice is frozen; the next complete slice beyond the
+RIGHT endpoint is also frozen. On the stationary chain a centered
+prepared cut reading F=P^k f has squared norm K_f(2k), with
+K_f(j)=<f,P^j f>. By conditioning on just the complete neighboring
+slice and using reversibility,
+
+       J_F <= K_f(2k)-K_f(2k+2) <= (2/k) K_f(k),    k>=1 .
+
+For the final inequality use (1-z^2) z^k<=2/k on 0<=z<=1 in the
+positive transfer measure. At fixed physical preparation ak->s>0,
+if K_f(k) and K_f(2k) tend to their finite physical values and the
+latter is positive, J_F/K_f(2k)=O(a). The same holds at the right.
+Thus a uniformly positive fraction of late-source heat in just these
+outer endpoint bits is impossible even for a massive state. Estimates
+on the two conditional-mean terms would be needed to bound that
+geometry's full physical heat.
+
+The two probe slices may instead be placed strictly inside a longer
+open interval of private column links. Summing over the extra Ising
+sites outside the probes changes only their one-site boundary factors,
+so (11) still applies at the probe separation. The immediate complete
+neighbor need no longer belong to the frozen record. A uniform
+estimate for the interior probes' conditional means has not been
+derived here. The positive physical mass gap remains open.
+
+One can identify actual nonzero signals that are completely in the
+record. Root each private link using the remaining three edges of a
+tangential side plaquette, chosen retained in the sparse packing.
+Then Re(q_t) is the scalar part of this genuine plaquette holonomy.
+For the three-plane records containing the real axis, every locally
+center-blind adjoint winding A_k(q_t)=1+2cos(2k theta_t) is known
+exactly. Take the same rooting pattern at the two probe slices.
+The strictly negative separated-time cross correlations in
+NegativeConnectedAdjointWilsonPathsAtEveryTimeSeparation.txt thus
+have zero residual covariance in the last term of this decomposition,
+while their actual connected values in the first two terms persist.
+
+More generally at one cut, a weighted sum of spatial plaquette scalar
+parts is affine in each packed private link. No spatial plaquette
+contains two of them. It is therefore a retained constant plus
+sum_i v_i.q_i with v_i determined from the exterior and the prescribed
+weights. Choosing the recorded three-plane to contain v_i at each
+port makes that entire magnetic cut reading measurable in the record.
+This observation concerns deterministic choices of recorded directions;
+it does not contradict the averaged random-direction estimate.

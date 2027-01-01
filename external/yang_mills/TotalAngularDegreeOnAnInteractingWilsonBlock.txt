@@ -1,0 +1,176 @@
+Total angular degree on an interacting Wilson block
+19 November 2026
+
+1. A one-tick estimate in the original spatial norm
+
+Let X,Y be two consecutive spatial cuts of the stationary finite
+SU(2) Wilson lattice. Use nondegenerate plaquettes and the convention
+b Re U_p=b Tr(U_p)/2. On physical cuts pi is the Perron probability
+and M=exp(-aH) is its reversible Markov transfer. Put
+
+       L(f)=E|f(Y)-Mf(X)|^2=||f||^2-||Mf||^2.
+
+Choose any k>=1 spatial links B on the Y cut and write z=Y_offB.
+For each z, suppose f(y_B,z) is a (real or complex) polynomial in
+the 4k real quaternion coordinates of TOTAL degree at most d>=1.
+Coefficients can be arbitrary measurable functions of z. The links
+may be adjacent, and a monomial may revisit a link. Then
+
+  L(f) >= kappa E Var_pi(f|z),
+  kappa^(-1) = binom(4k+d,d) [C(1+bk/d)]^(2d).                   (1)
+
+C is numerical and independent of spatial volume, geometry, b, k,
+and d. The squared-modulus variance is used throughout. If f depends
+only on B, the right side can be replaced by kappa Var_pi(f). For a
+sum of bounded-degree local terms the maximal total degree per term
+enters (1) once, even if the set of participating links is large.
+Earlier single-link estimates in PositiveHeatCostAndRareSheetHistories-
+ForWilsonLoops.txt and AngularBandsAndFullStarVarianceForWilsonStates.txt
+control products of per-link costs or require a nontrivial harmonic
+on every selected link. The proof here treats the full polynomial
+space on an interacting block in one calculation.
+
+2. Simultaneous rotation along one circle
+
+Fix every spacetime link except B on a stationary three-slice segment
+with Y in the interior and X one endpoint. Keep the temporal links
+as well. The conditional density rho on B relative to product Haar
+is proportional to exp(b sum_p Re U_p) with only the at most 6k
+incident plaquettes varying. The end Perron factors are fixed.
+
+Let g_i be ANY prescribed left translation at each block link. For
+each i choose unit imaginary quaternions u_i,v_i such that u_i v_i=g_i.
+Indeed choose u_i perpendicular to Im g_i and put v_i=-u_i g_i. Both
+are imaginary units, including when g_i=+/-1. At a common angle t
+put
+
+   G_i(t)=exp(t u_i/2) exp(t v_i/2)
+         =(1+g_i)/2+(1-g_i)cos(t)/2+(u_i+v_i)sin(t)/2 .
+
+Thus G_i(0)=1, G_i(pi)=g_i, and every real coordinate of G_i(t)y_i
+is a trigonometric polynomial of degree at most one. This common
+parameter works even though the target rotations have different
+class angles. Its first and second derivatives have norm <=1
+(differentiate the product of the two unit-speed-half rotations).
+For an inverse orientation use quaternion conjugation, a real
+isometry on the unit sphere. Differentiating a product of four
+unit quaternions twice gives a norm bound 4+12=16, with the same
+bound if some of the factors are held fixed. Hence, uniformly in y,
+
+       |(d/dt)^2 log rho(G(t)y)| <= 96 b k.                       (2)
+
+Here rho is the full conditional, so its normalizing constant is
+fixed. Only the lower bound in (2) will be needed.
+
+For each y choose the half interval I_y=[0,delta] or [-delta,0]
+according to the sign of the first derivative at zero. On I_y,
+
+    rho(G(t)y) >= exp(-48 b k delta^2) rho(y),
+    delta=min(1,sqrt(d/(1+bk))).
+
+The interval selection may depend on all links. The pointwise bound
+is used before integrating, so no differentiation of its indicator
+is involved.
+
+For a trigonometric polynomial p of degree <=d and any interval I
+of length delta<=1 there is an absolute C_0 such that
+
+  |p(pi)|^2 <= (C_0/delta)^(4d) delta^(-1) int_I |p(t)|^2 dt.    (3)
+
+For details divide I into 2d+1 equal bins, and choose one point in
+the middle third of each where |p| is at most sqrt(3(2d+1)) times
+the square root of the normalized integral on I. Multiply p(t) by
+exp(i d t) and interpolate the resulting ordinary degree-2d
+polynomial at the unit-circle nodes. For node j, numbered 0 to 2d,
+the product of distances to the other nodes is at least
+(c delta/(2d+1))^(2d) j!(2d-j)!. The chord bounds follow from
+the spacing of the middle thirds and delta<=1. Numerators are at
+most 2^(2d). Sum the interpolation coefficients using
+sum_j 1/[j!(2d-j)!]=2^(2d)/(2d)! and (2d)!>=(2d/e)^(2d).
+The polynomial prefactor is absorbed in C_0^(2d) before squaring.
+
+Apply (3) to p(t)=P(G(t)y), for ANY total-degree-d polynomial P.
+Multiply by rho(y), insert the lower bound on I_y, enlarge to
+[-delta,delta] inside the resulting nonnegative integral, and
+integrate y. For each fixed t the change y -> G(t)y preserves
+product Haar. Since bk delta^2<=d, one obtains
+
+  int |P(gy)|^2 rho(y)dy <= [C(1+bk/d)]^(2d) int |P(y)|^2 rho(y)dy. (4)
+
+The harmless factor of two from enlarging I_y is absorbed into C.
+The result is uniform over every g and over the frozen exterior.
+Averaging g with product Haar bounds the product-Haar squared norm
+by the right side of (4). The total-degree subspace in Haar space is
+translation invariant. For any Haar-orthonormal basis the sum of
+squared point evaluations is constant, by transitivity and unitary
+basis change. Its integral is the dimension, at most binom(4k+d,d)
+by counting monomials of degree <=d in 4k real variables. Schwarz
+then proves the pointwise-evaluation estimate
+
+          int |P|^2 rho >= kappa sup_(y_B)|P(y_B)|^2.             (5)
+
+It holds also for P minus an arbitrary constant. This proof integrates
+the full interacting distribution on B and has no independent-link
+assumption.
+
+3. Conditioning on the true preceding time slice
+
+In (5) use P(y_B)=f(y_B,z)-Mf(X). All its parameters are measurable
+with the tested links frozen out. The supremum bounds
+Var_pi(f|z), since it dominates the expectation under pi(dy_B|z) of
+the squared distance from ANY fixed complex constant. If f is a
+function of B alone, its supremum instead bounds the unconditional
+Var_pi(f). Integrating (5) proves (1).
+
+One may also select among different hidden blocks using spatial
+data at Y. For candidate blocks B choose p_B>=0 depending only on
+Y_offB, with sum_B p_B<=1 pointwise. If the degree guarantee for a
+particular block is valid when p_B>0, multiplying the conditional
+bound by p_B and summing gives
+
+  L(f) >= sum_B kappa_B E[p_B Var_pi(f|Y_offB)].                  (6)
+
+The number of admissible masks and their overlap are not paid for.
+The weights must satisfy the stated pointwise budget. The conditional
+argument works in a temporal-gauge representative, or with the
+connectors held fixed; independent left and right multiplications
+preserve total angular degree.
+
+4. Consequence for genuinely heat-prepared states
+
+Set Q_B f=f-E_pi[f|Y_offB]. If g obeys the degree bound on B and
+||f-g||<=epsilon ||f||, contractivity of Q_B and of
+(I-M^2)^(1/2) in the true cut space imply directly from (1)
+
+  sqrt(L(f))/||f|| >=
+    [sqrt(kappa)||Q_B f||/||f||-(1+sqrt(kappa))epsilon]_+.       (7)
+
+This is relative to the norm of the tested state itself, including
+f=exp(-sH/2)f_0 at arbitrarily late preparations. In particular a
+normalized state with mean physical energy <=E has L(f)<=2aE.
+If its block innovation norm ||Q_B f||>=v>0, every polynomial
+approximation on B has relative error at least
+
+          [v sqrt(kappa)-sqrt(2aE)]_+/(1+sqrt(kappa)).             (8)
+
+On a logarithmic trajectory b comparable to log(1/a), take k<=b^p
+for any fixed p and d=o(b/log b), d>=1. Then log(kappa^(-1))=o(b),
+including blocks with all their interior plaquettes and arbitrary
+polynomial coefficients depending on the other spatial links.
+Consequently a family with bounded mean energy and nonvanishing
+innovation on such blocks cannot be approximated there with an
+error O(a^eta) for any fixed eta>0. This applies, for example, to
+the spatial cubes with side floor(b^(1/1000)), without splitting
+the cube into noncofacial classes. The statement is conditional on
+the size of that actual innovation. It holds for bounded-energy
+states in a massive phase as well as for putative soft states.
+
+For a single positive physical lag telescope (7) with
+f_j=M^j f_s, j=0,...,n-1. The sum of L(f_j) is exactly
+||f_s||^2-||M^n f_s||^2, with physical heat increment 2na for
+squared norms. Each block, degree and approximant may be selected
+separately at each step. A lower bound on this sum relative to
+||f_s||^2, uniform at late s and through the physical limits,
+would imply exponential decay on a calibrated total source
+family. No lower bound of that kind, or the needed relative
+approximation of the true late Wilson states, is established here.

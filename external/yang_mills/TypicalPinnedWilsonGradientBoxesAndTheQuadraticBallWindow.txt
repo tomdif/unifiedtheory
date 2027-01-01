@@ -1,0 +1,240 @@
+Typical pinned Wilson gradient boxes and the quadratic ball window
+19 November 2026
+
+The gradient box test in FlatFrameFisherComparisonForPreparedWilsonShear.txt
+uses the full four-dimensional homogeneous Wilson action and single-link
+round-S3 gradients with weights w_e. We prove two results about its local
+Poincare constant delta. For a mesoscopic four-cube, even typical pins give
+limsup R^2 delta/b <= 3 pi^2 W < 7.5 for the midpoint tent, with W specified
+below. For a ball of fine radius R and w_e=(1-|x_e|^2/R^2)_+ at the link
+midpoint, the analogous true Wilson upper is 6+o(1). The Gaussian Maxwell
+gap of the ball with a fixed color frame is exactly 6b/R^2.
+
+1. The Wilson fibers and an affine small-field comparison
+
+Use independent normalized Haar link coordinates, all original incident
+plaquettes, and coupling b. In a four-cube use the translate where the
+doubled midpoint coordinates range from 0 to 2R-1 on every axis. Its
+free links are precisely the four positive links at every root of
+{0,...,R-1}^4. In a ball take all positive lattice links whose midpoints
+have distance <R from a fixed center. Pin the complement. Assume R grows
+and R^27 (log b)^(3/2)/sqrt(b) -> 0; for example R=floor(b^(1/100)).
+The torus must contain an enclosing contractible cube of side C R.
+
+For typical pins assume just the original local bound E[b(1-Re U_p)]<=C
+on the enclosing cube. Markov gives, with probability 1-O(1/log b),
+sum_p(1-Re U_p)<=C R^4 log b/b there. There is an exterior tree of depth
+C R reaching both endpoints of all relevant exterior links and all
+boundary anchors from one root. On a cube each anchor has an exterior
+normal step then a straight exterior path to an enclosing cube. On a
+ball, follow a coordinate of any unselected incident edge outwards,
+increasing its absolute coordinate. Its midpoint remains outside the
+ball at each step. The enclosing cube boundary is connected by paths of
+length O(R). Choosing shortest retained paths gives the asserted tree.
+In tree gauge each needed exterior link is a loop of length O(R) and
+has a filling of at most C R^2 elementary faces in the enlarged cube:
+commute coordinate steps and cancel inverse pairs. Telescoping conjugated
+face words bounds its chord by C R^2 times the largest face chord.
+Thus with the preceding probability the pins admit an exterior gauge in
+which all needed pins have chord <=eta=C R^4 sqrt(log b/b). This property
+of the pins alone follows by looking at the original full configuration.
+All subsequent estimates are uniform on these pins, which include exact
+identity with eta=0. Unneeded exterior links may be set to I for fillings.
+
+Let S be the sum of unscaled touching face prices. There are O(R^4)
+touching faces and O(R^3) at the interface. A product of free link
+caps of radius b^(-1/2) gives Z_pin >= exp(-C B0), where
+B0=R^4 log b+b R^3 eta^2. Consequently S<=C0 B0/b except with
+probability exp(-c B0) after increasing C0. Independently of this event
+set an interior forest to I by site gauges that fix the pins. Use straight
+chains in one coordinate from freely gauged vertices towards a first
+anchored site. Each path has length O(R). Haar invariance successively
+integrates out these forest coordinates with factor one. A remaining
+chord link, bracketed by its forest paths, can be closed between their
+anchors along exterior paths of length O(R). In the small exterior
+gauge these paths differ from I by O(R eta). In a surface filling its
+O(R)-edge boundary, touching face chords are <=sqrt(2S) and all other
+faces can be assigned chord <=4eta by the described small extension.
+Thus except on the stated tail all gauge-fixed chord logs have norm
+at most rho=C R^2(sqrt(B0/b)+eta) <= C' R^(15/2) sqrt(log b/b).
+
+On the chord chart use the Gaussian on the free nonforest logs with
+action b||d A+d B||^2/2, where B consists of the prescribed exterior
+logs, and use precisely the touching faces. The quadratic part is
+positive definite: zero curvature for homogeneous zero pins implies
+zero on the anchored forest slice by additive path filling. The minimum
+of the affine action is <=C b R^3 eta^2 by taking A=0. Its excess above
+the minimum has the half-chi-square law in at most C R^4 coordinates.
+The same additive filling bounds all its logs by rho except with
+probability exp(-c B0). On the common chart the total cubic action
+remainder is C b R^4 rho^3=o(1), and the varying log Haar Jacobian is
+O(R^4 rho^2)=o(1). Thus both conditional laws restricted to this chart
+have densities in ratio 1+o(1) after their separate normalizations.
+This comparison does not require eta=o(1/(bR^3)) or a centered
+conditional Gaussian. Its covariance is exactly the zero-pin covariance.
+
+2. A physical trial, its variance, and both upper bounds
+
+Choose one axial direction mu. For each transverse row y of free axial
+links, let P_y be their ordered product. The axial free edges form one
+consecutive interval, with an exterior incidence at each end. In the
+exterior frames of section 1 set F=sum_y v_y Im(P_y).i for a unit
+imaginary axis i. Changes at any freely gauged interior site telescope.
+The endpoints can be joined to the common root using the retained tree,
+and i supplied by a remote retained based loop in an equivariant frame.
+At generic physical pins such a frame exists almost surely. One may
+complete exactly flat action-touching pins with the same remote
+noncentral frame. If the ENTIRE exterior is identity and invariance
+under its full stabilizer is imposed, the color-linear trial is absent.
+The statements for typical pins need no control on frame derivatives:
+the pinned Dirichlet form differentiates no exterior variables.
+
+Take |v_y|<=1. No axial edge is in two tested paths. Since its quaternion
+occurs linearly between two rotations of R^4, its squared round gradient
+is at most v_y^2, deterministically. All other free gradients vanish.
+Writing j_e=v_y only on the axial edges and zero elsewhere, this yields
+
+    D_w(F)<=sum_e w_e j_e^2.                                     (1)
+
+On the common forest chart, |F-ell(A)|<=C R^5 rho^2, where ell is the
+linear current j in color i. There are O(R^3) paths, each of length O(R).
+External closing transports on the chosen tree are I in that gauge.
+j annihilates gradients of site functions zero at anchored vertices,
+by summation along the complete axial path. Thus, for any cochain a
+vanishing outside the free links, the affine Gaussian variance obeys
+
+    Var_G ell >= <j,a>^2 / (b ||da||^2).                          (2)
+
+One can add an anchored gradient to a to put it on the chosen forest.
+Both trials below give a standard deviation lower bound c R^3/sqrt(b),
+which dominates R^5 rho^2 under our growth assumption. Restriction to
+the common chart preserves 1-o(1) of the Gaussian variance, even around
+a nonzero mean: center by that mean, use the Gaussian fourth moment and
+the exponentially small complement, then minimize over the centering
+constant on the chart. The density ratio and the triangle inequality for
+distance to constants give Var_W F >=(1-o(1)) Var_G ell.
+
+For the cube take v_y=product_(i=1)^3 sin(pi(y_i+1)/(R+1)) on its
+three transverse coordinates and a=j. Then ||da||^2=6[1-cos(pi/(R+1))]
+||j||^2 exactly, including boundary interfaces. The normalized weighted
+average sum w_e j_e^2/||j||^2 tends to
+W=int_0^(1/2)(1-2t)[1-2t+sin(2pi t)/pi]^3 dt. This is the tent
+layer cake; moving the positive-edge anchor to its midpoint changes
+each weight by O(1/R). Equations (1)-(2) imply
+
+    R^2 delta/b <= 3 pi^2 W +o(1) <= 3 pi^2/4+o(1)<7.5.          (3)
+
+For the ball take v_y=1 and a_e=w_e on axial links only. Then
+<j,a>=sum_(e axial) w_e. On the rescaled unit ball D its ratio to R^4
+tends to int_D (1-|x|^2)=vol(D)/3. Also R^-2||da||^2 tends to
+int_D 4 sum_(i!=mu) x_i^2=2 vol(D). These are Riemann sums on the
+interior; the O(R^3) boundary-shell face differences are O(1/R)
+because the tent vanishes Lipschitz-continuously. Thus
+
+                       R^2 delta/b <= 6+o(1).                    (4)
+
+The finite-ball variational quotient approaches 6 from below. With x
+running over the axial-link midpoint lattice relative to the center,
+summation by parts gives exactly
+
+ R^2 ||da||^2/(sum w)=6-
+ [sum_(w(x)>0) w(x) sum_(y=x+-e_i, i!=mu) (|y|^2-R^2)_+]/(sum w).
+
+Indeed each of the three transverse second differences of the UNCLIPPED
+quadratic is -2/R^2, while resetting its negative neighbors to zero
+gives precisely the correction above. The subtracted term is >=c/R
+at all sufficiently large R. For mu=1 take rows with x1 in [.40R,.42R]
+and x3,x4 in [.01R,.02R]. Their upper x2 crossing is t=sqrt(R^2-x1^2-
+x3^2-x4^2). Consecutive x1 values shift t by a distance between .42
+and .50 for sufficiently large R. At least half the consecutive pairs'
+rows therefore have a crossing between .1 and .9 of a lattice spacing
+from the grid, uniformly in its offset. The last inside midpoint has
+w>=c/R and the first outside midpoint has |y|^2-R^2>=cR. Their terms
+sum to at least c R^3. If R^28(log b)^(3/2)/sqrt(b)->0, the above
+density and standard-deviation comparison errors are o(1/R): their
+bounds are C[b R^4 rho^3+R^4 rho^2+sqrt(b) R^2 rho^2+exp(-c B0)].
+On these scales the actual upper (4) improves to 6-c'/R. This trial
+does not determine the finite-R localization threshold.
+
+Equations (3)-(4) hold uniformly on the specified exterior event.
+They address genuinely fluctuating typical Wilson pins as well as
+the indicated exceptional pin completions. They give no estimate
+for boxes of fixed positive physical radius on a logarithmic trajectory.
+
+There is a separate upper bound even if the entire exterior is identity
+and no root color axis is available. Let X=sum_y v_y Im P_y after
+closing all paths to the same retained root. The scalar |X|^2 is
+invariant under its complete residual SU(2), and can be written using
+real parts of products of rooted loops. At these pins the Gaussian
+linearization of X has three independent centered components with
+the same variance sigma^2 as the one-color ell. The preceding
+L-infinity chart error is o(sigma) componentwise. Consequently
+E_W|X|^2=(3+o(1))sigma^2 and Var_W |X|^2=(6+o(1))sigma^4.
+For these moment comparisons use the Gaussian fourth/eighth moments
+on the good chart; off it |X|<=C R^3 and R^3/sigma<=C sqrt(b), paid
+by exp(-c B0). For each private edge the derivative map of its
+contribution to X has operator norm <=|v_y|. Thus its squared
+gradient contribution to |X|^2 is <=4 v_y^2 |X|^2. The resulting
+quotient is at most twice the one-color upper bound, to 1+o(1).
+In particular the fully unframed tent singlet upper is
+6 pi^2 W+o(1)=10.9251...+o(1), still below the original 15 threshold.
+For the ball at those pins the upper is 12+o(1).
+
+3. Sharp continuum Maxwell comparison including the boundary domain
+
+Take now the continuum Gaussian Maxwell form b||dA||^2/2 on a
+four-ball of radius R with relative (tangential Dirichlet) boundary
+and quotient by gradients of functions vanishing on the boundary.
+The test currents are divergence-free in the distributional sense.
+There is no extra flat harmonic degree: on the simply connected ball
+a closed form is a gradient, and its relative boundary condition
+makes the potential constant on the connected boundary. Subtract
+that constant. For w=1-|x|^2/R^2 and smooth divergence-free j,
+
+ int |d(wj)|^2 = 6R^-2 int w|j|^2
+      +int w^2 [ |grad j|^2 - (1/2) sum_ik (partial_i j_k)
+                                                (partial_k j_i) ]. (5)
+
+Use int|d(wj)|^2=int|grad(wj)|^2-int|div(wj)|^2 (wj vanishes
+on the boundary). Twice integrating div j=0 gives
+int w^2 sum_ik (partial_i j_k)(partial_k j_i)
+=int sum_ik (partial_i partial_k w^2) j_i j_k. Both w^2 and its
+first derivatives vanish on the boundary. Substitution proves (5);
+the bracket controls (1/2)|grad j|^2.
+
+In the weighted space of currents with inner product int w j.k,
+let V_n be the real divergence-free polynomials of degree <=n.
+The operator A j=d* d(wj) preserves V_n. It is symmetric there,
+as wi vanishes on the boundary, and satisfies A>=6/R^2 by (5).
+For j in V_n take k=A^(-1)j on V_n. The relative field wk solves
+d*d(wk)=j, so the Maxwell variance of the linear reading is
+b^-1 <j,A^-1 j>_w. This proves the sharp bound for polynomial
+currents without assuming invertibility in a singular weighted
+boundary gauge. Constant j satisfy A j=6j/R^2 exactly.
+
+These finite-dimensional calculations give the entire natural
+Gaussian current realization. Smooth solenoidal functions are dense
+in the solenoidal weighted L^2 space: dilation j(r x), r increasing
+to 1, preserves divergence and is uniformly bounded in this space
+(w(y/r)<=w(y)); it converges strongly by density of arbitrary smooth
+compact functions in weighted L^2. After dilation one can mollify on
+a slightly larger ball. For smooth j on the enlarged ball the smooth
+antisymmetric primitive
+ Psi_ik(x)=int_0^1 t^2[x_i j_k(tx)-x_k j_i(tx)]dt
+has sum_i partial_i Psi_ik=j_k. Approximate it in C^1 on the closed
+ball by antisymmetric polynomials and take its divergence. For
+strictly compactly supported currents the same density holds:
+replace Psi by chi_epsilon Psi, where chi_epsilon rises logarithmically
+from zero to one across boundary distance [epsilon^2,epsilon].
+The extra squared derivative costs O(1/log(1/epsilon)) in L^2(w).
+Smoothing the cutoff keeps that bound. The polynomial subspaces
+are nested and their orthogonal successive differences reduce A.
+The resulting complete eigenbasis identifies the closure of the
+Gaussian cylinder Dirichlet form. Its first-chaos gap is 6b/R^2.
+The independent color copies give the same value with a physical
+boundary frame. Under residual simultaneous SU(2) adjoint rotations
+and with no accessible frame, first color chaos has no invariant.
+Gaussian chaos tensorization gives the singlet gap exactly 12b/R^2:
+the centered sum over colors of the squares of a first eigenmode
+attains it. Such a residual color restriction cannot be imposed on
+generic actual Wilson pins that supply an exterior frame.

@@ -1,0 +1,225 @@
+SOFT NEUTRAL WILSON MODES AND THE LIMIT OF PROJECTION ITERATION
+
+18 November 2026. Analytical estimates in the ORIGINAL matched SU(2)
+Wilson law. The continuum mass gap remains unproved. This note tests
+iteration of SignedReplicaGaugeEliminationAndAdjointResponse.txt.
+It supplies a regional sweep obstruction after removing its entire
+exterior-fixed subspace, and distinguishes it from physical-time decay.
+
+1. RESULT ON THE ACTUAL REGIONAL CONDITIONAL NORM
+
+Let beta tend to infinity on the matched homogeneous four-tori. Choose
+r tending to infinity with r<=beta^(1/20000). Let D be a coordinate
+box of radius C_0 r, with an absolute sufficiently large C_0. All root
+paths, edge-avoiding detours and plaquette collars below stay in D.
+For a free link e let Q_e be the original conditional expectation given
+all other links, and let Q_D condition on every link outside D. These
+are orthogonal projections in L2(mu_beta), preserving gauge invariance.
+
+There are centered gauge-invariant G_r in ker Q_D such that
+
+ ||G_r||_2^2=3/2+o(1),
+ sum_(e in D) ||(I-Q_e)G_r||_2^2 <= C/r^2.              (1)
+
+Consequently, for ANY ordered update sequence S in D in which no link
+is used more than k times,
+
+ ||G_r-SG_r||_2^2 <= Ck/r^2,
+ ||SG_r||_2^2 >= ||G_r||_2^2-Ck/r^2.                   (2)
+
+In particular every one-pass full-region sweep has centered conditional
+operator norm at least sqrt(1-C/r^2) on the gauge-invariant ker Q_D.
+For k=o(r^2), the iterated sweep retains asymptotically the full norm of
+this explicit mode. The slow witness is NOT an exterior-measurable
+function and is NOT a pure-gauge direction.
+
+The boxes here have vanishing physical diameter a r. This result rules
+out a beta-independent contraction for a complete microscopic sweep.
+It neither disproves a physical mass gap nor supplies a lower bound on
+the physical Hamiltonian. In particular it does not by itself refute
+every beta-dependent sweep rate.
+
+2. A COMPACT EXACT-FORM NEUTRAL SQUARE
+
+Choose a fixed smooth compactly supported real one-form eta on R^4 with
+d eta nonzero. Discretize eta_r(x)=r^(-1)eta(x/r) on edges and normalize
+g_r=d eta_r to have l2 norm1. For large r this normalization is bounded
+above and below independently of r. The resulting finite cochains obey
+
+ ||g_r||_2=1,  ||d* g_r||_2<=C/r,
+ ||g_r||_1<=Cr^2,  ||eta_r||_1<=Cr^3.                  (3)
+
+Choose one root and simple coordinate paths in D. Bring each plaquette
+curvature B_p=sqrt(beta) Im U_p to that root, and define
+
+ X_r=sum_p (g_r)_p B_p in R^3,
+ F_r=|X_r|^2/2-E_mu(|X_r|^2/2).                        (4)
+
+The square is gauge invariant. Use the ACTUAL compact variation formula
+(3)-(4) of GrowingDistanceNeutralPlaquetteEstimate.txt, with h=g_r.
+Its error is bounded by
+
+ C r^2 ||eta_r||_1 ||test polynomial||_coeff/sqrt(beta).
+
+For a linear test X_r this is O(r^7/sqrt(beta)); for a cubic test it
+is O(r^11/sqrt(beta)). The leading derivative pairs g_r with itself,
+giving ||g_r||_2^2=1. Apply the identity in each color, then successively
+to cubic tests. This proves
+
+ E X_r^A X_r^B=delta_AB+O(r^7/sqrt(beta)),
+ E|X_r|^4=15+O(r^11/sqrt(beta)),
+ ||F_r||_2^2=3/2+O(r^11/sqrt(beta)).                   (5)
+
+In particular ||X_r||_4 is uniformly bounded. The original strict-cell
+moment estimates used in that Ward identity supply all further fixed
+moments needed for Holder estimates below.
+
+Keep an exterior mark Y in L2(mu), measurable outside D, while applying
+the same linear-test variation. Every varied link is inside D and its
+derivative of Y is zero. The error terms in the differentiated curvature
+and action are bounded in L4; the remaining X_r factor is bounded in L4.
+Thus ordinary Holder with Y in L2 bounds the error by
+C r^7 beta^(-1/2)||Y||_2. Subtracting means and taking L2 duality yields
+
+                    ||Q_D F_r||_2<=C r^7/sqrt(beta).     (6)
+
+This is averaged under the original exterior law. No arbitrary-boundary
+estimate is substituted for that law. Measurable exterior tests follow
+by conditional integration and approximation, as in the upstream note.
+
+3. THE ACTUAL RESAMPLING ENERGY OF THIS MODE
+
+Use the edge-avoiding transported orthonormal color frame in the same
+Ward construction. At a fixed configuration it is an orthonormal frame
+for the full edge tangent space; its field dependence does not change
+the norm of a gradient. The unscaled derivative of X_r satisfies
+
+ D_e^A X_r^B=sqrt(beta) delta_AB (d* g_r)_e+R_(e,A,B),
+                    ||R_(e,A,B)||_4<=Cr^4.             (7)
+
+Indeed the per-plaquette scaled derivative error is O_L4(r^2/sqrt(beta))
+in upstream (3). Multiply by sqrt(beta), sum coefficients of absolute
+size at mostCr^2, and obtain (7). All derivative supports lie in D,
+which has O(r^4) links. Differentiating the square in (4), using (5),
+Holder and (3), consequently gives
+
+           E_mu sum_(e in D)|d_e F_r|^2
+                       <= C beta/r^2+C r^12.            (8)
+
+To pay this gradient by a one-link RESAMPLING, retain the actual staple
+magnitude. With all other links fixed the e-law is vMF with parameter
+h_e=beta|W_e|, |W_e|<=6. ConditionalSectorGap.txt and
+ProductBlockScoreResponse.txt, equations (4)-(5), prove its scalar gap
+
+ b(h)>=3,  b(h)>=(24/25)h.
+
+Disintegrating the corresponding conditional Poincare inequality gives
+
+ ||(I-Q_e)F_r||_2^2
+             <=E_mu[b(h_e)^(-1)|d_e F_r|^2].           (9)
+
+On h_e>=3 beta the coefficient is at mostC/beta. The complementary
+event is small under the ORIGINAL measure, including the gradient
+weight after the following explicit payment. For the six incident
+faces, the staple identity and Cauchy-Schwarz give
+
+      |W_e| >= Re(U_e W_e^*)=6-sum_(p contains e)s_p.
+
+Thus h_e<3 beta implies sum s_p>3. The original fixed-order plaquette
+price moments give, for every fixed integer K,
+
+                 Pr(h_e<3 beta)<=C_K beta^(-K).         (10)
+
+A deterministic bound is enough for its gradient weight: |B_p|<=
+sqrt(beta), the paths are simple, and the coefficient sum in (3) is
+at mostCr^2. Hence |X_r|<=C sqrt(beta)r^2 and each edge derivative
+of X_r is at mostC sqrt(beta)r^2. Thus
+
+                    |d_e F_r|^2<=C beta^2 r^8.
+
+Summing over O(r^4) edges, using K=10 in (10), and combining (8)-(9),
+proves the entirely original-law estimate
+
+ sum_(e in D)||(I-Q_e)F_r||_2^2
+        <= C/r^2+C r^12/beta+C r^12 beta^(-8)
+        <= C/r^2                                                     (11)
+
+on the stated range of r. In particular the high-field estimate was
+not applied to a gradient-weighted event without paying that weight.
+
+4. REMOVE THE WHOLE EXTERIOR FIXED SPACE AND ITERATE
+
+Set G_r=F_r-Q_DF_r. Orthogonality, (5) and (6) give
+||G_r||_2^2=3/2+o(1), and Q_DG_r=0 exactly. Each interior Q_e fixes
+Q_DF_r, so
+
+                 (I-Q_e)G_r=(I-Q_e)F_r.                (12)
+
+Also Q_DQ_e=Q_D and Q_eQ_D=Q_D. Thus every sweep preserves ker Q_D.
+Use the elementary projection telescope proved in
+ConditionalSweepAndPhysicalBoundary.txt, section2: for any sequence of
+orthogonal projections, its norm loss is at most four times the sum
+of the ORIGINAL vector's projection defects, and its squared change
+is at most that sum. With link multiplicity at most k, (11)-(12)
+give (1)-(2), with harmless changes to C.
+
+Equivalently the regional heat-bath generator sum_(e in D)(I-Q_e),
+restricted to gauge-invariant ker Q_D, has Rayleigh infimum <=C/r^2.
+No assertion about a discrete eigenvector is needed for this statement.
+
+5. A SEPARATE OBSTRUCTION IN THE TRUE PHYSICAL NORM
+
+The distinction between path conditionals and physical-wall conditionals
+must be kept explicit. Let M be the true Perron-normalized spatial
+transfer, H=-a^(-1)log M, and pi its stationary law. Let E_e^pi be the
+actual conditional expectation of one spatial link given the other
+spatial links in pi. This conditional is a mixture of original vMF
+laws, not a single six-staple fiber.
+
+SingleLinkResamplingOfPhysicalWilsonSources.txt, section2, proves for
+Pi_E=1_[0,E](H)
+
+ ||(I-E_e^pi)Pi_E||^2
+ <=C(1+beta)^3 beta^2 exp(2 beta)[exp(2aE)-1].          (13)
+
+It is an original source-relative operator estimate, using the actual
+Perron weights and uniform in spatial volume. For k prescribed updates
+S_pi=E_(e_k)^pi ... E_(e_1)^pi the projection telescope therefore gives,
+for every f in this physical band,
+
+ ||S_pi f-f||_pi^2
+ <=C k(1+beta)^3 beta^2 exp(2 beta)
+                                [exp(2aE)-1] ||f||_pi^2.             (14)
+
+For fixed E and k of order beta^2, the right side tends to zero on the
+matched trajectory beta/log(1/a)->c_G=11/(3pi^2)<1/2. Indeed it is
+at most C_E a(1+beta)^7 exp(2 beta). The statement applies to every
+nonzero centered state present in that band; existence of such a state
+for a chosen E is not deduced from (13).
+
+By comparison, the sharp degree-two one-link harmonic estimate has
+Q(6 beta)=1-(8/27+o(1))beta^(-2). If its contraction were simply
+extended to EVERY successive physical boundary residual, k=floor(c
+beta^2) updates would force a norm ratio at most exp(-4c/27)+o(1).
+Equation (14) instead forces that ratio to tend to one on any such
+nonzero physical-band family. Therefore that extension is invalid.
+The original harmonic estimate and this comparison involve different
+conditional measures; a physical application has to supply the missing
+comparison, and cannot assume that its margin passes unchanged.
+
+There is an even stronger existing identity for updates wholly inside
+one reflection half with their plaquette collars: [SF]_OS=[F]_OS
+exactly. It is proved in ConditionalSweepAndPhysicalBoundary.txt,
+sections6-7. Interior resampling changes a representative of the same
+physical state; it is not physical time translation.
+
+The new regional witness (1) is an actual neutral collective mode,
+not a Gaussian substitute. Nevertheless its physical diameter shrinks
+to zero, and (14) does not bound the physical transfer across a positive
+time. A genuine mass-gap step must estimate that transfer or an equivalent
+boundary response over a fixed physical separation. Neither a local
+fiber gap nor repeated interior conditional projection provides it.
+
+Independent analytical audit checked the rooted-variation scaling,
+exterior L2 duality, conditional high-field/bad-field split, and projection
+telescope. No Lean build or formal certificate is asserted.

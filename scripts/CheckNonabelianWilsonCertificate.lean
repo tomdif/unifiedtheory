@@ -1,0 +1,12 @@
+import UnifiedTheory.LayerA.NonabelianWilsonCertificate
+
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonCertificate.relative_reaction_identity
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonCertificate.gradient_square_completion
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonCertificate.relative_reaction_upper
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonCertificate.scalar_reaction_bound
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonCertificate.amplitude_factorization
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonCertificate.slope_mono
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonCertificate.contact_strict
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonCertificate.tube_slack_supplies_epsilon
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonCertificate.affine_barrier_stays_in_tube
+#print axioms UnifiedTheory.LayerA.NonabelianWilsonCertificate.rotation_isometry

@@ -1,0 +1,161 @@
+20 November 2026 UTC. Two strong-coupling tests of the marked Wilson walls
+
+1. Physical-time decay directly from the marginal Wilson Ward operator
+
+Take the ordinary four-dimensional Wilson action with b multiplying
+1-Re U_p, all spatial periods even and >=4. On a temporally periodic
+box of even circumference first integrate one of the four link colors
+in FourColourDecimationGap.txt. All four links of each face have
+different colors. The removed links are conditionally independent
+tilted Haar variables. The retained law is ORIGINAL marginal Wilson
+with log density up to normalization equal to
+
+   H=sum_i log int exp(b q.W_i) dq,
+
+where W_i is the sum of the six three-link staples at removed link i.
+Let L be the positive gradient generator on this marginal and L_1 its
+weighted Hodge operator on one-forms. The exact-star Hessian estimate
+of SharpStarMarginalCurvature.txt section 4, and the retained-graph
+gauge Ward identity of FourColourDecimationGap.txt section 4, give
+
+   <v,L_1 v> >= kappa ||v||^2,       kappa=14/5-27b^2,              (1)
+
+for every gauge-invariant one-form v. Its components need not be a
+gradient. This last feature permits a physical time weight depending
+on the location of the differentiated link.
+
+For 0<b<sqrt(14/135), the dimensionless physical energy of EVERY
+nonvacuum state in the gauge-invariant finite-spatial-volume Wilson
+transfer has the volume-independent lower bound
+
+  -log(lambda_exc/lambda_vac) >=
+     theta_*=(1/2) arcosh(1+kappa/(54b^2)).                          (2)
+
+Here is the propagation calculation. For distinct retained edges e,f
+the (e,f) Hessian block of a single log integral defining H is the
+covariance term b^2 <d_e W_i,Cov(q) d_f W_i> plus
+b <E q,d_e d_f W_i>. Every edge occurs in at most one of the six paths
+in that star, with derivative operator norm <=1 by product isometry
+of the unit quaternions. The single-link tilted Haar covariance has
+operator norm <=1/4 and its mean norm is <=b|W_i|/4<=3b/2, as in the
+proof of the sharp-star bound. The mixed derivative term can occur
+only within one three-link path and has bilinear norm <=1. Thus the
+row sum of off-diagonal block norms is <=18 b^2/4+3(3b^2/2)=9b^2
+per star, bounding the counts by all eighteen edges and all three
+within one path. Each retained edge belongs to six stars, so 54b^2
+bounds the full absolute row sum, also the column sum by symmetry.
+Two edges of the same star have root time coordinates differing by
+at most two fine ticks cyclically, since each lies at distance at
+most one in this coordinate from the removed edge's root.
+
+Multiply link component e of a one-form by
+w_e=exp(theta dist(time(e),J)), where dist is circular distance and J
+is a fixed time band. This positive operator W commutes with the gauge
+action and preserves the invariant-one-form space. The diagonal rough
+Laplacian acts on each link component separately, so commutes with W.
+In the real part of the conjugated form of W L_1 W^(-1), block (e,f)
+of the symmetric multiplication by -Hess H acquires the factor
+cosh(log(w_e/w_f)). The absolute row-sum bound, applied to the
+difference, gives uniformly in the circumference and spatial volume
+
+ Re<v,W L_1 W^(-1)v> >=
+   [kappa-54b^2(cosh(2theta)-1)] ||v||^2=:c_theta ||v||^2.
+
+For theta<theta_* the bounded inverse on invariant one-forms therefore
+satisfies ||W L_1^(-1) W^(-1)||<=1/c_theta. At each finite torus all
+weights are finite. The estimate follows by Cauchy-Schwarz applied to
+the conjugated equation and does not use a self-adjoint conjugation.
+
+For smooth invariant cut sources F,G at times 0,d>0, integrating the
+chosen color separately on these two cuts gives retained functions
+Fbar,Gbar. Conditional independence of the erased variables gives
+Cov(F,G)=Cov_bar(Fbar,Gbar), exactly. Their gradients are supported
+at distances <=1 in time of the respective cuts. At fixed spatial
+volume their gradient norms are bounded uniformly in the temporal
+circumference and d, since the two conditional integrals and all
+their derivatives involve only those finite local bands. Integration
+by parts and d L=L_1 d yield the exact covariance
+<d Fbar,L_1^(-1)d Gbar> on centered functions, with conjugation for
+complex functions. Put J at the second gradient support. The weighted
+bound gives
+
+ |Cov(F,G)| <= c_theta^(-1) exp[-theta(dist(0,d)-2)]
+                           ||d Fbar|| ||d Gbar||.                   (3)
+
+Take the temporal circumference to infinity at fixed spatial volume and
+then let d grow. The original physical transfer is positive and its
+finite-volume Perron state is simple. Applying (3) to translates of
+the same smooth centered gauge-invariant cut source, the spectral
+theorem excludes positive spectral weight above exp(-theta) for the
+Perron-normalized transfer. Smooth invariant functions are dense.
+Let theta increase to theta_*. This proves (2). In particular all real
+centered late shears f_j=P^j f_0 with G_j=||f_j||^2>0 satisfy
+
+  delta_d=1-<f_j,P^d f_j>/G_j >= 1-exp(-theta_* d).                (4)
+
+At zero collar the bounded ordered-wall statistic of section 7 of
+UnorderedWilsonWallsAndTheOffCenterShear.txt has contrast exactly
+delta_d. The estimate here is in the stated fixed strong-coupling
+interval. At b>=sqrt(14/135) the sign of (1) as estimated here no
+longer suffices to prove (3).
+
+2. Arbitrarily rare sign marks can be invisible at a short physical collar
+
+There is an additional exact-model bound for 0<b<1/7 that does not
+require moments, support, or any control of the amplitude of a mark.
+Put V_s for the number of spatial vertices. In open temporal gauge the
+stationary full-space chain has an on-cut magnetic action and adjacent
+interactions b(1-x_e.y_e). It has the same stationary physical readings
+as the original Wilson transfer. Any one spatial link on an interior
+time cut has a tilted Haar conditional law. Its field consists of four
+spatial staples and two temporal neighbors. Changing any one neighboring
+variable changes this field by <=2b per incidence. Along a change h' in
+the field, the derivative of any event probability is Cov(1_A,h'.q),
+of absolute value <=|h'|/4 by Var(1_A)<=1/4 and Cov(q)<=I/4. Thus the
+total variation influence is <=b/2 per incidence, twelve at the same
+time (the other three edges of four magnetic faces) and one at each
+adjacent time.
+
+Set theta_0=arcosh(1/b-6)>0. On a finite time interval with arbitrary
+different pinned initial cuts and a common pinned terminal cut, the
+single-link Dobrushin comparison is valid since the row sum is <=7b<1.
+The boundary disagreement majorant at interior time s is exp(-theta_0 s).
+Indeed it equals one at the initial boundary, dominates zero at the far
+boundary, and the neighbor row acting on it is bounded by itself since
+(b/2)[12+2 cosh theta_0]=1. Iterating the comparison or using the
+nonnegative Neumann inverse proves the majorization. For any event in
+the ENTIRE time-m cut, the single-link oscillations of its indicator
+are <=1 and supported on the 3V_s cut links. Its probability difference
+is consequently <=3V_s exp(-theta_0 m). Sending the common terminal cut
+to infinite distance gives the actual Perron transition row at time m
+from each initial cut, using strict positivity and compactness at each
+fixed finite spatial volume. Integrating the second initial cut against
+the stationary measure gives, with conventional half-L1 total variation,
+
+       sup_x TV(P^m(x,.),pi) <= eps_m=min(1,3V_s exp(-theta_0 m)).   (5)
+
+In the positive sign-mark experiments of sections 5 and 6 of the wall
+note, condition on the insertion cut z. Both walls are independent
+given z, with transition lengths m and m+d in one order or the other.
+Every such joint row is within eps_m+eps_(m+d) in total variation of
+pi tensor pi. Mixtures with the positive and negative f_j^2 lobes obey
+this same bound relative to that product or, if the sign is retained,
+relative to that product times the common sign marginal. No lower bound
+on either lobe's conditional probability is needed: both signed weights
+sum or mix to total mass one. In particular the TV contrast between any
+of the two alternatives within its observation scheme is bounded by
+2(eps_m+eps_(m+d)) uniformly over ALL normalized real f_j. Every
+[-1,1]-valued decision statistic has expectation difference at most
+twice this TV.
+
+For example, keep b fixed in this interval, take even spatial sizes of
+order 1/a, m=ceil(log(1/a)^2), and d approximately T/a with fixed T>0.
+The physical collar am vanishes and (4) tends to one, yet (5) forces ALL
+these ordered-wall contrasts to tend to zero, including for any family
+of true centered late preparations that is nonzero at each regulator.
+This fixed-b trajectory has no finite nonzero continuum calibration
+K(s_0)>K(s_0+T) at positive clocks with K continuous there as required
+for relative equality in the wall note: (4) forces every further
+positive-time ratio of the original heat to vanish. It is a test of
+the collar assumption in the actual lattice theory. The estimates do
+not yield a positive contrast on the weak-coupling continuum trajectory.

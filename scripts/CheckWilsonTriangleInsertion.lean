@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonTriangleInsertion
+
+#print axioms UnifiedTheory.Audit.WilsonTriangleInsertion.insert_point
+#print axioms UnifiedTheory.Audit.WilsonTriangleInsertion.two_end_sum
+#print axioms UnifiedTheory.Audit.WilsonTriangleInsertion.weighted_square
+#print axioms UnifiedTheory.Audit.WilsonTriangleInsertion.minorant_result
+#print axioms UnifiedTheory.Audit.WilsonTriangleInsertion.at_one_density
+#print axioms UnifiedTheory.Audit.WilsonTriangleInsertion.three_factors
+#print axioms UnifiedTheory.Audit.WilsonTriangleInsertion.triangle_mass
+#print axioms UnifiedTheory.Audit.WilsonTriangleInsertion.three_to_seven
+#print axioms UnifiedTheory.Audit.WilsonTriangleInsertion.pair_cost

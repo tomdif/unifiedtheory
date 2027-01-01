@@ -1,0 +1,272 @@
+Electric dephasing and postselection at the physical Wilson rectangle
+19 November 2026
+
+Use the original isotropic SU(2) Wilson transfer X in its electric
+polar representation, rho=X^n/Tr X^n on the (2n)^3 spatial cube.
+Hold physical an positive and fixed. Use the same fine alignment and
+b comparable to log n as in GaussStarSpinCutoffForThePhysicalWilsonPurity.txt.
+Write H2(sigma)=-log Tr(sigma^2) for a normalized positive state.
+The actual rectangular seed requires H2(rho)<=0.0227365... . Its
+value remains unknown. All marks below act on the original gauge
+space and every time interval evolves with the original Wilson action.
+
+1. A physical replica measurement of the coherences
+
+Let {Q_i} be a complete cut measurement on this space. Set
+
+    p_i=Tr Q_i rho,        r_ij=||Q_i X^n Q_j||_HS^2/Tr X^(2n).
+
+The r_ij form a joint probability with equal marginals given by
+the single measurement on the doubled square (2n)^4. The p_i instead
+belong to the n-tick rectangle. Dephasing and conditional selection
+satisfy the exact, differently normalized identities
+
+  Tr[(sum_i Q_i rho Q_i)^2]/Tr rho^2 = sum_i r_ii,
+  Tr[(Q_i rho Q_i/p_i)^2]/Tr rho^2  = r_ii/p_i^2       (p_i>0).    (1)
+
+Thus no lower bound on the unknown purity is needed to compare the
+two procedures. Dephasing leaves all expectations of operators
+commuting with the cut projections exactly unchanged.
+
+2. One typical electric spin, even when only a bit is measured
+
+Take Q_l to be the label l=2j at one cut edge. Put
+s_l=(l+1)/sqrt(b) and f(s)=(4/sqrt(pi))s^2 exp(-s^2). The one-mark
+Wilson law and normalized antipodal two-mark law of ElectricSpin-
+MeasurementsAndPuncturedWilsonPlaquettes.txt, sections 2 and 4,
+give on the doubled square, for each fixed K, uniformly for s_l,s_k<=K,
+
+  r_lk=(1+o_K(1)) pi(l) pi(k),
+  pi(l)=p_b(l)[2^(3/2) exp(-s_l^2/2)+o_K(1)] .
+
+Here pi is the doubled marginal and p_b(l)=(2/b)(l+1)^2 exp(-b)
+I_(l+1)(b). Also sqrt(b) pi(l)=f(s_l)+o_K(1) uniformly on this
+window. For all l,k the two-cell complete deletion bound gives
+r_lk<=C p_b(l)p_b(k). To control narrow diagonal tails, shift the
+integer-order Bessel Fourier contour by theta=asinh((l+1)/b), or
+exponentially tilt its Skellam point probability. Absolute integration
+of exp[-b cosh(theta)(1-cos v)] over [-pi,pi] then gives
+
+  p_b(l)<=C(l+1)^2 b^(-3/2) exp[-b F((l+1)/b)],
+  F(x)=x asinh x-sqrt(1+x^2)+1.
+
+In particular sup_l p_b(l)<=C/sqrt(b) and its tail above K sqrt(b)
+tends uniformly to zero as K grows, by F(x)>=c min(x^2,x).
+Consequently sqrt(b) sum_(s_l>K) r_ll vanishes in the iterated limit.
+Riemann summation of the remaining diagonal in (1) yields
+
+    sqrt(b) Tr[(sum_l Q_l rho Q_l)^2]/Tr rho^2
+                 -> integral_0^infinity f(s)^2 ds = 3/[2 sqrt(2pi)]. (2)
+
+For a fixed finite binning of s_l with null mass at bin boundaries
+and limiting masses alpha_i, the dephased ratio is sum_i alpha_i^2
+in the limit. This follows by summing r_lk within each bin, truncating
+the two tails by their actual marginal probabilities. A single
+balanced yes/no bit therefore increases H2 by log 2+o(1).
+
+3. Dephasing a positive spatial density of links
+
+Choose m>=c n^3 parallel cut edges so that their m temporal plaquettes
+and their m antipodes all have the four neighboring cube caps strictly
+inside distinct cells of the same fixed-width tiling. One edge in
+the interior of every spatial cell suffices with the two compatible
+time translations. With the complete label strings at the two cuts,
+the Fourier insertion identity and |chi_l|/(l+1)<=1 give
+
+  r_(l,k)<= C^(2m) prod_(i<=m) p_b(l_i) p_b(k_i).
+
+Indeed the remaining path multiplier is bounded by exp(b sum s_P)
+on these 2m faces. Its mean is <=C^(2m) by the positive disjoint-cap
+chessboard estimate of the cited electric-spin note, including when
+m increases. The trace definition of r ensures nonnegativity; the
+path multiplier representing a prescribed string can have signs.
+Thus the first identity of (1) gives
+
+   Tr[(sum_l Q_l rho Q_l)^2]/Tr rho^2 <= (C'/sqrt(b))^m.            (3)
+
+The operators Q_l in (3) stand for the joint string projectors.
+In particular the unobserved dephasing increases H2 by at least
+c n^3 log b. The dephased state agrees with the true thermal state
+on the entire algebra commuting with these Casimirs, including the
+electric measurements and their gauge constraints. Measuring only
+those expectations, even exactly, does not determine the thermal
+purity of a state on the original physical Hilbert space.
+
+4. Conditional selection can preserve the actual entropy
+
+For every fixed K and uniformly for single l with s_l<=K, the
+second ratio in (1) tends to one. The same holds for any fixed
+positive-mass bin. We give the rectangular input explicitly since
+its p_i cannot be replaced by the doubled pi_i by a trace identity.
+
+The intensive log partition of the n by (2n)^3 torus differs from
+that of n^4 by O(b/n): rewire the three spatial directions on eight
+copies of the cube, changing only O(n^3) bounded plaquette prices.
+This holds at the neighboring couplings used for the secants in
+SU2WeakCouplingPressureAndHarmonicRemoval.txt. Thus its six orientation
+means sum to 9/2+O(b^(-1/120) sqrt(log b)) after multiplication by b.
+The single-cell moment and local rooted Ward rotations of Growing-
+DistanceNeutralPlaquetteEstimate.txt apply to these rectangular tori.
+For one color and orientation let Z=sqrt(b) Im U_p in its chosen frame.
+Use the compact exact-form stencil h of that note's (5) at R=b^(1/16).
+Its proof of (4) with f=Z and f=B(h) gives E[Z B(h)]=h_p+O(R^3/sqrt(b))
+and E[B(h)^2]=||h||^2+O(R^4/sqrt(b)). Nonnegativity of
+E[(Z-B(h))^2] bounds EACH E Z^2 below by 1/2-O(R^-2+R^4/sqrt(b)).
+Since |Im U_p|^2=2s_p-s_p^2 and E s_p^2=O(b^-2), the total
+over six orientations and three colors is 9+O(b^(-1/120)sqrt(log b)).
+Individual squared means must therefore also be <=1/2 plus that
+error. No axis-exchange symmetry of this rectangle is required.
+This restores the common L2 stencil error C epsilon_b for every color,
+epsilon_b=b^(-1/240)(log b)^(1/4).
+
+Section 1 of TotalVariationMixingOfNeutralWilsonPatches.txt applies
+its local Stein and private-link smoothing argument with exactly this
+stencil error and the same local moments. Hence the scalar plaquette
+angle and all links outside its C(R+1) box are within C epsilon_b
+in joint total variation of the product of the exterior marginal and
+the one-face matched-square angle law, using the common Gaussian
+comparison. The positive real chart loses arbitrarily high inverse
+powers of b. This statement applies both on the n-tick rectangle
+and on its doubled square. The separated mark integrals below need
+this local statement only in ensemble mean.
+
+Select m faces with pairwise disjoint such collars at the single
+cut and, on the doubled square, also at the antipodal cut. Arrange
+the four five-face fillings of each marked face inside its own
+strict cell as before (one filling per neighboring three-cube). Iterated
+replacement of each angle gives total variation error <=C m epsilon_b
+from independent copies of the matched-square marginal on either
+list, of length m or 2m. For the products of
+U_l=exp(b s_P) chi_l(U_P)/(l+1), the disjoint-cap bound with
+1+delta<9/5 bounds the (1+delta)-th absolute moments by C^(2m);
+the independent product has the same bound. Truncated integration
+or the common-part coupling and Holder then bound the error of each
+product expectation by C_1^(2m)(m epsilon_b)^(delta/(1+delta)).
+The one-face means on the matched square are pi(l)/p_b(l)>=c_K>0
+throughout s_l<=K. Consequently the product errors are RELATIVELY
+o(1), uniformly over these strings for m<=c'_K log b with sufficiently
+small c'_K. The factors prod p_b(l_i) from the exact electric insertion
+cancel from the second ratio of (1). This proves
+
+  H2(Q_l rho Q_l/Tr(Q_l rho))=H2(rho)+o(1),                       (4)
+
+including the all-zero string. For m growing proportionally to log b
+that string has probability exp[-Theta((log b)^2)] since pi(0) is
+asymptotic to 4/[sqrt(pi)b^(3/2)]. The retained subspace can still be
+very large; (4) determines no absolute H2 value. The normalized
+conditional statement and the loss of coherence after an unobserved
+measurement both concern nonzero physical separations in the actual
+homogeneous Wilson model.
+
+5. Absolute control with arbitrary spin networks on a coarse cut graph
+
+There is an extensive projection for which the conditional purity
+itself is computable up to vanishing error. In a spatial cut choose
+an embedded coarse graph consisting of M coarse edges, each a chain
+of d_e distinct fine links. The chains have mutually disjoint interiors
+and meet only at coarse vertices; every chain-interior vertex has
+degree two in the retained graph. Closed windings are permitted, with
+a designated base vertex. Leave ALL link spins on the graph free and
+force the rest of the cut edges to label zero. Call the resulting
+orthogonal projection Q, and write phi=1 for the unit Haar vector.
+For all t>=1 integer and rho_t=X^t/Tr X^t,
+
+   1 <= Tr(Q rho_t)/<phi,rho_t phi>
+     <= prod_(e coarse) [1+sum_(l>0) (l+1)^2 c_l(b)^(d_e)],        (5)
+
+where c_l=I_(l+1)(b)/I_1(b). In particular arbitrary intertwiners
+at branches and homologically nontrivial circuits are included.
+
+To prove it write X^t=C^(1/2) A C^(1/2), A=D^2(CD^2)^(t-1).
+The path pairing of A has a nonnegative kernel measure, including
+the diagonal multiplication case t=1 and the site gauge projection.
+Each gauge-invariant vector in Q depends only on the coarse chain
+products by the degree-two site gauge actions. Conversely all
+gauge-invariant coarse functions occur. Coarse products are
+independently Haar under the link reference measure. At coarse
+labels l_e the kinetic eigenvalue is prod_e c_(l_e)^(d_e) because
+the fine label is constant throughout each chain. In an orthonormal
+coarse spin-network basis at these labels, the sum of squared values
+at a point is bounded by prod_e (l_e+1)^2: completing the basis to
+all Peter-Weyl matrix entries before site gauge invariance gives
+exactly this diagonal projector by unitarity of the representation
+matrices. Cauchy--Schwarz gives the same absolute two-point bound.
+Integrating against A now bounds the sum of the corresponding
+diagonal heat entries by prod_e [(l_e+1)^2 c_(l_e)^(d_e)] times
+<phi,X^t phi>. Each diagonal entry is nonnegative. Summing the
+labels yields (5); the all-zero label contributes exactly one.
+
+The adjacent-order Bessel ratio bound gives c_l<=exp[-c l/(1+b)]
+for all positive l. Hence if min d_e>=D and D/(1+b) is large,
+the right side of (5) is at most exp[C M exp(-c D/(1+b))].
+In sigma_Q=Q rho_t Q/Tr(Q rho_t), the Haar weight <phi,sigma_Q phi>
+is precisely the reciprocal of the left-hand ratio. Therefore
+
+       H2(sigma_Q)<=2C M exp[-c D/(1+b)].                          (6)
+
+Examples include all parallel straight winding lines (one closed
+chain per line), and every spin network on a branched three-dimensional
+grid whose chain lengths are much larger than b log n on the running
+sequence. This is an absolute bound on a conditional state in the
+original thermal matrix, uniform in its time exponent t. It uses
+neither an independent-sheets approximation nor a guessed kinetic
+state count for the full interacting transfer.
+
+The probability cost can also be bounded on the true t=n rectangle.
+The all-trivial cut has probability at least z_b^(3V), V=(2n)^3,
+z_b=int exp[-b(1-Re U)]dU: its path likelihood is precisely
+z_b^(3V) exp(b sum_(cut) s_p). For the examples just given the
+complement of the coarse graph contains cV distinct links with the
+spaced-cell property from section 3. Requiring even these alone
+to be zero costs at most (C p_b(0))^(cV) by rectangular full
+deletion, and p_b(0)=z_b is of order b^(-3/2). Thus
+
+                  -log Tr(Q rho)=Theta(V log b).
+
+In general the elementary squeeze uses all zero versus the number
+of available separated complement links. The near-purity in (6)
+applies to a quantitatively rare sector in these examples. It does
+not imply the rectangular seed for the complete thermal state.
+
+6. The surviving sector has a positive density of microscopic cycles
+
+For any fixed delta in (0,1), choose constants 0<u<K<infinity.
+Call a spatial elementary plaquette good in an electric cut measurement
+if all four of its edge labels are in [u sqrt(b),K sqrt(b)]. The
+constants may be chosen so that, on both t=n and t=2n ensembles,
+
+  Pr_t[fewer than a fraction 1-delta of all spatial faces are good]
+                                <= C exp(-c_delta V).               (7)
+
+To see this, partition faces into a fixed number of orientation and
+residue classes so that each face in one class is strictly inside a
+different spatial reflection cell, with sufficient margin for the
+temporal deletion fillings of any one of its four edges. Translate
+the tiling for each class. Each class has a fixed positive density on
+the aligned torus. For k specified failed faces in one class, choose
+one of four failed edges in each. The joint Fourier insertion in the
+original one-cut trace, the bounded normalized characters, and the
+distinct-cell deletion estimate give probability at most [4C q_b]^k,
+where q_b=sum_(l outside the chosen window) p_b(l).
+By the Fourier bound of section 2 its limit superior tends to zero
+when u decreases to zero and K increases to infinity. If a class of
+m faces has at least a fraction delta of failures, take a subset of
+k=ceil(delta m) of them. The union cost is at most
+(4e C q_b/delta)^k, exponentially small for the chosen u,K.
+Union over the fixed classes proves (7). In particular a positive
+spatial density of mutually separated microscopic cycles has all
+of its links in the natural electric fluctuation window.
+
+Let P_good project to the event in (7)'s complementary typical set,
+and set X_good=P_good X P_good. The all-tick spectral Jensen bound
+of GaussStarSpinCutoffForThePhysicalWilsonPurity.txt, section 3,
+applies to this exact joint-label projection. It gives
+
+  H2(X_good^n/Tr X_good^n)=H2(rho)+O(n exp(-c_delta V)).            (8)
+
+The estimate also allows intersection with the l<=5b cutoff at the
+error already stated there. Thus dilute spin networks and the small
+coarse-graph state from (6) need not be controlled to this precision
+to compute the true homogeneous entropy: (8) keeps the thermal
+coherences throughout a dense graph of intermediate spins. The
+remaining operator still has no proved entropy ceiling at the seed.

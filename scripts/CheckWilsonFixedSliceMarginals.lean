@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonFixedSliceMarginals
+
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.relative_entropy
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.common_multiplier
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.marginal_penalty
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.cut_entropy_split
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.open_chain
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.two_arc_bound
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.diagonal_comparison
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.conditional_endpoint
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.cut_chord
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.lower_cutoff
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.compensated_integral
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.signed_window
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.entropy_endpoint
+#print axioms UnifiedTheory.Audit.WilsonFixedSliceMarginals.entropy_diagonal_cost

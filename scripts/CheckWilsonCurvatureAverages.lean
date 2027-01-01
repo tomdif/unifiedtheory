@@ -1,0 +1,19 @@
+import UnifiedTheory.Audit.WilsonCurvatureAverages
+
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.holder_budget
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.odd_entry
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.odd_sum
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.clock_power
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.sixth_absorb
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.positive_test
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.outside
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.log_reduction
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.test_cost
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.dyadic_load
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.layer_cost
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.change_of_tree
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.reroot_cost
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.three_substitutions
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.partner
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.strip_term
+#print axioms UnifiedTheory.Audit.WilsonCurvatureAverages.bidegrees

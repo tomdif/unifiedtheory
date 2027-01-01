@@ -1,0 +1,186 @@
+Uniform Wilson marks on the heat-weighted derivative ensemble
+19 November 2026. Analytical result for the original physical transfer.
+
+The two-clock detector in PhysicalWilsonHeatMomentsAndTheWeightedHardyInequality
+has an auxiliary ramp convolution. Its orthogonal polynomial vectors
+need not themselves be vectors in the original Wilson Hilbert space.
+This note disintegrates them into a POSITIVE mixture of genuine Wilson
+vectors. At a fixed extra positive physical heat time, its normalization,
+mean physical energy, and cost of two-sided Wilson marks are controlled
+uniformly in the derivative order. No mass gap is assumed.
+
+The result makes existing physical-state Ward bounds usable at all
+orders. It does not supply the signed infrared estimate required for
+a strict order-sqrt(N) deficit in the detector.
+
+1. A finite-order lower normalization bound
+
+Let H>=0 be the original physical Wilson Hamiltonian at a fixed cutoff,
+or its granted continuum realization. Choose unit physical vectors v_l
+in the vacuum complement with positive weights w_l summing to one.
+Their spectral probability is sigma=sum_l w_l spectral(v_l). It may
+be a total ensemble, but totality is not needed until the threshold
+is identified with the full physical mass. Put
+
+ C(s)=int exp(-sx) sigma(dx),
+ W(E)=int (E-x)_+ sigma(dx),
+ G(s)=C(s)/s^2=int exp(-sE) W(E)dE,
+ dmu_s=G(s)^(-1) exp(-sE)W(E)dE.
+
+Fix s,t>0. Let p_j be the real orthonormal polynomials for mu_s.
+For order N>=1 define
+
+ T_N(W;s,t)=sum_(j<N) int exp(-tE) p_j(E)^2 dmu_s(E).
+
+Suppose theta=sigma([0,D])>0 for a finite D>0. Then
+theta(E-D)_+<=W(E)<=E. Use the explicit reference probability
+dmu_s^0=s^2 E exp(-sE)dE, with orthonormal polynomials p_j^0,
+and set
+
+ R_N(s,t;D)=sum_(j<N) int exp(-tE) (1-D/E)_+
+                                      p_j^0(E)^2 dmu_s^0(E).
+
+There is an exact finite-order comparison
+
+       theta R_N(s,t;D) <= T_N(W;s,t) <= T_N(E;s,t).              (1)
+
+For the lower bound work in any fixed polynomial basis of degree <N.
+Let A_W,A_E be its unnormalized Gram matrices for exp(-sE)W(E)dE
+and E exp(-sE)dE. Let B_W and B_D be its heat-form matrices with
+weights exp(-(s+t)E)W(E) and exp(-(s+t)E)(E-D)_+ respectively.
+Then A_W<=A_E and B_W>=theta B_D as positive matrices. Inversion
+reverses the first order. Positivity of the trace of a product of
+positive matrices therefore gives
+
+ Tr(A_W^(-1)B_W)>=theta Tr(A_W^(-1)B_D)
+                 >=theta Tr(A_E^(-1)B_D)=theta R_N.
+
+The upper bound in (1) is the monotone-weight interpolation in section
+8 of PhysicalWilsonHeatMomentsAndTheWeightedHardyInequality.txt,
+applied with lower edge zero. All normalizing constants cancel.
+
+The reference quantities in (1) have uniform square-root size:
+there are 0<c_(s,t,D)<=C_(s,t)<infinity such that for EVERY N>=1,
+
+       R_N(s,t;D)>=c_(s,t,D) sqrt(N),
+       T_N(E;s,t)<=C_(s,t) sqrt(N).                               (2)
+
+These constants involve only Laguerre parameter-one reference data.
+For completeness, the proved Christoffel-measure limit in section 6
+of the Hardy note gives
+
+ R_N/sqrt(N) -> (sqrt(s)/pi) int_D^infinity
+                 exp(-tE)(1-D/E) E^(-1/2)dE >0,
+ T_N(E;s,t)/sqrt(N) -> sqrt(s/(pi t)).
+
+The test for the first limit is continuous after multiplication by
+1+E and vanishes at infinity. Each finite R_N is strictly positive,
+already because its constant-polynomial summand is positive on E>D.
+The limits and finitely many initial values prove (2). This proof
+does not state an explicit numerical starting order for these purely
+reference constants. They do not contain an unknown Wilson gap.
+
+A positive physical heat supplies theta,D without a spectral gap:
+sigma([0,D])>=C(v)-exp(-vD), for any v>0. A uniform positive lower
+bound on C(v) across cutoffs thus supplies common theta,D. Such a
+uniform source receipt must be provided when asserting a uniform
+cutoff result; positivity separately at each cutoff is insufficient.
+
+2. Positive disintegration into actual physical Wilson states
+
+Introduce an auxiliary integration variable y>0, not an added Wilson
+field or a new interaction. For each j,y,l form the genuine vector
+
+ psi_(j,y,l)=sqrt(w_l y/G(s)) exp(-(s+t)y/2)
+                       p_j(H+y) exp(-(s+t)H/2) v_l.
+
+The polynomial is a finite spectral filter. Positive preparation makes
+each vector well-defined for arbitrary v_l in the Hilbert space.
+Tonelli and the convolution identity give exactly
+
+          sum_(j<N,l) int_0^infinity ||psi_(j,y,l)||^2 dy
+                                          =T_N(W;s,t).
+
+Divide the positive sum of their rank-one density operators by this
+quantity and call the resulting trace-one Wilson state Gamma_N.
+Every vector remains in the original vacuum complement. A restriction
+to gauge-invariant or center-neutral initial vectors is preserved.
+No assertion equates an auxiliary total-energy vector with a physical
+vector before this disintegration.
+
+The mean ORIGINAL physical energy is bounded at every N:
+
+ Tr(Gamma_N H) <= [-partial_t T_N(W;s,t)]/T_N(W;s,t)
+               <= [2/(e t)] T_N(E;s,t/2)/(theta R_N(s,t;D))
+               <= K_(s,t,D)/theta.                               (3)
+
+The first inequality discards the nonnegative auxiliary energy y.
+The second uses E exp(-tE)<=2 exp(-tE/2)/(e t) and (1).
+The last uses (2). It requires no knowledge of the mass threshold.
+The exact limiting mean total energy is M+1/(2t), obtained by testing
+E exp(-tE) in the same limiting measure; (3) is the finite-order
+bound needed to avoid an exchange of limits.
+
+3. Two-sided Wilson marks cost no derivative-order factor
+
+At a cutoff write M_a=exp(-aH). Let B be a measurable bad event on
+the middle cut, with multiplication projection chi_B, and suppose an
+actual two-sided Wilson argument proves
+
+                   ||M_a chi_B M_a|| <= p_a.                       (4)
+
+Then ||chi_B M_a||^2<=p_a. If 0<a<t/4, apply this to every vector
+in section 2, using its inverse one-tick heat. Positivity of H and
+of y gives
+
+ Tr(Gamma_N chi_B)
+   <=p_a T_N(W;s,t-2a)/T_N(W;s,t)
+   <=p_a T_N(E;s,t/2)/(theta R_N(s,t;D))
+   <=[K'_(s,t,D)/theta] p_a,                 EVERY N>=1.           (5)
+
+For the first ratio the true inverse heat multiplies by exp(aH),
+whereas replacing t by t-2a also multiplies by exp(a y); the latter
+only enlarges the positive integral. The domain is legitimate since
+s+t>2a and every filter has finite degree. Thus superpolynomial
+two-sided cap, curvature-frame or collar errors retain their original
+order uniformly over all these derivative orders. They are not
+divided by the norm of an individual high-order source.
+
+More generally, if A>=0 is a cut mark and ||M_a A M_a||<=C_A in
+the positive-form sense, the same proof bounds
+Tr(Gamma_N A)<=K'_(s,t,D) C_A/theta. Unbounded marks follow by
+monotone truncation when the displayed bound is available. All
+statements use the actual Perron-normalized Wilson transfer; neither
+its endpoint weights nor any conditional normalizer is replaced.
+
+4. What the existing Wilson Ward estimates now control
+
+An example is the source-uniform physical form estimate in sections
+1-3 of LocalWilsonActionDefectsAndTheTransferEnergy.txt. For a spatial
+cube D_L with n=L^3 sites, L comparable to b^30, its spatial score is
+A_D=-b sum_(x in D_L) s_p. For every finite-energy density matrix the
+proved form inequalities give, in the small-energy quadratic regime,
+
+ |Tr(Gamma_N A_D)/n+3/4|
+       <=delta_b+C sqrt(a L Tr(Gamma_N H)),
+ delta_b=C[epsilon_b+b k/L].
+
+Together with (3) this is a bound tending to zero uniformly in N
+on the stated weak-coupling trajectory, provided the common theta,D
+receipt is available. The condition for the quadratic regime is
+a L K_(s,t,D)/theta sufficiently small, which holds on that tail.
+The same averaging is valid for the electric score in its actual
+unitarily equivalent cut. This invokes the full physical-state form
+bound, not an unmarked Gibbs identity applied unchanged to |psi|^2.
+
+This removes a possible high-derivative normalization obstruction.
+It does not distinguish Gamma_N from the vacuum by a positive local
+action excess. The exact fixed-length Schwinger--Dyson equation in
+CovariantWilsonSheetWardAndJointAdjointCoercivity.txt retains the
+source-weighted term E[c_x s_x s_y^T], with
+c_x=s_x dot ((L_0s)_x-b_x). A lower spectral floor on L_0 cancels
+against this same c_x term. The local mean and marked-tail estimates
+above supply no signed, physical-distance bound on that complete term
+uniformly in these states. Such a bound, or an equivalent contraction
+of their actual neutral innovation, is still the missing Wilson input.
+No uniform order deficit or four-dimensional mass gap is proved here.

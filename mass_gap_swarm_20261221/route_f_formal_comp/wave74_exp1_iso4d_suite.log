@@ -1,0 +1,78 @@
+======================================================================================================================
+WAVE 74 EXP 1 — FULL `SYM79_ISO4D + REGPOLAR(0.05)` SUITE (FEEDING MH1Y, MH4N, & #258-#266)
+  EXP 1A: DETERMINISTIC LINEAR-ALGEBRA BENCHMARK (ZERO MC NOISE!) | EXP 1B: EMPIRICAL DIAGNOSTIC
+======================================================================================================================
+
+[PHASE 0: 4 IRONCLAD SELF-TESTS (ISO4D STENCIL/B4, NONLINEAR FD, EXACT 2D MIGDAL TI, WILD HAAR 52CH+ISO4D)]
+  [ST1_ISO4D_STENCIL_B4_AND_GRAD] range3=0.0e+00 sym=3.8e-15 cpx_null=1.8e-13 xi=1.1e-15 B4_iso=4.7e-15 col0=1.7e-08 H_iso(0)=1.72176 (>1.721!) -> PASS
+  [ST2_ISO4D_NONLINEAR_GRAD_FD] rel_fd(b10)=3.31e-10 rel_fd(b0)=1.33e-10 -> PASS
+  [ST3_2D_EXACT_TI_MIGDAL] SU2(b=3): TI=0.09751(0.00115) vs exact=0.09676 (0.65sig) | U1(b=2): TI=0.34483(0.00084) vs exact=0.34610 (1.52sig) -> PASS
+  [ST4_WILD_HAAR_52CH_AND_ISO4D] mom52(SU2/U1/O2)=(1.2e-16/1.4e-16/3.5e-17) | iso4d(SU2/U1/O2)=(4.6e-16/3.7e-16/3.7e-16) -> PASS
+  [PHASE 0 SUMMARY: 4/4 PASS in 5.3s]
+
+======================================================================================================================
+EXP 1A: DETERMINISTIC COMPLEX-STRIP (xi=1, 2, 4; L=16, 24) & REAL-SPACE PROPAGATOR (`SYM79_ISO4D + REGPOLAR(0.05)`)
+======================================================================================================================
+  [ISO4D_MH1Y_tree  xi_1.0 L24] real=0.43044 (||Gpr||=0.5000) | 1ax(d=1.0/1.2)=(0.05662/0.00821) | 4ax(d=0.5/m=0.25)=0.06224 (||Gpr||=2.5391)
+  [ISO4D_MH1Y_tree  xi_2.0 L24] real=0.86088 (||Gpr||=0.5000) | 1ax(d=1.0/1.2)=(0.13007/0.01905) | 4ax(d=0.5/m=0.25)=0.14448 (||Gpr||=2.5391)
+  [ISO4D_MH1Y_tree  xi_4.0 L24] real=1.72176 (||Gpr||=0.5000) | 1ax(d=1.0/1.2)=(0.35961/0.05578) | 4ax(d=0.5/m=0.25)=0.40914 (||Gpr||=2.5391)
+    >>> [ISO4D_MH1Y_tree] xi=4/xi=1 BOOST: real=4.000x | 1ax(d=1.0)=6.351x | 4ax(d=0.5)=6.574x (S*_RP14 was 7.25x!)
+  [REALSPACE ISO4D_MH1Y_tree  L=16 xi=4] ||b G_perp||_1=2.7706 | ||b G_gf||_1=2.3918 | ||b G_perp||_op=0.5000 | m_Green(dinf/sp/tm)=(1.2275/0.6676/0.6676) | wt_l1(0.2/0.4)=(10.93/198.85) | res=2.1e-15
+  [REALSPACE ISO4D_MH1Y_tree  L=16 xi=1] ||b G_perp||_1=2.7706 (xi-indep diff=8.88e-16!) | ||b G_gf||_1=6.9562
+  [REALSPACE ISO4D_MH1Y_tree  L=24 xi=4] ||b G_perp||_1=2.7990 | ||b G_gf||_1=2.4227 | ||b G_perp||_op=0.5000 | m_Green(dinf/sp/tm)=(1.0792/0.6083/0.6083) | wt_l1(0.2/0.4)=(13.89/1077.40) | res=2.2e-15
+  [ISO4D_MH1Y_b10   xi_1.0 L16] real=0.43044 (||Gpr||=0.5000) | 1ax(d=1.0/1.2)=(0.05662/0.00821) | 4ax(d=0.5/m=0.25)=0.06224 (||Gpr||=2.5391)
+  [ISO4D_MH1Y_b10   xi_4.0 L16] real=1.72176 (||Gpr||=0.5000) | 1ax(d=1.0/1.2)=(0.35961/0.05578) | 4ax(d=0.5/m=0.25)=0.40914 (||Gpr||=2.5391)
+    >>> [ISO4D_MH1Y_b10] xi=4/xi=1 BOOST: real=4.000x | 1ax(d=1.0)=6.351x | 4ax(d=0.5)=6.574x (S*_RP14 was 7.25x!)
+  [REALSPACE ISO4D_MH1Y_b10   L=16 xi=4] ||b G_perp||_1=2.7705 | ||b G_gf||_1=2.3916 | ||b G_perp||_op=0.5000 | m_Green(dinf/sp/tm)=(1.2275/0.6676/0.6676) | wt_l1(0.2/0.4)=(10.93/198.85) | res=1.8e-15
+  [ISO4D_kp12_tree  xi_1.0 L16] real=0.43044 (||Gpr||=0.5000) | 1ax(d=1.0/1.2)=(0.05663/0.00821) | 4ax(d=0.5/m=0.25)=0.06225 (||Gpr||=2.5423)
+  [ISO4D_kp12_tree  xi_4.0 L16] real=1.72176 (||Gpr||=0.5000) | 1ax(d=1.0/1.2)=(0.35994/0.05585) | 4ax(d=0.5/m=0.25)=0.40953 (||Gpr||=2.5423)
+    >>> [ISO4D_kp12_tree] xi=4/xi=1 BOOST: real=4.000x | 1ax(d=1.0)=6.356x | 4ax(d=0.5)=6.579x (S*_RP14 was 7.25x!)
+  [REALSPACE ISO4D_kp12_tree  L=16 xi=4] ||b G_perp||_1=2.7715 | ||b G_gf||_1=2.3915 | ||b G_perp||_op=0.5000 | m_Green(dinf/sp/tm)=(1.2274/0.6674/0.6674) | wt_l1(0.2/0.4)=(10.94/199.07) | res=8.9e-16
+  [EXP 1A done in 125.8s]
+
+======================================================================================================================
+EXP 1B-iii: 12^4 -> 6^4 1-STEP `WILSON + SYM79_ISO4D + REGPOLAR(0.05)` RUNNING (b = 1.50..12.0, SU2 vs U1 vs O2)
+======================================================================================================================
+  [ISO4D 12->6 b= 1.50] b_eff(SU2/U1/O2)=(0.4167(0.0053) / 1.9184(0.0233) / 1.8622(0.0225)) | db_SU2=+1.0833 | NA(U1/O2)=(+1.5017(0.0239) / +1.4456(0.0231)) | aniso(SU2)=+0.0309(0.0122) | OOB14=6.05%
+  [ISO4D 12->6 b= 2.00] b_eff(SU2/U1/O2)=(0.9054(0.0070) / 2.6753(0.0298) / 2.6824(0.0314)) | db_SU2=+1.0946 | NA(U1/O2)=(+1.7699(0.0306) / +1.7770(0.0322)) | aniso(SU2)=+0.1269(0.0097) | OOB14=14.70%
+  [ISO4D 12->6 b= 2.25] b_eff(SU2/U1/O2)=(1.3839(0.0141) / 3.0118(0.0249) / 2.9862(0.0234)) | db_SU2=+0.8661 | NA(U1/O2)=(+1.6279(0.0286) / +1.6023(0.0273)) | aniso(SU2)=+0.0824(0.0176) | OOB14=17.04%
+  [ISO4D 12->6 b= 2.50] b_eff(SU2/U1/O2)=(1.8937(0.0193) / 3.3747(0.0319) / 3.4464(0.0379)) | db_SU2=+0.6063 | NA(U1/O2)=(+1.4809(0.0373) / +1.5526(0.0425)) | aniso(SU2)=-0.1073(0.0284) | OOB14=13.53%
+  [ISO4D 12->6 b= 3.00] b_eff(SU2/U1/O2)=(2.7984(0.0198) / 4.0714(0.0323) / 4.1089(0.0296)) | db_SU2=+0.2016 | NA(U1/O2)=(+1.2731(0.0379) / +1.3106(0.0356)) | aniso(SU2)=-0.4360(0.0436) | OOB14=11.33%
+  [ISO4D 12->6 b= 4.00] b_eff(SU2/U1/O2)=(4.3972(0.0392) / 5.5081(0.0658) / 5.4754(0.0567)) | db_SU2=-0.3972 | NA(U1/O2)=(+1.1108(0.0766) / +1.0782(0.0689)) | aniso(SU2)=-0.9688(0.0561) | OOB14=9.36%
+  [ISO4D 12->6 b= 6.00] b_eff(SU2/U1/O2)=(7.4232(0.0338) / 8.5222(0.0793) / 8.3229(0.0520)) | db_SU2=-1.4232 | NA(U1/O2)=(+1.0990(0.0862) / +0.8997(0.0621)) | aniso(SU2)=-1.9150(0.1006) | OOB14=6.89%
+  [ISO4D 12->6 b= 8.00] b_eff(SU2/U1/O2)=(10.2198(0.0586) / 11.1393(0.1155) / 11.1901(0.1164)) | db_SU2=-2.2198 | NA(U1/O2)=(+0.9195(0.1295) / +0.9703(0.1303)) | aniso(SU2)=-2.6145(0.1432) | OOB14=5.89%
+  [ISO4D 12->6 b=12.00] b_eff(SU2/U1/O2)=(15.9282(0.0842) / 16.8256(0.1488) / 16.5801(0.1616)) | db_SU2=-3.9282 | NA(U1/O2)=(+0.8974(0.1710) / +0.6519(0.1822)) | aniso(SU2)=-3.9735(0.2196) | OOB14=4.43%
+  [EXP 1B-iii done in 76.7s]
+
+======================================================================================================================
+EXP 1B-i/ii: 8^4 -> 4^4 `WILSON + SYM79_ISO4D + REGPOLAR(0.05)` CONVEXITY, ACTION GAP, & #261 DEFECT DENSITY
+======================================================================================================================
+  [ISO4D 8->4 b=1.50] P_eq=  0.0% l_eq[min/med]=(-208.691/-73.446) | P_sad=  0.0% l_sad[min/med]=(-1099.639/-72.984) | b*dE/Vc=82.85(0.14) | |Gam|/Vc(.15/.30/.50/1.0)=(1.000/1.000/1.0000/1.0000)
+  [ISO4D 8->4 b=1.75] P_eq=  0.0% l_eq[min/med]=(-418.890/-56.018) | P_sad=  0.0% l_sad[min/med]=(-1236.664/-67.341) | b*dE/Vc=87.00(0.12) | |Gam|/Vc(.15/.30/.50/1.0)=(1.000/1.000/1.0000/1.0000)
+  [ISO4D 8->4 b=2.00] P_eq=  0.0% l_eq[min/med]=(-100.929/-34.983) | P_sad=  0.0% l_sad[min/med]=(-383.651/-43.938) | b*dE/Vc=87.56(0.15) | |Gam|/Vc(.15/.30/.50/1.0)=(1.000/1.000/1.0000/1.0000)
+concurrent.futures.process._RemoteTraceback: 
+'''
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/process.py", line 384, in wait_result_broken_or_wakeup
+    result_item = result_reader.recv()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/multiprocessing/connection.py", line 256, in recv
+    return _ForkingPickler.loads(buf.getbuffer())
+TypeError: __init__() missing 2 required positional arguments: 'eigenvalues' and 'eigenvectors'
+'''
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_f_formal_comp/wave74_exp1_iso4d_suite.py", line 611, in <module>
+    main()
+  File "/Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_f_formal_comp/wave74_exp1_iso4d_suite.py", line 562, in main
+    out_lists = list(pool.map(worker_iso4d_eq_chain, jobs))
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/process.py", line 559, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 608, in result_iterator
+    yield fs.pop().result()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 445, in result
+    return self.__get_result()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 390, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.

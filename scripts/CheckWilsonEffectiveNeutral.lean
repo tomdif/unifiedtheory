@@ -1,0 +1,21 @@
+import UnifiedTheory.Audit.WilsonEffectiveNeutral
+
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.purity
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.grid_recovery
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.coefficient_cost
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.short_grid_cost
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.factor_comparison
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.interpolation_cost
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.division_cost
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.small_pairs
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.fourth_tail
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.tail_element
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.tail_sum
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.four_weights
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.append_tail
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.absorb_tail
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.root_error
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.large_character
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.small_characters
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.alternative
+#print axioms UnifiedTheory.Audit.WilsonEffectiveNeutral.exponent_margin

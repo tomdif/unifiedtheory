@@ -1,0 +1,159 @@
+Adaptive spatial Wilson measurements after removal of high-sign clusters
+18 November 2026. Work at the finite spatial regulators described in
+BinaryWilsonSourcesAndConditionedCubeSigns.txt, sections 9-11. Let
+p=c_* beta^(-3/2), c_*>0. A query reads the wrong Bianchi sign of one
+oriented spatial cube at the time cut. Sites may be chosen anywhere
+on the physical torus. Only previously returned signs and their labels
+can influence future queries. Locations, number of queries, and readout
+may all depend on the regulator. A repeated request to the same site
+returns the same stored bit and does not count as a fresh query.
+
+The main conclusion is that every centered cut observable read this
+way has uniformly vanishing normalized heat correlation at a fixed
+positive physical time if p times its query count is tight in the
+actual vacuum. This holds even when the readout is large on rare
+transcripts, or the algorithm has no deterministic bound on its work.
+It applies also in the BOTH-halves cluster-restricted transfer's
+own Perron law. Independent Wilson copies are allowed, including
+adaptive choices of which copy to inspect next.
+
+1. Exact individual transcript prices
+
+Put P=1_[0,E](H), E=a^(-1/2), and rho=floor(beta^(1/16))^2. For a
+deterministic set of j>=1 cubes in one slice, let Q_y indicate an
+entire specified pattern. Fix B,K. Uniformly over j p<=B suppose
+y has k<=K hits, all at mutual distance >rho. Write
+                    pi_y=p^k(1-p)^(j-k).
+The following relative bounds hold, with d_(B,K)->0 on the fine tail:
+
+  k>=1: ||P(Q_y-pi_y)P||<= d_(B,K) pi_y;
+  k=0:  ||P(Q_y-pi_y)P||<= d_(B,K) j p pi_y.                      (1)
+
+For j p bounded away from zero these follow by (7) in
+PoissonBianchiCubeDefectsAndTheVacuumClock.txt, taking subsequences
+of j p and using uniformity over states and placements. For j p->0
+each specified single hit has probability p(1+o(1)). For the event
+of at least one hit, Bonferroni bounds the pair correction by
+O(j^2 p^2)+j o(p): fixed-neighbor pairs cost o(p) by (6) there,
+and all remaining pairs cost O(p^2) by the uniform separated-face
+kernel bound. This proves the improved zero-hit price. With k>=1,
+the joint prescribed hits cost (1+o(1))p^k. The finitely many sites
+within the fixed contact range of an anchor cost o(p^k) jointly
+with those anchors by the same (6); an extra site outside that
+range costs O(p^(k+1)), even close on the longer scale rho. Thus
+for j p->0 all other hits can be excluded with relative error o(1).
+Uniformity along all sequences and self-adjointness prove (1).
+
+For one copy truncate a deterministic adaptive policy at B/p queries,
+padding or extending it with fresh observations if convenient. Each
+possible terminal path is precisely a prescribed full pattern along
+the deterministic queried sites on that path. Under the reference
+law, each fresh response is an independent Bernoulli(p) sign. With
+probability tending to one as K grows, at most K hits occur: the
+count is dominated by Binomial(floor(B/p),p). Up to the Kth hit the
+number of distinct future queries within rho of previously observed
+hits is at most C K rho^3. These are predictable steps, so the
+probability of any hit at such a step is <=C p K rho^3=o(1).
+When there are at most K hits and no close pair, every terminal path
+has relative price (1) uniformly. Summing over these good paths and
+bounding the remaining true and reference masses by their complements
+gives, at fixed B,
+
+ sup_(psi in P, policies) TV(Law_psi(transcript),Law_ref(transcript))
+                          ->0.                                     (2)
+
+One may first take a limsup at fixed K, then send K to infinity.
+The conclusion concerns the all-site joint law in ONE Wilson copy.
+It assumes neither independence across spatial sites nor computational
+limits on how the next query is selected from the previous outcomes.
+
+2. The correct vacuum after removing clusters; arbitrarily many copies
+
+Let T=M^(2l) be the original transfer normalized by its vacuum with
+2la tending to s>0. Also consider the actual retained Q=S* S/||S||^2
+of section 11 of the binary-sources note, where the large high-
+posterior-sign clusters in each buffered half have been removed.
+Both are compact nonnegative self-adjoint Markov-transfer operators
+after their respective Perron transforms. Before this transform they
+act on the same gauge-invariant Haar Hilbert space. We have
+||Q-T||<=epsilon_a=o(a^m) for every fixed m. Set
+ b=epsilon_a+exp(-2laE), kappa=sqrt(b), and Q'=1_[kappa,1](Q).
+Then
+            ||(1-P)Q'||<= ||(1-P)Q||/kappa<=sqrt(b).
+This uses the bounded inverse of Q on Q', and requires no separation
+between its first two levels. Every Q'-state lies within O(sqrt(b))
+of a unit P-state. Consequently (1) also holds on Q', with another
+d_(B,K)->0: the added absolute compression error is O(sqrt(b)),
+negligible compared to p^K for fixed K, and also compared to j p
+when k=0 and j>=1. In particular the true new Perron vector is included.
+For T one simply keeps the original P.
+
+The same argument gives (2) if a bounded-query policy interrogates any
+number n of independent Wilson copies, permitted to select its next
+site AND copy using replies from all copies. Indeed on each good
+terminal path let j_i count distinct sites and k_i hits in copy i.
+Its projection is the product of the individual Q_y. On the tensor
+product of the single-copy low subspaces (P or Q'), each positive
+compressed pattern factor is bounded above and below by its reference
+probability times 1 plus or minus the relative error in (1).
+Copies with j_i=0 have exactly identity. At most K copies have hits.
+For all the other copies the total relative error is at most
+d_(B,K) sum_i j_i p<=B d_(B,K). Multiplying the inequalities proves
+relative convergence uniformly in n even on entangled input vectors
+in this tensor subspace. The earlier proof excluding close hits uses
+the same C K rho^3 bound for near queries made within the SAME copy.
+The vacuum reference remains independent Bernoulli bits on fresh
+queries. Thus (2) holds in these tensor subspaces without a factor n.
+
+Finally allow an arbitrary stopping time, subject only to tightness
+of p times the number of distinct queries in the vacuum under test,
+uniformly along the cutoff limit. Bounded expectation on this scale
+is sufficient. The event of continuing beyond floor(B/p) queries is
+already determined by the truncated transcript. By (2) its probability
+in every unit vector of the tensor subspace and in the reference law
+is bounded by its vacuum probability plus o_B(1). Full and truncated
+transcripts agree, with a terminal flag, on the complement of that
+event. Sending first the mesh to zero and then B to infinity gives a
+common reference law with uniform transcript TV error delta_a->0.
+This argument also permits procedures which read the whole lattice
+only on exceptional paths.
+
+3. Relative heat of rare centered readouts
+
+Let P_0 be the tensor subspace above and phi any unit vector in it.
+For unit u in P_0 orthogonal to phi, write q_phi,q_u for their actual
+transcript probabilities and A_y=<u,Q_y phi>. Polarizing the four
+superpositions of these two vectors bounds sum_y |A_y|<=C delta_a.
+Also |A_y|^2<=q_phi(y) q_u(y) by pointwise Cauchy-Schwarz. As in
+LocalMagneticWilsonAlgebraInEverySlowState.txt section 5, split at
+q_u<=2 q_phi. On that part |A_y|^2/q_phi<=sqrt(2)|A_y|, and the sum
+on the rest is <=sum_(q_u>2q_phi) q_u<=2||q_u-q_phi||_1. Hence
+sum |A_y|^2/q_phi<=C delta_a, with zero terms at q_phi=0. For every
+square integrable readout v=(F-E_phi F)phi, weighted Cauchy-Schwarz
+and the exact orthogonality <phi,v>=0 give
+
+                      ||P_0 v||^2 <= C delta_a ||v||^2.             (3)
+
+No lower bound on individual transcript probabilities is required.
+In particular take phi to be the product of the actual chosen Perron
+vectors and let K_s be the appropriate product transfer (T or Q) at its
+physical clock. On the orthogonal complement of P_0 its norm is at
+most exp(-2laE) for T, or kappa for Q, since at least one tensor
+factor lies in the high-energy part. For every such centered v,
+
+      0<=<v,K_s v>/||v||^2 <= C delta_a + max(kappa,exp(-2laE)).    (4)
+
+At this cut a balanced event has disagreement tending to one half;
+for an event of arbitrarily small positive probability its normalized
+escape Pr(A_0,A_s^c)/(Pr(A)(1-Pr(A))) tends to one. Both use the
+true Perron-normalized path or chain and the same spatial decision
+rule at the two times. Shared auxiliary randomness across times
+would supply extraneous information and is not part of the test.
+
+Consequently an observation using only these cube signs that retains
+a positive normalized physical heat correlation must, along a
+subsequence, use more than every fixed multiple of beta^(3/2)
+distinct queries with nonvanishing chance in the actual vacuum.
+Alternatively a source may use the unobserved Wilson fields. These
+restrictions leave open the disagreement of a general full-slice
+cut and the mass gap of the original continuum theory.

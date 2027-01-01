@@ -1,0 +1,168 @@
+Small boxes, local observables and transfer to the matched Wilson ensemble
+18 November 2026
+
+1. A finite-volume bound at the separation of the observations
+
+Use the original positive SU(2) Wilson measure throughout. Write F(j)
+for log partition per lattice site on the j^4 torus at the same mesh
+a and bare coupling. Take h=K l, K an even integer at least 4, with
+h dividing the outer cube side N. Put d=l^4 [F(l)-F(N)]. Take l>=3.
+For a single cell of side h/2 the actual marginal on N^4 has relative
+entropy at most h^4[F(h)-F(N)]<=K^4 d against the marginal on h^4.
+This is the chessboard comparison in LocalSignedWilsonSourcesUnder-
+CubePressureComparison.txt, section 1, with directional pressure
+monotonicity. In particular this compares the full local observable
+including the gauge links in its interior.
+
+Normalize the transfer on the h^3 spatial box by its Perron eigenvalue
+and call it T. Write Z_j=Tr T^j, let Pi project onto the unique Perron
+vector, and put R_j=T^j-Pi. On this box one has
+
+  log Z_l <= 2 log Z_l-log Z_(2l)
+           = 2 l h^3 [F(l,h,h,h)-F(2l,h,h,h)] <= 2 K^3 d.        (1)
+
+The middle F values are the rectangular log partitions per site.
+The first bound uses Z_(2l)<=Z_l. The last bound compares each
+side separately, with N>=h>=2l. Thus r=exp(2 K^3 d)-1 bounds Tr R_j
+at j>=l. At any positive g, the spectral theorem gives
+||R_g||<=min(1,r^(g/l)), also when g<l.
+
+Let two real spacetime observations B and C have absolute values <=1
+and fit together in that cell. Suppose their time supports lie in
+disjoint slabs separated by empty gaps g and k around the small
+period, k>=l and g>0. The associated insertion kernels have operator
+norm <=1 since their absolute kernels are dominated by the empty
+slab kernel with its original Perron normalization. This also holds
+for thick observations involving temporal links. With b0 and c0
+their vacuum expectations on the small spatial box, replace T^k by
+Pi in the joint trace at cost <=Tr R_k. In the resulting rank-one
+trace replace T^g by Pi at cost <=||R_g||. Division by Z_h costs
+at most r in the comparison to b0 c0. Each single expectation
+differs from b0 or c0 by at most 2r. Pinsker on the cell bounds each
+of the three outer-to-small expectation differences by 2 sqrt(K^4 d/2).
+Hence
+
+ |Cov_(N^4)(B,C)| <= 3 K^2 sqrt(2d) + 6r + min(1,r^(g/l)).       (2)
+
+Constants depend on the ratio K of the two SMALL sizes. There is no
+ratio N/l. One can intersect the right side with 1 by Cauchy--Schwarz.
+Both (1) and (2) concern finite integrals and require no continuum
+construction. For example, along commensurate outer tori, an estimate
+of d with rate exp[-m a l+o(a l)] at arbitrarily large physical
+lengths a l suffices for exponential decay of bounded local sources.
+Keep the physical gap a g between the source supports fixed first.
+Taking the ordered large-length limit in (2) leaves exp(-m a g).
+It is enough to use a sequence of such lengths. To identify a mass
+gap from these inequalities, centered bounded-source OS vectors
+on which the limits hold must be dense in the physical Hilbert space.
+
+2. Identifying Perron expectations with sublinear cube excess
+
+There is another application when a uniform physical gap m>0 can
+be proved on only the comparison boxes h^3. Assume this as a
+separate input in this section. For a sequence with a l tending
+to infinity assume d=o(a l) in the physical units used for time.
+The argument works as an ordered estimate with the mesh limit
+at fixed lengths first, whenever the required limits and bounds
+hold there. Total cube excess may diverge under this hypothesis.
+
+Consider any real gauge-invariant path test B with |B|<=1 and
+fixed compact physical support. Take a block of b time steps with
+a b bounded above and bounded away from zero, containing B. Its
+unperturbed normalized transfer is S=T^b. Write Omega for its Perron
+vector, B0 for its stationary expectation and q<1 for a common bound
+on ||S-Pi|| (one may use exp(-m a b)). Tilt this one slab by
+exp[v(B-B0)] to get the real integral operator S(v). Then uniformly
+in these boxes, for sufficiently small |v|,
+
+                       ||S(v)|| <= exp(C_q v^2).                   (3)
+
+Indeed S(v)=S+vJ+U(v) with <Omega,J Omega>=0 and ||J||<=2.
+The pointwise exponential remainder and domination by the empty
+kernel give ||U(v)||<=2 exp(2) v^2 for |v|<=1. Decompose unit
+left and right vectors along Omega and its orthogonal complement.
+The absolute bilinear pairing with S+vJ is bounded by the norm
+of the real symmetric two-by-two matrix whose diagonal is
+(1,q+2|v|) and off-diagonal is 2|v|. For 2|v|<=(1-q)/2 its
+largest eigenvalue is at most 1+8v^2/(1-q), by the quadratic
+formula. This proves (3) even if B lacks reflection symmetry.
+
+Place M successive copies of this b-step slab in a single h/2
+cell, e.g. M=floor(l/b) for large l. Their sum Y of centered
+observations is a genuine test of the cell marginal. On the
+comparison h^4 torus its moment-generating function satisfies
+
+ log E_h exp(vY) <= C_q v^2 M + 2 K^3 d.                           (4)
+
+In the numerator use |Tr[S(v)^M T^(h-bM)]|<=||S(v)||^M Z_(h-bM)
+and (1). The denominator Z_h>=1. On the outer torus time
+translation gives E_N Y=M(E_N B-B0). Apply the entropy variational
+inequality to both signs of v, using the very same local marginal:
+
+  |E_N B - B0| <= C_q |v| + (K^4+2K^3)d/(M |v|).                (5)
+
+For each fixed support, M is proportional to a l in physical units.
+When d/M->0 the RHS tends to zero by optimization or successive
+limits. This identifies every such local expectation with the
+stationary expectation on the smaller spatial volume. It also
+applies with B a product of two bounded sources at any FIXED
+physical separation by choosing a sufficiently wide b. On the
+stationary comparison chain the connected expectation is bounded
+by exp(-m a g) across g empty steps by kernel domination and the
+assumed gap. Apply (5) to both singles and their product, take
+the large-length limit at each fixed separation, then increase
+the separation. This gives the same bound on the matched
+ensemble. Under the same OS identification and dense bounded-core
+hypotheses as in section 1 the reconstructed centered Hamiltonian
+has gap at least m. In particular the periodic vacuum probability
+can tend to zero. Equations (1)-(5) do not substitute that
+probability for a test of the source. If only unbounded calibrated
+sources are known to be dense, a bounded-core approximation or
+adequate separated-moment estimates are still required.
+
+For center-neutral local observations the uniform physical gap in
+this argument is needed ONLY in the neutral sector of the comparison
+box. Let P0 be the average of the eight spatial center flips.
+The tilted insertion commutes with these flips. For real v its
+kernel is pointwise nonnegative, even when B takes both signs.
+Every twisted trace of S(v)^M T^(h-bM) is a positive Wilson integral
+with one twisted closing boundary. The identity twist is among
+them, giving the full trace at most eight times the neutral trace.
+Use (3) on P0 alone, bounding the neutral trace of the residual
+empty transfer by (1). This adds log 8 to (4) and to the numerator
+in the last term of (5), independently of M. The Perron vector
+is neutral by uniqueness and positivity. On its stationary chain
+a contractible gauge-invariant insertion connects it only to
+neutral states. Thus the final correlation estimate needs the
+same restricted gap.
+
+At the running Wilson coupling the small-box physical spectral
+floor and sublinear excess at increasing physical lengths both
+remain to be proved. The normalization in (5) is time length,
+not the four-volume of a box.
+
+3. A positive four-rectangle test for sublinear excess
+
+On N=2^J l write m=2^j l, 0<=j<J. Double the sides of each m^4
+cube one direction at a time. At step i (from 0 to 3) there are
+i transverse sides 2m and 3-i transverse sides m. Normalize the
+m-step transfer in the direction being doubled to a unit-trace
+thermal state rho_(i,m). Multiplying its log partition per site
+difference by m^4 gives exactly 2^(-i-1) H2(i,m), where
+H2=-log Tr(rho_(i,m)^2). This follows by subtracting log Z_(2m)
+from twice log Z_m on the unchanged transverse geometry. Telescoping
+across directions and then sizes yields the exact identity
+
+ d = sum_(0<=j<J) 16^(-j) sum_(0<=i<4) 2^(-i-1) H2(i,2^j l).
+
+These are nonnegative terms, so cancellations between sizes cannot
+lower the result. The all-sector entropy differs from its neutral
+counterpart by an amount between -log 8 and 2 log 8: both the m
+and 2m traces lie between their neutral traces and eight times
+those traces, by positivity of the twisted integrals. Thus it
+suffices, for example, to bound the four neutral collision entropies
+by C[1+(a m)^alpha] with fixed 0<=alpha<1 uniformly on these
+boxes and meshes. The geometric sum then gives d=o(a l) as the
+physical side grows. The neutral comparison-box spectral floor
+is a distinct required input. No phase-space bound of this size
+for the actual infrared Wilson tori has been verified here.

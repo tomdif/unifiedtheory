@@ -1,0 +1,236 @@
+One physical clock and a radial spatial displacement test for the mass gap
+18 November 2026. Work in a relativistic reconstructed phase with vacuum,
+forward energy-momentum spectrum and boost covariance, in units c=1.
+
+1. A positive observable with a known gapless value
+
+Fix t>0 and sample a spatial translation X independently with density
+
+             h_t(x)=t/[pi^2(t^2+|x|^2)^2]  on R^3.
+
+Its characteristic function is exp(-t|p|). For example, subordinate
+the centered heat kernel of variance 2s in each coordinate by the
+density t exp(-t^2/(4s))/(2 sqrt(pi) s^(3/2)) on s>0. Integrating the
+spatial density gives h_t, and integrating its Fourier transform gives
+exp(-t|p|). Write S_t for the average of the unitary translations.
+For any source vector u the following positive heat Gram is measurable
+by spatially displacing its complete source and retaining its time clock:
+
+ D_t(u) = (1/2) E_X ||(I-U(X)) exp(-tH/2)u||^2
+        = <u,exp(-tH)(I-S_t)u>.                                    (1)
+
+Write m for the infimum of invariant masses of the nonzero four-momenta
+in the spectral support. In a nontrivial Lorentz-covariant phase this
+is also the infimum of the positive energies. Vacuum contributions to
+(1) vanish. The sharp constant for (1) divided by ||u||^2 is
+
+ d(tm) = max_(x>=0) (1-exp(-x)) exp(-sqrt(x^2+(tm)^2)).             (2)
+
+The upper bound follows by taking x=t|p| in the joint spectrum. For
+the lower bound choose spectral masses tending to m, rotate and boost
+to any prescribed nonzero |p|, and take spectral neighborhoods. This
+works also when m=0 is only an accumulation point of timelike masses.
+Norm continuity of the multiplier and its decay at infinity give (2).
+For nonzero m the maximum is strictly below d(0)=1/4. For m=0,
+y=exp(-x) gives y(1-y), maximized at x=log 2. Evaluating (2) at
+this same x gives an explicit consequence of any uniform improvement:
+
+ D_t(u)<=q ||u||^2/4 for all u, 0<q<1, implies
+        m >= sqrt( [log(2/q)]^2 - [log 2]^2 )/t.                    (3)
+
+The deficit on each momentum, with p=|p| and y=exp(-tp), is exactly
+
+  1/4-exp(-tE)(1-y)
+       =(y-1/2)^2 + y(1-y)[1-exp(-t(E-p))].                         (4)
+
+Thus a sequence saturating 1/4 must approach both t|p|=log 2 and
+t(E-|p|)=0 in spectral probability. Indeed the first term controls
+the complement of every neighborhood of the sphere. In that
+neighborhood y(1-y) is bounded below, so the second controls the
+probability of any fixed positive excess energy. The converse follows
+by bounded convergence in probability. Equation (4) specifies where
+a dynamical estimate must act, including in a phase without a massless
+one-particle pole.
+
+2. Reduction to cubic-invariant sources on an ordinary Wilson circle
+
+The supremum in (2) is unchanged on the invariant subspace of the
+finite group of proper spatial cubic rotations. To see this choose
+the packet for the lower bound with generic direction at nonzero |p|.
+Its 24 rotated momentum neighborhoods can be taken disjoint. For a
+unit vector supported in the packet the normalized sum of its 24
+rotates then has norm one (coefficient 1/sqrt(24)). Every summand
+gives the same radial Gram, and their off-diagonal Grams vanish.
+This works for arbitrary internal spin or helicity. Averaging a dense
+complete source class over this finite group gives a dense class in
+its invariant subspace; each finite source still has compact support.
+Thus it suffices to prove (3) for cubic-invariant centered sources.
+Choosing one particular cubic-invariant field does not imply density.
+
+On a matched lattice time circle, start with each complete buffered
+source F and form its positive-half translate in time by t/2, rounded
+to ticks when necessary. Take the difference of this shifted source
+and its whole spatial translate, and its squared norm in the original
+two-boundary Gram. For each fixed finite spatial quadrature this is
+a positive same-circle quantity. In the ordered limits of the granted
+construction these norms give the quadrature for (1). Cubic averaging
+at the source uses rotations of the original lattice. This argument
+uses the joint forward cone only after continuum reconstruction.
+
+The positive quadrature can approximate the limiting operator in
+norm uniformly in u. Move the Cauchy tail |X|>R to zero and round the
+remaining samples to a finite grid within distance h. The tail
+probability is <=4t/(pi R). The integrand as a quadratic-form operator
+is exp(-tH)(I-Re U(X)), of norm <=2. The rounding changes its norm
+by at most h sup_{E>=0} E exp(-tE)=h/(et), since |P|<=H. The total
+error is therefore <=8t/(pi R)+h/(et). Averaging the same discrete
+rule over the 24 cubic rotations preserves this bound and positivity.
+Any strict physical improvement larger than this error at one fixed
+grid would suffice, with (3) applied after adding the error.
+
+3. What the existing Wilson magnetic estimate gives
+
+In the stationary Wilson transfer at spacing a, let V_a be the
+centered mesoscopic color-singlet magnetic square of section 4 of
+ConditionalWilsonWallsDetectAnInteriorMagneticSquare.txt. For every
+normalized input psi in a fixed energy band that estimate places a
+vanishing fraction of ||V_a psi||^2 below ANY fixed physical energy
+B. For any independent displacement probability, the positive
+difference Gram of (1) at a fixed positive clock, divided by this
+output norm squared, is bounded by
+
+       2 ||1_[0,B](H_a)V_a psi||^2/||V_a psi||^2 + 2 exp(-t B).
+
+First take the fine-mesh limit, then B to infinity. The ratio tends
+to zero uniformly over these inputs. The same Wilson estimate bounds
+||V_a P_E||, so epsilon_a=||exp(-tH_a/2)V_a P_E|| tends to zero for
+every fixed input energy cutoff E. This controls superpositions with
+arbitrarily many terms. For instance let
+
+       z_a=sum_j c_j U_j exp(-s_j H_a) V_a P_E psi_j
+
+where s_j>=0 and U_j are spatial translations or cubic rotations.
+If sum_j |c_j| ||psi_j|| <= C ||z_a||, the Gram divided by ||z_a||^2
+is <=2 C^2 epsilon_a^2, by the triangle inequality. Normalized
+superpositions with a positive limiting Gram require a diverging
+ratio of preparation cost to output norm. The estimate applies to
+any absolutely convergent series satisfying the same cost bound.
+This is a strict bound for genuine gauge-invariant Wilson preparations
+in their own norms. The
+preparations carry energy of order 1/(a r), where r is the smearing
+radius in sites. The proof gives no uniform control after projecting
+their outputs to bounded energy and renormalizing. The full radial
+estimate (3) requires a positive deficit also on normalized vectors
+in the shell (4).
+
+4. A single spatial displacement suffices on cubic-invariant sources
+
+Spatial quadrature can be eliminated entirely by recalibrating the
+test on the same cubic-invariant source class. Set d=sqrt(3)t and use
+one coordinate direction on the original source:
+
+       B_t(u) = (1/2)||(I-U_1(d)) exp(-tH/2)u||^2.
+
+On every cubic-invariant vector this equals the mean over the three
+coordinate directions. The latter is a positive invariant operator
+with multiplier exp(-tE) sum_j(1-cos(d p_j))/3. On the reconstructed
+phase its sharp constant, even on cubic-invariant vectors alone, is
+
+  b(tm) = max_(0<=x<=pi) (1-cos x) exp(-sqrt(x^2+(tm)^2)).         (5)
+
+For the upper bound replace each d p_j by its representative in
+[-pi,pi]. This can only lower the Euclidean norm of the momentum and
+leaves the cosines unchanged. The function w -> 1-cos(sqrt(w)) is
+concave for 0<=w<=pi^2. Indeed its second derivative has the sign
+of z cos(z)-sin(z), z=sqrt(w), nonpositive by integrating -z sin(z)
+from zero. Jensen's inequality bounds the mean by 1-cos(x), where x
+is the root mean square of the three folded components. Then tE is
+at least sqrt(x^2+(tm)^2). For the lower bound choose near-threshold
+spectral masses and choose momenta along a body diagonal with equal
+component magnitudes x/d. One can approach the diagonal by generic
+directions before averaging 24 disjoint packets as in section 2.
+This proves (5) without restrictions on the spin of the excitations.
+Real invariant Wilson tests suffice when complex conjugation preserves
+the physical Gram, since the norms of real and imaginary parts add.
+
+At m=0 the unique maximum is x=pi/2 and b(0)=exp(-pi/2), obtained by
+differentiating (1-cos x)exp(-x). A positive mass strictly lowers
+the maximum by continuity on the compact interval. Conversely,
+evaluating (5) at pi/2 gives the numerical lower bound
+
+   B_t(u)<=q exp(-pi/2)||u||^2 for EVERY centered cubic-invariant u
+     ==> m >= sqrt( [pi/2+log(1/q)]^2 - [pi/2]^2 )/t,   0<q<1.    (6)
+
+On the original Wilson circle the numerator is a single positive
+two-boundary Gram, with the time shift t/2 and spatial difference d
+rounded to ticks. Use the original centered source Gram for the
+denominator. The inequality is required in the ordered limits for a
+dense invariant physical source class. Fixed finite sources and
+their rotations suffice to define each limiting Gram. This test has
+no spatial integral, no long-time fit, and no mass cutoff to remove.
+
+The ultraviolet clock tests in
+MesoscopicWilsonSaturationOfTheRadialPoissonClock.txt use clocks
+tending to zero in physical units. A mass m would lower the sharp
+calibration (5) by at most
+
+   b(0)-b(tm) <= exp(-pi/2)[1-exp(- (tm)^2/pi)].
+
+This follows by evaluating (5) at pi/2 and
+sqrt((pi/2)^2+z^2)-pi/2 <= z^2/pi. Leading saturation as t tends
+to zero therefore accommodates every fixed positive physical mass.
+
+5. Iterating the finite comparison on fixed sources
+
+Let W be the mean of the six translations by +/-d along the three
+axes, and set A=exp(-tH)(I-W). It is a positive bounded operator
+commuting with cubic rotations. On invariant vectors its quadratic
+form is B_t. For any centered dense invariant source family, it is
+sufficient that for each member u
+
+         limsup_(n to infinity) ||A^n u||^(1/n) <= q exp(-pi/2)      (7)
+
+with the same q<1. The spectral theorem identifies the left side
+with the top of the support of the A-spectral measure of u, for
+u nonzero. Its spectral projection above the bound therefore kills
+a dense span. This proves the uniform norm estimate in (6) without
+a common source prefactor or a uniform onset time.
+
+There is an explicit original-source test for the norm in (7).
+Start a lazy random walk Z on the integer cubic lattice, staying
+put with probability 1/2 and taking each unit step with probability
+1/12. Then
+
+ ||A^n u||^2 =
+   2^(2n) E[(-1)^(Z_1+Z_2+Z_3)
+                 Re <u,exp(-2ntH) U(d Z)u>],      Z=Z_(2n).        (8)
+
+Each move changes integer parity. Thus (I-W)/2 is exactly the
+signed one-step translation average, and multiplication gives (8).
+At every fixed n this uses finitely many displaced copies of the
+same compact primitive and a single time separation. Its ordered
+Wilson limit precedes the n-th root and n to infinity. The signed
+mean is nonnegative; taking absolute values before the average
+discards its cancellations.
+
+The polynomial decay estimate alone misses (7), even on this test.
+For example in the one-particle massless scalar theory in three
+space dimensions choose a real radial smooth compact spatial
+smearing with Fourier transform nonzero at zero and on the sphere
+|p|=pi/(2t). A sufficiently narrow nonnegative radial bump has
+these properties. Its heat signal decays as a positive multiple of
+time^(-2), but ||A^n u||^2 is asymptotic to a positive multiple of
+exp(-pi n) n^(-3/2). To verify the latter, in z=d p coordinates
+the multiplier is g=exp(-|z|/sqrt(3))(1-sum cos(z_j)/3). Equation
+(5), strict concavity inside the first lobes and the folding step
+give its only maxima: the eight points z_j=+/-pi/2. There the
+Hessian of log g has eigenvalue -1/3 along z and -2/(3pi) on its
+orthogonal plane. The physical spectral density is smooth and
+positive in these neighborhoods. The ordinary Gaussian rescaling
+of each neighborhood by sqrt(n) gives the stated power, and the
+complement has strictly smaller supremum. Thus even an algebraic
+improvement on the iterated benchmark can occur at zero mass. The
+Yang--Mills question in (7) is a strict change of exponential rate.
+
+The fixed-clock multiplier calculations in sections 2 and 4 have
+numerical checks in scripts/probe_yang_mills_physical_exterior_translates.py.

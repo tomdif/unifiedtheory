@@ -1,0 +1,22 @@
+import UnifiedTheory.Audit.WilsonVelocitySymbolChecks
+
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.omit_two
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.transverse_pair
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.diagonal_loss
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.alias_positive
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.principal_loss
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.product_identity
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.principal_product
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.principal_whole
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.principal_comparison
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.small_t
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.large_t
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.surplus
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.transverse_norm
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.margin
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.damping_split
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.rank_one_null
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.lift_diag
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.gram_cross
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.dual_bridge
+#print axioms UnifiedTheory.Audit.WilsonVelocitySymbolChecks.price_recovery

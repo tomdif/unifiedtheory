@@ -1,0 +1,430 @@
+Spatial graph decisions and a sum of electric responses for the Wilson transfer
+19 November 2026
+
+On a finite spatial three-torus use the original isotropic SU(2) Wilson
+transfer with coupling b>=1, infinite time and spacing a. P denotes its
+stationary Markov transform on physical cut functions in L²(pi), P1=1.
+The physical Hamiltonian is -log(P)/a. All lengths of paths below count
+fine edges. There are two estimates. The first concerns every invariant
+decision on a prescribed spatial graph, including functions of relative
+color orientations. The second gives a one-tick heat-loss bound for every
+smooth cut function. Neither estimate establishes a continuum mass gap.
+
+1. A test on any spatial graph of controlled cycle rank
+
+Let H be a deterministic embedded fine-link graph, possibly disconnected,
+and r=|edges|-|vertices|+#components its cycle rank. Assume r>=1. For a
+measurable, gauge-invariant set D of cuts with 0<pi(D)<1 put
+eps_D=-log ||1_D P 1_D||. Write Q_D for its stationary confined path
+law. Use the aligned tori of LocalWilsonActionDefectsAndTheTransferEnergy.txt,
+(23), and require the shortest spatial period to exceed b^(1/4).
+For every decision A measurable on the gauge orbit of H, put
+
+  err(A) = Q_D(X_0 outside A) + Q_Dc(X_0 in A).
+
+There are absolute constants (for a fixed allowed microscopic tiling)
+such that, when both epsilons are at most one,
+
+  err(A) + 2(r+1)(eps_D+eps_Dc)
+      >= (1/2) exp[-C b^(3/4) r log(2+r) log log(3+r)].           (1)
+
+For D itself readable on H, err(D)=0. For a real transfer eigenfunction
+with eigenvalue exp(-e) whose sign partition is so readable, each
+epsilon is at most e by the positive- and negative-part Rayleigh bounds.
+This gives a lower bound on e of the right side of (1) divided by
+4(r+1), also when e>1 after decreasing the constant. In particular,
+if b is comparable to log(1/a) and
+
+             r log(2+r) log log(3+r) = o(b^(1/4)),                 (2)
+
+then e/a goes to infinity. The graph can contain arbitrarily long
+winding paths and arbitrarily many edges. For r=0 its invariant orbit
+record is constant. The sign hypothesis concerns the full eigenfunction.
+Small error decoders can instead be tested directly with (1).
+
+Two finite-cut inputs from ConfinedWilsonPathsAndLocalNodalPartitions.txt,
+sections 1-4, are used. Refresh any subset of links on the central cut,
+retaining the neighboring cuts and temporal links, from its ordinary
+Wilson conditional law. Under either Q, the full joint law changes in
+total variation by at most 1-exp(-2 eps)<=2 eps. Indeed the confined
+conditional is the ordinary one restricted to the central cut staying
+in its set. Its mean conditional entropy is at most 2 eps by the
+stationary Doob path density over the two transitions. Also,
+
+                     E_Q[b (1-Re U_p)] <= C                       (3)
+
+for every individual spatial or temporal face if eps<=1. Here Re is
+the scalar quaternion part. This uses the fixed-cell marked-slab
+estimate (23), positivity when deleting confinement indicators and
+division by the fixed-length survival factor. The present graph theorem
+inherits that input and its torus alignment hypothesis.
+
+2. How much does a change of a long path product cost?
+
+A path of k distinct links on one time slice has at least c k links
+that do not share any plaquette with one another, by bounded-degree
+greedy selection. For fixed values of all remaining links, including
+neighboring cuts and temporal connectors, these selected links are
+independent. Each has a translated density proportional to exp(t Re q)
+on Haar-normalized SU(2), 0<=t<=6b. Reversing a link preserves this
+class. Fixed factors can be moved to one end, since conjugation preserves
+each centered density. The ordered path product therefore has a translate
+of a central convolution as its conditional density.
+
+For n independent centered factors with parameters t_i, write p(g) for
+the convolution. If g has angle theta in [0,pi], then
+
+        p(1) exp[-(sum_i t_i) theta²/(2 n²)] <= p(g) <= p(1).    (4)
+
+For the lower bound use the Haar product bridge with endpoint 1 and
+weight it by the centered factors. Write x_j=q_1...q_j and take a_j
+at fraction j/n along one geodesic from 1 to g. Replacing x_j by x_j a_j
+preserves the Haar volume of the n-1 free intermediate positions and
+changes the endpoint to g. Bond i becomes a_(i-1)^(-1) q_i a_i.
+Its real part is the real part of q_i times a_i a_(i-1)^(-1) in group
+multiplication. The bridge is invariant under simultaneous conjugation,
+so the mean imaginary quaternion vector of each q_i is zero. Jensen's
+inequality for the likelihood ratio gives log[p(g)/p(1)] at least
+sum_i t_i (cos(theta/n)-1) E_bridge Re(q_i). Bound Re(q_i)<=1.
+This also applies at n=1, with a deterministic bridge.
+For the upper bound exp(t Re q) has nonnegative character coefficients:
+expand in powers of half the fundamental character and decompose each
+tensor power. Central convolution preserves coefficient positivity,
+and |chi_l(q)|<=chi_l(1). These expansions converge absolutely by their
+value at 1. Integrating p gives p(1)>=1. Consequently the conditional
+law of the entire path holonomy dominates exp(-Cb/k) times Haar. This
+is pointwise in all retained links, including rough exteriors.
+
+3. A spanning tree prices only the independent cycles
+
+Prune dangling trees and suppress bivalent vertices of H. An invariant
+reading factors through the resulting chain products since all internal
+vertex gauges are available. Keep bridges between components containing
+cycles. They transport the relative color frames. In a connected core
+of rank at least two, Euler's formula and minimum degree three give at
+most 3r-3 compressed edges. A pure cycle is represented by one loop.
+
+Give each compressed edge its fine length k. In each component choose a
+weighted low-stretch spanning tree. For a chord e put k_e=its fine length
+and d_e=k_e+the tree path length between its ends. Then
+
+       sum_chords d_e/k_e <= C r log(2+r) log log(3+r).             (5)
+
+This is the weighted total-stretch theorem of I. Abraham and O. Neiman,
+Using Petal-Decompositions to Build a Low Stretch Spanning Tree,
+https://doi.org/10.1137/17M1115575 . Self loops have d_e/k_e=1.
+Parallel edges can be subdivided once with equal half weights before
+applying the simple-graph theorem. Removing the dangling midpoint of
+a broken path in its tree gives an original chord whose d_e/k_e is at
+most one plus the stretch of the missing half. Componentwise summation
+gives (5). Freeze the fine links of all tree chains during every update.
+After tree gauge fixing, the joint chord products, modulo a common
+conjugation in each component, determine the entire orbit reading.
+
+Put t=b^(1/4). Call a chord short when d_e<=t. Its fundamental cycle
+has zero winding since d_e is less than the shortest period. Sorting
+the directed coordinate steps and canceling inverse steps fills this
+word with at most d_e² elementary faces. The chord holonomy C_e in
+tree gauge is conjugate to this cycle product, regardless of distance
+to the root. Bi-invariance, the angle triangle inequality, and (3) give
+
+                        E_Q b angle(C_e)^2 <= C d_e^4.
+
+In an old configuration choose gauges along the interior of every
+short chord so its k_e links all equal the same k_e-th root of C_e in
+the path orientation. Endpoint gauges are already fixed by the tree.
+The short-chain interiors are disjoint. For self loops the root
+condition is consistent at the common endpoint. Arbitrary gauges at
+unused vertices extend these choices to the full cut.
+
+Refresh ALL links of the short chords together. In the frozen witness
+gauges, propose independent Haar links in balls of radius b^(-1/2)
+around the identity. For any proposal, b times its touched action is
+bounded by a universal constant times the sum of the old touched action
+times b, the number of changed edges, and
+sum_short b angle(C_e)^2/k_e. Indeed each affected plaquette chord
+distance increases by at most the sum of its changed link distances,
+and each link touches only a bounded number of faces. By (3) and Markov's
+inequality, at least half the old draws have a simultaneous cost bound
+C sum_short (k_e+d_e^4/k_e). If the short set is empty the cost is zero.
+Keeping just one upper temporal face per rewritten link bounds the
+conditional normalizer by z_b^M, M=sum_short k_e,
+z_b=int exp[-b(1-Re q)]dq<=C b^(-3/2). Each proposal ball has Haar
+measure >=c b^(-3/2). In the tree-root frames the short-product reference
+is therefore the product, over short chords, of the k_e-fold convolutions
+of the centered ball law, with weight at least exp(-C sum_short
+(k_e+d_e^4/k_e)) on every favorable old draw. The frames are held fixed
+during integration. Tree links remain fixed, so they define the same
+rooted readings afterwards. The proposal reference is independent of
+the witness and of the confined set.
+
+Refresh each remaining chord once, using just its selected noncofacial
+links from section 2. Different updates may involve neighboring plaquettes.
+No update changes any other chord product or the tree transports. At each
+stage the new chord product dominates Haar with weight exp(-C b/k_e)
+given the entire preceding history. Iterated conditioning from the last
+update to the first gives joint product domination. The swept law thus
+has a common graph reference of weight at least
+
+     (1/2) exp[-C sum_short(k_e+d_e^4/k_e) - C sum_long b/k_e].
+
+At most r+1 true updates were made. A Markov kernel contracts total
+variation, so the distance between each swept law and its original Q
+is at most 2(r+1)eps, using the individual estimate always AT Q.
+For short chords k_e<=t and d_e^4<=t³d_e. For long chords b<=t³d_e.
+Apply (5), then test complementary events A and its complement in the
+two laws. This proves (1).
+
+There is a quantitative obstruction to replacing this argument by a
+one-cut overlap uniform in both the graph rank and the pinned exterior.
+Place r well separated square loops of side L comparable to b^(1/4),
+each of length k=4L. Give both neighboring cuts and the rest of the
+central cut either the identity pins, or pins from the following static
+Cartan configuration. In a box around each square take all links to be
+the identity except for direction 2 links with angle pi(x_1-x_*)/L²
+in a common Cartan subgroup. Here x_* is the first coordinate of one
+vertical side. Multiply the local vector potential by a cutoff equal
+to one on the square and vanishing outside a larger box of side O(L),
+with single-step increments O(1/L). The resulting potential has size
+O(1/L) and all of its first differences are O(1/L²). Take the temporal
+links to be one. All plaquettes of these two full witness fields have
+b-weighted price O(1), while each original loop product is +1 for the
+first pins and -1 for the second.
+
+Refresh all central loop links. Conditional on either exterior the
+loops are independent. For each loop the two temporal faces incident
+to an updated link contribute exactly 2b(1-Re(q_i u_i^(-1))), with
+u_i the old link. A reversed sign of the real part of the loop product
+forces the sum of squared individual link angle changes to be >=c/k
+by the group triangle inequality. Charge one copy of the temporal
+price for this event and integrate the other copy, dropping all other
+nonnegative prices. The numerator is <=exp(-cb/k) z_b^k. The denominator
+is >=exp(-Ck)(c b^(-3/2))^k by taking each link in a thermal ball around
+its old value. Thus the chance of the wrong sign on one loop is
+<=exp(Ck-cb/k). A majority vote on r such loops has total testing error
+for these two pinned laws <=C exp(-c' r b^(3/4)) for large b. The same
+upper bound holds on their common mass. The conditional densities are
+continuous in the pins, so the separation persists in sufficiently small
+open neighborhoods at each finite regulator. This uses externally fixed
+histories. It provides no upper bound on the gap of the homogeneous
+Wilson transfer. An extension to all ranks needs information on the
+probabilities of coherent coarse fluxes in the actual paths, or a test
+that avoids this one-cut comparison.
+
+One can test whether that specific coherent-flux obstruction is typical
+in a putative slow bank. For the following improvement add the quantitative
+local Ward and finite-volume pressure hypotheses of
+FreeSpatialCubeGaugeInSlowWilsonNodalDomains.txt, (1) and section 5.
+Assume eps=o(b^(-j)) for each fixed j, as would hold for the sign banks
+of a bounded-physical-energy eigenfunction on the matched trajectory.
+Fix 0<eta<1/360. Take an integer ell comparable to b^eta, with a small
+enough proportionality constant for patches of side C ell. The cited
+cube estimate gives a free vertex gauge on each such patch in which
+each fixed link has angle L²(Q) norm <=C/sqrt(b). A loop of length
+m in this patch thus has angle L²(Q) norm <=C m/sqrt(b). The gauges
+may be chosen separately for each loop since its angle is invariant.
+
+For ANY loop word of length d less than the shortest period this yields
+
+               b E_Q angle(W)^2 <= C(d²+d⁴/ell²).                  (5a)
+
+For d<ell the word fits one patch. Otherwise lift it to a closed word
+of zero net displacement in the covering lattice. Split into pieces
+of at most ell steps, with at most 2d/ell pieces. Round all endpoints
+to the coarse grid ell Z³, use fixed fine paths of length O(ell) to
+the rounded points, and join successive rounded points by coordinate
+coarse edges. The discrepancy between a piece and its coarse replacement
+is a loop of length O(ell) lying in a patch of side O(ell). The coarse
+closed word has O(d/ell) edges and fills with O((d/ell)²) coarse faces
+by coordinate sorting. Each coarse face has fine perimeter 4ell, so its
+angle also has L² norm <=C ell/sqrt(b). The original holonomy is a
+product of conjugates of the discrepancy loops and face holonomies.
+The triangle inequality in the group and in L² proves (5a), without
+decorrelation between patches or compatibility of their gauges.
+
+Consequently a slow bank gives the wrong sign Re(W)<=0 on a square of
+side comparable to b^(1/4) probability <=C(ell^(-2)+b^(-1/2)).
+Even for many such specified squares, the chance that at least half
+are negative is at most twice this bound by Markov's inequality.
+Thus the second pinned exterior above cannot describe a typical majority
+reading in an actual soft bank under these extra Ward hypotheses.
+
+With these inputs set the short-cycle threshold to t=b^(1/4)sqrt(ell)
+and require the shortest period to exceed t. The same spanning-tree
+proof gives cost C b^(3/4)/sqrt(ell) times the stretch sum in (5).
+Indeed when d<=t, (d²+d⁴/ell²)/d<=t+t³/ell²<=2 b^(3/4)/sqrt(ell),
+and k<=t costs no more per chord. For d>t use b/d<b/t. Thus even
+r log(2+r) log log(3+r)=o(b^(1/4) sqrt(ell)) excludes a sequence
+of sign-readable eigenstates at bounded physical energy, under the
+extra conditions just specified. This comparison still needs r to
+be controlled.
+
+Merely iterating the local gauge estimate cannot extend it to unlimited
+perimeters. In the same Cartan example choose instead L comparable to
+b^(1/4)sqrt(ell). On every patch of side O(ell) its Abelian potential
+has oscillation O(ell/L²)=O(b^(-1/2)). A vertex gauge removes its
+constant part there, so the single-link local gauge estimate holds even
+pointwise. The full square still has holonomy -1. This example isolates
+the information lost when using only the local gauge consequence of the
+Ward input. A model for the full Ward law or a slow Wilson state would
+have to satisfy additional conditions.
+
+4. A one-tick inequality for arbitrary smooth observables
+
+Let Y consist of the full neighboring cuts at times -1,+1 and the
+two sets of temporal connectors. The ordinary conditional law of X_0
+has smooth positive Wilson density p_Y against product Haar. Let
+D_e=-Delta_e be the positive round-unit-S³ Laplacian in spatial link e,
+and put u_e=D_e p_Y / p_Y. For every fixed Y and real or complex smooth F,
+
+       sum_e |E[F u_e |Y]|² <= C (1+b)^2 Var(F|Y),
+       E[F u_e |Y] = E[D_e F |Y].                                 (6)
+
+Conditioning on all other central links leaves a translated single-link
+density exp(t x)/Z(t), x=Re q in centered coordinates and 0<=t<=6b.
+Then u_e=3t x-t²(1-x²) and its conditional mean is zero. Its conditional
+second moment is at most C(1+b)^2: |u_e|<=t(3+2t(1-x)), and y=t(1-x)
+has uniformly bounded second moment. For t>=1 its density is proportional
+to y^(1/2)e^(-y)(1-y/(2t))^(1/2) on (0,2t), with the normalizing
+integral bounded below already on (0,1). For t<1 the variable is bounded.
+Two scores are orthogonal whenever the links share no plaquette since
+one score is measurable off the other link. The covariance matrix is
+therefore supported on a graph of bounded degree and has operator norm
+<=C(1+b)^2, independently of the volume and Y. Duality applied to
+F-E[F|Y] gives the inequality in (6). Haar integration by parts gives
+the equality. Complex observables can be handled by their real and
+imaginary parts.
+
+Condition again on X_(-1) and use stationarity. The Markov property and
+conditional variance decomposition give the volume-independent estimate
+
+     sum_e ||P D_e F||_pi²
+         <= C(1+b)^2 (||F||_pi²-||P F||_pi²).                      (7)
+
+No graph-readability or spin-shell hypothesis is used here. For a
+normalized physical eigenfunction PF=exp(-aE)F, its right hand side
+is <=2C(1+b)^2 a E. A reverse bound on the LEFT of (7) of size
+c a(1+b)^2 on centered low eigenstates, uniformly in the regulators,
+would prove a positive physical lower bound on those eigenvalues.
+At a fixed regulator, injectivity of P and the fact that only constants
+are harmonic in every link give exact zero-response rigidity. This
+argument yields no uniform quantitative lower bound.
+
+For a concrete class let (sum w_e D_e)F=Lambda F, with real fixed
+weights. By Cauchy-Schwarz in (7),
+
+  ||P F||² <= B/(B+Lambda²) ||F||²,   B=C(1+b)^2 sum_e w_e²,      (8)
+
+when the denominator is positive. Thus for Pi_E the physical spectral
+projector through E, ||Pi_E F||<=exp(aE) sqrt(B/(B+Lambda²)) ||F||.
+This is a statement about a multiplication observable as a vector in
+the stationary Wilson norm. For a prescribed noncofacial set S of
+links with fixed nontrivial spins l_e/2, separately on every e in S,
+one gets the stronger factor
+
+       ||P F||² / ||F||² <=
+        product_(e in S) C(1+b)^2/[C(1+b)^2+(l_e(l_e+2))²].        (9)
+
+Condition on Y and all unselected links. The selected variables are
+independent. On each individual spin subspace the mean functional in
+the conditional L² norm has squared norm bounded by the one-link
+instance of (6)-(8), using the round-S³ Casimir l(l+2). On their tensor
+product the mean functional has the product of these norms. Conditional
+Jensen and averaging give (9), also for superpositions with arbitrary
+dependence on the retained links. For |S|/(1+b)^2 tending to infinity,
+every such normalized source has vanishing projection on every bounded
+physical energy interval. A high total electric Casimir permits coherent
+superposition over different shells. The companion note
+HighElectricHaarShellSuperpositionsInLowWilsonStates.txt treats the
+obstruction this presents to summing (8).
+
+There is a simultaneous version for mixed responses. For any nonempty
+set J of pairwise noncofacial spatial links put D_J=product_(e in J) D_e.
+For every smooth F on the full cut,
+
+   sum_(nonempty noncofacial J) ||P D_J F||² / [C(1+b)^2]^|J|
+          <= ||F||²-||P F||².                                       (10)
+
+First fix an arbitrary noncofacial set S. Condition on Y and on all
+central links outside S. The conditional coordinates in S are mutually
+independent. Let B=C_0(1+b)^2 bound the conditional second moment of
+every u_e. Then the products product_(e in J) u_e/sqrt(B), over all
+nonempty subsets J of S (one factor sqrt(B) per edge), are centered,
+mutually orthogonal and have norm at most one. Bessel's inequality
+against the conditionally centered F bounds the sum of squared pairings
+by its conditional variance, including when some scores vanish.
+Integration by parts in the product law identifies the J pairing with
+the conditional mean of D_J F divided by B^(|J|/2). Condition down to
+X_(-1), use Jensen separately on each term and average. This bounds
+the subset sum for S by the right side of (10).
+
+To include every noncofacial J at once, mark each cut link independently
+with fixed probability p in (0,1), retaining a marked edge only when all
+its cofacial neighbors are unmarked. The resulting S is independent of
+the field. For an eligible J its inclusion probability is at least
+[p(1-p)^Delta]^|J|, where Delta is the fixed conflict degree bound.
+Average the previous inequality in S and absorb this per-edge price in C.
+One time step pays for mixed responses of arbitrarily high order. For a
+fixed noncofacial spin assignment (9) also follows by summing the subset
+products before the random selection.
+
+The high-shell obstruction persists for the entire collection in (10).
+In the companion construction for G=1, replace the cutoff 1_R by a
+smooth function of bS/V that equals one below A, vanishes above A+1
+and is between zero and one. Here S is the total spatial action and
+V=N³. The same two estimates apply, using A for the physical tail and
+A+1 for the Haar support. Subtract its low Haar-Casimir projection as
+in that note. The resulting smooth invariant F has all its bare harmonic
+support above c bV, while ||F-1||_pi<=C exp(-c'V) when log b=o(N).
+The right side of (10) equals the quadratic form of I-P² on F-1, since
+P1=1. It is at most ||F-1||_pi². Thus ALL the measured responses in
+(10), even taken together with their indicated weights, can be
+exponentially small for a unit-size smooth high-shell multiplier.
+
+That example has a vacuum component. More generally take any smooth,
+bounded centered G, use the same smooth cutoff, and recenter the
+surrogate by a small multiple of the one for G=1, as in the companion.
+The resulting exactly centered high-shell F has ||F-G||_pi bounded by
+C exp(-c'V)||G||_infty. Applying (10) to F-G shows the full weighted
+response vector approximates that of G to the same accuracy. This
+calculation supplies no centered G of vanishing physical energy.
+It shows why bare harmonic support alone cannot settle the required
+lower bound even with the higher responses present.
+
+For the actual time block in Gate B3**, denote the left side of (10)
+by R_b(F). The response vector extends continuously from smooth
+functions to L²(pi) by (10) and density at fixed cutoff. For a centered
+source f write f_s=exp(-sH/2)f and G(s)=||f_s||². With h=aAR and
+n=floor(AR/2), telescope (10) on f_s,P f_s,...,P^(n-1) f_s. Since
+2na<=h and G is decreasing, this gives
+
+   G(s)-G(s+h) >= sum_(i=0)^(n-1) R_b(P^i f_s).                   (11)
+
+With the complete guard record, including the fully exposed rejected
+cubes, section 1 of WilsonGuardInnovationAndTheMomentumShellThreshold.txt
+gives J(s)>=(1-q)/(1+q) times the left side of (11), under its conditional
+maximal-correlation bound q<1. This puts the individual measured Wilson
+responses on the lower side of the innovation inequality. It supplies
+a specific sufficient test for the requested late ratio: the weighted
+sum on the right of (11) must dominate c h times the weighted heat,
+with the same c>0 for the required sources along the physical sequence.
+The estimates above do not produce that lower bound. The conversion
+uses the stationary path and the full record described there.
+
+5. Scope of the mass-gap attempt
+
+The graph argument prices a decision about an entire sign. A source
+supported on a graph can overlap a slow eigenfunction whose sign requires
+additional links. A full three-dimensional periodic cut has cycle rank
+2N³+1; (2) does not cover it on a physical mesh. Estimate (7) does
+apply to the entire cut. It controls how small electric responses must
+be for a slow state. Establishing that those responses have positive
+physical strength for every centered slow state is an additional
+Wilson estimate. Neither the late-innovation lower bound in
+CoupledGateB3DoubleStarGuardTubeInnovation nor a nontrivial infinite-
+volume continuum Schwinger limit has been obtained here.
+
+The companion WilsonCutScoreAndGraphBounds.lean checks the Hilbert
+space score inequality, the cycle cost tradeoff, the error bound for
+sequential contractive updates, and the two-tick heat telescope. The
+Wilson conditional laws and the geometric argument are analytic here.

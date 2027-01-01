@@ -1,0 +1,180 @@
+Center-neutral winding pairs for the connected Wilson shear
+20 November 2026
+
+1. Recovery with a probability estimate in the original Wilson measure
+
+Take the homogeneous four-dimensional SU(2) Wilson measure with usual
+plaquette weight exp(b tau(U_p)), b>=0 and tau=Tr/2. The spatial slice
+is a periodic N^3 lattice, N>=4. Time can be periodic (length >=4) or
+infinite with stationary cylinder law. Write P for any contractible
+plaquette or loop based at a chosen vertex. The measurement of interest
+is x^2=tau(P)^2. For example the adjoint plaquette price b(3-chi_ad)/8
+is b(1-x^2)/2.
+
+At one time choose m parallel straight winding rows in direction 1.
+Select one private direction-1 edge on each row at x_1=0, with the row
+coordinates in a transverse packing of spacing at least two. One can
+take m=floor(N/2)^2 by using every other index up to 2 floor(N/2)-2.
+No face contains two private edges. Use paths from the root to base
+each winding row there, writing W_j for its conjugated holonomy. This
+also permits P to cross an adjacent time slice. The gauge-invariant
+numbers y_j=tau(W_j) are independent of all these path choices. Define
+
+ z_j^+=tau(P W_j), z_j^-=tau(P^(-1) W_j),
+ Y=m^(-1) sum_j y_j^2,
+ X(P)=m^(-1) sum_j [(z_j^++z_j^-)/2]^2.
+
+Every trace on the right before pairing is center-odd in direction 1.
+All their products in X and Y are center-neutral. Cayley-Hamilton on
+P gives P+P^(-1)=2x I and therefore
+
+                 X(P)=x^2 Y.                                        (1)
+
+This uses no character-expansion or probabilistic independence between
+loops. The same Y works simultaneously for every P based anywhere,
+including the time-directed plaquettes of a clover. Stems cancel from
+Y, and the identity for X holds for every choice of stems.
+
+There are numerical constants k,c>0 such that, conditioning on all
+links other than the private edges,
+
+               Pr(Y < k/(1+b) | remaining links) <= exp(-c m).       (2)
+
+Indeed each private edge U has conditional density proportional to
+exp(t H dot U) on S^3 for a unit H and 0<=t<=6b. The edges are
+conditionally independent. Given the other links, y=tau(W) is a
+unit linear projection of this quaternion, so its density on |y|<=1/4
+is at most C sqrt(1+t), uniformly in both axes. To see this, write
+c0=cos(angle(H,projection axis)), s0=sqrt(1-c0^2). Before normalization
+its marginal density at y is
+
+ (2/pi) sqrt(1-y^2) exp(t c0 y) sinh(z)/z,
+ z=t s0 sqrt(1-y^2).
+
+The normalizing integral is >=c exp(t)/(1+t)^(3/2), by restricting
+to a cap about H of radius (1+t)^(-1/2). For t>=1 and s0>=1/2,
+sinh(z)/z <= C exp(z)/(1+t), and c0 y+s0 sqrt(1-y^2)<=1. For
+s0<1/2 the exponent coefficient on |y|<=1/4 is <=3/4. Bounded t
+is immediate. This proves the density bound and implies that every
+private row has |y_j|>=eta/sqrt(1+b) with conditional probability
+at least 3/4 for a fixed eta>0. The independent Bernoulli lower-tail
+bound puts at least half the rows above that threshold outside an
+event of probability exp(-cm). Choose k<=eta^2/2 and k<=1/4.
+
+2. Polynomial winding observables at arbitrary time separations
+
+Set delta=k/(1+b) and use Chebyshev T_d of any integer degree d>=1.
+Define
+
+ p_d(y)=T_d((1+delta-2y)/(1-delta))/T_d((1+delta)/(1-delta)),
+ Q_d(P)=X(P) [(1-p_d(Y))/Y].                                        (3)
+
+The bracket is a polynomial because p_d(0)=1. Thus Q_d has degree
+at most d in center-neutral pairs of winding traces and uses no
+division on configurations. For 0<=y<=delta, 0<=p_d(y)<=1. For
+delta<=y<=1, |p_d(y)|<=2 exp(-2d sqrt(delta)), using
+arcosh((1+delta)/(1-delta))=2 atanh(sqrt(delta)). Also |p_d|<=1
+throughout [0,1]. Equations (1)-(2) give 0<=Q_d<=2 and
+
+ E |Q_d(P)-tau(P)^2| <= exp(-cm)+2 exp(-2d sqrt(delta)) =: eps.    (4)
+
+One can instead use X(P)/max(Y,delta), a [0,1]-valued readout with
+error <=exp(-cm). In fact a SINGLE winding row suffices for exact
+recovery almost surely: set m=1 in (1), and set X/Y to zero when y=0.
+It equals x^2 wherever y is nonzero and is always bounded by one. The
+single projected trace has a continuous law, so the exceptional event
+is null. Each two-insertion connected covariance using this measurable
+one-row readout equals the original at every time separation exactly.
+
+The exceptional configurations preclude exact continuous recovery even
+if every Wilson trace winding oddly in direction 1 is supplied. Take the
+quaternionic Cartan circle A={exp(i theta)}, put a j on every direction-1
+link of one seam and set all other links in A. These are fields in the
+normalizer A union jA. Its quotient by A is Z/2, so every loop winding
+oddly in direction 1 has holonomy in jA and trace zero. A plaquette
+away from the seam can still have any prescribed holonomy exp(i theta)
+by varying one Cartan link. Its squared trace therefore varies with all
+those winding measurements fixed. On a finite Wilson torus every open
+set of link configurations has positive measure. Exact almost-sure
+equality of a continuous readout of finitely many such traces with
+the local squared trace would imply equality on these configurations
+as well. The same obstruction applies to the local slice magnetic shear
+by varying a link private to one of its two plaquettes.
+
+Let F=sum_P alpha_P tau(P)^2 include arbitrary clover weights, a
+spatial smearing and the signed discrete or continuum derivative
+coefficients. Put B=sum |alpha_P|; additive constants disappear from
+the connected covariance. Let F_d=sum_P alpha_P Q_d(P). For any two
+translates, including overlapping insertions, stationarity and (4) give
+
+ |Cov(F(0),F(t))-Cov(F_d(0),F_d(t))| <= 6 B^2 eps.                (5)
+
+To verify, the mean absolute insertion error is <=B eps; the sup norms
+of the two bare sums are <=B and <=2B. Telescope the product and its
+product of means. The same proof permits complex conjugation at the
+reflected end. No independence is used between the private edge sets
+of the two insertions, and the bound is uniform in the time separation.
+
+On a fixed physical spatial torus along b asymptotic to c_G log(1/a),
+d=ceil((1+b)^2) and m=floor(N/2)^2 make (5) smaller than every power
+of a when B is polynomially bounded in 1/a and N is of order 1/a.
+Consequently every existing fixed-physical-time limit of the original
+connected clover shear agrees with that of these particular paired
+winding measurements, including at arbitrarily late fixed physical
+times. The estimate is absolute. Exponential decay of the connected
+paired readout itself is still required to deduce a gap by this route.
+
+3. A Wilson counterexample to independent charged propagation
+
+The fact that each factor in the measured products is center-odd at
+the insertion does not make the intervening transfer an odd-sector
+transfer. There is a quantitative counterexample in the same isotropic
+Wilson action, at fixed spatial N>=6 and small positive b. Write T=K/lambda
+for the positive vacuum-normalized transfer and T_odd for its restriction
+to states odd under a direction-1 seam flip. Then
+
+                   ||T_odd|| <= C_N b^N.                            (6)
+
+Use K=w C w on gauge-invariant functions, with mass-one link convolution
+C and spatial magnetic half weight w. Multiplication by w preserves
+the center sector, ||w||=1+O_N(b) in the exponential convention, and
+lambda tends to 1. A physical spin-network basis vector with doubled
+spins l_e has kinetic eigenvalue product_e I_(l_e+1)(b)/I_1(b). Its
+odd-labeled edges form a mod-two cycle by vertex gauge invariance. Odd
+direction-1 sector means that this cycle crosses each parallel coordinate
+seam oddly. Each direction-1 edge crosses exactly one of these N seams,
+so sum l_e>=N. The positive Bessel series gives I_(l+1)/I_1 <=(b/2)^l
+for b<=1, including l=0. This proves (6).
+
+For comparison take the SINGLE paired winding observable at one slice
+
+                   F=tau(PW) tau(P^(-1)W),
+
+where W is a winding loop with a private edge outside the plaquette P
+and any conjugating stem avoids that edge. Both factors are actual
+center-odd traces, without division, clipping or averaging. Conditional
+on all other links at b=0, W is Haar. The contraction of the two linear
+quaternion coordinates gives
+
+       E_Haar[F | other links]=tau(P^2)/4=(2 tau(P)^2-1)/4.
+
+In particular F has a nonzero Haar projection on degree two around P
+and zero elsewhere, since tau(P)^2=(1+chi_ad(P))/4. The same holds for
+the magnetic shear tau(P_12)^2-tau(P_13)^2, or its exact measurable
+one-row winding representation above. Let h_b be the normalized Haar-L2
+Perron vector, and g_b=h_b(F-E_pi F) for stationary pi=h_b^2 Haar.
+Since w=1+O_N(b) and C converges in norm to the Haar-constant projector,
+h_b tends to 1 in Haar L2. The degree-(2,2,2,2) projection of w g_b
+therefore has norm bounded below at small b. Its positive kinetic
+multiplier is (I_3(b)/I_1(b))^4 asymptotic to (b^2/24)^4. Hence
+<g_b,T g_b>/||g_b||^2>=c_N b^8, and Jensen for positive T gives
+
+             Cov_pi(F(0),F(t)) >= ||g_b||^2 (c_N b^8)^t             (7)
+
+for every positive integer t. At each fixed N>=6 and sufficiently
+small b, no time-independent prefactor times ||T_odd||^(2t) can
+majorize (7). This disproves independent charged propagation for the
+connected covariance of a single explicit uncompensated winding pair
+in the original isotropic cylinder. Equation (7) also applies to the
+magnetic slice shear at strong coupling. Equation (5) and the exact
+measurable identity apply to the full signed clover at all b.

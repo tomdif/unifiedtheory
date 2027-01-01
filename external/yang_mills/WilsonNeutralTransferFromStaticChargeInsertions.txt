@@ -1,0 +1,254 @@
+The neutral Wilson transfer from static charges on a fixed matching
+19 November 2026
+
+At every finite regulator, a signed sum of static-charge insertions on
+k fixed vertex-disjoint spatial edges reconstructs the entire physical
+SU(2) Wilson transfer up to relative operator error O_k(b^(3k) exp(-2kb)).
+The total absolute coefficient is O_k(b^(3k/2)). Here b multiplies
+1-Re Tr(U_p)/2 in the Wilson action. If 2k>limsup log(1/a)/b, the
+error is o(a); every vacuum-subtracted eigenenergy then agrees to o(1)
+in physical units. Two bonds suffice for a ratio 3 pi²/11, three for
+6 pi²/11 when these ratios are expressed using this same b.
+The signed combination still contains the interacting neutral dynamics.
+Separate positive estimates on the charged excitation energies do not
+establish its mass gap.
+
+1. Exact charged compressions and a spectral counting bound
+
+Work on a finite spatial torus of side N>=4, with probability Haar,
+positive temporal coupling b, and gauge-invariant raw spatial half-weight
+w>0. Use the original Wilson w in the spectral applications. Neutral here
+means free of external static site charges. The physical K includes all
+global spatial electric-flux sectors; (4) also restricts to the vacuum
+flux sector because both of its transfers commute with the flat center.
+Normalize the single-link kinetic convolution by its integral
+
+    L_b=int exp(b Re q)dq=2 I_1(b)/b,   k_b(q)=exp(b Re q)/L_b.
+
+Re q is the fundamental trace divided by two. The full product-space
+transfer is w C w with C the product of these convolutions. Its
+restriction K to vertex-gauge-invariant functions is the ordinary
+physical transfer. Normalizing the kinetic factors this way only
+multiplies all transfers by a common scalar. Let lambda_0 be K's
+largest eigenvalue. The positive full Perron vector is gauge invariant.
+
+A representation label l>=0 denotes spin l/2, dimension d_l=l+1,
+character chi_l and normalized character t_l=chi_l/d_l. The multiplier
+of k_b is c_l(b)=I_(l+1)(b)/I_1(b). For distinct, vertex-disjoint
+oriented links e, choose a label l_e and embed a neutral f by
+
+       I_l f(U) = f(U) tensor_product_e D_(l_e)(U_e).
+
+Use the normalized Hilbert-Schmidt matrix norm in each factor.
+I_l is an isometry into the equivariant multiplicity space for a
+static charge in spin l_e/2 and its conjugate at the two ends. Write
+K_l for the transfer there. The compression C_l=I_l^* K_l I_l has
+exactly the neutral quadratic-form kernel in temporal gauge with
+additional factors product_e t_(l_e)(X_e^(-1)Y_e). This follows by
+contracting the color indices of the two endpoint matrices. In taking
+physical matrix elements the vertex-gauge integration is included.
+All these operators are positive, and ||C_l||<=lambda_0 by taking
+absolute values in the kernel since |t_l|<=1.
+
+For a fundamental pair, denote m_b=I_2(b)/I_1(b). On one chosen edge
+t_1=Re q. Multiplication of k_b(q) by Re q changes its Fourier
+multiplier on spin l/2 from c_l to
+
+           m_b c_l + c_l'(b) >= m_b c_l.
+
+Indeed m_b=L_b'/L_b and c_l'/c_l is the sum of logarithmic
+derivatives of I_(j+1)/I_j for 1<=j<=l. Each ratio is the mean
+of t under exp(bt)(1-t^2)^(j-1/2) dt on [-1,1]; its derivative is
+the variance. This proves the operator order before the magnetic
+sandwich. For k separate fundamental bonds the k positive factors
+act on separate link coordinates. Consequently
+
+       I_S^* K_S I_S >= m_b^k K,
+       lambda_j(K_S) >= m_b^k lambda_j(K) for every j.              (1)
+
+The second assertion is min-max on the isometric image; it counts
+the multiplicity space, not the spectator color dimension. On an
+even spatial torus choose a fixed perfect matching of V/2 bonds,
+V=N^3. Every subset gives a distinct site-gauge irrep, with color
+dimension 4^k for k chosen bonds. Summing the corresponding trace
+lower bounds yields, for any trace-class period n>=2,
+
+   Tr[(w C w)^n] / Tr[K^n] >= (1+4 m_b^n)^(V/2).                   (2)
+
+In particular a ratio tending to one requires V m_b^n ->0. Since
+-log m_b=3/(2b)+O(b^(-2)), this is a genuine lower restriction on
+the clock needed to forget all unprojected static charges in trace.
+The ordinary neutral low-energy spectrum still sits inside K.
+
+2. Why a bare static gap comparison loses physical accuracy
+
+For one neighboring pair write Sigma_b=-log(m_b)/a, H_pair,0 for
+its ground energy relative to the neutral vacuum, and Gap_pair for
+its first excitation above its own ground, counting multiplicity.
+Equation (1) implies Gap_neutral >= Gap_pair+H_pair,0-Sigma_b.
+The offset Sigma_b-H_pair,0 is genuinely divergent on the matched
+isotropic weak trajectory, with the following pressure input.
+
+Use the isotropic cube expansion F_N(b)=-(9/2)log b+c+o(1) from
+SU2WeakCouplingPressureAndHarmonicRemoval.txt for the log raw
+partition per site, also at (1+-theta)b for each fixed small theta.
+Take N,b->infinity with b/N->0, in particular N of order 1/a.
+The stationary (infinite time at fixed spatial side) raw pressure
+per spacetime site differs from F_N by <=6b/N: on a periodic
+cylinder of length kN remove the 3V temporal plaquettes crossing
+each N-tick seam. The resulting k independent open slabs coincide
+with k separate N^4 cubes with their closing seam removed. Each
+deletion costs between zero and 6bV per slab in the log partition.
+Divide by kNV and send k to infinity. The raw normalization in this
+paragraph includes exp[-b(1-Re q)] on every original face.
+
+Convex secants at (1+-theta)b and then theta down to zero give
+b E_stationary[S_tick]/V ->9/2, where S_tick counts the three
+temporal prices per site and the two magnetic half-sums. The
+stationary derivative at each fixed b,N follows from the simple
+positive Perron eigenvalue. This uses isotropic variation of all
+couplings and does not assert time-space permutation symmetry on
+an infinite cylinder. Each original spatial plaquette has mean
+price >=1-m_(6b): its private edge given all other full-path links
+has spherical tilt of length <=6b and any unit projection has mean
+at most m_(6b). Spatial symmetries consequently give for one
+temporal plaquette p, b E_stationary s_p <=5/4+o(1).
+
+Taking the charged trial I_e h for the normalized neutral Perron
+vector h has exact Rayleigh ratio 1-E_stationary s_p, as in
+OriginalWilsonTemporalHolonomyAndChargedThreshold.txt, section 3.
+Thus H_pair,0<=(5/4+o(1))/(ab), whereas Sigma_b=(3/2+o(1))/(ab):
+
+            Sigma_b - H_pair,0 >= (1/4-o(1))/(ab).                  (3)
+
+On a physical mesh with ab->0, a finite positive Gap_pair alone
+cannot close (1) at the bottom. No particular value of the
+orientation-specific stationary microscopic Ward coefficient is
+assumed in (3).
+
+3. Reconstruction from a fixed number of charged bonds
+
+Let q_-(g)=exp(-b Re g)/L_b; Haar symmetry gives integral one.
+Its absolutely convergent character expansion is
+
+       q_-(g)=sum_(l>=0) a_l t_l(g),
+       a_l=(-1)^l d_l^2 c_l(b),   a_0=1,
+       sum_l |a_l| = exp(b)/L_b = O(b^(3/2)).
+
+The signs follow by translating the positive Wilson density by
+the nontrivial group center. The positive-coefficient sum is its
+value at identity; the normalized characters have sup norm one.
+Fix a set S of k>=1 vertex-disjoint spatial bonds, with k fixed as the
+mesh changes. Write l=(l_e : e in S). Define a neutral-space operator
+entirely in terms of the nontrivial static insertions,
+
+     R_b = - sum_(l != 0) (prod_e a_(l_e)) I_l^* K_l I_l.
+
+Its kinetic kernel is the ordinary kernel multiplied by
+1-prod_(e in S) q_-(X_e^(-1)Y_e). The omitted all-zero charge
+term is exactly the neutral transfer K because a_0=1. Crucially
+k_b(g) q_-(g)=L_b^(-2), a constant Haar convolution kernel.
+Call its unscaled Haar projection on link e H_e. Since on that
+link the Wilson convolution acts as one on constants and has
+nonnegative multipliers elsewhere, H_e<=C_(b,e). Consequently
+
+ K-R_b = L_b^(-2k) w [(prod_(e in S) H_e)(prod_(g outside S) C_(b,g))] w,
+                 (1-L_b^(-2k))K <= R_b <= K.                       (4)
+
+All inequalities restrict to the physical neutral space. The Haar
+projections and kinetic factors above act on distinct link
+coordinates, and all preserve vertex-gauge invariance. The signed
+sum R_b is thus a positive operator, although its integral kernel
+need not be pointwise positive. With epsilon_b=L_b^(-2k) one gets
+for every ordered eigenvalue, including arbitrarily far up the
+finite-regulator spectrum,
+
+  (1-epsilon_b)lambda_j(K)<=lambda_j(R_b)<=lambda_j(K),
+  |E_j(R_b)-E_j(K)|<= -log(1-epsilon_b)/a.                         (5)
+
+Both energy spectra subtract their own top eigenenergy. Since
+L_b~sqrt(2/pi) exp(b)b^(-3/2), epsilon_b=O_k(b^(3k) exp(-2kb)).
+Write c_* = limsup log(1/a)/b. A sufficient condition for (5) to
+tend to zero is k>c_*/2. At equality the subleading terms matter:
+the exact test is 2k log L_b-log(1/a) -> +infinity. Equation (4)
+itself is independent of any coupling-to-spacing relation.
+
+For the running coefficient b/log(1/a) -> 11/(3pi²) used in
+PhysicalWindowConditionalScreening.txt, section 5, c_*=3pi²/11
+(about 2.692), so k=2 works. If instead a trajectory is quoted as
+log(1/a)/beta -> 6pi²/11 (about 5.383), first read its action:
+when the plaquette price is beta (1-Re Tr(U_p)/2), b=beta and
+k=3 works; when it is beta (2-Re Tr(U_p)), b=2 beta and k=2
+works. Here Re Tr denotes the unnormalized real fundamental trace.
+The finite-regulator theorem neither selects a running trajectory
+nor identifies differently normalized bare couplings by name.
+
+At fixed physical time the powers of the two normalized
+operators also converge to each other in full operator norm:
+telescope the one-tick error, at most 2epsilon_b/(1-epsilon_b).
+This is absolute heat accuracy; tiny individual source signals can
+need separate relative estimates.
+
+There is a finite version. Omit every index tuple having a label
+l_e above ceil(D b) for fixed D>0 with D+1-cosh(1)>c_*.
+The resulting absolute operator-norm error, divided by lambda_0,
+is at most a polynomial in b (depending on k,D) times
+exp[-(D+1-cosh(1))b].
+Indeed I_n(b)<=exp[b cosh(1)-n] by its positive generating
+function evaluated at exp(1), and I_1(b)>=c exp(b)/sqrt(b) at
+large b. Bound the one-label tail of sum d_l² c_l by the resulting
+geometric series and multiply by k times the (k-1)st power of the
+full one-label sum. The choice D=8 gives exponent 7.457, greater
+than both quoted clock ratios. The finite sum contains O_(D,k)(b^k)
+charge sectors with total absolute coefficient O_k(b^(3k/2)).
+For k=2 these orders are b² and b³; for k=3 they are b³ and b^(9/2).
+This truncation gives additive norm accuracy
+at the low spectrum; the uniform relative statement (5) uses the
+full convergent sum. Approximating every normalized compressed
+operator to accuracy o(a/b^(3k/2)) would also suffice for o(a) absolute
+accuracy of the combined transfer at one step.
+
+The bond count matters in this positive-remainder mechanism. For
+any nonnegative normalized Haar weight on k link differences, its
+kinetic constant-mode expectation after multiplication by prod k_b
+is >=[exp(-b)/L_b]^k. Testing any proposed relative upper bound
+for its magnetic sandwich against w^(-1) times the constant function
+gives the same lower bound on the finite regulator. Thus if c_*>2k,
+such k-bond remainders cannot give uniform all-vector o(a) accuracy
+along the whole sequence. This lower bound applies even if the
+nonnegative Haar weight couples the k link differences.
+
+4. An alternative using only fundamental charges
+
+If higher spins are unavailable, take a matching S of k edges and
+put s_e=1-Re(X_e^(-1)Y_e). Expanding 1-prod_(e in S)s_e gives
+R_fund=sum_(nonempty A subset S) (-1)^(|A|+1) I_A^* K_A I_A.
+The remainder kernel represents prod s_e and is pointwise
+nonnegative before gauge integration. For 0<gamma<1 use
+s_e<=exp(gamma b s_e)/(euler gamma b). The exponential mark
+weakens each selected original kinetic coupling from b to
+(1-gamma)b, at scalar cost z_((1-gamma)b)/z_b per edge, where
+z_b=exp(-b)L_b. Its normalized product convolution is dominated
+in positive operator order by the original one, by the monotonicity
+of every c_l established in section 1. Bounding a signed form by
+its absolute-value test on this exponential mark proves
+
+ ||K-R_fund||/lambda_0 <= [z_((1-gamma)b)/(euler gamma b z_b)]^k.  (6)
+
+Here euler=exp(1). This is an operator norm estimate; it does not
+give a relative bound on every small eigenvalue. The bracket is
+at most C_gamma/b as b grows. Taking k=ceil((c_*+delta)b/log b)
+for fixed delta>0 gives o(a). For either positive finite limiting
+clock ratio above the chosen number of signed insertions is
+2^k=a^(-o(1)), provided the finite torus contains that matching.
+
+No strictly convex combination of positive, nontrivial charged
+compressions has the relative accuracy in (4) on this scale:
+the independent temporal-link bound (4) of
+OriginalWilsonTemporalHolonomyAndChargedThreshold.txt puts every
+such charged sector below exp(-c'/b)lambda_0 on its even grids.
+Taking positive normalized weights preserves that deficit at the
+vacuum. The signed correlations between the compressions, in the
+common neutral space and with the original vacuum normalization,
+are the remaining obstacle. The reconstruction and counting bounds
+do not supply a positive continuum Yang-Mills excitation threshold.

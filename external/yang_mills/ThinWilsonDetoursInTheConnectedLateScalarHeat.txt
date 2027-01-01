@@ -1,0 +1,165 @@
+Thin Wilson detours in the connected scalar heat of an actual late state
+20 November 2026. Analytical calculations for the homogeneous SU(2) path.
+
+1. A crossed angular measurement after the scalar vacuum subtraction
+
+Use the stationary Wilson cylinder at finite spatial volume with periods
+at least four. Let P be its positive, vacuum-normalized physical transfer,
+with stationary orbit measure pi. Take a real mean-zero cut reading F,
+f_j=P^j F, G_j=||f_j||^2>0. For example F can be the shear E dot B of
+TwoIndependentWilsonLinksAndTheContactPartOfShear.txt, section 1, using
+its parallel-transported average for B. Fix n=2t+m ticks and put
+
+      C_n(g)=<g,P^n g>,       g=f_j,      G=||g||^2.
+
+Use a straight time transporter R in the adjoint representation. Let R'
+use the SAME path except for its middle m ticks, over which it runs one
+spatial edge away, with the two short spatial bridges at its ends. Then
+
+       L_m=(1/3)Tr(R R'^T)
+
+is the normalized adjoint Wilson trace around just the m-by-one rectangle.
+The common path segments drop out of the trace. Put
+
+       M_m(g)=E[g(X_0)g(X_n)L_m].
+
+Here g may be signed. In the stationary experiment with F at exterior
+times -j and n+j, conditioning on the two walls 0,n gives M_m(f_j) with
+its exact normalization. No estimate of a four-point function in an
+arbitrarily reweighted gauge ensemble is required for this reduction.
+
+This quantity also measures a literal crossed pairing of four colors.
+Transport two original colors A,B of the initial exterior insertion into
+the first wall frame on the past side, and C,D of the final insertion
+into the second on the future side. Their dot products are unchanged.
+Independently twirl each PAIR by a common Haar color rotation Q,S at
+its own wall. Direct integration gives
+
+ E_(Q,S) [((QA) dot R(SC)) ((QB) dot R'(SD))]
+             =(A dot B)(C dot D) Tr(R R'^T)/9.                       (1)
+
+The 24 proper cube rotations in any chosen frame give the same identity
+because their real three-dimensional representation is irreducible.
+For F=A dot B=C dot D as an endpoint reading of mean zero, the averaged
+four-color experiment gives M_m(f_j)/3, and for two identical connectors
+it gives C_n(f_j)/3 exactly. All cross-wall two-color means vanish under
+the two independent twirls. The same-wall pairing on the initial side
+is delta_ab E F/3=0, and all one-color means vanish. Hence this reading
+is a contracted fourth cumulant in the angularly averaged experiment.
+The twirls are an explicitly specified singlet projection. An unaveraged
+four-curvature correlator can also contain higher color representations.
+
+2. Finite-regulator bounds for every signed wall state
+
+Here let g be any real square-integrable gauge-invariant wall function,
+without a centering requirement. For b>=1 write rho_b=1-4 ell_b<1 with
+ell_b=exp(-2)/[4(1+6b)], as in the preceding two-link shear note. Then
+
+       0 <= M_m(g) <= rho_b^m G.                                      (2)
+
+For the upper bound condition on all links except the m bypassed
+temporal links on the ORIGINAL straight line. Every elementary action
+face uses at most one of these links. They are conditionally independent,
+and each conditional adjoint average has operator norm <=rho_b. The
+shifted line and both spatial bridges are fixed in this conditioning.
+It is immaterial that the two neighboring time lines share action faces.
+Taking the normalized trace and bounding E|g(X_0)g(X_n)|<=G proves the
+absolute bound, also pointwise as kernel domination by rho_b^m P^n.
+
+For positivity take common open temporal gauge. In stationary raw cut
+coordinates let P_raw be the Perron transform of the positive operator
+w C w with C the product of the temporal Wilson convolutions. It is a
+positive self-adjoint contraction; its restriction to physical functions
+is P. Put J h=(Ad U_i)h/sqrt(3) on the chosen spatial edge, with the
+Frobenius norm on real matrices, so J is an isometry. For h=P^t g the
+adjoint trace rectangle has the exact transfer representation
+
+       M_m(g)=<J h,P_raw^m J h>,        C_n(g)=<h,P^m h>.             (3)
+
+P_raw acts entrywise. This proves the first inequality in (2) even for
+signed amplitudes. No charged partition function enters (3).
+
+Use the single temporal plaquette mark bound of
+SharedWallWilsonReplicaQuartetsAndPreparedHeatLoss.txt section 3 and
+the appendix of NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt.
+It bounds the norm of the true one-tick kernel marked by exp(b s_p/8)
+by an absolute constant after the SAME Perron normalization, for
+s_p=1-Re U_p. Since 0<=1-Tr Ad(U_p)/3 <= (8/3)s_p, testing that
+positive kernel with |h| on both walls gives
+
+  |<h,P h>-<Jh,P_raw J h>| <= C ||h||^2/b.                            (4)
+
+To control the close-to-unmarked regime apply the following argument to
+h_+=P^t |g|. Since L_m<=1, the absolute difference of the signed
+experiments is bounded by the corresponding positive-wall difference.
+Using 1-lambda^m<=m(1-lambda) for 0<=lambda<=1 in (3) gives
+
+ |C_n(g)-M_m(g)|/G <= C m/b + m/(2t+1).                              (5)
+
+Indeed bound <h_+,P^m h_+> from above by ||h_+||^2 and apply (4).
+The remaining term <h_+,(1-P)h_+> is at most G/(2t+1) by the scalar
+maximum of lambda^(2t)(1-lambda). There is no entrance-time condition
+on (2) or (5).
+
+Suppose C_n(g)>=kappa G>0. Then ||P^t g||^2>=kappa G. The same
+one-step estimate, now applied to h=P^t g, and spectral Jensen for
+the m-th power in the normalized state J h give
+
+   M_m(g)/G >= kappa [1-C/b-1/(kappa(2t+1))]_+^m,       m>=1.        (6)
+
+In particular at n a -> T>0, m<=n/2, on the logarithmic trajectory,
+(2) and (6) bound the signed marked heat above by exp(-c m/b) and
+below by kappa exp(-C' m/b), for sufficiently large b. The two path
+experiments agree to o(G) when m/b->0. For m/b->infinity their
+difference divided by G is at least kappa-o(1). For instance take
+m near b^2 of the required parity; the detour's physical length a m,
+width a and area a^2 m all vanish. Any fixed positive lower normalized
+heat at an earlier preparation of this same F supplies kappa at all
+later preparations by spectral log-convexity. This statement compares
+with the surviving connected scalar heat even when G_j tends to zero.
+
+3. What remains after subtracting the thin rectangle's own vacuum mean
+
+A sharper coefficient for the static dipole is already derived in
+StaticColorDipoleResistanceOnThePhysicalWilsonBand.txt, sections 1-5.
+Use its matched fixed-physical-spatial-size trajectory and its two
+additional local Ward and cell estimates. The adjoint index there is
+l=2. The neighboring cubic-site resistance is 1/3, so the dipole rate
+kappa_2=l(l+2)R/2 equals 4/3. At floor(u b) ticks, u>0 fixed, that
+result sends J psi to exp(-4u/3) J psi up to an error tending to zero
+in norm uniformly on each fixed physical-energy band.
+
+For every fixed kappa,T>0, with n a->T, this gives the following
+comparison uniformly for real nonzero g with C_n(g)>=kappa ||g||^2,
+and all 0<=m<=n/2 with n-m even:
+
+     sup | M_m(g)/C_n(g) - exp(-4m/(3b)) | -> 0.                       (7)
+
+To check uniformity let t=(n-m)/2. The unit vector psi=P^t g/||P^t g||
+has mean physical energy <=1/[2 e a t kappa], because
+sup_(E>=0) E exp(-2atE)=1/(2eat). Hence it can be uniformly
+approximated in norm by a fixed-energy-band vector to any prescribed
+accuracy, using the spectral energy tail inequality. Along a subsequence
+with m/b->u in (0,infinity), the dipole theorem on this band and (3)
+give <J psi,P_raw^m J psi> -> exp(-4u/3). Varying m/b is allowed by
+squeezing the quadratic forms between nearby fixed u, by positivity
+and contraction. Likewise <psi,P^m psi> tends to one because its
+mean energy is bounded and a m->0. For m/b->0 use (5); for m/b->infinity
+use (2). Subsequences in the compactified range [0,infinity] give (7).
+The rate 4/3 in this argument uses the prior dipole result. (2)-(6)
+only give the two-sided order of the rate from the single softened mark.
+
+Using also g=1 in (7) yields
+
+    sup |Cov(g(X_0)g(X_n),L_m)| / C_n(g) -> 0                         (8)
+
+on the same class, even when g is centered. The two experiments in
+(1) differ after connected subtraction at the endpoints. Once the
+rectangle's vacuum mean is also subtracted, that normalized signal
+vanishes. At m/b bounded one may divide out the vacuum mean, which
+recovers the original unmarked heat up to relative o(1). No relative
+division by a vanishing vacuum mean at m/b->infinity is asserted.
+The strip suppresses an auxiliary static adjoint dipole on a physical
+scale of order a b. Its normalized effect (7) factors out for both
+massive and arbitrarily persistent scalar wall amplitudes. Obtaining
+a positive decay rate for C_n(f_j)/G_j alone remains open.

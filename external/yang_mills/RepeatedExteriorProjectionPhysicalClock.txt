@@ -1,0 +1,265 @@
+REPEATED EXTERIOR PROJECTIONS AT THE ORIGINAL PHYSICAL CLOCK
+2026-11-17. Analytical derivation. The continuum mass gap remains open.
+
+1. Single-step estimate with the actual endpoint measures
+
+Use the finite periodic original Wilson law, on the gauge-invariant
+sector whenever physical states are involved. Write beta for its bare
+SU(2) coupling, a for its fine time spacing, and K for its positive
+Wilson transfer on a spatial slice. Every temporal gauge integration
+and spatial half-action is retained. Fix an actual remote slice Y.
+Along any arc of consecutive distinct slices X_0,...,X_N disjoint
+from Y, let mu_j be the actual marginal of (X_j,Y). Define
+
+ C_j f = E[f(X_(j-1),Y) | X_j,Y],        C_j:L2(mu_(j-1))->L2(mu_j).
+
+The adjoint conditions in the reverse direction. Conditioned on Y,
+the slices along the arc form a Markov bridge. Thus a product of these
+operators is the true conditional expectation given the last slice
+and Y. This also holds when the two arcs from Y to the specified
+subarc have different lengths. At the initial antipodal pair on a
+torus of time circumference 2L, mu_0 is precisely the two-boundary
+measure dnu_L=k_L(x,y)^2 dxdy/Z used for the OS norm.
+
+Select b spatial links B in X_j and let E_j be the mu_j-orthogonal
+conditional projection given Y and all X_j links outside B. Write
+Q_j=I-E_j. For all g in L2(mu_j),
+
+       ||Q_j g||^2 <= d_b (||g||^2-||C_j^*g||^2),
+       d_b=cosh^2(beta b).                                      (1)
+
+Indeed disintegrate over Y=y and X_(j,out)=z. In the conditional
+law of (u=X_(j-1),v=X_(j,B)), the density is proportional to
+
+                 l_y(u) K(u,(v,z)) r_y(v,z).
+
+The endpoint weights are the actual positive integrated bridge
+factors and include every partition weight. Holding z fixed, changing
+v changes at most b terms of the temporal kinetic exponent, each by
+at most 2 beta. This remains a likelihood-ratio bound for the kinetic
+kernel after integrating its positive gauge density. For any u,u',v,v'
+the rectangle log-cross-ratio therefore has absolute value at most
+4 beta b. All endpoint weights and magnetic halfweights cancel.
+
+In either conditional direction, the total variation distance of two
+normalized rows is at most tanh(beta b): if the likelihood ratio has
+max/min at most R, optimizing the two-point extremum with mean one
+gives (sqrt(R)-1)/(sqrt(R)+1). The forward/backward product has
+Dobrushin coefficient at most tanh(beta b)^2. Consequently the
+conditional centered L2 correlation norm squared is at most this
+constant. For clarity, this product is a positive self-adjoint
+compact operator at each fixed lattice and each fixed (y,z), by the
+continuous strictly positive kernels on compact groups. A nonconstant
+eigenfunction with nonzero eigenvalue is bounded; applying the
+oscillation contraction to it bounds its eigenvalue.
+
+For complex-valued g use the Hilbert-space variance. Its conditional
+variance given (u,y) is at least the average variance given (u,y,z),
+after integration over the omitted z, by total variance. For each
+(y,z) the latter, averaged over u, is at least
+sech^2(beta b) Var(g | y,z) by the centered correlation result.
+The outer averages give exactly ||g||^2-||C_j^*g||^2 and ||Q_jg||^2
+in (1). In particular (1) bounds an innovation of a function on the
+TARGET of C_j. For the stationary chain built from the true Perron
+vector the same disintegration gives
+
+            I-E <= d_b (I-P^2)                              (2)
+
+as quadratic forms, where P=e^(-aH_a) in the true pi=h^2 Haar space.
+This stationary version also appears in the physical fast-channel
+estimates of OSNullReferenceReplacementAndActualPerronScore.txt.
+
+2. Finite-period source norm with a single random phase
+
+Let w_0=f, w_j=C_j w_(j-1), for an arbitrary complete initial boundary
+amplitude f in L2(mu_0). Apply (1) to w_j. Because 0<=C_j^*C_j<=I,
+
+ ||Q_j w_j||^2
+ <= d_b <w_(j-1),[C_j^*C_j-(C_j^*C_j)^2]w_(j-1)>
+ <= d_b (||w_(j-1)||^2-||w_j||^2).                       (3)
+
+This permits E_j to use a different predetermined set of at most b
+links at each time. No composition of these different conditional
+measures is identified with a fixed vacuum measure.
+
+Choose an integer r>=1 and one phase l uniformly in {0,...,r-1}.
+Starting at v^l_0=f, take the steps C_j for all j. After the step at
+j insert E_j exactly when j=l mod r. At an insertion, orthogonality
+in L2(mu_j) gives
+
+ ||w_j-v^l_j||^2
+   =||Q_j w_j||^2+||E_j C_j(w_(j-1)-v^l_(j-1))||^2.
+
+At every other step the existing error contracts. Thus
+
+ (1/r) sum_l max_(0<=k<=N) ||w_k-v^l_k||^2
+ <= (1/r) sum_(j=1)^N ||Q_j w_j||^2
+ <= (d_b/r)(||f||^2-||w_N||^2).                          (4)
+
+The same phase is used throughout each product. The deterministic
+average over phases at each final time approximates the original
+propagation in operator norm by sqrt(d_b/r), uniformly in N,k and
+volume, by Jensen's inequality. For a prescribed finite list of
+sources the averaged squared-error sums add, which also gives an
+existential common phase for that list. The maximizing phase need
+not be good for every input. No bound for one specified phase on
+every input is inferred from this averaging argument.
+
+Between scheduled insertions the coarse transition from one retained
+exterior to the next is exactly the corresponding original r-step
+conditional expectation compressed by the endpoint projections.
+The composition uses the original pairwise conditional laws and
+accounts for the loss of longer unobserved memory through (4).
+All these transitions preserve the variable Y. In particular any
+function of Y is fixed exactly. A centered correlation on the full
+pair of boundaries can retain covariance through Y for any length.
+
+For b=1, the granted running beta=[c_G+o(1)] log(1/a), uniformly in
+period with c_G=11/(3 pi^2)<1/2, permits r=ceil(a^(-alpha)),
+2c_G<alpha<1. The physical exposure between insertions ra tends to
+zero, and the error sqrt(d_1/r) tends to zero uniformly in arc
+length. The original two-boundary source norm, including its two
+endpoint weights, stays on the right of (4). A fixed continuum
+source with uniformly bounded OS norm therefore has vanishing
+absolute error in this actual finite-period propagation. Its complete
+posterior, if used, requires the same initial norm receipt.
+
+3. Stationary chain with a prescribed time grid
+
+In the true finite spatial regulator's stationary Hilbert space set
+w_j=P^(jr)f, v_0=f, v_j=E_j P^r v_(j-1), with any predetermined
+choices of links |B_j|<=b. Orthogonality and (2) give
+
+ sup_(k>=0)||w_k-v_k||^2
+ <=d_b sum_(j>=1) <P^(jr)f,(I-P^2)P^(jr)f>
+ <=(d_b/r)||f-P_vac f||^2.                               (5)
+
+For each spectral value 0<=x<1 the infinite sum multiplier is
+(1-x^2)x^(2r)/(1-x^(2r))<=1/r, by its geometric denominator.
+At x=1 all terms vanish. The simple finite-regulator vacuum is
+constant in the Doob representation. Equation (5) is uniform over
+the entire time grid without averaging its phase or dividing by
+the spectral gap. Exact self-adjoint stationary powers supply the
+spectral-calculus step specific to (5).
+
+4. Comparing physical rates by a positive exterior Markov transfer
+
+For a fixed E as in (2) and even r, the kernel on actual exterior
+variables L_r=E P^r E on ran E is a positive self-adjoint Markov
+operator. It has the same nonzero spectrum as the lifted positive
+self-adjoint operator K_r=P^(r/2) E P^(r/2), by the singular values
+of E P^(r/2). The choice of even r makes the lifted expression an
+actual composition of Markov kernels as well. Both preserve constants.
+
+Put D_r=I-P^r. As forms on the original stationary space,
+
+ D_r <= I-K_r
+     <= D_r+d_b P^r(I-P^2)
+     <= (1+2d_b/r)D_r.                                    (6)
+
+The last step follows for 0<x<=1 from
+x^r(1-x^2)<= (2/r)(1-x^r), using 1-x^2<=-2 log x
+and 1-x^r>=-r x^r log x, with endpoints by continuity.
+The Rayleigh principle on the centered subspace and the common
+nonzero spectrum give, for nontrivial exterior space,
+
+ gap_step(P^r)<=gap_step(L_r)<=(1+2d_b/r)gap_step(P^r).
+
+Here gap_step is one minus the largest centered eigenvalue. This
+statement prices one tick of ra physical time. For b=1 and the
+above choice of r, the factor tends to one. If the exterior chain
+has a uniform lower bound gap_step(L_r)>=1-exp(-m ra), (6) gives a
+physical stationary gap of at least m-o(1). Such a retained gap has
+not been established. Identifying stationary estimates with the
+constructed continuum torus sources still requires their comparison.
+
+5. Multiplicity and the surviving estimate
+
+A single joint elimination of b links has d_b=cosh^2(beta b).
+Under the stated running the sufficient power choice
+2 b c_G<alpha<1 exists only for b=1 among positive integer b.
+A convex average of one-link projections keeps the one-link upper
+form bound (2), since their weights sum to one. An average is not
+the joint exterior conditional projection. For consecutive single-
+link eliminations at a single time, summing their projection defects
+costs their multiplicity unless a separate collective estimate
+controls their sum. Gauge integration and the actual vacuum can
+correlate disjoint sets of spatial links. This derivation invokes no
+conditional independence for such sets.
+
+The open quantity is the decay on the surviving exterior variables,
+including the conditional means carrying Y. The estimates above
+justify sparse projections in original time units while retaining
+complete endpoint laws. They do not supply centered contraction of
+the resulting exterior trajectories at a uniform physical rate.
+
+6. Two moving cuts and an exact original source-covariance formula
+
+One can move both separating time slices. Choose two disjoint source
+caps on the same original periodic torus, each a time interval. Between
+the two caps leave N fine time steps on each of the remaining arcs.
+Write W_j=(X_j,Y_j) for the two cuts after moving j steps away from
+the first cap toward the second cap along its two respective arcs.
+Take distinct, noncoincident cuts and positive cap lengths. Keep the
+true spatial volume, coupling, and time circumference throughout.
+
+After integrating the two caps with no source insertion the joint
+law of W_0,...,W_N has density proportional to
+
+ L(X_0,Y_0) product_(j=1)^N
+    [K(X_(j-1),X_j) K(Y_(j-1),Y_j)] R(X_N,Y_N).
+
+Here L,R are the exact traversals of the two caps. Symmetry of K
+allows the two traversals of opposite orientations. Every full time
+step and each spatial half-action occurs exactly once. The coupled
+endpoint factors and the original normalization remain in the law.
+Let mu_j be the law of W_j and C_j the conditional expectation from
+W_(j-1) to W_j. The product of these conditional expectations is
+the original propagation of the initial conditional mean. Given both
+outside output coordinates except for b chosen links in total, the
+rectangle estimate on the joint pair kernel is still 4 beta b. For
+each changed link one copy of K incurs at most its one-link cost.
+The true messages entering/leaving the current pair can couple its two
+components, but cancel in a rectangle. Hence (1), (3), and (4) hold
+verbatim with W_j in place of (X_j,Y), including a reset of a single
+link on either cut at each scheduled time. There is no frozen Y here.
+
+For complete cap sources F and G let f(W_0)=E[F|W_0]-E F and
+g(W_N)=E[G|W_N]-E G, in the original periodic source law. Conditional
+independence of the cap interiors and the separating arcs gives,
+with the complex inner product linear in its second input,
+
+ E[(conj(F)-conj(E F))(G-E G)]
+          = <C_N ... C_1 f, g>_(mu_N).
+
+Thus the exterior projections on the two moving cuts give an actual
+source covariance approximation after numerical averaging over
+phases l,
+
+ |Cov(F,G) - (1/r) sum_l <v_N^l,g>_(mu_N)|
+                           <=sqrt(d_b/r) ||f||_(mu_0) ||g||_(mu_N).
+
+This finite-period estimate requires ordinary square integrability
+of the complete cap boundary amplitudes. In a time period P_steps,
+a cap of l steps has original endpoint density proportional to
+k_l(x,y) k_(P_steps-l)(x,y). Its amplitude is the whole inserted cap
+kernel divided by k_l. When an initial cap is antipodal, its norm is
+the standard complete OS source norm. In the moving-cut geometry
+the two cap lengths add to P_steps-2N. For N>0 they cannot BOTH equal
+P_steps/2. One must pay the actual non-antipodal norm before applying
+this bound uniformly in the continuum to calibrated sources. Using
+bounded cap functions gives an immediate finite-norm special case.
+
+In particular one may place a fixed calibrated F in the antipodal
+cap, using its original bounded complete OS norm D_F, and take a
+bounded G whose full support lies in the shorter opposite cap.
+Then ||g||_(mu_N)<=||G||_infinity by conditional contraction of
+variance. The mixed covariance error is at most
+sqrt(d_b/r) D_F ||G||_infinity. For a bounded coarse observation the
+required support is the full dependency footprint of its conditional
+readout on the fine lattice.
+
+Consequently actual-covariance decay now requires two separate
+estimates at the chosen cuts: source control in these endpoint
+measures and centered decay under the sparse exterior transitions.
+The original Wilson K enters both, with ra the spacing on each arc.

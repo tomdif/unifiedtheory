@@ -1,0 +1,351 @@
+Adjacent pair updates on an entire pinned Wilson line
+19 November 2026
+
+In the exact spatial segment-pinned Wilson spin formulation, each
+interior site spin resamples two consecutive collinear links, preserving
+their segment product. Fix ALL original data outside one complete
+segment. Uniformly in those data, its length and the endpoint twist,
+the continuous-time sum of its rate-one site heatbaths has gap at least
+
+                  exp[-C sqrt((1+b) log(2+b))].                   (1)
+
+Here b>=0 is the homogeneous SU(2) Wilson coupling. Summing the
+conditional inequality compares the two full interacting Dirichlet
+forms for single site-spin updates and whole-segment updates without
+a factor for the volume. The estimate concerns these resampling
+generators; it does not compare their time scale to the physical
+Yang-Mills Hamiltonian without further information.
+
+1. A disintegration of the original Wilson action
+
+Use the actual constrained model in section 5 of
+PeriodicWilsonSourceCorrelationsWithPinnedLineProducts.txt. At a
+single cut fix every variable outside one complete straight spatial
+segment, including neighboring temporal links and the other pinned
+segments. The segment is on a periodic or interior cut, with both
+adjacent ticks present; no additional terminal weight depends on its
+free links. Work on nondegenerate tori where two consecutive collinear
+links of this line do not share a plaquette. No two DISTINCT fine
+links of this whole segment share a plaquette. Its conditional weight
+in the original increments U_1,...,U_D is therefore a product of
+one-link functions exp[k_i Re(v_i^(-1) U_i)], constrained to the
+specified ordered product. Here 0<=k_i<=6b and v_i is a unit
+quaternion fixed by the exterior (choose it arbitrarily when k_i=0).
+No uniform smoothness of the exterior is needed.
+
+Write U_i=S_(i-1)^(-1)S_i with S_0,S_D fixed. The D-1 interior
+spins have product Haar as reference by consecutive Haar translations.
+For T_0=I, T_i=v_i^(-1)T_(i-1), put q_i=S_i T_i. Since right
+multiplication preserves the quaternion scalar product, the bond
+becomes k_i q_(i-1).q_i. This unitary change of variables preserves
+individual heatbaths. The actual conditional model is consequently a
+weighted ferromagnetic chain of S^3 spins with two fixed endpoints.
+A complete periodic line product is also covered by taking one fixed
+base spin; after the bond rotations the two ends need not coincide.
+
+We write the density as exp(-b H) times a constant, with
+ H=sum_i w_i(1-q_(i-1).q_i), 0<=w_i<=6. Take w_i=k_i/b when b>0.
+For the heatbath form use
+
+        D_single(F)=sum_(interior i) E Var(F | all spins except i).
+
+There is no division by the number of sites. Equations below hold for
+complex L2 by applying the real inequality to the two real components.
+
+2. Finite weighted chains have no separate local minima
+
+We show that all local minima of H are global and the minimum set is
+connected, for every length, set of weights and pair of endpoints.
+Remove zero bonds: the pieces are independent chains with zero,
+one, or two prescribed ends. On a component with a free end the
+stationarity equation at the final spin forces zero torque. A local
+minimum has no opposite bond there: rotating the whole free-side
+part leaves its other bonds unchanged while lowering an opposite
+bond. Thus all spins in this component align. Its minimum set is
+a point if one end is fixed, or the connected S^3 if both are free.
+Isolated unconstrained sites present no problem. It suffices below
+to consider all w_i>0, both ends fixed, and n bonds. For n=1 there
+are no free spins. For n=2 the energy depends linearly on its only
+free spin. It has a unique minimizer or is constant (equal weights
+and antipodal endpoints).
+
+Take n>=3. Stationarity at an interior spin gives a conserved
+bivector, w_i q_(i-1) wedge q_i = w_(i+1) q_i wedge q_(i+1).
+If this torque is nonzero, all spins belong to the same oriented
+2-plane; the oriented increments alpha_i on its unit circle satisfy
+
+           0<alpha_i<pi,       w_i sin(alpha_i)=tau>0.
+
+Let phi_k=alpha_1+...+alpha_k. Vary each interior q_i along a common
+unit direction perpendicular to that plane, writing
+sqrt(1-t^2 v_i^2) q_i+t v_i e, v_0=v_n=0. The Hessian in v has
+diagonal w_i cos(alpha_i)+w_(i+1) cos(alpha_(i+1)), and entries
+-w_(i+1) off the diagonal. The Jacobi solution is sin(phi_i), by
+the sine addition formula and the common torque. The determinant
+of the first k by k principal submatrix is consequently
+
+   [product_(j=2)^(k+1) w_j] sin(phi_(k+1))/sin(phi_1).
+
+This follows either by its tridiagonal determinant recursion or by
+solving the Jacobi equation from v_0=0,v_1=sin(phi_1). If phi_n>pi,
+some phi_j lies strictly between pi and 2pi: each increment is
+strictly less than pi. A leading minor is negative, excluding a local
+minimum. Thus phi_n<=pi. It equals the principal angle theta between
+the fixed endpoints.
+
+We next classify all such candidate minima. With all alpha_i<=pi/2
+the function of tau given by sum_i arcsin(tau/w_i) is strictly
+increasing on [0,min w_i]. At most one increment can exceed pi/2.
+If it occurs at k, then each other alpha_j is STRICTLY less than
+pi-alpha_k, since n>=3 and the total is <=pi. Therefore w_k is the
+unique smallest weight. In this case the possible total is
+
+ L(tau)=pi-arcsin(tau/w_k)+sum_(j!=k) arcsin(tau/w_j).
+
+For 0<tau<w_k its derivative multiplied by sqrt(w_k^2-tau^2) is
+ -1+sum_(j!=k) sqrt[(w_k^2-tau^2)/(w_j^2-tau^2)].
+This is strictly decreasing and tends to -1. Hence L rises at most
+once before decreasing and starts at pi. Its endpoint L(w_k) agrees
+with the maximum of the all-short total. For a prescribed theta<pi
+there is at most one positive-torque shape among BOTH branches:
+the all-short branch covers angles up to L(w_k), and any long
+solution with theta<pi lies on the descending branch with
+theta>=L(w_k). Equality gives the same right-angle increment.
+If the smallest weight is not unique only the all-short branch
+can qualify. For theta=pi there is likewise at most one solution
+with tau>0, allowing the same coincidence at tau=w_k. For nonantipodal
+distinct ends the short great-circle arc is unique. At antipodes its
+direction varies over a connected S^2. Coincident ends preclude
+a nonzero positive total <=pi.
+
+If the conserved torque vanishes, the spins are collinear and each
+bond is aligned or antiparallel. Two adjacent flips in the list of
+flipped bonds cannot be a minimum: rotate the entire interval of
+equal spins between them, improving both exterior bonds. With no
+flip the configuration is the aligned global minimum. A single flip
+at k requires antipodal endpoints. Write the spins as signed copies
+of a unit vector and perturb their signed small angles in a common
+plane. The resulting Hessian is sum_i w_i (v_i-v_(i-1))^2 with
+the term at k NEGATED. At fixed jump across k and zero endpoint
+values, the minimal sum on the other bonds is that jump squared
+divided by sum_(j!=k)1/w_j (by Cauchy-Schwarz, with equality).
+Thus a necessary stability condition is
+
+                       w_k sum_(j!=k) 1/w_j <= 1.                  (2)
+
+Only one k can satisfy it for n>=3. If (2) holds, there is no
+competing positive-torque candidate at theta=pi. Indeed for
+0<tau<=w_k, strict convexity of arcsin and arcsin(0)=0 give
+ sum_(j!=k) arcsin(tau/w_j)<arcsin(tau/w_k)
+when sum_(j!=k) w_k/w_j<=1 and there are at least two positive
+summands. Therefore L(tau)<pi and the maximum of the short branch
+is also below pi. When (2) fails, the collinear candidate has a
+negative Hessian direction. Compactness assures existence of a
+global minimum. The preceding alternatives show every local minimum
+is global, with a connected set of minimizers in every case.
+
+Consequently each nonempty STRICT sublevel above the minimum is path
+connected. The configuration space is a compact manifold, and the
+strict sublevel is open and locally path connected. Every component
+contains a minimum of the energy on its closure, in the component's
+interior: its boundary outside that component has energy at least
+the level. Such a minimum is a local minimum of H and is therefore
+global. All components must meet the connected set of global minima,
+which itself belongs to the sublevel. This proves the claim and
+gives paths between x,y at energy below max(H(x),H(y))+epsilon
+for every epsilon>0. No bound on their continuous length is assumed.
+
+3. A finite-chain estimate with explicit length dependence
+
+For any n bonds let g_n be the inverse Poincare constant of the sum
+of its individual rate-one heatbaths. Uniformly in the endpoints
+and weights, for n>=2,
+
+                       g_n^(-1) <= exp[C n log(2+b)].              (3)
+
+Here is a finite-grid proof including the entropic cost. Take a
+maximal separated r-net of S^3, r=1/(2+b), with Voronoi cells.
+Each cell has diameter <=2r, Haar measure >=c r^3, and the number
+is <=C r^(-3); spherical caps give these bounds. Use product cells
+on the interior spins, and replace H by its value at a representative
+in each cell. The energy oscillation is <=C n r: changing each
+unit vector by at most 2r changes a scalar product by at most 4r.
+The normalized measures compare between exp(+-C b n r), hence so
+do variances and site-resampling forms. For the latter use
+E Var_i F=inf_{g independent of i} E|F-g|^2, which is valid
+under either law.
+
+On cell labels the probability is pi_x=v_x exp(-b H_x)/Z, with
+v_x the product cell mass. The entire label space has at most
+(C/r)^(3n) elements and inf v_x>=(c r^3)^n. Between any two
+labels x,y, use the continuous sublevel path of section 2 with
+epsilon=n r, then round to cell representatives. Uniform continuity
+of the path gives a finite subdivision with successive configurations
+within r coordinatewise. Insert individual coordinate changes between
+successive rounded representatives. All intermediate coordinates
+are within C r of one common point on the path, giving
+
+            H_intermediate <= max(H_x,H_y)+C n r.
+
+Loop erasure bounds the required number of label steps by the
+cardinality of the entire label space. The bound is independent of
+weights, free-boundary degeneracies and the length of the original
+continuous path.
+
+Use the local Metropolis moves proposing from the Haar cell masses.
+For adjacent labels z,z' their reversible edge weight is at least
+(c r^3)^(n+1) exp[-b max(H_z,H_z')]/Z. On every chosen path the
+ratio of pi_x pi_y to this weight is at most
+(c r^3)^(-C n) exp(C b n r): use Z>=(min_v v_v) exp[-b min_v H_v].
+Apply Cauchy-Schwarz to the telescoping sum along the path and sum
+over x,y. Path lengths and the number of pairs cost at most fixed
+powers of the number of labels. The resulting Poincare constant
+is <=exp[C n log(2+b)]. For a reversible one-coordinate proposal
+the Metropolis Dirichlet form is at most twice its heatbath form,
+by conditional centering and contraction. Thus the bound holds
+for the label heatbaths.
+
+In the piecewise-constant energy law the spins inside their cells
+are conditionally independent Haar restrictions. Tensorizing variance
+inside a fixed label configuration controls the within-cell variance
+by the sum of site heatbath variances. The variance of the conditional
+label mean is controlled by the label estimate. Its Dirichlet form
+is at most the full site form: after conditioning on other labels,
+the other within-cell coordinates are independent of the refreshed
+label and its internal coordinates, so Jensen applies, or the
+projection onto the label algebra commutes with each heatbath.
+Returning to the original smooth density costs at most a further
+exp(C b n r). This gives (3).
+
+4. Many bonds with arbitrary boundary fields
+
+Let m>=1 be an integer. If D>=m partition the chain into intervals
+of m to 2m bonds. Retain their endpoint spins as anchors. Conditional
+on those spins the interiors on different intervals are independent.
+The chain on its remaining anchors again has a product of positive
+nearest-neighbor bond kernels. Use normalized one-fine-bond kernels
+exp[-k_i(1-q.q')]/z_(k_i), z_k=int exp[-k(1-x.y)] dy. These are
+spherical convolutions. Each density is <=C(1+b)^(3/2), using the
+cap of radius (1+k)^(-1/2) for z_k. Convolution preserves that upper
+bound. For a lower bound on an r-bond interval, connect any two
+endpoints by a shortest spherical arc in r equal steps. Integrate
+over independent intermediate caps of radius 1/(2+b); their masses
+are >=[c(2+b)^(-3)]^(r-1). Every jump has angle <=pi/r+2/(2+b).
+Since z_k<=1 and k<=6b the integrated density is at least
+ exp[-C b/r-C r log(2+b)].
+Consequently the ratio of a common upper bound to a common lower
+bound for all the anchor-bond kernels is at most
+
+                       R=exp[C(b/m+m log(2+b))].                   (4)
+
+We record a uniform elementary coarse-chain estimate. For any path
+law with fixed endpoints and positive nearest-neighbor kernels in
+[l,u], u/l<=R, the inverse gap of its sum of rate-one single-anchor
+heatbaths is <=C R^7, with no dependence on its length.
+
+First on a subinterval with k free anchors a canonical interpolation
+from x to y refreshes entries in order. At step j use
+z=(y_(<j),x_(>=j)), w=(x_(<j),y_(>=j)). Product Haar is preserved;
+only the two copies of bond (j-1,j) fail to cancel between the
+two-path products before/after the split. Thus pi(x)pi(y)<=R^2
+pi(z)pi(w) for the conditional subinterval density. Replacing z_j
+by w_j samples the marginal of one coordinate of an independent
+path. Each such marginal, and each one-coordinate heatbath given
+its neighbors, has density in [R^(-2),R^2] against Haar. Thus
+the independent proposal law is <=R^4 times the heatbath at z.
+Telescoping the k increments and using squared Cauchy-Schwarz
+gives Var f<=k R^6 sum_i E Var_i f on this subinterval. This
+argument allows arbitrary values at its fixed endpoints.
+
+To remove its length cost set L=ceil(4R). On a path with n free
+anchors update each sliding L-site interval at rate 1/L, including
+all truncated intervals [j,j+L-1] intersecting [1,n] for
+j=2-L,...,n. Each site belongs to exactly L interval occurrences.
+Consider two paths differing at one coordinate. A block containing
+the defect can be identically resampled. A block not containing the
+defect can see it as an outside neighbor for at most two occurrences.
+For such a block sample sequentially inward from the changed side:
+given its preceding spin, the next law is proportional to k(x,y)h(y),
+where the same positive right-boundary message h is used in both
+copies. This always dominates the probability proportional to h with
+coefficient 1/R. Maximal coupling at each step keeps the chains
+identical after they meet, whence the expected number of disagreements
+created in a triggered interval is <=sum_(j>=1)(1-1/R)^j<=R.
+This works also from the opposite end. The expected instantaneous
+Hamming drift for one defect is <=-1+2R/L<=-1/2. More explicitly,
+choose a block uniformly from the n+L-1 occurrences; its Hamming
+Wasserstein contraction on one defect is <=1-L/[2(n+L-1)].
+The triangle inequality over single-coordinate changes gives the
+same factor on all Hamming distances. Poissonizing with total rate
+(n+L-1)/L gives TV distance to equilibrium <=n exp(-t/2).
+It follows that the block generator has L2 gap >=1/2: the covariance
+of each bounded centered function decays at this exponential rate,
+and its nonnegative spectral measure for the reversible continuous-time
+semigroup can carry no mass below energy 1/2. Bounded functions are
+dense. The argument is only for finite n, with gap uniform in n.
+The finite subinterval estimate above gives each length-L block
+variance at most L R^6 times the sum of its interior individual
+variances. After summing at rate 1/L, the resulting comparison
+costs at most L R^6. This proves the uniform C R^7 bound.
+
+5. Lift the coarse variance to actual adjacent-pair moves
+
+Given the complete anchors A, equation (3) and conditional product
+tensorization bound E Var(F|A) by exp[C m log(2+b)] times the sum
+of the interior microscopic heatbath forms. For the remaining term
+set g(A)=E[F|A]. For one free anchor j, let O_j be all spins
+outside the two intervals meeting at j, INCLUDING the fixed outer
+endpoints of their union. Write A_-j for the other anchors. The
+exterior interiors in O_j are conditionally independent of A_j
+given A_-j by the factorized chain law. Hence
+ E[E(F|O_j)|A]=E(F|A_-j),
+and Jensen yields E Var(g|A_-j)<=E Var(F|O_j). The latter is the
+variance on a fixed-end subchain of length <=4m. Apply (3) there;
+each fine site appears in at most two of these adjacent-interval
+unions as a refreshed variable. The anchor gap from section 4 now
+gives
+
+   Var F <= C R^7 exp[C m log(2+b)] sum_i E Var_i F.
+
+If D<m use (3) directly. Choose
+m=max(1,ceil(sqrt((1+b)/log(2+b)))) in (4). This proves (1)
+for every D, including cases with no interior spin in which the
+variance is zero. Constants never depend on which exterior generated
+the actual bond fields.
+
+For the interacting constrained Wilson measure let D_seg denote
+the sum, over ALL spatial segments at all times, of the true
+conditional whole-segment resampling variances. Let D_pair be the
+corresponding sum over all interior directional spins, each of
+which updates exactly its two adjacent links preserving the pin.
+Then for every F in the full path L2, after conditioning on each
+segment exterior and summing (1),
+
+        D_seg(F) <= exp[C sqrt((1+b)log(2+b))] D_pair(F).          (5)
+
+The converse bound D_pair(F)<=D_max D_seg(F) follows by conditioning
+on additional sites within each segment; D_max is the maximum
+number of its bonds. Identical temporal-link update forms can be
+added to both sides of these comparisons. In particular when
+log D_max=o(b), their global Poincare gaps have the same logarithmic
+Arrhenius exponent up to o(b), wherever that exponent is considered
+on the same sequence. The comparison (5) itself has no D_max or
+volume loss. It applies to physical neutral observables as well
+as to all other L2 functions of the constrained spins.
+
+There is still no lower bound here for D_seg on all centered full
+Wilson observables. Neighboring parallel segments interact through
+their common plaquette faces, as is seen from the positive conditional
+cross ratio in section 7 of CoarseWilsonGraphFibersAndPositive-
+PhysicalTransfer.txt. Conditional variances on one segment do not
+control the inter-segment conditional means for free. Also the
+resampling time in (1) is distinct from the Euclidean transfer clock.
+On b comparable to log(1/a), the loss in (5) is a^(-o(1)); a strictly
+positive physical mass does not follow from this exponent alone.
+
+Related work: P. Caputo, S. Ott and A. Shapira, Relaxation time and
+topology in 1D O(N) models, https://arxiv.org/abs/2407.12610, treats
+topological effects in homogeneous free and periodic spin chains.
+The argument above uses the conditional Wilson bond weights and
+arbitrary two-end twists directly; no extension of a homogeneous-chain
+theorem to those exteriors is assumed.

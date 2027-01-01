@@ -1,0 +1,170 @@
+Two-neighbor regression for actual Wilson color refresh
+19 November 2026. Exact finite-regulator identities and inequalities.
+The physical Yang--Mills mass gap remains unproved.
+
+The random-color experiment of RandomColorRefreshOnActualWilsonHeat.txt
+has a stronger unconditional upper bound than its one-sided prediction
+bound. Using both adjacent time cuts improves the sufficient late-source
+physical criterion by a factor of two. It also fixes the necessary scale
+of any spectral-independence or variance-factorization estimate, directly
+on a fixed calibrated physical source rather than a moving ultraviolet
+counterexample. No Wilson innovation lower bound is proved here.
+
+1. Exact regression on the two neighboring cuts
+
+Use the true stationary homogeneous finite-volume Wilson path, its
+physical Markov transfer M=exp(-aH), and pi=h^2 Haar. Let g be any
+complex cut function in L2(pi). Define, by bounded spectral calculus,
+
+                    v=M(I+M^2)^(-1)g.
+
+The operator defining v has norm <=1/2. Stationarity and reversibility
+give the following EXACT error for a predictor using both neighboring
+spatial cuts:
+
+ E|g(X_0)-v(X_-1)-v(X_1)|^2
+   = ||g||^2-4 Re<g,Mv>+2<v,(I+M^2)v>
+   = <g,(I-M^2)(I+M^2)^(-1)g>
+   = <g,tanh(aH)g>.                                               (1)
+
+The formula follows by expanding the square; in particular
+E[conj(v(X_-1))v(X_1)]=<v,M^2v>. It retains the actual Perron
+normalization. The predictor is linear in two functions of full cuts;
+it is not asserted to be the optimal nonlinear bridge predictor.
+
+For the K-color spatial refresh, the complement of any selected color
+at time zero includes BOTH whole cuts X_-1 and X_1. Conditional
+expectation minimizes squared error. Thus its integrated conditional
+variance D_c(g) is at most (1). With R_t the single random-color,
+independent probability-t refresh from the cited note, 0<t<=1,
+
+ t R_1(g) <= R_t(g) <= R_1(g)
+                  <= <g,tanh(aH)g> <= a <g,Hg>.                    (2)
+
+The last bound is interpreted when the energy form is finite. The first
+two are the exact product conditional ANOVA bounds; no interaction-order
+cutoff is required. Equation (1) proves (2) for all g without assuming
+any spectral gap. For a transfer eigenstate of energy E, it replaces
+1-exp(-2aE) by tanh(aE). The leading small-a coefficient is halved.
+
+2. The corresponding late physical source criterion
+
+For a centered source f put g_s=exp(-sH/2)f and
+G(s)=||g_s||^2. At s>0 the energy form is finite whenever G is finite
+at an earlier positive time. Spectral differentiation of its Laplace
+transform and (2) imply
+
+                  R_t(g_s)/(a G(s)) <= -d log G(s)/ds.              (3)
+
+For 0<u<u+T<=s, log convexity gives the finite-regulator inequality
+
+ R_t(g_s)/(a G(s)) <= [log G(u)-log G(u+T)]/T.                      (4)
+
+Thus in the cofinally late preparation criterion of
+LateWilsonBlockInnovationAndThePhysicalHeatRatio.txt one can use
+
+    liminf_j [integral R_t(g_(j,s)) dw_j(s)]
+                /[a_j integral G_j(s) dw_j(s)] >= m>0,             (5)
+
+with the same actual source calibration and a common m for a total
+family. Integrate (4) over the late times, then exponentiate and pass
+to the calibrated fixed-time limits. This gives
+G(u+T)<=exp(-mT)G(u). The zero continuum norm is handled by this
+exponentiated form. All denominators refer to the original heat.
+
+The denominator in (5) is a, not 2a. This is a stronger calibration
+of the same sufficient experiment. It does not establish its lower
+bound for any total physical source family.
+
+3. Exact temporal susceptibility for an arbitrary cut amplitude
+
+For the four-dimensional random-parity/color Gibbs form D of
+ParityResamplingAtSquaredPhysicalScale.txt, let Q be its total number
+of colors, including the two spatial time parities and the temporal
+colors. For centered g set
+
+                 F_L=L^(-1/2) sum_(r=1)^L g(X_r).
+
+At a spatial color/parity update, the refreshed variables at different
+selected times are conditionally independent. The two neighbors of each
+selected time are in the complement. Use (1) separately at these times.
+Temporal-link refresh does not change F_L. Summing the spatial colors
+and parities gives, for every L,
+
+                       D(F_L) <= (K/Q)<g,tanh(aH)g>.               (6)
+
+Meanwhile the exact stationary covariance sum is
+
+ Var(F_L)=||g||^2+
+            2 sum_(r=1)^(L-1)(1-r/L)<g,M^r g>.
+
+At a fixed finite spatial regulator the centered spectrum has positive
+distance from 1: compactness and strict positivity of the physical
+Wilson transfer give its unique Perron state. Therefore
+
+ lim_(L->infinity) Var(F_L)=<g,(I+M)(I-M)^(-1)g>
+                          =<g,coth(aH/2)g>.                       (7)
+
+Combining (6),(7), and using tanh x<=x and coth(x/2)>=2/x,
+
+ limsup_L D(F_L)/Var(F_L)
+ <= (K/Q) <g,tanh(aH)g>/<g,coth(aH/2)g>
+ <= (K/Q)(a^2/2) <g,Hg>/<g,H^(-1)g>.                             (8)
+
+The last inequality assumes finite numerator; the inverse-energy form
+is finite at each fixed regulator on the centered subspace. For a single
+eigenstate the first quotient in (8) is exactly
+(K/Q)[1-sech(aE)], recovering the earlier result. Equation (8) covers
+arbitrary signed superpositions and actual heat-prepared sources.
+
+4. Necessary constants on one fixed nontrivial continuum source
+
+The size of the needed factorization constants can be tested without
+knowing a physical energy eigenfunction. Fix 0<s0<s and T>0 and suppose
+the source has finite nonzero calibrated limits at these positive times.
+Let Delta=s-s0. The scalar inequality
+E exp(-Delta E)<=1/[exp(1) Delta] gives, at EVERY regulator,
+
+ R_1(g_s) <= a G(s0)/[exp(1) Delta].                              (9)
+
+If a proposed cut variance factorization is
+||g||^2<=C_cut R_1(g), even only for this g_s, it must satisfy
+
+ C_cut >= exp(1) Delta G(s)/[a G(s0)].                            (10)
+
+For the temporal test, the inverse-energy identity and monotonicity of
+positive heat give
+
+ <g_s,H^(-1)g_s>=integral_0^infinity G(s+r) dr >= T G(s+T).
+
+Consequently, a four-dimensional Poincare constant C_path in
+Var(F)<=C_path D(F), even if required only for the sequence F_L above,
+must obey
+
+ C_path >= (2Q/K) exp(1) Delta T
+                         G(s+T)/[a^2 G(s0)].                      (11)
+
+These statements use actual Wilson forms and one fixed source's
+positive-time convergence. They do not interchange the spatial,
+temporal or continuum limits: (7) is taken at each fixed regulator;
+(10),(11) are then applied along the specified calibrated mesh sequence.
+For a nonzero limiting source the positive heat ratios in (10),(11)
+have strictly positive finite limits. Thus C_cut must grow at least
+c/a and C_path at least c/a^2. A convention using the SUM rather
+than the mean of the K cut-color variances divides C_cut by K.
+
+On b/log(1/a)->c_G>0 these costs are at least exponential in b,
+with logarithmic rates 1/c_G and 2/c_G respectively. In particular,
+uniform or polynomial-in-b spectral independence, if invoked to imply
+such global factorization bounds, is incompatible even with a MASSIVE
+nontrivial physical continuum. Fast conditional relaxation with fixed
+neighboring cuts does not control the slowly varying law of those cuts.
+
+A physical gap would instead require a lower coercivity bound at the
+correct a or a^2 scale, or the source-specific late bound (5). Equations
+(1)-(11) improve the test and identify its unavoidable scale; they do
+not supply that interacting infrared lower bound.
+
+Independent read-only algebra audit by real_transfer_attack checked
+the two-neighbor predictor and temporal susceptibility quotient,
+including the coth bound and the fixed-regulator centered scope.

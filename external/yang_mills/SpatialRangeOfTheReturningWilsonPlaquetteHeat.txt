@@ -1,0 +1,282 @@
+How much of a spatial cut carries the returning neutral Wilson heat?
+20 November 2026
+
+1. The question and the repeated-step result
+
+Work on the stationary vacuum path of the original homogeneous SU(2)
+Wilson lattice. Time goes to infinity at each finite spatial regulator.
+Let P be the positive reversible one-tick cut transfer. Let
+  f=b[(1-Re U_p)-E(1-Re U_p)]
+at a fixed elementary spatial 12-plaquette p anchored at the origin.
+Write Q_R for conditional expectation onto the spatial links of a cube
+of radius R around that face on ONE cut. Equivalently, for these
+invariant inputs one can use all gauge-invariant functions of those
+links. Full spatial paths in the cube can compare local color frames.
+Define the fraction of the full cut's explained variance by
+             J_b(R,d)=||Q_R P^d f||^2 / ||P^d f||^2.                 (1)
+It is also the fraction of the true heat at 2d retained by putting
+Q_R between the two d-tick propagators. All probabilities use the
+original coupling; the projection is a measurement of the same law.
+
+Two results follow using the microscopic Wilson Ward, pressure and
+fixed-stencil smoothing estimates specified below. First, in the
+ordered weak limit (b to infinity at fixed R,d, followed by varying
+R,d), the limit J obeys, with absolute positive two-sided constants,
+
+    J(R,d)       comparable to (R/d)^8       for 1<=R<=d,
+    1-J(R,d)     comparable to (d/R)^6       for R>=d>=1.            (2)
+
+The bounds are intended at radii sufficiently large for the chosen
+cube convention; changing a fixed number of boundary lattice cells
+does not affect the powers. A region much smaller than the elapsed
+time misses most of the optimal prediction even if its observer may
+compute arbitrary nonlinear functions of all its cut links.
+
+The large-region recovery has a direct uniform version on growing
+mesoscopic Wilson scales. In particular, set d=floor(b^(1/8000)),
+k=d, R=d^3, and A=Q_R P^d Q_R on the centered cut space. On matched
+spatial tori with room for the b^30 comparison box, as b tends to
+infinity one has
+               ||A^k f-P^(kd) f||/||P^(kd) f||
+                        <= C d^(-2) log(2d) + o(d^(-2)).            (3)
+
+Consequently the squared norm of the iterated cube prediction divided
+by the actual connected Wilson heat at 2kd tends to one. Both k and
+the ticks per step diverge. This controls the memory omitted at ALL
+intermediate cuts. Its duration a k d tends to zero on the matched
+trajectory. No bound at a fixed positive physical duration follows
+by substituting d or k of order 1/a.
+
+2. Which Gaussian calculation transfers
+
+In the weak fixed-stencil limit the three colors of spatial magnetic
+curvature are independent lattice Maxwell fields. For a single color
+let D_i=e^(ip_i)-1, W=sum_i |D_i|^2, theta=2 asinh(sqrt(W)/2),
+den=2 sinh(theta)=sqrt(W(W+4)), for p on the spatial Fourier torus.
+Gaussian spatial link potentials A_i can be taken independent in
+Feynman gauge with cut covariance 1/den. Their curls B=d_1 A have
+cut covariance C_B=d_1 d_1^*/den. The covariance across d time steps
+is this same matrix times exp(-d theta). All Fourier integrals use
+dp/(2pi)^3. Reality is implemented by Fourier conjugation.
+
+Let B_* be the 12-component at the origin at future time d. Its
+conditional mean given all cut curls is the 12-component at time
+zero smeared with the lattice Poisson kernel p_d having multiplier
+exp(-d theta). The variance of this conditional mean is
+    v_d=int (|D_1|^2+|D_2|^2)/den exp(-2d theta) dp/(2pi)^3,
+which is comparable to (1+d)^(-4) by radial bounds and a fixed
+angular cone. Let v_R be the variance of the best linear prediction
+of B_* from all curls in the cube. At one time in a simply connected
+box the tree-reduced link loops span exactly its curl observations
+in the linearized theory. The Gaussian conditional mean is linear
+and the conditional covariance deterministic. Thus the optimal
+predictor of the centered half sum of the THREE squared B_* colors
+is the centered half sum of the three squared linear predictors.
+Its variance is (3/2) v_R^2. It is invariant under a common SO(3)
+rotation of all the observed colors. In particular the invariant
+orbit data retain the full value and
+                              J(R,d)=(v_R/v_d)^2.                   (4)
+
+For (4) on the original sequence take fixed R,d>=1. At each cut choose
+a spatial spanning tree and read the rooted off-tree links. At the
+future plaquette use a tree containing three of its sides, so the
+rescaled principal log of its remaining chord gives the target
+log-length directly. Connect the roots along temporal tree links.
+The fixed rooted weak limit uses NeutralPlaquetteMicroscopicWardLimit.txt
+(sections 1-3), the finite fillings of UnconditionedWallReadoutsAndThermalWork.txt
+(section 2), and the pressure and moment bounds of
+BoundaryUniformMesoscopicWilsonPlaquettes.txt as specialized in
+TheFullPastOfOneWilsonPlaquetteAtGrowingLatticeLags.txt. In the
+linearized limit each off-tree chord gives a loop integral; fixed
+plaquette fillings generate exactly the curl observations in the cube.
+
+Here is a total-variation upgrade, including adjacent cuts. Freeze
+every link except the M off-tree spatial links whose logs are read.
+Conditionally their density p relative to product Haar is smooth
+and positive. Integration by parts gives
+ E_p sum_e |grad_e log p|^2 = -E_p sum_e Delta_e log p <= 18 b M.
+Indeed each link meets six faces; the Laplacian of the normalized
+real trace with that link as variable is -3 times itself. This proof
+uses no separation between different unfrozen links. Conditional on
+the frozen links, transport to the common root multiplies each by
+fixed left/right factors (and inversion if its orientation is
+reversed), preserving that bound. After principal-log coordinates
+rescaled by sqrt(b), the first derivatives of a compactly truncated
+joint density are bounded in L1, uniformly in b, including the smooth
+Haar Jacobian. This follows by Cauchy-Schwarz from the score bound
+and a chart derivative of order 1/sqrt(b) on each fixed rescaled
+compact. Mixing the conditional laws preserves the bound. Tightness
+of the untruncated records follows from the joint rooted weak limit.
+Local BV compactness plus uniqueness of the weak limit now gives
+joint convergence in total variation at each fixed R,d, also on a
+stationary infinite-time lattice by the same local conditional law.
+
+For the scalar target use half the squared future log-length,
+which approximates b(1-cos theta_p) in L2 by the uniform higher
+moments. First clip at M'; the optimal predictor also lies in that
+interval. Its minimum squared error is then continuous in joint
+total variation with constant O(M'^2), by taking the infimum over
+bounded predictors. Remove the clip by the moment bounds. The
+optimal predictor is invariant by root rotation. The denominator
+in (1) is the ordinary two-cut heat at 2d, with the same moment
+limit. This transfers (4) to the Wilson sequence without any
+growing-dimensional total-variation assumption.
+
+3. A small observed cube
+
+For an upper bound grant every Feynman-gauge potential in the cube;
+this includes the measured curls after enlarging by one site. The
+cross covariance of B_* with each such A_i at z is a spatial first
+difference of the scalar Green function at lag d. Denote it by k_i(z).
+From its Fourier formula, |k_i(z)|<=C(1+|z|)d^(-4), and each spatial
+difference is <=C d^(-4). For the first bound remove the odd sin p_i
+term at z=0 and use |exp(ip.z)-1|<=|p||z|; the even part of D_i is
+O(|p|^2). Both bounds then follow by integrating
+C |p| exp(-c d |p|) in three dimensions.
+
+Multiply each k_i by a smooth cutoff equal to one on the observed
+cube, supported at radius C R. This extension w_i has l2 norm
+<=C R^(5/2)/d^4 and discrete-gradient norm <=C R^(3/2)/d^4.
+The Gaussian regression variational formula and weighted Fourier
+Cauchy-Schwarz bound the explained variance by
+  sum_i int den |w_i-hat|^2 <= C sum_i ||w_i||_2 ||grad w_i||_2
+                             <= C R^4/d^8.
+Here den<=C sqrt(W), so this argument does not invert a singular
+transverse covariance or neglect the gauge constraints.
+
+For a lower bound take a smooth normalized spatial average of B_12
+over a subcube of radius cR. Its variance is <=C/R^4, by the same
+l2-gradient interpolation since C_B<=C sqrt(W). Its covariance with
+B_* is >=c'/d^4 for R<=d: the unsmeared covariance at zero is
+comparable to d^(-4), and its spatial derivative is O(d^(-5)) by
+the Fourier formula. The scalar regression quotient gives
+v_R>=c R^4/d^8. Together these inequalities and (4) give the first
+power in (2).
+
+4. A large observed cube, including a matching lower bound on the loss
+
+Use a smooth cutoff chi_R equal to one on the half-radius cube and
+zero outside the cube, with a one-face margin. Approximate the full
+linear predictor by the 12-curl smeared with chi_R p_d. For R>=d the
+tail h=(1-chi_R)p_d satisfies
+            ||h||_2<=C d R^(-5/2),   ||grad h||_2<=C d R^(-7/2).
+Indeed p_d(z)<=C d/|z|^4 and |grad p_d(z)|<=C d/|z|^5 outside
+radius comparable to d. Its error variance is therefore at most
+C d^2/R^6. This directly upper-bounds v_d-v_R.
+
+For the reverse estimate choose a smooth nonnegative bump eta on an
+exterior cube of side comparable to R, centered on the positive
+1-axis at distance 3R, and let a_2=R eta(z/R) with its center
+included in the choice of eta, a_1=a_3=0. Form the exact two-form
+u=d_1 a. Its support misses the observed cube. A linear Gaussian
+cut test with curl covariance u is defined in the first chaos by
+the pseudoinverse multiplier C_B^+ u. Its variance is
+int den |u-hat|^2/W <= C R^4. In fact d_1 d_1^* acts as W on the
+range of d_1. For |p|<=1/R use ||u||_1<=C R^3; elsewhere use
+den/W<=C R and ||u||_2^2<=C R^3. The test is orthogonal to all
+observed curls, by its prescribed covariance and the support
+condition. Its covariance against the full predictor is the sum of
+p_d(z) u_12(z), whose magnitude is >=c d/R by summation by parts:
+the first spatial difference of p_d has constant sign and magnitude
+>=c d/R^5 on a sufficiently small such exterior cube. Hence
+v_d-v_R >= (c d/R)^2/(C R^4). This gives the second power in (2).
+In particular, even allowing nonlinear observation cannot remove
+the nonzero loss at R a fixed large multiple of d in the ordered
+weak limit.
+
+Here are lattice details for the estimates on p_d. It is nonnegative
+and sums to one: it is the first-hit distribution on the t=0 plane
+of simple random walk on Z^4 started d layers above that plane.
+The one-dimensional vertical coordinate visits zero almost surely;
+the Fourier recurrence has the decaying root exp(-theta).
+For the scalar Green function G of the nearest-neighbor Laplacian,
+  p_d(z)=G(z,d-1)-G(z,d+1), d>=1,
+by the same Fourier formula. The large-distance expansion is
+G(x)=1/(4pi^2 |x|^2)+O(|x|^(-4)), with j fixed differences of the
+remainder O(|x|^(-4-j)). To see this, subtract a smooth infrared
+cutoff times 1/|p|^2 from the 4D lattice symbol 1/sum|D_i|^2.
+The order-zero remainder on each dyadic annulus has bounded rescaled
+derivatives; each finite difference gives another power of the
+annular radius. Summing integration-by-parts bounds gives the
+asserted powers, and the smooth away-from-zero portion is rapidly
+decreasing. The first temporal difference pair of the leading term
+is exactly d/[pi^2 (|z|^2+(d-1)^2)(|z|^2+(d+1)^2)]. Its first
+spatial difference on the chosen exterior cube has size comparable
+to d/R^5 and fixed sign. The differenced remainder there is O(R^-6).
+These bounds also give the upper tail estimates used above.
+
+5. An explicit predictor on the original links at growing radii
+
+Root every observed spatial 12-plaquette to the central vertex by a
+coordinate path inside the cube, and let B_z be its transported
+sqrt(b) Im U_p. Put weights w_z=chi_R(z)p_t(z), 0<=chi_R<=1, and
+use as the cut predictor
+  g_(R,t)=(|sum_z w_z B_z|^2-E|sum_z w_z B_z|^2)/2.
+It is a gauge-invariant polynomial for every finite regulator and
+R, with no exterior information. Put epsilon_b=b^(-1/240)(log b)^(1/4).
+For t>=2, R>=t, and the stencils and rooted paths inside the
+b^(1/16) chart, the cited fourth-moment comparison gives
+    ||P^t f-g_(R,t)||^2 <= C [t^(-8)(t/R)^6+epsilon_b].           (5)
+
+Indeed expand the square as the actual heat at 2t, minus twice the
+two-cut correlation with g, plus its cut variance. Each term involves
+at most four rooted color vectors. In products at the two cuts a
+straight temporal root transport may be added since the scalar
+squares are invariant. For the future price replace b(1-Re U_p)
+by |B_p|^2/2; its L2 error is O(1/b) by the exact quaternion identity
+and plaquette moments. Sections 2-3 of BoundaryUniformMesoscopicWilsonPlaquettes.txt
+handle coordinate paths of the indicated radius, including fixed
+detours. Its error is absolute per degree-four product; the total
+coefficient costs in the sums are bounded because sum |w_z|<=1.
+Stationary translation invariance permits the common-origin averaging
+of that estimate. In the Gaussian calculation compare the centered
+squares of the full and truncated linear predictors. Gaussian fourth
+moments bound the error by C (v_d+v_error) v_error, using d=t
+and v_error<=C t^2/R^6. This proves (5). On the schedules below
+the true heat at 2t is comparable to t^(-8) since t^8 epsilon_b=o(1).
+
+For (3), take R=d^3 and 1<=j<=k=d. The best predictor Q_R P^(jd)f
+has at most the error in (5). Since Q_R,P are contractions and f is
+observed, one-step comparison gives
+ ||A^j f-P^(jd) f|| <= ||A^(j-1)f-P^((j-1)d)f||
+                                 + ||(I-Q_R)P^(jd)f||.
+Consequently the relative error at k steps is at most
+ C [(kd)^4 log(2k)/(d R^3) + k(kd)^4 sqrt(epsilon_b)].
+Substitution gives the first term in (3);
+d^11 sqrt(epsilon_b) tends to zero for d=floor(b^(1/8000)).
+R,2kd and the connecting paths are within the required chart. This
+is a many-step recovery of the actual neutral heat including the
+surrounding spatial loops; it does not assume that the isolated
+plaquette evolution is Markov.
+
+6. The physical-time obstruction
+
+The proof pays an absolute error at each application of the microscopic
+comparison; after heat normalization just one lag t must already
+satisfy t^8 epsilon_b << 1 for that bound to work. At t of order 1/a
+this fails on b of order log(1/a). Equations (2) and (5) estimate
+spatial information in a shrinking physical window. A mass-gap proof
+would still need a relative loss or a controlled effective transfer
+on neighborhoods reaching fixed physical scales, uniformly after
+late-time preparation.
+
+There is a sharp separation example even if this absolute accuracy
+were available at every lag. In the Gaussian calculation keep the
+same curl numerator and replace W by W+u, with u=(a m)^2, in theta
+and den. Write z=W+u. On a bounded z-range,
+ |d/dz [exp(-d theta(z))/sqrt(z(z+4))]| <= C z^(-3/2)
+uniformly for d>=0: theta'=1/sqrt(z(z+4)) and the extra differentiated
+exponential contributes a bounded (d sqrt(z)) exp(-c d sqrt(z)).
+Multiplication by the curl numerator, bounded by C W even for mixed
+components, gives a spatial integrand <=C W^(-1/2), integrable at
+the origin in three dimensions. Integrating in u bounds the change
+of every spacetime curvature covariance by C(am)^2 uniformly in
+offset and time. Wick contraction and the uniform boundedness of
+covariances give the same order for each fourth moment. The neutral
+square has two-particle threshold 2 theta((am)^2)/a -> 2m, since its
+curl weights are strictly positive in cones arbitrarily close to
+zero momentum. The undeformed threshold is zero. These two Gaussian
+laws fit within the comparison error even at all lags. This proves
+a limitation of that absolute-error input as a gap diagnostic; an
+infrared estimate for the interacting Wilson measure could still
+separate the two behaviors.

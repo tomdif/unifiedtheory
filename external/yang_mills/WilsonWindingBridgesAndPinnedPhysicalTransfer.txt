@@ -1,0 +1,375 @@
+Winding histories in a Wilson slab, before and after integration
+18 November 2026. Finite SU(2) Wilson calculations. The continuum mass gap is open.
+
+1. Exact constrained action for a gauge-invariant history
+
+Take a full periodic spatial N-cube and L temporal steps with prescribed
+spatial walls. Integrate all temporal transports. The action S sums
+1-Re P with Re the half-trace. Take flat Cartan walls: on every positive
+1-link put exp(T theta_j/N), j=0,L, and on other spatial links put I,
+where T is a fixed unit imaginary quaternion and 0<=theta_j<=pi.
+For each spatial 1-winding at transverse coordinate y let w_t(y) be
+the principal conjugacy angle arccos(Re holonomy) in [0,pi]. Its
+transverse mean is u_t=N^(-2)sum_y w_t(y). Fix ANY values u_t in that
+interval at all interior times. For N>=3 the exact constrained minimum is
+
+       min S = N^3 sum_(t=0 to L-1) [1-cos((u_(t+1)-u_t)/N)].       (1)
+
+The flat Abelian background in the Yang-Mills Schroedinger functional
+is classical: M. Luescher, R. Narayanan, P. Weisz and U. Wolff,
+https://arxiv.org/abs/hep-lat/9207009 . Here (1) includes prescribed
+averages at every interior time and unrestricted non-Abelian competitors.
+No assumption of alignment of temporal links is used for the bound.
+
+At each y telescope the ordered winding loop across one tick. After
+parallel transport to the same base vertex the two holonomies differ
+by a product of the N temporal plaquettes of that strip, conjugated
+and possibly inverted. SU(2) geodesic distance is bi-invariant and
+a group's angle is its distance to I, so |w_(t+1)(y)-w_t(y)| is at
+most the sum of their principal angles. For angles a_i in [0,pi] with
+sum at least d in [0,pi], their total price is >=N[1-cos(d/N)].
+First decrease them proportionally to total d; price is increasing.
+Then replacing any two by their mean can only decrease the price,
+by the cosine addition formula and their sum <=pi. Repeated averaging
+or continuity at the equal-vector limit proves the bound. The strips
+have disjoint plaquettes. Sum over y, then use convexity of 1-cos(z/N)
+on [-pi,pi]. All other prices are nonnegative. For equality put
+U_1=exp(T u_t/N) everywhere at t and every other link, including each
+temporal transport, equal to I. This also proves (1) on any subset of
+prescribed times after minimizing over the missing u's. Spatial wall
+half-weights do not matter since both walls have zero spatial price.
+
+Every unconstrained minimum has u_t=theta_0+t(theta_L-theta_0)/L
+by strict convexity. For an intermediate cut j and specified u, the
+minimum EXCESS over the free interior obeys
+
+ >= [N L cos(pi/N)/(2 j(L-j))] (u-theta_0-j(theta_L-theta_0)/L)^2.  (2)
+
+Indeed the two optimum subinterval profiles are linear, and the
+second derivative in u is >=N cos(pi/N)[1/j+1/(L-j)]. At fixed
+physical P=Na and s=La the minimum for smooth sampled u converges
+to (P/2) int_0^s |u'(t)|^2 dt. At fixed N,L taking beta to infinity
+first, the true positive Wilson bridge concentrates about the linear
+mean trajectory. Compactness gives a positive action separation away
+from it. Each fixed neighborhood of a minimizing configuration has
+positive product Haar volume. More generally the fixed-cutoff Laplace
+rate for an open window around a specified history is determined by
+(1), with windows shrunk after the beta limit. None of these statements
+exchanges that limit with the construction's increasing N.
+
+2. The same winding process under the original Wilson path law
+
+Now let N be even. Keep arbitrary spatial walls, including the flat
+walls in section 1, and every original interaction inside the slab.
+On every interior tick select positive 1-links whose start coordinate
+x_1 has parity y_2+y_3+t mod 2. On each winding line exactly N/2 links
+are selected. Consecutive collinear links do not share a plaquette.
+The only parallel 1-edges in a plaquette have identical x_1 and
+transverse spacetime coordinates differing by one step, so that at
+most one of them is selected. This holds even at ADJACENT times.
+Given all unselected links, the selected ones are independent tilted
+SU(2) Haar variables with staple concentration <=6 beta. Holonomies
+of the J=N^2(L-1) whole lines are conditionally independent. Each is
+a translated convolution of N/2 central tilted laws interspersed
+with frozen group factors; centrality absorbs these into one translation.
+Thus for ALL interior times simultaneously and uniformly in both walls
+and the complete retained configuration, the relative density of the
+whole winding history against J independent Haar variables lies between
+
+                   (1-delta)^J and (1+delta)^J,
+                delta <= C exp(-c N/(1+beta))                        (3)
+
+when N/(1+beta) is sufficiently large. Section 4 proves the bound
+and sharp criteria for shorter segments. This extends the two-slice
+selection in ParallelWilsonHolonomiesAndLowEnergyWeight.txt to every
+tick and to ordinary Dirichlet bridges. All angular statements follow
+by pushing the density bounds through the actual trace/mean maps.
+
+On the fixed physical trajectory beta comparable to log N, L=O(N),
+(3) holds with relative error smaller than any fixed power of a. A
+Haar conjugacy angle has density (2/pi)sin^2(w), mean pi/2, in [0,pi].
+Bounded independent-variable concentration on each time slice gives,
+for fixed b>0, on the ORIGINAL bridge and every choice of the two walls,
+
+    Pr(max_(0<t<L) |u_t-pi/2|>=b | walls)
+                <=(1+delta)^J 2(L-1) exp(-2 N^2 b^2/pi^2).          (4)
+
+In particular even between two identity walls, where the unique
+minimizing angle history is zero, the interior mean angle is near
+pi/2 already at the FIRST tick, with overwhelming probability. This is
+a comparison of the same observable and the same original Wilson slab
+in two different scale limits. It does not attribute any particular
+mass to the bare winding angle or to a renormalized loop source.
+
+3. Imposing whole raw link-product histories without changing the spectrum
+
+Choose a microscopic integer B with B/(beta log N) tending to infinity
+and B/N tending to zero, e.g. ceil((1+beta)^3). On each spatial line
+of every orientation and EVERY interior time partition the line into
+successive segments of lengths between B and 2B (tile by floor(N/B)
+segments and distribute the remainder). Align the partitions across
+parallel lines. One may also partition each temporal column inside
+the slab into segments with these lengths when L>=B. There are
+J<=C(1+L)N^3 such segments. All segment *edges* are disjoint; their
+vertices and the plaquettes touching them need not be disjoint.
+
+Here is a simultaneous selection for all four directions. In spatial
+coordinates on the even circle put b(x)=min(x,N-x) in representatives
+0,...,N-1. Set R(x,t)=sum_(j=1)^3 b(x_j)+t mod 16. Select edges of
+direction i (i=1,2,3,4, with 4 temporal) only at roots with
+R=4(i-1) mod 16. Never select spatial edges on the fixed two walls.
+Parallel neighbors on a plaquette have residues differing by 1.
+Perpendicular edges on that face have roots at distance at most two
+and their required residues differ by at least 4 cyclically. Each
+plaquette thus contains at most one selected link. Each spatial
+segment traverses at most three monotone runs and has >=B/16-O(1)
+private links. Temporal segments have >=B/16-O(1) as well. This count
+continues to hold after losing a fixed number of end steps. Pointwise
+conditional density (3) holds with N replaced by B and a new absolute
+c. In particular the joint segment data at all these times have
+relative density 1+O(eta), eta=exp(C J exp[-c B/(1+beta)])-1,
+smaller than every mesh power. This includes arbitrary noncommuting
+segment targets and all angular representations simultaneously.
+
+For any nonnegative measurable mark W of the full segment arrays,
+0<w=int W dHaar^J<infinity, divide the marked slab transfer by w.
+Endpoint by endpoint its positive kernel is between (1-O(eta))K^L
+and (1+O(eta))K^L. W can be arbitrarily rare. The conditional proof
+also defines an EXACT pin at any specified array y: integrate its
+continuous conditional density p_R(y) over the retained variables
+with their original marginal. This is the continuous Haar density of
+the joint endpoint kernel, rather than an event of positive Haar mass.
+Since each segment density is smooth with a uniform bound at this
+finite cutoff, pointwise convergence of shrinking normalized windows
+also gives this same kernel. Fixed endpoint gauges need care for an
+open segment: a point target is a frame-dependent insertion. If the
+physical transfer uses gauge-invariant end states, compress the marked
+kernel onto those states using the positive gauge projection at both
+ends. Gauge averaging preserves all the displayed inequalities relative
+to the unmarked gauge-invariant endpoint kernel. Closed loop consequences
+and the action bound (1) are already gauge invariant.
+
+For identity targets every interior spatial coarse loop made of these
+segments is exactly trivial. Spacetime loops whose edges are all among
+the prescribed segments are also trivial. Spatial endpoint links on
+the two walls were not pinned. This leaves open a large set of original
+fine variables. The prescription conditions only the listed products;
+it neither sets each fine link to I nor fixes physical smeared fields.
+
+One can enforce in addition the previous exclusion of long clusters
+of strongly biased Bianchi exteriors without paying 1/w. Use the
+buffered half-slab event of BinaryWilsonSourcesAndConditionedCubeSigns.txt
+sections 8-11, with k=ceil(beta) and fixed high posterior threshold.
+For each specified k-site lattice animal J_0, leave UNSELECTED all
+edges in the fixed patches testing its high sites. That costs at most
+C k private links on any one segment. Keep exactly the same list of
+prescribed full segments (the newly unselected edges are included as
+frozen factors in their products). Their remaining number of selected
+links per segment is >=B/16-O(1)-C k, so (3) still has superpolynomially
+small relative error, uniformly over the chosen animal. The indicator
+of all its sites being high is now retained-measurable; here q always
+means the probability under the ORIGINAL twelve-edge specification.
+Endpointwise the W-weighted all-high kernel divided by w is <=1+o(1)
+times the original all-high kernel. This comparison is also valid
+for an exact point pin. For clarity there is a common fiber integral
+at every target y, even with the Borel cluster indicator inserted.
+Choose one pivot edge in each disjoint segment and solve the product
+equation for that edge. The other edges carry ordinary product Haar
+and one evaluates the original Boltzmann weight and indicator on this
+fiber. Changing the pivot on a segment preserves its remaining product
+Haar for each FIXED y, by left and right translation and inversion of
+the exchanged integration coordinate. Different segments use separate
+edges. Thus one may choose pivots avoiding each individual animal and
+sum its bound on the very same canonical fiber. This proves the upper
+bound for the full excluded union at every y, including the identity,
+without continuity assumptions on conditional events of zero Haar mass.
+
+Sum the animal bounds in the original signed transfer estimate there.
+After division by w and the ordinary Perron factor lambda^L, the
+resulting good, marked half-slab kernel S satisfies
+
+       ||S-(K/lambda)^L|| <= O(eta) + C(1+L)N^3
+                                 exp[-c k sqrt(beta)+C k] =: e_a.   (5)
+
+The eta term may use the diminished uniform private length just given.
+The same estimate holds without cluster deletion by simply omitting
+the second term. It holds at fixed physical spatial and temporal sizes,
+with e_a=o(a^d) for every fixed d. The estimate applies to finite
+windows and to every canonical exact point pin, including after the
+cluster exclusion. For each such half-transfer the positive
+double-slab transfer S*S/||S||^2 differs from (K/lambda)^(2L) by
+O(e_a) in operator norm. Expand the two products and use |1-||S|| |
+<=e_a. The min-max principle then compares the second and every other
+ordered eigenvalue whenever the operators are compact. At fixed cutoff
+compactness follows from uniform pointwise domination by a constant
+times the bounded Hilbert-Schmidt unmarked kernel.
+No estimate of a vacuum overlap or of a density of excited levels is
+needed. Pinning all these bare coarse products, even before the cluster
+excision, has therefore not produced the requisite second-level bound.
+
+4. Sharp distinction between relative density and total variation
+
+For the single direction choose disjoint equal even-length B segments,
+so that each has m=B/2 private links under the parity rule of section 2.
+Use any J such segments, on one or more interior cuts. For given full
+retained configuration xi let f_xi be their joint density against
+product Haar. Put r=I_2(6 beta)/I_1(6 beta), x=r^m, with the zero-field
+limit at beta=0. The exact maximal density over target and complement is
+
+ sup_(xi,y) f_xi(y) = [sum_(l>=0)(l+1)^2
+                              (I_(l+1)(6 beta)/I_1(6 beta))^m]^J.   (6)
+
+The supremum permits choosing the original walls, with the all-identity
+ones attaining it. Each private edge has field magnitude h<=6 beta;
+its law is a left/right rotation of the central density proportional
+to exp(h Re U). Its normalized Fourier scalar in spin l/2 is
+c_l(h)=I_(l+1)(h)/I_1(h). The character integral follows from the
+SU(2) angular measure sin^2 and the Bessel recurrence; see section 3
+of ParallelWilsonHolonomiesAndLowEnergyWeight.txt. Consecutive ratios
+I_(n+1)(h)/I_n(h), n>=1, are increasing in h: they are the expectation
+of z in the tilted law proportional to exp(hz)(1-z^2)^(n-1/2) on
+[-1,1], by integration by parts, and the derivative is its variance.
+These ratios decrease with n at fixed h. For an elementary proof the
+sequence exp(-h)I_|n|(h) is the law of a difference of two independent
+Poisson(h/2) variables, by their series. The Poisson mass sequence
+and its reversal are log concave with interval supports. Their Toeplitz
+matrices have nonnegative two-by-two minors by the ordered ratios of
+consecutive entries. Convolution preserves this property by summing
+products of two-by-two minors (first truncate the intermediate index,
+then take the limit). The convolution thus obeys I_n^2>=I_(n-1)I_(n+1).
+In particular c_l(h)<=r^l. Each central factor in a word can commute
+past frozen factors or other translations by conjugation-invariance.
+The absolute character bound |chi_l|<=l+1 proves (6) as an upper bound.
+Setting all retained links and targets to I attains it term by term.
+Zeros of the staple field cause no problem since then the edge is Haar.
+
+The single-word density differs from 1 by at most
+ (1+x)/(1-x)^3-1 = 4x+O(x^2) as x->0, while the identity example costs
+at least 4x. This also proves (3) with the appropriate private length:
+-log r >= c/(1+beta), from positivity, continuity, and
+-log r=1/(4 beta)+O(beta^-2) as beta->infinity (the one-link Laplace
+expansion). For J tending to infinity uniform joint relative density
+converges to one iff Jx->0. If Jx->lambda finite the maximal density
+tends to exp(4 lambda); at opposite-center targets in the identity
+exterior it tends to exp(-4 lambda). A putative uniform conditional
+relative-density argument below this scale already fails at actual
+identity Wilson data, and by continuity in open neighborhoods thereof.
+
+By contrast the sharp worst total-variation scale is sqrt(J)x. More
+precisely if sqrt(J)x->tau in [0,infinity],
+
+  sup_xi TV(f_xi Haar^J,Haar^J) -> 2 Phi(tau)-1,                   (7)
+
+with value one at infinity, Phi the standard Gaussian distribution
+function, and the same freedom of boundary data as in (6). To prove
+it, write the density of word i as 1+b_i. Under its reference Haar
+variable the b_i are independent centered functions, uniformly bounded
+by Cx when x->0. If a_i is the product of the l=1 scalars of its edges,
+0<=a_i<=x. The first term is 2a_i chi_1 at a translated argument.
+The remaining characters are orthogonal and have squared L2 norm
+O(x^4) in total. Thus E b_i^2=4a_i^2+O(x^4) uniformly. For bounded
+sqrt(J)x take subsequences along which sum a_i^2->v<=tau^2. Under
+reference Haar the sum of log(1+b_i) tends to N(-2v,4v): use the
+bounded triangular-array central limit theorem for sum b_i (or its
+variance if v=0), concentration of sum b_i^2 about its expectation
+by J O(x^4), and Taylor remainder J O(x^3). Actual total variation
+is the reference expectation of the bounded continuous function
+(1-exp(z))_+ of that log. Integration against N(-2v,4v) yields
+2 Phi(sqrt(v))-1. The identity exterior attains v=tau^2. When
+sqrt(J)x->infinity the sum of the J fundamental characters at identity
+exterior has mean 2Jx in its conditional law and zero under Haar,
+with variance at most 4J in each; a threshold at Jx separates them.
+This also covers situations where x does not tend to zero.
+
+At leading order in large beta and log J, relative-density screening
+requires m near 4 beta log J versus near 2 beta log J for total
+variation. The precise transition parameters in (6)-(7) use r itself.
+Total variation alone does not pay for conditionings whose probabilities
+can be arbitrarily small. The thresholds apply to this specific exposed
+complement, and do not force slow mixing after averaging that complement.
+
+5. Two geometric records which jointly recover the full spatial cut
+
+A comparison for the surviving full Wilson heat must allow the way
+it joins different path records. Here is an exact test on the same
+Wilson path, using TWO fixed geometric arrays, independent of which
+source or excitation will be tested. Consider an early and late
+spatial cut at a fixed physical separation. After each cut reserve a
+forward stack of 3B ticks, with B as in section 3, entirely disjoint
+from the other stack and fitting within the available time arcs.
+The stacks shrink to zero in physical units.
+
+For each cut choose a root spatial vertex o and a spatial spanning
+tree containing all three positively oriented incoming edges at o.
+Choose spatial trees also on the three slices at B,2B,3B ticks and
+connect their roots to o by the root temporal column. At each of these
+vertices use its tree transport from o to frame the corresponding open
+link words at o. To remove the remaining global conjugation, choose
+any two independent fundamental cycles of the spatial tree on the
+initial cut. Their imaginary quaternions are nonzero and noncollinear
+almost surely in the ordinary Wilson law; in tree gauge the cycle
+variables have a density relative to independent link Haar. Choose
+the first as one color axis and Gram-Schmidt the second, completing
+by their cross product. In this oriented frame any rooted unit
+quaternion has gauge-invariant scalar and three vector coordinates.
+Multiplication and inversion in these coordinates are ordinary
+quaternion operations. Null cases can be defined separately. This
+choice works in the ordinary matched circle or the stationary law;
+no externally fixed color direction or physical observable F is used.
+
+For each vertex v!=o and direction r=1,2,3 let X_(v,r) be the framed
+temporal transporter from (v,t) to (v,t+rB). Let Y_(v,r) be the
+framed transporter starting at (v-e_r,t), taking the single positive
+r-link to (v,t), then the identical temporal tail ending at (v,t+rB).
+Framing an open word from a to b means taking T_a word T_b^(-1),
+where T_a,T_b are the chosen tree transports from o. Both records
+consist entirely of actual Wilson path measurements in the intrinsic
+frame. On every nondegenerate configuration,
+
+               Y_(v,r) X_(v,r)^(-1) = U_(v-e_r,r)^framed.           (8)
+
+At v=o the three omitted incoming links have framed value I by tree
+choice. Thus the two arrays together supply EVERY framed spatial
+link, including all genuine gauge-invariant slice functions. They
+do so for every target simultaneously, without putting the target
+into a measured word. This is stronger than masking an already chosen
+compact source as in section 12 of BinaryWilsonSourcesAndConditionedCubeSigns.txt.
+
+For each v!=o expose private temporal links whose starting tick has
+parity equal to the sum of its three spatial coordinates modulo two.
+On each of the three consecutive length-B intervals these links
+number >=floor(B/2). No two share a plaquette. The root column, all
+spatial trees, the orienting loops, and the ENTIRE original spatial
+cut are retained. Work with the independent temporal INCREMENTS on
+these three intervals, conditionally on the complement on both stacks.
+Their product density is within 1+/-epsilon of product Haar, where
+epsilon<=exp(C N^3 exp[-c B/(1+beta)])-1 on the fine tail (increase
+C to bound both signs). The overlapping temporal tails are successive
+partial products of the three increments. That triangular change of
+group variables preserves product Haar; so do the tree and intrinsic
+frame rotations at retained configurations. Multiplying each X by its
+retained framed edge to get Y has the same property. Conditional on
+the complement, either full array at each cut, including choices X
+at one cut and Y at the other, thus has the same uniform relative
+bound against independent group Haar, at both cuts simultaneously.
+An arbitrary proper combination can leak data if BOTH members of a
+link pair are observed. The assertion is for one complete catalog
+per cut, or one member of each pair, with the index choice fixed or
+made using previously read distinct pairs and no unobserved values.
+The latter follows by using the Haar conditional experiment with the
+retained link values fixed: each as-yet-unread pair has a fresh Haar
+mask independent of prior answers. The uniform joint density bound
+on all masks survives any such measurable observation rule.
+
+Consequently the absolute two-time correlation of ANY centered L2
+statistics, one from either array at each cut, is at most O(epsilon)
+times their two true L2 norms. Divide the two-cut density by the two
+true marginal densities and subtract one. In contrast (8) gives the
+original spatial heat/thermal correlations exactly once both records
+are read at each cut. The recovery also works on all slices supporting
+a space-time source if the necessary disjoint stacks exist; only the
+single spatial cut is needed here. This mechanism concerns how arrays
+are combined, even when each covers the entire spatial volume and its
+own density estimate handles all rare nonlinear statistics. A common
+bound on the heat of functions of the linkwise relative array in (8)
+still needs the nonperturbative Wilson dynamics.

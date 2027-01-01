@@ -1,0 +1,151 @@
+20 November 2026 UTC. A sharp resistance threshold for the distributed
+principal-log winding removal on a spatial SU(2) torus
+
+1. Uniform control from transverse resistance
+
+Let all spatial periods equal N>=4. Use round unit-S^3 group distance
+d, angle h(Q)=d(I,Q), and total magnetic action u=sum_p(1-Re U_p),
+counting unoriented spatial faces once. Fix a direction i and let H(v)
+be the ordered full i-period holonomy at vertex v. Its angle theta(q)
+depends only on the transverse site q in the two-dimensional N-torus,
+since moving the base along an i-line conjugates H. Let R_N be the
+largest effective resistance between two transverse vertices, with
+unit conductances and Dirichlet energy D(v)=sum_{xy edge}(v(x)-v(y))^2
+on unoriented edges. With this convention
+
+  |v(x)-v(y)|^2 <= R_eff(x,y) D(v).
+
+For a transverse j-bond q,q' and any longitudinal base k, compare
+H(k,q) with Ad_(U_j(k,q)) H(k,q'). The N-face strip with these two
+based loops as boundary gives by telescoping in the bi-invariant metric
+
+ d(H(k,q),Ad_(U_j(k,q))H(k,q')) <= sum_l h(P_ij(l,q)).
+
+The angle difference is bounded by the same sum. Cauchy-Schwarz along
+each strip, then summation over transverse edges, gives
+
+  osc(theta)^2 <= R_N N sum_(p parallel to i) h(P_p)^2
+                 <= R_N N c(u) u,                                     (1)
+
+where c(u)=2+O(u) as u tends to zero. Indeed each h(P_p) tends uniformly
+to zero when u does, and h^2/(1-cos h)=2+O(h^2). The universal bound
+c=pi^2/2 also works. From the two available signs z=+I,-I the greatest
+minimum distance of zH from the cut point -I is exactly
+
+ delta_best=max(pi-max_q theta(q), min_q theta(q))
+             >= [pi-osc(theta)]/2.                                    (2)
+
+Choose the maximizing sign, resolving ties deterministically. The
+choice is gauge invariant. In particular limsup 2R_N N u<pi^2 gives
+a positive N-independent log-chart margin on the tail via (1).
+
+Set X(v)=Log(zH(v)) in that chart, and replace U_i(v) by
+exp(-tX(v)/N) U_i(v), 0<=t<=1, holding all other links fixed. The
+identity X(v+i)=Ad_(U_i(v)^(-1))X(v) gives the new based period exactly
+as exp(-tX(v))H(v), ending at z. Other-direction period products
+retain their original links. The squared speed in the product round
+metric is sum_v |X(v)|^2/N^2<=pi^2 N.
+
+For the face P=P_ij(v), its updated holonomy is
+exp(-tX(v)/N)P exp(t Ad_(U_j(v)) X(v+j)/N). Its distance from identity
+is at most h(P)+(t/N)|X(v)-Ad_(U_j(v))X(v+j)|, by bi-invariance and
+the 1-Lipschitz group exponential on the round Lie algebra. On a
+fixed positive margin delta, Log is globally Lipschitz relative to
+group distance with a constant C_delta. For example the map
+q -> (arccos(q_0)/sqrt(1-q_0^2)) Im q has a smooth scalar extension
+past the allowed interval q_0>=-cos(delta), including q_0=1. Use this
+bound and the strip inequality above. The sum of all N squared added
+distances on a strip is at most
+ C_delta^2 N^(-1) (sum_l h(P_ij(l,q)))^2 <= C_delta^2 sum_l h(P_ij(l,q))^2.
+Consequently the action throughout the path is <=C'_delta u. The
+three directions can be treated in succession. Every sign and initial
+chart margin can be chosen in advance since the holonomy in a direction
+is unchanged before that direction is updated. The strip calculation
+at each pass uses its current plaquettes.
+
+2. Branch crossings attain the threshold
+
+Choose two transverse vertices attaining R_N. Put phi equal to their
+equilibrium voltage with values -epsilon_N and pi+epsilon_N, for small
+epsilon_N>0. The Dirichlet principle gives exactly
+
+   D(phi)=(pi+2epsilon_N)^2/R_N.                                    (3)
+
+A constant shift of absolute value <epsilon_N/2 can avoid every point
+with phi=0 or pi without changing the energy. The voltage stays within
+these shifted extrema by the maximum principle. Take a fixed unit
+imaginary quaternion J, put U_i(k,q)=exp(J phi(q)/N), and take the two
+other link directions identically I. Then H=exp(J phi). Every temporal
+parameter in this example refers only to the winding homotopy. The
+spatial magnetic action before that homotopy is
+
+    u=N sum_(qq' edge) [1-cos((phi(q)-phi(q'))/N)]
+     =(1+O(N^(-2))) D(phi)/(2N).                                    (4)
+
+The error is uniform for bounded epsilon_N. For z=+I the principal
+logarithm gives J wrap(phi) with wrap in (-pi,pi). At t=1 the updated
+links therefore take the value I or exp(2pi J/N) on the two sides of
+phi=pi. At least one transverse edge joins opposite sides since the
+extrema straddle pi and the graph is connected. All its N crossing
+plaquettes cost 1-cos(2pi/N) each. For z=-I the same formula uses
+J wrap(phi+pi): the final links take values exp(-pi J/N) and
+exp(pi J/N) on the two sides of phi=0. At least one such edge exists
+too. Thus all based logs exist and for BOTH signs
+
+   u_final >= N[1-cos(2pi/N)] >= c/N,
+   u_final/u >= c' R_N.                                              (5)
+
+Taking epsilon_N->0 shows 2R_N N u->pi^2 while the amplification
+diverges. This provides a sharp limiting threshold for the uniform
+small-energy guarantee as a function only of u and R_N. It does not
+bound the behavior of every configuration at that threshold.
+
+For scale, R_N is of order log N. In the discrete Fourier formula
+R_eff(0,q)=N^(-2) sum_(k!=0) 2[1-cos(2pi k.q/N)]/lambda_k,
+lambda_k=4-2cos(2pi k_1/N)-2cos(2pi k_2/N), the numerator is <=4.
+Its average over q is exactly 2 at each nonconstant k. Both resulting
+Fourier sums are of order log N by grouping frequencies in annuli.
+Thus N u->0 alone admits the amplification (5). In this Abelian example
+using the actual unwrapped J phi continuously in place of the principal
+branch would shrink each plaquette angle by 1-t. Equation (5) bounds
+the specified principal-log construction, leaving other paths possible.
+
+For a family of inputs, the sign choice in (2) is measurable and every
+individual selected path is continuous in t. Joint continuity in the
+input would be an additional and generally impossible requirement for
+a deterministic gauge-equivariant deformation of the entire flat sector
+to center-valued windings. To see it, connect flat inputs by varying all
+i-links on one transverse seam from I to exp(pi J), with common seam
+angle and all other links I. Each endpoint has all links central and
+is fixed by simultaneous conjugation. Equivariance of a path starting
+at such an endpoint forces every link along that path to commute with
+all SU(2), hence to stay in the discrete center and be constant. The two
+endpoints retain different center windings, so a continuous center-
+valued endpoint winding cannot extend along the connecting flat inputs.
+
+3. Numerical checks of the link homotopy
+
+On square transverse tori the antipodal corners were used for the two
+equilibrium-voltage pins. The Fourier inverse of the graph Laplacian
+generated phi with epsilon=0.01 and offset 1e-8. The second column
+uses the resistance between the chosen pair. The last columns use the
+exact cosine plaquette action before and after applying the two winding
+updates.
+
+  N       2 R_pair N u      action ratio z=+     action ratio z=-
+  16       9.994822             17.02                17.02
+  32       9.995546             20.65                20.65
+  64       9.995649             24.18                24.18
+ 128       9.995665             27.68                27.68
+
+A separate 8^3 non-Abelian test used independently exponentiated
+three-component normal increments on all spatial links, with component
+standard deviation 7e-4, followed by independent Haar vertex gauges.
+NumPy default_rng seed 2089 was used. The i=0 homotopy used z=+I with
+N u=0.03673189. At t=0,1/4,1/2,3/4,1 the actual action ratios were
+1, 0.98070016, 0.96691414, 0.95864192, 0.95588352. The maximum based-
+holonomy identity residual in Euclidean quaternion distance was 1.2e-15;
+gauge-transformed and directly updated links agreed componentwise to
+4.4e-16, and all other-direction period residuals were zero. Monotone
+action along this draw is a numerical observation. The general estimate
+above bounds the maximum action and does not assert monotonicity.

@@ -1,0 +1,236 @@
+COLLECTIVE INTERVAL TESTS FOR ARBITRARILY VARYING CENTER HISTORIES
+2026-11-17. Authorized swarm continuation, center branch.
+Construction granted. Continuum Yang--Mills mass gap remains UNPROVED.
+
+1. Result and precise limitation
+
+In the ORIGINAL 720-link, four-time buffer, there is an exact global
+minimality test for a spatially collective SU2 rotation on ANY one of
+the ten consecutive time intervals. The test applies to arbitrarily
+varying center histories, not just a repeated spatial pattern. Its
+76-by-76 integer Dirichlet matrix is PSD if and only if the center is
+a GLOBAL minimum within that entire collective interval family.
+
+Three new genuinely time-varying histories pass all 107 separate
+worldline tests (4,815 exact principal minors in total), have no
+negative fully-free spatial face and at most two negative faces at
+each link, but fail this collective test. Saved rational moves give
+an original action decrease greater than 1/4 in each case. The result
+also covers a directly specified cone of other face-sign patterns.
+
+A separate finite-time argument closes EVERY single-spatial-pattern
+history on an ARBITRARY subset of the four times, including disconnected
+runs. This extends the preceding single-consecutive-run classification.
+
+No exhaustive classification is claimed. Two bounded SAT searches
+each produced 22 candidates and then returned UNKNOWN after their
+configured solver timeout. That is not UNSAT, a proof of exhaustion,
+or a surviving common conditional minimum. No new Lean proof is claimed.
+
+2. Complete original history action, including noncommuting fields
+
+Use the same free graph G (107 vertices, 180 edges) and boundary-face
+multigraph B (176 faces) as SwarmCollectiveCenterCuts. There are 98
+fully-free faces. Every center history with those faces positive has
+z_uv(t)=g_u(t)g_v(t), with g_v(t) in {+1,-1}. Its redundant common
+sign can be chosen separately at every time. Set g_v(0)=g_v(5)=I.
+
+More generally take arbitrary SU2 vertex spins at the four free times
+and U_uv(t)=g_u(t)g_v(t)^-1. Define k_v(t)=g_v(t)^-1 g_v(t+1).
+Quaternion cyclicity in each ORIGINAL temporal plaquette gives
+
+ S(g)=sum_(t=1..4,B edges uv) price(g_u(t)g_v(t)^-1)
+             +sum_(t=0..4,G edges uv) price(k_u(t)k_v(t)^-1).  (1)
+
+All original fully-free spatial holonomies are I; each boundary
+face is its actual endpoint product. Both time walls occur in (1).
+Equivalently each price is half the squared quaternion chord. Thus
+(1) is a sum of two ferromagnetic graph energies, but its two sets
+of variables are constrained by k_v(t)=g_v(t)^-1g_v(t+1).
+They cannot be optimized independently or replaced by separate cuts.
+
+For block A, the unchanged root-column-4 links connect one 31-vertex
+component; the other 76 vertices are free. For B the analogous
+component comes from root-column-0 links. Holding the 31 spins fixed
+at each time is a sufficient exact legal move. In fact any vertex-spin
+trial preserving those outside links has the same relative products
+on their connected graph, hence differs there by one common RIGHT
+factor per time. A common right factor on every vertex changes no
+spatial link, so it can be removed and the 31 pins imposed. This
+describes the legal vertex-gradient trial family, not every link trial.
+
+3. Exact collective interval action and global minimality criterion
+
+Let z be ANY center history with positive fully-free spatial faces.
+Write sigma_p(t) for its original spatial face signs and tau_e(t)
+for its original temporal signs, including t=0 and t=4 walls.
+Choose an interval I={a,...,b-1} of free slices, 0<=a<b<=4 in the
+array convention. At each vertex choose arbitrary q_v in SU2, with
+q_v=I on the 31 pins of one actual block. Change vertex spins to
+g_v(t)q_v on I and leave every other time unchanged.
+
+Since the initial spins are central, the changed link is
+z_uv(t)q_u q_v^-1. Every temporal bond INTERNAL to I is unchanged,
+even when z_uv(t) differs at neighboring times. Only the two actual
+temporal interfaces remain. The EXACT original action difference is
+
+ Delta S_I(q)=sum_(B faces uv) c_uv price(q_u q_v^-1)
+                            +sum_(G edges uv) d_uv price(q_u q_v^-1),
+ c_uv=sum_(t in I) sigma_uv(t),
+ d_uv=tau_uv(a)+tau_uv(b).                                  (2)
+
+Boundary multiplicities are kept individually. Opposite interfaces
+are not assumed equal, positive, or equivalent to identity walls.
+The q_v may use different, noncommuting Lie axes. Equation (2) follows
+from the full original words, not a quadratic approximation.
+
+Let J_I be the signed graph Laplacian of (2), restricted to the 76
+unpinned vertices. Put x_v=q_v-I and x=0 at the pins. The sphere chord
+identity gives EXACTLY
+
+              Delta S_I(q)=1/2 sum_(c=0..3) x_c^T J_I x_c.    (3)
+
+Consequently J_I>=0 implies Delta S_I(q)>=0 for EVERY legal q in this
+family. Conversely, if y^T J_I y<0, use q_v=exp(i theta y_v) in one
+fixed Lie axis. For small nonzero theta, (2) decreases the action.
+Thus PSD is equivalent to global minimality of this collective family.
+This equivalence does NOT assert global conditional minimality over
+all 576 original block links, nor does passing all twenty matrices
+(ten intervals, two blocks) suffice for that larger problem.
+
+4. Uniform finite escape whenever one collective matrix is not PSD
+
+The original vertex degree pairs (deg_G,deg_B) are
+(1,4), (3,6), (4,6), (5,4), (6,0). Since |c|<=4 and |d|<=2,
+the maximum absolute weighted degree is 32, hence ||J_I||<=64.
+The matrix is integer of dimension 76. The product of its nonzero
+eigenvalues is a nonzero integer (up to sign, the lowest nonzero
+characteristic coefficient). Therefore every nonzero eigenvalue has
+absolute value at least epsilon=64^-75=2^-450. In particular a
+negative eigenvalue is <=-epsilon, including for singular matrices.
+
+Take its unit eigenvector y and extend it by zero on the pins. The
+sum of absolute-weight squared edge differences is at most 64; every
+squared edge difference is at most 2. Thus the fourth-order sum is
+at most 128. The cosine Taylor bound with theta=2^-228 gives
+
+ S(z)-S(trial)>=epsilon theta^2/2-128 theta^4/24 >2^-908.     (4)
+
+The link velocity has squared norm at most 4||E||^2<=48, where E is
+the original free-graph incidence and ||E||^2<=12. The original action
+has global Riemannian Hessian norm at most 20. For a general nearby
+field U=z exp(iX), with eta=sum_links price(z_e^-1 U_e), shortest
+logarithms obey ||X||^2<=5 eta. Apply the same legal relative trial
+to U. The same Hessian comparison used in the preceding center notes
+gives
+
+ S(U)-S(trial(U)) >2^-908-320 theta sqrt(eta)-100 eta.
+
+Hence eta<=2^-1400 implies the TRUE regret
+G(U)=2S(U)-min_A S-min_B S >=2^-909. This is an explicit finite
+bound on the UNION of tubes around all centers failing at least one
+collective interval test. Its small constant is not a continuum scale.
+
+5. Three exact varying-history certificates with a larger margin
+
+SwarmVaryingCenterIntervalsCertificate.json stores three complete
+720-link sign patterns, their legal interval/block, and one rational
+107-vector per pattern, with denominator 1000. Discovery used floating
+eigenvectors. The verification uses ONLY integer forms for the proof.
+The independently rebuilt original face inventory verifies:
+
+ * all fully-free spatial face signs are positive;
+ * every link has at most two negative incident original faces;
+ * all 15 principal minors of each of the 107 worldline matrices are
+   nonnegative, so the old exact worldline theorem gives global
+   minimality for EACH separate worldline;
+ * the histories have respectively four, two and two distinct spatial
+   patterns, with three, two and two distinct NONIDENTITY patterns,
+   and have boundary curvature;
+ * the chosen intervals/blocks are [2,4)/B, [0,4)/A, [1,3)/B;
+ * the exact quadratic numerators are -10,785,978, -15,732,920 and
+   -9,805,672, all at most -9*1000^2;
+ * vertex squared norms are at most 9/8, and the UNIVERSAL fourth
+   sums, using |c|<=b-a and |d|<=2, are at most 5.
+
+With theta=1/4, these facts give a drop at least
+9/32-5/6144 >1/4. The move changes only its actual block and uses all
+original temporal bonds. The squared link velocity is at most 54.
+Thus the nearby noncommuting trial obeys
+
+ S(U)-S(trial(U))>1/4-83 sqrt(eta)-100 eta >1/8,
+                                      when eta<=2^-20.       (5)
+
+The same rational vectors also certify EVERY other fully-free-flat
+center history whose signed interval quadratic form is <=-9 for at
+least one of them. This is an explicit inequality in the full original
+face signs, not a claim that all histories satisfy it. Enlarging a
+negative-face set can only lower the fixed-vector quadratic form.
+The universal quartic bound remains valid for every sign pattern.
+
+6. All single-pattern histories, including disconnected time runs
+
+Let one arbitrary nonidentity 180-link center pattern occur on any
+nonempty subset of the four free times, with I at the remaining times.
+If that subset is consecutive, SwarmCollectiveCenterCuts already
+applies. If it is disconnected, at least one active time is isolated:
+two separate components each of length at least two would require at
+least five positions including their gap. The adjacent slices, or
+the fixed wall when appropriate, therefore both equal I.
+
+If some fully-free spatial face is negative, the earlier negative-face
+run theorem applies. Otherwise, if a boundary spatial face is negative,
+at least one of its free links is negative. At the isolated active time
+that link has BOTH temporal faces negative and the chosen spatial face
+negative. The earlier three-negative-incident-face escape applies.
+If all touching spatial faces are positive, the full flat-center
+history theorem applies. These cases exhaust the spatial pattern.
+
+Thus all single-pattern histories, with any time mask, obey the SAME
+combined tube bound as the old one-run class:
+
+              eta<=2^-48 implies TRUE regret G>=2^-19.       (6)
+
+The disconnected masks use the stronger prior eta<=2^-40, G>=2^-17
+certificate; the weaker constants in (6) cover the whole union.
+This does not classify histories with two different nonidentity
+spatial patterns. The three certificates in section5 have respectively
+three, two and two such patterns, so this corollary does not subsume them.
+
+7. Both actual conditional normalizers and the remaining class
+
+The original genuine fringe kernel integrates the 432-link overlap
+and divides by sqrt(I_A I_B), where each marginal integrates all 576
+updated links. The previously proved true-minimum Haar-cap bounds are
+
+ I_A>=K_beta^-1 exp(-beta min_A S), and similarly for I_B,
+ K_beta=12^576 exp(5760) beta^864, beta>=1.
+
+A pointwise true regret >=c on a region gives its restricted kernel
+HS norm <=K_beta exp(-beta c/2), with probability Haar throughout.
+Therefore (4)'s tubes give K_beta exp(-beta/2^910), and (5)'s tubes
+give K_beta exp(-beta/16). Equation(6)'s enlarged single-pattern union
+gives K_beta exp(-beta/2^20). No center-count factor is introduced.
+
+The remaining unclassified center set must pass all twenty collective
+interval tests as well as the earlier tests. No member of that set
+has been established here, and no proof that it is empty is available.
+The general noncenter complement, full fringe contraction, actual RG
+recovery estimate and continuum mass gap remain open.
+
+The two search logs are discovery evidence only: 22 examined candidates
+each, 8 exact integer cuts per candidate, ending UNKNOWN. The checker
+verifies every saved cut at its associated candidate, but this does
+not validate any solver exhaustion claim. All search processes are
+terminal. All 18 frozen round-26 artifact hashes remain unchanged.
+
+Discovery scripts are tmp/search_varying_center_psd.py and
+tmp/search_varying_center_worldline.py; their respective saved logs are
+tmp/ym-varying-center-psd-search.json and
+tmp/ym-varying-center-worldline-search.json. They are included in the
+verification receipt, but should not be rerun over the saved logs.
+The proof checker is scripts/probe_yang_mills_varying_center_intervals.py.
+All saved integer coordinates have magnitude <=1000; every original
+face frequency is <=4000. The explicit bounds
+1996*4000^2<2^63 and 107^2*64*1000^2<2^63 justify every NumPy int64
+quadratic sum; fourth powers and their sums use Python integers.

@@ -1,0 +1,9 @@
+import UnifiedTheory.Audit.WilsonRegulatedGaugeBounds
+
+#print axioms UnifiedTheory.Audit.WilsonRegulatedGaugeBounds.compensated_parameter
+#print axioms UnifiedTheory.Audit.WilsonRegulatedGaugeBounds.combined_response
+#print axioms UnifiedTheory.Audit.WilsonRegulatedGaugeBounds.residual_vertex
+#print axioms UnifiedTheory.Audit.WilsonRegulatedGaugeBounds.trace_response
+#print axioms UnifiedTheory.Audit.WilsonRegulatedGaugeBounds.normalized_derivative
+#print axioms UnifiedTheory.Audit.WilsonRegulatedGaugeBounds.integrated_response
+#print axioms UnifiedTheory.Audit.WilsonRegulatedGaugeBounds.gradient_test

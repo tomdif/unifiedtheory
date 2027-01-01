@@ -1,0 +1,225 @@
+FOUR-DIMENSIONAL BLOCK BOUNDARIES: WHAT SURVIVES DECIMATION
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Construction remains granted. Analytical calculations, not Lean verified.
+
+FOLLOW-UP: FourColourDecimationGap.txt replaces this partition by
+four classes, each hitting every plaquette exactly once. Integrating
+one class avoids the untouched plaquette terms identified here and
+proves a larger positive auxiliary gap window beta<sqrt(14)/15 on
+even lattices. It does not contradict the obstruction for the specific
+boundary-skeleton partition below or prove a continuum mass gap.
+
+NEW PRIMARY LEAD AND SCOPE
+Jack Piazza and Hao Shen, Log-Sobolev inequality for 2D SU(N) lattice
+gauge theory at all couplings, arXiv:2610.35286v1 (26 October 2026),
+https://arxiv.org/abs/2610.35286 . We read the TeX source, including
+the convolution, marginal-curvature and two-scale arguments. The HTML
+conversion contains only the beginning; it is not a complete proof.
+Local source: tmp/ym-2d-lsi-2610.35286/main.tex.
+
+Their two-dimensional block integration gives a convolution power of
+the plaquette weight evaluated on one boundary holonomy. Derivatives
+of that convolution decay with block area. This eventually gives a
+small marginal Hessian; finite-block conditional inequalities and a
+local score estimate complete the proof. Their theorem is uniform in
+lattice volume at each FIXED coupling, in TWO dimensions. It does
+not assert a four-dimensional or continuum mass-gap theorem.
+
+Here we test a direct extension with all geometric block boundaries
+retained. Conditional tensorization survives, but the crucial small
+marginal-Hessian conclusion fails by an exact Wilson calculation.
+Eliminating additional boundary links then generates explicit coupling
+between the interiors that previously tensorized. Neither fact rules
+out a more sophisticated block scheme or the physical mass gap.
+
+CONVENTIONS
+Use the actual four-dimensional SU2 Wilson law
+mu proportional to exp(beta V) product Haar, V=sum_p W_p,
+W_p=(1/2)Tr U_p, beta>=0, and the product unit-S3 link metric.
+Ricci is2 in each link direction. This differs from the paper's
+Hilbert--Schmidt metric and its coupling N beta Tr; their constants
+are not copied into our normalization.
+
+Take an even periodic side L>=4, with L a multiple of a block side
+m>=2 and L>=2m. An oriented positive link is e=(x,mu).
+
+1. A PARTITION WITH EXACT CONDITIONAL INDEPENDENCE
+Let S be links lying IN a block-boundary hyperplane:
+
+ e=(x,mu) belongs to S iff x_nu=0 mod m for some nu!=mu. (1)
+
+The direction restriction matters: merely touching a boundary at an
+endpoint does not place a link in S. Put I=S^c. Each I-link belongs
+to a unique block B, with block label floor(x/m), and let I_B denote
+that set. There are exactly4m(m-1)^3 links in I_B.
+
+Every elementary plaquette has I-links in at most ONE block. This
+can be checked coordinatewise: if a face reaches a grid hyperplane,
+its links parallel to that hyperplane lie in S; its remaining I-links
+stay in the adjacent cube from which it reaches that hyperplane.
+Thus partition the plaquettes into P_S (all four links retained) and
+P_B (having at least one I_B-link). Exactly
+
+ V=V_S(s)+sum_B V_B(x_B,s),
+ mu(dx,ds)=bar_mu(ds) product_B nu_(B,s)(dx_B),
+ bar_mu(ds) proportional to exp(beta V_S(s)) product_B Z_B(s) ds,
+ Z_B(s)=integral exp(beta V_B(x_B,s)) dx_B.             (2)
+
+All surrounding plaquettes appear in this factorization. No product
+reference law is substituted for the conditional Wilson measure.
+Each block's active plaquettes and retained links on which they
+depend have the exact counts
+
+ M_m=6m^2(m-1)^2 plaquettes,
+ b_m=24m(m-1)^2 retained score links.                 (3)
+
+For a face to contain an I-link, its two transverse coordinates
+must both be strictly between grid planes. This gives6 direction
+pairs, m steps in each face direction, and(m-1)^2 transverse positions.
+A retained link that touches an active face has precisely one
+transverse boundary coordinate. Choose its direction in4 ways, that
+boundary coordinate in3 ways, its lower/upper face in2 ways, m
+positions along the link direction, and(m-1)^2 remaining positions.
+Shielded links in section2 do not enter these score-link counts.
+
+2. A SHIELDED RETAINED LINK PREVENTS SMALL MARGINAL CURVATURE
+Call a retained link shielded if at least TWO of its transverse
+coordinates lie on grid hyperplanes. Every plaquette incident on
+such a link lies wholly in S: varying one of the two boundary
+coordinates leaves the other fixed, and any third orientation
+leaves both fixed. Consequently Z_B is independent of that link
+for EVERY block B. Integrating all interiors does not change its
+conditional action at all.
+
+Let bar_H=log(d bar_mu/d Haar), ignoring its normalizing constant.
+At an all-negative central plaquette field restricted to S,
+
+ Hess_(ee) bar_H=6 beta I                             (4)
+
+for a shielded link e, regardless of m or L. Indeed all six incident
+plaquette values are-1, each has diagonal Hessian+I, and no Z_B
+depends on e. The product-metric Bakry--Emery tensor in that direction
+is therefore2-6beta. In particular, increasing block size CANNOT
+make the global marginal Hessian small for this decimation scheme.
+
+This is an exact statement about the marginal after the integrations,
+not a frozen-interior approximation or a posterior-covariance guess.
+
+3. THE FAILURE ALSO HAS TRANSVERSE DIRECTIONS
+Let P be the retained two-dimensional plane x_2=x_3=0, and support
+a one-color tangent a only on directions0,1 in P. Put
+
+ a_(x,0)=c(-1)^(x_0+x_1),
+ a_(x,1)=-c(-1)^(x_0+x_1),
+
+with c chosen so ||a||=1; all other components vanish. At a central
+field the gauge divergence is the ordinary cochain divergence, and
+d_0^* a=0. Every supported link is shielded. With K=d_1^*d_1,
+
+ <a,K a>=12:                                         (5)
+
+the two-dimensional checkerboard curl contributes8, and the two
+perpendicular directions contribute4. Hence the exact marginal
+Hessian is12 beta on this unit horizontal tangent, so its product
+Bakry--Emery contraction is2-12 beta. The negative direction for
+beta>1/6 is not merely a gauge tangent.
+
+At the central field itself invariant scalar gradients vanish by
+the global stabilizer, so we do not identify a with dF there. To
+test actual invariant gradients, use F_P=sum_(p in plane P) W_p and
+perturb the retained field by epsilon a. Its gradient is
+8 epsilon a+O(epsilon^2) in parallel frames. Thus the contraction of
+Hess bar_H with its normalized gradient tends to12 beta. All Z_B
+are independent of the links in P, so no uncomputed integral enters
+this limit.
+
+More explicitly, with t=epsilon/sqrt(2L^2), this commuting family has
+|dF_P|=2sqrt(2L^2)sin(4t), and the Hessian contraction divided by
+beta is exactly8cos(4t)+4cos(t). The first term comes from plaquettes
+in P and the second from the four incident perpendicular faces per
+supported link. This also verifies the limit without an unspecified
+finite-displacement error constant.
+
+This defeats only the uniform POINTWISE small-Hessian step for this
+marginal. F_P is not an exact low state. It does not disprove a
+Poincare inequality, a signed low-state estimate, or an argument
+using the full geometry and density of a gauge quotient.
+
+4. INTEGRATING MORE BOUNDARY LINKS GENERATES INTERIOR COUPLING
+The natural repair is to retain fewer boundary links. The price can
+be seen in one exact integral. Take m>=3, L>=2m, a boundary link
+e=(1,1,1,m; direction0), and the parallel links f and g one lattice
+step above and below it in direction3. Link f lies in one I_B,
+link g in the adjacent I_B'. Every other link is held at identity.
+Write U_f=exp(a T), U_g=exp(b T), with T a unit imaginary quaternion.
+The six exterior staples of e sum to
+
+ W_e=4*1+U_f+U_g.
+
+Integrating e gives a factor z(beta|W_e|), where
+z(k)=integral_(S3) exp(kq_0)dq=2 I_1(k)/k, z(0)=1.
+At a=b=0, the mixed Hessian of its logarithm is exactly
+
+ partial_a partial_b log z(beta|4*1+exp(aT)+exp(bT)|)
+     =beta m(6beta)/6,
+ m(k)=I_2(k)/I_1(k).                                 (6)
+
+Proof: w=|W_e| has w_a=w_b=0 and w_ab=1/6 at the origin,
+and (log z)'=m. The same result is beta^2 times the conditional
+transverse covariance m(6beta)/(6beta). It is positive for beta>0
+and asymptotic to beta/6 at large beta.
+
+The unintegrated action has no plaquette containing both f and g,
+so its mixed derivative is zero. Equation (6) is a genuinely
+generated interaction between the two interiors. Therefore the
+product conditional factorization in (2) cannot simply be retained
+after also eliminating e. This does not prove that further exact
+integration cannot control the new interactions; it makes the extra
+control required by such a repair explicit.
+
+5. THE PART OF THE TWO-SCALE GAP ARGUMENT THAT DOES EXTEND
+For clarity the finite-block conditional estimate is not the obstacle.
+Each conditional nu_(B,s) has Poincare constant at most
+
+ K_m(beta)=(1/3) exp(2 beta M_m),                    (7)
+
+uniformly in its boundary. This follows from the Haar gap3 and the
+oscillation bound osc(beta V_B)<=2 beta M_m. It is a comparison of
+Dirichlet forms and variances, not a guessed mixing estimate.
+Tensorization gives the same constant for product_B nu_(B,s).
+
+Suppose independently the retained marginal bar_mu has Poincare
+constant bar_K uniformly in L. The exact two-scale variance identity
+and a local score estimate then give
+
+ K_full <= max(2 bar_K,
+              K_m[1+72 bar_K beta^2 b_m]).            (8)
+
+Derivation: let G(s)=nu_s F and write sigma_e for the derivative of
+beta sum_B V_B in a retained link direction. Only blocks touched by
+the six incident faces contribute; ||sigma_e||<=6beta. Conditional
+independence localizes its covariance to their union R_e. Vector
+Cauchy--Schwarz and their conditional Poincare inequality give
+
+ |nabla_e G|^2 <=2 nu_s|nabla_e F|^2
+                 +72 beta^2 K_m nu_s|nabla_(I_R_e)F|^2.
+
+Each interior derivative in block B is counted for at most b_m
+retained links. Summing, applying the marginal inequality, and using
+Var_mu F=E Var_(nu_s)F+Var_(bar_mu)(nu_s F) proves (8).
+No smallness of the score coefficient is required for this lifting;
+it can be expensive but finite at a fixed beta,m.
+
+THE MISSING INPUT HAS NOT BEEN DISCHARGED
+For the retained marginal, the 2D small-Hessian mechanism fails
+exactly by (4)-(5). Finer decimation generates the coupling (6).
+A uniform marginal Poincare bound or a controlled hierarchy for
+those interactions remains unproved. Even an eventual all-coupling
+auxiliary bound would still need adequate cutoff dependence and the
+physical transfer argument; (7) alone supplies neither.
+
+Diagnostic: scripts/probe_yang_mills_boundary_skeleton.py. It checks
+the full4D partition, exact shielding, the transverse curl and gauge
+divergence, the invariant-gradient limit, and the actual six-staple
+mixed interaction. No Monte Carlo estimate or Wilson low eigenstate
+is used. The original physical mass-gap objective remains active.

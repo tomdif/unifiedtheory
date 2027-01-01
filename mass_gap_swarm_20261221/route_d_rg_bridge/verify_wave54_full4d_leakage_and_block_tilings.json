@@ -1,0 +1,158 @@
+{
+  "wave": "Route D Wave 54",
+  "block_1_full4d_leakage": {
+    "thm_W54_1A_seam_only_obstruction": {
+      "exact_s0_leakage_lb": "||Delta_leak h_0^{seam}||^2 >= (16/(2+eta)^4) * 2*eps_b*(1+eps_b) * (6/d)*b^2*V = Theta(b V)!",
+      "chain_D0_seam_only_resid_frac": 2.289061,
+      "chain_D1_1step_corr_resid_frac": 0.006351
+    },
+    "thm_W54_1B_bulk_penetrating_chebyshev": {
+      "spectrum_s0_mass2": "[2, 4], exact rate (3 - 2*sqrt(2))^2 = 17 - 12*sqrt(2) = 0.029437 (33.97x/step!)",
+      "constructive_deg_2m_L8192": 24,
+      "constructive_err_L8192_ub": "9.683e-05",
+      "bulk_depth_table": [
+        {
+          "bulk_depth_k": 2,
+          "opt_krylov_resid_frac": "3.364e-04",
+          "cheb_rate_pow": "2.551e-05",
+          "constructive_W53_square_ub": "1.467e-02"
+        },
+        {
+          "bulk_depth_k": 4,
+          "opt_krylov_resid_frac": "6.653e-07",
+          "cheb_rate_pow": "2.210e-08",
+          "constructive_W53_square_ub": "4.123e-04"
+        },
+        {
+          "bulk_depth_k": 6,
+          "opt_krylov_resid_frac": "1.032e-09",
+          "cheb_rate_pow": "1.915e-11",
+          "constructive_W53_square_ub": "1.204e-05"
+        },
+        {
+          "bulk_depth_k": 8,
+          "opt_krylov_resid_frac": "1.420e-12",
+          "cheb_rate_pow": "1.660e-14",
+          "constructive_W53_square_ub": "3.538e-07"
+        }
+      ],
+      "s_positive_requirement": "For s in [s_*, 1], L_seam P X_s = 0 => bulk depth D_bulk = Omega(xi_bulk log L) (fails on KT-1/KT-2 where xi_bulk = infty!), OR use #100 Sec 4.1!"
+    },
+    "status": "PROVED_EXACT_SYMPY_PURE_ARF_ARB_AND_SPECTRAL"
+  },
+  "block_2_tilings_and_q3_checkerboard": {
+    "thm_W54_2A_2B_tiling_table": [
+      {
+        "tiling": "Naive all-edges (Wave 51)",
+        "alpha_cut_exact": "12",
+        "alpha_cut_float": 12.0,
+        "slash_vs_W51_12g": 1.0,
+        "valid_g_max": 1.0,
+        "beats_flat_O4_0p9359": true,
+        "block_gap_at_g1": 1.0
+      },
+      {
+        "tiling": "Spanning tree (Thm W54-2A)",
+        "alpha_cut_exact": "4",
+        "alpha_cut_float": 4.0,
+        "slash_vs_W51_12g": 3.0,
+        "valid_g_max": "ALL g >= 0",
+        "beats_flat_O4_0p9359": true,
+        "block_gap_at_g1": 1.0
+      },
+      {
+        "tiling": "Q_3 = 2x2x2 block-tree",
+        "alpha_cut_exact": "11/4",
+        "alpha_cut_float": 2.75,
+        "slash_vs_W51_12g": 4.36,
+        "valid_g_max": 1.1547,
+        "beats_flat_O4_0p9359": true,
+        "block_gap_at_g1": 0.40192
+      },
+      {
+        "tiling": "2x2x3 block-tree",
+        "alpha_cut_exact": "5/2",
+        "alpha_cut_float": 2.5,
+        "slash_vs_W51_12g": 4.8,
+        "valid_g_max": 1.01461,
+        "beats_flat_O4_0p9359": true,
+        "block_gap_at_g1": 0.0432
+      },
+      {
+        "tiling": "2x2x4 block-tree",
+        "alpha_cut_exact": "19/8",
+        "alpha_cut_float": 2.375,
+        "slash_vs_W51_12g": 5.05,
+        "valid_g_max": 0.95745,
+        "beats_flat_O4_0p9359": true,
+        "block_gap_at_g1": "N/A (g_max < 1)"
+      },
+      {
+        "tiling": "2x2xinfty rods",
+        "alpha_cut_exact": "2",
+        "alpha_cut_float": 2.0,
+        "slash_vs_W51_12g": 6.0,
+        "valid_g_max": 0.86603,
+        "beats_flat_O4_0p9359": false,
+        "block_gap_at_g1": "N/A (g_max < 1)"
+      }
+    ],
+    "thm_W54_2C_block_cov_bound": "PROVED UNCONDITIONAL: ||Cov_{Q, g; h}(u, u)||_op <= 1 / (d*(1 - gamma_Q)) for ALL h in (R^d)^Q!",
+    "prop_W54_2D_Q3_rg_fixed_point": {
+      "exact_identity": "gamma_block^{Q_3} = gamma_{Q_3} / (1 - gamma_{Q_3}) < 1 <=> g < 1/sqrt(3) = 0.577350",
+      "Q3_torus_splits": {
+        "flat": {
+          "norm_T_int": 3.0,
+          "norm_T_inter": 3.0
+        },
+        "pi_flux": {
+          "norm_T_int": 1.732051,
+          "norm_T_inter": 1.732051
+        }
+      }
+    },
+    "finding_W54_2E_past_0p57735_benchmarks": {
+      "single_site_baseline": 0.57735,
+      "dimer_cond_O_Dimer_Cov_with_kap_lb": 0.584411,
+      "dimer_exact_h0_threshold": 0.60247,
+      "Q3_gauss_cov_with_kap_lb": 0.596666,
+      "O2_dimer_h0_dominance_check": [
+        {
+          "g": 0.4,
+          "h0_exact_I1_over_I0": 0.196104,
+          "max_nonzero_h_tested": 0.191517,
+          "h0_dominates": true
+        },
+        {
+          "g": 0.8,
+          "h0_exact_I1_over_I0": 0.371075,
+          "max_nonzero_h_tested": 0.365082,
+          "h0_dominates": true
+        },
+        {
+          "g": 1.0,
+          "h0_exact_I1_over_I0": 0.44639,
+          "max_nonzero_h_tested": 0.440669,
+          "h0_dominates": true
+        },
+        {
+          "g": 1.2,
+          "h0_exact_I1_over_I0": 0.512782,
+          "max_nonzero_h_tested": 0.507728,
+          "h0_dominates": true
+        }
+      ]
+    },
+    "status": "PROVED_EXACT_SYMPY_FRACTION_AND_SPECTRAL"
+  },
+  "block_3_lean_cores": {
+    "D54_1": "PASS ([2,4] bulk Chebyshev rate ((2-sqrt(2))/(2+sqrt(2)))^2 = 17 - 12*sqrt(2) < 3/100 via 1697^2/10^4 < 288)",
+    "D54_2": "PASS (Cycle C_n tree weight (n/2+1)(2n-n/2) = (3/4)n(n+2) => kappa >= 8 e^{-2g}/(n(n+2)))",
+    "D54_3": "PASS (Exact block-tree tiling exponents: Q_3 = 11/4, 2x2x3 = 5/2, 2x2x4 = 19/8!)",
+    "D54_4": "PASS (2x2x4 prism g_Dob = sqrt(3)*(5-sqrt(5))/5 > 0.957 > 0.9359 via pure integer proof!)",
+    "D54_5": "PASS (Q_3 RG-invariance fixed point 1 - x/(1-x) = (1 - 2x)/(1 - x))",
+    "D54_6": "PASS (2-site S^3 dimer at g = 583/1000 > 1/sqrt(3): 25*g^2/(4-g) < 3 - (17321/20000)*g!)",
+    "all_6_passed": true
+  },
+  "elapsed_sec": 2.261
+}

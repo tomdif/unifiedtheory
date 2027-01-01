@@ -1,0 +1,222 @@
+ACTUAL RG-INVISIBLE LOCAL DIRECTIONS AND THE PHYSICAL NULL QUOTIENT
+2026-11-16. Twenty-first swarm round, parent derivation.
+Construction granted. Continuum Yang--Mills mass gap UNPROVED.
+
+1. Result
+
+The actual first RG step can lose nonzero local gauge-invariant functions
+in ordinary Euclidean L2 even on its minimizing branch. There is a class
+of such lost functions which is EXACTLY zero in the physical OS Hilbert
+space. It therefore supplies no evidence of a missing physical energy
+band or of failure of the forward-probe completeness program.
+
+More constructively, a local source can be replaced by a conditional
+representative which removes these directions while preserving THREE
+objects exactly: its coarse posterior, its physical OS vector, and its
+original chessboard source budget. The replacement retains exterior
+boundary dependence. No quantitative control of that dependence, dense
+coarse representation, or mass gap is claimed.
+
+2. The actual minimizing branch has a finite local sufficient statistic
+
+Work in the original finite4D SU2 Wilson law mu_N and its FIRST actual
+RG kernel k from level N to N-1. The pinned definitions are
+RG/{Patch,Block,History}.lean, revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98 under
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/.
+
+Choose an interior fine-link region E. Write Z for all original links
+outside E. Only finitely many site-frame factors, connector predictions,
+and bond factors of k depend on U_E. Let B be the set of all affected
+coarse edges, including bonds incident to affected site frames.
+
+Let H be the local invariant event on which all site frames needed by
+these affected edges use their minimizing branch and every affected
+bond uses its best-predictor branch. Include both endpoints and all
+their branch tests in the local read set. On H the frames and predictions
+do not depend on their tags. Their unused tag probabilities sum to1.
+Every other factor, including any still shared tags, depends on Z alone.
+Consequently the complete kernel has, on H, the exact form
+
+ k(U,V)=R(Z,V_(B^c)) product_(b in B) n_beta(V_b,Q_b(U)),             (1)
+
+where Q_b are the actual deterministic minimizing predictions and
+n_beta are the actual normalized group noises. No alternative predictor
+has been substituted. It is enough for the following proof that k on H
+be measurable in(Z,Q(U)); the displayed factorization also makes this
+dependence explicit. Outside H no such replacement is made.
+
+The event H has positive probability at every finite beta: it contains
+a neighborhood of the identity configuration, since both branch cutoffs
+are strictly positive and the original Wilson density is strictly positive.
+All its readouts lie in a finite enlargement D of E. Choose D in the
+positive-time half, with the required reflection and torus margins.
+
+3. Exact local regression and simultaneous nullity
+
+Let f be any bounded gauge-invariant source supported in D. Put
+
+ A=sigma(Z,Q,1_H),
+ u=E_muN[f|A],
+ r=1_H(f-u),             f_sharp=f-r.                              (2)
+
+All conditional expectations use the SAME original law. In particular
+the regression is not an unweighted Haar fit. The tower property gives
+
+ E[r|A]=0,          Q_E r=E[r|Z]=0.                               (3)
+
+On H, k(U,V) is A-measurable for every V by(1); off H, r=0. Hence
+
+ integral r(U) k(U,V) dmu_N(U)=0,
+                         C r=0,       C f_sharp=C f,              (4)
+
+where C is the actual Bayesian posterior map. The common positive coarse
+density divides zero in(4); no inverse-density estimate is needed.
+Every later posterior push also annihilates r by composition.
+
+This regression remains local. The conditional original Wilson law of
+U_E given Z depends only on its original incident plaquettes. The source,
+H and Q have the finite read set D. After enlarging D to include those
+plaquettes, conditioning on the rest of Z changes none of the regression.
+A regular conditional version u depends only on Q,H and the links of D
+outside E. This is the finite-range original Gibbs property, not a
+locality assertion for an arbitrary represented intermediate action.
+
+Gauge covariance of the actual predictors and invariance of H make A
+stable under every original gauge transformation. Conditional expectation
+therefore preserves invariant f, and r,f_sharp are gauge invariant too.
+They are bounded by finite-cutoff constants and are supported in D.
+
+For every positive-time cylinder g, its reflection Rg is outside E.
+Equation(3), reflection invariance and ordinary conditional expectation
+give
+
+ B_N(r,g)=E_muN[conj(Rr)g]
+         =E_muN[conj(r)Rg]=0.                                    (5)
+
+Thus [r]=0 and [f_sharp]=[f] in the original physical OS quotient.
+This is an exact statement at each cutoff, not convergence of a small
+error. It applies within the finite-torus nonwrapping reflection window,
+and likewise in the actual infinite-time stationary Wilson path law
+when D lies strictly in its future half.
+
+4. The same calibrated chessboard budget is retained
+
+Suppose D and the full E interaction halo lie within one original
+physical chessboard cell. Because Q_E r=0, the previous round's exact
+source-budget identity gives rootTest(r)=rootTest(Q_E r)=0. Equivalently,
+in a replicated product every term containing a reflected copy of r
+integrates to zero by conditioning on that copy's E: all other cell
+functions are outside it. It follows BEFORE taking the root that the
+replicated moments of f and f_sharp are identical. Consequently
+
+                    rootTest(f_sharp)=rootTest(f).                (6)
+
+No cost proportional to the number of fine links or to the pointwise
+size of a renormalized source occurs. The exact constructed Wcmain
+budget is inherited by f_sharp whenever it applies to f. This supplies
+a permissible change of local representative for the physical source;
+its complete inserted posterior, including the calibrated readout after
+the push, is unchanged. The new measurable representative need not itself
+be one of the original bare polynomial sections.
+
+It is crucial to retain the entire expression in(2). An arbitrary
+multiplier of an OS-null innovation need not be OS null, and the
+regression u alone is not a function of the coarse field alone: it
+still reads Z in D. Nor may H be replaced by an event in an unrelated
+coarse law. These distinctions prevent an artificial completeness proof.
+
+5. Why this can remove nonzero Euclidean directions
+
+The exact criterion is
+
+ ||r||_L2(muN)^2=E_muN[1_H Var(f|Z,Q,H)].                          (7)
+
+Whenever f varies on a positive-measure minimizing-branch fiber, this
+is positive, while(4)--(6) still hold. There are such invariant directions
+in sufficiently large finite fine patches; the following dimension
+argument explains their existence without calling them physical states.
+
+First, the predictions are smooth on a neighborhood of the flat field.
+At U=I, the frame cost is the average of a(h_x h_y^-1) over pairs,
+with h_center=I. For M patch points its one-color Hessian is
+ (2/M)I_(M-1)-(2/M^2)11^T, whose least eigenvalue is2/M^2>0.
+The best-predictor Hessian at identical connectors isI because its
+weights sum to1. Compactness, the unique flat minima and the implicit
+function theorem thus give smooth actual minimizers on an open set.
+The strict branch tests hold there. No global smoothness across branch
+boundaries is assumed.
+
+Let q=J+4 and L>=3 be the first blocking parameters. Take a fine vertex
+cube of side R=20qL and let E contain all its internal positive edges,
+with the ambient torus sufficiently larger. There are
+ e=4(R-1)R^3 free group variables. The affected coarse-edge count is at
+most M_B=4(22q+3)^4: a source root must lie within qL of the fine cube,
+including the neighboring endpoint frame and connector. Extra branch
+tests enlarge D, not the number of affected output coordinates.
+
+The fine internal graph has, on its generic invariant chart, at least
+ d_inv=3e-3R^4=9R^4-12R^3 invariant dimensions. One may see this by
+fixing a spanning tree and then the common conjugation using two
+noncommuting loop holonomies; such generic points occur arbitrarily
+near the identity. Gauge transformations at the boundary can only make
+this conservative count smaller than the actual relative-field count.
+For q>=8,L>=3,
+
+                    d_inv>3M_B.                                  (8)
+
+The smooth map Q has rank at most3M_B. On an open set where that rank
+is constant, some smooth local invariant coordinate therefore has a
+nonzero derivative along a Q-fiber. Otherwise all d_inv independent
+invariant coordinate differentials would lie in a space of dimension
+at most3M_B. This comparison takes place on the original link-coordinate
+chart; it does not require the gauge-covariant map Q to descend to the
+gauge quotient. Constant-rank coordinates and the strictly positive fine
+conditional Haar density show that this variation has positive
+conditional variance, not merely two isolated points of equal Q.
+The construction persists on an open set of exterior fields. Choosing
+a bounded invariant local function detecting that coordinate makes(7)
+strictly positive. These functions are nevertheless OS NULL by(5).
+
+This existence argument concerns the first step from the original
+Wilson law and a sufficiently large local patch. It is not an assertion
+of physical source density, a uniform source norm, or a low-energy
+eigenfunction in ker C. In particular the finite-cutoff Euclidean rank
+deficiency does not contradict the nested physical images proved in
+SwarmCoarsePhysicalCompleteness.
+
+6. Remaining use and limits
+
+The representative f_sharp removes a definite class of invisible
+interior fluctuations without changing either the physical state or
+the actual posterior source. What remains is its exterior dependence,
+its behavior when H fails, and the physical reconstruction defect after
+passing to complete coarse probes. Those quantities require estimates.
+In fact for every admissible coarse probe g,
+ E(f_sharp,g)=E(f,g),
+because [f_sharp]=[f]. The mixed OS Gram rows and the optimized Schur
+defect are unchanged. Removing a null representative simplifies what is
+being estimated; it does not by itself decrease a physical error.
+
+At fixed fine cutoff this identifies a null part that can be discarded
+exactly. It does not turn a pointwise calibration into a physical
+observability bound, control the complementary forced sector, or provide
+the uniform-in-cutoff relative energy inequality needed for a mass gap.
+The physical common exponential remains unproved.
+
+Diagnostic: scripts/probe_yang_mills_rg_invisible_null_directions.py.
+Eleven cases and compilation PASS. Four exact rational Q8 cases check
+the original six-staple conditional action, conditional regression,
+posterior nullity and physical/null-representative algebra. The chosen
+finite output channel and conditionally independent reflected coupling
+are explicitly models, not the accepted minimizing branch or the full
+Wilson torus. Three exact ordered-pair Hessian checks and four exact
+dimension counts audit the finite inputs to section5; the smooth-rank
+and coarea argument itself remains analytical. These diagnostics do not
+prove a continuum gap.
+
+Independent full analytical reviews by interacting_transfer and
+noncommuting_sources PASS. The separate noncommuting_sources review
+of the exact-rational diagnostic code and its scope also PASS.
+No Lean edit, commit, push, remote job or
+third-party message is made. Prior artifacts are preserved.

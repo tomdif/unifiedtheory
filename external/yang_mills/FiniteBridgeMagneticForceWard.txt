@@ -1,0 +1,300 @@
+An original finite-period identity for neutral Wilson sources and spatial magnetic forces
+
+18 November 2026. This analytical identity is on the periodic SU(2) Wilson
+law at fixed cutoff, including its normalizing partition function. It yields
+a source substitution in separated correlations. It does not give a physical
+decay bound for the resulting neutral magnetic-force correlations.
+
+1. A charged one-link commutator with arbitrary physical bridge endpoints
+
+Write K0=w C w for the positive temporal-gauge transfer on the spatial-link
+Haar space; C is the product of normalized central Wilson convolutions.
+Here w=exp[(beta/2)sum of spatial plaquette scalar parts], up to a scalar.
+Let K be its gauge-invariant restriction, with full projected physical
+kernel on spatial-cut variables. Both transfers below may be divided by
+the same scalar. Fix an oriented spatial edge e starting at x, and take
+the three left infinitesimal generators, acting by U_e -> exp(t X)U_e
+in an orthonormal imaginary-quaternion basis. Denote the column of these
+derivatives by grad and put l=grad log w. Gauge-invariant scalars have
+gradients transforming in the adjoint representation at x. Pointwise
+|l|<=2 beta since at most four spatial plaquettes contain e. For scalar
+neutral b the unprojected differentiation identity is
+
+       grad K0 b = l K0 b + K0(l b) + K0 grad b.                     (1)
+
+Indeed C commutes with simultaneous left shifts of the lower and upper
+e coordinates by centrality. On the two vector terms K0 can be evaluated
+as the gauge-integrated adjoint transfer K_ad: insert the adjoint action
+of the temporal gauge transporter at x in the ordinary kinetic kernel.
+It maps vectors on the upper cut into the lower color space. Use the
+inverse transporter convention on the reverse-time bridge.
+
+For each step conditional on both full spatial cuts and all other temporal
+gauge integrations, the x gauge matrix has an SU(2) von Mises--Fisher
+law with concentration <=6 beta. Its normalized spin-one Fourier matrix
+has norm I_3(t)/I_1(t) <= r=I_3(6 beta)/I_1(6 beta)<1. The Bessel ratios
+I_(j+1)/I_j are positive and increase with their argument: their derivative
+is the variance of x under exp(t x)(1-x^2)^(j-1/2) dx on [-1,1]. The given
+spin-one coefficient is the product of two such ratios. It follows that
+
+           ||K_ad^j(U,V)||_op <= r^j K^j(U,V)                       (2)
+
+pointwise for every j, by composing the kernels with Haar. At beta>=1,
+r<=exp(-c/beta), for example from the Riccati upper bound in
+WilsonFilmPressureFromPlaquetteBits.txt, section 5. Spatial tori are on
+the usual fine tail with distinct neighboring vertices.
+
+For fixed other endpoint Y and any d>=1 the positive function K^d(U,Y)
+satisfies |grad log K^d(U,Y)|<=3 beta. For d=1 differentiate the initial
+magnetic factor and the gauge-integrated single kinetic factor on e; each
+directional logarithmic derivative is bounded by 2 beta plus beta. For
+d>1 integrate the positive remainder of the slab. This bound is independent
+of d, Y and spatial volume.
+
+Take 1<=J<n and an ordinary unmarked n-step Wilson bridge from U to Y.
+Let L_j be the ordered product of its first j temporal links at x in the
+direction transporting a vector from tick j back to tick zero. Then
+
+ grad_U log K^n(U,Y)
+   = l(U) + 2 sum_(j=1)^(J-1) E_(U,Y)[Ad(L_j) l(U_j)] + R_J(U,Y),
+                          |R_J(U,Y)| <= 5 beta r^J.                 (3)
+
+To verify, iterate (1) J times with the terminal b=K^(n-J)(.,Y),
+which is a smooth strictly positive gauge-invariant scalar in its first
+argument. Each internal magnetic half contributes twice. The undivided
+remainder equals K_ad^J[l b + grad b](U), bounded by (2) times
+5 beta K^J b(U). Dividing by K^n(U,Y) proves (3). The quotient for each
+internal term is the genuine bridge expectation written there. Although
+the error is uniform, the displayed conditional expectations may still
+depend on the other endpoint Y.
+
+2. A neutral identity in the original separated-source law
+
+On a periodic time window fix spatial cuts U_-,U_+ more than J steps to
+either side of a central tick; keep every link outside the window fixed.
+The conditional density of the central spatial cut U_0 is proportional
+to K^(n_-)(U_0,U_-)K^(n_+)(U_0,U_+), by symmetry and the Wilson Markov
+property. Let b_0(U_0) be a bounded smooth covariant vector at x. Define
+an actual local scalar path insertion
+
+ D_J = -div_e b_0(U_0) - 2 b_0(U_0) dot [ l(U_0) +
+         sum_(sign=+,-) sum_(j=1)^(J-1) Ad(L_(sign,j)) l(U_(sign j)) ].
+
+Each oriented transporter stays at spatial vertex x. Other coordinates
+in the insertion are the spatial force plaquettes and the original support
+of b_0. All contractions are gauge invariant. Haar integration by parts
+in the central cut together with (3) on both sides gives
+
+  |E[D_J | fixed exterior]| <= 10 beta r^J ||b_0||_infinity.        (4)
+
+In particular |E[D_J F]| has the same bound times E|F| for any full
+integrable outside observable F. One can use a larger separated window
+than the actual support of D_J. There is no infinite-time or Perron limit
+and the original temporal link holonomies have been integrated in (3)
+only to produce the stated conditional expectations. Dot products with
+complex b_0 are interpreted by linearity.
+
+For an actual gauge-invariant spatial spin-network polynomial S of
+dimension-(ell+1) representation label on e, ell>=1, put b_0=grad_e S.
+With the unit-S^3 convention the Casimir identity is
+-div_e grad_e S=ell(ell+2) S. Thus (4) expresses S in arbitrary separated
+correlations by an explicit finite sum of transported *spatial* magnetic
+forces dotted into grad_e S, with coefficient 2/[ell(ell+2)]. A general
+finite spatial Wilson polynomial can be decomposed into such terms and
+a constant by Peter--Weyl and linearity. Each term needs one nontrivial
+edge, and the constant is retained separately. For example the elementary
+spatial plaquette trace has ell=1 on each of its four edges.
+
+On beta=O(log(1/a)), taking J=ceil(beta log^2(1/a)) gives a physical time
+width aJ tending to zero and beta r^J smaller than every fixed power of a.
+For any fixed
+spatial polynomial or finite registered polynomial family whose derivatives
+and outside correlations cost fixed powers of 1/a, (4) pays those powers.
+Temporal-plaquette insertions or overlapping marked windows need their own
+calculation. In particular this identity does not identify a bare spatial
+plaquette with the calibrated physical stress tensor.
+
+3. Stationary neutral derivative and existing stronger gradient estimate
+
+At fixed spatial cutoff let h be the positive Perron vector with eigenvalue
+lambda, pi=h^2 dU, and P the stationary scalar transfer. Denote by P_ad the
+adjoint transfer divided by lambda and conjugated by h. Formula (1) gives
+for a neutral eigenfunction K0 f=p lambda f, p>r,
+
+       grad f = (p+K_ad/lambda)(p-K_ad/lambda)^(-1)(l f).           (5)
+
+The powers converge by (2). In subtracting the actual vacuum derivative,
+let v=f/h, or more generally v in the spectral band [p0,1] of P with p0>r,
+and put v_(-j)=P^(-j)v on this band. The exact difference identity is
+
+ grad v=2 sum_(j>=1)[P_ad^j(l v_(-j))-v P_ad^j l].                  (6)
+
+The finite-cutoff band is finite-dimensional and consists of smooth
+eigenfunctions. This proves (6) by linearity from (5), including the
+constant vector whose derivative vanishes. The jth bracket has L2(pi)
+norm at most 2 beta r^j (||P^(-j)v||^2-||v||^2)^(1/2) before the factor
+2 external to the sum. Indeed (2) bounds it by the positive scalar row
+applied to 2 beta r^j |v_(-j)(U_j)-v(U_0)|. Squaring and integrating
+with pi gives the quoted difference, since P^j v_(-j)=v. The resulting
+gradient form bound scales as beta^5 on p0=(1+r)/2. For this gradient
+estimate the existing single-edge normalized-row identity (9) in
+OSNullReferenceReplacementAndActualPerronScore.txt is stronger: applying
+it to P^(-1)v bounds the same squared directional gradient by O(beta^2)
+<v,(I-P)v> on p0>=1/2. Equations (3)-(4) provide a different result,
+namely a uniformly short temporally transported force representation
+on original finite bridges. Neither gradient bound controls the full
+physical spectrum in the ordered continuum construction.
+
+4. Sign of the microscopic force correlations on the matched Wilson mesh
+
+There is a check on whether the finite pieces inside the neutral force
+observable cancel by themselves. Take the oriented 12 spatial plaquette
+p rooted at 0 with e its first, positive 1-edge. Write s_p=Re P_p and
+a_p=1-s_p. Let M_J be the right-hand force representative for s_p of
+section 2, including its factor 2/3. At every fixed lattice J>=1 and
+fixed separation d>J in fine ticks, on the matched isotropic Wilson mesh,
+
+ lim_mesh Cov(M_J(0), beta a_p(d)) = k(d) sum_(|j|<J) q(d-j)>0.    (7)
+
+Here k is the one-color covariance of a 12 face at time separation d from
+NeutralPlaquetteMicroscopicWardLimit.txt, section 3. With D_i=2-2 cos p_i,
+W=D_1+D_2+D_3 and r(W)=(2+W-sqrt(W(W+4)))/2, the second kernel is
+
+ q(l)=(1/2) int_[−pi,pi]^3 W D_2 r(W)^|l| /sqrt(W(W+4)) dp/(2pi)^3.
+
+For the proof use the actual fixed-stencil rooted curvature limit B
+from that note, including its harmonic removal using the isotropic
+pressure theorem. All three colors are independent Maxwell fields.
+The exact derivative of s_p with respect to the first edge is -Im P_p.
+The other incident spatial plaquettes contribute their oriented,
+transported imaginary parts to l_e. Consequently at fixed J
+
+ M_J -> B_p(0) dot [sum_(|j|<J) (d_s^* B)_e(j)]/3,
+ beta a_p(d) -> |B_p(d)|^2/2
+
+in joint law and moments. The transports to the root do not change the
+limit, by fixed-loop control in the same microscopic Ward theorem.
+Here d_s is the spatial curl, with the positive edge occurrence
+contributing positively to its adjoint. For one color the covariance
+of (d_s^* B)_1 with B_12 in four-dimensional Fourier variables has
+symbol -W conjugate(d_2)/(W+D_time), d_i=exp(i p_i)-1. Indeed the
+Maxwell curl projection is equivalently the covariance of dA with
+scalar diagonal potential propagator 1/(W+D_time) in each component.
+The longitudinal spatial projection term in d_s^* d_s A cancels
+against the antisymmetric 12 curl; the remaining numerator is as
+displayed. At equal spatial roots the even part of -conjugate(d_2)
+is D_2/2. Time Fourier inversion therefore gives exactly q(l).
+Wick contraction, including the three colors and the factors 1/3
+and 1/2, gives (7).
+
+All the terms on the right of (7) have the same strict sign. In fact
+sum_(l in Z) q(l)=1: summing the positive time kernel sets the temporal
+momentum to zero and leaves int D_2/2=1. At large l the small spatial
+momenta give q(l)~5/(pi^2 |l|^6); use -log r(W)~|p| and radial
+integral Gamma(6)=120 with angular average of p_2^2/|p|^2 equal 1/3.
+Together with k(d)~1/(pi^2 d^4) this makes the right side of (7)
+asymptotic to 5(2J-1)/(pi^4 d^10) for fixed J followed by d->infinity.
+The original unscaled s_p instead has covariance with beta a_p(d)
+equal to -[(3/2)k(d)^2+o(1)]/beta. Thus no bounded microscopic
+force sum cancels this component on the actual weak-coupling meshes.
+The estimate in (4) uses J growing with beta, while (7) takes the
+mesh limit at fixed J,d. These orders cannot be exchanged here; (7)
+does not determine decay at fixed positive physical separation.
+
+5. Exponential time decay of the neutral Ward difference itself
+
+There is a fixed quasilocal observable with a genuine exponential estimate
+on the original spatial-history marginal. Condition on every spatial link
+on every cut. The temporal-link layers at different ticks are independent
+under this conditioning, since their plaquettes involve exactly one time
+step. At x let H_t=E[Ad(g_(t,x)) | spatial history] in the orientation
+transporting colors from the upper cut to the lower. It is a function of
+only the two adjacent COMPLETE spatial cuts and ||H_t||<=r by the one-site
+integration of section 1. For an unrepeated string its conditional mean is
+the product of these matrices, or their transposes for the reverse string.
+
+Write d_J for D_J with each string replaced by this conditional product.
+This is still a gauge singlet. Define d_infty by the absolutely uniformly
+convergent extension of the indicated sums to all j>=1. On a finite circle
+extend the matrices and spatial forces periodically solely to define this
+observable; it does not assert independence upon revisiting a time layer.
+Given any J before repetition,
+
+ ||d_infty-d_J||_infinity <= C beta ||b_0||_infinity r^J/(1-r).      (8)
+
+For a spatial-history test F with no dependence on cuts at circular
+distance <h ticks from the central cut, take outer cuts at distance h,
+with 2<=h and 2h strictly below the circumference. The finite bridge
+bound (4) applies with J=h-1. Integrating the temporal links over the
+whole torus gives E[d_J F]=E[D_J F]. Hence
+
+ |E[d_infty F]| <= C beta ||b_0||_infinity r^(h-1)/(1-r) E|F|.      (9)
+
+Taking one fewer tick handles equality with a half-period up to a fixed
+factor. The corresponding connected bound has twice the constant by
+applying (9) to the constant function as well. There is also exponential
+decay of d_infty's own connected time correlation. At distance h expand
+the second insertion into its central term of range zero and its forward
+and backward j-terms of range j. The latter have supremum <=C beta
+||b_0||_infinity r^j. For j<=h-3 apply the connected version of (9)
+with separation h-j; for j>=h-2 use the uniform tail and boundedness of
+d_infty. The circular triangle inequality suffices on both sides of the
+circle. This gives a bound C_(beta,b)(1+h)r^(h-2) for 3<=h up to a
+half-period, where the prefactor costs only fixed powers of beta and
+the suprema of b_0 and div b_0. The loss of two ticks is immaterial on
+the stated running sequence.
+
+This is exponential decay for the neutral DIFFERENCE between a source
+divergence and the effective magnetic-force series, with r<=exp(-c/beta).
+For a spin-network source from section 2, approximating that difference
+by a positive-half truncation in a fixed positive physical margin gives
+zero limiting OS norm, even after fixed polynomial calibration: use (8)
+and (9) with a reflected, spatial-history truncation whose support stays
+separated. Although each H_t may depend on all spatial links in its two
+cuts, its time support and uniform norm bounds are exact. Neither term of
+the difference has been assigned this decay separately.
+
+For the plaquette example this cancellation is nonzero on the original
+Euclidean probability space. In fact Var(d_infty)>=c beta^(-9/2) on the
+fine matched tori. Take S=Re P, b_0=grad_e S on its first edge. Then
+-div_e b_0=3 Re P, |b_0|=|Im P| and the bracketed effective force sum
+is uniformly O(beta^2) by the geometric series. Hence d_infty>=1 when
+Re P>0 and |Im P|<=c beta^(-2) for a sufficiently small fixed c. To
+price the event, use q=P as the variable for the chosen edge. The six
+incident weights have scalar parts Re(q H_i) with H_1=1 and all H_i
+independent of this edge. Their mismatches satisfy
+a(H_i)<=2[a(q)+a(q H_i)]. The actual uniform O(1/beta) plaquette mean
+and Markov imply probability >=1/2 that all are <=C/beta for a fixed C.
+At such exteriors the q law has vMF concentration between 5 beta and
+6 beta and mode within O(1/sqrt(beta)) of 1. Its Haar density in the
+stated positive-sheet cap is >=c' beta^(3/2); the cap has Haar volume
+>=c'' beta^(-6). Thus E d_infty^2>=c''' beta^(-9/2). The square of its
+mean is negligible by (9) applied to one at distance of order half
+the time circumference. Even after normalizing by the original Euclidean
+standard deviation the separated correlation estimate remains smaller
+than every fixed mesh power at nonzero physical separation. This
+variance calculation is not a claim of a nonzero limiting OS state.
+
+6. What cancels when two coherent line variations intersect
+
+For a positively oriented mu edge e choose two other coordinate axes
+nu,rho. Along a finite nu-line through e vary every translated mu-link
+by a left generator A transported from e's initial site along nu links;
+define X as the resulting vector field on the finite original path space.
+Define Y using generator B on a rho-line through e. Restrict the lengths
+to avoid periodic self-intersections. The axis transports use only nu-
+and rho-directed edges; both vector fields change only mu-directed
+edges. They have zero product-Haar divergence and leave each other's
+axes fixed. Their varied edges meet only at e. Consequently [X,Y] acts
+as the single e-link Lie bracket of the corresponding left multiplication
+fields, with the usual sign according to the generator convention. Since
+su(2) is spanned by such brackets one can obtain all single-edge variations
+this way, including on sources involving several Euclidean time slices.
+
+For the positive Wilson density c write u_X=X log c and u_Y=Y log c.
+Integrating each of XY and YX twice by parts on a smooth test leaves
+the two products u_X u_Y and u_Y u_X with opposite signs. They cancel
+exactly. The surviving differentiated score is X u_Y-Y u_X=[X,Y]log c;
+it is precisely the original one-link force from the six incident faces.
+Thus this crossed-line cancellation leaves a local contact term, with no
+long temporal transport whose length could force a physical contraction.

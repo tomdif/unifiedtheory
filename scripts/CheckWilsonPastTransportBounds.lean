@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonPastTransportBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPastTransportBounds.covariance_past
+#print axioms UnifiedTheory.Audit.WilsonPastTransportBounds.moving_derivative
+#print axioms UnifiedTheory.Audit.WilsonPastTransportBounds.drift_hessian_swap
+#print axioms UnifiedTheory.Audit.WilsonPastTransportBounds.earlier_reordering
+#print axioms UnifiedTheory.Audit.WilsonPastTransportBounds.two_tangent_exchange
+#print axioms UnifiedTheory.Audit.WilsonPastTransportBounds.eps_square
+#print axioms UnifiedTheory.Audit.WilsonPastTransportBounds.skew_pair_kills
+#print axioms UnifiedTheory.Audit.WilsonPastTransportBounds.paired_indices
+#print axioms UnifiedTheory.Audit.WilsonPastTransportBounds.graded_skew_contraction
+#print axioms UnifiedTheory.Audit.WilsonPastTransportBounds.split_derivative
+#print axioms UnifiedTheory.Audit.WilsonPastTransportBounds.exterior_derivative

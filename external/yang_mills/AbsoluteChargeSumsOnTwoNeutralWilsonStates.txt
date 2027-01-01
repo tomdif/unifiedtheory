@@ -1,0 +1,148 @@
+Actual charged-term cancellation on two antisymmetric Wilson states
+19 November 2026
+
+For the exponential q_t character expansion of
+NeutralWilsonSlabsFromPropagatedStaticPairs.txt, the sum of absolute
+scalar contributions on two low-energy antisymmetric states grows as
+exp[3 k d log t + O(kd)] over d blocks. The signed sum has size of
+order one at fixed physical time. This remains true with the physical
+vacuum normalization, even when one of the two states is that vacuum.
+The estimate is specific to the coefficients of the exponential
+expansion and to evaluating its separately labeled charge histories.
+
+1. Charges, signs and the finite-regulator low-energy space
+
+Use the original homogeneous finite-volume Wilson Hamiltonian and
+P=K/lambda_0 in its gauge-invariant Haar-space representation, with
+lattice spacing a. Thus ||P||=1. Work in the full Gauss-invariant
+space or restrict the final neutral operators to the global electric
+vacuum-flux sector. Take k vertex-disjoint spatial bonds, J middle
+temporal ticks, n=J+2, and charge propagation K_l for the tuple l of
+endpoint spin labels. The label on one bond is an integer l_e>=0
+corresponding to spin l_e/2. With the isometries I_l of
+WilsonNeutralTransferFromStaticChargeInsertions.txt define
+
+        B_l = P I_l^* (K_l/lambda_0)^J I_l P.
+
+Every B_l is a positive semidefinite contraction; this uses positivity
+of the original charged transfer as an operator. The copies of P are
+the two neutral padding ticks. The exponential center-translated
+density q_t(g)=exp(-t Re g)/L_t has normalized-character coefficients
+
+       a_l=(-1)^l (l+1)^2 c_l(t),
+       c_l(t)=I_(l+1)(t)/I_1(t),     L_t=2I_1(t)/t.
+
+For the tuple not identically zero use signed coefficient
+alpha_l=-prod_e a_(l_e). Denote the signed and absolute-coefficient
+operators by
+
+         S=sum_(l!=0) alpha_l B_l,     A=sum_(l!=0) |alpha_l| B_l.
+
+We consider the mesoscopic regime J,k,t all of order sqrt(b), where
+b multiplies each fundamental plaquette price 1-Re g. Constants may
+depend on the fixed comparability bounds. In particular k t/b is
+bounded and J=O(k). Take the parameters of the cited slab result
+so ||S-P^n||<=a^p with p>1 and log(1/a) of order b. The absolute-
+coefficient sum, plus one, is (exp(t)/L_t)^k, so the log of this
+upper budget is (3/2)k log t+O(k). The sums converge in norm.
+
+Let Pi be the spectral projection of P on [exp(-a E_*),1] for a
+fixed physical energy E_*; write r=exp(-a E_*). No assumption is
+made on how close the first excitation is to zero. A two-state test
+below requires dim ran Pi>=2 on the regulators where it is used.
+
+2. The actual absolute sum nearly attains its budget on the low band
+
+We prove the squared-form bound, uniform in the spatial volume,
+
+         Pi A Pi >= exp[(3/2)k log t-C k] Pi.                        (1)
+
+Write T_l(g)=chi_l(g)/(l+1). Its character weights are the integers
+-l,-l+2,...,l: averaging 1-cos(j theta)<=j²(1-cos theta) gives
+
+     0<=1-T_l(g)<=l(l+2) s(g)/3,     s(g)=1-Re g.
+
+On a true single time step the quadratic-form kernel for
+I_l^*(K_l/lambda_0)I_l is that of P with the product of these
+characters on the selected temporal faces. Its absolute difference
+from the unmarked kernel is bounded entrywise by the sum of the
+marks 1-T_l, since all the characters have absolute value <=1.
+One such face with mark s_e has normalized operator norm <=C/b.
+Indeed bound s_e by 2 exp(b s_e/2)/(exp(1)b). The exponential
+mark replaces a single kinetic coupling by b/2 at scalar cost
+z_(b/2)/z_b=O(1), with z_b=exp(-b)L_b. The normalized convolutions
+are ordered in positive operator order since each c_l(b) is
+nondecreasing in b. The unaltered magnetic sandwich preserves the
+order. Apply the positive kernel comparison to absolute values
+of the two endpoint tests to bound the operator norm. It follows
+for every tuple, without independence assumptions on the endpoints,
+that
+
+    ||I_l^*(K_l/lambda_0)I_l-P|| <= (C/b) sum_e l_e(l_e+2).        (2)
+
+Choose L=floor(eta sqrt(t)), for a sufficiently small fixed eta>0.
+Every tuple with all l_e<=L then has the right side of (2) at most
+1/4 for sufficiently large b, using k t/b=O(1). For unit f in the
+low band take v=Pf. It is again in that band, with ||v||>=r. Hence
+the one-step charged Rayleigh quotient of I_l v is at least
+r-1/4>=1/2 for large b. By scalar spectral Jensen for x -> x^J
+on a positive operator,
+
+                  <f,B_l f> >= 2^(-J) ||v||².
+
+Also c_l(t) is the expectation of T_l under exp(t Re g)/L_t. The
+character bound above and 1-I_2(t)/I_1(t)=O(1/t) give c_l(t)>=1/2
+on 0<=l<=L, decreasing eta if needed. Therefore the absolute
+coefficient sum in this window, with the zero tuple removed, is
+at least (c_eta t^(3/2))^k-1, by summing (l+1)^2/2. Multiplying
+by r² 2^(-J) proves (1). The same estimate holds for the finite
+spin cutoff in the cited slab note: its cutoff is much larger than L.
+In particular subtracting the vacuum vector from a state cannot
+remove (1) when the remaining normalized state lies in the band.
+
+3. Two copies and a clock of fixed physical length
+
+Choose any orthonormal f,g in ran Pi and let
+F=(f tensor g-g tensor f)/sqrt(2). For every integer d>=1 Jensen
+and (1) give Pi A^d Pi >= exp[d((3/2)k log t-C k)] Pi. This
+uses scalar spectral Jensen on each vector; no operator-convex
+power assertion is needed. The squared-volume identity gives
+
+  <F,(A^d tensor A^d)F>
+      = det [(<f_i,A^d f_j>)_(i,j=1,2)] >= exp[3 k d log t-C' kd],
+       where f_1=f, f_2=g.
+
+Expand <F,(S^d tensor S^d)F> in separate, ordered charge label
+histories on its two copies; denote the scalar terms by x_h, with
+the coefficients included. The absolute sum L_abs=sum_h |x_h|
+dominates the preceding determinant by the triangle inequality,
+since replacing each alpha by |alpha| gives exactly A^d tensor A^d.
+For a single block each projected tensor product is positive; over
+successive blocks the factors need not commute or have positive
+matrix elements. The triangle inequality does not require either.
+An upper bound for L_abs is (exp(t)/L_t)^(2kd), by contraction of
+each charged and neutral factor. We have proved
+
+                 log L_abs = 3 k d log t + O(kd).                    (3)
+
+Take d=floor(T/(an)) for fixed T>0. The normalized signed sum of
+the same terms has magnitude <=(1+a^p)^(2d)=1+o(1). It is also
+bounded below by exp(-2T E_*)-o(1) in this low band: telescope
+S^d-P^(nd), then apply the determinant identity to P^(nd) whose
+compression to span{f,g} is at least exp(-T E_*) times identity.
+Thus signed and unsigned sums (3) really have different scales
+on the same actual physical test. If k/J tends to kappa>0 and
+t/sqrt(b) tends to a positive constant, the leading log absolute
+sum is ((3/2)kappa+o(1)) (T/a) log b.
+
+For an estimator choosing a single separately labeled two-copy
+history h with probability p_h and returning its exact x_h/p_h,
+the second moment is sum |x_h|²/p_h >= L_abs², by Cauchy-Schwarz.
+The same inequality applies to countably many histories with full
+support on nonzero terms. Even the best choice of such probabilities
+therefore incurs this cost before path sampling or measurement noise.
+This does not apply to estimators that group histories analytically or
+change the character expansion. In particular it gives no corresponding
+lower bound for the separate bounded-majority expansion. Estimate (3)
+obstructs an absolute-term proof of a strict physical contraction by
+the exponential q_t method. It neither proves nor disproves the mass gap.

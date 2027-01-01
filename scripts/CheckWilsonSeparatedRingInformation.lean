@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonSeparatedRingInformation
+
+#print axioms UnifiedTheory.Audit.WilsonSeparatedRingInformation.psd_kernel_bound
+#print axioms UnifiedTheory.Audit.WilsonSeparatedRingInformation.cross_cost
+#print axioms UnifiedTheory.Audit.WilsonSeparatedRingInformation.sum_bridge_bound
+#print axioms UnifiedTheory.Audit.WilsonSeparatedRingInformation.simultaneous_product
+#print axioms UnifiedTheory.Audit.WilsonSeparatedRingInformation.information
+#print axioms UnifiedTheory.Audit.WilsonSeparatedRingInformation.three_shortenings
+#print axioms UnifiedTheory.Audit.WilsonSeparatedRingInformation.upper_event
+#print axioms UnifiedTheory.Audit.WilsonSeparatedRingInformation.ring_chain
+#print axioms UnifiedTheory.Audit.WilsonSeparatedRingInformation.lifted_mass

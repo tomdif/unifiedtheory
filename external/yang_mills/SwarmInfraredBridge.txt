@@ -1,0 +1,411 @@
+AN EXACT INFRARED BRIDGE WITH THE INDUCED COARSE NORM RETAINED
+2026-11-16. Fifth swarm round: noncommuting-sources branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. What this attempt establishes
+
+The previous local Wilson calculations preserve a gap scale1/n.
+They do not produce a mass. This attempt instead studies the
+accumulated loss in an EXACT physical-operator block elimination,
+without expanding the coupling, dropping generated interactions,
+or assigning a probability law to the Gaussian chamber.
+
+The useful bridge is a two-sided comparison. Let lambda be the
+centered gap of a positive operator, mu the gap on the eliminated
+channel, and m the gap of its Schur form measured in the norm of
+the corresponding full harmonic extension. Then
+
+       1/(m^(-1)+mu^(-1)) <= lambda <= m.                       (1)
+
+Iteration in the CORRECT norm at each stage gives
+
+ 1/m_terminal <= 1/lambda_initial
+       <=1/m_terminal+sum_j 1/mu_j.                           (2)
+
+Thus O(beta) exact block eliminations need not incur a product
+loss. If their fast gaps follow geometrically separated physical
+length scales, the sum in (2) is comparable to the final scale.
+Relative approximation errors, however, DO acquire explicit
+products; section5 gives the exact weights.
+
+An explicit matrix counterexample shows why the norm matters:
+the unweighted Schur form and eliminated-channel form can both
+have gap1 while the full gap tends to zero. Therefore a coarse
+effective action with positive curvature is not, by itself, the
+required coarse physical contraction certificate.
+
+This does NOT establish the two actual Yang--Mills inputs: a
+uniform eliminated-channel physical gap, and a terminal
+coarse-form comparison through g_eff^2~1. Neither is assumed in
+the conclusions about the actual theory. The new result removes
+an artificial accumulated-loss mechanism and specifies the
+metric in which the missing nonperturbative comparison must live.
+
+The Schur/Feshbach method itself is standard. A primary reference
+checked for its exact projection and eigenvector-reconstruction
+conventions is Dusson, Sigal and Stamm, The Feshbach-Schur map and
+perturbation theory, Theorem1.2:
+https://arxiv.org/pdf/2105.02058 . That theorem uses an invertible
+eliminated block and reconstructs full vectors from retained ones.
+No Yang--Mills estimate is imported from it. The quantitative
+inequalities needed here are proved directly below.
+
+2. Vacuum, symmetry, and domain conventions
+
+Begin with a bounded self-adjoint positive operator A on a Hilbert
+space H, a normalized vacuum Omega with A Omega=0, and no other
+assumed gap. The main application one would want is
+
+ A=I-T^s, 0<=T<=I, tau=s a,
+
+where T is the normalized ACTUAL physical Wilson transfer operator,
+or its unitarily equivalent actual-ground-state Doob transform.
+In the latter representation Omega=1 and the Hilbert measure is
+the actual stationary law pi. No Gaussian law replaces pi.
+
+Work throughout in the required physical symmetry sector. Let P
+be an orthogonal retained-space projection satisfying P Omega=Omega
+and preserving that sector; Q=I-P. A gauge-invariant coarse sigma
+algebra gives such a P by conditional expectation in L2(pi), if
+pi and the physical transfer are used. Defining this P is not a
+bound on its conditional law. No chart or actual-law tail estimate
+is required for the identities here.
+
+On P H plus Q H write
+
+                  A=[A00,B;B*,D], D=Q A Q.                    (3)
+
+Assume D>=mu I on Q H for some mu>0. This is a FAST-CHANNEL
+PHYSICAL gap assumption, not a one-link auxiliary heatbath gap.
+All inverses are only on Q H, so the vacuum is never inverted.
+Since A is bounded, K=D^(-1)B* is bounded. Define
+
+ S=A00-B D^(-1)B*, E u=(u,-Ku),
+ Z=E*E=I+K*K=I+B D^(-2)B*.                                   (4)
+
+Z>=I has a bounded inverse; S>=0. Because A Omega=0 and
+P Omega=Omega, B*Omega=0, K Omega=0, Z Omega=Omega and
+S Omega=0. Centering in the Z norm is therefore exactly
+<u,Omega>_Z=<u,Omega>=0. No new reference vacuum is substituted.
+
+For a bounded transfer defect0<=A<=I there is a useful additional
+norm bound. The lower block of A^2<=A gives B*B<=D-D^2, hence
+
+ KK*=D^(-1)B*B D^(-1)<=D^(-1)-I<=(mu^(-1)-1)I,
+                  I<=Z<=mu^(-1)I.                            (4a)
+
+The passage from KK* to K*K uses equality of their operator norms.
+Thus an unweighted coarse bound S>=sI on centered states gives
+only m>=mu s by this information alone. It does not give m>=s.
+The scaled counterexample in section6 realizes the extra slow
+factor that would be lost by silently identifying the two norms.
+
+Let
+
+ lambda=inf_(f perpendicular Omega) <f,Af>/||f||^2,
+ m=inf_(u perpendicular Omega) <u,Su>/<u,Zu>.                   (5)
+
+These are infima; no isolated eigenvalue or finite multiplicity
+is needed. If m=0, (1) is read as lambda=0. If Q=0 there is no
+elimination cost. The meaningful case below is m,mu>0.
+
+Boundedness is intentional: A=I-T^s satisfies it even though the
+physical Hamiltonian -log(T)/a is unbounded. A corresponding
+closed-form theorem is possible when the splitting preserves the
+form domain and the harmonic minimizer exists with the stated
+extension norm. Such domain properties must be checked before
+using it for an unbounded Hamiltonian. They are not needed for
+the bounded transfer-defect formulation proved here.
+
+3. Proof and sharpness of the single-step bridge
+
+For f=(u,v), put w=v+Ku. Completing the actual block square gives
+
+ <f,Af>=<u,Su>+<w,Dw>,
+ f=Eu+(0,w), ||Eu||^2=<u,Zu>.                                 (6)
+
+If f is centered, so is u. Set z=||Eu|| and y=||w||. Then
+
+ <f,Af> >=m z^2+mu y^2,
+ ||f|| <= z+y,
+ (z+y)^2 <=(m^(-1)+mu^(-1))(m z^2+mu y^2).                    (7)
+
+This proves the lower bound in (1), including complex vectors.
+For the upper bound take f=Eu in the variational principle;
+its full Rayleigh quotient is exactly the coarse quotient (5).
+Thus lambda<=m. In particular, if lambda<mu,
+
+        lambda <= m <= lambda/(1-lambda/mu).                  (8)
+
+A genuinely fast elimination changes a small gap only relatively
+by O(lambda/mu). It cannot turn a massless low channel into a
+massive one merely by integrating out high modes.
+
+The lower constant in (1) cannot be improved using m and mu alone.
+For fixed positive m,mu and k>=0, take the centered2x2 block
+
+ A_k=[m(1+k^2)+mu k^2, mu k; mu k,mu].                          (9)
+
+It has D=mu, K=k, Z=1+k^2 and S=m(1+k^2). Its smaller eigenvalue
+tends to m mu/(m+mu) as k tends to infinity. A separate zero
+vacuum block may be adjoined. This is a sharpness comparison,
+not an interacting Wilson model.
+
+There is an exact spectral-parameter interpretation, useful for
+an IR estimate that keeps its full self-energy. For0<z<mu the
+Schur map of A-z on the CENTERED coarse space is
+
+ F(z)=A00-z-B(D-z)^(-1)B*
+     =S-zZ-R(z),
+ R(z)=z^2 B D^(-2)(D-z)^(-1)B*,
+ 0<=R(z)<=z^2(Z-I)/(mu-z).                                   (9a)
+
+This follows from the elementary resolvent identity, with no
+coupling expansion. In particular Z=-F'(0). The distinction
+between a static coarse form and a physical excitation threshold
+is precisely the spectral derivative of the eliminated channel.
+If S>=mZ, then
+
+ F(z)>=[m-z-z^2/(mu-z)]Z,                                    (9b)
+
+which is positive for z<m mu/(m+mu) and reproduces (1).
+The higher spectral-parameter correction has a definite sign;
+its relative size is controlled by z/mu. One may alternatively
+retain the full energy-dependent Schur map through successive
+eliminations. Positivity must then be checked at the SAME trial
+spectral parameter, with all generated terms retained; setting
+z=0 and throwing away Z would not do that. The vacuum has already
+been removed in this positivity statement, since its uncentered
+eigenvalue in A-z would of course be -z.
+
+4. Iteration, changed norms, and the physical clock
+
+Define the next operator on the ordinary retained Hilbert space by
+
+ A_next=Z^(-1/2) S Z^(-1/2)=J* A J,
+ J=E Z^(-1/2), J*J=I.                                        (10)
+
+The vacuum remains Omega because Z Omega=Omega. Every subsequent
+projection must be orthogonal in THIS new Hilbert representation.
+Equivalently one can keep S and use its Z inner product, but then
+every next projection, adjoint, inverse, and comparison must use
+that inner product. Iterating bare Schur matrices in the old norm
+is a different procedure and does not satisfy the asserted bridge.
+
+The next operator is positive and bounded by ||A||. Its gap is m.
+It need not be a Markov generator or the defect of a finite-range
+Wilson transfer kernel: the isometry J need not preserve positivity.
+Consequently a Dobrushin estimate for an unrelated coarse Wilson
+measure cannot simply be assigned to A_next.
+
+For J successive EXACT eliminations let lambda_j be the current
+centered gap, and mu_j the eliminated-channel gap measured in that
+stage's actual norm. Equation(1) gives
+
+ 0<=lambda_j^(-1)-lambda_(j+1)^(-1)<=mu_j^(-1).
+
+Summing proves (2). All generated interactions, cross terms and
+the induced norm remain in this assertion; no small coupling is
+used. One must not reset the clock at each step: all A_j descend
+from the SAME A=I-T^s and the SAME physical time tau.
+
+For a concrete scale-compatible implication, suppose length scales
+ell_j=L^j tau, L>1, and an eventual proof supplies
+
+ mu_j>=c_fast tau/ell_j,
+ lambda_J>=c_IR tau/ell_J,                                    (11)
+
+with positive c_fast,c_IR independent of cutoff and volume. Then
+sum_(j<J)ell_j=(ell_J-tau)/(L-1), so
+
+ lambda_0 >= (tau/ell_J)
+             /[c_IR^(-1)+1/(c_fast(L-1))].                    (12)
+
+Since lambda_0=1-||T^s-P_vac|| in the positive physical sector,
+the physical exponential rate is -log(1-lambda_0)/tau. If ell_J
+has a fixed physical upper bound, (12) would give a positive rate.
+The number of scales may be O(beta) without an extra exponential
+loss from the exact elimination itself.
+
+Equation(11) is a list of missing physical estimates, not a claim
+that the current repo proves them. Existing single-link conditional
+gaps, auxiliary heatbath gaps, and Gaussian chamber bounds are not
+the mu_j in (11). Existing local weak-coupling coefficients are not
+the second estimate in (11).
+
+5. Actual accumulated-error weights
+
+Approximate RG can still fail even when exact elimination has only
+the additive inverse-gap cost. At step j, identify the harmonic
+coarse space with the next comparison space by a specified
+vacuum-preserving isometry. Suppose IN THAT NORM a proved form
+comparison is
+
+ A_next,exact >= a_j A_(j+1),
+ a_j=1-epsilon_j, 0<=epsilon_j<1.                              (13)
+
+No such comparison is presumed for Wilson here. If it holds, the
+single-step inverse-gap bound is
+
+ lambda_j^(-1) <= a_j^(-1)lambda_(j+1)^(-1)+mu_j^(-1).
+
+Put w_0=1 and w_j=product_(k<j)a_k^(-1). Iteration yields
+
+ lambda_0^(-1) <= w_J/lambda_J
+                      +sum_(j<J)w_j/mu_j.                    (14)
+
+The order of the weights matters: a defect at an early scale
+multiplies all later inverse gaps. If
+E=sum_j[-log(1-epsilon_j)] is bounded, then
+
+ lambda_0 >=exp(-E)/[lambda_J^(-1)+sum_j mu_j^(-1)].             (15)
+
+An O(1) per-step relative error over J=O(beta) produces an
+exp(-O(beta)) loss; calling each step finite does not prevent it.
+Conversely an exact coordinate change, with its norm and state
+transport retained, contributes no epsilon_j at all. This is why
+the fourth-round Ward cancellations matter, though they do not
+supply the terminal infrared estimate.
+
+If only A_next,exact>=a_j A_(j+1)-eta_j I is known on centered
+states, then the denominator at that step is
+a_j lambda_(j+1)-eta_j. It must be strictly positive before the
+bridge applies. An additive error does not become harmless by
+being independent of volume; it must be compared with the CURRENT
+physical scale and vacuum in its CURRENT norm.
+
+The current local coefficient bound illustrates a precise
+limitation, without being promoted to an operator estimate. Even
+IF one could turn its relative size C log n/beta into a valid
+per-scale comparison at n_j=L^j, with unchanged beta, the sum of
+the resulting errors would be bounded only by
+
+       (C log L)/(2beta) J(J+1).                              (16)
+
+This guarantees bounded accumulated cost only for J=O(sqrt(beta));
+it does not control J=O(beta). This is a limitation of that error
+budget, not a proof that actual signed errors accumulate that way.
+To convert the sum into E, also require epsilon_j<=1/2, giving
+-log(1-epsilon_j)<=2epsilon_j. Under the displayed toy scaling
+and J=O(sqrt(beta)) this condition holds for sufficiently large
+beta. No conclusion is claimed once a_j ceases to be positive.
+The true blocked coupling changes as well, which has not been
+controlled by (16). Reusing a single local Gaussian coefficient
+as if it were a uniform nonlinear RG comparison would assume the
+very estimate at issue.
+
+6. Exact obstruction to dropping the coarse norm
+
+Consider the positive centered matrix
+
+                 H_L=[1+L^2,L;L,1].                           (17)
+
+Eliminate the second coordinate. Then
+
+ D=1, S=1, K=L, Z=1+L^2,
+ m=1/(1+L^2),
+ lambda_min(H_L)=2/[L^2+2+sqrt((L^2+2)^2-4)]~L^(-2).           (18)
+
+Thus both the unweighted effective quadratic form and eliminated
+form have gap1, while the full gap tends to zero. The omitted
+quantity is precisely the norm of the eliminated component of
+a low state. This is a complete counterexample to an abstract
+inference from those two unweighted coercivities alone. It is
+not an original-Wilson counterexample or a negative mass-gap claim.
+
+For a bounded transfer-defect comparison, divide H_L by its largest
+eigenvalue and adjoin a zero vacuum. The two unweighted gaps then
+both scale as L^(-2), but the full gap scales as L^(-4). The same
+missing metric produces an additional slow scale. Positivity as
+an operator is preserved; this example is not asserted to have a
+positive Markov kernel in its displayed basis.
+
+The relevant lesson for generated effective potentials is exact:
+potential curvature or a Schur action Hessian is not the full
+coarse transfer gap unless the induced state norm and propagation
+have also been compared. This is the spectral counterpart of the
+soft Schur-volume distinction already found in the Wilson chart.
+
+7. A massless model passes the UV tests without acquiring a mass
+
+As an independent falsification test use the periodic one-particle
+operator H_n=sqrt(-Delta_n) on an n-cycle. Its constant null vector
+plays the algebraic role of Omega in this matrix comparison; it
+is not being identified with a field-theory vacuum. Its eigenvalues are
+
+                  omega_k=2|sin(pi k/n)|,
+                  lambda_n=2sin(pi/n).                        (19)
+
+No finite-grid fit is needed to know that lambda_n tends to zero.
+Use orthonormal pair averages as retained coordinates and pair
+differences as eliminated coordinates. At each step apply the
+EXACT Schur form and the EXACT norm transformation (10). The
+probe verifies (2) for n=8,16,32,64,128, retaining the constant
+vacuum and every cross term. The theorem cannot manufacture a
+uniform positive lower bound from this family.
+
+There is also a direct way to detect a false fast-channel input.
+If only the two half-cycle averages are retained, the actual
+lowest-mode vector
+
+              f_x=cos[2pi(x+1/2)/n]
+
+has zero average on EACH half, for every even n. It belongs to Q
+and still has eigenvalue lambda_n. Hence the supposed fast gap
+is at most lambda_n; it is not a uniform constant. This shows
+why a block size alone does not identify a fast subspace.
+
+In the color-isotropic Gaussian gauge reference the analogous
+test can be made a global-color singlet: take the centered sum
+of squares of the three color amplitudes of an omitted physical
+transverse mode. It has the two-quantum decay rate2f(p), rather
+than a color-noninvariant one-quantum rate. This remains a
+Gaussian comparison, not an assertion about a nonlinear Wilson
+observable. The repo's CollectiveBlockWeakLimit.txt supplies a
+separate ORIGINAL-Wilson, gauge-invariant weak-coupling witness
+for an auxiliary conditional gap; its scope is explicitly
+auxiliary and must not be confused with (19).
+
+8. What an actual nonperturbative bridge now needs
+
+This route suggests an exact blocked-operator target rather than
+a guessed scalar running coupling. Retain gauge-invariant coarse
+observables that resolve all surviving collective low channels,
+including the nine noncommuting constant directions. Construct
+their projection in the actual vacuum Hilbert space; eliminate
+the complement with (4), and carry Z and the vacuum at every step.
+
+The first genuinely new Wilson estimate would be a physical
+fast-channel coercivity D_j>=mu_j at the natural block scale.
+Its failure must lead to enlarging the retained collective
+space, not declaring those modes fast by convention. A natural
+terminal comparison is a vacuum-preserving form comparison of
+A_J with an independently controlled strong-coupling transfer
+defect, in the induced norm. It must include all generated
+interactions; the coarse operator is not known to be Wilson or
+Markov after (10). A local potential or a bare auxiliary gap
+does not supply that comparison.
+
+If those estimates become available, (2)/(14) give an explicit
+scale-compatible route back to the actual physical transfer.
+What has NOT been obtained is the terminal comparison through
+g_eff^2~1, or an actual-law bound that supplies the needed mu_j.
+The current local O(log n/n) coefficient and source bounds do
+not imply either input. No exponential heat bound, Dobrushin
+margin, block mixing, or physical mass has been assumed.
+
+9. Verification
+
+scripts/probe_yang_mills_swarm_infrared_bridge.py checks:
+18 random exact block squares, induced norms, gap brackets, and
+signed spectral-parameter remainders (9a);
+4 missing-norm counterexamples and sharpness families;
+5 complete vacuum-preserving massless block hierarchies;
+5 exact recursive comparison-error weight identities.
+All32 high-level checks pass. The analytic theorem, its sharpness,
+and its physical limitations do not depend on a numerical fit.
+
+The diagnostic is tmp/ym-swarm-infrared-bridge-diagnostic.json.
+No prior/shared note, Lean file, commit, push or remote job is
+changed. This is a proven comparison mechanism and a quantified
+failure of an insufficient IR certificate, not a mass-gap proof.

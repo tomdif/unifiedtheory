@@ -1,0 +1,553 @@
+Thermal fluctuations of the retained Wilson plaquette mean
+19 November 2026
+
+Consider the homogeneous SU(2) Wilson bridge between arbitrary full
+spatial cuts on the matched spatial torus with aN fixed. Use coupling
+b comparable to log N and m strictly interior times in a buffer of
+n=m+2 fine steps. We can omit or shift one more end layer so that the
+links below are strictly interior; changing m by O(1) has no effect.
+Take an interval of m such times, including the first and excluding
+the last interior slice. For m>=tau_0/a at any fixed tau_0>0 the
+original conditional-cell pressure estimates apply. Let V=N^3. Write
+
+ F_(x,t)=Im P23(x,t) . Ad(U1(x,t)) Im P23(x+e1,t),
+ B_i=Q_(e_i)(bF_i),  e_i=(x,2,t),   i=(x,t),
+ A=sum_i c_i B_i,     c_(x,t)=w_x/m.
+
+Here Q_e is actual conditional integration of a single link given
+all other spacetime links, not a projection on the physical spectrum.
+Take |w_x|=V^-1/2, including the constant spatial mode and any
+individual Fourier mode. The generator L=sum_e(I-Q_e) updates all
+free interior links with independent unit-rate heat-bath clocks,
+preserving each actual Wilson bridge. For all sufficiently large b,
+with constants independent of both prescribed cuts,
+
+        Var_bridge A >= c/m,
+        c/m <= <A,L A>_bridge <= C/m.                              (1)
+
+Moreover the squared change of A between two equilibrium bridge
+samples separated by one unit of this update time is between c/m
+and C/m. This is the retained conditional mean after the first
+thermal link integration. A positive original-transfer consequence
+for signed physically slow states is given in section 3.
+
+1. A private pair for the retained mean
+
+For the base i choose the future parallel spatial link
+r_i=(x,2,t+1) and g_i=(x+e1,3,t). No action face meets both:
+they are on different cuts and have different spatial directions.
+No other B_j depends on both. Indeed in its own cut B_j uses its
+Wilson stencil and the spatial staples at the removed direction-2
+edge. On adjacent cuts it can use only the parallel direction-2
+link in the corresponding temporal staple. Dependence on the
+direction-3 link g_i therefore fixes its own time at t. Dependence
+on r_i then requires the removed edge at (x,2,t). The endpoint
+temporal connector links do not change this incidence argument.
+
+Fix all links outside r_i,g_i in the actual bridge. These two
+coordinates are independent vMF draws on the unit S^3, with their
+original six-staple fields of lengths at most 6b. Use the fixed
+temporal connectors to put r in the quaternion frame of e_i,
+writing the result as R. Fixed left and right multiplications
+preserve the sphere, Haar and the vMF law. Let S be the sum of the
+OTHER five unit staples at e_i in this frame. The g_i link is
+absent from all those staples, by its displacement in direction 1
+and its direction 3. There is a fixed real 4-by-4 rank-three
+partial isometry J such that the retained reading is exactly
+
+        B_i=b D(R)^T J g,   D(R)=m_1(b|S+R|) (S+R)/|S+R|,          (2)
+
+with the continuous value at zero and m_1=z'/z for z(h)=int exp(hq_0)dq.
+In fact before integrating e the two plaquette imaginary parts
+depend on e and g separately by orthogonal quaternion multiplications
+and the imaginary projection, separated by a fixed adjoint
+rotation. This is the partial isometry proof of
+ZeroMomentumInnovationOfTwoTransportedWilsonPlaquettes.txt (2).
+The coefficients in (2) are fixed on conditioning. In particular
+the actual old e remains among the fixed edges when r,g are
+subsequently integrated. No resampling of a conditional normalizer
+is implicit.
+
+Write r0 for the modal direction of R and t_r for its concentration.
+An exterior of this pair is good if t_r>=5b and |S-5r0|<=epsilon_0
+for a fixed sufficiently small constant epsilon_0>0. On good
+exteriors the covariance matrix of D(R) has at least three
+eigenvalues >=c/b. To verify this set n0=(S+r0)/|S+r0|.
+The whole sphere has |S+R|>=3 if epsilon_0 is small enough. From
+1-m_1(h)<=C/h at h>=1 and the bounded second derivative of the
+unit normalization on this chart, one obtains
+
+ D(R)=n0 + (I-n0 n0^T)(R-r0)/|S+r0| + error,
+                           ||error||_(L² | exterior)<=C/b.         (3)
+
+The Taylor bound along the segment holds because S is within
+epsilon_0 of 5r0. Under the conditional vMF law,
+E|R-r0|^4<=C/b^2, and on r0-perpendicular directions the
+covariance is m_1(t_r)/t_r>=c/b. For example z has Haar scalar
+density proportional to (1-q_0^2)^(1/2)exp(t_r q_0);
+comparison after putting u=t_r(1-q_0) gives the displayed fourth
+moment and 1-m_1(t_r)<=C/t_r. The tangential covariance follows
+by differentiating the rotation-invariant log partition.
+
+The derivative displayed in (3), restricted from r0-perpendicular
+to n0-perpendicular, has its smallest singular value bounded below,
+since n0 is close to r0. Its centered random linear term therefore
+has variance >=c/b in every unit direction perpendicular to n0.
+Centering the remainder costs at most 2C/b in L², so the square
+root of each such variance is still >=c'/sqrt(b). The variational
+principle for the covariance gives the three asserted eigenvalues.
+For g no good condition is needed: at every t_g<=6b three
+eigenvalues of its covariance are >=c/(1+b), by the same radial
+formula, including its continuous value 1/4 at zero.
+
+The squared norm of the doubly centered component of (2) is
+therefore >=c on good exteriors. Indeed it is
+b^2 Tr[Cov(D) J Cov(g) J^T]. For any rank-three orthogonal
+projections P,P' in four dimensions, ||P J P'||_HS>=1:
+in the initial three-space of J the two transverse requirements
+exclude at most two dimensions, and J preserves the norm.
+
+2. Uniform counting on a physical bridge
+
+Goodness depends only on the complement of r,g. To estimate it,
+use the full original sample. If all elementary faces incident
+to the old e or to the future r have quaternion chord to 1
+smaller than a sufficiently small fixed delta, each of the five
+staples at e is within delta of the old e, as is R by the shared
+temporal face. The six staples at r are within delta of its
+sampled value. This gives t_r>=5b and the prescribed bound on
+|S-5r0| after the fixed orthogonal transports. The argument only
+asserts that this path event implies the exterior criterion.
+
+Uniformly in the two full end cuts the fraction of bad bases
+in expectation tends to zero. Tile the open slab by disjoint
+admissible L^4 forward-link cubes, L comparable to b^30.
+The arbitrary-exterior moment estimate (2) in
+BoundaryUniformMesoscopicWilsonPlaquettes.txt bounds the sum of
+b s_p over their interior faces in expectation by C L^4 per cube.
+At a face with chord >=delta, s_p>=delta^2/2. Each face occurs
+in O(1) of the relevant stars. The clipped boundary layers and
+incomplete strips cost a fraction O(1/L+L/N+L/m) for the bad
+base count, and the complete cells cost O(1/b). This proves the
+claim for any sequence of full end cuts. It does not imply that
+a freely prescribed individual local exterior has to be good.
+
+For the variance in (1), color the bases so that private pairs of
+one color are disjoint, have disjoint action neighborhoods, and the
+reading B_i omits all other selected pairs of that color. Bounded
+range gives a fixed number of colors. In each color condition on
+its complement and project A onto the separate double-centered
+interaction spaces for each selected pair. The coordinates are
+independent conditional on this complement, so these spaces
+are orthogonal. By the uniqueness in section 1, only the designated
+reading contributes to its projected component. Its squared norm
+is >=c |c_i|^2 on the good exterior. The color can be chosen with
+at least the average share of the summed *expected* good weights.
+This yields Var A>=c sum |c_i|^2=c/m.
+
+For the Dirichlet lower bound one need not select a color.
+At each i project A-Q_(r_i) A onto the double-centered component
+for r_i,g_i, keeping the other links fixed. Q_(r_i)A is
+independent of r_i and contributes zero; no other B_j contains
+both. Summing over the distinct r_i gives the lower bound in (1).
+For the upper bound B_i depends on a bounded number of local
+links, and each link occurs in a bounded number of B_i. Compare
+the conditional variance in one link against the sum of readings
+omitting it, then apply Cauchy-Schwarz on the remaining fixed
+incident list. Thus <A,L A><=C sum |c_i|^2 E_bridge |B_i|^2.
+Conditional Jensen bounds this by the same expression with |bF_i|^2.
+The arbitrary-exterior second price moment and |bF_i|^2
+<=2[(bs_p)^2+(bs_q)^2] give E_bridge sum_i |bF_i|^2<=C mV.
+Here discarded boundary strips cost O(b^2[1/L+L/m+L/N]) in
+the per-site average. This proves the upper bound.
+
+Let M_n(x,y) be the original positive n-step transfer kernel,
+including Perron normalization if working in the stationary cut
+probability. In the bridge between x,y draw two equilibrium
+samples separated by update time one for L and mark |A'-A|^2.
+Call the conditional mean of this mark k(x,y). Each (I-Q_e)A
+depends only on a fixed-size neighborhood of e. If one residual
+omits the other's central link they are orthogonal by conditional
+centering. Hence ||L A||^2<=C_1<A,L A>. The exact update
+variance 2<A,(I-exp(-L))A> lies between c/m and C/m: for the
+lower bound use Jensen on the spectral measure proportional to
+lambda dmu_A(lambda) and its mean <=C_1 with the decreasing
+convex function (1-exp(-lambda))/lambda. The upper bound uses
+1-exp(-lambda)<=lambda. Thus c<=m k(x,y)<=C at every x,y.
+
+3. Insertion between signed states at a positive physical time
+
+Symmetrize k in its two end cuts, equivalently average the
+propagation rule and its time reflection. This leaves both
+positive bounds unchanged and makes the marked operator
+B(x,y)=m k_sym(x,y) M_n(x,y) self-adjoint. Write M for the
+vacuum-normalized *one*-step Wilson transfer. In cut probability
+M is the stationary Markov kernel. For every unit signed or
+complex invariant cut vector g the exact polarization identity
+and the bounds on k give
+
+   <g,Bg> >= c - C(1-<g,M^n g>),             ||B||<=C.             (4)
+
+Indeed write the real part of conjugate(g(x))g(y) as half the
+sum of its two squared moduli minus half its squared difference.
+The first contribution is >=c by stationarity and the second
+costs <=C(1-<g,M^n g>). In particular B compressed to physical
+energies [0,E] is >=(c/2)I whenever C n a E<=c/2.
+One may fix a sufficiently small *positive* physical duration
+na and let the mesh tend to zero at fixed E.
+
+The same comparison holds for a normalized late prepared source
+whose mean physical energy is <=E. For any calibrated source
+with G(s0) bounded and G(s1) bounded away from zero at fixed
+0<s0<s1, the mean is uniformly bounded at all s>=s1: the tilt
+by exp(-sH) lowers the mean, and at s1 use
+sup_(v>=0) v exp[-(s1-s0)v]=1/[exp(1)(s1-s0)].
+No sign or fourth-moment assumption on the prepared wavefunction
+is used. The same positive comparison already holds in the vacuum,
+for which 1-<g,M^n g> vanishes. Thus this particular marked
+cost, even for the retained mean, cannot serve as a positive
+lower bound on the unmarked time-transfer loss. Its vacuum
+contribution must first be separated; (1)-(4) do not give a
+sign or a lower bound on the rest.
+
+4. The leading Dirichlet response is scalar even on signed states
+
+Take the spatially constant profile w=1/sqrt(V). For the update
+Dirichlet form itself the scaled bridge response has a limit:
+
+  sup_(end cuts x,y) |m <A,L A>_(x,y)-gamma_0| -> 0,
+                             0<c<=gamma_0<=C.                      (5)
+
+This holds for n=m+2>=tau_0/a and uses the same cell-Ward inputs
+as in section 2. The constant is given by finitely many quadratic
+response moments of the local Gaussian Wilson update described
+below. Its explicit evaluation is unnecessary for (5).
+
+To see locality, let F_l be the fixed-size list of i for which
+B_i can depend on link l. Use an independent actual heat-bath
+redraw at l, denoting the resulting configuration by U'. Then
+
+ m <A,L A> = (2mV)^(-1) sum_l E_bridge
+                       |sum_(i in F_l) [B_i(U')-B_i(U)]|^2.       (6)
+
+In the bulk, the summands are translates of one fixed local
+calculation for each of the four orientations of l. Products of
+two B's are expectations of products of bF after independent
+conditional redraws in their respective branches. This includes
+two independent redraws if the same conditional mean is squared.
+Thus only finitely many local updates and fourth-order curvature
+moments are needed to evaluate each expectation. The terms are
+bounded by Cb^2 before spatial averaging.
+
+Here is a justification that these updates preserve the Gaussian
+comparison at a random deep origin of an L^4 cell, uniformly over
+its actual exterior. Enlarge the fixed local stencil to include
+the staples of all updated links. Choose paths on a fixed finite
+spanning tree to gauge its initial links. Every initial chord
+is a bounded word of rooted elementary faces in a fixed larger
+patch, by a fixed plaquette filling. Hence its chordal distance
+to 1 times sqrt(b) has bounded moments through order 16, using
+(2) of BoundaryUniformMesoscopicWilsonPlaquettes.txt and its
+random-origin convention. In this tree frame X_j=sqrt(b) Im U_j
+is the sum of the signed rooted face components of that filling
+up to o(1) in L^4 by multiplication of finitely many quaternions.
+Tree links start at the identity. Accordingly their joint moments
+through degree four have the limit from the lattice Maxwell curl
+projection in section 2 of the cited note. Gauge-invariant outputs
+permit keeping this gauge fixed along each redraw history. Indeed
+the update kernel from any specified configuration is equivariant
+under any specified gauge transform. One may make that transform
+a function of the initial configuration before generating any
+fresh randomness. This uses no assertion about Haar stationarity
+of the gauge-fixed initial coordinates.
+
+A redraw has a direct expansion in these coordinates. If S_6 is
+the sum of its six oriented three-link staples, the new link is
+S_6/|S_6| times an independent central-angle vMF draw conditional
+on the scalar concentration b|S_6|. In the local frame,
+
+ X'_l = (1/6) sum_(six staples) sum_(links of staple) (+/- X_j)
+                           + G/sqrt(6) + o_(L^4)(1),              (7)
+
+where each update can use a fresh independent standard three-vector
+Gaussian G and retains every other link unchanged. To check both
+the error and its uniformity, assume the old scaled link chords
+have bounded moments through order 16. This holds initially as
+just shown. The bad event |S_6|<3 requires one of these finitely
+many chords to be bounded below before scaling. On that event
+even the deterministic bound on the new scaled chord is dominated
+by a constant times their sum. On |S_6|>=3 the mode's distance
+to identity is bounded by the same unscaled chord sum, and the
+scaled vMF deviation from its mode has uniform bounded sixteenth
+moment. The one-dimensional Haar angle density proves this by
+comparison with exp(-b theta^2/C) near 1 and an exponential tail
+on the complementary hemisphere. Thus the scaled moments remain
+bounded through every fixed number of updates.
+
+In particular |S_6|->6 in probability uniformly and the modal
+scaled imaginary part is the signed staple sum in (7) up to o(1)
+in L^4, by expanding the finite words. The independent symmetric
+angular direction and radial quantile of a standard Gaussian can
+generate the central vMF draw. Its angle times sqrt(b) tends by
+this coupling to the Gaussian radius divided by sqrt(6): rescale
+the density proportional to sin^2(theta)exp(b|S_6|cos(theta))
+on [0,pi], using its Gaussian tail whenever |S_6|>=3.
+The quantile convergence at every quantile strictly inside (0,1)
+holds along every sequence |S_6|->6 and hence uniformly in the
+stated convergence-in-probability sense. The moment bounds above
+give L^4 convergence; multiplication by a modal unit quaternion
+approaching 1 introduces o(1) in L^4. On |S_6|<3 use the old and
+new sixteenth moments and its vanishing probability. This proves
+(7) without a joint Gaussian limit assumption on the entire field.
+
+For a fixed branching refresh calculation, use independent fresh
+Gaussians after each split, and the same one on any common prefix.
+At its outputs bF is a quadratic polynomial in the linearized
+chords up to o(1) in L^2, by the same finite-word expansion.
+Consequently every product of two outputs in (6) is evaluated to
+o(1) using only degree <=4 initial chord moments and independent
+Gaussian noises. All errors are uniform at the random interior
+origin, for the finite stencils used in (6). The limit depends
+only on the orientation of l, not on the cell boundary. Tile the
+full bridge as in section 2, omitting the Ward boundary layers
+of width k_0=O(b log^2(1/a)+b^(1/16)) in L^4 cells. Their and
+the leftover strips' squared cost per base is bounded by
+Cb^2(k_0/L+L/N+L/m), which tends to zero. This proves (5).
+Its strict positivity follows separately from the private-pair
+argument; convergence to a formal variance by itself would not
+prove positivity.
+
+Let B_0 denote the same physical transfer mark as in section 3
+but using m times the conditional instantaneous Dirichlet form
+in each bridge. The pointwise comparison (5) gives
+
+          ||B_0-gamma_0 M^n|| -> 0.                                (8)
+
+Indeed its kernel in absolute value is at most o(1) times the
+nonnegative contraction M^n. Reflection may be imposed without
+enlarging the error. Replacing gamma_0 by the actual marked vacuum
+expectation gives the same convergence. This is uniform on all
+signed vectors normalized at a genuine positive physical reference.
+Thus the instantaneous relaxation of the retained mean has a
+positive leading coefficient entirely shared by the vacuum and all
+propagating sectors. Its first nonconstant term and the variance
+of the normalized retained mean across macroscopic intervals remain
+uncontrolled.
+
+5. A finite time of the full interior update also has a scalar response
+
+Fix any update time u>0, independent of b,N. Write S_s=exp(-sL),
+D_l=I-Q_l on each bridge. For the same full spatial average,
+
+  sup_(x,y) |2m <A,(I-S_u)A>_(x,y) - gamma(u)| -> 0,
+                               0<gamma(u)<infinity.                (9)
+
+The integral representation of its left-hand response before
+subtracting gamma(u) is twice the integral, 0<=s<=u, of
+
+ (mV)^(-1) sum_l sum_(i in F_l) sum_j <D_l B_i,D_l S_s B_j>.     (10)
+
+Although the semigroup involves every interior link, locality
+gives a truncation bound in this formula uniform in both full end
+cuts and in the coupling. Let d be the adjacency distance from
+l to the link support of B_j. A graph with bounded degree joins
+each link to every other link on one of its incident action faces.
+Drive the heat baths by independent unit-rate Poisson clocks and
+common fresh uniforms, choosing the same draw whenever a link's
+staple fields agree. Two configurations initially differing only
+at l can differ at B_j by time s only if the clocks contain an
+ordered path of at least d updates. The probability is bounded by
+
+         t_d=min(1,C sum_(k>=d) (C u)^k/k!).
+
+One may use simple paths by following first arrival of a discrepancy
+at each link, and the finite support of B_j costs a fixed factor.
+Crucially, conditional on any finite clock schedule, each of the
+two marginals is the same equilibrium bridge if the initial pair
+is U,U' with l redrawn conditionally. Each prescribed update is
+an invariant Markov kernel of that bridge. The clock-path event
+is independent of the initial sample and of the fresh uniforms.
+Conditional Jensen on the pair and then on the clock events gives
+
+           ||D_l S_s B_j||_2 <= C sqrt(t_d) ||B_j||_2.             (11)
+
+All norms here are for the fixed bridge. This bound does not pay
+the worst-case sup norm b. The sums over j at fixed l, and over
+l at fixed j, of sqrt(t_d) restricted to d>k have tails tending
+to zero uniformly: factorial decay beats even the exponential
+count on a bounded-degree graph. Since each F_l is bounded in
+size and each i belongs to boundedly many F_l, Cauchy-Schwarz
+with these two row and column bounds shows the far contribution
+to (10) is o_k(1) times (mV)^(-1) sum_i ||B_i||_2^2. The latter
+is uniformly bounded by section 2. Thus j can be restricted to
+a fixed distance k of l at arbitrarily small absolute cost.
+
+Next restrict the evolution of B_j to updates within a fixed
+larger radius h of its support, keeping all other variables fixed.
+A coupling from the same initial configuration can differ at
+B_j only via a clock path from the deleted region. Its probability
+likewise tends to zero faster than any inverse power of h.
+Conditional on every clock schedule the restricted process also
+preserves the full bridge law. Hence the L^2 error is at most
+o_h(1)||B_j||_2, uniformly in s<=u; applying D_l is a contraction.
+For fixed k the sum of these errors in (10) is o_h(1) times a
+constant depending on k. Lastly truncate the number of updates
+in this finite ball at a fixed integer J. A Poisson tail supplies
+an error o_J(1) at fixed h, by exactly the same fixed-schedule
+stationarity argument. For example, on schedules exceeding J
+compare with leaving the initial configuration in place.
+
+Every term left is a convex combination or finite linear
+combination of the fixed local branching refresh calculations
+of section 4; D_l introduces at most one additional conditional
+redraw per branch. For fixed truncations there are only finitely
+many site sequences. Their weights can depend on s, but the
+uniform moment error times their total absolute weight tends to
+zero. Tile the actual bridge, paying the same vanishing boundary
+strips as in (6) with a fixed extra halo. Thus (10) converges,
+uniformly on 0<=s<=u and in the two end cuts, to a function
+determined by those local Gaussian calculations: take k first,
+then h, then J large for the desired accuracy. The uniform tail
+bounds make the finite Gaussian approximations Cauchy under
+these successive choices. Integrating proves (9). Its strict
+positivity follows from the lower spectral bound of section 2
+with 1 replaced by u.
+
+Consequently the full signed operator statement (8) holds for
+the two-replica mark at every fixed positive update time, with
+gamma(u) as the coefficient. The real physical duration of the
+Wilson buffer remains positive, and all the interior links are
+eligible for these updates. The update time u is a different
+clock. No uniform assertion as u tends to infinity follows from
+the fixed-radius Poisson truncation. The leading measured response
+on the retained fluctuations reproduces the unmodified heat and
+therefore supplies no strict decay factor for that heat.
+
+More precisely, let dmu_A be A's update spectral measure in any
+one of these bridges. The positive measures dnu_(x,y)=m lambda
+dmu_A all converge weakly to the same finite measure nu on
+[0,infinity), uniformly in both end cuts against each fixed
+bounded continuous test. Indeed (5) bounds their masses, and
+||L A||^2<=C_1<A,L A> bounds their first moments uniformly.
+These give tightness. Equation (10) is exactly their Laplace
+transform at s. Its uniform limit at every s identifies every
+subsequential limit by Laplace uniqueness, also when the walls
+vary with the cutoff. This proves the asserted uniformity by
+contradiction. Consequently for every bounded continuous phi
+vanishing on a neighborhood of zero,
+
+  m <A,phi(L)A>_(x,y) -> int phi(lambda)/lambda dnu(lambda).
+
+The corresponding marked original Wilson kernel thus converges
+in operator norm to that scalar times M^n. This holds for smoothed
+windows of update rates bounded away from zero without identifying
+the whole conditional variance with a finite-time update. A
+persistent boundary dependence in the m-scaled conditionally
+centered variance must come from rates approaching zero: at
+fixed regulator the common zero eigenspace of all the interior
+single-link heat baths consists of constants. For the latter fact
+the pinned finite-dimensional Wilson density is strictly positive
+relative to product Haar. Vanishing of each conditional variance
+therefore makes a function independent of every free coordinate
+also under product Haar, hence constant. A sharp threshold between
+positive update rates requires a continuity point of nu. These
+update rates and the spectrum of the physical time transfer are
+different operators.
+
+6. A quantitative small-update-rate bound in the original marked heat
+
+For every fixed delta>0 the preceding measure satisfies
+
+   int lambda^(-2) dnu <= C,          nu([0,delta])<=C delta^2,
+   limsup_(mesh) sup_(x,y) m <A,L 1_[0,delta](L) A>_(x,y)
+                                                  <= C delta^2.   (12)
+
+The last line is in the original Wilson bridge at a positive
+physical time, with its actual heat-bath update generator. Because
+the marked integrand is a nonnegative conditional spectral weight,
+the same upper bound holds in signed physical operator norm after
+insertion at a positive reference. Its proof uses the Gaussian
+comparison above only after establishing uniform convergence of
+the rate-weighted measures. It asserts no uniform inverse moment
+of the original bridge measure before taking the mesh limit.
+
+Use periodic four-cubes of side H, volume H^4, to compute nu.
+For each color let the real Gaussian lattice curvature B have
+covariance the orthogonal projection Pi onto exact 2-cochains.
+Its local moments tend to the infinite-lattice Maxwell moments:
+in Fourier space the projection symbol is bounded and continuous
+off k=0, so the finite Fourier sums converge to their integrals.
+Equation (7) updates this curvature exactly by
+
+    B'=(I-P_l)B+Z u_l,   u_l=d delta_l/sqrt(6),  P_l=u_l u_l^*,
+
+where d is the lattice curl, the signed incidence is fixed by the
+orientation of l, and Z is a fresh unit normal. Indeed the central
+link enters the six incident faces with incidence vector d delta_l.
+Its change in (7) subtracts (d delta_l)^* B/6 from the link
+coordinate and adds a normal of variance 1/6. Thus B undergoes
+the indicated rank-one Gaussian refresh, independent in the three
+colors. This operation preserves the exact Gaussian law.
+
+The Gaussian retained field at each site is a sum, over the three
+colors, of the quadratic obtained by this one-link expectation
+from B_p B_(p+e1). The second face omits the link, so it is
+explicitly [B_p-u_l(p)<u_l,B>] B_(p+e1) in each color. All its
+quadratic coefficients have bounded, fixed finite support.
+Let a_H be the full spacetime sum of the centered retained fields
+divided by H^2, the square root of the four-volume. Let L_G be
+the simultaneous-color Gaussian generator and
+dnu_H=lambda dmu_(a_H,L_G). The local calculations for (10) on
+these tori have the same limit as on the original bridge. For a
+finite number of updates this follows from the finite-word rule
+just derived and convergence of the Gaussian covariance. For a
+finite update time apply the same fixed-schedule localization
+(11); the per-site second moments are uniformly bounded here.
+Finite-range orthogonality gives the uniform first-moment bound
+as before. Hence dnu_H converges weakly to the same nu.
+
+To bound its small-rate tail, restrict to the centered quadratic
+Gaussian chaos of one color, represented by symmetric tensors on
+the exact one-particle space ran Pi, with inner product twice
+the tensor inner product. The other two colors make orthogonal
+copies. Conditional Gaussian averaging at l acts on this chaos
+by (I-P_l) tensor (I-P_l), as follows directly by averaging the
+centered quadratic in the independent coordinate. The generator
+on this space consequently satisfies the quadratic-form bound
+
+   L_G >= (L_1 tensor I+I tensor L_1)/2,      L_1=sum_l P_l=dd^*/6.
+
+Indeed P_l tensor P_l is at most either P_l tensor I or I tensor
+P_l. In Fourier space dd^* on exact 2-forms at k is multiplication
+by D(k)=4 sum_mu sin^2(k_mu/2), since d is exterior multiplication
+by the vector of forward-difference symbols. The k=0 exact fiber
+is zero; harmonic curvatures are absent from the stated reference.
+The tensor of a_H has total spacetime momentum zero. Its (k,-k)
+components in unitary Fourier normalization have norms at most
+C H^-2: the translated sum of a bounded finite-range coefficient
+has this bound after division by H^2, and projecting each factor
+onto the exact fiber is a contraction. The comparison generator
+on this space therefore has eigenvalue D(k)/6. Positive inverse
+order in this finite nonzero-mode space gives
+
+   int lambda^(-2)dnu_H = <a_H,L_G^(-1) a_H>
+                      <= C H^-4 sum_(k nonzero) 1/D(k) <= C.
+
+For the last estimate choose Brillouin-zone representatives,
+so D(k)>=c|k|^2; shell j of integer Fourier indices has O(j^3)
+points and each summand there is <=C H^2/j^2. Constants absorb
+the three color copies and the quadratic inner-product convention.
+Truncating the inverse-square function, passing to nu and then
+increasing the truncation proves its bound in (12), including
+nu({0})=0. The uniform original-Wilson limsup in (12) follows
+from weak convergence against the closed interval [0,delta].
+The limiting finite-update coefficient also saturates a finite
+plateau: gamma(infinity)=2 int lambda^(-1)dnu and
+0<=gamma(infinity)-gamma(u)<=C/u, using
+sup_(lambda>=0)lambda exp(-u lambda)=1/[exp(1)u].
+
+The unweighted variance on a regulator-dependent interval touching
+zero remains different: modes carrying finite variance at update
+rate tending to zero can have vanishing rate-weighted mass even
+in (12). Passing a negative power through the actual Wilson mesh
+limit would require additional uniform integrability.

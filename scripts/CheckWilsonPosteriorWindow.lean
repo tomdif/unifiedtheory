@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonPosteriorWindow
+
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.width
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.pair_filter
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.radial_pair
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.hermite_log
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.small_density
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.gaussian_product
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.gauge_quadratic
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.gaussian_quartic
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.combine_quartic
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.matching_cost
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.coefficient_bound
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.lift_to_ratio
+#print axioms UnifiedTheory.Audit.WilsonPosteriorWindow.middle_threshold

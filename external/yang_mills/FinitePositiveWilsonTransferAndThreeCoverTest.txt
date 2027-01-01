@@ -1,0 +1,255 @@
+Finite positive Wilson transfer and the three-cover mass test
+
+At fixed physical spatial period P, all bounded physical energies of the
+original SU(2) transfer admit a finite positive-matrix approximation
+with an explicit mesh-uniform error. The same model gives the three
+partition functions used in ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt.
+The construction below uses the actual isotropic Wilson action on every
+plaquette and makes a uniform estimate before integration. The missing
+part is an infrared estimate on these finite matrices as their spatial
+volume increases.
+
+1. A positive polynomial with uniform relative error on every plaquette
+
+Write u=Re(U)=Tr(U)/2 in [-1,1] for a unit quaternion. The original
+plaquette weight and its degree-J approximation are
+
+   w(u)=exp[-beta(1-u)],
+   w_J(u)=exp(-2 beta) sum_(k=0)^J [beta(1+u)]^k/k!.
+
+Both are strictly positive. For every u,
+
+   (1-epsilon) w(u) <= w_J(u) <= w(u),
+   epsilon=Pr{Poisson(2 beta)>J}.                                  (1)
+
+The ratio is the Poisson cumulative probability at mean beta(1+u).
+The character coefficients of w_J are nonnegative. Indeed, 1+u is
+the sum of the trivial character and half the fundamental character.
+Taking tensor powers and decomposing into irreducible representations
+preserves coefficient positivity. Only SU(2) labels ell=2j <=J occur.
+The scalar exp(-2 beta) is kept throughout.
+
+For definiteness measure the mesh in the reference length units of the
+granted trajectory. Set l=log(1/a), J=ceil(12l). Eventually beta<=l
+because its specified leading coefficient 11/(3 pi^2) is less than one.
+The exponential Markov bound at tilt log 6 gives
+
+   epsilon <= exp[2 beta(6-1)-12l log 6] <= a^q,
+   q=12 log 6-10 >11.5.                                             (2)
+
+Larger fixed multiples of l give arbitrarily large prescribed powers.
+This estimate is uniform even on the worst gauge configuration.
+
+2. A one-step comparison for every eigenvalue, without a thermal cutoff
+
+Let N=P/a be the spatial side in lattice units. Form K_J by replacing
+each Wilson plaquette weight by w_J in the original Haar slice transfer
+K, splitting spatial plaquettes symmetrically between adjacent steps.
+The total number of plaquette weights per time step, including those
+halves, is 6N^3. Temporal gauge variables are integrated in both kernels.
+On every pair of spatial slices,
+
+ (1-epsilon)^(6N^3) K(x,y) <= K_J(x,y) <= K(x,y).
+
+Both operators are self-adjoint and positive semidefinite. For K_J its
+kinetic part is a product of central convolutions with nonnegative
+Fourier eigenvalues, followed by the commuting local gauge projection.
+Conjugation by the positive spatial half-action preserves positivity.
+The kinetic cutoff ranges over a tensor product of finite-dimensional
+representation spaces, so K_J has finite rank on the original Haar
+space even though the spatial half-weights may be nonpolynomial.
+
+With eta=1-(1-epsilon)^(6N^3) <=6N^3 epsilon, cone comparison gives
+
+  ||K-K_J||_op <= eta ||K||_op.                                     (3)
+
+Indeed |(K-K_J)f|<=eta K|f| pointwise and || |f| ||=||f||. The
+variational eigenvalue bound applies on the same Hilbert space. Order
+the eigenvalues decreasingly with multiplicities, pad the finite-rank
+list with zeros, and normalize each list by its OWN Perron value. Then
+
+  sup_i |lambda_i(K)/lambda_0(K) - lambda_i(K_J)/lambda_0(K_J)|
+       <= 2 eta/(1-eta).                                            (4)
+
+On any fixed physical energy band [0,E_*], either model's normalized
+eigenvalue is >=exp(-aE_*), and for fine a both compared values exceed
+1/2. The mean value theorem for the logarithm gives for those indices
+
+   |E_i(K)-E_i(K_J)| <= 4 eta/[a(1-eta)] = O_P(a^(q-4)).           (5)
+
+Thus the physical spectral error is smaller than a^7 at each fixed P
+on the fine tail. This compares all levels in the band with a common
+error regardless of multiplicity or thermal weight. It supplies no
+positive lower bound on either first excitation. Inequality (3) uses
+kernel domination rather than assuming pointwise inequalities imply
+quadratic-form inequalities.
+
+3. The finite matrix can be chosen strictly positive with finitely
+many classical link values
+
+Choose D=6J+1. There is a positive probability cubature on SU(2)
+integrating every real polynomial in the four quaternion coordinates of
+total degree <=D exactly. One explicit construction for Haar on S^3 is
+
+ (sqrt(v) cos(phi), sqrt(v) sin(phi),
+  sqrt(1-v) cos(psi), sqrt(1-v) sin(psi)).
+
+Use v uniform on [0,1] and independent uniform circle angles. These
+give Haar by the surface measure in the two orthogonal coordinate
+planes. Replace each circle by an equispaced grid of M>D angles.
+All its Fourier modes of order <=D are integrated exactly. A nonzero
+angularly averaged monomial must have even total degree in each
+coordinate plane. Its remaining factor is v^i (1-v)^j with
+i+j<=floor(D/2). A positive Gauss-Legendre rule with floor(D/4)+1
+nodes on [0,1] therefore integrates it exactly. One can right-translate
+all resulting nodes so a selected node becomes I. Translation is an
+orthogonal transformation of real quaternion coordinates and preserves
+Haar. Averaging the translated rule with its images under U -> -U and
+U -> U^(-1) includes both I and -I, makes inversion and center changes
+measure preserving, and increases the node count by at most four.
+Taking M=D+1 gives O((J+1)^3) nodes per oriented link.
+
+Every plaquette scalar u is separately linear in each of its four link
+occurrences, including inverses since inversion is quaternion conjugation.
+Each link occurs six times in the four-dimensional Wilson inventory,
+counting multiplicities. Thus the product of w_J over the whole torus
+has degree <=6J in the coordinates of any one link. Iterated cubature is
+EXACT for its partition on every time cover. Inserting a spatial center
+seam multiplies selected links by fixed signs and preserves the same
+per-link degree bound. Local gauge invariance of the integrated polynomial
+follows from its Haar integral; the cubature nodes do not have to form
+a finite group.
+
+Using these probability weights for all link sums and retaining the full
+spatial slice gives a finite positive transfer matrix. Absorb the square
+roots of the slice masses in its two arguments to use standard counting
+coordinates. It is symmetric by time reversal and inversion invariance
+of the temporal rule. Its traces of all powers n>=3 equal Tr K_J^n:
+the two magnetic half-weights at a sewn slice multiply before cubature.
+Both operators have finitely many nonzero eigenvalues. Equality of all
+these power sums gives exactly the same nonzero eigenvalue multiset.
+For example sum the power sums from n=3 onward as a rational generating
+function: the simple pole at 1/lambda has a nonzero coefficient fixing
+the multiplicity of each nonzero lambda, including any negative one.
+Thus this finite entrywise positive matrix has positive semidefinite
+spectrum and obeys (5). The number of spatial slices grows as the
+number of nodes raised to 3N^3; exactness does not give a practical
+exhaustive diagonalization at physical scales.
+
+4. Ordered continuum test with deterministic errors
+
+Write Z_h for the original partition on temporal length hN and the
+same spatial lattice, beta and Haar normalization, with Z_h^J the
+finite weighted sum. From (1), for epsilon<=1/2,
+
+   0 <= log Z_h-log Z_h^J <= 12 h N^4 epsilon.
+
+The same inequalities apply to each positive center-twisted partition.
+Define the log curvature L=log[Z_1 Z_3/Z_2^2], and L_J by the same
+formula for the finite model. Since both delta_1+delta_3 and 2delta_2
+are between zero and 48 N^4 epsilon, subtraction gives
+
+   |L-L_J| <= 48 N^4 epsilon = O_P(a^(q-4)).                       (6)
+
+Both curvatures are nonnegative by trace Cauchy-Schwarz. At every fixed
+P their ordered mesh limsups agree, also as extended nonnegative
+numbers. The same is true for V=exp(L)-1 by monotonicity and continuity.
+Consequently the sufficient exponential physical-period bound in
+ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt can be tested
+with these finite positive sums. The original calibrated sources and
+their four-copy estimates are still taken in the granted Wilson
+construction. The exact cubature is asserted for these polynomial
+unmarked partitions, not for arbitrary inserted source functionals.
+
+Equivalently, the original log curvature has a direct positive-law
+meaning. For h=1,3 let nu_h be the pair of antipodal full spatial slices
+of the original thermal torus of length hN. Its density relative to two
+slice Haar measures is K^(hN/2)(x,y)^2 / Z_h. Since the kernels have
+positive entries, their Hellinger affinity is exactly
+
+  int sqrt(dnu_1 dnu_3) = Tr K^(2N)/sqrt(Z_1 Z_3) = exp(-L/2).     (7)
+
+This compares the two cut-slice laws without asking for either law to
+factor into independent marginals. Equal thermal multiplicities cancel
+in (6) and (7). A one-sided localization of (7) is given below.
+
+5. Testing single-link contraction on this exact positive model
+
+The bare single-link Dobrushin test fails already on genuine Wilson
+conditionals. On a large torus the six three-link staples touching
+a selected link have disjoint other edge sets. Pick one other link
+on each staple, leaving the remaining links at I. For any specified
+staple p arrange three of the other five to equal I and two to equal
+-I. Change only the chosen link of p, taking its staple from -I to I.
+The target link changes from Haar to a density proportional to
+exp(2 beta Re U). Choose as test (1+Re U)/2, which on the specified
+exterior equals a neutral single-plaquette observable using one of
+the unchanged positive staples. Its expectation difference is
+
+      (1/2) I_2(2 beta)/I_1(2 beta).
+
+This follows by differentiating the one-plaquette SU(2) Haar integral.
+The six chosen neighbors are distinct. Summing their individual total
+variation influence lower bounds yields a row sum >=3 I_2(2 beta)/
+I_1(2 beta). This exceeds one for every beta>=1. The mean Re U
+increases with 2 beta since its derivative is its variance. At beta=1
+the Bessel series give I_2(2)>=1/2+1/6 and
+I_1(2)<=1+(e-1)/2<2. Along the running trajectory the row lower
+bound tends to 3. For a single fixed gauge-invariant test choose one
+positive staple and use only the other five distinct neighbors; its
+lower bound tends to 5/2.
+
+The finite rule above contains both central nodes. For either boundary
+choice its conditional numerator with the degree-one test and its
+denominator integrate EXACTLY the truncated conditional under Haar,
+because D>=6J+1. For the two continuous Haar conditionals (original
+and truncated), the six local weights change by a product in
+[(1-epsilon)^6,1]. An accept-reject coupling bounds their total
+variation by 6 epsilon. Exact cubature transfers the degree-one test
+expectation from the truncated Haar conditional to the discrete one.
+Thus its Dobrushin row sum is >=3 I_2(2 beta)/I_1(2 beta)-72 epsilon
+and exceeds one on fine lattices. Removing the infinite spin tail
+therefore does not bring this action into the bare single-link
+contraction regime. This countertest neither measures time clustering
+of the unconditioned law nor excludes contraction after blocking.
+
+6. Restricting the three-cover test to separator data near the cuts
+
+Use a fixed packing from SpatialSeparatorRecoveryInThePhysicalSourceNorm.txt.
+In each of the period-P and period-3P tori keep two windows around
+opposite cuts. The two windows have the same local coordinates and
+width 2l_a fine steps in either torus, where l_a=a^(-s+o(1)), 0<s<1.
+Let mu_h be the joint law of the separator links in the two windows.
+For each observed window define a common probability channel that
+fills the free spatial coordinates at its middle cut: use the true
+Wilson factors inside the window, integrate both free port slices
+against Haar with their magnetic half-weights, and normalize given
+the observed separator. Copy the known separator coordinates at the
+middle cut unchanged. Use the two channels independently conditionally
+on the two windows. These local channels have identical definitions
+on both tori.
+
+To compare with the actual two full cuts, condition also on the true
+full outer cut slices of both windows and on their complement. The
+remaining box bridges factor over boxes and windows. On good left
+and right buffers the log oscillations of actual vs reconstructed
+middle-cut density ratios are bounded by the sum of the contracted
+diameters of each buffer, by section 4 of the spatial separator note.
+The rectangular Wilson good-block estimate pays exceptional buffers on
+both tori. At each fixed P, integrating the resulting conditional
+total variation gives ||nu_h-channel(mu_h)||_TV=o(a^p) for EVERY
+fixed p>0, h=1,3. Constants may depend on P and the packing.
+
+Write H^2=1-affinity. The Hellinger triangle inequality, H^2<=TV,
+and contraction under the common channel imply
+
+     H(nu_1,nu_3) <= H(mu_1,mu_3)+o(a^p)                          (8)
+
+for every fixed p. No vacuum vector occurs here. Exponential
+physical-period decay of the mesh-limit squared Hellinger distance
+on the right would imply the same decay of V on the left by (7).
+The windows shrink to zero physical thickness. Their joint law still
+contains the unconditioned long-range Wilson correlations. Neither
+the finite-matrix reduction nor (8) estimates that remaining distance
+with a common positive exponential rate. These are analytical results;
+no formal Lean proof of this note is claimed.

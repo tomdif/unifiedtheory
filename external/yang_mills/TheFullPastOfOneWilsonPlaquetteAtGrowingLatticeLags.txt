@@ -1,0 +1,189 @@
+How much can the time history of one Wilson plaquette predict?
+20 November 2026. Analytical calculation on the stationary Perron path
+of the original homogeneous four-dimensional SU(2) Wilson transfer.
+
+1. Scale and normalization
+
+At a fixed elementary spatial 12-face p let Y_t=b(s_p(t)-E s_p), with
+s_p=1-Re U_p and Re the half trace. Let X_t be the full slice and P
+the stationary reversible Markov transfer. Use matched tori with room
+for a four-dimensional box of side comparable to b^30, b tending to
+infinity. Time is infinite after taking the Perron limit at each
+regulator. For a centered observable the explained variance of its
+forecast on a closed subspace is the squared L2 norm of its projection.
+
+Write C_b(d)=E Y_0 Y_d. BoundaryUniformMesoscopicWilsonPlaquettes.txt
+sections 1-3 give, for |d|<=floor(b^(1/16)),
+
+  C_b(d)=c(d)+O(epsilon),   c(d)=3 k(|d|)^2/2,
+  epsilon=b^(-1/240)(log b)^(1/4),
+  c(0)=3/8,   c(d)~A d^(-8),   A=3/(2 pi^4).                     (1)
+
+The note controls a common random origin under arbitrary exterior link
+data. Averaging in the stationary, spatially translation-invariant
+Wilson law recovers our fixed origin. Its two-point Wick estimate gives
+E b s_p=3/4+O(epsilon), allowing centering at the actual mean. The
+same finite-box estimates apply after the temporal Perron limit. For
+the fixed-stencil distribution used in section 4, the rooted Ward
+limit (NeutralPlaquetteMicroscopicWardLimit.txt, sections 1-3) gives
+a Maxwell Gaussian plus a constant orthogonal residual. The preceding
+mean estimate kills that residual in this stationary limit: k(0)=1/2
+and the residual mean square is twice the excess over 3/4. Fixed
+spacetime stencil moments needed below are uniformly bounded by the
+same box argument. These are inputs from the named analytical notes.
+
+2. Stable regression matrices in the actual vacuum
+
+At every time with a scalar observation reserve one positive oriented
+edge of its face, in direction 1 on even times and direction 2 on odd
+times. No action plaquette contains two reserved edges: temporal
+plaquettes contain parallel spatial edges and spatial plaquettes have
+one time coordinate. Conditional on all other spacetime links, the
+reserved links are independent SU(2) spherical tilts e^(H.q) with
+t=|H|<=6b; each observed trace is a unit real projection of its own
+quaternion. Work in the ungauge-fixed path for this conditioning.
+Periodic cylinders approximating any fixed set of times can leave a
+gap away from it at the temporal seam.
+
+Every such tilt has covariance at least c_0/(1+t)^2 times I_4.
+For bounded t use Haar comparison. For t>=1 the coordinate along H is
+cos(theta) with density in theta proportional to exp(t cos theta)
+sin^2(theta). Two disjoint annuli with theta between fixed multiples of
+1/sqrt(t) each carry mass bounded below, and their cosines differ by
+at least c/t (it suffices to prove this for large t). This gives the
+axial bound. The same annular estimate and spherical symmetry give the
+stronger transverse bound c/t. Thus for b>=1 the Gram matrix of any
+finite string of different Y_t has a lower bound eta I independent of
+the length, mesh and volume. The same holds for the Gram matrix after
+subtracting conditional means on the full path through time -L, if all
+reserved edges are later than -L. Indeed further conditioning on the
+complement of the reserved variables can only decrease the averaged
+conditional variance. The path filtration can include all earlier
+temporal links while excluding links going forward from the cut.
+
+3. Optimal linear forecast from the whole measured past
+
+Put n=floor(b^(1/4000)), L=n^2, S_*=sum_{j in Z} c(j). If W/n tends
+to gamma in (0,infinity) and the last W observations are available,
+the explained variance for Y_n by their best linear combination is
+
+  [A^2/(15 S_*)] n^(-15) [1-(1+gamma)^(-15)] (1+o(1)).             (2)
+
+For the closed linear span of every Y_t, t<=0, it is
+
+                    [A^2/(15 S_*)] n^(-15) (1+o(1)).                (3)
+
+Consequently W/n tending to infinity also gives the full leading
+coefficient by monotonicity. The difference between a finite recent
+window and the whole linear past is determined at this scale.
+
+Proof. First use an ordinary window W of order n, or W=L. Its Gram
+matrix has entries T_hk=C_b(h-k) and its target vector has entries
+v_h=C_b(n+h), 0<=h,k<W. For the whole-past upper bound, enlarge the
+trial space to the sum of all L2 functions of the FULL path through
+time -L and the last L scalar linear readings. Markov conditional
+means on this earlier path are functions of X_{-L}. The projection
+of Y_n onto it has squared norm C_b(2(n+L)). The remaining Gram and
+target are, exactly,
+
+  Gamma_hk=C_b(h-k)-C_b(2L-h-k),
+  v_h=C_b(n+h)-C_b(n+2L-h),               0<=h,k<L.                (4)
+
+This enlargement covers every older linear reading, including their
+closed span. The first projection costs O(n^(-16)+epsilon)=o(n^(-15)).
+The finite recent Gram in either calculation has floor eta from section 2.
+
+Set a_h=A(n+h)^(-8). On both kinds of window ||v-a||_2=o(||a||_2).
+Indeed c(d)/(A d^(-8)) tends uniformly to 1 for d>=n, the entrywise
+Wilson errors cost O(sqrt(L) epsilon), and the reflected target term
+costs O(sqrt(L) L^(-8)+sqrt(L) epsilon). Here n^16 epsilon tends to
+zero, and all lags used in (4) are within the radius in (1).
+
+For the Toeplitz matrix made from c, extend a by zero off the window.
+Every fixed integer shift changes it by o(||a||_2), including endpoint
+loss of relative order O(1/sqrt(n)). Absolute summability of c gives
+||T_c a-S_* a||_2=o(||a||_2). Replacing c by C_b in T or in the
+reflected matrix of (4) costs O(L epsilon) in operator norm. For the
+reflected c-matrix restricted to columns k<=L/2, all lags are at least
+L/2, so both maximal absolute row and column sums are O(L^(-7)). Its
+other columns act on a tail of norm O(L^(-15/2)), and the whole
+reflected operator norm is bounded by sum |c(j)|. Consequently
+||Gamma a-S_* a||_2=o(||a||_2), for the ordinary and residual Grams.
+The uniform lower Gram bound then gives
+
+                  v^T Gamma^(-1) v=(1/S_*+o(1))||a||_2^2.
+
+The sum of a_h^2 is the elementary Riemann sum in (2). The window
+W=L gives a matching lower bound for (3), while (4) gives its upper
+bound. The explicit predictor sum_h a_h Y_{-h}/S_* achieves the same
+leading explained variance in the sense of reduction of squared loss.
+
+4. A nonlinear additional reading with a strictly positive benefit
+
+At every fixed d>=1, write Q for conditional expectation on Y_0, and
+Q_2 for conditional expectation on the pair (Y_0,Y_{-d}). Then
+
+  liminf [||Q_2 Y_d||^2-||Q Y_d||^2]
+       >= [c(2d)-c(d)^2/c(0)]^2/[c(0)-c(d)^2/c(0)] > 0.           (5)
+
+Here both forecasts permit arbitrary measurable functions of their
+available readings. One must control Bayes risk, since moment or weak
+convergence alone does not control a supremum over such functions.
+
+The joint law of V_t=b|log U_p(t)|^2/2 on any fixed finite set of
+times converges in total variation to the corresponding Maxwell squared
+lengths |G_t|^2/2. Use principal geodesic logarithms (angle in [0,pi]).
+To see compactness, reserve the pivots of section 2. Conditional on their
+complement, each RAW plaquette product itself is a spherical tilt, up
+to left and right orthogonal multiplications or inversion. The product
+law on the selected S^3 factors has Fisher information at most 18mb,
+where m is the number of times. Integration by parts on S^3 gives
+E|grad log density|^2=-E Delta log density=3t E[cos theta]<=3t for
+one tilt. The bound is independent of every staple or chosen center.
+For scaled logarithms sqrt(b) log U_p in a fixed compact Euclidean
+ball, the differential of the map back to the group costs O(1/sqrt(b)),
+and the Haar Jacobian in these coordinates has logarithmic derivative
+O_ball(1/b). The conditional log-vector densities therefore have
+bounded integrated absolute first derivatives on each fixed ball by
+Cauchy-Schwarz. The same local bound holds for their mixtures. Tightness
+follows from b|log U_p|^2<=C b s_p. Local compactness of bounded BV
+sets in L1 and tightness imply global L1 precompactness along b->infty.
+Pushing forward by the same radial map x -> |x|^2/2 in each factor
+gives total-variation precompactness for the V observations. Their
+unique weak limit is identified by section 1, since lengths are
+unaffected by every choice of color frame.
+
+The scalar V_t and the actual price b s_p(t) generate the same sigma
+field; their L2 difference is O(1/b) by Taylor's estimate and the
+uniform fourth price moment. Thus nonlinear regression of the centered
+price can be computed from the total-variation limit for V. Explicitly,
+truncate the centered target to [-K,K], optimize squared loss over
+predictors in [-K,K], and use bounded-loss continuity under total
+variation. The fourth moment removes the truncation uniformly, by L2
+contraction of conditional expectation. Centering constants converge.
+For the fixed-lag Maxwell limit, joint Gaussian conditioning and three
+colors give the best predictor of a centered squared length on the
+other squared length as that length times (k(d)/k(0))^2. It follows
+that ||Q Y_d||^2 -> c(d)^2/c(0).
+
+Reversibility makes Q Y_{-d}=Q Y_d. The extra available regressor
+Y_{-d}-Q Y_{-d} therefore has covariance C_b(2d)-||Q Y_d||^2 with
+the target and variance C_b(0)-||Q Y_d||^2. Projecting on this one
+regressor proves (5). For strictness use the positive Maxwell integral
+in BoundaryUniformMesoscopicWilsonPlaquettes.txt (4). After taking two
+independent spatial momenta, c(d)/c(0) is the d-th moment of a
+nonconstant random variable strictly between zero and one. Its d-th
+power has positive variance and mean strictly less than one.
+
+5. What this leaves open
+
+At the growing lag n, full nonlinear prediction from the entire scalar
+past lies between the linear value (3) and C_b(2n)~A(2n)^(-8). The
+upper bound allows even the full hidden slice at time zero by the
+Markov property. Revealing the entire gauge field can yield a larger
+forecast than all linear combinations of the plaquette history by a
+factor of order n^7. Equation (5) detects real nonlinear memory in
+the sense that returning to an older observation helps even after
+optimizing over all measurable functions of the newest observation.
+The physical duration an tends to zero. These estimates do not control
+the spectrum at fixed physical time or the normalized late shear heat.

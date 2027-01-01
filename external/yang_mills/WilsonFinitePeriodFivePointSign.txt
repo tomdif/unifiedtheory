@@ -1,0 +1,228 @@
+Finite-period five-point correlations in isotropic SU(2) Wilson theory
+
+At fixed lattice spacing the Wilson transfer can have an arbitrarily large
+vacuum gap while its finite-period five-point test is strictly negative.
+For bounded gauge-invariant sources supported on two adjacent spatial
+slices, the universal lower bound on the signed test divided by its Gram
+is sharp within this Wilson family. This is an analytic finite-regulator
+result. The sources can span a whole spatial slice and depend on the
+coupling. The physical Yang--Mills mass gap remains open.
+
+1. What an adjacent cover measures
+
+Set the lattice spacing to one and use an even base circumference P0.
+Write T=K/lambda_0 for the original gauge-integrated Wilson transfer and
+T phi_i=exp(-E_i) phi_i, with E_0=0. Take a complete marked half kernel A
+on this base torus, oriented with the remote boundary as row. For any safe
+translation t the kernel matrix element is multiplied by exp(-t omega),
+where omega=E_i-E_j for row j and column i. For a source on a single
+step, A=T^u S T^v, a translation replaces the two nonnegative powers
+by u-t and v+t. The same formula holds for the complete finite-width
+source. All translations used below keep its support between the cuts.
+
+To extend the circumference from P0 to P=P0+s insert s/2 empty steps
+at each reflected remote boundary arc, leaving the source and its near
+cut fixed. Here s is a nonnegative even integer. The new half kernel is
+T^(s/2)A. With Z(P)=Tr T^P, the unnormalized difference-energy law is
+
+   Z(P) dmu_P(omega) = sum_(j,i) exp(-s E_j) |A_ji|^2 delta_(E_i-E_j).
+
+Fix positive integer h, candidate m>0 and b=cosh(hm)-1. For a finite
+array of safe clock nodes define p(omega)=sum c_l exp(-t_l omega) and
+z(omega)=cosh(h omega)-1. Let G(P) be the Gram integrating |p|^2 and
+Q(P) the five-point form integrating z(z-b)|p|^2 against mu_P. In terms
+of the original C(t) at t=t_l+t_k, the two kernels are
+
+   X = [C(t+h)+C(t-h)]/2-C(t),
+   Y = [C(t+2h)+C(t-2h)]/4-[C(t+h)+C(t-h)]+3C(t)/2.
+
+Then Q is the quadratic form Y-bX. The nodes and buffers
+must allow all five correlations. See FixedBoxWardEnergyAndComplexSourceCancellation,
+section 6, and ThreeCoverThermalCurvatureAndSourceDifferenceBands, section 1.
+
+The negative part of the integrand has positive mass
+
+   N(P) = int z (b-z)_+ |p|^2 dmu_P.
+
+It vanishes on every exactly degenerate pair, including nonvacuum
+multiplets. Its contribution on |omega|<=delta is bounded by
+b(cosh(h delta)-1) G(P). For fixed delta and h this is an absolute
+bound in terms of the same source's Gram. In particular exactly and
+nearly equal energies can be treated without a lower bound on their
+level spacing. For larger splittings the following identities apply.
+
+Writing a_j=sum_i z(b-z)_+ |p|^2 |A_ji|^2 at the relevant differences,
+one has Z(P)N(P)=sum_j a_j exp[-(P-P0)E_j]. If this is nonzero, let
+e be the smallest remote energy with a_j>0. The compact finite-lattice
+transfer has finitely many states below each bounded energy. The a_j
+are summable by z(b-z)_+<=b^2/4 and the safe base Gram. Hence
+
+   lim_(P->infinity) exp[(P-P0)e] Z(P)N(P) = sum_(E_j=e) a_j >0.
+
+For positive even s, successive ratios Z(P+s)N(P+s)/(Z(P)N(P))
+increase weakly to exp(-s e), by Cauchy--Schwarz and the preceding
+limit. If the regulator vacuum gap g satisfies g>=m then e>=g, since
+row zero has no transition in the open bad band. These statements
+concern N before any cancellation from the positive part of Q.
+
+There is also a directly measurable signed bound. Writing r=Z(P+s)/Z(P)
+in Perron-normalized units, positivity of (z-b/2)^2 and 1-exp(-s E_j)
+gives
+
+   Q(P) >= r Q(P+s) - (b^2/4) [G(P)-r G(P+s)].                  (1)
+
+This requires no gap assumption. It records the defect relative to
+the same spatial transfer on the longer time cover. A volume- and
+mesh-independent estimate making its right-hand side nonnegative is
+an additional physical question.
+
+2. Two separated levels of the interacting isotropic transfer
+
+Use a fixed spatial cubic torus of side n>=6. Its N_p=3n^3 spatial
+plaquettes have price 1-Re(U), where Re(U)=Tr(U)/2. Temporal and
+spatial couplings both equal beta>0. Removing common positive scalars,
+write
+
+   K=M C_beta M,    M=exp[(beta/2) sum_p Re(U_p)].
+
+C_beta is the product of temporal one-link convolutions normalized to
+have constant eigenfunction of eigenvalue one, followed by the spatial
+gauge projection. Work on the gauge-invariant product-Haar Hilbert
+space. On the SU(2) representation with integer label ell=2j, its
+one-link multiplier is rho_ell=I_(ell+1)(beta)/I_1(beta). This follows
+by integrating the character sin((ell+1)theta)/sin(theta) against
+exp(beta cos theta)sin^2(theta)dtheta and dividing by dimension and
+the trivial coefficient. A gauge-invariant spin network has multiplier
+the product of all edge factors. In particular a square with its four
+edges in label ell has multiplier rho_ell^4. On two edge-disjoint
+squares these factors multiply. The real eigenfunctions are the loop
+characters and their products.
+
+The nonzero eigenvalue lists of K and C_beta^(1/2) M^2 C_beta^(1/2)
+agree with multiplicities by the singular values of M C_beta^(1/2).
+The bounds exp(-beta N_p)I<=M^2<=exp(beta N_p)I and min-max imply
+
+   exp(-beta N_p) lambda_d(C_beta) <= lambda_d(K)
+                                    <= exp(beta N_p) lambda_d(C_beta)   (2)
+
+for every decreasing ordered eigenvalue. Thus a kinetic log ratio
+changes by at most 2 beta N_p. Degenerate kinetic eigenspaces can
+split, and (2) holds at each index without following any eigenvector.
+
+For 0<beta<=1 the multipliers decrease strictly with ell. Indeed the
+positive series for I_(q+1) is termwise at most beta/[2(q+1)] times
+the series for I_q. Every nontrivial spin network has support of
+minimum vertex degree two and the cubic lattice here has girth four.
+Therefore the first excited kinetic multiplier equals rho_1^4. From
+(2) the true vacuum gap g_beta in lattice units obeys
+
+   |g_beta - 4 log(1/rho_1)| <= 2 beta N_p,
+   g_beta = 4 log(4/beta)+O_n(beta).                              (3)
+
+For the simplest pair take two disjoint fundamental squares and a
+single spin-one square. Their kinetic multipliers are rho_1^8 and
+rho_2^4. Since rho_1~beta/4 and rho_2~beta^2/24, their ratio tends
+to (3/2)^4. At all sufficiently small beta the interacting levels
+picked by (2) are distinct and have positive separation
+
+   Delta = 4 log(3/2)+O_n(beta) < 2 < g_beta.                     (4)
+
+Both interacting multipliers divided by the Perron value have order
+beta^8. With the larger multiplier chosen for the remote row its
+energy is 8 log(4/beta)+O_n(beta). Thus finite-temperature transitions
+below the candidate m=2 actually exist in this isotropic Wilson model.
+
+For an explicit bound, factor I_q(beta)=(beta/2)^q S_q/q! for q>=1.
+The positive Bessel series yields 1<=S_q<=S_1<=exp(beta^2/8), since
+each term after the common factorial is at most (beta^2/8)^j/j!.
+The log correction to rho_ell relative to (beta/2)^ell/(ell+1)!
+is therefore in [-beta^2/8,0]. In (4) this gives
+
+   |Delta-4 log(3/2)| <= 2 beta N_p + beta^2,
+   g_beta >= 4 log(4/beta) - 2 beta N_p.
+
+Taking n=40 and beta=10^(-8) gives 1.61<Delta<1.64 and g_beta>79
+in lattice units. This bound uses eigenvalue ordering and the Bessel
+series alone, without numerical diagonalization of the transfer.
+
+3. Tuning the separation proves the sharp bound
+
+More generally put labels (L,L) or (L-k,L+k) on the same two squares,
+where 1<=k<=L. Their kinetic multipliers are rho_L^8 and
+(rho_(L-k)rho_(L+k))^4. For fixed L,k each has order beta^(8L).
+Set q=L+1. The small-beta limit of the log ratio is
+
+   d_(L,k)=4 log[(q-k)!(q+k)!/(q!)^2]
+          =4 sum_(j=1)^k log[(q+j)/(q+1-j)].                    (5)
+
+For any prescribed d>0 choose k as an integer nearest sqrt(d q/4).
+As L->infinity this satisfies 1<=k<=L, and expanding the logarithms
+in (5) gives d_(L,k)=4k^2/q+O(k^3/q^2)->d. For each fixed L,k
+the interacting separation converges to (5) as beta decreases to
+zero, by (2). For an arbitrary desired tolerance first choose L,k,
+then take sufficiently small beta, keeping n fixed. At these choices
+the two intervals in (2) are disjoint, with their ordering given by
+(5). Simultaneously (3) can exceed any preassigned vacuum gap.
+
+For fixed h,m choose d=h^(-1) arcosh(1+b/2), strictly between zero
+and m. Let i,j be the resulting two interacting states, oriented
+so that E_i>E_j. We now construct a source probing only this pair.
+The integral kernel T(x,y) is continuous, strictly positive on the
+compact product of spatial slices, and invariant under separate
+spatial gauge transformations of x and y. This follows from its
+positive Wilson Boltzmann integrand and the temporal gauge integration.
+Its nonzero eigenfunctions have continuous, gauge-invariant versions
+because T maps L2 into continuous functions. Real versions may be
+chosen. On a single time step insert the bounded real observable
+
+            F(x,y)=phi_j(x) phi_i(y)/T(x,y).
+
+The small positive minimum of T suffices at this fixed regulator.
+The marked step S(x,y)=T(x,y)F(x,y) is exactly |phi_j><phi_i|.
+Place this step strictly within the positive half, with sufficient
+empty steps on both sides for every required translate. For example
+h=1, n=P0=40, u=13, v=6, t_1=2 and c_1=1 suffice: u+1+v=20
+and the five cross correlations at times 2 through 6 are safe. For
+any other fixed integer h choose a sufficiently large even cubic side
+and circumference first. Powers of T preserve the rank-one form.
+Consequently G(P)>0 for a single node with a nonzero coefficient and
+
+       Q(P)/G(P)=z(Delta)[z(Delta)-b],   Delta=E_i-E_j.           (6)
+
+Its infimum over these finite-regulator examples equals -b^2/4 by
+(5), continuity and the universal identity z(z-b)=(z-b/2)^2-b^2/4.
+The exact zero-energy contribution vanishes. At a fixed regulator,
+extending the time circumference multiplies both unnormalized forms
+by exp(-s E_j), so their ratio retains this sign on every permitted
+cover. In (4) the extra factor per step is of order beta^8, and in
+(5) of order beta^(8L) at fixed labels. The remote source weight can
+therefore vanish extremely rapidly while its signed relative defect
+stays large. This also gives equality in the adjacent-cover relative
+defect (1) in the limit Delta->d.
+
+For each specified period the negative sign persists for a finite
+linear combination of products of Wilson loops. The loop algebra is
+uniformly dense on each compact spatial gauge orbit space by Thierry
+Lévy, Wilson loops in the light of spin networks, Theorem 3.1,
+https://arxiv.org/abs/math-ph/0306059. Finite sums of products of
+functions of the two quotient slices are dense on their product by
+Stone--Weierstrass. Approximating F uniformly thus gives convergent
+values for the finite set of original reflected two-source correlation
+integrals and hence for Q/G at any fixed finite period where G>0.
+A given polynomial approximation has no asserted uniform sign on all
+larger covers. If a nonzero excited vacuum vector is required, add a
+small multiple of |phi_0><phi_v|, E_v>m, to the marked kernel before
+the approximation. The rows are orthogonal, so the finite-period
+forms add in squared amplitude and strict negativity survives for a
+sufficiently small nonzero coefficient at the chosen period.
+
+The order of operations here fixes an integer sampling geometry,
+chooses the representation labels, and then takes strong coupling
+beta down to zero. The construction of F depends on the resulting
+levels. It gives neither a fixed calibrated physical source nor a
+counterexample along the four-dimensional weak-coupling continuum
+trajectory. It rules out an exact finite-period sign, or any universal
+improvement of the coefficient in (1), on the sole assumptions of
+isotropic Wilson transfer, bounded gauge-invariant marks and a positive
+vacuum gap. Estimating the absolute resonant thermal source weight on
+the accepted mesh-first physical sequence remains the open step.

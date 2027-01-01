@@ -1,0 +1,278 @@
+Which magnetic readings survive a change of Wilson separator?
+
+1. Two bounded singlets on strictly separated records
+
+Consider the stationary positive SU(2) Wilson transfer with R=floor(b^(1/1000)),
+b comparable to log(1/a), and room for the embedded patches below. Use
+the guard layers of a regular axis-aligned cube packing of spatial period
+P=R+O(1) in one time slab and any translate of this packing in the next.
+We use only geometry inside one embedded patch, so periodic divisibility
+of the whole torus is unnecessary if the packing has this local geometry.
+The guards include complete horizontal planes of links at x3=d mod P,
+and a vertical guard plane in the x1 direction. The offset d and the
+position of the vertical plane may differ in the two successive records.
+
+Let h=ceil(R log b) and discard the junction interval (-h,h) entirely.
+In the first record use the cut at -h, and in the second the cut at h.
+There exist [0,1]-valued gauge-invariant functions F_-,F_+ of these
+respective separator links, of variance bounded below by a positive
+constant, such that in the ORIGINAL interacting stationary law
+
+                    Corr(F_-,F_+) -> 1.                           (1)
+
+The two functions use disjoint spacetime links. Their construction uses
+no continuum state, no hypothesis about a mass gap, and no source
+renormalization. In particular a centered maximal-correlation bound
+strictly below one uniformly over these successive separator records
+already fails after the indicated buffer. Its physical width 2ah and
+the spatial diameter of both sources still shrink to zero.
+
+Put L=floor(b^(1/700)). Choose nonzero real smooth compactly supported
+one-dimensional functions phi_i, and put phi(x/L)=product_i phi_i(x_i/L).
+Take tangential 12-plaquettes p(x) in the chosen plane layers. Form the
+color dipole from sqrt(b) Im U_(p(x+e1)) transported to x along the
+in-plane link, minus sqrt(b) Im U_(p(x)); use consistent orientations.
+Parallel transport each dipole to one root along spatial links of its
+own separator, and sum with weights
+
+         P 1_{x3=d mod P} phi(x/L).                                (2)
+
+Indeed connect the layer to the common vertical guard plane within the
+layer, then reach the root along that vertical plane. These are paths of
+length O(L) in an O(L) box: the supports extend over O(L/P) layers and
+P=o(L). Call the resulting three-color vector X. Its squared length
+Q=|X|^2 is invariant under every lattice gauge. For comparing moments
+of the two Qs only, their roots can be joined to a common analysis root
+by another path of length O(L), since h=o(L). This does not change
+either squared length and is not part of either observed function.
+
+2. Accuracy of the dipole comparison in the Wilson law
+
+Use the stationary finite-box, uniform rooted moment and Haar Ward inputs
+of MicroscopicWilsonForceTailInThePhysicalSourceNorm.txt, section 2, and
+BoundaryUniformMesoscopicWilsonPlaquettes.txt, sections 1,2,6. To pass
+from the latter's random deep origin to the claimed stationary estimate,
+condition first on the exterior of its large b^30 cube, average its
+deep origin, then use translation invariance of the original stationary
+law. Its uniform conditional estimates also work at arbitrarily long
+time period; alternatively first evaluate in periodic time and send the
+time period to infinity at each finite spatial regulator. The paths used
+here can be translated with their local stencil for this verification.
+
+For clarity, for any bounded collection of up to six rooted dipoles of
+the stated type in this patch, each colored product differs from its
+Gaussian Maxwell Wick value by O(b^(-1/32)), uniformly in their relative
+offsets. The force note's compact identity uses just the cancellation
+of a unit nearest-neighbor difference in an individual face orientation,
+which the present dipole also has. With R0=floor(b^(1/16)), write its
+stencil u=d eta+d* zeta+M^R0 u, M=I-Delta/16. The two primitives have
+l1 norm O(R0), while ||M^R0 u||_1<=C R0^(-1/2) by the translated lazy
+one-dimensional binomial bound. The cube Bianchi identity in a common
+frame bounds the pairing with d* zeta in each fixed L^p by C R0^3/sqrt(b).
+Thus replacing one dipole by the compact exact form B(d eta) costs
+O(b^(-1/32)) in fixed L^p. Haar integration by parts pairs that form
+with any one of the other dipoles in its color, at error O(R0^3/sqrt(b));
+the compact heat remainder in each contraction is O(R0^(-2)). Iterate
+over the at most six factors and use Holder with fixed moment orders.
+Uniform finite local moments follow from the cited conditional (2) on
+the deep origin, or from the stationary strict-cell moments. Replacing
+short in-guard frames by the Ward frame costs O(R0^2/sqrt(b)) in any
+fixed L^p: the comparison loop fills with O(R0^2) faces and each angle
+has moments O(b^(-1/2)). The chosen rectilinear paths admit such fills
+with area counted with multiplicities. These errors are per unweighted
+fixed tuple. This argument uses the dipole cancellation; the slower
+unrestricted single-plaquette Ward error would not suffice at these L.
+
+The l1 sum of the weights (2) is O(L^3), uniformly in d and P=o(L).
+Consequently errors in moments up to degree six of the two common-root
+vectors are O(L^18 b^(-1/32))=o(1). No Gaussian assumption on the
+original Wilson gauge field or the separator's conditional law enters
+this step. Only actual gauge-invariant scalar combinations are used in
+the final two-record comparison.
+
+3. Why sampling only the plane layers works for these magnetic dipoles
+
+The one-color Maxwell covariance of the sampled dipoles has spatial
+spectral density H(p) at equal time and H(p) exp(-j theta(p)) at j ticks,
+
+  H(p)=s_1^2 (s_1^2+s_2^2)/(2 sinh theta),
+  s_i=2 sin(p_i/2),   theta=2 asinh(|s|/2),   p in [-pi,pi]^3.      (3)
+
+Indeed the 12,12 entry of the four-dimensional exact two-form projection
+is (s_1^2+s_2^2)/sum_(i=1)^4 s_i^2. Fourier inversion in time supplies
+exp(-j theta)/(2 sinh theta), and the tangential difference supplies
+s_1^2. Taking the continuous extension at the origin gives H(0)=0.
+Use the normalized Brillouin-zone measure dp/(2pi)^3.
+
+First use the unsampled spatial window phi(x/L). By scaling, its H-norm
+squared tends to the positive finite number
+
+ sigma^2=int |phihat(q)|^2 q_1^2(q_1^2+q_2^2)/(2|q|) dq/(2pi)^3.
+
+The loss in the unsampled covariance at j=2h is <=C h/L, using
+1-exp(-2h theta)<=2h theta. These limits follow from rapid Fourier
+decay or summation by parts. For the error from the plane restriction
+write a_i(v)=sum_x phi_i(x/L) exp(ivx); for every fixed M,
+|a_i(v)|<=C_M L(1+L|v|_T)^(-M), with circular distance |.|_T. In
+Fourier variables the sampled window replaces a_3(p3) by its sum of
+P translates at k_r=2pi r/P, with phase factors of modulus one. Its
+r=0 term is exactly the unsampled one. Since L/P tends to infinity,
+the sum of (1+L|p3-k_r|_T)^(-M) is uniformly bounded for M>1.
+Thus the square of the alias sum is bounded by
+
+         C_M L^2 sum_(r!=0) (1+L|p3-k_r|_T)^(-M).
+
+For each nonzero translate put v=|k_r|_T. On |p3-k_r|_T<=v/2,
+H(p)<=C |p_parallel|^4/v where p_parallel=(p1,p2). The tangential
+integral of |a_1 a_2|^2 |p_parallel|^4 is O(L^(-2)); the displayed
+normal integral per translate is O(L). This costs O(1/(Lv)) in the
+squared H-norm. Elsewhere H<=C |p_parallel|^3 and normal decay gives
+O((1+Lv)^(-M+1)). Summing over r gives total squared error
+
+                      C P log(2P)/L=o(1).                          (4)
+
+The estimate is uniform in the phase d, including a shift by half the
+period. The normal-momentum denominator in (3) is essential here; an
+unstructured pointwise estimate for six plaquette orientations would
+not give (4). The preceding Fourier calculation is on the infinite
+Gaussian lattice from the compact Ward comparison; all actual stencils
+are supported in an embedded patch of the original Wilson torus.
+
+It follows that each Gaussian color variance tends to sigma^2 and the
+cross-time, cross-record covariance tends to this same number. This
+uses the triangle inequality in L^2 of the Gaussian field, with (4) at
+both cuts and the O(h/L) unsampled temporal loss. Wick's formula and
+section 2 now give in the actual Wilson law Var(Q_+/-)->6 sigma^4 and
+E[(Q_--Q_+)^2]->0. The sixth-moment comparison gives E Q_+/-^3<=C.
+Choose a fixed large T and set F=min(Q,T)/T. Since the L^2 truncation
+error for Q is at most sqrt(C/T), Var(F) is bounded below, and the
+Lipschitz truncation preserves convergence of the difference to zero.
+This proves (1), including for nonlinear bounded neutral readings.
+
+4. A retained graph for which the true normalized correlation does decay
+
+For comparison there is a positive result for the actual Wilson loop
+algebra built from long straight segments of the separator. In each of
+the two translated guards take an embedded coarse cubic graph, along
+coordinate wires whose transverse coordinates lie in guard planes, with
+segment lengths d at least b^(2+eta) for fixed eta>0. Such graphs can
+be taken with d a multiple of P, rounded upward, on embedded portions of
+the fine spatial torus. The total number K of segments over the two
+cuts is at most C N^3. Require distinct segments within either graph
+to have disjoint fine links and to be separated away from their incident
+coarse vertices, as holds for a cubic graph of spacing d. Use two time
+cuts separated by at least two ticks, including fixed positive physical
+time. Then for ALL square-integrable functions of the respective whole
+graph holonomy arrays their maximal centered correlation satisfies
+
+        rho <= C K exp[-c d/(1+b)] whenever the RHS is small.       (5)
+
+It applies in particular to the full gauge-invariant bounded or L^2
+functional calculus of all loops on these graphs, with their true
+cut marginal norms. For log N=O(b) and b comparable to log(1/a), (5)
+is smaller than every fixed power of a. Many loops sharing segments
+are allowed; independent loop variables need not be posited.
+
+To verify (5), choose a fixed positive fraction of the interior links
+of each straight segment as private, omitting links near its ends so
+that no plaquette contains two private links anywhere on the two graphs.
+Conditional on all other spacetime links the private variables are
+independent. Their one-link Wilson laws are translates of central vMF
+densities with resultant <=6b. In the actual stationary law this can be
+seen in a longer stationary slab with each measured cut strictly inside,
+or by a finite-circle limit. In spin label l>=1 the norm of the Fourier
+coefficient is <=I_(l+1)(6b)/I_1(6b)<=exp[-c l/(1+b)], by the one-link
+Bessel bounds in CoherentlyObservedWilsonStripAndWindingRegression.txt,
+section 5 (or the adjacent-ratio bound). Fixed intervening links and
+possible inversions preserve the operator norms. The conditional Fourier
+matrix of each segment therefore has norm <=exp[-c d l/(1+b)]. SU(2)
+Fourier inversion bounds the sup norm of its density minus one by the
+sum of (l+1)^2 times these decay factors, yielding C exp[-c d/(1+b)].
+These segment variables are mutually independent given the complement.
+Their joint density vs product Haar lies between exp(+-C K exp[-c d/(1+b)]).
+The same holds after mixing the complement and for the two true marginals.
+Thus the ratio of the joint density to the product of its marginals
+differs from one by at most the RHS of (5), with adjusted constants.
+Center either test and apply Cauchy-Schwarz in the product marginals
+to prove (5). This is a volume-uniform estimate on the indicated
+coarse graph algebra at the physical matching; the fine magnetic dipoles
+in (2) require link information outside that algebra. Neither result
+controls every bounded-physical-energy state in the separator.
+
+5. A bounded explicit reading and its actual energy window
+
+One can verify the common-frame comparison for bounded tests directly
+and locate the energy of the obstruction. Fix finitely many of these
+windows at times separated by <=C L, allowing different guard offsets.
+For the analysis express all their rooted variables in one canonical
+coordinate frame in a box of diameter O(L). Transporting the entire
+vector to this root does not change its squared norm. Changing each
+of its constituent paths to the canonical path costs O(L^3 R0^2/sqrt(b))
+in L^1 by the weighted frame comparison above. Thus bounded Lipschitz
+tests of the resulting vectors have the same limiting expectations.
+
+Index smears and colors together by i, and call the canonical variables
+X_i. Their signed dipole stencils u_i are the sums of (2) times local
+unit differences. Let K_ij=1_(same color)<Pi u_i,u_j> be their exact
+Gaussian covariance on the infinite lattice, with the time indices
+included in the supports. For bounded C^1 functions f of this fixed
+finite tuple with bounded first derivatives one has
+
+ |E[X_i f(X)] - sum_j K_ij E[(partial_j f)(X)]|
+   <= C [L^3 b^(-1/32)||f||_infty
+             + L^6 (R0^3/sqrt(b)+R0^(-2)) ||grad f||_infty].    (6)
+
+Indeed sum the compact Hodge/Bianchi replacement over the weighted
+dipoles of u_i before integration by parts. Its L^1 error against f
+is <=C L^3 b^(-1/32)||f||_infty. The resulting exact variation has
+one-form primitive with l1 norm O(L^3 R0). Its difference from the
+action score costs O(L^3 R0^3/sqrt(b))||f||_infty, already absorbed
+in the first term. Differentiating f(X) uses the ordinary bounded
+chain rule. Each X_j has plaquette coefficient l1 norm O(L^3); the
+edge derivative error from (3) of GrowingDistanceNeutralPlaquette-
+Estimate.txt therefore gives the L^6 R0^3/sqrt(b) bound. The exact
+pairing differs from K_ij by <=C L^6 R0^(-2), since the residual
+coefficient sup norm per unit dipole is <=C R0^(-2). All supports
+of compact variations remain in the enlarged b^(1/16) box. These
+steps use the finite local moment bounds for angular distances and
+rooted fields. For the sixth-moment argument in section 2, Cauchy-
+Schwarz against the five remaining fixed dipoles needs their tenth
+moments; the local price bounds through order 16 in the conditional
+input suffice also for the fixed frame and Bianchi product errors.
+
+In (6) take f(x)=exp(i t v.x). The characteristic function of v.X
+then satisfies phi'(t)=-t(v^T K v)phi(t)+o(1), uniformly on fixed
+compact t intervals, with phi(0)=1. Integrating this scalar equation
+identifies the joint Gaussian limit whenever the covariance matrix
+converges. This applies both to the sampling offsets at times +/-h
+in (1) and to an identical offset at times separated by floor(tau L),
+for each fixed tau>=0. In the latter case (3)-(4) give the limiting
+per-color covariance
+
+ k_tau=int |phihat(q)|^2 q_1^2(q_1^2+q_2^2) exp(-tau|q|)
+                                  dq/[(2pi)^3 2|q|].
+
+Hence k_0=sigma^2>0 and k_tau decreases to zero. With the explicit
+bounded neutral reading F=exp[-|X|^2/(2 sigma^2)] at each cut, its
+limiting mean is 2^(-3/2), its variance is 3^(-3/2)-1/8>0 and the
+limiting centered autocorrelation numerator at separation floor(tau L)
+is [4-(k_tau/sigma^2)^2]^(-3/2)-1/8, by the Gaussian determinant
+formula. For the shifted pair at times +/-h the normalized correlation
+tends to one since k_tau there is replaced in the limit by sigma^2.
+
+For either fixed choice of guard offset at each regulator, let psi
+be F minus its true stationary mean, normalized to unit stationary
+L^2 norm. For every fixed finite physical cutoff E>=0 and any fixed
+tau>0 the exact Wilson spectral theorem gives
+
+ ||1_[0,E](H_phys) psi||^2 <= exp[a floor(tau L) E]
+                        <psi,M_Wilson^floor(tau L) psi>.
+
+First send the mesh to zero and then tau to infinity. The exponential
+prefactor tends to one at each tau because aL tends to zero, while
+the limiting normalized autocorrelation above tends to zero. Thus
+the relative spectral mass of this bounded, nondegenerate witness
+in every fixed physical energy band tends to zero. This is an
+obstruction to a uniform bound on full separator records across
+adjacent slabs. A contraction confined to the genuine bounded-energy
+states remains possible.

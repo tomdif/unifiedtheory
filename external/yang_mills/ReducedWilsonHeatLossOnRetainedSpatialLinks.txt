@@ -1,0 +1,166 @@
+A retained spatial measurement of arbitrarily small late Wilson heat loss
+20 November 2026
+
+1. Physical trajectory, states and the measurement
+
+Use the stationary homogeneous SU(2) Wilson path with physical Perron
+transfer M=exp(-aH), cut law pi, normalization H>=0, and matched
+fixed-side spatial tori of SpatialLinkDeletionOnThePhysicalWilsonBand.txt.
+At time zero retain the spatial links Z outside a deterministic erased
+set B. The two geometries below use the good event G and the constants
+from sections 2 and 4 of that work. The event depends on the local
+spacetime completion near the cut; it is integrated out of the
+measurement. Let p(z)=Pr(G|Z=z). Define a linear map into ordinary
+functions of the retained links by
+
+ Cf(z)=E[1_G f(X_0)|Z=z]/sqrt(p(z))                               (1)
+
+at p>0 and zero otherwise. The norm on the right is always the
+original pi_Z norm. This map is a contraction by conditional
+Cauchy-Schwarz. If f=exp(-uH)F and u is a lattice time, its value
+can be sampled using an independent Markov future on a replica
+conditioned on X_0 and an independent conditional path for G at
+the same X_0. Equivalently one can first take the conditional mean
+of F at time u given X_0. Multiplying the mark by F from the same
+future without this conditioning would generally change (1).
+
+In the estimates below the stationary spatial volume, the physical
+preparation time, the signed source, and the number of elapsed time
+steps do not enter the loss factor, apart from a measured short-time
+energy moment specified in section 3. For any nonzero f in the
+form domain, write E_f=<f,Hf>/||f||^2. For A>0 the actual good-event
+comparison gives
+
+ 0 <= 1-||Cf||^2/||f||^2
+    <= C[(1+exp(2A)) a E_f + delta_B(A)].                          (2)
+
+For m erased links with no two in one spatial plaquette use
+delta_B(A)=exp(Cm-kA). For the whole interior of a nonwrapping
+spatial cube of side l>=3 with its boundary surface kept, use
+delta_B(A)=exp(C l^3-kA/l^3). Constants may differ between these
+cases; k>0 is independent of the mesh. These are the original
+Wilson comparison estimates for the indicated sets.
+
+To see the mean-energy version (2), set b_f(z)=E[f|Z=z,G] and use
+zero at p=0. Then ||f||^2-||Cf||^2=E|f(X_0)-1_G b_f(Z)|^2.
+On G the cost is at most 2exp(2A) times the fully pinned conditional
+innovation, itself at most <f,tanh(aH)f> by symmetric two-neighbor
+regression. The normalized two-step bad-event operator costs at most
+delta_B(A) in the stated geometries. To transfer its estimate to the
+bad-event weight of |f(X_0)|^2, first move f_0 to f_{-1}, paying
+E|f_0-f_{-1}|^2<=2a E_f ||f||^2. The sum of the two marked endpoint
+squares equals E[1_bad |f_{-1}-f_1|^2]+2 Re E[1_bad conj(f_{-1})f_1].
+The first term is <=4a E_f ||f||^2 and the second costs at most
+2 delta_B(A) ||f||^2. This derivation of (2) needs a first form
+moment, with no hard spectral cutoff or pointwise bound on f.
+
+There is a direct statement about the complex phase of wavefunctions.
+Put r(x)=Pr(G|X_0=x). At p(z)>0 the map Uc(x)=sqrt(r(x)/p(z)) c(z)
+is isometric on each conditional fiber. At p=0 choose its profile
+to be the constant one. Conditioning the augmented squared error on
+X gives the sum of |f-r b_f|^2 and r(1-r)|b_f|^2. Since
+(sqrt(r)-r)^2<=r(1-r), this implies
+
+      ||f-U(Cf)||^2 <= 2 (||f||^2-||Cf||^2).                       (3)
+
+For each unit f choose the phase of b_f(z), arbitrarily at zeros.
+The squared phase error under its own |f|^2 pi law is at most
+4 (1-||Cf||^2). Indeed |f| times the phase difference from any
+complex number g is at most 2|f-g|, also at g=0. Apply this with
+g=1_G b_f(Z), choosing the phase of b_f on G and the same
+Z-measurable phase on the complement. This permits signed and
+momentum-carrying states whose normalized bare amplitude is unbounded.
+The positive profile of U can depend on the erased links.
+
+2. Retained measurements of a normalized physical loss
+
+Take a signed or complex gauge-invariant F on the original cut,
+with its vacuum removed whenever necessary. Let
+
+ x_s=exp(-sH/2)F,            G(s)=||x_s||^2.
+
+No thermal heat trace occurs. The exact positive sum
+
+ G(s)-G(s+T) = sum_(j>=0)
+          ||x_(s+jT) - x_(s+(j+2)T)||^2                            (4)
+
+holds for every T>0. It follows by integration of
+sum_(j>=0) y^j(1-y)^2=1-y, y=exp(-TE), with both sides zero at E=0.
+Positivity justifies summation and integration. Define two measured
+quantities from the retained spatial links:
+
+ D_Z(s,T) = sum_(j>=0) || C x_(s+jT)-C x_(s+(j+2)T) ||^2,
+ G_Z(s)   = || C x_s ||^2.                                         (5)
+
+Each summand compares two ordinary heat preparations evaluated by (1)
+as functions of precisely the same retained record; for positive-time
+path measurements take s and T even lattice ticks in physical units.
+The spectral identities also hold at continuous physical clock values
+by functional calculus. One can implement the squared norm in (5)
+with conditionally independent replicas sharing Z. Finite partial sums
+give lower bounds. There is no uniform finite truncation error here
+for an arbitrary gapless spectral edge.
+
+3. Uniform relative accuracy all the way to the spectral edge
+
+Choose fixed buffered physical clocks s0>0, T0>0 with
+G(s0)-G(s0+T0)>0 and G(s0/2)<infinity. Let mu be the spectral measure
+of F and M_j=int E^j exp(-s0 E) dmu. Define E_*=M_3/M_2.
+The positivity assumption gives M_2>0. This energy is bounded entirely
+from strict positive-time data. In particular
+
+ M_3 <= (6/(e s0))^3 G(s0/2),
+ M_2 >= [G(s0)-G(s0+T0)]^2 / [T0^2 G(s0)].                        (6)
+
+The second inequality follows from 1-exp(-T0 E)<=T0 E and
+Cauchy-Schwarz. Only uniform comparability of these normalized buffered
+signals is required on the mesh trajectory. For example the conditions
+hold for a source with a converging, finite nonconstant connected
+heat at these clocks and a finite limit at s0/2, after the same
+physical normalization in every term. Uniformly bounded E_* may
+also be verified directly for other source families.
+
+For EVERY s>=s0 and EVERY T>0, E_(x_s)<=E_*. The same bound holds
+for the energy of EACH nonzero difference vector in (4). Its
+spectral weight relative to E^2 exp(-s0 E)dmu is
+
+ exp(-(s+jT-s0)E) [(1-exp(-TE))/E]^2,
+
+a nonincreasing function of E. The mass at E=0 in the difference
+vanishes. A nonincreasing tilt of a positive measure decreases its
+mean, by the pairwise covariance identity. For x_s use monotonicity
+in s and M_1/M_0<=M_3/M_2 by successive moment log-convexity.
+Thus the worst-case energy bound is taken BEFORE allowing any
+preparation or loss norm to decrease to zero.
+
+Put eta=C[(1+exp(2A))a E_*+delta_B(A)]. By (2), (4) and (5),
+when eta<1 the following inequalities hold simultaneously:
+
+ (1-eta)G(s) <= G_Z(s) <= G(s),
+ (1-eta)[G(s)-G(s+T)] <= D_Z(s,T) <= G(s)-G(s+T),
+ (1-eta)[1-G(s+T)/G(s)] <= D_Z(s,T)/G_Z(s)
+                           <= [1-G(s+T)/G(s)]/(1-eta).              (7)
+
+The error is proportional to the actual heat loss, including for
+arbitrarily late preparations and arbitrarily small positive losses.
+This follows by summing the nonnegative relative estimates term by
+term. Subtracting G_Z(s+T) from G_Z(s) directly would require an
+additional commutation or relative-error estimate.
+
+For A=log(1/a)/4 in fixed units and m<=c log(1/a) sufficiently small
+in the no-common-plaquette geometry, eta<=C[sqrt(a) E_*+a^c'] with
+some c'>0. For a cube of side l<=c(log(1/a))^(1/6), l>=3,
+eta<=C[sqrt(a) E_*+exp(-c' sqrt(log(1/a)))]. Physical momenta,
+little-group projections, neutral charges and sign changes in F do
+not alter these estimates. The physical source must obey the
+buffered test (6).
+
+In particular a uniform positive lower bound on the measured ratio
+D_Z(s,T)/G_Z(s) at a fixed physical T, after passage to a continuum
+source and for all sufficiently late s, forces a positive lower
+spectral edge for that source: (7) gives a strict late heat-ratio
+upper bound and exponential decay follows by iteration. One source's
+edge controls the full physical gap only with a separate spectral
+coverage argument. The estimates above establish equal-time phase
+recovery and the measured positive loss formula. A lower bound
+on that measured ratio for the interacting physical shear is open.

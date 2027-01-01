@@ -1,0 +1,328 @@
+THE SECOND COLOUR: AN EXACT LOOP TERM AND A UNIFORM C2 REMAINDER
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical argument with finite diagnostics; not Lean verified.
+
+FOLLOW-UP: EulerianBranchingControl.txt improves the uniform Hessian
+disk below to |beta|<=1/14 by centering the power series and counting
+only Eulerian decorations. It also bounds theta graphs and arbitrary
+finite branching cores with their spherical contraction factors.
+The estimates in this note remain valid. Neither note extends the
+existing auxiliary gap window or proves the physical mass gap.
+DiamondCycleResummation.txt subsequently identifies an actual
+large-beta failure of the original absolute sum and an exact strip
+resummation. It does not invalidate the small-coupling estimates here.
+
+RESULT AND LIMIT
+Use the four-colour partition on even periodic four-dimensional SU2
+lattices, with every side at least4. Integrate colours0 and1 and retain
+colours2 and3. At fixed retained field s, write their partition function
+as Z(beta,s). There are M original plaquettes. Put
+
+ z(beta)=integral_(S3) exp(beta q_0)dq,
+ H(beta,s)=log Z(beta,s)-M log z(beta).
+
+The subtraction is independent of s and does not change the marginal
+measure. The exact leading retained interaction is
+
+ T4(s)=(1/256) sum_(simple unoriented four-cycles C) tr R_C(s),       (1)
+
+where R_C is the ordered product of the orthogonal bond matrices of
+the two-colour conditional graph, transposed when a bond is reversed.
+There is no choice of a preferred cycle starting point or orientation.
+
+Define
+
+ r=exp(-1/4)/144 = approximately0.0054083387713292,
+ q(beta)=72 exp(1/4)|beta|,
+ B(beta)=(96/exp(1)) q(beta)^4/(1-q(beta)).                         (2)
+
+For real retained fields and complex |beta|<=r, the directional
+covariant Hessian of the analytic branch H obeys, for real tangents v,
+
+ |Hess_s H(beta,s)[v,v]| <= B(beta) |v|^2.                         (3)
+
+For real |beta|<r, in particular,
+
+ ||Hess_s[H(beta,s)-beta^4 T4(s)]||
+ <=(12/exp(1)) (|beta|/r)^6/[1-(|beta|/r)^2].                     (4)
+
+All constants are independent of volume and of s. Thus the formerly
+finite-volume fourth-order statement now has a uniform Hessian bound
+and a uniform sixth-order remainder on an explicit nonzero interval.
+The operator norm in (4) is for the product unit-S3 metric.
+
+THIS DOES NOT EXTEND THE PREVIOUS GAP WINDOW. The conservative radius
+r is much smaller than sqrt(14/135), approximately0.32203, already
+handled by SharpStarMarginalCurvature.txt. This result establishes
+control of the actual second marginal, not arbitrary-coupling control,
+an iterated renormalization theorem, or a physical Hamiltonian gap.
+
+1. THE EXACT CONDITIONAL GRAPH
+Every original plaquette contains one link of each colour. At fixed s,
+its real quaternion plaquette value is
+
+ X_b(q,s)=q_i^T R_b(s)q_j,
+
+with i of colour0 and j of colour1. Quaternion multiplication by a
+unit quaternion and conjugation are orthogonal real-linear operations,
+so R_b is orthogonal. This also covers adjacent and opposite positions
+of the two integrated links. Reversing the bond replaces R_b by R_b^T.
+
+This is a simple bipartite graph of maximum degree6: an integrated
+link lies in six plaquettes and two distinct lattice links lie in at
+most one plaquette on these tori. Each bond involves exactly two
+retained links, and each retained link occurs in exactly six bonds.
+These statements concern occurrences, not an independence assumption.
+
+2. NORMALIZATION ELIMINATES EVERY LEAF EXACTLY
+Let
+
+ h_b=exp(beta X_b)/z(beta)-1.
+
+Orthogonality gives integral h_b dq_i=integral h_b dq_j=0 for every
+fixed opposite spin and retained field. This identity holds for complex
+beta wherever z(beta) is nonzero. Consequently
+
+ Z/z^M = integral product_b(1+h_b) product_i dq_i
+
+is exactly a hard-core polymer partition function. A polymer gamma
+is a connected nonempty set of bonds with no degree-one vertex, with
+activity
+
+ w_gamma=integral product_(b in gamma) h_b product_(i in V_gamma)dq_i.
+
+Indeed any chosen bond set with a leaf integrates to zero, while its
+vertex-disjoint connected components factor. Polymers are incompatible
+precisely when they share a vertex, including self-incompatibility.
+Since the graph is simple and bipartite, every polymer has k>=4 bonds
+and |V_gamma|<=k. No generated interaction is discarded here.
+
+3. THE FOURTH COEFFICIENT IS A CLOSED TRANSPORT PRODUCT
+The first-order bond coefficient is X_b. A four-edge polymer can only
+be a simple four-cycle. At its four vertices, use the exact Haar moment
+
+ integral q_a q_b dq=delta_ab/4.
+
+The four contractions yield integral product_(b in C) X_b=tr R_C/256.
+Products of two polymer activities start at degree8. This proves (1)
+as the fourth coefficient of log(Z/z^M).
+
+Flipping every colour0 spin sends every X_b to -X_b, so Z and z are
+even in beta. Their analytic logarithms normalized to vanish at beta0
+are even. All odd coefficients therefore vanish, including degree5.
+
+The leading term is not identically constant. For example, take the
+four plaquettes in the0,2 plane surrounding vertex(0,1,0,0). Its four
+incident plane links have integrated colours0 or1. The eight links of
+the surrounding2-by-2 square have retained colours2 or3. For this
+cycle, at identity boundary R_C=I_4. Varying one of its eight retained
+links to exp(theta a), with a unit imaginary quaternion, and leaving
+the other seven at identity gives tr R_C=4cos(theta). Its contribution
+to T4 is cos(theta)/64. Thus the true second marginal already contains
+a nonconstant generated Wilson loop at order beta^4.
+
+As a separate check, log z=beta^2/8-beta^4/384+O(beta^6), hence
+log Z=M beta^2/8+beta^4[T4-M/384]+O_volume(beta^6).
+The scalar term does not contribute any retained Hessian.
+To see that the full sum T4 is nonconstant, not just one summand,
+start at the identity field. Every cycle has R_C=I_4 there, by the
+explicit spin change of variables in section10. Thus every trace
+attains its maximum4 simultaneously. The displayed variation decreases
+one trace while none can exceed4, so the sum strictly decreases.
+
+A conservative coefficient bound is ||Hess T4||<=75/4. Each bond lies
+in at most25 four-cycles: choose one of at most5 other neighbours at
+each endpoint, then test their connecting bond. A cycle contains eight
+retained occurrences. Its trace Hessian is at most4 times the square
+of the sum of their tangent norms, hence at most32 times the sum of
+their squared norms. The coefficient1/256 leaves1/8 per occurrence.
+Every retained link is in six bonds, giving6*25/8=75/4. This uses only
+proved degree counts, not the smaller incidences observed in samples.
+
+4. UNIFORM BOND AND DERIVATIVE ESTIMATES
+Let b0=|beta|<=1/4. On a product geodesic of retained links with tangent
+v, put p_b=|v_e|+|v_f| for the two retained links in bond b. Products
+of unit quaternions give
+
+ |X_b|<=1, |X_b'|<=p_b, |X_b''|<=p_b^2.
+
+The Haar mean of X_b is zero and its square mean is1/4. Taylor's
+integral remainder, valid also for complex beta, implies
+
+ |z-1|<=b0^2 exp(b0)/8,  |z|>=1-b0^2 exp(b0)/8>0.
+
+It follows that
+
+ |h_b|<=2b0, |h_b'|<=2b0 p_b, |h_b''|<=2b0 p_b^2.               (5)
+
+For the first inequality the coefficient of b0 is at most
+exp(b0)(1+b0/8)/(1-b0^2 exp(b0)/8). For the other two the respective
+coefficients are exp(b0)/(1-b0^2 exp(b0)/8) and
+(1+b0)exp(b0)/(1-b0^2 exp(b0)/8). Each is less than2 on[0,1/4].
+These are absolute estimates and do not divide by a possibly zero
+activity or bond factor.
+
+For a product of activities in a cluster, let K be the total number
+of bonds, including repeated bonds in different polymer occurrences.
+Integrals can use separate spin copies for the separate activities.
+Leibniz's rule and (5), with t=2b0, give
+
+ |(product_gamma w_gamma)''|
+ <=t^K (sum_(retained occurrences e) |v_e|)^2
+ <=2K t^K sum_(retained occurrences e) |v_e|^2.                   (6)
+
+There are exactly2K retained occurrences. Thus overlaps and repetitions
+are counted, rather than treated as independent or dropped.
+
+5. A CHECKABLE POLYMER MAJORANT
+The only external theorem used is the standard Kotecky--Preiss pinned
+cluster estimate: if nonnegative activities rho and sizes a satisfy
+sum_(eta incompatible gamma) rho_eta exp(a_eta)<=a_gamma, then the
+absolute rooted cluster sum Pi_gamma(rho) is at most exp(a_gamma).
+We use the convention where the root activity is excluded from Pi.
+See Fernandez--Procacci, equations(2.7),(2.14),(2.15):
+https://arxiv.org/html/math-ph/0605041
+https://doi.org/10.1007/s00220-007-0279-2
+This theorem is an explicit standard input, not newly proved here.
+
+A degree6 graph has at most36^k connected k-edge sets containing a
+fixed vertex: double every edge, choose a deterministic Euler tour
+starting at that vertex, and encode the resulting length2k walk.
+Its traversed edge set recovers the polymer, so the encoding is
+injective; there are at most6^(2k) such walks.
+
+Set a_gamma=k/8 and rho_gamma=(t exp(1/8))^k. With q=36t exp(1/4),
+
+ sum_(gamma contains x) rho_gamma exp(a_gamma)
+ <=sum_(k>=4) q^k =q^4/(1-q)=:D(q).
+
+If |beta|<=r then q<=1/2, so D(q)<=1/8. Summing this bound over
+vertices of a polymer gives at most |V_gamma|/8<=k/8=a_gamma.
+This verifies the theorem's hypothesis, including self-incompatibility.
+The expansion of H=log(Z/z^M) therefore converges absolutely, with
+the pinned estimates uniform in the lattice and retained field.
+
+6. MARK A BOND TO SUM THE HESSIAN WITHOUT A VOLUME FACTOR
+Write an absolute cluster weight as
+ |phi^T(gamma_1,...,gamma_n)| t^K/n!, summed over ordered tuples.
+For a fixed original bond b, let n_b be its multiplicity across that
+tuple. The elementary inequality K<=8 exp(K/8)/exp(1) implies
+
+ sum_clusters K n_b |phi^T| t^K/n!
+ <=(8/exp(1)) sum_(gamma contains b) rho_gamma Pi_gamma(rho)
+ <=(8/exp(1)) sum_(gamma contains b) (t exp(1/4))^k
+ <=(8/exp(1)) D(q).                                               (7)
+
+The first step marks one occurrence of a polymer containing b; the
+factor n_b is exactly the number of possible marked occurrences.
+The last step fixes either endpoint of b and uses the vertex count.
+
+Apply (7) to (6). Each retained link belongs to six original bonds,
+so its total coefficient is at most2*6*(8/exp(1))*D(q). This proves
+(3). The majorant also justifies taking two retained derivatives
+term by term. No full-volume norm of V or extensive bound is used.
+
+7. A SIXTH-ORDER REMAINDER IN OPERATOR NORM
+At the radius r, (3) gives B(r)=12/exp(1). Fix any real unit tangent
+at any retained field. Its directional Hessian is an analytic even
+function of beta on |beta|<r, with zero constant and quadratic terms
+and fourth coefficient Hess T4[v,v]. Cauchy's coefficient estimate
+on smaller circles, followed by their radii increasing to r, bounds
+the coefficient of beta^(2j) by (12/exp(1))r^(-2j).
+Summing j>=3 yields (4), uniformly over the field and unit tangent.
+For real beta the Hessian is symmetric, so its quadratic-form bound
+is its operator-norm bound. This is a volume-uniform C2 remainder;
+it is not a volume-uniform bound on the extensive free energy itself.
+
+8. WHAT THIS RESOLVES AND WHAT IT DOES NOT
+The second marginal is a controlled generated-interaction law on a
+small, explicit interval. Exact leaf cancellation and the fourth-cycle
+coefficient now have an all-orders differentiated majorant. They do
+not justify keeping only T4, except with the remainder in (4), nor
+treating the marginal as an unchanged Wilson law at a smaller coupling.
+
+The bound (2) grows from extremely coarse graph counting. It gives no
+estimate near beta0.32203 or through effective coupling of order one.
+Sharper graph sums, actual spherical contractions, or another control
+of the second marginal are still required there. The conditional gap
+3-6beta up to beta1/2 from SharpStarMarginalCurvature.txt does not by
+itself supply that missing marginal estimate. The continuum cutoff
+rate and physical heat-decay certificate are also still unproved.
+
+9. EXACT RESUMMATION OF EVERY SIMPLE CYCLE
+There is a sharper all-coupling fact for an individual cycle; it does
+not yet control polymers with branching vertices. For real beta>=0,
+put r_l(beta)=I_(l+1)(beta)/I_1(beta), with the continuous beta0 limit.
+If C is a simple cycle of length L>=4, its exact normalized activity is
+
+ w_C(beta,s)=sum_(l>=1) r_l(beta)^L chi_l(R_C(s)),                 (8)
+
+where chi_l is the trace of the orthogonal action of R_C on degree-l
+spherical harmonics on S3. The harmonic space has dimension(l+1)^2.
+In particular, for EVERY exterior field,
+
+ |w_C|<=sum_(l>=1) (l+1)^2 r_l(beta)^L
+       <=sum_(l>=1) (l+1)^2[(beta/2)^l/(l+1)!]^L.                (9)
+
+Here is a direct derivation of the inputs. The normalized zonal kernel
+exp(beta q.r)/z(beta) has spherical-harmonic eigenvalue r_l: the
+Chebyshev-U coefficient of exp(beta t) is
+2(l+1)I_(l+1)(beta)/beta, while the addition kernel of an orthonormal
+degree-l harmonic basis is (l+1)U_l(q.r). Subtracting1 removes degree0.
+Each orthogonal bond acts unitarily on the same harmonic spaces and
+commutes with the zonal kernel. Composing the kernels around a cycle
+and integrating closes the operator trace, proving (8). The trace
+bound |chi_l|<=(l+1)^2 proves the first inequality in (9).
+
+For the last inequality, compare the positive Bessel power series:
+I_(l+1)/I_1 is (beta/2)^l times a weighted average of
+(j+1)!/(j+l+1)!, j>=0. Each ratio is at most1/(l+1)!, proving it
+without a large- or small-beta asymptotic assumption. This factorial
+majorant makes (8) absolutely summable for each finite beta and L>=4.
+
+For L4, the first term of the upper series is beta^4/64. For example,
+at beta1 the complete factorial series is less than0.015653. This is
+far smaller than the generic bond-by-bond bound used in section5.
+It identifies a precise place to sharpen the argument, but DOES NOT
+justify substituting cycle bounds for all polymer activities. Graphs
+with vertices of degree at least3, and clusters of overlapping cycles,
+remain in the exact partition function and need their own estimates.
+
+10. THE IDENTITY EXTERIOR IS EXACTLY AN O4 FERROMAGNET
+There is an elementary check on the conditional law, useful for testing
+future all-coupling claims. With arithmetic modulo2, define the vertex
+label
+
+ eta(x)=x_0+x_3+(x_0+x_1)(x_2+x_3).
+
+Substitution in the explicit four-colour formula shows
+eta(x+e_mu)-eta(x)=1 exactly when link(x,mu) has colour0 or1.
+Even side lengths make eta well-defined on the periodic lattice.
+Thus retained links join equal eta labels and integrated links join
+opposite eta labels.
+
+Orient every integrated variable from eta0 to eta1: set Q_e=q_e if
+its original source has eta0, and Q_e=q_e^(-1) otherwise. Inversion
+preserves Haar measure and the unit-S3 metric. Set every retained
+link to identity. The two integrated occurrences in a plaquette then
+cross the eta partition in opposite directions; its value is exactly
+Re(Q_i Q_j^(-1))=Q_i.Q_j. Consequently the conditional law is exactly
+
+ exp(beta sum_(bonds ij) Q_i.Q_j) product_i dQ_i / normalization.
+
+In the original quaternion frames, R_ij=C_i C_j, where C_i is either
+the identity or quaternion conjugation. Every closed product is I_4,
+as used in section3. This is a fixed change of variables, without any
+local gauge-fixing chamber or ignored determinant.
+
+This observation does not show a physical gap or its failure. In
+particular, the common spin orientation transforms under the residual
+gauge transformations constant on each eta class: Q_i goes to
+g_0 Q_i g_1^(-1). A slow global spin-orientation mode therefore cannot
+be promoted to a gauge-invariant physical excitation. The distinction
+between all-function conditional estimates and invariant-sector
+physical estimates must be kept in any use of the ferromagnetic model.
+
+Diagnostic: scripts/probe_yang_mills_two_colour_loops.py.
+Finite diagnostics test formulas and incidence counts, not the universal
+validity of the cluster theorem or the physical mass gap.

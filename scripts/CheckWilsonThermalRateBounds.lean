@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonThermalRateBounds
+
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.adjacent_weight
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.cosine_weight
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.reverse_covariance
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.geometric_tail
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.pair_stationary
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.pair_endpoint
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.adjacent_rayleigh
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.normalized_deficit
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.loss_after_exceptions
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.trace_drop
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.earlier_ratio
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.budget_difference
+#print axioms UnifiedTheory.Audit.WilsonThermalRateBounds.earlier_budget

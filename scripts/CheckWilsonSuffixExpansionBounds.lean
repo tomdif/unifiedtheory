@@ -1,0 +1,10 @@
+import UnifiedTheory.Audit.WilsonSuffixExpansionBounds
+
+#print axioms UnifiedTheory.Audit.WilsonSuffixExpansionBounds.suffix_hit
+#print axioms UnifiedTheory.Audit.WilsonSuffixExpansionBounds.mixed_hit
+#print axioms UnifiedTheory.Audit.WilsonSuffixExpansionBounds.frame_order
+#print axioms UnifiedTheory.Audit.WilsonSuffixExpansionBounds.small_rotation
+#print axioms UnifiedTheory.Audit.WilsonSuffixExpansionBounds.endpoint_cross
+#print axioms UnifiedTheory.Audit.WilsonSuffixExpansionBounds.suffix_cost
+#print axioms UnifiedTheory.Audit.WilsonSuffixExpansionBounds.line_tail
+#print axioms UnifiedTheory.Audit.WilsonSuffixExpansionBounds.power_budget

@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonKineticSpinBounds
+
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.small_s
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.contact_coefficient
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.barrier_contact
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.barrier_strict
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.derivative_floor
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.order_floor
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.scalar_tensor
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.second_tensor
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.ratio_difference
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.ratio_decreases
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.conditional_gap
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.one_link_coefficient
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.square_link_coefficient
+#print axioms UnifiedTheory.Audit.WilsonKineticSpinBounds.separate_first_degrees

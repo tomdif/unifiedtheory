@@ -1,0 +1,327 @@
+EXACT MEMORY AND STABLE NORMS AFTER A LOCAL REPRESENTATION CUTOFF
+2026-11-16. Eighth swarm round, noncommuting-sources branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Actual Wilson input and the result
+
+Let T be the ACTUAL Haar-space Wilson transfer divided by its Perron
+eigenvalue, so0<=T<=I and Th=h for the actual normalized vacuum h.
+For b spatial links B, let F=1_[0,L](D_B), where D_B is the sum of their
+three right Casimirs, and put Q=I-F. The exterior Hilbert space remains
+unchanged. The cutoff is finite dimensional in B, respects gauge and
+center symmetries, and is geometric in the original Haar coordinates.
+It need not contain h.
+
+ActualPosteriorMetricLowBand.txt section5 gives the ALL-INPUT estimate
+
+ ||QT||^2<=alpha=81beta b/L.                                  (1)
+
+For completeness, apply its integration-by-parts identity to psi=Tphi
+without a low-band assumption. It gives
+ ||X_a Tphi||^2_Haar<=||X_a P(phi/h)||^2_pi
+                         +9beta|a|^2||Tphi||^2
+                   <=27beta|a|^2||phi||^2.
+Sum the3b unit directions and use Q<=D_B/L. No unknown vacuum is
+replaced; the ground-state unitary is multiplication by the same h.
+
+Choose L>81beta b and write rho=sqrt(alpha)<1, or use any sharper
+proved bound ||QT||<=rho. All statements below apply equally to any
+orthogonal vacuum-adapted projector G with ||(I-G)T||<=rho. The exact
+join G=F vee(h E_B^pi h^-1), when used, has this same rho because
+I-G<=I-F. Its coefficients depend on the true exterior-dependent
+vacuum and need not be spatially local. Our geometric F convention is
+kept explicit rather than silently assuming Fh=h.
+SwarmVacuumAdaptedRepresentation.txt proves that join construction and
+an exactly rank-preserving alternative; the memory estimates here apply
+with the corresponding proved rho.
+
+We prove actual, uniform operator-norm control of generated TEMPORAL
+memory, its truncation on finite physical time intervals, and the
+induced Schur norm:
+
+ M_k=B D^k B^*, ||M_k||<=rho^(k+2),
+ I<=Z<=1/(1-rho^2) I.                                       (2)
+
+Here B,D are the exact transfer blocks defined next; they retain every
+Wilson interaction and temporal gauge integration. The memory tail is
+geometrically small in elapsed transfer steps. This is not a spatial
+connected-interaction estimate. No finite-range Wilson form, Markov
+property, or strong-coupling law is assigned to the coarse operator.
+
+2. The exact eliminated block and the improved harmonic norm
+
+On F H plus Q H write
+
+ T=[C,B;B^*,D], C=FTF, B=FTQ, D=QTQ.                         (3)
+
+All blocks refer to the same Haar Hilbert space. Since T is positive,
+D>=0; from(1),
+
+ D<=rho I,
+ B^*B+D^2=QT^2Q<=(rho^2)I.                                 (4)
+
+In particular the physical eliminated block of I-T is I-D>=1-rho.
+Its exact Schur defect, harmonic extension, and induced norm are
+
+ S=I-C-B(I-D)^(-1)B^*,
+ E u=(u,(I-D)^(-1)B^*u),
+ Z=E^*E=I+B(I-D)^(-2)B^*.                                  (5)
+
+The sign of the second component is positive because the off-diagonal
+block of I-T is -B. Completing the block square proves S>=0. Set
+K=(I-D)^(-1)B^*. By(4),
+
+ KK^*<=(rho^2-D^2)/(I-D)^2
+      <=[rho^2/(1-rho^2)]I.                                 (6)
+
+The scalar maximum on0<=d<=rho occurs at d=rho^2: the derivative of
+(rho^2-d^2)/(1-d)^2 is2(rho^2-d)/(1-d)^3. Equality of the norms of
+K^*K and KK^* proves the Z bound(2). It is stronger than the generic
+bound Z<=(1-rho)^(-1) supplied only by the fast gap. Thus the norm
+change is O(rho^2), with a volume-independent constant for a fixed B.
+
+The raw geometric split still has an EXACT vacuum: put eta=Fh. Since
+||Qh||=||QTh||<=rho<1, eta is nonzero, and the block equations Th=h give
+
+ Qh=(I-D)^(-1)B^*eta,
+ S eta=0, E eta=h, <eta,Z eta>=1.                           (7)
+
+The centered coarse condition is <eta,Z u>=0. It is not generally
+<h,u>=0 in an unchanged norm. The isometry J=E Z^(-1/2) transports
+Z^(1/2)eta to the actual h. A vacuum-adapted split has the simpler
+eta=h, Zh=h, but does not license discarding Z on other states.
+
+For a spectral parameter p>rho the exact transfer Schur map is
+
+ F_T(p)=pI-C-B(p-D)^(-1)B^*.
+
+A full eigenvector Tpsi=p psi corresponds to u=Fpsi with F_T(p)u=0
+and eliminated component (p-D)^(-1)B^*u. Its norm is
+
+ ||psi||^2=<u,Z_p u>, Z_p=I+B(p-D)^(-2)B^*,
+ I<=Z_p<=p^2/(p^2-rho^2) I.                                (8)
+
+The proof is the same as(6), maximizing (rho^2-d^2)/(p-d)^2 at
+d=rho^2/p. This is a band-dependent reconstruction norm, not the
+instantaneous norm of Fpsi. All these formulas are bounded-operator
+identities; no unbounded Hamiltonian domain is being presumed.
+
+3. Exact evolution retains an operator-valued memory
+
+For psi_t=T^t psi_0 write x_t=Fpsi_t, y_t=Qpsi_t. The exact equations
+are x_(t+1)=C x_t+B y_t and y_(t+1)=B^*x_t+D y_t. Solving only the
+second equation gives
+
+ x_(t+1)=C x_t+sum_(k=0)^(t-1) M_k x_(t-1-k)+B D^t y_0,
+ M_k=B D^k B^*>=0.                                         (9)
+
+Each M_k is a positive operator, but different M_k and C need not
+commute, and need not preserve pointwise positivity of functions.
+The last term is the exact initial eliminated-state transient. Calling
+C^t the retained physical transfer would drop both this term and all
+the memories. The physical clock in(9) is t a, with the ORIGINAL a.
+
+From ||B||<=rho and ||D||<=rho,
+
+ ||M_k||<=rho^(k+2),
+ ||B D^t y_0||<=rho^(t+1)||y_0||,
+ sum_(k>=m)||M_k||<=epsilon_m=rho^(m+2)/(1-rho).              (10)
+
+For X_t=F T^t F as an operator on F H, X_0=I, ||X_t||<=1, and(9)
+holds without the initial transient. This exact retained propagation
+is generally NOT a semigroup: X_(s+t) need not equal X_s X_t.
+The whole family nevertheless approximates full propagation uniformly:
+for every integer t>=1,
+
+                    ||T^t-F T^t F||<=2rho.                  (11)
+
+Indeed ||QT^t||<=||QT|| and, by self-adjointness, ||T^tQ||<=rho;
+write T^t-FT^tF=QT^t+FT^tQ. This all-time estimate keeps the exact
+memory and does not bound the error from replacing X_t by C^t.
+
+4. Finite-memory truncation with an honest stability proof
+
+For integer m>=0 define Y_0=I and the finite-memory recurrence
+
+ Y_(t+1)=C Y_t+sum_(k=0)^min(m-1,t-1) M_k Y_(t-1-k).          (12)
+
+The sum is empty when m=0, so Y_t=C^t. No positivity, contraction,
+or Markov property is assumed for this approximate recurrence. It
+matches X_t exactly for t<=m+1. Let E_t=X_t-Y_t. Using the EXACT
+causal propagator X_t to solve the inhomogeneous recurrence gives
+
+ E_t=sum_(j+k<=t-2, k>=m) X_(t-2-j-k) M_k Y_j.               (13)
+
+This follows either by direct substitution or by multiplying the
+formal operator-valued generating series
+ X(z)=[I-z C-z^2 sum_(k>=0)z^k M_k]^(-1).
+Only coefficient identities at finite order are used; no scalar
+commutation is inserted. Since ||X_s||<=1, (10),(13) imply
+
+ ||E_t||<=epsilon_m sum_(j<t)||Y_j||,
+ ||Y_t||<=1+epsilon_m sum_(j<t)||Y_j||.
+
+Discrete induction therefore proves
+
+ ||Y_t||<=(1+epsilon_m)^t,
+ ||X_t-Y_t||<=(1+epsilon_m)^t-1<=exp(t epsilon_m)-1.           (14)
+
+This proves stability on the specified time horizon instead of
+assuming that a truncated memory preserves it. Combining with(11)
+gives the full all-input bound
+ ||T^t-F Y_t F||<=2rho+exp(t epsilon_m)-1.
+
+For a fixed physical horizon tau, set n_tau=ceil(tau/a). To make the
+memory error at most d>0 throughout that interval it suffices that
+
+ rho^m <=(1-rho)log(1+d)/(n_tau rho^2).                       (15)
+
+Choose m=0 when the right side is>=1, otherwise take the ceiling of
+log[n_tau rho^2/((1-rho)log(1+d))]/|log rho|. For fixed rho<1 this
+requires O(log(n_tau/d)) memory terms. The case rho=0 has no memory
+and is exact at m=0. At fixed rho and d, the temporal depth is
+O(log(1/a)); its physical duration a(m+2) tends to zero as a->0.
+This does not say that the retained evolution has a nonzero mass.
+
+For instant compression there is a simpler sharper estimate. Iterating
+X_(t+1)-C X_t and using ||C||,||X_j||<=1 gives
+
+       ||X_t-C^t||<=(t-1)rho^2/(1-rho), t>=1.               (16)
+
+Thus a small one-step compression error can still accumulate to order1
+on physical times t~a^-1 unless its scale is compared with a. Formula
+(15) gives a controlled alternative that retains finitely many memories.
+
+5. Physical-band and spectral-parameter errors
+
+Let Pi_* be the ACTUAL spectral projection of T on[p_*,1], p_*>rho.
+For psi in this band, T^(-1) is bounded by1/p_*, so
+
+ ||Qpsi||<=rho||psi||/p_*,
+ ||Fpsi||^2>=[1-rho^2/p_*^2]||psi||^2.                      (17)
+
+For t>=1 the effect of initializing(12) with only Fpsi, rather than
+the exact eliminated component, has a uniform retained-space bound:
+
+ ||F T^t psi-X_t Fpsi||
+   =||F T^tQ Qpsi||<=rho^2||psi||/p_*.
+
+Consequently
+
+ ||F T^t Pi_*-Y_t F Pi_*||
+              <=rho^2/p_*+exp(t epsilon_m)-1.                (18)
+
+The first error is not multiplied by t. This estimate refers to the
+retained component; approximating the full vector also incurs its
+omitted Q component. Equation(17)'s Gram norm must be kept if retained
+vectors are renormalized. Neither Pi_* nor its adaptation is claimed
+to be a known local projector.
+
+The energy-dependent self-energy has the convergent expansion
+
+ Sigma(p)=B(p-D)^(-1)B^*
+         =sum_(k>=0)p^(-k-1)M_k,
+ ||Sigma(p)-sum_(k<m)p^(-k-1)M_k||
+         <=rho^2(rho/p)^m/(p-rho).                           (19)
+
+This is uniform on the whole band p>=p_*. The physical interpretation
+is p=exp(-aE), with the actual a. Replacing p by1 before estimating
+would lose the factor p in the tail and the derivative metric.
+
+To make that distinction exact, set z=1-p, with0<=z<1-rho. The Schur
+map of A-z, A=I-T, is
+
+ F_A(z)=S-zZ-R(z),
+ R(z)=z^2 B(I-D)^(-2)(p-D)^(-1)B^*>=0,
+ ||R(z)||<=z^2 rho^2/[(p-rho)(1-rho^2)].                    (20)
+
+Thus the harmonic norm is precisely the linear spectral derivative.
+On a bounded physical energy band z<=1-exp(-aE_*), the remainder in
+(20) is O(a^2 E_*^2 rho^2) at fixed rho<1, with the displayed uniform
+constant. This controls the frequency dependence of the retained
+operator; it does not prove a positive lower bound for centered S.
+
+The static memory sums also show exactly what an operator truncation
+would omit:
+
+ S_m=I-C-sum_(k<m)M_k,
+ Z_m=I+sum_(k<m)(k+1)M_k,
+ 0<=S_m-S<=epsilon_m I,
+ 0<=Z-Z_m<=rho^(m+2)[(m+1)-m rho]/(1-rho)^2 I.               (21)
+
+S_m usually fails to annihilate the exact eta even though S eta=0.
+A vacuum-preserving correction or an exact adapted scheme is therefore
+needed before turning a truncated static form into a physical spectral
+claim. A small additive error must be compared with the sought physical
+defect scale1-exp(-aE), not just with1.
+
+6. An exact positive-kernel test: compression can lose the vacuum
+
+On one S3 link, let u(q)=2 Re q, so Haar mean u=0, ||u||=1, |u|<=2.
+For0<rho<1/sqrt5 define the strictly positive normalized function
+h=sqrt(1-rho^2)+rho u, and the strictly positive PSD transfer
+
+ T=|h><h|, F=projection onto Haar constants.
+
+This is a smooth ONE-LINK diagnostic, not the Wilson transfer. It has
+||QT||=rho. On the only retained coordinate,
+
+ C=1-rho^2, D=rho^2 |u><u|,
+ M_k=(1-rho^2)rho^(2k+2),
+ S=0, Z=1/(1-rho^2).
+
+The harmonic norm bound(2) is attained. Exact retained propagation is
+X_t=1-rho^2 for every t>=1, whereas C^t=(1-rho^2)^t tends to zero.
+Their error is of order1 at t~rho^-2 even for arbitrarily small rho.
+The false decay is loss of the true vacuum, not a physical gap. The
+memory restores it exactly. This verifies that all-input smoothing,
+a small local cutoff error, and a positive kernel do not by themselves
+justify an instantaneous retained semigroup. The actual Wilson result
+is the controlled memory estimate above, not an identification with
+this test kernel.
+
+7. Temporal memory is not spatial connected-interaction control
+
+The M_k contain the complete original transfer. No interaction was
+dropped in(3)--(21), but those norm estimates do not locate their
+spatial support. Even an uncoupled exterior makes the distinction
+visible. If T=T_B tensor T_ext and F=F_B tensor I, the exact blocks give
+
+ M_k=(B_B D_B^k B_B^*) tensor T_ext^(k+2).                    (22)
+
+Thus a memory operator acts on the whole exterior even in a perfectly
+factorized theory. Calling its full operator support a connected
+interaction would be wrong. A genuine locality theorem must factor
+out disconnected evolution and bound connected terms in a specified
+spatial norm. Nothing in the scalar estimate ||QT||<=rho supplies that
+factorization norm or a decay rate with spatial separation.
+
+For Wilson, the one-step slab has local plaquette words, but eliminating
+representation channels generates sums of repeated full-slab products.
+The temporal gauges and the vacuum-dependent normalization are still
+present. They cannot be replaced by independent local transition laws.
+The vacuum-adapted join or rotation can itself depend on the complete
+exterior through h. The existing strong-coupling conditional overlap
+theorem does not transfer automatically to these generated operators.
+
+The proved advance is nevertheless substantial: a geometric local
+representation cutoff provides an actual fast block, a norm distortion
+bounded by rho^2/(1-rho^2), and a finite-memory approximation with an
+explicit physical-time error. This controls one source of RG error.
+It leaves the spatial connected structure and the centered retained
+Schur coercivity through g_eff^2~1 unresolved. An additive finite-time
+bound, even one valid for actual low states, does not establish the
+uniform infinite-time exponential decay required for a mass gap.
+
+8. Verification
+
+The companion probe checks exact block square/norm identities and
+spectral tails on noncommuting positive contractions, complete temporal
+recursions and their finite-memory errors, the sharp positive S3
+vacuum-loss example, and the factorized-exterior identity(22). It also
+uses finite positive original Wilson quaternion kernels with their
+actual Perron vector and a geometric constant-representation projection.
+These finite cubatures are algebra diagnostics, not continuous Wilson
+spectral certificates. Final counts, reviews, and preserved old hashes
+are recorded separately. No prior artifact, Lean file, commit, push,
+or remote job is modified.

@@ -1,0 +1,358 @@
+PHYSICAL SOURCES, STATIC GAUSS SECTORS, AND CONDITIONAL GAUGE FIBERS
+2026-11-16. Fourteenth swarm round, noncommuting-sources branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. A valid weakening, and an exact limitation of local conditioning
+
+The physical correlation bridge needs an auxiliary gap only on the
+STATIC spatial Gauss-invariant sector, not on every auxiliary state.
+The conditional projection and overlap proofs restrict exactly to that
+sector. This is a genuine weakening of the sufficient hypothesis.
+
+It does NOT license deleting gauge-variant functions from a fixed
+conditional collar space. If the complete exterior contains one full
+spatial time slice, a generic exterior configuration fixes a gauge frame
+up to the global center. An arbitrary interior fiber function can then
+be dressed using that exterior frame to give a static Gauss-invariant
+function. Because a conditional block operator does not update that
+frame, it pays no energy for the dressing. Consequently its conditional
+sector gap and overlap norm are, in that situation, EXACTLY the same
+as the unrestricted conditional ones. This is proved below using the
+original law, not a formal deletion of longitudinal variables.
+
+A smaller reducing space generated from physical slice sources is also
+defined precisely. The bridge and overlap calculus remain valid on it,
+but equality of that space with the full static invariant sector is
+NOT assumed. Its coercivity or conditional angle control remains a
+possible genuine refinement, with an explicit missing operator bound.
+
+2. Which gauge action commutes with the original path projections?
+
+Use the original product-kinetic periodic path law
+
+ rho(U) proportional to product_t exp[-beta S_sp(U_t)]
+                 product_(t,e) exp[beta U_(t,e).U_(t+1,e)].       (1)
+
+The underlying spatial graph is connected. At a spatial vertex x
+choose g_x in SU2, the SAME choice at every time. Its action is
+
+            U_(xy,t) -> g_x U_(xy,t) g_y^(-1).                  (2)
+
+Both the spatial words and each temporal inner product in (1) are
+unchanged. Product Haar is invariant. Thus the pullbacks V_g are
+unitary on L2(rho), and the normalized group average G0 is an orthogonal
+projection. In fixed Haar coordinates Omega=sqrt(rho) is invariant
+under the same action, so conjugation by Omega preserves this sector.
+
+Let Q_i be original one-variable conditional expectation, P_i=I-Q_i,
+H_D=sum_(i in D)P_i, and E_D=E[. | complete exterior of D]. Coordinate
+changes in the conditional Haar integrals give, exactly,
+
+        [V_g,Q_i]=[V_g,E_D]=0,
+        [G0,Q_i]=[G0,H_D]=[G0,E_D]=0.                          (3)
+
+The transformations do not move variable labels. They preserve the
+conditional sigma algebra even though they generally CHANGE the value
+of the exterior collar. This last distinction is crucial.
+
+Independent gauge transformations g_(x,t) at each time do not preserve
+the temporal factors in (1). Their bare Haar-space pullbacks generally
+do not fix Omega. One must not treat their average as a commuting
+orthogonal sector projection in L2(rho). The physical single-slice
+observables are still invariant under the spatial gauge group at that
+slice; their products with Omega are invariant under the STATIC group.
+
+3. Sector-resolved bridge and overlap theorem
+
+In this section and in the source-vector formula (19), use the fixed
+Haar Hilbert space after conjugation by Omega and retain the same
+letters for the conjugated operators. Sections4--5 describe the
+equivalent probability-space functions after undoing that conjugation.
+
+Suppose on every required periodic box
+
+ H_all|_(ran G0) >=gamma(I-Pi_Omega)|_(ran G0), gamma>0.          (4)
+
+Every Q_i preserves ran G0. The projection-loss estimate for a sweep R
+therefore applies entirely inside that sector, and S=R^*R has centered
+norm at most196/(196+gamma) there. If f is a bounded physical
+gauge-invariant slice observable, f Omega lies in ran G0. The exact
+parity-lightcone identity and Chebyshev filtering give its actual
+covariance decay exactly as before. The periodic Perron limit and
+density of bounded invariant slice functions yield
+
+            gap(H_phys)>=asinh(sqrt(gamma)/14)/a.               (5)
+
+Here a is the original physical transfer step. No gap on a nontrivial
+static gauge representation is required. The same reasoning gives the
+previous collective-block bridge when its projections commute with the
+static gauge group, retaining its actual degree and temporal span.
+
+More generally let K be ANY closed reducing subspace for all Q_i,
+containing Omega and all physical slice vectors f Omega. It is reducing
+for H_D and its zero spectral projection E_D. Define
+
+ lambda_D^K=gap(H_D|K above ker(H_D|K)),
+ delta_(A,B)^K=||(E_A E_B-E_Y)|K||, Y=A union B.                 (6)
+
+The two-projection proof on K gives
+ (I-E_A)+(I-E_B)>=(1-delta_(A,B)^K)(I-E_Y) on K.
+Thus disjoint-overlap averaging gives exactly
+
+       lambda_Y^K>=gamma_child^K(1-delta_max^K)/(1+1/s).         (7)
+
+Every conditional vacuum/exterior kernel is retained. The smuggling
+identity and self-adjoint Chebyshev norm also restrict to K, giving
+delta^K<=sech[2k asinh(sqrt(lambda_Y^K)/14)] with the previously proved
+cut-coordinate separation>2k (or general graph separation>24k).
+For a proposed child lower bound clipped to0<gamma_child^K<=1, the
+same noncircular inverse-square criterion with constant197 applies:
+in the contradiction case lambda_Y^K<m<=1 the needed asinh estimate
+holds, even if the actual sector gap happens to exceed1.
+
+For K=ran G0, strict finite-volume positivity follows from the full
+conditional lower bound. Statements (4)-(7) are exact sufficient
+criteria; they do not assert their weak-coupling lower bounds.
+
+4. What happens when a collar is conditioned
+
+Fix D and write b for its COMPLETE exterior. The static group acts on
+both b and the free variables u. For an invariant function F,
+
+                  F(g.u,g.b)=F(u,b).                           (8)
+
+At a chosen b its fiber F_b is constrained only by the stabilizer
+
+                 G_b={g: g.b=b}.                              (9)
+
+It is not constrained by gauge transformations that change b. The
+conditional density obeys mu_D^(g.b)=g_*mu_D^b; H_D is a covariant
+direct integral of the exact conditional operators H_D^b. Invariant
+functions are measurable sections over exterior gauge orbits, with
+fiber functions invariant under G_b. Equivalently, disintegration over
+the exterior orbits gives the direct-integral gap and norm formulas
+
+ lambda_D^0 = ess inf_[b] gap(H_D^b on L2(mu_D^b)^(G_b)),         (10)
+ ||T G0|| = ess sup_[b] ||T_b on L2(mu_D^b)^(G_b)||              (11)
+
+for a bounded covariant operator T decomposable over b. Its appropriate
+fiber kernel is removed in (10). These formulas are particularly
+explicit in the regular set constructed next; no abstract gauge-fixed
+path measure or guessed Faddeev--Popov density is substituted.
+
+5. A generic exterior makes the invariant fiber unrestricted
+
+Assume b includes all spatial links B_e of one time slice outside D.
+Choose a rooted spatial spanning tree and let T_x(B) be its transporter
+from the root to x. Pick two distinct non-tree edges and their based
+fundamental holonomies H_1,H_2. On the set where Im H_1 and Im H_2 are
+nonzero and nonparallel, Gram--Schmidt gives an oriented color frame
+
+ n1=Im H1/|Im H1|,
+ n2=[Im H2-(n1.Im H2)n1]/|Im H2-(n1.Im H2)n1|,
+ n3=n1 cross n2,
+                         R_B=(n1,n2,n3).                       (12)
+
+Under (2), T_x transforms as g_root T_x g_x^(-1), and R_B transforms
+as Ad(g_root)R_B. The quaternion obtained from
+
+ T_x(B) U_(xy,t) T_y(B)^(-1)
+
+by leaving its real part unchanged and rotating its imaginary part by
+R_B^T is therefore an EXACT gauge-invariant canonical coordinate for
+each interior link. At fixed b this is a Haar-preserving bijection of
+SU2 on every free link. The possible sign of a lift of R_B to SU2 is
+a common central sign and cancels; no global smooth lift is needed.
+Apply the same construction to the remaining exterior coordinates.
+
+The exceptional set in (12) has measure zero. Conditional on the tree
+and the other edges, the two distinct chord variables have product-Haar
+reference measure, and their fundamental holonomies are independent
+Haar variables up to left/right translations. A noncentral holonomy has
+a one-dimensional commuting circle, of Haar measure zero in SU2.
+Every actual finite-beta exterior marginal is strictly positive and
+absolutely continuous with respect to this reference measure. Hence the
+same null-set statement holds for the actual path law.
+
+Preserving the tree connection determines every g_x from g_root.
+Preserving the two noncommuting holonomies forces g_root to the center
+{I,-I}; then every g_x is the same central element. This subgroup acts
+trivially on ALL interior links. Thus G_b imposes no restriction on
+the interior L2 fiber on this full-measure regular set.
+
+The canonical coordinates above prove (10)-(11) constructively there:
+an arbitrary measurable fiber function in canonical interior coordinates,
+with arbitrary square-integrable dependence on the canonical exterior,
+defines an invariant F. Conversely every invariant F has that form.
+Conditional Haar transformations preserve its norm and its H_D form.
+The exterior quotient density need not be known to establish these
+identities; it is the pushforward of the actual exterior law.
+
+Consequently, if the complete exterior contains such a reference slice,
+
+                 lambda_D^0=lambda_D,                          (13)
+
+where both are uniform conditional gaps in the ambient L2 space.
+Similarly, when Y=A union B has that exterior,
+
+          ||(E_A E_B-E_Y)G0||=||E_A E_B-E_Y||.                  (14)
+
+These are essential norms over actual exterior fibers. They are not a
+claim that a specially symmetric measure-zero collar has trivial
+stabilizer. Nor do they identify the FULL global static-sector gap with
+the unrestricted global gap: H_all also updates the exterior reference.
+
+Even if H_D depends only on a short collar, invariant functions may
+use a farther exterior slice to supply (12). Its rough frame and any
+exterior localization have no cost for H_D, since H_D updates only D.
+The full global operator can charge that cost. Restricting a fixed
+minimal-collar fiber by a larger gauge group would therefore compute
+a different operator from the actual restriction in (13).
+
+6. Longitudinal linear modes versus singlet and magnetic modes
+
+At the identity exterior the stabilizer is a common global color SU2,
+not the generic center alone. A color component of a linear
+longitudinal fluctuation averages to zero under this stabilizer. But
+its color-singlet quadratic partner survives.
+
+For the side-L flat conditional patch, let H_sp be the zero-extended
+spatial curl Gram matrix and L_t the Dirichlet temporal Laplacian.
+The actual quadratic precision is H=H_sp tensor I+I tensor L_t,
+with H_ee=6. Choose a nonzero spatial vertex function supported strictly
+inside the cube, put v_sp=d phi, and tensor it with the first temporal
+sine. Then H_sp v_sp=0 and
+
+ Hv=lambda1 v, lambda1=4sin^2(pi/[2(L+1)]).                      (15)
+
+The one-color linear Gaussian test has heatbath Rayleigh quotient
+lambda1/6. It is removed by the residual global-color average. The
+three-color singlet G=|sum_e v_e xi_e|^2, however, has quotient
+
+ R_singlet=lambda1/3
+       -lambda1^2 sum_e v_e^4/[36 (sum_e v_e^2)^2]
+                         <=lambda1/3.                         (16)
+
+This follows from Var(G)=6(v^T H^(-1)v)^2 and the original one-link
+resampling cross covariance H^(-1)-E_ee/6. All updated links and all
+three colors are counted. Formula (16) is a Gaussian limiting witness,
+not a claimed finite-beta spectrum.
+
+There is a bounded nonlinear STATIC-GI realization. With the exterior
+tree from any reference slice set
+
+ F_v=|sum_(e=(xy,t) in D) v_e
+                  Im[T_x(B) U_e T_y(B)^(-1)]|^2.                (17)
+
+Each vector transforms by Ad(g_root), so (17) is invariant under the
+full static local gauge group. At B=I its small-field quadratic jet is
+G. The unique-minimum and normalized resampling-pair Laplace argument
+already proved for the flat patch gives the fixed-L actual conditional
+Rayleigh limit (16). Exterior-frame updates are NOT included in that
+conditional quotient; no global slow-mode conclusion is inferred.
+
+F_v generally fails invariance under independent gauge changes at
+different times. It is an auxiliary static singlet, not automatically
+a physical single-slice observable. In contrast, the rooted magnetic
+observable F_L of SwarmWilsonPatchLowModes is invariant under independent
+per-time spatial gauge changes and is a sum of bounded physical slice
+observables. Its actual conditional O(L^(-2)) upper witness therefore
+remains even in the initial physical source class. Gauge projection
+does not remove that magnetic channel.
+
+7. Exact source leakage and a legitimate smaller reducing space
+
+There is an original-action reason that the physical slice observables
+alone are not a reducing space for Q_i. Let W_p(U_t)=Re(U_e A) be a
+spatial plaquette containing e, and write a=conjugate(A). Holding all
+other variables fixed, the exact conditional law of q=U_e is
+
+ exp(beta q.W)/z(beta|W|) dHaar(q),
+ W=sum_(four spatial staples)+U_e(t-1)+U_e(t+1).
+
+Its conditional mean is m(beta|W|)W/|W|, where m=I_2/I_1, and hence
+
+                  Q_e W_p =m(beta|W|) (a.W)/|W|.               (18)
+
+The ratio has its continuous value at W=0. It contains the neighboring
+time links and mixed-time loop words. For a particularly simple exact
+test, take all fields identity. Then Q_e W_p=m(6beta). Apply the center
+gauge transformation -I at the source vertex of e ONLY at time t+1,
+transforming all spatial links at that time consistently. Every spatial
+plaquette observable is unchanged, but U_e(t+1) becomes -I and the
+current conditional gives Q_e W_p=m(4beta). For beta>0 these differ.
+Thus independent-time physical invariance is lost after a single
+original conditional projection. Static invariance is preserved.
+
+Define the precise reducing source space
+
+ K_phys=closure span{Q_(i_m)...Q_(i_1)(f_t Omega):
+             m>=0, f_t bounded gauge-invariant slice function}, (19)
+
+including Omega. Self-adjointness of every Q_i makes this closed
+invariant space reducing. It also reduces H_D and E_D by spectral
+calculus. It lies inside ran G0, but no equality is assumed. Equations
+(5)-(7) are valid with K=K_phys. This is a mathematically consistent
+source-based refinement of the sufficient gap hypothesis.
+
+Unlike ran G0, this cyclic space is not known to be closed under
+multiplication by arbitrary invariant exterior cutoff functions. Its
+conditional fibers are therefore not identified with all sections used
+in (12)-(14). The generic-frame theorem does not prove that its overlap
+norms equal the full ones. Conversely one cannot declare the unfavorable
+fiber modes absent without proving a bound on their projections into
+(19). Establishing such a bound, or a gap on the generated space, is
+the precise remaining source-sector task.
+
+8. Scope of the other actual conditional channels
+
+The separate spatial-angle branch supplies exclusive tests built from
+negative-offset elementary plaquettes at the two free roots. Every
+return edge is outside both updated blocks. Their squared rooted-color
+sums are invariant even under independent per-time gauge transformations.
+The corresponding fixed-collar angle lower bounds cannot be dismissed
+as gauge-variant functions; they refute the stated uniform small-angle
+certificate, not a global physical gap.
+
+Likewise the normalized rare-tail branch constructs static singlet
+functions by orienting its incident links outward and comparing them
+with their temporal-wall copies. The resulting vectors transform under
+one common adjoint action, and the tail tests use color inner products.
+The flat-fiber static-sector restriction does not delete those tests.
+Neither statement automatically determines membership of the fully
+localized witnesses in the smaller space (19).
+
+The usable result is thus twofold: the physical bridge needs only a
+reducing physical-source sector, and static-Gauss restriction is one
+explicit sufficient choice; but generic conditional exteriors turn that
+choice back into the full local fiber norm. A proof must either control
+those conditional channels or demonstrate a stronger restriction on
+the genuinely generated space. No continuum mass gap is established.
+
+Diagnostics: scripts/probe_yang_mills_swarm_physical_sector.py.
+Finite original-word gauge cells, nonabelian quaternion frame identities
+and exact Gaussian limiting formulas audit the statements. Finite-cell
+cyclic-space behavior is not promoted to an identity for full Wilson
+L2(SU2) or for its continuum limit.
+
+One diagnostic rigorously distinguishes the spaces in a small finite
+gauge cell: four center-valued plaquette links on each of two time
+slices, with the original plaquette words and temporal dot terms.
+Its static invariant space has dimension32. At beta=log(2)/2, exact
+rational conditional projections generate dimension31 from the vacuum
+and the two single-slice loop sources, certified by rank modulo1000003.
+The matching upper bound is explicit: F=product(all8 spins)/rho is
+static invariant, killed by every Q_i, and orthogonal to every one-slice
+source. Its auxiliary energy is8. Thus this finite example has a proper
+cyclic space, but the removed direction is high energy. It neither
+identifies the full continuous cyclic space nor supplies a low-gap gain.
+
+Verification completed:17 high-level cases PASS (3 complete finite
+gauge-cell operator laws,1 exact rational cyclic-rank certificate,
+6 nonabelian exterior-frame checks,3 original magnetic/longitudinal
+mode checks and4 exact one-link source-leakage identities). Compilation
+PASS. Parent full analytical audit and independent nonflat-measure
+sections3--7 audit PASS. Maximum frame error is1.78e-15; maximum nonlinear
+independent-time magnetic invariance error is2.14e-14. Four prior
+conditional-overlap artifacts rehashed unchanged. All diagnostic
+processes have completed; no dependent background process remains.

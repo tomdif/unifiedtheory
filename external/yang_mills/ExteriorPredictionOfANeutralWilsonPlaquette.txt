@@ -1,0 +1,510 @@
+How much of a centered Wilson plaquette is determined by distant links?
+18 November 2026. Analytical calculation on the matched homogeneous SU(2)
+Wilson four-tori. The coupling is b, the lattice spacing is a, and the
+physical period is held fixed when taking the mesh limit. The quantitative
+input is the local rooted-curvature Ward and pressure estimate in
+GrowingDistanceNeutralPlaquetteEstimate.txt. No mass gap is assumed.
+
+Put Q_p=b(s_p-E s_p), s_p=1-Tr U_p/2. Consider a spatial 12-plaquette
+based at the origin. Free all positive edges whose base lies in the
+coordinate cube of sup radius r about the origin, and let E_r denote
+the sigma algebra of EVERY remaining link. Define M_p=E[Q_p | E_r].
+For sufficiently large b and r_0<=r<=b^(1/20000),
+
+           c r^(-4) <= ||M_p||_2 <= ||M_p||_4 <= C r^(-4).             (1)
+
+For a temporal translate q whose periodic distance d from p exceeds
+D r for a sufficiently large absolute D, free both cubes and retain
+the full complement E_pq.
+Uniformly over such separations,
+
+          c r^(-8) <= E |E[Q_p Q_q | E_pq]| <= C r^(-8).              (2)
+
+Thus even exact integration in BOTH observation boxes leaves an absolute
+residual of the indicated order. The constants are independent of the
+time separation and cutoff on the stated trajectory. These estimates
+preserve the original action and the conditional normalizers. They do
+not assert a pointwise bound for each exterior configuration.
+
+1. A compact variation approximation with a sharp spatial error
+
+Use the full four-dimensional lattice differential d, Hodge Laplacian
+Delta and exact 2-form projection Pi on the infinite unit lattice.
+Let G be the scalar lattice Green function of Delta, acting componentwise,
+and delta the unit 12-face at p. Let chi be a fixed smooth radial cutoff
+equal to one for |x|<=1/8 and zero for |x|>=1/4. Set
+
+         eta=d* [chi(x/r) (G*delta)],  h=d eta,  z=delta-h.
+
+All variations on edges in eta are inside the free cube, with room for
+the short gauge frames and edge-avoiding detours. Direct estimates give
+
+ ||eta||_1<=Cr,  ||h||_1+||z||_1<=C log(2+r),
+ ||Pi z||_2^2=||Pi delta-h||_2^2<=C r^(-4).                         (3)
+
+Indeed Pi delta=d d*(G*delta). For derivatives of orders k=0,1,2,
+the lattice Green bound is C_k(1+|x|)^(-2-k). On the cutoff annulus
+derivatives of chi cost r^(-1) per order. Outside the inner cutoff
+the difference has size O((1+|x|)^(-4)); the square summed beyond
+radius r/8 costs O(r^(-4)). Inside, the singularity is harmless on
+the lattice and the absolute sums give the other bounds.
+
+For later use, uniformly in direction as |x| tends to infinity,
+
+ Pi_(12,12)(x) =
+ [1-2(x_1^2+x_2^2)/|x|^2]/(pi^2 |x|^4) + O(|x|^(-5)).              (4)
+
+One way to verify all these Green estimates is to split the Fourier
+cube into smooth dyadic annuli about zero and a smooth complement.
+The symbol of Delta is W=sum_(i=1)^4 (2-2cos k_i). A multiplier of
+order m on the annuli, whose derivatives of order j are O(|k|^(m-j)),
+contributes at scale l=2^(-k) a bound C_N l^(4+m)(1+l|x|)^(-N) by
+integration by parts along a maximal coordinate. Summing with N>4+m
+gives the stated Green bounds for differentiated 1/W. For (4) the
+symbol is (D_1+D_2)/W. Subtract its homogeneous leading term
+(k_1^2+k_2^2)/|k|^2 near zero. The remainder has order at least one.
+Away from the origin the inverse transform of the leading term is
+-(partial_1^2+partial_2^2)[1/(4 pi^2 |x|^2)]; smoothly cutting it
+off at large Fourier frequency changes its far-field expansion by a
+rapidly decreasing error, by integration by parts. This proves (4).
+
+2. Upper bound against the complete exterior
+
+Use a common rooted color frame for the needed plaquettes and write
+B_p^A=sqrt(b) Im(U_p)^A in that frame. Put B^A(g)=sum g_s B_s^A.
+The local Ward formula, equations (3)-(4) of the growing-distance
+note, allows a factor Y from the exterior E_r. Each varied link is
+interior, so its derivative of Y is zero. The error estimates also
+hold for Y in L^(4/3) at the cost ||Y||_(4/3): their other factors
+are bounded in L^4 by the strict-cell moments of every fixed order.
+This follows directly by Holder on the local variation errors before
+the integration. Conditional Haar integration permits measurable Y.
+
+For fixed color A, expand 2 B^A(h) B_p^A-B^A(h)^2 and apply the
+Ward formula to its two terms. In the first the formal derivative
+is h_p; in the second it is ||h||_2^2. Consequently
+
+ |E[ ((B_p^A)^2 - B^A(z)^2 - (2h_p-||h||^2)) Y]|
+                  <= C r^3 log(2+r) b^(-1/2) ||Y||_(4/3).             (5)
+
+Each frame discrepancy uses O(r^2) plaquettes, eta has coefficient
+sum O(r) and the remaining linear test costs at most O(log(2+r)).
+All axes and paths can be rooted inside the free cube. Subtracting
+means removes the deterministic contact exactly.
+
+Write epsilon=b^(-1/240)(log b)^(1/4). The fixed-degree quantitative
+Wick formula in the growing-distance note holds for the eighth moment
+at any tuple with diameter <=b^(1/16), with a uniform C epsilon error.
+Summing the errors for B^A(z) costs its eighth power of the coefficient
+sum. Its Gaussian variance is ||Pi z||^2, hence
+
+  E[B^A(z)^8] <= C [r^(-16)+epsilon log(2+r)^8].                      (6)
+
+Thus ||B^A(z)^2||_4<=C r^(-4) on the indicated range. Passing from
+b s_p to sum_A (B_p^A)^2/2 costs O(1/b) in L^4 by the exact identity
+2s_p=|Im U_p|^2+s_p^2 and the uniform price moments. Use (5) after
+centering, L^p contraction of conditional expectation and (6) to prove
+the upper bound in (1).
+
+3. A gauge-invariant observation outside the cube
+
+Let S be a small cube of side proportional to r centered at 3r times
+the unit time direction. Choose its relative width fixed and small
+enough that the numerator in (4) is >=1/2 throughout. Give each 12-face
+based there coefficient g_x=r^(-2), and all others coefficient zero.
+Then ||g||_2<=C, ||g||_1<=Cr^2 and
+
+       c r^(-2) <= A_r=<Pi delta,g> <= C r^(-2).
+
+There are order r^4 faces and (4) has a uniform sign on this region.
+Choose a root inside S and paths INSIDE S for bringing these faces to
+that root. With B(g) now a three-color vector, define the exterior
+readout
+
+                D_p=|B(g)|^2/2-(3/2)||Pi g||^2.
+
+It is invariant under all site gauges and depends only on retained
+links. For calculations involving the central plaquette, connect that
+single plaquette to the same root using a path of length O(r).
+No internal path used for that calculation changes the definition of
+D_p. Rooted Wick comparison from the growing-distance note applies
+with a common enlarged box of radius C b^(1/16).
+
+The L^8 norms of D_p are bounded uniformly: for 16 B(g) factors
+Wick moments are bounded by ||Pi g||<=C, and the aggregate error is
+O(epsilon r^32)=o(1). For any exterior test Y outside the enlarged
+Ward box the same local pairing computation gives
+
+ |E[Q_p D_p Y] - c_r E Y| <= C epsilon (1+r)^4 ||Y||_4,
+                   c_r=(3/2) A_r^2.                                   (7)
+
+Specifically, replace each first rooted B by its compact exact-form
+approximation in the upstream (6), bounding the L^2 replacement times
+the remaining polynomial and Y by Holder. Apply the exact-form Ward
+formula before moving to the next pair. This gives Wick's formula for
+the local two- and four-point functions with the unsimplified mark Y
+on both sides. The two g factors cost O(r^4) in coefficient sums.
+The shift b E s_p-3/4 and the scalar-price remainder obey the upstream
+mean and single-face moment bounds. The Gaussian mean of D_p is zero.
+Pairing across the two squares gives exactly c_r. No statistical
+independence of the enlarged box and Y is assumed.
+
+With Y=1, (7) is at least c r^(-4) on the stated range. By the tower
+property E Q_p D_p=E M_p D_p. Cauchy-Schwarz and the bounded second
+moment of D_p give the matching lower bound in (1).
+
+4. Two disjoint boxes at physical separation
+
+Given E_pq the interiors are conditionally independent, since no
+Wilson plaquette contains a free edge of both boxes. The single-box
+conditional mean only depends on its immediate collar, by the same
+finite-range action. Thus E[Q_p Q_q | E_pq]=M_p M_q exactly. The
+L^2 norm of the product is <=C r^(-8) by (1). To get the lower
+bound on its L^1 norm, use a copy D_q of the exterior readout near
+q. Both readouts are exterior to BOTH cubes. If d>C b^(1/16), apply (7) first with
+Y=Q_q D_q (uniform L^4 by Holder) and then at q with Y=1. This gives
+
+   E[M_p M_q D_p D_q]=c_r^2+O(epsilon(1+r)^4) >= c' r^(-8).
+
+Here epsilon r^12->0. The product D_p D_q has bounded L^4, by their
+individual L^8 bounds. Truncate the product at absolute size T, a
+large FIXED constant. The omitted pairing is at most
+||M_p M_q||_2 ||D_p D_q 1_{|D_p D_q|>T}||_2 <= C r^(-8)/T.
+The retained pairing is at most T E|M_p M_q|. This proves (2).
+
+For D r<=d<=C b^(1/16), use the quantitative eight-point Wick
+formula on a common enlarged box, comparing the rooted gauges for
+the four neutral squares by joining their roots and using fillings
+of O(b^(1/8)) faces. Equivalently choose the root paths by joining
+the two local trees; their common conjugations cancel in each scalar
+square. The coefficient cost of all eight factors is O(r^8); fixed
+color sums only change the constant. Thus the total absolute error
+from the corresponding four Gaussian Wick squares is O(epsilon r^8),
+which is o(r^(-8)). This includes centering at the true means of
+Q_p,Q_q and replacing the price by its imaginary-vector square:
+the one-face mean error is O(epsilon^2), the price remainder O(1/b)
+in every fixed moment, and the exterior readouts have bounded moments.
+The Wick expectation disconnected between the two clusters is c_r^2.
+To bound all cross pairings assign vertex weights r^(-2) to each
+occurrence of the single-face field and 1 to each shell field B(g).
+Within a cluster the only surviving local pairs connect the two
+different Wick squares; each costs at most C times the product of
+weights. Each cross pair costs at most C(r/d)^4 times that product,
+by the Green bound O(d^(-4)) and ||g||_1<=C r^2. A connected-across-
+clusters pairing has at least two cross pairs since each cluster
+contains four fields. The magnitude of all such terms is bounded
+by C(r/d)^8 r^(-8), smaller than c_r^2/2 for sufficiently large D.
+The same fixed truncation therefore proves (2) on this range also.
+
+For D r<=d<=b^(1/20000), the unintegrated signed covariance is of
+order d^(-8), by the actual growing-distance 12-plaquette estimate.
+The ratio of signed to absolute mean of the exact two-box estimator
+is consequently of order (r/d)^8. For independent direct importance
+sampling of that estimator the optimal second moment divided by the
+squared mean is of order (d/r)^16: Cauchy-Schwarz bounds the second
+moment below by the squared absolute integral, with equality for
+sampling proportional to the absolute density. This identifies how the
+cost changes as the box radius is varied on the controlled scales.
+
+One consequence for a fixed physical separation t>0 is
+|E Q_p Q_q|<=C r^(-8), but also that summing the absolute values of
+the exact conditional correlations cannot improve this order, even
+if t is increased while the two local calculations stay separated.
+For a target order a^8 exp(-m t) appropriate to two a^(-4) insertions,
+the gap between these estimates is already large at fixed t. As r
+varies here the physical box width a r tends to zero. An exponential
+bound would require control of correlations BETWEEN the exterior
+readouts, or interior integrations on vastly larger scales. Iterating
+the fixed-box absolute estimate treats this surviving field as if it
+had been integrated out. The calculation provides no positive m for
+the interacting continuum transfer.
+
+5. What can already be iterated
+
+The observable M_p at radius r is supported on the immediate boundary
+collar by the original Markov property. Between any two disjoint boxes
+its signed correlation with the other conditional mean exactly equals
+the original plaquette correlation. For nested boxes at the same center
+write M_r for this boundary observable. Then E[M_r|E_s]=M_s for s>=r.
+It follows from (1) that throughout the proved scaling window
+
+       ||E[M_r|E_s]||_2/||M_r||_2 <= (C/c)(r/s)^4.
+
+Thus for any fixed scale multiplier L>(2C/c)^(1/4) the actual
+surviving conditional mean contracts by at least a factor of two at
+each admissible enlargement r -> Lr. These are successive estimates
+on the same observable and they can be iterated. This prices order
+log b changes of scale. The analogous uniform loss on every SINGLE
+added lattice layer is false in this window. In fact the ratios
+||M_(j+1)||_2/||M_j||_2 are at most one and their product from
+j=r to 2r-1 is bounded below by c/(16C). At least r/2 of them are
+at least exp[-2 log(16C/c)/r]. This also follows from the orthogonal
+reverse-martingale variance differences.
+
+For a single physically normalized source a useful sufficient next
+inequality is ||M_r||_2<=C r^(-4)exp(-m a r) at radii through
+separations t/a, with uniform constants. Two disjoint conditioning
+boxes and Cauchy-Schwarz would then yield an exponential bound after
+the a^(-4) source calibration at each end (using, for example,
+r=floor(t/(4a))). For a full gap the corresponding estimates are
+needed on a separating family of physical sources. The proved
+multiplicative radii end while a r still vanishes. Extending only a
+power law through larger radii would still allow a massless channel.
+
+6. Reconstructing the leading conditional mean using only boundary links
+
+For an explicit boundary formula, use a cubical cell complex D of
+radius r about the marked face. Free the edges of D except those in
+its boundary subcomplex, and keep all boundary and outside edges.
+The estimates above apply with this convention by the same margins.
+Use relative real cochains, identified with cochains of D vanishing
+on boundary cells. Write d_D for their coboundary and d_D^* for its
+adjoint. In degree two let h be the orthogonal projection of u=delta_p
+onto im d_D, extended by zero. A relative one-cochain extended by
+zero has the same curl on the full lattice: every exterior face
+meeting D can share only a boundary edge with it. Thus h=d eta on
+the full lattice for a relative one-cochain eta.
+
+Relative H^2(D,boundary D)=0. The orthogonal residual z=u-h thus
+has z=d_D^* zeta for a relative three-cochain zeta on interior
+faces. These equations have solutions satisfying
+
+ ||eta||_2+||zeta||_2<=Cr,       ||eta||_1+||zeta||_1<=Cr^3.
+
+For example take minimum-norm solutions. The nonzero singular values
+of these relative differentials are >=c/r. The cube is the tensor
+product of the four relative interval complexes: in one dimension d
+is the difference from interior vertices with zero endpoints to all
+interval edges. Its nonzero squared singular values are
+4 sin^2(pi k/(2n)) for k=1,...,n-1 on an interval of n edges; the
+constant edge cochain has eigenvalue zero. The Hodge Laplacian on
+each tensor degree is the sum of the four one-dimensional Laplacians.
+This gives the bound (and the sole relative harmonic degree is four).
+There are O(r^4) coefficients. Now extend zeta by zero and put
+
+      g=z-d^* zeta,    sigma_r^2=||Pi g||_2^2.
+
+Only faces in the boundary subcomplex can support g: on interior
+faces the two adjoints agree, and no other exterior face belongs
+to a three-cell in the support. Since Pi kills d^* zeta,
+Pi g=Pi u-h. As im d_D lies inside im Pi, h is also the best
+relative exact approximation to Pi u. The compact trial in (3)
+gives sigma_r<=C r^(-2). The exterior test from section 3 gives
+the reverse bound: h vanishes on its sites, ||g_test||_2<=C
+and <Pi u,g_test>>=c r^(-2). In particular sigma_r is a strictly
+positive, computable deterministic normalization for all large r.
+
+Choose a boundary root and paths entirely in the boundary for the
+faces of g. They can be chosen simple and of length O(r) by unfolding
+the finitely many boundary facets. Many different paths can use the
+same edge; the estimates sum the absolute stencil coefficients and
+require simplicity only for each individual path. Bring interior
+plaquettes to the same root within D.
+Let B_boundary(g) be the resulting three-color vector and M_D the
+exact centered conditional mean of Q_p for the present free edges.
+Then
+
+ || M_D - (|B_boundary(g)|^2 - E|B_boundary(g)|^2)/2 ||_4
+                         <= C r^8/sqrt(b) = o(sigma_r^2).               (8)
+
+Indeed apply the compact Ward calculation (5) to this eta,h,z.
+Only the free edges are varied; the axis at a varied edge may
+use a detour avoiding that edge, including retained data. All
+relevant rooted paths have length O(r) and fillings of O(r^2)
+faces. An exterior test has derivative zero on each such variation.
+The coefficient sums in eta,h,z are O(r^3), so the accumulated
+Ward error is O(r^8/sqrt(b)) in L^4 duality. Bianchi on each cube
+gives ||(dB)_c||_k<=C_k r^2/sqrt(b) for fixed k, as follows by
+comparing its six face frames to the rooted frames and expanding
+the ordered cube identity. Therefore ||B(z)-B_boundary(g)||_8
+<=C r^5/sqrt(b) by pairing with zeta. Each vector is bounded in
+L^8 by C r^3 using the one-face moments. Squaring and centering
+costs at most C r^8/sqrt(b). The squared boundary expression is
+already exterior-measurable. The price-to-curvature error is O(1/b).
+This proves (8) with the genuine boundary of the cube.
+
+The normalized law, including the size of the prediction, follows:
+
+   2 M_D/sigma_r^2  converges in law to  chi-square(3)-3,
+   ||M_D||_2 / sigma_r^2 -> sqrt(3/2).                                 (9)
+
+Here r may grow through the stated window. For clarity, fixed-degree
+moment estimates with a growing coefficient sum should not be used
+to claim convergence of ALL moments at the same power of b. Instead
+put W=B_boundary(g)/sigma_r and use its characteristic function.
+For each face use the compact exact-form approximant Pi(I-M^R)delta
+from the growing-distance note, R=floor(b^(1/16)), M=I-Delta/16.
+After summing, W differs in L^2 from that exact-field test divided
+by sigma_r by O(epsilon ||g||_1/sigma_r)=O(epsilon r^5)=o(1).
+The deterministic covariance of that test with W differs from the
+unit identity by at most C R^(-2)||g||_1^2/sigma_r^2=o(1), using
+the Fourier sup estimate. For the Ward test exp(i t.W), its exact
+derivative is the exponential times i times the derivative of t.W.
+Its modulus is one. The variation errors on each compact t set are
+O_t(R^3(1+||g||_1/sigma_r)^2/sqrt(b))=o(1). Thus for each color j
+
+    E[W_j exp(i t.W)] = i t_j E[exp(i t.W)]+o(1)
+
+uniformly on compact t sets. Integrating the resulting first-order
+equation for the characteristic function on lines from zero gives
+the standard three-color Gaussian limit. The two- and four-point
+Wick estimates for W have error O(epsilon r^20)=o(1) for degree
+four, so the mean and variance of |W|^2 converge as well. Use (8)
+to obtain (9).
+
+At fixed positive physical separation, two such normalized boundary
+predictors converge jointly to independent copies of the centered
+chi-square. Apply the characteristic-function argument for one
+local group with the exponential for the other group as a bounded
+exterior mark, then apply it to the second group. The same exterior
+Wick expansion at degree four per group gives convergence of the
+mixed second moment of the normalized predictors. In particular
+these random variables retain nonzero fluctuations on each Euclidean
+sample even though their separated signed pairing tends to zero.
+In this normalization reflection gives zero limiting OS norm for
+a single centered positive-time mark with its mirror separated.
+The physical plaquette normalization may be much larger, and (8)
+alone does not pay such a factor.
+
+7. The leading variance and the ordinary forward-edge convention
+
+There is a geometric constant C_cube>0 in the deterministic quantity
+of section 6. For a cube [0,n]^4 of even side n, take the 12-face
+based at (n/2,...,n/2); moving it a bounded number of sites has the
+same limit. Write sigma_n for the relative-cube normalization. Then
+
+    n^4 sigma_n^2 -> C_cube =
+       - sum'_(k in Z^4, v in {0,1}^4) (-1)^(v_3+v_4) L(2k+v),
+    L(y)=[1-2(y_1^2+y_2^2)/|y|^2]/(pi^2 |y|^4).                     (10)
+
+The singular term k=v=0 is omitted; group all v at each k before
+summing k. To verify, put K(x)=Pi_(12,12)(x), K(0)=1/2. The
+relative projector onto im d_D is d_D d_D^* Delta_D^(-1) in degree
+two. Its diagonal 12-to-12 block on this translated grid is
+(Delta_1+Delta_2)Delta_D^(-1). Along directions 1,2 a 12-face
+lives on edge midpoints, with the even reflection condition on
+the interval edge cochains. Along directions 3,4 it lives on
+vertices with zero boundary values and odd reflection. This
+follows from the one-dimensional relative difference of section 6:
+the edge Laplacian is d d^*, the vertex Laplacian d^* d. Tensor
+products separate the four directions. For this diagonal block
+off-orientation entries are not needed.
+
+Let x_i be the respective midpoint or vertex coordinate of the
+marked face, namely n/2+1/2 for i<=2 and n/2 for the others.
+The reflected periodic image formula for <u,h> uses K at the
+displacements 2n k_i+2 v_i x_i, with the signs in (10).
+For a direct justification first add a mass mu^2>0 to the Green
+denominator. Even or odd extension in the four interval coordinates
+solves the relative difference equation by periodic convolution
+of the image sources; differentiating in directions 1,2 preserves
+the parity. The massive sums converge at fixed n. The dyadic
+bound in section 1 applies uniformly in mu to two further
+differences of the kernel, giving C(1+|y|)^(-6): on each Fourier
+annulus the symbol (D_1+D_2)/(W+mu^2) and its derivatives satisfy
+the order-zero bounds uniformly. For |k|>=4 the two alternating
+image sums in directions 3,4 telescope to differences over distances
+O(n), so a whole image group costs at most C n^(-4)|k|^(-6).
+This permits first mu -> 0 and then n -> infinity in the grouped
+series after multiplying by n^4. The term without reflection or
+translation is the infinite-volume self-pairing K(0); subtracting
+<u,h> from this gives sigma_n^2. For every remaining fixed image
+use (4) to obtain (10). The earlier lower bound sigma_n>=c n^(-2)
+ensures C_cube is strictly positive.
+
+In particular the leading variance is stable upon adding or removing
+a bounded number of boundary layers. The set of free forward edges
+in the original sup-radius-r convention lies between the free relative
+edges of two concentric cubes of even sides n_-,n_+=2r+O(1).
+Conditional means on these nested exteriors are orthogonal Hilbert
+projections. By (9)-(10) the squared L^2 norms for the two relative
+cubes are both asymptotic to (3/2) C_cube^2 (2r)^(-8), so their
+squared L^2 distance is o(r^(-8)). The same is true for the
+intervening forward-edge projection and each endpoint projection.
+It follows that, also in the original conditioning convention, as
+r tends to infinity through the stated range with b,
+
+        2 (2r)^4 M_p/C_cube  ->  chi-square(3)-3 in distribution,
+        (2r)^4 ||M_p||_2 -> sqrt(3/2) C_cube.                          (11)
+
+For r and Lr both tending to infinity in the controlled range, with
+fixed L>1, the normalized conditional-mean contraction on enlarging
+the box therefore tends to L^(-4). At two fixed positively separated
+physical marks the normalized pair of predictors in (11) converges
+to independent copies; their product is uniformly integrable by (1).
+Thus even the leading constant of the absolute residual in (2) there
+is fixed by the two chi-square laws. Their signed product has zero
+limiting mean in this normalization. Its much smaller residual at
+physical field normalization is the term needed for the mass question.
+
+8. Testing the proposed physical-radius criterion beyond the power law
+
+There is a calculation at fixed PHYSICAL radius R which distinguishes
+the missing estimate from our result. In a continuum Gaussian
+comparison let A_1,A_2 be independent four-dimensional free scalar
+potentials of mass m>=0 in each of three colors and
+B=partial_1 A_2-partial_2 A_1. For the centered half-square Q of
+the three curls at the center of a 4-ball, condition on the potentials
+outside the ball. Define the prediction by mollifying each curl
+strictly inside the ball, Wick subtracting its variance, then taking
+the point limit AFTER conditioning. Only separated or conditioned
+quantities are used here. The prediction has exactly the law
+
+                 [v_m(R)/2] (chi-square(3)-3),
+  v_m(R)=m^4 K_2(mR)/[16 pi^2 I_2(mR)],   v_0(R)=1/(pi^2 R^4).      (12)
+
+To derive it, the Gaussian Markov property follows by completing the
+quadratic form integral (|grad A|^2+m^2|A|^2) at fixed boundary data:
+the independent zero-boundary residual has the Dirichlet covariance.
+The covariance of the predicted scalar potential is the difference
+of the full and Dirichlet Green functions. In normalized spherical
+harmonics Y_(l,j) on S^3 this difference at radii u,v<R has coefficients
+
+     [I_(l+1)(mu)/u] [I_(l+1)(mv)/v] K_(l+1)(mR)/I_(l+1)(mR).
+
+Indeed the radial fundamental solutions are I_(l+1)(mu)/u and
+K_(l+1)(mu)/u. Their Wronskian is -1/u^3, fixing the coefficient
+of the full Green function by the radial source jump. The displayed
+regular correction enforces the zero-boundary condition. For one
+gradient in each argument at the center only l=1 contributes;
+I_2(mu)/u~m^2 u/8 and the four normalized harmonics are
+sqrt(2) n_i/pi. The variance of one predicted scalar derivative
+is therefore m^4 K_2(mR)/(32 pi^2 I_2(mR)). The two independent
+derivatives in the curl double it. Squaring a Gaussian after
+conditioning and subtracting its full variance leaves the square
+of its predicted mean minus the variance of that mean. This also
+justifies the mollifier prescription and yields (12).
+
+At small mR the massive prediction has the same leading R^(-4)
+as the massless one. At large mR, K_2(mR)/I_2(mR)~pi exp(-2mR);
+the normalized L^2 prediction contracts between R and R+h by a
+factor tending to exp(-2mh) for fixed h>0. For m=0 that ratio
+instead tends to one. The rate 2m is the true lower two-particle
+threshold for the neutral square in this example. This computes
+the large-radius observable in a comparison theory only.
+
+For the actual marked Wilson cores one sufficient physical target
+can be stated without guessing the scaling dimension of each source.
+Take the centered time-difference core if constant phase components
+are present. Enclose each fixed core mark and its spacetime support
+in a ball or cube of fixed radius. Let A_F(R) be the ordered upper
+limit (mesh first, then period) of the L^2 norm of its fully
+calibrated conditional mean after integrating a radius-R
+neighborhood of its location. Suppose A_F(R_0)<infinity and that
+for sufficiently large R on the sequence R_0+jh one has
+ A_F(R+h)<=rho A_F(R), with fixed PHYSICAL h>0 and rho<1 common
+to the core. Radius thresholds and initial finite constants may
+depend on F provided the sequence starts at a finite bound. By
+the spatial range of the Wilson action, conditioning two disjoint
+radius-R interiors gives independent interiors with the original
+boundary laws. Apply Cauchy-Schwarz to the two surviving means
+at reflection-related placements separated by t, taking R to be
+the largest permitted radius below t/2 minus a fixed support and
+boundary margin. Passing to the ordered limits bounds the continuum
+heat Gram by D_F exp[-t log(1/rho)/h]. For any lower positive
+energy m'<log(1/rho)/h, its spectral weight below m' must vanish
+by multiplying the bound by exp(tm') and letting t grow. Density
+gives the corresponding gap on the centered space. This step uses
+the calibrated sources themselves. The estimates (1)-(11) apply
+to the bare single plaquette at vanishing physical radii, leaving
+both the physical-radius ratio and its general-source control open.

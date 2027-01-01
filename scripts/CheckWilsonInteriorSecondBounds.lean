@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonInteriorSecondBounds
+
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.transport_powers
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.projected_second
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.shorter_force
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.frozen_force
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.color_product
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.gaussian_square
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.coefficient_normalization
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.fixed_stencil
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.corrected_square
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.orthogonal_correction
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.separated_predictions
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.exterior_charge
+#print axioms UnifiedTheory.Audit.WilsonInteriorSecondBounds.finite_covariance_lower

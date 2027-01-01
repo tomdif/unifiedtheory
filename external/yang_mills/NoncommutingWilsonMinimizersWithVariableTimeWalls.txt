@@ -1,0 +1,361 @@
+Noncommuting Wilson minimizers with variable temporal walls
+18 November 2026. Finite-volume analytical result.
+
+Keeping the spatial collar and temporal transport links equal to the
+identity, the two temporal walls can prescribe any sufficiently small
+configuration on any two distinct interior time slices of the unique
+global minimizer. In particular its two spatial plaquettes based at a
+single vertex can have noncommuting holonomies. The true two-block
+conditional regret at that configuration is exactly zero. For fixed
+geometry, this noncommutation also occurs for almost every sufficiently
+weak actual collar in a common frame.
+
+1. The action, the allowed moves, and the pinned result
+
+Use the 5 by 4 by 3 spatial box with all three outgoing spatial links
+at every root; there are 180 variable links per interior time slice.
+In the original case the interior times are 1,...,4. More generally
+write 1,...,n and N=n+1. Freeze the spatial collar surrounding the box,
+all temporal transport links, and the two wall configurations at 0,N.
+Let theta denote those actual frozen links, listed once per independent
+link. The dimensionless action S_theta sums 1-Re U_p on all original
+plaquettes touching a variable. Re is the real quaternion part (half
+of the fundamental trace). Adding a constant depending only on theta
+does not change the results.
+
+The two updates A and B contain all times and all outgoing orientations
+in columns 0,...,3 and 1,...,4 respectively. Their true regret is
+
+ G_theta(U)=2 S_theta(U)
+             -min_(V_A) S_theta(V_A,U_4)
+             -min_(V_B) S_theta(U_0,V_B),
+
+where U_0,U_4 in this formula are the exclusive SPATIAL columns.
+Any global minimizer has G_theta=0 because neither legal conditional
+optimization can improve its already minimal action.
+
+For n=4 with all theta fixed to I, every U satisfies the stronger
+pinned theorem
+ G_I(U)>=(1/2-sqrt(5)/5) sum_e (1-Re U_e),
+with equality of the regret to zero precisely at U=I. See
+Global720LinkConditionalRegret.txt and the Lean theorem
+unconditional_global_720_link_su2_conditional_regret_closure in
+Global720MinPlusConditionalRegretAndAllThicknessSlabAction.lean.
+The pinned result is compatible with the following variable-wall
+construction. For example a positive lower bound in terms of distance
+to the boundary-dependent minimizer still holds for weak collars.
+
+2. The actual global minimizer and its boundary differential
+
+Temporarily keep the exterior spatial collar and temporal transport
+links equal to I. Vary just the 180 spatial links of each wall as
+P_0,P_N in SU(2)^180 near I. At both identity walls the original
+action has unique global minimum I: nonnegative temporal bond prices
+can all vanish only when each spatial link is constant through the
+interior and agrees with its identity endpoints. At I write each
+free or wall link in exponential coordinates. Write u_t for the
+spatial Lie-algebra cochain with 180 three-component entries on
+slice t, and extend it by zero on exterior spatial edges. Let D be
+the oriented spatial plaquette-edge incidence including all touching
+plaquettes with this extension. Up to the same positive factor 1/2,
+the quadratic Taylor term of the full action at the identity is
+
+   sum_(t=0)^(N-1) ||u_(t+1)-u_t||^2
+            + sum_(t=1)^(N-1) ||D u_t||^2.                          (1)
+
+Indeed the imaginary first-order plaquette logarithm is its oriented
+edge sum. A Wilson price is half its squared length to second order.
+Temporal plaquettes with transports fixed to I produce exactly the
+first sum, and the unchanged exterior spatial edges give the
+Dirichlet extension in the second. Wall-only terms are immaterial.
+
+On variations with zero walls the first sum is positive definite.
+The Hessian for all interior variables is invertible. The real
+analytic implicit function theorem applied to their Euler equations
+therefore gives a unique analytic stationary branch near I. It is
+the actual unique global minimizer for all sufficiently small walls:
+for fixed n the configuration space is compact, the identity minimum
+has a strictly positive action gap outside any fixed neighborhood,
+and the action varies uniformly continuously with all frozen links.
+Shrink that neighborhood until the local Hessian is positive definite
+and the implicit branch is the only stationary point there. The same
+argument gives an analytic unique global minimizer for all sufficiently
+small perturbations of ALL frozen links. This is the finite-geometry
+identification used in SmallCollarUniformRegretAndContraction.txt.
+
+The derivative of the minimizing configuration in given wall directions
+is the unique minimizer of (1) with those wall values. The Hessian
+separates the three colors. In each eigenvector of D*D of eigenvalue
+lambda>=0, the time profile satisfies the exact linear recurrence
+
+    (2+lambda) v_j = v_(j-1)+v_(j+1),    1<=j<N.                   (2)
+
+3. Two walls determine any nearby pair of interior configurations
+
+Fix integers 1<=s<t<N. The derivative from the two wall configurations
+to (u_s,u_t) is invertible. For each scalar spatial/color mode write
+kappa=arcosh(1+lambda/2). At lambda>0 the coefficients of v_0 and v_N
+at j are sinh((N-j)kappa)/sinh(N kappa) and sinh(j kappa)/sinh(N kappa).
+The determinant of their two rows at s,t is
+
+            sinh((t-s)kappa)/sinh(N kappa) > 0.                     (3)
+
+At lambda=0 the coefficients are (N-j)/N and j/N, giving determinant
+(t-s)/N>0. Alternatively, a solution of (2) vanishing at s,t is
+zero between them by the positive Dirichlet difference energy, then
+the recurrence propagates the zero values to both walls. This also
+covers adjacent target slices. The domain and codomain dimensions
+are equal.
+
+By the real analytic inverse function theorem, for every fixed pair
+s,t and fixed n>=2, the map from (P_0,P_N) to the two actual minimizing
+slice configurations is a local analytic diffeomorphism at the identity.
+The target configurations can be specified exactly, independently and
+with the original orientation at each free edge. For one target slice
+j, one wall may even remain exactly I: the coefficient of v_0 in
+(2) is strictly positive for every mode at every j<N. The same inverse
+function argument applies with just P_0 variable, for every fixed n>=1.
+
+4. An explicit based pair of noncommuting curvatures
+
+Use the interior vertex v=(1,1,1) at time s. Choose all target links
+there equal to I except the direction-2 and direction-3 links rooted
+at v+e_1=(2,1,1); set them to exp(epsilon i) and exp(epsilon j) in
+the quaternion units. The positively oriented 12 and 13 plaquettes
+based at v then have holonomies exactly A=exp(epsilon i) and
+B=exp(epsilon j). Their common-root gauge-invariant commutator obeys
+
+              1-Re(A B A^(-1) B^(-1))=2 sin(epsilon)^4 > 0          (4)
+
+for small epsilon>0. This follows, for example, by rotating the
+imaginary j axis through 2 epsilon under conjugation by A. Both
+plaquettes have strictly positive price 1-cos(epsilon); neither is
+central. Give the second target slice all identity links, if desired.
+Section 3 provides the two original wall configurations for which this
+pair occurs at the unique global minimizer. Alternatively keep one wall
+exactly I using the one-slice version. Both choices leave the entire
+surrounding spatial collar and all temporal transports exactly I.
+
+Consequently the absolute ratio G_theta/S_theta can vanish on a
+strictly curved genuinely non-Abelian minimum. For the two displayed
+plaquettes the action is already at least 2(1-cos(epsilon)). On the
+specified target slice the configuration has positive distance from
+every spatially flat configuration, including after gauge changes,
+by (4), continuity and compactness. This disproves a wall-independent
+extension of G>=c S with c>0 to all actual temporal walls, even in an
+arbitrarily small open neighborhood of I. It leaves possible estimates
+relative to S_theta-min S_theta, or to the actual minimizing branch.
+
+5. Actual finite-cutoff probability and the size of the effect
+
+On the connected small chart of all independent frozen links from
+section 2 the commutator price at the unique minimizing configuration
+is a real analytic function. Equation (4) shows it is not identically
+zero on that chart, however small the chart is chosen. A nonzero real
+analytic function on a connected open set has a Lebesgue-null zero
+set. Local Haar density is smooth and positive. The original finite
+Wilson marginal on any finite set of links is absolutely continuous
+with respect to product Haar, since the underlying finite-torus
+weight is everywhere positive. Thus for almost every collar in this
+chart the unique true global minimizer has a noncommuting pair at
+the chosen base even if the actual twists of ALL links are sampled.
+By continuity, a small open neighborhood of any PARTICULAR (4)
+example also has commutator price bounded below by sin(epsilon)^4.
+This gives positive probability at every such finite cutoff; there
+is no cutoff-independent lower probability asserted for a fixed
+positive commutator price.
+
+For fixed geometry one can say more about noncommutation with no
+amplitude cutoff. Enclose all touching links in a fixed contractible
+four-dimensional patch, leaving room so that the patch does not
+wrap. Tree gauge there bounds every gauge-fixed edge distance from
+I by a fixed constant times the maximum plaquette chord in the patch:
+each remaining fundamental loop has a filling of bounded size.
+If all face prices are sufficiently small, the frozen data in this
+frame therefore belong to the connected small chart. On the aligned
+homogeneous periodic Wilson trajectory the fixed-patch tail outside
+this event is <=C exp(-c beta) by the single-plaquette exponential
+moment in RectangularWilsonCoversAndPerronSources.txt sections 1-2
+and a finite union bound. The witnessing gauge may depend on all
+patch links; only existence of a gauge for the frozen data is used.
+
+Uniqueness of the conditional global minimizer, its zero regret and
+the based commutator price are preserved by vertex gauges that also
+transform the frozen links. The full union of gauge-translated good
+charts is open. Second countability gives a countable subcover by
+such charts, so the exceptional Haar-null zero sets remain null on
+the union. Hence with probability >=1-C exp(-c beta) in the ORIGINAL
+unweighted matched law, a fixed patch has a unique zero-regret
+minimizer whose displayed based plaquettes do not commute. This is
+a statement about the minimizer selected by the observed exterior;
+a thermal draw inside the patch has a continuous distribution and
+need not equal that minimizer. The argument gives no positive
+cutoff-uniform lower bound on the magnitude in (4) on typical walls.
+
+6. Temporal thickness and the physical limitation
+
+All exact local controllability assertions above hold separately at
+every finite n, with geometry-dependent neighborhoods. Formula (3)
+makes the price of inversion visible: at positive lambda and fixed
+t-s the determinant decays exponentially with N; even at lambda=0
+it equals (t-s)/N. Consequently these arguments give no uniform
+inverse estimate, analytic chart size or fixed-patch probability
+constant as n scales like a physical duration divided by a. The
+existing identity-wall theorem G_n>=S_n/19 remains valid at every
+n on its own boundary data. Neither the controllability of two slices
+nor that pinned action comparison gives a centered spectral contraction
+for the original four-dimensional physical transfer.
+
+7. Size of the minimizing commutator in the stationary Wilson law
+
+There is a quantitative refinement under the stationary, fixed-patch
+rooted Ward estimates of LocalMagneticWilsonAlgebraInEverySlowState.txt
+section 3. These estimates cover joint spatial AND temporal plaquettes.
+They give all fixed moments of three independent centered Gaussian
+two-forms with covariance Pi, the l2 projection onto the closure of
+exact two-forms on the infinite fine lattice. This section concerns a
+fixed n and the stationary Wilson vacuum on the stated weak-coupling
+trajectory; the full periodic matched-law statement in section 5 did
+not require this additional input.
+
+At the chosen interior vertex and time j let A_beta,B_beta denote the
+two based plaquettes of the actual minimizing configuration selected
+by the observed frozen data. On an exceptional exterior without a
+unique minimum one may assign the identity pair when defining the
+observable; any bounded choice there has the same limit. There is a
+deterministic positive definite two-by-two matrix C, depending on
+the geometry, such that jointly and in every fixed polynomial moment
+
+    sqrt(beta) (Im A_beta, Im B_beta)  ->  (X,Y),
+        Cov[(X_i,Y_i),(X_k,Y_k)] = delta_(i,k) C.                  (5)
+
+Consequently the commutator price itself has the nondegenerate law
+
+  beta^2 (1-Re[A_beta,B_beta]) -> 2 det(C) V_3 V_2,                 (6)
+
+where V_3, V_2 are independent chi-square random variables with three
+and two degrees of freedom. Its limiting expectation is 12 det(C).
+
+To prove (5), take a fixed spanning tree of the full contractible
+patch, rooted at the common base of the two marked minimizing faces.
+In this frame every nontree frozen edge is a fixed fundamental loop
+and every tree edge is I. Each loop has a bounded filling by oriented
+actual plaquettes with transports. At first order its logarithm is
+the sum of their oriented, commonly rooted imaginary parts. The
+error is quadratic in the maximum face chord on a fixed small chart:
+one may use the tree gauge for both calculations, since transports
+between bounded alternate paths are products of the same near-identity
+faces. The face-price moments bound that maximum in every fixed Lp
+by O(beta^(-1/2)). Off the chart its probability is O(exp(-c beta))
+by section 5. Thus the scaled frozen-link logs are jointly approximated
+in every fixed Lp, with error O_p(beta^(-1/2)) in Lp norm, by finite
+linear combinations of the scaled rooted actual face variables.
+Here O_p only indicates that the norm constant depends on the moment.
+
+The map from these frozen links to the two imaginary minimizing
+plaquettes is analytic at I with value zero, by sections 2-4.
+Apply the same Taylor estimate to that map. Its derivative has
+identical scalar coefficients in each of the three color components:
+both the minimizing equation (1) and every linearized spatial curl
+act independently and identically on those components. Thus there
+are two finite real two-cochains S_1,S_2 (linear combinations of
+the chosen loop fillings) with
+        C_ab=<Pi S_a,Pi S_b>.
+The common-root Ward moments and compactness of the fixed chart give
+(5). Gaussian moments determine its law. Based curvatures transform
+by conjugation at the root. Tree gauge at that vertex uses the
+identity frame there, so the calculation gives the original based
+vectors and their invariant commutator.
+
+For an explicit strictly positive lower bound on C, write r for the
+distance in ticks from j to the closer temporal wall. For any scalar
+pair z=(z_1,z_2), prescribe at j a cochain supported just on the two
+remote edges of section 4, with values z_1,z_2 in the chosen color.
+The linearized plaquette outputs are precisely z. All eigenvalues
+of D*D are at most 16: Cauchy-Schwarz costs four free letters per
+spatial face, and each spatial edge lies in four spatial faces.
+In (2) the positive response f_k from a unit left wall with the
+other wall zero satisfies f_k>=(2+lambda)^(-1)f_(k-1); reflect time
+for a right wall. Thus the wall cochain needed to realize z has
+norm <=18^r |z|. Extend just this wall cochain by zero to the full
+fine lattice as a finitely supported one-cochain a. It is a legitimate
+test direction for every frozen-link functional. Passing to tree
+gauge changes it by a vertex gradient and leaves the linearized based
+curvatures unchanged. Hence
+   <z_1 S_1+z_2 S_2, d a>=|z|^2.
+Here ||d a||<=sqrt(24)||a||, from four letters per four-dimensional
+plaquette and six plaquettes incident to each edge. Since d a is
+exact, Cauchy-Schwarz proves the positive form bound
+
+                    C >= [24 * 18^(2r)]^(-1) I_2.                  (7)
+
+In particular at the first interior slice the denominator is 7776,
+uniform in n for this linearized covariance estimate. The convergence
+in (5) is only claimed with fixed n.
+
+Finally, the exact quaternion identity 1-Re[A,B]=2|Im A cross Im B|^2
+holds at all angles. Write X as sqrt(C_11) times a three-dimensional
+standard Gaussian and decompose Y into its regression on X and an
+independent standard Gaussian times sqrt(det(C)/C_11). Conditional
+on X, the squared perpendicular length of that independent Gaussian
+has chi-square law with two degrees and is independent of |X|. This
+gives (6), with moment convergence by (5). In particular the typical
+strict noncommutation detected in section 5 can coexist with a price
+of order beta^(-2); it supplies no fixed positive physical excitation
+energy.
+
+The covariance in (5) can also be computed without choosing tree
+fillings. Let D_int send the interior spatial one-cochain, at all
+free ticks, to its complete four-dimensional curl after extension by
+zero. The temporal links and both walls belong to its complement.
+By (1), H_int=D_int* D_int is strictly positive. For an arbitrary
+raw infinitesimal four-dimensional connection a, varying the interior
+by v changes its curvature from da to da+D_int v. Non-touching
+plaquettes are constant in this minimization. The full linearized
+minimizing curvature is therefore (I-Q_int)da, where
+         Q_int=D_int H_int^(-1) D_int*
+is the orthogonal projection onto those interior curls. Since its
+range lies in the lattice exact two-forms, Pi Q_int=Q_int Pi=Q_int.
+For the two selected spatial faces p_1,p_2 this proves the formula
+
+       C_ab=<delta_(p_a),(Pi-Q_int)delta_(p_b)>.                    (8)
+
+In particular each diagonal is at most 1/2, the four-dimensional
+Maxwell single-plaquette variance. The finite correction uses exactly
+the original free links, walls, temporal bonds and all touching
+spatial faces, and is a finite rational matrix in the oriented
+incidence bases. Formula (8) and the lower bound (7) locate the
+entire leading coefficient in an explicit lattice projection problem.
+
+For the original four-slice geometry (8) gives narrow numerical
+enclosures WITH rational error control. Write k for the chosen
+slice and use the base vertex (1,1,1) from section 4. Then
+
+ k=1,4:   0.00204509 < 12 det(C) < 0.00204555,
+ k=2,3:   0.00012047 < 12 det(C) < 0.00012055.                      (9)
+
+The check is scripts/probe_yang_mills_minimizing_plaquette_covariance.py.
+For the infinite-lattice off-diagonal Pi_12,13, in Fourier
+coordinates let U=(sum_l cos p_l)/4. Its averaged real symbol is
+(1-cos p_2)(1-cos p_3)/[8(1-U)]; the sine-product term integrates
+to zero. The displayed fraction is between zero and 1/2, since for
+0<=u,v<=2 one has uv/[2(u+v)]<=1/2. Expand 1/(1-U) through
+degree 2m-1. The omitted integral is nonnegative and at most one half
+the mean of U^(2m), i.e. half the return probability of the ordinary
+4D nearest-neighbor lattice walk. Each integrated term in the finite
+sum equals [P_l(0)-2P_l(e_2)+P_l(e_2+e_3)]/8 using its l-step
+probabilities. Counting interlacings of two independent planar
+coordinate groups gives these probabilities exactly as rationals.
+The checker uses m=90 and each bulk diagonal is exactly 1/2.
+
+For the finite correction it enumerates all 274 touching spatial
+faces, forms the integer 720-dimensional Dirichlet Hessian and solves
+against the two face incidences. Floating point supplies candidate
+solutions only. Rounding them to multiples of 10^(-10), it bounds
+the exact residual in arbitrary-precision integer arithmetic.
+H_int >= (3-sqrt(5)) I/2 > I/3, each target incidence has norm 2,
+and sqrt(720)<27. Thus each computed correction entry has error
+at most 162 times the largest componentwise residual, in the units
+of the rounded linear system. The rational intervals for both
+diagonals and the cross term then enclose 12 det(C). The two pairs
+of equivalent time slices use the original reflection symmetry.

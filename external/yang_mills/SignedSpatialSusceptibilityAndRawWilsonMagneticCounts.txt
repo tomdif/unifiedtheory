@@ -1,0 +1,315 @@
+Signed spatial susceptibility and raw Wilson magnetic counts
+19 November 2026
+
+1. Which signed covariance can be bounded in the actual Wilson law?
+
+Use the homogeneous stationary SU(2) Wilson measure, the packets, and
+the disjoint four-dimensional variation boxes of
+RadialMagneticPacketsAgainstTheWholeWilsonExterior.txt, sections 1-4.
+The fine coupling is b comparable to log(1/a), box radius O(S) with
+S=floor(b^(4/25)), and d_b<=C b^(-3/20) is the error in (1) there.
+Use a regular spatial array with equal translated cells in each direction
+on aligned even periodic spatial tori. An embedded rectangular subarray
+also suffices for the zero-momentum odd bound. Keep spacings even and
+large enough for all spatial midplanes used below to be site planes and
+miss the relevant box supports, including their boundary links.
+
+In each cell put eight disjoint translated or reflected copies of one
+packet, at the orbit of an off-center point under the three coordinate
+reflections about the cell center. Reflect the entire path prescription
+and its box. Define each sign V_(x,e) by its own squared magnetic reading
+relative to its Maxwell median, e in {+,-}^3. Reflections permute the
+eight labels with no change to the reading. This can be done inside
+the guard planes of a regular packing: choose cell spacings even multiples
+of the packing period, put reflecting centers at its symmetry planes,
+and separate octant subboxes by more than twice their support radius.
+Only a fixed number of subboxes is required per cell. All conclusions also
+apply with the same readings regarded just as time-zero Wilson functions.
+
+Let K be the sigma-field outside the union of all subboxes. Set
+t_(x,e)=E[V_(x,e)|K]. Finite-range Gibbs locality makes this a function
+only of the corresponding exterior boundary links. At a finite cutoff
+the conditional integral with those links fixed gives a reflection-
+covariant version of t. The interiors are conditionally independent.
+The earlier radial estimate gives ||t_(x,e)||_4<=C d_b uniformly. All
+these statements apply on the stationary open path by placing any remote
+end weights outside the boxes or taking the finite-period limit.
+
+Put h_x=sum_e sign(e) t_(x,e), with sign(e)=e1 e2 e3. This signed local
+boundary function is odd under each spatial axial reflection through its
+cell center. In particular E h_x=0. For n cells,
+
+          E |sum_x h_x/sqrt(n)|^2 <= E |h_0|^2 <= C d_b^2.        (1)
+
+To prove the sign, sum h over a plane of cells to make A_i on layer i.
+For two distinct layers reflect about their midpoint. Its action maps
+A_i to -A_j. The source and its boundary support lie strictly in one
+of the two spatial half-tori. The second antipodal reflection plane
+also misses both supports; take the shorter periodic displacement.
+Spatial reflection positivity therefore gives E[A_i A_j]<=0. At a site
+reflection this follows directly by conditioning on the tangential
+links on the two fixed planes: the two half measures factor, and the
+expectation of a test times its reflected conjugate is a mean square.
+Spatial half-actions on the cut can be split equally. Sending the
+temporal period to infinity preserves positivity. Dropping the off-
+diagonal terms bounds the variance of the complete sum by the sum of
+the variances of its plane sums. Repeat for lines within a plane, then
+for individual cells. Stationary spatial symmetry gives (1).
+
+There is a bound for ALL spatial profiles, on the periodic coarse grid:
+
+       E |sum_x w_x h_x|^2 <= 8 E|h_0|^2 sum_x |w_x|^2.           (2)
+
+Fix transverse Fourier coefficients on the plane, identical on every
+layer, and call the resulting complex plane readings A_i. Reflection
+positivity gives c_r=E[conj(A_0)A_r]<=0 real for r nonzero (complex
+conjugate the coefficients in the reflected test). Translation invariance
+gives c_r=c_(-r). Positivity of the variance of the uniform layer sum
+implies sum_(r nonzero) |c_r|<=c_0. Thus at EVERY remaining momentum the
+Fourier sum of c_r is at most 2 c_0. Iterating in the three axes gives
+the factor 8 for each normalized Fourier profile; diagonalization by
+translations gives it for arbitrary profiles. Applying the argument
+directly to the boundary functions h is essential to retain d_b^2.
+It also works for complex linear combinations of different local odd
+tests, with their same transverse coefficients on each reflected layer.
+
+The raw sum with t replaced by V has variance bounded below by
+8n(1-C d_b^2) for unit weights per cell. Indeed the expectation of its
+conditional variance is a sum of 1-E t_i^2. Its normalized projection
+on the common exterior is O(d_b), including at zero spatial momentum.
+The same bound holds for prediction from a complete spatial cut beyond
+the boxes. This cancels the previously uncontrolled cross terms without
+assuming independence of the exterior biases.
+
+2. The full distribution of the uncoded spatial count
+
+The following reduction also holds for the reflection-EVEN reading,
+where all the intra-cell signs are +. In fact take any deterministic
+choices of signs s_i among k disjoint packet bits. Form
+
+ W = sum_i (1+s_i V_i)/2,   p_i=(1+s_i t_i)/2,   pbar=k^(-1) sum_i p_i.
+
+With TV the supremum over measurable events and k>=1,
+
+ ||TV(Law(W|K), Bin(k,pbar))||_2 <= C d_b^2.                      (3)
+
+This is a uniform assertion about a raw count over the whole spatial
+volume, including decisions whose threshold or subset of counts depends
+on the lattice spacing. It retains the exterior-dependent pbar. At two
+or more physical times take disjoint variation boxes about all cuts and
+their common exterior. The local conditional probabilities are the same
+boundary functions. The joint conditional law differs from the product
+of the corresponding binomials by at most the sum of individual TV
+errors. This uses the original Wilson path law through the unobserved
+time intervals. In particular, for two counts W_0,W_T at disjoint times
+with the same k, there is the exact signed identity
+
+       Cov(W_0,W_T)/k = Cov(sqrt(k) pbar_0, sqrt(k) pbar_T).       (4)
+
+For general |F|,|G|<=1, define f(p)=E_(Bin(k,p)) F and g similarly.
+Then Cov(F(W_0),G(W_T)) differs from Cov(f(pbar_0),g(pbar_T)) by
+O(d_b^2), uniformly in k, T and both decisions. Formula (4) is exact
+by conditional independence even though its count tests are unbounded
+in the mesh limit. The absolute-error comparison for bounded decisions
+can be passed to that limit at fixed physical separation. It provides
+no finite-cutoff exponential decay in T.
+
+Here is an elementary proof of the probability estimate used in (3).
+Let P be a sum of independent Bernoulli variables with deterministic
+success probabilities p_i, and let e=k^(-1) sum_i(p_i-1/2)^2. Then
+
+                     TV(P,Bin(k,pbar)) <= C e.                    (5)
+
+This weaker form of Ehm's Poisson-binomial estimate is enough. If e
+exceeds a sufficiently small fixed constant, increase C and use TV<=1.
+Otherwise most p_i are in [1/4,3/4] and pbar is also in that interval.
+Interpolate p_i(u)=pbar+u d_i, d_i=p_i-pbar, 0<=u<=1. Let P_u(-ij)
+be the count law with entries i and j omitted, and Delta=delta_1-delta_0.
+In the algebra of convolutions of signed measures the exact derivative is
+
+    dP_u/du = -(u/(2k)) sum_(i!=j) (d_i-d_j)^2 Delta^2 * P_u(-ij).
+
+Indeed the first derivative is sum_i d_i Delta*P_u(-i); subtract the
+average over j since sum_i d_i=0, and note that P_u(-i)-P_u(-j)
+equals (p_j(u)-p_i(u)) Delta*P_u(-ij). Pair the two orders of i,j.
+
+For large k, even after the two omissions split the remaining trials
+into two batches each containing at least c k entries in [1/4,3/4].
+In each such entry an independent fair bit can be used with probability
+1/2, with the remaining branch chosen to give its prescribed p_i(u).
+Conditional on these selectors and remaining bits, the count is a
+translate of a sum of fair bits. The l1 norm of its first difference
+is twice the maximal binomial point mass, at most C/sqrt(1+j) for j
+fair bits. Averaging this bound gives C/sqrt(k) in each batch by the
+binomial lower-tail bound. The convolution of the two first differences
+has l1 norm <=C/k. For bounded k the same claim follows by increasing C.
+Since sum_(ij)(d_i-d_j)^2=2k sum_i d_i^2, integration proves (5).
+Finally ||e||_2<=C d_b^2 by the single-box L^4 bound. This proves (3).
+
+3. A nonlinear physical consequence of spatial reflection
+
+For the signed octants used in (1), k=8n and
+||sqrt(k)(pbar-1/2)||_2 <= C d_b. Comparing binomial laws with the
+same number of trials gives TV(Bin(k,p),Bin(k,1/2))<=C sqrt(k)|p-1/2|:
+use contraction of TV under counting, Pinsker, and the relative entropy
+of k independent Bernoulli trials to k fair ones. Together with (3)
+this gives
+
+        ||TV(Law(W|K), Bin(k,1/2))||_2 <= C d_b.                   (6)
+
+For any |F(W)|<=1, writing f=F-E F, conditional expectation on a full
+future cut at j>C'S ticks therefore has norm <=C d_b after centering.
+The Wilson spectral theorem gives ||1_[0,E](H) f||<=C exp(ajE) d_b.
+In particular every balanced binary decision on the signed count has
+vanishing RELATIVE weight in each fixed physical energy band, uniformly
+in the spatial volume. No random encoding or independent replicas enter
+the measurement. The accuracy here is absolute on bounded tests and
+does not control normalization of arbitrarily rare count events.
+
+For all plus signs the scalar pbar has even reflection parity when
+the eight copies are grouped. The cross terms in the layer proof then
+have the opposite sign. Formula (3) still reduces the actual count to
+this one signed scalar average for every nonlinear decision at every
+fixed physical clock. Its law on the scale k^(-1/2), including its
+autocorrelation at separated times, remains a dynamical question for
+the unmodified SU(2) action.
+
+4. How much information about the actual exterior survives in a scalar count?
+
+For the reflection-even count as well as the signed count, there is a
+volume-independent relative-entropy estimate, with no log(k) loss:
+
+ E chi^2(Law(W|K) || Bin(k,pbar)) <= C d_b^4,
+                  I(W ; K | pbar) <= C d_b^4.                     (7)
+
+Here chi^2(P||Q)=sum (P-Q)^2/Q, and I is conditional mutual information
+in nats. This controls the entire histogram channel, including its many
+possible count values. It is an averaged divergence, with no relative
+probability guarantee on an individual rare exterior. The input beyond
+(3) is the genuine multi-box marked bound (6) of the radial packets note.
+
+For a deterministic list of Bernoulli parameters write p=pbar and, for
+0<p<1, a_i=(p_i-p)/sqrt(p(1-p)), theta=k^(-1)sum_i a_i^2. Necessarily
+theta<=1 since sum_i p_i(1-p_i)>=0. Start with independent Bern(p)
+bits. Product likelihood in the individual coordinates equals
+product_i [1+a_i (Z_i-p)/sqrt(p(1-p))]. The count likelihood is its
+conditional expectation given the count, equivalently its permutation
+average. If e_r is the r-th elementary symmetric function of the a_i,
+orthogonality of centered standardized products under independent
+bits therefore gives the exact identity
+
+          chi^2(P_count || Bin(k,p)) = sum_(r=2)^k e_r^2/binom(k,r).
+
+The linear term vanishes because sum a_i=0. On a complex circle |z|=R,
+the arithmetic-geometric mean inequality gives
+|product_i(1+a_i z)|^2 <= (1+theta R^2)^k. Bound each coefficient by
+the circle supremum divided by R^r and optimize theta R^2=r/(k-r).
+This gives e_r^2/binom(k,r)<=theta^r/Pr[Bin(k,r/k)=r]. For r=k take
+R to infinity; for theta=0 all nonconstant terms vanish. The binomial
+probability in the denominator is at least c/sqrt(1+r): r is a mode,
+its variance is <=r, and Chebyshev puts at least 3/4 of its mass in
+at most 4sqrt(r)+3 integers. Thus chi^2<=C theta^2 for theta<=1/2,
+and always chi^2<=C k^(3/2). At p=0 or 1 the laws coincide.
+
+Return to the Wilson exterior, write z_i=2p_i-1 and g=k^(-1)sum z_i^2.
+On g<=1/16, theta<=(g/(1-g)) and E g^2<=C d_b^4 by the single-box
+L^4 input. On g>1/16 at least h=ceil(k/32) sites have z_i^2>1/32.
+For each specified such subset the mixed second-moment estimate of the
+radial packets note bounds its probability by (C d_b^2)^h. A union
+over the h-sets only increases C, since k/h<=32. For k>=128 this
+probability times k^(3/2) is O(d_b^4) uniformly for sufficiently large b;
+for bounded k use Markov on g^2. This proves the first part of (7).
+The entropy bound follows since KL<=chi^2. More explicitly the averaged
+conditional KL to Bin(k,pbar) is the sum of I(W;K|pbar) and the averaged
+KL of Law(W|pbar) to Bin(k,pbar), by the divergence chain rule.
+
+For mu=E pbar one can also evaluate the cost of replacing the random
+parameter by a fixed one:
+
+ E KL(Law(W|K) || Bin(k,mu)) = k E KL(Bern(pbar) || Bern(mu))
+                                   + O(d_b^4).                    (8)
+
+The error is nonnegative. This is an exact decomposition before bounding
+the first divergence in (7), because the log likelihood ratio between
+the two binomials is affine in W and E[W|K]=k pbar. Since mu is bounded
+away from zero and one, the main term in (8) lies between constants
+times k Var(pbar) by the Bernoulli entropy bounds. For the signed
+octants (1) consequently gives I(W;K)<=C d_b^2. For the scalar count,
+(8) isolates the precisely normalized signed susceptibility still to
+be controlled. Finite information alone cannot imply exponential heat
+decay; the time dependence in (4) remains essential.
+
+5. The scalar process visible at positive physical times
+
+There is an explicit inverse to the observation noise at distinct physical
+times. This identifies which scalar spectrum the unencoded count can see.
+Take k -> infinity on the matched array and use the original homogeneous
+open Wilson path, with each translated reading defined by its own time
+cut and symmetric boxes. Define two real random variables per cut:
+
+   Y_t=(W_t-k mu)/sqrt(k),          X_t=sqrt(k)(pbar_t-mu).
+
+For any fixed finite set of DISTINCT physical times t_l and fixed real
+frequencies z_l, the finite-cutoff characteristic functions satisfy
+
+ E exp(i sum_l z_l Y_(t_l)) = exp(-sum_l z_l^2/8)
+            E exp(i sum_l z_l X_(t_l)) + O_z(d_b^2+k^(-1/2)).      (9)
+
+For sufficiently small mesh the variation boxes for different times are
+disjoint because a S tends to zero. Conditional on their common exterior,
+use (3) and the product over times. For a Bin(k,p) variable the centered
+and scaled characteristic function is, uniformly over 0<=p<=1,
+
+ e^(-iz sqrt(k) mu) (1-p+p e^(iz/sqrt(k)))^k
+   = e^(iz sqrt(k)(p-mu)) exp[-z^2 p(1-p)/2] + O_z(k^(-1/2)).
+
+This follows by the logarithm expansion at one with uniform third-order
+remainder. Replacing p(1-p) by 1/4 costs at most C_z (p-1/2)^2, whose
+mean is O(d_b^2). The surviving phases have absolute value one even if
+the spatial susceptibility diverges. These observations prove (9).
+
+At any one time ||Y_t-X_t||_2<=1/2 by the conditional variance. Thus
+tightness of either family implies tightness of the other. On any
+subsequence with consistent limiting finite-dimensional laws, (9) says
+that the count process has precisely the law of the limiting drift X plus
+independent N(0,1/4) noise at each sampled time, independent of X. This
+is a statement about finite-dimensional laws, not sample-path continuity.
+Conversely, the nonvanishing Gaussian factor determines the law of X
+uniquely if the finite-dimensional laws of Y converge. In the signed
+octant case (1) implies that X tends to zero in L^2, so the count retains
+only independent Gaussian noise at distinct times.
+
+In the reflection-positive reconstruction from STRICTLY POSITIVE observation
+times, this gives an isometry for the scalar count sector. For a product
+of bounded characters at distinct positive times use
+
+   product_l exp(i z_l Y_(t_l))  |->
+          exp(-sum_l z_l^2/8) product_l exp(i z_l X_(t_l)).
+
+Combine repeated times in each product first. In the reflected inner
+product of two such tests the negative and positive observation times
+are disjoint. Integrating the Gaussian noises proves preservation of
+the inner product for the linear map. At every finite set of times
+the linear span of the characters is dense in ordinary L^2 of the
+joint probability law by uniqueness of Fourier transforms. Each Gaussian
+multiplier is nonzero, so every latent character product is in the range
+and the isometry extends onto the entire corresponding scalar OS space.
+Equivalently the equations of the map can first define the pullback OS
+form on latent character products; positivity there follows from the
+Wilson count form. Contractivity of the reflection pairing by ordinary
+L^2 Cauchy-Schwarz gives the claimed density passage. The constant and
+positive time translations intertwine on the dense positive-time tests.
+Where the physical semigroup is strongly continuous, the two reconstructed
+Hamiltonians on these sectors have the same spectrum after vacuum removal.
+
+Thus testing all positive-time functions of this macroscopic scalar count
+reduces to the dynamics of one scalar exterior mean, including the original
+spatially uniform fluctuation. The Wilson law has not yet given an
+exponential bound for that mean, a limit with the required tightness,
+or completeness of this observation sector in the full gauge theory.
+
+Sources: Osterwalder and Seiler, Gauge field theories on a lattice,
+https://doi.org/10.1016/0003-4916(78)90039-8; Werner Ehm, Binomial
+approximation to the Poisson binomial distribution,
+https://doi.org/10.1016/0167-7152(91)90170-V. The finite-cutoff Wilson
+moment and Ward inputs are specified in the opening paragraph.

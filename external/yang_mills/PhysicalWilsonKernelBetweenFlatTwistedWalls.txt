@@ -1,0 +1,563 @@
+The gauge-averaged Wilson kernel between two flat, twisted walls
+18 November 2026. Genuine finite-temperature estimate, one temporal tick.
+
+1. The original physical transfer at the two specified configurations
+
+On a periodic spatial N^3 lattice, N even and >=4, let K_beta be the
+one-tick SU(2) Wilson kernel with all temporal transports integrated,
+acting on gauge-invariant spatial states. Equal coupling beta multiplies
+Re (half the trace) of each plaquette. Let I be the trivial spatial
+wall. On the flat wall C_theta put exp(T theta/N) on each positively
+oriented direction-1 link and I elsewhere, where T^2=-1 and 0<=theta<=pi.
+Spatial half-weights cancel. Write R_beta(theta)=K_beta(I,C_theta)/K_beta(I,I).
+There are constants C,c,beta_0 positive, independent of N, such that
+
+ exp[-beta N^3(1-cos(theta/N))] <= R_beta(theta)
+                  <= min(1, C exp[-c beta N sin^2(theta/2)])         (1)
+
+for beta>=beta_0. In particular the price -log R_beta(pi) is of order
+beta N. At zero twist one also has the genuine non-asymptotic curvature
+
+  (1-C/beta)^2 beta N/4 <= -[log R_beta]''(0) <= beta N             (2)
+
+on a sufficiently large beta tail. The constants in the lower and
+upper bounds in (1) need not agree. These concern the original regular
+physical kernel at specified walls, not eigenvalues in its vacuum law.
+
+Let q_x be the one temporal SU(2) link at site x. Its Haar integral
+at I,I is the ordinary nearest-neighbor three-dimensional O(4)
+ferromagnet with weight exp(beta sum_<xy> q_x dot q_y), |q_x|=1.
+At I,C_theta the only modification is that each positive axis-1
+bond carries the same right multiplication by exp(+/-T theta/N)
+on its second spin. This follows by writing the actual temporal
+plaquette and using Re(a b*)=a dot b. Make position-dependent
+right rotations of all integration variables. They move the whole
+twist to one seam, where the rotation R is multiplication by
+exp(+/-T theta). Sign convention is immaterial. The denominator uses
+the ordinary periodic seam. No other links or orientations are pinned
+inside this single-tick temporal integral. The related conditional
+sheet is in ChatterjeeCenterCriterionAndPinnedWilsonO4Sheets.txt.
+
+For the lower bound in (1), apply Jensen to the distributed-twist
+weight relative to the periodic law. In that law the expectation
+of q_x dot J q_y vanishes by symmetry, for the skew orthogonal
+complex structure J generating this right rotation. Also E q_x dot
+q_y<=1. The expected log weight change on each of the N^3 bonds is
+therefore >=-beta(1-cos(theta/N)). This comparison with a *ratio*
+of true partitions incurs no extensive uncanceled normalizer.
+
+2. Two opposite plane averages in the untwisted spin torus
+
+The input is Froehlich, Simon and Spencer, Infrared bounds, phase
+transitions and continuous symmetry breaking, Theorem 2.1 (1976),
+https://math.caltech.edu/SimonPapers/65.pdf . In our bond convention
+its exponential Gaussian domination says for any mean-zero vector
+field f on the periodic cube
+
+      E exp(sum_x f_x dot q_x) <= exp((f,G f)/(2 beta)),            (3)
+
+where G=(-Delta)^+ on mean-zero fields, independently on four
+components; Delta has symbol -2 sum_j(1-cos p_j). Use the minimizing
+bond field grad Gf in the theorem. This is the exponential version;
+the two-point infrared estimate alone is insufficient for (1).
+
+Write V=N^3, m=V^(-1)sum q, and m_0,m_n for the transverse N^2-spin
+plane means at x1=0,n=N/2. For one scalar component of m_0-m_n
+its variance proxy in (3) is exactly 1/(4 beta N). Indeed the Green
+energy of unit source and sink uniformly spread on the two planes
+is the effective resistance of a length-N ring with N^2 parallel
+edges per bond, n(N-n)/(N^3)=1/(4N). This can also be verified by
+solving for the potential constant on each plane. For any other two
+planes the corresponding energy is <=1/(4N). Averaging differences
+and using convexity of the Green squared norm gives the same bound
+for a plane minus the global mean. Thus for a>0 the probability that
+any one of these fixed four-component differences has norm >=a is
+at most 8 exp(-c beta N a^2), by a union over signs and components.
+In particular E|m_0-m_n|^2<=1/(beta N).
+
+We also need exponential concentration of the magnitude of m. Let
+P remove the constant vector. On a scalar cube ||G||<=C N^2 and
+Tr G<=C V: from the Fourier symbol, frequency shell k has O(k^2)
+indices and each inverse eigenvalue is O(N^2/k^2). Exact unit spin
+length gives ||Pq||^2=V(1-|m|^2). Use a standard Gaussian vector Z
+on four-component lattice fields independent of q and the identity
+exp(h||Pq||^2)=E_Z exp(sqrt(2h)(PZ,q)). By (3), when 2h||G||/beta<1,
+
+ E exp(h||Pq||^2) <= det(I-2hG/beta)^(-2).
+
+Set h=c_0 beta/N^2 with fixed small c_0. Using -log(1-x)<=2x on
+[0,1/2] bounds the log determinant cost by C h V/beta. Exponential
+Markov then gives Pr(|m|<3/4)<=exp(-c beta N) for large beta.
+The variance estimate from (3) also gives E|m|^2>=1-C/beta and
+E[m_0 dot m_n]>=1-C'/beta. For the second claim, translation gives
+E|m_0|^2=E|m_n|^2>=E|m|^2 by Jensen, and subtract half the squared
+plane difference. These bounds refer only to the ordinary periodic
+O(4) law, to which Gaussian domination applies.
+
+3. Hellinger affinity and twist energy
+
+Slice the O(4) model along axis 1. Use its symmetric positive-entry
+plane transfer H including half the in-plane interactions on both
+sides. On the untwisted circle of length 2n=N the two plane arrays
+A,B have density p(A,B)=H^n(A,B)^2/Z relative to the two product
+Haar measures. Simultaneous R-rotation preserves H. The twisted trace
+has one R at its seam; splitting into two half circles gives exactly
+
+          R_beta(theta)=int sqrt(p(A,B) p(A,R B)) dA dB.            (4)
+
+Indeed H^n(B,R^(+/-1)A)=H^n(A,R^(-/+1)B) by symmetry and invariance.
+Either orientation gives the same affinity. This proves R_beta<=1.
+No assumption about a twisted ferromagnet's typical configurations is
+needed to bound the overlap.
+
+For d=2 sin(theta/2)>0 the rotation is isoclinic: |R v-v|=d |v|
+for ALL quaternions v, rather than just vectors in a favorably chosen
+plane. In the periodic law, with probability >=1-C exp(-c beta N d^2),
+|m_B|>=1/2 and |m_A-m_B|<=d/8. This follows from section 2 and d<=2.
+On that event |m_A-R m_B|>=3d/8. The close-plane event for p and its
+rotated counterpart are disjoint. Splitting the affinity by that
+event and applying Cauchy-Schwarz on the two pieces bounds it by
+twice the square root of the failure probability. This proves (1),
+absorbing constants. For beta N d^2 small the bound by one applies.
+
+For the local curvature let I_F be the Fisher information at zero
+of p(A,R_theta B). At finite cutoff the density is positive smooth
+on a compact space, justifying two differentiations. Its square root
+is a unit Hilbert vector; (4) gives -[log R_beta]''(0)=I_F/4. Use the
+statistic F=m_A dot J m_B, with J skew, orthogonal and J^2=-I. Its
+periodic mean is zero by plane exchange. Under rotation of the second
+plane the derivative of its mean has absolute value E[m_A dot m_B].
+Its variance is <=E|m_A-m_B|^2 since m_B dot J m_B=0 and |m_B|<=1.
+The score identity and Cauchy-Schwarz yield
+ I_F >= (E[m_A dot m_B])^2/Var(F) >= (1-C/beta)^2 beta N.
+Jensen's lower bound in (1), equality at zero, gives the other side
+of (2) by Taylor expansion. This local calculation does not infer a
+curvature by differentiating a bound with an uncontrolled prefactor.
+
+4. What the estimate tests in a mass-gap proof
+
+At theta=pi the flat wall is gauge equivalent on the spatial torus to
+a single center seam. Multiplying both spatial endpoint fields by the
+same seam preserves their Wilson kernel: spatial plaquette factors
+and both occurrences in each temporal plaquette have unchanged price.
+Hence K(C_pi,C_pi)=K(I,I) and K(C_pi,I)=K(I,C_pi). In the true spatial
+gauge quotient the four-entry cross ratio of these endpoints is therefore
+R_beta(pi)^(-2). It remains arbitrarily close on open finite-cutoff
+neighborhoods by continuity. The projective diameter of the positive
+one-tick kernel is at least c beta N for large beta,N. Its Birkhoff
+coefficient tanh(diameter/4) is at least 1-C exp(-c beta N).
+Thus taking powers of this single worst-case contraction upper-bound
+coefficient alone supplies no fixed physical decay on O(N) ticks.
+This conclusion needs no proposed continuum construction.
+
+Sections 1-2 of WilsonWindingBridgesAndPinnedPhysicalTransfer.txt at
+the same endpoints show that interior bare winding angles on a slab
+with at least one free spatial cut are nevertheless almost Haar along
+the continuum trajectory. Those observations concern a normalized
+conditional path law. They do not estimate the ratio of the two
+unconditioned endpoint kernel weights. Neither (1) nor interior
+winding screening controls the second eigenvalue at fixed physical
+time in the center-neutral vacuum sector.
+
+5. Sharp thermal width with BOTH walls independently twisted
+
+Write h=sqrt(beta N). Along every sequence beta->infinity, with even
+N>=4 arbitrary, for bounded fixed real A,B,
+
+ K(C_(A/h),C_(B/h))/K(I,I) -> exp[-(A^2+B^2)/2] sinhc(AB),        (5)
+
+where sinhc(z)=sinh(z)/z, with value one at zero. Signed small angles
+are allowed; their individual signs are immaterial after independent
+wall gauge rotations. The convergence holds locally uniformly in A,B.
+Thus the physical kernel normalized by the geometric mean of its two
+diagonal entries tends to sinhc(AB)/sqrt(sinhc(A^2)sinhc(B^2)).
+In particular R_beta(k/h)->exp(-k^2/2). These are finite-temperature
+physical Wilson kernels including all endpoint gauge integrations.
+
+For two walls the distributed twist on the x1 bonds has the form
+q_x dot O q_(x+1), O z=exp(T A/(hN)) z exp(-T B/(hN)), up to reversing
+signs or exchanging walls. The seam rotation is R=O^N. Independent
+wall choices both use flat spatial links, so there is no spatial action
+factor. Equation (4) holds for any such orthogonal R, since the plane
+transfer commutes with simultaneous L and R group rotations. In this
+section a global left rotation acts transitively and freely on the
+unit quaternions, and right multiplications commute with it.
+
+Lower bound. In the distributed-twist formula condition the untwisted
+law on the direction U of the global mean m, a Haar-unit quaternion.
+Zero mean-vector has probability zero, by absolute continuity of the
+finite spin law. The conditional expectation of the sum of all bond
+terms with the skew part of O vanishes exactly by x1 reflection, which
+fixes m and interchanges the two ends of bonds after summation. The
+symmetric part of O-I is O((|A|+|B|)^2/(hN)^2). Conditional on U,
+V^(-1) sum_x E|q_x-U|^2=2 E(1-|m|)<=C/beta, by global left symmetry.
+Thus replacing both spins by U in the *symmetric* part of the exponent
+costs O((|A|+|B|)^2/sqrt(beta)) in its conditional expectation: beta V
+cancels (hN)^2. At U the exponent beta V U dot (O-I)U equals
+-(1/2)|A T U-B U T|^2+o(1) uniformly for bounded A,B and U. Apply
+Jensen conditional on U, then average its Haar distribution. This
+bounds the liminf by the Haar average of exp(-|A T U-B U T|^2/2).
+
+Upper bound. Put D=h(m_0-m_n), Y=m_n/|m_n| and W=Y^* D, where Y^*
+acts by left quaternion multiplication. The zero plane mean is also
+null. Under the ordinary spin law, Y is Haar and independent of W:
+left rotations rotate Y freely and leave W invariant. We will use
+
+      E exp(z dot W) <= exp(|z|^2/8)+o(1)                           (6)
+
+uniformly for z in compact subsets of R^4. For fixed deterministic z,
+(3) and the exact plane resistance give the same bound for D with no
+error. To put the random orientation in its own frame, tilt every spin
+by the common one-site density proportional to exp(b q_x dot e /V),
+where e=1 and b=sqrt(beta). The original FSS theorem allows any common
+one-site prior; hence the component bound on D holds without change in
+the tilted law. Exponential moments of |D| at each fixed parameter and
+all its fixed moments are uniformly bounded under both laws (use the
+four component signs and Holder, or the fixed-dimensional Gaussian
+tail). For any left-invariant scalar function Z of the configuration
+with ordinary L2 norm bounded, its expectation changes by o(1) under
+the tilt. Indeed average the tilted numerator/denominator over left
+rotations. The resulting weight is w_b(|m|)/w_b(1) in [exp(-b(1-|m|)),1],
+where w_b(r) is the Haar average of exp(br U dot e). Its mean deficit
+is at most b E(1-|m|)<=C/sqrt(beta); apply Cauchy-Schwarz using weight
+in [0,1]. This also shows |m|->1 in probability under the tilt. Given
+|m|, the tilted angular law of m is the spherical vMF distribution
+of concentration b|m| oriented along e, so m->e. The plane-minus-global
+mean still tends to zero by (3) with the tilted prior. Consequently
+Y->e in the tilted law. In that law W-D tends to zero in probability
+since D is tight. Uniform exponential integrability justifies replacing
+exp(z dot W) by exp(z dot D) in expectation, uniformly on each compact
+z-set by subsequences or the mean value inequality. Apply the preceding
+invariant-function comparison to Z=exp(z dot W) to obtain (6).
+
+Conditional on Y=U, for any deterministic v the ordinary D therefore
+has MGF <=exp(|v|^2/8)+o(1), uniformly in U and bounded v: v is just
+rotated into the W frame. In the rotated plane law p(A0,R B0), the
+corresponding variable D'=h(m_0-R m_n), conditional on Y=U, obeys the
+same bound via the ordinary conditional law at orientation R U. Both
+angular marginals are Haar. Also Pr(|m_n|<1-eta | U)=o(1) uniformly
+for fixed eta>0 under either law, by the same rotational invariance
+and section 2. Use A0,B0 here to denote plane configurations, to avoid
+confusing them with the real wall parameters.
+
+Let d_U=|U-RU|. If it is positive put v_U=(U-RU)/d_U. Then
+v_U dot (D'-D)=h d_U |m_n|. On the event |m_n|>=1-eta, multiply the
+conditional affinity integrand by the square roots of exp(-b' v_U dot D)
+and exp(b' v_U dot D'), paying exp(-b' h d_U (1-eta)/2), for b'>=0.
+Cauchy-Schwarz and (6) bound the conditional integral by
+ exp(-b' h d_U(1-eta)/2+b'^2/8)+o(1).
+The excluded conditional affinity is o(1). Choose b'=2 h d_U(1-eta),
+which stays bounded uniformly. At d_U=0 simply use one. Since
+h d_U->|A T U-B U T| uniformly, average over U and then let eta->0.
+This gives the matching upper bound. Finally (TU) dot (UT) is uniform
+on [-1,1] for Haar U (conjugation sends T to a uniform two-sphere
+direction), giving the explicit sinhc in (5). Every bound used is
+uniform on compact parameter ranges, or along convergent subsequences.
+
+6. Exact limiting curvature and one-tick spin weights
+
+Normalize the trace of H^N, with H the O(4) spatial plane transfer in
+(4). H is positive semidefinite: its kinetic bond kernel exp(beta x dot y)
+is a positive sum of tensor-power inner-product kernels, the product
+over the plane preserves positivity, and multiplication by half the
+spatial Boltzmann factors on both sides does as well. Its positive
+power is trace class at finite volume. The right SU(2) action commutes
+with H. Accordingly R_beta(theta) is a positive combination of the
+normalized SU(2) characters, or, restricted to the right circle, the
+characteristic function of an integer charge Q. This is a charge in
+the THREE-dimensional spin representation of one Wilson time tick.
+Neither Q nor its spin labels are energies of the four-dimensional
+Hamiltonian. Jensen's lower estimate at zero gives E Q^2<=h^2 by
+Fatou on 2(1-cos(theta Q))/theta^2. With B=0 or A=0, (5) gives
+Q/h converging in law to a standard Gaussian. Lower semicontinuity of
+the second moment gives liminf E Q^2/h^2>=1. Thus, uniformly in even N,
+
+                -[log R_beta]''(0)/(beta N) -> 1.                   (7)
+
+There are no differentiations of an uncontrolled error term in this
+conclusion. More explicitly, put w_l equal to the normalized H^N trace
+in the spin-l/2 isotypic space. Fourier inversion on the circle and
+(1),(5) give the charge local limit
+ sup_j |h Pr(Q=j)-(2pi)^(-1/2) exp(-j^2/(2h^2))| -> 0.
+For |v|<=pi h, R_beta(v/h)<=C exp(-c v^2) by (1). This gives L1
+convergence of the extended-by-zero scaled characteristic functions,
+sufficient for the uniform Fourier error. Character orthogonality also
+gives w_l=(l+1)(2/pi) int_0^pi R_beta(theta) sin(theta) sin((l+1)theta) dtheta.
+For fixed l, dominated convergence therefore yields
+
+             w_l ~ sqrt(2/pi) (l+1)^2/(beta N)^(3/2).               (8)
+
+For (l+1)/h->u finite, h w_l -> sqrt(2/pi) u^2 exp(-u^2/2), by the
+same change of variables and the Fourier transform of the Gaussian.
+The spin scale h and curvature (7) quantify how a temporal wall retains
+a sharp response to a twist after genuine non-Abelian gauge integration.
+They still leave open the propagation of neutral excitations over a
+fixed positive physical time, containing order N temporal steps.
+
+7. Three noncommuting spatial color directions
+
+The sharp curvature (7) allows constant wall fields in ALL three spatial
+directions at once, including noncommuting ones. Let a_i,b_i be arbitrary
+bounded imaginary quaternions for i=1,2,3. Write s=sqrt(beta N), D=N s,
+and put each spatial link of type i equal to exp(a_i/D) on the first
+wall and exp(b_i/D) on the second. Then the true physical one-tick
+kernel relative to K(I,I) tends to
+
+        int_SU(2) exp[-(1/2) sum_i |a_i U-U b_i|^2] dHaar(U).       (9)
+
+This includes genuinely curved cutoff walls. Each wall plaquette is a
+commutator of its two constant link elements. Its distance to I is
+O(D^-2) and its Wilson price O(D^-4); the log cost of all spatial
+half-weights is O(beta V/D^4)=O(D^-2). For a single direction (9)
+recovers (5). The limiting integrand uses one common color rotation
+for all three directions.
+
+Here is how to control the linear current terms under the actual
+untwisted spin law. For a fixed unit left or right multiplication
+generator J and a spatial direction i put
+  Y_i,J = (beta/D) sum_x q_x dot J q_(x+i).
+Its mean is zero by spatial reflection. Differentiating the physical
+single-axis distributed twist at zero, in the variable theta*s,
+gives Var(Y_i,J)=E(q_x dot q_(x+i)) + [log R_beta]''(0)/s^2: the
+second-order action term is minus the mean bond inner product.
+This identity also holds for left multiplication by global symmetry.
+The mean bond inner product tends to one uniformly, since the mean
+squared distance of spins to the global magnetization direction is
+O(1/beta). By (7) the current Y_i,J tends to zero in L2. It has
+uniform exponential moments at every fixed parameter. For parameter
+v use a distributed twist angle per bond arcsin(v/D). Its linear
+term is vY_i,J and its remaining term is bounded in absolute value
+by C_v, since beta V=D^2. The exact twist ratio is <=1 by (4), so
+E exp(vY_i,J)<=exp(C_v). Holder gives the same finite-moment control
+for every fixed finite linear combination, for both signs.
+
+With the two arbitrary walls the bond rotation is exp(L_(a_i)/D)
+exp(-R_(b_i)/D), where L,R are skew left and right multiplication.
+They commute. Let B_i=L_(a_i)-R_(b_i). The exponent change is the
+sum of the corresponding linear currents, plus
+ (1/(2V)) sum_(x,i) q_x dot B_i^2 q_(x+i),
+plus uniform Taylor remainder O(D^-1) for wall parameters in a compact
+set. The linear term tends to zero in probability with uniformly
+integrable exponentials. By spatial averaging the quadratic term
+differs in L1 from -(1/2)sum_i |B_i U|^2 by o(1), where U=m/|m| has
+exactly Haar law. It is bounded. Taking expectations proves (9);
+the same argument along convergent wall-parameter subsequences gives
+local uniformity. There is no assumption that the spins themselves
+are Gaussian, or that the two orbits can be aligned independently
+in the three directions.
+
+8. How much bounded-energy mass can sit near the calculated walls
+
+The pointwise kernel in (9) is sharp even though these fields occupy
+very little of a physical state. Fix an upper bound M on all |a_i|
+in (9), and a sufficiently small absolute kappa>0. Let A be the union
+of all spatial gauge orbits of the per-link chord neighborhoods of
+radius kappa/sqrt(beta) about those walls. There are constants c>0
+and beta_0(M) such that on every sufficiently fine physical torus,
+for every pair of endpoint fields and any interior tick j,
+
+   (K^j 1_A K^(L-j))(x,y) <= exp(-c N^3) K^L(x,y),  0<j<L.         (10)
+
+On A every spatial plaquette has chord distance from I at most
+4 kappa/sqrt(beta)+C_M/D^2, by gauge invariance and the triangle
+inequality for unit quaternions. Choose at least c_0 N^3 disjoint
+spatial 12-plaquettes at fixed widely separated fine anchors. In each
+choose one edge, taking the anchor spacing large enough that no action
+face contains two selected edges. Conditional on all remaining links,
+including the endpoints, these single edges are independent. The
+conditional law of each tested plaquette is a translated vMF law of
+concentration <=6 beta. Its density relative to Haar is <=C(1+beta)^1.5:
+for a concentration t pay a cap of angle (1+t)^(-1/2) in the exact
+one-link normalizer. Such a density gives mass <=C' kappa^3 in the
+tested chord ball on the fine tail, since its Haar volume is O(radius^3).
+Choose kappa small enough to bound this by 1/2. Simultaneous occurrence
+has the stated cost and implies (10) by original conditional integration.
+This estimate already accounts for every gauge transformation and all
+the specified wall parameters. It also controls an arbitrary sequence
+of signed unit-modulus marks supported on A at that tick by domination.
+
+Let M_0=K/lambda=exp(-aH) in the gauge-invariant spatial Hilbert space.
+Taking L=2 and j=1 gives ||1_A M_0||^2<=exp(-c N^3). On the subspace
+P_E=1_[0,E](H), M_0 has inverse norm <=exp(aE), hence
+                    ||1_A P_E||^2<=exp(2aE-c N^3).                 (11)
+Union over the O(N) interior ticks preserves a vanishing bound at
+fixed physical duration. Thus exceptional gauge-inequivalent endpoints
+can make the worst-case one-tick contraction degenerate and yet have
+exponentially small weight in every normalized bounded-energy state.
+A proof still has to control the typical, spatially varying walls
+which support the vacuum and excitations over physical times.
+
+9. The obstruction persists after projecting out ALL electric center flux
+
+Let K_0 be the genuine one-tick kernel on gauge-invariant states also
+invariant under each of the three spatial center seam operations. It
+is the average of K(x,z y) over z in (Z/2)^3, or the corresponding
+positive kernel on the center quotient. Center averaging would identify
+I and C_pi. To test this sector we instead use C=C_(pi/2), which has
+trace zero on its direction-1 winding lines.
+
+For its diagonal entry we first show, uniformly in even N and large beta,
+
+                  K(C,C)/K(I,I) >= beta^(-1) exp(-C_1 N).           (10a)
+
+Indeed in direction 1 the distributed rotation for identical walls is
+conjugation by exp(T pi/(2N)), an orthogonal rotation on R^4 that fixes
+the plane span(1,T) and rotates its orthogonal plane by pi/N. Its
+symmetric part minus I is exactly -(1-cos(pi/N))P_perp. As in section
+5 condition the untwisted torus on the direction U of its magnetization.
+Spatial reflection kills the skew term in the conditional expectation
+of the summed bond exponent. The sum of the inner products of adjacent
+P_perp q's is at most their sum of squared lengths. On |P_perp U|<=b,
+its conditional mean per site is <=2b^2+C/beta by unit length and
+E(sum |q_x-U|^2/V | U)=2E(1-|m|)<=C/beta. For Haar U in S^3 its
+squared radius in a fixed two-plane is uniform on [0,1], by taking
+the direction of four independent Gaussians. Thus choosing b=beta^(-1/2)
+has original probability beta^(-1). Apply conditional Jensen on this
+set, using beta N^3 (1-cos(pi/N))<=C beta N, to get (10a).
+
+For each center image zC the axis-1 seam in the I,zC kernel remains
+a right isoclinic rotation of trace zero; the other seams are central.
+Removing either additional twist can only increase this partition
+function. To check this, slice along the direction of the twist being
+removed: the remaining commuting twists lie within the slices. Their
+possibly non-ferromagnetic in-plane weights still give a positive
+multiplication w. The kinetic transfer between these planes is the
+positive semidefinite w C_kin w, by the positive tensor-power kernel
+exp(beta x dot y) used in section 6. It commutes with the central
+rotation. Inserting the corresponding unitary in its trace cannot
+increase its value. Repeat in the other optional seam direction.
+Consequently K(I,zC)/K(I,I)<=C_2 exp(-c beta N) for EVERY center
+image, by (1) in direction 1. The forward/reverse entries agree after
+projection. Both diagonal entries of K_0 include at least their
+untwisted summands with coefficient 1/8. It follows that
+
+        log [K_0(I,I)K_0(C,C)/K_0(I,C)^2] >= c' beta N             (10b)
+
+on the large-beta tail, uniformly in even N>=4 (adjust constants).
+Continuity supplies the same order on positive-measure neighborhoods
+at each regulator. This proves the projective-diameter obstruction
+for the actual center-NEUTRAL physical kernel. Its bad cross ratio no
+longer relies on two walls identified by projection. Section 8 with
+fixed nonthermal angles also holds near I and C, since both have
+exactly flat spatial plaquettes. The bound in (10b) still concerns
+worst-case entrywise contraction; it leaves the neutral second
+physical eigenvalue open.
+
+10. At fixed physical time the whole-cut comparison fails in the mean square
+
+This part uses the accepted nontrivial relativistic reconstruction and
+ordered Wilson source receipts. It is independent of the flat-wall
+calculation and does not assume a gap. For every FIXED d>0, on that
+mesh-first, then increasing-period construction sequence,
+
+                   Tr_exp(d):=Tr exp(-d H_(a,P)) -> infinity.       (11)
+
+The same holds if d is approximated by positive times tending to d
+along mesh refinement. H is normalized at its true finite-volume
+Perron eigenvalue. The assertion is divergence without a rate in P;
+it gives neither extensivity of log Tr_exp(d) nor massless states.
+Here the large temporal circumference is the original matched physical
+period P. No interchange with the fixed spatial regulator stationary
+limit, and no assumption of continuum trace-class approximability,
+is used in proving (11).
+
+Suppose Tr_exp(d)<=C on an offending ordered subsequence. Take one
+fixed buffered local time-difference source F of nonzero mixed-table
+norm. Let J=A_F/||A_F||_HS be its true two-boundary Hilbert-Schmidt
+vector at the cutoff, with the long return arc on the RIGHT. Three
+inputs are needed, spelled out in OneCutThermalTestingAndPhysicalSpectrum.txt
+sections 1-2, ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt
+section 1, and SingleCopyRotationSingletsAndATimelikeSpectralHole.txt
+section 2. First the spectral law of E_left-E_right on J converges in
+the ordered sense to a probability. Choose a fixed continuity threshold
+b>0 with limiting mass below it greater than 3/4. Second, for rho=
+exp(-P H)/Tr exp(-P H), tau=J*J, the collision norm
+     K_F=||rho^(-1/4) tau rho^(-1/4)||_HS^2
+stays bounded in the ordered sense for this fixed normalized source.
+Third, the limiting mixed-table vector has decaying spacelike spatial
+translate overlaps. Indeed a time difference removes the full vacuum
+component phasewise; in each relativistic phase the spectral measure
+in any one momentum direction is absolutely continuous off the vacuum
+by the boost argument in the single-copy note. Dominated convergence
+with the finite phase norm gives the same decay for the mixed Gram.
+A nonzero such source exists by nontriviality on the calibrated core
+and full support of the phase barycenter. If only a chosen extraction
+has these receipts, all limits here refer to that extraction.
+
+For any h_0>0 and right-energy projection B=1_(h_0,infinity)(H),
+Cauchy-Schwarz in the true space gives
+
+ Tr(tau B) <= sqrt(K_F) sqrt(Tr(rho B))
+            <= sqrt(K_F Tr_exp(d)) exp[-(P-d)h_0/2],               (12)
+
+using Tr exp(-P H)>=1 and P>d. Choose any finite number n of translates
+of F, with spacelike positions fixed BEFORE the two cutoff limits and
+spaced enough that the op norm of their limiting normalized Gram is
+<3/2. For instance take every pair overlap smaller than 1/(4n).
+Translation preserves the energy-difference law and the collision cost
+at each regulator. The finite-cutoff Gram thus has norm <=2 eventually
+in the ordered sense. Positions are fixed for this n; no uniform
+translation rate and no assertion about growing data on a fixed box
+has entered this step.
+
+On each translated J_j the product projection Q onto
+    E_left<=b+h_0,  E_right<=h_0
+has squared norm at least 1/2 on the offending sequence for all late
+periods and sufficiently fine meshes therein. This follows from the
+difference-energy weight and (12). Yet for any e>=0 the number of
+absolute energies <=e, counting degeneracy, is <=exp(de) Tr_exp(d).
+Therefore rank Q <= exp(d(b+2h_0)) C^2 on the Hilbert-Schmidt space.
+If V_n has the J_j as columns, then
+
+ n/2 <= sum_j ||Q J_j||^2 = Tr(Q V_n V_n*) <= 2 rank Q.
+
+Choose n>4 exp(d(b+2h_0)) C^2. This contradicts the same finite
+set of ordered receipts. Formally, absence of ordered divergence would
+supply arbitrarily large accepted periods with arbitrarily fine meshes
+below a fixed trace ceiling. The finitely many eventual receipts just
+used apply on those meshes. This argument does not rely on exchanging
+limits or on making the period depend on the mesh. Bounded moving d
+near a fixed d is handled by monotonicity of the trace (or identical
+bounds with a larger fixed d). The proof also explains why the far-wall
+bound is essential: without it infinitely many common low DIFFERENCE
+energies do not imply (11) by this rank argument.
+
+Now pass to the center-neutral spatial Hilbert space. The trace of its
+restricted exp(-tH) at integer ticks t/a is >= one eighth of the full
+trace: its projector averages the eight center seam permutations and
+each inserted trace is nonnegative, by integration of the nonnegative
+kernel at (x,zx). One may also use the positive-kernel half-time factor
+for trace justification. Quotienting the stationary spatial process by
+these exact symmetries gives a reversible Markov kernel on the orbit
+space, by the Perron transform: the Perron wavefunction is positive and
+invariant. Fix physical s>0 and take the integer ticks nearest s/a
+(with at least one tick). Write p_s(x,y) for the density of the
+center-quotiented transition against its OWN stationary marginal pi.
+Both its row and column integrals are one. In particular (11) implies
+
+  int p_s(x,y)^2 dpi(x)dpi(y) = Tr_neutral exp(-2s_rounded H)
+                                 -> infinity.                       (13)
+
+This is an obstruction already for squared-density control averaged
+over the true stationary cuts. It does not assert total variation
+tends to one or that typical pairs carry the growth. If the whole-cut
+four-point ratio were <=exp(D), integration of
+ p_s(x,y)p_s(x',y') <= exp(D) p_s(x,y')p_s(x',y)
+over x',y' would give p_s(x,y)<=exp(D) almost everywhere. Then (13)
+would be <=exp(D), as int p_s=1. Consequently the essential projective
+diameter diverges in the same ordered sense at EVERY fixed physical
+s, even after removal of the electric center-flux sectors. Changing
+the positive endpoint factors in the Perron transform leaves the
+four-point ratio unchanged. The original K^L and the solely segment-
+pinned transfers compared endpointwise in section 3 of the winding
+note therefore cannot have a uniformly bounded diameter on the whole
+neutral cut (for non-center-invariant pins use the double center
+compression before making this latter comparison).
+
+Equation (13) diverges because of how many directions a physical
+transfer can act on, even in a massive theory. A uniform upper bound
+strictly below one on the single largest centered singular value does
+not bound their squared sum. Thus a successful gap proof can still
+use local, tensor-stable mixing or a source-uniform Dirichlet inequality;
+(11)-(13) specifically prevent paying for these by a fixed total
+whole-cut Hilbert-Schmidt or projective-diameter bound.

@@ -1,0 +1,272 @@
+SLOWLY GROWING BLOCKS: A QUANTITATIVE WILSON REMAINDER
+
+STATUS
+The physical continuum mass gap remains UNPROVED. This extends the
+fixed-block result in CollectiveBlockWeakLimit.txt to one explicitly
+specified growing-block window. All statements use the same bare SU2
+Wilson action, identity exterior, anchored tree, and rooted observable
+F_n. They do not concern a general RG-generated action.
+
+There are absolute finite constants C and beta_0 such that, for
+
+ beta>=beta_0,  3<=n<=beta^(1/100),
+
+the ACTUAL conditional Wilson heatbath Rayleigh quotient Q_(n,beta)
+of F_n satisfies
+
+ |Q_(n,beta)-R_n|
+ <= C*n^42*(log beta)^(7/2)/sqrt(beta).                 (1)
+
+R_n is the Gaussian quotient explicitly derived in the preceding
+note, not the actual block gap. The constants and onset are not
+numerically certified. The exponent 1/100 is deliberately conservative
+and is not asserted to describe the physical crossover scale.
+
+It follows that, for all sufficiently large beta, NONE of the block
+sizes 1<=n<=beta^(1/100) can pass our previous weighted sufficient
+criterion. Larger blocks and different criteria are not excluded.
+This is still a limitation of a proof route, not a mass-gap theorem.
+
+1. A GLOBAL COERCIVE BOUND IN THE EXACT TREE GAUGE
+Let A be the principal quaternion logarithms of the non-tree links.
+Use the Euclidean sum of all three-color squared norms. Then, globally
+on the reduced configuration space (ignoring the Haar-null cut locus),
+
+ S_n(exp A) >= ||A||^2/(600000*n^8).                    (2)
+
+Here is an explicit geometric proof. Fix an exterior root at
+(-1,-1,-1,-1). Each interior vertex v can be reached by an exterior
+path to (0,v_1,v_2,v_3), followed by its anchored chain in direction 0.
+Every link on that path has value I in tree gauge. For a noninterior
+endpoint v, choose an exterior path: if v_j=0, keep coordinate j=-1
+while changing the other coordinates, then make the final j step;
+if v_j=n, first raise coordinate j to n with the other coordinates
+still -1, then change them. These paths likewise have value I.
+They have length at most 4(n+1), hence at most 6n for n>=3.
+
+For a target link e, its root path, e, and the reversed target-root
+path form a closed lattice word of length at most 13n. Its holonomy
+is exactly V_e. Commuting adjacent steps in different directions
+groups the word by coordinate; opposite steps then cancel. At most
+(13n)^2 elementary square moves are required. Each move multiplies
+the holonomy by a conjugated elementary plaquette or its inverse.
+Untouched plaquettes equal I. Repeated plaquettes are permitted: the
+following deliberately crude bound uses the maximum, not a claim of
+disjoint surfaces. The quaternion chord distance and triangle
+inequality give
+
+ |V_e-I| <= 169*n^2*max_p |H_p-I|
+          <=169*n^2*sqrt(2*S_n).
+
+Principal angles obey |A_e|<=(pi/2)|V_e-I|. Summing over at most
+4*n^4 non-tree edges gives
+
+ ||A||^2 <=57122*pi^2*n^8*S_n <600000*n^8*S_n,
+
+which proves (2). The proof also works on the stated sufficiently
+large torus: the chosen loop lifts to a closed word with zero winding.
+Square moves may revisit faces, already allowed in the maximum bound.
+
+Write M for C^T C restricted to the non-tree columns, per color. Its
+operator norm is at most 24: a face has four edges and an edge occurs
+in six faces. The quadratic limit of (2) gives
+
+ (1/(300000*n^8))*I <= M <=24*I.                        (3)
+
+This is a global action bound and a bound at the minimum. It is NOT
+a global Hessian lower bound or a global spectral-gap lower bound.
+
+2. DIMENSION AND UNIFORM LOCAL EXPANSIONS
+The real dimension d=3[4*n^4-(n-1)^4] is at most 12*n^4. Extend A by
+zero on tree and exterior links. Unit quaternion products have
+third directional derivative bounded by the cube of the sum of their
+factor speeds. Each plaquette contains at most four nonconstant
+factors, and each edge occurs in six plaquettes. Thus
+
+ |S_n(exp A)-(1/2)sum_color A_color^T M A_color|
+ <=8*||A||^3.                                         (4)
+
+Indeed b_p=sum_(e in p)|A_e| satisfies max b_p<=2||A|| and
+sum b_p^2<=24||A||^2. Taylor's third-order remainder is at most
+sum b_p^3/6. This keeps the dimension out of the constant in (4).
+
+In principal coordinates the Haar Jacobian, up to its constant,
+is J(A)=product_e (sin|A_e|/|A_e|)^2. Globally J<=1, and locally
+|log J(A)|<=C||A||^2, with an absolute C for ||A||<=1/2.
+
+Set L=log beta and choose a sufficiently large ABSOLUTE K. Define
+
+ r=K*n^6*sqrt(L),  xi=sqrt(beta)*A.                    (5)
+
+Uniformly for n<=beta^(1/100), r/sqrt(beta)->0 and
+epsilon=C*r^3/sqrt(beta)->0 as beta->infinity. On ||xi||<=r,
+the unnormalized scaled Wilson density divided by its Gaussian
+density is therefore 1+O(epsilon), uniformly in n. The Jacobian
+error r^2/beta is smaller and is included in epsilon.
+
+3. TAILS AND NORMALIZATION, WITH DIMENSION COST RETAINED
+One must control the complement before normalizing this comparison.
+Equation (2) bounds the unnormalized scaled Wilson tail outside r by
+
+ exp[-c*n^-8*r^2/2]*(2*pi*n^8/c)^(d/2),
+                  c=1/600000.
+
+The Gaussian normalizer is at least (2*pi/24)^(d/2). Thus their ratio
+is at most
+
+ exp[-c*K^2*n^4*log(beta)/2
+             +(d/2)*log(24*n^8/c)].                   (6)
+
+The positive exponent is O(n^4*(1+log n)), not discarded. Because
+log n<=log(beta)/100, choosing K sufficiently large makes (6) at
+most beta^-100, uniformly for the stated range and sufficiently
+large beta. The same calculation, using (3), controls Gaussian tails
+and their fixed polynomial moments. Increasing K if necessary also
+controls the tail outside r/C_0 for any of the finitely many absolute
+constants C_0 used below.
+
+Local comparison and these tails imply that the true normalizer is
+the Gaussian normalizer times 1+O(epsilon). Consequently the normalized
+density ratio is 1+O(epsilon) on the ball. This is a uniform-in-n
+comparison in the specified window, not a fixed-dimensional limit
+with an unspecified n-dependent remainder.
+
+4. THE ACTUAL RESAMPLING PAIR HAS THE SAME CONTROL
+Gauge-fix the OLD configuration exactly, then resample one link by its
+actual Wilson conditional law. Let eta=sqrt(beta)*log U'_e, in the
+old gauge frame. Do not remove the contribution when e is a tree edge.
+The conditional law is tilted Haar on S^3 with exponent beta*s(A).q.
+Its six staples have |s(0)|=6; near I, |s|>=3 with a neighborhood
+independent of n. Its normalizer obeys, uniformly in that neighborhood,
+
+ Z_e(A)=c_* exp(beta*|s(A)|)*(beta*|s(A)|)^(-3/2)
+                       *(1+O(beta^-1)).
+
+This elementary Laplace estimate follows by integrating the S^3
+radial density at its north pole; the sole large parameter is
+beta*|s|>=3*beta. Its constant c_* cancels in the normalized pair law.
+
+The leading pair action is
+
+ (1/2)sum_color xi_color^T M xi_color
+              +3*|eta-m_e(xi)|^2,
+ m_e(xi)=xi_e-(H xi)_e/6.                              (7)
+
+In (7) xi is extended by zero on tree links. Since a link meets only
+six plaquettes, ||m_e|| as a linear map is bounded by an absolute
+constant, independently of n and e. The smallest eigenvalue of the
+joint quadratic form is consequently >=c'*n^-8. The local remainder
+in its action is <=C||(xi,eta)||^3/sqrt(beta): it consists of (4)
+and derivatives of the single-link expression |s|-s.q, involving
+only finitely many neighboring links. All constants are uniform in e.
+The normalizer prefactor, Haar Jacobians, and O(beta^-1) term are
+also bounded by C*epsilon on the joint ball of radius r.
+
+To justify the pair tail without a false global staple lower bound,
+split it into ||xi||>r/C_0 and its complement. The first part is
+controlled by (6). On the complement choose C_0 large enough that
+the conditional peak's principal angle is at most r/(4*sqrt(beta)).
+A new angle of size r/(2*sqrt(beta)) or greater then costs at least
+c''*r^2 in its conditional exponent. The tilted-Haar normalizer gives
+only a fixed power of beta in the tail bound. This is <=beta^-100
+after increasing K. A joint norm above r forces one of these two
+events. Gaussian pair tails follow directly from (7).
+
+Thus every normalized actual resampling-pair density has ratio
+1+O(epsilon) to (7) on the joint ball, with the required tails
+controlled uniformly in e,n. This is the step needed for a heatbath
+Dirichlet form, not just for one-time Wilson expectations.
+
+5. OBSERVABLE REMAINDER AND THE VARIANCE DENOMINATOR
+Each rooted plaquette word in F_n has length at most 12n. Its second
+directional derivative has norm at most (12n)^2||A||^2. The first
+derivative of the two transport paths cancels, leaving the face curl.
+There are at most n^4 weighted faces, each weight at most 1. Hence,
+for the vector inside the squared norm defining F_n,
+
+ |sum_p f_p Im(W_p H_p W_p^-1)-sum_e ell_e A_e|
+ <=72*n^6*||A||^2.                                    (8)
+
+The exact profile formulas from the preceding note give
+
+ (27/128)*n^2 <=||ell||^2<=C*n^2,
+ (ell^T H ell)/||ell||^2<=8*pi^2/n^2,
+ sigma^2=ell^T H^+ell >=[27/(1024*pi^2)]*n^4.           (9)
+
+The last inequality is spectral Cauchy-Schwarz, so it does not require
+an upper estimate on the quotient covariance. For the Gaussian
+observable G=|ell*xi|^2, Var(G)=6*sigma^4>=c*n^8.
+
+Put g=beta*F_n. On the ball of radius r, equations (8),(9) imply
+
+ |G|+|g|<=C*n^2*r^2,
+ |g-G|<=C*n^7*r^3/sqrt(beta),
+ |g^2-G^2|<=C*n^9*r^5/sqrt(beta).                      (10)
+
+For sufficiently large beta in our window the quadratic remainder
+is smaller than the displayed bounds; explicitly
+n^5*r/sqrt(beta)->0 uniformly. The same estimates apply to g',G'
+on each resampling-pair ball, with a changed absolute constant.
+
+Combining (10) with density error epsilon=C*r^3/sqrt(beta) gives
+
+ |Var_actual(g)-Var_Gaussian(G)|
+ <=C*n^4*r^7/sqrt(beta)+O(beta^-60).                   (11)
+
+For example, the density error in a second moment is bounded by
+epsilon*C*n^4*r^4, and the Taylor error by C*n^9*r^5/sqrt(beta).
+The latter is smaller because r^2>=n^5. Differences of squared means
+obey the same bound. Tails cause no hidden divergence: F_n<=n^8,
+so g^2<=beta^2*n^16 globally, and the tails in section 3 were chosen
+strong enough for this and for the Gaussian polynomial moments.
+
+The Gaussian quotient has numerator N_G=R_n*Var(G). Applying the
+same pair estimate to (g-g')^2/2 and summing ALL 4*n^4 updates gives
+
+ |N_actual-N_G|<=C*n^8*r^7/sqrt(beta)+O(beta^-60).       (12)
+
+The number of updates is retained explicitly in (12). Since
+r^7=K^7*n^42*L^(7/2), division of (11) by the lower bound c*n^8
+shows that the relative variance error is at most
+C*n^38*L^(7/2)/sqrt(beta)+O(beta^-60). It tends to zero uniformly
+for n<=beta^(1/100); the denominator is eventually >=Var(G)/2.
+
+Divide (12) by this denominator and use R_n<=C/n^2 for the error
+from (11). This yields (1), absorbing the smaller tail term. No
+uncontrolled small variance was divided out in this step.
+
+6. THE WINDOW IN WHICH THE OLD CERTIFICATE CANNOT WORK
+The previous note proved, for every n>=3,
+
+ t_n-B_n >=[135/4-8*pi^2/3]/n^2 =: a_*/n^2, a_*>0,
+ R_n<=B_n.
+
+Equation (1) gives
+
+ n^2*|Q_(n,beta)-R_n|
+ <=C*n^44*(log beta)^(7/2)/sqrt(beta)
+ <=C*beta^(-3/50)*(log beta)^(7/2) ->0.                (13)
+
+For sufficiently large beta the last expression is below a_*/2,
+uniformly for 3<=n<=beta^(1/100). Then
+gamma_n(beta)<=Q_(n,beta)<t_n throughout this range. Sizes 1,2 already
+fail at every beta. Any successful size choice for THIS criterion
+must therefore satisfy n(beta)>beta^(1/100) eventually.
+
+This polynomial escape requirement is extremely weak. It neither
+excludes the physically relevant larger scales nor establishes where
+the nonlinear mechanism takes over. The constants are finite but
+not presented as a usable numerical beta threshold. No conclusion
+about exponential physical correlation decay follows from (13).
+
+VERIFICATION AND NEXT QUESTION
+The accompanying script checks the exterior/tree root paths, action
+Taylor bound, global action/log bound on test fields, rooted-observable
+remainder, and exponent bookkeeping. These are supplementary checks.
+The uniform estimates and tail argument are the analytical proof above;
+sampling a few fields would not establish them. No Lean verification.
+
+The next proof question is an actual LOWER bound at larger scales,
+or an integrated criterion using the actual low states. Showing where
+a perturbative certificate fails is not that lower bound. The physical
+common-rate imaginary-time contraction remains unproved.

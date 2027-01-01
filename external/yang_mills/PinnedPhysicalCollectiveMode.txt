@@ -1,0 +1,305 @@
+AN ACTUAL PINNED WILSON TRANSFER MODE SURVIVES RARE-EVENT REMOVAL
+2026-11-16. Analytical fixed-box weak-coupling argument; not Lean formalized.
+The physical continuum Yang--Mills mass gap remains UNPROVED.
+
+FOLLOW-UP: PinnedTransferNonlinearCorrection.txt proves a fixed-n
+operator expansion, identifies the limiting lowest singlet energy,
+and shows that its beta^(-1/2) correction vanishes. It retains all
+terms in the beta^(-1) coefficient and evaluates that coefficient
+exactly, with negative sign, in the one-site pinned geometry. None
+of these statements supplies an estimate uniform in growing n.
+
+1. Scope and result
+This note tests the proposed stable-region variance estimate in a
+spatial box with IDENTITY SPATIAL EXTERIOR, propagated for infinite
+physical lattice time. It uses the physical Wilson transfer operator,
+not the auxiliary single-link heatbath generator of the earlier
+CollectiveBlockWeakLimit.txt and GrowingBlockWeakLimit.txt.
+
+Let C_n={0,...,n-1}^3, n>=3, and take the target spatial links
+E_n={(x,mu):x in C_n, mu=0,1,2}. Every exterior spatial link is I.
+Include every spatial plaquette touching E_n, including the6n^2
+one-link boundary plaquettes. Temporal links are integrated at the
+interior vertices I_n={1,...,n-1}^3 and fixed to I at all other vertices.
+Use the sector invariant under anchored interior gauge transformations
+AND simultaneous global color conjugation. All couplings use
+S=sum(1-Re holonomy), Re=Tr/2, as in the preceding analytical notes.
+
+Write Delta_n(beta) for the first positive transfer energy in this
+sector, in LATTICE time units. There is a strictly positive finite
+matrix L_n defined below, with smallest eigenvalue lambda_n, such that
+ limsup_(beta->infinity) Delta_n(beta)
+ <=4 asinh(sqrt(lambda_n)/2)
+ <=U_n:=4 asinh[sin(pi/n)*sqrt(5/3-1/n)].                 (1)
+In particular n U_n->4pi sqrt(5/3). The limits here are first at
+FIXED n. No joint beta,n remainder or numerical onset is asserted.
+
+Let A be the union, over all3n^3 target spatial links, of the strongly
+frustrated events s_sp,e<=-2-c, for any fixed0<c<2. Use the EXACT return
+chain of the physical transfer on G=A^c, in the same invariant sector.
+Its lattice-time comparison energy obeys the same limsup upper bound(1).
+Thus removing all these strongly frustrated configurations does not
+remove the collective color-singlet mode in this pinned model.
+
+This rules out an unconditional positive LATTICE gap uniform in both
+n and beta based only on that exclusion. It does NOT rule out a
+positive continuum mass gap: physical energies are Delta_n/a, the
+spatial boundary condition differs from the periodic construction,
+and the physically required joint cutoff/volume trajectory is not
+controlled by this fixed-n argument. In particular an arbitrary
+sequence beta(n) chosen after n is not the physical RG trajectory.
+
+2. Exact finite-box physical transfer and gauge reduction
+Let S_sp(U) be the full spatial action just specified. Put
+ tau(U,V,g)=sum_(e=(x,mu) in E_n)
+ [1-Re(g_x V_e g_(x+mu)^(-1) U_e^(-1))],
+ K_beta(U,V)=exp[-beta(S_sp(U)+S_sp(V))/2]
+                         *integral exp[-beta tau(U,V,g)] dg. (2)
+All reference measures are normalized Haar. In the integral g_x=I
+outside I_n. No exterior temporal plaquette with a variable endpoint
+is omitted: an exterior spatial edge cannot meet an interior vertex.
+
+The electric central kernel exp[-beta(1-Re(UV^-1))] on one SU(2)
+link has positive convolution eigenvalues. For beta>0 they are
+exp(-beta)*2 I_(2j+1)(beta)/beta, j=0,1/2,1,...; their positivity also
+follows from the character expansion. Explicitly, the normalized
+character integral is [I_(2j)-I_(2j+2)]/(2j+1)=2I_(2j+1)/beta, by
+the SU(2) class-angle integral and the Bessel recurrence. The temporal gauge integral is
+the orthogonal projection onto anchored gauge invariants, commuting
+with this convolution. Multiplication by the spatial factors in(2)
+therefore gives a positive self-adjoint transfer on that sector.
+Its kernel on the reduced space is continuous and strictly positive.
+It has a simple positive top eigenfunction h_beta and eigenvalue l0.
+Simultaneous global conjugation commutes with it, so h_beta is also
+a global singlet. Separate global conjugation of the two boundaries
+is NOT asserted: the fixed exterior temporal links would obstruct it.
+
+For each interior vertex v take the tree link(v-e0,0). These chains
+are anchored on x0=0. The triangular transformation
+ g_v=g_(v-e0)U_(v-e0,0), V_(x,mu)=g_x U_(x,mu)g_(x+mu)^-1
+sets every tree link to I. It preserves product Haar exactly, as in
+the four-dimensional anchored reduction in CollectiveBlockWeakLimit.
+Hence the anchored-invariant Hilbert space is exactly Haar L2 of
+r=3n^3-(n-1)^3 remaining SU(2) links. The reduced kernel is(2) evaluated
+on these tree-gauge representatives. The integrated gauge factors have
+volume1. There is no Faddeev--Popov determinant being approximated.
+
+3. The two distinct quadratic matrices must both be retained
+Let C be the signed incidence matrix from all target edges to every
+spatial plaquette touching them, and D the incidence matrix from
+interior vertex potentials (zero at other vertices) to target edges.
+Then CD=0 and
+ ker C=range D, rank D=(n-1)^3.                          (3)
+Indeed extend a curl-free target cochain by zero to Z3. It has a scalar
+potential; the connected exterior fixes this potential to zero off I_n.
+The converse follows by taking its curl. Anchored chains also show D
+has full column rank and the tree restriction of D is invertible.
+
+Put B=C^T C, and let J insert the non-tree coordinates into the full
+edge space with zeros on the tree. Let
+ Pi=I-D(D^T D)^(-1)D^T,
+ M=J^T B J, W=J^T Pi J.                                (4)
+Both M and W are positive definite. The second matrix W is the
+ELECTRIC quotient metric. Replacing W by I in tree coordinates would
+give an incorrect transfer spectrum.
+
+For scaled reduced variables xi,eta and scaled temporal gauges z,
+U=exp(J xi/sqrt(beta)), V=exp(J eta/sqrt(beta)),
+g=exp(z/sqrt(beta)), the quadratic slab exponent is
+ (xi^T M xi+eta^T M eta)/4
+                  +||J(eta-xi)+Dz||^2/2               (5)
+for each of the three colors. Gaussian integration over z gives
+ a positive constant times
+ exp[-(xi^T M xi+eta^T M eta)/4
+                         -(eta-xi)^T W(eta-xi)/2].      (6)
+In particular its gauge determinant det(D^T D)^(-3/2) is retained;
+it is constant only in this quadratic limit.
+
+Let Q have orthonormal columns spanning ker D^T, and change variables
+y=Q^T J xi. This is invertible. Since B annihilates range D, (6)
+becomes, up to a constant Jacobian,
+ exp[-(y^T L_n y+v^T L_n v)/4-||v-y||^2/2],
+                         L_n=Q^T B Q>0.                (7)
+Equivalently its frequencies are the generalized eigenvalues of(M,W).
+All color components use the same matrices. These are gauge-quotient
+coordinates of the actual transfer, not an auxiliary heatbath time.
+
+4. Why the actual reduced operators converge, at fixed n
+The following compactness/Taylor argument supplies operator convergence;
+matching a Hessian alone would be insufficient.
+
+The reduced S_sp has its unique zero at the identity. Zero action makes
+the connection flat on all Z3 after identity extension. The exterior
+and anchored chains then force every reduced link to I. Its Hessian M
+at the identity is positive by(3). Consequently there is c_n>0 with
+ S_sp(exp(J A))>=c_n||A||^2                             (8)
+for all principal reduced logarithms. Near I this follows from M>0;
+away from I, compactness and uniqueness of the zero give the bound.
+The sum of squared principal angles is continuous even at the cut
+locus, so no uncovered part of the compact group is discarded.
+
+Likewise tau(I,I,g) has its unique zero at g=I: the anchored edge graph
+connects every interior vertex to a fixed exterior vertex. Its Hessian
+is D^T D>0. Thus tau(I,I,g)>=c'_n||log g||^2 globally. The quaternion
+chord triangle inequality implies, for a finite constant C_n,
+ tau(U,V,g)>=c''_n||log g||^2
+                              -C_n(||A||^2+||A'||^2).   (9)
+For example compare the Euclidean vector of all temporal chords with
+that at U=V=I and use (x-y)^2>=x^2/2-y^2. These constants may depend
+on n; no volume-uniform estimate is claimed here.
+
+Use the exact principal-log Haar density and the unitary change to
+xi=sqrt(beta)A. Extend the resulting operators by zero from the
+expanding principal-coordinate domain to L2(R^(3r)). Multiplying the
+operator by beta^(3|E_n|/2) removes its overall polynomial scale:
+there are3r boundary coordinates and3|I_n| temporal gauge coordinates,
+with r+|I_n|=|E_n|. Scalar normalizations do not affect eigenvalue ratios.
+
+We claim these rescaled kernels converge in Hilbert--Schmidt norm to
+a positive constant times(6). Here are the required tail estimates.
+The exact scaled Haar Jacobian is bounded by its constant prefactor.
+Using tau>=0 and(8), the rescaled kernel is bounded by
+ C_n beta^(3|I_n|/2) exp[-c_n(||xi||^2+||eta||^2)/2].    (10)
+On the complement of the joint ball of radius
+R_beta=sqrt(K_n log beta), its squared integral tends to zero when
+the fixed K_n is large enough. The limiting Gaussian has the same
+tail property. This pays for the polynomial prefactor in(10).
+
+Inside that joint ball, put z=sqrt(beta)log g. Equation(9) controls
+the z-integral outside |z|<=A_n R_beta by a Gaussian tail with an
+extra factor exp(C_n R_beta^2). Choose the fixed A_n sufficiently
+large to make this tail negligible even relative to the smallest
+Gaussian kernel on the xi,eta ball. The same bound treats gauges
+outside any fixed small principal neighborhood. On the remaining
+triple ball, Taylor's theorem for the full quaternion slab action gives
+an exponent error O_n(R_beta^3/sqrt(beta))=o(1). Its Haar Jacobians
+have error O_n(R_beta^2/beta)=o(1). Integration therefore gives a
+uniform relative error o(1) against(6) on the joint ball. Together
+with(10) this proves the claimed Hilbert--Schmidt convergence.
+
+The limiting Gaussian kernel is strictly positive and compact, with a
+simple top eigenvalue. Operator-norm convergence follows, as does
+convergence of the top eigenvalue and normalized ground vector.
+Dividing by the actual top eigenvalue therefore yields convergence of
+the ACTUAL normalized physical transfers. The logarithmic rescaling
+and all cutoffs commute with global color conjugation. The convergence
+also holds after restriction to that invariant sector. No uniform
+rate in n has been obtained by this argument.
+
+5. A neutral excited state of the limiting physical transfer
+Diagonalize L_n with eigenvalues lambda_j>0. For one real color
+coordinate and one mode, (7) is the Mehler kernel
+ exp[-alpha_j(x^2+y^2)/2+xy], alpha_j=1+lambda_j/2.
+Its ground function is proportional to exp(-omega_j x^2/2), where
+omega_j=sqrt(alpha_j^2-1). After top-eigenvalue normalization its
+Hermite levels have eigenvalues q_j^k, k=0,1,2,..., with
+ q_j=alpha_j-sqrt(alpha_j^2-1)
+    =exp[-2 asinh(sqrt(lambda_j)/2)].                    (11)
+These formulas follow by a one-dimensional Gaussian integral.
+
+Choose a mode with eigenvalue lambda_n=min_j lambda_j. Denote its
+three color coordinates by X=(X1,X2,X3), and let h_0 be the full
+Gaussian ground function. The nonzero state
+ psi_0=(|X|^2-3/(2omega_n))h_0                           (12)
+is orthogonal to h_0 and invariant under global SU(2) color conjugation.
+Each centered square is a second Hermite level, so its normalized
+transfer eigenvalue is q_n^2. This is a color singlet, not a vacuum.
+
+Cut(12) to the expanding principal domain and pull it back through the
+exact unitary coordinate map. Subtract its projection on the ACTUAL
+h_beta. Operator and ground-state convergence from section4 make its
+physical transfer Rayleigh quotient tend to q_n^2. The variational
+principle gives liminf l1/l0>=q_n^2 in the invariant sector, proving
+the first inequality of(1). This constructs an actual-model spectral
+upper witness; it does not identify an auxiliary eigenvalue with a
+physical one or compute a finite-beta Wilson spectrum numerically.
+
+These singlet functions can also be extended to gauge-invariant
+functions before fixing the spatial exterior: join the anchors to a
+common root by exterior paths, and express each reduced link as a
+rooted loop holonomy. All such holonomies transform by conjugation
+at that one root. A simultaneous-conjugation-invariant function of
+them is fully gauge invariant and reduces to the stated function
+when the exterior paths are I. Thus a colored linear mode has not
+been passed off as a physical gauge-invariant excitation.
+
+6. An explicit transverse profile gives the1/n energy scale
+On Z set w(j)=sin^2(pi(j+1)/n), 0<=j<=n-2, and zero elsewhere.
+Let the face cochain f have component
+ f_01(x)=w(x0)w(x1)w(x2), with every other component zero,
+and put ell=C^T f. Extended by zero, ell has zero divergence on the
+FULL lattice. Thus ell is a nonzero vector in ker D^T, and
+             lambda_n <= ell^T B ell/||ell||^2.         (13)
+All its edges are target links; all touched spatial faces, including
+the boundary ones, are included in B.
+
+For the scalar full-lattice Laplacian L, set N0=3n/8 and
+l=4sin^2(pi/n). The exact one-dimensional identities are
+ ||w||^2=N0, <w,Lw>/N0=l/3,
+                    ||Lw||^2/N0=l^2(n-1)/(3n).
+The last identity includes both zero-extension endpoint terms. The
+full-lattice discrete Hodge identity and tensor products now give
+ ||ell||^2=2(l/3)N0^3,
+ ell^T B ell=2[l^2(n-1)/(3n)+2(l/3)^2]N0^3.
+Hence
+ ell^T B ell/||ell||^2=l(5/3-1/n).                       (14)
+Substitute(14) into the increasing function4asinh(sqrt(lambda)/2)
+to obtain the explicit U_n in(1). This is a physical Mehler energy
+estimate, whereas the old heatbath calculation had a different time
+operator and a1/n^2 auxiliary scale.
+
+7. Exact return paths preserve this low physical mode
+For the pinned transfer the stationary ground-state path law still
+telescopes to the full Wilson density with h_beta only at the two
+time endpoints. This path law is formed before restriction to the
+global-singlet sector; the symmetry restriction commutes with all
+operators and invariant events used here. An interior-in-time spatial
+link has four spatial and two
+temporal plaquettes. The proof in PhysicalLowBandConditionalLocalization
+therefore applies unchanged, including at the pinned spatial boundary:
+ P_beta 1_(A_e,c)<=exp(-beta c).
+There are3n^3 target links, so for their union A,
+ P_beta 1_A<=b_(n,beta):=3n^3 exp(-beta c).              (15)
+At every fixed n this is<1 eventually and tends to zero.
+
+Let gamma=1-l1/l0 and g be the exact return-chain gap in the invariant
+sector. PhysicalReturnChainGap gives
+ gamma<=g<=gamma/(1-sqrt(b_(n,beta))).                   (16)
+The upper witness in section5 has limsup gamma<=1-exp(-U_n). Equations
+(15)--(16) therefore give
+ limsup_(beta->infinity) [-log(1-g)]<=U_n.               (17)
+All return excursions and the exact conditional ground-state law are
+retained. The resulting mode has not been removed by deleting the
+strongly frustrated region. Simply finding this region rare cannot
+prove a lattice contraction bounded away from1 uniformly in n,beta.
+
+8. Consequence and exact limits of the obstruction
+Since U_n->0, no constant g0>0 can lower-bound these pinned return gaps
+for all sufficiently large n,beta. One can choose beta(n) sufficiently
+large after each n so that their return energies are O(1/n). This is
+an existential diagonal sequence; no physical relation between beta
+and lattice spacing has been proved for it.
+
+The requested continuum theorem needs a rate in PHYSICAL units along
+its specified cutoff sequence, with a correct spatial-volume limit.
+An upper bound O(1/n) in lattice units says nothing against a positive
+physical lower bound m when a n shrinks or remains controlled. The
+identity-exterior transfer here also does not replace the periodic
+vacuum transfer in the construction. These limitations are essential.
+
+What changes in the next proof attempt is the missing mechanism:
+excluding strong frustration leaves an actual color-neutral collective
+physical fluctuation. A successful estimate must control the interacting
+long-distance scale where this weak-coupling fixed-box approximation
+ceases to suffice. A positive local conditional gap, a scalar auxiliary
+gap, or a fixed-n Gaussian calculation cannot supply that step alone.
+
+9. Verification
+scripts/probe_yang_mills_pinned_transfer.py checks the three-dimensional
+anchored geometry, exact integer curl/gauge identities, the electric
+quotient metric and generalized eigenvalues, full quaternion slab
+expansions and gauge covariance, the profile including boundary terms,
+and the Mehler singlet formula. These are diagnostics of the analytical
+argument; they do not certify a finite-beta onset or a joint n,beta
+remainder. No finite-beta Wilson eigenvalue or physical mass is computed.
+No new Lean formalization or proof of physical gaplessness is claimed.

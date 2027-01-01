@@ -1,0 +1,178 @@
+Slow Wilson plaquette thresholds require excess spatial fluctuations
+19 November 2026
+
+Consider the original isotropic SU(2) Wilson transfer on a finite periodic
+spatial torus, stationary in time. Let P=exp(-aH) be its physical Perron
+transform, pi its stationary probability, and V=N^3. Use the aligned
+regulators of the marked-face estimate below. Fix v>0 and count all V
+elementary spatial 12-plaquettes at the middle cut,
+
+       W = sum_p 1{ b(1-|Re Tr(U_p)/2|) <= v }.
+
+Each face is counted once. Let D and its complement have positive vacuum
+mass and let r_+,r_- be the Perron radii of the two transfers killed on
+exit. Suppose both per-tick costs -log r_i are at most epsilon. Write
+Q_i for the stationary confined laws and let u be any real threshold,
+possibly varying with b,N. Suppose
+
+       Q_+(W<u) <= delta,                 Q_-(W>=u) <= delta.
+
+There are constants depending on v and the marked-face bound such that,
+on the fine tail, for eta=delta+2 epsilon and
+exp(-c V)<=eta<=eta_0, the following hold with d=k sqrt(V log(1/eta)).
+Here k>0 and eta_0>0 can be chosen small and fixed independently of the
+volume, the coupling, either bank's vacuum probability and u:
+
+       Q_+(W >= u+d) >= 3/4,       Q_-(W <= u-d) >= 3/4.          (1)
+
+Any larger upper bounds on delta and epsilon may be used. In particular
+there is no small-cost exception below exp(-c V). For sequences with
+eta->0 and V->infinity, the two probabilities in (1) tend to one in the
+displayed range. For exact threshold banks take D={W>=u}, delta=0.
+
+1. The Wilson input and the role of the retained record
+
+Retain both neighboring cuts and temporal connectors and all but a
+separated color of middle spatial links parallel to direction 1. Choose
+m >= c V such links so no plaquette contains two (spacing four in all
+coordinates with a boundary margin suffices). Each link occurs in
+two of the counted faces. Conditional on the retained record y in the
+original Wilson specification, W is an exterior constant plus a sum
+of m independent variables in {0,1,2}. Write M_y for its conditional
+mean. The conditional variance is >=c_v V except on an event of
+Q_i probability <=C exp(K epsilon-c_v V), for a fixed padding K.
+
+Here is one way to obtain this last estimate. A row is good if its
+six incident plaquettes admit a filling of the private link with
+b times the sum of their Wilson prices <=K_0. This depends only on y.
+If at least m/2 rows are bad, every filling has total marked price over
+the 6m disjoint faces greater than K_0 m/(2b). Use the padded marked
+operator estimate of WholeNeutralWilsonCutsFromAdjointSlabsAndOccupationPressure.txt,
+section 2, on those faces: insertion of exp[(b/8) sum(1-Re Tr(U_p)/2)]
+costs at most exp(6 C_0 m) in norm. Choose K_0>16(6C_0+1). The
+positive confined path integral embeds in the padded one after dropping
+its survival indicators and paying r_i^(-K) on its unit endpoints.
+This gives the stated exponential exception, also for rare banks.
+
+At a good row the six unit staple centers lie within O(sqrt(K_0/b))
+of its witness. On any fixed multiple of a b^(-1/2) ball around this
+witness the single-link conditional density is >=c b^(3/2). Indeed the
+unnormalized Wilson density there is bounded below and its normalizer is
+at most the one-staple integral C b^(-3/2). A small ball around the
+first counted staple gives at least one success. Another ball a larger
+fixed multiple of b^(-1/2) from the witness avoids both counted
+staple caps and their antipodes. This gives zero successes. Each ball
+has conditional mass >=c_v>0 and supplies the variance lower bound.
+This proof uses the raw Wilson prices for marking and the absolute
+half-trace only in the tested statistic.
+
+Given the retained record under Q_i, the hidden links have their
+ordinary joint conditional law restricted to remain in that bank.
+Restoring their ordinary conditional changes the joint law in total
+variation by at most 1-r_i^2 <= 2 epsilon, by the two-step entropy
+identity in ConfinedWilsonPathsAndLocalNodalPartitions.txt, section 2.
+Thus the refreshed law misclassifies the sign with probability <=eta.
+The retained record and its law are allowed to differ between banks.
+
+2. A two-sided conditional deviation lower bound
+
+If independent real Y_j in [0,2] have total variance >=c_v V and
+number <=V, put S=sum Y_j and M=E S. Uniformly for 0<=x<=c' V,
+
+   min(Pr(S<=M-x), Pr(S>=M+x)) >= c_1 exp[-C_1(1+x^2/V)].       (2)
+
+For detail, tilt each row by exp(lambda Y_j) and denote the joint
+log moment by K(lambda). On |lambda|<=1 each tilted density relative
+to the original lies between exp(-2) and exp(2). Applying the
+infimum-over-centers formula for variance row by row yields
+e^(-2)c_v V <= K''(lambda) <= V. Set K'(lambda)=M+x+3 sqrt(V) by
+continuity on the positive interval. This is possible for V large and
+c' small and lambda<=C(x+3 sqrt(V))/V. Under the tilt the interval
+[M+x,M+x+6 sqrt(V)] has probability at least 8/9 by Chebyshev.
+Undo the tilt there using K(lambda)>=lambda M to obtain (2).
+Apply the same proof to the negatives for the lower tail. The exterior
+constant in W changes only M. The +3 sqrt(V) margin removes any
+lattice-span or endpoint-rounding condition.
+
+On a good-variance record with M_y<=u+2d the refreshed wrong-side
+probability for the positive bank is at least c eta^(1/4), by (2)
+with x=2d+1 and sufficiently small k. The measure of all these records
+under Q_+ is therefore <=C eta^(3/4). The exponentially small variance
+exception is separate. For M_y>u+2d, ordinary conditional Hoeffding
+gives Pr(W<u+d|y)<=exp(-c d^2/V). Transfer the result back to Q_+ by
+the preceding total variation bound. The same argument with reversed
+sign and x=2d+1 works for Q_-. This proves (1), with each failure
+bounded by C eta^(3/4)+C exp(K epsilon-c_v V)+eta^(c k^2)+2 epsilon.
+
+3. A necessary singular response of the original pressure
+
+For exact threshold banks (1) and their half-line supports imply
+E_+ W - E_- W >= d. For approximate decoding a bounded clipped ramp
+between u-d and u+d separates the means of the ramp; arbitrary
+delta V errors cannot be dropped for the means of W.
+
+At the original isotropic b measure the response to a spatial
+plaquette field by phi(t)=log || exp(t W/2) P exp(t W/2) ||.
+This is a sum of local plaquette insertions for orientation 12.
+The physical point is t=0, with phi(0)=0. At any finite regulator the
+simple positive Perron value makes phi real analytic locally at each
+real t. A positive Rayleigh test on either killed unit Perron vector
+and Jensen on its stationary one-step path give, for every real t,
+
+                     phi(t) >= -epsilon + t E_i W.
+
+Hence for exact threshold banks phi(t)+phi(-t)>=t d-2 epsilon for
+t>=0. In particular, at t=4 epsilon/d the symmetric difference
+is >=2 epsilon. The integral formula for a centered second difference
+then implies, in the displayed range for eta=2 epsilon,
+
+      sup_(|s|<=4 epsilon/d) phi''(s)/V
+                         >= k^2 log(1/(2 epsilon))/(8 epsilon).   (3)
+
+Below that range take d=k sqrt(V min{log(1/(2 epsilon)),c V}).
+Use the enlarged eta only in (1) and retain the actual epsilon in the
+Rayleigh tests. The same argument yields d^2/(8 epsilon V).
+This bound is on an interval containing the homogeneous coupling. It
+does not locate the curvature peak exactly at zero. With epsilon=C a
+and V of order a^(-3) it requires a per-site susceptibility of order
+at least log(1/a)/a in a field interval of width O(a^(5/2)/sqrt(log(1/a))).
+
+4. What a true low-energy state must carry
+
+For either exact or approximate decoding, extend the two normalized
+killed Perron functions h_+,h_- by zero and put w=(h_++h_-)/sqrt(2).
+Their supports are disjoint, so w^2 pi gives mass >=3/8 to each of
+W>=u+d and W<=u-d. Positivity of the off-diagonal transfer kernel
+gives 1-<w,Pw><=1-exp(-epsilon)<=epsilon. Thus the squared norm
+discarded by the physical spectral projection Pi_[0,E] is at most
+epsilon/(1-exp(-a E)). When this fraction is <=1/64 the normalized
+projected vector f exists. The TV distance of |f|^2 pi and w^2 pi
+is <=sqrt(1-|<f,w>|^2)<=1/8 by Cauchy-Schwarz. In particular both
+tails have |f|^2 pi mass >=1/4 and
+
+                    Var_(|f|^2 pi)(W) >= d^2/4.                  (4)
+
+Use the half expected squared difference of two independent copies
+on the two opposite-tail rectangles. If the banks are gauge and
+electric-center neutral, the same holds for w and its projection.
+For epsilon=o(a), every fixed E>0 is allowed eventually. For
+epsilon<=C a one sufficiently large fixed E is enough. Hence an
+o(V log(1/a)) variance upper bound UNIFORM over the corresponding
+normalized low band would exclude physically slow, exactly threshold-
+readable banks, even for a threshold varying through the central
+fluctuation window. The low vector can include a vacuum component.
+
+The microscopic fixed-graph Wilson input yields o(V^2) here, see
+section 6 of the whole-neutral-cut note. It gives no rate strong enough
+for (4). Translation-invariant counts also miss states whose sign is
+reversed by a spatial translation. The cancellation of signed local
+susceptibilities in SignedSpatialSusceptibilityAndRawWilsonMagneticCounts.txt
+applies to another observable. Estimates (1)-(4) constrain a possible
+slow mode; they do not establish a uniform physical gap or continuum
+existence. These are analytic arguments at the stated finite regulators.
+
+The general two-tail second-moment bound about any chosen center and
+its transfer to an approximate predictor are kernel checked in
+UnifiedTheory/Clay/YangMills/WilsonThresholdTailTransfer.lean.
+LowBandVarianceUpperForFullThermalWilsonCount.txt applies these ideas
+to the sum of the actual Wilson boundary-conditioned local means.

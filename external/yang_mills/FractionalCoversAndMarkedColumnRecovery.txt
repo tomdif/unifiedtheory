@@ -1,0 +1,422 @@
+Fractional time covers and recovery of marked Wilson energy distributions
+
+An upper bound on a Wilson partition ratio on time covers s,P,2P-s implies
+a physical mass gap m when its excess above one has logarithmic rate -m in
+the shortest cover s. Inequality (5b) permits s of order log(P), and the
+ratio has an exact two-bit representation on four unequal Wilson sheets.
+The required decay on the four-dimensional weak-coupling trajectory is open.
+
+The full difference-energy law of a fixed physical source can also be
+recovered from the energy at its near cut, up to a scalar shift for each
+electric-flux sector. Estimate (5a) allows a sublinear log partition ratio
+for this comparison. Equations (6)-(7) give an alternative using just the
+marked source and two adjacent covers. A gap proof by that route requires
+an additional estimate of the marked column weight in a physical interval.
+These results are analytic.
+
+1. The comparison on the original torus
+
+Fix the original transfer, spatial torus, bare coupling, and temporal period
+P=4ra. Write T=exp(-aH), with its Perron eigenvalue normalized to one.
+For a fixed calibrated compactly supported source use its original quarter
+kernel B, with the remote boundary as row j and the near boundary as
+column i. The actual reflected pair has weights
+
+  w_ji = exp(-P E_j/2) |B_ji|^2/Z(P),      Z(t)=Tr exp(-tH).
+
+The true law mu_F puts these weights at E_i-E_j. The four separated copies
+of the unmodified full source give Tr[(BB*)^2]<=D_F^4 Z(P), with D_F bounded
+independently of the sufficiently large meshes and physical periods of the
+accepted sequence. These inputs, their source domains, and the mesh-first
+identification of mu_F with the OS law are in
+ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt, section 1.
+
+Write P_e for the eight spectral projectors of the commuting spatial center
+flips, and Z_e(t)=Tr P_e exp(-tH). A contractible gauge-invariant word
+is neutral since each center cocycle is a coboundary on its support. Hence
+B and H commute with P_e. All nonzero w_ji stay within one e. The Z_e can
+be evaluated by character Fourier sums of the eight twisted Wilson traces,
+as in ElectricFluxSectorReplicaMassCriterion.txt, section 1. Each Z_e
+is nonnegative despite the Fourier signs. Empty sectors are omitted. The
+following argument also works with just one sector, for any admitted source.
+
+Assign any real constant c_e to each nonempty sector. Define the marked
+near-column measure nu_F by placing the same weights at E_i-c_e, summing
+only pairs in e. There is no joint energy mask and no inverse transfer in
+the following one-sided observable:
+
+   nu_F(phi) = (1/Z(P)) sum_e Tr[ exp(-PH/2) P_e B
+                                     P_e phi(H-c_e) B* P_e ].        (1)
+
+For any bounded Lipschitz function phi and any d>0 let q_d be the canonical
+probability, in the original thermal law exp(-PH)/Z(P), that |E_j-c_e|>=d.
+Then
+
+   |mu_F(phi)-nu_F(phi)|
+        <= D_F^2 [ Lip(phi) d + 2 ||phi||_infty sqrt(q_d) ].        (2)
+
+Indeed, on the good rows the two arguments of phi differ by at most d.
+On the bad rows bound their difference by 2||phi||_infty. For any set of
+rows J, Cauchy--Schwarz for the Hilbert--Schmidt trace gives
+
+   sum_(j in J,i) w_ji <= D_F^2 sqrt(Tr[1_J(H,e) exp(-PH)]/Z(P)).
+
+The same estimate with all rows bounds the total mass by D_F^2. This
+proves (2). Choosing centers for which the ordered limsup of q_d vanishes
+at every fixed d>0 and then sending d down to zero recovers every bounded
+Lipschitz test of the physical source spectral measure. In particular the
+compactly supported tests needed to exclude an energy interval transfer
+without an exponential rate in this comparison. Polarization covers cross
+measures whenever the usual source estimates hold for the finite sums.
+
+2. Two ways to obtain the row estimate from unmarked Wilson integrals
+
+For any aligned positive cover increment s set
+
+    a_e=Z_e(P+s)/Z_e(P+2s),    c_e=log(a_e)/s,
+    G_s=1-sum_e Z_e(P+s)^2/[Z(P) Z_e(P+2s)].                      (3)
+
+G_s is the minimum over real A_e of the original thermal mean of
+(1-A_e exp(-sE))^2. Complete the square in each sector to get (3).
+On the bad rows its minimizing square is at least (1-exp(-sd))^2.
+Hence q_d<=G_s/(1-exp(-sd))^2. For fixed s of positive physical size,
+G_s tending to zero at an arbitrary rate suffices in (2). Fine ticks
+approximating a fixed s have the same bound with the actual lengths.
+
+At s=P, G_P is the within-sector residual sum_e p_e V_e/(1+V_e),
+where p_e=Z_e(P)/Z(P) and 1+V_e=Z_e(P)Z_e(3P)/Z_e(2P)^2. Optimizing
+with just one common A gives V/(1+V) for the total unmarked V. Thus
+G_P<=V/(1+V). If one does have exponential decay of G_P, the original
+two-sided unmarked gap proof also improves. For I=[eta,lambda] contained
+in (0,m), choose 0<2d<eta. Count good rows against columns in their own
+sector outside [c_e-d,c_e+d] and use |B*B|_HS=|BB*|_HS. The result is
+
+  mu_F(I) <= D_F^2 (1+exp(P lambda/2)) sqrt(G_P)/(1-exp(-Pd)).      (4)
+
+An upper logarithmic rate -m for G_P therefore suffices regardless of
+differences between sector centers. The weaker recovery (2) uses actual
+marked column data and has no factor exp(P lambda/2).
+
+Alternatively take two covers straddling the original P at P-u and P+u,
+where 0<u<P. Choose
+
+   c_e=[log Z_e(P-u)-log Z_e(P+u)]/(2u),
+   A_u=sum_e sqrt(Z_e(P-u) Z_e(P+u))/Z(P).
+
+The sector-weighted expectations of exp(u(E-c_e)) and exp(-u(E-c_e))
+both equal A_u. Applying Markov on the two tails proves
+
+   q_d <= 2 exp(-u d) A_u,
+   1 <= A_u <= sqrt(Z(P-u) Z(P+u))/Z(P).                          (5)
+
+Both bounds for A_u follow from Cauchy--Schwarz. At u=P/2 the upper
+expression uses P/2,P,3P/2 at the ORIGINAL spatial size and coupling.
+If the ordered limsup of log(A_u)/P is zero, tails at every fixed d>0
+vanish. It suffices for log[Z(P/2)Z(3P/2)/Z(P)^2] to be o(P) in the
+ordered upper-bound sense. It may tend to infinity. This symmetric-
+cover estimate does not need a bound on the absolute energy origin,
+Perron overlap, thermal rank, or even on the unnormalized Z(P).
+
+Integrating the tails gives a stronger quantitative comparison. For every
+d>0 the marked bad-row weight is bounded by
+D_F^2 min(1,sqrt(2 A_u) exp(-u d/2)). Integrate in d and split at
+d=log(2 A_u)/u. Tonelli then gives the uniform Lipschitz bound
+
+   |mu_F(phi)-nu_F(phi)| <= Lip(phi) D_F^2 [log(2 A_u)+2]/u.       (5a)
+
+Indeed the integral bounds sum_ji w_ji |E_j-c_e|, the transportation
+cost of the explicit coupling matching each pair to its own column. For
+unit source mass this is also a Wasserstein-1 bound. At fixed regulator
+the safe positive and negative translates ensure finite moments for the
+difference law, and the displayed transport estimate gives the same for
+the centered columns. No normalization by the norm of a nearly null
+source is needed for (5a).
+
+There is also a gap test using only these unmarked flanking traces, at
+an exponential rate measured in the SHORTEST time cover. Put s=P-u,
+delta=A_u-1 and take u of order P, with u tending to infinity. The
+exact identity delta=E_p[cosh(u(E-c_e))-1] controls both tails. Fix
+I=[eta,lambda] in positive energies. Bad remote rows with
+|E_j-c_e|>1/u contribute at most D_F^2 sqrt(delta/(cosh(1)-1)).
+On the remaining pairs in I the columns satisfy
+
+      eta-1/u <= E_i-c_e <= lambda+1/u.
+
+Call the union of these column bins J, retaining the sector labels. On
+the good pairs exp(-P E_j/2)<=exp(P/(2u)) exp(-P E_i/2)
+exp(P(E_i-c_e)/2). Enlarge the j sum to all rows in its sector and use
+the Hilbert--Schmidt bound for B*B. This bounds their contribution by
+
+    D_F^2 exp(P/(2u)) [sum_(i in J) p_i exp(P(E_i-c_e))]^(1/2).
+
+For u eta>=2, every y=u(E_i-c_e) in this sum satisfies y>=1 and
+exp(y)/[cosh(y)-1]=2/(1-exp(-y))^2 <= C=2/(1-exp(-1))^2. The other
+factor exp(s(E_i-c_e)) is bounded by exp(s(lambda+1/u)). It follows
+directly, without subdividing the transition interval, that
+
+   mu_F(I) <= D_F^2 sqrt(delta) [1/sqrt(cosh(1)-1)
+             + sqrt(C) exp((P+s)/(2u)) exp(s lambda/2)].           (5b)
+
+Consequently let aligned shortest-cover times s(P) tend to infinity,
+with P/(P-s(P)) bounded. If the ordered upper logarithmic rate of
+A_(P-s(P))-1 divided by s(P) is at most -m, (5b) vanishes for every
+compact I in (0,m) and proves the gap m on the accepted source core.
+One may use the larger ordinary one-sector quantity in (5). In particular
+s(P) of order sqrt(P), or of order log(P) in fixed reference units,
+is permitted. This is a different trace observable from V(P): it
+includes the substantially shorter cover at the same spatial volume.
+The apparent improvement in the required exponent does not bound that
+new observable in the original Wilson measure. No marked spectral hole
+assumption is needed in (5b) once its unmarked hypothesis is proved.
+
+The ordinary scalar in (5b) has a positive Wilson two-bit experiment on
+four replicas. Assign them the temporal lengths
+
+      (l_1,l_2,l_3,l_4)=(s,P-s,P-s,s).
+
+Here and below choose all lengths at aligned lattice ticks. Put two
+seams at opposite ends of one arc of common duration d<=min(s,P-s) on
+every sheet, and let the other four arcs have durations l_i-d. Take
+positive durations for disjoint seams. With g=(12)(34), t=(123), the
+seam permutations are alpha=t^b and tau=t^(-c)g for bits b,c in {0,1}.
+For initial cut indices x_i and intermediate cut indices y_i the Wilson
+integrand after sewing the individual arc transfers is
+
+   product_i K_[(l_i-d)/a](x_i,y_(alpha i)) K_[d/a](y_i,x_(tau i)),
+
+where K_j is the full j-step gauge-integrated kernel. Relabeling and
+integrating the intermediate y's leaves product_i K_[l_i/a](x_i,
+x_(tau alpha i)). Integrating x then multiplies one Wilson trace for
+each cycle, with its length equal to the sum of its constituent l_i.
+The common arc d makes this argument valid even though the other four
+arc lengths differ. The cycles (12)(34) and (13)(24) for equal bits each
+give Z(P)^2. Each unequal-bit monodromy fixes sheet 1 and cycles 2,3,4,
+giving Z(s)Z(2P-s). Both one-bit marginals are uniform and their sign
+correlation is (1-A^2)/(1+A^2), A=sqrt(Z(s)Z(2P-s))/Z(P). Near A=1 it
+has the same exponential rate as A-1. This experiment uses only positive
+Wilson weights. Its common seam separation can be of order s, with
+arbitrarily longer arms on the other sheets. The existing equal-sheet
+Lean result in FourReplicaParity.lean verifies the permutation tables
+and equal-sheet contraction. This unequal-duration extension is analytic.
+
+For compactly supported phi, (1) is a well-defined function of the finite
+transfer. At fixed regulator a continuous function phi(H-c_e) is a
+continuous function of exp(-sH) on [0,1] after assigning value zero at
+zero. Uniform polynomial approximation yields finite sums of insertions
+of additional empty time slabs on the near boundary. Sector projectors
+are finite signed sums of center gluing operations. The error in (1) is
+at most D_F^2 times the uniform approximation error when every sector
+uses this accuracy. This argument gives per-regulator approximants.
+Their degrees, coefficients and the absolute energies c_e can grow.
+
+If these column measures vanish on compact tests in one open physical
+interval (a,b), 0<a<b, for a dense physical source core, (2) transfers
+that hole to the reconstructed mixed Hilbert space. The granted phase
+continuity and full-support barycenter transfer it to selected phases.
+In a selected relativistic phase every nonzero joint momentum in the
+forward cone has an orbit with time energies covering its upward ray.
+Thus an empty (a,b) implies a phase gap of at least b, as in
+LorentzEnergyWindowAndReplicaCurvature.txt. The unmarked row comparison
+alone gives no absence of spectral weight in the columns.
+
+There is a fully marked option requiring no concentration assumption about
+the unmarked thermal law. For each actual source define three remote-cover
+integrals M_e(t)=sum_(i,j in e) w_ji exp(-t E_j), t=0,s,2s. With the
+base Z(P) factor kept throughout, these simply add t/2 empty steps in
+physical units to each reflected remote arc. Use aligned even tick
+increments. Omit sectors of zero source mass. Put
+
+   a_(e,F)=M_e(s)/M_e(2s),     c_(e,F)=log(a_(e,F))/s,
+   R_F=sum_e [M_e(0)-M_e(s)^2/M_e(2s)].                           (6)
+
+The conditional row quadratic error with weights w_ji is exactly R_F
+by the same least-squares calculation. Hence, with these source-specific
+centers in (1), the actual marked comparison is
+
+   |mu_F(phi)-nu_F(phi)| <= Lip(phi) d sum_e M_e(0)
+                   + 2 ||phi||_infty R_F/(1-exp(-sd))^2.           (7)
+
+This version uses no Hilbert--Schmidt tail estimate: Markov applies to
+the marked weights themselves. For a dense set of sources with bounded
+base norms, R_F tending to zero for each fixed source at any rate
+suffices. The centers may differ even for two sources in the same flux
+sector. To recover a cross Gram use the separate centers for each
+polarized whole source before combining the four answers. One cannot
+use these varying centers to define a single common Hamiltonian on the
+lattice column space. With just one sector, R_F divided by the base
+norm squared is one minus the squared Hellinger affinity between the
+base marked row law and its normalized 2s remote extension. This is a
+specific three-marked-cover comparison and is independent of any rate
+for the scalar four-replica parity.
+
+For the identity source the marked row measure is the thermal measure,
+so imposing (6) on the identity itself recovers the unmarked G_s. A test
+for a positive-energy gap can skip that requirement entirely. Apply (6)
+only to the fixed sources F-tau_v F at one physical v>0. Their limiting
+vectors are (I-exp(-vH_OS)) psi_F and span densely in the complement of
+ker H_OS. Alternatively the squared spectral multiplier (1-exp(-vE))^2
+is strictly positive throughout a compact subinterval of positive energies.
+Thus their recovered column holes still exclude the original positive
+band. Safe aligned translates and linear combinations of the whole marks
+are essential here. This comparison makes no claim that (6) is necessary
+for a gap, even for these filtered sources.
+
+3. An explicit check in the strong-coupling Wilson regime
+
+At fixed unit spacing, the actual isotropic SU(2) Wilson action satisfies
+the asymmetric unmarked estimate for a concrete small-beta interval. This
+is an application of the strong-coupling cluster expansion to the new
+observable. It also identifies the scale a prospective coarse-action
+estimate must reach. Take spatial side N=P in lattice ticks, with all
+periods and N at least six. Discard the scalar Wilson factor linear in
+the spacetime volume, which cancels from log A. The plaquette expansion
+exp(beta Re U)=1+v(U) satisfies ||v||_infty<=exp(beta)-1. Expanding the
+product under independent Haar link integrals groups the selected
+plaquettes into polymers connected by sharing a link. Disconnected
+components have disjoint link integrals. A polymer gamma has activity
+bounded by [exp(beta)-1]^|gamma|, and two polymers are incompatible
+when they coincide, overlap or have a pair of plaquettes sharing a link.
+
+The plaquette adjacency degree D is at most 4(6-1)=20. At most
+D^(2(k-1)) polymers of size k contain one specified plaquette: the
+visited vertices of a depth-first traversal of a spanning tree recover
+the polymer and the walk takes 2(k-1) steps. Fix alpha>0 and write
+t=exp(alpha+1)(exp(beta)-1). If
+
+                         t < 1/(D^2+D+1),                          (8)
+
+the exponentially weighted activities satisfy the Kotecky--Preiss
+condition with a(gamma)=|gamma|. The activity sum of polymers
+incompatible with gamma is at most (D+1)|gamma| t/(1-D^2 t)
+after both the alpha and a weights are paid. The pinned cluster bound
+therefore gives a uniform constant for the total absolute log-partition
+cluster mass meeting a given plaquette, weighted by exp(alpha times
+the total cluster size with multiplicity). One can pin by adding a
+zero-activity test polymer for that single plaquette. It is incompatible
+with every polymer containing the plaquette, and the same inequality
+verifies its unit budget. The abstract theorem is Kotecky and Preiss,
+https://doi.org/10.1007/BF01211762. The author's connected multi-index
+form and pinned bound are in section 2 of
+https://www.cts.cuni.cz/~kotecky/publ/K-CE-EMP06.pdf.
+
+In the three time geometries distribute each cluster coefficient equally
+over the distinct plaquettes in its support. Around each such root,
+clusters of total size k with 2k+4<s lift identically to the torus with
+the same spatial side and unwrapped time. Indeed all their plaquettes
+are reachable within k adjacent plaquettes, a spatial or temporal step
+changes the base time by at most one, and the two extra time layers
+on either side cover their links and incompatibility tests. The Haar
+activities and connected coefficients are thus identical in all three
+rooted graphs. Their contributions are linear in temporal length and
+cancel from log A. The remaining tail per root is bounded by a constant
+times exp(-alpha(s-4)/2). There are 6 N^3 times the temporal length
+possible roots. Hence
+
+            0<= log A <= C_alpha N^3 P exp(-alpha s/2).            (9)
+
+In particular s of order sqrt(P) yields upper rate -alpha/2 per s for
+A-1, uniformly in these growing isotropic base boxes. For example take
+alpha=1 and beta<log(1+exp(-2)/421). Bounded fixed lattice Wilson words
+have uniform four-copy bounds by their sup norms, so (5b) excludes all
+finite positive energies below 1/2 in any accepted infinite-volume
+local lattice OS limit in these units. This is the familiar strong-
+coupling regime. The continuum trajectory has beta increasing without
+bound. Establishing (8) or a suitable extension for a genuine action
+blocked down to a fixed physical length is precisely additional
+nonperturbative input. The bare expansion (8) cannot supply it.
+
+4. Gauge theories in which the unmarked three-cover test misses a local gap
+
+Here is an exact finite lattice example with a nontrivial local excitation.
+On a spatial cubic L^3 torus, L>=5, use Z2 link qubits with the vertex
+Gauss constraints. Let B_p be the product of link Z's around a plaquette,
+and X_k the product of link X's crossing one full spatial seam normal to
+direction k. The X_k commute with B_p and with each other. Take
+
+   H_L=J sum_p (1-B_p)/2 + (c/(2L)) sum_(k=1)^3 (1-X_k),    J,c>0.
+
+The first term is the magnetic part of three-dimensional toric-code gauge
+theory. The second is a nonlocal, gauge-invariant deformation chosen here
+to set the finite-size splitting. For background on the undeformed model
+see Castelnovo and Chamon, https://arxiv.org/abs/0804.3591.
+
+Each admissible set D of negative plaquettes has exactly 2^3 connection
+classes modulo gauge, since the quotient of two representatives is a flat
+Z2 connection determined by its three cycle holonomies. The three X_k act
+on these classes by the regular action. Thus there is one state per (D,e),
+with energy J|D|+c|e|/L for e in {0,1}^3. For P=L and r>=1,
+
+  Z(rP)=(1+exp(-rc))^3 Z_mag(rP),
+  1<=Z_mag(rP)<= (1+exp(-rPJ))^(3L^3).
+
+The upper bound sums over all subsets of plaquettes, including inadmissible
+ones. Thus the ordinary V tends to [(1+x)(1+x^3)/(1+x^2)^2]^3-1>0,
+x=exp(-c). Within each electric sector all shifts cancel from V_e,
+which is O(L^3 exp(-PJ)). Every operator on a contractible region that
+preserves the Gauss constraints commutes with X_k. This follows by
+expanding in Pauli strings: the Z support has even incidence at all
+vertices and its closed cycles in the region have even seam intersection.
+Its thermal transitions therefore have differences in J times the integers
+at every L. From a flat ground state the first nonzero local excitation
+costs exactly 4J: the dual negative-plaquette edges form an even graph,
+each nonempty such graph contains a cycle of length at least four, and
+one electric link flip creates exactly four plaquette violations. This
+example has fixed lattice units and a gauge-invariant global deformation.
+
+Changing the last energy splitting from c/L to c/L^2 makes (5b) succeed
+even WITHOUT resolving any electric sectors. In one logical bit write
+f(t)=log(1+exp(-t c/L^2)). Its curvature satisfies 0<=f''(t)<=c^2/(4L^4).
+Taylor's integral formula bounds its contribution to log A_u by
+c^2 u^2/(8L^4). At P=L and s=(5/J)log(P), rounding by a bounded amount
+if desired, the whole magnetic factor at the shortest cover is
+1+O(P^3 exp(-Js))=1+O(P^(-2)). Both longer covers satisfy this upper
+bound too. Hence the one-sector A_(P-s)-1 is O(P^(-2)). Inequality
+(5b) gives a positive local gap bound 2J/5 in this model, whose first
+local ground excitation above was 4J. In contrast, writing y=exp(-c/P),
+each logical bit has exactly V_bit=y(1-y)^2/(1+y^2)^2 at the full base
+period. The three independent bits give V(P) asymptotic to 3c^2/(4P^2),
+including the exponentially negligible magnetic correction. Thus this
+unresolved fractional-cover criterion can succeed where the unmarked
+full-period exponential criterion fails. The different length scale
+in the sufficient hypothesis is consequential even for gauge transfers.
+
+A continuum gauge example exhibits infinitely many unresolved global levels.
+On a spatial three-torus of side L restrict compact Abelian gauge fields
+to trivial bundle and impose the pointwise constraint F_ij=0. Use the
+electric Maxwell kinetic energy with fixed g>0. Modulo gauge, each spatial
+connection is theta_i dx_i/L, with theta_i periodic of period 2 pi.
+The Gauss constraint removes the longitudinal part of the electric field:
+variation of A_0 gives the harmonic equation for its scalar potential.
+The reduced Lagrangian is L|theta'|^2/(2g^2). Quantization on the
+holonomy torus gives H=g^2 |n|^2/(2L), n in Z^3. This constrained
+system is the harmonic part alone. For the harmonic/coexact split in
+ordinary compact Maxwell theory see Kelnhofer, https://arxiv.org/abs/1204.4653.
+
+At P=L the heat trace on r covers is sum_n exp(-r g^2|n|^2/2).
+Cauchy--Schwarz is strict because at least two weights differ, so V is
+a strictly positive constant. Even conditioning on n modulo two leaves
+nonzero V_e. At fixed s the adjacent-cover G_s is O(s^2/L^2): test A=1
+in its minimization and use (1-exp(-sE))^2<=s^2 E^2, whose thermal mean
+has this size by the convergent fixed Gaussian sum. For the local canonical
+field-strength algebra F_ij=0 and F_0i=g^2 n_i/L^2. All fixed, compactly
+smeared electric polynomials of positive field degree tend to zero in
+thermal Hilbert norm, again by those fixed Gaussian moments. In real time
+these diagonal fields are constant. Thus this factor becomes trivial on
+its local field-strength core. Winding holonomy operators are outside it.
+
+For a nontrivial relativistic limiting local field theory one can take
+the independent tensor product with a free massive Abelian Stueckelberg
+field of mass M>0, using its gauge-invariant Proca vector. The vector
+sector has three polarizations at frequency omega_k=sqrt(M^2+|k|^2).
+In the normal-ordered finite-volume Fock heat trace the log partition is
+3 sum_(j>=1,k) exp(-jrP omega_k)/j with k=2 pi n/L. At P=L,
+omega_k>=(M+|k|)/sqrt(2) makes this O(exp(-rPM/sqrt(2))). The nonzero
+constant V from the harmonic factor survives multiplication. Thermally
+excited vector sectors have total probability tending to zero by the same
+partition bound. For the fixed local bounded Weyl algebra this gives
+vacuum expectations in the limit, and the box momentum sums for smooth
+test functions converge to the massive free-space integrals. The resulting
+local vacuum Hilbert space therefore has gap M. The hard spatial-flatness
+constraint distinguishes time and space before the limit. This model
+demonstrates the limitation of the unmarked criterion and gives no
+estimate for the interacting SU(2) Wilson flow.

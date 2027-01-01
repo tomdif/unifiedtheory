@@ -1,0 +1,130 @@
+The sharp thermal matching bound for marked Wilson heat
+18 November 2026
+
+1. A real estimate on the original matched circle
+
+At physical side P=aT, T=4r, write L for the original positive SU(2)
+Wilson transfer, lambda_j=exp(-a E_j) for its eigenvalues, and
+p_j=lambda_j^T/Z for the matched thermal probabilities. Let B be a
+physical r-step source kernel with its remote cut as row j and its
+near cut as column i. The original four-copy receipt is
+W=Tr[(BB*)^2]<=D_F^4 Z. Let G be ANY bipartite graph of allowed
+pairs (j,i), including optional electric-sector, momentum, source
+or energy-difference restrictions. For 0<=k<=r set
+
+ d_ji=p_j^(1-2k/T) p_i^(2k/T)=p_j exp[-2ak(E_i-E_j)],
+ M_k(G)=sup_(finite matchings in G) sum d_ji.                      (1)
+
+Both row and column indices must be different within a matching.
+Holder applied to the two thermal weights gives 0<=M_k<=1. The
+observed nonnegative part of the physical source heat on G obeys
+
+ C_G(B,k)=(1/Z) sum_G lambda_j^(2r-k) lambda_i^k |B_ji|^2
+         <= sqrt(W/Z) sqrt(M_k(G)) <= D_F^2 sqrt(M_k(G)).         (2)
+
+The first inequality has the EXACT best coefficient: the supremum
+of C_G^2/(W/Z) over quarter matrices is M_k(G). In particular the
+weight in (1) charges twice the physical separation. There is no
+volume factor, count of resonant levels, or assumption that the
+finite-period field is a regulator vacuum.
+
+For a finite rectangle consider the analytic family of entrywise
+maps S_z(B)_ji=1_G d_ji^((1-z)/2) B_ji, 0<=Re z<=1. At Re z=0 its
+operator-norm-to-HS norm is at most sqrt(M_k): for every contraction,
+the squared moduli of its entries form a doubly substochastic matrix.
+Maximizing a nonnegative weighted sum over those matrices gives the
+maximum weight partial matching, by integrality of the bipartite
+matching polytope (or extend to a larger doubly stochastic matrix).
+At Re z=1, S_z is a contraction from HS to HS. At z=1/2 three-lines
+therefore gives ||S_(1/2)(B)||_2<=M_k^(1/4)||B||_4. Explicitly for
+||B||_4=1, polar decomposition B=U|B|, insert U|B|^(2z) as the
+matrix argument and test the output against any fixed HS unit vector.
+At Re z=0 this argument is a contraction, and at Re z=1 its HS norm
+is one. Work on the support of |B| for zero eigenvalues. This proves
+(2) after squaring. Increasing finite rectangles and Schatten
+compression give the infinite-basis result by monotone convergence.
+For sharpness take B_ji=d_ji^(1/4) on a finite matching and zero
+elsewhere. Both ||B||_4^4 and sum sqrt(d_ji)|B_ji|^2 then equal
+the matching weight.
+
+2. Exactly which sources attain the bound
+
+On an actual finite Wilson torus at positive coupling, every such
+finite matching matrix is achievable by a bounded, gauge-invariant
+endpoint mark on a fixed positive-length inner slab. Finite
+nonzero-eigenvalue eigenfunctions are continuous by the smooth kernel
+equation. The empty slab kernel is bounded below by a positive number.
+Divide the finite matrix's integral kernel by that empty kernel to
+obtain the mark, compensating any fixed outer buffers by the
+corresponding nonzero powers of the finitely many eigenvalues.
+If the graph uses only unequal energies, it is also achievable by a
+forward time difference: for an r-step kernel L^a[L^h,A]L^b divide
+each desired entry by lambda_j^a(lambda_j^h-lambda_i^h)lambda_i^b
+in the inner A, with the inner slab's own length included in r.
+If G preserves center character the constructed matrix does also.
+These marks can depend on the full spatial boundaries, on the
+regulator and on the spectrum. They need not be fixed local continuum
+sources. The upper estimate (2) applies separately to such local
+calibrated sources without any equality assertion for that core.
+
+For the canonical two-copy extension in section 7 of
+ComplexCouplingForCalibratedLocalWilsonHeat.txt set A=L^r,
+B_2=B tensor A-A tensor B, Z_2=Z^2 and W_2=||B_2||_4^4. For any
+time difference Tr(A^3 B)=0 and the real heat doubles. Expanding the
+four factors (the terms odd between copies have a vanishing linear
+trace) gives
+
+ W_2=2WZ+2[Tr(A^2 B*B)]^2+2[Tr(A^2 BB*)]^2+2|Tr((AB)^2)|^2.
+
+Each extra squared term is <=WZ by Schatten Holder. On time
+differences supported on G, put X=C_G^2/(W/Z) and X_2 for the full
+canonical two-copy heat squared divided by W_2/Z_2. Then
+
+          X/2 <= X_2 <= 2X,
+          M_k(G)/2 <= sup X_2 <= 2M_k(G).                        (3)
+
+Thus an exponentially decreasing bound tested on ALL such canonical
+time differences constrains the actual weighted thermal matching at
+that physical time. The admissible graph has to reflect the class
+on which the bound is claimed.
+
+For example a genuine shift from the Perron level to one excited
+level i has X_2=2 p_0 exp(-2ak E_i)/(1+p_0+p_i), measuring energy
+from the Perron level. This is a real finite-regulator realization,
+but the factor p_0 can be essential. More generally, on a positive
+window I=[alpha,b] the matching of OrthogonalSourcesAndThermalWilson-
+Matchings.txt (one remote copy per row) gives
+
+  exp(-2ak b) M_0(G_I) <= M_k(G_I)
+                       <= exp(-2ak alpha) M_0(G_I).                (4)
+
+Applied after the admitted ordered convergence, (2) on increasing
+positive compact windows turns an upper bound M_k<=C exp(-2m a k)
+on their union into the common positive-energy heat rate m. This is
+an additional real spectral estimate about the Wilson ensemble.
+
+3. Thermal conserved quantities in the unrestricted full-boundary class
+
+An arbitrary quarter observable need not be a time difference. At any
+fixed real regulator take B=A 1_S(H) for a finite subset of
+eigenvectors (an increasing limit works as well). This is realizable
+by the same bounded endpoint ratio. In the canonical replica difference
+the entry is A_jj A_ii[1_S(E_j)-1_S(E_i)] on the diagonal of the
+product space. Thus, writing p(S)=sum_(j in S) p_j,
+
+     C_2(B,k)=W_2/Z_2=X_2=2p(S)(1-p(S))                          (5)
+
+for every k, where C_2 is the normalized two-copy heat. The sign
+difference takes values 0,+1,-1, so its second and fourth thermal
+moments coincide. Projections onto subspaces of a degenerate energy
+also commute with H; in that case 1_S denotes the corresponding
+index indicator. If p_0<=3/4 a choice of S has p(S) in [1/4,3/4]:
+take a single sufficiently large atom, or add successive atoms <1/4
+until the sum first reaches 1/4. Otherwise take the Perron singleton.
+Consequently a bound exponentially small in P at k=T/4 uniformly over
+ALL full-boundary sources forces exponential thermal concentration on
+the Perron state. This implication concerns the original Wilson law.
+Independent-spectator cancellation for a specified local source does
+not remove this requirement if arbitrary conserved probes are included.
+Neither (2) nor (5) establishes the physical-scale decay of M_k(G)
+for the original low-energy transition graph.

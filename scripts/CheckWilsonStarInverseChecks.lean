@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonStarInverseChecks
+
+#print axioms UnifiedTheory.Audit.WilsonStarInverseChecks.component_excess
+#print axioms UnifiedTheory.Audit.WilsonStarInverseChecks.pair_excess
+#print axioms UnifiedTheory.Audit.WilsonStarInverseChecks.split_components
+#print axioms UnifiedTheory.Audit.WilsonStarInverseChecks.dyadic_count
+#print axioms UnifiedTheory.Audit.WilsonStarInverseChecks.two_vertex_budget
+#print axioms UnifiedTheory.Audit.WilsonStarInverseChecks.weak_overlap
+#print axioms UnifiedTheory.Audit.WilsonStarInverseChecks.count_small
+#print axioms UnifiedTheory.Audit.WilsonStarInverseChecks.complete_square
+#print axioms UnifiedTheory.Audit.WilsonStarInverseChecks.variational_inverse
+#print axioms UnifiedTheory.Audit.WilsonStarInverseChecks.inverse_trace_cost
+#print axioms UnifiedTheory.Audit.WilsonStarInverseChecks.pivot_contribution

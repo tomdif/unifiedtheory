@@ -1,0 +1,163 @@
+First returns through the complement of one observed Wilson plaquette
+20 November 2026
+
+Use the stationary vacuum path of the homogeneous four-dimensional SU(2)
+Wilson action. At a finite spatial regulator let T be its positive Markov
+transfer on the centered gauge-invariant cut space. Let f be the centered,
+unit-norm adjoint character of one elementary spatial plaquette. For an
+orthogonal observation P containing f, put Q=I-P and A=T^d at stride d.
+The complete connected heat and the first return at n>=2 are
+
+    c_n = <f,A^n f>,      R_n = <f,A(QA)^(n-1) f>.
+
+The name refers to orthogonal projection at the intermediate cuts.
+Equivalently R_n=<h,B^(n-2)h> with h=QAf and B=QAQ on ran Q.
+Both definitions use the actual Wilson transfer.
+
+1. Weak coupling at growing time separations
+
+Initially P=|f><f|. Use matched spatial tori with room for the b^30
+comparison box, and take the temporal Perron limit at each regulator.
+Let eps_b=b^(-1/240)(log b)^(1/4). For integers d,n tending to infinity
+with (nd)^8 eps_b -> 0 one has
+
+    d^8 (1 - R_n/c_n) -> 8 zeta(8)/pi^4.                          (1)
+
+In particular, repeatedly removing the observed direction leaves almost
+all of the actual heat at these separations. Estimates for this section
+use the analytical microscopic pressure, moment and Ward inputs in
+BoundaryUniformMesoscopicWilsonPlaquettes.txt, sections 1–3. Homogeneity
+removes the random origin. The adjoint price b(3-chi_ad U_p)/8 is exactly
+half the squared length of the rooted curvature sqrt(b) Im U_p. The
+overall sign and scale cancel under centering and norm normalization.
+The fourth-moment comparison, with k(0)=1/2 and k(t)~1/(pi²t^4), gives
+
+    c_j = (k(jd)/k(0))² + O(eps_b),       j d <= b^(1/16).
+
+Thus c_j = A0 (jd)^(-8)(1+o(1)) with A0=4/pi^4, uniformly for
+1<=j<=n under the hypotheses of (1). These hypotheses ensure nd lies
+within the comparison box's stated offset range.
+
+Set R_1=c_1, c_0=1. Resolving the first visit to P gives the positive
+renewal identity c_m=R_m+sum_(i=1)^(m-1) R_i c_(m-i). In particular
+0<=R_i<=c_i. The convolution bound
+
+    sum_(i=1)^(m-1) i^(-8)(m-i)^(-8) <= 2^9 zeta(8) m^(-8)
+
+follows by splitting at m/2. Dividing the identity by c_m gives
+0<=1-R_m/c_m<=C d^(-8) uniformly for 2<=m<=n. Reinsert this bound
+on R_i in the SAME positive sum. After multiplying by d^8 the result
+at n is A0(1+o(1)) times sum n^8 i^(-8)(n-i)^(-8). Splitting into
+the two half-sums and applying dominated convergence gives 2 zeta(8).
+The subtraction in (1) therefore requires only relative calibration
+of the ordinary heat; no relative error estimate on its much smaller
+difference with R_n was assumed.
+
+For a FIXED stride d>=1, including a single tick, there is a different
+limit along n->infinity, (nd)^8 eps_b -> 0. Put
+
+    s_d = sum_(j>=0) [k(jd)/k(0)]². Then R_n/c_n -> 1/s_d².       (1a)
+
+For a proof write C(z)=sum c_j z^j, U(z)=sum_(j>=1) R_j z^j and
+use tildes for the Maxwell sequences. Positivity and the renewal
+identity yield U=1-1/C and sum R_j<=1 by taking z upwards to one.
+Since U-U_tilde=(1-U)(C-C_tilde)(1-U_tilde), the supremum error in
+the return coefficients through any index is bounded by FOUR times
+the supremum error in the heat coefficients through that index.
+Hence it is O(eps_b) throughout this Wilson window.
+
+Here are the endpoint details for the Maxwell return. Its normalized
+heat c_j is the j-th moment of x=exp[-d(theta+theta')], where theta
+and theta' are independent energies with the positive one-color curl
+weight of BoundaryUniformMesoscopicWilsonPlaquettes.txt, equation (4).
+Near zero the one-particle energy density is theta³ times a smooth
+positive factor. Indeed in the spatial Fourier integral put
+q_i=2sin(p_i/2). The numerator is q_1²+q_2², the denominator is
+|q| sqrt(4+|q|²), the spatial Jacobian is smooth there, and
+theta=2 asinh(|q|/2). Convolution and the map to x give a density
+w(x)=(1-x)^7 times a smooth positive factor near x=1. For
+S(z)=int (z-x)^(-1) w(dx), S(1)=s_d is finite. The formula for
+coefficient stripping in RelativeLateHeatAfterProjectingOutOneWilsonSource.txt,
+section 2, gives the compressed spectral density w(x)/|S(x+i0)|²
+near the edge. The indicated smooth vanishing ensures continuous
+boundary values there and S(x+i0)->s_d>0. Stieltjes inversion then
+also excludes singular compressed mass in this neighborhood. Taking
+its (n-2)-nd moment and dividing by the n-th moment of w gives
+1/s_d², since the ratio of the integrands' factors tends to that
+number at one and contributions away from one decay exponentially.
+Transferring the O(eps_b) absolute error proves (1a).
+
+At the same fixed d, under the slightly shorter window n^9 eps_b -> 0,
+one also has n(1-R_(n+1)/R_n)->8 and
+  (R_n-R_(n+1))/(c_n-c_(n+1)) -> 1/s_d².
+Indeed a density asymptotic to C(1-x)^7 gives moment C 7! n^(-8)
+and consecutive moment difference C 8! n^(-9), by the substitution
+y=n(1-x) and dominated convergence. This applies to both Maxwell
+densities. Subtracting consecutive Wilson estimates costs O(eps_b).
+
+2. What changes when all functions of the adjoint trace are observed
+
+Let P now be conditional expectation onto the single adjoint plaquette
+trace, restricted to the centered cut space. Then (1) holds in ordered
+limits: first b->infinity at fixed integers n,d, followed by n,d tending
+to infinity together. Here the first limit is essential to the proof.
+
+For fixed j,d, the one-plaquette regression calculation in
+TheFullPastOfOneWilsonPlaquetteAtGrowingLatticeLags.txt, section 4,
+gives ||P_fund T^(jd) f - c_j f|| -> 0, where P_fund observes the
+fundamental plaquette trace. To see the change of target, the centered
+normalized adjoint price differs in L² by o(1) from the corresponding
+fundamental price. Indeed b|Im U_p|²/2 = b(1-Re U_p) -
+b(1-Re U_p)^2/2 and the fourth price moment is bounded. The common
+fixed-lag Gaussian limit has three independent colors. The best
+predictor of a centered squared length from the other squared length
+is exactly the square of their one-color correlation times that
+centered observation. The cited fixed-stencil total-variation and
+moment estimates pass the squared prediction error to this limit.
+Since P<=P_fund and P f=f, the same residual bound holds for P.
+
+Expand each of the finitely many intervening I-P factors. In each
+term a product of projected transfers has scalar factors c_j up to
+o(1): starting at f, replace one P T^(jd) f at a time by c_j f, with
+each earlier factor a contraction. Each term therefore has the same
+limit as under rank-one observation. This proves the ordered result.
+It also applies to observing the full adjoint holonomy at the base
+point in an unfixed gauge: gauge averaging an invariant target's
+predictor reduces it to a conjugacy-class function of that holonomy.
+Its conjugacy class in SO(3) is determined by the adjoint trace.
+
+3. Arbitrarily long times in the isotropic strong-coupling model
+
+Fix an even spatial torus N³, N>=16. Write u=b/4 and take d=1. Let P
+observe the adjoint plaquette, or even all spatial adjoint links.
+All functions and projections below are centered and physical. There
+are positive constants depending on N such that for all sufficiently
+small u and EVERY n>=2,
+
+   c_N u^10 (c'_N u^4)^(n-2) <= R_n <= C_N u^10 (C'_N u^4)^(n-2).  (2)
+
+The induced one-tick transfer PTP on this observed space has norm at
+most C_N u^6. Thus paths through the complementary Hilbert space
+retain a parametrically slower decay rate even for an unrestricted
+nonlinear observer of every adjoint link on each intervening slice.
+
+Use the actual four-edge fundamental-plaquette spectral projection E
+from SlowMemoryInTheExactOneTickWilsonAdjointMarginal.txt, sections 2–3.
+Its eigenvalues are in [u^4/2,2u^4]. On the rest of the centered space
+the transfer norm is O_N(u^6), and ||E f|| is comparable to u. The
+same source proves ||PTP||<=C_N u^6, also for the smaller observation
+by compression. Since P f=f, h=Q T f therefore satisfies
+
+   ||h-T E f|| <= ||T(I-E)f||+||PTP f|| <= C_N u^6.
+
+It follows that ||h|| is comparable to u^5 and ||E h||/||h|| tends
+to one. Since h belongs to ran Q, <h,Bh>=<h,Th> >= (u^4/2)||Eh||².
+Also ||B||<=||T||<=2u^4 for small u. Apply Jensen's inequality to
+x^(n-2) under the probability spectral measure of B in h/||h||
+(the zeroth and first moments are immediate). This proves (2) without
+accumulating an additive perturbation error at long times.
+
+Equation (1) samples a diverging number of fine lattice ticks over
+vanishing physical time. Equation (2) covers every time at fixed
+spatial regulator and small b. Neither regime bounds the first return
+at fixed or late physical time along the continuum Wilson trajectory.

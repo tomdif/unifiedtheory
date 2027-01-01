@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks
+
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.square_control
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.energy_product
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.smooth_pair
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.smoothed_product
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.product_sum
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.late_product
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.commutator
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.transition_bound
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.three_corners
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.score_moment
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.thermal_bound
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.tilted_ratio
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.tilted_cost
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.weighted_swap
+#print axioms UnifiedTheory.Audit.WilsonAbsoluteUpdateChecks.integral_absorption

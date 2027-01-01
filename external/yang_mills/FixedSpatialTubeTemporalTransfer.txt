@@ -1,0 +1,395 @@
+TIME TRANSFER ON THE ORIGINAL WILSON TUBE WITH FIXED SPATIAL CROSS SECTION
+
+The spatial cross section in this result has 5 x 4 x 3 sites, all 180
+outgoing spatial links free, identity spatial collar and conditioned
+identity temporal transports. Time can have arbitrary length. The proof
+uses the original one-step Wilson action and its product Haar measure.
+It yields actual conditional correlations with arbitrary fixed time
+walls. The four-dimensional continuum Yang--Mills mass gap remains open.
+This is an analytical proof.
+
+1. ORIGINAL OPERATOR
+
+Put a(u)=1-Re(u), with unit quaternions for SU(2). On one spatial slice
+write V(U) for the sum of all 274 original touching spatial plaquette
+prices. On product probability Haar the time transfer has kernel
+
+ K(U,W)=exp[-beta(V(U)+V(W))/2-beta sum_e a(U_e^(-1) W_e)].
+
+All 180 kinetic terms are present. The scalar convention makes
+exp(-908 beta)<=K<=1. The kernel is continuous, symmetric, strictly
+positive and positive semidefinite. For the last assertion each
+one-link kinetic factor is a positive constant times exp(beta u dot w),
+which is positive definite by its exponential power series. The
+magnetic half weights act by multiplication on each side.
+
+Denote the Perron eigenvalue by lambda and the positive unit
+eigenfunction by H. Set P=K/lambda as an integral operator on slice
+Haar. Thus PH=H and the vacuum projection is |H><H|.
+
+2. EXACT SEPARATION OF INTERIOR GAUGE COORDINATES
+
+The subgroup preserving all fixed spatial links consists, for this
+argument, of arbitrary gauges at the 24 vertices
+ Q={1,...,4} x {1,...,3} x {1,...,2},
+and the identity elsewhere. Each v in Q has six free incident links.
+Use the incoming x-edge at each v as a rooted forest with roots at
+x=0. Along the six disjoint lines there are four tree edges apiece.
+Every configuration admits unique coordinates U=h dot c, where
+(h dot c)_e=h_source c_e h_target^(-1), h=I outside Q, and c=I on the
+24 tree edges. The remaining 156 chord links c are unconstrained.
+Successively changing each independent tree Haar variable into its
+vertex gauge and then translating the chord variables proves the exact
+product Haar decomposition dc dh. The fixed anchors remove the residual
+constant gauge ambiguity.
+
+Applying one common gauge at both ends of a time step preserves every
+term of K. Thus P commutes with the diagonal interior gauge action.
+Perron simplicity makes H invariant. The restriction to invariant slice
+functions is unitarily equivalent to the positive chord kernel
+
+ K0(c,d)=integral exp[-beta Phi(c,g,d)] dg,
+ Phi=(V(c)+V(d))/2+sum_e a(c_e^(-1) g_source d_e g_target^(-1)).
+
+This integral is the exact contribution of the relative interior gauge
+g. Its measure is probability Haar on 24 copies of SU(2).
+
+3. UNIFORM SPECTRAL RATIO ON INVARIANT SLICE FUNCTIONS
+
+The boundary path filling in SwarmGenuineFringeClosure.txt bounds the
+sum of link deficits relative to its constructed flat configuration by
+282 V. After the present tree fixing, all its reference paths have
+identity product. Interior paths first use fixed links at x=-1 and
+then the incoming x-edge tree. Each exterior endpoint's path uses only
+fixed links. Thus
+
+                sum_chords a(c_e)<=282 V(c).                 (1)
+
+The face and path counts in scripts/probe_yang_mills_genuine_fringe_closure.py,
+function filling_inventory, were rechecked along with the rooted paths
+and six incidences at each interior vertex. Its exact maximum weighted
+face multiplicity is 282. Using the same proof's elementary bound
+180*56^2 in place of 282 also gives a strictly positive ratio margin.
+
+On the tree edges the kinetic contribution is the sum of prices of
+g_v g_w^(-1). Along any anchored line g_0=I, the chord triangle and
+Cauchy inequalities give sum_(i=1)^4 a(g_i)<=10 sum_(i=1)^4
+a(g_(i-1)^(-1) g_i). Consequently the full joint action satisfies
+
+ Phi>=[sum a(c)+sum a(d)]/564+[sum a(g)]/10.               (2)
+
+Its unique minimum is (I,I,I). In exponential coordinates its Hessian
+at the minimum obeys l I<=Hess Phi<=L I with l=1/564 and L=24. For
+the upper bound each magnetic face has at most four free letters, and
+each spatial link has four magnetic incidences. Including the half
+weight costs at most 8 per chord direction. Each kinetic word has at
+most four free letters, adding at most 4 per chord and 24 per vertex
+direction because there are six incidences per vertex.
+
+Rescale c,d,g by writing each group element exp(v/sqrt(beta)) in its
+principal chart. Unitarily rescale the end Hilbert spaces using square
+roots of the exact Haar densities, extending kernels by zero outside
+the charts. After multiplication by (2 pi^2)^180 beta^270 the chord
+operator tends in Hilbert--Schmidt norm to the integral kernel
+
+ K_G(x,y)=integral_(R^72) exp[-(x,z,y)^T Hess Phi (x,z,y)/2] dz.
+
+Indeed the 156 end variables and the 24 integrated variables supply
+these precise powers. The Haar sinc factors are at most one. Equation
+(2) and 1-cos(theta)>=2 theta^2/pi^2 on the principal chart provide a
+global Gaussian majorant, integrable in z and square-integrable in
+(x,y). Taylor expansion at fixed rescaled variables and dominated
+convergence prove the assertion including the tails of the operator.
+
+The Gaussian precision after integrating z is a Schur complement in
+[l I,L I]. Symmetry in x,y gives equal diagonal blocks A and symmetric
+off-diagonal block B. Conjugating the precision with diag(A^(-1/2),
+A^(-1/2)) yields ||A^(-1/2) B A^(-1/2)||<=1-l/L. Diagonalization splits
+the Gaussian kernel into one-dimensional Mehler factors. For cross
+parameter b with |b|<1 the modulus of the first excited to ground
+ratio is |b|/(1+sqrt(1-b^2)). Thus the limiting second ratio is at most
+1-1/13536. Spectral convergence gives, for sufficiently large beta,
+
+        ||P||_(invariant functions orthogonal to H)<=1-1/27072.   (3)
+
+Only the spatial geometry enters the large-beta threshold.
+
+4. ALL OTHER GAUGE REPRESENTATIONS
+
+The wall that fixes every link to I need not be an invariant vector.
+The following estimate retains the other gauge sectors. For fixed
+chords c,d, normalize the integrand of K0 to a probability w_cd(g)dg.
+In the original (c,h) coordinates the one-step operator integrates
+K0(c,d) times a group convolution with this exact w_cd. A left or
+right inverse convention for that convolution gives the same bounds.
+
+In a nontrivial irreducible representation of the product group,
+select one vertex v whose SU(2) representation has dimension k>=2.
+Given all other g factors, the original w_cd depends on g_v by a
+von Mises--Fisher density proportional to exp(b n dot g_v), with
+0<=b<=6 beta. The six temporal words using g_v are linear quaternion
+forms with unit coefficients. Multiplication by n translates this
+law to the central density exp(b Re(q)). Its normalized Fourier
+matrix has operator norm |E_b chi_k(q)/k|, where chi_k is the SU(2)
+character. Integrating the other vertex representation matrices, all
+unitary, cannot enlarge the bound.
+
+Here are uniform constants for the character estimate. Set
+u=(1+b)^(-1/2). In angular coordinates the unnormalized radial density
+is sin^2(theta) exp[-b(1-cos theta)] on [0,pi]. The integral on
+[u/2,u] is at least c1 u^3 by sin(theta)>=2 theta/pi and
+b(1-cos theta)<=1/2 there. The total integral is at most C u^3 by
+sin^2(theta)<=theta^2 and 1-cos(theta)>=2 theta^2/pi^2 for b>=1.
+For 0<=b<=1 enlarge C using u>=1/sqrt(2). This proves a shell
+probability p0=c1/C>0 independent of b. The k character phases have
+successive arguments differing by 2 theta. Pairing neighbors gives
+|chi_k|/k<=1-(2/3)(1-cos theta) on this shell, since theta<=1. In all
+SU(2) configurations |chi_k|/k<=1. It follows that
+
+ ||Fourier(w_cd) in this type||<=1-p0/[3 pi^2(1+6 beta)].       (4)
+
+This bound is independent of c,d and of the total number of interior
+vertices. For any one product-group type, take the L2 norm in h of
+its vector at each c. Minkowski's inequality dominates the norm after
+one step by the right side of (4) times K0 acting on that nonnegative
+chord function. The Haar L2 norm of K0 is lambda. Orthogonality of the
+types then gives the same bound on the entire noninvariant subspace
+of P. This proof uses static interior gauge covariance of K at both
+time endpoints and accounts for the cost of relative gauges.
+
+Combining (3) and (4), for beta sufficiently large the full transfer
+on the pinned spatial tube has
+
+ ||P-|H><H|||<=q_beta,
+ q_beta=1-min(1/27072, p0/[3 pi^2(1+6 beta)]).                 (5)
+
+5. ACTUAL TIME WALLS, COMPLETE SOURCES, AND LONG TUBES
+
+The pointwise time transfer obeys an endpoint-uniform estimate. From
+K>=exp(-908 beta), lambda>=exp(-908 beta). Also lambda<=1 and
+lambda=<H,KH><=(integral H)^2. Hence
+
+ H(x)>=exp(-908 beta)/sqrt(lambda)>=exp(-908 beta)
+
+at every x. The vector P(x,.) has L2 norm at most 1/lambda, and
+<P(x,.),H>=H(x). Inserting these exact vectors on the left and right
+of P^(D-2) and applying (5) gives, for any D>=2 and all endpoints,
+
+ |P^D(x,y)/(H(x)H(y))-1|<=epsilon_D,
+ epsilon_D=exp(3632 beta) q_beta^(D-2).                       (6)
+
+The displayed prefactor is conservative. These endpoints can be the
+original all-I wall, arbitrary fixed walls, or variables integrated
+against positive messages from the rest of an OPEN tube.
+
+For example, in the actual bridge with the original fixed time walls
+let F and J be observables of a left and right time segment, separated
+by D empty transfer steps. All their coordinates, including endpoint
+links, can be retained. After integrating each respective segment, the
+separating endpoint law relative to the product of its two one-sided
+Perron-weighted measures has unnormalized density 1+e(x,y), |e|<=epsilon_D.
+The endpoint law relative to the product of its own TRUE normalized
+marginals consequently has density between ((1-epsilon_D)/(1+epsilon_D))^2
+and its reciprocal whenever epsilon_D<1. This follows by dividing by
+the two conditional integrals of 1+e and multiplying by its full
+integral. Given the two separating endpoints, the left and right source
+histories are independent with their original bridge measures. Conditional
+expectation therefore gives
+
+ |Cov(F,J)|<= [((1+epsilon_D)/(1-epsilon_D))^2-1]
+                  sqrt(Var(F) Var(J)).                        (7)
+
+For complex sources the covariance conjugates the first argument.
+Equation (7) uses the variances in the exact pinned bridge. It also
+holds for any nonzero positive wall messages defining a finite bridge.
+The Markov separation here is for the open tube with its fixed temporal
+endpoints. A periodic second path joining the two source regions would
+have to be included independently.
+
+Along beta=O(log(1/a)), D comparable to a fixed positive physical
+distance divided by a, (6) tends to zero faster than every power of a.
+Thus (7) gives absolute conditional clustering for any specified
+source family with polynomially growing variances in this tube. Bounded
+cylinders with polynomially growing suprema satisfy that condition.
+These estimates remain meaningful for arbitrary temporal thickness
+and original pinned time walls. In particular a slowly varying spatial
+pure gauge may have small Euclidean action while the full temporal
+transfer still loses its endpoint memory on these scales.
+
+6. GEOMETRIC LIMIT OF THIS APPLICATION
+
+At mesh a the spatial cross section has physical dimensions of order
+5a x 4a x 3a. The correlation bound conditions the spatial collar and
+temporal transports at every step. To infer continuum clustering, one
+must estimate the spatial geometry that survives the mesh limit and
+the covariance of the source conditional means under the original
+exterior law. Neither the finite spatial Hessian gap in (3) nor the
+gauge-representation estimate (4) provides this exterior covariance.
+This result establishes clustering in an open conditional tube and
+leaves the requested continuum mass gap unproved.
+
+7. ORIGINAL TIME-VARYING COLLARS ON A LONG TUBE
+
+One can also propagate through the typical fluctuating collar in the
+original isotropic law. For this purpose a fixed-length transfer needs
+only a small coefficient of beta in its projective diameter. That
+coefficient can be made arbitrarily small before the mesh limit.
+
+First consider the identity collar. Write
+
+ L(s,t)=(V(s)+V(t))/2+sum_e a(s_e^(-1)t_e),
+ F_m(s,t)=min_(u_1,...,u_(m-1)) sum_(i=0)^(m-1) L(u_i,u_(i+1)),
+ p_m(s)=F_m(s,I), p(s)=inf_m p_m(s).
+
+All minima are over whole original slices with endpoints s,t fixed.
+Padding with I gives p_(m+1)<=p_m. Each p_m is uniformly Lipschitz in
+s since only the first transition depends explicitly on that endpoint.
+The infimum p is therefore continuous, and decreasing convergence is
+uniform on the compact slice space by Dini's theorem.
+
+The true zero-cost flat configurations supply a second estimate. For
+each w the spatial filling used in section 3 constructs a flat q=h dot I
+with sum_e a(w_e^(-1)q_e)<=282 V(w). One step w to q costs at most
+(282+1/2)V(w). To connect q to I in k additional steps, move each of
+the 24 vertex rotations along a shortest geodesic to I. All intermediate
+spatial configurations are flat, and each link moves through chord at
+most 2 pi/k per step. The summed price is at most 360 pi^2/k. Consequently
+
+                       p(w)<=(282+1/2)V(w).                    (8)
+
+There is a uniform C such that F_m(s,t)<=C for m>=2 by passing through
+I and padding. On a minimizing path one internal slice w has
+V(w)<=C/(m-1) since the action contains every full interior magnetic
+price. Splitting at w and concatenating with optimal paths from w
+to I shows, using time reversal of L,
+
+ F_m(s,t)>=p(s)+p(t)-2p(w)>=p(s)+p(t)-2(282+1/2)C/(m-1).
+
+The upper bound is p_floor(m/2)(s)+p_ceil(m/2)(t) by concatenation.
+Thus F_m(s,t)=p(s)+p(t)+o(1) uniformly in both endpoints as m grows.
+This proof keeps the time cost of every moving gauge. It also handles
+endpoints arbitrarily far from the set of flat slices.
+
+Now fix any desired d>0. Choose a single m sufficiently large that
+the absolute error in the preceding decomposition is <d/16. A good
+m-step block is one for which there exists a gauge on its fixed data
+putting EVERY spatial collar and actual temporal transport link
+appearing in its m steps within a fixed chord eta of I. The spatial
+links in the two variable endpoint slices remain arguments of the
+kernel and are unrestricted. The transformed variables at those end
+slices undergo fixed Haar-preserving bijections. The gauge condition
+depends only on the conditioned exterior links.
+
+Changing one such collar to the identity changes the dimensionless
+block action, uniformly on the free variables, by at most C_m eta.
+This is a word telescope with a fixed number of incidences, including
+both magnetic half weights. Fix eta>0 so C_m eta<d/16. Therefore the
+constrained minimum F_m^theta is uniformly within d/8 of p(s)+p(t)
+in the transformed endpoint variables.
+
+Let K_m^theta be the exact positive integrated m-step kernel, without
+changing those endpoints or its exterior. Upper bound it by
+exp(-beta F_m^theta). Integrating every one of the 180(m-1) internal
+spatial links in a Haar cap of radius beta^(-1) about a constrained
+minimizer gives a global lower bound
+
+ c_m beta^(-540(m-1)) exp(-beta F_m^theta).
+
+Uniform Lipschitz continuity pays the expansion of the action on those
+caps. Hence the projective diameter (the supremum of the logarithm of
+the positive kernel rectangle) obeys
+
+      Delta(K_m^theta)<= beta d/2+O_m(log beta)<=beta d           (9)
+
+eventually for every good block. The sum p(s)+p(t) cancels identically
+from the rectangle. Arbitrary positive endpoint weights also cancel.
+Different good blocks may use different gauges: the diameter is
+invariant under bijections of the two argument spaces, so composition
+can be performed in the original variables at every shared cut.
+
+8. EXACT CONDITIONAL COVARIANCE ON TYPICAL TIME-VARYING COLLARS
+
+Suppose that the empty temporal interval between the two source
+regions contains J disjoint m-step blocks. Retain all 180 spatial
+links at each free slice. Condition on all other original links,
+including the two distant time walls. The original Markov factorization
+in the resulting open tube gives a chain of positive kernels. Actual
+left and right messages from the rest of the retained tube multiply
+the adjacent-block kernels at their respective endpoints.
+
+For a good block the maximal centered L2 correlation of its two ports
+under those actual messages is <=tanh(beta d/4). Indeed, any positive
+kernel with rectangle diameter Delta has forward conditional rows with
+total variation coefficient <=tanh(Delta/4), by optimizing the
+likelihood-ratio range. The backward rows have the same bound. The
+product of forward and backward conditional kernels has total
+variation coefficient <=tanh(Delta/4)^2. At this fixed cutoff and
+fixed exterior, positive smooth kernels on compact slices give compact
+operators with bounded eigenfunctions at nonzero eigenvalues. The
+nonconstant spectral radius of the product is the square of the maximal
+correlation. Fixed Dirac end walls cause no difficulty: an interior
+cut receives a positive continuous message after one transition.
+Every unrestricted bad block has maximal correlation <=1. Composition
+of the actual centered conditional expectations therefore gives
+
+ rho_theta(left,right)<=tanh(beta d/4)^(number of good blocks).      (10)
+
+Source histories extending away from the separating cuts obey (10)
+by conditional expectation on the cuts. Their full dependence on
+the fixed exterior can be retained. The two sources must have no
+retained-coordinate dependence in one another's temporal regions or
+in the separating open interval.
+
+Take beta=(c_G+o(1))log(1/a), c_G=11/(3 pi^2), and fix d with
+c_G d/2<1. If J is comparable to 1/(ma) and at least J/2 blocks
+are good, then (10) is smaller than every power of a, since
+log tanh(beta d/4)<=-2 exp(-beta d/2).
+
+Here the original full Wilson law itself pays for having J/2 good
+blocks. The interval, plus a fixed filling margin, is taken in one
+lift of the time torus. Each bad block requires a fixed positive
+curvature cost in a surrounding finite strip. To see this, perform
+the spatial tree filling with root frames transported along time as
+in TemporalThicknessActionAndExteriorCost.txt, section 4. In that
+trial gauge, the sum of squared conditioned-link chords is bounded
+by C sum_t e_t, where e_t is a fixed local sum of spatial and temporal
+plaquette prices. The trial frames may use free links, because their
+existence bounds an infimum over gauges on the conditioned data. Every
+bad block charges at least eta^2 in that trial gauge. Each conditioned
+link is charged at most twice by disjoint consecutive blocks (the cut
+slices may coincide). Thus J/2 bad blocks forces sum_t e_t>=c_eta J.
+All constants here are fixed before refining the mesh.
+
+For precision, the cell estimate in the cited section yields
+
+ E exp[(beta/b)sum_(t in I') e_t]<=exp[|I'| b^3 L_beta],
+ L_beta=6 log beta+4 log(12)+48,
+
+up to a fixed face multiplicity absorbed in the exponent coefficient.
+Here I' contains mJ+O(1) slice times, and b is a fixed microscopic
+cell width containing the spatial fillings. The accepted torus has
+such widths with even tile count. This is the full isotropic periodic
+Wilson expectation. Applying exponential Markov to the fixed positive
+threshold c_eta J proves, for beta sufficiently large,
+
+        Pr_original[J/2 or more bad blocks]<=exp(-c' beta J).      (11)
+
+In particular no all-good history hypothesis or independence of
+block defects is required. The constants may be extremely small.
+
+On the typical exterior, (10) times the actual two conditional source
+standard deviations bounds the conditional covariance. Cauchy--Schwarz
+in the exterior marginal pays their product by the two original
+Euclidean L2 norms. On the exceptional event (11) suffices for
+sources with polynomially growing suprema. Hence the exterior
+expectation of the absolute conditional covariance tends to zero
+faster than every mesh power for that source class at fixed positive
+physical separation and fixed physical period. A complete calibrated
+source sequence needs both its true polynomial size bound and the
+retained-variable support condition above.
+
+The total covariance still contains the covariance of the two
+conditional means in the original exterior law. The integrated result
+controls the conditional covariance term of the law of total covariance.
+It does not bound the conditional-means term, nor cover a fixed physical
+spatial cross section. These are the remaining physical-scale issues.

@@ -1,0 +1,122 @@
+A PHYSICAL CORRELATION CRITERION USING LOCAL SCALAR SPECTRAL OVERLAP
+2026-11-15. Analytical conditional theorem, not Lean formalized.
+The required Yang--Mills low-band overlap estimate is UNPROVED.
+The physical continuum mass gap remains UNPROVED.
+
+FOLLOW-UP: ConditionalSweepAndPhysicalBoundary.txt gives, for any actual
+conditional update sequence S with maximum per-link multiplicity r,
+||P_<alpha F||<=||SF||+sqrt(r alpha/3)||F||. The error has no volume factor;
+the retained response is not estimated away. Positive-interior updates
+preserve the OS state, so their removed fluctuations cannot by themselves
+provide a dense family of nonzero physical excitations. A sufficient
+full-volume sweep-contraction target and its current volume loss are explicit.
+
+FOLLOW-UP: ScalarLowBandLocalization.txt now estimates the scalar band
+directly. For a fixed local negative-Hessian event K, it proves
+||1_K P_<alpha||^2<=exp(-c_K sqrt beta), with the precise integer-floor
+version and a volume-independent threshold in that note. By adjoints,
+this suppresses scalar sources supported in K with no inverse-eigenvalue
+loss. Normalized scalar band weights have stationary, stable joint local
+limits. The scalar norm in the allowed stable region is not controlled,
+so the full thermodynamic overlap hypothesis(5) below remains UNPROVED.
+
+FOLLOW-UP: RootedLowIndexLimit.txt constrains the normalized gradient of
+1_(0,alpha)(A0)F, alpha<=2, using a theorem for the full one-form low band.
+Its joint rooted limits are stationary with finite-support index<=1.
+It does NOT bound the scalar projection norm appearing below: gradient
+norms carry an extra eigenvalue factor, which this localization does not
+remove. Thus the low scalar-overlap hypothesis remains unproved.
+
+1. Keep the slow-mode error instead of assuming a global auxiliary gap
+On a finite periodic Wilson lattice let A0=d_mu^* d be the nonnegative
+scalar generator and H1 the weighted Hodge Laplacian on one-forms.
+Both act in the actual Wilson measure mu proportional to exp(-beta S).
+For smooth gauge-invariant F,G, put f=F-EF and g=G-EG. Intertwining and
+the spectral theorem give, for every T>=0,
+ Cov(F,G)=integral_0^T <dF,exp(-s H1)dG> ds
+                         +<f,exp(-T A0)g>.                  (1)
+For alpha>0 let P_<alpha=1_(0,alpha)(A0) in the centered GI scalar
+sector and epsilon_alpha(F)=||P_<alpha f||. Splitting the last term
+into orthogonal scalar spectral bands yields
+ |<f,exp(-T A0)g>|
+ <=exp(-alpha T)||f||||g||+epsilon_alpha(F)epsilon_alpha(G). (2)
+These are SCALAR overlaps. Small gradient overlaps are insufficient:
+for an eigenfunction of norm one and eigenvalue epsilon, its gradient
+has squared norm epsilon while its variance remains one.
+
+2. Locality is used only before the spectral projection
+Let r be the distance between supports of dF and dG in the co-plaquette
+link graph. The full one-form operator has off-diagonal link-block row
+sum at most 18 beta. The unprojected weighted semigroup estimate is
+ |<dF,exp(-s H1)dG>|
+ <=||dF||||dG|| exp[18 beta(cosh eta-1)s-eta r].              (3)
+This uses H1>=0 on its full space. No assertion that spatial weights
+preserve exact forms, or that P_<alpha preserves support, is needed.
+
+Take eta=2 asinh sqrt(alpha/(36 beta)), so the coefficient of s in (3)
+equals alpha, and set T=eta r/(2 alpha). Integrating (3) and using (2)
+gives the finite-volume estimate
+ |Cov(F,G)| <= [||dF||||dG||/alpha+||f||||g||] exp(-m r)
+                         +epsilon_alpha(F)epsilon_alpha(G),
+ m=asinh sqrt(alpha/(36 beta)).                            (4)
+For r=0 the same displayed upper bound is valid directly by Cauchy--Schwarz.
+Equation (4) holds WITHOUT a finite-volume lower bound on spec(A0).
+
+3. A sufficient thermodynamic hypothesis
+Fix a cutoff a and beta_a. Suppose for some alpha_a>0, along the actual
+thermodynamic limit used by the construction,
+ epsilon_{Lambda,alpha_a}(F) -> 0                          (5)
+for EVERY fixed local smooth gauge-invariant cylinder F. The local
+gradient norms and centered L2 norms in (4) are uniformly bounded for
+each such F by its sup norms, independently of the ambient volume.
+Then (4) passes to the chosen infinite-volume state with zero error.
+For translated fixed observables, take the thermodynamic limit first
+at each fixed separation and then vary the separation.
+
+Under the existing OS reconstruction, lattice-distance comparison, and
+density/transfer hypotheses, this supplies the same exponential
+correlation rate as the stronger global-gap route. To retain a fixed
+positive rate m_* in physical units, the sufficient scale requirement is
+              alpha_a >=36 beta_a sinh^2(a m_*).            (6)
+Passing the correlation estimate itself through a cutoff limit also
+requires appropriate normalization and cutoff-uniform bounds for a
+dense family of physical observables, or an equivalent justified
+transfer-operator limit. Such bounds are NOT supplied by (4) or (5).
+Neither the overlap hypothesis (5) nor the full continuum conditions
+have been proved for Yang--Mills here.
+
+This is weaker than demanding a uniform gap for every finite-volume
+auxiliary mode. Slow modes may exist if their overlap with each fixed
+local scalar observable vanishes in the thermodynamic limit. It is a
+logical relaxation of the sufficient hypothesis, not a quantitative
+estimate on the actual Yang--Mills slow modes. Normalized low-eigenform
+localization from earlier notes concerns a different measure and cannot
+be substituted for (5).
+
+4. An exact Wilson selection rule removes some known slow modes
+On a periodic lattice, multiply all mu-links crossing one fixed mu-plane
+by the center element -1. Each plaquette contains an even number of
+these links, so the action and metric are invariant. These four center
+involutions commute with A0, its spectral projectors, and each other.
+Moving the chosen plane differs by a center-valued site gauge transform.
+
+A gauge-invariant observable supported in a contractible local box is
+unchanged: choose a representative plane outside its support, then use
+gauge invariance to move that plane. Hence every such observable belongs
+to the trivial Z2^4 character sector. Its scalar product with every
+nontrivial center-character mode vanishes exactly, and so does the same
+product after any spectral projection.
+
+In particular, the winding Re W_mu used to demonstrate finite-volume
+weak-coupling slowdown is center-odd. Its spectral components cannot
+contribute to the low-band overlap of contractible local GI observables.
+This does NOT show that all slow modes are center-charged. Center-neutral
+slow modes, possible metastability, and scaling of their local overlaps
+are the remaining substantive problem in this formulation.
+
+Validation: scripts/probe_yang_mills_local_spectral_bridge.py checks (1)--(4)
+on 27 abstract positive matrix examples with an arbitrarily slow boundary
+mode, and checks the center transformation on 32 full four-dimensional
+Wilson examples. These are formula and algebra diagnostics, not tests
+of (5) on actual low Wilson eigenstates. All physical-gap and continuum
+uniformity flags in the output remain false.

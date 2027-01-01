@@ -1,0 +1,351 @@
+A spatial criterion for the full mass gap from two fixed shear clocks
+20 November 2026. Analytical result under the continuum stress and local
+translation Ward hypotheses stated below. The Wilson estimate deciding
+the criterion is open. No Lean verification is claimed.
+
+1. Two positive physical times and one coordinate momentum axis
+
+Assume the infinite-volume relativistic phase, its nontrivial stress
+tensor with the timelike rest-frame decomposition, and the local word
+translation Ward hypotheses of FromAZeroMomentumWilsonShearToTheFullPhysicalGap.txt.
+Let beta(dS) denote its nonzero positive spin-two rest measure on squared
+mass S>0. That note establishes, under those hypotheses,
+
+  M = sqrt(inf supp beta),       M/3500 <= m_phys <= M.                 (1)
+
+The proof here uses local finiteness and polynomial growth of beta.
+The cited stress argument also gives integral_{(0,1]} S^(-2) beta(dS)
+finite. A lower-edge atom is unnecessary. All times are physical.
+
+Use precisely the compact, spatially smeared diagonal stress descendant
+of CompactDiagonalStressTestForTheWilsonGap.txt, with a real radial
+smooth compact bump phi of nonzero integral. Use positive-time heat
+buffers; do not insert an independent temporal test factor in what
+follows. Fix any s,T>0. Denote the continuous spatial Fourier density of
+the connected, reflected two-point function at separation t by G_t(p).
+This uses ordinary translated compact probes. An axis value of this
+density is obtained by a continuous momentum representative or narrowing
+wave packets in infinite volume. No axis has positive three-dimensional
+Lebesgue measure and no sharp-momentum Hilbert vector is needed.
+
+At p=(0,0,q), the diagonal multiplier is Q=diag(-q^2,q^2,0). Both
+the trace and the contraction with pp^T vanish. In a timelike boost
+along p, the transverse directions stay fixed, so BQB=Q. The scalar
+and null contributions vanish and the spin-two squared polarization
+is tr(Q^2)=2q^4. The cut heat therefore has the form
+
+  G_t(0,0,q)=c q^4 |phi_hat(0,0,q)|^2 K_t(q^2),
+  K_t(y)=integral e^(-t sqrt(S+y))/(2 sqrt(S+y)) beta(dS),            (2)
+
+with the same c>0 at every t. For every sufficiently small q!=0 the
+common smearing factor is nonzero. Define the measured multiplier
+
+  A_(s,T)(y)=G_(s+T)(0,0,sqrt(y))/G_s(0,0,sqrt(y))
+            =K_(s+T)(y)/K_s(y),                      y>0.             (3)
+
+Use the right side to continue it through isolated positive zeros of
+phi_hat along the axis. This is the optimal one-step coefficient on
+the spatial Fourier fiber for the source buffered by s/2: the numerator
+is the cross Gram and the denominator its input Gram. There is no
+division of the observed zero at q=0. The spatial bump is the same at
+both clocks. Equation (2) fixes the axis representative without an
+arbitrary modification on a measure-zero subset of Fourier space.
+
+2. Analyticity characterizes the lower edge at each fixed pair of clocks
+
+For EVERY fixed s,T>0 the following conditions are equivalent:
+
+  (a) m_phys>0;
+  (b) the function A_(s,T)(y) for real y>0 has a real analytic
+      extension to a neighborhood of y=0;
+  (c) the one-dimensional inverse Fourier transform of A_(s,T)(q^2)
+      has a finite absolute exponential spatial moment at some rate.
+
+Here real analytic means equal to a convergent power series on a
+neighborhood. Existence for any one pair suffices and then it holds
+for every pair. The real function in (3) is positive and at most
+exp(-T|q|). For (c), Fourier inversion thus defines a bounded continuous
+even kernel at every x before any spatial-tail estimate is known. It
+is the inverse transform of the axial multiplier. It is not obtained
+by simply restricting a three-dimensional position kernel to the axis.
+
+We first prove (b) iff M>0 and a more precise endpoint statement.
+The principal square-root integral in (2) is holomorphic for complex
+z off the cut (-infinity,-M^2]. Locally uniform convergence follows
+from positive t, polynomial mass growth and local finiteness. On the
+real interval (-M^2,infinity) the denominator is strictly positive.
+The ratio therefore continues real analytically along that interval.
+It cannot continue real analytically through its left endpoint.
+This is a statement about continuation along the real axis; complex
+zeros of a denominator could limit the Taylor disk at a given point.
+
+For the endpoint proof shift both variables, u=S-M^2 and y=z+M^2.
+Write nu for the translated measure on [0,infinity), of lower edge
+zero, allowing a positive atom at zero. Denote the shifted transforms
+by F_t(y). For every bounded interval 0<r<r_0 the upper-side boundary
+value of F_t(-r+i eta) exists in L1(dr) as eta decreases to zero.
+Indeed on a bounded u-range the absolute kernel is at most
+(1/2)|u-r|^(-1/2), integrable under dr nu(du), including atoms of
+nu. Pointwise convergence holds off the diagonal, a set of zero product
+measure. On the remaining u-range and for bounded eta there is uniform
+exponential decay in sqrt(u). Dominated convergence on the product
+gives the L1 assertion, for arbitrary locally finite nu with the
+specified growth. Its negative imaginary part is, for almost every r,
+
+  J_t(r)=integral_[0,r) cos(t sqrt(r-u))/(2 sqrt(r-u)) nu(du).         (4)
+
+The u>r portion is real. The sign in (4) comes from 1/(i sqrt(r-u)).
+Since inf supp nu=0, nu([0,r))>0 for every r>0. On a sufficiently
+short interval the cosines for t=s,s+T are at least 1/2. Thus
+0<J_s(r)<infinity almost everywhere there, and
+
+           |J_(s+T)(r)/J_s(r)-1| <= C_(s,T) r.                        (5)
+
+This uses the pointwise ratio of the two cosines on 0<=r-u<=r,
+uniformly. No density, power law, or gap between mass shells is used.
+
+Suppose the shifted ratio extended real analytically across zero.
+Its holomorphic germ B is real on the real axis. The identity
+F_(s+T)=B F_s, valid on the positive diameter, continues into the
+upper half-disk. Taking its L1 boundary values (B is smooth and real
+there) gives J_(s+T)(r)=B(-r)J_s(r). Equation (5) forces B(0)=1.
+For positive y decreasing to zero we have F_s(y)=O(1+y^(-1/2)), by
+separating u<=1 and the tail. Also
+
+  lim [F_s(y)-F_(s+T)(y)]
+    = (1/2) integral int_s^(s+T) exp(-v sqrt(u)) dv nu(du) > 0.        (6)
+
+The limit is finite by dominated convergence. But analyticity and
+B(0)=1 imply F_s(y)(1-B(y))=O(sqrt(y)), contradicting (6).
+This proves the claimed branch obstruction even if nu has an atom
+at its lower edge or the individual endpoint transforms are infinite.
+With (1) this proves the equivalence of (a) and (b).
+
+The finite regularity already implied by the physical stress can also
+be quantified. At the unshifted point y=0, for each integer j>=1,
+
+  A_(s,T) is one-sided C^j   iff   int_(0,1] S^(-j-1/2) beta(dS)<infinity.
+
+Indeed write K_s as the Laplace transform in y of the positive weight
+u^(-1/2) exp(-s^2/(4u)) int exp(-uS) beta(dS)/(2 sqrt(pi)). Its j-th
+moment in u is finite exactly under the displayed inverse-mass moment:
+the large-u integral scales as S^(-j-1/2) at small S, while the
+small-u part is finite for s>0 by temperateness. Finite moments yield
+continuous derivatives up to the endpoint; conversely monotone
+convergence of the signed derivatives from y>0 yields the moments.
+The weight of K_s-K_(s+T) gets one extra large-u factor O(1/u).
+Starting from finite K_s(0) and A(0)<1, induct on j. If A is C^j,
+then K_s is C^(j-1) by induction, so K_s-K_(s+T) is C^j. Dividing
+by 1-A proves K_s is C^j. The converse follows directly by taking
+the ratio. In particular the stress bound int_(0,1] S^(-2) beta<infinity
+already gives C^1 with a half-Hölder derivative: the Laplace weight
+has finite 3/2 moment and |1-exp(-h u)|<=sqrt(h u). The same holds
+for the ratio by positivity of K_s at zero. C^2 would require the
+extra moment int_(0,1] S^(-5/2) beta(dS)<infinity. Even all finite
+inverse moments alone allow mass support down to zero.
+
+3. Exact real-space content and a quantitative lower bound
+
+Write a_(s,T)(x)=int exp(i qx) A_(s,T)(q^2) dq/(2pi). A finite
+integral of |a_(s,T)(x)| exp(delta |x|) at any delta>0 gives a
+holomorphic Fourier transform in the open strip |Im q|<delta. Fourier
+uniqueness identifies this holomorphic function with (3) on the real
+axis. Evenness gives a holomorphic function of y=q^2 near zero and
+along the negative real y-axis down to -delta^2 (use local inverse
+branches of squaring away from q=0). The endpoint in section 2 yields
+
+                      M >= delta,     m_phys >= delta/3500.            (7)
+
+Conversely, for M>0 fix delta<M such that
+
+                    s delta + arcsin(delta/M)<pi/2.                    (8)
+
+For q=xi+i eta with |eta|<=delta and E=sqrt(S+q^2), its positive
+real part satisfies Re E>=sqrt(S+xi^2-eta^2) and |Im E|<=|eta|.
+For the second inequality square the root and use
+|S+(xi+i eta)^2|<=S+xi^2+eta^2. Hence |arg E|<=arcsin(delta/M).
+Every denominator integrand e^(-sE)/(2E) stays inside a common sector
+strictly inside the right half-plane. Its integral has absolute value
+at least the cosine of the angle in (8) times the integral of absolute
+values. The numerator has the extra factor e^(-T E), with modulus
+at most e^(-T|xi|). Thus throughout this strip the ratio is holomorphic
+and bounded by C exp(-T|xi|). Contour translation in the Fourier
+integral proves |a_(s,T)(x)|<=C' exp(-delta |x|). Every smaller
+rate is an absolute exponential moment. This completes (a)-(c).
+For fixed T, the supremum of attainable moment rates over all s>0
+is exactly M: (7) gives the upper bound and any two rates below M can
+be put strictly inside (8) by choosing s small enough.
+
+4. How Wilson locality enters, and the missing quantitative estimate
+
+One sufficient lattice estimate is explicit. Take stationary, matched
+Wilson regulators with physical spatial sizes tending to infinity,
+matched Ward-normalized compact shear correlations at s and s+T, and
+convergence of their axial Fourier readings at a dense set of nonzero
+physical momenta near zero (or converging lattice momenta with these
+limits). Suppose the corresponding finite-volume ratios there are
+represented, up to errors tending to zero at each such momentum, by
+sum_n c_(a,n) exp(i aqn) with
+
+                 sup_a sum_n |c_(a,n)| exp(delta |an|) < infinity.     (9)
+
+Use one spatial period of displacements with least absolute representatives.
+The statement also permits a per-regulator list of coefficients matching
+the ratio only on the specified low-momentum data. These entire functions
+form a bounded normal family in the strip. A convergent subsequence
+extends the continuum ratio near zero by uniqueness on the dense real
+set. It is even there, hence throughout the connected strip. Along
+the real axis (2) is analytic away from zero, so ordinary analytic
+continuation identifies the same multiplier. The endpoint argument
+of (7) gives m_phys>=delta/3500. This use of (9) needs no sharp
+momentum vector and no uniform relative estimate at the vanished q=0
+observation. It does require physical-volume and continuum control
+of the stated nonzero-momentum data. Finite-torus analyticity alone
+does not bound (9).
+
+Locality of the action bounds the support of the conditional staples
+in one link update. The measured multiplier divides two spatial shear
+Grams and thus solves an inverse spatial covariance problem. The
+denominator even has a fourth-order zero at q=0 before cancellation.
+Separate absolute bounds for numerator and denominator at a finite
+cutoff do not give (9) for their ratio. The finite-step mesoscopic
+recovery in SpatialRangeOfTheReturningWilsonPlaquetteHeat.txt uses
+shrinking physical duration and a different scalar observable.
+
+For an explicit locality control use the conserved Maxwell stress in
+four dimensions. Its spin-two measure is c S^2 dS; it obeys the
+transverse polarization calculation in section 1. In this case, up to
+a constant shared between clocks,
+
+       K_t(q^2)=t^(-5) exp(-t|q|) [(t|q|)^2+3t|q|+3].                (10)
+
+Substitute E=sqrt(S+q^2) in (2) to integrate the polynomial
+(E^2-q^2)^2 exp(-tE). In the ratio K_(s+T)/K_s the leading odd term
+in |q|, after constant, q^2 and q^4 terms, has coefficient
+
+       (s/(s+T))^5 [s^5-(s+T)^5]/45   times |q|^5.                    (11)
+
+It is nonzero for every s,T>0. This local relativistic gauge theory
+explicitly fails (9) in its continuum response. Its example tests
+an inference from locality, conservation and positivity alone. Proving
+(9), or a local analytic germ in (3), for the interacting homogeneous
+four-dimensional SU(2) Wilson theory still requires a Wilson estimate.
+
+5. A finite-order bound on low masses from real derivatives alone
+
+The endpoint tests above can be applied using derivatives at the single
+point y=0. One does not need a uniform bound at nearby complex momenta,
+or a separate assumption that the measured function equals its Taylor
+series. Here is a quantitative finite-order version. Set
+
+  B=1-A_(s,T), b_0=B(0)>0, alpha=((s+T)^2-s^2)/4.
+
+Suppose the measured B has one-sided C^N derivatives and
+|B^(j)(0)|/j! <= C L^j for 1<=j<=N, with C,L>0. Let
+R=2 alpha/b_0+(1+2C/b_0)L. For 0<v<=4/s²,
+
+  beta((0,v]) <= C_abs K_s(0) sqrt((N+1)v) (Rv)^N.                  (12)
+
+In particular this controls the total squared-mass weight below v at
+every order to which an actual estimate is available.
+
+To prove it write k_n=(-1)^n K_s^(n)(0)/n!, d_n the corresponding
+quantity for D=K_s-K_(s+T), and b_n=(-1)^n B^(n)(0)/n!. The moment
+argument of section 2 gives finite k_n through N. In the positive
+Laplace weight for K_s, passage to D introduces 1-exp(-alpha/u).
+It follows that 0<=d_n<=alpha k_(n-1)/n for n>=1. Since D=B K_s,
+
+  b_0 k_n <= alpha k_(n-1)/n + C sum_(j=1)^n L^j k_(n-j).
+
+Inductively k_n<=k_0 R^n: after division by k_0 R^n the two right
+terms are bounded by alpha/R and C L/(R-L), whose sum is <=b_0.
+For a lower bound use int exp(-u S) beta(dS)>=exp(-u v) beta((0,v])
+and integrate u>=s²/4 in the proper-time representation. This gives
+k_N >= c beta((0,v]) v^(-N-1/2) Gamma(N+1/2)/N!.
+The omitted lower part of the gamma integral leaves at least the
+Gamma(1/2,1) upper-tail fraction at 1, uniformly in N: gamma
+laws at successive integer shapes are obtained by adding positive
+exponentials, and v s²/4<=1. The gamma ratio is bounded below by
+c/sqrt(N+1) by the central binomial estimate. This proves (12).
+
+If the derivative bound holds to every order with the same C,L,
+letting N grow in (12) first proves M>0. At a positive edge K_s and
+its ratio are genuinely analytic near zero, hence the series with
+the given coefficients agrees with the measured multiplier there.
+Its radius is at least 1/L. The negative real endpoint obstruction
+from section 2 now improves the lower bound to
+
+            M >= 1/sqrt(L),      m_phys >= 1/(3500 sqrt(L)).           (13)
+
+This final bound uses the earlier Ward coverage for the second claim.
+The argument excludes a smooth nonanalytic error invisible to every
+derivative even when only their growth at one point is supplied.
+The Wilson dynamics need to provide the common C and L;
+the stated continuum stress inverse moment supplies just the first
+derivative. The constant C_abs in (12) is independent of N,v,s,T.
+
+6. Testing an attempt to certify (13) from a finite table
+
+A finite collection of exact axial heat readings and momentum derivatives
+at positive physical clocks cannot by itself supply the uniformity in
+(13). The following construction also permits discrete high-mass towers.
+Consider any positive timelike spin-two measure with a positive lower
+edge, unbounded support, polynomial growth, and the required infrared
+moment. Prescribe any finite list of numbers of the form
+
+    integral f_j(S) beta(dS),   f_j(S)=partial_y^k
+          [exp(-t sqrt(S+y))/(2 sqrt(S+y))] at t>0, y>=0.
+
+One can add positive spin-two weight at arbitrarily small masses and
+change the measure only on finitely many additional bounded high-mass
+intervals so that EVERY prescribed number is unchanged. In particular,
+ratios and derivatives of ratios calculated from the chosen readings
+are also unchanged when the finite list includes the needed numerator
+and denominator derivatives. All the changes may be made arbitrarily
+small. This is an obstruction at the level of the positive two-point
+stress spectral data, not a construction of a competing gauge theory.
+
+Here is an exact finite-dimensional argument. Include the constant
+function 1 as an additional matching coordinate for the finite signed
+change; its germ belongs to the t=0 group. For S>0 all f_j are
+real analytic. Any real linear combination is either identically zero
+or nonzero for ALL sufficiently large S. Indeed let z=1/sqrt(S).
+Grouping terms by t gives sum_t exp(-t/z) h_t(z), where each h_t is
+analytic at z=0: sqrt(S+y)=sqrt(1+y z²)/z and its correction to 1/z
+is analytic and vanishes at zero. Taking a fixed number of y derivatives
+preserves this form. At the least t with a nonzero germ, its leading
+power dominates every group with larger t. If all germs vanish, the
+combination is zero by continuation along the positive real axis.
+
+Consequently the vectors (f_j(S)) at support points of beta above
+ANY fixed cutoff span the same subspace W as all such vectors on S>0.
+An annihilating functional on the tail vanishes along an unbounded
+sequence and hence everywhere by the preceding argument. Choose
+a basis of vectors at finitely many distinct high support points.
+Small disjoint bounded intervals about them have positive beta measure.
+The normalized averages of f over those intervals still form a basis
+of W by continuity and stability of linear independence. Add a measure
+epsilon exp(-1/S) dS on 0<S<eta², with eta below the original edge.
+Its list vector belongs to W, so it can be cancelled exactly by a
+linear combination of the normalized restrictions of beta to the
+chosen intervals. All coefficients are O(epsilon). For sufficiently
+small epsilon the new measure is positive, has edge zero, and keeps
+the original measure outside the added tail and these intervals.
+It has all required inverse moments. The tail measure and the cumulative
+mass at every sufficiently large finite cutoff agree exactly, since the
+finite signed adjustment also has total mass zero.
+Thus even noiseless finite-order evaluations could yield bounds such
+as (12) while admitting strictly positive weight arbitrarily near zero.
+
+For a comparison beta with positive density on an open interval
+bounded away from zero, the same argument also preserves finitely many
+exact displaced compact-shear heats C(t,x), including the denominators
+C(t,0) in the fixed-displacement test. Their single-shell kernels are
+real analytic in S>0: the boost tensor contributes factors bounded on
+complex neighborhoods of each positive S, and the time buffer gives
+exponential integrability in momentum for all local complex S there.
+A real-analytic combination vanishing on the interval vanishes on all
+S>0. The interval basis, positivity and compensation argument therefore
+applies to these additional functions as well. This extension uses a
+mass interval of support; the preceding unbounded, possibly discrete
+support argument is for the specified axial Fourier readings.

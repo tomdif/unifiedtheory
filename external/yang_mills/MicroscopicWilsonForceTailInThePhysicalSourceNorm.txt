@@ -1,0 +1,257 @@
+THE SURVIVING MAGNETIC-FORCE SUM IN THE ORIGINAL WILSON SOURCE NORM
+18 November 2026. Analytical result on the stipulated matched SU(2) tori.
+
+1. Observable, scales, and conclusion
+
+Fix a physical period P on the admitted isotropic Wilson trajectory, side
+N=P/a in each direction, beta comparable to log N on that trajectory.
+Scalar products of edge colors use the unit-quaternion metric. At a
+fixed spatial edge e=(x,x+i) on slice t define its three-component force
+
+   F_t = grad_e log w(U_t),    log w=(beta/2) sum_(spatial p) Re U_p.
+
+The derivative acts by left multiplication on e. F_t transforms as a
+color at x. For 1<=j<n=N and either sign let L_(+,j), L_(-,j) be the
+actual temporal Wilson transporters at x from the central tick t to
+t+j, t-j respectively, oriented so Ad(L) returns a color to t. Write
+
+   V_0=|F_t|^2/beta,     V_(sign,j)=F_t.Ad(L_(sign,j))F_(t+/-j)/beta.
+
+Each insertion is gauge invariant. The V_(sign,j) can have either sign
+on a configuration. Choose
+
+   J=floor(beta^(1/2000)),       R=floor(beta^(1/16)),
+   K=ceil((1+beta) log(2+N)^2).
+
+For sufficiently fine mesh J<<R<<K<<N. The positive physical time
+width aK tends to zero. The observable of interest is
+
+   T_t = sum_(j=J+1)^(K-1) [V_(+,j)+V_(-,j)].                       (1)
+
+There are two orientations of each short transported arc. Transport
+from t to t-j along the other N-j ticks defines a different insertion.
+In transfer notation the mean beta E V_(+,j) is nonnegative since it
+is the trace of the single-adjoint transfer to power j between forces,
+closed by the positive singlet transfer to power N-j, divided by Z_N.
+The reflected short arc has the same mean. Positivity of individual
+path values, or positivity after an arbitrary mark, is not required.
+
+Let Gamma_j be the explicit Gaussian return in section 3 below and
+g_J=3-Gamma_0-2 sum_(j=1)^J Gamma_j. Then g_J~6/(pi^2 J^5).
+For a mark placed a fixed positive physical distance from the
+reflection planes, at any fixed admitted P with room for its reflected
+copy, we prove
+
+    || J^5 ([T_t]-g_J [1]) ||_(OS,N,P) -> 0.                         (2)
+
+Consequently J^5[T_t] tends in this relative norm to (6/pi^2)[1].
+The norm and the unit constant are those of the original finite
+periodic Wilson law. This statement compares vectors at the same
+cutoff before taking a limit. A centered calibrated source with
+uniformly bounded OS norm has vanishing overlap with this rescaled
+mark after the mesh limit. General fixed calibrated sources retain
+their scalar overlap with the constant, by the same estimate. The
+construction inputs are the actual finite Wilson kernel and conditional
+law, the admitted strict-cell moment bounds, and the compact
+integration-by-parts estimates specified below. No spectral gap is
+used. A spectral conclusion about every other source does not follow
+from (2).
+
+2. A compact approximation specific to a magnetic force
+
+Use lattice cochains on Z^4 inside a coordinate box of radius O(R)
+embedded in the physical torus. Bring the imaginary plaquette
+quaternions to the same root along short coordinate paths and multiply
+by sqrt(beta), calling the result B_p. Equations (2)-(4) of
+GrowingDistanceNeutralPlaquetteEstimate give uniformly bounded moments
+of B_p of every fixed order. A loop of length O(R) comparing any of
+these frames can be filled with O(R^2) elementary plaquettes, so its
+distance from I in every fixed L^p is O_p(R^2/sqrt(beta)).
+
+For two forces in a return with j<=J, use a common root at the first
+edge. Incorporating the actual length-j line in the frame comparison
+costs the same error. In that frame either F/sqrt(beta) is
+-B(u)/2+O_p(R^2/sqrt(beta)), where u=d_s delta_(e,t) is the signed
+spatial curl of its single oriented unit edge, embedded as a two-form
+at that tick. Indeed differentiating each plaquette scalar gives the
+negative imaginary part with the incidence sign and the transport to
+the varied edge. There are four such terms. The sign cancels in the
+two-force scalar product. In each nonzero face orientation u is a
+nearest-neighbor signed dipole.
+
+Let d be the full spacetime cochain differential,
+Delta=d d*+d* d, and M=I-Delta/16. Delta acts as the scalar positive
+nearest-neighbor Laplacian on each component, with spectrum [0,16].
+There is an exact compact identity for the force stencil
+
+   u=d eta+d* zeta+M^R u,
+   eta=d* sum_(k=0)^(R-1) M^k u/16,   zeta=d sum_(k=0)^(R-1) M^k u/16.
+
+Both coefficients have l1 norm <=C R and support within R+O(1) of e.
+The mass of the last dipole in l1 is at most C/sqrt(R). To see this
+for a single orientation, M chooses one of four axes uniformly and
+updates that coordinate by {-1,0,1} with probabilities {1/4,1/2,1/4}.
+Conditional on k updates in the dipole axis, its marginal is a shifted
+Binomial(2k,1/2). The l1 norm of its difference under a one-step
+translation is twice the central probability by unimodality. The other
+axes do not increase this norm, conditioning also on their update
+counts. Average C/sqrt(1+k) for k~Binomial(R,1/4), giving the bound.
+
+The full Bianchi identity gives ||(dB)_c||_p<=C_p R^2/sqrt(beta)
+on every cube in the support of zeta. For details, transport the six
+oriented cube faces to one vertex by the bounded paths of a
+plaquette filling of the cube boundary. Their ordered product is I
+by edge cancellation. Replacing this product by the sum of the six
+increments about I has L^p error O_p(1/beta), since each of the six
+face increments is O_(2p)(1/sqrt(beta)) and products are bounded.
+Taking the imaginary part then multiplying by sqrt(beta) costs
+O_p(1/sqrt(beta)). Changing these face frames to the common root
+paths changes a normalized imaginary part by O_p(R^2/sqrt(beta)),
+by the preceding frame bound and Holder. This proves the assertion
+for the ordinary signed coboundary of the rooted components.
+Pair B with the compact identity and apply summation by parts to
+d* zeta. For every fixed finite p this gives
+
+         ||B(u)-B(d eta)||_p <= C_p [R^(-1/2)+R^3/sqrt(beta)].       (3)
+
+This estimate uses the dipole cancellation of u. It does not use
+the slower absolute-plaquette mean error in the general rooted-field
+approximation. In deterministic Fourier variables
+
+   d eta=Pi(I-M^R)u,        Pi=d d*/Delta,
+
+where Pi is the projection on the closed exact two-forms on Z^4.
+The value of the multiplier at zero does not affect these formulas.
+The sup norm of the coefficients of M^R Pi u is O(R^(-2)), by the
+Fourier L1 bound for the lazy heat in four dimensions and ||Pi||<=1.
+
+Apply the compact exact-form Ward identity in
+GrowingDistanceNeutralPlaquetteEstimate (3)-(4) to B(d eta) times
+one rooted force stencil B(u') in the same box. Its derivative
+contracts to (d eta,u') in the same color and zero in other colors.
+The errors cost O_p(R^2 ||eta||_1/sqrt(beta)). A further exterior
+factor Y has zero derivative in every varied link. Holder bounds the
+error by the same amount times ||Y||_p for any fixed p>1, choosing
+the finite moment orders in (3)-(4) of the cited note sufficiently
+large. The same Holder argument applies to (3) above times B(u')Y.
+This use requires only the first stencil be replaced by B(d eta);
+the other has uniformly bounded coefficient sum. All relevant
+spatial and temporal paths of Y must avoid the varied box as link
+coordinates. Conditional Haar integration also permits measurable Y.
+It follows uniformly for j<=J that
+
+   |E[Y V_(sign,j)]-Gamma_j E Y| <= C_p eps ||Y||_p,
+   |E[Y V_0]-Gamma_0 E Y| <= C_p eps ||Y||_p,                       (4)
+   eps=R^(-1/2)+R^3/sqrt(beta)=O(beta^(-1/32)).
+
+The bounded force stencils and the three colors only change the
+constant. The same estimate applies to any one of the short returns
+with a common exterior time-window mask.
+
+3. Fourier constants
+
+Let p(k)=sum_(i=1)^3 (2-2 cos k_i), theta=2 asinh(sqrt(p)/2).
+All spatial integrals below use d^3k/(2pi)^3 on [-pi,pi]^3.
+For one spatial edge orientation i and all three colors, pairing
+the force stencils by Pi gives
+
+   Gamma_j=(3/4) integral [p^2-p(2-2cos k_i)]
+                         exp(-|j|theta)/sqrt(p(p+4)) dk/(2pi)^3
+          =(1/2) integral p^(3/2) exp(-|j|theta)/sqrt(p+4) dk/(2pi)^3.
+
+In the four-dimensional Fourier projection, d_s* d_s on spatial
+one-forms equals p times the transverse projection. The spatial
+force covariance numerator is the ii entry of its square. The time
+Fourier coefficient of 1/(p+2-2cos k_0) is exp(-|j|theta)/
+sqrt(p(p+4)). Spatial symmetry removes one third of the numerator.
+The possible Fourier axis p=0 is of measure zero.
+
+Sum both orientations in j to obtain the zero-temporal-frequency
+value (3/4) integral [p-(2-2cos k_i)] dk/(2pi)^3=3.
+Near k=0 the coefficient in the second integral equals
+|k|^3/4+O(|k|^5), and theta=|k|+O(|k|^3). Scaling k by j and using
+exponential domination away from and near zero gives
+
+     j^6 Gamma_j -> (1/4) 4pi 5!/(2pi)^3=15/pi^2,
+     g_J=2 sum_(j>J) Gamma_j ~ 6/(pi^2 J^5).                         (5)
+
+4. Endpoint integration with one exterior insertion
+
+Expose all links exterior to the time slab from t-K-1 to t+K+1
+(including its bounding spatial slices), so the arcs on either
+side of the central slice have fixed endpoints and length K+1.
+Write E_ext for this exterior sigma algebra; powers and signs of
+insertions in it are unrestricted. For any integrable exterior Y,
+FiniteBridgeMagneticForceWard section 2 with test vector b_0=F_t
+gives
+
+   |E[(T_t-L_t)Y]| <= C beta rho^K E|Y|,                              (6)
+   L_t=(3/4)sum_(p spatial, p incident e) Re U_p
+              -V_0-sum_(j=1)^J(V_(+,j)+V_(-,j)),
+   rho=I_3(6 beta)/I_1(6 beta)<=exp(-c/(1+beta)).
+
+Indeed div_e F_t=-(3beta/2)sum_(p incident e)Re U_p. The two
+opposite conditional scores at the central slice have spatial
+term 2F_t plus twice each transported force at j=1,...,K-1,
+with a vector remainder of norm O(beta rho^K). Divide the Ward
+identity by 2beta and use |F_t|<=2beta for (6). The endpoint
+suppression is uniform under the exterior law.
+
+The equal-time contact in L_t differs from 3 by O_p(1/beta)
+in every fixed finite moment, by the one-face price estimate.
+Since (4) applies to each summand in L_t with Y exterior, for p>1
+
+   |E[(L_t-g_J)Y]| <= C_p (beta^(-1)+J eps)||Y||_p.                 (7)
+
+In particular L4 duality, (6) and (7) show
+
+   ||E[T_t | E_ext]-g_J||_(4/3)
+            <=C(beta^(-1)+J eps+beta rho^K)=o(J^(-5)).              (8)
+
+This controls the conditional mean. No small variance of T_t at
+coincident points is required.
+
+5. Two marks, reflection, and the original calibrated sources
+
+Take disjoint time slabs as in section 4 about ticks t_1,t_2
+(on the periodic circle) with the short-return boxes inside their
+own slab. Let Y belong to L4 and be exterior to both slabs. The
+original one-face strict-cell moments give ||F_t/sqrt(beta)||_p<=C_p
+uniformly, since it is a bounded sum of normalized imaginary
+plaquettes after isometric transports. Consequently ||T_i||_p<=C_p K
+and ||L_i||_p<=C_p(1+J) for every fixed finite p.
+
+Use (6) first against T_2 Y and then against L_1 Y. These tests
+are indeed exterior to the varied slab at that step. This replaces
+both T's by L's in E[T_1 T_2 Y], with total absolute error
+<=C beta rho^K (K+J+1)||Y||_4. Next use (7) with p=2 against
+L_2 Y, since ||L_2 Y||_2<=||L_2||_4 ||Y||_4; then use (7) on
+L_2 against Y. This proves
+
+   |E[T_1 T_2 Y]-g_J^2 E Y| <= C ||Y||_4 [
+       (1+J)(beta^(-1)+J eps)+beta rho^K(K+J+1)].                    (9)
+
+The bracket is o(J^(-10)): in particular J^12 beta^(-1/32)->0.
+The older general-plaquette Ward error beta^(-1/240)(log beta)^(1/4)
+alone would not justify this comparison for J=beta^(1/2000).
+The use of p=2 on L_2 Y avoids a coincident L8 assumption on Y.
+
+Now choose t in the positive half with fixed positive distance from
+both bounding reflection planes in physical units. Reflection sends
+T_t to the same scalar construction at the reflected tick, with the
+two arcs interchanged. The reflected slab is disjoint for sufficiently
+fine mesh. With Y=1 use (9) on this pair and (8) on the two singles.
+Since g_J=O(J^(-5)), these give
+
+    0<=E[(T_t-g_J) Theta(T_t-g_J)] = o(J^(-10)).
+
+This is exactly (2). For any sequence of original positive-time
+source vectors with bounded OS norm, Cauchy-Schwarz now gives
+vanishing pairing with J^5([T_t]-g_J[1]). In particular it applies
+to the stipulated fixed calibrated core via its bounded reflected
+Gram norms, even when the unreflected bare insertion has a
+mesh-dependent norm. It does not assert a relative estimate on a
+source of vanishing norm or on a product fused to the same force
+window. Taking the mesh limit first is essential throughout. No
+physical-time exponential upper bound for centered singlet sources
+is established by this ultraviolet limit.

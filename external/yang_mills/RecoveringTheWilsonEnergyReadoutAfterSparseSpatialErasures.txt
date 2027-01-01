@@ -1,0 +1,201 @@
+Recovering a mass-sensitive Wilson cut measurement after sparse erasures
+19 November 2026
+
+Use the actual matched periodic Wilson matrices and buffered calibrated
+source receipts of NearWilsonCutTestsOnSparseLinksAndCoarseHolonomies.txt.
+A known set S of spatial links is erased on the near boundary. For
+any fixed number of such links with disjoint endpoints and no common
+action plaquettes, the surviving near links alone can approximately
+recover the ORIGINAL near-boundary state, still correlated with the
+unobserved far boundary. One recovery works simultaneously for any
+fixed finite list of buffered sources and its coherences. Consequently
+the macroscopic energy readout of
+OneCommutingWilsonCutMeasurementForThePhysicalHeat.txt can be performed
+on this surviving cut with the same ordered continuum powers and heats.
+No uniform mass gap is used or obtained.
+
+1. Keep the entire inaccessible far index
+
+Use the extended spatial link Haar tensor H_near=H_S tensor H_B
+and the physical Wilson input on both boundaries. Write J=A/||A||_2
+for a normalized genuine half-source Hilbert-Schmidt matrix and
+|J> for its associated unit vector on near tensor conjugate(far).
+On the far index we write products as J* O J; transposition in
+the conjugate-space convention has no effect on the estimates.
+The empty source gives the genuine thermal state rho on each cut.
+Fix an admitted physical period P at which each listed source has
+a positive reflected normalization on the inner mesh tail. Its
+empty buffer on the tested side must have positive physical width.
+All constants and errors may depend on P and these source receipts.
+
+For two listed source matrices J_i,J_j let alpha>0 be a common
+lower bound on their actual buffer fractions k/(4r) on the fine
+tail, with alpha<=1/4. As in section 1 of the preceding near-cut
+note, write J_i=rho^alpha C_i with
+||C_i||_(1/(1/2-alpha))<= D_i/h_i. A smaller common alpha is
+allowed: use Schatten Holder with the extra positive power of rho,
+whose corresponding Schatten norm is one. Thus for bounded
+self-adjoint physical O,
+
+  ||J_i* O J_j||_1 <= (D_i/h_i)(D_j/h_j) ||O||_op^(1-4alpha)
+                           [Tr(sqrt(rho)O sqrt(rho)O)]^(2alpha).   (1)
+
+This is Schatten Holder for the product C_i* [rho^alpha O rho^alpha]
+C_j with the interpolation estimate used in that note. Trace norm
+is essential here. It allows an arbitrary simultaneous quantum test
+on the far boundary, even one selected from the cutoff-dependent
+source matrices.
+
+Let g=(g_e:e in S) and let R_g multiply each indicated argument
+on its left. Vertex gauges at the distinct endpoints average
+each g_e independently over its conjugacy class between J_i* and
+J_j. Denote the resulting bounded self-adjoint contraction by A_g;
+inverse class angles give the same average in SU(2). Put
+Phi_rho(g)=Tr rho A_g. Center O=A_g-Phi_rho(g)I in (1). At
+g_e=exp(u_e n_e/sqrt(b)) with all u_e fixed, its antipodal thermal
+covariance tends to zero in the inner mesh limit. This is the
+actual two incoming-step, five-face Wilson Ward estimate and
+midpoint comparison in section 2 of the preceding near-cut note.
+Its variable-placement proof clusters bounded fine offsets and
+uses disjoint exterior-tested Ward boxes between separated groups.
+This gives, uniformly in permitted placements for fixed |S|,
+
+  ||J_i* R_g J_j - Phi_rho(g) J_i* J_j||_1 ->0                   (2)
+
+at the scaled angles. No testing on the far index or suppression of
+operator phases was assumed in deriving the covariance.
+
+One needs an integrable trace-norm bound as the angles grow.
+For full near coordinates x regard each J_i(x,.) as a vector in
+the far space, with squared norm the diagonal density p_i(x) of
+sigma_i=J_i J_i*. For every full far contraction V, expanding the
+trace of V J_i* R_g J_j and applying Cauchy-Schwarz to the two row
+vectors gives
+
+           ||J_i* R_g J_j||_1 <= int sqrt(p_i(x) p_j(g x)) dx.     (3)
+
+Indeed the appropriate product of the far contraction and a row
+has norm no larger than the row. Haar makes g x measure preserving.
+Choose one incident spatial face per erased edge and let Q(x)
+be the sum of their prices; no such face contains a second erased
+edge. The deterministic bound
+Q(x)+Q(gx)>=2 sum_e [1-cos(theta_e/2)], theta_e=dist(g_e,1),
+holds for every configuration. The actual buffered source weight
+has Tr sigma_i exp(t_P b Q)<=C_P for some t_P>0 by the quarter
+projection estimate and thermal cell moment (section 3 of the
+near-cut note). The same is true for j and rho. Inserting these
+two weights in (3) and using Cauchy-Schwarz gives a bound
+C_P exp(-c_P b sum theta_e²), also valid for |Phi_rho(g)|.
+Combining with (2), using the Haar radial Jacobian for every edge,
+yields
+
+  int ||J_i*R_g J_j - Phi_rho(g) J_i*J_j||_1 dg
+                                            = o_P(b^(-3|S|/2)).  (4)
+
+2. Decoupling the erased links jointly with the far boundary
+
+On H_S tensor conjugate(H_far), write
+
+  L_ji=Tr_B |J_j><J_i|,
+  L_ji^0=rho_S tensor Tr_(S,B)|J_j><J_i|.
+
+Each operator commutes with the independent left and right SU(2)
+actions at the endpoints in S. By the multiplicity-one left-right
+decomposition on each link it is block diagonal in tuples of
+Peter-Weyl degrees, a scalar identity on the corresponding spin
+spaces tensored with an operator on the far space. To bound the
+trace norm of their joint low-degree difference, integrate (4)
+against the degree projectors. The l projector is
+(l+1) int chi_l(g)R_g dg; its absolute coefficient is at most
+(l+1)^2. For l_e<=R sqrt(b) on each erased edge, summing these
+bounds costs at most O_(R,|S|)(b^(3|S|/2)), and the integrated
+far trace norm is o_P(b^(-3|S|/2)). Scalarity of the spin factors
+means their multiplicities are already paid by this projector trace.
+This proves the low-block differences vanish for fixed R.
+
+The thermal probability of any higher degree is O(|S|/R²), from
+Tr rho D_e<=9b. The marginal probabilities for each sigma_j differ
+by o_P(1) at low degrees, by the same estimate just proved for
+i=j or by section 3 of the near-cut note. The trace norm of a
+high-block off-diagonal reduction of |J_j><J_i| is at most the
+geometric mean of the two high probabilities: project both vector
+factors and use trace-norm contraction of partial trace. There are
+no crossed low/high spin blocks after reduction. Sending R to
+infinity proves for each pair
+
+                         ||L_ji-L_ji^0||_1 ->0.                    (5)
+
+All limits so far are mesh first at fixed physical P. This is
+stronger than equality of the two separate one-boundary marginals.
+
+3. A decoder supported on the surviving near links
+
+Take any finite list including the vacuum with fixed positive
+weights w_j summing to one and orthonormal labels |j>_C. Form the
+unit vector Xi=sum_j sqrt(w_j) |j>_C |J_j>. There is no requirement
+of linear independence among the source vectors. Expanding its
+blocks and using (5) gives
+
+       ||Xi_(C,far,S)-Xi_(C,far) tensor rho_S||_1 ->0,            (6)
+
+where subscripts denote reduced states of |Xi><Xi|. Both sides
+are honest positive states at every cutoff. Purify the state on
+the right by adjoining an independent purification of rho_S to
+the original Xi. The left is purified by the surviving near
+system B alone. The purification fidelity theorem, equivalently
+the polar decomposition of the two purification maps, supplies
+an isometry on B with an ancillary output that makes the two
+purified states agree in trace norm up to O(sqrt(e)), where e
+is the left side of (6). Enlarging an ancilla if needed, it acts
+as a channel on the entire surviving space. Discard the ancilla
+and the unused purifying output to obtain a decoder R_B from B to
+a new full near cut satisfying
+
+  ||(id_(C,far) tensor R_B)(Xi_(C,far,B)) - Xi_(C,far,near)||_1
+                                                    <= O(sqrt(e)). (7)
+
+The existing far index and the label C are never supplied to the
+decoder. This follows by tracing out the ORIGINAL erased subsystem
+S on both purifications after the isometry; on the target it was
+entangled only with its independent purifying output. In particular
+testing label j gives recovery of the corresponding full two-boundary
+state up to O(sqrt(e)/w_j); off-diagonal label blocks are also
+controlled. If desired, an output can be projected to the physical
+space and its nonphysical remainder sent to a fixed physical state,
+without increasing error to these physical targets. A recovered POVM
+on B can also be averaged over its restricted site gauge action
+without changing its statistics in the actual invariant states.
+
+Apply the adjoint decoder to the spectral measurement of W in
+OneCommutingWilsonCutMeasurementForThePhysicalHeat.txt. This is a
+single POVM on B, or an ordinary projection measurement after a
+fixed ancillary dilation. The maps depend on the regulator, erased
+locations and chosen source list. For each fixed P the distribution
+error tends to zero, uniformly over all events, for every listed
+input and the vacuum. Thus the limiting thermal false-positive
+probability at threshold m retains its upper bound exp(-mP) on
+each inner row, and the ordered source detection powers and heat
+expectations are the same as on the original full cut. An exact
+finite-regulator size cap, if wanted, is obtained by thinning the
+threshold effect by the lesser of one and exp(-mP) divided by its
+measured thermal probability (take factor one at probability zero).
+The additional loss goes to zero in the inner limit at fixed P.
+No interchange with the outer P limit, or error uniform relative
+to exp(-mP) on an arbitrary mesh/period diagonal, is intended.
+
+For a known sparse erasure pattern of any fixed finite cardinality,
+the above applies uniformly over its allowed placements. A slow
+diagonal also permits some |S|->infinity with the mesh, without an
+explicit rate: for any fixed admissible P and finite source list
+choose successive meshes beyond which the placement-uniform
+errors for all cardinalities up to k are <=1/k, then increase k.
+If a single mesh choice across countable admitted rows is needed,
+include the first finitely many rows and tests at each stage of
+this construction. One can retain countably many fixed source
+labels in the ordered sense by an increasing finite list, using
+the same tail choice. This does not allow an arbitrary prescribed
+growth rate, an extensive density of lost links, unknown locations,
+or touching erased links sharing plaquettes. No efficient recipe for
+the Uhlmann isometry follows. The mass-sensitive information survives
+these specified erasures; its energy distribution near zero is
+still the unknown one of the original Wilson continuum source.

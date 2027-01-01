@@ -1,0 +1,200 @@
+Wilson time decimation and recognition of the global replica matching
+
+19 November 2026. The continuum mass gap remains open. This note gives
+an exact positive time-decimation remainder for the ORIGINAL Wilson
+transfer, then tests its full-volume norm in the original strongly
+coupled theory. The latter test fails even in a phase with a gap.
+
+1. The exact positive remainder keeps the bridge normalizer
+
+At a finite spatial regulator let P_t be the stationary physical,
+center-neutral Wilson transfer, with symmetric strictly positive
+kernel p_t(x,y) relative to its actual Perron law pi. Here t is a
+positive integer number of fine ticks. Work on ordered pairs with
+measure nu=pi tensor pi. For a=(x1,x2), c=(y1,y2), put
+
+ A_t(a,c)=p_t(x1,y1)p_t(x2,y2),
+ B_t(a,c)=p_t(x1,y2)p_t(x2,y1),
+ S_t=(A_t+B_t)/2,  D_t=(A_t-B_t)/2,
+ beta_t=D_t/S_t,   Q_t=D_t^2/S_t=S_t beta_t^2.                 (1)
+
+S_t is a Markov kernel, D_t acts on the antisymmetric sector, and Q_t
+is a symmetric nonnegative substochastic kernel. No assertion that
+Q_t is positive semidefinite is needed. Direct multiplication, or
+the two projections onto the symmetric and antisymmetric sectors,
+gives S_s S_t=S_(s+t) and D_s D_t=D_(s+t).
+
+For fixed endpoints a,c the ACTUAL unordered-pair bridge is
+
+ dB_(s,t)^(a,c)(z)=S_s(a,z) S_t(z,c) dnu(z)/S_(s+t)(a,c).
+
+The two semigroup identities therefore give
+
+ Q_s Q_t(a,c)-Q_(s+t)(a,c)
+   =S_(s+t)(a,c) Var_B[beta_s(a,Z) beta_t(Z,c)] >= 0.          (2)
+
+This is an equality, not an independence approximation. In particular
+the denominator S_(s+t), which is the two-boundary normalization,
+cannot be discarded. Iterating gives Q_(nt)<=Q_t^n pointwise.
+
+For a real centered cut source f write Jf(x1,x2)=(f(x1)-f(x2))/sqrt(2).
+Then J is isometric and D_t J=J P_t. Cauchy--Schwarz against the
+Markov row S_t gives |D_t g|^2<=Q_t |g|^2. Consequently
+
+       ||P_(nt) f||_2^2 <= < |Jf|^2, Q_t^n 1 >_nu.          (3)
+
+This is an unmodified connected Wilson heat bound. It applies to
+bounded f and, by truncation, whenever the right side is defined.
+At finite regulator every source after one positive heat tick is
+bounded. For a nonvacuum eigenvector with eigenvalue r of P_t,
+taking nth roots in (3) yields r^2<=lambda(Q_t), where lambda is
+the Perron root. Thus lambda(Q_t)<1 would be a sufficient finite-
+regulator decay certificate. Uniformity in volume and cutoff is a
+separate issue.
+
+2. Strict finite-regulator gain does not give a uniform margin
+
+The gain in (2) is strictly positive when each endpoint pair consists
+of two distinct physical gauge orbits. Indeed the Wilson kernels are
+real analytic on the compact link manifold. Their rows separate
+physical orbits (including the center identification in this sector).
+For one tick this follows by testing the kinetic
+convolution against gauge-invariant Peter--Weyl polynomials, whose
+electric multipliers are strictly positive. For later ticks,
+injectivity of the intervening transfer reduces equality of rows to
+the one-tick assertion. The Perron factors are positive and do not
+change that separation argument.
+
+For either distinct endpoint pair beta is therefore a nonzero real
+analytic function of z. Their product is not identically zero. It
+vanishes on the pair diagonal z1=z2 and is continuous there, so it
+cannot be almost surely constant under the positive bridge. This
+proves strictness of the variance. This argument can be made on the
+full link manifold; it needs no coordinate chart at a singular orbit.
+
+Q_t is compact and positivity improving up to its analytic zero set.
+Its Perron eigenfunction is strictly positive almost everywhere.
+Using that eigenfunction for Q_(2t), pointwise strictness in (2) gives
+
+                    lambda(Q_(2t)) < lambda(Q_t)^2.          (4)
+
+Also lambda(Q_t)<1 at each finite regulator: compactness and strict
+positivity of p_t give a strictly positive lower bound on the row
+loss int S_t(1-beta_t^2). These assertions are finite-regulator
+facts. Neither compactness constant nor the strict inequality (4)
+has supplied a physical lower bound on the loss.
+
+3. A full-volume obstruction inside the original Wilson theory
+
+Fix a sufficiently small b>0, with 18 tanh(b)<1, and fix the lattice
+spacing. The original Wilson Gibbs law has volume-uniform
+exponential mixing: changing one neighboring link changes a
+conditional log tilt by oscillation at most 4b, giving influence
+at most tanh(b), and there are at most eighteen incidences. The
+comparison resolvent sums the geometric series of these influences.
+This controls covariances of any two fixed bounded local functions
+by an exponentially decaying function of their spatial separation,
+uniformly in the time circumference and spatial volume. The same
+statement holds for the product of two independent Wilson copies.
+See ChatterjeeCenterCriterionAndPinnedWilsonO4Sheets.txt, section 5,
+and SeparatedWilsonActionAtTheEntropyCrossing.txt, section 5.
+
+Let F_x be the centered half-trace of a fixed elementary spatial
+plaquette translated to x. It is gauge invariant and center neutral.
+For all sufficiently small fixed positive b its stationary one-tick
+covariance is bounded below independently of large spatial volume:
+
+            c_(1,V)=<F_0,P_1 F_0> = b^4/1024+O(b^5)>0.       (5)
+
+For completeness the first connected diagram is the four-face
+elementary cylinder. The two source factors are chi_(1/2)/2, the
+four action factors have coefficient b/2, and Haar contraction of
+the twelve occupied links gives 2^(8-12). Their product is b^4/1024.
+All disconnected terms cancel on centering. The convergent local
+strong-coupling expansion gives a remainder uniform in large
+volume and in the stationary time limit. Only sufficiently small b
+is asserted here, not every b satisfying the displayed influence
+bound. Infinite-volume analyticity of this expansion is proved in
+Osterwalder--Seiler, Gauge field theories on a lattice, Ann. Phys.
+110 (1978), 440--471, doi:10.1016/0003-4916(78)90039-8.
+
+Positivity of P_1 and Jensen applied to its spectral measure give
+c_(t,V)>=c_(1,V)^t/Var(F_0)^(t-1)>c_t>0 for each fixed integer
+t>=1 and all sufficiently large V. Its size may decrease with t;
+no lower bound uniform in t is claimed. This phase nevertheless has
+exponential temporal clustering, by the same Dobrushin comparison.
+At finite spatial volume the prefactor may grow with the support
+of a cut source, but the temporal rate does not. Taking large times
+first for each bounded cut source and using density proves a
+volume-uniform transfer gap at this fixed spacing. It is therefore
+a genuine gapped Wilson test, not a surrogate model.
+
+Draw the four cuts according to the probability density A_t or B_t
+in (1). For V spatial translations form the gauge-invariant test
+
+ Z_V=sum_x [F_x(x1)-F_x(x2)] [F_x(y1)-F_x(y2)].
+
+Under A_t the two paired paths are independent original stationary
+Wilson paths, and E_A Z_V=2V c_(t,V). Under B_t the mean has the
+opposite sign. Each summand uses only four fixed plaquettes at two
+time cuts. The mixing estimate gives Var_A Z_V<=C_(b,t)V, and the
+same bound under B_t. Thus the sign of Z_V identifies the pairing
+with average error at most C_(b,t)/V by Chebyshev.
+
+Under equal priors the mixture density is S_t, and beta_t is exactly
+the posterior mean of the pairing sign. Its optimum classification
+error is e_V=(1-E_S|beta_t|)/2. Therefore
+
+ 1-<1,Q_t 1>_nu=E_S(1-beta_t^2)
+       <=2 E_S(1-|beta_t|)=4e_V<=C_(b,t)/V,
+ 1-C_(b,t)/V <= lambda(Q_t) <=1.                            (6)
+
+All quantities in (6), including the Perron cut law, are those of
+the original homogeneous SU(2) Wilson action. No endpoint pins,
+conditioning on rare exteriors, or removal of magnetic faces occurs.
+The cut functions used by the test are neutral. In particular a
+volume-uniform bound lambda(Q_t)<=q<1 at a fixed physical clock is
+not a necessary consequence of a mass gap and is false in this
+gapped Wilson regime. Here the physical clock is t times the fixed
+spacing; this is a thermodynamic obstruction, not a claim about the
+weak-coupling mesh limit at a fixed physical spatial volume.
+
+The integrated positive dyadic gain also vanishes in this example:
+since Q_t is substochastic and (6) holds at 2t,
+
+       0<=<1,(Q_t^2-Q_(2t))1> <= C_(b,2t)/V.               (7)
+
+There is a stronger failure for a FIXED local source. Symmetry and
+substochasticity give
+
+ int(1-Q_t^n 1)dnu
+   =sum_(j=0)^(n-1) <Q_t^j 1,1-Q_t 1> <= n C_(b,t)/V.
+
+For any bounded real centered unit f, |Jf|^2<=2||f||_infinity^2,
+so the upper bound on the right of (3) satisfies
+
+ 0<=1-<|Jf|^2,Q_t^n 1>
+             <=2||f||_infinity^2 n C_(b,t)/V.               (8)
+
+The centered local plaquette divided by its actual standard
+deviation has uniformly bounded supremum norm in this small-b
+regime. Thus (8) applies to a fixed normalized physical source.
+At every fixed n,t the positive bound tends to its initial norm one
+as volume grows, while the actual source heat has exponential
+decay. Merely weighting the positive matching kernel at its initial
+endpoint by a local source does not cure the obstruction.
+
+4. What remains useful
+
+(2) gives a positive exact tensor-network decimation step with every
+normalizer retained. Equations (6)--(7) show why its strictness and
+its whole-pair norm cannot be upgraded by compactness into the
+desired volume-uniform physical contraction. Many individually weak
+signals identify ONE global matching bit. Localizing the matching
+labels changes their interaction and does not inherit (2) without
+the original Wilson interface action. A possible usable estimate
+must keep further cancellation in the signed transfer, or control
+a genuinely local exchange model with its boundary normalizers.
+In view of (8), an estimate using the same global Q_t and only its
+initial source weight cannot do this. No such physical lower bound
+is proved here.

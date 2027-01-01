@@ -1,0 +1,431 @@
+Local neutral coordinates and conditional fluctuations on a Wilson wall
+
+18 November 2026. Work on the finite matched four-dimensional SU(2)
+Wilson lattices of AdaptiveGoodWilsonWallsAndPhysicalTransfer.txt.
+That note's successful collar has an exact further reduction in the
+electric-center-neutral sector. Each retained numerical entry can be
+read in a patch of diameter O((beta log beta)^(1/3)) spatial ticks.
+There is no root transport winding around the spatial torus in these
+entries. The record still contains one collection of entries at every
+site and the profile. It can carry correlations across the whole wall.
+
+1. Uniformly conditioned local curvature arrays on all retained walls
+
+Keep the notation N, J, R, theta=M/sqrt(beta) and D from the wall
+note, with R>=2 fixed. Write m=l^3 for l=ceil((beta log beta)^(1/3))
+and fix an integer grid spacing d>=5. For each spatial vertex v take
+the candidate bases x=v+d i for i in {0,...,l-1}^3, with coordinates
+in the spatial torus. At large N the patch has no internal wrap-around
+identifications. At each x use two original positive spatial faces xy,
+xz in the closed cube based there, both at the same time tau_x=t_0+h(x)
+and rooted at (x,tau_x). Here x,y,z in face labels denote directions
+1,2,3. Each face is available in the selected column. Mark the
+y-oriented edge issuing from x+e_1 on the first face, and the
+x-oriented edge issuing from x+e_3 on the second. These are private
+edges. Neither is on the other face. They cannot be on one action
+plaquette since they have directions x,y and unequal z coordinates.
+The spacing ensures no action plaquette contains chosen private
+edges at different bases, whatever their selected heights are.
+
+For the two faces take X=sqrt(beta) Im P and Y=sqrt(beta) Im Q. Put
+Z=(X cross Y)/sqrt(|X|^2+|Y|^2), interpreted as zero at both zero,
+and V=[X,Y,Z]. Its least singular value is |Z|, since the lesser
+in-plane squared singular value is at least
+|X cross Y|^2/(|X|^2+|Y|^2). The map (X,Y) -> Z is globally
+Lipschitz. At deterministic heights the chosen private edges are
+conditionally independent given all remaining links, with original
+one-link von Mises-Fisher concentrations at most 6 beta. Isometric
+changes from a private edge to its plaquette preserve this class.
+The uniform transverse small-ball bound in TransverseWilsonFillingWithBothWalls.txt,
+section 8, gives for each fixed unit n and 0<s<=1/4
+
+       Pr(|proj_(n perpendicular) X|<=s | remaining links) <= C s^2.
+
+Apply it in each conditional direction of the independent pair. Since
+|Z|>=min(|proj_(Y perpendicular) X|,|proj_(X perpendicular) Y|)/sqrt(2),
+the probability that |Z|<u is <=C u^2 for sufficiently small u. Zero
+axes have probability zero. At deterministic heights the corresponding
+events at distinct candidates are independent conditional on the
+remaining links. This bound does not require their plaquettes to be
+small, or any uniformity of the gauge frames of different bases.
+
+For each v require at least half of its candidates to have |Z|>=u,
+where u>0 is a small absolute constant. This extra test only reads
+the successful wall record. For a fixed height assignment the failure
+probability is at most 2^m(Cu^2)^(m/2). The assigned heights on a
+spanning tree of the grid have at most J(2d+1)^(m-1) possibilities,
+by the spatial 1-Lipschitz property. They can be summed over BEFORE
+conditioning on a selected shape. Choose u small enough that the
+resulting bound for the loss anywhere in one slab is
+
+                     delta <= N^3 J exp(-c m).                       (1)
+
+The same bound to the k-th power holds on k prescribed disjoint
+slabs, including their reflected orientations. Enumerate a failing
+v and its candidate height pattern in each slab. In the disjoint
+work interiors all selected private edges still belong to separate
+action factors, so the previous conditional argument applies to
+their union. The time margins keep these edges separated across slabs.
+There is no enumeration of all profiles on the whole spatial torus.
+Repeating a slab and its reflection in the true periodic trace, as
+in the wall note section 4, bounds the norm of the normalized discarded
+kernel by (1). This is smaller than every power of a at fixed physical
+side because m/log N tends to infinity. It adds to the previous rejection
+bound. Every physical energy comparison and both endpoint recovery
+bounds of that note consequently survive with the increased error.
+
+2. A neutral record made of local numerical entries
+
+Transport each candidate pair from its lifted base to v via a
+coordinate-ordered path in the lifted spatial links W_i of the wall
+note section 8. The path uses only coarse grid lines and has O(dl)
+fine spatial edges, each lifted step adding at most one temporal edge.
+Put all transported blocks [X,Y,Z] side by side in the real 3-by-3m
+matrix B_v, and set
+
+          A_v=B_v^T (B_v B_v^T)^(-1/2),    P_v=A_v A_v^T.
+
+This is the redundant rectangular polar frame of
+RedundantCurvatureFrameAndPhysicalSourceCost.txt, section 2. The good
+count in section 1 gives sigma_min(B_v)>=u sqrt(m/2) at EVERY vertex
+on EVERY accepted wall, whatever the intervening transports. Indeed a
+sum of B_j B_j^T has least eigenvalue at least the sum of their individual
+least eigenvalues. Thus A_v^T A_v=I_3 and A_v transforms by right
+multiplication with the inverse root SO(3) rotation. This construction
+does not choose a triad or its axes at a small determinant.
+
+Extend A_v from the lifted vertex (v,tau_v) to (v,t) anywhere in
+its recorded vertical fiber, by right multiplication by the adjoint
+of the vertical transport from tau_v to t. Call this A_(v,t). For a
+band link e record the real matrix
+
+               D_e=A_tail(e) Ad(U_e) A_head(e)^T,                     (2)
+
+alongside P_v and the observed profile. These are bounded, invariant
+functions of the original links. Their operator norms are at most one.
+The spatial supports of their entries have radius O(dl), and temporal
+excursions along these supports are O(dl+R) by the profile's Lipschitz
+bound. Within a fixed profile the coordinates have at most polynomial
+in beta Lipschitz costs as functions of the links, with the product
+round metric. To see this, differentiate transports of length O(dl+R)
+and scaled plaquette maps, using |X|,|Y|<=sqrt(beta), the Lipschitz
+bound for Z and the displayed lower singular value. The polar derivative
+costs at most 2||dB_v||_F/sigma_min(B_v). For a global extension on
+that fixed profile one can replace the inverse square root below
+u^2 m/4 by a bounded smooth cutoff agreeing with it above u^2 m/2.
+The spectral divided-difference bound on real symmetric matrices
+in Frobenius norm gives the same polynomial conclusion for this
+extension. No regularity in the discrete choice of profile is assumed.
+
+Here is why these entries separate the gauge orbits needed by neutral
+sources. For two records with common P_v, the rectangular isometries
+differ at v by an orthogonal 3-by-3 matrix. Its determinant is positive.
+For every nondegenerate pair in the first data, the three corresponding
+rows of A_v have positive determinant: their before-polar determinant
+is |X cross Y|^2/sqrt(|X|^2+|Y|^2)>0, and the polar normalizer has
+positive determinant. The common P_v determines that row determinant's
+squared magnitude, so the same choice has positive determinant in
+the second data. We may therefore use site SU(2) gauges to align all
+frames, first setting each vertical fiber to the identity. Equality
+of (2) and A_v^T A_v=I now give equality of all the adjoint wall links.
+
+In the aligned gauge the spatial link lifts on two records can differ
+only by signs. Every elementary temporal plaquette in the band has
+positive real trace. Along each spatial edge the observed time levels
+form one interval and all intermediate temporal strips were retained
+(wall note section 8). Temporal plaquette positivity therefore makes
+the relative sign constant along the spatial edge's entire retained
+vertical history. For each elementary spatial square in the lifted
+W-connection its plaquette has chord <=3 theta on both records, hence
+positive trace on the fine tail. The product of the four relative
+signs is consequently +1. The edge signs form a spatial Z_2 cocycle.
+On the periodic cubic lattice it is a vertex sign gauge times three
+possible coordinate seam signs. Indeed subtract its three winding
+products and integrate the remaining signs along paths from a base;
+elementary-square relations and trivial winding give path independence.
+Thus two accepted records with the same data differ just by gauge
+and electric center seams. Conversely all these transformations
+preserve the record as the candidate loops are contractible and the
+transports enter by conjugation. On each fixed profile the same map
+separates this compact quotient on the closed set defined by the
+local good bounds and singular value margins. Hence invariant measurable
+functions on the selected subset factor through it (or use the standard
+Borel quotient of this compact orbit action). In particular the exact
+bilinear gluing and relative slow-state recovery apply to (2) in the
+center-neutral sector. The three center characters are needed for the
+corresponding charged sectors.
+
+3. Original conditional innovations for the frame coordinates
+
+There is a more useful sensitivity estimate for the actual private
+edges in section 1. No transporting path of v uses one of its chosen
+private edges: a y edge of a coarse grid line has x-coordinate congruent
+to v_1 modulo d, and an x edge has z-coordinate congruent to v_3.
+The selected edges violate the respective conditions. Lifted path
+vertical steps cannot use spatial private edges. This argument uses
+the unwrapped patch coordinates also at a periodic seam.
+
+Change private edges from k<=m/4 candidate pairs, holding all the
+other original links and this profile fixed. The other m-k blocks of
+B_v are unchanged. If the initial wall passed, at least m/4 unchanged
+pairs still have least singular value >=u. Interpolating the changed
+BLOCKS linearly between the two arrays retains that lower bound from
+the unchanged columns throughout. The rectangular polar derivative
+then gives
+
+    ||A_v(new)-A_v(old)||_F <= C sqrt(beta k/m)                       (3)
+
+for arbitrary new SU(2) values, even if the test would reject them.
+If both are retained configurations, all the affected face colors
+are bounded by M since these faces are in the original good collar,
+so the improved bound is C M sqrt(k/m). It also holds for P_v with
+twice the constant. Conditional on success, its profile and every
+link other than the designated k pairs of private links, these bounds
+hold between almost every two draws from the ACTUAL Wilson conditional
+measure. The centered conditional expectation residual of A_v or P_v
+in mean squared Frobenius norm is therefore at most C M^2 k/m,
+by the independent-two-draw variance identity. It is unnecessary to
+assume the private variables retain a product law after conditioning
+on the wall decisions. For k fixed this tends to zero, since
+M=exp((log log beta)^2)=beta^o(1). Equation (3) separately bounds the
+effect of removing the restrictions on the new values while holding
+the original profile fixed. Increasing m to any fixed larger power of
+beta with m/log N -> infinity decreases these coordinatewise losses
+while maintaining vanishing physical support.
+
+There are equally many protected private coordinates for the genuine
+invariant edge readouts D_e. For a spatial e=(v,w) in direction 1 or
+2, choose at each v candidate its x-oriented private edge at x+e_3;
+its z coordinate differs modulo d from both v_3 and w_3. For e in
+direction 3 choose its y-oriented private edge at x+e_1, which misses
+both x residues v_1,w_1. Consequently neither endpoint's coarse grid
+transport can use the chosen edge; the short fiber connectors contain
+only temporal edges. Exclude e itself if necessary. In either endpoint
+patch each change affects at most one candidate block by the separation
+of its bases. All other blocks remain unchanged. The argument for (3)
+applies at both endpoints and ||A_v||_op=1, so (3), its two-retained-
+walls improvement and the actual conditional variance bound all apply
+to D_e in Frobenius norm using these m-O(1) private edges. For temporal
+e, the fiber extension makes D_e=P_v and the previous result applies
+directly. Comparisons near a seam use the patches' compatible unwrapped
+coordinates, of diameter o(N), so do not require d to divide N.
+
+For later use there is also a simultaneous bound in the supremum
+metric over the ENTIRE array. Compare two retained walls with the
+same shape differing in one original spatial link. If it is unrecorded
+the arrays coincide. Otherwise any retained incident face in its star
+shows the link changed by chord <=2 theta, since its other three links
+are fixed and the face is good in both configurations. In any one
+vertex array this can directly change at most a constant number of
+candidate face blocks by O(M). Any of its transporting paths uses the
+changed spatial edge at most once; the resulting change in each other
+block is O(M theta). Thus ||B_v-B'_v||_F<=C M(1+sqrt(m) theta).
+For rectangular polar decompositions X=UH, Y=VG with least singular
+values s,t, one has ||U-V||_F<=2||X-Y||_F/(s+t). Indeed the real
+Frobenius inner product of X-Y with U-V is at least
+(s+t) tr[I-sym(U^T V)]=(s+t)||U-V||_F^2/2, since the bracket is
+positive semidefinite. Apply this at both endpoints of (2), including
+the direct O(theta) perturbation if that edge was changed. The supreme
+Frobenius distance over all matrices D_e,P_v is at most
+
+                    C M(m^(-1/2)+theta).                             (4)
+
+4. A contracted, infinite-dimensional neutral channel in the true law
+
+Consider first a fixed spatial plaquette p on a deterministic time
+plane. Let E denote all original spacetime links except a chosen edge
+e in p. Two independent conditional redraws of that edge given E give
+plaquette holonomies q,q'. In the scaled folded sine chart define
+Y=sqrt(beta) sgn(Re q) Im q, and define Y' similarly. In either the
+original matched torus or its stationary Perron path, the pair converges
+in distribution, with all fixed moments, to a pair of isotropic real
+three-dimensional Gaussians of variance I/2 and cross covariance I/3.
+Its joint Lebesgue density on every fixed chart compact converges there
+UNIFORMLY to the corresponding joint Gaussian density.
+
+Here are details of this conditional calculation. Use q itself as the
+Haar coordinate for the unknown e. The conditional law is vMF with
+mode b and concentration kappa=beta |sum_(j=1)^6 b_j|, where the six
+staple quaternions in these coordinates include b_1=1 and the j-th
+face price is 1-q dot b_j. Every sqrt(beta)|b_j-1| has bounded moments
+of every fixed order, from the triangle inequality through q and the
+six single-face price moments. Except on an event of probability
+O_L(beta^(-L)) for each fixed L, all b_j are in a fixed small cap
+about 1. Then b is their normalized sum, kappa>=5 beta, and
+kappa/beta ->6 in probability. The same moment bounds hold for
+sqrt(beta)|b-1| using the crude boundedness of b on the exceptional
+event. At kappa=0 choose any mode.
+
+Write q=b v where v has the central vMF law of concentration kappa.
+Conditional on E the two draws of v are independent. The central
+radial density is proportional to sin(theta)^2 exp(kappa cos theta).
+The change theta=r/sqrt(kappa), using 1-cos(theta)>=2 theta^2/pi^2,
+gives sqrt(kappa) Im v -> N(0,I) in law and all fixed moments;
+Re(v)-1 is O_Lp(1/kappa) when kappa>=5 beta. Consequently, with
+Z=sqrt(beta) Im b, one has Y=Z+sqrt(beta) Im v+o_Lp(1) for each
+fixed p, and similarly for Y'. This uses the quaternion product law
+and the bounded scaled moments above; the negative sheet has smaller
+probability than every inverse power of beta. The conditional noise
+characteristic function tends in probability to exp(-|t|^2/12),
+independently of the mode. The one-plaquette Maxwell law for Y is
+N(0,I/2), from GrowingDistanceNeutralPlaquetteEstimate.txt and, for
+the stationary path, LocalMagneticWilsonAlgebraInEverySlowState.txt.
+Dividing the characteristic functions gives Z -> N(0,I/3).
+The same calculation with two conditionally independent noises proves
+the stated joint limit. Uniform moment bounds give moment convergence.
+
+For uniform density convergence, the vMF density in each rescaled
+chart on a fixed compact is bounded uniformly in beta,kappa,b: its
+bound is C beta^(-3/2)(1+kappa)^(3/2) exp[-kappa|q-b|^2/2].
+The chart Jacobians have bounded relative derivatives. Differentiation
+of the exponent contributes at most C kappa |q-b|/sqrt(beta), which
+preserves a uniform derivative bound after absorbing it in the Gaussian
+factor. This works on both sheets, including inversion of the folded
+sine coordinates on that compact. The joint density is exactly the
+mixture of products of the two conditional densities. It is uniformly
+bounded and equicontinuous locally, so its weak convergence proves
+uniform convergence on every smaller compact. The same proof covers
+the one-point density, which is bounded below on each fixed compact
+for fine meshes.
+
+Fix such a ball K. Any centered, complex adjoint trace source F on
+p supported there, however singular or regulator dependent, now satisfies
+
+       ||E[F|E]|| <= (2/3+o_K(1)) ||F||.                             (5)
+
+All norms use the actual Wilson law, and only finite nonzero L2 norm
+is required. Indeed the squared left side is the pairing between
+F(Y) and F(Y') in the conditional redraw. Uniform joint density
+convergence and the one-point lower bound give operator error o_K(1)
+relative to the true squared norm, by bounding the compact Lebesgue
+L1 norm of F by C_K ||F||. Its Gaussian mean is o_K(1)||F||.
+The limiting Gaussian pair has correlation 2/3. The conditional
+expectation between its two members multiplies Hermite chaos of degree
+j by (2/3)^j, by the exponential generating function of Hermite
+polynomials. A centered radial function has no degree-one component.
+Thus its redraw pairing is at most (2/3)^2 times its squared norm,
+giving (5) after taking the square root. Every time-separated exterior
+sigma field is included in E. No extra factor accumulates with time
+in this argument. Equation (5) uses unheated norms.
+
+For the k-th radial Gaussian Laguerre polynomial, a pure chaos of
+degree 2k, the norm ratio tends exactly to (2/3)^k in the true law,
+by the joint moment convergence (no truncation required). In particular
+for Q=(beta/8)(3-Tr_ad U_p)=|Y|^2/2 one has Var Q ->3/8 and
+E Var(Q|E)->5/24. This one-face constant also follows from
+ExactWilsonDecimationSlopeAndSignedStarResponse.txt, section 3.
+
+5. The same channel with the complete stopping profile revealed
+
+Let p now be the original spatial face based at a chosen v, observed
+at t_0+h(v) on a successful wall. Write S for the success event and
+T for the full search profile, with status, using a sentinel on
+failure as needed. E below still omits the one deterministic edge
+at t_0 of this face and retains ALL other original links. Under the
+probability conditioned on S, for every centered adjoint trace source
+F on this selected face with a fixed compact scaled support K,
+
+    ||E[F|E,T,S]||_(L2(S)) <= (2/3+o_K(1)) ||F||_(L2(S)).            (6)
+
+In particular (6) accounts for the entire information in the stopping
+profile, for signed sources and even for very rare values in K.
+
+We give the exceptional-event detail needed for this relative claim.
+For a deterministic spatial copy e_j of the distinguished edge at
+t_0+j, 0<=j<J, form an exterior shadow by recomputing the search
+while ignoring the six plaquettes incident to e_j in the column tests.
+Its basic profile, including any sparse-profile restriction, is
+measurable without e_j. Predict that the extra frame test passes
+whenever the basic search passes. Denote this exterior status/profile
+by T_hat_j. A mismatch has unweighted probability at most
+epsilon'=C exp(-c M^2)+N^3 J exp(-c' m). Indeed only a large incident
+face can change the basic decisions, and (1) handles the extra test.
+Constants throughout this paragraph may be changed uniformly in j.
+
+There is an exterior-measurable robust version of the extra rejection
+bound. In each candidate grid ignore all bases whose pair in any time
+plane could use e_j. There are O(1) by grid separation, independently
+of which of the admissible heights is used. If the original frame test
+fails for a certain chosen profile, for that grid and height pattern
+at least m/3 remaining pairs are bad for fine meshes. Sum this event
+over all height patterns and vertices, using the conditional small-ball
+calculation of section 1 with u chosen still smaller if necessary.
+The resulting exterior event has probability <=N^3 J exp(-c' m)
+and covers every actual frame rejection. A second exterior exception
+occurs if any of the six staple directions b_j at the one varied edge
+is farther than theta/3 from 1 in its target plaquette coordinates.
+It has probability <=C exp(-c M^2) by the triangle inequality through
+the actual plaquette and the single-face exponential moment. Outside
+these two exterior exceptions, when the positive sheet of the target
+plaquette has Y in K all six incident faces have chord <=theta and
+T=T_hat_j. On its negative sheet the conditional scaled density on
+K is O(exp(-c beta)), since kappa>=5 beta and b is near 1.
+On an exterior exception the scaled conditional density is still
+bounded by C_K. Hence for every F supported on K, at the deterministic
+j-th face with value F_j,
+
+ E[|F_j|^2 1_(T different from T_hat_j)]
+       <=C_K epsilon' ||F_j||^2,                                   (7)
+
+increasing constants in epsilon' if needed. This uses the true flat
+one-plaquette density lower bound and requires no higher moment of F.
+The same density bound pays E[|F_j|^2 1_A]<=C_K Pr(A)||F_j||^2
+for ANY event A measurable without that edge.
+
+For j=0 put V={T=T_hat_0}. The exterior set where Pr(V^c|E)>
+sqrt(epsilon') has probability at most sqrt(epsilon') and costs the
+same order in true source squared norm. Off this exterior set,
+the squared contribution of V to ||E[F_0|E,T]||^2 is the integral
+of |E[F_0 1_V|E]|^2/Pr(V|E), with denominator >=1-sqrt(epsilon').
+The V^c contribution costs o_K(1)||F_0||^2 by Jensen and (7).
+The conditional expectation of F_0 1_V differs from that of F_0
+in L2 by o_K(1)||F_0||. Consequently revealing T increases the
+squared projection on E by at most o_K(1)||F_0||^2.
+
+Finally the probability of failure or a positive height at v is
+<=C exp(-c M^2)+N^3 J exp(-c' m) plus the original superpolynomial
+failure bounds, using the one-point witness estimate of the wall note.
+For each j its exterior shadow predicts this event with probability
+bounded by the same small quantity, up to the mismatch cost. Use the
+exterior density bound and (7) to pay the squared mass of each F_j
+on this event. Summing over J=O(beta) possible levels still gives
+o_K(1)||F_0||^2, since all flat-time single-face marginals agree.
+It follows that the zero extension F_sel 1_S differs from F_0 in
+L2 by o_K(1)||F_0||. As Pr(S)->1 the true norms agree up to 1+o(1)
+and a centered selected F has flat mean o_K(1)||F_0||. Contraction
+of conditional expectation, and measurability of S in T, prove (6).
+
+For fixed-degree radial polynomials the same conclusions follow
+without a compact-support restriction. The supremum at finite cutoff
+is at most a fixed polynomial in beta. This pays every mismatch/jump
+in squared norm directly from its superpolynomial-in-beta probability.
+The squared projection after revealing T then differs from the flat
+one by o(1), using the exterior-shadow argument and also monotonicity
+under additional information. In particular the accepted neutral
+plaquette has exactly the limiting conditional innovation 5/24, or
+5/9 of its full variance. For its k-th radial Laguerre mode the
+limiting retained variance fraction is exactly (4/9)^k.
+
+6. A source sensitivity required on the same complete record
+
+The neutral face price in (6) is a function of the complete record
+in (2). Conditional on S,T,E, use two independent redraws of the
+single missing e. When a recorded link changes, (4) applies to
+these two actual successful records. If it is unrecorded the arrays
+do not change. Any function of the arrays with Lipschitz constant
+L in their sup Frobenius metric at each shape has mean conditional
+variance at most C L^2 M^2(m^(-1/2)+theta)^2. Shape dependence can
+be arbitrary. Yet the original neutral Q_sel has mean conditional
+variance tending to 5/24. By the contraction of the conditional
+residual projection, even approximating this source in true accepted
+L2 at error <sqrt(5/24)/2 eventually requires
+
+                   L >= c/[M(m^(-1/2)+theta)].
+
+For m as above this is at least c sqrt(beta)/M^2. The obstruction
+is a property of the interacting wall law, even though each individual
+entry changes little when the underlying link is resampled. Equations
+(5)-(6) give contraction for a local class relative to its true input
+norm. No contraction between walls at fixed positive physical times
+has been obtained for arbitrary normalized functions of the joint
+wall, or for local states after normalization by their physical heat.

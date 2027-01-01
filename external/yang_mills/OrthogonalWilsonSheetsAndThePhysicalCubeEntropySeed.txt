@@ -1,0 +1,268 @@
+The physical cube entropy for two strongly coupled Wilson sheet orientations
+19 November 2026. The seed is established in an anisotropic region.
+
+Put Wilson coefficient b>=1 on faces of orientations 12 and 34, and
+coefficient k>=0 on all four remaining orientations. Haar on each SU(2)
+link is probability Haar and the plaquette weight is exp(b Re U), with
+Re the fundamental half-trace. Use the same coefficients on both covers.
+For the physical cube excess w=log Z_n-(log Z_(2n))/16 we obtain
+
+       0<=w <= 2 m^4 exp(-floor(m/48)),       m=floor(n/L),      (1)
+
+provided m is large enough, L is of order sqrt((1+b)log(2+b)), and
+0<=k<=c/L^4. Constants and a direct choice are given below. Thus the
+interacting four-dimensional measure meets the seed w<=1/1500 when
+b is of order log n and k is in this range. The isotropic target k=b
+is outside the estimate. Pure bulk factors in these formulas cancel
+unchanged if the plaquette convention exp(-b(1-Re U)) is used instead.
+
+1. Exact non-Abelian seed at k=0
+
+Write z(b)=2 I_1(b)/b, and r_j(b)=I_(j+1)(b)/I_1(b), where j is the
+nonnegative integer twice the spin. The central Haar probability density
+K_1(U)=exp(b Re U)/z(b) has coefficient r_j times the identity matrix
+in spin j/2. The A-fold convolution has the character expansion
+
+      K_A(U)=sum_(j>=0)(j+1)r_j(b)^A chi_(j/2)(U).
+
+The normalized integral of a simply connected rectangular disk with A
+faces and fixed boundary links equals K_A(W), W its boundary word. For
+example, expand the face weights in characters: each interior edge is
+shared with opposite orientations, and Haar matrix-element orthogonality
+matches the two spin labels and contracts their matrix indices. The
+interior vertex index sums and Euler's formula for a disk leave one
+factor j+1 multiplying the boundary character. Free gauge-tree Haar
+integrals are one. The identical computation on a periodic sheet leaves
+the power (j+1)^0 from its Euler characteristic zero. Its partition is
+therefore z(b)^A T_A, where T_A=sum_j r_j(b)^A. Neither disk nor torus
+requires replacing the non-Abelian action by a Lie algebra Gaussian.
+
+The 12 edges and 34 edges are disjoint. Inside each family the different
+planes at fixed transverse coordinates use disjoint link sets as well.
+The n^4 torus has 2 n^2 such sheets, each of area n^2. Consequently
+
+       w(b,0)=2 n^2 [log T_(n^2) - (1/4) log T_(4n^2)].          (2)
+
+For b>=1 the ratios obey r_j(b)<=exp(-j/b). For the individual adjacent
+order ratio q_nu=I_(nu+1)/I_nu use q_nu'=1-q_nu^2-(2nu+1)q_nu/b.
+The positive root exp(-asinh((nu+1/2)/b)) increases in b and is above
+q_nu near zero, hence bounds it by first crossing. For nu>=1 and b>=1,
+asinh((nu+1/2)/b)>=1/b. Multiply j adjacent ratios. In particular
+(2) is bounded above by 2 n^2 exp(-n^2/b)/(1-exp(-n^2/b)).
+
+2. An exact local product representation at nonzero k
+
+Partition each lattice coordinate on the n-torus into m=floor(n/L)
+successive intervals of integer lengths in [L,2L], distributing the
+remainder. Use their Cartesian product. Repeat each periodic partition
+twice in each coordinate on the 2n-torus. On each 12 sheet and each 34
+sheet keep every individual link on its rectangle boundaries, assigning
+each physical retained edge once. A sheet disk of area A>=L^2 contributes
+the positive K_A(W) of section 1 after its bulk z(b)^A is extracted.
+If the retained edges are sampled by product Haar, multiply this base
+law by all these disk factors. Conditional on all retained edges draw
+each disk's remaining links independently by its exact Wilson conditional
+law. Disks share only retained boundary links or vertices. This gives
+the exact unnormalized coupled integral upon multiplying by the original
+mixed plaquette factors evaluated on the filled lattice. Each normalized
+conditional disk draw can be generated from its boundary values and
+one independent uniform random variable, because the compact product
+of its interior link spaces is standard Borel. Use the same sampler
+for translated rectangles of the same shape on both covers.
+
+The independent base variables are thus all retained Haar edges and
+one seed per disk. For A>=L^2 the uniform deviation of K_A from one is
+at most
+
+         eps_L=sum_(j>=1)(j+1)^2 exp(-j L^2/b).                    (3)
+
+Associate each retained edge to the four-dimensional coarse box of its
+positively oriented starting vertex, and each disk seed to the box of
+its lower corner at the two fixed transverse fine coordinates. Each
+box contains at most 8 L^2 disk seeds and has at most 64 L^4 mixed faces
+based there. The disk factors owned by a box use retained edges there
+or in neighboring boxes. A mixed face uses the seeds and boundaries
+of the at most four cells containing its edges, or uses the retained
+edges directly. All these independent base variables are within coarse
+maximum-coordinate distance three of the owner. This generous range
+also covers corners, coarse seams and the periodic identification.
+
+Let W_B be the product of the disk factors and actual mixed face
+weights assigned to the coarse box B. It is positive for the real
+couplings. If eps_L<=1/2 then
+
+       ||W_B-1||_infty <= u:=exp(16 L^2 eps_L+64 |k| L^4)-1.      (4)
+
+The full partition is z(b)^(2n^4) E prod_B W_B, with the expectation
+over the independent base variables just specified. No mixed face or
+boundary action has been cut. At nonnegative couplings reflection in
+each coordinate has a positive semidefinite gauge-projected one-step
+transfer (central Wilson convolution and equal magnetic half-weights).
+Trace doubling in the four directions therefore gives w>=0, including
+the rank-deficient k=0 case.
+
+3. Quantitative convergence and comparison of the covers
+
+Connect coarse sites at maximum-coordinate distance at most six. Its
+degree is at most D=13^4-1. In the expansion of prod_B[1+(W_B-1)] the
+expectations of chosen factors in different connected components
+factor exactly by independence of their base variables. This gives a
+hard-core gas of nonempty connected coarse sets C, activities
+z_C=E prod_(B in C)(W_B-1), and |z_C|<=u^|C|. Two polymers touch
+incompatibly if their union is connected and their distance is at most
+one edge (including overlap). The number of size q connected sets
+containing a prescribed site is <=D^(2q-2), by traversing a rooted
+spanning tree twice. In particular take
+
+    u_*=[4 exp(2)(D+1)^2]^(-1),
+    16 L^2 eps_L <= log(1+u_*)/2,
+    64 |k| L^4 <= log(1+u_*)/2.                                  (5)
+
+One can use L=ceil(A sqrt((1+b)log(2+b))) with a fixed sufficiently
+large A for all b>=1; exponential (3) pays the L^2 factor. For each
+polymer C the sum of |z_C'|exp(2|C'|) over its incompatible neighbors
+is <=(D+1)|C| e^2 u/(1-D^2 e^2 u)<=|C|. Apply the Kotecky-Preiss
+criterion to the activities |z_C|exp(|C|), with parameter |C|. Its
+anchored logarithmic cluster bound shows that the sum of absolute
+cluster weights meeting any one site, after multiplying by
+exp(sum_i |C_i|), is at most sum_(C containing site)|z_C|exp(2|C|)
+<=1. Distinguish one occurrence of such a polymer to bound the sum;
+this overcounts clusters with several occurrences through the site.
+The combinatorial theorem used here is Kotecky and Preiss, 1986,
+https://doi.org/10.1007/BF01211762 .
+
+In particular the logarithmic contribution of clusters of total size
+sum_i |C_i|>=floor(m/48) is bounded in modulus by
+m^4 exp(-floor(m/48)) in the small torus. The analogous large-torus
+bound is (2m)^4 times the same exponential. For sufficiently large m,
+smaller clusters lift without collision to the doubled torus. Indeed
+the union is connected by jumps of at most six and the underlying
+factor functions use an extra collar of radius three; two paths in
+such a cluster differ by fewer than m lattice units per coarse axis.
+No wrapping relation changes an overlap, incompatibility, or factor
+expectation. Exactly sixteen translated lifts have the old activity
+and combinatorial weight, since the interval layout and all local
+samplers are repeated. Equivalently distinguish one site in the union,
+count rooted lifts, then divide by the number of possible anchors.
+Thus every small cluster in log Z_n cancels against (log Z_(2n))/16.
+The bare z(b) bulk terms cancel as well. The two tail bounds prove (1).
+
+4. A sign obstruction to extending the argument term by term
+
+One can allow different bare Wilson coefficients x_p on faces of a
+single noncontractible n by n sheet, repeated periodically on the
+cover, with other faces turned off. After factoring the individual
+z(x_p), the sheet partition is 1+sum_(j>=1) prod_p r_j(x_p).
+For A=n^2, the coefficient of prod_p x_p^2 in the logarithm of this
+positive winding partition is
+
+                    4^(-2A) [(2/3)^A-1/2] < 0,     A>=2.        (6)
+
+Indeed r_1(x)=x/4+O(x^3), r_2(x)=x^2/24+O(x^4), and higher spin starts
+at degree j. The square of the fundamental spanning sheet enters the
+logarithm with coefficient -1/2. On its connected doubled lift each
+face label occurs four times before any wrapping sheet is complete,
+so that monomial has coefficient zero there. All local z terms cancel
+in w. Thus even an actual shape-sensitive Wilson coefficient can have
+the opposite sign to a single positive surface count. This tests a
+face-by-face positive-coefficient argument, not monotonicity along a
+particular homogeneous coupling trajectory.
+
+At k=b the original mixed block oscillation in (4) is of order b L^4
+in its logarithm, whereas (5) needs a small absolute activity. No
+uniform deformation bound up to that diagonal follows here. A small
+entropy at the anisotropic starting point alone gives no Yang-Mills
+mass bound for the isotropic theory.
+
+5. A third orientation at full strength by an exact Haar disintegration
+
+There is a different extension from (2) that reaches full coupling on
+any one additional orientation, with the other three mixed orientations
+absent. More generally make a graph on the four coordinate directions,
+putting an edge ij for each active plaquette orientation. If this graph
+is a forest, each of its up to three couplings can independently have
+the original size b of order log n. This statement uses the ordinary
+unmodified partition with those orientations, and is uniform in the
+link backgrounds from the other active components.
+
+Suppose i and j are in different connected components of the current
+graph. The current action is invariant under an independent full set of
+vertex gauges in each component, acting on all links whose orientation
+belongs to that component. A singleton unused direction is included
+with its link Haar law. Insert a new Wilson factor of coupling k on
+all ij plaquettes. In its expectation average the i-component links
+and the j-component links under two INDEPENDENT product vertex Haar
+gauges, which does not change the partition. Condition on the entire
+initial link configuration before drawing those gauges. For purposes
+of this insertion only the transformed i and j links are used.
+
+On a straight i-circle the transformed links are the orbit under the
+independent vertex gauges at its n vertices. This orbit is exactly
+the arrays with the prescribed conjugacy class of their winding W:
+fix a conjugating element at one vertex and solve the other vertex
+transformations successively along the line. The Haar orbit probability
+is the product link Haar law conditional on that class. Explicitly,
+pick n-1 independent Haar links and an independent uniform conjugate
+of W, and fix the final link to give that product. This formula even
+specifies the conditional law at a central W. Distinct parallel lines
+use disjoint gauges; the i and j line families use different independent
+component gauges. Consequently the new ij weight on each ij plane is
+averaged in the independent edge Haar law conditioned on the conjugacy
+classes of ALL n horizontal and ALL n vertical line products. Different
+ij planes use disjoint vertices, so their conditional integrals factor.
+
+In the genuine two-dimensional ij Wilson measure of coupling k the
+joint density of these 2n line products, relative to independent Haar
+matrices, lies pointwise between (1-delta_n)^(2n) and (1+delta_n)^(2n),
+with delta_n<=C exp[-c n/(1+k)] when n/(1+k) is sufficiently large.
+Here is a direct private-link proof covering odd and even n. At starting
+site (x,y) form v=(x-y) mod n. Select positively oriented horizontal
+links with 2<=v<=n/4, v=0 mod 3, and vertical links with n/2<=v<=3n/4,
+v=0 mod 3. Each line gets at least n/12-O(1) private links, no two in
+one plaquette: opposite parallel edges differ by one in v, while the
+horizontal and vertical bands have cyclic separation greater than two.
+Fix all other plane links. The private links are now independent vMF
+variables with tilt at most 2k. By the Bessel argument in section 1
+each spin j/2 Fourier matrix has norm <=exp[-c j/(1+k)] uniformly,
+including small k by the ratio barrier. A line product inserts fixed
+matrices between its private links; its normalized Haar density thus
+differs uniformly from one by at most
+
+           sum_(j>=1)(j+1)^2 exp[-c j n/(1+k)] <= delta_n.
+
+Each of the private sets is used by just one winding. Their conditional
+product bounds survive integration of the fixed links. The Fourier
+bounds are summable uniformly, so one gets a continuous density at
+every target, including central targets. Averaging it over independent
+conjugations gives the same bounds on the class density. Alternatively
+the explicit conditional law in the preceding paragraph makes that
+class density continuous directly. By Haar disintegration the integral
+of the new weights at the fixed classes is exactly the ordinary sheet
+partition times this class density. This proves for one added graph edge
+
+   |log Z_new(n)-log Z_old(n)-n^2 log[z(k)^(n^2) T_(n^2)(k)]|
+                     <= C n^3 exp[-c n/(1+k)]                     (7)
+
+whenever delta_n<=1/2. It also proves the same pointwise multiplicative
+estimate for the new factor averaged over the two product gauge groups,
+before integration of the original components. No estimate for a
+conditioned plaquette law in an unread strong layer has been assumed.
+
+Start from the four independent direction-link families and add the
+edges of a forest successively. Put b_max=max(1,max k_ij). In w the
+extensive n^4 log z terms cancel for each orientation separately. The
+remaining exact 2D terms are half of (2) for each orientation with its
+own coupling. Equations (2),(7) give, for at most three active faces
+per site and n/(1+b_max) sufficiently large,
+
+      0<=w_forest <= C n^2 exp[-c n^2/(1+b_max)]
+                     +C n^3 exp[-c n/(1+b_max)].                  (8)
+
+For example 12,34,13 may ALL have k_ij=b with b of order log n. This
+is stronger on that three-orientation face of coupling space than the
+small-mixed-coupling estimate (1), which instead allowed all four mixed
+couplings simultaneously. The first nonforest edge joins directions
+already tied by the same vertex gauge. Its two families of line classes
+can no longer be randomized by two independent transformations as above:
+the pre-existing component has genuine holonomy constraints. Equations
+(7)-(8) therefore furnish no continuation to the six equal couplings.

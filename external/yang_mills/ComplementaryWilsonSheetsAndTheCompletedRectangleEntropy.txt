@@ -1,0 +1,311 @@
+A solvable non-Abelian test of the completed Wilson rectangle entropy
+20 November 2026
+
+1. Complementary orientations and the 64 twists
+
+Use a periodic four-torus with spatial sides 2n and clock t=n or 2n.
+Retain Wilson coefficients b_E on 01-plaquettes and b_B on 23-plaquettes,
+with action b_i(1-Re U_p) and Re the SU(2) half trace. Initially put the
+other four coefficients equal to zero. This is an anisotropic comparison
+of the one-box observable. The enlargement criterion for the homogeneous
+theory uses additional coordinate permutation symmetry.
+
+Let r_l(b)=I_(l+1)(b)/I_1(b), l=0,1,..., and
+
+   z_+(b,A)=sum_l r_l(b)^A,    z_-(b,A)=sum_l (-1)^l r_l(b)^A .
+
+Up to one identical single-face normalization per retained plaquette,
+these are the torus partitions of a single SU(2) sheet of area A with
+trivial and central twist. To derive them, expand the normalized Wilson
+weight as sum_l (l+1)r_l chi_l. Link Haar integration identifies the
+representations on adjacent faces and contributes the usual matrix
+orthogonality factor 1/(l+1). The remaining color sums give overall
+(l+1)^(vertices-edges+faces)=1 on a two-torus. Flipping a single
+stack multiplies the surviving character by (-1)^l. The untwisted
+one-link normalization is h(b)=int exp[-b(1-Re U)]dU.
+
+The 01 sheets and 23 sheets use disjoint links. Their counts and areas are
+
+   M_E=4n²,  A_E=2nt,          M_B=2nt,   A_B=4n².
+
+Set E_±(t)=z_±(b_E,A_E)^M_E and B_±(t)=z_±(b_B,A_B)^M_B.
+Thus an ordinary twist with bits B01,B23 has partition E_sign B_sign
+times a bulk factor linear in temporal length on the log scale.
+For the completion Z_c=(1/8)sum_B (-1)^Pf(B) Z_B, summing the
+four remaining bits gives the factor 4, since sum_(x,y) (-1)^(xy)=2.
+Consequently, upon dividing by the common bulk factor and B_+(t),
+
+    full(t) = E_+(t),              even(t) = [E_+(t)+E_-(t)]/2,
+    completed(t) = even(t) + eta_B(t)[E_+(t)-E_-(t)]/2,
+    eta_B(t)=B_-(t)/B_+(t).                                        (1)
+
+Here even(t) is the ordinary untwisted electric-neutral trace. Only
+the direction-1 electric twist can affect this trace in the sheet
+model. The sign weights and transfer sectors of the completion are
+those in CenterNeutralWilsonSeedFromTwistedRectangles.txt, (1)–(2).
+The discarded factors cancel exactly from every rectangle entropy
+H=2 log(trace(n))-log(trace(2n)).
+
+2. A crossover that distinguishes the three measured entropies
+
+Choose the couplings so that, at t=n,
+
+    4n² r_1(b_E)^(2n²) -> lambda,
+    2n² r_1(b_B)^(4n²) -> mu,                                     (2)
+
+with lambda and mu finite and nonnegative. Every positive finite target
+can be achieved by continuity and monotonicity of r_1: it is the mean
+half trace in the one-link tilt and its derivative is the positive
+variance. In that case the respective couplings are asymptotic to
+3n²/(2 log n) and 3n²/log n, using -log r_1(b)~3/(2b).
+With q=r_1^A, the modified Bessel Turan inequality gives r_l<=r_1^l
+and hence z_±=1±q+O(q²/(1-q)). See FourMixedWilsonOrientationsAnd-
+TheRectangularHeat.txt, section 2, or A. Baricz, Theorem 1.
+https://doi.org/10.1017/S000497271000002X
+
+At t=n one gets E_± -> exp(±lambda), eta_B -> exp(-2mu). At t=2n
+the electric q squares, leaving E_± -> 1. Also B_+(2n)=B_+(n)²
+exactly. The three entropy limits follow from (1):
+
+    H_full      -> 2 lambda,
+    H_even      -> 2 log cosh(lambda),
+    H_completed -> 2 log[cosh(lambda)+exp(-2mu)sinh(lambda)].         (3)
+
+At equal retained couplings the magnetic q is the square of the electric
+q at t=n. Thus mu=0 whenever the first limit in (2) is finite. For
+example, choosing lambda=0.03 gives H_even -> 0.00089987... and
+H_completed -> 0.06. The former clears the numerical 0.05 threshold
+of the homogeneous completed-rectangle test while the observable
+specified in that test exceeds the threshold. This calculation explains
+the contribution from electric-odd states paired with the complementary
+magnetic twist. It tests the observables themselves in the anisotropic
+model. It establishes no inequality between them in homogeneous SU(2).
+
+As a numerical check, choose the left sides of (2) equal to 0.7 and 0.4
+at each n. Direct evaluation of the character sums at n=64 gives
+1.399940, 0.454511 and 0.934993 for the three entropies in (3).
+Their analytic limits are 1.4, 0.454540 and 0.935029 respectively.
+Retaining through l=10 leaves a one-sheet tail <=q^11/(1-q).
+
+3. Restoring strictly positive couplings on all four mixed orientations
+
+The limits (3) persist when these orientations have a common coefficient
+u>=0 with u=o(n^-1). If b_E,b_B are both of order n²/log n and satisfy
+(2), the larger window u^4 n² log n -> 0 suffices. Both statements
+allow all six orientations strictly positive. The proof compares raw
+twisted partitions before taking the signed completion.
+
+For the first statement use the relative vertex gauges of
+FourMixedWilsonOrientationsAndTheRectangularHeat.txt, section 3.
+Act on the 23 links by independent Haar gauges at each vertex while
+leaving the 01 links alone. This fixes all retained actions. Divide
+out h(u) on every mixed face and write its remaining factor as 1+v_p.
+For small u, ||v_p||_infty<=C u even with a center twist, and the
+integral over any one of its four corner gauges is zero. In the product
+expansion, components for shared vertices factor. Every nonzero
+component has at least four distinct faces: otherwise there is a
+vertex occurring just once (section 3 of the cited note). The number
+of connected s-face sets containing a specified vertex is <=C^s.
+Summing unordered collections of components shows that the normalized
+mixed factor differs from one by at most exp(C n^4 u^4)-1, uniformly
+in the retained links and twists. The factor h(u) per face cancels
+from each entropy.
+
+For the larger window use the fixed-link cluster bounds in section 6
+of the same note. The details relevant to this regime are as follows.
+For small absolute u the preceding vertex-connected components give
+a convergent hard-core log expansion in the relative gauges, for
+fixed retained links. The total absolute cluster tail at a given
+vertex for total size d>=k is <=C (C u)^k, allowing polynomial
+factors in d on increasing C. This follows by the bounded-degree
+rooted cluster count applied to weights <=(C u)^d. Every log cluster
+has d>=4. Discard clusters of size >=c n for small fixed c, costing
+at most C n^4 exp(-c' n). Every remaining support and its planar
+coordinate fillings lie in a contractible chart. Trivialize the
+prescribed center cocycle on that chart by changing link signs. The
+normalized mixed factors and the retained prices are now the ordinary
+ones on the transformed links. In particular their flat-cluster
+values are the same in every twist sector.
+
+Subtract each short cluster's flat value. Its difference is at most
+C(1+d)^3 times its absolute cluster majorant times the sum of the
+retained prices in its sheet fillings. Indeed maximal trees in the
+planar hulls reduce the participating links to products of conjugated
+curvatures, with squared geodesic length <=C d sum_p (1-Re U_p).
+The first derivative of the integrated cluster vanishes at identity
+by constant SU(2) conjugation; the second derivative costs at most
+C d² times its cluster majorant. This is estimate (4a) in the cited
+note. A fixed charged face can only occur in fillings within O(d)
+of the cluster, adding a polynomial counting factor. Summing the
+result gives a bound C u^4 S_pure, where S_pure is the sum of all
+unweighted retained prices including their prescribed twists. The
+short flat constants are proportional to the four-volume with the
+same density on the two temporal covers (use the same truncation
+c n). They cancel in the entropy.
+
+It remains to average exp(±C u^4 S_pure) in each twisted sheet law.
+These are precisely ratios of the original positive sheet partitions
+with both couplings shifted by ∓C u^4. The magnitude of the logarithmic
+derivative with respect to either b_i is <=C n^4/b_i in that interval.
+For one sheet, the derivative of log h(b) has magnitude E_b(1-Re U)
+<=C/b by the elementary SU(2) Haar radial integral. Also |r_l'(b)|
+<=2 E_b(1-Re U) by differentiating the expectation of the bounded
+normalized character. Hence |d z_±/db|<=C A q'/(b(1-q')), where
+q'=r_1(b)^(A-1). In the stated coupling range q'=o(1) throughout
+the shift and z_±>=1/2. The derivative bound follows on multiplying
+by the number of sheets and including h(b)^A. Integrating yields
+a remaining relative log error O(u^4 n^4(1/b_E+1/b_B)) per raw
+partition, in addition to the exponentially small wrapping tail.
+
+Finally, all 64 raw unperturbed twisted partitions are positive and
+at most the untwisted one; the unperturbed completed partition is at
+least half the untwisted one by (1). The same lower bound holds for
+the unperturbed electric-neutral trace. Thus summing the signed or
+projected partition estimates costs only an absolute constant in their
+relative errors when those errors tend to zero. This proves the second
+restoration statement. The crossover b of order n²/log n is distinct
+from the isotropic logarithmic Wilson continuum trajectory. Extending
+these controls to mixed coefficients comparable to the retained large
+couplings remains open here.
+
+4. Opposite-cut prediction from independently revealed wall links
+
+Use the ordinary untwisted n-period law with even n and N=2n. Given
+one wall X=x let mu_x be the conditional law of the opposite wall.
+Set J_x=|sqrt(mu_x)><sqrt(mu_x)| using Haar densities. For a link
+mask S set r_S=E||E[J_X|X_S]||_HS², and r(theta)=E_S r_S when
+each link is retained independently with probability theta. Thus
+r(empty) is the ordinary thermal purity and r(all)=1, as in
+BoundaryLinkRevelationOnOnePhysicalWilsonBox.txt, sections 1–2.
+This is classical revelation of a raw wall record.
+
+In the complementary-sheet model write A=nN, M=N² and
+R_1=z_+(b_E,2A)/z_+(b_E,A)^2. Exactly at every regulator,
+
+     r(theta) = [R_1+(1-R_1)theta^N]^M.                             (4)
+
+Indeed the transfer and the wall law factor. The 23 sheet links at
+each clock have their own magnetic Boltzmann weight and no temporal
+interaction. Their transfer has rank one, and their J_x is constant
+for every x. In each 01 sheet the cut graph is one N-link spatial
+circle. Its only gauge datum is the conjugacy class of its holonomy.
+Every proper subgraph is a forest. Conditional on any prescribed
+holonomy class, its forest links have the same product Haar law by
+independent site gauges: the action on forest edge values is transitive
+and its invariant probability is unique. Hence a proper mask leaves
+the conditional mean of J_x unchanged, with squared norm R_1. Revealing
+all N links gives squared norm one. The independent tensor factors of
+J_x and the Bernoulli masks give (4). The argument uses the ordinary
+positive path law; it does not sample signed twists.
+
+Under (2), M(1-R_1)->2 lambda. For every fixed theta<1 the limit of
+(4) is exp(-2 lambda), its empty-mask value. At theta=1-s/N, fixed
+s>=0, the limit is exp[-2 lambda(1-exp(-s))]. Thus revealing a
+positive fraction of the boundary information near this crossover
+requires an omitted-link probability of order 1/N or smaller in the
+independent mask. This statement concerns the fraction of impurity revealed when
+lambda>0.
+
+5. Stability of the mask curve with positive mixed-face weights
+
+Uniformly over the original coefficients b_E,b_B and over all masks,
+the absolute change in r_S is O(sqrt(n³ u²+n^4 u^4)) whenever the
+quantity inside the square root is sufficiently small. In particular
+the whole curve (4) holds to o(1) for u=o(n^(-3/2)).
+
+It suffices to compare the joint laws p_u, p_0 of the two raw walls
+X,Z. Let W be the product over mixed faces of their normalized factors
+w_u/h(u), with the expectation under the full pure-sheet path law.
+The joint likelihood of the walls is E_0[W|X,Z]/E_0 W. To square it,
+draw two independent pure-sheet paths conditional on their same two
+walls. The expectation of the product W W' in that glued law equals
+E_0[(E_0[W|X,Z])²]. The glued law is invariant under independent
+relative 23-sheet vertex gauges on each path away from the walls and
+under identical relative gauges on the two copies at their common
+wall vertices. This follows by changing variables in the pure-sheet
+conditional probabilities and in the common-wall marginal. The gauge
+parameters at different vertices are still independent Haar variables
+when performing this symmetry average.
+
+Expand in subsets of the two copies of mixed faces as in section 3.
+Two components factor in their vertex gauge integrals if they share
+no gauge parameter. The graph obtained by identifying the two sets
+of gauge vertices at the walls has bounded degree. Every individual
+face still integrates to zero. A nonzero component disjoint from
+both walls is in one copy and needs at least four faces. Components
+touching a wall need at least two faces, now allowing the two copies
+of a spatial face in that wall. There are O(n³) wall roots and
+O(n^4) other roots. The same elementary connected-set count bounds
+the absolute change of E_glued W W' from one by
+exp[C(n³ u²+n^4 u^4)]-1. The single-path denominator differs from
+one by O(n^4 u^4) in this range, by section 3. Consequently
+chi²(p_u||p_0)<=C(n³ u²+n^4 u^4). This estimate concerns just two
+walls. The two complete path laws can have a larger discrepancy.
+
+For completeness put h=||sqrt(p_u)-sqrt(p_0)||_2 and let pi_i
+be the X-marginals. Then h²<=chi² and ||sqrt(pi_u)-sqrt(pi_0)||<=h.
+Writing the normalized opposite-wall square-root rows as a_i(x),
+the triangle inequality gives int||a_u-a_0||² dpi_u <=4h². The
+corresponding unit rank-one J's differ in HS norm by at most twice
+the row difference. Also TV(pi_u,pi_0)<=h. The conditional prediction
+identity is 1-r_S=inf_g E||J_X-g(X_S)||², where the predictors can
+be restricted to the unit ball in HS space. Replacing the target J
+and then its marginal law in each such bounded loss costs O(h),
+uniformly over g and S. This proves the claimed stability.
+
+6. The leading charged response in the homogeneous Wilson model
+
+Now restore equal coupling b on all six orientations. There is a
+dense-mask statement in its electric-flux sector at strong coupling.
+Keep n,N=2n fixed, n even and N>=8, and put x=b/4. Let Y denote the
+complete wall modulo site gauges and the three global center flips,
+and J_ch=J_X-E[J_X|Y]. Define r_ch(theta)=E_S E||E[J_ch|X_S]||².
+Then, uniformly for 0<=theta<=1,
+
+       r_ch(theta)/(1-r_Y) -> theta^N           as b decreases to 0. (5)
+
+In particular the ordered limit b->0 followed by N->infinity at
+theta=1-s/N gives exp(-s). This is a statement about the charged
+part of the impurity; the leading total response at fixed geometry
+is instead on elementary squares as shown in the boundary-link note.
+
+To verify (5), use K=w C w with normalized kinetic convolution C
+and magnetic half-weight w=1+O_N(b) uniformly. These transfers
+preserve the electric sectors. In a sector with one nonzero seam
+bit the minimum total doubled-spin degree is N. Gauss invariance
+requires an odd degree across every parallel representative of that
+seam. At degree N there is exactly one fundamental edge per seam
+and no others, so the flux is a straight once-winding circle. In
+two or more nonzero directions the degree is at least 2N. Thus
+on a singly charged sector C/x^N converges to the projection onto
+the N² normalized straight-circle characters in that direction.
+This uses r_l(b)~x^l/(l+1)! times 2^l for fixed l with x=b/4
+(in particular r_1~x). The factorial Bessel tail on the fixed graph
+makes the convergence valid in Hilbert–Schmidt norm and uniformly
+in the projected kernels. One can see the latter directly by bounding
+Peter–Weyl projection kernels by the product of edge dimension squares.
+Magnetic multiplication converges uniformly to one and preserves each
+sector, so the same projection is the limit of the half-transfer there
+after dividing by tau=x^(Nn/2). The neutral half-transfer kernel tends
+uniformly to one and the multi-charged sectors are o(tau).
+
+The wall density tends uniformly to product Haar, so the normalization
+of the conditional row also tends uniformly to one. Expand its unit
+rank-one projector in neutral and charged rows. On dividing J_ch by
+tau the surviving terms are
+
+   sum_L chi_L(X) [ |1><chi_L| + |chi_L><1| ],
+
+with L running over the 3N² straight circles. The invariant terms
+cancel under the center average. Charged–charged products are higher
+order. The displayed HS coefficients are pairwise orthogonal and
+each has squared norm two. Conditional projection onto a fixed mask
+converges for this bounded limiting expression to Haar projection,
+since the wall densities approach one uniformly. Under product Haar,
+a missing edge of L integrates chi_L to zero even if other links
+outside L are observed. A complete loop survives unchanged. Thus
+the leading squared norm recovered is 2 tau² times the number of
+complete straight circles in S. The full charged norm is
+1-r_Y=(6N²+o(1))tau². There are finitely many masks at each fixed
+geometry, so averaging the errors is uniform in theta. Each circle
+is complete with probability theta^N, proving (5).

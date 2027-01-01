@@ -1,0 +1,611 @@
+Ordered spatial variations on the original Wilson cut
+19 November 2026
+
+1. An endpoint current and the cancellation under ordering
+
+Use the finite nondegenerate spatial torus and the product of round
+unit three-spheres for its positive links. In temporal gauge the
+stationary two-cut measure has Haar density
+
+    eta(x,y)=u(x)u(y) product_e c_b(x_e,y_e)/lambda,
+    c_b(x_e,y_e)=exp(b x_e.y_e)/z(b),  u=wh,  w^2=exp(-b S_sp).
+
+Its marginals have density pi=h^2, where h is the positive normalized
+Perron vector. The physical observables are gauge invariant. Their
+transition is M=exp(-aH) in this representative. Set
+delta_rho A=-div A-<A,grad log rho> for the weighted negative divergence
+of a vector field, i.e. <delta_rho A,f>=int df[A] rho. Every norm
+below uses the indicated true probability. Finite-cutoff identities
+do not assume a continuum construction or mass gap.
+
+For a smooth equivariant cut vector field A put g=delta_pi A and form
+the antisymmetric scalar current on the endpoint pair
+
+                 W=delta_eta (A(x),-A(y)).
+
+Integrating by parts gives E[W|X]=g(X): the derivative at the other
+endpoint integrates to zero. Interchanging the endpoints negates W.
+Consequently, for every cut test v,
+
+    4|<v,g>|^2 <= 2 <v,(I-M)v> E W^2.
+
+Variational duality on the centered space and subtraction of ||g||^2
+give <g,(I+M)(I-M)^(-1)g> <= E W^2-||g||^2. At a fixed cutoff the
+positive compact Wilson kernel has a simple top eigenvalue. All
+inverse expressions here are restricted to its orthogonal complement.
+
+The local term in this inequality can be kept in signed form:
+
+ <g,coth(aH/2)g> <= E_pi[ tr((nabla A)^2)+(2+20b)|A|^2 ].        (1)
+
+Here tr((nabla A)^2) is the trace of the SQUARE of the tangent
+endomorphism, not its squared Hilbert-Schmidt norm. In an orthonormal
+frame it equals ||nabla A||_HS^2-||d(A^flat)||^2, with the usual
+two-form norm. The earlier StaticWilsonSusceptibilityFromStaggered-
+HaarVariations.txt gives the corresponding unsigned estimate and
+its applications. To check the signed version, the weighted
+one-form integration-by-parts identity is
+
+ ||delta_rho A||^2=E_rho[tr((nabla A)^2)+Ric(A,A)-Hess log rho(A,A)].
+
+Apply it to the product field in W and also to g. Ric=2I on each
+S^3. Since 2 log u=log pi-b S_sp, the unknown Hess log pi cancels
+on subtracting ||g||^2. The remaining magnetic Hessian is
+b Hess S_sp(A,A), at most 16b |A|^2 by counting four incidences
+per edge and using four times the sum of squared edge velocities
+per plaquette. The temporal contribution is
+
+ b E_eta sum_e [(x_e.y_e)(|A_e(x)|^2+|A_e(y)|^2)
+                                      +2 A_e(x).A_e(y)].
+
+The dot products here are in ambient quaternion coordinates. This
+term is at most 4b E_pi|A|^2 by stationarity and Schwarz. The
+remaining covariant derivative term is exactly that in (1).
+
+Choose any set C of spatial links and order it e_1,...,e_n. Write
+Z=X_offC. Set A=0 outside C and allow each A_i to depend arbitrarily
+on Z,X_1,...,X_i. The derivative matrix has a zero row outside C and
+is block lower triangular within C. Hence pointwise
+
+                 tr((nabla A)^2)=sum_i tr((nabla_i A_i)^2).        (2)
+
+No derivatives with respect to earlier links or Z occur on the right.
+In particular take A_i=x_i v_i(Z,X_<i) with v_i an imaginary
+quaternion in the right-trivialized Lie algebra. Each own-link
+vector field is Killing. Its covariant derivative on the round
+three-sphere is skew with squared trace -2|v_i|^2 (in an invariant
+orthonormal basis it is cross product with v_i up to a sign).
+Its ordinary divergence is zero. The Ricci term cancels exactly.
+Dualizing (1) for these coefficients gives
+
+   sum_i || E[D_i f | Z,X_<i] ||^2 <= 20b <f,tanh(aH/2)f>,        (3)
+
+where D_i f is the three-component derivative along x_i exp(t v).
+The optimal coefficients are the conditional expectations on the
+left. For an invariant f they transform equivariantly at the link
+endpoint; this ensures g is a physical cut test. Smooth functions
+of the prefix are dense at finite cutoff and compact gauge averaging
+preserves the pairing. Thus (3) also tests arbitrary square-integrable
+predictable directions, with no regularity in the retained links.
+For smooth f (3) is immediate; for a low physical band use smooth
+eigenvectors, or closure of this bounded projected-derivative map.
+This argument works at b=0 too: the predictable derivative vanishes
+under independent Haar. It does not assert small full gradients.
+
+2. Recovering a complete spatial color, including nonlinear functions
+
+Now suppose C contains no two links on a common spatial action face.
+Set F_i=sigma(Z,X_1,...,X_i), and for a smooth real invariant f put
+
+    d_i=E[f|F_i]-E[f|F_(i-1)],    V_C=E Var(f|Z)=sum_i ||d_i||^2.
+
+Let rho_i be the density of X_i given F_(i-1). On its single sphere
+solve delta_(rho_i) grad_i w_i=d_i with zero rho_i mean and take
+A_i=grad_i w_i. These one-sphere equations are well posed at each
+fixed cutoff by positivity and ellipticity. Smooth positive marginal
+densities, compactness, and uniqueness of the mean-zero inverse give
+smooth dependence on the prefix for smooth f. Equivariance follows
+from uniqueness. Approximation extends the parts with L^2 bounds to
+general real cut inputs at each finite regulator.
+
+Every spatial staple sum s_i is already known given Z. The two open
+time halves give rho_i a normalized positive mixture representation
+with fields b s_i+v, |v|<=2b. Indeed on the entire color the spatial
+density is exp(b sum_i s_i.x_i) times the SQUARE of a positive
+Laplace transform of fields of length b per link, since
+pi=w^2(Cu/lambda)^2. Integrating unrevealed color coordinates alters
+only the positive mixing measure for i. In particular the bound is
+independent of the length of the scan.
+
+Write B_b=C(1+b)^3 exp(2b). The single-link overlap and sphere
+Poincare estimate in SingleLinkResamplingOfPhysicalWilsonSources.txt
+gives Var_(rho_i)(q)<=B_b E_(rho_i)|grad_i q|^2: fields in the
+same mixture differ by <=4b, any pair shares probability at least
+c(1+b)^(-3)exp(-2b) on one angular cap, and each individual field
+has bounded gradient Poincare constant. On |s_i|>=d>=1 use the
+same bound with exponent 2b/d by centering the common cap on s_i.
+The positive part of Hess log rho_i is at most (6b+4b^2)I. This
+follows by differentiating the mixture: the spherical geometric
+term has size <=6b, and the covariance in any unit direction
+ignores the common field and is <=4b^2.
+
+The one-sphere equation and weighted integration by parts yield
+||A_i||^2 <= B_b ||d_i||^2, and integration of the single-sphere
+Bochner identity gives
+
+  ||nabla_i A_i||^2+2||A_i||^2
+              <= ||d_i||^2+(6b+4b^2)||A_i||^2.
+
+Therefore (1) and (2) give an actual susceptibility bound for g:
+
+ <g,coth(aH/2)g> <= K_b V_C,     K_b=1+(26b+4b^2)B_b.             (4)
+
+In particular the exponentially large price in this step occurs
+only once for the entire spatial color, even for a nonlinear f
+depending on every coordinate of that color. The weight with the
+improved exponent for large |s_i| can be kept inside the sum over
+the individual squared martingale differences.
+
+One can keep the exact temporal price instead of bounding the two
+Hessians separately. In the notation of section 1 this gives
+
+ <g,coth(aH/2)g> <= V_C
+    + b^2 sum_i E Var(A_i . (Y_i^-+Y_i^+) | F_i)
+    + 2b sum_i E_eta[A_i(X).A_i(Y)].                             (4a)
+
+Here the adjacent links are transported into the common temporal
+frame and the A_i's in the conditional variance are F_i-measurable.
+To verify (4a), substitute the own-link Bochner identity for the
+sum of the diagonal derivative traces plus Ricci in E W^2-||g||^2.
+The Hessian of log rho_i contributes its scalar spherical part
+-b x_i.(s_i+E[Y_i^-+Y_i^+|F_i]) and its positive covariance term.
+No spatial plaquette contains two active links, so its magnetic
+Hessian contributes exactly b sum_i (x_i.s_i)|A_i|^2.
+The temporal diagonal term contributes
+2b sum_i E[(x_i.T_i(X))|A_i|^2], where T_i(X)=E[Y_i^+|X].
+The two scalar parts cancel in expectation, by time reversal.
+The two displayed temporal terms are what survives. In particular
+one may take K_b=1+(4b^2+2b)B_b in (4) and (7)-(8).
+
+3. The term left on the original cut has an explicit temporal score
+
+For a tangent vector at x_i use its ambient R^4 representative.
+Write Y for the next true cut in temporal gauge and define
+T_i(X)=E[Y_i|X]. Project onto the tangent at x_i only when pairing.
+Differentiating the true stationary density and its prefix marginal
+gives the exact original-cut decomposition
+
+  g=f-E[f|Z]-Kf,
+  Kf=2b sum_i A_i . (T_i(X)-E[T_i(X)|F_i]).                       (5)
+
+Indeed the own-link negative divergence of A_i in rho_i is d_i.
+Replacing that marginal by pi subtracts the difference of their
+logarithmic scores. The prefix log score is the conditional mean
+of the full log score by differentiation under marginalization.
+In the latter the spatial term b s_i projects to the tangent and
+is known given F_i. Each time half contributes b times the tangent
+part of T_i(X) by the Perron equation and time reversal. All other
+score terms cancel. In particular the observable in (5) uses the
+retained spatial links and one genuine neighboring time slice.
+
+For any normalized centered f on H<=E, (4) implies
+
+ |V_C-<f,Kf>| <= sqrt[K_b V_C tanh(aE/2)].                        (6)
+
+The right side tends to zero at fixed E whenever
+a (1+b)^5 exp(2b)->0. Equation (6) is uniform in the color size,
+order, and spatial volume. For example if the full conditional
+variance stays above a positive constant in a proposed soft mode,
+its pairing with this particular temporal term must account for
+that variance up to a vanishing relative error. Retaining just the
+magnetic staples and individual link variances discards this term.
+
+There is also a precise triangular structure to the remaining
+problem. At fixed Z identify complement-of-Z functions with the
+orthogonal sum of martingale-difference subspaces. The i-th term
+of Kf is linear in d_i, vanishes in conditional mean given F_i,
+and is measurable at the end of the scan. Thus the matrix of K in
+this decomposition is strictly lower triangular and K^n=0 at
+each finite color. On this space, (4) says
+
+ ||coth(aH/2)^(1/2) (I-K)h||^2 <= K_b ||h||^2.
+
+The left-hand side here is on the physical centered subspace; C is
+deterministic and all constructions commute with gauge transformations.
+An inverse for I-K exists algebraically, but its norm as the color
+grows is not controlled by nilpotence. A uniform inverse bound L_b
+would give susceptibility <=K_b L_b^2||h||^2 for every physical
+h with E[h|Z]=0. Passing from the colors to all centered states
+would additionally require control of their shared predictable
+parts or a comparison for the full slice.
+
+There is a stronger dual and an explicit fixed-physical-lag test.
+Write Q_C f=f-E[f|Z]. The bound (4) for arbitrary martingale
+input h in the centered color space gives
+
+  ||(I-K)^* Q_C f||^2 <= K_b <f,tanh(aH/2)f>.                    (7)
+
+The adjoint here is taken in the true cut norm on that space. For
+the fixed original centered source f_s=exp(-sH/2)f, G(s)=||f_s||^2,
+use tanh(x/2)<=(1-exp(-x)) and telescope. At any integer n>=1,
+
+  1-G(s+na)/G(s) >=
+      [1/(K_b G(s))] sum_(j=0)^(n-1) ||(I-K)^*Q_C f_(s+ja)||^2.  (8)
+
+One can use different deterministic admissible colors and orders at
+each j. All terms are on original spatial cuts. A relative floor for
+this sum, with na tending to a fixed physical lag and for a calibrated
+total family at late preparations, would yield a gap. Neither the
+size of an individual heat signal nor an unnormalized error would
+suffice for that inference.
+
+For clarity, correlations within the correction are visible without
+nested derivatives. Conditional differences Delta_j m mean
+E[m|F_j]-E[m|F_(j-1)]. Then
+
+   ||Kf||^2=4b^2 sum_j E |sum_(i<j) A_i . Delta_j T_i|^2.
+
+The terms for different j are orthogonal. The sum over i at a given
+j must be taken before squaring.
+
+4. Testing a uniform spatial inverse against Wilson exterior data
+
+Even four exactly aligned spatial staples at every missing link
+do not guarantee a uniform inverse in (7) for arbitrary conditioned
+neighboring time walls. This failure occurs with only a single shared
+binary choice of temporal orientation in each half.
+
+To see it, consider m mutually separated noncofacial links with
+common spatial staple sum d z, d=4, in cut tree frames, z=1 the real
+unit quaternion. Take w any unit imaginary quaternion, orthogonal to z,
+and set v_±=-z/d ± sqrt(1-d^(-2))w. The resulting limiting conditional
+law of the central color in the exterior experiment below is
+
+  density proportional to exp(bd sum_i z.x_i)
+      [(exp(b sum_i v_+.x_i)+exp(b sum_i v_-.x_i))/2]^2.           (9)
+
+Fix b>0 and increase m. On expanding the square there are three
+product laws. The two outer components have equal weights, field
+length bd, and opposite nonzero single-site means of w.x_i. The
+middle component has relative weight of order
+[z_norm(b(d-2/d))/z_norm(bd)]^m, with z_norm(r)=int exp(r Re q)dq
+strictly increasing for r>0. This ratio is strictly less than one.
+In either outer product law, Hoeffding's inequality for the bounded
+independent coordinates gives Pr(|sum_i w.x_i|<=1)<=C_b exp(-c_b m).
+The same bound holds in the entire mixture, including its middle law.
+
+Let F be a smooth odd clip of sum_i w.x_i to ±1, constant outside
+[-1,1], with bounded derivative. Its mean is zero, ||F||^2->1 and
+
+            E sum_i |grad_i F|^2 <= C_b m exp(-c_b m).
+
+Run the prefix construction for (9) in any order. Each one-sphere
+conditional still has the same two-temporal-field radius and B_b
+bound. For any centered h, integration by parts on this spatial law
+and the one-sphere Poisson bound give
+
+ |<F,(I-K)h>| = |E sum_i grad_i F . A_i(h)|
+               <= [C_b B_b m exp(-c_b m)]^(1/2) ||h||.             (10)
+
+The spatial identity
+(I-K)h=delta_pi A uses the density of (9) throughout this test.
+Thus (I-K)^* has an exponentially small direction in m, uniformly
+over scan order. Each finite triangular matrix still has I on its
+diagonal. The single-link conditional gaps and the total number of
+hidden labels alone cannot control the inverse.
+
+Here is a realization as a conditioned experiment on the positive
+finite-regulator Wilson path. Choose the central retained links so
+their complement of the hidden edges contains a spanning tree and
+all four staples at every hidden edge are identity in its frames.
+Well-separated hidden edges and identity links near them suffice.
+One distant retained based loop can be fixed with nonzero imaginary
+part, giving the axis w in the common root frame. This makes the
+clip a gauge-invariant function, including under residual conjugation.
+The sign is measured relative to this retained loop. The two
+single-axis flat patterns in isolation are related by global
+conjugation.
+Use that tree to compare all open link colors at the common root.
+For the neighboring cuts transport their spatial links into the
+central time frame using the temporal connectors (or use the
+equivalent temporal-gauge path representative).
+
+At given central exterior Z the two half-path base measures, prior
+to the hidden kinetic factors, are identical. For a next cut y
+their measure has positive density proportional to
+u(y) product_(e outside C)c_b(x_e,y_e). It charges neighborhoods
+of either pattern with every hidden y_i near v_+, or every y_i
+near v_-. Restrict each half independently to the union of these
+two neighborhoods; adjust their radii or take subsets so that
+their BASE masses agree before restoring the hidden kinetic factors.
+The base is atomless. As the neighborhoods shrink at fixed m,b,
+the normalized Laplace transform of their hidden links tends
+uniformly in x_C to the two-term transform in (9). Reversibility
+supplies its square. All statements about a pinned central exterior
+can also be approximated by positive neighborhoods at each fixed
+cutoff by continuity of finite-dimensional kernels and cut frames.
+For fixed m an arbitrarily small uniform relative density error
+preserves the variance and gradient test above. In (10) use the
+actual conditional mean to center the clip if needed. Choosing the
+neighborhood tolerances after m realizes the same obstruction for
+uniform-over-exterior bounds.
+
+These restricted events need not have appreciable stationary
+probability. The physical bound (8) uses the unrestricted Wilson
+path, its actual predictor T_i, and the stationary mean square.
+What remains is an estimate on that unconditioned predictor in
+low-energy states. The pinned example rules out replacing that
+estimate by a worst-case assertion about the spatial staples.
+
+5. Two flat neighboring walls differing by an angle of order a
+
+The obstruction survives with a vanishingly small difference at each
+link. In the preceding exterior experiment take the hidden edges in
+one longitudinal direction, with a fixed positive fraction separated
+so that no two occur on a common spatial plaquette. Pick either flat
+wall pattern: all longitudinal links are exp(±theta w) in the chosen
+frames and the other two directions have identity links. The spatial
+plaquettes of each complete pattern are exactly identity. On each
+time side retain the event that the wall is close to the UNION of the
+two patterns. Its sign is hidden. Conditioning instead on a specified
+sign would give a different test. At the moment of taking the pinned
+limit use the equal-base-mass construction of section 4 on each side.
+
+Put l=4+2 cos theta, L=sqrt(l^2+4 sin(theta)^2), and
+
+                  R=z_norm(b l)/z_norm(b L)<1.
+
+The same-sign outer components now have single-site fields
+b(l z ± 2 sin(theta) w), and the opposite-sign middle has b l z.
+Their exact mixture weights are [1,2 R^m,1]/[2+2 R^m].
+For 0<theta<=1/10, large b, one has R<=exp(-c b theta^2):
+L-l=4 sin(theta)^2/(L+l) and the logarithmic derivative of z_norm
+is bounded below by 1/2 at sufficiently large argument. The latter
+follows directly by concentration of Haar tilted by exp(r Re q)
+at its unique maximum as r increases.
+
+Use the smooth bounded odd clip of
+U=2 b sin(theta) sum_i w.x_i, equal to sign(U) for |U|>=1.
+Under the plus outer component E exp(-U)=R^m exactly; the minus
+component has E exp(U)=R^m. Including the middle component gives
+Pr(|U|<=1)<=C R^m, ||F||^2>=1-C R^m, and
+
+              E sum_i |grad_i F|^2 <= C m b^2 theta^2 R^m.        (11)
+
+Suppose b theta^2<=1. EVERY one-link prefix conditional is a
+mixture of these three fields, with possibly different weights.
+Their directions are within C/sqrt(b) of z and their magnitudes
+are comparable to b. Every normalized component dominates a fixed
+positive multiple of normalized cap measure on |angle(q,z)|<=1/sqrt(b):
+the exponent deficit there is bounded and e^r/z_norm(r) is comparable
+to r^(3/2), offsetting the Haar cap volume. Each component's sphere
+Poincare constant is <=C/b by the one-link estimate in section 1
+of ProductBlockScoreResponse.txt. The common-cap comparison therefore
+gives a prefix Poincare constant <=C/b uniformly in the weights.
+This also holds conditioning on all other central links. Thus (10)
+and (11) sharpen, for any ordering, to
+
+    ||(I-K)^* F||^2 <= C m b theta^2 exp(-c m b theta^2).          (12)
+
+Here the constants are uniform on the stated range and ||F||->1
+when m b theta^2 grows. No spectral information about the original
+stationary transfer is used in this spatial calculation.
+
+At fixed physical spatial side take m comparable to a^(-3) and
+theta=tau a for fixed tau>0. Then b theta^2->0 and m b theta^2
+is of order b/a. The microscopic angles in these neighboring walls
+are smaller than the one-link thermal fluctuation scale. Even the
+conditional expected price of the SIX faces at a hidden link stays
+ordinary: with either fixed pair of signs, the exact mean of b times
+their price sum is 6b-b r (log z_norm)'(b r), r=l or L. The sphere
+Laplace asymptotic gives 3/2+O(b theta^2)+O(1/b), uniformly in the
+signs. Consequently rapid mixing on every single fiber, flat
+neighboring wall patterns and the leading expected local action
+cannot by themselves give a usable lower bound on the collective
+quantity in (8). Determining how a conditioned failure affects (8)
+also requires its contribution under the unrestricted stationary law.
+
+6. Removing the explicitly pinned obstruction from the true predictor
+
+For the narrow neighborhoods used to realize (9) one can in fact
+control their contribution in the UNCONDITIONED physical norm, even
+after arbitrarily late preparation. On m noncofacial links of the
+next wall, specify a list of at most L templates, permitted to
+depend measurably on the entire current cut X. Let B be the event
+that every specified link of Y is within angular distance epsilon of
+its template value for at least one list member. In a gauge-invariant
+form compare Y after transport back to X across the temporal links.
+Then on the true stationary Wilson path, almost surely,
+
+       Pr(B|X) <= L [C(1+b)^(3/2) epsilon^3]^m.                   (13)
+
+Indeed keep both neighboring times of the tested wall and all other
+links, including the temporal connectors. At this fixed regulator
+one can use a three-slice stationary path with Perron endpoints,
+with the tested wall in its interior. Each selected spatial link
+has a conditional vMF law with |H|<=6b from its six incident
+plaquettes. The m links are independent in this conditional by
+noncofaciality. Their maximum conditional densities relative to
+Haar are at most exp(6b)/z_norm(6b)<=C(1+b)^(3/2) and an angular
+epsilon ball has Haar mass <=C epsilon^3. The known transports
+are Haar isometries. Multiply, take the union over the list and
+then condition back to X. The constants are independent of any
+configuration, spatial volume or preparation amplitude.
+
+There is an operator version precisely on the term in (7). Define
+K_good by replacing T_i(X)=E[Y_i|X] with E[Y_i 1_(B^c)|X] in
+(5), including in its prefix mean. Denote the right side of (13)
+capped at one by p. Then
+
+            ||K-K_good|| <= 2 b p sqrt(m B_b).                    (14)
+
+For a test v and input h, the difference pairs as 2b sum_i
+E[(v-E[v|F_i]) A_i(h).Y_i 1_B]. Condition on X and use |Y_i|=1,
+(13), Schwarz in the sum, and sum_i||A_i(h)||^2<=B_b||h||^2.
+This gives (14) for every normalized v,h, and hence the same for
+the adjoint. In particular it is relative to the ACTUAL norm of
+f_s=exp(-sH/2)f at all s. The spatial one-sphere equations used
+in K_good still use the true marginal pi; the deletion only
+removes the indicated contribution to the linear predictor.
+
+For m comparable to a^(-3), epsilon=o(b^(-1/2)), and a fixed
+list (also for exponentially many templates when the bound in
+(13) beats their number), (14) is smaller than every power of a
+on the logarithmic trajectory. Thus the explicitly pinned
+flat-wall neighborhoods in section 5 can be removed from (8)
+in a source-relative norm. This is different from proving that
+all coherent temporal effects concentrate in such narrow sets.
+For instance (13) alone places no useful restriction on a small
+common bias distributed over an extensive rough wall whose
+individual links retain ordinary thermal noise. The quantity
+still requiring an infrared estimate is
+||(I-K_good)^* Q_C f_s|| relative to ||f_s|| on the unmarked law.
+
+7. Smooth collective fluctuations on a rough neighboring wall
+
+There is a second deletion estimate which requires no proximity to any
+specified pattern. It tests the sum of the thermal fluctuations about
+their actual six-staple conditional means, including for a spatial test
+chosen after observing the wall.
+
+Fix a spatial torus of unit physical side. Take m predetermined spatial
+links on a later slice, with no two sharing a plaquette. Let E denote
+the sigma field of all other links on a stationary Wilson slab in which
+the tested slice is interior. The initial cut X is included in E. Work
+in quaternion frames fixed by E, for example using the retained temporal
+connectors. Write q_i for the tested unit quaternions in those frames and
+x_i for the positions of the links. Conditional on E, the q_i are
+independent and have Haar densities proportional to exp(H_i.q_i).
+The field H_i is the sum of the six framed staples times b. Put
+
+       u_i = E[q_i|E] = grad log z_norm(|H_i|),
+
+where the gradient is in H_i. At zero field the mean is zero. With
+R_i=q_i-u_i, for each link on the very next slice one has exactly
+T_i(X)=E[u_i|X], in the same temporal frame as (5). This is a
+conditional identity for the original transfer kernel.
+
+For s>3/2 define the vector-valued atomic distribution
+
+             W_m = (1/m) sum_i R_i delta_(x_i)
+
+and D_s^2=sum_(k in Z^3)(1+4 pi^2 |k|^2)^(-s). The H^(-s) norm of
+v delta_x is D_s |v|. Uniformly over E, b, positions and retained
+configurations, one has, for any t>0,
+
+ Pr( ||W_m||_(H^-s) >= D_s/sqrt(m)+t | E )
+                          <= exp(-m t^2/(2D_s^2)).                 (15)
+
+Indeed the conditional second moment of the norm is
+D_s^2 m^(-2) sum_i (1-|u_i|^2) <= D_s^2/m. Mixed terms vanish by
+conditional independence and centering. Jensen bounds the conditional
+mean. Changing one q_i changes the norm by at most 2D_s/m. Exposing
+the m independent links in order gives a Doob martingale with
+conditional increment range at most 2D_s/m at each step. The bounded
+differences inequality gives (15). For the probability inequality see
+Colin McDiarmid, On the method of bounded differences (1989),
+https://www.cambridge.org/core/books/abs/surveys-in-combinatorics-1989/on-the-method-of-bounded-differences/AABA597B562BDA7D89C6077E302694FB .
+
+The norm in (15) is the supremum of |m^(-1) sum_i phi(x_i).R_i|
+over the entire unit ball of H^s vector tests on this physical torus.
+The maximizing test may depend on the tested links. The coordinate
+frames used to state the smoothness must be chosen using E. For a
+gauge-invariant test they can be obtained from retained transports
+with a common root, taking the norm to remove the residual rotation.
+
+Take m>=c_0 a^(-3) and a threshold tau a with tau>0 fixed. For small
+a, (15) bounds the probability by exp(-c_s c_0 tau^2/a), since
+D_s/sqrt(m)<=tau a/2. This holds conditional on X by the tower law.
+It holds under every path law reweighted at X by |f_p(X)|^2/||f_p||^2,
+for arbitrary nonzero f_p including all heat preparation times p.
+A union bound covers O(1/a) interior time slices over a fixed
+physical interval with the same super-polynomial decay. Independence
+between successive slices is unnecessary. The same substitution
+in (14) on the next slice allows deletion of the exceptional event
+of (15) from K with cost <=2b sqrt(m B_b) exp(-c_s c_0 tau^2/a)
+on the fixed-side lattice with logarithmic b.
+
+Consequently an order-a signal in any smooth physical average of the
+links must, up to the stated error, already be present in the same
+average of their conditional staple means. This conclusion applies
+with ordinary thermal roughness on every link. The means themselves
+are correlated. Equation (15) bounds neither a collective mode in
+those means nor its overlap with the late-prepared Wilson sources in (8).
+
+8. What changes on a shrinking spatial block
+
+For a cube of physical side l containing m comparable to (l/a)^3
+selected links, rescale its coordinates to a unit box inside a fixed
+torus when defining the tests of section 7. Estimate (15) at threshold
+tau a now gives exp(-c tau^2 l^3/a), once l^3/a is large enough.
+If l^3/(a log(1/a)) tends to infinity, a union over the O(l^(-3))
+boxes and O(a^(-1)) time slices still costs less than any power of a.
+
+There is a reverse estimate on small blocks in the actual unconditioned
+theory. For each i take any E-measurable unit direction v_i in its
+quaternion frame and put L_m=m^(-1) sum_i v_i.(q_i-u_i). There are
+absolute constants c,p>0 such that, almost surely,
+
+       Pr( |L_m| >= c/[(1+b)sqrt(m)] | E ) >= p.                 (16)
+
+To check uniformity, take a single sphere density exp(k e.q)/z_norm(k),
+k>=0. Put d=1-e.q. Its scalar density on [0,2] is proportional to
+exp(-k d) sqrt(d(2-d)). Write h=1/(1+k). For 1<=j<=4 its j-th moment
+is <=C_j h^j. Both d/h in [1/4,1/2] and in [1,5/4] have probability
+bounded below by absolute constants. These estimates follow by scaling
+d=h t in the density: on both intervals the scaled integrand is
+bounded above and below, and the normalizing integral after removing
+h^(3/2) is bounded above uniformly (use kh>=1/2 for k>=1 and compact
+support d/h<=4 for k<=1). In particular Var(d)>=c h^2 and the
+centered fourth moment is <=C h^4. Conditional on d, the perpendicular
+part of q is uniform on the two-sphere of radius sqrt(d(2-d)).
+A unit perpendicular component therefore has variance >=c h, using the
+first interval, and fourth moment <=C h^2. Its covariance with the axial
+part is zero. For every unit v, decompose into the axial coefficient
+v_par and the perpendicular part v_perp. The estimates give
+
+   Var(v.q) >= c (v_par^2 h^2 + |v_perp|^2 h),
+   E[(v.(q-Eq))^4] <= C Var(v.q)^2.
+
+The fourth-moment inequality uses |x+y|^4<=8(|x|^4+|y|^4).
+At k=0 choose any axis e. Since each k_i=|H_i|<=6b, the independent
+centered summands in m L_m have total conditional variance
+V>=c m/(1+b)^2. Their fourth moment after summation is <=C' V^2:
+only the individual fourth moments and the paired second moments
+survive. Paley-Zygmund applied to (m L_m)^2 gives probability at
+least 1/(4C') of it exceeding V/2. This proves (16). Conditioning
+back to X preserves the bound under arbitrary heat-source tilts at X.
+
+Thus when m(1+b)^2 a^2 tends to zero, even a single predetermined
+unit test on this block has a thermal error larger than tau a with
+probability bounded away from zero, for every fixed tau>0. This
+covers a block with only a power of b links on the logarithmic
+trajectory, including the R=floor(b^(1/1000)) cells. Equation (16)
+concerns an instantaneous link average. Gate B3** asks for a
+different quantity, the variance of a heat-prepared neutral source.
+
+There is a single-cut application for bona fide neutral observables.
+For each selected link on Y choose one incident spatial plaquette.
+The other three links in that plaquette are retained by noncofaciality.
+Let v_i be their oriented parallel transport in the same frame, so
+v_i.q_i is the normalized trace of the plaquette. Thus
+F(Y)=m^(-1) sum_i v_i.q_i is a single-cut, electric-center-neutral
+observable. With F_0=F-E_pi F and the stationary transfer M the
+preceding conditional variance calculation gives
+
+ <F_0,(I-M^2)F_0> = E Var(F(Y)|X)
+                    >= E Var(F(Y)|E) >= c/[m(1+b)^2].            (17)
+
+Reversibility gives the equality. Since |F|<=1, dividing by
+||F_0||^2 preserves this lower bound. It is a bound on the actual
+one-tick loss of this bare observable. More generally for deterministic
+real weights w_i in place of 1/m, the absolute lower bound is
+c sum_i w_i^2/(1+b)^2. The same proof works for a contractible loop
+closed along any prescribed path of retained links. The derivation provides no
+uniform lower bound on the same quotient for exp(-tH/2)F_0 as
+t increases. A low-energy tail can survive large one-tick loss in
+the initial state. For example, the normalized spectral measure
+(1/2) 1_[0,1](E) dE + (1/2) delta_(1/a) has initial two-tick loss
+at least (1-exp(-2))/2, yet G(t) is asymptotic to 1/(2t), with
+G(t+T)/G(t) tending to one for every fixed physical T>0. This last
+example tests the spectral inference only.

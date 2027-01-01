@@ -1,0 +1,32 @@
+import UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap
+
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.part_ge
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.part_pos
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.part_double
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.part_double_binary
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.loss_nonneg
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.short_nonneg
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.long_nonneg
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.two_clocks
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.step
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.terminal_bound
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.mass_pos
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.physical_rate
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.part_test
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.mixed_nonneg
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.trace_of_cubes
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.grid_losses
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.grid_direction
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.grid_first
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.grid_second
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.grid_third
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.grid_handoff
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.grid_half
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.grid_trace_test
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.truncation_loss
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.box_trace_test
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.gram_diag
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.moment_le_repeated
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.cutoff_bound
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.signal
+#print axioms UnifiedTheory.Clay.YangMills.WilsonThermalCubeGap.gap_from_small_cube

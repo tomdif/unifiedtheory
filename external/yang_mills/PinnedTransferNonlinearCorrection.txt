@@ -1,0 +1,225 @@
+THE FIRST NONLINEAR PHYSICAL-TRANSFER CORRECTION, WITH VACUUM SUBTRACTION
+2026-11-16. Analytical fixed-box result; not Lean formalized.
+Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Outcome and exact scope
+For every fixed pinned spatial box from PinnedPhysicalCollectiveMode.txt,
+the lowest global-color-singlet physical transfer energy has the expansion
+ Delta_n(beta)=Delta_n^0+d_n/beta+O_n(beta^(-3/2)),
+ Delta_n^0=4asinh(sqrt(lambda_n)/2).                       (1)
+There is no beta^(-1/2) term. The coefficient d_n is specified by the
+complete finite Gaussian/Hermite calculation below; it is not assumed
+positive. This also upgrades that note's fixed-n upper witness to the
+limiting lowest-singlet energy, using the full Gaussian invariant spectrum.
+No estimate uniform in n, finite numerical onset, or continuum lower
+mass bound follows from(1).
+
+For the one-site version of the SAME identity-exterior Wilson geometry,
+with three outgoing spatial links and no interior gauge vertex, the
+coefficient can be evaluated exactly:
+ Delta_1(beta)=2arcosh(2)+d_1/beta+O(beta^(-2)),
+ d_1=sqrt(3)/3-5/12-8sqrt(15)/135
+                        =-0.06882652169673968... <0.     (2)
+All nine spatial plaquettes and all three temporal plaquettes are
+included. This is an actual physical transfer asymptotic, not the
+Rayleigh quotient of an auxiliary diffusion. In this pinned example
+the first nonlinear correction LOWERS the singlet gap. A blanket claim
+that nonlinear terms necessarily increase the gap is therefore false.
+The example does not rule out nonperturbative mass generation at large
+distances and does not replace the periodic Yang--Mills construction.
+
+2. A uniform integrable bound at each fixed box size
+Use the exact anchored Haar reduction, the reduced boundary logarithms
+xi,eta, and temporal-gauge logarithms z of the preceding note. Let
+g=beta^(-1/2), used here only as a small expansion parameter. The full
+pinned slab action in principal log variables has a UNIQUE zero at
+(xi,eta,z)=(0,0,0) before rescaling. Its quadratic form is positive:
+ A2=(xi^T M xi+eta^T M eta)/4+||J(eta-xi)+Dz||^2/2
+summed over colors, with M>0 and D^T D>0.
+
+Compactness away from the unique zero and the positive Hessian near
+it imply a global finite-n bound on the unscaled slab action
+ S_slab(exp A,exp B,exp Z)>=kappa_n(||A||^2+||B||^2+||Z||^2),
+ kappa_n>0.                                             (3)
+Squared principal angles are continuous across their cut locus.
+Thus, after rescaling, the FULL integrand is bounded by an integrable
+Gaussian independent of g. This improves the crude polynomial-prefactor
+tail bound used in the preceding note by retaining the full slab action.
+It does not make kappa_n uniform in n.
+
+On |g(xi,eta,z)|<=delta_n, expand the exact quaternion words. By taking
+delta_n small enough, the action remainder and the derivatives needed
+for a finite Taylor expansion are bounded by fixed polynomials times
+exp[-c_n(|xi|^2+|eta|^2+|z|^2)]. On the complement, (3) gives a tail
+O_n(exp(-c_n/g^2)), even after any fixed polynomial factor. The same
+estimate handles the moving principal-coordinate domain. Integration
+over z and the two boundary variables therefore proves the expansion
+below in Hilbert--Schmidt, hence operator, norm with a genuine O_n(g^3)
+remainder. No logarithmic cutoff loss is needed at fixed n.
+
+3. The complete first two kernel coefficients
+Write the full slab Taylor series, with factorials included in A_j,
+ g^(-2) S_slab(exp(gJxi),exp(gJeta),exp(gz))
+                 =A2+g A3+g^2 A4+O(g^3|X|^5).
+The exact Haar Jacobian factors after the unitary boundary change are
+product_e sinc(g|xi_e|) sinc(g|eta_e|)
+                         *product_v sinc(g|z_v|)^2.
+Their second-order coefficient is -J2, where
+ J2=(||xi||^2+||eta||^2)/6+||z||^2/3.                    (4)
+These boundary norms are in the original reduced TREE coordinates;
+the electric quotient metric must not silently replace them.
+
+Multiply the rescaled actual operator by a fixed n-dependent scalar
+so its limiting Gaussian operator K0 has top eigenvalue1. This scalar
+is independent of g. The actual ground eigenvalue at nonzero g will
+still be divided out separately. The operator expansion is
+                  K(g)=K0+g K1+g^2 K2+O_n(g^3),         (5)
+where, writing E_z for the Gaussian conditional from A2 at fixed xi,eta,
+ K1(xi,eta)=-K0(xi,eta) E_z A3,
+ K2(xi,eta)=K0(xi,eta) E_z[A3^2/2-A4-J2].               (6)
+Thus the temporal gauge integral, quartic action, square of the cubic
+action, and Haar correction are all retained. The temporal integral
+is not normalized a second time. Equation(6) is for the actual kernel
+before its vacuum-eigenvalue normalization.
+
+4. Parity removes the half-power shift in the lowest singlet sector
+Let Rf(xi)=f(-xi). The Gaussian K0 commutes with R. The cubic A3 is
+odd under simultaneous(xi,eta,z)->-(xi,eta,z), while A4,J2 are even.
+Consequently RK1R=-K1 and RK2R=K2. All these operators preserve global
+color singlets. This parity is a coordinate involution, not a claim
+that arbitrary full Wilson fields are invariant under linkwise inversion.
+
+Let h0 be the normalized Gaussian ground state. The Gaussian transfer
+has oscillator eigenvalues product_j q_j^(N_j), with
+q_j=exp[-2asinh(sqrt(lambda_j)/2)], each mode carrying three colors.
+The vacuum is even. There is no degree-one global SU(2) singlet. The
+largest nonvacuum singlet eigenvalue is
+ r=q_*^2, q_*=max_j q_j,
+and its whole eigenspace E consists of even quadratic color contractions
+among the minimum-frequency spatial modes. If that frequency has
+multiplicity m, dim E=m(m+1)/2. All higher Hermite degrees have strictly
+smaller eigenvalue; the cluster is isolated at each fixed n.
+
+Hence <h0,K1h0>=0 and P_E K1 P_E=0, including degeneracies. This
+excludes a beta^(-1/2) shift of either the ground or the first singlet
+cluster. Odd singlets have Hermite degree at least3, so their K0
+eigenvalues are at most q_*^3<r. Define on that odd invariant space
+ R0=(1-K0)^(-1), Rc=(r-K0)^(-1).
+Both are bounded and positive for fixed n. No inverse physical gap
+has been set to a uniform constant.
+
+Expanding the eigenvector equation, first solving its component off
+the isolated cluster and then projecting back, gives
+ a0=<h0,K2h0>+<K1h0,R0 K1h0>,
+ B_E=P_E K2 P_E+P_E K1 Rc K1 P_E.                       (7)
+The ground eigenvalue is1+g^2 a0+O_n(g^3). The largest eigenvalue
+of the first singlet cluster is r+g^2 lambda_max(B_E)+O_n(g^3).
+The fixed spectral separation keeps other clusters below it for small g.
+Dividing these two ACTUAL eigenvalues and taking -log proves(1), with
+                    d_n=a0-lambda_max(B_E)/r.           (8)
+The term a0 is the vacuum correction; dropping it would not compute
+an excitation energy.
+
+Equations(6)--(8) are a finite calculation at fixed n. The kernels
+K1/K0 have degree at most3 in their boundary arguments. Thus K1h0
+has only degree-three odd-singlet Hermite components, and K1E has
+only odd-singlet degrees3 and5. Their resolvents in(7) require only
+these finite-dimensional spaces. K2 pairings are finite Gaussian
+moments of degree at most10. This specifies an executable coefficient
+calculation, rather than an unspecified infinite resolvent problem.
+Its size and small spectral denominators can grow with n. This note
+does not bound their cancellations or d_n uniformly in n.
+
+5. One-site Wilson box: complete geometry and absence of cubic terms
+The preceding anchored construction also makes sense for n=1. Its
+three target links U0,U1,U2 start at the same vertex. All other links
+are I, and there are no interior temporal gauge variables. The exact
+spatial action is
+ S_sp(U)=sum_(i<j)[1-Re(U_i U_j^-1)]+2sum_i[1-Re U_i],
+ tau(U,V)=sum_i[1-Re(V_i U_i^-1)].                        (9)
+The three first terms are central plaquettes; the six last terms are
+the boundary plaquettes. The three temporal terms are also retained.
+The spatial Hessian has diagonal4 and off-diagonal-1, with eigenvalues
+2 on the symmetric spatial mode and5 on its two orthogonal modes.
+The electric metric is I in this example.
+
+For vectors u,v put a=|u|^2,b=|v|^2,c=u.v. Direct quaternion multiplication
+gives the fourth-order coefficient of1-Re(exp(tu)exp(-tv)) as
+ D4(u,v)=-(a^2+b^2)/24-ab/4+(a+b)c/6
+        =-|u-v|^4/24-|u cross v|^2/6.                  (10)
+For1-Re exp(tu) it is -|u|^4/24. Every term in(9) is even under
+simultaneously t->-t. Thus A3=0, K1=0, and the kernel expansion has
+remainder O(g^4). The lowest singlet cluster is simple in this geometry.
+Equations(7)--(8) consequently have remainder O(beta^(-2)).
+
+6. Evaluate the fully normalized coefficient
+For the soft spatial mode define
+ omega=sqrt(3), q=2-sqrt(3), sigma=1/(2sqrt(3)).
+For either hard spatial mode define
+ omega_h=3sqrt(5)/2, q_h=(7-3sqrt(5))/2, sigma_h=1/(3sqrt(5)).
+Under the Gaussian stationary two-boundary law h0(x)K0(x,y)h0(y),
+each color of the soft pair(X,Y) has covariance
+ sigma[[1,q],[q,1]], independently of the other colors and hard modes.
+The excited polynomial is P(X)=|X|^2-3sigma, with
+ N=E P(X)^2=6sigma^2 and E P(X)P(Y)=q^2 N.
+
+Tilt this Gaussian law by exp(s|X|^2+t|Y|^2). In one color let its
+soft covariance entries be A(s,t),B(s,t),C(s,t). Hard modes are unchanged.
+The component covariances for the original three links are
+ a=A/3+2sigma_h/3, b=B/3+2sigma_h/3,
+ c_u=(A-sigma_h)/3, c_v=(B-sigma_h)/3,
+ c_t=C/3+2sigma_h q_h/3.
+For three-color Gaussian vectors with component covariances(a,b,c),
+ Wick's formula gives
+ J(a,b,c)=E D4=-15(a^2+b^2)/24-(9ab+6c^2)/4
+                                      +15(a+b)c/6,
+ I(a)=E[-|u|^4/24]=-15a^2/24.
+It follows from the FULL slab and boundary Haar factor that the tilted
+expectation F=E_tilt(K2/K0) is
+ F(A,B,C)=-[3J(a,a,c_u)+6I(a)+3J(b,b,c_v)+6I(b)]/2
+                            -3J(a,b,c_t)-3(a+b)/2.     (11)
+The last term is the Haar correction, not an action term.
+
+The tilt normalizer has first derivatives3sigma and mixed derivative
+9sigma^2+6sigma^2 q^2 at s=t=0. Therefore
+ E[(K2/K0)P(X)P(Y)]=q^2 N F(0,0)+partial_s partial_t F(0,0).
+The vacuum F(0,0) cancels in(8), giving
+              d_1=-F_st(0,0)/(6sigma^2 q^2).            (12)
+Here F(0,0) means A=B=sigma,C=sigma q in(11).
+
+For reproducibility, the soft covariance derivatives are
+ (A_s,B_s,C_s)=2sigma^2(1,q^2,q),
+ (A_t,B_t,C_t)=2sigma^2(q^2,1,q),
+ (A_st,B_st,C_st)=(8sigma^3q^2,8sigma^3q^2,
+                                      4sigma^3q(1+q^2)).
+Substitute them into the quadratic polynomial(11) and then(12). This
+gives exactly d_1 in(2). The Haar contribution alone is2sqrt(3)/9;
+the action contribution is sqrt(3)/9-5/12-8sqrt(15)/135. Their sum
+is negative. Exact rational enclosures of sqrt(3),sqrt(15) certify
+                 -0.068827 <d_1< -0.068826.
+
+7. Consequence for the proposed mass mechanism
+The actual lowest singlet receives no half-power correction, and its
+first full correction in the explicit one-site model is negative.
+Thus neither a positive quartic term picked from a larger calculation
+nor a local Haar contribution by itself establishes a mass increase.
+The complete excited-state correction and the vacuum correction must
+both be controlled. In larger boxes cubic mixing is also present.
+
+This is a fixed-volume perturbative calculation. It neither determines
+the sign of every d_n nor controls the long-distance interacting regime.
+The one-site geometry has no four-variable spatial plaquette and no
+interior temporal gauge variable. Its coefficient tests the complete
+normalization and blanket sign assumptions; it is not a bulk coefficient.
+A uniform physical lower bound would require control as the box and
+cutoff vary together, beyond the isolated finite-box expansion proved
+here. The sought common-rate imaginary-time decay remains unproved.
+
+8. Verification
+scripts/probe_yang_mills_pinned_correction.py checks full quaternion
+slab Taylor coefficients, their parity and Haar factors, the complete
+one-site plaquette inventory, exact symbolic evaluation and a rational
+sign certificate, and an independent Wick-moment contraction using
+the full18-dimensional two-boundary Gaussian law. Finite comparison
+matrices test the degenerate parity/resolvent perturbation formula.
+No finite-beta Wilson spectrum, continuum mass, or Lean proof is claimed.

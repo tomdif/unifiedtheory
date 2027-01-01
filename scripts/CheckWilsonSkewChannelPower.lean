@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonSkewChannelPower
+
+#print axioms UnifiedTheory.Audit.WilsonSkewChannelPower.conditional_variance
+#print axioms UnifiedTheory.Audit.WilsonSkewChannelPower.trace_loss
+#print axioms UnifiedTheory.Audit.WilsonSkewChannelPower.rank_rate
+#print axioms UnifiedTheory.Audit.WilsonSkewChannelPower.partial_sum_cost
+#print axioms UnifiedTheory.Audit.WilsonSkewChannelPower.fill_budget
+#print axioms UnifiedTheory.Audit.WilsonSkewChannelPower.paired_variance
+#print axioms UnifiedTheory.Audit.WilsonSkewChannelPower.entropy_coefficient
+#print axioms UnifiedTheory.Audit.WilsonSkewChannelPower.single_row
+#print axioms UnifiedTheory.Audit.WilsonSkewChannelPower.copied_letter
+#print axioms UnifiedTheory.Audit.WilsonSkewChannelPower.event_cost
+#print axioms UnifiedTheory.Audit.WilsonSkewChannelPower.bound_exponent

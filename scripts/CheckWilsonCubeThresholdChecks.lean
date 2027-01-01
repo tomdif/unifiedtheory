@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonCubeThresholdChecks
+
+#print axioms UnifiedTheory.Audit.WilsonCubeThresholdChecks.one_square
+#print axioms UnifiedTheory.Audit.WilsonCubeThresholdChecks.two_squares
+#print axioms UnifiedTheory.Audit.WilsonCubeThresholdChecks.pair_compare
+#print axioms UnifiedTheory.Audit.WilsonCubeThresholdChecks.gram_bound
+#print axioms UnifiedTheory.Audit.WilsonCubeThresholdChecks.time_charge
+#print axioms UnifiedTheory.Audit.WilsonCubeThresholdChecks.critical_positive
+#print axioms UnifiedTheory.Audit.WilsonCubeThresholdChecks.coercive
+#print axioms UnifiedTheory.Audit.WilsonCubeThresholdChecks.tail
+#print axioms UnifiedTheory.Audit.WilsonCubeThresholdChecks.variance_to_dissipation
+#print axioms UnifiedTheory.Audit.WilsonCubeThresholdChecks.table_row

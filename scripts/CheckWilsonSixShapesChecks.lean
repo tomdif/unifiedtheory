@@ -1,0 +1,25 @@
+import UnifiedTheory.Audit.WilsonSixShapesChecks
+
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.normalize
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.tv_margin
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.affinity_square
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.affinity_margin
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.curvature_cost
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.cosines
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.pressure_bound
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.slope_cost
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.short_step
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.short_error
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.variance_collar
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.linear_row
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.quadratic_row
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.linear_impossible
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.quadratic_impossible
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.scaled_recurrence
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.posterior_covariance
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.posterior_bound
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.entropy_lag
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.affinity_split
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.midpoint_cancel
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.clipped_traces
+#print axioms UnifiedTheory.Audit.WilsonSixShapesChecks.logarithmic_exponent

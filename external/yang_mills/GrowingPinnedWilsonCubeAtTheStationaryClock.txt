@@ -1,0 +1,221 @@
+Stationary endpoint contraction for a growing pinned SU(2) Wilson cube
+
+1. The original transfer and the clock
+
+Use exactly the pinned geometry of PinnedPhysicalCollectiveMode.txt.
+The free spatial links are (x,mu) with x in {0,...,R-1}^3 and all
+three outgoing directions. Include EVERY spatial plaquette touching a
+free spatial link. Integrate the temporal gauge links at I={1,...,R-1}^3;
+the exterior temporal links are identity. Initially take identity spatial
+exterior. Work on the Hilbert space invariant under the gauges at I. The
+transfer kernel before its Haar integrations is the positive weight
+
+ exp[-b Phi(U,V,g)],  Phi=[S_sp(U)+S_sp(V)]/2+tau(U,V,g),
+ tau=sum_(e=(x,y)) [1-Re(g_x V_e g_y^(-1) U_e^(-1))].
+
+The raw transfer K is positive semidefinite by the central SU(2)
+electric convolution and the anchored gauge projection. Let lambda_0
+be its largest eigenvalue and h its positive normalized eigenfunction.
+The stationary spatial-cut process has density h^2 against slice Haar
+and transition K(x,y)h(y)/(lambda_0 h(x)). Thus the maximal correlation
+of its two cuts j ticks apart is exactly (lambda_1/lambda_0)^j. The same
+statement holds on the global-conjugation-invariant space using its
+first nonvacuum eigenvalue. This permits arbitrary square-integrable,
+including rare or regulator-dependent, observables of either endpoint.
+It specifies the Perron endpoint weights in the joint distribution.
+
+For R=floor(b^(1/1000)) the actual stationary two-cut result at j=R is
+
+ limsup_(b->infty) rho_all(R)     <= exp(-pi sqrt(2)/5) < 0.412,
+ limsup_(b->infty) rho_singlet(R) <= exp(-2 pi sqrt(2)/5) < 0.170. (1)
+
+Here all means all anchored-gauge-invariant functions. The second
+space also requires invariance under global conjugation. Its observables
+can be written using rooted Wilson holonomies and the identity exterior.
+Replacing j by ceil(A R), with fixed A>0, multiplies both exponents by A.
+The bounds are in lattice ticks on this pinned cross section, not on
+an ambient spatial torus of fixed physical size.
+
+2. Uniform control of the reduced variables on the whole compact group
+
+Fix the tree edges (v-e_1,1) for v in I using axial chains from the
+x_1=0 face. This removes exactly |I| links on each slice with unit Haar
+Jacobian: sequentially change tree links to vertex gauges, then translate
+the remaining links at their two ends. Denote the reduced links by c,d
+and the included gauge variables between cuts by g. The number r of
+reduced links and the number of included g variables are both O(R^3).
+Write angle for the SU(2) geodesic distance from identity, in [0,pi].
+
+Every reduced chord is conjugate to a holonomy of a closed walk of
+length <=C R in the identity-extended spatial lattice. Join the ends
+of the chord through their tree chains to anchors and connect the two
+anchors by exterior identity links. Any anchor at x_mu=0 can leave
+through its incoming negative-mu exterior link, and an outer endpoint
+at x_mu=R can leave through its outgoing exterior link. Outside the
+cube these paths can be connected in O(R) steps along an enclosing
+rectangular surface. Tree links themselves are identity in this gauge.
+A closed lattice word of length l can be filled with <=l^2 elementary
+faces with multiplicities: commute steps of different coordinate
+directions past each other, then cancel the inverse steps on each axis.
+Each interchange contributes a conjugated unit plaquette. Faces away
+from the target links have price zero. By the group triangle inequality
+and angle(p)^2<=(pi^2/2) price(p), even if the same face recurs,
+
+  angle(c_e)^2 <= C R^4 S_sp(c),    sum_e angle(c_e)^2 <= C R^7 S_sp(c).
+
+On the tree temporal kinetic terms are exactly price(g_x g_y^(-1)).
+The one-dimensional anchored paths and Cauchy-Schwarz therefore give
+sum_v angle(g_v)^2 <= C R^2 tau. The lines are disjoint. Together these
+estimates give a global lower bound c_abs R^(-7) times the sum of all
+squared principal logarithms of c,d,g in Phi. No restriction to a
+small chart and no exclusion of noncentral or near-antipodal fields
+has been made. At identity its quadratic Taylor polynomial Q satisfies
+the same lower bound by scaling. It also satisfies Q(X)<=C||X||^2,
+since each face word has at most four variables and each variable
+participates in only a bounded number of words.
+
+3. Relative operator-norm comparison with a dimension-growing Gaussian
+
+In reduced Haar coordinates send c,d,g to their principal logarithms
+scaled by sqrt(b), denoted x,y,z, and put X=(x,y,z). The negative real
+group element, at which one principal chart is ambiguous, is Haar-null.
+Apply the square root of the exact Haar chart density at both endpoints
+as a unitary change of Hilbert space, extending by zero outside the
+principal balls. Multiply K by the common factor (2 pi^2 b^(3/2))^(r+|I|).
+Its rescaled kernel is the z-integral of exp(-b Phi) times endpoint sinc
+factors and gauge sinc-squared factors, all between zero and one on
+these balls. The comparison G on the full Euclidean endpoint spaces
+has kernel int exp(-Q(x,y,z)) dz, with these same Lebesgue conventions.
+
+Take B=b^(1/16). When ||X||<=B, Taylor's theorem gives
+
+   |b Phi-Q| <= C B^3/sqrt(b),   |log(Haar factors)| <= C B^2/b.
+
+The constants are dimension independent: the third-order remainders
+sum at most C sum_face(sum_incident |X_i|)^3<=C sum_i |X_i|^3, because
+all incidences are uniformly bounded. The Haar estimate is the sum
+of the individual logarithmic sinc bounds. Thus the absolute difference
+of the two inside-ball kernels is bounded pointwise by C b^(-5/16) G.
+For any complex endpoint tests f,g this bounds the form by
+C b^(-5/16)<|f|,G |g|>, hence its operator norm by C b^(-5/16)||G||.
+There is no use of the Hilbert-Schmidt norm of the full Gaussian in
+this relative interior error.
+
+For either outside-ball kernel the global lower bound of section 2
+shows that its absolute integrand is bounded by
+
+   exp[-c R^(-7) B^2] exp[-c R^(-7)(||x||^2+||y||^2+||z||^2)].
+
+Integrating in z and taking the Hilbert-Schmidt norm in x,y gives
+at most exp[-c R^(-7) b^(1/8)+C R^3 log(2R)] for EACH of these two
+tails, also after extension by zero for the compact kernel. To lower
+bound ||G||, test the unit L^2 indicator of [-1,1] in every endpoint
+coordinate, and restrict every z coordinate to the same interval.
+There Q<=C R^3. The Haar constants have already been removed, and all
+box volumes here are at least one. This proves ||G||>=exp(-C R^3).
+At the stated R, R^(-7) b^(1/8) grows as b^(0.118), whereas R^3 log R
+is O(b^(0.003) log b). The outer errors divided by ||G|| are smaller
+than any inverse power of b. For the rescaled true transfer Khat,
+
+                       ||Khat-G|| <= C b^(-5/16) ||G||.           (2)
+
+The unitaries, charts and cutoffs commute with global conjugation
+at identity exterior. The positive top eigenfunctions of both operators
+are singlets. All estimates are uniform along this growing-box sequence.
+
+4. The physical quotient Maxwell eigenvalue has a Dirichlet floor
+
+Let C denote the full spatial curl on the target links (extended by
+zero elsewhere), D the differential of vertex potentials supported on
+I, and J tree-chord insertion with zeros on tree links. The Gaussian
+electric integration uses Pi=1-D(D*D)^(-1)D*. Its spatial and kinetic
+matrices are M=J* C* C J and W=J* Pi J, respectively, as obtained by
+integrating z in Q. Pi J maps bijectively onto ker D*: every cochain
+is uniquely made tree-zero by an interior gradient. Since CD=0 the
+least eigenvalue of W^(-1/2) M W^(-1/2) is the minimum of
+||Ca||^2/||a||^2 over nonzero a in ker D*.
+
+Split a=a_R+a_B orthogonally by disjoint edge sets. For component mu,
+the relative edges of a_R have longitudinal bases 0,...,R-1 and both
+transverse coordinates in 1,...,R-1. All other target edges have at
+least one transverse coordinate zero. For each such a_B edge choose
+one zero transverse coordinate nu and the outer munu face immediately
+below it. Its curl consists of that single target edge; these chosen
+faces are distinct since each has only one target edge. Thus
+||a_B||<=||Ca||. The two endpoints of each a_B edge miss I, so a_R
+remains co-closed on the interior vertices.
+
+The relative curl d1 is the usual differential of the tensor product
+of three Dirichlet interval cochain complexes. Its munu faces have
+both longitudinal indices in 0,...,R-1 and the remaining coordinate
+interior. Extending tangential boundary edges by zero gives exactly
+these relative curls. There can be cross terms in Ca. The needed
+one-sided estimate follows by the triangle inequality:
+
+   ||d1 a_R|| <= ||Ca||+||C a_B|| <= 5||Ca||,
+
+since the full spatial curl has row and column absolute sums <=4.
+On one Dirichlet interval the gradient d maps R-1 interior vertex
+values to R edge values. The lowest eigenvalue of d*d is
+4 sin^2(pi/(2R)); dd* is nonnegative. On component mu of 1-forms
+the relative Hodge Laplacian is dd* along mu and d*d in both transverse
+coordinates: the mixed terms in d0 d0*+d1* d1 cancel by the alternating
+signs of the incidence differential. Hence its lower bound is
+8 sin^2(pi/(2R)). As d0* a_R=0, we obtain
+
+  lambda_min >= 8 sin^2(pi/(2R))/[25+8 sin^2(pi/(2R))].           (3)
+
+In the reduced Gaussian kernel the change W^(1/2) and spatial mode
+diagonalization give, in each color and mode, a Mehler kernel with
+diagonal coefficient 1+lambda/2 and cross coefficient one. Its ratio
+of successive eigenvalues is q(lambda)=exp[-2 asinh(sqrt(lambda)/2)].
+This follows either by elementary Hermite integration or section 5
+of PinnedPhysicalCollectiveMode.txt. All single-quantum modes transform
+as color vectors. A color-singlet first excited ratio is therefore
+q(lambda_min)^2: the centered squared norm of the lowest vector mode
+attains it and no single-quantum state is a singlet. In the full
+anchored-invariant space the first ratio is q(lambda_min). By min-max
+and (2) the actual first ratios on either space differ from these by
+O(b^(-5/16)). Since R b^(-5/16)->0 and (3) gives
+liminf R 2 asinh(sqrt(lambda_min)/2)>=pi sqrt(2)/5, exponentiation
+over R steps proves (1).
+
+5. A static near-flat spatial exterior
+
+The first bound of (1) also holds uniformly when a time-independent
+choice of exterior gauge makes every participating spatial exterior
+link have angle <= b^(-1/2+1/64), with the exterior temporal links
+still identity. These hypotheses include noncommuting spatial boundary
+data. They are stronger than a bound on the sum of exterior plaquette
+prices. The transfer remains symmetric, and global conjugation need not
+be a symmetry for a fixed noncentral exterior.
+
+Let eta denote the vector of its scaled exterior logs. The relevant
+links number at most C R^3, so ||eta||^2<=C R^3 b^(1/32). Replacing
+the exterior letters of any plaquette by identity moves its holonomy
+by at most the sum of the participating exterior chord lengths.
+The squared-chord inequality yields Phi_eta>=Phi_flat/2-C||eta||^2/b,
+uniformly over all compact interior links. Its joint quadratic limit
+satisfies the analogous bound by the Euclidean square inequality.
+Thus each outer estimate of section 3 pays an extra exp(C||eta||^2),
+still negligible compared with exp[-c b^(0.118)]. The Gaussian top
+lower bound pays the same extra factor on the trial box. Inside, use
+the Taylor joint tuple (x,y,z,eta); its norm is <=2B at large b, and
+all face-incidence constants still hold. The relative comparison (2)
+therefore persists for the Gaussian with its prescribed exterior logs.
+
+The magnetic part of this Gaussian has the same affine term on both
+ends: it is proportional to ||C J x+f_eta||^2+||C J y+f_eta||^2.
+Translation of x,y by the common least-squares minimizer removes both
+linear terms; its residual is a scalar. The temporal quadratic form
+uses J(y-x) and is unchanged by this translation. Its normalized
+spectrum is consequently the same as in section 4. This proves the
+claimed full-space contraction under these static near-flat conditions.
+
+For either exterior class, (1) controls the actual Perron process in
+the pinned cube. An arbitrary separate reweighting of its two time
+walls changes both marginal norms in the definition of maximal
+correlation. Equation (2) does not control that new normalization.
+Nor has this argument shown that the conditioned exteriors of the
+homogeneous four-dimensional Wilson lattice meet the static hypotheses.
+These two steps intervene before an application to the physical gap.

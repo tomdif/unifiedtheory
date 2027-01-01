@@ -1,0 +1,208 @@
+Root orientation in a full spatially periodic Wilson slab
+19 November 2026. Unrestricted compact spatial fields; coherent endpoint cuts.
+
+Take a spatial (Z/RZ)^3 torus, R=floor(b^(1/1000)), an open slab of R
+ticks and epsilon=b^(-1/3). Prescribe bottom and top links constant in
+each direction, B_i=exp(epsilon Y_i/R), B'_i=exp(epsilon Y'_i/R), i=1,2,3.
+The imaginary quaternion triples Y,Y' range over any fixed bounded set.
+Use Haar probability, price s(q)=1-Re(q)=|q-1|^2/2, and the usual half
+spatial magnetic weights at the two ends. The temporal links are integrated.
+No spatial guards, tube restrictions, conditioning on small intermediate
+links, or twist in a spatial direction are imposed. This is a different
+integral from the constrained multi-cell event in
+CoherentBoundaryMatrixKernelInWilsonTheory.txt §5.
+
+1. Exact root resolution and the Gaussian orientation cost
+
+Set temporal gauge by starting from the identity gauge on the bottom
+and successively absorbing the temporal links into the spatial fields.
+The resulting independently integrated top vertex gauges are h_x; its
+spatial wall is T_i(x)=h_x B'_i h_(x+i)^(-1). Fix one spatial root o
+and write h=h_o, h_x=k_x h, k_o=1. Haar factorizes as dh times the
+product dk_x, x distinct from o. All other temporal-tree gauges have
+Haar volume one. Let Z_b(h;Y,Y') denote the resulting raw integral
+over k and the unrestricted intermediate spatial fields U_(t,x,i); the
+true gauge-projected two-wall kernel is its Haar integral in h. Write
+Z_b^0=Z_b(1;0,0), which is independent of the root value at these flat
+walls. Endpoint-independent electric normalizations cancel in ratios.
+
+Put V_i=h B'_i h^(-1), d_i=log(B_i^(-1)V_i) and
+
+  A(h)=(b R^2/2) sum_i |d_i|^2,
+  D(h)^2=sum_i |Y_i-Ad_h Y'_i|^2,    d_*^2=min_h D(h)^2.
+
+Uniformly in h and the indicated bounded triples, the full Wilson integral
+obeys
+
+  Z_b(h;Y,Y')/Z_b^0 = exp[-A(h)] [1+O(b^(-1/10))]
+                     = exp[-D(h)^2/(2 epsilon)] [1+O(b^(-1/10))].    (1)
+
+Constants throughout may depend on the fixed bound on the triples. For
+the last equality, the exponential map of the round three-sphere on the
+ball of radius O(epsilon/R) and its inverse have Lipschitz distortions
+1+O((epsilon/R)^2), by their radial and tangential stretch factors.
+Thus the two exponents differ by O(b epsilon^4/R^2)=O(epsilon/R^2).
+Equation (1) estimates even orientations with exponentially small raw
+weight relative to Z_b^0. Its error is not small enough to identify an
+order-epsilon potential in a product of 1/epsilon cells.
+
+2. Based winding and a uniform lower bound on excess action
+
+There is a short way to remove very distant orientations if only an
+absolute comparison to Z_b^0 is required. At the root wrap one straight
+loop around spatial direction i. Its bottom and top products are exactly
+exp(epsilon Y_i) and h exp(epsilon Y'_i) h^(-1). The difference of these
+products has chord at most R sqrt(2S), where S is total original action
+without b: successive products telescope over the R time ticks and R
+spatial edges of the periodic ribbon, followed by Cauchy--Schwarz.
+The inverse of exp is uniformly Lipschitz on these two small vectors.
+Therefore bS>=c D(h)^2/(epsilon R^2). When D(h)>b^(1/100)sqrt(epsilon)
+the right side exceeds c b^(0.018). Integrating trivial Haar volume and
+testing the flat denominator on radius b^(-1/2) balls gives relative
+weight at most exp[-c b^(0.018)+C R^4 log b]. This coarse argument does
+not control the smaller logarithmic angular window.
+
+For the relative estimate use quaternion R^4 chord coordinates. Let
+L_i z=B_i^(-1) z B'_i, a fixed orthogonal map with ||L_i-I||<=C epsilon/R.
+Each temporal kinetic path, viewed as a vector sequence in ordinary R^4,
+has the exact bridge decomposition
+
+ b S_time = b/(2R) sum_(x,i) |h_(x+i)-L_i h_x|^2
+                 + (b/2) sum_(t,x,i) |delta_t (U_t-E_t)|^2,       (2)
+
+where E_t=(1-t/R)B_i+(t/R)T_i(x) is its Euclidean chord interpolant.
+The equality follows by orthogonality to a linear path for variations
+vanishing at both ends. E_t need not belong to the group. Use the real
+mean hbar of the vertex quaternions and htilde=h_x-hbar. The first sum
+splits exactly as R^3 sum |(I-L_i)hbar|^2 plus the same edge form for
+htilde, since the latter has zero spatial sum. For R large the second
+form is >=c L^2, L^2=sum |h_(x+i)-h_x|^2. In fact the triangle inequality
+in cochain norm and the ordinary torus Poincare bound ||htilde||<=CR L
+give ||(tau_i-L_i)htilde||_(all i) >= L-C epsilon L. Also
+max_x |h_x-h_o|<=C sqrt(R)L by a path of length <=3R. Comparing hbar
+to h in the three mean terms, the possible negative cross term after
+multiplication by b/(2R) is at most C b epsilon^2 sqrt(R) L. Young's
+inequality absorbs it into half the nonconstant-mode form at a remaining
+cost C b epsilon^4 R^2=o(1). We obtain on EVERY compact configuration
+
+ b S >= A_ch(h) + c(b/R)L^2 +(b/2)||delta_t(U-E)||^2 - C epsilon R^2,
+ A_ch(h)=(b R^2/2) sum_i |B_i-V_i|^2.                             (3)
+
+Here |A_ch-A|<=C b epsilon^4/R^2 by the chord-angle expansion. No magnetic
+lower bound beyond positivity was used.
+
+3. Expansion on the full excess-action region
+
+Discard bS>A_ch+b^(1/25) for the upper integral. Since all raw Haar
+volumes are one its absolute contribution is <=exp(-A_ch-b^(1/25)).
+For scale, Z_b^0>=exp(-C R^4 log b) by restricting every free variable
+to a radius b^(-1/2) cap. This additive remainder therefore costs a
+superpolynomially small FRACTION of exp(-A(h)) Z_b^0, even if A is large.
+
+On the remaining region set P_(t,i)=B_i exp(t d_i/R). The following
+principal logarithms have the uniform bounds
+
+ x_t=sqrt(b) log(P_t^(-1) U_t),     z_x=sqrt(b) log k_x,
+ ||x||+||z||<=C R^(5/2) b^(1/50)<=b^(.024)                         (4)
+
+at large b. Indeed (3) gives L<=C sqrt(R/b)b^(1/50) and
+||delta_t(U-E)||<=C b^(-1/2)b^(1/50). The time Poincare inequality
+gives ||U-E||<=R||delta_t(U-E)||. The spatial path bound gives
+||k-I||<=C R^2 L. From T_i=k_x V_i k_(x+i)^(-1),
+||T-V||<=C[L+(epsilon/R)||k-I||]<=C L since epsilon R=o(1).
+Replacing actual top T with V in E_t thus costs at most C sqrt(R)L in
+full space-time norm. The geodesic P_t differs from the Euclidean line
+between B_i and V_i by <=C(epsilon/R)^2 per link, hence by <=C sqrt(epsilon)
+in the scaled space-time norm. The bounds show pointwise closeness, so
+a uniform local inverse logarithm proves (4), also for both actual ends.
+
+Take intermediate x and nonroot z as free variables. The bottom x_0=0.
+The linearized top is x_R^lin(x,i)=z_x-z_(x+i), with z_o=0. The exact
+top logarithm differs in ell^2 by at most
+
+    C[(epsilon/R)||z||+b^(-1/2)||z||^2],                         (5)
+
+by multiplying exp(Ad_(V_i^-1) z_x/sqrt(b)) exp(-z_(x+i)/sqrt(b)).
+Define the positive real quadratic form
+
+ Q(x,z)=(1/2)||delta_t x||^2 + (1/2) sum_t w_t ||d_sp x_t||^2,
+
+using the linearized end x_R^lin above and the usual w_t=1 in the
+interior, 1/2 at either end. Then uniformly on (4),
+
+                        bS = A(h)+Q(x,z)+O(b^(-1/10)).             (6)
+
+Here are explicit error controls, also valid for a small real Gaussian
+sublevel in the lower bound. Put X=1+||x||+||z||. The scaled logs of
+temporal plaquettes have linear terms sqrt(b)d_i/R+delta_t x, up to an
+ell^2 error <=C[(epsilon/R)X+b^(-1/2)X^2], including (5). This follows
+by expanding exp(-x_t/sqrt(b)) exp(d_i/R) exp(x_(t+1)/sqrt(b)); if the
+two x's vanish the expansion is exact. The space-time norm of the first
+constant term is O(b^(1/6)), so multiplying the error by the linear norm
+still gives o(b^(-1/10)) on the specified X-bound. Its cross with delta_t
+x vanishes exactly: the sum over time and space telescopes to the sum of
+a periodic spatial difference at the top. Its square gives A(h).
+Spatial plaquette logs have linear terms d_sp x and error in ell^2 at
+most C[sqrt(epsilon)+(epsilon/R)X+b^(-1/2)X^2]. Indeed each P_t is
+spatially homogeneous, all its links are O(epsilon/R) from one, and its
+commutator is O((epsilon/R)^2). Rotating the linear terms by these links
+costs O((epsilon/R)X); bounded face incidences control the quadratic
+remainders. The norm of the scaled homogeneous commutators over all
+faces is O(sqrt(b) epsilon^2)=O(sqrt(epsilon)). Multiplication by
+O(X+1) again leaves o(b^(-1/10)). Finally 1-cos(v)=v^2/2+O(v^4) adds
+at most C b^(-1)(b^(1/6)+X)^4=O(epsilon). The logarithmic Haar Jacobian
+relative to its value at zero is O(b^(-1)X^2). These bounds prove (6)
+and the analogous multiplicative comparison of the Haar integrands.
+
+The Euclidean Gaussian with density proportional to exp(-Q) is
+nondegenerate: Q=0 forces all x_t=0 by their temporal differences and
+bottom wall, then the top gradient and z_o=0 force z=0. Write J_b for
+the product of the constant Haar Jacobians after scaling by sqrt(b).
+It has the same value for all h,Y,Y'. The upper estimate from (6) is
+(1+O(b^(-1/10))) exp(-A) J_b int exp(-Q) plus the preceding tail.
+For the lower estimate restrict the linear variables to Q<=b^(3/100).
+They obey ||x||+||z||<=C R^(5/2) sqrt(Q): time Poincare controls the
+intermediate x, the last gradient has norm <=sqrt(2RQ), and the anchored
+path bound controls z. Thus the principal charts are injective on this
+sublevel and the same Taylor estimates apply there, independently of the
+initial truncation. The sublevel covers all but exp[-c b^(.03)] of the
+Gaussian mass by its squared-norm exponential moment in O(R^4) linear
+dimensions. At flat walls these two estimates identify Z_b^0 with
+(1+O(b^(-1/10))) J_b int exp(-Q), using its crude cap lower to absorb
+the absolute tail. This proves (1).
+
+4. The normalized conditional law of the root rotation
+
+By (1) its density is uniformly 1+O(b^(-1/10)) times exp(-D(h)^2/(2
+epsilon)) normalized against actual Haar dh. Put V(h)=D(h)^2-d_*^2.
+The adjoint action of a unit quaternion is quadratic in its four real
+coordinates. Therefore V is a nonnegative quadratic form on S^3, after
+subtracting its lowest eigenvalue times |h|^2. In coordinates along one
+lowest eigenvector and its orthogonal complement, V=v^T A v for a 3 by 3
+matrix A>=0. Under Haar write v=r n with n uniform on S^2 independent of
+r and radial density proportional to r^2/sqrt(1-r^2), 0<=r<=1.
+For each t>=0,
+
+ integral_0^1 r^2 exp(-t r^2)/sqrt(1-r^2) dr is comparable to
+                         (1+t)^(-3/2).
+
+The lower follows by restricting to r<=min(1/2,1/sqrt(1+t)); for the
+upper split at 1/2 and integrate a Gaussian near zero and an exponential
+tail against the integrable endpoint singularity. At fixed n this proves
+that halving the inverse-temperature coefficient on V can increase the
+angular partition by at most a universal constant, including zero
+eigenvalues. Markov's exponential inequality and (1) now give
+
+ Pr[V(h)>epsilon L | the two true coherent spatial walls]
+                   <= C exp(-L/4),  L>=0.                         (7)
+
+No inverse power of epsilon or nondegeneracy of the minimizing orbit
+enters (7). If d_*=O(sqrt(epsilon)), it excludes D(h)>sqrt(epsilon)
+(log b)^C up to exp(-c(log b)^(2C)) for any C>0. If d_*>0 is fixed,
+that absolute angular window is empty for large b; (7) correctly prices
+the excess above the best attainable rotation. Relative to the flat
+kernel the whole amplitude in this latter case contains the small
+factor exp(-d_*^2/(2 epsilon)). The wall data are specified points in
+the finite-cutoff configuration space. These bounds concern original
+unrestricted bulk integration at these walls, without identifying their
+weight in a physical stationary state or proving a continuum mass gap.

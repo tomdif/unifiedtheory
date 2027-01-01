@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonStrongGaugeChecks
+
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.kernel_mixture
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.gauge_filter
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.positive_link
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.overlap_fraction
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.mean_residual
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.positive_compression
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.comparison_ratio
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.gauge_decay
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.polynomial_error
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.conditional_error
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.covariance_loss
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.drift_loss
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.product_hoelder
+#print axioms UnifiedTheory.Audit.WilsonStrongGaugeChecks.energy_exponent

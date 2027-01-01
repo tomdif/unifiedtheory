@@ -1,0 +1,187 @@
+One separated-time step of the compact Wilson shear and its conformal
+endpoint test
+20 November 2026
+
+Use the continuum and local translation Ward hypotheses of
+CompactDiagonalStressTestForTheWilsonGap.txt. Let K be the connected
+positive-time heat of its compactly spatially smeared shear, with a
+real radial bump of nonzero integral. Its energy edge is the timelike
+spin-two threshold m2. The earlier Ward argument gives m2/3500 <= m
+<= m2 for the full physical mass threshold m. The results below apply
+to the calibrated physical observable at fixed positive separations.
+They do not assume convergence of a cutoff Taylor series in its
+thermodynamic or continuum limit.
+
+1. Two separated observations fix the endpoint and its derivative
+
+Fix physical t0,tau>0, set K_n=K(t0+n tau), and use the positive
+finite measure nu obtained by weighting the energy measure of K by
+exp(-t0 E) and mapping E to q=exp(-tau E). There is no connected
+vacuum atom. Let
+
+   d_n=K_n-2K_(n+1)+K_(n+2) = int q^n(1-q)^2 nu(dq),
+   W(z)=sum_{n>=0} d_n z^n = int (1-q)^2/(1-zq) nu(dq).            (1)
+
+The sum and the integral agree at least for |z|<1 and extend to z=1
+by monotone convergence. W(1)=K_0-K_1. Moreover W'(1-)=K_1, even if
+there are energies arbitrarily close to zero. These are the zeroth
+and first moment identities in (1) and use no inverse-energy bound.
+With u(x)=W(1)-W(1-x), define s(u(x))=u(2x) near x=0. Then u(0)=0,
+u'(0+)=K_1>0, u is increasing and concave, and s'(0+)=2.
+
+For this shear the single remaining endpoint criterion is
+
+          s real analytic at zero   iff   m2>0   iff   m>0.         (2)
+
+Indeed let X=q/(1-q). The kth Taylor coefficient of W at 1, if
+finite, is int (1-q) X^k nu(dq). With a positive gap, these
+coefficients have convergence radius exp(tau m2)-1; u and its local
+inverse are analytic. Conversely suppose s is analytic. Its local
+analytic inverse phi has derivative 1/2. Choose 1/2<c<1/sqrt(2);
+on a small complex disk |phi(v)|<=c|v|. The functions 2^n phi^(iter n)
+converge locally uniformly, since successive differences are bounded by
+C(2c^2)^n |v|^2. Their limit L satisfies L'(0)=1 and L(s(v))=2L(v).
+The ratio L(u(x))/x is invariant under doubling and tends to K_1 as
+x decreases to zero. Hence u(x)=L^(-1)(K_1 x) near zero. Positivity
+and monotone convergence at 1 give the above Taylor coefficients of W.
+Their nth root tends to the essential supremum of X under (1-q)nu, by
+the elementary L^p limit. A positive radius therefore forces q to stay
+below 1 on the spectral support. The clock and endpoint in (1) require
+no projection onto a plane of exactly fixed spatial momentum.
+
+2. What each finite differentiability estimate actually buys
+
+For an integer k>=2 one has, at the one-sided endpoint,
+
+    s is C^k   iff   int_(0,1] E^(1-k) dmu_K(E) < infinity .        (3)
+
+Here mu_K is the unbuffered positive energy measure. The condition is
+exactly finiteness of I_k=int (1-q)X^k nu(dq), since at E=0 one has
+1-q~tau E and q->1; high energies are buffered. It implies C^k for
+W and u by the integral, and for the step by inversion since u'(0)>0.
+
+Conversely if s is C^k, choose a polynomial L(v)=v+sum_(j=2)^k l_j v^j
+so that L(s(v))-2L(v)=o(v^k). Each coefficient is solved in increasing
+degree using the divisor 2^j-2. For w(x)=L(u(x)), this gives
+w(2x)-2w(x)=o(x^k). Telescope at x/2^j; the geometric remainder sum
+is bounded by C x^k times a factor tending to zero as x->0. Since
+w(x)/x->K_1, w(x)=K_1 x+o(x^k). Inverting this polynomial near zero
+gives a degree-k Peano expansion for u. Starting with I_1=K_1, induct
+on j<=k: after subtracting the first j-1 known terms, the absolute
+resolvent remainder divided by x^j is
+
+                       int (1-q) X^j/(1+xX) nu(dq).
+
+The Peano expansion bounds it; monotone convergence gives I_j<infinity.
+This proves (3), including necessity. A finite differentiability bound
+has precise content independently of the analytic endpoint criterion.
+
+3. The first derivatives supplied by the physical stress constraints
+
+Use the exact compact shear density in CompactDiagonalStressTestForTheWilsonGap.txt:
+for each M>0 and E>M, r=sqrt(E^2-M^2), it is a common positive constant
+times
+
+   |hat phi(r)|^2 [(4/5)r^5+(8/35)r^7/M^2] dE beta(dM^2).            (4)
+
+There is no scalar or null term in this probe. For each integer k>9,
+(3) is equivalent to
+
+                     int_(0,1] M^(7-k) beta(dM^2) < infinity.       (5)
+
+For the upper comparison in (3), at M small set E=M y and bound
+|hat phi|. At large y the resulting positive integrand is O(y^(8-k)),
+integrable for k>9. For the reverse use only 2<=y<=3, where the
+nonzero value of hat phi(0) gives a uniform lower bound for small M.
+Values bounded away from zero cause no infrared issue.
+
+Stress conservation and positive spectral matrix bounds give the
+actual int_(0,1] beta(dM^2)/M^4<infinity. As a result s is C^11.
+This uses the previously known finite inverse tenth energy moment of
+the compact shear. A proof of C^12 would give the additional finite
+moment int beta/M^5. Even this gain does not follow from that spectral
+input alone: choose the low-mass measure, parametrized in M, to be
+M^3 dM/log^2(1/M) on 0<M<e^(-1). It passes the inverse fourth moment
+but fails the fifth. A prescribed positive ultraviolet spin-two tail
+may be appended unchanged. This is a comparison at the level of the
+conserved stress two-point representation.
+
+4. A genuine conformal stress has a logarithmic singularity at order 13
+
+In a four-dimensional conformal theory with a nonzero conserved stress
+two-point normalization, its timelike spin-two rest measure is
+beta(ds)=c s^2 ds, c>0. Free four-dimensional Maxwell theory realizes
+this case, with a gauge-invariant local stress generating translations.
+The two-point form is the ordinary conformal stress two-point function
+(H. Osborn and A. Petkou, Annals of Physics 231 (1994), 311--362,
+https://doi.org/10.1006/aphy.1994.1045 ). Here beta(dM^2)=2cM^5 dM,
+so (5) is finite for k=12 and diverges for k=13. The same divergence
+follows from a nonzero conformal infrared scaling asymptotic, with
+the explicit expansion below for the exact conformal example.
+
+For (4) integrate in M up to E. Setting M=E y gives a density
+D E^11[1+O(E^2)] at E=0 with D>0, since the radial smooth bump has
+|hat phi(r)|^2=|hat phi(0)|^2+O(r^2). Consequently K(t)~A t^(-12),
+A=11! D. Applying the positive multiplier (1-exp(-tau E))^2 in
+(1) gives
+
+   d_n = 156 A tau^(-12) n^(-14) + O(n^(-15)),
+   W^(13)(1-x) = 156 A tau^(-12) log(1/x)+O(1).                    (6)
+
+The error includes the fixed t0 shift and the cubic correction to the
+finite-difference multiplier. In the second formula use the falling
+factorial n(n-1)...(n-12) and the logarithmic power series. Integrating
+thirteen times shows that u(x) equals its degree-12 endpoint Taylor
+polynomial plus A tau^(-12) x^13 log(1/x)/11! + O(x^13). In s(u)
+the corresponding logarithmic coefficient is
+
+                       (2^13-2) A / [11! tau^12 K_1^13].            (7)
+
+To check it, substitute u(x)=K_1 x+O(x^2) into s(u(x))=u(2x).
+The linear part 2u already contributes twice the logarithmic term;
+the degree 2 through 12 terms give no logarithm at degree 13.
+The coefficient is positive and nonzero. The full stress Ward identity
+therefore coexists with a smooth step up to order 12 and this specific
+obstruction at the next derivative.
+
+Accordingly a Wilson proof of C^13 would exclude the standard
+gapless possibility with a nonzero four-dimensional conformal
+stress scaling limit of the form in (4)--(6). It would still allow
+sufficiently small nonzero spin-two weight down to zero. The actual
+Wilson estimates here stop at C^11. Obtaining uniform analyticity, or
+excluding the remaining infrared tails by genuinely interacting
+Yang--Mills information, is the missing step in (2).
+
+5. What does commute with the Wilson regulator limit
+
+Take vacuum-connected positive transfer heats K_(j,n) of representatives
+of this compact shear along the physical Wilson approximation, with a
+common separated time buffer t0>0 and lattice clocks tending to tau>0.
+Assume K_(j,n)->K_n for each fixed n in the prescribed order, and take
+the vacuum-period limit at a fixed regulator before forming a
+single-sided positive transfer heat. The following assertions follow
+from those finite-clock convergences. Write W_j,u_j,s_j for (1) at the
+corresponding regulator.
+
+On [0,1-delta], delta>0, W_j and W'_j converge uniformly by their
+geometric series: all d_(j,n)<=K_(j,0), uniformly bounded. At the
+endpoint itself W_j(1)=K_(j,0)-K_(j,1) and W'_j(1)=K_(j,1) converge
+to the corresponding true values. Each W'_j is nondecreasing as a
+function of z. W' is continuous up to 1. A finite partition on which
+the oscillation of W' is small therefore proves W'_j->W' uniformly
+on [0,1], by bracketing between neighboring partition endpoints.
+Consequently W_j->W in C^1([0,1]). The u_j and s_j converge in C^1
+on fixed small endpoint intervals: u'(0)=K_1>0 and the uniform lower
+bound on nearby u'_j gives convergence of the local inverses and their
+first derivatives. This conclusion does not require a uniform gap
+over the regulators.
+
+Higher regulator derivatives need infrared control. Add to any fixed
+gapped comparison law an atom of buffered mass eta_j->0 at
+E_j=eta_j^2, in fixed physical units. All separated heats still have
+their original limits, but W''_j(1) receives a term asymptotic to
+2 eta_j/(tau E_j), which diverges. Even when the limiting theory
+is gapped, insisting on bounded cutoff derivatives above first order
+can in this way impose a stronger condition than local convergence
+to that theory. This example uses positive transfer measures, not an
+identification of such an atom in the Wilson measure.

@@ -1,0 +1,218 @@
+BELOW-SADDLE EXIT CONNECTION AND EXCLUSION OF A NONSEPARATING SADDLE
+2026-11-15. Computer-assisted geometry plus an analytical fixed-volume
+theorem. Not Lean formalized. Physical continuum mass gap UNPROVED.
+
+Results
+(A) The two descending exits of the index-one critical orbit certified
+in IndexOneCriticalCertificate.txt connect below its critical action.
+The three-dimensional bypass has action at most 4.2586013, whereas the
+critical action exceeds this by more than 10^-6. Static extension gives
+the same conclusion on 4^4, with action and margin multiplied by four.
+(B) More generally, near an irreducible nondegenerate index-one critical
+orbit with such a bypass, actual exact gauge-invariant low eigenforms
+have normalized weight O(beta^-1/5) as beta tends to infinity at fixed
+volume. Thus this particular index-one orbit cannot be a concentration
+site for the low states left by LowMorseIndexConfinement.txt.
+Neither result classifies all critical fields or gives uniform-volume
+mixing, local scalar spectral overlaps, or a physical gap.
+
+1. Exact polygon certificate
+The independent checker scripts/probe_yang_mills_index_one_bypass.py
+uses 45 normalized rational quaternion fields on each branch. Denominator
+10^14 integers specify the unnormalized vectors; normalization is exact.
+Directed integer intervals of scale 10^40 enclose each action and each
+squared Euclidean chord distance. No sampled-path monotonicity is assumed.
+
+For any two fields A,B, let c^2=sum_e |A_e-B_e|^2 and let d be their
+product geodesic distance. On unit S3, d^2<=(pi^2/4)c^2<(5/2)c^2.
+Since ||Hess S3||<=16, along any minimizing product geodesic,
+ S3(U(t)) <=max(S3(A),S3(B))+2d^2
+           <=max(S3(A),S3(B))+5c^2.                         (1)
+The first inequality follows by subtracting the affine endpoint
+interpolant and using the lower bound on the second derivative.
+The checker proves the last expression <4.2586013 on all 88 segments.
+This bounds the entire continuous polygon, not only its vertices.
+
+At each final vertex it specifies an EXACT flat field as follows.
+Normalize 64 integer site quaternions h_x, one integer three-vector n,
+and three integer two-vectors (c_mu,s_mu). Put W_mu=c_mu+s_mu n.
+These W_mu commute. Use links I except W_mu across the corresponding
+periodic seam, then gauge transform by h_x^-1 on the left and h_y on
+the right. This is algebraically flat. From a flat field P, Taylor gives
+ S3(geodesic(P,U))<=8d(P,U)^2<=20c(P,U)^2.
+The two exactly checked upper bounds are <0.864, well below the threshold.
+Flat fields constructed this way connect through flat fields: contract
+the three commuting circle angles to zero, then contract the site gauge
+transformations in the connected group SU(2)^64. Hence the two final
+flat fields connect at action zero.
+
+2. The polygon endpoints are the two actual descending exits
+Let q0, p, r=10^-7 be the approximate and exact critical fields from
+IndexOneCriticalCertificate.txt. Let v be the first integer eigenframe
+column, normalized in R576. Its exact residual certificate gives
+ v^T Hess S3(q0) v <=v^T K(q0)v<-4/5.
+This follows from lambda_0+2*rho+epsilon_K<-4/5, since ||Q e0||>1/2.
+The two paths t ->exp(+-t v)p, 0<=t<=delta=1/500, therefore satisfy
+ d^2/dt^2 S3 <=-4/5+96(r+delta)<-3/5.
+They descend strictly from p and their endpoints have action at most
+                        S3(p)-(3/10)delta^2=S3(p)-1.2*10^-6.
+For sufficiently small t their opposite negative tangents lie in the
+two local descending components of the Morse saddle; no eigenvector
+identity at p is being assumed.
+
+The checker encloses exp(+-delta v)q0 with rational Taylor series and
+proves each first polygon vertex is within chord distance 10^-10 of
+the corresponding value. Its distance from exp(+-delta v)p is <2r.
+Equation (1) bounds the short joining geodesic by the larger endpoint
+action plus 8r^2. Using the exact action interval for q0 and
+ |S3(p)-S3(q0)|<=10^-11 r+8r^2,
+both joining paths stay below 4.2586013. The same inequalities prove
+S3(p)>4.2586013+10^-6. This closes the exact-critical-point versus
+numerical-proposal gap. Both proposal and --verify-only replay passed.
+
+3. A general analytical nonseparating-saddle lemma
+Fix a finite Wilson lattice. Suppose p is irreducible and its critical
+gauge orbit is nondegenerate on the quotient, with Morse index one.
+Suppose its two descending branches connect along a path strictly below
+s=S(p). Assume the bypass can be placed in the regular quotient. Then
+there are a fixed neighborhood O of that orbit and C,beta0<infinity such
+that for every gauge-invariant scalar eigenfunction A0 F=lambda F with
+0<lambda<=2 and beta>=beta0,
+  nu_dF(O) := integral_O |dF|^2 dmu / ||dF||^2
+                                      <= C beta^-1/5.        (2)
+Constants depend on the fixed lattice, saddle, and bypass. No claim of
+uniformity in any of these parameters is made.
+
+The effective gauge action is free in the irreducible region. Its
+quotient is a smooth manifold there, with smooth positive orbit-volume
+density rho. Gauge-invariant functions and their exact one-forms descend;
+their local norms and equations are those for rho exp(-beta S) times
+quotient volume. In particular the exact form omega=dF, normalized to
+norm one, obeys the quotient weighted Hodge equation locally. This only
+uses basic exact forms, not an assertion about arbitrary invariant forms.
+
+Choose normal coordinates z=(x,y) at the quotient point, with
+ S(z)=s-a x^2/2+(1/2)sum b_j y_j^2+R(z),
+ a,b_j>0, |R(z)|<=C|z|^3, metric(0)=I.
+Flatten the local weighted one-form norm unitarily to Euclidean L2,
+including the factor rho^1/2 exp(-beta S/2) and the metric square root.
+The overall partition-function factor is constant and harmless.
+The quadratic comparison operator is
+ L_beta=-Delta+(beta^2/4)|A z|^2+beta A-(beta/2)tr(A),
+ A=diag(-a,b_1,...,b_(d-1)).
+Its unique one-form ground state is
+ psi_beta=N_beta exp[-beta(a x^2+sum b_j y_j^2)/4] dx,
+with norm one on R^d. Tensor products of one-dimensional oscillators give
+ L_beta>=c beta (I-|psi_beta><psi_beta|), c=min(a,b_j)>0.      (3)
+
+For a form eta supported in |z|<=2r, let v be its flattened image.
+Direct comparison of the kinetic, potential, and matrix coefficients
+gives, for a fixed small coordinate radius,
+ Q_beta(eta)>=(1-Cr)<v,L_beta v>
+       -C[beta^2 r^3+beta r+r^-1+1]||v||^2.                 (4)
+Here metric and principal-symbol differences are O(r), force-squared
+differences are O(r^3), and Hessian/density differences cost O(beta r).
+The bounded frame and density connection terms are estimated by
+C|v||grad v|<=Cr|grad v|^2+C/r|v|^2. Curvature terms are bounded.
+When replacing the kinetic comparison by L_beta, its matrix term costs
+another O(beta r), already displayed. Thus no unestimated first-order
+or density term is omitted in (4).
+
+Set r_beta=beta^-2/5 and take a smooth common cutoff chi_beta equal to
+one on radius r_beta and supported in radius 2r_beta, |dchi|<=C/r_beta.
+The exact eigenform cutoff identity, with total norm one, gives
+ Q_beta(chi_beta omega)
+ =lambda||chi_beta omega||^2+integral |dchi_beta|^2 |omega|^2 dmu
+ <=2+C beta^4/5.
+Equation (4) has error O(beta^4/5), so (3) implies
+ ||v-<v,psi_beta>psi_beta||^2 <=C beta^-1/5.                 (5)
+This bound alone leaves the local ground coefficient uncontrolled.
+
+4. The closed-loop current kills that coefficient
+Join a short arc through p in the negative eigenvector direction to the
+given bypass. Local negative sublevel cones allow this arc to be matched
+to the original descending exits. Smooth and perturb the loop to embed
+it in the regular quotient. Away from a fixed small chart of p its
+action is at most s-delta0 for some delta0>0. Choose a fixed sufficiently
+thin tubular neighborhood so the same holds, with a smaller margin.
+Its normal bundle is trivial: the regular quotient is orientable, and
+an oriented normal bundle over a circle is trivial. Choose periodic tube
+coordinates (theta,y) matching (x,y) near p.
+
+Let chi(y) be supported inside this tube and equal to one near y=0. Define
+the vector DENSITY current
+ J_beta=chi(y) exp[-beta sum b_j y_j^2/2] partial_theta.
+It has zero divergence and no flux through the tube sides. For every
+single-valued scalar F,
+ integral dF(J_beta)=integral chi(y)e^(-beta B(y)/2)
+                           [F(theta+period,y)-F(theta,y)]dy=0.       (6)
+This is the global exactness input absent from the local oscillator.
+
+Represent this linear functional by its Riesz dual in the weighted
+one-form space. After the same unitary flattening, near p the dual is
+a constant times
+ [e_x+O(|z|)] exp[beta S(z)/2] rho(z)^-1/2
+                         exp[-beta sum b_j y_j^2/2] chi(y).
+Normalize its leading Gaussian to psi_beta; call the resulting global
+dual K_beta. On |z|<=2r_beta the difference from psi_beta has norm
+O(r_beta+beta r_beta^3)=O(beta^-1/5). Outside this shrinking ball but
+within the fixed saddle chart its squared exponential factor obeys
+ S(z)-s-sum b_j y_j^2 <=-c|z|^2.
+Consequently that tail is exponentially small in beta r_beta^2.
+On the remaining bypass, S<=s-delta0, so its normalized squared norm is
+at most C beta^(d/2) exp(-beta delta0). All metric and density factors
+are smooth and bounded on this compact regular tube. In particular,
+ ||K_beta-chi_beta psi_beta||
+               <=C beta^-1/5+C exp(-c beta^1/5).             (7)
+The partition-function factor cancels in this normalization.
+
+Equation (6) says omega is orthogonal to K_beta. With ||omega||=1,
+(7) bounds |<v,psi_beta>| by its right side. Combining with (5) gives
+                   nu_dF{|z|<=r_beta}<=C beta^-1/5.          (8)
+No division by lambda occurs anywhere in this argument.
+
+Nondegeneracy on the quotient implies ||grad S||>=c|z| in a fixed small
+neighborhood. The actual low-eigenform force estimate already established
+in LowStateForceTails.txt is
+ E_nu exp[beta||grad S||^2/(192|E|)]<=2, for lambda<=2.
+It bounds the remaining fixed annulus r_beta<=|z|<=R by
+2exp(-c beta r_beta^2)=2exp(-c beta^1/5). With (8), this proves (2).
+
+5. Applying the lemma to the certified Wilson orbit
+The exact certificate proves irreducibility and quotient nondegeneracy.
+Sections 1--2 prove the below-level bypass. Although the explicitly
+constructed path passes through reducible flat fields, it can be
+perturbed, with endpoints fixed, to avoid the reducible locus while
+retaining its strict action margin. Indeed a reducible field is specified
+by unit color axes at V sites and one circle parameter at each of E
+links. Its dimension is at most 2V+E inside the 3E-dimensional field
+space, giving codimension at least 2(E-V)>1. This compact semialgebraic
+locus has a finite stratification; a generic small path perturbation
+misses all strata. The path's irreducible endpoints are fixed in this
+perturbation. The gauge quotient and a further small generic perturbation
+give the required embedded regular loop. All margins remain positive.
+
+For the static 4^4 extension the quotient Hessian is likewise
+nondegenerate of index one. The bypass action is multiplied by four,
+and the same regular-locus argument applies. Thus (2) holds for a fixed
+neighborhood of this full four-dimensional critical orbit.
+
+6. Limits and validation
+The exact geometry is replayable from
+tmp/ym-index-one-bypass-certificate.json; its 90 vertices suffice without
+re-running numerical descent. The analytic exclusion is a fixed-volume
+argument using a local oscillator comparison, an explicitly constructed
+divergence-free current, and the prior actual-eigenform force bound.
+The loop can have extremely small thickness and the constants can be
+extremely large; neither is promoted to a uniform estimate.
+Other index-one orbits, degenerate or index-zero critical sets, and
+joint thermodynamic/cutoff control remain open. This theorem does not
+establish the local scalar-overlap hypothesis in
+LocalObservableSpectralBridge.txt and does not prove a physical gap.
+
+scripts/probe_yang_mills_bypass_current.py also checks the current pairing
+and Gaussian approximation on the separable torus model
+S=cos(x)+1.7(1-cos(y)). Its six temperature cases are diagnostics of the
+mechanism, not computations of actual Wilson low eigenstates. The exact
+geometry checker explicitly distinguishes its interval acceptance from
+the separate analytical eigenform-exclusion argument.

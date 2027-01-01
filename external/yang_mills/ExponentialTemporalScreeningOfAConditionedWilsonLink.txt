@@ -1,0 +1,301 @@
+Exponential temporal screening of a conditioned Wilson link
+18 November 2026
+
+Along a fixed spatial-link worldline, condition on its original Wilson
+exterior and retain the two endpoint spins as boundary arguments. At
+large beta the resulting L-step kernel loses its relative dependence
+between the two ends at rate exp(-cL), except on exterior histories of
+normalized transfer norm at most exp(-c beta L/log beta). The exponent
+c per fine time step is independent of beta. Below L is large compared
+to log beta. The result includes L proportional to the number of fine
+ticks in a fixed physical time interval.
+
+1. One-site influence on a stretch with aligned fields
+
+Conditional on the exterior the unknown spatial links are spins s_i on
+the unit quaternion sphere. The temporal faces have weights proportional
+to exp(beta s_i.R_i s_(i+1)) with fixed R_i in SO(4). The spatial field
+h_i is the sum of the four fixed spatial opposite staples (no beta
+factor). A bond i is good if both |h_i|,|h_(i+1)|>=3.9 and the axes
+u_i=h_i/|h_i| and R_i u_(i+1) have angular distance at most 10 degrees.
+All definitions, including this test, respect the endpoint gauge action.
+
+On a run of good bonds use at each interior site the path metric on
+S^3 whose length element is w_i(s) times round length. Choose a smooth
+weight in [1,2], equal to one within 34 degrees of u_i and two outside
+40 degrees. The conditional law of s_i given all the other spins is
+proportional to exp(beta H.s), where
+
+           H=h_i + R_i s_(i+1) + R_(i-1)^(-1) s_(i-1).
+
+Whatever these neighbors, |H|>=1.9 and n=H/|H| is within
+arcsin(2/3.9)<31 degrees of u_i. For kappa=beta |H|, the angle t
+to n has density proportional to sin(t)^2 exp(kappa cos t).
+It gives E[t^2]<=C/kappa, E[(1-cos t)^2]<=C/kappa^2, and probability
+<=C exp(-c beta) of a fixed positive angular displacement from n.
+For example integrate on t<=1/sqrt(kappa) for the denominator, and
+use 1-cos t>=2t^2/pi^2 and sin(t)<=t for the upper moments.
+In particular E[w_i(s)]<=1+C exp(-c beta).
+
+Vary one neighbor with unweighted tangent speed v. For f which is
+1-Lipschitz in the weighted output metric, rotating n moves its law
+by an infinitesimal SO(4) rotation with pointwise speed at most
+|n'|<=v/|H|. Its contribution to the derivative of E f is at most
+E[w_i] v/|H|. Varying the concentration contributes at most
+beta v sqrt(Var(f) Var(s.n))<=C v/sqrt(beta), since
+Var(f)<=4 E[t^2]. Both estimates hold also as integrated Lipschitz
+bounds by coupling the rotations and differentiating the bounded
+radial integrals. They require no constraint on the sampled spins.
+
+If the varying neighbor lies within 40 degrees of its own axis,
+the component of H on u_i is at least 3.9+cos(50 degrees)-1>3.54.
+Outside 40 degrees its input speed is 2v in the weighted metric.
+Thus after dividing by its weighted input speed, the two respective
+leading coefficients are at most 1/3.54 and 1/(2*1.9). On the fine
+tail both full coefficients are <=0.32. Integration along paths and
+the dual expression for Wasserstein distance show that changing one
+internal neighbor has influence <=0.32 in these site-specific metrics.
+Arbitrary fixed end spins are permitted in the conditional field.
+
+2. From one-site influence to the normalized endpoint kernel
+
+Fix the left end of a good run with n internal spins and change its
+right boundary arbitrarily. Couple the two conditional finite chains
+by random-site heat-bath updates, with a Wasserstein-optimal coupling
+at the updated site. The vector of expected coordinate distances
+obeys the update inequality with off-diagonal neighbor entries 0.32
+and rightmost boundary injection at most 2 pi (the metric diameter).
+For detail, start with stationary marginals and any joint coupling.
+After one random-site update the upper recursion is
+v'<=((1-1/n)I+C/n)v+b/n. Here C has adjacent entries .32 and b is
+zero except at the rightmost site. Iteration bounds limiting upper
+distances by sum_(j>=0) C^j b, since the row sums of C are at most
+rho=.64. Marginals stay stationary. Compactness, or the bound on
+expectations of Lipschitz functions in each of these couplings,
+gives W_1 at the first spin <=2 pi rho^(n-1)/(1-rho).
+Optimal couplings may equivalently be approximated by finite
+partitions on the compact spin space.
+
+Let A(x,y) be the conditional kernel of this run. For two values
+y,y' of its far endpoint, the near-end tangential derivative of
+log[A(x,y)/A(x,y')] is beta times the difference of the conditional
+first-spin means, contracted with a rotated unit tangent. Endpoint-only
+weights cancel. The linear test has weighted Lipschitz constant <=1.
+Integrating in x over distance <=pi bounds the log cross ratio, hence
+the Hilbert projective diameter of a good run of ell bonds, by
+
+                       Delta(A)<=C beta rho^ell.                    (1)
+
+Adjust C for the first two exponents and the single-bond case. For
+an arbitrary single bond the diameter is at most 4 beta. A positive
+kernel contracts Hilbert distance by at most tanh(Delta/4). Therefore
+a good run has contraction coefficient <=min(1,C beta rho^ell),
+and an arbitrary bond is nonexpansive. This is a bound on ratios of
+normalized endpoint likelihoods, including arbitrarily chosen ends.
+
+On an L-bond interval take one arbitrary bond to enter the positive
+cone with diameter <=4 beta. In the remainder there are at most m+1
+good runs if m bonds are bad. Their lengths sum to at least L-m-1.
+Multiplying contractions gives
+
+        Delta_L <= 4 beta (C beta)^(m+1) rho^(L-m-1).
+
+In all cases Delta_L<=4 beta. For sufficiently small fixed eta>0,
+L>=C log(2+beta), and m<=eta L/log(2+beta), this proves
+Delta_L<=exp(-c L). Which recorded boundary fields occur at each end,
+or how large their other positive weights are, does not change (1).
+
+3. Cost of the exceptions in the full gauge theory
+
+For the actual hidden values put A_i=4-s_i.h_i (the sum of four
+spatial prices) and B_i=1-s_i.R_i s_(i+1) (the temporal price).
+If |h_i|<3.9 then A_i>0.1. Otherwise
+A_i>=|h_i|(1-s_i.u_i). Weighted Schwarz on the three successive
+chords from u_i to s_i to R_i s_(i+1) to R_i u_(i+1) proves that
+every bad bond satisfies
+
+ A_i+B_i+A_(i+1) >= min(0.1,(1-cos(10 degrees))/(1+2/3.9))>0.    (2)
+
+The test for a bad bond sees only the exterior. The energy lower
+bound holds for every hidden path. For any M marked times use the
+at most nine listed faces per time; each face has uniformly bounded
+multiplicity, including the end slices when repeated slabs meet.
+Repeat an L-step marked kernel with its adjoint at even Schatten
+power q on a rectangular torus of temporal size T=qL=hN, N=P/a.
+The strict-cell exponential-moment estimate in section 1 of
+FrustratedHiddenStaplesInPhysicalEnergyBands.txt gives exp(CqM)
+for the exponential of alpha beta times all repeated listed prices.
+Chernoff and (2) give (after taking the q-th root) a relative
+Schatten-norm bound exp[(C-c beta)M] for the specified failures.
+
+For at least M failures per block, allow a different set of M times
+in every one of the q blocks; there are at most binom(L,M)^q choices.
+Taking M=ceil(eta L/log(2+beta)) costs only exp[O(M log log(3+beta))]
+per block. Forward and reversed blocks have the same price bound.
+Thus, writing B_Delta for the actual Wilson L-step kernel weighted
+by Delta_L of the conditional worldline inside it, split the mark
+into the good-histories bound exp(-cL) and the bad bound 4 beta.
+With Z_T=Tr K^T the result is
+
+ ||B_(1_exception)||_q / Z_T^(1/q) <= exp(-c' beta L/log(2+beta)),
+ ||B_Delta||_q / Z_T^(1/q) <= C exp(-c'' L).                      (3)
+
+On the right of the second bound use the triangle inequality and
+pointwise domination expanded through the even Schatten power. Marks
+of either sign with absolute value bounded by the stated path weights
+obey the same estimate. Choose an aligned fine spatial mesh N and
+L sufficiently large compared with log(2+beta). The estimates
+are uniform over h whenever qL=hN and q is even. Sending q to
+infinity at fixed N,L in (3) proves the same operator-norm bounds
+with denominator lambda^L, lambda the Perron eigenvalue of K.
+
+4. Physical-time norms and what remains in the theory
+
+For a unit vector v of physical energies <=E the unmarked denominator
+<v,K^L v> is at least lambda^L exp(-aLE). Thus in any fixed physical
+slab the expectation of Delta_L against the total variation of its
+normalized v-path law is <=C exp(aLE-c''L). This includes sequences
+of vectors with energies tending to zero. For a family of disjoint
+worldlines with no common spatial action plaquette, their conditional
+kernel at fixed exterior is a product. Its log cross-ratio diameter
+is at most the sum of the individual diameters. Even O(N^3) such
+lines only add O(log N) to the exponent in (3).
+
+The estimate also transfers directly to a central segment inside
+the original two-point function of a centered spatial scalar
+plaquette F=beta(E_p-E_T E_p). Use the matched time circle T=N.
+Take a fixed even q, an aligned L=T/q, and an even separation d with
+d/T->s in (1/q,1/2]. Take L even, or d-L even so that both unmarked
+side buffers on the shorter arc are integral. Use the interpolation
+in SamePeriodShortBufferAndSingleLayerColorReduction.txt, section 5.
+Choose b/T tending to a positive number smaller than (s-1/q)/(1-1/q).
+Its scalar multiplier c_(T,L) obeys log c_(T,L)=o(L) by sections
+4 and 6 of that note. Use the Schatten ratio (3) in that proof.
+For EVERY central-segment test g of modulus <=1 this yields
+
+   |E_T[F(0) g Delta_L F(d)]|/E_T[F(0)F(d)] <= C exp(-c''' L).    (4)
+
+Here the segment has fixed, positive physical duration. Far-source
+readouts are not available to the middle test g after the two-point
+weights have been integrated. (3) and (4) apply to the conditional
+endpoint dependence of the worldline; the exterior itself can carry
+the source. For two observables the law of total covariance still
+contains Cov(E[F|exterior],E[G|exterior]). This term can survive
+even if the conditional kernel at fixed exterior has rank one.
+
+A concrete check uses the critical square-lattice Ising model.
+At fixed exterior each spin column has one-step kernel proportional
+to exp(J s t), multiplied by positive endpoint fields. Its diameter
+is 4J for every exterior, giving exponentially small column dependence
+at fixed J=J_c, even for a whole separated color class. Nonetheless
+the critical spin two-point function of the full plane has a power
+law with exponent 1/4 (Chelkak, Izyurov and Mahfouf,
+https://arxiv.org/abs/2104.12858). This comparison tests the proposed
+inference from conditional data; it gives no spectral conclusion
+about Yang-Mills. A bound on the surviving Wilson exterior correlations
+in physical units is still needed. The calculations here are analytical.
+
+5. The variance that would suffice to pass to the full Hamiltonian
+
+At fixed spatial regulator pass to the stationary Perron chain with
+transition M (ground-state transform of K/lambda) and stationary
+law pi. Take a separated family of worldlines and let Xi contain its
+full retained exterior at all times. Conditional on Xi the hidden
+worldlines factor. To justify the infinite-time statement, fix the
+spatial size and beta and approximate a finite window using arbitrarily
+distant time walls on both sides. For any fixed exterior, any single
+bond has diameter <=4 beta and contraction <=tanh(beta)<1. Thus the
+limiting window law forgets both boundary walls. The product of the
+one-dimensional limits is independent of a joint boundary law for
+this finite family. In each such limit the endpoint pair through a
+given L-step window is proportional to A(x,y) times a left and a
+right endpoint weight. These weights do not change its cross ratios.
+
+If every line obeys Delta_L<=exp(-cL), each conditional pair density
+relative to its two marginals differs from one by <=exp(Delta_L)-1.
+This follows by comparing any two conditional laws in x at different
+y, normalizing, and averaging over y. Thus its maximal correlation
+(supremum of centered unit-variance pairings) is <=r<=C exp(-cL).
+The correlation operator of the conditional product is the tensor
+product of the single-line operators. On the orthogonal complement
+of constants each tensor summand has a centered factor, so its norm
+is at most the largest single-line r. There is no factor counting
+the lines in this correlation estimate.
+
+Let B be the union of exceptional path events from (3) across the
+chosen family, so B is Xi-measurable within the finite slab. Its
+marked L-step operator has norm <=lambda^L epsilon_B with
+epsilon_B<=C N^3 exp(-c beta L/log(2+beta)). For any slice function
+f of stationary mean zero and square norm one put
+
+    D = 1/2 E |f(X_0)-f(X_L)|^2 = <f,(I-M^L)f>,
+    I = 1/2 E[Var(f(X_0)|Xi)+Var(f(X_L)|Xi)].
+
+Define D_B and I_B by including the indicator of B in their respective
+expectations. On the good event conditional maximal correlation gives
+D-D_B >= (1-r)(I-I_B), including any difference of conditional means.
+On the bad event the two conditional variances are bounded by their
+second moments. The exact cross-term identity gives
+
+    I_B <= D_B + Re E[1_B conjugate(f(X_0)) f(X_L)]
+        <= D_B + epsilon_B.
+
+The last inequality uses (3) on the true Perron-transformed chain.
+Hence D>=(1-r)(I-epsilon_B)+r D_B. This also holds after averaging
+I over a prespecified family of separated deletions and using their
+common r and epsilon_B. Set L=ceil(A log(2+beta)) with A a sufficiently
+large fixed constant on beta comparable to log N. Then r=o(1) and
+epsilon_B=o(aL) at fixed spatial period. In particular a lower bound
+on the AVERAGED I of (gamma-o(1)) aL for every centered unit vector
+in the relevant physical low-energy subspace, with a common gamma>0,
+would exclude energies below gamma in the limiting sector, provided
+these estimates are uniform through the required geometry and limits.
+Indeed the function of energy appearing in D is 1-exp(-aLE).
+
+This gives a test on the uncertainty in ONE time slice after the
+entire retained exterior has been observed. All endpoint and bad-event
+errors in this comparison are controlled at the aL scale. The lower
+bound on I is open: a spatially extended low-energy state might be
+predictable from each retained exterior to smaller error. Establishing
+the lower bound requires information about the spatial joint law.
+
+6. Testing the variance estimate on actual sources
+
+Partition spatial links into a bounded number k of separated families
+and use their worldlines as the k alternative deletions. Such a coloring
+exists by the bounded degree of the spatial plaquette-incidence graph.
+For the half trace F of a simple spatial loop, pick any edge e occurring
+once. When its family is deleted, Xi contains no copy of that edge at
+time zero. Now condition further on every spacetime link except this
+one. With the remaining links fixed, F=v.s_e for a unit quaternion v,
+and s_e has a tilted Haar law with tilt magnitude kappa<=6 beta.
+Its smallest coordinate covariance eigenvalue is >=c/(1+kappa)^2.
+Indeed in the direction of the tilt it is Var(cos t); transversely
+it is E[sin(t)^2]/3. For kappa>=1 the random z=kappa(1-cos t)
+has density proportional to sqrt(z(2-z/kappa)) exp(-z) on [0,2kappa].
+Each of [1/8,1/4] and [1/2,3/4] has probability bounded below. Hence
+Var(z)>=c and E[sin(t)^2]>=c/kappa. Smaller tilts follow by compactness.
+Conditioning decreases integrated variance. Averaging over the k
+families therefore gives, at both times,
+
+                     I_avg(F)>=c/[k(1+beta)^2].                    (5)
+
+For a rectangle with a straight side of m>=cN links some family
+contains at least m/k of these links. Condition on all but those
+links at one time. No plaquette contains two of the collinear links.
+Their product, including intervening known factors, has density within
+C(1+beta)^C exp[-c m/(k(1+beta))] of Haar uniformly in the rest,
+by the private-link estimate in CollectiveWilsonHessianWithAClosedPhysicalReference.txt.
+Haar has half-trace variance 1/4. It follows that I_avg(F) is at least
+(1/4-o(1))/k. Centering F in the stationary state does not change I.
+These lower bounds exceed the required a log beta scale for these bare
+sources on the given trajectory.
+
+They do not control I on a small-energy spectral projection of F.
+Projection or evolution for positive physical time produces a function
+of the entire slice. Its dependence on a marked link need no longer
+be a nonzero linear form or have the private product above. A small
+low-energy component is consistent with (5) and can dominate the
+normalized correlation at large physical times. The unresolved estimate
+therefore concerns projected or heat-prepared states, even for a single
+thin rectangle that passes the bare-source test with a fixed margin.

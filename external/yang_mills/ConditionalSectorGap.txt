@@ -1,0 +1,214 @@
+CONDITIONAL ALIGNMENT SECTORS AND THE REMAINING INTEGRATED GAP
+2026-11-14. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical proof and diagnostics; no Lean or novelty claim.
+InvariantOneFormLocalization.txt identifies the coexact one-link gap
+as the exact radial scalar gap plus1, and hence the full one-link
+Hodge one-form gap as the scalar gap. This extends the relevant
+conditional coercivity input to forms that are not closed.
+
+1. Result and role
+For the actual unit-S3 conditional law dnu_k proportional to exp(kx)dHaar,
+let P be angular averaging around the preferred axis x. Its range is
+the alignment/radial sector of functions depending only on x. Constants
+are removed when taking its gap. For A_k=-Delta-k grad x dot grad,
+  angular gap >= p(k):=max(3,k+1/2),
+  radial nonconstant gap >= r(k):=max(3,2k-13/4).       (1)
+Consequently, for every smooth real f,
+  ||A_k f||^2 >= p(k)E|d(I-P)f|^2+r(k)E|dPf|^2.       (2)
+This concerns the actual measure, not a Gaussian approximation. The
+full scalar gap is at least min(p,r), hence at least k+1/2 for k>=15/4.
+After conditioning Wilson links and averaging their exterior, (2) adds
+a positive state-dependent term to an actual integrated inequality.
+It does NOT establish weak-coupling global coercivity or continuum
+scaling. RefinedMixedWardGap.txt gives the earlier global result;
+FourColourDecimationGap.txt subsequently extends the positive auxiliary
+window on even lattices by an exact marginal argument.
+
+2. Angular input and radial derivative operator
+The bound3 in both sectors is proved in MixedWardGap.txt. With x=cos t,
+  L_1=partial_t^2+(2cot t-k sin t)partial_t-2/sin^2 t.
+The positive comparison psi=sin t/(1+cos t) satisfies
+  -L_1 psi/psi=k+1/(1+cos t)>=k+1/2.
+Higher angular sectors add a nonnegative potential. Its singularity
+at t=pi is harmless in the ground-state identity: smooth angular modes
+are O(pi-t), w=O((pi-t)^2), and psi'/psi=O(1/(pi-t)), so the boundary
+term vanishes. See also tmp/ym-next-staple-gap-audit.txt.
+
+For a radial f(x),
+  L_0 f=(1-x^2)f''+[k(1-x^2)-3x]f'.
+If -L_0 f=lambda f and f is nonconstant, u=f' is nonzero and satisfies
+  T_k u=lambda u,
+  T_k=-(1-x^2)partial_x^2-[k(1-x^2)-5x]partial_x
+                                           +(3+2kx). (3)
+Its differential part is symmetric for weight
+rho_k=(1-x^2)^(3/2)exp(kx). A positive smooth comparison h_k with
+T_k h_k>=c h_k proves lambda>=c by the weighted ground-state identity.
+The boundary term contains (1-x^2)rho_k and vanishes at both endpoints
+for the smooth radial eigenfunctions and the comparison below.
+
+3. Positive comparison at the antipodal boundary layer
+For z>=0 put
+  h(z)=integral_0^1 t(1-t)^(-1/2)exp(-zt)dt>0,
+  B(z)=-z h'(z)/h(z).
+Integration of the derivative of t^2 sqrt(1-t)exp(-zt) gives
+  2z h''+(2z+5)h'+4h=0.                              (4)
+The boundary values of the differentiated expression vanish and its
+derivative is integrable. B is continuous at0, B(0)=0, and for z>0
+  B'=2-B+[B^2-(3/2)B]/z.                             (5)
+
+Here is a GLOBAL proof that B(z)<5/2. At B=5/2, the right side of
+(5) is -1/2+5/(2z), positive for z<5 and negative for z>5. It therefore
+suffices to certify B(5)<5/2. A crossing upward before5 could not be
+followed by a downward return before5, because the derivative at that
+level is positive. An upward crossing after5 is impossible because
+the derivative at that level is negative. Strict inequality at5
+excludes the intervening point.
+
+The finite certificate uses exact rational arithmetic. Let
+  M_j=integral_0^1 t^j(1-t)^(-1/2)dt
+     =2 product_(a=1)^j [2a/(2a+1)],
+  T_n^(s)=sum_(j=0)^n [(-5)^j/j!] M_(j+1+s).
+Taylor's remainder for exp(-5t) shows that its degree16 polynomial is
+an upper bound, and its degree17 polynomial a lower bound, on[0,1].
+All moment weights are nonnegative. Hence
+  5 integral t^2(1-t)^(-1/2)exp(-5t)dt-(5/2)h(5)
+  <=5T_16^(1)-(5/2)T_17^(0)
+  =-793761118560742/84653362917552429<0.               (6)
+Since h(5)>0, this proves the required barrier certificate. A numerical
+maximum of B is not used.
+
+4. The radial gap
+For k>0 set z=k(1+x) and h_k(x)=h(z), positive and smooth on[-1,1].
+Substitution in (3), followed by (4), yields the exact identity
+  T_k h_k/h_k=2k+3+(5/2)z h'/h
+            =2k+3-(5/2)B(z)>=2k-13/4.                (7)
+The weighted comparison proves the radial assertion in (1). At k=0
+use the Haar gap3. Angular averaging P is an orthogonal projection
+commuting with A_k. Its sectors are orthogonal for both the generator
+norm and the Dirichlet form. Their spectral inequalities therefore
+give (2); pointwise orthogonality of gradients is NOT assumed.
+Compact ellipticity supplies the smooth eigenbasis, and form/spectral
+closure gives the corresponding domain versions.
+
+5. Transfer to the actual interacting Wilson law
+Use the normalization of MixedWardGap.txt. Fixing all other links,
+link e has k_e=beta|W_e|, independent of U_e within that conditional
+integral. Let P_e average over the S2 latitudes around W_e, and put
+  b(k)=min(p(k),r(k)), t(k)=(k-15/4)_+.
+At W_e=0 take P_e to be conditional expectation: t(0)=0 and only the
+Haar scalar bound3 is used. This gives a measurable construction; no
+derivative in an exterior link is taken.
+
+For k>=15/4, r-p=k-15/4 and b=p=k+1/2. Below that threshold both
+sectors have gap at least b and t=0. Applying (2) before averaging the
+exterior therefore gives, for every smooth F,
+  sum_e||A_e F||_mu^2
+  >=E_mu sum_e b(k_e)|grad_e F|^2
+        +E_mu sum_e t(k_e)|grad_e(P_e F)|^2.          (8)
+The dependence of P_e on exterior links causes no omitted derivative:
+(8) differentiates only in link e.
+
+The exact global-minus-conditional Bochner identity now yields
+  ||AF||^2 >= E_mu[sum_e b(k_e)|grad_e F|^2
+          +sum_(e!=f)||Hess_ef F||^2
+          +beta Hess_off S(dF,dF)]
+          +E_mu sum_e t(k_e)|grad_e(P_e F)|^2.        (9)
+This is an ACTUAL integrated inequality for all smooth F, at every
+beta and finite volume, including the invariant sector. It retains
+positive energy discarded by the scalar-gap replacement. It is not
+yet a positive weak-coupling lower bound by E_mu|dF|^2.
+The bonus is relative to the stated lower bound b(k); this expression
+is not claimed to dominate the earlier expression using the unknown
+OPTIMAL scalar gap for every function.
+The earlier small-k polynomial bound remains separately available.
+Do not strengthen b and keep this same bonus without rechecking the
+two sector bounds.
+
+6. Exact conditional generators for link-affine observables
+Sums of simple Wilson-loop traces, including the earlier winding Y,
+are affine in each individual link. This is not all smooth functions
+and is not a generator-invariant class at a fixed finite lattice.
+No density or closure claim is made for this restricted class.
+
+On one conditional fiber write f=c+b0 x+b_perp dot y, with y the three
+perpendicular coordinates and m=E_k x. Exact integration gives
+  E|d(b0 x)|^2=(3m/k)b0^2,
+  E|d(b_perp dot y)|^2=(1-m/k)|b_perp|^2,
+  E(A_k f)^2=(6-15m/k)b0^2
+                    +[1+(k+5/k)m]|b_perp|^2.         (10)
+At k=0 interpret m/k as1/4; the last two coefficients are both9/4.
+Cross terms vanish by rotation symmetry. One derivation uses
+  E x^2=1-3m/k, k E(x-x^3)=4E x^2-1,
+and conditional Bochner, with Hess x=-x I and Ric=2I. Equivalently
+A_k x=3x-k(1-x^2) and A_k y=(3+kx)y give the same answer.
+
+For this class, the last term of (9) can be averaged exactly in U_e:
+  E[t(k)|dPf|^2]=E[tau(k)b0^2],
+  tau(k)=3m(k)(1-15/(4k))_+, tau(0)=0.                (11)
+Here b0 and k depend only on the exterior. In particular tau(k)->3.
+Equation (11) is an INTEGRAL identity, not a pointwise identity between
+its two integrands. Alternatively replacing ||A_e F||^2 by the COMPLETE
+conditional average (10) gives an exact global Bochner identity for
+this affine class. Both versions still involve the full joint measure.
+
+7. Test on the actual near-flat obstruction
+Use the same fixed invariant winding observable Y and N4 family as in
+tmp/ym-next-full-mixed-pointwise-audit.txt:
+  U0=exp(theta i), U1=exp(theta j), U2=U3=1,
+  u=sin^2(theta)=1/(2sqrt(beta)), beta>=2500.
+On each supported link set
+  s=6-4u^2, w=sqrt(36-48u^2+16u^3), k=beta w,
+  v=sin4theta, r=cos4theta=1-8u+8u^2,
+  gamma=v^2=16u(1-u)(1-2u)^2, M=3(2+r^2)/gamma.
+The conditional affine coefficient has |b|=1 and
+  b0^2=(s r+4u^(3/2)sqrt(1-u)v)^2/w^2
+      =(6-48u+60u^2-16u^3)^2/(36-48u^2+16u^3),
+  |b_perp|^2=16u(1-u)(6-13u+4u^2)^2/(36-48u^2+16u^3).
+They sum to1. The sign of b0 differs between the loop directions and
+does not affect these expressions.
+
+For large k the pointwise representative of (9) after (11), divided
+by Gamma Y, is
+  C_sector=(k+1/2)+M+beta(-4u-s)+tau(k)b0^2/gamma.
+The previous scalar expression had normalized limit-7/8. Since b0^2->1,
+tau->3 and gamma~16u, the added term has limit3/8 after division by
+sqrt(beta). Therefore
+  C_sector/sqrt(beta) -> -1/2.                       (12)
+The positive integrated correction is real, but still does not provide
+a pointwise positive certificate on this family.
+
+Retaining the full conditional average (10) instead gives the exact
+integrated representative with pointwise coefficient
+  C_exact=[(6-15m/k)b0^2+(1+(k+5/k)m)|b_perp|^2]/gamma
+                                         +M+beta(-4u-s).
+The previous Riccati comparison m>=k/(2+sqrt(k^2+4)), with m<=1, shows
+m=1+O(1/k). Direct expansion gives
+  |b_perp|^2-gamma=-(16/3)u^2+O(u^3), k~3/(2u^2).
+The numerator in brackets minus k gamma therefore tends to-2. Hence
+  C_exact/sqrt(beta) -> -9/8.                        (13)
+
+The apparent ordering of (12) and (13) at a configuration is not an
+ordering of their INTEGRALS. Conditional averaging transports gradient
+weights; its expectations obey (8) exactly. Negative representatives
+here do not make the global generator norm negative. Neither number
+is a Rayleigh quotient. This test identifies a genuine joint-measure
+obligation, rather than just a discarded scalar constant. No low-energy
+state or mass-gap counterexample has been constructed.
+
+8. Verification and remaining objective
+scripts/probe_yang_mills_conditional_sectors.py checks (6) with exact
+Fractions, (7) and the scaled limits symbolically, and the comparison
+ODE at ten z values. Independent conditional quadrature checks (10)
+at eight k values, including k1000; maximum error1.8e-11. Four members
+of the previously verified nonlinear Wilson family, through beta10^8,
+check (12)-(13). Diagnostic:tmp/ym-conditional-sectors-diagnostic.json;
+exited0. Finite checks support the analytical derivations; they do not
+substitute for a global functional inequality or physical spectrum.
+No Lean verification is claimed.
+
+The remaining step is a positive volume-uniform bound for the full
+integrated expression with continuum scaling, or a direct common
+physical heat contraction. The granted construction is not being
+requested again. This conditional-sector theorem is an input toward
+that objective, not its discharge. No unsurpassable mass-gap obstruction
+has been established.

@@ -1,0 +1,409 @@
+FIXED RENORMALIZED SOURCES, RARE COLLARS, AND THE CONTINUUM GAP TARGET
+2026-11-16. Eighteenth swarm round. Physical continuum gap UNPROVED.
+
+1. Positive result and the remaining estimate
+
+The accepted construction supplies more than bounded individual lattice
+observables: its ACTUAL renormalized source family has replicated
+reflection-positive chessboard bounds at each fixed physical cell scale.
+They imply the following new source-weighted excision statement.
+
+Fix a finite collection of separated renormalized insertions, or compact
+separated smearings of them, and a gauge-invariant bad event in a small
+collar at positive physical distance from their supports. If its ordinary
+probability in the SAME original full Wilson torus tends to zero as the
+cutoff is removed at fixed physical period, then its SIGNED insertion
+contribution tends to zero as well. Precisely, for K fixed coarse cells,
+
+ |omega_(N,p)[(product sources) 1_bad]|
+                  <= A_(sources,p,m) P_(N,p)(bad)^(1/K).   (1)
+
+The factor A is independent of the fine cutoff N. This retains the
+actual a_N^(-d), threshold and terminal-map source normalization. It
+does not assume an ordinary L4 bound for point fields, replace the
+vacuum law, or claim an all-state normalized-operator estimate.
+
+The construction's full-law plaquette-energy bound makes(1) applicable
+to any FIXED finite set of local contractible collar holonomies. Their
+bad probabilities are O(log(beta)/beta). Thus a definite part of the
+source-error problem can be discharged, even though rare configurations
+can survive an all-L2 operator norm.
+
+What is NOT discharged is a physical good-part correlation bound, with
+one positive decay exponent common to a dense source class, after
+controlling ALL defects in a propagation argument. A fine-step sum of
+order1/a_N defeats the available rarity bound. Sections2--3 state the
+exact sufficient continuum criterion; sections6--7 quantify that failure
+and distinguish it from a no-gap claim.
+
+2. The accepted dense class and the actual order of limits
+
+All source references below use the pinned upstream revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98 under
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/.
+Construction is granted; no new Lean result is asserted.
+
+Source/Insertion.lean defines the lattice insertion literally as
+
+ O_(N,p)(v)=a_N^(-d) Section.places[
+                    scaled(threshold_N^(-1)) terminal_(N,p)^(-1)v].
+
+Source/Construction.lean fixes its reference level before any limit.
+A fixed label therefore does NOT mean a uniformly bounded unrenormalized
+Wilson loop. Compactness only bounds each individual cutoff observable.
+
+Use positive-time words of these fixed labels at distinct points, and
+their finite linear combinations. OS/Schwinger.lean builds the Gram
+space from their reflected Schwinger functions. Hilbert/Kolmogorov.lean
+Gram.dense and Gram.whole make their span dense. OS/Dynamics.lean
+constructs the strongly continuous self-adjoint contraction semigroup
+E(t)=exp(-tH), H>=0, acting by translation of the entire word. Its
+vacuum is the empty-word vector Omega, of norm1.
+
+For an exact lattice-to-continuum comparison it is convenient to use
+smooth compact positive-time smearings, each supported in a small ball,
+with the balls for different insertions disjoint. Their lattice form is
+
+ F_(N,p)=a_N^(4n) sum_(r_1,...,r_n)
+                   f(r_1 a_N,...,r_n a_N) product_i O_(N,p)(v_i,r_i).
+
+These include no new normalization freedom. Finite sums of such smeared
+words form a dense OS core: approximate any separated positive-time
+word by approximate identities, using continuity of its reflected Gram
+kernel away from collisions. This also avoids assuming pointwise lattice
+limits at coordinate-projection ties. Extraction.Ordered supplies the
+limits of the actual separated test smearings; no coincident Euclidean
+moments are invoked.
+
+The exact order is MESH FIRST, at each fixed physical period p, followed
+by p along the accepted volume sequence. Extraction/Orders.lean defines
+limits and late precisely in that order; Extraction/Limits.lean applies
+them to a_N^(4n)-weighted sums. One arbitrary diagonal (N,p_N) is not
+the asserted construction limit. For each fixed physical displacement t,
+the period is eventually chosen large enough to contain the shifted
+supports strictly inside its fundamental cell. The cutoff threshold may
+depend on this fixed period and on t. Time is sent to infinity only AFTER
+the continuum and infinite-volume correlation has been obtained.
+
+The uncentered finite correlation
+
+ A_(N,p,F)(t)=omega_(N,p)[theta(F_(N,p)) tau_t F_(N,p)]
+
+converges in that order to A_F(t)=<Phi_F,exp(-tH_S)Phi_F> in the
+UNSELECTED, possibly MIXED table S. The accepted physical theory may
+instead use a selected character phase S_chi. They must not be identified.
+Phase/Mixture.lean constructs the selected tables by character evaluation
+on the compressed ground algebra and proves that S is their full-support
+barycenter. Ordinary finite-Wilson-mean centering subtracts |S(F)|^2,
+which can leave the variance of phase means as a nondecaying zero-energy
+term. The criterion below avoids that problem exactly.
+
+3. A phase-compatible source-error criterion that implies the gap
+
+For t>0 define the DYADIC HEAT DIFFERENCE, at the actual cutoff,
+
+ Delta_(N,p,F)(t)=A_(N,p,F)(t)-A_(N,p,F)(2t).
+
+It consists of TWO uncentered signed correlations of the same normalized
+sources. Every vacuum contribution cancels without choosing or inserting
+a phase selector. Suppose ONE m>0 works for every F in the dense smeared
+core: there are finite D_F and t_F>0, and a decomposition
+
+ Delta_(N,p,F)(t)=G_(N,p,F)(t)+R_(N,p,F)(t),
+ |G_(N,p,F)(t)|<=D_F exp(-mt)+e_(N,p,F)(t),                (2)
+
+for t>=t_F, where for every FIXED t both R and the nonnegative e tend
+to zero in the ordered sense specified above. The safe quantifier is:
+for every epsilon>0, eventually in the period, then eventually in the
+mesh at that period, |G|<=D_F exp(-mt)+epsilon and |R|<=epsilon.
+Thresholds may depend on F,t,epsilon. D_F must NOT grow with t.
+
+The ordered limit is nonnegative by spectral calculus and satisfies
+
+ 0<=Delta_F(t)=integral_[0,infinity) e^(-tE)(1-e^(-tE)) dnu_F(E)
+                                          <=D_F exp(-mt). (3)
+
+For 0<epsilon<lambda<m its lower bound is
+exp(-lambda t)(1-exp(-epsilon t))nu_F([epsilon,lambda]).
+Sending t to infinity proves zero spectral weight on every such band.
+Density of the source span therefore gives
+
+                      1_(0,m)(H_S)=0.                   (3a)
+
+Additional zero-energy phase vectors are ALLOWED. This is the correct
+mixed-theory intermediate statement. It does not falsely claim that
+its entire ground space is the line spanned by the empty-word vector.
+
+The full-ground-subtracted heat signal also follows directly by dyadic
+telescoping. Let P0=1_{0}(H_S). Then, for t>=t_F,
+
+ <Phi_F,(exp(-tH_S)-P0)Phi_F>
+   =sum_(k>=0) Delta_F(2^k t)
+   <=D_F exp(-mt)/(1-exp(-m t_F)).                         (3b)
+
+To transfer(3a) to EVERY selected character, take any nonnegative
+continuous spectral test f supported in a compact subinterval of(0,m).
+The function g(x)=f(-log x), extended by g(0)=g(1)=0, is continuous on
+[0,1]. Approximate it uniformly by polynomials in x. Matrix elements
+of each polynomial in exp(-H) are finite sums of whole-word heat
+correlations at integer times, including the norm at time0. Their
+barycenters are the mixed-table values. The phase word norms are
+continuous and uniformly bounded on the compact character space;
+therefore the uniform polynomial approximation passes to the matrix
+elements and their integrals. It proves
+
+ <Phi_F,f(H_S)Phi_F>
+       =integral_chi <Phi_(F,chi),f(H_chi)Phi_(F,chi)> dmu(chi).
+
+The left side is zero by(3a). The integrand is nonnegative and continuous
+in chi: the required heat continuity is EveryPhase/Decay.uniform_heat,
+with ordinary word-pair continuity for the zero-time term. The full-support
+measure in Phase/Mixture.Resolution.Out consequently forces it to be
+zero at EVERY character, including a selected point of measure zero.
+Using a countable collection of such spectral tests and the dense
+smeared source class in each phase proves 1_(0,m)(H_chi)=0 for every chi.
+EveryPhase/Vacuum.every already proves UniqueHeat for every character.
+Thus each selected phase has exactly its vacuum at zero and gap at least m.
+This transfer uses actual barycenter/continuity receipts, not a guessed
+identification of a phase correlator with a finite Wilson mean.
+
+For the compact smeared core, this continuity and barycenter passage
+are justified before the spectral-polynomial approximation: integrate
+the point-word identities on the compact separated support. The common
+off-collision phase bounds (equivalently the character-uniform word
+bounds in EveryPhase/Pack.sameBound and the strict-value bounds used
+in EveryPhase/Barycenter.eager) give an integrable dominator there.
+Dominated convergence gives phase continuity, and Fubini gives the
+barycenter for the smearing. The same compact-support estimate bounds
+its phase norm uniformly. Thus a statement on boundary word vectors
+is not silently applied to an unbounded family of smearings.
+
+An equivalent concrete source criterion fixes a physical delta>0 and
+uses F-tau_delta F. Its positive heat signal is
+A_F(t)-2A_F(t+delta)+A_F(t+2delta)
+=integral e^(-tE)(1-e^(-delta E))^2 dnu_F(E).
+These filtered source vectors span densely in ker(H_S)^perp, because
+range(I-exp(-delta H_S)) has that closure. A common exponential bound
+on these finite source combinations gives the same spectral conclusion.
+Either variant is stronger than the existing inverse-square time bound.
+
+No cutoff-uniform gap or all-time estimate before the cutoff limit is
+assumed. The physical exponent m is common to the dense class, whereas
+the finite source prefactors can differ. If bounds are first given on
+generating filtered words, positive-semigroup Cauchy--Schwarz extends
+them to finite sums with prefactor (sum_i |c_i|sqrt(D_i))^2.
+
+4. Actual construction budgets prove local source-weighted excision
+
+Here is the estimate behind(1). A reflection tiling T has K cells and
+rootTest_T(f)=|omega(product_(cells c) copy_c f)|^(1/K).
+Copies include the prescribed reflection and complex conjugation.
+Cells/Embedded.lean, theorem planted, states for functions in distinct
+cells, pulled back to cell0,
+
+          |omega(product_i copy_(c_i) f_i)|
+                                  <=product_i rootTest_T(f_i). (4)
+
+Its hypotheses are gauge invariance, measurability, boundedness at the
+given cutoff, and locality strictly inside the cell. An indicator of
+a gauge-invariant local event satisfies these hypotheses; continuity
+of the indicator is not required.
+
+For b=1_bad, all reflected copies are indicators. Their product is
+between0 and ANY one of them. Invariance of the original Wilson law
+under the copy's lattice reflection/translation gives
+
+             rootTest_T(b)<=P(bad)^(1/K).                 (5)
+
+Choose a fixed physical coarse level m and period p BEFORE removing
+the mesh. Cells/Packing.lean, root_fraction, gives EXACTLY
+
+                   K^(-1)=(a_m/period(p))^4.              (6)
+
+Thus K depends on m,p, but NOT on the fine N. The accepted Wcmain
+receipt bounds each normalized source rootTest by
+A_(v,epsilon) a_k^(-d-epsilon), with k fixed and N sufficiently fine.
+It is supplied, for example, by MergeProof/Gardens.gardena and retained
+in the accepted family existence statements such as Trace/Revel.actual_echo.
+We use those CONSTRUCTED witnesses with their Wcmain receipt. This
+receipt is not asserted to follow from an arbitrary family C.Makes alone.
+Extraction/Center.lean turns this into CenteredBook. Around.interior_from
+and Held.fits_budget transport the same bounds to a common coarser
+tiling for finitely many separated insertions, with all orientation
+copies charged. One fixes m, then a sufficiently fine fixed k>=m for
+the margin budget, and only then takes N to infinity.
+
+If the collar anchor lies a positive physical distance from the source
+supports, choose the tiling so its whole fixed finite stencil is in a
+different cell, also strictly inside. Fine stencils shrink like a_N.
+Apply(4) with this extra indicator and use(5). This proves(1) with a
+finite source constant independent of N. This argument uses the ACTUAL
+renormalized family; it does not estimate a_N^(-d) by an invented
+uniform bare-field bound.
+
+For product compact smearings in distinct small cells, sum(1) over the
+source grid points. The factors a_N^(4n) make the discrete sum of |f|
+uniformly bounded, by its elementary Riemann-sum bound. No factor
+a_N^(-4n) is lost. Finite sums and a finite partition of separated
+supports extend the conclusion. The same argument covers reflected,
+translated and centered source combinations: finite mean coefficients
+are bounded by their already convergent unmarked moments.
+
+For fixed L bad cells, the first-bad partition of the union writes its
+indicator as sum_i b_i product_(j<i)(1-b_j). These factors live in
+distinct cells, rootTest(1-b_j)<=1, and hence
+
+ |omega[(product sources) 1_(some bad)]|
+                      <=A sum_(i=1)^L P(bad_i)^(1/K).     (7)
+
+Events supported in one cell can first be grouped by their union.
+For each fixed p, ordinary P(bad_i)->0 makes(7) vanish in the inner
+mesh limit. The subsequent volume limit is zero even though K and A
+may grow with p. No uniform-in-p rate or exchanged limits is asserted.
+
+Crucial scope: this bounds the ABSOLUTE VALUE OF A SIGNED INSERTION
+EXPECTATION. It does NOT bound omega[|product sources|1_bad], arbitrary
+state-weighted norms, or a source that overlaps the bad cell. Those
+stronger quantities are not needed for this local correlation excision.
+
+5. Ordinary rarity in the SAME full four-dimensional Wilson law
+
+The elementary full-law estimate is recorded in the parent
+StationaryCollarTypicality note; the needed argument is included here.
+On an isotropic periodic four-dimensional lattice of V sites there
+are4V links and6V plaquettes. For beta>=1 constrain each link to the
+angular cap beta^(-1/2). Its normalized Haar mass is at least
+12^-1 beta^(-3/2), and each plaquette price is at most8/beta.
+The normalized partition function therefore obeys
+
+ Z>=12^(-4V) beta^(-6V) exp(-48V).
+
+The function -log Z is concave in beta and is zero at beta0. Thus
+omega(S)=(-log Z)'<=(-log Z)/beta. Translation and full hypercubic
+symmetry divide this bound among the6V identical face expectations:
+
+ omega(1-Re U_p)<=h_beta,
+ h_beta=[log beta+(2/3)log12+8]/beta.                      (8)
+
+All four link orientations are integrated. This is NOT the periodic
+three-spatial-link product-path law with all temporal links set to I;
+no periodic temporal gauge choice or holonomy sector is discarded.
+
+Suppose the bad collar is defined by r contractible based holonomies
+H_j with maximum chord ||H_j-I||>eta0, each expressible by a filling of
+at most A0 ORIGINAL plaquettes, conjugated by their transport paths.
+The group chord telescope and Cauchy--Schwarz give
+
+ ||H_j-I||^2<=2 A0 sum_(filling j)(1-Re U_p),
+ P(bad)<=2r A0^2 h_beta/eta0^2.                            (9)
+
+Repeated faces are counted with multiplicity. Finite temporally
+transported spatial collars can be described this way using the actual
+temporal Wilson lines; the constants are fixed before the cutoff limit.
+This is precisely the gauge-invariant full-law form needed in(5).
+
+Combining(1),(8),(9) proves, for these separated fixed local defects,
+
+ |omega[(product renormalized sources)1_bad]|
+       <=A [2r A0^2/eta0^2 * h_beta]^(1/K) ->0.            (10)
+
+This is a positive source-level conclusion from the accepted construction
+and an original-law energy estimate. It does not claim that a conditional
+product-path overlap theorem is already a bound for the full four-link
+conditional operator; that law/geometry comparison remains separate.
+
+6. Why this does not yet provide the good part in(2)
+
+The accepted off-collision correlation bounds alone do not supply
+uniform ordinary L^(2+epsilon) norms of the point sources. Powers of
+|F_N| create coincident copies, and the Table off-collision order bound explicitly contains no
+replicated-product bound by implication. Wcmain is a specific different
+receipt, and(4) uses it only with separated cells. OS Gram convergence
+gives bounded reflected norms, not uniform integrability of arbitrary
+ordinary state densities against every cutoff-dependent event.
+
+Likewise (10) cannot be summed across an unrestricted fine lattice
+propagation. If a proposed telescoping argument produces J_N(t) defects,
+its available error budget is
+
+            A J_N(t) [C h_(beta_N)]^(1/K),                (11)
+
+even supposing all source/cell budgets in that sum remain bounded.
+For a fixed physical interval t and J_N(t) of order t/a_N, the accepted
+relation beta_N/log(1/a_N)->c_G>0 gives
+
+ log{a_N^-1 h_(beta_N)^(1/K)}
+       =beta_N/c_G-(log beta_N)/K+O(log log beta_N)+o(beta_N)
+                                                        ->+infinity. (12)
+
+This shows that the displayed upper budget does not close; it is NOT
+a lower bound on the true error. Even an ordinary exponential rarity
+exp(-b beta) would require b/K>1/c_G in this direct sum, and K grows
+with the physical period. No such volume-uniform improvement follows
+from(8). The unrenormalized-source shortcut would be worse and is not
+used here.
+
+A finite number of defects per FIXED PHYSICAL coarse interval would
+avoid this N-dependent sum. But a collar spanning positive physical
+lengths has a growing number of fine edges/filling plaquettes. Its
+constants r,A0 in(9) are no longer fixed, and our existing normalized
+overlap estimates do not cover that physical-size geometry. Merely
+calling a fine block a coarse step changes neither fact.
+
+Nor does truncating finitely many bad cells automatically yield the
+good-part exponential in(2). That requires an actual correlation or
+covariance-preserving propagation estimate, retaining the same source
+normalization and finite period, with one m>0. Products of local overlap
+errors or conditional sampler filters are not the physical transfer.
+The previous local fast-channel and small-beta source-closure theorems
+do not establish this weak-coupling continuum good-part estimate.
+
+7. The precise next obligation and a useful limit-order example
+
+A viable completion must exhibit a decomposition(2) for the fixed
+renormalized dense class. Its remainder can now include finitely many
+separated local collar defects covered by(10), with no all-state norm
+claim. To treat extensive propagation, it still needs one of:
+an error representation with bounded total source-weighted coefficient
+per physical time; a physical-size block estimate with controlled
+collar fillings and source budgets; or a directly summable weighted
+defect bound stronger than(11). In every case the surviving good part
+must have a COMMON physical exponent m and a t-independent source
+prefactor. These are concrete missing estimates, not assumptions made
+in the present note.
+
+There is no logical requirement that every cutoff have a common gap.
+For illustration only, take an abstract cutoff Hamiltonian with energies
+0,1,epsilon_N and a fixed source representative
+psi_N=sqrt(1-epsilon_N)e_fast+sqrt(epsilon_N)e_slow.
+Its heat correlation is
+(1-epsilon_N)e^-t+epsilon_N e^(-epsilon_N t), which tends to e^-t
+for every fixed t, although the cutoff gap tends to zero. The limiting
+source Hilbert space contains the fast vector and vacuum; the extra
+slow component has vanished. Amplifying it by epsilon_N^(-1/2) selects
+a different cutoff-dependent source family and is not allowed by the
+fixed-label statement. This example justifies the limit-order strategy;
+it is not a Wilson counterexample or a proof that its rare sectors vanish.
+
+The concrete progress here is(10), and its compatibility with the
+phase-correct dense OS criterion(2). The required common exponential bound and continuum
+Yang--Mills mass gap remain unproved.
+
+8. Reproduction and independent review
+
+Run python3 scripts/probe_yang_mills_continuum_source_decay.py and
+python3 -m py_compile scripts/probe_yang_mills_continuum_source_decay.py.
+The diagnostic has33 high-level cases:5 reflection/chessboard checks,
+4 source-normalization checks,9 phase/spectral checks,7 ordered-limit
+checks, and8 propagation/cap arithmetic checks. All pass; compilation
+passes. The finite reflection model is explicitly a Q8 spin cycle,
+not a cubature substitution for the continuous full Wilson measure.
+The parent and an independent swarm reviewer checked the analytical
+argument and the relevant pinned source receipts: PASS. In particular
+the mixed/selected-phase distinction and the constructed-witness Wcmain
+scope were reviewed explicitly.
+
+Diagnostic: scripts/probe_yang_mills_continuum_source_decay.py.
+Prior hashed files are preserved. No Lean edit, remote job, commit or
+push is made. Finite diagnostic models only test the stated probability,
+reflection, spectral and limit-order algebra, not a Wilson continuum gap.

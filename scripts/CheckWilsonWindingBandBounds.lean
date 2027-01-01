@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonWindingBandBounds
+
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.norm_deficit
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.disjoint_cost
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.half_trace
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.reflected_extra
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.reflected_pair
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.reflected_triple
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.triple_norm
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.shift_orthogonal
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.triple_telescope
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.triple_square
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.time_quotient
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.sector_power
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.trace_lower
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.exponent_window
+#print axioms UnifiedTheory.Audit.WilsonWindingBandBounds.example_power

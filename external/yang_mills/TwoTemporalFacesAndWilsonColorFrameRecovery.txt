@@ -1,0 +1,296 @@
+Predicting a spatial plaquette from the two time boundaries of a Wilson slab
+
+18 November 2026. Work on the original homogeneous, isotropic SU(2) Wilson
+four-tori on the matched trajectory. Write b for the inverse bare coupling,
+n=P/a for the even period in ticks, X_t for all spatial links at time t and
+Q=b(s_0-E s_0) for a spatial 12-plaquette at time zero, with s=1-Tr(U_p)/2.
+All norms use the normalized periodic Wilson probability. This analytical
+derivation uses the quantitative rooted Ward and pressure estimates of
+GrowingDistanceNeutralPlaquetteEstimate.txt and the relative box calculation
+of ExteriorPredictionOfANeutralWilsonPlaquette.txt, sections 6 and 7.
+
+Let r tend to infinity with b, with r<=b^(1/20000), at fixed physical P.
+Write M_1=E[Q|X_r], M_2=E[Q|X_-r,X_r], and A for the orthogonal projection
+of Q onto the closed space of all sums of a function of X_-r and a function
+of X_r. By the spatially local-in-time Wilson action, M_2 is also the
+prediction from the complete exterior of the open temporal slab. With
+eta(s)=sum_{j>=1}(-1)^(j-1)/j^s and V_r=3/[2 pi^4 (2r)^8],
+
+     ||M_1||_2^2 / V_r -> 1,
+     ||M_2||_2^2 / V_r -> [2 eta(4)]^2,
+     ||A||_2^2   / V_r -> 2 eta(8).                                  (1)
+
+In particular the fraction of the predicted variance outside the entire
+additive space tends to 1-eta(8)/(2 eta(4)^2). A nonlinear joint observation
+of the two slices carries this fraction. The estimates in (1) involve only
+one local neutral source, and a r tends to zero. They supply no physical
+exponential rate.
+
+1. What a reflecting half-period measures
+
+For t<n/2 put f_t(X_0)=E[Q at -t | X_0] and
+D_t(X_0,X_(n/2))=E[Q at -t | X_0,X_(n/2)]. The reflected half paths
+are independent conditional on their two common boundary slices, with
+identical conditional laws by time reflection. The tangential 12-price
+is real and invariant under time reflection. Writing C(s)=E[Q_0 Q_s],
+
+  ||D_t||_2^2=C(2t),  <D_t,D_u>=C(t+u),  E[D_t|X_0]=f_t.             (2)
+
+The endpoints of the r-neighborhood in (1) are only 2r apart. The pair
+in (2), by contrast, bounds a half-period. These different geometries
+are used at their actual circumferences throughout. The microscopic
+Ward estimate gives C(j)=(3/2) k(j)^2+O(epsilon), where
+epsilon=b^(-1/240)(log b)^(1/4), k(j)~1/(pi^2 j^4). Its error is
+o(r^(-8)) for j a fixed positive multiple of r. In particular
+||M_1||_2^2<=C(2r)=(1+o(1)) V_r.
+
+2. A relative color orientation obtained from the two slices
+
+On each slice root the 12-plaquette colors sqrt(b) Im U_p by parallel
+transport on that slice to its own root at spatial origin. Call the resulting
+vectors a_z at -r and c_z at +r, indexed by common spatial locations z.
+Let O be the actual adjoint of straight temporal transport taking the color
+frame at +r to the frame at -r. O uses the intervening temporal links.
+Construct instead this statistic from only the two spatial slices:
+
+     T_raw = sum_{z in J} a_z c_z^T / (M k(2r)),                       (3)
+
+where J is a cubic patch of distinct sites of side ceil(r^7), M=|J|.
+Let T be its Frobenius-metric projection on the closed operator-norm unit
+ball. Both matrices transform covariantly under the two independent root
+rotations, and the projection is unique and equivariant. Then
+
+     ||T-O||_(L2,Frob) <= C r^4 (M^(-1/2)+sqrt(epsilon)) = o(r^(-4)).  (4)
+
+To verify it, multiply on the right by O^T and compare to I. Now all vectors
+have one common root. The needed paths can be chosen coordinate-simple,
+with the upper-slice path preceded by the one temporal connector. Each
+path has length O(r^7) and the supporting chart fits well inside b^(1/16).
+The Ward moment replacement controls every rooted product of two or four
+components of this array with absolute error C epsilon. The error in
+the averaged squared unnormalized deviation is still O(epsilon), since
+the two spatial sums have the prefactor M^(-2). For the three independent
+Maxwell colors the normalized mean before division is k(2r)I. The
+centered four-point contractions at z,z' are bounded by a constant times
+(1+|z-z'|)^(-8), using |Pi_(12,12)(v,t)|<=C(1+|v|+|t|)^(-4).
+Their sum after division by M^2 is O(1/M). Divide by k(2r)^2 and use
+contractivity of projection since O itself belongs to the ball. The rate
+in (4) follows from M comparable to r^21 and epsilon r^16 -> 0. In
+particular there is no statistical independence assumption on the
+reference plaquettes or on their spatial paths.
+
+3. A lower test for the full two-slice measurement
+
+For a fixed real even smooth compactly supported spatial profile phi, put
+g_z=r^(-3) phi(z/r). Let Z_- and Z_+ be the two separately rooted sums
+of slice colors with these weights. They transform under the root gauge
+on their own slices. Form the centered version of the neutral readout
+
+       ( |Z_-|^2 + |Z_+|^2 + 2 Z_-^T T Z_+ ) / 2.                     (5)
+
+Replacing T by O brings both color sums to one common frame. The
+replacement changes its pairing with Q by o(r^(-8)) and its L2 norm by
+o(r^(-4)). In detail ||Q||_4<=C and ||Z_±||_8=O_phi(r^(-2)). For the
+latter assertion use the eighth Ward moment: the Gaussian variance
+is O_phi(r^(-4)) by the Fourier formula below, ||g||_1 is bounded and
+the additive O_phi(epsilon) error is o(r^(-16)). Apply Holder with
+exponents 4,8,8,2 to the pairing. For the norm use 8,8,4 and note
+||T-O||_4=o(1) by boundedness and (4); centering preserves the estimate.
+No independent draws of the reference statistic and the test are needed.
+
+The diagonal spatial 12-covariance at time separation j has spatial
+Fourier multiplier S(p) exp(-j theta(p)), with
+   D_i=2-2 cos(p_i), W=sum_{i=1}^3 D_i,
+   S=(D_1+D_2)/sqrt(W(W+4)), theta=2 asinh(sqrt(W)/2).
+This follows by integrating (D_1+D_2)/(W+2-2 cos(p_4)) over p_4.
+Set dnu(q)=(q_1^2+q_2^2)/(2|q|) dq/(2pi)^3 on R^3, x=exp(-|q|).
+In the Maxwell common-root computation let d be the single-color
+covariance of the central face with the sum of both boundary fields,
+and v the variance of that sum. Fourier scaling gives
+   r^4 d -> int 2 x phi_hat dnu,
+   r^4 v -> int 2(1+x^2)|phi_hat|^2 dnu.                             (6)
+Periodized Poisson summation gives rapid frequency decay for the fixed
+smooth profile and permits dominated convergence after rescaling by r.
+For the common-root version of (5), the Wilson covariance with Q equals
+(3/2)d^2+o(r^(-8)), and its variance is (3/2)v^2+o(r^(-8)).
+These are four-field Wick calculations with bounded coefficient sums.
+The price remainder is O(1/b) in any fixed Lp norm and centering uses the
+actual means. The same estimates, to the stated precision, hold for (5).
+
+The supremum of the limiting d^2/v after multiplication by r^4 is
+int 2x^2/(1+x^2) dnu. Indeed its maximizing Fourier profile is
+x/(1+x^2)=1/(2 cosh |q|). Smooth compactly supported physical
+profiles approximate this profile in the norm in (6). For example its
+inverse transform is Schwartz, so smooth spatial truncations converge.
+Consequently the variational inequality ||M_2||>=|E QY|/||Y||
+with (5) gives the desired lower coefficient. In the unscaled lattice
+notation the corresponding one-color coefficient is
+   int S(p) 2 exp(-2r theta)/(1+exp(-2r theta)) dp/(2pi)^3
+       ~ [2 eta(4)/pi^2] (2r)^(-4).                                  (7)
+For example, pair successive terms of the geometric series; their
+integrals are the successive differences of k(2jr), bounded by
+C(2jr)^(-4). Dominated convergence gives (7).
+
+For one slice use only the centered half-square of Z_+. The scaled
+overlap and variance are int x phi_hat dnu and int |phi_hat|^2 dnu.
+The optimal profile is x, giving the coefficient k(2r). Real even
+compact smooth spatial tests approximate it: first truncate and smooth
+away the origin in frequency, then approximate its Schwartz inverse
+transform by smooth compactly supported spatial functions in H^1.
+The weight of dnu is bounded by C(1+|q|^2). This lower bound and (2)
+prove the first assertion of (1), and
+   ||D_t-f_t||_2=o(r^(-4)) at each t/r fixed and positive.             (8)
+
+4. Upper bound with arbitrary joint functions of both slices
+
+Keep the two temporal faces at ±r and use spatial half-width A r in
+all three directions for a fixed positive integer A. The exterior of
+this relative rectangle contains both full slices. The conditional
+mean from both slices thus has norm at most that from the rectangle.
+The relative-form argument in sections 6 and 7 of the exterior
+plaquette note applies for each fixed A. In particular, the tensor
+interval complexes have first positive singular value >=c_A/r, the
+coefficient sums for the two relative homotopies are O_A(r^3), and
+boundary root paths and fillings cost O_A(r) and O_A(r^2). Thus the
+quadratic representation error is O_A(r^8/sqrt(b))=o(r^(-4)).
+The second and fourth moment errors for the boundary stencil after
+scaling its field by r^2 are O_A(epsilon r^20)=o(1). Its resulting norm
+is sqrt(3/2) times the one-color projected variance, up to o_A(r^(-4)).
+
+The scaled one-color variance has the same image series as for the
+relative cube, with spatial displacements multiplied by A. For the
+continuum coefficient write
+   K(y)=[1-2(y_1^2+y_2^2)/|y|^2]/(pi^2 |y|^4).
+The sign from the two even and two odd coordinate extensions is
+(-1)^(p_3+j) for (spatial, temporal) image indices (p,j). Subtract
+the image sum with its central self term omitted. At fixed A the
+lattice-to-continuum passage is justified by the relative cube
+difference estimates, with constants depending on A. To then send A
+to infinity group consecutive temporal images at 2k,2k+1. For p nonzero
+their difference has absolute value at most
+ C int_0^1 [A^2 |p|^2+(2k+s)^2]^(-5/2) ds.
+Its sum over k is O((A|p|)^(-4)), summable in three spatial dimensions.
+This grouping agrees with the cube grouping since the temporally
+paired series is absolutely summable. Spatial images therefore cost
+O(A^(-4)). The p=0 remainder is -sum_{j!=0} (-1)^j/(pi^2 j^4).
+It equals 2 eta(4)/pi^2=7 pi^2/360, exactly (7) on scaling by (2r)^4.
+The limsup for the retained slab is bounded by this limit, taking the
+mesh limit before A tends to infinity. Together with (5)-(7) this
+proves the middle assertion in (1).
+
+5. All additive observations on the actual thermal torus
+
+On the marginal slice L2 space let L_s h(x)=E[h(X_s)|X_0=x].
+Each L_s is a self-adjoint positive semidefinite contraction for
+0<s<n. Indeed the pair density relative to spatial product Haar
+is K^s(x,y) K^(n-s)(y,x)/Z for the positive gauge-projected Wilson
+transfer. The product kernel is positive semidefinite by the Schur
+product theorem (equivalently by tensoring two Gram kernels).
+Invariance and reality give self-adjointness and conditional
+expectation gives contractivity. We only use the action on gauge
+invariant slice functions, which suffices since Q is gauge invariant.
+No semigroup identity for these finite-period L_s is assumed.
+
+By reflection about time zero the best additive observation of Q
+lies in the symmetric space h(X_-r)+h(X_r). Its scalar product with
+Q is 2<f_r,h>, and its squared norm is 2<h,(I+L_(2r))h>. In particular
+the symmetric space is closed and its projection has squared norm
+  ||A||^2=2<f_r,(I+L_(2r))^(-1)f_r>.                                (9)
+This inverse is bounded by one at every cutoff and circumference.
+
+For fixed positive multiples s,t of r with t+s<n/2, conditional
+independence on the two arcs gives E[D_t|X_s]=f_(s+t)(X_s).
+Consequently (8) gives ||L_s f_t-f_(s+t)||_2=o(r^(-4)).
+Also <f_t,f_u>=C(t+u)+o(r^(-8)) for fixed positive t/r,u/r:
+apply (2) and use (8) for the inner product of the two orthogonal
+remainders D_t-f_t and D_u-f_u. By contractivity and iteration for
+each fixed integer j>=0, obtain
+    <f_r,L_(2r)^j f_r> / V_r -> (j+1)^(-8).
+To evaluate (9) use the finite alternating expansion of 1/(1+x)
+on [0,1]. Its remainder after degree m has magnitude <=x^(m+1).
+After integration the relative remainder is at most (m+2)^(-8)
+in the limsup. Sending m to infinity proves the last assertion
+of (1). In particular this computation includes arbitrary nonlinear
+single-slice functions within each summand.
+
+6. What happens to the color mechanism at positive physical separation
+
+There is an independent, exact limitation on estimating O. Freeze all
+links except the d temporal links on its straight path, d=2r. Their
+conditional laws factor over ticks, with one-link SU(2) von Mises
+parameters <=6b. The spin-l/2 Fourier multiplier for one such draw
+has norm I_(l+1)(kappa)/I_1(kappa)<=exp(-c l/b), as proved in
+OriginalWilsonTemporalHolonomyAndChargedThreshold.txt, section 1.
+Conditioning back down to just the two endpoint slices preserves the
+operator norm bound. Thus for every cut-only matrix estimator T',
+
+ E ||T'-O||_F^2 >= 3-E||E[O|cuts]||_F^2 >= 3(1-exp(-c d/b)).        (10)
+
+The zero estimator costs 3. The best error therefore tends to 3 when
+ad is a fixed positive length. For endpoint color vectors B,C, their
+aligned bilinear has conditional mean bounded by exp(-c d/b)|B||C|.
+Its conditional square, however, has a surviving scalar part:
+  |E[(B^T O C)^2|cuts]-|B|^2 |C|^2/3|
+                <= (2/3) exp(-c d/b) |B|^2 |C|^2.                    (11)
+Indeed a symmetric tensor of two adjoint colors splits into its scalar
+trace and its spin-two traceless part. The latter part of B tensor B has
+Frobenius norm sqrt(2/3)|B|^2 and the spin-two twist obeys the Fourier
+bound. Equations (10) and (11) keep the true Wilson normalizers.
+
+The short-distance reconstruction, its failure for a bare straight
+color line at positive physical distances, and the invariant term in
+(11) are compatible. For a physical mass gap one still needs to bound
+how the neutral amplitudes at the two ends correlate. In particular
+the factor |B|^2 |C|^2 in (11) has a vacuum-subtracted correlation of
+its own. The charged Fourier estimate does not bound it. The additive
+calculation (9) controls the source-specific prediction cost on the
+proved window, and includes the second boundary in the correct thermal
+law. The window ends with the physical time tending to zero.
+
+7. Which energies account for the measured contraction
+
+The moments in section 5 determine the limiting spectral measure of
+L_(2r) in its vector f_r/||f_r||. They are (j+1)^(-8) for every fixed
+integer j>=0, the moments of X=exp(-Y) where Y has density
+y^7 exp(-y)/7! for y>0. Compact support on [0,1] gives uniqueness.
+In particular ||L_(2r) f_r||/||f_r|| -> 3^(-4). The limiting
+spectral measure still places weight arbitrarily close to 1.
+
+There is an independent statement about the actual Wilson time transfer
+on the same periodic mesh. For the energy-difference measure
+mu=sum p_i |Q_ji|^2 delta_(E_j-E_i), one has int exp(-ta Delta)dmu=C(t).
+In the probability law exp(-2ra Delta)dmu/C(2r), the moments of
+X=exp(-2ra Delta) tend to (j+1)^(-8) by the Ward asymptotic for each
+fixed j. Tightness follows from the first moment, uniform integrability
+of each power from the next. All limiting moments are <=1, so every
+subsequential limit is supported on [0,1]. Its law is therefore the
+same Gamma transform as above. Equivalently 2ra Delta tends in law
+to Gamma(shape 8, rate 1). The variables are thermal differences, so
+negative values are included before taking the limit. For fixed z>0,
+removing the tilt on the compact rescaled interval gives
+   mu{0<=2ra Delta<=z}/C(2r) -> z^8/8!.
+The relevant physical energies grow as 1/(ar). Even a physical spectral
+interval with arbitrarily small positive weight near zero is compatible
+with these asymptotics. This is equality of limiting marked laws, with
+no identification of the finite-period conditional transition as the
+physical heat operator.
+
+8. An explicit center-invariant operator with the same boundary signal
+
+The 12-plaquette tested above has an exact center-invariant counterpart
+on the same spatial slice. In SU(2), Tr_ad U=(Tr_fund U)^2-1, so put
+
+ Q_ad = (b/8)[(3-Tr_ad U_p)-E(3-Tr_ad U_p)]
+      = (1/2)(|B_p|^2-E|B_p|^2)
+      = Q-(b/2)(s_p^2-E s_p^2).
+
+As a multiplication operator this commutes with every individual
+link-center flip. It is nonconstant. The actual local price moments give
+||Q_ad-Q||_4 <= C/b. Conditional expectation and orthogonal projection
+are contractions in L2, so each of the three norms in (1) changes by at
+most C/b=o(r^(-4)). The covariance at each fixed multiple of r changes
+by O(1/b)=o(r^(-8)). Thus the full constants, the nonadditive fraction
+and the marked Gamma limit also hold for this specific adjoint
+observable. This locates a concrete neutral source left untouched by
+the electric-parity result. Its physical-time decay after continuum
+source normalization is still unknown.

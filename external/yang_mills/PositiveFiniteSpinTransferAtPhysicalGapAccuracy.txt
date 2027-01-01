@@ -1,0 +1,87 @@
+19 November 2026. Approximation of the entire Wilson transfer
+spectrum at a precision smaller than the sought lattice gap.
+
+At positive bare coupling b and finite spatial volume V=N^3, take
+the ordinary Wilson transfer K=D C D on the gauge-invariant Haar
+cut space. D contains the spatial half plaquette factors; C contains
+the temporal-link integrals for the kinetic factors. Use Re U=Tr U/2
+and any common scalar normalization. For j>=0 and s>=0 put
+
+   p_(j,s)(x)= exp(-s) sum_(r=0)^j [s(1+x)]^r/r!,     -1<=x<=1.
+
+The Poisson identity gives pointwise, for s<=b,
+
+   (1-delta) exp(s x) <= p_(j,s)(x) <= exp(s x),
+   delta=Pr(Poisson(2b)>j).
+
+Replace every temporal factor exp(b x) by p_(j,b) and every spatial
+half factor exp(b x/2) by p_(j,b/2). Call the transfer K_j. There
+are at most 9V factors per tick (3V kinetic and 3V spatial at each
+end), so its kernel satisfies the pointwise inequalities
+
+           (1-eta)K(x,y) <= K_j(x,y) <= K(x,y),
+           eta=1-(1-delta)^(9V) <= 9V delta.                      (1)
+
+The integrations in the temporal gauge variables preserve (1).
+K_j is itself positive semidefinite: the normalized fundamental
+trace is of positive type, the constant and nonnegative sums and
+pointwise products of positive-type functions are of positive type,
+and hence the kinetic convolution with p_(j,b) is positive on
+each link. The product kinetic convolution commutes with gauge
+projection. The two real positive spatial halves give a positive
+sandwich. The kernels also have positive pointwise values.
+
+Only spins 2s_edge<=j occur in each polynomial kinetic factor by
+SU(2) tensor powers, so K_j has finite rank. Its image lies in
+D_j times the tensor Peter--Weyl cutoff 2s_edge<=j, restricted to
+physical states, where D_j denotes the polynomial spatial half.
+The dimension of the unconstrained tensor cutoff is
+[sum_(l=0)^j (l+1)^2]^(3V); gauge restriction can reduce it. The
+matrix can be constructed without a quadrature assumption. For rational
+b, drop the common exp factors, expand in quaternion coordinate
+monomials, and integrate monomials over link Haar on S^3. Odd moments
+vanish componentwise, and even moments are products of half-integer
+rising factorials divided by (2)_(total half degree), hence rational.
+The gauge projector uses the same type of Haar integrals. One may
+remove linear dependencies in the Gram matrix before computing
+generalized eigenvalues. This does not make the matrix small.
+
+Let lambda_0 and lambda_(0,j) be the respective largest eigenvalues,
+and normalize A=K/lambda_0, A_j=K_j/lambda_(0,j) on the same Hilbert
+space, extending the finite-rank operator by zero. From (1),
+
+                ||A-A_j|| <= 2 eta.                               (2)
+
+Indeed |(K-K_j)f|<=eta K|f| pointwise, giving the operator bound
+eta lambda_0 for the difference. The top eigenvalues differ by
+at most eta lambda_0, by the variational principle. The change of
+normalizer costs at most the same eta in the normalized norm.
+This uses no operator-order inference from pointwise kernel order.
+By minmax it applies to every ordered eigenvalue ratio, with no
+division by the number of states or by a thermal trace. Telescoping
+costs at most 2l eta over l normalized ticks. In particular every
+original state with physical energy <=E lies within
+eta exp(aE) times its norm of range(K_j): on this band invert A
+and use ||(I-P_range) A||<=eta. This is in the original Haar
+physical Hilbert space, prior to a ground-state transform.
+
+For example, choose j+1>=4 e b and
+j+1>=log_2(9V/(a epsilon)) with 0<a epsilon<1. The factorial-moment
+Poisson bound delta<=(2 e b/(j+1))^(j+1) gives eta<=a epsilon.
+Taking epsilon->0 allows direct comparison at the physical mass
+scale. If the normalized second eigenvalue of A_j is <=1-ca for
+a common c>0 along such a sequence, (2) gives the original physical
+lower bound E_1>=c-2epsilon at small mesh, using -log x>=1-x.
+Conversely an original low-energy eigenvalue is visible in this
+finite transfer up to the same additive 2a epsilon. For b of order
+log(1/a) on a fixed physical torus it suffices to retain a
+logarithmic spin cutoff for any fixed polynomial precision in a.
+
+This controls all states at the original bare coupling, including
+the low-lying singlets. The earlier GaussStarSpinCutoffForThePhysicalWilsonPurity.txt
+gave sharper spin thresholds for a thermal purity on particular
+rectangles. Here the polynomial transfer retains a nonnegative
+history weight and the error bounds hold in operator norm at any
+volume. The estimate moves the remaining task to bounding the
+retained second eigenvalue uniformly; neither positive type nor the
+finite dimension supplies that bound as V and j grow.

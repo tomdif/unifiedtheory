@@ -1,0 +1,282 @@
+A center-neutral Wilson gap test from twisted rectangles
+19 November 2026. Finite regulator derivation, with two coupling-limit checks.
+
+1. A positive transfer trace in each of the four directions
+
+Use the homogeneous SU(2) Wilson law with probability Haar on a rectangular
+four-torus with all side lengths at least four. Label the 64 central twists
+by six bits B_ij, i<j. For B_ij=1 reverse the Wilson half-trace on the stack
+of ij faces with fixed x_i,x_j and arbitrary transverse coordinates. Denote
+the resulting raw positive partition by Z_B. Different cocycle representatives
+are exactly related by Haar-preserving link sign changes. For a temporal
+direction 0 put g=(B_01,B_02,B_03), m=(B_23,B_13,B_12), and define
+
+     p(B)=B_01 B_23 + B_02 B_13 + B_03 B_12 mod 2,
+     Z_minus = (1/8) sum_B (-1)^p(B) Z_B.                         (1)
+
+The phase is the torus discrete theta angle of SO(3) with dyonic line
+sectors; see Aharony, Seiberg and Tachikawa, arXiv:1305.0318. We use
+only the following explicit lattice identities. Let K_m be the positive
+transfer for spatial twist m. Its magnetic factor changes with m; its
+kinetic convolution and the gauge projector are the ordinary ones. Write
+P_e=8^(-1) sum_g (-1)^(e.g) U_g for the orthogonal projection on electric
+flux e of the three commuting spatial center flips. These unitary flips
+commute with K_m. Move the temporal stacks to the final seam to get
+
+     Z_(m,g)=Tr(U_g K_m^t),       Z_minus= sum_m Tr(P_m K_m^t).    (2)
+
+Concretely a flip changes the sign of the links in its spatial direction
+across one transverse cross-section. It preserves every spatial plaquette
+and puts exactly the specified sign in the closing time step. This
+proves (2) with the same raw normalization for every background. In any
+choice of time p(B)=m.g in that choice, since it sums the three pairings
+of the four axes. Thus Z_minus is the ordinary unweighted trace of a
+positive direct sum transfer K_minus in EACH coordinate direction. Both
+the 1/8 in (1) and the signs matter: omitting the signs includes eight
+vacua at zero coupling. The signed path sum itself is not a probability.
+
+For every B, erasing all B_ij involving a chosen axis i raises or preserves
+Z_B: view i as time and use |Tr(U K^t)|<=Tr K^t. The surviving bits are
+exactly the spatial twists for this transfer. Iteration gives Z_B<=Z_0.
+Sending t to infinity at fixed spatial sizes bounds the largest eigenvalue
+of K_m by that of K_0, denoted lambda. The positive Perron vector of K_0
+is center invariant and belongs to (2); hence the leading eigenvalue of
+K_minus is exactly lambda. For b>0 at finite volume, the positive
+continuous gauge-projected integral kernel of each K_m is strictly
+positive everywhere. Its own top vector is unique and center invariant.
+Consequently each m!=0 block restricted to e=m lies strictly below
+lambda even if the unrestricted top eigenvalues tie.
+
+2. A one-box criterion and what it implies
+
+On spatial (2n)^3 write H_minus=2 log Z_minus(n)-log Z_minus(2n).
+The permutation and positivity arguments in
+OneRectangularWilsonBoxUnderPartialSpatialEnlargement.txt apply verbatim
+to (1)-(2). They use only traces of positive powers and exchange of equal
+side lengths, both with no box-dependent multiplicative correction. If
+
+     H_minus <= H_* = 2 log(1+23/2000)-log(1+(23/2000)^2),
+
+then the excitation odds x_minus at clock n are <=23/2000. Setting
+q=85 x_minus <1, every spatial N^3 with N>=2n at the same bare coupling
+satisfies
+
+     ||T_neutral|_(h perp)|| <= q^(1/n),
+     Tr(T_neutral^N)-1 <= q^(N/n),                                 (3)
+
+where T_neutral is K_0/lambda restricted to center-neutral ordinary
+states. These are results on the actual periodic untwisted transfer,
+since it contains this block of (2) with exactly its own vacuum and
+eigenvalues. Purely electric winding sectors of K_0 are absent from
+the sufficient test. The seven auxiliary sectors with e=m!=0 are
+present. Their dynamics cannot be thrown away in evaluating (1).
+For an->s>0 a common strict bound on q supplies a physical gap on
+the neutral vacuum transfer. The test can be applied separately from
+the original all-sector criterion. No inequality ordering their
+entropies at every regulator is assumed.
+
+The one-site enlargement proof in ContinuousWilsonBoxDilationAndThe-
+SingletThermalStressTest.txt also applies to the completed positive
+transfer (2), axis by axis. Thus H_minus<=0.05 for n>=4000 suffices:
+its dimensionless eigenvalue rate per n ticks is at least
+exp[-1/(n-1)](log(1/H_minus)-2.9). The trace-tail argument below uses
+the first proof's dyadic estimate if H_minus<=H_*. With the relaxed
+seed instead use the second proof's bound on the odds at clock
+floor(N/2) on the actual N^3 box, which is exponentially small in
+P for the same reason.
+
+There is a way to handle the possibly substantial heat in the original
+charged sectors when the infrared limit uses periodic time. Fix an outer
+cube with aN=P, and put the temporal twists at its far seam. The neutral
+periodic trace Z_neut=Tr(P_0 K_0^N) is the POSITIVE equal-weight sum of
+the eight temporal-twist path integrals divided by eight. All are <=Z_0.
+Its normalized path measure therefore contains the ordinary periodic law
+as a mixture component of weight Z_0/(8 Z_neut)>=1/8. This domination
+uses only this neutral eight-term law, and never the signed law (1).
+
+Consider any contractible gauge-invariant cylinder F of sup norm <=1
+supported in physical time width r and away from the closing seam.
+Its insertion A_F, with k ticks in its support and normalized by
+lambda^k, has operator norm <=1 by absolute kernel domination by
+(K_0/lambda)^k. It commutes with the three flips: on a contractible
+region a flat center flip is a site gauge. Let f_0=<h,A_F h>. Insert
+two translates with d empty ticks between them and l empty ticks on the
+other arc. In the neutral trace expand T_neutral^l into the vacuum
+projection and its positive complement. For l>=N/2 the trace of the
+complement is exponentially small in P, uniformly on the seed sequence:
+the proof of (3) bounds the tail at the dyadic n_j with
+N/4<n_j<=N/2 by q^(n_j/n)/sqrt(85) (and handles endpoint equality).
+The cross term through T_neutral^d minus its vacuum projection costs
+at most q^(d/n). This proves the same covariance bound for F and its
+complex conjugate up to an exponentially small correction, and bounds
+the mean error from f_0. Time-translate within a window of length P/4,
+using fixed physical spacing r+1 (integer rounding is harmless) and
+J comparable to P/(r+1). All supports stay away from the seam.
+Summing the geometric covariance bound gives
+
+        E_neut |J^(-1) sum_j F_j - f_0|^2 <= C(r,m)/J + O(exp(-cP)).
+
+The original law is stationary. Its mean of F equals its mean of this
+average. Cauchy-Schwarz and the factor-eight domination prove
+
+      |E_periodic F - f_0| <= sqrt(8) [C(r,m)/J+O(exp(-cP))]^(1/2).   (4)
+
+The estimate is uniform over these bounded readouts at a fixed r.
+It also applies to their products of fixed total span. Thus a separate
+gap in the original charged sectors is unnecessary to identify local
+bounded Euclidean laws in the ordered mesh-then-large-period limit.
+For unbounded renormalized observables one needs uniform integrability
+or identification of the continuum OS space with the closure of this
+bounded local algebra. Equation (4) makes no such identification on
+its own.
+
+3. What the twist measurement buys at the two ends of the coupling axis
+
+For a rectangle with sides (t,L,L,L), V=tL^3, hold all sides fixed here.
+At small b>0, the exact first difference from the untwisted model is
+
+      Z_minus/Z_0 = 1-6 V (b/4)^(tL+L^2) + O_(t,L)(b^(tL+L^2+1)).   (5)
+
+In the Taylor series of exp(b sum Re U_p), link sign changes force
+the faces of odd multiplicity in any surviving monomial to be a
+mod-2 closed surface. Let h be its six homology bits. Summing the
+background sign in (1) multiplies this monomial by (-1)^p(h):
+the two-bit sum (1/2) sum_(x,y) (-1)^(xy+ux+vy) equals (-1)^(uv),
+and there are three opposite pairs. The area of any cycle winding
+an ij plane is at least L_i L_j faces of orientation ij, since its
+projection has degree one on that two-torus. For p(h)=1 at least
+one complementary pair therefore contributes tL+L^2 faces. At
+equality only those two orientations occur, each once per projected
+face. Their edge directions are disjoint, so the two chains must
+be closed separately and each is a single entire plane at fixed
+transverse coordinates. There are three choices of complementary pair
+and V choices of positions. The two planes share no links. On a
+single closed plane with A faces, integrating the product of the
+fundamental half-traces gives 4^(-A), by Haar matrix orthogonality
+(or the two-dimensional torus character integral). Each monomial
+has Taylor coefficient b^(tL+L^2). The sign changes from +1 to -1,
+giving (5), including its factor of two. The common exponential of
+the plaquette constant cancels. On the matched rectangle this lowers
+H_minus below the original H at every sufficiently small positive b
+for each fixed n; the leading decrease is 12 V (b/4)^(6n^2) with
+V=8n^4. The doubled time cube first changes at order 8n^2.
+
+At the opposite, fixed-geometry limit b->infinity,
+
+          Z_minus/Z_0 -> 1/8,        H_minus = H-log 8+o(1).        (6)
+
+For each individual orientation twist Z_ij/Z_0 tends to zero: choose
+i as time. The twisted flat holonomies include an anticommuting
+pair of SU(2) elements, whose ordered conjugacy class is fixed and
+whose common centralizer is {+1,-1}. All other holonomies commuting
+with that pair are central. The flat set is finitely many gauge orbits
+with discrete stabilizer. The quotient has no tangent flat modes:
+the commuting adjoint holonomies split into three sign characters,
+each antiperiodic in at least one direction. Their torus first
+cohomology is zero by Fourier decomposition. Expanding the price
+at flat links gives a positive normal Hessian and codimension 9V.
+Compactness and the ordinary finite-dimensional Gaussian Laplace
+bound yield Z_ij=O_(geometry)(b^(-9V/2)). Alternatively see the
+explicit twisted calculation in ElectricTwistClockShapeAndItsThermalReversal.txt.
+The untwisted fixed-box asymptotic in WeakCouplingShapeOfTheSignedWilsonClock.txt
+has the larger factor b^(3/2) log b on these rectangles. For any
+nonzero B choose one occupied ij and erase the other two axes to obtain
+Z_B<=Z_ij. This establishes (6) for the two actual finite boxes,
+without any subtraction of a fitted pressure. It also supplies a
+finite-measurement inequality on arbitrary matched boxes: if tau is
+the largest of the six single-twist ratios at time n, then
+
+       H_minus <= H - log 8 + 2 log(1+35 tau).                     (7)
+
+Indeed among 64 backgrounds there are 35 nonzero even-p(B) and 28
+odd-p(B); the latter subtract from Z_minus. For the denominator,
+Z_minus>=Z_neut>=Z_0/8 at 2n. Equation (7) does not assert small
+tau when n grows with b. In fact the fixed-box untwisted entropy
+grows as (3/2) log b + log log b + O_(geometry)(1), so the discount
+in (6) alone cannot give a weak-coupling seed.
+
+The physical value of (1) on n of order 1/a is open. The old
+short-distance Ward estimates cannot interchange the limits in (5)
+or (6). All tests in this note use the original Wilson local action
+and exact background twists, and none establishes the continuum gap.
+
+4. Uniform cancellation bound for the 64 fluxes at physical time
+
+The signed sum (1) has a sharp positive mean sign independent of
+coupling, lattice spacing, volume and rectangular aspect. Define
+Z_plus=(1/8) sum_B Z_B, another positive direct-sum trace, with
+electric flux zero in every magnetic block. The ratio s=Z_minus/Z_plus
+is the expectation of sigma=(-1)^p(B) in the positive joint law of
+background and Wilson links with background probabilities proportional
+to Z_B. Then
+
+                         1/8 <= s <= 1.                            (8)
+
+The upper bound follows from positivity of the raw path integrals.
+For the lower bound let c(m,e) be the following nonnegative integer
+depending on the respective numbers of occupied bits and their overlap.
+Unlisted triples have coefficient zero.
+
+    (|m|,|e|,|m intersect e|)    coefficient
+       (0,1,0)                       7
+       (1,1,1)                      27
+       (1,1,0)                       2
+       (1,2,1)                       2
+       (2,1,1)                       4
+       (2,2,2)                      28
+       (2,1,0)                       1
+       (3,1,1)                       1
+       (3,3,3)                      24
+
+At each of the 64 bit assignments the integer Fourier identity is
+
+   12 [8 sigma(B)-1] =
+          sum_(time axis i) sum_e c(m_i,e) (-1)^(e.g_i).
+
+In m_i each spatial bit is indexed by its complementary axis, just
+as in (1). The identity can be checked by the eight-character sum
+for each of four axes, or by the Lean theorem sign_certificate in
+WilsonCenterFluxTrace.lean. Multiplying by Z_B and summing turns
+the right side into 8 sum_(i,m,e) c(m,e) Tr(P_e K_m^(L_i)),
+which is nonnegative. At zero coupling all 64 Z_B coincide, giving
+equality in the lower bound. The calculation does not require
+rectangular axis lengths to agree, nor any monotonicity in b.
+The accompanying Lean theorem mean_sign_lower_bound also verifies
+the real-valued summation and positivity step for arbitrary partition
+data satisfying the four directional sector inequalities.
+
+This gives a uniformly conditioned bounded-observable test of the
+interacting seed. On the required spatial box set A=Z_plus(n)^2
+and C=Z_plus(2n). Draw from the joint positive Wilson law on the
+split and joined tori with unnormalized weights A,C, respectively.
+The split torus has two independently summed fluxes and signs
+sigma_1,sigma_2; the joined one has sigma. These laws can be defined
+directly on equal-sized link inventories with the normalization
+1/64 on the split flux sum and 1/8 on the joined sum. For r=exp(-0.05)
+measure the bounded real variable
+
+   D=1_join sigma - r 1_split sigma_1 sigma_2.
+
+If R_minus=Z_minus(2n)/Z_minus(n)^2 and R_plus=C/A, then exactly
+
+      E D = [s(n)^2/(1+R_plus)] (R_minus-r).                      (9)
+
+The factor lies between 1/128 and 1 by (8) and R_plus<=1, the latter
+being ordinary thermal purity for the positive direct sum. Thus a
+uniform positive sign of this mean on the physical sequence suffices
+and a strict purity margin cannot be hidden by an exponentially small
+normalization. Neither a uniform mixing time for sampling this law
+nor a nonnegative value of E D on that sequence has been proved.
+
+Both signs of (9) occur in the actual Wilson model. At b=0 the direct
+sum in (2) has rank one; thus R_minus=1. At fixed n as b->infinity,
+(6) and the untwisted shape asymptotic give R_minus->0. By continuity
+there is a first coupling b_n>0 at which H_minus=0.05. For n>=4000
+these first crossings strictly increase with n: at every b in [0,b_n]
+the one-site proof gives H_(n+1)<0.05 (including the zero-entropy
+case). The strict inequality at b_n persists in a neighborhood.
+This argument does not assume monotonicity of entropy in coupling.
+Proving that the physical b(a) stays below b_floor(s/a) for one fixed
+s>0 along the required matching sequence would suffice. The rate of
+growth of these first crossings is not known. A fixed-cutoff numerical
+crossing or positivity of the flux sign in (8) cannot supply that rate.

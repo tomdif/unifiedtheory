@@ -1,0 +1,414 @@
+Temporal covers, Wilson transfer pressures, and stationary sources
+
+This is an analytical computation on the regulated SU(2) Wilson law.
+It uses the good-block diameter theorem of FixedSpatialTubeTemporalTransfer.txt,
+its fixed-R packing extension in SpatialSeparatorRecoveryInThePhysicalSourceNorm.txt,
+and the one-slab positive replacement of PositiveSeparatorTransferDomination.txt.
+The lattice construction and its running trajectory are granted. There is
+no estimate here of a positive continuum excitation threshold.
+
+1. Uniformity on the actual rectangular Wilson tori
+
+Fix a spatial period P in physical units. Let N=P/a be its side in
+fine steps, beta the original coupling, and T=hN for integer h>=1.
+All four directions have the original isotropic Wilson plaquette
+weights, including through each periodic seam. Only the numbers of
+sites differ. Write W=N^3 T. Let b be a fixed microscopic cell width
+large enough to contain the local curvature tests with a strict margin.
+Choose it from the original lattice schedule with N/b even on the fine
+tail. All four side lengths divided by b are then even on every cover.
+
+Tile each axis by arcs between cut sites spaced b apart. In every
+four-cell c use the sum E_c of the Wilson prices of plaquettes all of
+whose vertices are strictly between the cuts in each coordinate.
+These energies have disjoint face supports. Their definitions are
+reflection invariant about each cell midplane. Local test supports can
+be placed inside such cells by translating the tiling. Let J be ANY
+subset of one tiling. The positive insertion obeys
+
+  E_beta exp[(beta/2) sum_(c in J) E_c]
+       <= (Z_(beta/2)/Z_beta)^(|J| b^4/W).                      (1)
+
+For a direct proof slice orthogonal to the first axis. Retain ALL
+transverse links on each cut slice. Split transverse plaquettes on
+a cut slice into two equal half-actions. Links in the direction of
+propagation are integrated in the slab containing them, including
+on the steps adjacent to the cut slices. With a given transverse
+pattern of marked cells inside b steps this defines a bounded real
+kernel A_j on the same transverse Haar space. Reversing those b steps
+interchanges its arguments. The marked cells span the whole chamber
+axially, and the strict-interior energies are invariant under this
+reversal. Wilson prices are unchanged by inversion and cyclic rotation
+of the plaquette word. Thus A_j is self-adjoint. With n chambers in
+that axis and n even, Schatten Holder gives
+
+  Tr product_j A_j <= product_j (Tr A_j^n)^(1/n).
+
+Indeed |Tr product_j A_j| <= product_j ||A_j||_n, and
+||A_j||_n^n=Tr A_j^n by symmetry and even n. Bounded kernels on
+probability spaces are Hilbert-Schmidt, sufficient for n>=2. The left
+trace is the positive marked partition and A_j^n repeats precisely
+one transverse pattern all along this axis. Dividing by the same
+unmarked Z_beta gives the corresponding inequality on expectations.
+Repeat separately in all four axes. The terminal patterns are all
+marked or empty. Each original cell has weight b^4/W in the terminal
+average of log expectations. Since sum_all E_c<=S_full, the all-marked
+expectation is at most Z_(beta/2)/Z_beta. This proves (1) independently
+of any upstream chessboard statement restricted to equal side lengths.
+
+The two-temperature bound also extends with explicit shape dependence.
+In maximal-tree gauge there are 3W+1 remaining Haar links. Restricting
+all to angular caps beta^(-1/2) bounds every plaquette price by 8/beta.
+For beta>=1,
+
+  Z_beta >= exp(-48W) 12^(-(3W+1)) beta^(-3(3W+1)/2).
+
+For Z_(beta/2) discard the spatial plaquette costs and one closing
+temporal cost for each of the 3N^3 spatial-link chains. For fixed
+temporal transports the open chains integrate exactly, regardless
+of those transports. The one-bond integral z(beta/2)<=C beta^(-3/2)
+follows from angular Haar density proportional to sin^2(theta) and
+1-cos(theta)>=2 theta^2/pi^2. Hence
+
+  Z_(beta/2) <= C_1^W beta^(-(9/2)(W-N^3)),
+  W^(-1) log[Z_(beta/2)/Z_beta]
+       <= C_2 + (9/(2T)+3/(2W)) log beta.                         (2)
+
+This is bounded uniformly in h and fine a along beta=O(log(1/a)).
+For each local filling test e_t choose a translated tiling for each time
+residue modulo b; the selected tests in that residue occupy distinct
+strict cells. If e_t<=C_3 E_c, Holder over the b residues in (1) gives
+E exp[(beta/(2bC_3)) sum_t e_t] <= exp[C_4 b^3 |I|] for a strip I.
+Here all widths and multiplicities are held fixed. In one slab of
+L=a^(-s+o(1)) fine steps, 0<s<1, the strip length is mJ+O(1), where
+J=L/m+O(1) counts the tested m-step blocks. The curvature filling
+from FixedSpatialTubeTemporalTransfer.txt gives sum_t e_t>=c_eta J
+if at least half the blocks fail. Exponential Markov gives a failure
+probability <=C_5 exp(-c_5 beta J) uniformly in h, including both
+orientations of the local slab test. The filling does not wrap in
+time because L plus its fixed margin is smaller than N.
+
+2. Cover pressures and the original infinite-time single-slab law
+
+Let X=K^L be the original single slab and Y its full-support
+replacement on the identical cut slice. Use k=N/L even from the
+aligned schedule. There are M=O(N^3) spatial boxes per slab. For
+box i use d_i equal to a reflection-symmetric upper bound on its
+log cross-ratio diameter. It is <=4 beta M_R in all cases and at
+most beta d tanh(beta d/4)^(floor(J/2)-1) on the good event.
+Fix d>0, then m,eta so that c_G d/2<s in the running law
+beta=(c_G+o(1))log(1/a). Sections 1 and 2 of the positive replacement
+note give, for one slab's actual path and conditional ports, a weight
+
+         exp(-2 sum_i d_i) <= w <= 1.
+
+Multiplying w into the original path integrand and integrating the
+slab interior gives Y. In particular the kernel X-Y has nonnegative
+entries. Define e_a=2M sup_(i,h) E_(beta,h) d_i and eps_a=k e_a.
+Both are smaller than every power of a. For any fixed u<s, we may
+first choose d sufficiently small that, on the fine tail,
+eps_a<=exp(-a^(-u)). No claim here takes u=s. The coefficient d can
+be chosen first because the m and eta it requires are independent of a.
+By Jensen, for all integer h>=1 at the same spatial regulator,
+
+    0 <= log[Tr X^(kh)/Tr Y^(kh)] <= h eps_a.                      (3)
+
+Both transfers have simple positive Perron eigenvalues x,y and unit
+positive vectors f,g. They are compact and positivity improving.
+On the gauge-redundant slice space any gauge-null modes have zero
+eigenvalue. Even k avoids any sign issue for the other eigenvalues of Y.
+Taking h to infinity at fixed regulator in (3) gives
+
+    0 <= log(x/y) <= e_a.                                          (4)
+
+In common bare units the difference in vacuum energies is at most
+e_a/(aL). With U=X/x and V=Y/y, subtraction of the two numbers in
+[0,h eps_a] yields
+
+    |log Tr U^(kh) - log Tr V^(kh)| <= h eps_a.                    (5)
+
+The same argument compares the log replica ratios
+Tr X^(kh)/(Tr X^k)^h and Tr Y^(kh)/(Tr Y^k)^h to h eps_a. These
+are relative estimates even when the individual thermal purities
+or individual ground-state weights are tiny.
+
+There is extra information in the proof of (3). The original mean
+rejection E(1-w) of a specified slab is <= e_a on EVERY cover.
+Its exact value is Tr[(X-Y)X^(kh-1)]/Tr X^(kh). The limit as h tends
+to infinity is <f,(X-Y)f>/x by compactness and the simple dominant
+eigenvalue. Thus the original stationary Perron path at this fixed
+regulator has rejection probability <=e_a per slab. No entropy or
+lower bound on a thermal ground-state weight enters this conclusion.
+
+For u consecutive slabs, include the original endpoint vector f at
+each end and divide all path weights by x^u. Tilting by the product
+of the u acceptance weights gives a subprobability measure of mass
+>=1-u e_a by stationarity and 1-product w_i<=sum(1-w_i).
+All bounded path observables on these slabs have expectation error
+at most u e_a times their supremum against this subprobability law.
+For observations at the two cut slices this gives, for instance,
+
+ |<p f,U^u q f> - <p f,(Y/x)^u q f>|
+      <= ||p||_infty ||q||_infty u e_a.                            (6)
+
+It compares the original stationary path to Y with the original
+endpoint vector. To use the intrinsic Perron law of Y one must also
+control these endpoints. If
+v=sup spec(V restricted to g-perp)<1, then
+
+    1-|<f,g>|^2 <= e_a/(1-v).                                     (7)
+
+Indeed <f,Vf>=(x/y)<f,(Y/x)f> >=1-e_a. The spectral theorem
+upper bounds the left scalar product by |<f,g>|^2+v(1-|<f,g>|^2).
+Changing two normalized endpoint vectors in any unmarked contraction
+or sup-bounded marked transfer costs at most twice ||f-g|| times
+the product of the sup bounds, where ||f-g||<=sqrt(2e_a/(1-v)).
+For this marked inequality use domination in absolute value by the
+unmarked positive kernel and Cauchy-Schwarz. Changing normalization
+from x^u to y^u on a Y window costs at most 1-(y/x)^u<=u e_a in
+the same sup units. If the soft transfer has an absolute excited
+spectral ratio <= exp(-m aL), these errors vanish for all fixed
+physical windows and polynomially bounded sources. This consequence
+compares stationary paths at fixed spatial cutoff. The original
+mesh-first periodic OS construction still needs its ordered period
+argument; use same-period cyclic comparisons for that construction.
+
+3. What is needed to carry a full spectral threshold across (5)
+
+Here P=k aL is fixed. Suppose the absolute excited spectral ratios
+of V^k are at most exp(-Pm) with m>0 independent of a. Define
+H_a=log Tr V^k. If H_a=o(log(1/eps_a)), (5) implies the original
+first physical excitation at that spatial period has liminf >=m.
+Indeed, with q the largest non-Perron eigenvalue of U^k, nonnegative
+since k is even,
+
+  q^h <= exp(h eps_a)-1
+       + exp(h eps_a-(h-1)Pm)(exp(H_a)-1).
+
+Choose integers h tending to infinity with H_a=o(h) and
+h=o(log(1/eps_a)). Taking h-th roots proves limsup q<=exp(-Pm).
+Here both a gap of V and the stated entropy estimate are hypotheses.
+For bounded stationary sources (6)-(7) give a route which avoids
+the entropy hypothesis, provided the gap on V and appropriate
+source and period hypotheses can be established.
+
+4. Sharp obstruction to using all-cover pressures by themselves
+
+For each small dimensionless a>0 take D=ceil(exp(a^(-3))), uniform
+unit vector v in R^D, Pi=v v*, and coordinate unit vector u.
+Set r=exp(-a), s=exp(-a^2), and form
+
+   B=r I+(1-r)Pi,             A=B+(s-r)u u*.
+
+These are symmetric positive definite, strictly positive entrywise,
+and B<=A in both entrywise and quadratic-form order. Their physical
+tick is a. The eigenvalues of A are r with multiplicity D-2 and
+1+c, s-c, with
+
+   c=(sqrt((1-s)^2+4(1-r)(s-r)/D)-(1-s))/2
+     <= (1-r)(s-r)/(D(1-s)) = O(1/D).
+
+This follows by restricting to the span of u,v and using trace and
+determinant. Thus the gap of B is exactly 1 in physical units and
+that of A is -log[(s-c)/(1+c)]/a=a+O(1/(aD)). For every n>=1 let
+t=na. The bound
+
+  s^n / max(1,(D-1)r^n) <= (D-1)^(-a)
+
+follows by splitting at t=log(D-1). Since
+Tr(A/(1+c))^n<=1+s^n+(D-2)r^n, it follows at once that
+
+  0<= log(Tr A^n/Tr B^n) <= n log(1+c)+(D-1)^(-a).
+
+The lower bound follows by eigenvalue monotonicity. After normalization
+the absolute log difference is bounded by the larger of
+n log(1+c) and (D-1)^(-a). The per-tick pressure error is therefore
+O(D^(-1)+(D-1)^(-a)), uniformly over all n, even under pointwise
+and quadratic-form domination. Its smallness coexists with a
+physical first gap tending to zero. This is a regulated transfer
+counterexample to the proposed inference. No Wilson measure is
+represented by these matrices.
+
+The remaining Wilson estimate must distinguish the nonvacuum
+source spectrum of the surviving transfer. One sufficient target
+is exponential physical-period decay of its thermal impurity (or
+the appropriate source-visible electric-sector impurity). None of
+(1)-(7) proves that decay.
+
+5. Long slabs resolve the entire low spectrum at fixed spatial cutoff
+
+There is a stronger use of (1) which avoids the thermal-weight floor
+in section 4. Hold N, beta and the packing fixed, while varying the
+slab length L itself. On the torus of circumference 2L use two
+identical slabs; take L through large multiples of b with 2L>=N.
+The scattering of the marked strict cells in (1) and the proof of (2)
+work verbatim for this rectangle. The tested strip L+O(1) fits on
+that circle. There are constants C(a) finite at each fixed spatial
+cutoff and c_a>0 such that
+
+     E d_i <= C(a) exp(-c_a L).                                   (8)
+
+Indeed the good-event term has exponent at least
+[-log tanh(beta d/4)]/(2m) per fine step (up to fixed prefactors),
+and the bad-event term has exponent at least c_5 beta/m for large L.
+One can use a fixed small fraction of the smaller exponent for c_a.
+In particular c_a/a tends to infinity when c_G d/2<1. This claim
+concerns a lower bound on the screening exponent and keeps R,d,m,eta
+fixed. It also holds for a single one-sided buffer of length L on
+arbitrarily long time circles with the same spatial lattice.
+
+Let lambda be the Perron value of the ORIGINAL one-fine-step transfer,
+and Y_L the lower separator transfer built using precisely this L.
+Its definition is allowed to change with L. With probability Haar
+at both endpoints, the pointwise inequality Y_L<=K^L and (8) give
+
+ ||K^L-Y_L||_HS^2 <= Tr K^(2L)-Tr Y_L^2
+                   <= C'(a) exp(-c_a L) Tr K^(2L).
+
+The last estimate uses the original two-slab acceptance probability.
+For large L at fixed regulator, Tr(K/lambda)^(2L) tends to 1. Write
+r_j=lambda_j(K)/lambda in nonincreasing order including multiplicity
+and let s_j(Y_L) be singular values in the same order. The Wilson
+K is positive semidefinite. Singular-value perturbation gives
+
+  |s_j(Y_L)/lambda^L - r_j^L| <= C''(a) exp(-c_a L/2)              (9)
+
+simultaneously for every j. In particular s_0(Y_L)/lambda^L tends
+to 1 at this rate. If -log(r_j)<c_a/2, (9) determines exactly
+
+  -log(r_j)/a = lim_(L -> infinity) -log[s_j(Y_L)/s_0(Y_L)]/(aL).
+
+Also, a soft decay exponent strictly below c_a/(2a) cannot come
+from a faster true mode at the same index. This method recovers
+bounded physical energies for sufficiently fine meshes without
+assuming a gap or a bound on the density of states. It compares a
+FAMILY of slab kernels. One cannot use Y_L=(Y_1)^L. The limit in L
+is a spectral probe at fixed regulator; it changes no order of
+limits in the continuum construction.
+
+6. The original stationary separator sees the full bounded-energy band
+
+One can state a related result entirely in terms of observations on
+the remaining links. For a fixed spatial regulator work in the true
+two-sided stationary Perron Wilson path. Denote the full cut slice
+at step t by X_t, the separator links by Y, the original Perron
+vector by h, and the Markov transition by
+
+  Pf(x) = K(hf)(x)/(lambda h(x)),       stationary law h^2 dx.
+
+Here P denotes a Markov operator, independently of the physical
+period notation above. Let V be the closed linear span in L^2(h^2 dx)
+of E[G | X_0] for all bounded functions G of the separator in finite
+time windows ending at 0. This uses the ACTUAL unconditioned path
+law of the retained links. One further empty step and translation
+of G one step into the past show that P V is contained in V. To see
+this, reverse the stationary one-step transition using detailed balance
+and condition on the cut at which G ends. Thus V reduces P.
+
+Any eigenfunction f of P with nonzero eigenvalue has a bounded
+version at this regulator. The original positive continuous K maps
+L^2(dx) to bounded continuous functions and h is strictly positive
+on the compact slice space. Assume f lies in V-perp, Pf=r f, r>0.
+For a window from -2l through 0 keep its two full cut slices and
+all its separator links. Let Qf be the conditional expectation of
+f(X_-l) given these variables. Interior temporal transports are
+integrated. Locality and fixed endpoint slices give original Wilson
+bridges, also in the stationary Perron law: the Perron boundary
+weights cancel from their conditional distributions.
+
+Define G_l using the same bridges and fixed separator, now replacing
+the free box ports on the two end slices by independent Haar priors
+and including the original magnetic half-actions in the weights.
+Normalize for each given separator. G_l is a function only of Y on
+[-2l,0] with |G_l|<=||f||_infty. A gauge choice is unnecessary.
+On the good event for both buffers in every box the two-sided
+message estimate of SpatialSeparatorRecoveryInThePhysicalSourceNorm.txt
+(section 4) bounds the log oscillations of the conditional density
+ratio at the middle cut by the sum of the two contracted diameters
+per box. For large l this sum is <= C(a) exp(-c_a l). On exceptional
+histories use 2||f||_infty. The uniform rectangular bound on those
+local events passes to the stationary law: at fixed l send the time
+circumference to infinity at this fixed regulator using the positive
+compact transfer. Hence, decreasing c_a by a fixed numerical factor
+if needed,
+
+   E |Qf-G_l| <= C(a) ||f||_infty exp(-c_a l),     c_a/a -> infinity.
+
+Everything here is for arbitrary large finite l at fixed a. No
+uniform sup bound on f as the mesh changes is required. Since
+f(X_0) is fixed by the conditioning and E[conj(G_l) f(X_0)]=0,
+
+  r^l ||f||_2^2 = E[conj(f(X_-l)) f(X_0)]
+                 <= C(a) ||f||_infty^2 exp(-c_a l).
+
+Take l to infinity. For r>exp(-c_a) this forces f=0. Self-adjointness,
+compactness and invariance of V-perp now prove the spectral inclusion
+
+      Ran 1_(exp(-c_a),1](P)  is contained in  V.                  (10)
+
+This is a completeness assertion for low-energy stationary states
+at fixed cutoff. For any finite physical energy ceiling E_*, it
+includes all energies through E_* once a is sufficiently small.
+It addresses the possibility that such states could be completely
+invisible to every finite separator history. V includes observations
+on all the retained spatial links, with time windows that can depend
+on the cutoff and on the state. Equation (10) does not give uniform
+reconstruction coefficients, a time-clustering rate within V, or
+an exchange of stationary and mesh-first periodic limits.
+
+There is an exact stationary interpretation in terms of measured
+correlations. For a bounded past separator history G put
+u_G=E[G|X_0]-E[G]. Reflect G in the cut at 0 (reverse oriented links)
+and move its reflected copy j fine steps into the future. The centered
+correlation between the conjugate past source and this future source is
+
+                C_G(j)=<u_G,P^j u_G>.
+
+Conditional independence given the two intervening cuts and reversibility
+give the identity, including links on either side of a cut. Since P is
+positive semidefinite, C_G(j)>=0. Taking j-th roots picks the upper
+endpoint of the eigenvalue support of u_G. Taking the supremum over
+all G recovers r_obs=||P restricted to V minus constants|| because
+the centered vectors u_G span a dense subspace there. With r_full
+the full centered spectral radius, (10) proves
+
+    r_obs <= r_full <= max(r_obs, exp(-c_a)).                       (11)
+
+Thus whenever the first lattice excitation has physical energy less
+than c_a/a, its energy is exactly the slowest observable decay rate
+-log(r_obs)/a. The same argument works on the neutral subspace
+by averaging G over the eight electric center transformations, which
+preserve the separator coordinates and commute with time evolution.
+The supremum allows every finite window for a single regulator. A
+proof of a uniform rate must estimate those actual correlations or
+otherwise bound their spectral radii. Finite-regulator equality (11)
+supplies neither a uniform rate nor a thermal period-limit estimate.
+
+7. Direct test of the proposed decay inference
+
+There is a local critical model in which the fixed-width conditional
+screening used in (8) holds for EVERY exterior, yet the retained
+histories carry a nonexponential correlation. Consider the square
+lattice Ising model at its finite critical coupling J. In a tube of
+R spatial spins the kernel for one time step is, up to positive
+one-end weights, exp[J sum_i x_i y_i]. Its log rectangle diameter is
+at most 4JR regardless of the exterior spins. R is fixed. The
+positive-kernel contraction bound gives diameter <=4JR tanh(JR)^(L-1)
+across a length-L tube. Guarded disjoint spatial intervals allow
+the same conditional factorization; there is no exceptional event to
+remove here. The critical full-plane spin two-point function after
+field normalization scales as a positive constant times |t|^(-1/4)
+along the time direction. Fixed compact nonnegative separated
+smearings give the same large-time power. These facts are compatible
+because the original conditional means on the retained links remain
+correlated. The spin asymptotic follows, for example, from Chelkak,
+Izyurov and Mahfouf, Universality of spin correlations in the Ising
+model on isoradial graphs, https://arxiv.org/abs/2104.12858 .
+
+This example rules out deducing a physical gap from arbitrarily
+strong fixed-width screening and exact low-band visibility alone.
+It is a different lattice model. Equations (9)-(10) isolate the
+remaining question in Wilson theory: whether the observed and
+unconditioned SU(2) histories suppress every sufficiently low
+nonvacuum physical mode. No Lean compilation or verification of
+this note is claimed.

@@ -1,0 +1,258 @@
+Microscopic Wilson comparison and the resolution of a physical mass
+20 November 2026
+
+1. Two positive Gaussian laws
+
+Consider the three-color lattice Gaussian benchmark for the microscopic
+curvature comparisons in SpatialRangeOfTheReturningWilsonPlaquetteHeat.txt.
+Work on the infinite four-dimensional unit lattice. All Fourier integrals
+have measure dq/(2pi)^4, with the analogous convention in three dimensions.
+Write D_i=exp(iq_i)-1, y=sum_i |D_i|^2 and u=mu^2, with 0<mu<=mu_0
+for a sufficiently small absolute mu_0. For squared mass ju, let each
+link-potential component and color be an independent real scalar Gaussian
+field with covariance multiplier g_j=1/(y+ju). The j=0 law exists in
+four dimensions. Take its ordinary lattice exterior derivative B=dA.
+
+Construct two Gaussian potentials from independent copies with amplitudes
+equal to the square roots of the displayed weights. Their multipliers are
+
+        g_even=(g_0+3g_2)/4,       g_odd=(3g_1+g_3)/4.
+
+Thus each field is a linear combination of independent Gaussian fields.
+There is no random choice of one global mass. The mass-squared distributions
+have equal zeroth, first and second moments. The exact difference is
+
+  delta(q)=g_even-g_odd=(3/2)u^3/[y(y+u)(y+2u)(y+3u)].               (1)
+
+It is positive. For one color, the curl covariance difference has matrix
+delta d(q)d(q)^*, where d(q) is the exterior derivative from 1-forms to
+2-forms. Its norm is <=y delta. The fields satisfy the lattice Bianchi
+identity and their spatial curls have positive transfer spectral measures.
+These are Gaussian comparison laws. The results below measure the resolving
+power of local curvature data. Establishing the infrared behavior of
+homogeneous SU(2) Wilson theory requires an estimate on its own measure.
+
+2. Uniform covariance resolution and the contact coefficient
+
+Use c|q|^2<=y<=C|q|^2 on the Brillouin cube. Integration of y delta
+is O(u^2), as follows by setting q=mu p and integrating a majorant
+C/[(|p|^2+1)(|p|^2+2)(|p|^2+3)] on R^4. Hence every component of
+every curvature covariance differs by at most C mu^4 at all spacetime
+separations. Wick's rule gives the same absolute bound for every fixed
+four-point moment, uniformly in the four positions and face orientations.
+
+At a coincident 12 face coordinate permutation symmetry replaces the
+numerator |D_1|^2+|D_2|^2 by y/2 in the integral. Dominated convergence
+and radial integration give
+
+  Delta C_12,12(0)=c_* mu^4+o(mu^4),
+  c_*=[3/(64 pi^2)] [(3/2)log 3-2 log 2]>0.                         (2)
+
+In fact the radial integral left after q=mu p and t=|p|^2 is
+int_0^infty t dt/[(t+1)(t+2)(t+3)]=(3/2)log 3-2 log 2.
+For individual components keep the numerator in the same substitution.
+The rescaled Fourier densities of Delta C/mu^4, extended by zero outside
+the expanding cube, converge in L1 by the preceding majorant. Their
+Fourier transforms therefore converge uniformly at arguments mu x.
+In particular Delta C_12,12(x)>=c mu^4 uniformly for |mu x|<=c_0,
+after choosing c_0 and mu_0 small enough. This positivity near the
+origin also holds for spatial offsets on a single cut.
+
+If one compares a single positive mass against a massless/massive pair
+instead, weights 1/2 at 0 and 2u versus unit mass at u give the resolvent
+difference u^2/[y(y+u)(y+2u)]. For the coincident 12 face this gives
+mu^4 log(1/mu)/(16 pi^2)+O(mu^4) by the same angular integral. The extra
+mass moment matched in (1) removes this logarithm.
+
+3. Time dependence at a fixed spatial face
+
+Let k_j(d) be the one-color 12-face covariance at integer time lag d>=0
+and zero spatial offset. Set W=sum_(i=1)^3 |D_i|^2, N_12=|D_1|^2+|D_2|^2,
+and theta_j=2 asinh(sqrt(W+ju)/2). Integrating temporal frequency gives
+
+  k_j(d)=int N_12 exp(-d theta_j)/[2 sinh(theta_j)] d^3q/(2pi)^3.
+
+Write k_even,k_odd for the corresponding weighted sums and Delta k for
+their difference. All three are positive. In fact writing the resolvents
+as int_0^infty exp[-h(y+ju)]dh gives the exact strictly positive temporal
+integral for Delta k, with integrand
+
+  (1-exp(-uh))^3/4 times exp(-2h) I_d(2h)
+                   times int N_12 exp(-hW) d^3q/(2pi)^3.
+
+Here I_d(2h) is the d-th Fourier coefficient of exp(2h cos q_4), positive
+for h>0 by its power series. At d=floor(t/mu), for every fixed t>0,
+
+  mu^(-4) k_j(d) --> F_j(t)
+   =int_(R^3) (p_1^2+p_2^2) exp[-t sqrt(|p|^2+j)]
+                 /[2 sqrt(|p|^2+j)] d^3p/(2pi)^3.                    (3)
+
+For the substitution q=mu p, use theta_j>=c(|q|+sqrt(j)mu) and
+2 sinh(theta_j)>=c sqrt(|q|^2+ju). These estimates give an integrable
+majorant at every fixed t>0. The combination
+(F_0-3F_1+3F_2-F_3)/4 is strictly positive. The scalar kernel
+exp(-t sqrt(s))/sqrt(s) equals
+pi^(-1/2) int_0^infty h^(-1/2) exp[-hs-t^2/(4h)]dh, and its third
+difference with these signs introduces (1-exp(-h))^3.
+
+Uniformly in all d>=0 and 0<mu<=mu_0, with absolute two-sided constants,
+
+  Delta k(d) comparable to min(mu^4,(1+d)^(-4)).                     (4)
+
+Indeed the L1 convergence in section 2 gives a continuous limiting
+function of mu d for Delta k(d)/mu^4, uniformly for mu d in any fixed
+bounded interval. Its value at zero is (2), and (3) proves strict
+positivity at every positive argument. For mu d large, k_0(d) is
+comparable to d^(-4) by radial integration and a fixed angular cone.
+Each k_j(d) with j>=1 is at most C d^(-4) exp(-c mu d) by the bounds
+following (3). Thus the massless contribution k_0(d)/4 dominates.
+These arguments cover every d after choosing a fixed large crossover
+constant and then mu_0 sufficiently small.
+
+For the centered half sum of the squares of three independent face colors,
+the two heats are (3/2)k_even(d)^2 and (3/2)k_odd(d)^2. Their difference is
+
+  comparable to min(mu^4 (1+d)^(-4),(1+d)^(-8)).                     (5)
+
+This uses k_even+k_odd comparable to (1+d)^(-4), from the massless
+term below and the corresponding integral bound on every term above.
+In particular the heat discrepancy at d=floor(t/mu) is exactly of
+order mu^8 for every fixed t>0. Its leading coefficient is
+(3/2)(F_even(t)^2-F_odd(t)^2)>0 with the same weights as before.
+The even heat has spectral edge zero. The odd heat has lower edge
+2 theta_1(0) in lattice energy units. The derivative numerator is
+nonzero on open sets arbitrarily close to zero momentum and the
+j=1 mixture weight is positive. At spacing a and mu=am, for fixed
+m>0, the two physical edges are therefore 0 and 2m in the limit.
+
+4. Total variation of the complete local curvature observation
+
+Let Omega be an axis-aligned spacetime cube of side comparable to R>=1,
+and measure all its internal plaquette curls for the three colors. The
+same conclusions hold for just the spatial curls of one cubic cut of
+side comparable to R, provided it includes a 12 face. Write nu_even,
+nu_odd for the laws of these observations and TV for sup_A |nu(A)-nu'(A)|.
+There are absolute constants c,C,c_1,mu_0>0 such that for mu<=mu_0 and
+1<=R<=c_1/mu,
+
+            c (mu R)^4 <= TV(nu_even,nu_odd) <= C (mu R)^4.          (6)
+
+For larger cubes monotonicity by restriction and TV<=1 give equivalently
+TV comparable to min(1,(mu R)^4) at all R. Section 5 estimates the
+remaining overlap once the observations span many physical lengths.
+
+Here is the growing-dimensional upper bound. Write C_-,C_+ for the
+observed covariance matrices for odd and even, and D=C_+-C_- >=0.
+They have the same range. A finite array of test coefficients has zero
+variance for either law exactly when the adjoint local curl applied to
+it is identically zero, since g_odd and g_even are positive almost
+everywhere. Inverses below are taken on this common finite-dimensional
+range. One color suffices and the cost for three colors is a factor 3.
+
+Let v_(q,l) be the array of observed curls of the potential with entries
+exp(iq.x) in direction l and zero in other directions. Then
+
+       D=sum_l int delta(q) v_(q,l) v_(q,l)^* dq/(2pi)^4.
+
+Complex plane waves are convenient since their symmetric integral is real.
+For any potential h of finite support with the same observed curl v,
+
+       v^* C_-^+ v <= int |h-hat(q')|^2/g_odd(q') dq'/(2pi)^4
+                    <= ||grad h||_2^2+3u||h||_2^2.                   (7)
+
+The first inequality follows by pairing the curl with an arbitrary
+finite observation test and applying Fourier Cauchy-Schwarz with weight
+g_odd. The supremum over tests is the inverse covariance form. The
+second bound uses g_odd>=1/(y+3u).
+
+Take chi=1 on the measured cube plus a one-link margin, zero outside
+a concentric cube of side C R, with first differences bounded by C/R.
+Choose the origin in Omega and use the trial h=chi(x)(exp(iq.x)-1)e_l.
+The removed constant has zero curl. On the support and one neighboring
+layer, |exp(iq.x)-1|<=C min(1,R sqrt(y)). The elementary product rule
+in (7) bounds the energy by
+
+  C R^4 [y+(R^(-2)+u)min(1,R^2 y)] <= C R^4(1+uR^2)y.
+
+Integration against delta and section 2 now give
+
+  tr(C_-^+ D)<=C R^4(1+uR^2)u^2.
+
+On the common support put B=C_-^(-1/2)D C_-^(-1/2)>=0. The relative
+entropy of nu_even with respect to nu_odd is
+(1/2)tr[B-log(I+B)] <= (1/4)tr(B^2) <= (1/4)(tr B)^2. Pinsker's
+inequality proves the upper bound. Restriction to one spatial cut is
+a measurable projection and can only decrease TV.
+
+For the lower bound use a smooth nonnegative spatial average of the
+12 component on that one cut, of total weight one in a subcube of
+side comparable to R. For bounded R one can use a single face and
+adjust the constants. The difference of its variances is >=c mu^4 by
+the uniform positive spatial-offset bound after (2). Its odd-law
+variance is at most C R^(-4). Indeed the equal-time covariance is
+dominated by its massless symbol N_12/sqrt(W(W+4))<=C sqrt(W), and
+the weights w obey ||w||_2<=C R^(-3/2), ||grad w||_2<=C R^(-5/2).
+Fourier Cauchy-Schwarz gives the variance bound. For centered scalar
+normal variables whose positive variances have ratio 1+s, their TV
+is >= c min(s,1), by testing the interval of plus or minus one of the
+smaller standard deviation. Here s>=c'(mu R)^4. This proves (6) on
+one spatial cut, hence also on the full spacetime cube.
+
+5. Overlap beyond the resolution length
+
+For mu R larger than a sufficiently large absolute constant, the overlap
+1-TV has upper and lower bounds exp[-c(mu R)^D] and exp[-C(mu R)^D],
+respectively. Here D=4 for all spacetime-cube data and D=3 for one cut.
+
+For the upper bound choose a fixed small c_2 and L=floor(c_2/mu),
+reducing mu_0 so L is large. Pack n comparable to (R/L)^D subcubes
+with side L into the observations, leaving a few cells between them.
+On each subcube take a nonnegative normalized smooth average of B_12,
+and multiply it by L^2. The resulting n scalar Gaussian variables
+have a difference of variances >=c L^4 mu^4>=c'>0 on every subcube
+by the local positivity following (2). This argument uses a single
+color. For both laws their n by n covariance has norm <=C independent
+of n, L and mu. For D=4 the full curvature symbol has norm <=1 and the
+scaled bumps have bounded l2 norm and disjoint supports. For D=3 the
+single-cut symbol is bounded by C sqrt(W). A linear combination of
+the scaled bumps with unit l2 coefficients has l2 norm <=C sqrt(L)
+and first-difference norm <=C/sqrt(L), since the bumps and their
+one-step enlargements are pairwise disjoint. Fourier interpolation
+gives a bounded variance for every such combination.
+
+For either Gaussian law the sum of squares of the n readings therefore
+has distribution sum_i lambda_i Z_i^2 with independent standard normals
+and all 0<=lambda_i<=C. For |t|<=1/(4C) the centered log moment generating
+function is <=C' n t^2 by the elementary normal integral. The means
+differ by >=c'n. Thresholding midway gives both error probabilities
+<=exp(-c n) by choosing a small fixed |t|. This bounds the overlap above.
+
+For the converse use (7) with h=chi exp(iq.x)e_l. In four dimensions
+its energy is at most C R^4(y+u+R^(-2)). Besides int y delta=O(mu^4),
+one has int delta=O(mu^2) and int sqrt(y) delta=O(mu^3). These follow
+by q=mu p in (1), with integrable majorants proportional to
+|p|^(k-2)/[(|p|^2+1)(|p|^2+2)(|p|^2+3)] for k=0,1,2 respectively.
+Thus tr(C_-^+ D)<=C[(mu R)^4+(mu R)^2] in spacetime.
+
+For the spatial cut first integrate the potential multipliers over q_4.
+Its odd potential multiplier is >=1/sqrt[(W+3u)(W+3u+4)], and its inverse
+is at most C(sqrt(W)+mu). The restricted inverse inequality (7) thus
+uses the three-dimensional energy int (sqrt(W)+mu)|h-hat|^2. For a
+plane wave of spatial momentum q_sp cut off by chi, the energy is <=
+C R^3(sqrt(W(q_sp))+R^(-1)+mu), by Fourier interpolation. Integrate
+this bound against the marginal of delta. Using sqrt(W)<=sqrt(y) and
+the preceding moment estimates gives tr(C_-^+ D)<=C[(mu R)^3+(mu R)^2].
+
+In either dimension the relative entropy is <=(1/2)tr(C_-^+ D).
+The affinity int sqrt(dnu_even dnu_odd) is >=exp(-entropy/2) by Jensen.
+Cauchy-Schwarz applied to the square-root densities gives 1-TV at least
+half the squared affinity. This proves the lower overlap bound at mu R>=1
+and completes the large-cube estimate.
+
+Thus even the optimal bounded nonlinear decision on the full Gaussian
+curvature record in a cube with R=o(1/mu) has vanishing distinguishing
+advantage. On R of order 1/mu a one-cut measurement already has fixed
+positive advantage. With mu=am this identifies a physical length scale
+at which the gapless and gapped comparison laws become distinguishable.
+It supplies a quantitative obstruction to extending the microscopic
+comparison alone into a physical Wilson mass-gap estimate.

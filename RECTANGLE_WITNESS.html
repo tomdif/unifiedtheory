@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The missing measurement · Four observers</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e30;--rule:#c9d2ca;--muted:#445f5c;--accent:#aa4825;--teal:#006a64;--pale:#e3efea}
+body{margin:0;background:#f8f7f2;color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:clamp(19px,4vw,50px)}
+header{padding-bottom:19px;border-bottom:1px solid var(--rule)}
+.kicker,h2{font:650 12px/1.5 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin:0}
+h1{font:normal clamp(33px,4vw,53px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:10px 0}
+p{margin:8px 0;color:var(--muted)}
+header p{max-width:785px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:27px 0}
+.chart{display:flex;flex-direction:column;justify-content:center;text-align:center}
+svg{display:block;margin:auto;width:100%;max-width:422px}
+svg text{font:17px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+svg .vert{font:600 20px Georgia,serif}
+svg .length{font-size:17px;font-weight:550;fill:var(--muted)}
+svg .amount{font-size:18px;font-weight:bold;fill:var(--accent)}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);max-width:420px;margin:8px auto 0}
+strong{color:var(--ink)}
+div.total{display:flex;align-items:flex-end;justify-content:space-between;padding:7px 0 16px;border-bottom:1px solid var(--rule)}
+#amount{display:block;font:normal 56px/.97 Georgia,serif;color:var(--accent);min-width:100px}
+.small{font-size:14px;color:var(--muted)}
+.slider{padding:20px 0}
+label{font-weight:600;cursor:pointer}
+output{font-weight:650}
+.labelrow,.limits,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.limits,.line{font-size:14px}
+.limits{color:var(--muted)}
+.line{border-top:1px solid var(--rule);padding:7px 0}
+.line output{min-width:48px;text-align:right}
+input[type=range]{accent-color:var(--teal);cursor:pointer;width:100%;margin:14px 0 3px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);margin:0 10px 0 0}
+.toggle{display:flex;align-items:center}
+#pin{background:var(--pale);padding:15px 17px;margin:12px 0 0}
+#explain{font-size:14px;margin:7px 0 0;color:#274c49}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:6%;border-top:1px solid var(--rule);padding-top:18px;font-size:14px}
+a{color:var(--teal)}
+@media(max-width:740px){.grid,footer{grid-template-columns:1fr;gap:20px}.grid{padding:18px 0}.chart{order:2}svg{max-width:365px}#amount{font-size:48px}header p{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Information and geometry &nbsp; / &nbsp; Weighted cuts</div>
+<h1>What does the fifth observer tell us?</h1>
+<p>Every pair of corners has a known distance. Every triple costs 6. Move the slider to see how much a shared bit for all four can still cost.</p>
+</header>
+<div class="grid">
+<figure class="chart">
+<svg viewBox="0 0 420 318" role="img" aria-labelledby="title desc">
+<title id="title">Four corners and a candidate center</title>
+<desc id="desc">A width-four, height-three rectangle with both diagonals of length five. The orange label gives the smallest possible common distance to a fifth observer in this cut model.</desc>
+<rect x="62" y="48" width="296" height="222" fill="#eef2ea" stroke="#224a49" stroke-width="2"/>
+<path d="M62 48L358 270M62 270L358 48" fill="none" stroke="#638380" stroke-dasharray="5 4" stroke-width="1.6"/>
+<g fill="#153d3c"><circle cx="62" cy="48" r="6"/><circle cx="62" cy="270" r="6"/><circle cx="358" cy="270" r="6"/><circle cx="358" cy="48" r="6"/></g>
+<text class="vert" x="40" y="28">A</text><text class="vert" x="40" y="290">B</text>
+<text class="vert" x="380" y="290">C</text><text class="vert" x="380" y="28">D</text>
+<text class="length" x="39" y="159">3</text><text class="length" x="381" y="159">3</text>
+<text class="length" x="210" y="24">4</text><text class="length" x="210" y="294">4</text>
+<text class="length" x="143" y="86">5</text><text class="length" x="277" y="86">5</text>
+<circle id="halo" cx="210" cy="159" r="24" fill="#f8e5d8" stroke="#aa4825" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle id="dot" cx="210" cy="159" r="5" fill="#aa4825"/>
+<text id="radius" class="amount" x="210" y="212">2.75</text>
+</svg>
+<figcaption><strong>Smallest possible equal distance to all four corners</strong><br>
+The drawing fixes the corner distances. The number at the center is a cost in the cut model.</figcaption>
+</figure>
+<section>
+<div class="total"><div><h2>Cost for all four</h2><span class="small">7 minus the weight of AC | BD</span></div>
+<output aria-live="polite" id="amount" for="level exact">6.50</output></div>
+<div class="slider">
+<div class="labelrow"><label for="level">Weight of each singleton cut</label><output id="value" for="level">0.50</output></div>
+<input type="range" id="level" min="0" max="100" step="1" value="50">
+<div class="limits"><span>0</span><span>1</span></div>
+</div>
+<div class="line"><span>AB | CD</span><output id="ab">2.50</output></div>
+<div class="line"><span>AD | BC</span><output id="ad">1.50</output></div>
+<div class="line"><span>AC | BD &nbsp; · &nbsp; separates the diagonals</span><output id="ac">0.50</output></div>
+<div class="line"><span>Any three corners</span><output id="triple">6.00</output></div>
+<div id="pin">
+<label class="toggle" for="exact"><input id="exact" type="checkbox">Require an exact diagonal midpoint</label>
+<p id="explain" aria-live="polite"></p>
+</div>
+</section>
+</div>
+<footer>
+<div><h2>How to read a cut</h2><p>AB | CD puts A and B together on one side and C and D on the other. A group pays this weight once if it meets both sides. A singleton cut separates one observer from the other three.</p></div>
+<div><h2>Why the midpoint works</h2><p>Whichever side of AC | BD the midpoint joins, it lies across the cut from both ends of the other diagonal. A positive weight would make the two steps via the midpoint longer than that diagonal.</p><a href="PHYSICS_CORRESPONDENCE.md">Read the derivation</a></div>
+</footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const level = el("level"), exact = el("exact");
+let saved = level.value;
+function update() {
+  const s = Number(level.value)/100;
+  const d = 3-s/2, w = 1-s;
+  const values = {value:s, amount:6+s, ab:3-s, ad:2-s, ac:w, triple:3*s+3-s+2-s+1-s};
+  Object.entries(values).forEach(([id, x]) => el(id).textContent=x.toFixed(2));
+  level.setAttribute("aria-valuetext", s.toFixed(2));
+  el("radius").textContent = d.toFixed(3).replace(/0$/, "");
+  el("halo").setAttribute("r", 10+28*w);
+  el("halo").setAttribute("fill", w ? "#f8e5d8" : "#c9e8dc");
+  el("halo").setAttribute("stroke", w ? "#aa4825" : "#006a64");
+  el("explain").textContent = w ? "The best equal distance exceeds 2.5 by "+(w/2).toFixed(3)+". A common exact midpoint is impossible with these weights." : "Both diagonal lengths now equal 2.5 + 2.5. The alternating cut has weight zero, fixing the four-party cost at 7.";
+}
+level.addEventListener("input", update);
+exact.addEventListener("change", () => {
+  if (exact.checked) {saved=level.value;level.value="100";}
+  else {level.value=saved;}
+  level.disabled=exact.checked;
+  update();
+});
+update();
+</script>
+</body>
+</html>

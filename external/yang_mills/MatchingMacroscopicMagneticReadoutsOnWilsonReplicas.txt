@@ -1,0 +1,255 @@
+Matching magnetic readouts across independent Wilson replicas
+19 November 2026
+
+On the true positive Wilson transfer, a constraint that compares whole
+magnetic graphs on k copies can cost an arbitrarily large free energy
+while changing the lowest swap-odd physical energy by at most
+O(epsilon^k/a) near a putative zero gap. The cancellation to order k
+is exact. A related one-cut result allows every outcome of a
+macroscopic graph measurement to be accompanied by a measurement of
+the calibrated physical energy on the same cut.
+
+1. The original two-tick kernel
+
+Use the homogeneous SU(2) Wilson transfer M, normalized to Perron
+value one, at tick a. Work in the physical spatial Hilbert space. Its
+Haar-cut and ground-state Markov realizations are unitarily equivalent.
+Take the edge-disjoint straight segments of
+LongWilsonGraphHolonomiesAgainstTheFullPhysicalCut.txt, sections 1-3.
+Each has at least d private spatial links, with no two private links
+on an action plaquette. Each selected link occurs once in exactly one
+segment. Let K be the number of segments and nu their product Haar
+law. The external links, all temporal links and both end cuts of the
+two-tick slab may be prescribed in the private-link calculation.
+The independent conditional laws have SU(2) Fourier matrix norms
+at degree l>=1 at most exp(-c l/(1+b)). Segment convolution and
+Fourier inversion give a joint density between exp(-zeta) and
+exp(zeta), zeta=C K exp(-c d/(1+b)), provided d/(1+b) is large.
+This step uses the actual finite Wilson conditionals.
+
+Partition the array into D gauge-invariant measurable bins. Write
+Pi_i for the corresponding cut multipliers, p_i=nu(bin i)>0 and
+epsilon=exp(zeta)-1. Gauge-invariant bins can be formed from Wilson
+loop traces on the graph. The original two-tick kernels satisfy
+
+ A_i=M Pi_i M=p_i M^2+Delta_i,
+ |Delta_i(x,y)| <= epsilon p_i M^2(x,y),     sum_i Delta_i=0.     (1)
+
+Integrate the conditional bin bound against the positive retained
+Wilson weight to obtain the pointwise statement. It also gives
+||Delta_i||<=epsilon p_i by positive-kernel domination. Arbitrarily
+small bins have their own factor p_i throughout.
+
+Equal bins with macroscopic content exist, for instance by using
+the signs of the real traces of L coarse plaquettes with mutually
+disjoint segment edges. Under nu the products around these loops
+are independent Haar, so the labels are exactly uniform on (Z/2)^L.
+A cubic coarse grid supports a positive fraction of its cells in
+such a fixed-spacing packing. Alternatively any single Haar loop
+trace has continuous distribution and admits equiprobable bins of
+arbitrary finite count. A center-neutral sector can use contractible
+loop bins to preserve all spatial center symmetries.
+
+2. A positive constraint whose first k-1 orders cancel
+
+Take k>=2 independent true copies. Label equal bins by a finite
+abelian group of size D, p_i=1/D. At the middle cut constrain the
+sum of the k labels to equal a prescribed z. For k=2 and labels in
+(Z/2)^L, z=0 means the complete graphs' sign strings agree. Divide
+the resulting positive transfer K_z by the Haar cost 1/D. Then
+
+ T_z=D K_z
+    =D sum_(i_1+...+i_k=z) A_(i_1) tensor ... tensor A_(i_k),
+ T_0free=(M^2)^(tensor k),
+ |T_z(X,Y)-T_0free(X,Y)| <= epsilon^k T_0free(X,Y).             (2)
+
+Here T_0free denotes the unmarked transfer for every z. To check (2)
+fix all endpoint pairs. On each copy write the pointwise factor as
+p_i M^2(x,y)(1+d_i), with |d_i|<=epsilon and sum_i p_i d_i=0.
+The uniform law on the label-sum constraint gives each proper subset
+of labels its independent product Haar-bin distribution, by counting
+completions. Hence every term in the expanded product with between
+one and k-1 factors d_i has zero expectation, even at unequal
+endpoints across the copies. Only the product of all k factors
+survives. This proof has no factor growing with D or k.
+
+Set delta=epsilon^k<1. Products of n such positive transfers,
+with different prescribed labels if desired, lie pointwise between
+(1-delta)^n and (1+delta)^n times the ordinary k-copy kernel.
+The same bounds apply to the ratio of periodic traces, using the
+original even circle and its positive closed path integral. For the
+raw transfer include D^(-n). The bound also applies to a nonnegative
+external path insertion supported outside the tested slabs by gluing
+positive kernels. For signed tests the one-block operator bound
+||T_z-T_0free||<=delta holds on the full physical tensor product.
+If n delta tends to zero the normalized kernels and traces are close
+on the stated scales, even if D^(-n) is exponentially small in both
+the time and the spatial coarse volume. No arbitrary signed relative
+error follows by dividing by a possibly vanishing source norm.
+
+Use the same constraint per two ticks for the spectral comparison.
+Each T_z is compact, positive as an operator, self-adjoint, and
+commutes with the exchange of the first two copies. These properties
+follow directly from (2)'s sum of tensors of M Pi_i M, and the
+exchange-invariant constraint. The symmetric top lambda_+ lies in
+[1-delta,1+delta] by the variational principle and the vacuum product.
+If the one-copy Perron vector is simple and the chosen physical
+Hilbert has an excitation, let mu=||M restricted to its vacuum
+complement||^2. The largest swap-odd Rayleigh value of T_0free is
+exactly mu. Antisymmetry forces at least one of the first two copies
+out of the one-dimensional vacuum. The antisymmetric vacuum and first
+excitation attain the bound, with every remaining copy in the vacuum.
+Thus |lambda_--mu|<=delta for the swap-odd top of T_z, and
+
+       |lambda_-/lambda_+ - mu| <= 2 delta/(1-delta).            (3)
+
+For instance if mu>=1/2 and delta<=1/8 then
+|log(lambda_-/lambda_+)-log(mu)| <= 4 delta + 2 delta.
+Apply |log(1+x)|<=2|x| for |x|<=1/2 to the two Rayleigh values.
+The physical energies at the two-tick clock thus differ by at most
+3 delta/a. This applies uniformly along any would-be soft sequence.
+One may restrict M to its neutral sector if the readouts preserve
+that sector. Kernel domination is proved on the full positive space
+first and its operator norm bound survives restriction. Multiplying
+the entire transfer by D^(-1) leaves these eigenvalue ratios unchanged.
+
+For b comparable to log(1/a), K polynomial in 1/a and d>=b^(2+eta)
+with eta>0, epsilon vanishes faster than every fixed power of a.
+The constrained and free exchange gaps therefore agree up to o(1)
+on a soft sequence, already at k=2. If d is smaller but sufficient
+for epsilon<=epsilon_0<1, k may increase so that epsilon_0^k=o(a).
+This latter statement compares the indicated k-copy swap sectors at
+each cutoff. It supplies no uniform mixing theorem in those sectors.
+
+3. A magnetic measurement followed by ordinary Wilson heat
+
+At k=2 the equal-bin identity also controls the disturbance caused
+by the unobserved projection measurement of all graph labels. The
+buffered quantum operation on trace-class physical-cut states is
+S(X)=sum_i A_i X A_i. It applies one Wilson heat tick on either side
+of the pinching. At equal p_i one has the exact identity
+
+    D S(X)=M^2 X M^2 + D sum_i Delta_i X Delta_i.                 (4)
+
+The error is completely positive and its trace-norm operator bound,
+including after adjoining any reference system, is at most epsilon^2.
+Indeed each term has ampliated trace norm at most ||Delta_i||^2
+times the input trace norm and D sum_i (epsilon/D)^2=epsilon^2.
+The equation is valid for arbitrary coherent signed inputs.
+Iterating n times gives error at most (1+epsilon^2)^n-1 in the same
+norm after removing the exact D^(-n) normalization. This uses a
+telescoping expansion, since the free heat map is a contraction.
+Consequently these repeatedly read, strongly pinched histories keep
+the original finite-time heat after that normalization. Strict decay
+of the vacuum-normalized centered heat still requires new dynamics.
+
+4. Conditional recovery of the calibrated two-boundary vector
+
+Use a matched period of 4r ticks, Z=Tr M^(4r), and a finite list of
+coherently placed nonzero source matrices J_j with ||J_j||_2=1,
+including the thermal purification for the empty source. The source
+receipts in QuarterSourceWeightedBoundaryExcision.txt give
+
+ J_j=M^(k_j) B_j M^(r-k_j)/(sqrt(Z) h_j),
+ ||B_j||_4<=D_j Z^(1/4),     1<=k_j<=r,     h_j>0.
+
+At least one unmarked tick on the measured side suffices here.
+Write J_j=M C_j, where Schatten Holder gives
+||C_j||_p<=Z^(-1/(4r))D_j/h_j for 1/p=1/2-1/(4r).
+Even trace-cycle kernel domination by (1) gives
+||Delta_i||_(2r)<=epsilon p_i Z^(1/(2r)). Indeed expand
+Tr Delta_i^(2r) and bound each absolute kernel by epsilon p_i
+times M^2, whose 2r-fold cycle has trace Z. Therefore
+
+ ||J_j^*(Pi_i-p_i I)J_l||_1
+             <= epsilon p_i (D_j/h_j)(D_l/h_l).                  (5)
+
+This retains an arbitrary quantum test on the unobserved far cut.
+It entails no inverse full thermal density. Unlike (2)-(4), (5)
+allows any finite partition with arbitrary positive p_i.
+
+For completeness, form the ensemble purification
+Xi=sum_j sqrt(w_j)|j> |J_j>, with positive weights summing to one.
+Keep the full source label C and far cut F as references and write
+omega for Xi's reduced state on CF. After projecting on bin i its
+unnormalized CF reduction omega_i satisfies by (5)
+
+       ||omega_i-p_i omega||_1 <= epsilon p_i L,
+              L=(sum_j sqrt(w_j) D_j/h_j)^2.                      (6)
+
+The transpose in realizing the far boundary as a conjugate Hilbert
+space preserves each block norm. When epsilon L<1/2, every outcome
+has probability p_i(1+O(epsilon L)), and its normalized CF state is
+within 4 epsilon L in trace norm of omega. By purification fidelity
+there is an isometry on the near output, with an ancilla if needed,
+that after this outcome restores the original pure Xi with trace
+error O(sqrt(epsilon L)). It acts on neither C nor F. Applying these
+maps controlled on the read label gives one decoder. If the recorded
+label was discarded, it can be read again on the pinched near state.
+Selecting source label j costs at most a fixed factor O(1/w_j) in
+the normalized conditional error, uniformly even on a rare graph
+bin: apply the label projection to both recovered purifications,
+then normalize, using (6) or the corresponding diagonal part of (5).
+
+In particular the bin and the decoded near-cut energy measurement of
+OneCommutingWilsonCutMeasurementForThePhysicalHeat.txt can be made
+jointly. At each fixed admitted physical period with bounded D_j/h_j,
+the conditional law of the latter, for EVERY bin, approaches its
+original law uniformly as the mesh is refined. The physical energy
+and heat interpretations require the ordered continuum source and
+thermal receipts in that note. Take the mesh limit before the period
+limit, with each finite source list fixed, then exhaust the list as
+there. There is no claim of an explicit uniform rate in the outer
+period relative to a shrinking thermal false-positive probability.
+
+The graph measurement can erase coherence between a macroscopic number
+of magnetic outcomes. The fine spatial links themselves remain on
+the apparatus's near cut, and the decoder may act on them. The joint
+result therefore controls the loss of that coherence and the effect
+of the specified comparisons of independent physical histories. It
+gives neither recovery after deleting all those links nor a lower
+bound on the mass of the unmeasured homogeneous theory.
+
+5. A growing physical energy window for coherent graph contrasts
+
+The same estimates give a direct spectral-weight bound on a broad
+family of sources in the original homogeneous one-copy theory. Let
+P_E project onto energies <=E for H=-log(M)/a. For each bin choose
+an arbitrary v_i in this entire band, possibly with a common quantum
+reference, and form the coherent near-cut preparation
+
+      Psi=sum_i Pi_i v_i,    vbar=sum_i p_i v_i,
+      V=sum_i p_i ||v_i||^2,    gamma=epsilon exp(2aE)<1.
+
+Set M and all projections to act trivially on the reference.
+Inverting M only on P_E in (1) gives
+||P_E(Pi_i-p_i I)P_E||<=gamma p_i. Orthogonality of the actual
+bin projections then gives (1-gamma)V<=||Psi||^2<=(1+gamma)V.
+With the output-side heat kept instead of inverted, (1) gives
+
+     ||M(Psi-vbar)|| <= epsilon exp(aE) sqrt(V).                 (7)
+
+Indeed M(Pi_i-p_i I)v_i=Delta_i M^(-1)v_i, and the sum of
+p_i||v_i|| is <=sqrt(V). There is no sum over a basis of the
+physical band. All constants apply to any number of bins with any
+positive Haar weights. The different v_i may themselves involve the
+entire interacting spatial cut, with arbitrary signs and coherences.
+
+In particular require vbar=0, V>0. For any Lambda>=0 one obtains
+the following bound for the normalized original physical source:
+
+ ||P_Lambda Psi||^2 / ||Psi||^2
+       <= epsilon^2 exp[2a(E+Lambda)]/(1-gamma).                 (8)
+
+Use ||Mu||>=exp(-a Lambda)||P_Lambda u|| on (7).
+At fixed input E, even the growing window
+Lambda=log(1/epsilon)/(2a) has weight O(epsilon) as epsilon->0.
+For any fixed t>0 its normalized actual vacuum-transfer heat
+is consequently at most the right side of (8) plus exp(-t Lambda).
+This estimate still holds as D grows and for very small bin weights
+with correspondingly large individual input norms. It rules out
+using this entire family of contrasts as a normalized macroscopic
+infrared source in the specified scaling regime. Conversely choosing
+the same v_i=v in every bin reproduces any original band vector v
+exactly, including any actual soft mode. Thus the contrast bound
+places no common mass floor on the full physical source space.

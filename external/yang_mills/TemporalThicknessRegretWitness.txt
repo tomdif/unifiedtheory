@@ -1,0 +1,78 @@
+EXACT THICK-SLAB WITNESS AGAINST A THICKNESS-INDEPENDENT REGRET FLOOR
+2026-11-17. Analytical original-action example; not a mass-gap counterexample.
+
+The continuum Yang--Mills mass gap remains UNPROVED. This note tests
+whether the new fixed-buffer regret bound can simply be made uniform
+as its temporal thickness grows. For the unquotiented configuration
+regret relative to sum of link deficits, the answer is no.
+
+Keep the original 5 x 4 x 3 spatial buffer and identity spatial collar,
+identity temporal transports, and identity walls at times0 and n+1.
+There are now n free time slices. Both legal blocks A=columns0,...,3
+and B=columns1,...,4 are unchanged.
+
+Choose the interior vertex v=(2,1,1). At time t set a spatial gauge
+function g_t(v)=exp(i epsilon f_t), equal to I at all other vertices,
+where f_t=sin(pi t/(n+1)), f_0=f_(n+1)=0. Set every spatial link to
+the corresponding gauge transform of I. This changes exactly the
+six spatial links incident to v, to exp(+i epsilon f_t) or
+exp(-i epsilon f_t). Their roots are all in columns1 or2, hence lie
+strictly in the overlap A intersect B.
+
+Every spatial plaquette is EXACTLY I. Temporal links remain I, so the
+only nonzero action is the original temporal price of those six links:
+
+ S_n=6 sum_(t=0)^n[1-cos(epsilon(f_(t+1)-f_t))],
+ A_n=6 sum_(t=1)^n[1-cos(epsilon f_t)].                  (1)
+
+Both exclusive fringes are I. Resetting either full update block to I
+makes the entire free configuration I, with action zero. Nonnegativity
+of the Wilson action therefore gives the EXACT conditional minima
+
+                min_A S=min_B S=0,    G_n=2S_n.         (2)
+
+For each n, taking epsilon->0 in (1)-(2) yields
+
+ lim G_n/A_n
+ =2 sum_(t=0)^n(f_(t+1)-f_t)^2 / sum_(t=1)^n f_t^2
+ =2 tau_n,   tau_n=2[1-cos(pi/(n+1))].                  (3)
+
+Thus no positive c independent of n can satisfy G_n>=c A_total for
+every configuration of these original slabs. The issue is not merely
+that the new proof produced a weak n^(-4) coefficient: some loss with
+n is forced by exact original configurations. Equation (3) gives an
+n^(-2) upper bound on any such best universal coefficient.
+
+Even for fixed 0<epsilon<pi/4, the elementary inequality1-cos x<=x^2/2
+and the Dirichlet sine identity imply
+
+ G_n<=3 epsilon^2 (n+1) tau_n ->0.                      (4)
+
+The maximum link angle stays bounded below by a positive fraction of
+epsilon, since max_t f_t->1. Hence an absolute regret floor outside a
+fixed POINTWISE identity-link neighborhood cannot be uniform in n
+either. All temporal plaquettes nevertheless become arbitrarily small
+as n grows, and all spatial plaquettes remain flat.
+
+For an illustrative arithmetic check at epsilon=0.1:
+ n=4:   G/A approximately0.7642271786;
+ n=16:  G/A approximately0.06814873283;
+ n=64:  G/A approximately0.004674006295;
+ n=256: G/A approximately0.0002990401413.
+These numbers are evaluations of (1), not proof or optimization data.
+The exact obstruction is (1)-(4).
+
+SCOPE
+The example consists of spatial pure-gauge configurations at each
+slice. It does NOT construct gauge-invariant physical states of small
+energy, disprove a mass gap, or exclude a coercivity theorem after the
+appropriate physical quotient or observations. A time-dependent gauge
+transformation would move the variation into the temporal links, which
+must then remain in the action; it does not make the full history flat.
+
+In particular this witness does not obstruct a regret estimate outside
+a flat-history tube that already contains these configurations. It
+obstructs only the stated unquotiented all-configuration floor and its
+direct extrapolation to growing temporal slabs. The next physical-scale
+argument must retain its actual gauge-invariant source and energy norm
+rather than infer a uniform gap from A_total alone.

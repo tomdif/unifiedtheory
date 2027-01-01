@@ -1,0 +1,94 @@
+# Wave 15–16 Adversarial Red-Team Audit: Route A Wave 15, Route C Wave 16 (+ `CheckWave16Algebra.lean`), & Route D Wave 14
+
+**Auditor:** Agent 5 (Route E — Adversarial Red-Team & Minimal Non-Abelian Axiom Isolator)  
+**Date:** 2026-12-23  
+**Independent Verification Artifacts:**
+- [`verify_audit_wave15a_16c.py`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_e_redteam/verify_audit_wave15a_16c.py) $\to$ [`audit_wave15a_16c.json`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_e_redteam/audit_wave15a_16c.json) (exit code `0`, `1.99s`)
+- Independent read-only Lean 4 check: `lake env lean route_c_crossover/CheckWave16Algebra.lean` (`exit 0`, zero warnings, zero `sorry`, `5/5` theorems strictly on `[propext, Classical.choice, Quot.sound]`)
+- Independent read-only Python replay: `python3 -B route_c_crossover/verify_wave16_staggered_poincare.py` (`exit 0`, `2.43s`, exact match on all 4 modules)
+- Independent SymPy verification of ALL 9 new Lean 4 cores (Route A Wave 15 `4/4` + Route D Wave 14 `5/5`)
+
+---
+
+## Executive Verdict Matrix (`0` KILLs, `1` Surgical 1-Line Proof Patch `Patch C16-1` + `Upgrade C16*`, `1` Cosmetic Display Rounding Note, `13/14` FULL PASS!)
+
+| Target | Core Claim | Verdict | Key Finding / Patch |
+|---|---|---|---|
+| **Route A W15 — Thm 15A & Sec. 1.4** | Zero-open-hypothesis exit at `b = 0.820` (`40×80`..`1800×3600`) & unconditional `0.4000 / 0.4415`; Symanzik $c_1 = -3/16$ audit (`87` link / `293` vert, pillow `0.02104`) | **`FULL PASS`** *(minor display note)* | Eq. (15.1) SymPy-exact; `U_bound` $H_2 \le 2\log(1+e^{-z_c})$ airtight via $\ell^v \le \ell^1$; exact `87` / `293` counts & pillow `0.02103` / `0.00844` verified. *(Cosmetic note: JSON bounds `0.17906` / `0.80487` are strictly floored; Table 1.2 rounded nearest to `17.91%`/`80.49%` — display `17.90%`/`80.48%` for strict downward rounding.)* |
+| **Route A W15 — Thm 15B & Lem 15.1** | $\sum_{\pi\in\Pi(n)}\prod(|B|!)^{\beta_c} \le e\cdot 2^n (n!)^{\beta_c}$ & Polydisc Cauchy $\implies$ `[UV-OS0']` | **`FULL PASS`** | EGF $\exp(z/(1-z))$ exact; 0 violations through $n=25, \beta_c=1..5$ (`max_ratio = 0.183940`). **Bonus 2-line real proof for Lean 4:** since $a_n \ge 0$, evaluating $\sum \frac{a_n}{n!}(1/2)^n = e$ needs ZERO complex Cauchy integral! |
+| **Route A W15 — Thm 15C & Lem 15.2** | `sym27` dim-6 $\frac{1}{4}$ contraction + AF $\implies O(a^2(\log 1/a)^{c_6/\beta_*}) \to 0 \implies$ `[UV-SO4]` | **`FULL PASS`** | Lemma 15.2 verified for BOTH $m=1..K$ and $m=0..K-1$. Exact order-384 $H_4$ Reynolds projector proves $\dim(\mathrm{Inv}_{H_4}(\mathrm{Sym}^2\Lambda^2\mathbb R^4)) = \mathbf{1}$ (NO marginal/relevant $SO(4)$-breaking counterterm exists in 4D YM!). |
+| **Route A W15 — Thm 15D (`81/121`)** | 1-loop 4D $SU(2)$ AF $S_2^{\rm YM}(r) \sim \frac{81}{121} r^{-8}\log^{-2}(1/(r\Lambda))$ ruling out ALL free polynomial composites (`:\phi^2:`) | **`FULL PASS`** | First-principles SymPy differentiation of $\frac{1}{4\pi^2 r^2}$ at $(1,0,0,0)$ & $(1,2,3,4)$ confirms $\sum T^2 = 24$, $\pi^4$ cancels identically to **exact `81/121`**! *(Cosmetic note: clarify geometric convention $S = \frac{1}{4g^2}\int F^2$ on line 140.)* |
+| **Route A W13–14 Patches (`A13-1`, `A14-1/2/3`)** | Applied cleanly inside `route_a_pressure/` | **`FULL PASS`** | Spot-checked on disk: `max(2u/(1+u)^2, u/(1+u))` (line 152), $\Lambda_k^{\rm core}$, `:\phi^2:` scope, and `tan32` trace-only rescue all verified present! |
+| **Route C W16 — Thm W16-1** | 6-line Dual $L^2$-Gradient Overlapping Block-Poincaré $\operatorname{Var}_\mu(f) \le \frac{C_{\rm P}(B)}{1-\theta}\mathcal E_{\rm full}(f)$ | **`PASS WITH PATCH` (`Patch C16-1` + `Upgrade C16*`)** | Steps 1–5 are **100% airtight** (`P_{O_4} \preceq I_{24}` BEFORE Cauchy–Schwarz over $q$!). **Exact Catch in Step 6 (line 55):** $\mathbb E[h^2] - \mathbb E[(\mathcal P h)^2] = \langle h, (I - \mathcal P^2) h\rangle$ exceeds $\langle h, (I - \mathcal P) h\rangle$ by up to **$2\times$** (`1.943` on random PSD operators!). **1-Line Exact Rescue (`Patch C16-1`):** $(I-\mathcal P^2)=(I-\mathcal P)+(I-\mathcal P)\mathcal P$ gives factor $p(1+r)$, cancelling $1-r^2 = p(1-\theta)(1+r)$ **IDENTICALLY** to rescue $\frac{C_{\rm P}(B)}{1-\theta}$ with ZERO factor-of-2 loss! Plus **`Upgrade C16*`** (tilted $e^{2\eta t_v}$ upgrades Euclidean Poincaré to OS gap $\gamma_{\rm OS} > 0$). |
+| **Route C W16 — Thm W16-1B & W16-1C** | $0/1820$ size-4 OAs, minimal $E_8$ OA ($m_{\rm int}=2, m_{\rm bdy}=6 \implies \sqrt{3}/2$), $\lambda_2(L_{\rm bdy8}) = 5 - \sqrt{5}$, Haar `0.5000` / `0.4629` | **`FULL PASS`** | Exact SymPy eigenvalues of $L_{\rm bdy8} = \{0^1, (5-\sqrt{5})^3, 6^1, (5+\sqrt{5})^3\}$; all 4 modules replayed cleanly (`exit 0`, `2.43s`). |
+| **Route C W16 — Target C16-2 (Brandt–Neri)** | Exact $192\times 192$ $SU(2)$ Hessian at `DIRAC_MONOPOLE_SHELL`: `0` abelian neg modes (`+2.7245`), **`2` degenerate $W^\pm$ tachyons $\lambda_{1,2} = -0.322742 < 0$** | **`FULL PASS`** | Independently rebuilt from scratch with 16-pt Gauss–Legendre in **both** link orientations (`even->odd` & `odd->even`): exact `0.00` decoupling, `0` abelian neg (`+2.724502`), exact **`2` tachyonic $W^\pm$ modes `[-0.322743, -0.322743]`**! |
+| **Route C W16 — `CheckWave16Algebra.lean` & Patches `C13-1/C14-1/C15-1`** | 5 standalone Lean 4 theorems + uniform Arb `osc(log f_6) <= 2.441276`, `40\|N`, `16->8` | **`FULL PASS`** | `lake env lean` exit `0`, 0 warnings, 0 `sorry`, strictly `[propext, Classical.choice, Quot.sound]`; all 3 patches verified applied on disk! |
+| **Route D W14 — Thm W14-1A** | Exact 1-line $C_F^{(j)} \preceq I_6$ ($\lambda_{\max} = 13/16$) + mixed-$(m_1,m_0)$ scale-independent Herbst (`b_ind = 172/344/143393/368951`) | **`FULL PASS`** | Every factor of 2 in $\operatorname{Hess}_A(b S_{\rm W}) = b Q_0$, $\mathbb E[d_p^{\rm lin}] \le \frac{3}{4c_{\rm sf} b_k}$, $\operatorname{Lip}_v(g)^2 = 1/2$, $E/4$, and Herbst $e^{-c_{\rm sf} b_k u^2}$ verified **100% exact**! |
+| **Route D W14 — Thm W14-1B & Obst. W14-2A** | Savvidy unpinned BE obstruction + conditional Balaban architecture + 2-periodic non-flat Weitzenböck counterexample (`ratio = +inf`) | **`FULL PASS`** | Honest scoping (`(B-1)`, `(B-2)`, `(L-IR)`); Obstruction W14-2A exact on $4^4$ (`B_pin = 6.95e-17`, `||X|| = 1.7853`, `B_curl = 4.9619`). |
+| **Route D W14 — Thm W14-2B & Cor W14-2B** | Single-$R_{\max}$ 96-orbit 5-Way $A$-Minkowski Step-1 `sym27` (`28,955` / `50,546`) + Hybrid blocking $g_2^{\rm hyb} = +\frac{17}{384} > 0 \to \frac{1}{6}$ | **`FULL PASS`** | `56` star edges (`8 + 48`), CS factor `12` (`4 * 3`), Euclidean radial-projection lemma, 96-orbit single-$R_{\max}$ factorization, and exact rational recurrence $g_k = \frac{1}{6} - \frac{47}{96} 4^{-(k-1)}$ all SymPy-verified! |
+| **Route D W14 — Thm W14-3** | Exact 1-loop 4D `sym27` AF shift (`SU(2) - 3*U(1) = +0.2592` vs `0.257512`) + **Factor-of-4 Normalization Catch on Route F W14.5** | **`FULL PASS`** | Independently confirms $\Delta b_{\rm AF} = \frac{11}{3\pi^2}\log 2 = +0.257512$ (NOT $4\times$ larger `1.0300`!), passing KT-1 & KT-2 cleanly (`U(1)/O(2)` $\Delta b_{\rm ren} \equiv 0$)! |
+
+---
+
+## Part 1 — Detailed Audit of Route A Wave 15 (`WAVE15_PROVED_EXIT_AT_082_AND_RG_TO_CLAY_UV.md`)
+
+1. **Theorem 15A & Sec. 1.4 (`FULL PASS`):**
+   - **Eq. (15.1) Inversion (`check_a1`):** Exact symbolic inversion verified in SymPy (`sp.powdenest` + `sp.logcombine` residual $= 0$).
+   - **Proved-Base `U_bound` Rigor (`wave15_proved_exit_and_rg_uv.py` lines 181–194, 307–309):** At $s < 2t$, since $v = s/t > 1 \implies U(vt) = \sum e^{-v x_j} \le (\sum e^{-x_j})^v = U(t)^v$, we have $h_v(-\log U(t)) \le H_v(t) \le h_v(z_c) \implies U(t) \le e^{-z_c} \implies H_2(t) = 2\log(1 + U(t)) - \log(1 + U(2t)) \le 2\log(1 + e^{-z_c})$. Route A's `U_bound` is strictly rigorous.
+   - **Independent Arb Replay (`check_a1`):** Independently verified Lean `1800×3600` (`eps_max >= 0.17906 [p=2], 0.80487 [p=16], 48.014 [A12* tot.]`) and unconditional `WILSON_COLUMN_RETURNS` `b = 0.4415` `4600×9200` (`H_ref <= 1.282e-4`, `eps_max >= 0.17118 [p=2], 0.35260 [p=8]`). *(Minor display note: JSON values `0.17906` / `0.80487` are strictly floored; markdown Table 1.2 rounded nearest to `17.91%`/`80.49%` — display `17.90%`/`80.48%` to keep 100% strict downward display rounding.)*
+   - **Exact $\mathbb Z^4$ Symanzik $1\times 2$ Rectangle Combinatorics (`check_a1`):** Independently enumerated all neighbors on $[-3, 3]^4$: **exact `87` link-sharing** and **exact `293` vertex-sharing** (incl. self), naive KP `87(e^{0.15375}-1) > 14.4`, gauge-invariant 3-face pillow `<= 0.02103` (raw `0.820`) / `<= 0.00844` (rescaled LW `0.328`).
+2. **Theorem 15B & Lemma 15.1 (`FULL PASS`):**
+   - Verified EGF $\sum_{n\ge 0} \frac{a_n}{n!} z^n = \exp(\frac{z}{1-z})$ symbolically for $n = 0..9$ and exact partition recursion for $n = 1..25$, $\beta_c \in \{1.0, 1.5, 2.0, 3.0, 5.0\}$ (`0` violations, `max_ratio <= 0.183940`).
+   - **Lean 4 Simplification Tip for Agent 6:** Because $a_n \ge 0$ for all $n \ge 0$, evaluating the nonnegative real power series at $z = 1/2$ directly yields $\frac{a_n}{n!} 2^{-n} \le \sum_{k=0}^\infty \frac{a_k}{k!} 2^{-k} = e \implies a_n \le e\cdot 2^n n!$ in **2 real lines** — zero complex Cauchy integral required!
+3. **Theorem 15C & Lemma 15.2 (`FULL PASS`):**
+   - Verified Lemma 15.2 for BOTH $m = 1..K$ (where even $e^{c_6/b_K}$ can be omitted by right-Riemann monotonicity) and $m = 0..K-1$ (where $e^{c_6/b_K}$ is tight).
+   - **No Marginal/Relevant Mixing (`check_a3`):** Explicitly built the exact 384-element $H_4$ hypercubic Reynolds projector on the 21D space $\mathrm{Sym}^2(\Lambda^2 \mathbb R^4)$: exact SVD rank $= \mathbf{1}$ (uniquely spanned by the $SO(4)$-invariant $\sum_{\mu<\nu} F_{\mu\nu}^2$!). Thus **no** relevant or marginal $SO(4)$-breaking counterterm can mix into $\delta\eta_j$ in 4D pure Yang–Mills!
+4. **Theorem 15D (`81/121` Exact 1-Loop 4D $SU(2)$ AF Constant, `FULL PASS`):**
+   - Independently differentiated $G(x) = \frac{1}{4\pi^2|x|^2}$ symbolically in SymPy (`check_a4`) at both $(1,0,0,0)$ and $(1,2,3,4)$: exact $\sum_{\mu,\nu,\rho,\sigma} \langle F_{\mu\nu}(x) F_{\rho\sigma}(0)\rangle^2 = \frac{24}{\pi^4 |x|^8}$.
+   - Multiplying by Wick `2`, $SU(2)$ `3` colors, Wilson plaquette normalization $(\frac{g^2}{16})^2$ (verified from $b = 4/g^2$, $1 - \frac{1}{2}\operatorname{Tr} U_p = \frac{a^4 g^2}{8}(F_{\mu\nu}^c)^2$, and 1-loop RG invariance of $\mathcal O_6 \propto \Theta_\mu^\mu$), and 1-loop $SU(2)$ running $g^2(r) = \frac{12\pi^2}{11\log(1/(r\Lambda))}$ cancels $\pi^4$ **identically** to **`81/121`**!
+   - Proof that $r^{-8}\log^{-2}(1/(r\Lambda))$ rules out EVERY finite-degree Wick polynomial composite of free massive fields of any spin/masses is airtight. *(Cosmetic note: clarify on line 140 that $\mathcal O_6 = \frac{1}{16} F^2$ uses geometric normalization $S = \frac{1}{4g^2}\int F^2$, or write $\frac{g^2}{16} F_{\rm can}^2$.)*
+
+---
+
+## Part 2 — Detailed Audit of Route C Wave 16 (`WAVE16_STAGGERED_B8STAR_AND_BLOCK_POINCARE.md`)
+
+1. **Theorem W16-1 (Dual $L^2$-Gradient Overlapping Block-Poincaré) — `PASS WITH PATCH` (`Patch C16-1` + `Upgrade C16*`):**
+   - **Steps 1–5 are 100% AIRTIGHT:** Right-invariant differentiation of $\beta\langle X_{q_{\rm in}}, X_{q_{\rm out}}\rangle$ produces exact $(B_{O_4}^{\mathsf T} \otimes I_3)(\beta P_{\rm tan}(W_q) X_q)$ with zero missing factors of 2; applying $\|P_{O_4}\|_{\rm op} = 1$ **BEFORE** Cauchy–Schwarz decouples the external star quadratic form diagonally across individual corner pairs $q \in S_{v'}$, paying **exactly $N_{\rm bdy}$** (NOT the number of blocks touching $S_{v'}$!); Minkowski + conditional Jensen on Term 1 gives $(1 - N_{\rm full}/N_{\rm tot})\sqrt{\mathcal E_{\rm full}(f)}$, proving $\sqrt{\mathcal E_{\rm full}(\mathcal P_{\rm block} f)} \le r \sqrt{\mathcal E_{\rm full}(f)}$ cleanly!
+   - **EXACT CATCH IN STEP 6 (`Patch C16-1`, line 55 — Missing $(1 + r)$ Factor in $\langle h, (I - \mathcal P^2) h\rangle$!):**
+     - Line 55 writes $\mathbb E[h^2] - \mathbb E[(\mathcal P h)^2] \le \frac{N_{\rm full} C_{\rm P}(B)}{N_{\rm tot}}\mathcal E_{\rm full}(h)$ (which is the upper bound for $\langle h, (I - \mathcal P) h\rangle$, **NOT** $\langle h, (I - \mathcal P^2) h\rangle$!).
+     - Since $0 \preceq \mathcal P \preceq I$, $I - \mathcal P^2 = (I + \mathcal P)(I - \mathcal P)$ can be up to **$2\times$ LARGER** than $I - \mathcal P$! (`check_c1`: on 1,000 random PSD averages of orthogonal projections, $\langle h, (I-\mathcal P^2)h\rangle / \langle h, (I-\mathcal P)h\rangle$ hits **`1.94318`** $\to 2$!)
+     - **1-Line Exact Rescue (`Patch C16-1` — ZERO Constant Loss!):** Write $I - \mathcal P^2 = (I - \mathcal P) + (I - \mathcal P)\mathcal P$ and apply Cauchy–Schwarz to the PSD bilinear form $\langle u, (I - \mathcal P) v\rangle$:
+       $$\langle h, (I - \mathcal P^2) h\rangle \;=\; \langle h, (I - \mathcal P) h\rangle + \langle h, (I - \mathcal P)\mathcal P h\rangle \;\le\; \langle h, (I - \mathcal P) h\rangle + \sqrt{\langle h, (I - \mathcal P) h\rangle\,\langle \mathcal P h, (I - \mathcal P)\mathcal P h\rangle}$$
+       $$\le\; p C_{\rm P}(B)\Big(\mathcal E_{\rm full}(h) + \sqrt{\mathcal E_{\rm full}(h)\,\mathcal E_{\rm full}(\mathcal P h)}\Big) \;\le\; p(1 + r)\, C_{\rm P}(B)\, r^{2k}\,\mathcal E_{\rm full}(f) \quad (h = \mathcal P^k f).$$
+       Summing $k = 0..\infty$ divides by $1 - r^2 = p(1 - \theta)(1 + r)$, **CANCELLING $(1 + r)$ IDENTICALLY** to recover the **EXACT** stated inequality $\operatorname{Var}_\mu(f) \le \frac{C_{\rm P}(B)}{1 - \theta}\mathcal E_{\rm full}(f)$ with zero loss! (Verified symbolically in SymPy and across 1,000 random PSD operators to max violation `-1.87e-4 <= 0` in `check_c1`!)
+   - **OS Transfer Gap Scope & `Upgrade C16*`:** Theorem W16-1 as stated proves a volume-uniform **4D Euclidean Poincaré inequality** (not directly an OS transfer gap); to extract an explicit all-sector OS transfer gap $\gamma_{\rm OS} > 0$ from the EXACT SAME hypothesis $\theta < 1$, either (i) invoke Route E's dual Wasserstein-$W_2$ **Theorem E2** ($\gamma_{\rm OS} \ge \frac{1}{2}\log(1/\theta)$), or (ii) insert the exponential time weight $e^{2\eta t_v}$ inside $\mathcal E_{\rm full}^{(\eta)}$ in Theorem W16-1 Steps 1–5 (paying $e^{2|\eta|\Delta t_{\rm block}}$ on boundary terms $\implies \gamma_{\rm OS} \ge \frac{1}{2}\log(1/\theta) > 0$ via Helffer–Sjöstrand!).
+2. **Theorems W16-1B & W16-1C (`FULL PASS`):** Verified exact SymPy spectrum of $L_{\rm bdy8} = \{0^1, (5-\sqrt{5})^3, 6^1, (5+\sqrt{5})^3\}$ (`check_c2`), exact `0/1820` size-4 OAs, exact $E_8$ uniformity ($m_{\rm int}=2, m_{\rm bdy}=6, m_{\rm full}=8 \implies \sqrt{3}/2$), and Haar benchmarks (`0.500000`, `sqrt(3/14) = 0.462910`).
+3. **Target C16-2 — Microscopic Brandt–Neri $W^\pm$ Instability (`FULL PASS`):** Independently rebuilt the 3D Wu–Yang $q=1$ `DIRAC_MONOPOLE_SHELL` on `B_8STAR` using 16-pt Gauss–Legendre quadrature in **both** link orientations (`even->odd` and `odd->even` — confirming exact orientation-invariance of the odd-to-even star holonomy convention!), verifying exact `0.00` $\sigma_3 / W^\pm$ decoupling, `0` abelian negative modes (`+2.724502`), and **exact 2 degenerate tachyonic $W^\pm$ modes `[-0.322743, -0.322743]`** (`check_c3`)!
+4. **Target C16-3 (`CheckWave16Algebra.lean` & Patches `C13-1/C14-1/C15-1`, `FULL PASS`):** Compiled `CheckWave16Algebra.lean` (`exit 0`, zero warnings, zero `sorry`, `5/5` theorems strictly on `[propext, Classical.choice, Quot.sound]`), replayed `verify_wave16_staggered_poincare.py` (`exit 0`, `2.43s`), and confirmed all 3 patches applied cleanly on disk.
+
+---
+
+## Part 3 — Detailed Audit of Route D Wave 14 (`WAVE14_BALABAN_MAYER_INDUCTION_AND_SLAB_EXIT.md`)
+
+1. **Theorem W14-1A (`FULL PASS`):** Every single constant verified exact from first principles: $\operatorname{Hess}_A(b S_{\rm W}) = b Q_0$ (no factor of $1/2$), $\operatorname{Tr}(\Pi_{\operatorname{im} D_c})/6 = 1/2$ $\implies \mathbb E[d_{P'}^{\rm lin}] \le \frac{3}{4 c_{\rm sf} b_k}$, $\operatorname{Lip}_v(g)^2 \le \frac{1}{2}$, 4-vertex plaquette overlap $\implies m_0 E / 4$ with $\sum \theta_{P'} \le 6 m_0$, and Herbst exponent $-\frac{c_{\rm sf} b_k u^2}{2(1/2)} = -c_{\rm sf} b_k u^2$. All 6 certified Arb inductive floors (`172 / 256 / 344 / 512 / 143,393 / 368,951`) pass cleanly!
+2. **Theorem W14-1B & Obstruction W14-2A (`FULL PASS`):** Savvidy unpinned BE no-go and minimal open hypotheses `(B-1)`, `(B-2)`, `(L-IR)` are 100% honest; Obstruction W14-2A's 2-periodic curved $4^4$ counterexample (`B_pin^{sym27} = 6.95e-17`, `||X|| = 1.7853`, `B_curl = 4.9619`) is airtight.
+3. **Theorem W14-2B & Corollary W14-2B (`FULL PASS`):** Verified exact `56` star edges (`8 + 48`), exact Cauchy–Schwarz factor `12 = 4 \times 3`, 1-line Euclidean radial-projection identity `(c-1)^2 + (r^2-c^2) = (r-1)^2 + 2r(1-c/r)` in SymPy, exact 96-orbit single-$R_{\max}$ Layer-Cake factorization (`28,955` / `50,546`), and exact Hybrid Blocking recurrence $g_k = \frac{1}{6} - \frac{47}{96} 4^{-(k-1)}$ ($g_1 = -31/96 \implies g_2 = +17/384 > 0 \to 1/6$) in SymPy!
+4. **Theorem W14-3 (`FULL PASS`):** Exact 1-loop 4D `sym27` determinant (`g_err = 1.9e-16`, `lg`-inv. `2.22e-9`, `SU(2) - 3*U(1) = +0.2592` matching `0.257512` to `0.6%`), passing **KT-1 & KT-2** cleanly (`U(1)/O(2)` $\Delta b_{\rm ren} \equiv 0$). **Route D's factor-of-4 normalization catch on Route F Wave 14.5 line 24 (`1.0300` $\to$ `0.257512`) is 100% confirmed** by our own first-principles Check A4 ($\mu\frac{db}{d\mu} = \frac{11}{3\pi^2} \implies \Delta b_{\rm AF} = \frac{11}{3\pi^2}\log 2 = 0.257512$)!
+
+---
+
+## Green-Lit Lean 4 Formalization Handoffs (`SwarmWave15.lean` / `SwarmWave14D.lean`) — **ALL `9/9` GREEN-LIT!**
+
+1. **Route A Wave 15 (`4/4` GREEN-LIT):**
+   - `eps_trunc_max_exact_inversion` (Eq. 15.1)
+   - `cumulant_partition_factorial_bound` (Lemma 15.1 — **use our 2-line nonnegative real series evaluation at $z = 1/2$, zero complex analysis needed!**)
+   - `symanzik_dim6_af_product_bound` (Lemma 15.2)
+   - `af_log_ruling_out_power_law` (Theorem 15D)
+2. **Route D Wave 14 (`5/5` GREEN-LIT — all SymPy-verified!):**
+   - `Core D14-1`: `minkowski_mixed_herbst_factorization`
+   - `Core D14-2`: `euclidean_radial_projection_polar_bound`
+   - `Core D14-3`: `single_rmax_multitype_layercake_factorization`
+   - `Core D14-4`: `hybrid_blocking_rational_uv_stiffening` ($g_k = \frac{1}{6} - \frac{47}{96} 4^{-(k-1)}$)
+   - `Core D14-5`: `su2_1loop_lattice_beta_identity` ($\mu\frac{db}{d\mu} = \frac{11}{3\pi^2}, \Delta b_{\rm AF} = \frac{11}{3\pi^2}\log 2$)
+3. **Route C Wave 16 (`CheckWave16Algebra.lean` `5/5` ALREADY COMPILED):**
+   - Note: `dual_l2_block_poincare_volume_cancellation` can ALSO be upgraded by 1 line to record the exact `Patch C16-1` cancellation `p * (1 + r) / (1 - r^2) = 1 / (1 - theta)`!

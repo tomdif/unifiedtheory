@@ -1,0 +1,558 @@
+Two simultaneous Wilson dipoles and the spatial tail of their correlation
+19 November 2026
+
+Use the homogeneous SU(2) Wilson action on the stationary cylinder and
+the matched spatial tori of StaticColorDipoleResistanceOnThePhysicalWilsonBand.txt.
+Let b be its plaquette coupling, a the tick, E a fixed neutral physical
+energy ceiling, and n=floor(ub) at fixed u>0. Test the real half-traces
+X,Y of two parallel width-one temporal rectangles with the SAME initial
+and final times. Their spatial edges are (0,e1) and (R e2,R e2+e1).
+The four distinct charge sites are numbered in this order, R>=1.
+Both readings are honest gauge-invariant bounded functions of the
+original path. The physical duration an tends to zero.
+
+For the fixed-R formulas below the analytical input is the four-charge
+result in ColorMixingForSimultaneousWilsonRectangles.txt, (2),(4),(10).
+On every fixed neutral band, the
+transfer over floor(ub) ticks compressed by a fixed rooted color-tree
+isometry J has limiting color matrix exp(-u A), where
+
+        A = (1/2) sum_(i,j=1)^4 G(x_i-x_j) sigma_i dot sigma_j.     (1)
+
+The compression acts on the common total-singlet color space tensored
+with the original neutral band. Here G is the infinite cubic Green
+function with symbol 1/sum_(m=1)^3 (2-2cos k_m), and sigma_i are the
+three Hermitian Pauli generators on site i. A dual fundamental is
+unitarily equivalent to a fundamental. For the static ground-energy
+interpretation we additionally use the full charged Fisher lower
+bound by the smallest eigenvalue of (1) and the corresponding
+singlet trial bound. These are matrix estimates for fixed site
+positions. A norm estimate at only the bottom of the charged
+spectrum would not supply the first assertion. The large-separation
+factorization in section 4 uses only the single-dipole Ward estimates
+and the joint fixed-patch Fisher argument recorded below.
+
+1. The measured two-dimensional color matrix
+
+Write g0=G(0), g1=G(e1), and g_ij=G(x_i-x_j). The tree may contain both
+tested edges. The color vector s is the product of the singlets within
+the two individual edges. Its squared norm is one. Closing the static
+lines with this vector at both ends gives precisely X Y. Any connecting
+tree path cancels within each prepared singlet. Choose the other unit
+total singlet t by coupling each edge to a triplet and combining the
+two triplets to total spin zero. An irrelevant sign of t can be chosen
+so that in the (s,t) basis,
+
+   A_R = [ 1                    sqrt(3) D_R ],
+         [ sqrt(3) D_R          1+gamma_R   ],
+   D_R = g_13-g_14-g_23+g_24 = 2[G(R e2)-G(R e2+e1)],
+   gamma_R = 8g1-2(g_13+g_14+g_23+g_24).                         (2)
+
+Indeed sigma_2 s=-sigma_1 s and sigma_4 s=-sigma_3 s. The three
+vectors sigma_1^A applied to the first singlet are orthonormal,
+and the same holds for sigma_3^A on the second. Thus the cross
+interaction applied to s has norm sqrt(3)|D_R| and zero diagonal.
+Within one pair the dot product is -3 in the singlet and +1 in the
+triplet. On t the cross expectation for each of its four cross pairs
+is -2, by symmetry inside each triplet and zero total angular momentum.
+Finally 6(g0-g1)=1 by the lattice Green equation at the origin.
+These facts give both diagonal entries in (2).
+
+Consequently in the unmarked stationary vacuum the mesh limit of
+the connected covariance at this fixed R is
+
+      c(R,u) = [exp(-u A_R)]_ss - exp(-u).                        (3)
+
+Each single half-trace tends to exp(-u/2). Equation (3) also gives
+the connected reading under any normalized bounded-energy neutral
+input when expectations are formed with the two original end
+amplitudes divided by their unmarked heat. In that experiment
+"connected" means the normalized joint reading minus the product of
+the two normalized individual readings. The end-weighted path can
+be signed. The stationary claim uses a positive path probability.
+
+For the unit square put h=g1-G(e1+e2)>0. Then gamma_1=4h, D_1=2h,
+and the two eigenvalues are 1+6h and 1-2h, with respective s-weights
+1/4 and 3/4. Thus the actual connected limit is
+
+      c(1,u) = exp(-u) [ (exp(-6hu)+3 exp(2hu))/4 - 1 ] > 0.    (4)
+
+This joint reading differs from independently evolving two dipoles.
+
+2. A positive tail with an explicit coefficient
+
+Put omega=2-2cos k1+2-2cos k3, cosh(theta)=1+omega/2. Integrating
+the k2 Fourier coefficient of 1/(omega+2-2cos k2) gives exactly
+
+   D_R = int_(T^2) (2-2cos k1) exp(-R theta)
+                          /(2 sinh theta) dk1 dk3/(2pi)^2.          (5)
+
+The coefficient formula follows by summing the one-dimensional
+geometric Fourier series. In particular D_R>0 for every integer R.
+Since s is not an eigenvector, strict scalar Jensen in its spectral
+measure proves c(R,u)>0. Rescaling (k1,k3)=p/R in (5), the scaled
+integrand of R^3 D_R tends to p1^2 exp(-|p|)/(2|p|) and is bounded
+by C |p| exp(-c|p|). This uses theta comparable to |k| on the
+principal square. Polar integration gives
+
+        R^3 D_R -> 1/(4 pi),         gamma_R -> gamma=8g1>0.       (6)
+
+The second assertion uses decay of the Green coefficients by
+Riemann-Lebesgue. The positivity of g1 also follows from the
+positive random-walk Green series. Expand [exp(-u A_R)]_ss around
+the diagonal matrix with entries 1,1+gamma_R. A path contributing
+to this entry must switch basis vectors an even number of times.
+The term with two switches is
+
+   3 exp(-u) D_R^2 int_0^u (u-v) exp(-gamma_R v) dv.
+
+The remaining ordered-integral series is O_u(D_R^4) since gamma_R is
+bounded. Thus at every fixed u>0
+
+      lim_(R->infinity) R^6 c(R,u)
+         = [3 exp(-u)/(16 pi^2)] [gamma u-1+exp(-gamma u)]/gamma^2.
+                                                                    (7)
+
+The coefficient is strictly positive. Formula (7) takes the mesh
+limit in (3) at each fixed lattice placement FIRST.
+
+3. The associated static energy splitting
+
+The lower of the two color energies in (2) is 1-Delta(R), where
+
+ Delta(R)=[sqrt(gamma_R^2+12D_R^2)-gamma_R]/2,
+            lim_(R->infinity) R^6 Delta(R)=3/(16 pi^2 gamma).       (8)
+
+For all sufficiently large fixed R this is also the smallest energy
+on the unrestricted sixteen-dimensional color tensor. At infinite
+separation the two independent pair interactions have unique product
+singlet ground and their next level is 4g1 higher. Their four cross
+terms go to zero in operator norm and preserve total spin. The unique
+low eigenvalue therefore belongs to the invariant total-spin-zero
+sector containing the continuation of the product ground. The full
+charged lower bound by (1) and the singlet trial hence identify
+b(1-||C_4||) with 1-Delta(R) in this inner limit. Here C_4 is the
+true four-charge transfer divided by the NEUTRAL Perron eigenvalue.
+The sum of the separate nearby dipole coefficients is 1. Equation (8)
+is a splitting of bare static energies in units 1/(ab).
+
+Equivalently, after taking the inner limit, the joint mean divided
+by the product of its two single means has a nontrivial scaling at
+u/R^6->v with v>0, R->infinity. It tends to
+exp[3v/(16 pi^2 gamma)] by diagonalizing (2): the weight on the
+lower branch tends to one and the upper relative exponential is
+suppressed by its fixed positive limiting energy separation.
+This statement about the limiting matrix imposes no relative
+Wilson error bound when u is allowed to grow before removing a.
+
+4. Every diverging separation, including a fixed physical distance
+
+For arbitrary R_b with minimum periodic separation tending to
+infinity, at fixed u>0 the unnormalized four-charge band compression
+on the local product-singlet preparation tends to exp(-u) I in the
+neutral matrix elements, uniformly on a fixed physical energy band.
+This conclusion does not require a common tree spanning R_b.
+
+For the upper bound use two disjoint translates of a fixed Dirichlet
+Fisher patch, each containing just the two sites of one dipole, with
+no edge joining the patches. The conditional score Gram is bounded
+above by the direct sum of the two scalar Dirichlet Laplacians times
+b, with their vanishing tree-frame errors. Covariances of scores
+between the patches vanish, since the Wilson log density has no
+mixed derivative there. The same bad kernel bound as in the static
+dipole note applies to their finite union, uniformly in placement.
+In Bessel's inequality on this direct sum the two contributions add
+in quadratic form for every charged color vector. Therefore
+liminf b(1-||C_4||)>=1 after increasing the fixed patch radii.
+This yields the upper bound exp(-u) for the matrix element.
+
+For the lower bound fix j fine ticks and use both LOCAL rectangles
+of length j, without connecting their frames. Under the one-sided
+exterior probability in LocalMagneticWilsonAlgebraInEverySlowState.txt,
+sections 2-3, each price s_i=1-Re rect_i obeys
+b E s_i->c_j and E s_i^2=O_j(b^-2), uniformly in placement and
+bounded-energy input. Here c_j is the single fundamental dipole
+coefficient in the preceding static dipole note. Choose the exterior
+time beyond both boxes. By Schwarz, b E(s_1 s_2)=O_j(b^-1) even
+when joint curvature correlations are uncontrolled. The replacement
+of the two endpoint amplitudes in the bounded mark b(1-X Y) costs
+o(1) by the original band estimate. Thus the true four-charge j-tick
+compression has loss (2c_j+o(1))/b in every such unit trial vector.
+Apply spectral Jensen from fixed j to floor(ub) ticks as in the
+static dipole note, then use c_j/j->1/2. This proves the matching
+lower bound. Expanding the squared vector difference also yields
+convergence to exp(-u) of the full transfer on this particular
+embedded source. Dividing by the neutral heat on a unit band vector
+costs 1+o(1). The original covariance accordingly goes to zero,
+with no rate relative to R_b^(-6).
+
+There is an additional lower bound for the ordinary stationary
+vacuum covariance c_b(R,u) on every such sequence R=R_b<=N/2,
+where N is the transverse spatial period:
+
+           c_b(R_b,u) -> 0,        -log c_b(R_b,u)=o(R_b).          (9)
+
+To see it, first take a finite original periodic time cover, at fixed
+spatial mesh, long enough to contain the n-tick loops. Read e2 as
+the transfer axis. Each entire rectangle is a bounded real spatial
+slice multiplier X on this new transfer because it has no e2 links.
+If the eigenvalues of this positive transverse transfer are t_i,
+the expectation of the product is the trace of X T^R X T^(N-R)
+divided by Tr T^N. In an energy basis the terms have nonnegative
+coefficients times (t_j/t_i)^R. Subtracting the square of the mean
+leaves a nonnegative constant contribution on the diagonal, equal
+to the variance of X_ii for weights t_i^N/Tr T^N. Zero spectral
+values, if present, can be omitted in the interior 0<R<N, or use
+the injective Wilson transfer on the physical space.
+
+Consequently the finite-cover connected covariance is log-convex
+in integer R by Schwarz, symmetric between R and N-R, and decreasing
+up to N/2. Send the temporal cover to infinity at each fixed finite
+spatial regulator: the temporal Perron limit gives the stated
+stationary vacuum law, preserving the log-convexity inequalities.
+In particular on the fine tail for each fixed R0 both c_b(R0,u)
+and c_b(2R0,u) are bounded away from zero by (3),(5). The integer
+log-convexity inequalities extend positivity to R>=2R0 through N/2
+and bound log c_b(R,u) below by
+
+ log c_b(R0,u)+(R-R0)/R0 log[c_b(2R0,u)/c_b(R0,u)].
+
+Fix R0, take a->0 with R_b->infinity, then send R0->infinity. By
+(7) the limiting fixed-block ratio tends to 2^(-6). This proves the
+logarithmic estimate in (9). Monotonicity and (7) also give the
+upper limit zero here independently of the disjoint-patch proof.
+Arbitrary source weights can break transverse reflection positivity,
+so the second conclusion in (9) is asserted for the vacuum law.
+
+The coefficient in (7) is recovered along some sufficiently slowly
+increasing diagonal R_b with a R_b->0 by fixed-R convergence. The
+quantitative matched estimates in section 7 below give a prescribed
+range for that diagonal. No such coefficient is obtained at nonzero
+fixed physical distance. For R_b of order
+1/a, (9) permits decay faster than every power of a. It excludes a
+positive exponential rate per FINE spatial step for this family of
+shrinking-duration neutral probes. It yields no upper or lower mass
+threshold in fixed physical units.
+
+5. The full transverse neutral difference-energy law
+
+Consider the unweighted matched Wilson hypercubes. The fixed-R limit
+(3) here follows from the matched-circle four-charge estimate (10) in
+ColorMixingForSimultaneousWilsonRectangles.txt with its actual periodic
+normalization. The proof of (9) also works directly on these matched
+hypercubes by transverse transfer positivity before taking the mesh
+limit. The temporal Perron covers in section 4 independently suffice
+for the spectral statement below after their inner limit.
+
+In the finite transverse transfer of section 4 put
+X_c=X-Tr(T^N X)/Tr T^N, and sample the dimensionless energy
+difference xi=log(t_i/t_j) with positive, unnormalized weights
+
+       t_i^N |(X_c)_ij|^2 / Tr T^N.
+
+Its total is the actual same-loop variance. These scalar differences
+can have either sign at finite circumference. The spectrum obeys
+the exact thermal reflection relation dmu(-xi)=exp(-N xi)dmu(xi)
+on xi>0. If nu_b denotes its folding under xi->|xi|, then for
+0<R<N the absolute difference between the R-th Laplace moments
+of mu_b and nu_b is at most
+
+               mu_b(total) 2R/[e(N-R)].
+
+This follows by bounding exp(-N xi)(exp(R xi)-exp(-R xi)) by
+2R xi exp(-(N-R)xi). Thus the fixed positive integer moments of
+e^(-|xi|) converge to (3). For the zero moment use the SU(2)
+identity X^2=(1+3t_2)/4, with t_2 the normalized spin-one trace
+of the SAME rectangle, whose mean tends to exp(-4u/3). This gives
+total c(0,u)=(1+3 exp(-4u/3))/4-exp(-u)>0. On sending the temporal
+cover to infinity at fixed N, any compactified folded subsequential
+law suffices. Its actual connected moments have the same stationary
+limits and these cover choices disappear after removing the mesh.
+
+Here is the positive measure with exactly those moments. In (5) let d
+be the pushforward to theta of its positive integrand without the
+exponential exp(-R theta). Similarly let y be the pushforward with
+numerator 2+2cos k1 replacing 2-2cos k1. They are finite measures:
+near zero the worst singularity is bounded by C/|k| in two
+dimensions. Their Laplace transforms are respectively D_R and
+Y_R=2[G(R e2)+G(R e2+e1)]. Thus gamma_R=gamma-2Y_R. With '*'
+denoting ordinary additive convolution of nonnegative energies,
+define a measure on [0,infinity) by
+
+ nu = exp(-u) sum_(l>=1,m>=0) 3^l d^(*2l) * y^(*m)
+           times int_(0<t1<...<t_(2l)<u)
+                 exp(-gamma S)(2S)^m/m! dt1...dt_(2l),
+ S=(t2-t1)+(t4-t3)+...+(t_(2l)-t_(2l-1)).                      (10)
+
+The zeroth convolution is a unit atom at zero. Each coefficient is
+nonnegative. The Dyson series in (3) with 2l switches in color state
+spends time S in t. Expand exp(-gamma_R S)=exp(-gamma S)exp(2S Y_R).
+Termwise positivity gives (10) and identifies its Laplace transform
+as (3) for every R>=1. The same calculation is finite at R=0 by
+absolute convergence of the exponential series. There D_0=1/3,
+gamma_0=-2/3, and the formal (2) has energies 0 and 4/3 with s
+weights 1/4 and 3/4. Its total therefore agrees with the actual
+c(0,u). In particular there is no missing contact mass that escaped
+to infinite dimensionless energy. Compact moment uniqueness on
+z=exp(-|xi|) in [0,1] now proves that (10) is the limit of the
+actual folded spectral weights above. Normalize by c(0,u) for a
+probability. The negative branch also has vanishing mass: split at
+|xi|=h, apply thermal reflection above h and then let h decrease
+to zero in (10), which has no atom there.
+
+Both pushforwards are absolutely continuous. Away from the finitely
+many critical points of cos k1+cos k3, local coordinates may include
+theta; the omitted critical points and theta=0 have zero measure.
+The measure d has a positive density on an interval immediately
+above zero. Its even convolution powers with the positive l,m=0
+coefficients therefore give nu full support on [0,infinity).
+The large-R asymptotic (7) implies the precise cumulative weight
+
+      nu([0,h]) ~ A(u) h^6 / 6!            (h decreasing to 0),   (11)
+
+where A(u) is the right side of (7). For a direct proof, its Laplace
+transform is asymptotic to A(u)/t^6 at all real t->infinity by
+monotonicity between neighboring integers. Reweight h^(-6)nu(h dx)
+by exp(-x); its moments in z=exp(-x) converge for every integer
+k>=0 to A(u)/(k+1)^6. These are the moments of
+exp(-x)A(u)x^5 dx/5!, including its total. Polynomial density
+on [0,1] proves convergence. Undo the bounded reweighting on
+0<=x<=1, whose endpoints have no limiting atom, to obtain (11).
+
+This spectral exponent belongs to xi=a times a true transverse
+energy DIFFERENCE. The mesh limit precedes the h threshold in (11).
+A fixed physical threshold m would require control at h=am during
+the mesh limit. For example, merely shifting the positive limiting
+measure from xi to xi+am at cutoff, splitting its two orientations
+in the exact thermal proportions 1:exp(-N xi') at each shifted
+xi', preserves every limiting fixed-R moment and (10)-(11). It
+changes its physical threshold. This last modification is a test of
+what the moments determine, not a replacement for the Wilson action.
+
+6. Aspect ratio already changes the spatial power in Wilson limits
+
+There is a separate calculation with the SAME bare rectangle at each
+fixed fine duration j>=1. At fixed j,R the original rooted Maxwell
+fourth moments and the finite Wilson loop expansion used in the static
+dipole note give, in the vacuum,
+
+   lim_mesh b^2 Cov(X_j,Y_j)=(3/2) K_j(R)^2,
+   K_j(R)=<u_j,Pi translate_(R e2) u_j>.                          (12)
+
+Here b(1-X_j) tends in moments to half the squared norm of the
+three-color flux through the j faces. Wick's formula gives the
+factor 3/2 including vacuum subtraction. Direct Fourier integration
+in k2 as in (5) now gives
+
+ K_j(R) = int |sum_(s=0)^(j-1) exp(i s k4)|^2
+          (D1+D4) exp(-R theta)/(2 sinh theta) dk1 dk3 dk4/(2pi)^3,
+ Dm=2-2cos km,     cosh(theta)=1+(D1+D3+D4)/2.
+
+At fixed j and R->infinity, R^4 K_j(R)/j^2 -> 1/pi^2. Rescale the
+three remaining momenta by 1/R. The normalized squared time sum
+is <=1 and tends to one. The integrand tends to
+(p1^2+p4^2)exp(-|p|)/(2|p|), with the same integrable radial bound
+as in (5), now in three dimensions. Its angular and radial integrals
+give the stated constant. This proof also applies to the limiting
+Maxwell kernel for any j/R->0. Thus at each fixed j the large-R tail
+on the right of (12) is 3j^4/(2 pi^4 R^8). In the other order, first
+j->infinity at fixed R, the Fejer kernel in k4 gives
+K_j(R)/j->D_R, with D_R~1/(4 pi R^3). Dominated convergence
+uses the bounded electric projector times the finite unit spatial
+bond form factor, as in the static dipole note. This R^(-6) squared
+flux coefficient matches (7) at leading order in small u.
+
+At nonzero fixed physical separation R is of order 1/a and is much
+larger than the measured duration floor(ub) in fine ticks. Neither
+interchange of these two aspect-ratio limits, nor use of the fixed-j
+Ward expansion directly at j=floor(ub), follows from the preceding
+arguments. This is a concrete obstruction to interpreting (11) as
+the physical spectral density at a fixed continuum energy.
+
+7. An explicit moving window on the original matched torus
+
+Here use the QUANTITATIVE rooted two-point Ward and one-face moment
+inputs of GrowingDistanceNeutralPlaquetteEstimate.txt, (2)-(6) and
+section 3. They hold for a pair of arbitrary faces in a common rooted
+box of diameter b^(1/16), with per-entry covariance error
+epsilon_b=O(b^(-1/240)(log b)^(1/4)). The regulated volume assumptions
+are those of that note. Only four fundamental charges, or one of our
+two fundamental pairs, are used. The time parameter u stays fixed.
+Define
+
+        eta=1/10000,       j=floor(b^(1/500)),      H=floor(b^(1/100)).
+
+For every fixed K>0, at the actual matched cutoff,
+
+   sup_(1<=R<=K b^eta) |c_b(R,u)-c(R,u)| <= C_(K,u) b^(-1/1250).
+                                                                    (13)
+
+Use diameters R+1 in the estimates below also for a single edge.
+The error estimate is for the neutral stationary-in-period reading,
+with its own matched Z. Rounding ub down costs O_u(1/b) in the
+limiting color matrix. We give the details because neither the
+fixed-R convergence alone nor a fixed-R moment fit gives (13).
+
+For the Fisher step in section 5 of
+ColorMixingForSimultaneousWilsonRectangles.txt use a spatial Dirichlet
+cube of side comparable to H with the four tested sites well inside.
+A tree containing the two short edges and a coordinate connector of
+length O(R+1) can be extended to this cube with each tree-to-chord
+loop admitting O(H^2) face moves. For instance use a coordinate tree
+in the e1 rows (across their full length), then e2 columns and e3
+lines on the remaining coordinate planes. Its paths agree with a
+coordinate connector between the two selected rows. The small-face
+price cutoff is b^(-1/4). On good cuts the frame error is therefore
+O(H^2 b^(-1/8)). There are at most six incident edges per variable:
+the addition to the quadratic-form upper bound on the Fisher matrix
+divided by b is at most C H^2 b^(-1/8) times the identity, with no
+extra factor from the number of sites. The Dirichlet inverse has
+operator norm O(H^2) by the separated sine eigenvalues. Resolvent
+subtraction changes its tested entries by O(H^6 b^(-1/8)).
+The difference of an unshifted Dirichlet Green entry from its full
+lattice value is O(H^-1): the difference solves the homogeneous
+equation with boundary data bounded by C/H. For the last bound the
+same transfer-axis Fourier integral as (5), along a largest spatial
+coordinate and with numerator one, gives |G(z)|<=C/(1+|z|).
+
+Each spatial or conditionally averaged temporal face price has mean
+O(1/b). The expected fraction of bad endpoint pairs in any interval
+is O(H^3 b^(-3/4)) by Markov and summation. The fixed four-site
+matrix A has uniformly bounded norm as R varies, by boundedness of
+G. For B_t=exp(A/b)F_t use the same preconditioning as in the cited
+matched proof. On a good tick the excess in its log norm is at
+most C(H^-1+H^6 b^(-1/8)+1/b)/b, directly by (3) there and Taylor
+expansion of the two bounded color factors. On a bad tick it is
+at most ||A||/b. Thus for k<=Lb, L fixed, the maximum of 1 and
+the norm of all consecutive products within the k-tick interval
+has expected squared excess over 1 bounded by
+
+   C_L d_F,    d_F=H^-1+H^6 b^(-1/8)+H^3 b^(-3/4)+1/b.
+
+Indeed the sum of the bad excesses is bounded deterministically
+by L||A||. On that bounded range exp(x)-1<=C_L x. No concentration
+of the fraction of bad ticks is needed.
+
+We next track the j-tick trial. Each of its four anchored Wilson strips
+is a product of at most m=C j(R+1) transported plaquettes or their
+inverses. The whole contour is in a box of diameter O(j+R+1). An
+individual transport in a strip differs from its coordinate-rooted
+Ward frame by a conjugating loop with O((j+R+1)^2) face moves: within
+the coordinate strips use the bottom spatial path followed by a
+temporal path, or its coordinate-reordered version. The single-face
+moments imply an L^4 frame discrepancy O((j+R+1)^2/sqrt(b)), without
+requiring independent faces. Use principal quaternion logarithms
+on each individual plaquette. Their L^p norms are O_p(b^-1/2),
+since squared principal angle is bounded by a constant times price.
+Replacing sqrt(b) times the transported log by its rooted imaginary
+field thus costs O((j+R+1)^2/sqrt(b)+1/b) in L², uniformly per term.
+The sine-to-angle discrepancy is bounded globally by C times the
+cube of the angle.
+
+In the product of the unitary representation factors, scale every
+such individual log by a real parameter in [0,1] before Taylor
+expansion. All undifferentiated factors have norm one throughout.
+The third derivative is bounded by C times the cube of the sum of
+the log norms. Thus after expectation and multiplication by b the
+third-order remainder is O(m^3/sqrt(b)). The first-order term
+vanishes between singlets. In the second derivative, ordered terms
+on the same site differ from symmetrized ones by one infinitesimal
+generator, which also vanishes between singlets. There is a common
+root transporter which acts identically on the singlets. Each of the
+O(m^2) covariances needed by the quadratic term is paid separately:
+in addition to its frame error it costs O(epsilon_b) by the quantitative
+two-face comparison in a common Ward chart. Here j+R+1=o(b^(1/16)).
+With A_j as in the color note's (5), the resulting periodic matrix
+error in b(I-mean j-step matrix) on singlets is bounded by
+
+       C [m^2 epsilon_b + m^3/sqrt(b) + m^2(j+R+1)^2/sqrt(b)].
+
+To compare A_j/j with A, the spatial path Fourier transforms have
+norm O(R+1). For the electric block of the curl projection the
+operator difference between time frequency k4 and zero is bounded by
+C min(1,D4/W3), with W3=sum_(i<=3) Di. Indeed the block has symbol
+(d d* + D4 I)/(W3+D4) in common edge phases, where d is the vector
+of spatial differences. The integral of 1/W3 over T^3 is finite.
+The Fejer mean of D4 at order j is <=4/j by telescoping the time
+sum times exp(i k4)-1. Thus ||A_j/j-A||<=C(R+1)^2/j on singlets.
+
+In the SYMMETRICALLY compensated j-tick thermal moment, the terms
+with at least two inserted exp(A/b)-I factors have norm
+O((j/b)^2). For a term with a single insertion, any uncompensated
+subsegment of length s<=j takes a unit singlet vector to itself
+with mean-square difference <=C [j(R+1)]^2/b. This follows either
+from the same unitary product along the s-strip and the sum of the
+L² log norms, or by conditional Jensen for the temporal Fourier
+matrix of the segment; its adjoint obeys the same bound. Hence it
+costs O(j(R+1)/sqrt(b)) in each first-order insertion to replace
+the other subsegments by the identity. The first-order shift itself
+is j<A>/b including the endpoint halfweights. Writing
+e_j for the following upper bound gives, uniformly on unit singlets,
+L_v(j)>=1-(j/b) e_j for this TRUE positive moment:
+
+ e_j <= C [(R+1)^2/j + j(R+1)^2 epsilon_b
+        + m^3/(j sqrt(b)) + m^2(j+R+1)^2/(j sqrt(b))
+        + j(R+1)/sqrt(b) + j/b].
+
+For every j<=k<=Lb, thermal ratio Jensen now gives
+L_v(k)>=L_v(j)^(k/j)>=1-C_L e_j. For k<j the same elementary
+uncompensated subsegment estimate and the O(j/b) compensation
+give the lower bound 1-C[m^2/b+j/b]. After the O(1/b) endpoint
+conjugation, the expected norm of (prod_I B_t-I)v is at most
+
+                C_L sqrt(d_F+e_j+m^2/b+j/b)
+
+for every deterministic subinterval I in this window and every
+unit singlet v. This is the quadratic norm identity using the
+upper bound on expected squared product norm and the lower bound
+on its real diagonal expectation. No conditioning on a randomly
+chosen favorable interval enters. When expanding the product of
+F_t by D=exp(-A/b)-I insertions, the telescoping error for a fixed
+set of l positions is bounded by this last error times
+(l+1)||D||^l exp(L||A||), using the preserved right-hand singlets.
+Its sum over l and positions stays bounded by a fixed multiple of
+the error since k||D||=O_L(1). This gives the same error for each
+rectangle mean and the double mean. Subtraction gives (13):
+with the stated powers, (R+1)^2/j=O_K(b^(-0.0018)),
+j(R+1)^2 epsilon_b=O_K(b^(-1/240+0.0022)(log b)^(1/4)),
+and all other errors before the square root decay faster than
+b^(-0.0018). In particular the conservative exponent 1/1250 after
+the square root is available. This ledger uses no continuum
+physical-energy density assumption.
+
+Two consequences improve the order-of-limits statements above.
+First, on any growing R_b<=K b^eta, the matched covariance really
+is asymptotic to A(u) R_b^(-6) ON THE SAME CUTOFF SEQUENCE, because
+6 eta<1/1250. At larger distances 2 b^eta<=R_b<=N/2, transverse
+log-convexity using (13) at floor(b^eta) and twice that distance
+gives
+
+  c_u b^(-6eta) exp(-C_u R_b/b^eta)
+         <= c_b(R_b,u) <= C_u b^(-6eta).                         (14)
+
+The monotone upper and the extrapolated lower include fixed nonzero
+physical separations. The lower bound can still be smaller than
+any power of a there.
+
+Second, take ANY h_b->0 with h_b>=c b^(-eta), c>0 fixed. For each
+fixed s>0 apply (13) at the integers surrounding s/h_b. The errors
+O(b^(-1/1250)) and O(1/(N h_b)) from thermal folding are both
+o(h_b^6). Positivity and monotonicity of the folded true Laplace
+transform then give
+
+          h_b^(-6) int exp(-s |xi|/h_b) dmu_b -> A(u)/s^6.
+
+The same compact moment argument as for (11), now with these true
+cutoff measures, gives their rescaled window weights. Negative and
+zero-frequency weights contribute o(h_b^6): below delta h_b bound
+by the rescaled folded limit of this interval, above it apply
+thermal reciprocity and N h_b->infinity faster than log(1/h_b).
+Send delta to zero. Thus the original transverse connected weight
+obeys the positive moving difference-energy estimate
+
+   mu_b{0 < Delta_perp <= h_b/a} ~ [A(u)/720] h_b^6.               (15)
+
+For a probability normalization divide by the actual variance,
+which tends to c(0,u). The lowest physical ceiling certified in
+(15) still grows as b^(-eta)/a. The unresolved fixed physical
+ceiling would require h_b of order a, far smaller on this trajectory.

@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonFaceDerivativeChecks
+
+#print axioms UnifiedTheory.Audit.WilsonFaceDerivativeChecks.cayley_unit
+#print axioms UnifiedTheory.Audit.WilsonFaceDerivativeChecks.coefficient_gram
+#print axioms UnifiedTheory.Audit.WilsonFaceDerivativeChecks.coefficient_lower
+#print axioms UnifiedTheory.Audit.WilsonFaceDerivativeChecks.minor_lower
+#print axioms UnifiedTheory.Audit.WilsonFaceDerivativeChecks.rescaled_ball
+#print axioms UnifiedTheory.Audit.WilsonFaceDerivativeChecks.fourth_interaction
+#print axioms UnifiedTheory.Audit.WilsonFaceDerivativeChecks.degree_next
+#print axioms UnifiedTheory.Audit.WilsonFaceDerivativeChecks.exponent_cost
+#print axioms UnifiedTheory.Audit.WilsonFaceDerivativeChecks.derivative_iteration
+#print axioms UnifiedTheory.Audit.WilsonFaceDerivativeChecks.taylor_count
+#print axioms UnifiedTheory.Audit.WilsonFaceDerivativeChecks.no_window_vector

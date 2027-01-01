@@ -1,0 +1,229 @@
+NEIGHBORING UPDATES: AN ANTICOMMUTATOR BOUND AND A PAIRWISE LIMITATION
+2026-11-15. The physical continuum mass gap remains UNPROVED.
+Analytical results for the actual Wilson law; no Lean verification.
+
+1. Scope
+This note turns the gradient-response bound in IntegratedStarResponse.txt
+into an inequality for the update operators themselves. It then tests
+whether uniform pairwise domination can close the weak-coupling gap.
+The resulting star-update bound is too weak at large beta. A separate
+actual Wilson conditional-limit calculation shows why the simplest
+pairwise criterion for FULL outgoing-block heat baths cannot close there,
+even when tested with gauge-invariant observables.
+
+The second statement concerns full heat baths E_x, not the rotation
+kernels Q_x. Their operator coefficients are not identified with each
+other. It is a limitation of a sufficient pairwise method, not a proof
+of gaplessness, a low-state sequence, or an impossibility theorem for
+the physical mass gap.
+
+Use the definitions of Q_x, its fixed-axis projection P_x, and L_beta
+from IntegratedStarResponse.txt. Put h_x=I-Q_x and K=sum_x h_x; on GI
+functions this is K_star. Each h_x is a positive contraction, generally
+NOT an orthogonal projection.
+
+2. A positive-operator lemma
+Let 0<=A<=I and let P be an orthogonal projection, q=I-P. Suppose
+  ||q A u||^2<=epsilon <u,A u> for every u in range(P). (1)
+Then
+  {A,q}:=Aq+qA >=-r(A+q), r=min(1,sqrt(epsilon)).      (2)
+For epsilon=0 the off-diagonal block is zero and the claim is immediate.
+For0<epsilon<1 put r=sqrt(epsilon). Decompose F=u+v with u=PF,v=qF,
+and write a=<u,Au>,d=<v,Av>,b=||v||^2,c=Re<v,Au>.
+Positivity of A and(1) give
+  |c|^2<=a d,  |c|^2<=epsilon a b.
+Set m=min(d,r^2 b). Then
+  <F,({A,q}+r(A+q))F>
+   =r a+2(1+r)c+(2+r)d+r b
+   >=r a-2(1+r)sqrt(a m)+(2+r)d+r b
+   >=-(1+r)^2 m/r+(2+r)m+m/r=0.
+For epsilon>=1 use (A+q)^2>=0 and A^2<=A to obtain(2) with r=1.
+
+The square-root loss cannot be removed in this abstract lemma: take
+P=diag(1,0) and A the rank-one projection onto
+(sqrt(1-epsilon),sqrt(epsilon)). Condition(1) is exact, and the least
+coefficient in(2) is sqrt(epsilon).
+
+3. Apply the actual derivative response to a neighboring projection
+For x!=y the outgoing link sets O_x,O_y are disjoint. Fix the five
+axes of the y-update and put P=P_y. If G=PF, then partial_theta_y G=0.
+Since Q_x leaves the y links unchanged, its commutator with this
+derivative is the corresponding linear combination of exterior
+gradient commutators. The theta_y curve speed in O_y is at most2.
+The actual circle Poincare constant is at most1. Therefore
+  ||(I-P_y) Q_x P_y F||^2
+    <=E_mu|partial_theta_y Q_x G|^2
+    <=4 sum_(e in O_y)||grad_e Q_x G-Q_x grad_e G||^2
+    <=4 beta L_beta R_xy <G,h_x G>,                   (3)
+  R_xy=sum_(e in O_y) k_xe^2.
+The fixed-x response estimate holds for all smooth G, even though P_y F
+need not be GI. Its proof uses no Gauss identity; GI enters only its
+later comparison to the full gradient energy.
+
+For A=h_x, (I-P_y)A P_y=-(I-P_y)Q_x P_y. Thus(3) is exactly(1),
+not merely a bound on some unrelated derivative. Apply the lemma and
+average the y axes. Interchanging x,y gives the useful symmetric form
+  {h_x,h_y}>=-c_xy(h_x+h_y),
+  c_xy=min(1,2sqrt(beta L_beta min(R_xy,R_yx))).       (4)
+The smooth calculation extends to L2 by boundedness and density.
+
+4. Exact geometry and the resulting positive range
+Two outgoing blocks interact only when their origins differ by a unit
+step or by e_mu-e_nu, mu!=nu. There are eight nearest and twelve
+diagonal neighbors. For y=x+e_mu, R_xy=3 and R_yx=12; for a diagonal
+neighbor both values are1. Distant Q_x,Q_y commute, since no plaquette
+uses both blocks and their conditional laws factor given the exterior.
+Their positive h_x,h_y then have nonnegative anticommutator.
+
+Consequently(4) gives
+  c_near=min(1,2sqrt(3 beta L_beta)),
+  c_diag=min(1,2sqrt(beta L_beta)).                     (5)
+The previously proved local conditional rotation gap is
+rho_beta=(1/2)exp(-36 beta). Since h_x kills functions independent of
+O_x and has spectrum at least rho_beta on their orthogonal complement,
+h_x^2>=rho_beta h_x. Expanding K^2 and applying(4)-(5) gives
+  K^2 >=[rho_beta-8c_near-12c_diag] K.                 (6)
+Thus a positive bracket is a genuine sufficient global gap bound.
+
+For small beta, L_beta=beta and the unsaturated bracket is
+  (1/2)e^(-36 beta)-(24+16sqrt(3))beta.
+It stays positive only up to beta=0.0074059768... . This is much weaker
+than the existing strong-coupling results in RefinedMixedWardGap.txt;
+it does NOT extend their coupling range. At large beta (6) gives no
+positive bound. The useful new step is the rigorous passage from a
+gradient response to update anticommutators, together with its explicit
+cost. No large-beta contraction is hidden in it.
+
+5. Test uniform pairwise domination for FULL block heat baths
+Let E_x resample all four outgoing links from their actual joint
+conditional Wilson law, and put p_x=I-E_x. These p_x ARE orthogonal
+projections. A simple sufficient criterion would be
+  {p_x,p_y}>=-kappa_xy(p_x+p_y),
+  sup_x sum_(y interacting x) kappa_xy<1.              (7)
+It implies (sum p_x)^2>=(1-sup row sum)(sum p_x).
+
+We now give actual conditional witnesses showing that the row condition
+in(7) cannot hold uniformly over exteriors for all sufficiently large
+beta. This uses only a fixed eight-link problem; no Gaussian law for
+the continuum or the unconditioned lattice is assumed.
+
+Fix all links outside O_x union O_y to1. Every one of the eight variable
+links belongs to at least two plaquettes containing no other variable
+link. Hence the conditional action is nonnegative and has UNIQUE zero
+at all eight links equal1. Each such single-variable plaquette contributes
+1-ReU_e, so the quadratic Hessian is strictly positive (at least2I).
+
+Write U_e=exp(xi_e/sqrt(beta)). The actual conditional Wilson law
+converges, with polynomial moments, to a centered24-dimensional Gaussian.
+Its three color components are independent and have the SAME8x8 precision
+matrix H. This follows by Taylor expansion at the unique nondegenerate
+minimum, the Haar Jacobian1+O(|xi|^2/beta), and an exponentially small
+tail outside a fixed coordinate neighborhood. The pinning is used here
+to test(7), not asserted to be a necessary premise of the physical gap.
+
+6. Exact precision matrices and GI quadratic witnesses
+For each color, the Wilson quadratic form is sum_p(curl xi)_p^2. With
+the four x-links followed by the four y-links, write
+  H=[[D,B],[B^T,D]], D=7I_4-J_4,                       (8)
+where J_4 is the all-ones matrix. Its diagonal entries are6 and its
+off-diagonal entries within each block are-1.
+
+For y=x+e_0, the only nonzero entries of B are
+  B_(0,j)=+1, B_(j,j)=-1, j=1,2,3.                   (9)
+For y=x+e_0-e_1, B_(0,1)=-1 is the only nonzero entry. These matrices
+come directly from the oriented Wilson plaquettes including all
+exterior faces. In particular D^-1=(1/7)I+(1/21)J.
+
+For the nearest pair take the linear color vectors
+  X=-3xi_(x,0)+xi_(x,1)+xi_(x,2)+xi_(x,3),
+  Y=xi_(y,1)+xi_(y,2)+xi_(y,3).
+For the diagonal pair take X=xi_(x,0),Y=xi_(y,1).
+Exact inversion of(8) gives their scalar-component correlation squares
+  corr(X_a,Y_a)^2=8/49             (nearest),
+  corr(X_a,Y_a)^2=16/441           (diagonal).         (10)
+Different colors are independent. Wick's elementary Gaussian moment
+identity then gives
+  corr(|X|^2,|Y|^2)=corr(X_a,Y_a)^2.                  (11)
+Indeed Var(|X|^2)=6 Var(X_a)^2 and Cov(|X|^2,|Y|^2)=6 Cov(X_a,Y_a)^2.
+Thus the witnesses in(11) are invariant under common color rotations;
+we have not used a gauge-dependent linear excitation to get the bound.
+
+They have genuine GI extensions to full Wilson configurations. For
+each outgoing edge e from z=x or y, choose a three-edge exterior return
+path from its target to z avoiding both updated blocks. A plaquette
+detour in a different negative direction does this: among the three
+possible transverse directions, at most two are excluded. Let W_e be
+the resulting loop holonomy based at z. On the pinned fiber W_e=U_e.
+For real coefficients l_e the smooth function
+  f_l=|sum_(e in O_z) l_e Im W_e|^2                   (12)
+is GI, since all W_e at z transform by the same conjugation. It depends
+only on the z block on the pinned fiber. The centered observables beta f_l
+converge with second moments to the centered quadratic witnesses in(11).
+Their actual finite-beta conditional correlations therefore tend to
+the two strictly positive numbers in(10).
+
+For background on correlations and Gaussian block Gibbs updates, see
+Roberts--Sahu(1997), https://doi.org/10.1111/1467-9868.00070 . Only the
+explicit matrices and moment calculations above are used here.
+
+7. Why these correlations obstruct(7), including positive rate weights
+For any two-block law, let f depend only on the x-block and g only on
+the y-block, centered and normalized with correlation r>=0. Then
+E_y f=f and E_x g=g. Put T=f+g. Conditional expectation and Cauchy--Schwarz
+give ||E_x f||>=r, ||E_y g||>=r. Consequently
+  <T,(p_x+p_y)T>/||T||^2
+    =[2-||E_x f||^2-||E_y g||^2]/[2(1+r)]<=1-r.      (13)
+The common kernel of the two projections on this strictly positive
+two-block density consists of constants. If their anticommutator had
+coefficient kappa in(7), its spectral gap would be at least1-kappa.
+Equation(13) therefore forces kappa>=r. Applying the actual GI
+witnesses and taking beta to infinity yields
+  liminf kappa_near>=8/49,
+  liminf kappa_diag>=16/441.
+The corresponding uniform row-sum lower limit is
+  8*(8/49)+12*(16/441)=256/147>1.                     (14)
+Thus(7) cannot close at sufficiently large beta. No explicit finite
+beta onset is asserted; the strict limiting margin proves its existence.
+
+The identity exterior is not being assigned positive probability.
+At finite beta the conditional moments are continuous in the exterior,
+so the witnesses persist on open neighborhoods. If a global GI operator
+inequality is desired, use smooth exterior cutoffs averaged over the
+compact gauge group, and conditional centering of(12). These cutoffs
+commute with both block updates and localize to the gauge orbit of such
+neighborhoods. The fiber test therefore also constrains a pairwise
+operator bound required for all GI functions. These localized tests
+are NOT claimed to have small physical or gradient energy.
+
+Replacing the update rates by positive weights cannot repair this same
+diagonal-domination test. Its condition would require weights a_x>0
+with a_x>sum_y kappa_xy a_y. Summing over x and using the translation-
+symmetric lower bounds whose row/column sum exceeds1 contradicts that
+inequality. This observation concerns this test only; more collective
+block estimates or inequalities restricted to actual low states remain open.
+
+8. What remains
+We now have an actual neighboring-rotation anticommutator estimate,
+but it gives no useful large-beta gap. For full block heat baths the
+simplest uniform pairwise criterion has a rigorous weak-coupling
+limitation even with GI witnesses. This rules out a proposed shortcut,
+not the mass gap and not all uses of the new response bounds.
+
+The next collective input must exploit correlations beyond uniform
+pair coefficients, or the actual low-eigenstate constraint, rather
+than assume that local regularity alone implies total-variance control.
+The physical target gamma_star,a>=15 beta_a sinh(a m_*)^2 remains
+unproved, uniformly in the required volumes. Construction stays granted.
+
+Verification: scripts/probe_yang_mills_neighboring_updates.py checks
+the sharp positive-operator lemma, exact block-interaction geometry,
+full Wilson quadratic forms and unique-minimum witnesses, GI loop
+closures, rational Gaussian correlations, and the row-sum obstruction.
+Finite checks do not replace the analytic finite-beta Laplace argument.
+No actual low spectrum, continuum mass, or Lean theorem is claimed.
+
+Follow-up: CollectiveBlockWeakLimit.txt supplies an actual conditional
+Wilson collective upper witness; GrowingBlockWeakLimit.txt controls
+its remainder for 3<=n<=beta^(1/100). They exclude this range from the
+previous weighted block certificate at sufficiently large beta. They
+do not exclude larger scales or establish the missing physical gap.

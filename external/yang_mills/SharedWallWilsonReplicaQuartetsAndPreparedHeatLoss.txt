@@ -1,0 +1,157 @@
+Shared-wall replica constraints and the prepared Wilson heat loss
+20 November 2026 UTC
+
+1. Thermal disagreement without fitting either replica to a template
+
+Use the homogeneous Wilson stationary cylinder at b>=1, with spatial
+periods at least four and common open temporal gauge. Take the actual
+raw neighboring cuts X,Y at times -1,+1. Given X,Y draw two independent
+middle cuts U,V from their true normalized bridge. Either marginal
+(X,U,Y) or (X,V,Y) is the original three-cut law. Write P for the
+Perron Markov step and pi for its stationary cut probability. Gauge
+invariant functions and all gauge-invariant transfer rows can be tested
+in this temporal gauge. The two draws use the same walls and frame.
+
+Let s_e(x,z)=1-Re(x_e^(-1)z_e) and d_e=|U_e-V_e|/2. The triangle
+inequality gives d_e^2<=s_e(X,U)+s_e(X,V). For any finite set I of
+spatial links and some absolute c,C,
+
+           E exp(c b sum_(e in I) d_e^2) <= exp(C |I|).              (1)
+
+Indeed Cauchy-Schwarz reduces this to the exponential moment of the
+distinct original temporal plaquettes over I in either marginal.
+The strict-cell bound of NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt,
+appendix, gives E exp[(b/8) sum_I s_e(X,U)]<=exp(C |I|). One may take
+c=1/16. This is an averaged estimate on the true paired posterior.
+No independence of the d_e or uniform estimate over the realized walls
+is required. The quantities are invariant under a common spatial gauge.
+
+2. Four-link constraints are rare while individual pair constraints survive
+
+Condition on both walls and the unordered two middle values at each
+spatial link. Choose reference labels. Write A_e=(U_e+V_e)/2 and
+B_e=(U_e-V_e)/2 in those labels. The two replicas' kinetic weights
+on each link are invariant under exchanging its values, so all factors
+of the swap law come from the spatial magnetic action. As in section 3
+of ReplicaSignedConstraintsAndConditionalElimination.txt, the sign
+interaction for an even subset S of one face p is
+
+     J_(p,S)=2 b Re(product on p of B on S and A elsewhere).
+
+Reversed links use quaternion conjugation. The interaction masks have
+size two or four. Given the realized signs, if a mask's parity satisfies
+the sign of J, occupy it independently with probability 1-exp(-2|J|).
+Otherwise leave it empty. Given the unordered pairs and occupied masks,
+signs are uniform among the solutions of the occupied parity equations.
+All normalization is with respect to the actual two-copy bridge.
+
+For any k specified distinct spatial faces, the probability all their
+four-link masks are occupied obeys
+
+                         Pr(all k occupied) <= (C/b)^k.               (2)
+
+Conditionally on U,V the probability is bounded by the product of
+4b times the four d_e on each selected face. If I is their union, the
+multiplicity of any link is at most four, and the sum of multiplicities
+is 4k. For m=1,...,4 use t^m<=C_eta^m exp(eta t^2) at t=sqrt(b)d_e.
+Multiplication gives (C_eta/b)^k exp(eta b sum_I d_e^2). Now use (1).
+This pays for the chosen faces even when they share links.
+
+By contrast, for every face p and every chosen pair e,f of its links,
+the true activity probability of that pair mask is bounded below by a
+positive absolute constant for all sufficiently large b. To prove this
+first use the actual oriented replica labels to square J_(p,{e,f}).
+Condition on all variables except U_e in the first draw and V_f in the
+second draw, leaving the occupation marks unobserved. The two free links
+are conditionally independent tilted Haar quaternions, concentrations
+at most 6b. Each has three covariance eigenvalues >=c/(1+b): in each
+transverse direction the eigenvalue is m(t)/t for m(t)=E_t q_0, with
+positive continuous limit 1/4 at zero and m(t)->1 at infinity.
+
+In the conditional product space the doubly centered component of J
+is, up to orientation and sign, b/2 times a bilinear pairing of the
+two centered free spins. Its coefficient is a scalar of modulus
+|A_g||A_h| times an orthogonal matrix, where g,h are the remaining
+two face edges. The two covariance eigenspaces of dimension three
+intersect in dimension at least two after orthogonal transport.
+Thus E|J|^2>=c E[|A_g|^2 |A_h|^2]>=c' for large b, since
+|A_g|^2=1-d_g^2 and (1) gives E d_g^2<=C/b. Also |J|<=2b d_e d_f,
+so (1) gives E|J|^4<=C. Paley-Zygmund gives Pr(|J|>=c'')>=c''.
+These events and |J| depend only on the unordered values. All masks
+touching e together have bounded expected sum of their absolute
+couplings, by (1) and bounded incidence. On a set of unordered arrays
+of probability >=c''/2 one therefore has |J|>=c'' and that sum <=C'.
+Given all signs except the one at e, either value of that sign has
+probability >=1/(1+exp(2C')). This bounds below the chance of satisfying
+the mask, and its conditional occupation probability then is >=1-exp(-2c'').
+
+3. Paid rare-event bounds at the norm of the actual late shear
+
+Let A be the event that at least one of M listed witnesses has all k of
+its specified four-link masks occupied. For f in L2(pi) put
+G=||f||_pi^2>0, D=<f,(I-P)f>_pi, and Pr_f(A)=E[|f(U)|^2 1_A]/G.
+Then with absolute constants and with no infinity-norm assumption on f,
+
+                  Pr_f(A) <= 3 M (C/b)^k + 11 D/G.                  (3)
+
+The coefficient of D/G is paid only once even for overlapping witnesses.
+For witness j let I_j consist of its links, at most 4k. Define the
+symmetric bounded mark on a single kinetic step
+
+  W(x,z)=min(1, sum_j (C_eta/b)^k exp(2 eta b sum_(e in I_j) s_e(x,z))).
+
+Choose fixed 2 eta<=1/8. The conditional bound above (2), the triangle
+bound on d_e^2, and exp(v+w)<=exp(2v)+exp(2w) give
+Pr(A|X,U,V,Y)<=W(X,U)+W(X,V). Clipping is valid since a probability is
+<=1 and min(1,A+B)<=min(1,A)+min(1,B) for nonnegative A,B.
+
+Write P_W for the operator with transition kernel W times P. Then
+||P_W||<=M(C/b)^k. In detail, for any fixed I the symmetric marked
+transfer for exp(2 eta b sum_I s_e) softens the kinetic weights on I
+to coupling (1-2 eta)b and retains all magnetic factors. It is positive
+semidefinite and has a positive pointwise kernel, so its top state is
+physical by Perron uniqueness and gauge symmetry. Mark the same set on
+every tick of a periodic physical trace. The finite-face moment bound
+in the appendix cited at (1), before the stationary limit, bounds its
+trace ratio by exp[T |I| W_tot^(-1) log(Z_(b/2)/Z_b)] on a T-circle,
+where W_tot is the total spacetime site count. At fixed spatial volume
+the per-site exponent has limsup <=C as T goes to infinity. Taking
+T-th roots proves the operator bound exp(C|I|) after Perron normalization.
+The cutoff normalization of the original kinetic weights stays fixed
+under the mark. Domination by the sum of these positive kernels gives
+the bound on ||P_W||, without requiring W times P to be positive
+semidefinite. The calculation applies also to the temporal-gauge
+full-space operator through its gauge-invariant positive top state.
+
+By time reversal, expanding half the squared difference yields exactly
+
+  E[|f(U)|^2 W(X,U)] = Re <f,P_W f> + E[|f(U)-f(X)|^2 W(X,U)]/2
+                       <= ||P_W||G + D.
+
+The same holds with V in place of U. Also E|f(U)-f(V)|^2 equals twice
+the expected variance at fixed walls, at most 2 E|f(U)-f(X)|^2=4D.
+Use |f(U)|^2<=2|f(V)|^2+2|f(U)-f(V)|^2 when treating W(X,V).
+These inequalities give (3).
+
+For a connected four-link-mask cluster of size at least k meeting a
+specified spatial block, take witnesses to be connected sets of k faces
+touching that block. The face adjacency degree is bounded, so their
+number is at most the number of possible root faces times C^k by a
+depth-first traversal of a spanning tree. At fixed physical side there
+are O(a^(-3)) possible roots. For b comparable to log(1/a) and
+k>=K log(1/a)/log b with sufficiently large fixed K, the first term
+in (3) is o(a). This still holds in a larger ambient volume if the
+root faces are restricted to the same physical block.
+
+In particular (3) gives the explicit normalized one-step heat test
+
+   1-<f,P f>/G >= (Pr_f(A)-3 M (C/b)^k)_+ /11.
+
+It applies to each actual late preparation f=P^j f_0. A uniform
+excess of order a for enough such preparations would give a positive
+physical rate. We have no such lower estimate for the compact shear.
+A hypothetical normalized subthreshold sequence with D/G=o(a)
+assigns o(a) mass to the indicated long all-quartet clusters. This
+statement permits chains of occupied pair factors, or mixed chains
+in which isolated quartets join large pair clusters. The positive
+pair activity above gives no percolation or mass-gap conclusion.

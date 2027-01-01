@@ -1,0 +1,191 @@
+CONDITIONAL WILSON WALLS DETECT AN INTERIOR MAGNETIC SQUARE
+18 November 2026. An actual-law test for the wall-to-cut comparison.
+
+Let Z record the time-zero spatial links outside a connected spatial
+deletion. Take a box of radius C_0 r strictly inside the deletion, with
+room for all root paths and collars there. On the original matched
+SU(2) spatial torus and stationary Wilson path measure, assume
+1<<r<=beta^(1/20000). Let k>=1 satisfy k=o(r). There is a gauge-invariant
+real slice observable F_0 supported in that box such that
+
+ E Var(F_0 | Z) >= c,              E |F_0-F_k|^2 <= C k/r,           (1)
+
+where F_k is the same observable on the full spatial wall k ticks later.
+In fact Var(F_0|Z)>=c with Z-probability tending to one. If rho_k(z)
+denotes the conditional maximal correlation between the missing cut
+variables and that one wall at fixed Z=z (invariant scalar readouts
+suffice), then rho_k(Z) tends to one in probability. Including a second
+wall or the rest of the path in the observed side preserves the lower
+bound. No imposed boundary field, independent-link prior, or separate
+conditioning on the fields of a Gaussian model is used.
+
+1. Build an interior test and its nearby wall copy
+
+Choose smooth real compactly supported eta_2 on R^3 with partial_1 eta_2
+not identically zero, and write phi=partial_1 eta_2. At a fixed time t
+give each spatial 12-face based at x coefficient u_r(x,t)=r^(-1)phi(x/r);
+all other face coefficients vanish. Root the corresponding B_p=sqrt(beta)
+Im U_p in a common frame by spatial paths of length O(r) inside that
+slice's box, and put F_t=|B(u_r at t)|^2/2. This square is an actual
+function of spatial links only. A spatial translation of the origin is
+allowed. When comparing F_0 with F_k, join their roots by a single
+time path; conjugating each full vector preserves its square.
+
+Write D_i=2-2cos p_i, p=D_1+D_2+D_3, theta=2 asinh(sqrt(p)/2).
+The one-color, tangential 12 spatial Fourier covariance in the lattice
+Maxwell comparison is S_0=(D_1+D_2)/sqrt(p(p+4)), and S_k=S_0 exp(-k theta).
+Indeed integrate (D_1+D_2)/(p+2-2cos p_4) over p_4 with its kth
+Fourier phase, or solve the scalar difference recurrence. Use any
+value at the single zero of p. Let v_j be the integral of
+|u_hat|^2 S_j with normalized spatial Fourier measure. By Parseval
+
+ ||u||_2<=C sqrt(r),   ||grad u||_2<=C/sqrt(r),
+ 0<=v_0<=C ||u||_2 ||grad u||_2<=C,
+ 0<=v_0-v_k<=C k ||grad u||_2^2<=C k/r.                            (2)
+
+Here S_0<=C sqrt(p) and 1-exp(-k theta)<=k sqrt(p). Three independent
+Gaussian colors give E[(F_0-F_k)^2]=3(v_0^2-v_k^2). To use this in the
+actual law, apply the stationary rooted four-point estimate in section
+3 of LocalMagneticWilsonAlgebraInEverySlowState.txt with vacuum input.
+At any tuple in the required chart the absolute moment error is
+O(epsilon), epsilon=beta^(-1/240)(log beta)^(1/4). Summing costs
+O(epsilon r^8) since ||u||_1<=C r^2. The root paths and connector fit
+in the allowed O(beta^(1/16)) chart. On the stated range epsilon r^8
+is o(1/r). This proves the second bound of (1) and E F_0^2<=C. The
+covariance comparison was used only for unconditional Wilson moments.
+
+2. The complete spatial exterior does not explain this variance
+
+For a local test against that exterior choose a smooth time cutoff
+b(t) of compact support with b(0)=1. On 2-direction spacetime edges
+put alpha_r(x,t)=r^(-1)eta_2(x/r)b(t/r); take its ordinary exact
+two-cochain h=d alpha_r. All supports lie in a spacetime box of radius
+C r whose central spatial cross-section lies strictly inside the
+deletion. They obey
+
+ ||alpha_r||_1<=C r^3, ||h||_1<=C r^2, v=||h||_2^2 comparable to 1,
+ A=<u_r at 0,h> -> integral_(R^3) |partial_1 eta_2|^2 >0.           (3)
+
+Use the same root at zero as for F_0 and let W=B(h),
+T=(|W|^2-3v)/2. This auxiliary Wilson observable extends in time.
+It supplies a dual variance test; F_0 and its wall predictor remain
+single-slice measurements.
+
+Here are the conditional Ward details. For each color j and polynomial
+P in the local rooted fields, use the compact exact-form variation
+of GrowingDistanceNeutralPlaquetteEstimate.txt (3)-(4) first on W_j P,
+then on the formal derivative partial_(h,j) P. The formal derivative
+of W_j is v. The result is
+
+ E[(W_j^2-v)P | Z] = E[partial_(h,j)^2 P | Z]+error.                (4)
+
+For P=1,F_0,T the error has L1(Z) norm <=C r^11/sqrt(beta). Indeed
+any Z-measurable multiplier of sup norm one costs at most that error
+by conditional integration. Each varied edge is either at a different
+time or in the erased spatial interior. The exterior mark has zero
+derivative. All root and edge-avoiding paths can be kept in the same
+chart of radius C r. The variation error is C r^2 ||alpha_r||_1 times
+the coefficient sum of its test, divided by sqrt(beta). Its largest
+test here is cubic with coefficient sum <=C r^6; the shorter derivative
+terms have the bounded contractions v and A from (3). This proves the
+asserted L1 conclusion by duality. It requires no bound for arbitrary
+fixed exterior configurations.
+
+In (4) the second derivatives of F_0 and T are respectively A^2 and
+v^2, while the second derivative of 1 vanishes. Therefore
+ E[T|Z]=o_(L1)(1),     E[T^2|Z]=(3/2)v^2+o_(L1)(1),
+ E[T F_0|Z]=(3/2)A^2+o_(L1)(1).
+
+The conditional means E[F_0|Z] are tight by E F_0^2<=C. Thus the
+conditional covariance of F_0 and T stays bounded away from zero
+with probability tending to one; their conditional mean cross-term
+tends to zero in probability. Conditional Cauchy-Schwarz and the
+bound on E[T^2|Z] give Var(F_0|Z)>=c on a set of probability tending
+to one. This proves the first assertion of (1). The exact spacetime
+stencil supplies this test even for erased spatial radius C r, without
+requiring room for the much larger approximate Hodge projection.
+
+3. Which maximal-correlation bounds this excludes
+
+Given Z but observing the spatial wall X_k as well, use F_k as an
+estimator. Its conditional squared error has original expectation
+<=Ck/r by (1), hence tends to zero in probability. Where Var(F_0|Z)>0
+the definition of squared conditional maximal correlation gives
+
+ 1-rho_k(Z)^2 <= E[|F_0-F_k|^2 | Z]/Var(F_0|Z).
+
+Consequently the probability that 1-rho_k(Z)^2 exceeds any fixed
+positive threshold tends to zero. The same witness gives an averaged
+variance ratio at most Ck/r between full-wall and spatial-exterior
+refreshes. The conclusion holds also with an arbitrarily large deleted
+region containing this interior box. Conditioning on a specified Z
+of exceptional probability was unnecessary.
+
+This tests unrestricted wall-to-cut channels, including typical
+exteriors. The witness varies on r fine spatial steps, and its
+physical size a r and wall separation a k vanish. The estimate
+at k=1 permits a margin of order 1/r, much larger than a. It
+does not refute a cutoff-dependent margin sufficient for low-energy
+recovery, a contraction at positive fixed physical wall separation,
+or the Yang--Mills mass gap.
+
+4. Energy of the explicit witness on arbitrary physical inputs
+
+For this witness the physical energy scale can be identified, including
+on any normalized input psi in a fixed band 0<=H<=E. Let F^c=F_0-3v_0/2
+with v_0 from (2); using its true vacuum mean gives the same limit.
+The spectral probability measure of a r H in F^c psi, normalized by
+||F^c psi||^2, converges along every such input sequence to the law of
+
+                           |xi|+|xi'|,                              (5)
+
+where xi,xi' are independent with the same R^3 density proportional
+to |phi_hat(xi)|^2 (xi_1^2+xi_2^2)/|xi|. This is a nonzero finite
+absolutely continuous momentum weight; phi was chosen nonzero in (3).
+
+For the proof fix s>=0 and k=floor(s r). Place a temporal cut D outside
+the local Ward chart at distance O(beta^(1/16)). In the stationary
+representation write g for the normalized slice function of psi.
+The original positive path law tilted by |g(X_D)|^2 has the per-tuple
+four-point Ward estimate with the same uniform O(epsilon) error, by
+LocalMagneticWilsonAlgebraInEverySlowState sections 2-3. Replace this
+weight in the smeared autocorrelation by conjugate(g(X_0))g(X_k).
+The error is at most C(1+beta r^4)^2 sqrt(a E beta^(1/16))=o(1):
+||g(X_i)-g(X_j)||_2<=sqrt(2a E |i-j|) and the two original bounded
+marks cost at most C(1+beta r^4)^2 in sup norm. No L4 bound for the
+physical input is used. Therefore uniformly in psi
+
+  <F^c psi,exp(-kaH) F^c psi>=(3/2)v_k^2+o(1).                    (6)
+
+For each fixed s, scaling spatial momenta xi=r q gives
+ v_k -> v(s)=integral |phi_hat(xi)|^2
+       (xi_1^2+xi_2^2)/(2|xi|) exp(-s|xi|) d^3xi/(2 pi)^3.
+Indeed u_hat_r(q)=r^2 sum_n phi_hat(r(q+2 pi n)); its nonzero aliases
+are controlled by smooth rapid decay on the fundamental cube, and
+S_0(q)<=C |q| supplies integrable domination after rescaling. In
+particular v(0)>0. Dividing (6) by its k=0 instance gives the transform
+[v(s)/v(0)]^2 of (5). The integer k/r approaches s; monotonicity and
+testing values s+/-delta give the transform at exact s. Uniqueness
+and continuity at zero give convergence of probability measures.
+The limit has no atom at zero. In particular the fraction below ANY
+fixed physical output energy tends to zero uniformly over these
+low-energy inputs; the relevant scale in (5) is 1/(a r).
+
+The conditional-wall example also persists if the ORIGINAL path law is
+tilted at the middle slice by |g(X_0)|^2. For this statement the
+conditional channel itself refers to that tilted law. In (4) first
+leave |g(X_D)|^2 outside the varied links, retaining any bounded
+Z-measurable multiplier. The local Ward variation errors use the
+uniform fixed-order price moments of that same positive tilted law.
+Replace |g(X_D)|^2 by |g(X_0)|^2 after forming the identities. Their
+largest degree is four with deterministic bound C(1+beta r^4)^2,
+so the preceding time increment again costs o(1), uniformly over the
+multipliers of sup norm one. The same replacement applies to the
+unconditional F_t moments and one-wall mismatch; its exponentially
+small in log(1/a) error is o(1/r). Thus the actual middle-tilted
+conditional Var(F_0|Z) stays bounded below with probability tending
+to one, and the corresponding HGR again tends to one for k=o(r).
+This includes the vacuum as a special case. It does not say that the
+unweighted conditional channel at each z has changed its definition
+or that the new excited vector F^c psi stays inside the physical
+input band; equation (5) locates its spectral weight.

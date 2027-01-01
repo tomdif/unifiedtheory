@@ -1,0 +1,261 @@
+Physical Wilson-word heat lower bound on the matched time circle
+
+Use the positive SU(2) Wilson transfer K=w C w on gauge-invariant
+spatial functions, with magnetic half-weight w and unprojected kinetic
+product convolution C before restricting to physical functions. Harmless
+scalar kinetic normalization is fixed so its one-edge Haar multiplier
+at degree zero equals one. Let T=hN be a time cover of the matched
+spatial N^3 torus, h a positive integer, beta comparable to log N.
+Use the aligned schedule in RectangularWilsonCoversAndPerronSources.txt:
+a fixed microscopic cell width b>=4 divides N and N/b is even.
+Constants below are uniform in h and the fine tail.
+
+For real multiplication F centered in this same thermal state, put
+
+ D_T(d) = Tr(F K^d F K^(T-d))/Z_T,  Z_T=Tr K^T,   0<=d<=T.
+
+Assume F is a fixed finite linear combination of normalized fundamental
+traces of spatial Wilson words (a bounded centering constant is allowed).
+The sum of absolute coefficients is bounded independently of mesh and T.
+The union of their link supports has size M. In each individual word
+every spatial link occurs at most twice, with either orientation. Assume
+D_T(0)>=v>0 uniformly. Then with l=min(d,T-d) at integer d,
+
+       D_T(d) >= D_T(0) exp[-C l(1+M/sqrt(beta))].                 (1)
+
+This improves the loss per spatial edge per time tick to O(beta^(-1/2))
+and applies directly at finite physical period. A fixed finite physical
+spatial path has M=O(N). Its centered signal on times d<=N/2 is thus
+bounded below by exp[-O(N+N^2/sqrt(beta))]. In particular an event of
+probability exp(-cN^2) on a single time slice has asymptotically negligible
+signed contribution relative to this positive signal, uniformly over all
+these times, for bounded F.
+
+1. Positivity in a trace with nonpositive source insertions
+
+Set B=w K^((T-1)/2) on the physical space. View it also as a full Haar
+operator by extending the physical K by zero off gauge invariants.
+K, w and scalar F preserve the physical space. Products of partial
+link multipliers used below can be evaluated on the full Haar space.
+The identity and Hilbert--Schmidt Schwarz inequality are
+
+ Z_T D_T(0)=<F B,F C B>_HS,
+ Z_T^2 D_T(0)^2
+       <= ||C^(1/2) F B||_HS^2 ||C^(-1/2) F C B||_HS^2.           (2)
+
+The identity follows by cycling B B*=w K^(T-1) w and commuting F,w.
+The first norm squared is Z_T D_T(1). The second fractional inverse
+is taken on its natural domain; the estimate below ensures it is
+defined on the stated input. The kernel of B B* is nonnegative since
+T-1 is a positive integer, w is positive and the gauge projection in
+the original transfer has a positive Haar kernel in the averaging
+sense. No positivity is assumed for K^((T-1)/2) as a pointwise kernel.
+
+2. Shifting the one-edge Peter--Weyl bound without a cost per occurrence
+
+For an SU(2) Haar edge, let j=0,1,... be twice the spin, with Laplacian
+-Delta eigenvalue j(j+2) on its degree-j block. The kinetic multiplier
+is c_j=I_(j+1)(beta)/I_1(beta), decreasing in j. This follows from
+the character integral and integer-order ratio argument in
+PolynomialReferenceStrengthForConditionalWilsonSheet.txt, section 3.
+
+Use auxiliary C^2 and multiply by the unitary matrix R(U)=U for a
+forward oriented link occurrence, or U^(-1) for a backward one.
+If W(j) is any nonnegative nondecreasing one-edge weight, then
+
+              || W(j) R(U) v || <= || W(j+1) v ||.                (3)
+
+Here and below the notation W(j) denotes spectral calculus, not a
+choice of one block. To prove (3), for R(U)=U take the derivatives
+defined by U->U exp(tX). Conjugation of each derivative through R
+adds the constant fundamental Lie-algebra matrix dR(X). For U^(-1)
+use U->exp(tX) U, yielding the negative generator instead. The
+conjugated Casimir is the sum of squares of these shifted derivatives;
+it commutes with the scalar Casimir, which commutes with either family
+of invariant vector fields. Thus R^* W(j)^2 R has no matrix elements
+between distinct input degrees. On input j, multiplication by fundamental
+matrix entries or their conjugates has output degrees j+1 and, if
+j>=1, j-1 by the SU(2) tensor rule. Unitarity of R gives (3) on each
+block, and their orthogonality gives the full inequality. Spectral
+truncation or an initial Peter--Weyl polynomial domain justifies
+unbounded weights. Weights on other links commute with this occurrence.
+
+Run (3) backward through the matrix product for a word, starting
+with the weight product C^(-1/2). A used edge e shifts its argument
+by one for each occurrence; all other weights pass through. At the
+end the squared bound on input C B is
+
+  Tr[B^* C product_e (c_(j_e)/c_(j_e+r_e)) B],                    (4)
+
+where r_e<=2 is the number of occurrences on that edge. A fixed
+auxiliary unit vector supplies each diagonal coefficient used in
+the normalized trace. The triangle inequality for their average
+costs at most one. Summing a bounded number of scalar words including
+the centering constant costs only a bounded prefactor after squaring.
+One may truncate all input spins, use (3) on finite Fourier expansions,
+and pass by closedness. The estimates in section 3 make (4) finite.
+
+For beta>=1 the Bessel recurrence gives
+
+ I_n(beta)/I_(n+1)(beta) = 2(n+1)/beta + I_(n+2)(beta)/I_(n+1)(beta)
+                         <= 1+2(n+1)/beta.
+
+Consequently for 0<=r<=2,
+
+ c_j/c_(j+r) <= (1+C/sqrt(beta))(1+C j(j+2)/beta^(3/2)).         (5)
+
+Indeed the ratio is bounded by (1+2(j+3)/beta)^2, and one absorbs
+j/beta by beta^(-1/2)+j^2/beta^(3/2) using Young's inequality.
+Apply (5) only on used edges. This replaces (4) by a factor at most
+exp(C M/sqrt(beta)) times Tr[B B* C product_(used e)
+ (1+C(-Delta_e)/beta^(3/2))].
+
+3. Paying for the signed derivative on the original circle
+
+For the one-link kinetic kernel exp(beta u), u=Re(U V^(-1)), use
+Delta u=-3u and |grad u|^2=1-u^2 on the unit S^3. The absolute
+modified-to-original kernel ratio therefore satisfies
+
+ |1+(C/beta^(3/2))(3 beta u-beta^2(1-u^2))|
+              <= 1+C'/sqrt(beta)+C' sqrt(beta)(1-u).              (6)
+
+Different edges have separate kernels. Multiply (6), use the
+nonnegative kernel B B*, and normalize the trace by Z_T. The result
+is at most exp(C M/sqrt(beta)) times the expectation of
+exp(C sqrt(beta) sum_(e used) E_(e,0)) on the original Wilson
+time circle, with E=1-Re U_p for the temporal plaquette across the
+chosen step and link. To verify this identification on full Haar
+space, the trace uses an ungauged central product on the selected
+step against a gauge-invariant kernel B B* on either endpoint.
+Independently gauge-transform one endpoint and average its vertex
+rotations. This restores the temporal-link integrals on that step.
+The edge prices in (6) then become exactly the original gauge-invariant
+temporal plaquette prices, even across a periodic seam.
+
+The strict-cell reflection moment of RectangularWilsonCoversAndPerronSources,
+section 1, implies for the finite list of distinct marked faces here
+
+       E exp(alpha beta sum_e E_(e,0)) <= exp(C_b M).              (7)
+
+For details split by spatial axis label and the coordinate residues
+of plaquette bases modulo the fixed b. In each class translate the
+cell grid to put every listed face strictly inside its own cell.
+The list then has at most one such face per cell; the fixed number
+of classes is independent of M,N,T, including at periodic seams.
+Use Holder and the cited rectangular cell estimate, choosing
+alpha>0 small enough for the number of classes. Its pressure bound
+is uniform in all covers T=hN on the specified schedule. By concavity
+of x^r for r=C/(alpha sqrt(beta))<=1, (7) gives
+
+        E exp(C sqrt(beta) sum_e E_(e,0)) <= exp(C' M/sqrt(beta)).
+
+It follows from (2)-(7) that the second squared norm in (2) is at
+most C_0 exp(C M/sqrt(beta)) Z_T. In particular
+D_T(1)>=C_0^(-1) D_T(0)^2 exp(-C M/sqrt(beta)).
+
+4. Bilateral thermal weights and exclusion at one bad time
+
+For the strictly positive physical eigenvalues lambda_i of K, the
+weights |F_ij|^2 lambda_i^T/[Z_T D_T(0)] sum to one. Injection on
+the physical space follows from positive c_j and strictly positive
+w on the finite slice. Under these weights D_T(d)/D_T(0) is the
+d-th moment of lambda_j/lambda_i. Jensen and the just-proved bound
+on D_T(1) give (1), using v<=D_T(0). The trace is symmetric under
+d<->T-d. The derivation neither drops thermal right indices nor
+requires a lower bound on the thermal vacuum probability. Taking
+h->infinity at each fixed regulator yields the stationary version
+if the lower variance holds uniformly, or in the fine stationary tail.
+
+The real source in TwoLinkWilsonSheetReferencesAtThermalStrength.txt,
+sections 5-6, is covered. Writing A,B for its two fundamental loop
+quaternions and P for the connector, the imaginary dot product equals
+one half the difference between Re(A P B^(-1) P^(-1)) and
+Re(A P B P^(-1)). Its simple loops and connector obey the two-use
+bound provided their interiors as edge sets are disjoint; reversing
+a word changes no such count. Section 6 of the cited note gives
+D_T(0)=3/16+o(1) uniformly in the covers by independent conditional
+link tilts on a positive fraction of one side of each loop. These
+fixed-physical paths satisfy M=O(N); hence (1) holds for their actual
+centered thermal correlation.
+
+For illustration, require every corresponding transverse plaquette
+in a fixed pair of adjacent layers to have class-angle discrepancy
+<kappa/sqrt(1+beta) at a specified slice. The one-private-link
+estimate in TypicalCurvatureMismatchOnConditionedWilsonSheets.txt,
+sections 2-3, bounds the probability by exp(-c N^2) for sufficiently
+small fixed kappa. Select c N^2 distinct plaquette pairs with private
+interior links; each test has conditional probability <=1/16 even
+when the other selected tests are specified. A fixed positive
+density of successes with this small discrepancy above its binomial
+large-deviation threshold yields the same bound. The event that
+such a whole near-flat pair occurs anywhere among O(N) layers and
+O(N) times also costs exp(-c' N^2) by a union bound. Thus for d<=N/2,
+on the matched circle (or on any such fixed-length window of a cover),
+
+  |E_T[F(0)F(d) 1_event]| / D_T(d)
+          <= ||F||_infty^2 exp[-c' N^2+C N(1+M/sqrt(beta))]/v -> 0.
+
+The same conclusion holds for the finite-time stationary limit.
+An event consisting of a sparse failed logarithmic-size box has a
+different probability and is not covered by this relative estimate.
+The bound (1) does not give a positive physical spectral threshold
+for the unconditioned Hamiltonian.
+
+5. Spatial quadratic form after normalization by the source's actual heat
+
+For the same fixed-physical F, choose a fixed 0<sigma<1/4 and tile
+each transverse spatial plane by boxes whose side lies between R
+and 2R, R=ceil(N/beta^sigma). In each box use the paired-square
+mismatch-density test of TypicalCurvatureMismatchOnConditionedWilsonSheets.txt.
+A union bound over all boxes, layers and interior times in a fixed
+physical window gives probability of any failure <=C N^4 exp(-cR^2).
+The actual centered F is uniformly bounded. Equation (1) for M=O(N)
+now shows, uniformly for 1<=d<=N/2,
+
+ |E[F(0) F(d) 1_(some box fails)]| / D_T(d)
+ <= C exp[O(log N)+C N(1+N/sqrt(beta))-c N^2/beta^(2 sigma)]
+ <= exp(-c' N^2/beta^(2 sigma))
+
+on the fine tail. The same bound holds with the absolute value of the
+integrand inside the expectation. All physical box diameters aR tend
+to zero at fixed P. On every remaining history the deterministic box
+Poincare estimate of the mismatch note gives, simultaneously on all
+these sheets and slices, for unconstrained quaternion fields q,
+
+     E_A(q)/a^2 >= c [a^2 (R^2+1+beta)]^(-1) sum_y |q_y|^2
+                >= c' beta^(2 sigma)/P^2 sum_y |q_y|^2.
+
+Thus even at the source's actual positive-time normalization one can
+discard all histories failing this particular diverging physical
+quadratic-form floor with a vanishing relative error. The normalized
+physical signal still occupies the complementary histories. On the
+fixed-length spin manifold the diagonal floor is an additive constant
+in the action, so this conclusion supplies no positive scalar transfer
+gap or contraction in physical time.
+
+6. What the two full-law bounds still allow after heat normalization
+
+There is a positive spectral example satisfying the functional form
+of both the bare perimeter upper bound and the one-step heat lower
+bound, and exhibiting t^(-2) decay after heat normalization. It is a
+test of the inference from the estimates, not a Wilson construction.
+Set b_N=M/(1+beta) with M comparable to N, fix v>0, and define
+
+  dnu_N(E)=v [(1-exp(-b_N)) d(point mass at b_N/a)
+                  + exp(-b_N) 2E 1_(0,1)(E) dE].
+
+Its total weight is v. For d>=2 the Laplace transform at da is at
+most 2v exp(-b_N). For all d>=1 it is at least
+v(1-exp(-b_N)) exp(-b_N d), which obeys the lower bound (1)
+with a fixed enlarged constant. Yet for t,t0>0 fixed, its ratio of
+heat signals converges to I(t)/I(t0), where
+
+ I(t) = 2 [1-(1+t)exp(-t)]/t^2.
+
+The shrinking coefficient of the low-energy component cancels in
+this ratio. The limiting normalized spectral law has positive weight
+arbitrarily close to zero. Any exclusion estimate on a prescribed
+bad event adds no restriction on such a component supported on the
+complement of that event. A Wilson-specific bound on transfer of the
+surviving singlet after positive heat would have to exclude this
+possibility to establish a physical mass.

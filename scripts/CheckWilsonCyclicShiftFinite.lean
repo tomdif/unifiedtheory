@@ -1,0 +1,19 @@
+import UnifiedTheory.Audit.WilsonCyclicShiftFinite
+
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.step_det
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.exchange
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.nested_shifts
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.preserved_volume
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.three_drops
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.short_trace
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.three_periods
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.growth
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.new_max
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.iterated
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.chord_increment
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.increment_iterate
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.increment_series
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.schedule_ceil
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.scale_error
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.clear_error
+#print axioms UnifiedTheory.Audit.WilsonCyclicShiftFinite.error_between

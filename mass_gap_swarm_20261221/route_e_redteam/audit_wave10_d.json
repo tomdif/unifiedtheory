@@ -1,0 +1,112 @@
+{
+  "audit_target": "Route D Wave 10 (WAVE10_SHARP_BRG_PINCH.md + verify_wave10_brg.py)",
+  "check1_theorem_1A_1B": {
+    "bug_exposed_D_frame_mismatch": {
+      "counterexample_Z_true_norm_at_pi": 12.0,
+      "counterexample_critical_theta_rad": 2.461919,
+      "counterexample_excess_pct": 6.066,
+      "counterexample_sqrt_83_Ev_at_pi": 11.313708,
+      "real_2_4_SU2_lattice_192x192_unpatched_Eq15_err": 0.953841,
+      "unrotated_01_entry_of_D_Zhalf_Dstar": "-sin^2(th/2) - i*sin(th/2)*cos(th/2) (NOT -i*sin(th/2)!)"
+    },
+    "elapsed_s": 2.901,
+    "exact_surgical_patches_verified_on_2_4_SU2": {
+      "fd_192x192_verification_err": 5.713271810758869e-06,
+      "patch_P1_Rquad_lower_bound": "-(1 - W_p) * (1 + sqrt((1 - W_p)/2))",
+      "patch_P1_global_operator_err": 8.881784197001252e-16,
+      "patch_P2_2_4_global_lower_bound": -15.385773,
+      "patch_P2_2_4_rem_min_eval": -6.556564,
+      "patch_P2_Rquad_lower_bound": "-(1 - W_p) * (1 + tan(theta_p / 4))  [SHARPER!]",
+      "patch_P2_global_operator_err": 8.881784197001252e-16
+    },
+    "status": "PATCH_REQUIRED_AND_ENGINEERED",
+    "sympy_single_plaq_circulants_exact": true,
+    "theorem_1B_pure_cross_10k_trials": {
+      "max_ratio": 0.802558,
+      "n_trials": 10000,
+      "violations": 0
+    }
+  },
+  "check2_theorem_2A_2B": {
+    "I_2D_exact_4G_over_pi": "1.166243616123275",
+    "I_4D_log_48grid_err": 8.730603859367837e-08,
+    "I_4D_log_agent4_48grid": 1.9997077318233512,
+    "I_4D_log_exact_16dig": "1.999707644517313",
+    "axial_3_I_4D_agent4": 5.9991231954700535,
+    "axial_3_I_4D_exact": 5.999122933551938,
+    "elapsed_s": 0.248,
+    "fp_thresholds_all_4_exact_match": true,
+    "gauss_1plane_48grid_err": 0.0004513494791210133,
+    "gauss_1plane_agent4_48grid": 1.2497446931119351,
+    "gauss_1plane_exact": 1.250196042591056,
+    "status": "PASS"
+  },
+  "check3_theorem_2C_patched_P2": {
+    "elapsed_s": 0.061,
+    "honest_cubic_HC_exact": 2021.0874,
+    "honest_cubic_Nbr_exact": 2897.5278,
+    "patched_P2_linf_HC": 149.7393,
+    "patched_P2_linf_Nbr": 168.8431,
+    "patched_P2_uncond_RP_6plane": 706.73,
+    "patched_P2_unified_pinches": {
+      "HC_gap000": {
+        "E0_P2": 0.59637,
+        "d0_P2": 0.08847,
+        "patched_P2_b_bare": 90.6357,
+        "patched_P2_b_oneill": 89.0294,
+        "shift_pct": 4.321,
+        "still_below_bstar_183": true,
+        "unpatched_b_oneill": 85.3415
+      },
+      "HC_gap025": {
+        "E0_P2": 0.48825,
+        "d0_P2": 0.0734,
+        "patched_P2_b_bare": 109.8624,
+        "patched_P2_b_oneill": 107.9926,
+        "shift_pct": 3.763,
+        "still_below_bstar_183": true,
+        "unpatched_b_oneill": 104.0766
+      },
+      "HC_gap050": {
+        "E0_P2": 0.38594,
+        "d0_P2": 0.05894,
+        "patched_P2_b_bare": 137.7827,
+        "patched_P2_b_oneill": 135.5553,
+        "shift_pct": 3.192,
+        "still_below_bstar_183": true,
+        "unpatched_b_oneill": 131.3625
+      },
+      "Nbr_gap000": {
+        "E0_P2": 0.59007,
+        "d0_P2": 0.08897,
+        "patched_P2_b_bare": 99.208,
+        "patched_P2_b_oneill": 97.6055,
+        "shift_pct": 4.349,
+        "still_below_bstar_183": true,
+        "unpatched_b_oneill": 93.538
+      },
+      "Nbr_gap025": {
+        "E0_P2": 0.48368,
+        "d0_P2": 0.0738,
+        "patched_P2_b_bare": 120.2008,
+        "patched_P2_b_oneill": 118.3351,
+        "shift_pct": 3.786,
+        "still_below_bstar_183": true,
+        "unpatched_b_oneill": 114.0187
+      },
+      "Nbr_gap050": {
+        "E0_P2": 0.38293,
+        "d0_P2": 0.05923,
+        "patched_P2_b_bare": 150.6787,
+        "patched_P2_b_oneill": 148.4556,
+        "shift_pct": 3.209,
+        "still_below_bstar_183": true,
+        "unpatched_b_oneill": 143.8393
+      }
+    },
+    "povm_2000_trials_max_viol": -4.876278758558783e-08,
+    "status": "PASS_WITH_PATCH_P2"
+  },
+  "overall_verdict": "3 FULL PASS (W10-2A, W10-2B, Lemma W10-2C / W10-3 / Obs W10-4), 1 GENUINE BUG CAUGHT & SURGICALLY PATCHED (D(theta_p) frame mismatch in global Eqs. (1.4)-(1.5) -> Patch P2 shifts pinches by only +3.19% to +4.35% to 89.03-148.46, STILL ALL STRICTLY < 183!), 0 KILLS",
+  "total_elapsed_s": 3.21
+}

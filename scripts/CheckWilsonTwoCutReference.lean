@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonTwoCutReference
+
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.thermal_seed
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.witness_row
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.tilt_square
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.exact_variance
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.shifted_mean
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.conditional_affinity
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.covariance_price
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.lifted_criterion
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.affinity_price
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.energy_room
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.perturbation_price
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.first_pressure
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.appended_pair
+#print axioms UnifiedTheory.Audit.WilsonTwoCutReference.scaled_rate

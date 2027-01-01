@@ -1,0 +1,282 @@
+Signed Wilson mirror covariance in a fixed spatial box
+19 November 2026
+
+1. An exact spatial conditioning experiment
+
+On an even original periodic SU(2) Wilson lattice choose the site
+reflection S:x1 -> -x1. Keep all tangent links on BOTH fixed planes,
+x1=0,N/2, at every time, including their temporal links. Call this
+record W. Each plaquette using other links is contained on one side
+with its possible boundary links: a plaquette has extent at most
+one edge in the 1-direction. Haar integration and the original action
+therefore give two conditionally independent halves. S fixes the
+record pointwise, exchanges the halves, and takes their conditional
+laws into one another. This holds with the true periodic normalization.
+
+For the same real scalar observation A in one half at two placements,
+write F=A-SA. Integrating the conditional law gives exactly
+
+       E Cov(A_0,A_t | W) = E[F_0 F_t]/2.                         (1)
+
+Both cross-half conditional covariances vanish and the two same-half
+covariances agree. A can be a signed linear combination. The two
+occurrences of (1) can also be a source and its properly time-reflected
+copy. Extra non-invariant conditions need not preserve this identity.
+
+There is a distinct statement directly for LATE-PREPARED amplitudes
+in the stationary Perron chain. For any real S-odd spatial source F,
+g_s=exp(-sH/2)F is still odd. Consequently E[g_s(X_i)|W]=0 exactly,
+and its signed conditional covariance across n ticks, averaged over W,
+is the genuine centered heat <F,exp[-(s+na)H]F>. S symmetry alone
+suffices, so the same statement holds given any pointwise S-invariant
+record. One need not assume the heat-prepared one-sided amplitude stays
+in a spatial half. The finite-circle covariance (1) and the stationary
+positive-time Gram have their respective original normalizations.
+
+2. A sharp bound for signed translates in the physical scalar channel
+
+Use a calibrated nonzero scalar two-point function of the reconstructed
+phase with positive mass-squared measure rho. In particular the physical
+centered Wilson stress trace has this representation and nonzero timelike
+weight under the hypotheses of PhysicalStressTraceInverseSixthMoment.txt.
+For a point insertion a positive time buffer gives a well-defined vector.
+Use separation s including its fixed buffer at the two ends. For odd k
+form the signed order-k difference with nodes (j-k/2) delta e_1 and
+coefficients 2^(-k) (-1)^j binom(k,j), j=0,...,k. The total absolute
+coefficient is one. The source is S-odd, since opposite nodes have
+opposite coefficients. The positive-half part A realizes (1).
+
+Denote the heat by G_(k,rho)(s). Apart from a common positive numerical
+constant and 4^(-k), the Schwinger-parameter formula is
+
+ G_(k,rho)(s) = const 4^(-k) int_0^infty
+                    exp(-s^2 v) D_k(delta^2 v) H(v) dv,
+ H(v)=int exp[-m^2/(4v)] rho(d m^2),
+ D_k(z)=sum_(j=-k)^k (-1)^j binom(2k,k+j) exp(-j^2 z).          (2)
+
+Indeed the Euclidean four-dimensional scalar shell is
+m K_1(m r)/(4 pi^2 r)=(1/(4 pi^2)) int_0^infty exp[-r^2 v-m^2/(4v)]dv,
+including m=0 by continuity. Combine the finite signed endpoint sums
+by their displacement. Crucially D_k(z)>=0: it is the mean of
+|1-exp(i X)|^(2k) for a real Gaussian X of variance 2z. It is positive
+for z>0. No absolute values were taken on the original Wilson marks.
+Positive-time integrability and the tempered spectral measure justify
+the integrals. Possible vacuum constants disappear.
+
+H(v) is nondecreasing. Relative to the probability proportional to
+exp(-s^2 v) D_k(delta^2 v)dv, its covariance with the decreasing
+exp[-((s+h)^2-s^2)v] is nonpositive. Write G_(k,0) for a unit NULL
+shell, not the identically zero measure. Partial fractions give
+
+ int exp(-s^2 v) D_k(delta^2 v)dv
+           = (2k)! delta^(2k) / product_(j=0)^k (s^2+j^2 delta^2).
+
+For a quick verification multiply by the denominator. The residue
+at s^2=-j^2 delta^2 is (-1)^j binom(2k,k+j) times two for j>0,
+and binom(2k,k) for j=0, agreeing with the integrated sum in (2).
+The physical signed covariance obeys at every s,h>0
+
+ G_(k,rho)(s+h)/G_(k,rho)(s)
+      <= G_(k,0)(s+h)/G_(k,0)(s)
+       = product_(j=0)^k [(s^2+j^2 delta^2)/((s+h)^2+j^2 delta^2)].  (3)
+
+It is strict when rho has positive timelike weight; the null shell
+saturates it. At fixed k,delta,h this proves a fractional loss at
+least 2(k+1)h/s+O_(k,delta,h)(s^-2). A further Wilson stress input
+is its inverse-sixth energy moment after a positive buffer. The new
+spectral multiplier has modulus |sin(delta p_1/2)|^k <=(delta E/2)^k.
+Thus the new energy measure has a finite inverse-(6+2k) moment.
+It follows by dominated convergence that G_(k,rho)(s)=o(s^(-6-2k)).
+In particular limsup (s/h) log[G_(k,rho)(s)/G_(k,rho)(s+h)]>=6+2k.
+For if the limsup were smaller, iterating along a late h-spaced
+arithmetic progression and summing reciprocals would contradict the
+displayed little-o estimate. This is a physical fixed-source statement
+with a vanishing additive-clock rate.
+
+3. What increasing the reflection order can and cannot prove
+
+Fix a physical box width L and put delta=L/k with k odd. Every source
+above stays in the same box, and for each FIXED k the zero planes of
+sin(delta p_1/2) have shell measure zero. Thus the filter preserves
+every positive mass in this scalar channel. Nevertheless if
+k/s -> alpha>0 then at fixed h>0 the right side of (3) tends to
+exp(-2 alpha h), including for a gapless null-shell theory. All
+j^2 delta^2<=L^2, so sum the logarithms. This shows exactly why
+retaining fixed support and nonzero spectral weight at each order
+does not validate a changing-source mass inference. Its absolute
+coefficient budget stays at one, but its norm at any FIXED reference
+time vanishes as k increases: the sin power tends to zero at every
+fixed momentum and is bounded by one.
+
+In fact if m_* is the lower endpoint of the channel's mass support,
+the actual same-k physical ratio in this regime has the exact limit
+
+  G_(k,rho)(s+h)/G_(k,rho)(s)
+        -> exp[-h(alpha+sqrt(alpha^2+m_*^2))].                    (4)
+
+After removing the common (delta/2)^(2k), the momentum kernel is
+exp(-sE)|p_1|^(2k) sinc(delta p_1/2)^(2k). On compact momenta away
+from p_1=0 its logarithm divided by s converges uniformly to
+-E+2 alpha log |p_1|. The sinc factor itself tends to one uniformly
+there because k delta^2->0. Very small |p_1| is exponentially
+disfavored; for very large E, the bound |p_1|<=E and logarithmic
+growth give a remaining factor exp(-sE/2) times a fixed integrable
+positive-time measure after increasing the energy cutoff as needed.
+This proves concentration on the maximizers by a compact exhaustion
+and comparison to any fixed positive-measure neighborhood of one.
+They have transverse momentum zero, mass m_*, and |p_1|^2=2 alpha E,
+giving the unique energy in (4) even if the endpoint mass has no atom.
+Apply concentration to the bounded multiplier exp(-hE).
+
+The limit (4) also holds after a fixed, nonzero compact real smearing
+before the spatial differences, for example an even nonnegative
+spatial bump times a nonnegative positive-time test. Its spatial
+Fourier transform is real analytic and cannot vanish on an open
+momentum neighborhood; the time Laplace factor is positive. The
+support used by the maximizing argument is therefore preserved.
+The smeared source must respect the mirror parity. For this general
+spatial smearing (3) is not asserted. If it crosses a fixed plane,
+use the S-odd heat-amplitude conditioning statement in section 1.
+
+4. Exact positive proper-time resolution of the signed heat ratio
+
+There is more information in the excess beyond (3). On dividing
+the observed covariance by the explicit null-shell answer one gets
+the exact identity
+
+   G_(k,rho)(s)/G_(k,0)(s) = E H(V_s),
+   V_s=sum_(j=0)^k X_j/(s^2+j^2 delta^2),    X_j iid Exp(1).    (5)
+
+Indeed the Laplace transform at u>=0 of the normalized bare v-law
+in (2) is product_j (s^2+j^2 delta^2)/(s^2+j^2 delta^2+u).
+This identifies the distribution by uniqueness of Laplace transforms.
+The auxiliary exponentials describe an integration variable, not
+extra dynamics inserted into the original Wilson theory.
+
+Fix lambda>0 and now take odd k/s^2->lambda, still with delta=L/k.
+V_s has mean tending to lambda and variance O(s^-2), uniformly
+for fixed shifts of s. Its moments of every fixed order are bounded
+by those of (sum X_j)/s^2. Temperateness gives H(v)<=C(1+v)^N;
+consequently (5) tends exactly to H(lambda). This resolves the
+timelike mass Laplace transform at a prescribed positive argument.
+
+For a strictly positive FIXED comparison lag h the same construction
+gives the signed, relative two-clock limit
+
+ lim (s/h) log{[G_(k,rho)(s)/G_(k,rho)(s+h)] /
+                [G_(k,0)(s)/G_(k,0)(s+h)]}
+       = 2 lambda H'(lambda)/H(lambda)
+       = [int m^2 exp(-m^2/(4lambda))rho(d m^2)]/
+         [2 lambda int exp(-m^2/(4lambda))rho(d m^2)].             (6)
+
+Use the SAME k and delta at both clocks. Couple the X_j across
+u in [s,s+h]. Write W_u=sum_j X_j/(u^2+j^2 delta^2)^2.
+Then -partial_u log E H(V_u) = 2u E[W_u H'(V_u)]/E H(V_u).
+Uniformly across the fixed-width interval, V_u->lambda and
+u^2 W_u->lambda in L2. Differentiation and uniform integrability
+follow from u^2 W_u<=V_u and v H'(v)<=C H(2v), since x exp(-x)
+is bounded by a constant times exp(-x/2). Polynomial bounds on
+the moments of V_u pay that last factor. H' is continuous on
+v>0 by positive-time mass damping. Integrate the derivative to
+obtain (6), with every prefactor from the null comparison retained.
+
+For the physical Wilson stress trace the right side of (6) is
+strictly positive at every lambda>0. Taking lambda down to zero
+AFTER the displayed limit makes 2 lambda times that right side
+tend to m_*^2, by concentration of the positively tilted measure
+at its lower endpoint. Strict positivity at each fixed lambda is
+compatible with m_*=0. A uniform positive lower bound for the
+tilted mean mass-squared in this last limit is still missing.
+
+The stress Ward estimate (3) of PhysicalStressTraceInverseSixthMoment
+also gives int_(0,1] v^(-2)rho(dv)<infinity, with no null-shell atom.
+It yields an actual infrared improvement in this measurement:
+H(lambda)=o(lambda^2) as lambda decreases to zero. On 0<v<=1 use
+dominated convergence against v^-2 rho(dv) on the bounded factor
+(v/lambda)^2 exp[-v/(4lambda)]; larger v has an exponential tail
+by temperateness. Consequently
+
+           limsup_(lambda downarrow 0) 2lambda H'(lambda)/H(lambda)
+                    >= 4.                                        (7)
+
+Otherwise integrating d log H / d log lambda towards zero would
+give H(lambda)>=c lambda^(2-epsilon) eventually. One cannot replace
+the mean mass-squared by a positive lower constant from that Ward
+estimate alone. For example the purely timelike infrared density
+rho(dv)=v [log(1/v)]^-2 dv on 0<v<exp(-1) obeys the inverse moment.
+Set v=4lambda w in H and its logarithmic derivative. On
+w<=lambda^(-1/2) the ratio of log(1/lambda) to log(1/(4lambda w))
+is uniformly bounded, and on the remaining range exp(-w) absorbs
+any logarithmic loss. Dominated convergence gives
+H(lambda) asymptotic to 16lambda^2/[log(1/lambda)]^2 and
+2lambda H'/H -> 4. Any fixed compact positive-mass addition is
+exponentially negligible there. This is a comparison measure testing
+the inference from the inverse moment, not a second Wilson model.
+
+5. Order and physical scope
+
+The plane disintegration is an exact original-action identity on
+appropriately aligned finite lattices. Oddness also gives zero
+conditional heat-amplitude means in the selected stationary
+S-invariant setting. Statements (2)-(6) use the calibrated physical
+scalar Schwinger functions, not an asserted bare isotropic lattice
+dispersion. For a fixed k,delta,s,h approximate the finitely many
+physical translations by aligned lattice nodes about a site mirror.
+Use the source's actual mesh and volume calibration, and if using
+point sources first take separated compact-mollifier limits at a
+positive heat buffer. Only then increase k and s. This order
+controls the true denominator by its strictly positive limit at each
+finite order; no uniform relative error for high-order nearly
+cancelling lattice sums is asserted. For the raw one-sided sources
+at each fixed k their spatial supports can be kept in the open half
+by choosing their mollifiers small compared to delta before the
+point limit. A separate stationary-to-phase identification is needed
+if asserting the reconstructed answers directly for sampled Perron
+chains. The stress trace alone is not known to cover every neutral
+sector. Even in its own channel (6) does not establish a mass gap.
+
+6. Independent Wilson copies and a failed doubling estimate
+
+Take two independent copies of the centered calibrated stress source.
+At separated points the product source has two-point function C(r)^2.
+It can be measured by multiplying two independent Wilson readings
+before the finite differences. Separate-point smearing and the order
+in section 5 suffice. Its positive mass-squared density is
+
+ rho_2(w)=1/(16 pi^2) int rho(dx)rho(dy) 1_{w>w_+}
+                 sqrt[(w-w_+)(w-w_-)]/w,
+ w_+=(sqrt(x)+sqrt(y))^2,   w_-=(sqrt(x)-sqrt(y))^2.             (8)
+
+Indeed convolve the two positive-energy shell measures. In the
+center-of-mass frame the radial delta integral
+int d^4p delta_+(p^2-x)delta_+((P-p)^2-y)
+equals (pi/2)sqrt[(w-w_+)(w-w_-)]/w. With a single-shell Fourier
+transform 2pi delta_+, convolution introduces (2pi)^(-4), and
+division by 2pi gives (8). For the stress source x,y>0 almost surely.
+Monotone integration and polynomial growth handle unbounded rho.
+There is no atom at threshold even when a one-copy particle is an
+isolated stable pole. The threshold of (8) is exactly 4m_*^2.
+
+Put L_i(t)=int exp(-tw)rho_i(dw), with rho_1=rho. The kernel in (8)
+is at most one after the constant is extracted. Since w_+>=x+y,
+
+        L_2(t) <= L_1(t)^2/(16 pi^2 t).                          (9)
+
+The stress inverse moment therefore gives L_2(t)=o(t^-5).
+In contrast, squaring the SAME two-copy law to extend its proper
+time obeys, for every nonzero positive stress source,
+
+                    L_2(2t)/L_2(t)^2 -> infinity.                (10)
+
+To prove this, first replace rho_2(dw) by the finite measure
+nu(dw)=exp(-t0 w)rho_2(dw), t0>0. The L2(nu)-normalized exponentials
+exp(-tw) concentrate in every neighborhood of the spectral edge.
+Their L1(nu) norms go to zero by Cauchy-Schwarz there and the lack
+of an edge atom. Squaring these norms gives precisely
+L_2(t+t0)^2/L_2(2t+t0). The shifts can be removed since
+L_2(t+t0)/L_2(t) tends to exp(-4t0 m_*^2), by concentration of
+the exponentially tilted probability at the edge. This proves (10).
+Thus even a sector assembled from independent real Wilson copies
+forbids a uniform upper L_2(2t)<=C L_2(t)^2. This obstruction
+persists for a positive mass, and roots in two-particle phase
+space. The upper bound (9) uses two different sources.

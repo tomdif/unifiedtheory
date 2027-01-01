@@ -1,0 +1,163 @@
+19 November 2026. Mixed curvature determines the adjoint links on a typical Wilson cut
+
+1. A nonlinear estimate uniform over all competing link configurations
+
+On two neighboring spatial planes write a_e and b_e for the actual
+adjoints of the left and right tangential links over each oriented edge
+e=uv of their common two-dimensional base. Let Q_v in SO(3) denote the
+adjoint of the cross link. Observe the mixed plaquette MATRIX based on
+the left at u, with orientation
+
+       P_e(Q) = a_e Q_v b_e^-1 Q_u^-1 .                             (1)
+
+Use the Frobenius norm. On the same aligned matched meshes as section 7
+of ThermalCartanSheetsAfterTwoPlaquetteRestrictions.txt, for each p>0
+there is a cut event B with ||M 1_B M||<=a^p and a constant C_p such
+that outside B, simultaneously on every such plane and for all rotations
+Q,Q',
+
+   sum_v |Q'_v-Q_v|² <= C_p(1+beta) sum_e |P_e(Q')-P_e(Q)|² .       (2)
+
+M is the actual stationary Wilson transfer, a the spacing and beta the
+bare coupling. It suffices to test the right planes. The left links may
+be arbitrary. The input is the full based curvature with consistent
+vertex frames, or the joint data modulo their vertex gauge action.
+Individual plaquette class angles omit the frame information used in (1).
+
+Put R_v=Q_v^-1 Q'_v. For every sample and edge, orthogonal invariance
+of Frobenius norm gives the exact identity
+
+    |P_e(Q')-P_e(Q)| = |R_u-b_e R_v b_e^-1|.                       (3)
+
+Indeed P_e(Q)^-1 P_e(Q')=Q_u b_e R_v b_e^-1 R_u^-1 Q_u^-1.
+Write dev R=R-(tr R)I/3. For an SO(3) matrix of trace t in [-1,3],
+|R-I|²=2(3-t) whereas |dev R|²=(3-t)(3+t)/3, so
+                  |R-I|² <= 3 |dev R|².
+Projection onto traceless matrices commutes with conjugation and
+contracts the edge difference in (3). Thus (2) follows from the
+right-plane estimate, on fields of real traceless matrices,
+
+    sum_e |X_u-b_e X_v b_e^-1|² >= c_p/(1+beta) sum_v |X_v|² .     (4)
+
+In particular exact mixed curvature and the two wall connections give
+unique recovery on every good plane. For noisy based matrices with
+total squared error D, minimizing the squared discrepancy in (1) over
+SO(3) at every site gives total squared link error <=4 C_p(1+beta)D.
+The minimizer exists by compactness. Neither estimate uses a long
+axial tree or the inverse scalar Laplacian on the entire plane.
+
+There is an actual conditional variance version. Let W contain the
+two tangential walls in fixed frames and any additional measurements
+under the homogeneous Wilson law. On a good right plane draw Q,Q'
+independently conditional on W, with both draws using the true
+conditional law. Taking the conditional expectation of (2) and
+dividing by two gives
+  sum_v Var_F(Q_v | W) <= C_p(1+beta) sum_e Var_F(P_e(Q) | W),
+where Var_F is the centered Frobenius second moment. The calculation
+also holds under an integrable nonnegative source weighting because
+(2) is pointwise. This is a one-cut neutral measurement estimate;
+decay in physical time of the mixed-curvature readings on its right
+is a separate question.
+
+2. Both nonscalar color sectors satisfy the estimate
+
+Here are the changes needed to the proved sheet estimate in the cited
+section 7. For a fixed unit traceless X and a loop holonomy O=Ad(U),
+the event |OXO^-1-X|<=delta has conditional probability at most
+C(1+beta)delta² when U contains one private original link exactly
+once and the other factors are fixed. Split X into orthogonal skew and
+symmetric traceless matrices. One component has norm >=1/sqrt(2).
+The skew component transforms as a vector under SO(3). For a unit
+symmetric traceless component, the eigenvalue range is >=1/sqrt(3);
+one extreme eigenvalue is simple and separated from both others by
+at least 1/(2sqrt(3)). If v is its unit eigenvector, |OXO^-1-X|
+small (with X here that normalized component) implies that the norm
+of the projection of Ov orthogonal to v is at most the discrepancy
+divided by the eigenvalue separation. Hence Ov falls in one of two
+spherical caps of chord radius C delta. Apply the original private
+link adjoint-cap bound of CovariantWilsonSheetWardAndJointAdjointCoercivity.txt,
+section 2. Its conditional vMF tilt is at most 6 beta, also after
+the fixed multiplications and possible inversion needed to base U.
+
+For clarity, use fixed-size subpatches with m separated based loops
+and one private link per loop, mutually noncofacial and with basing
+paths avoiding the private links. When their plaquette angles are
+all <=K/sqrt(1+beta), each conjugation differs from identity as an
+operator on matrices by at most C K/sqrt(1+beta). A net of radius
+kappa/(C K) on the fixed traceless unit sphere then detects a unit
+X missed by all m loops at tolerance kappa/sqrt(1+beta), with
+doubled tolerance for the net point. For fixed net vectors the
+conditional cap estimates multiply; the procedure bounds the
+intersection with the angle condition without conditioning the
+private links on that event. Fix kappa small, K=K_0 m, and then m
+large: the polynomial net size times (C kappa²)^m is smaller than
+2^-12. Among n disjoint subpatches the chance of n/4 such failures
+is <=2^-2n, pointwise at the outside time cuts.
+
+If at least n/4 subpatches contain an angle exceeding K/sqrt(1+beta),
+the total original price on their mn candidate faces is at least
+c K² n/(1+beta). Their two-tick marked exponential moment under the
+original Wilson action costs exp(Cmn). Increasing K_0 makes this
+second failure cost at most exp(-c n) in normalized operator norm.
+Use rectangles of side comparable to R=ceil(sqrt(L(1+beta))) with
+n comparable to R². Outside these failures a positive fraction of
+the vertices are good roots. Telescope their m bounded length loops
+to bound the sum of their |X|² by C_m(1+beta) times edge energy.
+Ordinary rectangular Poincare on |X| extends this bound to all
+vertices with an additional C_m R² term. Summing the rectangles
+gives (4). The number of placements in one cut is O(N³); choose
+L depending on p so this factor times exp(-c_m R²) is <=a^p.
+The bad event and face-data estimate are gauge and center invariant.
+For any unit physical state of energy <=E its mass on B is
+<=e^(2aE) a^p, since ||1_B M||²<=a^p. The bound also applies at
+matched period in probability by the finite-torus moment preceding
+the marked-operator estimate.
+
+3. Exact physical heat on the surviving scalar sector
+
+The uncompensated transporter is T_e F=a_e F b_e^-1. Restore the
+same measured mixed plaquette (1) to define T'_e F=P_e^-1 T_e F.
+The unitary change of matrix frame F_v=Q_v X_v gives, EXACTLY,
+
+                 T'_e F_v = Q_u b_e X_v b_e^-1 .                   (5)
+
+On scalar multiples of identity the right conjugation is identity.
+In particular the corrected spatial Laplacian is the ordinary plane
+Laplacian on every field F_v=f_v Q_v. On the orthogonal traceless
+fields its spectrum is bounded below as in (4) on good planes.
+Thus the low branch includes each ordinary spatial Fourier mode.
+This is a statement about a spatial Laplacian; energy in the physical
+transfer is a different observable.
+
+There is also a transfer identity at genuine positive physical time.
+Formula (1) applies verbatim to a time edge joining two slices, using
+the actual temporal links and the incident mixed electric plaquette.
+Transport in (5) along any path through the sheet gives
+     T'_path (Q_end X)=Q_start b_path X b_path^-1 .
+Consequently tr(Q_start^T T'_path Q_end)/3=1 pointwise. One can
+multiply this equality by ANY pair of signed or complex neutral
+endpoint sources, normalize at any positive reference time, and
+integrate in the original unmodified Wilson path law. It gives the
+original empty-slab scalar heat with exactly its original
+normalization. Equivalently, lift a cut amplitude f isometrically to
+the matrix section (3|plane|)^(-1/2)Q_v f, using counting measure
+on v. Conditional expectation with the temporal transport T' and
+the actual stationary transition maps this section to the analogous
+section for Mf. The intertwining holds for every number of ticks,
+and requires no probability estimate on the intervening links.
+
+Finally, on any cut where the UNCORRECTED D_T*D_T is invertible,
+consider a perturbative inversion based on its positive gap. Put
+S_P(F)_e=(I-P_e)F_u. Then D_T Q=S_P(Q), so that
+
+                  (D_T*D_T)^-1 D_T* S_P(Q) = Q .                   (6)
+
+This attempted contraction has an exact fixed section at every
+eligible configuration. Multiplication by any complex scalar function
+of the configuration preserves the fixed-section identity, including
+every centered physical amplitude on that event. Small typical
+plaquette angles alone cannot yield a contraction factor below one
+for (6), even after an original-law average of its squared norm on
+these samples. Equations (2) and (5) separate a quantitative recovery
+of adjoint data from the scalar amplitude whose decay is the mass-gap
+question. No such decay rate has been inferred.

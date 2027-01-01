@@ -393,6 +393,12 @@ estimates have additional volume dependence. Continuum locality,
 nonlinear clock closure, protected interacting masslessness, correct
 Einstein higher vertices and universal matter coupling remain open.
 
+For the free parent, the [joint large-box estimate](TENSOR_WAVE_VOLUME_LIMIT.md)
+controls the many-particle spectrum and wave evolution along an explicit
+sequence of growing block capacities and vanishing mass. It gives a
+nonzero transition strength for a collective spin measurement from the
+selected ground state.
+
 ## 7. Verification
 
 Run
@@ -663,3 +669,5 @@ retains positive operators, exact reconstructed constraints and unique
 global unitary dynamics while removing that fixed polynomial truncation.
 Uniform evolved moment/domain bounds and the nonlinear clock-response
 limit remain open; the finite theorem does not establish the continuum.
+
+Shifting the vector and scalar rows by a conserved stress gives a six-component exchange test. Spatial analyticity at imaginary frequency fixes the relative density and current coefficients within this source family. [Constrained six-component exchange](SIX_COMPONENT_CAUSAL_EXCHANGE.md)

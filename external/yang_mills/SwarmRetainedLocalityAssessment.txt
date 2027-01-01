@@ -1,0 +1,165 @@
+SEVENTH SWARM ROUND: LOCAL CONTROL OF ACTUAL LOW STATES
+2026-11-16. Construction granted. Goal ACTIVE.
+Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. What changed
+The previous round selected a fast subspace from actual path innovations,
+but did not characterize its complement. This round establishes local
+regularity of ACTUAL physical low-energy states, an explicit local
+conditional filter, and true holonomy marginal/fiber bounds. It also
+proves that positivity and small conditional innovations alone cannot
+identify a useful physical slow sector. The new estimates do not close
+the intermediate-coupling or continuum gap.
+
+2. Actual low-band smoothing and a local representation cutoff
+ActualPosteriorMetricLowBand.txt keeps the exact Perron vacuum h and the
+original temporal gauges. Let P be the ground-state Markov transfer,
+pi=h^2 Haar, and C(U) the covariance of the temporal posterior score.
+For fixed product right-Lie directions a, the note proves
+
+ E_pi C<=9beta I,
+ (P[a^T C a])(V)<=18beta|a|^2 for EVERY V,
+ ||X_a P f||_pi^2<=18beta|a|^2||f||_pi^2.                    (1)
+
+The second bound is a one-step average, not a pointwise bound on C.
+Its proof uses the normalized reverse conditional
+rho_V(U)=h(U)w(U)C_beta(U,V)/(lambda0 r(V)), r=h/w.
+An independent review caught and corrected its displayed normalization;
+the Hessian calculation and final constants are unchanged.
+
+For the actual band p>=p_*>0,
+
+ integral(grad f)^* C^dagger grad f dpi
+                  <=(p_*^(-2)-1)||f||^2,
+ ||X_a f||_1<=3sqrt[beta(p_*^(-2)-1)]|a|||f||_2,
+ ||X_a f||_2^2<=18beta p_*^(-2)|a|^2||f||_2^2.               (2)
+
+Here p_*=exp(-aE_*) for physical energy at most E_*. The L1 estimate
+has a factor tending to zero with the band; the L2 estimate does not.
+The proof is a covariance projection inequality plus exact stationary
+integration by parts, with no Gaussian or unknown-gap assumption.
+The same one-step estimate also gives
+E_pi |f|^2 a^T C a<=18beta p_*^(-2)|a|^2||f||^2 on this actual band.
+Thus it controls posterior uncertainty weighted by excited states,
+not just by the vacuum; the direction a must still be deterministic.
+
+On the original Haar Hilbert space psi=hf, (2) implies
+
+ ||X_a psi||^2<=beta(9+18p_*^(-2))|a|^2||psi||^2.
+
+For b links, the sum D_B of their three right Casimirs therefore gives
+the actual local representation cutoff
+
+ ||1_(L,infinity)(D_B) Pi_phys||^2
+       <=min(1,3b beta(9+18p_*^(-2))/L).                     (3)
+
+This cutoff has finite rank in the chosen link coordinates and respects
+gauge/center symmetry. Its exterior Hilbert space is unchanged, and it
+need not preserve h exactly. It controls short-distance representation
+content, not spatial wavelength or the number of collective low modes.
+It cannot by itself be used as a vacuum-preserving repeated RG split.
+
+3. An explicit local conditional filter, with its physical limits
+SwarmLocalInnovationSweep.txt constructs Q_j, the six original spatial
+layer conditional projections on the AUGMENTED stationary path. With
+R=Q_6...Q_1 and S=R^*R,
+
+ (2/7)L_path<=I-J^*SJ<=24L_path,
+ ||Jf-S^kJf||^2<=24k epsilon||f||^2
+       if <f,L_path f><=epsilon||f||^2.                    (4)
+
+For initially local f, the filter S^k has a spatial collar of at most
+12k plaquette-neighbor steps and time collar[-1,1]. The exact norm of
+S^kJ is retained through its Gram operator J^*S^(2k)J. No locality is
+asserted for an arbitrary retained state or for the compressed slice
+operator J^*S^kJ, which can contain unknown-vacuum correlations.
+
+The same branch proves an actual two-link conditional correlation
+bound kappa<=beta/sqrt(beta^2+4), uniformly in every exterior field.
+The pair marginal Poincare estimate used here allows arbitrary linear
+staples; no actual vacuum marginal is substituted for that conditional.
+An explicit anticommutator and sweep argument gives
+
+ ||R-Q_all||^2<=144/(144+lambda),
+ lambda=1-12beta/sqrt(beta^2+4)>0,
+ beta<2/sqrt(143).                                         (5)
+
+Q_all predicts the central slice from its full path exterior. Thus (5)
+is a proved, local strong-coupling overlap estimate. It is not a physical
+imaginary-time contraction, and its sufficient criterion fails before
+the required crossover. Sweep depth k is not the physical clock.
+
+4. Actual holonomy marginal, normalized fiber, and invariant source
+SwarmHolonomyMarginalFisher.txt uses three terminal edges to make an
+exact global Haar-preserving split U<->(H_1,H_2,H_3,R), where H_mu are
+based winding holonomies and R contains every remaining link. For the
+actual h=sqrt(m(H)) k_H(R), integral k_H^2 dR=1,
+
+ integral |X_v logm|^2 m<=18beta|v|^2,
+ ||X_vh||^2=||X_v sqrt(m)||^2+integral m||X_v k_H||^2
+                                                   <=(9/2)beta|v|^2.
+
+There is also a weighted fiber derivative form bound with its derivative
+cost retained. These are normalized ACTUAL fibers in explicit seam
+coordinates. They are not the distributed flat-holonomy normal metric;
+the remaining fiber can still carry the unresolved collective dynamics.
+
+For holonomy observables alone, the physical ONE-STEP compression has
+gap at least sech^2(3beta)exp(-72beta)/2. Its powers reset hidden fields
+and are not physical correlations or a Schur-complement evolution.
+
+The gauge-invariant, center-neutral field X=grad_e chi_ad(H_mu) on one
+terminal edge yields a nonzero actual source g=div_pi X. Its divergence
+term is retained, its norm squared is at most1152+1728beta, and its FULL
+(I-P)^(-1) quadratic form is at most
+2cosh^2(beta)(1152+1728beta). Marginalizing this source does not preserve
+its conditional centering or automatically transfer the inverse bound.
+
+5. Two exact tests rule out shortcuts, not the Yang--Mills gap
+SwarmRetainedInnovationObstruction.txt gives a strictly positive PSD
+reversible family whose physical transfer gap tends to1 but whose WHOLE
+bridge innovation norm tends to0. It uses squared high-girth walks plus
+a small full refresh, with an existing primary graph-existence theorem.
+For any fixed innovation threshold, eventually every state is retained.
+Thus small innovations alone do not even imply physically slow behavior.
+This graph family is not a Wilson action.
+
+That branch also proves a genuinely Wilson-specific reverse comparison
+
+ exp(-8beta b)(I-E_B^pi)<=L_B^path<=I-E_B^pi.                 (6)
+
+The true spatial weights cancel, and all temporal variables remain.
+This gives a fixed-block locality statement, but the exponent becomes
+extensive on growing layers. Combining blocks requires control of the
+actual vacuum correlations and all interactions generated by elimination.
+
+The parent gives a different exact positive-transfer test:
+K_M(U,V)=cosh[beta(S(U)+S(V))], S=sum_e Re U_e, on(S3)^M.
+Its true vacuum is proportional to cosh(beta S), its gap is
+2/[z(2beta)^M+1], and its averaged posterior covariance is
+beta^2/[2(z(2beta)^M+1)] I. Both vanish exponentially in M. This kernel
+obeys the posterior/Fisher structure yet hides a common latent sign.
+It is explicitly nonlocal and is not the original Wilson transfer.
+
+Together these tests show why a useful local RG theorem needs more
+than positivity, vacuum Fisher information, or the existence of an
+adaptive fast space. They do not constitute a physical no-go theorem.
+
+6. Remaining physical target
+We can now control actual local representation content, compute local
+conditional filters, and differentiate true normalized seam fibers.
+The decisive missing estimate is still the retained physical Schur
+form, in its induced norm, with generated interactions controlled
+through effective coupling of order one. Neither conditional mixing
+nor an instantaneous observable compression may replace that evolution.
+The common positive continuum exponential heat rate remains unproved.
+No unsurpassable physical obstruction has been established.
+
+Independent agent/parent analytical reviews and targeted diagnostics are
+recorded in tmp/ym-swarm-retained-locality-verification.json. Numerical
+quadratures are algebraic checks, not continuous Wilson spectral
+certificates. No Lean proof, commit, push, or remote job was added.
+All172 high-level cases pass:96 posterior-metric,15 retained-innovation,
+22 local-sweep, and39 actual-seam identity cases. The graph branch also
+checks12 nested full bridge matrices and1152 conditional density ratios.
+All four scripts compile. All20 prior audited artifacts are unchanged.

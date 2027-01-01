@@ -1,0 +1,154 @@
+Sixteen Wilson sheets and the cube pressure switch
+
+An exact finite-regulator identity and an obstruction to proving the
+physical cube seed by the absence of winding active plaquette clusters.
+On the matched weak-coupling sequence the obstruction holds for either
+wiring, even for the largest locally sheet-invariant inactive factor.
+
+1. A positive local factorization of the two original partitions
+
+Let B be the periodic n^4 base, G=(Z/2)^4, and use 16 link variables
+per base link, indexed by G. The split wiring h=0 gives sixteen copies
+of B. In the joined wiring h=1, crossing seam i translates the index
+by the ith standard basis vector. The joined cover is a single (2n)^4
+torus. At a base plaquette p let W_p be the product of its 16 lifted
+Wilson weights exp[-beta s(U)], s(U)=1-Re Tr(U)/2. In these formulas
+variables on its four incident links are indexed in a common local
+trivialization of the face. Changing this trivialization translates
+each of the four lists by the same element of G. W_p is invariant
+under this common translation.
+
+Take any measurable function L_p of those four lists, the same rule
+on the two geometries, such that 0<=L_p<=W_p everywhere and translating
+any one of its lists by any element of G leaves L_p unchanged. Use
+the two nonnegative factors L_p (inactive), W_p-L_p (active). Examples
+are the constant exp(-32 beta) and the pointwise largest possible choice
+
+  L_p^max(U) = min_{t_1,...,t_4 in G} W_p(t_1 U_1,...,t_4 U_4).
+
+Here t acts by reindexing a list. To sample, first draw the ORIGINAL
+normalized Wilson fields at the specified wiring. Conditional on them,
+the inactivity marks are independent from face to face with probabilities
+L_p/W_p. This identity involves the exact normalizers Z_0=Z(n)^16
+and Z_1=Z(2n), with Z(k) the partition on the k^4 torus.
+
+For a mark pattern form the bipartite incidence graph of active base
+faces and their incident link variables. Its edges carry G labels
+from the lifted incidences of the joined wiring. Let A denote the event
+that every cycle has zero label sum. Its unnormalized weight is the
+same in both ensembles:
+
+              Z_0 P_0(A) = Z_1 P_1(A).                         (1)
+
+In fact this holds for each such mark pattern. On each component the
+labels are differences of vertex potentials, obtained by summing along
+a spanning tree. Translate the sheet list on each link by its potential.
+The four active incidences then agree up to a common face translation,
+which preserves both W_p and L_p. Independent translations on the four
+links of an inactive face preserve L_p. Product Haar is unchanged.
+This gives a measure-preserving identification of the two integrals.
+
+If P_1(A)>0, then exp[-16w(n)]=P_0(A)/P_1(A), with w(n) defined in
+OnePhysicalCubePairAndTheWilsonMassGap.txt. Positivity holds for the
+two examples above since the all-inactive pattern has positive weight.
+Thus P_0(A)>=exp(-16/1500) would suffice to prove the finite-size seed.
+
+2. Eight independent private gauge rotations on one plaquette
+
+Fix a nonzero t in G. Translating the sheet list on one of four links
+of p by t swaps eight disjoint pairs of lifted links. Write W_p' for
+the resulting weight. Every allowable inactive factor satisfies
+
+       L_p/W_p <= min(1,W_p'/W_p) <= (W_p'/W_p)^(1/2).           (2)
+
+The first bound follows by applying L_p<=W_p to the translated lists.
+For each pair, gauge-rotate the vertex at the tail of the swapped link
+in its second lift, using independent Haar rotations. The original
+sixteen plaquette prices remain invariant under all site gauges. The
+mixed face containing just the swapped link from the second lift and
+three original links from the first has a Haar holonomy under this
+rotation for fixed original fields. Discard the nonnegative price of
+its complementary mixed face. Each pair therefore supplies the factor
+
+    integral exp[-beta s(g)/2] dg <= C beta^(-3/2),  beta>=1,
+
+using normalized SU(2) Haar density (2/pi)sin^2(theta) dtheta and
+1-cos(theta)>=2theta^2/pi^2. The unused numerator from (2) is the
+exponential of beta/2 times the sum of the sixteen ORIGINAL prices.
+The eight rotations are at distinct actual vertices. This applies to
+one joined torus as well as to the sixteen independent split tori,
+since an individual base face lifts to sixteen disjoint plaquettes.
+
+Use a fixed microscopic width b>=4 with n/b even, on the matched
+schedule of RectangularWilsonCoversAndPerronSources.txt, section 1.
+For m base plaquettes in distinct strict-interior cells of a common
+translated b-tiling with disjoint vertices, all private rotations are
+distinct. Integrated (2) and conditional independence then give
+
+ P_h(all m inactive) <= (C beta^(-3/2))^(8m)
+                      E_h exp[(beta/2) sum_(16m original faces) s]
+                    <= (C_b beta^(-12))^m,  h=0,1.               (3)
+
+For the second inequality the cited local chessboard estimate bounds
+the exponential moment by exp(C_b 16m). In the split geometry apply
+it separately on each copy. In the joined geometry the lifted tiling
+has side 2n and all 16m marked strict cells are distinct. Its pressure
+estimate is uniform when log(beta)/n is bounded. Neither step requires
+uncorrelated physical curvatures.
+
+3. The absence event has vanishing probability in BOTH sectors
+
+On a fixed coordinate two-torus of parallel plaquettes, identify faces
+with square-grid sites. Nearest neighbor active sites share a link and
+give a path in the incidence graph. Its label sum on a circuit is the
+geometric winding vector mod 2, by the definition of the joined cover.
+For any set S of sites color their two varying coordinates modulo b.
+A largest color has >=|S|/b^2 sites, with disjoint vertices in distinct
+strict cells after translating the tiling. For beta large, (3) gives
+
+  P_h(S all inactive)<=theta^|S|,  theta=(C_b beta^(-12))^(1/b^2).
+
+If no active nearest neighbor circuit has nonzero mod-2 homology, there
+is an inactive eight-neighbor circuit of nonzero mod-2 homology. Here
+is one proof of this periodic site-duality implication. Triangulate each
+grid square so that when exactly two opposite vertices are active the
+added diagonal joins the inactive pair. Any active-active diagonal can
+then be replaced by an active nearest neighbor path inside that square.
+Take a nontrivial torus 1-cocycle over F_2. Its restriction to the
+active edge graph is a coboundary, so choose vertex potentials making
+it vanish on all active-active edges. Extend these potentials arbitrarily
+to other vertices. The dual edges of its nonzero entries form a
+nontrivial dual 1-cycle. Move every crossed-edge midpoint to an inactive
+endpoint of that edge. Consecutive choices in a triangle are equal or
+eight-neighbors; straight deformation inside triangles preserves the
+homology of the cycle. Splitting closed walks at repeated vertices
+leaves at least one simple inactive circuit of nonzero homology. Such
+a circuit has at least n distinct vertices since each step changes any
+coordinate by at most one on the cover. This argument uses n>=3.
+
+A union over the starting site and first n vertices of such a path
+now gives the uniform quantitative obstruction
+
+       P_h(A) <= n^2 (8 theta)^n,             h=0,1.              (4)
+
+In fact (4) holds for the larger event that the active cycles on this
+plane fail to generate its ENTIRE two-dimensional mod-2 homology.
+If they span a proper subspace, choose a nonzero cocycle annihilating
+that subspace and use exactly the same dual-cycle argument. The same
+inactive path suffices, with no union over cocycles. Take a fixed
+12-plane and a fixed 34-plane. Except with probability <=2n^2(8theta)^n
+the active incidence cycles therefore realize labels spanning all of G.
+On that event even a rank-one change in the seam holonomies is visible
+to the incidence graph, in the precise sense that a nonzero homomorphism
+on G cannot vanish on all its cycle labels. This is a statement about
+the labels; the possibly distinct active components need not be joined.
+
+In particular both probabilities vanish at fixed positive physical
+side n a on the fine matched tail, faster than any power of a. The
+identity (1) still retains the cube ratio in their relative size. The
+bound (4) supplies no upper bound on w(n). It rules out making its
+physical seed follow from a high probability of topologically trivial
+active clusters for this entire class of positive face-by-face switches.
+It leaves open a comparison of the two rare probabilities, partially
+active factors with internal constraints, or gauge-invariant blocking
+before the switches are introduced.

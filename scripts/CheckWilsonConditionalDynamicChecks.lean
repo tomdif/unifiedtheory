@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonConditionalDynamicChecks
+
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.restored_inner
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.multiplier_split
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.residual_scale
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.eigen_error
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.product_control
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.terminal_increment
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.heat_correlation
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.spectral_residual
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.window_tail
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.curvature_power
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.time_budget
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.dyadic_moment
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.potential_tail
+#print axioms UnifiedTheory.Audit.WilsonConditionalDynamicChecks.curl_tail

@@ -1,0 +1,5 @@
+import UnifiedTheory.Clay.YangMills.Twisted.WilsonFiniteGroup
+
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonFiniteGroup.map_count_of_bijective
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonFiniteGroup.map_uniformMeasure_of_bijective
+#print axioms UnifiedTheory.Clay.YangMills.Twisted.WilsonFiniteGroup.finiteGroup_wilson_sector_double

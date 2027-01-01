@@ -40,6 +40,19 @@ electric-charge quantization with an unbroken U(1)_em, asymptotic freedom of col
 Higgs mechanism, or a specific Clifford/octonion matter structure. That principle is the
 actual open problem.
 
+**Tested 2026-11-09** ([attack note](PHYSICS_GAPS_ATTACK_2026-11-09.md)). A pre-stated
+"Higgs phase with a photon, vectorlike spectrum, asymptotically free colour" principle
+fails: 13- and 14-fermion theories pass. A post-hoc sharpening to renormalizable Yukawa
+masses still admits a unique 14-fermion two-colour theory. The SM is the unique minimum
+only once three or more colours are also required. Three inputs, none derived.
+`LayerA/SMMinimalHiggsPhase.lean` proves this with no multiplet template, no bound on
+the count, and any colour group without 1- or 2-dimensional representations: at least 15
+Weyl fermions, and 15 forces colour dimension 3 and the SM hypercharge ratios. The bound
+is attained by SU(3) colour and also by SO(3) colour with vector quarks, so counting
+does not separate those two. Requiring quarks in a complex colour representation removes
+both the SO(3) twin and the two-colour theory and leaves the SU(3) triplet; alternatively
+SO(3) colour loses asymptotic freedom with two or more generations.
+
 ## 2. Can the 2.1×10⁻⁵ correction to α(0) = ln(5/3)/70 be derived?
 
 **Verdict: not inside the framework. Its own coupling story is falsified one step earlier.**
@@ -72,8 +85,94 @@ as **FALSIFIED-BY-DEFAULT**, as `ALPHA_GATE.md` specified.
 `inv_alpha_2_MZ := 4π + 19·39/(12π) ≈ 32.2` and reports "matches experiment to ~9%". SU(2)
 is asymptotically free, so running down from M_P *subtracts*: 4π − 19.66 ≈ −7.1, which is
 nonperturbative. `inv_alpha_2_MZ_pos` ("no Landau pole") proves positivity of the
-mis-signed expression. It compiles but does not establish the physical claim. Not edited
-yet, because downstream capstones import it.
+mis-signed expression. It compiles but does not establish the physical claim.
+
+**Fixed 2026-11-09.** `inv_alpha_2_MZ` now has the correct sign, `inv_alpha_2_MZ_pos` is
+replaced by `inv_alpha_2_MZ_neg`, and `inv_alpha_2_run_pole` / `inv_alpha_2_pole_before_MZ`
+place the one-loop pole at 48π²/19 ≈ 24.9 of the 39 e-foldings. No downstream module
+referenced the changed names.
+
+### Scale-independent obstruction and remaining sign repair (2026-11-10)
+
+[GaugeUnificationObstruction.lean](UnifiedTheory/LayerA/GaugeUnificationObstruction.lean)
+proves an exact obstruction for **every** common boundary value and scale under the
+one-loop SM model. Write `a_i = 1/alpha_i` in GUT normalization and
+`a_i = U + b_i T`, where `b = (41/10, -19/6, -7)` and
+`T = log(M/mu)/(2*pi)`. These are the conventions of
+[PDG 2025, Eq. (92.4)](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-guts.pdf).
+The theorem proves
+
+```
+one-loop compatibility  <=>  115 a1 - 333 a2 + 218 a3 = 0.
+```
+
+For the broad box `a1 in [58,60]`, `a2 in [29,30]`, `a3 in [8,9]`, that
+combination instead lies in `[-1576,-795]`. Exact rational arithmetic verifies
+that the inputs recorded in `unification_running_test.py` lie in this box.
+These intervals are explicit hypotheses, not derived data or confidence intervals.
+Moving the scale or common boundary cannot fix the mismatch in this model.
+
+If `a_i = U + b_i T + d_i`, the corrections must supply the same invariant.
+A uniform budget `|d_i| <= epsilon` requires `epsilon >= 265/222` (about 1.194
+inverse-alpha units); the bound is sharp for this box. A common correction of
+any size fails, and any interval containing all three corrections must have
+width at least `265/111` (about 2.387). These are necessary correction budgets,
+not a derivation or upper bound on threshold, higher-loop, or new-particle effects.
+The theorem does not rule out such effects or all possible unification models.
+
+The review also found an unfixed sign **and normalization** error in
+[CouplingUnification.lean](UnifiedTheory/LayerA/CouplingUnification.lean).
+For `beta(g) = -b0*g^3/(16*pi^2)`, infrared running gives
+`1/g^2 = 1/g0^2 - b0*N/(8*pi^2)`, not the old plus sign with denominator `2*pi`.
+The corrected SU(3) and SU(2) formal endpoints for `g0^2=1`, `N=39` are negative;
+their perturbative interpretation ends at an earlier pole. The new theorem
+`inverseCoupling_matches_fineStructure` checks exact agreement with the previously
+corrected `FineStructure.inv_alpha_2_MZ` after multiplication by `4*pi`.
+The downstream
+[SM/Einstein/Weyl synthesis](UnifiedTheory/Audit/KFCausalCurved4DSMEinsteinWeylYangMillsMasterSynthesis.lean)
+now records that failure and the corrected ordering; its old positive-coupling
+conclusions were removed. Historical checkpoint hashes are unchanged and cannot
+certify these revised statements.
+
+Reproduce the focused proof and axiom checks with:
+
+```sh
+lake build UnifiedTheory.LayerA.GaugeUnificationObstruction UnifiedTheory.Audit.KFCausalCurved4DSMEinsteinWeylYangMillsMasterSynthesis
+lake env lean scripts/CheckGaugeUnificationObstruction.lean
+```
+
+### Conditional two-loop continuation (2026-11-10)
+
+[TwoLoopGaugeUnificationObstruction.lean](UnifiedTheory/LayerA/TwoLoopGaugeUnificationObstruction.lean)
+uses the same two-loop gauge equations as `unification_running_test.py`, with only
+the top Yukawa retained in the gauge correction. It proves an obstruction for
+supplied differentiable trajectories, without replacing them by an affine ansatz.
+For `t = log(mu/M_Z)`, `a_i = 1/alpha_i`, and `q = y_t²`, the exact derivative of
+`I = 115 a1 - 333 a2 + 218 a3` is
+
+```
+I' = (-(1989/5) alpha1 + 651 alpha2 + 8652 alpha3)/(8 pi²)
+     + 132 q/(32 pi³).
+```
+
+If the whole trajectory has positive inverse couplings and stays in
+`0 <= alpha1 <= 1/20`, `0 <= alpha2 <= 1/25`, `0 <= alpha3 <= 1/8`, and
+`0 <= q <= 4`, Lean proves `|I'| <= 16`. The mean value theorem then gives
+`|I(T)-I(0)| <= 16 T`. For initial data in the broad electroweak box and
+`0 <= T <= 40`, this implies `I(T) <= -155`, excluding equal couplings throughout
+that logarithmic range. This is conditional on the supplied flow and its bounds:
+existence, invariance of the region, threshold effects, and omitted higher-loop
+terms are not proved. It does not exclude scales beyond the stated interval.
+
+Reproduce with `lake build UnifiedTheory.LayerA.TwoLoopGaugeUnificationObstruction`
+and `lake env lean scripts/CheckTwoLoopGaugeUnificationObstruction.lean`.
+
+The [verification record](data/gauge_unification_obstruction_verification.json)
+contains source hashes, 25 focused theorem axiom checks (standard axioms only),
+the fixed-boundary numerical reproduction, the two-loop diagnostic, and the
+separately tracked full-library build result. The 1,001-point two-loop sample
+matches the formal rate formula to floating-point tolerance and satisfies the
+region bounds at sampled points; this does not establish them between samples.
 
 ## 3. Pre-registered predictions checkable now
 
@@ -85,4 +184,10 @@ yet, because downstream capstones import it.
 
 PR1 (κ_λ) and PR4 (proton decay) have no data before HL-LHC / Hyper-K.
 Ω_b–Ω_c correlations were neglected, and the P-ACT-LB numbers are abstract-rounded.
-Redo PR3 with the full covariance before quoting it.
+PR3 redone 2026-11-09 with the correlation implied by Planck's own Table 2: in base ΛCDM
+ω_m = ω_b + ω_c + const, so the published σ(ω_m) fixes ρ(ω_b, ω_c). It is negative
+(≈ −0.70 for TT,TE,EE+lowE+lensing; −0.36 ± 0.08 with BAO), which widens the ratio's error.
+The pulls become **+1.4σ** (Planck18, rounding interval 1.3–1.8) and **+1.2σ** (Planck+BAO,
+1.17–1.24), down from the zero-correlation 1.8σ and 1.4σ quoted above. PR3 is currently
+compatible and not yet discriminating. See `scripts/pr3_baryon_dm_ratio_covariance.py` and
+`data/pr3_baryon_dm_ratio_covariance.json`. This uses rounded marginals, not the chains.

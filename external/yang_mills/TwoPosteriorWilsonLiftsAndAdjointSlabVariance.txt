@@ -1,0 +1,141 @@
+Two posterior Wilson lifts and the ordinary adjoint-slab variance
+
+Use the stationary homogeneous SU(2) Wilson process on a spatial
+three-torus of side N>=8, with b>=1 multiplying the real half-trace.
+P=exp(-aH) is its Perron-normalized transfer in L²(pi). For L>=4
+let B be the cubical complex T_N³ x [-L,L]. The record A consists of
+the adjoints of every spatial and temporal link of B, including the
+two boundary cuts. For a possibly complex gauge-invariant cut function
+g in L²(pi), assume invariance under all three flat spatial center
+twists. Put Y=g(X_0), V_g=E[Y | A], and define its large-amplitude cost
+
+ T_g(d)=sup{ int u |g|² dpi : 0<=u<=1, int u dpi<=d }.
+
+The following bound uses ordinary path L² with the stationary
+probability, so V_g is the optimal least-squares predictor with that
+record. Write k=max(1,floor(min(L,N)/8)), C0=48+3log12+3log9<63,
+and
+
+ d=min(1, 6 N³ 20^(2k-2)
+                  exp[k min(C0-b/8,4C0-b/2)]).
+
+Then
+
+ E|Y-V_g|² <= 2 <g, (I-P^(2L))(I+P^(2L))^(-1)g> + 2 T_g(d).
+                                                                      (1)
+
+In particular the first term is 2<g,tanh(aLH)g> and is bounded
+by 2aL<g,Hg> whenever the mean energy exists. Constants in (1)
+do not depend on the spatial volume or the sign of the source.
+
+1. Two draws from the stationary posterior
+
+Sample the actual adjoint record A. Conditional on A, draw U and U'
+independently from the conditional law of the ORIGINAL stationary
+slab. Each marginal is the original Wilson law. Explicitly, given
+representatives of the adjoints, the signs of a single draw have the
+Wilson weights in B with half spatial action at the two boundary cuts,
+multiplied by the two positive Perron factors at these cuts (in Haar
+transfer coordinates). The choice of representatives has no effect.
+Both copies carry these boundary factors. This point distinguishes
+this construction from the free comparison lift in section 1 of
+WholeNeutralWilsonCutsFromAdjointSlabsAndOccupationPressure.txt.
+For any square-integrable function, conditional independence gives
+
+       E|Y-V_g|² = (1/2) E|g(U_0)-g(U'_0)|².                        (2)
+
+Write the relative link sign as epsilon and the disagreement face
+cochain as D=d epsilon, over F_2. Join D faces contained in a common
+elementary three-cube. Let B_bad mean that a component meeting a
+spatial face of the middle cut has at least k faces. It then contains
+a connected subset S of precisely k faces through such a middle face
+(grow one face at a time). For that subset, s_p(U)+s_p(U')=2 on every
+face, where s=1-Re. At least one of the two ORIGINAL marginal actions
+on S is >=k. Equations (5)-(6) in the appendix of
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt give
+
+  E exp[(b/8)sum_S s_p] <= exp(C0 k),
+  E exp[(b/2)sum_S s_p] <= exp(4C0 k).
+
+The second estimate marks all four closed cells incident to each face.
+These infinite-time estimates first take the ordinary cylinder limit
+at fixed b,N and finite S; they allow mixed temporal and spatial
+faces. Markov's inequality gives twice the smaller single-marginal
+bound for each S. There are 3N³ middle spatial faces and at most
+20^(2k-2) connected sets of size k through a given one: the face has
+at most 20 neighbors and a depth-first tree walk uses 2k-2 steps.
+Thus Pr(B_bad)<=d. No independence of the two actions is used.
+
+2. A measure-preserving switch and the two outer cuts
+
+Each component of D is closed: a three-cube contains an even number
+of D faces, all in the same component if any are present. On the good
+event each component touching a middle face embeds in a coordinate
+four-box internal to B, with a cell margin and without spatial wrap.
+Indeed a step through a three-cube changes each face coordinate by at
+most one; the diameter, including face widths and a one-cell collar,
+is at most 2k+3 for a component of size <k. When k=1 there are no
+such components on the good event. The relative cohomology group
+H²(box,boundary;F_2) vanishes, hence the component has a primitive
+supported away from the outer cuts. Choose primitives deterministically
+from D and sum them to h. Multiply BOTH lift configurations by (-1)^h.
+The record, disagreement components and both copies' boundary values
+are fixed. On faces where d h=1 the two Wilson traces exchange.
+The joint conditional density and counting measure are therefore
+invariant. On the middle cut epsilon+h is closed. The switched middle
+cuts give g(U'_0), g(U_0) in exchanged order, since a closed spatial
+sign cochain acts by a vertex gauge and a flat center twist.
+
+For any scalar Z depending on the two RAW outer cuts of U, the switch
+then gives E[1_good |g(U'_0)-Z|²]=E[1_good |g(U_0)-Z|²].
+The good part of (2) is at most 2 E|g(U_0)-Z|². For its bad part use
+|y-y'|²/2<=|y|²+|y'|². In each marginal, the conditional probability
+of the bad event given the middle cut is between zero and one and
+integrates to at most d. Its weighted integral is at most T_g(d).
+
+For the asserted energy estimate take
+
+ v=P^L (I+P^(2L))^(-1) g,       Z=v(X_(-L))+v(X_L)
+
+in the U path. Stationarity and reversibility give its mean-square
+error as ||g||²-4 Re<g,P^L v>+2<v,(I+P^(2L))v>, precisely the form
+in (1) before the factor 2. The inverse is bounded on all of L²(pi),
+including constants. This proves (1).
+
+3. Relative heat and the scope of the amplitude cost
+
+At fixed physical side suppose N is comparable to 1/a, b is comparable
+to log(1/a), and take L=ceil(sqrt(b)). Then aL tends to zero and d is
+smaller than every power of a. Formula (1) applies uniformly to a
+family with ||g||=1, bounded mean physical energy and uniformly
+integrable squared amplitudes under its own pi. More quantitatively,
+for p>2, T_g(d)<=||g||_p² d^(1-2/p), so even a fixed polynomial
+growth of ||g||_p in 1/a can be paid here. Another direct bound is
+T_g(d)<=M²d+int_(|g|>M)|g|² dpi. All assertions also apply to
+late-prepared normalized states satisfying the indicated bounds.
+For instance, a uniformly bounded raw source with calibrated heat
+norm bounded away from zero has bounded amplitudes at that clock
+by the Markov L-infinity contraction.
+
+If the right side of (1) is epsilon and ||g||=1, then ||V_g||²
+is between 1-epsilon and 1. At any two times separated by j ticks
+use the same stationary path and the two translated records. Cauchy-
+Schwarz and stationarity give
+
+ | E[conjugate(V_g(A_0)) V_g(A_j)] - <g,P^j g> | <= 2 sqrt(epsilon).
+
+For j a in a bounded physical interval and mean energy <=E, Jensen
+gives <g,P^j g> >= exp(-jaE), yielding a relative estimate, also after
+normalizing V_g when epsilon tends to zero. This comparison requires
+neither disjoint records nor a Markov assumption on the adjoint law.
+It does not by itself resolve a loss as small as one fine time step.
+
+For arbitrary sequences of unit low-band states, (1) still contains
+T_g(d). A small stationary probability of a two-posterior event alone
+does not estimate its weight in such a state. When a disagreement
+occurs, the larger Wilson action may belong entirely to the other
+posterior copy. The signed one-arm operator estimate for an actual
+lift paired with a FREE lift does not eliminate this term for the two
+stationary posteriors. The quantitative ordinary-L² recovery proven
+here and a uniform lower bound on the interacting physical gap are
+separate questions.

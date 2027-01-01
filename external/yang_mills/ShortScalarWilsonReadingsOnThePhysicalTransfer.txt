@@ -1,0 +1,344 @@
+Short scalar Wilson readings retain the physical neutral transfer
+
+Work with the homogeneous, isotropic SU(2) Wilson action at b>0,
+on a periodic spatial N^3 lattice, N>=5, with probability Haar
+link measures. Along the physical meshes b=O(log N). The result
+is about a complete array of bounded-stencil readings, taken at
+every site of a cut. A bounded number of local probes on the
+entire cut would be a different assertion.
+
+1. What an exact spatial cut records
+
+At each x take two elementary plaquettes P_x,Q_x based there, in
+opposite quadrants of the spatial 12 plane, with no shared edge.
+Set L_x=(P_x,Q_x,P_x Q_x). For U=scalar(U)+Im(U) use the usual
+unit quaternion convention. Let B_x have as columns the imaginary
+vectors of the three loops. Its determinant is
+
+                det B_x = |Im(P_x) cross Im(Q_x)|^2.
+
+Changing the convention for the orientation of the quaternion
+coordinates changes only the common sign. The rank is three almost
+surely for product Haar, hence for all the finite Wilson cut laws.
+Indeed, conditional on all but one private edge in each plaquette,
+Haar gives two independent Haar plaquette variables, and finite
+Wilson cut densities are positive and absolutely continuous.
+
+Read the real parts of L_x^i and L_x^i L_x^j at each x, and at each
+nearest positive edge e=xy the real parts of
+
+                L_x^i U_e L_y^j U_e^(-1)      (1<=i,j<=3).
+
+Read also the real part of every elementary spatial plaquette.
+All are normalized fundamental traces of contractible closed words
+of length at most 18. From Re(AB)=Re(A)Re(B)-Im(A).Im(B) they give
+the on-site Gram G_x=B_x^T B_x and the edge matrix
+
+                   K_e=B_x^T Ad(U_e) B_y.
+
+Write S_x=G_x^(1/2) and O_x=B_x S_x^(-1) in SO(3). In these frames
+the adjoint link is exactly S_x^(-1) K_e S_y^(-1). If two generic
+cuts have the same readings, their adjoint links therefore agree
+after site rotations. Lift each rotation to SU(2). The remaining
+link disagreements are signs z_e in the center. Every face has
+nonzero real part almost surely; equality of its fundamental trace
+forces the product of the signs on its boundary to be +1. Such a
+flat sign assignment is a site-sign gauge transformation times one
+of the 2^3 spatial center twists. Conversely each twist fixes all the
+listed words. This identifies the fibers modulo null sets, and proves
+measurable recovery of every gauge- and center-invariant cut function.
+For example use compact gauge and center quotients, which are standard
+Borel spaces, and the Borel inverse of the injective reading map on
+the generic quotient. Energy, smoothness, and boundedness of the
+function are irrelevant for this exact statement.
+
+2. A uniform finite-precision estimate for the actual physical transfer
+
+Let K be the actual one-tick gauge-projected transfer kernel with its
+half magnetic weights on the two spatial cuts. Let h>0 and lambda be
+its normalized Perron function and eigenvalue. Denote its Doob
+transition by T, with density k(U,V)h(V)/(lambda h(U)) relative
+to spatial Haar and stationary probability pi=h^2 dHaar. T is
+self-adjoint and positive on L^2(pi). Gauge and center symmetries
+preserve h. For two cuts varying only their spatial links, the
+one-row log bound is
+
+ |log k(U,V)-log k(U',V)| <= C b sum_e dist(U_e,U'_e).            (1)
+
+Each changed edge affects four spatial prices in its cut and one
+temporal price in the integrand. The real part is Lipschitz in
+the group distance. The same pointwise ratio bound therefore holds
+after integrating all temporal gauge links. Symmetry gives (1) for
+the other endpoint, integration against h gives it for log h, and
+integration against k^(l-1) gives it at either end of k^l for l>=1.
+These statements are uniform in the unchanged cut and the length.
+
+Quantize every reading in section 1 into intervals of length <=delta
+(e.g. a uniform grid on [-1,1]). Add the per-site threshold bits
+det B_x>=eta and the per-plaquette bits |Re U_p|>=eta, 0<eta<1/4.
+Every bit is a local function of exactly the same trace readings.
+Write Pi for conditional expectation onto the array in L^2(pi).
+A bin is good when all its flags pass. Conditional on any prior cut,
+
+           Pr(next cut is bad) <= C N^3(1+b)^6 eta^(1/2).         (2)
+
+In fact in any next cut, condition also on every link but one or
+two specified links. By (1) the unnormalized row density, including
+the factor h(V), has log oscillation <=Cb per unit motion in each
+such link. Around a maximizer, a product of SU(2) balls of radius
+1/(1+b) has mass >=c(1+b)^(-3k), k=1,2, and the density drops by
+at most a constant factor there. Its normalized supremum relative
+to product Haar is therefore <=C(1+b)^(3k). For the disjoint private
+links of P,Q, fixing the rest sends Haar to independent Haar loops.
+Writing their vectors v,w, if |v cross w|<sqrt(eta), either
+|v|<eta^(1/4) or the projection of w perpendicular to v has length
+<eta^(1/4). Haar gives these events probabilities O(eta^(3/4))
+and O(eta^(1/2)), respectively. The latter uses the bounded density
+of the two-coordinate projection of S^3 onto its disk. One private
+edge of a face gives O(eta) for |Re U_p|<eta. The union bound over
+the cut proves (2), uniformly even under conditioning on the prior.
+
+In one good bin, for two cuts the Grams and edge K_e differ by
+O(delta) since all traces have modulus <=1. The norms of B_x are
+bounded, so det B_x>=eta implies sigma_min B_x>=c eta. The positive
+square-root difference is bounded by C delta/eta, for example by
+solving S DeltaS+DeltaS S'=DeltaG in the two eigenbases. Inverting
+costs another factor C/eta^2. The two reconstructed adjoint links
+then differ by O(delta/eta^4). Lift the relative site rotations
+and choose signs z_e so that the aligned links are within
+C delta/eta^4 in SU(2), using the local double cover uniformly on
+the compact group. Assume delta/eta^4 is sufficiently small compared
+with eta. Telescoping the four-edge words and comparing the measured
+real parts forces dz=+1. Indeed otherwise two real parts of modulus
+at least eta must be within delta of one another and within
+C delta/eta^4 of being opposite. Thus the two cuts have representatives
+modulo gauges and global center twists differing by O(delta/eta^4)
+in every link. From (1) their Doob row densities, in aligned gauges
+and twists, differ by a factor in [exp(-q),exp(q)] with
+
+                   q=C b N^3 delta/eta^4.                        (3)
+
+For gauge- and center-invariant f, on a good bin this gives
+|Tf(U')-Tf(U)|^2<=(exp(q)-1)^2 T|f|^2(U), by Cauchy-Schwarz.
+An allowed alignment of U' changes no Tf value. Integrate the
+conditional variance on good bins. On bad bins use Jensen and
+reversibility to get int_bad |Tf|^2 dpi <= sup_U T1_bad(U) ||f||^2.
+The bad-bin indicator is observed. Thus in the center-neutral
+physical Hilbert space,
+
+ ||(I-Pi)T||^2 <= (exp(q)-1)^2+C N^3(1+b)^6 sqrt(eta).          (4)
+
+Given A>0, choose eta=N^(-s) with s>4A+8 and choose delta=N^(-r)
+with r>max(5s+2, 4s+A+5). Along the matched logarithmic trajectory
+the right-hand side is O(N^(-2A)). Increasing the exponents absorbs
+the constant for N sufficiently large. Only O_A(log N) bits per
+fine site are required. Since T is self-adjoint,
+
+                    ||T-Pi T Pi|| <= 2 N^(-A).                   (5)
+
+The finite matrix on the observed array has entries equal to the
+genuine equilibrium probabilities to read the next bin given the
+present bin. Its powers are approximations: the observed process
+need not itself be Markov. For m ticks the power error is at most
+2m N^(-A). Min-max also bounds the error in ordered nonzero neutral
+eigenvalues by 2N^(-A), with zero extension of the finite matrix.
+Taking A>1 resolves the scale O(a) of a fixed physical mass on a
+fixed physical side. Evaluating or bounding these matrix eigenvalues
+uniformly as the number of bins grows is a separate dynamical step.
+
+For a particular f let u=T^m f be nonzero. Log convexity of the
+stationary spectral moments gives
+
+ ||(I-Pi)u||/||u|| <= N^(-A) (||f||/||T^m f||)^(1/m).          (6)
+
+For a state already in a fixed physical energy band the factor
+can instead be bounded by exp(aE) using the one-tick inverse on
+that band. For m of order 1/a the cost factor in (6) tends to
+one whenever log(||f||/||T^m f||)=o(1/a). In particular a fixed
+calibrated source of polynomial supremum and nonzero limiting
+physical norm meets this condition. This comparison retains the
+positive-time denominator.
+
+3. At matched period with the remote boundary still present
+
+On circumference 2L, L>=3, let X,Y be opposite cuts, and U,V the
+interior cuts at 1 and L-1. The exact joint density relative to
+four spatial Haar laws is proportional to
+
+       k(X,U) k^(L-2)(U,V) k(V,Y) k^L(Y,X).
+
+Write Dg=E[g(U,V)|X,Y] and use the true outer and inner marginal
+probabilities for the two norms. Read section 2's two arrays on X,Y.
+In addition pick the three coordinate winding loops W_i based at
+a fixed site, and read just three relative bits
+
+                 sign(Re W_i(X) Re W_i(Y)),      i=1,2,3.
+
+Include flags that the six winding real parts have modulus >=eta.
+The weak high-frequency conditioning of a single long loop does
+not enter here. Conditional on every other link, a private edge
+maps Haar to Haar W_i; the uniform one-link density comparison in
+section 2 therefore proves the same O((1+b)^3 eta) exception
+regardless of its length. For exact scalar readings, the three bits
+determine the relative cohomology class of the two recovered cuts.
+They consequently recover every gauge- and simultaneous-center-
+invariant two-cut function almost everywhere.
+
+For quantized data require C N delta/eta^4 < eta. This holds with
+the preceding exponents. Comparing the lifted loop traces around
+a winding circle costs at most C N delta/eta^4, so the relative bits
+ensure that a good-bin alignment uses the SAME center class on both
+cuts. After independent vertex gauges and one common center twist
+the aligned outer link arrays are close in every edge. The inner
+conditional density at these two boundary pairs has ratio between
+exp(-Cq) and exp(Cq): use (1) at the two one-step factors and in
+the denominator k^L(X,Y). The middle kernel is unchanged.
+In the reverse conditional law the X,Y density is proportional to
+k(U,X) k^L(X,Y) k(Y,V), so (1) at its endpoints gives the private
+link density bound (2) on both cuts, uniformly in U,V. The same
+conditional variance proof now gives, for every gauge-invariant g
+in the true inner marginal invariant under simultaneous center twists,
+
+       ||(I-Pi_pair)Dg||_(outer) <= N^(-A) ||g||_(inner).         (7)
+
+This is a contraction between two different measured spaces; it
+requires neither a Perron limit nor an absolute-energy restriction
+on either thermal index. If F is the actual center-neutral complete
+source on the inner arc with at least one empty tick at each end,
+let g be its conditional expectation in the inner bridge given U,V.
+Then Dg is exactly its function on the outer cut pair in the matched
+reflected Gram. In particular error relative to its true norm is
+bounded by N^(-A)||g||/||Dg|| whenever that norm is nonzero. Fixed
+primary sources, products, or smearings with polynomial cutoff
+supremum and positive limiting physical Gram satisfy this relative
+estimate to arbitrarily high inverse powers, at each fixed physical
+period. Simultaneous center invariance is essential for the three-bit
+form. Independently center-neutral cut functions need no winding bits.
+
+Consequently Haar randomization of unread spatial color frames can
+coexist with complete recovery of neutral physical sources from
+short scalar loop data. Passing to the quantized array retains the
+actual physical low-frequency channels in (4)-(7). The argument
+supplies no strict decay of these channels across an empty physical
+slab and establishes no continuum mass threshold.
+
+4. A finite full-thermal upper certificate including all center sectors
+
+There is a distinct finite matrix which also counts multiplicities
+in the physical heat trace. Use the raw positive transfer k, with
+probability Haar on the spatial cuts and the same normalization as
+in Z_t=Tr K^t. No Perron eigenfunction is needed to construct the
+matrix. Use the good bins of section 2, further split by the THREE
+INDIVIDUAL signs of Re W_i on each cut, and require all three
+|Re W_i|>=eta. The W_i wind once around each coordinate axis. These
+three nonlocal bits are needed because the trace here includes all
+spatial center sectors.
+
+The following conservative constants give explicit, finite tests.
+Use angular distance on SU(2), N>=5, delta>0, 0<eta<=1/4, and set
+
+     d_b = e (3 pi^3/8)(1+6b)^3,       u=2300 delta/eta^4,
+     p = 3 N^3 d_b^2 sqrt(eta) + 2(3N^3+3)d_b eta,
+     q = 9 b N^3 u.                                               (8)
+
+Require delta<=eta/4 and N u<=eta/4. In particular the constants
+apply to the original b=O(log N) trajectory. They can be used
+with arbitrary smaller positive delta or eta as needed.
+
+For the bad-cut estimate in a time circle of length t>=2, condition
+on all the other cuts. The density at x is proportional to k(v,x)
+k(x,w); for t=2 the same neighbor appears twice. Each endpoint of
+k has log-Lipschitz coefficient 3b per link: the four incident
+spatial faces carry half their coefficient at that boundary, and
+one temporal face carries its full coefficient before Haar gauge
+integration. Thus the conditional density has coefficient 6b per
+link. When conditioning further on all but j=1 or 2 private links,
+its supremum relative to product Haar is at most d_b^j. Indeed a
+ball of angular radius rho=(1+6b)^(-1)<=1 about a maximizing link
+has Haar volume >=8 rho^3/(3 pi^3) using sin t>=2t/pi. The product
+density on the j balls falls at most by a factor exp(j).
+
+For uniform Haar, Pr(|Im U|<v)<=2v^3 (two caps of radius asin v) and
+the perpendicular two-component probability used in (2) is exactly
+v^2. Also Pr(|Re U|<eta)<=2eta by the one-coordinate density.
+Thus each of the N^3 frame failures has probability at most
+3d_b^2 sqrt(eta), each of the 3N^3 face failures and three winding
+failures at most 2d_b eta. This proves the stated p uniformly in the
+other cuts. This estimate uses no translation or regularity of an
+input state and needs no stationarity limit.
+
+For the good-bin diameter, every 3-by-3 Gram or edge matrix differs
+by at most 9delta in operator norm, since each entry uses a product
+of two real parts minus another real part. Each B has norm <=sqrt(3),
+and sigma_min B>=eta/3. Consequently ||S-S'||<=(27/2)delta/eta,
+||S^(-1)-S'^(-1)||<=(243/2)delta/eta^3. The reconstructed adjoint
+link difference is at most 2268 delta/eta^4, by using ||K_e||<=3
+and ||S^(-1)||<=3/eta at both endpoints. The nearest sign lift has
+angular error at most (pi/4) times this adjoint operator norm,
+hence at most u. The face tests give a flat sign cocycle by the
+comparison in section 2. Winding comparisons cost <=Nu; since both
+real parts have the same observed sign and modulus >=eta, the flux
+of this flat cocycle is zero on each of the three cycles. Therefore
+two cuts in one good bin admit representatives differing by <=u on
+every link using vertex gauge transformations alone. As k is already
+gauge-projected, it is invariant under independent gauges at its two
+ends. Aligning either endpoint of k within a good bin changes log k
+by at most 3b(3N^3)u=q.
+
+Let v_i be the product-Haar volume of the i-th good bin, discarding
+zero-volume bins. Form the raw, real symmetric matrix
+
+   A_ij = (v_i v_j)^(-1/2) int_(i x j) k(x,y) dx dy
+        = sqrt(v_i v_j) average_(i x j) k(x,y).
+
+It has positive entries and is positive semidefinite: it is exactly
+the compression of the positive transfer K to the orthonormal Haar
+vectors 1_i/sqrt(v_i). In particular all its ordered eigenvalues
+are bounded by the corresponding true eigenvalues, with zeros
+adjoined, by min-max. Physical nonzero eigenvalues agree with the
+nonzero eigenvalues of the raw gauge-projected kernel on the full
+Haar space. There is no assumption on its center multiplicities.
+
+Put Z_A(t)=Tr A^t. Around any t-step closed path staying in the good
+bins, each factor k(x,y) is within exp(2q) of its bin-pair average
+in both directions. Summing over closed bin paths with the original
+Haar volumes compares their raw partition with Z_A(t) within
+exp(2tq). Meanwhile the union bound on the true circle gives good
+path probability at least 1-tp. Combining with compression gives,
+for integers t>=2 with tp<1,
+
+          Z_A(t) <= Z_t <= Z_A(t) exp(2tq)/(1-tp).               (9)
+
+In particular neither the error nor its logarithm contains the
+rank of A. The expansion over bin paths uses no Markov assumption
+about the observed equilibrium process.
+
+For an integer n>=2 set H=2log Z_n-log Z_(2n), H_A analogously,
+and x=Z_n/lambda_0(K)^n-1, x_A=Z_A(n)/lambda_0(A)^n-1. Provided
+np<1 and the good matrix is nonempty, the following are finite
+upper certificates:
+
+      H <= H_A + 4nq - 2log(1-np),
+      x <= exp(2nq)(1+x_A)/(1-np) - 1.                          (10)
+
+For the first inequality only the compression lower bound for
+Z_(2n) is needed. For the second use lambda_0(A)<=lambda_0(K).
+If desired, (9) and min-max also bound the normalized true thermal
+weight above rank A by [exp(2nq)/(1-np)-1](1+x_A). This follows
+by subtracting all the individual ordered finite contributions.
+
+On the rectangular seed geometry take N=2n at the same bare b.
+Either right-hand test in (10) suffices when respectively at most
+log((1+x_*)^2/(1+x_*^2)) or x_*, with x_*=23/2000, as in
+OneRectangularWilsonBoxUnderPartialSpatialEnlargement.txt.
+Arbitrarily high inverse-power errors over t of order N are
+available by taking eta and delta as sufficiently large inverse
+powers of N in (8); the number of measured bits per fine site
+remains O(log N). At any fixed regulator, the good classes and their
+indicators are semialgebraic in unit quaternion coordinates for
+rational grid data. Their Haar volumes and the kernel integrals are
+finite-dimensional integrals requiring certified enclosures when a
+numerical inequality is claimed. No such value or bound for the
+physical matched sequence of matrices is established here. The
+finite test preserves the full thermal entropy and the strict
+margin still required by the original physical-seed criterion.

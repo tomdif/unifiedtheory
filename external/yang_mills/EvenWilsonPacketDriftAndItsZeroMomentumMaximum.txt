@@ -1,0 +1,239 @@
+Even Wilson packet drift, its zero-momentum maximum, and the spatial force
+19 November 2026
+
+1. The actual finite-volume array
+
+Use the original homogeneous periodic SU(2) Wilson measure with action
+S=b sum_p (1-Re U_p), normalized fundamental real trace, b>0. First take
+an even Euclidean time circle large enough to contain a common time
+collar, then take its length to infinity at fixed spatial torus. This
+gives the stationary Wilson law. Spatial transfer and reflection below
+are applied before this limit. No charged or twisted boundary projector
+is inserted.
+
+Use the magnetic radial packets of RadialMagneticPacketsAgainstTheWholeWilsonExterior.txt
+sections 1-4. Their width is L=floor(b^(1/700)); the Haar variation is
+supported in a four-dimensional link box of radius C S0, S0=floor(b^(4/25)).
+Here and below constants enlarge this box to include its single-plaquette
+boundary collar. Use a sign Z taking values +/-1 at the gamma-reference
+median. For the conditional sign mean t given the exterior of its box,
+the original Wilson estimate, uniformly in the location, gives
+
+                    ||t||_2 <= C d_b,
+      d_b=L^3/S0+L^6 S0^2 log(2S0)/sqrt(b) <= C b^(-3/20).       (1)
+
+On spatial tori of sides D m_i take coarse cells indexed by
+x in product_i Z/m_i. Choose even D of order S0 with a sufficiently
+large constant. In each cell place eight reflected copies of one packet,
+at centers c_x+(epsilon_1 u,epsilon_2 u,epsilon_3 u), epsilon_i=+/-1.
+Choose integer u and D so all boxes and their collars are disjoint and
+strictly inside the coarse spatial cell, with at least one further
+lattice spacing between them. Reflections act on complete templates,
+including the paths, box and decision rule. Wilson coordinate reflection
+reverses every link with reversed orientation. Translation of the whole
+cell by D sites reproduces the pattern. One can choose D and the offsets
+compatible with a reflection-symmetric periodic guard when desired
+(e.g. D an even multiple of its period, which is o(S0)); only the true
+spatial cut is needed here. This exact periodic worst-momentum statement
+uses such translation-compatible tori, not an arbitrarily truncated grid.
+
+Let E be all links outside the union of the variation boxes. The Wilson
+conditional density inside is the product of the individual conditional
+densities. Each single-box conditional probability is a bounded local
+function of the links of its one-plaquette collar. These facts follow by
+grouping the actual Wilson plaquettes meeting each box; each such
+plaquette meets just one interior. Therefore t_(x,epsilon) is also the
+conditional mean given E. Its translates/reflections are exactly the
+ones furnished by the original conditional kernel. Set
+
+     O_x = sum_epsilon (Z_(x,epsilon)-E Z_(x,epsilon)),
+     T_x = sum_epsilon (t_(x,epsilon)-E Z_(x,epsilon)),
+     k = product_i m_i,          ||T_x||_2 <= C d_b.
+
+The individual O_x and T_x are real and even under reflection in each
+coordinate plane through their own center. In particular this argument
+concerns the reflection-even scalar array. It does not impose an
+artificial reflection symmetry on an arbitrary single rooted packet.
+
+For any complex coefficient vector w, conditioning the *actual* norm
+gives the exact identity
+
+     ||sum_x w_x O_x||_2^2 = A_b sum_x |w_x|^2
+                              + ||sum_x w_x T_x||_2^2,
+     A_b = sum_epsilon E(1-t_(0,epsilon)^2) >= 8(1-C d_b^2).     (2)
+
+This includes all off-diagonal correlations, including different cells
+at the same Euclidean time. Mean zero is understood on the true law.
+
+2. Which momentum can give the largest exterior prediction?
+
+For a coarse torus momentum p_i in (2pi/m_i)Z modulo 2pi put
+T(p)=sum_x exp(i p.x)T_x and lambda(p)=||T(p)||_2^2/k.
+In the finite original Wilson law,
+
+             0 <= lambda(p) <= lambda(0),       for every p.      (3)
+
+This is more specific than bounding the trace of the covariance. For
+a given coefficient norm its largest exterior prediction is attained
+by a spatially constant profile. The largest squared exterior-prediction
+fraction relative to the true source variance is attained there too:
+for each Fourier mode the fraction is lambda(p)/(A_b+lambda(p)) by
+(2); a general profile is a positive weighted mixture of its mode norms
+because spatial translation is unitary. Equality need not be unique.
+
+For the proof freeze two transverse phases, for instance p_2,p_3, and
+write A_h=sum_(x_2,x_3) exp(i(p_2 x_2+p_3 x_3))T_(h,x_2,x_3).
+For each nonzero cyclic separation r, reflect in the spatial midplane
+between the h and h+r coarse centers and its antipodal plane. The
+complete support of A_h is strictly on one side. Even D puts these
+midplanes on lattice sites. At fixed even Euclidean time circumference
+ordinary Wilson spatial reflection positivity gives
+
+        C(r)=E[conj(A_h) A_(h+r)] real and >=0.                    (4)
+
+The reflection is antilinear; it conjugates coefficients without
+reflecting the transverse coordinates. The centered expectation is
+already incorporated into each mark. C(0)=E|A_h|^2. Thus
+sum_r exp(i p_1 r) C(r)<=sum_r C(r). The same argument in the other
+two directions successively sets their phases to zero. This proves (3),
+and the stationary limit preserves it.
+
+3. Quantitative location of possible exceptional Fourier profiles
+
+The actual transfer representation gives the volume-uniform bound
+
+    lambda(p) <= C d_b^2 product_(i=1)^3
+                    min(m_i, 1/|sin(p_i/2)|),                     (5)
+
+where 1/0 is infinity. Thus a fixed coarse angle away from zero in
+each direction has O(d_b^2) drift power. More generally appreciable
+normalized recovery requires the product on the right to grow at least
+as d_b^(-2), up to the requested recovery level. At momentum zero the
+bound allows k d_b^2 and (3) identifies this case as the worst one.
+
+Here are the details behind (5), including the contact r=0. Regard the
+chosen spatial direction as transfer time. Place the support strictly
+inside a centered slab of D fine sites. Let K be the one-step unmarked
+positive Wilson transfer in this direction after gauge averaging, and
+B the D-step slab kernel with the bounded plane mark A_h. Common positive
+kernel normalizations cancel. The entire Euclidean time circle is now a
+transverse coordinate; the mark can depend on links at different ordinary
+times in its small collar. Since A_h is geometrically even, its marked
+kernel is complex symmetric in real boundary coordinates, by path
+reflection. The kernel marked with the conjugate is B*. Choose a real
+orthonormal eigenbasis for the real positive compact K. In this basis
+|B_ij|=|B_ji|. For 1<=r<=m_i-1, with Z=Tr K^(Dm_i),
+
+    C(r) = Z^(-1) Tr[B* K^((r-1)D) B K^((m_i-r-1)D)].           (6)
+
+Consequently C(r) is symmetric and nonincreasing from r=1 to the
+cyclic midpoint. Indeed each pair of eigenvalues contributes a
+nonnegative multiple of x^(r-1)y^(m_i-r-1)+y^(r-1)x^(m_i-r-1)
+where x,y>=0 are the corresponding eigenvalues of K^D. This is
+nonincreasing on the first half (also by a limit if either eigenvalue
+vanishes). The contact C(0) dominates C(1) by Cauchy-Schwarz and
+translation. For m_i=1 the directional factor is trivially 1. For
+m_i>=2, summation by parts on the cycle gives for nonzero p_i
+
+  |1-exp(i p_i)| |sum_r exp(i p_i r) C(r)|
+         <= sum_r |C(r)-C(r-1)| = 2(C(0)-min_r C(r)) <=2C(0).
+
+The trivial bound is m_i C(0). It follows that applying the phase sum
+in this axis costs at most m_i min(m_i,1/|sin(p_i/2)|) times the squared
+norm of the transverse sum at one fixed slice of this axis. At fixed
+coordinates in earlier axes the same transfer proof still applies in
+the next axis. Three applications, divided by k, prove (5). This
+estimate needs no independence of different exterior collars.
+
+For j>C'S0 outside the time collars let M be the actual stationary
+time transfer (the Doob version on the time-zero probability space).
+For u_p=O(p)/||O(p)||_2 and the normalized vacuum convention M=e^(-aH),
+
+   ||M^j u_p||_2^2 <= lambda(p)/(A_b+lambda(p)),
+   ||1_[0,E](H)u_p||_2 <= exp(ajE) sqrt(lambda(p)/(A_b+lambda(p))).
+
+Indeed conditioning onto the full cut at j projects onto a subspace of
+the common exterior, and gives the stationary transfer by time reversal.
+The first inequality controls the normalized heat from above. Its actual
+maximizer need not agree with that of the exterior predictor. On a
+continuum trajectory, fixed physical spatial momenta have coarse angles
+of order aD. The bound (5) gives no uniform infrared gain there, or at
+p=0. All these ratios use the original time-zero norm. Renormalizing
+after a fixed amount of physical heat changes the denominator.
+
+There is a literal survivor at finite cutoff for the packet itself.
+For sufficiently large finite b, (2) gives nonzero norm on every
+nonzero coefficient profile. The stationary transfer is injective as
+shown in section 4. Since the common exterior contains the future cut
+at j, its projection has strictly positive norm on each such profile.
+In particular lambda(0)>0. Exact subtraction of any number of
+interior Haar divergences cannot make the uniform raw scalar
+independent of the exterior. The argument gives no cutoff-uniform
+positive lower bound for lambda(0).
+
+4. What a local Haar control variate can remove
+
+For a divergence-free link variation V supported inside any one box and
+a regular F, exact Wilson Haar integration by parts gives
+
+             E[V F - F V S | exterior] = 0.                       (7)
+
+In particular its conditional mean also vanishes for the common exterior
+above. In the notation of the radial packet note let Q=|X|^2, choose the
+three rooted divergence-free variations V_i and the radial Stein field
+F_i(X) so that v div F-X.F=h(Q)-gamma_v(h). Before taking any norms
+there is the exact decomposition
+
+ h(Q)-gamma_v(h) = sum_i [V_i F_i(X)-F_i(X) V_i S]
+     +sum_ij [v delta_ij-V_i X_j] partial_j F_i(X)
+     +sum_i [V_i S-X_i] F_i(X).                                 (8)
+
+The first term has exactly zero exterior conditional expectation. The
+other two are the signed, action-dependent residuals, including the
+true noncommuting transport/Bianchi errors. Use (8) for smooth tests;
+the uniform conditional estimate (1) supplies the measurable threshold.
+Any linear combination of inside divergences leaves the conditional
+drift unchanged, whatever their number; this remains true with bounded
+exterior-measurable coefficients.
+
+For the particular proposed physical scalar there is an exact test of
+the surviving term. Write S=S_mag+S_el relative to the chosen time slice:
+S_mag uses spatial plaquettes of this slice, and the terms of S_el
+differentiated below are the temporal plaquettes incident on it. Let
+V=V_(e,i) be a fixed unit left-Haar derivative along a spatial link of
+this slice. Taking F=V S_mag in (7) yields
+
+ E[(V S_mag)^2 - V^2 S_mag | exterior]
+                  = -E[(V S_mag)(V S_el) | exterior].             (9)
+
+Here the exterior may contain every spacetime link except e, or any
+smaller sigma-field not reading e. Summing (9) inside a finite collection
+of varied links is legitimate for a common such exterior. The spatial
+observable after summing all three generators and all spatial links is
+gauge invariant; it is the genuine uniform scalar
+  A(U)=sum_e (|grad_e S_mag|^2-Delta_e S_mag).
+In the unit quaternion convention Delta_e Re U_p = -3 Re U_p on an
+incident plaquette. Therefore sum_e Delta_e S_mag=12b sum_p Re U_p,
+where each spatial face has four links. At the all-identity spatial cut
+all spatial forces vanish. They also vanish if exactly one spatial link
+is changed to -I. Four distinct spatial plaquettes then change real
+trace from +1 to -1, so A increases by exactly 96 b (side lengths >=4).
+The stationary spatial law has strictly positive density and A is
+continuous, proving positive variance at every such finite regulator.
+
+The physical Wilson one-step transfer is injective for b>0: multiplication
+by its spatial weights is invertible on each fixed finite torus, and
+each SU(2) coefficient of the product temporal convolution is strictly
+positive (in a spin-j link it is proportional to I_(2j+1)(b)>0).
+Restriction to the gauge-invariant subspace preserves injectivity.
+Consequently the centered A has strictly positive heat norm at every
+finite number of ticks. Equation (9) transports its separated signal
+into the mixed spatial-temporal force. The complete spacetime divergence
+is a contact term; its purely spatial part retains a true scalar matrix
+element. This strict finite-cutoff result supplies neither a size-uniform
+lower bound on its heat norm nor the exponential upper bound needed at
+fixed physical reference time.
+
+These are analytical finite-regulator results. The fully constructive
+scalar zero-momentum susceptibility, its physical heat ratio, and the
+Yang-Mills mass gap remain open here.

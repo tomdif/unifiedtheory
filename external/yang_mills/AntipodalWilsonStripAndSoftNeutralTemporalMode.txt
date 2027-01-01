@@ -1,0 +1,236 @@
+An antipodal Wilson strip with a soft neutral temporal mode
+19 November 2026. Pure SU(2) Wilson action with specified exterior pins.
+
+1. The conditional system and its readout
+
+Use four distinct lattice directions mu,x,y,t, with x periodic
+of length L and t Euclidean time. At one mu-coordinate leave free
+the two parallel mu-links at y=1,2 for EVERY x and t. Pin the
+other links. In particular all transverse connectors are identity.
+Pin the parallel mu-link at y=0 to e=1 at each x,t, and that at
+y=3 to -e. Allow space beyond both boundaries; there are no
+unintended periodic identifications in y or mu. Use even x and t
+tori in the finite-period argument. Both periods may be dyadic.
+Write q_z,r_z for the two unit quaternions at z=(x,t). Up to
+constants the conditional log density divided by b is
+
+  sum_(nearest unordered z,z') [q_z.q_z' + r_z.r_z']
+         + sum_z V(q_z,r_z),  V(q,r)=e.q+q.r-r.e.                 (1)
+
+Indeed a mu-x or mu-t plaquette involving a free link has exactly
+the neighboring free mu-link in its own layer, with identity
+transports. The three mu-y plaquettes per column give V. Each
+bond is counted once, and no other plaquette depends on a free
+link. All Haar measures on the free links are normalized. This is
+an actual four-dimensional Wilson conditional specification. The
+exterior is held fixed throughout time.
+
+Define the three-vector
+
+          m_z=(Im q_z+Im r_z)/sqrt(3),     g_t=L^(-1)sum_x m_(x,t).
+
+The effective law (1) is invariant under common O(3) rotations of
+the imaginary coordinates. To read one component as a gauge-invariant
+Wilson observable, place a fixed parallel mu-link equal to a unit
+imaginary quaternion i one layer farther out at y=-1. It belongs
+to no face touching a free link. For each free link close a path
+through that reference via the fixed transverse connectors on the
+two mu-end planes. Its normalized real trace is q.i or r.i,
+respectively. The corresponding spatially local sum reads m_z.i.
+This component is a gauge singlet of the original loop and an O(3)
+vector component of (1). Section 5 removes the noncentral pin and
+gives a diagonal O(3) scalar.
+
+2. Local length of the three-vector at weak coupling
+
+There is an exact identity rather than an assumed ordered phase:
+
+          3/2 - V(q,r) = |q-r-e|^2/2.                             (2)
+
+The minimum is attained at q=e/2+sqrt(3)n/2 and
+r=-e/2+sqrt(3)n/2 for every unit imaginary n. The complete
+nonnegative energy above the minimum is the sum of (2) over
+columns plus 1-q_z.q_z' and 1-r_z.r_z' for the planar neighbor
+bonds. Restrict every q,r to caps of radius 1/b about one common
+minimizing pair. For b>=2 their product Haar price is at most
+C LT log b in negative log probability, and on these caps the
+energy is at most C LT/b^2. The full partition in the nonnegative
+price convention is <=1. The secant inequality for convex log Z
+between b/2 and b therefore bounds the mean unscaled total price
+by C LT log(b)/b. Translation invariance gives
+
+                   E |q_z-r_z-e|^2 <= C log(b)/b
+
+uniformly in L,T. Put v=q-r-e. Then (q+r).e=-(q+r).v and
+|q+r|^2=4-|q-r|^2. Consequently
+
+    ||m_z|^2-1| <= (2|v|+5|v|^2)/3,
+    E|m_z|^2 = 1+O(sqrt(log(b)/b)).                               (3)
+
+This is a one-column expectation, sufficient for the Fourier sum.
+No uniform maximum over all columns is taken.
+
+3. Infrared bound and the two orders of limits
+
+Treat each entire pair S_z=(q_z,r_z) as one spin in R^8 with common
+single-site measure exp[b V(q,r)] dq dr. Formula (1) has scalar
+ferromagnetic nearest-neighbor coupling b S_z.S_z'. The support
+has constant squared norm two and is compact. The finite-torus
+Gaussian domination of Frohlich, Simon and Spencer applies to
+arbitrary common single-spin measures, including this b-dependent
+one at each fixed b. See section 2 of the original paper,
+https://math.caltech.edu/SimonPapers/65.pdf .
+
+In the squared-difference normalization the partition with
+(S_u-S_v) shifted by (h_u-h_v) on every bond is <= the partition
+with zero shift. Expanding and differentiating gives covariance
+at most b^(-1) Delta^+ on mean-zero coefficient arrays, with
+Delta the positive square-lattice graph Laplacian. Define the
+Fourier transform with normalization (LT)^(-1/2). The squared
+coefficient norm of each component of m_z as a linear readout
+of S_z is 2/3. Thus, for nonzero planar momentum,
+
+ E|mhat(k,l)|^2 <= 2/[b lambda(k,l)],
+          lambda(k,l)=4 sin^2(k/2)+4 sin^2(l/2).                  (4)
+
+Three components are included in this 2. By Parseval and
+translation invariance,
+
+   E|g_0|^2 >= E|m_0|^2 -(2/b) I_(L,T),
+   I_(L,T)=(LT)^(-1) sum_(k!=0,l) lambda(k,l)^(-1).              (5)
+
+When T tends to infinity at fixed L the time sum for k=2 pi n/L
+is 1/(2 sinh theta_n), where cosh theta_n=1+2 sin^2(pi n/L).
+Consequently
+
+ I_(L,infinity)=L^(-1) sum_(n=1)^(L-1)
+       [4 sin(pi n/L) sqrt(1+sin^2(pi n/L))]^(-1)
+             =(log L)/(2 pi)+O(1).
+
+For the last estimate subtract the two endpoint singularities
+1/(4 pi u), 1/(4 pi(1-u)) from the summand as a function of
+u=n/L. The residual is bounded on (0,1).
+
+The same leading term holds on matched periodic rectangles with
+T/L>=gamma>0. The finite time sum equals
+coth(T theta_n/2)/(2 sinh theta_n), by summing the periodic
+one-dimensional massive Green function (or the geometric Fourier
+series of [cosh theta-cos l]^(-1)). Since theta_n>=c min(n,L-n)/L,
+the excess after the n sum is at most
+C sum_(j>=1) [j(exp(c gamma j)-1)]^(-1), a finite gamma-dependent
+constant. In particular on b/log L -> c_G=11/(3 pi^2), (3)--(5)
+give in either order
+
+                  liminf E|g_0|^2 >= 1-3 pi/11 > 0.              (6)
+
+For a time increment n=0,...,T, the k=0 portion of (4) also gives
+
+ (1/2) E |g_n-g_0|^2
+   <= (1/(bL)) n(1-n/T).                                        (7)
+
+Indeed the left side is (LT)^(-1)sum_l(1-cos(nl))E|mhat(0,l)|^2.
+The zero l term is zero. The exact cycle-resistance identity is
+T^(-1)sum_(l!=0) (1-cos(nl))/[2(1-cos l)]=n(1-n/T)/2.
+It follows by writing (1-cos(nl))/(1-cos l) as the squared
+geometric sum and omitting its zero-frequency value n^2.
+Equations (6),(7) give g correlations tending to its equal-time
+variance in relative units whenever n=O(L). They include positive
+physical separation on a fixed matched circle and its antipode.
+
+4. A soft physical-clock mode, and its spatially local overlap
+
+At fixed L,b first take T to infinity. The time transfer of (1) is
+the positive kinetic kernel exp[b sum_x(q_x.q'_x+r_x.r'_x)] flanked
+by equal positive spatial and onsite half-weights. The kinetic
+factor is positive semidefinite, e.g. by the tensor power series
+of the dot-product exponential. The compact transfer has a strictly
+positive kernel and unique Perron vacuum. Let P be its stationary
+normalized Markov transfer and H_cond=-a^(-1)log P. Time-independent
+pins are used on every time slice.
+
+By O(3) invariance the real scalar g.i has zero mean and a third
+of the vector variance and Dirichlet loss. Combining (6) with (7)
+for n=1 gives, for all sufficiently fine members of the trajectory,
+
+      <g.i,(I-P)g.i>/Var(g.i) <= C/(bL).                         (8)
+
+Accordingly the bottom of its nonvacuum physical energy support is
+at most -a^(-1)log(1-C/(bL))<=C'/(abL). When aL->R>0 this tends
+to zero. More precisely the normalized squared spectral weight of
+g.i above fixed E>0 is <=C/[bL(1-exp(-aE))], which also tends to
+zero. The variational argument does not assert the same upper
+bound on the mean of the unbounded H_cond. The normalized g.i
+heat at n ticks is >=1-Cn/(bL) by positive spectral calculus.
+
+There is a spatially LOCAL contractible source with nonvanishing
+positive-time correlations here. Let F=m_(0,t).i and write
+C_loc(n)=E[m_(0,0).m_(0,n)], C_av(n)=E[g_0.g_n].
+The spatial average is the zero-momentum projection of the
+single-site reading. The transfer commutes with translations;
+every remaining squared momentum contribution to the autocorrelation
+is nonnegative. This also holds at finite period: its contribution
+for a Fourier observable B is proportional to
+Tr(K^(T-n) B^* K^n B)>=0. Thus C_loc(n)>=C_av(n), and O(3)
+invariance gives E[F_0 F_n]=C_loc(n)/3. For n=O(L) this is bounded
+below by a fixed positive constant on the specified trajectory.
+It remains bounded away from zero after taking the mesh limit at
+any fixed physical separation, in either stationary or matched
+order (with n<=T in the latter). The source's spatial Wilson path
+length is bounded independently of the mesh.
+
+5. Two strips and an explicitly scalar loop observable with only center pins
+
+On the same lattice choose a second pair of free y-layers separated
+from the first pair by at least two fixed parallel rows. Set its
+lower boundary axial links to +1 and upper to -1 as before. For
+example take the free pairs y=1,2 and y=6,7 and fixed boundaries
+0,3 and 5,8. Fix all transverse connectors to identity and use
+only center-valued parallel pins. No plaquette contains a free link
+from each pair, so the two interacting strip measures are EXACTLY
+independent for finite L,T as well as in their stationary limits.
+Their physically normalized time transfer is the tensor product.
+
+Read f_z=m_z^(1).m_z^(2), a scalar under simultaneous O(3) and
+a genuine gauge-invariant finite sum of contractible Wilson
+readings. Each summand is
+  Im q.Im r=Re(q r^(-1))-Re(q)Re(r),
+where q and r now belong to different strips. Use the fixed
+transverse paths on both mu-end planes to close the first loop;
+close each single-link trace through a fixed +1 reference axial
+link to implement the product. All these paths have fixed length,
+all pins are central, and the trace formula defines an invariant
+observable before evaluation at the stated pins. The independent
+strip rotations imply E f=0. Isotropy and independence give
+
+          E[f_(0,0) f_(0,n)] = C_loc(n)^2/3.                     (9)
+
+This is bounded below for n=O(L) by (6),(7). The collective scalar
+g_t^(1).g_t^(2) has normalized correlation [C_av(n)/C_av(0)]^2.
+It converges to one on every such positive physical clock, and
+its one-tick Rayleigh quotient is O(1/(bL)). Consequently even
+the diagonal spin-singlet sector has nonvacuum conditional
+spectral support approaching zero in physical units. The construction
+does not require selecting a noncentral color direction in the pins.
+
+6. What these pins can establish
+
+This rules out a lower physical energy bound uniform over arbitrary
+pins for a class of conditional transfers that includes these
+interacting strips. A positive uniform gap on individual conditioned
+worldlines does not extend by itself to all transverse couplings.
+In a limiting conditional theory the near-zero component may become
+an additional vacuum. The estimate is not a claim of a gapless
+excitation above the full limiting ground space.
+
+The antipodal boundary is costly in the homogeneous Wilson law:
+the three mu-y face prices in every column add to at least 3/2 by
+(2), for ALL choices of its two mobile links. If the two pinned
+endpoints after transverse transport are within chord delta of being
+antipodal, the same lower bound holds with error <=delta, by comparing
+the last unit-dot-product interaction. On homogeneous schedules with
+the usual E b(1-Re U_p)<=C local receipt, even Markov's inequality
+on the summed 3LT faces bounds the probability of this simultaneous
+near-antipodal boundary event by C/[b(3/2-delta)] for delta<3/2.
+No typical-exterior obstruction or source-weighted lower probability
+is required or asserted. In particular the construction leaves open
+the unconditioned four-dimensional SU(2) mass gap.

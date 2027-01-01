@@ -1,0 +1,286 @@
+GAUGE AVERAGING REMOVES THE FIXED-AXIS RESPONSE DIVERGENCE
+2026-11-14. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical calculation for the actual Wilson conditional law.
+
+1. What is strengthened
+StarOverlapAndResponse.txt constructed a family U(t) with all action
+forces<=2|t| and a fixed-axis conditional response beta sin(t)/2.
+It bounded the gauge-averaged response only at t=0. This note proves
+uniform control along the ENTIRE matched family, and gives its exact
+signed response after averaging. Section6 additionally proves a
+logarithmic-in-beta response bound on an open set of configurations.
+Section7 extends the estimate to smooth observables with a bound on
+their derivatives. No global variance estimate is claimed.
+
+Use the same periodic4^4 SU(2) lattice, S=sum_p(1-ReH_p), star vertex
+x=(1,0,0,0), and central background
+  z_(y,mu)=(-1)^[y_mu sum_(nu!=mu)y_nu], U_e=z_e 1.
+Change only e=((0,1,0,0);0) and f=((1,0,0,3);1) to
+  U_e(t)=z_e exp(-kt), U_f(t)=z_f exp(-kt).              (1)
+Let F=ReH_02(0,0,0,0). The derivative d_e means varying e alone by
+a further right multiplication exp(kh), with f fixed.
+
+2. The whole outgoing-block conditional law is unchanged
+Write the four outgoing links at x as U_(x,mu)=z_(x,mu) V_mu,
+allowing ARBITRARY V_mu in SU(2), not just a shared rotation.
+Among plaquettes meeting these outgoing links, e belongs only to
+p=((0,0,0,0);01), and f belongs only to q=((1,0,0,3);13).
+Both p and q use V_1. Their exact action contributions are
+  S_p=1-Re[V_1 exp(kt)],
+  S_q=1+Re[exp(-kt)V_1^-1]
+     =1+Re[V_1 exp(kt)].                               (2)
+Their sum is exactly2 for all V_1 and t. Every other plaquette meeting
+the outgoing block is unchanged. All remaining action terms are
+constant as functions of the block. Thus the normalized ACTUAL
+conditional law of the four outgoing links is identical for every t.
+In particular, all four outgoing action gradients vanish at U(t).
+This is an algebraic identity in the full block variables, not a
+quadratic approximation, an assumed product law, or a sampling claim.
+
+The outgoing five-axis circle from StarOverlapAndResponse.txt is
+  V_mu(alpha)=q_0(alpha) q_(mu+1)(alpha),
+  q_j(alpha)=cos(alpha)+n_j sin(alpha),                  (3)
+with independent uniform S2 axes. Its action and the observable F
+are therefore identical at U(t) and U(0), for every set of axes.
+Only the exterior derivative of the action changes with t.
+
+3. Exact signed response formula
+Put theta=2alpha, d_mu=n_0.n_(mu+1),
+  a_mu=(1-d_mu)/2, v_mu=(1+d_mu)/2.
+The real part of V_mu(alpha) is a_mu+v_mu cos(theta),
+and its imaginary part is
+  (n_0+n_(mu+1)) sin(theta)/2
+    +(n_0 cross n_(mu+1))(1-cos(theta))/2.              (4)
+Consequently F(alpha)=a_2+v_2 cos(theta), independently of t.
+
+The conditional potential is a+b cos(theta), with NO sine term.
+It has the same coefficient b as at the center:
+  b=(1/2)[sum_(i<j) s_i s_j n_i.n_j+n_0.H],
+  s=(-1,1,1,1), H=-3n_1+n_2+n_3+n_4.                  (5)
+Set R(u)=I_1(u)/I_0(u). Under this circle law,
+  Var(cos theta)=R'(beta b),
+  Cov(cos theta,sin theta)=0.                          (6)
+The first equality is insensitive to the sign of b because R' is even.
+
+Differentiating S_p after varying e alone gives the score
+  d_e S_p=Re[V_1 k exp(kt)]
+         =-sin(t) ReV_1-cos(t)(ImV_1).k.               (7)
+The other faces incident to e add only alpha-independent terms.
+Its cosine coefficient is therefore
+  b'_e=-sin(t) v_1+(cos(t)/2)(n_0 cross n_2).k.         (8)
+Since F does not use e, its direct e derivative is zero. The exact
+conditional response identity yields
+  d_e P_axes F(U(t))
+       =-beta v_2 b'_e R'(beta b).                     (9)
+
+In a simultaneous proper rotation of all five axes, b, v_1, and v_2
+are invariant, whereas n_0 cross n_2 rotates as a vector. Its average
+component along the fixed k direction vanishes. This gives the EXACT
+gauge-averaged identity
+  d_e Q_x F(U(t))=chi_beta sin(t),
+  chi_beta=beta E_axes[v_1 v_2 R'(beta b)] >=0.          (10)
+Here Q_x equals the averaged star update on GI functions. Differentiation
+under the finite-beta compact axis integral is justified by smoothness.
+
+4. Uniform bounds and comparison with the fixed-axis example
+The density of b under the five independent Haar axes is bounded by
+  C0=1/3.                                             (11)
+For completeness: conditional on the four outgoing axes, b is uniform
+on an interval of length |H|. Condition instead on n_2,n_3,n_4,
+and put Z=n_2+n_3+n_4, so |Z|<=3. The elementary spherical integral
+  E_(n uniform S2) 1/|r n+Z| =1/max(r,|Z|)
+gives E[1/|H| | Z]=1/3. To derive it, integrate
+(r^2+|Z|^2+2r|Z|s)^(-1/2) ds/2 over-1<=s<=1; the endpoints give
+[(r+|Z|)-|r-|Z||]/(2r|Z|). The zero-|Z| case follows by continuity.
+Thus E1/|H| is EXACTLY1/3, sharpening the earlier reciprocal-sum
+bound. This also proves integrability; the zero set has measure zero.
+
+As 0<=v_1 v_2<=1 and integral_R R'(u)du=2,
+  0<=chi_beta<=2C0=2/3,
+  |d_e Q_x F(U(t))|<=2C0 |sin t|                       (12)
+for every beta>0 and every real t. Beta=0 gives zero derivative.
+
+Even the absolute response BEFORE the signed axis cancellation obeys
+  E_axes |d_e P_axes F(U(t))| <=2C0.                    (13)
+Indeed the alpha-dependent part of the score comes from one plaquette,
+whose directional derivative has absolute value<=1. Hence its cosine
+coefficient has |b'_e|<=1; also |v_2|<=1. Apply(9) and(11).
+This does not bound the response for each individual axis choice.
+
+Along t=beta^(-3/4), beta>=1, the previous fixed k-axis example gives
+  d_e P_fixed F >=beta^(1/4)/4 ->infinity,
+while the actual signed averaged response satisfies
+  |d_e Q_x F| <=2C0 beta^(-3/4) ->0.                    (14)
+Thus the fixed-axis obstruction specifically fails as an obstruction
+to the gauge-averaged kernel, even along the same approaching family.
+
+5. The large-beta susceptibility has a finite limit
+The finiteness of chi_beta is not a finite-beta numerical observation.
+It also has a useful exact integral expression in the zero-temperature
+limit of this conditional calculation. Let the outgoing axes be fixed,
+  W=-n_1+n_2+n_3+n_4,
+  A=(|W|^2-4)/4, B=|H|/2, u=H/|H|.
+Then b=A+Bq, where q=n_0.u is uniform[-1,1]. Averaging v_1 v_2
+over the residual azimuth of n_0 gives
+  P(q)=(1/4)[1+q u.(n_2+n_3)
+       +q^2(u.n_2)(u.n_3)
+       +(1-q^2)/2 (n_2.n_3-(u.n_2)(u.n_3))].           (15)
+It is between0 and1 since it is an actual conditional average.
+For |A|<B put q0=-A/B. Since beta R'(beta b) tends to twice a unit
+point mass at b=0, conditional integration gives
+  chi_infinity=E_out[ (2/|H|) P(q0) 1_(|A|<B) ].       (16)
+The boundary |A|=B and H=0 have measure zero: the first is the zero
+set of a nonidentically-zero analytic function of the outgoing axes,
+and the second was treated above. The conditional integrals are
+bounded by2/|H|, an integrable bound. Dominated convergence therefore
+proves chi_beta ->chi_infinity. No unspecified interchange of limits
+or Gaussian replacement is used.
+
+Moreover chi_infinity>0. One interior example is
+  n_1=k, n_2=i, n_3=j, n_4=-i.
+Here A=-1/2, |H|=sqrt(10), q0=1/sqrt(10), and P(q0)=11/40>0.
+These inequalities persist on an open set of positive Haar measure.
+This strict positivity is qualitative; no numerical value is asserted.
+
+6. A full open-set extension, with a logarithmic coupling cost
+The following estimate applies to arbitrary configurations, under a
+specific nondegeneracy condition. For each outgoing link i at x let
+  a_i=sum_(p contains i and no other outgoing link at x) Re H_p.
+There are exactly three faces in this sum. Suppose for some i
+  |a_i|>=a_*>0.                                       (17)
+Then the cosine coefficient b of the actual five-axis orbit potential
+has an axis-distribution density bounded by1/a_*. The sine coefficient
+c need not vanish, and no small-force hypothesis is used.
+
+Proof. The six faces containing two outgoing links are independent of
+the common left factor q_0, by cyclic trace cancellation. Write the
+other twelve face contributions as -sum_i Re(q_0 U_i q_i B_i), up
+to an additive constant, where each B_i is its three-staple quaternion
+sum using only the exterior. In particular Re(U_i B_i)=a_i.
+Expanding q_0 and q_i gives
+  b=b_0(n_1,...,n_4)+n_0.v,
+  v=sum_i M_i n_(i+1),
+  M_i n=-(1/2) Im(U_i n B_i).                          (18)
+The imaginary-to-imaginary block of the real linear map z->U_i z B_i
+has singular values |B_i|, |B_i|, |Re(U_i B_i)|. Indeed the full4x4
+matrix is |B_i| times orthogonal, so the3x3 block times its transpose
+is |B_i|^2 I-v_i v_i^T, where v_i=Im(U_i B_i). Therefore
+  smallest singular value(M_i)=|a_i|/2.               (19)
+
+Conditional on the outgoing axes, n_0.v is uniform on an interval
+of length2|v|. Condition next on all outgoing axes except n_(i+1).
+If w is the sum of the other terms in v, then
+  |M_i n+w| >= (|a_i|/2)|n+M_i^-1 w|.
+The same spherical integral gives E_n1/|n+z|<=1 for every z. Hence
+  E_axes[1/(2|v|)]<=1/|a_i|<=1/a_*,                   (20)
+which bounds the density of b. No independence of b and c is asserted.
+
+Let F be a single plaquette trace which does not use an exterior link
+e outside the eight-link star. Along each curve,
+  F=f_0+w.(cos theta,sin theta), |w|<=1.
+Only one plaquette containing x can use e. The alpha-dependent part
+of its unit-direction score similarly has a coefficient vector z with
+|z|<=1; other incident faces add only constants. With r=sqrt(b^2+c^2)
+and kappa=beta r, the covariance matrix of (cos theta,sin theta),
+in its radial/tangential frame, has eigenvalues
+  R'(kappa), R(kappa)/kappa.                           (21)
+The circle gap>=1 proved in CutRotationGap.txt, applied to cos theta, proves
+  R'(kappa)<=E sin^2 theta=R(kappa)/kappa.
+Also R(kappa)<=1 and R(kappa)/kappa=E sin^2 theta<=1.
+The formulas extend continuously at kappa=0. It follows that
+  |d_e P_axes F|<=beta ||Cov||
+       <=min(beta,1/r)<=min(beta,1/|b|).               (22)
+Zero denominators in this bound mean+infinity before taking the min.
+
+A random variable with density<=1/a_* satisfies
+  Pr(|b|<1/s)<=min(1,2/(a_* s)).
+The layer-cake identity and(22) now give the uniform bound
+  E_axes |d_e P_axes F| <= L(beta,a_*),
+  |d_e Q_x F| <= L(beta,a_*),                          (23)
+  L(beta,a)= beta,                         beta<=2/a;
+             (2/a)[1+log(a beta/2)],       beta>2/a.
+This controls the actual conditional derivative, including arbitrary
+correlations of b,c,w,z. No Gaussian law is substituted.
+
+For the central configuration, the direction0 external faces all have
+trace+1. Any open neighborhood where their trace sum stays>2 satisfies
+(17) with a_*=2. Then(23) is at most1+log beta for beta>=1. The same
+condition holds near the all-positive flat field. Thus this is a
+genuine open-set estimate, as distinct from the matched family alone.
+It is uniform in volume but NOT uniform in beta, and applies only to
+the stated plaquette observables and unit exterior derivatives.
+
+7. Extension to smooth observables in a Lipschitz norm
+The same logarithmic estimate can control general smooth F, at the
+cost of a supremum derivative norm. This is not an L2 variance bound.
+Let L_F bound |dF/dtheta| along all the outgoing five-axis circles at
+the configuration in question. The following circle estimate suffices:
+  Var_nu(F)<=pi^2 L_F^2 min(1,1/kappa),                 (24)
+for density proportional to exp(kappa cos(theta-theta0)). At kappa=0
+the minimum in(24) is interpreted as1.
+
+To prove it, measure signed distance theta-theta0 in[-pi,pi] and use
+Var(F)<=E|F-F(theta0)|^2<=L_F^2 E|theta-theta0|^2.
+For kappa<=1 the last moment is at most pi^2. For kappa>=1,
+  2 theta^2/pi^2 <=1-cos theta<=theta^2/2.
+The unnormalized second moment is at most
+  integral_R theta^2 exp(-2kappa theta^2/pi^2)dtheta
+       =pi^(7/2)/(2^(5/2) kappa^(3/2)),
+whereas the normalization is at least2 exp(-1/2)/sqrt(kappa), by
+integrating over |theta|<=1/sqrt(kappa). Their ratio is at most
+pi^2/kappa, since e pi^3<128. This proves(24) without a harmonic
+restriction on F.
+
+Let d_e be a unit exterior derivative and let k_e count the plaquettes
+containing e which also meet the outgoing block. For e outside that
+block, k_e is at most3: it is3 for an incoming link at x, at most1
+outside the full star, and0 if it does not interact. The score vector
+now has norm at most k_e. By(21), its variance is at most
+k_e^2 min(1,1/kappa). Cauchy--Schwarz with(24) gives
+  beta |Cov_circle(F,d_e S)|
+       <=pi L_F k_e min(beta,1/r).                     (25)
+Consequently, at any configuration satisfying(17),
+  |d_e Q_x F-Q_x(d_e F)|
+       <=pi L_F k_e L(beta,a_*).                       (26)
+This is a response commutator estimate for every smooth F. For GI F,
+it applies to the original gauge-averaged star operator as well.
+
+The curve speed in the four-link product metric is at most2 in the
+theta coordinate: each of four links has speed<=1. Thus one can take
+  L_F=2 sup_(four-link block) |grad_out F|.             (27)
+The supremum holds the exterior fixed but ranges over all four-link
+values. It is deliberately not replaced by an L2 gradient average.
+The result is therefore a genuine local Lipschitz response estimate,
+with logarithmic beta cost and a stated configuration-domain condition.
+
+8. Remaining obstruction to the physical goal
+The matched family preserves the full conditional block law. A generic
+perturbation will not: the sine coefficient can reappear, and the
+covariance has a transverse contribution. Section6 bounds that response
+logarithmically when(17) holds; it does not remove the logarithm or
+cover the degeneracy set a_0=...=a_3=0. Section7 handles smooth GI
+observables in a supremum-derivative norm, but gives neither a strict
+global contraction nor an L2 joint-variance inequality. Its local
+constants cannot simply be summed and declared smaller than one.
+
+The missing global star-update gap at the required cutoff scaling
+remains open. These calculations remove a proposed obstruction to one
+candidate mechanism; they do not establish that mechanism globally.
+The granted Yang--Mills construction is not being reintroduced as a
+blocker. No physical mass-gap proof or Lean verification is claimed.
+
+Verification is in scripts/probe_yang_mills_averaged_star_response.py.
+The arbitrary-block cancellations, exact score and circle coefficients,
+proper-rotation cancellation, conditional azimuth polynomial, positive
+interior example, general coefficient singular values, spherical
+integral, logarithmic layer-cake bound, and general circle-moment estimate
+are checked against Wilson/quaternion
+calculations. These finite checks support the analytical identities;
+they are not used to infer uniformity or a mass gap.
+
+Follow-up: IntegratedStarResponse.txt removes the configuration-domain
+restriction using the pairwise plaquette coefficient matrices. It proves
+global axis density<=pi/2, an actual Wilson L2 response estimate, and a
+second gradient-energy estimate with linear beta cost. Supremum
+derivatives are no longer needed for those estimates. Global centered
+variance and the physical mass gap are still uncontrolled.

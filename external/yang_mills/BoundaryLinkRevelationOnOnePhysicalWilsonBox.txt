@@ -1,0 +1,838 @@
+Boundary-link revelation on one physical Wilson box
+20 November 2026
+
+1. The opposite-cut experiment and a sufficient finite-volume test
+
+Use the homogeneous isotropic SU(2) Wilson action, probability Haar,
+and its gauge-projected transfer K on the periodic N^3 spatial box.
+Take even temporal circumference n>=4. Let A=K^(n/2), Z=Tr K^n,
+rho=K^n/Z, R=Tr rho^2 and H=-log R. K has its usual real positive
+kernel. On the original n-period torus the cut marginal pi and the
+law mu_x of the antipodal cut given boundary x have Haar densities
+
+        pi(x)=K^n(x,x)/Z,       mu_x(z)=A(x,z)^2/K^n(x,x).
+
+Take two independent boundaries x,y from this actual marginal. If
+Aff is probability Hellinger affinity and TV is in [0,1], then
+
+ R = E Aff(mu_x,mu_y)^2,
+ 1-sqrt(R) <= E TV(mu_x,mu_y) <= sqrt(1-R).                      (1)
+
+The positive square root of mu_x is the unit vector u_x=A(x,.) /
+sqrt(K^n(x,x)). Its overlap with u_y is K^n(x,y) divided by the
+geometric mean of the two diagonal entries. Integration proves the
+identity. Use 1-TV<=Aff<=sqrt(1-TV^2) and
+Cauchy-Schwarz for the two inequalities. All three complete walls
+may be taken modulo site gauges. Independent gauge invariance of
+the transfer in both arguments removes the unused frame variables.
+
+In particular, on the SINGLE geometry N=2n, an upper bound
+
+          E TV(mu_x,mu_y) <= 1-exp(-0.025)                         (2)
+
+implies H<=0.05. The one-site enlargement theorem in
+ContinuousWilsonBoxDilationAndTheSingletThermalStressTest.txt gives,
+for n>=4000, at the same bare coupling and every integer N'>=2n,
+
+        lambda_exc(T_N') <= exp[-d_n/n],
+        d_n=exp[-1/(n-1)] [log(1/H)-2.9] > 0.                      (3)
+
+Here T_N' is the true Perron-normalized transfer. If (2) holds at
+one fixed physical side along a sequence an->s>0, (3) gives a uniform
+physical lower bound tending to at least (log 20-2.9)/s on that
+sequence. The continuum application requires the same existence and
+source convergence as the enlargement theorem. In (2) the boundary
+decision is made by an observer who knows both independently sampled
+candidate walls and sees one opposite cut. Its Bayes success rate,
+for equally likely candidates, is (1+E TV)/2. A classifier of limited
+capacity provides a lower bound on that success rate.
+
+There is a converse diagnostic for a hypothetical gapless physical
+limit. Assume the given mesh sequence and its subsequences have the
+same nontrivial continuum theory and the source passage for (3). At
+each fixed s>0 its matched rectangles must satisfy
+
+ liminf_(an->s) H >= 0.05,
+ liminf_(an->s) E TV(mu_x,mu_y) >= 1-exp(-0.025).
+
+Otherwise a subsequence with H bounded strictly below 0.05 would
+give a positive limiting mass by (3). In fact infinitely many H<=0.05
+on one such sequence already suffice for that contradiction. Thus the
+optimal two-candidate decision must retain a fixed positive advantage
+at every physical side in a gapless limit. This consequence applies to
+the complete opposite wall with the candidate walls given to the observer.
+
+2. An exact decomposition using ordinary conditional Wilson boundaries
+
+Put J_x=|u_x><u_x| in the Hilbert space of Hilbert-Schmidt operators on
+cut Haar L2. It has norm one, and E_pi J_x=rho by the transfer product.
+Choose any finite spatial partition of the boundary links into M
+records, such as geometric patches or the individual fine links. Given
+a subset S of records put J_S=E[J_X | X_S] under pi and r_S=E||J_S||^2.
+Completing two boundaries independently from pi given their shared
+retained records gives r_S as the expectation of Aff(mu_x,mu_y)^2.
+Thus the observations and all conditional completions have their original
+Wilson laws. The endpoints are r_empty=R and r_all=1.
+
+Let S_theta retain each record independently with probability theta,
+independently of the field, and write r(theta)=E_S r_S. The following
+identity holds without independence between any of the Wilson links:
+
+  1-R = integral_0^1 sum_i E_S E_pi ||J_(S+i)-J_S||^2 dtheta,       (4)
+
+where for term i the Bernoulli subset runs over all records except i.
+Indeed (4) integrates the derivative of the multiaffine Bernoulli
+polynomial r(theta). For nested records the difference r_(S+i)-r_S is
+the squared conditional-expectation increment by Hilbert orthogonality.
+On a cubic spatial torus with individual links the sum is exactly 3N^3
+times the mean contribution of one uniformly chosen link. With large
+physical patches it is the sum of the patch contributions. Thus (3)
+also follows when the right side of (4) is <=1-exp(-0.05) on that box.
+
+For a spectral expression, take a countable orthonormal basis f_j of
+L2(pi;X_(S+i)) minus its closed subspace L2(pi;X_S), i.e. the
+orthogonal complement within the former space. Then
+
+ r_(S+i)-r_S = sum_j ||A M_(f_j) A||_HS^2 / Z^2
+             = R sum_j E_(2n)[conj(f_j(X_0)) f_j(X_n)].            (5)
+
+Conjugating the chosen basis is harmless. M_f is multiplication, with
+the gauge projection understood inside A. Basis functions can be taken
+bounded by Gram-Schmidt on bounded conditional differences; more
+generally use L2(pi) completion. To prove the first identity, expand
+the Hilbert-valued conditional increment in that basis and use
+E_pi[f(X)J_X]=A M_f A/Z. The second equality is the positive doubled
+Wilson trace by cyclicity. The functions have conditional mean zero
+in the n-period law; their two-point values use the 2n-period law and
+can include a shifted mean in that law. Formula (5) preserves that
+distinction. A large value for a single trial f gives only a lower
+bound for the complete sum needed in (4).
+
+3. Trees carry no information and the first coefficient is positive
+
+For subsets of individual links, repeatedly strip vertices of degree
+one and their incident edges. The conditional J_S is a function of
+the resulting graph's links alone. Indeed a site gauge at the leaf
+varies its retained edge transitively and fixes every other surviving
+edge. The full Wilson marginal and J_X are invariant, so the conditional
+function omits this edge. This argument can also be performed by Haar
+averaging to choose an invariant version. It iterates. In particular
+r_S=R for every forest. If the core is one elementary square p then
+the only invariant of its four SU(2) links is the conjugacy class of
+its holonomy, equivalently its half-trace tau(U_p).
+
+For even N>=8 the fine spatial graph is bipartite, and all its
+four-cycles are individual plaquettes. In a set of at most five edges
+any cycle has length four, and an extra edge outside that square
+has no effect by leaf stripping. Two different unit squares cannot
+fit into five edges. At this fixed finite box it follows that
+
+ r(theta)=R+theta^4 sum_p d_p+O_N(theta^6),
+ d_p=E||E[J_X|tau(U_p)]-rho||_HS^2 > 0        (b>0).               (6)
+
+For example subtract sum_p d_p 1_{p subset S} in the Bernoulli
+expectation. The remainder vanishes whenever |S|<=5, and is bounded
+at fixed N. No counting of trees introduces a fifth-order correction.
+For any nonconstant bounded scalar f of the plaquette trace centered
+under pi, (5) or Hilbert Cauchy-Schwarz gives
+
+          d_p >= R E_(2n)[conj(f(X_0)) f(X_n)] / Var_pi f > 0.       (7)
+
+For the strict inequality note that the Wilson transfer at b>0 is
+injective on the gauge-invariant subspace: its kinetic character
+multipliers are positive and the magnetic multiplier is bounded above
+and below at finite volume. The range of A is dense there. Therefore
+A M_f A=0 would imply M_f=0 on this space, contradicting nonzero f.
+The trace of the indicated separated two-point measurement supplies
+a positive first term. Higher conditional cycle contributions are
+still present at a general coupling.
+
+4. The full response curve in the strong-coupling limit
+
+At fixed even N>=8 and even n>=4, put V=N^3. For the true homogeneous
+Wilson law, as b decreases to zero,
+
+ r(theta)-R = 6 V (b/4)^(4n) theta^4 + o_((N,n))(b^(4n)),
+ 1-R        = 6 V (b/4)^(4n)         + o_((N,n))(b^(4n)).           (8)
+
+The first remainder is uniform for 0<=theta<=1. After dividing by
+1-R, the derivative of r(theta) converges uniformly to 4 theta^3 as
+well. Thus completing elementary squares accounts for the entire
+leading response, even when the random set is dense.
+
+Here is a transfer proof. Use normalized electric convolution C and
+magnetic half-weight w, so K=w C w up to an irrelevant scalar. Put
+q=(I_2(b)/I_1(b))^4 ~ (b/4)^4. On the invariant Haar space,
+
+ C=P_1+q P_4+O_(trace norm,N)(b^6),
+
+where P_1 is the projection on constants and P_4 on the 3V orthonormal
+fundamental plaquette characters chi_p=Tr U_p. An occupied edge in a
+gauge-invariant spin network cannot have a degree-one endpoint.
+The least total nonzero doubled spin is four, attained precisely by
+one elementary square with four fundamental labels; five is excluded
+by parity on a bipartite torus. The sum of the remaining kinetic
+eigenvalues is O_N(b^6): the multiplier at labels l is bounded by
+product_e (b/2)^(l_e)/(l_e+1)! with multiplicities at most
+product_e (l_e+1)^2, giving a summable series at fixed volume. This is
+also the elementary cluster used in TransversePlaquetteMotionInIsotropicWilsonHeat.txt.
+
+Since w=1+O_N(b) uniformly, K differs in trace norm by O_N(b q) from
+||w||^2 P_w + q P4', where P_w projects onto w and P4' is the projection
+onto (I-P_w) ran(P_4). At fixed rank P4'=P_4+O_N(b) in trace norm.
+Min-max and the isolated cluster projection (or its resolvent on a
+circle of radius q/2) give one Perron eigenvalue lambda_0=1+O_N(b),
+3V eigenvalues q(1+O_N(b)) with cluster projection P_4+O_N(b), and
+a remaining positive tail with trace O_N(b q). The last statement
+follows by testing the min-max sum of all eigenvalues beyond 1+3V
+against the complement of P_w+P4'. The normalized Perron vector h
+converges uniformly to 1 by its equation, since K has a kernel tending
+uniformly to 1 at fixed N. With delta=(b/4)^(2n), these facts give
+
+        (K/lambda_0)^(n/2) = |h><h| + delta [P_4+o_HS(1)].          (9)
+
+In a row of this operator write h(x)h+delta v_x. Here v_x is orthogonal
+to h and tends in L2(dx;L2(dz)) to v_0(x)=sum_p chi_p(x)chi_p(.).
+The cut law pi tends uniformly to density one, because the fixed power
+of K has kernel tending uniformly to one. Normalizing the row and
+forming its rank-one projection as before yields
+
+ (J_x-|h><h|)/delta -> |1><v_0(x)|+|v_0(x)><1| in L2(pi;HS).
+
+One direct justification uses convergence in probability of the row
+expansion and uniform integrability: the squared HS norm on the left
+times pi(x) is 2||v_x||^2/Tr[(K/lambda_0)^n]. Its integral densities
+are uniformly integrable by the strong L2 convergence of v_x. The
+same limit holds after subtracting rho since the displayed limit
+has Haar mean zero. Conditional expectations for any fixed subset of
+edges converge to Haar conditional expectations: for bounded readings
+this follows from uniform convergence of the densities, and truncation
+uses the uniform L2 comparison. Under Haar, E[chi_p | X_S] equals
+chi_p if all four edges belong to S and zero otherwise. Orthogonality
+of the plaquette characters gives
+
+       r_S-R = 2 delta^2 number_of_squares_in(S) + o_((N,n))(delta^2).
+
+There are finitely many subsets at this fixed box. Average the finite
+Bernoulli polynomial and, if desired, its derivative to prove (8).
+
+The weak-coupling, fixed-geometry Wilson shape asymptotic reviewed in
+SeparatedWilsonActionAtTheEntropyCrossing.txt gives H tending to
+infinity as b tends to infinity at fixed N,n. By (1), a typical
+pair of boundaries then becomes distinguishable at the opposite cut
+in mean TV; the Bayes success rate tends to one. Neither fixed-geometry
+limit controls the matched n proportional to 1/a sequence. Proving
+the bound in (2) or the integrated response bound (4) on that physical
+sequence would be needed for an unconditional conclusion from (3).
+
+5. Separating the exact contribution of spatial center charge
+
+On the same box let G=(Z/2)^3 act on cut links by the three spatial
+center seams. Write U_g for its Haar unitary. The group preserves K,
+commutes with all transfer powers, and preserves pi. Let Y be the
+full wall modulo G and site gauges. For a lift x define
+
+ l_g(x)=K^n(x,gx)/K^n(x,x),
+ z_g=E_pi l_g=Tr(U_g K^n)/Z,
+ p_e=Tr(P_e rho),   P_e=(1/8) sum_g (-1)^(e.g) U_g.
+
+The seven nontrivial z_g are temporal Wilson twist partition ratios.
+They are strictly positive, and l_g<=1 by Cauchy-Schwarz on the
+half-transfer rows and center symmetry of the diagonal. Conditioning
+J_X on Y averages its eight unitary conjugates uniformly, even if an
+orbit has a stabilizer. Their HS inner products are the squares of the
+corresponding row overlaps. Therefore, for r_Y=E||E[J_X|Y]||_HS^2,
+
+ r_Y=(1/8) sum_g E_pi l_g^2,
+ p_ch <= 1-r_Y <= 1-sum_e p_e^2 <= 2 p_ch-p_ch^2,                (10)
+
+where p_ch=1-p_0 is the thermal probability of nontrivial electric
+flux at clock n. Indeed l_g^2<=l_g, Jensen gives E l_g^2>=z_g^2,
+and finite Fourier Parseval gives (1/8) sum z_g^2=sum_e p_e^2.
+The identity (1/8) sum z_g=p_0 completes both bounds.
+
+This splits the impurity exactly: 1-R=(1-r_Y)+(r_Y-R). Eight twist
+readings control the first piece within a factor of two. The second
+piece is precisely the variance of the actual center-invariant boundary
+predictor E[J_X|Y]. It still requires an estimate. In particular the
+finite-box condition r_Y-R+1-sum_e p_e^2<=1-exp(-0.05) suffices in
+(3). There is no requirement that electric-sector weights vanish at a
+given cutoff. Information in one invariant probe is bounded by r_Y-R.
+
+Here Y itself is recoverable almost surely from finitely many spatially
+contractible Wilson traces. Fix a tree gauge. Let g_j run over its
+based chord holonomies. Choose two based plaquettes A,B with disjoint
+private edges and fixed stems avoiding these edges. Their imaginary
+vectors are noncollinear almost surely, by product Haar and the strictly
+positive finite-coupling density. The three traces of A,B,AB fix their
+joint conjugacy class: they determine their real parts and the Gram
+matrix of their imaginary vectors. Once this frame is aligned, I,A,B,AB
+are a basis of the real quaternion algebra. For C=A,B read the four
+traces Tr(D g_j C g_j^(-1)) with D in this basis. Each word is spatially
+contractible, even if g_j has winding. The trace pairing on quaternions
+is nondegenerate, so these readings determine g_j C g_j^(-1). The
+common centralizer of A and B is the center; thus each g_j is known
+up to sign. Include the traces of all elementary plaquettes. They
+are almost surely nonzero; their equality between two candidate lifts
+forces the edge-sign difference to have zero face coboundary. On the
+spatial torus its class modulo vertex signs is one of the eight G
+seams. Conversely these seams preserve every contractible loop. This
+establishes the assertion, with O(N^3) readings and potentially long
+paths. It does not equate jointly recorded loops with independent
+samples of their individual marginal distributions.
+
+At fixed geometry and b tending to infinity nontrivial temporal twists
+satisfy z_g->0. The single-plane twisted flat-connection estimate and
+axis erasure proof in CenterNeutralWilsonSeedFromTwistedRectangles.txt,
+section 3, give this for all the seven g. Thus (10) gives r_Y->1/8.
+Since R->0 in this same fixed-box limit, even the COMPLETE contractible
+wall record accounts for only 1/8+o(1) of the boundary impurity. In
+contrast, (8) shows that elementary plaquette cycles account for its
+whole leading term at fixed-geometry strong coupling. Indeed the
+fraction needed for the omitted center labels has the sharp asymptotic
+
+       (1-r_Y)/(1-R) ~ N^(-1) (b/4)^((N-4)n)     as b down to zero.
+
+For the proof p_ch ~ 3N^2 (b/4)^(N n). In a sector odd across the
+direction-j seam, its translated N seam copies each require at least
+one odd doubled-spin edge. At total doubled spin N there must be
+exactly one fundamental direction-j edge per seam, and no other edge.
+Gauss invariance at each vertex makes them one straight winding line,
+of which there are N^2 per direction and one character per line.
+Two occupied directions need at least 2N. The factorial Bessel-series
+tail at fixed volume bounds higher total degrees just as in section 4.
+This proves the stated leading charged trace for C^n. At fixed graph
+w^2=1+O_N(b) uniformly. In each center sector, K and C^(1/2)w^2 C^(1/2)
+have the same nonzero eigenvalues, and the latter lies between
+(1+-O_N(b))C in quadratic-form order. Min-max gives the same leading
+charged trace for K^n at fixed n; the denominator tends to one in
+this normalized convention. Finally l_g(x)->1 uniformly because
+the fixed-geometry transfer kernel tends uniformly to one. Hence
+1-l_g^2=(2+o(1))(1-l_g) uniformly and 1-r_Y~2p_ch. Divide by (8).
+Neither endpoint comparison supplies p_ch or r_Y-R at fixed physical size.
+
+6. A measurement on two contractible records with a linear flux cost
+
+One can use only the Y records at BOTH cuts by using the genuine
+positive center-neutral thermal ensemble. Its partition is
+
+ Z^0_n=Tr(P_0 K^n)=(1/8) sum_g Tr(U_g K^n)=p_0 Z.
+
+This is realized by summing the eight closing temporal seams with their
+original Wilson weights. Its half-transfer A_0=P_0 A has the nonnegative
+kernel (1/8) sum_g A(x,gz) and is invariant independently under center
+changes of x and z. The two-cut path definition can equivalently insert
+independent uniform center seams in both halves, summing to the same
+net temporal twist; center-invariant records have the same joint law
+with the single seam. Apply (1) to this operator. Its normalized cut
+law and opposite-cut conditionals depend only on the contractible
+records just constructed. The resulting mean squared Hellinger affinity
+is exactly R_0=Tr[(P_0 rho/p_0)^2]. If t_0 is the mean TV boundary
+distinguishability in this positive ensemble, then
+
+       R >= p_0^2 R_0 >= p_0^2 (1-t_0)^2.                          (11)
+
+The first inequality discards the nonnegative charged-sector square
+traces. More precisely R-p_0^2 R_0 lies between zero and p_ch^2.
+Consequently p_0(1-t_0)>=exp(-0.025) on one matched physical box
+suffices for (3). This costs the actual charged thermal probability,
+accessible from the same eight twist partitions. The neutral two-cut
+experiment cannot be replaced by simply clipping charged observations
+in the periodic ensemble: its boundary marginal is the neutral trace.
+
+7. Quantitative limits of local cycle measurements at physical separation
+
+There is an exact formula for the part of the boundary variation seen by
+a linear observable space. Let f_i be centered cut readings in the
+n-period law, independent as L2 vectors. Their n-period Gram is C.
+Write B_ij=E_(2n)[conj(f_i(X_0)) f_j(X_n)], a positive semidefinite
+matrix by the transfer product. Expanding (5) in an orthonormalization
+of this span gives the exact squared norm of the projection of J_X-rho:
+
+                        Delta_V=R Tr(C^(-1) B).                      (12)
+
+The matrices here describe correlated observations. Their separate
+diagonal ratios need not sum to (12). For any family of contractible
+readings, Delta_V<=r_Y-R, because V lies inside the center-invariant
+conditional-expectation space. This permits adding Delta_V and the
+lower bound p_ch from (10) without counting any direction twice.
+
+Take the full spatial translation family of the signed pair D_x in
+OddWilsonPlaquettePairsAtEverySpatialMomentum.txt. These are the eight
+coordinate reflections with alternating signs of a product of two
+spatial Wilson plaquette prices b(1-tau). At b>=1, N>=40 on its fine
+alignments, and with even period n comparable to N, the n-period Gram
+satisfies cI<=C<=CI uniformly: the opposite-link conditional bound
+of that note is on the ordinary four-dimensional path, and its spatial
+reflection upper bound uses only the rectangular fourth-price moment,
+uniform also at this period. Translation makes both matrices circulant.
+In particular the sum over all fine spatial momenta and its bounds are
+
+  Delta_D/R=sum_k Bhat(k)/Chat(k),
+  N^3 B_00/C <= Delta_D/R <= N^3 B_00/c.                             (13)
+
+These compare the cost of this whole family to ONE actual antipodal
+correlation, with constants independent of spatial volume. The single
+mark D_x is not being identified with a renormalized physical field.
+
+For arbitrary m distinct elementary spatial faces one also gets an
+upper bound on the information their entire linear span captures along
+the matched weak-coupling sequence. Use f_p=b(1-tau(U_p)) minus its
+n-period mean. Their restricted Gram C has the same type of lower
+bound cI. To see this, free two opposite parallel links on a target
+plaquette; every other plaquette depends on at most one of the two.
+The price is b(1-q^T L z), L orthogonal on R^4. Under the actual
+conditional law of the two SU(2) links its squared distance from
+functions a(q)+d(z) is >=c b^2/(1+b)^2. This is the two-spin cap
+estimate in sections 2-3 of OddWilsonPlaquettePairsAtEverySpatialMomentum.txt:
+on typical centers the log-density has slope O(sqrt(1+b)) and Hessian
+O(b); uniform caps of radius c/sqrt(1+b) there have bounded density
+ratio. The mixed bilinear residual on two independent caps has
+variance at least c/(1+b)^2 by the common transverse tangent plane.
+Color spatial faces with O(1) colors at fixed separation, so the
+private pairs in each color have no shared action face and no one
+plaquette can touch two different pairs. Variance conditioning and
+projection on the sum of their separate mixed residuals proves the
+Gram lower bound for all signs and positions of the m coefficients.
+
+Put eps_b=b^(-1/240)(log b)^(1/4). At matched n of order 1/a,
+the original fixed-degree finite-torus Wilson estimates of
+GrowingDistanceNeutralPlaquetteEstimate.txt give
+
+                  0<=B_pp<=C eps_b.                                (14)
+
+Indeed the centered real thermal two-point function decreases up to
+the antipode: its eigenstate expansion pairs the two indices in a
+positive cosh. Bound it by the reading g=floor(c b^(1/16)) ticks
+apart with c fixed sufficiently small. At this displacement the
+curl Ward comparison gives the three-color lattice Maxwell price
+covariance plus O(eps_b), uniformly in placements and orientations.
+The Maxwell answer is O((1+g)^(-8)). The n- and 2n-period means of
+b(1-tau) each approach the same Maxwell mean with O(eps_b) error,
+so the use of the n-period centering costs O(eps_b^2). For rectangular
+periods use the boundary-uniform box estimate in
+BoundaryUniformMesoscopicWilsonPlaquettes.txt, averaging the interior
+origin then using ordinary space-time translation invariance. The
+argument assumes the cited matched-trajectory pressure and Ward inputs.
+
+Taking the trace in (12) now gives Delta_V <= C R m eps_b. Any bank of
+o(1/eps_b) such spatial plaquette prices therefore captures a vanishing
+absolute amount, even with optimized coefficients and full account of
+the Gram matrix. In a hypothetical gapless phase the diagnostic in
+section 1 also makes this a vanishing fraction of total impurity.
+
+For finitely resolved nonlinear measurements there is a further
+conclusion. Take a fixed microscopic stencil of plaquette prices and
+any fixed finite joint binning whose boundaries have null probability
+under the corresponding Gaussian curvature-price limit. The complete
+sigma-field of those bins captures o(1) of the impurity in absolute
+terms, allowing every nonlinear function of the binned records.
+For a bin s let p_s be its n-period mass. Its contribution to
+E||E[J_X|bins]-rho||^2 is, when p_s>0,
+
+        (R/p_s) E_(2n)[(1_s(X_0)-p_s)(1_s(X_n)-p_s)].
+
+This follows by the first identity in (5) applied to the individual
+centered indicator, or by expanding the finite conditional variance.
+For every fixed positive integer k the same cosh argument bounds its
+correlation by the one at k ticks. The fixed-degree Ward recursion
+on that fixed joint stencil gives convergence in distribution to the
+quadratic Maxwell price readings: all polynomial moments converge,
+and the limiting vector has finite exponential moments near the
+origin by its finite Gaussian representation. The regular bin condition
+then gives convergence for the indicators. Send k to infinity after
+the mesh limit; Gaussian curls in the two finite stencils become
+independent as their cross-covariances tend to zero. This makes the
+antipodal covariance tend to zero. For bins with positive limiting
+mass the displayed cost vanishes. For bins with mass tending to zero
+use the direct bound p_s ||E[J_X|s]-rho||^2<=4p_s. Zero-mass bins
+can be omitted. Summing over the finitely many bins proves the claim.
+
+These weak-trajectory estimates use a finite number of microscopic
+observables or the explicitly bounded growing linear span. Recovering
+the entire neutral term in (10) permits many more observables, long
+contractible loops and nonlinear observations at increasing resolution.
+
+8. Complete microscopic graph data at opposite physical walls
+
+Fix a connected finite spatial graph Gamma contained in a fixed fine
+lattice box, independent of the mesh, with all its cycles contractible.
+Use the matched original Wilson rectangles of section 7, with n a
+positive fixed physical clock in the limit, N=2n, and b->infinity. Let
+Y be ALL exact link values on Gamma in cut zero, and Z the ENTIRE cut
+at the antipode in the n-period law. Then
+
+ TV(Law(Y,Z), Law(Y) tensor Law(Z)) -> 0,
+ E_pi ||E[J_X | Y]-rho||_HS^2 -> 0.                               (15)
+
+The first assertion allows any test of the complete opposite wall and
+the whole graph, at arbitrarily fine reading resolution. In particular
+the mean TV between graph observations under two independent actual
+candidate walls is at most twice its left hand side. The second
+assertion concerns the full HS boundary response of (4); a trace-norm
+estimate for arbitrary growing-dimensional operators is not inferred
+from a small HS norm. Both assertions hold without a physical gap
+assumption. Their proof uses the stated matched-trajectory, fixed-degree
+Wilson pressure and Ward comparisons.
+
+Choose a tree of Gamma and base each of its r remaining chords at
+one common root by tree paths. Write g_i for these fundamental loop
+holonomies. Tree link coordinates and g_i give Haar product coordinates
+on the graph. Independent gauge transformations on this cut preserve
+the probed joint law, also when the other wall is fixed. Gauge fixing
+tree links to one by vertex transformations equal to one at the root
+leaves the g_i unchanged. The conditional and unconditional graph
+densities therefore depend only on the g_i, with exactly the same
+independent Haar tree coordinates. They are invariant under common
+conjugation at the root. The same reduction holds for E[J_X|Y]. A tree
+alone has zero response identically and can be omitted.
+
+On the middle cut of the n-tick Wilson bridge between ANY endpoints
+z,z', freeze all spacetime variables except the r private chord links.
+Each g_i is a left/right Haar translate of its own free chord, since
+the tree coordinates are fixed. The free coordinates can interact in
+the same Wilson face. Their conditional law nevertheless has density
+D=exp(b H)/int exp(b H) on (S^3)^r, with ||Hess H||<=C_Gamma. Only a
+fixed number of bounded Wilson plaquette traces varies. Uniformly in
+the pins and b>=1,
+
+       ||D||_infty <= C_Gamma b^(3r/2),
+       ||grad D||_infty <= C_Gamma b^((3r+1)/2).                    (16)
+
+Indeed integrate in a b^(-1/2) ball at a maximizer to lower-bound
+the partition by c_Gamma b^(-3r/2) exp(b max H). Also on this compact
+product |grad H|^2<=C_Gamma(max H-H): a geodesic in the ascending
+gradient direction of length |grad H|/C_Gamma gains at least the
+claimed multiple of |grad H|^2 by the Hessian bound. Increasing C_Gamma
+if necessary also covers a constant H. Differentiation of D and
+sup_(u>=0) sqrt(u)exp(-b u)<=C b^(-1/2) prove (16).
+
+In each chart of signs of Re g_i use the coordinates
+w_i=sqrt(b) Im g_i in R^3. On any fixed compact set of these w, with
+b large, the Haar density is C_r b^(-3r/2) product_i
+(1-|w_i|^2/b)^(-1/2); each coordinate speed of g is O(b^(-1/2)).
+Combining with (16) gives a uniformly bounded, uniformly Lipschitz
+density in w for each chart. In particular the same bounds hold for
+the bridge density h_(z,z')(w,+) on the all-positive chart after the
+other variables are integrated, for every z,z'. The bounds depend on
+Gamma and the compact set only. The n-period marginal density p_n(w,+)
+has the same bounds, since it is a mixture of the h_(z,z).
+
+In the true marginal all signs are positive with probability tending
+to one. Indeed the contractible fixed words can be expressed as fixed
+products of transported plaquettes; the angle of each is O_(Lp)(b^-1/2)
+by the plaquette moment estimate. On this chart the fixed-dimensional
+w converges in law to its linear three-color Gaussian Wilson-loop
+current vector. This follows by the fixed-graph expansion and moments
+in GrowingDistanceNeutralPlaquetteEstimate.txt, section 4. The Gaussian
+is nonsingular. In a single color a linear combination of fundamental
+cycles has a nonzero coefficient on one of its private chords unless
+the combination is zero. Its nonzero current j is divergence free.
+The Maxwell variance is proportional to int |jhat(k)|^2/W(k) dk in
+the four-dimensional Brillouin zone, W=sum_mu(2-2cos k_mu), with
+spatial currents supported on the one time slice. The longitudinal
+projection disappears by the divergence identity. The integral is
+strictly positive. The Gaussian density is thus positive on every
+compact set. Equicontinuity and convergence in distribution imply
+uniform convergence there of p_n(w,+) to the Gaussian density: any
+subsequential uniform limit on compacts represents the same measure.
+
+First use a fixed regular partition into finitely many bins on the
+positive chart and a catch-all bin. For each centered bounded bin
+indicator f the n-period covariance at the antipode tends to zero.
+Indeed the positive cosh expansion bounds it by the covariance at any
+fixed positive integer lag k. The finite-graph joint moments there
+converge to the Maxwell ones. For raw rooted vector bins, average each
+indicator over its own root conjugation: roots at distinct times have
+independent site gauges, so this leaves the two-mark expectation
+unchanged. The resulting invariant readings can be evaluated with all
+linearized currents in the common Ward frame. Gaussian cross-covariances
+of the finite currents tend to zero as k->infinity, by their integrable
+Fourier representation or finite spatial fillings by plaquette curls.
+Consequently the two Gaussian bin records become independent. Null
+Gaussian boundary sets justify passing from weak convergence to bins.
+The same argument on the doubled period applies to the HS bin cost in
+section 7, with the corresponding n-period mean used for centering.
+
+For the ordinary antipodal probability define the Markov operator
+L f(z)=int f(x) A(x,z)^2 dx/K^n(z,z) on L2(pi). It is a self-adjoint
+contraction. It is positive semidefinite: the kernel A is positive
+semidefinite and its pointwise square is a Gram kernel of tensor-square
+feature vectors (one may use the rows of K^(n/4), defined spectrally).
+Equivalently int conj(f(x))A(x,z)^2 f(z)dx dz =
+||A^(1/2) M_f A^(1/2)||_HS^2 for bounded f, and then use density.
+Thus ||Lf||^2<=<f,Lf>. The right side is precisely the n-period
+antipodal covariance just shown to vanish. For each fixed finite bin
+the conditional probability of that graph bin given the entire Z
+therefore tends in L1 to its marginal probability.
+
+To pass to the exact graph, restrict w to a large cube on the positive
+chart and partition that cube into fixed small subcubes of diameter d.
+The uniformly Lipschitz densities h_(z,z)(w,+) and p_n(w,+) differ from
+their bin-average densities in L1 on the cube by <=C_cube d each.
+The L1 difference of the two bin-average densities tends to zero on
+averaging over z by the preceding paragraph. The omitted conditional
+tail averages exactly to the ordinary graph tail. Send the mesh to
+zero, then d to zero on each cube, then enlarge the cube. Gaussian
+tightness and the vanishing negative-sign mass prove the TV assertion.
+
+For the HS assertion the operator-valued density of E[J_X 1_(w,+)]
+has kernel B(w)(z,z')=rho(z,z') h_(z,z')(w,+). This is just sewing
+the n-tick bridge with its graph at the middle. The previous uniform
+bounds make B bounded and Lipschitz on each cube in HS norm, with
+factor ||rho||_HS<=1. Dividing by p_n(w,+), bounded away from zero on
+that cube for sufficiently fine mesh, shows that E[J_X|w,+] is also
+uniformly HS-Lipschitz there. Conditional projection onto its finite
+bin averages therefore loses <=C_cube d^2 in squared norm on the
+cube. The tail costs at most four times its true probability since
+||J_X||_HS=1. The finite-bin variations already vanish by section 7.
+The same order of limits proves the second part of (15).
+
+In a gapless physical limit section 1 forces a positive total amount
+of boundary information, whereas (15) controls every exact fixed
+microscopic graph, including its relative color orientations. A bound
+on the complete physical wall requires control as the graph grows.
+
+9. Networks of thin macroscopic loops with microscopic junctions
+
+The same two conclusions (15) hold for a fixed finite number of
+microscopic graphs at mutually diverging fine-lattice distances. Use
+separate tree coordinates on each graph. Bounds (16) for their union
+use a fixed total number of chord links. The joint limiting Gaussian
+vectors at a fixed one- or two-time stencil are independent between
+the separated clusters. Here is the extra step for this statement.
+Apply the compact curl Ward recursion in one cluster against the
+product of fixed-degree polynomial tests from the other clusters,
+as an exterior multiplier. Choose the compact comparison radius to
+tend to infinity, bounded above by b^(1/16) and a sufficiently small
+fixed fraction of the smallest separation. No varied edge or retained
+frame in one cluster then hits another test. All required multiplier
+moments are bounded by fixed-degree plaquette moments and fixed graph
+fillings. The compact exact-form L2 error is bounded by a constant
+times b^(-1/240)(log b)^(1/4)+radius^(-1), as in section 3 of
+DisjointGaugeOrbitWilsonBlocksRetainTheirInterfaceInfluence.txt.
+Recursing at the fixed degree in each cluster factors all joint
+limiting moments. Independent root Haar averaging handles color frames
+in different clusters. Tightness and Gaussian moment determinacy give
+the required joint convergence. At fixed temporal lag then at large
+lag, the rest of the previous proof applies without change. Graphs
+separated by fixed bounded displacements can of course be joined
+into one fixed local graph, including short connecting tree paths.
+
+Consider now additional long spatial paths between the junctions,
+recording each distinct segment holonomy only once. Assume each
+segment has at least k private fine links, no two private links in
+ANY segments occur in the same elementary action face, paths use each
+of their own private links once and contain no other path's private
+links, and the junction records avoid all the private links. A fixed
+physical rectangular grid with fixed microscopic junction decorations
+has this property with k of order 1/a after the ends are omitted.
+Shared stretches of Wilson loops are represented by the same segment
+and may be used repeatedly as a word in the observations.
+
+Conditional on the complement of all private links, their original
+tilted Haar factors are independent. The Bessel convolution bound
+in ExactStraightBlockingAndTheMissingLateWilsonShear.txt, section 2,
+places the joint segment density between (1-delta)^M and (1+delta)^M
+relative to product Haar for M segments, with
+
+    delta=sum_(l>=1)(l+1)^2 exp[-l k asinh(1/(6b))].
+
+For fixed M and k of fixed positive physical length this is a relative
+error eta=o(1). The same uniform estimate holds on any n-tick bridge
+with both endpoints fixed. Denote all the junction data by Y and the
+segment holonomies by H_s. Conditioning also on Y, or integrating its
+other variables, preserves the bounds since Y is a function of the
+complement. The joint dependence in TV between (Y,H_s) and the entire
+opposite wall is thus at most the corresponding Y distance plus 2eta:
+insert independent product Haar for H_s in each of the two compared
+laws. For the HS response, the operator density B(Y,H_s) on the n-tick
+bridge is the unrefined positive kernel B(Y) times a factor 1+O(eta)
+relative to Haar on H_s, pointwise in the two endpoints. The ordinary
+marginal has the same relative comparison. Their ratio therefore gives
+
+     || E[J_X|Y,H_s]-E[J_X|Y] ||_HS <= C eta ||E[J_X|Y]||_HS.
+
+Hence the additional revealed variance is O(eta^2). Both assertions
+apply to the complete records and so to arbitrary measurable nonlinear
+postprocessing, including traces around many loops in this finite
+graph. They concern thin unsmoothed paths and fixed microscopic
+junctions. A growing collection of path records together with extended
+field information near them requires further control. No bound on
+the original complete-wall distinguishability in (2) follows here.
+
+10. The cost of hiding one raw link from an otherwise complete wall
+
+Keep the matched homogeneous Wilson meshes of section 8. Write X for
+the complete cut at zero, Y for the complete opposite cut on the
+n-period Wilson torus, e for any one raw spatial link of X, and X_-e
+for all the other links on that same cut. Then
+
+ E TV(Law(Y|X), Law(Y|X_-e)) -> 0,
+ 1-r_(all minus e) -> 0.                                          (17)
+
+These limits are uniform over the location and direction of e by
+translation and cubic symmetry. They concern distinguishability with
+the rest of the wall known to the observer. Fixed-graph independence
+in (15), which averages out that rest, alone would not imply (17).
+A mechanism with a fixed distinguishing advantage destroyed by any
+one missing link therefore fails this test on the Wilson trajectory.
+
+Fix an integer L>=4 first. Take a centered four-dimensional cubical
+box of radius L around e. Let W consist of all its time-zero links
+except e and let B contain its boundary links. Shared links in W
+and B are retained only once. Links on the cubical boundary separate
+interior and exterior link variables for the Wilson plaquette action:
+each plaquette belongs on one side or, if exterior, only involves
+exterior and boundary links. The other links on the zero-time plane
+and the antipodal wall are outside for sufficiently fine mesh.
+Define the following number from the ordinary law of this finite graph:
+
+ d_(b,L) = E TV(Law(e|W,B), Law(e|W)).
+
+Conditional probabilities of e after observing W and any chosen
+observations outside this box are mixtures of Law(e|W,B) by this
+Markov property. Their mean TV from Law(e|W) is at most d_(b,L).
+This applies both before and after adjoining Y. By the triangle
+inequality and the two disintegrations of conditional joint TV,
+
+ E TV(Law(Y|X), Law(Y|X_-e))
+   = E TV(Law(e|X_-e,Y), Law(e|X_-e)) <= 2 d_(b,L).               (18)
+
+For two independent missing-link completions of the same X_-e the
+mean TV between their opposite-wall laws is at most twice (18).
+Since 1-Aff(p,q)^2<=2 TV(p,q), their mean squared affinity gives
+1-r_(all minus e)<=8 d_(b,L). This implication uses the pure rays at
+a complete boundary. Conditional classical TV alone need not control
+off-diagonal variation between arbitrary mixed boundary states.
+
+For fixed L the relevant graph laws converge in total variation in
+their tree coordinates to the three-color lattice Maxwell law, using
+the finite-graph isotropic Wilson pressure/Ward comparison of section
+8. Here the graph includes temporal edges. The argument applies to
+any such fixed contractible graph: the private chord Hessian estimate
+(16) uses only the bounded number of incident Wilson plaquettes and
+the fixed-current Maxwell limit in four dimensions holds for temporal
+and spatial orientations alike. In more detail, take a tree of W
+connecting the endpoints of e by a path inside W. Extend this tree
+to one of the connected graph W union B, and keep e as a new chord.
+Tree coordinates are exactly independent Haar variables, unaffected by
+all the fundamental holonomies. Given W, the coordinate change from
+e to its based holonomy uses the known tree within W alone. Given W,B
+the same change is used. Thus in d_(b,L) one can drop the Haar tree
+values and use the positive/negative charts and the scaled imaginary
+chord coordinates of section 8 for each observation. The chart maps
+are one-to-one off null sets. The joint law tends in TV to the
+nonsingular Gaussian on the positive charts by (16), compact density
+convergence, and tightness. Conditional TV is stable under this
+convergence. For example it equals the TV between the joint law
+and the probability obtained by attaching Law(e|W) independently
+to (W,B). Changing the original joint law by TV delta changes the
+latter probability by at most 3 delta, by marginal contraction and
+the integrated error of its one conditional distribution. Hence
+
+ d_(b,L) -> d_L (the identical finite Gaussian experiment).          (19)
+
+One can compute d_L or a bound on it using finite covariance matrices.
+Let v_L be the one-color conditional variance of the e-cycle given
+the cycles of W, and v'_L that conditional variance given all cycles
+of W union B. The three colors are independent. Conditional Gaussian
+entropy, followed by Pinsker and Jensen, gives
+
+             d_L <= sqrt((3/4) log(v_L/v'_L)).                     (20)
+
+The two variances tend to the SAME strictly positive constant. Here
+are direct energy estimates that also handle longitudinal gauge
+directions and the massless mode. Integrals below use normalized
+Brillouin measure, and the Maxwell normalization of section 8.
+For spatial momentum k put D_i=exp(i k_i)-1, S=sum_i |D_i|^2,
+omega=acosh(1+S/2), s=2 sinh(omega), and P_T the orthogonal
+projection off D=(D_1,D_2,D_3). Let i be the direction of e, based
+at 0. Values at k=0 are immaterial. Define the finite positive number
+
+         I_* = int s(k) |P_T(k) e_i|^2 dk.
+
+A real finite divergence-free current in the plane has one-color
+variance int |jhat|^2/s after integrating time momentum in the
+four-dimensional loop covariance. Conditional variance is squared
+distance to the span of the retained cycles. Thus v_L is the infimum
+of this norm squared over plane cycle currents with coefficient one
+on e supported in the plane box: subtracting their difference from
+the chosen e-cycle gives a cycle avoiding e. Cauchy-Schwarz against
+s P_T e_i gives v_L>=1/I_*. The infimum over growing boxes attains
+this limit. In fact jhat_*=s P_T e_i/I_* has coefficient one on e
+and variance 1/I_*. To approximate it by finite currents write it as
+d_sp^* F, with Fhat=(s/(S I_*)) (D wedge e_i). This Fhat is bounded
+near zero since s=O(sqrt(S)), and belongs to L2. Approximate F by
+real finitely supported two-cochains. The map d_sp^* into the
+weighted norm is bounded by sup sqrt(S/s). Coefficient evaluation at
+e is continuous by Cauchy-Schwarz, so normalize the approximants to
+coefficient one. Every finite real divergence-free graph current is
+a sum of cycles; a zero coefficient on e permits the graph avoiding
+e. This proves v_L -> 1/I_*.
+
+For a lower bound on v'_L construct a spacetime one-cochain A whose
+time-zero spatial restriction is exactly the unit edge at e. In
+spatial Fourier variables put A_sp(t,k)=exp(-omega |t|) e_i. Choose
+the scalar temporal component A_0(t,k) so that its spatial gradient
+D A_0 equals the longitudinal projection of A_sp(t+1)-A_sp(t).
+Its absolute value is bounded by the magnitude of that time
+difference divided by sqrt(S). Since 1-exp(-omega)<=C sqrt(S),
+both A_sp and A_0 are square summable over spacetime: the spatial
+integral of (1-exp(-2omega))^(-1) is finite in three dimensions.
+These are real cochains by Fourier symmetry. The transverse
+temporal difference and the spatial curl give exactly
+
+                    ||dA||^2 = I_*.
+
+Indeed for a_t=exp(-omega |t|), the scalar sum over t of
+|a_(t+1)-a_t|^2+S|a_t|^2 is 2 sinh(omega), by the discrete
+recursion away from zero. Apply it to P_T e_i. Compact truncations
+of A on increasing boxes preserve the time-zero trace, and their
+curvatures converge in L2 because d is bounded there. For any such
+truncation A' strictly inside the L-box, all measured W union B
+links receive zero value while the e-cycle receives one. Every
+candidate residual current j for v'_L therefore has <j,A'>=1.
+Fourier Cauchy-Schwarz and spacetime divergence-freeness imply
+|<j,A'>|^2 <= Var_Maxwell(j) ||dA'||^2. Hence v'_L>=1/||dA'||^2.
+Exhaust compact truncations and use v'_L<=v_L to prove the claim.
+Equations (18)-(20) prove (17), taking the mesh limit before L grows.
+
+The same estimate controls removing any fixed number m of pairwise
+distant links simultaneously. With disjoint boxes around those links,
+write Law(e_1,...,e_m | X_rest,Y) and Law(e_1,...,e_m | X_rest) as
+successive conditional products. For each factor, W for that link
+is retained, and all other observations are outside its own box.
+The integrated conditional-TV difference is <=2 d_(b,L) by the same
+argument as (18), averaging under the full joint law with the
+preceding links. The conditional product TV is at most the sum of
+these m errors by replacing the factors successively; the density
+prefix is taken from the full joint law and the remaining comparison
+kernels integrate to one. The HS deletion cost is at most 8m d_(b,L).
+This applies with probability tending to one to a uniform fixed-size
+sample without replacement from the complete wall, since its minimum
+separation diverges in lattice units in probability. A bounded number
+of adjacent holes can instead be analyzed by a finite matrix version
+of the variational test, which is not needed for (17).
+
+A separate finite-regulator bound shows how temporal regularity
+enters at any coupling. Normalize eigenvalues of the transfer by
+lambda_0=1, let f_i be an orthonormal eigenbasis for the stationary
+Perron Markov operator in pi_0, let p_i=lambda_i^n/Z_n, and set
+v(x)=(sqrt(p_i) f_i(x))_i in real eigenfunction coordinates.
+The entire n-period wall law is ||v||^2 pi_0 and J_x is the ray
+of v. Use as a candidate X_-e-measurable ray that of E_pi0[v|X_-e]
+(an arbitrary unit ray if zero). Its squared HS approximation error
+integrated under the n-period marginal is at most
+2 E_pi0 ||v-E_pi0[v|X_-e]||^2 by the projection formula for rays.
+The exact stationary single-link global inequality (3) of
+PhysicalBlockCorrelationBound.txt therefore gives
+
+ 1-r_(all minus e) <= 2 sum_i p_i min(1,(1-lambda_i^2) cosh^2(b))
+                  <= 2 cosh^2(b) (1-Z_(n+2)/Z_n).
+
+The physical-trajectory assertion (17) does not require bounding
+this partition ratio. In (4) it yields r'(1)/(3N^3)->0. Controlling
+the extensive sum of all increments at all reveal densities, or
+proving complete-wall distinguishability (2), requires more than
+the disappearance of this single-link endpoint influence.

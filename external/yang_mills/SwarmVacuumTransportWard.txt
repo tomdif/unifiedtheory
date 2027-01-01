@@ -1,0 +1,490 @@
+NONCONSTANT HARD SECTIONS IN RESTORED SOFT PROPAGATION: A WARD IDENTITY
+2026-11-16. Fourth swarm round: noncommuting-sources branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+Finite-dimensional analytical identities and independent original-word checks.
+
+1. Result and exact scope
+
+Restoring a soft Gaussian determinant is not enough when its hard test
+function varies. There are both affine hard-transport derivatives and
+derivatives of the hard section itself. This note gives an exact
+coordinate-covariant endpoint identity that retains those terms.
+
+For the actual quadratic Wilson hard Gaussian family, the first
+transport rotation at C=I annihilates the vacuum. Its width derivative
+does not vanish. In the central Mehler operator, its connected
+endpoint-state contribution to the radial lowest-band/vacuum log
+ratio is a positive gap coefficient
+
+ W_n = (1+rho_*) (1+delta/2)^2 (1-delta/4)
+       / [N delta (1+delta/4)^2],                              (1)
+
+ where N=n^3, delta=4sin^2(pi/n),
+ f_*=2asinh(sqrt(delta)/2), rho_*=exp(-2f_*).
+
+This is a coefficient of 1/beta, not an energy without that factor.
+For all n>=2,
+
+ 0 <= W_n <= 9/(32n),
+ W_n = 1/(2pi^2 n) + O(n^(-2)).                                (2)
+
+It is therefore of the acceptable remainder scale after the
+conditional O(1) coefficient has canceled. It cannot cancel that
+O(1) term itself. The original first slab derivative can also be
+evaluated. For the specified central-midpoint local operator its
+mixed action/state term changes W_n to
+
+ W_n [2/(1+delta/2)^2-1].                                      (1a)
+
+The absolute value of (1a) is at most W_n. Section8 derives this
+completion, including the original first spatial variation and
+the unchanged first averaged operator/mixing term.
+
+The family in (1) is the varying Gaussian vacuum of the actual
+quadratic hard Wilson Hessian. It is not the interacting vacuum.
+The radial section is defined below and is an eigenvector only at
+the central point. The derivative identity also applies to any
+smooth normalized interacting section, if its derivatives and the
+original kernel derivatives can be controlled. Such control is
+not supplied by calling the section a transported Gaussian.
+
+2. Exact block integration with a nonconstant hard test
+
+The original temporal Wilson Hessian gives the positive quotient
+metric G on normalized soft and hard increments (c,a), after rooted
+gauge elimination. Write
+
+ G=[Gcc,Gca; Gac,Gaa],
+ S=Gcc-Gca Gaa^(-1)Gac, L=Gaa^(-1)Gac.                          (3)
+
+Completing its square gives a=u-Lc, with independent centered
+Gaussians u of covariance Gaa^(-1)/beta and c of covariance
+S^(-1)/beta. With all measures normalized, the EXACT identity is
+
+ E_G F(c,a) = E_c E_u F(c,u-Lc).                               (4)
+
+If c is fixed to zero, the unnormalized integral retains the factor
+sqrt(det S). Integrating c cancels that factor, but still performs
+the averaging in (4). For a general hard test F(a), it changes the
+hard covariance from Gaa^(-1)/beta to
+
+ [Gaa^(-1)+L S^(-1)L^*]/beta.                                 (5)
+
+Thus replacing the test by 1 would discard a real effect. For a
+fixed nonconstant F, the first covariance variation is
+(1/(2beta))(L S^(-1)L^*)_ij E[partial_i partial_j F]. It vanishes
+only under an additional identity about F and its transport.
+
+Here is a concrete second-order version with all volume terms kept.
+Put Gaa=I, Gac=epsilon L0 and
+Gcc=I+epsilon^2(L0^*L0-3q), for a positive q. Then
+S=I-3epsilon^2q exactly. Set beta=1 here and suppress common
+Gaussian constants. Include the full coordinate volume
+sqrt(det G)=sqrt(det S), and define precisely
+
+ I_cond=sqrt(det S) E_(u~N(0,I)) F(u),
+ I_rest=E_G F(a).
+
+The restored expression integrates all soft increments; the first
+keeps them zero and retains their volume. For
+F(a)=exp(-a^*Ba/2), B>=0,
+
+ log(I_rest/I_cond)
+ = epsilon^2 { (3/2)tr q
+       -(1/2)tr[(I+B)^(-1)B L0 L0^*] } + O(epsilon^4).          (6)
+
+The second term is generally nonzero. This is a full block Gaussian
+identity with a nonconstant hard test, not a replacement of the
+Wilson slab by a heat kernel. The metric used in (3) itself is the
+original temporal Hessian, as independently proved in
+SoftSchurVolumeAndPropagation.txt. Finite-beta errors in replacing
+the nonlinear original slab by (3) remain a different question.
+If instead both conditional and joint probability laws were
+separately normalized, the determinant term in (6) would be absent.
+
+3. Why a first rotation does not justify dropping the second jet
+
+Let R be skew and commute with a positive Gaussian width Omega.
+For h(x)=const exp(-x^*Omega x/2), Dh(x)[Rx]=0. Nevertheless
+
+ D^2h(x)[Rx,Rx] = -Dh(x)[R^2x]
+                = -(Rx)^*Omega(Rx) h(x),                      (7)
+
+which is usually nonzero. The acceleration R^2x of exp(tR)x
+cancels (7). The affine path x+tRx omits that acceleration.
+The correct transport of half-densities also includes the square
+root of the coordinate Jacobian. Its infinitesimal generator is
+X.grad+(div X)/2, an anti-self-adjoint operator on Lebesgue L2.
+
+Consequently, annihilation by the first rotation is enough for an
+exact rotation flow, but is not enough for an affine substitution
+into a nonconstant test or for an unspecified second-order chart
+map. These are different calculations. In the normalized endpoint
+identity below the parallel component of the full second state
+jet is determined by normalization; it is not silently set to zero.
+
+The actual central quotient connection is the one derived from the
+original chart differential and the original temporal Hessian in
+FlatWilsonQuotientGeometry.txt and
+SwarmNoncommutingVacuumResolvent.txt. At C=I, its constant-tangent
+rotation commutes with the isotropic color/polarization covariance.
+Thus its action on h is zero, while the derivative of Omega is not.
+Away from C=I the rooted compensator must also be retained; this
+note does not extend the central rotation formula to a generic
+noncommuting background.
+
+4. Coordinate-covariant endpoint Ward identity
+
+Take a smooth Hilbert bundle of hard half-densities, with its
+metric-compatible normal connection. Let c_i, i=1,...,9, be
+normalized soft coordinates at C=I, so C_mu=exp(c_mu/sqrt(N)).
+Use parallel transport to bring both endpoint fibers C_-=C(-c/2)
+and C_+=C(c/2) into the central fiber. This is what is meant by
+all derivatives below: ordinary derivatives in this transported
+representation. The formulas consequently transform covariantly
+under a different orthonormal frame or coordinate section.
+
+Let h(C) be a smooth normalized section. Write h_i=nabla_i h and
+h_ij for the symmetric second covariant derivative at the center.
+Let K(c) be the transported hard kernel from C_+ to C_-, including
+whatever factors the actual model specifies. Put
+
+ K=K(0), K_i=partial_i K(c)|0, K_ij=partial_i partial_j K(c)|0.
+ Assume K h=lambda h, lambda real, and K=K^* at the center.
+
+For F(c)=Re<h(C_-),K(c)h(C_+)>, direct differentiation gives
+
+ F_ij = Re<h,K_ij h>
+    +(1/2)Re{<h,K_i h_j>+<h,K_j h_i>
+                    -<h_i,K_j h>-<h_j,K_i h>}
+    +(1/4)Re{<h_ij,K h>+<h,K h_ij>
+                    -<h_i,K h_j>-<h_j,K h_i>}.                (8)
+
+Differentiating ||h(C)||^2=1 gives
+Re<h,h_ij>=-Re<h_i,h_j>. Therefore the last line of (8) is exactly
+
+             -(1/2)Re<h_i,(K+lambda)h_j>.                     (9)
+
+This is where the second state jet is retained and eliminated by
+a valid identity. Its component orthogonal to h has zero central
+matrix element because h is an eigenvector. No assumption about
+that orthogonal second jet is needed for (9).
+
+For a reciprocal kernel K(-c)=K(c)^*, K_i^*=-K_i and
+K_ij^*=K_ij. Equation (8) simplifies to
+
+ F_ij=Re<h,K_ij h>+Re<h,K_i h_j+K_j h_i>
+                         -(1/2)Re<h_i,(K+lambda)h_j>.          (10)
+
+In particular, for relative c distributed as N(0,I9/beta),
+
+ E F(c)/lambda = 1+(1/(2beta lambda)) sum_i
+  {<h,K_ii h>+2Re<h,K_i h_i>
+                      -(1/2)<h_i,(K+lambda)h_i>}+remainder.   (11)
+
+The mixed K_i h_i term is not zero merely because K_i is
+anti-self-adjoint. Each individual diagonal expectation of K_i
+would be imaginary, but the two vectors here are different.
+Likewise K_ii is not determined by the soft determinant alone.
+
+For a Gaussian relative measure with a different leading covariance
+g^ij/beta, replace the trace in (11) by g^ijF_ij. This is the tensor
+form of the identity. Extra scalar density or temporal-action
+coefficients belong inside K(c) before differentiation. This is a
+way of organizing the original slab computation, not an assertion
+that its K_i or K_ii equal those of a heat kernel.
+
+5. Exact nonconstant Mehler endpoint term
+
+Let the central normalized hard Mehler operator have vacuum
+eigenvalue 1, oscillator widths omega_a>0 and one-particle
+eigenvalues q_a=exp(-f_a). Its normalized vacuum is
+
+ h(x)=det(Omega/pi)^(1/4) exp(-x^*Omega x/2).
+
+For a width derivative define the real-symmetric, or equivalently
+real-Fourier-Hermitian, relative matrix
+
+ B_i=Omega^(-1/2)(nabla_i Omega)Omega^(-1/2).
+
+The normalized derivative h_i is a centered quadratic Hermite
+vector. Its exact inner products are
+
+ <h_i,h_j>=(1/8)tr(B_i^*B_j),
+ <h_i,K h_j>=(1/8)sum_ab q_a q_b conj(B_i,ab) B_j,ab.           (12)
+
+With K_i=K_ij=0 solely to isolate the endpoint-state term, (9) gives
+
+ F_ij=-(1/16)sum_ab(1+q_a q_b) conj(B_i,ab) B_j,ab.             (13)
+
+The positive vacuum-overlap loss coefficient after relative-soft
+averaging is
+
+ V_n=(1/32)sum_iab(1+q_a q_b)|B_i,ab|^2.                       (14)
+
+The contribution to the overlap is -V_n/beta. Setting the hard
+test equal to 1, or retaining only its transport rotation, misses
+(14). Keeping (14) by itself does not include the two kernel terms
+in (11).
+
+6. Original Wilson width derivative and its uniform sum
+
+For a nonzero lattice momentum p put
+lambda(p)=4sum_mu sin^2(p_mu/2),
+omega(p)=sqrt(lambda+lambda^2/4),
+f(p)=2asinh(sqrt(lambda)/2), q(p)=exp(-f(p)).
+
+The ORIGINAL plaquette-word derivative, compressed to the two
+transverse polarizations and all three colors, is
+
+ nabla_(c_mu,a) K_hard(p)
+       = I_pol tensor[-4i sin(p_mu) cross(e_a)/sqrt(N)].         (15)
+
+The connection rotation commutes with the central scalar width,
+so functional differentiation of Omega=sqrt(K_hard+K_hard^2/4)
+gives
+
+ B_(mu,a)(p)=I_pol tensor
+ [-2i sin(p_mu)(1+lambda/2)
+                    cross(e_a)/(sqrt(N) omega(p)^2)].          (16)
+
+All nine directions have been retained. The trace of every color
+cross matrix is zero; so are the full and lowest-band traces of
+each B_i. Since tr(cross(e_a)^*cross(e_a))=2 and there are two
+polarizations, summing (16) gives
+
+ sum_i ||B_i||_HS^2
+ = (48/N)sum_(p!=0) [sum_mu sin^2 p_mu](1+lambda/2)^2
+                         /[lambda^2(1+lambda/4)^2].           (17)
+
+This is the real hard-space trace: using both p and -p in a unitary
+complex Fourier representation does not double its real dimension.
+With sum sin^2 p_mu<=lambda and
+(1+lambda/2)/(1+lambda/4)<=2, (17) is at most
+(192/N)sum lambda^(-1). Choose centered lattice representatives
+and shell r=max|j_mu|. Then lambda>=16r^2/n^2 and the shell has
+at most 26r^2 points. Summing r<=floor(n/2) proves
+
+ (1/N)sum lambda^(-1)<=13/16,
+ sum_i||B_i||_HS^2<=156, 0<=V_n<=39/4.                         (18)
+
+The bounds are uniform in n. They are bounds on the coefficients
+of the isolated Gaussian endpoint source, not on the remainder of
+the full interacting beta expansion.
+
+7. Connected radial lowest-band source: derivation of (1)
+
+Let P_* select precisely the nonzero momentum points with
+lambda=delta and their transverse/color fibers. Its real dimension
+is M=6 times the number of such momenta: M=36 for n>=3 and M=18
+for n=2. Continue this momentum band in translation-invariant
+orthonormal hard frames at nearby constant backgrounds; no claim
+that it remains an eigenspace of a single energy is needed.
+The actual constant-background Hessian is translation invariant,
+so this band and its complement stay separate for this construction.
+
+Define the normalized radial section
+
+ e_C(x)=[2 x^*Omega_C P_*x-M]/sqrt(2M) h_C(x).                  (19)
+
+The product Omega_C P_* is understood in the transported band frame.
+At the center, K e=rho_*e. Away from the center e_C is a chosen
+normalized section, not an asserted eigenfunction. The normalization
+in (19) follows by changing to the standard Gaussian coordinates.
+
+The source splits orthogonally into band and complementary momenta.
+For a band-supported trace-free B_i, set z=sqrt(2Omega)x so z is a
+standard real Gaussian in squared-vacuum measure. Put
+Q_i=z^*B_i z and r^2=|P_*z|^2. Direct differentiation of (19) gives
+
+ (e_i)_band= -[(r^2-M-4)Q_i]/[4sqrt(2M)] h.                    (20)
+
+The polynomial is pure degree-four Hermite. Indeed the degree-two
+part of (r^2-M)Q_i is 4Q_i, and the subtraction in (20) removes it.
+Equivalently, conditioning on radius gives
+E Q_i^2=2tr B_i^2 and
+E[(r^2-M-4)^2 Q_i^2]=4(M+4)tr B_i^2. Hence
+
+ ||(e_i)_band||^2=(1+4/M)|| (h_i)_band||^2,
+ K(e_i)_band=rho_*^2(e_i)_band.                               (21)
+
+For a complementary momentum block p, (e_i)_p=e(h_i)_p/h and
+K(e_i)_p=rho_* q(p)^2(e_i)_p, with the same norm as (h_i)_p.
+Consequently every complementary block cancels in the normalized
+excitation/vacuum endpoint log ratio. By (9), the positive remaining
+gap coefficient is exactly
+
+ W_n=(1+rho_*)/(8M) sum_i ||(B_i)_band||_HS^2.                  (22)
+
+On a lowest momentum axis, sum sin^2 p_mu=sin^2(2pi/n)
+=delta(1-delta/4). Substituting (17) restricted to that band and
+M=6#band gives (1). The bound in (2) uses
+(1+delta/2)/(1+delta/4)<=3/2, 1+rho_*<=2,
+delta>=16/n^2 and 0<=1-delta/4<=1. Expanding the elementary
+formula gives its stated asymptotic. At n=2 all central width
+derivatives vanish, consistently with W_2=0.
+
+8. Relation to the matched 3Delta_J/2 term
+
+SwarmGroupedRemainderBound.txt proves for the conditional central
+kernel D_cond=(3/2)Delta_J+O((1+log n)/n). The original quotient
+metric has soft-volume loss (3/2)Q_extra, so their leading
+coefficients match. Equation (4) explains why the remaining soft
+Gaussian integration must retain hard tests and their derivatives.
+
+The independent interacting-transfer branch computes a specified
+local ORIGINAL slab observable with the central logarithmic midpoint
+fixed, all nine relative constant increments integrated, and fixed
+central Gaussian/radial half-density tests. Its exact finite result is
+
+ D_rest=D_cond-(3/2)Delta_J+E_n,
+ E_n=sigma_*(4-delta)q_*(2-q_*)/N,
+ 0<=E_n<=1/(2n^2), sigma_*=1/sqrt(delta(delta+4)).                (23)
+
+That quantity keeps its hard Mehler tests; it does not set them to 1.
+It also does not use the varying family (19). Changing that specified
+observable to the varying family requires BOTH the pure state term
+(22) and the original mixed action/state term in (11). The K_ii
+diagonal is already included in (23), because the two families
+agree at the central point. One must not add W_n alone to (23).
+
+Here the missing mixed term can be evaluated from the ORIGINAL
+spatial word. Put M_i=x^*K'_i x with K'_i from (15). The constant
+linear term of the rescaled spatial cubic is (1/2)c_i M_i. The
+spatial boundary weights are1/2, and the two constant endpoints are
+-gc/2 and+gc/2. Consequently, after stripping the leading soft
+Gaussian exp(-|c|^2/2), the first relative-kernel derivative is
+
+                 K_i=[M_i,K0]/8.                              (24)
+
+Indeed its two factors to first order are
+exp(+g c_i M_i/8) K0 exp(-g c_i M_i/8). The temporal cubic has
+zero conditional gauge mean for ARBITRARY hard and constant
+endpoints: its zero-gauge term repeats a determinant column;
+odd gauge moments vanish; and a two-gauge contraction repeats
+color indices. The quotient density has no linear term. Thus
+neither of these adds a first relative derivative to (24).
+The original current calculation in SwarmCoupledSoftSlab.txt,
+section3, independently checks precisely this constant insertion.
+
+In a frequency block f, Omega'(lambda)=coth(f)/2. Since the
+original K'_i has zero trace in every such block,
+
+ h_i=-a_f M_i h, a_f=coth(f)/4,
+ <h,K_i h_i>=t_f ||h_i||^2,
+ t_f=(1-q_f^2)/(8a_f)=(1-q_f^2)tanh(f)/2.                      (25)
+
+For a complementary block, e_i has eigenvalue rho_* q_f^2,
+and <e,K_i e_i>/rho_*=t_f||e_i||^2, so its contribution again
+cancels against the vacuum. Within the lowest band, e_i is pure
+degree4. Although M_i e has a degree2 piece as well, that piece is
+orthogonal to e_i; its degree4 piece is exactly -e_i/a_f. Hence
+
+ <e,K_i e_i>/rho_*=t_*||e_i||^2
+                     =t_*(1+4/M)||h_i||^2.                    (26)
+
+By the factor2 in the mixed term of (11), its connected GAP
+coefficient is -4t_*/M times sum_i||(h_i)_band||^2. Combining
+this with (22), and using tanh^2 f=1-1/cosh^2 f, gives exactly
+
+ W_n [1-4t_* /(1+rho_*)]
+                     =W_n[2/(1+delta/2)^2-1].                 (27)
+
+This calculation retains the original mixed kernel/state term,
+with its sign. It is not inferred from the endpoint norm alone.
+
+There is also a precise local operator-jet interpretation. In a
+momentum-adapted orthonormal hard frame the varying sections
+h_C,e_C are obtained by the common unitary squeezing
+
+ (U_C f)(x)=det(Omega_C Omega_0^(-1))^(1/4)
+                 f(Omega_0^(-1/2)Omega_C^(1/2)x).               (28)
+
+The chosen momentum band commutes with Omega_C, so (28) maps both
+central tests to (19). The central normal-connection rotation
+annihilates these tests, so their first derivatives agree with the
+covariant derivatives used above. No assertion that a generic
+rooted parallel frame preserves momentum is needed. Form the local
+restored hard operator by
+integrating U_(C_-)^* K(C_-,C_+) U_(C_+) in the relative soft
+variable, at the SAME fixed central logarithmic midpoint as (23).
+The first width term is linear in c and has zero Gaussian mean.
+Thus this operator has exactly the same first averaged hard
+variation T1 as the central-test operator. Its second-order
+mixing/resolvent contribution is consequently unchanged. Only
+the direct second diagonal term changes, by (27). Therefore its
+radial cluster quadratic-form coefficient satisfies
+
+ D_varying(n)=D_rest(n)+W_n[2/(1+delta/2)^2-1],
+             |D_varying(n)|<=C(1+log n)/n.                     (29)
+
+This is a specified local operator jet and cluster form. It does
+not assert that the radial section is an eigenvector away from
+the center, or that (29) is the spectrum of the full soft/hard
+Wilson operator. A central first interacting correction g chi_0
+does not alter the difference (27): its products with the first
+width term g c_i h_i or with the relative action g c_i K_i are
+odd in c. The old hard-cubic first-order mixing remains present
+in BOTH quantities, rather than being discarded as a small vector.
+
+The midpoint constraint itself transforms when changing quotient
+charts. Keeping a logarithmic midpoint fixed in one chart and a
+moving-coordinate midpoint fixed in another generally defines two
+different local observables. Half-density transport of the two
+endpoint tests alone does not identify them. The central-test
+equivalence at order g^2 is now proved in SwarmCoupledSoftSlab.txt,
+section6, by the full coordinate Jacobian and Gaussian integration
+by parts; its general soft jet retains the root-induced c^2u term.
+Equation (29) is defined in the fixed-log realization and does
+not require a new finite-field equivalence of the midpoint fibers.
+
+9. Finite-beta and interacting-vacuum scope
+
+Equations (4), (8)--(10), (12), (15)--(17), and (20)--(23), within
+their separately stated models, are finite-dimensional identities.
+Equations (11), (14), and the description of W_n as a beta expansion
+use the relative soft increment scale c=beta^(-1/2)z. At fixed n,
+smooth local sections with a smooth cutoff inside the positive chart
+admit ordinary Taylor expansion. Uniform bounds on four derivatives
+would bound the even Gaussian-average remainder by O(beta^(-2));
+with only two derivatives it is o(beta^(-1)). A fixed-n local cutoff
+has an exponentially small Gaussian tail. None of those statements
+gives a uniform-in-n remainder constant for the actual Wilson slab.
+
+The uniform coefficient bounds V_n<=39/4 and W_n<=9/(32n), and
+the local evaluation (24)--(29), do not bound the corresponding
+terms at noncentral midpoints, higher slab jets, the interacting
+vacuum derivative, or the error of replacing that vacuum by h_C.
+The parent's separate first-vacuum
+corrector calculation shows why a whole-volume norm comparison is
+especially delicate when n^3/beta is not small. Connected quantities
+can still have better estimates, but that has to be proved.
+
+Relative to the central hard radial Gaussian gap 2f_*~4pi/n, the
+isolated W_n/beta term costs O(1/beta). The restored fixed-central
+coefficient in (23) costs O((1+log n)/beta). These favorable scales
+do not establish a full finite-beta transfer comparison, propagation
+of the normalized physical soft state, or a continuum mass gap.
+
+10. Verification
+
+scripts/probe_yang_mills_swarm_vacuum_ward.py makes 28 high-level
+checks and writes tmp/ym-swarm-vacuum-ward-diagnostic.json:
+
+ * Four exact Gauss--Hermite checks of the pure degree-four source,
+   plus exact nonconstant two-endpoint Gaussian determinant integrals
+   verifying (13) and (22), including complementary-frequency sources.
+ * Nine independent central width derivatives from the original
+   quaternion plaquette Hessian, one for every normalized constant
+   coordinate, verifying (15)--(16) at n=3.
+ * Seven finite lattice sums, n=2,3,4,8,16,32,64, verifying (1),
+   (17)--(18), and the uniform upper bound in (2).
+ * Four full block Gaussian integrations with a nonconstant hard
+   Gaussian test, verifying the determinant AND derivative term (6).
+ * Four exact Gaussian endpoint/action integrations with reciprocal
+   exp(+tM/8)K0exp(-tM/8), verifying the mixed coefficient and its
+   combination (27), after subtracting the fixed-test integral.
+
+All 28 checks pass. Numerical checks verify the finite identities;
+the rate and uniform coefficient bounds follow from the displayed
+analytic estimates, not from fitting the finite lattice data.

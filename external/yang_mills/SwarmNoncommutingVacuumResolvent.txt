@@ -1,0 +1,345 @@
+ALL NINE CONSTANT MODES: NONCOMMUTING HARD HESSIAN AND ROOTED GAUSSIAN RESOLVENT
+2026-11-16. Analytical derivation with independent finite checks.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. Result and scope
+Let N=n^3, n>=2, and let the three constant SU(2) links be
+ C_mu=exp(Y_mu), Y_mu=alpha_mu/n, alpha in R9, |alpha|<=1/64.
+The three vectors alpha_mu need not commute. All nine constant
+coordinates remain present; all nonzero lattice momenta are retained.
+
+On the mean-zero normal bundle E_C=ker(D_C^*) intersect {A_hat(0)=0},
+the exact spatial Wilson Hessian K_C has, for every k!=0,
+       (lambda0(k)/2)I_6 <= K_C(k) <= 2lambda0(k)I_6,       (1)
+ lambda0(k)=4 sum_mu sin^2(pi*k_mu/n).
+Thus it defines a positive quadratic hard Gaussian family throughout
+a genuine nine-dimensional noncommuting tube, uniformly in n.
+
+Let h_C be its normalized Gaussian vacuum, with precision
+ Omega_C=sqrt(K_C+K_C^2/4) and excitation energies
+ f_C=2asinh(sqrt(K_C)/2). Use the actual normal connection induced by
+the quotient metric of the Wilson temporal Hessian, quotienting only
+the rooted gauge group g(root)=1. For alpha-coordinate derivatives,
+the Gaussian two-quantum resolvent satisfies the metric-relative bound
+
+ R_C(v,v)=<nabla_v h_C,(H_hard,C|h_C^perp)^(-1)nabla_v h_C>
+          <=2^32 H_floor(n/2) g_root,C(v,v)
+          <=2^32 n H_floor(n/2) |v|^2.                         (2)
+
+The constant is intentionally very loose. The substantive point is
+the n log n volume scaling and treatment of the rooted gauge
+compensator without inverses of a small constant-mode eigenvalue.
+Equation (2) is a normal-bundle GAUSSIAN theorem. It is not a bound
+for the interacting Wilson vacuum or finite-beta log transfer.
+No physical mass gap or continuation through the RG band follows.
+
+2. Exact noncommuting Wilson Hessian
+For a spatial plaquette use the ordered links
+ C_mu exp(tA_1), C_nu exp(tA_2),
+ exp(-tA_3) C_mu^(-1), exp(-tA_4) C_nu^(-1).
+Write its product as
+ P exp(tv_1) exp(tv_2) exp(tv_3) exp(tv_4),
+ P=C_mu C_nu C_mu^(-1) C_nu^(-1), v_r=R_r A_r.
+The R_r are signed SO(3) matrices obtained by transporting each
+right generator through the factors to its right. In particular,
+the inverse-link generators include -Ad(C_mu) and -Ad(C_nu).
+Write P=(p0,p), as a unit quaternion. Direct differentiation gives
+
+ d^2/dt^2 [1-Re plaquette(t)] at0
+       =p0 |sum_r v_r|^2+2 sum_(r<s) p dot (v_r cross v_s). (3)
+
+The second term is essential off flatness. Replacing (3) by a
+covariant scalar Laplacian would omit it.
+The local 12-by-12 Hessian has diagonal blocks p0 I_3 and, for r<s,
+       R_r^T [p0 I_3-C(p)] R_s, C(p)z=p cross z.          (4)
+Its opposite blocks are transposes. Fourier placement of the four
+links, including exp(ip_mu) and exp(ip_nu), gives H_C(k) on C9.
+The required six-dimensional Hessian is the compression to E_C(k).
+
+Put r=|Y|=|alpha|/n and a=sqrt(lambda0(k)). All norms below are
+Euclidean or operator norms in the stated finite-dimensional spaces.
+The covariant incidence is D_C(k)_mu=Ad(C_mu^(-1))-exp(ip_mu)I_3.
+Since ||Ad(exp(-Y))-I||<=2|Y|,
+ ||D_C-D_0||<=2r, s_min(D_C)>=a-2r>=(127/128)a.           (5)
+Here a>=4/n and r<=1/(64n). No gauge eigenvalue is removed by a
+numerical threshold. Only field momentum zero is omitted.
+
+Let L_C(k) map fields to the three linearized plaquette generators
+sum_r R_r A_r. The central curl obeys ||L_0(k)||=a. The elementary
+transport estimates give
+ ||L_C-L_0||<=12r, ||partial_Y L_C[delta Y]||<=12|delta Y|. (6)
+One explicit bound for a pair (mu,nu), with u=|Y_mu|, w=|Y_nu|,
+has coefficients 4u+6w on A_mu and 2u+4w on A_nu. Their squared
+sum is at most72(u^2+w^2); summing the three pairs gives144r^2.
+The same proof applies to derivatives of the rotation words since
+the differential of an adjoint exponential has norm<=2|delta Y|.
+
+The commutator quaternion obeys
+ |P-1|=2|sin(|Y_mu|)hat(Y_mu) cross sin(|Y_nu|)hat(Y_nu)|
+       <=2|Y_mu||Y_nu|<=r^2, 1-p0<=r^4/2.
+For H_C=L_C^*L_C+E_C, (3) therefore gives
+ ||E_C||<=28r^2,
+ ||partial_Y E_C[delta Y]||<=224r|delta Y|.               (7)
+For detail, the curvature block in (4) has at most three off-diagonal
+blocks per row, each of norm<=|p|. The four-link placement has total
+squared multiplicity4 after summing plaquettes, giving12r^2.
+The scalar correction contributes at most8r^4, since ||L_C||<4.
+Differentiating gives respectively24r+120r^2 and32r+48r^4,
+all times |delta Y|; their sum is at most224r|delta Y| here.
+The bound |partial_Y P|<=2r|delta Y| follows by differentiating
+UVU^(-1)V^(-1) and pairing each derivative with V-I or U-I.
+
+It follows that
+ ||H_C-H_0||<=24ra+172r^2,
+ ||partial_Y H_C[delta Y]||<=(24a+512r)|delta Y|
+                              <=26a|delta Y|.             (8)
+If A belongs to E_C(k), then |D_0^*A|<=2r|A|. Thus
+ <A,H_0 A>=a^2|A|^2-|D_0^*A|^2 >=(a^2-4r^2)|A|^2.
+Combining with (8) yields
+ <A,H_C A>>=(a^2-24ra-176r^2)|A|^2.
+Since r/a<=1/256, this proves (1); also ||H_C(k)||<=2a^2
+on the entire nine-dimensional space. These are analytical bounds,
+not extrapolations from the finite tests.
+
+3. The two connections must be distinguished
+Let P_C(k) be the projection onto E_C(k), k!=0, and P_C(0)=0.
+The constant-field submanifold in the rooted quotient has dimension9;
+E_C is its normal space. The rooted gauge action is free on a
+connected lattice, so its quotient is smooth even at the center.
+
+For a path C(alpha(t)), let T_mu=C_mu^(-1) dot(C_mu) in R3 and
+regard T as a constant link field. Its exponential differential gives
+                     |T|<=|dot alpha|/n.                 (9)
+The constant-representative metric connection on the hard bundle is
+             nabla_rep A=P_C[dot A+C(T)A].                (10)
+Here C(T) acts on each link by its cross product. It is metric
+compatible, but it is not generally the rooted quotient connection.
+
+Let D_* be D_C with the three root gauge columns deleted, and solve
+ xi(root)=0, D_*^*D_* xi=D_*^*T. Then T-D_C xi is horizontal.
+Writing (H_C^g xi)_(x,mu)=Ad(C_mu^(-1))xi_x+xi_(x+mu),
+the actual quotient normal connection in constant representatives is
+
+       nabla_root A=P_C[dot A+C(T-H_C^g xi)A].            (11)
+
+The superscript g distinguishes this endpoint-sum operator from the
+spatial Hessian H_C. To verify the sign, lift the base path by
+g_x(t)=exp(-t xi_x). A right-trivialized hard tangent transforms as
+Ad(g_target)A, whose derivative adds -2xi_target cross A.
+The ambient product-S3 Levi-Civita term adds
+(T-D_C xi) cross A. Their sum is exactly (11).
+Horizontal projection followed by hard projection equals hard
+projection, since E_C is already horizontal.
+
+In the flat Cartan directions T is horizontal and xi=0. At the
+central background this holds for every constant tangent. Neither
+fact permits deleting xi in a general noncommuting direction.
+
+4. Uniform representative-connection estimate
+Orthogonal-projection differentiation in (5) gives
+              ||partial_Y P_C||<=5|delta Y|/a.            (12)
+For the compressed Hessian in a Kato frame, (8), (12) and
+||H_C||<=2a^2 give derivative norm at most46a|delta Y|.
+Adding the commutator from C(T) in (10) costs at most
+4a^2|delta Y|<=14a|delta Y|. Therefore, for |v|=1 in alpha,
+                    ||nabla_rep,v K_C(k)||<=64a/n.       (13)
+
+Let omega_i and f_i be the six precision and excitation eigenvalues.
+From (1), a^2<=12 and f(x)>=sqrt(x)/sqrt(1+x/4),
+               a/sqrt2<=omega_i<=4a, f_i>=a/4.            (14)
+For B=nabla_rep K and D=nabla_rep Omega, differentiate
+Omega^2=K+K^2/4. The Sylvester equation gives
+ 2omega_min ||D||_HS <= (1+||K||/2)||B||_HS.
+Consequently the relative precision derivative
+ L=Omega^(-1/2)D Omega^(-1/2) satisfies
+                   ||L||_HS^2<=6*832^2/(n^2 a^2).        (15)
+
+For a normalized real Gaussian the derivative creates two quanta.
+In an eigenbasis of Omega its exact resolvent norm is
+            (1/8) sum_(i,j) |L_ij|^2/(f_i+f_j).          (16)
+The factor includes the identical-pair normalization. For a diagonal
+single oscillator it is L_ii^2/(16f_i). Summing the complex Fourier
+blocks equals the real trace; conjugate momenta are not additional
+independent complex fields.
+Equations (14)--(16) bound the representative resolvent by
+ (3*832^2/(2n^2)) sum_(k!=0)lambda0(k)^(-3/2).
+Using centered momenta and the shell count at most26j^2,
+ S_n=(1/N)sum_(k!=0)lambda0(k)^(-3/2)
+                        <=(13/32)H_floor(n/2),            (17)
+so
+            R_rep<=421824 nH_floor(n/2) I_9
+                  <=2^19 nH_floor(n/2) I_9.              (18)
+
+5. A discrete Lipschitz bound for the embedded precision
+Extend the precision by zero on gauge directions:
+ Omega_C(p)=P_C(p) sqrt(K_C(p)+K_C(p)^2/4) P_C(p), p!=0.
+For any two nonzero lattice momenta p,q, put
+ a=sqrt(lambda0(p)), b=sqrt(lambda0(q)),
+ delta=sqrt(lambda0(p-q)). Then |a-b|<=delta. We claim
+
+                  ||Omega_C(p)-Omega_C(q)||<=8192delta. (19)
+
+No interpolation through continuous soft momenta is used.
+If delta>=min(a,b)/2, (14) gives the stronger bound20delta.
+Otherwise max(a,b)<1.5min(a,b). Direct Fourier differences yield
+ ||D_C(p)-D_C(q)||=delta,
+ ||P_C(p)-P_C(q)||<=4delta/min(a,b),
+ ||L_C(p)-L_C(q)||<=2delta,
+ ||H_C(p)-H_C(q)||<=8max(a,b)delta.                      (20)
+For the last estimate, the curvature part from (4) has difference
+norm<=12r^2 delta. The positive scalar part uses the first difference
+of sqrt(p0)L_C, of norm<=2delta, and ||L_C(p)||<=a+12r.
+
+Writing A_p=P_C(p)H_C(p)P_C(p), (20) gives
+ ||A_p-A_q||<=64max(a,b)delta.
+For F(A)=A+A^2/4, therefore
+ ||F(A_p)-F(A_q)||<=13*64max(a,b)delta.
+Set Z=Omega_C(p)-Omega_C(q). It satisfies
+ Omega_C(p)Z+Z Omega_C(q)=F(A_p)-F(A_q).
+Its kernel-to-kernel block is exactly zero. Every other Sylvester
+denominator is at least min(a,b)/sqrt2. In the 9-by-9 Hilbert--Schmidt
+norm the bound is at most
+ 3sqrt2*13*64*[max(a,b)/min(a,b)]delta <8192delta.
+This proves (19), with no unsupported square-root operator-Lipschitz
+claim across changing kernels.
+
+We also need a color-covariance estimate. The same Sylvester argument
+and (8), (12) give the full embedded derivative bound
+                 ||partial_Y Omega_C[delta Y]||<=4096|delta Y|.
+Under constant color conjugation by exp(t psi),
+ delta Y=2psi cross Y, delta Omega=[2C(psi),Omega].
+Since |Y_mu|<=1/128, |delta Y|<=2|D_C(0)psi|.
+Also H_C^g(0)psi=2psi+D_C(0)psi. Thus, for real psi,
+ ||[C(H_C^g(0)psi),Omega_C(q)]||<=2^14|D_C(0)psi|.       (21)
+Complexification costs at most a factor2 by separating real and
+imaginary parts. This detail matters for Fourier gauge coefficients.
+
+6. The rooted compensator costs only logarithmic gauge energy
+Split xi=xi_const+eta, with eta mean zero. A nonzero gauge momentum
+k=p-q contributes the matrix
+ W_pq=U_p^* C(H_C^g(k)eta_hat(k)) U_q/sqrt(N),
+where U_p,U_q are orthonormal hard frames. Its precision derivative
+is W_pq Omega_q-Omega_p W_pq. By
+ H_C^g(k)psi=H_C^g(0)psi+((exp(ik_mu)-1)psi)_mu,
+(19), (21), ||C(H_C^g(0)psi)||<=2|psi|, and
+ |D_C(0)psi|<=2r|psi|<=delta|psi|/128 for k!=0,
+
+ ||C(H_C^g(k)psi)Omega_C(q)-Omega_C(p)C(H_C^g(k)psi)||
+                         <=2^15 delta|psi|.              (22)
+
+Indeed the three estimates are, respectively, at most256delta|psi|
+for the complexified color commutator,16384delta|psi| for (19), and
+28delta|psi| for the endpoint-phase difference. Their sum is <2^15.
+
+Apply (16), now allowing pairs of different momenta. The six-by-six
+Hilbert--Schmidt norm costs a factor6. Equations (14), (22) imply,
+with C=2^15,
+ R_eta <= (6C^2/N) sum_(k!=0)lambda0(k)|eta_hat(k)|^2
+           *sum_(p,q!=0,p-q=k) 1/[a b(a+b)].             (23)
+The elementary inequality
+       1/[ab(a+b)] <= (a^(-3)+b^(-3))/4
+gives an inner sum at most(1/2)sum_(p!=0)lambda0(p)^(-3/2).
+Therefore (17) and the SHARPER small-tube bound (5) give
+
+ R_eta <=3C^2 S_n sum_k lambda0(k)|eta_hat(k)|^2
+       <=(39/16)C^2 H_floor(n/2)||D_C eta||^2
+       <=2^32 H_floor(n/2)||D_C eta||^2.                 (24)
+
+Here sum lambda0|eta_hat|^2<=2||D_C eta||^2 follows from
+(127/128)^2>1/2 in (5). Using only the older flat-cell lambda0/4
+bound would not justify the rounded constant2^32.
+
+For the constant component psi=xi_const, equivariance gives the exact
+source identity
+ nabla_rep,(delta alpha) Omega=[C(H_C^g(0)psi),Omega],
+                  delta alpha=2psi cross alpha.
+This is a source identity, including the representative connection;
+it is not a claim that a global gauge rotation can simply be dropped.
+Since |delta alpha|<=2n|D_C(0)psi|, (18) yields
+ R_const <=2^21 H_floor(n/2)||D_C xi_const||^2.            (25)
+
+The sources in (24) and (25) are orthogonal in the weighted Hermite
+norm: one has p!=q and the other has p=q. Their gauge energies split
+orthogonally by Fourier momentum as well. Hence
+ R_gauge<=2^32 H_floor(n/2)||D_C xi||^2.                  (26)
+But D_C xi is the orthogonal projection of T onto the rooted gauge
+orbit, so by (9),
+               ||D_C xi||^2<=||T||^2<=n|v|^2.           (27)
+No inverse small holonomy eigenvalue appears in (26)--(27).
+
+A sharper final decomposition retains the actual quotient metric.
+Put T'=T-D_C(0)psi, where psi=xi_const, and view T' as a constant
+right tangent. By the exact color source identity above,
+        S_root(T)=S_rep(T')-S_eta.                       (28)
+The two terms in (28) are momentum-diagonal and off-diagonal,
+respectively. They are therefore orthogonal in the excitation-
+resolvent norm, so their squared norms add exactly.
+
+The inverse exponential differential has norm<=2 on this tube.
+Thus the alpha-coordinate direction corresponding to T' has norm
+at most2n|T'|, and (18) gives
+          R_rep(T')<=2^21 N H_floor(n/2)|T'|^2.           (29)
+Meanwhile Fourier orthogonality in the horizontal tangent gives
+ g_root,C(v,v)=||T-D_C xi||^2
+             =N|T'|^2+||D_C eta||^2.                    (30)
+Equations (24), (28)--(30) prove
+ R_root(v,v)<=2^32 H_floor(n/2) g_root,C(v,v),
+and (9) yields the final Euclidean inequality in (2).
+This does not assume exact domination R_root<=R_rep, or ignore the
+small eigenvalues of the rooted constant-mode metric. The important
+cancellation compares the source and kinetic metric in the same
+horizontal decomposition.
+
+7. Coordinate metric and limitations
+Let Z inject nine constant right tangents and let P_* be the rooted
+horizontal projection. Their quotient metric is M_right=Z^*P_*Z.
+For the log-alpha coordinates used in (2), the exact metric is
+ M_alpha=J_exp^* M_right J_exp,
+whose column (mu,a) is C_mu^(-1)partial_(alpha_mu,a)C_mu.
+It is generally not M_right/n^2. The implementation retains this
+exponential differential. Also M_alpha<=n I_9 by (9).
+
+The result supplies a controlled hard Gaussian normal family,
+its real quotient connection, and all nine derivative sources on
+a small noncommuting tube. A square-completion argument for a
+specified Gaussian bundle form can now use (2); the bound need not
+be restricted to three Cartan parameters or a central first jet.
+In particular, for the Gaussian form with slow kinetic energy
+(1/(2beta))||nabla Psi||_(g_root^(-1))^2, allocating half of the
+centered hard excitation form in the exact projection lemma retains
+the slow kinetic fraction
+                 1/[1+2^32 H_floor(n/2)/beta].           (31)
+This follows by conjugating the source matrix with g_root^(-1/2),
+then using the exact inverse matrix in the square completion.
+Equation (31) pertains to this specified Gaussian form. The large
+constant is not a quantitative claim of usefulness at moderate beta.
+
+However, the actual hard vacuum contains cubic and higher Wilson
+terms, the quotient density depends on the hard field, and the full
+metric has nonlinear cross terms away from the normal origin.
+The same-vacuum transfer comparison, complete soft effective potential,
+nonperturbative probability outside the tube, and the RG margin remain
+unproved. In particular the constants here are not measured running
+couplings, and the n log n estimate does not establish exponential
+imaginary-time decay with a volume-independent positive mass.
+
+A separate Haar-density or log-concavity result does not identify
+its excitation resolvent with this Mehler resolvent. Even the trial
+state h_tilt=(j_C/Z_C)^(1/2)h_C has extra derivatives of log j_C and
+log Z_C. Its state derivative and interacting excitation operator
+must be controlled separately; they are not covered by (2).
+
+8. Independent checks
+ python3 scripts/probe_yang_mills_swarm_noncommuting_resolvent.py
+The diagnostic contains24 high-level cases:
+ -9 exact noncommuting Hessians checked against the original quaternion
+  Wilson plaquette action, including nonzero plaquette curvature;
+ -9 full nine-source resolvent matrices, with and without the rooted
+  compensator, the exact log-coordinate quotient metric, generalized
+  eigenvalues, and the source/metric orthogonal decompositions;
+ -3 horizontal-lift and normal-connection checks differentiating the
+  original S3 tangent vectors under g_x(t)=exp(-t xi_x);
+ -3 batches of constant-color source identities, discrete precision
+  Lipschitz tests and complex Fourier commutator tests.
+They check implementation, signs and normalization. The all-size
+claims are the analytical estimates above, not numerical inference.

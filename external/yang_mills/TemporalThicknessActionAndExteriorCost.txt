@@ -1,0 +1,500 @@
+THICKNESS-INDEPENDENT ACTION REGRET AND FLUCTUATING EXTERIOR COST
+
+Analytical proof for the SU(2) Wilson buffer. The continuum mass gap remains open.
+Use the plaquette inventory and the two unrestricted block minima of
+Global720LinkConditionalRegret.txt. Write a(u)=1-Re(u)=|1-u|^2/2,
+with unit quaternions. There are five longitudinal columns, a 4 by 3
+transverse section, and n free time slices. Let S be the sum of ALL original
+touching plaquette prices, and G=(S-min_A S)+(S-min_B S), where A and B
+are the left and right four-column updates. Initially all conditioned
+links, including temporal transports and both time walls, are I.
+
+1. A uniform estimate for the original action
+
+For all n>=1 and all free SU(2) configurations,
+
+                         G >= S/19.                                 (1)
+
+In particular this controls every spatial and temporal plaquette in S.
+The temporal sine example of TemporalThicknessRegretWitness.txt has S
+tending to zero at fixed maximum spatial link angle.
+
+In the original column action let V(s)=V_sp(s)+V_time(s) be the total
+transverse plaquette and transverse-link temporal prices of column s.
+For longitudinal connector l let T(l) be its temporal price and C(l;s,t)
+the cross-column price. Put
+
+ k(s,t)=min_l[V(s)/2+T(l)+C(l;s,t)+V(t)/2],   g(s)=k(s,I).
+
+The following competitor proves g(s) <= (37/2)V(s). Write H(y,z) and
+Z(y,z) for the outgoing transverse links, with y=0,...,3 and z=0,...,2.
+At each time set l(y,z)=Z(y,z)...Z(y,2), extended by I outside the free
+rectangle and at both time walls. A cross-column price at t=I compares
+s_e to l_source l_target^{-1}.
+
+All vertical residuals with free roots are zero. Each horizontal residual,
+at y=-1,...,3 and z=0,...,2, is the price of a Wilson rectangle of width one
+and height 3-z, closed by the identity edge at height 3. By successively
+swapping adjacent path steps and telescoping chords, its price is at most
+the rectangle area times the sum of its plaquette prices. This proof works
+for noncommuting letters because conjugation preserves each chord. The
+weighted number of occurrences of any transverse face is at most 3+2+1=6
+in all these rectangles. The four lower vertical seam faces have price
+a(l(y,0)). Complete each into a height-four rectangle extending from z=-1
+to z=3, returning along its nearest external side y=-1 or 4. All additional
+edges on its boundary are I. Their widths are respectively 1,2,2,1.
+The left and right pairs have disjoint interiors, so each constituent
+face has weighted multiplicity at most 4+8=12. The exterior corner face
+with no free letter has price zero. Consequently C(l;s,I)<=18 V_sp(s).
+Telescoping the products defining l at adjacent times, including the
+first and last wall bonds, charges each vertical-link kinetic price
+with weight at most 3+2+1=6. Therefore T(l)<=6 V_time(s). This proves
+the asserted bound on g at every temporal thickness.
+
+Use the two intermediate ports z=s_1 and t=s_4. Convolution below means
+minimization of summed costs, and k_j denotes j successive k costs.
+In the notation of Global720LinkConditionalRegret.txt, the minimized
+left prefix is f=k applied to b, where b(s)=V(s)/2+sum_e a(s_e).
+Taking its terminal argument I gives f(z)<=g(z). The fully minimized
+joint cost is F=f(z)+k_3(z,t)+g(t). The two boundary costs subtracted
+from 2F are f(z)+k_4(z,I) and g(t)+(k_4 applied to b)(t).
+Since b>=g, b(I)=k(I,I)=0, padding at I gives k_4(z,I)<=f(z)
+and (k_4 applied to b)(t)<=g(t). Hence the reduced regret is >=2k_3.
+
+Before minimizing, the actual left, middle and right cost excesses
+over their separate minima at z,t are e_L,e_M,e_R>=0. Block A
+optimizes the left and middle at fixed right fringe. For B, keeping
+z fixed while optimizing the middle and right is a legal competitor.
+This gives G>=2k_3+e_L+2e_M+e_R. Meanwhile k_3>=[V(z)+V(t)]/2,
+since the two half-potentials are present and other costs are nonnegative.
+Thus S=F+e_L+e_M+e_R<=38 k_3+e_L+e_M+e_R. This proves (1).
+The same argument with k_(L-2) holds for L>=3 longitudinal columns
+and the corresponding two overlapping L-1 column updates. The constant
+uses only the two transverse sizes. The entropy estimates below are
+given for L=5.
+
+2. A normalized high-action estimate with no logarithmic entropy loss
+
+Let x,y be the two exclusive fringes and o the overlap. Each slice
+contains 36 links in each fringe and 108 in the overlap. Write
+F_x=min_(o,y)S, F_y=min_(x,o)S and J_x,J_y for the corresponding
+unnormalized Haar integrals of exp(-beta S). For the event S>=nu
+(here nu is the product n times u), define its restricted kernel
+
+ C_bad(x,y) = int_o 1_{S>=nu} exp(-beta S)/sqrt(J_x J_y).
+
+Every denominator is the unrestricted ORIGINAL conditional marginal.
+Uniformly in n and beta>=1,
+
+               ||C_bad||_HS <= D^n exp[-beta n u/76]               (2)
+
+for a finite absolute D at this spatial geometry. In particular there
+is a fixed K such that u=K/beta gives a bound <=exp(-n).
+
+For either marginal integrate angular caps of radius 1/sqrt(beta)
+about an actual minimizing configuration of its 144n free links.
+The derivative vanishes there. Along a product geodesic, each
+second word derivative in absolute value is bounded by the square
+of the sum of its free link speeds. The four spatial and two temporal
+incidences give a Hessian upper bound 20 times the sum of squared
+speeds (temporal words have at most two free links). Each cap has Haar
+mass at least beta^(-3/2)/12. Hence, with H=12^144 exp(1440),
+
+                 J_x >= H^(-n) beta^(-216n) exp(-beta F_x)
+
+and likewise for J_y. In the squared Hilbert-Schmidt norm take two
+independent overlap integrations o,o' with the SAME endpoints x,y.
+Abbreviate their actions S,S'. The exponent after paying the
+denominators is -(beta/2)(G+G'), since G=2S-F_x-F_y. On the restricted
+domain, with c=1/19, (G+G')/2 >= cnu/2+c(S+S')/4.
+In the residual exponential keep only the temporal chains of x,y,o,o',
+counting a shared chain just once and dropping its last wall bond.
+There are 36+36+108+108=288 chains. With the initial wall fixed, repeated
+Haar integration costs z(beta c/4)^n per chain, where
+z(s)=int exp(-s a(q))dq<=Z_c beta^(-3/2) at s=beta c/4.
+The latter follows from a(exp v)>=2|v|^2/pi^2 in principal coordinates
+and bounded Haar density. This supplies beta^(-432n) in the squared
+norm and cancels the entire marginal power. Taking square roots proves
+(2). The bound controls all square-integrable endpoint sources.
+
+3. Fluctuating conditioned links over the entire time interval
+
+Let theta specify all conditioned letters of all touching plaquettes.
+Define the following exterior cost, which depends only on theta.
+For each full vertex gauge transformation h on the patch, put
+
+ d(h,theta)^2=sum_p k_p sum_(fixed occurrences i in p) a((h.theta)_i),
+ delta(theta)^2=min_h d(h,theta)^2,
+
+where k_p counts fixed occurrences in p. The compact minimum exists
+and is measurable. Both S and G are invariant under joint changes of
+variables by h, with the conditioned links transformed as well.
+The auxiliary comparison at any such h is S_0 with the SAME free links
+in these coordinates and all fixed letters replaced by I.
+Telescoping unitary words, Cauchy-Schwarz, and the reverse triangle
+inequality in the direct sum of plaquette chord spaces give
+
+                  |sqrt(S_theta)-sqrt(S_0)|<=delta(theta)           (3)
+
+in a minimizing gauge. This holds simultaneously over all free states.
+It holds also for the square roots of either constrained minimum.
+Write X=sqrt(S_0), Y=sqrt(S_theta), d=delta(theta). Each of the two
+minima in the original identity geometry is at most X^2. It follows
+that G_theta >= c X^2-8dX-2d^2, where c=1/19. Using Young's inequality
+and X^2>=Y^2/2-d^2 yields the uniform deterministic bound
+
+                  G_theta >= S_theta/76 - 611 delta(theta)^2.       (4)
+
+No pointwise smallness of each collar letter is required. If
+S_theta>=92872 delta(theta)^2, (4) gives G_theta>=S_theta/152.
+Consequently (2) with exponent 1/608 and another fixed D holds for the
+restriction S_theta>=max(nu,92872 delta(theta)^2). The cap argument
+still uses at most two free spatial links per temporal word. The
+residual Haar integrations with the actual fixed temporal transports
+and initial wall are the same z(s), by left and right invariance.
+This proves an all-source CONDITIONAL operator estimate at each exterior.
+
+4. Probability of the exterior cost in a physical-length tube
+
+Consider the original full isotropic periodic Wilson law and an interval
+of n free slices with room for its two walls and the fixed filling margin
+inside a single lift of the time torus. Spatial sizes 5 by 4 by 3 stay
+fixed in lattice units. There are constants K0,k0>0 for this geometry
+such that, along the accepted mesh and for beta large enough,
+
+ Pr[delta(theta)^2 > K0 n log(beta)/beta] <= exp[-k0 n log(beta)].   (5)
+
+Here is the construction paying the fluctuating transports. Choose a
+fixed spatial rectangle containing every conditioned edge and endpoint,
+plus the nearby plaquettes required for fillings. At each time use a
+fixed coordinate-ordered spatial tree from one common root. Transport
+the root frame along the actual root temporal line, starting at the first
+wall. Every transformed spatial letter in this tree gauge is the
+holonomy of a bounded spatial loop after a conjugation. Such a loop is
+filled in the rectangle by finitely many elementary plaquettes, with
+a bound depending only on its spatial sizes (commute adjacent coordinate
+steps and cancel inverse pairs). Each transformed temporal letter is
+the holonomy of a strip between the same two spatial tree paths at
+successive times. Its area is at most the fixed tree-path length,
+independent of n. The long common root transport cancels from its price.
+Keep both walls. Extending vertex frames arbitrarily outside the patch
+defines a legal gauge. These particular frames may use free links.
+They are trial values in an infimum depending only on the conditioned
+links. Thus for EVERY full realization
+
+                 delta(theta)^2 <= C sum_(t in J) e_t,              (6)
+
+where J has n+O(1) times and e_t is the sum of a fixed finite family
+of spatial and temporal plaquette prices in a box around t. A bound C
+exists by chord Cauchy-Schwarz and the uniformly finite within-slice
+face multiplicities. This is where keeping spatial dimensions fixed
+is essential. If the time interval wraps fully around the torus its
+temporal holonomy requires an extra term.
+
+For precision about the large-deviation estimate, choose a fixed
+microscopic cell side b dividing the sufficiently fine lattice side
+with even quotient. The denominator sequence of the supplied schedule
+permits this choice, as described in ChessboardCollarClusters.txt.
+Take b large enough that every filling defining e_t fits strictly in
+one translated b-cell. For each residue t modulo b choose a translated
+tiling placing its boxes in distinct cells of that tiling. Use the
+complete internal cell energy E_cell, so e_t<=E_cell after any fixed
+multiplicity is absorbed into C. The reflected copies of E_cell are
+the translated internal energies. Applying the original reflection
+inequality to the bounded positive insertion exp(beta E_cell) gives
+
+ E exp(beta sum_{t in one residue} e_t)
+     <= exp[ |residue| b^4 L_beta ],  L_beta=6 log beta+4 log 12+48.
+
+Indeed the all-cell product cancels at most the full Wilson action
+because the internal faces are disjoint. Its expectation is at most
+1/Z_raw, with Z_raw>=exp[-(number of sites)L_beta] from the original
+Haar cap lower bound. The chessboard root gives the displayed exponent.
+Hölder over the b residue classes gives
+
+ E exp[(beta/b) sum_(t in J)e_t] <= exp[|J| b^3 L_beta].
+
+Exponential Markov applied to (6) proves (5) by taking K0 a sufficiently
+large fixed constant. All measures in this argument are the isotropic
+periodic Wilson law. No independent-exterior probability was substituted.
+
+For n of order a^(-1) at fixed physical length, (5) beats any power of a
+on the granted running trajectory. On its complement the original
+normalized restricted kernel of section 3 is exponentially small in n
+for histories with average action >=K log(beta)/beta and K sufficiently
+large. For endpoint functions depending also on the shared exterior,
+conditional Cauchy-Schwarz integrates the good-exterior estimate against
+their two original Euclidean L2 norms. If both complete sources are
+bounded by fixed powers of a^(-1), (5) also pays their expectation on
+the bad exterior. This last conclusion requires the stated source
+dependence for the operator estimate. It does not supply a relative OS
+operator bound for arbitrary cutoff-dependent source representatives.
+
+5. Removing log(beta) on the original isotropic trajectory
+
+A two-temperature partition estimate improves (5) on the accepted
+sequence of isotropic tori. On a torus of side N and volume W=N^4,
+write Z_beta for the partition with probability Haar. Fix a rooted
+spanning tree in its four-dimensional link graph. Successively using
+tree holonomies as vertex coordinates has unit Haar Jacobian. The tree
+links can be set to I in every gauge-invariant integrand. The remaining
+4W-(W-1)=3W+1 independent Haar coordinates can all lie in angular caps
+of radius beta^(-1/2), an event of measure at least
+12^(-(3W+1)) beta^(-3(3W+1)/2). On it every plaquette has price
+at most 8/beta. Therefore
+
+ Z_beta >= exp(-48W) 12^(-(3W+1)) beta^(-3(3W+1)/2).
+
+For the upper bound on Z_(beta/2), integrate in ORIGINAL variables.
+Discard all spatial plaquette prices and the last temporal plaquette
+in each of the 3N^3 spatial-link chains. Condition on all temporal
+links. Consecutive open-chain Haar integrals are each z(beta/2),
+independently of the fixed transports. Hence
+
+ Z_(beta/2) <= z(beta/2)^(3N^3(N-1))
+            <= C^W beta^(-(9/2)(W-N^3)).
+
+For beta>=1 this gives the finite-volume inequality
+
+ log[Z_(beta/2)/Z_beta]/W
+     <= C1 + [(9/2)/N + 3/(2W)] log beta.                         (7)
+
+The constants are absolute. On the running sequence N>=const/a
+and beta=O(log(1/a)), so the right side is bounded by an absolute
+C2 eventually. Jensen also gives beta E_beta S_full/(2W)<=C2,
+or E_beta a(U_p)<=C2/(3 beta) by isotropic symmetry.
+
+Apply the reflected-cell argument in section 4 to exp(beta E_cell/2).
+The all-cell product increases the full integrand by at most
+exp(beta S_full/2). The all-cell expectation is therefore at most
+Z_(beta/2)/Z_beta. Equation (7) replaces L_beta by C2 for this
+choice of insertion and beta by beta/2 in its exponential Markov
+test. Keeping the same tilings and all multiplicities, this proves
+
+             Pr[delta(theta)^2>K3 n/beta] <= exp(-k3 n)             (8)
+
+for fixed positive geometric constants on that sequence. For the
+complementary exteriors the restricted normalized kernel on S_theta
+>=K4 n/beta has norm <=exp(-n) with a sufficiently large K4. This
+pays both the interior normalizers and the fluctuating exterior cost at
+the 1/beta scale. The estimates (7)-(8) concern full original Wilson
+expectations and do not assume a bound on a physical-state fourth moment.
+
+6. Remaining physical issue
+
+Histories below the action threshold include typical weak-coupling
+fluctuations. The source covariance of conditional means on the exterior
+can survive even if every conditional high-action integral is small.
+The estimates above pay one growing temporal direction. The transverse
+section has vanishing physical diameter in the continuum limit.
+Gluing such tubes through the genuine exterior measure, or controlling
+a growing physical cross-section, remains necessary for a mass gap.
+
+The parent and transverse_fill checked the transverse connector,
+the normalized tail, the collar constants, the reflected-cell argument
+and the partition powers. These are analytical derivations.
+
+7. Explicit growing transverse sections
+
+The connector proof has a fully quantitative extension to roots
+
+ x=0,...,L-1, y=0,...,w-1, z=0,...,h-1,
+
+where L>=3, w,h>=1, with n free times and the same complete outgoing-link
+convention. Blocks A and B contain the first and last L-1 columns.
+All conditioned spatial and temporal links and both time walls are I.
+No limit in w,h,L,n is taken in the following inequalities.
+
+Put Q(r)=r(r+1)/2 for integers r>=0, and define
+
+ B(w,h)=Q(h)+(h+1)Q(ceil(w/2)),
+ C(w,h)=1+min[B(w,h),B(h,w)].
+
+Then every original SU(2) configuration obeys
+
+                         G>=S/C(w,h).                            (9)
+
+For w=4,h=3, B(4,3)=6+12=18, so (9) recovers S/19. The constant
+does not depend on temporal thickness n or longitudinal length L.
+For a square section w=h=R it is of order R^3; it is not a universal
+constant over growing transverse sizes.
+
+Here is the complete incidence accounting. Choose the vertical
+connector l(y,z)=Z(y,z)...Z(y,h-1). The cross-column inventory per
+time consists of (w+1)h horizontal and w(h+1) vertical faces. The
+vertical residuals with free roots vanish exactly. Every horizontal
+residual at base (y,z), including y=-1, is the price of a rectangle
+of width one and height h-z, closed at the identity top boundary.
+For any given face, the sum of its rectangle-area weights is at most
+sum_(r=1)^h r=Q(h). Hence these residuals cost at most Q(h)V_sp(s).
+
+The remaining w lower vertical seam faces have price a(l(y,0)).
+Close each path into a rectangle between z=-1 and z=h using its nearest
+exterior side y=-1 or y=w. Its width is d_y=min(y+1,w-y), its height
+is h+1, and every added boundary edge is I. Assign the middle tie to
+one side. The left and right rectangle families have disjoint interiors.
+On either side, the sum of widths whose rectangles contain a specified
+face is at most Q(ceil(w/2)). Thus their maximum weighted face incidence
+is (h+1)Q(ceil(w/2)), proving
+
+ C(l;s,I)<=B(w,h)V_sp(s).
+
+No letters are commuted in this argument: a rectangle is filled by
+successive elementary path swaps, and conjugations preserve chord
+length. The lower corner face with no free letter has price zero.
+For the original temporal bonds, including both walls, telescoping
+the connector products charges each vertical-link temporal price
+with weight at most Q(h). Therefore T(l)<=Q(h)V_time(s).
+It follows that g(s)<= [B(w,h)+1/2]V(s). Interchanging the two
+transverse axes gives the smaller B, so
+
+                   g(s)<=[C(w,h)-1/2]V(s).
+
+For the ports s_1,s_(L-1), the original min-plus proof uses k_(L-2)
+instead of k_3. The same endpoint padding gives G>=2k_(L-2)
++e_L+2e_M+e_R, while f<=g and
+k_(L-2)>=[V(s_1)+V(s_(L-1))]/2 imply
+
+ S<=2C(w,h)k_(L-2)+e_L+e_M+e_R<=C(w,h)G.
+
+This proves (9) globally, including noncentral and noncommuting fields.
+
+8. Growing-section curvature tails with the full entropy cost
+
+Write C=C(w,h), m=3(L-1)wh, and
+
+ Z_*=(pi/2)^(5/2),
+ D(w,h,L)=[12 exp(10) Z_* (4C)^(3/2)]^m.
+
+For beta>=1, n>=1 and u>=0, the ORIGINAL normalized restricted fringe
+kernel satisfies
+
+ ||C_beta^(S>=n u)||HS
+       <=D(w,h,L)^n exp[-beta n u/(4C)].                          (10)
+
+Exactly the same bound holds for the restriction S_sp>=n u, since
+S_sp<=S. This is a bound on the full spatial curvature price, not
+only on selected plaquettes or ordinary unnormalized probabilities.
+
+Each full marginal integrates m n SU(2) variables. Angular caps of
+radius beta^(-1/2) about its actual global minimizer give
+
+ J_x,J_y >=[12 exp(10)]^(-m n) beta^(-3m n/2)
+                                              exp(-beta F_x,y).
+
+The word-Hessian bound20 is independent of the rectangle dimensions:
+four spatial incidences with at most four free letters and two
+temporal incidences with at most two free letters. In the squared
+kernel norm the two overlap copies and shared endpoints contain
+2m=6(L-1)wh temporal chains. The residual action from G>=S/C keeps
+each such chain once, and dropping its last wall bond leaves n exact
+successive Haar integrals. For s>0, principal exponential coordinates
+give the GLOBAL bound
+
+ z(s)=integral exp[-s a(q)]dq<=Z_* s^(-3/2).
+
+Indeed a(exp v)>=2|v|^2/pi^2 and the Haar density is at most
+1/(2pi^2), so the Euclidean Gaussian integral has the stated constant.
+Apply this at s=beta/(4C). Its beta^(-3m n) cancels the ENTIRE pair
+of marginal powers. The remaining constants and the square root give
+(10). Thus no dimension-dependent entropy factor has been suppressed.
+
+For example the sufficient threshold
+
+             u=(4C/beta)[log D(w,h,L)+1]                         (11)
+
+gives norm at most exp(-n). At fixed L and w=h=R this threshold is
+O(R^5 log(2+R)/beta). The number of touching spatial plaquettes per
+slice is exactly
+
+                  (3L+2)wh+2L(w+h),
+
+so spatial action per slice is at most twice this number. In particular
+the displayed sufficient threshold becomes vacuous for a fixed physical
+transverse size R proportional to 1/a with beta=O(log(1/a)). It controls
+smaller growing sections, for example R^3 log(2+R)=o(beta), where the
+threshold divided by the number of spatial plaquettes tends to zero.
+This is a limitation of this explicit estimate, not a proof that a
+dimension-independent G/S estimate or a mass gap is impossible.
+
+The deterministic exterior comparison of section3 also extends with
+this same C. Keeping its EXACT definition of delta(theta), the identical
+square-root action argument gives
+
+ G_theta>=S_theta/(4C)-[32C+2+1/(2C)]delta(theta)^2.
+
+One may replace the bracket by 32C+3. In particular
+S_theta>=8C(32C+3)delta(theta)^2 implies G_theta>=S_theta/(8C).
+On that restricted region the entropy proof above uses 8C in place
+of C. No growing-section probability estimate for delta is assumed:
+the filling and reflected-cell constants of sections4-5 must also be
+tracked if the transverse dimensions are allowed to grow.
+
+9. Sharp temporal scaling of the unquotiented regret coefficient
+
+For the original 5 by4 by3 spatial buffer define
+
+ c_n^*=inf_(A_total(U)>0) G_n(U)/A_total(U),
+ tau_n=2[1-cos(pi/(n+1))].
+
+Temporal Dirichlet coercivity and (1) immediately give the improved
+all-configuration lower bound
+
+                G_n>=(tau_n/19)A_total.
+
+The exact noncentral sine-history family in
+TemporalThicknessRegretWitness.txt has G_n=2S_n and ratio tending to
+2tau_n as its amplitude tends to zero. Therefore
+
+                    tau_n/19<=c_n^*<=2tau_n.                      (12)
+
+The best universal coefficient for this PARTICULAR unquotiented
+distance is consequently of order n^(-2), with a factor38 between
+these lower and upper bounds. The older coefficient
+tau_n^2/[2(tau_n+1)] remains valid and can be better for small n;
+for n>=9 the lower bound tau_n/19 is stronger. A statement that the
+available lower estimate only decays as n^(-4) is superseded by (12).
+This concerns a conditional configuration regret, not a physical
+Hamiltonian energy or a construction of low-energy Yang--Mills states.
+
+There is also a thickness-independent estimate after measuring
+distance to the complete spatially flat histories. Define
+
+ D_flat(U)=min_q sum_(t,e) a(q_e(t)^* U_e(t)),
+
+where q is spatially flat separately at every time and has the same
+identity spatial collar. The gauge parameters can be I at both walls;
+they are comparison variables only. They do NOT transform or remove
+the actual temporal links. The compact minimization separates by
+time slice. The original 282-incidence filling from
+SwarmGenuineFringeClosure.txt therefore gives, with the SAME constant
+for every n,
+
+ D_flat<=282 S_sp.
+
+Conversely, telescope each original plaquette relative to a flat q.
+There are at most four free letters per face and four spatial face
+incidences per free link, giving S_sp<=16D_flat. Together with (1),
+
+                        G_n>=D_flat/5358.                        (13)
+
+Thus a fixed distance from ALL spatially flat histories has a regret
+floor independent of temporal thickness. It excludes a uniformly
+remote genuinely curved sector; the slow pure-gauge witness has
+D_flat=0 and causes no contradiction. The normalized tail (2) gives
+
+ ||C_beta^(D_flat>=n r)||HS<=D0^n exp[-beta n r/21432],             (14)
+
+where D0 is the fixed spatial-geometry constant in that estimate.
+Typical near-flat histories and the covariance of their conditional
+means remain. Neither (12) nor (13)-(14) supplies a physical mass.
+
+Sections7-9 are analytical derivations from the original word inventory.
+No numerical optimizer, diagnostic run, or new Lean certification is
+used in them.
+
+Subsequent derivation: TransverseWilsonFillingWithBothWalls.txt
+improves the square-width one-port estimate to its optimal O(R^2)
+order, gives a width-independent two-block result for lifted Cartan
+fields, and measures the typical noncommuting fringe error in the
+original Wilson law.

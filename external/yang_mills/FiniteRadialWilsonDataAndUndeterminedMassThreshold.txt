@@ -1,0 +1,312 @@
+Finite physical readings of the actual radial Wilson detector
+19 November 2026. Analytical result, conditional on the selected phase.
+
+The radial two-copy detector in TwoCopyLocalCubicMassDetector.txt has
+a positive invariant-mass probability lambda. Starting with THIS actual
+lambda, any finite list of its positive-time heat derivatives and
+inverse-energy readings can be preserved exactly by comparison measures
+with either a strictly positive timelike threshold or threshold zero.
+The shell comparisons retain the radial representation, lambda's
+normalization and its atom at zero. They satisfy the all-orders bounds
+in PhysicalWilsonHeatMomentsAndTheWeightedHardyInequality.txt.
+
+This is a limitation on finite spectral data, not an alternative Wilson
+construction. Sections 1-4 work directly with shell measures. Section 5
+also preserves a two-copy convolution realization, using the existing
+one-copy spectral-support additivity result. Neither construction is
+claimed to preserve the other Wilson identities or to construct local
+word vectors in a new Wightman theory. The result identifies the extra
+input required by a finite test, without excluding a Wilson-specific
+uniform tail theorem.
+
+1. The actual measure has enough positive-mass support
+
+Write nu for the countable total word ensemble including the vacuum,
+S for the joint momentum support of the selected phase, and
+lambda=(p -> p_0^2-|p_space|^2)_*(nu*nu). These are the definitions
+in TwoCopyLocalCubicMassDetector.txt, sections 1-2. In particular
+supp(nu)=S, and S contains the proper Lorentz orbit of any of its
+nonzero points. The granted phase is nontrivial.
+
+There is an open interval I compactly contained in (0,infinity) such
+that EVERY open subinterval of I has positive lambda measure. Indeed
+take any nonzero p in S. If p is timelike of mass m0>0, two points
+on its Lorentz orbit with relative rapidity chi have summed invariant
+mass squared 2m0^2(1+cosh chi). These values contain (4m0^2,infinity).
+If p is null, two oppositely directed points on its orbit with freely
+chosen positive energies have any prescribed positive summed mass.
+Each pair of neighborhoods has positive nu times nu measure, and
+the sum and invariant-mass maps are continuous. Thus the asserted
+values belong to the support of lambda. Choose any suitable compact
+subinterval. No density or absence of atoms on I is required.
+
+The atom at zero is kept below; it is annihilated by the wave-operator
+weight of the radial detector. This argument does not replace that
+atom by a small positive mass, nor assume a timelike one-copy particle.
+
+2. A finite analytic vector of genuine physical readings
+
+In the normalization of EnergyMomentZeroCountAndPhysicalMass.txt,
+
+ W(E)=4 pi int_(v>0) v sqrt((E^2-v)_+) lambda(dv).
+
+For s>0 and integer k>=-1 define
+
+ Phi_(s,k)(v)=4 pi v int_(sqrt(v))^infinity
+                   E^k exp(-sE) sqrt(E^2-v) dE,      v>0,
+ Phi_(s,k)(0)=0.
+
+Tonelli gives
+
+ M_(s,k):=int_0^infinity E^k exp(-sE) W(E)dE
+                         =int Phi_(s,k)(v) lambda(dv).             (1)
+
+For k>=0 these are the alternating physical-time derivatives of the
+actual detector's correlator. The k=-1 reading is its integral over
+all extra positive heat times, with the preparation s retained.
+
+Every Phi above is bounded on [0,infinity), continuous at zero and
+real analytic on (0,infinity). Near zero, sqrt(E^2-v)<=E gives
+Phi(v)<=C_(s,k) v, including k=-1. For large v put m=sqrt(v) and
+E=m+u. The resulting integral is
+
+ 4 pi m^2 exp(-sm) int_0^infinity
+        (m+u)^k exp(-su) sqrt(u(2m+u)) du.
+
+It has at most a polynomial factor times exp(-sm). On a compact
+positive m interval the same expression has a holomorphic extension
+to a small complex neighborhood, with an integrable bound. This
+proves the analyticity assertion. In particular no unproved inverse
+moment of lambda near zero is needed in (1).
+
+Fix ANY finite list of these readings, allowing different clocks s.
+Adjoin the constant function 1 for normalization and put their values
+in a finite vector a(v). Let V be the real span of a(v) for v in
+the interior of I. A linear functional that vanishes on V annihilates
+the analytic vector a(v) throughout (0,infinity), by the identity
+theorem. Therefore a(v) belongs to V for every v>0. This statement
+also handles redundant or linearly dependent chosen readings.
+
+Choose finitely many v_j in the interior of I whose a(v_j) form a
+basis of V. Around them choose disjoint intervals I_j, all bounded
+away from zero. Each w_j=lambda(I_j) is positive by section 1.
+Continuity and sufficiently small intervals ensure that the vectors
+
+        A_j=int_(I_j) a(v) lambda(dv)
+
+still form a basis of V: their averages A_j/w_j are as close as
+desired to the original independent vectors. Each A_j belongs to V.
+The finite inverse matrix and the positive w_j are fixed constants
+depending on the actual detector and the specified finite data.
+
+3. Exact restoration of the true data by bounded bin tilts
+
+For m>0 small enough that m^2<min_j inf I_j, let
+R_m=1_(0<v<m^2) lambda and r_m=R_m((0,infinity)). Then r_m->0
+as m decreases to zero, whether or not lambda has an atom at zero.
+Let sigma_m be a probability supported in (0,m^2), with support
+accumulating at zero, for example normalized Lebesgue measure there.
+
+For epsilon>=0 solve the finite linear system
+
+       sum_j t_j A_j = int a dR_m - epsilon int a d sigma_m.       (2)
+
+It is solvable because both vectors on the right belong to V.
+Boundedness from section 2 and the fixed inverse matrix give
+max_j |t_j|<=C(r_m+epsilon). For all sufficiently small m and
+epsilon this is at most 1/2. Define
+
+ lambda_(m,epsilon) = lambda-R_m
+                     +sum_j t_j 1_(I_j)lambda +epsilon sigma_m.   (3)
+
+This is a nonnegative measure: on each restoring bin its original
+weight is multiplied by 1+t_j>=1/2; elsewhere only the indicated
+low-mass restriction was removed and positive mass was added.
+The constant component of (2) proves total mass one. Every other
+component proves EXACT equality with the actual readings (1).
+The atom at zero is unchanged. Moreover
+
+       ||lambda_(m,epsilon)-lambda||_TV <= C'(r_m+epsilon),        (4)
+
+using the total-variation distance convention for probabilities.
+
+When epsilon=0, the positive timelike support in (3) is contained
+in [m^2,infinity), and it is nonempty because the bins retain
+positive mass. Its associated energy measure has bottom at least m.
+When epsilon>0, the added sigma_m gives positive timelike masses
+arbitrarily near zero, so that same energy measure has bottom zero.
+The two types can therefore approach the true lambda arbitrarily
+closely in total variation while preserving the chosen data exactly.
+No quantitative uniform bound on the restoring matrix is claimed as
+the number or order of the prescribed readings grows.
+
+4. Consequences for finite endpoint-polynomial and Hardy tests
+
+At a clock s normalize dmu_s=exp(-sE)W(E)dE/M_(s,0). Include k=0
+whenever that normalization is used. Matching M_(s,k) for k=0,...,2N
+matches every orthonormal polynomial p_n through degree N, its value
+at zero and its leading coefficient. More moments can be included
+when an additional adjacent Jacobi coefficient is required.
+
+Also include M_(s,-1). Since p_n^2/E is a linear combination of
+E^-1,1,...,E^(2n-1), this preserves exactly
+
+                    D_n=int p_n(E)^2 dmu_s(E)/E,   n<=N.
+
+Consequently all h_n=(-1)^n p_n(0), the corresponding finite
+resistances R_n=D_n/h_n^2 and finite Hardy products S_n R_n are
+identical through any prescribed finite order. This includes
+finitely many proposed square-index blocks in section 5 of
+PhysicalWilsonHeatMomentsAndTheWeightedHardyInequality.txt.
+
+For every comparison measure, independently of the matched orders,
+W(E)/E is nondecreasing, W(E)<=4 pi E^3, and W(0)=0. Thus the
+same integration-by-parts argument gives D_n<=s for ALL n and
+a_(n+1)>=(n+1)/s for ALL n. The adjacent-coefficient upper bound
+from section 5 of that note can use ONE C_s for this entire small
+perturbation family. Indeed the upper bound W<=4 pi E^3 is common,
+and the fixed restoring bins retain at least half their original
+positive mass. Hence W(E)>=c E for all sufficiently large E, with
+the same c and starting energy throughout the family. These are
+the only weight bounds in that upper-coefficient proof. The finite
+data, even accompanied by these uniform all-orders linear coefficient
+bounds, cannot discriminate the positive-threshold comparison from
+the zero-threshold one.
+
+This does not negate either all-orders sufficient condition in the
+Hardy note. They are genuine infinite-tail statements. It shows
+why a finite sufficient test needs an additional Wilson-specific
+argument controlling subsequent derivative orders, beyond radial
+positivity, the known all-orders diagonal estimates, and finitely
+many exact physical readings. The Yang--Mills mass gap is not proved.
+
+5. The comparison can retain a genuine two-copy probability convolution
+
+Here use also the support-additivity result proved in section 2 of
+SingleCopyRotationSingletsAndATimelikeSpectralHole.txt, under its stated
+locality, cyclicity and clustering hypotheses. For the actual one-copy
+support S it gives S+S subset S, hence a whole interval of positive
+timelike masses in S itself. This is stronger than section 1, which
+only needed such an interval in the two-copy mass support.
+
+Write alpha=nu({0})>0. Remove redundant functions from the finite list
+of shell readings so F_1,...,F_d are linearly independent analytic
+functions of v>0, each bounded, zero at v=0 and vanishing at infinity.
+These are the Phi functions of section 2. A reading of the two-copy
+law is the quadratic functional
+
+ Q_j(nu)=int F_j(s(p+q)) nu(dp)nu(dq),
+ s(p)=p_0^2-|p_space|^2.
+
+For p in the closed forward cone put
+ T_j(p)=int F_j(s(p+q)) nu(dq).
+These are bounded continuous functions. The derivative of Q_j in a
+signed direction eta is 2 int T_j d eta.
+
+The d+1 functions 1,2T_1,...,2T_d have full rank on finitely many
+strictly timelike points of S, all in a compact set away from mass
+zero. To prove this choose a unit direction n with no nu mass on its
+punctured null ray; at most countably many disjoint rays can have
+positive mass. For a timelike mass mu in the interval supplied by
+support additivity, set
+
+ p_R=(mu cosh R, mu sinh R n).
+
+It belongs to S. For every nonzero q outside that null ray,
+s(p_R+q) tends to infinity, while at q=0 it equals mu^2. Bounded
+convergence therefore gives
+
+                      T_j(p_R) -> alpha F_j(mu^2).                (5)
+
+If a linear combination c0+sum_j c_j T_j vanished on S, it would
+give c0+alpha sum_j c_j F_j(mu^2)=0 throughout that mass interval.
+Analyticity extends this equality to every positive mass. Sending
+the mass to infinity gives c0=0, and independence gives all c_j=0.
+More explicitly choose finitely many masses making the limiting
+vectors in (5), with their constant component, independent, then
+take finite sufficiently large boosts. This locates the full-rank
+points in the strictly timelike part, not on a null boundary.
+
+Take disjoint small compact neighborhoods B_i of these points with
+nu(B_i)>0 and invariant masses bounded uniformly away from zero.
+As in section 2, continuity makes the columns
+
+             int_(B_i) (1,2T_1,...,2T_d) dnu
+
+an invertible (d+1)-by-(d+1) matrix A. Let eta_i=1_(B_i)nu.
+Multiplying nu on these bins by 1+t_i will preserve positivity for
+|t_i|<=1/2. Their supports do not include the vacuum.
+
+Define a mass-clipping map on the forward cone. Fix 0 at 0. For a
+nonzero p of invariant mass below m replace it by
+
+       p^(m)=(sqrt(|p_space|^2+m^2), p_space),
+
+and leave the other points fixed. Let nu_m be the pushforward of
+nu. Then nu_m is a probability, nu_m({0})=alpha, and every other
+point of its support has invariant mass at least m. For each p,
+p^(m)->p as m->0. Thus all Q_j(nu_m) tend to Q_j(nu), by bounded
+convergence on the original nu times nu probability space.
+For m below the fixed bin masses, nu_m agrees with nu on the bins.
+The first derivatives against eta_i converge to A for the same
+reason. No total-variation convergence of nu_m is needed: massless
+shells, if present, can have positive original measure.
+
+Let sigma be any fixed probability with full support in the open
+timelike cone and no atom at zero, for example normalized density
+exp(-p_0) there with respect to four-dimensional Lebesgue measure.
+For epsilon>=0 consider
+
+                 nu'=nu_m+epsilon sigma+sum_i t_i eta_i.          (6)
+
+Impose total mass one and Q_j(nu')=Q_j(nu) for j=1,...,d. These
+are d+1 finite equations in the d+1 variables t_i. Their Jacobian
+at zero tends to the invertible A as (m,epsilon)->(0,0). Their
+constant error tends to zero, and their second derivatives are
+uniformly bounded because every F_j is bounded and the eta_i are
+fixed finite measures. The quantitative inverse-function argument
+therefore supplies a solution t_i->0 for all sufficiently small
+m and epsilon. For completeness, write the equations as
+r+A t+R(t)=0, where r->0 and the derivative of R is uniformly small
+on a fixed sufficiently small ball. The map
+t -> -A^(-1)[r+R(t)] is a contraction on a ball of radius C|r|;
+the small derivative and the containment follow by first shrinking
+the fixed ball and then the parameters. This also bounds the
+solution by C|r| and ensures |t_i|<=1/2.
+
+The measure (6) is consequently nonnegative and normalized, with
+the same vacuum atom alpha. Its two-copy mass law
+
+                   lambda'=s_*(nu'*nu')                           (7)
+
+matches EXACTLY every selected actual reading, including those
+determining finitely many orthogonal polynomials and D_n. If
+epsilon=0 its positive threshold is at least m, by the reverse
+Minkowski inequality; the vacuum does not lower a positive mass.
+If epsilon>0 the term 2 alpha epsilon sigma in the convolution
+gives arbitrarily small positive timelike masses, so its threshold
+is zero.
+
+There is a distinction concerning the atom at zero. The construction
+in this section preserves the ONE-COPY vacuum atom alpha, but need
+not preserve the two-copy mass atom lambda({0}). If beta0 denotes
+the original nonvacuum null-cone probability, that atom is
+alpha^2+2 alpha beta0. The first term is the double vacuum; the
+second is a vacuum paired with a null momentum. The contribution
+from two nonzero null momenta is zero: in a separable Poincare
+representation a fixed punctured null ray has zero spectral measure,
+since otherwise its uncountably many rotated rays would supply
+mutually orthogonal nonzero subspaces. Fubini then removes the
+collinear null pairs. The measures (6) have only strictly timelike
+nonvacuum components and hence lambda'({0})=alpha^2. All the Phi
+readings vanish at zero, so this change is invisible to the data
+being preserved. When beta0=0 the two-copy atom is preserved as
+well. Sections 1-4 preserve it without this qualification but do
+not impose the convolution realization.
+
+Thus the convolution requirement itself does not resolve the finite
+data ambiguity. This stronger conclusion is still about positive
+momentum probabilities and their convolution. We have not constructed
+local fields, reflection-positive Wilson measures, or total ensembles
+of local words realizing the modified nu'. Any use of additional
+Wilson identities for such an identification would be a separate step.

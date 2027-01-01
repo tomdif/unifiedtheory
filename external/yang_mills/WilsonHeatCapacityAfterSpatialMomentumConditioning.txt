@@ -1,0 +1,200 @@
+Wilson heat capacity after measuring all spatial momentum and pressure scores
+
+All finite-cutoff identities below concern the original gauge-invariant
+Wilson transfer. The strong-coupling and anisotropic estimates have their
+own stated domains. No weak-coupling continuum spectral gap is derived.
+
+1. The exact clock and the one-step pressure insertions
+
+On a finite cubic spatial torus of side N>=3 and even circumference n=2m>=4
+in ticks, write K=D C D. Here C is the normalized central one-link kinetic
+convolution on all links restricted to the site-gauge-invariant space,
+and D is the positive spatial magnetic half-weight. Use price convention
+0<d=min D<=D<=1 and ||C||=1. Let H=-log K in tick units. A change to
+the Perron energy origin adds only a scalar to H. Let Z=Tr K^n. For
+bounded self-adjoint insertions A,B let A'=A-K Tr(A K^(n-1))/Z and put
+
+    [A,B]_n=Tr(K^((m-1)/2) A' K^(m-1) B' K^((m-1)/2))/Z.
+
+In particular [A,A]_n is a squared Hilbert-Schmidt norm/Z. Its null
+space consists just of scalar multiples of K because K is injective.
+All sums exist at the indicated powers for this finite regulator. The
+thermal clock insertion J=K H is bounded since x|log x| is bounded
+on [0,1]. Its centered Hilbert-Schmidt vector is precisely
+K^(n/2)(H-E_n H)/sqrt(Z), which gives exactly
+
+    [J,J]_n = Var_n H,       [J,A]_n = -d/dt mu_t(A)|_(t=n),
+    mu_t(A) = Tr(A K^(t-1))/Tr K^t.
+
+Fractional t enters only as a derivative of finite-cutoff trace powers.
+At physical time t_phys=a t the energy variance is a^(-2) Var_n H.
+
+Let S span all single spatial or temporal plaquette coupling derivatives
+of K (even with independently chosen couplings before differentiating at
+the isotropic point), and K A for ALL real-valued functions A of the
+joint discrete spatial momentum. The latter inputs follow from all
+shifted partition functions by finite Fourier inversion. The best fitted
+clock response has a strictly positive remainder at every such isotropic
+regulator, including at n=N:
+
+    inf_{B in S} [J-B,J-B]_n > 0.                                  (1)
+
+Thus the exact identity for the susceptibility is the pressure/shift
+Gram projection plus its positive squared residual. Axis permutation of
+a matched torus gives the same statement with any chosen axis as time.
+
+Here is the operator obstruction. Put X=C^(1/2) D^2 C^(1/2). The polar
+decomposition of D C^(1/2) intertwines K and X; injectivity and dense
+range give a unitary. For the bounded truncations of -log on (0,1],
+apply this intertwining to D^(-1)K h(K)D^(-1); then take increasing
+limits of nonnegative quadratic forms. This proves
+
+   D^(-1) K H D^(-1) = C^(1/2) (-log X) C^(1/2).
+
+Since d^2 C<=X<=C, operator monotonicity of log after adding epsilon I
+and passing to forms at epsilon down to zero gives
+
+       -log C <= -log X <= -log C - 2 log d.
+
+These two-sided form bounds give -log X=-log C+R in forms for a
+bounded self-adjoint 0<=R<=-2 log d (extend the bounded form difference
+from their common dense form domain). In particular J is also an
+actual real, reflection-symmetric two-cut Wilson insertion at fixed
+regulator. Both C^(1/2) and C(-log C) have continuous kernels:
+the one-link Fourier multipliers have factorial tails, there are
+finitely many edges, and the compact vertex-gauge average preserves
+continuity. In the first case take products of c_l^(1/2); in the
+second use x|log x|<=const sqrt(x) in the summability test. Writing
+J=D[C(-log C)+C^(1/2) R C^(1/2)]D, the second kernel is continuous
+by pairing the continuous L2-valued kernel sections of C^(1/2)
+through R. Reality follows by commutation with complex conjugation.
+The original physical kernel K(x,y) is strictly positive, continuous
+and independently gauge-invariant on the two compact cuts. Therefore
+J(x,y)/K(x,y) is a bounded actual two-cut path observable at each
+regulator. Its bound may depend on the cutoff. Its antipodal norm,
+or the abstract Hilbert-Schmidt identity above, gives the same Var_n H.
+
+Use the gauge-invariant norm-one Haar character Phi_l of spin l/2
+around one elementary spatial plaquette. It is a C eigenfunction of
+eigenvalue k_l=c_l^4, c_l=I_(l+1)(b)/I_1(b), b>0. Test the equality
+J=B+constant*K between D^(-1)Phi_l vectors and divide by k_l. For J
+the result is -log k_l+O_N,b(1)=4 l log l+O_N,b(l), by the positive
+Bessel series at fixed b. A temporal derivative on the loop gives
+partial_b log c_l=l/b+O_b(1), and elsewhere is zero, up to scalar
+conventions. For a spatial plaquette price S_p=1-Re U_p the derivative
+is -(S_p K+K S_p)/2 because its coupling is split between the two
+magnetic half-weights. After the two D^(-1) factors this becomes
+-(S_p C+C S_p)/2. Its nonscalar contribution on
+this diagonal vanishes by a single edge center flip in product Haar.
+Every momentum multiplier commutes with D and C and contributes a
+number bounded by its norm after the same division. Thus the entire
+proposed right side is O_B(1+l), impossible. The finite-dimensional
+span is closed in the antipodal covariance quotient, proving (1).
+This proof uses no asserted Ward identification of a continuum stress
+tensor. It gives no mesh-uniform size for the combined residual.
+
+2. The conditional variance left by every spatial shift
+
+Let Z_k(t)=Tr(1_k K^t) in a complete spatial momentum sector k and
+p_k(t)=Z_k(t)/Z(t). For V=Z(n)Z(3n)/Z(2n)^2-1, define V_k by
+the identical formula in sector k. For nonempty sectors put
+u_k=p_k(2n)/p_k(n). Two exact original-ensemble decompositions are
+
+   Var_n H = Var_{p(n)}(E_n[H|k]) + sum_k p_k(n) Var_n(H|k),
+   V = sum_k p_k(n)(u_k-1)^2 + sum_k p_k(n)u_k^2 V_k.             (2)
+
+The second is total variance for the density e^(-nH) Z(n)/Z(2n)
+against the actual original thermal law. Only the first term in
+each formula is the optimal response based on spatial momentum alone.
+These statements concern inference from the momentum at one clock;
+data that include the complete function Z(t) already determine its
+derivatives. Separate estimates of every missing conditional variance
+would be sufficient.
+
+At fixed even N=n>=6 on the true isotropic hypertorus, take the
+strong-coupling limit b down to zero. With q=[I_2(b)/I_1(b)]^4,
+L=-log q, the complete leading asymptotics at this single matched clock are
+
+     Var_n H ~ 3 N^3 L^2 q^n,        sum_k p_k Var_n(H|k) ~ 3 L^2 q^n,
+     V ~ 3 N^3 q^n,                 sum_k p_k u_k^2 V_k ~ 3 q^n.   (3)
+
+To verify them, the kinetic C has one Perron vector and precisely
+3 N^3 norm-one plaquette characters with eigenvalue q. Every other
+physical spin network has total edge label at least five, by Gauss
+invariance and the absence of shorter noncontractible cycles at N>=6.
+Translations decompose the plaquette space into exactly three copies
+of the regular spatial translation representation. On each sector,
+d^2 C<=X<=C with d=1-O_N(b) sandwiches every ordered eigenvalue
+by the min-max principle, and X and K are unitarily intertwined
+sector by sector. Normalizing by the common Perron root therefore
+gives three eigenratios q(1+O_N(b)) per sector. The elementary series
+bound c_l<=e^(b^2/4)(b/2)^l/(l+1)! for small positive b gives the
+remaining kinetic trace at any fixed power t>0 as O_{t,N}(b^(5t)):
+the multiplicity of a product label is at most prod_e(l_e+1)^2,
+and there are finitely many edges here. The min-max comparison gives
+the same order for K's remaining trace. For the energy-squared tail
+replace t=n by n-epsilon with 5(n-epsilon)>4n and use
+x^epsilon |log x|^2=O_epsilon(1) for 0<x<=1. The expected energy
+squared is consequently 3 N^3 L^2 q^n(1+o(1)) and its squared
+mean is smaller. The k=0 sector contains the vacuum and three
+plaquette states, yielding 3 L^2 q^n(1+o(1)) in the conditional
+term. In each moving sector all leading energies coincide up to O_N(b),
+so their squared deviation from L is o(L^2). The higher-energy tail
+just bounded controls all remaining contributions. For V expand
+the three traces. Its k=0 contribution in (2) is 3 q^n(1+o(1)).
+For moving k, p_k(n)u_k^2 V_k <= p_k(n)u_k^2(1+V_k)
+= Z(n) Z_k(3n)/Z(2n)^2 = O_N(q^(3n)), which proves (3).
+The hidden fraction here is 1/N^3 for each statistic; its behavior
+along the weak-coupling continuum trajectory does not follow from (3).
+
+3. Loss of the lowest actual excited state in a finite Wilson family
+
+There is a stronger, low-temperature obstruction for the original
+anisotropic plaquette action. Keep N>=6 and its temporal coupling
+b>0 fixed, and switch on a sufficiently small magnetic coupling v>0.
+The plaquette eigenspace at v=0 is isolated. The first derivative of
+its normalized log-eigenratios vanishes. Its effective second derivative
+is D_b I + J_b A, where A is the adjacency of elementary spatial
+plaquettes sharing a link. The direct SU(2) calculation is (5) of
+ShortPeriodMomentumAndMagneticDispersion.txt. Set a=I_2(b)/I_1(b),
+c=I_3(b)/I_1(b), R(x)=(1+x)/(1-x). The off-diagonal weight obeys
+
+    16 J_b = R(a^2)+3R(a^2 c)-4R(a^4) > 0     for ALL b>0.        (4)
+
+Indeed under one-link probability proportional to exp(b Re U) dU
+we have E chi_1=2a and E chi_1^2=1+3c by SU(2) fusion, where chi_1
+denotes the fundamental character. Its variance is strictly positive.
+Multiply the resulting (1+3c)/4>a^2 by a^2, and apply convexity
+and strict monotonicity of R on [0,1). The adjacency is connected
+and 12-regular, so the uniform plaquette sum is its simple top
+eigenvector and lies at exactly zero momentum. Finite-dimensional
+analytic perturbation in the isolated spectral cluster now shows
+that the first excited eigenstate is simple and at zero momentum
+for all sufficiently small positive v=v(b,N). Translation commutes
+with the perturbed transfer, and the top vector tends to the uniform
+translation invariant vector. Thus the first physical lattice
+excitation energy g is strictly smaller than the smallest moving
+energy g_mov, measured from the same Perron level in ticks.
+
+At this fixed interacting transfer let n increase, in the formulas
+above. Then Var_n H~g^2 exp(-ng), and V~exp(-ng). The entire moving
+Gibbs probability with its energy-squared moment is O(exp(-n g_mov))
+by fixed-volume trace summability. The momentum-only heat-capacity
+term in (2) is O(exp(-n g_mov)): bound the variance by the squared
+deviation from E[H|0] and apply conditional Jensen on moving sectors.
+The momentum chi-square in (2) is also O(exp(-n g_mov)). Each moving
+u_k=O(exp(-n g_mov)) because its conditional initial energies are
+at least g_mov, and u_0-1=O(exp(-n g_mov)) by normalization.
+Thus even the optimum response from the complete momentum distribution
+loses the leading exponential in both statistics in this regime.
+This example uses genuine anisotropic Wilson dynamics and increasing
+time at fixed spatial size. The clock defect (1) and identities (2)
+include the original running isotropic coupling, but no bound proved
+here compares the physical-period rates at that coupling.
+
+The finite-volume calculations use the exact character and pressure
+normalizations in WilsonThermalResponseVariationalDefect.txt and
+ShortPeriodMomentumAndMagneticDispersion.txt. Historical work on
+the strong-coupling Wilson glueball transfer and its spatial dispersion
+includes G. Muenster, Nucl. Phys. B 256 (1985) 67-76,
+https://www-library.desy.de/preparch/desy/postpr/1985/desy85-007.pdf .

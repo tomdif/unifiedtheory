@@ -12,8 +12,14 @@
   The running from M_P to M_Z uses the SM beta functions (which depend on
   the derived matter content: 3 generations, charges as derived).
 
-  The SU(2) coupling α₂(M_Z) is computable from one-loop running and
-  matches experiment to ~9%.
+  CORRECTION (2026-11-09): SU(2) is asymptotically free (b₂ = 19/6 > 0), so
+  running DOWN from M_P lowers 1/α₂:
+    1/α₂(M_Z) = 4π − 19·39/(12π) ≈ −7.1 < 0.
+  The boundary condition g²(M_P) = 1 therefore puts a one-loop pole
+  above M_Z (after 48π²/19 ≈ 24.9 of the 39 e-foldings). An earlier version
+  of this file used the opposite sign (≈ 32.2, "matches experiment to ~9%");
+  that claim was wrong and is withdrawn. See
+  GAUGE_AND_ALPHA_GATES_2026-10-25.md.
 
   Zero sorry. Zero custom axioms.
 -/
@@ -57,9 +63,13 @@ theorem inv_alpha_em_eq : inv_alpha_em_planck = 1 / alpha_em_planck := by
 /-! ## The SU(2) coupling at M_Z -/
 
 /-- The inverse SU(2) fine structure constant at M_Z.
-    1/α₂(M_Z) = 1/α₂(M_P) + b₂/(2π) × N_e
-    = 4π + (19/6)/(2π) × 39
-    = 4π + 19×39/(12π).
+    1/α₂(M_Z) = 1/α₂(M_P) − b₂/(2π) × N_e
+    = 4π − (19/6)/(2π) × 39
+    = 4π − 19×39/(12π).
+
+    Sign: with β(g) = −b₂ g³/(16π²) and b₂ > 0 (asymptotic freedom), the
+    coupling grows toward the infrared, so the inverse coupling DECREASES
+    when running down from M_P to M_Z.
 
     This uses:
     - g₂²(M_P) = 1 → α₂(M_P) = 1/(4π) → 1/α₂(M_P) = 4π
@@ -70,11 +80,42 @@ theorem inv_alpha_em_eq : inv_alpha_em_planck = 1 / alpha_em_planck := by
     3 generations of fermions + 1 Higgs doublet give
     b₂ = 22/3 - 4/3 × n_generations - 1/6 × n_Higgs
        = 22/3 - 4 - 1/6 = 22/3 - 25/6 = 44/6 - 25/6 = 19/6. -/
-noncomputable def inv_alpha_2_MZ : ℝ := 4 * Real.pi + 19 * 39 / (12 * Real.pi)
+noncomputable def inv_alpha_2_MZ : ℝ := 4 * Real.pi - 19 * 39 / (12 * Real.pi)
 
-/-- The SU(2) inverse coupling is positive (well-defined, no Landau pole). -/
-theorem inv_alpha_2_MZ_pos : 0 < inv_alpha_2_MZ := by
-  unfold inv_alpha_2_MZ; positivity
+/-- **Honest negative.** With g₂²(M_P) = 1 the one-loop SU(2) inverse coupling
+    at M_Z is NEGATIVE: the perturbative running hits a pole before reaching
+    M_Z. The boundary condition g² = 1 at M_P is incompatible with a
+    perturbative SU(2) at the electroweak scale. -/
+theorem inv_alpha_2_MZ_neg : inv_alpha_2_MZ < 0 := by
+  unfold inv_alpha_2_MZ
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have h4 : Real.pi < 3.15 := Real.pi_lt_d2
+  have key : 4 * Real.pi - 19 * 39 / (12 * Real.pi)
+      = (48 * Real.pi ^ 2 - 741) / (12 * Real.pi) := by
+    field_simp; ring
+  rw [key]
+  apply div_neg_of_neg_of_pos _ (by positivity)
+  nlinarith
+
+/-- One-loop inverse SU(2) coupling after running `N` e-foldings down from
+    M_P with g₂²(M_P) = 1. -/
+noncomputable def inv_alpha_2_run (N : ℝ) : ℝ := 4 * Real.pi - 19 * N / (12 * Real.pi)
+
+theorem inv_alpha_2_run_MZ : inv_alpha_2_run 39 = inv_alpha_2_MZ := by
+  unfold inv_alpha_2_run inv_alpha_2_MZ; ring
+
+/-- The one-loop pole sits at N⋆ = 48π²/19 e-foldings below M_P. -/
+theorem inv_alpha_2_run_pole : inv_alpha_2_run (48 * Real.pi ^ 2 / 19) = 0 := by
+  unfold inv_alpha_2_run
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  field_simp; ring
+
+/-- The pole is reached strictly before M_Z (N⋆ < 39). -/
+theorem inv_alpha_2_pole_before_MZ : 48 * Real.pi ^ 2 / 19 < 39 := by
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have h4 : Real.pi < 3.15 := Real.pi_lt_d2
+  rw [div_lt_iff₀ (by norm_num)]
+  nlinarith
 
 /-- The SU(2) beta coefficient from matter content.
     b₂ = 22/3 - 4/3·N_g - 1/6·n_H = 22/3 - 4 - 1/6 = 19/6.
@@ -95,12 +136,9 @@ theorem su3_beta_from_matter :
 -- α_em(M_Z) = α₂(M_Z) × sin²θ_W(M_Z).
 -- sin²θ_W(M_Z) ≈ 0.231 after RG running from 3/8 at M_P.
 -- The running requires the U(1) coupling (different origin: dressing sector).
--- Without U(1): α₂(M_Z) = 1/(4π × inverseCoupling(1,19/6,39)) ≈ 1/32.2.
--- Experiment: 1/α₂ ≈ 29.5. Prediction within 9%.
-
--- Note: inv_alpha_2_MZ_pos already proves positivity above.
--- Experiment: 1/α₂(M_Z) ≈ 29.5. This formula gives ≈ 32.2 (9% overshoot,
--- because we run from M_P instead of M_GUT: 6 extra e-foldings).
+-- With g²(M_P) = 1 the one-loop value is 1/α₂(M_Z) ≈ −7.1 (inv_alpha_2_MZ_neg):
+-- no perturbative prediction exists. Experiment: 1/α₂(M_Z) ≈ 29.5.
+-- The previously quoted "≈ 32.2, within 9%" came from a sign error.
 
 /-! ## Complete coupling summary -/
 
@@ -110,7 +148,8 @@ theorem su3_beta_from_matter :
     (1) α_em(M_P) = 3/(32π) (from g²=1 [DEFINED] and sin²θ_W=3/8 [DERIVED])
     (2) β₂ = 19/6 (from N_g=3 [DERIVED] and n_H=1 [ASSUMED])
     (3) β₃ = 7 (from N_g=3 [DERIVED] and N_c=3 [DERIVED])
-    (4) 1/α₂(M_Z) = 4π+19×39/(12π) (one-loop RG [STANDARD QFT FORMULA])
+    (4) 1/α₂(M_Z) = 4π−19×39/(12π) < 0 (one-loop RG [STANDARD QFT FORMULA]):
+        the g²(M_P)=1 boundary condition FAILS to reach M_Z perturbatively
 
     What REQUIRES additional input:
     (5) sin²θ_W(M_Z) ≈ 0.231 (needs U(1) RG, different origin)
@@ -123,11 +162,11 @@ theorem fine_structure_summary :
     ∧ ((22:ℝ)/3 - 4/3 * 3 - 1/6 * 1 = 19/6)
     -- β₃ from N_g=3, N_c=3 (both derived)
     ∧ ((11:ℝ) - 2/3 * 2 * 3 = 7)
-    -- 1/α₂(M_Z) is positive (no Landau pole)
-    ∧ (0 < inv_alpha_2_MZ)
+    -- 1/α₂(M_Z) is negative: one-loop pole above M_Z (honest negative)
+    ∧ (inv_alpha_2_MZ < 0)
     -- α_em(M_P) is positive
     ∧ (0 < alpha_em_planck) := by
   exact ⟨rfl, su2_beta_from_matter, su3_beta_from_matter,
-         inv_alpha_2_MZ_pos, alpha_em_planck_pos⟩
+         inv_alpha_2_MZ_neg, alpha_em_planck_pos⟩
 
 end UnifiedTheory.LayerA.FineStructure

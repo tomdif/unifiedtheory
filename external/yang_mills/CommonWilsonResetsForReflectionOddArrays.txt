@@ -1,0 +1,374 @@
+Common Wilson resets for correlated reflection-odd arrays
+19 November 2026
+
+This note proves a family extension of a common conditional reset. The
+reset itself is an input: no new common minorization for a two-loop
+conjugacy class is asserted here. Once available for one local reading,
+its cost is paid once, not once for every element of the array. All
+conditional expectations and reflection comparisons use the original
+homogeneous stationary Wilson measure.
+
+1. What a common reset gives before using spatial reflection
+
+Let T_i be readings of blocks of spatial links on one cut. No action
+face may touch two of the private blocks. Let E contain all other
+spacetime links, including both adjacent spatial cuts. The true block
+laws are then independent conditional on E. Suppose, uniformly in E,
+
+             Law(T_i | E) >= alpha nu_i,   0 < alpha <= 1,          (1)
+
+where nu_i is independent of E. Reflected copies use the transported
+reference measure. The reference need not dominate the actual law,
+and a function is allowed to vanish nu_i-almost everywhere.
+
+For every square-integrable function phi_i of T_i,
+
+       E Var(phi_i(T_i) | E) >= alpha Var(phi_i(T_i)).               (2)
+
+Indeed write Law(T_i|E)=alpha nu_i+(1-alpha)rho_E. Set m0,V0 to
+the mean and variance under nu_i and m_E,V_E to those under rho_E.
+The unconditional variance equals
+
+ alpha V0+(1-alpha)E V_E
+ +alpha(1-alpha)|m0-E m_E|^2+(1-alpha)Var(m_E).
+
+The averaged conditional variance has the same first three terms,
+with the last replaced by alpha(1-alpha)Var(m_E). Subtract alpha
+times the first display; the remainder is nonnegative. Truncation
+justifies the calculation for L2 functions. The calculation also
+holds for complex means and squared absolute deviations.
+
+Thus for deterministic complex coefficients a_i,
+
+ E Var(sum_i a_i phi_i(T_i) | E)
+             >= alpha sum_i |a_i|^2 Var(phi_i(T_i)).                (3)
+
+There is no independence assumption on the exterior or on the
+unconditional readings. The remaining question is the actual
+unconditional covariance of the sum.
+
+2. Reflection-odd cells and all spatial profiles
+
+Take an even periodic spatial torus and an aligned coarse rectangular
+grid with spacings ell_j dividing the corresponding side lengths.
+The spacings are even. Inside each coarse cell place the orbit of one
+local reading under the three coordinate reflections about the cell
+center. Label the eight copies by epsilon in {+1,-1}^3. Reflect the
+entire prescription: loops, roots, connectors, and private blocks.
+Place it sufficiently far from the three center planes and cell walls
+that all eight private blocks are disjoint and noninteracting, also
+between cells. All spatial planes used below must miss the supports of
+the readings, including retained connectors on which they depend.
+
+Let phi_{x,epsilon} be these reflected readings and put
+
+ H_x = sum_epsilon epsilon_1 epsilon_2 epsilon_3 phi_{x,epsilon},
+ sigma^2 = Var(phi_{0,(+,+,+)}).
+
+Wilson symmetry gives the same marginal variance sigma^2 to every
+copy. H_x is odd under each of the three spatial reflections about
+its cell center, so its mean is zero. Then, for every complex profile
+w on the entire periodic coarse grid,
+
+ Var(sum_x w_x H_x) <= 8 Var(H_0) sum_x |w_x|^2
+                    <= 64 sigma^2 sum_x |w_x|^2.                   (4)
+
+For the uniform profile on a rectangular subarray, including the
+whole coarse torus, the first constant 8 can be replaced by 1.
+Consequently its variance is at most 8 sigma^2 times the number of
+cells. These estimates allow any number of cells.
+
+Here is the reflection argument with its momentum qualification.
+Fix transverse Fourier coefficients and form the complex reading A_i
+on layer i. Reflect about a midpoint between two distinct layers.
+The action maps A_i to minus A_j, with the conjugation prescribed in
+reflection positivity. Thus c_r=E[conj(A_0) A_r] is real and <=0
+for every nonzero coarse displacement r. Translation gives c_-r=c_r.
+Positivity of the uniform-layer variance gives
+sum_{r != 0}|c_r| <= c_0. Hence every Fourier value of this covariance
+sequence is at most 2c_0. Iterate over three axes, then use coarse
+translation diagonalization to obtain the first inequality in (4)
+for arbitrary profiles. The second uses reflection positivity again
+inside one cell: write the eight-term alternating sum as a difference
+of two reflected plane sums. Their cross pairing is nonnegative.
+Repeat for the remaining two axes to bound Var(H_0) by 8 sigma^2.
+
+For the uniform profile one instead drops all nonpositive pairings
+between distinct layers at each step; no Fourier factor 2 is needed.
+This works for a finite embedded rectangular subarray as well.
+
+The midpoint planes are ordinary site-reflection planes, because the
+coarse spacings are even. On a torus choose the shorter displacement
+between layers; the antipodal fixed plane must also miss both supports.
+The strict support separation imposed above ensures this. Spatial
+reflection positivity follows from the original Wilson action and
+survives the stationary temporal-period limit. This is the argument
+of SignedSpatialSusceptibilityAndRawWilsonMagneticCounts.txt, section
+1, applied also within a cell; no diagonal-reflection input is used.
+
+3. A single reset cost for the entire correlated bank
+
+Let F=sum_x w_x H_x. Conditional independence of all private blocks,
+(2), and (4) give
+
+       E Var(F | E) >= (alpha/8) ||F||_2^2.                        (5)
+
+For the uniform profile on a rectangular subarray the constant is
+alpha. The estimate includes arbitrary signs and cancellations in w.
+It uses the individual reset (1), not a reset of the joint array.
+
+Write P=exp(-aH) for the actual stationary Wilson Markov transfer.
+Since E includes the complete preceding cut, the variance tower gives
+
+ ||F||^2-||PF||^2 = E Var(F(X_0) | X_{-1})
+                 >= E Var(F | E) >= (alpha/8)||F||^2.              (6)
+
+In particular <F,(I-P)F> >= (alpha/16)||F||^2, by positivity of P.
+The constants for the uniform profile improve as in (5). If the
+available reset is alpha_b=c b^-12 exp(-1.182 b), its cost remains
+alpha_b here, independent of the number of cells.
+
+These are genuine original-cut Rayleigh and conditional-variance
+bounds on the indicated linear space. This space is not asserted to
+be invariant under P. Thus (6) cannot be iterated on P^n F without a
+new estimate on the prepared sources. A diverging alpha_b/a along a
+continuum trajectory gives a lower bound on the raw state's mean
+physical energy, not a mass gap or an exponential late-heat bound.
+
+4. Fine zero momentum: a cancellation and a nonvanishing alternative
+
+Coarse zero momentum is not fine zero momentum. If the eight readings
+are merely reflected translates of the SAME scalar plaquette trace,
+then their full fine-translation sums agree, and the alternating sum
+has exactly zero projection onto fine spatial momentum zero. The
+uniform coarse bank may instead occupy nonzero aliases.
+
+A two-loop seed need not have this defect. For D>=3, take the two
+oriented elementary holonomies Q_23(x) and Q_31(x+D e3), joined by
+the straight 3-direction connector Gamma, and use the real reading
+
+ F_D(x) = Im Q_23(x) . Ad(Gamma) Im Q_31(x+D e3).                   (7)
+
+It is gauge invariant and center neutral. A common reset for the
+joint rooted conjugacy class, with the connector retained, supplies
+(1) for this seed. Its availability is a separate input. Place its
+eight reflected copies in separated octants as above. The alternating
+orbit of (7) has a NONZERO full fine-zero projection.
+
+For an explicit check use a cubic torus of side N>2D, k=2pi/N,
+one imaginary quaternion unit i, and the Cartan configuration
+
+ U_1(x)=exp(i epsilon cos(k x_3)),
+ U_2(x)=exp(i epsilon sin(k x_3)),  U_3(x)=1.
+
+All connectors in (7) are identity. With theta=k(x_3+1/2) and
+s=sin(k/2), the two imaginary plaquette components are
+
+ Im Q_23(x) = -2 epsilon s cos(theta) i + O(epsilon^3),
+ Im Q_31(x) = -2 epsilon s sin(theta) i + O(epsilon^3).
+
+Therefore the complete fine-translation sum of F_D is
+2 epsilon^2 s^2 N^3 sin(kD)+O(epsilon^4 N^3).
+Reflection in axes 1 or 2 reverses exactly one of these two oriented
+plaquettes; reflection in axis 3 reverses both and reverses their
+relative separation. Common shifts of the face bases do not change
+a full translation sum. The alternating eight-orbit sum is therefore
+
+           16 epsilon^2 s^2 N^3 sin(kD)+O(epsilon^4 N^3),           (8)
+
+which is nonzero for sufficiently small nonzero epsilon. Offsetting
+the seed before making its reflection orbit does not change this
+calculation. This verifies a nontrivial gauge-invariant, center-neutral,
+reflection-odd fine-zero component inside the two-loop construction.
+
+Nonvanishing alone does not transfer (6) to that component. Averaging
+over all fine translations combines overlapping private-block arrays;
+the original conditional independence proof no longer applies to the
+combined source. A separate cancellation or covariance estimate is
+needed before making a fine-zero Rayleigh claim. Formula (4) applies
+to every profile on one coarse array, not automatically to sums over
+different translated arrays. Section 6 supplies such a cancellation
+estimate for the specific two-loop seed (7).
+
+5. Why an arbitrary majority does not follow from the reset
+
+The limitation can already be seen in the precise probabilistic input.
+Let Z be a fair sign and, conditional on Z, let Y_i be independent
+with law (1-alpha)delta_Z+alpha Uniform{+1,-1}. This has exactly the
+same common-reset form. For S=sum_{i=1}^m Y_i,
+
+ E Var(S|Z)=m alpha(2-alpha),
+ Var(S)=m alpha(2-alpha)+m^2(1-alpha)^2.
+
+Thus additive normalized innovation can fall as 1/m unless spatial
+covariances are controlled. For odd m the majority is balanced but
+its conditional variance is 4p_m(1-p_m), where
+p_m=Pr[Bin(m,alpha/2)>m/2] decays exponentially in m for alpha<1.
+This is a test of what (1) alone implies, not a claimed Wilson model.
+The reflection signs in (4), or a further original-law input, are
+essential to the family conclusion.
+
+6. A stronger actual Wilson bound on the complete fine-translation span
+
+For the particular seed (7) the conditional reset can be bypassed.
+Keep D>=3 fixed. Offset the seed by a fixed positive vector c far
+enough into the positive octant that its eight reflected copies have
+disjoint supports. Write H_x for the alternating orbit centered at x,
+as above, and now sum over ALL fine spatial sites:
+
+                    G_w = sum_x w_x H_x.
+
+Choose a fixed even ell, depending only on D and c, sufficiently large
+for the separated-support arguments below. On spatial tori with sides
+divisible by ell, there is c_D,c>0 independent of b>=1 and the volume
+such that, for all complex profiles w,
+
+ ||G_w||^2-||P G_w||^2 >= c_D,c (1+b)^(-2) ||G_w||^2.              (9)
+
+This includes the uniform full fine-zero member, which is nonzero by
+(8), and arbitrary spatial smearings of this fixed microscopic source.
+The proof uses the genuine conditional vMF laws of original links,
+not the joint conjugacy-class minorization assumed earlier.
+
+The private edges and their unique coefficient.
+In the unreflected term F_D(r) choose the direction-2 edge at r and
+the direction-1 edge at r+(D+1)e3. Neither lies in Gamma. They are
+noncofacial. Among every fine translate of all eight reflected seed
+prescriptions, exactly ONE term contains both of these edges in its
+loops: this original F_D(r).
+
+To check the incidence, a direction-2 edge can occur only in the
+23 loop and a direction-1 edge only in the 31 loop; the connector
+contains direction-3 edges only. Under the reflection epsilon, the
+possible positive-convention bases of these edges, before an overall
+translation, are respectively
+
+ -1_(epsilon2=-1)e2 + {0,epsilon3}e3,
+ -1_(epsilon1=-1)e1 + epsilon3 {D,D+1}e3.
+
+Their target relative displacement is (D+1)e3. Its two zero transverse
+components force epsilon1=epsilon2=+1. Since D>=3, its positive
+longitudinal component forces epsilon3=+1 and selects the bottom
+direction-2 edge and top direction-1 edge. This proves uniqueness.
+Each torus side is larger than 2D+2, so none of these displacements
+aliases; the choice of ell ensures it. The coefficient of the unique term is
+w_(r-c), because r is the unreflected seed root in cell r-c.
+
+Take roots r in one congruence class modulo ell and free precisely
+these pairs of edges. Choose ell so no action face touches two free
+edges, and no individual reflected two-loop prescription meets two
+different free pairs. Conditional on the complete spacetime complement
+E_C, all free edges are independent with their original vMF laws
+
+             nu_h(dq) proportional to exp(h.q)dq,  |h|<=6b.
+
+Furthermore G_w is a constant plus a sum of functions of the separate
+pairs. In one pair write the variables q,r'. Every contribution other
+than the unique term depends on at most one of them. That term is
+
+                       w_x q^T A r',
+
+where A has singular values (1,1,1,0). Indeed multiplication or
+inversion of a quaternion is an orthogonal real-linear map, the
+imaginary-part map is a rank-three orthogonal projection, and the
+retained connector acts by an orthogonal map on its three imaginary
+components. All of these factors are fixed on E_C.
+
+The mixed product-Hoeffding projection is therefore exactly
+
+             w_x (q-E q)^T A (r'-E r').
+
+It is orthogonal to all the remaining single-variable terms. Thus
+there is no cancellation of its variance by nearby translated loops.
+
+Uniform transverse variance in an actual vMF law.
+For h=hn, the covariance has three equal tangent eigenvalues
+I_2(h)/(h I_1(h)), interpreted as 1/4 at h=0. They are at least
+c/(1+h). One elementary proof for h>=1 integrates the angular annulus
+c0/sqrt(h)<=angle(q,n)<=c1/sqrt(h): its probability is bounded below
+by a positive constant, using Z(h)<=C e^h h^(-3/2), and its squared
+transverse radius is at least c/h. Rotational symmetry divides this
+variance equally among three directions. On 0<=h<=1, the density
+ratio to Haar is uniformly bounded. Consequently
+
+                 Cov_nu_h(q) >= c/(1+b) P_n,
+
+where P_n is a rank-three orthogonal projection. A rank-three partial
+isometry A between R4 spaces satisfies, for any rank-three projections
+P,Q,
+
+                  ||P A Q||_HS^2 >= 3-1-1=1.
+
+Delete the one-dimensional output and input complements successively,
+each of which removes at most ||A||op^2=1 from its squared HS norm.
+The variance of the mixed term is consequently at least
+
+                         c(1+b)^(-2)|w_x|^2.                      (10)
+
+Summing independent pairs and averaging over the ell^3 congruence
+classes gives, by the conditional-variance tower at the true preceding
+time cut,
+
+ ||G_w||^2-||P G_w||^2
+                  >= c(1+b)^(-2) ell^(-3) sum_x |w_x|^2.           (11)
+
+Upper norm without a volume factor.
+Split the full fine sum into the same ell^3 separated coarse grids.
+Apply (4) to each grid; the seed (7) has absolute value at most one,
+so Var(H_0)<=8. Hilbert-space Cauchy--Schwarz for the finite grid sum
+then gives
+
+                    ||G_w||^2 <= 64 ell^3 sum_x |w_x|^2.            (12)
+
+Combining (11) and (12) proves (9). All constants depend only on the
+fixed seed geometry. There is no long-distance independence assumption
+and no expansion in b. The parallel-direction-3 pair would NOT work:
+it also occurs with reversed loop roles in the all-negative reflected
+term, allowing cancellation. The two distinct directions in (10) are
+essential to the unique-coefficient argument.
+
+As in section 3, this is a bound on raw cut sources. It does not bound
+the same quotient for P^n G_w, nor prove that this source's lowest
+spectral support has a positive physical edge. In particular, an
+arbitrarily small low-energy spectral tail can be selected by a long
+positive-time preparation despite (9). What has been removed here is
+the coarse-momentum alias and the growth of the number of spatial
+insertions, not the late-preparation obstruction.
+
+7. Which part of this estimate reaches a physical boundary
+
+On the stationary Wilson path, fix at time t one of the private pairs
+used above. Write Q_t for conditional expectation given all links other
+than the pair. The residual R_t=(I-Q_t)G_w(X_t) is orthogonal to every
+function of this exterior. The mixed Hoeffding residual has the same
+property. In particular for 0<t<T,
+
+              E[R_t | X_0,X_T]=0,    E[R_t | X_0]=0.                (12)
+
+This applies to finite sums of such residuals at interior times. Even
+though their ordinary path variances can be large, the orthogonal
+projection representing a preparation on the physical endpoints kills
+them exactly. Their predictable complements Q_t G_w are not controlled
+by the private-pair lower bound.
+
+There is also a restriction directly on the surviving state. Let S be
+the closed span of all fine spatial translates in (9), alpha=c/(1+b)^2,
+and let g be any unit centered state. For d=dist(g,S), the projection
+onto S and the triangle inequality for ||(I-P^2)^(1/2)g|| give
+
+       d >= (sqrt(alpha)-sqrt(1-||Pg||^2))_+ /(1+sqrt(alpha)).       (13)
+
+The same S therefore cannot approximate a normalized bounded-energy
+state with squared error o((1+b)^(-2)) on the logarithmic trajectory.
+For g=P^n F/||P^n F|| the second square root in (13) is exactly
+sqrt(1-||P^(n+1)F||^2/||P^n F||^2), at any n with nonzero heat.
+This restriction includes all spatial coefficients, including a
+spatial Fourier filter applied after creating the fixed seed.
+
+Finally (9) persists for q(P)G_w whenever |q(lambda)|^2 is decreasing
+on [0,1] and the new state has positive finite norm. In the spectral
+measure of G_w, the functions 1-lambda^2 and |q(lambda)|^2 then have
+nonnegative covariance, as follows by integrating their differences
+against two independent copies. Products of I-P^h for h>0 have this
+property. Actual forward time preparation has multiplier lambda^n;
+its squared modulus increases on [0,1].

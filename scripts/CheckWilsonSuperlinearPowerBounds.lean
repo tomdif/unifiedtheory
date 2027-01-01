@@ -1,0 +1,9 @@
+import UnifiedTheory.Audit.WilsonSuperlinearPowerBounds
+
+#print axioms UnifiedTheory.Audit.WilsonSuperlinearPowerBounds.transfer
+#print axioms UnifiedTheory.Audit.WilsonSuperlinearPowerBounds.wall_residual
+#print axioms UnifiedTheory.Audit.WilsonSuperlinearPowerBounds.far_split
+#print axioms UnifiedTheory.Audit.WilsonSuperlinearPowerBounds.weighted_remainder
+#print axioms UnifiedTheory.Audit.WilsonSuperlinearPowerBounds.leading_derivative
+#print axioms UnifiedTheory.Audit.WilsonSuperlinearPowerBounds.inverse_curl
+#print axioms UnifiedTheory.Audit.WilsonSuperlinearPowerBounds.reassemble

@@ -1,0 +1,300 @@
+How a positive transfer can hide a second scalar state from incomplete walls
+20 November 2026
+
+1. A deformation based on the actual homogeneous Wilson transfer
+
+Fix a finite spatial torus of side N>=5 and its true nonnegative
+self-adjoint compact SU(2) Wilson transfer K, with positive real kernel
+in product Haar measure. Use Perron normalization ||K||=1. Let S(x)
+be the sum over the spatial elementary plaquettes of 1-Re U_p on a
+wall x. For frequency T>0 put f_T(x)=sign(sin(T S(x))), assigning
+either sign on its null set of zeros, and let U_T be multiplication
+by f_T. For 0<c<1 define the following COMPARISON transfer:
+
+              K_T = K + c U_T K U_T.                              (1)
+
+Its kernel is K(x,y)[1+c f_T(x)f_T(y)]. It is strictly positive as
+a path weight, positive semidefinite as an operator, and invariant
+under local gauge transformations, all electric center flips, and the
+spatial lattice translations, reflections and rotations. The change
+couples two adjacent times and depends on an entire spatial slice.
+It modifies the Wilson action. It need not respect exchange of space
+and time axes, nor does it preserve the Wilson one-link conditional law.
+
+2. The second scalar survives on the finite-volume physical energy scale
+
+For any one spatial link q, with all others fixed, S(x)=C-H dot q on
+the sphere of unit quaternions. For almost all fixed links H!=0: the
+staple field is real analytic and is nonzero at the identity field.
+A nonconstant sphere height sends Haar to a law with a Lebesgue
+density. This remains absolute continuity for the pushforward of any
+integrable weight times Haar. The square wave sign(sin(T u)) has mean
+zero against every fixed integrable density as T tends to infinity,
+by approximation with step functions or the Riemann-Lebesgue lemma.
+Thus U_T tends weakly to zero as an operator on cut L2, including on
+the gauge-invariant subspace. The same fact holds when integrating
+only one unobserved spatial link, for almost every setting of the rest.
+
+Consider B(u,v)=K^(1/2)u+sqrt(c) U_T K^(1/2)v. Then B B*=K_T and
+B*B differs from the block diagonal K direct-sum cK only in its
+off-diagonal blocks, with norm sqrt(c)||K^(1/2) U_T K^(1/2)||.
+This tends to zero by compactness on both sides: replace K^(1/2)
+by finite-rank operators and use the preceding weak convergence.
+B*B and BB* have the same nonzero eigenvalues with multiplicities.
+The comparison and proof restrict to the spatially invariant,
+electric-center-neutral gauge sector, since f_T is a scalar. In
+this sector the two largest eigenvalues of the block diagonal are
+at least 1 and c respectively. The top is exactly 1. Consequently
+the physical excitation energy of K_T above its Perron eigenstate
+is at most -a^(-1)log[(c-eta)/(1+eta)] when the off-diagonal norm
+is <=eta<c. Strict kernel positivity gives a simple Perron eigenvalue.
+
+Along any mesh take c(a)=exp[-a mu(a)] with positive mu(a) decreasing
+to zero, and choose T(a) so eta=o(a mu(a)). This gives an excitation
+with physical energy <=mu(a)+o(mu(a)) in the indicated scalar sector.
+There is no assertion that this cutoff-dependent vector couples to a
+fixed local continuum observable or yields a massless continuum theory.
+
+3. Agreement on all proper raw wall masks at two physical periods
+
+For an actual periodic path of length t>=3, the Radon-Nikodym numerator
+for the modified measure relative to Wilson is
+
+            W_T=product_j [1+c f_T(x_j)f_T(x_(j+1))].              (2)
+
+Let a deterministic mask of raw links omit at least one spatial link
+on each time slice with at most one exception. It can retain every
+temporal link. For ANY such mask M, at fixed regulator and t,
+
+        E_Wilson |E_Wilson[W_T|M]-(1+c^t)| -> 0.                  (3)
+
+Expand over subsets of the edges of the time circle. Only the empty
+and full subsets have all degrees even, contributing 1 and c^t.
+Every other term has at least two odd time vertices. Choose an odd
+vertex whose mask omits a spatial link q. Hold all other links fixed.
+All the other signs have absolute value one and are independent of
+q as functions. Integrating the single remaining square wave against
+the true one-link conditional costs a quantity tending to zero in
+absolute value, by section 2. Dominated convergence and conditional
+expectation contraction in L1 prove (3). Positivity of the normalized
+true path density justifies all disintegrations, also when some raw
+temporal links are observed. The same expansion with no observations
+gives Z_T(t)/Z(t) -> 1+c^t. Dividing (3) by the normalizer proves TV
+convergence of the two observed laws at arbitrarily fine resolution.
+At any fixed cutoff there are finitely many raw masks, so the maximum
+TV over all these masks tends to zero. This is an existence argument
+for T; the choice may grow arbitrarily quickly with the cutoff.
+
+Apply this argument at both t=n and t=2n on the same N=2n box, with
+an tending to a positive physical side s. Choose one increasing
+frequency per cutoff that meets both TV and partition tolerances
+(e.g. a^j with j tending to infinity) as well as the spectral error
+of section 2. The FULL one-box entropy changes by
+
+   [2 log Z_T(n)-log Z_T(2n)] - [2 log Z(n)-log Z(2n)]
+          = 2 log(1+c^n) - log(1+c^(2n)) + o(1) -> log 2.         (4)
+
+This holds for every true Wilson value on the right-hand box. In
+particular any criterion using continuity and ONLY the partial-mask
+observations of (3), positive transfer, and the listed spatial
+symmetries must explain why it excludes (1). The comparison covers
+raw masks with at most one fully observed time slice. Measurements
+containing two full walls can directly probe the extra state.
+
+4. A local Wilson test distinguishes the two models
+
+For one unobserved spatial link q in the original four-dimensional
+path integral, the true conditional has spherical density proportional
+to exp(h dot q), |h|<=6b. Under (1), fixing all other variables
+adds the factors [1+c s_- f_T(q)][1+c f_T(q) s_+], where s_-,s_+
+are the signs on its two temporal neighbors. Opposite signs give a
+constant factor. For equal signs s, write their product as
+(1+c^2)[1+d s f_T(q)], d=2c/(1+c^2). For almost every fixed set
+of other links the original conditional mean of f_T tends to zero.
+On equal-sign backgrounds the conditional TV discrepancy is
+c/(1+c^2)+o(1), independent of which common sign occurs. Thus omission
+of even one raw link per slice can conceal an order-one change in the
+local specification. The conditional discrepancy is at fixed cutoff
+as frequency grows, whereas (4) uses a diagonal sequence.
+
+This obstruction is to inferring the full physical-rectangle estimate
+from incomplete observations. The unmodified Wilson measure has the
+explicit spatially local action, which is an essential additional input.
+For positive estimates on the true measure see
+SparseWilsonWallCyclesAndPhysicalSewingPurity.txt.
+
+5. Excluding this scalar directly in the unmodified Wilson spectrum
+
+There is a stronger positive result than the one-link discrepancy.
+Let B=1+b, V=N^3 and let S again be the whole spatial action without
+the coefficient b. In the genuine two-tick Wilson bridge put
+W=(T S) mod 2 pi at the middle wall, T>0. Conditional on ARBITRARY
+endpoint walls, W has normalized circle Haar density within
+
+  delta <= C exp(-c x^2)/(1-exp(-c x^2))
+                   + C(1+B^4/T) exp(-c V),    x=T sqrt(V)/B,       (5)
+
+in supremum norm, for sufficiently large V. Constants are numerical.
+Thus x tending to infinity suffices for the whole periodic readout to
+be uniformly Haar on the matched mesh. This includes arbitrary sharp
+decisions based on the total action modulo its period, including f_T.
+
+To prove it, choose m>=cV separated spatial faces at the middle wall.
+On each face reserve two opposite edges q,r and fix all other links
+in the bridge, including its temporal links. No plaquette contains
+reserved links from two distinct pairs, so the conditional laws
+factor over the m pairs. Up to an additive constant, S is a sum of
+pair readings A dot q + D dot r + q dot O r, with O orthogonal from
+the target plaquette and arbitrary pinned additive vectors. The true
+conditional log density on one pair has gradient-Lipschitz constant
+and Laplacian bounded by Cb. For all real frequencies u its amplitude
+is bounded by
+
+    min{exp[-c min(u^2/B^2,1)], C B^4/|u|}.                       (6)
+
+The first bound follows by the four-corner cap comparison of
+UniformConditionalWilsonShearNoiseAndImaginaryTemporalSources.txt,
+sections 2-3. In detail, at log-gradient <=C sqrt(B), true density
+is comparable throughout caps of radius h=c/sqrt(B+|u|). These
+centers have mass >=1/2 by integration by parts of the log density;
+averaging the normalized cap measures with their original center
+weights is dominated by C times the true law. For independent cap
+draws q,q',r,r', the phase contrast is u(q-q') dot O(r-r'), with
+absolute value <=1 and mean square >=c u^2 h^4, from the two common
+tangent directions. Telescoping the four unit phases about any one
+constant phase bounds the mean square phase contrast by C times the
+mean square distance to that constant on the caps. Averaging and
+minimizing gives the first part of (6).
+
+For the high harmonics keep r fixed. The true conditional law of q
+is proportional to exp(h dot q), |h|<=6b. Its density relative to
+Haar is <=C B^(3/2) by a cap about its maximum. In any unit direction,
+the scalar projection v of q has Lebesgue density on [-1,1] given by
+a constant times sqrt(1-v^2) times the spherical average of that
+tilt at (v,sqrt(1-v^2) omega). Its endpoint limits vanish. Its
+first derivative has L1 norm <=C B^(5/2): differentiate the square
+root (integrable absolute derivative) and the exponential, using
+that sqrt(1-v^2) times the chart speed is bounded. Integration by
+parts in v bounds the conditional phase expectation by
+C B^(5/2)/(|u| |A+O r|). The marginal density of r relative to Haar
+is also <=C B^(3/2), by conditioning first on q. Uniformly in A,
+the Haar integral of 1/|A+O r| is bounded: a chord ball of radius
+s<=1 about any point in R^4 meets S^3 in Haar mass <=C s^3.
+This proves the second estimate in (6), uniformly in the pinned links.
+
+For harmonic j>=1 take the mth power of (6) at u=jT and average
+the remaining links. For jT<=B sum exp[-c m (jT/B)^2]. Beyond this
+range up to J=max(1,ceil(2CB^4/T)) use exp(-cm). Above J the sum
+of (CB^4/(jT))^m is <=J 2^(-m)/(m-1) by integration. Include the
+negative harmonics and use Fourier inversion on the circle. This
+proves (5), uniformly in the endpoint walls without any trace or
+state-count estimate.
+
+The same proof gives a stronger large-frequency bound for general
+real coefficients u_p of spatial plaquette prices. In the four-corner
+argument use u=u_p for the chosen pair; all other marked faces
+contribute only additive one-spin terms. For the projection argument
+the oscillatory vector is A+u_p O r, with arbitrary A, so the same
+sphere-potential bound is uniform in A/u_p. Color faces by a bounded
+number of classes of mutually separated pairs. Choose the class with
+at least a fixed fraction of the sum of the costs below. For a real
+two-tick Wilson bridge the middle-wall phase obeys, pointwise in its
+two endpoints,
+
+  |E exp(i sum_p u_p (1-Re U_p))| <= exp[-c sum_p (
+         min(u_p^2/B^2,1) + log_+(|u_p|/(C B^4)) )].              (7)
+
+Here log_+(0)=0. The two terms can be added after reducing c because
+their maximum bounds half their sum. The truncated cost without the
+log term occurs in section 5 of the earlier noise note as an operator
+bound. The integrable large-harmonic estimate is used for the complete
+measurable modular observation in (5).
+
+With K Perron normalized, (5) implies for any centered circle test F
+in L1(Haar) that ||K M_(F(W)) K|| <= delta ||F||_1. Its kernel in
+absolute value is dominated by delta ||F||_1 times K^2. For the
+positive-energy spectral cutoff P_E=1_[0,E](-log K/a) one obtains
+
+         ||P_E M_(F(W)) P_E|| <= exp(2aE) delta ||F||_1.           (8)
+
+For unbounded F this denotes the bounded extension of the compressed
+form, by truncation and centering. In particular the normalized
+high-frequency scalar f_T times the true vacuum has vanishing overlap
+with every bounded energy band. The near-zero scalar manufactured in
+(1) is not a candidate mechanism of that form for the ordinary Wilson
+transfer. This estimate leaves slowly varying action readings and
+general gauge-invariant singlet excitations uncontrolled.
+
+6. Can the entire magnetic plaquette-price history detect a hidden copy?
+
+There is an obstruction even if the experiment retains the joint exact
+prices of EVERY spatial plaquette on EVERY observed time slice. It is
+again a comparison between different transfers, not a claim of a hidden
+state in the Wilson action. Include, if desired, the 3N^2 traces of
+the straight spatial winding loops on each slice. Let P(x) denote this
+whole single-slice vector. There exists a real analytic scalar Q(x)
+on the finite lattice, invariant under gauge, electric center and the
+spatial cubic space group, for which Law(Q|P) is absolutely continuous
+almost surely in Haar, and under every absolutely continuous wall law.
+
+Here is the rank argument. There are 3V spatial SU(2) links, V=N^3.
+A spanning tree leaves 2V+1 independent SU(2) chords, modulo common
+conjugation. The regular gauge-orbit space thus has dimension 6V, since
+two nonparallel imaginary quaternions have discrete common stabilizer.
+One finite array F of analytic invariant coordinates consists of the
+real parts of all based chords, all pairwise dot products and triple
+determinants of their imaginary parts. Gram data and the orientation
+recover a spanning triple and all other vectors up to SO(3). In
+particular F separates regular gauge orbits. Further quotient by the
+finite group G of electric center flips and cubic spatial isometries.
+An explicit finite separating family of G-invariant scalar functions is
+given by the coefficients in the indeterminates y,v of
+
+             product_(g in G) [y - v dot F(g x)].
+
+Unique polynomial factorization recovers the unordered F-values
+including multiplicities. The coefficients are analytic in the links.
+This family has generic rank 6V on regular gauge orbits: if its maximal
+rank were smaller, the constant-rank theorem on the open locus of that
+rank would give positive-dimensional fibers, contradicting separation
+up to a finite group. The compared records P have rank at most
+3V+3N^2 < 6V. On their common regular locus some one coefficient Q
+in the new family increases rank over P by one. A nonzero analytic
+Jacobian minor stays nonzero almost everywhere in Haar on the connected
+link manifold. Equivalently one may work in ordinary link-coordinate
+charts before taking the regular quotient.
+
+In local constant-rank charts for P and (P,Q), independent P components
+and Q are separate continuous coordinates. The other components of P
+are functions of the independent P coordinates on each chart. A
+countable chart partition and disintegration show that the conditional
+Q law has a Lebesgue density almost surely, including after multiplying
+by an integrable nonnegative weight. The same conclusion holds when
+all raw links but one spatial edge are fixed. Indeed Q is nonconstant
+and its symmetries act transitively on spatial edges, so for every
+edge at least one analytic directional derivative is nonzero almost
+everywhere. Local coordinate charts and Fubini now give conditional
+absolute continuity along that edge.
+
+Use f_T=sign(sin(T Q)) in (1). The spectral conclusion of section 2
+still applies. At a given time one can record either P, or a proper
+raw spatial mask, on each of the observed slices. At most one slice
+may instead be fully retained. The two types of partial readings are
+alternatives on a given slice. Indeed the four spatial plaquette
+traces incident to one missing edge q are four linear readings a_i
+dot q once all other raw links are fixed. Their staples are generically
+linearly independent: with the connecting links at identity, the four
+distinct opposite parallel links can be chosen to give a quaternion
+basis. Their analytic determinant is consequently nonzero almost
+surely. Combining both records in this example recovers the entire wall.
+In the finite-circle expansion (2),
+integrate an odd slice with incomplete observations first, keeping
+all other time slices and temporal links fixed. The relevant weighted
+conditional Q distribution is absolutely continuous by the preceding
+paragraph, so (3) and (4) follow. This proves agreement to arbitrarily
+small TV error even on the joint, unbinned history of all the P
+readings. It does not assert TV agreement for a record also containing
+two full raw walls. The invariant Q depends on the regulator, and
+the deformation still changes the spatially local Wilson specification.
+In particular this construction does not bypass the need for a
+physical-scale estimate on that unmodified specification.

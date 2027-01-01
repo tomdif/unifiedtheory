@@ -1,0 +1,204 @@
+An interior energy window and three Euclidean source times
+
+Analytical note, 2026-11-17. Assume the relativistic construction
+ym-20261028 at revision 55ba9fc36293b3f4d52c6b1f813169a0be76ee98.
+No Yang--Mills mass gap is established. A single empty interval of
+positive energies suffices in a Lorentz-covariant theory. This gives
+a three-time physical test and permits an unresolved cluster of
+finite-volume levels with a fixed positive width.
+
+1. Which representation has this property
+
+Use the selected Wightman reconstruction on its full physical Hilbert
+space. YM/Fields/System.lean, lines 92--108 and 117--135, specifies
+the strongly continuous unitary Poincare action, its restriction to
+translations, their joint spectral measure, and its forward-cone
+support in a realized system. YM/EveryPhase/Pack.lean, lines 123--132,
+supplies the character-phase field cores and attachments and identifies
+the actor at the selected point with the original action.
+Poincare group multiplication gives
+U(L)U(a)U(L)^*=U(La); uniqueness of the Fourier transforms of all
+matrix elements gives covariance of the translation spectral measure
+under the dual Lorentz action. In Minkowski momentum coordinates its
+closed support S is therefore Lorentz invariant. The explicit boost
+and its time component are in YM/Mink/Boost.lean, newClock and boost.
+The covariance conclusion for S does not require each vector or
+each individual spectral measure to be invariant.
+
+For p in S with p^0>0 choose a boost direction perpendicular to its
+spatial momentum. The new energy is p^0 cosh(y), attaining every
+value in [p^0,infinity). Thus the energy projection of S contains
+that whole ray. The spectrum of H is the closure of the energy
+projection by spectral calculus; the closed forward cone also makes
+this projection proper on bounded energy intervals. The nonzero
+trace correlation guarantees nontrivial positive-energy states.
+Consequently, for m_* the infimum of positive physical energies,
+
+                   spec H = {0} union [m_*,infinity).              (1)
+
+This includes m_*=0 and needs neither an isolated mass shell nor a
+particle interpretation. In particular, if a spectral projection on
+(a,b) vanishes, 0<a<b, then m_*>=b. An endpoint at b is allowed.
+The same argument applies to a reducing Poincare-invariant sector
+with nonzero joint momenta. A finite Wilson torus has no continuous
+boost action. Use (1) only after reconstruction. A bound obtained
+solely for the accepted mixed measure requires the appropriate
+phase transfer before applying it to a separately selected phase.
+
+2. Exact three-time sign test on all physical sources
+
+Fix one physical h>0 and choose 0<q<=1/2. For a source vector psi
+let C_psi(t)=<psi,exp(-tH)psi>. Then
+
+ R_q(psi)=C_psi(2h)-2q C_psi(h)+q^2 C_psi(0)
+         =||(exp(-hH)-q)psi||^2.                                 (2)
+
+Centering is optional. For all unit vectors in a Hilbert-dense
+source set (or the normalized nonzero members of a dense linear
+span), (1) and bounded spectral calculus give the exact value
+
+       inf sqrt(R_q(psi)) = max(q-exp(-h m_*),0).                 (3)
+
+Indeed the heat spectrum is {1} union [0,exp(-h m_*)]. Its distance
+from q cannot be set by the vacuum for q<=1/2. In particular, given
+0<epsilon<q, a common bound R_q(psi)>=epsilon^2 ||psi||^2 is
+equivalent to m_* >= -log(q-epsilon)/h. A positive bound without
+its value already implies m_*>-log(q)/h. Three sampled times
+replace an assumption on decay at all large times; the uniformity
+over arbitrary source combinations remains essential.
+
+For one chosen vector, the value in (2) is an average and need not
+detect any hole. Testing a dense set in its H-cyclic subspace can
+exclude a band of its measure. Upgrading such a band to an entire
+spectral ray uses Lorentz covariance of the sector or a separately
+proved scalar shell representation for that observable. Even an
+established gap in a scalar trace measure need not cover other fields.
+
+At the original finite regulator use the complete Wilson source
+translate Gram in ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt,
+(2)--(2a). For safe whole-source translates choose h_N as an integer
+number of lattice ticks tending to h; choose all three positions with
+their required reflection margins. The finite expression in (2) is
+the integral of (exp(-h_N omega)-q)^2 against the positive measure
+of signed transfer differences omega. Its nonnegativity is exact for
+every regulator, even though negative differences are allowed there.
+What is missing is a strictly positive lower bound relative to the
+original source norm. A common epsilon and, for each fixed admitted
+source, lower errors tending to zero first in the mesh limit and then
+in the period limit suffice by entrywise convergence and density.
+No relative uniformity in vanishing finite-norm sources is needed
+if the limiting inequality holds on the entire dense source set.
+
+3. A finite-cover trace test allowing a broad cluster at zero
+
+On the same spatial Wilson slice let H'=H_volume-E0 be the finite
+Hamiltonian shifted by its Perron energy. Fix t0>0 and write
+X=exp(-t0 H'), with eigenvalues x_i in (0,1], top value one. At
+regulator-dependent integer times t0,N tending to t0 use the same
+definitions and take the strict margins below uniformly. Define
+f(x)=x(1-x)^2. For 0<eta<4/27, let l<1/3<u be the two roots of
+f(x)=eta in (0,1). The uniform estimate ||f(X)||<=eta implies
+
+       spec(H') subset [0,d] union [M,infinity),
+       d=-log(u)/t0,    M=-log(l)/t0.                            (4)
+
+Use M>2d, equivalently l<u^2; for example eta<=1/8 suffices. The
+open interval between bands can be certified in raw partition data:
+
+ (a) Define Z_j=Tr X^j and V(t0)=Z_1 Z_3/Z_2^2-1. Then
+     Z_2^2 V(t0)=sum_{i<j} x_i x_j (x_i-x_j)^2. Pairing each level
+     with a top eigenvector bounds f(x_i) by this number. Hence
+     Z_2^2 V(t0)<=eta suffices for (4). Z_2=1/p_top(2t0) here,
+     with p_top denoting the weight of one Perron state. This
+     condition can be expensive as the spatial volume increases.
+
+ (b) A test independent of a fixed rank bound is
+       ||f(X)|| <= [Tr f(X)^k]^(1/k),
+       Tr f(X)^k = sum_{j=0}^{2k} (-1)^j binom(2k,j) Z_(k+j).
+     This positive trace can be bounded at any integer k for which
+     the covers are trace class. Its k-th root decreases to ||f(X)||
+     at a fixed regulator. An upper bound <=eta, with k allowed to
+     vary by regulator, suffices. Both versions require the Perron
+     normalization of X, available at a fixed regulator as the
+     limit of successive unshifted trace ratios. No uniform Perron
+     estimate or controlled cancellation on the Wilson covers is
+     asserted. The source test (2) requires no Perron normalization.
+
+In either version also require that the finite-period thermal
+probability of H'>d tends to zero in the ordered limits. This rate
+can be arbitrarily slow. For a compact I subset (d,M-d) take
+S=[0,d] in the actual marked-source bound (3) of the three-cover
+note. The translated band S+I contains no transfer levels by (4).
+Thus mu_F(I)<=D_F^2 sqrt(Prob_P(H'>d)) tends to zero. For cutoff
+times converging to t0, compact containment absorbs the small
+movements of d,M and of the source tests; use the actual low band
+S at each regulator. Test with continuous functions compactly
+supported in (d,M-d), pass through the original mesh-then-period
+limits and use dense source vectors. This gives an empty continuum
+window and then (1) yields
+
+                        m_* >= M-d.                               (5)
+
+The conditional argument allows differences up to d within the low
+cluster before the boost step. It needs both a spectral separation
+and remote-population control. For example, writing Z_low(t) and
+Z_high(t) for the two partial traces, cooling from t to P>t gives
+Z_high(P)/Z_low(P) <= exp(-(P-t)(M-d)) Z_high(t)/Z_low(t).
+A subexponential earlier ratio suffices if P-t is a positive
+fraction of P. No such uniform bound is known here for the original
+isotropic interacting regulator.
+
+A less restrictive unmarked criterion dispenses with (4) altogether.
+For each compact I inside one fixed (a,b), let R_I consist of all
+remote levels E_j admitting any near level E_i with E_i-E_j in I.
+The actual row bound (4) in the three-cover note is
+mu_F(I)<=D_F^2 sqrt(Prob_P(R_I)). If those row probabilities tend
+to zero through the ordered limits for every compact subinterval,
+all sources have a hole in (a,b), hence (1) gives m_*>=b.
+There is no required exponential rate and no thermal-rank condition.
+This leaves a Wilson spectral-population estimate at a resolved
+energy window, where close splittings elsewhere cause no error.
+
+4. Why small replica correlations need not propagate across periods
+
+For four paths with equal cap bits sewn into cycles (2,2) and unequal
+bits into (3,1), equally weighted bit choices give cap correlation
+
+       (Z(2P)^2-Z(P)Z(3P))/(Z(2P)^2+Z(P)Z(3P)) = -V/(2+V).
+
+Take the strictly positive symmetric stochastic matrix
+K=Pi+r(I-Pi) on D+1 states, with Pi the uniform projection. It has
+a simple Perron eigenvalue and D equal smaller positive eigenvalues.
+Put x=r^n for the base period P. At every integer j>=1 the exact
+curvature is
+
+       V(jP)=D x^j (1-x^j)^2/(1+D x^(2j))^2.                    (6)
+
+Fix any k>=1. Let x tend to zero and D be the nearest integer to
+x^(-(3k+1)). For 1<=j<=k, (6) is asymptotic to x^(3k+1-3j),
+tending to zero. At j=k+1 it diverges as x^(-2), with leading
+constant 1/4 for k=1 and 1 for k>1. Thus an arbitrarily long
+finite list of tiny cap correlations can be followed by one close
+to -1 for the same transfer. Conversely, for fixed D and x approaching
+one, V(2P)/V(P) tends to four while V(P) tends to zero. These
+examples test positivity and sewing identities. They do not give the
+Wilson action or the selected continuum theory.
+
+One additional scale identity locates the direction of the available
+convexity. With Perron energy shifted to zero, let
+W(P)=Z(2P)^2 V(P)/P^2. The same pair expansion as in (a) gives
+
+ W(P)=sum_{i<j} (E_i-E_j)^2 int_[0,1]^2
+             exp(-P[(1+s+t)E_i+(3-s-t)E_j]) ds dt.
+
+Here energies refer to H'. For periods with sufficiently damped
+traces this is a positive Laplace transform. At fixed regulator
+its lower spectral edge is the first distinct gap Delta, since
+pairs of equal energy vanish and the vacuum/first-level pair
+approaches Delta at a corner of the integral. Hence the forward
+secant -[log W(P+b)-log W(P)]/b for any fixed b>0 decreases to
+Delta as P increases within one spatial geometry. This gives an
+upper diagnostic for the finite-volume gap. Log convexity gives a
+lower extrapolation of W to larger periods. Obtaining the strictly
+positive margin in (2), or the two Wilson estimates for (4)--(5),
+still needs a Yang--Mills argument.

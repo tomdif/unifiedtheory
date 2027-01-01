@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonStretchedWindowBounds
+
+#print axioms UnifiedTheory.Audit.WilsonStretchedWindowBounds.joining_margin
+#print axioms UnifiedTheory.Audit.WilsonStretchedWindowBounds.tail_margin
+#print axioms UnifiedTheory.Audit.WilsonStretchedWindowBounds.substitution_cost
+#print axioms UnifiedTheory.Audit.WilsonStretchedWindowBounds.simple_cost
+#print axioms UnifiedTheory.Audit.WilsonStretchedWindowBounds.price_cost
+#print axioms UnifiedTheory.Audit.WilsonStretchedWindowBounds.series_cost
+#print axioms UnifiedTheory.Audit.WilsonStretchedWindowBounds.long_product_cost
+#print axioms UnifiedTheory.Audit.WilsonStretchedWindowBounds.contact_margin
+#print axioms UnifiedTheory.Audit.WilsonStretchedWindowBounds.centering_margin
+#print axioms UnifiedTheory.Audit.WilsonStretchedWindowBounds.separation_count

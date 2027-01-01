@@ -1,0 +1,1495 @@
+{
+  "schema_version": 1,
+  "status": "noncommuting_axis_checks_passed",
+  "script_sha256": "704340d12e6cccbfcddbd7c861376573cc460c65daab21dac6981b1fd2437999",
+  "dependency_sha256": {
+    "scripts/probe_yang_mills_axis_frame.py": "83c285239ab64ad81c365e9edcf8e22ec6f4218c72fc4863b3e085db78fa738e"
+  },
+  "numpy_version": "1.26.4",
+  "geometry_lean_verified": false,
+  "mass_gap_proved": false,
+  "wilson_or_evolved_law_estimate": false,
+  "all_frame_branches_covered": false,
+  "all_predictor_branches_covered_analytically": true,
+  "independent_path_and_count_checks": {
+    "cases": 42,
+    "max_absolute_error": 4.547473508864641e-13,
+    "noncommuting_pair_commutator_chord": 0.4713413738189178,
+    "valid_stepdata_sizes": false
+  },
+  "analytic_scope": "Arbitrary SU2 profile g_n on one periodic axis; other links identity. The axis is strictly inside each of four endpoint patches. All four frame branches must be fallback; positive-weight axial tags are retained. R>6*A, where A is the axial eligibility factor.",
+  "local_energy": "E_I=3*sum_{n in [-R,R+L)} chord(g_n)^2, exactly the sum of six plaquette prices adjacent to each indicated axis link. It is independent of the ambient torus period and no larger than the full action.",
+  "counting": "For k transverse axes preceding axis zero, d=2R+1, B=sum internal axis-link chords, and C(a)=sum_{n=-R}^R chord(T(a,n)), an active axial tag has cost (d^(3-k)-1)*B+2*k*d^(3-k)*C(a); inactive tags have constant normalized frames. Eligibility and R>6*A exclude active k=0,1 when B>0. For k=2 they imply C(a)<=3*A*B/2. If B=0 every axial frame is constant.",
+  "weighted_bound": "Let p*=max single-coordinate roll mass and K=max(1,3*A/2). For every eligible fallback tag, sum_x w(x)*distance(h(x),c)<=K*(p*)^3*sqrt(2*R*E_I/3). k=2 uses the sum C(a) and two fixed transverse coordinates; k=3 uses a maximum path bound and three fixed coordinates. The normalization constant c is the inverse axial value at the patch center.",
+  "connector_bound": "The flat vertex reference V_e=c_source*c_target^-1 gives m_e=sum_x w(x)*distance(Y_e(x),V_e)<=(2*K+1)*(p*)^3*sqrt(2*R*E_I/3). The extra term is the raw longitudinal segment, supported on the physical axis. Transverse raw segments are identity. Noncommutativity is handled by bi-invariance and the chord triangle inequality.",
+  "loop_bound": "With predictor cutoff delta>0, every predicted plaquette has chord^2 <= (16+4/delta^2)*sum_{e in face}m_e^2 <= 1944*(16+4/delta^2)*(2*K+1)^2*(J+3)/(J^3*L^5)*E_I. This includes fallback predictors. The peak estimate p*<=3/(L*sqrt(J)) is analytic, not Lean checked here.",
+  "limitations": "These line configurations form a restricted deterministic family. No neighborhood estimate, minimizing-frame control, Wilson/evolved-law exponential moment, selected-history estimate, separation decay, physical-time conversion, or continuum mass gap follows. Small-box enumeration checks algebra at sizes that are not valid StepData; large cases use valid patch scales and exact finite formulas, not full four-dimensional enumeration.",
+  "cases": [
+    {
+      "profile": "returning",
+      "averaging_depth": 32,
+      "block_length": 3,
+      "radius": 105,
+      "fine_period": 10608,
+      "axial_factor": 16.0,
+      "frame_cut": 0.1,
+      "predictor_cut": 0.1,
+      "local_axis_interval": [
+        -105,
+        108
+      ],
+      "local_wilson_energy": 180.36954597294826,
+      "roll_peak": 0.08586765164731007,
+      "weighted_frame_first_moment_upper": 1.7073817107791183,
+      "connector_first_moment_upper": 3.485904326174033,
+      "connector_squared_over_local_energy_coefficient": 0.06737018106738107,
+      "analytic_connector_squared_over_local_energy_coefficient": 5.12908935546875,
+      "analytic_predicted_loop_squared_over_local_energy_coefficient": 8534.804687499998,
+      "all_predictors_forced_best_by_estimate": false,
+      "patches": [
+        {
+          "origin": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.7304221590269754,
+          "axis_link_chord_sum": 108.53412558680944,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.00370074160793391
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.0003177739912267751
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.6386175717140019,
+          "axis_link_chord_sum": 108.77540449693332,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.00370074160793391
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.0003177739912267751
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.6386175717140019,
+          "axis_link_chord_sum": 108.77540449693332,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.00370074160793391
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.0003177739912267751
+            }
+          ]
+        },
+        {
+          "origin": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.7304221590269754,
+          "axis_link_chord_sum": 108.53412558680944,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.00370074160793391
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.0003177739912267751
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "returning",
+      "averaging_depth": 128,
+      "block_length": 3,
+      "radius": 393,
+      "fine_period": 39408,
+      "axial_factor": 16.0,
+      "frame_cut": 0.1,
+      "predictor_cut": 0.1,
+      "local_axis_interval": [
+        -393,
+        396
+      ],
+      "local_wilson_energy": 669.1433444431859,
+      "roll_peak": 0.04312351230540579,
+      "weighted_frame_first_moment_upper": 0.8058678801732291,
+      "connector_first_moment_upper": 1.6453135886870094,
+      "connector_squared_over_local_energy_coefficient": 0.004045555900090059,
+      "analytic_connector_squared_over_local_energy_coefficient": 0.2999601364135742,
+      "analytic_predicted_loop_squared_over_local_energy_coefficient": 499.13366699218744,
+      "all_predictors_forced_best_by_estimate": false,
+      "patches": [
+        {
+          "origin": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.7304221590269754,
+          "axis_link_chord_sum": 406.8895207784003,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 0.0009333786081188539
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 4.025056389281592e-05
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.6386175717140019,
+          "axis_link_chord_sum": 407.1307996885242,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 0.0009333786081188539
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 4.025056389281592e-05
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.6386175717140019,
+          "axis_link_chord_sum": 407.1307996885242,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 0.0009333786081188539
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 4.025056389281592e-05
+            }
+          ]
+        },
+        {
+          "origin": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.7304221590269754,
+          "axis_link_chord_sum": 406.8895207784003,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 0.0009333786081188539
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 4.025056389281592e-05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "returning",
+      "averaging_depth": 512,
+      "block_length": 3,
+      "radius": 1545,
+      "fine_period": 154608,
+      "axial_factor": 16.0,
+      "frame_cut": 0.1,
+      "predictor_cut": 0.1,
+      "local_axis_interval": [
+        -1545,
+        1548
+      ],
+      "local_wilson_energy": 2624.238538324335,
+      "roll_peak": 0.021585476771972825,
+      "weighted_frame_first_moment_upper": 0.39684091789345277,
+      "connector_first_moment_upper": 0.810216874032466,
+      "connector_squared_over_local_energy_coefficient": 0.00025014928078379164,
+      "analytic_connector_squared_over_local_energy_coefficient": 0.018425509333610535,
+      "analytic_predicted_loop_squared_over_local_energy_coefficient": 30.660047531127926,
+      "all_predictors_forced_best_by_estimate": false,
+      "patches": [
+        {
+          "origin": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.7304221590269754,
+          "axis_link_chord_sum": 1600.311101544656,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 0.00023385835084430864
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 5.047944000081695e-06
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.6386175717140019,
+          "axis_link_chord_sum": 1600.5523804547797,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 0.00023385835084430858
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 5.0479440000816946e-06
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.6386175717140019,
+          "axis_link_chord_sum": 1600.5523804547797,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 0.00023385835084430858
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 5.0479440000816946e-06
+            }
+          ]
+        },
+        {
+          "origin": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.7304221590269754,
+          "axis_link_chord_sum": 1600.311101544656,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 0.00023385835084430864
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 5.047944000081695e-06
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "drifting",
+      "averaging_depth": 32,
+      "block_length": 3,
+      "radius": 105,
+      "fine_period": 10602,
+      "axial_factor": 16.0,
+      "frame_cut": 0.1,
+      "predictor_cut": 0.1,
+      "local_axis_interval": [
+        -105,
+        108
+      ],
+      "local_wilson_energy": 0.06355883030479748,
+      "roll_peak": 0.08586765164731007,
+      "weighted_frame_first_moment_upper": 0.03205065925696591,
+      "connector_first_moment_upper": 0.06543676264963871,
+      "connector_squared_over_local_energy_coefficient": 0.06737018106738107,
+      "analytic_connector_squared_over_local_energy_coefficient": 5.12908935546875,
+      "analytic_predicted_loop_squared_over_local_energy_coefficient": 8534.804687499998,
+      "all_predictors_forced_best_by_estimate": true,
+      "patches": [
+        {
+          "origin": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5973389900495963,
+          "axis_link_chord_sum": 2.094386422278376,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.0003781751414030509
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5973389900495963,
+          "axis_link_chord_sum": 2.094386422278376,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.0003781751414030509
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5973389900495963,
+          "axis_link_chord_sum": 2.094386422278376,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.0003781751414030509
+            }
+          ]
+        },
+        {
+          "origin": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5973389900495963,
+          "axis_link_chord_sum": 2.094386422278376,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.0003781751414030509
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "drifting",
+      "averaging_depth": 128,
+      "block_length": 3,
+      "radius": 393,
+      "fine_period": 39402,
+      "axial_factor": 16.0,
+      "frame_cut": 0.1,
+      "predictor_cut": 0.1,
+      "local_axis_interval": [
+        -393,
+        396
+      ],
+      "local_wilson_energy": 0.016806223553699928,
+      "roll_peak": 0.04312351230540579,
+      "weighted_frame_first_moment_upper": 0.0040386789703428395,
+      "connector_first_moment_upper": 0.008245636231116632,
+      "connector_squared_over_local_energy_coefficient": 0.004045555900090059,
+      "analytic_connector_squared_over_local_energy_coefficient": 0.2999601364135742,
+      "analytic_predicted_loop_squared_over_local_energy_coefficient": 499.13366699218744,
+      "all_predictors_forced_best_by_estimate": true,
+      "patches": [
+        {
+          "origin": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5959449198155765,
+          "axis_link_chord_sum": 2.094394482781685,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 4.779022786718007e-05
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5959449198155765,
+          "axis_link_chord_sum": 2.094394482781685,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 4.779022786718007e-05
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5959449198155765,
+          "axis_link_chord_sum": 2.094394482781685,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 4.779022786718007e-05
+            }
+          ]
+        },
+        {
+          "origin": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5959449198155765,
+          "axis_link_chord_sum": 2.094394482781685,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 4.779022786718007e-05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "drifting",
+      "averaging_depth": 512,
+      "block_length": 3,
+      "radius": 1545,
+      "fine_period": 154602,
+      "axial_factor": 16.0,
+      "frame_cut": 0.1,
+      "predictor_cut": 0.1,
+      "local_axis_interval": [
+        -1545,
+        1548
+      ],
+      "local_wilson_energy": 0.004262863500784628,
+      "roll_peak": 0.021585476771972825,
+      "weighted_frame_first_moment_upper": 0.0005057844862203051,
+      "connector_first_moment_upper": 0.0010326433260331228,
+      "connector_squared_over_local_energy_coefficient": 0.00025014928078379164,
+      "analytic_connector_squared_over_local_energy_coefficient": 0.018425509333610535,
+      "analytic_predicted_loop_squared_over_local_energy_coefficient": 30.660047531127926,
+      "all_predictors_forced_best_by_estimate": true,
+      "patches": [
+        {
+          "origin": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5955635360124072,
+          "axis_link_chord_sum": 2.0943950623020466,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 5.989772127614931e-06
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5955635360124072,
+          "axis_link_chord_sum": 2.0943950623020466,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 5.989772127614931e-06
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5955635360124072,
+          "axis_link_chord_sum": 2.0943950623020466,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 5.989772127614931e-06
+            }
+          ]
+        },
+        {
+          "origin": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5955635360124072,
+          "axis_link_chord_sum": 2.0943950623020466,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 5.989772127614931e-06
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "commutator",
+      "averaging_depth": 32,
+      "block_length": 3,
+      "radius": 105,
+      "fine_period": 10608,
+      "axial_factor": 16.0,
+      "frame_cut": 0.1,
+      "predictor_cut": 0.1,
+      "local_axis_interval": [
+        -105,
+        108
+      ],
+      "local_wilson_energy": 6.0808858867924975,
+      "roll_peak": 0.08586765164731007,
+      "weighted_frame_first_moment_upper": 0.31349631896173175,
+      "connector_first_moment_upper": 0.6400549845468689,
+      "connector_squared_over_local_energy_coefficient": 0.06737018106738107,
+      "analytic_connector_squared_over_local_energy_coefficient": 5.12908935546875,
+      "analytic_predicted_loop_squared_over_local_energy_coefficient": 8534.804687499998,
+      "all_predictors_forced_best_by_estimate": false,
+      "patches": [
+        {
+          "origin": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5061033180924193,
+          "axis_link_chord_sum": 20.485769999411257,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.0036981597803246876
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.00031755229575301303
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5061033180924193,
+          "axis_link_chord_sum": 20.485769999411257,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.0036981597803246876
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.00031755229575301303
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5061033180924193,
+          "axis_link_chord_sum": 20.485769999411257,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.0036981597803246876
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.00031755229575301303
+            }
+          ]
+        },
+        {
+          "origin": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.5061033180924193,
+          "axis_link_chord_sum": 20.485769999411257,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.0036981597803246876
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 211,
+              "maximum_weighted_frame_first_moment_upper": 0.00031755229575301303
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "commutator",
+      "averaging_depth": 128,
+      "block_length": 3,
+      "radius": 393,
+      "fine_period": 39408,
+      "axial_factor": 16.0,
+      "frame_cut": 0.1,
+      "predictor_cut": 0.1,
+      "local_axis_interval": [
+        -393,
+        396
+      ],
+      "local_wilson_energy": 6.021623751073392,
+      "roll_peak": 0.04312351230540579,
+      "weighted_frame_first_moment_upper": 0.07644711015917065,
+      "connector_first_moment_upper": 0.1560795165749734,
+      "connector_squared_over_local_energy_coefficient": 0.004045555900090059,
+      "analytic_connector_squared_over_local_energy_coefficient": 0.2999601364135742,
+      "analytic_predicted_loop_squared_over_local_energy_coefficient": 499.13366699218744,
+      "all_predictors_forced_best_by_estimate": false,
+      "patches": [
+        {
+          "origin": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.49786972829042664,
+          "axis_link_chord_sum": 39.64425172629632,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 0.0009235632135603696
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 3.982728960479071e-05
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.49786972829042664,
+          "axis_link_chord_sum": 39.64425172629632,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 0.0009235632135603699
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 3.982728960479072e-05
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.49786972829042664,
+          "axis_link_chord_sum": 39.64425172629632,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 0.0009235632135603699
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 3.982728960479072e-05
+            }
+          ]
+        },
+        {
+          "origin": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.49786972829042664,
+          "axis_link_chord_sum": 39.64425172629632,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 0.0009235632135603696
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 787,
+              "maximum_weighted_frame_first_moment_upper": 3.982728960479071e-05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "commutator",
+      "averaging_depth": 512,
+      "block_length": 3,
+      "radius": 1545,
+      "fine_period": 154608,
+      "axial_factor": 16.0,
+      "frame_cut": 0.1,
+      "predictor_cut": 0.1,
+      "local_axis_interval": [
+        -1545,
+        1548
+      ],
+      "local_wilson_energy": 6.005501310913259,
+      "roll_peak": 0.021585476771972825,
+      "weighted_frame_first_moment_upper": 0.018984074258869697,
+      "connector_first_moment_upper": 0.038759151611858965,
+      "connector_squared_over_local_energy_coefficient": 0.00025014928078379164,
+      "analytic_connector_squared_over_local_energy_coefficient": 0.018425509333610535,
+      "analytic_predicted_loop_squared_over_local_energy_coefficient": 30.660047531127926,
+      "all_predictors_forced_best_by_estimate": true,
+      "patches": [
+        {
+          "origin": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.495589864773506,
+          "axis_link_chord_sum": 78.61085595423692,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 0.00023076468242267442
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 4.981165692226324e-06
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.495589864773506,
+          "axis_link_chord_sum": 78.61085595423692,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 0.00023076468242267452
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 4.981165692226327e-06
+            }
+          ]
+        },
+        {
+          "origin": [
+            3,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.495589864773506,
+          "axis_link_chord_sum": 78.61085595423692,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 0.00023076468242267452
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 4.981165692226327e-06
+            }
+          ]
+        },
+        {
+          "origin": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "fallback_witness_chord": 0.495589864773506,
+          "axis_link_chord_sum": 78.61085595423692,
+          "classes": [
+            {
+              "transverse_axes_before_axis": 0,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 1,
+              "eligible_longitudinal_roots": 0,
+              "maximum_weighted_frame_first_moment_upper": 0.0
+            },
+            {
+              "transverse_axes_before_axis": 2,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 0.00023076468242267442
+            },
+            {
+              "transverse_axes_before_axis": 3,
+              "eligible_longitudinal_roots": 3091,
+              "maximum_weighted_frame_first_moment_upper": 4.981165692226324e-06
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actual_connector_checks": [
+    {
+      "profile": "returning",
+      "averaging_depth": 32,
+      "radius": 105,
+      "enumerated_exceptional_union_size": 8385,
+      "full_positive_sampling_support_size": 17850625,
+      "independently_checked_frame_sample_tuples": 13,
+      "independently_checked_connector_samples": 52,
+      "prior_axis_counts": [
+        2,
+        3,
+        2,
+        3
+      ],
+      "weighted_connector_first_moments": [
+        0.001997184456799224,
+        0.0032520368452112806,
+        0.0030810531811328356,
+        0.0017761966809894999
+      ],
+      "best_costs": [
+        0.0005256704628187059,
+        0.0010747792602922024,
+        0.0010258814595496268,
+        0.00048420723454878356
+      ],
+      "all_predictors_best": true,
+      "actual_predicted_loop_chord_squared": 5.164793427388898e-09,
+      "first_moment_loop_upper": 0.0004353960440259045,
+      "local_energy": 180.36954597294826,
+      "common_analytic_first_moment_upper": 3.485904326174033
+    },
+    {
+      "profile": "drifting",
+      "averaging_depth": 32,
+      "radius": 105,
+      "enumerated_exceptional_union_size": 130,
+      "full_positive_sampling_support_size": 17850625,
+      "independently_checked_frame_sample_tuples": 13,
+      "independently_checked_connector_samples": 52,
+      "prior_axis_counts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "weighted_connector_first_moments": [
+        0.0002650896227653446,
+        0.00023187043614927781,
+        0.00041351418054505777,
+        0.0006858297430695889
+      ],
+      "best_costs": [
+        5.546304327752605e-05,
+        2.379002385799467e-05,
+        0.00016592197526732466,
+        0.00020519848550082376
+      ],
+      "all_predictors_best": true,
+      "actual_predicted_loop_chord_squared": 1.9152416823250808e-09,
+      "first_moment_loop_upper": 1.224628513997885e-05,
+      "local_energy": 0.06355883030479748,
+      "common_analytic_first_moment_upper": 0.06543676264963871
+    },
+    {
+      "profile": "commutator",
+      "averaging_depth": 32,
+      "radius": 105,
+      "enumerated_exceptional_union_size": 8385,
+      "full_positive_sampling_support_size": 17850625,
+      "independently_checked_frame_sample_tuples": 13,
+      "independently_checked_connector_samples": 52,
+      "prior_axis_counts": [
+        2,
+        3,
+        2,
+        3
+      ],
+      "weighted_connector_first_moments": [
+        0.003609740009056241,
+        0.0012695831545906028,
+        0.0013932654140106913,
+        0.00343982332622638
+      ],
+      "best_costs": [
+        0.0008848773826012346,
+        0.00012307790148280429,
+        0.00021606348412084309,
+        0.0008588459681898586
+      ],
+      "all_predictors_best": true,
+      "actual_predicted_loop_chord_squared": 2.790940019004964e-09,
+      "first_moment_loop_upper": 0.0004546501975828972,
+      "local_energy": 6.0808858867924975,
+      "common_analytic_first_moment_upper": 0.6400549845468689
+    }
+  ]
+}

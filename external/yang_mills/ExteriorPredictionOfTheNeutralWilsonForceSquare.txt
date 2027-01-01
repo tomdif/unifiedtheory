@@ -1,0 +1,447 @@
+HOW MUCH OF A NEUTRAL WILSON FORCE SQUARE CAN BE PREDICTED FROM A SHELL
+18 November 2026. Analytical estimates for the original SU(2) action.
+
+1. The conditional observable
+
+Write b for the bare coupling. Use matched weak-coupling Wilson tori,
+including rectangular time covers with the same spatial regularization,
+on the strict-cell schedules of RectangularWilsonCoversAndPerronSources.
+All sides must be much larger than R=floor(b^(1/16)), and the cited
+strict-cell moment bound must be uniform on the chosen covers. No
+sharp weak-coupling pressure expansion or specific asymptotic for
+the mean plaquette price is used. At a specified spatial edge in
+direction i with source vertex/time x, put
+
+    Q_x=|grad_e log w|^2/b - E(|grad_e log w|^2/b),
+    log w=(b/2) sum_(spatial plaquettes on this slice) Re U_p.
+
+The centering uses that very period and cover. For an embedded
+four-dimensional box centered at x of radius r ticks, retain all links
+outside, and let M_x=E[Q_x | exterior]. One may take all forward
+links based at box sites as the free variables and use fixed margins
+for paths and stencils. Changing a fixed number of boundary layers
+does not affect the conclusions. For r tending to infinity with
+r<=b^(1/20000), there are fixed positive constants such that
+
+       c r^(-6) <= ||M_x||_2,         ||M_x||_4 <= C r^(-6).         (1)
+
+For two such boxes of the same radius, with centers at periodic
+distance d>=D r for a sufficiently large fixed D,
+
+              c r^(-12) <= E |M_x M_y| <= C r^(-12).                 (2)
+
+The same estimates hold for either of the two chosen spatial edge
+orientations. Constants need not be the optimal constants. In (2)
+each conditional mean may also be computed given the joint exterior:
+disjoint box interiors with disjoint plaquette neighborhoods are
+conditionally independent under the Wilson law, and their individual
+conditional laws depend only on their own boundary data.
+
+These are ensemble norms of the EXACT conditional predictors, not
+pointwise assertions at every boundary configuration. In particular
+(1) upper-bounds the pairing with every exterior L^(4/3) source by
+C r^(-6) times its norm. A bounded exterior probe also witnesses
+order r^(-6), as follows below. Every radius used in (1) shrinks
+to zero in physical units.
+
+2. Compact cochains and a controlled Wick estimate
+
+Use the lattice cochains and common-root fields B_p=sqrt(b) times
+the transported imaginary plaquette quaternion from
+MicroscopicWilsonForceTailInThePhysicalSourceNorm, section 2.
+An isolated oriented force has fixed two-form stencil u=d_s delta_e,
+the spatial curl of its unit edge, supported at its own time. It is
+a sum of nearest-neighbor signed dipoles, of zero sum within each
+face orientation. In one common frame, for force comparisons within
+a box of radius O(l), l<=C R, the actual vector divided by sqrt(b)
+differs from -B(u)/2 in each fixed L^p by O_p(l^2/sqrt(b)).
+Indeed differentiating the four plaquette scalars introduces only
+their transported imaginary parts. Any frame comparison needed is
+a loop fillable by O(l^2) elementary faces. The strict-cell bound
+gives uniform L^p norms of sqrt(b) times every individual plaquette
+angle by the one-cell exponential moment. Holder bounds the product
+of such a frame error and a normalized flux. These local arguments
+also apply on the rectangular tori above.
+
+Let Delta=d d*+d* d, G=Delta^(-1) the scalar lattice Green kernel
+on Z^4, and Pi=d d* G on two-forms, the Fourier projection onto
+closed exact forms. The lattice differences of G of order k obey
+
+              |nabla^k G(v)| <= C_k (1+|v|)^(-2-k).                 (3)
+
+For example, split the Fourier multiplier (product of k differences)/
+sum_(mu)(2-2cos p_mu) into smooth dyadic shells of radius t about
+zero and a smooth remainder. The shell Fourier coefficient is bounded
+by C_m t^(2+k)(1+t|v|)^(-m) by integration by parts. Sum shells
+with m>2+k. Translates by a fixed number of ticks and reversed
+differences obey the same estimates up to constants.
+
+We specify the accuracy needed for replacing field moments by
+Gaussian pairings. For an orientationwise zero-sum stencil f supported
+in O(r) about its own center, write A(f)=||f||_1 and
+H(f)=sum(1+distance to that center)|f_p|. On scale R use
+
+   f=d eta+d* zeta+M^R f,       M=I-Delta/16,
+   eta=d* sum_(k<R)M^k f/16,   zeta=d sum_(k<R)M^k f/16.
+
+Both coefficient norms are <=C R A(f). Decompose f in each orientation
+as differences to one reference face; telescoping paths of nearest-
+neighbor dipoles cost C H(f). The lazy heat dipole estimate proved in
+the cited note gives ||M^R f||_1<=C H(f)/sqrt(R). Its discrete Bianchi
+argument bounds ||dB||_p on the relevant cubes by C_p R^2/sqrt(b).
+Thus
+
+  ||B(f)-B(d eta)||_p
+          <= C_p [H(f)/sqrt(R) + A(f) R^3/sqrt(b)].                  (4)
+
+Also d eta=Pi(I-M^R)f, with ||M^R Pi f||_infty<=C R^(-2) A(f) by
+the four-dimensional Fourier heat bound. The exact-form integration
+by parts in GrowingDistanceNeutralPlaquetteEstimate, (3)-(4), pairs
+B(d eta) with each remaining factor in the same color. Its error
+is <=C_m R^3/sqrt(b) times the product of the stencil l1 norms
+for bounded-degree tests. One can also multiply by a mark Y outside
+the whole O(R) variation/root box, with a factor ||Y||_p for any
+fixed p>1: its coordinate derivative is zero and all other errors
+have arbitrarily many finite moments by the strict-cell estimates.
+The same Holder argument applies to (4) in such products.
+
+Only u and two stencils z,g below are needed. They have A<=C(1+r)^2,
+H<=C(1+r)^3. In all Wick expansions here of degree at most 16 the
+resulting absolute moment error can be taken as
+
+          E_b=C (1+r)^60 b^(-1/32)=o(r^(-48)).                      (5)
+
+In detail each replacement in (4) or the exact-form integration
+costs the product of at most 16 factors of size C(1+r)^3; already
+paired covariances cost at most the product of the corresponding
+two stencil norms. There are only a bounded number of contractions.
+R^(-1/2)+R^3/sqrt(b)+R^(-2)=O(b^(-1/32)); the exponent 60 is a
+slack allowance. A common root with paths inside O(R) suffices for
+nearby stencils. Different far groups may use different roots and be
+treated as exterior marks in succession. Changing a common connecting
+path for one whole vector leaves its squared length unchanged. If
+individual paths are changed for the field comparisons, the total
+error is O_p(A(f)R^2/sqrt(b)), absorbed in (5). Paths can be chosen
+with bounded multiplicity of any varied edge, including on taking
+a common connector followed by coordinate paths in the second box.
+The degree and exponent here only concern the finite moments required
+in this note; arbitrary moment order at the displayed precision is
+not asserted.
+
+3. An interior variation leaves a small conditional remainder
+
+Choose a smooth lattice cutoff chi, one at radius <=r/4 and zero at
+radius >=r/2, with differences of order k bounded by C_k r^(-k).
+Using v=G*u on Z^4 set h=d d*(chi v), z=u-h. Both are embedded
+inside the conditioning box on our tori. Since u is a fixed dipole,
+(3) gives |nabla^k v(w)|<=C_k(1+|w-x|)^(-3-k). On the annulus
+the two-difference cutoff errors in h are O(r^(-5)); outside, Pi u
+decays as distance^(-5). Summing squared tails in four dimensions,
+
+     ||Pi z||_2=||Pi u-h||_2 <= C r^(-3),    A(z)<=C,
+     H(z)<=C(1+log r),       ||d*(chi v)||_1<=C(1+log r).           (6)
+
+Here an exact compact curl is fixed by Pi. The zero sum of h in
+every orientation follows by telescoping; that of u was noted above.
+For each color and k=4,8 use the ordinary unconditional Wick estimate
+(4)-(5) on B(z)^k. Its Gaussian variance is ||Pi z||_2^2 and error
+(5) is smaller than the needed inverse powers. In particular
+
+                      || |B(z)|^2 ||_4 <= C r^(-6).                 (7)
+
+Take an arbitrary exterior test Y in L^(4/3). Use the exact-form
+Ward with the interior one-form d*(chi v) and fields in the root
+frame of this box only, on B(h)B(u)Y and B(h)B(z)Y in each color.
+Their conditional pairings give (h,u) EY and (h,z) EY respectively,
+up to error C r^2(1+log r)/sqrt(b) ||Y||_(4/3), with all variations
+and root paths in the conditioned interior. Add and sum colors.
+The exact identity |B(u)|^2-|B(z)|^2=B(h).(B(u)+B(z)) therefore
+subtracts a deterministic scalar after conditional expectation.
+Center by the actual one-point means and include the actual force
+versus stencil error O_4(r^2/sqrt(b)) from section 2. This gives
+
+  || M_x - (1/4) E[|B(z)|^2-E|B(z)|^2 | exterior] ||_4
+                  <= C r^2(1+log r)/sqrt(b) = o(r^(-6)).            (8)
+
+Equation (7) and contraction of conditional expectation give the
+upper assertion of (1).
+
+4. A gauge-invariant exterior test attains the same order
+
+Let e_4 denote the time direction. Take a nonnegative nonzero smooth
+profile phi supported in a small four-ball about zero. At spacetime
+sites relative to x set t_y=r^(-1) phi((y-3r e_4)/r) and define
+
+           g=sum_y t_y u_(x+y),      Y_x=|B_ext(g)|^2-3||Pi g||_2^2.
+
+Here B_ext sums the plaquettes transported to a common root in the
+small exterior witness box, using paths ENTIRELY outside the marked
+interior. The squared color norm is gauge invariant. The finite
+differences of t defining g are O(r^(-2)), in a volume O(r^4).
+Thus ||g||_2<=C, A(g)<=C r^2, H(g)<=C r^3. By (5) and the
+bounded Gaussian variance, ||Y_x||_8<=C.
+
+For k(y)=<Pi u_x,u_(x+y)> one has |k(y)|<=C(1+|y|)^(-6)
+by the four differences of G in the two dipoles and Pi. On the
+time axis k(j e_4)=4 Gamma_j/3, where Gamma_j is the all-color
+force return of MicroscopicWilsonForceTailInThePhysicalSourceNorm,
+section 3; thus j^6 k(j e_4)->20/pi^2. For spatial displacement
+v the corresponding spatial Fourier integral at time j acquires
+exp(i k dot v). Its other factors have nonnegative amplitude bounded
+by C|k|^3 exp(-c j |k|). Using |exp(i k dot v)-1|<=|k||v| gives
+
+          |k(v+j e_4)-k(j e_4)|<=C |v|(1+j)^(-7).
+
+Choose the exterior profile sufficiently narrow once and for all.
+The overlap then satisfies c r^(-3)<=<Pi u_x,g><=C r^(-3), since
+sum t_y is of order r^3. Transport the remote root back by a single
+connector when applying Wick, which leaves Y_x unchanged. In the
+three-color Gaussian model the centered covariance of |B(u)|^2/4
+and |B(g)|^2 is (3/2)<Pi u,g>^2. Actual centering of Q_x changes
+the Gaussian-centered stencil by only the error in (5). Consequently
+
+               E[M_x Y_x]=E[Q_x Y_x]
+                       =(3/2)<Pi u_x,g>^2+O(E_b) >= c r^(-6).      (9)
+
+One can truncate Y_x at a sufficiently large fixed magnitude and
+rescale it to have sup norm one, retaining a fixed positive constant
+in (9): use the upper L4 bound (8) and the L8 witness tail. Equation
+(9) therefore even gives an L1 lower bound for the predictor.
+
+5. Two regions
+
+Write Q_i,M_i,Y_i for the two copies. Take D large enough for each
+witness, its paths, and both boundary layers to be outside the other
+interior. Conditional factorization gives E[M_1 M_2 Y_1 Y_2]
+=E[Q_1 Q_2 Y_1 Y_2]. If the center distance exceeds a sufficiently
+large constant times R, apply the compact four-field Ward for Q_1Y_1
+with Q_2Y_2 as an exterior mark, then (9) on group 2. The mark has
+bounded L2 (use the force moments and ||Y_2||_4). The result equals
+the product of the two positive Gaussian covariances in (9) up to
+O(E_b). The computation with common-frame force stencils incurs the
+small errors already included in (5).
+
+If D r<=d<=C R, unwrap both groups in one O(R) chart and apply the
+eight-point Wick estimate. The four squared fields are Gaussian
+centered to the precision (5), so no Wick edge pairs a factor with
+itself. Assign scale k_u=r^(-3) to a central force and k_g=1 to
+an exterior test field. Within one group the only nontrivial
+contraction is the u,g pairing of size <=C k_u k_g. Across groups,
+all covariances are bounded by C(r/d)^6 k_a k_b for factors of
+types a,b. Indeed the u,u kernel is O(d^(-6)) from (3), and each
+g sum has total absolute t-weight O(r^3); the cross distances
+stay comparable to d. The same four-difference estimate works for
+different spatial force orientations. A contraction joining groups
+has at least two cross edges because the vertex count within either
+group is even. There are finitely many pairings, and the two factors
+of each of the four field types supply total scale r^(-12).
+The total error from cross-group pairings is bounded by
+C(r/d)^12 r^(-12), while the disconnected contribution is at least
+c r^(-12) by (9). For sufficiently large fixed D this proves
+
+                       E[M_1 M_2 Y_1 Y_2] >= c' r^(-12).            (10)
+
+Finally ||M_1M_2||_2<=C r^(-12), and ||Y_1Y_2||_4<=C. In (10)
+truncate the product Y_1Y_2 at a sufficiently large fixed threshold
+A. Cauchy-Schwarz and the uniform fourth moment bound the discarded
+term by C r^(-12)/A. The retained part is bounded above by
+A E|M_1M_2|, giving (2). This absolute value is taken after exact
+integration over the two marked interiors. No signed physical
+correlation lower bound is inferred. The two powers quantify the
+actual amount of local force-square information left on a growing,
+physically shrinking shell, including with arbitrarily distant
+spacetime links retained.
+
+6. The optimizing boundary flux and its distribution
+
+For the following explicit reconstruction use a closed cubical box D of
+side L=2r+O(1), with free edges precisely those of D outside its
+boundary subcomplex. Surface edges and links outside D are retained.
+The box and mark are centered as above. Write d_D for the differential
+of the relative cochain complex C(D,boundary D). Define the deterministic
+cochains h and z by orthogonal projection in the relative two-forms,
+
+    h=Proj_(im d_D on one-forms) u,       z=u-h.
+
+There are relative forms eta in degree one and zeta in degree three with
+
+    d_D eta=h,    d_D^* zeta=z,    ||eta||_2+||zeta||_2 <= C r.
+
+Indeed the relative complex of D is the tensor product of four relative
+interval complexes. On an interval with L edges, the one-dimensional
+relative incidence has squared nonzero singular values
+2-2cos(pi j/L), 1<=j<L (diagonalize the Dirichlet tridiagonal matrix
+on vertices). There is one harmonic top-degree cochain. On products the
+Laplacians add, so there is no harmonic two-form and the positive
+spectrum is at least c/L^2. Relative Hodge decomposition and the
+minimum-norm primitives give the claim. Cell counting gives
+||eta||_1+||zeta||_1<=C r^3 and ||h||_1+||z||_1<=C r^2.
+
+Extend the coefficients by zero. Since a free edge cannot belong to
+a boundary face or a face outside D, the ordinary whole-lattice curl
+d eta equals extended h. By incidence, d* zeta equals z on every
+non-boundary face of D and vanishes outside D. Thus
+
+    g=z-d* zeta                 is supported on boundary two-faces,
+    Pi g=Pi u-h,                sigma^2=||Pi g||_2^2,
+    A(g)<=C r^3,                H(g)<=C r^4.                      (11)
+
+The individual orientation sums of g vanish, because u is dipolar,
+h is a compact curl and d* zeta is a sum of compact differences.
+The following two-sided variance bound is deterministic,
+
+                         c r^(-3)<=sigma<=C r^(-3).                (12)
+
+The minimizing h also projects Pi u since the relative curls, extended
+by zero, are whole-lattice exact. The cutoff from section 3 supplies
+the upper bound. The exterior profile g_ext of section 4 is disjoint
+from h. Its pairing with Pi g therefore equals its pairing with Pi u,
+at least c r^(-3), and ||g_ext||_2<=C proves the lower bound.
+
+Choose one root on the boundary. Transport all boundary fluxes to
+that root using paths in the boundary edge skeleton of length O(r)
+with bounded edge multiplicities. For instance each face base may
+first follow its own side to a corner and then the box edges to the
+chosen root. The resulting vector B_bd(g) may rotate at the root;
+its squared length uses only retained links. Use ordinary short root
+paths for interior fields. The cube Bianchi comparison with this
+root bounds ||B(d* zeta)||_p by C_p r^2 ||zeta||_1/sqrt(b), and
+switching the boundary paths in B(g) costs C_p r^2 A(g)/sqrt(b).
+All loops involved are fillable by O(r^2) elementary plaquettes.
+Consequently ||B(z)-B_bd(g)||_p<=C_p r^5/sqrt(b). If a separate
+interior root is used, transport the whole boundary vector by one
+common connector in this inequality. By Holder and the crude bounds
+||B(z)||_p<=C_p r^2, ||B_bd(g)||_p<=C_p r^3, the corresponding
+squared-length error is at most C_p r^8/sqrt(b).
+
+Repeat (8) with this h. The Haar derivatives in the Ward identity vary only
+the free edges in eta, hence annihilate any exterior test even if
+the paths for their transported axes use boundary links. Each axis
+can avoid its own varied edge by a one-plaquette detour as before.
+The coefficient cost is at most C_p r^2 ||eta||_1(A(u)+A(z))/sqrt(b).
+Centering with the actual means and accounting for the actual force
+versus stencil comparison proves, for every fixed 1<p<infinity,
+
+  || M_x - ( |B_bd(g)|^2 - E|B_bd(g)|^2 )/4 ||_p
+                             <= C_p (1+r)^8/sqrt(b).               (13)
+
+In particular all coefficients of this exterior observable are given
+by an ordinary relative cubical linear system.
+
+Write f=g/sigma. Then ||Pi f||_2=1, A(f)<=C r^6 and H(f)<=C r^7.
+The law of B_bd(f) converges to N(0,I_3). To check convergence for
+all bounded continuous tests, finite-degree Wick estimates alone at
+this fixed power window are insufficient. Take phi(t)=E exp(i t.B(f))
+in a contractible O(R) rooted chart. Replacing its paths by the actual
+boundary paths costs C_p A(f)R^2/sqrt(b) in the vector norm. For the
+exact piece d eta_R=Pi(I-M^R)f of section 2, differentiate the
+exponential directly in the Haar Ward. Its modulus is one and the
+chain rule uses only the first variation estimate for B, giving
+
+   E[B^a(d eta_R) exp(i t.B(f))]
+    =i t_a <d eta_R,f> phi(t)
+       +O_T(R^3(A(f)+A(f)^2)/sqrt(b)),                 |t|<=T.
+
+Also |<d eta_R,f>-1|<=C A(f)^2 R^(-2), and the replacement of
+B(d eta_R) by B(f) is bounded by (4). Hence on each compact t-set
+|partial_(t_a) phi + t_a phi|<=C_T(1+r)^14 b^(-1/32)=o(1).
+Integration along the segment from 0 to t gives the standard
+Gaussian characteristic function in the limit. For uniform
+integrability, (4) and the finite-degree Ward recursion apply to the
+normalized f: each remaining factor costs at most C(1+r)^7 and each
+paired covariance at most the product of its two coefficient norms.
+Up to degree 16 the error is <=C(1+r)^120 b^(-1/32)=o(1) in the
+stated window. In particular the moments needed for the following
+conclusions converge, and (12)-(13) show that
+
+   4 M_x/sigma^2 converges in law to chi-square(3)-3,
+   ||M_x||_2 / sigma^2 -> sqrt(6)/4,
+   ||M_x||_1 / sigma^2 -> E|chi-square(3)-3| / 4.                  (14)
+
+For two such boxes with d/r tending to infinity, the centered squares
+in (14) are asymptotically independent. At d<=C R use the same
+characteristic-function argument for both vectors in one chart,
+transporting each group to its common root by a whole-vector rotation
+that preserves its norm. From disjointness of the relative curls and
+opposite stencils and Pi h_i=h_i,
+
+   <Pi g_1,g_2>=<Pi u_1-h_1,u_2-h_2>=<Pi u_1,u_2>=O(d^(-6)).
+
+Thus the normalized cross covariance is O((r/d)^6). When d exceeds
+a sufficiently large constant times R, use the bounded characteristic
+exponential of the second group as an exterior mark in the first
+Ward. It has zero derivative there and the same error bounds hold,
+giving a product of limiting characteristic functions. This proves
+joint convergence for the TWO SQUARED NORMS regardless of the original
+choice of their separate color frames. Uniform integrability from the
+fixed moment bounds and (13) now give the more precise far-shell law
+
+   E|M_1 M_2|/(sigma_1^2 sigma_2^2)
+                           -> ( E|chi-square(3)-3| )^2 / 16.       (15)
+
+7. Signed decorrelation at fixed physical separation
+
+One can bound the signed remainder at a larger guard scale without
+evaluating any further Wick moments. Use section 3 with a radius s,
+cutoff chi and v=G*u. In addition to h=d d*(chi v), write
+
+    z=u-h=d* d(chi v)+w,             w=u-Delta(chi v).
+
+The last stencil is supported on the cutoff annulus, up to a fixed
+number of extra layers. The product rule for lattice differences and
+(3) give |w_p|<=C s^(-5) there, hence ||w||_1<=C/s and A(z)<=C
+by (6). The two primitives d(chi v) and d*(chi v) have coefficients
+bounded by C(1+t)^(-4), where t is distance from the mark.
+
+Root this chart at the mark and choose coordinate-ordered paths.
+For sites at distance t from the root joined by one edge, compare
+their coordinate paths after appending that edge to the first path.
+Commuting that one step through at most C(1+t) steps until the
+word is in coordinate order fills the resulting loop with at most
+C(1+t) elementary plaquettes. A fixed number of neighboring steps
+costs the same order. The elementary detour that makes a varied
+edge's color axis independent of that edge adds just one plaquette.
+Thus each cube Bianchi frame comparison costs O_p((1+t)/sqrt(b)):
+it compares only the root frames of faces on the same elementary
+cube after connecting their base sites within that cube. The local
+nonlinear remainder in Bianchi already costs O_p(1/sqrt(b)).
+Summing these errors against |d(chi v)| costs at most C_p s/sqrt(b),
+since sum_(t<=Cs) (1+t)^3(1+t)^(-4)(1+t)<=C s. Accordingly
+
+                  ||B(z)||_p<=C_p [s^(-1)+s/sqrt(b)].
+
+For the exact-form Ward the same linear area bound applies to the
+action derivative and any incident differentiated plaquette. They
+compare the axis at a single edge with the frames at the incident
+plaquettes' neighboring bases. Differentiating a path conjugation
+in B_p, whether the plaquette is incident or not, costs at most
+C |B_p|/sqrt(b), since its coordinate path traverses the varied
+edge at most once. Consequently the Ward against B(u)+B(z) and an
+arbitrary exterior mark costs at most C_p s/sqrt(b) times the norm
+of the mark: sum against |d*(chi v)| with the same radial weights
+and use A(u)+A(z)<=C. The actual force-stencil error is O_p(1/sqrt(b))
+since this root is at the mark. Centering as in (8), if s<=sqrt(b),
+the actual conditional predictor in the guard exterior satisfies
+
+   ||E[Q_x | guard exterior]||_p
+                 <=C_p [s^(-2)+s/sqrt(b)].                         (16)
+
+The proof uses only local strip fillings, strict-cell moments, Haar
+variation and the convergent dipole Green bounds. It extends to
+embedded s larger than R since no R-scale Wick approximation is used.
+Set s=floor(b^(1/6)). For two separated disjoint
+guards with disjoint plaquette neighborhoods the exact conditional
+factorization and Cauchy-Schwarz give
+
+     |E[Q_x Q_y]|=|E[M_x M_y]|<=C b^(-2/3).                       (17)
+
+The M's in the middle can be computed on the smaller r-shells by
+the same factorization. Fixed positive physical separations satisfy
+the disjointness requirement as the mesh tends to zero. Dividing
+(17) by (2) gives a signed-to-absolute ratio no larger than
+C b^(-2/3) r^12, tending to zero. A common a^(-6)
+normalization at each insertion preserves this relative bound. It
+multiplies the right side of (17) by a^(-12), which diverges under
+the matched scaling. Neither the Gaussian limit of the individual
+predictors nor the relative signed suppression establishes decay of
+the renormalized physical covariance as physical time tends to infinity.

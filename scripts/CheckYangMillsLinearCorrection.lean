@@ -1,0 +1,4 @@
+import UnifiedTheory.LayerA.YangMillsLinearCorrection
+
+#print axioms UnifiedTheory.LayerA.YangMillsLinearCorrection.linearization_one
+#print axioms UnifiedTheory.LayerA.YangMillsLinearCorrection.linearization_two

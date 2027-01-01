@@ -1,0 +1,275 @@
+Which magnetic changes preserve the physical Wilson transfer?
+19 November 2026
+
+The following are comparisons for the original isotropic SU(2) Wilson
+theory on the matched finite spatial tori, assuming the local low-energy
+Ward and pressure estimates specified below. They give full operator-norm
+comparisons at fixed positive physical time, including on signed states.
+They do not establish a uniform gap for either regulator family.
+
+Spatially inhomogeneous gains or losses of small magnetic couplings may
+be applied at every cut. After an explicit scalar normalization their
+physical transfer converges to the original one. At isolated cuts one
+may delete whole finite stencils of magnetic plaquettes, at full bare
+strength, with the same conclusion after normalization. In contrast,
+doubling a single fixed face at EVERY tick changes the true normalized
+physical-time operator by order one in the natural Haar identification.
+
+1. Inputs from the homogeneous theory
+
+Let a be the step size, b the coefficient of s_p=1-Re(U_p) for unit
+quaternions, and P=K/lambda_0=e^(-aH) the original vacuum-normalized
+positive physical transfer in Haar L². The original unit vacuum is h.
+Use the spatially periodic matched geometry and assumptions of
+LocalMagneticWilsonAlgebraInEverySlowState.txt, sections 1-4: b is of
+order log(1/a), physical spatial side fixed, microscopic Ward estimates
+on the increasing box, and the SU(2) weak-pressure estimate. Let
+L=1_{H<=B} with B=a^(-1/2) in fixed physical units, and L'=I-L. Then
+
+  ||L(b s_p-3/4)L||<=epsilon_b,       ||(b s_p)L||<=C,             (1)
+
+uniformly over positions and spatial orientations; epsilon_b tends
+to zero. More precisely one may use C b^(-1/240)(log b)^(1/4)+C/b
+from that source. Its fixed-degree moments are uniform in coherent
+unit vectors in ran L and in placement. For a rooted spatial face
+the scaled imaginary curvature Y=sqrt(b) Im U_p has three Maxwell
+components, each of variance 1/2. The exact identity
+b s_p=|Y|²/2 + b s_p²/2 and its uniform second spatial-price moment
+give (1) by taking quadratic forms. The uniform higher moments
+control any fixed-degree replacement on a fixed stencil. In
+particular the joint law of (b s_p) on any fixed local stencil tends
+weakly, uniformly on this band, to (|Y_p|²/2) in that Maxwell law.
+The frame does not affect these squared lengths. The estimates here
+are conditional on those homogeneous inputs; no corresponding Ward
+theorem for an inhomogeneous action is assumed.
+
+The constructions preserve Gauss' law and all flat spatial center
+flips; the norm comparisons also restrict to the vacuum electric-flux
+sector. Bounds on the total norm use the Haar-space positive operator
+P rather than a raw vacuum energy or a periodic trace.
+
+2. Distributed signed changes, including arbitrary time dependence
+
+At cut j change each original spatial coupling by a b theta_(p,j),
+for deterministic real theta, and write
+
+ V_j=sum_p theta_(p,j) b s_p,   m_j=(3/4)sum_p theta_(p,j),
+                         sum_p |theta_(p,j)|<=M_b.
+
+This adds the actual magnetic weight exp(-aV_j) on that cut. A fixed
+bound M_b<=C suffices. A growing budget is allowed provided
+
+ M_b epsilon_b ->0,   M_b²/B ->0,   bM_b/B ->0,   a b M_b ->0.
+
+For example M_b<=b^(1/250) satisfies all conditions under the rate
+in (1). The new individual plaquette couplings remain positive on
+the fine tail. The estimates are uniform over all these coefficient
+arrays, at all positions and times, with no fixed support diameter.
+By (1) and the triangle inequality,
+
+  ||L(V_j-m_j)L||<=M_b epsilon_b,  ||V_j L||<=C M_b,
+  ||V_j||<=2b M_b,                |m_j|<=3 M_b/4.
+
+Use the exactly normalized one-insertion operator
+
+               R_j=P^(1/2) exp[-a(V_j-m_j)] P^(1/2).
+
+Its low- and high-band bounds are
+
+  ||L R_j L-L P L||<=a u_b,         ||L' R_j L||<=C a M_b,
+  ||L' R_j L'||<=rho=exp(-aB/2),    u_b=C(M_b epsilon_b+a M_b²).
+
+Indeed the linear Taylor term in the low compression is controlled
+by (1), and the remainder by a² exp(a||V_j-m_j||) times the squared
+norm of (V_j-m_j)L. The same scalar functional calculus gives the
+off-diagonal bound using |exp(-ax)-1|<=a|x| exp(a|x|).
+On the high block the two heat half-steps give exp(-aB) against
+exp(a||V_j-m_j||), sufficient since bM_b=o(B).
+
+For completeness, under a product of R_j the norms of the two
+components are bounded componentwise by powers of the symmetric
+two-by-two matrix with entries (1+a u_b,CaM_b; CaM_b,rho).
+Its largest eigenvalue is at most 1+a[u_b+C M_b²/B] since
+1-rho>=c aB. The product norms are therefore bounded uniformly
+for j a<=T for each fixed T. The high component at tick j is at
+most rho^j+C_T M_b/B, by summing its geometric forcing from the
+low component. For an arbitrary unit initial state compare the low
+component recursively to L P^j of that state. The accumulated error
+is <=C_T[u_b+M_b/B+M_b²/B], since the transient high component
+contributes at most CaM_b/(1-rho). The unaltered high component
+decays at rate exp(-jaB). Thus uniformly for n a->T>0,
+
+                 ||R_n ... R_1-P^n|| ->0.                           (2)
+
+Padding both ends by P^(1/2) makes this exactly the original
+n+1-step Wilson kernel with the indicated n magnetic insertions
+and scalar factor exp(a sum_j m_j). There are no fractional
+Wilson transitions inside the resulting path integral. Conventions
+with split endpoint marks differ by O(a b M_b) endpoint
+multipliers in norm at these physical clocks. For a time-independent
+potential, the actual one-tick transfer is
+D P D, D=exp(-aV/2); its nth power equals
+D P^(1/2) [P^(1/2)D²P^(1/2)]^(n-1) P^(1/2)D. With the analogous
+scalar normalization this is covered by (2). Its true Perron root
+to that power has the same scalar up to relative 1+o(1). The same
+statement about the norm holds for a reflected positive period.
+For arbitrary time order (2) is a signed-operator norm comparison,
+without requiring a self-adjoint Floquet operator. On a reflected
+or constant period the normalized two-vector exterior powers differ
+by o(1) as well. A strict physical contraction for either member
+therefore transfers to the other at that time.
+
+3. Integrability beyond complete deletion of one magnetic layer stencil
+
+Let D be a fixed nonempty finite stencil of spatial faces at one
+cut, S_D=sum_(p in D)s_p. For unit u in the above band and any
+0<delta<1/20,
+
+                 <u,exp[(1+delta)b S_D]u> <= exp(C_delta |D|+4aB).
+                                                                       (3)
+
+First extend the all-parity unit-cell marking in the appendix of
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt, (5)-(7).
+In that proof mark each selected unit four-cell at strength tau b
+for fixed tau<1. Every kinetic plaquette coupling is still at least
+(1-tau)b, thus each chamber is positive as an operator, even at
+odd side lengths. The terminal ratio is now Z_((1-tau)b)/Z_b.
+Dropping temporal closing bonds as in its (6) bounds the log ratio
+per site by C_tau+O((log b)/T_time), with T_time tending to infinity
+at each fixed regulator. Mark all four cells around every requested
+face. The coefficient of each requested face is at least tau b at
+a cost of at most four marked cells per face. Hence any finite
+distinct spacetime face set F, strictly inside a padded slab, has
+normalized exp[tau b sum_F s] marked-operator norm <=exp(C_tau |F|).
+To justify the latter statement, repeat the slab operator and its
+adjoint alternately on a time cover. The even Schatten trace is the
+true positive Wilson integral with twice as many copies as pairs.
+Padding leaves their requested face sets disjoint; overlaps of the
+chosen marking cells only decrease their number. Divide by the trace
+of the original transfer to that cover power and take the root and
+infinite-cover limit. The original transfer remains the normalization.
+
+For each p in D use the elementary four-dimensional cube in directions
+time and the two directions of p, forward from the marked cut. Its
+discrete Bianchi identity expresses the holonomy of p as a product
+of the five other face holonomies up to conjugates and inversions.
+This also follows by peeling the five-square disk along its internal
+edges with a tree of connectors. The chord triangle inequality and
+Cauchy-Schwarz give s_p<=5 sum_other s_q. Opposite spatial faces are
+distinct copies at the next time. A temporal face can occur in at
+most four such cubes, the number of spatial plaquettes through its
+base spatial edge. Consequently S_D<=20 sum_F' s_q, where F' is
+disjoint from D and |F'|<=5|D|. In particular
+
+ (1+delta)S_D<= [20(1+delta)/21] sum_(D union F') s_q .
+
+The coefficient is strictly below one, so the preceding marked-slab
+bound applies. Put D in the middle of four time steps; its comparison
+faces occupy the middle and next cuts and the join between them.
+Absolute endpoint tests give
+||P² exp[(1+delta)bS_D] P²||<=exp(C_delta |D|).
+Writing u=P² v on the low band gives ||v||<=exp(2aB) and proves (3).
+No small probability estimate for an entire physical-volume stencil
+is inferred by taking D fixed here.
+
+Let C_D be the single-color Maxwell covariance on the chosen oriented
+face coordinates. The uniform fixed-stencil limit of section 1 and
+uniform integrability (3) imply, in operator norm for the compression,
+
+ ||L(exp(bS_D)-c_D)L|| ->0,       c_D=det(I-C_D)^(-3/2).            (4)
+
+The three colors are independent in the limit. Integrability of the
+limiting Gaussian exponential, including a moment above one, follows
+from (3); hence every eigenvalue of C_D is strictly below one.
+Equation (4) uses only its first exponential moment; it does not
+assert a second moment of the deletion operator in every low state.
+For a single face C_D=[1/2], so c_D=2^(3/2).
+
+4. Physical-time stability of full-strength magnetic deletion pulses
+
+Deleting precisely D at one cut of the original Wilson path multiplies
+its weight by M=exp(b S_D). Put it at the midpoint of a slab of an even
+number r of ticks, h_*=ar, giving exactly Q=P^(r/2) M P^(r/2).
+Let e_b denote the norm in (4). In the same Haar Hilbert space,
+
+       ||Q-c_D P^r|| <= e_b+2(exp(2b|D|)+c_D)exp(-h_* B/2).        (5)
+
+Split the two endpoint bands, treating the low-low block by (4).
+For the remainder use one high projection on either side, the
+contraction of the heat, and ||M||<=exp(2b|D|). This is a full norm
+estimate at every fixed h_*>0 as b tends to infinity. The true Perron
+norm of Q tends to c_D and dividing by it yields the same physical
+slab limit as P^r. In particular this comparison preserves a strict
+spectral gap criterion at that clock in either direction.
+
+Repeated deletion at intervals h_*->0 is also permitted if the
+right side of (5) is o(h_*). For example choose h_* at least
+max(sqrt(e_b),[b+log(1/a)]/sqrt(B)), tending to zero, and round up
+to an even number of ticks. Then over floor(T/h_*) blocks telescoping
+Q/c_D costs o(1), and replacing c_D by the true period Perron norm
+also costs o(1). This supplies some diverging pulse frequencies
+without giving a power rate for e_b. Fixed local stencils at different
+positions obey the same bounds; finitely many fixed shapes may use
+their own scalars. The proof does not justify deletion on every tick
+or of a whole macroscopic separator with the stated uniform errors.
+
+5. Permanently doubling one true spatial plaquette changes the full norm
+
+Now fix just one p, but set its magnetic coupling to 2b on EVERY
+tick. In the same Haar representation the true modified transfer is
+T=D_0 P D_0, D_0=exp(-b s_p/2). Write eta=||T||. This positive model
+uses all the original links, with strictly positive local Wilson
+weights. From P>=|h><h| one has
+
+       1>=eta>=<h,D_0 h>²,            liminf eta>=d²,
+       d=(5/4)^(-3/2),                d_-=(3/4)^(-3/2).
+
+Uniformly over original low-band unit vectors u, (1), (3) and the
+local limit give
+
+ <u,D_0 u>->d,  <u,D_0^(-1)u>->d_-,
+                        ||D_0^(-1)u||² -> 2^(3/2).
+
+These are Gaussian expectations of exp(-X/2), exp(X/2) and exp(X),
+respectively, for X having law chi²_3/4. In particular d d_->1.
+There is a fixed delta_0>0 such that on all sufficiently fine grids,
+
+       inf_{u in ran L, ||u||=1} ||(T-eta)u||>=delta_0.             (6)
+
+Indeed with z=(D_0-d)u, positivity gives
+Re<z,P D_0 u> = <z,P z> + d Re<z,Pu> >=-o(1). The error uses
+||Pu-u||<=aB and <u,D_0u>->d. The very same quantity is
+Re<(1-d D_0^(-1))u,T u>, which is at most
+
+ eta(1-d <u,D_0^(-1)u>) + ||(1-d D_0^(-1))u|| ||(T-eta)u||.
+
+The first term stays strictly negative, while its coefficient in
+the second term is bounded uniformly by the moments above. This
+proves (6). For any unit state u' of bounded physical energy BAND
+in T/eta one has ||(T-eta)u'||=O(a). Write x=||L'u'||.
+Since ||T-eta||<=1, (6) gives delta_0 sqrt(1-x²)<=x+O(a).
+Thus x>=delta_1>0 for the modified vacuum and uniformly on every
+fixed modified physical energy band, at large b.
+
+At fixed T_phys>0 and n=floor(T_phys/a), testing the modified vacuum
+shows that
+
+           liminf ||(T/eta)^n-P^n|| >= delta_1.                      (7)
+
+Project onto ran L', on which ||P^n||<=exp(-an B). If the modified
+theory has two orthonormal eigenstates below a fixed physical energy
+E_*, their unit wedge has a component of size at least
+sqrt(1-(1-delta_1²)^2) outside the original two-state band
+exterior²(ran L). Indeed the two singular values of the projection
+of their span onto ran L are at most sqrt(1-delta_1²). The signed
+two-copy operator-norm difference at this time consequently has
+liminf at least exp(-2 T_phys E_*) sqrt(1-(1-delta_1²)^2).
+This last statement requires the two modified low states. The
+vacuum statement (7) does not.
+
+Thus continuous weak signed changes and isolated strong deletions
+can preserve the physical-clock operator, while a permanent strong
+microscopic defect can change even its Perron-normalized physical
+wavefunctions by order one. Spectral gaps could agree after changing
+the identification of the fields. None of these comparisons supplies
+the missing strict contraction of the homogeneous neutral sector.

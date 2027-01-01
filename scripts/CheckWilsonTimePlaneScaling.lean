@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonTimePlaneScaling
+
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.noise_step
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.noise_coefficient
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.contact_step
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.tail_difference
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.pythagorean
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.fourth_defect
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.split_limit
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.amplitude_correction
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.full_correction
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.scaled_sine_gap
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.scaled_energy_gap
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.two_copy_gap
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.adjacent_contact
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.adjacent_dispersion
+#print axioms UnifiedTheory.Audit.WilsonTimePlaneScaling.extrapolate

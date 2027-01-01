@@ -1,0 +1,206 @@
+Pinning continuous twists on every coordinate seam of the Wilson torus
+19 November 2026. Finite-lattice analytical estimate on physical paths.
+
+Question. Can a continuous winding twist pass through the rough
+configurations in PeriodicWilsonSlabAtCoherentTimeCuts.txt without
+moving any plaquette? Its final example does so on an empty plane.
+Volume density of noncommuting plaquettes alone misses that plane.
+Tangential noncommutativity on each candidate seam removes this
+possibility with a controlled cost in the full Wilson transfer.
+
+1. Physical-time statement
+
+Take the homogeneous SU(2) Wilson law on a spatial N^3 torus, a the
+time mesh and b the plaquette coefficient. Assume log N=O(b),
+log(1/a)=O(b), N large enough to contain the square stencils below.
+For every spatial coordinate 2-plane S define its tangential adjoint
+covariant derivative on three-color vertex fields by
+   (D_S v)_(x,j)= v_x - Ad(U_(x,j)) v_(x+j),    j tangent to S.
+All norms below are counting norms. For any prescribed fixed p>0 and
+physical time t, constants c_p,C_p>0 independent of a,b,N can be
+chosen so that, after omitting a set of paths at operator norm cost
+o(a^p), every strictly intermediate cut of k<=t/a ticks satisfies
+
+    ||D_S v||^2 >= (c_p/b) ||v||^2
+           for EVERY v on EVERY translated coordinate plane S.    (1)
+
+One choice of constants covers any family with fixed upper bounds
+for (log N)/b and log(1/a)/b. Alternatively the bound c/(b log b)
+works with o(a^p) simultaneously for all fixed p. The estimate is
+about the original positive transfer after division by its Perron
+eigenvalue. The retained path law is not assumed to factor in time.
+
+2. Tangential tests and uniform conditional probability
+
+Partition each plane into squares or rectangles of comparable side
+L, with ceil(sqrt(K b))<=L<=C ceil(sqrt(K b)) and fixed large K.
+Last strips can be merged; assume N>=2 ceil(sqrt(K b)). On each
+rectangle pick >=c L^2 copies of a fixed pair of plaquette loops
+*in the plane*, with a short in-plane connector to their common root.
+For an explicit stencil in two coordinates use the unit faces with
+lower left corners (0,0),(3,0), based at those corners, transported
+along the horizontal row at height zero. In each face take the
+upper horizontal edge as its private edge. No plaquette contains
+both private edges. Use a fixed spacing, e.g. ten in each coordinate,
+and an internal margin of two stencil diameters. No face contains
+two private edges among all the copies in the tested rectangle;
+their connectors and other factors avoid all the private edges.
+
+Conditioning on every other spatial and spacetime link, these
+private links are independent SU(2) variables with von Mises--Fisher
+densities exp(H dot q)/Z(|H|), |H|<=6b. Transporting to the root
+and inverting a link preserve the class. For the resulting holonomies
+P,Q put X=sqrt(b) Im P, Y=sqrt(b) Im Q and
+             d=|X cross Y|/sqrt(|X|^2+|Y|^2),
+zero when both vanish. For b>=1, Pr(d<u | other links)<=C u^2
+uniformly in the exterior. Here are details of this input from
+RedundantCurvatureFrameAndPhysicalSourceCost.txt, part 2. For fixed
+axis n, the two coordinates of Im q perpendicular to n have, under
+Haar, constant density on the unit disk. At disk coordinate z the
+tilted density relative to this constant is
+ exp(H_parallel dot z) I_0(|H_perp| sqrt(1-|z|^2)) / Z(|H|),
+where the subscripts are the components in the disk plane and its
+orthogonal two-plane in R^4. The cap at the maximum gives
+Z(h)>=c exp(h)/(1+h)^(3/2). The circle integral gives
+I_0(s)<=C exp(s)/sqrt(1+s), by the quadratic falloff of cosine
+from its maximum. On |z|<=1/4, if |H_perp|>=h/2 these bounds and
+Cauchy--Schwarz give a density <=C(1+h). Otherwise the exponent
+is <=3h/4 and the same result follows. Thus the probability of
+perpendicular radius <=sqrt(2)u/sqrt(b) is <=C u^2, for small u.
+For nonzero X,Y, d is at least the smaller of their two perpendicular
+components divided by sqrt(2). Condition on each of the other axes
+in turn and add the two failure bounds. Null axes have probability
+zero. Choose u>0 fixed so the failure chance is <=1/8.
+
+Within one rectangle the disjoint pair tests are conditionally
+independent given all nonprivate links, including the two neighboring
+time cuts. Probability of fewer than half passing is <=exp(-c L^2).
+The union bound over rectangles on all planes uses <=C N^3 tests.
+It does not need joint independence of different planes.
+
+3. Poincare estimate on the plane
+
+At a passing root define E_* as the sum of squared D_S v on its
+two loop paths and connector, counted with bounded multiplicity.
+Telescoping parallel transport and Cauchy--Schwarz along these
+bounded paths give
+  |(I-Ad P)v_root|^2 + |(I-Ad Q)v_root|^2 <= C E_* .
+For a unit quaternion P, |(I-Ad P)v|=2|Im P cross v|. The least
+eigenvalue of the form |X cross v|^2+|Y cross v|^2 is bounded
+below by |X cross Y|^2/(|X|^2+|Y|^2): use the smaller eigenvalue
+of the two-vector Gram matrix and determinant divided by trace.
+Consequently |v_root|^2 <= C b E_* at each passing stencil.
+
+For f_x=|v_x| one has |f_x-f_(x+j)|<=|(D_S v)_(x,j)|.
+On a rectangle B of side comparable to L write m for the arithmetic
+mean of f. The scalar Neumann inequality gives
+ sum_B |f-m|^2 <= C L^2 sum_(edge in B) |D_S v|^2.
+This follows from the one-dimensional path variance inequality on
+rows and columns successively. Passing roots occupy a fixed positive
+fraction of B. If G is that subset, then
+ |G| m^2 <= 2 sum_G f^2 + 2 sum_B |f-m|^2.
+Combining these inequalities with the local holonomy bound and
+bounded stencil overlap yields
+  sum_B |v|^2 <= C(L^2+b) sum_(edge in B) |D_S v|^2.
+Summing the disjoint rectangles proves (1) on good cuts. The field v
+may depend arbitrarily on the entire gauge configuration.
+
+4. Transfer cost and the exact consequence for twists
+
+The two-cut conditional estimate gives
+ ||M 1_bad M|| <= C N^3 exp(-c K b)
+for the normalized Wilson transfer M, by kernel domination on absolute
+endpoint vectors. Requiring all k-1 intermediate cuts to pass costs
+at most (k-1) times this amount in operator norm. For fixed p choose
+K large enough to absorb 3 log N+(p+1)log(1/a) with a strict margin.
+For a single construction at all p use L comparable to sqrt(b log b).
+This is the physical-time comparison of the previous note. These
+plane conditions can be imposed simultaneously with its volume tests.
+
+Consider all twists changing only the direction-1 links crossing a
+chosen seam. Write U'_1(x)=U_1(x) h_x, where h_x lives on its upper
+plane; it may vary independently at every upper-plane vertex. For
+each mixed 1j-plaquette based at its lower vertex, bi-invariance of
+the quaternion chord gives the EXACT identity
+
+ |U'_p-U_p| = |h_x-U_j(upper x) h_(x+j) U_j(upper x)^(-1)|.
+
+Taking imaginary parts, summing in j,x, and using (1) implies
+
+  sum_(crossing plaquettes) |U'_p-U_p|^2
+                >= (c_p/b) sum_x |Im h_x|^2 .                    (2)
+
+If all those based plaquettes are unchanged, every h_x is central.
+The same identity on connected edges forces these signs to be a
+single common sign. Thus on all retained paths the continuous
+center-neutral winding deformation on the empty plane is excluded,
+including its site-dependent version. The two constant center signs
+still preserve every plaquette. Both sides of (2) are gauge
+invariant when the original and modified fields are transformed
+together.
+
+5. Can (2) be upgraded to a Wilson action cost on these same paths?
+
+There is an exact counterexample even with all the plane pins and
+thermal-size elementary prices. Across the one chosen seam start
+with normal links U_1=1. On the upper plane choose its direction-3
+links to equal one; on the lower plane choose its direction-2 links
+to equal one. Leave the upper direction-2 and lower direction-3
+links free. A 23-plaquette on either plane can still carry arbitrary
+small noncommuting flux. Also reserve the normal links along a
+single straight winding line in direction 1 at identity.
+
+Replace every normal link crossing the seam by the same h in SU(2).
+A mixed face at the seam has word h V_j h^(-1) L_j^(-1) where V_j
+and L_j are the upper and lower tangential links. For j=2 it is
+h V_2 h^(-1), for j=3 it is L_3^(-1). Thus EVERY elementary Wilson
+plaquette trace is constant for the whole continuous family h. The
+reserved line has holonomy h, so its center-neutral adjoint trace
+varies. Repetition in time gives exactly the same static price.
+All the matrix displacements required by (2) are consistent with
+these exact scalar equalities.
+
+Here are existence details for passing all the plane tests at once.
+Use, on the links free in this construction, independent normalized
+Haar on a radius A/sqrt(b) ball at identity, A a fixed positive
+constant. This sampling is only a probabilistic construction of
+deterministic configurations. Every elementary plaquette price is
+O_A(1/b), uniformly in h, by the triangle inequality at h=1 and
+the exact trace identities. In an ordinary test pair sufficiently
+far from the constrained links, one private edge in each loop is
+an independent such ball. On the exceptional upper 23-plane use
+the top horizontal edges as before, and on the lower 23-plane use
+one vertical edge in each plaquette (the horizontal connectors there
+are identity). The choices give a private free edge per loop for
+all stencils on both exceptional planes.
+
+Condition on the rest of these stencils. Left/right translations
+and inversion give a density <=C_A b^(3/2) on a group ball of radius
+A/sqrt(b), itself within O_A(b^(-1/2)) of identity for each bounded
+loop and connector. In imaginary quaternion coordinates the Haar
+Jacobian on this region is bounded. A scaled transverse disk of
+radius u therefore costs at most C_A u^2, multiplying its area by
+the O_A(1/sqrt(b)) available third-coordinate length. As before,
+choosing u sufficiently small makes a pair failure probability <=1/16.
+Shrinking the fixed u in part 2 if necessary preserves (1) with a
+new positive constant. Within a rectangle these disjoint trials
+give probability <=exp(-c L^2) of more than a quarter failing.
+For the other plane orientations discard in advance the stencils
+touching the seam, the affected layer links or the reserved line:
+these form strips or points, at most O(1/L) of each rectangle.
+On parallel 23-planes the reserved normal line does not enter any
+tested loop. The remaining ordinary stencils have their original
+private edges. A union bound over at most C N^3 rectangles, with K
+large enough as in part 4, leaves positive probability of a single
+configuration passing in every rectangle. The stencils counted in
+this verification are independent of h, including those on the two
+exceptional planes. The entire continuous family therefore passes.
+
+It follows that even a uniform tangential adjoint Laplacian floor
+on every plane, together with thermal-size prices on every face,
+cannot impose a positive STATIC Wilson price for changing the neutral
+winding loop. The construction pins some links to exact values and
+its stationary weight has not been shown to support a slow quantum
+state. Bounding the probability and dynamics of approximate
+trace-preserving twists, or proving singlet contraction by a different
+mechanism, is an additional step. The physical mass gap remains open.

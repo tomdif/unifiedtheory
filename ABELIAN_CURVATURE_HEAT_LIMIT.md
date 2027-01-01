@@ -428,10 +428,58 @@ coefficients have polynomial growth. Applying the spatial result twice
 identifies the second derivatives. Theorems `continuum_heat_equation` and
 `real_heat_equation` prove `∂t u = ∂x² u + ∂y² u` at every positive time.
 
-The remaining Lean obligations for the original rough-data theorem are the
-stated `L²` initial trace and continuum uniqueness, the quantitative estimates
-uniformly for `t0<=t<=T`, and the axial reconstruction and transport bounds
-(17)-(20).
+[AbelianCurvatureHeatL2.lean](UnifiedTheory/LayerA/AbelianCurvatureHeatL2.lean)
+formalizes the last two statements of Section 4 for an arbitrary Hilbert basis
+with nonnegative eigenvalues, then for the Fourier basis of `L²(𝕋²)` with
+eigenvalues `4π²|n|²`: existence of the flow for every `L²` datum
+(`exists_torusHeatFlow`), the `L²` initial trace (`torusHeatFlow_tendsto_initial`),
+`L²` contraction, and uniqueness in `C([0,T]; L²)` among curves whose Fourier
+coefficients satisfy the mode ODE on `(0,T)` (`torusHeatFlow_unique`,
+`weak_heat_solution_unique`). The flow is specified by its Fourier coefficients.
+[AbelianCurvatureHeatL2Pointwise.lean](UnifiedTheory/LayerA/AbelianCurvatureHeatL2Pointwise.lean)
+then shows that for `t>0` it is the `L²` class of a continuous function on the
+torus whose value at `z mod Z²` is the series (13) with `c_k` the Fourier
+coefficients of `f0` (`exists_torusHeatFlow_pointwise`, `heatFn_apply_coe`,
+`mFourierCoeff_heatFn`).
+
+[AbelianCurvatureHeatUniformTime.lean](UnifiedTheory/LayerA/AbelianCurvatureHeatUniformTime.lean)
+upgrades fixed-time convergence to one threshold valid for all `t0<=t<=T` and
+all points (`series_uniform_time`, `series_reciprocal_uniform_time`), under the
+same hypotheses as `series_tendstoUniformly`. 
+[AbelianCurvatureHeatRate.lean](UnifiedTheory/LayerA/AbelianCurvatureHeatRate.lean)
+makes the comparison quantitative. It proves `0 <= x² - sin² x <= x⁴/3` on
+`|x| <= 2`, hence the eigenvalue error `(4π⁴/3) h² r1(k)⁴` inside the frequency
+window (`discreteEigenvalue_error`); the cell-average coefficient error
+`2π r1(k) h ∫|f0|` for any integrable datum (`cellCoefficient_rate`, the
+estimate of Section 5); and their sum (`cellAverage_series_rate`): for all
+`t0<=t<=T` and all points the series differ by at most
+
+    h ((C_c + 4M) S_1(t0) + M T (4π⁴/3) h S_4(t0)),   S_q(t0) = Σ_k r1(k)^q exp(-16 t0 |k|²),
+
+with `M = ∫|f0|`, `C_c = 2πM`, `h = 1/(n+1)`. The constant is explicit and not
+sharp; it is not the constant of (18).
+
+[AbelianCurvatureHeatTransport.lean](UnifiedTheory/LayerA/AbelianCurvatureHeatTransport.lean)
+formalizes Section 6 at a fixed time. For a continuous curvature `f` that is
+`L`-Lipschitz in each variable and lattice values within `E` of `f` at the
+nodes, it proves: the axial potential (19) is the unique `a_y` with
+`∂_x a_y = f`, `a_y(0,y)=0` (`axialPotential_unique`); each vertical-link phase
+differs from the continuum phase over the same edge by at most
+`i h (h E + 2 L h²)` (`phase_error`); and every word of vertical links in the
+unit square, with any orientations and repetitions, has transports within
+`ℓ_y (E + 2 L h)` (`wilson_path_error`). This is (20) with `2L` for `L`: the
+proof bounds cell oscillations by `L h` rather than integrating `|s - ah|`.
+
+What is not yet a single Lean statement: feeding `E` from the rate theorem and
+`L` from the derivative bounds (12) into `wilson_path_error`, with the grid
+series identified with the finite ODE's node values. Each piece is proved
+separately.
+Check with `lake env lean scripts/CheckAbelianCurvatureHeatL2.lean`,
+`scripts/CheckAbelianCurvatureHeatUniformTime.lean`,
+`scripts/CheckAbelianCurvatureHeatRate.lean`,
+`scripts/CheckAbelianCurvatureHeatL2Pointwise.lean` and
+`scripts/CheckAbelianCurvatureHeatTransport.lean`
+(63 theorems, standard three axioms only).
 
 These statements retain their analytic proofs above. The finite path-product
 estimates are available in the earlier

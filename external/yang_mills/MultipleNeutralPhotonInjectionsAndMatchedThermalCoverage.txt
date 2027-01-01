@@ -1,0 +1,166 @@
+MULTIPLE NEUTRAL PHOTON INJECTIONS AND MATCHED THERMAL COVERAGE
+18 November 2026. Exact benchmark and finite-count inequalities.
+
+This sharpens the single photon-pair injection in section 6 of
+VacuumSubtractedWilsonPressureAndInfraredStateCounting.txt. It tests
+the same-character thermal fraction in section 5 of
+Wave12StationaryGapAndMatchedPhaseWeight.txt. It is not an estimate
+for the interacting SU(2) Wilson Hamiltonian.
+
+1. MANY DISJOINT INJECTIONS ON THE SAME THERMALLY LARGE SUBSPACE
+
+Take three noncompact free Maxwell colors on a spatial torus of side P,
+with harmonic zero modes omitted. There are two transverse polarizations
+for each nonzero momentum k in (2pi/P) Z^3. Restrict the Fock space to
+GLOBAL SO(3) color singlets, and take inverse temperature exactly P.
+This color projection is distinct from local non-Abelian gauge dynamics.
+
+Fix I=[alpha,b], 0<alpha<b. Select K disjoint channels l, each consisting
+of the two orbital modes (k_l,epsilon_l), (-k_l,epsilon_l), with
+
+                    Delta_l=2|k_l| in I.
+
+Opposite momenta are distinct. Different channels use disjoint orbital
+modes; each orbital has three color oscillators. Let R project onto
+vacuum in all 6K selected color oscillators, retaining the entire Fock
+space of the other modes. R commutes with H, momentum and the global
+color action. On R define
+
+ V_l=(1/sqrt(3)) sum_(c=1)^3
+             a*_(k_l,epsilon_l,c) a*_(-k_l,epsilon_l,c).
+
+Then, exactly on the global-singlet domain R,
+
+ V_l* V_l=I,    V_l* V_j=0 for l!=j,
+ H V_l=V_l(H+Delta_l),    momentum V_l=V_l momentum.             (1)
+
+The norm sqrt(3) is the norm of the three orthogonal color-pair states
+created from the selected vacuum. Distinct images have different
+occupation labels. Each V_l is a color scalar and so preserves the
+singlet sector. The same construction preserves a separate harmonic
+flux label if such sectors are retained: it acts only on the photons.
+No claim identifies these free flux labels with an interacting Wilson
+electric-center representation.
+
+For any finite-dimensional energy-momentum subspace A of R, the direct
+sum of the K images has dimension K dim A. In a common spectral basis
+this supplies K mutually disjoint upward matchings, all with differences
+in I and zero momentum change, for EVERY input basis vector of R.
+All rest-mode occupations and their multiplicities remain in the domain.
+
+2. THE GLOBAL-SINGLET NORMALIZER AND THE COVERED GIBBS MASS
+
+For a single orbital mode with q=exp(-P omega), its color-twisted
+bosonic factor is det(I-q Ad(g))^-1. Its denominator is
+
+                (1-q)(1-2q cos(theta)+q^2)>0.
+
+Thus every factor is positive and at most (1-q)^-3, its value at
+the identity. Write f_rest(g) and f_sel(g) for the products over the
+remaining and selected orbitals. Both are positive. Haar projection gives
+
+ Z_sing=integral f_rest(g) f_sel(g) dg,
+ Tr_sing(R exp(-P H))=integral f_rest(g) dg.
+
+The second equality retains the actual singlet projection: selected
+vacuum is a trivial representation. Consequently
+
+ Tr_sing(R exp(-P H))/Z_sing
+   >= product_(l=1)^K (1-exp(-P|k_l|))^6
+   >= 1-6 sum_l exp(-P|k_l|)
+   >= 1-6K exp(-P alpha/2).                                     (2)
+
+This is not obtained by replacing the singlet Gibbs law by an
+unprojected law. In the unprojected law the product in (2) is exactly
+the selected-vacuum probability. The group-integral bound gives the
+stated valid lower bound after the global color restriction.
+
+The target thermal mass is a different quantity. By (1), the combined
+mass of the orthogonal images equals
+
+ [Tr_sing(R exp(-P H))/Z_sing] sum_l exp(-P Delta_l).
+
+It can be exponentially small while the INPUT thermal mass covered by
+the matchings tends to one. A source-weighted matching criterion must
+keep this distinction.
+
+3. THE NUMBER OF CHANNELS AT THE MATCHED CLOCK
+
+Choose a fixed interior interval [alpha',b'] contained in (alpha,b).
+The number of momenta in the shell alpha'/2<=|k|<=b'/2 has asymptotic
+P^3 times its Euclidean volume divided by (2pi)^3. Dividing by two
+for the unordered pair {k,-k}, and multiplying by the two transverse
+polarizations, cancel. Therefore the available disjoint channels satisfy
+
+        K(P) ~ (b'^3-alpha'^3) P^3/(48 pi^2).                    (3)
+
+Equations (1)-(3) give K(P) disjoint upward matchings on a common
+source subspace of Gibbs mass
+
+                    >=1-O(P^3 exp(-P alpha'/2)).                 (4)
+
+For the ordinary nearest-neighbor Maxwell regulator the transverse
+frequency is omega_a(k)=2 asinh(sqrt(lambda_sp(ak))/2)/a. At each
+fixed P the selected set of modes is finite, and omega_a(k)->|k|
+uniformly on that set. The interior margin ensures that all pair
+increments remain in I on the fine tail. First take this mesh limit
+at fixed P, then P->infinity. No joint exchange of limits is used.
+
+This strengthens the existing K=1 injection without asserting K
+disjoint injections on the whole Fock space at a fixed P. The latter
+does not follow from ordinary polynomial multiplication: different
+creators have overlapping ranges when the input modes are occupied.
+The explicit common empty-mode projection is what makes (1) true.
+
+As a separate multiplicity check, the lowest nonzero momentum shell
+has six momentum vectors and two transverse polarizations, hence 12
+orbital modes and 36 color oscillators. Its two-photon global-SO(3)
+singlet space has dimension 12*13/2=78 at energy 4pi/P. Requiring
+total spatial momentum zero leaves 3 opposite direction pairs times
+2*2 polarization choices=12 states. Merely restricting photon number
+to be even, without color projection, instead gives 36*37/2=666
+states at that energy. These sectors must not be interchanged.
+
+4. A SHARP FINITE-COUNT BOUND, WITH MULTIPLICITY INCLUDED
+
+For a finite sector of dimension D, let Q_I select eigenvectors whose
+energy has no higher energy in I. At inverse temperature P>0,
+
+        Tr(Q_I exp(-P H))/Tr exp(-P H)
+            >= 1/[sum_(r=0)^(D-1) exp(P b r)].                  (5)
+
+Choose one permitted upward edge for every nonterminal eigenvector.
+Energy strictly increases, so this is a rooted forest with roots Q_I.
+Each vertex weight is at most exp(Pb) times its parent's. In a tree
+with d vertices, order the depths increasingly; the jth depth is at
+most j, as a depth-j vertex requires j ancestors. Thus total tree
+weight is at most root weight times sum_(r=0)^(d-1) exp(Pbr), which
+is at most the same sum through D-1. Sum over the trees to prove (5).
+One chain of levels 0,b,...,(D-1)b attains equality for the closed I.
+For an open upper endpoint it approaches equality.
+
+D counts eigenvectors WITH MULTIPLICITY. A count of distinct levels
+alone gives no such floor: multiplicity d at energy zero and one
+state at energy b have terminal thermal fraction 1/(1+d exp(Pb)).
+Nor does (5) immediately apply to an infinite Wilson spectrum cut off
+at Lambda: the cutoff can create artificial terminal rows. Rows below
+Lambda-b are safe, while the actual thermal mass in the top b-wide
+strip must be subtracted from the truncated estimate.
+
+5. WHAT WOULD TRANSFER TO WILSON
+
+At any fixed Wilson regulator, a family of same-character,
+energy-band-filtered operators with a block Gram lower bound on a
+spectral domain R would give the corresponding Hall dimension bound.
+The photon proof supplies precisely such a Gram through empty independent
+modes. The homogeneous Wilson action does not have these independent
+occupation projections or exact relations [H,V_l]=Delta_l V_l.
+Perron positivity, the existence of many local Wilson words, and the
+redundant curvature-frame estimates do not establish that block Gram.
+No positive same-character terminal thermal fraction or physical gap
+for Wilson is inferred here.
+
+The injection, singlet-normalizer estimate and channel multiplicity
+were independently checked by the real_transfer_attack agent. No
+formal sources, theorem ledger, verification report or shared index
+were changed.

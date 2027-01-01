@@ -1,0 +1,191 @@
+19 November 2026. Adjoint source recovery at the physical innovation scale
+
+Use the stationary homogeneous finite-volume SU(2) Wilson transfer,
+M=exp(-aH) in its original Perron space. Write g_s=exp(-sH/2)F and
+G(s)=||g_s||^2 for a centered source (a buffered OS preparation works
+at the reference cut). The block duration is h=an, n>=1. A mesh limit
+and a subsequent volume limit require their own actual source
+calibration. Positive time on a matched finite circle acts on two
+indices and is not tacitly substituted for this stationary semigroup.
+
+1. Stability with the correct physical divisor
+
+Fix a source-independent record Y, good event D, and conditional
+correlation bound r(Y) valid for all tested endpoint amplitudes on D,
+with 0<=r<=1. On each stationary Wilson slab let Q_h(g) be the
+mean of (1_D)(1-r) times the average conditional endpoint variance
+plus half the mean squared difference of the two conditional endpoint
+means. These are squared norms of linear maps, also for complex g.
+By expansion of E|g(X_0)-g(X_n)|^2/2, as in
+LateWilsonBlockInnovationAndThePhysicalHeatRatio.txt, one has the
+operator inequality 0<=Q_h<=I-exp(-hH), identifying Q_h with its form
+operator. No commutation with H, or common Hilbert space at different
+cutoffs, is required. For any preparation difference v at one
+reference cut, and for a further physical heat separation d>0 in
+the squared-norm clock, it follows that
+
+ ||Q_h^(1/2) exp(-dH/2)v||^2/h <= ||v||^2/(e d).                  (1)
+
+On the spectral tail E>=L the factor 1/(e d) may be replaced by
+sup_(x>=L) x exp(-d x), equal to L exp(-dL) for dL>=1. Indeed
+(1-exp(-hx))/h<=x on x>=0. The exact unrestricted norm squared
+bound before division by h is h/(d+h) times (d/(d+h))^(d/h).
+The reverse triangle inequality for the innovation square roots
+then compares any two such prepared states, regardless of their
+relative phase. In particular a small residual at one true reference
+costs its squared norm times 1/(ed), rather than 1/h, at the next
+positive preparation. The unweighted conditional variance need not
+obey Q_h<=I-exp(-hH) in the absence of a decorrelation or a full
+neighboring-cut input. Formula (1) concerns the coupled form itself.
+
+At two fixed clocks t_0<t_1 suppose 0<G(t_1)<=G(t_0) and
+D_F=log[G(t_0)/G(t_1)]/(t_1-t_0) is bounded on the designated
+regulators. Log convexity gives G(s)>=G(t_0) exp[-D_F(s-t_0)] for
+s>=t_1. Applying (1) to the high-energy part at t_0 gives
+
+ ||Q_h^(1/2) 1_(H>=L) g_s||^2/[h G(s)]
+               <= L exp[-(L-D_F)(s-t_0)],   L(s-t_0)>=1.         (2)
+
+Thus fixed L greater than the two-clock secant slope suffices to
+eliminate this tail uniformly even on arbitrarily late preparations.
+The same reasoning bounds the high-energy norm fraction by the
+exponential alone. For a calibrated physical source with spectral
+lower edge e_F, the limiting fixed-clock slopes may be taken as close
+to e_F from above as desired: for its positive spectral measure,
+the mass in [e_F,e_F+epsilon] is positive, and the logarithm of the
+Laplace transform divided by the clock tends to -e_F. Convex
+secants at consecutive late clocks tend to the same limiting slope.
+Choose the two clocks FIRST and use their true convergence. These
+upper estimates place no lower price on fluctuations inside the band.
+
+2. Dense adjoint source reduction on a late window
+
+For the fixed separated calibrated words and compact smearings of
+CenterLiftSwitchingAndAdjointWilsonRecovery.txt (7), form the explicit
+free-sign adjoint reading separately in each insertion box, keeping
+the full ORIGINAL Wilson path law. Use the same construction at one
+strictly buffered physical reference t_0. If u is the true prepared cut
+amplitude there and u' the adjoint-only source preparation, the
+squared-norm estimate is
+
+             ||u-u'||^2 <= C_F a^(-K_F) exp(-c b R).               (3)
+
+R is the thickness in fine lattice steps of a contractible collar.
+The polynomial prefactor includes the actual calibrated insertion
+coefficients and absolute smearing weights. The original conditional
+sign switch and its crossing bound hold on the stationary path by
+first taking the even time period to infinity at fixed spatial
+regulator for the finite local mark. This proves (3) there using the
+same coefficient/supremum assumptions. Centering subtracts a common
+orthogonal projection and cannot enlarge the bound. The separate
+assumption that this stationary source realizes a designated
+continuum source and has nonzero fixed-clock limiting heats is not
+deduced by taking that period limit.
+
+When G(t_0),G(t_1) are bounded above and bounded away from zero in
+that calibration, D_F is bounded. At all t_1<=s<=S_a the squared
+ordinary norm error relative to G(s) is at most
+
+  C'_F a^(-K_F) exp[-cbR+D_F(S_a-t_0)].                            (4)
+
+The squared innovation-norm difference divided by h G(s) costs at
+most the same bound times 1/[e(t_1-t_0)] by (1). Here both source
+preparations propagate in EXACTLY the same transfer. For b comparable
+to log(1/a), one may take ANY diverging physical horizon S_a=o(b/a):
+set R=ceil(sqrt[(S_a+1+log(1/a))/(ab)]). Then aR->0 and
+bR/(S_a+1+log(1/a))->infinity. The boxes fit the original fixed
+buffers and disjoint supports. Both errors in (4) are smaller than
+any power of a on this window, with no factor counting slab ticks or
+the full spatial volume. A simpler choice R=ceil(log(1/a)) already
+permits S_a=b^(3/2). All horizons are in the stationary theory.
+
+More explicitly, for s>=t_1, positivity and spectral log convexity
+give Q_h(g_s)/(hG(s))<=-d log G(s)/ds<=D_F. The reverse triangle
+inequality and (4) consequently compare the actual ratios as well as
+their square roots, also when G(s) is replaced by ||exp[-(s-t_0)H/2]u'||^2
+in the adjoint ratio. Bounds uniform in this window pass to any positive
+weighted average with the actual heat denominator and nonzero finite
+integral, in particular to point masses at times tending to infinity.
+An arbitrary measure supported at times far past the chosen window
+cannot be truncated without checking its weight. The gate asks for
+existence of late tests. An affirmative estimate for such a window
+on the reduced sources would suffice under the corresponding calibration.
+
+3. A normalized single-plaquette bound without macroscopic calibration
+
+Let p_b=b(1-Re U_p)-E[b(1-Re U_p)] for a single spatial plaquette.
+Take J=floor(b^eta), J'=floor(b^eta') with 0<eta<eta'<1/1920.
+Assume the fixed-volume schedules and finite-lattice pressure and
+Ward inputs of BoundaryUniformMesoscopicWilsonPlaquettes.txt (4).
+Its uniform averaged-box estimate applies to the stationary law
+by translation invariance. It gives the centered heat
+
+  G_b(a j)=(3/2)k(j)^2+O(b^(-1/240)(log b)^(1/4)),
+           k(j)~1/(pi^2 j^4),                 j=J', 2J'.
+
+The adjustment from the reference 3/4 to the true mean is within
+the error by the single-point Ward estimate. The same original
+moment also bounds ||p_b||^2 uniformly. Since (J')^8 times the
+error tends to zero, log convexity on these two actual heats yields
+
+    G_b(s)>= c (J')^(-8) exp[-C s/(aJ')],       s>=2aJ'.           (5)
+
+Now choose ANY L>0 and spectral projection P_hi onto E>=L/(aJ).
+For every s>=s_0>0, apply (1) before normalization with d=s to
+the tail of the unprepared p_b. By (5),
+
+ Q_h(P_hi g_s)/[hG_b(s)]
+ <= C (J')^8 [L/(aJ)] exp[-(L/J-C/J')s/a].                        (6)
+
+The norm fraction of P_hi g_s obeys the same bound without L/(aJ).
+Both right sides vanish faster than every power of a, uniformly for
+ALL s>=s_0 and all allowed volumes. Moreover the full normalized
+innovation is <=C/(aJ') by the same microscopic secant; thus even
+the unsquared cross term in Q_h(g_s) divided by hG_b(s) is
+superpolynomially small. Formula (6) genuinely normalizes by the
+possibly tiny physical heat of this particular plaquette. The excluded
+scale L/(aJ) still tends to infinity. The microscopic failure of a
+one-quarter pin-gradient comparison for the unprepared plaquette in
+LowEnergyWilsonStatesAndPinGradientConcentration.txt does not measure
+the innovation of its low-energy, positively prepared part.
+
+4. A full-spatial-volume signed channel surviving the reduction
+
+The specific V^(-1/2) sum of local magnetic pseudoscalars in
+RelativeAdjointRecoveryAtPositiveWilsonHeat.txt, section 2, has squared
+adjoint-source norm error <=C R^3 b^2 exp(-cbR) at every n>R+C
+stationary preparation ticks. Spatial reflection handles the full
+signed sum without a volume factor. At squared-norm clock s=2an
+its real heat is at least c J^(-15) exp[-C s/(aJ)] for n>=J, with
+J=floor(b^eta), 0<eta<1/240 as in that note. Neither estimate assumes
+a nonzero fixed-clock continuum limit for this cutoff-dependent source.
+
+Take R=ceil[1/(a sqrt(bJ))] and S_a=kappa sqrt(bJ) for a fixed
+sufficiently small kappa>0. Then aR->0, S_a->infinity and
+C S_a/(aJ)<= cbR/2. Uniformly in volume and at lattice-compatible
+s_0<=s<=S_a, the squared ordinary norm error relative to G(s) is at
+most C R^3 b^2 J^15 exp[-cbR/2], smaller than every power of a.
+Consequently all endpoint conditional variances (bounded forms), as
+well as the coupled Q_h, change by o(hG(s)), even without using
+(1); h>=a. Ordinary and adjoint normalized heat denominators are
+interchangeable at this accuracy. The plaquette and pseudoscalar
+results pertain to different sources and use their own microscopic
+normalizations.
+
+For centered one-cut bounded-spin polynomials on m connected
+contractible links as in section 3 of the same reference, use instead
+its explicit lower heat /||F||_infty^2 >=exp[-C_L m(s/a+1)log(2+b)]
+and squared source error /||F||_infty^2 <=poly(1+m)exp(-cbR).
+If m=o(b/log b) and there is space for the filled box, set
+R=ceil[sqrt(m log(2+b)/b)/a] and
+S_a=kappa sqrt[b/(m log(2+b))]. A small kappa depending on L again
+gives the superpolynomial relative error through this diverging
+window. These stationary late-time statements use no thermal
+factorization or independence of adjoint field histories.
+
+The bounds establish stability of the physical innovation measurement
+under these source replacements and energy truncations. They allow
+the adjoint prepared state to be almost entirely predicted from a
+typical retained exterior. A strictly positive lower bound on its
+remaining conditional variance or squared mean drift at scale hG(s)
+still lacks a homogeneous Wilson proof.

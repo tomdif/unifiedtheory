@@ -1,0 +1,168 @@
+Center signs across a masked Wilson seam at positive physical time
+19 November 2026
+
+A closed contractible loop can have positive heat in the homogeneous
+SU(2) Wilson law and exactly zero heat at the same separation in the
+fully masked law. The masked answer follows from a separate symmetry
+at each row and time. Small positive seam couplings admit an explicit
+exponential upper bound. In the homogeneous theory the signs of the
+same rows can instead be recovered up to a common sign from spatial
+plaquettes on a single cut, with error exponentially small in bN.
+
+1. The row signs and the actual Wilson actions
+
+Work on a periodic N x N x N x T lattice, N,T>=4, with time coordinate
+4. Fix a repeating block width K dividing the indicated periods and
+one 1-direction separator x1=s, with s=K-1 modulo K. The mask of
+RestoringMixedWilsonSeamsAtFullCoupling.txt keeps 12 and 34 at the
+original coupling b. A mixed face 13,14,23,24 has coupling b if
+neither of its coordinate edges crosses a separator. Give the other
+mixed faces coupling y>=0. Thus y=0 is the mask and y=b is the full
+homogeneous action. Only the upper bound y on mixed faces through
+our chosen seam rows is needed in section 2.
+
+At each (j,t)=(x3,x4) write q_i=U1(s,i,j,t), i=x2 modulo N.
+Multiply all q_i in that row by a common sign sigma_(j,t). Condition
+on the entire configuration modulo these independent row signs.
+The action of this finite group is free. For example pick a sign for
+each row using the first nonzero coordinate of its first quaternion.
+Haar measure disintegrates uniformly on each orbit before weighting.
+The resulting conditional law is a zero-field nearest-neighbor Ising
+model on the N x T graph in coordinates 3,4:
+
+    Pr(sigma | orbit) proportional to
+           exp[sum_{edges (u,v)} J_uv sigma_u sigma_v].              (1)
+
+Every 12 plaquette contains either zero or two links from the same
+row. A 13 or 14 face containing a row link contains exactly two
+links in neighboring rows. The contribution to J_uv is y times
+the sum of the N such face half-traces in the chosen representative.
+In particular |J_uv|<=Ny. No other face contains these links.
+Changing the row representative changes J by the corresponding
+Ising gauge transformation and changes no assertion below.
+
+2. Masked dynamics of a genuine neutral rectangular loop
+
+Take a nonwrapping spatial 13 rectangle whose outbound 1-side crosses
+the selected separator once and whose return side crosses it at a
+different x3 row. Its real normalized trace F is gauge invariant,
+bounded by one and unchanged when every row at this separator on
+its spatial cut is multiplied by -1. On its row-sign orbit, however,
+F at time t is a bounded orbit function times sigma_(j,t) sigma_(k,t)
+with j!=k. The physical widths of the rectangle may be held fixed
+as the mesh decreases. At y=0 all row signs in (1) are independent
+and fair. Hence E F_t=0 and E F_0 F_r=0 at every 0<r<T, exactly.
+In the full stationary homogeneous theory the centered nonconstant
+loop has strictly positive heat at every finite separation: the
+physical transfer is positive and injective and pi has positive
+density. On a finite matched circle the same positivity follows from
+Tr(F_c K^r F_c K^(T-r)) with F_c centered and nonzero. Consequently
+no finite multiplicative comparison by this loop's masked heat is
+possible, even after adjusting scalar partition normalizations.
+
+For positive y put p=1-exp(-2Ny), ell=dist_(Z/N)(j,k),
+d=min(ell,r,T-r). When 3p<1 the original masked interpolation obeys
+
+      |E F_0 F_r| <= (4/3)(3p)^d,   |E F_t| <= (4/3)(3p)^ell.       (2)
+
+The same absolute bounds hold conditionally on the entire orbit.
+Indeed, for each signed Ising bond in (1), given the spins open it only
+when satisfied, independently with probability 1-exp(-2|J_uv|).
+The bond weight is proportional to the sum of a closed weight
+exp(-2|J_uv|) and an open weight (1-exp(-2|J_uv|)) times the
+indicator of satisfaction. Consequently, given the open edges, the
+compatible spins have independent fair common flips on their connected
+components, including when the original bond signs are frustrated.
+The open graph is contained in an independent Bernoulli(p) graph
+by using the same independent uniform thresholds for every edge.
+A nonzero expectation of the product at its distinct marked vertices
+requires a path from the first vertex to another marked vertex.
+Such a path has a simple prefix of length d, or ell for one loop.
+There are at most 4 times 3^(d-1) such prefixes. This proves (2).
+For the centered two-time correlation add the product of the displayed
+one-point bounds to the first upper bound.
+
+If Ny stays strictly below log(3/2)/2, and ell, r, T-r all grow as
+positive constants times 1/a, (2) is exponentially small in 1/a.
+All plaquette couplings can be strictly positive in this example.
+Equation (2) alone does not give a relative comparison with the
+homogeneous heat of a bare loop of fixed positive physical area.
+
+3. Full homogeneous dynamics of the same signs, including a cut reading
+
+Set y=b>=1. Use the finite-rectangle estimate (5)-(6) of
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt. For any
+distinct face set D it gives
+
+ E_full exp[(b/8) sum_D (1-Re U_p)] <= exp(|D| L),
+ L=48+(3+1/(N^3 T))log 12+3(1-1/T)log 9
+                      +[9/(2T)+3/(2N^3 T)]log b.
+
+For one row bond the N faces are distinct. With the observed path
+as representative, its J=b sum Re U_p satisfies
+
+              Pr(J<bN/2) <= h:=exp[N L-bN/16].                      (3)
+
+On the strict failure convention equality can instead be included
+in the event with the same bound. There are 2NT row bonds. With
+probability at least 1-2NT h every observed J>=bN/2. On any orbit
+with such a representative the conditional law (1) has probability
+of a nonconstant sign array at most
+
+             h'=(1+exp(-bN))^(2NT)-1.                               (4)
+
+For each disagreeing bond the Boltzmann weight divided by the weight
+of a constant assignment is at most exp(-bN). Each realizable bond
+disagreement pattern determines the signs up to common flip since
+the graph is connected. Sum the binomial bound, using the two
+constant assignments in the denominator. In particular for any
+bounded whole-history observable F invariant under a common sign
+on this separator,
+
+       E_full Var(F | entire row-sign orbit)
+                  <= 4 ||F||_infty² (2NT h + h').                    (5)
+
+On a good orbit approximate F by its value at the constant assignment
+relative to a good representative. Orbits without such a representative
+are contained in the failure event of (3) for at least one bond.
+One may cap the right-hand probability bounds by one. At N,T of
+order 1/a and b of order log(1/a), L stays bounded and (5) is
+O(||F||_infty² NT exp(-c bN)) for large b.
+
+A spatial-cut-only recovery has a smaller union and is useful for
+interpreting the heat. Take the quotient on ONE spatial cut by this
+cut's independent row signs. In any orbit try to orient the cycle
+of rows in coordinate 3 so that all its N spatial row sums of
+13 half-traces are at least N/2. If an orientation exists it is
+unique up to common flip: every bond sign is forced and the cycle
+is connected. Define F_hat as the value of a bounded cut function F
+at that orientation if it exists, and zero otherwise. This is well
+defined for F invariant under the common flip. For gauge singlets
+the reading is gauge invariant, since all traced sums in this
+orientation test are gauge invariant and the vertex gauge action
+commutes with the row signs. Whenever the actual N spatial sums are
+at least N/2, the reading is exactly the observed F. Hence
+
+   Pr_full(F_hat != F)<=N h,       |F_hat|<=||F||_infty.             (6)
+
+Applying (6) at two cuts and centering each function in the full
+law changes the true connected heat by at most 8||F||_infty² N h.
+For instance the joint product costs at most 4||F||_infty² N h by
+the union bound, and the product of means costs at most the same.
+All remaining variables may be integrated; these readouts use only
+the equivalence classes of the fields on the two separate spatial cuts.
+
+For a single crossing plaquette, the homogeneous matched-circle
+bounded-spin heat bound in PositiveHeatCostAndRareSheetHistoriesForWilsonLoops.txt,
+section 5, (8)-(9), gives C_T(r)>=exp[-C(1+r')log(2+b)],
+r'=min(r,T-r), with absolute C. The variance and centering use the
+same original circle. Thus for N,T of order 1/a, r'=O(N), and b
+of order log(1/a), (6) changes this heat by relative o(1), even at
+fixed positive physical separation. The corresponding full stationary
+conclusion follows by the same fixed-separation cylinder limit.
+This estimate allows the bare plaquette heat itself to vanish in
+the continuum. Its masked positive-time Gram is exactly zero.
+
+The restoration test therefore singles out the distribution of the
+seam fields modulo the row signs. It gives neither a bound on that
+distribution's late heat nor a homogeneous continuum mass threshold.

@@ -1,0 +1,183 @@
+FULL WALL INFORMATION FOR THE WILSON TRANSFER AT TWO CLOCKS
+20 November 2026. Finite-regulator analytic estimates.
+
+1. An identity for the unmodified transfer
+
+On one fixed periodic spatial lattice let K be the positive, gauge-projected
+SU(2) Wilson transfer on raw spatial links with Haar measure. Set Z_t=Tr K^t,
+H_t=2 log Z_t-log Z_(2t) and pi_t(x)=K^t(x,x)/Z_t. For even n write
+A=K^(n/2). The raw opposite-wall joint density at period n is
+p_n(x,y)=A(x,y)^2/Z_n, its two marginals are pi_n, and I_n is its Shannon
+mutual information. At a finite cutoff the kernels here are continuous and
+strictly positive. K positive semidefinite makes A a Gram kernel, so
+A(x,y)^2 <= A(x,x) A(y,y). At periods divisible by 4 one can use the rows
+of K^(n/4) directly as the Gram vectors. Splitting the log density gives
+
+ H_(n/2)-I_n = 2 D(pi_n || pi_(n/2))
+               + E_p log[A(X,X) A(Y,Y)/A(X,Y)^2] >= 0.              (1)
+
+Indeed D(p_n || pi_(n/2) x pi_(n/2)) equals I_n plus the two marginal
+divergences. Combined with the fidelity lower bound in section 3 of
+BoundaryInformationPurityAttack.txt this proves
+
+                     H_n/2 <= I_n <= H_(n/2).                       (2)
+
+The lower term means one half of H_n. These are two different temporal
+periods on precisely the same spatial torus and at the same couplings.
+No spatial-volume enlargement enters (1). The identity retains all
+spatial wall links and requires no information tensorization over space.
+
+There is a sharper small-entropy consequence. A row of A normalized in
+L^2 is a pure state psi_x. Sampling x from pi_n makes the average state
+rho_n=K^n/Z_n. Measuring the second wall in the link coordinates gives
+the law p_n. Monotonicity of quantum relative entropy under measurement
+therefore gives I_n <= S(rho_n): integrate
+D(meas psi_x || meas rho_n) <= D(|psi_x><psi_x| || rho_n).
+One can use finite measurable partitions for the measurement, then take
+their supremum. The pure-state divergences average to S(rho_n) by spectral
+decomposition and monotone convergence. Entropy is finite here, for
+Tr sqrt(rho_n) is finite. Continuous-ensemble reference:
+https://arxiv.org/abs/quant-ph/0408176
+
+Let x_i=(lambda_i/lambda_0)^n for i>0 and s=sum_i x_i. If H_n<=h then
+s<=exp(h)-1 since Tr rho_n^2<=||rho_n||. With a=exp(-h), one also has
+a(1+s)^2 <= 1+sum_i x_i^2 <=1+s^2. For h<=0.05 this gives
+s<=s_h=(1-a)/(a+sqrt(2a-1)), choosing the small root (s<1).
+The eigenvalues of rho_(2n) are proportional to 1 and the x_i^2. Thus
+
+ I_(2n) <= S(rho_(2n)) <= s_h^2 [1+2 log(1/s_h)].                  (3)
+
+Indeed sum x_i^2 <= s^2 and sum x_i^2 log(1/x_i) <= s^2 log(1/s)
+since x log(1/x) is increasing below 1/e. At h=0 read the right side
+by continuity. At h=0.05 it is 0.005480 or less, below the 0.025
+information test. This obtains the later test from the earlier ordinary
+trace seed. Spatial shape and the input seed remain separate issues.
+
+For the six-positive-coupling anisotropic theory of FourMixedWilson-
+OrientationsAndTheRectangularHeat.txt, (1) gives a full-wall estimate
+directly from its (2) and section 6. Give the complementary 01 and 23
+planes coefficient b>=1, and the four mixed orientations common
+0<u<=u_0, for sufficiently small universal u_0. With L=ceil(C sqrt(1+b)),
+period n/2 and all spatial sides N multiples of L and >=8L, that
+rectangle estimate gives
+
+          I_n <= C (n N^3/L^2) exp[-c n/(2L)].                      (4)
+
+At b of order log(1/a), fixed positive physical periods and spatial
+lengths along matched subdivisions, (4) vanishes. The running homogeneous
+Wilson action has u=b; its rectangle entropy in (1) is still uncontrolled.
+
+2. The exact crossover at zero mixed coupling
+
+Take spatial sides N=2n, n even, time n, and set the 01 and 23 coefficients
+to b_E,b_B. For now take u=0. Each of the M=N^2 electric sheets has one
+observable holonomy class per spatial circle at each cut. Given the two
+arrays of classes, the full two wall records consist of independent
+one-wall decorations, whose kernels each depend only on its own array.
+Indeed the electric cylinder kernel is invariant under separate full
+vertex gauges on its boundary circles, and those gauge orbits are precisely
+the conjugacy classes of the spatial product. The spatial 23 sheets at
+the two distinct cuts are independent of one another and of all electric
+sheets. The full information therefore equals M times a one-sheet value.
+
+Let r_l=I_(l+1)(b_E)/I_1(b_E), a_l=r_l^(nN/2), q=a_1^2, g=sqrt(q).
+For one pair of holonomy classes h,k under normalized radial Haar the
+cylinder kernel is A_1(h,k)=sum_l a_l chi_l(h) chi_l(k), where chi_l has
+dimension l+1. Character orthogonality gives p=A_1^2/Z and marginal
+pi(h)=[sum_l a_l^2 chi_l(h)^2]/Z, Z=sum_l a_l^2. The cylinder expansion
+follows by diagonalizing the normalized central Wilson convolution on each
+circle, as in ComplementaryWilsonSheetsAndTheCompletedRectangleEntropy.txt.
+The Bessel ratio bound r_l<=r_1^l and |chi_l|<=l+1 imply uniformly
+
+        p/(pi x pi)=1+2g chi_1(h)chi_1(k)+O(g^2).
+
+Its deviation from one integrates to zero under pi x pi, and pi=1+O(g^2).
+Taylor expansion of (1+v)log(1+v), with int chi_1^2=1, now gives
+
+ I_n(0)=2Mq+O(Mq^(3/2)),     Var_0 L_0 <= C Mq,                    (5)
+
+where L_0 is the whole-wall log odds. Independence of the M sheets
+gives the variance estimate from the O(g) bound on one pair's log odds.
+In particular Mq -> lambda finite implies I_n(0) -> 2lambda,
+independent of b_B. The ordinary -log purity H_n has this same limit.
+At this crossover the earlier-clock bound H_(n/2) alone can be large.
+
+3. Interacting wall information near the crossover
+
+At the same n,N use u>0 for all four mixed orientations. Take n>=8.
+Define delta=n^3 u^3+n^4 u^4 and eta=n^4 u^4. For small delta and q,
+
+ |I_n(u)-I_n(0)| <= C [ delta^2 + eta sqrt(Mq) + eta^2 ].           (6)
+
+The constants are independent of b_E,b_B. In particular the crossover
+in (5) survives u=o(1/n). With Mq bounded and u=c/n, (6) explicitly
+controls the information error by O(c^6+c^4 sqrt(Mq)) for small c.
+
+Here is the proof. Fix full walls X,Y at times 0,n/2. Remove from the
+bulk tilt the factors exp[u(S_X+S_Y)] for mixed spatial 12,13 plaquettes
+entirely on the two cuts; S_X and S_Y sum their half traces. The
+resulting reference wall distribution p_ref is p_0 times that separate
+tilt and a normalizing constant. It still consists of an arbitrary joint
+class-array law with independent one-wall decorations given the classes.
+
+Condition the pure-sheet bulk on X,Y. Independently Haar gauge rotate
+only the 23 links at every hidden vertex, keeping the two walls fixed.
+This preserves the conditional pure measure. Normalize each remaining
+mixed plaquette factor by h(u)=int exp(u Re g)dg and write it as 1+v_p.
+||v_p||_infty<=Cu. Each hidden corner occurs exactly once in its loop,
+hence the integral of v_p over that corner vanishes. Components sharing
+no vertices factor in this gauge integration at fixed base links.
+
+A mixed face touching a cut has two hidden vertices joined by a 2- or
+3-edge on the neighboring slice. No distinct touching face has these
+same two hidden vertices (the two cuts are separated by at least four).
+A nontouching face has four hidden vertices. Two distinct nontouching
+faces cannot cover each other's four corners. Thus a component reaching
+a cut needs >=3 faces. Away from the cuts it needs >=4: three singleton-
+free squares would use at most six vertices, but distinct squares on
+six vertices sharing an edge form a coplanar or folded pair with no
+third elementary square. For the two-face mixed touching/nontouching
+case the nontouching face necessarily has a singleton. These arguments
+apply on the stated lattice sizes without periodic identifications.
+
+Counting connected face sets through a given face costs at most C^s
+at size s (bounded degree and tree walk). Root wall-touching components
+at one of O(n^3) touching faces and interior ones at O(n^4) faces.
+The sum of the absolute contributions of all nonempty families is
+at most exp(C delta)-1, by dropping the vertex exclusion. Consequently
+the normalized density p_u/p_ref is 1+O(delta), uniformly in both full
+walls. All scalar h(u) factors cancel in normalization. In particular
+D(p_u||p_ref)<=C delta^2 by the chi-square upper bound.
+
+Let h,k now denote the arrays of wall holonomy classes. For every joint
+law p and any reference Q=q(h,k) R(dX|h) S(dY|k), KL chain rules give
+
+ 0 <= I_p(X:Y)-I_p(h:k) <= D(p||Q).                                 (7)
+
+Indeed the difference is D(p || p(h,k)p(dX|h)p(dY|k)). Replacing these
+three best-matching factors by those of Q adds three nonnegative KL
+terms. Applying (7) to Q=p_ref costs only C delta^2 for all decorations.
+
+To compare the class-array law under p_u to its value under p_0, now
+condition only on h,k. Every 23 gauge at every vertex, including on both
+cuts, is free. The same expansion applies to ALL mixed faces with
+minimum size four everywhere, giving p_u(h,k)/p_0(h,k)=1+O(eta).
+For two arbitrary joint laws P',P with positive densities and log odds
+L of P, the exact change-of-law identity is
+
+ I(P')-I(P)=int L (dP'-dP)+D(P'||P)-D(P'_X||P_X)-D(P'_Y||P_Y).
+
+The absolute size of the last three terms is <=D(P'||P) by data
+processing. The integral is <=sqrt(chi-square(P'||P) Var_P L) in
+absolute value. Inserting the class estimate and (5) proves (6).
+For each fixed finite torus the first three Taylor coefficients of the
+information change vanish at u=0 even outside the small-q regime:
+all the densities are positive and smooth in u on compact spaces and
+the fixed-regulator variance in this last argument is finite.
+
+With the running homogeneous coupling, no small activity u is available
+to apply (6). Equations (1)–(3) still apply there and identify the
+particular unbounded-in-volume input, the ordinary rectangle entropy
+at a fixed physical clock. This note adds analytic finite-lattice
+results. It supplies neither the homogeneous physical bound nor the
+four-dimensional continuum construction.

@@ -1,0 +1,152 @@
+20 November 2026 UTC. Information-time crossings and microscopic insertions
+at the norm of the late Wilson shear
+
+1. A sign-crossing test with constant one
+
+Use the finite-volume stationary physical Wilson cut path with Markov
+transfer P and a real centered cut source f_0. Write f_j=P^j f_0,
+G_j=||f_j||^2>0. On one n-tick slab let Y=f_j(X_n) and
+M_0=f_(j+n)(X_0). Change the positive path probability only at the
+initial cut by the density M_0^2/G_(j+n), and denote this probability Q.
+
+Condition successively on increasing sigma fields F_k beginning with
+the complete initial cut. Any nonanticipating order for revealing
+parts of the other cuts is allowed, including changes of direction
+in physical time, nonlocal observables, auxiliary posterior draws,
+and partial integrations. When extra randomness is added it must
+preserve the original conditional law of Y given X_0. The successive
+records retain what has already been revealed. At each stage form
+
+         Z_k=E_original[Y | F_k]/M_0 .
+
+The denominator is nonzero Q-almost surely. The equality of conditional
+expectations under the two laws on the fibers of X_0 gives a real
+Q-martingale starting at one. For any bounded stopping time sigma,
+
+       E_Q Z_sigma=1,       E_Q Z_sigma^2 <= G_j/G_(j+n).            (1)
+
+Conditional Jensen proves the second assertion directly, with no
+supremum-norm bound on f_j. It remains valid if a collection of paths
+in an auxiliary record contains many proposed replicas; the conditional
+mean must still be that of the same target Y. In chronological order,
+after revealing X_k the martingale is f_(j+n-k)(X_k)/M_0, by the
+Markov property. It is a backward heat preparation along a forward
+sample path.
+
+Let p be the Q-probability that the inferred amplitude ever reaches
+the sign opposite to its initial prediction, counting zero as a hit.
+At the first hit, or at the final observation if there is none,
+Cauchy-Schwarz on the no-hit event gives
+
+      1=E_Q Z_sigma <= sqrt((1-p) G_j/G_(j+n)),
+      p <= 1-G_(j+n)/G_j.                                            (2)
+
+This also holds for a countable adaptive revelation by taking the
+union of its finite hitting events. More generally, for a level z<1
+use conditional Jensen on the hit and no-hit events. Since the mean
+at a hit is <=z and the overall mean is one,
+
+        G_j/G_(j+n)-1 >= [p/(1-p)](1-z)^2.                            (3)
+
+This includes sign reversal at z=0. For calibrated positive windows
+2an -> T, a sign-crossing probability >=p_*>0 at arbitrarily late
+preparation implies a shear threshold >=-log(1-p_*)/T when the
+fixed-clock continuum heat is taken first. Indeed its late ratio
+K(s+T)/K(s) tends to exp(-m_2 T) by spectral concentration at the
+edge. A lower saving on arbitrarily late diagonal lattice windows
+also propagates backward by monotonicity of G_(j+n)/G_j in j, when
+those windows and the same source are calibrated consistently.
+Equation (2) uses one normalized experiment across all attempted
+reveals, without paying for the number of chances to cross. It
+supplies no positive value of p_* by itself.
+
+A fixed isometry illustrates a false sign witness. For the diagonal
+compact shear with permutation-symmetric stencil and radial smear,
+the transposition of coordinates 1 and 2 sends f_0 to -f_0 and hence
+f_j to -f_j. The two positive sign-lobe ordered-wall measures (6) of
+UnorderedWilsonWallsAndTheOffCenterShear.txt are exchanged by this
+isometry, so their restrictions to any isometry-invariant record
+coincide exactly at every j. Examples include the whole time history
+of the 12-face scalar at a permutation-fixed root with that symmetric
+face prescription, or the corresponding symmetrized action histories.
+Applying the permutation deliberately to the target after an
+observation changes Y. Such an artificial sign reversal does not
+qualify for (2).
+
+2. Repeated microscopic probes with physical heat propagation between them
+
+Here a positive continuum gap is not assumed. Take the explicit
+additional uniform spatial-box action calibration of (8) in
+ConditionalWilsonCurvatureOnGrowingTimeSlabs.txt, including its
+matched-cutoff conditions. For each of finitely many fixed real
+frequencies tau_i, let A_i be multiplication by the average over
+the admissible box of exp(i tau_i b s_p), with the calibrated
+orientation. Equivalently choose an independent uniform plaquette
+root in that box each time a mark is read. In the physical Hilbert
+space ||A_i||<=1 and, for every fixed physical energy E,
+
+  max_i ||Pi_E (A_i-c_i I) Pi_E|| -> 0,
+  c_i=(1-i tau_i/2)^(-3/2),       Pi_E=1_[0,E](H).                  (4)
+
+Use one and the same spatial center if desired; no mixing in space
+is assumed. In one actual stationary transfer experiment separate
+these marks by integer buffers n_0,...,n_k including both boundary
+buffers. Suppose a n_i>=d_0>0 and a N<=T_*<infty where N=sum_i n_i.
+On the FULL physical Hilbert space,
+
+ ||P^(n_0) A_1 P^(n_1) ... A_k P^(n_k) - (prod_i c_i)P^N|| -> 0.   (5)
+
+To prove it truncate each heat factor to P^(n_i)Pi_E, paying
+at most (k+1)exp(-d_0 E) in operator norm, uniformly in cutoff.
+The two projections meeting each mark allow its replacement using
+(4), paying k times the maximum error in (4). Restoring the final
+single heat costs <=exp(-d_0 E). First take the mesh limit, then E
+large. Nothing in the proof requires the mark multipliers to commute
+with heat. Extra contraction insertions in other physically separated
+slots can be kept on both sides: truncate heat and replace just the
+calibrated A_i, then restore heat about the unchanged insertions.
+This permits fixed noncommuting contractions as well as unitary
+spatial symmetries on the physical space. The number of slots and
+the lower physical buffer scale are part of the estimate.
+
+For a true arbitrarily late preparation write g_j=f_j/sqrt(G_j).
+One common fixed-clock calibration is enough to divide (5) by
+surviving heat uniformly over j. Let j>=j_0>=r with a r bounded
+below, and suppose G_(j_0-r)/G_(j_0)<=C. Spectral log-convexity
+gives that same bound at every later j. Furthermore
+
+  <g_j,exp(2arH)g_j> <= C,
+  <g_j,P^N g_j> >= exp[-aN log(C)/(2ar)].                            (6)
+
+The first claim follows by cancelling the r preparation steps on
+the positive transfer spectrum, and the second by Jensen twice.
+This calibration follows, for example, from finite nonzero connected
+heat at the later of two fixed positive preparation clocks with a
+finite earlier value. It permits G_j itself to vanish. By kernel
+positivity, the denominator for the same experiment with |g_j| at
+both walls is at least the signed denominator in (6).
+
+It follows that in the positive wall-tilted path of density
+|g_j(X_0)g_j(X_N)|/<|g_j|,P^N |g_j|>, the joint law of the k
+random-root bare action readings b s_(p_i) converges weakly to
+k independent Gamma(shape 3/2, scale 1/2) variables, uniformly in
+the sense of arbitrary sequences j>=j_0. Indeed (5)-(6) give the
+joint characteristic function prod_i c_i in the limit. For signed
+amplitudes g_j(X_0)g_j(X_N) the same normalized characteristic
+matrix element converges to that product. This signed insertion
+is a matrix element; a general signed path density is not a
+probability. No fourth moment of g_j enters either statement.
+
+Even without the pressure calibration (4), the single-face norm
+bound (6) of the growing-slab note gives, for these same positive
+buffers and individual bare phase insertions, a limsup bound on
+the unnormalized word norm of prod_i(1+tau_i^2/4)^(-3/4).
+Use the same heat truncation, keeping only a norm bound at each
+compressed slot. Thus uniform loss in repeated microscopic phase
+insertions is compatible with a vanishing physical threshold.
+With the stronger input (4), (5) shows explicitly that the leading
+attenuation factors out of the ACTUAL late transfer matrix element
+even after division by its surviving unmarked heat. Any mass proof
+from such probes would need information in another record, in
+subleading terms, or in a controlled limit with a growing number
+of marks or shrinking buffers.

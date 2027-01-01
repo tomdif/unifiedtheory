@@ -1,0 +1,274 @@
+Sparse spatial replica swaps on a true physical Wilson circle
+19 November 2026
+
+Use the positive gauge-projected transfer K of the original homogeneous
+SU(2) Wilson action at coefficient b for 1-Re U_p. Its magnetic
+half-weights are split equally at the two ends. On the complete spatial
+link Haar tensor space use rho=K^T/Tr K^T; the kernel includes the
+vertex gauge projection and vanishes as an operator on the nonphysical
+complement. T denotes the number of fine time steps. At a physical
+period P take the mesh fine first with aT=P and b comparable to log(1/a).
+Spatially reduced states below are partial traces in this link Hilbert
+space. Partial replica swaps are measurable two-copy operator insertions
+on a spatial cut; they need not map a one-copy physical state into that
+subspace. The trace in the physical input state is well defined.
+The physical invariant Hilbert space generally does not factor across
+S and its complement because Gauss' law couples their boundary
+vertices. Equations (1)-(7) use the displayed embedding into the
+link tensor product, with its ordinary Haar partial trace. They are
+not assertions about every possible entropy assigned to the
+gauge-invariant observable algebra. For example, on one open edge
+the multiplication operators invariant under independent gauges at
+both endpoints are only constants, whereas the extended reduced state
+below has nonzero entropy. If electric representation labels are
+retained as boundary observables but their magnetic-index
+multiplicities discarded, the resulting algebraic entropy can also
+differ. The partial-swap partition is a particular two-copy insertion
+specified before performing the physical trace.
+
+1. A mixed-plaquette bound on the genuine partial-swap partition
+
+For a set S of spatial links, write rho_S for its reduced state. A
+plaquette is mixed if its boundary includes both a link in S and a
+link outside S. Suppose k such plaquettes have disjoint sets of spatial
+vertices. On nondegenerate spatial tori and matched time circumferences,
+for a universal C,
+
+                       ||rho_S||_op <= [C(1+b)^(-3/2)]^k.          (1)
+
+Here the uniform constant is valid for T>=c log(2+b) with fixed c>0,
+and in the subsequent stationary cylinder limit. To obtain it take a
+small fixed t>0. If A(x) is the sum of prices of the k plaquettes in
+the first cut, the true thermal diagonal has
+
+                        Tr rho exp(t b A) <= C^k.                   (2)
+
+One proof uses the all-parity unit-cell estimate (5)-(6) of
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt: one containing
+cell per face suffices, for example at t<=1/8. Its cylinder correction
+in the log per face is O(log(2+b)/T). This proof also applies to mixed
+spacetime faces in a fixed finite neighborhood when used in section 4.
+There is no assumption of independence between the k original prices.
+
+Let theta be any normalized second state with gauge-invariant diagonal.
+On two replicas let s interchange just the link coordinates of S,
+and denote the corresponding unitary by U_s. The replica identity is
+Tr[(rho tensor theta)U_s]=Tr(rho_S theta_S). With the product of the
+two diagonal probability densities p(x,y), positivity of density
+operators bounds the absolute value by int sqrt(p (p o s)).
+This follows from |rho(x,x')|<=sqrt(rho(x,x)rho(x',x')), and likewise
+for theta: the spectral Gram vectors prove the kernel bound. The
+partial-swap trace integral follows first for finite sums of pure
+states directly by Fubini on the two full copies (the swap preserves
+the product Haar measure), then by positivity of their individual
+reduced overlaps and trace-class approximation. No pointwise regularity
+for an arbitrary pure state theta is required.
+
+Put A_0=A(x), A_1=A_0 o s. Weighted Cauchy-Schwarz plus s^2=I gives
+
+         int sqrt(p (p o s)) <= E_p exp[t b(A_0-A_1)].              (3)
+
+The two squared factors use opposite exponents, and the two integrals
+are the same by change of variables under s. Pick in each mixed
+plaquette a corner where its two incident edges have different
+membership in S. Perform independent Haar site gauge changes in the
+SECOND replica at these k corners. In the plaquette word after the
+partial swap, exactly one of its two incident edges is taken from
+this replica. Its mixed word therefore contains the corner gauge
+variable exactly once (possibly inverted), between fixed group
+factors. No other chosen vertex occurs in this word by disjointness.
+Integrating the k rotations turns the mixed plaquette holonomies into
+independent exact Haar factors against exp(tb A_0), which only reads
+the first replica. Gauge invariance of the second diagonal makes this
+change of variables legitimate even for a correlated second state.
+Consequently (3) equals on its right
+
+                     (Tr rho exp[t b A]) z_(tb)^k,
+         z_h=int_SU(2) exp[-h(1-Re g)] dg <= C(1+h)^(-3/2).
+
+The scalar bound follows from (2/pi)sin^2(theta)dtheta and
+1-cos(theta)>=2 theta²/pi² on [0,pi]. A second state not initially
+gauge invariant can be twirled over the full site gauge group.
+Each action factors between S and its complement, and rho_S is
+invariant under its restricted action, so the overlap is unchanged.
+In particular choose an arbitrary unit vector on S tensored with
+any unit vector on the complement before the twirl. Combining (2)
+and (3), then maximizing over that vector, proves (1).
+
+2. Sharp entropy for sparse subsystems
+
+Let D_e=-Delta on the unit quaternion sphere of a single spatial
+link. For the true Gibbs state,
+
+                            Tr rho D_e <= 9 b.                       (4)
+
+Before gluing the path, differentiate the FIRST boundary variable in
+one projected step K(x,y). Given the temporal gauges and every other
+link, its dependence on x_e is proportional to exp(v.x_e), with
+|v|<=3b: four magnetic plaquettes at half strength and one kinetic
+plaquette at full strength. Each incident spatial plaquette contains
+the chosen edge just once on the nondegenerate lattice. On S^3,
+
+   (-Delta)exp(v.x)=[3v.x-|v|²+(v.x)^2]exp(v.x)<=9b exp(v.x).
+
+This is a pointwise kernel upper bound after the temporal integrations.
+Integrate against K^(T-1)(y,x)>=0 and divide by Tr K^T. At T=1
+one evaluates the differentiated smooth two-variable kernel on the
+diagonal (differentiate before identifying the two arguments); the
+same conclusion holds. At fixed finite regulator the smooth kernel
+is smoothing on the compact product of spheres, so the differentiated
+trace agrees with the positive spectral expectation of D_e. Equation
+(4) itself is valid for every integer T>=1; the large-T condition
+for the uniform moment (2) has a different source.
+
+Let S consist of k edges that admit k vertex-disjoint mixed faces,
+one for each edge. A sufficiently separated collection does. The
+single-rotor trace is
+
+  sum_(l>=0) (l+1)^2 exp[-l(l+2)/(1+b)] <= C(1+b)^(3/2).
+
+The product-rotor Gibbs variational entropy bound applied to rho_S,
+using (4) for each edge, gives
+
+        S_vN(rho_S) <= (3k/2) log(1+b)+C k.
+
+One may apply the inequality by finite-energy truncation, or by
+nonnegativity of relative entropy to the trace-class product-rotor
+Gibbs state. The bounded energy ensures finite entropy. Equation (1)
+gives the opposite bound on minus log ||rho_S||_op. By monotonicity
+of the Renyi entropies, uniformly for all orders q between 1 and
+infinity, including the endpoints,
+
+        |S_q(rho_S) -(3k/2) log(1+b)| <= C k.                      (5)
+
+In particular the actual two-copy swap partition divided by two
+ordinary partitions lies between [c(1+b)^(-3/2)]^k and
+[C(1+b)^(-3/2)]^k. Constants are independent of the period in the
+range of (2). This local suppression is present even in the true
+stationary vacuum. For other S, (1) still holds using its mixed-face
+packing, but the rotor upper entropy estimate scales with |S|.
+For a simultaneous swap of the WHOLE spatial slice there are no
+mixed plaquettes and (1) gives no contraction.
+
+3. Normalizing a swap on the far side of a calibrated source
+
+For an actual buffered physical source use the far state
+tau=J*J with ||J||_HS=1, and the collision receipt
+D_F=||rho^(-1/4) tau rho^(-1/4)||_HS bounded in the ordered limits
+of OneCutThermalTestingAndPhysicalSpectrum.txt (2). All inverse
+spectral powers here live on the physical support. For multiplication
+M=exp(t b A), with 2t allowed in (2),
+
+ Tr tau M <= D_F ||rho^(1/4) M rho^(1/4)||_HS
+          <= D_F [Tr rho M²]^(1/2).
+
+The last inequality follows by comparing each off-diagonal coefficient
+sqrt(p_i p_j) to (p_i+p_j)/2 in rho's eigenbasis. Gauge invariance
+of M allows restriction to the physical support. The argument of (1)
+therefore gives ||tau_S||_op <=D_F [C(1+b)^(-3/2)]^k. In particular
+the price of local seam insertions remains when the source has been
+normalized by its own nonzero reflected norm.
+
+For FIXED sparse k compare the source and empty swaps:
+
+ |Tr tau_S²-Tr rho_S²| <= (||tau_S||_op+||rho_S||_op)||tau-rho||_1.
+
+The mixed swap difference |Tr rho_S tau_S-Tr rho_S²| has the same
+bound with only ||rho_S||_op. By the lower bound in (5), both ratios
+to Tr rho_S² tend to one if ||tau-rho||_1 tends to zero in the
+ordered limits. The latter is precisely the far-density consequence
+of RemoteCutPhaseDominationAndFidelity.txt (1) in a pure limiting
+phase, or for a fixed source whose phase norm-squared is constant.
+First take the mesh limit/limsup at fixed period, then the physical
+period limit. This includes any fixed positive physical preparation
+with the requisite original source receipts and nonzero limiting
+norm. The ratio conclusion is not uniform as that preparation tends
+to infinity or as k grows. For a general mixed hierarchy with
+phase-dependent source norms the trace-distance hypothesis cannot
+be dropped from this argument. The near-cut state J J* does not have
+the same collision or trace-distance receipt.
+
+4. Exact leading constant on one genuine spatial edge
+
+For this refinement use the homogeneous four-component Ward comparison
+of GrowingDistanceNeutralPlaquetteEstimate.txt on the original matched
+torus, or its stationary-cylinder version in
+LocalMagneticWilsonAlgebraInEverySlowState.txt. Only the fixed
+five-face chart and its low-dimensional Maxwell limits are needed.
+Moments of any fixed order follow by the Ward recursion at fixed
+degree. This additional input is not needed for (1)-(5).
+
+Put Phi(g)=Tr(rho R_(e,g)) where R_(e,g) is left multiplication by
+g on one edge in argument space. Independent site gauges at its two
+distinct ends make rho_e invariant under both left and right regular
+actions. Its kernel is consequently central convolution, and its
+values, up to inversion, are Phi(g) itself: the other edge argument
+integrates to one by normalized Haar. In particular Phi(1)=1 and
+Tr rho_e²=int |Phi(g)|² dg. For real g the original kernel is positive.
+With theta=dist(g,1), one has the uniform tail
+
+                      |Phi(g)| <= C exp[-c b theta²].              (6)
+
+In the diagonal Hellinger bound for this single rotated edge, take
+one incident spatial plaquette price A(x). The two face holonomies
+at x and at the rotated configuration differ by g up to conjugacy
+or inversion. Thus A(x)+A(g x)>=2(1-cos(theta/2)). Insert
+exp[tb(A(x)+A(g x))/2] into the affinity, take out the preceding
+deterministic lower cost, and use Cauchy-Schwarz and (2) on each
+of the two factors. This proves (6).
+
+For fixed real u choose g=exp(u i/sqrt(b)) at a specified endpoint.
+In the rotated kernel in Tr[(R_(e,g) K) K^(T-1)] the logarithm of the
+pathwise weight ratio is exactly
+
+    b(cos(u/sqrt(b))-1) sum_j w_j Re P_j
+          +/- sqrt(b) sin(u/sqrt(b)) sum_j c_j B_j,
+
+where w_j are the four spatial half-weights and one forward temporal
+full weight, and B_j are the components of sqrt(b) Im P_j on the
+fixed axis, oriented at the common endpoint before their incidence
+signs. Products and inverses based at their edge tail give precisely
+the signed coefficients c_j=+/-w_j from the oriented incidence
+of the edge in the positive plaquettes. If changing a face root
+requires a short connector, use those same connectors in the Ward
+comparison. Equivalently derivatives at the identity rotation give
+the usual incidence-signed curl of a single edge. A common overall
+sign of the second term is immaterial here. Only five faces occur;
+the temporal face at the OTHER end of the time cut is not rotated.
+In a temporal-gauge evaluation restore its temporal transports before
+applying the four-dimensional Gibbs measure.
+
+The real-part sum tends in probability to sum w_j=3. The signed
+Gaussian limit of the second sum has variance v=<c,Pi c>, where Pi
+is the one-color lattice Maxwell exact-form projection. In particular
+0<=v<=||c||²=2. For a direction-1 edge a more explicit expression
+is v=7/4-k_23(1)/2, where k_23(1) is the tangential 23-to-23
+covariance one fine tick apart. Indeed c is one half the complete
+six-face incidence d1_e plus, up to sign, one half the sum of the
+two neighboring 14 coordinate faces with equal orientations. The
+incidence is exact, has squared norm six and is orthogonal to that
+sum. The diagonal Fourier symbols of Pi on 14 and 23 add to one
+because their four squared lattice momenta exhaust the denominator.
+Thus the 14 off-site covariance at one tick equals -k_23(1);
+each on-site value is 1/2. These identities give the expression.
+For each fixed u the weight ratio is uniformly integrable: bound a fixed
+higher power by C_u exp(t b sum s_j) using |Im P_j|<=sqrt(2s_j)
+and Young's inequality, and use the fixed-set cell bound (2). Thus
+
+        Phi(exp(u i/sqrt(b))) -> exp[-(3-v)u²/2].
+
+By (6) and the normalized Haar radial density (2/pi)sin²(theta),
+rescaling theta=u/sqrt(b) gives the exact one-edge swap constant
+
+       b^(3/2) Tr rho_e² -> 1/[2 sqrt(pi) (3-v)^(3/2)].            (7)
+
+This applies to the matched thermal state at each covered fixed
+physical side and to the corresponding stationary cylinder, with the
+same v. When comparing time covers, assert (7) only on covers where
+the homogeneous five-face Ward limit is available; the local cell
+bound alone gives (5). At fixed matched spatial side the thermal
+one-edge swap divided by its stationary value tends to one already
+in the mesh limit. These normalized seams compare one local spatial
+reading of the density matrix. They do not bound a time-separated
+near-source covariance at fixed physical distance or establish a
+mass gap.

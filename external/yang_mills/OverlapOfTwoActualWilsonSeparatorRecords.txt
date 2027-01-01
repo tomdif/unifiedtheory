@@ -1,0 +1,126 @@
+Overlap of two records in the actual stationary Wilson law
+19 November 2026. Analytical consequences of the growing-tube recovery
+estimate. No surrogate measure or new mass-gap assertion is used.
+
+1. Put the two records on the SAME probability space
+
+Use the stationary open Wilson slab of
+ConditionalReplicaExchangeAcrossGrowingWilsonTubes.txt, sections 5-6.
+Its length is n fine ticks, its stationary spatial marginal is pi,
+and its reversible physical transfer is M=exp(-a H_phys).
+Choose two translated admissible tube packings and let Xi_1,Xi_2 be
+their two separator records on this SAME original path. Neither
+record's marginal is replaced by an independent copy. The following
+argument applies whether or not their underlying link sets overlap.
+
+Let Q_i be conditional expectation onto Xi_i in the full path L2
+space. Regard a slice function f as f(X_0). Take a centered unit
+physical state in the band H_phys<=E. The recovery theorem, uniformly
+in the two packing placements, gives
+
+ d_i:=||f-Q_i f||_2^2 <= d:=1-exp(-anE)+epsilon_b.                 (1)
+
+Here the packing is unchanged under reversing time, as for the static
+spatial packings in that theorem; this makes the two endpoint prediction
+norms equal. Without reversal the theorem bounds their averaged error.
+One can take n=O_p(bR) with epsilon_b=o(a^p), or n=O(bR log b)
+with an error smaller than every fixed mesh power, R=floor(b^(1/1000)).
+All norms in (1) are original stationary norms, not OS seminorms.
+
+2. A necessary near-unit record correlation for genuine physical states
+
+Suppose d<1/2 and define g_i=Q_i f/sqrt(1-d_i). They are centered,
+unit, Xi_i-measurable functions. Orthogonal projection gives
+<f,Q_i f>=||Q_i f||^2=1-d_i. Consequently
+
+ g_i=sqrt(1-d_i) f+v_i,  <f,v_i>=0,  ||v_i||^2=d_i.
+
+Cauchy--Schwarz proves the EXACT bound
+
+ Re <g_1,g_2> >= sqrt((1-d_1)(1-d_2))-sqrt(d_1 d_2)
+                 >= 1-2d.                                      (2)
+
+In particular, if rho(Xi_1,Xi_2) is the maximal correlation of the
+two full centered record spaces under this actual joint law, then
+
+ 1-rho <= 2[1-exp(-anE)+epsilon_b] <= 2anE+2epsilon_b.             (3)
+
+The estimates allow complex physical vectors and use the real part
+only to give a lower bound on the modulus in maximal correlation.
+They do not require a classical local representative of a projected
+wavefunction: Q_i acts on the true projected slice vector itself.
+
+At fixed physical spatial size, an tends to zero. If a nonzero
+finite-positive-energy state transfers to the limiting Hilbert space,
+(3) therefore rules out ANY mesh-independent strict upper rho<=r<1
+on these two record spaces. This would remain false in a gapped,
+nontrivial continuum theory. A useful spectral test has to price the
+overlap deficit on its physical clock, rather than as a constant.
+For example rho<=1-kappa an+o(an), if established on the relevant
+physical images, would force E>=kappa/2 by (3). No such upper bound
+is proved here. For a finite-mean-energy state the recovery error is
+at most an <H_phys>+epsilon_b, giving the same bound with E replaced
+by that mean energy.
+
+3. Ordinary translated cubical separators have exact neutral common data
+
+The usual guard-grid records are not disjoint link sets. A spatial
+guard plane of packing A meets the x- and y-guard planes of a
+translated packing B in the boundary of a coarse square. Every link
+of that contractible loop is retained in BOTH records. If the guards
+contain at least two consecutive root layers, as in the enlarged
+packing used for the new tube proof, their intersection already
+contains elementary spatial plaquettes: put a plaquette in A's
+z-guard plane with its two x coordinates inside B's x-guard.
+
+For such a shared plaquette p take the bounded adjoint reading
+
+ B_p=exp[-b(3-chi_ad(U_p))/8].
+
+It depends only on adjoint links, is invariant under site gauges and
+under center changes, and is a function of either record. At every
+finite Wilson cutoff its variance is STRICTLY POSITIVE: the original
+Wilson density is strictly positive relative to product Haar, and
+this continuous plaquette function is nonconstant. Centering and
+normalizing B_p therefore gives rho(Xi_1,Xi_2)=1 exactly. Recovering
+additional fundamental center signs cannot remove this obstruction.
+With one-layer guards the shared coarse-loop version gives the same
+strict finite-cutoff conclusion without needing a one-face overlap.
+
+For orientation, the local Wilson Ward input used elsewhere in this
+repository gives b(3-chi_ad U_p)/8 converging to chi-square_3/4.
+Thus Var(B_p) tends to
+
+                  2^(-3/2)-(2/3)^3 >0.
+
+This asymptotic is not needed for the exact common-record argument.
+The common local reading is NOT asserted to be a fixed physical
+low-energy vector. Its existence alone does not refute an estimate
+that first removes common information or restricts physical images.
+
+4. Removing common information leaves a precise dichotomy
+
+Let C be the closed common record subspace, with orthogonal projection
+P_C. Set h=f-P_C f and v=||h||^2. Suppose the maximal correlation of
+the two record spaces AFTER removing C is at most r<1. Then
+
+                    v <= (d_1+d_2)/(1-r).                        (4)
+
+Indeed u_i=Q_i h belong to their respective record spaces orthogonal
+to C, and <h,u_i>=||u_i||^2. If S=||u_1||^2+||u_2||^2, their correlation
+bound gives ||u_1+u_2||^2<=(1+r)S. Hence
+S=<h,u_1+u_2><=sqrt(v(1+r)S), so S<=(1+r)v.
+But d_1+d_2=2v-S. This proves (4), with the zero-S case immediate.
+
+Thus a fixed overlap bound off the common record would show that
+physical low-energy states are themselves accurately readable from
+that common record, with error O(anE). It would not by itself make
+those states constant. To obtain a gap this approach still has to
+control the surviving common data and retain the required physical
+rate while removing it. For genuinely disjoint finite-cutoff link
+records, the common subspace is constants under the strictly positive
+Wilson density, and (4) reduces directly to the rate obstruction (3).
+
+The projection calculation and shared-guard geometry were independently
+checked by real_transfer_attack. No verification report, Lean umbrella,
+or global mass-gap status was changed.

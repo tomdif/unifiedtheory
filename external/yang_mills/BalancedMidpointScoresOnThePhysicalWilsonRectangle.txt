@@ -1,0 +1,243 @@
+Balanced midpoint scores on the physical Wilson rectangle
+
+20 November 2026. The finite-period sewing calculation uses a single
+midpoint cut, positive Wilson bridges and centered bounded functions.
+At strong coupling their directions exhibit an exact spatial-volume
+cancellation in the original homogeneous theory. Its extension to the
+isotropic matched weak-coupling trajectory is a separate estimate.
+
+1. The exact midpoint experiment
+
+Let K be the homogeneous SU(2) Wilson gauge-integrated positive transfer
+on a finite periodic spatial torus. One can also use its average over
+electric center transformations, acting on the quotient. Write k_j
+for the genuinely integrated j-step kernel, n=2h for the full time
+circumference, and split h=s+t with both s,t>=1. The kernels below
+are relative to cut Haar. Any positive Perron conjugation with its
+corresponding reference probability gives the same label calculations.
+
+Use four walls (x_+,x_-,y_+,y_-), and put
+  k_ij=k_h(x_i,y_j),    A=k_++ k_--,    B=k_+- k_-+.
+All four k_ij are positive. Choose positive scalings a_i,b_j so that
+the normalized table a_i b_j k_ij has both marginals (1/2,1/2).
+Explicitly a_+=exp(alpha), a_-=exp(-alpha), b_+=exp(delta),
+b_-=exp(-delta) work, with
+  alpha=(1/4)log[k_-+ k_--/(k_++ k_+-)],
+  delta=(1/4)log[k_+- k_--/(k_++ k_-+)].
+The operation leaves the cross-ratio A/B unchanged.
+
+Given the four walls, draw the label pair (I,J) according to this
+balanced table, then draw a midpoint Z along the original arc with
+these endpoints. Its density omega is proportional to
+ (sum_i a_i k_s(x_i,z)) (sum_j b_j k_t(z,y_j)).
+Conditional on Z the signs I,J are independent. Their posterior
+means F,G are the signed difference of the two summands in each
+factor divided by their sum. Thus both are bounded by 1 and centered
+in L^2(omega); the signed sewing quantity is
+
+  gamma = <F,G>_omega = E[I J] = tanh[(1/4)log(A/B)].                (1)
+
+Indeed the balanced table has equal diagonal entries and equal
+off-diagonal entries, in ratio sqrt(A/B). The midpoint uses only
+the s- and t-step conditional kernels once the two scalar endpoint
+biases are fixed. The density omega, including these biases, depends
+on the four walls; dropping it changes the covariance.
+
+2. A sufficient one-box estimate with an explicit sharp scalar margin
+
+In the n-circle draw two independent antipodal cut pairs; shuffle the
+two remote labels by an independent fair coin. With Z_n=Tr(K^n) the
+resulting law sigma of the four walls has density (A^2+B^2)/(2 Z_n^2).
+In particular this is the actual matched/swapped mixture, including
+both complementary arcs. Its Hellinger affinity before shuffling is
+
+  R = Z_(2n)/Z_n^2 = E_sigma [2 A B/(A^2+B^2)].
+
+This follows by expanding the four-kernel cycle integral. Hence
+
+  1-R = E_sigma g(gamma^2),       g(x)=8x/(1+6x+x^2).                (2)
+
+This formula calibrates angular cancellation in the balanced midpoint
+law on the same box. For m_2=E_sigma gamma^2 one has
+
+  m_2 <= 1-R <= g(m_2).                                              (3)
+
+On [0,1], g(x)>=x and g is increasing and concave:
+g'(x)=8(1-x^2)/(1+6x+x^2)^2 and g''(x)<=0. Jensen gives the upper
+bound, which is sharp as a scalar estimate given only the mean.
+Consequently along the physical N=2n rectangle a sufficient test is
+
+  E_sigma <F,G>_omega^2
+       <= tanh^2[(1/4) arcosh(exp(0.05))] = 0.00632803239... .        (4)
+
+It gives -log R<=0.05. The one-site dilation result and its continuum
+inputs are in ContinuousWilsonBoxDilationAndTheSingletThermalStressTest.txt.
+For an electric-center-neutral kernel (2)-(4) estimate the corresponding
+neutral entropy; to use a four-axis filtered dilation test one must
+also pay its other sectors, as in AllAxisPositiveCenterFluxFiltersForOnePhysicalWilsonBox.txt.
+
+Write c(F,G)=<F,G>/(||F|| ||G||) and set it to zero when a norm vanishes.
+As ||F||,||G||<=1, even E_sigma c(F,G)^2 below the threshold suffices.
+The four wall biases do not force small norms for the separate
+classification tasks. For any common filtration revealing the
+midpoint coordinates, (1) is the signed sum of the L^2(omega) inner
+products of the corresponding martingale increments, by orthogonality.
+In particular a spatial decomposition that takes absolute values
+before summing can discard the relevant cancellation.
+
+3. A genuine Wilson calibration of the angular loss
+
+Here keep fixed even N>=8, fixed n,s,t as above, and take the
+homogeneous isotropic bare coupling b down to zero. This is a
+different limit from the matched physical rectangle. Let d=3N^3 and
+index the d spatial elementary plaquettes by p. Write chi_p=Tr U_p,
+v(x)=(chi_p(x))_p. Its entries are centered orthonormal Haar functions:
+distinct plaquettes have a private fundamental edge for the Haar
+integral, and character orthogonality normalizes the diagonal.
+Set q=(I_2(b)/I_1(b))^4, epsilon_j=q^j.
+
+In Perron coordinates, the normalized transition density p_j relative
+to pi_b=h_b^2 dx has, for each fixed j>=1, the uniform expansion
+
+  p_j(x,z)=1+epsilon_j [v(x).v(z)+O_(N,j)(b)].                        (5)
+
+Here h_b is the positive unit Perron vector and h_b=1+O_N(b)
+uniformly. To justify the stated norm, the finite-volume electric
+spin expansion of BoundaryLinkRevelationOnOnePhysicalWilsonBox.txt,
+section 4, gives the indicated leading projection and o_HS(1) error
+after subtracting the rank-one term and dividing by epsilon_j. Its
+proof applies to each positive integer j (take time period 2j for
+the power, or directly power the same isolated cluster). One can
+upgrade to uniform error at fixed N,j: the finite-dimensional group
+integral kernel and its fixed powers are analytic in b into continuous
+kernels with the supremum norm. The compact operator on continuous
+functions at b=0 has a simple isolated eigenvalue one; its analytic
+Riesz projection yields h_b and lambda_b analytically in that norm,
+after normalizing (or by its integral equation). Consequently all
+coefficients below order 4j of the subtracted continuous kernel vanish
+in L^2 by the cited expansion, so vanish uniformly by full Haar
+support. The coefficient at order 4j is precisely the stated
+continuous projection, up to the leading scalar of q^j. The next
+Taylor remainder is O_(N,j)(b epsilon_j). The same calculation
+survives projecting onto the electric-center-neutral states since
+these elementary plaquette characters are neutral.
+
+One can use p_j in (1): the removed Perron scalars at x_i,y_j are
+absorbed into the positive balancing factors and d pi_b is then the
+midpoint reference. Let U=v(x_+)-v(x_-), W=v(y_+)-v(y_-). In these
+coordinates the biases alpha,delta are O(epsilon_h) by (5), omega
+tends uniformly to Haar, and sigma tends uniformly to four independent
+Haar walls. With all four walls fixed the following asymptotics are
+uniform as b tends to zero:
+
+ F(z)=(epsilon_s/2) U.v(z)+o(epsilon_s),
+ G(z)=(epsilon_t/2) W.v(z)+o(epsilon_t),
+ gamma=(epsilon_h/4) U.W+o(epsilon_h).
+
+They follow from (5), epsilon_h=epsilon_s epsilon_t, and the
+midpoint centering in (1). Under the limiting four independent
+walls, E UU^T=E WW^T=2I_d. Therefore
+
+ E_sigma gamma^2                       ~ (d/4) epsilon_h^2,
+ E_sigma (||F||^2 ||G||^2)             ~ (d^2/4) epsilon_h^2,
+ E_sigma gamma^2 / E_sigma (||F||^2 ||G||^2) -> 1/d.                  (6)
+
+There is even a statement without the norm factors:
+
+                  E_sigma c(F,G)^2 -> 1/d = 1/(3N^3).                  (7)
+
+Under the limiting Haar law U is nonzero almost surely (already one
+plaquette character has a continuous law). The matrix E[UU^T/|U|^2]
+has zero off-diagonal entries. For p different from p', flip the sign
+of one private edge of p not on p' in BOTH near walls. This Haar
+symmetry changes the sign of the corresponding cross entry while
+preserving |U|. All diagonal entries are equal by spatial symmetry;
+the trace is one. The same holds for W, independently. Thus the
+expected squared cosine of U and W is 1/d. Equation (5) gives pointwise
+convergence of the normalized scores whenever U and W are nonzero;
+use bounded convergence and uniform density convergence for (7).
+
+Here (2) reproduces the full strong-coupling leading defect
+1-R ~ 2d epsilon_h^2, whereas replacing the signed midpoint pairing
+by its two separate norms loses a factor d. The strong-coupling
+calibration establishes a real cancellation in homogeneous SU(2).
+It gives no cutoff-uniform estimate of that cancellation at
+b proportional to log(1/a), n proportional to 1/a. The unproved
+input is (4) for the physical thermal ensemble or another estimate
+that controls the same finite-box entropy.
+
+4. Actual angular cancellation at a fixed physical separation
+
+A second midpoint experiment gives a nonperturbative angular estimate
+on the matched weak-coupling rectangle. Its sampling law differs from
+section 2 and its two symmetry sectors must be compared relatively.
+Take T=K/lambda_0. Write L_+(r),L_-(r) for the symmetric and
+antisymmetric parts of T^r tensor T^r and Z_+(r),Z_-(r) for their
+traces. In ordered-pair coordinates their kernels are one half the
+permanent and determinant of the 2 by 2 row/column kernel matrix.
+The operators are positive; the determinant kernel can have either
+sign. The following also works with the center-neutral transfer.
+
+For each sign and s>=1, take the actual row of L_sign(s) at an ordered
+boundary pair and divide by its L^2 norm on midpoint pairs. Sample
+that boundary pair with density equal to its squared norm divided
+by Z_sign(2s), relative to the two-copy Haar measure. Zero rows have
+zero sampling probability. The expected rank-one projection of this
+unit row is exactly L_sign(2s)/Z_sign(2s). Draw independent rows at
+the two ends, of respective lengths s,t and with the same sign. Their
+mean squared midpoint angle is
+
+  I_sign(s,t)=Z_sign(2s+2t)/[Z_sign(2s) Z_sign(2t)].                  (8)
+
+In particular I_sign is an average of nonnegative observations
+bounded by one, including for the determinant sector.
+
+Use the explicit mesoscopic rank theorem in
+GaugeAveragedWilsonBoundarySwapsAtFixedPhysicalTime.txt, section 1.
+It uses the quantitative microscopic Wilson Ward/pressure inputs
+specified there. On its matched spatial regulator with V=N^3 sites,
+at s=floor(b^(1/2500)), at least J>=c V s^(-10) center-neutral
+eigenvalues of T^s lie in a fixed [alpha,1-alpha]. One may use
+either the full or the neutral transfer. The J(J-1)/2 distinct-index
+pairs furnish eigenvalues >=alpha^4 of each L_sign(2s), and
+||L_sign(2s)||<=1. Equation (8), by pairing one normalized density
+with another, consequently gives
+
+  I_+(s,t), I_-(s,t) <= C s^20/V^2                                   (9)
+
+for all t>=1 once J>=2. In particular these angles vanish at least
+as fast as O(a^6 s^20) on N=2n with 2(s+t)=n, an fixed, on admissible
+reflection grids. This is a present physical-rectangle estimate.
+It applies to the specifically normalized *independent* wall pairs
+in (8). Applying (4) to these angles would give the wrong experiment:
+the symmetric angular mean is already comparably bounded.
+
+5. Which relative gain must survive many such overlaps
+
+Set D(r)=Z_-(r)/Z_+(r)=tanh(H_r/2), H_r=2 log Tr(T^r)-log Tr(T^(2r)).
+There is an exact recursion, with no normalization or Hessian factors
+from the bulk,
+
+  D(r+2s)=D(r) D(2s) I_-(s,r/2)/I_+(s,r/2)                            (10)
+
+for r positive and even. This quantifies the cancellation required
+between the two midpoint experiments. Write n=r_0+2s k with r_0
+even and 2s<=r_0<4s. Put r_j=r_0+2s j. On the matched rectangle,
+
+ -log tanh(H_n/2)
+   = sum_(j=0)^(k-1) log[I_+(s,r_j/2)/I_-(s,r_j/2)]
+       + O(n s^9/V).                                                   (11)
+
+Indeed Tr(T^r)>=J alpha^4 for 2s<=r<=4s, while Tr(T^(2r))<=Tr(T^r).
+Thus exp(-H_r)<=1/(J alpha^4), giving -log D(r)=O(1/J) for these
+short segments. After k=O(n/s) repetitions their total cost is still
+O(n s^9/V)=o(1). This proves (11) by telescoping (10) and controls
+all accumulated normalizers at the matched, fixed physical side.
+
+For the ordinary transfer, a liminf of the sum in (11) strictly above
+-log tanh(0.025) suffices for the one-box dilation seed. For instance
+a uniform relative gain I_-/I_+<=exp(-2mas) along these sewing steps
+would suffice if the fixed side obeys m an>-log tanh(0.025) with
+strict limiting margin. The cutoff-uniform *absolute* angular bound
+(9) does not establish this relative gain. For the purely neutral
+block the same calculation estimates only its own thermal entropy.

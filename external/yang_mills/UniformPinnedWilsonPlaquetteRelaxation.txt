@@ -1,0 +1,129 @@
+19 November 2026. Conditional Poincare bounds for a full interacting
+four-link plaquette of the original SU(2) Wilson theory.
+
+Hold every link outside one plaquette fixed, on a lattice without
+face identifications. If k of its links remain free (2<=k<=4),
+write p_i for conditional resampling of link i. Uniformly over
+all exterior settings, the sum of the k single-link resampling
+forms has Poincare gap at least
+
+          c/(1+b)         for k=2,
+          c/(1+b)^4       for k=3,
+          c/(1+b)^8       for k=4.                                 (1)
+
+Here b is the original nonnegative coupling. Each assertion is for
+all square-integrable functions, with the actual interacting pinned
+mean. For k=4 it excludes a single frustrated plaquette as a source
+of an exponentially slow conditional mode. No expansion at flat
+exterior links or passage to a surrogate Gaussian model is needed.
+
+1. Reduction to class convolutions in one SU(2) variable
+
+Each other face touches at most one of the free links. Upon changes
+of variables by inversion and fixed left or right multiplications,
+the joint density relative to Haar has the form
+
+      exp(sum_i H_i.q_i + b Re(q_1 ... q_k W)),   |H_i|<=5b,
+
+for unit quaternions q_i and fixed W. Factors between unfrozen
+links can be moved into the coordinates and into W by Haar
+invariance. The q_1 marginal is its own field exp(H_1.q_1)
+times F_k(q_1.u) for a fixed unit axis u. F_k is the central
+convolution of k functions x -> exp(c_i x) in the scalar part
+x, with parameters b, |H_2|,...,|H_k|. Indeed every external
+tilt is a left translate of its central function. In a product
+of independent class variables the fixed translates can all be
+moved to one end by conjugation invariance; inversion preserves
+each central law. Integrating the remaining plaquette factor is
+one further central convolution. The zero-field case includes a
+constant kernel without choosing a preferred axis.
+
+2. Log concavity up to a polynomial factor
+
+F_2 is log concave in x, by the formula
+Z(sqrt(c_1^2+c_2^2+2c_1 c_2 x)) and the Bessel power-series
+calculation of UniformTwoLinkRelaxationForAllWilsonPins.txt.
+For k>=2 there exists a positive log-concave function G_k on
+[-1,1] such that
+
+     (sup_x F_k/G_k)/(inf_x F_k/G_k) <= C_k(1+b)^(k-2).          (2)
+
+For its proof, if K,G are two central functions log concave in
+x, the function sqrt(1-x^2) (K*G)(x) is log concave on (-1,1).
+Fix unit quaternions A,B with A.B=x. For Haar U the two coordinates
+y=A.U and z=B.U have constant density 1/[pi sqrt(1-x^2)] on the
+ellipse given by positive semidefiniteness of the Gram matrix
+
+                   [ 1  x  y ]
+                   [ x  1  z ] .
+                   [ y  z  1 ]
+
+This follows by linearly transforming the uniform marginal of S^3
+on the disk in the plane of A,B. The three-variable set so defined
+is convex since the matrix depends affinely on x,y,z. Integrate its
+indicator times K(y)G(z) over y,z. Prekopa's marginal theorem for
+log-concave densities gives the claim, with the multiplicative
+constant absorbed. Reference: A. Prekopa, On logarithmic concave
+measures and functions, https://rutcor.rutgers.edu/Prekopa/pdf/SCIENT2.pdf .
+
+To iterate the result without dividing by zero at the endpoints,
+put s=1-1/[4(1+b)^2] and take
+
+        G_k(x)=sqrt(1-s^2 x^2) (K_k*G_(k-1))(s x).
+
+It is log concave on the full closed interval. The actual F_k
+has log Lipschitz constant at most 5b in group geodesic distance:
+move the varying group argument to one exponential kernel inside
+the positive integral. Scalar coordinates x and s x have unit
+representatives on the same great circle at angular distance at
+most C sqrt(1-s). This follows, for example, by integrating
+1/sqrt(1-v^2) on the intervening interval. Thus F_k(s x)/F_k(x)
+lies in [c,C] uniformly, even at x=+/-1. The square root in G_k
+lies between c/(1+b) and 1. Comparison of positive convolutions
+preserves all previous pointwise upper/lower ratios, proving (2)
+by induction. The estimate concerns a comparison of scalar
+functions and hence involves no ambient lattice volume.
+
+3. Conditional variance for the full plaquette
+
+Project q_1 on a two-plane containing H_1 and u. On the disk
+the marginal just obtained is comparable by (2) to the density
+exp(H_1.x) G_k(x.u), which is log concave. The conditional circle
+is uniform in both cases. The disk-and-circle Poincare proof in
+UniformTwoLinkRelaxationForAllWilsonPins.txt gives an absolute
+unweighted spherical Poincare constant for the latter law (use
+the bound |q-q0|<=2 there). Comparing variances as infima over
+constants with the gradient energy gives a Poincare constant
+<=C_k(1+b)^(k-2) for the actual q_1 marginal. Only the spread
+of the density ratio in (2) is needed.
+
+For any function f of the remaining k-1 links let Tf(q_1) be
+its true conditional mean. The derivative of the one varying
+plaquette exponent is a tangent projection of a quaternion of
+length b. The separate q_1 field cancels on differentiation of
+the normalized conditional mean. Covariance Cauchy--Schwarz gives
+
+              |grad Tf|^2 <= b^2 Var(f|q_1).
+
+Consequently Var(Tf)<=C_k(1+b)^k E Var(f|q_1). As in the
+two-link argument the squared maximal correlation of q_1 and
+the entire remaining block is <=A/(1+A), A=C_k(1+b)^k.
+The sum of the two block-resampling projections' Dirichlet
+forms has gap >=1-sqrt(A/(1+A))>=c_k(1+b)^(-k).
+
+Conditional on q_1 the remaining k-1 coordinates have the same
+plaquette specification with a shifted fixed W, so their
+single-link forms dominate resampling that entire block times
+its uniform pinned gap. Combining with the one-link form for
+q_1 yields successively the exponents 1, 1+3, 1+3+4 in (1).
+The base case uses the sharper pair theorem. On a collection
+of plaquettes with no connecting action face, the pinned laws
+factor; the lower bound (1) tensorizes independently of the
+number of such plaquettes.
+
+The proof handles all the fluctuations on each frozen-exterior
+plaquette, including its non-Abelian holonomy. It does not show
+that a connected box of plaquettes relaxes at order L^(-2).
+On a physical box the slowly varying fields in the exterior of
+each plaquette are shared with its neighbors. A sum of conditional
+gaps alone does not bound their collective correlations.

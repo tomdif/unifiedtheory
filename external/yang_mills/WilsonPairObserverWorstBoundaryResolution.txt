@@ -1,0 +1,281 @@
+WORST-BOUNDARY RESOLUTION OF THE ORIGINAL TWO-LINK WILSON OBSERVER
+
+18 November 2026. Analytical conditional example in the ORIGINAL Wilson
+action. It audits the nuisance resolution in the two-link observer;
+it does not negate its positive pairwise distinguishing bound or prove
+anything negative about the physical mass gap.
+
+1. AN EXACT REALIZABLE PAIR LAW
+
+Let a,b be parallel y-directed links at the two ends of one mu-directed
+sheet bond. Conditional on the sheet spins and every other link, their
+original density has the form
+
+ p_O(a,b)=Z(O)^(-1)exp[h dot a+g dot b+beta a dot O b],
+ O b=s_x b s_z^*,  |h|,|g|<=5 beta.                    (1)
+
+Take O=I, h=beta e_0 and g=-beta e_0, where e_0 is the real quaternion
+axis. This is a permitted original conditional configuration, not a
+new interaction. Set all non-y links, including the hidden sheet spins,
+to I. On the five OTHER opposite y-edges contributing staples to a,
+choose three +I and two -I; on the five contributing to b choose two
++I and three -I. The ten edges are distinct on sufficiently large tori:
+their roots are x-mu, x+/-nu, x+/-tau on one side and
+x+2mu, x+mu+/-nu, x+mu+/-tau on the other. All remaining coordinates
+can be fixed arbitrarily, consistently with the stated identity links.
+These choices give the fields in (1) exactly. Changing the two hidden
+sheet endpoint spins does not change those other five staples.
+
+The pair law at this configuration is proportional to
+
+                   exp{beta[a dot b+a_0-b_0]}.
+
+Put v=(a-b)/2 and m=(a+b)/2. Then m dot v=0,
+|m|^2+|v|^2=1, and the exponent divided by beta is exactly
+
+               3/2-2|v-e_0/2|^2.                      (2)
+
+Its complete maximum set is
+
+ a=(1/2,sqrt(3)u/2),
+ b=(-1/2,sqrt(3)u/2),             u in S^2.             (3)
+
+As beta tends to infinity the law concentrates on this maximum set.
+For example compactness gives an exponential loss outside every fixed
+neighborhood, while an open neighborhood of a maximum supplies the
+denominator. The law is invariant under all common imaginary SO(3)
+rotations. Any weak limit supported on (3) is therefore its unique
+rotation-invariant probability, namely uniform u. This also proves
+convergence of every bounded continuous observable used below.
+
+2. AN ORIGINAL SO(4) TANGENT HAS FISHER INFORMATION OF ORDER beta^2
+
+Let J rotate the real axis e_0 into one imaginary axis e_1 and vanish
+on e_2,e_3. This is an allowed left-right quaternion tangent:
+
+ O_theta(q)=exp(theta i/2) q exp(theta i/2),
+ s_x=exp(theta i/2), s_z=exp(-theta i/2).
+
+Thus O_theta=exp(theta J). At theta=0 the score of (1) is the centered
+observable beta a dot Jb. On the maximum set (3),
+
+                  a dot Jb=-(sqrt(3)/2)u_1.
+
+The mean is zero by the common rotational symmetry. Consequently
+
+   beta^(-2) Var_(p_I)(beta a dot Jb) -> 1/4.           (4)
+
+The uniform LOWER variance bound c|D|_F^2 proposed for the observer is
+compatible with this. But a uniform UPPER bound of order beta|D|_F^2,
+even restricted to SO(4) tangent directions, would contradict (4).
+Therefore a beta^(-1/2) likelihood mesh cannot be justified uniformly
+over the allowed retained exterior merely from the group constraint.
+
+3. THE beta^(-1) SCALE IS VISIBLE WITHOUT A DIFFERENTIAL APPROXIMATION
+
+Fix a real t and put theta=t/beta. Uniformly in a,b,
+
+ beta a dot (O_theta-I)b=t a dot Jb+O_t(beta^(-1)).
+
+Hence the likelihood ratio against p_I tends, on the limiting maximum
+manifold, to exp[-t sqrt(3)u_1/2] divided by its uniform-S2 mean.
+Let c=sqrt(3)/2 and M(t)=sinh(ct)/(ct), with M(0)=1. The actual
+Bhattacharyya affinity has the exact limiting value
+
+       int sqrt[p_I p_(O_(t/beta))] -> M(t/2)/sqrt(M(t)). (5)
+
+It is strictly below one for t!=0. At small t its logarithm is
+-t^2/32+O(t^4), agreeing with (4). Thus hypotheses only a constant
+times beta^(-1) apart can already have a fixed statistical separation.
+This is a genuine worst-boundary resolution issue, not just a loose
+pointwise bound on the Wilson exponent.
+
+The exterior used here contains central defects. No claim is made that
+it has appreciable probability in the full unconditioned weak-coupling
+law. Paying its original-law rarity or using a density-dependent metric
+could improve a typical observer theorem; neither follows from a uniform
+conditional estimate alone.
+
+4. WHAT THE POSITIVE PAIRWISE AFFINITY BOUND DOES AND DOES NOT SAY
+
+For two FIXED hidden sheet hypotheses with the SAME retained complement,
+the fields h_i,g_i agree. Disjoint observer pairs then have the product
+affinity obtained by the original conditional normalizers. A uniform
+variance lower bound along the midpoint interpolation yields
+exp[-c sum_i|O_i-O_i'|_F^2], without a beta penalty.
+
+This does not alone cover an alternative chosen after observing the
+pairs, or integrate over an arbitrary continuum of nuisance sheets.
+A fixed-dimensional coherent parameter only needs a polynomial-size
+beta^(-1) net; exp(-cM) pays it when M is large compared with log beta.
+Independent continuous parameters at every hidden site require a paid
+coherence or entropy estimate instead.
+
+There is a separate source-norm qualification. For two strictly positive
+observer densities p_0,p_1 and branch prior Pr(C=1)=epsilon, the exact
+posterior-variance ratio is
+
+ E Var(1_C|Y)/Var(1_C)
+    =int p_0 p_1/[(1-epsilon)p_0+epsilon p_1].
+
+It tends to1 as epsilon tends to zero: the integrand tends to p_1 and
+is dominated by p_1/(1-epsilon). Thus small affinity alone cannot give
+a prior-uniform RELATIVE recovery bound for every source. The balanced
+likelihood test does have each-class absolute error at most the affinity.
+An application can pay such absolute errors with actual source-norm or
+branch-weight receipts, but must not silently replace them by a uniform
+relative statement.
+
+There is a precise statistical bypass in the SPECIAL iid case of a
+common O and common known h,g. The observer densities then form an
+exponential family with16 sufficient statistics a_i b_j. Comparison
+sets of two densities are affine halfspaces in these statistics, so
+their VC dimension is at most17. The minimum-distance estimator has
+total-variation risk C sqrt(17/M), independent of a beta-dependent mesh.
+The primary result is Devroye--Lugosi, Combinatorial Methods in Density
+Estimation, Theorem8.1:
+https://luc.devroye.org/LucDevroye%2BGaborLugosi-CombinatorialMethodsInDensityEstimation-2001.pdf
+
+The actual Wilson observer pairs have different retained h_i,g_i. Their
+sample-wise likelihood thresholds involve different log Z_i(O), so the
+iid theorem cannot simply be applied. Treating the entire product as
+one exponential-family observation also does not create M iid samples.
+This note records the possible bypass and its unclosed hypothesis;
+it does not assert a composite-observer recovery theorem.
+
+5. A TRUE GOOD-RESULTANT REPAIR, UNIFORM OVER THE HIDDEN ROTATION
+
+There is a direct improvement on an OBSERVABLE good-resultant set.
+Assume |h|,|g|>=4 beta, while retaining their original upper bound5 beta.
+It holds for every real matrix O with ||O||op<=1, including interpolations
+between two orthogonal hypotheses. Let (a_*,b_*) maximize
+V=h dot a+g dot b+beta a dot Ob. At a maximum each spin aligns with
+its nonzero local field H_a=h+beta O b_*, H_b=g+beta O^T a_*.
+They have magnitudes in [3 beta,6 beta]. Direct expansion gives
+
+ V_*-V(a,b)
+ = (|H_a|/2)|a-a_*|^2+(|H_b|/2)|b-b_*|^2
+                   -beta(a-a_*) dot O(b-b_*).
+
+Consequently
+
+ beta[|a-a_*|^2+|b-b_*|^2]
+ <=V_*-V(a,b)
+ <=(7 beta/2)[|a-a_*|^2+|b-b_*|^2].                   (6)
+
+This proves uniqueness of the maximum as well as its global quadratic
+control. Probability Haar cap volumes on S3 times S3 give a normalizer
+between c beta^(-3)exp(V_*) and C beta^(-3)exp(V_*). Integrating the
+same Gaussian envelopes therefore gives, for every fixed integer k,
+
+ E[(|a-a_*|+|b-b_*|)^(2k)]<=C_k beta^(-k).             (7)
+
+For any real matrix D, expand a dot Db about (a_*,b_*). Subtract its
+constant value, bound the two linear terms using the second moment
+in (7), and the bilinear remainder using the fourth moment. This proves
+the refined Fisher UPPER bound
+
+ Var(beta a dot Db)
+ <=C beta[|Db_*|^2+|D^T a_*|^2]+C|D|_F^2.            (8)
+
+In particular it is <=C beta|D|_F^2. Thus a beta^(-1/2) Hellinger mesh
+is valid uniformly on the observed large-resultant set. This is not
+true on the worst-boundary example in sections1-3, whose resultants
+have magnitude beta, below the stated threshold.
+
+6. A beta-INDEPENDENT COHERENT NUISANCE COVER ON COMPATIBLE DATA
+
+Put hhat=h/|h| and ghat=g/|g|. Restrict the hidden orthogonal matrix to
+
+ Omega_eta={O in SO(4): |O ghat-hhat|<=eta/sqrt(beta)}.  (9)
+
+For O in this set the unique maximizing spins of section5 satisfy
+|a_*-hhat|+|b_*-ghat|<=C eta/sqrt(beta). One verification uses the
+stationarity maps a=normalize(h+beta Ob), b=normalize(g+beta O^Ta).
+Comparing their numerators with (|h|+beta)hhat and (|g|+beta)ghat gives
+distance inequalities with coefficient at most2/5. Solving the two
+inequalities proves the claim. Both forward and inverse axis errors
+are the same for orthogonal O.
+
+If O,O' both preserve exact axis alignment, their difference D satisfies
+D ghat=D^T hhat=0 and they have the SAME maximizers hhat,ghat. Equation
+(8) then bounds the Fisher information by C|D|_F^2, without beta. This
+is the three-dimensional stabilizer nuisance at a fixed endpoint shape.
+In particular the counterexample in sections1-3 does not establish a
+beta^(-1) requirement for such common stabilizer rotations.
+
+More generally parameterize O=K_n R, where n=O ghat is in the cap in
+(9), K_n sends ghat to n smoothly on that cap, and R fixes ghat.
+Changing n costs at most C beta times its squared speed by (8).
+Changing R at fixed n has D ghat=0 and
+|D^T hhat|<=C eta|D|/sqrt(beta); hence its Fisher cost is at most
+C(1+eta^2)|D|^2. Shape and stabilizer nets therefore give a single-pair
+Hellinger cover of Omega_eta with cardinality at most
+
+             (C eta/epsilon)^3[C(1+eta)/epsilon]^3,     (10)
+
+independent of beta, for fixed eta and sufficiently fine mesh.
+Here Hellinger distance means the L2 distance between square-root
+densities. Its path speed is half the square root of Fisher information,
+which justifies converting (8) to the covering bound.
+
+There is a convenient simultaneous version for M independent observed
+pairs with different known h_i,g_i but a COMMON coherent O. Restrict
+to hypotheses compatible with all their observed axes as in (9), and
+equip the 16-dimensional matrix space with the positive norm
+
+ |D|_G^2=(1+eta^2)|D|_F^2
+        +(beta/M)sum_i[|D ghat_i|^2+|D^T hhat_i|^2].
+
+Any two compatible hypotheses have G-distance <=C(1+eta), independently
+of beta and M. Their straight convex interpolation has operator norm
+<=1 and approximately aligns BOTH axis lists, so the maximum-spin
+argument and (8) apply along it. The full product Fisher information
+in direction D is at most CM|D|_G^2. Ordinary covering in this fixed
+16-dimensional Euclidean norm gives G-nets of cardinality
+[C(1+eta)/epsilon]^16. A product-Hellinger cover at radius epsilon has
+cardinality at most
+
+                   [C(1+eta)sqrt(M)/epsilon]^16.         (11)
+
+Thus the varying observed fields do not force a beta-specific fine mesh
+for this compatible coherent family. The same argument applies to
+O_i=L_i O R_i with known orthogonal transports, after transforming the
+two axis lists. It does not apply with a fixed dimension when each O_i
+is an independent nuisance parameter.
+
+7. PAYING COMPATIBILITY IN THE ORIGINAL LAW
+
+The good-resultant and compatibility conditions above are not free
+assumptions about the truth. They have explicit local Wilson price
+receipts. Let A and B be the sums of the five OTHER plaquette prices
+incident to a and b, and let s_0=1-a dot Ob be their common plaquette
+price, all evaluated on the ORIGINAL configuration. Then
+
+ |h|<4 beta implies A>1,  |g|<4 beta implies B>1.
+
+On the complementary resultant event,
+|a-hhat|^2<=A/2 and |b-ghat|^2<=B/2. By the triangle inequality,
+
+                 |O ghat-hhat|^2<=6(A+B+s_0).           (12)
+
+The fixed-cell exponential moment estimates for this bounded set of
+eleven original plaquettes therefore bound the ORIGINAL probability
+of a bad resultant by C exp(-c beta), and the probability of failure
+of (9), on good resultants, by C exp(-c eta^2). For many sufficiently
+separated such cells the joint tilt bound gives the corresponding
+product-type bad-subset estimate; unconditional independence is not
+used. A fixed large eta can consequently be paid in a good-density
+argument under the actual full law.
+
+These are original-law receipts, not uniform probabilities after every
+arbitrary complementary conditioning. The conditional counterexample
+in section1 forbids the latter strengthening. A theorem with arbitrary
+physical endpoint marks must carry the appropriate source-weighted or
+endpoint-relative receipt for this good-data restriction; it cannot
+infer one merely from (12) and the unmarked Gibbs expectation.
+
+The local maximum, quadratic concentration, compatible Fisher metric,
+and finite-dimensional covering statements are analytic consequences of
+the original observer density. They do not by themselves prove recovery
+for an infinite-dimensional sheet, nor decay of a physical singlet.

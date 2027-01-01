@@ -1,0 +1,687 @@
+Which two-wall readings recover the heat loss of a propagating shear mode
+20 November 2026 UTC
+
+The late Wilson regression test in UniformConditionalWilsonShearNoiseAndImaginaryTemporalSources.txt
+has an exactly solvable diagnostic. Even in a massive model, all local
+magnetic plaquette squares together can miss the physical rate. A
+coherent signed electric reading recovers it. The calculation uses an
+actual transverse mode of the Gaussian theory, not an assumption that
+the non-Abelian interacting shear has this law.
+
+1. Unit state and actual physical heat
+
+Use the three-color real Maxwell model of section 7 of that note on a
+periodic spatial N^3 torus, N>=3, and infinite time, with quadratic
+regulator 0<mu<=1 and b>0. Let p be a nonzero lattice momentum along direction 1
+and D=sum_i (2-2cos p_i)>0. For each color and each of the transverse
+polarizations 2,3 take the same unit real Fourier mode, e.g. a
+normalized cosine. Write X_l for its six amplitudes and s_l=+1
+for polarization 2 and -1 for polarization 3. The normal temporal
+potential couples only to spatial gradients, orthogonal to these
+unit modes. Each is an independent stationary AR(1) scalar with
+
+ cosh(theta)=1+(mu^2+D)/2,     P X_l=e^(-theta) X_l,
+ Var X_l=v=1/(2b sinh theta).
+
+This follows by inverting the one-dimensional precision with diagonal
+b(2+mu^2+D) and nearest neighbors -b. The normalized gauge-invariant
+shear of these modes is
+
+             f=sum_l s_l X_l^2 / (sqrt(12) v).
+
+It has mean zero, norm one, and P^j f=e^(-2theta j)f for all j.
+It is a quadratic in the two Fourier magnetic fields divided by D,
+since p is nonzero and along direction 1 (choose the conjugate real
+sine/cosine curl mode when needed). Its exact one-tick squared-norm
+loss, divided by its surviving norm at ANY preparation, is
+
+                           1-exp(-4theta).                            (1)
+
+2. All local magnetic squares with optimal wall-dependent coefficients
+
+Condition on the two adjacent spatial walls X_-,X_+ (full arrays).
+Each scalar amplitude at the middle cut is m_l+xi_l, independent
+Gaussian innovations with variance s=1/(2b cosh theta). The wall
+mean is m_l=(X_{-,l}+X_{+,l})/(2 cosh theta);
+E m_l^2=v-s. Set h=s/v=tanh theta. For every spatial face p' let
+W_p'=sum_A B_(p',A)^2/2 be the actual local magnetic price, with
+B=dA the spatial curl, and let d_p'=Cov(f,W_p'|walls). Write m_p'A
+for the conditional mean of B_p'A. For one component l of color A
+and its unit mode vector u_l, put k_(p',l)=s (d u_l)_p'. Gaussian
+conditioning gives Cov(X_l,B_p'A|walls)=k_(p',l) for matching color
+and zero otherwise. Wick's formula now gives
+
+ d_p'=sum_l s_l [k_(p',l)^2+2 m_l m_(p',A(l)) k_(p',l)]/(sqrt(12) v).
+
+For 0<theta<=1, uniformly in N,b,mu,
+
+                         E sum_p' |d_p'|^2 <= C theta D / b^2.       (2)
+
+Indeed sum_p' k_(p',l)^2=s^2 D by the transverse curl identity and
+sum_p' k_(p',l)^4<=s^4 D^2. The unconditional magnetic variance per
+component/face is <=C/b: the transverse Fourier covariance is
+1/(2b sinh theta(k)), while its squared curl symbol is <=D(k);
+the quotient D(k)/sinh theta(k) is bounded on the lattice band. The
+longitudinal field contributes zero curl. Thus the jointly Gaussian
+wall means satisfy E m_l^2 m_p'A^2<=3 v C/b. Summing over the six
+components with Cauchy-Schwarz gives C[s^4 D^2/v^2+s^2 D/(b v)],
+which implies (2).
+
+The conditional covariance Sigma of ALL local magnetic prices is
+>=c/b^2 I for 0<mu<=1. One direct proof repeats the two-wall matching
+argument for the quadratic Gaussian. Conditional on a matched pair
+of normal spatial links and frozen complement in the middle cut
+(i.e. resample those two links), their covariance has all eigenvalues
+>=c/b. One can retain the temporal potentials on the two sides before
+conditioning so their temporal faces add only bounded-precision
+quadratic one-spin terms. For any combination of magnetic prices,
+the matched pair's quadratic Hessian has off-diagonal block -w_e I;
+other terms affect only diagonals or linear terms. The variance of
+a quadratic on that pair is at least half the squared Frobenius norm
+of the covariance-whitened Hessian, hence >=c w_e^2/b^2. Choose a
+spatial axis and an induced matching carrying a fixed cost fraction,
+then average over all frozen links and temporal potentials. This yields
+the assertion at fixed walls. Equivalently use the uniform conditional
+Gaussian characteristic bound and a centered cosine test.
+
+As a result, the incremental conditional linear regression power beyond
+the wall intercept, allowing arbitrary wall-dependent coefficients,
+obeys E[d^T Sigma^-1 d]<= C theta D. The intercept alone explains
+Var(E[f|walls])=(1-h)^2. Relative to (1) the incremental fraction is
+at most C' D. Along a massive physical mesh with mu=a m_0, m_0>0,
+and p/a tending to a fixed nonzero physical momentum, D=O(a^2).
+Thus a positive shear energy does not suffice to pay a uniform
+fraction of its true heat loss using this magnetic regression. The
+statement concerns local magnetic squares; their arbitrary nonlinear
+processing would be a different comparison.
+
+3. A coherent electric measurement recovers the missing scale
+
+For mode u_l take the signed projection of the incoming temporal
+electric field minus its outgoing counterpart. It equals
+2X_l-X_{-,l}-X_{+,l}: the gradient of the normal potential cancels
+exactly by transversality. After subtraction of its known conditional
+mean and division by two it is xi_l. The product of this electric
+reading with the wall amplitude m_l, summed over color with the
+polarization difference, is gauge invariant and color neutral.
+The piece
+
+                 Z=(2/(sqrt(12)v)) sum_l s_l m_l xi_l
+
+is exactly the linear term in the conditional Gaussian expansion of
+f. Its conditional covariance with the remaining centered quadratic
+term is zero by Gaussian parity. Directly,
+
+        E Var(Z|walls)=2h(1-h),    E Var(f|walls)=2h-h^2.              (3)
+
+Its fraction of the actual heat loss (1) tends to 1/2 as theta
+decreases to zero, and its fraction of the available two-wall
+variance tends to one. The result is unchanged by arbitrarily late
+preparation since f is an exact eigenstate. In physical units it
+distinguishes theta/a approaching a positive number from theta/a
+approaching zero. It does not create an artificial mass for a soft
+mode.
+
+For SU(2), adding signed color fields at different locations needs
+consistent color transport. RootedRecoveryOfTheWilsonSeamFromScalarPlaquetteTraces.txt
+gives almost-sure reconstruction of the necessary cut-pair data at
+fixed regulator, but supplies no uniform estimate for the corresponding
+late shear overlap. A Wilson proof along this line needs a nonzero
+wall-weighted electric response at the surviving heat scale under
+the original non-Abelian law.
+
+4. An electric and magnetic action-score inequality on the Wilson late state
+
+Take the homogeneous stationary SU(2) Wilson path in open temporal gauge,
+on a spatial torus of periods >=3. The Wilson weight is exp(b Re U_p)
+per plaquette, with unit-quaternion real part and b>0. Let X,Y,Z be
+three consecutive raw spatial cuts. On gauge-invariant functions the
+stationary transfer P is the physical one. Write f_j=P^j f_0, with a
+real centered source, and G_j=||f_j||_pi^2. Initially take f_j smooth;
+all j>=1 at fixed lattice and b have this regularity. The following
+estimate uses the actual f_j after heat preparation.
+
+Greedily color the spatial links so no spatial plaquette contains two
+of one color. At most 13 colors suffice because each link has four
+spatial faces and at most twelve other cofacial links. For each color
+S, write D_S=(X,Z,Y_outside_S). Conditional on D_S, the middle-cut
+links y_e for e in S are independent tilted unit quaternions with log
+density H_e.y_e plus a constant. H_e sums the two transported temporal
+neighbors and the four spatial staples with coefficient b, t_e=|H_e|
+<=6b. All end weights, including the Perron factors, drop out of this
+conditional law. For i among the three unit imaginary quaternion axes
+put D_e^i f=d/ds f(...,exp(si)y_e,...) at s=0 and S_e^i=H_e.(i y_e).
+
+Put m(t)=E_t[(H/|H|).y] for t>0. Each score has conditional mean zero.
+Its three-by-three conditional covariance is exactly t m(t) times the
+identity. Indeed its linear coefficient vectors -iH are orthogonal of
+length t in H-perp; Haar integration by parts along one rotation gives
+transverse coordinate variance m(t)/t. At t=0 the scores vanish. Haar
+integration by parts also gives
+
+  E[D_e^i f_j(Y)|D_S]=-E[f_j(Y) S_e^i|D_S].
+
+Thus at t_e=0 the conditional derivative mean vanishes too. At each
+D_S the projection of the centered state onto all these scores has
+squared norm equal to the sum of squared conditional derivative means
+divided by t_e m(t_e), omitting zero tilts. Cross-link terms vanish by
+conditional independence. Contracting the score and derivative vectors
+gives a gauge singlet, since each transforms in the adjoint at the tail
+of the same link. In an unfixed gauge first bring neighboring cuts into
+the middle time frame using their temporal links.
+
+By the Markov property and stationarity, E Var(f_j(Y)|X)=G_j-G_(j+1).
+Conditioning further on D_S decreases the averaged variance. Average
+the score bound over the colors (pad with empty classes through 13).
+Since 0<m(t)<=1 for t>0, the result is
+
+ G_j-G_(j+1)
+  >= (1/13) sum_S E sum_(e in S:t_e>0)
+              |E[grad_e^L f_j(Y)|D_S]|^2/(t_e m(t_e))
+  >= I_j/(78 b),                                                     (4)
+
+ I_j=sum_S sum_(e in S) E |E[grad_e^L f_j(Y)|D_S]|^2.
+
+This also holds for any smooth real cut test in place of f_j. It has no
+factor growing with the spatial volume. It uses signed responses on the
+middle-cut links and both the electric and magnetic parts of the true
+conditional action. It is not an identification of the Gaussian Fourier
+mode with a non-Abelian excitation.
+
+There is a simpler, coarser observable with a slightly better constant.
+Keep only W=(X,Z). The middle-cut log density relative to product Haar
+has left derivatives S_e^i as above. They have zero conditional mean
+given W. At equal links the averaged conditional score Gram block is
+E[t_e m(t_e)|W] I_3, of norm <=6b. At distinct links e,e' its block is
+minus the conditional mean mixed left derivative of the log density,
+by Haar integration by parts. It vanishes unless the links share a
+spatial plaquette. A shared plaquette contributes block norm <=b:
+evaluating its bilinear form inserts two imaginary quaternions into
+a product of unit quaternions, with real part bounded by the product
+of their lengths. Counting plaquette incidences gives a block row sum
+<=18b. Symmetry and the scalar inequality 2xy<=x^2+y^2 give the same
+operator norm bound, conditionally at every W. Cauchy-Schwarz against
+these conditional scores and integration by parts now give
+
+ G_j-G_(j+1) >= (1/(18b)) sum_e E |E[grad_e^L f_j(Y)|X,Z]|^2
+              >= (1/(18b)) sum_e ||P_raw grad_e^L f_j||_pi^2.        (5)
+
+The second inequality uses conditional Jensen and the inclusion of X
+in W. P_raw acts componentwise in the common time frame. Projecting the
+adjoint vectors individually to singlets before taking their norms
+would discard the observable.
+
+In (4), a uniform lower bound I_j >= eta a b G_j with eta>0 at mesh-
+dependent times 2aj tending to infinity would imply decay at rate at
+least eta/156 in physical heat time, for a nonzero calibrated limiting
+shear correlation. Indeed G_(j+1)/G_j<=1-eta a/78, and its ratio is
+nondecreasing in j by the spectral theorem. The estimate propagates
+backwards over any fixed physical time interval before taking the limit.
+Equation (4) alone provides no such lower bound for the Wilson shear.
+
+5. How large is the response on actual Wilson shear observables?
+
+For F=sum_p w_p Re U_p with deterministic real coefficients, on each
+color fiber F is affine separately with coefficient a_e in the real
+quaternion y_e. In fact the dependence is a sum of these affine terms,
+since no face contains two links of the color. For n_e=H_e/t_e the
+squared conditional mean derivative at e equals
+
+           m(t_e)^2 |a_e|^2 |projection_(a_e-perp) n_e|^2.
+
+Terms with zero a_e or H_e are zero. This uses that the three vectors
+i n_e form an orthonormal basis for n_e-perp. Write H_e=b(B_e+X_e),
+where |B_e|<=5. The coefficient a_e and B_e are independent of the
+VALUE assigned to the incoming X_e when all other spacetime links are
+fixed. On that conditional fiber X_e itself has the original vMF law
+of tilt <=6b. Use m(t)/t>=c/(1+t) for all t>=0, with the Haar limit
+1/4 at zero. This follows from continuity, strict positivity, and
+m(t)->1 by concentration at its pole. Thus for b>=1 the factor
+b m(t_e)/t_e is bounded below by an absolute constant. The conditional
+covariance of X_e has three transverse eigenvalues >=c/(1+b).
+Their three-plane intersects a_e-perp in at least two dimensions.
+Taking the conditional second moment of the projection of B_e+X_e,
+and then averaging, gives the following lower estimate for (4):
+
+              I(F) >= c/(1+b) sum_e E |a_e|^2.                      (6)
+
+An additive constant makes no difference. For an elementary difference
+g=Re U_12(x)-Re U_13(x), choose an exclusive edge in either face:
+|a_e|=1 identically there. The stationary one-face moment bound in
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt gives, on its
+weak-coupling trajectory, ||g||_pi^2<=C/b^2. Orientational symmetry
+centers g on a cubic spatial torus. Hence I(g)>=c b ||g||_pi^2,
+and the witness (4) alone accounts for a uniform positive fraction
+of the elementary shear norm in its first step.
+
+There is also an absolute estimate for extended shears. Let z_b be the
+common mean spatial plaquette scalar on that torus. Since
+a_e.y_e=sum_(p incident on e) w_p Re U_p, Cauchy-Schwarz gives
+
+ I(F) >= c z_b^2/(1+b) sum_e |sum_(p incident on e) w_p|^2.         (7)
+
+For a difference of the two full parallel-plane orientation sums
+(12 versus 13, unit coefficient at every site), all 2-direction links
+and all 3-direction links have unsigned incidence sum +/-2. Thus
+I(F)>=c z_b^2 V/(1+b). The one-face price bound gives z_b>=1-C/b.
+More generally a slowly varying spatial weight in these two sums
+contributes the true squared norm of its nearest-neighbor sums in (7).
+No uniform upper bound for the variance of this whole sum is used.
+
+For every face profile supported in an embedded box of side d (with
+room for the incident shifts on the torus), (7) also gives
+I(F)>=c z_b^2 ||w||_2^2/[(1+b)(d+2)^4]. Indeed put S_i=1+shift_(-i)
+and denote the three incident edge sums by L_i. Then
+L_1=S_2 w_12+S_3 w_13, L_2=S_1 w_12+S_3 w_23, L_3=S_1 w_13+S_2 w_23.
+Consequently 2 S_1 S_2 w_12=S_1 L_1+S_2 L_2-S_3 L_3, and likewise
+cyclically. On an interval of support length at most d+1 the inverse
+estimate ||v||_2<=(d+2)||S_i v||_2 follows by alternating partial
+sums along i, starting just outside the interval. Apply it along both
+axes and use ||S_i||<=2. After centering F, the face moment estimate
+gives ||F||_pi^2<=C M ||w||_2^2/b^2 if M faces carry weights. Thus
+at every fixed stencil a uniform fraction c/[M(d+2)^4] of its norm
+squared is lost in one tick, witnessed specifically by (4). This part
+uses a bounded stencil and does not control its cyclic space under P.
+
+Equations (6)-(7) concern the actual unprepared test. By (4),
+|sqrt(I(f))-sqrt(I(g))|<=sqrt(78b)||f-g||: the conditional derivative
+maps extend boundedly to cut L2. The elementary relative bound persists
+in a fixed small relative norm neighborhood of g. This observation
+does not place arbitrarily late physical preparations in that neighborhood.
+Indeed, if the one-tick fractional loss of g is >=epsilon>0, spectral
+calculus puts at least (epsilon-theta)/(1-theta) of its norm squared
+at energies >=-log(1-theta)/(2a), for any 0<theta<epsilon. This
+explicitly locates some of the lost bare weight at cutoff energies.
+
+At a fixed lattice and b, the kinetic convolution has strictly positive
+spin multipliers, and both the magnetic and the Perron multipliers are
+boundedly invertible. P_raw is therefore injective; (5) and Jensen
+give I(f)>0 for every nonconstant smooth f. Strict positivity has no
+uniform lower constant on the whole shear-symmetry space even here.
+For integer ell>=1 use the unnormalized spin-ell/2 character and form
+
+       F_ell=sum_x [chi_ell(U_12(x))-chi_ell(U_13(x))].
+
+These are centered zero-momentum, contractible, exchange-odd tests.
+Distinct elementary plaquette characters are Haar orthogonal by
+integrating an exclusive edge, and have Haar squared norm one. Thus
+||F_ell||_pi^2>= (min h_0^2) 2V at fixed regulator, with h_0 the
+L2-Haar normalized positive Perron vector. Each derivative at e
+inserts a representation generator of norm <=ell. On the exact
+conditional vMF law at e, integrating its representation matrix
+multiplies the matrix of the modal quaternion by
+r_ell(t)=I_(ell+1)(t)/I_1(t), with the continuous limit at t=0.
+The same holds for inverted links by taking adjoints. Each link marks
+at most four terms. The norm of the conditional derivative mean is
+therefore <=C ell(ell+1) sup_(0<=t<=6b) r_ell(t). The nonnegative
+Bessel series bounds this supremum at fixed b by
+C_b (3b)^ell/(ell+1)!. Consequently I(F_ell)/||F_ell||_pi^2->0.
+The earlier note CompletenessAndConditioningOfWilsonPlaquetteRegression.txt
+section 5 bounds the low-energy overlap of these high-spin sources.
+This obstruction tests conclusions from symmetry alone. It does not
+apply to the specified low-energy preparation of a fixed source.
+
+6. Why carrying all the link derivatives to one distant cut fails
+
+Let Gf be the vector of all left link derivatives (this symbol is
+distinct from the scalar G_j). Let q<1 bound P_raw on a single-vertex
+adjoint sector. On this original Wilson lift, 1/(1-q)<=C(1+b) for
+b>=1 by OriginalWilsonTemporalHolonomyAndChargedThreshold.txt, section
+3, or the one-site conditional adjoint multiplier in
+FiniteBridgeMagneticForceWard.txt. Every component vector at the tail
+of its link transforms in precisely that sector, and the same bound
+holds for their direct sum.
+
+For an arbitrary smooth singlet f put d_k=||P^k f||^2-||P^(k+1)f||^2
+and D_n=sum_(k=0)^(n-1) d_k. The d_k are nonnegative and nonincreasing
+by spectral calculus. Let A_k be arbitrary deterministic contractions
+on the vector Hilbert spaces into a common target. Then (5), the
+charged-sector estimate and the triangle inequality give
+
+ ||sum_(k=0)^(n-1) A_k P_raw^(n-k) G(P^k f)||^2
+   <=18b [sum_k q^(n-1-k) sqrt(d_k)]^2
+   <=18b D_n (1-q^n)^2/[n(1-q)^2].                                 (8)
+
+The last step pairs an increasing geometric sequence with a decreasing
+sequence and uses sum sqrt(d_k)<=sqrt(nD_n). At n asymptotic to T/a,
+fixed T>0 and b=O(log(1/a)), the right side divided by 18b D_n is
+O(a(1+b)^2/T). Thus even coherent addition after charged transport to
+a common physical wall loses a vanishing fraction in this normalization.
+Even without Ward normalization the squared norm divided by D_n is
+bounded by C a b(1+b)^2/T, which still vanishes on that trajectory.
+The estimate does not bound measurements in which the two adjoint
+responses are contracted locally at each time before transport.
+
+7. Recovering the full physical-time innovation on one spatial cut
+
+There is a different measurement that avoids the attenuation in (8).
+It also recovers high-order joint dependence among different links.
+All measures and transfers in this section are the original Wilson ones.
+
+Use three cuts X=X_0, Y=X_n, Z=X_(n+1) in the stationary raw path,
+n>=1. Number the M=3V spatial links in a fixed order, and successively
+reveal y_1,...,y_M. Let R_k=(X,y_1,...,y_k), 0<=k<=M. For h in
+L2(pi) gauge invariant, put f=P h and D_n(f)=||f||^2-||P^n f||^2.
+The martingale M_k=E[h(Z)|R_k] has M_0=P^n f(X), M_M=f(Y).
+Its orthogonal increments have total squared norm D_n(f).
+
+Fix a prefix R_(k-1). The conditional mean as a function of the next
+single unit quaternion y is
+
+                M_k(y)=int h(Z) exp(H.y) dW / int exp(H.y) dW.
+
+Here W is the unnormalized positive measure on the unrevealed path
+variables with the y-dependent factors deleted. The path integral from
+cut 0 to cut n+1 has only endpoint Perron factors. The four magnetic and
+two temporal plaquettes through y supply H, independent of y with
+|H|<=6b. This holds for all n: the intervening cuts can stay as
+integration variables. In particular the formula does not assume that
+the other middle-cut links are independent after revealing a prefix.
+
+For integer K>=0 define the known polynomial and its Poisson error
+
+ p_K(u)=exp(-6b) sum_(r=0)^K (6b+u)^r/r!,
+ d=Pr{Poisson(12b)>K},        k_d^2=d^2/[4(1-d)].
+
+For -6b<=u<=6b, (1-d)exp(u)<=p_K(u)<=exp(u). Put B_K(y)=int
+p_K(H.y) dW. It is a strictly positive polynomial of degree <=K in
+the current quaternion, depending on the prefix, the coupling and the
+chosen time interval, shared by every test h. For each k allow readings
+p(y_k)/B_K(y_k), with degree <=K and arbitrary measurable coefficients
+in R_(k-1), centered by their true conditional mean given R_(k-1).
+Take the closed span in path L2 of the square-integrable increments.
+The subspaces for different k are orthogonal by the tower property.
+Write R_K(f;n) for the squared norm of the projection of
+f(Y)-P^n f(X) onto their direct sum. On a single fiber there are at most
+sum_(ell=0)^K (ell+1)^2 polynomial coordinates, the number of spherical
+harmonics through degree K on S^3. The dependence on the entire prefix
+is unrestricted; this is not a bound on the total number of parameters.
+
+For every n and every h in the stated space,
+
+ 0<=D_n(f)-R_K(f;n)<=M k_d^2 [d_1(h)+D_n(f)],
+              d_1(h)=||h||^2-||P h||^2.                             (9)
+
+Indeed replace both exponentials in M_k(y) by p_K to obtain an allowed
+rational reading. Its difference from M_k(y) equals a conditional
+covariance of h(Z) with the likelihood ratio p_K(H.y)/exp(H.y),
+divided by the mean of that ratio. A variable in [1-d,1] has variance
+divided by squared mean at most d^2/[4(1-d)], by the elementary
+bounded-range variance inequality. The squared error at R_k is thus
+at most k_d^2 Var(h(Z)|R_k). Centering at the preceding prefix can
+only decrease the integrated squared error. The average conditional
+variance is at most E Var(h(Z)|X)=d_1(h)+D_n(f). Sum over the M
+orthogonal martingale increment errors. This proves (9). Gauge rotations
+transform the prefix together with y and H, with Haar invariant. B_K
+therefore transforms as a scalar on the joint data. The reading space
+is invariant under the gauge group; its orthogonal projection preserves
+gauge singlets.
+
+For epsilon<=1/2, it is enough to take K+1>=24e b and
+K+1>=log_2(2 sqrt(M/epsilon)), by the Poisson Chernoff bound. Then
+M k_d^2<=epsilon. If f is supported on a fixed physical energy band
+[0,E_*], take h=P^(-1)f on that band. Spectral calculus gives
+d_1(h)<=exp(2aE_*)D_n(f); indeed the sharper factor is
+(exp(2aE_*)-1)/(1-exp(-2naE_*)) when E_*>0, by summing the geometric
+series. At n asymptotic to a fixed T/a this sharper factor is O(a).
+Thus the readings recover an arbitrarily large fraction of genuine
+physical-slab loss on the full band, even if the loss is arbitrarily
+small and in any spatial volume. The necessary degree grows only as
+O(b+log M+log(1/epsilon)) and is independent of slab length.
+
+For the actual f_j=P^j f_0, j>=1, take h=f_(j-1). With calibration
+G_(j-1)/G_j<=C the error in (9) is <=epsilon C G_j, uniformly in n
+and j, including late j. Its cross moments against the centered test
+readings can be taken directly on the stationary path with the
+original future insertion f_0(X_(n+j)) in place of f_j(Y), by the
+Markov property. The coefficients can be chosen jointly gauge
+covariantly, or the resulting scalar readings can be gauge-averaged.
+This scheme uses one ordered spatial cut and the distant earlier
+cut X; it does not carry an adjoint vector through n time steps.
+Showing R_K(f_j;n)>=eta G_j at fixed physical na and arbitrarily late
+physical times remains a dynamical lower bound. Equation (9) proves
+that in this scheme a positive fraction of norm loss, if present,
+cannot be hidden by incomplete one-link readings or long-distance
+color transport. The earlier finite global rational dictionary
+(FiniteWilsonReadingsRelativeToAnArbitrarilySmallPhysicalHeatLoss.txt)
+instead uses joint polynomials in all the links; (9) works with just
+the current quaternion at each revelation and a distant initial cut.
+
+In fact three finite physical-time measurements suffice to make (9)
+relative to the ACTUAL loss even when the surviving heat and its
+fractional loss become arbitrarily small. Set delta_j=G_j-G_(j+1).
+For nonzero spectral weight at energies strictly between zero and
+infinity, delta_j is positive and log-convex (use the spectral measure
+of f_0 multiplied by 1-lambda^2, lambda the one-tick transfer value).
+The ratio
+
+ r_j=delta_(j-1)/(G_j-G_(j+n)),    j>=1,
+
+is nonincreasing in j. Its inverse is a sum of n products of successive
+nondecreasing ratios delta_(l+1)/delta_l. For every J>=1 and j>=J+n-1,
+summing numerator and denominator from J through J+n-1 gives
+
+ r_j <= [G_(J-1)-G_(J+n-1)]/[n (G_(J+n-1)-G_(J+2n-1))].           (10)
+
+The denominator estimate uses that G_k-G_(k+n) decreases with k. If
+the three equally spaced positive-clock heats converge after common
+calibration to g0,g1,g2 with g0 finite and g1>g2, the right side is
+<=C/n uniformly once the cutoff is fine. With n asymptotic to T/a,
+equation (9) now implies R_K(f_j;n)/D_n(f_j)>=1-epsilon(1+C/n)
+at EVERY later preparation. The entrance time in (10) is an explicit
+physical clock, independent of any lower bound on the excitation
+energy. In particular this is a relative observation certificate on
+the actual signed source even if its true late loss tends to zero.
+WilsonThreeClockInnovationCalibration.lean checks the block telescoping,
+monotone loss ratios, and cross-multiplied three-clock inequality.
+The conditional Wilson path integrals in this section are analytical.
+
+8. An exact obstruction to inferring a positive rate from (9)-(10)
+
+Here is a compact SU(2)-link comparison with nonstatic calibration at
+every finite physical time and a rigorously zero spectral edge. It
+tests a logical inference using the observation bounds. Its pair action
+differs from the homogeneous Wilson action.
+
+In one finite cell choose k edge-disjoint contractible squares and write
+z_i=Re U_(p_i), S=sum z_i. Under spatial Haar the z_i are independent
+scalar parts of uniform unit quaternions. Put v_+=exp(t S), v_-=exp(-t S)
+and define the nonnegative self-adjoint rank-two transfer
+
+           K=v_+ tensor v_+ + v_- tensor v_-.
+
+It has strictly positive transition density. Let
+A=Z(2t)^k with Z(u)=int exp(u Re q)dq. The Gram matrix of v_+,v_-
+has diagonal A and off-diagonal 1. Its even and odd normalized Haar
+eigenfunctions are h_0=(v_++v_-)/sqrt(2(A+1)) and
+h_1=(v_+-v_-)/sqrt(2(A-1)). On the stationary law h_0^2 dx the
+Doob transfer fixes 1 and has a unit odd mode u=h_1/h_0 of one-tick
+eigenvalue lambda=(A-1)/(A+1); the remaining subspace is killed.
+A single elementary plaquette z_1 is centered, and its coefficient on
+u is c(t)=A m(2t)/sqrt(A^2-1), tending to one as t tends to infinity.
+This follows by integrating z_1(v_+^2-v_-^2). Thus for every j>=1,
+P^j z_1=c(t)lambda^j u exactly.
+
+The open path integral has Perron factors only at its outer endpoints.
+Expand each interior pair kernel in its two positive exponential terms.
+Conditional on these term labels, a middle plaquette contributes
+exp(t(s_-+s_+) z_i), s_-,s_+ in {+1,-1}. Its current link has tilt
+of norm <=2t. Haar integrations over other variables and sums over
+labels preserve the positive mixture required in section 7. Hence
+the SAME uniform relative polynomial measurement bound applies with
+the same 6b cap whenever t<=b.
+
+Let b asymptotic to c_b log(1/a) with c_b>0 and fix k c_b>1. For each
+integer 1<=r<=R(a)=floor(log_2(1/a)) take two independent rotated
+copies of a cell with E_r=2^(-r). Choose t=t_(a,r)>0 by
+Z(2t)^k=coth(a E_r/2). This continuous strictly increasing equation
+has a unique solution. Uniformly on this range t<=b at small a,
+since its right side is O(a^-2) and log Z(2b)=2b+O(log(1+b))
+by integration on a cap about the identity. Then lambda=exp(-a E_r).
+On the product of these cells take the shear-symmetry reading
+sum_r 2^(-r)(z_(1,r)-z_(2,r)), where z is one marked face per copy.
+It changes sign on interchanging the two orientation families and is
+gauge-invariant and center-neutral on contractible loops. The O(log(1/a))
+cells can all be placed inside a fixed physical box; their arrangement
+and couplings do not define a homogeneous spacetime field theory.
+The source is the restriction of a fixed absolutely summable reading
+on the labelled blocks. Spare links can be given independent Haar law.
+
+At times 2aj tending to s>0 the squared heat norm tends exactly to
+
+                   G(s)=2 sum_(r>=1) 4^(-r) exp(-s 2^(-r)).
+
+For each fixed r, c(t_(a,r))->1, and the coefficients are bounded by
+one by Cauchy-Schwarz, so dominated convergence applies. G decreases
+strictly to zero. Its spectral support has infimum zero without a
+vacuum atom, hence G(s+T)/G(s)->1 for every fixed T>0 (tilt the finite
+positive measure by exp(-sE), which concentrates at its infimum).
+Consequently finite-clock calibration, compact gauge-neutral fields,
+Haar link geometry, bounded spherical tilts, positivity, and
+arbitrarily accurate measurement of the complete late slab loss with
+(9)-(10) can coexist with zero physical decay rate. Any proof from
+this construction must use further dynamics of the homogeneous
+Wilson theory. This is not a counterexample to its mass gap.
+
+More explicitly G(s) is bounded above and below by positive constants
+times s^(-2) for s>=2: split the sum at ceil(log_2 s); later terms
+are a geometric tail and the earlier dyadic factors 4^l exp(-c 2^l)
+are summable. Injectivity of the finite-regulator transfer can be
+retained as well. Add a^3 times the normalized tensor product of
+one-link central Wilson convolutions at b to each unnormalized K.
+The new transfer is strictly positive definite. Its two highest
+unperturbed eigenvalues A+1,A-1 differ by 2, and the perturbation
+has norm a^3. The normalized Haar Perron vector therefore changes
+by O(a^3), by projection onto the complement of the old Perron
+vector in its eigenvalue equation. The two normalized transfers
+differ by O(a^3); their j-th powers differ by O(j a^3). Finite
+positive-time limits of the bounded marked face are identical,
+uniformly over the blocks. The sign symmetry keeps the means zero.
+The expanded path weights still have positive mixing coefficients:
+on each adjacent bond choose either term of K or the positive
+electric kernel. Each choice supplies at most b to the current
+link tilt. Unused links can now have independent injective Wilson
+electric transfers. This variant also obeys (9) and (10).
+
+9. A near-identity check on the obstruction
+
+The slow behavior in section 8 need not reside in two opposite center
+sectors. Here is a version in which the measured elementary faces in
+both components have the SAME weak-coupling tangent limit. This concerns
+the edge-disjoint marked plaquettes; the model does not impose the
+full Wilson plaquette law on a spacetime lattice.
+
+Set k=ceil(log(1/a)^3), keep the same E_r and number of cell pairs, and
+let phi_u=exp((u/2)S)/Z(u)^(k/2), of unit Haar norm on each cell.
+Use K=phi_b tensor phi_b + phi_(alpha b) tensor phi_(alpha b) for
+1/2<=alpha<1. The Gram diagonal is 1, with off-diagonal s0 given by
+
+ s0=[Z((1+alpha)b/2)/sqrt(Z(b)Z(alpha b))]^k.
+
+Choose alpha so s0=tanh(a E_r/2). At alpha=1 the overlap is one.
+At alpha=1/2 the one-face overlap tends to
+(2 sqrt(alpha)/(1+alpha))^(3/2)<1, so its k-th power is smaller than
+every target in the range for sufficiently small a. Strict monotonicity
+in alpha follows by differentiating log Z, whose derivative is
+strictly increasing. The even and odd linear combinations now refer
+to the sum and difference of the two emission functions; no center
+flip or additional symmetry on this cell is required. As before the
+eigenvalue ratio is (1-s0)/(1+s0)=exp(-a E_r). All current link tilts
+in the unmarked interior expansion have norm <=b.
+
+In fact (1-alpha)^2 is comparable to log(1/a)/k uniformly in r.
+By Taylor's formula the negative log of the single-face overlap is
+(1-alpha)^2 b^2 (log Z)''(xi)/8 for some alpha b<=xi<=b.
+For large u, u^2(log Z)''(u)->3/2. To check the necessary moments
+directly, the density of w=u(1-Re q) under the tilt u is proportional
+to exp(-w) sqrt(w) sqrt((2-w/u)_+) on [0,2u], giving convergence of
+all fixed moments to Gamma(3/2,1). This proves the assertion and
+alpha->1 uniformly. The stationary density is a positive mixture of
+products at tilts b, alpha b and (1+alpha)b/2. Each marked plaquette
+has bounded moments of b(1-Re q), and on every fixed number of marked
+plaquettes the joint tangent limit is the same independent isotropic
+three-color Gaussian under all three components (use the uniform
+imaginary direction and sqrt(b) sin(theta)). This makes no claim
+about the distinct Maxwell curl covariances of the Wilson model.
+
+Define Q=k^(-1) sum_i b(1-z_i), with means mu_1,mu_alpha under
+phi_b^2,phi_(alpha b)^2, respectively. Their difference in magnitude
+is comparable to 1-alpha by the same variance derivative. Use the
+collective reading F=(2Q-mu_1-mu_alpha)/(mu_1-mu_alpha). Its coefficient
+on h_1/h_0 in the stationary law is exactly 1/sqrt(1-s0^2), by the
+difference of the two component means. The component variances of Q
+are O(1/k) and both endpoint means bound the middle component's mean.
+Thus F has uniformly bounded stationary second moment, including for
+the mixed term, since k(1-alpha)^2 grows. Take the exchange-odd
+difference of F on the two independent orientation copies so their
+means cancel. Use weights 2^(-r) as before. The same calibrated
+positive-time limit 2 sum_r 4^(-r) exp(-s 2^(-r)) follows, now with
+bounded cost for marked plaquette defects in each component and no
+macroscopic contrast in any fixed marked-face marginal. This version
+uses a prescribed cutoff-dependent normalization and growing spatial
+support in lattice units. The O(log(1/a)^4) disjoint squares still fit
+in a bounded physical region. They do not realize the homogeneous
+Wilson magnetic action or its Lorentzian stress field.
+
+10. Keeping the original electric Wilson kernel in a frozen comparison
+
+There is a separate obstruction with the exact electric convolution
+and an exact affine one-link conditional law. This example freezes in
+physical time; sections 8-9 establish the distinct nonstatic test.
+Take k edge-disjoint squares in a finite cell and m=k^(-1)sum_i z_i,
+z_i=Re U_(p_i). The cell magnetic action and transfer are now
+
+ U=(4/k) sum_(i<l)(1-z_i z_l),   w=exp(-b U/2),   K=w C_b w,
+
+where C_b is the product of the ORIGINAL normalized single-link
+electric Wilson convolutions. The only modification is the magnetic
+weight in this cell. A single link belongs to one square, and the
+other z_l do not depend on it. Its complete conditional magnetic tilt
+is <=4b(k-1)/k. The two electric faces bring the total tilt to <=6b,
+exactly the bound in (4). The appropriate link coloring for the full
+independent-set form includes interaction pairs of squares and has
+bounded degree since k is fixed. The prefix construction (9) holds
+with no changes in constants or in degree.
+
+Choose one edge in each square and multiply all the chosen links by
+-1 simultaneously. This involution preserves C_b and U and sends
+m to -m. The strictly positive Haar-normalized Perron vector h is
+invariant under it. The following bound holds for the true Perron
+transfer on odd physical functions of the cell:
+
+ 1-<sgn m,P sgn m>_pi <= poly_k(b) exp(-kb/2).                      (11)
+
+Indeed U/2>=(k-1)(1-m^2) by sum_i z_i^2>=k m^2. Between cuts x,y
+the sum of electric prices is >=k(m_x-m_y)^2/8. To see this, bound
+the difference of scalar traces on one square by the sum of its
+four link chord lengths using a product telescope. Square, apply
+Cauchy-Schwarz, use chord^2=2 times the electric price, and sum over
+disjoint squares. At m_x=s>=0 and m_y=-t<=0 the full exponent cost
+(U(x)+U(y))/2 plus the electric prices is therefore at least k/2:
+4-3s^2-3t^2+2st>=0 on the unit square by concavity and its values
+at the four vertices. The normalized electric kernels have at most
+a factor C sqrt(b)^3 beyond exp[-b(1-x_e.y_e)] per link, for b>=1.
+The Hilbert-Schmidt norm of the crossing kernel is thus at most
+poly_k(b) exp(-kb/2). The Perron eigenvalue stays >=c_k>0:
+test its Rayleigh quotient with the indicator of all links in caps
+of radius b^(-1/2) about the identity. The magnetic half-weight is
+bounded below there, and from the concentric half-radius caps each
+electric link stays inside with probability bounded below. The ratio
+of the two cap-product Haar masses is bounded below at fixed k.
+Dividing the crossing quadratic form on h by its Perron eigenvalue,
+and accounting for the factor two of the sign change, proves (11).
+
+Also |h(x)|<=poly_k(b) w(x) by the one-step eigenvalue equation and
+Cauchy-Schwarz. Thus pi(|m|<=1-delta)->0 for each fixed delta>0,
+and ||m-sgn m||_pi->0. For b asymptotic to c_b log(1/a), choose a
+fixed k with k c_b/2>1. From 1-lambda^n<=n(1-lambda) and (11), the
+normalized heat of sgn m tends to one for n asymptotic to any fixed
+T/a. Contractivity passes this to m. Two rotated independent copies
+give a centered, gauge-invariant, center-neutral exchange-odd reading
+m_1-m_2 with the same normalized heat. It is a polynomial of degree
+one in each used link and a linear combination of actual contractible
+plaquette traces. Thus the true electric Wilson transfer factors, the
+vMF one-link tilt cap and the signed symmetry of an elementary reading
+still permit slow modes under a different finite-range magnetic action.
+The conclusion concerns this modified cell. It supplies no upper
+or lower mass estimate for the genuine homogeneous Wilson action.

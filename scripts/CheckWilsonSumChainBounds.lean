@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonSumChainBounds
+
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.transmission
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.frequency_tail
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.fundamental_channels
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.forced_pair
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.product_baseline
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.update_increment
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.one_color_cost
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.projection_deficit
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.energy_error
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.martingale_budget
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.scalar_moment
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.force_square_estimate
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.three_axes
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.speed_division
+#print axioms UnifiedTheory.Audit.WilsonSumChainBounds.signed_mixture

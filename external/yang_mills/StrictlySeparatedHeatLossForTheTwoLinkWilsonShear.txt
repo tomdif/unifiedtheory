@@ -1,0 +1,159 @@
+Strictly separated-time heat loss for the two-link Wilson shear
+20 November 2026. Original SU(2) Wilson vacuum, finite spatial periods.
+
+1. What changes after the first tick
+
+Let f_x be the centered, cut-local off-diagonal magnetic stress mark (1)
+of TwoIndependentWilsonLinksAndTheContactPartOfShear.txt. Let P be the
+physical stationary Markov transfer at isotropic coefficient b>=1. Work
+on rectangular spatial tori with EACH side >=4. The time circumference
+is sent to infinity at each fixed spatial geometry and coupling. Define
+
+   D_n(f)=<f,P^n(I-P)f>_pi,       f_w=sum_x w_x f_x,
+   sum_x |w_x|^2=1.                                                   (1)
+
+The two-link calculation in the cited note proves D_0(f_w)>=c/(1+b)^2,
+with no spatial volume cost. Its separately centered path component is
+orthogonal to every bounded future reading that omits both selected
+middle links: condition on the complement of the two links. Its own
+positive-time covariance cannot furnish the result below. We supplement
+the D_0 estimate by an inverse half-tick bound on actual Wilson cut
+tests. There are absolute positive constants c,C,q, with q<1, such that
+
+   D_1(f_w)>=c/(1+b)^4                       for ALL profiles w,
+   D_n(f_x)>=c q^n/(1+b)^2                  for a single local anchor. (2)
+
+The first line includes every exact momentum (use weights of modulus
+one over the square root of spatial volume). All constants in (2) are
+independent of b and the three spatial periods. These are lower bounds
+on differences of genuine distinct-time correlations when n>=1. The
+number of ticks matters: (2) supplies no fixed-positive-physical-time
+lower fraction of the shear heat remaining after a late preparation.
+
+2. Finite range of the inverse-minus-forward form for disjoint cut readings
+
+Use the raw temporal gauge representation K=w C w, the positive magnetic
+half-weight w, the product C of normalized single-link kinetic convolutions,
+the unit Haar-norm positive Perron function h and its eigenvalue lambda.
+Put l=w h (a real function) and pi=h^2 dx. The symbol w in this section
+denotes the half-weight, not the spatial profile. C l=lambda h/w. The
+restriction to gauge-invariant functions is the physical transfer. For
+a bounded cut multiplication test A in the inverse form domain, the
+identity in HeatPreparedWilsonCasimirTestsAndPlaquetteScore.txt section 2
+in polarized form is
+
+  <P^(-1/2)A,P^(-1/2)B>_pi
+     =lambda^(-1)<C^(-1/2) A C l,C^(-1/2) B C l>_Haar.              (3)
+
+All inverse expressions with P here are quadratic forms. At fixed b
+and volume, every fixed finite-degree link polynomial satisfies (3).
+One way to justify the domains is to truncate l to finite Peter-Weyl
+spins. Multiplication by a test of fixed linkwise degree shifts each
+involved integer spin label by only finitely many steps. For such shifts
+the ratio of single-link multipliers c_j/c_j' grows at most polynomially
+in j at fixed b, by the Bessel recurrence c_j/c_(j+1)<=1+2(j+2)/b.
+The multipliers themselves decay faster than polynomially at fixed b.
+Hence c_j/sqrt(c_j') is bounded on the connected pairs. Applying this
+on the finite set of links, with finitely many target spin shifts per
+input, shows C^(-1/2) A C is bounded at fixed regulator. The truncated
+expressions in (3) therefore converge, consistently with the closed
+inverse form. Uniform spin-cost estimates used below are stronger and
+are stated separately.
+
+If A and B depend on DISJOINT sets of cut links, there is an exact identity
+
+             <P^(-1/2)A,P^(-1/2)B>_pi = <A,P B>_pi.                 (4)
+
+On finite spin inputs, tensor factorization on the two supports and the
+untouched links gives C bar(A) C^(-1) B C = B C bar(A). Indeed conjugating
+bar(A) by C uses only the C-factors on A's own support, and their inverses
+can be canceled through B. Use this equality inside (3) before removing
+the truncations; an inverse C has not been applied to an arbitrary Haar
+function. The resulting matrix element is lambda^(-1)<l,B C bar(A)l>.
+The real l and the real symmetric kinetic kernel permit exchange of its
+two arguments; the result is <A,P B> in stationary coordinates, with
+complex conjugation on A. Subtracting means preserves disjointness.
+
+For any family of translations A_x of a fixed-support bounded polynomial,
+the Gram matrix of the positive form P^(-1)-P is therefore zero except
+at overlapping link supports. Each translate overlaps at most a fixed
+number of others, including on the stated periodic tori. If the one-site
+inverse norms are bounded by C_A, matrix Cauchy-Schwarz and the row bound
+give <A_w,(P^(-1)-P)A_w>_pi<=C' C_A^2 for every unit spatial profile.
+The bound is on the difference form; the forward Gram itself may have
+long-range entries.
+
+3. A separated-time result at every momentum
+
+For any test with finite inverse half-tick norm, its transfer spectral
+measure mu_f on (0,1] gives, by Cauchy-Schwarz,
+
+  D_0(f)^2 <= D_1(f) int (1-z)/z dmu_f(z)
+           <= D_1(f) <f,(P^(-1)-P)f>_pi.                            (5)
+
+The local inverse estimate in HeatPreparedWilsonCasimirTestsAndPlaquetteScore.txt,
+section 2, states that any bounded gauge-invariant polynomial on at most
+M fixed links with degree per link <=ceil(sqrt(b)) has inverse half-tick
+norm <=C_M times its supremum norm, uniformly in spatial volume and b>=1.
+In that estimate degree l is twice the spin. The one-link exponential spin
+moment in its proof applies to the actual Perron boundary. Our f_x is
+bounded with fixed support and fixed degree. Thus the estimate applies
+for all large b. On a bounded interval of b>=1 the same proof uses a
+fixed larger spin-bin width, or the finite-spin-shift recurrence with a
+fixed number of extra shifts and its uniform exponential moment. This
+changes only the numerical constant. Apply the finite-range Gram bound
+to f_w, then combine (5) with the original D_0 lower bound. This proves
+the first line of (2). In fact Jensen in the probability proportional to
+(1-z)dmu_f gives D_n(f_w)>=D_0(f_w)[D_0(f_w)/C]^n for n>=1.
+
+4. Recovering the full thermal scale for a local anchor
+
+The moment input is E_pi exp[b(1-Re U_p)/8]<=C for a single original
+spatial plaquette. It holds for all spatial periods here. The appendix
+to NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt, (5) and (6),
+bounds the log of this moment by C+C log(2+b)/T on rectangular tori
+with time circumference T, with absolute constants independent of all
+periods. Take T to infinity at fixed b and finite spatial periods. Hence
+the angle theta in [0,pi] of each plaquette obeys E_pi (sqrt(b)theta)^8
+<=C, using theta^2<=C(1-cos theta). Only finitely many such one-face
+moments and Holder are needed; the faces need not be independent.
+
+Set g=b f_x. The stress mark is an average of two transported products
+of imaginary plaquette vectors. Its factors in g are sqrt(b) Im U_p.
+Consequently ||g||_pi<=M with an absolute M, also after centering.
+The input D_0(f_x) gives D_0(g)>=d>0 uniformly for b>=1.
+
+Fix a small positive delta and, for b>=4/delta^2, set k=floor(delta sqrt(b)).
+Replace every sqrt(b) Im U_p in g by (sqrt(b)/k) Im(U_p^k), retaining the
+original parallel transport between the two faces. Center the resulting
+real gauge-invariant multiplication test g_delta in pi. On each axis of
+a quaternion the scalar replacement is sin(k theta)/k in place of sin theta.
+Their difference is bounded by C k^2 theta^3 by the sine Taylor remainder.
+Both scaled factors have size at most sqrt(b)theta. Holder and the eighth
+angle moments bound the L2 error in each product by C delta^2, since its
+error is at most C delta^2 times a sum of products with angular degrees
+3 and 1. Centering decreases the L2 error. Thus
+
+        ||g-g_delta||_pi<=C delta^2,        ||g_delta||_infty<=C/delta^2.
+
+The new test still uses only a fixed number of links and has degree at
+most 2k+2 per link, counting both extra transporter factors even if they
+coincide with a plaquette edge. For small fixed delta and sufficiently
+large b this is <=ceil(sqrt(b)). The local inverse estimate of section 3
+therefore puts g_delta in the P^(-1/2) form domain with norm <=C(delta).
+
+Choose delta once so that C delta^2 M<=d/2. Then
+
+       |<g_delta,(I-P)g>_pi| >= D_0(g)-C delta^2 M >=d/2.
+
+By spectral Cauchy-Schwarz the square of this pairing is at most
+D_1(g) ||P^(-1/2)(I-P)^(1/2)g_delta||^2 <=C(delta)^2 D_1(g).
+This proves D_1(g)>=d_1>0, and on the remaining bounded b interval the
+first estimate of (2) gives the same after adjusting d_1. Jensen in
+(1-z)dmu_g/D_0(g) now gives D_n(g)>=D_0(g)[D_1(g)/D_0(g)]^n, with
+D_0(g)<=M^2. This proves the second assertion of (2). It also implies
+mu_g([alpha,1-alpha])>=2d_1 at alpha=d_1/(2M^2): z(1-z)<=alpha outside
+the interval and <=1/4 everywhere. These intermediate transfer modes
+have energy of order 1/a in physical units. The estimate involves the
+actual g in all positive-time quantities. The auxiliary polynomial is
+used only for its one inverse half-tick and never replaces the source.

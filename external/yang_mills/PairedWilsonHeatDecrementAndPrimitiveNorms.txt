@@ -1,0 +1,118 @@
+Paired physical Wilson heat loss and a lower bound from the primitive norm
+18 November 2026. Analytical results at the matched period and in the
+ordered fixed-source limit. No physical mass gap is assumed.
+
+1. Pairing the occupied primitive with its adjoint
+
+Let T be the Perron-normalized positive physical Wilson transfer,
+S=Tr(T^(2L)), and ||.|| denote the Hilbert--Schmidt norm at this
+cutoff. A buffered source on the positive half has A=T^l C T^r,
+where C is the bounded occupied part, l>=1, and L includes both
+empty buffers and the primitive's width. Reflect and complex conjugate
+just the occupied part, keeping the same placement, to obtain
+A_s=T^l C^* T^r.
+Choose integer d>=1 and D=r-l>d. Translating either source by d
+ticks moves d powers of T from the right to the left. Denote its
+signed heat decrement by H_d(A)=(||A||^2-||A_translated||^2)/S.
+
+Write B=T^l C T^l, so A=B T^D and A_s=B^* T^D. Expansion in
+T e_i=lambda_i e_i gives
+
+ S[H_d(A)+H_d(A_s)]
+        = Re <[T^(2d),B],[T^(2(D-d)),B]>_HS.                      (1)
+
+Indeed the coefficient of |B_ij|^2 is
+(x^(2d)-y^(2d))(x^(2(D-d))-y^(2(D-d))), x=lambda_i, y=lambda_j.
+Both factors have the same sign. To obtain an exact sum of positive
+norms on the ORIGINAL circle set g=gcd(d,D-d), u=d/g, v=(D-d)/g.
+Geometric summation of the two factors gives
+
+ S[H_d(A)+H_d(A_s)] =
+   sum_(p=0)^(u-1) sum_(q=0)^(v-1)
+   ||T^(g(u+v-2-p-q)) [T^(2g),B] T^(g(p+q))||^2.                (2)
+
+Each source inside the norm is the difference between two placements
+of B of total length L. All its powers are nonnegative. When D is a
+multiple of d the terms move by 2d ticks. On other grids 2g can be
+microscopic. Formula (1) still measures the d-tick decrement.
+
+For an unordered energy pair write omega=a|E_i-E_j|. Relative to
+its contribution to ||A||^2+||A_s||^2, the decrement weight is
+
+ (1-exp(-2d omega))(1-exp(-2(D-d)omega))/(1+exp(-2D omega)).      (3)
+
+This holds even for a nonsymmetric primitive: the sum uses
+|C_ij|^2+|C_ji|^2 on the unordered pair. Its discrepancy from
+1-exp(-2d omega) lies between zero and 2d/[e(D-d)], since it is
+at most 4d omega exp(-2(D-d)omega). Thus normalized paired tests
+recover the positive absolute-frequency filter with O(t/P) error
+for a fixed physical clock t=ad and near placement as P=2La grows.
+This error uses the same total norm, even for unequal norms of the
+two source orientations. The exact sums require no lower spectral
+threshold for the original Wilson transfer.
+
+On the fixed centered physical core a common lower bound for this
+paired decrement at one physical clock would suffice. Include every
+finite common heat translate of each tested pair. The two ordered
+limiting Grams at translate s add as the integral of exp(-2sE)
+against the sum of their nonnegative measures. If either source
+has weight below m, the normalized sum, as s increases, concentrates
+at the bottom of this combined support. This follows by separating
+any two thresholds above its infimum and bounding their exponential
+ratio. The normalized decrement then tends to 1-exp(-2t inf(supp)).
+Hence a common lower bound 1-exp(-2tm) on all those translated,
+normalized pairs excludes energies below m in every tested source
+when its vacuum component has been removed. The ordinary dense
+time-difference core removes that component in both orientations.
+
+2. A lower bound at fixed near placement on genuine time differences
+
+Let G be a primitive with A_G=T^l C T^r, and form the actual source
+F=(1-tau_k)^n G using n>=1 integer forward differences at k>=1
+ticks. Put M=||A_G||^2/S, N=||A_F||^2/S, M_s=||T^l C^* T^r||^2/S.
+Assume M>0, D=r-l>d+nk and enough empty ticks for all shifts.
+For c=min(1,2d/k) define
+
+ epsilon_0 = [nk/(e(D-nk))]^(2n) M_s ,
+ epsilon_1 = 4d k^(2n) [(2n+1)/(2e(D-d-nk))]^(2n+1) M_s .
+
+Then, with (x)_+=max(0,x), the signed loss itself satisfies
+
+ H_d(A_F) >= c (N-epsilon_0)_+^(1+1/(2n))/M^(1/(2n))-epsilon_1. (4)
+
+For positive differences omega=a(E_i-E_j)>0 the difference source
+has spectral weight z^(2n) times its primitive weight |(A_G)_ij|^2/S,
+where z=1-exp(-k omega). The loss factor 1-exp(-2d omega) is at
+least c z. Holder's inequality bounds the integral of z^(2n+1)
+below by the (1+1/(2n))-th power of the positive-difference weight
+of F divided by M^(1/(2n)). The equal-energy weight of F vanishes.
+For the reverse pair |(A_G)_ji|^2 equals exp(-2D omega) times
+|(T^l C^* T^r)_ij|^2. Thus the negative-difference weight is at
+most epsilon_0, by exp(k omega)-1<=k omega exp(k omega) and scalar
+maximization. Its contribution in absolute magnitude to the signed
+loss is at most epsilon_1 using exp(2d omega)-1<=2d omega exp(2d omega)
+(the displayed bound retains the larger constant 4 from the
+absolute-frequency comparison). This proves (4). The conditional
+orientation observable of OneSidedWilsonBridgeDefectsAndSignedClockCancellation.txt,
+equation (9), has the same lower bound with an additional subtraction
+of 2 q^(2d)||F||_infinity^2 on the fine tail.
+
+In the ordered limits with fixed positive physical delta=lim ak and
+t=lim ad, the buffered reflected primitive has bounded normalized
+Gram, both epsilons vanish, and every fixed calibrated source has
+polynomial bare supremum. For ||[F]||>0 one concludes
+
+ 1-||exp(-tH)[F]||^2/||[F]||^2
+        >= min(1,2t/delta) (||[F]||/||[G]||)^(1/n).              (5)
+
+Alternatively (5) follows directly by Holder under the continuum
+spectral measure of [G]. Formula (4) pays the finite-period signed
+and conditional losses before that continuum argument. The lower
+bound is uniform on families of fixed difference order with bounded
+primitive-to-source norm ratio. Iterating it at arbitrarily large
+physical times requires that bound for subsequent heat translates.
+The available construction supplies no such common bound on the
+centered low-energy sector.
+
+For the finite-dimensional algebraic checks, from the repository root run
+python3 scripts/probe_yang_mills_paired_heat_decrement.py.

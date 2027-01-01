@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonInnovationChecks
+
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.stopping_step
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.stopping_sequence
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.erase_both
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.innovation
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.transfer_bound
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.moving_pin
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.positive_root
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.root_threshold
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.growth
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.iter_lower
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.vanishing
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.moving_vanish
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.average_vanish
+#print axioms UnifiedTheory.Audit.WilsonInnovationChecks.example_thresholds

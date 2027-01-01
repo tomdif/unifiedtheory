@@ -1,0 +1,269 @@
+An oriented adjoint plaquette on a physical Wilson line
+20 November 2026
+
+1. A conditional bound for the full group-valued observable
+
+Consider the four-dimensional homogeneous SU(2) Wilson measure with
+weight proportional to exp(b sum_p Re U_p), Re meaning half trace.
+Use a nondegenerate hypercubic lattice with sides at least four. Fix
+every link except the four boundary links of a face p, each oriented
+in the direction of traversal of p. For any exterior the conditional
+law of Ad(U_p) dominates
+
+   eta_b times probability Haar on SO(3),
+   eta_b=exp(-kappa b),
+   kappa=1+20(1-cos(pi/8))=2.522409349... .                           (1)
+
+The exponential coefficient kappa is optimal uniformly in the exterior
+for this four-link conditioning. The bound applies to every measurable
+set of full rotations, including the axes. It is covariant under
+conjugation by arbitrary transports retained in the exterior.
+
+In fact the conditional densities rho of any two adjoint values satisfy
+rho(Ad V)>=exp(-kappa b)rho(Ad U). There is one central face and
+twenty other incident faces. Each of the twenty depends real-linearly
+on one private quaternion or its inverse. Write Z(U) for the
+unnormalized density on the fiber of the oriented SU(2) product U.
+For private edges q_i the partial products h_i=q_1 ... q_i have
+product Haar under the prior Haar measure. On the U fiber h_4=U,
+and h_1,h_2,h_3 are independent Haar under its prior. Choose the lift
+V for which V U^(-1)=exp(theta n), 0<=theta<=pi/2, n unit imaginary.
+For theta=0 the target adjoint value already equals the original.
+
+Put a_1=theta/4, a_2=(pi-theta)/4. From ANY point on the U fiber
+consider the two maps h_i -> exp(i t n) h_i, with t=a_1 or -a_2;
+i is the integer edge index. These maps reach the fibers V and -V.
+They translate each of the three free partial products by a fixed
+group element. Thus they preserve the fiber Haar measures exactly.
+Each changed link is h_(i-1)^(-1) exp(t n) h_(i-1) q_i, with h_0=1.
+Its two new values are rotations in the same two-plane by a_1,-a_2.
+Use averaging weights l=sin(a_2)/(sin(a_1)+sin(a_2)) and 1-l.
+All twenty exterior sine terms cancel. The averaged cosine is
+sin(pi/4)/(sin(a_1)+sin(a_2))>=cos(pi/8), so the mean score loss on
+these faces is <=20(1-cos(pi/8)), regardless of the original signs.
+
+Let u=Re U, z=Re(nU), u²+z²<=1. The mean central score loss is
+u-w Re V with w=2l-1, Re V=u cos(theta)+z sin(theta). Here
+0<=w<=cos(theta). Indeed for s=pi/2-theta, w=cot(pi/8)tan(s/4).
+The ratio w/sin(s)=cot(pi/8)/[4cos²(s/4)cos(s/2)] is at most one
+on [0,pi/2] by monotonicity and its endpoint value. Consequently
+u-w Re V<=sqrt(1-2w cos(theta)+w²)<=1. The total mean score loss
+is <=kappa. Convexity of the exponential and the fiber-preserving
+maps now give
+ l Z(V)+(1-l)Z(-V) >= exp(-kappa b) Z(U).
+Apply the same maps to the fiber -U with nearest lift -V, which
+uses identical weights, and add. This proves the claimed ratio for
+the adjoint density, proportional to Z(U)+Z(-U). Integrating the
+right-hand side over its initial adjoint argument proves (1).
+No Laplace approximation or independence of the exterior staples
+is used for the lower bound.
+
+For sharpness set the entire exterior equal to the identity, so each
+of the four links carries five identity staples. The unconstrained
+maximizer has all links equal to identity. A target which is a rotation
+by pi in SO(3) has either lift at SU(2) angle pi/2. Write t_i for
+the four link distances from identity. The product distance is at
+most their sum. The minimum of sum(1-cos t_i) under sum t_i>=pi/2 is
+4(1-cos(pi/8)). To see this decrease the angles to sum pi/2 and
+apply convexity on [0,pi/2]. Four equal coaxial angles attain the
+constraint and the cost. The central face adds price one. The compact
+Laplace principle on each fixed target fiber and on the full group
+then gives limiting negative logarithmic density per b exactly kappa.
+The conditional density is continuous in targets and pins. This
+also controls attempts to improve the uniform rate in an almost
+everywhere lower bound.
+
+2. All rotations in each fixed physical line segment
+
+One concrete layout uses separated spatial 23-plaquettes at sites
+(j,0,0) on a line in direction 1, with j in a regularly spaced
+sublattice, say every third site. Root them using the direction-1
+links on that line. The roots, their transports, and both complete
+time slices adjacent to the marked middle slice can all be retained
+while deleting the four private links of each target. No action face
+meets two sets of private links. The conditional laws factor given the
+common complement. The bounds also hold given any coarser exterior
+by conditioning first on this full complement. In a fixed positive
+physical length L there are M comparable to L/a such faces.
+
+Use distance on SO(3) induced by the smaller SU(2) lift distance.
+For 0<epsilon<=1 choose an epsilon/2 net of at most C epsilon^(-3)
+points using compact three-dimensional Haar ball volume. By (1) the
+conditional probability that the M transported holonomies fail to be
+an epsilon-net is at most
+  P_bad <= C epsilon^(-3) exp[-c M eta_b epsilon³].                   (2)
+One common fixed rotation of the root conjugates the entire data set
+and preserves its covering property. A target chosen after seeing
+the data also has a nearby representative on the covering event.
+Under b/log(1/a) -> c_G=11/(3pi²), (2) is smaller than any power of a
+at epsilon=a^p whenever
+  0<p<(1-c_G kappa)/3=0.020965721... .
+In particular every open set of oriented adjoint holonomies is hit
+in each fixed physical line segment with overwhelming probability;
+individual spatial elementary faces still typically have small action.
+A union over polynomially many specified rows, segments and times
+preserves this conclusion.
+
+There is also a simultaneous color-vector estimate. Choose disjoint
+fixed small target balls about the rotations by pi around two
+orthogonal axes in the transported frame. A binomial lower-tail
+bound for the product conditional laws gives at least cM eta_b hits
+in EACH ball except with probability <=C exp(-c M eta_b). For any
+common vector v in R³ the two central rotations give a sum of squared
+displacements >=4|v|². Continuity preserves a uniform positive bound
+for any pair in the two balls. Pairing enough hits therefore yields
+  sum_i |(Ad U_i^root - I)v|² >= c M eta_b |v|²
+for all v simultaneously, also for field-dependent v common to the
+row after transport. The proof does not replace an arbitrary gradient
+varying from link to link by such a common vector.
+
+These statements hold in operator norm on physical low energy bands.
+Let K be the true gauge-integrated transfer, P=K/lambda_0, and A the
+bad middle-slice event in (2) or the invariant failure of the vector
+inequality. In K 1_A K at fixed endpoints the middle slice carries
+the full Wilson spatial weight. Condition also on the temporal links
+and all retained middle links. The same bound gives pointwise
+  0<=(K 1_A K)(x,y)<=P_bad K²(x,y).
+Consequently ||P 1_A P||<=P_bad by domination of kernels applied to
+absolute endpoint vectors. If Pi_E is the spectral projection of P
+onto [exp(-aE),1], positivity and inversion on this subspace give
+  ||1_A Pi_E||² <= exp(2aE) P_bad.
+This does not require a gap at any regulator. For the vector criterion
+use the gauge-invariant event that the corresponding smallest Gram
+eigenvalue is too small. A choice of reference axes was used only
+to upper-bound the probability of this event.
+
+3. An actual rate for single-record heat loss
+
+To read oriented color as a scalar gauge-invariant observable one
+may specify a measurable color frame at the base computed from retained
+links on the same cut, e.g. from two nonparallel exterior loop axes.
+Use the frame only where defined (the degeneracy is Haar-null for
+nondegenerate loops at finite regulator). Consider a deterministic
+square-integrable function f of the single measured SO(3) variable
+in these coordinates. Conditional on the full four-link exterior,
+the law still dominates eta_b times Haar. Its stationary
+density is obtained by averaging these same conditionals. The density
+ratio permits a stronger conclusion than charging a maximum marginal
+density. Put R=exp(kappa b). The kernel from the exterior w to the
+single framed value v has cross-ratio <=R² by (1)'s pointwise ratio;
+reversing the kernel under the true joint law leaves the cross-ratio
+unchanged. Each direction therefore has total-variation row diameter
+<=t=(R-1)/(R+1). For detail, any two normalized rows have a likelihood
+ratio with extrema l,u satisfying l<=1<=u and u/l<=R². The secant
+bound on its absolute deviation from one gives TV<=(1-l)(u-1)/(u-l);
+maximization over l,u gives t. The same proof works with essential
+extrema and the true marginal reference on the exterior.
+
+Composing the two conditional expectation kernels gives a positive
+self-adjoint Markov operator on functions of v. Its n-th power contracts
+oscillation by t^(2n). For a bounded real centered f this bounds its
+n-th quadratic moment in absolute value by
+||f||_1 osc(f) t^(2n). The spectral theorem and density then give
+centered L² operator norm <=t² (and the complex version follows by
+splitting real and imaginary parts). The first quadratic form is the
+squared norm of E[f(v)|w]. Thus for the stationary Perron Markov
+transfer P_M and centered f one has
+  ||f||²-||P_M f||² >= [4R/(R+1)²] ||f||².                           (3)
+Indeed the left side is E Var(f(X_0)|X_1), which dominates the
+mean conditional variance after revealing the full four-link exterior.
+On the stated trajectory the loss in (3) divided by a diverges.
+This covers every nonlinear function of this one oriented plaquette,
+including when the retained frame is distant. It supplies no such
+lower bound for a function depending separately on the rest of the
+observed cut.
+
+The particular unproved step in using (3) to prove a mass gap is its
+extension to the actual iterates P_M^n f, uniformly at late times and
+after taking the continuum limit. The subspace of functions of one
+framed plaquette has no established invariance under P_M. The norm
+estimate excludes a vector supported entirely in a too-slow band
+within this observation class; by itself it allows a nonzero slow
+component in that same vector.
+
+4. Can full physical-line coverage alone control late-time neutral heat?
+
+The answer is negative for the class of positive spatially varying
+Wilson actions. In ElectricTwistCurvatureAndLocalizedWilsonPlaquetteDefects.txt
+choose the ordinary coupling b=c_G log q, a=1/q. In each spatial slice
+only O(log q) selected spatial links carry temporal couplings greater
+than b. Some magnetic couplings are smaller than b. Every line segment
+of a fixed positive physical length used in section 2 retains a
+positive-density packing after deleting all faces incident to those
+exceptional links. The count excludes at most O(log q) faces even
+in a segment containing every such link. For each remaining four-edge
+block all 21 incident couplings lie in [0,b]. The fieldwise proof of
+(1) applies verbatim to unequal coefficients: all outer sine terms
+still cancel, their total score is at most 20b, and the central mean
+loss is at most its own coefficient <=b. Hence the physical-line
+coverage and the uniform low-band statement of section 2 hold for
+this family as well, for every prescribed line with the stated framing.
+
+Nevertheless that note constructs a bounded center-neutral operator
+supported inside one fixed physical spatial ball, with limiting
+connected heat
+    G(T)=sum_(j>=1) 2^(-j) exp[-2^(-j)T].
+It has mass edge zero. Its positive spectral weights arise from
+near-isolated contractible plaquettes; all couplings are strictly
+positive before the limit. This shows that full angular coverage on
+every physical line, its band-uniform version, and small electric
+center-twist deficits together are compatible with a neutral spectrum
+accumulating at zero. The spatially varying actions are a test of
+these estimates as sufficient hypotheses, not of the homogeneous
+Wilson mass gap. The latter still requires control of the propagation
+of a source through its full interacting exterior.
+
+5. What two routes to the same probes carry across arbitrary times
+
+There is a direct test in the ORIGINAL homogeneous theory of the
+attempt to multiply the one-record contraction over several framed
+observations. Take two fixed spatial paths l,r from one root to the same
+junction, disjoint from the private probe edges. They can, for example,
+be the two sides of a prescribed rectangular circuit. From the junction
+use identical retained stems s_j for the disjoint probe faces j.
+Record their adjoint plaquettes transported along l s_j and r s_j.
+Call the two arrays X_j,Y_j in the root coordinates. Only the arrays
+modulo joint root conjugation are needed below. The two paths themselves
+need not be disclosed as separate observables. The actual Wilson
+holonomy H=Ad(U_r U_l^(-1)) satisfies
+                   Y_j=H X_j H^(-1)     for every j.
+
+For X in SO(3) let v(X) be the axial vector of (X-X^T)/2. Thus
+v(HXH^(-1))=H v(X). Choose indices i,j maximizing
+|v(X_i) cross v(X_j)|, breaking ties by first index. On the event
+that two small fixed balls around the rotations by pi/2 about two
+orthogonal axes have been hit, this maximum is >=1/2. By (1)-(2)
+the gauge-invariant event that the maximum is <1/2 has probability
+at most C exp(-c M exp(-kappa b)), also in the endpoint kernel and
+physical energy band forms. Put
+   D=[v(X_i), v(X_j), v(X_i) cross v(X_j)]
+and define D' using the same indices and the Y readings. Exactly
+D'=HD. Its determinant is |v(X_i) cross v(X_j)|². On the good event
+the inverse of D is bounded by an absolute constant, so D'D^(-1)
+recovers H itself, or its conjugacy class under the root quotient.
+An O(epsilon) uniform error in the two input arrays gives O(epsilon)
+error in H for sufficiently small epsilon. Indeed a maximizing pair
+chosen with the perturbed data still has its true cross product
+bounded below, and matrix inversion there has a uniform bound.
+
+In fact two separate probe faces alone give exact *measurable*
+recovery almost surely at every finite b: their conditional joint
+law is absolutely continuous in SO(3)², so their axial vectors are
+nonzero and nonparallel almost surely. The large physical line
+makes this inversion uniformly well-conditioned with the stated
+error probability. Truncating the recovered trace to [-1,3] and
+putting it equal to zero on failure gives a bounded estimator of
+Tr H. Its connected two-time covariance differs from the true
+connected Wilson adjoint-loop covariance by at most C P_bad at ALL
+separations, by expanding the product and subtracting the means.
+The raw two-probe a.s. estimator gives exact equality. Similar
+recovery holds for each member of a finite collection of circuits.
+
+Thus an arbitrary spatial adjoint Wilson loop can be observed in a
+joint family of individually refreshed plaquettes. Both paths in this
+example are fixed in advance and independent of the gauge field.
+The obstruction is the Wilson transport shared between the readings.
+Proving the single-record inequality (3) repeatedly, without control
+of the relative paths, yields no upper bound for the connected loop
+heat at late time. This addresses a specific proposed iteration in the
+homogeneous model without changing any coupling.

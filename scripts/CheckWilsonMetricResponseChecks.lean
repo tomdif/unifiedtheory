@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonMetricResponseChecks
+
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.cross_split
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.add_precision
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.margin_remaining
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.normalized_defect
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.geometric_rate
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.accumulated_error
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.telescoped_metric
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.normalized_product
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.extension_lower
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.extension_upper
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.reserve_for_residual
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.dual_cost
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.amplified_cost
+#print axioms UnifiedTheory.Audit.WilsonMetricResponseChecks.combined_dual_bound

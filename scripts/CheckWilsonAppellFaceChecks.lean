@@ -1,0 +1,14 @@
+import UnifiedTheory.Audit.WilsonAppellFaceChecks
+
+#print axioms UnifiedTheory.Audit.WilsonAppellFaceChecks.centered_quadratic
+#print axioms UnifiedTheory.Audit.WilsonAppellFaceChecks.lower_to_upper
+#print axioms UnifiedTheory.Audit.WilsonAppellFaceChecks.covariance_sandwich
+#print axioms UnifiedTheory.Audit.WilsonAppellFaceChecks.reflection_pair
+#print axioms UnifiedTheory.Audit.WilsonAppellFaceChecks.geometric_product
+#print axioms UnifiedTheory.Audit.WilsonAppellFaceChecks.kernel_positive
+#print axioms UnifiedTheory.Audit.WilsonAppellFaceChecks.kernel_floor
+#print axioms UnifiedTheory.Audit.WilsonAppellFaceChecks.contact_cost
+#print axioms UnifiedTheory.Audit.WilsonAppellFaceChecks.even_bound
+#print axioms UnifiedTheory.Audit.WilsonAppellFaceChecks.odd_bound
+#print axioms UnifiedTheory.Audit.WilsonAppellFaceChecks.join_band
+#print axioms UnifiedTheory.Audit.WilsonAppellFaceChecks.array_count

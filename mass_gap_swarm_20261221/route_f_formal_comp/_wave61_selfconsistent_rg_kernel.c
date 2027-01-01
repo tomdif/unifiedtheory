@@ -1,0 +1,1004 @@
+/*
+ * _wave59_3step_rg_polymer_kernel.c
+ *
+ * Wave 59 Mechanism Discovery Lab — Experiment 2 (Millennium Weak-Coupling Bridge Lab):
+ *   3-Step (16^4 -> 8^4 -> 4^4 -> 2^4) RG Trajectory, Non-Local SD Decay, Large-Field
+ *   Polymer Stability & Pin-Conditioned Fiber Variance Ratio on #187-#189
+ *   79-path sym27_plane_pin(12, 16/3) across b in {3.0, 4.0, 6.0}
+ *   for 4D SU(2) (grp=0) vs KT-1 U(1) (grp=1, ordered) vs KT-2 TRUE O(2) (grp=2, ordered)!
+ *
+ *   14-Operator Schwinger-Dyson Basis at j=1 (8^4) and j=2 (4^4):
+ *     0: 1x1_sp    1: 1x1_tm    2: adj_sp   3: adj_tm
+ *     4: rect_sp   5: rect_tm   6: Lbent    7: chair
+ *     8: sq_2x2    9: j3_1x1   10: rect_1x3 (8-link planar 1x3, 24/link)
+ *    11: nl_d1     (distant parallel 2-plaq defect (1-s(P1))(1-s(P2)), Manhattan d=1)
+ *    12: nl_d2     (distant parallel 2-plaq defect, Manhattan d=2)
+ *    13: nl_d3     (distant parallel 2-plaq defect, Manhattan d=3)
+ *
+ *   Strictly inside mass_gap_swarm_20261221/route_f_formal_comp/.
+ *   Compile:
+ *     clang -O3 -march=native -shared -fPIC -Wall -Wextra -Werror \
+ *       _wave59_3step_rg_polymer_kernel.c -lm -o _wave59_3step_rg_polymer_kernel.so
+ */
+
+#include <math.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
+typedef struct { uint64_t s[4]; } rng_t;
+
+static inline uint64_t rotl64(const uint64_t x, int k) { return (x << k) | (x >> (64 - k)); }
+static inline uint64_t splitmix64(uint64_t *x) {
+    uint64_t z = (*x += 0x9e3779b97f4a7c15ULL);
+    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;
+    z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;
+    return z ^ (z >> 31);
+}
+static void rng_seed(rng_t *rng, uint64_t seed) {
+    uint64_t x = seed;
+    for (int i = 0; i < 4; i++) rng->s[i] = splitmix64(&x);
+}
+static inline uint64_t rng_next(rng_t *rng) {
+    const uint64_t res = rotl64(rng->s[1] * 5ULL, 7) * 9ULL;
+    const uint64_t t = rng->s[1] << 17;
+    rng->s[2] ^= rng->s[0]; rng->s[3] ^= rng->s[1];
+    rng->s[1] ^= rng->s[2]; rng->s[0] ^= rng->s[3];
+    rng->s[2] ^= t; rng->s[3] = rotl64(rng->s[3], 45);
+    return res;
+}
+static inline double rng_uniform(rng_t *rng) { return (double)(rng_next(rng) >> 11) * (1.0 / 9007199254740992.0); }
+static inline double rng_u01_open(rng_t *rng) { double u = rng_uniform(rng); return (u < 1e-16) ? 1e-16 : u; }
+
+static double bessel_i0_scaled(double x) {
+    if (x < 0.0) x = -x;
+    if (x < 12.0) {
+        double term = 1.0, sum = 1.0, halfx2 = 0.25 * x * x;
+        for (int k = 1; k <= 40; k++) { term *= halfx2 / ((double)k * (double)k); sum += term; if (term < 1e-16 * sum) break; }
+        return sum * exp(-x);
+    }
+    double inv_x = 1.0 / x, c = 1.0 / sqrt(2.0 * M_PI * x), p = 1.0, t = 1.0;
+    for (int k = 1; k <= 14; k++) { double m = 2.0*k - 1.0; t *= (m*m)*inv_x / (8.0*k); p += t; }
+    return c * p;
+}
+static inline double wrap_pi(double a) {
+    a = fmod(a + M_PI, 2.0 * M_PI);
+    if (a < 0.0) a += 2.0 * M_PI;
+    return a - M_PI;
+}
+static double sample_vonmises(rng_t *rng, double r) {
+    if (r < 0.05) {
+        for (;;) {
+            double th = (2.0 * rng_uniform(rng) - 1.0) * M_PI;
+            if (rng_uniform(rng) <= exp(r * (cos(th) - 1.0))) return th;
+        }
+    }
+    double tau = 1.0 + sqrt(1.0 + 4.0 * r * r);
+    double rho = (tau - sqrt(2.0 * tau)) / (2.0 * r);
+    double rv = (1.0 + rho * rho) / (2.0 * rho);
+    for (;;) {
+        double u1 = rng_uniform(rng), u2 = rng_u01_open(rng), u3 = rng_uniform(rng);
+        double z = cos(M_PI * u1), f = (1.0 + rv * z) / (rv + z), c = r * (rv - f);
+        if (c * (2.0 - c) - u2 > 0.0 || log(c / u2) + 1.0 - c >= 0.0) {
+            if (f > 1.0) f = 1.0; if (f < -1.0) f = -1.0;
+            double th = acos(f);
+            return (u3 > 0.5) ? th : -th;
+        }
+    }
+}
+
+typedef struct { double w, x, y, z; } G4;
+static inline G4 g_id(void) { return (G4){1.0, 0.0, 0.0, 0.0}; }
+static inline G4 g_mul(int grp, G4 a, G4 b) {
+    if (grp == 0) {
+        return (G4){
+            a.w*b.w - a.x*b.x - a.y*b.y - a.z*b.z,
+            a.w*b.x + a.x*b.w + a.y*b.z - a.z*b.y,
+            a.w*b.y - a.x*b.z + a.y*b.w + a.z*b.x,
+            a.w*b.z + a.x*b.y - a.y*b.x + a.z*b.w
+        };
+    } else if (grp == 1) {
+        return (G4){a.w*b.w - a.x*b.x, a.w*b.x + a.x*b.w, 0.0, 0.0};
+    } else {
+        return (G4){
+            a.w*b.w - a.x*b.x + a.y*b.y + a.z*b.z,
+            a.w*b.x + a.x*b.w + a.y*b.z - a.z*b.y,
+            a.w*b.y + a.x*b.z + a.y*b.w - a.z*b.x,
+            a.w*b.z - a.x*b.y + a.y*b.x + a.z*b.w
+        };
+    }
+}
+static inline G4 g_inv(int grp, G4 a) {
+    if (grp == 0) return (G4){a.w, -a.x, -a.y, -a.z};
+    if (grp == 1) return (G4){a.w, -a.x, 0.0, 0.0};
+    return (G4){a.w, -a.x, a.y, a.z};
+}
+static inline G4 g_norm(int grp, G4 a) {
+    if (grp == 0) {
+        double n = sqrt(a.w*a.w + a.x*a.x + a.y*a.y + a.z*a.z);
+        if (n > 0.0) { double inv = 1.0 / n; return (G4){a.w*inv, a.x*inv, a.y*inv, a.z*inv}; }
+        return g_id();
+    } else if (grp == 1) {
+        double n = hypot(a.w, a.x);
+        return (n > 0.0) ? (G4){a.w/n, a.x/n, 0.0, 0.0} : g_id();
+    } else {
+        double n0 = hypot(a.w, a.x), n1 = hypot(a.y, a.z);
+        if (n0 >= n1) return (n0 > 0.0) ? (G4){a.w/n0, a.x/n0, 0.0, 0.0} : g_id();
+        return (G4){0.0, 0.0, a.y/n1, a.z/n1};
+    }
+}
+__attribute__((unused)) static inline double chi_adj(int grp, G4 w) {
+    if (grp == 0) return (4.0 * w.w * w.w - 1.0) / 3.0;
+    if (grp == 1) return 2.0 * w.w * w.w - 1.0;
+    return w.w * w.w - w.x * w.x;
+}
+static G4 su2_sample_haar(rng_t *rng) {
+    double u1, u2, s1, u3, u4, s2;
+    do { u1 = 2.0*rng_uniform(rng)-1.0; u2 = 2.0*rng_uniform(rng)-1.0; s1 = u1*u1+u2*u2; } while (s1 >= 1.0 || s1 == 0.0);
+    do { u3 = 2.0*rng_uniform(rng)-1.0; u4 = 2.0*rng_uniform(rng)-1.0; s2 = u3*u3+u4*u4; } while (s2 >= 1.0 || s2 == 0.0);
+    double fac = sqrt((1.0 - s1) / s2);
+    return (G4){u1, u2, u3 * fac, u4 * fac};
+}
+static G4 g_sample_haar(int grp, rng_t *rng) {
+    if (grp == 0) return su2_sample_haar(rng);
+    if (grp == 1) { double th = 2.0*M_PI*rng_uniform(rng); return (G4){cos(th), sin(th), 0, 0}; }
+    double th = 2.0*M_PI*rng_uniform(rng);
+    return (rng_uniform(rng) < 0.5) ? (G4){cos(th), sin(th), 0, 0} : (G4){0, 0, cos(th), sin(th)};
+}
+static G4 g_sample_hb(int grp, rng_t *rng, G4 K) {
+    if (grp == 0) {
+        double r = sqrt(K.w*K.w + K.x*K.x + K.y*K.y + K.z*K.z);
+        if (r < 1e-12) return su2_sample_haar(rng);
+        G4 Khat = {K.w/r, K.x/r, K.y/r, K.z/r};
+        double x0;
+        if (r >= 0.8) {
+            double lambda;
+            for (;;) {
+                double r1 = rng_u01_open(rng), r2 = rng_u01_open(rng), r3 = rng_u01_open(rng), r4 = rng_uniform(rng);
+                double c2 = cos(2.0 * M_PI * r2);
+                lambda = -(log(r1) + c2 * c2 * log(r3)) / (2.0 * r);
+                if (lambda > 1.0) continue;
+                if (r4 * r4 <= 1.0 - lambda) break;
+            }
+            x0 = 1.0 - 2.0 * lambda;
+        } else {
+            double em2r = exp(-2.0 * r);
+            for (;;) {
+                double u1 = rng_uniform(rng), u2 = rng_uniform(rng);
+                double z = 1.0 - u1 * (1.0 - em2r);
+                x0 = 1.0 + log(z) / r;
+                if (x0 < -1.0) x0 = -1.0; if (x0 > 1.0) x0 = 1.0;
+                if (u2 * u2 <= 1.0 - x0 * x0) break;
+            }
+        }
+        double rad = sqrt(fmax(0.0, 1.0 - x0 * x0));
+        double phi = 2.0 * M_PI * rng_uniform(rng);
+        double costh = 2.0 * rng_uniform(rng) - 1.0, sinth = sqrt(fmax(0.0, 1.0 - costh * costh));
+        G4 V = {x0, rad * sinth * cos(phi), rad * sinth * sin(phi), rad * costh};
+        return g_norm(0, g_mul(0, V, Khat));
+    } else if (grp == 1) {
+        double r = hypot(K.w, K.x), th0 = (r > 1e-14) ? atan2(K.x, K.w) : 0.0;
+        double th = wrap_pi(th0 + sample_vonmises(rng, r));
+        return (G4){cos(th), sin(th), 0.0, 0.0};
+    } else {
+        double r0 = hypot(K.w, K.x), r1 = hypot(K.y, K.z);
+        double i0_0 = bessel_i0_scaled(r0), i0_1 = bessel_i0_scaled(r1);
+        double rmax = fmax(r0, r1);
+        double w0 = i0_0 * exp(r0 - rmax), w1 = i0_1 * exp(r1 - rmax);
+        if (rng_uniform(rng) < w0 / (w0 + w1)) {
+            double th = wrap_pi(((r0 > 1e-14) ? atan2(K.x, K.w) : 0.0) + sample_vonmises(rng, r0));
+            return (G4){cos(th), sin(th), 0.0, 0.0};
+        } else {
+            double th = wrap_pi(((r1 > 1e-14) ? atan2(K.z, K.y) : 0.0) + sample_vonmises(rng, r1));
+            return (G4){0.0, 0.0, cos(th), sin(th)};
+        }
+    }
+}
+
+/* ---------- 4D Periodic Box ---------- */
+typedef struct { int L, N, E; int *nbr_p; int *nbr_m; } box_t;
+static inline int box_site(int L, int t, int x, int y, int z) { return ((t * L + x) * L + y) * L + z; }
+static void box_init(box_t *B, int L) {
+    B->L = L; B->N = L * L * L * L; B->E = 4 * B->N;
+    B->nbr_p = (int *)malloc((size_t)B->E * sizeof(int));
+    B->nbr_m = (int *)malloc((size_t)B->E * sizeof(int));
+    for (int t = 0; t < L; t++)
+     for (int x = 0; x < L; x++)
+      for (int y = 0; y < L; y++)
+       for (int z = 0; z < L; z++) {
+           int s = box_site(L, t, x, y, z), c[4] = {t, x, y, z};
+           for (int d = 0; d < 4; d++) {
+               int cp[4] = {t,x,y,z}, cm[4] = {t,x,y,z};
+               cp[d] = (c[d] + 1) % L; cm[d] = (c[d] + L - 1) % L;
+               B->nbr_p[4*s + d] = box_site(L, cp[0], cp[1], cp[2], cp[3]);
+               B->nbr_m[4*s + d] = box_site(L, cm[0], cm[1], cm[2], cm[3]);
+           }
+       }
+}
+static void box_free(box_t *B) { free(B->nbr_p); free(B->nbr_m); }
+
+static inline int box_shift(const box_t *B, int s, int d, int step) {
+    int cur = s;
+    if (step > 0) for (int i = 0; i < step; i++) cur = B->nbr_p[4*cur + d];
+    else          for (int i = 0; i < -step; i++) cur = B->nbr_m[4*cur + d];
+    return cur;
+}
+
+static void box_sweep(const box_t *B, int grp, double b, G4 *U, rng_t *rng, int do_or) {
+    for (int s = 0; s < B->N; s++) {
+        for (int mu = 0; mu < 4; mu++) {
+            int sp = B->nbr_p[4*s + mu], idx = 4*s + mu;
+            G4 K = {0, 0, 0, 0};
+            for (int nu = 0; nu < 4; nu++) {
+                if (nu == mu) continue;
+                int snu = B->nbr_p[4*s + nu];
+                G4 sf = g_mul(grp, g_mul(grp, U[4*s + nu], U[4*snu + mu]), g_inv(grp, U[4*sp + nu]));
+                int sm = B->nbr_m[4*s + nu], spm = B->nbr_m[4*sp + nu];
+                G4 sb = g_mul(grp, g_mul(grp, g_inv(grp, U[4*sm + nu]), U[4*sm + mu]), U[4*spm + nu]);
+                K.w += sf.w + sb.w; K.x += sf.x + sb.x; K.y += sf.y + sb.y; K.z += sf.z + sb.z;
+            }
+            if (do_or && (grp == 0 || grp == 1)) {
+                double r = (grp == 0) ? sqrt(K.w*K.w + K.x*K.x + K.y*K.y + K.z*K.z) : hypot(K.w, K.x);
+                if (r > 1e-12) {
+                    G4 Khat = {K.w/r, K.x/r, K.y/r, K.z/r};
+                    U[idx] = g_norm(grp, g_mul(grp, g_mul(grp, Khat, g_inv(grp, U[idx])), Khat));
+                }
+            } else {
+                K.w *= b; K.x *= b; K.y *= b; K.z *= b;
+                U[idx] = g_sample_hb(grp, rng, K);
+            }
+        }
+    }
+}
+
+static inline G4 eval_path_step(const box_t *B, int grp, const G4 *U, int x0, int len, const int *dirs, const int *sgns, int *end_site) {
+    G4 acc = g_id();
+    int cur = x0;
+    for (int k = 0; k < len; k++) {
+        int d = dirs[k];
+        if (sgns[k] > 0) { acc = g_mul(grp, acc, U[4*cur + d]); cur = B->nbr_p[4*cur + d]; }
+        else { cur = B->nbr_m[4*cur + d]; acc = g_mul(grp, acc, g_inv(grp, U[4*cur + d])); }
+    }
+    if (end_site) *end_site = cur;
+    return acc;
+}
+
+/* ---------- Exact 79-Path sym27_plane Blocking + Pin/Det Diagnostics ---------- */
+typedef struct { int len; int dirs[3]; int sgns[3]; double weight; } path79_t;
+static path79_t SYM79[79];
+static int sym79_ready = 0;
+
+static void init_sym79(void) {
+    if (sym79_ready) return;
+    int idx = 0;
+    SYM79[idx++] = (path79_t){0, {0,0,0}, {0,0,0}, 1.0 / 8.0};
+    for (int d = 1; d <= 3; d++)
+        for (int s = -1; s <= 1; s += 2)
+            SYM79[idx++] = (path79_t){1, {d,0,0}, {s,0,0}, 1.0 / 16.0};
+    for (int d1 = 1; d1 <= 3; d1++)
+        for (int d2 = 1; d2 <= 3; d2++) {
+            if (d1 == d2) continue;
+            for (int s1 = -1; s1 <= 1; s1 += 2)
+                for (int s2 = -1; s2 <= 1; s2 += 2)
+                    SYM79[idx++] = (path79_t){2, {d1,d2,0}, {s1,s2,0}, 1.0 / 64.0};
+        }
+    static const int perms[6][3] = {{1,2,3},{1,3,2},{2,1,3},{2,3,1},{3,1,2},{3,2,1}};
+    for (int p = 0; p < 6; p++)
+        for (int s1 = -1; s1 <= 1; s1 += 2)
+            for (int s2 = -1; s2 <= 1; s2 += 2)
+                for (int s3 = -1; s3 <= 1; s3 += 2)
+                    SYM79[idx++] = (path79_t){3, {perms[p][0],perms[p][1],perms[p][2]}, {s1,s2,s3}, 1.0 / 384.0};
+    sym79_ready = 1;
+}
+
+/* sym27_plane_pin(kappa_sp, kappa_tm) blocking + pin/fiber variance diagnostics!
+ * diag_out[8] += [v_pin_sp, v_pin_tm, v_det_sp, v_det_tm, v_crs_sp, v_crs_tm, b_norm_sp, b_norm_tm]
+ */
+static void block_sym27_with_diag(
+    const box_t *Bf, const box_t *Bc, int grp, double kappa_sp, double kappa_tm,
+    const G4 *Uf, G4 *Vc, rng_t *rng, double diag_out[8]
+) {
+    init_sym79();
+    int Lc = Bc->L;
+    G4 *W_out = (G4 *)malloc((size_t)Bc->N * 79 * sizeof(G4));
+    int *End_s = (int *)malloc((size_t)Bc->N * 79 * sizeof(int));
+    G4 *Bdet = (G4 *)malloc((size_t)Bc->E * sizeof(G4));
+
+    for (int t = 0; t < Lc; t++)
+     for (int x = 0; x < Lc; x++)
+      for (int y = 0; y < Lc; y++)
+       for (int z = 0; z < Lc; z++) {
+           int cs = box_site(Lc, t, x, y, z);
+           int x0 = box_site(Bf->L, 2*t, 2*x, 2*y, 2*z);
+           for (int r = 0; r < 79; r++) {
+               int es = x0;
+               W_out[cs * 79 + r] = eval_path_step(Bf, grp, Uf, x0, SYM79[r].len, SYM79[r].dirs, SYM79[r].sgns, &es);
+               End_s[cs * 79 + r] = es;
+           }
+       }
+
+    double vp_sp = 0, vp_tm = 0, bn_sp = 0, bn_tm = 0;
+    for (int cs = 0; cs < Bc->N; cs++) {
+        for (int mu = 0; mu < 4; mu++) {
+            int cs_p = Bc->nbr_p[4*cs + mu];
+            G4 M = {0, 0, 0, 0}, straight = g_id();
+            for (int r = 0; r < 79; r++) {
+                int s1 = End_s[cs * 79 + r], s2 = Bf->nbr_p[4*s1 + mu];
+                G4 mid = g_mul(grp, Uf[4*s1 + mu], Uf[4*s2 + mu]);
+                G4 path = g_mul(grp, g_mul(grp, W_out[cs * 79 + r], mid), g_inv(grp, W_out[cs_p * 79 + r]));
+                if (r == 0) straight = path;
+                double w = SYM79[r].weight;
+                M.w += w*path.w; M.x += w*path.x; M.y += w*path.y; M.z += w*path.z;
+            }
+            double nrm = (grp == 0) ? sqrt(M.w*M.w + M.x*M.x + M.y*M.y + M.z*M.z)
+                                    : ((grp == 2) ? fmax(hypot(M.w, M.x), hypot(M.y, M.z)) : hypot(M.w, M.x));
+            G4 Bval = (nrm > 1e-12) ? g_norm(grp, M) : straight;
+            Bdet[4*cs + mu] = Bval;
+            double kp = (mu == 0) ? kappa_tm : kappa_sp;
+            G4 Uval;
+            if (kp > 0.0) {
+                G4 Kpin = {kp*Bval.w, kp*Bval.x, kp*Bval.y, kp*Bval.z};
+                Uval = g_sample_hb(grp, rng, Kpin);
+            } else Uval = Bval;
+            Vc[4*cs + mu] = Uval;
+            G4 rel = g_mul(grp, Uval, g_inv(grp, Bval));
+            double df = 1.0 - rel.w;
+            if (mu == 0) { vp_tm += df; bn_tm += nrm; }
+            else         { vp_sp += df; bn_sp += nrm; }
+        }
+    }
+
+    /* Compare unpinned Bdet plaquettes vs pinned Vc plaquettes */
+    double vd_sp = 0, vd_tm = 0, vc_sp = 0, vc_tm = 0;
+    for (int s = 0; s < Bc->N; s++) {
+        for (int mu = 0; mu < 4; mu++) {
+            int sm = Bc->nbr_p[4*s + mu];
+            for (int nu = mu + 1; nu < 4; nu++) {
+                int sn = Bc->nbr_p[4*s + nu];
+                G4 pd = g_mul(grp, g_mul(grp, Bdet[4*s+mu], Bdet[4*sm+nu]), g_mul(grp, g_inv(grp, Bdet[4*sn+mu]), g_inv(grp, Bdet[4*s+nu])));
+                G4 pc = g_mul(grp, g_mul(grp, Vc[4*s+mu],   Vc[4*sm+nu]),   g_mul(grp, g_inv(grp, Vc[4*sn+mu]),   g_inv(grp, Vc[4*s+nu])));
+                if (mu == 0) { vd_tm += (1.0 - pd.w); vc_tm += (1.0 - pc.w); }
+                else         { vd_sp += (1.0 - pd.w); vc_sp += (1.0 - pc.w); }
+            }
+        }
+    }
+    double invN = 1.0 / (double)Bc->N, inv3N = 1.0 / (3.0 * (double)Bc->N);
+    diag_out[0] += vp_sp * inv3N; diag_out[1] += vp_tm * invN;
+    diag_out[2] += vd_sp * inv3N; diag_out[3] += vd_tm * inv3N;
+    diag_out[4] += vc_sp * inv3N; diag_out[5] += vc_tm * inv3N;
+    diag_out[6] += bn_sp * inv3N; diag_out[7] += bn_tm * invN;
+
+    free(W_out); free(End_s); free(Bdet);
+}
+
+/* ---------- Exact Plaquette Indexing & Distant Parallel Shifts (d = 1, 2, 3) ----------
+ * 6 oriented planes pk = 0..5: (0,1), (0,2), (0,3), (1,2), (1,3), (2,3).
+ * Transverse axes (rho1, rho2) for each plane pk:
+ *   0:(0,1)->(2,3), 1:(0,2)->(1,3), 2:(0,3)->(1,2), 3:(1,2)->(0,3), 4:(1,3)->(0,2), 5:(2,3)->(0,1)
+ */
+static const int PL_AX[6][2] = {{0,1},{0,2},{0,3},{1,2},{1,3},{2,3}};
+static const int PL_TR[6][2] = {{2,3},{1,3},{1,2},{0,3},{0,2},{0,1}};
+static int plane_id(int a, int b) {
+    int lo = (a < b) ? a : b, hi = (a < b) ? b : a;
+    if (lo == 0) return hi - 1;
+    if (lo == 1) return (hi == 2) ? 3 : 4;
+    return 5;
+}
+
+/* Exact complete torus Manhattan-distance shifts in the 2D transverse plane for ANY L >= 4, d in 1..4 */
+static int get_manhattan_shifts_full(int L, int d, int sh[16][2]) {
+    int ns = 0;
+    int half = L / 2;
+    for (int a = -(half - 1); a <= half; a++) {
+        int da = abs(a);
+        for (int b = -(half - 1); b <= half; b++) {
+            int db = abs(b);
+            if (da + db == d) {
+                sh[ns][0] = a;
+                sh[ns][1] = b;
+                ns++;
+            }
+        }
+    }
+    return ns;
+}
+
+void st60_nl_verify_symmetry(int L, int *ok_out, int counts_out[4]) {
+    int ok = 1;
+    for (int d = 1; d <= 4; d++) {
+        int sh[16][2], ns = get_manhattan_shifts_full(L, d, sh);
+        counts_out[d - 1] = ns;
+        if (ns == 0) ok = 0;
+        for (int i = 0; i < ns; i++) {
+            int found = 0;
+            for (int j = 0; j < ns; j++) {
+                if ((sh[i][0] + sh[j][0] + 4*L) % L == 0 && (sh[i][1] + sh[j][1] + 4*L) % L == 0) found = 1;
+                if (i != j && (sh[i][0] - sh[j][0] + 4*L) % L == 0 && (sh[i][1] - sh[j][1] + 4*L) % L == 0) ok = 0;
+            }
+            if (!found) ok = 0;
+        }
+    }
+    *ok_out = ok;
+}
+
+/*
+ * Per-plane connected 2-plaquette covariances (ZERO anisotropy floor!):
+ * cov_out[16] += [
+ *   pf_sp, pf_tm, var_sp, var_tm,                   (0..3)
+ *   cov_sp_d1..d4,                                  (4..7)
+ *   cov_tm_d1..d4,                                  (8..11)
+ *   cov_pooled_raw_d1..d4                           (12..15)  <-- for direct Wave 59 comparison!
+ * ]
+ */
+static void measure_per_plane_cov(const box_t *B, int grp, const G4 *U, double *P_tau, double cov_out[16]) {
+    int N = B->N;
+    double sum_sp = 0.0, sum_tm = 0.0, sum2_sp = 0.0, sum2_tm = 0.0;
+    for (int s = 0; s < N; s++) {
+        for (int pk = 0; pk < 6; pk++) {
+            int mu = PL_AX[pk][0], nu = PL_AX[pk][1];
+            int sm = B->nbr_p[4*s + mu], sn = B->nbr_p[4*s + nu];
+            G4 w = g_mul(grp, g_mul(grp, U[4*s+mu], U[4*sm+nu]),
+                              g_mul(grp, g_inv(grp, U[4*sn+mu]), g_inv(grp, U[4*s+nu])));
+            double t = w.w;
+            P_tau[s * 6 + pk] = t;
+            if (mu == 0) { sum_tm += t; sum2_tm += t * t; }
+            else         { sum_sp += t; sum2_sp += t * t; }
+        }
+    }
+    double inv3N = 1.0 / (3.0 * (double)N);
+    double m_sp = sum_sp * inv3N, m_tm = sum_tm * inv3N;
+    double m_all = 0.5 * (m_sp + m_tm);
+    cov_out[0] += m_sp;
+    cov_out[1] += m_tm;
+    cov_out[2] += sum2_sp * inv3N - m_sp * m_sp;
+    cov_out[3] += sum2_tm * inv3N - m_tm * m_tm;
+
+    for (int d = 1; d <= 4; d++) {
+        int sh[16][2], ns = get_manhattan_shifts_full(B->L, d, sh);
+        double s_sp = 0.0, s_tm = 0.0, s_raw = 0.0;
+        for (int s = 0; s < N; s++) {
+            for (int pk = 0; pk < 6; pk++) {
+                int is_tm = (PL_AX[pk][0] == 0);
+                double t1 = P_tau[s * 6 + pk];
+                double c1 = t1 - (is_tm ? m_tm : m_sp);
+                int r1 = PL_TR[pk][0], r2 = PL_TR[pk][1];
+                for (int k = 0; k < ns; k++) {
+                    int s2 = box_shift(B, box_shift(B, s, r1, sh[k][0]), r2, sh[k][1]);
+                    double t2 = P_tau[s2 * 6 + pk];
+                    double c2 = t2 - (is_tm ? m_tm : m_sp);
+                    if (is_tm) s_tm += c1 * c2;
+                    else       s_sp += c1 * c2;
+                    s_raw += (t1 - m_all) * (t2 - m_all);
+                }
+            }
+        }
+        double inv_p = 1.0 / (3.0 * (double)N * (double)ns);
+        cov_out[3 + d]  += s_sp * inv_p;
+        cov_out[7 + d]  += s_tm * inv_p;
+        cov_out[11 + d] += s_raw * (0.5 * inv_p);
+    }
+}
+
+/*
+ * Exact 19-Operator Schwinger-Dyson Accumulator:
+ *   0..1:   1x1_sp, 1x1_tm
+ *   2..3:   adj_sp, adj_tm
+ *   4..5:   rect_sp, rect_tm
+ *   6:      Lbent (all)
+ *   7:      chair (Petrie)
+ *   8:      2x2
+ *   9:      j3
+ *   10:     1x3
+ *   11..14: nl_raw(d=1..4)  [uncentered defect (1 - tau_2) per neighbor: reproduces Wave 59 anisotropy proxy!]
+ *   15..18: nl_cent(d=1..4) [PLANE-CENTERED orthogonalized (tau_2 - tau_bar_plane) per neighbor: ZERO anisotropy proxy!]
+ */
+static inline void add_fund_19(int grp, int op, G4 P, double scale, double G_e[19][3], double D_e[19]) {
+    if (grp == 0) {
+        G_e[op][0] -= scale * P.x; G_e[op][1] -= scale * P.y; G_e[op][2] -= scale * P.z;
+        D_e[op] -= 3.0 * scale * P.w;
+    } else {
+        G_e[op][0] -= scale * P.x;
+        D_e[op] -= scale * P.w;
+    }
+}
+static inline void add_adj_19(int grp, int op, G4 P, double G_e[19][3], double D_e[19]) {
+    if (grp == 0) {
+        double c = (8.0 / 3.0) * P.w;
+        G_e[op][0] -= c * P.x; G_e[op][1] -= c * P.y; G_e[op][2] -= c * P.z;
+        D_e[op] -= 8.0 * ((4.0 * P.w * P.w - 1.0) / 3.0);
+    } else {
+        G_e[op][0] -= 4.0 * P.w * P.x;
+        D_e[op] -= 4.0 * (P.w * P.w - P.x * P.x);
+    }
+}
+static inline void add_j3_19(int grp, int op, G4 P, double G_e[19][3], double D_e[19]) {
+    if (grp == 0) {
+        double c = 6.0 * P.w * P.w - 1.0;
+        G_e[op][0] -= c * P.x; G_e[op][1] -= c * P.y; G_e[op][2] -= c * P.z;
+        D_e[op] -= 15.0 * (2.0 * P.w * P.w * P.w - P.w);
+    } else {
+        double w2 = P.w * P.w, x2 = P.x * P.x;
+        G_e[op][0] -= 3.0 * P.x * (3.0 * w2 - x2);
+        D_e[op] -= 9.0 * P.w * (w2 - 3.0 * x2);
+    }
+}
+
+static void accumulate_sd19_snapshot(
+    const box_t *B, int grp, const G4 *U, const double *P_tau,
+    double tau_bar_sp, double tau_bar_tm,
+    double G_out[361], double v_out[19]
+) {
+    int dof = (grp == 0) ? 3 : 1;
+    double loc_G[19][19], loc_v[19];
+    memset(loc_G, 0, sizeof(loc_G)); memset(loc_v, 0, sizeof(loc_v));
+
+    int sh[4][16][2], ns[4];
+    for (int d = 1; d <= 4; d++) ns[d - 1] = get_manhattan_shifts_full(B->L, d, sh[d - 1]);
+
+    for (int s = 0; s < B->N; s++) {
+        for (int mu = 0; mu < 4; mu++) {
+            double G_e[19][3], D_e[19];
+            memset(G_e, 0, sizeof(G_e)); memset(D_e, 0, sizeof(D_e));
+
+            for (int nu = 0; nu < 4; nu++) {
+                if (nu == mu) continue;
+                int is_tm = (mu == 0 || nu == 0) ? 1 : 0;
+                int op_p = is_tm ? 1 : 0, op_a = is_tm ? 3 : 2, op_r = is_tm ? 5 : 4;
+                int pk = plane_id(mu, nu);
+                int r1 = PL_TR[pk][0], r2 = PL_TR[pk][1];
+                double tbar = is_tm ? tau_bar_tm : tau_bar_sp;
+
+                for (int sg = -1; sg <= 1; sg += 2) {
+                    {
+                        int d[4] = {mu, nu, mu, nu}, sn[4] = {+1, sg, -1, -sg};
+                        G4 P = eval_path_step(B, grp, U, s, 4, d, sn, NULL);
+                        add_fund_19(grp, op_p, P, 1.0, G_e, D_e);
+                        add_adj_19(grp, op_a, P, G_e, D_e);
+                        add_j3_19(grp, 9, P, G_e, D_e);
+
+                        int s_pl = (sg > 0) ? s : B->nbr_m[4*s + nu];
+                        for (int dist = 0; dist < 4; dist++) {
+                            double sum_raw = 0.0, sum_cent = 0.0;
+                            int nsd = ns[dist];
+                            for (int k = 0; k < nsd; k++) {
+                                int s2 = box_shift(B, box_shift(B, s_pl, r1, sh[dist][k][0]), r2, sh[dist][k][1]);
+                                double t2 = P_tau[s2 * 6 + pk];
+                                sum_raw  += (1.0 - t2);
+                                sum_cent += (t2 - tbar);
+                            }
+                            /* Exact per-pair normalization (every pair has weight 1, matching 1x1, rect, Lbent!) */
+                            add_fund_19(grp, 11 + dist, P, -sum_raw, G_e, D_e);
+                            add_fund_19(grp, 15 + dist, P, +sum_cent, G_e, D_e);
+                        }
+                    }
+                    {
+                        int d1[6]={mu,mu,nu,mu,mu,nu}, s1[6]={+1,+1,sg,-1,-1,-sg};
+                        int d2[6]={mu,nu,mu,mu,nu,mu}, s2[6]={+1,sg,-1,-1,-sg,+1};
+                        int d3[6]={mu,nu,nu,mu,nu,nu}, s3[6]={+1,sg,sg,-1,-sg,-sg};
+                        add_fund_19(grp, op_r, eval_path_step(B, grp, U, s, 6, d1, s1, NULL), 1.0, G_e, D_e);
+                        add_fund_19(grp, op_r, eval_path_step(B, grp, U, s, 6, d2, s2, NULL), 1.0, G_e, D_e);
+                        add_fund_19(grp, op_r, eval_path_step(B, grp, U, s, 6, d3, s3, NULL), 1.0, G_e, D_e);
+                    }
+                    {
+                        int d1[8]={mu,mu,nu,nu,mu,mu,nu,nu}, s1[8]={+1,+1,sg,sg,-1,-1,-sg,-sg};
+                        int d2[8]={mu,nu,nu,mu,mu,nu,nu,mu}, s2[8]={+1,sg,sg,-1,-1,-sg,-sg,+1};
+                        add_fund_19(grp, 8, eval_path_step(B, grp, U, s, 8, d1, s1, NULL), 1.0, G_e, D_e);
+                        add_fund_19(grp, 8, eval_path_step(B, grp, U, s, 8, d2, s2, NULL), 1.0, G_e, D_e);
+                    }
+                    {
+                        int d1[8]={mu,mu,mu,nu,mu,mu,mu,nu}, s1[8]={+1,+1,+1,sg,-1,-1,-1,-sg};
+                        int d2[8]={mu,mu,nu,mu,mu,mu,nu,mu}, s2[8]={+1,+1,sg,-1,-1,-1,-sg,+1};
+                        int d3[8]={mu,nu,mu,mu,mu,nu,mu,mu}, s3[8]={+1,sg,-1,-1,-1,-sg,+1,+1};
+                        int d4[8]={mu,nu,nu,nu,mu,nu,nu,nu}, s4[8]={+1,sg,sg,sg,-1,-sg,-sg,-sg};
+                        add_fund_19(grp, 10, eval_path_step(B, grp, U, s, 8, d1, s1, NULL), 1.0, G_e, D_e);
+                        add_fund_19(grp, 10, eval_path_step(B, grp, U, s, 8, d2, s2, NULL), 1.0, G_e, D_e);
+                        add_fund_19(grp, 10, eval_path_step(B, grp, U, s, 8, d3, s3, NULL), 1.0, G_e, D_e);
+                        add_fund_19(grp, 10, eval_path_step(B, grp, U, s, 8, d4, s4, NULL), 1.0, G_e, D_e);
+                    }
+                }
+            }
+            for (int nu1 = 0; nu1 < 4; nu1++) {
+                if (nu1 == mu) continue;
+                for (int nu2 = 0; nu2 < 4; nu2++) {
+                    if (nu2 == mu || nu2 == nu1) continue;
+                    for (int s1 = -1; s1 <= 1; s1 += 2)
+                     for (int s2 = -1; s2 <= 1; s2 += 2) {
+                         int da[6]={mu,nu1,nu2,mu,nu2,nu1}, sa[6]={+1,s1,s2,-1,-s2,-s1};
+                         int db[6]={mu,nu2,nu1,nu2,mu,nu1}, sb[6]={+1,s2,s1,-s2,-1,-s1};
+                         int dc[6]={mu,nu1,mu,nu2,nu1,nu2}, sc[6]={+1,s1,-1,s2,-s1,-s2};
+                         int dh[6]={mu,nu1,nu2,mu,nu1,nu2}, shh[6]={+1,s1,s2,-1,-s1,-s2};
+                         add_fund_19(grp, 6, eval_path_step(B, grp, U, s, 6, da, sa, NULL), 1.0, G_e, D_e);
+                         add_fund_19(grp, 6, eval_path_step(B, grp, U, s, 6, db, sb, NULL), 1.0, G_e, D_e);
+                         add_fund_19(grp, 6, eval_path_step(B, grp, U, s, 6, dc, sc, NULL), 1.0, G_e, D_e);
+                         add_fund_19(grp, 7, eval_path_step(B, grp, U, s, 6, dh, shh, NULL), 1.0, G_e, D_e);
+                     }
+                }
+            }
+            for (int a = 0; a < 19; a++) {
+                loc_v[a] += -D_e[a];
+                for (int b = a; b < 19; b++) {
+                    double dot = 0.0;
+                    for (int c = 0; c < dof; c++) dot += G_e[a][c] * G_e[b][c];
+                    loc_G[a][b] += dot;
+                }
+            }
+        }
+    }
+    double inv_E = 1.0 / (double)B->E;
+    for (int a = 0; a < 19; a++) {
+        v_out[a] += loc_v[a] * inv_E;
+        for (int b = a; b < 19; b++) {
+            double val = loc_G[a][b] * inv_E;
+            G_out[a * 19 + b] += val;
+            if (b != a) G_out[b * 19 + a] += val;
+        }
+    }
+}
+
+/* Bare Wilson 8^4 SD19 self-test */
+void run_sd19_bare_test(int grp, int L, double b, uint64_t seed, int n_therm, int n_meas, int n_sep,
+                        double G_out[361], double v_out[19], double cov_out[16]) {
+    box_t B; box_init(&B, L);
+    rng_t rng; rng_seed(&rng, seed);
+    G4 *U = (G4 *)malloc((size_t)B.E * sizeof(G4));
+    double *P_tau = (double *)malloc((size_t)(6 * B.N) * sizeof(double));
+    for (int e = 0; e < B.E; e++) U[e] = (grp == 0) ? g_sample_haar(grp, &rng) : g_id();
+    memset(G_out, 0, 361*sizeof(double)); memset(v_out, 0, 19*sizeof(double)); memset(cov_out, 0, 16*sizeof(double));
+
+    for (int sw = 0; sw < n_therm; sw++) {
+        box_sweep(&B, grp, b, U, &rng, 0);
+        if (grp == 0 || grp == 1) box_sweep(&B, grp, b, U, &rng, 1);
+    }
+    /* Quick pass to measure exact tau_bar_sp, tau_bar_tm */
+    double pre[16] = {0};
+    measure_per_plane_cov(&B, grp, U, P_tau, pre);
+    double tbar_sp = pre[0], tbar_tm = pre[1];
+
+    for (int im = 0; im < n_meas; im++) {
+        for (int k = 0; k < n_sep; k++) {
+            box_sweep(&B, grp, b, U, &rng, 0);
+            if (grp == 0 || grp == 1) box_sweep(&B, grp, b, U, &rng, 1);
+        }
+        measure_per_plane_cov(&B, grp, U, P_tau, cov_out);
+        accumulate_sd19_snapshot(&B, grp, U, P_tau, tbar_sp, tbar_tm, G_out, v_out);
+    }
+    double inv = 1.0 / (double)n_meas;
+    for (int i = 0; i < 361; i++) G_out[i] *= inv;
+    for (int i = 0; i < 19; i++) v_out[i] *= inv;
+    for (int i = 0; i < 16; i++) cov_out[i] *= inv;
+    free(U); free(P_tau); box_free(&B);
+}
+
+
+/* ==================== Exact Large-Field Defect Density Helper ==================== */
+static void measure_lf_basic(const box_t *B, int grp, const G4 *U, double lf_out[6]) {
+    /* [0]: pf_sp, [1]: pf_tm, [2]: P(>0.10), [3]: P(>0.25), [4]: P(>0.50), [5]: P(>1.00) */
+    int N = B->N;
+    double pf_sp=0, pf_tm=0, c10=0, c25=0, c50=0, c100=0;
+    for (int s = 0; s < N; s++) {
+        for (int pk = 0; pk < 6; pk++) {
+            int mu = PL_AX[pk][0], nu = PL_AX[pk][1];
+            int sm = B->nbr_p[4*s + mu], sn = B->nbr_p[4*s + nu];
+            G4 w = g_mul(grp, g_mul(grp, U[4*s+mu], U[4*sm+nu]),
+                              g_mul(grp, g_inv(grp, U[4*sn+mu]), g_inv(grp, U[4*s+nu])));
+            double df = 1.0 - w.w;
+            if (mu == 0) pf_tm += w.w; else pf_sp += w.w;
+            if (df > 0.10) c10 += 1.0;
+            if (df > 0.25) c25 += 1.0;
+            if (df > 0.50) c50 += 1.0;
+            if (df > 1.00) c100 += 1.0;
+        }
+    }
+    double inv3N = 1.0 / (3.0*(double)N), inv6N = 1.0 / (6.0*(double)N);
+    lf_out[0] += pf_sp * inv3N; lf_out[1] += pf_tm * inv3N;
+    lf_out[2] += c10 * inv6N;   lf_out[3] += c25 * inv6N;
+    lf_out[4] += c50 * inv6N;   lf_out[5] += c100 * inv6N;
+}
+
+/* ==================== Exact 8-Coupling Local Effective Action Independence-MH + Multi-Hit Simulator ====================
+ * beta8 = [b1x1_sp, b1x1_tm, badj_sp, badj_tm, brect_sp, brect_tm, bLbent, b_d1]
+ * Action normalization matches accumulate_sd19_snapshot 1-to-1 (verified by ST2_SD_SELF_RECOVERY!):
+ *   - 1x1_sp / 1x1_tm: tau(P)
+ *   - adj_sp / adj_tm: SU(2) (4*tau^2 - 1)/3; U(1) (2*tau^2 - 1)
+ *   - rect_sp / rect_tm: tau(R) across all 18 1x2 rectangles touching link e
+ *   - Lbent: tau(L) across all 72 L-bent hexagons touching link e
+ *   - d1: (1/2) * b_d1 * sum_{p} sum_{k=1..4} (tau(P_p) - tbar) * (tau(P_{p+k}) - tbar)
+ *     (derivative wrt link e in P_p gives +b_d1 * sum_{k=1..4} (tau(P_{p+k}) - tbar) * nabla_e tau(P_p)!)
+ */
+static inline double g_dot4(int grp, G4 a, G4 b) {
+    if (grp == 0) return a.w*b.w + a.x*b.x + a.y*b.y + a.z*b.z;
+    return a.w*b.w + a.x*b.x;
+}
+
+/* Evaluate tail holonomy R_tail from step 1..len-1 (skipping step 0 which is (mu, +1) from s to s_m),
+   then return staple S = R_tail^{-1} so that tau(U_e * R_tail) == g_dot4(grp, U_e, S)! */
+static inline G4 eval_staple_tail(const box_t *B, int grp, const G4 *U, int s_m, int tail_len, const int *dirs, const int *sgns) {
+    G4 R = eval_path_step(B, grp, U, s_m, tail_len, dirs, sgns, NULL);
+    return g_inv(grp, R);
+}
+
+static void init_ptau_cache(const box_t *B, int grp, const G4 *U, double *P_tau) {
+    for (int s = 0; s < B->N; s++) {
+        for (int pk = 0; pk < 6; pk++) {
+            int mu = PL_AX[pk][0], nu = PL_AX[pk][1];
+            int sm = B->nbr_p[4*s + mu], sn = B->nbr_p[4*s + nu];
+            G4 w = g_mul(grp, g_mul(grp, U[4*s+mu], U[4*sm+nu]),
+                              g_mul(grp, g_inv(grp, U[4*sn+mu]), g_inv(grp, U[4*s+nu])));
+            P_tau[s*6 + pk] = w.w;
+        }
+    }
+}
+
+static void sweep_eff8_action(
+    const box_t *B, int grp, const double beta8[8], double tbar_sp, double tbar_tm,
+    G4 *U, double *P_tau, rng_t *rng, double *mh_acc_sum, int *mh_cnt
+) {
+    int sh1[16][2], ns1 = get_manhattan_shifts_full(B->L, 1, sh1);
+    int use_d1 = (fabs(beta8[7]) > 1e-12);
+    int use_rect = (fabs(beta8[4]) > 1e-12 || fabs(beta8[5]) > 1e-12);
+    int use_lb = (fabs(beta8[6]) > 1e-12);
+
+    for (int s = 0; s < B->N; s++) {
+        for (int mu = 0; mu < 4; mu++) {
+            int sm = B->nbr_p[4*s + mu];
+            G4 Sig_lin = {0, 0, 0, 0};
+            G4 S_pl[6];
+            double b_adj_pl[6];
+            int pl_slot[6]; /* s_pl*6 + pk for fast P_tau cache update */
+            int n_pl = 0;
+
+            for (int nu = 0; nu < 4; nu++) {
+                if (nu == mu) continue;
+                int is_tm = (mu == 0 || nu == 0) ? 1 : 0;
+                double bp = is_tm ? beta8[1] : beta8[0];
+                double ba = is_tm ? beta8[3] : beta8[2];
+                double br = is_tm ? beta8[5] : beta8[4];
+                double tb = is_tm ? tbar_tm : tbar_sp;
+                int pk = plane_id(mu, nu);
+                int r1 = PL_TR[pk][0], r2 = PL_TR[pk][1];
+
+                for (int sg = -1; sg <= 1; sg += 2) {
+                    /* 1x1 plaquette staple */
+                    int dt[3] = {nu, mu, nu}, st[3] = {sg, -1, -sg};
+                    G4 Sp = eval_staple_tail(B, grp, U, sm, 3, dt, st);
+                    S_pl[n_pl] = Sp;
+                    b_adj_pl[n_pl] = ba;
+                    int s_pl = (sg > 0) ? s : B->nbr_m[4*s + nu];
+                    pl_slot[n_pl] = s_pl * 6 + pk;
+                    n_pl++;
+
+                    double w_eff = bp;
+                    if (use_d1) {
+                        double sd1 = 0.0;
+                        for (int k = 0; k < ns1; k++) {
+                            int s2 = box_shift(B, box_shift(B, s_pl, r1, sh1[k][0]), r2, sh1[k][1]);
+                            sd1 += (P_tau[s2 * 6 + pk] - tb);
+                        }
+                        w_eff += beta8[7] * sd1;
+                    }
+                    Sig_lin.w += w_eff * Sp.w; Sig_lin.x += w_eff * Sp.x;
+                    Sig_lin.y += w_eff * Sp.y; Sig_lin.z += w_eff * Sp.z;
+
+                    /* 1x2 rectangle staples (3 per (nu, sg) = 18/link, matching accumulate_sd19_snapshot!) */
+                    if (use_rect && fabs(br) > 1e-12) {
+                        int d1[5]={mu,nu,mu,mu,nu}, s1[5]={+1,sg,-1,-1,-sg};
+                        int d2[5]={nu,mu,mu,nu,mu}, s2[5]={sg,-1,-1,-sg,+1};
+                        int d3[5]={nu,nu,mu,nu,nu}, s3[5]={sg,sg,-1,-sg,-sg};
+                        G4 R1 = eval_staple_tail(B, grp, U, sm, 5, d1, s1);
+                        G4 R2 = eval_staple_tail(B, grp, U, sm, 5, d2, s2);
+                        G4 R3 = eval_staple_tail(B, grp, U, sm, 5, d3, s3);
+                        Sig_lin.w += br*(R1.w+R2.w+R3.w); Sig_lin.x += br*(R1.x+R2.x+R3.x);
+                        Sig_lin.y += br*(R1.y+R2.y+R3.y); Sig_lin.z += br*(R1.z+R2.z+R3.z);
+                    }
+                }
+            }
+
+            /* L-bent staples (72/link, matching accumulate_sd19_snapshot 1-to-1!) */
+            if (use_lb) {
+                double bl = beta8[6];
+                for (int nu1 = 0; nu1 < 4; nu1++) {
+                    if (nu1 == mu) continue;
+                    for (int nu2 = 0; nu2 < 4; nu2++) {
+                        if (nu2 == mu || nu2 == nu1) continue;
+                        for (int s1 = -1; s1 <= 1; s1 += 2) {
+                            for (int s2 = -1; s2 <= 1; s2 += 2) {
+                                int da[5]={nu1,nu2,mu,nu2,nu1}, sa[5]={s1,s2,-1,-s2,-s1};
+                                int db[5]={nu2,nu1,nu2,mu,nu1}, sb[5]={s2,s1,-s2,-1,-s1};
+                                int dc[5]={nu1,mu,nu2,nu1,nu2}, sc[5]={s1,-1,s2,-s1,-s2};
+                                G4 La = eval_staple_tail(B, grp, U, sm, 5, da, sa);
+                                G4 Lb = eval_staple_tail(B, grp, U, sm, 5, db, sb);
+                                G4 Lc = eval_staple_tail(B, grp, U, sm, 5, dc, sc);
+                                Sig_lin.w += bl*(La.w+Lb.w+Lc.w); Sig_lin.x += bl*(La.x+Lb.x+Lc.x);
+                                Sig_lin.y += bl*(La.y+Lb.y+Lc.y); Sig_lin.z += bl*(La.z+Lb.z+Lc.z);
+                            }
+                        }
+                    }
+                }
+            }
+
+            /* Linearized adjoint field for optimal independence-MH proposal (depends ONLY on staples!) */
+            G4 H_prop = Sig_lin;
+            for (int a = 0; a < 6; a++) {
+                double tb = (a < 2 && mu == 0) ? tbar_tm : tbar_sp; /* approximate mean tau for proposal only! */
+                double lin_a = (grp == 0) ? ((8.0/3.0) * tb * b_adj_pl[a]) : (4.0 * tb * b_adj_pl[a]);
+                H_prop.w += lin_a * S_pl[a].w; H_prop.x += lin_a * S_pl[a].x;
+                H_prop.y += lin_a * S_pl[a].y; H_prop.z += lin_a * S_pl[a].z;
+            }
+
+            /* 2 independence-MH hits using H_prop (exact detailed balance, ~90%+ acceptance, ultra-fast!) */
+            G4 u_cur = U[4*s + mu];
+            double S_cur = g_dot4(grp, u_cur, Sig_lin);
+            double Q_cur = g_dot4(grp, u_cur, H_prop);
+            double t_cur[6];
+            for (int a = 0; a < 6; a++) {
+                double t = g_dot4(grp, u_cur, S_pl[a]);
+                t_cur[a] = t;
+                double ca = (grp == 0) ? ((4.0*t*t - 1.0)/3.0) : (2.0*t*t - 1.0);
+                S_cur += b_adj_pl[a] * ca;
+            }
+            for (int hit = 0; hit < 2; hit++) {
+                G4 u_new = g_sample_hb(grp, rng, H_prop);
+                double S_new = g_dot4(grp, u_new, Sig_lin);
+                double Q_new = g_dot4(grp, u_new, H_prop);
+                double t_new[6];
+                for (int a = 0; a < 6; a++) {
+                    double t = g_dot4(grp, u_new, S_pl[a]);
+                    t_new[a] = t;
+                    double ca = (grp == 0) ? ((4.0*t*t - 1.0)/3.0) : (2.0*t*t - 1.0);
+                    S_new += b_adj_pl[a] * ca;
+                }
+                double dlog = (S_new - S_cur) - (Q_new - Q_cur);
+                (*mh_cnt)++;
+                if (dlog >= 0.0 || rng_uniform(rng) < exp(dlog)) {
+                    u_cur = u_new; S_cur = S_new; Q_cur = Q_new;
+                    for (int a = 0; a < 6; a++) t_cur[a] = t_new[a];
+                    (*mh_acc_sum) += 1.0;
+                }
+            }
+            U[4*s + mu] = u_cur;
+            if (use_d1) {
+                for (int a = 0; a < 6; a++) P_tau[pl_slot[a]] = t_cur[a];
+            }
+        }
+    }
+}
+
+/* ==================== Self-Test: Synthetic 8-Coupling SD Recovery on L^4 ==================== */
+void run_wave61_st2_recovery(
+    int grp, int L, const double beta8[8], double tbar_sp, double tbar_tm,
+    uint64_t seed, int n_therm, int n_meas, int n_sep,
+    double G_out[361], double v_out[19], double *mh_acc_out
+) {
+    box_t B; box_init(&B, L);
+    rng_t rng; rng_seed(&rng, seed);
+    G4 *U = (G4*)malloc((size_t)B.E * sizeof(G4));
+    double *P_tau = (double*)malloc((size_t)(6 * B.N) * sizeof(double));
+    for (int e = 0; e < B.E; e++) U[e] = g_id();
+    init_ptau_cache(&B, grp, U, P_tau);
+
+    double mh_a = 0.0; int mh_c = 0;
+    for (int sw = 0; sw < n_therm; sw++)
+        sweep_eff8_action(&B, grp, beta8, tbar_sp, tbar_tm, U, P_tau, &rng, &mh_a, &mh_c);
+    mh_a = 0.0; mh_c = 0;
+
+    memset(G_out, 0, 361*sizeof(double)); memset(v_out, 0, 19*sizeof(double));
+    for (int im = 0; im < n_meas; im++) {
+        for (int k = 0; k < n_sep; k++)
+            sweep_eff8_action(&B, grp, beta8, tbar_sp, tbar_tm, U, P_tau, &rng, &mh_a, &mh_c);
+        init_ptau_cache(&B, grp, U, P_tau);
+        accumulate_sd19_snapshot(&B, grp, U, P_tau, tbar_sp, tbar_tm, G_out, v_out);
+    }
+    double inv = 1.0 / (double)n_meas;
+    for (int i = 0; i < 361; i++) G_out[i] *= inv;
+    for (int i = 0; i < 19; i++) v_out[i] *= inv;
+    *mh_acc_out = (mh_c > 0) ? (mh_a / (double)mh_c) : 1.0;
+    free(U); free(P_tau); box_free(&B);
+}
+
+/* ==================== Exp 2A: Ground-Truth 16^4 -> 8^4 -> 4^4 Chain ==================== */
+void run_wave61_exp2_truth_chain(
+    int grp, double b, uint64_t seed, int n_therm, int n_meas, int n_sep,
+    double tb1_sp, double tb1_tm, double tb2_sp, double tb2_tm,
+    double *G_out,     /* 2 * 361: j1 (8^4) and j2 (4^4) */
+    double *v_out,     /* 2 * 19 */
+    double *lf_out,    /* 2 * 6: j1 and j2 large-field */
+    double *diag_out   /* 2 * 8: step1 (16->8) and step2 (8->4) pin/det/crs */
+) {
+    box_t B16, B8, B4;
+    box_init(&B16, 16); box_init(&B8, 8); box_init(&B4, 4);
+    rng_t rng; rng_seed(&rng, seed);
+    G4 *U16 = (G4*)malloc((size_t)B16.E*sizeof(G4));
+    G4 *U8  = (G4*)malloc((size_t)B8.E*sizeof(G4));
+    G4 *U4  = (G4*)malloc((size_t)B4.E*sizeof(G4));
+    double *P8 = (double*)malloc((size_t)(6*B8.N)*sizeof(double));
+    double *P4 = (double*)malloc((size_t)(6*B4.N)*sizeof(double));
+
+    for (int e = 0; e < B16.E; e++) U16[e] = (grp == 0) ? g_sample_haar(grp, &rng) : g_id();
+    for (int sw = 0; sw < n_therm; sw++) {
+        box_sweep(&B16, grp, b, U16, &rng, 0);
+        if (grp == 0 || grp == 1) { box_sweep(&B16, grp, b, U16, &rng, 1); box_sweep(&B16, grp, b, U16, &rng, 1); }
+    }
+    memset(G_out, 0, 2*361*sizeof(double)); memset(v_out, 0, 2*19*sizeof(double));
+    memset(lf_out, 0, 2*6*sizeof(double));  memset(diag_out, 0, 2*8*sizeof(double));
+    double kp_sp = 12.0 * b, kp_tm = (16.0 / 3.0) * b;
+
+    for (int im = 0; im < n_meas; im++) {
+        for (int k = 0; k < n_sep; k++) {
+            box_sweep(&B16, grp, b, U16, &rng, 0);
+            if (grp == 0 || grp == 1) { box_sweep(&B16, grp, b, U16, &rng, 1); box_sweep(&B16, grp, b, U16, &rng, 1); }
+        }
+        block_sym27_with_diag(&B16, &B8, grp, kp_sp, kp_tm, U16, U8, &rng, diag_out + 0);
+        init_ptau_cache(&B8, grp, U8, P8);
+        measure_lf_basic(&B8, grp, U8, lf_out + 0);
+        accumulate_sd19_snapshot(&B8, grp, U8, P8, tb1_sp, tb1_tm, G_out + 0, v_out + 0);
+
+        block_sym27_with_diag(&B8, &B4, grp, kp_sp, kp_tm, U8, U4, &rng, diag_out + 8);
+        init_ptau_cache(&B4, grp, U4, P4);
+        measure_lf_basic(&B4, grp, U4, lf_out + 6);
+        accumulate_sd19_snapshot(&B4, grp, U4, P4, tb2_sp, tb2_tm, G_out + 361, v_out + 19);
+    }
+    double inv = 1.0 / (double)n_meas;
+    for (int i=0;i<2*361;i++) G_out[i]*=inv;
+    for (int i=0;i<2*19;i++)  v_out[i]*=inv;
+    for (int i=0;i<2*6;i++)   lf_out[i]*=inv;
+    for (int i=0;i<2*8;i++)   diag_out[i]*=inv;
+    free(U16); free(U8); free(U4); free(P8); free(P4);
+    box_free(&B16); box_free(&B8); box_free(&B4);
+}
+
+/* ==================== Exp 2B/2C: Independent Local S_eff^(1) (8^4 -> 4^4) Markovian Closure Chain ==================== */
+void run_wave61_exp2_local_chain(
+    int grp, double b_pin_ref, const double beta8[8],
+    double tb1_sp, double tb1_tm, double tb2_sp, double tb2_tm,
+    uint64_t seed, int n_therm, int n_meas, int n_sep,
+    double *G_out,     /* 2 * 361: j1 (8^4 check) and j2 (4^4 blocked!) */
+    double *v_out,     /* 2 * 19 */
+    double *lf_out,    /* 2 * 6: j1 and j2 large-field */
+    double *diag_out,  /* 8: step2 (8->4) pin/det/crs */
+    double *mh_acc_out
+) {
+    box_t B8, B4;
+    box_init(&B8, 8); box_init(&B4, 4);
+    rng_t rng; rng_seed(&rng, seed);
+    G4 *U8 = (G4*)malloc((size_t)B8.E*sizeof(G4));
+    G4 *U4 = (G4*)malloc((size_t)B4.E*sizeof(G4));
+    double *P8 = (double*)malloc((size_t)(6*B8.N)*sizeof(double));
+    double *P4 = (double*)malloc((size_t)(6*B4.N)*sizeof(double));
+
+    for (int e = 0; e < B8.E; e++) U8[e] = g_id();
+    init_ptau_cache(&B8, grp, U8, P8);
+
+    double mh_a = 0.0; int mh_c = 0;
+    for (int sw = 0; sw < n_therm; sw++)
+        sweep_eff8_action(&B8, grp, beta8, tb1_sp, tb1_tm, U8, P8, &rng, &mh_a, &mh_c);
+    mh_a = 0.0; mh_c = 0;
+
+    memset(G_out, 0, 2*361*sizeof(double)); memset(v_out, 0, 2*19*sizeof(double));
+    memset(lf_out, 0, 2*6*sizeof(double));  memset(diag_out, 0, 8*sizeof(double));
+    double kp_sp = 12.0 * b_pin_ref, kp_tm = (16.0 / 3.0) * b_pin_ref;
+
+    for (int im = 0; im < n_meas; im++) {
+        for (int k = 0; k < n_sep; k++)
+            sweep_eff8_action(&B8, grp, beta8, tb1_sp, tb1_tm, U8, P8, &rng, &mh_a, &mh_c);
+        init_ptau_cache(&B8, grp, U8, P8);
+        measure_lf_basic(&B8, grp, U8, lf_out + 0);
+        accumulate_sd19_snapshot(&B8, grp, U8, P8, tb1_sp, tb1_tm, G_out + 0, v_out + 0);
+
+        block_sym27_with_diag(&B8, &B4, grp, kp_sp, kp_tm, U8, U4, &rng, diag_out);
+        init_ptau_cache(&B4, grp, U4, P4);
+        measure_lf_basic(&B4, grp, U4, lf_out + 6);
+        accumulate_sd19_snapshot(&B4, grp, U4, P4, tb2_sp, tb2_tm, G_out + 361, v_out + 19);
+    }
+    double inv = 1.0 / (double)n_meas;
+    for (int i=0;i<2*361;i++) G_out[i]*=inv;
+    for (int i=0;i<2*19;i++)  v_out[i]*=inv;
+    for (int i=0;i<2*6;i++)   lf_out[i]*=inv;
+    for (int i=0;i<8;i++)     diag_out[i]*=inv;
+    *mh_acc_out = (mh_c > 0) ? (mh_a / (double)mh_c) : 1.0;
+    free(U8); free(U4); free(P8); free(P4);
+    box_free(&B8); box_free(&B4);
+}

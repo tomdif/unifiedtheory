@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonThermalEdgeBounds
+
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.spatial_cost
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.vacuum_bound
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.logarithm_cancellation
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.square_tail
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.moment_lift
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.cheb_step
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.cheb_unit_step
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.separated_at_edge
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.trace_square_lift
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.doubling_decay
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.tail_comparison
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.plaquette_projector
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.local_overlap
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.stationary_rayleigh
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.exponential_tail_sum
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.angle_cost
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.keep_one_level
+#print axioms UnifiedTheory.Audit.WilsonThermalEdgeBounds.positive_low_terms

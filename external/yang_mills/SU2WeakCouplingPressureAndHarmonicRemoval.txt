@@ -1,0 +1,165 @@
+SU(2) weak-coupling pressure and removal of the microscopic harmonic field
+
+On an isotropic four-dimensional periodic Wilson lattice of side n, use
+probability Haar links, E_p=1-Re Tr(U_p)/2, S=sum_p E_p and coupling b
+in exp(-bS). As n,b tend to infinity with b/n->0, the expectation of
+each individual plaquette satisfies b E[E_p] -> 3/4. This determines
+the constant harmonic field in NeutralPlaquetteMicroscopicWardLimit.txt.
+
+The pressure argument below adapts Sourav Chatterjee's published U(N)
+proof to SU(2). His Theorem 2.1 is stated for U(N) in open boxes. The
+SU(2) chart, change of Lie algebra dimension, periodic comparison and
+energy consequence here are separate deductions. Primary reference:
+
+  S. Chatterjee, The leading term of the Yang--Mills free energy,
+  J. Funct. Anal. 271 (2016), 2944--3005,
+  https://doi.org/10.1016/j.jfa.2016.04.032
+  Author's complete proof, with the section numbers used here:
+  https://arxiv.org/pdf/1602.01222
+
+1. Group-specific steps of the open-box proof
+
+Chatterjee's action is sum phi(U_p), phi(U)=Re Tr(I-U). Our SU(2)
+normalization is phi(U)=2 E_p. Use his inverse coupling t=g_0^(-2)=b/2.
+Let d>=2, B_n={0,...,n-1}^d and e_n=(d-1)n^d-d n^(d-1)+1, the number
+of unfixed edges in the open-box spanning-tree gauge of Lemma 17.1.
+
+(a) Replace the U(N) Haar calculations of Sections 6 and 11. Let sigma_j
+be the three Pauli matrices. Traceless Hermitians have the Hilbert--Schmidt
+orthonormal coordinates H=x.sigma/sqrt(2), x in R^3. Write theta=|x|/sqrt(2).
+The map exp(iH)=cos(theta)I+i sin(theta) xhat.sigma is one-to-one on
+theta<pi. The normalized S^3 Haar measure there is
+
+        C_SU2 [sin(theta)/theta]^2 dx,   C_SU2=1/(4 sqrt(2) pi^2).
+
+This follows from the area element sin(theta)^2 dtheta dOmega divided
+by 2pi^2. Its Hilbert--Schmidt chord from I is 2sqrt(2)sin(theta/2).
+Consequently the identity ball of chord radius 2r contains the image
+of |x|<=r and lies in the image of |x|<=3r for all sufficiently small
+r. For each nonnegative integrand the comparison in Theorem 11.1 holds
+with density between C_SU2 exp(-Cr^2) and C_SU2 there. Product comparison
+multiplies these bounds for every unfixed edge. The same chart gives
+the small Haar-ball bound of Corollary 6.3 with exponent 3. The principal
+Hermitian logarithm on this chart has eigenvalues +theta,-theta and
+trace zero. This direct chart covers all uses of the U(N) Weyl volume
+and GUE normalization, the full-dimensional principal log, and the
+Lebesgue density argument of Section 11. Chatterjee discusses the
+compact subgroup issue immediately after Theorem 11.1 (PDF p. 24).
+
+(b) Sections 7--10 use the chord identity phi(U)=||I-U||_HS^2/2,
+unitary invariance and the product triangle inequality, the preceding
+Haar lower bound, positivity of the action and tree gauge fixing. The
+tree gauge and all plaquette fillings use products and inverses of the
+original SU(2) links. Conditional independence and Haar invariance on
+the off-tree links prove Lemma 9.3 and Corollary 9.4 for SU(2) as well.
+The energy truncation and nonlinear Poincare bound of Theorem 10.1
+and Lemma 10.2 use precisely these facts. The trace in phi is still
+taken in the defining two-dimensional matrix representation.
+
+(c) Sections 12--15 involve scalar Gaussian probabilities and the
+scalar lattice Maxwell quadratic form on the open-box axial gauge.
+Their bounds and the limit f_M=lim_(n->infinity) F_M(B_n) from Theorem
+15.2 are independent of the matrix group. Section 16 uses the expansion
+of the matrix exponential and trace cyclicity. Restrict these Hermitian
+estimates to the traceless subspace inside 2-by-2 matrices. The quadratic
+form M_n(H)=sum_p ||(dH)_p||_HS^2 splits into THREE independent copies
+of the scalar Maxwell form in the basis of (a). Thus Eq. (16.1) becomes
+Z_H=(Z_M)^3. The O(n^d r^3) action remainder in Theorem 16.3 bounds
+the same restricted configurations.
+
+(d) In the upper comparison, Lemma 17.2 now inserts the chart constant
+C_SU2 on e_n edges and rescales each three-vector by sqrt(t), with
+Jacobian t^(-3 e_n/2). Lemmas 17.3--17.5 are box, face and action
+estimates. In particular 0<=phi(U)<=4 follows from unitarity in SU(2).
+In the lower comparison, Lemma 17.6 restricts the Gaussian field to a
+coordinate box inside the HS ball. Take independent boxes on the three
+orthonormal coefficients, each of radius <=sqrt(t)r/sqrt(3), so their
+product lies inside the required ball. Equations (17.9)--(17.10) follow
+by the scalar Theorem 14.3 three times, with a fixed change of constants.
+This is where merely counting entries of a traceless matrix would
+incorrectly treat the two diagonal entries as independent. The choice
+r=t^(-2/5), the box tilings, the unrestricted joint limit in Lemmas
+17.4 and 17.7, and the squeezing in the proof of Theorem 2.1 then
+give, for n,t->infinity independently,
+
+  n^(-d) log Z_open(b) + [3e_n/(2n^d)] log(b/2)
+                  -> (d-1)log C_SU2 + 3 f_M.                      (1)
+
+All appearances of dimension in the Gaussian volume and determinant
+have become 3; bounds using the matrix order still use order 2. No
+explicit value of f_M enters the plaquette calculation.
+
+2. Periodic change of boundary and differentiation
+
+Take d=4 and n>=3. Couple the open-box and periodic integrals by
+adjoining the wraparound links as independent probability Haar. The
+extra action has 6[n^4-n^2(n-1)^2]=6(2n^3-n^2) plaquettes, each with
+0<=E_p<=2. With F=(log Z)/n^4 this gives
+
+            0<=F_open(b)-F_per(b)<=24 b/n.                         (2)
+
+For b/n->0, the e_n/n^4 boundary correction times log(b/2) also
+vanishes. Thus F_per(b)=-(9/2)log b+C+o(1), where C is common to
+all such sequences. This includes n=P/a on the granted fixed physical
+period and logarithmic-coupling trajectory. The same expansion holds
+at (1-theta)b and (1+theta)b at the SAME n, for each fixed 0<theta<1.
+
+At finite n, F_per is convex in b and -F_per'(b)=E[S]/n^4. Its two
+secants sandwich b E[S]/n^4 between
+
+   [F_per(b)-F_per((1+theta)b)]/theta
+       and [F_per((1-theta)b)-F_per(b)]/theta.
+
+Their limits are (9/2)log(1+theta)/theta and -(9/2)log(1-theta)/theta.
+Let theta decrease to zero after n,b increase. Then b E[S]/n^4->9/2.
+Lattice translations and axis permutations on the isotropic periodic
+cube make the expectations of its six plaquette orientations equal,
+giving b E[E_p]->3/4. The argument does not differentiate an asymptotic
+remainder or infer a second derivative. It supplies no comparable
+orientation-specific conclusion on an arbitrary anisotropic rectangle.
+
+On the matched sequence one can keep a convergence rate for this mean.
+Here are the estimates for d=4 and n>=4b^2. Lemma 15.3 and Eq. (15.8)
+give |F_M(B_m)-f_M|<=C log(m)/m: take successive dyadic m-1, sum their
+O(k/2^k) differences, then use the arbitrary-side comparison at the
+end of the proof of Theorem 15.2. In the upper bound of Lemmas
+17.2--17.4 take m=floor(t^(1/32)). The box-boundary and Maxwell errors
+are O(t^(-1/32) log t); the Taylor error t delta_(m,t)^3 is at most
+C t^(-17/64)(log t)^(3/2), using Eq. (17.2)'s delta from Lemma 17.2.
+The outer tiling error is O(m log(t)/n). In the lower bound compare
+with side floor(t^2) by Lemma 17.5 at cost O(1/t+t/n). Lemma 17.6
+on that side costs O(t^(-1/60)log t); the remaining Maxwell and
+edge-count corrections fit that bound. Equation (2) also fits it.
+The periodic expansion therefore has remainder O(b^(-1/60)log b)
+uniformly on these large cubes. The same estimates apply at the two
+neighboring couplings for b large, since n is still greater than
+their squared coupling by a fixed factor. Choosing secant width
+theta=b^(-1/120)sqrt(log b) gives
+
+       |b E[E_p]-3/4| <= C b^(-1/120)sqrt(log b).
+
+This estimates a single local first moment. It gives no rate for the
+joint plaquette-field approximation on a growing set of sites.
+
+3. Consequence for the existing microscopic Ward limit
+
+For a plaquette transported to a common vertex frame write U=A I+i v.sigma
+and B_p^(b)=sqrt(b)v. Then |B_p^(b)|^2=b(1-A)(1+A)<=2b E_p. For any
+subsequential fixed-neighborhood law B=G+h from section 2 of
+NeutralPlaquetteMicroscopicWardLimit.txt, lower semicontinuity of
+the squared norm gives E|G_p+h_p|^2<=3/2 by the preceding limit.
+
+For a scalar color, the Maxwell covariance is projection onto the
+range of the lattice exterior derivative on one-forms. Away from zero
+Fourier momentum its rank is three, since wedging with a nonzero
+covector in dimension four has one-dimensional kernel on one-forms.
+The single point of zero momentum has zero Haar measure in frequency
+space. Axis symmetry then gives equal integrated diagonal weights on
+the six plaquette orientations, each 3/6=1/2. The three independent
+colors give E|G_p|^2=3/2. Since G is centered and independent of h,
+E|G_p+h_p|^2=3/2+E|h_p|^2. Therefore h_p=0 almost surely for every
+orientation. The finite-dimensional microscopic limit is the pure
+projected Maxwell Gaussian in law. The local moment bounds in the Ward
+note also give convergence of fixed polynomial moments. These claims
+hold at fixed lattice separations; they do not establish any positive
+physical exponential decay rate or a continuum Yang--Mills mass gap.

@@ -1,0 +1,170 @@
+NINTH SWARM ROUND: LOCAL SURROGATES, GLOBAL BUDGETS, AND SPATIAL MEMORY
+2026-11-16. Construction granted. Physical continuum mass gap UNPROVED.
+Status: substantive progress; no unsurpassable physical obstruction proved.
+
+1. What this round resolves
+The previous round constructed positive gauge-covariant cells, but their
+exact-vacuum weights required the unknown conditional h^2 measure. This
+round replaces those weights by explicit local Haar averages and proves
+their error directly for the actual transfer operator. It also separates
+three properties that cannot be silently combined: local implementation,
+finite global rank, and exact preservation of the physical vacuum.
+
+The notation is T=K/lambda0, Th=h, ||h||=1, 0<=T<=I, on product Haar
+space, restricted to gauge-invariant states when discussing physical
+states. The physical time of t transfer steps is a*t. Auxiliary cell
+filter steps and conditional updates are not physical time.
+
+2. Explicit local positive averages without vacuum weights
+SwarmLocalHaarVacuumSurrogate.txt uses the radius-two gauge frame and
+contractible holonomies of GaugeCovariantPositiveCells.txt. For a cell C
+at fixed exterior R, let
+
+  F0 psi = (integral_C dU_B)^(-1) integral_C psi(V_B,R)dV_B.
+
+The cell volume is independent of R by Haar invariance. F0 is a positive
+orthogonal projection, fixes the Haar constant, commutes with gauge and
+center transformations, and depends only on a finite geometric collar.
+It does not in general fix h. For side d=2/k and b selected links,
+
+  ||(I-F0)T||^2 <= 81 D0 beta b d^2/pi^2,
+  D0=exp(2 sqrt(3) b d).
+
+This follows from Haar cell Poincare and the previously established
+actual all-input derivative bound ||X_(e,c)T psi||^2<=27 beta ||psi||^2.
+The density comparison D0 has no beta factor. For the explicit b=3
+gauge construction, fiber rank is (8k^3)^3 and resolution k of order
+1+sqrt(beta)/epsilon suffices for local error epsilon.
+
+The same-cell true-vacuum projector Gh has the sharp angle bound
+
+  ||Gh-F0|| <= tanh[osc_C(log h)/2]
+             <= tanh[(3 sqrt(3)/2) beta b d].
+
+This controls within-cell shape, not the masses M_C(R)=integral_C h^2
+or their distant correlations. The normalized F0h approximates h, but
+the Perron vector of F0TF0 can be almost orthogonal to h even when
+||(I-F0)T|| tends to zero. The note proves this using a strictly positive
+four-state example; that example is not Wilson Yang--Mills. Exact memory
+retains F0h and its harmonic norm, avoiding this unsupported vacuum reset.
+
+3. Composing the local filters: proved locality and honest volume cost
+LocalCellSweepsAndGlobalRank.txt partitions spatial links into the three
+incoming links at each vertex. Projections with root distance greater
+than two commute. The dependency graph has degree at most24, so at most
+25 commuting layers suffice. If R is the ordered product of the layers,
+S=R*R is a positive self-adjoint Haar Markov filter. One application of
+S enlarges the support of a local observable by at most100 lattice steps.
+
+For N spatial vertices and the local error rho_cell above,
+
+  ||(I-R)T|| <= sqrt(N) rho_cell,
+  ||(I-S)T|| <= 2 sqrt(N) rho_cell.
+
+The number of layers cannot replace N in this estimate. Fixed local
+resolution has not been shown to give a volume-uniform global state
+approximation. Moreover, finite fiber rank and finite depth do not imply
+finite global rank when the cell partitions depend on adjacent variables.
+An exact two-circle example has fiber rank two for each update but
+infinitely many eigenvalues 4/(pi^2 k^2), k odd, after three updates.
+This rules out that automatic inference; it does not compute the rank
+of the actual Wilson filter.
+
+4. A global representation budget avoids separate local-error sums
+SwarmGlobalCasimirBudget.txt takes M=3N links and
+
+  F_ell = 1_[0,M ell](sum_e Casimir_e).
+
+Then ||(I-F_ell)T||^2<=alpha=81 beta/ell independently of M, and
+
+  rank F_ell <= [e(1+3sqrt(pi)/4)(1+ell)^(3/2)]^M.
+
+The total budget is extensive and the rank is exponential in volume.
+The projector is spatially nonlocal. Its vacuum loss satisfies
+||(I-F_ell)h||^2<=alpha/6. Adding h increases rank by at most one;
+alternatively a rank-preserving global rotation gives a projection G
+with Gh=h and
+
+  ||(I-G)T||^2 <= alpha/(1-alpha/6).
+
+At ell>=351 beta/2 this is at most1/2, giving a two-step fast inverse
+and harmonic norm bounded by2. The proof uses the actual global Perron
+equation, not an invented conditional one. Every actual band T>=p_*>rho
+injects into ran G, with retained norm at least
+sqrt(1-rho^2/p_*^2) times its original norm.
+
+The note also bounds truncation errors for fixed smooth local physical
+observables, uniformly in volume and physical time while retaining the
+exact full T. This is not a finite-dimensional replacement semigroup.
+Exact-vacuum product examples show how small losses at many independent
+links can still accumulate on states arbitrarily near the vacuum energy.
+
+5. Exact spatial memory quotient and its restricted decay theorem
+SwarmSpatialMemoryQuotient.txt uses the product kinetic representative
+K=w C w on the gauge-invariant sector. Splitting the spatial action into
+terms touching B and exterior terms gives exactly
+
+  K=V (C_B tensor K_ext) V.
+
+Each memory term M_k=F T Q(QTQ)^k Q T F, with r=k+2, has kernel
+
+  M_k(U,V)=lambda0^(-r) K_ext^r(z0,zr) E_bridge[A_k].
+
+The bridge is a positive normalized exterior path measure. The local
+insertion A_k contains the signed Q factors; they are not probabilities.
+For a geometric Casimir cutoff, |A_k|<=d_B. A finite-collar Haar-cell
+projector has the analogous endpoint reproducing-diagonal bound, with
+its actual cell volumes and enlarged collar. This extends the identity
+to the explicit local surrogate without giving unknown h-frames locality.
+
+A distant endpoint variation has the exact connected derivative
+partial E_bridge A_k=Cov_bridge(A_k,score), with score oscillation at
+most2 beta |v|. Each interior link has at most12 spatial and2 temporal
+neighbors. A direct comparison argument therefore proves, for
+c=14 tanh(beta)<1 and spatial distance R from the insertion collar,
+
+  |partial E_bridge A_k| <= d_B beta |v| c^R/(1-c).
+
+The symmetric influence matrix's column sums make this uniform in
+memory depth. The result is a pointwise normalized-quotient bound in
+the stated strong-coupling range. The positive exterior prefactor can
+be large. Combining it with the temporal operator-norm memory tail
+requires a further compatible norm estimate; no infinite spatial
+operator expansion or intermediate-coupling bound is inferred.
+
+An original Wilson half-plaquette also exposes a failed shortcut:
+inverse kinetic propagation of its magnetic weight is outside L^2.
+With a_l=I_(l+1)(beta)/I_1(beta), its three-link inverse coefficients
+grow as a positive constant times n(n!)^2(2/beta^2)^n, n=l+1.
+Thus bounded cancellation by the exterior kinetic inverse is invalid.
+Scalar bridge normalization remains valid and uses no such inverse.
+
+For close projections ||F-G||=delta, the full retained evolutions obey
+||F T^t F-G T^t G||<=2delta for every t. The note additionally proves
+a spectral-parameter Schur comparison with explicit denominators. These
+are additive stability estimates; converting them to physical gap
+control still requires the correct scale, centering and coercivity.
+
+6. Verification and next mathematical target
+Four probes passed82 high-level cases:21 local-sweep cases,14 Haar
+surrogate cases,24 global-Casimir cases, and23 spatial-memory cases.
+All four Python files compile. Analytical derivations were reviewed by
+the parent and an independent swarm branch. Finite numerical examples
+check identities and constants; they do not certify continuous Wilson
+spectra or replace the proofs. Nothing here is Lean formalized.
+
+The previous round's20 hashed artifacts were revalidated unchanged.
+The companion verification JSON lists final hashes and exact scope.
+
+The remaining target is a retained, vacuum-centered coercivity bound in
+the correct harmonic norm, uniform in physical volume and along the
+continuum scaling trajectory. For a retained defect S with norm Z and
+vacuum coordinate eta, its form has to control
+
+  <u,S u> >= c_a [<u,Z u>-|<eta,Z u>|^2/<eta,Z eta>],
+
+with constants that yield a positive physical energy scale after exact
+reconstruction. Strong-coupling spatial response, a fast eliminated
+sector, and accurate local cutoffs do not yet supply this inequality
+through order-one effective coupling. The common exponential heat
+decay rate requested by the user remains unproved.

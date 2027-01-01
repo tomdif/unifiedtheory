@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonBridgeSampleSize
+
+#print axioms UnifiedTheory.Audit.WilsonBridgeSampleSize.trace_excess
+#print axioms UnifiedTheory.Audit.WilsonBridgeSampleSize.trace_iterate
+#print axioms UnifiedTheory.Audit.WilsonBridgeSampleSize.upper_margin
+#print axioms UnifiedTheory.Audit.WilsonBridgeSampleSize.tail_margin
+#print axioms UnifiedTheory.Audit.WilsonBridgeSampleSize.sample_lower_error
+#print axioms UnifiedTheory.Audit.WilsonBridgeSampleSize.projected_plane
+#print axioms UnifiedTheory.Audit.WilsonBridgeSampleSize.plane_margin
+#print axioms UnifiedTheory.Audit.WilsonBridgeSampleSize.nodal_margin
+#print axioms UnifiedTheory.Audit.WilsonBridgeSampleSize.large_ratio
+#print axioms UnifiedTheory.Audit.WilsonBridgeSampleSize.small_ratio

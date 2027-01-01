@@ -1,0 +1,294 @@
+The softest Maxwell refresh mode survives equilibration of Wilson collars
+19 November 2026
+
+Use the homogeneous rooted-link Wilson box, even side L, tent w and pinned
+interior-gauge-invariant conditional refresh gap delta(y) of
+DistantWilsonRefreshPairsAndDiffusiveCollarAverages.txt. The continuum
+finite-size test requires a scaled local gap exceeding 5/4. The following
+is an upper test on that sufficient criterion. It gives no upper bound on
+the physical transfer gap. The Wilson conclusion is proved for growing
+mesoscopic boxes; the Gaussian conclusion holds at every box size.
+
+1. Exact conditional Maxwell gap for all affine pins
+
+Let d map real positive free links to oriented curls on all plaquettes
+touching the box, extending variations by zero outside. Let K=d* d and
+X=(ker d)^perp. The nullspace consists exactly of gradients of vertex
+functions vanishing on exterior anchors: extend the cochain by zero, use
+zero curl to integrate it on the simply connected covering grid, and use
+connectivity of the retained exterior to choose the potential zero there.
+One may use an embedding in Z^4, since the box and its shell fit without
+wrapping. The same conclusion holds in each of three independent colors.
+
+Arbitrary fixed exterior Lie-algebra pins give an affine Gaussian with
+density proportional to exp[-b||d x+c||^2/2] on X. Its covariance is
+b^(-1)(K|X)^(-1); the pins only shift the mean. Resampling an original
+coordinate e changes the quotient x along Pi_X e. Conditional on the
+other quotient information this is a full Gaussian line conditional with
+precision b||d e||^2=6b in the original coordinate parameter. Equivalently
+after whitening z=sqrt(b) K^(1/2)(x-mean), it resamples exactly the unit
+direction n_e=K^(1/2)e/sqrt(6). This defines all updates on the physical
+quotient without a nonnormalizable noncompact gauge volume.
+
+On first Gaussian chaos that conditional expectation is the projection
+P_e=I-n_e n_e^*. On k-th Gaussian chaos it is P_e tensor k restricted to
+the symmetric subspace; this follows by conditioning Gaussian Wick powers
+or their exponential generating functions. For k>=1,
+I-P_e tensor k >= (I-P_e) tensor I tensor ... tensor I, since ran(P_e
+tensor k) lies inside ran(P_e tensor I tensor ... tensor I). Summing the
+weighted inequalities gives a lower bound by the first-chaos gap on all
+positive chaoses, with equality already attained on first chaos. In three
+colors resample the three copies of n_e together and use the same proof.
+Thus at every L and for every set of affine pins the exact gap is
+
+ d_M(L)=(1/6) lambda_min,positive[W^(1/2) K W^(1/2)],   W=diag(w_e).    (1)
+
+Indeed K^(1/2) W K^(1/2) on X and the displayed matrix have the same
+nonzero spectrum. No collar averaging of any kind changes (1).
+
+2. An analytic witness and direct finite-dimensional checks
+
+For a one-color current j in X the linear reading has refresh variance
+form sum_e w_e j_e^2/(6b) and variance <j,(K|X)^(-1)j>/b. For arbitrary
+test potential a with da nonzero the latter is >=<j,a>^2/(b||da||^2).
+Choose a along direction 1 only, with a_e=g(y) along the full anchored
+row at transverse coordinate y, g=prod_(i=2..4) sin(pi(y_i+1)/(L+1)).
+Set j_e=g(y)/wbar_L(y) on that row and zero in the other directions,
+wbar_L(y)=sum_(x_1)w(x_1,y)/L. This current annihilates every interior
+gradient by telescoping the complete row, so j lies in X. The weighted
+square sum equals <j,a>=L sum_y g(y)^2/wbar_L(y). The six transverse
+Dirichlet differences give ||da||^2=6(1-cos(pi/(L+1)))L sum_y g(y)^2.
+Consequently
+
+ d_M(L) <= [1-cos(pi/(L+1))] sum_y g^2 / sum_y (g^2/wbar_L).           (2)
+
+The longitudinally averaged continuum tent is s(1-s), where s is minimum
+distance to a face of the transverse unit 3-cube. The integrand g^2/wbar
+extends to zero at its boundary, and the same uniform boundary control
+holds in the discrete sum because |g|<=C s_discrete and wbar_L>=c s_discrete.
+Under density proportional to g^2 the survival function of s is
+[1-2s+sin(2 pi s)/pi]^3 on [0,1/2]. Riemann sums in (2) give
+
+ limsup L^2 d_M(L) <= pi^2/(2J) = 0.825807... (rounded),
+ J=int_0^(1/2) 6(1-cos(2 pi s))[1-2s+sin(2 pi s)/pi]^2/[s(1-s)] ds.  (3)
+
+Even the elementary bound J>=4 gives pi^2/8<5/4 rigorously. The reduction
+from the ordinary sine-row witness is strict by the strict arithmetic vs
+harmonic mean inequality for the nonconstant wbar under g^2.
+
+For direct numerical checks assemble the oriented sparse incidence matrix
+d from the actual touching plaquettes and G_0 from the interior vertex
+gradients. Verify d G_0=0 and diag(d* d)=6. Compute the lowest eigenvalue
+of U*U+Z Z*, where U=d W^(1/2), Z=W^(-1/2)G_0. Dividing by six returns
+(1): the lifted null spectrum is spec(G_0^* W^(-1) G_0) >=
+32 sin^2(pi/(2L)) by the Dirichlet lattice vertex Laplacian and w<=1/2.
+This is strictly above six times the trial (2), since wbar_L<=1/2.
+Sparse real symmetric Lanczos gave
+
+ L                    2          4          6          8         10         12
+ L^2 d_M(L)       .279031    .394646    .439210    .466649    .486571    .502128
+
+Eigenvector residuals in the lifted, unscaled matrix were below 3e-10.
+These are floating-point diagnostics. Equations (1)-(3) prove the claims
+without treating the numerical outputs as certified lower bounds.
+
+3. Lifting the optimizing Maxwell reading into the actual Wilson box
+
+Take b->infinity, L->infinity even, with L^27(log b)^(3/2)/sqrt(b)->0.
+Suppose the pins admit an exterior gauge in which all the needed pin
+chords from I are <=eta=C L^4 sqrt(log b/b). The uniform affine-Gaussian
+chart in section 1 of TypicalPinnedWilsonGradientBoxesAndTheQuadraticBallWindow.txt
+then compares the TRUE conditional Wilson measure in an anchored tree
+gauge with the Gaussian exp[-b||d A+c||^2/2] in that same tree section.
+On their common chart the two normalized restricted densities are in
+ratio 1+o(1), all remaining free-link logs have norm <=
+rho=C' L^(15/2) sqrt(log b/b), and both complements have probability
+<=exp(-c B0), B0=L^4 log b + b L^3 eta^2. Briefly, lower-bound the
+conditional partition by a product of b^(-1/2)-caps, then bound touching
+action by C B0/b outside an exponential tail. Anchored length-O(L) tree
+paths and area-O(L^2) fillings give the Wilson chart. The affine Gaussian
+has a shifted mean and a chi-square action excess. On the common chart
+the action error is O(b L^4 rho^3), the log Haar-Jacobian O(L^4 rho^2),
+both o(1) in the stated range. The covariance of any divergence-free
+linear reading is the same in this tree section as in the quotient X.
+
+Choose a real minimizing current j on first chaos in (1), using one color,
+||j||_2=1. For each nonforest free edge e', let V_e' be the ordered edge
+bracketed by its two free tree paths to exterior anchors, all taken in the
+fixed pin frames. Define F_j=sum_(nonforest e') j_e' n.Im V_e' with a
+fixed unit imaginary color n. It is interior-gauge-invariant. On the tree
+section V_e'=exp(A_e'), so its distance from the linear reading j.A in
+that color is <=C L^2 rho^3 on the chart, by the sine Taylor remainder and
+||j||_1<=C L^2. The linear Gaussian standard deviation is >=c/sqrt(b),
+since ||K|| is bounded uniformly in L. The chart error is o(1/sqrt(b)).
+The Gaussian fourth-moment bound centered at its own mean shows that
+restriction to the chart loses only o(1) of its variance. Comparing the
+squared distance to constants on the restricted measures yields
+
+ Var_W(F_j)>=(1-o(1)) <j,(K|X)^(-1)j>/b.                             (4)
+
+For clarity one also needs the original single-link heat-bath form of this
+nonlinear reading. Its first differential at all identity free links on
+the FULL free coordinate space equals j in the direction n: the derivative
+of tree gauging subtracts an interior gradient, which j annihilates.
+Each bracketed word contains a given free edge at most twice, including
+oppositely oriented repeated occurrences. Fix a one-link conditional fiber
+containing a configuration on the good chart. Use that configuration's
+site gauge as fixed coordinates for the entire fiber; it is independent
+of the variable when integrating that fiber. Tree factors there are I at
+the chosen good configuration and each nonforest factor has chord <=C rho.
+The conditional six-staple mode q_* in this coordinate system has chord
+<=C rho from I and resultant norm 6(1+O(rho)); each staple is a product
+of three near-identity links. Replacing the chosen free link by q_* puts
+at most two additional O(rho) factors in any word, even when its length
+is O(L). The gradient of each word projected to the tangent at q_* thus
+differs from its identity gradient (identified by a unit transport) by
+O(rho) per occurrence. Summing |j_e'| gives tangent slope bounded by
+|j_e|+C L^2 rho. In a fixed Euclidean quaternion coordinate a word has
+degree at most two in the resampled link and its conjugate, with ambient
+first and second derivatives bounded by C per word. The omitted radial
+linear term is quadratic in |q-q_*|, since q_*. (q-q_*)=-|q-q_*|^2/2.
+
+The tilted SU(2) one-link law has tangent covariance <=1/[b(6-O(rho))]
+and fourth chord moment about its mode <=C/b^2. The former follows from
+the exact tangent variance E(q.q_*)/[b |sum staples|], the latter by the
+one-dimensional axis integral. Taylor expansion on the sphere gives the
+root conditional variance on every such fiber bounded by
+
+ (1+o(1)) (|j_e|+C L^2 rho)/sqrt(6b) + C L^2/b.
+
+Fibers disjoint from the good chart have total probability <=exp(-c B0);
+there |F_j|<=C L^2. Sum the squared conditional bounds with weights w_e,
+using the triangle inequality in link l^2, at most 4L^4 links, and
+||sqrt(W) j||>=L^(-1/2). The relative error is
+O(L^(9/2)(rho+b^(-1/2)))+o(1)=o(1); the exceptional fiber tail is negligible.
+Hence the actual refresh energy is <=(1+o(1)) sum w_e j_e^2/(6b).
+Dividing by (4) proves the uniform, one-sided comparison
+
+                     delta(y) <= (1+o(1)) d_M(L).                      (5)
+
+No lower comparison or claim that all Wilson modes are Gaussian is used.
+
+4. Equilibrate the complete collar for arbitrarily long times
+
+Freeze all links off the pin set Gamma at identity, including the free box
+links, solely to specify the pin transition kernel in the finite-size test.
+Let nu be the true conditional Wilson law on the pins under these frozen
+values. This law is stationary for every composition of exact pin updates,
+every continuous-time Wilson pin heat bath, and the chord-only sweeps with
+the complementary forest fixed in equilibrium. The separate delta(y) still
+integrates all free box links under their own original conditional law.
+
+There are O(L^3) active pins and touching plaquettes. Restricting the pins
+to caps of radius b^(-1/2) about I gives a conditional partition lower
+bound exp[-C L^3 log b]. All other plaquettes are identity in the extension.
+Consequently its full unscaled action is <=C_0 L^3 log b/b except with
+probability exp[-c L^3 log b]. The pins and all box anchors have an exterior
+tree of depth O(L), with any needed tree cycle fillable by O(L^2) faces
+in the extension, as in the cited chart proof. Each face chord is bounded
+by the square root of twice the total action. Placing this exterior tree
+to I therefore yields eta<=C L^(7/2) sqrt(log b/b), within (5). This event
+concerns the existence of the small pin frame, independent of future box
+sampling. With fixed D and any lower reading 0<=d(y)<=min(delta(y),D/L^2),
+any such invariant pin kernel P, of any duration and any number of sweeps,
+satisfies
+
+ L^2 ess inf (P d) <= L^2 int min(delta(y),D/L^2) dnu(y)
+                    <= (1+o(1)) L^2 d_M(L)+o(1).                    (6)
+
+The infimum includes frozen initial data in the original finite stencil.
+To justify the essential version despite the specific all-I frozen input,
+average the clipped actual gap under the conditional pin law at nearby
+frozen inputs. Its mean is continuous there since finite-volume normalized
+densities vary uniformly on compact link spaces and the clipped gap is a
+bounded measurable function of the pins alone. Each such conditional
+mean bounds the essential infimum on its fiber by invariance. Every
+neighborhood of all-I frozen data has positive probability. This argument
+uses no continuity in the chosen pin time or in the lower reading d.
+
+Thus the soft direction survives any duration of pin mixing on these
+growing weak-coupling SU(2) boxes. In the purely quadratic Gaussian model
+all conditioned gaps already equal (1), including boxes at a fixed
+physical side. For Wilson on a logarithmic continuum trajectory,
+L^27(log b)^(3/2)/sqrt(b)->0 has aL->0. Extending (5) or disproving its
+physical-size analogue at L proportional to 1/a requires a nonperturbative
+bound on the interior interacting law. The current proof does neither.
+
+5. The same linear coordinate lifts on a box of fixed physical side
+
+There is a nonperturbative result for the actual interacting Wilson law at
+L comparable to 1/a, b comparable to log L. Consider ALL linear readings
+F=sum_(e nonforest) c_e.Im V_e in the following anchored axial forest, with
+arbitrary fixed real three-vector coefficients (possibly selected from the
+pins). Fix t=x_1. In a column with transverse coordinates y all in
+{1,...,L-1}, set the direction-1 links at t=0,...,L-2 to be the tree from
+the lower anchored endpoint, and write P_y(t) for its prefix of length t.
+All other vertices in transverse-boundary columns are anchored already.
+The nonforest edge at t=L-1 on an interior column brackets into the entire
+length-L row. A transverse nonforest edge e=(t,y,nu) in the two interior
+columns y,z=y+e_nu gives V_e=P_y(t) U_nu(t,y) P_z(t)^* with a consistent
+anchoring convention. If an endpoint is anchored no tree prefix is used
+there. This is one of the permissible forests in section 3.
+
+Choose h>=C(1+b) log(2+L) and h<L. Let D contain all the nonforest full
+rows in interior columns and all the two-interior-column transverse words
+at t>=h. Write F_D for the sum over D. For EVERY boundary assignment,
+
+ Var(F_D) <= C(1+b) sum_(e in D)|c_e|^2
+          <= C L(1+b)^3 D_w(F),                                        (7)
+
+where D_w(F) is the weighted one-link refresh energy of the complete F.
+For the first inequality use the true conditional law given all links off
+a segment in a single axial column. No two links of that column share a
+plaquette. They are independent tilted Haar factors, each with concentration
+<=6b. Their quaternion means have length <=r_b<=exp[-c/(1+b)]: one can use
+the axis integral with density proportional to exp(k cos theta)sin^2 theta,
+which gives 1-E(cos theta)>=c/(1+k), including bounded k by compactness.
+If a segment of length s occurs exactly once in one word and never in a
+second word, integrating it bounds the covariance of their unit-coordinate
+readings by 2r_b^s. The assertion also covers inverses of segment products.
+
+Two transverse readings on different unordered column pairs have a private
+prefix of length at least h. For the same pair there is only one positive
+transverse edge at each depth, and their unshared suffix is of length
+|t-t'|. Different full rows are disjoint; for a full row and any transverse
+reading at least one of the transverse reading's two prefixes is private.
+Different words that share only a vertex have no common axial link there.
+Thus each absolute covariance row sum over D is bounded by
+C[1/(1-r_b)+L^4 r_b^h]<=C'(1+b). The Schur test proves the first inequality
+even for a different unit color vector on each reading.
+
+For the second inequality in (7), the middle nonforest edge e occurs in
+V_e alone among ALL the bracketed words, since their prefix paths use only
+forest links. Conditional resampling of e is exactly a linear quaternion
+reading of ambient coefficient norm |c_e|. Every tilted Haar law with
+concentration k has smallest ambient covariance eigenvalue >=c/(1+k)^2:
+its tangent variance is E(cos theta)/k, and its axial variance is
+Var(cos theta). On setting z=k(1-cos theta), the normalized axial density
+is proportional to exp(-z) sqrt(z(2-z/k)) on [0,2k]. It converges with
+two moments to Gamma(3/2,1) as k->infinity by domination, giving
+k^2 Var(cos theta)->3/2. At bounded k positive density and compactness
+give the uniform lower bound. Consequently D_w(F)>=c/(1+b)^2 sum_e
+w_e |c_e|^2, and w_e>=1/L completes (7).
+
+If F is supported only on D, its actual pinned Rayleigh quotient is
+>=c/[L(1+b)^3]; for edges of rate bounded below this improves to
+c/(1+b)^3. Both are much larger than L^(-2) on the physical schedule.
+For arbitrary F, its remainder F-F_D is supported on free links in a
+boundary layer of thickness h+O(1): a shallow transverse word only uses
+prefixes t<h, whereas a word touching a transverse-boundary column only
+uses links within one step of that side face. Direction-1 edges in
+anchored columns likewise remain on that side. Therefore if
+D_w(F)<=C_0 Var(F)/L^2, the normalized centered reading differs from
+the centered boundary reading, in relative L^2 norm, by at most
+
+                         C sqrt(C_0(1+b)^3/L).                         (8)
+
+This tends to zero for L~1/a, b=O(log(1/a)), while ah also tends to zero
+with the indicated choice of h. It applies in particular to the lift of
+the first-chaos minimizer from (1) if that lift stays slow at physical side.
+It allows boundary pins of arbitrary size and arbitrary collar averaging.
+The statement concerns linear readings of the bracketed links. Products
+of neighboring bracketed links can cancel their long tree prefixes, as in
+a closed elementary plaquette trace; nonlinear physical singlets are not
+covered by the private-prefix estimate.

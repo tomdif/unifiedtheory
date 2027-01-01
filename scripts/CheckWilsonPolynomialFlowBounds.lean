@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonPolynomialFlowBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPolynomialFlowBounds.logarithm
+#print axioms UnifiedTheory.Audit.WilsonPolynomialFlowBounds.quotient
+#print axioms UnifiedTheory.Audit.WilsonPolynomialFlowBounds.contraction
+#print axioms UnifiedTheory.Audit.WilsonPolynomialFlowBounds.reciprocal
+#print axioms UnifiedTheory.Audit.WilsonPolynomialFlowBounds.quadratic_polarization
+#print axioms UnifiedTheory.Audit.WilsonPolynomialFlowBounds.scale_short
+#print axioms UnifiedTheory.Audit.WilsonPolynomialFlowBounds.scale_affine
+#print axioms UnifiedTheory.Audit.WilsonPolynomialFlowBounds.two_coefficients
+#print axioms UnifiedTheory.Audit.WilsonPolynomialFlowBounds.scalar_trace

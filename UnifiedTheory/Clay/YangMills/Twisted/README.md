@@ -51,8 +51,15 @@ estimate.
 for a positive semidefinite matrix and commuting symmetric involution.
 [KernelDoubling](KernelDoubling.lean) extends the even-time inequality to
 bounded symmetric measurable kernels on any probability space; sector
-composition also requires a measure-preserving involution. Identifying the
-Wilson partition functions with these kernel traces is still by hand.
+composition also requires a measure-preserving involution. [WilsonTransferKernel](WilsonTransferKernel.lean) identifies the periodic and
+twisted lattice partition functions with these kernel traces for any group
+with an invariant probability measure and any finite spatial graph, and
+restates sector doubling for those partition functions (`gauge_sector_double`).
+`wilson_sector_double` takes a plaquette-product slice weight and derives its twist
+invariance from trivial twist holonomy around every spatial plaquette.
+[WilsonFiniteGroup](WilsonFiniteGroup.lean) instantiates it for every finite gauge
+group with the uniform measure, and [WilsonCubicLattice](WilsonCubicLattice.lean)
+for the periodic cubic lattice with a plane twist. SU(2) Haar is not instantiated.
 
 [Z2Torus](Z2Torus.lean) proves a rectangular-loop area bound for the finite
 four-dimensional Z₂ lattice, including its Stokes/minimal-area and degree

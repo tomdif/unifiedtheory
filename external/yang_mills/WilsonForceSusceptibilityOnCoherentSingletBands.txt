@@ -1,0 +1,122 @@
+The homogeneous spatial Wilson force on an entire low singlet band
+18 November 2026. Analytical calculation at finite regulator.
+
+Use the product Haar space of spatial links on an even three-torus as in
+OriginalWilsonTemporalHolonomyAndChargedThreshold.txt. Write K=w C w/lambda0
+for the temporal-gauge transfer normalized at its Perron eigenvalue, C for
+the product of central electric convolutions, and w=exp(-b S_sp/2), with
+S_sp=sum_(spatial p)(1-Re U_p) in unit-quaternion conventions. K is
+positive semidefinite and commutes with all site gauges. Its restriction
+K_c to the sum of the single-site adjoint isotypes satisfies 0<=K_c<=qI,
+q=exp(-c/(1+b))<1, by section 3 of that note. The physical transfer is
+the singlet restriction. All cutoff eigenfunctions with positive eigenvalue
+are smooth by their integral equation.
+
+1. A positive force susceptibility for each slow eigenstate
+
+Fix deterministic Lie algebra coefficients u_e and let D differentiate
+U_e -> exp(t u_e) U_e on all the links simultaneously. Put W=D log w,
+a real multiplication operator. Both D and W map singlets into the
+indicated charged space: the three components at each source vertex
+rotate in its adjoint representation under the independent site gauges.
+The constant-coefficient D is Haar-skew and commutes with C. Thus
+
+                 DK-KD=WK+KW.
+
+If K psi=lambda psi for a singlet and lambda>q, then
+
+       D psi=R_lambda W psi,   R_lambda=(lambda+K_c)/(lambda-K_c).
+
+Taking the real part of the pairing with W psi and integrating by
+parts on product Haar gives the exact identity
+
+ ||W psi||^2 + 2 sum_(j>=1) lambda^(-j)||K_c^(j/2) W psi||^2
+       = (b/4) integral (D^2 S_sp)|psi|^2 dU.                         (1)
+
+This is nonnegative for every deterministic u, including nonlocal u.
+For each plaquette the absolute second derivative is bounded by
+(sum_(e in p)|u_e|)^2: differentiating twice inserts Lie generators
+in a product of unitary factors, whose normalized trace has absolute
+value at most their operator norm product. Four spatial faces meet
+each edge. Summing and applying Cauchy-Schwarz bounds |D^2 S_sp| by
+16 sum_e |u_e|^2. For one edge, each unit color gives D^2 S_sp equal
+to sum_(p containing e) Re U_p. The three-color sum of (1) is
+(3b/4) times this averaged plaquette sum. The directions in (1) are
+fixed before observing U. Testing against a field-dependent horizontal
+Hessian eigenvector would differentiate its coefficients too.
+
+2. Simultaneous bound for coherent superpositions
+
+Let H_p be the singlet spectral subspace [p,1], with sqrt(q)<p<=1.
+Use T=K restricted to H_p, X=D|H_p, B=W|H_p as operators to the
+charged space. The finite-dimensional input makes all three bounded.
+Solving XT-K_c X=BT+K_c B gives the norm-convergent expansion
+
+                 X=B+2 sum_(j>=1) K_c^j B T^(-j).
+
+Iteration has a remainder bounded by a constant times (q/p)^j.
+Define R=(I+K_c)/(I-K_c), Y=R^(1/2) B and Z=R^(-1/2)(X-RB).
+Then Z=2 sum K_c^j R^(-1) Y (T^(-j)-I). Functional calculus gives
+
+ ||K_c^j R^(-1)|| <= 2 q^(j/2)/(j+2),     ||T^(-j)-I||<=j(1-p)p^(-j).
+
+For the first inequality maximize s^(j/2)(1-s) on [0,1], retaining
+another s^(j/2)<=q^(j/2); for the second use 1-p^j<=j(1-p).
+It follows that ||Z||<=eta ||Y|| with
+
+                   eta=4(1-p) sqrt(q)/(p-sqrt(q)).
+
+For any psi in this band, the integration by parts in (1) still
+gives the equality with Re<B psi,X psi>, which is now
+||Y psi||^2+Re<Y psi,Z psi>. Taking a maximizing unit input for Y
+and then completing the square for an arbitrary unit input proves
+
+ ||R^(1/2) W|H_p||^2 <= 4b ||u||^2/(1-eta),
+ integral (D^2 S_sp)|psi|^2 dU >= -4 eta^2 ||u||^2/(1-eta),          (2)
+
+when eta<1. Here ||u|| is the full link ell^2 norm. The same proof
+gives ||X||<=(1+eta)||R^(1/2)|| ||Y||. For 1-p a sufficiently
+small universal multiple of 1-q, (2) is uniform in spatial volume
+and in the dimension of the input band. In particular p=exp(-aE)
+for fixed physical E gives eta=O(aE(1+b)) on the logarithmic
+trajectory. The possible negative averaged curvature on ANY coherent
+unit vector in the band is of order at most (aE(1+b))^2 ||u||^2.
+
+Replacing the arithmetic average of distinct R_lambda by a positive
+Gram kernel would incorrectly remove this coherence error. Even a
+one-dimensional charged output with eigenvalue s in (0,p), and row
+B=(1,1) on two levels, gives a symmetrized form with diagonal r_i
+and off-diagonal (r_1+r_2)/2, r_i=(lambda_i+s)/(lambda_i-s).
+Its determinant is -(r_1-r_2)^2/4. This tests the operator inference
+alone and asserts no negative Wilson matrix element.
+
+3. What the positive sum measures in both the vacuum and excitations
+
+There is a volume-uniform leading coefficient after summing over
+space. Normalize C to be stochastic and use K_raw=w C w before
+Perron normalization. Then K_raw<=w^2, so log(K_raw+epsilon I)
+<=log(w^2+epsilon I) by operator monotonicity. On a normalized
+band vector let epsilon decrease to zero to obtain
+
+      b <S_sp> <= -<log K_raw> <= -log(lambda0 p).
+
+The product of identity caps of angular radius c/sqrt(b) gives
+lambda0>=exp(-C N^3) for b>=1. Indeed the normalized indicator
+of that product has a Rayleigh quotient with w>=exp(-C N^3)
+at both ends. Each one-link kinetic density between two cap
+elements is >=c' b^(3/2), and the cap has Haar volume >=c'' b^(-3/2).
+The unprojected top eigenfunction is gauge invariant by positivity
+and uniqueness. Since the spatial three-torus has 3N^3 plaquettes,
+summing the three-color one-edge identity over all edges gives,
+for every normalized singlet eigenvector with lambda>q and lambda
+bounded below by a positive constant,
+
+    sum_(e,A) <W_e,A psi,R_lambda W_e,A psi> = 9b N^3 + O(N^3).
+
+Each plaquette has four edges. This estimate includes the vacuum.
+Positivity of these separate, extensive susceptibilities gives no
+lower or upper sign for their excited-minus-vacuum difference.
+The resolvent in (1) propagates an external color. A physical neutral
+threshold would require control of the connected response after the
+vacuum contribution has been removed on the physical source space.
+No value of the continuum mass is determined by (1) or (2).

@@ -1,0 +1,225 @@
+SPECTRAL-BUFFER OBSERVABILITY AND SHIFTED PHYSICAL RECONSTRUCTION
+2026-11-16. Supplement to the twenty-third swarm round.
+Construction granted. Continuum Yang--Mills mass gap UNPROVED.
+
+1. The precise improvement and its unproved hypothesis
+
+Fixed-scale compactness and a strict Doeblin contraction of D=J*J do
+not provide a physical gap or stable inversion of small observation
+eigenvalues. Even a uniform COMPRESSED low-energy observation bound
+need not stabilize reconstruction from a FIXED window. Section5 gives
+a strictly positive actual finite Markov-observer counterexample which
+preserves the vacuum and the observation contraction.
+
+There is nevertheless a quantitative repair using ACTUAL physical
+translation and a spectral buffer. Let J be a contraction from an
+actual observation L2 space into a physical target Hilbert space H,
+with H>=0 its Hamiltonian. Write L=JJ*. Choose0<=Lambda0<Lambda1 and
+E_i=1_[0,Lambda_i](H). Suppose the actual low-band inequality
+
+                      E1 L E1>=c E1,   0<c<=1,                  (1)
+
+has been established. Then for every phi in ran E0 and every allowed
+physical shift s there is a shifted trial probe with
+
+ ||phi-e^(-sH)Jg||^2<=c^-1 exp[-2s(Lambda1-Lambda0)]||phi||^2,
+ ||g||^2<=c^-1 exp(2s Lambda0)||phi||^2.                          (2)
+
+No commutation of L with H is assumed. No positive lower bound on H
+is assumed. The hypothesis(1) is a LOWER observation estimate and is
+not supplied by the present upper/smoothing/source budgets.
+
+For regularization alpha in(0,1], physical shifts s aligned to a_m,
+and p=1-Lambda0/Lambda1>0, this implies
+
+ R_(shift_s,alpha)(phi)
+   <=c^-1[1+exp(2a_m Lambda0)] alpha^p ||phi||^2                 (3)
+
+at s=a_m ceil[log(1/alpha)/(2a_m Lambda1)]. The window is translated
+farther into the future as alpha decreases; (3) is NOT a bound for one
+fixed window. It is a conditional reconstruction theorem, not a mass-gap
+proof. The compactness limitation on(1) is essential and appears below.
+
+2. One target space and the actual shifted observer
+
+There are two valid applications, which must not be mixed. One may take
+the raw joint physical space J_joint and its H_joint from
+SwarmJointPhysicalTimeLimit, with J mapping local coarse probes into
+that space. Alternatively take the accepted source space S, Hamiltonian
+H_S, and J_acc=Pi_S J_raw. Use L=J_acc J_acc* and E_i in S in this
+second application. Every norm, compression, inverse and error below is
+in the chosen target. A raw joint inverse is not silently identified
+with an accepted projected inverse.
+
+The actual aligned translation identity in either target is
+
+                        J_s=e^(-sH)J.                           (4)
+
+For a finite local observation window W, identify its shifted L2 domain
+with the original domain by translation; the actual stationary limiting
+coarse law gives an isometry. The shifted observation is the actual
+window W+s, with all previous kernels, tags and normalizers retained.
+An accepted projection still gives a contraction, though its Gram need
+not have a pointwise Markov kernel after that projection.
+
+There is also a full buffered-future application. Complete the bounded
+local invariant future cylinders in their ACTUAL coarse-path L2 law.
+The local OS<=L2 bounds extend J to a contraction on this completion.
+Aligned forward translation is an L2 isometry and(4) extends by local
+approximation. This full-future J need not be compact. Its trial g can
+be approximated in L2 by bounded invariant finite-window probes. No
+quantitative support size or bounded-probe budget for that approximation
+follows merely from density.
+
+3. Spectral-buffer proof
+
+The operator A1=E1 L E1 restricted to ran E1 is boundedly invertible by
+(1), even when that spectral subspace is infinite dimensional. For
+phi in ran E0 put
+
+ y=e^(sH)phi,
+ u=A1^-1 y in ran E1,
+                         g=J*E1 u.                              (5)
+
+The inverse heat operator is only applied to the bounded band E0, so
+||y||<=exp(s Lambda0)||phi||. The exact identities are
+
+ E1 Jg=A1 u=y,
+ ||g||^2=<y,A1^-1 y><=c^-1 exp(2s Lambda0)||phi||^2.              (6)
+
+After translation, the low component is therefore EXACT:
+ E1 e^(-sH)Jg=phi. Only the complementary spectral component remains.
+Its energy is above Lambda1, so
+
+ ||phi-e^(-sH)Jg||
+ <=exp(-s Lambda1)||Jg||
+ <=c^-1/2 exp[-s(Lambda1-Lambda0)]||phi||.                         (7)
+
+This proves(2). Orthogonality improves the squared error constant to
+(1-c)/c: ||(I-E1)Jg||^2<=||g||^2-||y||^2. The simpler1/c in(2)
+is sufficient and will be used consistently.
+
+For the variational value with penalty alpha||g||^2, (2) gives
+
+ R_(shift_s,alpha)<=c^-1{exp[-2s(Lambda1-Lambda0)]
+                              +alpha exp(2s Lambda0)}||phi||^2. (8)
+
+With unrestricted s=log(1/alpha)/(2Lambda1), both terms are alpha^p.
+For aligned shifts round UP by less than a_m. The first term only
+decreases, and the second gains at most exp(2a_m Lambda0), proving(3).
+At alpha=1 one can take s=0. The formula also covers Lambda0=0.
+
+If J is the full-future observer, the shifted probe is itself another
+allowed future probe, so the full-future variational infimum satisfies
+the same bound. If J is a finite-window observer, the bound concerns
+the translated windows, or an exhaustion containing them, not R_alpha,W
+with W held fixed. Finite cylinder approximation of(5) adds an arbitrarily
+small error at each fixed alpha and s; it gives no uniform support rate.
+
+4. Compactness and the ordered limits cannot be omitted
+
+For a FIXED finite local noisy window, RegularizedPhysicalReconstruction
+proves D=J*J is Hilbert--Schmidt, with ||D||HS<=u=exp(2tb). Thus J is
+compact, as is L=JJ*. The accepted projected map is compact as well.
+If(1) holds on a d-dimensional subspace of the band, then
+
+                  d c^2<=||E1 L E1||HS^2<=u^2.                 (9)
+
+In particular one fixed finite noisy window cannot satisfy(1) on an
+infinite-dimensional whole spectral band. This is an operator limitation
+of that window, not a Yang--Mills obstruction. At fixed finite spatial
+cutoff, bounded physical energy bands are finite dimensional, so(1) is
+a meaningful finite-window target. Windows and their constants may
+have to grow with volume. In infinite volume the full-future observer,
+or a suitably controlled spatial/window exhaustion, is required for
+a whole-band assertion. A lower bound on a finite set of arbitrary
+source vectors is not automatically a lower bound on E1.
+
+Removing the final noise preserves closed physical images, but its
+inverse can be unbounded. It therefore cannot silently transfer a
+noiseless L2 frame constant to the noisy norm used in(1) or(8).
+
+In the accepted application, first take the mesh limit at fixed physical
+period and then the accepted volume limit, as in the actual joint Gram
+construction. Construct the inverse and g in(5) in that LIMITING target;
+no finite-cutoff Hamiltonian inverse is silently assumed. Each fixed
+finite aligned translation was already included in the joint limiting
+identities on admissible finite-torus tails. The alpha->0 limit and any
+further support exhaustion are performed afterward. A uniform version
+of(1), including the chosen target and
+window/exhaustion, is needed to pass the bounds uniformly. None is
+claimed here. A diagonal of alpha, mesh, volume and inverse Gram cutoffs
+is not licensed by the fixed-scale compactness theorem.
+
+5. Exact positive-observer counterexample to fixed-window stability
+
+Identify L2 of the uniform four-state law with Euclidean R4. Use the
+orthonormal rational Hadamard vectors
+ o=(1,1,1,1)/2, u=(1,1,-1,-1)/2,
+ v=(1,-1,1,-1)/2, w=(1,-1,-1,1)/2.
+Let a=(u+v)/sqrt2, b=(u-v)/sqrt2; their rank-one projectors are rational.
+Fix r=1/16, choose0<z<=r, and set
+
+ J_z=oo^T+r aa^T+z bb^T+r ww^T,
+ L_z=D_z=J_z^2.                                                 (10)
+
+Every J_z is strictly positive, doubly stochastic, symmetric and PSD.
+Indeed each entry differs from1/4 by at most3r/4. The physical heat
+step is
+ P=oo^T+(1/2)uu^T+(1/4)(vv^T+ww^T)=exp(-H).
+H has energies0,log2,2log2,2log2 and nonpositive off-diagonal entries,
+so it generates an actual continuous-time reversible Markov chain.
+M_z=P^-1 J_z is also strictly positive and doubly stochastic: its
+centered operator norm is at most4r=1/4, so every entry is at least1/16.
+Thus J_z is the genuine boundary observer obtained by evolving this
+chain for one physical time unit and then observing through M_z.
+The reflected observation Gram is exactly D_z. The vacuum is preserved.
+
+Its centered norm is at most r^2, uniformly in z, and it has a uniform
+strict Doeblin minorization. On the physical low band span(o,u),
+ E1 L_z E1>=c E1 with c=r^2/2, uniformly in z. Nevertheless the
+fixed-window regularized error of the normalized centered source u is
+
+ R_alpha,z(u)=alpha/[2(r^2+alpha)]+alpha/[2(z^2+alpha)].           (11)
+
+At each fixed alpha>0 this tends to at least1/2 as z->0. Thus uniform
+compressed low-band observability does NOT bound the fixed-window
+inverse problem when L mixes physical bands. Each z>0 has full range,
+so this is not a claim that a finite-z state is physically invisible.
+
+For the shifted repair choose Lambda0=log2 and Lambda1=(3/2)log2.
+Both spectral projections have span(o,u), but the energy threshold
+buffer is strictly positive. The shifted construction(5) uses P^k and
+resolves the leakage into v.
+It obeys(6)--(8) uniformly in z. This example therefore exhibits both
+the failure and its spectral-buffer repair within actual positive
+Markov probability laws. It is not a Wilson counterexample.
+
+6. Why this still does not prove a mass gap
+
+The observation lower bound(1) is additional actual-law input. It is
+not implied by smooth mixed densities, compactness, or the Doeblin
+upper bound on D. Nor does(1) itself imply a mass gap: observability
+and energy decay are different assertions.
+
+One precise conditional gap test separates them. In the vacuum-orthogonal
+sector at a fixed cutoff, suppose(1) holds on a band up to Lambda, and
+the ACTUAL shifted observer additionally obeys
+ ||J* exp(-2sH)J||<=kappa_s.
+If c exp(-2s Lambda)>kappa_s, that nonzero physical band must be empty.
+The argument compresses exp(-sH)L exp(-sH) to the band and compares its
+norm with the shifted observation Gram. On a nonzero band, any common
+shift-independent upper bound kappa which also applies at s=0 has
+c<=||J||^2<=kappa, so it cannot pass this strict test for Lambda>=0.
+A useful kappa_s needs genuine physical
+separation decay, not merely output-noise mixing.
+
+The present lemma repairs a reconstruction-rate issue under a clearly
+identified lower observation hypothesis. The actual whole-band bound,
+uniform volume/exhaustion control and the common physical decay through
+the nonperturbative region remain unproved.
+
+Diagnostic: scripts/probe_yang_mills_spectral_buffer_observation_transfer.py.
+Only a small set of exact rational finite-observer and shifted-trial
+checks is used; no nonlinear Wilson simulation or continuum proof is
+claimed. Previously frozen artifacts are unchanged.

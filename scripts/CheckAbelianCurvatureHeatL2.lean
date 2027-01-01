@@ -1,0 +1,22 @@
+import UnifiedTheory.LayerA.AbelianCurvatureHeatL2
+
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.hasSum_norm_sq_coeff
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.eq_of_coeff_eq
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.exists_of_multiplier
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.exp_neg_mul_le_one
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.norm_exp_ofReal_le_one
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.norm_exp_ofReal_sub_one_le_one
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.exists_spectralHeatFlow
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.spectralHeatFlow_norm_le
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.spectralHeatFlow_tendsto_initial
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.scalar_decay_unique
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.spectralHeatFlow_unique
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.weak_heat_solution_unique
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.torusBasis_coeff
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.torusEigenvalue_nonneg
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.torusEigenvalue_eq_continuumEigenvalue
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.isTorusHeatFlow_iff
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.exists_torusHeatFlow
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.torusHeatFlow_tendsto_initial
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.torusHeatFlow_norm_le
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatL2.torusHeatFlow_unique

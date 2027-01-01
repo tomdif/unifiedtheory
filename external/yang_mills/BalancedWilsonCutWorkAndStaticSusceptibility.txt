@@ -1,0 +1,227 @@
+BALANCED BINARY MEASUREMENTS OF THE UNCONDITIONED WILSON HEAT CORRELATION
+18 November 2026. Analytical derivation. Grant the pinned construction
+and the ordered source-Gram estimates identified below. The continuum
+Yang-Mills mass gap remains open.
+
+1. A measurement of the heat correlation
+
+Let F be a fixed nonzero member of the dense time-difference source
+core, and mu_F its normalized physical energy measure. At a finite
+Wilson cutoff let H be the original spatial transfer Hamiltonian and
+rho=exp(-P H)/Z its thermal density at physical circumference P.
+Use n independent copies on a single spatial cut, H_n=sum_i H_i
+and rho_n=rho tensor n. There is an explicit source-dependent
+self-adjoint unitary B on those cuts with the following experiment.
+
+Measure B in the thermal state. Evolve with H_n for a real time
+s sampled independently with density t/[pi(t^2+s^2)]. Measure the
+SAME B again. For each fixed physical t>0 the first outcome is
+asymptotically balanced, and
+
+  Pr(different outcomes) --> (1 - integral exp(-t E) dmu_F(E))/2.        (1)
+
+Limits throughout (1) are mesh first at fixed P, then physical P to
+infinity, then n to infinity. An ordered upper and lower limit
+squeezed to the same number suffices. The construction works for
+the mixed periodic source tables. In a single pure limiting phase
+one copy suffices. The binary observable is quantum, potentially
+nonlocal across the spatial slice. There is no conditioning on a
+rare thermal event and no spectral projection of H is needed to
+define B.
+
+2. Source information available at the far cut
+
+Orient the cap source as in OneCutThermalTestingAndPhysicalSpectrum.txt:
+J=A_F/||A_F||_HS, Omega=sqrt(rho), tau=J^* J. Inner products below
+are Hilbert-Schmidt inner products. We have ||J||_2=||Omega||_2=1
+and <Omega,J>=0 exactly, by time-translation invariance of the
+trace for a difference source with a common padding. In the thermal
+energy basis the probability sum |J_ij|^2 delta_(E_i-E_j) converges
+weakly in the ordered Wilson limits to mu_F, supported on [0,infinity).
+This is a source-Gram input from the cited note; it does not assume a gap.
+
+Two estimates on the actual source kernels are used:
+
+ b=||J^* Omega||_1 tends to zero in the ordered limits,
+ k=||rho^(-1/4)(tau-rho)rho^(-1/4)||_2 stays bounded for fixed F.        (2)
+
+For the first, polarize the far-density bound (1) in
+RemoteCutPhaseDominationAndFidelity.txt for F, the empty source, and
+their sums with coefficients 1 and i. The vacuum matrix element of
+F is zero in EACH phase, so both polarized phase functions vanish.
+The source normalization has a nonzero limiting norm. Alternatively,
+for a first time difference the finite-period fidelity estimate (10)
+in OneCutThermalTestingAndPhysicalSpectrum gives b=O_F(1/P) on the
+fine tail as P grows. For the second, (2) in that note bounds the
+uncentered sandwiched collision norm; subtracting sqrt(rho) costs
+at most one. There is no uniform-in-F claim for k. In a pure phase
+the far-density bound also gives ||tau-rho||_1 -> 0.
+
+3. Keeping the energy distribution while removing phase-dependent norms
+
+Write Omega_n=Omega tensor n, and take the coherent sum
+
+ J_n=n^(-1/2) sum_i Omega tensor ... tensor J (slot i) tensor ... tensor Omega.
+
+The summands are orthonormal. Under the unitary on Hilbert-Schmidt
+operators X -> exp(isH_n) X exp(-isH_n), the spectral probability of
+J_n is EXACTLY that of J under the one-copy energy difference. For
+distinct slots the cross characteristic functions vanish because
+Omega is invariant and orthogonal to J. In particular this construction
+adds neither a convolution of excitation energies nor a vacuum atom.
+
+The elementary finite-regulator estimates are
+
+  ||J_n^* Omega_n||_1 <= sqrt(n) b,
+  ||J_n^* J_n-rho_n||_1 <= k/sqrt(n) + (n-1)b^2.                        (3)
+
+Each cross term in the second expansion has trace norm b^2/n by
+tensor multiplicativity. Its diagonal difference is the mean of n
+terms with tau-rho in one slot and rho elsewhere. Sandwich this mean
+between inverse quarter powers of rho_n. In Hilbert-Schmidt space
+the n resulting terms are orthogonal, since
+Tr[sqrt(rho) rho^(-1/4)(tau-rho)rho^(-1/4)]=Tr(tau-rho)=0.
+Each has norm k. Sandwiching back costs at most one from HS to trace
+norm by Holder, since ||rho_n^(1/4)||_4=1. Spectral truncation or the
+sandwiched HS form in (2) justifies the inverse powers. This proves
+(3) also for the separable, infinite-dimensional spatial Hilbert space.
+
+4. An explicit self-adjoint binary observable on the near cut
+
+Form the row operator X=[Omega_n,J_n] from two copies of the n-cut
+space to one, its polar partial isometry V, and the swap M of the
+two column labels. Put
+
+  S=V M V^*,       B=sign(S),       sign(0)=1.
+
+The label space in this formula is a construction aid: B acts on the
+original n-cut space. Define epsilon=||X^*X-diag(rho_n,rho_n)||_1.
+Equation (3) gives epsilon<=k/sqrt(n)+(n-1)b^2+2sqrt(n)b.
+In the pure one-copy case use ||tau-rho||_1+2b instead. The trace
+square-root inequality ||sqrt(A)-sqrt(C)||_2^2<=||A-C||_1 gives
+|| |X|-diag(Omega_n,Omega_n)||_2 <=sqrt(epsilon).
+The diagonal comparison commutes with M, so
+
+  ||S X-X M||_2 <= 2 sqrt(epsilon).
+
+Indeed V^*V |X|=|X|. Read both columns to obtain
+||S Omega_n-J_n||_2, ||S J_n-Omega_n||_2 <=2 sqrt(epsilon).
+The spectrum of S is in [-1,1]. Since 1-|x|<=1-x^2 on that interval,
+||(B-S)Omega_n||_2 <= ||(I-S^2)Omega_n||_2 <=4 sqrt(epsilon).
+Consequently
+
+  ||B Omega_n-J_n||_2 <= 6 sqrt(epsilon),
+  |Tr(rho_n B)| <= 6 sqrt(epsilon).                                      (4)
+
+This proves balance and preserves the full energy-difference
+distribution to vanishing total variation relative to J_n in the
+stated order. For a spectral event the difference is at most the HS
+distance of these two unit vectors, by the pure-state trace distance.
+The mixed-phase n limit is taken AFTER each fixed source's regulator
+limits. Taking arbitrarily many copies first is not justified by (3).
+
+5. Two projective measurements and physical time
+
+Write nu_B for the energy-difference law of B Omega_n. For P_+ and
+P_- the two spectral projections of B, the sequential measurement
+probabilities at time s are
+
+  Pr(i,j|s) = Tr[rho_n P_i exp(-isH_n) P_j exp(isH_n) P_i].
+
+The sign convention for s is immaterial under its symmetric law.
+Summing over unequal i,j gives (1-Re Tr[rho_n B exp(-isH_n) B
+exp(isH_n)])/2, including the disturbance of the first measurement.
+The Fourier transform of the Cauchy time is exp(-t|omega|). Thus the
+finite disagreement probability is exactly
+
+  (1-integral exp(-t|omega|) dnu_B(omega))/2.
+
+By (3)-(4) and the bounded continuous multiplier, this proves (1).
+For any fixed t, the infimum of its LIMIT over the normalized dense
+centered source core is (1-exp(-t m))/2, where m is the infimum of
+the spectrum on (ker H)^perp. Density here refers to that subspace.
+This concerns the actual
+unconditioned Wilson transfer and its thermal state on each cut.
+The infimum is taken after the individual source limits.
+
+6. Static pressure susceptibility with controlled zero frequency
+
+A second attack uses a bounded static perturbation of the same actual
+thermal Hamiltonian. For gamma>0 let C_gamma(B) average conjugation
+of B by exp(isH_n) using the Cauchy distribution of scale 1/gamma,
+and set D=B-C_gamma(B). This bounded self-adjoint cut operator has
+norm <=2 and exactly zero thermal mean. On matrix elements its
+multiplier is 1-exp(-|E_i-E_j|/gamma); hence it also deletes all
+energy-preserving transitions, including degeneracies. Define
+
+  chi_gamma = d^2/dz^2 at z=0 of
+              P^(-1) log[Tr exp(-P(H_n-z D))/Tr exp(-P H_n)].
+
+Bounded perturbation and Duhamel differentiation give the integral
+from 0 to P of the centered imaginary-time two-point function of D.
+In the energy basis, nu_B has weights q_j |B_ij|^2 at omega=E_i-E_j.
+Because B is self-adjoint, opposite frequencies have relative
+weight exp(-P omega) for omega>0. Pair the terms of the Duhamel
+integral to obtain the exact positive expression
+
+  chi_gamma = integral 2 tanh(P |omega|/2)/|omega| *
+                   (1-exp(-|omega|/gamma))^2 dnu_B(omega).               (5)
+
+Set the filtered integrand to zero at the origin. At fixed gamma it
+converges uniformly as P grows to the version with tanh replaced by
+one: the sup error is <=C/(P gamma^2) using 1-exp(-x)<=x and
+sup_(v>=0) v(1-tanh(v/2))<infinity. It is bounded by 2/gamma.
+Thus (4) and weak convergence justify every regulator limit at fixed
+gamma. Then monotone convergence gives
+
+  lim_(gamma down to 0) lim_n lim_P lim_a chi_gamma
+                  = 2 integral_(E>0) E^(-1) dmu_F(E).                    (6)
+
+As in (1), use ordered upper and lower limits at the inner stages.
+Taking the supremum over the normalized dense time-difference
+core AFTER these limits gives precisely 2/m, with infinity at m=0.
+For the lower bound to this supremum use the bounded truncations
+min(H^(-1),L) on (ker H)^perp and density, then increase L. For the
+upper bound use spectral support. A common finite static susceptibility
+bound for these preparations would therefore prove a positive mass.
+The perturbation D need not be local or have a nonnegative integral
+kernel in the link basis; the original classical chessboard inequality
+cannot be applied to it without another argument.
+
+7. Attempt to bound the susceptibility
+
+For [F]=(I-exp(-delta H))[G], the right side of (6) is at most
+
+  2 c_* delta ||[G]||^2 / ||[F]||^2,
+  c_*=max_(x>0) (1-exp(-x))^2/x.                                        (7)
+
+The maximum occurs at the positive root of exp(x)=1+2x. This follows
+by spectral calculus, and gives a finite bound for EACH prepared
+source. If the positive spectrum accumulates at zero, normalized
+vectors supported in (0,u] have ||(I-exp(-delta H))v||<=delta u.
+By density one can approximate them by allowed primitive sources
+before applying the bounded difference. The right side of (7) then
+has no common finite ceiling. Neither balance of B nor its operator
+norm one controls the normalization in (7).
+
+There is an actual Wilson diagnostic for dropping the source condition.
+At any fixed regulator diagonalize rho with its positive weights q_i.
+On two independent cuts define a diagonal sign which is +1 on
+i<=j and -1 otherwise. Its thermal mean is p=sum q_i^2<1; it
+commutes with the exact Wilson Hamiltonian. The product of this sign
+over l independent pairs has mean p^l and never changes under the
+real-time test, however large t is. This fixed-regulator example
+explains why an estimate for arbitrary approximately balanced cut
+measurements cannot replace an estimate for the ordered source
+preparations. The frequency filter in (5) removes this example
+exactly. No estimate uniform over the physical sources as gamma
+decreases, and hence no positive physical m, has been established.
+
+BinaryCutResponse.lean verifies the noncommuting measurement identity,
+finite Gibbs-weight pairing and the scalar time-difference estimate
+with constant one. The preparation and Wilson limit arguments are
+analytical. The single-plaquette Galerkin and finite-matrix checks
+in scripts/probe_yang_mills_balanced_cut_work.py test the formulas.
+UnconditionedWallReadoutsAndThermalWork.txt applies the static
+susceptibility test to explicit spatial Wilson measurements, including
+a bounded nonlinear flux readout on a growing spatial region.

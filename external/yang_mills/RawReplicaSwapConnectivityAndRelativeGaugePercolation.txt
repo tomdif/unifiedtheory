@@ -1,0 +1,263 @@
+Raw Wilson replica swaps synchronize through their relative gauge frames
+
+18 November 2026. Analytical result for the ORIGINAL homogeneous SU(2)
+Wilson law and the exact signed-constraint representation. The continuum
+mass gap remains open. No gauge fixing, independent-link replacement, or
+change of the replica marginal is made here. This result shows that the
+unweighted connectivity bound for RAW link swaps cannot give that gap.
+
+Use the original even four-torus of side N, probability Haar measures,
+and coupling beta on the matched trajectory. The statements are uniform
+on its fine tail. The same local and joint bounds hold on the rectangular
+time covers covered by RectangularWilsonCoversAndPerronSources.txt,
+section 1. Fix a microscopic strict-cell width b>=4 from that schedule;
+N/b is even. Constants may depend on this fixed width, not on N or beta.
+
+1. The augmentation with the full original replica law
+
+Sample U,V independently from the NORMALIZED Wilson law mu_beta. For
+each positive link set A_e=(U_e+V_e)/2, B_e=(U_e-V_e)/2. Swapping the two
+values at selected links is encoded by sigma_e in {+1,-1}. On a plaquette
+p the sum of the two original exponents has the exact expansion
+
+ beta[Re U_p(sigma)+Re V_p(sigma)]
+       = J_(p,empty)+sum_(T subset boundary p, |T|=2 or4) J_(p,T) sigma_T,
+ J_(p,T)=2 beta Re[ordered A/B product, with B at the links of T].
+
+Reverse orientations use conjugates. All seven nonconstant factors of
+each face are retained separately, even if two factors elsewhere have
+the same variable support. These are the coefficients in section 3 of
+ReplicaSignedConstraintsAndConditionalElimination.txt.
+
+There is a particularly useful way to sample the SAME augmentation:
+after drawing the original ORDERED U,V, regard its swap orientation as
+sigma identically +1. Conditional on U,V, occupy distinct factors
+INDEPENDENTLY, with probability
+
+       1-exp(-2J_(p,T)) if J_(p,T)>0, and zero if J_(p,T)<=0.       (1)
+
+Indeed in the positive signed-constraint expansion a factor can be
+occupied only when its constraint is satisfied; conditional on a
+satisfying spin configuration its probability is 1-exp(-2|J|).
+Equation (1) is that rule in the orientation of the sampled pair.
+It does not replace the unordered-pair marginal: its complete swap
+partition function is already present because the starting marginal
+is exactly mu_beta tensor mu_beta. An arbitrary fixed representative
+of the unordered pairs gives the same occupied supports and row ranks
+after relabeling its swap variables.
+
+Call a plaquette good if the occupied incidence rows belonging to that
+plaquette span the three-dimensional EVEN subspace of F_2^4 on its four
+edges. All such rows are even, so this is the maximal possible rank.
+Goodness forces equality of all four swap variables in the orientation
+of the sampled pair. In particular its four edge nodes are connected
+by its occupied factors. This is stronger than bare graph connectivity.
+
+2. A single-plaquette failure costs beta^(-3/2)
+
+Fix a nonempty proper subset S of the four edges. Subsets complementary
+to one another give the same test, leaving seven choices. Let U^S,V^S
+be the configurations obtained by swapping just those edges. Write
+s(W_p)=1-Re W_p and
+
+ Delta_p(S)=beta[Re U_p+Re V_p-Re U^S_p-Re V^S_p]
+           =beta[s(U^S_p)+s(V^S_p)-s(U_p)-s(V_p)].
+
+The exact polynomial expansion gives
+
+             Delta_p(S)=2 sum_(|T intersect S| odd) J_(p,T).
+
+The event that S is orthogonal to every occupied incidence row therefore
+has conditional probability
+
+ exp[-2 sum_(|T intersect S| odd) max(J_(p,T),0)]
+                         <= min(1,exp[-Delta_p(S)]).              (2)
+
+This uses independence in (1). A plaquette fails the rank condition
+exactly when at least one of its seven tests occurs: its nullspace
+always contains the all-one vector, and failure means an additional
+nonconstant null vector. No ferromagnetic assumption is used.
+
+There is a vertex of p at which one incident plaquette edge belongs to
+S and the other does not. Perform a Haar-distributed SITE GAUGE rotation
+at this vertex in replica V alone. Both original plaquette prices are
+unchanged. The mixed holonomy U^S_p contains that gauge matrix exactly
+once, or its inverse exactly once. Thus U^S_p becomes exactly Haar.
+The complementary mixed holonomy is dependent on it; its price is
+merely discarded using nonnegativity. Put A=s(U_p)+s(V_p). Averaging
+the right side of (2) over this gauge transformation consequently gives
+
+  int_SU(2) min(1,exp[beta A-beta s(g)]) dg
+             <= C beta^(-3/2)(1+beta A)^(3/2),  beta>=1.          (3)
+
+For verification, Haar's density in s=1-Re g on [0,2] is bounded by
+C sqrt(s). Split its integral at s=A. The part below A is at most
+C A^(3/2); the remaining Gaussian/Laplace tail is at most
+C beta^(-3/2)(1+beta A)^(1/2). If A is large, the displayed upper
+bound can instead be made >=1 by enlarging C. This proves (3) for
+all A>=0. Equivalently integrate min(1,exp[M-c beta theta^2]) against
+C theta^2 dtheta, with M=beta A.
+
+The two replica Wilson laws are invariant under every site gauge
+rotation separately. This gauge average is therefore legitimate in
+the original expectation. The strict-cell moment bound controls
+E(1+beta A)^(3/2) uniformly. The union of the seven tests proves
+
+                Pr(p is bad) <= C beta^(-3/2).                    (4)
+
+The relative gauge rotation, not a supposition of independent physical
+curvatures, is what supplies the power in (3).
+
+3. Simultaneous bad faces and their actual normalizers
+
+First choose m faces in distinct strict cells of ONE translated tiling,
+with their vertex sets disjoint. For any choice of one of the seven
+tests on each face, choose a switch vertex separately. A gauge rotation
+at that vertex affects no other chosen face. Conditional on U,V the
+occupation tests use disjoint labeled factors, and the m Haar gauge
+integrals now factor exactly. Thus their joint probability is bounded by
+
+ (C beta^(-3/2))^m
+           E product_p (1+beta[s(U_p)+s(V_p)])^(3/2).
+
+For x>=0, (1+x)^(3/2)<=C exp(x/4). The original strict-cell estimate
+on the same tiling is
+
+ E_mu exp[(beta/2) sum_(c in J) E_c] <= exp(C_b |J|),
+
+on the matched tori and time covers; see
+RectangularWilsonCoversAndPerronSources.txt, equations (1)-(2).
+Every chosen face lies in its cell's strict interior. Apply this
+bound separately to the two independent replicas. After summing the
+seven choices per face, the result is
+
+       Pr(all m chosen faces are bad) <= (C_b beta^(-3/2))^m.      (5)
+
+This pays correlations of the original plaquette prices as well as
+the gauge averages. It is not a multiplication of one-face averages.
+
+For an arbitrary set S of distinct faces, color their positive
+orientations and their root coordinates modulo b. There are at most
+C_0=6b^4 colors. For each color choose the translated strict-cell
+tiling putting that root residue strictly in the cell interiors.
+Faces of this color have disjoint vertex sets and occupy distinct
+cells. One color contains at least |S|/C_0 faces. For sufficiently
+large beta put
+
+        theta_beta=(C_b beta^(-3/2))^(1/C_0)<1.
+
+Since an intersection of all bad events implies the selected-color
+intersection, (5) gives the uniform joint bound
+
+                   Pr(S is entirely bad)<=theta_beta^|S|.         (6)
+
+On one coordinate two-plane only b^2 colors are needed, since the
+orientation and the other two coordinates are fixed. Either this
+improved exponent or the conservative C_0 above can be used below.
+No finite-range independence of bad-face events is asserted or needed.
+
+4. Occupied crossings at fixed positive physical distance
+
+Take an embedded L-by-L coordinate sheet of plaquettes. Regard its
+faces as sites of a two-dimensional square grid. Neighboring faces
+share an edge. A nearest-neighbor path of good faces connects all its
+edge nodes through occupied factors. More strongly, any pair e,f of
+these edge nodes has e+f in the full occupied incidence row span,
+by adding the local even rows along the path.
+
+If there is no left-to-right nearest-neighbor good-face crossing,
+the elementary planar site duality supplies a top-to-bottom bad path
+with eight-neighbor adjacency. One obtains it by tracing the external
+boundary of the good sites reached from the left. Erase loops from
+the resulting bad path. It has at least L distinct sites, starts at
+one of O(L) boundary sites, and there are at most 8^k candidate paths
+of k sites from each start. Using (6), for 8 theta_beta<1,
+
+ Pr(no occupied good-face crossing)
+       <= C L (8 theta_beta)^L/(1-8 theta_beta).                   (7)
+
+For L=floor(t/a), fixed t>0, in a physical torus large enough to
+contain the sheet, (7) tends to zero faster than every power of a.
+Indeed beta is of order log(1/a), while its exponent is bounded above
+by -c (t/a) log beta eventually. Thus macroscopic raw replica paths
+are overwhelmingly PRESENT on the original weak-coupling sequence.
+
+There is also a prescribed-source version on a periodic N-by-N
+coordinate plane. For two specified face sites p,q not connected
+through good sites, first exclude the event that a root itself is
+bad. Smooth the edge interface of the nearest-neighbor good component
+of p, resolving diagonal good contacts as separated. Each boundary
+curve has an eight-neighbor connected set of adjacent bad sites on
+its outside. An essential boundary curve gives a bad component with
+diameter at least N/2-O(1), hence a self-avoiding bad path with at
+least N/4 sites, for sufficiently large N. If this event is absent,
+lift the boundary curves to bounded disks in Z^2. Intersections of a
+p-to-q curve with the interface give a contractible boundary separating
+the roots. The adjacent bad sites form a finite connected set enclosing
+one root. This formulation permits pinches without claiming that the
+bad sites themselves form a simple circuit.
+
+An enclosing connected set of k bad sites has an anchor within
+O(k+1) of its enclosed root. There are O((k+1)^2) possible anchors,
+and at most 8^(2k) connected sets of size k at each anchor, by a
+depth-first traversal. For k<=2C_0 use (4) on just one face of each
+set; the finitely many rooted shapes then cost C beta^(-3/2).
+For k>2C_0, the sum C(k+1)^2(64 theta_beta)^k is O(beta^(-3))
+by (6). A long self-avoiding path can start at any of N^2 sites;
+count only its first ceil(N/4) distinct sites, using 8 choices per
+step. Together with (4) for the roots this proves
+
+ Pr(p,q are not connected through good faces)
+       <= C beta^(-3/2) + C N^2(8 theta_beta)^(floor(N/4)).         (8)
+
+The same inequality bounds the failure of occupied-row-span connection
+between specified edges e in p and f in q: goodness at the endpoints
+connects those edges to the entire good-face path. For two spatial
+plaquettes at the same spatial location and separated in time, choose
+one parallel spatial edge from each and use their common spatial-time
+coordinate plane. Equation (8) therefore applies to the source supports
+in the original neutral two-plaquette comparison. For every fixed
+physical period and fixed admissible temporal separation its right
+side tends to zero on taking the mesh limit first.
+
+There is a complementary uniform lower bound on failure for any two
+DISTINCT prescribed edges e,f. Gauge invariance makes U_e and V_e
+independent Haar variables under the original product law. Thus the
+event ||U_e-V_e||/2<=c/beta has probability at least c' beta^(-3).
+On it every factor containing e has absolute coefficient at most2c,
+since J contains B_e and all other quaternion A/B norms are at most1.
+There are at most24 labeled factors containing e (four on each of six
+plaquettes). Conditional on U,V, none of them is occupied with
+probability at least exp(-96c). Then e is an isolated node, and no
+occupied row-span vector can have a nonzero e coordinate. Hence
+
+             Pr(e+f is not in the occupied row span)
+                            >= c'' beta^(-3).                    (9)
+
+Together, (8)-(9) bound this failure probability from below and above
+by powers of beta, up to the displayed long-boundary tail. These
+constants do not depend on the separation of the distinct edges.
+
+5. Consequence and precise scope
+
+The signed-constraint representation and its source-flip cancellation
+remain exact. What fails is the hope that its RAW, unweighted connection
+probability, or its raw row-span connection, is small at physical
+separation. Equations (7)-(8) show the opposite. In particular an
+annealed absolute path-sum upper bound that dominates this probability
+cannot have a uniform positive physical exponential decay rate.
+
+This does NOT lower-bound a connected gauge-invariant Wilson correlator.
+Its source amplitudes and the original signed/orbit averages still
+cancel. Large raw swap components arise from independent relative gauge
+frames even when physical curvature is quiet. There is no contradiction
+with a mass gap. Exact tree gauge or a different gauge-orbit construction
+changes this geometry and is not ruled out by the argument: the freely
+averaged switch-vertex frames are precisely what tree fixing removes.
+Likewise this result does not apply after introducing a nontrivial
+coupling between the two physical replicas without retaining its law.
+
+The local cut estimate, simultaneous gauge/chessboard payment, and the
+planar connectivity step were independently checked in this work. These
+are analytical results; no new Lean build or formal verification is
+asserted.

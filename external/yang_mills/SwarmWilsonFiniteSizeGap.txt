@@ -1,0 +1,409 @@
+AN ORIGINAL WILSON FINITE-SIZE CRITERION AND ITS PHYSICAL TIME BRIDGE
+2026-11-16. Eleventh swarm round, interacting-transfer branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical statements with finite diagnostics; no Lean verification.
+
+1. What is proved, and which gap is involved
+
+There is an explicit finite-block sufficient condition for a gap of the
+ACTUAL physical Wilson transfer. Its block is a finite space-time cube,
+its collar contains the original boundary links, and its conditional
+density contains every original interaction. No true-vacuum ansatz,
+truncation of generated loops, or locality of a global Casimir projector
+is required. The condition is verified here in a strong-coupling range,
+using an improved two-link estimate. It is NOT verified on the continuum
+trajectory beta->infinity.
+
+For beta>=0 define
+
+ g_pair=max(1,3 exp(-beta^2/8)),
+ kappa=beta/sqrt(beta^2+4g_pair),
+ gamma_pair=1-14kappa.                                      (1)
+
+On every even spatial torus of side n>=4, whenever gamma_pair>0, the
+normalized original physical transfer T has the following volume-uniform
+bound on its actual-vacuum orthogonal complement:
+
+ ||T|_(h perpendicular)|| <=[196/(196+gamma_pair)]^(1/24).
+
+For physical time spacing a, H_phys=-a^(-1)log T therefore obeys
+
+ gap(H_phys) >=log(1+gamma_pair/196)/(24a).                  (2)
+
+The same conclusion holds with gamma_pair replaced by gamma_L>0 if
+the explicit finite-block condition in section6 holds. Equation(2) is
+a physical-time statement, not a relabeling of conditional update time.
+Its proof uses a separate projection lightcone identity and a periodic
+time Perron limit. The auxiliary operator used in that proof is
+frustration free by construction; no such property of H_phys is assumed.
+
+The range supplied by(1) is
+
+ beta < beta_*=sqrt[8 W(1/130)],                            (3)
+
+where W is the positive real Lambert function; beta_*=0.24712441636085095.
+Here g_pair is its
+3exp(-beta^2/8) branch. This improves the previous elementary spatial
+memory criterion14tanh(beta)<1. Strong-coupling lattice gaps are familiar;
+no novelty claim is made. Other earlier auxiliary estimates are in
+different metrics and need not be smaller than this coupling window.
+
+2. Exact physical representation and periodic path law
+
+Use the product-kinetic representative from SwarmSpatialMemoryQuotient:
+
+ K=w C_beta w, w=exp(-beta S_sp/2),
+ C_beta=tensor_e C_e,
+ c_beta(q,r)=exp(beta q.r)/z(beta), z(beta)=2I_1(beta)/beta. (4)
+
+Links are unit quaternions and Haar is normalized. At beta0 use z=1.
+The harmless scalar convention in the action cancels in T=K/lambda_0.
+K commutes with spatial gauge transformations. Its unique strictly
+positive Perron vector h is gauge invariant. On the gauge-invariant
+sector the temporal gauge projection is the identity, so(4) restricts
+to the original physical transfer with the SAME lambda_0 and h. We do
+not identify its full coordinate kernel with the gauge-averaged kernel.
+
+Take an even periodic time length W>=4. The positive trace law is
+
+ rho_W(U) proportional to product_t exp[-beta S_sp(U_t)]
+                       product_(t,e)c_beta(U_(t,e),U_(t+1,e)). (5)
+
+This is exactly Tr K^W in the representative(4). A variable is a spatial
+link i=(x,mu,t), mu=1,2,3. Its interaction neighbors are the12 other links
+in its four spatial plaquettes and its two temporal copies. There are
+14 distinct neighbors for n,W>=4. Each neighboring pair shares one
+interaction; fixing everything else produces, after orthogonal changes
+of quaternion variables,
+
+       exp(A.q+B.r+beta q.r)dq dr, A,B arbitrary in R4.     (6)
+
+All surrounding staples remain in A,B. A temporal pair already has this
+form. No exterior Perron factor occurs in the strictly periodic law.
+
+Let Q_i be conditional expectation integrating variable i under(5),
+P_i=I-Q_i, and H_aux=sum_i P_i on L2(rho_W). These are bounded
+orthogonal projections and a bounded positive sum. Strict positivity
+of the finite-volume density and Fubini imply intersection ran Q_i is
+the constants. Equivalently, after conjugation by Omega=sqrt(rho_W),
+the sole common vacuum is Omega in product Haar Hilbert space.
+
+The conjugated Q_i has a kernel on variable i equal to the outer product
+of the normalized square root of its EXACT one-link conditional law.
+It is local to i and its interaction neighbors. In particular:
+
+ * Q_i,Q_j commute whenever i,j are nonneighbors;
+ * Q_i commutes with multiplication by f whenever f is independent of i.
+
+The latter assertion remains true if f depends on a neighbor of i:
+neighbors are fixed parameters of this one-variable kernel. These two
+facts, not independence of separated observables, drive section5.
+
+3. Improved arbitrary-field original-pair angle
+
+Put L(A)=log integral_S3 exp(A.q)dq. Direct differentiation gives
+Hess L=Cov_A(q). The Bessel comparison proved in
+StripResponseLocalization.txt section1 gives
+
+                 0<=Hess L(A)<=I_4/4                     (7)
+
+for every A, including zero. In detail, its eigenvalues are m'(k) and
+m(k)/k with m=I_2/I_1. Positivity, I_1-I_3=4I_2/k, and the Riccati
+barrier m>=k/[2+sqrt(k^2+4)] give0<=m'<=m/k<=1/4.
+
+We also need the scalar round-S3 gap of EVERY tilted Haar law to be
+at least3, not merely its radial gap. Here is the comparison recalled
+from FourColourDecimationGap.txt section5. At tilt k cos(theta), the
+degree-one angular operator is
+
+ L_1=partial_theta^2+(2cot theta-k sin theta)partial_theta
+                                           -2/sin^2 theta.
+
+For psi=sin(theta)exp(bk cos(theta)),
+ -L_1 psi/psi=3+(5b+1)k cos(theta)-b(b+1)k^2 sin^2(theta).
+Choose b=-1/5. Higher angular sectors add nonnegative potential. For
+a nonconstant radial eigenfunction, its derivative solves the operator
+-L_1+k cos(theta); b=-2/5 gives the same lower comparison3. The weighted
+ground-state square identity and vanishing smooth endpoint terms prove
+the scalar gap3. This avoids an incorrect minimum-curvature argument.
+
+Taylor's exact integral remainder in the ambient A coordinates gives
+
+ L(A+beta r)=L(A)+beta grad L(A).r+R_A(r),
+                    0<=R_A(r)<=beta^2/8, |r|=1.           (8)
+
+Thus the EXACT r marginal of(6) is a tilted Haar law, with field
+B+beta grad L(A), multiplied by exp R_A. Density comparison loses
+at most exp(osc R_A), giving its scalar gap at least3exp(-beta^2/8).
+The independent concave-two-coordinate argument in
+ConditionalPairAndStar.txt section3 also gives gap>=1. This proves
+the bound g_pair in(1), uniformly in arbitrary A,B.
+
+For any centered F(q), set f(r)=E[F(q)|r]. Differentiation of the
+actual conditional density and(7) give
+
+ grad_r f=beta Pi_(r tangent)Cov(F,q|r),
+ |grad_r f|^2 <=(beta^2/4)Var(F|r).
+
+The marginal Poincare inequality and total variance therefore imply
+
+ Var(f)<=beta^2/(4g_pair)[Var(F)-Var(f)].
+
+Consequently the conditional maximal-correlation norm is at most
+kappa in(1). There is no ambient factor4 in this response estimate.
+The roles of q,r can be exchanged; L2 approximation handles nonsmooth
+F. Every estimate is uniform in the full original exterior.
+
+4. Auxiliary gap and contraction of one local sweep
+
+For neighbors i,j, condition on their entire exterior and let Q_0
+integrate both variables. On the centered pair fiber, the projections
+Q_i-Q_0 and Q_j-Q_0 have product norm<=kappa. Their sum has norm<=1+kappa,
+so P_i+P_j has spectrum0 or at least1-kappa. Hence
+
+             P_i P_j+P_j P_i >=-kappa(P_i+P_j).            (9)
+
+For nonneighbors the corresponding anticommutator is nonnegative.
+Expanding H_aux^2, counting each unordered neighboring pair once, gives
+
+ H_aux^2>=(1-14kappa)H_aux,
+ H_aux>=gamma_pair(I-Pi_const) when gamma_pair>0.           (10)
+
+The second assertion follows by spectral calculus and the exact common
+kernel established in section2. No finite-dimensionality of L2 is used.
+
+An explicit12-color partition of the variable graph is
+
+ color(x,mu,t)=(mu, sum_(nu!=mu)x_nu mod2, t mod2).
+
+Variables of one color are independent in the graph; their Q_i commute.
+Let R be one ordered sweep of the12 color layers, and suppose any proved
+bound H_aux>=gamma(I-Pi_const) is available. Each P_i fails to commute
+with at most14 other projections. For a sequential ordering within the
+layers, write F_j=Q_(i_j)F_(j-1), d_j=F_(j-1)-F_j. Then
+
+ sum_j||d_j||^2=||F||^2-||RF||^2.
+
+After its own update P_iF_j=0. Later commuting updates can only decrease
+this component; each noncommuting update changes it by at most||d_j||.
+Induction gives ||P_iRF||<=sum_(later j neighboring i)||d_j||.
+Two applications of Cauchy--Schwarz therefore give
+
+ <RF,H_aux RF><=196 sum_j||d_j||^2.
+
+R fixes constants and preserves their orthogonal complement. Thus
+
+ ||R|_(1 perpendicular)||<=s,
+                  s=sqrt[196/(196+gamma)]<1.              (11)
+
+This is conditional-refresh depth. Physical time has not yet entered.
+
+5. Exact lightcone identity and passage to physical time
+
+We give the bridge explicitly, since conditional mixing alone would
+not prove(2). Work in Haar space with Omega=sqrt(rho_W); use the same
+letters for the conjugated projections. Let A,B be bounded multiplication
+operators on spatial slices0 and t. Their time separation on the circle
+is d=min(t,W-t). For any integer k>=0 with12k<d,
+
+       <Omega,A R^k B Omega>=<Omega,AB Omega>.              (12)
+
+Here is the exact algebraic proof. Read the factors of R^k from right
+to left, starting with B. A factor Q_i outside the current set of kept
+centers and its neighbor set, and with i outside the initial support
+of B, commutes with B and every kept factor. Move it right onto Omega
+and delete it. Keep the remaining factors. In each independent color
+layer the kept-center set can expand by at most one interaction-graph
+step; there is no chain inside a layer since its centers are nonneighbors.
+After12k layers every retained center is within12k graph steps of supp B.
+Each graph step changes time by at most1. Thus no retained center is on
+slice0. Every retained Q_i commutes with A. Move A right through all
+retained factors, which then disappear against the left Omega. This
+proves(12). It does NOT assert product factorization of rho_W on disjoint
+sets. Shared neighbor coordinates in the kernels cause no problem,
+because multiplication commutes whenever its CENTRAL variable differs.
+
+Center A,B against rho_W. Equations(11)--(12) imply
+
+ |Cov_(rho_W)(A,B)|<=s^k sqrt[Var_(rho_W)A Var_(rho_W)B].    (13)
+
+There is no support-size or spatial-volume prefactor, even for an
+observable depending on a whole spatial slice. The time-distance
+condition, rather than the spatial size of its support, was used.
+
+Now fix spatial n and integer t and let even W->infinity. K is positive,
+compact and trace class: the one-link Bessel convolution eigenvalues
+decay factorially with representation degree, and w is bounded at each
+finite spatial volume. Its strictly positive kernel gives a simple
+positive Perron eigenvalue lambda_0. The normalized periodic trace
+correlations therefore converge to the ACTUAL stationary Perron process:
+
+ Cov_(rho_W)(f(U_0),f(U_t)) -> <f_0,P^t f_0>_pi,
+ pi=h^2 Haar, P=h^(-1)(K/lambda_0)h,
+ f_0=f-E_pi f.
+
+This uses finite-volume Perron isolation, not a uniform gap as input.
+The convergence follows directly by expanding K^(W-t) in its spectral
+basis in the trace formula. Bounded multipliers and trace class justify
+the limit. Hence, with k=floor((t-1)/12), for every integer t>=1,
+
+ 0<=<f_0,P^t f_0>_pi<=s^floor((t-1)/12)||f_0||_pi^2.       (14)
+
+Positivity on the left uses PSD of the original transfer. The spectral
+theorem and t->infinity exclude any centered spectral weight above
+s^(1/12). Bounded functions are dense in L2(pi), so this is the full
+operator norm bound. Restricting to the gauge-invariant subspace gives
+the physical claim(2); conjugation by h preserves that subspace.
+
+Thus the true vacuum is retained throughout, all nine constant-link
+coordinates remain dynamical, and no Gauss-law sector is removed or
+replaced. The proof actually bounds the larger product-representative
+space; its restriction is sufficient for the physical sector. Sweeps
+are only a device proving the path correlation estimate. The physical
+clock is a per application of K, and appears only in -log(T)/a.
+
+6. A finite block/collar condition beyond the pair test
+
+Fix an integer L>=2. On periodic n,W>=2L, let B_x contain all3 spatial
+link orientations whose base space-time point lies in the translated
+side-L four-dimensional cube. It has3L^4 variables. Let
+
+ H_x=sum_(i in B_x)P_i,
+ nu_L=inf_(collar fields) gap(H_x on its conditional fiber). (15)
+
+The outside is conditioned, not integrated or replaced by an arbitrary
+effective action. Only original faces/bonds touching B_x enter the
+conditional density. Their boundary variables form a finite collar.
+The density and its normalized square root are explicit finite products
+and a finite normalizing integral; the unknown global Perron vector h
+does not occur. Compactness of the collar and positivity at finite beta
+make this a well-defined local constant. It may be very small.
+
+There is the exact finite-size sufficient condition
+
+ gamma_L=nu_L-kappa(14/L-2/L^2)>0
+             ==> H_aux>=gamma_L(I-Pi_const).               (16)
+
+To prove it, sum H_x^2>=nu_L H_x over all cube translations. Each P_i
+occurs s=L^4 times. A pair with base displacement d occurs together
+n_ij=product_(alpha=1)^4 max(0,L-|d_alpha|) times, with the natural
+short displacement for neighbors. Nonneighbor pairs need no displacement
+formula: their anticommutator is positive and n_ij<=s. Therefore
+
+ sum_x H_x^2 <=s H_aux^2
+       +kappa sum_(neighbor pairs)(s-n_ij)(P_i+P_j).        (17)
+
+For one spatial link, each of its two transverse spatial directions
+contributes six neighbors. Their displacements are +/-e_nu for the two
+parallel links, and0,e_mu,-e_nu,e_mu-e_nu for the four perpendicular
+links. Their missing counts sum to6L^3-L^2 per transverse direction.
+The two temporal neighbors add2L^3. Thus the total is exactly
+
+                sum_(j neighbor i)(s-n_ij)=14L^3-2L^2.
+
+Combining(17) with sum H_x^2>=nu_L s H_aux proves(16) and then(2) with
+gamma=gamma_L. This proof keeps all noncommuting cross terms; it is not
+a sum of isolated block gaps with the boundary terms silently omitted.
+Using the weaker kappa=1 also gives a valid all-beta criterion.
+
+Uniform collar control is essential. A gap computed only with boundary
+links equal to identity does not establish(15). The actual conditional
+barriers in ConditionalPairAndStar.txt explain why this distinction can
+be expensive. They do not rule out a large-block criterion or a weighted
+replacement. Here we state the precise sufficient condition we can prove.
+
+7. An explicit finite-kernel certificate for the local hypothesis
+
+There is a concrete way to attempt(15), independent of an unknown vacuum.
+For each collar value b, form the complete12-color block sweep R_b from
+the exact conditionals in(15), and S_b=R_b^*R_b. It is a positive
+self-adjoint Markov operator in the known conditional law. In fixed Haar
+coordinates its exact vacuum is the normalized square root of that law.
+One complete sweep updates every block variable, so R_b has a smooth
+strictly positive integral kernel at every finite beta. Hence S_b is
+compact. Its nonconstant gap delta_b is a finite-block integral-operator
+quantity that can be bounded by retained matrix plus rigorous tail and
+entry intervals, as in SwarmCertifiedRetainedSpectrum.txt.
+
+The elementary projection union bound gives
+
+        I-S_b<=4 sum_(i in B_x)(I-Q_i)=4H_x.
+
+Thus a certified uniform lower bound delta on delta_b implies
+nu_L>=delta/4. A particularly explicit sufficient local certificate is
+
+             delta>4kappa(14/L-2/L^2).                    (18)
+
+The factor4 is conservative. The kernel and its derivatives in this
+certificate are those of the patch sweep; Wilson-transfer smoothing
+constants are NOT automatically imported to a different kernel.
+
+Uniform boundary coverage also has an explicit error budget. Suppose
+every collar quaternion changes by chord distance<=eta. In the one-link
+conditional at an internal i, each affected original face/bond changes
+its unnormalized log density by oscillation at most2beta eta per changed
+neighbor occurrence. There are at most14 such occurrences. For two
+normalized positive one-variable laws whose log likelihood ratio has
+oscillation<=a, their square-root rank-one projections have distance
+at most tanh(a/4). This follows by minimizing their affinity with the
+two endpoint likelihood ratios, including their common normalization.
+Consequently, on the common block Haar Hilbert space,
+
+ ||Q_i(b)-Q_i(b')||<=tanh(7beta eta),
+ ||S_b-S_b'||<=6L^4 tanh(7beta eta).                       (19)
+
+Products telescope in norm and there are3L^4 updates in R_b. Thus the
+second eigenvalue can change by at most the last bound. A finite eta-net
+of the compact collar, with this margin and certified operator tails,
+would certify(18). The changing patch vacuum is included by min-max;
+it is not frozen at a reference boundary. This is finite in principle,
+but the dimension and the required precision can be enormous.
+
+Alternatively the elementary comparison of the exact patch density to
+product Haar gives nu_L>=exp(-36beta L^4): there are at most18L^4 touching
+faces/bonds, each of oscillation2beta. This confirms positivity but is
+far too weak to prove(16) at the desired weak coupling. No successful
+large-beta collar certification is reported here.
+
+8. Actual verification achieved, continuum limitation, and next bound
+
+The explicit pair proof verifies gamma_pair>0 exactly when(3) holds.
+Indeed14kappa<1 is equivalent in that range to
+195beta^2<12exp(-beta^2/8), or(beta^2/8)exp(beta^2/8)<1/130.
+Together with sections4--5 this closes a genuine volume-uniform
+physical transfer argument in that strong-coupling range. It also gives
+same-vacuum heat decay for all physical centered states after taking the
+logarithm of T. It supplies no continuum-uniform m along beta_a->infinity.
+
+The new finite-size criterion identifies a finite local task which would
+extend the argument: certify a complete original-action conditional
+block gap beating its explicit boundary loss, uniformly over its collar.
+Neither fixed-order loop cancellation nor temporal memory truncation
+alone supplies that certificate. If eliminated variables are integrated
+first, their generated spatial memory must be retained; our criterion
+avoids dropping it by working in the original path coordinates.
+
+At a continuum physical target m, the required bound is
+log(1+gamma_L/196)>=24am. A positive gamma_L independent of a would
+suffice, but is not assumed or shown at growing beta. Block size L may
+grow with a, and its spatial physical size is La; a fixed microscopic
+block and a fixed physical block are different claims. Establishing a
+useful collar bound, or a rigorously weighted replacement for worst-case
+collars, through intermediate and weak coupling remains open.
+
+Diagnostics separately test the pair Taylor remainder and angle by
+continuous S3 quadrature, exact original-word graph/collar counts, the
+projection lightcone identity in finite original-word trace laws, and
+the finite-size anticommutator inequality. Finite cubatures audit algebra;
+they do not replace the continuous estimates or certify a large-beta
+Wilson block. Counts, errors and hashes are recorded separately.
+
+Verification completed:19 high-level cases PASS (6 pair/Taylor,3 original
+graph/patch,3 original temporal-word,4 complete finite trace laws,3 collar
+continuity), with8 nested finite-size matrix inequalities and32 pair
+anticommutator checks. Compilation PASS. Parent and independent
+noncommuting-sources analytical reviews PASS. The largest lightcone
+identity discrepancy is1.47e-17; finite quadratures remain diagnostics.
+All21 hashes from the preceding ninth/tenth artifacts are unchanged.
+Files: scripts/probe_yang_mills_swarm_finite_size_gap.py and
+tmp/ym-swarm-finite-size-gap-{diagnostic,verification}.json.

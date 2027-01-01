@@ -1,0 +1,504 @@
+SMALL STAPLES UNDER LOW-STATE GRADIENT WEIGHTS
+
+STATUS
+The physical continuum mass gap remains UNPROVED. This is a new
+state-weighted estimate in the actual bare4D SU2 Wilson law. It
+controls small staple norms without selecting a gauge chart or
+substituting a product reference measure for the Wilson law.
+
+STRONGER RESULT ADDED 2026-11-15: direct use of the Hardy inequality,
+without passing through a small-ball tail, proves the inverse SECOND
+moment. With the same hypotheses below and any fixed target map T,
+
+ E_nu_omega w_(T(e))^(-2) <= B_beta=(672/17)beta+5/2.
+
+For T(e)=e improve B_beta to B0_beta=(118/3)beta+5/2. Consequently
+the small-ball bound improves to min(1,B_beta epsilon^2), and every
+inverse moment 0<q<=2 is <=B_beta^(q/2). Section 7 contains the proof
+and the stronger low-state comparison c0_beta below. Sections 1-6
+record the first, weaker estimate and remain valid with their stated
+limitations. All statements concern the actual bare4D SU2 Wilson law
+on periodic rectangular lattices with each side at least 4.
+
+FOR EXACT LOW EIGENFORMS, section 9 strengthens the fixed-target
+inverse moment to exponent 8/3 and proves a vanishing local cutoff
+cost. This last step requires H1 omega=lambda omega, lambda<=2.
+It is not asserted for arbitrary low-Rayleigh one-forms, nor for a
+target chosen separately according to the gradient component.
+
+Use the conventions of GradientForceControl.txt. Let Q1 be the
+weighted Hodge quadratic form, and suppose a nonzero one-form omega
+satisfies Q1(omega)<=2||omega||^2. Let beta>=1, and let T map each
+link-component index e to ANY fixed target link T(e). Put
+
+ w_l=|W_l|,  C_beta=192beta+7/2,
+ dnu_omega(U,e)=|omega_e(U)|^2 dmu(U)/||omega||^2.
+
+Then, for every epsilon>0,
+
+ nu_omega{w_(T(e))<=epsilon}<=min(1,C_beta epsilon^2).  (1)
+
+In particular, for every0<q<2,
+
+ E_nu_omega w_(T(e))^(-q)
+ <=[2/(2-q)] C_beta^(q/2).                            (2)
+
+The target map is fixed, not chosen from the configuration. The
+conditional pole used in the proof may depend on the exterior; this
+requires no derivative of that pole in an exterior direction.
+
+For omega=dF, these hypotheses hold if AF=lambda F with lambda<=2,
+or with the corresponding low spectral-subspace condition. A small
+SCALAR Rayleigh quotient by itself does not imply Q1(dF)<=2||dF||^2.
+
+1. AN EXPLICIT HAAR HARDY INEQUALITY ON UNIT S3
+For normalized Haar measure dq and any pole v in S3,
+
+ integral |g(q)|^2/|q-v|^2 dq
+ <=4 integral|grad g|^2 dq+(7/4) integral|g|^2 dq.      (3)
+
+Here |q-v| is quaternion chord distance. A direct regularized
+ground-state comparison gives the constants. Choose x so the pole
+is at x=-1, set u=1+x and V_c=(u+c)^(-p),0<p<1/2,c>0.
+The spherical operator is A0=-Delta. Differentiation gives
+
+ A0 V_c/V_c+p(2-p)
+ =p[(1-2p)(1+c)u+3c+(2-p)c^2]/(u+c)^2>=0.
+
+The ground-state square identity bounds its integral against |g|^2
+by Dir_Haar(g)+p(2-p)||g||^2. Fatou as c decreases to zero yields
+
+ p(1-2p) integral |g|^2/u
+ <=Dir_Haar(g)+p(2-p)||g||^2.
+
+Take p=1/4 and use |q-v|^2=2u to obtain (3). Thus no unproved
+weighted Sobolev theorem or singular boundary term is needed.
+
+2. CONDITIONAL TILT TRANSFER WITHOUT EXPONENTIAL DENSITY LOSS
+Let dnu=rho dq, rho proportional to exp(k x), x=q.h,0<=k<=6beta.
+For a real scalar u, exact integration by parts gives
+
+ Dir_Haar(sqrt(rho)*u)
+ =Dir_nu(u)+(3k/2)E_nu[x u^2]
+                    -(k^2/4)E_nu[(1-x^2)u^2]
+ <=Dir_nu(u)+9beta E_nu u^2.                          (4)
+
+The negative force term is retained until the last inequality. A
+pointwise bound on |grad log rho|^2 would instead lose beta^2.
+For norms of vector or bundle components, apply (4) to their norm
+and use the Kato inequality |d|omega_e||<=|nabla omega_e|.
+
+Apply (3) to sqrt(rho)*u. A chord cap of squared radius R^2 therefore
+obeys, uniformly in its pole and the conditional field,
+
+ E_nu[1_cap u^2]
+ <=R^2[4 Dir_nu(u)+(36beta+7/4)E_nu u^2].             (5)
+
+3. THE ACTUAL SMALL-STAPLE EVENT IS SUCH A CONDITIONAL CAP
+Fix a target link l. Choose a link f sharing one plaquette with l.
+On the lattices considered, the pair shares exactly one plaquette.
+Condition on all links except f. Five of the six staples of l are
+fixed; the remaining one is an isometric quaternion function V(U_f)
+of the updated link. Consequently
+
+ W_l=a+V(U_f),  |V(U_f)|=1.
+
+For0<epsilon<=1/2, if |a+V|<=epsilon is nonempty, then
+1-epsilon<=|a|<=1+epsilon. With v=-a/|a|,
+
+ |a+V|^2=(|a|-1)^2+|a| |V-v|^2,
+ |V-v|^2<=epsilon^2/(1-epsilon)<=2epsilon^2.          (6)
+
+If the event is empty there is nothing to prove. Pulling back this
+cap by the isometry V gives a cap in U_f of the same radius. The
+conditional law of U_f is its ACTUAL Wilson tilted-Haar law, with
+field magnitude at most6beta; all surrounding plaquettes are included.
+The center of the cap is fixed on this conditional fiber. Equations
+(5)-(6) prove, for a component omega_e,
+
+ E_mu[1_(w_l<=epsilon)|omega_e|^2]
+ <=2epsilon^2[4 E_mu||nabla_f omega_e||^2
+                      +(36beta+7/4)E_mu|omega_e|^2].  (7)
+
+For each pair (e,l=T(e)), choose f DIFFERENT FROM e as well as from l.
+There are18 neighbors of l, so this is always possible. Make the
+choice depend only on the link indices, not on the field. Thus every
+derivative used in (7) is a mixed-link derivative.
+
+4. SUM WITH THE ACTUAL ONE-FORM WEIGHT
+The established form estimate in GradientForceControl.txt gives
+
+ Q1(omega)>=(2-15beta)||omega||^2
+                     +sum_(e!=f)E||nabla_f omega_e||^2,
+
+after dropping additional nonnegative terms. Our low one-form
+Rayleigh hypothesis therefore implies
+
+ sum_(e!=f)E||nabla_f omega_e||^2<=15beta||omega||^2.   (8)
+
+Sum (7) over e with the fixed targets T(e). The selected derivatives
+use at most one entry from each component row of the full mixed
+derivative sum. Repeated target or differentiation links introduce
+no volume factor: the component label e still distinguishes those
+entries. Equations (7)-(8) yield
+
+ E sum_e 1_(w_(T(e))<=epsilon)|omega_e|^2
+ <=[8*15beta+72beta+7/2]epsilon^2||omega||^2,
+
+which is (1) for epsilon<=1/2. Since beta>=1 makes C_beta/4>1,
+the trivial probability bound extends (1) to every epsilon>0.
+The statement extends by form closure; the norm and cap steps require
+only Lipschitz approximation, not smoothness at zeros of omega_e.
+
+Taking epsilon to zero shows that w_(T(e))=0 has zero nu_omega mass.
+For0<q<2, layer cake with the split t=sqrt(C_beta) gives
+
+ E w^(-q)
+ <=integral_0^sqrt(C_beta) q t^(q-1)dt
+       +integral_sqrt(C_beta)^infinity q C_beta t^(q-3)dt
+ =[2/(2-q)] C_beta^(q/2),
+
+proving (2). This argument does not establish inverse moments of
+order2 or greater; it also does not prove they diverge. The direct
+argument in section 7 does establish order2, with better constants.
+
+5. A STRONGER LOW-STATE COMPARISON TO HEATBATH DYNAMICS
+Let K=sum_e(I-P_e) be the actual single-link heatbath generator.
+The one-link gradient gap has the proved lower bound
+
+ a_*(k)=max(3,k-3/4)>=k/2.
+
+See tmp/ym-next-staple-gap-audit.txt for its direct S3 comparison proof.
+Conditional Poincare, followed by the true exterior integral, gives
+
+ <F,KF>=sum_e E Var_e(F)
+ <=E sum_e a_*(beta w_e)^(-1)|grad_e F|^2.             (9)
+
+Take an exact eigenfunction AF=lambda F,0<lambda<=2, and omega=dF.
+Use (2) with q=1 and T(e)=e. Then
+
+ E_nu_omega a_*(beta w_e)^(-1)
+ <=(2/beta)E_nu_omega w_e^(-1)
+ <=4 sqrt(C_beta)/beta.
+
+Together with a_*>=3, (9) proves
+
+ <F,KF><=c_beta <F,AF>,
+ c_beta=min(1/3,4sqrt(192beta+7/2)/beta).               (10)
+
+This comparison is state-specific: it is asserted for the stated
+low eigenstates, not for arbitrary scalar functions. Unlike an
+unweighted average of inverse gaps, its weight is exactly the
+gradient weight needed on the right of (9). The earlier failure of
+naive averaged-block criteria does not invalidate this identity.
+
+If gamma_beta is a genuine volume-uniform lower bound on the
+appropriate heatbath gap, (10) implies for every lambda<=2
+
+ lambda>=gamma_beta/c_beta.
+
+In particular the gradient spectral gap obeys
+alpha_beta>=min(2,gamma_beta/c_beta). This improves the large-beta
+comparison factor from3 to order sqrt(beta). It does NOT supply
+gamma_beta. Without that collective lower bound it does not prove
+positivity uniform in the required volumes or the physical mass gap.
+
+The large-beta branch improves on1/3 precisely when
+beta^2>27648beta+504, an explicit and very large threshold. No
+practical improvement at moderate beta is claimed.
+
+Under the previously established physical comparison
+m_lat>=asinh(sqrt(alpha_beta/(36beta))), the large-beta branch would
+reduce a sufficient heatbath scaling target to
+
+ gamma_beta>=144 sqrt(C_beta) sinh(a m_*)^2,
+
+provided36beta sinh(a m_*)^2<=2 and all the recorded continuum
+hypotheses hold. The heatbath target is now of order sqrt(beta)*a^2
+in that limit, rather than beta*a^2. The target itself is UNPROVED;
+this conditional comparison is not a continuum certificate.
+
+6. LIMITS RELEVANT TO THE NEXT ATTACK
+Equation (1) controls a shrinking neighborhood of zero staples under
+an actual low-state GRADIENT weight. For example epsilon=beta^(-1/2-d)
+gives a bound of order beta^(-2d) for any fixed d>0. It does not make
+the event w<=a fixed positive constant rare as beta grows.
+
+Nor does small probability automatically justify a localization
+cutoff: a cutoff derivative costs epsilon^-2, while (1) supplies only
+epsilon^2. Their product can remain of order beta. The successful
+use here is the integrable inverse first moment, without such a cutoff.
+For exact eigenforms, section 9 obtains a higher inverse moment and
+does justify a cutoff around finitely many fixed target links.
+
+Balanced center configurations and aligned nonflat fields are not
+thereby eliminated at all relevant neighborhood scales. A new global
+heatbath lower bound, or a genuinely closing neutral-correlation
+estimate, is still required. The full mass-gap goal remains open.
+
+Verification: probe_yang_mills_staple_small_ball.py checks the exact
+regularized Hardy identity, tilted-density gradient transformation,
+conditional cap bounds, actual Wilson staple-isometry geometry, and
+the direct inverse-square/comparison constants. The all-state and volume-uniform
+claims come from the proof above, not from sampling low eigenstates.
+No Lean verification or physical gap computation is claimed.
+
+7. DIRECT INVERSE-SQUARE CONTROL AND A STRONGER COMPARISON
+The loss of the endpoint q=2 in layer cake is avoidable: apply the
+Hardy inequality to the inverse-staple potential itself. This also
+allows averaging all admissible conditional derivative directions.
+
+7a. A uniform potential comparison, including zero exterior sum
+For a in R4, q in S3, set r=|a| and v=-a/r when r>0. When r=0
+choose any fixed v in S3. Write z=|q-v|^2 in [0,4]. Then
+
+ |a+q|^2=(r-1)^2+rz,
+ 1/|a+q|^2 <= 1/|q-v|^2+3/4.                       (11)
+
+The second statement holds almost everywhere; extended values can
+be used at singular points. To verify it uniformly in r>=0:
+ - If 0<z<=2, minimizing the first expression over r>=0 gives
+   z-z^2/4. Thus 1/|a+q|^2-1/z <=1/(4-z)<=1/2.
+ - If 2<=z<=4, that minimum is 1 at r=0, and the difference is
+   <=1-1/z<=3/4.
+The case r=0 is included, with no discontinuous-pole derivative.
+
+Apply (3)-(4) to the ACTUAL conditional link f and pull back the
+isometric staple variable as in section 3. Its field k_f<=6beta.
+For every pair f sharing a plaquette with l and f!=e,l,
+
+ E_mu |omega_e|^2/w_l^2
+ <=4 E_mu||nabla_f omega_e||^2
+                       +(36beta+5/2)E_mu|omega_e|^2. (12)
+
+The +5/2 is the sum of 7/4 from Hardy and 3/4 from (11).
+Equation (12) is a form inequality for every one-form; the low-state
+condition has not yet been used. Apply scalar Hardy to the component
+norm and then Kato. Nonnegative integrals permit fiber integration
+and singular limits by Tonelli/Fatou. The pole depends only on the
+conditioned exterior, so no exterior derivative is taken.
+
+7b. Average the available derivative directions instead of selecting one
+The target l has 18 distinct neighboring links, each sharing exactly
+one of its six plaquettes. Excluding the component link e leaves at
+least 17 admissible directions. Average (12) over those directions,
+then sum over e. For any fixed target map T, each resulting mixed
+derivative matrix entry has coefficient at most 1/17. By (8),
+
+ E_mu sum_e |omega_e|^2/w_(T(e))^2
+ <=[(4/17)*15beta+36beta+5/2]||omega||^2
+ =[(672/17)beta+5/2]||omega||^2.                     (13)
+
+If T(e)=e, all 18 neighbors are admissible, so the corresponding
+constant is
+
+ B0_beta=(4/18)*15beta+36beta+5/2=(118/3)beta+5/2.    (14)
+
+Repeated targets and neighbors do not create a volume factor: the
+row index e distinguishes entries in the mixed derivative sum.
+In particular the singular set has zero nu_omega mass. Markov gives
+nu_omega{w_T<=epsilon}<=min(1,B_beta epsilon^2), and Jensen gives
+E_nu_omega w_T^(-q)<=B_beta^(q/2) for every 0<q<=2.
+There is no claim about larger inverse powers under this general
+low-Rayleigh hypothesis. Section 9 uses an exact eigenform equation.
+
+7c. Keep the cap in the one-link gap bound before averaging
+Set a_*(k)=max(3,k-3/4) and define for y>=0
+
+ h_beta(y)=1/max(3,beta/sqrt(y)-3/4), h_beta(0)=0.
+
+On 0<sqrt(y)<4beta/15 this is sqrt(y)/(beta-(3/4)sqrt(y)).
+Its second derivative, with a=3/4, is
+
+ beta(3a sqrt(y)-beta)/[4 y^(3/2)(beta-a sqrt(y))^3]<0.
+
+The inequality holds throughout this branch since
+3a*(4/15)=3/5<1. At sqrt(y)=4beta/15 the increasing function
+becomes constant 1/3, with a downward jump of its derivative to zero.
+Thus h_beta is globally increasing and concave. Jensen, (14), and
+the exact conditional Dirichlet inequality (9) give
+
+ E_nu_(dF) a_*(beta w_e)^(-1)
+ <=h_beta(E_nu_(dF) w_e^(-2))<=h_beta(B0_beta)=c0_beta,
+
+ c0_beta=1/max(3,beta/sqrt((118/3)beta+5/2)-3/4),
+ <F,KF><=c0_beta<F,AF>.                              (15)
+
+This holds whenever Q1(dF)<=2||dF||^2, in particular for exact
+nonconstant AF=lambda F with lambda<=2. It also holds on the scalar
+spectral subspace (0,2]. It is not an all-state reverse form comparison.
+
+At large beta, c0_beta~sqrt(118/3)/sqrt(beta), rather than the
+previous coefficient 4sqrt(192)/sqrt(beta). It improves on 1/3 when
+
+ beta^2>(4425/8)beta+1125/32,
+
+namely beta>553.18855 approximately (the exact root is authoritative).
+This is still a large-coupling threshold, not moderate-beta closure.
+
+If a genuine volume-uniform heatbath gap gamma_beta is proved in
+the relevant reducing sector, (15) implies the conditional bound
+
+ alpha_beta>=min(2,gamma_beta/c0_beta).               (16)
+
+Consequently, under the existing physical transfer comparison and
+its continuum hypotheses, a sufficient heatbath target is
+
+ gamma_beta>=36beta c0_beta sinh(a m_*)^2,
+ 36beta sinh(a m_*)^2<=2.                            (17)
+
+The required prefactor is asymptotically 36sqrt(118/3)*sqrt(beta).
+Neither (16) nor (17) supplies gamma_beta. A bound on local inverse
+gaps cannot by itself prove a collective gap. Near-flat collective
+modes have staples close to 6; improving the inverse-staple estimate
+does not exclude them. Balanced-center singularities are better
+controlled here, but the physical mass gap remains unproved.
+
+Verification distinguishes exact symbolic identities, smooth integral
+identities, and numerical cap diagnostics. Indicator quadrature is
+not advertised as a rigorous error-certified integration bound.
+The written argument is the uniform proof; it is not Lean verified.
+
+8. THE REVERSE COMPARISON DOES NOT CLOSE THE REMAINING GAP
+MixedWardGap.txt also gives gamma>=alpha/(alpha+18beta). It is
+tempting to insert this into (16) to produce an independent lower
+bound. For alpha<=2 this would yield only
+
+ alpha>=alpha/[c0_beta(alpha+18beta)],
+ alpha>=1/c0_beta-18beta.
+
+For every beta>=1 the right side is negative: indeed
+1/c0_beta=max(3,beta/sqrt(B0_beta)-3/4)<18beta.
+More explicitly, for ANY epsilon in (0,2], the numbers
+
+ alpha=epsilon, gamma=epsilon/(epsilon+18beta)
+
+satisfy both gamma>=alpha/(alpha+18beta) and gamma<=c0_beta*alpha.
+They also satisfy the old upper comparison gamma<=alpha/3. Thus
+all these comparison inequalities are compatible with alpha tending
+to zero. This is an algebraic nonclosure test, not a construction of
+such Wilson eigenvalues and not evidence of physical gaplessness.
+The next needed input is a genuine collective heatbath lower bound
+or a separate estimate for connected neutral physical correlations.
+
+9. EXACT EIGENFORMS: HIGHER INVERSE MOMENTS AND LOCAL CUTOFFS
+This section overcomes the endpoint limitation in section 6 for an
+EXACT low eigenform and any fixed finite collection of target links.
+It does not solve the collective gap problem.
+
+Let H1 omega=lambda omega, 0<=lambda<=2, ||omega||=1, beta>=1.
+For a FIXED link l, put w=w_l and now use the configuration weight
+
+ dnu_bar_omega(U)=sum_e|omega_e(U)|^2 dmu(U).
+
+Thus l is fixed for the entire form, not set equal to a varying
+component index e. The bound (13) already applies to this weight
+by taking T(e)=l for every e. Set B=(672/17)beta+5/2.
+
+9a. The form version of the inverse-square estimate
+For every one-form eta, (12) averaged over at least 17 directions
+and the full mixed-derivative bound (8) BEFORE imposing low energy
+give
+
+ E w^(-2)|eta|^2
+ <=(4/17) Q1(eta)+[B-8/17]||eta||^2.                 (18)
+
+Here Q1(eta)>=(2-15beta)||eta||^2+M(eta) gives
+M(eta)<=Q1(eta)+(15beta-2)||eta||^2. No eigenform or low-Rayleigh
+assumption is used in (18).
+
+Only 18 neighbors enter W_l, each through a single isometric unit
+staple. Differentiating w where w>0 therefore gives
+
+ |dw|^2=sum_(f neighbor l)|grad_f w|^2<=18.           (19)
+
+Indeed grad_f w is the spherical projection of O_f^T(W_l/w),
+where O_f is an orthogonal quaternion map. Each squared norm is
+at most 1. W_l is independent of its own link. The regularization
+w_delta=sqrt(w^2+delta), delta>0, is smooth and obeys the same bound.
+
+9b. Absorb the multiplier derivative and reach an exponent above two
+For any smooth real scalar h, the exact eigenform identity is
+
+ Q1(h omega)=lambda E h^2|omega|^2+E|dh|^2|omega|^2. (20)
+
+The scalar multiplier commutes with the zeroth-order Hodge potential;
+integration by parts proves (20). This identity cannot be replaced
+by a low one-form Rayleigh assumption. A component-dependent
+multiplier would create additional terms and is not used here.
+
+Take h_delta=(w^2+delta)^(-p/2), with
+0<p<sqrt(17/72). Then (19) gives
+
+ |dh_delta|^2<=18p^2(w^2+delta)^(-p-1).
+
+Write L_delta=E(w^2+delta)^(-p-1)|omega|^2. The left side of (18),
+applied to h_delta omega, is at least L_delta. Combining (18)-(20)
+and lambda<=2 yields
+
+ [1-(72/17)p^2] L_delta
+ <=B E(w^2+delta)^(-p)|omega|^2
+ <=B^(p+1).                                         (21)
+
+The last step uses E w^(-2p)|omega|^2<=B^p from (13), because
+2p<1<2. All multipliers are smooth at delta>0; all integrals in
+(18) are finite by its form inequality. Monotone convergence as
+delta decreases to zero gives
+
+ E_nu_bar_omega w_l^(-2-2p)
+ <=B^(p+1)/[1-(72/17)p^2].                          (22)
+
+For p=1/3 this is the explicit, volume-independent estimate
+
+ E_nu_bar_omega w_l^(-8/3)<=(17/9)B^(4/3),
+ nu_bar_omega{w_l<=epsilon}<=(17/9)B^(4/3)epsilon^(8/3). (23)
+
+The available exponents approach 2+sqrt(17/18), below 3. No
+order-3 moment or simultaneous component-dependent version is claimed.
+In particular (23) holds when omega=dF/||dF|| for an exact nonconstant
+AF=lambda F with lambda<=2. It is a GRADIENT-weighted result.
+
+9c. A cutoff around finitely many zero-staple sets now has small cost
+Let J be a fixed finite set of k target links. Set
+r(U)=min_(l in J) w_l(U) and chi_epsilon(U)=eta(r(U)/epsilon),
+where eta(s)=0 for s<=1, eta(s)=s-1 for 1<s<2, and eta(s)=1
+for s>=2. These are Lipschitz multipliers in the form domain.
+Their weak derivatives satisfy |dchi_epsilon|^2<=18/epsilon^2
+and are supported on {r<=2epsilon}. A union bound and (23) give
+
+ ||omega-chi_epsilon omega||^2
+ <=k(17/9) B^(4/3)(2epsilon)^(8/3),
+
+ Q1(chi_epsilon omega)-lambda||chi_epsilon omega||^2
+ =E|dchi_epsilon|^2|omega|^2
+ <=18k(17/9)2^(8/3) B^(4/3)epsilon^(2/3).            (24)
+
+Thus both norm loss and localization cost tend to zero as epsilon
+tends to zero, at fixed beta and k. The complement has w_l>=epsilon
+for every l in J wherever the localized form is nonzero. This is
+a genuine improvement over multiplying an epsilon^2 tail by an
+epsilon^-2 derivative cost.
+
+At growing beta, taking epsilon=beta^(-2-d) for fixed d>0 and fixed
+k makes the energy error O(beta^(-2d/3)). This removes only very
+small neighborhoods. It does not control the much larger natural
+scale w~beta^(-1/2). If J grows with volume, the explicit factor k
+must be retained. A lower coercivity bound on the complement has
+not been proved, and near-flat collective modes remain there.
+
+There is a further structural limitation: chi*dF is generally not
+an exact one-form, since d(chi*dF)=dchi wedge dF. Consequently the
+cutoff conclusion alone does not preserve any estimate that requires
+exactness or a scalar eigenfunction. Any use of such an estimate
+would have to pay this defect. The form bounds above apply to all
+one-forms and are unaffected by that issue.
+This concerns the sets W_l=0, not every gauge-fixing or flag boundary.
+
+FOLLOW-UP: InvariantOneFormLocalization.txt now proves that the mixed
+Ward inequality and conditional-Hodge coercivity hold for arbitrary
+gauge-invariant one-forms, without closedness. Thus chi*dF can use
+those PARTICULAR bounds directly. It also formulates a coercivity
+target with a ||d eta||^2 penalty, paid by the same cutoff error.
+No positive weak-coupling complementary bound is supplied, and scalar
+eigenfunction identities still cannot be applied to chi*dF as if it
+were exact. The broader warning above remains relevant to those uses.

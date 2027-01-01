@@ -1,0 +1,509 @@
+Coherently observed Wilson plaquettes and winding at two physical times
+19 November 2026. An estimate for the original periodic SU(2) Wilson law.
+
+Independently observe the coherently based plaquettes on a winding strip
+by Brownian exits with strength increment d. When the number M of faces
+satisfies M/d -> 0, a gauge-invariant readout-assisted measurement of the
+upper winding predicts the lower winding trace with vanishing conditional
+relative squared error, in probability over the actual readouts. Even
+the two unassisted traces admit near-perfect conditional correlation on
+a set of disorders of positive limiting probability. This identifies an
+obstruction to uniform contraction in the strongly observed posterior.
+The unconditioned Wilson mass gap remains open.
+
+1. An exactly unbiased estimator from a single exit
+
+Represent SU(2) as unit quaternions, e=1, Re(q)=Tr(q)/2. Work at the
+isotropic homogeneous Wilson coupling b=beta, on a periodic lattice with
+all lengths at least four. For each required face let q be its specified
+oriented, based holonomy. Conditional on the original field U, run an
+independent standard R^4 Brownian motion with constant vector drift q,
+started at x=b e. Stop it at the boundary of the ball of radius B>b
+about zero, observing the unit direction Y=X_tau/B. Write d=B-b.
+On the time circle below, require the two marked time slices to
+have at least two ticks between them along each arc.
+
+On stopped paths the law of this drift is the zero-drift law multiplied
+by exp(q.(B Y-x)-tau/2). This follows first at bounded stopping times;
+the stopped exponential martingale is uniformly bounded by exp(B+b)
+since the stopped position stays in the ball. The exit is finite almost
+surely. Thus, given Y, the full path law is the zero-drift stopped law
+tilted by exp(-tau/2) and disintegrated at Y. It is independent of q.
+The Wilson posterior on observed plaquettes has the exact factors
+exp(B q.Y) in place of exp(b Re(q)). The data retain their true
+annealed distribution throughout.
+
+Put r=d/2 and let omega be the direction of first exit from the ball
+of radius r about x, which occurs before tau. Given q its law relative
+to normalized S^3 Haar is proportional to exp(r q.omega): under zero
+drift the inner exit is rotationally invariant, including its scalar
+killing. Hence E[omega|q]=m(r)q with m=I_2/I_1. Define the observable
+
+       L(Y)= E_killed[omega|Y]/m(r).
+
+The tower identity and the preceding disintegration give
+
+       E[L(Y)|U]=q,            |L(Y)|<=1/m(r).                 (1)
+
+All norms of quaternions here are the Euclidean norm, multiplicative
+under quaternion products. The kernel can be chosen equivariant under
+rotations fixing e, including simultaneous color conjugations. For
+r>=1 one has -log m(r)<=C/r by positivity, continuity and
+m(r)=1-3/(2r)+O(r^-2). Formula (1) holds for every d>0.
+
+2. Which plaquettes are actually observed
+
+Let W_0,W_T be the positively oriented straight spatial winding matrices
+in direction 1 at two times, based at the same spatial vertex on their
+respective slices. Let P be the time stem from the upper root to the
+lower one along the selected n-tick arc. For spatial length N, the
+cut-open N by n cylinder has M=Nn distinct elementary faces and boundary
+word at the upper root
+
+                 S=W_T P W_0^(-1) P^(-1).
+
+Use a fixed shelling of this rectangle and base each face at the upper
+root by the corresponding lattice path. Explicitly, peel from the
+opposite corner one row at a time, keeping the root until the last face.
+If the old boundary word is D A E and the next is D C E, the peeled
+oriented plaquette has boundary A C^(-1), with A the shared contiguous
+boundary segment. The old word equals (D A C^(-1) D^(-1)) times the new
+word. Iteration expresses S as q_1...q_M, one such based holonomy per
+face, with no approximation. Freely reducing paths, then identifying
+the two copies of the time stem on the periodic lattice, preserves this
+identity. Reversing a recorded orientation takes quaternion conjugation.
+
+The experiment observes these q_j through their independent exits.
+In particular it instruments the indicated color transports to the
+common root. Independently observed plaquettes in unrelated local
+corner frames do not provide these inputs. Set Shat=prod_j L(Y_j)
+in the same order as the word. Conditional independence and (1) imply
+
+   E[Shat|U]=S,     E[|Shat-S|^2|U]<=m(d/2)^(-2M)-1=:eps.       (2)
+
+Indeed the error equals E[|Shat|^2|U]-1. There are no unmeasured
+transporters in Shat. One may include additional readouts when they
+are center invariant and the stated conditional independence of the
+strip exits given U is retained.
+
+3. Centering and the physical winding variance
+
+Let Y denote the observations and set
+
+     F=Re W_0,       G=Re(Shat^* W_T),       F_T=Re W_T.
+
+All three are real and gauge invariant when the observations are
+transformed at their prescribed roots. In particular G uses a known
+color reference at the upper root. Since Re(S^* W_T)=Re W_0,
+
+                   E|F-G|^2 <= eps.                             (3)
+
+Multiplying all direction-1 links crossing one fixed dual three-torus
+by -1 preserves the action and Haar measure. Both windings change
+sign. Every based plaquette is unchanged, including when its rooting
+path itself crosses this torus. The conditional distribution of Y is
+therefore unchanged. The three conditional means E[F|Y], E[G|Y],
+E[F_T|Y] are exactly zero. Any conditional variance of F below is
+its actual squared trace, averaged in this posterior.
+
+There is a simple original-law estimate for both ends. Condition on all
+links off the two straight windings, including P. No plaquette contains
+two of the remaining links: on a single straight winding its parallel
+edges would have to be transversely displaced, and the time arcs between
+the two windings have at least two ticks. All 2N private links are then
+independent with densities proportional to exp(kappa h.q), kappa<=6b.
+The conditional Fourier matrix in spin j>0 has operator norm
+r_j(kappa)=I_(2j+1)(kappa)/I_1(kappa). Haar gives zero when kappa=0.
+For each fixed j this norm is <=1-c_j/(1+b): it is strictly below one
+at finite kappa, and equals 1-2j(j+1)/kappa+O_j(kappa^-2) at infinity.
+It follows that the Fourier matrices of each entire winding have norm
+<=exp(-c_j N/(1+b)), uniformly in the retained links. In particular
+
+          E F^2 >= (1-3 exp(-c N/(1+b)))/4,                    (4)
+
+using (Re W)^2=(1+chi_adj(W))/4. For N/(1+b)->infinity the two
+windings converge weakly to independent Haar uniformly in those links:
+apply the fixed-spin bounds to products of matrix coefficients and
+approximate continuous functions uniformly by their finite sums.
+Allowing P to vary preserves this conclusion for continuous tests of
+(Re W_0,S), by compactness of the parameter P and uniform continuity.
+Consequently this pair tends to the product of the real coordinate of
+a Haar unit quaternion and an independent Haar quaternion.
+
+4. Conditional regression on a strip of fixed physical area
+
+Write v_Y=E[F^2|Y] and err_Y=E[(F-G)^2|Y]. Along any sequence with
+M/d->0 and d->infinity, eps<=exp(CM/d)-1->0. Thus err_Y->0 in
+probability. Also, for u>0, conditional Markov followed by (4)'s
+Haar limit gives
+
+      Pr(v_Y<=u^2) <= 2 Pr(|F|<=sqrt(2)u) <= C u+o_u(1).
+
+The real Haar coordinate has bounded density. Hence err_Y/v_Y->0
+in probability if N/(1+b)->infinity. On the event v_Y>0 the
+conditional squared correlation achievable by the best linear fit
+of G to F is at least 1-err_Y/v_Y, since the coefficient one is an
+allowed fit and both conditional means vanish. A zero conditional
+variance of G gives an error at least v_Y. Therefore the conditional
+maximal correlation tends to one in probability for the lower trace
+and the upper based winding with its observed reference. The gauge
+group acts jointly on (W_T,Y), and Re(Shat^* W_T) is one allowed
+invariant test. It need not be measurable from (Re W_T,Y) alone.
+
+For fixed positive spatial circumference and positive temporal
+separation at mesh a, N and n are both of order 1/a, M of order
+a^-2, and b of order log(1/a) satisfies the private-link condition.
+Thus d a^2->infinity suffices at genuine physical separation. At
+d>=K M, the absolute error in (3) is O(1/K) for K>=1. This is a
+statement about conditional measurements across two physical cuts,
+with the variance in (4). It does not assert a lower vacuum heat
+correlation of the original unobserved winding.
+
+5. What survives when only the two bare traces may be compared
+
+For fixed small delta>0 let A_delta={|Shat-e|<delta}. By (2), the
+joint Haar limit in section 3, and zero boundary measure of the Haar
+cap, Pr(A_delta)->p_delta and E[v_Y 1_A_delta]->p_delta/4, where
+p_delta is of order delta^3. Since v_Y<=1, at least c p_delta of the
+probability asymptotically lies in A_delta with v_Y>=1/8. Also
+k_Y=E[|S-Shat|^2|Y]->0 in probability. On A_delta, without using
+the color reference in either endpoint test,
+
+       E[(F-F_T)^2|Y] <= E[|S-e|^2|Y] <= 2 delta^2+2 k_Y.
+
+For fixed delta remove the event k_Y>delta^2, whose probability tends
+to zero. The squared conditional correlation of the two bare traces
+is then >=1-32 delta^2 on remaining disorders of limiting lower
+probability >= c delta^3. Equivalently, for every sufficiently small
+fixed eta>0, a fraction at least c' eta^(3/2) has squared conditional
+correlation >=1-eta in the limit inferior. This excludes a strict
+uniform posterior contraction for the bare traces on events whose
+probability tends to one. It gives no near-one estimate on typical
+disorders for those two scalar tests alone. The outcome relies on
+strongly and coherently observing the intervening strip. A mass bound
+for the homogeneous local neutral sector would require another input.
+
+6. A single bit for two contractible, center-neutral spatial loops
+
+Take a simple rectangular spatial lattice loop of fixed positive
+physical side lengths strictly inside the spatial torus. Place the
+same loop at the two times above, denote its ordered matrices by W_0
+and W_T, and keep the upper-to-lower stem P. These are now contractible
+loops. Both bare scalar sources F=Re W_0 and F_T=Re W_T are invariant
+under every electric center transformation. If their perimeter is L
+fine edges, sweeping the contour across n ticks gives M=Ln distinct
+temporal plaquettes. Cutting the lateral cylinder along the stem gives
+the L by n combinatorial rectangle of section 2, including at each turn
+of the spatial contour. Its ordered boundary still gives S, and (2)
+applies to the stated coherently based readouts. Retain just one bit
+
+            A = 1_{|Shat-e|<delta},             0<delta<2.
+
+This is gauge invariant since conjugation fixes e. Take M/d->0,
+d->infinity and choose one straight side of length l with l/(1+b)->
+infinity. The fixed physical geometry above meets these conditions
+when d a^2->infinity. Given all links except those of that side on the
+two end slices, the private links are independent as in section 3.
+The three other sides, the time stem, and the full conditioned fields
+enter the loop products as fixed matrices. Consequently
+
+       Q=P W_0 P^(-1),     V=W_T,     S=V Q^(-1)
+
+have the following limit: Q and V tend to independent Haar quaternions,
+uniformly in the retained links. Equivalently Q and S are independent
+Haar in the limit. This gives E[F], E[F_T]=O(exp(-c l/(1+b))) before
+postselection. Conditional independence of the two private sets gives
+|Cov(F,F_T)|<=2 exp(-2c l/(1+b)) in the original unobserved law,
+uniformly for the allowed separations. A positive physical reference
+correlation can therefore already be very small.
+
+Write alpha=2 asin(delta/2), t_0=cos(alpha), H_alpha the Haar cap about
+the scalar unit, and p its normalized volume. Then
+
+   p=(alpha-sin(alpha)cos(alpha))/pi,
+   mu=E_Haar[Re S | H_alpha]
+     =2 sin(alpha)^3/[3(alpha-sin(alpha)cos(alpha))].             (5)
+
+Both are positive for 0<alpha<pi. Given S in the limiting law, F=Re Q
+and F_T=Re(SQ) each have mean zero and variance 1/4, and their covariance
+is (Re S)/4 by the quaternion coordinate second moment I_4/4. Uniform
+mean-square reconstruction (2) and the null boundary of the cap allow
+replacement of 1_H_alpha(S) by the observed bit in every bounded fixed
+endpoint moment. Thus Pr(A=1)->p, and conditional on this bit value the
+two means tend to zero, both variances tend to 1/4, and their ordinary
+Pearson correlation tends to mu. On A=0 the correlation tends to
+-p mu/(1-p) with the same variances. In particular
+
+   p~2 delta^3/(3pi),     mu=1-3 delta^2/10+O(delta^4)
+
+as delta decreases after the physical limit. One fixed small delta is
+enough for a near-perfect correlation on a set of positive limiting
+probability. For the balanced bit delta=sqrt(2), the absolute correlation
+tends to 4/(3pi) on BOTH outcomes. These means and variances come from
+the original-law private links; there is no center-odd symmetry here.
+
+7. The one-bit correlations are also variationally optimal
+
+Allow arbitrary square-integrable functions of the two bare traces,
+with independently chosen functions and true conditional centering and
+variance on each bit outcome. The maximal correlation tends exactly to
+mu on A=1 and to p mu/(1-p) on A=0. This limit is uniform over the
+optimization, which can use cutoff-dependent tests.
+
+First strengthen the private-link conclusion to uniform density. The
+successive integer Bessel ratio estimate in section 5 of
+PairedWilsonObserversAndUnobservedShapeTree.txt gives
+
+   I_(n+1)(kappa)/I_1(kappa) <= exp(-c n/(1+b)),
+                      n>=1,        0<=kappa<=6b.
+
+Indeed I_(nu+1)/I_nu<=exp(-asinh((nu+1/2)/kappa)) for nu>=1;
+multiply the n ratios. Peter-Weyl inversion of a product of l
+independent vMF links, with arbitrary fixed translations or inversions,
+therefore bounds its Haar density minus one in sup norm by
+sum_(n>=1)(n+1)^2 exp(-c n l/(1+b))=o(1). Applying the bound to both
+private sides and averaging over retained links shows that (Q,V) has
+Haar product density 1+o(1) uniformly. Denote the sup error by zeta.
+
+Let h(q,v)dq dv be the true unnormalized joint law of (Q,V,A=1),
+and h_0(q,v)=1_H_alpha(v q^(-1)). Given U, the probability that the
+bit disagrees with h_0 is at most
+
+    g(s)=1_{abs(|s-e|-delta)<=gamma}+eps/gamma^2,   s=v q^(-1).
+
+This follows from (2) by Markov's inequality. Thus almost everywhere
+|h-h_0|<=zeta+(1+zeta)g(v q^(-1)). Choose gamma->0 sufficiently slowly
+that eps/gamma^2->0. Haar invariance in either variable and the null cap
+boundary show both uniform row and column L1 errors tend to zero. This
+applies as well to the rejected outcome and its complementary kernel.
+In particular both unnormalized marginal densities converge uniformly
+to p (respectively 1-p). The Schur test, followed by division by the
+square roots of the corresponding marginal densities, gives operator-
+norm convergence on Haar L2 to h_0/p for the accepted outcome. The
+normalization uses one marginal factor at each endpoint. Its unit
+constant singular vectors, represented on Haar L2 by the square roots
+of the normalized marginals, converge to one. Compressing away these
+vectors therefore also converges in operator norm. This controls the
+maximal centered correlation even for the two full quaternion variables.
+
+The limit acts by convolution with a central probability density. Its
+spin n/2 scalar is the cap average of phi_n(theta)=U_n(cos theta)/(n+1),
+where U_n(cos theta)=sin((n+1)theta)/sin theta. For n>=1 this function
+satisfies (sin^2(theta) phi_n')'=-n(n+2)sin^2(theta)phi_n. Also
+
+        |U_n'(x)| <= n(n+1)(n+2)/3,           -1<=x<=1.
+
+Indeed differentiating the generating series (1-2xt+t^2)^(-1) yields
+U_n'=2 sum_(k=0)^(n-1) U_k U_(n-1-k); use |U_k|<=k+1. Integrate the
+differential equation to alpha and apply this derivative bound to get
+
+   |int_0^alpha phi_n(theta) sin^2(theta) dtheta| <= sin^3(alpha)/3.
+
+The n=1 function cos(theta) attains equality. Dividing by the Haar
+angle normalization int_0^alpha sin^2(theta)dtheta gives mu exactly.
+Every nonconstant multiplier on the complement is -p/(1-p) times
+its accepted value. Finally F=Re Q and F_T=Re V already attain these
+limiting absolute correlations by section 6. Thus restricting to the
+two scalar Wilson trace algebras preserves the limiting optimum.
+
+The one-bit result conditions on the specified event only. Revealing
+more can change conditional correlations. Its fixed physical width,
+controlled variances, and true Wilson probabilities do not identify
+the positive-time energy content of the postselected signal. It does
+not imply a soft mode in the unconditional continuum theory.
+
+8. Exact contraction over k successive physical time slabs
+
+Use the contractible rectangle of section 6 at times 0,T,...,kT,
+where T is a fixed positive physical time (rounded on the lattice).
+Take a temporal cover tall enough for these cuts and a closing arc
+of at least two fine ticks. Use the actual links to read one EXACT bit
+on each strip. Transport all the ordered rectangle holonomies to a
+common root along the temporal stem, writing them as Q_0,...,Q_k.
+The retained bits and the two bare endpoint marks are
+
+  sigma_i=sign Re(Q_i Q_(i-1)^(-1)),   F_i=Re Q_i,   1<=i<=k,
+
+with F_0 defined by the same convention. The zero-sign set is null.
+The bit is the sign of half the trace of the based strip boundary,
+so it is gauge invariant. Recovering a rare word from a noisy
+collection of face exits would be a different experiment.
+
+At each cut leave the interior of one long straight side private.
+The time stem consists of retained links. Conditional on all remaining
+links the k+1 products are independent, with respective Haar densities
+between 1-zeta and 1+zeta, zeta<=C exp(-c l/(1+b)), by section 7.
+The constants do not depend on the number of cuts or on the height
+of the cover. After averaging the same product upper and lower bounds
+hold for the joint density against k+1 independent Haar variables.
+For ANY prescribed sign word, condition both measures on that event.
+Their conditional density ratio lies between exp(-D) and exp(D),
+
+            D=(k+1) log((1+zeta)/(1-zeta)).                        (6)
+
+There is no inverse word-probability factor: use the same upper and
+lower multiplicative bounds for the probability of the word. Under
+independent Haar its probability is exactly 2^(-k).
+
+With respect to Haar, the conditioned sequence is a stationary chain
+with the specified successive transitions
+
+    K_+(u,v)=2 1_{Re(vu^(-1))>0},    K_-(u,v)=2-K_+(u,v).
+
+Both are self-adjoint central convolution operators. They agree on
+constants and are negatives of each other on centered functions. The
+norm of K_+ on that subspace is q=4/(3 pi). For a direct check, the
+spin n/2 multiplier for n>=1 is
+
+    [4/(pi(n+1))] integral_0^(pi/2) sin((n+1)t) sin(t) dt .
+
+For n>=2 the absolute value is at most 4/(pi(n+1))<=q. For n=1
+the value is exactly q, attained on the real trace. Hence the
+conditional endpoint maximal correlation under Haar is exactly q^k,
+and the Pearson correlation of the two real traces is
+(product_i sigma_i) q^k. The endpoint variances are both 1/4.
+
+Under the true Wilson law these correlations differ from their Haar
+values by O((k+1) zeta) whenever D<=1, uniformly in the sign word.
+To verify the assertion for arbitrary L^2 endpoint tests, center and
+normalize them first for the reference law. Their product has L^1
+norm at most one. Changing the joint density by at most exp(D)-1
+changes its mean by that amount, and each endpoint mean by the same
+bound. Each new variance is within factors exp(+-D) of the old one
+by its variational characterization as inf_c E|f-c|^2. The estimates
+also work with the two measures reversed, or one can use the two
+bare traces for the lower bound. This controls the optimized
+conditional maximal correlation as well as the signed Pearson value.
+
+Put h=l/(1+b). Uniformly for 1<=k<=c_1 h, with c_1>0 fixed small
+enough, (k+1) zeta=o(q^k) as h->infinity. In particular the
+conditional transfer for these endpoint variables contracts across
+arbitrarily many physical slabs. On the all-plus event the actual
+covariance of F_0,F_k divided by that of F_0,F_1 under the SAME
+conditioning tends to q^(k-1) for fixed k. The denominator tends
+to q/4. This is a nonzero physical reference in that ensemble.
+
+9. A signed correlation in the original homogeneous Wilson measure
+
+The conditioning also gives an unconditional observable with a
+computable decay rate. Keep the measured strip signs as insertions:
+
+       A_k = E_b[ F_0 (product_(i=1)^k sigma_i) F_k ].            (7)
+
+Under independent Haar variables the one-step kernel is the sign
+itself, K_+ minus projection onto constants. It has eigenvalue q on
+F(u)=Re u, whose squared norm is 1/4. Thus this integral is q^k/4.
+The integrand has modulus at most one. The original-law joint density
+bound gives A_k=q^k/4+O((k+1) zeta) for D<=1. Consequently in the
+ordered continuum limit for these observables,
+
+       lim_(a->0) A_k / A_1 = q^(k-1),     q=4/(3 pi),              (8)
+
+including uniform relative error o(1) on the regulator windows
+1<=k<=c_1 h just described. For fixed physical rectangle side
+and b=O(log(1/a)), h diverges. The decay rate per physical time
+of this signed observable is log(3 pi/4)/T.
+
+There is also a uniform exponential UPPER bound for every k at each
+sufficiently fine regulator, with no additive error floor. Given the
+retained links, let p_i be the independent cut densities, so
+||p_i||_infty<=1+zeta. Let L be convolution with the sign kernel.
+Its norm on all Haar L^2 is q because it annihilates constants. The
+conditional expectation in (7) is exactly the matrix element
+
+     <F, M_(p_0) L M_(p_1) L ... L M_(p_k) F>_(Haar),
+
+where M_p denotes multiplication by p. Hence, after averaging over
+arbitrary spectator configurations and in any sufficiently tall cover,
+
+              |A_k| <= (1+zeta) [q(1+zeta)]^k / 4.                (9)
+
+The single-slab reference on the very same cover satisfies
+A_1=q/4+O(zeta) uniformly in the cover, by the two-cut density
+estimate. For all sufficiently fine meshes (9) therefore bounds
+|A_k/A_1| by C [q(1+zeta)]^(k-1) for every allowed k. The
+multiplication operators have no dependence on the signs in (7);
+the conditional cut densities can depend arbitrarily on the
+spectator configuration. This is the step that permits the mean
+over the interacting Wilson background after the norm estimate.
+
+One can quantify exactly what the exponential does to a separate
+physical source. Let X be any integrable, possibly complex Wilson
+insertion depending only on retained links. It may include arbitrary
+correlated, centered endpoint sources. Write S_k for the integrand
+in (7). Expand each M_(p_i)=I+E_i in the same matrix element, with
+||E_i||<=zeta, and bound every nonempty subset by q^k zeta^j/4 for
+j chosen error factors. This gives the stronger relative estimate
+
+ |E_b[X S_k]-(q^k/4) E_b X|
+       <= (q^k/4) [(1+zeta)^(k+1)-1] E_b |X|.                    (10)
+
+In particular (8) holds with relative error o(1) for X=1 whenever
+k zeta->0. For general X the error is relative to its absolute
+moment. At each fixed k this includes cutoff-dependent insertions
+whose absolute moments grow at most polynomially in 1/a on the
+fixed physical geometry. For a sum of placements, one may exclude
+the finitely many links used by each summand from the private side
+in its own estimate and sum the absolute bounds, provided the
+remaining private-link counts and total absolute cost still meet
+these conditions.
+
+Thus if such spectator insertions realize a physical heat
+C(kT)=integral exp(-kTE) dnu(E) in the ordered limit, the decorated
+correlation is q^k C(kT)/4. At positive reference time the constant
+1/4 cancels, but the spectral energies of the decorated signal have
+all been shifted by log(1/q)/T. Removing that shift leaves the
+original lower spectral edge undetermined. This statement only
+assumes the specified spectator heat limits where they are used.
+
+The inserts in (7) affect what propagates. They cannot be removed
+by assigning a sign to each endpoint and cancelling neighboring
+signs. Three unit quaternions separated pairwise by 120 degrees on
+a great circle have negative pairwise inner products. The resulting
+three pair signs multiply to -1, which persists on open sets of
+positive Haar and fine-regulator Wilson probability. Products of
+endpoint signs around a triangle always give +1.
+
+The physical-size refinement discrepancy has an exact limiting
+probability. Compare measuring the sign directly from cut 0 to cut 2
+with multiplying the two signs through cut 1. For independent Haar
+endpoints u,v making angle theta, the intermediate cut has opposite
+hemisphere signs with probability theta/pi, by rotation invariance in
+the plane they span. The direct sign is sign(cos(theta)), and theta
+has density (2/pi) sin(theta)^2. Thus the mean product of the three
+signs is (4/pi) integral_0^(pi/2) (1-2theta/pi) sin(theta)^2 dtheta
+=1/2-2/pi^2. The direct and subdivided measurements disagree with
+probability tending to 1/4+1/pi^2 under the true Wilson law, by the
+three-cut density bound. This persists as the mesh tends to zero
+with all three physical cuts fixed.
+
+There is a uniform quantitative obstruction even for different phase
+choices h(u) and g(v) with |h|=|g|=1. For independent Haar endpoints,
+the correlation of their product with the strip sign is at most
+||L||=q in modulus. Consequently
+
+   integral |sign Re(v u^(-1))-conj(h(u)) g(v)|^2 du dv >= 2(1-q).
+
+Conditional on the spectator links in the actual Wilson law, the
+two-cut density is at least (1-zeta)^2 times product Haar, so the
+same lower bound times (1-zeta)^2 holds even for phases depending on
+the spectators as shared parameters. For two endpoint signs this
+forces disagreement on at least (1-zeta)^2(1-q)/2 of the samples.
+The same mean-square bound holds for replacing the sign times I by
+H(u)^*G(v) for any two unitary-matrix endpoint frames in arbitrary
+finite dimension, using squared Hilbert-Schmidt norm divided by the
+dimension. Apply L to matrix-valued functions entry by entry and
+pair the two frames in normalized Haar L^2, where each has norm one.
+Changing the scalar strip reading cannot increase the fundamental
+multiplier beyond q at unit cost. For any conjugation-invariant
+complex w with |w|<=1, its Haar convolution scalar on the fundamental
+representation is integral w(s) Re(s) ds, by taking the normalized
+trace. Its modulus is <=integral |Re(s)| ds=4/(3pi). The strip
+sign attains the bound. One step with fundamental multiplier one
+would require ||w||_infty>=3pi/4.
+
+In the unweighted two-loop function the fitted signed contributions for
+different strip words can cancel already at the reference separation.
+Equation (8) proves exponential decay for this string of measured
+insertions. The desired OS mass-gap estimate uses propagation with
+empty time slabs and a total family of vacuum-orthogonal sources.

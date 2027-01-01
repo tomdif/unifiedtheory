@@ -1,0 +1,195 @@
+An electric spin cutoff for the homogeneous physical Wilson rectangle
+19 November 2026
+
+On the original isotropic SU(2) Wilson ensemble with spatial side 2n
+and temporal side t=n or 2n, use the positive transfer in its polar
+representation X=C^(1/2) D^2 C^(1/2), restricted to site gauge invariants.
+It has the same nonzero eigenvalues as the ordinary D C D transfer.
+Here C has the normalized single-link kinetic convolutions and D is the
+positive spatial half weight. The scalar used in C cancels in the purity.
+Let P_L simultaneously project every cut edge to the Peter-Weyl labels
+l=2j<=L. This is an ordinary orthogonal projection commuting with site
+gauge transformations. The bare coupling is b and an is held fixed in
+physical units as the mesh a tends to zero. Use aligned rectangles with
+an even number of fixed-width reflection cells on each side as in
+RectangularWilsonCoversAndPerronSources.txt. Such n can be chosen at
+any prescribed limiting physical side in the rectangular seed test.
+
+Set F(u)=u asinh(u)-sqrt(1+u^2)+1 and G(u)=F(u)+10 F(u/5).
+Write c_G=lim b/log n on the running sequence. On this homogeneous
+ensemble, if c_G G(gamma)>3 and L=floor(gamma b), then
+
+ H= -log[Tr X^(2n)/(Tr X^n)^2]
+   = -log[Tr((P_L X^n P_L)^2)/(Tr(P_L X^n))^2]+o(1).            (1)
+
+The cutoff is imposed at the displayed cuts only. The intervening n
+ticks use the entire original transfer, with every Wilson plaquette
+at b. For c_G=11/(3 pi^2), the critical root of c_G G(gamma)=3 is
+about 3.93344, so gamma=4 suffices. A single-edge tail without its
+neighbors instead gives 5.26178. The estimate yields an asymptotically
+exact finite-spin reduction, with no inverse-purity penalty. It does
+not bound the impurity contributed by the retained labels.
+
+1. Joint large electric spins on a genuine thermal cut
+
+Use rho_t=X^t/Tr X^t. For any fixed set D of cut edges, cyclicity of
+the trace and Fourier orthogonality give the joint label probability
+
+ Pr_t(l_e,e in D) =
+   [prod_e p_b(l_e)] E_W [exp(b sum_(e in D) s(P_e))
+                            prod_e chi_(l_e)(U_(P_e))/(l_e+1)].
+
+Here P_e is the temporal plaquette of e, s=1-Re, and
+p_b(l)=(2/b)(l+1)^2 exp(-b) I_(l+1)(b). This is the joint version
+of the exact kinetic insertion identity of ElectricSpinMeasurements-
+AndPuncturedWilsonPlaquettes.txt. The path integrand may be signed,
+but the full expectation is a probability. For D the central edge and
+the ten other edges at its two endpoints all temporal plaquettes fit
+strictly within one fixed translated reflection cell. Their total
+price is bounded by that cell's entire strict interior price. Apply
+the rectangular chessboard proof to the full coefficient b there.
+Disseminating the strict-interior total can at most delete all the
+positive prices, so its partition is at most 1 (normalized Haar).
+The lower partition bound by Haar caps at radius b^(-1/2) gives
+
+             E_W exp(b sum_(e in D) s(P_e)) <= C b^C,             (2)
+
+uniformly on the two rectangles. In detail the log pays only
+(cell volume)/(full volume) times log(1/Z_W). The constants depend
+on the fixed cell size. Absolute values of all normalized characters
+are at most one.
+
+The generating series of the difference of independent Poisson(b/2)
+variables is exp[b(cosh u-1)]; its point probabilities are
+exp(-b)I_|m|(b). Exponential Markov, optimized at u=asinh(m/b),
+therefore gives
+
+    p_b(l) <= (2/b)(l+1)^2 exp[-b F((l+1)/b)].
+
+For a central label l, a nonzero local invariant tensor requires
+the sum of the five other labels at each endpoint to be at least l,
+by SU(2) angular momentum addition. For the two ends the ten other
+links are distinct. Thus if l>L, convexity and monotonicity of F
+give sum_(e in D) F(l_e/b) >= F(gamma)+10 F(gamma/5).
+For every fixed delta in (0,1), reserve delta of each exponent to sum
+all eleven polynomial prefactors over nonnegative integer labels.
+Each such sum is polynomial in b since F(u)>=c min(u^2,u) on u>=0.
+Equation (2) and union over the 3(2n)^3 possible central links give
+
+ epsilon_t=Tr[(I-P_L)rho_t]
+    <= C_delta b^C n^3 exp[-(1-delta) b G(gamma)].                (3)
+
+Choose delta small for the strict inequality in (1). For gamma=4
+and the stated c_G, one can take any mesh exponent below
+c_G G(4)-3=0.08756... by reducing delta and allowing the polynomial
+in b. This is a uniform bound for the entire spatial cut.
+
+2. Retaining the correct replica normalizers
+
+For A=X^n, P=P_L and Q=I-P, the trace identities give
+
+    Tr PA=(1-epsilon_n)Tr A,
+    Tr((PAP)^2)=Tr A^2 - 2Tr(Q A^2) + Tr((QAQ)^2).
+
+The last term lies between zero and Tr(Q A^2), by the Hilbert-Schmidt
+norm and contractivity of Q. Hence the second ratio to Tr A^2 lies
+in [1-2epsilon_(2n),1-epsilon_(2n)]. Taking logarithms with the first
+identity proves (1), with absolute error at most
+2|log(1-epsilon_n)|+|log(1-2epsilon_(2n))| when epsilon_(2n)<1/2.
+
+3. A finite-dimensional transfer at every fine tick
+
+At a slightly higher cutoff the projection can be used throughout the
+time evolution. For positive X, t>=1 and any orthogonal projection P,
+
+     (1-epsilon_t)^t <= Tr((P X P)^t)/Tr X^t <= 1.               (4)
+
+Indeed PXP is isospectral away from zero to X^(1/2) P X^(1/2)<=X,
+giving the upper bound by minmax. Let u_i be the X eigenbasis and
+lambda_i its eigenvalues. Convexity of x^t applied to the spectral
+probability of X^(1/2) P X^(1/2) in u_i lower bounds its t-th-power
+trace by sum_i lambda_i^t <u_i,P u_i>^t. Jensen in the thermal
+probabilities lambda_i^t/Tr X^t gives the lower bound in (4).
+No nonnegative Euclidean history measure on sequences of spin labels
+is invoked.
+
+If c_G G(gamma)>4 then t epsilon_t tends to zero for both clocks.
+Thus on the finite gauge-invariant spin subspace of P_L the genuine
+compressed one-step transfer X_L=P_L X P_L has
+
+    -log[Tr X_L^(2n)/(Tr X_L^n)^2]=H+o(1).                       (5)
+
+The root of c_G G(gamma)=4 is 4.6573145... for the stated c_G.
+With gamma=5 the error in (5) is O(n^(-delta')) for every fixed
+delta'<0.50820. Positivity holds as an operator after compression.
+This case also has a positive local path integral. P commutes with C,
+so X_L has the same positive eigenvalues as D(CP)D. Replace each
+temporal plaquette weight exp(-b s(q)) with its exact character sum
+through label L and keep all spatial Wilson weights. The discarded
+per-face series is bounded pointwise by sum_(l>L) p_b(l)
+<=exp[-b F(5)+o(b)] by the Chernoff bound above. Since F(5)>2 and
+the original minimum is exp(-2b), the truncated weight is strictly
+positive for large b. Its local uniform relative error alone would
+not pay for all fine spacetime sites at this cutoff; (3)-(4) do.
+Even with this restriction at every tick, the remaining space has
+exponentially many possible spin assignments in the spatial volume.
+There is no bound here showing that a single eigenvalue dominates
+its thermal operator. Thus (5) reduces the original homogeneous
+finite rectangular entropy target of OneRectangularWilsonBoxUnder-
+PartialSpatialEnlargement.txt and leaves the physical seed open.
+
+4. The isotropic finite-spin weight on all six orientations
+
+In fact both individual raw partitions agree to relative error o(1)
+with the isotropic replacement by the same degree-L Wilson character
+polynomial on EVERY plaquette. This conclusion uses gamma=5 (more
+generally c_G G(gamma)>4 and F(gamma)>2) and the same aligned rectangles.
+
+After one replacement, regard a different coordinate as time. Each
+plaquette orientation has either its original weight w or its partial
+sum w_L. For large b both are positive, with (1-eta_b)w<=w_L<=
+(1+eta_b)w and eta_b->0 by section 3. Both have nonnegative Fourier
+coefficients and the same Haar integral z_b. Consequently the transfer
+in this new direction still has the D C D representation with positive
+convolution and a real positive magnetic half weight, although some
+directional multipliers of C may vanish above L.
+
+The joint spin insertion in section 1 now gives the same factors p_b(l)
+for labels retained by that crossing face and zero for any discarded
+label. In its path ratio the reciprocal of w or w_L is at most
+(1-eta_b)^(-1) exp(b s) per marked face. For (2) one can insert
+exp(b sum of strict-cell prices) again. Its fully disseminated
+partition is at most (1+eta_b)^(number of all faces), since the
+original w factors times the full repeated insertion are at most one.
+The lower bound for the current partition is still exp(-C volume log b)
+by the same small caps and the factor (1-eta_b) per face. The original
+chessboard proof works with the same orientation-invariant reflections,
+so after its cell-volume exponent the local cost is still polynomial
+in b. This is a one-cell estimate; a naive multiplication of the
+per-face errors in the ENTIRE path ratio would not have this property.
+
+Thus (3) and (4) hold at each new axis. In (4) compare the raw
+partition before and after truncating all its crossing convolutions,
+with the previous ones unchanged if already truncated. The normalized
+z_b per kinetic link is exactly the same before and after, so (4)
+bounds the ratio of the actual raw partitions. The spatial cross
+section contains O(n^3) edges and the chosen time side is n or 2n,
+irrespective of the permutation. Three distinct time axes cover all
+six plaquette orientations. Multiplying these three comparisons gives
+
+       1-O(n^(-delta')) <= Z_(all cut)/Z_(original) <= 1
+
+for each of the two seed geometries and each fixed delta'<0.50820
+on the stated running law. Here Z_(all cut) is a homogeneous, local,
+positive isotropic integral. The estimate controls the absolute
+error in the rectangular entropy independently of its value and
+retains every original plaquette and coupling. Establishing the
+needed upper bound on its retained lower-label contribution remains open.
+
+The numerical cutoff is sensitive to the bare-coupling convention.
+If the coefficient in the actual face weight exp(-b s) instead obeys
+b/log n -> 11/(6 pi^2), the root of c_G G(gamma)=4 is 7.07475,
+and gamma=8 gives c_G G(8)-4=0.87892... with F(8)>2. Thus l<=8b
+works in the all-six-orientations conclusion on that schedule.
+The gamma=5 numerical claim above uses 11/(3 pi^2). For other
+normalizations use the two explicit inequalities in section 4.

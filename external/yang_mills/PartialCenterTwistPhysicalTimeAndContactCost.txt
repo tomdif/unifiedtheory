@@ -1,0 +1,251 @@
+PARTIAL CENTER TWISTS AT PHYSICAL TIME IN THE HOMOGENEOUS WILSON LAW
+18 November 2026. Finite-lattice analytical result.
+
+1. Closed and open spatial twists behave differently on low energies
+
+On a periodic SU(2) spatial N^3 torus let S be any set of spatial
+links and U_S the unitary multiplying those links by the center -I.
+It preserves Haar and commutes with site gauge projection. Write
+D=d_sp S (mod 2) for the spatial plaquettes crossed oddly and B=|D|.
+The physical Wilson transfer is K=w C w with normalized or unnormalized
+ordinary central temporal convolution and w the original magnetic half
+weight. In particular U_S commutes with the kinetic C, including its
+site gauge average. For n=4r, periodic time circumference P=na, put
+
+   C_S(d)=Tr[U_S K^d U_S K^(n-d)]/Tr K^n,       C_S(0)=1.
+
+Assume N is even, all lattice sides are >=4, beta large, and
+n>=c_0 log(1+beta). These include the matched tori and their integer
+time covers. All constants below can be chosen independently of S
+and of the volume on this schedule. For B=0, U_S commutes with K
+and C_S(d)=1 identically. For EVERY B>0,
+
+   exp(-2 beta B) <= C_S(1) <= exp[-2 beta B+C B],
+   C_S(d)<=C_S(1)                    for 1<=d<=n-1,                 (1)
+   C_S(d)/C_S(1)<=exp(-c beta B)     for 2<=d<=n-2.                 (2)
+
+In particular even a patch with fixed nonempty boundary, as well as a
+patch of fixed positive physical extent, loses its bare signal after
+one tick and after propagation through a fixed positive physical time.
+The normalized signals in (1)-(2) use the original periodic law.
+
+2. Exact one-tick contact and the lattice reflection inequality
+
+Write u_p=Tr U_p/2, a_p=1-u_p. Directly U_S K U_S=R K R with
+R=w(SU)/w(U)=exp[-beta sum_(p in D)u_p]. Thus, with D_01 the two
+copies of D at times 0 and 1,
+
+   C_S(1)=exp(-2 beta B) E_0 exp[beta sum_(p in D_01) a_p].          (3)
+
+In price convention each product w(U)w(SU) contains a fixed cost
+exp(-beta) for a crossed face. Discarding this cost by changing the
+normalization of a defect partition would change the autocorrelation.
+The lower bound in (1) follows immediately.
+
+Here is the reflection inequality needed below. Use site-cut
+chambers of width 1 in each spatial direction and width 2 in time.
+Each coordinate has an even number of chambers. One can shift the
+cut positions independently in those coordinates. A plaquette lies
+in every closed chamber containing it and its contribution is shared
+with weight 2^(-k) if it lies in k cutting hyperplanes. No plaquette
+straddles a site cut in its interior in a direction parallel to its
+face. Let a possibly inhomogeneous real action be any sum of bounded
+terms on the unoriented plaquettes, each a constant plus a multiple
+of u_p. Z denotes its partition in price convention. For every
+chamber c form the partition Z_c by reflecting its data across all
+its cut planes successively and filling the whole torus by alternating
+reflected copies. If m is the chamber count, then
+
+                  Z/Z_0 <= product_c (Z_c/Z_0)^(1/m).                (4)
+
+To verify, first cut in one coordinate. Keep every transverse link
+on each cut and integrate the remaining links slab by slab. Split
+any wholly cut-plane plaquette, including its constant, equally
+between the two adjacent slab kernels A_i. The original integral
+is Tr(product_i A_i). The real bounded kernels are Hilbert-Schmidt.
+Trace Schatten Holder bounds it by product_i ||A_i||_k if k is the
+even number of slabs. Here ||A_i||_k^k=Tr[(A_i^*A_i)^(k/2)].
+Reversing the slab and inverting its longitudinal links realizes
+the adjoint kernel; normalized Wilson traces are invariant under
+orientation reversal. This is exactly the partition of that slab
+alternating with its reflection. Repeat along the other coordinates
+on each of these four-dimensional positive path integrals. Coordinate
+reflections commute on scalar plaquette data. Boundary fractions
+recombine into the original coefficient: all reflected copies sharing
+that face fix it on their common plane and give identical scalar
+data, also at intersections of two cut planes. This proves (4) for
+arbitrary bounded signs of the coefficients, without any claim that
+an individual negative-coupling transfer is positive as an operator.
+If k=2 the same proof just uses Hilbert-Schmidt Cauchy-Schwarz.
+
+3. An exponential moment stronger than the bare cost
+
+For some fixed eps>0,
+
+    E_0 exp[(1+eps) beta sum_(p in D_01)a_p] <= exp(C B).            (5)
+
+Apply (4) with the action obtained by subtracting the exponent in
+(5) from the ordinary action. Every replicated pattern contains
+only spatial marked faces. At times in each fundamental temporal
+chamber there is at least one completely unmarked spatial time
+level: the endpoints and midpoint are THREE integer levels, whereas
+the two original marked slices were consecutive. After replication
+each marked face has an unmarked copy at the SAME spatial location
+within at most two time steps. Transport around the side plaquettes
+of the corresponding elementary prism. Bi-invariance bounds the
+angular distance of its lower holonomy from identity by that of its
+upper holonomy plus those of at most eight temporal plaquettes.
+Indeed move the spatial plaquette past one time step by the four
+side plaquette word moves. On [0,pi], angular distance squared
+is comparable to Wilson price. Cauchy-Schwarz and bounded incidence
+therefore give sum_marked a_p <=C_* sum_unmarked a_p, volume
+independently. The overlap is bounded since every path has length
+at most two and starts at the same spatial plaquette as its endpoint.
+With eps<=1/(2C_*) the replicated tilted action is bounded below by
+one half of the complete temporal price. On unmarked chambers it
+equals the ordinary action.
+
+For clarity the purely kinetic partition at beta/2 divided by the
+full Z_0(beta) is at most exp(C V), V=n N^3. For the numerator
+normalize each temporal convolution by its Haar integral
+j=integral exp[-(beta/2)(1-Re q)]dq <=C(1+beta)^(-3/2).
+It supplies j^(3V). The remaining trace is at most its full
+unprojected trace, bounded by (C(1+beta)^(3/2))^(3N^3): the
+stochastic positive one-link convolution has norm one and trace
+j^(-1)<=C(1+beta)^(3/2), and the kinetic factors tensorize.
+The trace overhead per four-volume is bounded for the specified n.
+For the denominator, maximal-tree gauge fixes V-1 links. Restrict
+the other 3V+1 links to angular beta^(-1/2) caps. Every plaquette
+then has price <=8/beta and each cap has probability >=c beta^(-3/2).
+This gives log Z_0>=-(9/2)V log beta-CV on the same schedule.
+
+Thus each affected chamber's log ratio in (4) is at most CV, the
+remaining ones having zero log ratio. There are O(B) affected
+chambers and m=V/2, proving (5). This argument tracks the corner
+plaquette coefficients under reflection as in section 2. Equations
+(3),(5) give the upper bound on C_S(1) in (1).
+
+For a fixed microscopic S this also determines the finite contact
+prefactor on the matched isotropic tori n=N with beta/N tending to 0.
+Using the repository's homogeneous microscopic Maxwell limit,
+
+   lim_mesh exp(2 beta B) C_S(1) = det(I-Pi_D01)^(-3/2).            (6)
+
+Here Pi_D01 is the finite covariance matrix of one color of the
+lattice curl projection on the distinct plaquettes of D_01. Indeed
+beta a_p converges jointly to |G_p|^2/2 on the fixed stencil by
+NeutralPlaquetteMicroscopicWardLimit.txt together with harmonic
+removal in SU2WeakCouplingPressureAndHarmonicRemoval.txt. No such
+extra input is used for (1), (2), or (5). Equation (5) provides uniform
+integrability at the exponential in (3). The three Gaussian colors
+are independent. The covariance has norm strictly below 1: an
+eigenvalue 1 of this finite compression would give a nonzero exact
+two-form supported on these spatial faces in two time slices. Such
+a form is closed, and the component of its next coboundary with one
+time direction forces its spatial coefficients to be time-constant.
+Its finite temporal support makes this impossible.
+
+4. A further energy penalty after the first tick
+
+To see the distinction after even a half-tick source normalization,
+write the two U_S insertions at times t_0 and t_1 with 2<=d<=n-2.
+At each chosen transfer seam replace the endpoint in the kernel by
+the flipped endpoint; integrate the coordinates with unchanged Haar.
+The spatial faces of D at the two cuts then have coefficient zero
+and constant price one as in (3). The temporal plaquettes of S on
+the step just preceding each cut have sign -; all other coefficients
+are +. The temporal site integrals are exactly the usual Wilson
+ones, since the link sign is central. With V=nN^3 denote this
+whole action by sum_p (1-tau_p u_p), tau_p in {-1,0,1}. Its
+partition divided by Z_0 equals C_S(d).
+
+Place a temporal width-2 chamber with t_0 at its midpoint. Given
+p in D at t_0 take the closed 1-by-1-by-2 prism from t_0-1 to
+t_0+1 with base p. Its ten outer elementary faces all have NONZERO
+coefficient. The product of their coefficient signs is -1: exactly
+one temporal seam falls in the two steps, and an odd number of its
+four edges belongs to S. Both outer spatial faces are ordinary,
+including when d=2 or n-d=2. For the actual link holonomies the
+ordered product of the ten face holonomies or inverses, transported
+to one vertex with the appropriate boundary order, is I. This is
+the elementary lattice Bianchi relation on the subdivided prism,
+or follows by cancelling successive adjacent faces: the loops of
+the sphere have product I after cutting along a vertex tree. On
+multiplying by the stated center signs the product is -I. Hence
+some corrected face has distance >=pi/10 from I and there is a
+fixed strictly positive total price on nonzero faces of the prism.
+
+Each such prism is contained in some closed chamber; its side
+plaquettes may lie on cutting planes but their reflected coefficients
+recombine unchanged. At least cB distinct chambers contain such
+a prism since a fixed chamber has bounded size. On dissemination
+each of these chambers yields at least cV disjoint, or bounded-
+overlap, copies of the costly prism, using its spatial period 2
+and temporal period 4. This costs an extra cV ABOVE the unit price
+at every zero coefficient. For any chamber whose replicated data
+have zero coefficients, the normalized partition therefore has
+logarithm at most
+
+   -beta (# replicated zeros)
+   -c beta V 1_(a marked prism was in the chamber) + C V log beta,
+
+where the denominator was bounded by the tree-gauge cap estimate.
+Only O(B) chambers contain zero coefficients. The geometric average
+over all chambers of their replicated zero counts is exactly 2B;
+each shared face reconstructs with its fractional incidence in (4).
+
+For the remaining chambers all scalar coefficients are +/-1. If
+the repeated pattern has a cube with sign product -1, its six
+outer holonomies force fixed positive corrected price on each
+periodic copy as just proved with six faces. The tree cap estimate
+then bounds this chamber's log ratio by -c beta V+C V log beta<=0
+at sufficiently large beta. If there is no such cube, its sign
+cochain is closed. Its period on every coordinate two-torus is
+zero mod 2: reflection in an integer site plane in either parallel
+coordinate leaves that torus invariant and pairs up all its faces
+without fixed faces (the side is even). The disseminated sign
+pattern has precisely these reflections. All periods vanish, so
+the cochain is exact and a center link substitution gives Z_0.
+Thus the remaining chambers have no positive log overhead, even
+if S itself has macroscopic area. Equation (4) now yields
+
+     log C_S(d) <= -2 beta B-c beta B+C B log beta.
+
+Combine with the lower bound in (1) and take beta large to get (2).
+
+5. Physical interpretation of the two bounds
+
+Write E_i for the physical energies of K and p_i for the normalized
+thermal weights at period P. The difference-energy measure of U_S is
+
+    mu = sum_(i,j) p_i |(U_S)_ji|^2 delta_(E_j-E_i).
+
+It has total mass 1 and C_S(d)=integral exp(-ad omega)dmu. Hence
+the integer samples are log-convex, and C_S(d)=C_S(n-d) since
+U_S is self-adjoint. This proves the second part of (1).
+For every fixed finite physical E and every B>0, at the true
+periodic regulator one has
+
+    mu((-infinity,E]) <= exp(a E) C_S(1).
+
+The normalized tilted law dmu_1=exp(-a omega)dmu/C_S(1) also obeys
+mu_1((-infinity,E])<=exp(aE) C_S(2)/C_S(1). By (1)-(2) both
+bounds vanish along the actual running trajectory; they include
+negative finite-period differences without replacing the original
+periodic law by a Perron vacuum. The first estimate even excludes
+a thermal weight larger than exp[-eta beta B+CB] at a omega<=
+(2-eta)beta B for fixed 0<eta<2. Analogous stationary statements
+hold by taking successively longer covers at fixed spatial regulator.
+In the vacuum, the unit source is U_S h and the tilted law is that
+of K_norm^(1/2)U_S h normalized in Hilbert norm.
+
+Consequently the open-surface responses approach zero at every
+positive physical separation on this normalization, however small
+their boundary is relative to their area. An exactly closed surface
+gives response one. The result excludes a uniform continuity
+argument that glues these bare open surfaces to a closed twist to
+prove neutral physical clustering. It leaves the one-insertion
+ratio Tr(U_z K^n)/Tr K^n of a nontrivial closed spatial center
+twist undetermined, as well as the correlation decay of general
+physical singlet sources. A fixed POSITIVE physical heat buffer
+has a different source normalization from the half-tick in (2).

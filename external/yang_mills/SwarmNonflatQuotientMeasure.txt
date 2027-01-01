@@ -1,0 +1,328 @@
+NONFLAT MOVING-SLICE HAAR MEASURE: AN AUGMENTED CHART AND CONVEX DOMINATION
+2026-11-16. Swarm analytical result with independent finite checks.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. What is proved
+Fix a commuting flat background B_mu=exp(alpha_mu e3/n), n>=2,
+|alpha_mu|<=pi/2, N=n^3. Use all nine constant-link coordinates C and
+the moving hard space E_C={A: mean(A)=0, D_C^*A=0}. The local chart is
+ U_(x,mu)=g_x C_mu exp(A_(x,mu)) g_(x+mu)^(-1), g_root=1.
+The hard frame is orthonormal and the constant coordinates use the
+product SU(2) Haar measure, not uncorrected logarithmic coordinates.
+
+On the positive chamber M_B(A)>0, the complete local density at C=B,
+relative to its flat value, is
+
+ j_B(A)=J(B,A)/J(B,0)=product_e sinc(|A_e|)^2 det M_B(A),            (1)
+
+where M_B is an explicit symmetric matrix of dimension3(N-1)+9.
+The general coordinate volume density uses |det M_B(A)|; the signed
+determinant in (1) is restricted to this positive chamber throughout.
+Its nine extra rows/columns account for moving the constant variables
+and their hard transverse slice. They cannot be discarded in favor
+of the usual gauge-only Faddeev--Popov determinant.
+
+Write M=V^*b(A)V+R(A), with V an isometry and R linear in A. Then
+ tr R=0, ||R||_HS^2<=32||A||^2,                                  (2)
+uniformly in the background and n. On the inner good event
+ max_e|A_e|<=1/2, lambda_min(R(A))>=-1/2,
+we have M>=3I/8 and the exact finite-field density bounds
+
+ exp(-66||A||^2)<=j_B(A)<=exp(-||A||^2/3).                        (3)
+
+More strongly, M is matrix-concave on max_e|A_e|<1. Consequently
+ D_B={A in E_B: max_e|A_e|<1, M_B(A)>0}
+is convex and j_B 1_(D_B) is log-concave on E_B. No Taylor remainder
+is being dropped in either assertion.
+
+Let gamma_(B,beta) be the previous transverse hard Gaussian with
+covariance Gamma_B/beta, and define the NORMALIZED geometric reference
+
+ dnu_(B,beta)=Z^(-1) 1_(D_B) j_B(A) dgamma_(B,beta)(A).            (4)
+
+This law is centered by translation invariance and the zero-mean hard
+constraint. Harge's convex-domination theorem then implies
+ E_nu Phi(A)<=E_gamma Phi(A) for every integrable convex Phi.       (5)
+In particular, the inner good event fails under either gamma or nu
+with probability at most
+
+ (3N+6)exp[-beta/(116H_floor(n/2))]
+                 +6sqrt(2)N exp[-beta/26],                        (6)
+
+capped at1. Thus the same sufficient window log n<=c sqrt(beta),
+c<1/sqrt348, survives the EXACT local geometric density and its
+normalization. A crude global density-ratio comparison would instead
+lose an exponential factor in N/beta. Equation (5) avoids that loss
+for this specified reference measure.
+
+The actual Wilson vacuum has an additional unknown interacting
+eigenfunction/action weight. Equation (4) is not identified with that
+vacuum or with its conditional hard law. No uniform actual-law
+transfer contraction or physical mass gap follows from (1)--(6).
+
+2. Mean-zero gauges and the complete moving slice
+Use left-trivialized right-link fluctuations U=B exp A. Define
+ D xi=O_mu xi_x-xi_(x+mu), H xi=O_mu xi_x+xi_(x+mu),
+ O_mu=Ad(B_mu^(-1)). Let W be an orthonormal basis of mean-zero
+vertex fields, with three colors, and put
+ D_h=DW, H_h=HW, G_h=D_h^*D_h,
+ T=D_h G_h^(-1/2), K=H_h G_h^(-1/2).
+All inverses here are on the hard, nonzero-momentum gauge space.
+There is no thresholding of small charged constant-gauge eigenvalues.
+Let Zbar be the isometric injection of nine constant link fields:
+ (Zbar z)_(x,mu)=z_mu/sqrt(N), V=[T,Zbar].
+At a flat B, V^*V=I and its orthogonal complement is E_B.
+
+Mean-zero gauge parameters are a local transversal to global constant
+gauges; they need not form a subgroup. They may be used to calculate
+the same density ratio as rooted gauges. At the identity, replacing
+eta by eta-eta(root) converts them to rooted gauges. The corresponding
+global conjugation is absorbed into C and its hard frame. This change
+of variables is block triangular, with a field-independent gauge
+determinant and unit determinant on the C/a coordinate block. The
+hard-frame rotation is orthogonal. Therefore its determinant cancels
+between J(B,A) and J(B,0). The independent check computes the full
+ROOTED coordinate determinant directly, without assuming this fact.
+
+This also gives an independent derivation of the preceding flat
+cancellation. At A=0 the mean-zero gauge, constant, and hard columns
+are mutually orthogonal, giving J(B,0) proportional to
+sqrt(det G_h(B)) N^(9/2). The proportionality is independent of B.
+The neutral spectrum cancels in the ratio to B=I, and k -> -k makes
+the two charged products equal. Hence
+ J(B,0)/J(I,0)=product_(k!=0)lambda_alpha(k)/lambda0(k),
+as in FlatWilsonQuotientGeometry.txt. An anchor cofactor considered
+alone includes an extra factor; it is absent from this full determinant.
+
+For an edge vector x let C(x)v=x cross v and set
+ b(x)=I+q(|x|^2) C(x)^2,
+ q(r^2)=(1-r cot r)/r^2, q(0)=1/3.
+The exact logarithmic gauge derivative is b(A)D-C(A)H.
+For A in E_B the covariant Ward identity gives
+ D^*C(A)H+H^*C(A)D=0.
+In particular -T^*C(A)K is symmetric.
+
+To differentiate a constant coordinate z, use C_mu(t)=B_mu exp(t z_mu)
+and choose the hard frame with zero tangential frame derivative at B.
+Differentiating D_C^*A_C=0 and mean(A_C)=0 gives
+ D_h^* dot A=-dot D_C^* A,
+ dot A=-D_h G_h^(-1) dot D_C^*A.
+Here dot D_C xi=-2 C(z_mu)O_mu xi_x, so
+ -dot D_C^*A=2 sum_source O_mu^T C(A_(x,mu)) z_mu.
+The total logarithmic constant derivative is
+ L_z=(b(A)-C(A))Zz+dot A,                           (7)
+where (Zz)_(x,mu)=z_mu and Z=sqrt(N)Zbar.
+An alternative smooth orthonormal hard frame changes dot A only by
+a hard component, which disappears from the determinant after the
+hard columns are eliminated.
+
+Project the gauge and constant columns onto [T,Zbar]. Their normalized
+block matrix is exactly
+
+ M = [ T^*bT - T^*C K,       T^*(b-I)Zbar + K^*C Zbar ]
+     [ Zbar^*(b-I)T-Zbar^*C K,             Zbar^*b Zbar ].        (8)
+
+The terms containing dot A in (7) are essential for the upper-right
+block in (8). The lower-right skew term vanishes because mean(A)=0.
+Thus
+ R = [ -T^*C K,  K^*C Zbar ] ,
+     [ -Zbar^*C K,     0    ]                                  (9)
+and M=V^*bV+R is symmetric. Projecting out the hard orthonormal columns
+and multiplying by the exact exponential-map Haar density proves the
+absolute-determinant formula, and hence (1) on the positive chamber.
+These are exact identities for the derivative of the local chart at
+(B,A), for each fixed n. They do not claim global chart injectivity.
+
+3. Uniform deterministic bounds, retaining the extensive size
+On |A_e|<=a<pi/2,
+ 0<=I-b(A)<=a^2 I/2,
+ tr(I-b(A))=2 sum_e(1-|A_e|cot|A_e|)<=||A||^2.
+Write P=V^*(I-b)V. Then P>=0, ||P||<=a^2/2, tr P<=||A||^2,
+and M=I+R-P.
+
+The trace of R is zero. Its trace is a translation-invariant linear
+functional of A, hence depends only on its zero Fourier mode, which
+is absent. This also proves the assertion at noncentral holonomy.
+
+The hard spectrum satisfies G_h(k)>=lambda0(k)I/4, where
+ lambda0(k)=4 sum_mu sin^2(pi k_mu/n)>=16|j(k)|^2/n^2.
+Using centered shells with at most26r^2 points gives
+ (1/N)sum_(k!=0)lambda0(k)^(-1)<=13/16.
+The hard Green-function diagonal is therefore <=13I/4. Each row of
+H has two orthogonal endpoint maps, so
+ (KK^*)_(e,e)<=13I,
+ ||C(A)K||_HS^2<=26||A||^2.                         (10)
+This bounds the squared HS norm of the gauge/gauge block of R.
+For its off-diagonal block B=K^*C Zbar, use
+ K^*K=G_h^(-1/2)(12I-G_h)G_h^(-1/2)<=3n^2 I,
+ ||C Zbar||_HS^2=2||A||^2/N.
+Thus ||B||_HS^2<=6||A||^2/n<=3||A||^2. Including both off-diagonal
+blocks proves ||R||_HS^2<=32||A||^2.
+
+On the inner good event a<=1/2 and R>=-I/2, M>=3I/8.
+For every real x>=-5/8,
+ log(1+x)>=x-x^2.
+One can check the two possible minima of the difference at x=0 and
+x=-5/8; at the latter it is positive since log(3/8)>-1.
+Consequently
+ log det M>=-tr P-||R-P||_HS^2
+           >=-(5/4)||A||^2-2||R||_HS^2
+           >=-(261/4)||A||^2.                       (11)
+The other direction follows from log det M<=tr(M-I)=-tr P<=0.
+For r<=1/2, integration of the elementary cotangent bounds gives
+ -r^2/2<=2log(sin r/r)<=-r^2/3.
+For the upper bound, differentiate
+ (1-r^2/3)sin r-r cos r: its derivative is
+ (r/3)(sin r-r cos r)>=0. The lower bound follows from
+ r cot r>=1-r^2/2. Combining with (11) proves (3), with66 slightly
+larger than263/4. No sum over links has been replaced by a constant.
+
+4. Matrix concavity is a finite-field statement
+The cotangent partial fraction identity gives, for0<=t<pi^2,
+ q(t)=2 sum_(m>=1)1/(pi^2 m^2-t),
+ q'>=0, q''>=0, q'<=q/(pi^2-t).                      (12)
+The classical identity is DLMF4.22.3:
+https://dlmf.nist.gov/4.22.E3
+
+Fix a unit vector v, write P_v=I-vv^T, t=|x|^2, u=|P_v x|^2.
+The deficit v^*(I-b(x))v is f_v(x)=q(t)u. Its Hessian satisfies
+ D^2 f_v(x)[h,h]
+ =2q|P_v h|^2+8q'(x dot h)(P_v x dot P_v h)
+             +2q'u|h|^2+4q''u(x dot h)^2
+ >=2q|P_v h|^2-8q' sqrt(tu)|h||P_v h|+2q'u|h|^2.     (13)
+The last quadratic form is nonnegative whenever4tq'<=q. Equation
+(12) ensures this if5t<=pi^2. Thus b(x) is matrix-concave throughout
+the ball |x|<=pi/sqrt5, and in particular on |x|<1.
+
+This proof concerns the FULL q. Its individual higher power-series
+terms need not be convex; using termwise convexity would be wrong.
+Compression by V and addition of the affine R preserve concavity.
+The positive superlevel set M>0 intersected with the link balls is
+therefore convex. Since log det is concave and increasing in the
+positive-matrix order, log det M is concave there.
+The radial function2log(sin r/r) has nonpositive radial derivative
+and second derivative2(1/r^2-csc^2 r)<=0 for0<r<1. Thus its Hessian
+is negative semidefinite. This proves log-concavity of j_B on D_B.
+Its zero extension is log-concave because D_B is convex.
+
+5. Augmented Gaussian matrix variance
+Take the reference A at beta=1. Its hard covariance is
+ Gamma_B(k)<=lambda0(k)^(-1/2)I_9, Gamma_B(0)=0.
+In a Fourier hard-gauge basis, the gauge/gauge block R_gg has exactly
+the existing hard-hard matrix-series estimate
+ ||E R_gg^2||<=32 S_n,
+ S_n=(1/N)sum_(k!=0)lambda0(k)^(-3/2)<=13H_floor(n/2)/32.
+No constant gauge eigenvalue is inverted in this augmented calculation.
+
+For the new block B=K^*C(A)Zbar,
+ B_p=K_p^* C(A_hat(p))/sqrt(N), p!=0.
+Using covariance domination and the identity for an isotropic color
+vector z with covariance sI,
+ E C(z)C(z)^*=2sI,
+gives E(BB^*)_p<=96/[N lambda0(p)^(3/2)]I<=3I/2.
+For E B^*B, dominate the field by independent spatial/color components.
+Each diagonal spatial block of K_p K_p^* is<=16I/lambda0(p).
+The same cross-product contraction gives E B^*B<=32 S_n I_9.
+Covariance domination is applied to positive quadratic forms in the
+field, not to an invalid matrix-square monotonicity assertion.
+
+The expected off-diagonal block E(R_gg B) is zero by translations:
+it would map a constant coordinate to a nonzero gauge momentum.
+Hence the entire augmented series obeys
+ ||E R(A)^2||<=32 S_n+3/2<= (29/2)H_floor(n/2).         (14)
+Tropp's self-adjoint Gaussian-series bound then yields
+ P_gamma(lambda_min R(A)<-1/2)
+ <=(3N+6)exp[-beta/(116H_floor(n/2))].                (15)
+The local edge covariance is<=13I/(8beta), so the earlier Gaussian
+moment/union bound gives the second term in (6). Their conjunction
+implies M(tA)>=3I/8 throughout0<=t<=1, and belongs to D_B.
+
+6. Normalization without an exponential volume loss
+The measure (4) is well defined: its support is bounded, it contains
+a neighborhood of0, and its density is positive there. Both gamma
+and the geometric factor are invariant under spatial translations.
+The density is frame-independent, and in (8) a translation conjugates
+the gauge block by an orthogonal matrix while fixing the constants.
+More explicitly, if S_e and S_h are the translations on edge fields
+and mean-zero gauge coordinates, then S_e T=T S_h, S_e K=K S_h,
+and S_e Zbar=Zbar. Thus M(S_e A) is orthogonally conjugate to M(A)
+by diag(S_h,I_9); its spectrum and determinant are identical. Link
+norms are merely permuted, so D_B is translation invariant. The
+Gaussian Fourier covariance commutes with S_e as well.
+Its mean is therefore spatially constant. Since every sample lies in
+the mean-zero E_B, this proves E_nu A=0 exactly, without assuming an
+unproved reflection symmetry j(A)=j(-A).
+
+Harge, Theorem1.1, states that weighting a Gaussian by a log-concave
+function makes every convex expectation smaller after translating
+the weighted law to the Gaussian's mean. The source was read at:
+https://link.springer.com/content/pdf/10.1007/s00440-004-0365-8.pdf
+G. Harge, Probability Theory and Related Fields130(2004),415--440.
+Both means here are0, so no translation correction remains. Applying
+that theorem intrinsically on E_B proves (5).
+
+The function A -> tr exp(-theta R(A)) is convex for theta>0.
+Its expectation under nu is at most its Gaussian expectation.
+The Gaussian-series Laplace bound and optimization in theta therefore
+give exactly (15) under nu as well. Similarly the convex function
+exp(beta |A_e|^2/(4c)), c=13/8, has expectation<=2^(3/2) under nu.
+The same union bound gives (6) under nu, with no1/Z loss.
+In addition, every linear covariance and every convex norm moment
+under nu is bounded by its reference-Gaussian value.
+
+The external Gaussian matrix Laplace input is Tropp, User-Friendly
+Tail Bounds for Sums of Random Matrices, Theorem4.1 and its proof:
+https://tropp.caltech.edu/papers/Tro11-User-Friendly-preprint.pdf
+The group geometry, matrix-concavity verification, centering, and
+application to this particular density are derived above.
+
+7. Boundary of the result and next useful target
+The exact local chart measure is only one factor in the physical
+stationary law. The Wilson vacuum is ground^2 times Haar, and the
+transfer includes nonlinear spatial and temporal interactions.
+Nothing here proves that their remaining conditional weight relative
+to (4) is log-concave, small in a uniform form norm, or bounded by a
+volume-independent comparison. Nor is a globally one-to-one quotient
+cover or the probability of leaving all local charts established for
+the actual vacuum. These obligations cannot be replaced by (5).
+
+There is also a distinct source/resolvent issue when combining this
+result with a Gaussian normal-bundle calculation. In a fixed Lebesgue
+fiber the normalized geometric reference vector is
+ psi_B=Z_B^(-1/2) sqrt(j_B) h_B,
+where h_B is the normalized Gaussian vector. Even on a fixed common
+local domain, before any additional moving-boundary terms, its
+derivative contains
+ [partial log h_B-E_nu partial log h_B
+   +(1/2)(partial log j_B-E_nu partial log j_B)] psi_B.             (16)
+Thus an additional centered derivative of log j_B must be controlled.
+Convex-moment domination neither identifies this vector's excitation
+resolvent with the Mehler resolvent nor bounds the resolvent norm of
+the new source. A Gaussian connection/resolvent theorem and (5) cannot
+be combined by silently treating h_B and psi_B as the same state.
+Moving chart boundaries, if differentiated, require their own treatment.
+
+The precise useful next target is the REMAINING interacting factor
+after the complete geometric j_B has been extracted. A log-concavity
+or controlled convexity-defect estimate for that factor, under the
+same actual vacuum and with all constant modes included, would make
+the geometric comparison relevant to the physical law. At present
+that estimate is missing. The Gaussian dispersion itself still has
+lowest energies of order1/n, so this reference-law theorem alone is
+not the required volume-uniform physical mass gap.
+
+8. Reproduction and checks
+Run:
+ python3 scripts/probe_yang_mills_swarm_nonflat_measure.py
+The script independently differentiates actual quaternion gauge
+transformations and all nine constant-coordinate paths with the
+moving hard projection; it compares the FULL anchored coordinate
+determinant with (8). Eighteen finite-field cases cover n2,3, central,
+generic, and residual-cell-corner holonomies, and amplitudes up to.45.
+Six cases sum all42 or156 real Gaussian coefficient squares, including
+the new nine-coordinate blocks, and verify (14).
+Eighty tests check matrix-concavity Hessians/Jensen inequalities,
+including almost-axis directions. Eighteen further cases check the
+full density's concavity and exact translation symmetry.
+These are finite floating-point diagnostics, not a substitute for the
+all-size derivations in sections2--6 or a formal proof in Lean.

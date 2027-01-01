@@ -1,0 +1,226 @@
+Full temporal holonomy and the charged threshold of the original Wilson transfer
+
+18 November 2026. This is an analytical estimate for the original
+four-dimensional SU(2) Wilson action. It controls every static charge
+and the joint distribution of all bare temporal Polyakov matrices,
+even conditionally. The neutral continuum mass gap remains open.
+
+1. The temporal variables mix with a bound independent of the spatial history
+
+Let the even spatial torus have side N>=4, V=N^3 sites, original temporal
+plaquette weight exp(beta Re(q)), and beta>=1. The time period has n
+ticks. All Haar measures are probability measures. Denote the temporal
+links by g_t=(g_(x,t))_x in G=SU(2)^V. The temporal holonomies around
+the period based at a common cut are H_x=prod_(t=0)^(n-1) g_(x,t) in
+time order. Orienting all products consistently suffices.
+
+Fix ALL spatial links, and every temporal link outside an arbitrary
+set of J whole ticks. The remaining g_t are independent across ticks:
+a temporal plaquette involves temporal links only at the same tick.
+At one such tick, conditional on the temporal links on the odd spatial
+sublattice, the even-site links are independent. At each of them the
+conditional density is exp(kappa Re(b^(-1)g))/z(kappa), where b is a
+unit quaternion, 0<=kappa<=6 beta, and z normalizes Haar. Six touching
+plaquettes give this bound, including when the staple sum vanishes.
+The same assertion holds with the two sublattices exchanged.
+
+The irreducible unitary representations of G have labels l=(l_x), with
+nonnegative integer l_x and spin l_x/2. Their dimensions are
+d_l=prod_x(l_x+1). For the single-site density just displayed its
+Fourier matrix in spin l/2 is a unitary matrix times
+
+                  r_l(kappa)=I_(l+1)(kappa)/I_1(kappa).             (1)
+
+Here I_j is the modified Bessel function. At zero the nontrivial
+coefficients vanish and r_0=1. To verify the normalization use the
+central density at b=1 and the normalized character
+sin((l+1)theta)/[(l+1)sin theta]. Haar's radial density is
+(2/pi)sin(theta)^2, and integration by parts against exp(kappa cos
+theta) yields (1). Translation by b preserves the matrix norm.
+
+There is an absolute c>0 such that r_l(kappa)<=exp(-c l/beta) for
+all l and this entire range of kappa. Here are details on uniformity
+in spin. The integer sequence I_j(kappa) is log concave in j. Indeed
+exp(-kappa)I_j(kappa) is the law of the difference of two independent
+Poisson(kappa/2) variables, by their generating functions. Each
+one-sided Poisson sequence and its reflection has interval support
+and decreasing consecutive ratios. Its translation matrix therefore
+has nonnegative 2 by 2 minors, including at the support boundary.
+Matrix multiplication corresponds to convolution. The 2 by 2
+Cauchy--Binet formula, first truncated in the summation coordinate,
+preserves these nonnegative minors. Taking the increasing-size limit
+proves log concavity for the convolution. Thus r_l<=r_1^l.
+Also r_1 is the central mean of cos theta. A spherical annulus with
+angles between c0/(1+kappa)^(1/2) and 2c0/(1+kappa)^(1/2) has
+uniformly positive probability under this density, for fixed small
+c0>0. Its unnormalized mass is >=c exp(kappa)(1+kappa)^(-3/2);
+the entire integral is <=C exp(kappa)(1+kappa)^(-3/2) by the Gaussian
+bound for 1-cos theta. Hence 1-r_1>=c'/(1+kappa), as required.
+
+At one tick, integrate the even links conditionally in the tensor
+representation. The norm is at most exp(-c sum_even l_x/beta)
+because the odd factors are unitary. Swapping colors gives the same
+bound for the odd sites. The larger of the two sums is at least half
+the total. Each unconditioned tick therefore contributes at most
+exp[-c sum_x l_x/(2 beta)]. The frozen ticks and the order of the
+factors insert unitary matrices in the product. Independence gives
+for the conditional law of H
+
+      ||E[D_l(H) | retained links]|| <= exp[-c J sum_x l_x/(2 beta)].
+
+Fourier inversion on the compact product group now gives a pointwise
+bound on its density p(H|retained) relative to PRODUCT Haar,
+simultaneously for ALL retained link configurations and ALL H:
+
+  |p(H|retained)-1|
+    <= [1+sum_(l>=1)(l+1)^2 exp(-c J l/(2 beta))]^V-1
+    =: epsilon_J.                                                  (2)
+
+The trace in Fourier inversion costs d_l and its coefficient another
+d_l. The displayed series proves absolute uniform convergence and
+identifies the continuous density by uniqueness of Fourier coefficients.
+For J>=C beta, epsilon_J<=exp(C V exp(-c J/(2 beta)))-1. In particular
+J/(beta log N) tending to infinity suffices for errors smaller than
+every inverse power of N. At fixed physical period, beta comparable
+to log N, this fits in a buffer of vanishing physical length, for
+instance J=ceil((log N)^3). J need not be consecutive.
+
+2. Conditioning at identity in the normalized physical path law
+
+Use the continuous disintegration at H=1. For epsilon_J<1 its density
+on ALL retained links relative to the unconditioned Wilson marginal
+is p(1|retained)/p(1). This lies between (1-epsilon_J)/(1+epsilon_J)
+and its reciprocal. Consequently every nonnegative observable of the
+retained links has the same relative expectation comparison, however
+rare its support. The error for a signed or complex observable is at
+most 2 epsilon_J/(1-epsilon_J) times its original absolute first
+moment. This does not assert relative precision after cancellation.
+
+At H=1 the temporal chains can be gauged identically to I by a
+periodic gauge transformation equal to I on the base slice. Integrate
+the cumulative temporal transports as independent Haar coordinates,
+transforming ALL spatial links at their endpoints. The triangular
+change of variables along the open temporal chains has Haar Jacobian
+one; the closing link is fixed by H. The law of the transformed spatial
+links is exactly the periodic product of the original spatial halfweights
+and the ungauged one-step kernels
+
+  K(U,V)=w(U) prod_e exp(beta Re(U_e^(-1)V_e)) w(V),
+           w(U)=exp(-beta S_sp(U)/2).                              (3)
+
+For gauge-invariant words supported away from the free ticks this is
+therefore a normalized comparison between the true isotropic Wilson
+expectation and (3). Temporal letters in the words transform too.
+For the admitted fixed calibrated, separated words and their reflected
+arrays one can leave J ticks away from all insertions when an empty
+physical buffer exists. Their bare absolute bounds grow by at most a
+fixed power of 1/a for each such array, as in
+CalibratedCoreScreeningAndOSRecovery.txt. At fixed period the error
+in their individual Grams vanishes faster than any power using (2),
+before taking the period limit. This gives no estimate for a word
+which measures a holonomy winding around the temporal period. Such
+a word necessarily uses the free ticks.
+
+3. Spectral separation of all external static color charges
+
+Let Pi denote projection onto the vertex-gauge-invariant slice
+functions by Haar averaging. K in (3) is positive as an operator:
+the product central convolution has positive Peter--Weyl coefficients
+by (1), and the two factors w agree. Its strictly positive integral
+kernel has a simple largest eigenvalue lambda0>0 and a positive
+invariant Perron vector h. K commutes with spatial gauge transformations,
+and K Pi is the original gauge-projected transfer.
+
+For an irreducible tensor representation D_l of the site gauge group,
+take equivariant vector-valued functions on the cut (the choice of the
+dual convention does not affect the norms). The kernel in that space
+can be written with temporal vertex integration and a matrix factor
+D_l(g), while the scalar projected kernel has the same positive
+weight without the factor. The one-tick calculation above proves
+pointwise domination of its matrix norm by
+exp[-c sum_x l_x/(2 beta)] times the true scalar kernel. It follows by
+the positive kernel bound in L2, or by taking norms before integrating,
+that the corresponding restriction of K has operator norm at most
+this factor times lambda0. Equivariant functions realize the
+multiplicity space for the label l, so the same norm estimate holds
+on the entire isotypic subspace of scalar L2(link Haar). In particular
+
+   ||(K/lambda0)^n (I-Pi)|| <= exp(-c n/(2 beta)).                 (4)
+
+This is a true Wilson transfer statement before imposing Gauss' law.
+The original physical Hamiltonian acts in Pi. All low-lying neutral
+excitations are still included there. Unlike an absolute trace bound,
+(2) also pays the dimensions of all static representations. In fact
+if Z_un=Tr K^n, Z_phys=Tr(K^n Pi), then Z_un/Z_phys=p(1).
+This follows directly by the temporal change of variables at fixed
+holonomy; at a general H the numerator is the appropriate twisted
+trace, and group averaging gives Z_phys. Thus the change in the log
+partition at each positive physical period goes to zero even after
+all spatial multiplicities have been counted. The estimate does not
+make either of the two partition functions close to its vacuum term.
+
+The scale of (4) is attained for a neighboring fundamental charge
+and anticharge. Choose a spatial edge e=(x,y), x distinct from y.
+Use the equivariant trial matrix f(U)=h(U)U_e in the defining SU(2)
+representation with normalized Hilbert--Schmidt norm, so ||f||=1
+if ||h||=1. The ratio <f,K f>/lambda0 is the stationary temporal
+plaquette expectation of Re Tr(P_(0e))/2. To see this use the
+original two adjacent slice weights h(U)K(U,V)h(V)/lambda0, then
+restore temporal transports by gauge integration on the second slice.
+Reality follows by time reflection. In particular, with the true
+stationary projected Wilson path law, the ratio is 1-E a(P_(0e)).
+
+On the matched spatial tori the original rectangular strict-cell
+bound is uniform on time covers of length kN. It gives E a(P)<=C/beta
+for this individual temporal plaquette on all these covers. Taking
+k to infinity at each fixed spatial regulator selects the true Perron
+state for the invariant one-step kernel with this bounded insertion.
+This use of covers proves a trial bound in the finite-volume spectrum,
+and makes no interchange with the continuum source limits. Combined
+with (4) it gives for this charge pair, at sufficiently large beta,
+
+ c'/(a beta) <= -(1/a)log[||K_nearest pair||/lambda0] <= C'/(a beta). (5)
+
+The divergent scale is a bare static-source energy. Estimating the
+original neutral spectrum by this number would remove the entire
+sector containing the specified physical sources.
+
+4. Two-boundary kernels and winding in several directions
+
+The estimate also holds pointwise on an OPEN J-step slab with both
+spatial boundaries U,V fixed. Use H for its product of temporal
+links at each vertex from the first boundary to the last. The same
+conditional density estimate is uniform in every intermediate spatial
+link and the two boundary configurations. At H=1, temporal gauge
+preserves both boundaries, so its unnormalized density is the
+unprojected kernel K^J(U,V). Integrating over H gives the genuine
+boundary kernel (K^J Pi)(U,V). Therefore
+
+   |K^J(U,V)/(K^J Pi)(U,V)-1| <= epsilon_J                         (6)
+
+for all U,V on the original regulator, and likewise after any gauge
+rotation at the far boundary. This multiplicative bound needs no
+lower bound on the vacuum eigenfunction, boundary kernel or source
+norm. The projected kernel can still vary with gauge-invariant
+boundary data.
+
+On an isotropic even four-torus apply (2) in each of the four coordinate
+directions, reserving J_mu full layers of mu-directed links for that
+direction. The four sets of reserved links are disjoint, even where
+their slabs meet. Every straight coordinate holonomy H_nu for nu!=mu
+is measurable outside the mu-reserved links. Conditional on all common
+retained data, the joint density of the four arrays of holonomies
+relative to product Haar is between prod_mu(1-epsilon_(J_mu)) and
+prod_mu(1+epsilon_(J_mu)), when the lower factors are positive.
+Indeed each one-direction bound holds conditional on ALL other link
+directions. The tower property gives it after conditioning on any
+preceding holonomy arrays as well. One may use the continuous version
+also at prescribed arrays: in each directed coordinate chain take one
+reserved closing edge as a holonomy coordinate, with unit Haar
+Jacobian. The finite-dimensional remaining positive smooth integrals
+are continuous at every prescribed array. Thus simultaneously pinning
+the four families of bare straight winding holonomies to identity
+preserves retained expectations with the corresponding relative
+error. This does not fix all fine links to identity; contractible
+curvature observables still fluctuate. The identity used to pass to
+the product-kinetic transfer (3) fixes only the temporal family.

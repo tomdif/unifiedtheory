@@ -1,0 +1,257 @@
+20 November 2026 UTC. Spatial position of the first zero of the compact
+diagonal shear correlation
+
+1. The threshold test
+
+Assume the relativistic continuum reconstruction and the physical stress
+dictionary of CompactDiagonalStressTestForTheWilsonGap.txt. Take its
+nonzero timelike spin-two measure beta(dM^2), excluding vacuum and scalar
+and null polarizations. Assume the stated temperateness and local inverse
+fourth mass moment. Let m2>=0 be the lower endpoint of its mass support.
+Use a real, smooth, radial compact spatial smear phi with nonzero integral.
+A fixed positive Euclidean time buffer can be included in the total source
+separation s. The stress test is the sum of (partial_j^2-partial_k^2)T_ii
+over the three cyclic permutations (i,j,k). Write C(s,x) for its connected
+correlation with a copy displaced by x and K(s)=C(s,0)>0. The displacement
+characteristic function below comes from the same two stress insertions.
+
+For every fixed vector y, uniformly on compact sets of y,
+
+  C(s,sqrt(s)y)/K(s) --> exp(-m2 |y|^2/2)
+       [1-(2/3)m2 |y|^2+(m2^2/12) sum_cyclic (y_j^2-y_k^2)^2].    (1)
+
+In particular, take n=(1,1,1)/sqrt(3) and any ell>0, with ell measured
+in units of length. The limit at x=sqrt(ell s)n is
+
+                  exp(-m2 ell/2)(1-2m2 ell/3).                     (2)
+
+Consequently m2>0 if and only if one can find a fixed ell and an unbounded
+sequence of physical separations with C(s,sqrt(ell s)n)<=0. At such an
+ell one has m2>=3/(2ell). When the physical translation Ward comparison
+in FromAZeroMomentumWilsonShearToTheFullPhysicalGap.txt holds, this gives
+m_phys>=3/(7000ell). The new target is a sign of an unnormalized connected
+Wilson correlation. Its proof on the homogeneous Wilson limit is open.
+RemoteWilsonEnergyResponseAndDiffusiveSign.txt treats a mixed scalar-trace
+response with a different polynomial and a different spectral threshold.
+
+2. Shell calculation, including accumulation of masses at zero
+
+At spatial momentum p put r=|p|, E=sqrt(M^2+r^2),
+T(p)=sum_cyclic(p_j^2-p_k^2)^2 and U(p)=sum_cyclic p_i^2(p_j^2-p_k^2)^2.
+The stress polarization computed in CompactDiagonalStressTestForTheWilsonGap.txt
+has angular weight T(p)+2U(p)/M^2. Up to a common positive constant,
+C(s,x) is the integral of cos(p.x) against
+
+    beta(dM^2) [T(p)+2U(p)/M^2] |hat(phi)(p)|^2
+                          exp(-s E) d^3p/(2E).                       (3)
+
+The normalized law concentrates on E=m2 as s grows. Every positive
+neighborhood of that edge has positive measure by (3), and a positive
+buffer makes all polynomial moments finite. Exponential tilting then
+gives convergence of each energy moment to the corresponding power of
+m2. In particular M->m2 and r->0 in the normalized law.
+
+First suppose m2>0. Condition on M in a compact subinterval of (0,infinity)
+containing the edge and put p=q/sqrt(s). After factoring out exp(-sM),
+the tilt becomes exp[-|q|^2/(E+M)]. It converges uniformly on compact
+q sets to exp[-|q|^2/(2M)] with M retained as parameter. It is bounded
+uniformly for s>=1 by exp[-c min(|q|^2,|q|)] after adjusting c for the
+chosen mass interval. The stress polynomial is s^(-2) times
+T(q)+2U(q)/(s M^2). The smear tends to its nonzero value at zero,
+and 1/(2E) tends to 1/(2M). Dominated convergence, with uniform tails,
+proves uniform convergence of the NORMALIZED characteristic functions on
+this mass interval to those of T(q) times a three-dimensional Gaussian
+of covariance M I. The limiting normalization is positive uniformly.
+The remaining mass tail outside any fixed neighborhood of m2 is
+negligible by concentration at the edge.
+
+For the Gaussian, E[T(q)]=12M^2. Differentiating its characteristic
+function in the three coordinates gives
+
+ E[T(q)exp(iq.y)] = exp(-M|y|^2/2)
+                  [12M^2-8M^3|y|^2+M^4 T(y)].
+
+This proves (1) for m2>0, including singular mass measures and thresholds
+with no atom. Taking the absolute density difference before the Fourier
+integral gives the uniformity on compact displacements.
+
+For m2=0 one needs control of sqrt(s)p under the tilt. For radial
+integrands the two terms in (3) give positive multiples of the shell
+densities w(r) exp(-sE) r^(d-1)dr/E for d=7,9 respectively, where
+w=|hat(phi)|^2. The second measure over M includes M^(-2), which is
+locally integrable by the given inverse moment. Integrating the
+derivative of r^d w(r) exp(-sE) on each shell gives exactly
+
+ s int r^2 w exp(-sE) r^(d-1)dr/E
+     = int [d w+r w'] exp(-sE) r^(d-1)dr.
+
+Choose delta>0 with w nonvanishing on [0,delta]. On this interval
+|rw'|<=C r^2 w. The term it contributes after summing over masses and
+normalizing is bounded by C times the tilted mean of E r^2, tending to
+zero. At r>=delta every such absolute integral is exponentially small
+relative to K(s), since E>=sqrt(m2^2+delta^2) and K(s) is bounded below
+by c_epsilon exp[-(m2+epsilon)s]. The early time buffer, temperateness
+and smoothness of the smear control the absolute derivative integrals.
+The sum of the d w terms is bounded by 9 times the tilted mean of E.
+Thus s E_s[r^2]->0 for m2=0. The elementary bound
+1-cos(sqrt(s)p.y)<=s r^2 |y|^2/2 proves (1) uniformly on bounded y.
+
+3. A zero that is already required on the Wilson lattice
+
+On any translation-invariant finite Wilson spatial torus with N sites
+per axis use a common lattice discretization of each spatial second
+derivative. At spatial momentum (k,k,k) all three discrete multipliers
+are equal. The difference multiplying each T_ii vanishes identically.
+Smearing, transfer heat, and the conditional reduction of a buffered
+source to its terminal cut commute with translations. Consequently,
+with H_N={x: x_1+x_2+x_3=0 mod N}, Fourier orthogonality gives
+
+                 sum_(x in H_N) C_lat(s,x) = 0.                    (4)
+
+For a nonzero real source the same-source heat at x=0 is positive
+on the true positive Wilson transfer. Inversion symmetry or the real
+part of the correlation gives a strictly negative value somewhere in
+H_N. Formula (4) gives no distance bound uniform in physical units.
+
+For the continuum let R_-(s) be the infimum of |x| over all C(s,x)<=0,
+with infinity for the empty set. At m2>0, equation (1) gives
+R_-(s)^2/s -> 3/(2m2). Indeed the limit polynomial is strictly positive
+throughout every closed ball with m2 |y|^2<3/2 and is negative in a
+body-diagonal direction just outside that radius. At m2=0, R_-(s)^2/s
+tends to infinity by the compact-uniform limit in section 2. If one
+restricts the search to the plane perpendicular to n then T(y)=|y|^4/2.
+The polynomial on this plane is 1-2z/3+z^2/24 with z=m2 |y|^2.
+The corresponding first-zero radius squared divided by s tends to
+(8-2 sqrt(10))/m2 for positive edge, and diverges for zero edge.
+These tests require taking the physical limit at each fixed (s,x)
+before sending s to infinity. A periodic spatial box of diameter
+O(sqrt(s)) can force a spurious distance bound through (4).
+
+4. How far out one can force the negative value from the continuum
+two-point representation alone
+
+For fixed phi, the assumptions of (3) imply a negative point on the
+transverse plane within radius C_phi s for all sufficiently large s.
+Here is a uniform-in-mass proof, with no regularity of beta at its edge.
+Rescale x=s v and write mu=s M. Omit the positive common factor s^(-6).
+Each single-mass shear kernel is a spatial convolution of the point
+kernel with h_s(v)=s^3 (phi*phi_tilde)(s v), where phi_tilde(v)=phi(-v).
+Its L^1 norm is uniformly bounded, its support for s>=1 is in a fixed
+ball, and its Fourier multiplier is |hat(phi)(q/s)|^2.
+
+For the point kernel write G_mu(1,v) for the inverse spatial Fourier
+transform of exp[-sqrt(mu^2+|q|^2)]/(2sqrt(mu^2+|q|^2)).
+Its Schwinger integral has positive constant prefactor and integrand
+t^(-2) exp[-mu^2 t-(1+|v|^2)/(4t)]. Applying T(partial)-2U(partial)/mu^2
+produces the single-mass point shear. To compare all mu, divide this
+kernel by 1+mu^(-2), a positive factor. Gaussian differentiation gives
+an order-j derivative bound C_j t^(-j/2) exp[-|v|^2/(8t)] on the
+spatial Gaussian. Splitting the exponent using
+mu^2 t+(1+|v|^2)/(16t)>=mu sqrt(1+|v|^2)/2, and integrating the other
+1/t factor, bounds the normalized smeared shear for large |v| by
+
+                      C_phi |v|^(-6) exp[-mu |v|/4].
+
+In the transverse-plane Fourier transform, integrate longitudinal
+momentum q n, where q is now a signed scalar. Near transverse momentum k=0,
+T(q n+k)=4q^2 |k|^2+O(|k|^3) and U(q n+k)=(4/3)q^4 |k|^2+O(|k|^3).
+Thus the NEGATIVE of the signed transverse second spatial moment of the
+normalized smeared kernel is, up to a fixed positive factor,
+
+  int_R [(4q^2 mu^2 + (8/3)q^4)/(1+mu^2)] |hat(phi)(q/s)|^2
+               exp[-sqrt(mu^2+q^2)] dq / sqrt(mu^2+q^2).
+
+The derivative of the other Fourier factors drops out at k=0 since the
+stress symbol already vanishes to second order. At each mu>0 the
+differentiation and spatial integration are justified by absolute
+convergence. Restricting q to a fixed small interval [c,2c] gives a
+lower bound c_phi exp(-mu)/(1+mu) uniformly for s>=1. Meanwhile the
+absolute second moment outside radius A on this plane is at most
+C_phi A^(-2) exp(-mu A/8) by the derivative bound. Choose a fixed A
+large enough to make this tail strictly smaller than the moment lower
+bound for EVERY mu>0. The signed, |v|^2-weighted integral on the disk
+is then strictly negative for each shell. Removing the normalization
+and integrating in the positive measure beta preserves that sign.
+Finite-time damping and the inverse mass moment justify this integration.
+
+Free four-dimensional Maxwell theory realizes a first zero at linear
+distance in time. For its point shear, the separated conformal stress
+formula is <T_ii T_jj>=C_T[(delta_ij-2 x_i x_j/R)^2-1/4]/R^4, with
+R=s^2+|x|^2, C_T>0. Applying the two shear derivatives and summing gives
+on the body diagonal z n the exact result
+
+       96 C_T (9s^4-66s^2 z^2+37z^4)/(s^2+z^2)^8.
+
+On the in-plane ray z(1,-1,0)/sqrt(2) it gives
+288 C_T (3s^6-19s^4 z^2+2s^2 z^4-32z^6)/(s^2+z^2)^9.
+Both are positive at z=0 and negative at z=s/2. The transverse
+second derivatives on the two insertions have the same sign.
+The full normalized point kernel is a smooth function of x/s with
+positive value at zero. Convolving either endpoint with a fixed compact
+smear multiplies its leading profile by |int phi|^2 uniformly on
+compact sets of x/s. Thus a positive lower multiple and a finite upper
+multiple of s bound the Maxwell first sign-change distance for all
+sufficiently large s. The conformal two-point input is given by
+Osborn and Petkou, Annals Phys. 231 (1994), 311-362,
+https://arxiv.org/abs/hep-th/9307010.
+
+The SU(2) Wilson-specific step would be to bring the guaranteed
+negative point from O(s) down to O(sqrt(s)) along unbounded physical
+separations. Neither the lattice cancellation nor reflection positivity
+establishes that improvement.
+
+5. Sharpness under an arbitrarily slowly growing loss of spatial radius
+
+Let rho(s)>0 be any function tending to infinity. There exists a *single*
+positive spin-two spectral measure of edge zero, smooth on positive masses,
+for which the body-diagonal first zero R_diag(s) satisfies both
+
+   R_diag(s)/sqrt(s) -> infinity,
+   R_diag(s)/(rho(s) sqrt(s)) -> 0.                                  (5)
+
+These are limits over all sufficiently late times, using one fixed compact
+smear as in section 1. The measure has no atom at zero and all its inverse
+mass moments at zero are finite. The construction tests what can be
+deduced from the positive two-point representation in (3).
+
+Fix a mass unit and take M_i=2^(-i) in that unit for i>=1. On each
+band [M_i,5M_i/2] choose a smooth probability density in M, positive in
+the open band and vanishing to all orders at the endpoints. Push it forward
+by M -> M^2. Write C_i(s,x) for the corresponding correlation in (3).
+Its edge is M_i. Take ell_j=3/M_j and n=(1,1,1)/sqrt(3). For every i<=j,
+equation (2) gives a strictly negative limiting normalized correlation on
+the ray x_j(s)=sqrt(ell_j s)n, since ell_j M_i>=3. Its normalizer is
+positive. Choose increasing T_j, with T_(j+1)>=T_j+1, so that for every
+s>=T_j all the first j correlations on that ray are strictly negative
+and rho(s)>=j sqrt(ell_j), using fixed units of length. All times can be
+chosen before any mixture weights are specified.
+
+On I_j=[T_j,T_(j+1)] the continuous quantity -C_1(s,x_j(s)) has positive
+minimum d_j. Give the first band weight w_1=1. For i>=2 choose w_i>0
+small enough to satisfy
+
+    w_i <= 2^(-i) M_i^(2i),
+    w_i max_{s in I_j}|C_i(s,x_j(s))| <= 2^(-i) d_j   for every j<i.
+
+The second set of constraints is finite for each i, with finite maxima.
+Dimensionful powers in the weight bound use masses in the fixed unit.
+The resulting measure has all inverse mass moments. Consecutive open
+bands overlap and the family is locally finite away from zero, so the
+density is smooth and strictly positive at every mass in (0,5M_1/2).
+The damped integrals converge absolutely
+by (3). At each s in I_j the first j terms sum to at most -d_j. The
+remaining terms have total absolute value <=2^(-j) d_j. Hence C(s,x_j(s))
+is strictly negative. Continuity and C(s,0)>0 give a zero on the segment
+to x_j(s), within rho(s)sqrt(s)/j. Meanwhile the compact-uniform edge-zero
+limit in section 2 gives positivity on every fixed parabolic ball at
+sufficiently late times. This proves both statements in (5).
+
+The same argument allows any prescribed nonzero positive base spectrum
+supported above a positive mass and satisfying (3)'s finiteness assumptions
+in place of the first band. Choose every added band below that edge and with
+ell_j times the base edge above 3/2. The given base then retains its own
+regularity above the added bands. The upper weight constraints allow
+their total size to be arbitrarily small. Thus an improvement of the
+spatial radius to sqrt(s) times even an iterated logarithm, valid at every
+late time, can occur at zero mass. A bound by a fixed multiple of sqrt(s)
+would supply genuinely new information on the Wilson spectrum.

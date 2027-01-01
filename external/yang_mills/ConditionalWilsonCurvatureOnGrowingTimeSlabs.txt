@@ -1,0 +1,551 @@
+Gaussian curvature innovations in growing time slabs of the original Wilson theory
+
+1. Result on a fixed physical spatial box
+
+Let b multiply 1-Re U_p in homogeneous SU(2) Wilson theory. Work in the
+infinite-time stationary law at each finite spatial cutoff with periods N_i
+tending to infinity, lattice spacing a tending to zero, and b comparable
+to log(1/a). Fix physical box sides bounded below. Let P be the true
+Perron-normalized raw-cut transfer in open temporal gauge; its physical
+restriction is exp(-aH). Fix a normalized physical vector f in H<=E with
+E bounded. Take two walls with middle cut at zero, at +/-l ticks, with
+l=floor(b^(1/12)). We may also put physical exterior walls at +/-j with
+l<=j and aj<=T for a fixed T. Weight the stationary path by
+
+  rho_f=|f(X_(-j))| |f(X_j)| / <|f|,P^(2j)|f|>.
+
+All assertions are uniform over these f and j. The denominator is at least
+<f,P^(2j)f> >= exp(-2TE) by positivity of the transition kernel. The two
+walls at +/-l can themselves be the outer walls. Write W for the two inner
+walls, keeping the exterior too when desired. Conditional on W the interior
+is the original Wilson Dirichlet time bridge.
+
+Let Z=sqrt(b) Im U_p for a rooted spatial 12-plaquette at time zero in
+the common gauge defined below. There is an explicitly specified W-measurable
+vector m in R^3 for which the conditional law of Z-m converges weakly, in
+rho_f-probability, to the centered Gaussian with covariance I_3/2. The
+conditional characteristic functions converge in mean absolute difference.
+The covariance is the result of actually integrating the hidden interacting
+links. In particular for the gauge-invariant unit-modulus cut observable
+F=exp(i tau b(1-Re U_p)), tau any fixed real number, we obtain
+
+ liminf E_(rho_f) Var(F | X_(-j),X_j) >= 1-(1+tau^2/4)^(-3/2).       (1)
+
+Thus for j of order 1/a this is a genuine nonvanishing innovation estimate
+between walls at fixed physical separation. Its source is a single bare
+plaquette phase. A corresponding estimate for a normalized late-prepared
+continuum stress source would require controlling that different observable.
+
+2. Local moments under the wall weight
+
+For any spatial or temporal face in the slab, all fixed moments of
+sqrt(b)|1-U_p| are bounded under rho_f, independently of its location,
+the volume, slab length and f. Here is the transfer input. For one kinetic
+edge mark exp(c b(1-Re X_e^(-1)Y_e)), the marked one-step operator has
+bounded norm at small absolute c. The same holds for the symmetric mark
+exp[c b(s_p(X)+s_p(Y))] on one spatial face, s_p=1-Re U_p. Both are
+positive kernels and positive semidefinite operators: the first softens
+one kinetic coupling and the second multiplies by a positive spatial
+factor on each side. Their positive top state is gauge invariant. Insert
+the mark on every step of a periodic physical trace and take the trace
+root as the time circumference tends to infinity at fixed spatial volume.
+The bound E exp[(b/8) sum_(p in D) s_p]<=exp(C |D|) for a set of marked
+faces, with c chosen to allow any repeated spatial face, gives the claim.
+See NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt, appendix,
+and SharedWallWilsonReplicaQuartetsAndPreparedHeatLoss.txt, section 3,
+for the periodic estimate and the original kinetic normalizations.
+An internal or endpoint spatial mark on just ONE side is pointwise bounded
+by the symmetric mark. Insert the resulting single kernel between the two
+outer wall factors using ||P||=1 and || |f| ||=1. Divide by the lower
+bound for the wall normalizer. The exponential estimate proves the moment
+claim for every face separately, without a growing-volume prefactor.
+
+Use a spatial coordinate-path tree about the site of p on the earlier inner
+wall, extended to all internal times by the common temporal gauge. Gauge
+changes at the base rotate all colors together. Within radius s less than
+one quarter of the spatial injectivity period, the chord of any initial
+wall link in tree gauge is bounded by the sum over O(1+s) face chords:
+move the appended link through the ordered path suffix. Positive and
+negative coordinate legs obey the same strip estimate. Transporting the
+link to any time in the slab costs at most n=2l additional temporal face
+chords. Hence, for every fixed k, in the chosen gauge,
+
+    ||sqrt(b)|1-U_e'||_(L^k(rho_f)) <= C_(k,E,T)(1+s+n).              (2)
+
+This estimate also holds at both inner walls. No derivatives of the
+tree gauge occur when varying an interior time cut.
+
+3. Dirichlet precision and quantitative integration by parts
+
+Use real imaginary-part coordinates u_(r,e)=sqrt(b) Im U'_(r,e) on
+hidden time cuts r=1,...,n-1, with boundary coordinates u_0,u_n.
+Let d be the spatial link-to-face coboundary on the untwisted periodic
+cubic lattice, acting on each color. The real operator on link arrays is
+
+ A=Delta_time^Dirichlet + d^*d,    s_r=1_(r=1)u_0+1_(r=n-1)u_n.
+
+Its spectrum lies in [mu,16], mu=4 sin^2(pi/(2n)). The upper bound uses
+the spatial Fourier symbol d^*d, bounded by sum_i(2-2cos p_i)<=12.
+For a fixed color vector v take g=d^*(v 1_p) on the central time cut,
+zero on the rest. The bulk lower bound A>=d^*d implies
+||A^(-1/2)g||<=|v| by duality. The construction below also works for
+any fixed linear combination of such local curls.
+
+Take k=ceil(C n log(2+b)), with a sufficiently large absolute C. Define
+the Chebyshev residual polynomial
+
+ q_k(x)=T_k((16+mu-2x)/(16-mu))/T_k((16+mu)/(16-mu)).
+
+Then q_k(0)=1, sup_[mu,16]|q_k|<=b^(-8) by the hyperbolic cosine formula.
+Put h=[(1-q_k(x))/x](A)g. It is supported within O(k) spatial graph
+distance of p, since A has nearest cofacial and temporal range.
+For large b the support and its neighboring faces fit inside the local
+tree patch. We have
+
+ ||g-Ah||_2<=b^(-8)||g||_2,   ||h||_2<=C n |v|,
+ ||h||_1<=C n^(3/2)(1+k)^(3/2)|v|,   |<g,h>-<g,A^(-1)g>|<=b^(-8)|v|^2.
+
+The third bound counts O(n(1+k)^3) edges including the time index.
+Define m by v dot m=<h,s>. Here h is linear in v with identical
+spatial-temporal coefficients in each color. This is an explicit
+function of the two inner walls in their common frame.
+
+On each interior link z differentiate by the left multiplication
+exp(t h_z/sqrt(b))U'_z at t=0. Product Haar has zero divergence along
+this deterministic left-invariant derivative, denoted D_h. Denote the
+dimensionless Wilson action of the conditional interior by S_int,
+including b. The exact score has the first-order expansion
+
+  ||D_h S_int-<h,A u-s>||_(L^1(rho_f))
+        <= C (1+k+n)^2 ||h||_1 /sqrt(b).                            (3)
+
+For details on one face, its score tested at a link is b times the imaginary
+part of an oriented cyclic plaquette product, with the orientation sign,
+contracted with h_z/sqrt(b). Its linearization sums the four signed
+imaginary link parts, giving d^*d u after summing incidences. A reversed
+link has the exact negative imaginary part. Expanding the word about
+identity gives an error <=C sum_(incident letters)|1-U'|^2 before the
+sqrt(b) factor. This follows by telescoping the linear expansion of a
+product of at most four unit factors and 1-Re U'=|1-U'|^2/2. The two
+temporal chords give 2u_r-u_(r-1)-u_(r+1) by the same two-letter
+expansion. Each link has a bounded number of faces. Applying (2)
+termwise gives (3), including both boundary terms in s.
+
+For V_g=<g,u>-v dot m, the same differentiation gives
+||D_h V_g-<g,h>||_1 <= C |v|(1+k+n)||h||_1/sqrt(b), since the derivative
+of Im(exp(t h_z)U'_z) differs from h_z by at most |h_z||1-U'_z|.
+Also the L1 error from replacing Ah by g in its pairing with u is
+<=C b^(-8)(1+k+n) sqrt(n(1+k)^3)||g||. These estimates work with any
+additional wall multiplier of absolute value <=1.
+
+Apply conditional Haar integration by parts to exp(i t V_g). The walls
+do not differentiate. For the characteristic function conditional on W
+this gives the ordinary Gaussian differential equation
+phi'(t)=-t<g,h> phi(t) plus an error bounded in mean absolute value
+by C_v(1+|t|) times
+
+  n^5 (log(2+b))^(7/2)/sqrt(b) +
+  b^(-8)(1+k+n) sqrt(n(1+k)^3).
+
+Indeed conditional errors are bounded by the corresponding conditional
+absolute Taylor remainders just estimated. Integration on bounded t
+intervals from phi(0)=1 preserves a vanishing error. With the chosen
+l=floor(b^(1/12)) both terms tend to zero. More generally the first
+term allows n^5 (log(2+b))^(7/2)=o(sqrt(b)). Finally v dot Z differs
+from <g,u> in L1 by O_v((1+n)^2/sqrt(b)) by the four-letter expansion
+at p itself. This proves the conditional Gaussian estimate with covariance
+<g,A^(-1)g>, using only genuine wall-conditioned Wilson scores.
+
+4. Computing the intrinsic variance and restoring physical walls
+
+For v of unit length the central variance is
+
+  sigma_n^2=1/V sum_p (D_1+D_2) tanh(l omega(p))/sqrt(W(W+4)),
+  W=sum_i D_i,   D_i=2-2cos p_i,   2 cosh omega=2+W.
+
+Here V is the spatial site count, p ranges over its Fourier momenta,
+and the p=0 term is zero. Indeed the spatial curl selects the
+transverse sector of d^*d, with eigenvalue W. The central diagonal of
+the temporal Dirichlet inverse of (2+W)-shift-shift^* on 1,...,2l-1 is
+tanh(l omega)/(2 sinh omega), by the two solutions vanishing at the
+opposite walls. As l and all spatial periods go to infinity the sum
+tends to 1/2. Away from p=0 use uniform convergence and Riemann sums.
+Near zero the summand is O(|p|), uniformly in l. The limiting integral
+equals the four-dimensional torus average of (D_1+D_2)/sum_(i=1)^4 D_i
+after integrating out p_4. Permutation symmetry makes that average 1/2.
+
+Thus for every fixed color test the conditional characteristic function
+of Z-m tends in mean absolute value to exp(-|v|^2/4). This implies
+weak convergence in probability of the random conditional laws: the
+unconditional characteristic functions first give tightness of Z-m;
+Markov bounds give tightness in probability for the conditional measures,
+and a countable dense set of characteristic tests identifies every
+subsequential limiting random law. Also Z itself is tight under rho_f
+by the marked original plaquette bound. Their difference m is tight.
+
+For a shifted isotropic Gaussian Y of color variance sigma^2, direct
+Gaussian integration gives
+
+ |E exp(i tau |Y|^2/2)|^2 <= (1+tau^2 sigma^4)^(-3/2),
+
+uniformly over the mean. The shifts m above are tight; on bounded
+shift and argument balls their translated quadratic phases form an
+equicontinuous bounded family. Truncate the tails, then use conditional
+weak convergence and boundedness. Also b(1-Re U_p)-|Z|^2/2 is exactly
+b(1-Re U_p)^2/2, tending to zero in L1 by the same face moments.
+It follows that E_(rho_f) Var(F|W) has the lower bound in (1). Given
+the inner walls the middle is independent of the farther walls by the
+Wilson Markov property. Conditional variance decomposition therefore
+gives (1) with just the two OUTER walls, including fixed physical clocks.
+
+For a normalized f on the central cut itself, the corresponding inner-slab
+variance estimate also holds under its probability |f|^2 dPi. Indeed
+at j=l the L1 difference from the normalized two-wall weight is
+O(sqrt(a l E)+a l E). Each one-sided difference follows from
+E |f(X_l)-f(X_0)|^2<=2(1-exp(-alE)) and Cauchy-Schwarz. Bounded
+variance tests tolerate this change. This passage concerns near-wall
+weights; keeping j of order 1/a instead uses the outer wall statement
+already proved and need not approximate a central weight.
+
+5. Limitation for the mass-gap argument
+
+An intrinsic one-site variance of 1/2 already occurs in the free massless
+lattice Maxwell limit by the same Fourier calculation. Pinning the
+two time walls makes the conditional precision invertible even at zero
+spatial momentum. Its smallest time eigenvalue is 4 sin^2(pi/(2n)),
+which tends to zero as the slab is lengthened. The estimate integrates
+microscopic fluctuations in the interacting Wilson law on growing slabs
+and gives (1) at physical wall separation. The physical late-heat gate
+requires a lower bound on the variance of the actual prepared source
+divided by its own surviving heat norm. A variance of a bare insertion
+at the middle does not supply that source-relative inequality.
+
+6. Band compression, a bare anisotropy, and removal of the conditional mean
+
+The estimate has an operator consequence at each fixed physical energy E.
+Write Pi_E=1_[0,E](H) and let M_F denote multiplication on the cut.
+Then without a pressure input beyond the marked moments of section 2,
+
+  limsup ||Pi_E M_F Pi_E|| <= (1+tau^2/4)^(-3/4).                     (6)
+
+Indeed for two normalized band vectors u,v replace their values on the
+central cut in <u,M_F v> by their values on the earlier and later inner
+walls. The error is O(sqrt(al E)) by Cauchy-Schwarz and stationarity.
+The modulus is now bounded by the integral of |E(F|W)| with endpoint
+weight |u(X_-l)||v(X_l)|. Its total mass is <=1. If that mass tends to
+zero the assertion is immediate. On any subsequence on which it is
+bounded below, all the marked-kernel and conditional characteristic
+arguments above apply to its normalization with the reciprocal lower
+bound in the constants. The Gaussian phase bound in section 4 gives (6).
+Taking maximizing sequences establishes the full operator norm.
+
+The multivariate version also gives a direct statement about a real
+magnetic anisotropy. Take p=(12), p'=(13) at the same spatial root,
+F_an=b(s_p-s_p'). For two test colors use both curls in g. The six
+components have centered conditional Gaussian limit along every
+subsequence on which the two-by-two spatial covariance converges.
+This covariance tensored with color identity is bounded below by
+(3/16)I: the two oriented spatial face coboundary adjoints have Gram
+diagonal 4 and off-diagonal of absolute value 1, and A<=16I. The
+means are tight just as for one face. For a Gaussian vector of mean m
+and covariance Sigma, the variance of Z^T B Z/2 equals
+tr((Sigma^(1/2) B Sigma^(1/2))^2)/2 + |Sigma^(1/2) B m|^2.
+For B=diag(I_3,-I_3) this is >=3(3/16)^2 independently of m.
+Passing to two conditionally independent copies proves
+
+    liminf E_(rho_f) Var(F_an | outer walls) >= 27/256.                 (7)
+
+In detail, half the squared difference of the two quadratic readings is
+nonnegative and continuous. Truncation from below and weak convergence
+give the Gaussian lower bound, without requiring moments of the candidate
+means. The original b s_p differ from the squared-color readings/2 by
+o(1) in L2 using the marked face moments. Conditioning on the far walls
+uses the same variance decomposition. This is the bare local difference
+of two magnetic action insertions, before temporal preparation and before
+normalization of a continuum stress.
+
+There is a stronger spatially averaged conclusion under the explicit
+box-action input of LocalWilsonActionDefectsAndTheTransferEnergy.txt,
+sections 1-3. Suppose on the stated admissible boxes D of side comparable
+to b^30, for each normalized band state one has uniformly
+(mean over roots p in D of <b s_p>) = 3/4+o(1) at one fixed orientation.
+This is the consequence there of a separate boundary-uniform Wilson
+pressure estimate with mean lattice energy <=aE. For every fixed tau,
+
+ ||Pi_E [ (1/|D|) sum_(p in D) M_{exp(i tau b s_p)}
+                         - (1-i tau/2)^(-3/2) I ] Pi_E|| ->0.        (8)
+
+To see this, choose p uniformly in D independently of the path and
+include its identity in the wall information. Use equal wall factors
+|f| at +/-l. The central state and the wall weight have L1 difference
+O(sqrt(alE)+alE), and the bare cost is at most 2b. Hence the assumed
+mean calibration transfers to the normalized wall law. The marked
+second action moment and |Z|^2=2b s_p-b s_p^2 imply E|Z|^2->3/2.
+Along any subsequence extract a distributional limit M of the tight
+conditional means m. Conditional weak convergence of Z-m in probability
+gives a joint limit (M,G) with G an independent centered Gaussian of
+covariance I_3/2. Fatou on |Z|^2 shows
+  3/2 >= E|M+G|^2 = 3/2 + E|M|^2.
+Thus m tends to zero in probability for a uniformly sampled root,
+even in these low-energy states. Its conditional plaquette phase tends
+in mean square to (1-i tau/2)^(-3/2). Returning to the central weight
+gives uniform convergence of the diagonal matrix elements in (8);
+the bound of operator norm by twice numerical radius gives the claim.
+For a translation eigenstate the corresponding one-point expectation
+is independent of the root. These conclusions concern kernels of
+unscaled bounded local observables. They do not give bounds after
+division by a vanishing physical preparation norm or multiplication
+by a divergent stress normalization.
+
+7. Signed midpoint correlations and the accumulation of four-link swap terms
+
+There is a check on a proposed way to iterate the microscopic estimate.
+Set n=2, draw two independent middles U,V at the same walls, and use the
+shared tree gauge. For an ordinary finite set of links put
+w_e=sqrt(b/2)(Im U'_e-Im V'_e). The same score proof now applies to
+arbitrary finitely supported link tests g, since mu=2 bounds the inverse
+even on the longitudinal sector. The two copies share the wall-dependent
+linear mean; independence conditional on the walls cancels its phases in
+their difference. Their centered w converges conditionally, in probability
+in the wall laws above, to a centered three-color Gaussian of covariance
+(2I+d^*d)^(-1). There is no harmonic or pressure assumption in this
+result. Bounds on all moments of w follow from the temporal face moments
+on the links to the common past wall.
+
+For example, for any two edges and a single color test v, the limiting
+conditional covariance of sin(v dot w_e) and sin(v dot w_f) equals
+exp[-|v|^2(C_ee+C_ff)/2] sinh(|v|^2 C_ef), where C=(2I+d^*d)^(-1).
+These signed correlations decay exponentially in cofacial distance in
+the microscopic limit: the range-one matrix I-(2I+d^*d)/8 has operator
+norm <=3/4, so the inverse Neumann series starts at that distance in
+entry (e,f). Taking entrywise absolute values before summing the usual
+diagonal Jacobi expansion would fail even on this exact limiting field.
+Indeed the diagonal is 6 and each edge has twelve distinct off-diagonal
+incidences of magnitude one on the three-dimensional cubic lattice.
+The absolute off-diagonal row sum divided by the diagonal is 2.
+This gives a direct example inside the limiting Wilson posterior of why
+one needs the signs of the order-one pair interactions.
+
+For the positive sign-constraint representation of
+SharedWallWilsonReplicaQuartetsAndPreparedHeatLoss.txt, a specified
+four-link face mask has, more precisely, activity probability asymptotic
+to c_4/b with a strictly positive and finite c_4. The same limit holds
+for b times its conditional probability given the two walls in mean
+absolute difference, with the outer wall weights above. In the actual
+replica labeling let B_e=(U'_e-V'_e)/2. The four-mask coefficient is
+J_4=2b Re(prod_boundary B_e), with conjugation on reversed edges.
+We have sqrt(2b) B_e=(o(1),w_e) jointly at the four edges. The scalar
+error tends to zero in every finite moment: in the local past tree both
+links have chord O(1/sqrt(b)) in moments and their real-part errors
+are quadratic. Thus b J_4 converges to the scalar polynomial
+Y=(1/2)Re(product of the four oriented pure imaginary Gaussian w_e).
+Changing to the tree gauge preserves the scalar of the ordered word,
+since each factor transforms covariantly. The Gaussian has full density
+on these twelve real coordinates because C>=I/14. The polynomial is
+strictly positive on an open set about four equal imaginary units, and
+strictly negative when one is reversed. Conditional on the two labeled
+replicas the four-mask is occupied with probability
+1_(J_4>0)(1-exp(-2J_4)). Uniform higher moments and conditional weak
+convergence then give c_4=2 E max(Y,0)>0. The moment truncation error
+is uniform by the common-wall temporal plaquette bounds.
+
+On a time interval of fixed positive physical length place a midpoint at
+each odd cut with even neighbors. Sample its second conditional copy and
+the four-mask at one fixed spatial face. Given all even cuts, these
+experiments are independent under the stationary law: the odd middles
+are independent Wilson bridges, and the extra draws and marks can be
+sampled independently. For each interior odd cut, its conditional
+success probability exceeds c_4/(2b) except on a set of even cuts of
+probability o(1). By stationarity and Markov's inequality, the fraction
+of exceptional locations tends to zero in probability, even if the even
+cuts are correlated. Given at least half the locations have that success
+probability, the probability of no mark is at most (1-c_4/(2b))^(k/2)
+for k sampled middles. Since k is of order 1/a and ab tends to zero,
+a four-mask is present at this prescribed spatial face somewhere in the
+physical interval with probability tending to one. Thus dropping all
+four-link terms on a physical interval because each is O(1/b) cannot
+be justified by their absence. This argument makes no assertion of a
+connected spatial cluster or of how their signed contribution resums.
+
+8. The conditional mean of the magnetic anisotropy as an actual wall reading
+
+One can identify what remains, including the signs, after integrating out
+the intervening Wilson fluctuations. In the same earlier-wall tree and
+common temporal frame write Z_(p,-), Z_(p,+) for the rooted sqrt(b) times
+imaginary plaquette at the two INNER walls, transported in this gauge.
+Define a real scalar convolution on spatial sites by its Fourier multiplier
+
+  H_l(p)=1/[2 cosh(l omega(p))],    2 cosh omega(p)=2+sum_i D_i.
+
+Act with the SAME scalar kernel on each color and spatial orientation,
+and put M_p=H_l*(Z_(p,-)+Z_(p,+)). Here p on the right labels a face
+translated over the spatial torus. The estimates for section 3 imply
+
+ || E[b s_p | W] - (|M_p|^2+3 sigma_n^2)/2 ||_(L^1(rho_f))
+           <= C_(E,T) [ n^5 log(2+b)^(7/2)/sqrt(b) + b^(-2) ],       (9)
+
+for n=2l as above. In a cubic spatial torus the common variance term
+cancels for b(s_12-s_13). With unequal spatial periods the two variance
+terms differ by O(b^(-8)): the approximating polynomial <g,h> in
+section 3 has support inside a nonwrapping patch and is exactly the
+same for both orientations there. Thus to the stated accuracy the signed
+wall prediction is (|M_12|^2-|M_13|^2)/2. This is an absolute estimate for this insertion,
+including on boxes with fixed positive physical side.
+
+Here are details for (9). All score and coordinate errors in section 3
+hold in each fixed L^k by the same marked moments and Minkowski estimates.
+Haar integration by parts with test 1 gives E[V_g|W] small in L^k at the
+displayed rate. Since <g,u> differs by O(n^2/sqrt(b)) in L^k from a
+local curvature with bounded L^k norm, this proves bounded moments for
+v dot m as well. Next apply the same derivative to V_g' for a second
+linear test. One obtains E[V_g V_g'|W]=<h,g'> plus an L^k error at
+the same rate, using the already bounded doubled moments. Thus the
+conditional first and second centered curvature moments are approximated
+in L^k by m and the Gaussian covariance. The quartic discrepancy between
+b s_p and |Z|^2/2 is O(1/b) in all fixed L^k norms.
+
+To replace m by M_p, first solve the linear Dirichlet problem with source
+s exactly. Applying the spatial exterior derivative to this link solution
+gives the harmonic Dirichlet extension of d u_0,d u_n on faces, because
+they are closed and the spatial Hodge Laplacian on closed 2-forms equals
+d d^*. In spatial Fourier variables the central value is precisely
+H_l*(d u_0+d u_n), component by component, including the zero-mode limit.
+Each wall kernel is nonnegative and has sum 1/2: it is the spatial exit
+distribution on that wall for simple random walk on the four-dimensional
+cylinder starting at the middle. Its total tail beyond spatial distance
+r>=n is <=C exp(-c r/n). Indeed the expected time to a time wall is <=C n^2
+from every time coordinate by the one-dimensional lazy-walk equation.
+Repeated Markov inequalities using the Markov property give exit-time
+tail C exp(-c m/n^2) by time m. The maximum spatial displacement in m
+steps has tail C exp(-c r^2/m) for r<=m by bounded symmetric increments.
+Choose m of order rn. Projection onto the spatial torus does not increase
+this tail for graph distance.
+
+Take a spatial ball of radius C' k about the root covering all coefficients
+in the Chebyshev h. On boundary link arrays truncated to this ball the
+error from replacing h by A^(-1)g in the pairing is <=C n^2 b^(-8)
+sqrt(b)(1+k)^(3/2); this uses the deterministic coordinate bound sqrt(b).
+For inputs supported outside that ball, the Chebyshev contribution vanishes.
+Their curls are <=C sqrt(b) and supported away from the observation
+face. Thus the exact contribution is <=C sqrt(b) exp(-c C' k/n)
+by the exit-kernel estimate. Constants in k and the ball radius may be
+increased within the assumed injectivity margin. Finally replace the
+linear wall curls by the true Z_(p,+/-). At sites of radius r inside
+the ball (2) bounds the L^k error by C(1+r+n)^2/sqrt(b). Integration
+with the exit distribution costs O(n^2/sqrt(b)); outside, use the
+deterministic bound C sqrt(b) and the same exponential tail. This
+proves the asserted replacement in every fixed moment and gives (9).
+
+The temporal walls are the actual input fields of (9). On a spatial
+Fourier component with wavelength much larger than l fine links the
+multiplier from each wall approaches 1/2. Quoting the strictly positive
+innovation constant as a contraction of this remaining slow wall mean
+would discard precisely this component. Also the error control in (9)
+is at powers of b; iteration over order 1/(al) slabs cannot be justified
+by adding that error.
+
+Two refinements. In (7) the actual limiting two-orientation covariance
+per color is [[1/2,c],[c,1/2]], with |c|=(1/4)int D_2 D_3/(sum_i D_i)
+in the four-dimensional Fourier average. The two curls share one
+link direction; the sine cross terms integrate to zero by separate
+coordinate reflections. With A_0=int D_2^2/(sum_i D_i) and
+B_0=int D_2 D_3/(sum_i D_i), one has A_0+3B_0=2 and
+A_0-B_0=(1/2)int(D_2-D_3)^2/(sum_i D_i)>0. Hence |c|<1/8, and
+(7) improves to 3(1/4-c^2)>45/64. For (8), on any joint band of
+physical energy <=E and spatial momenta within fixed physical diameter
+Lambda, a translation through D changes a vector by at most
+C a b^30 Lambda in norm up to the phase of a fixed momentum at its
+center. Conjugating the bounded multiplier cancels this common phase.
+Thus (8) there extends in compressed operator norm to the single-root
+phase. This last conclusion retains the box-action input of section 6.
+
+9. Test on the late-prepared source, with both physical walls retained
+
+In the continuum free massless Maxwell comparison one can compute the
+quantity missing in section 5, for the same magnetic anisotropy. Use the
+vacuum Markov process of transverse Fourier oscillators. The covariance
+of the magnetic field at momentum p is proportional to |p| times the
+transverse projector, and across time t it acquires exp(-t|p|). A finite
+cutoff and an earlier positive heat buffer justify the point Wick square;
+the following normalized formulas at s>0 have finite limits. Let F be
+the difference of two such Wick squares, and use its actual preparation
+g_s=exp(-s H/2)F. For simultaneous whole-field walls at times -T,+T,
+T>0 fixed, its exact innovation ratio is
+
+ E Var(g_s(X_0)|X_-T,X_T) / ||g_s||^2
+        = 1 - [1-E tanh(TY/s)]^2,    Y ~ Gamma(shape=4, rate=1).      (10)
+
+Indeed a normalized oscillator of frequency omega has intrinsic midpoint
+variance (1-r^2)/(1+r^2)=tanh(T omega), with r=exp(-T omega), by inverting
+the two-wall covariance matrix [[1,r^2],[r^2,1]]. Two iid centers given
+the walls therefore have unconditional cross covariance equal to the
+fraction 1-tanh(T omega) of their usual covariance. By Wick contraction
+the shared-wall covariance of the two identical prepared second-chaos
+readings is the original spectral integral multiplied by one such
+factor for each oscillator. Within its nonnegative squared kernel the
+radial integral separates from the transverse angular projector and the
+anisotropy tensor: each factor is proportional to
+omega^3 exp(-s omega)d omega. Subtracting the normalized shared-wall
+covariance from one gives (10). Gauge longitudinal coordinates are
+absent in these magnetic observables, and independent colors give the
+same ratio.
+
+In particular the ratio is 8T/s-16(T/s)^2+O((T/s)^3) as s tends to
+infinity. The corresponding heat norm is a positive constant times
+s^(-8). This exact comparison retains both physical walls and divides
+by the surviving norm of the very same preparation. It gives an
+explicit failure of upgrading a positive bare-source variance to a
+uniform late-source fraction from Gaussian conditional fluctuations
+alone. The calculation is for free Maxwell, not a computation of
+the late-time ratio in interacting SU(2).
+
+Verification. WilsonSlabWallMultiplier.lean verifies the midpoint
+response of each harmonic mode, including zero spatial frequency, by
+its time recurrence. The conditional weak-coupling estimates in this
+note are analytic. As independent numerical checks, central Dirichlet
+variances at (n,N)=(2,32),(8,48),(32,64) were 0.4787580, 0.4999486,
+0.4999998. The 48^4 Fourier sum for the limiting anisotropy constant
+was 0.7151495654, above the analytic lower bound 45/64.
+
+10. A transfer-operator estimate relative to the boundary heat norms
+
+For n=2l define the symmetric observable S_an=b(s_12-s_13) at the
+central cut. Set A_wall(x,y)=(|M_12(x,y)|^2-|M_13(x,y)|^2)/2 for the
+tree at x and open temporal gauge between x and y, and let K_wall have
+raw stationary kernel A_wall(x,y) P^(2l)(x,dy). If necessary integrate the
+relative endpoint gauge for use on physical functions. The rooted color
+axes only enter through invariant squared norms. Write
+eps_b=n^5 log(2+b)^(7/2)/sqrt(b)+b^(-2). Then
+
+           ||P^l M_(S_an) P^l - K_wall||_op <= C eps_b.                (11)
+
+In fact this holds on the full temporal-gauge cut space before physical
+restriction. Fix any unit L2(pi) vectors u,v. Normalize the nonnegative
+wall weight 1+|u(X_-l)||v(X_l)| to make a probability. Its normalizer
+is between one and two. Every single marked moment in section 2 is
+bounded uniformly under this law: the unit term uses the stationary
+estimate and the product term is bounded by the norm of the marked
+operator, regardless of the signs of u,v or their spectral support.
+The interior integration-by-parts and polynomial moment proof (9)
+thus applies with absolute constants to this auxiliary law. Bound the
+matrix element of the difference in (11) by the conditional approximation
+error integrated against |u(X_-l)||v(X_l)| under the original law.
+It is at most twice the normalized error just estimated. Supremizing
+proves (11).
+
+Consequently for j>=l and arbitrary boundary sources u,v, the error made
+by replacing the central insertion between j-step heat preparations with
+the corresponding wall kernel obeys
+
+ |<P^j u,M_(S_an) P^j v> -
+       <P^(j-l)u,K_wall P^(j-l)v>|
+             <= C eps_b ||P^(j-l)u|| ||P^(j-l)v||.                    (12)
+
+This estimate retains the heat norms even for highly cancelled or arbitrarily
+late boundary sources. It computes a central insertion, and does not bound
+from below the connected loss ||P^j u||^2-||P^(j+d)u||^2. In particular
+the slowly transmitted wall reading in (9) survives the operator estimate.
+For the bounded phase F the same auxiliary wall law and conditional
+Gaussian calculation also give limsup ||P^l M_F P^l|| <= (1+tau^2/4)^(-3/4).
+This contracts a transfer with an oscillatory phase insertion; the unmodified
+positive transfer remains the operator in the mass-gap question.

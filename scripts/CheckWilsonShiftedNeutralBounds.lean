@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonShiftedNeutralBounds
+
+#print axioms UnifiedTheory.Audit.WilsonShiftedNeutralBounds.sum_tail_three
+#print axioms UnifiedTheory.Audit.WilsonShiftedNeutralBounds.three_leader_loss
+#print axioms UnifiedTheory.Audit.WilsonShiftedNeutralBounds.small_tail
+#print axioms UnifiedTheory.Audit.WilsonShiftedNeutralBounds.star_weights
+#print axioms UnifiedTheory.Audit.WilsonShiftedNeutralBounds.three_leaders
+#print axioms UnifiedTheory.Audit.WilsonShiftedNeutralBounds.ordinary_choice
+#print axioms UnifiedTheory.Audit.WilsonShiftedNeutralBounds.magnetic_choice
+#print axioms UnifiedTheory.Audit.WilsonShiftedNeutralBounds.uniform_choice
+#print axioms UnifiedTheory.Audit.WilsonShiftedNeutralBounds.numerical_weight

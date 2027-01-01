@@ -1,0 +1,362 @@
+The separated Wilson action at a rectangular entropy crossing
+19 November 2026
+
+Take the isotropic SU(2) Wilson action exp(-b S), S the sum of the
+plaquette prices in the chosen normalization. The results below apply
+to the ordinary positive transfer. They also apply to the direct sum
+of electric and magnetic flux blocks in equation (2) of
+CenterNeutralWilsonSeedFromTwistedRectangles.txt. Each block uses its
+actual magnetic weight. In the latter case an expectation written as
+a path integral uses exactly the discrete-theta signed partition.
+
+1. A coupling derivative bounded by three separated action measurements
+
+On spatial (2m)^3 let K=K_b be the raw transfer and Z=Tr K^m. Use
+an even integer m>=8 and b>0. Set rho=K^m/Z, R=Tr rho^2, H=-log R,
+u=Tr(K^(m-1) K')/Z and B=K'-uK. Prime changes the coefficient in
+every plaquette weight, including both magnetic half-weights of the
+transfer. For integer j with 0<=j<=m/2-1 define
+
+ C_j=Tr[K^(m/2-1-j) B K^(m/2-1+j) B]/Z.                         (1)
+
+This is the connected covariance of two one-tick action insertions
+whose starting slices are m/2-j ticks apart. The two minus signs from
+the derivatives cancel. A scalar b-dependent normalization of K
+cancels throughout. For k=floor(m/8), all three measurements j=0,k,2k
+stay at least a quarter of the circumference apart.
+
+Put C=C_0, U=C_k-C_0, W=(C_(2k)+3C_0-4C_k)/2. Define
+
+ G=C-U^2/W if W>0, and G=C if W=0.
+ Phi(H)=2 arccos(exp(-H/4)).
+
+At H>0 the actual finite-volume coupling response obeys
+
+        |partial_b Phi(H)| <= m sqrt(G),       0<=G<=C.           (2)
+
+For the proof choose an eigenbasis for K that diagonalizes the
+compression of B to each degenerate positive eigenspace. Write
+p_i=lambda_i^m/Z, d_i=K'_(ii)/lambda_i, and u=sum p_i d_i. The
+transfer is injective at b>0 on its physical space. Differentiating
+the traces, without differentiating individual eigenvectors, gives
+
+ H'=-2m/R sum_i p_i (p_i-R)(d_i-u).
+
+The variance of p_i under p is sum p_i^3-R^2. Since p_i<=sqrt(R),
+this is at most R^2 (R^(-1/2)-1). By Cauchy-Schwarz,
+
+ |H'| <= 2m sqrt(exp(H/2)-1) sqrt(sum p_i(d_i-u)^2).              (3)
+
+The transfer proof of (1) gives the nonnegative weights
+w_ij=(lambda_i lambda_j)^(m/2-1) |B_ij|^2/Z and
+z_ij=log(lambda_i/lambda_j). By symmetry C_j=sum w_il cosh(j z_il).
+For X_il=cosh(k z_il)-1, U=sum w X and W=sum w X^2. The total weight
+at X=0 equals sum p_i(d_i-u)^2, including all degeneracies, by the
+choice of eigenbasis. The polynomial (1-cX)^2 majorizes the indicator
+of X=0. Integrating and optimizing c=U/W proves the bound by G.
+If W=0 then X=0 almost everywhere. Phi'(H)=1/[2 sqrt(exp(H/2)-1)].
+This proves (2). At fixed mesh the marks are bounded Hilbert-Schmidt
+kernels and every sum used here is finite or absolutely convergent.
+The corresponding finite-sum inequalities are proved in
+UnifiedTheory/Clay/YangMills/WilsonAntipodalAction.lean.
+
+In particular (2) is exact in its estimate of the zero-frequency
+weight for a spectrum of transitions with one nonzero |z| besides
+zero. Additional Euclidean time readings can lower G by minimizing
+sum w P(X)^2 over higher degree real polynomials with P(0)=1.
+Degree d uses readings out to 2dk ticks from the midpoint, since
+cosh(jkz) is the j-th Chebyshev polynomial in cosh(kz). Only degrees
+whose times are available may be used. Exact identification of the
+atom from a fixed number of readings is not assumed.
+
+There is a check at every b>0 on the ordinary homogeneous transfer.
+Let U translate the spatial fields by half the spatial side in one
+direction. It is a self-adjoint unitary and commutes with K and K'.
+Set r=Tr(U K^m)/Z. The strictly positive Wilson kernel with a shifted
+closing seam gives r>0. The difference of the fundamental characters
+of a plaquette and its translate is a nonzero gauge-invariant odd
+vector, and injectivity gives positive thermal weight on that odd
+space. Thus r<1. Simultaneously diagonalizing the energy blocks,
+their coupling derivatives and U gives r'=m Cov_p(U_ii,d_i).
+Cauchy-Schwarz yields an independent lower check
+
+    |r'|/sqrt(1-r^2) <= m sqrt(sum p_i(d_i-u)^2) <= m sqrt(G).
+
+The ratio r is analytic and tends to one at b=0, so its derivative
+is nonzero except at isolated points at each fixed geometry. The
+centered seam observable itself is constant in Euclidean time;
+its covariance is 1-r^2 at every separation. Filtering genuinely
+removes moving transitions but must retain the stationary action
+response measured by this shifted Wilson partition.
+
+2. The minimum integrated response between two actual crossings
+
+Let H_n(b) use the matched geometry with clock n and spatial side
+2n. Fix any 0<h<=0.05, take even n>=4000, and let b_n be the first
+positive b such that H_n(b)=h. At b=0 the transfer has rank one;
+the known fixed-box large-b asymptotics make H_n arbitrarily large.
+Analyticity for b>0 and continuity at zero give a finite first
+crossing. The one-site dilation inequality in section 3 of
+ContinuousWilsonBoxDilationAndTheSingletThermalStressTest.txt is
+
+ H_(i+1)(b)<=H_i(b)(1+1/i)^(-[log(1/H_i(b))-2.9])
+
+throughout H_i<=0.05, with zero propagated separately. Set m=n+2,
+d=log(1/h)-2.9>0 and l_n=h(m/n)^(-d). Apply it twice at the same
+coupling. For every 0<=b<=b_n it gives H_m(b)<=l_n<h. Thus b_m>b_n.
+Let v_n be the last point in [b_n,b_m) where H_m=l_n. It exists by
+continuity. On J_n=[v_n,b_m], H_m stays between l_n and h. The
+fundamental theorem of calculus using (2) gives the crossing cost
+
+   integral_(J_n) m sqrt(G_m(b)) db >= L_n=Phi(h)-Phi(l_n)>0.    (4)
+
+This uses neither monotonicity in coupling nor a response estimate
+below the narrow interval of entropies [l_n,h]. In (4), m sqrt(G)
+can also be replaced by the smaller exact spectral response norm
+m sqrt(sum p_i(d_i-u)^2) from (3). It is G that is directly
+accessible via three real Euclidean separations.
+
+For fixed h, Taylor expansion near h gives a summable error:
+
+  L_n=v(h) log(m/n)+O_h(n^-2),
+  v(h)=h [log(1/h)-2.9]/[2 sqrt(exp(h/2)-1)].                    (5)
+
+For example h=0.0075 gives v(h)=0.12192238... . Summing (4)
+over even n from n0 to M-2 forces an integrated response of at least
+v(h) log(M/n0)-O_h(1) on disjoint coupling intervals. If the b_n
+have a finite limit then their lengths sum to a finite number, and
+sup_(J_n) m sqrt(G_m) must be unbounded. The same holds for the
+exact spectral response norm. Huge equal-time action fluctuations
+alone cannot account for a finite accumulation.
+
+3. Comparison to a specified physical matching trajectory
+
+Use the actual schedule b(a) in the same action normalization as K'.
+For a fixed physical time s>0 write t_n=b(s/n), assumed increasing
+along the even meshes in question. There is a version requiring
+action estimates ONLY along this one physical matching trajectory.
+If H_n0(t_n0)<=h and for each subsequent even n, m=n+2,
+
+ integral_(t_n)^(t_m) 1_{l_n<=H_m(b)<=h} m sqrt(G_m(b)) db < L_n,  (6a)
+
+then H_m(t_m)<h for every child mesh. Indeed, assuming H_n(t_n)<=h,
+the two fixed-coupling spatial steps put H_m(t_n)<=l_n. If the child
+first reaches h before or at t_m, there is a last visit to l_n before
+that hit. Integration of (2) on this subinterval contradicts (6a).
+One may drop the indicator for a stronger, entirely action-based test.
+This proof compares only the prescribed coupling steps. It requires
+no bound at the first crossing if that crossing is far from t_m.
+At fixed child mesh the coupling interval is a narrow physical-time
+corridor: s<=m a(b)<=s(1+2/n). Endpoints alone do not suffice.
+Even for a marginal running law, a strict bound in (6a) on ONE such
+trajectory is compatible with a nontrivial continuum transfer.
+
+The argument also works directly on a discrete RG trajectory. For
+any two matched even clocks n<m, use l=h(m/n)^(-d) and
+L=Phi(h)-Phi(l), iterating the fixed-coupling one-site inequality on
+the intermediate integers with no change in b. The same last-visit
+proof uses only the physical endpoints t_n,t_m and the finite-volume
+integral over their intervening couplings at fixed m. For a fixed
+scale factor m/n>1 and bounded bare increments it is enough to
+make m sqrt(G) smaller than L divided by the increment bound.
+The estimates are then required over the constant-factor corridor
+of physical lengths, with no differentiable mesh trajectory needed.
+
+There is an explicit coarse starting value for the ordinary Wilson
+transfer. At b_*=1/2000 the cube pressure defect of
+OnePhysicalCubePairAndTheWilsonMassGap.txt satisfies w(4)<=0.000576,
+w(2j)<=1339 w(j)^2 whenever w(j)<=1/1500, and H_j<=16 w(j)
+because H_j is the last nonnegative summand before its 1/16 weight
+in that cube's decomposition. Consequently
+
+ H_4096(b_*) <= (16/1339) [1339(0.000576)]^1024 < 10^(-110).      (6b)
+
+In particular the initial condition is certified at h=0.0075. If
+the UV matching is specified only at fine cutoffs, one may extend
+it monotonically to b(a_*)=b_* at a coarse cutoff and set s=4096a_*.
+Every coupling step from there to the specified fine trajectory
+is still charged in (6a). No extrapolation of the strong-coupling
+estimate to physical bare couplings is made in (6b).
+
+For comparison, a bound on the first crossings themselves also gives
+a global, stronger sufficient criterion. With Delta_n=t_(n+2)-t_n>0 put
+
+   k_n=L_n/Delta_n,
+   e_n=(1/k_n) integral_(J_n) (m sqrt(G_m(b))-k_n)_+ db.
+
+The integral in (4) is at most k_n times (b_m-b_n+e_n). Hence
+
+   b_M-t_M >= b_n0-t_n0 - sum_(n0<=n<M, n even) e_n.             (6)
+
+If the initial margin pays the sum of excesses, all these physical
+meshes stay below their first crossing. This gives H_M(t_M)<=h.
+Section 3 of the one-site dilation note then gives a lattice energy
+floor in physical units with limiting value at least d/s. Passing to
+the continuum requires the source convergence and vacuum-sector
+identification used by the rectangular criterion. This condition
+allows arbitrary isolated overshoots whose integrated cost is paid.
+
+There is a restriction on possible improvements. Suppose
+b(a)/log(1/a)->c>0 and the matching construction has a nonvacuum
+finite-energy continuum state, with the source convergence required
+above for each fixed s. Then
+
+            limsup_(even n) sup_(J_n) m sqrt(G_m) >= v(h)/c.      (7)
+
+Indeed a strict smaller eventual bound k<v(h)/c would give
+b_M>= [v(h)/k] log M-O(1) by (4)-(5), enough to put the physical
+mesh below the crossing for EVERY fixed s>0. The continuum lower
+bound d/s at every s would exclude every finite positive energy.
+For this argument the nonvacuum state is required to have positive
+spectral weight in a bounded subinterval of (0,infinity). The same
+restriction holds for the exact spectral response norm. Achieving
+only the critical leading logarithm, on the other hand, leaves
+the offset and any subleading logarithms unresolved. Equation (6)
+keeps the actual trajectory and avoids assuming a subleading law or
+interchanging bare-coupling conventions.
+
+4. A directional entropy that was discarded in the dilation estimate
+
+For integer rectangle lengths with clock t and an old side qt, enlarge
+that side to sqt, with s>=1, keeping the other lengths fixed. Use
+fractional powers only on fixed positive transfers. For the state
+rho of any selected clock write R_v(rho)=-log Tr rho^v. Exactly,
+
+ R_q(rho_new,time)=R_(sq)(rho_old,time)-q R_s(rho_old,side).       (8)
+
+On the side transfer, log Z(t,new)=s log Z(t,old)-R_s(rho_old,side).
+In the clock-qt partition, permutation of the changed side and the
+time axis gives Z(qt,new)=Z(sqt,old). These identities prove (8).
+Thus the omitted correction in the earlier spatial upper bound is a
+genuine nonnegative entropy on the OLD side transfer. It can be kept
+to improve the lower cost in (4) when directional entropies are
+controlled on actual intermediate boxes.
+
+5. A polynomial plaquette bound would suffice on the physical trajectory
+
+In the ordinary positive Wilson measure the one-tick action insertion
+is the sum of the three forward temporal plaquettes per site plus
+the two half-weights of the three spatial orientations. Its nonnegative
+weights have total 6(2m)^3=48 m^3. Suppose that on the matched step at
+physical time s every pair of plaquette prices in opposite one-tick
+insertions obeys
+
+        |Cov_b(s_p,s_q)| <= epsilon(s)/m^8,    t_n<=b<=t_(n+2).    (9)
+
+Then C_0<=2304 epsilon(s)/m^2 and m sqrt(G)<=48 sqrt(epsilon(s)).
+In fact only the signed sum over translations and orientations is
+needed: for the six-orientation one-site mark A(x,t) with the same
+half-weights, m^2 C_0=8m^5 sum_x Cov(A(0,0),A(x,m/2)). The absolute
+pointwise version (9) makes the dimensional requirement explicit.
+
+Assume a regular matching schedule in the explicit sense
+t_(n+2)-t_n<=c_+ log((n+2)/n). Fix h, say h=0.0075. Uniformly for
+n>=n0, L_n/log((n+2)/n) tends to v(h) as n0 increases. Choose
+n0=4 times a power of two, b(a_*)=1/2000 and s=n0 a_*. If (9)
+holds for this choice and 48 c_+ sqrt(epsilon(s)) is below that
+infimum, (6b) and its larger-n0 version start the induction, and
+(6a) proves the matched entropy bound on all even meshes. In
+particular a bound (9) with epsilon(s)->0 along these choices is
+sufficient. A power faster than eight is unnecessary: even a
+logarithmic gain in physical s in the coefficient suffices. For
+example, in fixed reference length units a bound
+C a(b)^8/(1+a(b) d)^(8+eta), eta>0, on the indicated pairs
+uniformly through the interpolation implies epsilon(s)=O(s^-eta).
+Indeed d>=m/2-2, and a(b)m is between s and s(1+2/n).
+
+One full coupling interval can be checked analytically in the
+original Wilson measure. For 0<=b<=b0 and q=min(18 tanh(b0),9b0)<1 the
+single-link Dobrushin matrix has row sums <=q (see also
+SwarmWilsonSourceClosure.txt). Each link belongs to six plaquettes.
+Changing one of the other links gives log-density oscillation <=4b
+per common plaquette; the total variation influence is <=tanh(b)
+per incidence, with 18 incidences. For the sharper bound use the
+unit-quaternion conditional with density proportional to exp(h.X)
+on S^3. Its mean has length A(r)=I_2(r)/I_1(r), r=|h|. The transverse
+variance is A/r=1/[4+r I_3(r)/I_2(r)] by the Bessel recurrence.
+The last ratio is increasing: it is the tilted mean of x for density
+proportional to exp(rx)(1-x^2)^(3/2) on [-1,1], whose derivative is
+a variance. Thus A/r decreases and the longitudinal variance A'
+is <=A/r<=1/4, also at r=0 by continuity. Along a field change v
+the TV speed is E|v.(X-EX)|/2<=|v|/4. One changed staple shifts h
+by at most 2b, bounding the row sum by 9b. Holding the four links of the
+second plaquette fixed and comparing any two such boundaries, the
+disagreement influence on each link of the first plaquette is
+bounded by sum_(j>=D) q^j, where D is their link-graph distance.
+This follows by coupling conditional single-link resamplings, or
+by the finite-volume Dobrushin comparison series. Each of the four
+links can change a plaquette price by at most two. The conditional
+mean of that price thus has oscillation <=8q^D/(1-q). The other
+price has range two. The range-product covariance inequality gives
+|Cov(s_p,s_q)|<=4q^D/(1-q). In the two opposite one-tick marks
+D>=m/2-2, as a common plaquette changes the time coordinate of the
+base of a link by at most one. At all b<=b0 it follows from (2)
+and H_m(0)=0 that
+
+  Phi(H_m(b)) <= 96 b0 m^4 q^(m/4-1)/sqrt(1-q).                  (10)
+
+One may integrate from positive b and pass to zero by continuity.
+For instance b0=1/18 gives q<=1/2. At m>=4096 the right hand side
+is below 10^-280 (it decreases thereafter), uniformly over this
+whole interval. This proves a starting entropy well below h directly
+up to b=1/18, a larger interval than (6b). It remains a finite
+coupling range. The Dobrushin comparison used here loses contraction
+as b increases.
+
+Pillar 56 and section 1 of UnconditionedWallReadoutsAndThermalWork.txt
+take the mesh limit at fixed lattice separation d before sending d
+large. Equation (9) uses d of order m at finite cutoff and includes
+the growing spatial sums. A pointwise continuum limit at each fixed
+d, or a bulk pressure estimate per site, does not imply it. The open
+estimate in (6a) or (9) is on the remaining original Wilson coupling
+trajectory. The passage to a nontrivial continuum theory remains
+subject to the source-convergence assumptions in section 3.
+
+6. A fourth moment test with all spatial cancellations retained
+
+Let V=(2m)^3, gamma(d)=Cov(A_0,A_d) for the whole one-tick actions
+on one periodic Wilson box, and chi_j=V^(-1) sum_d cos(2 pi j d/m)
+gamma(d). These are susceptibilities to time-modulated changes of
+the same bare coupling; j=0 is the uniform change. For 1<=d<m
+the positive transfer representation of (1) gives
+gamma(d)>=gamma(m/2)=C_0>=0. With d_* the shorter circular distance
+to zero, define
+
+    J=(10 chi_0-15 chi_1+6 chi_2-chi_3)/4.
+
+The identity (1-cos x)^3=(10-15 cos x+6 cos(2x)-cos(3x))/4
+gives J=V^(-1) sum_d (1-cos(2 pi d/m))^3 gamma(d). The weight
+vanishes at d=0. Its sum is 5m/2 for m>=8. Consequently
+
+        m^2 G <= m^2 C_0 <= (16/5) m^4 J.                       (11)
+
+The displayed combination cancels constant, quadratic and quartic
+polynomials in the frequency 2 pi j/m exactly. This includes the
+equal-time variance. A nonzero-frequency susceptibility by itself
+would miss the stationary atom in section 1.
+
+A sufficient physical input is uniform boundedness by L of
+V^(-1) sum_(d!=0) d_*^4 gamma(d), together with uniform decay to
+zero of its portion with a(b)d_*>=R as R tends to infinity, say
+by eta(R), on the matching boxes. Indeed, 1-cos x<=x^2/2 gives
+
+      m^4 J <= 8 pi^6 [(R/s)^2 L + eta(R)].
+
+For the short-distance part use d_*/m<=R/s, and on the tail
+d_*/m<=1. Choosing R and then s large makes the right side of
+(11) small enough for (6a) under the regular matching assumption.
+This proof permits cancellations across all plaquette orientations
+and spatial displacements. It needs no separate pointwise estimate
+as in (9).
+
+In infinite-volume continuum spectral notation, a scalar trace
+field with invariant mass-squared measure rho(dz) has spatially
+integrated positive-time vacuum correlator proportional to
+int exp(-t sqrt(z)) rho(dz)/sqrt(z). Its fourth time moment probes
+int rho(dz)/z^3 by direct integration. Section 2 of
+PhysicalStressTraceInverseSixthMoment.txt bounds the IR integral
+with z^(-2). It leaves one further inverse power and the finite-period
+matching of the *bare action* unresolved. The trace-anomaly fourth
+moment in Prochazka and Zwicky, Phys. Rev. D 96 (2017), 045011,
+concerns specified continuum RG flows and contains no such uniform
+Wilson lattice estimate (https://doi.org/10.1103/PhysRevD.96.045011).

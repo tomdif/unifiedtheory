@@ -1,0 +1,269 @@
+VACUUM-SUBTRACTED WILSON PRESSURE AND INFRARED STATE COUNTING
+
+18 November 2026. Exact finite-regulator identities, a quantitative
+massless gauge benchmark, and a testable state-packing obligation.
+No thermodynamic mass gap is proved.
+
+1. THE REQUIRED PRESSURE ACCURACY IS ORDER a^4
+
+At spatial side L=N_s a, let K_a be the original physical Wilson
+transfer, lambda_a its Perron eigenvalue, and H_a=-log(K_a/lambda_a)/a.
+For tau=N_t a define
+
+ Z_a(tau,L)=Tr K_a^(N_t),
+ p_a(tau,L)=log Z_a(tau,L)/(N_t N_s^3),
+ p_a(infinity,L)=log(lambda_a)/N_s^3.
+
+For periods where the trace exists, the EXACT identity is
+
+ [p_a(tau,L)-p_a(infinity,L)]/a^4
+       =log Tr exp(-tau H_a)/(tau L^3).                            (1)
+
+Any coupling-dependent scalar normalization per step cancels here.
+The vacuum subtraction must use the same spatial volume and the
+same original transfer. A separate leading pressure approximation
+for each term does not supply their difference to order a^4.
+
+For beta~c_G log(1/a), c_G=11/(3pi^2), this accuracy is exponentially
+small in beta, beyond every fixed inverse power. The current pressure
+remainder in SU2WeakCouplingPressureAndHarmonicRemoval.txt and its
+rectangular-cover uses is polynomial in 1/beta. Multiplying that
+uncertainty by a^(-4) does not yield a finite physical thermal bound.
+This remains so after arbitrarily many fixed perturbative orders.
+Specifically, that note's section 2 proves an O(beta^(-1/60)log beta)
+bare-pressure remainder on large cubes. The selected running-coupling
+coefficient above is justified in PhysicalWindowConditionalScreening.txt
+section 5; only its asymptotic is used, not an exact cutoff identity.
+
+A vacuum-shift-free observable can instead use three periods:
+
+ Theta_a(tau,L)=log[Z_a(tau,L)Z_a(3tau,L)/Z_a(2tau,L)^2]>=0.       (2)
+
+With F(tau)=log Tr exp(-tau H_a),
+Theta=F(tau)+F(3tau)-2F(2tau). Its exact integral representation is
+
+ Theta=int_(tau)^(3tau) [tau-|v-2tau|] Var_v(H_a) dv.
+
+This keeps every finite-temperature weight and cancels the extensive
+vacuum energy. It is a genuinely measurable thermal quantity, but
+positivity supplies no positive exponential decay rate in tau.
+The existing full-spectrum version is analyzed in
+ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt and
+WilsonThermalResponseVariationalDefect.txt. Bounds only on finitely
+many local coupling susceptibilities do not bound the full (2).
+
+2. A NEUTRAL GAUGE BENCHMARK AT THE SAME LEADING BULK PRESSURE
+
+For three independent noncompact Maxwell colors there are six physical
+transverse oscillator polarizations. At fixed spatial torus L, omit
+the finite harmonic zero-mode sector to define the ordinary oscillator
+vacuum trace. Its exactly vacuum-normalized partition function is
+
+ log Z_Max(tau,L)
+   =-6 sum_(k in (2pi/L)Z^3, k!=0) log(1-exp(-tau |k|)).           (3)
+
+First take L to infinity at fixed tau. Expanding the logarithm and
+integrating each positive term gives
+
+ lim L^(-3)log Z_Max(tau,L)=pi^2/(15 tau^3),
+                         p_Max(tau)=pi^2/(15 tau^4).              (4)
+
+For detail, int_0^infinity k^2 exp(-j tau k)dk=2/(j tau)^3 and
+sum j^(-4)=pi^4/90, with radial measure 1/(2pi^2).
+
+Restricting to the charge-conjugation-even observable sector removes
+the one-photon contribution but does not change this pressure. Its
+partition is Z_even=(Z_Max+Z_twist)/2, where each oscillator contributes
+1/(1+exp(-tau |k|)) to the positive Z_twist. Thus
+
+          Z_Max/2<=Z_even<=Z_Max,
+
+so its logarithmic pressure differs by at most log(2)/(tau L^3).
+The sector is gauge invariant, neutral, and gapless through multiphoton
+states. No assumption of an isolated massless neutral one-particle pole
+is needed for this example.
+
+One can instead impose the GLOBAL SU(2) color-singlet restriction
+without changing the answer. This is still a free three-color theory,
+not the interacting local SU(2) Wilson law. If Ad(g) has eigenvalues
+1,exp(i theta),exp(-i theta), the exact group-projected oscillator trace is
+
+ Z_sing=int_SU2 dg product_(k!=0, two polarizations)
+                         det[I-q_k Ad(g)]^(-1),
+                    q_k=exp(-tau |k|).
+
+Every integrand is positive. Relative to Z_Max its integrand is
+
+ product_(k,pol) (1-q_k)^2/[1-2q_k cos(theta)+q_k^2]
+                   >=exp(-theta^2 S),
+ S=2 sum_(k!=0) q_k/(1-q_k)^2 <= C(L/tau)^3.
+
+For the last bound, with alpha=2pi tau/L, expand the quotient as
+sum_(j>=1) j exp(-j alpha |n|), use
+sum_(n in Z^3, n!=0) exp(-x|n|)<=C x^(-3) for all x>0,
+and sum j^(-2). A group cap theta<=(1+S)^(-1/2) has Haar mass at
+least c(1+S)^(-3/2). Hence
+
+ c[1+C(L/tau)^3]^(-3/2) Z_Max <= Z_sing <= Z_Max.                 (4a)
+
+Its logarithmic trace loss is at most C+(3/2)log[1+C(L/tau)^3],
+subextensive at fixed tau. Thus the singlet pressure is also (4).
+The one-photon sector is absent, while color-contracted two-photon
+wave packets have masses and energies arbitrarily close to zero.
+
+The bulk Gaussian four-dimensional gauge-action rank is three per
+color per site after removing gauge directions. Consequently its
+leading bare beta dependence per site is also -(9/2)log beta, the
+same local Gaussian coefficient as the Wilson pressure. On a finite
+periodic lattice, gauge and harmonic zero modes add subextensive rank
+corrections; their normalizations must NOT be used as a substitute
+for the canonical vacuum subtraction in (3). The comparison here
+concerns the leading bulk coefficient, not equality of the two raw
+regulated partition functions.
+
+The massless contribution (4) appears on the left of (1) only as
+a^4 pi^2/(15 tau^4). It lies below the existing Wilson error budget.
+For this benchmark, after the spatial thermodynamic limit,
+
+              Theta_Max(tau,L)/L^3 ->85pi^2/(1620 tau^3).          (5)
+
+The factor is 1+1/27-2/8=85/108 applied to (4)'s log partition.
+An exponential physical low-temperature estimate would discriminate
+this benchmark immediately; the available bare pressure asymptotics
+do not provide it.
+
+3. AN EXACT FINITE-SOURCE STATE-COUNT LOWER BOUND
+
+There is a useful inequality which can be tested with actual source
+Grams. At one finite cutoff choose linearly independent physical
+vectors v_1,...,v_n and let
+
+ G_ij=<v_i,v_j>,       F_ij(tau)=<v_i,exp(-tau H_a)v_j>.
+
+Orthogonalizing their span gives exactly
+
+                Tr exp(-tau H_a)>=Tr(G^(-1)F(tau)).              (6)
+
+If every v_i is vacuum-orthogonal, the left side can be replaced by
+Tr exp(-tau H_a)-1. If G has a kernel, restrict to its range and
+use its pseudoinverse there. The right side is independent of the
+coefficient basis. Formula (6) requires neither an assumed density
+of particles nor a sign condition on individual source coefficients.
+
+For orthonormal v_i of mean energy at most E_i, spectral Jensen gives
+the simpler bound Tr exp(-tau H_a)>=sum_i exp(-tau E_i). It is the
+orthogonality or the full Gram inverse that matters; counting a large
+list of mutually correlated local words is not state counting.
+
+At finite spatial cutoff the operator and its Perron normalization
+are unambiguous. Transferring (6) into the ordered continuum source
+construction additionally requires control of these actual Grams and
+their smallest nonzero eigenvalues, with the same vacuum subtraction.
+Weak convergence for each fixed source does not control a matrix
+whose size grows proportionally to the physical volume. Nor is a
+finite-temperature energy DIFFERENCE automatically a finite-volume
+excitation energy above the Perron vacuum.
+
+4. WHAT A GAPLESS SPECTRUM WOULD NEED TO FORCE AN EXTENSIVE PRESSURE
+
+Locality, spacelike clustering and dense local sources give spectral
+additivity and arbitrarily large finite families of translated packets.
+They do not by themselves give a volume-uniform Gram bound for every
+product of a positive density of packets. Clustering for each fixed
+number of insertions permits a separation scale depending on that
+number. That is insufficient for a lower bound proportional to L^3.
+
+A precise sufficient packing receipt is the following. For every
+available excitation energy epsilon>0, find a finite physical length
+R_epsilon, independent of the total volume, and 2^n orthonormal states
+indexed by subsets S of n disjoint cells, with n>=c L^3/R_epsilon^3,
+such that their mean energies are at most |S| epsilon. Then Jensen
+and (6) give
+
+ Tr exp(-tau H)>= (1+exp(-tau epsilon))^n,
+ p(tau)>= c/[tau R_epsilon^3] log(1+exp(-tau epsilon)).            (7)
+
+If this holds for arbitrarily small epsilon, then the low-temperature
+logarithmic pressure decay rate is zero, assuming the thermodynamic
+pressure is finite at one positive temperature (and consequently
+bounded above at lower temperatures). Any upper bound with a
+strictly positive rate would contradict it, regardless of how large
+the fixed R_epsilon becomes as epsilon decreases. This is a concrete
+many-source dynamical estimate, not a consequence of merely adding
+points in the energy-momentum spectrum.
+
+No such uniform packing receipt, or physical exponentially small
+upper pressure bound, is supplied by the currently inspected Wilson
+pressure estimates. Local phase-space compactness or nuclearity alone
+is not an exponential low-temperature upper bound: massless Maxwell
+already obeys customary local phase-space bounds while retaining (4).
+It does not contradict a finite-dimensional approximation estimate
+that its low-energy space in infinite volume contains infinitely many
+spatially translated states.
+
+5. ORDER OF LIMITS AND THE VACUUM SECTOR
+
+Even in the benchmark, finite L and the infinite-volume pressure are
+different questions. At fixed L the even-photon trace has a first
+excitation 4pi/L and an exponential low-temperature asymptotic. That
+threshold tends to zero as L grows. On a matched sequence tau=L,
+all oscillator weights in (3) are functions of 2pi|n| independent
+of L; the normalized log partition is a nonzero constant before
+division by tau L^3. The physical pressure is then proportional to
+L^(-4). One cannot infer a common physical gap from exponential
+decay at each fixed spatial cutoff or volume.
+
+Conversely, a nearly degenerate finite-volume vacuum multiplet can
+make the first periodic-box eigenvalue small even if a selected pure
+phase is massive. A proposed finite-volume trace criterion must
+specify which zero-energy/vacuum sector is removed and how that
+sector passes to the selected phase. Bulk pressure ignores a finite
+vacuum degeneracy, whereas a ground-state trace subtraction by one
+does not. The construction's mesh-first and then large-period source
+limits do not automatically provide interchange with a low-temperature
+limit of these global traces.
+
+6. THE NEUTRAL BENCHMARK SATURATES THE RESONANT MATCHING MASS
+
+Section 6 of AntipodalWilsonSourcesAndFalseRestHoles.txt proves a
+sharp original-Wilson fourth-copy source bound in terms of the maximum
+thermally weighted matching of a near-resonant transition graph. That
+counting target can be tested explicitly in the global-color-singlet
+Maxwell benchmark, retaining its full thermal distribution.
+
+Fix one transverse polarization and opposite nonzero momenta k,-k.
+On the singlet Fock space let
+
+ Q^*=sum_(c=1)^3 a^*_(k,c) a^*_(-k,c).
+
+It preserves global color singlets and total momentum, and raises
+energy by exactly 2|k|. It is injective on every finite-energy
+eigenspace: in the Bargmann representation it multiplies by the
+nonzero polynomial sum_c z_(k,c)z_(-k,c), which has no zero divisor.
+Every joint energy-momentum eigenspace is finite dimensional on a
+fixed spatial torus with the zero modes omitted. Consequently
+
+ dim H_(E,p) <= dim H_(E+2|k|,p).
+
+Choose injections of basis indices in these blocks. Distinct source
+energy-momentum blocks have distinct target blocks, so this produces
+a matching of ALL remote indices with the same energy increment and
+zero momentum increment. Its supremum over finite matched subsets
+has thermal mass exactly one at every positive inverse temperature.
+
+For any fixed proposed rest mass M>0, choose k=(2pi n/L,0,0) with
+2|k| tending to M as L increases. For every fixed positive clock
+tolerance eta, all these matched transitions eventually lie in
+G_eta, for any finite collection of spatial displacement tests.
+Therefore p_*(G_eta)=1 on all sufficiently large tori. This holds
+in the global-singlet sector, despite removal of one-photon states.
+It does not assert that the same raising operator or matching exists
+in interacting Wilson theory.
+
+Thus the sharp matching criterion is a genuine discriminator of this
+neutral massless theory; bulk Gaussian pressure and singlet projection
+cannot force its thermal mass to vanish. The concrete Wilson targets
+are (1) to physical a^4 precision, (6)-(7) with growing source families,
+or the weighted resonant rank estimate in the cited matching note.
+None has been closed here. No formal sources, verification reports
+or shared index were changed.

@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonMesoscopicChecks
+
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.closed_curl
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.rotation_from_chord
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.projected_path
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.zero_sum_subtract
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.overlap_difference
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.scaled_derivative
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.recovery_product
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.split_affine
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.orthogonal_remainder
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.trace_squeeze
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.complement_bound
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.frame_defect
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.mean_block
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.energy_combine
+#print axioms UnifiedTheory.Audit.WilsonMesoscopicChecks.count_squeeze

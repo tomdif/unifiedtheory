@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonPowerInductionBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPowerInductionBounds.odd_link_parity
+#print axioms UnifiedTheory.Audit.WilsonPowerInductionBounds.color_forbidden
+#print axioms UnifiedTheory.Audit.WilsonPowerInductionBounds.price_two
+#print axioms UnifiedTheory.Audit.WilsonPowerInductionBounds.quadratic_force
+#print axioms UnifiedTheory.Audit.WilsonPowerInductionBounds.scale_count
+#print axioms UnifiedTheory.Audit.WilsonPowerInductionBounds.gain_one
+#print axioms UnifiedTheory.Audit.WilsonPowerInductionBounds.gain_two
+#print axioms UnifiedTheory.Audit.WilsonPowerInductionBounds.m_column
+#print axioms UnifiedTheory.Audit.WilsonPowerInductionBounds.longitudinal_mass
+#print axioms UnifiedTheory.Audit.WilsonPowerInductionBounds.scalar_price

@@ -1,0 +1,313 @@
+VOLUME-UNIFORM REMAINDER FOR THE AUXILIARY INVARIANT GAP
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical argument, not a Lean-verified theorem. Construction stays granted.
+
+FOLLOW-UP: CouplingTransportContinuation.txt uses an energy-weighted
+version of this Fourier norm to construct gauge-equivariant coupling
+transport, with uniform Hessian and spatial-locality bounds for
+|beta|<1/144. It does not extend the band expansion below beyond its
+stated radius, or supply continuation to the required weak couplings.
+
+RESULT AND SCOPE
+Use the actual four-dimensional SU2 Wilson measure on an even N^4 torus,
+N>=6, with the unit-S3 metric on each link. Write
+
+ W_p=Re H_p=(1/2)Tr U_p, V=sum_p W_p,
+ mu_beta=Z_beta^-1 exp(beta V)mu_0,
+ A_beta=H0+beta B, H0=-Delta, B=-Gamma(V,.).
+
+Let alpha_N(beta) be the first positive gauge-invariant eigenvalue of
+this auxiliary configuration-space generator. Set rho=1/1056. Then,
+uniformly in the indicated volumes, for real 0<=beta<rho,
+
+ |alpha_N(beta)-[12-(122/35)beta^2]|
+ <= (18/11)(1056 beta)^4/[1-(1056 beta)^2].                 (1)
+
+For 0<=beta<=rho/2=1/2112 this implies alpha_N(beta)>11.86.
+In particular, for a gauge-invariant F centered in the actual mu_beta,
+
+ 0 <= <F,exp(-t A_beta)F>_beta
+   <= exp(-11.86 t)||F||_beta^2, t>=0.                    (2)
+
+Equation (2) is AUXILIARY heat decay, not physical imaginary-time decay.
+This improves the earlier O_N(beta^4) remainder to a uniform estimate
+only in this very small strong-coupling interval. It does not enlarge
+the previously obtained positive-gap coupling window, reach beta>=1,
+or supply a continuum mass-gap certificate.
+
+1. A FOURIER NORM THAT DOES NOT COUNT THE TOTAL NUMBER OF LINKS
+On the compact product group G=SU2^E, use irreducible unitary product
+representations pi, and write
+
+ f(U)=sum_pi Tr(F_pi pi(U)), ||f||_A=sum_pi ||F_pi||_trace.
+
+Here F_pi absorbs the usual dimension factor in Fourier inversion.
+This space is complete, embeds contractively in continuous functions,
+and satisfies ||fg||_A<=||f||_A||g||_A. A proof with constant exactly1:
+for two single representation blocks, form F_pi tensor G_sigma;
+decompose pi tensor sigma unitarily into irreducible isotypic blocks;
+discard off-diagonal blocks; trace over the multiplicity spaces; and
+combine equal irreducibles. Pinching is trace-norm contractive. Partial
+trace is trace-norm contractive too, by duality with X -> X tensor I,
+which preserves operator norm. Triangle inequality and
+||F tensor G||_trace=||F||_trace||G||_trace prove the claim. Extend by
+absolute summation. A unit matrix coefficient has A norm at most1.
+
+Every smooth function on this finite-dimensional compact group belongs
+to A. Indeed, Cauchy--Schwarz bounds the A norm by a sufficiently high
+Sobolev norm times [sum_pi d_pi^2(1+E_pi)^(-s)]^(1/2), finite for
+s>dim(G)/2. This membership assertion need not have uniform constants.
+We restrict to the closed gauge-invariant subspace. Gauge action mixes
+coefficients inside each product-representation block, so projection
+onto any union of such blocks preserves gauge invariance.
+
+For spins j_e on the links, the Haar energy of a block is
+E_pi=sum_e 4j_e(j_e+1). Each unit-S3 invariant derivative D_e^a has
+matrix operator norm 2j_e on that block. There are three colors a.
+
+A normalized plaquette trace is a sum of sixteen products of four
+fundamental matrix coefficients with coefficients1/2. Inverses are
+conjugate coefficients with interchanged indices. Therefore
+
+ ||W_p||_A<=8, ||D_e^a W_p||_A<=8 for e incident on p.
+
+There are six plaquettes through a link, so ||D_e^a V||_A<=48.
+For a single input block, submultiplicativity gives
+
+ ||B f_pi||_A <=288(sum_e j_e)||f_pi||_A
+              <=48 E_pi ||f_pi||_A,                       (3)
+
+since 4j(j+1)>=6j for each nonzero half-integer j. This estimate
+depends on the excitation's representation content, not total volume.
+B itself is unbounded on A; none of the steps below treats it as bounded.
+
+Background for this standard norm: Michael Taylor, Lectures on Banach
+Algebras, Appendix E, defines the trace-class Fourier norm and records
+C-infinity(G) subset A(G). The constant-one multiplication argument
+needed here is supplied above, rather than assumed from that appendix.
+https://mtaylor.web.unc.edu/wp-content/uploads/sites/16915/2018/04/banalg.pdf
+
+2. HAAR BAND ISOLATION AND TWO BOUNDED COMPOSITIONS
+The first nonconstant gauge-invariant Haar energy is12, with basis
+X_p=2W_p. A spin-network support has no degree-one vertex and therefore
+contains a cycle of at least four edges. Equality in the energy bound
+requires a four-edge square with fundamental spins. Its intertwiner
+is unique; N>=6 excludes four-link winding loops. The X_p are Haar
+orthonormal. Let P project onto their span and Q=I-P, retaining vacuum
+in Q. A four-edge nonfundamental support has energy at least32.
+A five-edge support of minimum degree two cannot occur on this simple
+bipartite lattice: it would contain a four-cycle and a spare edge that
+cannot have both endpoints on that cycle without repeating an edge.
+There are no odd cycles. All other supports have at least six edges.
+Thus all remaining positive Haar energies are at least18.
+
+Set R=Q(H0-12)^(-1)Q; ||R||_A<=1/6. Spectral projections are
+contractive in A because they simply discard whole representation blocks.
+The energy-zero denominator of R is -12, and is not omitted.
+
+Multiplication by a plaquette coefficient or its derivative changes
+spins only on its four edges, with j'_e in j_e plus/minus1/2.
+For every possible input/output energy pair in B,
+
+ E <=2E'+12.                                             (4)
+
+For a changed edge this follows from
+2[4j'(j'+1)]+3-4(j'+1/2)(j'+3/2)=4(j')^2>=0;
+unchanged edges require no additive allowance. Derivatives preserve
+the input block. Equation (4) remains true when a recoupling channel
+vanishes, since it only bounds allowed nonzero channels.
+
+For Q output, E'=0 or E'>=18. Consequently
+E/|E'-12|<=8. For P output, E'=12 implies E<=36.
+Apply (3) block by block before summing the output trace norms to get
+
+ ||R B||_A<=384, ||P B||_A<=1728.                         (5)
+
+Both compositions have unique bounded extensions from finite Fourier
+sums. The energy-zero input is harmless because B annihilates constants.
+
+3. CONSTRUCT THE ENTIRE FIRST BAND BY A CONTRACTION
+Seek an embedding Omega=P+X of P-space with P X=0, and an effective
+matrix E_beta on P-space satisfying A_beta Omega=Omega E_beta.
+All operator norms in this section are induced by A. Center parity
+gives P B P=0. The P equation and Q equation are respectively
+
+ E_beta=12P+beta P B X,
+ X=-beta R B(P+X)+beta R X P B X.                         (6)
+
+The vacuum is allowed in X. The fixed point equation is on bounded
+operators X:P A -> Q A, not on arbitrary unbounded operators.
+On the closed unit ball, the right side has norm at most
+
+ |beta|[384(1+1)+(1/6)1728]=1056|beta|,
+
+and Lipschitz constant at most |beta|(384+2*288)=960|beta|.
+For |beta|<=rho=1/1056 it maps the ball to itself and contracts by
+at most10/11. Picard iteration gives a unique fixed point in the ball,
+holomorphic for |beta|<rho and continuous on the closed disc. Moreover,
+
+ ||E_beta-12P||_A<=1728rho=18/11.                        (7)
+
+Domain justification: bounded RB and PB are defined by Fourier limits.
+Multiplying the Q equation by H0-12 is legitimate distributionally,
+as is applying B to a continuous A-function. Thus the finitely many
+columns of Omega obey A_beta Omega=Omega E_beta as distributions.
+For each fixed lattice this is a strongly elliptic system with smooth
+coefficients and finite-dimensional zero-order coupling. Elliptic
+regularity bootstraps its continuous columns to smooth columns.
+They therefore lie in the actual operator domain. P Omega=P ensures
+linear independence. No volume-uniform regularity constant is used.
+
+4. EVENNESS AND A UNIFORM CONVERSION TO HILBERT MATRIX NORM
+For even N the central link field
+z_(x,mu)=(-1)^[sum_(nu<mu)x_nu] flips every plaquette sign.
+Its pullback C is an A-isometry, C A_beta C=A_-beta, and C|P=-I.
+The map -C Omega_beta is a graph embedding with P component I for
+A_-beta and satisfies the same unit-ball fixed point equation.
+Uniqueness gives Omega_-beta=-C Omega_beta and E_-beta=E_beta.
+
+Translations and coordinate permutations act transitively on all
+elementary plaquettes and commute with the construction. They send
+X_p to X_q without signs (orientation reversal leaves the SU2 trace
+unchanged). Thus E_beta commutes with a transitive permutation group.
+The X_p belong to distinct product-representation blocks, with a
+common A norm kappa. Hence
+
+ ||sum_p a_p X_p||_A=kappa sum_p |a_p|.
+
+On P-space the induced A matrix norm is exactly the maximum absolute
+column sum. Transitive equivariance makes all absolute row sums equal
+and all absolute column sums equal. Their totals agree, so these two
+common sums agree. The matrix Schur bound therefore gives
+
+ ||T||_2 <=sqrt(||T||_1||T||_infinity)=||T||_1=||T||_A    (8)
+
+for every equivariant T. This applies to E_beta, its Taylor
+coefficients, and its remainder, including complex beta. There is no
+factor involving the number M=6N^4 of plaquettes.
+
+5. THE TAYLOR COEFFICIENT AND UNIFORM REMAINDER
+The exact calculation in ExactGapInitialCurvature.txt gives
+
+ K=(-122/35)I+(3/28)L_adj,                               (9)
+
+where L_adj is the connected20-regular plaquette adjacency Laplacian.
+It is also the second coefficient of (6): K=-P B R B P.
+Indeed, changing between the two analytic identifications of the
+same eigenspace conjugates their matrices by S_beta with S_0=I.
+The zeroth coefficient is12I and the first is0, so their second
+coefficients agree. Alternatively the local Haar channels in the
+earlier note evaluate -P B R B P directly.
+
+For clarity, the direct computation avoids the change of identification.
+For Haar eigenvectors u,v, integration by parts gives
+<u,Bv>=-(12+E_v-E_u)<u,Vv>/2. Thus a channel of energy E in
+X_p X_r contributes to -P B R B P with scalar weight
+
+ c(E)=-E(24-E)/[16(E-12)].
+
+The vacuum has c(0)=0 because B annihilates constants; the disjoint
+channel has c(24)=0. The same-face spin1 channel contributes
+c(32)=4/5. An adjacent pair contributes
+c(18)/4+3c(26)/4=-9/32+39/224=-3/28.
+Paired-face parity from the previous note then gives diagonal
+4/5-20*(3/28)=-47/35, adjacent off-diagonal -3/28, and all other
+entries zero. This verifies (9) directly in the present graph basis.
+
+Write E_beta=12I+sum_(n>=1) beta^(2n) K_(2n), with K_2=K.
+Cauchy's coefficient estimate from (7), followed by (8), gives
+
+ ||E_beta-12I-beta^2 K||_2
+ <= (18/11)(|beta|/rho)^4/[1-(|beta|/rho)^2].             (10)
+
+One may first use a circle of radius r<rho and let r increase to rho;
+no analyticity outside the closed disc is asserted.
+
+6. EXCLUDE AN UNSEEN LOWER BAND
+For real beta, A_beta is nonnegative self-adjoint in L2(mu_beta),
+has compact resolvent at each finite lattice, and has only constants
+in its kernel. Its eigenfunctions are smooth, hence belong to A.
+For an eigenfunction F with lambda>0 set f=F-E_0F and Q0=I-P_vacuum.
+Then Q0 A_beta f=lambda f. If lambda is not a positive Haar energy,
+put g=(H0-lambda)f and use (3) to obtain
+
+ g=-beta Q0 B(H0-lambda)^(-1)g,
+ ||Q0 B(H0-lambda)^(-1)||_A
+ <=48 sup_(E positive invariant Haar energy) E/|E-lambda|.
+
+Consequently every positive eigenvalue lies in the union over such E
+of [(1-48|beta|)E,(1+48|beta|)E], for 48|beta|<1. The case lambda=E
+already belongs to this union. This uses no Gibbs/Haar norm comparison.
+
+At |beta|<=rho, 48rho=1/22. The E=12 interval ends at138/11;
+all E>=18 intervals begin at or above189/11. In particular15 is
+never an eigenvalue. Fixed-volume self-adjoint spectral continuity
+(use the smooth fixed-Haar conjugate operator) shows that precisely
+M positive eigenvalues, counting multiplicity, stay below15.
+No eigenvalue can approach zero, by the same relative enclosure.
+The M eigenvalues constructed in (6) are within18/11 of12, hence
+positive and below15. They are the entire first band, not merely
+a selected group of trial-state eigenvalues.
+
+7. EXTRACT THE LOWEST EIGENVALUE AND THE HEAT ESTIMATE
+E_beta need not be Hermitian in the Haar coefficient norm. Its
+eigenvalues are nevertheless real for real beta, since they are
+actual eigenvalues of A_beta. For a normalized right eigenvector v,
+take the real part of <v,E_beta v>. Equations (9)-(10) yield
+lambda>=12-(122/35)beta^2-remainder.
+
+Transitive equivariance makes the constant coefficient vector an
+exact eigenvector of E_beta. Its K eigenvalue is -122/35. Its full
+eigenvalue is at most12-(122/35)beta^2+remainder. Since it is in the
+first band, this is an upper bound for alpha_N. This proves (1)
+without needing a volume-uniform separation inside the first band.
+
+For beta<=rho/2 the remainder is at most3/22 and
+alpha_N>=12-122/(140*1056^2)-3/22=11.86363558...>11.86.
+The spectral theorem for A_beta gives (2), initially on centered
+smooth invariant functions and then on their L2 closure. Constants
+are removed with the actual Gibbs expectation, not Haar expectation.
+
+8. CONNECTED SUPPORT AT EVERY FINITE ORDER
+Let Omega_0=P and expand Omega=P+sum_(n>=1) beta^n Omega_n,
+E_beta=12I+sum_(n>=1) beta^n E_n. The graph equation gives
+
+ E_n=P B Omega_(n-1),
+ Omega_n=-R B Omega_(n-1)
+   +R sum_(j=1)^(n-1) Omega_(n-j) E_j.                   (11)
+
+Write B=sum_r B_r with B_r=-Gamma(W_r,.). A term vanishes if r
+shares no edge with its input's support. Otherwise B_r adds only
+the edges of that adjacent plaquette. R preserves active-edge
+support, being a diagonal Fourier multiplier; P does not enlarge it.
+Inductively, column p of Omega_n is a finite sum of functions supported
+in connected plaquette clusters containing p with at most2n+1 faces.
+The entries of E_n come from clusters of at most2n faces. For a
+nonzero projection onto X_q all four q edges must already lie in
+the cluster's edge union. In a folded term of (11) this joins the
+cluster from E_j(q,p) to the cluster rooted at q in Omega_(n-j),
+so their union is connected and has at most2n+1 faces. A constant
+contribution can retain its root cluster label despite empty support.
+In particular E_n(q,p)=0 if their face adjacency distance exceeds2n.
+For fixed n the coefficients agree across sufficiently large tori
+after local identification; N>8n+8 is a conservative no-wrap condition.
+
+This is a finite-order support statement. Convergence is supplied by
+the A-norm contraction, not inferred from connectedness alone. No
+separate bound on an absolute sum over a chosen cluster decomposition
+is claimed.
+
+9. WHAT STILL FAILS AT THE REQUIRED COUPLINGS
+The proof sums all orders on |beta|<1/1056 and is uniform in N, but
+its contraction estimate is 960|beta|. It supplies no contraction
+near beta>=1 and no control of the effective action produced by RG.
+Re-expansion at positive coupling would need an independent uniform
+resolvent/response estimate in the interacting measure. The Haar
+Fourier bounds here do not give that estimate. Nor can one replace
+the physical Hamiltonian by A_beta when reading (2).
+
+Verification script: scripts/probe_yang_mills_uniform_band.py.
+It checks exact constants, representation normalization/derivatives,
+spin-transition identities, and graph-equation algebra on a finite
+parity-symmetric matrix model. It is not a computational certificate
+of the analytical infinite family or of the physical mass gap.

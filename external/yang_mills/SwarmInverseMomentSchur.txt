@@ -1,0 +1,343 @@
+EXACT SOURCE SCHUR DECOMPOSITION AND HIGHER INVERSE MOMENTS
+2026-11-16. Tenth swarm round, noncommuting-sources branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Result: the full inverse has a bounded fast remainder
+
+Let A=I-T^s be the ACTUAL positive transfer defect, with physical clock
+tau=s a, normalized vacuum h, and ker A=span{h}. The same statements
+hold in its actual-ground-state Markov representation. Let F be an
+orthogonal retained projection, Q=I-F, and assume the PROVED fast block
+D=QAQ>=mu I on Q, mu>0. F need not contain h. On F H plus Q H write
+
+ A=[A00,B;B^*,D], K=D^(-1)B^*,
+ S=A00-BD^(-1)B^*, E u=(u,-Ku), Z=E^*E=I+K^*K,
+ J=E Z^(-1/2), Gamma=Z^(-1/2)S Z^(-1/2).                    (1)
+
+Write Pi=I-|h><h| and dagger for the inverse on the orthogonal
+complement of the full kernel, interpreted first as a positive form.
+The exact SOURCE identity is
+
+ A^dagger=J Gamma^dagger J^*+R,
+ R=Pi Q D^(-1)Q Pi,                 0<=R<=mu^(-1)Pi.       (2)
+
+It includes the true vacuum and the harmonic norm. In particular,
+for every centered source g, with extended values allowed,
+
+ <g,A^dagger g>=<J^*g,Gamma^dagger J^*g>
+                                      +<Qg,D^(-1)Qg>.     (3)
+
+Thus the exact retained source is J^*g, not Fg or a newly centered
+surrogate. The fast susceptibility is bounded; higher inverse growth
+can enter through the retained source. If the inverse VECTOR exists,
+
+ | ||A^dagger g||-||Gamma^dagger J^*g|| |
+                                         <=mu^(-1)||g||. (4)
+
+Second-moment finiteness is therefore equivalent to second-moment
+finiteness for that retained source. Section4 gives the exact recurrence
+for all higher moments and exposes their regenerated retained sources.
+
+For actual innovation sources the existing GLOBAL form bounds do
+control the full first inverse. They do not close this recurrence.
+Section6 gives an explicit strictly positive reversible PSD Markov
+family with a genuine stationary conditional projection, a GLOBAL
+innovation bound, and unbounded higher inverse moments. Its ordinary
+Markov-bridge innovation has the same failure. This is a precise test
+of the inference, not an original Wilson counterexample.
+
+2. Raw geometric F, vacuum transport, and domains
+
+Set eta=Fh and zeta=Qh. From Ah=0 and invertibility of D,
+zeta=-K eta, E eta=h, S eta=0, and <eta,Z eta>=1.
+Consequently omega=Z^(1/2)eta is normalized,
+Gamma omega=0, J omega=h, and J^*J=I. The raw retained centered
+condition is <eta,Z u>=0. No assumption Fh=h is inserted.
+
+For a centered source g=(f,q), define
+
+             r=f-BD^(-1)q=E^*g,
+             r_tilde=Z^(-1/2)r=J^*g.                       (5)
+
+Then r is orthogonal to eta in the original retained inner product,
+and r_tilde is orthogonal to omega. A first inverse form may be finite
+even when A^dagger g is not a Hilbert-space vector. More explicitly:
+
+ g in Dom(A^(-1/2)) iff r_tilde in Dom(Gamma^(-1/2));
+ g in Dom(A^dagger) iff r_tilde in Dom(Gamma^dagger).         (6)
+
+The fast component creates no domain issue because D^(-1) is bounded.
+The first equivalence follows from(3); the second follows from(2)
+and its bounded remainder. Writing S^dagger r or an inverse VECTOR
+requires the stronger second condition. We never infer it merely from
+a finite susceptibility. At fixed finite Wilson volume a gap follows
+from compact positivity, but these formulas retain their meaning when
+no uniform volume/cutoff gap is known, and in gapless limiting operators.
+
+Here is a direct derivation avoiding inversion of the vacuum. For u>0,
+put
+
+ D_u=D+uI,
+ S_u=A00+uI-BD_u^(-1)B^*,
+ r_u=f-BD_u^(-1)q.
+
+Block Gaussian elimination, now using strictly positive inverses, gives
+
+ R_g(u):=<g,(A+u)^(-1)g>
+      =<q,D_u^(-1)q>+<r_u,S_u^(-1)r_u>.                   (7)
+
+Every quantity is finite and uses the same source and vacuum. As u
+decreases to0, the left side tends to the full inverse form. Also
+S_u decreases to S, S_u>=uI, and r_u-r=O(u). Its O(u) difference
+has S_u inverse-form norm O(sqrt u), so it does not alter the limit.
+Thus(7) yields
+
+ <g,A^dagger g>=<q,D^(-1)q>+<r,S^dagger r>.                 (8)
+
+This is an equality of extended NONNEGATIVE forms. The retained term
+is transformed by v=Z^(1/2)u in its variational definition, giving
+<r,S^dagger r>=<r_tilde,Gamma^dagger r_tilde>. This proves(3).
+Equality of the closed positive forms, with a bounded remainder,
+gives(2) as an operator identity on the domain in(6).
+
+Equivalently, if u0=S^dagger r exists as a vector (chosen orthogonal
+to eta in the original norm), the full centered inverse is
+
+ A^dagger g=Pi[E u0+(0,D^(-1)q)].                           (9)
+
+Its vacuum subtraction is essential when F does not retain h. In the
+isometric representation it becomes exactly
+J Gamma^dagger r_tilde+R g, proving(4) by the triangle inequality.
+
+3. The regularized resolvent generates every moment, with its source jet
+
+For each u>0 the derivatives of(7) obey
+
+ [(-1)^(n-1)/(n-1)!] d^(n-1)R_g(u)/du^(n-1)
+                         =<g,(A+u)^(-n)g>, n>=1.           (10)
+
+These quantities increase to M_n(g):=<g,A^(-n)g> as u decreases
+to0, possibly with infinite limit. Both S_u AND r_u must be
+differentiated. For example,
+
+ S_u'=I+BD_u^(-2)B^*=:Z_u,
+ r_u'=BD_u^(-2)q.
+
+With v_u=S_u^(-1)r_u, differentiating(7) once gives exactly
+
+ <g,(A+u)^(-2)g>
+ =<q,D_u^(-2)q>+<v_u,Z_u v_u>
+                          -2 Re<v_u,BD_u^(-2)q>.          (11)
+
+The right side is ||(v_u,D_u^(-1)q-D_u^(-1)B^*v_u)||^2,
+so its signs are fixed by the full block solve. Treating r_u as a
+constant would incorrectly omit the last term. The normalized vacuum
+pole cancels because g is centered; no pole is simply deleted from
+one of the positive terms in(7).
+
+Equations(7),(10) are an exact regularized moment-generating procedure.
+They do NOT assert a power-series disk around u0. Even if all limits
+M_n are finite, their growth can have zero convergence radius, as the
+explicit example in MannheimMassGenerationSpectralAudit.txt demonstrates.
+
+4. Noncircular source recurrence and the precise retained input
+
+Set g_0=g and g_(j+1)=A^dagger g_j whenever its vector domain permits.
+Equation(2) gives the exact recurrence
+
+ v_j=J^*g_j,
+ g_(j+1)=J Gamma^dagger v_j+R g_j,
+ v_(j+1)=Gamma^dagger v_j+J^*R g_j.                         (12)
+
+It is not a recurrence on the original innovation subspace. The
+bounded remainder can generate another retained source at every step.
+When defined,
+
+ M_(2j)(g)=||g_j||^2,
+ M_(2j+1)(g)=<v_j,Gamma^dagger v_j>+<Qg_j,D^(-1)Qg_j>.      (13)
+
+This is a quantitative separation of the inverse-moment task into an
+explicit bounded part and a retained response, with the actual metric.
+For example, if an INDEPENDENT estimate on the generated source family
+supplies, for every j,
+
+                 ||Gamma^dagger v_j||<=C_ret||g_j||,        (14)
+
+then induction yields ||g_j||<=(C_ret+mu^(-1))^j||g|| and
+M_n(g)<=(C_ret+mu^(-1))^n||g||^2 for all n (odd n follow by
+Cauchy--Schwarz between g_j and g_(j+1)). A common constant on a
+dense centered source class would prove the corresponding gap.
+Equation(14) has NOT been proved for Wilson. It identifies exactly
+which retained estimate is missing; it is not assumed in(2)--(13).
+
+For explicit raw-coordinate computation put u_j=S^dagger r_j,
+r_j=E^*g_j and q_j=Qg_j. Define
+
+ kappa_j=<eta,Z u_j-BD^(-2)q_j>.
+
+Then(9) gives the equivalent recurrence
+
+ r_(j+1)=Z u_j-BD^(-2)q_j-Z eta kappa_j,
+ q_(j+1)=D^(-1)q_j-Ku_j-zeta kappa_j.                      (15)
+
+If Fh=h, kappa_j=0 and zeta=0 for these centered sources. Even in
+that simpler case the term Z S^dagger r_j persists. Resetting it
+to zero at each step would compute a different, repeatedly conditioned
+inverse process rather than the full physical inverse powers.
+
+5. What actual global innovation bounds give, and exactly where they stop
+
+The repo proves several actual GLOBAL inequalities. For a true slice
+conditional projection E_B^pi, PhysicalBlockCorrelationBound.txt gives
+I-P>=a_B Q_B, Q_B=I-E_B^pi, a_B=sech^2(beta|B|)/2. For augmented path
+innovations, A_2=I-P^2>=L_path>=0. Its spectral fast projection Q_eta
+satisfies A_2>=eta Q_eta globally. These are stronger than a mere
+compressed fast estimate; the source conclusions below use that fact.
+
+For any A>=a Q with Q an orthogonal projection, Qh=0 automatically,
+and for every g in ran Q,
+
+ <g,(A+u)^(-1)g><=||g||^2/(a+u), u>0,
+                         M_1(g)<=a^(-1)||g||^2.            (16)
+
+This follows by inverse order from A+u>=aQ+uI. It gives one bounded
+half-inverse A^(-1/2)Q. It does not justify differentiating the
+INEQUALITY in u to bound higher moments. Inequalities of functions
+do not order their derivatives, even for these Stieltjes transforms.
+
+With F=I-Q, (1) is vacuum preserving. Testing the global inequality
+on a harmonic lift yields the additional actual Schur relation
+
+                   S>=a K^*K=a(Z-I).                       (17)
+
+For a fast source g=(0,q), r=-K^*q, so(17) bounds S^(-1/2)r.
+It does not bound S^dagger r. The exact susceptibility identity gives
+the stronger compressed balance
+
+          D^(-1)+K S^dagger K^* <=a^(-1)I                 (18)
+
+as bounded extended forms on Q. The first retained half-inverse is
+controlled; a second inverse still probes arbitrarily low retained
+spectral support.
+
+The tempting repeated compressed bound is a DIFFERENT quantity:
+Q A^dagger Q is bounded by a^(-1), so its powers are bounded by a^(-n).
+For the second full moment, however,
+
+ Q A^(-2)Q=(Q A^dagger Q)^2
+                     +(F A^dagger Q)^*(F A^dagger Q).       (19)
+
+Read(19) on its vector domain, or by positive forms. The extra term is
+the retained component produced by the first solve and can be unbounded.
+No invariance of ran Q under A^dagger has been proved for these sources.
+
+For any positive L<=A and g=L f, variational duality similarly gives
+
+ <g,(A+u)^(-1)g><=<f,L f>, u>=0,                            (20)
+
+where u0 denotes the inverse form. This includes the actual path sources
+L_path f. It supplies no second inverse-vector bound. Positivity of
+L and the full global comparison are insufficient to close(12).
+
+6. A genuine conditional and path-innovation counterexample
+
+This section concerns a three-state reversible Markov law, not Wilson.
+For0<e<=1/8 put
+
+ pi=((1-e)/2,(1-e)/2,e),
+ P=[[1-3e/2,e/2,e],[e/2,1-3e/2,e],[(1-e)/2,(1-e)/2,e]].
+
+It is strictly positive and reversible. In Haar/counting coordinates,
+T=diag(sqrt pi) P diag(sqrt pi)^(-1)=|h><h|+(1-2e)|v><v|,
+h=sqrt pi, v=(1,-1,0)/sqrt2. Thus T is PSD. On h-perpendicular its
+defect A=I-T has eigenvalues2e and1.
+
+Let E be the ACTUAL conditional expectation for the partition
+{{1,3},{2}}, and Q=I-E, transported to the same coordinates. It is
+the rank-one projection onto
+
+ q=(sqrt[2e/(1+e)],0,-sqrt[(1-e)/(1+e)]).
+
+Its overlap squared with v is e/(1+e), giving EXACTLY
+
+ M_n(q)=[e(2e)^(-n)+1]/(1+e).
+
+In particular M_1(q)=3/[2(1+e)]<=3/2, while M_2(q) diverges.
+The exact rank-one inverse criterion also proves
+
+                    A>=[2(1+e)/3]Q>=(2/3)Q.                (21)
+
+Thus the GLOBAL innovation bound and a true conditional projection
+are both present. There is no substitution of an auxiliary gap.
+
+Even uniformly bounded actual observables exhibit the higher-moment
+failure. Let f=1_{state3} in L2(pi), g=Qf. Then |g|<=1 and
+||g||^2=e(1-e)/(1+e), whereas
+
+ M_n(g)=e(1-e)/(1+e)^2 [e(2e)^(-n)+1].                     (22)
+
+For n3 this is asymptotic to1/(8e). Boundedness of the observable
+does not repair the missing geometric inverse-moment growth.
+
+There is also an ORDINARY reversible Markov-bridge path innovation.
+In a stationary triple(X_-1,X_0,X_1), condition on both neighboring
+states AND the partition label of X_0. Define C_B as conditional
+resampling of X_0 followed by projection back to the slice, exactly
+the finite-state version of J^*Q_path J. Then L_B=I-C_B=ell(e)Q, where
+
+ ell(e)=(416e^6-944e^5+521e^4+176e^3-134e^2-82e+48)
+                   /[3(e-2)(5e-4)(7e^2-10e+4)].            (23)
+
+Direct conditional summation gives this rational formula. Its limit
+is1/2 as e->0. In fact ell>=1/2 for0<e<=1/8: twice its numerator
+minus its denominator is
+e(832e^5-1888e^4+937e^3+796e^2-916e+244)>0,
+and the denominator is positive; discard the positive terms and use
+244-916/8-1888/8^4>0. Conditional-projection positivity gives ell<=1.
+The exact earlier path proof gives I-P^2>=L_B.
+
+For the bounded actual path source g_path=L_B f, the third inverse
+moment of A_2=I-P^2 is
+
+ <g_path,A_2^(-3)g_path>
+ =ell(e)^2 e(1-e)/(1+e)^2
+                      [e/{4e(1-e)}^3+1]
+                         ~1/(256e).                       (24)
+
+Thus even the specific path-innovation construction and its GLOBAL
+physical comparison do not imply higher geometric moment bounds.
+This ordinary Markov bridge has no extra temporal gauge variables;
+it is not identified with the augmented Wilson path law. It falsifies
+the proposed general inference from those already-proved identities.
+
+7. Physical time and a useful next criterion
+
+For the actual positive transfer and A=I-T^s, a centered source has
+the exact spectral identities, with nonnegative terms,
+
+ M_n(g)=sum_(k>=0) binomial(k+n-1,n-1)<g,T^(sk)g>.
+
+The first inverse bounds unweighted discrete susceptibility. Higher
+inverse moments weight late-time correlations by growing polynomials;
+their geometric growth controls lower spectral support. Their clock
+is still tau=s a, not the inverse iteration count j in(12).
+
+If a common bound M_n(g)<=C_g kappa^(-n), kappa>0, held on a dense
+centered class, the spectral criterion in
+MannheimMassGenerationSpectralAudit.txt would give A>=kappa there.
+The physical rate would be -log(1-kappa)/tau. For a desired mass m,
+the correct defect scale is kappa=1-exp(-tau m), uniformly along
+the volume and cutoff limits. All finite inverse moments without
+geometric growth remain insufficient.
+
+Equations(2),(7),(12) give a concrete way to attack that criterion:
+estimate the actual retained sources generated by the full solve,
+in Gamma's induced norm, instead of repeatedly applying a conditional
+first-inverse bound to vectors that no longer satisfy its premise.
+The fast part is explicit and bounded. The actual retained source
+response, uniformly at the physical infrared scale, remains unproved.
+
+Diagnostics verify the raw-vacuum block identities, finite regularized
+derivatives and higher source recurrence, and independently reconstruct
+the actual conditional and bridge operators in(21)--(24). They do not
+claim a continuous Wilson spectral certificate. No prior file is edited.

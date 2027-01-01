@@ -1,0 +1,282 @@
+FIXED OPEN COLLARS AND THEIR ACTUAL STATIONARY WILSON PROBABILITY
+2026-11-16. Eighteenth swarm round, parent derivation.
+Construction granted. Physical continuum mass gap UNPROVED.
+
+1. Results and the two laws which must be distinguished
+
+The complete3x2x1x2 product-path block from SwarmJointThicknessOverlap
+has a uniform overlap bound<=4/9 at all sufficiently large beta on
+a FIXED open collar neighborhood, not only at radius M0/sqrt(beta).
+A conservative explicit neighborhood radius is eta0=10^(-12).
+The proof retains all normalized sectors and the moving marginal vacua.
+
+Separately, actual stationary Wilson plaquette energy bounds imply
+that any FIXED local contractible collar is gauge-flat to this fixed
+accuracy with probability tending to one as beta tends to infinity.
+This holds uniformly in sufficiently large periodic volume. We prove
+it both for the product-path law and for the full4D Wilson law, with
+different constants. In the full law the collar is defined using
+temporal parallel transport, so the event is genuinely4D gauge invariant.
+
+These statements DO NOT identify the product-path block conditional
+operator with a full periodic4D Wilson conditional operator. In
+particular temporal holonomy on a periodic torus is not removed by
+setting every temporal link toI. The full-law rarity result can be used
+directly with the accepted construction's Wilson/chessboard estimates;
+the conditional-operator bridge must still be proved separately.
+
+Ordinary stationary rarity also does not imply small operator norm
+on every state. Its source-weighted use is addressed separately in
+SwarmContinuumSourceDecay.txt. No continuum exponential rate follows
+from the present results alone.
+
+2. A fixed neighborhood for the original joint-thickness bound
+
+Use the precise36-link geometry and both spatial cuts of
+SwarmJointThicknessOverlap.txt. Put A=sum_e(1-Re U_e), f=7/50,
+eta=max original collar chord distance toI. Let a be the vector of
+principal Lie coordinates, so a has108 real entries and
+
+             2||a||^2/pi^2 <= A <= ||a||^2/2.
+
+The exact rational word certificates and original mixed telescoping
+give, for each cut, over the ENTIRE product group,
+
+ S_b(a)-S_b(0) >= (2/pi^2)||a||^2-84eta||a||,
+ F_b(a)>=J_b(a)>=(2f/pi^2)||a||^2-84eta||a||,             (1)
+
+where F_b=2S_b-min_X S_b-min_Z S_b. The factor84 is14sqrt(36).
+No local Gaussian replacement is used in(1).
+
+Fix eta<=eta0=10^(-12), R=10^(-3), r=R/100. Compactness gives a
+global joint minimizer a_b. Since S_b(a_b)<=S_b(0), (1) implies
+
+                      ||a_b||<=42pi^2 eta<420eta.
+
+On the norm-R chart the original derivative bounds give
+
+ (9/10)I <= Hess S_b <=21I,
+
+because H_0>=I, H_0<=20I, the collar Hessian perturbation is<=18eta,
+and the third derivative is<=72. All global minima lie inside this
+strictly convex chart, so a_b is unique and grad S_b(a_b)=0.
+
+For ||a||>=r, the chosen constants ensure84eta/r<=f/pi^2 and
+||a_b||<=r/2. Consequently(1) implies
+
+ F_b(a)>=(4f/(9pi^2))||a-a_b||^2,
+ S_b(a)-S_b(a_b)>=(4/(9pi^2))||a-a_b||^2.                (2)
+
+For ||a||<=r, a coordinate-block gradient step of size1/21 stays
+within the R chart: ||grad S_b(a)||<=21||a-a_b|| and its endpoint
+has norm at most(5/2)r<R. The smoothness descent inequality, compared
+with the GLOBAL conditional minimum, gives
+
+ S_b(a)-min_X S_b >= ||grad_X S_b(a)||^2/42,
+ S_b(a)-min_Z S_b >= ||grad_Z S_b(a)||^2/42.
+
+Strong monotonicity gives ||grad S_b(a)||>=(9/10)||a-a_b||.
+Adding the two regrets and using strong convexity for the joint
+action proves, inside this chart, F_b>=(81/4200)||a-a_b||^2 and
+S_b-S_b(a_b)>=(9/20)||a-a_b||^2. Together with(2), this establishes
+the uniform GLOBAL estimates
+
+ F_b(a)>=(1/200)||a-a_b||^2,
+ S_b(a)-S_b(a_b)>=(1/25)||a-a_b||^2.                    (3)
+
+Principal-coordinate ambiguities at the cut locus do not matter:
+(2) holds for every choice there, and that set has Haar measure zero.
+
+3. Full normalization, uniform Laplace limit, and actual overlap
+
+Let H_b=Hess S_b(a_b). The original bounds imply
+
+ ||H_b-H_0|| <=18eta+72||a_b|| <=30258eta.
+
+Form the doubled-cross precision K_b=[[H_XX,2H_XZ],[2H_ZX,H_ZZ]].
+Its difference from K_0 has norm at most3||H_b-H_0||, so K_b>=fI/2
+throughout the stated collar neighborhood. Also H_b<=21I. After
+whitening diagonal blocks this gives every Gaussian canonical
+correlation at most
+
+                   1/2-f/84=299/600<1/2.                (4)
+
+Rescale around the ACTUAL joint minimizer: xi=sqrt(beta)(a-a_b).
+Use the exact unitary Haar-to-Lebesgue maps in both marginal spaces.
+At any conditional global minimum, the usual original angular cap
+of radius beta^(-1/2) in each of m links gives the complete lower bound
+
+ I_m>=12^(-m)exp(-10m)beta^(-3m/2)exp(-beta min S_b).
+
+All original second derivatives along the link rotations are bounded
+by20. The cap bound does not assume a selected branch or uniqueness
+of the conditional minimum. Both complete marginal integrals are
+retained. Their beta powers cancel the two unitary Haar factors.
+By(3), the squared normalized kernel then obeys the global envelope
+
+ Ctilde_(beta,b)(xi)^2
+ <=[12exp(10)/(2pi^2)]^36 exp(-||xi||^2/200).              (5)
+
+On every compact xi set, uniform Taylor expansion at a_b and (3)
+give convergence of BOTH full conditional integrals to their Gaussian
+integrals. The Haar density at a_b is bounded above and below uniformly
+and cancels in the normalized ratio. The joint bound in(3) controls
+the conditional integral tails. All bounds are uniform in the compact
+collar parameter set eta<=eta0. Dominated convergence using(5), or
+the corresponding compact-set/tail decomposition, therefore proves
+
+             sup_b ||Ctilde_(beta,b)-C_G(H_b)||_HS ->0.   (6)
+
+Both normalized kernels have top singular value1 with their OWN
+marginal vacuum vectors. Singular-value perturbation and(4) show
+that each actual cut has centered norm<=2/3 for all beta>=beta0,
+with one finite beta0 uniform over this fixed neighborhood. The
+exact three-column Markov composition from the original note gives
+
+                    ||E_A E_B-E_Y||<=4/9.                (7)
+
+No explicit numerical beta0 is claimed. The positive fixed radius
+and the uniform limit are enough for the stationary rarity result
+below. Equation(7) remains only the stated finite product-path geometry.
+
+4. True stationary plaquette energy, uniformly in volume
+
+All Haar measures in this section are probability Haar, and all
+actions use price(U_p)=1-ReTr(U_p)/2. Let beta>=1.
+
+First consider the ORIGINAL periodic product-path law on a cubic
+spatial torus of n^3 sites and W time slices. Write V=n^3 W. There
+are3V spatial-link variables,3V spatial plaquettes, and3V temporal
+bonds. On the product cap ||log U_e||<=beta^(-1/2), a spatial price
+is at most8/beta and a temporal price at most2/beta. Each cap has
+Haar mass at least beta^(-3/2)/12. Hence its exact partition function
+satisfies
+
+             Z_path>=12^(-3V)beta^(-9V/2)exp(-30V).
+
+The function F(beta)=-log Z(beta) is concave, F(0)=0, and
+F'(beta)=E_beta S. Thus beta E_beta S<=F(beta), giving
+
+ E_path S<=V[(9/2)log beta+3log12+30]/beta.
+
+Translations and spatial permutations make all spatial plaquettes
+equivalent and all temporal bonds equivalent. Nonnegativity of both
+groups then proves the separate bound on EACH term
+
+ E_path price <= h_path(beta)
+       :=[(3/2)log beta+log12+10]/beta.                  (8)
+
+Now consider the full4D Wilson law used in the accepted construction,
+on an isotropic periodic torus with V vertices. It integrates ALL4V
+links and has6V plaquettes. The same product cap has action at most
+48V/beta and mass at least12^(-4V)beta^(-6V). Consequently
+
+ Z_full>=12^(-4V)beta^(-6V)exp(-48V),
+ E_full S<=V[6log beta+4log12+48]/beta.
+
+Full hypercubic symmetry makes the6V plaquettes equivalent, so
+
+ E_full price <= h_full(beta)
+       :=[log beta+(2/3)log12+8]/beta.                   (9)
+
+These are volume-uniform bounds on the ACTUAL measures. No temporal
+gauge fixing, independent-plaquette approximation, weak-field expansion,
+or assumed cluster property enters their derivation. The elementary
+cap lower bound follows from
+(r-sin r cos r)/pi >=r^3/12 for0<=r<=1.
+
+5. Explicit nonabelian fillings and a gauge-invariant collar event
+
+For the product-path collar use its collapsed static spatial multigraph:
+each time-copy of an exterior spatial link is a distinct parallel edge.
+Choose a fixed spanning tree, and let H_e be each non-tree based cycle
+holonomy. Put chi=max_e||H_e-I||, with r_cycle such cycles. The event
+chi<=eta0 is invariant under one common-in-time static gauge and puts
+every collar edge within eta0 ofI in its tree gauge.
+
+For the FULL4D law define the corresponding event without gauge fixing.
+Choose a reference time t0 within a finite local time interval. Let
+P_v(t) be the actual temporal Wilson line from(v,t0) to(v,t). Replace
+each collar spatial edge e=(v,w,t) by
+
+                  U_tilde_e=P_v(t)U_e P_w(t)^(-1).
+
+These variables transform under the common gauge values at reference
+time t0. Their static tree-cycle holonomies are genuine closed4D
+Wilson words; chi is invariant under ALL original gauge transformations.
+When temporal links equalI, they reduce to the product-path definition.
+The construction uses a local interval and never gauges away a torus
+Polyakov loop. The two events have matching local words, but their
+probability laws and conditional operators remain distinct.
+
+Here is an explicit uniform filling bound. Embed the finite collar
+and its temporal transports in an unwrapped4D rectangular box of
+integer side lengths L_0,...,L_3. Set R_box=sum L_mu. For a vertex x
+choose the coordinate-ordered path P(x) from the lower corner. For
+a positive edge(x,mu), commuting its final step leftwards through
+the later-direction steps in P(x) fills
+
+              P(x) edge P(x+e_mu)^(-1)
+
+with exactly sum_(nu>mu)x_nu elementary plaquettes, at most R_box.
+Each commutation is an ORIGINAL plaquette, conjugated by the preceding
+path. This is an exact nonabelian path identity; taking chord norms
+uses only invariance under conjugation and the product triangle bound.
+Negative edges use the inverse identity. A closed path of length ell
+therefore has a filling with at most ell R_box plaquette occurrences.
+
+If the collapsed collar graph has v vertices and time span L_0,
+a fundamental cycle reduces, up to conjugacy, to at most v spatial
+edges. Consecutive copies are joined by at most L_0 temporal steps
+per vertex. Thus every such cycle has a filling of size at most
+
+                     A0=v(1+L_0)R_box.                  (10)
+
+This deliberately loose bound is finite and independent of ambient
+volume and beta for a fixed collar. Repeated plaquettes are counted
+with multiplicity. All used plaquettes lie in the indicated local box,
+which must fit without wrapping in the ambient torus.
+
+For the3x2x1x2 patch used above, direct original-factor enumeration
+gives170 exterior spatial-edge copies,46 collapsed vertices and125
+independent cycles. The unwrapped box lengths (time,x,y,z) are
+(3,4,3,2), so the explicit choice in(10) is A0=2208. The diagnostic
+reconstructs these counts from all touching original faces and walls.
+
+For any product of at most A0 conjugated plaquette holonomies,
+||H-I||^2<=A0 sum_occurrences||U_p-I||^2. Since
+||U_p-I||^2=2price(U_p), (8) or(9) implies
+
+ E||H_e-I||^2<=2A0^2 h(beta),
+ P(chi>eta0)<=min(1,2r_cycle A0^2 h(beta)/eta0^2)->0.    (11)
+
+No independence among plaquettes, cycles, or conjugating transports is
+required. Equation(11) is uniform over all sufficiently large ambient
+periodic volumes. It includes temporal coherence; spatial plaquette
+smallness alone would not imply that coherence.
+
+6. What the bound does and does not discharge
+
+For the stated fixed product-path patch, the actual stationary probability
+of the gauge orbit of the good collar in(7) tends to one. For the full
+Wilson measure, the transported event has the same rarity bound and is
+a bounded local gauge-invariant observable, suitable for the exact
+construction's chessboard estimates.
+
+Equation(11) is UNCONDITIONAL. Arbitrarily prescribed outside fields
+can force an exponentially different conditional good probability;
+see SwarmCollarCostReduction.txt. States may also concentrate on the
+rare set, so(11) does not close the all-state collar energy ledger.
+
+On the accepted beta~c_G log(1/a) trajectory this certified probability
+is only O(log log(1/a)/log(1/a)) for a fixed collar and fixed eta0.
+It is useful for a fixed number of source-weighted errors whose UV
+limit is justified. It cannot be summed over order1/a microscopic
+steps, nor extended to a fixed-physical-size collar by treating the
+geometry constants in(10) as fixed. The full-buffer overlap theorem
+and the physical covariance iteration are still missing.
+
+Diagnostic: scripts/probe_yang_mills_stationary_collar_typicality.py.
+The universal claims rest on the derivations above; finite-group and
+random-field checks are diagnostics and are not replacements for the
+continuous Wilson measure. No Lean formalization is claimed.

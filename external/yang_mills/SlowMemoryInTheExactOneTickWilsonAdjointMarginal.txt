@@ -1,0 +1,176 @@
+Slow memory in the exact one-tick Wilson adjoint marginal
+19 November 2026
+
+This is a finite-regulator calculation in the ORIGINAL isotropic
+SU(2) Wilson theory. It tests replacing the full sign-integrated
+adjoint history by the Markov chain with its exact one-tick marginal.
+The latter chain can decay parametrically faster. The calculation
+does not concern the weak-coupling continuum trajectory and does
+not disprove a mass gap.
+
+1. The two different adjoint evolutions
+
+Fix an even spatial torus N^3 with N>=16. Let b>0 be the isotropic
+coupling, u=b/4, K=w C w the raw physical transfer after scalar
+kinetic normalization, h its positive unit Perron function, lambda
+its Perron eigenvalue, and P its stationary Markov transform on
+L2(pi), pi=h^2 dHaar. The magnetic multiplier is
+
+                 w=exp(u sum_p chi_p),
+
+where chi_p is the fundamental character of an elementary spatial
+plaquette. Let Q be the ACTUAL conditional expectation given the
+adjoint of every spatial link, with physical gauge invariance imposed.
+Define S=QPQ on range(Q). It is the reversible positive Markov kernel
+of the exact two-cut adjoint marginal, with invariant law pi_ad.
+
+The true n-tick adjoint correlation of an adjoint function f is
+<f,P^n f>_pi. Repeatedly sampling the one-tick marginal instead gives
+<f,S^n f>_pi. Already
+
+        QP^2Q - (QPQ)^2 = QP(I-Q)PQ >= 0.                         (1)
+
+Integrating signs in a complete spacetime path retains the term on
+the right through temporal memory. It does not justify dropping it.
+
+For sufficiently small u, with constants depending only on N,
+
+          c_N u^6 <= ||S||_(1 perpendicular) <= C_N u^6.           (2)
+
+Nevertheless the centered single adjoint plaquette
+
+                  f=chi_ad,p - pi(chi_ad,p)
+
+satisfies, for EVERY integer n>=0,
+
+                  <f,P^n f> >= c_N u^2 (u^4/2)^n.                (3)
+
+For u small enough that C_N u^6<u^4/2, (2) and (3) give an
+exponentially growing discrepancy with n between true and Markovized
+adjoint heat. Both comparisons use the same stationary cut marginal
+and the same bounded adjoint source. Its norm is bounded above and
+below as u decreases to zero.
+
+2. The physical plaquette cluster and its first-order dressing
+
+The finite-volume kinetic expansion is
+
+       C=Pi_0+r Pi_f+R,   r=(I_2(b)/I_1(b))^4=u^4(1+O(u^2)),
+       ||R||<=C_N u^6.
+
+Here Pi_0 projects onto constants and Pi_f onto the orthonormal
+elementary fundamental characters. These are center-neutral physical
+spin networks. All other nonconstant physical networks have total
+edge label at least six on this bipartite large torus. This expansion
+and the corresponding perturbed cluster estimates are proved in
+TransversePlaquetteMotionInIsotropicWilsonHeat.txt, sections 2-3,
+and MagneticAndElectricSlopesOfTheFirstWilsonPlaquetteLevels.txt.
+At fixed N the convergent Bessel series also gives the same order
+as a uniform kernel bound after physical gauge projection. In
+particular h=1+O_N(u) uniformly and lambda=1+O_N(u^2).
+
+Let Pi_f,b denote the actual entire four-edge cluster of K/lambda.
+Its eigenvalues lie between u^4/2 and 2u^4 for sufficiently small u;
+the rest apart from the vacuum lies below C_N u^6. Also
+
+                         ||Pi_f,b-Pi_f||=O_N(u).                  (4)
+
+The following direct first-order computation avoids dividing an
+uncontrolled perturbation remainder by the small cluster eigenvalue.
+Write T=sum_q chi_q. The rank-one kinetic term gives w times its
+own Haar pairing. Since C_nonvac has norm O_N(u^4) and
+w^2=1+2uT+O_N(u^2), its action on w^2 is O_N(u^5). The Perron
+gap near one is bounded below. Thus
+
+                  h=w/||w||+O_N(u^5) in L2.
+
+Let R_h=I-|h><h|. After restricting K to h perpendicular, its
+leading rank-dim(Pi_f) operator is
+
+              r R_h w Pi_f w R_h,
+
+with operator error O_N(u^6). The residual rank-one contribution
+from w is O_N(u^10). The vectors v_q=R_h w chi_q have Gram matrix
+I+O_N(u^2): all products of three elementary fundamental characters
+have zero Haar mean, and <h,w chi_q>=2u+O_N(u^2). Therefore
+
+       v_q = chi_q + u(T chi_q-2) + O_N(u^2).                     (5)
+
+The spectral projection onto their span differs from Pi_f,b by
+O_N(u^2), because the complementary spectrum is separated by
+order u^4 and the remainder is order u^6.
+
+For a fixed p, use the exact SU(2) product
+chi_p chi_ad,p = chi_p + chi_(spin 3/2),p.
+Unmatched-edge Haar orthogonality kills the other plaquettes in
+the first-order pairing. Equations (5) and h=1+uT+O_N(u^2) give
+
+     <v_q,h chi_ad,p> = 2u 1_(p=q)+O_N(u^2),
+     ||Pi_f,b h f|| = 2u+O_N(u^2).                               (6)
+
+One u comes from the actual vacuum dressing and one from the
+excited-space dressing. Centering f does not alter this projection,
+because Pi_f,b h=0 exactly. Positivity of the spectral weights and
+the lower cluster eigenvalue prove (3).
+
+For comparison, at spatial coupling s near zero and fixed temporal
+coupling t the exact derivative coefficient in (6) is
+
+ A(t)=(1+r)/[4(1-r)]+(r+v)/[4(r-v)],
+ r=(I_2(t)/I_1(t))^4,  v=(I_3(t)/I_1(t))^4.
+
+It tends to 1/2 as t decreases to zero; s=b=4u gives the same 2u
+leading term. The direct isotropic argument above supplies the
+remainder needed here.
+
+3. A norm bound for EVERY centered one-cut adjoint function
+
+Take any f in range(Q) with pi(f)=0 and ||f||_pi=1. In Haar physical
+space put xi=h f. It is orthogonal to the TRUE vacuum h. Since f
+depends only on adjoints, it is unchanged by every independent link
+center flip. Every fundamental elementary plaquette character changes
+sign under a flip of one of its own edges. Consequently
+
+                           Pi_f f=0.
+
+This Haar orthogonality is legitimate even for merely L2(pi)
+functions: at this fixed regulator h is bounded above and bounded
+away from zero. The uniform bound h-1=O_N(u) and (4) imply
+
+                  ||Pi_f,b xi|| <= C_N u ||xi||=C_N u.
+
+Use the actual spectral decomposition, not the kinetic one. There
+is no vacuum contribution, the first cluster has eigenvalues O(u^4),
+and its complement has eigenvalues O_N(u^6). It follows that
+
+           <f,Pf>_pi = <xi,(K/lambda)xi>
+                         <= C_N u^6 ||f||_pi^2.
+
+Because S is positive and preserves constants, this proves (2)
+on the upper side as an operator bound on its complete centered
+physical adjoint space. Its lower side follows from (3) at n=1,
+since <f,Sf>=<f,Pf> and ||f|| is bounded above. In particular
+
+                 <f,S^n f> <= (C_N u^6)^n ||f||_pi^2.              (7)
+
+There is no restriction to a finite polynomial list in this step.
+
+4. Scope for a physical-time argument
+
+In lattice time units the true adjoint source has an accessible
+decay rate 4log(1/u)+O_N(1), whereas the one-step adjoint
+Markovization has gap 6log(1/u)+O_N(1). This is a genuine
+parametric separation at one fixed spatial regulator as b goes to
+zero. It rules out an implication from rapid mixing of S alone to
+the same bound for the full adjoint history.
+
+The full four-dimensional sign-integrated action is not replaced
+in this argument. It contains the temporal dependence responsible
+for (3). The adjoint slab recoveries in
+WholeNeutralWilsonCutsFromAdjointSlabsAndOccupationPressure.txt
+and RelativeAdjointRecoveryAtPositiveWilsonHeat.txt explicitly retain
+that dependence and are consistent with this calculation. A proof
+using the induced SO(3) law must control its actual multi-time
+interaction, or its memory operator, in the required physical band.
+No estimate on that interaction at b comparable to log(1/a), with
+N comparable to 1/a, follows from the fixed-N expansion here.

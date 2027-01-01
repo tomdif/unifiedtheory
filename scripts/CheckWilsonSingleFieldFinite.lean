@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonSingleFieldFinite
+
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.cross_ratio
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.paired_difference
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.one_swap
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.stationary_swap
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.log_tail_budget
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.density_root_loss
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.vector_phase_lower
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.integration_scalar
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.affinity_from_means
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.average_drop
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.telescope_drop
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.weak_information
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.tv_coupling
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.variance_integral
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.information_chain
+#print axioms UnifiedTheory.Audit.WilsonSingleFieldFinite.squared_root_to_tv

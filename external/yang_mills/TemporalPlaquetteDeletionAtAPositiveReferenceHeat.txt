@@ -1,0 +1,198 @@
+Deleting temporal plaquettes while retaining a positive reference-time denominator
+18 November 2026. Estimates for the original isotropic SU(2) Wilson transfer.
+
+1. Every stationary heat ratio survives a buffered electric measurement
+
+On the finite spatial torus let h be the actual Perron vacuum, T=K/λ₀
+and T^s=exp(−sH) when s is in physical time units in this note. Write
+Q_l for the physical electric interface projection on degree l at a
+specified spatial bond, q_l=〈h,Q_l h〉. The projections and their
+one-tick Wilson representations are in
+ElectricSpinMeasurementsAndPuncturedWilsonPlaquettes.txt, sections 2,5.
+Use the matched running b=β, radius R=floor(b^(1/16)), and
+P=1_[0,D](H), D=a^(−1/2). Then for every fixed K_0,
+
+ q_l≥c_(K_0)b^(−3/2),   ||P(Q_l/q_l−I)P||=o_(K_0)(1)
+                      uniformly for 0≤l≤K_0√b.                     (1)
+
+This uses the RELATIVE operator bound of that note, its Bessel
+asymptotics and the actual vacuum expectation to center the comparison.
+Translations and axis permutations give the same bounds at every
+bond. For every nonempty subset S of these labels replace Q_l,q_l by
+Q_S=Σ_(l∈S)Q_l, q_S=Σ_(l∈S)q_l. The relative compression is a
+convex combination and the lower bound for q_S still holds.
+
+For half-buffers γ with exp(−γD)b^(3/2)→0, the full operator satisfies
+
+   ||T^γ (Q_S/q_S−I) T^γ||
+       ≤ ||P (Q_S/q_S−I) P||+3(1+1/q_S)exp(−γD)=o_(K_0)(1).       (2)
+
+Insert P+(I−P) on both sides. Every term except the first has a
+damped factor of norm ≤exp(−γD). In particular one can take γ fixed
+and positive, or tending to zero as a^(1/4) in fixed physical units.
+
+For any centered source vector v⊥h put C_v(t)=||T^(t/2)v||². When
+C_v(t)>0, set u=T^(t/2)v/√C_v(t). Inserting the electric projection
+at the center of the interval t+τ, τ>0, gives
+
+ [〈T^((t+τ)/2)v,Q_S T^((t+τ)/2)v〉/q_S]/C_v(t)
+                         = C_v(t+τ)/C_v(t)+o_(K_0)(1).            (3)
+
+This follows by applying (2) to the UNIT vector u with γ=τ/2. It
+is uniform in v and t, even for an arbitrarily small positive
+reference-time denominator. For a slice source take v=(F−E_h F)h;
+the actual one-tick insertion has D_l/λ₀=T^(a/2)Q_l T^(a/2),
+so (3) has an original kernel realization at aligned clocks.
+If the reflected Gram is centered again at the measured interface,
+subtract |〈h,Q_S T^((t+τ)/2)v〉/q_S|² from its numerator. After
+division by C_v(t) this costs o(1)²: by u⊥h the conditional mean
+divided by √C_v(t) is the (h,u) matrix element of (2). For l=0
+the insertion is the usual positive path weight deleting the full
+temporal plaquette price, up to a scalar p_0=z_b.
+
+2. A growing number of complete deletions in a fixed physical time
+
+For l=0 one can make the rate in (1) explicit. Put
+ε_b=b^(−1/240)(log b)^(1/4). The one-plaquette Stein estimate of
+TotalVariationMixingOfNeutralWilsonPatches.txt, section 1, applies
+also under the positive stationary law with remote density
+|g(X_J)|², g=ψ/h, ||ψ||=1, ψ∈P, J a sufficiently large constant
+times R ticks outside the compact stencil. Here are the additional
+inputs needed for this change of measure. Sections 2,3 of
+LocalMagneticWilsonAlgebraInEverySlowState.txt give uniform moments
+for the temporal plaquette and stencil in this law. Their equation
+(5), summed over all 24 faces using (4), gives each curvature
+component its L² stencil error ≤C ε_b. The original Haar variations
+do not differentiate the remote density. All estimates of their
+frame discrepancies continue to use the price moments in this very
+law. These are exactly the bounded-test first-derivative data used
+for the Stein estimate. For smoothing a bounded test, conditional
+on all but one private spatial edge the added density is fixed; the
+same vMF Fisher bound ≤18b applies. Thus √b Im U_p in the positive
+chart has one-color variance 1/2 Gaussian approximation with error
+Cε_b in total variation, uniformly in the band input (the bad chart
+has arbitrarily high polynomial price).
+
+In the original signed one-tick quadratic form truncate exp(bE_p)
+at K_1. After division by λ₀ its tail norm is ≤C K_1^(−1/3),
+by the repeated-time chessboard bound with exponent 4/3<7/5 in
+the electric spin note. Replacing the two endpoint wavefunctions
+in the truncated form by |g(X_J)|² costs ≤C K_1√(J aD). Its
+Gaussian replacement costs C K_1 ε_b. On the positive chart with
+bE_p≤2log K_1 one has bE_p=|Y|²/2+O((log K_1)²/b),
+Y=√b Im U_p; alternatively compare the two functions clipped
+at K_1, whose transition strip obeys the same estimate. Thus the
+clipped chart comparison costs ≤C K_1(log K_1)²/b plus the bad-chart
+cost. For |Y|²/2≥log K_1 both functions are already clipped.
+The Gaussian tilted tail costs O(K_1^(−1/3)). Take
+K_1=ε_b^(−3/4) and use the unitary electric interface identity.
+Uniformly in unit band vectors and in the spatial bond this gives
+
+       q_0/p_0=2^(3/2)+O(ε_b^(1/4)),
+       ||P(Q_0/q_0−I)P||≤C ε_b^(1/4).                             (4)
+
+For fixed physical τ place k≤floor(b^(1/2000)) trivial-spin
+insertions in the middle τ portion of the reflected source interval
+of length t+τ. Leave at least γ=a^(1/4) on either side of every
+insertion with these reserved buffers pairwise disjoint. Aligned
+placements exist since kγ→0; choose them reflection symmetrically
+for a symmetric positive reflected kernel. Spatial bonds may repeat
+or vary. Normalize each factor by its single vacuum value q_0.
+By (2),(4) the buffered factor differs from the empty one by at most
+
+    η_b=C ε_b^(1/4)+C b^(3/2)exp(−γD).
+
+The other empty transfers are contractions, while each marked
+buffer has norm ≤1+η_b. Telescoping shows that the normalized middle
+kernel B obeys ||B−T^τ||≤(1+η_b)^k−1=o(1). Consequently the actual
+partition normalizer for deleting the k whole prices in the
+stationary path equals
+
+             (q_0/p_0)^k〈h,Bh〉=2^(3k/2)[1+o(1)].                 (5)
+
+For the true deleted law, the centered source ratio is exactly
+
+        〈u,Bu〉/〈h,Bh〉 − |〈h,Bu〉/〈h,Bh〉|²
+                     = C_v(t+τ)/C_v(t)+o(1).                      (6)
+
+The denominator on the left is understood in the units of the
+original C_v(t), through u defined in section 1. Reflection symmetry
+of the deletion pattern gives the single squared conditional mean.
+The errors are uniform over every centered v with C_v(t)>0, with
+no comparison of bare norm to heat norm. Thus even a growing number
+of genuine positive, completely deleted temporal plaquettes in a
+fixed physical window fails to yield an order-one extra contraction
+of the original normalized signal.
+
+3. An arbitrary-exterior random measurement on the matched time circle
+
+There is a different direct control on the original finite periodic
+law. It uses a uniformly random origin in a small physical region.
+Take an interior coordinate cube of L⁴ vertices, L asymptotic to
+exp(5b/2), rounded to an aligned fixed tile multiple. Under the
+granted b/log(1/a)→11/(3π²), its physical width aL→0. Let ξ fix
+all exterior links. The periodic L⁴ comparison and the boundary
+entropy estimate D(μ_ξ||μ_per)≤C bL³ of
+BoundaryUniformMesoscopicWilsonPlaquettes.txt, section 1, apply.
+
+For one fixed temporal orientation let N_x count faces of the
+periodic cube with bE_p>x. Divide them into a fixed number M of
+residue classes having disjoint strict caps as in section 1 of
+the electric spin note. At any fixed α<9/5 every subset A of
+one such class has exceedance probability ≤C^|A|exp(−α x|A|).
+Expand the product for exp(s x N_x) inside each class and use
+Holder across classes. Uniformly for x≥1 and s>0 small,
+
+       log E_per exp(s x N_x) ≤ C L⁴ exp[−(α−Ms)x].
+
+The entropy inequality then gives
+E_ξ N_x/L⁴≤C[exp(−(α−Ms)x)+b/L]/(s x). The random origin is chosen
+from a fixed orientation with room for the Ward collars, so its
+number of allowed sites is (1−o(1))L⁴; those interior faces are
+unchanged in the comparison coordinates. Integrate this tail up to
+2b. Take for example α=3/2, Ms<1/5. For α'=11/10 one obtains,
+uniformly in the exterior,
+
+      E_ξ overbar[exp(α' bE_p)] ≤ C[1+(b/L)exp(2α'b)] ≤ C.         (7)
+
+The overbar is the ordinary position average before evaluating the
+path integral. The same uniform-exterior Ward proof in sections 2,3
+of the boundary note works with this larger L: the geometric boundary
+terms b^j/L and the volume fraction of the excluded collars decrease;
+the periodic pressure remainder is valid at all L≥4b². Its polynomial
+recursion gives the random-origin temporal curvature its Maxwell
+limit uniformly in ξ, at each fixed degree. If necessary use the actual
+uniform moment estimates at the finitely many orders needed at that
+degree; L here dominates every such power of b. Gaussian moment
+determinacy and the positive real chart give weak convergence.
+Equation (7) now supplies uniform integrability to the full deletion
+exponent. For l≤K_0√b the character formula of the electric spin note
+therefore gives
+
+   E_ξ overbar[exp(bE_p) χ_l(U_p)/(l+1)]
+          = 2^(3/2) exp[−(l+1)²/(2b)]+o_(K_0)(1),                 (8)
+
+uniformly in the exterior and l. This uses compact subsequences of
+(l+1)/√b and the bounded normalized characters. Multiplying by
+p_b(l) gives the original kinetic spin insertion. For every
+nonnegative exterior weight of any positive mass the error remains
+relative o(1) after dividing by the ACTUAL individual spin weight
+and the exterior mass, since the right main term in (8) is bounded
+below. For l=0 all these path weights are positive.
+
+For example place this cube in an empty time gap at positive
+physical distance from two reflected, bounded source supports
+on the matched circle. If C(t)>0 is the original centered reference
+correlation, reweight the circle by the random complete plaquette
+deletion overbar exp(bE_p). Applying (8) to the two source
+expectations and their product changes the normalized later
+connected correlation by o(1)||F||_∞²/C(t). Thus the physical
+ratio survives whenever this preparation cost stays bounded,
+including a uniformly bounded family with liminf C(t)>0.
+This last statement is a same-period, original-law result; it
+does not require a small probability of high absolute thermal
+energies. For signed sources of unbounded cost it gives no
+uniform relative error. Conversely the stationary statement (6)
+handles arbitrary costs but does not identify the stationary
+and matched-period spectra. None of the estimates bounds the
+remaining unweighted ratio below one by a common physical margin.

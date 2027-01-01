@@ -1,0 +1,19 @@
+import UnifiedTheory.Audit.WilsonIsotropicReference
+
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.isotropic_pole
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.plane_pole
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.affine_step
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.iterated_a
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.iterated_c
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.iterated_plane
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.first_inverse
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.fixed_inverse
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.partial_fractions
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.iso_discrepancy
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.plane_discrepancy
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.wrap_term
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.four_cycle
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.six_cycle
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.rectangle_split
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.quarter_flux
+#print axioms UnifiedTheory.Audit.WilsonIsotropicReference.rare_comparison

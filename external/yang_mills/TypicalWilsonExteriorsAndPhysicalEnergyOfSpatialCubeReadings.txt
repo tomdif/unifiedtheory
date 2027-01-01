@@ -1,0 +1,351 @@
+Relative one-step heat loss for the complete algebra on a spatial cube
+19 November 2026
+
+1. Statement on the original Wilson transfer
+
+Use the stationary isotropic four-dimensional SU(2) Wilson path, normalized
+Haar, face price s_p=1-Re U_p (Re=Tr/2), coefficient b>=1, and Markov
+transfer P=exp(-aH) on a cut with stationary measure pi. Use the spatial
+reflection schedule of FullSpatialSliceElectricCenterParityAtPhysicalEnergy.txt
+section 1 (even tori, aligned bounded-size chambers and arbitrarily long
+even time covers). Let Q be a non-wrapping spatial cube of side R lattice
+edges. Constants below are numerical, independent of b, a, N, R and f.
+Write L(g)=||g||^2-||Pg||^2 and D(g)=<g,(I-P)g>. Then
+
+  L(f) >= exp[-C(1+R)^5] Var_pi(f)                                  (1)
+
+for every square-integrable gauge-invariant reading of all spatial links
+in Q. No restriction on the spin, degree or nonlinear form of f is needed.
+For a separate variant let the record consist of m rooted elementary
+plaquette holonomies each with one distinct private link. Every other
+link in each loop and all common-root transports must avoid all private
+links. Then (1) holds with exp[-C m] for any simultaneous-conjugacy
+invariant reading, with no restriction on the lengths of the transports.
+This includes the relative color orientations. Neither proof requires
+independence of different observed loops under the Wilson law.
+
+For centered unit g with spectral support in [0,E_0] for fixed physical
+E_0, and d its distance to the indicated reading algebra, one also has
+
+  d >= (sqrt(alpha)-sqrt(1-exp(-2aE_0)))/(1+sqrt(alpha)),             (2)
+
+whenever the numerator is positive. Here alpha is the coefficient in
+(1), or in the separate plaquette variant. On b proportional to log(1/a),
+the cube estimate beats an O(a) squared approximation error when
+R^5=o(log(1/a)). The plaquette variant does so when m=o(log(1/a)).
+In particular, if a sequence of these records approximates a normalized
+state of bounded physical energy to squared error <=K a for fixed K,
+then m>=c log(1/a)-O(1), or (1+R)^5>=c log(1/a)-O(1), respectively
+for the private-plaquette or cube observation. This follows by solving
+(2) for alpha. The constants in these lower bounds are not optimized.
+
+2. A Wilson exterior that is good under the tested state's own weight
+
+The spatial single-face estimate used here is
+
+  ||P^(1/2) exp(b s_p) P^(1/2)|| <= C_0.
+
+Indeed the equal nonzero norm of the product in reversed factor order
+is the Perron ratio with that one spatial price persistently erased.
+The aligned-chamber bound in FullSpatialSliceElectricCenterParityAtPhysicalEnergy.txt
+section 1 gives this uniform ratio. See also BianchiPriceForASpatialInnovationAtPhysicalWilsonHeat.txt
+equation (3). For a positively weighted sum X of b s_p on the central
+spatial cut with total coefficient W, one obtains
+||P^(1/2) X P^(1/2)||<=C_0 W by t<=exp(t). If B={X>T W}, this implies
+||1_B P^(1/2)||^2<=C_0/T. For a unit g at the cut,
+
+  E[1_B |g(X_0)|^2] <= 2 C_0/T + 2 D(g),                            (3)
+
+because ||(1-P^(1/2))g||^2<=D(g). The symbol X_0 denotes the spatial
+configuration here. No inverse transfer is applied to an unprepared f.
+
+For temporal faces on either one of the two adjacent intervals, one has
+an analogous estimate with constants independent of b. To see this use
+k_b(q)=exp[-b(1-Re q)], z_b=int k_b(q)dq. On one link the convolution
+by k_b/z_b has degree-l multiplier I_(l+1)(b)/I_1(b), including l=0.
+This follows by integrating the SU(2) character with Haar radial density
+(2/pi) sin^2(theta) and the Bessel recurrence. For l>=1 the multiplier
+is a product of adjacent ratios I_(v+1)/I_v, v=1,...,l. Each ratio is the
+expectation of t under the density proportional to
+exp(bt)(1-t^2)^(v-1/2) on [-1,1], by the Bessel integral and derivative
+identity. Its derivative is a variance. Thus the normalized convolution
+at b/2 is bounded above by the one at b as positive operators.
+Moreover z_b is comparable to (1+b)^(-3/2), by integrating in the radial
+angle and comparing 1-cos(theta) with theta^2 on [0,pi]. In particular
+z_(b/2)/z_b is uniformly bounded. Tensoring the link kernels, compressing
+to the gauge-invariant slice space and conjugating by the magnetic half
+weight preserves the operator inequality for a transfer with one temporal
+coupling halved. The Perron-normalized norm of this transfer is <=C.
+
+Let X be a positively weighted sum of b s_p on ONE adjacent temporal
+interval, with weight total W. The unnormalized kernel with insertion
+X is pointwise dominated by a weighted sum of single-coupling-halved
+kernels, since t exp(-t)<=(2/e)exp(-t/2). Each such kernel has the norm
+bound above. Keeping the temporal connectors in the integral is allowed.
+For B={X>T W} bound the event kernel pointwise by the kernel with
+insertion X/(T W), and test its bilinear form against |g| at both ends:
+
+  |E[1_B conj(g(X_0))g(X_1)]| <= C/T.
+
+The nonnegative kernels justify pointwise domination for this test even
+though a general event kernel need not be positive semidefinite.
+Time reflection interchanges the endpoints and preserves these very face
+prices. Hence the two endpoint norms on B agree, and
+
+  E[1_B |g(X_0)|^2] <= C/T + (1/2)E|g(X_0)-g(X_1)|^2
+                     = C/T + D(g).                                  (4)
+
+The incoming interval has the same estimate. These bounds apply to any
+unit g. For g=1 the D term is zero. An empty face sum needs no event test.
+
+3. Rooted chords and their total filling cost
+
+Retain the coordinate tree on Q whose root paths first move along axis 1,
+then axis 2, then axis 3. Hide every non-tree edge of Q at time zero,
+and condition on the exterior Y of these edges in the two-interval path
+with Perron factors at the outer cuts. Y retains all other links,
+including all temporal connectors. Each hidden edge e gives the rooted
+holonomy W_e along the tree to its tail, across e, and back by the tree.
+For fixed Y the map from hidden links to the tuple W is a product of
+left and right Haar isometries. A gauge transformation setting the tree
+links to identity identifies all invariant readings of Q with functions
+of this tuple invariant under simultaneous conjugation at the root.
+
+Let d(U,V)=|U-V| in the unit quaternions, so d(U_p,1)^2=2s_p. To put
+the extra final step e in coordinate order requires at most 2R adjacent
+swaps with steps in later directions. Each swap costs one spatial unit
+plaquette, based via an isometry. This gives a fixed list F_e of at most
+2R interior faces with
+
+   d(W_e,1)^2 <= 2 |F_e| sum_(p in F_e) s_p.                         (5)
+
+Let M be the number of hidden edges, and D_* the set of faces in the
+two-interval path touching at least one hidden edge. M<=C(1+R)^3 and
+|D_*|<=6M. Define the nonnegative weighted price
+
+   V=sum_(p in D_*) b s_p
+          + sum_e |F_e| sum_(p in F_e) b s_p .
+
+Its total deterministic coefficient W is bounded by |D_*|+4R^2 M.
+For the m-plaquette variant the analogous choice takes the observed face
+itself as F_e, with length one. The distance of the rooted holonomy to
+identity is unchanged by the length of its transport, so (5) still holds,
+M=m and W<=7m. A private link can appear with inverse orientation.
+
+Call an exterior good if some filling has V<=3T W. This is measurable
+by compact minimization. The actual path is one candidate filling. If
+the exterior is bad, at least one of the spatial, incoming or outgoing
+sums exceeds T W. By (3),(4), for a unit g centered in pi,
+
+  p_0=Pr(bad)<=C_1/T,   p_g=E[1_bad |g(X_0)|^2]<=C_1/T+4D(g).       (6)
+
+Choose a fixed T such that C_1/T<=1/16. This averaging of the sum of
+prices removes the size factor incurred by testing all faces separately.
+
+4. Common law on a good exterior
+
+Fix any witness filling on a good exterior. Replace its rooted chords
+by arbitrary targets in d(U,1)<=b^(-1/2). For each hidden link the
+change in chordal distance equals that for its rooted holonomy, by the
+retained isometries. Thus b times the sum of squared hidden-link changes
+is <=2M+4V by (5). For a face p in D_*, the new holonomy differs from
+its witness value by at most the sum of at most four link changes.
+Squaring and summing, using bounded link incidence, gives
+
+  b sum_(p in D_*) s_p(new) <= C (M+T W).
+
+Conditionally on Y the joint density on the hidden links is exactly
+proportional to exp(-b sum_(p in D_*) s_p) against product Haar.
+The two half magnetic weights give the full central spatial price.
+Its denominator is at most z_b^M: retain just the outgoing temporal
+face for each hidden edge and discard all other nonnegative prices.
+These outgoing faces are distinct, each with one hidden link, and their
+integrals are z_b. The Haar cap d(U,1)<=b^(-1/2) has mass >=c z_b.
+Consequently the conditional law of W dominates gamma times a COMMON
+probability law, the product of normalized Haar caps, with
+
+   gamma >= exp[-C(M+W)].                                            (7)
+
+All root orientations are allowed. This assertion only concerns good
+exteriors. It uses a deterministic upper bound on their normalizers.
+
+5. Variance comparison
+
+For unit centered f of the record set c_* equal to its common-law
+mean. This exists since (7) holds on a set of positive probability,
+so the common law is dominated by the stationary law up to a finite
+factor. For each good exterior with conditional mean m_Y,
+|m_Y-c_*|^2 <= gamma^(-1) Var(f|Y). Thus
+
+ E[1_good |f-c_*|^2] <= (1+gamma^(-1)) E Var(f|Y)
+                      <= (1+gamma^(-1)) L(f).
+
+The last inequality holds because Y includes the previous full cut and
+P is the stationary reversible transfer. Centering and Cauchy imply for
+every constant c that
+
+ E[1_good |f-c|^2] >= 1-p_f/(1-p_0).
+
+Since D(f)<=L(f), either L(f)>=1/32 or (6) makes this last lower bound
+at least 4/5. Both cases give L(f)>=c gamma. Increasing the universal
+constant in (1) absorbs the prefactor. Finally, for unit centered g,
+let f be its orthogonal projection onto the reading algebra. The
+seminorm sqrt(L) has norm at most one on cut L^2. Therefore
+sqrt(alpha)(1-d)<=sqrt(alpha)||f||<=sqrt(L(g))+d. The spectral
+calculus on [0,E_0] gives (2).
+
+The bounds concern one application of the original transfer to functions
+of a specified record. After positive physical heat preparation the
+wavefunction can depend on the whole spatial slice. A uniform inequality
+on these preparations, with rates independent of spatial volume and UV
+cutoff, is still required to exclude arbitrarily low collective energies.
+
+6. What survives positive-time preparation
+
+There is a direct version of (2) without a spectral band assumption.
+For G(s)=<F,exp(-sH)F> with F centered, put g_s=exp(-sH/2)F/sqrt(G(s)).
+If G(s)>0, the squared distance to the algebra is at least
+
+  [ (sqrt(alpha)-sqrt(1-G(s+2a)/G(s)) )_+ /(1+sqrt(alpha)) ]^2.       (8)
+
+This follows from exactly the projection argument in section 5. Thus
+when a source has very slow late decay the normalized prepared state
+necessarily has a component outside the measured cube. The coefficient
+alpha deteriorates as R grows. A locality assumption on F at time zero
+does not determine that outside component at late preparation time.
+
+7. A sharp scale test in a gapless transfer
+
+Here is a standalone comparison, including ALL nonlinear functions of
+the cut in a cube. Take three independent real Gaussian fields on Z^3,
+with stationary Fourier covariance C(k)=1/(2 sinh omega(k)) and one
+tick multiplier p(k)=exp(-omega(k)), where
+  2 sinh(omega(k)/2)=(sum_(i=1)^3 4 sin^2(k_i/2))^(1/2), k in [-pi,pi]^3.
+The point k=0 has zero Lebesgue measure. The singularity of C at zero is
+integrable in three spatial dimensions. The time process is stationary
+Gaussian Markov, adding independent noise with covariance
+(1-p^2)C=exp(-omega) each step. This is also the transfer of the standard
+massless nearest-neighbor Gaussian action: its temporal Fourier kernel
+has denominator 2 cosh omega-2 cos k_0. Energies arbitrarily near zero
+occur on sets of positive measure.
+
+For Q=[0,R-1]^3, R>=1, let alpha_free(R) be the infimum of L(f)/Var(f)
+over nonconstant L^2 functions of the three fields in Q. Universal
+constants satisfy
+
+              c/R <= alpha_free(R) <= C'/R.                          (9)
+
+For a linear reading with coefficient u supported in Q, Plancherel gives
+variance int C |u_hat|^2 and one-tick loss int exp(-omega)|u_hat|^2,
+with normalized Fourier integrals. The latter is comparable to ||u||^2.
+For the former use C(k)<=C/|k|. At |k|<1/R, |u_hat|^2<=R^3||u||^2
+and the integral of 1/|k| is O(1/R^2). On the complement C(k)<=C R.
+Thus variance is at most C R||u||^2. The coefficient R^(-3/2)1_Q has
+|u_hat|^2>=c R^3 on the ball |k|<=c_0/R, on which C(k)>=c/|k|.
+This proves both comparisons for linear readings. The same proof works
+for vector coefficients, summing the independent colors.
+
+To pass to arbitrary nonlinear readings, let T be conditional expectation
+from the first Gaussian chaos in Q at time zero to first chaos of the
+whole previous cut. Then ||T||^2<=1-c/R by the linear result. On the
+degree-n chaos of the Q variables, conditional expectation acts as the
+symmetric tensor power T^(tensor n). This follows by conditioning the
+generating functions exp(X(u)-E[X(u)^2]/2) and comparing coefficients.
+Different chaoses at the previous cut remain orthogonal. For centered
+readings, only n>=1 occurs, and the squared contraction is at most
+1-c/R on their entire direct sum.
+
+The same proof applies to an arbitrary set of m sites at any separations.
+Use |u_hat|^2<=m||u||^2 and split at |k|=m^(-1/3). The loss fraction is
+at least c m^(-1/3) for all nonlinear readings of those sites. Yet linear
+combinations of readings can select both momentum and color. For example,
+on finite periodic cuts of this comparison field with its zero mode
+removed, the centered squared length of a single nonzero spatial
+Fourier mode (sum over the three colors) is a sum of neutral two-site
+readings. It is a transfer eigenfunction with eigenvalue exp(-2 omega(k)):
+each mode is a stationary Gaussian autoregression and the centered
+square lies in its second chaos. Taking the lowest nonzero momentum
+on increasing cuts makes this energy vanish in fine units. In infinite
+volume the same conclusion follows by using wave packets shrinking in
+momentum around zero. Uniform bounds for separately chosen readings
+therefore do not extend automatically to their coherent spatial sums.
+
+Even the color-neutral sector attains the upper bound order. Normalize
+the block-average linear reading to unit variance in each color, call
+these readings X_A, and take f=sum_(A=1)^3 (X_A^2-1)/sqrt(6).
+If rho^2 is the fraction of one-color variance predicted one tick
+back, its loss is 1-rho^4<=2(1-rho^2)<=C/R by the linear calculation.
+For the neutral reading of one site the connected normalized heat at
+n ticks is exactly
+
+       [ int C(k) exp(-n omega(k)) dk / int C(k) dk ]^2.
+
+It is comparable to n^(-4) for n>=1: omega is comparable to |k|,
+C(k) to 1/|k|, and the radial exponential integral is of order n^(-2).
+Thus a volume-independent one-tick loss bound on the full local algebra,
+even as strong as c/R and even in the neutral sector, accommodates
+arbitrarily small physical energies.
+
+At an infinite spatial regulator with finite fixed mesh a, suppose the
+union of local cube algebras is dense in the cut vacuum sector. Then
+the exact infimum over that sector of L(f)/Var(f) is lim_(R->infinity)
+alpha(R), by boundedness of I-P^2 and density. A floor uniform in R of
+1-exp(-2am) would imply H>=m on the centered sector. The original
+Wilson bound (1) controls small cubes, whereas (9) illustrates precisely
+the spatial-size dependence that must be resolved before using density.
+Passing such a bound to a continuum construction also requires convergence
+of a physical dense source family in the intended order of limits.
+
+8. Why summing the observations over translations does not supply a frame
+
+There is a finite-regulator test in the original SU(2) Wilson theory.
+Choose two spatial elementary plaquettes with parallel orientations
+separated far enough that every translate of an R-cube misses at least
+one entire plaquette (possible for a sufficiently large spatial torus).
+Put W equal to the sum over all spatial translates and proper cubic
+rotations of the product of their two fundamental real traces. Let h>0
+denote the original finite-torus Perron vector, continuous and bounded
+away from zero on the compact cut. In the cut coordinates pi=h^2 dHaar
+put v=W/h^2. This is a nonzero vector, since at the flat configuration
+every summand is positive and the functions are continuous. It is gauge
+invariant, electric-center neutral, invariant under proper cubic
+rotations, and has fine spatial momentum zero.
+
+For any one translated cube Q and every invariant L^2 reading u of Q,
+<u,v>_pi=int conj(u) W dHaar=0. Indeed in each summand one of the two
+disjoint plaquettes has a private edge outside Q. Haar integration of
+its fundamental representation vanishes. This also proves centering of
+v. Thus the closed linear span of the readings of all translated cubes
+of this size has a nontrivial orthogonal complement even in these
+symmetry sectors. Arbitrary products involving multiple cubes change
+the observation space and are not covered by this test.
+
+The positive-time Wilson transfer at fixed regulator is self-adjoint
+and injective on the invariant cut sector (all normalized kinetic
+representation multipliers are positive and the magnetic weight is
+invertible). It commutes with the listed symmetries. Hence its positive
+powers have dense range also on the centered sector with these
+symmetries, by the orthogonal-complement characterization of a dense
+range. The normalized v is approximable arbitrarily well by normalized
+positive-time preparations from signed cut sources at this regulator.
+This does not bound their preparation norms or place v in a low-energy
+band. It pinpoints why a proposed lower frame bound on the sum of the
+cube projections requires an additional estimate specific to low energy.
+
+More generally, pack k+1 such plaquettes separated so each R-cube can
+meet at most one. Use their product of traces in place of the pair and
+average over the same symmetries. The resulting bounded centered v is
+orthogonal to every function of every union of k translated cubes.
+This includes adaptive choices using only prior readings and independent
+randomness: condition on the randomness and partition by the finite
+sequence of queried cube positions. Each resulting transcript function
+times its sequence indicator is a function of the specified union.
+For sufficiently small positive epsilon the two exact probability laws
+(1+epsilon v)pi and (1-epsilon v)pi have identical transcript laws.
+They are auxiliary probability perturbations, without a Wilson
+low-energy assertion.
+
+SpacetimeCollarResetForTheCompleteWilsonCubeAlgebra.txt gives a stronger
+bound exp[-C((R+1)^4+(R+1)^8/b)] on an embedded cube by a spatial and
+temporal collar. The spatial-size issue in (9) and this projection test
+apply to that bound as well.

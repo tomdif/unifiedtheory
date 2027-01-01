@@ -1,0 +1,283 @@
+Short-time Wilson tube contraction using only an adaptive exterior record
+
+Use the homogeneous stationary SU(2) Wilson path on the aligned finite
+periodic spatial tori of ConditionalReplicaExchangeAcrossGrowingWilsonTubes.txt,
+with log N=O(b), and the separated packing and anchored gauge quotient
+there. Fix A>0 with j=AR integral (rounding j has the same limit),
+R=floor(b^(1/1000)). There is an observation Y on an open time interval
+of O(bR) ticks about the two central cuts j ticks apart with the following
+properties.
+
+* A guard layer of fixed spatial width is always observed. Each remaining
+  tube is either left completely hidden, including its ends, or added to
+  the observation. This decision uses the initially observed guard links
+  only. No cap values, regularity bits about hidden ports, or full cuts
+  are read to make it.
+* A specified tube is revealed with ordinary stationary probability
+  <=C exp(-c b^(.02)). At any slice the expected observed fraction of
+  spatial links is O(1/R)+C exp(-c b^(.02)) for a regular packing.
+* On each resulting conditional law, the maximal correlation of all
+  square-integrable physical observables at the two central cuts is at
+  most exp(-j theta_min)+O_A(b^(-1/80))+o(1). Here liminf R theta_min
+  >=pi sqrt(2)/5, from the pinned transverse Maxwell operator. On a
+  fiber with all ports observed the conditional variances vanish.
+
+The observation extends farther in time than the two cuts. The Dirichlet
+energy is charged at j ticks. The distinction matters for the physical
+innovation floor. This proof uses the actual normalized Wilson tube
+kernels, not a change of law of the whole lattice to independent cells.
+
+1. An exterior-measurable choice for the full open interval
+
+Set v=1/64. Retain (leave hidden) exactly those tubes for which one
+exterior gauge in the whole spatial guard patch and open interval makes
+all prescribed link angles <=2 b^(-1/2+v), including the exterior
+links in closure paths and in exterior-only faces of the patch. Use a
+common chart at every time and for all prospective interior ports. One
+may test a countable dense set of gauges with a strict tolerance and
+choose the first passing gauge. Threshold constants have ample slack.
+
+To prove that this exterior-only test usually passes, use the same
+spatial root and fixed paths of length O(R) on each spatial guard.
+Every spatial boundary anchor connects to the exterior shell in bounded
+distance, and shell vertices connect there in O(R) steps. Set the root
+temporal transports to identity along the open interval, and use
+the rooted spatial path transports for the vertex gauges on each
+slice. An exterior spatial edge is now a holonomy of a closed word of
+length O(R); its filling in the full enclosing cube uses O(R^2) faces
+(commute successive coordinate blocks, or project the loop onto
+coordinate planes). A transformed temporal edge is bounded by the
+O(R) plaquettes of the ribbon between the same spatial paths at
+consecutive ticks. There is no factor proportional to the full time
+length in these deterministic bounds. If all plaquette chords in the
+enlarged patch are <=b^(-1/2+.01), the link angles are at most
+C b^(-1/2+.012), which passes the stated test. Fillings used for this
+sufficient event may include hidden links. The gauge and test themselves
+require only the exterior. The single-plaquette positive-tilt estimate
+of LocalWilsonActionDefectsAndTheTransferEnergy.txt, section 14,
+bounds failure per face by C exp(-c b^(.02)). The patch-time count is
+polynomial in b. A union bound proves the per-tube probability above.
+It makes no claim that all tubes of an exponentially large packing pass.
+
+2. Two long exterior buffers separate the ambient end weights
+
+On either side of a central B,j,B segment take n=M k additional ticks,
+with k=ceil(C_0 R log b), M=ceil(C_p b/log b) and B=ceil(b^(.025)).
+Choose C_0 sufficiently large once. In the chosen exterior gauge,
+fill every free link with identity. The total patch price in each length
+n buffer is <= C n R^3 b^(-1+2v), which is o(M b^(-3/4)). Thus the
+inexpensive-filling four-port estimate of the conditional replica note
+(8) applies separately on each retained outer buffer. The converse
+implication from inexpensive filling to a single small gauge is not used.
+
+For clarity, on a retained tube replace the outer buffer kernel L(a,u)
+by L(a,I)L(I,u)/L(I,I); the far and near arguments are a and u. Do
+the same at the far right. The four-port estimate bounds the absolute
+log error per replacement by d_b uniformly on every port, including
+rough far ends. Conditional on Y (with all rejected paths observed),
+the actual law and this normalized comparison differ by a density
+factor between exp(-4N^3 d_b) and exp(4N^3 d_b). The comparison
+factors across the retained tubes after integrating all far ports,
+even though the ambient end weights can couple them arbitrarily.
+C_p can make N^3 d_b=o(a^p) for any one prescribed p. This is the
+positive-kernel factorization in NormalizedWilsonTubeKernelsWithMovingBoundaryFields.txt,
+section 4. Unlike the earlier use, there is no near-cap conditioning.
+In each comparison tube the *one-sided priors* at the two near caps
+are independently generated by starting at the identity at the
+respective far end and propagating n ticks through its actual exterior.
+Normalize each of these positive one-sided messages to probability
+Haar mass one. Their scalars cancel out of the central law.
+
+3. A uniform amount of each one-sided prior is in a small region
+
+In common scaled principal tree-log coordinates define
+S={|x|<=b^.05}, C={|x|<=b^.10}. For any k-tick chunk in one of
+these long buffers, a probability input with mass at least 1/2 on S
+has normalized output mass at least 1/2 on S. This also holds in
+reverse time, so induction from the identity point mass covers
+arbitrarily many consecutive chunks.
+
+Here and below, raw kernels integrate probability Haar on free links
+and discard fixed-exterior scalar factors. The normalization of the
+output is at least exp(-C b^.10). Indeed for x in S integrate all
+other coordinates near identity in unit scaled boxes. The negative
+logarithm is at most C[|x|^2+R^4 log b(1+b^(2v))+R^4 log^2 b].
+On the other hand the raw kernel at arbitrary x,y is bounded by
+exp[-c R^(-7)(|x|^2+|y|^2)+C ||eta||^2] with scaled exterior logs
+of total squared norm O(R^4 log b b^(2v)). This is the global pinned
+chord and temporal-transport coercivity of the moving-boundary note,
+preserved by the squared-chord perturbation. Thus all pairs with x or
+y outside C together contribute at most exp(-c b^.193) before output
+normalization, regardless of the input probability.
+
+For x,y in C the raw k-step kernel in scaled coordinates agrees with
+the affine Gaussian kernel up to a common scalar and relative
+O(b^(-1/80)). For the conditional distribution in y use its Haar
+chart Jacobian; any input-only factor cancels. This fixed-port
+comparison follows by truncating the interior tuple at b^(13/80),
+Taylor expanding the action and the Haar factors there, and using
+coercivity outside. The negative tail exponent is b^.318 and the
+unit-box lower integral costs only O(b^.20) for these fixed ports.
+
+In the Gaussian row at given x the terminal y covariance is bounded
+above by C R^7 in chord coordinates, by the joint quadratic lower
+bound. At x=0 the affine mean there has norm <=C R^7||eta||, by
+solving the fixed-left quadratic equations. For general x in C its
+extra terminal displacement in transverse coordinates is the free-end
+row multiplier sech(k theta) on each spatial mode. To return to chord
+coordinates costs at most C R^(7/2): the pinned curl lower bound is
+||curl J z||^2>=c R^(-7)|z|^2, and curl J=curl Pi J with bounded
+curl norm. The terminal mean in chord norm is thus <=b^.03 for
+sufficiently large C_0 and b. The usual squared standard Gaussian
+exponential moment then gives row probability of leaving S at most
+exp[-c b^.093+C R^3]. For each x in C the same bound, up to a fixed
+factor, holds for the fraction in C outside S relative to the row
+mass in C of the true kernel, by the relative comparison. Combining
+with the raw tail and the output normalization proves the inductive
+claim. The claim places no upper bound on individual cap likelihoods.
+
+4. A flat-exterior action estimate with no prescribed terminal port
+
+Let Phi(x) be the infimum of flat-exterior price over paths of any
+integer length from x to identity, using half spatial prices at both
+ends. The direct jump gives b Phi(x)<=C |x|^2. For m>=B and a flat
+path from x to ANY port u of total price S_0, there is an intermediate
+port z with |z|^2/b <= C R^7 S_0/m. This follows by summing the
+spatial coercivity on the m-1 interior slices. Keep the path through
+z and jump directly to identity. Nonnegativity, the end half-weights
+and the one-jump upper bound give
+
+   S_0 >= Phi(x)/(1+C R^7/m).
+
+Conversely the minimum flat m-step action from x to identity is at
+most (1+C R^7/m)Phi(x). Extend a shorter near-minimizer at identity.
+For a longer one, find a cheap interior slice among its first m-1
+ticks, keep that prefix, jump to identity, and pad at identity.
+Take the near-minimizer error to zero. These two estimates make it
+possible to compare incoming and outgoing normalizations while allowing
+arbitrarily rough values in the true one-sided cap priors.
+
+5. Tail control for the actual normalized conditional operator
+
+Use the notation H,l,r and normalized Haar kernel T of section 1 of
+NormalizedWilsonTubeKernelsWithMovingBoundaryFields.txt, now integrating
+l and r against the respective one-sided priors. Over the B,j,B
+piece, K_ext=||eta||^2 <= C_A B R^3 b^(2v) = O_A(b^.06).
+Set e to a sufficiently small constant times R^(-8). Replacing just
+the exterior by identity changes the action on any path to within
+(1+-e)b S_0 +-C K_ext/e in exponent; all cap port values are initially
+held fixed. The free-terminal lower bound in section 4 therefore gives
+
+  log l(x) <= -(1-e)b Phi(x)/(1+C R^7/B) + C K_ext/e.
+
+To bound Hr from below, integrate the right prior on S (mass >=1/2).
+Use a flat B+j-step trial to identity and change its terminal cap to
+the prescribed value in S. Changing this cap together with the exterior
+has squared-inequality error C(K_ext+b^.10)/e. Integrate within 1/b
+of all trial variables at log cost O_A(B R^3 log b). This gives
+
+  log (Hr)(x) >= -(1+e)(1+C R^7/B)b Phi(x)
+                        - C(K_ext+b^.10)/e - C_A B R^3 log b.
+
+There is the same ratio estimate with sides reversed. In particular
+log[l(x)/(Hr)(x)] <= C(e+R^7/B)|x|^2 + O_A(b^.12).
+Both e and R^7/B are o(R^(-7)). Multiplying the square roots of the
+two ratio bounds by H leaves the pointwise Haar upper bound
+
+  T(x,y) <= exp[-c R^(-7)(|x|^2+|y|^2) + O_A(b^.12)].
+
+The Hilbert-Schmidt norm on the complement of |x|,|y|<=b^.11 is
+therefore <=exp(-c b^.213). This estimate uses the actual marginal
+normalizations; it needs no boundedness of the tested port functions.
+
+6. Inner ports and the common Gaussian law
+
+Consider the unnormalized joint, either one marginal or the total
+normalizer. At the ports fixed by that integral take norms <=b^.11.
+The part with either near cap larger than b^.14 costs at most
+exp(-c b^.273+C K_ext) by the same global endpoint coercivity. The
+priors are probability measures, so their densities need not be
+bounded. The part with both caps in S is at least exp(-C_A b^.22):
+each prior gives S mass >=1/2, and all unspecified internal and port
+coordinates can be restricted to unit scaled boxes about identity.
+The Haar cost O_A(B R^3 log b) fits this exponent. These are bounds
+in raw Haar at fixed ports, before a common change of coordinates.
+Thus omitting the large caps incurs a uniformly exponentially small
+relative error on all these inner densities and normalization.
+
+For both caps at most b^.14, conditional on their pair repeat the
+joint and marginal fixed-port comparisons on the B,j,B interval.
+The number of coordinates is now O_A(BR^3) and K_ext=O_A(b^.06).
+The b^(13/80) Taylor truncation still incurs O_A(b^(-1/80)) relative
+error, with tail exponent .318 exceeding the caps' .28 cost. The
+Gaussian bridge at any such cap pair differs on the inner regions
+from ONE affine Gaussian bridge with zero caps by a relative o(b^-1).
+Indeed the cap displacement in transverse coordinates is bounded by
+C b^.14 exp(-B theta_min), with B theta_min growing as a positive
+power of b; the inverse covariances are bounded and the affine mean
+grows only polynomially. The actual mixture law of the regular cap
+pairs uses weights proportional to their bridge partition function
+times the two priors. It is a probability law on pairs independent
+of the central test. The common Gaussian comparison survives that
+mixture. The preceding large-cap estimates then give the same
+comparison for the unconditioned inner joint and both marginals.
+
+Consequently the inner normalized operator differs from the compression
+of that Gaussian's normalized operator by O_A(b^(-1/80)) in operator
+norm, using pointwise relative domination and the unit norm of Gaussian
+conditional expectation. Section 5 pays its compact outer tail. Rank-one
+approximation and the Gaussian bridge formula give second singular value
+at most exp(-j theta_min)+O_A(b^(-1/80)) for each retained comparison
+tube. Tensorize the independent tubes and then compare variances to the
+actual conditional measure of section 2. If q is the single-tube bound
+(capped at 1), the result for Y is <=1-exp(-8N^3 d_b)(1-q).
+
+7. The unproved Yang--Mills input
+
+For the late centered source g=exp(-sH/2)f, write G(s)=||g||^2 and let
+I_Y(g) be half the sum of the two expected conditional endpoint
+variances. In the original stationary law the result gives
+
+ G(s)-G(s+aj) >= (1-rho_actual) I_Y(g)
+                      + E |E[g(U_0)-g(U_j)|Y]|^2 / 2.
+
+The multiplicative coefficient stays positive independently of b and
+the macroscopic spatial volume under the stated growth bound. A
+common positive lower bound on the right divided by aj G(s), on a
+total family at late preparations with a calibrated continuum limit,
+would give the physical mass gap. The new conditional contraction and
+the ordinary expected sparsity of Y do not bound that source-relative
+quantity. Slow energy can remain visible on spatial guards over time.
+
+In particular any actual state g in the physical spectral band [0,E]
+satisfies I_Y(g) <= (1-exp(-ajE)) ||g||^2 /(1-rho_actual). This
+recovery bound is at scale aR rather than the full buffer duration.
+It is compatible with arbitrarily small E.
+
+8. A sharper comparison of the flat action values
+
+There is also an exponential-in-buffer-length version of the comparison
+in section 4. Write F_m(x) for the minimum flat action with the end
+free, and P_m(x) for the minimum with the end at identity. These
+minima exist on the compact group. Every first step pays at least
+V(x)/2, and for m>=1 the one-jump trial gives F_m(x) <= C R^7 V(x).
+The same trial gives P_1(x) <= C R^7 F_1(x). If y is the first port
+of an optimal (m+1)-step free path and e(x,y) its one-step action
+(minimized over the joining gauge), the half-weight convention gives
+
+ F_(m+1)(x)=e(x,y)+F_m(y),    F_m(y) <= (1-c R^(-7))F_(m+1)(x).
+
+Following that step and then the optimal pinned path bounds P_(m+1).
+Induction gives P_m(x) <= [1+C R^7(1-c R^(-7))^(m-1)] F_m(x).
+This compares the pinned and free costs at the same horizon. The
+free values F_m are nondecreasing in m by truncation and every F_m
+is at most Phi; Phi is at most P_m. Thus their relative comparison
+with Phi has the same exponential error. In section 5 it suffices
+even to take B=ceil(C R^7 log b) for large enough C. The longer B
+used above avoids needing this refinement.
+
+The abstract induction is kernel checked as pinned_price_le_free in
+UnifiedTheory/Clay/YangMills/WilsonBufferedVarianceComparison.lean.
+The same file verifies transfer_centered_difference, the real-valued
+variance comparison used after factoring the buffers. The tube
+estimates and their application to the Wilson measure are analytic.

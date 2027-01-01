@@ -1,0 +1,318 @@
+Wilson mass from a fixed interval of integer-time correlations
+19 November 2026
+
+Let C(v)=int exp(-v x) sigma(dx) for the normalized energy measure of
+a centered Wilson state, or of a positive total ensemble off the vacuum.
+In the second case M=inf supp sigma is the full excitation threshold.
+Section 1 of FixedWidthWilsonHeatDeterminant.txt constructs such an
+ensemble from a countable total set and a fixed time difference. The
+argument below uses only the positive transfer. At lattice spacing a
+it can use exclusively integer powers of the original Wilson transfer.
+An infinite-volume, continuum conclusion presupposes a nontrivial
+reconstructed theory and a total ensemble in the intended sector.
+
+1. A determinant with all times in a single fixed physical interval
+
+Fix s>0 and choose h>0 depending on N. For 0<=i,j<N set
+
+  v_ij=s+(i+j)h,  A_ij=C(v_ij)/v_ij,  B_ij=1/v_ij,
+  v_N=s+(N-1)h,  d_N=det(A)/det(B),  m_N=-log(d_N)/(N v_N).
+
+When hN stays bounded and N tends to infinity, m_N tends to M.
+There are no time derivatives in this test. The end time s+2(N-1)h
+can be held fixed. There are only 2N-1 distinct readings. For
+example at a lattice cutoff one can round s and h to multiples of
+a with s_a->s and N h_a bounded. No large physical times or
+fractional powers are needed. All finite matrices are strictly
+positive definite. This statement uses an exactly known reference
+matrix even when its small eigenvalues would be numerically delicate.
+
+Put W(E)=sigma([0,E]). Tonelli gives C(v)/v=int exp(-vE)W(E)dE.
+Expanding both determinants of the functions exp(-ihE) shows that
+d_N is the expectation of prod_i W(E_i) under the probability with
+joint density proportional to
+
+        prod_i exp(-s E_i) prod_(i<j)(exp(-hE_i)-exp(-hE_j))^2
+
+on [0,infinity)^N. This reference probability is explicit and the
+same for all Wilson laws. Translating all energies up by D changes
+the unnormalized integral by exp(-N v_N D). Thus the minimum energy
+is exponential of rate Nv_N, and conditional on the minimum being
+at least D, subtracting D restores the original joint distribution.
+In particular d_N<=exp(-N v_N M), so m_N>=M at each finite N.
+Even d_N<=C(Nv_N) follows by bounding the product by W(min E_i).
+
+2. Counting the reference particles in a bounded energy interval
+
+Denote the number with E_i<=L by n(L). If h<=s, then for all L>=0
+
+        E n(L) <= 2 sqrt(N(s+Nh)L).                              (1)
+
+Make the change x_i=exp(-hE_i). The density becomes proportional to
+prod x_i^alpha times the squared Vandermonde on [0,1], alpha=s/h-1.
+For z>1 write R=sum_i (z-x_i)^(-1). Integrate the total derivative
+of F(x_i) times the joint density, summed over i, with
+F(x)=x(1-x)/(z-x). The endpoint terms vanish and collisions do not
+produce boundary terms. The result is
+
+       z(z-1) E R^2 + alpha(z-1) E R = N(N+alpha).                (2)
+
+Indeed F=x+z-1-z(z-1)/(z-x). The derivative terms and distinct-pair
+difference quotients 2[F(x_i)-F(x_j)]/(x_i-x_j) together give
+N^2-z(z-1)R^2. The one-body alpha F(x)/x terms give the rest.
+For alpha>=0 use Jensen in (2) and put z=2-exp(-hL), L>0.
+Each counted particle contributes at least 1/[2(1-exp(-hL))] to R.
+The bound 1-exp(-hL)<=hL proves (1). At L=0 continuity suffices.
+
+For later use, if Nh->H>=0 and s->s_*>0, the mean reference count
+has the sharper law, for every fixed L>0,
+
+       E n(L)/sqrt(N) -> 2 sqrt((s_*+H)L)/pi.                     (3)
+
+Here is a direct justification. Use the projection kernel K_N of the
+first N polynomials for x^alpha dx, obtained by integrating the
+expanded Vandermonde. Its one- and two-point densities with respect
+to this measure are K_N(x,x) and K_N(x,x)K_N(y,y)-|K_N(x,y)|^2.
+For the positive test (z-x)^(-1) this gives Var R<=ER/(z-1).
+Put z=1+h w, w>0 fixed, and Y=hR/sqrt(N). Then
+
+  (1+hw)w E Y^2 + alpha h w E Y/sqrt(N) = h(N+alpha),
+  Var Y <= EY/(w sqrt(N)).
+
+Consequently EY->sqrt((s_*+H)/w). This is the Stieltjes transform of
+sqrt(s_*+H) dy/(pi sqrt(y)) on y>0, for the coordinate y=(1-x)/h.
+For clarity, weight the empirical mean measure divided by sqrt(N)
+by 1/(1+y) and compactify [0,infinity]. Its total mass is bounded
+by the transform at w=1. The tests (1+y)/(w+y) determine each weak
+limit, including any mass at infinity. After putting u=1/(1+y)
+they are 1/[1+(w-1)u]; their Taylor coefficients about w=1 give all
+polynomial moments on [0,1]. The indicated limiting density has
+the required transforms. Removing the weight on a compact interval
+gives the count limit there, since it has no endpoint atoms. For
+E<=L the moving y endpoint (1-exp(-hL))/h tends to L. This proves
+(3), without assuming anything about the interacting spectral law.
+
+3. The continuum implication along one diagonal and finite soft weights
+
+For any D>M, L>0, set q=sigma([0,D]) and p=sigma([0,D+L]), so
+0<q<=p<=1. Restrict the reference integral to min E_i>=D. After
+translation, W(E_i+D)>=q for E_i<=L and is >=p otherwise. Jensen
+and (1) give the finite inequalities
+
+  -Nv_N D + N log p - k_N log(p/q) <= log d_N <= -Nv_N M,
+  k_N=min(N,2 sqrt(N(s+Nh)L)).                                    (4)
+
+For fixed D,L the last cost is o(N). Let L grow so p tends to one,
+and then let D decrease to M. This proves section 1. If p is
+bounded below independently and m_N>D+log(1/p)/v_N, the simpler
+bound q<=exp[-N(v_N(m_N-D)+log p)/k_N] follows by (4).
+
+More importantly, suppose normalized original Wilson energy laws
+sigma_a converge weakly to the calibrated continuum probability sigma
+on [0,infinity). Choose ANY N=N(a)->infinity with s_a->s>0,
+N h_a bounded and positive h_a. Then
+
+       limsup_a m_(N(a),a) <= inf supp sigma.                      (5)
+
+To see this fix D>inf supp sigma. The open neighborhood [0,D) in
+the half-line has positive sigma mass, so q_a has a uniform
+positive lower bound eventually. Given eta>0 choose L with
+sigma([0,D+L))>1-eta. Then p_a>=1-2eta eventually. In (4) the
+bounded log(p_a/q_a) costs o(N), independent of any rate of weak
+convergence. Send eta to zero and D to the continuum lower edge.
+A uniformly positive lower bound on the measured m_(N(a),a) along
+even one such joint sequence would prove a continuum gap for a
+total ensemble with this convergence. No growing-order convergence
+rate for individual matrix entries has been assumed. Small finite
+cutoff eigenvalues that disappear from the limiting measure do not
+invalidate the direction of (5). The reverse inequality for an
+arbitrary joint sequence has not been used.
+
+Weak convergence here includes high-energy tightness. With a
+fixed preparation tau a directly verifiable sufficient tail control
+is sigma_a^tau((L,infinity))<=exp(-tau L/2) C_a(tau/2)/C_a(tau)
+for sigma_a^tau proportional to exp(-tau E) sigma_a. Multiplying
+by this strictly positive physical heat preserves the bottom of a
+given spectrum. The normalization and the surviving physical
+source are important in the simultaneous-cutoff conclusion (5).
+
+4. Decay that follows for calibrated Wilson correlations
+
+In the orthonormal basis for B, A is the compression of multiplication
+by W on the first N reference functions. Thus d_N<=exp[-Tr(I-A')]
+for A'=B^(-1/2) A B^(-1/2), and the trace on the right is the
+integral of (1-W) against the reference one-point density. If
+C(u)<=c<1 at some physical u>0, choose L>0 with c exp(uL)<1.
+Markov's inequality gives W(L)<=c exp(uL). Equations (1)-(3) imply
+
+ limsup (log d_N)/sqrt(N)
+     <= -(1-c exp(uL)) 2 sqrt((s_*+H)L)/pi < 0.                  (6)
+
+This also holds for varying true cutoff laws with a common such
+physical heat bound. For a fixed nonzero normalized centered state
+C(u)<1 for every u>0, even with an accumulation of energies at
+zero. More generally (3), restricted first to compact intervals,
+gives the upper bound -(2/pi)sqrt(s_*+H) int sqrt(x) sigma(dx)
+on this limsup, allowing negative infinity. Indeed the integral
+of (1-W(E))/sqrt(E) is 2 int sqrt(x) sigma(dx) by Tonelli.
+
+For the gapless probability sigma(dx)=x exp(-x)dx the order in
+(6) is sharp. It has C(v)=1/(1+v)^2 and W(E)=1-(1+E)exp(-E).
+With V=-log W, Jensen gives log d_N>=-E sum_i V(E_i). The latter
+expectation is bounded by 2 sqrt(N(s+Nh)) int sqrt(L_y) dy,
+where L_y is the upper endpoint of {E: V(E)>y}. This is (1)
+integrated in y. The integral is finite because it equals
+(1/2)int_0^infinity V(E)dE/sqrt(E): V(E)=O(1+|log E|) at zero
+and O((1+E)exp(-E)) at infinity. Hence -log d_N is between two
+positive constants times sqrt(N). Quadratic power-law heat already
+produces this much determinant suppression on a fixed interval.
+
+5. A joint, integer-time Wilson deficit and the norm that disappears
+
+Take the centered elementary transported magnetic plaquette pair
+on the homogeneous stationary Wilson lattice at fixed physical
+spatial side, normalized by its raw variance. Let b be the bare
+coupling, d=floor(b^(1/2000)), and v=ad along the matched logarithmic
+trajectory. Equations (3) and the growing-stencil Ward estimate in
+section 3 of PhysicalHeatOfTheSameLocalWilsonPlaquettePair.txt give
+the actual C_a(v)=G(d)/G(0)<=C d^(-8), with C independent of the
+cutoff on this trajectory.
+
+An elementary finite bound preserves this microscopic estimate
+across the entire positive physical measurement window:
+
+           d_(N,a)^(1/N) <= e C_a(ad) + N ad/s_a.                 (7)
+
+Indeed the mean total reference energy is exactly
+sum_(i,j<N) 1/(s_a+(i+j)h_a)<=N^2/s_a. Differentiate the log
+reference integral with respect to s_a, using the explicit Cauchy
+determinant det[1/(s_a+(i+j)h_a)], whose numerator is independent
+of s_a. At most a fraction N/(s_a L) of the reference particles
+is above L in expectation. The arithmetic-geometric mean of the
+N positive eigenvalues of A' gives d_N^(1/N)<=Tr(A')/N. Bound W
+by e C_a(ad) below L=1/(ad) and by one above it to prove (7).
+
+For example choose N=floor(a^(-1/2)) and choose s_a, h_a integer
+mesh multiples with s_a->s and Nh_a->H>0. The right side of (7)
+goes to zero. Thus even this original interacting plaquette source
+gives more than exponential-in-order suppression along a genuine
+joint sequence in a fixed positive physical interval. Its raw
+unit-normalized correlation at EVERY fixed positive physical time
+tends to zero by monotonicity and C_a(ad)->0. Its spectral mass
+escapes to infinity, so it has no limiting probability on finite
+energies in this normalization. Rescaling the source after a
+positive physical preparation replaces C_a(v) by
+C_a(tau+v)/C_a(tau). Equation (7) for the raw law supplies no
+uniform deficit for that ratio. A proof for a surviving total
+ensemble in (5) would settle the spectral bound. That dynamical
+estimate and unconditional continuum existence remain open.
+
+6. The actual retained-mean refresh cannot generate the missing
+   rate, even on growing matrices with coherent signed sources
+
+Let M_a be the one-tick Wilson transfer, normalized to the Perron
+eigenvalue one. Section 5 of
+ThermalFluctuationsOfTheRetainedWilsonPlaquetteMean.txt obtains for
+each fixed positive interior heat-bath update time a self-adjoint
+(reflection-symmetrized if needed) marked physical buffer K_a with
+
+   ||K_a-gamma M_a^n|| <= epsilon_a -> 0,   gamma>0,   tau_a=an.
+
+The buffer has fixed positive physical duration in the limit. The
+mark uses the two-replica change in the retained conditional mean
+of the full-cut time-averaged Wilson plaquette pair, with its
+nonzero fluctuation-scale normalization. The cited estimate uses
+the local growing-stencil Wilson Ward inputs and the pinned bridge
+estimates stated there.
+
+The following comparison holds for ANY such operator-norm estimate.
+For a normalized positive ensemble of unit states f_l with weights
+w_l, let C_a(v)=sum_l w_l <f_l,exp(-vH_a)f_l>. Allow arbitrary
+signed or complex combinations of the time preparations. For r_i>0
+put
+
+  A^K_ij = sum_l w_l <exp(-r_i H_a) f_l,
+                        K_a exp(-r_j H_a) f_l> / (r_i+r_j),
+  A^tau_ij=C_a(tau_a+r_i+r_j)/(r_i+r_j),
+  A^0_ij=C_a(r_i+r_j)/(r_i+r_j).
+
+In Hermitian matrix order, uniformly in N and in the r_i,
+
+  -epsilon_a A^0 <= A^K-gamma A^tau <= epsilon_a A^0,
+  A^tau >= C_a(tau_a) A^0.                                       (8)
+
+For the first assertion write 1/(r_i+r_j) as the integral over
+y>=0 of exp[-(r_i+r_j)y]. Then apply the operator norm bound to
+each vector sum_i z_i exp[-r_i(H_a+y)] f_l before integrating.
+This proof retains all cross terms even if K_a and H_a fail to
+commute. For the second assertion the integrated Gram forms for
+A^tau and A^0 have respective weights
+
+  W_tau(E)=int_[0,E] exp(-tau_a x) sigma_a(dx),  W(E)=sigma_a([0,E]).
+
+The average of the decreasing function exp(-tau_a x) conditional
+on x<=E is at least its unconditional average C_a(tau_a). More
+explicitly, the covariance of this function and 1_(x<=E) is
+nonnegative by integrating the product of the two same-sign
+differences against two independent samples. This proves (8).
+The cumulative comparison for every integrable antitone preparation
+and every probability measure on the real line is also proved in
+UnifiedTheory/Clay/YangMills/PhysicalWilsonCumulativeHeat.lean,
+theorem cumulative_preparation. This kernel check covers atoms
+and lower intervals of zero probability.
+
+Set eta=epsilon_a/[gamma C_a(tau_a)]. If eta<1 and the r_i are
+distinct, A^K is strictly positive definite. Normalize the marked
+matrix by Z_K=sum_l w_l <f_l,K_a f_l>, the ideal one by C_a(tau_a).
+Since |Z_K-gamma C_a(tau_a)|<=epsilon_a, (8) bounds these two
+normalized matrices between factors (1-eta)/(1+eta) and its
+reciprocal of each other. For the grid in section 1 this gives
+
+  |m_N(marked)-m_N(physically prepared)| <=
+             log[(1+eta)/(1-eta)]/v_N.                             (9)
+
+The prepared law uses exp(-tau_a x) sigma_a(dx)/C_a(tau_a).
+The marked statistic uses det(A^K/Z_K)/det B. No independent
+error per entry or factor inverse to the smallest Gram eigenvalue
+appears in (9). With C_a(tau_a) bounded below, the right side
+vanishes even for arbitrarily fast growing N. On any fixed
+nonzero calibrated source with a nonvanishing heat normalization
+the retained-mean refresh has exactly the original leading
+determinant rate. This closes the possibility that coherent
+higher-order cancellation could magnify this particular leading
+local response into an extra mass term. The primitive Wilson
+transfer, or an update probing larger physical fluctuations, would
+still have to give a positive rate of its own.
+
+7. Precision sufficient for interval data
+
+There is also a one-sided finite certificate if input entries are
+known only in intervals. Suppose q=sigma([0,D])>0. The original
+matrix A dominates q e^(-sD) J B J, where J is the diagonal with
+J_ii=exp(-ihD). This follows by retaining W>=q on E>=D. Hence
+
+  lambda_min(A) >= q exp[-(s+2(N-1)h)D] lambda_min(B).
+
+The diagonal of the inverse Cauchy matrix is explicit by the
+ratio of its principal cofactor and determinant:
+
+  (B^(-1))_ii = prod_(j<N) (s+(i+j)h)^2 /
+         [(s+2ih) h^(2N-2) (i!)^2 ((N-1-i)!)^2].
+
+If s stays in a fixed compact positive interval and Nh tends to
+H>0, its sum is at most exp(CN) for a fixed C. Indeed
+i!(N-1-i)! >= (N-1)!/2^(N-1), and h(N-1) is bounded below on the
+tail. This gives an explicit lower bound on lambda_min(B) since
+B is positive definite. For Hermitian measurements Atilde with
+maximum entry error delta, ||Atilde-A||<=N delta. Then
+Atilde+N delta I is an upper bound for A. Its determinant divided
+by det B gives a certified upper bound on d_N and hence a lower
+bound on m_N. If q,D are uniform, N delta/lambda_min(A)->0 makes
+the certified lower bound differ from the exact m_N by o(1).
+A fixed positive heat reading C(u)>=c supplies such q,D through
+q>=C(u)-exp(-uD). For example, actual absolute errors O(a^eta)
+throughout the window would pay the conditioning at orders
+N<=k log(1/a) with k>0 sufficiently small. This precision statement
+does not provide measurements or errors for the continuum Wilson
+law. Coherent errors controlled by (8) have the stronger uniform
+estimate (9) without any restriction on N.

@@ -1,0 +1,136 @@
+Nearby excited Wilson levels and the midpoint curvature of short sources
+18 November 2026
+
+1. A finite-regulator obstruction with a positive vacuum gap
+
+Fix a cubic spatial SU(2) Wilson torus of side N>=5, V=N^3. Except
+at a countable set of positive bare couplings, the actual neutral
+transfer has distinct excited levels with arbitrarily small differences
+of their logarithmic eigenvalues. These pairs can be taken above any
+fixed regulator energy. This statement is about a fixed finite spatial
+lattice; its gauge-invariant Hilbert space is infinite dimensional.
+
+Remove the common scalar per step and write L(b)=M C M as in
+ElectricRepresentationsOnTheLowWilsonTransferBand.txt. Here
+M=exp(-b S_sp/2), 0<=S_sp<=6V, and C is normalized electric
+convolution. Work in the gauge-invariant trivial electric-center
+sector. C, M and L preserve it. A gauge-invariant spin network with
+integer edge labels t_e has kinetic eigenvalue product c_(t_e), with
+c_t=I_(t+1)(b)/I_1(b). The min-max principle on C^(1/2) M^2 C^(1/2)
+places each ORDERED positive eigenvalue of L between exp(-6Vb) and
+one times the corresponding ordered eigenvalue of C in that sector.
+
+Choose two vertex-disjoint elementary spatial square loops. The
+product of their spin characters with labels L+q,L-q is kinetic
+eigenfunction c_(L+q)^4 c_(L-q)^4 and is electric-center neutral
+because both loops are contractible. Take integer R large, b_R=R^-3,
+R<=L<=2R and 0<=q<=floor(sqrt(R)). The negative log eigenvalue is
+
+  8L log(2/b_R)+4 log[(L+q+1)! (L-q+1)!]+O(b_R^2).
+
+The error is uniform: after its first term the positive series of
+I_j differs from one relatively by O(b_R^2) for all j>=1. Increasing
+q by one changes the factorial term by 4 log[(L+q+2)/(L-q+1)]>=c/R.
+The entire q band has width O(1) by summing O((q+1)/L), whereas the
+centers for successive L are separated by order log R. The min-max
+error 6V b_R is smaller than c/R on the fixed volume. Thus at b_R
+there are at least c R^(3/2) DISTINCT actual eigenvalues, each with
+negative log at most C R log R. No assertion of simple multiplicity
+or of exact eigenvectors localized on the two squares is used.
+
+Continue these different positive eigenvalues forward as analytic
+branches. Locally this is the finite-dimensional analytic Hermitian
+Rellich theorem on the range of the Riesz projection of each isolated
+nonzero cluster; the Wilson kernels are real analytic in b in HS norm.
+For a local unit eigenvector v of eigenvalue lambda,
+
+  lambda'=-lambda <v,S_sp v>+<Mv,C' Mv> >= -6V lambda.            (1)
+
+Indeed C'>=0: each adjacent ratio I_(j+1)(b)/I_j(b), j>=1, is the
+mean of x under the density proportional to exp(bx)(1-x^2)^(j-1/2)
+on [-1,1]. Its derivative is the variance. Their product gives c_t,
+so every electric multiplier is nondecreasing. Formula (1) keeps
+each selected branch bounded away from zero on any finite forward
+coupling interval. It therefore continues through that interval:
+at an alleged first endpoint a finite positive spectral cluster
+contains it, and the local analytic branches extend across the
+endpoint. For the local analytic eigenvalue theorem see Alekseevsky,
+Kriegl, Losik and Michor, Choosing roots of polynomials smoothly,
+section 7 (https://www.mat.univie.ac.at/~michor/roots.pdf).
+
+Two branches that started at different values in this group cannot
+agree identically; their forward collision set is discrete. Union
+over its finitely many pairs and all integer R is countable. At any
+fixed b>0 outside this union, for all large R, all c R^(3/2) values
+are still distinct, in the interval [0,C R log R+6V b] of negative
+logs by (1). Some two have separation at most C_(b,V) log R/sqrt(R).
+Deleting the finite number of levels below any fixed ceiling preserves
+the conclusion. The Perron scalar cancels in every such difference.
+For a countable list of regulators with b=b_ref+d_N for fixed shifts,
+the same conclusion holds on all of them for b_ref outside a countable
+union of shifted sets. This does not identify any specified coupling
+as generic. A separate unconditional strong-coupling sequence follows
+already at b_R from the two levels q=0,1,L=R, with separation
+4/R+O(1/R^2+V/R^3). The vacuum-to-first-excitation log gap there grows
+as 4 log(1/b_R)+O_V(1), by the smallest neutral plaquette network and
+the same min-max estimate.
+
+2. Actual one-tick Wilson observations and the normalized ratio
+
+On a time circle T=4r, r>=2, write C(k) for the reflected heat of
+the r-step source B, symmetrized with its reflection. In an eigenbasis
+its value at k=r-j is the integral of cosh(j theta) against the
+positive midpoint weights, theta=log(lambda_i/lambda_j). Thus
+D_j=C(r-j)-C(r) is the integral of cosh(j theta)-1. For D_1>0,
+
+   D_2/(2D_1)-1 = weighted mean of cosh theta,
+
+with the extra factor cosh theta-1 in that mean. Exactly degenerate
+pairs drop out. Nearly degenerate pairs at arbitrarily high absolute
+energy do not.
+
+Choose either pair from section 1 with real unit eigenfunctions
+e_i,e_j. Let K_1(x,y)>0 be the actual one-step Wilson kernel on
+the full physical spatial slices. The bounded real observation
+
+       [e_i(x)e_j(y)+e_j(x)e_i(y)] / K_1(x,y)                     (2)
+
+is supported on two consecutive slices. The eigenfunctions are
+continuous by the nonzero eigenvalue equation and the continuous
+kernel, and the denominator has a positive minimum at fixed volume.
+Its one-step operator has exactly the two indicated entries.
+Padding by empty steps to fill the quarter changes their amplitudes
+but adds no other entries. Thus D_1>0 and exactly
+
+     arcosh[D_2/(2D_1)-1] = |log(lambda_i/lambda_j)|.              (3)
+
+Rescaling and adding a constant makes (2) lie in [1/4,3/4] without
+affecting (3); the added operator after padding is proportional to
+L^r and has no off-diagonal entries. If a forward time difference
+is required, subtract a one-tick translate of (2) with enough room
+in the quarter. The two entries acquire nonzero eigenvalue-difference
+factors and (3) is unchanged. Finite real combinations of gauge-
+invariant spin networks on the two slices approximate (2) uniformly
+by Peter-Weyl and gauge averaging. One can keep reflection symmetry
+and center neutrality by averaging, and keep a strict positive margin
+after scaling. At each fixed pair D_1>0, so sufficiently accurate
+finite approximants give the same conclusion with arbitrarily small
+error. The required representation labels and accuracy depend on the
+pair.
+
+Consequently there is no positive lower midpoint floor uniform over
+all bounded two-slice neutral sources on those generic ORIGINAL Wilson
+regulators, even individually. Their finite spatial-volume vacuum
+has a positive gap by strict positivity, compactness and simplicity
+of its Perron eigenvalue. The selected observations can use the
+whole spatial slice and depend on the regulator and on high spins.
+The failure is compatible with any gap for fixed spatially compact
+continuum sources. In particular for the two off-diagonal amplitudes
+alone, their signal satisfies
+
+    D_1/sqrt(W/Z) <= sqrt(2) (p_i p_j)^(1/4) (cosh theta-1),
+
+where p_i=lambda_i^T/Z, W=||B||_4^4. This follows by Cauchy on the
+two squared amplitudes. The denominator signal can become arbitrarily
+small even relative to the actual four-source bound. The construction
+does not lower the bottom of the vacuum excitation spectrum.

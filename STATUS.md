@@ -8,6 +8,99 @@ records retain their original source hashes and checkout scope.
 count, algebraic parameter fit, finite-volume gap, or numerical scan closes
 those targets on its own.
 
+## External Yang–Mills integration (2026-11-11)
+
+The [October construction](external/yang_mills/README.md) is pinned at upstream
+revision `55ba9fc36293b3f4d52c6b1f813169a0be76ee98`, isolated on Lean 4.32.0.
+The main project remains on 4.28.0. The unchanged upstream public specification,
+local field interfaces, and the new coordinate/field bridge compile on 4.32.0.
+All **17 audited adapter endpoints** use only standard axioms. Upstream integrity
+checks covered 9,508 supplied files, 43 review modules, and four normalized
+specification correspondences; these counts are not a completed proof rebuild.
+
+The local construction build was stopped after the disk-capacity check. On the
+supplied RunPod, the complete source build and all 43 review modules passed.
+`Constructed.lean` now compiles against that build, with both construction
+endpoints passing the standard-axiom audit. The four Comparator controls and the public-submission Comparator check passed.
+The acceptance check stopped when the persistent volume hit its disk quota;
+acceptance and OPE then passed on separate scratch storage. All three targets
+passed across these runs. The
+configured development mode has no Landrun isolation or external kernel. The
+[verification record](data/yang_mills_external_verification.json) preserves this
+boundary, and the [mapping](data/yang_mills_external_integration.json) retains all
+twelve full-target rows as open. Neither the assessment nor these adapters
+establishes a mass gap or TOE.
+
+The [excitation bridge](external/yang_mills/Excitation.lean) proves a
+nonzero vacuum-orthogonal vector and an existential non-vacuum field word
+for the same accepted construction and selected phase.
+[EnergyWindow](external/yang_mills/EnergyWindow.lean) constructs a nonzero
+packet supported in `(delta,R]`, with `0<delta<R` and two-sided exponential
+heat-correlation bounds. The lower endpoint depends on the packet.
+[HeatGap](external/yang_mills/HeatGap.lean) proves that an empty positive-energy
+interval for the actual PVM is equivalent to a common strict heat contraction
+at one positive time. It also constructs arbitrarily slow packets if no gap
+exists; it does not assert that Yang–Mills is gapless. All 20 endpoints passed
+kernel and standard-axiom checks after the fresh constructed replay.
+The common contraction and local Hamiltonian-spectrum bridge remain open;
+see the [record](data/yang_mills_external_excitation_verification.json).
+
+The [mass-gap obstruction attack](external/yang_mills/README.md#mass-gap-obstruction-attack-2026-11-11)
+has **86 checked theorem endpoints** across the two toolchains. A new shell
+estimate replaces support-volume times a sup-norm bound by the actual spatial
+L1 norm of the averaged vacuum commutator; integrability is proved for
+compactly supported word observables. The same reconstructed phase's
+low-energy projection vanishes under an explicit quantitative approximation
+bound; that analytic bound remains unproved. The work also certifies a
+localization-cost obstruction and a one-time contraction criterion for the
+main OS Hamiltonian. A further checked obstruction shows that batching the
+current finite-volume contraction estimate over a fixed physical time gives
+a cap tending to one. This concerns that estimate, not the true operator norm.
+The subsequent actual-transfer attack proves a volume-independent slow-mode
+action-density bound and a volume-improved low-density compression estimate.
+For `Q=LPL`, the squared iteration error is at most
+`4 k² β^(-N_links) ‖f‖²`; it tends to zero at fixed physical time, uniformly
+over growing spatial boxes under the stated scaling. `WilsonVacuumCompression`
+removes the actual vacuum on both sides: `E_k=Pi (LPL)^k Pi`. The same squared
+error is controlled by variance, and the connected-correlation error by the
+product of variances, even for observables with unbounded means. The original
+physical Hilbert-space transfer and vacuum orthogonality are identified
+explicitly. A strict uniform bound for `E_k` along a physically calibrated
+coupling/spacing trajectory remains unproved. Neither a continuum limit nor
+existence of an infinite-volume limit follows from this approximation alone.
+The new all-root cluster compression removes large high-defect clusters
+with squared operator error `8 N/(2 beta+5) * 2^(-(m-1))`, and retains this
+bound after exact vacuum subtraction. Its gauge-invariant cutoff covers every
+root; the explicit root count `N` must be compensated as volume grows.
+Contraction of the retained dynamics is still unproved.
+The [verification record](data/yang_mills_mass_gap_route_verification.json)
+keeps these reductions separate from an actual mass-gap proof.
+
+## Coupling consistency review (2026-11-10)
+
+[The coupling review](GAUGE_AND_ALPHA_GATES_2026-10-25.md#scale-independent-obstruction-and-remaining-sign-repair-2026-11-10)
+repairs the remaining infrared-running sign and `1/g²` normalization error in
+`CouplingUnification.lean` and its downstream synthesis. Both proposed nonabelian
+endpoints lie past a one-loop pole. The new
+[scale-independent obstruction](UnifiedTheory/LayerA/GaugeUnificationObstruction.lean)
+excludes equal-boundary one-loop SM running for every scale and common coupling
+throughout broad intervals containing the repository's recorded electroweak inputs.
+It also proves a sharp necessary correction budget of `265/222` inverse-alpha
+units per coupling. Physical threshold and higher-loop corrections are not bounded
+by this result. A revised coupling mechanism remains necessary; the physical TOE
+is not proved by the finite or conditional synthesis theorems.
+The [two-loop continuation](UnifiedTheory/LayerA/TwoLoopGaugeUnificationObstruction.lean)
+also excludes equality for supplied trajectories in its explicit coupling/Yukawa
+region and `0 <= log(mu/M_Z) <= 40`. It proves the drift bound from the differential
+equations; existence and preservation of the required region remain assumptions.
+
+Local verification passed: the full **5,457-module** library build (**13,493 jobs**),
+static source/documentation checks, and **25 focused theorem axiom checks** using
+only the standard axioms. The [verification record](data/gauge_unification_obstruction_verification.json)
+contains the working-tree source hashes, reproduced numerical diagnostics, and the
+resolved file-limit failure from the first build attempt. These checks do not close
+any physical TOE or full-target Yang–Mills obligation.
+
 ## Yang–Mills: current frontier
 
 The [band program](UnifiedTheory/Clay/YangMills/GAP_BAND_STATEMENT.md) develops
@@ -64,11 +157,31 @@ are still missing.
   symmetric involution. [KernelDoubling](UnifiedTheory/Clay/YangMills/Twisted/KernelDoubling.lean)
   proves the corresponding even-time inequality for bounded symmetric measurable
   kernels on a probability space, with the stated measure-preserving involution
-  assumptions. The actual Wilson partition-function identification is still by hand.
+  assumptions. [WilsonTransferKernel](UnifiedTheory/Clay/YangMills/Twisted/WilsonTransferKernel.lean)
+  now formalizes the identification: Fubini over time slices, symmetry and twist
+  invariance of the gauge-averaged kernel, and `Z_e(4s) <= Z_e(2s)^2` stated for the
+  periodic and twisted lattice partition functions of any group with an invariant
+  probability measure on any finite spatial graph. For a plaquette-product slice
+  weight, twist invariance is derived from trivial twist holonomy around each
+  spatial plaquette (`wilson_sector_double`), with instances for finite gauge groups
+  and for the periodic cubic lattice with a plane twist. It supplies no uniform bound.
 - [Z2Torus](UnifiedTheory/Clay/YangMills/Twisted/Z2Torus.lean) supplies the concrete
   discrete Stokes/minimal-area and degree bounds for rectangular loops on the
   finite four-dimensional Z₂ torus. Its Wilson bound assumes `2^24 t < 1`,
   `0 <= t`, `1 <= R`, `2R <= L`, and `T < L`. This is a separate finite model.
+
+The [physics-gap attack](PHYSICS_GAPS_ATTACK_2026-11-09.md) tests a gauge-selection
+principle (it fails; the SM is minimal only with three added inputs), tabulates the
+Planck-scale couplings the data require (g² ≈ 0.25, sin²θ_W ≈ 0.47), and recomputes
+PR3 with its correlation (1.2–1.4σ, not discriminating).
+[SMMinimalHiggsPhase](UnifiedTheory/LayerA/SMMinimalHiggsPhase.lean) proves, with no
+multiplet template and for any colour group without 1- or 2-dimensional representations,
+that renormalizable masses from one Higgs doublet need at least 15 Weyl fermions, and that
+15 forces colour dimension 3 and the SM hypercharge ratios. SU(3) colour and SO(3) colour
+both attain it; requiring quarks in a complex colour representation leaves only the SU(3)
+triplet. [SMMinimalHiggsPhaseWeak](UnifiedTheory/LayerA/SMMinimalHiggsPhaseWeak.lean)
+proves the same bound when weak multiplets of any dimension are allowed. The hypotheses
+are physical inputs, not consequences of the causal order.
 
 All **twelve full-target requirements remain open** in the
 [requirements ledger](data/yang_mills_requirements.json). The
@@ -113,9 +226,7 @@ therefore converges uniformly over nodes at each fixed positive time for
 bounded measurable real data. The
 [PDE extension](UnifiedTheory/LayerA/AbelianCurvatureHeatPDE.lean) justifies
 termwise differentiation and proves the limiting heat equation.
-The L² initial trace and continuum uniqueness, quantitative rates uniform over
-positive time intervals, and final gauge-transport assembly still require
-formalization. The
+The [L² module](UnifiedTheory/LayerA/AbelianCurvatureHeatL2.lean) now proves existence, the L² initial trace, L² contraction, and uniqueness in `C([0,T]; L²(𝕋²))` for the coefficient-level heat flow, and the [uniform-time module](UnifiedTheory/LayerA/AbelianCurvatureHeatUniformTime.lean) proves grid-to-continuum convergence uniformly on every `[t0,T]` with `t0>0`. The [rate module](UnifiedTheory/LayerA/AbelianCurvatureHeatRate.lean) gives an explicit `O(h)` bound, uniform on `[t0,T]` and in space, for cell-average data of any integrable datum. The [pointwise module](UnifiedTheory/LayerA/AbelianCurvatureHeatL2Pointwise.lean) identifies the L² flow at positive time with the continuous function whose values are the series of the PDE module. The [transport module](UnifiedTheory/LayerA/AbelianCurvatureHeatTransport.lean) proves uniqueness of the axial potential and the abelian path bound (20) with constant `2L` in place of `L`, taking the nodal error and the Lipschitz constant as hypotheses. Still open: instantiating those two hypotheses from the heat theorems in one statement, and identifying the Fourier grid series with the node values of the finite grid ODE inside that statement. The
 [attack report](OPEN_OBLIGATIONS_ATTACK.md) records how this restricted model
 relates to the broader open physical requirements.
 

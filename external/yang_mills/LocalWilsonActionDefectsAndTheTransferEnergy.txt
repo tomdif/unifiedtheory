@@ -1,0 +1,723 @@
+Local Wilson action defects and the energy of the physical transfer
+19 November 2026
+
+On the original Wilson lattice, equation (19) controls large total action
+on a whole tube of side R and length AR in full transfer operator norm.
+Sections 6-12 derive the tube estimate, the thin-collar obstruction, and
+the thick-collar loop bound without using the microscopic inputs of
+sections 1-5. Section 10 gives a sufficient endpoint contraction estimate
+for nonlinear chains under stated curvature hypotheses. The continuum
+mass gap and its construction inputs remain open.
+
+1. Statement and input
+
+Use the isotropic SU(2) Wilson action b sum_p s_p, s_p=1-Re Tr(U_p)/2,
+on a spatial three-torus. Write T=K/lambda_0 for its vacuum-normalized
+physical transfer and H=-log T in lattice units. Use integer boxes of
+side L comparable to b^30, chosen admissible for the conditional estimate
+in BoundaryUniformMesoscopicWilsonPlaquettes.txt, sections 1-3. Assume
+b is comparable to log(1/a) and the spatial torus can contain at least
+one such cube with a collar. The time length used to define a trace is
+free. We can send it to infinity at each fixed spatial lattice.
+
+The analytical input is the following estimate in that research note.
+In an L^4 cube of FOUR forward links per site, with arbitrary exterior,
+choose the origin uniformly among sites more than 3k+O(b^(1/16)) from
+the sides, k=ceil(b log^2(1/a)). For each one of the six orientations,
+
+      |E[b s_p]-3/4| <= C epsilon,   epsilon=b^(-1/240)(log b)^(1/4).
+
+Indeed its (3) and the summed pressure bound control the individual
+second moments of the three transported colors around 1/2. The identity
+b s_p=|sqrt(b) Im U_p|^2/2+b s_p^2/2 and its (2) give the claimed mean.
+This is an averaged interior estimate. The argument below is conditional
+on this local input, which is developed analytically in that note.
+
+Take disjoint axis-aligned spatial cubes D of side L and put n=L^3.
+Fix ONE orientation, spatial or temporal, throughout the selected cubes.
+For a spatial orientation let A_D=-b sum_(x in D) s_(x,p), a multiplication
+operator at the cut. For a temporal orientation use the electric cut with
+K_e=C^(1/2) M^2 C^(1/2), where K=M C M is the raw transfer and M is its
+magnetic half-weight. The two cuts are unitarily equivalent by the polar
+decomposition of C^(1/2)M. The raw one-link spin-l multiplier of C is
+c_l(b)=2 exp(-b) I_(l+1)(b)/b. On the n links in D pointing in the spatial
+direction of the temporal face, let A_D=sum b partial_b log c_l(b).
+These are the two actual log-coupling insertions, in their respective
+Hilbert spaces. Identify H with -log(K_e/lambda_0) in the electric cut.
+
+For a unit state psi of finite mean lattice energy e=<H>_psi set
+x_D=<A_D>_psi/n+3/4. There are constants C and B=C L^4, uniform
+in the ambient volume, positions and number of chosen cubes, such that
+
+  e >= sum_D n Phi_B((|x_D|-delta)_+),       delta=C(epsilon+b k/L),  (1)
+  Phi_B(y)=sup_(0<=u<=1/L^4) (uy-Bu^2).
+
+Thus Phi_B(y)=y^2/(4B) up to y=2B/L^4 and equals y/L^4-B/L^8 afterwards.
+For any fixed excess eta>0 and large b, each cube with |x_D|>=delta+eta costs
+at least c_eta/L in lattice energy (quadratic in small eta). The costs add.
+At fixed physical energy E, even ONE such persistent excess therefore costs more
+than aE once the mesh is sufficiently fine. The estimate applies to
+coherent states and to spatially nonuniform states. It concerns the
+expectation of each score, not the instantaneous field at every site.
+
+2. Local tilts on the positive Wilson path measure
+
+Take a temporal period r that is a multiple of L and large enough that
+the spacetime cubes embed. Tile D times that period exactly by L^4 cubes.
+Let X_Q be the sum of b s_p over deep roots of the chosen orientation in
+Q. Its support lies in the forward-link variables of Q. Its conditional
+mean differs from 3L^4/4 by at most C(epsilon+k/L)L^4. The omitted roots, including faces crossing
+seams, cost at most C b k L^3 deterministically per cube.
+The conditional positive Wilson action S_xi in the cell includes all deep
+faces and is nonnegative. Its pressure comparison with the periodic cell
+in sections 1-2 of the cited note, applied at b/2 and b, gives
+
+ E_xi exp(X_Q/2) <= Z_xi(b/2)/Z_xi(b) <= exp(C L^4).
+
+Explicitly the per-site difference between the two periodic pressures
+is bounded by (9/2) log 2+o(1), and their two exterior comparison errors
+are O(b/L). For Y=X_Q/L^4, Holder interpolation with exponent 8/L^4
+therefore gives E_xi exp(4Y)<=exp(8C). In particular the conditional
+second derivative of log E_xi exp(vY) is uniformly bounded for |v|<=2:
+the tilted second moment uses Y^2 exp(2Y)<=C exp(4Y) and its denominator
+is bounded below by exp(-2 E_xi Y). Taylor expansion at zero yields,
+for |u_D|<=2/L^4, a conditional log moment bound on the deep sum
+centered at 3L^4/4 of
+
+        C |u_D|(epsilon+k/L)L^4 + C u_D^2 L^8.
+
+To multiply the estimates, integrate one factor conditional on all links
+outside its cube. All other deep factors are measurable there. Iterate
+as an inequality of expectations under the original positive Wilson law.
+No independence, periodicity of the sources, or assumption about induced
+boundary data is used. Restoring the omitted roots gives, with X_D the
+sum over all r n oriented faces above D,
+
+ (1/r) log E exp(sum_D u_D (X_D-3rn/4))
+              <= sum_D n [delta |u_D|+C L^4 u_D^2].              (2)
+
+Here X_D includes the factor b. This bound is independent of r for |u_D|<=2/L^4. It is
+valid for each finite family of disjoint cubes, including a single
+cube placed anywhere on the spatial torus.
+
+3. From the path tilt to the Hamiltonian form bound
+
+Write A(t)=sum_D t_D A_D, with |t_D|<=1/L^4. In the magnetic cut the nonzero
+spectrum of K^(1/2) exp(A(t)) K^(1/2) is that of the raw transfer with
+spatial plaquette weights on D changed from b to b(1+t_D). This follows
+by moving the two outer factors exp(A(t)/2) onto M. Thus (2), with
+u_D=-t_D, bounds the shifted log Perron eigenvalue after centering.
+
+For the electric cut, set B0=C^(1/2)M. The nonzero spectrum of
+exp(A(t)/2) K_e exp(A(t)/2) is the spectrum of M[C exp(A(t))]M.
+Put h_l=b c_l'/c_l. The nonnegative power series for the sign-shifted
+multiplier 2 I_(l+1)(b)/b gives the comparison below.
+Then
+
+ c_l(b) exp(t h_l) <= c_l(b exp(t)) exp(b(exp(t)-1-t)).            (3)
+
+Indeed exp(b)c_l(b) is a positive sum of nonnegative powers of b.
+Its tangent inequality at log b is exactly (3), for every l and either
+sign of t. Apply (3) on every selected link, keeping M intact. Loewner
+order bounds the norm by the tilted raw Wilson norm times the product of
+the scalar penalties. In (2) the path coefficient is u_D=1-exp(t_D).
+The centering discrepancy per link from replacing u_D by -t_D is O(t_D^2),
+and the scalar penalty is O(b t_D^2). Both are absorbed into B t_D^2.
+The electric profile A_D is bounded below, since the Bessel integral gives
+h_l=l+b(E_l x-1)>=-2b with -1<=x<=1. Thus products involving its possibly
+unbounded exponential are well defined by the spin multiplier comparison
+or by closing the indicated quadratic forms. All tilts preserve gauge
+invariance even when their coefficients depend on spatial position.
+
+For each positive raw transfer above, the r-th root of its r-step trace
+tends to its top eigenvalue on the physical space as r tends to infinity
+along multiples of L. This is the elementary trace-class power limit at
+FIXED spatial volume and b and loses no factor depending on the size of
+the Hilbert space. Dividing by the untilted trace and using (2) proves
+
+ || T^(1/2) exp(A(t)) T^(1/2) || <= exp(g(t)),
+ g(t)=sum_D n[-3t_D/4+delta |t_D|+B t_D^2].                         (4)
+
+The norm is the norm of the positive form, equivalently the square of
+||exp(A(t)/2)T^(1/2)||. For the electric cut the polar equality of the
+relevant norms follows from B0=K_e^(1/2) U with U unitary. Both B0 and
+its adjoint have zero kernel and dense range.
+
+On the range of T^(1/2), (4) says exp(A(t)) <= exp(g(t)) T^(-1) as
+positive forms. The operator monotonicity of log then gives
+
+             A(t) <= H + g(t) I.                                    (5)
+
+For domain details first take vectors in a bounded spectral band of H.
+These lie in the form domain of exp(A(t)) for both signs by (4). The
+resolvent representation log x=int_0^infty[(1+s)^(-1)-(x+s)^(-1)]ds
+and order reversal of resolvents give (5) on those vectors, by integration
+on compact intervals and convergence of the diagonal spectral integrals.
+For general vectors of finite mean H, use spectral cutoffs of H converging
+in its form norm. In the electric cut apply (5) first to one cube at a
+time with a positive coefficient. Since A_D>=-2bn, the square root of
+A_D+2bn is bounded for the H form norm on that core, and closedness gives
+convergence in its form norm for those cutoffs. This justifies linear
+combinations and both signs in (5) on the full energy form domain. The
+spatial case has only bounded operators. Taking expectations in (5) and
+optimizing each t_D separately proves (1).
+
+4. Consequences for the proposed gap mechanism
+
+For e<=c/L with a sufficiently small fixed c, (1) on a single cube gives
+
+    |<A_D>/n+3/4| <= delta + 2 sqrt(B e/n)
+                    <= delta + C sqrt(L e).                       (6)
+
+In particular this is uniform in every unit vector on the spectral band
+H<=epsilon^2/L, whose upper endpoint in physical energy grows like
+epsilon^2/(a L). It applies on any translate and to each of the six
+orientations. Polarization gives the corresponding norm bound for the
+compression of A_D/n+3/4 to this band. The signed score on the magnetic
+cut is negative, as is the raw temporal score per link in this limit.
+
+One can also compare an inhomogeneous coupling derivative to the local
+vacuum response. Vary all six orientations based in one D together by
+b -> b exp(t). Let P project onto the preceding band; in the magnetic
+cut T commutes with P. Its unnormalized magnetic derivative is the
+anticommutator of T and the magnetic score divided by two. The electric
+part is T^(1/2) U^* A_e U T^(1/2), where U maps the magnetic cut to the
+electric cut. The polar images of P intertwine with the electric spectral
+bands. Each of the six compressed score means is -3n/4 within C n delta,
+so the derivative of K/lambda_0(0) differs from -(9n/2)T on P, in
+compressed norm, by at most C n delta. The Perron expectation gives the
+same approximation to partial_t log lambda_0(t) at zero. Consequently
+
+   || P [partial_t ( K(t)/lambda_0(t) ) at 0] P || <= C n delta.     (7)
+
+The simple Perron eigenvalue follows from the strictly positive kernel
+on the finite spatial lattice. No derivative of the spectral projector
+has been taken. Physical energies on the band can grow with refinement.
+
+A low-lying neutral excitation with the same local plaquette means as the
+vacuum pays zero on the right of (1). Even one unit of physical energy
+corresponds to a lattice energy of order a, whereas the unresolved local
+score width in (7) is of order L^3 delta. The estimate rules out a fixed
+local action-density defect persisting in a state of bounded physical
+energy as the source of slow transfer. It leaves neutral excitations whose
+distinguishing information resides in correlations. No continuum spectral
+threshold or construction theorem follows here.
+
+5. A local probability bound for states with the same first moment
+
+Let F_D be any spatial gauge-invariant multiplication observable depending
+only on the forward links based in D, with 0<=F_D<=1. Suppose that on
+every D times L time cell, for every exterior xi, we have
+
+         E_xi [(1/L) sum_(t in cell) F_D(t)] <= p_D,  0<p_D<1.      (8)
+
+For a unit vector psi of finite mean lattice energy e write
+q_D=<F_D>_psi. Then the following is an exact conditional implication:
+
+       L e >= sum_D kl_+(q_D,p_D),                                 (9)
+
+where kl_+ is zero for q<=p, and otherwise equals the binary relative
+entropy q log(q/p)+(1-q) log((1-q)/(1-p)), with endpoint values given
+by continuity. The statement holds simultaneously for disjoint cubes.
+Indeed each cell average W lies in [0,1]. Convexity gives exp(uW) <=
+1+(exp(u)-1)W for all u>=0. Conditional expectation and (8) bound its
+moment by 1-p_D+p_D exp(u), with no assumption about dependence among
+the L observations. Multiply these bounds over the cells as in section 2.
+Give F_D on each slice a coefficient u_D/L in the tilted transfer. The
+infinite-period norm comparison and operator log argument of section 3
+give L e >= sum_D [u_D q_D-log(1-p_D+p_D exp(u_D))]. Maximizing each
+u_D>=0 independently gives (9), including q_D=1 by a limit.
+
+Here is a Wilson application that still detects opposite deviations
+whose mean cancels. For a fixed spatial plaquette orientation, take
+Y_D to be the mean of b s_p over all roots in D whose face uses only
+links in D. Set F_D=1_(|Y_D-3/4|>=eta), with eta>0 fixed. Section 2
+of BoundaryUniformMesoscopicWilsonPlaquettes.txt supplies the averaged
+fourth-moment Wick comparison at offsets of diameter at most b^(1/16).
+It gives (8) with p_D=min(1,C_eta epsilon) for all sufficiently large b.
+Here is the spatial averaging step in detail.
+
+Put ell=floor(b^(1/32)) and take a moving cube of ell^3 spatial roots
+at a common time in the deep interior of the spacetime cell. For each
+pair of its offsets, the product of the two centered b s_p has joint
+expectation over a uniformly chosen deep spacetime origin equal to
+(3/2) Pi_(p,q)^2+O(epsilon). Here Pi is the one-color Maxwell curl
+projection. This follows from the two- and four-point comparison,
+the identity in section 1, and uniform fourth moments of b s_p there.
+The offset error is uniform; the finite list for each application has
+two faces. Because Pi is an orthogonal projection, summing |Pi_(p,q)|^2
+over spatial q of this orientation is at most its full row sum of
+squares, which is <=1. The expected squared deviation of a moving
+cube mean from 3/4 is thus <=C(ell^(-3)+epsilon), averaged over the
+deep spacetime origin. For each deep time, averaging those moving
+means over deep spatial origins differs from Y_D by at most
+C b(k+ell)/L; this follows by discarding a boundary layer of that
+relative size in each of the translated averages. Jensen's inequality
+bounds the squared deviation of the spatial average by the average of
+the squares. Chebyshev's inequality now controls the probability of
+F_D at a uniformly chosen deep time. The other times contribute at
+most O(k/L) to (8) since F_D<=1. Altogether one may take
+
+ p_D <= C_eta[ell^(-3)+epsilon+(b(k+ell)/L)^2+k/L] <= C'_eta epsilon.
+
+Consequently a state assigning probability q_D>=q_*>0 to this event
+in one cube must have physical mean energy at least
+
+          [q_* log(1/p_D)-log 2]/(a L).                            (10)
+
+For b comparable to log(1/a) this grows at least as c log b/(a L).
+For multiple disjoint cubes satisfying q_D>=q_* the costs in (10)
+add, by (9). This tests the distribution at a single spatial cut in
+the state itself. An excited vector can still agree with the vacuum
+on these box statistics and carry different long-distance correlations.
+The binary entropy estimate supplies no lower bound for such a vector.
+
+6. A direct Wilson bound at the block size used in the gap proposal
+
+This section uses only the homogeneous finite-dimensional Wilson integral
+and Haar measure. It requires neither the microscopic pressure asymptotic
+nor the Ward and Wick estimates used in sections 1-5. Let D be a spatial
+cube with R^3 sites. Write S_D for the sum of s_p over the three spatial
+orientations on plaquettes contained in D (all their links based there).
+Let P_e=1_[0,e](H), and denote lattice spacing by a as before. Uniformly
+in the ambient volume, a unit vector in ran P_e satisfies the operator
+probability bound
+
+  ||1_{S_D >= u} P_e||^2 <= exp[e+C R^3 log(2+b)+C b R^2-bu].      (11)
+
+The constants are absolute and the bound applies to all sufficiently
+large R on embedded cubes, b>=1. To prove it, vary the magnetic weights
+on these plaquettes alone down to zero (tilt by +b S_D). On a 4D cell
+Q=D times an interval of R time sites, condition on every edge outside
+the four forward edges per site in Q. Let S_xi include all original faces
+touching a free link, each counted once. It includes all R copies of S_D
+and is nonnegative. Its conditional partition with respect to probability
+Haar has the elementary lower bound
+
+         Z_xi >= exp[-C R^4 log(2+b)-C b R^3].                     (12)
+
+Restrict each of the 4R^4 free links to a ball of radius b^(-1/2) about
+the identity in SU(2). The Haar mass of each ball is at least c b^(-3/2).
+Every face whose four links lie in Q then has price at most C/b, by the
+group triangle inequality and 1-cos(theta)<=theta^2/2. At most C R^3
+faces touch both free and external links, each with price at most 2.
+Integrating on these balls proves (12) even at the worst exterior.
+The conditional expectation of exp(b sum_t S_D(t)) is at most 1/Z_xi:
+after cancellation its numerator integrates a Boltzmann weight at most 1.
+The marked factors in the other time cells depend only on those cells'
+links. Iterating the conditional bounds on a circle of length divisible
+by R, then taking the infinite-period root at fixed b and spatial volume,
+gives the true magnetic-cut inequality
+
+    ||exp(b S_D/2) T^(1/2)||^2 <= exp[C R^3 log(2+b)+C b R^2].      (13)
+
+For v in ran P_e write v=T^(1/2)w with ||w||<=exp(e/2)||v||.
+Since 1_{S_D>=u}<=exp(b(S_D-u)) as multiplication operators,
+(13) proves (11). This controls the norm of the bad output before
+projecting back onto the energy band.
+
+For R=floor(b^(1/1000)) at sufficiently large b, the volume term in
+(11) is <=C b R^2. Fix a sufficiently large absolute M and take u=M R^2.
+For a torus of spatial side N put Q_bad=1_{there exists a translated D
+with S_D>=M R^2}, and G=I-Q_bad. The magnetic events commute. Summing
+(11) over the at most N^3 translates gives
+
+     ||Q_bad P_e||^2 <= N^3 exp[e-c b R^2].                        (14)
+
+Thus cubes in which the total spatial plaquette action exceeds a fixed
+multiple of their surface area can be deleted on every slice of a
+physical low-energy slab. In particular,
+
+      ||(T^j-(G T G)^j)P_e|| <= 2j ||Q_bad P_e||.                  (15)
+
+For one tick write T-GTG=Q_bad T+G T Q_bad. T commutes with P_e and
+is a contraction, as is GTG. Telescoping the j-th powers gives (15).
+When b is comparable to log(1/a), N=O(a^(-d)) for fixed d, e=O(1),
+and j is bounded by any fixed power of 1/a, the error is o(a^k) for
+every fixed k. This includes j=AR and j of fixed physical duration.
+In particular it has the o(aR) precision for the discarded-norm term
+in the proposed scale-matched route, for THIS explicit bad event.
+
+The bound still allows a density of order 1/R of large-angle plaquettes,
+a thin sheet, and fields whose plaquettes all have small angles. It gives
+no strict maximal-correlation bound on GTG along the retained histories.
+Equation (14) is unconditional at the stated lattice geometries and couplings;
+identifying the retained slow neutral histories is a further dynamical problem.
+
+7. Removing the surface loss on spatially aligned rectangular covers
+
+If the spatial periods admit an even tiling by a fixed microscopic cell
+width d>=6, the same proof gives a substantially smaller threshold. Take
+r tending to infinity through multiples of 2d. The marked-cell inequality
+in RectangularWilsonCoversAndPerronSources.txt, section 1, reads
+
+ E exp((b/2) sum_(c in J) E_c) <= (Z_(b/2)/Z_b)^(|J|d^4/(r N^3)),  (16)
+
+where E_c sums strict interior plaquettes and J is any set of d-cells in
+one translated tiling. It follows by reflection and Schatten Holder on
+the actual rectangle, as shown in that note. Its pressure ratio here
+has the elementary upper bound log(Z_(b/2)/Z_b)<=C r N^3 log(2+b):
+the numerator is at most one, and the denominator has the identity-ball
+lower bound from section 6 with periodic geometry and no boundary price.
+
+Use all d^4 translates of the microscopic tiling. Every marked spatial
+plaquette above D is strictly inside a cell of at least one of these
+translates. Assign it to one such translate, and within each translate
+select every cell receiving a plaquette. At most C_d r R^3 cells are
+selected, including repetitions between translates. Their summed strict
+interior energies dominate all marked plaquettes, by positivity. Holder
+across the d^4 translates and then (16) within each give
+
+    log E exp(alpha b sum_t S_D(t)) <= C_d r R^3 log(2+b),
+                         alpha=1/(2d^4).                           (17)
+
+Taking the infinite-period root as before and using P_e yields
+
+    ||1_{S_D>=u} P_e||^2 <= exp[e+C_d R^3 log(2+b)-alpha b u].      (18)
+
+In particular R=floor(b^(1/1000)) gives R^3 log(2+b)=o(b). Closing
+all the cubes of action above u_b=log log(3+b) incurs a super-polynomially
+small norm error in (15) at the same polynomial space and physical clocks
+as section 6. More sharply, for any prescribed finite precision a^k and
+any prescribed polynomial bound on N and j, one can take a sufficiently
+large CONSTANT threshold u independent of b. Indeed b>=c_0 log(1/a),
+so alpha c_0 u/2 can exceed k plus the powers lost to j and N^(3/2).
+In particular a constant threshold suffices for o(aR) at j=AR. Constants
+in the threshold can be large. In (18) a threshold tending to zero, or a
+small threshold selected by a putative contraction proof, is not justified
+uniformly over all translated blocks by this argument. Fields having
+bounded action on every block still include configurations close to flat.
+
+8. A full transfer-norm bound for repeated defects on a matched tube
+
+There is also a direct treatment of the histories between the two cuts.
+This avoids any restriction on the energy of either endpoint vector.
+For each spatial cube D let S_(D,j) be the total price on j consecutive
+steps of the cylinder. Include all six orientations based inside D
+(or inside a fixed-width enlargement), using a half-weight for spatial
+plaquettes at each of the two time endpoints. On concatenating slabs the
+half-weights add. Let K_bad(D,j,U) be the raw path kernel restricted to
+histories with S_(D,j)>=U. The same cell covering as in (17) with all
+six orientations costs C_d r R^3 log(2+b) on a circle. The homogeneous
+Wilson transfer with the specified local plaquette coefficients changed
+to (1-alpha)b is K_alpha, with alpha as in (17). The infinite-period
+root estimate is ||K_alpha||/lambda_0<=exp(C_d R^3 log(2+b)). The
+comparator is positive semidefinite by its positive kinetic multipliers
+and spatial half-weight form. Entrywise positivity of the path kernels
+gives |K_bad f| <= exp(-alpha b U) K_alpha^j |f| for every complex
+physical input. Thus, without restricting the exterior to a sector,
+
+  ||K_bad(D,j,U)||/lambda_0^j <= exp[-alpha b U+C_d j R^3 log(2+b)]. (19)
+
+For R=floor(b^(1/1000)), j=A R with A fixed, the positive term is
+O_d(A R^4 log(2+b))=o(b). The operator error from omitting EVERY history
+with at least one translated D above the same U is bounded by N^3 times
+(19), since its nonnegative kernel is dominated by the sum of the marked
+kernels. Summing over any prescribed polynomial number of time placements
+also costs only that factor, using norm-one unmarked normalized transfers
+on either side. For b>=c_0 log(1/a) and polynomial geometry and clocks,
+any desired fixed o(a^k) precision is attained with a sufficiently large
+but fixed U, independent of b and of the chosen fixed A. Make these choices
+in this order: fix the polynomial powers and c_0, choose U with a strict
+margin for k, then choose any finite A, and finally take a sufficiently
+fine mesh. The fine-mesh threshold can depend on A. For a diverging
+U_b=log log(3+b), the resulting errors are o(a^k) for every fixed k.
+
+In particular fix ANY eta>0 and a positive integer A0. Divide a cylinder
+of length A R into K consecutive pieces of length A0 R, A=K A0. A retained
+history with S_(D,AR)<U can have fewer than U/eta pieces with action at
+least eta, by nonnegative additivity. Choose a fixed integer K>2U/eta.
+Except for the full operator error above, at least half the length-A0 R
+pieces of EACH translated tube have total four-dimensional action <eta.
+The positions may depend on the tube and the history. Unlike the bound on
+a single preassigned subslab, eta may be as small a fixed number as wanted.
+This statement uses (19) on the original Wilson path measure and does not
+assert a uniform bound for a conditional law at each possible exterior.
+
+It leaves a definite dynamical question. Does an interacting length-A0 R
+piece of small total action contract centered, gauge-invariant endpoint
+observables by a uniform factor, with a composition argument valid for the
+actual history-dependent positions of the pieces? Restricting a path by a
+future event can change its conditional endpoint law; merely counting the
+pieces gives no such factor. Even a successful estimate here would need
+the neutral-state innovation and the continuum source/construction inputs
+for the appropriate closure theorem. Equation (19) controls the cost of
+removing histories, not those additional inputs.
+
+9. Choosing the good pieces using only the conditioned exterior
+
+For a particular fixed packed family of disjoint deleted tubes, take each
+piece's mark to be the sum of JUST those collar plaquettes whose links
+belong to the common conditioned exterior. These sums are nonnegative,
+add across time (split endpoint spatial prices in half), and are bounded
+by the full sums on fixed-width enlargements used in (19). Markov's
+exponential insertion and the same union bound therefore apply to the
+event of a high EXTERIOR sum. For each fixed packed family, the union
+now depends only on its exterior. The list of favorable piece indices
+in each tube is deterministic once that exterior is given. Conditioning
+on this list then changes no conditional law inside the tube. This
+handles the dependence on future pieces for precisely these exterior
+marks. It makes no statement about which INTERIOR fields occur.
+
+For example, fix an exterior xi for which at least half the pieces have
+small exterior sum. Suppose the induced conditional law of the tube
+cut variables X_0,...,X_K is Markov in time, with any required boundary
+variables kept in the cut. For the ordinary two-port transfer with exterior
+fixed and factorized endpoint weights, this follows from the product of
+the consecutive piece kernels. The conditional expectation from the right
+cut of each piece to its left acts between the corresponding centered
+L^2 spaces, with norm the maximal correlation of those two cuts in this
+law. Its norm is always <=1. If EACH favorable piece has this norm <=r<1,
+uniformly in xi and in the boundary weights induced by the preceding and
+following pieces, composing conditional expectations bounds the full
+maximal correlation by r^(K/2). That last single-piece estimate is an
+input, not a conclusion of the exterior action estimate. With coupled
+endpoint weights or an additional periodic seam, the Markov factorization
+or its appropriate two-port substitute must itself be justified.
+
+There is a simple restriction on proving the single-piece estimate by
+a boundary gauge chart. Even arbitrarily small TOTAL exterior Wilson
+action permits an order-one Wilson loop based entirely in the collar.
+Take an exterior spatial vertex x, a neighboring exterior vertex y, and
+R consecutive temporal links above x, all equal to exp(i theta sigma_3/R)
+with theta fixed in (0,pi]. Put every other link equal to identity. At
+most six temporal plaquettes per step are nontrivial; their price is
+1-cos(theta/R). Hence the total four-dimensional price of this complete
+configuration is at most 3 theta^2/R. The R-by-1 rectangle rising over
+x and returning over y has normalized trace cos(theta). Its holonomy is
+gauge invariant up to conjugacy. At theta=pi this trace is -1. In
+particular a small fixed total-action threshold cannot bound all such
+Wilson loop traces near +1 uniformly in R. This example is a test of
+one proposed inference about boundary data. It proves neither slow
+maximal correlation nor the existence of a low-energy Wilson state.
+
+10. A sharp nonlinear sufficient estimate on one piece
+
+Here is one way to prove the centered endpoint contraction without an
+entrywise flat-holonomy comparison. Take a nearest-neighbor chain of
+Euclidean vector variables x_0,...,x_j with smooth density proportional
+to exp(-V). Suppose differentiation under conditional integrals is
+justified (for example with polynomially bounded derivatives and the
+curvature bounds below), and fix s,kappa>0. Assume the following
+pointwise Hessian estimates for the full density, including its endpoint
+messages in the coordinates being used:
+
+ V_tt >= s(2+kappa) I for 0<t<j,
+ V_00, V_jj >= s(1+kappa/2) I,
+ ||V_(t,t+1)|| <= s,       V_(t,u)=0 when |t-u|>1.                (20)
+
+The potential can be nonlinear in every variable. The centered maximal
+correlation, the supremum over ALL square-integrable nonconstant endpoint
+observables of their absolute correlation, is at most
+
+           sech(j theta),       cosh(theta)=1+kappa/2.              (21)
+
+This has the exact scalar Gaussian constant and is dimension independent.
+Affine forces and any extra convex endpoint potentials preserve the bound.
+
+For a proof eliminate an interior vector y by integration. The Hessian
+of the resulting potential in two remaining directions v,w is
+E[V_vw | rest]-Cov(V_v,V_w | rest). If V_yy>=d I and the mixed Hessian
+norms coupling y to those two directions are bounded by b_v,b_w, the
+conditional Brascamp-Lieb inequality and Cauchy-Schwarz bound the
+absolute covariance by b_v b_w/d for unit v,w. Thus each neighboring
+diagonal lower bound drops by at most b_v^2/d and the mixed norm on the
+new link is at most b_v b_w/d. Other links are unaltered because the
+conditional log density at y depends only on its two neighbors. In
+particular eliminating 1,2,...,j-1 reproduces as bounds the successive
+Schur complements of the scalar tridiagonal matrix with diagonal lower
+bounds in (20) and with off-diagonal -s. Its pivots are positive.
+
+At the two surviving endpoints its diagonal is
+ d=s sinh(theta) coth(j theta) and its off-diagonal magnitude is
+ c=s sinh(theta)/sinh(j theta). To see this solve the interior scalar
+recursion -z_(t-1)+2 cosh(theta) z_t-z_(t+1)=0 with arbitrary endpoints:
+ z_t=[sinh((j-t)theta) z_0+sinh(t theta) z_j]/sinh(j theta).
+The endpoint force s[cosh(theta) z_0-z_1] gives exactly d,c, including
+j=1 without elimination. The true marginalized endpoint potential W
+therefore has W_xx,W_yy>=d I and ||W_xy||<=c<d.
+
+For a smooth bounded f(Y), take g(X)=E[f(Y)|X]. Its gradient in a unit
+direction v is -Cov(f,W_v | X). The conditional Brascamp-Lieb inequality
+gives Var(W_v|X)<=c^2/d. Taking the supremum over unit v yields
+||grad g||^2<=(c^2/d) Var(f|X). The marginal X potential has Hessian
+at least (d-c^2/d)I by the same covariance identity. A final application
+of Brascamp-Lieb and total variance gives
+ Var(g) <= c^2/(d^2-c^2) [Var(f)-Var(g)], hence
+ Var(g)<= (c/d)^2 Var(f). L^2 approximation extends the inequality to
+arbitrary centered f. This proves (21). The scalar Gaussian chain attains
+it with linear observables. The variance inequality used here is described
+by E. Carlen, D. Cordero-Erausquin and E. Lieb, arXiv:1106.0709.
+
+For kappa>=c_*/R^2 and j=A0 R a fixed A0 can make (21) <=1/2 for all
+large R, since R arcosh(1+c_*/(2R^2)) tends to sqrt(c_*). This gives a
+conditional contraction criterion on the requested scale for a genuinely
+nonlinear density with controlled Hessian. An application to the original
+SU(2) tube would require valid coordinates or another variance comparison
+with this strength, including conditional boundary weights and discarded
+charts. Small exterior action by itself has not established (20).
+
+11. How much exterior must be observed
+
+A stronger obstruction to a uniform approximation by a small-action
+interior comes from a fixed-width exterior collar. Work in a spatial
+cube [0,R]^3 for R time steps. On its outer boundary and in a collar of
+fixed width prescribe the restriction of the following abelian field:
+
+ U_2(x)=exp(i sigma_3 theta x_1/R^2),     other links = I,
+
+where 0<theta<=pi is fixed and the coordinates are local to the patch.
+All of its plaquettes are identity except 12-faces, for which the angle
+is theta/R^2. The collar has O(R^3) faces over this clock, so the total
+exterior action measured there is O(theta^2/R). There is no periodic
+flux requirement on a patch: define these links on the local patch and
+extend arbitrarily away from the collar. Extra plaquettes outside the
+observed collar are irrelevant to this counterexample.
+
+Yet every filling of the cube in the full non-Abelian SU(2) group has
+four-dimensional action bounded below by a constant times theta^2.
+At each interior transverse coordinate x_3 and each interior time t,
+the boundary of the full 12-square is a prescribed loop of angle theta,
+since its two parallel 2-sides have relative phase R*(theta R/R^2).
+Its holonomy is a product of R^2 conjugated plaquette holonomies, by
+cutting the disk into faces and cancelling common edges. Bi-invariance
+of the SU(2) geodesic distance and 1-cos(v)>=2v^2/pi^2 for 0<=v<=pi
+therefore give
+
+ theta^2 <= R^2 sum_(p in disk) angle(U_p)^2
+          <= (pi^2/2) R^2 sum_(p in disk) s_p.
+
+There are (R-1)^2 disjoint disks if the two transverse coordinates run
+from 1 through R-1. Their contributions add. The displayed abelian
+field throughout the cube has total action O(theta^2), so this lower
+scale is attained up to constants. A thin collar with arbitrarily
+small action can therefore force a finite interior action in every
+filling, even with non-Abelian interiors allowed. This obstructs
+inferring vanishing interior action from the thin-collar event. It
+does not disprove endpoint contraction in that background.
+
+One can test a collar of thickness proportional to R at the SAME asymptotic
+cost in (19): replace D by an enclosing cube of side c R in the cell count.
+Only the constant multiplying j R^3 log(2+b) changes. Use exterior-only
+plaquettes of this thicker cube after fixing a tube packing. A full collar
+must actually be exterior to the packing for this observation to control
+all its faces. No general extension or contraction theorem for such
+thick-collar boundary connections has been established here.
+
+There is a separate limitation for (20) even at exactly identity exterior.
+Take one strictly interior link at -I and all other links equal to I,
+including all temporal links if the chosen link is spatial. Its six
+incident plaquettes have price 2. Changing only that link to
+-exp(i t sigma_3) changes each of the six prices to 1+cos(t); the action
+has second derivative -6b there. This is a stationary configuration,
+since the first derivatives of the plaquette trace vanish at both center
+elements. In right-translated exponential coordinates the minus-log Haar
+Jacobian contributes 2/3 in this direction at the chart origin. The
+unrestricted conditional density in that chart thus has negative curvature
+for b>=1 even with a perfectly flat exterior. Controlling the weight and
+coupling of such internal configurations, or using a variance principle
+that tolerates them, is necessary for this Hessian-based approach.
+
+12. A thick collar actually controls this family of boundary loops
+
+The obstruction in section 11 can be tested directly on a thick collar,
+without gauge fixing. For each spatial z=1,...,R-1 and each of R-1
+interior times t, let gamma_(z,t) be the perimeter of the 12-square of
+side R in the layer x_3=z at that time. Take a surrounding exterior
+three-dimensional collar thick enough to reach the rectangular box
+[-R,2R]^3. For arbitrary SU(2) links on this collar, including the
+perimeter links, the following bound holds for an absolute C:
+
+ (1/R^2) sum_(z,t) angle(Hol(gamma_(z,t)))^2 <= C S_exterior.       (22)
+
+Here S_exterior only needs the spatial plaquettes of the collar at the
+listed times. To construct the disks put s=R-z and work at fixed t.
+In the plane x_3=z attach a square annulus from [0,R]^2 out to the
+square [-s,R+s]^2. Erect the four vertical sides of the larger square
+from z to R+s, and close it with a horizontal square cap at height R+s.
+The result is a disk in the exterior whose oriented boundary is the
+original perimeter. Its number of elementary faces is at most 41R^2:
+respectively <=8R^2, <=24R^2 and <=9R^2 in the three portions.
+
+Crucially, no two of these disks use the same plaquette. The annuli have
+distinct heights below R, the caps have distinct heights above R, and
+planes supporting vertical faces of a given orientation have distinct
+coordinate values -s or R+s. Different time slices are disjoint as well.
+Common edges cost nothing in the action sum. The same product-of-faces
+inequality used inside the cube now gives angle(Hol(gamma))^2 <=
+(41 pi^2/2) R^2 sum_disk s_p. Summing proves (22).
+
+Thus a coherent boundary flux with angle theta on all these loops costs
+at least c theta^2 in the THICK exterior itself, for every extension of
+the observed boundary links. More generally the fraction of this family
+with angle >=theta is <=C S_exterior/theta^2 for R>=2. On the favorable
+long pieces of section 9 this supplies a quantitative control whenever
+the required thick spatial collar is among the conditioned variables.
+The short isolated line example in section 9 can still have a large
+individual holonomy. Equation (22) bounds the mean square over this
+family. It leaves other boundary data and the neutral transfer dynamics
+inside the block to be controlled.
+
+13. Quadratic covariant transport with nonlinear convex slice interactions
+
+There is a concrete class to which (21) applies even with the large
+holonomies of section 9. Put adjoint-valued vector variables on an R^3
+spatial cube with Dirichlet boundary values. Let the spatial covariant
+kinetic energy be the sum over nearest neighbors of squared covariant
+differences using ANY prescribed orthogonal transports, allowed to vary
+with time. Its Hessian in the fluctuations, in the convention (s/2)
+sum_edges |x_y-U_yz x_z|^2, is >=s kappa_R I. Indeed on each edge the
+reverse triangle inequality bounds the difference of the norms of the
+fluctuations by their covariant difference. Apply the scalar Dirichlet
+Poincare inequality to these norms, including the zero boundary values
+of the fluctuations. Thus kappa_R=12 sin^2(pi/(2(R+1))) works for every
+choice of the transports. Fixed nonzero Dirichlet data only change the
+affine terms in this Hessian calculation.
+
+Use temporal terms (s/2)||x_(t+1)-O_t x_t||^2 for arbitrary orthogonal
+O_t. Give the spatial term half its weight at the two temporal endpoints.
+One may add an arbitrary smooth convex slice interaction at every time,
+including interactions among different spatial sites, and convex endpoint
+potentials, subject to the integrability conditions of section 10. Then
+(20) holds with kappa=kappa_R. Formula (21) gives a uniform contraction
+on j=A0 R pieces independently of the background holonomy and the number
+of color variables. This model uses vector-valued fluctuations with a
+quadratic covariant kinetic term. The full compact Wilson density with
+its gauge constraints still needs a separate conditional estimate.
+
+14. Sharper constants in the marked Wilson transfer estimate
+
+On the aligned geometries in section 7 the factor log(2+b) can be
+removed from the positive term in (18) and (19). One can also retain
+nearly the full Boltzmann coefficient when the tiling permits it. Fix
+0<tau<1 and a microscopic width d>=6. With f_d=(d-2)^2(d-1)^2/d^4,
+let alpha=(1-tau)f_d. Then
+
+  ||K_bad(D,j,U)||/lambda_0^j <= exp[-alpha b U+C_(d,tau) j R^3].   (23)
+
+For a spatial cut alone the bound on ||1_{S_D>=u}P_e||^2 has exponent
+e-alpha b u+C_(d,tau)R^3. Both estimates use the untilted homogeneous
+physical transfer in the denominator.
+
+To verify (23), the same chessboard proof of (16) applies at mark strength
+(1-tau)b with numerator Z_(tau b). In each microscopic cell tiling mark
+all cells whose strict interiors contain at least one selected plaquette.
+In the d^4 translates any fixed face is covered exactly (d-2)^2(d-1)^2
+times, because its two changing coordinates must avoid both endpoints on
+the cut while its other two coordinates need avoid only a single cut.
+Thus the average of the arrays of marked energies dominates f_d times
+the chosen total action. Holder over the translates now allows the stated
+alpha. Each array needs at most C_d r R^3 marked cells on the circle.
+
+For the pressure ratio write W=rN^3. The maximal-tree cap denominator
+bound from RectangularWilsonCoversAndPerronSources.txt, (2), is
+Z_b>=exp(-CW)b^(-3(3W+1)/2). For Z_(tau b) drop the spatial faces and
+one temporal face on each of the 3N^3 periodic spatial-link chains.
+Condition on the temporal transports and integrate each open chain.
+Its bond normalizer is <=C_tau b^(-3/2), yielding
+Z_(tau b)<=exp(C_tau W)b^(-(9/2)(W-N^3)). The ratio's log per site is
+therefore <=C_tau+[9/(2r)+3/(2W)] log b. At fixed b,N the last term
+vanishes when taking the infinite-period root in the tilted transfer
+comparison. This proves (23). At j=AR the positive error is O(R^4).
+For any preassigned alpha_*<1, tau and a sufficiently large fixed d can
+be chosen so alpha>=alpha_* if the spatial tiling allows that width.

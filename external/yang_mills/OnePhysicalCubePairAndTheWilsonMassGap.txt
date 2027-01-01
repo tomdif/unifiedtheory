@@ -1,0 +1,199 @@
+One pair of finite Wilson cubes suffices for an infrared spectral bound
+18 November 2026
+
+1. The single-scale condition
+
+Use the original homogeneous four-dimensional SU(2) Wilson action at
+one common bare coupling, normalized Haar measure, periodic boundary
+conditions and the positive gauge-invariant Wilson transfer in each
+of the four coordinate directions. Denote by F(t_0,t_1,t_2,t_3)
+the log partition divided by the number of sites and by F(n) the
+value on n^4. An additive scalar pressure per site cancels below.
+Define the directly measurable dimensionless number
+
+ w(n) = n^4 [F(n)-F(2n)] = log Z(n^4) -(1/16) log Z((2n)^4).
+
+For all n>=3 the following implication holds on the finite lattice:
+
+       0<=w(n)<=1/1500   implies   w(2n)<=1339 w(n)^2.            (1)
+
+For 0<w(n)<=1/1500 set x=1339 w(n)<1. On EVERY spatial N^3 torus
+at this same coupling with integer N>=2n, let T_N be its transfer
+divided by its Perron eigenvalue. Then
+
+   lambda_1(T_N) <= x^(1/n),          Tr(T_N^N)-1 <= x^(N/n).      (2)
+
+Here lambda_1 denotes the largest eigenvalue on the orthogonal
+complement of the Perron state. A change in the measure of all
+links by a geometry-dependent, nonextensive factor is not allowed.
+The case w=0 follows directly by the proof with all tails zero.
+
+2. Positive entropies and doubling the time interval
+
+Increasing a single side decreases F: the raw partition is the
+trace of powers of the positive transfer in that direction and the
+unnormalized Schatten norms decrease with their exponent. Write
+L_i(m) for three transverse sides of which i have length 2m and
+3-i have length m. Set
+
+ S_i(m) = 2 log Z(m,L_i(m)) - log Z(2m,L_i(m)),    0<=i<=3.
+
+This is minus the log purity of the normalized m-step thermal
+state, so S_i>=0. Telescoping across the four coordinate directions
+gives w(m)=sum_i 2^(-i-1) S_i(m). In the i-th direction at m=2n
+let h_i be the same log purity loss at n steps on L_i(m). Then
+
+ h_i = 2^i m^4 [F(n,L_i(m))-F(m,L_i(m))]
+     <= 2^i [16 w(n)+sum_(j<i) 2^(-j-1) S_j(m)].                (3)
+
+Indeed the first F on the right of the equality is at most F(n).
+The second F is exactly F(m) minus the pressure drops from the
+first i directional doublings starting at m^4. Only EARLIER
+directions at the new size enter (3).
+
+For any one of these thermal states let p be its largest probability
+and let h be minus its log purity. The sum of squared probabilities
+is at most p and at most p^2+(1-p)^2. Since exp(-h)>=1-h, we get
+p>=1-h and 2p(1-p)<=h. For h<=1/11 this gives p>=10/11 and then
+1-p<=1/20. Hence for the Perron-normalized excitation trace at
+this clock,
+
+       r=(1-p)/p <= [200/361]h <= (5/9)h.
+
+Upon doubling the clock, the excited trace is the sum of the
+individual squared excited weights, at most r^2. The new entropy
+S is at most 2 log(1+r^2)<=2r^2. We have proved
+
+                    S <= (50/81)h^2        for h<=1/11.           (4)
+
+Infinite-rank positive trace-class transfers satisfy the same
+estimates by summation of their positive eigenvalues. This step
+uses the Perron state and does not assume any input spectral gap.
+
+3. Explicit constants and arbitrary outer sizes
+
+Write w=w(n)<=1/1500. Induct over the four directions in (3).
+If the weighted sum from earlier directions is at most w, then
+h_i<=2^i 17w<=136/1500<=1/11. Applying (4) bounds the new weighted
+summand by (25/81)2^i (17w)^2. Every partial sum is at most
+(25/81)(1+2+4+8)(17w)^2<=1339 w^2<=w. This closes the induction
+from the empty sum and proves (1). Consequently for l=2^j n,
+
+                    1339 w(l) <= x^(l/n).
+
+For any actual outer spatial size N>=2n, use the largest such l
+with 2l<=N. Then 2l<=N<4l. The l-step entropy on the actual N^3
+spatial lattice satisfies
+
+ H <= 2(l N^3)[F(l)-F(4l)]
+   = 2(N/l)^3 [w(l)+w(2l)/16] <= (136/1339)x^(l/n).
+
+This uses F(l,N,N,N)<=F(l) and F(2l,N,N,N)>=F(4l).
+For Perron-normalized T_N, log Tr(T_N^l)<=H since
+Tr(T_N^(2l))<=Tr(T_N^l). Put z=x^(l/n)<=1. Convexity on [0,1]
+gives exp[(136/1339)z]-1<=(exp(136/1339)-1)z<=z. Thus the sum
+of the excited eigenvalues raised to l is at most x^(l/n).
+Each of these eigenvalues is at most x^(1/n), and the sum of
+their N-th powers is at most the (N/l)-th power of their l-th
+power sum. This proves (2) without assuming that n divides N.
+
+4. What the condition would prove and what it costs
+
+On the matched continuum sequence require the seed at the actual
+outer bare coupling. For example take n=n(a,P) with a n->s_*>0 at
+each sufficiently large fixed physical outer side P=aN, and a
+uniform mesh limsup w(n)<=w_*<1/1500. An eventual upper bound
+w(n)<=1/1500 also suffices. The conditional uniform physical
+energy floor approaches at least -log(1339 w_*)/s_* (for
+w_*=1/1500 use the eventual version). The total thermal probability
+off the Perron state goes to zero exponentially in P by (2).
+Both properties refer to the actual matched N^3 spatial transfer.
+
+To transfer the result, take any compact positive excitation window
+below that floor. For all fine enough meshes at each large P, a
+source transition with its remote row at the Perron state cannot
+land in the window. The remaining rows have marked weight at most
+D_F^2 sqrt(1-1/Tr(T_N^N)) by the four-separated-source trace bound
+and Hilbert--Schmidt Cauchy--Schwarz (ThreeCoverThermalCurvatureAnd-
+SourceDifferenceBands.txt, sections 1-2). In the ordered mesh and
+period limits this vanishes. The previously stated convergence of
+these positive difference-energy measures and density of calibrated
+sources give a gap on the reconstructed Hilbert space, with the
+stated phase identification needed for a separately selected phase.
+The continuum existence and nontriviality requirements remain
+separate. No assumption of equality between a finite-period
+measure and a regulator vacuum was used.
+
+The finite physical seed is an open Wilson estimate. Equivalently
+it is 6n^4 times the coupling integral of the difference of the
+mean single-plaquette prices on the (2n)^4 and n^4 tori. Its
+integrand need not have one sign throughout the interpolation.
+One finite-cutoff Monte Carlo value cannot establish uniformity
+along the continuum trajectory. In the weak-coupling ultraviolet
+range n<=beta^(1/5000), the lower bound for delta_beta(n,N) in
+UniformCentralTreeChartForSmallWilsonTori.txt actually excludes
+the seed at sufficiently large beta: (1) and the positive dyadic
+sum would instead give delta_beta(n,N)<= (16/15)w(n) for every
+N>=n. These boxes have a n->0. The proof above does not require
+smallness there. It requires the estimate at one positive physical
+size; it then supplies all larger dyadic scales.
+
+There is a positive finite-volume formulation of the target with a
+fixed precision independent of the number of links. Index 16 copies
+of the n^4 fundamental box by four bits. Introduce one binary choice
+with equal prior weights. In choice zero a positive wrap step stays
+on the same copy. In choice one a wrap in direction mu flips the
+mu-th copy bit. The four gluing permutations commute, so every
+plaquette closes. Assign a Haar link at every positive edge of all
+copies and apply the same Wilson weight with the indicated gluing.
+Choice zero consists of 16 periodic components. Choice one is the
+single (2n)^4 torus by writing each coordinate as y_mu+n bit_mu.
+After integrating the links the probability of choice one is exactly
+
+              1/[1+exp(16 w(n))].
+
+Thus a cutoff-uniform lower bound of 1/[1+exp(16/1500)] on this
+one probability suffices. The upper bound 1/2 follows from positive
+transfer. This describes a joint probability of topology and fields.
+An acceptance rate for changing the topology at fixed links has a
+different distribution and cannot be substituted for this marginal.
+
+5. An explicit seed in the homogeneous strong-coupling model
+
+For an independent check, remove the common bulk constant and write
+Z'(n)=E_Haar exp[beta sum_p Re U_p]. Jensen gives Z'(2n)>=1.
+On an even n>=4 split faces by their six orientations and, within
+each orientation mu,nu, by the parity of x_mu+x_nu. Each of the
+twelve classes consists of faces on disjoint link sets. Holder
+over the twelve classes and Haar independence inside each class
+give log Z'(n)<=(6 n^4/12)log E exp(12 beta X), with X the scalar
+part of a Haar unit quaternion. Its odd moments vanish and
+E X^(2j)=(2j-1)!!/[4·6·...·(2j+2)]<=(2j-1)!!/4^j. The formula
+follows by integrating the first coordinate with density
+(2/pi)sqrt(1-x^2) on [-1,1]. Summing the exponential series
+gives log E exp(tX)<=t^2/8. Thus w(n)<=9 n^4 beta^2.
+At n=4 and beta=1/2000 the certified upper bound is
+2304/4000000=0.000576<1/1500. Equations (1)-(2) apply to the
+unmodified interacting Wilson measure at this coupling, uniformly
+over N>=8. This verifies the criterion at a fixed bare coupling.
+It supplies no estimate at the diverging bare couplings of the
+continuum sequence.
+
+The exact derivative also controls excursions in the bare coupling.
+For n even and large enough to place a plaquette inside one
+reflection cell, section 1 of LocalSignedWilsonSourcesUnderCube-
+PressureComparison.txt bounds the relative entropy of the (2n)^4
+cell marginal against the n^4 marginal by w(n). A plaquette
+price takes values in [0,2]. Pinsker and differentiation of the
+two finite partition integrals therefore give
+
+ |partial_beta w_beta(n)| <= 6 sqrt(2) n^4 sqrt(w_beta(n)).
+
+At fixed n, sqrt(w_beta(n)) is 3 sqrt(2) n^4-Lipschitz in beta:
+apply the derivative bound to sqrt(w_beta(n)+epsilon) and let
+epsilon decrease to zero. A dyadic continuation relying on just
+this Lipschitz estimate can certify at most a fixed multiple of
+n^-4 in additional coupling per scale, even when the incoming
+excess is zero. These guaranteed increments sum to a finite number.
+Thus this estimate by itself cannot continue the verified strong-
+coupling seed out to an unbounded bare coupling.

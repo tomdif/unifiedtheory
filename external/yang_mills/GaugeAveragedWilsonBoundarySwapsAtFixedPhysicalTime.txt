@@ -1,0 +1,135 @@
+Gauge-averaged Wilson boundary swaps at fixed physical time
+20 November 2026
+
+1. A lower bound on the number of transfer modes
+
+Consider the homogeneous isotropic SU(2) Wilson action on a periodic
+cubic spatial lattice of V sites. Take the stationary Perron limit in
+time at each finite regulator. Write P for the one-tick Markov transfer
+on gauge-invariant, electric-center-neutral functions. Its symmetric
+kernel is normalized relative to the actual stationary probability pi.
+Along the matched trajectory b is of order log(1/a). For the following
+construction each spatial period is divisible by the fixed even cell
+width below and has room for the b^30 comparison box. Arbitrarily large
+spatial periods are allowed.
+
+Let n->infinity be integer with n^10 eps_b -> 0, where
+eps_b=b^(-1/240)(log b)^(1/4). There are constants h>0 and
+0<alpha<1/2, independent of the volume and regulators, such that
+
+     rank 1_[alpha,1-alpha](P^n) >= h V n^(-10).                    (1)
+
+The energies counted here are of order 1/(an). The proof uses the
+mesoscopic Wilson moment estimates stated in section 2. For example
+n=floor(b^(1/2500)) satisfies their requirements.
+
+2. A propagating local test and control of its translated span
+
+Use f_x=b H_x from PreparedHeatOfTheTwoTransportedMagneticPlaquettes.txt,
+section 1. This is the signed spatial reflection orbit of a transported
+pair of magnetic fluxes. Keep the same D>=3 and base offset c, choosing
+c so all eight supports lie strictly inside separated octants of one
+fixed even cell. Each reading is odd in the three axes and centered.
+Reflection positivity and the bounded local plaquette-price moments give
+
+     ||sum_x z_x f_x||² <= C sum_x |z_x|²                           (2)
+
+for every spatial profile. On one aligned subgrid this is the iterated
+three-plane estimate in CommonWilsonResetsForReflectionOddArrays.txt,
+section 2. The seed b F_D has bounded second moment by Hölder and the
+fourth moments of sqrt(b) times the two plaquette angles. Sum the
+fixed number of translated subgrid inequalities by Hilbert-space
+Cauchy–Schwarz to obtain (2) on the entire fine lattice.
+
+At one spatial anchor there is a strictly positive return at long fine
+time. Put u_3=c_3+1/2, v_3=c_3+D+1/2. For each fixed l=1,2,3 one has
+
+     <f_0,P^(l n) f_0> = (A+o(1))(l n)^(-10),
+     A = 1536 (u_3²+v_3²)/pi⁴.                                     (3)
+
+The Fourier vertex and magnetic covariance are derived in
+PreparedHeatOfTheTwoTransportedMagneticPlaquettes.txt, section 2.
+Here integrate over both independent momenta q,w without a constraint
+on their sum. At small momenta the vertex has leading term
+8i(u_3 q_3+v_3 w_3). Each magnetic covariance has leading term
+(|q|/2)(I-qhat qhat^T) exp(-l n |q|). The direct contraction has
+two surviving squares. Its mixed q_3 w_3 term integrates to zero by
+oddness. The exchange contraction vanishes at leading order since
+C_12(q) is odd in q_1, while the vertex's leading factors involve
+only third components. The two single-momentum integrals are
+
+   int C_11(q,t) dq/(2pi)^3      ~ 1/(pi² t^4),
+   int q_3² C_11(q,t) dq/(2pi)^3 ~ 8/(pi² t^6),
+
+and similarly for C_22. Indeed the respective spherical averages of
+1-omega_1² and omega_3²(1-omega_1²) are 2/3 and 4/15. Multiplication
+by 64 and by three colors gives A. The exponential and polynomial
+bounds from the cited calculation justify dominated convergence.
+For this local pair of fixed seeds the rooted two- and four-moment
+comparison in BoundaryUniformMesoscopicWilsonPlaquettes.txt, sections
+1–2, costs O(eps_b) at each of the three lags. Its random origin
+averages to the stationary law by translation invariance. Changing root
+transports to the two seed connectors costs O(n²/sqrt(b)) by filling
+the root loops with plaquettes and using their uniform moments. Both
+absolute errors are o(n^(-10)). This proves (3) in the Wilson model.
+
+To extract the band let mu be the transfer spectral measure of f_0,
+and put y=lambda^n. Under the probability y dmu / int y dmu,
+
+      E[y(1-y)] =
+        (<f_0,P^(2n) f_0>-<f_0,P^(3n) f_0>)/<f_0,P^n f_0>
+                   -> 2^(-10)-3^(-10)>0.
+
+Since y(1-y)<=alpha off [alpha,1-alpha], a sufficiently small fixed
+alpha leaves a positive fraction of the tilted probability in that
+interval. As y<=1, its unweighted mu mass is at least c n^(-10).
+The projection E=1_[alpha,1-alpha](P^n) therefore satisfies
+sum_x ||E f_x||² >= c V n^(-10) by translation invariance. On the
+other hand (2) gives sum_x |f_x><f_x| <= C I, so the same sum is at
+most C rank E. This proves (1), with no spatial clustering assumption
+and with all vectors in the physical neutral sector.
+
+3. Consequences for two boundaries at fixed physical separation
+
+Take d=floor(T/a) at a fixed T>0 and let p=p_d be the positive
+gauge- and center-averaged d-step kernel. It is understood as a kernel
+on the sector's quotient with stationary measure pi. Let J be the
+integer rank in (1). Then
+
+    int |p(x,y)-1|² dpi(x)dpi(y)
+      = Tr(P^(2d))-1 >= J alpha^(2d/n).                            (4)
+
+For instance this diverges on admissible volumes with
+V n^(-10) alpha^(2d/n) -> infinity even though the clock is fixed in
+physical units. This is a quantitative thermodynamic obstruction
+on the weak isotropic trajectory. It is compatible with a positive
+physical mass. Each one of the counted modes has a decay factor at
+most (1-alpha)^(d/n) across the interval.
+
+There are two direct consequences for swaps. Write M=Tr(P^(2d)).
+Since int p=1 and int p²=M, sup p>=M. For fixed x,y integrate the
+two nonnegative pairing weights p(x,y)p(x',y') and p(x,y')p(x',y)
+over independent stationary x',y'. Their integrals are p(x,y) and
+one respectively. Thus the supremum of the four-wall ratio of the
+two weights is at least M. With equal matching priors some endpoint
+pairs have conditional probability of the alternative pairing at most
+1/(1+M) (equivalently use an infimum). This rules out a volume-uniform
+worst-case exchange probability. The result does not determine the
+average probability of recognizing the matching.
+
+One can also center all four legs first. Put s=p-1 and
+
+   D=s(x,y)s(x',y')-s(x,y')s(x',y).
+
+For the stationary product measure on all four cut arguments, expansion
+in the actual orthonormal transfer eigenfunctions gives
+
+   ||D||² = 4 sum_(1<=i<j) lambda_i^(2d) lambda_j^(2d)
+           >=2 J(J-1) alpha^(4d/n),                                (5)
+
+where lambda_i are the nonvacuum one-tick eigenvalues. In particular a
+large squared norm of this signed residual persists with both factors
+connected. Equations (4)–(5) test global boundary-kernel estimates.
+They yield no fixed-physical gap or upper bound for the connected heat
+ratio of a specified prepared source. At fixed physical spatial volume
+as a->0 the explicit lower bound (4) can tend to zero.

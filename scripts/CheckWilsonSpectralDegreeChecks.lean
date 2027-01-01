@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonSpectralDegreeChecks
+
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.circle_length
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.target_radius
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.density_squeeze
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.orthant_loss
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.four_word_cost
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.block_split
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.derivative_coefficient
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.mixed_cost
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.sum_over_support
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.spectral_projection
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.outside_prediction
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.heat_sum
+#print axioms UnifiedTheory.Audit.WilsonSpectralDegreeChecks.approximate_floor

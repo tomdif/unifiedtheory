@@ -1,0 +1,272 @@
+Slow neutral Wilson sheets on exteriors with dense curvature mismatch
+
+On the actual SU(2) Wilson sheet conditioned on its complementary links we
+construct time-dependent exteriors with both spatial covariant-Laplacian
+floors and a near-unit neutral temporal correlation, even over diverging
+physical distances. The measure used to FIND these exteriors is specified
+explicitly. It is not their marginal distribution in homogeneous Yang--Mills.
+The observable is a bounded, spatial, contractible Wilson rectangle.
+
+1. Geometry and positive mixture of original conditional theories
+
+Take the spatial N^3 torus, N even, with isotropic Wilson coupling beta
+comparable to log N, time T=hN (even), spacing a=P/N at fixed P. Integrate
+the links parallel to spatial direction mu. Write x,y for the other spatial
+directions. All non-mu histories will be prescribed. For each such history
+the surviving sheets of mu-links indexed by their starting layer k are
+independent. At nearest-neighbour sites inside sheet k the interaction is
+s_v dot (A_vw s_w B_vw^(-1)), with transports from layers k and k+1.
+Use sheets 0 and 1, meeting at the flat layer 1.
+
+All temporal links and all transverse links on odd layers are I. On layers
+0 and 2 the x-links on a straight row segment of length L are exp(i delta/L)
+in its forward orientation, and other x-links are I. Choose delta=pi/2,
+L=floor(ell/a), 0<ell<P/4. The segment runs from X to Y. All y-links on
+these two layers will be sampled. The rectangle follows the x-segment at
+layer 0, crosses two mu-links at Y, returns along x at layer 2 and crosses
+back at X. Its normalized real fundamental trace is, with S_z=s_0(z)s_1(z),
+
+           F(t)=Re(u S_Y(t) u^(-1) S_X(t)^(-1)),   u=exp(i delta).
+
+This path is contractible and invariant under every electric center flip.
+Its length in x tends to a fixed physical value; its width is 2a.
+
+Fix r in (0,1), for instance 1/2. In R^4 let tau be the first exit time
+from the unit ball for Brownian motion with generator Delta/2 starting
+at r times the identity quaternion 1. Define the finite positive measure
+on S^3
+
+  sigma_beta(dq)=E_(r1)[exp(-beta^2 tau/2) 1_{W_tau in dq}].
+
+For every unit v the exponential martingale, stopped on this ball, gives
+
+        integral exp(beta q.v) sigma_beta(dq)=exp(r beta 1.v).    (1)
+
+Indeed the stopped plane-wave times exp(-beta^2 t/2) is bounded, and
+tau is finite. The sigma measure is invariant under inversion. Moreover
+the probability proportional to exp(beta q.v) sigma_beta(dq) is the
+exit-point law for Brownian motion with constant drift beta v from r1.
+This follows from the same stopped exponential change of drift, including
+the factor exp(-r beta 1.v) in the normalization.
+
+Take as a witness distribution on the retained y-links the product of
+these finite measures on the two marked layers, times the two conditional
+sheet partition functions, and normalize. The displayed weight involves
+only these two sheets. This is intentional: we seek actual prescribed
+exteriors, and may choose any probability on them. Given the chosen
+exterior sample both target sheets by their exact, original, normalized
+Wilson conditional laws. Integrating the y-links first via (1) then gives
+the product of two ordinary O(4) ferromagnets with spatial couplings
+beta,r beta and time coupling beta, except for their specified L small
+one-sided x-bond rotations. One layer uses the inverse convention, which
+leaves (1) unchanged. Conversely, given the sheet spins all sampled
+y-links have independent drift-exit laws with suitably oriented unit v.
+
+For all other even layers we can take x-links I and independently sample
+their y-links by the drift-exit law with v=1. These spectators ensure
+that all adjacent layer pairs can pass the tests below; they never enter
+the two conditional sheet normalizers. All static middle-side global SU(2)
+rotations are exact for fixed histories: sheet 0 has common right rotations
+and sheet 1 common left rotations. Thus S_X(t) is Haar for every fixed
+exterior and t. The scalar f_t=i.Ad(S_X(t))i has conditional mean zero
+and conditional variance exactly 1/3.
+
+2. Anti-concentration of the genuine retained plaquettes under this mixture
+
+The drift-exit law obeys the following uniform small-ball statement for
+all fine beta and some fixed sufficiently small kappa>0. Every angular
+ball of radius kappa/sqrt(beta) on S^3 has probability at most 1/16,
+uniformly over drift direction. The same holds for the disk test
+|Ad(q)b-c|<=kappa/sqrt(beta) if 1/sqrt(3)<=|b|<=1, with any target c.
+Both bounds tolerate fixed left and right link factors and inversion.
+
+Here are details avoiding a density approximation away from its maximum.
+Rescale time by beta and couple motions using the same ordinary Brownian
+motion B_s. Their paths are r1+s v+beta^(-1/2) B_s. The deterministic
+first exit H_v=r1+t_v v has 1-r<=t_v<=1+r and H_v.v>=sqrt(1-r^2).
+Along any sequence v->v_* the random rescaled exit time tau' differs
+from t_v by O_P(beta^(-1/2)): on sup_(s<=3)|B_s|<=K, compare the
+first crossing with the deterministic entry and exit of radii
+1+/-K/sqrt(beta), using the uniform positive exit slope. Uniform
+continuity of B then gives B_(tau')=B_(t_v)+o_P(1). Expanding the
+equation |r1+tau' v+beta^(-1/2)B_(tau')|^2=1 gives
+
+ sqrt(beta)(q-H_v)=[I-v H_v^T/(H_v.v)]B_(t_v)+o_P(1).            (2)
+
+The limiting tangent Gaussian has variance at least 1-r in every
+unit tangent direction: the transpose projection sends tangent u to
+u-H_v(v.u)/(H_v.v), of squared norm >=1. Compactness gives uniformity
+in v. A ball centered more than an unbounded multiple of beta^(-1/2)
+from H_v costs o(1) along that sequence by tightness. With bounded
+rescaled offset use a convergent subsequence and the Gaussian small-ball
+bound, O_r(kappa^3). For the adjoint test use the differential at H_v
+of q->Ad(q)b. Its two nonzero singular values in the unit-quaternion
+metric are 2|b|, so the two-dimensional tangent Gaussian is uniformly
+nondegenerate. The identical compactness argument gives O_r(kappa^2)
+as a limiting upper bound. Relative factors and inversion are isometries
+on S^3; the rank-two claim is preserved.
+
+Every transverse elementary xy plaquette on an even layer has two
+sampled y-links. Its corresponding odd-layer holonomy is I. In a
+rectangle of side comparable to R choose c R^2 sparse square pairs
+and one private y-link per pair. Given the spins and other link factors
+the private variables are independent with the cap bound. Thus except
+with probability exp(-c R^2), a fixed positive fraction of the pairs
+satisfy theta_even>=kappa/sqrt(beta). Choose R^2=C_p log N with C_p
+large. A union bound gives this assertion on the prescribed rectangular
+partition of every sheet and every slice with probability 1-O(N^-p),
+also on covers of polynomial h. The telescoping and scalar Poincare
+argument in TypicalCurvatureMismatchOnConditionedWilsonSheets.txt,
+section 3, gives a simultaneous fundamental spatial floor c_p/beta.
+
+The full joint adjoint floor follows as well. Use the sparse private
+y-link subpatch, based paths avoiding the private links, sphere net,
+and patch density proof of CovariantWilsonSheetWardAndJointAdjointCoercivity,
+sections 3-4. Conditional on the spins and all nonprivate factors,
+each based holonomy on the even side contains its own drift-exit link
+once; the odd side is fixed. For every unit 3-by-3 matrix a column has
+norm at least 1/sqrt(3), so the disk test above bounds its small-mismatch
+probability. If the random layer is on the right, transpose the matrix.
+The independent conditional tests and the same net then give its (7)-(9):
+on subpatches of area C log(2+beta) the failure probability is beta^-A,
+and a fixed positive density of good subpatches in every R-square fails
+with probability exp(-c R^2). The resulting simultaneous nine-dimensional
+floor is c_p/[beta log(2+beta)]. Only small fixed cap probability was
+needed in that proof. The kappa and resulting constants may be reduced
+to accommodate r. Neither elliptic floor uses a sheet-spin average after
+the retained histories have been selected.
+
+3. Near-unit conditional correlation of a bounded contractible loop
+
+In either annealed sheet write M(t)=N^(-2)sum_z s_z(t).
+Use the extensive Gaussian domination and quadratic twist comparison of
+TwoLinkWilsonSheetReferencesAtThermalStrength.txt, sections 2-5.
+For clarity, the untwisted ferromagnet here has direction-dependent
+couplings bounded below by r beta. The Gaussian domination inequality
+of Froehlich--Simon--Spencer uses on a bond in direction j its own
+constant J_j in the square completion and reflection, unchanged by
+reflection of that direction or a transverse direction. Thus its
+covariance majorant is the inverse of the positive weighted Laplacian,
+bounded by (r beta)^(-1)(-Delta)^(-1) on zero-sum tests. See their
+Theorem 2.1 and its bond-source proof, https://math.caltech.edu/SimonPapers/65.pdf .
+For any spatial site z and d<=T/2 this gives, in the mixed spin law,
+
+ E|s_z-M|^2 <= C_r/beta+C_r delta^2 log(2N)/L,
+ E|M(t+1)-M(t)|^2 <= C_r(1+beta delta^2/L)/(beta N^2),
+ E|M(t+d)-M(t)|^2 <= C_r[d/(beta N^2)+delta^2 d^2/(L N^2)].     (3)
+
+In detail, doubling the spatial log twist at each affected bond gives
+beta(2R-I), within norm C beta(delta/L)^2 of beta R^2. The O(4)
+spherical moment loop expansion bounds the partition with orthogonal
+transports above by the untwisted one also at anisotropic strengths.
+Jensen gives the denominator bound exp[-C beta T delta^2/L] by the
+untwisted O(4) symmetry. For X_t=s_z(t)-M(t) the flat Gaussian majorant
+has operator norm C_r log(2N)/beta and trace/T <=C_r/beta.
+For the d-step M difference these are C_r d^2/(beta N^2) and
+C_r d/(beta N^2). Apply the Gaussian auxiliary-field identity to the
+time-extensive sums of squares, Cauchy--Schwarz for the twist, and
+Jensen. This proves (3) uniformly over T>=N.
+
+At each time define g_t=i.A(M_0(t) M_1(t))i, A(q)v=q v conjugate(q).
+For the true conditional rectangle the difference between F(t) and
+Re(u S_X(t) u^(-1) S_X(t)^(-1)) is at most |S_Y(t)-S_X(t)|.
+The latter real part is exactly cos(delta)^2+sin(delta)^2 f_t=f_t.
+The f_t-g_t and F(t)-f_t discrepancies have mean squares bounded by
+C_r[1/beta+log(2N)/L] from (3), using the Lipschitz bound for quaternion
+products and A on the unit ball. Also
+E|g_(t+1)-g_t|^2<=C_r(1+beta/L)/(beta N^2).
+
+Here is a simultaneous-in-lag version directly on actual exteriors.
+Given the retained history write E_A for its original conditional law,
+and define nonnegative
+
+ D(A)= (1/T) sum_t E_A[|F(t)-f_t|^2+|f_t-g_t|^2]
+                      +T sum_t E_A|g_(t+1)-g_t|^2.
+
+For T=hN, its witness-distribution expectation is bounded by
+C_r[1/beta+log(2N)/L+h^2(1/beta+1/L)]. Take h=1 or, for example,
+h=floor(beta^(1/4)), so this tends to zero. Markov gives D(A)=o(1)
+on a set of witness probability tending to one, intersecting the
+simultaneous curvature-floor event from section 2. For every history
+in this intersection, time-averaged endpoint and translated errors are
+small uniformly in d. Indeed the time average of |g_(t+d)-g_t|^2
+is at most T sum_t |g_(t+1)-g_t|^2 by deterministic Cauchy--Schwarz.
+Consequently (1/T)sum_t E_A|F(t+d)-F(t)|^2=o(1) uniformly in d.
+At every fixed t, E_A f_t=0 and E_A f_t^2=1/3. Thus
+
+  (1/T)sum_t Var_A F(t)=1/3+o(1),
+  (1/T)sum_t Cov_A(F(t),F(t+d))=1/3+o(1) uniformly in d.          (4)
+
+To verify centering, the time-averaged squared means of F are at most
+the first average in D(A), and the average products of means obey the
+same bound by Schwarz. The time-averaged raw second moment tends to
+1/3 by Schwarz against f_t and boundedness. The covariance formula
+then follows by expanding the time-averaged squared difference.
+
+At any single pair of prescribed times one may skip the averaging over
+origins: (3) bounds the mixed mean squared errors at both endpoints and
+the mixed squared f difference there by
+C_r[1/beta+log(2N)/L+d/(beta N^2)+d^2/(L N^2)]. Markov and the exact
+conditional Haar moments again give endpoint variances and conditional
+covariance tending to 1/3 on a witness set of probability tending to one
+whenever the displayed bound tends to zero. In particular take h=floor(N^(1/3)),
+d=floor(T/2) and L comparable to N. This yields individual admissible
+histories with a centered, normalized correlation tending to one at
+physical time separation ad diverging like P N^(1/3)/2.
+
+The histories in (4) are time-dependent and periodic. This establishes
+a failure of uniform conditional time decay under both spatial curvature
+tests, for an original local-in-time, center-neutral Wilson observable.
+It gives neither a small eigenvalue of a single time-homogeneous conditioned
+transfer nor a lower probability for these histories under the original
+unconditioned Yang--Mills law. Additional conditions on the temporal and
+spatial disorder, or estimates weighted by the original marginal, can
+therefore matter for a proof of the physical mass gap.
+
+4. Two reference loops of fixed physical area, and a common center field
+
+There is an alternative if nonvanishing physical loop area matters.
+Keep all the y-link sampling above. Use the same L consecutive outer
+x-links, each exp(i delta/L) at even times, and I at odd times, in the
+two marked layers. All temporal transports are I. Take an odd m with
+am->tau_*>0 and m<T/2, e.g. tau_*<P/4. The x-time rectangle based at
+(X,t), along x to Y, up to t+m, back along x and down to its base,
+has holonomy exp(+i delta) or exp(-i delta) according to the parity
+of t, on BOTH marked layers. Its physical area tends to ell tau_*.
+Using these two holonomies W_0,W_2, take the spatial mu-link connector
+at (X,t) and the original bounded Wilson polynomial
+
+            F_*(t)=Im(W_0) . Ad(S_X(t)) Im(W_2).
+
+On every prescribed exterior this equals f_t exactly for delta=pi/2.
+It has conditional mean zero and variance 1/3 at every t. Before
+conditioning this source is supported on the indicated finite temporal
+slab, and two such supports may be chosen disjoint at large separation.
+The integrand is a genuine gauge-invariant, center-neutral Wilson
+observable independently of which exterior is specified.
+
+The twist cost used in (3) still applies: there are at most L marked
+bonds at any time and their angles are at most delta/L. Jensen with
+the flat reference and the doubled-weight rotation argument permit
+time-dependent marks. Their immediate output is a bound averaged over
+origins. Time translation by two on the annealed law now bounds either
+specified parity by twice the origin-averaged bound, since all relevant
+squared errors are nonnegative. This proves (3) with a constant change
+and hence both conclusions on good histories for F_*; its equality
+to f_t dispenses with replacing S_Y by S_X. The private y-link tests
+and both floors are identical.
+
+In either construction one may multiply every retained x,y,time link
+by any deterministic center sign on its transverse spacetime bond,
+using THE SAME signs in every mu layer. Both sides of each sheet
+interaction acquire the same central sign, so the conditional spin
+law is exactly unchanged. The two corresponding plaquette holonomies
+in a mismatch test are multiplied by the same sign, leaving the class
+angle difference in absolute value unchanged. Adjoint holonomies are
+unaffected. The two x paths in the one-slice observable acquire identical
+signs and cancel; in F_* the signs on its congruent outer loops also
+cancel. For instance take z_x=(-1)^y and z_y=z_time=1. Every odd-layer
+spatial xy plaquette is then -I, and every corresponding even-layer
+plaquette is the negative of its value above. This freedom is specific
+to a center-valued common field. Separate single-layer adjoint curvature
+on the odd side remains zero in this example.

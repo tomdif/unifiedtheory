@@ -1,0 +1,30 @@
+import UnifiedTheory.Audit.WilsonPeriodicFilters
+
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.fold_product
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.fold_unit
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.fold_strict
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.fold_interval
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.fold_outside
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.difference
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.coefficient
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.window_pos
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.zero_mode
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.clock
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.fourier_clock
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.backward_cube
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.backward_power
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.backward_bound
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.small_backward
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.near_backward
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.spectral_price
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.lower_moment
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.upper_moment
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.dilation_price
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.pointwise_cost
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.trace_trim
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.shifted_tangent
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.bernstein_lower
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.backward_ramp
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.backward_price
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.variance_cost
+#print axioms UnifiedTheory.Audit.WilsonPeriodicFilters.finite_band

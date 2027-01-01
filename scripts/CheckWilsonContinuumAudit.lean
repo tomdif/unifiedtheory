@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonContinuumAudit
+
+#print axioms UnifiedTheory.Audit.WilsonContinuumAudit.purity_interval
+#print axioms UnifiedTheory.Audit.WilsonContinuumAudit.sum_square_upper
+#print axioms UnifiedTheory.Audit.WilsonContinuumAudit.odds_upper
+#print axioms UnifiedTheory.Audit.WilsonContinuumAudit.thermal_defect
+#print axioms UnifiedTheory.Audit.WilsonContinuumAudit.split_columns
+#print axioms UnifiedTheory.Audit.WilsonContinuumAudit.projection_error
+#print axioms UnifiedTheory.Audit.WilsonContinuumAudit.late_column_sqrt
+#print axioms UnifiedTheory.Audit.WilsonContinuumAudit.center_cluster
+#print axioms UnifiedTheory.Audit.WilsonContinuumAudit.phase_variance
+#print axioms UnifiedTheory.Audit.WilsonContinuumAudit.power_obstruction

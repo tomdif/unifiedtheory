@@ -1,0 +1,290 @@
+An estimate for the neutral Wilson plaquette at growing lattice distance
+
+Use the periodic isotropic four-dimensional Wilson tori from the
+granted SU(2) construction. Write b for the bare inverse coupling,
+n=P/a for the side, and s_p=1-Re(U_p) for the plaquette price. Fix P
+in physical units while taking the mesh limit. This note uses the
+quantitative mean estimate from SU2WeakCouplingPressureAndHarmonicRemoval.txt
+and the strict-cell exponential moment from RectangularWilsonCoversAndPerronSources.txt.
+It makes the integration by parts in NeutralPlaquetteMicroscopicWardLimit.txt
+quantitative. No continuum gap is assumed.
+
+Put R=floor(b^(1/16)) and epsilon_b=b^(-1/240)(log b)^(1/4).
+For all sufficiently large b and n on these tori, uniformly for
+the matching spatial plaquettes separated by d=0,...,R time steps,
+
+  |b^2 Cov(s_p(0),s_p(d))-(3/2) k(d)^2| <= C epsilon_b,            (1)
+
+where k(d) is the exact one-color lattice Maxwell covariance
+in the microscopic Ward note, k(0)=1/2 and k(d)~1/(pi^2 d^4).
+Consequently the normalized Wilson covariance has its Maxwell
+asymptotic uniformly along d->infinity with d^8 epsilon_b->0.
+There is also a bound against general exterior observables in (8)
+and a quantitative finite-mesh thermal spectral bound in (9).
+
+1. Comparing a rooted color variation with an ordinary lattice curl
+
+Work in a contractible coordinate box of radius at most a fixed
+multiple of R+1 in fine steps. All needed boxes embed since n grows
+faster than any power of b. Pick one root and simple coordinate paths
+pi_y to the plaquette base sites. Their lengths are O(R). Define
+
+  B_p=sqrt(b) Ad(U_(pi_y)) Im(U_p).
+
+Distances are bi-invariant angular distances of unit quaternions.
+For every fixed moment order k, the strict-cell estimate gives,
+uniformly in plaquette and box placement,
+
+  ||dist(U_p,I)||_k <= C_k/sqrt(b),       ||B_p||_k <= C_k.         (2)
+
+It follows by applying the one-cell exponential moment to a fixed
+cell containing the given plaquette and using dist(q,I)^2<=C s(q).
+No growing-cell exponential moment is invoked.
+
+For an oriented edge e and one fixed color A at the root, rotate U_e
+on its left by exp(t xi/sqrt(b)). The axis xi is the unit color A
+transported back along a path to the tail of e which avoids e.
+Use its coordinate path, replacing any traversal of e by the other
+three edges of an elementary plaquette. This extends the box by a
+fixed margin. The field xi is independent of U_e as a coordinate.
+Consequently the vector field has zero product-Haar divergence.
+Denote its derivative by V_e. Paths used in B_p themselves need not
+avoid e.
+
+Any two frames occurring in the variation of a plaquette can be
+compared in the common root frame by a loop of length O(R). It is
+contractible inside the enlarged box using O(R^2) elementary face
+moves. For example sort the coordinate directions by adjacent swaps
+and cancel backtracks; each adjacent swap inserts one conjugated
+plaquette or its inverse. Bi-invariance, triangle inequality and (2)
+bound the L^k angular discrepancy by C_k R^2/sqrt(b), independently
+of all the paths' statistical dependencies.
+
+Let d denote the ordinary oriented cochain differential where it
+acts on a form, and let d1_e denote the curl of the unit edge.
+When e occurs in p, its signed rotation varies B_p by the transported
+axis times Re U_p and a cross-product error bounded by |Im U_p|.
+The latter and the frame discrepancy obey (2) and the estimate
+just given. When e is on pi_y, differentiating its conjugation adds
+a term bounded by C |B_p|/sqrt(b); the coordinate path is simple.
+Finally V_e(b sum s_p) is the sum over the six incident plaquettes
+of the rotated curvature components, with the orientation signs of
+d1_e. Holder with (2) bounds the errors arising when their color
+axes are compared. Thus, in each fixed L^k,
+
+  V_e B_p^D = 1_(A=D)(d1_e)_p + O_k(R^2/sqrt(b)),
+  V_e(b sum s_p) = sum_p (d1_e)_p B_p^A + O_k(R^2/sqrt(b)).        (3)
+
+These are estimates in the original positive Wilson measure.
+Only local support is needed for the second estimate.
+
+Integrating V_e against Haar with density exp(-b sum s_p) gives
+E[V_e f]=E[f V_e(b sum s_p)]. For a deterministic real one-form eta
+of finite support in the box put h=d eta and B^A(h)=sum h_p B_p^A.
+Combining (3) over its edges yields
+
+  E[B^A(h) f] = E[partial_(h,A) f]
+           + O_k(R^2 ||eta||_1 ||f||_coeff /sqrt(b)).              (4)
+
+Here f is a polynomial of bounded degree in the rooted B components,
+||f||_coeff is the sum of absolute monomial coefficients, and the
+formal constant derivative changes B_p^D by 1_(A=D) h_p. Moment
+orders in the proof depend only on the degree. Expand the polynomial
+and use Holder in each term; no bound on the number of plaquettes
+in the whole box multiplies ||f||_coeff. If the test contains an
+additional factor Y measurable outside the box, independent of its
+varied links as coordinates, then (4) holds with that factor included
+on both sides and an extra factor ||Y||_4 in the error. Differentiate
+only the polynomial. For measurable Y the identical identity follows
+by conditional Haar integration and L4 approximation/truncation.
+
+2. A compact approximation to the exact-form projection
+
+For a target plaquette p write delta for its unit two-cochain on
+Z^4. Denote the orthogonal projection onto the closed subspace of
+exact two-forms in l^2 by Pi. On two-forms let D=dd*+d*d be the
+nonnegative lattice Laplacian. Its scalar symbol on each orientation
+is W=sum_(j=1)^4(2-2cos k_j), in [0,16]. Define finite forms
+
+   eta=d* [ (1/16) sum_(i=0)^(R-1)(I-D/16)^i ] delta,     h=d eta.
+
+The lazy nearest-neighbor walk I-D/16 is stochastic on each component,
+so ||eta||_1+||h||_1<=C R. Their support is within R+2 of p. Away
+from zero frequency h has symbol Pi[1-(1-W/16)^R] delta. Parseval
+and integration of exp(-c R |k|^2) give
+
+        ||Pi delta-h||_2^2 <= C R^(-2),
+        sup_q |(Pi delta-h)_q| <= C R^(-2).                        (5)
+
+Here the sup bound follows from the Fourier L1 norm, not from the
+weaker square root of the first estimate. Also ||Pi delta||_2^2=1/2
+by cubic symmetry (rank three among six orientations).
+
+For any target in a collection of bounded degree and diameter <=R,
+use the SAME root for its B values. The union of the needed boxes
+still has diameter O(R). Cubic color invariance and the mean bound
+give E (B_p^A)^2=1/2+O(b^(-1/120) sqrt(log b)); use
+|Im U_p|^2=2s_p-s_p^2 and (2). Apply (4) first to f=B_p^A, then
+to f=B^A(h). Their formal derivatives are h_p and ||h||_2^2,
+and the coefficient norms are 1 and O(R). Since h is exact,
+<Pi delta,h>=h_p. This gives
+
+ E|B_p^A-B^A(h)|^2
+    <= C [b^(-1/120) sqrt(log b)+R^(-2)+R^4/sqrt(b)].              (6)
+
+The stated choice of R makes its square root at most C epsilon_b.
+This step uses the energy mean to account for any component missed by
+the compact exact form. The ultraviolet construction is used only on
+the scale and schedule on which the cited estimates hold.
+
+3. Four-point moments, exterior tests and the actual spectral weight
+
+In a product of up to four rooted components replace its first factor
+B_p^A by B^A(h). The error is bounded by (6) and the L2 norm of the
+remaining product, which is uniformly bounded by (2). Apply (4) to
+that remaining product, with error O(R^3/sqrt(b)). Its derivative
+pairs the first factor with each of the others of the same color.
+Replace each h_q by (Pi delta)_q at cost O(R^-2) by (5). Iterating
+this identity for the resulting lower moments gives Wick's rule for
+the original two- and four-point functions, all with absolute error
+at most C epsilon_b. There are only a bounded number of terms. In
+particular b s_p=|B_p|^2/2+O_(L2)(1/b); moments needed in products
+have the same control. The Gaussian covariance of |B_p|^2/2 and
+|B_q|^2/2 for the two spatial 12-faces is (3/2) k(d)^2. This proves
+(1), including its uniformity as d grows through the indicated range.
+
+A different use gives a bound after conditioning on far data. Keep
+one p and the support of eta and its frame paths in a box of radius
+C_0(R+1) about it. Let Y be any complex L4 function of all links
+outside that box. Apply (6) to the first B in E[(B_p^A)^2 Y].
+Holder bounds the L2 norm of B_p^A Y by C ||Y||_4. Next use (4)
+with test B_p^A Y: its derivative is h_p Y. Thus
+
+ |E[(B_p^A)^2 Y]-h_p E Y| <= C epsilon_b ||Y||_4.                 (7)
+
+The same estimate with Y=1 subtracts the mean. Summing over colors
+and using (2) for the b s_p^2 remainder gives by L4 duality
+
+ || E[b(s_p-E s_p) | all links outside the box] ||_(4/3)
+                           <= C epsilon_b.                         (8)
+
+This bound is averaged under the actual exterior law. Its spatial
+radius is microscopic in physical units. An arbitrary chosen boundary
+condition does not follow from (8).
+
+Lastly let nu_a be the thermal probability carried by the centered
+slice insertion b(s_p-E s_p), with mass proportional to
+p_i |F_ji|^2 at the signed physical difference Delta=E_j-E_i.
+Its total before normalization is the true equal-time variance,
+3/8+O(epsilon_b). Its moment at integer d is C(d)/C(0) for the
+random variable exp(-a Delta), by the positive Wilson transfer.
+For 0<theta<=1/2 set d=min(floor(1/theta), R). On a Delta<=theta,
+exp(-da Delta)>=exp(-d theta)>=exp(-1). Applying (1) and the
+Maxwell bound |k(d)|<=C(1+d)^(-4) gives
+
+          nu_a{a Delta<=theta} <= C(theta^8+epsilon_b).            (9)
+
+When d=R one uses R^(-8)<=C epsilon_b. This includes negative finite-
+period differences and does not select a cutoff Perron eigenvector.
+The physical gap question concerns renormalized positive-time sources.
+The additive uncertainty in (9) is a power of the logarithm of the
+cutoff scale and is much larger than a^8 on the granted trajectory.
+Neither (8) nor (9) resolves the physical interval (0,m) on those
+sources.
+
+4. Fixed local neutral observables
+
+The moment argument after (6) works through any FIXED polynomial
+degree, with constants depending on the degree and the fixed number
+of terms. In particular fix a finite spatial graph and a nonconstant
+real analytic gauge-invariant function of its links, independent of
+the mesh. For simplicity take the graph connected; its graph cycles
+need not each be a single plaquette. Gauge fix a spanning tree of the
+graph. The remaining holonomies H_i are based fundamental cycles,
+and the reduced function is invariant under common conjugation.
+Each cycle bounds a fixed finite plaquette two-chain; choose concrete
+face moves giving its word as a product of transported plaquettes.
+After root transport, sqrt(b) Im H_i differs in every fixed L^p from
+the corresponding signed sum of rooted B components by O(b^(-1/2)).
+To see this, multiply the fixed number of near-identity quaternions:
+the quadratic product errors are O(b^(-1)) before multiplication by
+sqrt(b), by (2). Changing any fixed transport costs the same order
+by a finite plaquette filling. The analogous statement holds for
+log H_i in the identity chart. Excursions outside the chart are paid
+by arbitrarily high fixed moments from (2).
+
+Let j be the first nonconstant Taylor degree at the flat field. It
+is finite by analyticity on a connected compact group. After removing
+the value at that field and multiplying by b^(j/2), the observable
+equals its leading polynomial in these linear cycle fluxes up to
+O(b^(-1/2)) in any fixed L^p. Their limiting Gaussian law has
+positive definite covariance for each color: a linear combination
+of their filling two-forms g has Pi g=0 only if d*g=0. But d*g is
+the same combination of the independent fundamental cycles. Thus a
+nonconstant leading polynomial has strictly positive limiting variance.
+
+Across a time displacement d, entries of the cross-covariance of
+these fixed spatial fluxes are O_graph((1+d)^(-4)). Indeed the
+spatial-spatial entries of the curl projector in Fourier variables
+have numerators bounded by C times the spatial symbol w and time
+denominator w+D4. The time integral and the finite spatial offsets
+give the same upper estimate as for k(d). The centered leading
+polynomial has no first Gaussian chaos: simultaneous color rotations
+have no invariant linear form in a sum of copies of the vector
+representation. In a Wick-ordered polynomial expansion its time
+covariance then uses at least two cross-covariance factors, and is
+O_graph,F((1+d)^(-8)). Applying (4)-(6) to its fixed moments gives
+this upper bound plus O_graph,F(epsilon_b) for the scaled, centered
+Wilson observable on 0<=d<=R. For two fixed clusters use their own
+root paths when evaluating invariants; a common root amounts only to
+simultaneous conjugation on each cluster. The same Markov argument
+as (9) bounds the normalized thermal weight by C_graph,F(theta^8+
+epsilon_b). This extends the band estimate to this class of local
+neutral functions. It does not make the constants uniform over
+growing graphs, a mesh-dependent function, or positive-time
+smearings renormalized in the continuum OS norm.
+
+5. Testing whether more accurate short-distance matching suffices
+
+Consider three independent color copies of a pair of independent
+real nearest-neighbor Gaussian scalar fields on Z^4. Give each scalar
+the same dimensionless mass u>=0 (the massless covariance exists in
+four infinite dimensions). At a spatial face take the linear field
+nabla_1 phi_2 - nabla_2 phi_1 and center half the sum of its three
+color squares. This is a reflection-positive spatial observable. Its
+time covariance is (3/2) k_u(d)^2, with
+
+ k_u(d)=int (D1+D2) exp[-d E(w+u^2)] /
+                     sqrt[(w+u^2)(4+w+u^2)] dp/(2pi)^3,
+ D_i=2-2cos(p_i),   w=D1+D2+D3,   E(z)=2 asinh(sqrt(z)/2).
+
+In particular k_0=k. For all 0<=u<=1 and integer d>=1,
+
+  0<=k_0(d)-k_u(d)<= C u^2/(1+d)^2,
+  0<=k_0(d)^2-k_u(d)^2<= C u^2/(1+d)^6.                          (10)
+
+To check the bound, differentiate the kernel exp[-d E(z)]/sqrt[z(4+z)]
+in z and take the negative derivative. On 0<z<=13 it is bounded by
+C exp(-c d sqrt(z))[z^(-3/2)+d/z]. Multiply by D1+D2<=w and use
+z>=w>=c |p|^2. The resulting momentum integral is bounded by the
+integral of C exp(-c d |p|)(1/|p|+d), which is O((1+d)^(-2)).
+Integrate z from w to w+u^2, then use k_0(d)<=C/(1+d)^4. This proves
+(10) uniformly, including at distances beyond the microscopic range.
+
+Set u=am and take d=floor(t/a), t>0 fixed. Under p=a q, dominated
+convergence identifies a^(-4) k_(am)(d) with
+
+   int_(R^3) (q_1^2+q_2^2) exp[-t sqrt(|q|^2+m^2)] /
+                         [2 sqrt(|q|^2+m^2)] dq/(2pi)^3
+
+in the limit. Domination follows from w>=c |p|^2 on the integration
+cube and the exponential factor for t>0. For the squared observable
+the limiting spectral measure is the convolution of two such positive
+one-particle measures. Its support begins at 2m and puts positive
+mass in every interval immediately above 2m. For m=0 the two-particle
+spectrum therefore reaches zero. Thus even the much smaller uniform
+error C_m a^2/(1+d)^6 allows either physical spectral behavior.
+This is a counterexample to inference from short-distance matching
+alone, not a model of the interacting SU(2) Wilson action.
+
+This note is an analytical estimate, not a formal verification.

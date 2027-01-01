@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "wave": 123,
+    "elapsed_seconds": 0.009,
+    "external_files_checked": 10,
+    "external_files_unchanged": true
+  },
+  "target1_openai_220": {
+    "lean_theorems": 6,
+    "lean_forbidden_tokens": 0,
+    "chair_excluded_faces": 18,
+    "TI_18_lb": 1.336764910380648,
+    "TI_24_lb": 1.226872956928235,
+    "TI_32_lb": 1.094272964266585,
+    "conversion_ratio": 1.7291016517662339,
+    "table_220": {
+      "864_chairs": {
+        "D_units": 0.032674,
+        "lam_units_ub": 0.033786033506844275,
+        "equiv_raw_ub": 0.056496667369809926
+      },
+      "n8_0del": {
+        "D_units": 0.038932,
+        "lam_units_ub": 0.04025701954117834,
+        "equiv_raw_ub": 0.06731738550656302
+      },
+      "n8_wave121_patch1": {
+        "D_units": 0.035252,
+        "lam_units_ub": 0.0364517736788662,
+        "equiv_raw_ub": 0.06095429142806327
+      },
+      "chairs_plus_n8_patch1": {
+        "D_units": 0.067926,
+        "lam_units_ub": 0.07023780718571047,
+        "equiv_raw_ub": 0.11745095879787319
+      }
+    },
+    "mh1f_3b_corrected": {
+      "rows": {
+        "rect_x_rect": {
+          "D_units": 0.005631892,
+          "lam_units_ub": 0.005823568948366536,
+          "equiv_raw_ub": 0.009738113759769039
+        },
+        "rect_x_Lbent": {
+          "D_units": 0.022494986,
+          "lam_units_ub": 0.023260584891105857,
+          "equiv_raw_ub": 0.038896117449058305
+        },
+        "Lbent_x_Lbent": {
+          "D_units": 0.022640208,
+          "lam_units_ub": 0.02341074940594735,
+          "equiv_raw_ub": 0.0391472210491311
+        },
+        "6wind_x_rect": {
+          "D_units": 0.00036755,
+          "lam_units_ub": 0.00038005927084044233,
+          "equiv_raw_ub": 0.0006355313121066792
+        },
+        "6wind_x_Lbent": {
+          "D_units": 0.000720962,
+          "lam_units_ub": 0.0007454993661370344,
+          "equiv_raw_ub": 0.0012466165850606875
+        },
+        "6wind_x_6wind": {
+          "D_units": 1.5757e-05,
+          "lam_units_ub": 1.6293276916427287e-05,
+          "equiv_raw_ub": 2.7245454726880547e-05
+        }
+      },
+      "neutral_incl_6w6w_lam_ub": 0.05251119652233617,
+      "neutral_incl_6w6w_eqraw_ub": 0.08780869771268532,
+      "flux_6w_rL_lam_ub": 0.0011255586369774767,
+      "flux_6w_rL_quad_ub": 4.222940817581984e-07
+    }
+  },
+  "target2_swarm_units_sweep": {
+    "MH1E": {
+      "file": "route_a_pressure/mechanism_hunt1e_prove_3d_q1_seed.py",
+      "dressed_conversion": "EXACT_LAMBDA_UNITS ((1 + delta_ub) / g_lb, then * lam_lb for B_equiv)",
+      "affected_lines": 0,
+      "status": "CLEAN_EXACT"
+    },
+    "MH1F": {
+      "file": "route_a_pressure/mechanism_hunt1f_b_left_closure.py",
+      "original_bug": "MISCONVERTED_D_UNITS_IN_BLOCKS_2_3 (Block 1 exact; Blocks 2-3 treated TD_ub as raw & divided by 1.67219)",
+      "on_disk_status": "PATCHED_LIVE_ON_DISK (Patch MH1F-1, MH1F-2, MH1F-3 all verified cleanly applied!)",
+      "remaining_bad_lines": 0,
+      "status": "CAUGHT_BY_220_AND_PATCHED_ON_DISK"
+    },
+    "MH3I": {
+      "file": "route_c_crossover/verify_mech3i.py",
+      "dressed_conversion": "EXACT_LAMBDA_UNITS (sea_mult_new = (1 + delta_ub) / g_lb <= 1.117485)",
+      "affected_lines": 0,
+      "status": "CLEAN_EXACT"
+    },
+    "MH3J": {
+      "file": "route_c_crossover/verify_mech3j.py",
+      "dressed_conversion": "EXACT_LAMBDA_UNITS (sea_mult = (1 + delta_ub) / g_lb across all 14 dressed assignments)",
+      "affected_lines": 0,
+      "status": "CLEAN_EXACT"
+    },
+    "MH4G": {
+      "file": "route_d_rg_bridge/verify_mechanism_hunt4g.py",
+      "dressed_conversion": "EXACT_LAMBDA_UNITS (uses #207 lambda-unit constants directly; zero TD_ub misuse)",
+      "affected_lines": 0,
+      "status": "CLEAN_EXACT"
+    },
+    "MH4H_bonus": {
+      "file": "route_d_rg_bridge/verify_mechanism_hunt4h.py",
+      "dressed_conversion": "EXACT_LAMBDA_UNITS (mult = 1.080704 / 0.967086)",
+      "affected_lines": 0,
+      "status": "CLEAN_EXACT"
+    },
+    "RedTeam_Wave114_bonus": {
+      "file": "route_e_redteam/verify_audit_wave114.py",
+      "dressed_conversion": "EXACT_LAMBDA_UNITS (Td_f / (c_f**2 * g_f))",
+      "affected_lines": 0,
+      "status": "CLEAN_EXACT"
+    }
+  }
+}

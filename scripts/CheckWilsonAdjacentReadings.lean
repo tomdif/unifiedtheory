@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonAdjacentReadings
+
+#print axioms UnifiedTheory.Audit.WilsonAdjacentReadings.conditional_product
+#print axioms UnifiedTheory.Audit.WilsonAdjacentReadings.adjacent_square
+#print axioms UnifiedTheory.Audit.WilsonAdjacentReadings.adjacent_norm
+#print axioms UnifiedTheory.Audit.WilsonAdjacentReadings.tail_step
+#print axioms UnifiedTheory.Audit.WilsonAdjacentReadings.tail_sum
+#print axioms UnifiedTheory.Audit.WilsonAdjacentReadings.average_error
+#print axioms UnifiedTheory.Audit.WilsonAdjacentReadings.two_label_fraction
+#print axioms UnifiedTheory.Audit.WilsonAdjacentReadings.four_label_fraction
+#print axioms UnifiedTheory.Audit.WilsonAdjacentReadings.cauchy_pair
+#print axioms UnifiedTheory.Audit.WilsonAdjacentReadings.approximate_once

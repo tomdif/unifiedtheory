@@ -1,0 +1,23 @@
+import UnifiedTheory.Audit.WilsonCorrectedRotations
+
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.marked_slot
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.rectangle_support
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.exponent_comparison
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.weighted_neighbor
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.common_prefix
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.nested_power
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.longitudinal
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.two_lines
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.high_cancellation
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.cost_rescale
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.signed_square
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.power_law
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.radial_derivative
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.avoid_origin
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.phase_signal
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.three_directions
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.perron_weight
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.count_directions
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.winding_average
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.short_variance
+#print axioms UnifiedTheory.Audit.WilsonCorrectedRotations.separation_scale

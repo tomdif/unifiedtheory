@@ -1,0 +1,22 @@
+import UnifiedTheory.Audit.WilsonQuadraticMomentCheck
+
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.private_event
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.private_error
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.spectral_multiplier
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.spectral_forbidden
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.spectral_allowed
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.scaled_diagonal
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.off_diagonal
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.row_cost
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.diagonal_count
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.diagonal_loss
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.negative_direction
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.discarded_rows
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.fourth_trace
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.trace_error
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.shifted_recurrence
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.allowed_interval
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.half_shift_slow
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.slow_residue
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.scalar_misses
+#print axioms UnifiedTheory.Audit.WilsonQuadraticMomentCheck.energy_saving

@@ -1,0 +1,347 @@
+QUANTUM CONSTANT-MODE LOCALIZATION AND THE LIMIT OF A QUADRATIC DRESSING
+2026-11-16. Analytical bounds, with finite implementation checks.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. Outcome and the physical distinction
+The last two notes established gauge-chamber probabilities for a
+specified nonzero-mode Gaussian vacuum, then controlled its dependence
+on flat holonomies. They did not supply a probability law for the
+constant field coordinates. This note treats those nine coordinates
+with their interacting QUANTUM quartic Hamiltonian, rather than a
+classical Gibbs weight or a degenerate Gaussian.
+
+An explicit operator inequality gives an exponential tail for this
+quantum reference vacuum. Combining it with the nonzero-mode Gaussian
+bound controls all nine constant coordinates and every nonzero mode
+in the resulting product reference state. The sufficient size window
+still has log n=O(sqrt(beta)), with the precise constants below.
+
+This does not identify that product state with the full Wilson vacuum.
+Indeed, a check of the nonzero-mode oscillator energies produces a
+negative quadratic correction to the constant-mode potential. Using
+that local Taylor correction globally would make the reduced operator
+unbounded below, even though the full periodic Gaussian potential is
+nonnegative. Thus an uncontrolled quadratic dressing cannot provide
+the missing physical comparison.
+
+Quantum confinement in classically flat valleys is established
+background, not a novelty claim. See Barry Simon, Some quantum
+operators with discrete spectrum but classically continuous spectrum:
+https://doi.org/10.1016/0003-4916(83)90057-X
+The explicit constants, tail estimate, connection to the preceding
+chamber criterion, and the discrete-transfer coefficient check are
+derived below. They are not attributed to a solution of Yang--Mills.
+
+2. Exact constant-field Wilson action and the reference normalization
+For periodic spatial side n, let U_(x,mu)=exp(y_mu), y_mu in R3,
+and N=n^3. Write b_mu=sin(|y_mu|)y_mu/|y_mu|. The quaternion identity
+gives the exact spatial action
+ S_const(y)=2N sum_(mu<nu)|b_mu cross b_nu|^2.           (1)
+For small y this is 2N Q(y)+O(N|y|^6), where
+ Q(y)=sum_(mu<nu)|y_mu cross y_nu|^2.
+The leading temporal metric for a change of constant coordinates is
+N|dy|^2. With kappa=beta N, the corresponding quartic quantum reference
+operator on L2(R9,dy) is
+ H_kappa=-(1/(2kappa))Delta_y+2kappa Q(y).              (2)
+This specifies the reference model exactly. It is not obtained by
+conditioning the full Wilson measure on the measure-zero set of
+constant configurations, nor by asserting that the physical transfer
+preserves that set.
+
+For clarity, the flat-coordinate short-time reference kernel
+ (kappa/(2pi))^(9/2) exp[-kappa|y-y'|^2/2]
+                         exp[-kappa Q(y)-kappa Q(y')]
+becomes, after y=kappa^(-1/3)z and epsilon=kappa^(-1/3),
+ (2pi epsilon)^(-9/2) exp[-|z-z'|^2/(2epsilon)]
+                         exp[-epsilon Q(z)-epsilon Q(z')].
+Its generator on smooth compactly supported test functions is the
+operator H_1 below. This explains the kinetic normalization and time
+scale. The full Wilson gauge integral, quotient density, hard fields,
+and vacuum normalization have not been replaced by this kernel.
+
+Unitary dilation gives the EXACT reference-model identity
+ H_kappa equivalent to kappa^(-1/3) H_1,
+ H_1=-Delta_z/2+2Q(z), kappa^(-1/3)=beta^(-1/3)/n.     (3)
+The three vectors z_i in R3 retain their full noncommuting interaction.
+Constant gauge rotations act by simultaneous SO(3) rotations; physical
+constant-mode states are singlets. No singular quotient coordinates
+or determinant at a changing stabilizer are needed for the argument.
+
+3. A quantum linear wall despite the classical flat directions
+On C_c^infinity(R9), decompose H_1 as sum_i h_i, where
+ h_i=-(1/4)sum_(j!=i)Delta_(z_j)
+                         +sum_(j!=i)|z_i cross z_j|^2. (4)
+Each kinetic term occurs twice and each potential pair occurs twice,
+so this is an exact decomposition, including all coefficients.
+
+Fix z_i with length r. For each j!=i, the two components of z_j
+perpendicular to z_i have Hamiltonian
+ -(1/4)Delta_(z_j,perp)+r^2 |z_j,perp|^2.
+Its two-dimensional oscillator floor is r. The remaining parallel
+kinetic term is nonnegative. There are two choices of j, hence the
+fiber inequality h_i>=2|z_i|. Fubini extends it to arbitrary test
+functions; diagonalizing the color axis separately in each fiber
+does not differentiate that axis in (4). Summing yields
+
+                 H_1>=2 sum_i |z_i|>=2|z|.            (5)
+
+This is an operator/form inequality, not a pointwise lower bound on
+Q. In fact Q vanishes on every commuting triple z_i=a_i u.
+The cost in (5) comes from the transverse kinetic energy.
+
+Also H_1>=T=-Delta/2 since Q>=0. Averaging with (5),
+                 H_1>=-Delta/4+sum_i |z_i|.           (6)
+The right side has compact form-domain embedding: its potential
+controls the mass outside large balls, and its kinetic part gives
+local Rellich compactness. Thus the Friedrichs realization of H_1
+has compact resolvent. Its positivity-improving heat kernel gives a
+unique positive normalized ground state psi_0. Rotational invariance
+and uniqueness make psi_0 a global-color singlet. In the singlet
+subspace its next eigenvalue is strictly larger than E_0.
+This proves a finite-dimensional quantum gap, not a physical continuum
+mass gap or a numerical lower bound on the size of that gap.
+
+For the normalized Gaussian trial function
+ phi_omega(z)=(omega/pi)^(9/4) exp(-omega |z|^2/2),
+ <T>=9omega/4, <2Q>=9/omega^2.
+The choice omega=2 minimizes this trial energy and gives
+                         E_0<=27/4=:Ebar.             (7)
+The bound is exact; no numerical eigenvalue is a premise.
+
+4. Explicit exponentially decaying ground-state tail
+Write R=|z| and R0=Ebar/2=27/8. For any normalized eigenfunction psi
+with eigenvalue E<=Ebar, use the bounded truncations of
+ f(z)=(2/3)(R-R0)_+^(3/2).
+The eigenfunction/weighted-energy identity for kinetic term -Delta/2 is
+ <e^f psi,H_1 e^f psi>
+ =E||e^f psi||^2+(1/2)integral |grad f|^2 e^(2f)|psi|^2. (8)
+One first uses f_L=min(f,L), which is bounded and Lipschitz, and then
+takes L to infinity. The derivatives are bounded at each fixed L;
+the identity follows by weak testing and the product rule.
+
+Since |grad f|^2=(R-R0)_+, (5), (7), and (8) imply
+ (3/2) integral_(R>R0)(R-R0)e^((4/3)(R-R0)^(3/2))|psi|^2
+                                                        <=Ebar. (9)
+On R<=R0 the weight is one and the possible negative contribution
+is bounded by Ebar. Outside, the coefficient is at least
+2R-Ebar-(R-R0)/2=(3/2)(R-R0). Monotone convergence of the truncated
+weights gives (9), without assuming the desired tail beforehand.
+
+In particular, for every r>=R0+1=35/8,
+ integral_(|z|>=r)|psi(z)|^2 dz
+         <=(9/2) exp[-(4/3)(r-27/8)^(3/2)].           (10)
+This controls the actual eigenfunction of the quartic reference
+operator, including its commuting valleys. A classical integral
+exp(-2kappa Q) is not substituted for this quantum vacuum density.
+
+5. Restore all constant modes to the central-background chamber bound
+Use the central background and the nonzero-mode Gaussian A from
+GaussianGaugeChamberProbability.txt. Let Y_(x,mu)=y_mu be constant,
+with y distributed by the normalized ground-state density of (2).
+No Cartan/perpendicular restriction is imposed on any of the nine
+coordinates y_mu. Define
+                      X=Y+A/sqrt(beta).               (11)
+The reference product state is globally color invariant; constant
+gauge directions are removed from the gauge differential as before.
+Every constant Y is transverse to the ordinary periodic incidence.
+
+For a constant field the normalized linear FP matrix is diagonal in
+momentum and its zero block vanishes. On nonzero momenta,
+ ||H(p)G(p)^(-1/2)||^2=12/lambda_0(p)-1<=3n^2/4.
+Therefore
+ ||R(Y)||<=(sqrt(3)/2)n max_mu|y_mu|.                  (12)
+The sufficient soft event is max_mu|y_mu|<=1/(2sqrt(3)n), giving
+||R(Y)||<=1/4. By dilation, its failure is bounded by (10) with
+ r_beta=beta^(1/3)/(2sqrt(3)).
+Indeed max_mu|y_mu| exceeding the threshold implies |y| exceeds it.
+
+For the hard event require lambda_min R(A/sqrt(beta))>=-1/4 and
+max_e|A_e|/sqrt(beta)<=1/4. The preceding variance bounds
+v_n<=(13/8)H_floor(n/2), c_n<=13/24 give failure probability
+ 3n^3 exp[-beta/(52H_floor(n/2))]
+                     +6sqrt(2)n^3 exp[-3beta/104].     (13)
+On both events R(X)>=-1/2 and max|X_e|<=1/2, since n>=2.
+The exact nonlinear matrix therefore satisfies
+             F(tX)>=(3/8)G for every 0<=t<=1.          (14)
+No expansion of F at finite X is made in this last implication.
+
+Combining (10)--(14), whenever r_beta>=35/8, gives the reference bound
+
+ P(failure of the sufficient chamber conditions)
+ <=min{1,
+   3n^3 exp[-beta/(52H_floor(n/2))]
+   +6sqrt(2)n^3 exp[-3beta/104]
+   +(9/2)exp[-(4/3)(beta^(1/3)/(2sqrt(3))-27/8)^(3/2)]}. (15)
+
+All nine constant coordinates are now random and controlled through
+their quartic quantum interaction. The union bound does not require
+independence, although the reference state being specified is the
+product vacuum. The right side tends to zero uniformly for
+n<=exp(c sqrt(beta)), for every fixed c<1/sqrt(156).
+The soft term decays as exp[-c0 sqrt(beta)+O(beta^(1/6))] with
+c0=(4/3)/(2sqrt(3))^(3/2)>0. There is no factor n^3 for these nine
+collective coordinates: their volume dependence is already in kappa.
+The primary Gaussian concentration input is the same Tropp Theorem4.1
+cited and applied in the two preceding probability notes.
+
+6. Testing the first coupling to the nonzero modes
+The hard modes cannot simply be omitted after proving (15). There is
+an explicit test along a commuting background B_mu=exp(alpha_mu e3/n).
+The quadratic Wilson/Mehler oscillator frequency is
+ f(lambda)=2asinh(sqrt(lambda)/2).
+With two transverse polarizations, the two charged colors give the
+following shift of their Gaussian vacuum energy when only nonzero
+momenta are integrated out:
+ W_hard(alpha)=2 sum_(k!=0)[f(lambda_alpha(k))-f(lambda_0(k))],
+ lambda_alpha(k)=4 sum_mu sin^2((2pi k_mu+2alpha_mu)/(2n)). (16)
+The equality of the two charged sums follows by k -> -k. This is an
+exact quantity for these quadratic oscillators. It is not the full
+interacting effective potential.
+
+By symmetry the first derivative at zero vanishes and the Hessian is
+diagonal with a common entry
+ h_n=(16/n^2)sum_(k!=0)
+ [cos(p_1)f'(lambda_0(k))+2sin^2(p_1)f''(lambda_0(k))], (17)
+ f'(lambda)=[lambda(lambda+4)]^(-1/2),
+ f''(lambda)=-(lambda+2)[lambda(lambda+4)]^(-3/2).
+At n=3 this can be summed exactly:
+ h_3=(16/9)[16/(7sqrt(21))-4/(5sqrt(15))-200/(117sqrt(13))]<0. (18)
+For example, the bracket is less than 32/63-1/5-50/117<0.
+No numerical fit is needed for its negative sign. The diagnostic
+finds h_3 about -0.323339; n h_n approaches about -2.41 in the finite
+scan, but no continuum limit or uniform error is proved from that scan.
+
+In soft variables alpha=n y=beta^(-1/3)z on a commuting direction,
+(16)'s quadratic term has relative size O(beta^(-1/3)) compared with
+the soft energy unit beta^(-1/3)/n at fixed n. Its negative sign matters:
+small coefficients do not justify extending this Taylor polynomial to
+all of R9.
+
+7. Why a global negative quadratic dressing is invalid
+For every eta>0, H_1-eta|z|^2 is unbounded below. An explicit normalized
+Gaussian family suffices to see the problem on the full Hilbert space.
+Center z_1 at R e3 and z_2,z_3 at zero. Give all six perpendicular
+coordinates precision R and the three parallel coordinates precision1.
+Direct Gaussian moments give
+ <H_1>=(11/2)R+3/4+6/R+3/R^2,
+ <|z|^2>=R^2+3/2+3/R.                               (19)
+Thus the corrected Rayleigh quotient tends to minus infinity.
+It also shows |z|^2 is not relatively form bounded by H_1.
+
+The same conclusion holds on global-color singlets. One can take a
+smooth invariant tube function supported where |z_1|-R is bounded,
+the components of z_2,z_3 parallel to z_1 are bounded, and their four
+perpendicular components have width R^(-1/2). Define it using |z_1|,
+(z_1/|z_1|) dot z_j, and the perpendicular squared lengths, so it is
+invariant under simultaneous rotations. Normalize it in Cartesian
+measure. Its transverse kinetic energy and 2Q expectation are O(R),
+its radial kinetic energy is O(1), and derivatives of the axis contribute
+O(1/R) because |z_1| is comparable with R on the support. Meanwhile
+<|z|^2> is comparable with R^2. Smooth compact cutoffs in the scaled
+perpendicular coordinates make this a form-core trial sequence.
+
+This does not make the true Wilson Hamiltonian unstable. It makes the
+globally extrapolated negative quadratic approximation invalid. The
+correction (18) is a local coefficient along the commuting valley;
+using an isotropic negative quadratic term as a global reduced model
+is not justified by that coefficient.
+
+There is a local repair for this particular term. For test functions
+supported in R<=L, (5) gives the exact form comparison
+ H_1-eta R^2 >= H_1-eta L R >=(1-eta L/2)H_1.          (19a)
+Thus eta L<=1 retains at least half the original quantum coercivity.
+For eta=C_n beta^(-1/3), one may take L=rho beta^(1/3) with
+C_n rho<=1. This keeps a fixed small region in the physical scaled
+holonomy coordinate, rather than incorrectly using the polynomial
+globally. A smooth cutoff varying on scale L has IMS localization
+cost O(L^(-2)). These facts repair the negative quadratic term on
+one local chart; they do not control the higher corrections, prove a
+uniform C_n, or glue the physical transfer through chart boundaries.
+
+8. The full periodic Gaussian potential repairs this particular artifact
+Include the charged k=0 oscillator frequencies in (16), as a diagnostic
+of the entire quadratic spectrum along the commuting valley:
+ W_all(alpha)=2 sum_k[f(lambda_alpha(k))-f(lambda_0(k))]. (20)
+Then W_all>=0, with equality precisely when alpha is in pi Z3.
+This is an all-n analytical statement about (20), not an extrapolation
+of the sampled values.
+
+The elementary positive integral representation is
+ f(lambda)=integral_0^infinity (1-exp(-t lambda))
+                           exp(-2t)I_0(2t) dt/t.       (21)
+It follows by differentiating: the Laplace transform of exp(-2t)I_0(2t)
+is [lambda(lambda+4)]^(-1/2), and f(0)=0. The transform also follows
+by averaging [lambda+2-2cos(theta)]^(-1) over theta in [0,pi].
+
+Let L_alpha be the scalar spatial Laplacian with the indicated twist.
+The heat trace has a closed-walk expansion with positive weights and
+phase exp(2i w dot alpha) for winding w. Pairing each walk with its
+reverse gives
+             Tr exp(-tL_0)-Tr exp(-tL_alpha)>=0.       (22)
+If some alpha_mu is not an integer multiple of pi, the length-n loop
+winding in that direction already gives a strict positive contribution.
+Substituting (22) into (21),
+ W_all=2 integral_0^infinity exp(-2t)I_0(2t)
+               [Tr exp(-tL_0)-Tr exp(-tL_alpha)] dt/t>=0. (23)
+The finite-dimensional integral converges at both endpoints. The
+factor exp(-2t)I_0(2t) is O(t^(-1/2)) at infinity.
+
+Near alpha=0, the term that was excluded from W_hard is
+2f(lambda_alpha(0))=4|alpha|/n+O(|alpha|^3).
+Consequently the negative quadratic coefficient (18) is compatible
+with a nonnegative full potential containing a leading conical term.
+One must not add the k=0 oscillator potential to H_1 as an independent
+interaction: H_1 already treats those noncommuting zero modes quantum
+mechanically. Equations (20)--(23) diagnose the global shape and the
+failure of polynomial extrapolation; they do not supply a new
+interacting Hamiltonian by double counting the soft zero-point energy.
+
+For primary finite-volume context, van Baal's QCD in a Finite Volume,
+Section3, discusses the quartic zero modes, the failure of separating
+their commuting and noncommuting time scales near the center, and
+the importance of electric-flux boundary conditions:
+https://arxiv.org/pdf/hep-ph/0008206
+Its finite-volume effective calculations are not a continuum mass-gap
+proof or a volume-uniform error bound for the present construction.
+
+9. What remains before this can prove a physical bound
+The isolated reference quantum model has singlet gap
+delta_sing beta^(-1/3)/n, with delta_sing>0. Tensor it with the hard
+Gaussian vacuum: a soft singlet excitation still provides an upper
+bound of that size on the product-reference gap. It therefore tends
+to zero as n grows at fixed beta. Even a completely controlled product
+reference is not by itself a mechanism for a volume-uniform mass.
+
+The full Wilson transfer is not this tensor product. Its effective
+constant-mode kinetic metric, nonzero-mode vacuum energy, nonlocal
+corrections, quotient measure, and spectral normalization need joint
+control. Local coefficients of those terms do not establish a form
+or resolvent comparison on the physical low-energy subspace. The
+negative-curvature calculation above is a concrete reason to retain
+the complete effective potential and its domain.
+
+Furthermore, periodic center sectors must remain distinct when allowed
+by the chosen physical Hilbert space. A gap inside one central chart
+does not bound splittings between sectors or justify deleting winding
+states. Nothing here proves the necessary global physical comparison,
+the passage through the interacting RG regime, or a positive continuum
+spectral threshold. No unsurpassable physical obstruction is established.
+
+10. Reproduction and interpretation of the checks
+ python3 scripts/probe_yang_mills_quantum_zero_modes.py
+The script verifies the original constant-link Wilson commutator
+identity, the all-color constant-mode chamber inequality, the exact
+scaling and probability formula, and the Gaussian trial energy.
+It builds Hermite-space matrices at total degrees0,2,4 (dimensions
+1,55,715) and checks the projected operator bounds (5)--(6), including
+that the lowest Ritz vector is a global-color singlet. The largest
+space gives Ritz ground energy about6.55701, an upper approximation.
+Differences between Ritz values are not certified spectral gaps.
+
+It separately compares (17) with finite differences of (16), verifies
+the n=3 radical identity, and compares the full discrete sums (20)
+with the independent positive heat integral (23). The finite checks
+test conventions and implementation; they are not the proof of the
+all-dimensional operator inequality or the rare-event tail.
+Very small probability values are retained logarithmically rather
+than reporting floating-point underflow as zero probability.

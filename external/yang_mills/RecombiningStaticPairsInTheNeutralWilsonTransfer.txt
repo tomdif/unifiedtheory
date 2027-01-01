@@ -1,0 +1,201 @@
+Recombining static pairs in the neutral Wilson transfer
+19 November 2026
+
+Can the large energy of separated static charges give a gap for a
+singlet that repeatedly splits and recombines? A positive sum of
+closed-rectangle histories admits an exact neutral transfer calculation.
+The individual character readings can have either sign. At a critical
+rate of splitting there is an order-one physical correction on every
+low-energy state, including the vacuum. Section 4 identifies the
+additional estimates that make this leading correction a common shift.
+
+1. A probe on the original gauge measure
+
+Use the finite-volume, homogeneous SU(2) Wilson transfer on an even
+spatial torus of side N>=4, temporal coupling b, lattice spacing a.
+Let M be the positive physical transfer divided by its Perron value.
+Choose a nonempty finite collection of oriented bonds. Write C_e for
+the transfer of a static fundamental charge and anticharge at the two
+ends of e, divided by the SAME neutral Perron value. Use normalized
+matrix Hilbert-Schmidt norm on the charge fiber. The isometry I_e
+multiplies a neutral wave function by U_e. For C the direct sum of
+the C_e, and Jf=(I_e f/sqrt(number of bonds))_e, J is an isometry.
+Both M and C are positive compact operators at each finite regulator.
+
+Two inputs are specific to the Wilson action. With m(x)=I_2(x)/I_1(x)
+the ratio of modified Bessel functions, one has
+
+        J* C J >= m(b) M,              ||C|| <= rho=m(6b)<1.       (1)
+
+For the first inequality the compressed temporal face inserts its real
+half-trace. In temporal gauge the one-link kinetic factor multiplied
+by this trace has spin multipliers m(b)c_l(b)+c_l'(b) with c_l
+nondecreasing. The magnetic sandwich preserves order; average over e.
+See WilsonNeutralTransferFromStaticChargeInsertions.txt, section 1.
+For the second inequality fix both spatial cuts. Condition on all
+temporal links except at one charged endpoint. Its SU(2) conditional
+law is a spherical exponential tilt of strength at most 6b. The
+mean fundamental matrix has norm at most m(6b), and the other charge
+matrix is unitary. Domination by rho times the positive neutral
+kernel gives the operator norm. See also
+OriginalWilsonTemporalHolonomyAndChargedThreshold.txt, section 3.
+The asymptotic 1-m(x)=3/(2x)+O(x^(-2)) fixes both constants below.
+
+At each internal time let the probe switch between a home singlet and
+a separated pair with probability p, with 0<p<=1/2. Write r=1-p.
+On departure choose a bond uniformly and keep it until the next
+return. At each return contract to the singlet. While away for k
+ticks, the resulting insertion from departure to arrival is the
+normalized fundamental trace around the one-bond-by-k temporal
+rectangle. Every completed path therefore inserts a product of closed
+Wilson loops on the ordinary gauge ensemble. No dynamical matter
+determinant or alteration of any Wilson plaquette weight is used.
+
+The transfer for these histories has a symmetric representation.
+Let D=diag(M,C) and W have off-diagonal blocks J* and J and zero
+diagonal. Put
+
+    B=rI+pW,      T=D^(1/2) B D^(1/2),     g=p/r.
+
+W is a self-adjoint contraction and B is positive. The home compression
+of D^(1/2) T^(n-1) D^(1/2), for n>=1, sums n whole time ticks with
+the first and last in the home sector and n-1 possible switches
+between them. Expansion cancels all intermediate square roots and
+gives the stated Wilson history. The all-home path contributes exactly
+r^(n-1) M^n. Dividing by the classical probability of ending at home
+would multiply every matrix element by the same scalar. Vacuum
+normalization uses its own vacuum matrix element or top eigenvalue
+as appropriate, and does not discard the all-home histories.
+
+2. Suppression on the full physical clock, and what survives it
+
+For an excursion spending k consecutive ticks away, its marked
+matrix-valued kernel before contracting at the ends is bounded in
+norm by rho^k times the neutral kernel at the same cuts. This follows
+tick by tick from the second proof of (1). The intertwiners at the
+spatial cuts have pointwise norm one on each individual bond. After
+integrating all intermediate cuts the statement applies to every
+complete history. For K_n the preceding home-to-home kernel this gives
+
+ |K_n/r^(n-1)-M^n|(x,y)
+      <= [exp(n g^2 rho/(1-rho))-1] M^n(x,y).                     (2)
+
+Here the absolute value is pointwise, and the same factor bounds the
+L2 operator norm of the difference. To see the exponent, relative to
+no switch, an excursion of k>=1 ticks has switch weight g^2 and a
+factor rho^k. Sum the geometric series over k. A collection of d
+disjoint excursions has at most binomial(n,d) choices of start times.
+Overcounting their lengths independently gives (2). The argument
+retains the true vacuum normalization of the underlying Wilson slab.
+
+For comparison, take p=1/2. The internal rail choices are independent
+fair bits, with the first tick home and the last home imposed. For
+n>=2 their unnormalized absolute bound is
+
+          |K_n|(x,y) <= (1/2) ((1+rho)/2)^(n-2) M^n(x,y).         (3)
+
+The factor 1/2 is the return probability; remove it for the conditioned
+probe. Thus even closed gauge-invariant moving probes show strong raw
+damping at physical time, including trajectories with many reunions.
+
+More instructively, take n a -> tau>0, b comparable to log(1/a).
+If p^2 b/a ->0, (2) tends to zero after removing the no-switch
+factor. For example p=a^(2/3) gives r^(n-1) tending to zero faster
+than any power of a. Yet K_n/<vac,K_n vac> differs from M^n by o(1)
+in operator norm, since <vac,M^n vac>=1. It retains the full
+vacuum-subtracted propagation at that fixed clock. The error is also
+relative on normalized states of bounded mean physical energy,
+whose unmarked signal is >=exp(-na E) by Jensen. This gives a
+concrete Wilson test of inferring a neutral gap from strong raw
+suppression of positive mixtures of gauge-invariant loop insertions.
+
+3. The first scale at which these excursions can change physical energy
+
+Choose g^2 b=theta a, theta>0 fixed. The crude bound (2) no longer
+vanishes. The exact low-energy calculation uses
+
+ T/r = [ M                          g M^(1/2) J* C^(1/2) ]
+       [ g C^(1/2) J M^(1/2)                           C ] .
+
+For real lambda>||C|| the Schur complement is an operator on the
+ORIGINAL neutral space. The number of eigenvalues of T/r above lambda
+equals the number above lambda for
+
+       F(lambda)=M+g^2 M^(1/2) J* C(lambda-C)^(-1) J M^(1/2).      (4)
+
+Indeed subtract lambda and eliminate the strictly negative away
+diagonal by a bounded triangular congruence; the positive indices
+coincide. This also preserves the kernel at a threshold. Near
+lambda=1 the return operator in (4) is positive, not a norm bound
+on a signed sum. It contains all rectangular excursions with their
+true SU(2) amplitudes.
+
+Define the dimensionless bounded positive operator
+
+       S_b=(1/b) M^(1/2) J* C(1-C)^(-1) J M^(1/2).
+
+For |lambda-1|<=L a with fixed L and ab->0 the resolvent identity
+gives, uniformly in spatial volume and in the chosen bond set,
+
+       ||F(lambda)-(M+theta a S_b)|| <= O_(L,theta)(a^2 b)=o(a).  (5)
+
+Indeed 1-rho is of order 1/b, the shifted denominator is at least
+(1-rho)/2 eventually, and g^2=theta a/b. Equations (4)-(5) bracket
+the counting function at lambda between those of M+theta a S_b at
+lambda plus and minus this error. One should not Taylor-expand
+eigenvectors through nearly degenerate neutral levels.
+
+The size of this correction can be bounded on *every* physical
+low-energy state. For a positive invertible A and an isometry J,
+J* A^(-1) J >= (J* A J)^(-1), by the variational formula for the
+inverse quadratic form with test vectors restricted to ran J. Hence
+
+      J* C(1-C)^(-1) J >= (1-J* C J)^(-1)-I
+                         >= m(b) M(1-m(b) M)^(-1).
+
+The last inequality uses (1) and inverse order. Conversely the same
+left side is <=rho/(1-rho) I. On the projection P_E of M onto
+[exp(-aE),1], for each fixed finite E, these estimates give
+
+ (2/3-o(1)) P_E <= P_E S_b P_E <= (4+o(1)) P_E.                  (6)
+
+The constants follow from (1-m(b))b->3/2 and (1-m(6b))b->1/4,
+since ab->0. The bounds apply simultaneously to the vacuum and to
+each centered low-energy vector. There is no factor for the number
+of bonds or the volume. In particular the critical return term
+genuinely contributes at order a, even to centered low states.
+
+One may improve the lower number in (6) to 4/3-o(1) under a specific
+additional local input. Take the bonds to be the roots in a permitted
+mesoscopic cube in a fixed spatial orientation. Suppose the temporal
+log-coupling score of LocalWilsonActionDefectsAndTheTransferEnergy.txt,
+sections 1-3, has its stated electric-cut compression -3/4+o(1) per
+bond on every fixed physical band. Inserting the temporal face price
+1-Re U_p is exactly M-J* C J in the magnetic transfer; the raw
+log-coupling derivative divided by b is its negative. The electric
+polar identification sandwiches the score by the two factors M^(1/2).
+Consequently the compressed mean of b(M-J* C J) is (3/4)M+o(1)
+on this band. For a unit v in the band, also M^(1/2)v/||M^(1/2)v||
+is in the band. Apply scalar Jensen for x/(1-x) to C on the image
+under J of this last vector: its one-tick mean is at least
+1-(3/4+o(1))/b-O(aE). This proves the improved lower bound. No
+second moment or all-length temporal strip law follows from that
+one-tick local input.
+
+4. Vacuum subtraction
+
+The factor r per switch opportunity gives a possibly divergent common
+energy and cancels from every eigenvalue ratio. On the critical scale
+the remaining spectral problem, up to o(a) at the upper eigenvalues
+in (5), is that of M+theta a S_b. Both its ground and excited transfer
+levels receive positive order-a corrections. Equation (6) provides
+no estimate of their difference with the sign needed to exclude a
+sequence of centered states with physical energy tending to zero.
+StaticColorDipoleResistanceOnThePhysicalWilsonBand.txt goes beyond
+these two one-tick inequalities, using the conditional Wilson Fisher
+matrix on expanding spatial patches, the one-step marked-cell bound,
+and the actual fixed-stencil curvature Ward law. With those inputs
+it proves ||(S_b-2I)P_E||->0 for neighboring fundamental charges.
+Thus the order-a shift is identical on the vacuum and all bounded
+physical excitations. Their own-vacuum-normalized energies agree up
+to o(1). The remaining mass question concerns the neutral transfer.

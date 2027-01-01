@@ -1,0 +1,363 @@
+FULL AUGMENTED JACOBIAN SOURCE: RADIAL FLUX, COFACTOR MOMENTS, AND A FINITE-VOLUME BOUND
+2026-11-16. Swarm analytical result for a specified geometric hard operator.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. Result and limitations
+This note controls the FULL weak weighted source of the exact augmented
+Haar density, including its determinant and the moving outer cutoff.
+It is not a quadratic determinant expansion or a scalar substitute.
+The parameters are the three TOTAL Cartan holonomies alpha in
+ C_mu=exp(alpha_mu e3/n), |alpha_mu|<=pi/2, N=n^3.
+All nine constant-coordinate rows and columns remain in the augmented
+Jacobian matrix M_C(A). Work along a smooth Cartan path with tangent
+v=dot alpha, using the actual linear normal-bundle parallel transport
+identified for this path in FlatWilsonQuotientGeometry.txt.
+
+For the explicitly chosen reflecting hard operator of
+SwarmGeometricVacuumSource.txt, the complete weighted projection
+source is bounded in its hard form-dual norm. Equations(24)--(25)
+below give an explicit all-n bound. The estimate has only polynomial
+volume cost, but the present constants grow as
+ O((beta+beta^(-1)) n^11)|v|^2.                       (1)
+It does NOT recover the previous n log n Gaussian source bound or a
+volume-uniform retained kinetic fraction. Its significance is that
+inverse-Jacobian poles, multiple eigenvalue zeros, normalization, and
+the cutoff trace are handled without assuming that the score is in L2.
+
+The hard operator is a constructed geometric reference operator.
+Its comparison with the full Wilson transfer, the nonlinear physical
+kinetic metric and cross terms, and a uniform physical gap remain
+unproved. Small probability near a coordinate singularity does not
+bound an unbounded inverse physical metric there.
+
+2. Exact density, operator, and source conventions
+Use the notation of SwarmNonflatQuotientMeasure.txt:
+ H(A)=product_e sinc(|A_e|)^2,
+ j_C(A)=H(A) det M_C(A),
+ D_C={A in E_C: max_e|A_e|<1, M_C(A)>0},
+ rho_C=Z_C^(-1) j_C exp(-beta<A,Omega_C A>),
+ B_C=f_C/(2beta Omega_C).
+The domain is convex and bounded. Its hard dimension is
+ h=6(N-1), while the augmented matrix dimension is d=3N+6;
+ write D=h+d=9N. The capital D without a subscript below is this
+number, not the background gauge incidence or the chart D_C.
+
+The natural weighted-Neumann hard form is
+ E_C(f)=integral_(D_C) grad f^T B_C grad f rho_C dA.
+It has the previously proved gap
+ kappa=f_min+1/(12beta)>0,
+and I/(8beta)<=B_C<=I/(2beta). More precise lower gaps can replace
+kappa in every bound below. The weighted reference ground vector is
+ h_C=Z_C^(-1/2) exp(-beta<A,Omega_C A>/2)
+in L2(j_C dA). Multiplication by h_C identifies its centered hard
+form with E_C on centered functions f=chi/h_C.
+
+Interior parameter differentiation in the transported hard coordinates
+gives
+ ell=partial_v log j_C, g=partial_v log h_0,
+ h_0=exp(-beta<A,Omega_C A>/2).
+Let upsilon be the outward normal velocity of the moving domain.
+For a centered test function f, the full weighted projection source is
+
+ S_v(f)=E_rho[(g+ell)f]
+              +integral_(outer boundary)rho upsilon f.           (2)
+
+There is no factor1/2 multiplying ell in (2). The shape term is part
+of the source. The horizon det M=0 contributes no first-order density
+boundary term because j_C vanishes there. The scalar drift in the
+weighted projection identity is one half of
+ m_v=E_rho ell+integral_(outer boundary)rho upsilon.                (3)
+Indeed normalization gives <h,partial_v h>=-m_v/2. The derivative
+of h_0 contributes g to the off-diagonal source but cancels from (3).
+The independent flat factor J(C,0), and any soft-coordinate Haar
+factor, add their logarithmic derivative to this scalar drift only;
+they cancel from the centered hard source and from rho_C.
+
+Specifically, (2) comes from differentiating the weighted projection
+integral integral j_C h_C u for the scalar kinetic form
+integral j_C |partial_v u|^2. It differs from the probability score
+2g+ell and from the metric-compatible half-density vacuum derivative,
+whose interior centered source is g+ell/2. These three objects are
+not identified in this note.
+
+Initially all identities are on restrictions of smooth physical
+functions in the transported hard coordinates. The form bounds below
+extend their source functionals by closure. They do not require an
+ordinary L2 derivative of the zero-extended half-density vacuum.
+
+3. A radial matrix identity without spectral separation
+Write the radial derivative as E=A dot grad_A. The exact matrix is
+ M=V^*b(A)V+R(A), with V an isometry and R linear in A.
+Define
+ L=M-E M=V^*[b(A)-E b(A)]V.                         (4)
+For t=|x|^2, q(t)=(1-sqrt(t)cot sqrt(t))/t and
+ J_x=tI-xx^T=-C(x)^2,
+ b(x)=I-q(t)J_x,
+ b(x)-E b(x)=I+[q(t)+2tq'(t)]J_x.
+On0<=t<1, q<=1/2, q'<=1/16, q''<=1/64. These follow from
+q'=2 sum(pi^2m^2-t)^(-2), q''=4 sum(pi^2m^2-t)^(-3),
+q'<=q/(pi^2-t), q''<=2q/(pi^2-t)^2, and pi^2>9.
+For completeness, q(t)<=q(0)/(1-t/pi^2)<=3/8 for t<=1,
+so the stated looser q<=1/2 is valid.
+Consequently
+
+                 I<=L<=13I/8,  0<=E L<=2L.           (5)
+
+For example, a(t)=q+2tq' obeys a<=5/8 and
+a'=3q'+2tq''<=7/32; hence E[b-Eb]=2(a+ta')J_x<=27I/16<=2I.
+These inequalities survive compression by V. They are finite-field
+identities for the entire augmented matrix, not asymptotic expansions.
+
+At any positive-semidefinite boundary value M with null vector z,
+ z^*(E M)z=-z^*Lz<=-|z|^2.
+Thus the radial derivative cannot vanish on a null eigendirection.
+Along every ray, M(tA)/t is strictly decreasing in matrix order.
+This statement does not require a simple eigenvalue or a lower bound
+on the separation between the first and second eigenvalues.
+
+4. Two normalized cofactor moment estimates
+Inside the chart put
+ F=L^(1/2)M^(-1)L^(1/2), T=tr F,
+ E2=T^2-tr(F^2)>=0,
+ Phi=-log H+beta<A,Omega A>.
+The radial derivative E Phi is nonnegative. Since
+ E log det M=d-T, direct divergence gives
+
+ div(rho A)=rho[D-T-E Phi],                          (6)
+ div(rho A T)=rho[(D-1)T-E2-T E Phi
+                              +tr(M^(-1)E L)].      (7)
+
+To justify integration, first use the convex inner domains
+ {M>=epsilon I, max_e|A_e|<=1-epsilon}.
+They contain0 for small epsilon; every outward radial flux A dot n
+is nonnegative. Both rho A and rho A T therefore have nonnegative
+outward flux. The second can have a nonzero limiting horizon flux;
+it is retained with its nonnegative sign, not set to zero.
+Integrating (6), dropping the nonnegative potential and boundary
+terms, then using (5) in (7), proves
+
+                     E_rho T<=D,
+                     E_rho E2<=D(D+1).              (8)
+
+Pass to the full domain by monotone convergence of the nonnegative
+integrands. No division by a small probability or an unnormalized
+partition estimate appears. In particular the estimate is not the
+false assertion that E T^2 is finite: T^2 can have a logarithmically
+divergent integral at a simple horizon. The subtraction tr(F^2)
+removes the repeated one-eigenvalue pole in precisely (8).
+
+5. A bounded radial flux for the entire determinant source
+Let a dot denote partial_v at fixed normal-transported coordinates.
+Set
+ n_v=tr(M^(-1) dot M),
+ psi=-n_v/T, w=psi A.                               (9)
+Let
+ K=sup_(D_C)||dot M||, J=sup_(D_C)||dot L||.
+They are finite and have explicit bounds in section8. Since L>=I,
+ |psi|<=K. Moreover
+
+             w dot grad log det M=n_v+d psi.         (10)
+
+This cancels the full inverse-M pole simultaneously for every gauge
+and constant block. It does not choose an eigenvector, and remains
+useful near multiple zeros where such a choice is unstable.
+
+The radial derivative of psi also has a controlled second moment.
+Write B=L^(-1/2)dot M L^(-1/2), C=L^(-1/2)dot L L^(-1/2),
+Q=L^(-1/2)(E L)L^(-1/2). Differentiating (9), using
+E dot M=dot M-dot L, gives
+ E psi=-tr[F^2(B+psi I)]/T+tr(FC)/T
+                             +psi-psi tr(FQ)/T.      (11)
+In an eigenbasis of F, let its eigenvalues be mu_i and diagonal
+entries of B be b_i. The weighted mean of b_i is -psi. Pairing
+i,j in the centered sum proves
+ |tr[F^2(B+psi I)]|/T <= K E2/T <=K sqrt(E2).
+No squared-inverse matrix monotonicity is used. From (5), (8),
+
+ E_rho |E psi|^2 <=2K^2 D(D+1)+2(J+3K)^2.             (12)
+
+The determinant source itself need not lie in L2. Equation (12)
+controls the particular remainder produced by the bounded flux.
+
+6. Exact full-source decomposition and the moving cutoff
+Expanding div(rho w) using (6) yields
+ ell=div_rho w+r0,
+ r0=dot log H-E psi-D psi-psi E log H
+                                     +2beta psi<A,Omega A>.       (13)
+This is an exact identity for the full nonlinear density. It does
+not drop a higher determinant term. For centered smooth f,
+
+ S_v(f)=-E_rho[w dot grad f]+E_rho[(g+r0)f]
+       +integral_(outer boundary)rho(w dot n+upsilon)f.            (14)
+
+The plus sign on both boundary terms is essential. The integration
+of div_rho w gives the first boundary term; differentiating the moving
+domain gives the second. Both are retained.
+
+On an outer face r_e=|A_e|=1, interpreted in the normal-transported
+coordinates, Euler homogeneity gives A dot grad r_e=1. Therefore
+ upsilon/(A dot n)=-dot r_e,
+ (w dot n+upsilon)/(A dot n)=psi-dot r_e.             (15)
+This formula also gives the a.e. face velocity at corners; coincident
+faces can be treated through one-sided weak derivatives/convex-domain
+approximation. There is no division by a possibly small tangential
+gradient left in (15).
+The actual linear normal transport on a Cartan path gives
+ ||dot A||<= (5/2)|v| ||A||, hence on the outer chart
+ |dot r_e|<=U_cut=(5/2)sqrt(3N)|v|.                  (16)
+Thus the boundary coefficient in (14) is bounded by K+U_cut.
+
+The horizon term vanishes in (14) on the smooth physical core:
+det M=0, w is bounded, and rho is zero there. This is compatible
+with the nonzero nonnegative horizon flux allowed for rho A T in
+section4. The determinant extended by zero outside M>0 is locally
+Lipschitz as a function of its matrix entries on bounded sets; its
+first density derivative has no delta term at the horizon. Its
+logarithmic derivative can still be singular.
+
+7. The cutoff trace is form-dual bounded
+For smooth centered f, integrate div(rho A f^2). The horizon density
+vanishes and the remaining outward boundary is the link cutoff. The
+negative terms -T and -E Phi in (6) can be discarded, giving
+
+ integral_outer rho(A dot n)f^2
+ <=D E f^2+2sqrt(3N)||f||_(L2(rho))||grad f||_(L2(rho))
+ <=T_b E_C(f),
+ T_b=D/kappa+2sqrt(24beta N/kappa).                  (17)
+
+Here Poincare gives E f^2<=E_C(f)/kappa and B>=I/(8beta) bounds the
+unweighted gradient. Similarly (6) gives
+ integral_outer rho(A dot n)<=D.
+Consequently any bounded face coefficient c obeys
+
+ |integral_outer rho(A dot n)c f|^2
+                   <=||c||_infinity^2 D T_b E_C(f). (18)
+
+This establishes the required trace functional by closure of the
+hard form; a classical pointwise trace is not presumed for every
+form-domain vector. Apply (18) to c=psi-dot r_e. Thus the outer
+cutoff is controlled, not discarded as a small-probability event.
+
+8. Explicit derivative and moment bounds
+All bounds here use v in alpha coordinates, not in the link angle
+Y=alpha/n. The flat hard spectra satisfy lambda>=lambda0/4>=4/n^2.
+For the normalized hard gauge maps T_g=D_h G_h^(-1/2) and
+K_g=H_h G_h^(-1/2), direct charged-mode differentiation gives
+ ||dot T_g||<=2|v|, ||K_g||<=2n,
+ ||dot K_g||<=3n|v|.                                (19)
+For example ||dot D_h||<=2|v|/n and
+||dot G_h^(-1/2)||<=n|v|/2; the neutral derivatives vanish.
+The hard projection satisfies dot P_H A=-T_g dot T_g^* A for A in
+E_C. Actual normal transport adds -P_H C(v e3/n)A. This proves (16).
+
+With p=sqrt(3N), the field maximum is<=1 and ||A||<=p.
+The one-edge derivative norms obey ||db[x][z]||<=2|z| and
+||d(b-Eb)[x][z]||<=2|z| for |x|<=1. Inserting (19), (16) into
+the COMPLETE augmented blocks, including K_g^* C(A)Zbar, yields
+
+                 K<=32 n p |v|, J<=16 p |v|.         (20)
+
+For clarity: differentiating the gauge/gauge block of R costs at
+most(7n+5np)|v|, its off-diagonal block at most(3n+5np)|v|;
+the symmetric block matrix has norm bounded by their sum. The
+compressed b term costs at most(4+5p)|v|. Their sum is below the
+first bound in (20). For L, ||b-Eb||<=13/8 and its field derivative
+give the second, deliberately loose bound. No inverse M occurs in
+these parameter derivative estimates.
+
+Let tau=117N/(8beta). The established centered convex-domination
+theorem for rho gives
+ E||A||^2<=tau, E||A||^4<=3tau^2,
+ E(beta<A,Omega A>)^2<=h(h+2)/4.                     (21)
+The last test function is convex: it is the square of a nonnegative
+positive quadratic form. Also
+ |dot log H|<=(5/2)|v|||A||^2, |E log H|<=||A||^2.
+Along the Cartan normal connection the covariant precision derivative
+is given by the widths and satisfies
+ ||Omega^(-1/2)dot Omega Omega^(-1/2)||<=2|v|.
+Thus |g|<=beta|v|<A,Omega A>, up to an irrelevant parameter-only
+normalization term. Equations(12), (13), (21) prove
+
+ E|g+r0|^2<=F_v,
+ F_v=6[(75/4)|v|^2 tau^2
+       +2K^2 D(D+1)+2(J+3K)^2+D^2 K^2+3K^2 tau^2
+       +K^2 h(h+2)+|v|^2 h(h+2)/4].                 (22)
+
+The flux energy itself is
+ E[w^T B^(-1)w]<=8beta K^2 tau=117 N K^2.             (23)
+
+9. Full finite-volume source estimate and normalization
+Combining (14), (18), (22), (23) with the hard gap gives, for every
+centered hard-form test function,
+
+ |S_v(f)|<=sqrt(R_v) sqrt(E_C(f)),
+ sqrt(R_v)=sqrt(117 N)K+sqrt(F_v/kappa)
+                            +(K+U_cut)sqrt(D T_b).  (24)
+
+All quantities on the right are explicit in n,beta,|v| by
+(16)--(22). This is a bound for the FULL weak weighted projection
+source (2), not just its leading quadratic term. Squaring (24) and
+using kappa^(-1)<=12beta gives the polynomial growth in (1).
+It is an upper bound, not a claim that the actual source has that
+growth. The preceding Gaussian n log n estimate is not imported.
+
+The scalar normalization drift is finite as well:
+ |m_v|<=D(K+U_cut)+(5/2)|v|tau.                      (25)
+Indeed |n_v|<=K T, (8) controls its mean, and (18)'s constant-function
+mass estimate controls the moving-boundary mean. The Gaussian g
+affects the derivative of Z but cancels from m_v as explained in (3).
+Consequently the weak source/core hypotheses in section10 of
+SwarmGeometricVacuumSource.txt hold locally along the audited Cartan
+family for this chosen geometric hard form, with its actual linear
+normal transport and moving cutoff. Its scalar drift remains present.
+
+The estimate is too costly to provide the intended volume-uniform
+physical kinetic control. Improving the powers in (20)--(24), or
+finding cancellations in the centered remainder rather than using
+its total second moment, is a concrete further problem. The exact
+operator comparison with the physical Wilson transfer is an additional
+unresolved obligation. Nothing here bounds the expectation of the
+full nonlinear inverse soft metric from chart probabilities.
+
+10. Why naive cofactor cancellation is weaker
+After eliminating the orthonormal hard columns, the full coordinate
+differential has block form [[I,W],[0,M]]. Its inverse hard component
+contains -W M^(-1)b. At a simple zero lambda of M, a nonzero residue
+Wz(z^*b) produces a velocity of order1/lambda. Although multiplying
+by det M removes one inverse pole from the density-weighted flux,
+its energy is |flux|^2/rho. With rho proportional to lambda this
+still has a logarithmically divergent normal integral.
+The bounded radial flux (9) avoids this particular failure. It is
+not asserted to be the inverse-coordinate velocity, nor to solve the
+full continuity equation by itself: its bulk remainder and boundary
+trace are both kept and estimated in (22), (18).
+
+11. Targeted numerical verification and reproduction
+Run:
+ python3 scripts/probe_yang_mills_swarm_jacobian_flux.py
+ python3 -m py_compile scripts/probe_yang_mills_swarm_jacobian_flux.py
+The diagnostic passes16 high-level cases:4 complete augmented
+differential checks at n=2,3,8 full-matrix radial/cofactor integrations,
+and4 moving-ray weighted projection checks. It uses center and generic
+Cartan holonomies, random and staggered hard rays, and beta=0.1,20.
+Every matrix includes the anchored gauge and all9 constant blocks.
+The source checks use the actual linear normal transport and distinguish
+g+ell from2g+ell, retaining the moving cutoff term with its sign.
+
+At beta=0.1 the two cutoff shape means are approximately0.91946 and
+0.46049, and the determinant-horizon cofactor boundary masses are
+approximately755.70 and722.31. Thus these boundary contributions are
+not hidden below numerical tolerance. Largest observed errors are
+below3.4e-11 for radial matrix/L identities,5.2e-10 for the radial
+ratio derivative,4.6e-11 for the cofactor divergence identity,
+2.0e-9 for moving normalization, and8.0e-10 for weighted projection.
+The script asserts appreciable cutoff shape and horizon cofactor mass.
+
+These quadratures restrict the full augmented matrix to individual
+polar rays; they do not numerically integrate the entire hard field
+space or prove a certified horizon location. The all-dimensional
+moment and source estimates are the analytical results above.
+The diagnostic and verification artifacts are
+ tmp/ym-swarm-jacobian-flux-diagnostic.json
+ tmp/ym-swarm-jacobian-flux-verification.json.
+No physical Wilson gap or volume-uniform source estimate is claimed.

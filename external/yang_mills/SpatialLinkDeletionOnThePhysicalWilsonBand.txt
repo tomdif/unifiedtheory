@@ -1,0 +1,418 @@
+Spatial link deletion in the actual stationary Wilson energy band
+18 November 2026. Work on an aligned even spatial torus at fixed physical
+side P, a=P/N, beta=(11/(3 pi^2)+o(1))log(1/a) for SU(2).
+
+Delete a set B of m spatial links from the single slice at time zero.
+Require that no spatial plaquette touch two members of B. Write Z for
+the remaining spatial links at that cut. Positions and size of B may
+depend on the cutoff. All probabilities below use the actual stationary
+Wilson measure, pi the time-zero law, M=exp(-aH) its physical transfer.
+The physical states here are functions in L2(pi), so the vacuum is one.
+
+1. Equal-time prediction after any five separated deletions
+
+Write R for the remaining original variables after removing only B from
+the complete path. Conditional on R, the m central spins are independent
+tilted Haar quaternions with dimensionless fields H_e=h_e+t_e. Here h_e
+is the sum of the four positive-frame spatial staples and is known in Z;
+t_e is the sum of two temporal staples and has length at most two.
+Write J_B(f)=E Var(f|R), V_B(f)=E Var(f|Z) for an original slice function.
+The actual two-sided regression estimate J_B(f)<=<f,tanh(aH)f> holds
+for every such B: R contains X_{-1},X_1, and the optimal symmetric
+linear predictor on those neighbors has precisely that squared error.
+
+Take g=3.9 and let Z be good when every |h_e|>=g. Put v_e=h_e/|h_e|
+there. Uniformly in the external temporal staples and spin variables,
+
+         |H_e|-v_e.H_e <= 2/|h_e| <= 2/g.
+
+Indeed maximize |h+t|-v.(h+t) over |t|<=2. The maximum is attained
+at the sphere boundary by convexity. For |h|>=1, differentiating
+with respect to v.t gives |h+t|=|h| at an interior maximum, producing
+2/|h| (the endpoints obey the same upper bound). On the round cap of
+radius 1/(1+beta) about v_e, the log density relative to normalized
+Haar is at least -2 beta/g-6, since the one-spin normalizer is at
+most exp(beta|H_e|). Thus at fixed good Z every conditional law of
+B given R dominates the SAME product of the uniform cap laws with mass
+
+         d_m = [c (1+beta)^(-3) exp(-2 beta/g)]^m.
+
+A shared component of mass d in every output law of a channel with input
+r bounds its squared maximal correlation by 1-d for ANY input law.
+Generate a Bernoulli(d) flag independently of r. On success generate
+the shared output independently, otherwise use the remaining kernel.
+For any centered input statistic the conditional expectation given output
+AND flag has squared norm at most 1-d times its original squared norm.
+Forgetting the flag and taking the adjoint prove E Var(f(output)|r)
+>=d Var(f(output)). Apply this at fixed good Z to the actual wall law.
+
+A bad h_e entails a sum of four original spatial plaquette prices
+at least 4-g. For the static bad-Z mark, the two-step repeated-mark
+bound in FrustratedHiddenStaplesInPhysicalEnergyBands.txt gives
+||M 1_bad M||<=C m exp(-c_g beta), using the union bound and Perron
+normalization. Inverting M on 0<=H<=Lambda bounds its probability
+in any unit band state by C m exp(2a Lambda-c_g beta). Consequently
+
+ V_B(f) <= [a Lambda/d_m+C m exp(2a Lambda-c_g beta)] ||f||^2.     (1)
+
+This uses conditional variance on good Z and zero as a predictor on
+bad Z. For m<=5 the first term tends to zero uniformly since
+5(2/3.9)11/(3 pi^2)<0.953. There is no bound on the amplitude of f.
+The prediction E(f|Z) at a single cut uses no neighboring temporal data.
+
+2. A common comparison for a growing spatial deletion
+
+A different comparison allows m proportional to log(1/a), including
+arbitrarily spaced sets. For every e let v_e now be ONE designated
+spatial staple, known in Z with no goodness requirement. Write K_r
+for the product of the central conditional one-spin laws at wall r
+and Q_z for the reference product of tilted Haar at fields 6 beta v_e.
+Introduce the scalar
+
+          D(r)=beta sum_(e in B) (6-v_e.H_e).
+
+Only the two temporal neighbors and their transports, in addition to Z,
+enter this scalar. The following inequalities hold at fixed Z:
+
+   KL(Q_z || K_r) <= D(r);
+   D(r) <= 14 beta S_B,                                              (2)
+
+where S_B sums the six incident Wilson prices for every selected link.
+For the entropy, log normalizers contribute a nonpositive difference
+since |H_e|<=6 and the spherical normalizer increases with the field
+norm. The Q_z mean spin is a scalar in [0,1] times v_e. For the
+second bound, use 1-v_e.C_i <= 2(1-v_e.s_e)+2(1-C_i.s_e) on each
+staple C_i. This follows by the squared chord triangle inequality.
+
+Let G={D<=A} for A>0. For ANY two wall values in G, Jensen relative
+to Q_z gives the Hellinger affinity lower bound
+
+  int sqrt(dK_r dK_r') >= exp[-(KL(Q_z||K_r)+KL(Q_z||K_r'))/2]
+                        >= exp(-A).
+
+The total variation distance is at most sqrt(1-exp(-2A)), hence at most
+1-exp(-2A)/2. The same bound holds for the Dobrushin coefficient of the
+wall-to-spin kernel restricted to G. It implies squared maximal
+correlation at most 1-exp(-2A)/2 for ANY wall prior restricted to G.
+For detail, the forward channel followed by its Bayesian reverse
+contracts oscillations on wall functions by that coefficient. This
+composition is self-adjoint positive. At fixed cutoff the conditional
+spin densities are uniformly bounded above and below relative to Haar,
+so the wall-to-spin channel is Hilbert--Schmidt and sends L2 spin
+functions to bounded wall functions. Nonzero eigenfunctions of the
+composition are bounded. Applying oscillation contraction to centered
+eigenfunctions proves the assertion. This does not require independence
+of the temporal staples given Z.
+
+Write p(z)=Pr(G|Z=z) and b_f(z)=E[f(X_0)|Z=z,G], taking it zero if
+p(z)=0. Integrating this channel bound under the true conditional good
+wall law gives
+
+        E[1_G |f-b_f(Z)|^2] <= 2 exp(2A) J_B(f).                    (3)
+
+There is no inverse factor 1/p in (3): the good conditional variance
+is multiplied by the actual p(z) before integrating over z.
+
+From the original two-step Wilson exponential moment and (2), the
+marked kernel for G^c has Perron-normalized norm at most
+exp(Cm-k A) for some cutoff-independent C,k>0. Its vacuum probability
+has the same bound. For a general unit energy-band state f, the actual
+path with density |f(X_0)|^2 also obeys
+
+          E[1_(G^c)|f(X_0)|^2] <= C' [a Lambda+exp(Cm-k A)].         (4)
+
+To see this, move f_0 first to f_{-1} in squared norm using the time
+increment bound E|f_0-f_{-1}|^2<=2a Lambda. On the side of two steps,
+the sum of the bad endpoint second moments equals E[1_bad|f_{-1}-f_1|^2]
++2 Re E[1_bad conjugate(f_{-1}) f_1]. Its first term is <=4a Lambda
+and the second is bounded by the marked operator norm. This argument
+locates f at an actual cut and accommodates unbounded band functions.
+
+Set epsilon=2 exp(2A)a Lambda+C'[a Lambda+exp(Cm-k A)]. From (3)-(4),
+
+       ||f(X_0)-1_G b_f(Z)||_(L2(path))^2 <= epsilon ||f||^2        (5)
+
+uniformly on the entire band. For example take A=log(1/a)/4 in fixed
+units and m<=c_0 log(1/a) with C c_0<k/8. Then epsilon vanishes as a
+positive power of a at fixed Lambda. No new temporal spin values were
+revealed: the approximant in (5) uses Z and one good/bad bit. Equation
+(1) has no such bit and concerns the actual wavefunction itself.
+
+3. Single-cut recovery of measurements from Z without the extra bit
+
+There is also a conclusion from (5) which needs just the retained
+spatial links Z, with no auxiliary measurement at all. Define a common
+probability kernel R_z from Z to the full central cut by sampling the
+original missing spins conditional on Z=z,G. Equivalently, mix K_r
+under the actual conditional good wall law. At p(z)=0 use independent
+Haar missing links. An equivariant version on exceptional exterior
+values is obtained by compact gauge averaging. The kernel is independent of the band
+state and may depend on all the retained spatial links.
+
+If O is ANY measurable cut observable of magnitude <=1, replace it by
+(R O)(z)=int O(x) R_z(dx). With P_Lambda the actual band projector,
+
+    ||P_Lambda [O-(R O)(Z)] P_Lambda||_op <= 4 sqrt(epsilon).        (6)
+
+Here the two observables act by multiplication. Use invariant O for
+the physical Hilbert space; the conditional kernel respects endpoint
+gauge changes. To check the bound for possibly complex O, take any
+unit band vectors f,g and replace them both in their matrix element
+by 1_G b_f,1_G b_g using (5). Each replacement vector has norm <=1
+by conditional Jensen. The cost is <=2 sqrt(epsilon) for each of the
+two observables. On the replacements the two matrix elements agree
+exactly by the definition of R_z. This proves (6) uniformly over O,
+including observables whose support, amplitude profile and sign change
+with the cutoff subject to the displayed bound.
+
+Equivalently, the full slice probability law |f|^2 pi of every unit
+band state can be reconstructed in total variation to this accuracy
+from its marginal on Z, using the SAME random completion R_z for
+all states. This statement concerns observables and density laws.
+It does not identify b_f(Z) with the wavefunction when the bit is bad.
+
+For the ordinary scalar predictor after a growing deletion there is a
+useful stronger estimate if f has controlled amplitude. For p>2,
+take b_f on {Pr(G|Z)>=1/2} and zero elsewhere. The discarded Z set
+has vacuum probability <=2 Pr(G^c). On the accepted set the Lp norm
+of that predictor is <=2^(1/p)||f||_p by Jensen. Holder bounds the
+errors on G^c and on the discarded set. Together with (3) this gives
+
+ V_B(f) <= 2 exp(2A) J_B(f)
+          + C_p ||f||_p^2 min(1,exp(Cm-k A))^(1-2/p).               (7)
+
+Thus a uniformly Lp-bounded family with J_B=O(a) has an ordinary
+single-cut L2 approximation on the same logarithmically growing
+deletion. Bounded Lipschitz functions of any unit energy-band state
+give examples, since applying a Lipschitz map to f multiplies J_B
+by at most its squared Lipschitz constant.
+
+Equations (5)-(7) do not supply a positive lower bound on J_B. An
+arbitrary physical spatial region has order a^(-3) links. Iterating
+(6) for such a region would need control of accumulated errors and
+of the dependence of each recovery kernel on previously removed links.
+The estimates above do not give either control, or a uniform mass.
+
+4. Deleting the whole interior of a growing spatial cube
+
+Separation of the missing links can be removed for a connected cube.
+Take a nonwrapping spatial box [0,l]^3 with integral l>=3 in lattice
+units. Keep all spatial links on its boundary surface and all outside
+links. Delete every edge with at least one strictly interior endpoint.
+With Z this retained cut, (5) and (6) hold with a new gauge-invariant
+bit G and the error
+
+ epsilon_l <= C[exp(2A)a Lambda + a Lambda
+                         + exp(C l^3-k A/l^3)]                      (8)
+
+on the same actual band. Absolute constants may change. For
+A=log(1/a)/4 and l<=c_1 [log(1/a)]^(1/6) with c_1 sufficiently
+small, this tends to zero even at the largest indicated side. The
+last term there is exp(-c sqrt(log(1/a))). This recovers bounded
+physical measurements throughout the full cube, including those
+involving adjacent or interior vertices, from its spatial complement
+in the compressed operator norm of (6).
+
+Here is the proof with the interior gauge variables included. Orient
+the box along x. At each strictly interior transverse position (y,z)
+set to identity the axial forest running from (0,y,z) to (l-1,y,z).
+There is one new gauge variable per interior vertex. Gauge changes
+act at time zero only and fix every boundary vertex. Successive Haar
+changes along these rooted trees replace the selected links by their
+vertex-frame variables with product Haar measure. The Wilson action
+and all physical tests depend only on the gauge-fixed variables.
+The two neighboring temporal layers are transformed at their incident
+interior endpoints, also by Haar-preserving changes at fixed frames.
+Thus the original gauge frames integrate to one. They can be drawn
+back independently for a completion in original coordinates.
+
+For each remaining erased edge e choose a reference path with the
+same endpoints using only retained links and the now fixed tree links.
+For a y or z edge at axial position x, go axially down to the x=0
+face, take the parallel front-face edge, and go axially back. Axial
+legs touching boundary columns are retained, and those on interior
+columns belong to the fixed tree. For an erased x link outside the
+tree, its base is (l-1,y,z) with 0<y,z<l. Go down its tree to x=0,
+along that front face to y=0, along the side y=0 to x=l, then along
+the back face to the endpoint. Use the holonomy v_e of the chosen path.
+It depends only on Z in this gauge and respects the remaining
+boundary frame rotations.
+
+Let s_e denote the actual remaining hidden spins. The squared chord
+distance between s_e and v_e is bounded by twice the number of
+plaquettes filling the resulting rectangle times the sum of its
+plaquette prices. Indeed the loop word is a product of conjugated
+plaquettes. Apply the bi-invariant chord triangle inequality followed
+by Schwarz. Each transverse-edge rectangle is a strip of area <=l.
+Any face is charged by at most l such strips of a given orientation.
+Each last axial edge uses an x-y rectangle of area l y<=l^2, in its
+own z plane. Any face of that plane is in at most l of these rectangles.
+Hence, with S_sp the sum of all original spatial prices in the cube,
+
+                sum_e (1-s_e.v_e) <= C l^3 S_sp.                    (9)
+
+The reference paths need not give a flat connection on the boundary.
+
+Condition on all other gauge-fixed links, including the two temporal
+neighbors; write r for these data. The conditional law of the remaining
+erased variables has density proportional to
+
+       exp[-beta S_z(s)+beta sum_e t_e.s_e],
+
+where S_z is the sum of spatial prices touching these variables and
+t_e is the sum of their two unit temporal staples. It has all the
+original spatial interactions inside the block. Use the product
+reference Q_z of tilted Haar spins with fields 2 beta v_e. Since
+S_z is nonnegative, the conditional partition is at most the product
+of the temporal-only normalizers, each at most the normalizer of
+2 beta v_e. The vacuum or boundary normalization cancels in the
+conditional kernel. Therefore
+
+ KL(Q_z || K_r) <= C l^3 + beta S_z(v) + beta sum_e(2-v_e.t_e)
+                  =: D_l(r).                                        (10)
+
+For detail, the reference mean is m(2 beta)v_e, 0<=m<=1,
+1-m(2 beta)<=C/beta for beta>=1 by the elementary sphere integral.
+Each spatial trace is multilinear in its distinct erased edges or
+their inverses. Its mean under Q_z is its value at v times m(2 beta)
+to the number of those edges. Thus beta E_Q S_z(s)<=beta S_z(v)+C l^3.
+The remaining linear term is bounded by beta sum(2-v_e.t_e).
+
+Replacing s by v in a spatial face costs at most a fixed factor
+times the original price plus the sum of its squared link chords:
+apply the triangle inequality to the four factors and square.
+Likewise 1-v_e.t_(e,+) is at most twice the corresponding original
+temporal price plus twice (1-v_e.s_e), with the same estimate on
+the other temporal side. Each edge meets a bounded number of faces.
+Equation (9) gives the pointwise estimate
+
+                D_l(r) <= C l^3 + C beta l^3 S,                     (11)
+
+where S sums the original spatial cube prices and the temporal
+plaquette prices at the two adjacent layers for the erased edges.
+These are O(l^3) specified faces in the original two-step geometry.
+All estimates of D_l are expressed in gauge-invariant comparisons,
+so the event G={D_l<=A} lifts to an original gauge-invariant mark.
+
+The original exponential moment bound for S and (11) bound the
+normalized marked operator for G^c by exp(C l^3-k A/l^3).
+On good r, (10) gives the same common-reference Hellinger bound
+as in section 2, even though K_r is interacting. The regression J
+is still at most <f,tanh(aH)f>, because the two full neighboring
+slices remain available after the interior-only gauge change.
+Use (3)-(6) with these constants to prove (8); sampling the initial
+Haar frames restores the original representation if needed.
+
+The operational statement includes heat-prepared states. For any
+bounded physical O, B=O-(R O)(Z) has norm <=2||O||_infty.
+Inserting P_Lambda on the two sides and bounding each high-energy
+part by spectral calculus gives, for any fixed physical t>0,
+
+ ||exp(-tH) B exp(-tH)||_op
+     <= [4 sqrt(epsilon_l)+4 exp(-t Lambda)] ||O||_infty.           (12)
+
+One may take Lambda=log(1/a) in fixed physical units in (8). This
+is an operator estimate uniform in the incoming and outgoing states.
+A relative estimate for a source with diverging bare amplitude
+requires comparing (12) to its own nonzero heat norm. The reference
+completion R is an actual conditional Wilson law and may use the
+whole spatial exterior. Extending the deletion to positive physical
+side, or obtaining an infrared contraction by accumulating many
+deletions, remains open.
+
+5. What transfers to the actual two-boundary norm before taking limits
+
+Write T=K/||K|| in spatial Haar space, h for its normalized positive
+vacuum, p_L for its L-step kernel, S=Tr T^(2L), and
+nu_L(dx dy)=p_L(x,y)^2 dx dy/S. Let A be a complete physical insertion
+kernel and u=A/p_L. This section uses the exact matched norm even
+though the *chosen spatial recovery kernel* is built from the stationary
+law. We first record the underlying Hilbert-space compression.
+
+Define C:L2(pi)->L2(pi_Z) by C f=sqrt(p) b_f, set to zero where p=0.
+It is a positive linear contraction. Let r(x)=Pr(G|X_0=x) and
+v(x)=r(x)/sqrt(p(Z)) where p>0, zero otherwise. Its adjoint sends
+g to v(x)g(Z). The squared norm of C f equals that of the orthogonal
+projection 1_G b_f in (5); the error squared there is precisely
+||f||^2-||C f||^2. Since 0<=C*C<=I, it follows that
+
+        ||(I-C*C) P_Lambda|| <= sqrt(epsilon_l).                   (13)
+
+For holes at both cuts write C2=C tensor C, V=C2* and let
+D=P_Lambda tensor P_Lambda in L2(pi tensor pi). The elementary
+tensor-product telescoping bound gives ||(I-V C2)D||<=2 sqrt(epsilon_l).
+For any A use a_A(x,y)=A(x,y)/(h(x)h(y)). Its squared product norm
+is exactly the Hilbert--Schmidt norm squared of A. A bilateral energy
+cut on A becomes D acting on a_A. Write d_A=||(I-D)a_A||. Then
+
+ ||a_A-V C2 a_A|| <= 2 sqrt(epsilon_l)||A||_HS + d_A.             (14)
+
+This uses the contraction norm of I-V C2 on the complement; it
+does not replace the original two-boundary measure by a product in
+an assertion about u. In particular for a bilateral-band insertion
+every bounded joint measurement O(x,y) in its actual probability
+|u|^2 nu_L / ||u||_(nu_L)^2 can be recovered from the two retained
+cut exteriors to error <=8 sqrt(epsilon_l)||O||_infty. Apply (6)
+to the x variable with y fixed in the Haar kernel and integrate;
+apply it again in the y variable after replacing O by its x recovery.
+Thus one may use the product of the two recovery *kernels* on the
+joint retained data. There is no independence assumption about the
+two retained exteriors in the measured law.
+
+There is an ordinary L2(nu_L) gluing conclusion for the source
+amplitude itself with an explicit reference cost. Suppose |u|<=B_0
+at the cutoff, as holds with B_0=||F||_infty for a bounded original
+half-source F. Write a_0=p_L/(h tensor h) and d_0=||(I-D)a_0||.
+Define the retained-pair function
+
+             g=(C2 a_A)/(C2 a_0),  zero at zero denominator.
+
+Positivity of C2 gives |g|<=B_0 and makes the numerator vanish if
+the denominator vanishes. Since V acts by the same positive multiplier
+v(x)v(y) times the pullback, V C2 a_A = g V C2 a_0. Subtract and
+apply (14) to both A and T^L. The result on the original matched
+circle is
+
+ ||u-g||_(nu_L) <= 2 sqrt(epsilon_l)(||u||_(nu_L)+B_0)
+                             +(d_A+B_0 d_0)/sqrt(S).               (15)
+
+The reference term d_0^2/S is exactly the thermal probability of
+E>Lambda in T^(2L)/S; the numerator is a sum over actual transfer
+eigenvalues. The term d_A is the missed bilateral source norm in the
+same physical basis. At a fixed regulator these are observable spectral
+costs, with no division by a minimum boundary-kernel value. A uniform
+bound relative to a source's own norm through the mesh-first limits
+would require controlling these costs and B_0/||u||_(nu_L). The
+projected measurement result on a growing cube and (15) do not prove
+an order-a spatial variance floor or a positive continuum mass gap.
+
+There is a separate relative statement when the target is the physical
+heat contrast itself. It has no cost from the reference trace or from
+the amplitude of a bounded source on a bilateral band. Let nu_ZZ
+be the actual marginal of nu_L on the two retained exteriors, and
+let w=dnu_ZZ/d(pi_Z tensor pi_Z). The density is strictly positive
+at fixed cutoff. Define the following linear retained-pair function
+of any insertion, normalizing for the actual two-boundary norm:
+
+              U(A)(z,z')=(C2 a_A)(z,z')/sqrt(S w(z,z')).
+
+On a bilateral band with epsilon_l<1,
+
+ (1-epsilon_l)^2 ||A||_HS^2/S <= ||U(A)||^2_(nu_ZZ) <= ||A||_HS^2/S. (16)
+
+Indeed P_Lambda C*C P_Lambda >= (1-epsilon_l)P_Lambda on either
+factor by (5). Tensor the two compressed positive operators. Division
+by sqrt(S w) only changes the measure in the retained-pair norm.
+Taking A to be the difference between a buffered insertion and its
+true physical translate, both truncated to the same bilateral band,
+gives (16) for the contrast itself, even when its physical norm is
+arbitrarily small. Bilateral spectral projection commutes with moving
+empty transfer powers between the two ends. This avoids subtracting
+two much larger approximate squared norms. U is a representation
+map; proximity to u as two functions on the *same* path is instead
+the assertion of (15). Equation (16) supplies no decay estimate for
+the physical translations of the retained representatives. Their
+values and w can depend on the complete retained exteriors.
+
+The finite geometry of (9), including orientations and cumulative
+incidences, is checked by scripts/probe_yang_mills_spatial_cube_erasure.py.

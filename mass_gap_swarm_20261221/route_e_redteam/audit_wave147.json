@@ -1,0 +1,332 @@
+{
+  "wave": 147,
+  "status": "ALL_CHECKS_EXIT_0",
+  "external_files_locked": 18,
+  "external_files_unchanged": true,
+  "openai_new_notes_audited": [
+    "#253 WILSON_ISOTROPIC_REFERENCE",
+    "#254 WILSON_MOMENTUM_PARALLELOGRAM"
+  ],
+  "block1_mh1u": {
+    "status": "PASS_WITH_PATCH_MH1U_1_AND_PATCH_MH1U_2_PLUS_253_OBSTRUCTION_SYNC",
+    "b4_symmetry_384_exact": true,
+    "iso_o4_sympy_O_a2_zero_exact": true,
+    "bz_cpp_stencil_matches_252_max_err": 7.200419022730857e-16,
+    "clf_iso_lam1_256bit_lb": 0.04324162981897026,
+    "finite_b_bessel_ratios_256bit": {
+      "WILSON_0.15": 0.49762951316981663,
+      "WILSON_0.50": 0.4944447170750852,
+      "ISO_O4_0.15": 0.49899068626631193,
+      "ISO_O4_0.50": 0.49345487583074527
+    },
+    "bz_cpp_ubsan_leaves": 21968,
+    "bz_cpp_ubsan_max_depth": 16,
+    "bz_cpp_ubsan_clean": true,
+    "diag_45deg_mst_k1_to_20_exact": true,
+    "tree_diam_subadditivity_1000_trials": true,
+    "patch_MH1U_1": "Conservative reference typo (same as MH1T): MH1U.md & A42-5 compare ISO_O4 (79,765 / 23,930) against stale S_*^RP14 258,763 / 77,629 (3.24x), whereas MH1Q's certified SD thresholds are 521035 / 156311 \u2014 making ISO_O4 actually 6.53x / 6.53x sharper!",
+    "patch_MH1U_2": "Hyper-label cardinality & multi-label embedding gap in MH1U-2B Eq. (1U.9): (a) a hyper-label Gamma has |S_Gamma| <= 256*|A(Gamma)| free links (requiring vertex-pinning factor |A(Gamma)| <= (e*eta_*)^-1 e^{eta_*|A|}); (b) since #246 allows up to 10 labels at distance 0 on one site, embedding into W_{mu1,mu2,eta_*} requires explicitly paying e^{eta_*} per bare label in #246's KP sum. Explicit repair at eta_* = 1/10 (pin_fac = 10/e = 3.679): D_0*(H_bare + (10/e)*H_inc) = 0.249341 < 0.25 at b=10^26 and 0.002493 << 0.25 at b=10^28!",
+    "elapsed_s": 274.414
+  },
+  "block2_mh1v": {
+    "status": "PASS_ON_1V1_2A_2C_WITH_FORMAL_ERRATUM_MH1V_1_ON_2B",
+    "s_min_sharp_256bit": {
+      "mu2_0p01_half246": {
+        "s_min_exact": 12,
+        "at_s_min_ub": 0.00046246701007537515,
+        "at_prev_lb": 22662.70599341801
+      },
+      "mu2_0p02_full246": {
+        "s_min_exact": 11,
+        "at_s_min_ub": 2.919468004984677e-05,
+        "at_prev_lb": 1430.6543734519523
+      },
+      "mu2_0p10_half_ct": {
+        "s_min_exact": 8,
+        "at_s_min_ub": 0.036178501344484214,
+        "at_prev_lb": 819.030280484761
+      },
+      "mu2_0p20_mh2f_ct": {
+        "s_min_exact": 7,
+        "at_s_min_ub": 0.002498964221592792,
+        "at_prev_lb": 56.57302793844365
+      },
+      "mu2_0p25_half_mh4l": {
+        "s_min_exact": 7,
+        "at_s_min_ub": 4.3650585976862055e-06,
+        "at_prev_lb": 2.424274570470796
+      },
+      "mu2_0p50_mh4l": {
+        "s_min_exact": 5,
+        "at_s_min_ub": 0.1945518853446412,
+        "at_prev_lb": 36.246937282008425
+      }
+    },
+    "s_star_9_cases_verified": 9,
+    "erratum_MH1V_1": {
+      "mh1v_2B_scalar_at_pi_pi_0_0": "396/3456 (= 11/96)",
+      "openai_252_exact_matrix_at_pi_pi_0_0": "319/3456",
+      "exact_discrepancy": "77/3456 (= 0.022280)",
+      "cause": "Direction-dependent offset connectors Q_{ij}(k) (i != j) do NOT vanish on g(q)^perp in SYM79_ISO4D.",
+      "lean_A43_4_status": "ALGEBRAICALLY VALID as an abstract recurrence theorem on sequences (U_lo, U_hi); physically superseded by Wave 146-certified OpenAI #252 Eqs. (3)-(11)!",
+      "upgraded_constants_from_252": {
+        "rate": "4^{-J} preserved identically",
+        "upper_sandwich": "5/18 -> 1/9 (2.5x tighter!)",
+        "K_min_pi_corner": "144/49 (= 2.9388) -> 144/25 (= 5.7600, 1.96x stronger!)",
+        "radial_det_trace": "H_J^pi must start with mask E_pi/12 before matrix propagation L^h!"
+      }
+    },
+    "elapsed_s": 0.023
+  },
+  "block3_openai253": {
+    "status": "FULL_PASS",
+    "readonly_replay_exact_match": true,
+    "Kstar_fourier_match_1e40": true,
+    "Khat_star_2_pos": 0.28924134020243414,
+    "Khat_1_2_pos": 0.22549131529733316,
+    "h4_exact_108_133": true,
+    "h6_exact_3436_3311": true,
+    "split_4x6cube_exact_7100_62909": true,
+    "sec6_quarter_flux_plaquettes_checked": 1536,
+    "sec6_quarter_flux_1024_means_max_norm": 8.239936510889834e-17,
+    "elapsed_s": 10.248
+  },
+  "block4_openai254": {
+    "status": "FULL_PASS",
+    "readonly_replay_exact_match": true,
+    "eq11_50_complex_matrix_cs_max_viol": -0.0007340915960986993,
+    "eq11_50_complex_matrix_convexity_max_viol": -3.731615373607066e-05,
+    "elapsed_s": 15.319
+  },
+  "block5_lean_4280": {
+    "CheckMech1U": {
+      "file": "/Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/CheckMech1U.lean",
+      "theorems_verified": 5,
+      "zero_sorry": true,
+      "zero_warnings": true,
+      "zero_axiom_count": 1,
+      "zero_classical_choice_count": 5,
+      "axioms": {
+        "Mech1U.a42_1_iso4d_zero_anisotropy_and_scalar_ward": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Mech1U.a42_2_iso4d_peierls_sandwich_and_regpolar_norm": [
+          "propext"
+        ],
+        "Mech1U.a42_3_diagonal_mst_obstruction_and_composite_diam_fix": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Mech1U.a42_4_multilabel_kp_reinsertion_and_nonlinear_suppression": [
+          "propext"
+        ],
+        "Mech1U.a42_5_mh1u_certified_ledger_zero_axioms": []
+      },
+      "elapsed_s": 121.363
+    },
+    "CheckMech1V": {
+      "file": "/Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_a_pressure/CheckMech1V.lean",
+      "theorems_verified": 5,
+      "zero_sorry": true,
+      "zero_warnings": true,
+      "zero_axiom_count": 1,
+      "zero_classical_choice_count": 5,
+      "axioms": {
+        "Mech1V.a43_1_radial_gauge_dim6_scaling_and_parity": [
+          "propext"
+        ],
+        "Mech1V.a43_2_superblock_exact_diameter_excess": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Mech1V.a43_3_poly_vs_uniform_superblock_criterion": [
+          "propext"
+        ],
+        "Mech1V.a43_4_iso4d_uniform_covariance_induction": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Mech1V.a43_5_mh1v_certified_ledger_zero_axioms": []
+      },
+      "elapsed_s": 122.111
+    },
+    "WilsonIsotropicReference": {
+      "file": "/Users/thomasdifiore/unifiedtheory/UnifiedTheory/Audit/WilsonIsotropicReference.lean",
+      "theorems_verified": 17,
+      "zero_sorry": true,
+      "zero_warnings": true,
+      "zero_axiom_count": 0,
+      "zero_classical_choice_count": 0,
+      "axioms": {
+        "UnifiedTheory.Audit.WilsonIsotropicReference.isotropic_pole": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.plane_pole": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.affine_step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.iterated_a": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.iterated_c": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.iterated_plane": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.first_inverse": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.fixed_inverse": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.partial_fractions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.iso_discrepancy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.plane_discrepancy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.wrap_term": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.four_cycle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.six_cycle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.rectangle_split": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.quarter_flux": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonIsotropicReference.rare_comparison": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "elapsed_s": 690.958
+    },
+    "WilsonMomentumParallelogram": {
+      "file": "/Users/thomasdifiore/unifiedtheory/UnifiedTheory/Audit/WilsonMomentumParallelogram.lean",
+      "theorems_verified": 13,
+      "zero_sorry": true,
+      "zero_warnings": true,
+      "zero_axiom_count": 0,
+      "zero_classical_choice_count": 0,
+      "axioms": {
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.retained_diagonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.isolation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.two_pair_cases": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.circle_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.grid_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.cauchy_margin": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.shell_ratio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.gap_squares": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.convex_endpoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.reflected_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.common_invariance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.conditional_square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UnifiedTheory.Audit.WilsonMomentumParallelogram.split_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "elapsed_s": 715.446
+    },
+    "wave147_new_theorems_greenlit": 40,
+    "cumulative_verified_on_disk": 4554,
+    "cumulative_total_cleared": 4585,
+    "elapsed_s": 715.534
+  },
+  "total_elapsed_s": 1015.908
+}

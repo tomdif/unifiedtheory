@@ -1,0 +1,294 @@
+Equatorial plaquettes on finite physical Wilson block boundaries
+
+18 November 2026. Consider the four-dimensional SU(2) Wilson action at
+homogeneous coupling beta, with u_p=Tr U_p/2 and price 1-u_p. Four
+links suffice to put a plaquette close to the equator u_p=0, even
+against the worst fixed values of every other link. The cost is small
+enough that a full physical LINE typically contains many such faces on
+the granted trajectory. The adjoint holonomy there is close to a
+rotation by pi, its greatest angular distance from the identity. This
+obstructs using uniform small curvature of every face on a prescribed
+physical boundary as a typicality assumption. The result does not
+decide the physical transfer gap.
+
+1. Uniform surgery with the actual conditional partition function
+
+Take sides at least four and an interior plaquette p with every
+incident plaquette present. Fix ALL links except its four edges.
+Besides p, there are exactly twenty distinct plaquettes incident to
+these edges. In four dimensions a link has six incident plaquettes
+and two distinct square faces share at most one edge. Use probability
+Haar on each of the four variables. Write S for the sum of all 21
+prices; every other price is constant under this conditioning.
+Let e_i denote the four link variables oriented around p, inverting
+the original variable if needed, and let q_i be their values at any
+minimum of S. Compactness gives a minimum. Inversion preserves Haar.
+For a unit imaginary quaternion A perpendicular to the imaginary part
+of U=q_1 q_2 q_3 q_4, put h_0=1 and h_i=q_1 ... q_i. Use theta=pi/8.
+For each common sign epsilon=+1 or -1 set
+
+             q_i'=h_(i-1)^(-1) exp(epsilon theta A) h_(i-1) q_i .
+
+Multiplying successively gives q_1'...q_i'=exp(epsilon i theta A)h_i,
+where i in the exponent is the integer edge count. Hence the new p has
+holonomy exp(epsilon pi A/2)U and real part zero for BOTH signs.
+For each of the twenty other plaquettes its normalized trace is real
+linear in exactly one changed unit quaternion (quaternion conjugation
+is real linear for the inverse). Averaging the two changed traces
+therefore gives cos(theta) times the original trace, since averaging
+the two rotated quaternions gives cos(theta) times their original.
+The average total price increase is
+
+          u_p + (1-cos(theta)) sum_(q~p,q!=p) u_q
+          <= kappa_*=1+20(1-cos(pi/8))=2.5224093498... .              (1)
+
+At least one of the two equatorial configurations thus has S<=min S+
+kappa_*. The construction permits arbitrary plaquette holonomies and
+noncommuting exterior staples. No conditional maximizer regularity or
+closeness of the original exterior to a flat connection is assumed.
+
+For 0<delta<=1 and beta>=2, the four-link conditional probability
+satisfies uniformly in that exterior
+
+ Pr(|u_p|<=delta | other links)
+     >= p_delta=c beta^(-11) min(delta,beta^(-1)) exp(-kappa_* beta).  (2)
+
+Here c>0 is an absolute constant; it may be decreased so p_delta<1.
+To verify the prefactor, restrict the first three oriented edges to
+Haar balls of radius c_0/beta about the chosen configuration. Their
+product volume is >=c beta^(-9). Use the target holonomy U' itself
+as fourth variable. For each fixed first triple the change from e_4
+to U' preserves Haar. Write U'=x+sqrt(1-x^2) v on the quaternion
+three-sphere with v on S^2. Its Haar density in these coordinates
+is a constant times sqrt(1-x^2) dx times uniform area on S^2. Restrict
+|x|<=min(delta,c_0/beta) and v to an angular c_0/beta cap about the
+chosen equatorial quaternion. This gives additional volume at least
+c beta^(-2) min(delta,beta^(-1)). All four edges then lie within
+C/beta of the chosen values by bi-invariance. Each of the 21 prices
+changes by at most C/beta by the product inequality and Lipschitz
+continuity of normalized trace. The conditional normalization of
+exp(-beta S) is at most exp(-beta min S) since Haar has mass one.
+These estimates prove (2). With face-dependent couplings in [0,beta],
+the same argument uses the weighted local energy and the same maximum
+price increase in (1), including free deletion of exterior prices.
+
+2. A pointwise two-tick kernel inequality, including arbitrary endpoints
+
+For a prescribed collection of M distinct spatial plaquettes on a
+middle slice, consider three consecutive slices x, z, y of the
+original gauge-integrated Wilson transfer K. Fix x,y pointwise. In
+K(x,z)K(z,y) integrate the spatial links of z and the temporal links
+in both steps. The two endpoint magnetic halves at z combine to its
+full magnetic action. The temporal interactions are all present.
+Thus fixing the temporal links as well as every middle link except
+the four on one target gives exactly the 21-face conditional law of
+section 1. Positive factors depending only on x or y cancel. This
+works at arbitrary endpoint configurations and hence at arbitrary
+positive endpoint reweightings. In particular there is no replacement
+of the original finite-period law by an infinite-time vacuum.
+
+Select at least M/C_0 of the target plaquettes so that their four-edge
+sets are disjoint and no action plaquette meets edges of two different
+selected sets. A greedy packing suffices since each target's four
+edges touch at most 21 plaquettes, each has four edges, and each such
+edge belongs to at most six possible other targets. Given all remaining
+variables, the selected four-edge sets are independent and obey (2).
+Consequently the number of equatorial plaquettes stochastically
+dominates Binomial(floor(M/C_0),p_delta), including after averaging
+the other variables. Write Q for multiplication by the indicator that
+the full prescribed collection has NO such face. For M sufficiently
+large this proves pointwise
+
+    0 <= (K Q K)(x,y) <= exp(-c M p_delta) K^2(x,y).                 (3)
+
+One can equally use a lower-tail Chernoff bound for fewer than a
+fixed fraction of c M p_delta defects. On a long time block, (3)
+survives multiplication by the original positive Wilson kernels at
+either end, conditioning on arbitrary real endpoint configurations,
+and taking periodic traces. For several internal marked times spaced
+by at least two ticks, the multipliers exp(-c M_i p_delta) multiply:
+retain the shared middle boundaries between two-tick windows before
+integrating them. With L=K/||K|| and P_E its physical energy projection
+up to E, pointwise domination first gives ||L Q L||<=exp(-c M p_delta)
+by testing absolute values. Inverting the exterior L's on the band
+gives ||P_E Q P_E||<=exp(2aE-c M p_delta). The same reasoning applies
+to a lower-defect-count event. No sign assumption on test states is
+required for this operator bound.
+
+For a single specified spatial plaquette the factor in (3) is
+1-p_delta. Also ||Q L^2 Q||=||L Q L||<=1-p_delta by the common
+singular norm of LQ and its adjoint, and ||Q L Q||<=sqrt(1-p_delta).
+Over fixed physical time t even sampling this one plaquette only
+every second tick gives survival probability <=(1-p_delta)^floor(t/(2a))
+when the observations are internal with one tick on either side
+(an endpoint convention may change the count by one). This is
+uniform in the actual endpoint fields. For fixed delta the physical
+rate of the resulting constrained transfer diverges at least as
+a^(-0.062897...+o(1)). The unconstrained transfer sums the paths
+through these crossings and can carry a neutral signal through them.
+
+3. Physical lines, surfaces and the boundary obstruction
+
+On the matched trajectory beta=[11/(3 pi^2)+o(1)]log(1/a)=
+[c_G+o(1)]log(1/a). For a fixed physical family having M comparable
+to a^(-d), d=1,2 or 3, and delta fixed in (0,1] (or delta=a^alpha
+for alpha>0), equation (2) gives
+
+             M p_delta = a^[-d + kappa_* c_G + alpha + o(1)] ,
+
+where alpha=0 denotes fixed delta. Here kappa_* c_G=0.937...<1.
+Thus even on a fixed physical line the absence probability tends to
+zero faster than every power of a, uniformly over outside endpoints;
+the lower count diverges with probability tending to one. The result
+allows widths shrinking with alpha<d-kappa_* c_G. At |u_p|<=delta,
+the SO(3) angle is 2 arccos|u_p|>=2 arccos(delta). Choosing any fixed
+small delta rules out a pointwise weak adjoint plaquette bound across
+all of a preselected physical collar. For a two-tick bridge, changing
+the middle-slice law to one supported wholly on Q costs at least
+c M p_delta in relative entropy against the actual bridge. Indeed
+relative entropy dominates minus the log of the original probability
+of the support. The two distributions are also at total variation
+distance >=1-exp(-c M p_delta).
+
+The packing and four-edge computation also apply in full space-time
+to a prescribed set of free plaquettes whose edge variables are not
+already fixed by the exterior endpoints. Any choice from a finite
+menu of J such candidate boundaries, each with M or more target
+faces, has probability at most J exp(-c M p_delta) of finding a
+wholly clean one in the original law. This covers a polynomial
+number of translated planes. Surfaces chosen from many more shapes,
+criteria using averaged boundary curvature, or treating isolated
+bad cells separately are not excluded. Their ability to propagate
+actual centered singlet correlations remains a distinct issue.
+
+There is also a lower obstruction for a thin adaptive graph. Suppose
+a graph may choose one of b consecutive temporal heights at each
+of M spatial base positions, but its clean-cell test requires a
+specified horizontal plaquette there to avoid the equator at the
+chosen height. All tested plaquettes are interior to the bridge.
+In one column the four-link sets at distinct heights are disjoint.
+Successively condition on the other links and apply (2): the event
+at each other height does not involve the four links being updated.
+Thus the probability that all b heights are equatorial is at least
+p_delta^b even conditional on the exterior of the entire column.
+Pack a fixed fraction of the base positions with disjoint column
+variables. Iterating this uniform conditional lower bound gives
+probability at most exp(-c M p_delta^b) that no packed column
+obstructs every possible height. For a three-dimensional physical
+base, fixed delta and b<=3 this tends to zero, since
+3 kappa_* c_G=2.8113...<3. The allowed heights can be chosen with
+arbitrary dependence on the observed links; a fully bad column
+defeats them all. This conclusion uses the stated anchored test.
+It permits thicker adaptive surfaces with vanishing physical width.
+
+4. A small-angle price and the necessary search depth of an adaptive wall
+
+Consider now the actual running small-field threshold
+theta=M/sqrt(beta), M=exp[(log log beta)^2]. A label is bad when its
+specified horizontal plaquette has chord to the identity strictly
+greater than theta. This event suffices to make the entire cell
+containing that face bad in AdaptiveGoodWilsonWallsAndPhysicalTransfer.
+In particular theta->0, M->infinity, and log beta=o(M^2). At any
+interior free plaquette, conditional on every link except its four
+edges, the probability of this bad event has the uniform lower bound
+
+              q_beta=exp[-(9/8+o(1)) M^2].                            (4)
+
+This expression denotes a lower bound with a deterministic remainder
+independent of all exteriors. To prove it apply the paired surgery of
+section 1 with angle eta/4 per edge, where
+eta=2 arcsin(theta/2)+10/beta. The new scalar part is cos(eta)u_p
+for either sign, since the common axis is perpendicular to Im U.
+It is <=cos(eta) for beta large. Both target angles are therefore at
+least eta, in the SU(2) metric with diameter pi. The mean increase
+in the 21 prices is at most
+
+ (1-cos eta)+20(1-cos(eta/4))=(9/8+o(1)) theta^2.
+
+Indeed |u_q|<=1, eta/theta->1, and 1/2+20/32=9/8. Choose the
+lower-cost sign. Keep all four edges in Haar balls of angular radius
+1/beta around it. The target angle can drop by at most 4/beta, so
+the strict chord inequality remains true. The 21-price sum changes
+by at most C/beta and the ball product mass is at least c beta^(-12).
+Use the same conditional normalization bound as in section 1 and
+absorb the polynomial prefactor using log beta=o(M^2). This proves
+(4) at all exterior configurations. In particular this lower estimate
+works inside the true endpoint-conditioned Wilson kernel.
+
+Suppose a successful algorithm must choose for each of order N^3
+spatial base columns one of b consecutive fine time levels, and the
+chosen level must have a good cell containing the specified tangential
+plaquette in that column. At different heights choose the same face
+orientation and base, so their four link sets are disjoint; leave
+these edges free strictly between any conditioned slab endpoints.
+Pack at least cN^3 spatial columns with disjoint sets of tested edge
+variables. For a packed column, the probability of ALL b specified
+heights being bad is at least q_beta^b even after fixing all links
+outside this column of four-edge sets. In fact after conditioning on
+the other links for any one height, the other b-1 target events are
+measurable there, and (4) applies. Iterate the tower rule. No
+independence between adjacent temporal interactions is used.
+
+Likewise the event that a different packed column obstructs all its
+heights is measurable off this column's variable set. Iterating the
+conditional lower bound over columns gives, uniformly in both open
+slab endpoints, failure probability at least
+
+       r_beta=1-(1-q_beta^b)^floor(c N^3).                             (5)
+
+Indeed one completely bad column defeats every permitted graph,
+regardless of how it depends on the data. Formula (5) also bounds
+from below the corresponding stationary and thermal probabilities.
+For its failure transfer K_bad with D original ticks one has the
+pointwise bound K_bad(x,y)>=r_beta K^D(x,y). Testing with the true
+positive Perron wavefunction gives ||K_bad||/||K||^D>=r_beta even
+for a time-asymmetric algorithm. Thus for each fixed epsilon>0
+
+ b M^2 <= (8/3-epsilon) log N  implies failure probability ->1.
+
+More generally, if b M^2/log N stays bounded on a subsequence,
+(5) is bounded below by a possibly small power of 1/N there:
+use 1-exp(-x)>=c min(1,x) and (4). Superpolynomially small failure
+probability or normalized failure operator norm consequently REQUIRES
+b M^2/log N->infinity. The witness-path upper bound of the adaptive
+note is sufficient at that order with its actual constants and
+admissible geometry. The coefficient 8/3 above is a rigorous lower
+obstruction, with no assertion of a sharp leading constant. The
+running choice b comparable to beta/M clears this necessary scale
+and has shrinking physical thickness. These conclusions concern the
+specified anchored good-cell notion and leave open propagation along
+the selected wall.
+
+5. Joint entropy of successful profiles
+
+Let f be ANY prescribed profile of allowable heights and test one
+horizontal plaquette in each of the same packed columns at its chosen
+level. For a slab with fixed endpoints every such plaquette has
+conditional bad probability at least q_beta. The tower rule across
+the disjoint measured edge sets gives
+
+   Pr(h=f AND success | endpoints) <= (1-q_beta)^floor(c N^3).          (6)
+
+The bound is uniform in f; it therefore applies conditionally even
+to a proposed f predicted from both endpoints by an arbitrary rule.
+For the truly stationary slab with Perron endpoint weights let s be
+the overall success probability. Even given both endpoints, the best
+joint guessing probability for h conditional on success is at most
+exp(-c' N^3 q_beta)/s. Negative log of this probability, the average
+conditional min-entropy, is at least c'N^3 q_beta+log s. When
+s=1-o(1) this grows as N^(3-o(1)) in the sense of a lower bound;
+indeed M^2=o(log N). Conditional Shannon entropy is at least this
+min-entropy, by the elementary maximum-mass bound and Jensen.
+
+For comparison, for the construction in the adaptive note the
+witness-path bound gives
+Pr(h(x)>=j,success)<= (24p)^j/(1-24p), p=exp(C_R-c_R M^2).
+On success each coordinate then has mean O(p)/s. For s=1-o(1)
+the maximum entropy of a nonnegative integer with mean v is
+(1+v)log(1+v)-v log v (compare with the matching geometric law).
+Subadditivity therefore gives Shannon entropy of the full profile
+conditional on success at most O(N^3 p log(1/p)). The entropy per
+fine site goes to zero despite extensive-in-leading-power joint
+uncertainty, including residual uncertainty after the endpoints
+are known. Neither profile entropy controls the correlations of
+functions of the actual tangential link record.

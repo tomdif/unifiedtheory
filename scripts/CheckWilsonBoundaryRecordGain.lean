@@ -1,0 +1,25 @@
+import UnifiedTheory.Audit.WilsonBoundaryRecordGain
+
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.conditional_entropy_bound
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.ratio_from_partition
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.time_average
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.constant_pair_split
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.odd_node_ratio
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.odd_node_induction
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.odd_node_max
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.clock_power
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.nine_trial_pair
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.twelve_trial_group
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.six_cycle_product
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.six_cycle_quadratic
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.stencil_width
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.analytic_radius
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.low_component_margin
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.forest_margin
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.surviving_cost
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.tilted_slot
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.finite_variational
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.finite_face_prediction
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.projection_contraction
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.admissible_powers
+#print axioms UnifiedTheory.Audit.WilsonBoundaryRecordGain.power_interval

@@ -365,3 +365,206 @@ integrals, two independent methods for the loop coefficients, static
 vacuum-energy and temporal-response differences, and eight tuned
 Gaussian pole calculations. No new Lean theorem, thermodynamic spin
 phase proof, or microscopic graviton pole is claimed.
+
+## 10. Scalar stress improvements in the covariant mass-splitting model
+
+Consider the [covariant matter multiplet and its shear/trace cuts](FOUR_SPIN_CROSSED_EXCHANGE_KINETIC.md). Here \(x\) denotes mass squared, \(X>d>0\) are the center and splitting, and \(s\) is timelike four-momentum squared. An endpoint multiplet contains four scalars and a Dirac field. The observable is the response at \(X-d\) plus that at \(X+d\) minus twice that at \(X\), denoted by \(\Delta^2\). The two configurations are independently stable on flat space. We first keep the same four nonminimal curvature couplings \(\xi_i R\phi_i^2/2\) throughout this comparison. The fixed reference Proca/Dirac sectors cancel in the difference. The scalar stress variation uses the usual conserved improvement. [Callan, Coleman and Jackiw](https://collaborate.princeton.edu/en/publications/a-new-improved-energy-momentum-tensor/)
+
+Write \(a_i=1-6\xi_i, \eta_i=a_i+1/2, C=\overline{\eta^2}, D=1/4-\bar\eta\), with a bar denoting the arithmetic mean over the four scalars. For \(s>4x\), the scalar pair matrix element of the improved trace is proportional to \(a_i+2x/s\). This follows from the flat-space trace identity \(T=- (\partial\phi)^2-2x\phi^2+3\xi_i\Box\phi^2\) in signature \((-+++)\). The spatial trace at timelike rest momentum equals the spacetime trace by conservation. The positive Dirac contribution in the same normalization is \(y(1-4y)\), \(y=x/s\), obtained by subtracting the minimal scalar square from the minimal multiplet weight \(1+5y\). Both vanish below threshold after including phase space. Thus
+
+\[
+ \rho_0(s;x)=\frac{s^2}{96\pi^2}
+ \left[C(1-4x/s)_+^{1/2}+D(1-4x/s)_+^{3/2}\right].
+\]
+
+The identity follows by expanding \(\overline{(a_i+2y)^2}+y(1-4y)\). The linear improvement \((\eta_{\mu\nu}\Box-\partial_\mu\partial_\nu)\phi^2\) has zero TT projection. The heat trace gives Ricci weights \(4\bar a+2=4\bar\eta\) at each endpoint, compared with six for minimal scalars. For the **relative** Einstein coefficient this gives
+
+\[
+ b_\xi=\tfrac23\bar\eta\, b_{\min},\qquad
+ b_{\min}=\frac{\Delta^2[x\log(x/X)]}{32\pi^2}>0.
+\]
+
+**Exact cut criterion.** The trace difference is nonnegative at every timelike momentum precisely when
+
+\[
+ C\le \frac{\sqrt2 d}{X+d}\,D. \tag{9}
+\]
+
+For the proof write \(u=s-4X, h=4d\) and \((a,b,c)=(\sqrt{(u+h)_+},\sqrt{u_+},\sqrt{(u-h)_+})\). The second difference of \(u_+^{3/2}\) is positive above the first threshold by convexity. The sign test at \(u=h\) gives (9) directly and entails \(D>0\). Wherever \(\Delta^2\sqrt{u_+}<0\), divide by \(\Delta^2u_+^{3/2}\). For \(u\ge h\) the ratio \(-s\Delta^2\sqrt{u}/\Delta^2 u^{3/2}\) is \(s/[ac+b(a+c)]\), by rationalization. It decreases since \(s/u\) decreases while \(ac/u+\sqrt{1+h/u}+\sqrt{1-h/u}\) increases. In the middle interval where the numerator is positive, \(\sqrt2\le r=a/b<2\) and the ratio is
+
+\[
+ \bigl[1+(X/d)(r^2-1)\bigr](2-r)/(r^3-2).
+\]
+
+Both \((2-r)/(r^3-2)\) and \((r^2-1)(2-r)/(r^3-2)\) decrease. For the second, the derivative has the sign of \(-[r^4+r^3-6r^2+4r+1]\). The polynomial is positive and increasing from \(r=\sqrt2\), as follows by differentiating twice. The maximum in both intervals is therefore at the last threshold, where the ratio is \((X+d)/(\sqrt2 d)\). Below the first threshold both cuts vanish. This proves (9).
+
+**Dispersion and the spacelike spin-two pole.** Set \(S_i(z)=\int_{4(X-d)}^\infty \Delta^2\rho_i(s;x)\,ds/[2s(s+z)]\) at Euclidean momentum squared \(z\). The minimal shear sum rule gives \(S_2(0)=b_{\min}/4\). Integration of the improved trace gives
+
+\[
+ S_0(0)=b_{\min}(C/3+D).
+\]
+
+For the first basis function use \(\int_{4x}^{L}\sqrt{1-4x/s}\,ds=\sqrt{L(L-4x)}-4x\operatorname{artanh}\sqrt{1-4x/L}\) and take the mass second difference before sending \(L\to\infty\). The second basis function is four times the shear density. With the finite relative covariant determinant and no added curvature counterterms, the physical form factors are \(F_i=c_i+S_i\). The constants follow from the covariant two-derivative response,
+
+\[
+ c_2=(b_\xi-b_{\min})/4,\qquad
+ c_0=-b_\xi/2-S_0(0).
+\]
+
+In particular the TT contact changes even though the one-graviton improved vertex has zero transverse-traceless projection. The quadratic metric variation of the curvature coupling contributes to that contact. A finite positive \(b_\xi\) is compatible with (9), but then \(0<\bar\eta<1/4\), hence \(0<b_\xi<b_{\min}/6\). Since \(S_2(z)\) strictly decreases to zero, \(F_2\) has exactly one positive Euclidean zero. Thus the inverse \(1/[zF_2(z)]\) has a spacelike pole. For \(X=4,d=1,\eta=(.04,.07,.13,.16)\), all trace and shear cuts are positive above the first threshold, \(b_\xi/b_{\min}=1/15\), and the zero occurs at \(z=1.702801206\). A further absolute constraint holds with the original two fixed middle multiplets. The leading Ricci divergence cancels only at \(\bar a=1\), which would give \(D=-5/4\). In the original heavy limit \(d=\sigma\sqrt X\), (9) and \(C\ge\bar\eta^2\) force a positive \(b_\xi/b_{\min}=O(\sqrt{d/X})\).
+
+**Limits of the obstruction.** An extra Einstein coefficient \(b_{\rm extra}\ge b_{\min}-b_\xi\) makes the TT contact nonnegative. For a positive trace cut write \(B=(b_\xi+b_{\rm extra})/2>0, d\mu_0=\Delta^2\rho_0\,ds/(2s)\) and \(U(z)=\int d\mu_0/[s(s+z)]\). The Ward normalization gives \(F_0(z)=-B-zU(z)\). After removing the Einstein massless trace contribution, the remaining exchange is
+
+\[
+ \frac1{zF_0(z)}+\frac1{Bz}=\frac1{B[z+B/U(z)]}.
+\]
+
+This is a Stieltjes function. For any positive finite quadrature, \(F_0\) is strictly decreasing between successive negative-real poles and \(F_0(0)<0\). There is one negative zero between the first pole and zero and one between each pair of poles. The residues of the inverse at these zeros \(z_*\) equal \(1/[z_*F_0'(z_*)]>0\). Positive quadratures converge locally off the negative-real cut and preserve this representation. Equivalently \(1/U\) is a complete Bernstein function. This argument also covers a positive measure with distinct thresholds and a matched Einstein massless residue. It tests quadratic exchange on conserved sources.
+
+A simple implementation of the extra contact is a massive scalar with Euclidean action \(\int\sqrt g [((\partial\chi)^2+M^2(\chi-v)^2)/2+\alpha R\chi]\). A constant change \(v_0\to v_1\) adds exactly \(\alpha(v_1-v_0)\int\sqrt g R\) to the relative effective action on smooth closed metrics, by translating the Gaussian field. The curvature-squared nonlocal response and the determinant cancel in the difference. Its freedom to tune the curvature contact is an additional input.
+
+Another way to leave the common-improvement family is to control different curvature couplings in the two configurations. At a fixed positive mass a common group of four scalars and a Dirac field can implement any desired changes \(H,C'\) in the first and second moments of \(\eta\). Assign the four values \(t+h,t+h,t-h,t-h\) in each setting, with \(t_{\rm on}=H/2, t_{\rm off}=-H/2, h_{\rm on}^2=\max(C',0), h_{\rm off}^2=\max(-C',0)\). Every flat frequency is independent of these improvements. The two absolute ultraviolet Ricci moments can also be canceled whenever their difference vanishes. At two distinct positive masses introduce common zero-flat-energy multiplets with adjustable Ricci weights \(6-24\xi\) and solve for their zeroth and mass-weighted sums. A third common multiplet permits separate calibration of the finite Einstein coefficient. Common positive species retain absolute curvature-squared divergences. Comparing the two settings measures a difference of responses; the Kubo spectral function of one fixed vacuum is obtained from its own stress operator. Autonomous gravitational dynamics would require an independent microscopic prescription for that operator and for the metric response.
+
+The regression computes the two physical threshold vertices separately, checks the exact threshold and subtraction constants, finds the spacelike pole and resolves the positive massive trace poles of a finite quadrature. Run `python3 scripts/tensor_mass_split_trace_improvement.py`. [Threshold and pole tests](scripts/tensor_mass_split_trace_improvement.py)
+
+### A finite mass table with positive spectral cuts and a positive shear contact
+
+The preceding obstruction assumed that the endpoint scalars had the same curvature couplings as their unsplit partners. Six thresholds suffice when those couplings vary across the comparison. An elementary convexity argument controls the complete timelike axis.
+
+Use the three base squared masses \(1,2,3\) with signed multiplicities \(w=(1,-2,1)\). Denote a signed point measure's evaluation on a function \(u\) by \(w[u]\). Put \(h=1/16,\ C=10w\), and let \(J_x\) denote the difference quotient at \(x\) following the sign of \(w_x\),
+\[
+ J_x[u]=\frac{u(x+\operatorname{sgn}(w_x)h)-u(x)}
+                   {\operatorname{sgn}(w_x)h}.
+\]
+Define the signed coefficient measures for the trace by
+\[
+ D=\tfrac14 w-C+\tfrac23\sum_x C_x x J_x,\qquad H=w/4-D .
+\]
+Both \(C\) and \(D\) annihilate the functions \(1\) and \(x\). The six masses are \(1,17/16,31/16,2,3,49/16\). At each mass \(H\) is the signed mean of \(\eta\) and \(C\) is its signed mean square. After accounting for the base multiplets, any outstanding pair of moments can be realized by the four-scalar/Dirac spectator described above. The raw spin-two cut and \(b_{\min}\) continue to be those of the original three-mass difference. Uniform flat background spectra are unchanged by the auxiliary curvature couplings.
+
+At any timelike momentum \(s\), take \(f(x)=(s-4x)_+^{3/2}\). This function is continuously differentiable and convex at every \(x\), including \(x=s/4\). The full trace cut divided by the positive prefactor \(\sqrt{s}/(96\pi^2)\) is
+\[
+ \sum_x [D_x f(x)+C_x s(s-4x)_+^{1/2}]
+ =\tfrac14 w[f]+\tfrac23\sum_x C_x x\,[J_x[f]-f'(x)].
+\]
+Every second term is nonnegative because the sign of the difference-quotient error agrees with the sign of \(C_x\). The first term is strictly positive for all \(s>4\). Together with the spin-two convexity this proves spectral positivity everywhere in both massive channels.
+
+To check the physical subtraction coefficient put \(g(x)=x\log x\) and \(G=w[g]=\log(27/16)>1/2\). The last inequality follows from \(\log t\ge 2(t-1)/(t+1)\) for \(t\ge1\). Let \(E=(2/3)\sum_x w_x x(J_x[g]-g'(x))\). The derivative \(g''(x)=1/x\) gives \(0\le E\le(4/3)h/(1-h)=4/45\) by the integral Taylor remainder. Also \(w[xg']=G\). Consequently
+\[
+ \frac{b}{b_{\min}}=\frac{2H[g]}{3G}
+ =\frac{20}{3}\left(\frac13-\frac{E}{G}\right)
+ >\frac{28}{27}>1 .
+\]
+Direct evaluation gives \(1.16204795703345\). The physical tensor contact \(c_2=(b-b_{\min})/4\) is strictly positive. No extra Einstein term has been added. The trace exchange after removing its Einstein pole is the positive Stieltjes function proved above. This supplies a stable linear spectral realization for all conserved-source projectors in this *relative* matter response. Varying the curvature couplings moves genuine measurable stress vertices and local contacts; the procedure requires selecting those couplings.
+
+The same finite construction has a fixed-Newton heavy-mass limit. Use base masses squared \(X-\sigma\sqrt{X},X,X+\sigma\sqrt{X}\), the same three \(w\)'s, and \(h=\sigma^2/16\). As \(X\to\infty\), \(G\to\sigma^2\). For each of the three base masses the curvature of \(g\) in its difference interval obeys \(xg''(x+t)\to1\) uniformly for \(|t|\le h\). Hence \(E\to4h/3=\sigma^2/12\) and
+\[
+ b/b_{\min}\longrightarrow 5/3,\qquad
+ S_0(0)/b_{\min}
+ =\frac{C[g]/3+D[g]}{G}
+ =\frac14+\frac{10 E}{G}
+ \longrightarrow 13/12 .
+\]
+For a positive spectral measure in either projector, \(0\le S_i(0)-S_i(z)\le S_i(0)z/[4(X-\sigma\sqrt X)+z]\) at \(z\ge0\); thus the full quadratic inverse tends to the Einstein inverse on each fixed Euclidean momentum window, with the matching spin-two and spin-zero massless residues. In the displayed scalar implementation some nonminimal couplings grow as \(X/h\). The comparison establishes the flat-space linear response. Higher curvature vertices, nonlinear constraint closure and the dynamical identification of a metric field require independent checks. The [regression](scripts/tensor_mass_split_trace_improvement.py) constructs all signed moments with rational arithmetic and checks the heavy asymptotics from the individual mass terms.
+
+For the particular symmetric spectator assignment given above, the first nonlinear curvature coefficient already distinguishes this heavy limit from a full Einstein effective action. Start with minimal scalars (\(\eta=3/2\)) in the base \(A\)'s. At a base mass \(x\), define \(L=(20/3)|w_x|x/h\). Its spectator must supply signed first and second moments \(H'=L+17w_x/2,\ C'=31 w_x/4\); at its satellite the corresponding moments are \((-L,0)\). In the symmetric construction its signed third moment is \(H'^3/4+3H'|C'|/2\). With averages normalized per four scalars, expansion of this exact expression at each pair gives
+\[
+ \sum_y\frac{\Delta\overline{\eta^3}(y)}{y}
+ =\frac{(20/3)^2}{4h^2}
+ \left(\frac{20}{3}+\frac{51}{2}\right)
+ \sum_x w_x^3 x + O(1),\qquad
+ \sum_x w_x^3 x=-6X .
+\]
+The leading terms arise from \(L^3(1/x-1/(x+\operatorname{sgn}(w_x)h))/4\) and \(3(17/2)w_xL^2/(4x)\). Weighted first and second signed moments divided by \(y\) are bounded. Consequently the term proportional to \(\sum\Delta\overline{\xi^3}(y)R^3/y\) in the scalar heat expansion grows linearly in \(X\); lower powers of \(\xi\) in the same coefficient cannot cancel it. This is a nonlinear obstruction for the stated realization. One can change that coefficient independently: at each mass add four equally massive scalars with \(\eta=(r,r,-2r,0)\) in one setting and its negative in the other (with a common Dirac partner). Their signed moments through order two vanish, and the signed third mean is \(-3r^3\). Adjusting \(r\) changes the cubic coefficient without affecting any of the preceding Ward or quadratic checks. Controlling all higher vertices would require an additional principle.
+
+### A bounded-coupling heavy limit on a prescribed geometry
+
+The same convexity certificate permits a different heavy family whose nonlinear source action has a controlled limit. Keep the original three physical splitting masses \(X-\sigma\sqrt X,X,X+\sigma\sqrt X\) and choose \(\eta=0\) for all their scalars. In this convention \(\xi=1/4\). Their Einstein coefficient vanishes, while their spin-two cut is unchanged and their trace numerator is \(w[f]/4\). The shear sum rule still requires \(b_{\min}(X)\to \sigma^2/(32\pi^2)\) for a nonnegative net shear contact.
+
+Now take **only spectators** at \(x=Xy\), with the six dimensionless \(y\)'s from the previous rational example. If \(C_y,H_y\) are that example's moment table, prescribe the signed means and squares of the spectators to be respectively \(2\sigma^2 H_y/X,\ 2\sigma^2 C_y/X\). There is zero signed field count at every spectator mass. Its \(D\) table is therefore \(-2\sigma^2 H_y/X\). Dilation preserves the sign of all directed-secant remainders and removes the \(w[f]/4\) term which belonged to the previous example's base multiplets. This entire trace-only response has nonnegative spectral weight at every timelike momentum; its TT cut is zero. The original split primary fields supply the strict trace and TT cuts above the common first threshold.
+
+All varying \(\eta\)'s in the four-field spectator realization are \(O(X^{-1/2})\) or smaller. Since \(H\) annihilates the affine functions of \(y\), its logarithmic mass moment obeys the exact scale identity \(\sum_y(H_y/X)g(Xy)=H[g]\). The induced coefficient at every \(X\) is therefore
+\[
+ \frac{32\pi^2 b}{\sigma^2}=\frac43 H[g]
+ =2\log(27/16)\,(1.16204795703345\ldots)
+ =1.216078872966\ldots >28/27 .
+\]
+The strict inequality follows from the rational bound in the preceding proof and \(\log(27/16)>1/2\). In particular the TT contact is strictly positive for all sufficiently large \(X\); all massive spin-zero residues have the positive representation above.
+
+For a fixed smooth closed four-dimensional Euclidean spin geometry, the **whole relative one-loop action on that prescribed background** converges to \(-b\int\sqrt g\,R\). Here is the control on nonlinear terms. Split the proper-time integral at any fixed small \(t_0>0\). Because the number of operators is fixed, their curvature couplings remain bounded, and their mass-squared shifts are at least \(X-\sigma\sqrt X\), the long-time part is exponentially small. For the short-time integral write the heat trace of each massless operator as \((4\pi t)^{-2}(a_0+t a_1+t^2 a_2+O_g(t^3))\); the remainder is uniform in this bounded family of couplings on the fixed smooth geometry. Its integrated contribution is \(O_g(1/X)\). Each primary or spectator zero-point multiplet cancels its relative volume term. The \(a_1\) contribution is the displayed Einstein coefficient. The signed primary \(a_2\) term is proportional to \(\log(1-\sigma^2/X)=O(1/X)\). At every spectator mass the spin and multiplicities are fixed, and the integrated change in \(a_2\) is linear in the signed means and squares, hence \(O_g(1/X)\). Their total mass-independent logarithmic divergence cancels by the exact zero sums. The remaining factors \(\log(x/X)=\log y\) are bounded. This proves the assertion, with an error \(O_g(1/X)\) in the action. Compactness, smoothness, prescribed metric and matched boundary conditions are substantive restrictions. The calculation supplies neither a quantum measure over metrics nor an identification of a metric operator inside the autonomous vacuum dynamics.
+
+## 11. Absolute metric forces in one matter setting
+
+### A scale and shape susceptibility
+
+Use one copy of the minimally coupled stable split vacuum specified in the [scalar, Dirac and Proca calculation](FOUR_SPIN_CROSSED_EXCHANGE_KINETIC.md). Its cosmological heat weights cancel mode by mode, its two divergent Ricci moments vanish, and its finite Ricci coefficient is \(b_{\min}>0\). At fixed squared masses \(X-\sigma\sqrt X,X,X+\sigma\sqrt X\), a covariant ultraviolet regulator leaves local terms proportional to integrated \(C^2,R^2,E_4\), where \(C\) is the Weyl tensor and \(E_4\) the Euler density. The coefficients depend on the regulator and curvature-scale matching. Their integrated values in four dimensions are invariant under constant changes of metric scale. Consequently the **absolute** source functional has the finite response
+\[
+ {\cal P}(g)=\left.\tfrac12\partial_\tau
+      \Gamma_{\rm abs}[e^{2\tau}g]\right|_{\tau=0},\qquad
+ \delta_h {\cal P}(g)=-b_{\min}\,\delta_h\int\sqrt g R
+     +O_g(X^{-1}).
+\]
+Here the test metric is smooth, closed and Euclidean, and \(h\) is any smooth shape variation in a bounded smooth family. Taking the uniform scale derivative of a volume term would give twice that term; the stated field content cancels the volume term. An independently added finite bare Einstein term would add its coefficient to the answer. The remainder bound follows by integrating the heat expansion after its first three terms, with the same metric derivatives. Each heavy mass is bounded below by \(X-\sigma\sqrt X\), and each differentiated integrated remainder divided by proper time is \(O_g(1)\) near zero. All curvature-squared contributions drop out, including their finite mass logarithms. A covariant regulator removed before the heavy limit or a jointly controlled cutoff is required. A cutoff tied to a fixed set of coordinate momenta can break the metric Ward identity.
+
+The susceptibility uses the integrated stress trace and its metric variation in one setting. The latter includes the explicit variation of the trace insertion. On an ultrastatic product with time circumference \(T\), sending \(T\) to infinity turns it into a ground-state measurement: \({\cal P}/T=(1+D_{\rm space})E_0/2\), with \(D_{\rm space}\) a uniform spatial scale derivative. The mixed response gives the static shape derivatives of this expression in the same vacuum. For the ordinary first variation \(\delta_h\Gamma\), the curvature-squared ambiguity also disappears on every Einstein background. The Euler variation vanishes, the Weyl-squared variation is proportional to the Bach tensor, and the \(R^2\) variation vanishes at constant \(R\) and \(\mathrm{Ric}=Rg/4\). Away from this class, an unprojected absolute force retains a curvature-squared dependence. The positive matter stress spectrum in the ultraviolet remains present.
+
+There are two spectral checks. On \(S^2(a)\times S^2(l)\), \(\int R\,dV=32\pi^2(a^2+l^2)\). For the variation \(a\partial_a\), the coefficient of the logarithmic proper-time cutoff in the ordinary force is \(8(a^2/l^2-l^2/a^2)/3\); the scale-shape response has zero logarithmic coefficient. This follows from \(C^2=R^2/3\) on the product and the absolute curvature-squared heat coefficient in the linked calculation. The checker builds the scalar and Dirac heat sums directly from \(\ell(\ell+1)/a^2\) with multiplicity \(2\ell+1\), and \(n^2/a^2\) with multiplicity \(4n\). The one-form trace on each sphere is twice the scalar trace with its zero mode removed. At \(a=2,l=3\), the mixed force divided by its Einstein prediction is \(1.002899,1.000665,1.000104\) for \(X=20,80,320\) and \(\sigma=1\). The independently summed ultrastatic cylinder \(\mathbb R_{\rm time}\times S^2(2)\times S^1(3)\), with common periodic spatial conditions, gives \(0.999094,0.999727,0.999877\) for the spatial-circle strain. [Absolute heat and ground-energy test](scripts/tensor_absolute_vacuum_force.py)
+
+### A holonomy selected by one passive matter vacuum
+
+A finite internal ring gives an additional curvature coupling that is measurable even if one allows a finite, holonomy-independent Einstein contact. Take \(K\ge3\) sites and a unitary nearest-neighbor translation whose product around the ring is \(e^{i\theta}\). The bosonic mass matrix is a positive nearest-neighbor covariant Laplacian plus \(M^2>0\). Its squared masses are
+\[
+ x_n(\theta)=M^2+2v\big[1-\cos((2\pi n+\theta)/K)\big],
+ \quad n=0,\ldots,K-1,\qquad v>0 .
+\]
+For a local fermion realization use a chiral mass hopping \(m_0-m_1UT\), with \(m_0-m_1=M,\ m_0m_1=v\); its squared singular values are exactly \(x_n(\theta)\). Two complex scalars provide four real scalar components per mode. A charge-conjugate duplicate can be taken to cancel any parity-odd phase of chiral rephasings; all formulas below are per original copy. The U(1) bundle here is an additional microscopic assumption. Finite induced Einstein coefficients from physically gapped towers have a related continuum Kaluza–Klein precedent. [Kehagias, Partouche and de Vaulchier](https://arxiv.org/abs/1912.09939)
+
+At the same operating point put four minimally coupled scalars and one Dirac at twist \(\theta\), and another four scalar/Dirac multiplet at twist \(\theta+\pi\) with scalar coupling \(\xi=1/2\). Their Ricci heat weights are \(+6,-6\). Each multiplet has zero flat vacuum energy mode by mode. The two Ricci ultraviolet moments cancel because both towers have the same number of modes and same sum of squared masses. Their finite Einstein contribution is
+\[
+ b(\theta)=\frac1{32\pi^2}\sum_{n=0}^{K-1}
+       [x_n(\theta)\log x_n(\theta)-x_n(\theta+\pi)\log x_n(\theta+\pi)].
+\]
+Both towers exist simultaneously. The opposite heat weights arise from scalar curvature couplings in the real determinant of physical positive-mass fields. Let \(r=2v/(M^2+2v+\sqrt{M^4+4M^2v})\). The complex Fourier coefficient of \(x\log x\) as a function of lattice momentum at \(j\ge2\) is
+\[
+ u_j=\frac{v r^{j-1}}{j}\left(\frac1{j-1}-\frac{r^2}{j+1}\right)>0.
+\]
+It follows by expanding \(\log(1-2r\cos p+r^2)\). The discrete mode sum selects multiples of \(K\), and the half twist selects odd winding,
+\[
+ b(\theta)=\frac{4K}{32\pi^2}
+       \sum_{\ell\ge1,\ \ell\ {\rm odd}} u_{\ell K}\cos(\ell\theta).
+\]
+Thus \(b(0)>0\) and \(b''(0)<0\). These statements concern the induced contribution; a chosen bare Einstein contact shifts only its constant Fourier component. A gauge-invariant counterterm supported on a contractible proper subset of the internal ring is independent of a flat constant holonomy. This protection assumes the given microscopic gauge locality and excludes an independently supplied Wilson loop wrapping the ring.
+
+The same vacuum can select the operating holonomy. Add four charged conformal scalars, \(\xi=1/6\), at twist \(\theta\), together with one neutral Dirac at twist zero and a further neutral four-scalar/Dirac multiplet with \(\xi=1/3\) at the same untwisted masses. The latter has Ricci heat weight \(-2\), canceling the neutral Dirac weight \(+2\) mode by mode. The charged scalars have zero Ricci weight. At \(\theta=0\) all selector vacuum energies cancel as well. The exact flat selector potential per four-volume is
+\[
+ V(\theta)=\frac{K}{4\pi^2}\sum_{\ell\ge1}(1-\cos\ell\theta)
+ \int_0^\infty \frac{dt}{t^3}\,
+    e^{-(M^2+2v)t}\,I_{\ell K}(2vt).
+\]
+It follows by summing the heat trace around the ring using the Fourier series of \(e^{2vt\cos p}\). Each coefficient is strictly positive. Absolute convergence near \(t=0\) follows from \(I_K(2vt)=O(t^K)\); the positive gap controls the large-\(t\) tail. The unique minimum modulo \(2\pi\) is \(\theta=0\), with \(V(0)=0\) and \(V''(0)>0\). The curvature dependence of the **static restoring coefficient** there is \(V''(0)-b''(0)R+O(R^2,\nabla^2R)\) at leading curvature order. In particular a finite holonomy-independent Einstein contact cannot change this mixed observable. Conversion into an oscillation frequency requires the holonomy's own kinetic normalization.
+
+At finite spatial volume and finite matter regulator, a quantum ring holonomy with kinetic operator \(-\partial_\theta^2/(2I)\) has a controlled heavy-inertia limit whenever its regulated matter ground is smooth, uniformly gapped, and has the same isolated minimum. Positivity gives \(H\ge E_{\min}+V_{\rm box}(\theta)-V_{\rm box}(0)\). A trial ground section times a packet of width \(I^{-1/4}\) gives an upper error \(O(I^{-1/2})\) by the positive second derivative and bounded local derivatives of that section. Ground weight outside any fixed arc about zero is consequently \(O(I^{-1/2})/\min_{\rm outside}(V_{\rm box}-V_{\rm box}(0))\). For a common finite cutoff on spatial momentum the sign holds before taking any continuum limit. At each spatial momentum \(p\) the physical selector zero-point energy is \(2\sum_n[\sqrt{p^2+x_n(\theta)}-\sqrt{p^2+x_n(0)}]\). The integral representation of the square root gives positive multiples of \(1-\cos(\ell\theta)\) with weights \((2K/\sqrt\pi)\int_0^\infty t^{-3/2}e^{-(p^2+M^2+2v)t}I_{\ell K}(2vt)\,dt\). The selector ground and its gap are smooth for this finite collection of massive modes. The concentration estimate therefore applies to the full coupled rotor and matter vacuum in this order of limits. A finite rotor has an additional zero-point energy. Within the adiabatic rotor Hamiltonian with the continuum potential above and exact canonical kinetic term, positivity is even more direct: in the integer-momentum basis every off-diagonal hopping coefficient from \(V\) is negative, the nearest-neighbor coefficient is nonzero, and the ground coefficients can all be chosen positive. Hence every \(\langle\cos(\ell\theta)\rangle\) is positive. This finite-inertia argument relies on the stated rotor kinetic form.
+
+For \(K=5,\ M=.7,\ v=1.2\) one finds \(b(0)=0.000249161772527\), \(-b''(0)=0.000249489983416\) and \(V(\pi)=0.000681261356515\). A 45-mode adiabatic rotor calculation yields \(\langle b\rangle/b(0)=0.509426,0.957346,0.995706\) at inertias \(10^3,10^5,10^7\). The model selects a nonzero, ultraviolet-finite curvature response from coexisting stable matter in one flat vacuum. It prescribes the common metric and permits independent purely geometric contacts. The ultraviolet curvature-squared metric divergence and the question of a microscopic graviton remain. [Mode sums, winding potential and rotor checks](scripts/tensor_absolute_vacuum_force.py)
+
+The internal ring admits a heavy limit with fixed curvature couplings and fixed induced Einstein coefficient. Set \(X=M^2\), \(v=\kappa X^{1-1/K}\) with \(K\ge3,\ \kappa>0\) fixed. Then \(r\sim v/X\); all winding harmonics of \(b\) above the first vanish and
+\[
+ b(\theta)\longrightarrow b_*\cos\theta,\qquad
+ b_*=\frac{\kappa^K}{8\pi^2(K-1)}.
+\]
+The first harmonic \(d_1\) of the selector potential has
+\[
+ \frac{d_1}{X}\longrightarrow
+ \frac{K\kappa^K}{4\pi^2 K!}\int_0^\infty u^{K-3}e^{-u}\,du
+ =\frac{2b_*}{K-2}.
+\]
+Indeed put \(u=Xt\) in the winding formula and expand the first term of \(I_K(2vu/X)\). The bound \(e^{-2y}I_n(2y)\le y^n/n!\) for \(y\ge0\) follows by the Bessel series and \(I_0(2y)\le e^{2y}\). After integration it bounds the higher \(d_\ell/X\) by \(KX(v/X)^{\ell K}/[4\pi^2(\ell K)(\ell K-1)(\ell K-2)]\), also after summation with \(\ell^2\) for the second angular derivative. Thus \(V(\theta)/X\to 2b_*(1-\cos\theta)/(K-2)\), the chosen flat branch stays energetically isolated, and the ratio of the curvature shift of its static spring to the flat spring obeys \(-b''(0)/V''(0)\sim(K-2)/(2X)\). The quantum-inertia and regulator limits still require their stated order or uniform bounds on the full rotor and matter ground.
+
+### A single-vacuum ultraviolet test for the proposed metric propagator
+
+At the selected flat holonomy the ring has \(4K\) physical four-scalar/Dirac multiplets, counting the conformal selector and its neutral Dirac together. Each scalar curvature improvement leaves the absorptive TT port unchanged. The absolute high-energy spectral density of a Frobenius-unit traceless shear therefore satisfies \(\rho_2(s)/s^2\to c_T=4K/(384\pi^2)>0\), with \(s\) timelike momentum squared. For one constituent multiplet of squared mass \(x\), the density is \(s^2(1-4x/s)_+^{3/2}/(384\pi^2)\). An absolute determinant needs curvature and curvature-squared local subtractions. These change the affine part of its shear form factor \(F_2(z)\). At Euclidean \(z>0\), the second derivative is convergent and independent of both subtractions,
+\[
+ F_2''(z)=2\int_0^\infty \frac{\rho_2(s)}{2s(s+z)^3}\,ds,\qquad
+ zF_2''(z)\longrightarrow c_T/2 .
+\]
+For each multiplet substitute \(u=s/(s+z)\); after normalization its integrand on \((0,1)\) is \(u[1-(4x/z)(1-u)/u]_+^{3/2}\), bounded by \(u\). Hence \(F_2(z)/(z\log z)\to c_T/2\) for any finite curvature-squared subtraction constant, including after choosing a positive infrared coefficient \(F_2(0)\). If the reciprocal \(G_2=1/[zF_2(z)]\) itself described a positive-metric spin-two field with its infrared massless pole, an unsubtracted positive spectral representation of its dispersive part would require \(zG_2(z)\ge 1/F_2(0)\) for every spacelike \(z>0\). The calculated reciprocal tends to zero even after multiplication by \(z\). A finite polynomial contact of the propagator cannot produce its decaying ultraviolet form while retaining that positive pole bound. Thus the positive constituent vacuum with a positive finite Einstein coefficient still fails this all-energy metric-field test. A separate completion would have to modify the proposed inverse or its interpretation as a physical helicity-two propagator.

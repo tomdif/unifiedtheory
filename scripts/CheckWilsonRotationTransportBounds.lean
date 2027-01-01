@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonRotationTransportBounds
+
+#print axioms UnifiedTheory.Audit.WilsonRotationTransportBounds.rotation_margin
+#print axioms UnifiedTheory.Audit.WilsonRotationTransportBounds.termination_margin
+#print axioms UnifiedTheory.Audit.WilsonRotationTransportBounds.inverse_weight
+#print axioms UnifiedTheory.Audit.WilsonRotationTransportBounds.resolvent_comparison
+#print axioms UnifiedTheory.Audit.WilsonRotationTransportBounds.weighted_resolvent
+#print axioms UnifiedTheory.Audit.WilsonRotationTransportBounds.rotation_young
+#print axioms UnifiedTheory.Audit.WilsonRotationTransportBounds.smoothed_charge
+#print axioms UnifiedTheory.Audit.WilsonRotationTransportBounds.price_after_smoothing
+#print axioms UnifiedTheory.Audit.WilsonRotationTransportBounds.resolvent_loss
+#print axioms UnifiedTheory.Audit.WilsonRotationTransportBounds.leading_factor

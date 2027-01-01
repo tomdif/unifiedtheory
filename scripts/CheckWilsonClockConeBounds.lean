@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonClockConeBounds
+
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.slit_conversion
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.chord_conversion
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.complex_cost
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.cone_radius
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.one_coordinate_step
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.inverse_coordinate_step
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.increasing_order
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.two_steps_loss
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.lower_edge_comparison
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.well_real
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.well_boundary
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.well_high
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.well_product
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.well_chord_gain
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.well_gap
+#print axioms UnifiedTheory.Audit.WilsonClockConeBounds.double_phase

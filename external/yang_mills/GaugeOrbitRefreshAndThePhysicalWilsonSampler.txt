@@ -1,0 +1,123 @@
+Gauge-orbit refresh and the physical Wilson sampler
+19 November 2026. Exact finite-regulator statements; physical gap open.
+
+Question. Can free gauge-orbit updates remove the slow modes obstructing
+a weak-coupling Wilson sampler estimate, while retaining its implication
+for physical heat? They can remove gauge redundancy exactly. For the
+usual gauge-equivariant updates their action on the physical sector is
+unchanged, even if a gauge is chosen adaptively before each update.
+A relative spatial-frame move in a fixed temporal environment is a
+different operation and is not a free symmetry of the path law.
+
+1. The actual invariant law and its conditional updates
+
+Use either a finite original Wilson path with invariant endpoint weights,
+the stationary Wilson cut law pi=h^2 Haar, or a pinned region with gauge
+transformations restricted to vertices whose transformations preserve
+the prescribed boundary. Let G be this compact gauge group and P its
+Haar-averaging orthogonal projection on L2 of the actual law. True
+Perron weights are gauge invariant. Fixed-boundary interior changes
+preserve the original action and Haar measure exactly.
+
+For a geometrically specified set B of links, its exact Gibbs conditional
+expectation E_B commutes with every gauge action U_g. Indeed the gauge
+map sends the sigma field of the complementary links to itself and
+preserves the joint law. Equivalently change variables in the original
+conditional Haar integral, retaining its denominator. Hence
+
+             E_B U_g=U_g E_B,             E_B P=P E_B.             (1)
+
+This applies to a block, a link color, and any fixed mixture of these
+updates. It also applies to the cut operator obtained by making the
+actual spacetime-conditional color refresh and then forgetting the
+auxiliary history. More explicitly that operator is an average of
+J* E_B J, where J embeds a cut function in the stationary path space;
+the embedding intertwines the cut gauge action with the corresponding
+full spacetime gauge change. No reference vacuum is used.
+
+2. Exact effect of orbit updates on the sampler spectrum
+
+Let S be such a reversible sampler, L=I-S, and H_phys=Ran P. For
+example a random exact heat-bath update is a positive contraction.
+Since [L,P]=0, adding full gauge refresh at rate kappa gives
+
+ L+kappa(I-P) = L_phys direct-sum (L_nonphys+kappa I).              (2)
+
+Every physical eigenvalue and physical quadratic form is unchanged.
+The full gap is the minimum of the physical gap and kappa plus the
+bottom of the nonphysical spectrum. This formula can eliminate an
+irrelevant gauge-direction bottleneck, but cannot raise the physical
+gap even infinitesimally.
+
+In discrete time a mixture (S+kappa P)/(1+kappa) restricts on the
+physical sector to (S+kappa I)/(1+kappa): its physical gap is merely
+divided by 1+kappa when each mixture attempt counts as one step.
+If a complete gauge refresh is performed after each S step, the
+operator is SP=PS. It is zero on the nonphysical sector and EXACTLY
+S on the physical sector. Thus free gauge averaging already gives the
+best possible removal of pure gauge modes with this update schedule.
+
+For a collection of local vertex-gauge refreshes the same conclusion
+about physical forms holds, since each such refresh fixes every physical
+function. Genuine gauge transformations between a prescribed sequence
+of equivariant heat-bath blocks leave every physical transition unchanged.
+In fact for bounded continuous physical f, E_B f is physical, so pointwise
+
+                   (E_B f)(g(U) U)=(E_B f)(U)                     (3)
+
+for ANY measurable state-dependent choice g(U) in the allowed gauge
+group. These tests determine the physical quotient kernel; the resulting
+operator identity extends to L2. One may gauge back afterward without
+changing f. Thus choosing
+a favorable gauge before an exact update of the SAME block does not
+improve its physical kernel. A different, state-dependent choice of
+blocks or a different proposal is new dynamical content and is not
+covered by this identity.
+
+3. Relative spatial frames with temporal connectors held fixed
+
+On the full stationary path, transform ONLY the spatial links incident
+to a vertex of one interior time cut as by a gauge element q. Leave
+the incoming and outgoing temporal connectors fixed. Spatial plaquette
+traces are unchanged, but this is not a spacetime gauge transformation:
+the adjacent electric plaquettes change. There are six affected spatial
+links and two temporal plaquettes per link on a nondegenerate cubic
+lattice. Unit quaternion multiplication and the trace Lipschitz bound
+give the exact uniform price estimate
+
+             |Delta(b S)| <=12 b |q-1| <=24 b.                    (4)
+
+An actual reversible Metropolis implementation therefore has acceptance
+at least exp(-24b), not an unpriced symmetry assertion. This is only
+a guaranteed lower bound; it does not assert that typical acceptance
+is so small. Transforming the temporal connectors as well restores a
+true gauge move, bringing the operation back under (1)-(3).
+
+There is another exact limitation even for this nonfree spatial-only
+move. Each physical cut observable g(X_t) is invariant under arbitrary
+spatial gauge transformations of that cut. Thus every additive physical
+test F_L=sum_t g(X_t)/sqrt(L) is pointwise unchanged by this move.
+If the move is implemented by an invariant reversible path kernel A,
+
+                         <F_L,(I-A)F_L>=0.                       (5)
+
+Adding these relative-frame updates may accelerate other functions,
+but it contributes no direct Dirichlet numerator on the additive tests
+used in ParityResamplingAtSquaredPhysicalScale.txt and
+TwoNeighborRegressionForActualWilsonColorRefresh.txt. A global lower
+bound for an augmented sampler would still imply the physical gap
+through those unchanged tests; no such lower bound follows from the
+new moves alone. Unlike (2), (5) does not assert that the full physical
+path spectrum is unchanged for a relative-frame move.
+
+4. What a block comparison still has to change
+
+All results above hold for every finite b, including weak coupling,
+with the actual endpoint weights and the appropriate boundary gauge
+group. They separate a removable gauge redundancy from slow neutral
+fluctuations of the original law. A useful block or RG comparison must
+control those neutral fluctuations, or alter their genuine conditional
+update, rather than just choosing another representative on each gauge
+orbit. The correct source-relative a and a^2 scales remain those in
+the cited two-neighbor and temporal-susceptibility estimates. No pinned
+physical-gap improvement or continuum mass gap is asserted here.

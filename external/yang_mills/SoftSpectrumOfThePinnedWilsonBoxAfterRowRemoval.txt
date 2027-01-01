@@ -1,0 +1,219 @@
+19 November 2026. Slow spectrum of the pinned Wilson box after row removal
+
+1. The ordinary and modified local gaps
+
+Fix all exterior links of the positive-root L^4 box of the homogeneous
+SU(2) Wilson law, b>=1. Use the notation of
+RemovingOpenWilsonRowsFromThePhysicalBoxTest.txt. Thus h_i=I-E_i is a true
+single-link conditional fluctuation, w_i is the tent rate, Df has components
+sqrt(w_i) h_i f, and B=D*D. R is exactly the componentwise many-segment
+projection of that note, with threshold theta and its choice of segment
+length ell=ceil(K_theta(1+b)). Let delta be the ordinary positive pinned
+gap and delta_rem the largest constant for which
+
+          ||B f||^2 >= delta_rem ||(I-R)Df||^2.                       (1)
+
+Use either all functions or the interior-gauge-invariant Hilbert space,
+consistently for both tests. Constants are omitted in taking the gap.
+At fixed b,L the density is bounded above and below relative to product
+Haar, hence the ordinary gap is positive, by variance comparison and
+the product Poincare inequality. No uniform lower bound is used here.
+
+There exist positive constants C,c, depending only on theta, such that,
+for every pin configuration with delta<=1/L and epsilon<1,
+
+           delta <= delta_rem <= delta/(1-epsilon),
+           epsilon = C exp[-c L/(1+b)].                              (2)
+
+In particular, along L~R_phys/a, b=O(log(1/a)), omitting these rows
+cannot change the limiting scaled box-gap margin at 5/4. If delta>1/L
+the ordinary gap already exceeds this threshold for large L. Equation
+(2) also applies to a sequence approaching the essential infimum on any
+specified set of pins when the scaled infimum stays bounded. Reflection
+of a box gives the same statement by unitary equivalence.
+
+2. An energy estimate for an entire spectral interval
+
+Put K=LB=sum_i r_i h_i, r_i=Lw_i>=1, and write E(g)=<g,Kg>.
+The cofacial neighborhood, including the link itself, has size d<=19.
+The roots of cofacial links differ by at most one in the maximum norm,
+so that r_i<=2 r_j on neighbors. Use d=19, eta=1/(8 sqrt(d)) and
+u=log(1+eta)/d as in the original row estimate. Choose ANY set C of
+mutually noncofacial links and write X=sum_(j in C)h_j. For each i
+let X_i be the sum in its closed neighborhood and J_i=1_(X_i>0).
+Commutativity in C, the rate comparison and counting neighbors give
+
+     X<=K,       sum_i r_i J_i <= sum_i r_i X_i <= 2d K.
+
+For 0<=t<=u conjugation of h_i by exp(tX) only uses X_i. Both
+exp(+-tX_i)-I have norm <=eta on J_i and vanish on its complement.
+Expanding the two cross terms and the remaining quadratic error gives
+
+ |Re <g,e^(tX) K e^(-tX) g> - E(g)|
+           <= (2 eta sqrt(2d)+2d eta^2) E(g) < E(g)/2.              (3)
+
+On the spectral subspace 0<K<=Lambda define
+F(t)=sup E(exp(tX)g)/E(g) over its nonzero vectors. It is finite on
+this fixed fiber by its positive gap. The empty subspace needs no
+estimate. Applying (3) with the transformed g bounds its numerator
+by 2 Re <g,exp(2tX) K g>. The latter pairing before the factor 2
+equals E(g) plus the integral from 0 to t of
+2 Re <sqrt(X) exp(sX)g,sqrt(X) exp(sX)K g>. Since X<=K, K preserves
+the band and E(Kg)<=Lambda^2 E(g), the absolute integrand is at most
+2 Lambda F(s) E(g). Gronwall gives
+
+      E(exp(tX)g) <= 2 exp(4t Lambda) E(g),    0<=t<=u.            (4)
+
+Also ||exp(tX)g||^2 <= ||g||^2+
+2 int_0^t E(exp(sX)g)ds <= exp(4t Lambda)||g||^2.
+For each i the conjugated h_i has norm on a vector v at most
+exp(ud)(||h_i v||+eta||J_i v||). Apply this with v=exp(uX)g,
+sum squares with weights r_i and use (4). This proves
+
+   sum_i r_i||exp(uX)h_i g||^2 <= C exp(4u Lambda) E(g).            (5)
+
+Constants here are independent of the pins, volume, dimension of the
+spectral band and its lower endpoint. The proof applies to coherent
+superpositions in the band. It requires no basis of eigenfunctions.
+
+For link i there are at least L/ell-3 full segments in its axial row
+excluding i. On the fixed conditional fiber their projections obey
+the mask bound (3) of RemovingOpenWilsonRowsFromThePhysicalBoxTest.txt,
+with the same u. Extend their commuting sum of h_j to the whole row
+color, and apply (5). Summing separately in the eight proper colors
+and dividing by L gives, on the pinned band 0<B<=Lambda/L,
+
+          ||R Dg||^2 <= C exp[-c L/(1+b)+4u Lambda] ||Dg||^2.       (6)
+
+The lower comparison in (2) follows from B^2>=delta B. For the upper
+comparison take a unit vector spectrally supported in
+[delta,delta+z] in the test space. Such vectors exist for every z>0.
+Then ||Bg||^2<= (delta+z)||Dg||^2 and (6) bounds the denominator
+in (1) from below with Lambda=L(delta+z). Send z to zero at fixed
+b,L and absorb exp(4u) in C. This also covers continuous spectrum.
+
+3. A positive relaxation bound on all joint axial row readings
+
+Partition the free links into n link-disjoint straight segments of
+length at least s, along any of the four axes, or omit some links.
+Write W_j for their ordered products, nu for product group Haar and
+pi for the pinned law. No selected pair on ONE straight segment
+shares a plaquette. Given every link off that segment its links are
+independent translated SU(2) central tilts with concentration <=6b.
+The one-link multiplier at nonzero degree k is <=exp[-c k/(1+b)].
+The elementary convolution proof is in section 5 of
+CurvatureOfPinnedWilsonBoxesUnderSlowRefreshModes.txt. Summing the
+Fourier dimensions gives row-product density between 1-e and 1+e,
+e=C exp[-c s/(1+b)], for sufficiently large s/(1+b). Conditioning
+on previously revealed segment products preserves this pointwise
+density bound. Thus the joint pushforward density lies between
+(1-e)^n and (1+e)^n. The result requires no independence between
+rows. Assume n e<=1/4 below and lower c if needed.
+
+For any square-integrable function f of the entire array, put
+v_j=sum_(i in segment j)w_i. Then
+
+    <f,Bf> >= [c/(1+b)] min_j(v_j) Var_pi(f).                       (7)
+
+Indeed freeze everything off segment j. For a link i on it, consider
+the conditional variance over q_i of f(...,A q_i D,...). At least one
+of the pieces A,D contains (s-1)/2 links. Its independent product
+density is >=1/2 for s/(1+b) sufficiently large. The variance is
+nonnegative, so integration of that piece can be bounded from below
+by half its Haar integral. For one Haar factor this integral equals
+the Haar squared norm of the single-argument function minus the
+Haar squared norm after convolution with the q_i law (up to unitary
+translations). Every nonconstant degree gets multiplier of modulus
+<=exp[-c/(1+b)]. The difference is therefore >=c/(1+b) times the
+squared Haar norm of the function with its j-th Haar average
+removed. The remaining arguments only use off-segment links. Their
+joint density lower bound transfers the result to product Haar.
+Sum over i,j and apply the variance inequality for independent Haar
+arguments, then compare total variances using the joint density upper
+bound. This proves (7), also for unbounded L^2 readings by density.
+
+For the full axial rows n=4L^3, s=L, min_j v_j>=1. At fixed physical
+side their entire joint algebra therefore has Rayleigh quotient at
+least c/(1+b), which is much greater than L^(-2). In particular the
+mesoscopic open-line trial from AnOpenWilsonLineBelowTheReflectedBoxThreshold.txt
+cannot keep its small quotient on physical-size boxes. The compression
+estimate (7) by itself does not control the spectral projection of f.
+
+4. What an actual low-band vector can detect through these products
+
+In the unwrapped box select each direction-mu link rooted at x with
+sum_k x_k = 2(mu-1) mod 8. Call the retained-for-resampling set C,
+restricting it to the observed segments. No elementary face contains
+two such links. Opposite parallel edges have root sums differing by
+one, and perpendicular edge root sums differ by at most one while
+their required residues are separated by at least two. Each segment
+contributes at least floor(s/8) marks. Let Y be every link other than
+the marks, Q=E[.|Y] and P=E[.|Y, W_1,...,W_n]. These are orthogonal
+projections under the true pinned Gibbs law.
+
+                         ||(P-Q) exp(-uX)|| <= C exp[-c s/(1+b)].    (8)
+
+Here X sums the h_i for these marks. The bound is independent of n.
+Given Y the marked links are independent, including between segments.
+On each segment decompose the product-measurable space into constants
+and its orthogonal complement in the TRUE conditional product marginal.
+For a vector g in this complement its Haar mean has absolute value
+<=C exp[-c s/(1+b)]||g||, by the Fourier density bound and equivalence
+of its conditional norm and the Haar norm. To bound ||exp(-u X_j)g||^2,
+expand exp(-2u X_j) as the average of products of conditional
+integrations, independently selecting marks with probability 1-e^(-2u).
+Conditional on the other marks, integrating k marks makes W_j have
+density within C exp[-c k/(1+b)] of Haar for k>=C_0(1+b).
+Cauchy-Schwarz in this conditional measure bounds the squared mean of
+the Haar-centered part by the squared density error times a constant
+times its conditional squared norm. Average the binomial mask and
+use contraction on small k. This gives a squared smoothing norm
+<=C exp[-c s/(1+b)] on the true-centered factor.
+
+The semigroup on each fiber preserves BOTH constants and their
+orthogonal complement in the full marked-coordinate Hilbert space.
+Consequently the images of distinct tensor patterns of centered
+segments remain orthogonal, even though an image need no longer be
+a product reading. Every nonconstant pattern pays the single-segment
+bound on at least one segment. There is no sum over patterns in the
+operator norm. Tensorization, the adjoint, and integration in Y prove
+(8), with constants adjusted after taking square roots. Pairing (8)
+with (4) and its norm bound gives
+
+       ||(P-Q) 1_(0,Lambda/L](B)|| <= C exp[-c s/(1+b)+2u Lambda].  (9)
+
+Thus even access to the complete retained configuration leaves little
+additional low-band information in these products. If using ONLY
+the array W rather than (Y,W), its conditional joint density given Y
+is a product, with deviation <=C n exp[-c s/(1+b)] when this last
+quantity is small. Subtract its product-Haar mean, and bound Qf by
+that deviation times its true L^2 norm uniformly in Y. For the actual
+centered f this proves
+
+   ||1_(0,Lambda/L](B) f(W)|| <= C(n+exp(2u Lambda))
+                                   exp[-c s/(1+b)] ||f(W)||.         (10)
+
+For s of order (1+b)(log L)^2 the physical segment length tends to
+zero and the right side is smaller than every power of 1/L at fixed
+Lambda. The separate physical-transfer bound on bare graph readings
+was already obtained in ParallelWilsonHolonomiesAndLowEnergyWeight.txt.
+
+5. A one-plaquette limit on extending the argument
+
+Allow two almost identical paths. For a row U=A q_e D replace q_e
+by its three-link plaquette staple S_e, giving U'=A S_e D. The real
+part of U(U')^(-1) is exactly Re(q_e S_e^(-1)). Use a color consisting
+of full rows in this direction of one transverse parity. The staple
+lies in its complement Y. Conditional on Y, the centered difference
+of this real part from its Y-mean has strictly positive variance,
+depends on one color link alone, and is an exact eigenvector of X
+of eigenvalue one. Its squared smoothing factor is exp(-2u) for all
+L. This shows exactly why bringing in a detour to observe the local
+curvature evades the long-product suppression. It supplies no slow
+eigenvector of the weighted Wilson generator B.
+
+The open physical-size input to the reflected-box approach is a
+uniform L^2 delta>5/4 by a fixed margin in the required gauge sector
+and boundary regime. The estimates above control specific directions
+and constrain how a failure could occur. They leave the possible slow
+microscopic, gauge-invariant fluctuations of the full box uncontrolled.

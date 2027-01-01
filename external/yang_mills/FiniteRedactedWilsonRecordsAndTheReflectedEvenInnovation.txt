@@ -1,0 +1,153 @@
+Finite redacted Wilson records and the time-even endpoint innovation
+
+Use the actual stationary finite-volume SU(2) Wilson path measure and
+its Perron transfer M=exp(-aH). At a separated set of spatial worldlines,
+the one-tick sparse-pin innovation can be computed, to relative error
+smaller than any mesh power, using only a physically vanishing time
+window. No entire temporal wall is revealed. Forgetting the orientation
+of this finite window then gives an exact positive lower bound on every
+genuine projected state of specified positive energy. We identify the
+part of this lower bound contributed solely by the forgotten time label.
+
+1. Observations on a finite window
+
+Choose a worldline family of size m with no common spatial action
+plaquette. At the central cuts 0 and 1 consider the symmetric finite
+time window [-W,1+W], W>=4. The oriented record Y consists of the
+undeleted spatial and temporal links in that window and the masked
+hidden spins at both endpoints of every failed good-bond test internal
+to the window. Use exactly the spatial-staple and 10-degree alignment
+test in ExponentialTemporalScreeningOfAConditionedWilsonLink.txt. The
+mask is a function of the retained variables, and selecting both
+endpoints makes the rule symmetric in time. At the window's two
+outside slices hide the remaining worldline spins, just as at all
+other slices: observing their entire values would give a stronger
+record. If a boundary spin was selected as a pin it is already known.
+Write Y_inf for the same sparse-pin record over infinite time.
+
+For any fixed Y, temporarily specify arbitrary compatible values w of
+the omitted spins on the two outside slices. Given Y,w, the conditional
+law P_w of the central pair of hidden endpoint vectors is the product
+of the individual Wilson line laws. In fact the spatial action does
+not link distinct members of the separated family. A fixed retained
+history supplies the temporal transports, fixed walls split off the
+outside of the original Markov path, and all recorded internal pins
+are consistently held fixed. Integrating w under its actual conditional
+law gives P_Y. This integration does not assume independence of the
+wall values or their actual Perron weights.
+
+For a single column compare two choices of w. On each temporal side
+either a pin interrupts the path to its outside wall, in which case
+that input has no effect, or a freely connected good run reaches the
+edge of the window. In the latter case the incoming positive messages
+at the central pair from any two wall values have log-ratio oscillation
+at most C beta rho_0^(W-O(1)), with rho_0=0.64, by the good-run
+diameter estimate in the cited note, sections 1-2. A pin on the
+central pair is itself a fixed value; the same reasoning applies to
+any remaining free endpoint. A fully pinned coordinate has identical
+point-mass law at every w. After multiplying the two end messages and
+normalizing, the single-column central densities at w,w' have ratio
+in [exp(-delta),exp(delta)] with delta=C beta rho_0^(W-O(1)).
+The O(1) allows a fixed number of endpoint bonds and is independent
+of m,N,W or the shape of the observed data.
+
+2. Uniform variance comparison without a bounded-source assumption
+
+Take W with delta<=1 and put eta=exp(C m delta^2)-1. For any two
+wall choices, chi-squared divergence of their product central laws
+is at most eta. Indeed for each column the density ratio has mean
+one under the denominator and squared deviation at most
+(exp(delta)-1)^2. The chi-squared divergence plus one multiplies
+across independent columns. The same estimate holds for P_w relative
+to the actual joint-wall mixture P_Y: integrate the individual
+bounds using convexity in the denominator of integral p^2/q. By
+Schwarz on the centered f, for any possibly unbounded L2 endpoint
+test one obtains
+
+     |E_(P_w) f-E_(P_Y) f|^2<=eta Var_(P_Y)(f).                   (1)
+
+This applies to either endpoint or to a test of the pair. It also
+applies to any mixture over wall values. Further conditioning on the
+rest of Y_inf, at fixed Y, only chooses another such mixing measure:
+given the complete wall and the oriented finite record, observations
+strictly outside are independent of the central pair. At the two
+joining slices Y_inf may reveal a spin due to a failed outside bond;
+its value is part of the specified complete wall. Thus if I_Y(f) is
+the average of the two integrated endpoint variances given Y, and
+I_inf the corresponding value for Y_inf, variance decomposition gives
+
+             (1-eta) I_Y(f)<=I_inf(f)<=I_Y(f).                     (2)
+
+This is relative to the innovation itself. It applies in particular
+to all normalized projected states, even with uncontrolled sup norms.
+
+For each w the true conditional L2 maximal correlation of the central
+endpoints is at most q=0.361915 (rounded upward) by the good-half-run
+and component tensorization proof in OneTickWilsonScreeningWithSparseObservedSpins.txt.
+It allows arbitrary fixed end walls. Hence for different endpoint
+functions f,g,
+
+ E_(P_w)|f(X_0)-g(X_1)|^2 >= (1-q)[Var_(P_w) f+Var_(P_w) g].
+
+Average over w using (1) and total variance. At fixed Y this gives
+the same inequality with P_Y and with coefficient
+alpha=(1-q)(1-eta), when eta<1. Applying it to arbitrarily phased,
+centered unit-variance f,g shows the conditional L2 maximal
+correlation at fixed Y is <=r=1-alpha. The original statement for
+noncentered functions also retains the nonnegative squared difference
+of their P_Y means after this correlation bound is obtained.
+At m=O(N^3), beta=O(log N), W=ceil(A_p log N) makes eta<=N^(-p)
+for any fixed requested p, by choosing A_p sufficiently large. The
+physical window width O(a log N) vanishes at fixed physical spatial
+period. Uniformity holds for every realized finite record, with
+outside singularities or correlations already integrated as above.
+
+3. Removing orientation and resolving the compressed temporal mode
+
+For a fixed spatial slice function f of the full gauge field, including
+any complex square-integrable function in the actual physical energy
+band, abbreviate f_j=f(X_j). Write U=(f_0+f_1)/2, V=(f_0-f_1)/2
+and D=<f,(I-M)f>=2 E|V|^2. Let Z be the finite record Y with its
+time orientation forgotten: record the unordered orbit of Y under
+reflection t->1-t, using inverses on the reversed temporal links.
+No spatial coordinates are moved. The stationary original law is
+invariant under this reflection, which exchanges f_0,f_1, preserves
+U and negates V. Conditional expectation of U given Y is hence a
+function of Z, while E[V|Z]=0. The Pythagorean identity for the two
+endpoint variances yields, exactly,
+
+       I_Z(f) = D/2 + E Var(U|Y)
+              = I_Y(f) + E|E[V|Y]|^2.                             (3)
+
+From the conditional maximal correlation given Y,
+
+ (1-r) I_Y(f)/2 <= E Var(U|Y) <= (1+r) I_Y(f)/2.                 (4)
+
+The Dirichlet decomposition also gives
+D>=alpha I_Y(f)+2 E|E[V|Y]|^2. Consequently
+
+           D/2 <= I_Z(f) <= D/alpha.                               (5)
+
+For every actual H eigenstate of energy E and norm one this gives a
+lower bound (1-exp(-aE))/2 and upper bound (1-exp(-aE))/alpha.
+For any vector in the H spectral subspace [E_0,Lambda] the bounds
+are, respectively, (1-exp(-aE_0))||f||^2/2 and
+(1-exp(-a Lambda))||f||^2/alpha. The lower bound is positive when
+the input energy is bounded away from zero and uses the regulator's
+actual Markov spectrum without modeling a Gaussian surrogate. The
+term D/2 alone is supplied by the erased orientation and can go to
+zero with E_0. The remaining uncertainty is precisely that of the
+symmetric mode U in (3). No positive energy-independent bound on
+that mode in the zero-threshold sector follows.
+
+More generally, for a prescribed finite-dimensional physical slice
+subspace choose a basis f_j there. The finite list of complex
+numbers E[(f_j(X_0)+f_j(X_1))/2 |Y] is a function of Z and is a
+sufficient compressed record for (3) simultaneously on that entire
+subspace: U's projection is retained, and V has zero conditional mean
+by time reflection. The same proof works for any smaller assemblage
+of tests whose common symmetric conditional means one retains. Every
+bounded-energy spectral subspace has finite rank at a fixed compact
+regulator. This exact mathematical compression can depend on unknown
+conditional expectations and unknown spectral vectors. It is not an
+independent method for calculating the missing common-mode variance.

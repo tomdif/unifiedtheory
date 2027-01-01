@@ -1,0 +1,202 @@
+A single spatial shift of the original Wilson thermal boundary
+
+Analytical note, 17 November 2026. Assume the source convergence and
+relativistic reconstruction of ym-20261028 at revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98. A positive exponential
+rate for the observable below would prove a mass gap. No such rate
+has been obtained for the original four-dimensional Yang--Mills law.
+
+1. Two unmarked partition functions on one spatial geometry
+
+Fix once and for all an aligned nonzero physical displacement L e1.
+For instance take L from the nested physical translation grids
+in SwarmJointCoarseSourceLimits.txt, section 2. It must stay fixed
+as the mesh decreases and the original isotropic physical period P
+increases. At each sufficiently fine regulator let K be the
+positive self-adjoint Wilson transfer, n=P/a an even integer and
+U the unitary spatial translation by L on the gauge-invariant slice.
+Uniform couplings and spatial periodicity give UK=KU exactly. Put
+
+   Z=Tr K^n,      R=Tr(K^n U)/Z,        D=1-R.                   (1)
+
+The numerator is the original positive Wilson partition integral
+with the last temporal identification translated by L in the first
+spatial direction, including its vertex-gauge identification. On
+the integrated kernel it is int k_n(u,tau_L u) du up to reversing L.
+It is positive; symmetry makes it real, and unitarity gives R<=1.
+An equal-prior annealed choice of ordinary and translated wirings
+has mean sign (1-R)/(1+R). Shifted temporal boundary conditions
+as generators of thermal spatial momentum are described by Giusti
+and Meyer, https://doi.org/10.1103/PhysRevLett.106.131601 .
+
+Here is the sufficient rate on the original ordered limits:
+
+   limsup_{P->infty} P^(-1) log(limsup_mesh D(P,L)) <= -m,
+                            m>0,   log 0=-infinity.              (2)
+
+This one-shift test permits any population of exactly zero-spatial-
+momentum states. Their individual contributions to D vanish,
+whatever their energies. The shift is a fixed physical distance.
+A displacement that shrinks to zero on each fixed-P mesh limit
+does not meet the hypotheses of this test.
+
+2. Exact finite Wilson estimate for a dense calibrated source family
+
+Use any complete separated source F from the construction's dense
+calibrated core. In the original quarter geometry of
+ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt, sections 1--2,
+let B be its quarter kernel. In an orthonormal basis of simultaneous
+eigenvectors of the compact K and U, write E_i for transfer energies,
+zeta_i for spatial-translation phases, and p_i=exp(-PE_i)/Z. In the
+following estimates Z uses the same normalization of energies as
+exp(-PE_i). The actual bound and positive difference measure are
+
+   Tr[(BB*)^2] = Tr[(B*B)^2] <= D_F^4 Z,
+   mu_F(I)=Z^(-1) sum_{E_i-E_j in I} exp(-PE_j/2) |B_ji|^2.     (3)
+
+Here j is the remote row and i the near column. The positive kernel
+is injective at every finite Wilson cutoff. The spectral identities
+also hold after restriction to nonzero transfer eigenvalues where
+the indicated powers are finite.
+
+Translate the entire source in space, preserving its positive-time
+support, orientations, calibrations and smearing weights. Its kernel
+is UBU^* (up to the common sign convention for L). For G=tau_L F-F
+the squared matrix elements in (3) are therefore multiplied by
+|zeta_i-zeta_j|^2. Since D=sum_i p_i(1-Re zeta_i), one obtains for
+every 0<eta<=lambda
+
+   mu_G([eta,lambda]) <=
+       4 sqrt(2) D_F^2 (1+exp(P lambda/2)) sqrt(D).               (4)
+
+Indeed |zeta_i-zeta_j|^2 <= 2|zeta_j-1|^2 + 2|zeta_i-1|^2.
+For the first term sum over all columns. Apply Hilbert--Schmidt
+Cauchy--Schwarz to BB* and the diagonal with entries
+exp(-PE_j/2)|zeta_j-1|^2. The result before the factor 2 is at most
+D_F^2 (sum p_j |zeta_j-1|^4)^(1/2) <= D_F^2 sqrt(8D).
+For the second term use exp(-PE_j/2)<=exp(P lambda/2)exp(-PE_i/2)
+on the selected pairs, sum over rows, and apply the same estimate to
+B*B. This proves (4) independently of spatial volume, Perron
+probability, or thermal degeneracy. The bound on the marked source
+in (3) remains necessary in this derivation.
+
+3. Why spatial differences detect the full physical gap
+
+If (2) holds, the right side of (4) tends to zero for every compact
+subinterval of (0,m) in the prescribed mesh-then-period limits.
+The already constructed convergence of the one-variable translated
+Grams for the fixed source G gives its usual positive-energy OS
+spectral measure in the limit. Apply (4) to nonnegative continuous
+tests compactly supported in (0,m), then use spectral calculus and
+the actual dense F core. This gives
+
+             1_(0,m)(H) (U_L-I)=0                                (5)
+
+in the reconstruction to which the Wilson source data apply.
+Taking linear combinations before the spatial difference is allowed.
+The fixed aligned translations of every such complete source belong
+to the admitted core; no continuum limit at a growing spatial shift
+or varying source degree is used.
+
+Apply (5) in a relativistic representation. The full translation
+spectral support lies in the closed forward cone and is Lorentz
+invariant by Poincare covariance and uniqueness of the spectral
+measure. Relevant primary files are YM/Fields/System.lean:92--135,
+YM/EveryPhase/Pack.lean:123--132 and YM/Mink/Boost.lean, newClock
+and boost. Equation (5) confines any joint spectral momentum with
+0<p0<m to exp(i L p1)=1. If such a point has nonzero spatial
+momentum, arbitrarily small spatial rotations change its longitudinal
+component while keeping its energy in (0,m); choose one for which
+L p1 is not in 2 pi Z. If it is at rest, an arbitrarily small
+nonzero boost along the first axis has the same effect without
+leaving (0,m). In either case invariance contradicts (5). Therefore
+
+                        1_(0,m)(H)=0.                            (6)
+
+An endpoint at m is permitted. No classified particle states, field-
+specific overlap, stress-tensor cyclicity or pre-existing finite
+volume gap is assumed. If the original Wilson reconstruction is
+first available only as a mixed phase, transfer the nonnegative
+compact-energy tests for each spatial-difference source using the
+granted full-support barycenter and continuity on the separated
+source class before the selected-phase Lorentz argument. The phase
+and ordered-limit qualifications are the same as in the three-cover
+note and SwarmContinuumSourceDecay.txt. Continuous boosts are not a
+symmetry of the finite tori.
+
+4. The deficit is a positive distance in an ordinary cut law
+
+Set r=n/2 and let p(u,v)=k_r(u,v)^2/Z be the density of the two
+antipodal complete spatial slices in the ordinary original torus,
+relative to two product Haar cut measures. Let q(u,v)=p(u,tau_L v).
+Then
+
+   int sqrt(p q) = R,        D = (1/2) int (sqrt(p)-sqrt(q))^2.
+                                                                    (7)
+
+This is operator composition of the two symmetric half transfers.
+Equivalently 2 Z D = ||K^r (I-U)||_HS^2. Both cut marginals agree
+for p and q. Their difference asks whether knowing the first slice
+lets one distinguish a spatial translation of the remote one.
+
+Let p_t,q_t be their output densities after independently applying
+round unit S^3 heat noise with generator Laplace/2 to all 2M cut
+links, M=3(P/a)^3. Translation of the second slice just permutes its
+links, so q_t(u,v)=p_t(u,tau_L v). At a fixed cutoff all densities
+are smooth and strictly positive. Differentiating int sqrt(p_t q_t)
+and integrating by parts gives the exact identity
+
+   D=(1/8) int_0^infty dt int sqrt(p_t q_t)
+                   sum_e |grad_e log(p_t/q_t)|^2 dHaar.           (8)
+
+The boundary value of the affinity at infinite noise is one.
+No heat time in (8) is a physical propagation time. Both scores
+are scores of the same ordinary Wilson cut density at appropriately
+permuted arguments, including the second-cut permutation of the
+gradient coordinates.
+
+For t<t0, the endpoint one-link gradient bound 3 beta on log k_r,
+preserved under the independent heat by invariant differentiation,
+bounds (8) by 36 M beta^2 t0. For t>T the contribution is
+1-int sqrt(p_T q_T) <= D_KL(p_T||q_T)/2. The gauge-uniform
+vertex-deletion estimate in FourReplicaSeamBitsAndWilsonMassCriterion.txt,
+section 7, bounds this by C M exp(-12 T) on cubic sides at least
+four once T exceeds an absolute constant. On the accepted meshes
+take for instance t0=a^4 and T=(1/4+delta)log(1/a), delta>0.
+The two discarded parts vanish at each fixed P when the mesh is
+removed. What remains is an upper bound of rate m per physical P
+on the middle integral of this genuine same-law translation response.
+Gauge symmetry and the heat cutoffs alone do not give this rate.
+
+5. What the momentum test measures in a free relativistic field
+
+Take a free real scalar in three spatial periodic dimensions of
+length P at inverse temperature P. Its independent bosonic
+occupation modes have k=2 pi n/P and E_k=sqrt(mu^2+|k|^2).
+The exactly translation-invariant k=0 oscillator cancels in R;
+it can be regulated separately for the massless calculation.
+The oscillator geometric sums, paired at opposite momenta, give
+
+   -log R(P,L) =
+       sum_{k, j>=1} exp(-jP E_k)[1-cos(j k1 L)]/j.              (9)
+
+Here k runs over the full momentum grid and j is a positive integer.
+For mu=0, omit k=0 before taking the limit. The terms with
+n=(+/-1,0,0), j=1 give a lower bound c L^2/P^2; the cosine
+quadratic bound and the convergent sum of j |n|^2 exp(-2 pi j|n|)
+over nonzero n give the matching upper order at fixed L.
+
+For fixed mu>0 the j=1 term is asymptotic to
+mu^(5/2) L^2 sqrt(P) exp(-mu P)/(2(2 pi)^(3/2)).
+To check the coefficient put k=sqrt(mu/P) y. The momentum grid in
+y has spacing going to zero, P(E_k-mu) tends to |y|^2/2, and
+P[1-cos(k1 L)] tends to (mu L^2/2)y1^2. The Gaussian integral
+of y1^2 exp(-|y|^2/2) is (2 pi)^(3/2). Gaussian domination for
+|k|<=mu and an exponential tail in |k| for the complementary grid
+justify the limit. Terms with j>=2 are exponentially smaller
+by summing their geometric tail starting with exp(-2P E_k).
+Since -log R tends to zero, D has the same asymptotic. In this
+model the rate in (2) reproduces the true mass. The massless case
+shows that Lorentz covariance and positive Euclidean sewing can
+give polynomial decay of D. Neither computation predicts the
+interacting SU(2) value.

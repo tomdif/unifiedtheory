@@ -1,0 +1,293 @@
+A fixed local source can fail the midpoint gap test in a massive theory
+18 November 2026
+
+This is an explicit relativistic massive free-scalar calculation, NOT
+an SU(2) Wilson counterexample. It tests whether a proposed midpoint
+inequality is a consequence of a vacuum mass gap, locality, reflection
+positivity and fixed local source support. It is not: the inequality
+can fail after mesh removal followed by increasing matched physical
+periods, even for one fixed, reflected, local smeared source. The full
+scalar Hilbert space is physical here; no charge sector is discarded.
+
+1. The fixed source and its reflected placements
+
+Take a real free scalar of mass m>0 in three spatial dimensions. Both
+the spatial torus side and the inverse temperature are P. Choose real
+even g in C_c^infinity((-eta,eta)), nonnegative and nonzero, and real
+f in C_c^infinity(R^3), with integral f nonzero. One may take f radial
+and nonnegative, so the source is a spatial rotation scalar. Their supports are fixed
+as P grows. Put
+
+ Phi_t=integral g(u)f(x)phi(t+u,x)du dx,      B_t=:Phi_t^2:.
+
+Both fields in this square are separately spacetime smeared. This is
+a genuine local L2 Gaussian polynomial, not a pointwise Euclidean
+Wick square requiring an extension at coincident points. Vacuum normal
+ordering subtracts a finite constant; connected thermal correlations
+do not depend on that choice. Let G(omega)=integral g(u)exp(omega u)du.
+Choose a fixed physical h>0 and put
+
+ q_h(omega)=[cosh(h omega)-cosh(2mh)]^3.
+
+Expand q_h(omega)=sum_(k=-3)^3 d_k exp(kh omega), with real d_(-k)=d_k.
+The fixed source is the local polynomial
+
+                           F=sum_k d_k B_(kh).                  (1)
+
+Its time support is [-L,L], L=3h+eta. Place its reflected copy with
+B_(-kh) on the left and B_(tau+lh) on the right. For the two internal
+field smearings the centers are respectively -kh-u and tau+lh+v.
+Their separations are tau+(k+l)h+u+v. This is precisely the
+common-source reflected orientation. Evenness also makes it the usual
+autocorrelation placement. Require
+2L<tau<P-2L; at tau=P/2+x this holds on every fixed bounded x-window
+once P is large. Equivalently use reflection planes 0 and P/2 and
+center the positive-half source at tau/2, with its reflected copy at
+-tau/2. These inequalities put both entire supports strictly inside
+their respective halves. The source centers move with the correlation
+separation, as usual; its occupied width 2L and all test coefficients
+are fixed, with no P-dependent source shape or spectral projection.
+
+Spacetime smearing is included before forming the square; all Euclidean
+moments are finite. The source is not a bounded multiplication
+observable. It is a fixed smeared Wick-polynomial source in the usual
+local core.
+
+2. Exact finite-circle Wick weights
+
+Let p range over (2pi/P)Z^3, E_p=sqrt(m^2+|p|^2), and
+d_p=1-exp(-P E_p). For 0<tau<P the thermal covariance is
+
+ G_P(tau,x)=P^(-3) sum_p exp(i p.x)
+       [exp(-tau E_p)+exp(-(P-tau)E_p)]/(2 E_p d_p).
+
+The covariance of the two reflected smeared fields is obtained by
+integrating this kernel; its midpoint form is
+
+ S_P(P/2+x)=P^(-3) sum_p a_p exp(-P E_p/2) cosh(E_p x)/(E_p d_p),
+                     a_p=|fhat(p)|^2 G(E_p)^2.
+
+Wick's identity gives the connected B correlation 2S_P^2. Expand the
+two cosh factors and then apply the two reflected sums in (1). Since
+sum_k d_k exp(kh omega)=q_h(omega) is even, their multiplier is exactly
+q_h(omega)^2. The exact positive midpoint representation is
+
+ C_P(P/2+x)=P^(-6) sum_(p,q) a_p a_q exp[-P(E_p+E_q)/2]
+                         /(E_p E_q d_p d_q)
+   { q_h(E_p+E_q)^2 cosh[(E_p+E_q)x]
+    +q_h(E_p-E_q)^2 cosh[(E_p-E_q)x] }.                         (2)
+
+Our Fourier convention is fhat(k)=integral f(x)exp(-i k.x)dx.
+The coefficient in (2) includes the factor two in Wick's identity
+and 2 cosh A cosh B=cosh(A+B)+cosh(A-B).
+
+The first term describes pair creation/annihilation frequencies
+E_p+E_q. The second describes thermally occupied one-particle
+transitions of frequency E_p-E_q. All states in this trace belong
+to the same physical scalar Hilbert space. The even parity of the
+source does not authorize deleting the odd thermal states.
+Centering affects only a zero-frequency term and leaves all the
+derivatives and increments considered below unchanged.
+
+3. The matched large-period asymptotic
+
+At the pair threshold, q_h(2m)=0 with order three. Near it,
+
+ q_h(2m+v)=[h sinh(2mh)]^3 v^3+O(v^4).
+
+In contrast q_h(0)=[1-cosh(2mh)]^3 is nonzero. The common
+Boltzmann weight in (2) concentrates on p,q=O(P^(-1/2)). Set
+p=sqrt(2m/P) x and q=sqrt(2m/P) y. Its limiting normalized density
+is that of two independent standard Gaussian vectors in R^3, and
+
+ E_p-E_q=(|x|^2-|y|^2)/P+O(P^(-2)),
+ E_p+E_q-2m=(|x|^2+|y|^2)/P+O(P^(-2)).
+
+The squared pair filter therefore costs P^(-6); the difference
+filter tends to q_h(0)^2>0. Put
+
+       A=m |fhat(0)|^4 G(m)^4 q_h(0)^2/pi^3 >0.
+
+The unweighted difference-channel sum is asymptotic to
+A exp(-mP) P^(-3). For Z=|x|^2-|y|^2, the difference of two
+independent chi-square variables with three degrees of freedom,
+
+                         E Z^2=12,       E Z^4=720.
+
+Consequently the actual centered midpoint derivatives satisfy
+
+ C_P''(P/2)    ~ 12 A exp(-mP) P^(-5),
+ C_P''''(P/2)  ~720 A exp(-mP) P^(-7),
+
+               C_P''''(P/2)/C_P''(P/2) ~ 60/P^2.              (3)
+
+The pair channel contributes only O(exp(-mP)P^(-9)) to each of
+these two derivatives and is negligible. The exact coefficient
+720 follows from Var Z=12 and fourth cumulant 288, hence
+E Z^4=3*12^2+288.
+
+Here the momentum spacing after rescaling is O(P^(-1/2)), so the
+matched spatial-torus sums converge to the displayed Gaussian
+integrals. The factors d_p^(-1) tend uniformly to one. For domination,
+|G(omega)|<=C exp(eta|omega|) and |q_h(omega)|<=C exp(3h|omega|),
+while |E_p-E_q|<=E_p+E_q.
+For P sufficiently large, the remaining positive heat buffer in
+exp[-P(E_p+E_q)/2] dominates that growth and every differentiated
+factor. Away from a fixed neighborhood of p=q=0 there is an additional
+exponential loss. Inside it the usual quadratic lower bound on
+sqrt(m^2+|p|^2)-m gives Gaussian domination. These facts justify the
+Laplace expansion and the passage from the matched sums to integrals.
+
+4. Fine stride and fixed physical stride both fail
+
+For a fine physical stride a define
+
+ D_j(a,P)=C_P(P/2-j a)-C_P(P/2),       j=1,2.
+
+At each fixed P with the stated source buffers,
+
+ D_1=(a^2/2)C_P''(P/2)+O_P(a^4),
+ D_2-4D_1=(a^4/2)C_P''''(P/2)+O_P(a^6).
+
+Thus for every proposed constant m_*>0,
+
+ lim_(P->infinity) lim_(a->0)
+  (D_2-4D_1)/[2(cosh(a m_*)-1)D_1] =0,                       (4)
+
+and its inner-limit value is asymptotic to 60/(m_*^2 P^2).
+The denominator is positive on the large-P tail. Hence the claimed
+lower bound with ANY fixed m_*>0 eventually fails.
+Both unnormalized midpoint signals vanish as P grows. Thus the example
+does not contradict a vacuous limiting inequality 0>=0; it disproves
+the eventually uniform, or midpoint-normalized, positive lower bound
+that would be needed to read a nonzero energy floor from this test.
+
+The same issue is present without small-step differentiation. For
+any fixed physical stride s>0, use D_j(s,P) at offsets js. Expansion
+of the difference-channel cosh at its frequency O(P^(-1)), with
+the pair channel still O(exp(-mP)P^(-9)), yields
+
+          (D_2(s,P)-4D_1(s,P))/(2D_1(s,P)) ~30 s^2/P^2.         (5)
+
+This tends to zero instead of being bounded below by cosh(s m_*)-1.
+All five reflected source placements remain disjoint and buffered
+when P is sufficiently large compared with L and s.
+
+If a lattice regulator is desired, take the standard reflection-positive
+nearest-neighbor massive Gaussian lattice action with physical mass m.
+At each fixed physical P and with these fixed smooth sources and heat
+buffers, its Fourier covariance and the derivatives of its separated
+correlations converge to (2). The buffers control the high-frequency
+tails. First remove that mesh at fixed P; only then take P to infinity.
+This gives exactly the order in (4). No interchange with an infinite-
+volume limit at fixed cutoff is used.
+
+5. The source can be uniformly bounded and nonnegative
+
+There is no need to rely on an unbounded Wick-polynomial core. Fix
+t!=0 and replace B_u by cos(t Phi_u), keeping the same fixed filter
+coefficients d_k and placements. If v_P=Var(Phi_0), the elementary
+two-variable Gaussian identity gives the exact connected correlation
+
+  Cov(cos(t Phi_left),cos(t Phi_right))
+       =exp(-t^2 v_P)[cosh(t^2 S_P(tau))-1].
+
+At all the finitely shifted midpoint placements, S_P and each of
+its first four separation derivatives are O(exp(-mP/2)P^(-3/2)).
+The leading term above is exp(-t^2 v_P)t^4 S_P(tau)^2/2.
+The remainder and its first four derivatives are
+O(exp(-2mP)P^(-6)), even after applying the fixed finite translate
+filter on both sources. Also v_P tends to the finite massive
+infinite-volume smeared-field variance v_infinity.
+
+Thus both lines of (3) are multiplied by the same positive constant
+t^4 exp(-t^2 v_infinity)/4, with negligible errors; (3)-(5) are
+unchanged. The filtered source
+
+                 F_bounded=sum_k d_k cos(t Phi_(kh))
+
+is bounded in absolute value by sum_k |d_k|, independently of every
+regulator and P. Adding that fixed upper bound as a constant makes
+the source nonnegative. Constants do not change the connected
+correlator or any D_j. The example therefore also uses a fixed
+bounded nonnegative local Euclidean source, with fixed reflected
+support and no growing preparation coefficient.
+Its centered vacuum OS vector is nonzero: the two-particle form
+factor is nonzero on an open set above 2m, and q_h vanishes only
+at the threshold within that positive pair-energy range. A fixed
+positive reflection buffer gives a finite nonzero vacuum norm.
+
+6. The same source works with a clock far from the thermal midpoint
+
+Measure the connected correlation at s=s(P)=sqrt(P ell_0), where
+ell_0>0 is a fixed reference length. Thus s->infinity and s/P->0;
+in fixed units ell_0=1 this is s=sqrt(P). Keep all source tests,
+filter coefficients and buffers exactly as above.
+
+Before specializing to the midpoint, the Wick-square formula is
+
+ C_P(s)=(1/(2P^6)) sum_(p,q) a_p a_q/(E_p E_q d_p d_q)
+  { q_h(E_p+E_q)^2 [exp(-s(E_p+E_q))
+                         +exp(-(P-s)(E_p+E_q))]
+   +q_h(E_p-E_q)^2 [exp(-s E_p-(P-s)E_q)
+                         +exp(-s E_q-(P-s)E_p)] }.              (6)
+
+The first exponential is the vacuum-pair term. Its momenta are of
+order s^(-1/2), giving the usual two-momentum factor s^(-3).
+The squared threshold zero contributes an additional s^(-6).
+The matched sums therefore give
+
+                 C_P(s) ~ A_v exp(-2ms) s^(-9),    A_v>0.       (7)
+
+For example the continuum Gaussian integral gives
+A_v=1260 m |fhat(0)|^4 G(m)^4 [h sinh(2mh)]^6/pi^3.
+The six-dimensional radial moment used here is
+E[(chi-square_6/2)^6]=3*4*5*6*7*8=20160.
+
+The reverse pair term costs exp(-2m(P-s)). Each mixed thermal
+term costs exp(-mP) and has at most polynomial prefactors after
+the fixed source/filter growth has been absorbed in the heat buffers.
+More precisely its leading polynomial scale is
+s^(-3/2)(P-s)^(-3/2). These terms are exponentially negligible
+relative to (7) at s=sqrt(P ell_0). Finite-volume momentum spacing
+is also much smaller than s^(-1/2); the same dominated Riemann-sum
+argument proves (7) uniformly when s is shifted by a fixed amount.
+
+Consequently, for each fixed physical step h_step>0, using this
+same individual source on the same finite circle,
+
+                C_P(s+h_step)/C_P(s) -> exp(-2m h_step).       (8)
+
+For the bounded cosine source in section 5, the leading two-field
+term multiplies (7) by t^4 exp(-t^2 v_infinity)/4. Its higher terms
+have vacuum decay at least exp(-4ms), while wrapping contributions
+again carry a thermal exp(-mP) factor. They are negligible compared
+with (7), so (8) holds for the bounded nonnegative source as well.
+
+Thus the false midpoint conclusion can be repaired on this example
+without changing the source: place the later/reference heat clocks
+well inside a period that grows faster than their separation. This
+is a benchmark, not a proved replacement estimate for Wilson theory.
+
+7. Scope for the Wilson attempt
+
+The theory used here has a genuine vacuum gap m>0. The failure results
+from an exponentially small but relatively dominant thermal transition
+weight at a separation that itself grows as half the thermal period.
+The fixed source filter suppresses its pair-vacuum threshold to higher
+polynomial order while retaining the thermal low-difference channel.
+Taking P to infinity at a FIXED source separation would instead remove
+those thermal transitions. That is a different order of observations.
+For this very source the vacuum spectrum starts at 2m, despite the
+finite-order threshold zero, and the subsequent large-separation vacuum
+ratio C_vac''''/C_vac'' tends to 4m^2. Thus (3) is specifically a
+thermal midpoint effect, not a small vacuum excitation in disguise.
+
+This calculation does not establish such a source or channel for the
+actual SU(2) Wilson continuum. It does establish that a universal
+midpoint lower bound over a fixed local core, including fixed finite
+time-filter combinations, is stronger than the vacuum mass-gap
+statement and cannot follow from reflection positivity, locality,
+fixed support and the existence of that gap alone. A Wilson proof of
+that stronger assertion would need additional control of the actual
+thermal source weights, or a different fixed-separation criterion.

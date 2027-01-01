@@ -1,0 +1,311 @@
+Positive staple deformations of an adjoint Wilson line
+
+18 November 2026. In the homogeneous SU(2) Wilson law, integration of a
+link in a spin representation is an exact real-space deformation onto
+its six open staples. On a fixed physical line the norm of the matrix
+after this conditional integration falls exponentially in the number of
+links divided by beta. For the physical adjoint representation the sum
+of the scalar branch coefficients grows exponentially on the same scale.
+Even allowing arbitrary coefficients of total absolute mass at most one
+does not give a local formula on a positive density of these exteriors.
+This identifies a loss in iterating a triangle inequality on local
+deformations. It does not prove a neutral physical mass gap.
+
+1. Exact Wilson resampling in spin ell/2
+
+Work on matched isotropic four-tori of fine spacing a and coupling beta.
+Write the six SU(2) staples with the same endpoints and orientation as
+one selected link q as V_i, i=1,...,6. They are both unit quaternions
+and fundamental two-dimensional matrices; put s=|sum_i V_i| and
+h=(sum_i V_i)/s. Conditional on all other links, q has probability
+proportional to exp(beta s Re(q h^*)) against Haar. For a fixed
+integer ell>=1 represent spin ell/2 on Sym^ell(C^2), with orthogonal
+projection P_ell. Its conditional matrix mean is
+
+        r_ell(beta s) pi_ell(h),  r_ell(t)=I_(ell+1)(t)/I_1(t).
+
+This follows by centrality and the SU(2) character integral. The tensor
+formula for the representation and multilinearity give the EXACT sum
+
+  [r_ell(beta s)/s^ell] sum_(i_1,...,i_ell)
+        P_ell(V_(i_1) tensor ... tensor V_(i_ell))|_(Sym^ell).          (1)
+
+Every displayed tensor compression has norm at most one. The sum of its
+positive scalar coefficients is B_ell=(6/s)^ell r_ell(beta s), with
+its continuous limiting value at s=0. By contrast the matrix norm after
+the sum is r_ell(beta s). For a simple open straight line of q links
+(here q denotes the count), no action plaquette meets two selected
+longitudinal links. Conditional on the rest their means thus multiply,
+with the original retained transporters in order. Orthogonal/unitary
+transport means the norm of this full conditional open-line matrix is
+exactly the product of the r_ell's. The unsigned scalar budget in the
+iterated expansion (1) is exactly the product of the B_ell's. These are
+gauge-invariant numbers even though an open line has two gauge frames.
+A closed trace can exhibit additional cancellations.
+
+2. The sign of the annealed drift and behavior on a physical line
+
+Put L_e=6-s. Section 4 of StraightBlockedWilsonLinksAndSourceRecovery.txt
+proves, using the original isotropic Wilson pressure and strict-cell
+moment bounds, that beta E L_e->3. It also proves that the arithmetic
+mean of beta L_e on a straight segment of growing length tends to 3 in
+L2 along the matched meshes. The latter uses the joint fixed-stencil
+microscopic Maxwell moment limit followed by increasing the length of
+a fixed averaging block. It does not use physical decay of correlations.
+In particular the result applies at q comparable to a^(-1), within
+the nonwrapping region of a torus of fixed physical side.
+
+For each fixed ell the large-t Bessel expansion gives
+log r_ell(t)=-ell(ell+2)/(2t)+O_ell(t^(-2)). On s>=3 this yields
+
+  beta log B_ell=(ell/6) beta L_e - ell(ell+2)/12
+                     + O_ell(beta L_e^2+L_e+1/beta).
+
+There are uniform moments of all fixed orders for beta L_e: it is at
+most beta times the sum of the six local plaquette prices, which has
+a uniform exponential moment at a sufficiently small coefficient.
+On s<3 the event probability is exponentially small in beta. The
+Bessel ratio near zero is a positive constant times t^ell. Thus
+c_ell(1+t)^(-ell)<=r_ell(t)/t^ell<=C_ell(1+t)^(-ell), including by
+continuity at zero, using positivity and the large-t limit as well.
+In particular |log B_ell|<=C_ell log(2+beta) on all exteriors at
+beta>=1. For log r_ell alone the small-ball bound of the cited
+section, Pr(beta s<z)<=C beta^(-3/2) z^3 for 0<z<1/4, gives uniform
+fixed moments of its possible log singularity. Cauchy--Schwarz
+together with the exponential rarity of s<3 controls that exception.
+
+It follows both in L2 for the growing line and in expectation that
+
+ (beta/q) log product B_ell(e) --> ell(4-ell)/12,
+ (beta/q) log product r_ell(beta s_e) --> -ell(ell+2)/12.               (2)
+
+For any segment length, Jensen also gives the one-sided annealed bound
+ E product B_ell(e) >= exp[(ell(4-ell)/12+o(1))q/beta].
+For ell=2 the two typical coefficients in (2) are +1/3 and -2/3.
+Thus the ratio between the unsigned budget and the conditional open
+matrix norm grows at rate (1+o(1))q/beta in probability. This refers
+to logarithmic rates; an upper bound on an annealed exponential
+moment is not implied by an L2 limit of the logarithm. For ell>=5
+the typical unsigned drift is negative; a general spin system also
+contains the low representations, and the deformed multilinear
+observables need not remain in a uniformly high spin at new edges.
+
+3. Failure of every unit-budget coefficient choice on typical exteriors
+
+There is an obstruction beyond the particular equal coefficients in
+(1). Work in the frame of h, writing h^* V_i=a_i+i b_i.sigma with
+positive a_i close to one. For ell=2 denote each branch in this frame
+by T_ij=P_2((h^* V_i) tensor (h^* V_j))|_(Sym^2). From
+P_2=(I+swap)/2 and the fundamental Pauli multiplication rule,
+
+        tr(T_ij)/3=a_i a_j - (b_i.b_j)/3.                              (3)
+
+If all |b_i| are between d/sqrt(beta) and D/sqrt(beta) with fixed
+D>d>1, these traces divided by three are positive for all sufficiently
+large beta. Since a_i a_j <= 1-(|b_i|^2+|b_j|^2)/2, their absolute
+values are at most 1-2d^2/(3 beta). On this event s=sum a_i=6+O(1/beta)
+and r_2(beta s)=1-2/(3 beta)+O(1/beta^2). Thus the exact target
+r_2(beta s) I_3 cannot be any sum of the 36 T_ij with coefficients
+of total absolute mass <=1. This argument permits complex,
+exterior-dependent and unequal coefficients. It concerns the stated
+branch tensors and does not prohibit a nonlinear aggregate of staples.
+
+Such exteriors have probability bounded below at weak coupling in the
+actual matched theory. In the frame of the original edge q, q^* V_i
+are (with orientations and a common endpoint frame) its six incident
+plaquette holonomies. Their sqrt(beta)-scaled imaginary coordinates
+have the fixed-stencil three-color Maxwell limit. For one color the
+six-dimensional covariance on this star is positive definite:
+if a finite test on these six oriented faces projects to zero on
+the closed span of exact 2-forms, its pairing with the curl of a
+single-link test must vanish. At the opposite parallel edge belonging
+to just one of the six faces this pairing is precisely that face
+coefficient up to sign. Thus all coefficients vanish. Passing from
+the q frame to the h frame subtracts the mean of these six vectors
+at leading order: the normalized sum has this mean imaginary
+coordinate up to o_P(1) after scaling. The limiting deviations have
+full support on the 15-dimensional subspace of six color vectors
+whose sum is zero.
+For example they can lie near the six vectors +2e_j,-2e_j, j=1,2,3.
+Suitable 1<d<2<D define an event of positive limiting probability.
+Boundaries of the norm intervals are Gaussian-null.
+
+Along the growing straight line the fraction of these events converges
+in probability to that positive probability. For a fixed averaging
+block, joint indicator moments follow from the fixed-stencil limit
+and Gaussian-null thresholds; compare all rooted frames by the
+fixed paths of that finite block. The tests use only norms. The
+limiting stationary Gaussian field is mixing along the axis because
+the curl projection has a bounded Fourier symbol with Fourier
+coefficients tending to zero; separated finite vectors decorrelate
+in law. The variance of a long limiting block average therefore
+tends to zero. Tile the true line by fixed blocks, use stationarity,
+Minkowski and the vanishing end fraction, then grow the averaging
+block. This argument does not assume independence of distinct
+staples in the unconditioned Wilson measure.
+
+These findings locate the color cancellation that a positive,
+scalar-valued resampling argument loses on a line of physical length.
+A proof of physical singlet clustering would have to control the
+retained directions and connected marks (or a different mechanism);
+this calculation has only integrated the chosen links.
+
+4. An annealed upper bound from the joint Wilson exponential moment
+
+There is first a coarse proof of genuine suppression for sufficiently
+high fixed spins. For an arbitrary finite set E of q DISTINCT marked
+edges in the original homogeneous tori there are absolute delta,C>0
+such that
+
+       E exp(delta beta sum_(e in E) L_e) <= exp(C q).                 (4)
+
+Here and below E before an exponential means expectation. To see (4),
+use L_e<=sum_(p incident to e)(1-u_p). Choose a fixed admissible
+microscopic tiling width b such that each full six-face star can fit
+strictly inside a cell of an appropriate translated tiling. Partition
+by direction and the four base coordinates modulo b into K_0=4b^4
+classes. Inside one class the stars occupy distinct cells and their
+price sums are bounded by the interior energies there. The joint
+exponential bound (1)-(2) of RectangularWilsonCoversAndPerronSources
+applies at beta/2. Use Holder across the fixed classes with
+delta<=1/(2K_0). In particular (4) does not use independence of
+the expanded staples or of different marked edges.
+
+For s>=3, log(6/s)<=L_e/3 and r_ell(beta s)<=r_ell(6beta); the
+monotonicity follows, for instance, by factoring into the increasing
+successive Bessel ratios. Globally B_ell<=C_ell beta^ell and
+r_ell(6beta)>=1/2 for a sufficiently large beta at fixed ell.
+Thus the same good-set envelope multiplied by
+(C'_ell beta^ell)^(1_(s<3)) controls all edges. For a subset T of
+marked edges (4) gives joint bad probability <=exp[(C-3delta beta)|T|].
+Expanding the product of 1+(C'_ell beta^ell)^2 1_bad bounds its mean
+by [1+(C'_ell beta^ell)^2 exp(C-3delta beta)]^q. For the good-set
+factor, log-convex interpolation between 0 and delta beta gives
+
+ log E exp[(2ell/3)sum L_e] <= (2C ell/(3delta beta))q
+
+whenever 2ell/3<=delta beta. Combining by Cauchy--Schwarz yields
+
+ log E product B_ell <= [-ell(ell+2)/12+C ell/(3delta)+o_ell(1)]q/beta.
+
+The spin is fixed as beta increases; these constants do not give a
+uniform statement for ell increasing with beta. Section 5 improves
+the coefficient to its exact value, also for the low spins.
+
+5. Sharp annealed drift by the pressure of disseminated stars
+
+On the matched isotropic tori, with b as in section 4, the exact
+asymptotic for all fixed ell and any nonempty set of distinct edges is
+
+  (beta/q) log E product_(e in E) B_ell(e) --> ell(4-ell)/12.           (5)
+
+The error is uniform in the marked set. To identify this product with
+the branch budget for simultaneous conditional integration, no original
+plaquette should meet two marked edges. The statistical product bound
+alone needs no such condition. Thus for ell>=5 even its unsigned
+annealed budget tends to zero exponentially in q/beta on a line of
+fixed physical length. For ell=4 the first coefficient is zero.
+
+The following finite-star estimate proves (5). For any fixed bounded
+Lipschitz g on [0,6], with g(0)=0 and a right derivative at zero, and
+fixed real t, one has
+
+    log E exp[t sum_(e in E) g(L_e)]
+              =[3t g'(0)+o(1)] q/beta.                                (6)
+
+For clarity first consider a FIXED spatial and temporal periodic
+pattern of marked edges, with a microscopic period independent of the
+cutoff, and tilt the true law by exp(t sum_pattern g(L_e)). In this
+paragraph the sum is over the entire periodic pattern on the torus.
+Its absolute value is <=C_g sum_p(1-u_p), because star incidence
+is bounded and |g(L)|<=C L. Thus the perturbed pressure at coupling
+v is bracketed by homogeneous pressures at v+-C_g|t|. The homogeneous
+asymptotic of SU2WeakCouplingPressureAndHarmonicRemoval.txt is
+-(9/2)log v+constant+o(1) per vertex for v->infinity, v/N->0.
+At fixed t the perturbed pressure is convex in v. Apply the difference
+quotient bounds at (1+-epsilon)beta, then decrease epsilon. The
+result is beta E_t sum_p(1-u_p)/N^4 ->9/2, including t in any
+fixed compact interval by taking arbitrary sequences of such t.
+Periodicity and nonnegativity give a uniform first-moment bound on
+beta(1-u_p) at EACH of the finitely many face classes.
+
+Here are details that allow one to use this isotropic total with
+an inhomogeneous tilt. For every fixed finite set of root-transported
+faces B_p=sqrt(beta) Im U_p is tight by the first moments, and fixed
+contractible comparison loops have angle O_P(beta^(-1/2)) by filling.
+In the one-link integration-by-parts proof of section 2 of
+NeutralPlaquetteMicroscopicWardLimit.txt, the derivative of the added
+log weight under the scaled variation is uniformly O_t(beta^(-1/2)).
+Indeed one varied link enters a bounded number of three-link staples,
+L_e is Lipschitz also at vanishing staple sum, and g is Lipschitz.
+The Haar weak derivative or smooth approximation gives the same bound.
+The original derivative of beta(1-u_p) has uniformly bounded second
+moment by the one-face first-moment bound. Therefore the original
+local Ward limit holds when tested against a bounded smooth cylinder
+with bounded derivative. Its perturbation error vanishes. Root paths
+can avoid the varied edge as usual; their choice changes the limiting
+transported variables only by rotations tending to identity.
+
+For any subsequential local limit the characteristic-function argument
+in that note's equations (1)-(2) now decomposes B as G+H, where G is
+the centered three-color Gaussian with the lattice curl projection
+covariance and H is independent of G. For this step one only uses the
+Ward identity in every finitely supported exact direction: the
+characteristic-function ODE gives an isonormal Gaussian on the closed
+exact subspace, and subtracting its projections leaves an independent
+residual. No one-step translation invariance or harmonic-removal
+theorem for the inhomogeneous model is necessary. At each face this
+implies E|B_p|^2/2>=3/4, since the diagonal of the unperturbed
+lattice curl projection is 1/2 per color. Also beta(1-u_p)
+converges in distribution along this subsequence to |B_p|^2/2,
+using u_p->1 in probability. Lower semicontinuity gives the same
+lower bound for the liminf of the face means. Sum over all face
+classes in one period. The total pressure limit is exactly 6*(3/4)
+per vertex. Equality forces H_p=0 in every class, convergence of
+each individual mean to 3/4, and uniform integrability of each
+nonnegative energy by convergence in law and mean. Periodic
+translation applies this conclusion at every local face.
+
+In particular the local quadratic staple-length limit in section 2
+holds also under the perturbed laws. Its mean is 3, and uniform
+integrability follows from beta L_e<=sum_star beta(1-u_p).
+Therefore beta E_t g(L_e)->3g'(0) at each marked edge. These
+limits are uniform on compact t intervals by the same subsequence
+argument. Integrating the marked-site means from 0 to t gives
+(6) for every fixed periodic mark pattern.
+
+To pass to arbitrary E, use the finite orientation/residue partition
+of section 4 and Holder. Apply the site reflection inequality to
+exp(K_0 t g(L_e)) inserted wholly inside each appropriate cell,
+with one mark or none per cell. Flipping the orientation of the
+edge or reflecting its star preserves the staple length. A repeated
+marked cell therefore gives a periodic pattern with one mark per
+tile and coordinate periods at most 2b. Only a fixed finite list
+of patterns occurs. For each pattern the preceding pressure
+calculation applies with t replaced by K_0 t. In the chessboard
+geometric mean the number of affected cells is precisely the number
+of marked edges of that class; its log bound is that number times the
+per-mark periodic log response. Holder divides by K_0. This proves
+the upper bound in (6) uniformly over E. Jensen and the homogeneous
+single-star mean give its matching lower bound.
+
+Finally choose a bounded Lipschitz continuation of log(6/s) from
+3<=s<=6 to 0<=s<3, written g(L) with g'(0)=1/6 and g>=0.
+Use (6) on the good-set envelope r_ell(6beta) exp(ell g(L)).
+Separate the exceptional factors by the same Cauchy--Schwarz and
+joint bad-star estimate as in section 4. Applying (6) at 2ell and
+halving the log preserves the coefficient ell/2. The resulting
+upper log budget per mark is [ell/2-ell(ell+2)/12+o(1)]/beta.
+The Jensen lower bound of section 2 completes (5). No estimate
+on physical singlet propagation after all retained links have
+been integrated follows from the large-spin sign alone.
+
+The first contracting label shows a specific failure of closure.
+For ell=5 there are 6^5 ordered terms of equal positive coefficient
+in (1). The six staple paths have disjoint fine edges, sharing only
+the original endpoints. If k strands choose one staple, their
+parallel bundle runs in Sym^k because at its endpoints it comes
+from a fully symmetric five-strand tensor. Only six terms put all
+five strands on one staple. Hence exactly 1295/1296 of the unsigned
+coefficient sum at this first step consists of networks with labels
+k<=4 on every new edge, outside the strictly contracting range of (5).

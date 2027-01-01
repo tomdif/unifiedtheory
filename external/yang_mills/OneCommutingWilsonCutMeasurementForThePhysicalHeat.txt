@@ -1,0 +1,201 @@
+One commuting measurement on the Wilson cut recovers physical heat
+19 November 2026
+
+Assume the original matched Wilson source-Gram and far-boundary
+receipts of OneCutThermalTestingAndPhysicalSpectrum.txt. There is a
+single observable W on the true finite-regulator physical spatial
+Hilbert space, independent of which source from a chosen countable
+core is tested, with the following ordered-limit properties:
+
+ * Under each normalized near-source state, its measured law tends
+   to that source's actual continuum energy distribution.
+ * The same projection 1_(W>m) has thermal probability at most
+   exp(-mP), and detects the source's entire energy weight above m
+   at continuity thresholds in the limit.
+ * Its positive semigroup, acting on the near cut alone, recovers a
+   physical heat translation of the full two-boundary source vector
+   in Hilbert-Schmidt norm.
+
+The measurement can first resolve the actual finite-volume physical
+Hamiltonian into arbitrarily narrow bins of inverse-polynomial width
+in the physical circumference P. The remaining measurement is common
+to the entire core. No uniform excitation threshold is used. The
+observable uses full macroscopic matrices and the chosen source
+family; the result does not give a spatially local implementation,
+an efficient numerical algorithm, or a strict contraction.
+
+1. Original data and one common finite-cutoff observable
+
+Use H=-log(K/lambda_0)/a on the gauge-invariant Hilbert space and
+rho=exp(-PH)/Z at physical period P. K is the homogeneous Wilson
+transfer and lambda_0 is its Perron value. Write X_F=A_F/sqrt(Z)
+for the unnormalized reflected half-source kernel on the same two
+cuts, J_F=X_F/||X_F||_2 for a normalized nonzero source, and
+sigma_F=J_F J_F*, tau_F=J_F* J_F. The left boundary is the near one.
+Start with a countable calibrated source core including the vacuum,
+its finite rational complex combinations and polarizations, and its
+admissible rational positive-time translates at aligned placements.
+For the mass test include the time differences removing vacuum in
+every phase. Use a common linear placement/padding for a source and
+the finite combinations in which it occurs.
+
+On each regulator form sigma_*=sum_j w_j sigma_j using fixed
+positive weights summing to one, e.g. 2^(-j-1) for j>=0. The
+vacuum j=0 contributes w_0 rho. Assign zero-norm or inadmissible
+source labels the state rho there. Each fixed nonnull continuum
+source uses its actual state on the admissible ordered tail. A
+finite variant uses the first L(P) labels with L(P)->infinity,
+keeping their fixed weights and assigning the discarded weight to
+rho. Every given label is eventually included, so all conclusions
+are the same. Each within-bin reference then uses only finitely
+many original source Grams with their actual vacuum remainder.
+Choose an energy bin width eta=eta(P)>0, tending to zero with
+log(1+1/eta)=o(P) in fixed physical units. For example eta=(1+P)^(-2).
+Put H_eta=eta floor(H/eta), with spectral projections P_d onto
+[d eta,(d+1)eta), and define
+
+ S=sum_d P_d sigma_* P_d,     Q=exp(-P H_eta)/Z,
+                    W=(log S-log Q)/P.                              (1)
+
+The two log operators in (1) commute; define W jointly within the
+bins. Each bounded energy bin has finite rank, since K is compact.
+The inequalities rho<=Q<=exp(P eta)rho and S>=w_0 rho hold.
+Thus W is self-adjoint, W>=log(w_0)/P-eta, and
+
+               Tr rho 1_(W>m) <= exp(-mP).                         (2)
+
+Indeed on the selected bins and within-bin eigenspaces Q<=exp(-mP)S,
+and Q upper bounds rho in all expectations. It need not have trace
+one. The construction is insensitive to the common energy origin
+if bins are anchored at the Perron level. Contractible neutral
+Wilson sources commute with the spatial center flips, so (1) and
+its tests may also respect their joint electric-flux characters.
+No selected continuum phase replaces the actual thermal null.
+
+2. Dephasing cost depends on physical differences, not state count
+
+Suppress j and choose the H eigenbasis e_i. Sample (i,l) with
+probability |J_(i,l)|² and put Delta=E_i-E_l. Its true
+difference-energy law converges in the stipulated ordered sense to
+the physical probability mu_F. The source has a finite ordered
+upper bound B_F on E|Delta|: its two safe positive and negative
+physical heat offsets control the two exponential tails, by the
+actual source Grams. One can also use the finite regulator value
+of this expectation in the following estimates.
+
+Let D pinch into the H_eta bins. The nonzero columns J e_l, normalized
+by their individual lengths, give a pure-state ensemble for sigma.
+For each column, the entropy cost of a bin measurement equals the
+Shannon entropy of the output bin conditioned on l. Joint convexity
+of relative entropy and the entropy bound by that of the bin
+difference therefore give
+
+ Drel(sigma || D sigma)
+   <= H(floor(E_i/eta)-floor(E_l/eta))
+   <= 1+log[3(2+E|Delta|/eta)].                                    (3)
+
+The integer variable has mean absolute value at most 1+E|Delta|/eta.
+Compare its distribution to one proportional to exp(-lambda |d|)
+with lambda the reciprocal of one plus that mean. Its normalizer
+is <=1+2/lambda, which proves (3). The pure-column computation also
+applies with countable energy bases by finite approximations or
+convexity for a countable mixture. No total thermal entropy or mean
+absolute remote energy is bounded here.
+
+Choose a common basis diagonalizing S inside each energy bin and
+write E for complete dephasing in it. This refinement of D obeys
+
+   Drel(sigma_j || E sigma_j)
+    <= 1+log[3(2+E_j|Delta|/eta)] + log(1/w_j)  =: B_j'.          (4)
+
+In fact the diagonal relative entropy projection splits as the cost
+of D followed by Drel(D sigma_j || E sigma_j). The second is at most
+Drel(D sigma_j || S), since S is diagonal in the chosen basis;
+S>=w_j D sigma_j bounds this last quantity by log(1/w_j).
+These are relative-entropy identities for pinching, obtained by
+tracing logarithms of block-diagonal operators against their
+block-diagonal inputs. If needed first truncate the absolute
+energy bins, normalize, and pass to the limit: the omitted
+probability tends to zero at each regulator, the column-entropy
+bound is finite, and the lower semicontinuity of relative entropy
+gives (4). In particular this reasoning does not subtract two
+divergent von Neumann entropies.
+
+3. The one outcome has the physical energy law for every input
+
+Write p_h=<h,sigma_j h>, p^*_h=<h,S h> and q_h=<h,rho h> in the
+common basis. Outcomes with p_h=0 have zero probability for this
+input. The original near-boundary relative spectral characteristic
+is Tr(sigma_j^(1+it/P) rho^(-it/P)). By the far collision receipt
+K_j=||rho^(-1/4) tau_j rho^(-1/4)||_2² and (6) of
+OneCutThermalTestingAndPhysicalSpectrum.txt, it differs from the
+characteristic function of Delta by at most
+|t| sqrt(2+8 sqrt(K_j))/P.
+
+Replacing sigma_j^(it/P) in that trace by (E sigma_j)^(it/P)
+costs at most sqrt[2|t|(B_j'+2)/P]. To verify this, let Y be the
+relative logarithm between sigma_j and E sigma_j, with weight
+lambda_v |<v,h>|² for each eigenpair (lambda_v,v) of sigma_j and
+measured h. Then E Y=Drel(sigma_j||E sigma_j), E exp(-Y)<=1,
+and E|Y|<=B_j'+2. The squared Hilbert-Schmidt norm of
+sigma_j^(1/2)[sigma_j^(it/P)-(E sigma_j)^(it/P)] equals
+2-2 Re E exp(itY/P). Bound it by 2|t|E|Y|/P and apply
+Cauchy-Schwarz with rho^(-it/P)sigma_j^(1/2). Imaginary powers
+may be identity on null spaces; these do not affect the traces.
+
+The operator rho^(-it/P) differs in norm from Q^(-it/P) by at most
+|t|eta, since H and H_eta differ by at most eta. After this
+replacement the trace is diagonal and is the characteristic
+function of P^-1 log(p_h/Q_h) under p_h. Finally p^*_h>=w_j p_h
+and Pr_p(log(p^*_h/p_h)>v)<=exp(-v) for v>=0 since sum p^*_h=1.
+Thus replacing p_h by the common numerator p^*_h in the logarithm
+costs at most |t|[1+log(1/w_j)]/P in that characteristic function.
+Combining these four estimates gives the explicit comparison
+
+ |Tr sigma_j exp(itW)-E exp(it Delta)|
+  <= |t|eta + sqrt[2|t|(B_j'+2)/P]
+          + (|t|/P)[sqrt(2+8 sqrt(K_j))+1+log(1/w_j)].             (5)
+
+For every fixed admitted j the right side vanishes in ordered
+limsup. There is no fine-mesh dimension in it. Weak convergence
+of W under each sigma_j to mu_j follows. In particular at its
+continuity thresholds the power of the common test in (2) tends
+to mu_j((m,infinity)). The unresolved gap would require power one
+at every strictly subgap positive threshold for all centered
+sources in a total family, as well as nontrivial excitations.
+
+4. Recovering a translated source in its own reflected norm
+
+For s>=0 fixed the lower bound on W makes exp(-sW) uniformly
+bounded along the ordered tail. Equation (5) implies
+
+    Tr sigma_F exp(-sW) -> int exp(-sE) mu_F(dE).                  (6)
+
+Take the mesh limit at each period, then the period limit; the
+claim permits ordered upper and lower limits without requiring W
+itself to converge as an operator in a single ambient space.
+Restoring ||X_F||_2² gives the unnormalized physical heat.
+Polarize (6) on four actual source combinations to obtain
+
+  <X_G,exp(-sW)X_F>_HS -> <psi_G,exp(-sH_OS)psi_F>.
+
+For a null limiting combination use the uniform operator norm of
+exp(-sW) and its vanishing original reflected norm; there is no
+division by its limiting norm. Safe translates F_s at a fixed
+physical clock have psi_(F_s)=exp(-sH_OS)psi_F. Expanding a square
+now gives
+
+                     ||exp(-sW)X_F-X_(F_s)||_HS -> 0.             (7)
+
+Use (6) at 2s for the first squared term and the mixed formula at s
+for the cross term. Integer fine shifts use the same admitted
+alignment/rounding as the true Gram receipts. Initially one can
+take s in the chosen countable clock set; for any desired fixed
+additional clock include it and its needed sources in the same
+countable list. No estimate uniform for s tending to infinity is
+asserted. Equations (2), (5)-(7) use an actual macroscopic cut
+measurement and preserve normalization after positive preparation.
+They alone do not estimate how much source probability lies in
+0<W<m. Individual local-noise bounds cannot be iterated in (7)
+without an estimate on the eigenvalues of the pinched source mixture
+relative to Q within the energy bins of the full cut.

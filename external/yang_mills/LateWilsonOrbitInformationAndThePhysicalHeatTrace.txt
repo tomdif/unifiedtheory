@@ -1,0 +1,126 @@
+Separating frame information from physical orbital information at the norm of late heat
+20 November 2026 UTC
+
+1. A comparison for any prepared source, without bounded amplitudes
+
+Take the physical SU(2) Wilson transfer on a periodic spatial lattice
+of V=N^3 sites, N>=3, at b>0. Normalize its vacuum eigenvalue to 1 and use
+its stationary orbit-space Markov kernel P and measure pi. Equivalently
+restrict the Haar-space transfer to gauge-invariant functions and
+conjugate by its vacuum. Let f be a real centered unit vector, including
+any f=P^j f_0/||P^j f_0||. At separation n>=1 use the positive law
+
+ dmu_f(x,y)= |f(x)| p_n(x,y) |f(y)| dpi(x)dpi(y)/c,
+ c=<|f|,P^n |f|> >= r=<f,P^n f> >0.                                (1)
+
+Here x,y are separate spatial gauge orbits; p_n is their density
+relative to stationary pi. For their Shannon mutual information I,
+
+          I_mu_f(x;y) <= log[Tr_phys(P^n)/c].                        (2)
+
+Proof. Write v=|f| and d(x)=p_n(x,x). Positive semidefiniteness gives
+p_n(x,y)<=sqrt(d(x)d(y)) by the two-by-two Gram inequality. This
+holds for the continuous positive orbit kernel on the compact finite
+lattice (or by factorization through the positive square root and
+the Mercer expansion). Let Z=int v sqrt(d) dpi and use the probability
+with density v sqrt(d)/Z as the reference on EACH wall. The joint
+density ratio relative to their product is <=Z^2/c almost everywhere.
+Its relative entropy therefore has this logarithmic upper bound.
+Replacing the two reference measures by the actual marginals can
+only lower relative entropy, by its chain rule. Finally Z^2<=int d dpi
+=Tr_phys(P^n) by Cauchy-Schwarz. The bound is independent of a
+supremum norm of f and its unnormalized surviving heat. This trace
+counts only gauge-invariant states, with their multiplicities.
+
+For one tick and b>=1, (2) implies
+
+        I_mu_f(x;y) <= C V + (9/2)log b + log(1/c).                  (3)
+
+Indeed let z_b=int exp[-b(1-Re U)]dHaar, comparable to b^(-3/2).
+Use the unnormalized transfer K=w C w with normalized kinetic link
+convolutions and the magnetic half weight w. Its physical trace is
+<=z_b^(-3): in its gauge-projected one-tick trace, keep temporal factors
+on a spanning tree (Haar integral z_b^(V-1)) and 2V-2 independent
+triangular spatial faces (integral z_b^(2V-2)), and divide by z_b^(3V).
+Details of that face order are in AdjacentWilsonPartitionRatiosFromTheOneTickPhysicalTrace.txt.
+Its Perron value lambda_0>=exp(-C V): use in the raw kernel the
+normalized indicator trial of a product of link caps of radius b^(-1/2).
+Both ends in the caps bound the total action times b by C V, and the
+cap volume divided by z_b^(3V) costs at most exp(C V). The trial need
+not be physical because the positive top of the full kernel is physical.
+Hence Tr P<=exp(C V) b^(9/2). Since eigenvalues of P are in [0,1],
+the same upper bound in (3) holds at all n>=1 with that n's c.
+
+2. The information in the gauge frames at a single tick
+
+Keep instead the actual raw pair of spatial cuts X,Y in common temporal
+gauge. Use the one-tick physical weighting |f(X)||f(Y)|/c relative
+to their stationary joint law; it depends only on the separate orbits.
+Denote those orbits O_X,O_Y. Conditional on them, each marginal is
+uniform on its own orbit, since simultaneous vertex gauges preserve
+the law. Its conditional law given both orbits depends only on its
+own. The chain rule for relative entropy then gives the exact identity
+
+ I(X;Y)=I(O_X;O_Y)+I(X;Y|O_X,O_Y).                                 (4)
+
+The second term is an average of the comparison with independent raw
+orbit frames. There are absolute constants such that
+
+ (V-1)[(3/2)log b-C(1+log(1/c))]
+       <= I(X;Y|O_X,O_Y) <= V[(3/2)log b+C].                        (5)
+
+For the lower bound, on a spatial spanning tree define Q_e=X_e Y_e^-1.
+Under the product of the conditional orbit marginals the Q_e on the
+tree are independent Haar: apply an independent Haar vertex gauge to
+X while holding Y fixed and integrate or solve the leaf rotations in
+tree order. The price 1-Re Q_e is invariant under simultaneous gauges.
+Under the TRUE positive prepared law its mean is <=C(1+log(1/c))/b
+uniformly in e. For this input the symmetric one-tick transfer with
+kinetic mark exp[(b/8)(1-Re Q_e)] has norm <=exp(C) after dividing by
+the original vacuum. One verifies the norm by putting the same softened
+temporal plaquette on all ticks of a periodic trace, applying the
+marked-cell Wilson estimate and taking time-period roots. See
+SharedWallWilsonReplicaQuartetsAndPreparedHeatLoss.txt section 3 and
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt, appendix.
+Testing with |f| at each end and Jensen gives the claimed mean, paying
+only log(1/c). The relative-entropy variational inequality on each
+orbit fiber with test -b sum_tree(1-Re Q_e) now gives (5) below,
+using z_b<=C b^(-3/2) and averaging over the prepared orbit labels.
+
+For the upper bound use a representative on each cut and independent
+Haar relative gauges g_v as the comparison. The true relative law
+has density proportional to exp[b sum_e Re(g_v X_e g_w^-1 Y_e^-1)].
+Given all other relative gauges, each g_v has a spherical exponential
+law of concentration at most 6b (six incident terms). Its maximum
+Haar density is <=C(1+b)^(3/2) by a Haar-cap lower bound about the
+maximum. Conditional on fewer sites it is a mixture with the same
+bound. The chain rule for densities bounds the joint relative
+entropy by V log[C(1+b)^(3/2)]. Pushing forward and restoring the
+independent uniform common gauge cannot increase it.
+
+In particular, on mesh sequences with V>>log b and one-tick c>=c_0>0,
+the raw information per site has leading coefficient (3/2)log b;
+the information between the actual physical orbit variables is bounded
+per site. This remains true at arbitrarily late heat preparation.
+For example a lower normalized heat calibration at one earlier
+physical separation implies one-tick c>=c_0 at all later preparations
+by positivity and spectral log-convexity. The squared remaining heat
+G_j itself may be arbitrarily small.
+
+3. Testing whether this cancellation is strong enough
+
+For f odd under an involution preserving pi and P, the signs under (1) are unbiased by
+simultaneous symmetry (zero sets carry zero weight). Their correlation
+is r/c, so data processing gives
+
+ I(O_X;O_Y) >= [(1+r/c)/2] log(1+r/c)
+                  + [(1-r/c)/2] log(1-r/c).                         (6)
+
+This applies at any n. In the gapless late-shear alternative at a
+fixed physical separation r tends to one, hence c also tends to one
+and the sign information tends to log 2. The uniform orbital bound
+(3) removes the divergent bare log b PER SITE but permits this one
+bit. An independently justified upper bound below log 2 on the
+actual sign information at that separation would force the desired
+late heat loss; (3) supplies no such bound. An extensive amount of
+short-distance frame information alone cannot decide this issue.

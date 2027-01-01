@@ -1,0 +1,371 @@
+Same-period short-buffer estimate and single-layer color reduction
+
+On the matched finite time circle, a rare single-slice event can be
+excluded in the actual heat-normalized Hilbert--Schmidt source with a
+cost of only two one-tick ratios, independently of the heat separation.
+This uses the Schatten norm at the original circumference and a rescaling
+of both thermal arcs. The estimate excludes approximately reducible
+individual retained layers on physically shrinking patches. It applies
+to the middle layer of the slow-sheet construction, including all its
+common center fields, without observing the hidden relative shape.
+
+1. A finite-period reflection estimate
+
+Let K be the finite-volume SU(2) Wilson transfer on its physical slice
+Hilbert space, with strictly positive eigenvalues there, nonnegative
+integral kernel when extended with gauge projection, and Z_T=Tr K^T.
+Take an even integer T>=4. Let F be a bounded real gauge-invariant
+spatial multiplication operator centered in THIS thermal state. Put
+
+   D(x)=Tr(F K^x F K^(T-x))/Z_T, 0<=x<=T,  V=D(0)>0, R=D(1)/V.
+
+Assume chi is multiplication by the indicator of a gauge-invariant
+slice event and B=K chi K satisfies the pointwise positive-kernel bound
+
+                         B<=p K^2.                                (1)
+
+If 2<=d<=T/2 is an integer, insert chi on a middle slice of the d arc
+of the F(0),F(d) thermal correlation. Denote its generally signed Markov
+path integral by D_bad. Then
+
+      |D_bad|/D(d) <= p (||F||_infty^2/V)^(2/T) R^(-2).            (2)
+
+No ratio of partition functions at different periods occurs. At even
+d the numerator itself is nonnegative and equals the squared norm of
+chi times K^(d/2) F K^((T-d)/2), divided by Z_T. Thus (2) also bounds
+the actual squared fraction on that event in this normalized positive-
+heat two-boundary vector.
+
+First, B is positive semidefinite, even though (1) is a pointwise
+inequality and says nothing about relative operator order. Since p_T=T/2
+is an integer, the positive cyclic path integral of B^(p_T) and (1) give
+
+                  ||B||_(p_T) <= p Z_T^(2/T).
+
+Set l_-=floor((d-2)/2), l_+=ceil((d-2)/2) and
+A_i=K^((T-d)/2) F K^(l_i). The marked trace is Tr A_- B A_+^*.
+Define theta_i=(T-d+2l_i)/T, strictly between zero and one in these
+cases. The three Holder exponents T/2, 2/theta_-, 2/theta_+ have inverse
+sum one. For each A apply Schatten interpolation to the analytic family
+
+  z -> K^((T-d)z/(2 theta_i)) F K^(l_i z/theta_i),   0<=Re z<=1.
+
+On the imaginary boundary its operator norm is bounded by ||F||_infty.
+On Re z=1 its Hilbert--Schmidt norm equals
+(Z_T D(x_i))^(1/2), x_i=2l_i/theta_i. Both outer imaginary powers
+are unitary on the physical space. Truncating to finite energy
+projections first gives the same result by passage in the trace norms.
+Thus
+
+  |D_bad| <= p ||F||_infty^(4/T) product_(i=+,-) D(x_i)^(theta_i/2).  (3)
+
+Indeed 2/T+(theta_++theta_-)/2=1, exactly cancelling Z_T.
+For even d both x_i=T(d-2)/(T-2). For odd d they are
+T(d-3)/(T-3) and T(d-1)/(T-1). Every x_i lies in [0,d] and
+is either zero or at least one. The function
+g(x)=log(D(x)/V)-x log R is convex by the positive eigenvalue-ratio
+weights lambda_i^T |F_ij|^2/(Z_T V). It vanishes at zero and one
+and is nonnegative and nondecreasing thereafter. Hence
+sum_i (theta_i/2)g(x_i)<=g(d). Finally
+sum_i theta_i x_i/2=l_-+l_+=d-2. Substitution in (3) proves (2).
+The elementary D(x)>0 needed here follows from the same positive
+weights and from V>0. Centering remains the full, unmarked centering.
+
+2. A robust one-sided test using only actual retained data
+
+In one transverse spatial layer at a single time, let Q be an R_0-by-R_0
+square patch. Its two tangent coordinate directions are x,y. Define
+
+ E_red(Q)=inf_(|n_z|=1, z in Q) sum_(uv internal to Q)
+                         |n_u-Ad(U_uv)n_v|^2.
+
+This is a gauge-invariant quantitative test for a locally preserved
+color direction. Unit length matters in the following large-deviation
+bound, which does not test a single delocalized trial section.
+For some absolute c,c'>0, R_0 large enough, beta>=1,
+
+    Pr(E_red(Q)<=c R_0^2/(1+beta) | both full adjacent slices)
+                                 <=exp(-c' R_0^2).                 (4)
+
+To prove it choose m>=c_0 R_0^2 sparse roots safely inside Q. At each
+root choose the xy unit squares in its northeast and southwest quadrants,
+based there. On each select the horizontal edge opposite the root.
+These two horizontal edges have distinct row AND x-start coordinates,
+so no nearest-neighbour action square contains both. Take roots on a
+sufficiently sparse grid so no plaquette involves two private edges at
+different roots. Conditional on everything but these edges they are
+independent vMF SU(2) variables, including when the neighbouring full
+spatial slices have been fixed. Each based holonomy uses its one private
+edge once, and the other holonomy does not read it. Their conditional
+tilt lengths are at most 6 beta.
+
+For h,k the imaginary vectors of these two holonomies, the private-link
+disk inequality of TypicalWilsonGaugeOrbitGapAndHorizontalProjection.txt,
+section 2, gives with conditional failure <=1/16 the simultaneous
+bound |h cross k|>=r max(|h|,|k|), r=c_1/sqrt(1+beta).
+Indeed condition on one vector and use the disk estimate perpendicular
+to its axis for the other; repeat in the opposite order. Thus
+|h cross k|^2/(|h|^2+|k|^2)>=r^2/2 on success. For EVERY unit v,
+the two squared adjoint holonomy discrepancies sum to at least 2r^2:
+use |(Ad(W)-I)v|^2=4 |Im(W) cross v|^2 and the eigenvalues of
+h h^T+k k^T. Independence between roots and a subset count show that
+fewer than half successes costs at most 2^m (1/16)^(m/2).
+At each successful root insert the unit value n_z of any candidate
+field. Telescope around the two four-edge loops and apply Schwarz;
+their squared discrepancies are at most four times the summed bond
+errors along these loops with multiplicity. Bounded overlap gives
+the lower bound c R_0^2/(1+beta) simultaneously for every such field.
+This proves (4). The event in (4) is measurable at the middle slice,
+and integration yields (1) with p=exp(-c' R_0^2).
+
+The result applies separately on either retained layer, with no
+restriction on the opposite layer, its tree shape or the time past.
+It excludes even approximately covariantly constant axes, including
+locally commuting connections in arbitrary gauge and arbitrary
+center-valued connections. A single pair with highly different class
+angles between layers need not reveal any of these one-sided failures.
+
+3. Consequence for the slow-sheet rectangle on the true circle
+
+For the thin contractible spatial rectangle in section 1 of
+SlowNeutralWilsonSheetsWithDenseCurvatureMismatch.txt, F before centering
+is the normalized real fundamental trace of a simple loop, with two long
+x sides in layers 0 and 2 and length-2 transverse connectors. Its union
+of spatial links has M=O(N) at fixed physical extent, a=P/N. The full
+thermal variance is V=1/4+O(exp(-cN/(1+beta))) on the matched tori.
+Indeed leave open all the horizontal links on one straight side.
+No two occur on a common elementary plaquette. Given the other links
+each is an independent vMF SU(2) tilt of length <=6 beta. Conditional
+Fourier matrices of the complete loop for spin 1/2 and 1 contract by
+exp(-cN/(1+beta)), by the Bessel ratio bound in section 3 of
+PolynomialReferenceStrengthForConditionalWilsonSheet.txt. This controls
+the first and second moments and the Haar variance of Re q is 1/4.
+
+The matched-circumference result of
+PhysicalWilsonWordHeatLowerBoundOnTheMatchedCircle.txt gives
+
+                   R^(-1)<=exp[C(1+M/sqrt(beta))].
+
+It uses the aligned fine tail with the fixed strict-cell width b, N/b
+even, T=hN, h a positive integer, and beta comparable to log N.
+Combining (2) and (4) shows that the relative marked contribution is
+at most C exp[-c' R_0^2+C(1+M/sqrt(beta))], uniformly for 2<=d<=T/2.
+For instance R_0=ceil(sqrt(N)) makes this <=exp(-c''N) despite the
+patch's physical diameter being O(P/sqrt(N)). The estimate also holds
+on all patches of that size on all layers at the central time by the
+pointwise union bound in (1), paying only a polynomial prefactor.
+At odd d it is the absolute value of a signed marked path integral;
+it does not bound the integral with the absolute endpoint product.
+
+The exact slow witnesses and their common-center variants all give
+E_red=0 on their middle layer. Histories remaining below the threshold
+in (4) in one such central patch likewise carry a vanishing fraction
+of this actual finite-period heat signal. The construction excludes
+that mechanism after normalization. It leaves open whether neutral
+correlations from histories passing every such one-sided test exhibit
+a common positive exponential decay rate.
+
+4. Positive-heat anchoring and a common positive bridge mixture
+
+The one-tick information in (2) need not be taken at the bare source.
+Fix a nonnegative integer b with b+1<=min_i x_i and b+1<=d, and put
+R_b=D(b+1)/D(b). Repeating section 1 with the supporting extrapolation
+at b,b+1 gives
+
+ |D_bad|/D(d) <= p (||F||_infty^2/D(b))^(2/T)
+                       R_b^[-2(1-b/T)].                            (5)
+
+Indeed g_b(x)=log(D(x)/D(b))-(x-b)log R_b is nonnegative and
+nondecreasing for x>=b+1. Insert it at the two x_i and at d in
+(3), using d-sum_i theta_i x_i/2=2. For a midpoint indicator,
+this holds simultaneously for every such event with the same
+source-dependent multiplier. It also holds for any bounded
+nonnegative slice function G, taking B=K G K and p any pointwise
+upper bound for B/K^2. No rescaling of G enters the multiplier.
+
+Consider the actual Wilson source F=beta(E_p-E_T E_p) at one spatial
+plaquette, T=N on isotropic matched tori. Then ||F||_infty<=2 beta,
+V->3/8 and for each fixed integer j the limiting D(j) is (3/2)k(j)^2
+with k(j) comparable to (1+j)^(-4), by the finite-neighbourhood
+calculation in NeutralPlaquetteMicroscopicWardLimit.txt, section 3.
+Only a positive bounded V and a lower bound c(1+j)^(-8) at each
+fixed j in the mesh limit are needed here. If b=floor(sT) for a
+fixed 0<s<1/2, convexity gives D(b)>=V(D(j)/V)^(b/j) when b>=j.
+Take the mesh limit at fixed j and then j->infinity. Since D(b)<=V
+by convexity and symmetry of log D, this proves
+
+                  log D(b)=o(T),   -log R_b=o(1).
+
+For the second conclusion use 0<=-log R_b<=log(V/D(b))/b on the
+fine tail. In addition log ||F||_infty=O(log(2+beta)) from above.
+Therefore for any later even d with d/T tending to a value in
+(s,1/2], the multiplier after p in (5) tends to one. In particular
+any two-step bridge bound p, even one vanishing arbitrarily fast
+in the mesh, transfers to this actual positive-physical-heat
+probability with upper bound (1+o(1))p. The limit does not use a
+vacuum substitution or tight continuum energy distribution.
+
+There is a simultaneous measure-theoretic consequence. Write
+mu for the midpoint slice law in the normalized Hilbert--Schmidt
+state in section 1. For endpoints U,V let nu_(U,V) denote the
+ordinary normalized original two-step bridge law on its middle
+slice. Taking p=sup_(U,V) nu_(U,V)(G) in (5) gives for every
+continuous G>=0
+
+       mu(G)<=c_T sup_(U,V) nu_(U,V)(G),            c_T=1+o(1).
+
+One can take c_T at least one. There exists a SINGLE probability
+mixture nu_bar of these endpoint-conditioned Wilson laws such that
+mu<=c_T nu_bar as measures. To prove this, the endpoints range
+over a compact space and the bridge is weakly continuous there
+(K is continuous and K^2 strictly positive). Its mixtures form
+a convex weakly compact set. All positive submeasures dominated
+by c_T times one of these mixtures form another convex weakly
+compact set, by bounded mass and closedness of domination. If
+mu lay outside it, a continuous real test phi would strictly
+separate mu from all these submeasures. Their supremum at phi
+equals c_T sup_(U,V) nu_(U,V)(max(phi,0)), contradicting the bound
+for the nonnegative test max(phi,0). The argument works on the
+compact gauge quotient or on full spatial Haar with the physical
+projection, whose endpoint kernel is invariant in either variable.
+Consequently ||mu-nu_bar||_TV<=1-1/c_T and the relative entropy
+D_KL(mu||nu_bar)<=log c_T. Here total variation means supremum
+over events. This identifies a positive bridge mixture approximating
+the whole middle slice. Its endpoint mixing distribution depends
+on the source and the heat separation; long-distance correlations
+of that distribution are not bounded by the present argument.
+
+For any even k dividing T the same argument at an even separation
+d>=k applies to B=K^(k/2) G K^(k/2) with the original k-step
+bridge bound B<=p K^k. Use the integer Schatten exponent T/k and
+theta=1-k/T, x=(d-k)/theta, choosing b+1<=x. The multiplier is
+(||F||_infty^2/D(b))^(k/T) R_b^[-k(1-b/T)]. It tends to one at
+each fixed aligned k in the plaquette application. Common positive
+mixture domination thus holds for midpoint laws of bridges across
+any such fixed number of fine ticks.
+
+5. The full central path segment, its negative mass, and an explicit mixture
+
+Continue on the original thermal circle. Put k<=d<=T/2 and require
+q=T/k to be an even integer. Place a central segment of k full Wilson
+ticks inside the d arc, leaving l_-=floor((d-k)/2) ticks on its left
+and l_+=ceil((d-k)/2) ticks on its right. The segment may carry any
+bounded path observable G, including its two endpoints, every spatial
+slice between them, and the temporals integrated in the transfer.
+Ordinary bridge disintegration, with magnetic half-weights at the cuts,
+gives its insertion kernel
+
+             B_G(U,V)=K^k(U,V) nu_(U,V)^(k)(G).
+
+Here nu^(k) is the actual normalized homogeneous k-step Wilson bridge
+at the specified full endpoints. This convention also permits an
+observable of fewer interior coordinates by ignoring the rest. Use
+the full Haar realization and its physical projectors when necessary.
+For a non-gauge-invariant mark, leave B_G on the full slice space;
+the adjoining projected K factors give the correct physical endpoint
+trace. Compactness, continuous positive bare integrands, and bounded
+G ensure these kernels are Hilbert--Schmidt.
+
+Write p=sup_(U,V) nu_(U,V)^(k)(|G|). B_G can be nonsymmetric and
+can have both signs. Nevertheless |B_G(U,V)|<=p K^k(U,V) and
+
+    ||B_G||_q^q=Tr[(B_G^* B_G)^(q/2)]<=p^q Tr K^(kq)=p^q Z_T.   (6)
+
+To verify this, expand the integer trace as a cyclic integral of
+alternating conjugated/reversed and forward kernels, take absolute
+values in the integrand and use the symmetric positive kernel K^k.
+This is the reason for even q; positive operator order is not assumed.
+
+Let mu(G)=E_T[F(0)F(d)G]/D(d) denote the normalized source-segment
+functional. It is a finite REAL signed measure for real F, and
+mu(1)=1. In section 1 use the two l_i just defined in the Holder and
+interpolation bounds, now with theta_i=(T-d+2l_i)/T,
+x_i=2l_i/theta_i and 1/q=k/T. Then theta_i>0, theta_i<=1,
+sum theta_i/2=1-k/T and sum theta_i x_i/2=d-k. The exponents in
+(6) and in the two interpolations again cancel Z_T exactly. At an
+anchor b with b+1<=min_i x_i, the same convexity computation gives
+
+   |mu(G)|<=c_(T,k) sup_(U,V) nu_(U,V)^(k)(|G|),
+   c_(T,k)=(||F||_infty^2/D(b))^(k/T) R_b^[-k(1-b/T)].            (7)
+
+This bound is simultaneous for ALL bounded path tests on the segment.
+In applications b+1<T/2, so R_b<=1. The integral representation and
+(6) cover measurable tests directly. Keeping the endpoints and
+subsequently projecting to any cylinder of segment observations is
+allowed. Positivity of D(d) follows from the two thermal energy
+indices. A particular nonnegative segment event may have negative
+mu-mass, including at macroscopic positive d. Single-midpoint-slice
+positivity at even d follows from its separate Hilbert--Schmidt
+square; positivity of the entire segment is not needed here.
+
+To see the common positive mixture explicitly, integrate out the
+complementary path, writing H(V,U) for its real kernel containing
+the two F insertions. Equivalently H is the oriented kernel of
+K^(l_+) F K^(T-d) F K^(l_-). Define the signed endpoint measure
+
+      d pi(U,V)=H(V,U) K^k(U,V) dU dV/(Z_T D(d)).
+
+Then mu is exactly the mixture of the original k-step bridges with
+endpoint weights pi. In the segment including its endpoints the
+sign is precisely the sign of pi. Take G=sign H(V,U) in (7).
+The full variation mass of mu is at most c_(T,k). Hence, writing
+n=mu^-(1) for its negative mass, one has
+
+             n=(||mu||_variation-1)/2 <= (c_(T,k)-1)/2.            (8)
+
+Normalize the positive endpoint weights pi^+ by their mass 1+n
+and let nu_bar be their positive bridge mixture. If n>0 let nu_-
+be the analogous normalized negative-endpoint mixture. Then
+
+       mu=(1+n) nu_bar-n nu_-,
+       sup_E |mu(E)-nu_bar(E)|=n <= (c_(T,k)-1)/2.                 (9)
+
+The equality is for the path with endpoints recorded: the two
+positive mixtures are supported on disjoint sign sets. Under any
+projection to fewer coordinates the inequality continues to hold.
+The full variation norm of mu-nu_bar is <=2n. In particular the
+SAME positive bridge mixture works for every cylinder simultaneously.
+
+There is also a convex-separation form of the conclusion: applying
+(7) with sign H times any nonnegative G gives
+|mu|(G)<=c_(T,k) sup_(U,V) nu_(U,V)^(k)(G). Compactness and
+separation, as in section 4, therefore give a common probability
+mixture nu_dominating with |mu|<=c_(T,k) nu_dominating. In this
+endpoint representation one may simply normalize the absolute
+endpoint weights |pi|; the resulting mixture is |mu|/(1+2n).
+No relative entropy of the signed measure is asserted.
+
+6. Quantitative window for growing central segments
+
+Use F=beta(E_p-E_T E_p), T=N on the isotropic matched schedule,
+b=floor(sT) and d/T->s' with 0<s<s'<=1/2. There is an explicit
+rate in (7) from GrowingDistanceNeutralPlaquetteEstimate.txt, (1):
+at j<=floor(beta^(1/16)), D(j) differs from (3/2)k_Maxwell(j)^2
+by at most C epsilon, epsilon=beta^(-1/240)(log beta)^(1/4).
+The Maxwell kernel is comparable to j^(-4) at j>=1. Choose
+
+    J=floor(c_0 epsilon^(-1/8))
+      =floor(c_0 beta^(1/1920)/(log beta)^(1/32)).
+
+For c_0 sufficiently small and beta sufficiently large, 2J lies
+inside the stated window and both D(J) and D(2J) lie between
+positive constants times J^(-8). Indeed at 2J the error is less
+than half the Maxwell lower term for that choice of c_0. The
+secant slope of log D from J to 2J is therefore at least -C/J.
+By convexity, for b>=2J,
+
+    -log R_b<=C/J,
+    -log D(b)<=C+8 log J+C(b-2J)/J.
+
+Together with ||F||_infty<=2 beta these estimates give
+
+   0<=log c_(T,k)<=C k [1/J+log(2+beta)/T].                       (10)
+
+Consequently for every aligned k=o(J) with T/k even, including
+any growing k satisfying that divisibility along the chosen mesh
+sequence, the normalized signed law of the ENTIRE central segment
+is within O(k/J) in (9) of one explicit positive mixture of true
+k-step bridges. The segment then contains a growing number of fine
+time slices with vanishing physical duration. This does not supply
+a comparison to a macroscopic-width path or bound the long-distance
+correlations in the distribution of the two bridge endpoints.

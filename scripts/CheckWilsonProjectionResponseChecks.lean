@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonProjectionResponseChecks
+
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.quadratic_score
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.variance_remainder
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.test_variance
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.posterior_slope
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.pin_inverse
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.two_independent_channels
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.error_multiplier
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.field_scaling
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.normalized_curvature_cost
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.strip_cost
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.response_cost
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.coefficient_cost
+#print axioms UnifiedTheory.Audit.WilsonProjectionResponseChecks.shifted_dot

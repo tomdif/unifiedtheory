@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonFourFoldRigidity
+
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.polynomial_coefficients
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.sum_abs
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.two_zeroes
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.square_pairs
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.adjacent_gaps
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.separation
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.bad_bin
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.first_three
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.one_atom
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.first_atom_bound
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.increasing_sign
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.fourth_power_means
+#print axioms UnifiedTheory.Audit.WilsonFourFoldRigidity.end_cost

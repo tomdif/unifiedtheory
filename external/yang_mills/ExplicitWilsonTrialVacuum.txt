@@ -1,0 +1,145 @@
+AN EXPLICIT WILSON TRIAL VACUUM: SOLVABLE REFERENCE, EXTENSIVE RESIDUAL
+2026-11-16. Tenth round, parent derivation.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. An exactly computable positive reference for the original transfer
+Work on a periodic spatial SU(2) lattice of side n>=4, N=n^3 vertices,
+with M=3N links and 3N spatial plaquettes. Haar measure is normalized.
+Let S(U)=sum_p[1-Re U_p], w=exp(-beta S/2). Absorb the field-independent
+temporal normalization into K, so that on gauge-invariant states
+
+ K=M_w C_beta M_w,
+ C_beta=product_e C_(beta,e),
+ c_beta(q,r)=exp[beta Re(q r^(-1))]/z(beta),
+ z(beta)=2 I_1(beta)/beta.
+
+This is the actual product-kinetic representative on that sector. It
+does not assert pointwise equality with the temporally gauge-averaged
+kernel off that sector. Both representatives agree on the trial vectors
+and physical observables used here. C_beta1=1.
+
+Choose the explicit, positive, gauge- and center-invariant trial vector
+
+ phi=w^(-1)=exp(beta S/2).
+
+At every finite volume it is a bounded Haar L2 vector. Exactly,
+
+ K phi=w,
+ r(U):=(K phi)(U)/phi(U)=w(U)^2=exp[-beta S(U)].             (1)
+
+The row-normalized trial transform
+
+ R_phi(U,V)=K(U,V)phi(V)/(K phi)(U)
+
+is C_beta in the product representative. Its stationary probability
+is proportional to phi(U)(K phi)(U)dU=dU. The reference law is exactly
+Haar; no true-vacuum h is used. The reference can therefore be analyzed
+independently of the physical vacuum. Equation(1), however, is not a
+Perron eigenvector equation: its row multiplier is not constant.
+
+2. Even a physical reference eigenmode exposes the volume cost
+The normalized trial Rayleigh value and largest row multiplier are
+
+ q=<phi,K phi>/<phi,phi>=1/integral exp(beta S)dU,
+ b=ess sup r=1.                                           (2)
+
+Each elementary plaquette has four distinct links. Haar integration
+of one link gives E Re U_p=0, so E S=3N. Jensen implies
+
+                         q<=exp(-3 beta N).                (3)
+
+The character W_p=Tr(product_(e around p)U_e) has Haar mean zero,
+norm one, and is gauge invariant and neutral under the global center
+transformations relevant to contractible loops. A one-link fundamental
+matrix element is a C_(beta,e) eigenfunction with eigenvalue
+
+                         a1=I_2(beta)/I_1(beta)>0.
+
+Linearity in each of the four links, including the inverses on reverse
+orientations, therefore gives
+
+                         C_beta W_p=a1^4 W_p.              (4)
+
+Thus the exact reference spectral gap delta_phys on the physical
+center-neutral sector is at most1-a1^4. We do not need to identify
+the rest of its spectrum for this argument.
+
+SwarmTrialVacuumComparison.txt proves the sufficient certificate
+
+              q>b(1-delta_phys)                            (5)
+
+for separating the top two eigenvalues of K. Even if the BEST reference
+gap were supplied, this certificate fails for the explicit trial once
+
+             exp(-3 beta N)<=a1^4,
+       N>=4 log(1/a1)/(3 beta).                            (6)
+
+This happens at large volume for every fixed beta>0. The example uses
+the original Wilson magnetic action, an exact solvable reference, and
+a physical plaquette mode. It shows that this particular global trial
+certificate loses volume control; it is not evidence for a zero Wilson
+mass gap. It also does not bound the quality of more accurate trials.
+
+The opposite extreme phi=h makes r constant and gives the exact Doob
+operator, but then its reference gap is the original unknown gap.
+The useful search must control both trial residuals and reference
+mixing without assuming either of these extremes solves the problem.
+
+3. A local repair is exact for independent factors
+The loss in(5) is not intrinsic to every trial-vacuum calculation.
+Suppose K= tensor_i K_i is actually an independent product, with
+strictly positive PSD factors, and phi=tensor_i phi_i. Let q_i,b_i,
+delta_i be independently certified single-factor quantities. Then
+
+ lambda0(K_i)>=q_i,
+ lambda1(K_i)<=b_i(1-delta_i),
+ lambda1(K)/lambda0(K)
+   =max_i lambda1(K_i)/lambda0(K_i)
+   <=max_i b_i(1-delta_i)/q_i.                              (7)
+
+The first equality follows directly from tensor-product spectra and
+positivity. A local margin in every factor therefore survives arbitrary
+volume. Applying(5) only once to the full product would instead give
+
+ q/b=product_i(q_i/b_i),
+ 1-delta_product=max_i(1-delta_i),                          (8)
+
+which can fail exponentially in the number of factors. The distinction
+is between a proved local factorization and a global oscillation bound.
+
+For an explicit test let
+
+ C_s=[[1+s,1-s],[1-s,1+s]]/2, 0<s<1,
+ w=diag(1,exp(-u)), u>0,
+ K_i=w C_s w, phi_i=(1,exp(u)).
+
+Then R_phi=C_s, b_i=1, q_i=2/(1+exp(2u)), delta_i=1-s.
+Choosing s=0.3,u=0.2 gives q_i>s, so(7) certifies a positive gap
+for every tensor power. Formula(8) nevertheless fails for sufficiently
+many factors. Full small tensor matrices independently check this.
+This two-state example is not a Wilson field theory.
+
+4. The interaction that a successful repair must control
+For Wilson theory, the magnetic multiplication w couples adjacent
+links and plaquettes. The exact product of kinetic convolutions does
+not make the whole K a product. Formula(7) cannot be assigned to it.
+Likewise -log(M_w C_beta M_w) cannot be replaced by
+-2log(M_w)-log(C_beta) when the factors do not commute.
+
+The next useful estimate would be a local comparison of the interacting
+centered transfer defect or reconstructed Hamiltonian with a controlled
+reference, including its true vacuum and all generated interactions.
+Its error must be relative to the physical gap scale, not a global
+row-residual bound whose loss grows with volume. The independent
+finite-retained-matrix certificate in SwarmCertifiedRetainedSpectrum.txt
+provides another way to certify a finite-volume margin without a trial
+vacuum, but its uniform continuum margin remains to be established.
+
+5. Verification
+The companion probe checks normalized SU(2) character integrals and
+original four-link noncommuting plaquette convolutions, evaluates the
+explicit volume thresholds, and compares the product repair against
+complete finite tensor spectra. Numerical quadratures check the
+identities; the statements above follow analytically from the original
+kernel, Haar invariance, Jensen and spectral factorization. No finite
+quadrature is promoted to a continuous physical spectral certificate.

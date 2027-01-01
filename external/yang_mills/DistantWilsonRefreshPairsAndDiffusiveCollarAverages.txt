@@ -1,0 +1,215 @@
+Distant pairs of Wilson refreshes and a diffusive-time collar test
+19 November 2026
+
+A finite-box sufficient condition for the physical transfer gap can average
+its pinned gap over the actual interacting Wilson collar dynamics. On a box
+of L fine ticks the averaging can last a small fixed fraction of L^2 single-
+link refresh time, at every finite coupling. The estimate uses all physical
+actions in the collar and holds in the global gauge-invariant sector. No
+strict weak-coupling excess for the averaged local gap has been obtained.
+
+1. The second refresh at a distant link
+
+Use the homogeneous finite periodic four-dimensional SU(2) Wilson law. Let
+h_i=I-E_i be the orthogonal fluctuation projection for resampling positive
+link i from its actual conditional law given all other links; H=sum_i h_i.
+Use the even side L and reflected tent boxes of ReflectedBoxesForTheSamePinnedWilsonGap.txt.
+All periods are at least 2L+6, and distance below is periodic maximum-norm
+distance between link roots. Let the reflected/translated local generators
+be H_v=sum_i w_(v,i)h_i, and use sum_v to mean a sum over translations with
+the normalized average over the 16 reflections. Write S_1(L) for sum_v
+w_(v,i) and c_0(L), p(L)=T_1(L)+5U(L)/4 for the coefficients in that note.
+Thus p(L)L^2/S_1(L)->5/4 and S_1(L)/c_0(L)->6.
+
+For any even 4<=r<=L and arbitrary Hilbert vector f, define b_r=p(r)/c_0(r).
+Then b_r<=C/r^2 and
+
+ sum_(i,j: dist(i,j)>=r+2) ||h_j h_i f||^2 <= ||Hf||^2+b_r<f,Hf>.     (1)
+
+The sum is over ordered pairs. To prove it, repeat the reflected translated
+square comparison at side r. In c_0(r)H^2-sum_v H_v^2 the diagonal and
+six opposite-face-pair errors are bounded below by -p(r)H as in the cited
+note. All other surviving terms are nonnegative commuting products. For
+root distance >=r+2 no single profile can cover both links, even with the
+one-step endpoint shifts due to reflection. Each such ordered product
+therefore has coefficient exactly c_0(r). Since h_i,h_j commute, its form
+equals ||h_j h_i f||^2. Dropping the remaining positive terms and using
+sum_v H_v^2>=0 proves (1). In particular E=<f,Hf> and spectral support
+0<H<=Lambda imply that the left side is <=(Lambda+b_r)E.
+
+2. Retain the full collar law and evolve its pins
+
+Let Gamma_v consist of all exterior links incident to a Wilson plaquette
+touching the updated L-box. Pinning Gamma_v specifies its complete finite
+conditional law. Write delta_v(y) for the positive weighted conditional
+refresh gap on all interior-gauge-invariant functions of the box. Use any
+nonnegative measurable finite-box bound d_v(y)<=delta_v(y) with
+0<=d_v<=D/L^2. D is a fixed number on the physical scaling sequence. This
+clipping prevents very large gaps from being needed in the error budget.
+Then, on globally gauge-invariant f,
+
+    <f,H_v^2 f> >= sum_i w_(v,i) <h_i f,d_v h_i f>.                   (2)
+
+Indeed (2) holds by spectral calculus on each pinned fiber, where d_v is
+a number, and <f,H_v f> is the sum of weighted ||h_i f||^2.
+
+With all links off Gamma_v frozen, let A_v=sum_(j in Gamma_v) h_j and set
+K_(v,t)=exp(-t A_v). This is a genuine continuous-time heat-bath Markov
+kernel on all pins in Gamma_v under the true joint law conditional on their
+complement. It is reversible for the original measure. Its kernel and the
+function K_(v,t)d_v require only a finite stencil containing B_v, the pins
+and their incident neighboring links. A common lower bound on the evolved
+reading is denoted by d_av, meaning K_(v,t)d_v >= d_av almost everywhere
+for each reflected box. Equivalently use an essential infimum over the
+finite stencil. No pointwise lower bound on d_v itself is required.
+
+For a reversible Markov semigroup and 0<=d<=D/L^2, stationarity gives
+
+ |<|g|^2,(I-K_t)d>| <= sqrt(2)(D/L^2)||g|| sqrt(t <g,A g>).            (3)
+
+Use the symmetric pair measure dmu(x)K_t(x,dy). The integral on the left
+is one half the integral of (|g(x)|^2-|g(y)|^2)(d(x)-d(y)). Factor the
+difference in moduli, bound their sum in pair L^2 by 2||g|| and use
+I-K_t<=tA. This works for complex g and needs no bound on its density.
+
+Call (v,i) deep if i is in the support of w_(v,i) and its root is at
+distance >=r+2 from all of Gamma_v; otherwise a supported pair is fringe.
+For each fixed i the fringe fraction of its summed weights is at most
+eta<=min(1,C(r+4)^2/L^2) for an absolute C. Indeed Gamma_v lies at the
+box boundary up to a bounded number of lattice layers. There are at most
+C L^3(r+4) fringe translations, each having w<=C(r+4)/L. Divide by
+S_1(L) comparable to L^4. The endpoint shifts in reflections change the
+number of layers by at most two. On the deep pairs (1) gives
+
+ sum_(v,i deep) w_(v,i) <h_i f,A_v h_i f>
+   <= S_1(L) (||Hf||^2 + b_r E).                                     (4)
+
+For each ordered i,j the total coefficient in (4) is bounded by
+sum_v w_(v,i)=S_1(L). Apply (3) to g=h_i f, average over deep pairs, and
+use Cauchy-Schwarz on the sum, together with sum_(v,i)w_(v,i)||h_i f||^2
+=S_1(L) E. On the fringe keep the nonnegative genuine bound (2). The
+same reflected-square comparison at side L now yields, for any nonzero
+global gauge-invariant f spectrally supported in 0<H<=Lambda,
+
+ ||Hf||^2/E >= [S_1(L)/c_0(L)] [d_av(1-eta)-p(L)/S_1(L)
+                     -sqrt(2)(D/L^2) sqrt(t (Lambda+b_r))].            (5)
+
+All comparisons up to (5) are in the original finite lattice probability.
+They do not require a uniform gap or mixing time for the pin dynamics.
+
+3. Physical-size implication and an exact Wilson pin update
+
+Take L even with aL->R_phys>0, arbitrary sufficiently large aligned
+periods, beta on the specified mesh trajectory, r->infinity, r=o(L), and
+t=o(r^2). If liminf L^2 d_av > 5/4 uniformly in these data, (5) gives a
+global auxiliary gap gamma>=k/L^2 for some k>0. In detail, take any small
+Lambda=k/L^2 below the limiting right side of (5), for example k=3kappa
+if the liminf is >=5/4+kappa. An occupied spectral interval (0,Lambda]
+contradicts ||Hf||^2<=Lambda E. The finite Wilson physical-time comparison
+in FiniteWilsonBoxTestAtFixedPhysicalSide.txt then gives physical transfer
+energy >=c sqrt(k)/(aL) with an absolute constant, uniformly in the global
+spatial size. Any use for continuum shear also requires the stated source
+matching and the ordered continuum and period limits.
+
+For a fixed positive margin one may even choose t=epsilon L^2, with a
+small fixed epsilon depending on D and that margin. Taking r/L of order
+epsilon^(1/6) balances (r/L)^2 and sqrt(t)/r; the scaled error is bounded
+by C D[epsilon^(1/3)+sqrt(epsilon k)]+o(1). This version requires the
+same strict excess for these evolved pins, after accounting for the error.
+It allows positive physical diffusive time a^2 t in the finite-box test.
+
+There is a direct variant for parallel pin refreshes. Partition Gamma_v
+into Q proper colors, Q bounded independently of the box, with no common
+plaquette inside a color. Given the complement, all variables of one color
+are independent with their exact Wilson one-link staple laws. Simultaneously
+resampling that entire color is the reversible projection P_c=prod_(j in c)
+E_j, with I-P_c <= sum_(j in c)h_j by commutativity. Thus the reversible
+generator sum_c(I-P_c) is bounded above by A_v in forms and (3)-(5) apply
+unchanged. This permits actual resampling of every fine pin, including
+joint functions of their short plaquettes, with zero dependence on color
+cardinality. For a prescribed ordered sweep, telescope d-P_1...P_Q d as a
+sum of (I-P_c) applied to later Markov transforms of d. Each of these has
+oscillation <=D/L^2. In (3) use <g,(I-P_c)g> for the single reversible
+step. Cauchy-Schwarz over colors gives per-sweep error at most
+sqrt(2Q)(D/L^2) sqrt(Lambda+b_r) times the total weighted energy. After n
+ordered sweeps multiply this error by n. Thus n=o(r) such full sweeps are
+allowed with vanishing scaled cost when Lambda=O(L^(-2)) and r=o(L).
+
+4. A product-Haar exceptional-set test on all fine pins
+
+In one full ordered proper-color sweep every pin is resampled exactly once.
+At any update the conditional density relative to normalized Haar is
+exp(k n.q)/Z_k with 0<=k<=6 beta. A spherical cap of radius
+(1+k)^(-1/2) around n gives Z_k>=c exp(k)(1+k)^(-3/2); hence every update
+has density <=B_beta=C(1+beta)^(3/2). Variables of the same color may be
+ordered arbitrarily because their conditionals are independent. For any
+k specified distinct pins, at the last of their sampling times its conditional
+law given all previous updates has the same density bound. Conditioning on
+just the previously sampled specified pins preserves that bound. Induction
+gives domination of their final joint marginal by B_beta^k times product
+Haar, uniformly in the initial state and all frozen coordinates. No independence
+between different colors is used.
+
+For instance suppose delta_v >= D/L^2 outside an arbitrary exceptional set
+D_v of pin configurations and take d_v=(D/L^2)1_(outside D_v). If D_v is an
+event on k specified pins of Haar volume p_L, one full sweep gives
+
+  (P_1 ... P_Q)d_v >= (D/L^2)[1-min(1,B_beta^k p_L)].                 (6)
+
+This can use every interior-facing fine pin, with k=O(L^3), and arbitrary
+dependencies within its exceptional set. By section 3, if D>5/4 and
+B_beta^k p_L->0, the physical finite-size certificate passes. More generally
+the right-hand scaled constant need only exceed 5/4 by a uniform margin.
+On a logarithmic coupling schedule the density price in logarithms is
+O(L^3 log log L); for example exp(-c L^3 log L) pays it. Establishing a
+sufficient bound for the actual set of low-gap pins remains the main input.
+
+For gauge-invariant exceptional sets of all the pins the exponent k in (6)
+can be reduced to the cycle rank of the finite pin graph. Choose any spanning
+forest of that graph and freeze its links. For arbitrary fixed forest values
+one can set all those tree links to I by site gauges. Their action on each
+remaining chord is a left and right multiplication preserving Haar; the
+chosen site gauges depend only on the frozen forest. The pinned local gap
+is invariant under all these transformations by extending the vertex gauges
+over the box and changing integration variables in its conditional law.
+Thus for a gauge-invariant event D_v the product-Haar probability on just
+the chords, given any forest values, equals the full product-Haar probability
+p_L. Resample only these chords once in proper colors. The support and
+gradient estimates above still apply to this subset of Gamma_v, and (6)
+now costs B_beta to the power |Gamma_v|-|vertices|+|components|. This
+eliminates all independent tree-link coordinates from the volume price.
+
+The volume order of the density price cannot be reduced arbitrarily for
+one ordered sweep. To see the scale, start every link at I and freeze the
+non-pins at I. After Q bounded color passes, every updated link has
+E|U_i-1|^2<=C_Q/beta for beta>=1. Indeed before one update let all previously
+sampled links have squared chord means <=m. Each of the six staples is a
+product of three links or inverses, so the unnormalized resultant vector
+A differs from 6 times the unit quaternion in squared mean by <=C m.
+On |A-6|<=3, its direction is within C|A-6| of 1 and its length >=3.
+For concentration k=beta|A| the mean squared chord to its direction is
+<=C/(1+k), by integrating exp[-k(1-cos theta)] sin^2(theta) dtheta
+and using the same cap lower bound. On the complementary event use the
+bound 4 and Markov inequality. This proves the recursion m'<=C(m+1/beta)
+for one color, and the assertion follows starting at m=0.
+
+On the upper face normal to coordinate 4 there are k'>=cL^3 disjoint
+tangential plaquettes made entirely of exterior pins: tangential links on
+that face enter the incident mixed normal-tangential plaquettes based one
+layer inward. Select plaquettes in a fixed orientation on a separated grid
+away from the edges of the face. Their total face price thus has expectation
+<=C_Q k'/beta after that sweep. With probability >=1/2 it is <=2C_Q k'/beta.
+Under product Haar on the fine pins the k' disjoint plaquette holonomies are
+independent Haar. Since int exp[-beta(1-Re U)] dU<=C beta^(-3/2), Chernoff
+bounds the Haar probability of the same event by [C'_Q beta^(-3/2)]^k'.
+Restricting each of these Haar holonomies to a cap of radius c_Q/sqrt(beta)
+gives the converse lower bound [c'_Q beta^(-3/2)]^k'. The event is gauge
+invariant. Thus one sweep can assign order-one probability to a set with
+log Haar volume -(3/2)k' log beta + O_Q(k'). This concerns the refreshed pins;
+it makes no assertion that their conditional box gap is small.
+
+The reflected threshold still requires sufficiently large evolved local
+gaps. The present calculation gives no lower bound on K_(v,t)d_v beating
+that threshold for homogeneous Wilson at large beta. In particular local
+pin averaging is not a physical time step, and the existence or uniqueness
+of a finite-volume Gibbs law alone gives no quantitative margin in (5).

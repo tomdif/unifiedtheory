@@ -1,0 +1,193 @@
+Screened threshold events of late-prepared Wilson states
+19 November 2026
+
+For the stationary one-tick Wilson transfer P = exp(-aH), let f be a
+nonzero real centered function of the full physical cut with f in Dom(H).
+Measure the fraction W of the squared deviations about a median for which
+the threshold event can be read from a screened long-segment graph, with
+relative error at most 1/32. The graph may vary freely with the threshold.
+Then
+
+          W <= 64 ||(I-P)f||_2^2 / ||f-median(f)||_2^2
+            <= 64 a^2 ||Hf||_2^2 / ||f||_2^2.                    (1)
+
+Here screening is the bound against the entire opposite cut from
+LongWilsonGraphHolonomiesAgainstTheFullPhysicalCut.txt, sections 1-2.
+A graph-to-graph correlation bound alone would give a different test.
+No physical gap is used. The first inequality only needs f in L^2.
+
+1. The measured fraction and the crossing estimate
+
+Write l for a median, g_+=(f-l)_+ and g_-=(l-f)_+. For each sign and
+t>0 put A_t={g>t}, p_t=pi(A_t). Select any measurable set R of positive
+thresholds for which there exists a graph event B_t with
+pi(A_t symmetric_difference B_t)<=p_t/32. Only the set of thresholds
+needs to be measurable. The proof bounds each crossing before integrating,
+so requires no jointly measurable choice of graphs. Define
+
+   U = sum_sign int_R 2t p_t dt,       W = U/||f-l||_2^2.
+
+Integration over all levels instead gives ||f-l||_2^2. The change of
+variable u=t^2 gives exactly the weighting in section 9 of
+SixWilsonCutsAndPositiveExchangeCouplings.txt.
+
+Let X,Y be consecutive stationary cuts. For a positive-tail level take
+C={f<=l}, and for a negative-tail level take C={f>=l}, on the Y cut.
+The graph input is the following uniform joint-density bound, required
+of each selected graph with its own zeta:
+
+   Pr(B(X),C(Y)) >= exp(-2 zeta) pi(B)pi(C),
+   exp(-2 zeta) >= 2-sqrt(2).
+
+It follows from conditioning the private fine links of the graph at X,
+keeping the complete cut Y. Since pi(C)>=1/2 the relative approximation
+of A_t gives, for either sign,
+
+   Pr(A_t(X), C(Y)) >= [(2-sqrt(2))*31/64 - 1/32]p_t >= p_t/4.   (2)
+
+For the last inequality 31 sqrt(2) <= 44 follows by squaring.
+No lower cutoff on p_t is needed.
+
+2. Use the drift of the actual state
+
+Let D=I-P. For a positive-tail level, exchangeability of X,Y gives
+
+   <Df,1_A> = E[(f(X)-f(Y)) 1_{X in A,Y outside A}].
+
+Indeed the part on A times A integrates to zero. The remaining
+integrand is nonnegative since A is an upper level of f. On the
+subevent in (2) the difference is at least t. Thus <Df,1_A> >= t p_t/4.
+For a negative-tail level the same inequality holds with -Df.
+
+Set F_R(x)=int_0^x 1_R(t) dt for x>=0, using the separately chosen R
+for each sign. Put Phi=F_{R+}(g_+)-F_{R-}(g_-). For any x>=0,
+
+   F_R(x)^2 = 2 int_0^x F_R(t) 1_R(t) dt <= 2 int_0^x t 1_R(t) dt.
+
+This follows by absolute continuity and the chain rule. The two signs
+have disjoint supports at each cut, so Tonelli gives ||Phi||_2^2 <= U.
+Integrating the drift inequality gives
+
+                  U/8 <= <Df,Phi> <= ||Df||_2 sqrt(U).
+
+Fubini is valid even for unbounded f since |Df| (g_+ + g_-) is
+integrable. This proves the first part of (1), including U=0. Finally
+1-exp(-aE)<=aE on E>=0, and centering gives ||f-l||_2^2>=||f||_2^2.
+These prove the second part. The proof estimates a signed mean increment
+of f. Replacing it by the mean squared increment loses one power of a.
+
+3. Uniformity for late preparations and the shrinking clock
+
+Let G_j(s)=<v_j,exp(-s H_j)v_j> for a real centered stationary source,
+and f_{j,S}=exp(-S H_j/2)v_j. Pick 0<s_0<s_1 with bounded G_j(s_0)
+and liminf G_j(s_1)>0. For every S>=s_1 the spectral theorem gives
+
+   ||H_j f_{j,S}||^2/||f_{j,S}||^2
+       <= [4/(e^2(s_1-s_0)^2)] G_j(s_0)/G_j(s_1).               (3)
+
+In fact the left side is the mean of E^2 under the spectral measure
+tilted by exp(-S E). Increasing S can only lower it, since E^2 is
+increasing and the additional tilt is decreasing. At s_1 use
+sup_{E>=0} E^2 exp(-(s_1-s_0)E)=4/(e^2(s_1-s_0)^2).
+Equation (3) permits arbitrarily late preparation, even when G_j(S)
+itself becomes very small. A fixed bounded energy band works as well.
+
+Thus W_j=O(a_j^2) for all these sources. At any admissible block
+h_j>=a_j we have W_j/h_j -> 0. The same conclusion holds for
+preparation-time averages weighted by the heat if their support lies
+in S>=s_1 and the denominators are positive. In particular the graph
+levels cannot alone give a certificate requiring W_j >= c h_j, or
+the stronger square-root coverage required by the six-cut Cheeger
+argument, even at the shortest physical clock. This concerns the
+specified screened graphs and their level readouts. The coupled
+guard-tube variance in Gate B3** uses additional cut information.
+No estimate here upper bounds that variance or the full heat loss
+by O(a_j^2). The underlying Wilson law here is the stationary transfer
+law. A finite thermal torus and its reflected source norm require
+their own source identification.
+
+There is a sharper comparison with the observed heat loss itself.
+Write Delta_a G(S)=G(S)-G(S+a) and
+Delta_a^2 G(S)=G(S)-2G(S+a)+G(S+2a). Then
+
+   W_j(S) <= 64 Delta_a^2 G_j(S) / G_j(S).                       (3a)
+
+Indeed the numerator before multiplication by 64 is exactly ||Df||^2.
+Assume in addition that the calibrated heat decreases strictly over
+one fixed interval, with G_j(s_1)-G_j(s_1+T)>=c_0>0 eventually,
+T>0. Then for all S>=s_1 and h>=a,
+
+   W_j(S) <= C a [G_j(S)-G_j(S+h)]/G_j(S).                       (3b)
+
+To see this, Delta_a^2 G/Delta_a G is the mean of 1-exp(-aE)
+under the measure tilted by exp(-S E)(1-exp(-aE)). It decreases
+as S increases. At s_1 its numerator is at most
+4 a^2 G_j(s_0)/(e^2(s_1-s_0)^2). Its denominator is at least
+(a/T)c_0 for a<=T, by concavity in t of 1-exp(-tE). The ratio is
+therefore at most C a/64 at all later preparations. Also
+Delta_a G<=Delta_h G. This proves (3b) even if the fractional heat
+loss on the right approaches zero faster than any prescribed physical
+rate. The fraction W of recognizable squared deviations and the
+fractional heat loss are different observables. It is their ratio
+that goes to zero under the fixed-time drop assumption.
+
+There is also a statement directly about positive heat flux. Let Phi
+be the signed primitive from section 2 and Psi=f-l-Phi. Both Phi and
+Psi are nondecreasing functions of f. At every integer-tick clock
+h>0, with D_h=I-exp(-hH), stationarity and reversibility give an
+exact decomposition into nonnegative quantities
+
+   <f,D_h f> = <D_h f,Phi> + <D_h f,Psi>.                         (3c)
+
+Each pairing is half the mean product of the two corresponding
+increments on a true Wilson edge at clock h. Equivalently expand the
+increments as integrals of ordered threshold indicators. The first
+pairing integrates the positive two-threshold flux with one of the
+two integration variables restricted to the selected levels. Restricting
+either variable costs at most twice this term, by exchange of the two
+level variables.
+
+For the preparations in (3b), uniformly in S>=s_1 and EVERY integer-
+tick clock h>0, the selected share of this actual flux is O(a):
+
+        0 <= <D_h f,Phi> <= C' a <f,D_h f>.                        (3d)
+
+Indeed ||Phi||<=8||D_a f||<=8a||Hf||. Write d_h=<f,D_h f>.
+The ratio ||Hf||^2/d_T is bounded uniformly at all late S. It is
+the mean of E^2/(1-exp(-T E)) in the measure tilted by
+exp(-S E)(1-exp(-T E)). The quotient, extended by zero at E=0, is
+increasing, as follows from decrease of (1-exp(-T E))/E. Thus
+the ratio is largest at s_1, with its numerator bounded as in
+(3) before dividing by G and its denominator >=c_0. For 0<h<=T,
+||D_h f||<=h||Hf|| and d_h>=(h/T)d_T. For h>=T, use
+||D_h f||^2<=d_h and d_h>=d_T. Cauchy-Schwarz in (3c) now gives
+(3d) in both cases. The remaining thresholds consequently retain
+at least 1-O(a) of the positive all-pairs heat loss, even when that
+loss is very small. This yields a relative obstruction without
+inferring a positive lower bound for the remaining loss.
+
+4. Which level crossings can still give a lower bound?
+
+The argument has a version without a graph. Fix a depth fraction
+0<d<=1. For a positive-tail level put
+
+   q_d(t)=Pr(g(X)>t, g(Y)<=(1-d)t)/p_t
+
+with value zero when p_t=0, and use g_- for the negative tail.
+On that crossing the signed difference is at least d t. Taking the
+levels with q_d(t)>=k, 0<k<=1, in section 2 yields
+
+   [sum int_{q_d>=k} 2t p_t dt] / ||f-l||^2
+           <= 4 ||Df||^2 / [(d k)^2 ||f-l||^2].                (4)
+
+For both signs this follows with the same signed test Phi and no
+extra factor of two. Thus even an arbitrary family of true Wilson
+levels with a fixed probability of falling a fixed fraction of the
+way to the median has only quadratic weight on smooth states.
+There remains room for small crossing probabilities spread over many
+levels and for crossings between nearby levels. The exact test using
+all pairs of thresholds and their true flux is in
+RandomThresholdsOfTheTrueWilsonHeatSource.txt, equation (6).
+It retains those two possibilities. A common positive physical rate
+for that flux in the original four-dimensional Wilson theory remains
+to be proved.

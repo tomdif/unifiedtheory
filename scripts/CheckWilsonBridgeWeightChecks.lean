@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonBridgeWeightChecks
+
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.parabolic
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.general_recurrence
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.shifted
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.mass_rate
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.sh_pos
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.strict_mass_rate
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.far_terms
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.tilted_estimate
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.two_rounds
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.projection_tangent
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.optimal_scale
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.sufficient_rate
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.zero_threshold
+#print axioms UnifiedTheory.Audit.WilsonBridgeWeightChecks.negative_witness

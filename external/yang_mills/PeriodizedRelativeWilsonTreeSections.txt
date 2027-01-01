@@ -1,0 +1,242 @@
+Periodized relative tree sections for arbitrary SU(2) winding holonomies
+19 November 2026
+
+Let N>=3, V=N^3, and A_i(x) be SU(2) links on the periodic unit cubic lattice.
+Products carry vectors from the final vertex back to the initial vertex. Use
+unit quaternions, their Euclidean chord norm, and unnormalized counting norms.
+Write P_ij(x) for the positive ij-plaquette holonomy, and set
+
+ u=sum_(x,i<j) (1-Re P_ij(x))= (1/2)sum_(x,i<j)|1-P_ij(x)|^2.
+
+There are absolute c,C>0 such that if Nu<=c, one can choose a periodic
+background H, a vertex gauge g and a periodic relative trial section psi_0
+with the following properties. The background consists of three constant
+SU(2) links, potentially noncommuting, and a flat central sign seam in each
+direction. Its three based straight windings agree with those of A at one
+common vertex. Its plaquette energy satisfies u_H<=Cu. With
+
+ D_i psi(x)=A_i(x) psi(x+e_i) H_i(x)^* - psi(x),  L=sum_i D_i^*D_i,
+
+one has ||psi_0||_2^2>=cV and sum_i||D_i psi_0||_2^2<=C N^2 u, hence
+lambda_min(L)<=C u/N. With V_i(x)=g_x^* A_i(x)g_(x+e_i), one has
+
+ sum |V_i-H_i|^2 <= C N^2 u,    sum |V_i-H_i|^4 <= C N u^2,
+ ||V-H||_6 <= C sqrt(u),        ||grad(V_i H_i^*-1)||_2 <= C sqrt(u).  (1)
+
+The last two norms include all link directions; grad is the ordinary unit
+lattice difference. All constants are independent of N and of the windings.
+
+1. Choose the base and keep the noncommuting harmonic variables
+
+For each pair ij choose the coordinate of a plane normal to the remaining
+coordinate which minimizes its sum of |1-P_ij|^2. Each minimizing plane has
+energy <=2u/N. Their coordinates can be chosen independently and the planes
+meet at one vertex o, now taken as the origin. This is a deterministic form
+of base averaging. Write W_i for A's length-N axis-i winding based at o.
+The boundary of the lifted [0,N]^2 square in the ij base plane is the group
+commutator of W_i,W_j. Sliding an edge path across each square plaquette once
+changes its transporter by at most that plaquette's chord defect, because
+left and right unit quaternions preserve norm. Cauchy-Schwarz therefore gives
+
+ |W_i W_j-W_j W_i| <= N (sum_(base plane)|1-P_ij|^2)^(1/2)
+                    <= sqrt(2Nu).                                      (2)
+
+Choose central signs z_i so Re(z_i W_i)>=0 and write z_i W_i=exp(theta_i n_i)
+with 0<=theta_i<=pi/2, n_i a unit imaginary quaternion when theta_i>0.
+Put h_i=exp(theta_i n_i/N) and H_i(x)=z_i^[x_i=N-1 mod N] h_i. For zero
+angle set h_i=1. Each straight H winding equals W_i. Its central seam signs
+cancel on each plaquette. For unit quaternions |ab-ba|=2|Im a x Im b|.
+Since sin(theta/N)/sin(theta)<=pi/(2N) on this hemisphere, all H plaquettes
+satisfy |1-P^H_ij| <= (pi/2N)^2 |W_i W_j-W_j W_i| <= C sqrt(u/N^3).
+In particular u_H<=Cu and every H coordinate plane has squared defect sum
+<=Cu/N. Factoring the center before taking roots removes any branch loss
+when a winding lies close to -1.
+
+2. Two tree estimates on the periodic lift
+
+Periodically lift A,H to Z^3. For X=A or H let P_X(x) be the transporter
+from x back to o along the path starting at o that first takes x_1 signed
+steps along axis 1, then x_2 along axis 2, then x_3 along axis 3. Negative
+steps use inverse links. Define the unit quaternion
+
+                     G(x)=P_A(x)^* P_H(x).
+
+Estimates below hold on boxes |x_i|<=bN, with constants depending only on a
+fixed numerical b, e.g. b=4. A bounded number of lifted periods only repeats
+each projected plaquette in a given coordinate strip a bounded number of
+times. The two estimates needed for periodization are
+
+ sum_(x in box,i) |D_i G(x)|^2 <= C_b N^2 u,                           (3)
+ sum_(x in box,i) |G(x+Ne_i)-G(x)|^2 <= C_b N^4 u.                    (4)
+
+For (3) bound |D_iG| by the sum over X=A,H of
+|P_X(x)X_i(x)-P_X(x+e_i)|. Move the appended unit i step to its ordered
+position. For i=3 the two paths agree after cancellation. For i=2 only a
+unit-width 23 strip along the last, axis-3 leg is swept. For i=1 a unit-width
+13 strip along the last leg and a 12 strip along the axis-2 leg in the base
+plane x_3=0 are swept. These statements also hold for negative path lengths
+by reversing the corresponding square moves or cancelling backtracks.
+Each strip has <=bN plaquettes, so its squared cost is <=C_b N times its
+squared plaquette defect sum. For each 13 or 23 plaquette the two transverse
+coordinates of the endpoint are fixed modulo bounded repetitions, and the
+third endpoint coordinate has O_b(N) choices. These strips therefore cost
+<=C_b N^2 times the total magnetic energy. For the remaining 12 strip the
+extra, unused endpoint coordinate x_3 has O_b(N) choices: its total cost is
+<=C_b N^3 times the squared defect sum in the good base plane, <=C_b N^2 u.
+This proves (3) for both fields.
+
+For (4) let W_i^X(x)=P_X(x+Ne_i)P_X(x)^*. Periodicity cancels the entire
+suffix after direction i. The i-axis transport identity along the signed
+integer line is P_i(a,n+N)=W_i(a)P_i(a,n), valid for every integer n by
+periodicity and cancellation. Thus W_i^X(x) is the winding based at the end
+of the prefix of axes <i, conjugated back along that prefix. One has exactly
+
+                 |G(x+Ne_i)-G(x)|=|W_i^A(x)-W_i^H(x)|.
+
+Compare each conjugated winding with its winding at o. Moving the full cycle
+across a prefix leg of length <=bN sweeps a strip of area <=bN^2, hence its
+squared cost is <=C_b N^2 times the relevant plane's squared defect sum.
+For i=1 both windings equal W_1. For i=2 the one swept plane is the good
+base plane x_3=0, costing <=C_b Nu at each x. For i=3 the first leg sweeps
+the good plane x_2=0 and the second leg sweeps the 23 plane at the current
+x_1. The former again costs <=C_b Nu at each x. Sum the latter estimate
+over x: for each x_1 there are O_b(N^2) other coordinates, and summing
+the 23-plane defect over x_1 costs <=C_b u. Thus the sum is <=C_b N^4 u.
+Apply this to both A and H, using the exact based equality at o. This proves
+(4) without requiring a pointwise bound on every plane of A.
+
+3. Periodize the section before testing the Laplacian
+
+Let w(t)=(1-|t|)_+ and chi(x)=prod_i w(x_i/N). Then sum_(k in Z^3)
+chi(x+Nk)=1 at each x. Set
+
+             psi_0(x)=sum_k chi(x+Nk) G(x+Nk).
+
+It is periodic by reindexing. For x in the fundamental cell 0<=x_i<N
+only a bounded number of k occur for x and its unit neighbors, with
+|k_i|<=2. For each such shift split G(x+Nk)-G(x) into a bounded number of
+one-period increments in a box as in (4). Their squared sum on the cell is
+<=C N^4 u. By convexity ||psi_0-G||_(2,cell)^2<=C N^4 u. Since |G|=1,
+||psi_0||_(2,cell)>=sqrt(V)(1-C sqrt(Nu)).
+
+In D_i psi_0 the terms with weights chi(x+Nk) are the weighted D_iG(x+Nk)
+and cost <=C N^2u by (3). The remaining weights are differences bounded by
+C/N, of total sum zero, multiplying A_i(x)G(x+e_i+Nk)H_i(x)^*. Subtract
+the term with G(x+e_i) in each summand. The preceding one-period estimate
+at x+e_i gives total squared cost <=C N^(-2) N^4u. All lifted summation
+boxes remain within four periods in each direction. This proves the trial
+bound. In particular an O(N^4u) mismatch of the raw tree lifts costs only
+O(N^2u) after periodization. There is no hard discontinuity at a chosen cut.
+
+4. Normalize an actual eigensection
+
+The shifts T_i=D_i+I are real orthogonal on the quaternion fibers. Choose
+a real normalized lowest eigensection psi with ||psi||_2^2=V. The continuous
+time heat of L is dominated pointwise in fiber norm by scalar torus heat:
+expand exp[t sum_i(T_i+T_i^*)] into walks and apply the triangle inequality.
+At t=N^2 the scalar 2-to-infinity norm is <=C N^(-3/2) by the Fourier sum
+of exp[-2N^2 sum_i 4 sin^2(pi k_i/N)] divided by N^3 and taking a square
+root. Thus ||psi||_infty<=C exp(lambda N^2)<=C when Nu<=c. Also
+||Dpsi||_2^2=lambda V<=C N^2u.
+
+Write X^2=sum_(i,j)||D_iD_j psi||_2^2. The commutators [D_i,D_j] and
+[D_j^*,D_i] are translated plaquette defects of the bimodule shifts. Their
+pointwise operator norms are bounded by the sum of the relevant A and H
+plaquette chords, since |P_A v P_H^*-v|<=(|P_A-1|+|P_H-1|)|v|. The sum
+of squared defect norms is O(u) in each orientation. In X^2 replace the
+second factor D_iD_j psi by D_jD_i psi+[D_i,D_j]psi. In the swapped term
+integrate D_j^* onto the first factor and commute it across D_i. Summing
+the commuted terms gives ||Lpsi||_2^2, and Cauchy-Schwarz and (2,4,4)
+Holder on the error terms give
+
+ X^2 <= lambda^2 V + C sqrt(u) X ||psi||_infty
+                       + C sqrt(u) ||Dpsi||_4^2.
+
+The scalar torus Sobolev bound applied to |D_jpsi|, using the reverse
+triangle inequality for orthogonal transports, gives ||Dpsi||_6<=
+C(X+N^(-1)||Dpsi||_2)<=C(X+sqrt(u)). Interpolate ||Dpsi||_4^2<=
+||Dpsi||_2^(1/2)||Dpsi||_6^(3/2). For u>0 put y=X/sqrt(u); then
+y^2<=C Nu+Cy+C sqrt(Nu)(1+y)^(3/2), hence y<=C. Scalar Morrey on the
+periodic cube gives osc|psi|<=C N^(1/2)||Dpsi||_6<=C sqrt(Nu). Both
+scalar bounds follow by multilinear interpolation on unit cubes, finite
+dimensional norm equivalence of nodal and interpolant L^p norms and the
+ordinary Sobolev and Morrey inequalities scaled to period N. Since the
+root-mean-square of |psi| is one, decreasing c ensures |psi|>=1/2.
+For u=0 the trial yields lambda=0 and Dpsi=0, so its norm is constant.
+
+Set g_x=psi(x)/|psi(x)|. For nonzero vectors a,b, |a-b|^2=(|a|-|b|)^2+
+|a||b||a/|a|-b/|b||^2. Normalization commutes with both unitary quaternion
+actions, giving |V_i-H_i|=|D_ig|<=2|D_i psi|. Squaring, taking sixth
+powers, and using ||Dpsi||_4^4<=||Dpsi||_2||Dpsi||_6^3 proves the first
+three assertions of (1). Extend normalization smoothly and equivariantly
+inside the half-unit ball with bounded first and second derivatives. For
+such a map Phi the four-point estimate is
+
+ |Phi(a)-Phi(b)-Phi(c)+Phi(d)| <= C|a-b-c+d|+C|b-d||c-d|.
+
+Indeed replace a by b+c-d, then integrate the mixed derivative over the
+parallelogram generated by b-d and c-d. Apply it to the four vectors
+transported to the vertex of D_iD_j. This gives ||D^2g||_2<=
+C(X+||Dpsi||_4^2)<=C sqrt(u). Let q_j=V_jH_j^*-1. In the new gauge this
+Hessian is V_i(x)q_j(x+e_i)H_i(x)^*-q_j(x). To obtain grad_i q_j subtract
+a product bounded in l^2 by ||q||_4^2 and a conjugation error bounded by
+C N^(-1)||q||_2, since Ad(H_i)=Ad(h_i) differs from I by O(1/N), even at
+the central seams. This proves the last assertion of (1).
+
+If a subsequent integral requires a measurable choice, take the first
+minimizing plane in each orientation, a fixed convention for Re W_i=0,
+and the continuous hemisphere root at angle zero. For the real symmetric
+finite matrix L its lowest spectral projector is Borel in its entries
+(e.g. the limit of exp[-t(L-lambda_min I)]). Project the first coordinate
+basis vector with nonzero projection, normalize it to squared norm V,
+and normalize at every vertex as above. This gives a Borel representative
+on the stated core. These pointwise bounds do not give a Jacobian estimate
+for pushing a measure into the representative or any control of its time
+variation when different minimizing bases or eigenvectors are selected.
+
+There is also an explicit representative equivariant up to conjugation at
+o, avoiding eigensection selection altogether. Set psi=exp(-N^2 L)psi_0.
+Since psi_0 is a convex average of unit quaternions, heat domination gives
+||psi||_infty<=1. Spectral calculus with t=N^2 yields
+
+ ||psi-psi_0||_2^2 <= t <psi_0,L psi_0> <= C N^4u,
+ ||Dpsi||_2^2 <= <psi_0,L psi_0> <= C N^2u,
+ ||Lpsi||_2^2 <= (2 exp(1) t)^(-1) <psi_0,L psi_0> <= C u.
+
+The original RMS lower bound becomes ||psi||_2/sqrt(V)>=1-C sqrt(Nu).
+The commutator proof above concerns general sections: its first term is
+||Lpsi||_2^2. Thus all conclusions (1) follow for this psi after pointwise
+normalization, with |psi|>=1-C sqrt(Nu). To check equivariance under
+A_i -> r_x A_i r_(x+e_i)^*, note that the minimizing planes depend only
+on plaquette chords. The based W_i and every H_i conjugate by r_o. The
+lifted G, the periodic psi_0, and its heat-smoothed version all transform
+as psi(x) -> r_x psi(x) r_o^*. Global conjugation by r_o is consequently
+the entire residual transformation of V_i and H_i. On a region of inputs
+where the base and sign conventions are fixed this construction is smooth.
+For two configurations one may choose common planes minimizing their sum
+of squared defects; the same estimates use their summed energy. Temporal
+stability under changing bases or central sign choices requires its own
+estimate even with the heat-smoothed representative.
+
+5. Coherent Cartan curvature under local small-energy hypotheses
+
+Even identity straight windings and the smallness of R u_Q on EVERY R-cube
+do not imply small Nu globally when R/N->0. For 4 dividing N let
+
+ A_2(x)=exp[i (a/N) sin(2 pi x_1/N) sin(2 pi x_2/N)],   A_1=A_3=1,
+
+where i is a fixed unit imaginary quaternion. Each straight winding is one.
+The only nontrivial plaquette angles are the forward x_1 differences of the
+displayed angle. Each has absolute value <=2 pi |a|/N^2. Consequently every
+R-cube has R u_Q<=C a^2(R/N)^4, while for fixed a,
+
+ Nu -> pi^2 a^2/2.
+
+Indeed the sum of squared angles is a^2 N sin^2(pi/N), and the quartic
+Taylor remainder is negligible. For the rectangle with extents [0,N/4]
+in x_1 and [0,N/2] in x_2 the holonomy is exp[i(a/N)cot(pi/N)] up to
+orientation, tending to exp(i a/pi). Choosing a=pi^2 yields -1 in the
+limit. One may also let |a| grow slowly with N while |a|(R/N)^2->0;
+then every local dimensionless core vanishes and Nu grows without bound.
+This is a deterministic coherent curvature configuration. It neither
+samples the Wilson Gibbs law nor measures a physical mass gap.

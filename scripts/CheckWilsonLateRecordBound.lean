@@ -1,0 +1,15 @@
+import UnifiedTheory.Audit.WilsonLateRecordBound
+
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.good_bad_square
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.erased_affinity
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.trace_affinity_cost
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.log_square_control
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.integrated_control
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.next_step
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.crossing_probability
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.rare_event_implication
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.score_threshold
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.split_score_threshold
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.strict_threshold
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.prefix_product
+#print axioms UnifiedTheory.Audit.WilsonLateRecordBound.stopped_deficit

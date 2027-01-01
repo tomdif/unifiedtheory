@@ -1,0 +1,402 @@
+Positive lower transfer for the induced Wilson separator
+
+The four-dimensional continuum mass gap remains open. This analytical
+derivation compares complete path measures, half-period heat kernels and
+normalized Gibbs operators on their actual Hilbert spaces. Its last step
+would require a purity or low-energy estimate for the surviving transfer.
+
+Use the disjoint packing, homogeneous slabs, and actual integrated box
+kernels H_ij of TemporalConditionalInformationOfSpatialSeparators.txt.
+The spatial box size R stays fixed as the fine mesh a decreases. Each
+spatial period is fixed in physical units in the mesh limit. There are M
+boxes and k time slabs of L fine steps. All original temporal gauge
+variables at each interior vertex are integrated in H_ij. Conditional
+on the separator Y, each H_ij is a positive kernel in the two spatial
+slice ports at the box ends. The original separator density contains
+the periodic trace of the product of these kernels for every box.
+
+The argument uses the good-block estimate from the companion notes.
+Use a reversal-symmetric goodness test, requiring the desired count
+of good interior m-step blocks in both orientations of the slab.
+Let d_ij(Y) be a symmetric upper bound for its log rectangle diameter.
+One choice takes the smaller of the typical bound delta_a and
+4 beta M_R on a typical slab, and 4 beta M_R otherwise, where
+M_R=3R^3. It only reads data in that slab and the fixed spatial halo.
+The expected value on the original periodic law obeys
+
+  E_P d_ij <= epsilon_a
+     = delta_a + 4 beta M_R P_0,
+
+where P_0 bounds the atypical-slab probability. With L=a^(-s+o(1)),
+0<s<1, choose the fixed m and the block coefficient d with c_G d/2<s.
+Then delta_a and P_0 are smaller than every power of a on the matched
+isotropic tori. Constants can depend on R,s and the block choices.
+
+1. A lower density with full support
+
+For one H=H_ij define using probability Haar on the box ports
+
+ a_H(x)=int H(x,u)du,  b_H(y)=int H(v,y)dv,  z_H=int H(v,u)dvdu,
+ H_lo(x,y)=exp(-d_ij) a_H(x)b_H(y)/z_H.
+
+Integrating the rectangle inequality for H(x,y)H(v,u) gives
+
+          exp(-2d_ij) H(x,y)<=H_lo(x,y)<=H(x,y).           (1)
+
+The Haar integrals respect independent endpoint gauge transformations.
+The scalar exp(-d_ij) pays for the maximum relative overshoot of the
+unmodified rank-one kernel. All d_ij are finite on all configurations.
+
+Define a path weight W as the product over all boxes and slabs of
+H_lo/H, evaluated on their actual separator data and actual port
+links. Set D=sum_ij d_ij. Then exp(-2D)<=W<=1. Tilt the ENTIRE
+original path measure by W and renormalize. Its normalizing constant
+relative to the original one is Z_lo/Z=E_P W. Given the separator
+and ports the original conditional interior bridges are retained.
+Integration of the ports produces the same cyclic scalar overlaps
+as in the companion construction, with one exp(-d_ij) per factor.
+This is a strictly positive local cyclic density in the separator.
+
+Without removing an exceptional set one obtains
+
+  0<=log(Z/Z_lo)<=2 E_P D<=2 k M epsilon_a,               (2)
+  D_KL(P||P_lo)<=2 E_P D,                                (3)
+  ||P-P_lo||TV <=1-E_P W<=2 E_P D.                       (4)
+
+Jensen gives (2) and the log-density formula gives (3).
+For (4), accept a path P with probability W. The conditional law
+on acceptance is P_lo, so the original P is a mixture of P_lo with
+weight E_P W and the rejected-path law with complementary weight.
+The estimates apply also after restriction to the separator or
+after appending a common normalized observation channel.
+
+At fixed physical period, k and M are polynomial in 1/a. Thus all
+these numerical errors decrease faster than any mesh power. Products
+of complete sources with polynomial suprema, including the calibrated
+words and reflections with their original coefficients, have vanishing
+absolute expectation differences. Locality of an arbitrary observable
+when expressed only on the smaller separator remains a separate task.
+
+2. Operator and trace comparisons on the original spatial slices
+
+Let K be the unnormalized original spatial-slice Wilson transfer.
+Set A=K^L. Define B by the same slab integration as A, substituting
+H_lo in every box and retaining both cut slices, the separator-only
+weights, and every magnetic half-action. At any single regulator,
+B is a bounded real symmetric Hilbert--Schmidt kernel on the same
+slice Haar space. Reversal symmetry of d_ij and of the original
+subblock weights gives symmetry. All its entries are strictly positive.
+Multiplying the inequalities in (1) before integration yields
+
+          0<B(x,y)<=A(x,y)       for all x,y.             (5)
+
+Even powers of B are positive semidefinite. The comparison (5)
+is pointwise order of kernels and their powers. It also implies
+||B||op<=||A||op by |Bf|<=A|f|. An ordering of their quadratic
+forms on sign-changing states does not follow from (5).
+
+Take even k=2m on the same original periodic geometry. Then
+Z=Tr A^(2m) and Z_lo=Tr B^(2m). Write z=Z_lo/Z.
+Since the kernels of A^m and B^m are symmetric and
+0<=B^m(x,y)<=A^m(x,y),
+
+   ||A^m-B^m||HS^2 <= Z-Z_lo.                            (6)
+
+Normalize these two Hilbert--Schmidt vectors by their own norms.
+Their scalar product is at least sqrt(z), because
+int A^m(x,y) B^m(x,y) dxdy >= Z_lo. Vectorizing on the two slice
+spaces, the trace distance of the associated pure density operators
+is at most 2 sqrt(1-z). Partial trace cannot increase that distance.
+The one-boundary reductions are precisely the full thermal states
+
+       rho=A^(2m)/Z,         sigma=B^(2m)/Z_lo.
+
+These facts give
+
+  ||rho-sigma||_1 <=2 sqrt(1-z),
+  |Tr rho^2-Tr sigma^2| <=2 ||rho-sigma||_1.              (7)
+
+For the latter estimate use cyclicity and ||rho+sigma||op<=2.
+By (2), 1-z<=2 k M epsilon_a. Thus the full thermal replica
+purities agree to all mesh powers on each matching isotropic torus,
+including in the presence of a large density of thermal states.
+The short proof uses the one original circumference. It does not
+need a separate rectangular-law estimate at twice that circumference.
+The Hilbert-space identification is the original spatial Haar
+space; no choice of asymptotic ground state or eigenbasis is made.
+
+In particular the fixed-period, mesh-first purity criterion in
+ReplicaQuarterSourceRecovery.txt can be tested on the explicit B.
+It requires the prescribed physical-period dependence of the limiting
+purity deficit, with constants adequate for the complete source test.
+Equations (2)-(7) prove the equality of mesh-limit purities at each
+fixed physical period. They do not prove that dependence.
+
+3. Perron energies and the rectangular time extension
+
+At fixed spatial regulator let lambda_A,lambda_B be the largest
+eigenvalues of A and B. Both are positive simple Perron eigenvalues
+of positive compact integral kernels. Equation (5) gives
+0<lambda_B<=lambda_A. For comparison of log eigenvalues via traces,
+one needs circumference tending to infinity with this SAME spatial
+regulator fixed. A single isotropic trace estimate (2) alone does
+not supply that limit.
+
+Here is the exact additional hypothesis for using (2). Rectangular
+periodic cylinders with fixed spatial side N_s and temporal length
+k L must have E_P d_ij<=epsilon_a uniformly along an unbounded
+subsequence of even k, with the same local kernel A,B fixed. Then
+positive compactness, or the even trace powers, yields
+
+  0<=log(lambda_A/lambda_B)<=2 M epsilon_a,               (8)
+  0<= E_vac(B)-E_vac(A)<=2M epsilon_a/(a L).              (9)
+
+Here E_vac(T)=-(aL)^(-1) log(lambda_T) in the SAME bare transfer
+units. No Perron-normalized partition is substituted in (8).
+When the rectangular epsilon_a is superpolynomial as above,
+(9) tends to zero faster than any mesh power at fixed spatial
+physical size. This estimate survives subtracting a COMMON vacuum
+energy counterterm. Independent energy normalizations would erase
+the quantity it measures.
+
+The rectangular proof obligation concerns local probabilistic
+control. If using the rectangular Wilson chessboard bound, choose
+a fixed microscopic spatial filling-cell width b with N_s/b even.
+For the pressure limit it suffices to take k through even multiples
+of 2b, so kL/b is also even. The energy tiling then has
+(N_s/b)^3 (kL/b) cells. The product-Haar cap argument gives
+-log Z_raw <= N_s^3 kL [6log(beta)+4log(12)+48]. Dividing by
+the number of cells gives the same b^4 entropy bill per marked
+cell as in the cubic argument. For one strip, split the times
+into residues modulo b to avoid overlap, fill within one translated
+cell per time in each residue class, and apply spatial and temporal
+reflection estimates to their INTERNAL positive cell energies.
+Holder over the residues and exponential Markov then give
+P_0<=C exp(-c_R beta floor(L/m)) uniformly in sufficiently large k.
+The filling margin, face multiplicity, and scalar entropy bill are
+fixed before taking k large. This reduction uses rectangular
+reflection estimates with the specified even tilings. It does not
+follow from an upstream statement quantified only over equal sides
+without verifying that rectangular extension.
+
+An independent rectangular verification uses SITE cuts. Take b large
+enough that every spatial and temporal plaquette in each charged
+filling fits in the strict interior of its translated b-cell. In any
+axis partition into b-step chambers between cut slices, with half of
+the magnetic action at each endpoint. For a selected set of marked
+cells use exp(beta E_c/2) on every marked cell, E_c the full energy
+of its strict interior plaquettes. At each chamber j this gives an
+integrated b-step HS kernel B_j on the full cuts. Reflection within
+the chamber preserves each selected internal-cell energy sum and
+interchanges the endpoints. Thus B_j is self-adjoint. If n_alpha is
+the even number of chambers along that axis, Schatten Holder gives
+
+  Tr product B_j <= product_j [Tr B_j^(n_alpha)]^(1/n_alpha).
+
+Each repeated trace disseminates that chamber with all its marks.
+The same argument works on the remaining axes because the repetitions
+are still marks of complete strict interiors. The ratios to the
+unmarked partition cancel at every application. All space-time
+rectangular side lengths used here have the required even cell counts.
+This is why only a suitable subsequence of k is used for (8).
+
+The all-marked expectation is at most Z_(beta/2)/Z_beta. For W
+space-time sites a rooted spanning tree fixes W-1 links to I by
+successive vertex gauge changes. The remaining 3W+1 link Haar
+variables can lie in caps of angular radius beta^(-1/2). The
+integrand there is at least exp(-48W). Thus
+
+ Z_beta >= exp(-48W) [12^(-1) beta^(-3/2)]^(3W+1).
+
+A sharper rectangular upper bound is valid in each dimension d:
+
+ Z_d(beta) <= z(beta)^((d-1)(W-1)),
+ z(beta)=int exp[-beta(1-Re q)]dq <= C beta^(-3/2), beta>=1.
+
+For the proof take an axial coordinate of length n with W_s sites
+per orthogonal slice. A temporal tree (an open line per vertex)
+fixes its first n-1 layers of axial links to I; the remaining seam
+holonomies g_x have product Haar. Keep only the spatial plaquettes
+in the first slice and keep on the seam only axial plaquettes along
+a transverse spanning tree. Dropping other nonnegative prices gives
+an upper bound. Integrating g at tree leaves costs one z(beta) per
+edge, independently of both endpoint slice configurations, since the
+gauge letter is then used in one four-letter word. The uncharged root
+integral is one. On the n-1 open axial transitions all
+(d-1)W_s(n-1) link integrals now give z(beta), by backwards Haar
+integration from the last time slice. The remaining first-slice
+partition is in dimension d-1. The base d=1 has no plaquettes.
+The exponent count is
+
+  (W_s-1)+(d-1)W_s(n-1)+(d-2)(W_s-1)=(d-1)(W_s n-1).
+
+This also treats n=1, in which case there is no open axial transition.
+The leaf integration of the seam holonomies still holds when both
+spatial arguments are the same slice. The normalization convention
+at that degenerate period is the trace of one original transfer.
+
+It follows that log[Z_(beta/2)/Z_beta]/W<=C+6 log(beta)/W
+for beta>=2 in dimension four. For each spatial and temporal
+geometry above this is bounded by a single constant along the mesh
+trajectory. Hence the strict-cell reflection inequality applied to
+the all-marked comparison has a bounded entropy cost per microscopic
+cell. The residue decomposition and Markov estimate in the preceding
+paragraph give the required rectangular uniformity in k. In
+particular (8)-(9) hold with the stated periodic spatial geometries.
+
+The same estimates give a coarse bound for the base thermal entropy.
+Write V_s=N_s^3 and lambda=lambda_max(K) for one fine step. Taking
+the infinite-time root in the lower partition estimate gives
+lambda >= exp(-C V_s) beta^(-9V_s/2). The upper bound at temporal
+length one gives Tr K<=z(beta)^(3(V_s-1)). Since 0<=K/lambda<=I,
+
+ log Tr (K/lambda)^N <= log[(Tr K)/lambda]
+                         <= C' V_s+(9/2) log beta,  N>=1.
+
+This cancels the leading V_s log(beta) volume loss of separate
+absolute estimates. It does not give the smaller o(a^(-s)) entropy
+needed for some nonthermal comparisons when N_s is of order 1/a.
+
+4. Why vacuum precision does not decide the excited spectrum
+
+For n>=3 put e=exp(-n^2) and consider the two positive symmetric
+matrices
+
+    A_n=[[1,e],[e,1-1/n]],      B_n=[[1,e],[e,1/2]].
+
+They are strictly entrywise positive, positive definite, and
+0<B_n<=A_n entrywise. The elementary two-by-two eigenvalue formula
+gives lambda_A-1<=n e^2 and lambda_B-1<=2e^2. Their Perron energies
+are therefore superpolynomially close. The ratio of the smaller to
+the larger eigenvalue tends to one for A_n and to 1/2 for B_n.
+In the Perron law of A_n the second coordinate has probability at
+most n^2 e^2, yet it supports an almost-decoupled low energy.
+This counterexample concerns inference from cone and ground-energy
+control alone. It does not satisfy a small loss in every finite
+thermal trace at times sensitive to that second state.
+
+The whole same-period thermal-state comparison (7) avoids hiding
+such a state by its small ground-state probability. The physical
+spectrum question consequently remains an estimate on the actual
+surviving thermal purity or on the source-weighted nonvacuum band
+of B at growing physical circumference. The interaction among the
+separator contributions to neighboring slabs is still present in B.
+
+5. Plaquette rarity and normalized thermal entropy
+
+Isotropic local plaquette suppression is compatible with a thermal
+entropy of order N on an N^4 torus in another model. Put signs s_x
+on sites, with cost J for a plaquette whose four spins have product
+-1. In a time slice write w(u) for its magnetic halfweight. The
+counting-measure transfer is
+
+ T(u,v)=w(u) exp(-beta J times the number of spatial edges
+                        with u_x u_y unequal to v_x v_y) w(v).
+
+Multiplying the kernel and all counting measures by consistent scalar
+normalizations leaves Tr(T/lambda)^N unchanged. This transfer is
+strictly entrywise positive, real symmetric and PSD, by expanding
+the exponential of the Gram product of the edge-sign features.
+
+The kernel of the F2-linear space-time frustration map consists
+exactly of s(x)=product_mu f_mu(x_mu), since the first difference
+in each direction is independent of all other coordinates when all
+mixed differences vanish. Its cardinality is 2^(4N-3), and every
+reachable frustration syndrome has the same number of preimages.
+Consequently in counting normalization
+
+   2^(4N-3)<=Tr T^N<=2^(4N-3)(1+exp(-beta J))^(6N^4).
+
+The all-positive and all-negative spatial slices form a principal
+block of ones, giving lambda>=2. In any row drop both halfweights
+and change variables to r_x=u_x v_x. The disagreement syndrome
+on nearest-neighbor spatial edges determines r up to global sign.
+The row sum is at most 2(1+exp(-beta J))^(3N^3). Thus if
+beta J>=(4+epsilon)log N for some epsilon>0,
+
+           log Tr (T/lambda)^N = (3N-3)log 2 + o(1).
+
+The probability of ANY frustrated space-time plaquette tends to
+zero at the same time. This failure of sublinear normalized thermal
+entropy concerns an isotropic subsystem-symmetric sign model. It
+shows that obtaining o(N^s), 0<s<1, for the SU(2) Wilson transfer
+requires information beyond generic reflection positivity, isotropy,
+locality and concentration of plaquettes near their minima. This
+example supplies no negative conclusion about the SU(2) estimate.
+
+The sign model also tests whether many spatial packings determine a
+uniform physical correlation rate. Consider the bounded spatial bond
+F_t=s_(x,t) s_(x+e1,t). Flipping a suitable coordinate plane gives
+E F_t=0 exactly. On every flat configuration F_t is independent of t
+and of both transverse spatial coordinates at fixed x_1. Its covariance
+at well-separated times tends to one on the matching isotropic tori,
+by the full-law probability estimate above. For EVERY translated
+packing of the specified disjoint boxes, a parallel bond with the same
+x_1 can be chosen in a retained transverse separator plane. Its value
+then gives the exact same F_t on the flat event. Varying the packing
+can even select disjoint retained bonds. The common signal survives.
+
+For a fixed spatial box with plus collar, the spatially flat sign
+slice is uniquely plus: product-axis signs that equal plus outside
+a finite box are plus everywhere, by varying the coordinates in its
+exterior independently. Time endpoints of minimizing paths join plus
+in bounded cost, uniformly in their finite state space. A sufficiently
+long minimizer contains an internal flat slice since any positive
+spatial cost is at least J. Concatenation through the distinguished
+flat slice therefore gives separated endpoint costs for all sufficiently
+long blocks (integer costs make the padded limiting values stabilize).
+Every collar induced by a globally flat space-time configuration is
+related to plus by an actual product-axis symmetry. Thus the fixed-box
+endpoint-cost mechanism and many alternative sparse reconstructions
+are compatible with this persistent unconditioned temporal signal.
+The symmetry is that of the sign model. The example singles out the
+extra estimate needed in the Wilson problem on the joint exterior law.
+
+6. Stationary source comparison with polynomial pointwise bounds
+
+One can use the rectangular result above at fixed spatial regulator
+to pass to the Perron path law. In this section A=K^L, B is the soft
+one-slab kernel, and h is the positive unit Perron vector of A.
+As the rectangular time period tends to infinity, the original
+one-slab law converges to the h-weighted stationary slab law.
+This follows at fixed regulator by compactness and strict positivity
+of the original transfer. The rejection probability for one slab in
+that law therefore obeys
+
+  eps=1-<h,Bh>/lambda_A <= 2 M epsilon_a.                 (10)
+
+Its pathwise proof uses the same local ratios H_lo/H before taking
+that limit. For n consecutive slabs their product lies in [0,1],
+with mean loss <=n eps in the original stationary path, by the
+union bound for rejection. In particular, for functions on the
+cuts with |v|<=C_v h, |u|<=C_u h, positivity gives
+
+ |<v,[(A/lambda_A)^n-(B/lambda_A)^n]u>|
+                                <= C_v C_u n eps.          (11)
+
+An actual stationary complete source v_F=J B_F^* h from
+ReplicaQuarterSourceRecovery.txt obeys |v_F|<=||F||_infty h:
+the absolute marked quarter kernel is bounded pointwise by
+||F||_infty times its original unmarked kernel, in the same
+Perron normalization, and the latter fixes h. Hence the right
+side of (11) is superpolynomial for fixed calibrated core
+polynomials and polynomially many steps n in the running limit.
+Equation (8) also lets one change the B normalization to lambda_B
+in such comparisons, costing at most C_v C_u*2nM epsilon_a.
+
+If B has a centered physical spectral gap in modulus at least m>0,
+write h_B for its positive Perron vector and suppose
+||B||_(h_B perpendicular)<=lambda_B exp(-m aL). Rayleigh's
+principle then gives
+
+  1-|<h,h_B>|^2
+    <= (lambda_B-<h,Bh>)/(lambda_B*(1-exp(-m aL)))
+    <= (lambda_A/lambda_B) eps/(1-exp(-m aL)).             (12)
+
+This proves closeness of the two positive vacuum vectors to every
+mesh power under that gap assumption. Bounds (11)-(12) make
+vacuum-centered stationary correlations accessible directly with
+their source suprema. A useful application still requires the
+retained spectral or source decay for B. A stationary comparison
+alone also leaves the identification with the accepted original
+mesh-first finite-period source family to be proved.

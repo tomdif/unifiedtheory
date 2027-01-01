@@ -1,0 +1,96 @@
+================================================================================
+RUNNING MANDATORY SELF-TEST SUITE ST1 (FD GRADIENTS + 1-LINK MALA + 4D RAYLEIGH)
+================================================================================
+[ST1A] Gradient FD max errors:
+  SU2_F_grad      = 1.073e-09
+  SU2_gO_seam     = 8.601e-12
+  SU2_gO_plaq     = 2.748e-12
+  SU2_gO_pabs     = 5.255e-11
+  SU2_gO_podd     = 3.213e-12
+  U1_F_grad       = 2.855e-09
+  U1_gO_max       = 1.192e-10
+  O2_F_grad       = 4.433e-09
+  O2_gO_max       = 4.391e-10
+[ST1B] SU2_b2.30 : mean=0.47881 (exact 0.47928, err=4.70e-04), R0=4.3075 (exact 4.3071, rel=0.01%), R0_dyn=4.3313 (dyn_rel=0.553%), acc=99.972%
+[ST1B] SU2_b0.00 : mean=0.00015 (exact 0.00000, err=1.47e-04), R0=2.9805 (exact 3.0000, rel=0.65%), R0_dyn=2.9894 (dyn_rel=0.300%), acc=100.000%
+[ST1B] U1_b2.30  : mean=0.73902 (exact 0.74138, err=2.35e-03), R0=2.5253 (exact 2.5706, rel=1.76%), R0_dyn=2.5316 (dyn_rel=0.249%), acc=99.984%
+[ST1C] 4D 2^4 SU(2) b=2.30: acc=99.719%, max|nabla H0|^2=644.30 <= 1777.44
+       O_seam: R0=18.2231, R0_dyn=18.3660 (rel=0.784%)
+       O_plaq: R0=17.7690, R0_dyn=17.6609 (rel=0.608%)
+[ST1] ALL SELF-TESTS PASSED 100%!
+
+================================================================================
+EXP A1: ISOTROPIC 2^4, 3^4, 4^4 (b in {2.30, 4.00}, s in {1.0, 0.5})
+================================================================================
+
+--- Isotropic 2x2^3 (T_chain=42.0, 12 chains) ---
+  [SU(2)     2x2^3 b=2.30 s=1.0] acc=99.43% h=0.00078 T=42.0x12 | O_seam: R0= 18.58 lam_int= 9.510±0.678 lam_exp= 5.040±0.586 | Cov/Var=+0.1807±0.0112 | O_plaq exp= 4.88 | |P| exp= 2.45 (0.5s)
+  [U(1)      2x2^3 b=2.30 s=1.0] acc=99.38% h=0.00106 T=42.0x12 | O_seam: R0= 30.38 lam_int=25.342±0.734 lam_exp=19.325±1.213 | Cov/Var=+0.1701±0.0100 | O_plaq exp=18.37 | |P| exp= 1.43 (0.2s)
+  [TRUE_O(2) 2x2^3 b=2.30 s=1.0] acc=99.41% h=0.00106 T=42.0x12 | O_seam: R0= 29.57 lam_int=23.259±0.619 lam_exp=18.398±1.074 | Cov/Var=+0.1752±0.0079 | O_plaq exp=18.72 | |P| exp= 1.35 (0.6s)
+  [SU(2)     2x2^3 b=2.30 s=0.5] acc=99.62% h=0.00078 T=42.0x12 | O_seam: R0=  9.15 lam_int= 4.197±0.359 lam_exp= 2.204±0.358 | Cov/Var=+0.1198±0.0155 | O_plaq exp= 3.77 | |P| exp= 2.11 (0.4s)
+  [U(1)      2x2^3 b=2.30 s=0.5] acc=99.60% h=0.00106 T=42.0x12 | O_seam: R0= 11.05 lam_int= 8.256±0.510 lam_exp= 6.279±1.093 | Cov/Var=+0.1652±0.0170 | O_plaq exp=21.41 | |P| exp= 1.11 (0.2s)
+  [TRUE_O(2) 2x2^3 b=2.30 s=0.5] acc=99.59% h=0.00106 T=42.0x12 | O_seam: R0=  3.91 lam_int= 0.120±0.080 lam_exp= 3.736±nan | Cov/Var=+0.3118±0.2805 | O_plaq exp=19.39 | |P| exp= 0.33 (0.6s)
+  [SU(2)     2x2^3 b=4.00 s=1.0] acc=99.15% h=0.00055 T=42.0x12 | O_seam: R0= 47.43 lam_int=32.177±0.772 lam_exp=23.554±1.514 | Cov/Var=+0.1264±0.0077 | O_plaq exp=18.88 | |P| exp= 1.62 (0.7s)
+  [U(1)      2x2^3 b=4.00 s=1.0] acc=99.14% h=0.00074 T=42.0x12 | O_seam: R0= 59.40 lam_int=49.995±1.642 lam_exp=41.878±2.062 | Cov/Var=+0.1610±0.0062 | O_plaq exp=36.76 | |P| exp= 0.71 (0.2s)
+  [TRUE_O(2) 2x2^3 b=4.00 s=1.0] acc=99.15% h=0.00074 T=42.0x12 | O_seam: R0= 57.82 lam_int=48.356±1.430 lam_exp=40.391±2.679 | Cov/Var=+0.1775±0.0026 | O_plaq exp=39.83 | |P| exp= 0.76 (0.9s)
+  [SU(2)     2x2^3 b=4.00 s=0.5] acc=99.41% h=0.00055 T=42.0x12 | O_seam: R0= 18.65 lam_int=12.581±0.647 lam_exp= 7.910±0.723 | Cov/Var=+0.1092±0.0111 | O_plaq exp=22.51 | |P| exp= 1.51 (1.0s)
+  [U(1)      2x2^3 b=4.00 s=0.5] acc=99.40% h=0.00074 T=42.0x12 | O_seam: R0= 26.31 lam_int=20.687±0.673 lam_exp=15.984±1.123 | Cov/Var=+0.1356±0.0097 | O_plaq exp=31.81 | |P| exp= 1.33 (0.2s)
+  [TRUE_O(2) 2x2^3 b=4.00 s=0.5] acc=99.39% h=0.00074 T=42.0x12 | O_seam: R0= 26.67 lam_int=19.236±0.879 lam_exp=14.158±1.334 | Cov/Var=+0.1221±0.0096 | O_plaq exp=34.80 | |P| exp= 0.74 (1.0s)
+
+--- Isotropic 3x3^3 (T_chain=36.0, 12 chains) ---
+  [SU(2)     3x3^3 b=2.30 s=1.0] acc=99.48% h=0.00044 T=36.0x12 | O_seam: R0= 16.87 lam_int= 7.293±0.474 lam_exp= 3.375±0.394 | Cov/Var=+0.0926±0.0159 | O_plaq exp= 2.26 | |P| exp= 0.98 (5.3s)
+  [U(1)      3x3^3 b=2.30 s=1.0] acc=99.50% h=0.00060 T=36.0x12 | O_seam: R0= 29.05 lam_int=24.902±1.084 lam_exp=20.857±1.622 | Cov/Var=+0.0225±0.0059 | O_plaq exp=20.57 | |P| exp= 0.33 (1.5s)
+  [TRUE_O(2) 3x3^3 b=2.30 s=1.0] acc=99.48% h=0.00060 T=36.0x12 | O_seam: R0= 29.61 lam_int=24.853±0.754 lam_exp=19.769±1.240 | Cov/Var=+0.0434±0.0088 | O_plaq exp=19.29 | |P| exp= 0.53 (6.7s)
+  [SU(2)     3x3^3 b=2.30 s=0.5] acc=99.59% h=0.00044 T=36.0x12 | O_seam: R0= 10.08 lam_int= 5.671±0.676 lam_exp= 3.623±0.526 | Cov/Var=+0.0469±0.0162 | O_plaq exp= 2.06 | |P| exp= 2.35 (5.4s)
+  [U(1)      3x3^3 b=2.30 s=0.5] acc=99.60% h=0.00060 T=36.0x12 | O_seam: R0= 11.76 lam_int= 8.313±0.540 lam_exp= 6.388±1.027 | Cov/Var=+0.0454±0.0163 | O_plaq exp=17.71 | |P| exp= 0.76 (1.5s)
+  [TRUE_O(2) 3x3^3 b=2.30 s=0.5] acc=99.59% h=0.00060 T=36.0x12 | O_seam: R0=  8.12 lam_int= 0.326±0.102 lam_exp= 1.955±0.850 | Cov/Var=-0.1065±0.1240 | O_plaq exp=16.89 | |P| exp= 0.52 (6.7s)
+  [SU(2)     3x3^3 b=4.00 s=1.0] acc=99.24% h=0.00031 T=36.0x12 | O_seam: R0= 47.23 lam_int=33.641±1.526 lam_exp=22.378±2.002 | Cov/Var=+0.0414±0.0093 | O_plaq exp=24.64 | |P| exp= 0.45 (7.7s)
+  [U(1)      3x3^3 b=4.00 s=1.0] acc=99.27% h=0.00042 T=36.0x12 | O_seam: R0= 55.93 lam_int=45.307±1.664 lam_exp=38.533±3.004 | Cov/Var=+0.0336±0.0062 | O_plaq exp=41.89 | |P| exp= 0.29 (2.0s)
+  [TRUE_O(2) 3x3^3 b=4.00 s=1.0] acc=99.27% h=0.00042 T=36.0x12 | O_seam: R0= 55.86 lam_int=49.280±1.528 lam_exp=41.560±3.404 | Cov/Var=+0.0367±0.0059 | O_plaq exp=32.21 | |P| exp= 0.73 (8.9s)
+  [SU(2)     3x3^3 b=4.00 s=0.5] acc=99.39% h=0.00031 T=36.0x12 | O_seam: R0= 17.80 lam_int=11.284±0.682 lam_exp= 7.565±0.764 | Cov/Var=+0.0501±0.0116 | O_plaq exp=17.31 | |P| exp= 0.66 (5.4s)
+  [U(1)      3x3^3 b=4.00 s=0.5] acc=99.41% h=0.00042 T=36.0x12 | O_seam: R0= 26.27 lam_int=20.191±0.914 lam_exp=15.998±1.493 | Cov/Var=+0.0301±0.0098 | O_plaq exp=33.32 | |P| exp= 0.60 (1.3s)
+  [TRUE_O(2) 3x3^3 b=4.00 s=0.5] acc=99.43% h=0.00042 T=36.0x12 | O_seam: R0= 26.16 lam_int=21.588±1.182 lam_exp=17.830±1.526 | Cov/Var=+0.0319±0.0108 | O_plaq exp=37.93 | |P| exp= 0.71 (6.0s)
+
+--- Isotropic 4x4^3 (T_chain=26.0, 12 chains) ---
+  [SU(2)     4x4^3 b=2.30 s=1.0] acc=99.49% h=0.00030 T=26.0x12 | O_seam: R0= 16.06 lam_int= 5.475±0.592 lam_exp= 2.743±0.428 | Cov/Var=+0.0713±0.0145 | O_plaq exp= 1.33 | |P| exp= 0.62 (12.6s)
+  [U(1)      4x4^3 b=2.30 s=1.0] acc=99.51% h=0.00040 T=26.0x12 | O_seam: R0= 28.32 lam_int=21.499±0.762 lam_exp=14.635±1.223 | Cov/Var=+0.0057±0.0128 | O_plaq exp=17.24 | |P| exp= 0.16 (3.7s)
+  [TRUE_O(2) 4x4^3 b=2.30 s=1.0] acc=99.50% h=0.00040 T=26.0x12 | O_seam: R0= 28.42 lam_int=23.682±1.662 lam_exp=21.308±2.431 | Cov/Var=+0.0106±0.0045 | O_plaq exp=19.28 | |P| exp= 0.57 (13.9s)
+  [SU(2)     4x4^3 b=2.30 s=0.5] acc=99.58% h=0.00030 T=26.0x12 | O_seam: R0= 10.11 lam_int= 6.177±0.494 lam_exp= 5.068±0.718 | Cov/Var=+0.0194±0.0217 | O_plaq exp= 3.06 | |P| exp= 2.82 (12.0s)
+  [U(1)      4x4^3 b=2.30 s=0.5] acc=99.57% h=0.00040 T=26.0x12 | O_seam: R0= 11.69 lam_int= 9.611±0.624 lam_exp= 9.166±1.305 | Cov/Var=-0.0102±0.0163 | O_plaq exp=13.37 | |P| exp= 0.36 (3.3s)
+  [TRUE_O(2) 4x4^3 b=2.30 s=0.5] acc=99.59% h=0.00040 T=26.0x12 | O_seam: R0=  4.61 lam_int= 0.198±0.036 lam_exp=-0.006±0.006 | Cov/Var=+0.2433±0.1585 | O_plaq exp=13.43 | |P| exp= 0.06 (13.5s)
+  [SU(2)     4x4^3 b=4.00 s=1.0] acc=99.25% h=0.00021 T=26.0x12 | O_seam: R0= 47.18 lam_int=36.227±1.634 lam_exp=29.518±2.269 | Cov/Var=+0.0155±0.0104 | O_plaq exp=26.30 | |P| exp= 0.36 (13.6s)
+  [U(1)      4x4^3 b=4.00 s=1.0] acc=99.29% h=0.00028 T=26.0x12 | O_seam: R0= 57.31 lam_int=47.811±1.118 lam_exp=40.990±2.109 | Cov/Var=-0.0050±0.0090 | O_plaq exp=46.92 | |P| exp= 0.32 (4.6s)
+  [TRUE_O(2) 4x4^3 b=4.00 s=1.0] acc=99.29% h=0.00028 T=26.0x12 | O_seam: R0= 55.73 lam_int=44.019±1.249 lam_exp=29.994±1.538 | Cov/Var=+0.0076±0.0095 | O_plaq exp=38.00 | |P| exp= 0.45 (18.7s)
+  [SU(2)     4x4^3 b=4.00 s=0.5] acc=99.38% h=0.00021 T=26.0x12 | O_seam: R0= 18.08 lam_int=10.852±0.676 lam_exp= 8.310±1.071 | Cov/Var=+0.0316±0.0152 | O_plaq exp=23.50 | |P| exp= 0.62 (16.4s)
+  [U(1)      4x4^3 b=4.00 s=0.5] acc=99.39% h=0.00028 T=26.0x12 | O_seam: R0= 25.74 lam_int=22.626±0.301 lam_exp=18.728±1.230 | Cov/Var=-0.0017±0.0104 | O_plaq exp=30.97 | |P| exp= 0.32 (4.5s)
+  [TRUE_O(2) 4x4^3 b=4.00 s=0.5] acc=99.40% h=0.00028 T=26.0x12 | O_seam: R0= 25.61 lam_int=21.069±0.962 lam_exp=18.869±1.544 | Cov/Var=+0.0061±0.0085 | O_plaq exp=35.58 | |P| exp= 0.26 (19.0s)
+
+================================================================================
+EXP A2: EXACT EVEN-TIME DIAMETRICALLY-OPPOSITE #71 SEAMS (4x2^3, 6x3^3, 8x4^3)
+================================================================================
+
+--- Exact #71 Seam Box 4x2^3 (D=1, T_chain=42.0, 12 chains) ---
+  [SU(2)     4x2^3 b=2.30 s=1.0] acc=99.45% h=0.00062 T=42.0x12 | O_seam: R0= 18.39 lam_int=10.437±0.471 lam_exp= 6.157±0.734 | Cov/Var=+0.0229±0.0130 | O_plaq exp= 5.44 | |P| exp= 1.00 (1.2s)
+  [U(1)      4x2^3 b=2.30 s=1.0] acc=99.43% h=0.00083 T=42.0x12 | O_seam: R0= 27.26 lam_int=18.493±0.664 lam_exp=12.477±0.895 | Cov/Var=+0.0346±0.0078 | O_plaq exp=23.97 | |P| exp= 0.83 (0.3s)
+  [TRUE_O(2) 4x2^3 b=2.30 s=1.0] acc=99.42% h=0.00083 T=42.0x12 | O_seam: R0= 27.10 lam_int=18.693±0.907 lam_exp=11.406±1.067 | Cov/Var=+0.0250±0.0113 | O_plaq exp=20.69 | |P| exp= 0.50 (1.5s)
+  [SU(2)     4x2^3 b=2.30 s=0.5] acc=99.53% h=0.00062 T=42.0x12 | O_seam: R0=  9.48 lam_int= 4.341±0.283 lam_exp= 2.503±0.233 | Cov/Var=+0.0340±0.0128 | O_plaq exp= 3.02 | |P| exp= 1.08 (1.3s)
+  [U(1)      4x2^3 b=2.30 s=0.5] acc=99.51% h=0.00083 T=42.0x12 | O_seam: R0=  9.83 lam_int= 5.889±0.596 lam_exp= 3.737±0.572 | Cov/Var=+0.0882±0.0186 | O_plaq exp=21.90 | |P| exp= 0.24 (0.4s)
+  [TRUE_O(2) 4x2^3 b=2.30 s=0.5] acc=99.52% h=0.00083 T=42.0x12 | O_seam: R0=  4.24 lam_int= 0.124±0.011 lam_exp=-0.004±0.005 | Cov/Var=-0.0750±0.1091 | O_plaq exp=19.46 | |P| exp= 0.27 (1.6s)
+
+--- Exact #71 Seam Box 6x3^3 (D=2, T_chain=30.0, 12 chains) ---
+  [SU(2)     6x3^3 b=2.30 s=1.0] acc=99.49% h=0.00035 T=30.0x12 | O_seam: R0= 16.89 lam_int= 6.888±0.576 lam_exp= 2.991±0.369 | Cov/Var=+0.0029±0.0149 | O_plaq exp= 2.51 | |P| exp= 0.60 (7.4s)
+  [U(1)      6x3^3 b=2.30 s=1.0] acc=99.51% h=0.00047 T=30.0x12 | O_seam: R0= 28.42 lam_int=21.656±0.958 lam_exp=15.703±1.743 | Cov/Var=+0.0016±0.0137 | O_plaq exp=21.43 | |P| exp= 0.16 (2.1s)
+  [TRUE_O(2) 6x3^3 b=2.30 s=1.0] acc=99.49% h=0.00047 T=30.0x12 | O_seam: R0= 28.56 lam_int=23.001±0.742 lam_exp=18.154±1.448 | Cov/Var=+0.0101±0.0098 | O_plaq exp=18.40 | |P| exp= 0.42 (8.6s)
+  [SU(2)     6x3^3 b=2.30 s=0.5] acc=99.54% h=0.00035 T=30.0x12 | O_seam: R0= 10.00 lam_int= 4.738±0.363 lam_exp= 3.536±0.520 | Cov/Var=+0.0087±0.0127 | O_plaq exp= 1.61 | |P| exp= 0.66 (7.4s)
+  [U(1)      6x3^3 b=2.30 s=0.5] acc=99.55% h=0.00047 T=30.0x12 | O_seam: R0= 11.08 lam_int= 7.727±0.454 lam_exp= 4.302±0.618 | Cov/Var=+0.0349±0.0139 | O_plaq exp=25.23 | |P| exp= 0.30 (2.2s)
+  [TRUE_O(2) 6x3^3 b=2.30 s=0.5] acc=99.54% h=0.00047 T=30.0x12 | O_seam: R0=  2.45 lam_int= 0.133±0.025 lam_exp=-0.001±0.007 | Cov/Var=-0.0494±0.2661 | O_plaq exp=10.39 | |P| exp= 0.11 (8.6s)
+
+--- Exact #71 Seam Box 8x4^3 (D=3, T_chain=18.0, 12 chains) ---
+  [SU(2)     8x4^3 b=2.30 s=1.0] acc=99.50% h=0.00023 T=18.0x12 | O_seam: R0= 16.59 lam_int= 5.752±0.845 lam_exp= 3.079±0.609 | Cov/Var=+0.0002±0.0237 | O_plaq exp= 2.14 | |P| exp= 0.53 (20.7s)
+  [U(1)      8x4^3 b=2.30 s=1.0] acc=99.50% h=0.00031 T=18.0x12 | O_seam: R0= 28.58 lam_int=25.426±1.501 lam_exp=22.971±2.269 | Cov/Var=-0.0046±0.0110 | O_plaq exp=22.92 | |P| exp= 0.10 (6.3s)
+  [TRUE_O(2) 8x4^3 b=2.30 s=1.0] acc=99.51% h=0.00031 T=18.0x12 | O_seam: R0= 27.81 lam_int=21.417±0.902 lam_exp=18.822±1.326 | Cov/Var=-0.0003±0.0127 | O_plaq exp=23.57 | |P| exp= 0.25 (24.8s)
+  [SU(2)     8x4^3 b=2.30 s=0.5] acc=99.54% h=0.00023 T=18.0x12 | O_seam: R0= 10.16 lam_int= 4.549±0.578 lam_exp= 2.474±0.543 | Cov/Var=+0.0181±0.0210 | O_plaq exp= 1.95 | |P| exp= 0.60 (21.4s)
+  [U(1)      8x4^3 b=2.30 s=0.5] acc=99.54% h=0.00031 T=18.0x12 | O_seam: R0= 11.48 lam_int= 9.867±0.640 lam_exp= 8.991±1.449 | Cov/Var=+0.0032±0.0238 | O_plaq exp=20.50 | |P| exp= 0.30 (6.4s)
+  [TRUE_O(2) 8x4^3 b=2.30 s=0.5] acc=99.53% h=0.00031 T=18.0x12 | O_seam: R0=  2.84 lam_int= 0.221±0.096 lam_exp= 0.009±0.014 | Cov/Var=+0.3566±0.2915 | O_plaq exp=16.29 | |P| exp= 0.05 (26.3s)
+
+ALL WAVE 37 PART 2 RUNS COMPLETE IN 350.2s -> /Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_f_formal_comp/wave37_scalar_flow_mala_results.json

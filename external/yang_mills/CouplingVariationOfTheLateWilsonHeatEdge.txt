@@ -1,0 +1,196 @@
+Coupling variation and the late heat edge of the SU(2) Wilson transfer
+20 November 2026 UTC
+
+1. A test in the full physical transfer space
+
+Fix a finite spatial torus, with product normalized Haar measure on its
+positively oriented links. Work in the subspace invariant under vertex
+gauge transformations. Write t for the temporal coupling. Either fix the
+spatial coupling b_s>0 or take b_s=t (the homogeneous action). In common
+temporal gauge the transfer is T_t=w C_t w with magnetic half weight
+w=exp(-b_s S_sp/2). Here S_sp is the sum of 1-Re U_p and Re is half the
+real fundamental trace. C_t convolves independently on every link by
+exp[-t(1-Re U)]. Common scalar normalizations cancel below.
+
+Let h_t be the positive, unit Haar-norm vacuum, lambda_0 its eigenvalue,
+P_t=T_t/lambda_0, pi_t=h_t^2 Haar. For any real bounded gauge-invariant
+cut reading F of strictly positive Haar variance set psi_t=h_t(F-pi_t F) and
+
+         G_t(n)=<psi_t,P_t^n psi_t>/||psi_t||^2.
+
+The same definition works for a nonzero centered source already given as
+a vector. For each t>0 there is q_F(t) strictly between 0 and 1 with
+
+    lim G_t(n)^(1/n)=q_F(t),
+    lim G_t(2j+d)/G_t(2j)=q_F(t)^d                    (d>=1 fixed).   (1)
+
+Moreover for each fixed t*>0 the point q_F(t*) is absent from the ENTIRE
+spectrum of P_t for every t in some punctured neighborhood of t*. Thus
+
+   lim (1/n) log[G_t(n)/G_t*(n)] = log[q_F(t)/q_F(t*)] != 0.          (2)
+
+The punctured neighborhood may depend on the volume, coupling and source.
+The two limits in (1) are at fixed regulator. The assertion covers every
+positive finite coupling including weak coupling on the homogeneous line.
+
+Proof. The integral kernel on compact configuration space depends
+analytically in Hilbert-Schmidt norm on complex t. Restricting to the
+closed gauge subspace preserves this property. For real t>=0 the
+Perron eigenvalue is simple by strict kernel positivity. The positive
+vacuum is gauge invariant by uniqueness. Its eigenvalue is locally
+analytic, by the contour projection of this isolated simple eigenvalue.
+At t=0 the kernel is w(x)w(y), hence P_0 is a rank-one projector.
+For t>0, all kinetic character multipliers I_(l+1)(t)/I_1(t) are
+strictly positive, up to the same common positive scalar. Positivity
+and injectivity persist under the congruence by w. The compact spectral
+theorem on the orthogonal complement of h_t now gives a largest positive
+eigenvalue carrying nonzero psi_t weight, namely q_F(t). Division of
+the spectral sum by q_F(t)^n and dominated convergence give (1).
+
+For any fixed q in (0,1), the set of times with q in the spectrum is
+closed in (0,infinity) by norm continuity. At an accumulation point,
+surround q by a small contour excluding the rest of the spectrum there.
+The corresponding local analytic projection has constant finite rank.
+Identify its range with the fixed range at that point by restricting
+the projection to this fixed range (an isomorphism nearby). The
+determinant of the resulting finite-dimensional restriction of P_t-qI
+is analytic and vanishes at the accumulating times, so vanishes
+identically nearby. The interior of the spectral-membership set is
+therefore also relatively closed: every boundary point of that
+interior would again be such an accumulation point. If it is nonempty,
+connectedness forces membership for all positive t. Norm convergence
+to P_0 excludes membership for all sufficiently small t. Consequently
+the membership set has no interior and no finite positive accumulation
+point. Taking q=q_F(t*) gives (2). No analytic tracking of individual
+excited eigenvectors or assumption of a simple first excitation enters.
+
+For a prescribed positive real analytic clock a(t) on (0,infinity)
+with finite limit as t decreases to zero, this argument also applies to
+the moving target q(t)=exp(-m a(t)), m>0. Use P_t/q(t) near any interior
+accumulation point. When a(0+)>0 the rank-one limit excludes q(0+)
+directly. When a(0+)=0 the only spectral value near one for small t is
+the simple Perron value 1, while q(t)<1. Thus the physical limit uses
+(1/s) log[G_t(floor(s/a(t)))/G_t*(floor(s/a(t*)))], with exponent
+-(m_F(t)-m_F(t*)), m_F(t)=-log(q_F(t))/a(t). This fixed spatial mesh
+argument does not compare an exactly matched pair of blocked lattices.
+
+2. An explicit separation of the winding and plaquette thresholds
+
+On the 2^3 spatial torus take homogeneous b and normalize C_b as a Markov
+convolution. There are 24 spatial faces, with S_sp in [0,48]. The compact
+operators w C_b w and C_b^(1/2) w^2 C_b^(1/2) have the same positive
+eigenvalues with multiplicity. This follows from AA* versus A*A with
+A=w C_b^(1/2), on each electric-center sector. In form order the second
+operator lies between exp(-48b) C_b and C_b. Min-max therefore gives
+the corresponding bounds for each ordered eigenvalue in each sector.
+
+Product Peter-Weyl degree labels l_e are nonnegative integers (twice
+the spin). For C_b the multiplier is the product of r_l=I_(l+1)(b)/I_1(b).
+Termwise comparison of the positive Bessel series gives
+
+    r_l <= (b/2)^l/(l+1)! <= (b/4)^l,
+    r_1 >= (b/4) exp(-b^2/8).
+
+The latter follows from I_2>=b^2/8 and I_1<=(b/2)exp(b^2/8), since
+(k+1)!>=2^k. The parity of the sum of incident l_e is even at each
+vertex of a gauge singlet. Summing over one part of this bipartite
+torus makes total degree even. A single nontrivial edge cannot be a
+singlet at its endpoint. A degree-two configuration must therefore
+have two fundamental edges with the same pair of endpoints. These
+are the two successive edges winding around one direction, and the
+corresponding function is odd under the electric center flip on a
+transverse dual sheet. It follows that every nonconstant Haar spin
+network invariant under all three center flips has total degree >=4.
+An elementary plaquette realizes four with four distinct fundamental
+links. The degree-zero network occurs once.
+
+Consequently, for 0<b<=1/10, the absolute second eigenvalue in the
+all-even sector is <=(b/4)^4, while the first in a sector odd in one
+direction is >= exp(-48b)r_1^2 >(b/4)^4. The last strict comparison
+follows from exp(-48b-b^2/4)>(b/4)^2 on that interval. The simple
+vacuum is even. Hence the true first excitation of the full physical transfer
+is center charged throughout this interval. Every elementary plaquette
+has exactly zero overlap with its eigenspace, at every heat preparation.
+
+There is also a channel-resolved asymptotic for the unmodified Wilson
+action. Take the elementary reading F=Re U_p or the two-edge winding
+reading W=Re U_w and write l=4 or 2 respectively. Its Haar mean is zero
+and its norm is positive. Call the reading v. The normalized vacuum
+h_b tends to the constant function 1 in L2 by norm convergence to the
+rank-one transfer and positivity. The projection onto v/||v|| in C_b
+has multiplier r_1^l. Positivity of the other eigenvalues gives
+
+ <psi_b,T_b psi_b> >= r_1^l |<v/||v||,w psi_b>|^2 .
+
+Division by lambda_0 ||psi_b||^2, using lambda_0->1, shows that the
+one-step heat ratio is >=(1+o(1))r_1^l. It is at most q_v(b). The
+min-max upper bound above (degree >=2 in the odd sector) matches this,
+so q_F(b)~(b/4)^4 and q_W(b)~(b/4)^2 as b decreases to zero.
+For any nonzero real eta the centered source F+eta W has the larger of
+those two spectral edges, since the cross heat vanishes identically.
+Thus, for small enough b, even a perturbation of the cut source of
+arbitrarily small norm changes its asymptotic rate by a factor in q of
+order b^(-2). The extra source explicitly carries electric flux.
+
+3. A comparison that does propagate excitation energies
+
+For a positive compact one-slab transfer K, perturb the spatial action
+on the cut by a real bounded V, giving K'=exp(-V/2) K exp(-V/2). On
+the physical space take V gauge invariant; on any additional symmetry
+sector used for comparison require V to preserve it. Ordered eigenvalues
+obey exp(-sup V)lambda_i(K)<=lambda_i(K')<=exp(-inf V)lambda_i(K).
+This is the same AA*/A*A and form-order argument as in section 2.
+Dividing by the respective vacuum eigenvalues now gives the additive
+physical energy bound at slab duration T
+
+           |E'_i-E_i| <= (sup V-inf V)/T.                            (3)
+
+Indices here refer to ordered energies in invariant sectors, counted
+with multiplicity. A fixed local source can lose or gain an overlap,
+so (3) does not directly compare its individual long-time correlations.
+The prefactor is volume independent if the oscillation is; making a
+change at every plaquette generally destroys that property.
+
+For a source-specific iteration, a permitted loss growing linearly
+with distance is enough. If G_k(s)>0 has physical log-rate -m_k and
+
+   limsup_(s->infinity) log[G_(k+1)(s)/G_k(s)] / s <= eps_k,
+
+then m_(k+1)>=m_k-eps_k. The one-sided inequality is sufficient.
+Iterating a uniform initial lower bound m_0>0 works if the verified
+sum of losses is strictly smaller than m_0, uniformly in the volumes.
+Control is also required at separations relevant to the ordered
+continuum limit, or a source-uniform bound on spectral support that
+passes to a nonzero limiting spectral measure. An edge estimate alone
+at one fixed box provides neither. A bound on the vacuum pressure or
+an absolute short-distance error does not supply the stated losses.
+
+4. Relation to the proposed RG comparison
+
+O. Odusanya, lattice Paper I sections 4.2-4.3, distinguishes a
+plaquette's overlap with some excitation from identification of the
+lowest excitation. Its winding-loop truncation at extent two has a
+different electric-center character from the plaquette. Paper III
+Lemma 3.2 uses a lowest-state overlap, and Lemma 3.3 uses a relative
+connected-two-point comparison uniform in separation across an RG
+step. The finite-torus results above show why neither conclusion
+follows from compact positivity and small analytic action changes
+alone. Proving it for a particular matched blocking transformation
+requires additional identities or estimates for that transformation.
+
+There is a direct check on the displayed four-link Haar integral in
+Paper I, Proposition 4.5(ii). Its integrand is chi_1(g1) times
+chi_(1/2)(g1 g2 g3^-1 g4^-1). The change of variable g2 -> -g2
+reverses its sign and preserves product Haar, so the integral is
+zero. Paper III, Lemma 3.2 also equates the mass to a polymer upper
+decay rate. Even with lowest-state overlap, c exp(-m s)<=G(s)<=
+C exp(-alpha s) only implies m>=alpha; m=2alpha is consistent.
+For a gap it would suffice to produce a positive, uniform alpha and
+to control the excited channels to which the estimate applies.
+
+https://yangmills.dev/papers/yang_mills_mass_gap.pdf
+https://yangmills.dev/papers/paper_iii_continuum_limit.pdf
+
+This note proves finite-regulator comparisons and obstructions.
+A uniform lower bound for the late compact shear heat loss at fixed
+physical time and a nontrivial continuum Wilson construction remain open.

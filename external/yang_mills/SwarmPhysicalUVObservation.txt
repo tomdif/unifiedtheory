@@ -1,0 +1,334 @@
+PHYSICAL UV ENERGY VERSUS ACTUAL COARSE OBSERVATION
+2026-11-16. Twenty-fourth swarm round. Continuum mass gap UNPROVED.
+
+1. What is proved, and what remains different
+
+There is an actual Wilson low-energy observation theorem with a useful
+continuum scale: observing the entire future of ALL spatial links except
+one microscopic link captures every physical state below a threshold
+which diverges on the accepted SU2 running trajectory. It uses the TRUE
+ground-state law and the ORIGINAL temporal kernel. No unknown h is
+replaced and no auxiliary heatbath gap is substituted for physical time.
+
+The actual RG observer is different. The companion predictor calculation
+exhibits a nonzero-curvature Cartan field which is exactly invisible to
+all invariant coarse output tests. We compute its original Wilson
+quadratic transfer energy, including the Nyquist alias boundary. That
+blind mode is ultraviolet in the quadratic model. The model also has a
+precise strict low-energy alias-recovery theorem. Neither fact is a
+nonlinear Wilson physical spectral bound.
+
+The gap between these results is explicit: actual RG-invisible states
+are not known to be microscopic conditional innovations, nor to obey
+a uniformly controlled interacting comparison with the quadratic fast
+space. Section6 states the needed form and observation-angle bounds,
+with the required physical size of the remainder. Euclidean predictor
+noninjectivity alone supplies neither a physical state nor its energy.
+
+2. Exact original-law future-exterior observation
+
+At a finite spatial lattice use the original transfer K=w C_beta w,
+normalized T=K/lambda0, positive Perron state h, and probability
+pi=h^2 dHaar. In probability coordinates P=h^-1 T h is self-adjoint,
+0<=P<=I, P1=1. The physical Hamiltonian is H_a=-log(P)/a on the
+positive gauge-invariant sector. All assertions may additionally be
+restricted to a preserved center sector. Work at beta>0.
+
+For a specified set B of b spatial links let E_B be ACTUAL conditional
+expectation under pi given all spatial links outside B, Q_B=I-E_B.
+PhysicalBlockCorrelationBound proves, uniformly in volume,
+
+ ||P Q_B||<=k_b=tanh(beta b),
+ I-P^2>=sech^2(beta b) Q_B.                              (1)
+
+The first bound uses the exact stationary two-slice law
+ lambda0^-1 h(U)w(U) C_beta(U,V)w(V)h(V)dU dV.
+Condition on V outside B. Temporal-gauge integration is retained in
+C_beta. The logarithmic rectangle diameter in the remaining output
+variables is at most4beta b, because each occurs in exactly one temporal
+plaquette. The endpoint factors cancel in that rectangle. Its two
+conditional-direction correlation norm is at most tanh(beta b); the
+conditional Y-marginal is the true pi conditional. These facts prove(1),
+not a bare spatial Gibbs or reference-Gaussian comparison.
+
+Let K_B^lin be the closed span of P^n ran(E_B), n>=0, in the physical
+Hilbert space. It is reducing for the bounded self-adjoint P and hence
+for H_a. Its complement projection Q_B^lin satisfies Q_B^lin<=Q_B.
+Therefore(1) gives ||P Q_B^lin||<=k_b. Spectral calculus proves
+
+ Q_B^lin <= [1-tanh(beta b)]^-1 (I-P),
+ Q_B^lin 1_[0,E](H_a)=0 if E<m_B,
+                m_B=-(1/a)log tanh(beta b).              (2)
+
+This is an EXACT low-band capture statement, not just a small angle.
+The strict inequality at the spectral threshold is intentional.
+
+The full-future observer which records all exterior links at every
+nonnegative integer time has a physical closed range K_B^future
+containing K_B^lin. The Markov boundary map sends a future test F to
+E[F|U_0], with the true stationary pi prior. One-time exterior tests
+at time n give P^n ran(E_B). Time covariance makes the full-future
+range reducing. Consequently its invisible projection is smaller
+than Q_B^lin, and all conclusions in(2) hold for it as well.
+
+Both the sigma algebra and its conditional expectation commute with
+spatial gauge transformations: a gauge action changes values, not the
+set of observed links. Thus gauge invariance is enforced before taking
+these spans; no illegal single-color longitudinal source is introduced.
+A concrete nonzero gauge-invariant conditional innovation is
+Q_B Re(U_p) when B is one edge of a plaquette p. Strict positivity of
+the actual conditional density makes its conditional variance nonzero.
+Its form cost obeys(1), although it need not itself be an eigenvector.
+
+This theorem concerns an unusually informative observer: almost the
+entire fine slice, at all future times. No inclusion of that observer
+in the actual RG observation space is asserted.
+
+3. The actual running scale makes the one-link threshold ultraviolet
+
+The pinned revision is55ba9fc36293b3f4d52c6b1f813169a0be76ee98 at
+ tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/.
+Lattice/Scale.lean39-41,99,115 gives a_N=denominator_N^-1 and
+scale_N=log(1/a_N). RG/History.lean79,229-230,240 gives
+
+ beta_(N,p,N)=[c_G+o(1)]log(1/a_N), uniformly in p.       (3)
+
+Source/Construction.lean38 and WilsonBridge.lean20-25 identify this
+as the original bare Wilson coupling, not a guessed effective law.
+For the defining SU2 convention price=1-Re q, Colors.lean180-184 and
+Examples/SU2.lean16-18,49-51 give C_A=8, c_G=11/(3pi^2).
+The detailed normalization audit is in SwarmCollarDefectIteration §6.
+
+Since -log tanh x=2exp(-2x)[1+O(exp(-4x))], (2),(3) imply
+
+ log(m_B)/log(1/a_N) -> 1-2b c_G.                        (4)
+
+For b=1, 1-22/(3pi^2)>0: the threshold diverges, uniformly in p.
+For every fixed physical energy E, the single-link exterior future
+therefore captures the full band below E at sufficiently fine N.
+For b>=2 this PARTICULAR certified threshold tends to zero. That
+does not establish a low excitation; it marks the loss in this bound.
+
+There is also an all-state local innovation estimate, directly from(1):
+
+ ||Q_e 1_[0,E](H_a)||^2
+ <=cosh^2(beta) [1-exp(-2aE)]
+ =O(a^(1-2c_G+o(1))) for fixed E.                        (5)
+
+Equation(5) concerns ordinary conditional innovations, whereas(2)
+concerns the REDUCING invisible space of a whole future observer.
+They must not be interchanged. Averaging(5) over links is allowed;
+summing over an arbitrarily large collection without its multiplicity
+is not. Collective states can have tiny innovation at every individual
+coordinate while retaining order-one total norm.
+
+These are finite-volume original stationary transfer statements. The
+uniform constants can be tested on the accepted bare endpoint scale,
+but they do not by themselves identify these fine exterior observers
+with any accepted continuum K_m. The ordered continuum source limits
+and actual RG maps remain those of the joint-limit construction.
+
+4. The actual blind Cartan mode and its ORIGINAL quadratic energy
+
+SwarmActualSourceRecovery supplies an exact small-field statement
+for odd blocking L and even coarse period. For
+
+ U_1(x)=exp(e_3 epsilon sin(pi x_2/L)), U_mu=I for mu!=1, (6)
+
+the actual minimizing frames are Cartan and the symmetric roll weights
+make the coarse predictions pure gauge. Thus every invariant coarse
+test has the same complete forward value as at the identity, including
+the actual normalized output noise. The unrestricted kernel is only
+gauge-related, not necessarily pointwise identical. This is a nonzero
+fine-curvature field, not a fine gauge transform of the identity.
+Its exact nonlinear predictor proof belongs to the companion note;
+the physical calculation below does not use an assumed inverse to it.
+
+Let a_f be the fine spacing of this step and a_c=L a_f. At the identity
+the ORIGINAL spatial Wilson Hessian on a transverse Fourier mode p is
+lambda(p)=4 sum_i sin^2(p_i/2). The field(6) is transverse because its
+orientation is1 and its only momentum is in direction2. It is not a
+linear pure gauge. Here
+
+          lambda_Nyq=4sin^2(pi/(2L)).                    (7)
+
+Use a real normalized mode v, sum_e v_e^2=1, and coordinates x/sqrt(beta)
+and y/sqrt(beta) at successive times. The actual quadratic Wilson slab
+on that mode is
+
+ K_0(x,y) proportional to
+ exp[-(y-x)^2/2-lambda(x^2+y^2)/4].                      (8)
+
+No scalar-covariant-Laplacian replacement off the flat background is
+used. Formula(8) is the literal second jet of all original plaquettes.
+Its Gaussian Perron state has width
+omega=sqrt(lambda+lambda^2/4), while its NORMALIZED excitation multiplier
+is q=exp(-f(lambda)), f(lambda)=2asinh(sqrt(lambda)/2).
+Width omega is not the heat energy f. The physical one-quantum energy is
+
+ E_Nyq=2asinh(sin(pi/(2L)))/a_f >=sqrt(2)/a_c.            (9)
+
+The elementary bound uses sin(pi/(2L))>=1/L and asinh z>=z/sqrt2 for
+0<=z<=1. Moreover a_c E_Nyq tends to pi as L grows. The period-L
+blind wave at momentum2pi/L instead has energy tending to2pi/a_c;
+it must not be used as the lower alias-recovery threshold.
+
+The three-color oscillator's centered radial polynomial is a global
+color singlet and has energy2E_Nyq. Gauge-invariant magnetic loop
+observables have this quadratic jet. This is a singlet statement about
+the quadratic hard model, not a claim that the interacting vacuum or
+its soft constant modes factorize. Imposing a symmetry cannot lower
+the energy of a state inside that free oscillator spectrum.
+
+One can check the Taylor error directly in ORIGINAL words on the Cartan
+mode, without integrating out other fields. On a fine n^3 torus with
+n a multiple of2L, put N=n^3 and v_e=sqrt(2/N)sin(pi x_2/L) on orientation1.
+Then sum v_e^4=3/(2N), sum(Delta_2 v_e)^4=3lambda^2/(2N). The exact
+restricted Wilson slab satisfies, for every real x,y,
+
+ 0 <= S_2-beta S_slab
+ <=[(y-x)^4+(lambda^2/2)(x^4+y^4)]/(16beta N),
+ S_2=(y-x)^2/2+lambda(x^2+y^2)/4.                        (10)
+
+This follows from0<=z^2/2-(1-cos z)<=z^4/24 and retains both spatial
+half-actions. Restriction to this curve is NOT integration over the
+remaining Wilson fields and does not determine the true h. Thus even
+the small remainder(10) is not an interacting spectral comparison.
+
+5. Strict low-band recovery in the quadratic alias model
+
+Here is the exact model conclusion that explains both the UV blindness
+and the importance of using the WHOLE observed future. In a finite
+periodic scalar transverse oscillator family, let fine Fourier momentum
+p be observed by a centered roll filter followed by sampling every L
+sites. Its multiplier is
+
+ W(p)=[sin(Lp/2)/(L sin(p/2))]^J, W(0)=1.                (11)
+
+Within one coarse momentum class, momenta differing by2pi/L are aliased.
+On the one-particle space, the physical heat is diagonal with energies
+f(lambda(p))/a_f. The one-time observation row has coefficients W(p),
+up to nonzero normalization factors. The closed span of all its future
+translates is reducing for that diagonal heat. Within an equal-energy
+alias block it retains the coefficient vector and may lose orthogonal
+vectors; distinct energies can be separated by spectral calculus.
+The permitted model observations are at times n a_c. Their multipliers
+are exp(-a_c E), not exp(-a_f E); this injective positive power has the
+same spectral blocks, so it gives the same reducing-span conclusion.
+
+For |p|<pi/L, p is the UNIQUE smallest-|p| representative in its alias
+class, and W(p)!=0. It is therefore recovered by the reducing future
+span. The same geometric assertion holds in d dimensions for the scalar
+dispersion: if lambda(p)<4sin^2(pi/(2L)), every |p_i|<pi/L; changing any
+alias representative strictly increases at least one summand and cannot
+decrease the others. Thus the strict band
+
+              E< E_Nyq                               (12)
+
+is captured in that Gaussian scalar channel. This d-dimensional alias
+geometry alone is not a proof that a full nonabelian polarization map
+has the required rank; the transverse Cartan family above has its rank
+verified directly. Zero momentum is a separately retained soft channel,
+not a fictitious normalizable zero-frequency oscillator vacuum.
+
+At p=+/-pi/L the two aliases have the SAME energy and W is nonzero.
+Their sine combination vanishes at the sampled sites and remains
+invisible under every future heat translate. This gives the sharp
+boundary tie. It is an independent linear manifestation of(6), not
+evidence of an infrared hidden state. On the bosonic Gaussian model,
+products of observed future fields generate the symmetric Fock space
+over the observed one-particle span. Hence no omitted hard oscillator
+can enter a Fock energy below E_Nyq. The statement is again a Gaussian
+model result; actual Wilson source products require their own estimates.
+
+For a fixed physical momentum k with p=a_f k, the companion's actual
+linear Cartan response additionally obeys
+
+       |1-W(p)|<=J(L^2-1)p^2/24<=J(a_c k)^2/24.         (13)
+
+The accepted a_c sqrt(J) tends to zero, so this response tends to1 at
+each fixed k. Response of a classical first jet is not a lower bound
+on a physical observation Gram, nor a uniform inverse on all states.
+
+6. The interacting remainder that would actually suffice
+
+The original-law theorem(2) applies to functions centered on ONE
+microscopic conditional fiber. Actual RG predictors lose collective
+coordinates, as(6) demonstrates. No relation Q_m<=Q_e is known, where
+Q_m is the physical projection invisible to the actual coarse future.
+Disintegration of a Euclidean predictor fiber does not establish that
+relation: a future-local conditional innovation can instead be OS-null,
+as RGInvisibleLocalNullDirections proves. A nonzero Euclidean variance
+must not be counted as a normalized physical state.
+
+For clarity, a sufficient interacting estimate can be stated without
+assuming a mass gap. Suppose an appropriate common vacuum/normal-bundle
+identification supplies a reference heat step T_0 and a reference
+low-energy projection R_0 with
+
+ I-T_0 >= d_L(I-R_0),   d_L=1-exp[-a_f E_Nyq].
+
+If, for 0<=epsilon<1 and r>=0, on the ACTUAL invisible sector one can prove
+
+ ||R_0 Q_m||<=theta<1,
+ Q_m(I-T)Q_m >=(1-epsilon)Q_m(I-T_0)Q_m-r Q_m,          (14)
+
+then Q_m reduces the actual T and
+
+ Q_m(I-T)Q_m>=d Q_m,
+ d=(1-epsilon)d_L(1-theta^2)-r.                         (15)
+
+For d>0 this gives actual low-band capture below -log(1-d)/a_f.
+Since d_L is of order1/L, an error r=o(1/L), with epsilon and theta
+bounded strictly below1, would give a physical UV threshold of order
+1/a_c. A fixed O(1) remainder is insufficient. The estimates must be
+uniform in spatial volume and must control the actual ground-state
+weights, quotient/gauge connection, all generated interactions, and
+the complement of any chosen normal chart. Equation(10) proves NONE
+of these uniform form or observation-angle estimates by itself.
+
+This is a precise new target for the original blind family, not a
+renaming of the desired mass gap: it would recover low-energy states
+from coarse observations, after which their physical decay is still
+a separate question. Existing local quadratic cancellations and source
+upper bounds do not yet prove(14).
+
+7. Why locality or Reeh--Schlieder is not an automatic replacement
+
+The limiting coarse images K_m are closed reducing physical subspaces,
+and their union is increasing. This alone permits a proper translation-
+invariant source sector to remain invisible. The vector construction
+does not yet provide a local real-time operator algebra of coarse probes
+whose action on the vacuum is known to satisfy the hypotheses needed
+for a Reeh--Schlieder completeness inference. An arbitrary local subtheory
+can be proper. In particular no cyclicity theorem is imported merely
+because the original source theory has locality and positive energy.
+
+MonotonePhysicalObservationFrames now supplies an actual increasing
+full-future observation operator L_infinity and its invisible kernel.
+The remaining accepted-theory obligation is to exclude low physical
+spectral support in that kernel, or prove a relative bound of the form
+Q_m<=eta_m(I-exp(-a_m H)) with controlled eta_m. The exterior theorem
+and quadratic UV calculation identify two ingredients of such a proof,
+but do not transfer either to the full actual RG observer.
+
+8. Diagnostic scope
+
+The companion checks original positive quaternion transfer cubatures
+with their actual Perron weights, the outside-observer spectral bound,
+the original Wilson word Hessian and Cartan remainder, Gaussian Mehler
+normalization, and the Nyquist alias/tie calculations. Finite cubatures
+are operator/word diagnostics, not certified continuous Wilson spectra.
+The original-law statements in sections2-3 are analytical consequences
+of the exact conditional correlation bound; sections4-5 explicitly
+identify the reference-model scope. No previous artifact is changed.
+
+Verification:15 high-level cases and compilation PASS:4 original pinned
+quaternion-transfer/Perron cases,4 original Cartan plaquette/remainder
+cases,3 independent Mehler integrals,3 strict alias/Nyquist-tie and coarse
+clock cases, and1 accepted-running scale check. Parent full analytical
+sections1-8 and diagnostic-code review PASS; independent nonflat-measure
+sections2-6 analytical review PASS. The permitted alias-model time step
+is explicitly a_c; its positive power has the same spectral blocks.
+No dependent background process remains. Saved hashes and unchanged
+prior-owned artifacts are recorded in the separate verification receipt.

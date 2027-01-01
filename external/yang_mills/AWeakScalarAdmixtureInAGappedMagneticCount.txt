@@ -1,0 +1,216 @@
+Small local shifts of a magnetic threshold can carry a massive physical mode
+19 November 2026
+
+This is a comparison theory, with a distinctly specified observation.
+Its action is three massive noncompact Abelian gauge fields and a separate
+massive real scalar. A local scalar-dependent change in the radial
+plaquette threshold has probability smaller than every inverse power of
+log(1/a) of changing any fixed finite list of readings. In the full
+spatial count that change produces vacuum variance much larger than
+V log(1/a), a physical-time correlation with a positive mass, and two
+exact threshold banks of confinement cost of order a. The original
+SU(2) Wilson half-trace test has no such inserted scalar.
+
+1. Transfer and local readings
+
+Fix positive physical side L=Na, V=N³, with periodic space and infinite
+time. Take the gauge-invariant Gaussian action, separately for each color,
+(||dA||²+m_g²||A-d theta||²)/2, m_g=a mu_g, with mu_g>0 fixed.
+After quotienting out gauge set B=A-d theta, of precision
+d*d+m_g² on one-forms (d* is the adjoint coboundary). The independent
+scalar Phi has action (||d Phi||²+m_s²||Phi||²)/2, m_s=a mu_s>0
+with mu_s fixed in physical units. These are homogeneous local actions.
+Global color rotations preserve the construction below.
+
+For a spatial momentum k, let D_i(k)=2-2cos(k_i), K=sum_i D_i.
+The Gaussian temporal link integral gives spatial kinetic metric
+I-dd*/(K+m_g²) and potential (K+m_g²)I-dd*, where d is the spatial
+gradient column at k. Thus the potential is (K+m_g²) times the kinetic
+metric, on both the transverse and the longitudinal subspaces. At k=0
+the same statement holds with d=0. The physical spatial gauge modes
+and the scalar are positive Gaussian oscillators with one-quantum
+lattice energies
+
+           omega_i(k)=2 asinh(sqrt(K+m_i²)/2),     i=g,s.
+
+For example the time covariance of an oscillator with unit kinetic
+coefficient is exp(-omega |n|)/(2 sinh omega), by inversion of its
+nearest-neighbor precision. The Gaussian one-step kernel is the
+Mehler kernel, with j-th Hermite multiplier exp(-j omega). This gives
+positive time transfer, hence time reflection positivity. Cubic
+spatial reflections also act geometrically on the gauge-invariant
+action. Its spatial transfer is obtained by the same construction.
+The full physical gap is min_i omega_i(0)/a, tending to min(mu_g,mu_s);
+every nonzero momentum has higher frequency. On the global color-singlet
+space the gap cannot decrease and the scalar oscillator remains present.
+
+Write Z_x=(dB)_(12,x) for the three-color magnetic curvature on one cut.
+Per color its spatial covariance multiplier is
+
+     (D_1+D_2)/(2 sinh omega_g(k))
+           =(D_1+D_2)/sqrt((K+m_g²)(4+K+m_g²)).
+
+The common site covariance is sigma_a² I_3 with 0<c<=sigma_a²<=1:
+the upper bound holds for each multiplier, and a fixed positive fraction
+of lattice momenta have D_1+D_2 bounded below. Denote by F_a the CDF
+of |Z_x|² and fix v>0. Put p_a=F_a(2v), bounded away from 0 and 1
+along the sequence. At time zero average the four scalar corner values
+of the 12-face at x to obtain H_x. This choice respects the reflections
+of the spatial plaquette. Let ell>0 be fixed smaller than half of both
+inf p_a and inf(1-p_a) on the fine tail. For eps=a^gamma, 0<gamma<1/2,
+define the bounded probabilities and the actual test in this example by
+
+   p_x=clip(p_a+eps H_x, p_a-ell, p_a+ell),
+   I_x=1{|Z_x|²<=F_a^(-1)(p_x)},                 W=sum_x I_x.        (1)
+
+These remain local gauge-invariant, reflection-even, color-singlet
+spatial readings. The scalar acts in the observation only. Given Phi,
+E[I_x|Phi]=p_x exactly. The scalar site variance is bounded at fixed L:
+the zero mode contributes 1/[2V sinh omega_s(0)] and the nonzero-mode
+sum is bounded by a Riemann-sum comparison with C/|k| in three
+dimensions (count integer shells). The same bound holds for H_x.
+Couple the unshifted bit 1{|Z_x|²<=2v} using the identical Z and Phi.
+Its mismatch probability is E|p_x-p_a|<=C eps. A union bound gives
+this comparison with a fixed-list-size factor for any finite set of
+such readings, also jointly with unchanged observables on that coupling.
+For any fixed inverse-logarithmic precision the discrepancy vanishes
+faster. This statement compares bits in the same massive Gaussian model.
+It does not establish any Wilson equations of motion for a dressed field.
+
+2. Normalized signal and the positive physical clock
+
+Given the full scalar configuration, the joint covariance matrix of
+the Gaussian blocks Z_x is <=I, whereas each marginal covariance is
+>=c I_3. The Gaussian product Hölder inequality thus bounds a positive
+product by the product of its marginal L^q norms with one absolute
+q>=1/c; its matrix hypothesis is Cov(Z)<=diag(q Cov(Z_x)).
+Apply this to exp(t(I_x-p_x)) and then the bounded Bernoulli log moment
+inequality. Uniformly in all site thresholds in (1),
+
+       log E[exp(t(W-sum_x p_x))|Phi]<=C V t².                       (2)
+
+This is Theorem 1(i) of Chen, Dafnis and Paouris, Improved Hölder and
+reverse Hölder inequalities for correlated Gaussian random vectors,
+https://arxiv.org/html/1306.2410 . No gauge independence between faces
+is assumed. In particular the conditional variance is <=CV and the
+two tails at distance d have upper bound 2 exp(-c d²/V).
+
+Let barPhi be the scalar spatial average. The corner average in (1)
+counts each site four times, so sum H_x=V barPhi. With
+sigma_0²=1/(2V sinh omega_s(0)), Y=barPhi/sigma_0 is exactly a
+standard-normal coordinate satisfying P^j Y=e^(-j omega_s(0))Y.
+Clipping anywhere costs at most C V exp(-c/eps²). In L² the clipping
+error in sum p_x is <= C V exp(-c'/eps²), using individual Gaussian
+tails and Minkowski. Therefore (2) gives
+
+         (W-p_a V)/(eps V sigma_0) --> Y in vacuum L²,               (3)
+         Var(W) ~ eps² V/[2 sinh omega_s(0)].
+
+Here (3) means the norm of the difference tends to zero on the sequence
+of finite-regulator spaces. The ordinary conditional standard deviation
+divided by eps V sigma_0 is O(sqrt(a)/eps). The variance divided by
+V log(1/a) diverges. Centering W also by its exact vacuum expectation
+preserves (3); in fact symmetric clipping gives E W=p_a V. For n ticks,
+the difference between its unit-variance centered heat and
+exp(-n omega_s(0)) tends to zero uniformly in n by transfer contraction.
+In particular the normalized heat at fixed physical time t tends to
+exp(-mu_s t), and its ratio at two fixed positive times has the
+corresponding exponential limit. The spatial zero-momentum mode used
+here is a genuine massive scalar excitation on each periodic torus.
+
+3. Exact threshold confinement costs
+
+Use complementary banks D_+={W>=p_a V}, D_-={W<p_a V}. Pick a fixed
+smooth unit-L²(Gauss) function f_+(Y) supported in [1,2] and its
+reflection f_- in [-2,-1]. On this support and without any clipping,
+the conditional count mean is at distance >=eps V sigma_0 from the
+cutoff. Thus the wrong-bank mass in |f_±|² pi is bounded by
+
+            C V exp(-c/eps²)+C exp(-c eps²/a),                        (4)
+
+using (2), the boundedness of f and the ordinary scalar tail. This is
+smaller than any power of a. Hermite expansion of either fixed smooth
+f gives <f,(I-P)f><=omega_s(0) int |f'|² dGauss=O(a), since
+1-exp(-j omega)<=j omega. Truncating f to its correct bank and
+renormalizing changes its L² norm distance by at most a constant
+times the square root of (4). Its Rayleigh quotient there is >=1-Ca.
+
+Conversely, (3) makes each vacuum bank mass tend to 1/2 by normal
+continuity. For any unit function supported on a bank D, spectral
+decomposition about the vacuum gives
+<f,Pf><=r+(1-r)pi(D), where r=exp(-min_i omega_i(0)).
+Hence both killed radii have costs -log r_D between c a and C a.
+These exact banks cost Theta(a) per tick; they are not o(a) banks.
+This example has a positive physical mass at every spatial volume,
+including after increasing the physical period. The estimates (1)-(4)
+were taken at fixed L in the mesh limit.
+
+4. Actual collar predictions in this comparison model
+
+Use local boxes of spacetime radius C R around the middle-cut sites,
+where R=floor((log(1/a))^(1/16)). A local conditional distribution
+given the full complement uses the Proca variables B and the scalar
+Phi, with no quotient frame at the boundary. Write t_x for the ordinary
+conditional mean of I_x minus p_a on that exterior. The means are small
+individually. Here is a direct choice of quantitative bound for them.
+
+For one color of the unshifted curvature, its Gaussian conditional
+variance given the complement of a box has a variational lower bound
+2<d*delta_p,eta>-||d eta||²-m_g²||eta||² for every one-form eta
+supported inside. This is the completion-of-the-square formula for
+the conditional precision (the restriction of d*d+m_g² to the free
+edges). Take the compact primitive of (5) in
+GrowingDistanceNeutralPlaquetteEstimate.txt: ||Pi delta_p-d eta||²
+<=C R^-2, ||eta||_1<=C R, where Pi is the infinite massless
+four-dimensional exact-form projection. Since ||Pi delta_p||²=1/2,
+the lower bound is >=1/2-C(R^-2+m_g² R²). Unconditionally the variance
+sigma_a² is <=1/2+C/N: drop m_g² in the covariance upper bound and
+compare the discrete spatial sum with the integral of its massless
+multiplier. That periodic multiplier is globally Lipschitz after
+setting its value at zero to zero (its only nonsmooth point has a
+bounded gradient off the origin). Its integral is 1/2 by the
+four-dimensional massless projection symmetry. Thus the conditional
+Gaussian mean of Z_x has L² norm <=C(R^-1+m_g R+N^-1/2), and the
+conditional color covariance is deterministic, bounded away from
+zero and differs from its unconditional value by at most
+C(R^-2+m_g² R²+N^-1). The Gaussian density is L¹-Lipschitz in its
+mean and variance on this variance range. The shift in (1) also
+changes the bit in L² by O(sqrt(eps)), from section 1. Conditional
+expectation is an L² contraction. This proves
+
+          ||t_x||_2<=C(R^-1+m_g R+N^-1/2+sqrt(eps)).                (5)
+
+There is also a one-cell bound with the remote cut weighted by |g|²
+for any normalized physical state of this model with energy <=E at
+fixed L,E. Its conditional box expectation remains the same function
+t_x, since the remote cut lies outside. In the ordinary law the above
+argument in L^4 costs O(eps^(1/4)) for the changed indicator; the
+conditional Gaussian mean has its L^4 norm bounded by a constant times
+its L² norm. Also ||g||_4<=C_(L,E): only finitely many integer spatial
+momenta have energy <=E, uniformly in the mesh at fixed L, and the
+Hermite degree is bounded by E divided by the lowest physical
+frequency. After unit-variance normalizations these are fixed-dimensional
+Gaussian polynomials of bounded degree. Cauchy-Schwarz thus gives
+||t_x||_(L² of remote weighted law)<=C_(L,E)(R^-1+m_g R+N^-1/2+eps^(1/4)).
+This verifies a small local bias even across physical-energy bands;
+it is a Gaussian calculation, not an identity for nonlinear Wilson
+staples or the Wilson pressure.
+
+Form colors of sites whose boxes interact across no original action
+term, using O(R³) colors since all centers have the same time.
+Conditional independence of the disjoint interiors given their common
+exterior, and their same local boundary specifications, give
+
+             || W-p_a V-sum_x t_x ||_2<=C sqrt(V R³).
+
+Indeed within each color the conditional variances add, and then use
+Minkowski and Cauchy-Schwarz over colors. Division by eps V sigma_0
+makes this error O(sqrt(a R³)/eps)=o(1). Thus the sum of the small,
+honest boundary predictions, in the normalization (3), is itself an
+L² copy of the physical oscillator. No spatial cancellation of this
+reflection-even sum is available even though the theory is massive.
+
+This is a failure of a proposed inference from symmetry, fixed local
+precision and small collar predictions. It is neither a violation
+of a proved estimate for the pure Wilson action nor evidence for a
+specific scalar admixture in its fixed thermal plaquette count.

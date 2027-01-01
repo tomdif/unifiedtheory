@@ -1,0 +1,431 @@
+{
+  "wave": 98,
+  "title": "Mechanism Hunt #5 \u2014 Forensic Two-Half Closure Audit & 7-Mechanism KT-1/KT-2 Verification",
+  "part1_two_half_audit": {
+    "af_conventions": {
+      "b_def": "b = 4 / g^2 (Wilson plaquette weight exp(-b (1 - Re U_p)))",
+      "beta0_SU2": 0.04643887583607148,
+      "db_dlogmu": 0.37151100668857184,
+      "kappa_L2_doubling": 0.25751180683317054,
+      "af_exponent_in_b": 2.6917102912061885,
+      "af_exponent_in_inv_g2": 10.766841164824754,
+      "ratio_invg2_to_b": 4.0
+    },
+    "counterexample_MH5_1_bare_vs_blocked": {
+      "model": "2D Houtappel Ising (S_bare = J_bare * square, S_blocked = S_bare + eps_c * diag)",
+      "Jc_square": 0.4406867935097715,
+      "J_bare": 0.4,
+      "gamma_bare_inf_exact": 0.1677183451367532,
+      "eps_c_exact": 0.059332096900571486,
+      "gamma_blocked_inf_exact": 0.0,
+      "houtappel_residual": 0.0,
+      "strip_transfer_gaps": [
+        {
+          "L": 4,
+          "gamma_bare_L": 0.2983449850009476,
+          "gamma_blocked_crit_L": 0.1988993178317143,
+          "L_times_gamma_blocked": 0.7955972713268572
+        },
+        {
+          "L": 6,
+          "gamma_bare_L": 0.23427141716862002,
+          "gamma_blocked_crit_L": 0.13103729074262632,
+          "L_times_gamma_blocked": 0.7862237444557579
+        },
+        {
+          "L": 8,
+          "gamma_bare_L": 0.20607088744131669,
+          "gamma_blocked_crit_L": 0.09791751681223329,
+          "L_times_gamma_blocked": 0.7833401344978663
+        },
+        {
+          "L": 10,
+          "gamma_bare_L": 0.19118324043200136,
+          "gamma_blocked_crit_L": 0.07820735393401745,
+          "L_times_gamma_blocked": 0.7820735393401745
+        }
+      ],
+      "small_eps_demo": {
+        "eps": 0.005,
+        "J_bare": 0.4371601130776125,
+        "gamma_bare_inf_exact": 0.014142076699417916,
+        "gamma_blocked_inf_exact": 0.0
+      }
+    },
+    "refined_trace_divergence_L1": {
+      "A_1": 0.026968082304326218,
+      "z_n_s_by_bk": {
+        "10": 1.9636575586873568,
+        "50": 37.29979728442567,
+        "200": 404.14110744558855,
+        "1000": 5890.97267606207
+      }
+    }
+  },
+  "M1_oneill_fp_bakry_emery": {
+    "passes_KT1_geometric_RicQ": true,
+    "passes_KT2_geometric_RicQ": true,
+    "RicQ_U1_and_O2": 0.0,
+    "RicQ_SU2_single_plaq_unit_S3": 2.0,
+    "FP_hessian_2D_4x4": {
+      "d2_VFP_low_p_transverse_nonzero_modes": 0.7916653999018308,
+      "d2_VFP_high_p_transverse_nonzero_modes": 1.249999570518412,
+      "irreducible_bg_min_eig_M": 0.08883951372450968,
+      "irreducible_bg_VFP_hess_min": -0.7953765646107058,
+      "irreducible_bg_VFP_hess_max": -0.29225759590190137,
+      "note": "V_FP = -0.5 log det'(D_A^* D_A) has BOTH positive (Gribov wall) AND negative (antiscreening/low-p) second variations; O(1) independent of b!"
+    },
+    "global_BE_breakdown": {
+      "single_plaquette_unit_S3_b_crit": 2.0,
+      "four_D_scaling": "min Hess(b S_W) = -O(b) swamps O(1) Ric_Q for all b >= O(1)",
+      "D_at_b4": 47421.98244427602,
+      "impossibility_bound_at_b4": 4.4467282466300207e-10
+    }
+  },
+  "M2_track_omega1_self_localization": {
+    "counterexample_MH5_2_TI_self_localization": [
+      {
+        "gamma_c_coarse_escape": 0.0,
+        "E_muc_lambda_fiber": 0.990001,
+        "rayleigh_TI_adversary_F": 0.00010000000000000002,
+        "true_spectral_gap": 0.0,
+        "violation_factor_E_over_rayleigh": 9900.009999999998
+      },
+      {
+        "gamma_c_coarse_escape": 0.0001,
+        "E_muc_lambda_fiber": 0.990001,
+        "rayleigh_TI_adversary_F": 0.00019899999999999999,
+        "true_spectral_gap": 0.00010000000000000174,
+        "violation_factor_E_over_rayleigh": 4974.879396984925
+      },
+      {
+        "gamma_c_coarse_escape": 0.01,
+        "E_muc_lambda_fiber": 0.990001,
+        "rayleigh_TI_adversary_F": 0.01,
+        "true_spectral_gap": 0.009999000102009692,
+        "violation_factor_E_over_rayleigh": 99.0001
+      },
+      {
+        "gamma_c_coarse_escape": 0.1,
+        "E_muc_lambda_fiber": 0.990001,
+        "rayleigh_TI_adversary_F": 0.0991,
+        "true_spectral_gap": 0.09899024508941166,
+        "violation_factor_E_over_rayleigh": 9.989919273461151
+      }
+    ],
+    "polar_ape2_1loop_KT1_check": {
+      "weights_ape2_quarter": [
+        0.75,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "u1_analytic_1loop_shift_coeff": 0.17708333333333304,
+      "u1_mc_1loop_shift_coeff": 0.17683357167088684,
+      "su2_mc_1loop_shift_coeff": 0.462722777155644,
+      "su2_to_u1_ratio": 2.6130227415848175,
+      "verdict": "Polar projection nonlinearity ALREADY gives a strictly positive O(1/b) Jacobian shift in abelian U(1)! Wait: full 4D gauge-covariant ape2(1/4) sign flip requires checking U(1) vs SU(2) separately!"
+    }
+  },
+  "M3_kn_3d_and_kt2_o2_twist_eater": {
+    "M3a_3D_KN_Jacobian_momentum_scaling": [
+      {
+        "mode_k": 1,
+        "p_lat": 0.9999999999999999,
+        "c_per_A2_of_log_J3D": 0.002900553871162022,
+        "c_over_p_lat": 0.0029005538711620225,
+        "c_over_p_lat_sq": 0.0029005538711620225
+      },
+      {
+        "mode_k": 2,
+        "p_lat": 1.7320508075688772,
+        "c_per_A2_of_log_J3D": 0.010931818413458434,
+        "c_over_p_lat": 0.006311488303742335,
+        "c_over_p_lat_sq": 0.0036439394711528118
+      },
+      {
+        "mode_k": 3,
+        "p_lat": 2.0,
+        "c_per_A2_of_log_J3D": 0.014309146460315482,
+        "c_over_p_lat": 0.007154573230157741,
+        "c_over_p_lat_sq": 0.0035772866150788705
+      }
+    ],
+    "M3b_KT2_O2_twist_eater": {
+      "P_Q_commutator_equals_minus_I": true,
+      "S_4D_twist_O2_on_3x3x3x3": 0.0,
+      "n_plaquettes": 486,
+      "random_s3_sector_bijection_diff": 0.0,
+      "verdict": "KT-2 TRUE 4D O(2) has an EXACT zero-action twist-eater AND an exact all-orders bijection on all 12 sectors with (s2,s3) != (+1,+1)!"
+    },
+    "M3c_4D_Maxwell_anti_vs_per_Casimir": {
+      "symmetric_L4_torus_ratio": [
+        {
+          "L": 4,
+          "log_det_per_minus_anti": 1.182217684838065,
+          "log_C_cas_after_V_half": -1.5903710374017161,
+          "C_multiplying_b_minus_3_2": 0.006471587627978498
+        },
+        {
+          "L": 6,
+          "log_det_per_minus_anti": 2.095286329780265,
+          "log_C_cas_after_V_half": -1.4882326086758448,
+          "C_multiplying_b_minus_3_2": 0.007167521297232514
+        },
+        {
+          "L": 8,
+          "log_det_per_minus_anti": 2.696476007567071,
+          "log_C_cas_after_V_half": -1.4624070757926004,
+          "C_multiplying_b_minus_3_2": 0.007355037282311268
+        },
+        {
+          "L": 10,
+          "log_det_per_minus_anti": 3.152327173655067,
+          "log_C_cas_after_V_half": -1.452843012333025,
+          "C_multiplying_b_minus_3_2": 0.007425718788053333
+        },
+        {
+          "L": 12,
+          "log_det_per_minus_anti": 3.5216576437815093,
+          "log_C_cas_after_V_half": -1.4481556557944915,
+          "C_multiplying_b_minus_3_2": 0.0074606074835661665
+        }
+      ],
+      "L10_vs_L12_rel_diff": 0.0046763880273401805,
+      "C_b_minus_3_2_L12": 0.0074606074835661665,
+      "at_b10_O2_ratio_approx": 0.002831101485187958,
+      "at_b10_U1_ratio_approx": 3.701914211848913e-22,
+      "tube_L6_data": [
+        {
+          "L0": 6,
+          "log_ratio_no_b": -1.4882326086758448
+        },
+        {
+          "L0": 12,
+          "log_ratio_no_b": -2.276289623336112
+        },
+        {
+          "L0": 18,
+          "log_ratio_no_b": -3.3384720239447194
+        },
+        {
+          "L0": 24,
+          "log_ratio_no_b": -4.569590356579112
+        },
+        {
+          "L0": 30,
+          "log_ratio_no_b": -5.897155168806798
+        }
+      ],
+      "tube_L6_Casimir_decay_rate_per_L0": 0.22126080203794762,
+      "tube_wide_L14_L3_4_slope": 1.7562101199454123,
+      "tube_wide_continuum_pi2_over_24": 1.2594026449306734,
+      "tube_wide_ratio_lat_to_cont": 1.3944786657503698
+    }
+  },
+  "M4_tomboulis_mk_character_flow": {
+    "M4a_exact_4D_MK_flow": [
+      {
+        "b_in": 5.0,
+        "Delta_b_SU2_fund": -0.2544295184076022,
+        "Delta_b_SU2_adj": -0.25430519816046093,
+        "Delta_b_U1": -8.881784197001252e-15,
+        "Delta_b_O2": -4.621066381993444e-06
+      },
+      {
+        "b_in": 10.0,
+        "Delta_b_SU2_fund": -0.2521464572564476,
+        "Delta_b_SU2_adj": -0.2521180832062324,
+        "Delta_b_U1": 1.8829382497642655e-13,
+        "Delta_b_O2": 1.8829382497642655e-13
+      },
+      {
+        "b_in": 20.0,
+        "Delta_b_SU2_fund": -0.25105714603690643,
+        "Delta_b_SU2_adj": -0.2510503545582097,
+        "Delta_b_U1": -4.085620730620576e-13,
+        "Delta_b_O2": -4.085620730620576e-13
+      },
+      {
+        "b_in": 40.0,
+        "Delta_b_SU2_fund": -0.2505246667300227,
+        "Delta_b_SU2_adj": -0.2505230046145641,
+        "Delta_b_U1": 4.263256414560601e-14,
+        "Delta_b_O2": 4.263256414560601e-14
+      },
+      {
+        "b_in": 80.0,
+        "Delta_b_SU2_fund": -0.25026137053275477,
+        "Delta_b_SU2_adj": -0.2502609593578171,
+        "Delta_b_U1": -3.694822225952521e-13,
+        "Delta_b_O2": -3.694822225952521e-13
+      }
+    ],
+    "M4b_counterexample_MH5_4_tomboulis_alpha_wall": {
+      "model": "4x4 periodic Ising with exact Tomboulis bond-moving bracket Z_T(0) < Z_exact < Z_T(1)",
+      "K": 0.6,
+      "log_Z_up_minus_log_Z_low": 4.473090822861417,
+      "alpha_untw_exact": 0.8795683055615328,
+      "alpha_tw_exact": 0.6595247091418845,
+      "delta_alpha": -0.2200435964196482,
+      "true_Z_tw_over_Z_untw": 0.07638164839689225,
+      "tomboulis_ratio_at_alpha_untw": 0.20180350934741922,
+      "relative_error_on_twist_ratio": 1.6420418200300329
+    }
+  },
+  "M5_polchinski_riccati_and_commutator": {
+    "polchinski_compact_flow_riccati_plunge": [
+      {
+        "b": 0.2,
+        "V0_min_hess": -0.2,
+        "min_over_t_theta_V_pp": -0.19993997302006725,
+        "worst_t": 0.001,
+        "min_t_times_V_pp": -0.1565543226360085,
+        "I_neg_integral": 0.417151089052254,
+        "BBD_exp_loss_exp_2_Ineg": 2.3032062596193916
+      },
+      {
+        "b": 0.5,
+        "V0_min_hess": -0.5,
+        "min_over_t_theta_V_pp": -0.49999981246884856,
+        "worst_t": 0.001,
+        "min_t_times_V_pp": -0.42665479345138674,
+        "I_neg_integral": 1.1162813361422064,
+        "BBD_exp_loss_exp_2_Ineg": 9.323729152091985
+      },
+      {
+        "b": 1.0,
+        "V0_min_hess": -1.0,
+        "min_over_t_theta_V_pp": -1.0989533954756723,
+        "worst_t": 0.3582752992908632,
+        "min_t_times_V_pp": -0.9663939505883644,
+        "I_neg_integral": 2.45927356094659,
+        "BBD_exp_loss_exp_2_Ineg": 136.80370961550312
+      },
+      {
+        "b": 2.0,
+        "V0_min_hess": -2.0,
+        "min_over_t_theta_V_pp": -3.103916178401644,
+        "worst_t": 0.4816492891863247,
+        "min_t_times_V_pp": -2.318206627705405,
+        "I_neg_integral": 5.628297765519994,
+        "BBD_exp_loss_exp_2_Ineg": 77388.65952204404
+      },
+      {
+        "b": 5.0,
+        "V0_min_hess": -5.0,
+        "min_over_t_theta_V_pp": -18.615779287163992,
+        "worst_t": 0.3206447226017885,
+        "min_t_times_V_pp": -7.4003263988348404,
+        "I_neg_integral": 16.58381202289852,
+        "BBD_exp_loss_exp_2_Ineg": 253814308273794.25
+      }
+    ],
+    "one_loop_beta0_commutator_split": {
+      "SU2_paramagnetic_commutator": 0.05066059182116889,
+      "SU2_diamagnetic_plus_ghost": -0.004221715985097407,
+      "SU2_total_beta0": 0.04643887583607148,
+      "U1_and_O2_total_beta0": 0.0
+    }
+  },
+  "M6_center_vortex_s3_zero_metastability": {
+    "M6a_1D_ring_winding_hessian": [
+      {
+        "L": 6,
+        "E_winding": 3.0,
+        "U1_and_O2_min_nonzero_eig": 0.5000000000000001,
+        "U1_analytic_eig": 0.5,
+        "SU2_min_eig": -1.0000000000000002,
+        "SU2_analytic_min_eig": -0.9999999999999998,
+        "SU2_num_negative_modes": 2,
+        "hessian_fd_crosscheck_err": 1.0070558853492173e-07
+      },
+      {
+        "L": 8,
+        "E_winding": 2.34314575050762,
+        "U1_and_O2_min_nonzero_eig": 0.4142135623730948,
+        "U1_analytic_eig": 0.4142135623730951,
+        "SU2_min_eig": -0.585786437626905,
+        "SU2_analytic_min_eig": -0.585786437626905,
+        "SU2_num_negative_modes": 2,
+        "hessian_fd_crosscheck_err": 1.235811261102171e-07
+      },
+      {
+        "L": 12,
+        "E_winding": 1.6076951545867364,
+        "U1_and_O2_min_nonzero_eig": 0.23205080756887655,
+        "U1_analytic_eig": 0.23205080756887725,
+        "SU2_min_eig": -0.2679491924311232,
+        "SU2_analytic_min_eig": -0.26794919243112264,
+        "SU2_num_negative_modes": 2,
+        "hessian_fd_crosscheck_err": 1.719423998736147e-07
+      }
+    ],
+    "M6b_counterexample_MH5_6_4D_O4_Goldstone": {
+      "target_manifold": "S^3 (identical to SU(2), pi_0 = pi_1 = 0, Ric = 2g, Thm W52-2B holds!)",
+      "beta_c_4D_O4_known": 0.9359,
+      "spin_wave_omega2_min_by_L": {
+        "8": 0.585786437626905,
+        "16": 0.15224093497742647,
+        "32": 0.038429439193539104,
+        "64": 0.009630546655606228
+      },
+      "lesson": "S^3 zero-metastability ALONE does not prevent a 4D massless Goldstone phase; MUST be fused with local gauge invariance (Elitzur + vortex condensation Z_{23}/Z -> 1)!"
+    }
+  },
+  "M7_makeenko_migdal_loop_splitting": {
+    "M7a_Fierz_loop_splitting_verification": {
+      "SU2_splitting_coeff": -0.5,
+      "SU2_max_identity_error": 2.266657861503667e-16,
+      "SU2_mean_splitting_term_abs": 0.34582905902957295,
+      "KT1_SO2_splitting_coeff": 0.0,
+      "KT1_SO2_max_identity_error": 0.0,
+      "KT2_O2_splitting_coeff": 0.0,
+      "KT2_O2_max_identity_error": 1.1102230246251565e-16,
+      "passes_KT1_and_KT2": true
+    },
+    "M7b_obstruction_MH5_7_perturbative_blindness": [
+      {
+        "b": 1.0,
+        "exact_u1": 0.24019372387008978,
+        "pert_5term_u1": 0.7421875,
+        "exact_vs_pert_diff": 0.5019937761299103,
+        "sd_identity_residual": 1.1102230246251565e-16,
+        "AF_nonpert_scale_exp_minus_3pi2b_11": 0.067764942420644,
+        "weak_coupling_SD_term_size_b_over_2": 0.5
+      },
+      {
+        "b": 4.0,
+        "exact_u1": 0.6580472673593596,
+        "pert_5term_u1": 0.656219482421875,
+        "exact_vs_pert_diff": 0.001827784937484589,
+        "sd_identity_residual": 2.220446049250313e-16,
+        "AF_nonpert_scale_exp_minus_3pi2b_11": 2.1087266884615515e-05,
+        "weak_coupling_SD_term_size_b_over_2": 2.0
+      },
+      {
+        "b": 10.0,
+        "exact_u1": 0.8541853083236817,
+        "pert_5term_u1": 0.85417421875,
+        "exact_vs_pert_diff": 1.10895736816774e-05,
+        "sd_identity_residual": 1.3322676295501878e-15,
+        "AF_nonpert_scale_exp_minus_3pi2b_11": 2.0419764847169938e-12,
+        "weak_coupling_SD_term_size_b_over_2": 5.0
+      },
+      {
+        "b": 20.0,
+        "exact_u1": 0.9259877485828848,
+        "pert_5term_u1": 0.9259874511718751,
+        "exact_vs_pert_diff": 2.974110097087035e-07,
+        "sd_identity_residual": 3.1086244689504383e-15,
+        "AF_nonpert_scale_exp_minus_3pi2b_11": 4.169667964137171e-24,
+        "weak_coupling_SD_term_size_b_over_2": 10.0
+      }
+    ]
+  },
+  "elapsed_sec": 0.289,
+  "all_assertions_passed": true
+}

@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonWideForceBounds
+
+#print axioms UnifiedTheory.Audit.WilsonWideForceBounds.transverse_combination
+#print axioms UnifiedTheory.Audit.WilsonWideForceBounds.transverse_lift
+#print axioms UnifiedTheory.Audit.WilsonWideForceBounds.restore_expand
+#print axioms UnifiedTheory.Audit.WilsonWideForceBounds.first_bracket
+#print axioms UnifiedTheory.Audit.WilsonWideForceBounds.transverse_absorb
+#print axioms UnifiedTheory.Audit.WilsonWideForceBounds.covariant_product
+#print axioms UnifiedTheory.Audit.WilsonWideForceBounds.linear_trace
+#print axioms UnifiedTheory.Audit.WilsonWideForceBounds.frozen_third
+#print axioms UnifiedTheory.Audit.WilsonWideForceBounds.contraction_error
+#print axioms UnifiedTheory.Audit.WilsonWideForceBounds.cubic_budget

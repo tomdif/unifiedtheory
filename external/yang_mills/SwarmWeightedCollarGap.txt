@@ -1,0 +1,339 @@
+AN ACTUAL-LAW WEIGHTED COLLAR CRITERION FOR THE WILSON PATH GAP
+2026-11-16. Twelfth swarm round, noncommuting-sources branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical statements and finite diagnostics; no Lean verification.
+
+1. Result and the remaining local obligation
+
+The worst-collar infimum in SwarmWilsonFiniteSizeGap can be replaced by
+an explicit conditional average of the BLOCK GAP DEFICIT. The average
+refreshes one exterior anchor link, under the original Wilson path law.
+A projection calculation controls the resulting error for EVERY state;
+no assumed low-eigenstate probability or gradient-gap substitution is
+needed. The correction is order L^(-4), plus the conditional probability
+of a bad collar, rather than a spatial-volume factor.
+
+Write H=sum_i P_i for the exact conditional-refresh operator of the
+periodic product-kinetic Wilson path law, P_i=I-Q_i. Use the cubes B_x
+and the exact conditional block gaps nu_x(b) of SwarmWilsonFiniteSizeGap.
+Let s=L^4, d=14, and kappa be any proved uniform neighboring-pair angle
+bound (kappa=1 is always valid). Put b_L=14/L-2/L^2. Fix 0<nu<=1 and
+an exterior-measurable multiplier 0<=w_x<=1 with
+
+                 nu_x(b)>=nu[1-w_x(b)].                         (1)
+
+The optimal such choice is w_x=(1-nu_x/nu)_+. An indicator of a bad
+collar set also works, if the block gap is at least nu off that set.
+Choose one link j(x) outside B_x for each patch. Suppose each link is
+chosen at most r times and, under the ACTUAL one-link conditional law,
+
+                    Q_(j(x)) w_x <= p                           (2)
+
+almost everywhere, with the same 0<=p<=1. This is a conditional average
+over the anchor, with every other variable held fixed. It is stronger
+than a small unweighted Gibbs probability, but weaker than requiring
+a good block gap at every anchor value.
+
+Then the following bound holds on the full path Hilbert space:
+
+ H^2 >= gamma_w H,
+ gamma_w={nu(1-2p)-kappa b_L-r nu(28kappa+12)/L^4}
+                         /{1+2r nu/L^4}.                       (3)
+
+Whenever gamma_w>0, H has gap at least gamma_w. The independently
+audited parity-lightcone/Chebyshev bridge in
+SwarmAcceleratedPhysicalBridge consequently gives a gap of the ACTUAL
+physical transfer, with physical time a per transfer step:
+
+                gap(H_phys)>=asinh(sqrt(gamma_w)/14)/a.          (4)
+
+The original Wilson one-link law gives the explicit bound (18) below
+for collars with a uniformly large anchor force. Thus the rarity part
+of this criterion is proved for that class, at all beta. What is NOT
+proved is that all collars with nu_x<nu belong to such a class, or that
+the complementary good-collar gap nu beats the displayed boundary loss
+along beta_a->infinity. No continuum gap follows from (3) alone.
+
+2. Fresh audit of the physical finite-size bridge
+
+The law here is specifically
+
+ rho_W proportional to product_t exp[-beta S_sp(U_t)]
+                   product_(t,e) exp[beta U_(t,e).U_(t+1,e)],     (5)
+
+on an even spatial torus and even periodic time. Constant normalizations
+cancel. It is the trace law of K=w C_beta w with product kinetic C_beta.
+This K commutes with spatial gauge transformations and has the same
+Perron vector and eigenvalue as the original gauge-projected transfer
+on the invariant sector. We do NOT replace its coordinate kernel by
+the separately gauge-integrated kernel. The one-link conditional in
+(5) has four spatial plaquette terms and two temporal bond terms.
+This distinction matters when importing a force or conditional theorem.
+
+I rechecked the finite-size argument from its original projections.
+For neighboring i,j, the centered conditional pair angle <=kappa gives
+
+       P_i P_j+P_j P_i >=-kappa(P_i+P_j).                       (6)
+
+For nonneighbors the projections commute and their product is positive.
+Every variable has d=14 neighbors. In a 12-color sweep R, the loss is
+sum ||d_j||^2. After the update of i, its remaining component satisfies
+||P_i Rf||<=sum_(later neighbors j)||d_j||. Counting both incidences
+gives <Rf,H Rf><=196(||f||^2-||Rf||^2). Therefore a gap gamma of H
+gives ||R_perp||^2<=196/(196+gamma).
+
+The physical-time step is separate. In fixed Haar coordinates each
+conjugated Q_i is the exact conditional square-root rank-one kernel.
+It commutes with a multiplication observable whenever the observable
+does not use its CENTRAL variable i, even if it uses a neighbor.
+Pruning R^k from the right against the path vacuum retains centers only
+within 12k interaction-graph steps of the right observable. Thus for
+slice separation t>12k, <Omega,A R^k B Omega>=<Omega,AB Omega> exactly.
+The normalized trace law tends, at fixed spatial size, to the actual
+Perron stationary process as W->infinity. Positivity, trace class and
+finite-volume Perron isolation justify that limit without a uniform gap
+as input. The resulting centered transfer norm is at most
+[196/(196+gamma)]^(1/24), proving the conservative earlier bound
+log(1+gamma/196)/(24a). No hidden identification of conditional-update
+time with physical time occurs. The new accelerated bridge, independently
+checked in this round, uses R=OE with even/odd-time runs and S=R^*R.
+A degree-k polynomial in S has the same exact covariance identity at
+time separation greater than2k. Its Chebyshev norm is at most
+sech[2k asinh(sqrt(gamma)/14)], which yields (4) by the same Perron
+limit. Neither E nor O is assumed to be a projection.
+
+For the finite-size step, each P_i belongs to s=L^4 patches. Each
+neighbor pair belongs to n_ij patches. The exact missing count at i is
+2(6L^3-L^2)+2L^3=14L^3-2L^2. Equation (6) has the required sign to give
+
+                  sum_x H_x^2 <=s H^2+s kappa b_L H,             (7)
+
+where H_x=sum_(i in B_x)P_i. Nonneighbor terms omitted from a patch
+are positive. The assumptions n,W>=2L and even side lengths avoid the
+small-torus multiplicities and allow the specified coloring. I found
+no correction to the prior proof, including its changing-vacuum collar
+continuity bound. Equations (5)-(7) are also the basis of this note.
+
+3. Exact weighted defect and the correct state measure
+
+The exterior multiplier nu_x commutes with H_x. Conditional spectral
+calculus, followed by integration over the actual exterior law, gives
+
+       H_x^2>=nu_x H_x>=nu H_x-nu w_x H_x.
+
+Consequently, with the nonnegative defect D=sum_x w_x H_x,
+
+               s H^2 >=s(nu-kappa b_L)H-nu D.                   (8)
+
+For an arbitrary state f, the precise defect is
+
+ <f,Df>=sum_x sum_(i in B_x) E_rho[w_x |P_i f|^2].               (9)
+
+The weight is the conditional INNOVATION P_i f. It is neither |f|^2
+nor the gradient weight used in WeightedStarBarrierControl. A small
+E_rho w_x alone cannot be inserted in (9).
+
+For comparison, an exact inverse-gap formulation follows by weighted
+Cauchy--Schwarz. Put h=<f,Hf> and
+I(f)=sum_x sum_(i in B_x) E_rho[nu_x^(-1)|P_i f|^2]. Then
+
+ sum_x <f,nu_x H_x f> >=s^2 h^2/I(f).                           (10)
+
+If I(f)<=s C h on all states in a specified low spectral subspace,
+(7) excludes energies below C^(-1)-kappa b_L there. This is an exact
+sufficient condition, but prior gradient-eigenform inverse-gap bounds
+do not establish it. The anchor argument below proves a DIFFERENT,
+bounded-deficit condition for all states and avoids inverse-gap blowup.
+
+4. Anchor refresh estimate: the state weight is retained
+
+For any 0<=w<=1 and conditional projection Q_j, the pointwise bound
+Q_j w<=p gives Q_j w Q_j<=p Q_j as operators. Thus, for any u and tau>0,
+
+ ||sqrt(w)u||^2 <=(1+tau)p||u||^2
+                              +(1+tau^(-1))||P_j u||^2.         (11)
+
+Indeed write u=Q_j u+P_j u, use ||sqrt(w)Q_j||<=sqrt(p), and then
+the scalar square inequality. This applies to u=P_i f; the collar
+multiplier w_x commutes with P_i because i lies INSIDE B_x.
+
+If i and its assigned exterior anchor j(x) are nonneighbors, then
+P_i,P_j commute and ||P_j P_i f||^2=<f,P_i P_j f>. Summing all ordered
+nonneighbor pairs gives the EXACT identity
+
+ sum_(i!=j, nonneighbors) P_i P_j
+               =H^2-H-sum_(unordered neighbors){P_i,P_j}
+               <=H^2+(d kappa-1)H.                            (12)
+
+Each selected anchor has multiplicity at most r. Therefore the sum
+of the far-anchor terms in (11) is at most r times (12). For the near
+terms, where i neighbors j(x), simply use w_x<=1. Each i is counted
+at most r d times. Finally, sum_x H_x=sH. Altogether,
+
+ D <=r(1+tau^(-1))H^2
+  +{(1+tau)p s+r[(1+tau^(-1))(d kappa-1)+d]}H.                  (13)
+
+No assumption about f, its eigenvalue, the locality of the true vacuum,
+or a conditional-gradient gap has entered. The r d term is essential:
+it retains anchors adjacent to the block, where commutation can fail.
+
+Combining (8) and (13) yields the more general explicit gap bound
+
+ gamma_tau={nu[1-(1+tau)p]-kappa b_L
+    -(r nu/s)[(1+tau^(-1))(14kappa-1)+14]}
+                              /{1+(r nu/s)(1+tau^(-1))}.       (14)
+
+Taking tau=1 gives (3). Optimizing tau can help when p is close to1/2.
+The -1 in (12) is exact. Replacing it by0 gives a weaker safe variant.
+
+An alternative low-band criterion keeps the unsquared Minkowski bound.
+On a spectral subspace with 0<H<=lambda_*, division of (9) by s h gives
+
+ <f,Df>/(s h) <=[sqrt(p)+sqrt(r(lambda_*+14kappa-1)/s)]^2
+                                                   +14r/s.    (15)
+
+Whenever the subspace is nonzero its displayed square-root argument
+is nonnegative by (6). If nu minus nu times the right side of (15)
+minus kappa b_L exceeds lambda_*, that low subspace is empty. This is
+a spectral-subspace form statement and requires no smooth eigenvector.
+
+For the translated cubes one can take r=1 explicitly: fix spatial
+orientations mu!=nu and choose j(x)=(x-e_nu,mu). Its base lies outside
+B_x, and x->j(x) is injective on the torus. This anchor may neighbor
+some internal links; those have already been counted in (13).
+
+5. Actual Wilson conditional rarity of a high-force collar
+
+Fix every variable except a spatial link q=U_j in (5). Its exact law is
+
+             dmu(q|rest)=z(beta |W|)^(-1)exp(beta q.W)dHaar(q),
+
+where W is the sum of six unit quaternion staples, four from spatial
+plaquettes and two from temporal bonds. Thus w=|W|<=6. The force of the
+UNSCALED action in the round-S3 metric has magnitude
+
+                  r_j=|Pi_(q tangent) W|.
+
+If r_j>=u>0, necessarily w>=u and q.W<=sqrt(w^2-u^2). A normalized
+Haar cap of chord radius R<=1 has mass at least R^3/12. Taking
+R=(1+beta w)^(-1/2) gives
+
+ z(beta w)>=exp(beta w-1/2)/[12(1+beta w)^(3/2)].                (16)
+
+The numerator of the force-event probability is bounded by
+exp[beta sqrt(w^2-u^2)]. Since w-sqrt(w^2-u^2) decreases with w,
+for 0<u<=6 the exact original conditional satisfies
+
+ Q_j 1_(r_j>=u) <=p_beta(u),
+ p_beta(u)=min{1,12sqrt(e)(1+6beta)^(3/2)
+                 exp[-beta(6-sqrt(36-u^2))]}.                  (17)
+
+For u>6 the event is empty. This is uniform in all other original
+fields, all volumes and time lengths. It uses no unknown Perron factor:
+the law is the strictly periodic original representative (5).
+
+In particular, suppose a bad collar event N_x is exterior measurable
+and implies r_(j(x))>=u for EVERY assignment of the free block links.
+Then it obeys exactly the hypothesis needed in (2):
+
+                    Q_(j(x)) 1_(N_x)<=p_beta(u).               (18)
+
+The pointwise implication handles the dependence of the force on any
+neighboring free link. There is no union bound over the lattice. If a
+finite family of bad-event types is used, their actual multiplicities
+and conditional probabilities must be retained explicitly.
+
+6. An original-word high-force collar, and scope of the old barrier
+
+The anchor above can be chosen mu=2, nu=1 in spatial-coordinate labels.
+For B_0 with bases in {0,...,L-1}^4, the link j=(-e_1,2) has exactly one
+incident interaction touching the free block: the spatial plaquette
+crossing the x_1=0 boundary. Its other three spatial plaquettes and two
+temporal bonds contain exterior links only. Set every exterior spatial
+link appearing in those five terms to identity except U_j=i. Their
+five force contributions point along the same unit tangent; the sixth
+term can subtract at most1. Hence r_j>=4 for every free-block field.
+
+Allow each of these exterior links chord distance at most delta from
+its reference value, including the anchor. The three fixed spatial
+holonomies move by at most4delta and the two temporal products by at
+most2delta. In a common anchor frame their imaginary components along
+the reference axis are at least1-8delta^2 and1-2delta^2 respectively.
+Therefore, for EVERY free-block field,
+
+                 r_j>=4-28delta^2.                            (19)
+
+The deliberately weaker 4-40delta^2 also follows. The same statement
+holds for the orbit under the time-independent spatial gauge symmetry
+of (5), since force norms and the conditional law are covariant. The
+exterior event can be enlarged to include that orbit without a union
+over gauge transformations. Equation (17) then gives a genuine
+conditional rarity bound for this robust original-Wilson collar.
+
+This construction proves the rarity mechanism. It does NOT assert that
+this particular collar has a small block gap, or that it covers all
+bad collars. The full4D gauge-law star in WeightedStarBarrierControl
+has a superficially similar force margin, but its theorem concerns
+a weighted Hodge eigenform, a product-gradient conditional gap and
+six plaquette interactions including temporal gauge links. Those are
+different objects from the innovation weight (9), the heatbath gap
+nu_x and the four-plaquette/two-bond law (5). Its numerical inverse-gap
+bound cannot be imported unchanged. Equations (11)-(19) establish the
+compatible replacement directly in the present law and operator.
+
+7. What would close the argument
+
+One concrete sufficient local task is now:
+
+ * On the complement of an exterior bad set N_x, certify the COMPLETE
+   original patch refresh gap nu_x>=nu, with its actual collar retained.
+ * For each translated patch choose the indicated exterior anchor and
+   prove Q_j 1_(N_x)<=p. A high-force implication certifies this using
+   (17); more generally one may compute the bounded deficit average
+   Q_j(1-nu_x/nu)_+ directly.
+ * Check the explicit positive numerator in (14), uniformly at the
+   physical cutoff and spatial volume under consideration.
+
+This permits bad fibers with arbitrarily small gap and does not require
+their inverse gap to be integrable. It supplies a local weighted
+replacement for the previous worst-collar test. But it is not yet a
+certificate for intermediate or weak coupling: no proved covering or
+good-collar gap bound is supplied here. The independently audited
+SwarmWilsonPatchLowModes supplies a concrete low-force channel: the
+identity collar has a gauge-invariant heatbath Rayleigh witness with
+weak-coupling limit at most B_L=O(L^(-2)), below the present O(L^(-1))
+boundary loss in its stated fixed and growing-patch windows. Its identity
+extension has zero force at every link. Therefore a cover consisting
+only of collars that force an exterior anchor above a positive force
+threshold CANNOT verify the needed good-collar hypothesis in that
+window. This is an actual limitation of the high-force specialization,
+not a failure of the exact conditional-deficit theorem (14).
+
+Whether the full deficit average Q_j(1-nu_x/nu)_+ is small for those
+low-force collars remains a separate problem. Neither an unweighted
+rare-event estimate nor the old gradient-eigenstate force theorem
+answers it. No claim about its typical anchor perturbations is made
+without a compatible uniform conditional-gap analysis.
+
+If (14) were verified, (4) would transfer it to the actual physical
+spectrum; all generated interactions remain in the original path law.
+The required physical-scale inequality in the accelerated bridge is
+gamma_tau>=196 sinh^2(a m), of order a^2 at fixed physical target m.
+Smallness of a bad-set probability alone is therefore never reported
+as a proof of the continuum mass gap.
+
+Validation: scripts/probe_yang_mills_swarm_weighted_collar.py.
+Finite conditional projection matrices and original quaternion words
+audit the algebra and constants. They are not continuum spectral or
+large-beta good-collar certificates. Verification metadata is separate.
+
+Verification completed:21 high-level cases PASS (6 complete finite
+original-word path projection laws with12 nested weighted patch tests,
+9 exact tilted-Haar force integrals,4 original quaternion collar checks,
+and2 independent original-word realizations of the finite path laws).
+Compilation PASS. Parent full analytical review, nonflat-measure
+independent sections3--6 review and interacting-transfer independent
+sections3--5 review PASS. Maximum far-pair identity error
+is1.43e-14; matrix form violations are no larger than3.80e-14 in magnitude.
+Four previous source-closure artifacts rehashed unchanged. The diagnostic
+process has completed; no dependent background process remains.

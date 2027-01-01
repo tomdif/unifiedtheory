@@ -1,0 +1,285 @@
+ALL-COUPLING DISTORTION OF THE CONDITIONAL WILSON TRANSPORT
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical proof and finite diagnostics; no Lean verification.
+
+FOLLOW-UP: UniformLocalTransportStrain.txt improves the local bound
+to S(u)<=16I and ||nabla u||<=17 at ALL couplings and configurations,
+independently of volume. Convexity of y and a positive pair-integral
+moment identity remove the growing beta cost below. The signed
+low-state residual and the physical continuum rate remain unproved.
+
+FOLLOW-UP: FlatResidualTransmission.txt computes the full residual's
+exact Hessian at flat configurations. Its long-wavelength attenuation
+margin is1/(96beta^2)+pi^2/(6N^2) to leading order. Thus a fixed
+pointwise quadratic contraction margin cannot hold across coupling
+and volume. The local deformation is nonpositive at positive flat
+configurations, while its largest value at the all-negative central
+background tends to8/3. These are pointwise facts, not statements
+about the weight of actual low eigenstates or a physical mass gap.
+
+RESULT
+Use the actual SU2 Wilson law on a periodic four-dimensional lattice
+with sides at least4 and unit-S3 link metric. Write V=sum_p W_p,
+mu_beta proportional to exp(beta V), and A=-Delta-beta Gamma(V,.).
+For each link e set s_e=q_e.W_e, w_e=|W_e|<=6, and
+f_e=grad_e V, so |f_e|=w_e sqrt(1-(s_e/w_e)^2).
+
+The explicit conditional transport from CouplingTransportContinuation.txt
+is u_e=(1/4)grad_e a_e, where
+
+ A_e a_e=s_e-w_e m(beta w_e), m(k)=I2(k)/I1(k).
+
+Let S(u) be the symmetrized covariant derivative. For ALL beta>=0,
+all configurations, and all tangent vectors omega,
+
+ S(u)(omega,omega)<=[17/2+54beta]|omega|^2.                (1)
+
+The bound is independent of lattice volume. More usefully, for all
+square-integrable one-forms,
+
+ E S(u)(omega,omega)
+ <=(17/2)||omega||^2
+      +9beta ||omega|| [E sum_e |f_e|^2 |omega_e|^2]^(1/2). (2)
+
+If beta>0 and the actual weighted Hodge form satisfies
+Q1(omega)<=2||omega||^2, the force estimate already proved in
+GradientForceControl.txt gives
+
+ E S(u)(omega,omega)
+ <=[17/2+18sqrt(15beta)]||omega||^2.                    (3)
+
+Thus the local transport deformation is now controlled through every
+finite coupling, with O(sqrt(beta)) cost on the relevant hypothetical
+low eigenstates. This is an upper bound on the deformation tensor,
+not a contraction of the full Gibbs law and not a mass-gap bound.
+
+The exact residual is still r=R-E R, R=(1/4)sum_e w_e m(beta w_e).
+For a normalized exact scalar eigenfunction AF=lambda F with0<lambda<=2,
+
+ lambda'>= -[17+36sqrt(15beta)]lambda
+              +E r[Gamma(F)-lambda F^2].                (4)
+
+The final signed expectation is NOT bounded here. It cannot simply be
+discarded for arbitrary excited eigenstates: its leading coefficient
+on the initial lowest branch is -45beta/8. That branch has lambda near12,
+so this example does not settle the sign for hypothetical lambda<=2.
+
+1. THE CONDITIONAL RESPONSE IS A POSITIVE RADIAL FUNCTION
+Fix a single link, W in R4, w=|W|, k=beta w, and x=q.W/w when w>0.
+For its Poisson solution put a_x=w y(k,x). The first-order equation is
+
+ -(1-x^2)y_x+[3x-k(1-x^2)]y=x-m(k).                     (5)
+
+An explicit solution is
+
+ y=e^(-kx)/(1-x^2)^(3/2)
+       integral_(-1)^x [m(k)-s]sqrt(1-s^2)e^(ks) ds.      (6)
+
+The endpoints are smooth, with
+y(k,-1)=(1+m(k))/3 and y(k,1)=(1-m(k))/3.
+At k=0, y=1/3. The integral from x to1 with integrand s-m(k)
+is equivalent. Positivity also follows from the double-integral
+formula in section3. The solution is smooth jointly in W, beta and q,
+including W=0, by the compact single-link elliptic problem. The
+coordinates x and w are used only away from W=0, with continuous
+limits of the intrinsic vector field at zero.
+
+2. A MAXIMUM PRINCIPLE PROVES y_x<=0 FOR EVERY k>=0
+Differentiate (5) once:
+
+ -(1-x^2)y_xx+[5x-k(1-x^2)]y_x+(3+2kx)y=1.
+
+Differentiate again and write z=y_x:
+
+ L2 z=-2k y,
+ L2=-(1-x^2)partial_x^2+[7x-k(1-x^2)]partial_x+8+4kx.   (7)
+
+The differential part is the tilted radial Laplacian on the unit S7.
+This is an auxiliary maximum-principle device, not a change in the
+physical link dimension. With the positive smooth function
+psi(x)=exp(-4kx/7), an exact calculation gives
+
+ (L2 psi)/psi=8+(12/49)k^2(1-x^2)>=8.                  (8)
+
+Conjugating L2 by psi leaves a smooth elliptic drift operator on S7
+with strictly positive zero-order coefficient. If z/psi had a positive
+maximum on that compact sphere, its equation would have positive left
+side there and nonpositive right side -2ky/psi. This is impossible.
+All functions in question are smooth radial functions at the poles;
+there is no unprescribed boundary condition. Hence z<=0.
+Together with the endpoint values this proves
+
+ 0<y(k,x)<=2/3, y_x<=0,                               (9)
+
+with the non-strict limiting inequality adequate at parameter limits.
+The argument does not assume convexity of the original tilted action.
+
+3. CONTROL THE PARAMETER DERIVATIVE WITHOUT A LARGE-COUPLING SERIES
+Let rho_0(s)=sqrt(1-s^2) and Z(k)=integral rho_0(s)e^(ks)ds.
+The identity m=Z'/Z rewrites (6) as
+
+ y(k,x)=[Z(k)(1-x^2)^(3/2)]^(-1)
+   integral_(s<=x<=t) (t-s)rho_0(s)rho_0(t)e^[k(s+t-x)] ds dt. (10)
+
+The integrand is nonnegative. At fixed x in(-1,1), normalize it to
+a probability measure on the displayed rectangle. Its random variable
+b=s+t-x lies in[-1,1]. Differentiating with respect to k gives
+
+ y_k=y(E_pair b-m),
+ -(1+m)y<=y_k<=(1-m)y, |y_k|<=4/3.                    (11)
+
+The limiting endpoint identities agree with this bound. It is uniform
+over all k>=0. It uses the exact conditional measure, not an asymptotic
+expansion or a Gaussian approximation.
+
+Put a=1-x^2 in the following scalar estimate (a here is not the
+Poisson solution). Since y_x<=0, equation (5) gives
+
+ a|y_x|=x(1-3y)-m+kay<=1+(2/3)ka.                    (12)
+
+Indeed 0<=y<=2/3 implies |1-3y|<=1, while m>=0.
+
+4. SELF-LINK HESSIAN AND EXTERIOR PARAMETER RESPONSE
+Write P_q=I-q q^T and v(q,W)=grad_q a=y(k,x)P_q W, omitting the
+factor1/4 until the end. The two types of intrinsic Hessian eigenvalue
+at the q-link are
+
+ -wxy (multiplicity2), w[(1-x^2)y_x-xy].
+
+By (9), both are bounded above by2w/3. Thus
+
+ Hess_q a <=(2w/3)I.                                  (13)
+
+This is one-sided. No unproved absolute Hessian bound is substituted.
+For varying W at fixed q, put h=W/w and t=sqrt(1-x^2). Direct
+differentiation yields
+
+ D_W v=yP_q+(P_q W) tensor [beta y_k h+(y_x/w)(q-xh)].   (14)
+
+Its operator norm is bounded using |P_q W|=wt and |q-xh|=t:
+
+ ||D_W v||<=y+kt|y_k|+(1-x^2)|y_x|
+ <=5/3+(4/3)kt+(2/3)kt^2
+ <=5/3+2kt=5/3+2beta |grad_q s|.                      (15)
+
+At W=0, v=0, D_Wv=P_q/3, and Hess_q a=0, so the same estimates hold
+without division by a staple norm. No exclusion of small-staple or
+antipodal configurations is made. Gauge chart boundaries are irrelevant.
+
+5. ASSEMBLE THE ACTUAL FOUR-DIMENSIONAL WILSON FIELD
+The staple W_e is a sum of six unit quaternions, each a product of
+three exterior links. Exactly18 distinct exterior links affect it,
+and each such link f occurs in one staple. Therefore the map from a
+unit tangent at f to D_f W_e has operator norm1. The relation is
+symmetric in e,f: every link has18 such neighbors.
+
+For u_e=v(q_e,W_e)/4, equations (13)-(15) imply
+
+ nabla_e u_e <=(w_e/6)I<=I,
+ ||nabla_f u_e||<=(1/4)[5/3+2beta |f_e|] if f neighbors e,
+ nabla_f u_e=0 otherwise.                              (16)
+
+The quadratic form of S(u) equals that of nabla u. Sum the diagonal
+bound and the directed-neighbor bounds. Cauchy--Schwarz on the
+18-regular directed graph gives
+
+ sum_(e~f) |omega_e||omega_f|<=18 sum_e |omega_e|^2.
+
+For the force term, Cauchy--Schwarz also over the Gibbs measure gives
+
+ sum_(e~f) E |f_e||omega_e||omega_f|
+ <=18 [E sum_e |f_e|^2|omega_e|^2]^(1/2)||omega||.
+
+The constants are1+18*(5/12)=17/2 and18beta/2=9beta.
+This proves (2). Since |f_e|<=6, it also proves the pointwise (1).
+No maximum over all links or probability union bound is used.
+
+For beta>0 the earlier all-form estimate
+Q1(omega)>=(2-15beta)||omega||^2
+                +(beta^2/4)E sum_e |f_e|^2|omega_e|^2
+implies the required force budget60/beta under Q1<=2||omega||^2.
+Substitution into (2) gives17/2+9sqrt(60beta)=17/2+18sqrt(15beta),
+proving (3). For omega=dF and AF=lambda F, Q1(dF)=lambda D(F), so
+the hypothesis is valid for every exact eigenvalue0<lambda<=2.
+
+6. WHAT THE REMAINING RESIDUAL WOULD HAVE TO SATISFY
+The local field exactly satisfies -div_mu u=V-R, with
+R=(1/4)sum_e w_e m(beta w_e), E R=EV. This was derived by conditional
+integration by parts in CouplingTransportContinuation.txt. Its exact
+eigenvalue identity and (3) give (4).
+
+A sufficient additional estimate is, for every exact normalized
+invariant eigenfunction with0<lambda<=2,
+
+ E r[Gamma(F)-lambda F^2]>=-C(beta)lambda,               (17)
+
+with C independent of volume and locally integrable over the required
+coupling interval. This is the remaining unproved coupling estimate
+in this route. If C is nonnegative (replace it by its positive part
+if needed), the variational spectral-continuation argument gives
+
+ alpha_N(beta)>=min(2,alpha_N(b))
+   *exp[-integral_b^beta (17+36sqrt(15s)+C(s)) ds].       (18)
+
+For the finite-volume eigenbranches, use (4) whenever the lowest gap
+lies below2; above2 the truncated gap min(2,alpha_N) is constant.
+The minimum is locally Lipschitz; the differential inequality holds
+almost everywhere, including through eigenvalue crossings. Thus the
+integrated conclusion follows without a uniform separation of branches.
+Uniform positivity of alpha_N(b) is available at a strong-coupling b.
+
+Equation (18) is CONDITIONAL on (17), which has not been proved.
+Even a finite-beta auxiliary gap would need appropriate cutoff scaling
+and the physical bridge to imply a continuum mass. This note supplies
+neither those physical requirements nor the residual estimate.
+
+There is also a quantitative limitation in the present loss. Even if
+C=0 were available, its integral is
+17(beta-b)+24sqrt(15)(beta^(3/2)-b^(3/2)). The resulting lower bound
+decays as exp[-O(beta^(3/2))]. On a cutoff trajectory with
+log(1/a(beta)) proportional to beta, that bound is too weak to
+establish a positive rescaled physical mass through the existing
+square-root auxiliary bridge. A sharper averaged deformation estimate,
+useful signed cancellations, or a rate-preserving RG argument is still
+needed for continuum scaling. Finite-beta continuation alone is not
+being substituted for that requirement.
+
+7. THE RESIDUAL HAS AN ADVERSE INITIAL COEFFICIENT
+On the even N>=6 lattices of ExactGapInitialCurvature.txt, use its
+first invariant Haar basis X_p=2W_p. The leading centered residual is
+
+ r_beta=beta r1+O_N(beta^2),
+ r1=(1/8)sum_(unordered adjacent p,q)T0_pq, H0r1=18r1.
+
+For any real unit vector F0=sum_p a_p X_p in this12-eigenspace,
+the product rule and Haar integration by parts give
+
+ E_0 r1[Gamma(F0)-12F0^2]=-9 E_0 r1 F0^2
+                         =-(9/32)<a,A_adj a>.          (19)
+
+To check the coefficient, each adjacent pair contributes two products
+a_p a_q X_p X_q, and <T0_pq,X_p X_q>=1/4. The no-four-face-cycle
+parity argument of the earlier curvature note excludes other terms.
+Thus E r1F0^2=(1/16)sum_adj a_p a_q=(1/32)<a,A_adj a>.
+
+For the constant coefficient vector, A_adj has eigenvalue20. The
+actual initial lowest eigenbranch therefore satisfies
+
+ E_beta r_beta[Gamma(F_beta)-alpha_N(beta)F_beta^2]
+     =-(45/8)beta+O_N(beta^2).                          (20)
+
+The branch's full eigenvalue derivative is -(244/35)beta+O_N(beta^3).
+Consequently the local deformation contribution -2 E S(u)(dF,dF)
+starts at -(377/280)beta. These numbers are compatible with the
+all-coupling upper bounds, which are deliberately much coarser.
+
+This is an exact initial coefficient in the full Wilson theory, not
+a sampling assertion. It refutes a blanket nonnegative-residual claim
+for all excited eigenstates. Its eigenvalue is near12, not<=2; no
+counterexample to the desired low-eigenstate estimate (17) is asserted.
+
+Diagnostic: scripts/probe_yang_mills_local_transport_strain.py.
+It checks the maximum-principle algebra, conditional ODE and Jacobians,
+actual exterior staple derivatives, graph constants, and residual
+channel coefficients. Finite checks do not certify the uniform proof
+or the physical continuum spectrum. The full physical goal remains open.

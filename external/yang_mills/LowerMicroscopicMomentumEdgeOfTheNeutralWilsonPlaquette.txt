@@ -1,0 +1,110 @@
+The lower energy edge at nonzero fine momentum for a neutral Wilson plaquette
+19 November 2026
+
+1. The original joint spectral measure in lattice units
+
+Let S=beta |Im U_ij|² minus its true mean, for one spatial plaquette
+orientation i<j of the four-dimensional homogeneous SU(2) Wilson law.
+This is a bounded multiple at finite regulator of the centered adjoint
+plaquette trace. Use first the stationary Perron law on spatial torus
+of fixed physical side Na, with the trajectory and rectangle moment
+assumptions of LocalMagneticWilsonAlgebraInEverySlowState.txt. In
+the normalized physical vector S times the vacuum, measure jointly
+the three spatial translation phases p=aP mod 2pi and x=exp(-aH).
+Write dk for normalized Haar d³k/(2pi)³ on the momentum torus. Put
+
+ d_i(k)=2-2cos k_i,  D=sum_i d_i,  theta(k)=2 asinh(sqrt(D)/2),
+ w(k)=(d_i+d_j)/sqrt(D(D+4)),  w(0)=0,  Z=integral w(k) dk.
+
+As a tends to zero, the probability tends weakly to the law of
+
+       (k+l, exp[-theta(k)-theta(l)]),                              (1)
+
+where k,l are independent with density w/Z. For every fixed integer
+n>=0 and z in Z³, rooted four-field Wilson Ward convergence gives
+the limiting moment of x^n exp(i z.p) as
+
+       [ integral w(k) exp(-n theta(k)+i z.k) dk / Z ]².
+
+Indeed the two connected copies of the square have the three-color
+Wick factor 6; each copy is unchanged by transporting its color frame
+along a common connector. The fixed translated stencils and their
+moments are covered by section 3 of the stationary note above.
+Independent centering uses the actual mean before each limit.
+The temporal Fourier integral of the tangential Maxwell covariance
+(d_i+d_j)/(D+2-2cos k_4) gives w exp(-n theta). The squared norm
+tends to 6 Z²>0. Characters and nonnegative powers form a determining
+algebra on the compact space T³ times [0,1]. This proves (1).
+
+There is also a matched-period statement. At the original circle
+of N time ticks, use the thermal weights proportional to
+pi_j |S_ij|² in a simultaneous energy and spatial-translation
+basis, with pi_j the Gibbs weight and S centered thermally. Here
+x=exp[-a(E_i-E_j)] may exceed one and p is the momentum difference.
+Fixed time-space moments follow from the original finite-torus
+Ward law of NeutralPlaquetteMicroscopicWardLimit.txt, sections 1-2,
+by the same square contraction. Fixed n is eventually inside the
+circle. Higher unshifted moments give tightness and the uniform
+integrability needed for each mixed moment, since characters have
+modulus one. Each limiting x-moment is <=1, so x<=1 almost surely
+in every subsequential limit. The same compact determining algebra
+identifies (1). Differences on a thermal circle and energies in the
+stationary vacuum construction are separately defined here.
+
+2. The threshold function and its local spectral weight
+
+For every fixed p on the fine momentum torus the threshold of
+the limiting distribution at p is exactly theta(p). More precisely
+the measure over E at fixed p, as a density against Haar dp, is
+
+    Z^-2 integral w(k)w(p-k) delta_(theta(k)+theta(p-k))(dE) dk.   (2)
+
+It varies weakly continuously with p. Chord subadditivity gives
+sqrt(D(p))<=sqrt(D(k))+sqrt(D(p-k)), componentwise by multiplication
+of unit phases and the Euclidean triangle inequality. The function
+2 asinh(u/2) is strictly subadditive for two positive arguments,
+as seen by applying sinh to the sum. Thus the energy in (2) is
+strictly greater than theta(p) unless k or p-k vanishes. Small open
+sets arbitrarily near k=0 with both w factors positive have nonzero
+Haar measure, including when w(p)=0. This proves the support claim.
+
+For p nonzero and w(p)>0 the mass in [theta(p),theta(p)+eta] is
+asymptotic to K_ij(p) eta^4 for eta decreasing to zero, with
+
+ K_ij(p) = w(p)/(4 (2pi)^3 Z²)
+           integral_(S²) (u_i²+u_j²)/(1-grad(theta)(p).u)^4 dOmega.
+
+Indeed |grad theta|²=(D-sum d_i²/4)/(D+D²/4)<1 off the origin.
+Near k=r u, the excess energy is r(1-grad(theta)(p).u)+O(r²)
+and w(r u)=r(u_i²+u_j²)/2+O(r³). The two minima at 0 and p are
+distinct and contribute equally. Away from them compactness and
+strict subadditivity give a positive separation. Radial integration
+gives the coefficient. For w(p)=0 the coefficient of eta^4 is
+zero by the same argument. For the equal statistical mixture of
+the three orientation measures, the averaged coefficient is positive
+on EVERY compact annulus away from zero on the fine momentum torus.
+The expansion with an additive o(eta^4) is uniform there by the
+strict velocity bound, smoothness of theta and separation of the
+two minima, all uniform on compact annuli.
+
+3. A limit on what lattice reflection inequalities could imply
+
+On principal coordinates p in [-pi,pi]^3 with p!=0, theta(p)<|p|.
+Every neighborhood of every nonzero fine momentum therefore contains
+an open joint window with aE<|aP| carrying strictly positive limiting
+weight in the original stationary centered plaquette state. Weak
+convergence gives a positive lower limit for the true weights of
+each such fixed window (or a smaller window with strict inequalities).
+The same argument excludes a uniform positive dimensionless excess
+over theta(p) throughout any such shell. Preparation by any FIXED
+number of additional time ticks multiplies the weights by a positive
+continuous power of x and preserves these support conclusions.
+
+In particular the regulator already violates a proposed all-lattice
+forward-cone inequality in its neutral gauge-invariant space. The
+momenta used here have physical magnitude of order 1/a and the time
+ticks in (1) are fixed before the mesh limit. For a fixed nonzero
+physical momentum q the fine momentum is a q and the port at a fixed
+positive reference time involves order 1/a ticks. Neither uniform
+limit follows from (1). This calculation does not decide the physical
+mass threshold or contradict Lorentz covariance of a continuum limit.

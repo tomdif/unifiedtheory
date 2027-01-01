@@ -1,0 +1,9 @@
+import UnifiedTheory.LayerA.SMMinimalHiggsPhaseWeak
+
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhaseWeak.comp_sum_le
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhaseWeak.exists_coloured_wide
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhaseWeak.general_weyl_ge_fifteen
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhaseWeak.wOneGeneration_weyl
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhaseWeak.wOneGeneration_witten
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhaseWeak.general_bound_is_sharp
+#print axioms UnifiedTheory.LayerA.SMMinimalHiggsPhaseWeak.wOneGeneration_yukawa

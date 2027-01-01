@@ -1,0 +1,170 @@
+An elastic thermal line of the compact diagonal Wilson shear
+19 November 2026
+
+A spatially differentiated compact lattice stress source has no
+zero-momentum component but can have an EXACT zero-frequency component
+in its finite thermal two-point function. Here it does for the true
+homogeneous SU(2) Wilson action at generic coupling on each finite
+even spatial torus. The coefficient arises between distinct nonzero,
+opposite momenta of the same energy. This is a statement about a
+thermal line; it gives neither its continuum weight nor a vacuum gap.
+
+1. The one-tick observable in the original Wilson law
+
+Use a periodic spatial N^3 with N even, N>=10. Write chi=Tr in the
+fundamental representation (twice Re); factors b and common stress
+normalizations do not affect the test. For a real mesh profile phi put
+Q_1=(Delta_2-Delta_3)phi, Q_2=(Delta_3-Delta_1)phi,
+Q_3=(Delta_1-Delta_2)phi, with Delta the unscaled centered second
+difference. These obey sum_i Q_i(x)=0 and sum_x Q_i(x)=0. A compact
+cubic-invariant sampling of the radial bump in
+CompactDiagonalStressTestForTheWilsonGap.txt is allowed. Heat time is
+the fourth axis.
+
+In the tick [t,t+1], let the diagonal reading D_i(x) sum the clover
+prices in the three planes containing direction i, using chi on each
+face. For the two magnetic planes use the quarter average of the four
+faces at x, averaged over both endpoint time slices. For the temporal
+plane take the half average of the two temporal faces based on the
+spatial links (x,i),(x-e_i,i) in the tick. Endpoint averaging and
+temporal inversion of chi make the mark reflection symmetric. The
+reading F=sum_(i,x) Q_i(x) D_i(x) is traceless in the spatial diagonal
+labels. Changing all chi to 1-Re gives a single overall factor.
+Each D_i is a translate of its reading at zero, so the average of F
+over all its spatial translates vanishes exactly. The thermal and
+vacuum one-point functions are zero. An individual positive-time
+half-source can use the entire tick.
+
+Let K=W C W on physical (spatial-gauge-invariant) Haar L2, with
+W=exp[(b/4)sum_spatial chi_p]. C is the product of normalized SU(2)
+kinetic convolutions restricted to this space. The temporal link gauge
+projection commutes with all translations and inversion used below;
+in the marked temporal convolution each insertion remains central.
+Write K_F for the original one-tick transfer marked by F. All
+operators at b>0 appearing in the traces are trace class when
+containing K or K_F, by the summable character expansions. K is
+positive, compact and injective. Let I invert the spatial lattice
+x->-x with the corresponding orientation changes on links. Denote
+the momentum projector by P_k. Then J=I P_k commutes with K,
+J*J=P_k, and J maps momentum k to -k.
+
+2. A nonzero equal-energy matrix element at generic coupling
+
+The number X(b)=Tr(K_F J) is real analytic for real b>0 (complex
+values are permitted for nonsymmetric profiles). This follows from
+the product central kernels, or the factorial bounds on their
+character multipliers and their derivatives locally in b; the
+bounded magnetic multipliers are analytic in operator norm. We
+compute its first nonzero coefficient at small positive b.
+
+For SU(2) spin l/2 the kinetic eigenvalue is c_l=I_(l+1)(b)/I_1(b);
+c_0=1, c_1=b/4+O(b^3), and fixed l has c_l=O_l(b^l).
+The central kernel marked by chi on edge e has multiplier
+2 c_l'(b)+2(z_b'/z_b)c_l, z_b=int exp(b chi/2) dHaar.
+This includes the normalizing integral of the original unmarked
+kernel. A temporal mark is a sum over e of these marked product
+convolutions, with coefficient d_(x,i)=[Q_i(x)+Q_i(x+e_i)]/2.
+The sum of all d_e vanishes, so the scalar 2z_b'/z_b part cancels
+as an operator. The magnetic marks just average multiplication at
+the two ends of K.
+
+On the singlet space a nonempty spin network has no degree-one
+vertex when half-spin units, including repetitions, are counted.
+The sum d of its doubled spins over all edges is even: the singlet
+parity rule at all vertices on one sublattice counts each edge
+once. The smallest possible nonempty degree is four, and every
+degree-four network is the single fundamental trace chi_p around
+an elementary spatial face. Indeed its distinct occupied edges
+must have no valence-one vertex (a single nontrivial representation
+cannot carry an invariant vector); the lattice has no cycles of
+length less than four, and N prevents wrapping at this degree.
+The oriented-face basis takes a single unoriented representative;
+these vectors are orthonormal by Haar integration. The other
+nonvacuum networks have d>=6. Their total trace-norm contribution
+to a once-marked temporal kinetic operator is O_N(b^5) for b small.
+For example the power series of I_(l+1) gives locally uniform
+factorial bounds C^l b^l/l! for c_l and the corresponding differentiated
+bounds C^(l+1)(l+1)b^(l-1)/l! for l>=1. Multiplicity is bounded by
+the product of (l_e+1)^2 over the fixed finite edge set.
+
+The degree-zero marked temporal operator vanishes by sum d_e=0.
+On chi_p with four half-spin edges the marked temporal convolution
+has eigenvalue (b/4)^4 (2/b+O(b)) sum_(e in p)d_e. Inserting the
+two bounded W=1+O_N(b) factors changes its trace witness by O_N(b^4).
+The magnetic endpoint contribution is also O_N(b^4): in the cyclic
+trace move the unmarked C to J (which commutes with C,W), leaving a
+bounded multiplication insertion; the vacuum part is killed by
+nonzero k. Thus the leading coefficient comes from the four actual
+temporal edge responses on each elementary plaquette. These orders
+are for fixed N and bounded phi.
+
+A wave of momentum k on the plaquettes in plane jl uses the phase
+at their geometric centers, so I takes it to the corresponding wave
+at -k. At frequency 2k the average defining d_(x,j) contributes a
+factor cos(k_j) at its own edge midpoint. The two parallel j edges
+of p give a further 2 cos(k_l); the two l edges give the reversed
+term. Hence the coefficient of sum_(e in p)d_e is
+2 cos(k_j)cos(k_l)(Qhat_j(2k)+Qhat_l(2k))
+= -2 cos(k_j)cos(k_l) Qhat_i(2k), i complementary to j,l.
+With Fourier convention phihat(q)=sum_x exp(-iq.x)phi(x), the
+trace over the three plaquette orientations gives
+
+ X(b)=-(16/b)(b/4)^4 phihat(2k)/N^3
+          (c1-c2)(c1-c3)(c2-c3)(c1+c2+c3) + O_N(b^4),            (1)
+
+where c_i=cos k_i in this display. Conjugating the Fourier convention
+conjugates the answer. The factorization is the cyclic sum of
+(c_j^2-c_l^2)c_j c_l; Qhat_i=4(c_j^2-c_l^2)phihat at this frequency.
+For instance k=(0,2pi/N,4pi/N) has three distinct cosines and positive
+sum for N>=10. Take any profile with phihat(2k) nonzero. A point mark
+works. A smooth compact physical bump of nonzero integral also works
+for these modes on all sufficiently large physical sides and fine
+meshes, by Riemann sums and continuity of its Fourier transform at
+zero. In every case k and -k are distinct. Equation (1) proves X is
+nonzero except for an isolated set of bare couplings at each fixed
+geometry and profile. It does not exclude a prescribed cutoff-dependent
+trajectory meeting this exceptional set.
+
+3. Thermal detection and the vacuum distinction
+
+Write Pi_lambda for the exact eigenspaces of K. Since J commutes
+with K, X is the trace of its product with the energy-diagonal
+blocks of K_F. Nonzero X implies Pi_lambda K_F Pi_lambda !=0 for
+at least one lambda>0, with a matrix element between k and -k.
+This implication permits all the plaquette levels to split with
+b; it assumes no equality of inequivalent polarization energies.
+The inversion equality of the two opposite momenta is exact.
+On any periodic time circumference P>=2 the elastic (zero signed
+energy-difference) weight in the two-point transfer with two
+disjoint tick insertions is exactly
+
+   W_0(P)=sum_lambda lambda^(P-2)
+                    ||Pi_lambda K_F Pi_lambda||_HS^2 / Tr K^P >0.      (2)
+
+The separation-dependent trace is
+Tr(K_F K^d K_F K^(P-2-d))/Tr K^P. The contribution (2) is
+independent of d. For P=2 the different marked interiors still meet
+only at their endpoint cuts. Constant-field centering removes no
+part of (2), since the one-point function is zero already. A
+direct finite-P lower estimator for it is
+
+ W_0(P) >= |Tr(K^(P-1) K_F J)/Tr K^P|^2
+                        / [Tr(K^P P_k)/Tr K^P].                      (3)
+
+Apply Hilbert-Schmidt Cauchy-Schwarz energy block by energy block
+with weights lambda^((P-2)/2) and lambda^(P/2); J*J=P_k.
+Cancellations can make this particular finite-P estimator smaller.
+Equation (2) needs only the single nonzero witness X. Scale choices
+in K cancel provided the same normalization multiplies K_F.
+
+At fixed spatial cutoff the Perron vector has zero momentum. Between
+it and itself K_F has zero matrix element by spatial averaging.
+Consequently the elastic weight (2) tends to zero as P tends to
+infinity at fixed regulator (compactness and dominated convergence).
+Neither (1) nor (2) estimates its normalized weight in a
+mesh-first continuum limit. A finite-period proof using this
+compact diagonal source must treat genuine same-energy transitions;
+momentum derivatives, inversion symmetry, and centering do not
+remove them. The argument neither identifies the bare clover with
+the renormalized physical stress nor proves a positive late
+stationary heat loss.

@@ -1,0 +1,313 @@
+Which center-flux sums can improve the one-box Wilson gap test?
+20 November 2026
+
+1. Fixed physical clock and the proposed degree of freedom
+
+On the periodic four-dimensional SU(2) Wilson lattice let Z_B be the
+ordinary partition integral with central plaquette twists B. The six
+bits B_ij are the edges of the complete graph on the four coordinate
+axes. For axis j as time, write g for the three incident edges and m
+for the other three. Index m in the same order as g by pairing each
+temporal edge with its unique disjoint spatial edge. For time length t,
+
+       Z_(m,g)(t) = Tr(U_g K_m^t),
+       P_e= (1/8) sum_g (-1)^(e.g) U_g.
+
+Here K_m is the actual spatially twisted transfer and U_g a commuting
+electric-center flip. See CenterNeutralWilsonSeedFromTwistedRectangles.txt
+for the link change of variables and normalization. Keep the same weights
+w(B) at all periods and set Z_w=sum_B w(B) Z_B. Its coefficient of
+Tr(P_e K_m^t) in direction j is
+
+       c_j(m,e)=sum_g w(m,g)(-1)^(e.g).                               (1)
+
+One possibility for proving the mass gap is to choose w that removes
+unwanted electric flux yet preserves positivity under every interchange
+of time and space. At one rectangle with spatial side 2n and clock n,
+the relevant measured number is
+
+       H_w=2 log Z_w(n) - log Z_w(2n)                                (2)
+
+with the SAME spatial box for both clocks. For a permutation-invariant
+ordinary positive direct sum with the original neutral Perron state,
+the existing dilation theorem propagates a sufficiently small value on
+one matched physical box to a gap on all larger boxes. The 1/20
+criterion and its continuum source assumptions are in
+ContinuousWilsonBoxDilationAndTheSingletThermalStressTest.txt and
+CenterNeutralWilsonSeedFromTwistedRectangles.txt. The classification
+here tests how much freedom there actually is to reduce (2).
+
+2. Exact classification with real nonnegative sector coefficients
+
+Impose c_j(m,e)>=0 in all four time directions and, in the untwisted
+magnetic block, c_j(0,e)=1 for e=0 and 0 for every other e. This last
+condition retains the ordinary neutral block once. No group, integer,
+coordinate symmetry, or topological field theory axiom is needed for
+the classification below. Label the three complementary edge pairs
+by r and set X_r(B) equal to the product of their two bits. There is
+a UNIQUE probability p on the eight three-bit strings h such that
+
+            w(B)=(1/8) sum_h p(h) (-1)^(h.X(B)).                       (3)
+
+Conversely every such probability meets exactly the stated conditions.
+The formula is independent of lattice size, coupling, and clock.
+
+Proof. Inverting (1) on a time star shows w=1/8 for every subset
+of a star, including the empty graph. A spatial triangle also has
+w=1/8. For a time vertex of that triangle the spatial part is one
+edge. Its coefficients c(m,e) sum to 8w(m,0)=1. Each of the two
+temporal triangle edges, taken alone with that spatial edge, is a
+two-edge star. The corresponding Fourier character has expectation
+one, hence equals one almost surely for each edge. Their product
+also has expectation one and gives the triangle. A pairwise-intersecting
+collection of edges of K4 is contained in either a star or a triangle.
+In particular w(m,0)=1/8 for every possible spatial graph.
+
+Suppose a temporal edge i is present and its opposite spatial edge is
+absent. Then m together with the single edge i is pairwise intersecting,
+so w(m,i)=1/8. In the probability distribution c_j(m,e) this gives
+e_i=0 almost surely. Toggling that temporal edge has no effect on w,
+even when other temporal edges are present. Choosing an endpoint as the
+time vertex gives this deletion rule for ANY edge whose opposite is
+absent. Thus only the set of complete opposite-edge pairs X can matter.
+Use the representative with all spatial edges present and temporal
+edges given by X. Fourier inversion now gives (3) with p=c_j(111,.),
+labelled by the three geometric pairs. This proves uniqueness. In
+direction j the converse gives c_j(m,e)=Pr_p[e=h AND m], where AND is
+componentwise intersection of bit sets. All these coefficients are
+nonnegative and the trivial magnetic block has the required projection.
+
+3. Which choices describe actual direct-sum Wilson transfers?
+
+An ordinary direct sum uses nonnegative integer multiplicities.
+Equation (3) shows that p must then be a single point, since it is
+itself the list of multiplicities at m=111. Its transfer is precisely
+
+           direct sum over m of K_m on electric flux e=h AND m.
+
+The coordinate permutations act on the three pairs through all of S3.
+Only h=000 and h=111 are invariant under all permutations. They are
+the uniform and the Pfaffian-signed twist sums, respectively. These are
+the familiar two SO(3) choices. The derivation classifies the larger
+family of real nonnegative weights allowed by (1); it uses no assumption
+that an admissible choice must come from a topological action. For the
+continuum global forms see Aharony, Seiberg and Tachikawa,
+https://arxiv.org/abs/1305.0318 .
+
+There is a second uniqueness test even if cubic symmetry is dropped.
+At b=0 all magnetic weights are one and the kinetic operator projects
+onto the constant. With normalized Haar, Z_h(t)=2^(3-|h|) at every
+period. The number counts m with h AND m=0. In a real mixture its
+value is the p-average of these integers. Retaining a single state at
+this Haar endpoint forces h=111 with probability one. A continuous
+choice of integer multiplicities with exactly neutral trivial block
+is constant on any connected coupling interval. Thus the signed sum
+cannot be continuously retuned within ordinary direct sums to lower
+its physical-clock entropy. With only real multiplicities (2) is a
+partition contrast; identifying it with a thermal density-matrix
+purity needs its own trace construction.
+
+For the six orientation-dependent choices there is a genuine sufficient
+physical-box test. Take one independent Wilson replica for EACH of the
+three h in an S3 orbit (|h|=1 or 2). The product of their partition
+functions is permutation invariant and has a positive tensor-product
+transfer in every direction. On a spatial cube the three factors
+agree by spatial axis permutation, at both clocks in (2). Thus its
+log purity is exactly 3 H_h. Its leading eigenvalue is lambda_0^3:
+each ordinary-neutral block occurs and no twisted block has larger
+spectral radius, by directional twist domination. If this replica
+product meets the 1/20 test, every original neutral excitation times
+two neutral vacuum vectors is an excitation of the product with the
+same normalized eigenvalue. In particular a uniform H_h<=1/60 at
+one matched physical scale suffices for the neutral finite-box gap,
+with the same additional source hypotheses for the continuum passage.
+A coinciding Perron eigenvalue in another twist block would itself
+preclude the small-purity premise. This tensor construction uses an
+ordinary unweighted trace, so the previous dilation argument applies.
+
+4. A stable bound at fixed physical separation
+
+Allow leakage in the untwisted block: c_j(0,0)=1 and
+sum_{e!=0} c_j(0,e)<=eta in every direction, with 0<=eta<=1/8.
+Keep all c_j nonnegative. There exists an exactly neutral positive
+mixture w_* from (3) such that at EVERY geometry and positive coupling
+
+         max_B |8 w(B)-8 w_*(B)| <= 29 eta,
+         |H_w-H_(w_*)| <= 5568 eta.                                  (4)
+
+The second inequality holds for t,2t at the same spatial box including
+t of order 1/a. The constants are conservative. This bound controls
+the contrast itself even if a bulk partition function is exponentially
+small.
+
+To prove it let l=8w(empty)-1, common to all directions by (1);
+0<=l<=eta. Normalize v(B)=w(B)/w(empty) and put delta=2l/(1+l).
+Fourier inversion and positivity imply |v(B)|<=v(B with all edges
+incident to j erased), hence |v(B)|<=1 after successive erasures.
+For any star 1-delta<=v<=1 by the untwisted leakage bound. For a
+triangle use the same one-spatial-edge block as in section 2. For
+two sign variables U,V, UV>=U+V-1 pointwise. Multiplication by the
+nonnegative block mass gives v(triangle)>=2(1-delta)-1. Thus all
+pairwise-intersecting graphs have v>=1-2delta.
+
+For a temporal edge i with absent opposite, the absolute change in v
+on toggling it, in the presence of arbitrary other temporal edges,
+is bounded by v(m,0)-v(m,i)<=2delta. This is the triangle inequality
+for the positive Fourier weights applied to 1-(-1)^e_i. To pass from
+B to the representative (111,X(B)), remove all unmatched temporal
+edges and add all missing spatial edges. Each such toggle has absent
+opposite. There are at most six. Put p=c_j(111,.)/[8w(111,0)], which
+is defined since v(111,0)>=1-2delta>0. The resulting w_* satisfies
+|v(B)-8v(111,0)w_*(B)|<=12delta. Restoring normalization costs
+at most 12delta(1+l)+|8w(111,0)-1|<=29eta, as claimed.
+
+Let Z_0 denote the original untwisted partition, not just its neutral
+sector. Each raw positive Z_B<=Z_0 by changing time direction and
+using |Tr(U K^t)|<=Tr K^t, successively erasing twists. Both positive
+sector sums include the ordinary untwisted neutral trace at least once.
+That trace is >=Z_0/8 because it averages eight positive raw temporal
+twists including Z_0. Therefore |Z_w-Z_*|<=232 eta Z_0, while both
+partition functions are >=Z_0/8. The mean-value bound for their logs
+is 1856 eta, at either clock, proving (4).
+
+At a fixed lattice geometry where the known weak-coupling twist
+estimates Z_B/Z_0->0 for B!=0 apply, (3) consequently gives
+H_w=H_original-log(8)+o(1), uniformly over all exactly neutral mixtures.
+This last limit holds with the numbers of sites fixed. Extending that
+limit to a fixed PHYSICAL box would require new estimates.
+
+5. Sharp positive sign bounds for every orientation at a physical clock
+
+Write Z_+ for the uniform sum h=000. For the other signs let k=|h|.
+At every Wilson coupling, every rectangular aspect and every clock,
+
+        2^(-k) <= s_h(t)=Z_h(t)/Z_+(t) <= 1.                         (5)
+
+Equality in the lower bound occurs at b=0. Thus in an arbitrary mixture
+the sign is bounded below by s_min=sum_h p(h) 2^(-|h|). At fixed
+physical time the improvement of the box contrast is bounded by
+
+        2 log s_min <= H_w-H_+ <= -log s_min.                         (6)
+
+These bounds apply also when the sign experiment uses independent
+fluxes on a pair of physical boxes, so the two-box mean sign is at
+least s_min². They give no particular sign to H_w-H_+.
+
+For proof let B have probability proportional to the 64 positive Z_B.
+Every three-edge star Fourier coefficient at fixed exterior bits is
+nonnegative by the positive electric-sector trace. Marginalize all
+the bits belonging to the 3-k inactive complementary pairs, then
+replace them with independent fair bits. The resulting array is
+nonnegative and retains nonnegative star Fourier coefficients in all
+four directions. Indeed a character involving any fresh bit is zero
+after summation when that bit is temporal. With no such character one
+sums original nonnegative sector coefficients over the discarded
+spatial bits, times a positive normalization.
+
+The algebraic sign certificate of section 4 of
+CenterNeutralWilsonSeedFromTwistedRectangles.txt uses precisely these
+four sets of Fourier inequalities: the pointwise function
+12(8(-1)^(X_1+X_2+X_3)-1) is an explicit nonnegative combination of the
+sector characters restricted to magnetic blocks. Its expectation is
+nonnegative for the replaced array as well. An independent fair pair
+contributes mean 1/2 to its matching sign. The full sign expectation of
+the new array is therefore 2^(-(3-k)) s_h>=1/8, proving (5). The upper
+bound is immediate for a sign, and (6) follows at t and 2t.
+
+As a finite independent check, the 256 rows in (1) evaluated on the
+eight vertices give the predicted 2,048 integer entries, 0 or 1 after
+the normalization by 8. The rows forced to vanish for electric sets
+not contained in m have rational rank 56 out of 64; the eight sign
+columns have rank eight. Permuting the four axes fixes exactly vertices
+000 and 111. The classification, stability, and physical-sector bounds
+above are analytical and are not new Lean theorems.
+
+6. A direct physical obstruction even without neutral-only filtering
+
+Could one discard the entire untwisted magnetic block, with its flat
+connections, and prove the seed on irreducibly twisted boxes alone?
+For arbitrary real w with nonnegative sector coefficients in all four
+directions, every nonzero such filter satisfies
+
+           0<w(empty)<=c_j(0,0)<=8w(empty)     in every axis.          (7)
+
+Indeed the absolute bound by successive star erasures in section 4
+applies without normalizing. If w(empty)=0, the filter is identically
+zero. Every graph missing a vertex is a spatial graph for that time
+axis and has nonnegative w. In the sum of weights over subsets of
+one time star, only the entire three-edge star can have negative
+weight. Erasing any of its leaves bounds its absolute weight by the
+corresponding two-edge substar weight. Thus the seven other terms
+cover it and still leave at least w(empty). This proves (7), including
+for filters that keep additional untwisted electric sectors.
+
+Normalize this ordinary neutral multiplicity to one in the chosen
+time direction. Let Z_N(t)=Tr(P_0 K_0^t) on that rectangle, and let
+H_N=2log Z_N(t)-log Z_N(2t). In the entire seed range the following
+necessary condition is exact:
+
+            H_w<=log 2       implies       H_N<=H_w.                  (8)
+
+To see it, divide eigenvalues throughout by the untwisted Perron
+lambda_0, which dominates every magnetic transfer as above. Write
+A=Z_N(t)/lambda_0^t, B=Z_N(2t)/lambda_0^(2t), and let c,d be the
+extra contributions to these two normalized partitions under w.
+The sector coefficients are the same at t,2t, so 0<=d<=c, and B>=1.
+The total normalized second-clock partition is <=A+c. Consequently
+H_w>=log(A+c), and H_w<=log 2 implies A<=2. Now
+
+       B(2A c+c²)-A²d >= A c(2B-A)+B c² >= 0,
+
+which is equivalent to (8). Conversely at any size the extra cost is
+bounded above by 2 log[Z_w(t)/Z_N(t)], by dropping the nonnegative
+second-clock correction to H_w-H_N. In particular a successful
+1/20 test under ANY such filter requires H_N<=1/20 on that very
+physical box. Small H_N alone supplies no positivity under rotation;
+the cost of completing the four-direction trace is a separate
+measurable quantity. This comparison is between complete physical
+sector traces, even when the neutral excited levels have individually
+tiny overlap with a proposed local source.
+
+7. Testing the surviving terms with positive boundary laws
+
+For the Haar-rank-one choice h=111, the cost Z_w(t)/Z_N(t) has an
+explicit expression in seven nonnegative terms. At a single clock set
+
+      d_m=[sum_g Z_(m,g)]/[sum_g Z_(0,g)],
+      v_m=[sum_g (-1)^(m.g) Z_(m,g)]/[sum_g Z_(m,g)].
+
+Both numbers are in [0,1], and Z_w(t)/Z_N(t)=1+sum_(m!=0) d_m v_m.
+Positivity of v_m is the electric-sector trace identity. For d_m<=1,
+marginalize the nonnegative array Z_B over all temporal bits g.
+In the resulting three-edge spatial triangle, the Fourier transform
+on the two edges incident to ANY chosen spatial vertex is nonnegative
+for each fixed opposite edge. Indeed this sums the original star
+transform in that direction with frequency zero on the marginalized
+temporal edge, over the remaining marginalized bits. The value at any
+two incident bits is thus dominated by that with both erased.
+Successively erasing stars proves d_m<=1. In particular
+Tr(P_e K_m^t)<=Tr(P_0 K_0^t) for every e,m and every rectangle.
+
+Use the positive kernel K_N=P_0 K_0, the ordinary transfer averaged
+over the eight center seam shifts. Its powers and trace define genuine
+positive boundary probabilities. Let v_N be the mean total variation
+distance between the antipodal laws for two independent boundaries in
+this neutral t-periodic ensemble, as in BoundaryLinkRevelationOnOnePhysicalWilsonBox.txt.
+The square-root affinity identity gives exp(-H_N/2)>=1-v_N. Hence one
+sufficient test for the signed-sector physical gap route is
+
+            (1-v_N)/(1+sum_(m!=0) d_m v_m) >= exp(-0.025).             (9)
+
+This follows from Z_w(2t)>=Z_N(2t). Equation (9) uses the complete
+neutral boundary law and seven nonnegative magnetic/electric costs
+at the SAME physical clock. It avoids requiring a small answer from
+the subtraction of two extensive free energies. It can still fail when
+the neutral walls are distinguishable or a dyonic sector is appreciably
+occupied. Equations (7)-(8) explain why changing coefficients cannot
+compensate for excessive neutral entropy. WilsonNeutralBlockPurity.lean
+checks the two scalar inequalities used in (7)-(8).
+
+The sufficient numerical margin (2) on the homogeneous matched sequence
+has not been established. The obstruction concerns the freedom to
+adjust center-flux signs. The remaining estimates concern the actual
+sector spectra at the physical scale. No continuum mass is inferred.

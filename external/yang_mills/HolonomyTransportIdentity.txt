@@ -1,0 +1,289 @@
+HOLONOMY TRANSPORT: AN EXACT EIGENFUNCTION IDENTITY WITH THE BOUNDARY COST RETAINED
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Analytical arguments and structural diagnostics; not Lean formalized.
+
+FOLLOW-UP: SoftHolonomyConfinement.txt now proves actual normal-distance
+tails3exp(-c beta r^3) through the soft region in a fixed in-plane band,
+with both spectator torons free. Together with a separate second-moment
+bound this pays the normal boundary at r~(log(beta)/beta)^(1/3) and gives
+a directional budget O(beta^(1/3)(log(beta))^(2/3)). The fixed thermal
+radius boundary statement below is not upgraded. Tangential propagation
+and the physical mass gap remain unproved.
+
+1. What this attempt changes
+The preceding FluxGradientWeightBridge.txt excludes low one-form weight
+in an unstable flux region, but not near the stable source. Applying
+scalar transport blindly to |dF| spends the full rough derivative energy,
+whose available estimate is of order beta. This note instead controls
+the derivative ALONG a specified holonomy motion by a second-variation
+identity for an exact eigenfunction.
+
+The identity has no inverse eigenvalue loss. Near the critical family,
+its bulk coefficients are bounded independently of beta in a tube of
+radius R/sqrt(beta), fixed R. A new gauge-equivariant, Haar-preserving
+flow and an invariant cutoff make this statement hold near the FULL
+gauge-saturated critical family. This avoids artificial boundaries in
+the gauge directions. The normal boundary-gradient term is retained.
+
+The result is a directional derivative budget with an unpaid boundary
+term, NOT transport of gradient weight to the unstable endpoint. A real
+Wilson zero mode at the stability boundary shows why existing force
+tails do not automatically pay that term. No global gap or physical
+time-decay estimate follows from the present result.
+
+2. A general volume-preserving flow identity
+On a compact Riemannian manifold without boundary, use
+ mu=Z^-1 exp(-beta S)dvol, A=-Delta+beta grad S dot grad,
+ E(f)=integral|df|^2 dmu.
+Let F be a real smooth exact eigenfunction AF=lambda F, lambda>0.
+Let Y generate a smooth flow Phi_t preserving dvol. Put
+ psi=YF, a=YS, b=Y^2S, k=beta^2 a^2-beta b.
+The flow need not preserve the Gibbs measure or the metric.
+
+Write G_t for the pushed contravariant metric, characterized by
+ |d(F composed Phi_t)|^2(Phi_-t U)=G_t(U)(dF,dF).
+Thus G_0=g^-1. Define the symmetric tensors
+ B=partial_t G_t at0, C=partial_t^2 G_t at0.          (1)
+In particular B=2 sym(nabla Y), with indices raised. For a Killing
+field B=C=0. Density transport gives
+ rho_t=exp[-beta(S composed Phi_-t-S)],
+ rho'_0=beta a, rho''_0=k.
+
+Differentiating E(F composed Phi_t)-lambda||F composed Phi_t||^2
+twice, stationarity at F eliminates its pairing with Y^2F. Consequently
+ 2[E(psi)-lambda||psi||^2]
+   =integral {k(|dF|^2-lambda F^2)
+                       +2beta a B(dF,dF)+C(dF,dF)}dmu. (2)
+This is exact. In particular a nonisometric flow requires the B and C
+terms; they cannot be omitted by calling it a conditional isometry.
+
+3. An invariant cutoff, including every boundary term
+Let chi be a real scalar cutoff with Y chi=0. Set omega=dF. Then
+ E(chi psi)-lambda||chi psi||^2
+  =(1/2)integral chi^2[k(|omega|^2-lambda F^2)
+                         +2beta a B(omega,omega)+C(omega,omega)]
+    +integral |dchi|^2 psi^2
+    +integral psi[B(dchi^2,omega)+beta a<dchi^2,omega>]. (3)
+All integrals use the actual full measure mu.
+
+For verification, before integration by parts the second variation
+contains -integral(Y^2F)<dchi^2,dF>. Weighted Y-adjoint is -Y+beta a.
+Since Y chi=0 and Y is not necessarily Killing,
+ Y<dchi^2,dF>=<dchi^2,dpsi>-B(dchi^2,dF).
+The resulting -psi<dchi^2,dpsi> cancels the cross term from E(chi psi).
+The other two terms are exactly the last line of(3). This accounts for
+the sign and the additional metric boundary term.
+
+For a Killing field and a general noninvariant cutoff, a useful separate
+check is to replace chi^2 k in the bulk by
+ chi^2 k-2beta a Y(chi^2)+Y^2(chi^2),
+and the last line of(3) by
+ integral|dchi|^2 psi^2
+       +integral psi<beta a dchi^2-dY(chi^2),omega>.   (4)
+The diagnostics test(2)-(4) on exact smooth eigenfunctions. Complex F
+is handled by adding the real and imaginary versions and taking real
+parts in the cross terms. Lipschitz invariant cutoffs follow by form
+approximation; the final formulas require only their first derivatives.
+
+4. The fixed Killing flow already improves the bulk estimate
+On the4^4 Wilson lattice, X right-rotates every direction2 and3 link
+by exp(k t), fixing directions0,1. It is Killing and has norm
+ L=sqrt(512)=16sqrt2. Let Y=X/L. Let T be the full four-toron orbit of
+the unit-flux field C: C_delta,e=C_e exp(k delta_mu), delta modulo2pi.
+Every point of T is stationary, at the same action.
+
+For a plaquette, differentiating the transported action once or twice
+in t inserts at most4 or16 unit quaternion factors respectively.
+The geodesic Hessian bound per face is (sum of its four tangent norms)^2.
+Using Cauchy--Schwarz and six faces per link proves the GLOBAL bounds
+ ||Hess(XS)||<=96, ||Hess(X^2S)||<=384.                (5)
+Both these functions and their first differentials vanish on T: the
+whole flow orbit there consists of critical points. Taylor's formula
+along a minimizing geodesic therefore gives
+ |XS|<=48 dist(U,T)^2, |X^2S|<=192 dist(U,T)^2.
+In unit-speed variables,
+ |YS|<=(3/sqrt2)dist(U,T)^2,
+ |Y^2S|<=(3/8)dist(U,T)^2.                           (6)
+No positive normal Hessian is assumed. The same facts hold at each
+fixed gauge copy with its pushed Killing field.
+
+Take chi invariant under this circle flow, equal1 within r/2 of T,
+zero outside r, with |dchi|<=2/r. Define
+ N=||dF||^2=lambda||F||^2,
+ nu=|dF|^2 mu/N, sigma=|F|^2 mu/||F||^2,
+ T_r={dist(U,T)<r}, A_r={r/2<dist(U,T)<r}.
+Applying(3) and |YF|<=|dF| gives
+ integral chi^2|d(YF)|^2/N
+ <=[2lambda+(9/2)beta^2 r^4+(3/8)beta r^2]nu(T_r)
+      +(3/8)beta r^2 sigma(T_r)
+      +[16/r^2+12sqrt2 beta r]nu(A_r).               (7)
+In deriving(7), the term -lambda beta^2 a^2 F^2 is nonpositive and is
+dropped. The remaining scalar term has a factor lambda, which cancels
+N=lambda||F||^2 exactly. No1/lambda error is introduced.
+
+At r=R/sqrt(beta), the bulk coefficients in(7) are independent of beta;
+the boundary coefficient is16beta/R^2+12sqrt2 R sqrt(beta). This single
+representative result is not silently promoted to a gauge-orbit bound:
+averaging these thin cutoffs would cut gauge directions and could itself
+produce an order-beta boundary cost, even at the critical family.
+
+5. A gauge-equivariant flow removes those artificial gauge boundaries
+Let M be the union of ALL gauge copies of T. At every point of M,
+the01 plaquette at x is g_x exp(k theta)g_x^-1, theta=pi/8. Its imaginary
+part has the fixed nonzero norm s=sin(theta). Use its direction as a
+gauge-covariant site axis n_x(U).
+
+For a globally smooth definition, set
+ n_x=h(|Im P01(x)|) Im P01(x)/|Im P01(x)|,
+where h=0 for radius<=s/4 and h=1 for radius>=s/2, with a smooth
+interpolation and0<=h<=1. Define n_x=0 at a zero imaginary part.
+The regularization depends only on links in directions0,1. It has no
+denominator singularity and transforms by the site adjoint action.
+
+Define the full-configuration vector field Y by the flow
+ Phi_t(U)_e=U_e exp[t n_target(e)(U)/L] for mu(e)=2,3,
+ Phi_t(U)_e=U_e for mu(e)=0,1, L=16sqrt2.             (8)
+Here n is identified with its imaginary quaternion. The axes remain
+constant along the motion because all01 links remain fixed. Thus(8)
+is an exact flow, ||Y||<=1, and its gauge equivariance is exact.
+
+It preserves FULL product Haar measure: condition on all01 links;
+then each remaining link undergoes a fixed right translation. The
+Jacobian is block triangular, with identity on the conditioning block
+and Haar-preserving translations on the diagonal of the other block.
+This proves div Y=0. It does NOT make Y Killing in the full metric.
+The cross dependence on01 links is retained by B,C in(2)-(3).
+
+On a neighborhood W of M with |Im P01(x)|>s/2 for every x, all axes
+are unit and the flow has period T0=2pi L. At M, (8) increments both
+spectator toron angles by t/L. It therefore preserves M and its action.
+All points of M are critical. It follows exactly that
+ a=da=b=db=0 on M.                                  (9)
+For b, differentiate the vanishing differential da along the flow on M.
+
+Smoothness and compactness give finite beta-independent constants
+ A_*,B_*,K_*,J_* such that in a fixed tube about M,
+ |a|<=A_*d^2, |b|<=B_*d^2,
+ ||B||<=K_*, ||C||<=J_*, d=dist(U,M).                (10)
+These constants have NOT been numerically bounded. In particular this
+is not a volume-uniform assertion: the plaquette-axis regularization
+depends on sin(theta), which shrinks as a unit flux is spread over
+larger planes. No mechanical horizontal projection is used.
+
+6. A genuine normal cutoff on the entire gauge-saturated family
+Let L_*>=1 bound the Lipschitz constants of Phi_t for0<=t<=T0.
+It is finite by compactness and smoothness. Define
+ d_*(U)=max_(0<=t<=T0)dist(Phi_t(U),M).
+Then d<=d_*<=L_*d. Inside W it is invariant under Phi, because the
+flow is periodic. Choose r small enough that the r-tube of M lies in W.
+Outside W, an01 plaquette already violates the defining threshold;
+it stays fixed under Phi and remains separated from M. The cutoff
+ chi=1 for d_*<=r/2, chi=0 for d_*>=r,
+with slope at most2/r, is consequently invariant everywhere. It is
+also gauge invariant, because the metric, M and the flow are equivariant.
+It has |dchi|<=D_*/r for some fixed finite D_*; the Lipschitz construction
+gives D_*=2L_*, or a larger constant for smooth approximations.
+
+Write now T_r={dist(U,M)<r} and
+ A_r={r/(2L_*)<dist(U,M)<r}.
+The derivative of chi is supported in A_r, a GENUINE normal annulus.
+It contains no boundary at a different representative of the same
+gauge orbit. Applying(3), using ||Y||<=1 and(10), proves
+
+ integral chi^2|d(YF)|^2/N
+ <=[2lambda+A_*^2 beta^2 r^4+(B_*+2A_*K_*)beta r^2+J_*]nu(T_r)
+      +B_* beta r^2 sigma(T_r)
+      +[4D_*^2/r^2+4D_*K_*/r+4D_*A_* beta r]nu(A_r). (11)
+
+For example, this follows from
+ chi^2|dpsi|^2<=2|d(chi psi)|^2+2|dchi|^2 psi^2
+and the absolute bounds on the retained boundary terms in(3).
+Every quantity in(11) uses the actual full Wilson eigenfunction.
+No gauge-net factor or conditional law replaces either nu or sigma.
+The estimate includes the stable, unstable and soft parts of M.
+
+At r=R/sqrt(beta), fixed R and lambda<=2, the bulk coefficients are
+bounded independently of beta; the boundary coefficient is
+ 4D_*^2 beta/R^2+4D_*K_*sqrt(beta)/R+4D_*A_*R sqrt(beta). (12)
+Thus an additional bound nu(A_r)=o(beta^-1) would pay this boundary
+term for fixed R. Such a bound has NOT been proved. The result is a
+directional budget, not endpoint observability or a transport theorem.
+One can instead take R^2=K log(beta), with fixed K>0 and beta>=2.
+Then r still tends to0, the bulk grows only as O(log(beta)^2), and
+the boundary coefficient is O(beta/log(beta)+sqrt(beta log(beta))).
+A bound nu(A_r)<=beta^(-1-epsilon), epsilon>0, would make that boundary
+error vanish. This is another sufficient target, not an established
+annular estimate or an assertion about where the actual low state sits.
+
+7. An actual Wilson obstruction to a tempting way of paying the boundary
+The existing force-tail estimates cannot be converted to a uniform
+linear distance estimate across the stability boundary.
+Let lambda0 be the smallest eigenvalue of the charged plane block K01.
+The earlier exact positive-pivot certificate and negative trial field
+imply
+ 2sqrt2-15/4<lambda0<-13/16<0.                       (13)
+For the upper bound, a negative eigendirection of the full endpoint
+Hessian is orthogonal to its gauge kernel. The gauge-corrected operator
+equals that Hessian on this subspace, and its only negative block is
+K01 at zero spectator momentum. Thus the negative trial certificate
+indeed bounds lambda0, despite the trial field not being horizontal.
+At equal spectator angles alpha, the lowest charged eigenvalue is
+ lambda0+4-4cos(2alpha), 0<=alpha<=pi/8.
+At alpha=pi/8 the earlier normal positivity certificate applies.
+Hence at the exact angle
+ alpha_*=(1/2)arccos(1+lambda0/4)                    (14)
+there is an additional nongauge charged zero mode v. The charged gauge
+block is strictly positive (noncentral flux forbids a covariantly constant
+charged gauge parameter), so this zero mode is horizontal. It is also
+orthogonal to the four neutral toron directions, hence normal to M.
+
+Along the full product geodesic U_z=Exp_(C(alpha_*))(z v), ||v||=1,
+ dist(U_z,M)=|z|+O(z^2),
+ ||grad S(U_z)||=O(z^2),                             (15)
+since grad S=0 and Hess S v=0 at its center. Thus no fixed c>0 can make
+ ||grad S(U)||>=c dist(U,M)
+hold on a neighborhood containing this soft point. This is a statement
+about the actual Wilson action, not a separate counterexample model.
+The numerical location alpha_*~0.3318 is only diagnostic; existence and
+the failure of a linear bound follow from the exact signs and shift.
+
+Consequently a force scale beta^-1/2 cannot simply be interpreted as a
+normal-distance scale beta^-1/2 here. A joint estimate for the soft
+charged mode and the neutral holonomy is still needed. No lower bound
+on the actual eigenstate's annular weight is asserted by(15).
+
+8. Remaining proof obligations and verification
+Equation(11) removes the crude order-beta BULK loss on a fixed thermal
+tube, while retaining a specific unresolved normal boundary weight.
+Even paying that weight would supply a derivative budget only. A global
+H1 bound on a one-dimensional profile does not imply that smallness on
+one endpoint neighborhood propagates: a smooth interior bump is a
+counterexample to that general inference. A coercivity or observability
+argument using the full eigenform equation is still required.
+
+The remaining work includes that corridor estimate, other critical
+families and the vacuum region, volume/cutoff control, and the physical
+Hamiltonian comparison. The small-beta global auxiliary window is
+unchanged. The physical mass-gap goal remains open.
+
+scripts/probe_yang_mills_holonomy_killing_transport.py checks exact circle
+and product-circle eigenfunctions, both invariant and noninvariant
+cutoffs, a nonisometric volume-preserving shear including all metric
+terms, full nonlinear Wilson quadratic vanishing, Hessian Fourier
+derivatives, gauge covariance, the explicit plaquette-axis flow, and the
+actual Wilson soft-mode curve. It does not compute a Wilson eigenstate,
+the constants in(10)-(12), or the missing annular probability.
+
+Primary context: Assal--Bony--Michel, Metastable diffusions with degenerate
+drifts, https://arxiv.org/abs/2202.02208 . Their confining Morse--Bott
+hypotheses are not imported at the soft point(14), where extra normal
+zero modes occur. The identities and local estimates above are derived
+directly rather than assuming a global semiclassical spectral theorem.
+
+FOLLOW-UP 2026-11-15: NO IN-PLANE CUTOFF; CONDITIONAL USE OF THE BUDGET
+FullToronConfinement.txt removes the in-plane restriction from the paid
+normal-boundary estimate. SoftDilationVirial.txt proves a new local
+projected-gradient inequality and exhibits a separate cap model in which
+spatial concentration plus an uncertainty inequality could turn this
+derivative budget into exclusion. The global Wilson sign and boundary
+control needed for that combination remain unproved.

@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonWindowPowerBounds
+
+#print axioms UnifiedTheory.Audit.WilsonWindowPowerBounds.scale_budget
+#print axioms UnifiedTheory.Audit.WilsonWindowPowerBounds.two_error_powers
+#print axioms UnifiedTheory.Audit.WilsonWindowPowerBounds.insufficient_absolute_bound
+#print axioms UnifiedTheory.Audit.WilsonWindowPowerBounds.needed_residual
+#print axioms UnifiedTheory.Audit.WilsonWindowPowerBounds.path_partner
+#print axioms UnifiedTheory.Audit.WilsonWindowPowerBounds.centered_square_tail
+#print axioms UnifiedTheory.Audit.WilsonWindowPowerBounds.pole_ratio
+#print axioms UnifiedTheory.Audit.WilsonWindowPowerBounds.integrated_response
+#print axioms UnifiedTheory.Audit.WilsonWindowPowerBounds.mass_and_energy
+#print axioms UnifiedTheory.Audit.WilsonWindowPowerBounds.pressure_error_exponents

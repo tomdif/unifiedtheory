@@ -1,0 +1,774 @@
+The temporal holonomy in a pinned Wilson wall
+20 November 2026
+
+1. An exact flat-wall test for the unmodified Wilson transfer
+
+Use probability Haar, action b sum_p(1-Re U_p), N>=5 sites per
+spatial direction and temporal period n>=3. Write k_n(x,x) for the
+diagonal kernel of the gauge-projected transfer K_b^n on raw spatial
+walls. It is the original periodic partition with the spatial links
+on ONE time slice pinned to x. The same scalar normalization is used
+for every x. Fix H in SU(2) and one root h with h^N=H. Let x_H have
+every direction-1 link equal to h and all others equal to identity.
+This entire wall is flat. The following exact finite-cutoff relation
+holds for EVERY b>0:
+
+      k_n(x_H,x_H)/k_n(1,1)
+       = Tr(U_H T^N)/Tr(T^N)
+       = sum_(j integer >=0) p_j chi_j(H)/(2j+1),                 (1)
+
+where p_j>=0, sum p_j=1. Here chi_j is the spin-j character and T
+is the positive transfer in direction 1 with the original flat wall
+pinned. In particular the ratio is positive, is one for H central,
+and is strictly less than one for each noncentral H.
+
+Proof. On the spatial universal cover use vertex gauges h^(x_1)
+to remove the flat connection. Unfixed fields now acquire boundary
+conjugation by H on crossing the direction-1 period, and all pinned
+spatial links, including those normal to a direction-1 cut, are one.
+Use direction 1 as the transfer clock. The remaining transverse space
+has size N by N by n, the last coordinate being the original time.
+Tangential spatial links on its time-zero plane are frozen. The
+normal gauge integrals run over all sites off that plane with identity
+at the frozen sites. On the unfrozen tangential link variables the
+one-step transfer is D C P D. D is multiplication by the positive
+spatial half-weight of this transverse geometry; C is the product of
+central one-link Wilson convolutions, and P projects by Haar averaging
+the residual vertex gauges fixing all time-zero sites. P commutes
+with C, by the independent left/right covariance of each convolution.
+Frozen tangent edges contribute constant kinetic factors. The positive
+SU(2) Fourier coefficients at b>0 give strict positivity of C on
+each representation, and T is injective on ran P. The global color
+conjugation U_H preserves the pins and commutes with T. The positive
+path integral closed with H therefore gives the twisted trace in
+(1), up to the same scalar as in the identity trace. Decomposition
+under conjugation gives only integer spins, with positive thermal
+weights and normalized characters. There is an adjoint vector in
+ran P, for example an imaginary component of a time winding based
+on the pinned plane. The time links traversed by it are unfrozen,
+and vertex transformations at its base are fixed. It is nonzero
+on a set of positive Haar measure. Hence p_1>0, and (1) is strictly
+smaller than one for every noncentral H. The positive Wilson path
+integral gives the strict lower sign even if some characters are
+negative. The argument treats only flat x_H.
+
+2. What the plaquette Gaussian misses at a flat wall
+
+The following weak-coupling calculation is for FIXED N and n. Let
+x_* be any flat spatial connection, H_* its stabilizer in the full
+group SU(2)^V of spatial site gauges, and d_* its stabilizer dimension.
+Fix all tangent norms by the Euclidean norm of an imaginary quaternion,
+so 1-Re exp(X)=|X|^2/2+O(|X|^4). In temporal axial gauge integrate
+the n-1 interior spatial walls and one final field g of V vertex
+gauges. One end is x and the other is g.x. There are
+
+          D_0 = 9V(n-1)+3V
+
+real integration coordinates. For x=x_* the action-zero manifold
+consists of the constant interior history x_* and g in H_*. The
+kernel of the Hessian is its tangent space: every internal temporal
+plaquette difference must vanish, and the pinned initial spatial
+variation is zero, forcing zero variation on all interior walls.
+The last constraint forces the infinitesimal site gauge to be
+covariantly constant. Thus the Hessian is strictly positive in the
+normal bundle at this compact critical manifold. Finite-dimensional
+Laplace integration in a tubular neighborhood (and exponential
+suppression on its compact complement) gives
+
+       k_n(x_*,x_*) = C(x_*,n,N) b^(-(D_0-d_*)/2)(1+o(1)),       (2)
+
+with C strictly positive, for the stated unit-peak plaquette weight.
+Common scalar normalizations cancel in all ratios. For x_H with
+noncentral H, d_*=1, while at identity it is 3. Hence at fixed
+regulator the ratio in (1) is asymptotic to a positive constant
+times b^(-1). A purely spatial auxiliary trial with finitely many
+positive layers, each aligned by a fixed positive coefficient times b
+to x, has a unique aligned saddle at every flat x. Its flat-density
+ratio instead tends to a positive constant at fixed regulator.
+Matching the transverse Gaussian precision alone misses this power.
+
+3. The complete fluctuation profile on the b^(-1/2) scale
+
+Use left-trivialized spatial link variables x_b=exp(xi/sqrt(b)) x_*,
+where xi is any fixed algebra-valued link field. At the flat background
+let d_0 be the infinitesimal site-gauge differential, let d_1 be the
+linearized spatial plaquette curvature, and put L=d_1^* d_1.
+Flatness gives d_1 d_0=0. Write xi_T for the projection perpendicular
+to ran d_0; it includes the transverse harmonic modes. A stabilizer
+element h acts on tangent link variables by orthogonal color maps
+A_h at their tails and commutes with both the projection and L.
+For lambda>=0 use 2cosh(omega)=2+lambda and put
+
+ s_n(lambda)=2 sinh(omega)tanh(n omega/2), 
+ c_n(lambda)=sinh(omega)/sinh(n omega),     c_n(0)=1/n.
+
+For the true homogeneous compact Wilson path,
+
+ lim_(b->infty) k_n(x_b,x_b)/k_n(x_*,x_*) =
+   exp[-<xi_T,s_n(L)xi_T>/2]
+     integral_(h in H_*) exp[-<(I-A_h)xi_T,c_n(L)(I-A_h)xi_T>/2] dh. (3)
+
+Here dh is normalized Haar on the stabilizer. The result is uniform
+on compact xi sets at fixed geometry. To verify it, write the axial
+gauge normal fluctuation as g=exp(eta/sqrt(b))h for eta perpendicular
+to ker d_0. Its final spatial boundary in the tangent integral is
+A_h xi + d_0 eta up to a choice of sign on eta. The initial boundary
+is xi. The quadratic energy along the n-step chain has squared
+successive differences plus the L-energies at all slices, counted
+with a half at the two ends. For one eigenvalue lambda the minimized
+energy with endpoints u,v is
+
+   sinh(omega)coth(n omega)(|u|^2+|v|^2) - 2 c_n(lambda) <u,v>.
+
+This follows from the discrete interpolation by hyperbolic sines,
+or direct solution of (2+lambda)u_t=u_(t-1)+u_(t+1); at lambda=0
+use |u-v|^2/n. Interior Gaussian determinants are independent of
+both endpoints. Integration over eta removes the longitudinal
+endpoint difference by translating the normal Gaussian. Its
+determinant is independent of h and xi. In the perpendicular space,
+using |A_h xi_T|=|xi_T| mode by mode gives exactly (3).
+The Gaussian reduction is justified in normal coordinates to the
+same compact saddle manifold as (2). For bounded xi the action stays
+bounded below locally by a positive multiple of squared normal
+distance minus O(1/b), by (2)'s transverse Hessian and Taylor
+expansion. This supplies an integrable bound after sqrt(b) rescaling.
+All Jacobians and the transverse determinant at xi=0 are constant
+along h by Haar translation in the final gauge. Normalizing by the
+unperturbed diagonal proves the stated average.
+
+For a test at x_*=1 take a harmonic xi of total link-space norm u,
+constant in one spatial direction, in one color. Then L xi=0 and
+the Haar conjugate of a fixed unit color is uniform on S^2. The
+limiting ratio is
+
+               [1-exp(-2u^2/n)]/(2u^2/n),                         (4)
+
+equal to one at u=0 by continuity. At u=sqrt(n) it is about 0.4323.
+Dropping the stabilizer integral would predict one at every u.
+
+4. A local positive correction and the scale still needed
+
+An explicit local auxiliary site field retains the correct stabilizer
+dimension at a flat wall. Multiply a positive spatial trial density
+by
+
+   H_(b/n)(x)=int exp[-(b/n) sum_e (1-Re[(g.x)_e x_e^(-1)])] dg.
+
+Near a fixed flat x its saddle is precisely the covariantly constant
+site gauges, with normal Hessian d_0^*d_0/n. Hence its ratio to the
+value at identity supplies the missing b^(-1) power at a noncentral
+flat holonomy. In the true kernel the 1/n follows by minimizing the
+n temporal increments in the longitudinal sector. This factor alone
+does not reproduce c_n(lambda) on nonzero transverse modes or the
+remaining geometry-dependent determinants.
+
+There is an explicit limitation on this proposed correction at the
+physical scale. Write kappa=b/n, h(kappa)=int exp[-kappa(1-Re u)]du.
+For small kappa, UNIFORMLY in every observed wall x,
+
+      |H_kappa(x)/h(kappa)^(3V)-1| <= exp(C V kappa^4)-1.          (5)
+
+Divide each edge factor by h(kappa) and write it as 1+w_e. Its
+integral over either independent vertex gauge is one before
+subtracting one, and |w_e|<=C kappa. In the expansion of the product
+every nonzero selected edge set has no degree-one vertex. Distinct
+connected components factor in the gauge integrals. Each connected
+component needs at least four edges on the simple spatial grid.
+There are at most V C_0^j connected sets with j edges. Summing the
+absolute weights of unordered collections of components gives (5).
+For flat x_H, each connected component contained in a graph with
+no winding cycles has exactly its identity-wall weight: trivialize
+the connection on that graph by separate changes of vertex gauges.
+A difference between x_H and 1 requires a connected component of
+at least N edges. Summing as before gives
+
+  |H_kappa(x_H)-H_kappa(1)|/h(kappa)^(3V)
+                       <= C V (C_1 kappa)^N exp(C V kappa^4).
+
+On N=2n, b=O(log n), V kappa^4=O((log n)^4/n). The normalized
+correction is consequently 1+o(1) uniformly, and its change across
+flat holonomies is even smaller. Multiplying any normalized trial
+density by this factor and renormalizing changes it by a uniformly
+vanishing relative amount. The fixed-regulator improvement in (2)
+therefore cannot repair the physical trial by itself. This conclusion
+does not substitute the right side of (5) for the actual kernel.
+
+Both (2) and (3) are fixed-regulator limits; the number of transverse
+integration variables grows as nN^3 on a physical mesh. Neither
+estimate is uniform at b proportional to log n. Equation (1) is
+valid on that mesh, but a lower bound on the weight of the dominant
+eigenvector of the full unpinned transfer still requires control over
+the typical wall ensemble, including nonflat walls.
+
+5. A single trial reproducing the full pinned asymptotic at every flat wall
+
+The full profile can be repaired, including the transverse color
+rotation, by a positive gauge-invariant trial on the actual compact
+wall. This is a fixed-regulator asymptotic comparison with the true
+kernel, stronger than matching the Hessian at identity.
+
+For an arbitrary spatial field U define F_p=Im U_p and take D_U
+to be the left-trivialized derivative of the group-valued plaquette
+map, as in FiniteRangeVacuumTrialsAndTheWilsonWallPrecision.txt,
+section 7. Put L=D_U^*D_U on edge colors and M=D_U D_U^* on face
+colors. Use J_n from that note, so lambda J_n(lambda)=s_n(lambda).
+All the covariant functions of L and M below are evaluated at U.
+Define positive functions
+
+  Q_b(U)=exp[-b S_sp(U)-(b/2)<F,(J_n(M)-I)F>],
+  A_n(U)=product_(j=1)^(n-1) det(I+L/t_j)^(-1/2),
+                     t_j=4sin^2(pi j/(2n)).
+
+For a site gauge g put r_e=(g.U)_e U_e^(-1). Set Y=Im r as an
+edge color field and z_e=1-Re r_e. A positive compact site integral is
+
+  G_b(U)=int exp[-(b/2)<Y,c_n(L)Y>-(b/(2n))sum_e z_e^2] dg.
+
+The scalar term prevents r_e=-1 from becoming a zero of the cost.
+All transformations in these definitions are gauge equivariant, with
+a change of variables by sitewise conjugation for g. Use the raw
+trial density W_b(U)=Q_b(U) A_n(U) G_b(U). For any two fixed flat
+walls x_*,y_* and fixed tangent perturbations x_b,y_b as in (3),
+
+           [ W_b(x_b)/W_b(y_b) ] / [ k_n(x_b,x_b)/k_n(y_b,y_b) ]
+                                   -> 1                            (6)
+
+as b increases at fixed N,n. The powers associated with different
+stabilizer dimensions are included, even when the ratios themselves
+go to zero or infinity.
+
+Proof. In the true pinned integral, integrate the Gaussian interior
+spatial fluctuations first. For each eigenvalue lambda of L at x_*,
+their Dirichlet Hessian is the (n-1) by (n-1) tridiagonal matrix with
+2+lambda on the diagonal and -1 on the adjacent diagonals. Its
+determinant is product_j (t_j+lambda). Its normalized determinant
+relative to lambda=0 gives exactly A_n(x_*). All other constants
+from the interior Haar Gaussian integrations, including the power
+b^(-9V(n-1)/2), are independent of the background. At x_b, the limit
+of Q_b is exp[-<xi_T,s_n(L)xi_T>/2], by differentiating the curvature
+and using the intertwining of functions of D_U D_U^* and D_U^*D_U.
+Also A_n(x_b)/A_n(x_*) tends to one at fixed regulator.
+
+In the site integral G_b expand about the same stabilizer as in (3).
+To first order sqrt(b)Y = (A_h-I)xi + d_0 eta + o(1), up to the
+orientation convention for eta, and b sum z_e^2 tends to zero in
+these coordinates. Away from the stabilizer the combined cost is
+positive, since c_n(L)>0 also on all nonzero finite eigenvalues.
+On ran d_0 one has c_n(L)=1/n. Integration along its normal gauge
+coordinates therefore has precisely the same normal determinant,
+Haar constants, power b^(-(3V-d_*)/2), and translation to remove
+the longitudinal difference, as in the true pinned integral.
+What remains is exactly the stabilizer average in (3). This proves
+(6), with the same tubular Gaussian domination as for (3). In
+particular this construction fixes the constant-flux profile (4)
+as well as the flat-wall power. The discrete Dirichlet pairing and
+its minimization are checked in WilsonPinnedWallDirichlet.lean.
+
+There is also a finite compression of W_b with a uniform error on
+NONFLAT walls at the matched physical scale. For the determinant
+and c_n use
+
+  c_n(lambda) = (1/n) exp[-sum_(j=1)^(n-1) log(1+lambda/t_j)].
+
+This is the same Dirichlet tridiagonal determinant identity, since
+its value is sinh(n omega)/sinh(omega) and its value at zero is n.
+Divide [t_1,4] into dyadic panels and apply positive p-node Gaussian
+quadrature to the counting measure of the t_j on each panel. For
+log(1+lambda/t), Taylor expansion of log(lambda+t)-log(t) about
+the panel midpoint has remainder <=C 3^(-2p) through degree 2p-1,
+uniform for every lambda>=0. Positivity and polynomial exactness
+give a total uniform log-symbol error <=C n 3^(-2p). The approximate
+sum is nonnegative and c_n<=1/n, so the absolute error for c_n is
+<=C 3^(-2p), using that exp(-x) is 1-Lipschitz on x>=0. The
+log-determinant error is <=C V n 3^(-2p), by summing eigenvalues'
+log-symbol errors. The site-integral exponent error is <=C b V
+3^(-2p), because ||Y||^2<=3V. The separate curvature quadrature in
+section 7 of the wall-precision note costs <=C b V n 3^(-2p).
+
+At p=ceil(3 log N/log 3), N=2n and b=O(log N), the total raw log
+error is O(log N/N^2) uniformly on the full compact configuration
+space. Only O(log^2 N) distinct rational or log kernel nodes are
+required. The positive integral over the site gauges is retained.
+The normalized square-root trials consequently have scores against
+the ACTUAL thermal rho differing by O(log N/N^2). No actual score
+lower bound follows from (6): the fixed-geometry Laplace argument
+does not bound the true measure of typical physical walls, and a
+trial determinant evaluated on a nonflat background can be extensive.
+
+6. How much of the true low-energy wall the fixed-geometry limit covers
+
+Let V=N^3, b>=1, and let F_M consist of all walls U with
+
+       inf_(x spatially flat) b sum_e |U_e-x_e|^2 <= M^2,
+
+in the Euclidean quaternion chord norm. All flat holonomies and
+all local gauge representatives are allowed at once. Write
+m=N floor(N/2)^2. There is a numerical C such that the following
+bound holds, even for a midpoint conditioned on ANY two neighboring
+walls in the original Wilson measure:
+
+       Pr(U in F_M | neighboring walls) <=
+          p_M := min(1,(C M^2/m)^(3m/2)).                         (7)
+
+This estimate does not use a Ward identity, an asymptotic for a
+partition function, or a Gaussian approximation. Every plaquette is
+a product of four unit quaternions, so telescoping its difference
+from the flat product and applying Cauchy-Schwarz gives
+
+       S_sp(U) <= 8 sum_e |U_e-x_e|^2.
+
+Each spatial edge belongs to four spatial plaquettes. For direction
+1-2 faces use as pivot their bottom direction-1 links. Select all
+first coordinates, and choose floor(N/2) pairwise nonadjacent sites
+around each of the direction-2 and direction-3 circles. There are
+m pivots. No elementary plaquette contains two pivots, so fixing
+all other spatial links and the neighboring temporal links makes
+these pivots conditionally independent. Each sees a linear SU(2)
+Wilson tilt of magnitude at most 6b. The maximal density of such a
+tilt with respect to probability Haar is at most C b^(3/2): integrate
+within angle (1+6b)^(-1/2) of its maximizer to lower-bound its
+normalization. Each selected plaquette holonomy is a translated
+pivot or its inverse; the same density bound holds for these m
+independent holonomies under this conditioning.
+
+In principal logarithms y in R^3 the Haar density is bounded above,
+and |y|^2 <= (pi^2/2)(1-Re exp y). On F_M the 3m components of the
+selected y therefore lie in a ball of squared radius <=4 pi^2 M^2/b.
+Its volume is pi^(3m/2) times the radius to the power 3m divided by
+Gamma(3m/2+1). Multiplication by the joint density bound and use of
+Gamma(k+1)>=(k/e)^k yields (7), uniformly in everything conditioned
+upon. Removing this conditioning preserves (7). In particular any
+M=o(sqrt(V)) gives a vanishing probability, also for the union over
+ALL flat centers. For M^2<=c V with sufficiently small fixed c>0
+the probability is exponentially small in V.
+
+The same result holds in operator norm on every physical spectral
+band, up to an explicit factor. Write lambda_0=||K_b|| and let P_E
+be the spectral projection for K_b/lambda_0 in [exp(-aE),1]. From
+the original two-step integral with arbitrary endpoints,
+
+       (K_b 1_(F_M) K_b)(x,y) <= p_M K_b^2(x,y)
+
+pointwise. By taking absolute values of test functions on the right,
+this implies ||K_b 1_(F_M) K_b|| <= p_M lambda_0^2. Inverting K_b
+on ran P_E gives
+
+       ||P_E 1_(F_M) P_E|| <= exp(2aE) p_M.                      (8)
+
+Likewise the diagonal thermal wall law assigns F_M probability
+at most p_M. For any unit trial supported there the thermal
+Rayleigh score is <=p_M, by kernel Cauchy-Schwarz; for a unit trial
+with squared mass delta outside, the bound is (sqrt(p_M)+sqrt(delta))^2.
+For a longer slab of r steps, inserting 1_(F_M^c) at EVERY interior
+time removes at most (r-1)p_M times the unmodified kernel pointwise,
+by the union bound and the two-step kernel comparison. Thus these
+small tubes may be removed even at polynomially many time slices
+on a matched box with M^2<=cV. Equations (6) and (8) apply in
+different limits. Control of typical fluctuations of extensive
+total squared size is essential to use (6) as a thermal witness.
+
+7. The site factor on typical physical Wilson walls, including low bands
+
+Keep N=2n, V=N^3, b comparable to log n. The following asymptotic
+is taken on the simultaneous physical trajectory. It concerns the
+actual unmodified Wilson midpoint law including arbitrary fixed
+neighboring walls. For every fixed positive eps, with probability
+at least 1-exp(-c_eps V log n) for all sufficiently large n,
+
+                     (n/V) Tr c_n(L_U) <= eps.                    (9)
+
+The trace ranges over all 9V edge colors. The V-normalized assertion
+also holds in probability for the squared amplitude of EVERY unit
+state in the physical spectral band P_E, with uniform exceptional
+probability <=exp(2aE-c_eps V log n).
+
+Proof. Consider an infinite spatial lattice whose three constant
+links are exp(delta X_i), with X_i an oriented orthonormal color
+triad and delta>0 sufficiently small and fixed. Here D is a
+translation-invariant Laurent polynomial 9 by 9 matrix. At momentum
+zero its leading term in delta, up to invertible row permutations,
+signs and a common nonzero scalar, is the derivative of the 3 by 3
+cofactor map at identity: B maps to Tr(B)I-B^T. Indeed the linearized
+plaquettes give [B_i,X_j]+[X_i,B_j], the derivatives of the three
+cross products. This map is invertible, also on the scalar part.
+Thus det D is a nonzero Laurent polynomial. If Df=0 for a finitely
+supported edge field then its Laurent polynomial transform is killed
+by det D, by the adjugate identity. The ring has no zero divisors,
+so f=0.
+
+Take a fixed cube of R^3 edge tails, with all three oriented edges
+per tail. In the rows of the plaquettes touching these columns there
+is a square minor with all 9R^3 columns nonzero in determinant at
+the preceding constant background. Its determinant P is a polynomial
+in the finitely many local unit quaternions: linearizing an ordered
+plaquette word uses sums and products of adjoint transports. In a
+fixed enlargement of the cube the Haar sublevel probability
+Pr_Haar(|P|<=t) is <=C_R t^(alpha_R) with alpha_R>0. One elementary
+proof covers the product of spheres by finitely many bounded
+stereographic charts. On each chart P has a nonzero polynomial
+numerator (real analytic continuation) and bounded denominator and
+Haar density. For a polynomial of one variable with leading
+coefficient >=u in modulus, its t-sublevel length is bounded by
+2d(t/u)^(1/d), by factoring over C. Induct on the number of
+variables for the exceptional set where the leading coefficient
+has modulus <sqrt(t), taking u=sqrt(t) on the complement. Constant
+and degree-zero variables can be omitted.
+
+For the actual midpoint, conditioned also on all outside-wall
+links, each individual spatial link has density <=C b^(3/2) even
+if only some of its neighbors have been fixed, by averaging the
+full conditional bound of section 6. A block with s_R needed
+links therefore has joint density <=(C b^(3/2))^s_R. The minor
+operator norm has a geometry-independent upper bound C by bounded
+row and column incidence. Its least singular value <n^(-1/2)
+implies |P|<=C^(9R^3) n^(-1/2). Hence the conditional probability
+of a bad block is <=n^(-k_R) for some fixed k_R>0 at all large n.
+This step uses that the coupling grows at most logarithmically.
+
+Tile by these cubes with a fixed number of collar layers so all
+matrix row supports and all link sets needed to grade the blocks
+are disjoint. With fixed R, the unused fraction of columns is
+O(1/R)+O(R/N). The event that any specified j blocks are bad has
+probability <=n^(-k_R j), by successive conditioning. A binomial
+union bound shows the probability of more than a fixed fraction
+eta of bad blocks is <=exp(-c_(R,eta) V log n). On the sum of the
+good column spaces the squared norm of D_U is bounded below by
+n^(-1) times the norm squared, since their output supports are
+disjoint. By min-max the fraction of eigenvalues below n^(-1) is
+at most O(1/R)+eta+O(R/N). On those eigenvalues use n c_n<=1,
+and on the rest use n c_n(lambda)<=C sqrt(n) exp(-c sqrt(n)),
+by the decreasing Dirichlet product of section 5. Choosing R and
+eta for eps proves (9). Apply the two-step kernel domination of
+section 6 to this exceptional event to obtain the spectral-band
+assertion. This argument bounds a fraction of eigenvalues and
+allows individual soft directions.
+
+For the site-gauge factor in (6) there is a uniform expansion on
+every compact wall. Write E_sp=3V for the spatial edge count.
+Under independent Haar site gauges the group element r_e is Haar.
+Two distinct edges have zero cross covariance of their imaginary
+components by integrating an unshared endpoint. Thus E[Y_e^i Y_f^j]
+=delta_ef delta_ij/4 and E[z_e^2]=5/4. The expected exponent cost
+of G_b is exactly (b/8)Tr c_n(L_U)+5bE_sp/(8n). As a function of
+site gauges the cost has Lipschitz constant <=C b sqrt(V)/n: the
+differentials into Y and z have bounded operator norm in product
+Euclidean metrics by finite link incidence, and ||c_n(L_U)||<=1/n.
+The Haar logarithmic Sobolev inequality on the product of unit
+three-spheres has dimension-independent constant by Ricci>=2.
+The exponential moment estimate from this inequality and Jensen give
+
+    log G_b(U) = -15bV/(8n) -(b/8) Tr c_n(L_U) + O(b^2 V/n^2)     (10)
+
+uniformly in U. See D. Bakry and M. Emery, Diffusions
+hypercontractives, Seminaire de probabilites 19 (1985), 177-206.
+https://www.numdam.org/item/SPS_1985__19__177_0/
+
+Together (9) and (10) show that n log G_b/(bV) converges in
+probability to -15/8 on the actual midpoint and on every fixed
+physical band. They also give n log E[G_b^alpha]/(bV) -> -15alpha/8
+for every fixed real alpha under those same probability laws:
+the uniform bound |log G_b|<=CbV/n on the exceptional event is
+dominated by its probability for both signs of alpha. At the
+identity, in contrast, (n/V)Tr c_n(L_I)->3, by the three flat
+longitudinal color branches and six transverse branches with
+symbol W(k)=4 sum sin^2(k_i/2). The latter contribute o(V/n):
+outside a fixed small momentum ball n c_n decays uniformly, and
+the normalized mode count in that ball tends to its volume fraction.
+Thus typical true walls have log[G_b(U)/G_b(I)]/(bV/n) -> 3/8.
+
+The determinant term has one exact physical-clock cancellation.
+At the SAME wall define B_n=log A_n+log A_(3n)-2log A_(2n),
+with the determinant normalized as in section 5 in each period.
+The tridiagonal product identity and sinh(3x)sinh(x)/sinh(2x)^2
+=(3+tanh(x)^2)/4 give, for omega=arcosh(1+L_U/2),
+
+    B_n = -(1/2) Tr log[I+tanh(n omega)^2/3],
+    0 <= B_n+(9V/2)log(4/3) <= C n Tr c_n(L_U).                  (11)
+
+For the upper bound use -log(1-sech(x)^2/4)<=C sech(x)^2 and
+n sinh(omega)/sinh(n omega)>=sech(n omega). Consequently B_n/V
+converges to -(9/2)log(4/3) on typical actual walls, also on the
+bounded physical-energy bands above. Equations (9)-(11) concern
+components of the proposed trial. Their errors can exceed order
+one. In particular (11) is not the difference of the logarithms
+of the actual three Wilson partition functions.
+
+8. A certified curved-wall failure of uniform comparison and a time-step repair
+
+There is a specific physical-mesh obstruction to using (6) as a
+uniform likelihood comparison. Put N=2n and let U_* have constant
+links exp(pi X_i/4) in direction i, for the orthogonal imaginary
+quaternion units. Its adjoint matrices R_i are quarter turns. For
+every sufficiently large even N the following bounds hold:
+
+    Tr omega(L_(U_*))/V >= 1528953/125000 > 12.23,
+    Tr omega(L_I)/V < 12.09,       omega(x)=arcosh(1+x/2).         (12)
+
+Here is an exact finite certificate for these constants. At momentum
+k the row ij of the derivative has blocks I-exp(i k_j) C at column i
+and exp(i k_i)R_i-C R_j^T at column j, where C=R_i R_j R_i^T. This
+follows by differentiating each factor in the plaquette ij in its
+left-trivialized coordinates. Its squared matrix has eigenvalues in
+[0,16], by Cauchy-Schwarz and four-edge/four-face incidence. The
+traces per site of L^d for d=0,...,4 are 9,36,252,2022,17388.
+Each is the constant Laurent coefficient of the corresponding trace:
+all nonzero Fourier exponents have absolute coordinates <=8, so
+there is no wraparound for N>8. On [0,16] a lower bound for omega is
+
+       p(x)=-0.01+0.936x-0.191x^2+0.0197x^3-0.000752x^4.
+
+For an arithmetic verification, use the lower endpoints
+l_j=2 sum_(k=0)^29 r_j^(2k+1)/(2k+1) at integer j=0,...,16 with
+r_j=floor(10^6 sqrt(j/(4+j)))/10^6. The positive series for atanh
+gives l_j<=omega(j). On each unit interval the chord between the
+l_j is below omega by concavity. All five degree-four Bernstein
+coefficients of chord minus p exceed 3/1000 on each interval.
+Summing the polynomial with the above moments gives the first
+bound in (12). The accompanying check_wilson_wall_determinant.py
+verifies the Laurent sums and every chord inequality in exact
+integer/rational arithmetic.
+
+At identity the trace is 6 times the spatial momentum average of
+omega(W(k)), W=6-2 sum_i cos(k_i). At even N>8, W-6 is symmetric
+with mean square 6. The fourth derivative of omega is negative
+since omega'(x)=x^(-1/2)(x+4)^(-1/2) is completely monotone.
+Taylor's cubic polynomial at 6 therefore bounds omega from above,
+also at zero by continuity. The resulting bound is
+6[omega(6)+3 omega''(6)]<12.09: omega(6)<2.065 and
+omega''(6)=-8/(60 sqrt(60))<-1/60. This proves (12).
+
+From the Dirichlet product,
+
+      log A_n(U)=-(n/2) Tr omega(L_U)+O(V log(2n))
+
+uniformly. Indeed sinh(nw)/(n sinh w) is the average of n successive
+exponentials from exp(-(n-1)w) to exp((n-1)w). The largest term
+controls the sum to within the factor n, and w is bounded. Also
+2asinh(sigma/2) is 1-Lipschitz for singular values sigma>=0;
+changing every link by at most delta changes ||D_U-D_(U_*)|| by
+at most C delta, by bounded incidence. Fix one sufficiently small
+constant delta. On the event B that all links are within delta of
+the prescribed U_* one has A_n(U)<=A_n(I) exp(-c nV), for large n.
+Since Q_b and G_b are <=1, this bounds W_b there as well. On the
+other hand the integral of W_b over the wall is >=A_n(I)exp(-C V
+log n). To see this restrict all links to n^(-2) of identity; this
+costs <=C V log n in negative log Haar mass. The same singular-value
+comparison controls the determinant there; the action and squared
+plaquette colors are O(V n^-4), ||J_n||<=n, and G_b>=exp(-C bV/n).
+
+Consequently the normalized trial law q=W_b/int W_b assigns B
+probability <=exp(-c' nV), while the TRUE diagonal law m_n gives
+m_n(B)>=exp(-C bV). The latter also holds conditional on arbitrary
+neighboring walls: even conditional on the temporal gauge links
+the entire part of the midpoint action that can vary is between
+0 and C bV, and B has Haar measure >=exp(-C_delta V). In particular
+
+       log int m_n^2/q >= log(m_n(B)^2/q(B)) >= c'' nV              (13)
+
+on the matched physical mesh, by conditional Cauchy-Schwarz.
+An exponentially inaccurate likelihood on a rare event can coexist
+with a large Rayleigh score; (13) specifically rules out a uniform
+ratio proof or a small reverse chi-square bound for this raw trial.
+
+There is a direct repair of this discrepancy using the actual time
+coupling, without sacrificing any successful Rayleigh bound. For a
+nonzero positive v=sqrt(q), normalize v_1=K_b v/||K_b v||. The
+weighted spectral covariance of lambda^n and lambda^2 is
+nonnegative, hence <v_1,rho v_1> >= <v,rho v> for unit v. Comparing
+the endpoint-dependent plaquettes in the positive one-step path
+integral gives K_b(x,z)/K_b(y,z) in [exp(-C bV),exp(C bV)] for all
+x,y,z. The same holds after integration against v. Therefore the
+normalized (v_1)^2 density and the actual thermal diagonal m_n
+both have logarithms of absolute value <=C bV relative to Haar
+(for m_n use the neighboring-wall conditional comparison above).
+In particular log int m_n^2/(v_1)^2 <=C bV = o(nV), compared with
+(13). A single true time step removes the demonstrated leading
+failure. The remaining physical score estimate still requires
+order-one control as V increases.
+
+9. A uniformly near-optimal positive trial from the true Wilson dynamics
+
+One can go beyond the one-step repair without assuming a separation
+between the two largest eigenvalues. For every normalized transfer
+rho=K_b^n/Tr K_b^n let p_*=||rho||. With v_r=K_b^r 1/||K_b^r 1||
+from the constant Haar trial and any integer r>=1, one has
+
+    exp[-n(2V+1) log(C(1+b)^(3/2))/(2r)] p_*
+            <= <v_r,rho v_r> <= p_*.                              (14)
+
+In particular r of order n V log(2+b)/eps prepares a vector whose
+thermal score is within a factor exp(-eps) of the best possible
+score on the matched growing box. This is a bound on the duration
+of the preparation, not on the cost of evaluating its integral.
+
+Proof. The leading unit Perron vector psi is positive and gauge
+invariant by the strictly positive finite-volume Wilson kernel.
+For any fixed values of all other links, psi as a function of one
+endpoint link q is a positive mixture of exp(H.q), |H|<=3b:
+use psi=K_b psi/lambda_0; four spatial half plaquettes and one
+temporal plaquette contain q. Thus its supremum in q is at most
+C(1+b)^(3/2) times its Haar integral by the cap estimate in section
+6. Tree-gauge the spatial wall by a fixed spanning tree. Product Haar
+integration of a gauge-invariant function reduces exactly to product
+Haar on the 2V+1 nontree links with tree links set to identity.
+Every such chord still obeys the same endpoint estimate, even after
+some other chords are integrated out. Iterating at an arbitrary
+fixed wall yields ||psi||_infty <= [C(1+b)^(3/2)]^(2V+1)||psi||_1.
+Since ||psi||_2=1, the squared vacuum overlap of the constant trial
+is therefore at least alpha=[C(1+b)^(3/2)]^(-(2V+1)).
+
+For the spectral probability of K_b/lambda_0 in the constant trial
+write Z(t)=int y^t dnu(y), 0<=y<=1. Then Z(0)=1 and Z(2r)>=alpha.
+Jensen's inequality under nu for the power 1+n/(2r) gives
+Z(2r+n)/Z(2r)>=Z(2r)^(n/(2r)). This ratio times p_* is exactly the
+Rayleigh score on the left of (14). No estimate of an energy gap
+enters the argument, including when eigenvalues cluster near one.
+The remaining absolute estimate is p_*>=exp(-0.025+eps) for the
+stated sufficient Rayleigh test with this preparation accuracy.
+The general inequalities p_*^2<=Tr rho^2<=p_* leave room for the
+original purity test to succeed at smaller p_*.
+
+10. Why exact single-wall data and the polynomial heat bound cannot suffice
+
+A comparison with a unique continuum-time vacuum makes the missing
+temporal input explicit. On each finite box use the EXACT true
+normalized thermal wall density m_n(x) of the unmodified Wilson
+transfer at the target period. Let O be an exchange-odd local
+gauge-invariant scalar with atomless law under m_n, for instance
+the difference of the real parts of two distinct plaquette holonomies
+exchanged by a coordinate permutation at their common origin.
+The atomless assertion follows by conditioning on a link in just
+one face: a Haar quaternion height has a density and the true wall
+law is absolutely continuous. Let u=F_O(O) where F_O is its CDF.
+Then u is uniform on [0,1] under m_n. The permutation sends u to
+1-u almost surely. Use the independent fair binary signs sigma_j
+of u (positive for bit 1), so that
+f=u-1/2=sum_(j>=1) 2^(-j-1) sigma_j. This is a bounded
+exchange-odd function of the same local observable.
+
+For any finite J and positive rates mu_j consider the following
+comparison kernel in the original wall Haar coordinates:
+
+ T(x,y)=sqrt(m_n(x)m_n(y)) product_(j=1)^J
+                       [1+exp(-a mu_j) sigma_j(x) sigma_j(y)].
+
+This is a positive path weight, a nonnegative self-adjoint trace-
+class operator, gauge invariant and invariant under the stated
+permutation. Its Walsh eigenvectors are sqrt(m_n) times the products
+of subsets of the signs, with eigenvalues exp(-a sum mu_j) over
+those subsets; the orthogonal complement is killed. In particular
+the vacuum is simple, has squared amplitude m_n, and the normalized
+diagonal of EVERY positive integer power is exactly m_n, since all
+squared signs are one. This agrees with the target Wilson diagonal
+at the chosen period. Wilson's own normalized diagonals at other
+periods need not equal m_n. The arbitrary-endpoint two-step midpoint
+law has density <=2^J m_n, since conditional on the J signs the
+remaining variables have their original m_n conditional law. Thus
+for J=floor(log_2 n) all the exponentially rare wall events in (7)
+and (9) retain their exponential suppression, up to a factor n.
+
+For any positive physical clock t the vacuum connected heat of f,
+using the vector f sqrt(m_n), is sum_(j=1)^J 4^(-j-1) exp(-t mu_j),
+by spectral expansion
+(use integer lattice times or functional calculus). Taking J->infty
+on the common infinite product of independent signs gives a
+strongly continuous semigroup: finite Walsh polynomials are dense
+and each evolves diagonally. In both choices below the only
+zero-energy states are constants. If mu_j=j the positive spectrum
+starts at one. If mu_j=2^(-j), its infimum is zero and the same
+probe obeys
+
+       c/(1+t)^2 <= G(t) <= C/(1+t)^2       (t>=0).               (15)
+
+For t>=2 split at k=ceil(log_2 t). The tail j>=k has total weight
+comparable to t^(-2) and its exponential factors are >=exp(-1).
+For j<k set d=k-j; the contributions are bounded by C t^(-2)
+4^d exp(-2^(d-1)), a summable series. Bounded t follows directly.
+The first choice also satisfies the polynomial upper bound.
+
+This gives two transfers with identical normalized single-wall
+data, unique vacua and the same t^(-2) upper estimate for a local
+reading. Their physical spectral edges are different. Neither is
+the Wilson transfer: the binary persistence factors replace its
+temporal plaquette interactions, and no claim of spacetime locality
+or continuum Yang-Mills existence is made for these comparisons.
+Thus even exact knowledge of the full wall law and the stated
+polynomial bound cannot logically decide the gap without further
+information about the true temporal dynamics.
+
+The original temporal coupling distinguishes these models by a direct
+local test. Let D be the fixed k spatial links used by O, with true
+thermal marginal m_D. At any one slice, given every other spatial
+and temporal link, the joint density on D lies between exp(-12bk)
+and exp(12bk) relative to Haar: at most 6k plaquettes can vary and
+each costs between zero and 2b. The same two inequalities hold for
+m_D. Hence the conditional density is >=exp(-24bk) m_D, uniformly
+in all data off D at this slice. In particular, in an actual
+period-n Wilson path the probability of a flip of ANY one of these
+balanced quantile signs between distinct slices is >=exp(-24bk)/2.
+Integrating the same conditional bound shows that the two-record
+joint law is at least exp(-24bk) times the product of its two
+marginals. This statement includes raw local
+high-frequency readings at any quantile index.
+
+Choose J=ceil(b^2) in the comparison (the rare-event factor 2^J
+still has log=o(V)). In its period-n path the probability of an
+adjacent flip at j=J is
+ (1-r)(1-r^(n-1))/(2(1+r^n)), r=exp(-a 2^(-J)),
+by the two-state transition matrix around a circle. This is
+o(exp(-24bk)) in the physical limit and violates the actual Wilson
+lower bound. The Wilson test thus detects precisely a temporal
+change even with the same full single-wall density. Its lower
+constant decays with the cutoff and concerns the unprepared local
+record. It supplies no uniform late-time heat loss for the
+interacting physical shear.
+
+Even the quantitative two-record product lower bound admits a
+gapless comparison. In fixed physical units choose
+J=ceil(sqrt(log(1/a))), eta=a/log(1/a), and add a rare full refresh
+by setting T_eta=(1-eta)T+eta P_0, where P_0 has kernel
+sqrt(m_n(x)m_n(y)). This preserves every normalized diagonal since
+every nonvacuum Walsh eigenvalue is multiplied by the same 1-eta.
+It shifts all positive finite energies by -log(1-eta)/a -> 0, so
+both distinct limiting edges and (15) survive. For EVERY split
+1<=d<n one has T_eta^d >= eta P_0 pointwise by expanding the
+commuting refresh and T. Since Tr T_eta^n<=2^J, the two full wall
+records in the period-n path have joint density at least
+
+                 eta^2 2^(-J) m_n(x)m_n(y).
+
+This is a^(2+o(1)) times the product. Whenever
+liminf b/log(1/a)>1/12 it exceeds exp(-24bk) times the product
+for every k>=1 at sufficiently fine mesh. Marginalization preserves
+the inequality on each fixed patch. Thus this comparison passes
+the two-record minorization just derived from Wilson, at every
+separation on the circle, while retaining the gapless edge. It
+does not have the Wilson conditional plaquette action. This
+isolates the limitation of the weakened temporal estimate itself.
+
+The polynomial upper bound actually holds on a dense class of
+local readings in the limiting comparison theory. Identify its sign
+space with u in [0,1]. For any centered g in H^1([0,1]) and any
+integer h>=0, every nonconstant Walsh eigenvector with energy
+strictly below 2^(-h) uses only signs of indices greater than h.
+Projection onto these tail signs is conditional expectation, given
+by the function of the remaining binary fraction v in [0,1]
+
+          g_h(v)=2^(-h) sum_(k=0)^(2^h-1) g((k+v)/2^h).
+
+Its mean is zero and ||g_h'||_2 <= 2^(-h)||g'||_2 by Jensen and
+change of variables. The interval Poincare inequality gives
+||g_h||_2^2 <= 4^(-h)||g'||_2^2/pi^2. For a threshold E<=1 choose
+h with E<2^(-h)<=2E (at E=1 use the ordinary interval bound).
+The vacuum-removed spectral distribution therefore satisfies
+mu_g((0,E])<=4 E^2 ||g'||_2^2/pi^2. For E>=1 this bound also
+follows from the full interval variance. Integrating against the
+Laplace kernel yields, for all t>=0,
+
+       G_g(t) <= C ||g'||_2^2/(1+t)^2.
+
+The normalized bound holds uniformly on the Sobolev unit ball.
+Centered smooth functions are dense in the vacuum-orthogonal space.
+For g(u)=u-1/2, (15) shows the rate is sharp. Hence even this
+dense-source version of polynomial decay, supplemented by the
+two-record lower bound, is consistent with zero spectral edge.

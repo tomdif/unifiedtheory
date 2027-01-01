@@ -1,0 +1,373 @@
+ANGULAR BANDS AND FULL-STAR VARIANCE FOR WILSON STATES
+18 November 2026. Finite-regulator estimates for the original SU(2) law.
+
+1. A mixed-degree estimate in the stationary physical norm
+
+Let X_t be the spatial slice under the stationary Wilson measure, pi its
+marginal, and M=exp(-aH) the reversible Markov transfer on gauge-invariant
+L2(pi). Fix a set S of links at slice zero, no two sharing an action face.
+Let G contain every spacetime link except these copies, and write
+J_S(F)=E Var(F(X_0)|G). This is the raw full-star variance on S. Its
+conditional law factors into spherical vMF measures on S^3 with fields
+of magnitudes h_e<=6 beta. The fields and their axes may be arbitrary
+functions of G. For a separated deletion class containing S the raw
+variance is at least J_S by conditioning. The argument also works in an
+ordinary finite Wilson time circle with two distinct time neighbours.
+
+A slice source F is in the mixed band on S with cutoffs D_e if, on each
+e in S, it has only Haar harmonic degrees 1,...,D_e (twice the spin).
+The coefficients can be entangled across all the marked variables and
+can depend arbitrarily on all other links on this slice. This is a linear
+subspace, allowing arbitrary sums of the permitted spin assignments.
+Independent left and right rotations preserve the subspaces on each link,
+so imposing physical gauge invariance is consistent. All norms below are
+in the ACTUAL Wilson measure, regardless of the size of the coefficients.
+
+There is an absolute constant C>1 such that, with
+ d_e=[C(1+6 beta/D_e)]^(-2D_e),  eta=product_(e in S) sqrt(1-d_e),
+
+ ||E[F|G]|| <= eta ||F||,       J_S(F)>= (1-eta^2)||F||^2,          (1)
+ ||M F|| <= eta ||F||,          ||P_[0,E] F||<=e^(aE) eta ||F||.   (2)
+
+Since E F is the constant component of E[F|G], the same upper bounds
+hold for the centered F_0=F-EF with ||F_0|| on the right. Indeed
+||E[F_0|G]||^2 <= eta^2 Var F-(1-eta^2)|EF|^2. The variance in (1)
+is unchanged by centering. Equality in the single-link approximation
+problem is discussed below.
+
+At fixed physical side N a, beta/log N -> c_G=11/(3 pi^2). A spatial
+contour with order N distinct active links has order N separated ones,
+by the bounded-degree plaquette conflict graph. Whenever D=max D_e=o(beta),
+(1)-(2) give eta<=exp[-N^(1-o(1))] on such a contour. This also admits
+D<=epsilon beta with small fixed epsilon: choose epsilon so that
+2 c_G epsilon log[C(1+6/epsilon)]<1. Then eta<=exp[-N^k] for some k>0
+eventually (multiplicative constants in the perimeter can be absorbed
+by decreasing k). The same proof uses any positive power N^s of active
+links with the right side of the choice of epsilon replaced by s.
+For a SINGLE active link in a band D=o(beta) the lower bound on J is
+already exp[-o(beta)] times the norm squared, much larger than a.
+In particular no normalized centered source of this form can itself
+lie in a fixed physical energy band on the fine tail. The centered
+two-wall inequality J<=<F,tanh(aH)F> follows by predicting from both
+adjacent spatial slices as in TwoWallLocalVarianceOnTheMatchedWilsonCircle.
+These conclusions concern a common set of active links of every term.
+
+2. One-link proof, including the cost of mixing different spins
+
+Fix the field axis at the identity. Write x=Re q. Its Haar density on
+[-1,1] is (2/pi)sqrt(1-x^2), its tilted measure is dmu_h=e^(h x)dq/z(h),
+and z(h) is comparable to e^h/(1+h)^(3/2). The latter follows directly
+by putting y=1-x in the radial integral and bounding above by the full
+Gamma integral and below by 0<=y<=(1+h)^(-1).
+
+Let V_D be the span of all harmonics of degrees 0,...,D and L_0 the Haar
+integral on V_D. The mixed band W_D is exactly ker L_0 in V_D. With the
+tilted inner product, its squared mean-functional norm satisfies exactly
+
+ ||Proj_(W_D) 1||_mu^2 = 1-1/||L_0||_(V_D,mu)^2.                   (3)
+
+Indeed the Riesz vector of L_0 spans the orthogonal complement in V_D
+and L_0(1)=1. Conjugation averaging preserves L_0, contracts the tilted
+norm and yields a polynomial p(x) of degree at most D. Thus it suffices
+to bound the Haar integral of these one-dimensional polynomials.
+
+Set d=min(1/2,D/(1+h)) and I=[1-d,1-d/2]. On I, the tilted measure
+dominates c e^(-D) times the uniform probability on I, since hd<=D
+and ((1+h)d)^(3/2)>=2^(-3/2). The normalized Legendre basis on I
+gives ||p||_(infty,I)<=(D+1)||p||_(L2,unif I): the squared sum of
+the pointwise basis bounds is sum_(n=0)^D(2n+1)=(D+1)^2.
+Chebyshev extrapolation to [-1,1] costs at most (C_0/d)^D by affine
+rescaling of I (apply the real inequality after taking a complex
+phase at a chosen evaluation point). Combining the two bounds gives
+
+ |L_0 p| <= [C(1+h/D)]^D ||p||_mu.
+
+Together with (3) this proves the local loss in (1). The factors multiply
+because in the conditional product law the mean is the tensor product
+of its one-site functionals; the norm of that functional is their
+product even on entangled coefficients. Integration proves (1).
+Since X_(-1) is G-measurable, conditioning down gives the first inequality
+in (2). The spectral theorem gives the second.
+
+For each fixed D the power 2D in the local loss cannot be improved.
+Use the mean-zero Haar polynomial p=1-(1-x)^D/L_0[(1-x)^D]. Its tilted
+second moment tends to one and its variance is O_D(h^(-2D)), by the same
+radial integral. Thus a bound of order h^(-2) for an arbitrary fixed
+mixture of different spins would give the wrong result for D>1.
+
+3. A uniform bound for any single irreducible spin
+
+For pure degree l>=1, put lambda_l=l(l+2), r_l(h)=I_(l+1)(h)/I_1(h)
+for h>0 and r_l(0)=0, with r_0=1. Write chi_l for the spin-l/2 character.
+The sharp squared mean norm is
+
+ q_l(h) = (l+1)^2 r_l(h)^2 /
+              sum_(k=0,2,...,2l) (k+1)r_k(h).                       (4)
+
+Indeed conjugation averaging projects onto the zonal character, preserving
+the mean; E chi_l=(l+1)r_l and chi_l^2=sum_(k=0,2,...,2l) chi_k.
+The standard character integral follows by integrating the sine character
+against exp(h cos(theta))sin(theta)^2 dtheta. The formula applies for
+complex coefficients and any axis. Uniformly in l,h,
+
+ 1-q_l(h) >= c min(1, lambda_l^2/(1+h)^2).                         (5)
+
+For h<=1 the tilted density and its inverse are bounded relative to Haar.
+Since Haar means vanish in every such degree, conditional variance is at
+least e^(-4) times tilted second moment. Suppose now h>=1. The radial
+density is proportional to sin(theta)^2 exp[-h(1-cos(theta))]; it gives
+E theta^2<=C/h by the quadratic lower bound on 1-cos(theta) for
+0<=theta<=pi and the preceding normalization estimate. The normalized
+zonal character is Z_l=(l+1)^(-1)sum_(k=-l,-l+2,...,l)cos(k theta).
+Since the mean of k^2 is lambda_l/3, r_l=E Z_l>=1-lambda_l E theta^2/6.
+In particular r_k>=1/2 for k+1<=c_0 sqrt(h), with small fixed c_0.
+
+Fix A large. For 1<=l<=A sqrt(h) set u=1/(8A sqrt(h)). Each of [u,2u]
+and [3u,4u] has radial probability >=c_A>0. On their span the character
+derivative satisfies -Z_l'>=c lambda_l theta, since |k theta|<=1/2.
+The two character ranges are separated by c_A lambda_l/h. The independent
+copy variance identity gives Var Z_l >= c_A lambda_l^2/h^2. Since
+E Z_l^2<=1 this proves (5) on that range.
+
+If l>=A sqrt(h), the denominator in (4) is >=c(1+h) by the preceding
+lower bound for all the even k<=c_0 sqrt(h) (the k=0 term suffices for
+bounded h). The consecutive Bessel ratios obey
+I_(k+1)(h)/I_k(h)<=exp[-asinh((k+1/2)/h)] for k>=1. This follows from
+the ratio equation r'=1-r^2-(2k+1)r/h: its increasing positive nullcline
+bounds the solution from above, starting at zero. Multiplication yields
+r_l<=exp[-c l^2/(h+l)] using asinh(t)>=c t/(1+t). Consequently
+
+ q_l(h)<= C (l+1)^2/(1+h) exp[-c l^2/(h+l)].                       (6)
+
+When l<=h the right side is bounded by C(1+l/sqrt(h))^2 exp[-c l^2/h].
+When l>=h it is bounded by C(l+1)^2 exp[-c l]. Choosing A large makes
+both <=1/2 in the stated range. This completes (5). At each fixed l the
+sharp asymptotic is 1-q_l(h)~lambda_l^2/(6 h^2), by expanding
+Z_l=1-lambda_l theta^2/6+O_l(theta^4): h theta^2 tends in moments to
+chi-square with three degrees of freedom and variance six.
+
+In (1)-(2) one may therefore replace d_e by
+c min(1,lambda_(l_e)^2/(1+6 beta)^2) for specified pure degrees l_e,
+with NO bound on the spins. For a single l>>sqrt(1+beta), the exact
+factor sup_(h<=6beta) sqrt(q_l(h)) tends to zero: for h>=1 use (6),
+splitting h>=l and h<l; for h<1 the Bessel ratio bound and the k=0
+denominator suffice. The earlier SignedReplicaGaugeEliminationAndAdjoint-
+Response, section 4, proves the pure degree-two tensorization. Equations
+(3)-(6) address mixing of different degrees and the unbounded-spin range.
+
+4. Arbitrary odd angular functions
+
+Drop the upper degree cutoff and instead require F(...,-q_e,...)=-F
+for each marked edge. Keeping x=Re(n^*q), the projection of the constant
+unit vector in L2(mu_h) onto odd functions is exactly tanh(h x). This
+follows by minimizing on the two-point fibers {q,-q} with weights e^(h x)
+and e^(-h x). Its squared orthogonal loss is
+
+ d_odd(h)=E_mu sech^2(h x)=L_0[sech(h x)]/z(h)
+                 comparable to sqrt(1+h) exp(-h).                   (7)
+
+The symmetric Haar density at x=0 is positive and bounded, so its
+sech integral is comparable to (1+h)^(-1). Tensorization and (1)-(2)
+now give eta<=exp[-c |S| sqrt(1+beta) exp(-6 beta)] uniformly in
+all upper angular frequencies and all outside coefficients. If a
+physical three-dimensional slice supplies order N^3 such separated
+active links then eta<=exp[-N^(3-6c_G-o(1))], where 3-6c_G>0.
+The condition concerns the parity of the cut FUNCTION at every marked
+link in L2(pi); it is different from measuring center-translation
+operators on the Haar-space Perron wavefunction. Gauge invariance is
+compatible with such parities, for instance on closed mod-two networks.
+
+Dropping both the upper cutoff and the parity requirement has a much
+higher local cost. For ALL zero-Haar-mean functions the exact squared
+loss is 1/z(h)^2, by the Riesz vector z(h)e^(-hx) for L_0 in L2(mu_h).
+Thus even a zero Haar mean can coexist with a tilted mean arbitrarily
+close to the whole norm. This is a sharp one-link conditional statement.
+
+5. Matched circles and physical time
+
+In a matched circle of 2L ticks, a paired-cut function u(X_0,X_L) can
+mix both cuts arbitrarily. Apply (1) to any marked separated variables
+from either or both cuts, L>=3. The original conditional product holds
+with the other arc intact and the norm is the true two-boundary norm;
+in particular the conditional prediction from (X_1,X_(L+1)) has the
+same upper bound. For ordinary cut sources F,G on a circle with both
+arcs between their cuts at least two ticks, their two sets of missing
+variables have no common action face. Conditional means then factor,
+and Cauchy-Schwarz yields |E[conj(F_0)G_0]|<=eta_F eta_G ||F_0|| ||G_0||.
+Here each subscript 0 denotes centering in this same finite circle;
+conditional second moments integrate in the original law. The same
+argument applies to functions on two distinct paired cuts when all
+the involved missing variables at different cuts share no action face.
+
+Total transfer for a mixed-band source usually produces constants and
+other spins on the former active links. Therefore the one-tick estimate
+does not iterate on that subspace. Formula (2) suppresses the overlap
+of rich families of raw physical sources with every bounded-energy state
+relative to their original norms. It does not control the denominator
+after positive heat and does not give a lower bound on J for every
+normalized centered low-energy state. The four-dimensional mass gap
+remains open in this analysis.
+
+6. All translates and side lengths of macroscopic rectangle sources
+
+Fix 0<d<1/4 and a three-dimensional spatial torus of side N. Take ALL
+axis-aligned rectangle contours with each side length between dN and
+(1/2-d)N, all three coordinate planes and all fine-grid translates.
+Keep each unoriented contour once. Their number K is at most 3N^5.
+For each contour R allow an arbitrary complex square-integrable class
+function of its holonomy, centered in the original Wilson law; call it
+f_R. These functions can vary with R and the mesh. Then, uniformly
+over the entire linear sum of these observable spaces, the equal-time
+norm satisfies
+
+ (1-K t_N) sum_R ||f_R||^2 <= ||sum_R f_R||^2
+                          <= (1+K t_N) sum_R ||f_R||^2,
+ t_N <= C exp[-c_d N/(1+beta)]                                      (8)
+
+on the fine tail. These are genuine Wilson norms on the given time
+circle or in the stationary ensemble. In particular no cancellation
+among arbitrary fine translates, side lengths, momenta or angular
+representations at any cutoff can spoil this lower frame estimate.
+
+To see the separation, two coplanar distinct rectangles must have
+different unordered boundary coordinates in at least one axis. The two
+coordinates and the strictly shorter-than-half-period convention uniquely
+specify the interval in each axis. Take a boundary coordinate unique to
+the first rectangle in the differing axis. Its whole corresponding side
+contains no link of the second rectangle. The second rectangle likewise
+has a private side. Rectangles in different parallel planes share no
+edges; in different orientations each has sides in a direction absent
+from the other. In every case each private side has at least dN links.
+All links along one such side are action-separated since they are
+collinear. Even links intersecting the other contour at a vertex remain
+absent from its word. This argument needs only one private side when
+comparing sources at the same cut.
+
+On any single contour with m such private links, condition on their
+full spacetime complement. Given that complement the full holonomy has
+density within delta_m=C exp[-c m/(1+beta)] of one relative to Haar
+for m>=C'(1+beta). Indeed for each nonzero degree l the product of the
+conditional vMF matrices and frozen factors has norm at most
+exp[-c l m/(1+beta)] by the Bessel ratio bound in section 3; inverse
+links have the same estimate. Fourier inversion in sup norm costs
+sum_(l>=1) (l+1)^2 exp[-c l m/(1+beta)]. Averaging gives the same
+bounds for the unconditional holonomy density. Subtracting the Haar
+mean first, the conditional mean of the actual centered f_R is bounded
+in absolute value by
+ 2 delta_m ||f_R||_Wilson/(sqrt(1-delta_m)).
+Indeed both mean corrections are bounded by delta_m times the Haar
+norm of the Haar-centered function. The infimum over constant shifts
+and the unconditional lower density control that norm by the true
+standard deviation. Thus any other rectangle whose links are in the
+complement has |<f_R,f_S>|<=t_N ||f_R|| ||f_S||, for S distinct
+from R. Summing these bounds using 2xy<=x^2+y^2 proves (8).
+
+In the stationary ensemble the preceding slice is available in each
+retained complement, so ||M f_R||<=t_N ||f_R||. For F=sum_R f_R,
+
+  ||P_[0,E] F||^2/||F||^2 <= exp(2aE) K t_N^2/(1-K t_N).          (9)
+
+The same squared bound holds for the fraction of the positive thermal
+energy-difference measure of F below E on a matched circle of T>=4
+ticks. To see this without taking a ground-state limit, insert any two
+rectangle sources at separation two. Their respective private edges
+have no common action face across either arc. Condition on the combined
+complement; the two holonomies are then conditionally independent and
+each complete conditional centered mean costs its own t_N in true norm.
+Consequently E[conj(F(X_0))F(X_2)]<=K t_N^2 sum_R ||f_R||^2. In the
+physical transfer expansion this is the integral of exp(-2a omega)
+against the positive measure with weights
+exp(-Ta E_i)|F_ji|^2/Z at omega=E_j-E_i, up to the equivalent sign
+convention obtained by cyclically ordering the two conjugate sources.
+For complex F use the order with F acting on the initial index i;
+the other order obeys the same inequality. The total mass is ||F||^2.
+Markov's bound and (8) give (9) on the same circle. Singular L2 class
+functions follow by approximation in the actual equal-time norm; the
+density comparison and path Cauchy-Schwarz give continuity of the Grams.
+
+For beta=O(log N), (9) tends to zero even for a sufficiently small
+constant multiple of N/[a(1+beta)] as E. Unlike a statement on one
+aligned coarse grid, (8) permits all overlapping fine translates and
+physical side lengths simultaneously. It covers the linear span; joint
+nonlinear functions of several contours could exploit shared interiors.
+The ratio in (9) uses the equal-time norm. This still leaves open the
+energy distribution of a source after separate positive-time
+normalization.
+
+7. The raw six-color and hard-pin variances on that entire space
+
+Take the even torus and color spatial links by their orientation and the
+parity of the sum of their two transverse base coordinates. The full-star
+variance J_c refreshes this whole color at the indicated time. Let k_R
+be the number of colors occurring along R. Every straight side is
+monochromatic, and the two orientations differ. Thus k_R is 2, 3 or 4.
+Put A_c={R: c occurs on R}. Uniformly for all the functions in (8),
+
+ J_c(F)=[1+O(K t_N)] sum_(R in A_c) ||f_R||^2.                    (10)
+
+Indeed the inactive terms are exactly measured by the retained links.
+For each active term conditioning on the full complement of one whole
+c-colored side gives a predictor of norm <=t_N||f_R|| as in section 6.
+The predictor from the full-star record has no larger norm. Summing
+costs at most K t_N^2 times the sum of squared norms for the squared
+predictor norm. The unconditioned norm squared of the active sum is
+within the factor 1+O(K t_N) of the same sum by (8). Subtract squared
+predictor norm to obtain (10), including arbitrary cancellations.
+Consequently, for any F of nonzero variance in this linear space,
+
+ (sum_c J_c(F))/(6 ||F||^2)
+   = [sum_R (k_R/6) ||f_R||^2 / sum_R ||f_R||^2] + O(K t_N).       (11)
+
+This supplies an order-one refresh fraction, between 1/3 and 2/3 up to
+the displayed error, for all fine translations, all side lengths and
+arbitrary angular profiles of these physical-scale contours.
+
+There is also a hard-pin version in the actual stationary path measure.
+Use the record Xi'_c of OneTickWilsonScreeningWithSparseObservedSpins:
+it retains all off-class paths and both endpoints of every failed bond.
+The mask depends only on the off-class paths. On the original matched
+schedule and its time covers, (10)-(11) still hold with J_c replaced
+by I'_c=E Var(F|Xi'_c), allowing enlarged constants in t_N.
+
+For clarity, take one active side of m>=dN links. Let H be the record of
+all spacetime links except their time-zero copies. At fixed H these m
+links are an original Wilson conditional product and all pin flags are
+known. At least m/2 of those links being pinned entails at least m/2
+distinct failed (link,time-bond) tests among the two adjoining ticks.
+Each test forces a fixed positive sum of at most nine original face
+prices, by section 3 of ExponentialTemporalScreeningOfAConditionedWilsonLink.
+For any list of such tests every face is charged boundedly often. The
+original rectangular strict-cell estimate in section 1 of
+FrustratedHiddenStaplesInPhysicalEnergyBands gives E exp(alpha beta
+sum of the listed prices)<=exp(C times the list length) with fixed
+positive alpha. One can also charge all the O(m) possible faces here
+at once. Exponential Markov gives P(B)<=exp(-c beta m+Cm) for the
+event B of at least m/2 pins. This estimate is uniform in time covers
+and passes to the local stationary law. It uses the matched strict-cell
+schedule; an arbitrary fixed exterior need not have this property.
+
+To handle possibly singular source weights, condition first on H before
+reading their pinned values. The holonomy of R has uniform Haar density
+error delta_m even on the H-measurable event B. Its original mean and
+norm are fixed numbers. Thus
+ E[1_B |f_R|^2] <= C P(B) ||f_R||^2,
+using the unconditional two-sided density comparison also for the
+original centered angular function. Add the indicated pinned values
+to H to obtain H', which contains Xi'_c. On B^c there remain at least
+m/2 conditionally independent free links. Their product again gives
+a conditional Haar density error delta_(floor(m/2)), irrespective of
+the pinned values. The cost of replacing the Haar center by the true
+center is <=C delta_m ||f_R||. On B itself conditional Jensen bounds
+the square of the H' predictor by the preceding weighted second moment.
+Therefore ||E[f_R|Xi'_c]||<=C [delta_(floor(m/2))+P(B)^(1/2)]||f_R||.
+This is still of the stated form t_N. Inactive terms are measured by
+Xi'_c, so the proof of (10) applies. The same conclusion holds for any
+record between the off-class spatial cut data and H' for every tested
+active side, including the record revealing only weak class links on
+the slice. No source-weighted independence assumption was needed.
+
+Together (9)-(11) identify actual Wilson source families on which the
+raw variance is extensive relative to their true norm and whose bounded
+physical-energy fraction is correspondingly small. Recovering such a
+fraction for a normalized positive-time state would require a different
+estimate: its bare rectangle representatives can have diverging norm.

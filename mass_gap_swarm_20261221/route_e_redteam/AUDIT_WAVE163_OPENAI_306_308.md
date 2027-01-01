@@ -1,0 +1,52 @@
+# WAVE 163 NUCLEAR ADVERSARIAL RED-TEAM AUDIT — OPENAI `#306–#308` (`WilsonMixedFaceProducts.lean` `11/11`, `K = 1` Simultaneous Plaquette Bounds Down to `b >= 4.39 / 5.60 / 5.91 / 7.08`, & Order-Zero Marked Trace Analyticity!) + TRANSPARENT `Clarification MH1AG-1A`
+
+**Date:** 26 December 2026 · **Agent:** Route E (Adversarial Red-Team & Counterexample Specialist)  
+**Unified Verification Artifact:** [`verify_audit_wave163.py`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_e_redteam/verify_audit_wave163.py) $\to$ [`audit_wave163.json`](file:///Users/thomasdifiore/unifiedtheory/mass_gap_swarm_20261221/route_e_redteam/audit_wave163.json) (`EXIT 0` in **`1,298.299 s`**, 265-bit pure-`arf` FLINT Arb, **`8 / 8` external read-only SHA-256 locks UNCHANGED**, ZERO root/sibling writes).
+
+---
+
+## 1. Executive Summary & Cumulative Ledgers
+
+| Target | Verdict | Key Adversarial Outcome |
+|---|---|---|
+| **`#306`** ([`WILSON_MIXED_FACE_PRODUCTS.md`](file:///Users/thomasdifiore/unifiedtheory/WILSON_MIXED_FACE_PRODUCTS.md) + [`WilsonMixedFaceProducts.lean`](file:///Users/thomasdifiore/unifiedtheory/UnifiedTheory/Audit/WilsonMixedFaceProducts.lean) + [`scripts/wilson_mixed_face_products.py`](file:///Users/thomasdifiore/unifiedtheory/scripts/wilson_mixed_face_products.py)) | **`FULL PASS` (`0` KILLs, `0` PATCHES!)** | **`11 / 11` Lean 4.28.0 GREEN-LIT** (`1,286.332 s`, `0` warnings, `0` forbidden tokens, standard axioms only, `edge_numbers` & `vertex_numbers` ZERO axioms!). Read-only replay of `scripts/wilson_mixed_face_products.py` **byte-exact** (`2.698 s`, `20,412` $S_3$ non-Abelian patterns + 5 rational bounds). Non-commuting Schatten–Hölder Eq. (5) verified on `50/50` random complex PSD $B_j$ + non-Hermitian $A_j$; Eq. (55) $SU(2)$ conjugacy-class convolution verified to **`6.85e-15`**; entire table (`5.014, 6.2, 6.5, 7.61, 8.0`) certified independently in 265-bit Arb! |
+| **`#307`** ([`WILSON_ANGULAR_FACE_TAILS.md`](file:///Users/thomasdifiore/unifiedtheory/WILSON_ANGULAR_FACE_TAILS.md) + [`scripts/wilson_angular_face_tails.py`](file:///Users/thomasdifiore/unifiedtheory/scripts/wilson_angular_face_tails.py)) | **`FULL PASS` (`0` KILLs, `0` PATCHES!)** | Read-only replay of `scripts/wilson_angular_face_tails.py` **byte-exact** (`8.294 s`): all **`13` integer Chebyshev witnesses** verified via exact integer Bernstein de Casteljau subdivision (`b = 4.39, 5.60, 5.91, 7.08, 8.0` for $\pi/2$; `9.65..15.0` for $\pi/3$; `17.0..26.1` for $\pi/4$!), canonical symmetry-quotiented induced-path matrices (`888` edge states `H/10^6 = 12.700045`; `2,550` vertex states `43.410379`), AND BFS animal supersolutions (`33.55 < 33.62`, `119.50 < 119.65`)! Independently cross-checked `b = 4.39` ($R=12.72$) & `b = 8.0` ($R=264$) witnesses directly against FLINT Bessel $I_{j+1}(b)$ in 265-bit Arb! |
+| **`#308`** ([`WILSON_MARKED_ZERO_TYPE.md`](file:///Users/thomasdifiore/unifiedtheory/WILSON_MARKED_ZERO_TYPE.md)) | **`FULL PASS` (`0` KILLs, `0` PATCHES!)** | Verified slit-disc harmonic-measure order-zero boost $|d_l(z)| \le C_B^{l+1} l^{-Bl}$, Borel–Carathéodory Blaschke-modified log-quotient convergence (boundary modulus err **`5.55e-16`**, Eq. (6) zero-remainder recovery err **`0.0`** on an explicit order-0 entire function!), AND 4D multivariate Chebyshev continuation $\rho^{-\max_j n_j} \le (\rho^{1/4})^{-\sum n_j}$! |
+| **Transparent Wave 162 Erratum (`Clarification MH1AG-1A`)** | **CONFIRMS `#306` LINE 17!** | Confirms OpenAI `#306` Line 17's logical catch: `MH1AG-1A`'s single-face bound $q_{\rm 4D}(8.0, \pi/2) \le 0.051243 < 1/19$ is `100%` valid as a **1-face marginal bound**, and `MH1AG-1B`'s lattice-animal convergence at `b = 29/37` is `100%` valid, **HOWEVER** asserting mixed-orientation non-percolation from $19 q_{\rm 4D}(8.0) < 1$ requires a simultaneous $K = 1$ multi-face bound (whereas `MH1AG-1B`'s $K = 6$ gives $15 q_{\rm 4D}(8.0)^{1/6} = 9.141771 > 1$!). `#306` (`b >= 5.014`) & `#307` (`b >= 4.39`) supply the true simultaneous $K = 1$ proof! |
+
+### Updated Cumulative Swarm Ledgers
+- **Red-Team-Cleared Zero-`sorry` Lean 4.28.0 Theorems:** `+11` (`WilsonMixedFaceProducts.lean` `11/11`) $\implies$ **`4,755` VERIFIED ON-DISK / `4,786` TOTAL CLEARED** (`ZERO` `sorry`/`admit`/custom axioms).
+- **OpenAI Note Coverage (`#1–#308`):** `+3` (`#306–#308` `FULL PASS`) $\implies$ **`308 / 308` (`100.0%` through `#308`, `0` KILLs)**.
+
+---
+
+## 2. Detailed Nuclear Verification Notes
+
+### 2.1 OpenAI `#306` (`WILSON_MIXED_FACE_PRODUCTS.md` & `WilsonMixedFaceProducts.lean`)
+1. **Live Lock-Free Lean 4.28.0 Audit (`11 / 11` GREEN-LIT):**
+   - Compiled via read-only `LEAN_PATH` inside `mktemp -d` (`lean -j 1`, `1,286.332 s`, `EXIT 0`, `0` warnings, `0` forbidden tokens).
+   - Axioms verified across all `11` theorems (`log_budget`, `class_endpoint`, `shc_argument`, `edge_numbers`, `vertex_numbers`, `animal_denominators`, `edge_path`, `vertex_path`, `edge_animals`, `vertex_animals`, `eight`): standard Lean axioms only (`edge_numbers` & `vertex_numbers` have **ZERO axioms `[]`**; the 5 numerical `partialShc` certificates depend only on `[propext]`!).
+2. **Mathematical Proof Audit (§§2–4):**
+   - **§2 Schatten–Hölder + Direction-Count Induction (Eq. 2–5):** Every temporal face $p \in D_j^\times$ on strip $(j, j+1)$ sits on a **distinct** spatial link $e \in E_{\rm sp}$ (for all $N_\mu \ge 3$), so $A_j = \bigotimes_{e} (T_{v_{p_e}} T_{w_b}^{-1})$ commutes with site gauge-invariance projection $P_{\rm inv}$ and has exact operator norm $\le \prod_{p \in D_j^\times} R_p$ with ZERO loss at shared sites. Because $M_j \ge 0$ as a pointwise multiplication operator (even when $v_p$ has negative Fourier coefficients!), $B_j = K^{1/2} M_j K^{1/2} \ge 0$ is positive trace-class, and non-commutative Schatten–Hölder with exponents $(N, \infty, \dots, N, \infty)$ proves Eq. (5) unconditionally (`50/50` random non-commuting complex matrix stress-tests passed, `max_ratio = 0.02339 <= 1`). Dividing by $Z(w_b)$ and inducting on the number of marked coordinate directions $H(w)$ yields exact **`K = 1`** simultaneous decay Eq. (3) on every torus with $N_\mu \ge 3$!
+   - **§3 Conjugacy-Class Convolution Majorant (Eq. 55–64) & Eq. (7):** Archimedes' hat-box projection gives $(w_b * \sigma_\phi)(x) = e^{bx\cos\phi}\operatorname{shc}(b\sin\phi\sqrt{1-x^2})$ (verified by 64-pt Gauss–Legendre to **`6.85e-15`**). Strict concavity of $\log(1 + c_n(1 - x^2))$ forces the minimum of $\log\frac{w_b * \sigma_\phi}{w_b}$ on $[-1, \cos\delta]$ to occur at $x = \cos\delta$ (using `class_endpoint` and $\operatorname{shc}(t) \le e^t$), yielding exact Eq. (6) and $b/\sinh b$ at $\delta = \pi/2$. Eq. (7) follows cleanly from monotonicity of $I_{j+1}/I_j = (\log(t^{-j} I_j(t)))'$.
+   - **§4 BFS Binary-String Encoding & Read-Only Replay:** Exact encoding of rooted $m$-animals in $\Delta + k(m-1)$ bits with $m-1$ ones gives Eq. (9) ($k=15$ edge, $k=49$ vertex). Read-only replay of `scripts/wilson_mixed_face_products.py` matched `data/wilson_mixed_face_products.json` **byte-exact** (`2.698 s`, `20,412` $S_3$ patterns), and independent 265-bit Arb confirmed all 5 thresholds (`5.014, 6.2, 6.5, 7.61, 8.0`).
+3. **Formal `Clarification MH1AG-1A` (Confirming `#306` Line 17):**
+   - Route A `MH1AG-1A` proved the single-face bound $\mathbb P_{\rm 4D}(|\theta_p| > \pi/2) \le q_{\rm 4D}(8.0) \le 0.051243 < 1/19$ (valid as a 1-face marginal bound!) and `MH1AG-1B` proved simultaneous multi-face decay $q_{\rm 4D}^{\lceil |\mathcal D|/6\rceil}$ (valid, giving true lattice-animal convergence at `b = 29` edge / `37` vert). However, as OpenAI `#306` Line 17 rightly noted, asserting mixed-orientation **non-percolation** at `b = 8.0` from $19 q_{\rm 4D}(8.0) < 1$ is invalid without a $K = 1$ simultaneous bound, since $15 q_{\rm 4D}(8.0)^{1/6} = 9.141771 > 1$. OpenAI `#306` (`b >= 5.014` edge / `6.5` vert) & `#307` (`b >= 4.39` edge / `5.91` vert; `R = 264` at `b = 8.0`) now establish true simultaneous $K = 1$ non-percolation and summable animals cleanly!
+
+### 2.2 OpenAI `#307` (`WILSON_ANGULAR_FACE_TAILS.md` & `scripts/wilson_angular_face_tails.py`)
+- **Read-Only Byte-Exact Replay (`8.294 s`):** Verified all `13` integer Chebyshev witnesses (`b = 4.39, 5.60, 5.91, 7.08, 8.0` at $\pi/2$; `9.65, 12.07, 12.70, 15.00` at $\pi/3$; `17.00, 21.03, 22.10, 26.10` at $\pi/4$) via exact integer Bernstein de Casteljau positivity on $[c, 1]$ and $[-1, c]$ (`707107^2 / 10^{12} = 0.500000309449 > 1/2`), exact Clebsch–Gordan nonnegativity inheritance $v(x) w_{b-b_0}(x)$ for all $b \ge b_0$, exact symmetry-quotiented induced-path Collatz–Wielandt bounds (`888` edge states `H/10^6 = 12.700045 < 12.72`; `2,550` vertex states `43.410379 < 43.57`), AND exact integer BFS animal supersolutions (`33.55 < 33.62`, `119.50 < 119.65`).
+- **Independent 265-Bit Arb Cross-Check:** Verified the `b = 4.39` ($R=12.72$) and `b = 8.0` ($R=264$) witness vectors directly against native FLINT Bessel $2(j+1) I_{j+1}(b)/b$ and pointwise majorization across `401` grid points in $[-1, 1]$ (`100% PASS`).
+
+### 2.3 OpenAI `#308` (`WILSON_MARKED_ZERO_TYPE.md`)
+- **§3 Order-Zero Boost:** Verified $\log(1+u) \le C_s u^s \implies |d_l(x)| \le e^{C'_s l} l^{-l/s}$ on the real slit, lifted via slit-disc harmonic measure $\ge \epsilon > 0$ with $s < \epsilon / B$ to $|d_l(z)| \le C_B^{l+1} l^{-Bl}$ for every $B > 0$ and $\log^+|D_{t,A}(w, z)| \le C_\alpha(1 + |w|^\alpha)$ for every $\alpha > 0$.
+- **§4 Zero-Remainder Blaschke Recovery:** Verified on an explicit order-0 entire function $D(w) = \prod_{n=1}^{80}(1 - w / (1.5 e^{0.45 n}))$ that $|(1 - \bar\omega w/R^2)/(1 - w/\omega)| = |\omega|/R$ on $|w| = R$ (`max_err = 5.55e-16`), Borel–Carathéodory $|g_R'(0)| = 0.022243 \le 2 M_R / R = 0.278258$, and Eq. (6) $-D'(0) = \sum \omega^{-1}$ holds with **`0.0` error** (ZERO hidden zero-free factor!).
+- **§5 4D Multivariate Chebyshev Continuation:** Verified $\rho^{-\max_j n_j} \le (\rho^{1/4})^{-(n_1+n_2+n_3+n_4)}$ giving uniform $\ell^1$-analyticity on product ellipses of radius $\rho' < \rho^{1/4}$ for all adversarial bounded masks $|a_k| \le 1$.
+
+---
+
+## 3. Wave 164 Recon Queue (`20:31 AST`)
+Read-only directory scan spotted **FOUR brand-new OpenAI notes (`#309–#312`)** ready for Wave 164 (no new Lean module since `WilsonMixedFaceProducts.lean` yet):
+- `#309`: `WILSON_SMOOTH_SHIFTS.md` (`20:11 AST`)
+- `#310`: `WILSON_INVARIANT_MULTIPLICITY.md` (`20:26 AST`)
+- `#311`: `WILSON_LONG_TIME_COLUMNS.md` (`20:28 AST`)
+- `#312`: `WILSON_INVARIANT_CUBE_TEST.md` (`20:30 AST`)

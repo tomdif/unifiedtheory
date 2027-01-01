@@ -1,0 +1,278 @@
+FLAT WILSON QUOTIENT GEOMETRY AND THE DRESSED GAUSSIAN VACUUM
+2026-11-16. Analytical derivation with independent finite checks.
+Not Lean formalized. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Results and precise scope
+The canonical Gaussian connection from DressedVacuumResolventMetric.txt
+can now be compared with the quotient metric obtained from the EXACT
+Hessian of the Wilson temporal action. Along commuting flat backgrounds
+their difference rotates transverse modes without changing the Gaussian
+vacuum. The earlier three-direction vacuum derivative and resolvent are
+therefore also those for this geometrically defined normal connection.
+
+The local product-Haar coordinate density at a flat field satisfies
+
+ J(B,0)/J(I,0) = product_(k!=0) lambda_alpha(k)/lambda_0(k)
+              >= exp(-23|alpha|^2),                         (1)
+
+uniformly in n>=2, |alpha_mu|<=pi/2. An apparently growing factor in
+the anchored gauge-orbit volume cancels EXACTLY against the volume of
+the constant-mode quotient metric. No small charged gauge eigenvalue
+is discarded, and no division by a changing global stabilizer is used.
+
+At the central background the first Gaussian derivatives in all nine
+constant directions have resolvent
+
+ R9_n(0) = R3_n(0) tensor I_color
+         = [n log(n)/(6pi^2)+O(n)] I_9.                       (2)
+
+This is a first-derivative identity at the center, not a bound for a
+complete noncommuting family. Equation (1) is at hard field A=0, not a
+bound on the interacting conditional vacuum law at finite hard field.
+The finite-beta logarithm of the transfer operator is NOT asserted to
+equal a quotient Laplacian. Nonlinear measure, kinetic, interaction and
+same-vacuum remainder estimates are still needed for a physical gap.
+
+2. A smooth anchored quotient and the temporal Hessian
+Take the periodic spatial lattice with N=n^3 sites and 3N oriented links.
+Its link manifold M=(SU2)^(3N) has the product unit-S3 metric. In quaternion
+coordinates, [u,v]=2u cross v and exp(u)=cos|u|+sin|u| u/|u|.
+Use right fluctuations U_e exp(t A_e), so A=U^{-1} dot U is a
+LEFT-trivialized tangent. Gauge action is g_source U_e g_target^{-1}.
+
+Choose one root and let G_* consist of gauges with g_root=1. This action
+is free: a gauge fixing every link and equal to1 at the root is1 at each
+successive neighbor. Thus M/G_* is a smooth Riemannian quotient of
+dimension6N+3. The residual global SU2 symmetry is retained. Physical
+states must still be invariant under it; it has not been gauge fixed.
+
+Let D_U xi=Ad(U_e^{-1})xi_source-xi_target and D_* be its restriction to
+root-zero xi. Define G_*=D_*^T D_* and
+ P_*=I-D_* G_*^{-1} D_*^T.
+G_* is strictly positive without a spectral cutoff.
+
+The temporal plaquette action is
+ tau(U,V,g)=sum_e [1-Re(g_source V_e g_target^{-1} U_e^{-1})].
+With V_e=U_e exp(t S_e) and g_x=exp(t xi_x), its exact second derivative
+at t=0 is sum_e |S_e+(D_U xi)_e|^2. Minimizing over root-zero xi gives
+
+              min_xi tau''(0)=<S,P_* S>.                    (3)
+
+This identifies the quotient metric from the original temporal action.
+It does not identify the full transfer logarithm at finite beta. In
+particular the usual weak-coupling electric coefficient is only its
+leading normalization, not an exact finite-beta operator equality.
+
+3. Hard normal space and constant coordinates
+Set B_mu=exp(alpha_mu e3/n). Write
+ O_mu=Ad(B_mu^{-1}), D_B(k)_mu=O_mu-exp(2pi i k_mu/n) I_3.
+At k!=0 these maps have rank3 throughout the residual holonomy cell.
+Their transverse complements form the real hard space E_B of dimension
+6(N-1). Every field momentum-zero coordinate remains outside E_B.
+
+The constant-field injection Z:R^9 -> R^(9N) repeats a link triple at
+every site. E_B is perpendicular to both D_* and Z. It is consequently
+the normal space to the nine-dimensional constant-field submanifold
+in the anchored quotient, at B. Its orthogonal projector P_H obeys
+P_H P_*=P_H. The columns [D_*,Z,Q_H], where Q_H is any orthonormal hard
+frame, form a square invertible matrix. Indeed a rooted gauge direction
+which is constant as a link field has no nonzero Fourier gauge modes;
+its gauge parameter must be constant and hence zero by the root condition.
+
+A commuting path alpha(t) has tangent T_mu=dot(alpha_mu)e3/n. It is
+horizontal, and its metric is exactly
+
+                      ||T||^2=n |dot alpha|^2.               (4)
+
+4. The actual metric normal connection on the flat stratum
+For the product bi-invariant SU2 metric, left-trivialized vector fields
+along a path satisfy
+             nabla^M_T A = dot A + [T,A]/2.
+One can verify the sign and factor directly in S3: differentiate the
+tangent quaternion B(t)(0,A(t)), project onto T_B S3, then multiply by
+B^{-1}. The vector part is dot A + T cross A.
+
+The Riemannian quotient connection horizontally projects this ambient
+derivative along the horizontal flat path. Normal projection then gives
+
+ nabla^normal_T A = P_H[dot A+C(T)A],
+ (C(T)A)_mu=T_mu cross A_mu.                              (5)
+
+The extra term relative to the canonical connection P_H dot A is
+P_H C(T)P_H, a skew-adjoint endomorphism. It is generally nonzero.
+On a charge-s block C(T)=i s diag(dot alpha_mu/n). It preserves k and
+charge. The Gaussian covariance in each such transverse block is
+
+ Gamma_s(k)=sigma_s(k) Pi_s(k),
+ sigma_s=1/[2sqrt(lambda_s+lambda_s^2/4)].
+
+Since Gamma is scalar on that block's polarization plane,
+
+          [Pi_s C(T) Pi_s, sigma_s Pi_s]=0.                (6)
+
+The induced orthogonal fiber rotation preserves its normalized
+isotropic Gaussian, including its volume element. Thus (5) and the
+canonical connection give the SAME vacuum derivative and the same
+Gaussian g and R from DressedVacuumResolventMetric.txt. They need not
+agree on excited sections. At B=I, Gamma(k)=sigma(k) Pi_spatial(k)
+tensor I_color, so the same conclusion holds for any of the nine
+constant tangent directions, including non-Cartan ones.
+
+Equations (5)-(6) identify the normal connection for the temporal-Hessian
+metric and this quadratic normal vacuum. They do not estimate the full
+Wilson quotient connection away from the constant-field submanifold,
+nor corrections to the actual interacting vacuum.
+
+5. The exact flat Haar coordinate Jacobian
+Use local coordinates (g,C,a) with g in G_*, C a triple of constant SU2
+link elements, and a coordinates in a smooth orthonormal hard frame:
+             U_e=g_source C_mu exp(A_C(a)_e) g_target^{-1}.
+The derivative at (1,B,0) has columns [D_*,Z,Q_H]. The reference measure
+is product Haar in g, product Haar in the THREE constant link elements
+C, and Euclidean measure in a. Haar normalizations cancel in ratios.
+In logarithmic coordinates for C one must additionally include the
+three SU2 exponential-map Jacobians. There are not N copies of these.
+
+Put
+ lambda_alpha(k)=4 sum_mu sin^2((2pi k_mu+2alpha_mu)/(2n)),
+ ell=lambda_alpha(0), S=sum_(k!=0) lambda_alpha(k)^{-1},
+ L=1+ell S, F=sum_(k!=0) log[lambda_alpha(k)/lambda_0(k)].
+
+The charged scalar gauge Laplacian has these eigenvalues. For ell>0,
+its root principal minor is its full determinant times the root diagonal
+of its inverse, namely
+
+ det(G_plus,root-minor)=(product_(k!=0)lambda_alpha(k))/N * L. (7)
+
+This follows because the diagonal of a translation-invariant inverse
+is N^{-1} sum_k lambda_alpha(k)^{-1}. At alpha=0 the continuous limit
+is product_(k!=0)lambda_0(k)/N. The real charged determinant is the
+square of this complex determinant; the neutral factor is unchanged.
+Consequently the anchored orbit volume ratio is
+
+                 sqrt(det G_*(B)/det G_*(I))=e^F L.         (8)
+
+Now compute the quotient metric M_B=Z^T P_* Z. Let D0=D_B(0), a real
+9-by-3 matrix. Write a gauge parameter as a constant psi plus mean-zero
+eta, with eta(root)=-psi. In a charged color direction the minimal
+nonzero-mode gauge energy with this constraint is N|psi|^2/S, by
+Cauchy--Schwarz in Fourier coordinates, with equality obtained by
+eta_hat(k) proportional to lambda_alpha(k)^{-1}. The plus and minus
+charge sums S agree under k -> -k. The neutral gauge direction has
+D0 psi=0 and its optimal psi is zero.
+
+For a constant link tangent s, minimizing
+ N[|s-D0 psi|^2+|psi|^2/S] in the two charged directions gives
+
+                    M_B=N[I_9-(S/L)D0 D0^T].               (9)
+
+D0^T D0=ell diag(1,1,0). Hence M_B has eigenvalues N (seven times)
+and N/L (twice); at ell=0 all nine are N. It follows that
+
+                     sqrt(det M_B)/N^(9/2)=1/L.           (10)
+
+Taking the Gram determinant of [D_*,Z,Q_H] and using the Schur
+complement, with Q_H perpendicular to the other columns, gives
+J(B,0)=sqrt(det G_*(B)) sqrt(det M_B). Equations (8)-(10) prove the
+equality in (1). In particular keeping (8) alone would give a spurious
+growing density factor. This is a LOCAL coordinate equality at A=0;
+it supplies no global chart or interacting density comparison.
+
+6. Uniform lower bound for the remaining hard determinant
+Define T_alpha(t)=sum_k exp[-t lambda_alpha(k)] and let F_alpha(t)
+be the same sum with k=0 omitted. (This heat trace F_alpha(t) is distinct
+from the log determinant F in section5.) The positive closed-walk
+expansion of the full twisted heat trace gives T_0(t)-T_alpha(t)>=0:
+pairing loops of opposite winding leaves a positive multiple of
+1-cos(2w dot alpha). Frullani's identity gives
+
+          log[J(B,0)/J(I,0)]
+          =integral_0^infinity [F_0(t)-F_alpha(t)] dt/t.     (11)
+
+For 0<t<=n^2, subtract the soft term only AFTER using full-trace
+positivity. Then F_0-F_alpha>=-(1-exp(-t ell))>=-t ell and
+
+                         integral_low >=-n^2 ell>=-4|alpha|^2.
+
+For t>=n^2 use the uniform hard floor lambda_alpha(k)>=lambda_0(k)/4,
+|partial_v lambda|<=4sqrt(lambda)/n, |partial_v^2 lambda|<=8/n^2.
+As in UniformHardVacuumCorrection.txt, along the segment from0 to alpha,
+
+ ||Hess_alpha F_alpha(t)||
+ <=C0(t/n^2) sum_(k!=0) exp[-t lambda_0(k)/8], C0=8+32/e<20.
+
+The first derivative at alpha=0 vanishes. Taylor's integral identity
+and lambda_0(k)>=16|j(k)|^2/n^2 thus give
+
+ |integral_high|
+ <=(C0/2)|alpha|^2 sum_(j!=0) exp(-2|j|^2)/(2|j|^2)
+ <=(13 C0/2) exp(-2)/(1-exp(-6)) |alpha|^2.
+
+The last bound uses at most26r^2 integer points in the max-norm shell r.
+The total constant is
+ C_J=4+(13 C0/2) exp(-2)/(1-exp(-6))=21.4363653774...<23.
+For a rational certificate, e^2>7, e^6>343 and C0<20 give
+C_J<4+130*49/342<23. This proves the lower bound in (1).
+No uniform upper bound or finite-hard-field extension is claimed here.
+
+7. All nine central Gaussian derivative sources
+Let alpha_(mu,a) denote the constant logarithmic coordinate in spatial
+direction mu and color a, scaled so C_mu=exp(alpha_mu/n). Write
+C_a v=e_a cross v. At the center and momentum p=2pi k/n, differentiation
+of D(k)^*D(k) gives
+
+       partial_(mu,a) G(k)=-(4i/n) sin(p_mu) C_a.          (12)
+
+Each individual coordinate path is commuting and flat. On its hard
+space the actual spatial Wilson Hessian is the covariant curl square.
+Its central normal derivative is I_polarization tensor (12). A vector
+transported from the initial hard space has no spurious derivative of
+its norm: P dot(P) P=0. Direct mixed third derivatives of the ORIGINAL
+quaternion plaquette action check (12) for all nine directions below.
+
+At the center all six oscillators at a given momentum have the same
+precision omega=sqrt(lambda_0+lambda_0^2/4) and Mehler excitation energy
+f=2asinh(sqrt(lambda_0)/2). Their logarithmic precision derivative is
+
+ L_(mu,a)(k)=-(4i/n)sin(p_mu) rho(lambda_0) I_2 tensor C_a,
+ rho(lambda)=(lambda+2)/[lambda(lambda+4)].
+
+For a real symmetric logarithmic precision variation L of a degenerate
+Gaussian block, the vacuum derivative is a two-quantum source with
+inner product tr(L_i L_j)/8. Its excitation energy is2f, so its
+resolvent inner product is tr(L_i L_j)/(16f). The trace over the full
+complex Fourier decomposition equals the real-field trace; summing
+all k does not introduce extra independent complex oscillators.
+Since tr[(-i C_a)(-i C_b)]=2 delta_ab and there are two polarizations,
+
+ sum_(k!=0) tr[L_(mu,a)(k)L_(nu,b)(k)]/(16f_k)
+                   =R3_(mu,nu)(0) delta_ab.               (13)
+
+This proves (2), using the earlier central asymptotic and bound. The
+color source matrices do not commute in general; no simultaneous
+diagonalization assumption was made. At n=2 all central sine factors
+vanish exactly. A fixed-n smooth positive hard Gaussian family exists
+near the center by continuity, but neither a uniform noncommuting
+neighborhood nor its full resolvent bound follows just from (13).
+
+8. Verification and remaining physical obligations
+scripts/probe_yang_mills_flat_quotient_geometry.py performs58 high-level
+checks:12 rooted metric/measure cases (including tiny holonomy and
+24 original temporal-action Hessians),9 S3/quotient normal-connection
+cases,27 original spatial-action mixed derivatives,4 nine-source
+resolvents, and6 independent heat-integral determinants.
+
+The direct square-coordinate Jacobian agrees with (1) within2.15e-13;
+the original temporal Hessian within9.67e-13; the S3 connection within
+8.17e-12; and the original spatial mixed derivatives within1.93e-11.
+The additional rotation is nonzero in the checks, while its covariance
+commutator is below1.4e-17. All numerical checks pass. These finite
+checks audit the derivation; the uniform inequalities rest on the
+analytical arguments above, not on fitting the samples.
+
+The next physical tasks are nonflat measure control after normalization,
+all-nine noncommuting hard-vacuum coupling, and comparison with the full
+interacting transfer operator after subtracting ITS SAME ground energy.
+The reference projection denominator remains useful, but these geometric
+results alone prove neither a physical transfer contraction nor the RG
+margin through intermediate coupling. No mass gap is claimed.

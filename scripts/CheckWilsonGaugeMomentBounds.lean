@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonGaugeMomentBounds
+
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.quaternion_chord
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.fourth_stationarity
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.small_connection
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.norm_chord_identity
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.regression_tail
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.partition_exponent
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.doubling_factor
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.reflected_metric
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.norm_pair_expansion
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.primitive_unique
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.annulus_squares
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.split_flux
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.reciprocal_error
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.dyadic_error
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.inverse_constant
+#print axioms UnifiedTheory.Audit.WilsonGaugeMomentBounds.capacity_transfer

@@ -1,0 +1,891 @@
+One bounded physical region tests the invariant-mass edge of the compact shear
+20 November 2026
+
+Under the stated microscopic Wilson inputs, an explicit forward-time
+filter has a computable response on the interacting transfer. The ratio
+of its spherical excess (13) to its squared forward heat difference
+(12), with the same nominal shift ell and the same preparation, tends
+to 2/39. Sections 10 and 12 derive this result without a prior gap.
+The observation duration used to certify it still vanishes in physical
+units. Section 11 gives an explicit massive and massless field with
+identical normalized limiting responses. At a fixed physical size,
+sections 1 and 8 identify the remaining uniform gap inequality. The
+companion WilsonSphericalGramMargin.lean verifies the dense-test
+extension, coefficient envelope, measure concentration and exact
+angular integrals giving 23/39 and 2/39. The analytic Wilson comparison
+and its scale limits are paper arguments.
+
+In the Wave 18 companion repository, see yang_mills_mass_gap/lean428/
+CompactShearCurvatureFrameBridgeAnd1052TheoremOctaGateSynthesis.lean.
+CompactDiagonalStressLateHeatSavingPathway takes hLateSaving and
+hWardSpinTwoSandwich as fields (lines 975 and 978). The full criterion
+separately takes hσ_gap for EVERY continuum label, along with the
+Laplace representation hσ_repr (lines 1052-1057). The closure passes
+these fields to its spectral witness at line 1191. Applying it to
+Yang-Mills requires a realization for the actual Wilson hierarchy.
+The displayed G1 inhabitation at lines 1312-1318 uses zeroHierarchy
+and assigns the zero measure to each label; the associated pathway
+uses K_curr=1 and K_next=exp(-1) at every index.
+The single-probe implication below uses the Ward comparison in the
+companion research argument; the UV estimates do not instantiate
+those fields.
+
+1. A matrix inequality on strictly separated translates
+
+Assume a reconstructed vacuum continuum phase with the forward spectrum
+condition and a nonzero translation-normalized compact diagonal stress
+probe O_phi as specified in CompactDiagonalStressTestForTheWilsonGap.txt.
+In that note phi is a smooth compact radial spatial smear with nonzero
+integral and O_phi cancels the vacuum, timelike scalar and null stress
+polarizations. Let m2 denote the infimum of the support of the positive
+timelike spin-two mass measure, allowing m2=0. The additional local
+translation Ward hypotheses in FromAZeroMomentumWilsonShearToTheFullPhysicalGap.txt
+give m2/3500 <= m_phys <= m2. Neither constructive existence of the
+phase nor its Ward identities are proved here.
+
+Fix a physical Euclidean time separation s>0. Let mu_s be the pushforward
+under M=sqrt(E²-|p|²) of the joint energy-momentum spectral measure of
+the buffered source exp(-sH/2)O_phi Omega. Normalize mu_s to total mass
+one, dividing every measured covariance below by the untranslated one.
+A sharp-time insertion is understood through its buffered matrix
+elements. Positive separations have finite norm. The measure before
+pushforward includes the weight exp(-sE), so int exp(tM)dmu_s is finite
+for t<s. The lower edge of mu_s equals m2. In particular, by the shear
+spectral formula in the cited compact-probe note, the spatial integral
+on every positive mass shell gives strictly positive weight. The
+finite time buffer preserves this fact.
+
+Let U_z(M) be the entire even function of z
+
+     U_z(M) = sum_(j>=0) (z²M²/4)^j/[j!(j+1)!]
+            = 2 I_1(zM)/(zM), with U_0(M)=U_z(0)=1.
+
+For R>=0, average translates of the entire source uniformly over the
+Euclidean three-sphere of radius R in four-dimensional spacetime.
+On a joint spectral point (E,p) this gives the multiplier
+
+     int_(S³) exp(R[-omega_4 E+i omega_sp.p]) domega = U_R(M).       (1)
+
+Here and throughout the surface measure is a probability measure.
+Indeed the spherical moments are rotationally invariant polynomials,
+so their identities for real vectors extend to complex vectors. The
+squared bilinear length of (-E,i p) is M². The even moments of a unit
+sphere coordinate give exactly the displayed power series. Equivalently
+U_z(M)=int exp(z M omega_4)domega. These identities use only averaged
+matrix elements inside the time buffer. No unbounded backward time
+evolution is applied to an arbitrary Hilbert-space state.
+
+Choose physical radii ell>0 and R0>0 with 2R0+ell<s. Choose distinct
+R_i in (0,R0) with an accumulation point in its interior. With one
+independent spherical average at each end form K, and with an additional
+independent radius-ell average at one end form L. Using adjoint reflection
+at the left end, symmetry of each sphere, and (1), their measured entries are
+
+     K_ij = int U_Ri(M) U_Rj(M) dmu_s(M),
+     L_ij = int U_Ri(M) U_Rj(M) U_ell(M) dmu_s(M).                  (2)
+
+One can put half the temporal buffer on each side of a reflection
+plane for K; for L distribute s between the sides with a margin
+R0+ell on the side carrying two averages and R0 on the other.
+The total separation and (2) are independent of this distribution.
+All two-point readings use the same compactly supported source, moved
+inside one fixed bounded spacetime ball, with temporal gap at least
+s-2R0-ell. They are restrictions of the true infinite-volume vacuum
+two-point function. An isolated finite box with arbitrary walls need
+not supply those marginals.
+
+For the upper-left n by n corners let t_n be the infimum of c*L c/c*K c
+over c*K c>0. Then
+
+     t_n decreases to U_ell(m2).                                     (3)
+
+To prove it, put dnu=(1+U_ell)dmu_s. The U_Ri are total in L²(nu).
+For g perpendicular to their span, F(z)=int conjugate(g) U_z dnu is
+holomorphic on |Re z|<(s-ell)/2, by Cauchy-Schwarz and the buffered
+exponential moment. The integral representation of U_z bounds its
+modulus by exp(|Re z| M). The identity theorem gives F=0, and its
+derivatives at zero show every even moment of conjugate(g)dnu vanishes.
+The even reflection of that finite complex measure onto the real line
+has an exponential moment near zero. Its Fourier transform is analytic
+on a strip, with all derivatives zero at the origin, hence the measure
+vanishes. This proves density. Both quadratic forms in (2) are continuous
+in L²(nu). Approximate an indicator of [m2,m2+epsilon] of positive mass
+and let epsilon tend to zero. Since U_ell is increasing on M>=0, this
+proves (3), also for an atom at the lower edge.
+
+Thus L-(1+delta)K positive semidefinite on EVERY finite corner with
+ONE delta>0 implies m_phys >= U_ell^(-1)(1+delta)/3500 under the Ward
+hypotheses. The inverse here is in M. Conversely a positive m2 gives
+such a margin. To pass (2) from matched Wilson correlators, one may
+take finite angular quadratures at positive time separation, take the
+continuum limit for each fixed quadrature under the required stress
+matching hypothesis, and then integrate the continuous buffered
+continuum kernel. This order asserts no uniform angular convergence
+at finite cutoff and supplies no positive delta in (3).
+
+2. A positive margin forced by a finite coefficient budget
+
+Let f(M)=sum_i c_i U_Ri(M) with int |f|² dmu_s=1. Put B=sum_i |c_i|
+and D=int (U_ell-1)|f|² dmu_s. These quantities use the physical
+normalization in section 1. The shear infrared moment in the cited
+compact-probe note gives
+
+     A = int M^(-2) U_R0(M)² dmu_s(M) < infinity.
+
+Indeed near zero the density multiplier from the spatial momentum
+integration is <=C_s(1+M^(-2)) against the rest measure beta(dM²).
+The integral of M^(-4) beta near zero is finite and the null
+polarization is absent. At large M the buffer dominates exp(2R0 M).
+Using |f|<=B U_R0 and two applications of positivity gives
+
+     1 <= int M² |f|² dmu_s times int M^(-2) |f|² dmu_s,
+     D >= (ell²/8) int M² |f|² dmu_s >= ell²/(8 A B²).              (4)
+
+The first line is Cauchy-Schwarz with unit norm. Hence any bounded
+coefficient search in the actual reconstructed shear channel has a
+strictly positive apparent margin under these hypotheses, even if its
+spectral edge accumulates at zero. A proof in (3) must survive
+arbitrary normalized linear combinations, including ones with very
+large B.
+
+3. How difficult is a small margin in the known gapless Maxwell theory?
+
+For the same shear, fixed s,R0,ell and a free Maxwell field, choose
+the observed radii dense in a fixed closed subinterval of (0,R0).
+Let B(d) be the infimum of B over finite combinations at those radii
+of unit norm and D<=d. There are positive constants c,C,d0 such that
+
+    c/sqrt(d) <= log log(2+B(d)) <= C/sqrt(d)  for 0<d<d0.           (5)
+
+The general lower bound (4) uses the infrared Ward integrability.
+The sharper two-sided law (5) uses the specific Maxwell measure.
+
+To see this, use y=M². The normalized buffered measure on some fixed
+interval [0,y0] has density between c1 y and c2 y. Indeed the Maxwell
+rest measure is proportional to M^5 dM. The momentum-integrated
+multiplier is asymptotic to a positive constant times M^(-2) as M
+decreases to zero. In the compact-shear formula, multiply by M² and
+use dominated convergence in E: the surviving term is proportional
+to int_0^infty exp(-sE)|hat phi(E)|² E^7 dE>0. Thus dmu_s is
+asymptotic to a positive multiple of M³ dM, as asserted. There is
+no atom at zero and the mass edge is zero.
+
+The measure also dominates c M³ sech(gamma M)dM on the whole positive
+axis for any fixed gamma>s. On a fixed annulus in the radial momentum
+r where |hat phi(r)| is bounded below, change variables dE=(r/E)dr
+in the shear formula. It gives at least c M^4 exp(-sM) dM at large
+M, and a continuous positive lower bound on every intermediate
+compact mass interval. The full tail matters in the following proof.
+
+4. Lower cost from the physical mass tail
+
+Let R0<R1<s/2. Truncating each Bessel series to terms j<=k gives
+one polynomial P(M) of degree <=2k. In L²(mu_s) the entire error is
+at most C B(R0/R1)^(2k+2), since the absolute pointwise tail is at
+most B(R0/R1)^(2k+2)U_R1(M). Thus k<=C(1+log(2+B)) suffices to
+make the L² error <=1/8.
+
+We use a polynomial estimate on a full line. For any even polynomial
+P of degree <=n and fixed gamma>0,
+
+  sup_(0<=x<=x0)|P(x)|
+       <= C log²(2+n) ||P||_(L²((0,infty), x³ sech(gamma x) dx)).    (6)
+
+Here x0>0 can be any fixed finite radius; constants may depend on it.
+By scaling take the full-line weight w(x)=sech(pi x). The polynomials
+Q_j given by the generating function
+
+  G(z,x)=(1-iz)^(-1/2+ix)(1+iz)^(-1/2-ix)=sum Q_j(x) z^j
+
+are orthonormal in w(x)dx. Indeed int e^(a x)w(x)dx=1/cos(a/2)
+for |a|<pi, by the elementary beta integral. For small real z,
+G(z,x)=exp(2x arctan z)/sqrt(1+z²), so int G(z,x)G(v,x)w dx
+=1/(1-zv). Its coefficients also show Q_j has exact degree j.
+For x in a fixed bounded interval and j>=2,
+
+                  |Q'_j(x)| <= C log(2+j)/sqrt(j).
+
+For details take the Cauchy coefficient of partial_x G on
+|z|=1-1/j and integrate by parts once in its angular variable.
+Near each of z=i and z=-i the derivative of partial_x G in that
+variable is bounded by C u^(-3/2)(1+|log u|), where u=1/j plus the
+angular distance to that singularity. The other factor is bounded,
+including its x derivatives; imaginary powers are uniformly bounded
+for x in the fixed interval. The integral is <=C sqrt(j)log(2+j).
+The integration by parts gives 1/j and (1-1/j)^(-j)<=4.
+
+Take H(x)=xP(x). Cauchy-Schwarz in the Q_j expansion gives
+sup |H'| <= C log^(3/2)(2+n) ||H||_w on this fixed interval,
+where ||.||_w is the full-line L² norm. Since H(0)=0 the same
+upper bound holds for sup |P| on the interval about zero.
+To control ||H||_w split its square at h=c/log(2+n). On |x|>h
+it is bounded by h^(-1) int |x|³ |P(x)|² w dx. The inner part is
+<=C h³ sup_(|x|<=h)|P|² <= C h³ log³(2+n) ||H||_w².
+Choose c sufficiently small and absorb this term. Evenness then
+yields (6).
+
+Since U_ell-1 >= ell² M²/8, at least half of ||f||² lies in
+M<=4 sqrt(d)/ell when D<=d. For the global polynomial approximation
+above, ||P||_(L²(mu_s))<=9/8 and its L² norm on the same low-mass
+interval is >=1/sqrt(2)-1/8. The upper bound dmu_s<=C M³ dM near
+zero, (6), and the full-line tail lower bound therefore imply
+1<=C d² log^4(2+2k). Using k<=C(1+log(2+B)) proves the lower half
+of (5). It holds for any choice of real radii in [0,R0].
+
+5. Matching construction from the same bounded observation region
+
+For T large let v_T(M)=psi_hat(T M e_1), where psi is a smooth
+nonnegative radial probability density supported in the unit ball
+of R^4. The Fourier convention here has phase i x.p. In radial
+coordinates v_T is a probability mixture of U_(ir), 0<=r<=T.
+For Maxwell, ||v_T||²_(L²(mu_s)) is comparable to T^(-4) and
+int (U_ell-1)|v_T|²dmu_s <= C T^(-6). Near zero these estimates
+follow by scaling M, using psi_hat(0)=1, Schwartz decay, dmu_s
+comparable to M³ dM and U_ell-1=O(M²). Away from zero the same
+Schwartz bound and the finite buffered U_ell moment control the tail.
+
+Here is a quantitative approximation by OBSERVED REAL radii. Let
+Hstar=L²((1+U_ell)mu_s). For any unit g in this space the analytic
+function F(z)=<g,U_z>_Hstar is bounded by a common constant C0 on
+the strip |Re z|<=r0, where R0<r0<(s-ell)/2. Write
+t=sup_R |F(R)|/C0<=1 on the closed observed real interval; density
+permits this supremum over the actually observed sequence. There
+are constants C1,c1>0 independent of g,T such that
+
+  sup_(0<=r<=T)|F(ir)| <= C0 t^[c1 exp(-C1 T)].
+
+For details choose a small fixed disk centered at the midpoint of
+the interval inside the strip and use the two-constants theorem
+on the upper half-disk with its diameter in the interval. On a
+smaller closed disk strictly inside this half-disk, the harmonic
+measure of the diameter is bounded below. Propagate this first
+power bound to zero and up the imaginary axis along a chain of
+fixed-radius disks staying inside the strip. Choose steps at most
+the disk radius rho and keep all disks of radius 4rho inside the
+strip. Hadamard's three-circle inequality propagates a sup bound
+on radius rho to radius 2rho with power 1/2, using the bound C0
+on radius 4rho. A fixed number of steps reaches zero; O(1+T)
+further steps reach ir. This proves the claimed exponent.
+
+Putting alpha=c1 exp(-C1 T) (decrease c1 if needed), radial
+averaging and the scalar inequality t^alpha <= eta+eta^(-1/alpha)t
+for 0<=t<=1, 0<eta<1, give for every unit g
+
+  |<g,v_T>| <= epsilon + A_T sup_(i) |<g,U_Ri>|,
+  log A_T <= C exp(C T) log(C/epsilon).
+
+Take eta=epsilon/C0, increasing constants if necessary. Separation
+of closed convex sets in this complex Hilbert space, viewed as a
+real Hilbert space, gives approximation of v_T to 2epsilon by
+finite linear combinations of U_Ri with sum |c_i|<=A_T (the support
+function of their balanced convex hull is the displayed supremum).
+Choose epsilon=T^(-3). The approximant has norm >=c T^(-2) in
+L²(mu_s), and norm <=C T^(-3) in L²((U_ell-1)mu_s), by the
+triangle inequality and the Hstar error. Normalize in L²(mu_s);
+then D<=C T^(-2) and the coefficient sum grows by at most C T².
+Choosing T a sufficiently large constant times d^(-1/2) proves
+the upper half of (5).
+
+6. Implication for an attempted Wilson proof
+
+A fixed finite set of shear readings with nonzero Gram rank has a
+strictly positive minimum D even in free Maxwell theory, since
+U_ell-1>0 almost everywhere there. In Maxwell the limiting value as
+the set grows is zero, with the conditioning cost (5). The Yang-Mills
+question is the existence of a common positive margin in (2) for
+arbitrary normalized linear combinations under the interacting
+continuum law. Equation (4) alone degrades as that cost grows.
+
+7. Applying the test to local observables of the interacting Wilson measure
+
+There is a quantitative result for the homogeneous SU(2) Wilson law
+on the matched weak-coupling tori. It uses the stationary, unconditioned
+microscopic Ward, pressure and moment estimates specified in
+GrowingDistanceNeutralPlaquetteEstimate.txt (sections 1-3) and
+BoundaryUniformMesoscopicWilsonPlaquettes.txt (sections 1-3). It does
+not require a matching theorem for the renormalized continuum stress.
+Let r=floor(b^(1/10000)) fine lattice units. Use the same s,ell,R0,phi,
+and the same dense interval of radii as before, now measuring distances
+in units r. Write K_b,L_b for the actual normalized Wilson covariances
+defined below. Taking the infimum over all finite coefficient lists, set
+
+   d_b = inf { c*(L_b-K_b)c : c*K_b c=1, sum |c_i|<=b^gamma }.
+
+For each fixed 0<gamma<1/20000 there exist positive constants c0,C0
+such that at all sufficiently large b,
+
+           c0/(log log b)^2 <= d_b <= C0/(log log b)^2.               (7)
+
+In particular the admissible sets are eventually nonempty. These
+measurements involve only ordinary adjoint plaquette traces, with no
+conditioning and no replica gluing. The whole probed region has physical
+diameter O(ar), which tends to zero on the stated Wilson trajectory.
+
+Here is the lattice construction. At a site z, let Z_ialpha(z) be
+the centered clover average of b(3-chi_ad(U_p))/8 over the four faces
+in the i,alpha plane meeting z. Each uncentered price is exactly
+b |Im U_p|²/2. In a fixed time slice put
+
+   O_r(t)=r^(-3) sum_(x in Z³) sum_(i=1)^3 a_i(x/r) r^4
+                                      sum_(alpha != i) Z_ialpha(x,t),
+
+where a_1=(partial_3²-partial_2²)phi and a_2,a_3 follow by cyclic
+permutation. Their sum is zero, so the scalar trace subtraction in
+the Gaussian stress has zero coefficient. Clover averaging makes
+the spatial stress even under Euclidean time reflection. Subtracting
+each price's mean only centers the observable. The strictly separated
+Gaussian limit of this measurement is the compact Maxwell shear of
+section 1, up to a common nonzero constant. The extra two spatial
+derivatives act on the fixed rescaled smearing function. An overall
+factor associated with a different derivative normalization would
+cancel from all the normalized pairs.
+
+Round the baseline to an even number of fine ticks within two ticks
+of r s. For each independent sphere translate use the nearest lattice
+translation to r R omega, componentwise with an odd tie convention.
+Integrating over the unit angular arguments is a finite averaging
+rule on the resulting lattice shifts. Form (2) by reflected pairs of
+these translated lattice sources, adding the independent radius-ell
+average at one end for L_b. The original action is used for both
+expectations; normalize by the untranslated Wilson covariance. The
+time margin at both ends permits all shifts, including the clovers,
+at large r. Translation and the symmetric displacement laws give
+symmetric Gram entries. The entry comparison is
+
+  sup_(i,j) (|K_b,ij-K_ij| + |L_b,ij-L_ij|)
+       <= C [r^8 b^(-1/240)(log b)^(1/4) + r^(-1)] =: e_b.          (8)
+
+On the right, K,L are the normalized three-color Maxwell matrices.
+The three independent colors only change the unnormalized scale.
+To verify (8), every pair of centered prices needs a fourth-order
+rooted-field comparison. All positions before averaging fit in a
+box O(r) << b^(1/16); separate squared norms are independent of
+the common root chosen in the Wick comparison. The two spatial sums
+have absolute mass O(r^4) each. The upstream uniform Wick error thus
+contributes at most C r^8 b^(-1/240)(log b)^(1/4).
+
+For the remaining term every paired face from the two ends has time
+displacement at least (s-2R0-ell)r-O(1). The lattice Maxwell curl
+covariance at n equals its homogeneous continuum kernel at n with
+error O(|n|^(-5)), uniformly in the orientation and displacement.
+One verification uses the torus Fourier multiplier d(k)d(k)^*/W(k),
+W=sum |exp(ik_j)-1|². Its leading homogeneous term at k=0 is the
+continuum curl projection. After a smooth cutoff around zero the
+remainder and its derivatives of order j are O(|k|^(1-j)) near
+zero. A dyadic piece |k| comparable to u contributes at most
+C_N u^5(1+u|n|)^(-N) by integration by parts. Summing proves the
+error, with the smooth torus part rapidly decreasing. The cutoff
+homogeneous term agrees away from zero with the continuum Fourier
+kernel to the same accuracy, by integrating the high-frequency
+complement by parts in the sense of distributions. Hence each
+r^8-rescaled squared Wick covariance on the separated supports
+differs by O(r^(-1)). Displacement rounding, clover offsets and
+the spatial Riemann sums cost O(r^(-1)) since the continuum kernel
+is smooth with uniformly bounded first derivatives at this positive
+separation and the spatial smears are smooth and compact. Averaging
+adds no error factor depending on the number of radii. The baseline
+covariance has a strictly positive limit, justifying normalization.
+
+Finally e_b b^(2 gamma) vanishes faster than (log log b)^(-2).
+The quadratic forms on any finite coefficient list of cost B differ
+by at most e_b B² (up to an absolute constant). Every Wilson-unit
+list with B<=b^gamma has Maxwell norm 1+O(e_b B²); after normalization
+its Maxwell cost is <=2 b^gamma. The lower half of (5) therefore
+gives the lower bound in (7). For the reverse bound choose a
+Maxwell-unit list of cost <=b^gamma/2 with D<=C/(log log b)^2
+using the upper construction. Its Wilson squared norm is 1+o(1),
+so normalizing preserves admissibility and (8) proves the upper bound.
+
+Equation (7) is a resolution effect in an actual variational test on
+the interacting measure. For a fixed physical mass m the anticipated
+spherical margin at this scale is U_(ell ar)(m)-1, asymptotic to
+(ell ar m)^2/8. It is much smaller than the budget-dependent quantity
+in (7). Even the interacting two-sided estimate at these growing
+fine-link radii supplies no positive lower edge at fixed physical
+size and unrestricted coefficient cost.
+
+8. A preparation that improves the mass resolution inside the same ball
+
+Keep the extra radius-ell output reading and change the endpoint
+preparations to ordinary forward Euclidean time translates. Allow
+all times in [0,R0] or a dense subset. A linear combination now
+multiplies the buffered joint source by f(E)=sum c_i exp(-t_i E)
+with B=sum |c_i|. For the Gram entries in (2), replace each U_Ri(M)
+by exp(-t_i E) and integrate against the buffered JOINT probability,
+before its invariant-mass pushforward. Equivalently, measure the
+untranslated or radius-ell averaged correlator at separation
+s+t_i+t_j. Both sets fit in one fixed physical ball. Use the same
+unit-norm condition and the same output deficit
+D=int (U_ell(M)-1)|f(E)|².
+
+The unrestricted infimum of D is still U_ell(m2)-1. Indeed the lower
+bound follows from M>=m2. The energy support also begins at m2 by
+the compact-shear formula. On its positive-measure interval
+[m2,m2+epsilon] one has m2<=M<=m2+epsilon. Indicators of such
+energy intervals can be approximated by the time translates in the
+energy marginal of (1+U_ell) times the joint measure. To see totality,
+a vector orthogonal to them has a Laplace transform vanishing on an
+interval, holomorphic on the right half-plane, thus identically zero
+by uniqueness. This proves the upper bound and also works at m2=0.
+
+For the free Maxwell compact shear let B_time(d) be the infimum cost
+with D<=d in this new family. At small d there are constants c,C>0
+such that
+
+       c/sqrt(d) <= log(2+B_time(d)) <= C/sqrt(d).                    (9)
+
+Compare (5): one exponential in the required coefficient budget
+disappears. The output mass and the region size are the same.
+
+Here are the details of the energy distribution. At energy E, let
+r=|p| so M²=E²-r². The unbuffered energy density W(E), up to a
+constant, is the integral in 0<=r<=E of
+
+  |hat phi(r)|² [ (4/5)r^6 (E²-r²)^2 + (8/35)r^8 (E²-r²)] dr.
+
+This follows from the compact-shear formula and M^5 dM=M^4 r dr
+with the integration limits reversed. Substitution r=E u gives
+W(E) comparable to E^11 near zero, with a positive limiting
+coefficient. At infinity W(E)/E^4 tends to a positive constant
+by Schwartz decay. In the same integrals include the factor
+M²/E²=1-r²/E². The resulting ratio to W(E) tends to a positive
+constant at zero and to one at infinity, is continuous for E>0
+and strictly positive there. Thus the conditional mean of M² at
+energy E is at least c E² uniformly. Write nu_s(dE) for the
+normalized energy marginal exp(-sE)W(E)dE. It dominates
+c E^11 exp(-gamma1 E)dE on the positive axis for any fixed gamma1>s,
+and near zero its density is <=C E^11.
+
+For the lower bound in (9), D<=d implies int E²|f|² dnu_s<=C d.
+At least half the squared norm lies in E<=C' sqrt(d). A Taylor
+polynomial P of degree k<=C(1+log(2+B)) approximates f to 1/8
+in L²(nu_s). Indeed the pointwise error is <=B(R0/R1)^(k+1)
+exp(R1 E) with R0<R1<s/2. On E in a fixed small interval,
+
+       sup |P(E)| <= C (k+1)^6 ||P||_(L²(E^11 exp(-gamma1 E)dE)).
+
+For clarity, rescale gamma1 to one. The generalized Laguerre
+polynomials L_j^(11) have squared norm (j+11)!/j! by the Rodrigues
+formula and integration by parts. On a bounded x-interval
+|L_j^(11)(x)|<=C binom(j+11,11). In fact |L_k(x)|<=exp(x)
+for ordinary Laguerre: the integral of J_0(2 sqrt(u x)) against
+exp(-u)u^k/k! du equals exp(-x)L_k(x), by the generating
+function, and |J_0|<=1. Multiplication of the ordinary Laguerre
+generating function by (1-z)^(-11) gives the claimed generalized
+bound. Expanding in this orthogonal basis and summing squared
+pointwise bounds gives (k+1)^6. Consequently the polynomial's
+squared norm on E<=C' sqrt(d) is <=C(k+1)^12 d^6, whereas its norm
+there is at least 1/sqrt(2)-1/8. This proves the lower cost.
+
+For the upper bound fix an integer p>=9 and n>=2. Put h=R0/(pn),
+x=exp(-hE) and cos(theta)=2x-1. Use the filter
+
+ f_n(E)=[sin((n+1)theta/2)/((n+1)sin(theta/2))]^(2p),
+
+with value one at theta=0. The squared bracket is a trigonometric
+polynomial in cos(theta) of degree n, by the Fejer kernel identity.
+Its p-th power is a polynomial of degree pn in x, hence uses only
+the real time shifts 0,h,...,pn h=R0. Its coefficient sum is
+<=exp(C_p n). For example the recurrence for T_k(2x-1) bounds
+its coefficient sum by 7^k and the normalized Fejer coefficients
+in the cosine basis are positive and sum to one.
+
+For E<=c/n the sine quotient stays bounded below by a positive
+constant; for E<=n its absolute 2p-th power is at most
+C_p(1+n E)^(-p), since sin²(theta/2)=1-exp(-hE).
+For E>=n it is at most C_p n^(-2p). The squared L²(nu_s) norm is
+at least c n^(-12). The unnormalized output quadratic form is
+<=C n^(-14). Indeed U_ell(M)-1<=C E² exp(ell E), and on E<=1
+one integrates C E^13(1+n E)^(-2p). On 1<=E<=n the extra factor
+costs O(n^(-2p)) by the finite buffered moment; on E>=n the
+bound is O(n^(-4p)). Normalization therefore gives deficit
+<=C/n² and cost <=C n^6 exp(C_p n). Arbitrary fixed dense times
+approximate these finitely many shifts by continuity in the form
+norm. Taking n proportional to 1/sqrt(d) proves the upper bound.
+
+The same improvement holds in the interacting Wilson ultraviolet
+test of section 7. Round each forward time to its nearest fine
+tick and use an even baseline as before. The reflected displacement
+now ranges in a fixed compact set of rescaled separations with
+time gap >=s-ell-O(1/r); estimate (8) holds for these entries as
+well. Applying the two halves of (9) to Maxwell- and Wilson-unit
+lists exactly as in section 7 yields
+
+   c/(log b)^2 <= inf_(K_b-time unit, B<=b^gamma) D_b-time
+                     <= C/(log b)^2,    0<gamma<1/20000.              (10)
+
+Here D_b-time is the difference of the two measured quadratic
+forms, with forward preparations at both ends. In particular the
+upper bound comes with explicit real clock coefficients. This
+constructively improves (7) in the same region and with the same
+coefficient budget. The available separated microscopic estimates
+still have absolute errors charging B²; they do not supply a
+cost-independent positive margin at a physical clock.
+
+9. Arbitrary translations of the fixed source cannot improve the rate
+
+Allow any complex linear combination of the compact shear translated
+by bounded spatial displacements and by signed times |t_i|<=R0. Use
+the same extra radius-ell spherical reading in the output form.
+The Maxwell lower cost in (9) still holds for this larger family.
+Thus (9) and the Wilson resolution (10) are optimal across all these
+translations, including measures over the bounded displacement set
+with total variation B. The qualification "of the fixed source"
+matters: more general nonlinear observables are outside this estimate.
+
+Indeed f(E,p)=sum c_i exp(-t_i E+i p.x_i). Put kappa=|p| and
+u=E-kappa>=0, so M²=u(u+2kappa). Before spatial angular integration
+the squared polarization is A(p)+J(p)/M², with
+A=tr(Q²)>=0, J=2|Qp|²>=0 and Q the compact diagonal shear multiplier.
+The rest measure M^5 dM times d³p/(2E) becomes M^4 du d³p/2.
+At each p the conditional unnormalized u-density is proportional to
+
+ exp(-s kappa)|hat phi(p)|² exp(-su)
+     [ A(p)u²(u+2kappa)² + J(p)u(u+2kappa) ].
+
+This is a positive sum of the four measures u^j exp(-su)du,
+1<=j<=4. The coefficients may depend on p and may vanish. Approximate
+each exp(-t_i u) by its Taylor polynomial of degree k while keeping
+the factors exp(-t_i kappa+i p.x_i) exact. The resulting polynomial
+P_p(u) can have arbitrary p-dependent coefficients. The global
+L² error is at most C B (R0/R1)^(k+1), by the pointwise bound
+B (R0/R1)^(k+1) exp(R0 kappa+R1 u) and the same energy buffer.
+Choose k<=C(1+log(2+B)) for error <=1/8.
+
+For each of the four Laguerre weights and every polynomial of degree
+<=k, the fraction of squared norm in 0<=u<=c/(k+1) is at most
+C c^(j+1) for 0<c<1. The orthonormal expansion used in section 8
+with exponent j bounds the squared evaluation norm by C(k+1)^(j+1)
+near 0, and the weight of this interval is <=C(c/(k+1))^(j+1).
+The constants are uniform across these four values of j. Integrate
+against the positive mixture at each p and then over p. A sufficiently
+small fixed c leaves a fixed positive fraction of the normalized
+f's squared norm in u>=c/(k+1), by the triangle inequality and the
+1/8 approximation. On this set U_ell(M)-1>=ell²u²/8. Hence
+D>=c'/(k+1)², proving the claimed lower bound. This argument also
+applies by triangle inequalities for integrals of coefficients.
+
+For the full translation family in the interacting lattice estimate
+keep spatial displacements in a fixed bounded region in the rescaled
+coordinates. The temporal separation is at least s-2R0-ell-O(1/r);
+all the constants in (8) remain uniform. Compare with the Maxwell
+lower bound just proved and use the explicit time-only upper bound
+of section 8. For a continuous coefficient measure in a bounded
+region the rounded Wilson shifts already take finitely many values;
+alternatively the double integral comparison costs just e_b B².
+This proves the two-sided Wilson estimate (10) over the larger
+family. A proof of the physical mass gap from this test would still
+need a positive lower bound at fixed physical size as B grows without
+bound. Its available Wilson estimate at shrinking physical size tends
+to zero even with the stated entry accuracy and polynomial budget.
+
+10. Passing the polynomial coefficient budget by using the true transfer
+
+The B² error charge in (8) can be avoided for the explicit forward
+filter. Take the stationary vacuum transfer on the spatial Wilson
+torus at the same matching spacing. Here the time extent has first
+gone to infinity at the given spatial size. The boundary-uniform
+microscopic comparison in section 7 applies after averaging a common
+origin: embed each growing stencil inside the comparison box, condition
+on its exterior, use its uniform common-origin average, then remove the
+conditioning and use stationarity. This step requires the boundary-uniform
+Ward and pressure inputs specified above. A finite thermal trace would
+give a difference of two spectral indices instead.
+
+Start with the same lattice clover O_r. At the even baseline s_r near
+rs the two clovers are strictly separated. Reflection and the transfer
+representation give a finite positive energy probability nu_b such that
+the normalized connected covariance at additional k fine ticks is
+
+       G_b(k/r)=int exp[-(k/r)E] dnu_b(E),     E=r E_tick>=0.
+
+For insertions extending across a time slice, condition the whole
+one-sided buffered insertion on its terminal slice before applying the
+transfer. Time reflection then gives the same vector at both ends.
+Define G_b at intermediate positive times by this spectral integral.
+
+Let n=floor(b^zeta) with 0<zeta<1/120000. In this section n is the
+order of the Fejer polynomial, independent of the spatial torus side.
+For every fixed T>0 the comparison used in (8) gives
+
+       n^12 G_b(T n) --> a0 T^(-12),       a0>0.                      (11)
+
+In detail the two stencils have combined diameter O_T(r n) in fine
+ticks, well inside the b^(1/16) comparison chart. Their l¹ weights
+are still O(r^4) per end. The off-contact curl asymptotic and Riemann
+bounds used in (8) are uniform over ALL additional separations from
+zero to T n since the lower temporal separation stays positive and
+the corresponding continuum kernels and first derivatives are uniformly
+bounded there. The absolute error is O(r^8 epsilon_b+r^(-1)). It is
+o(n^(-12)) by this choice of zeta. At times between ticks use the
+two neighboring samples and monotonicity of G_b; the Maxwell heat
+is Lipschitz at and beyond the fixed initial separation, so this adds
+O(r^(-1)). The normalized Maxwell shear has energy density equivalent
+to a strictly positive constant times E^11 at zero. Its large-time
+Laplace asymptotic gives (11).
+
+It follows that the measures n^12 (E -> nE)_*nu_b converge vaguely
+on [0,infty) to (a0/11!) v^11 dv. For example multiply the measures
+by exp(-v); their Laplace transforms converge by (11), and the
+transform at 1/2 gives tightness for these tilted finite measures.
+Uniqueness of Laplace transforms identifies the limit. Also uniformly
+for 1<=x<=n,
+
+       nu_b([0,x/n]) <= e G_b(n/x) <= C(x/n)^12.
+
+The second inequality follows from the uniform absolute comparison
+on this interval and the Maxwell bound C(1+t)^(-12).
+
+Now choose the step in section 8 as h_b=floor(r R0/(pn))/r with a
+fixed integer p>=9, so that all measured times are actual fine ticks.
+Then n h_b -> R0/p. Let F(v)=[sin(sqrt(R0 v/p))/sqrt(R0 v/p)]^(2p)
+with value one at zero. Uniformly for bounded v one has f_n(v/n)->F(v)
+by the explicit formula. Use ell_b=floor(r ell)/r. For unit-normalizing
+this genuine Wilson preparation the following heat deficit has an exact
+asymptotic:
+
+ n² int (1-exp(-ell_b E))² |f_n(E)|² dnu_b / int |f_n(E)|² dnu_b
+       --> ell² int_0^infty v^13 |F(v)|²dv / int_0^infty v^11 |F(v)|²dv.
+                                                                        (12)
+
+Both limiting integrals are positive and finite. The numerator has
+the direct interpretation of the squared norm of the change of the
+prepared vector under a forward time shift. To prove (12), the norm
+squared times n^12 tends to (a0/11!) times the denominator integral
+by vague convergence and the following bounds. For v=nE with E<=1,
+use |f_n|<=C(1+v)^(-p), the cumulative estimate above and dyadic
+shells. Even multiplying by v² leaves an integrable tail because
+2p>14. For 1<=E<=n one has |f_n|<=C n^(-p), and for E>=n the
+bound is C n^(-2p). This region costs o(1) even after multiplying
+by n^14. On bounded v the multiplier n²(1-exp(-ell_b v/n))²
+converges to ell² v². These bounds prove the numerator limit too.
+
+For the original spherical output the SAME normalized preparation
+has deficit <=C/n². Indeed the real averaged translate multiplier on
+the joint lattice spectrum is bounded above by cosh((ell+O(1/r))E),
+using reflection symmetry of the rounded time shifts and the modulus
+one of the spatial phases. This is an upper bound; lattice rotations
+need not give the continuum Bessel formula. On E<=1 the excess over
+one is O(E²). On E>=1 the exponential is integrable uniformly in b,
+by the positive remaining buffer and the separated baseline
+comparison at s-ell-epsilon>0. Use the preceding high-energy
+bounds and the measured norm of f_n. Formula (12), in contrast, is
+two-sided and uses a manifestly nonnegative time-translation deficit.
+
+These filters have cost outside the polynomial budgets of (7) and
+(10). Their accuracy comes from transfer positivity and controlled
+longer unprepared heat readings; a direct B² entry comparison would
+not justify (12). The actual spectral states sampled here have
+typical energy of order 1/(a r n) in physical units: the normalized
+law of nE tends to the continuous probability proportional to
+v^11|F(v)|² dv. Their physical energy scale still diverges. The
+available comparison ends before separations a r n of fixed physical
+size. It supplies no lower bound on the weight of excitations in the
+region of energies near zero relevant to the Clay problem, or a
+positive threshold excluding them.
+
+11. A sharp limitation even with a conserved local stress tensor
+
+The results at shrinking physical diameter, including the positive
+transfer limit (12), are compatible with both zero and positive
+physical mass in genuine relativistic field theories with a stress
+tensor that generates translations. Consider a free real scalar field
+of fixed physical particle mass m>=0 and its normal-ordered stress.
+Its full energy gap is m (zero for the massless field). Its compact
+diagonal shear has two-particle threshold 2m. Improvement terms
+proportional in momentum space to the metric or to p_mu p_nu vanish
+under the compact diagonal polarization. Only the spin-two part is
+needed here.
+
+For an observation length lambda, all measured in rescaled units, put
+mu=lambda m. Apart from an overall constant, its timelike rest measure
+is the massless one multiplied by
+
+    z_mu(M)=(1-4mu²/M²)_+^(5/2),  M>0.
+
+In fact the two particles at total rest mass M have opposite spatial
+momenta of length sqrt(M²/4-mu²). The traceless spatial-stress
+matrix element is proportional to their traceless quadratic momentum
+tensor. Its squared spin-two projection contributes the fourth power
+of that length; two-body invariant phase space contributes the relative
+speed sqrt(1-4mu²/M²). The remaining massless dependence is M^4 dM².
+This also derives the massless rest law proportional to M^5 dM,
+the same dependence as the Maxwell spin-two law. Dividing by the
+untranslated shear covariance removes the field-dependent constant.
+
+Since 0<=1-z_mu(M)<=C mu²/M² on M>0, all separated, rescaled Gram
+entries of this massive shear differ from the massless entries by
+O(mu²), uniformly over the translated supports in sections 1 and 9.
+Use the joint massless measure with the minimum allowed positive time
+buffer and its finite M^(-2) moment (section 2). Spatial translation
+phases have modulus one; any additional forward heat time improves
+the bound. The strictly positive baseline normalization changes
+by O(mu²) also. Thus at lambda=ar these two physical theories have
+the same two-sided asymptotic orders (7) and (10), since
+b^(2 gamma)(ar m)^2 is negligible on the stated trajectory.
+The entry difference is still O(mu²) on the long positive times in
+(11). As n^12 mu²->0, (11) supplies the identical limiting normalized
+profile, and the positive-transfer proof of (12) gives the identical
+constant there as well. This comparison uses continuum time sampled
+at the chosen rounded clocks; no claim about equality of scalar and
+Wilson lattice actions is needed.
+
+Accordingly even these growing-cost and growing-time limits together
+with exact local stress conservation do not decide the sign of a
+physical gap. The massless and massive scalar examples agree on the
+stated asymptotics and have different physical spectra. Distinguishing
+the homogeneous Wilson theory by this route requires information from
+its own dynamics at nonvanishing physical separation.
+
+12. The signed spherical reading has a positive, computable limit
+
+The one-sided spherical upper bound after (12) can be sharpened on
+the same stationary Wilson cylinder. Let K_b[f_n],L_b[f_n] be the
+un-normalized-in-f_n quadratic forms with its forward preparations.
+Under the same hypotheses as (11)-(12),
+
+ n² (L_b[f_n]-K_b[f_n])/K_b[f_n]
+     --> (2 ell²/39) int_0^infty v^13 |F(v)|²dv /
+                                      int_0^infty v^11 |F(v)|²dv.    (13)
+
+Here “signed” refers to the difference of the two correlation
+measurements. Positivity of its leading coefficient needs control
+of the spatial momentum contribution. Merely discarding the
+spatial phase proves only the upper bound in section 10.
+
+Let nu_b(dE,dk) be the joint cut-state probability of energy E in
+units r and fine-lattice momentum k (phase exp(i k.x) for a fine
+shift x). For independent uniform omega on S³ denote the rounded
+spatial shift by x_omega and the time shift divided by r by t_omega.
+Define the auxiliary positive energy measure
+
+  dxi_b(E)=int average_omega [1-cos(k.x_omega)] dnu_b(E,dk).
+
+Its heat is measured by the difference between the untranslated
+two-point function and the one with averaged spatial shifts and the
+SAME time separation. This definition adds no assumption of a
+lattice relativistic spectrum condition.
+
+For an additional time t>=0, up to T n with T fixed, the unnormalized
+entry comparison with the analogous Maxwell difference heat has error
+at most C[r^8 epsilon_b + r^(-1)(1+t)^(-8)]. To see the improvement
+on (8), the squared homogeneous curl kernel on the paired supports
+is O((1+t)^(-8)) in rescaled units and its first displacement
+derivatives are O((1+t)^(-9)). The squared lattice Wick approximation
+costs O(r^(-1)(1+t)^(-9)) by the same dyadic Fourier estimate. Riemann
+integration of the smooth spatial smears, including their derivatives,
+costs O(r^(-1)(1+t)^(-8)). Rounding the displacement or the baseline
+has the same or smaller cost. The Wilson fourth-moment absolute error
+remains C r^8 epsilon_b. First compare unnormalized heats; dividing
+by the respective positive baselines adds at most a constant times
+e_b(1+t)^(-8), already included above. For inter-tick times use
+monotonicity of the difference heat from its positive energy measure
+and the decaying derivative bound for the continuum heat.
+
+In Maxwell theory the angular multiplier of this difference is
+ell² |p|²/8+O(|p|^4) as p tends to zero. Under the compact shear's
+law conditioned on energy E down to zero, the mean of |p|²/E²
+tends to 23/39. In the notation of section 8 put
+w(u)=(4/5)u^6(1-u²)^2+(8/35)u^8(1-u²), 0<=u<=1.
+Then int w=16/1155, int u²w=368/45045, whose ratio is 23/39.
+Thus the low-energy density of the Maxwell difference measure is
+equivalent to (ell²/8)(23/39)(a0/11!) E^13, in the convention of
+(11). On the chosen schedule n^14 r^8 epsilon_b -> 0 and n^6/r -> 0.
+The refined heat comparison, Laplace uniqueness and the bound on a
+positive measure by e times its heat at inverse endpoint give
+
+ n^14 (E -> n E)_*xi_b --> (ell²/8)(23/39)(a0/11!) v^13 dv vaguely,
+ n^14 xi_b([0,x/n]) <= C x^14  for 1<=x<=n.
+
+Indeed for t=n/x the r^(-1)(1+t)^(-8) error is bounded by C(x/n)^14
+in this range, and the remaining absolute error is o(n^(-14)).
+
+Finally the exact averaged output on the joint spectrum has excess
+
+ average[cosh(t_omega E)-1] - average[1-cos(k.x_omega)]
+   - average[(cosh(t_omega E)-1)(1-cos(k.x_omega))].
+
+Independent sign reversal of the time coordinate in the averaging
+gives this real expression. Weighted by |f_n|², the first term
+times n^14 tends to (ell²/8)(a0/11!) int v^13 |F(v)|² dv since
+average t_omega² -> ell²/4. The second tends to 23/39 of this value
+by the preceding vague limit. The third vanishes on this scale.
+On bounded v its extra factor is O(v²/n²); for E<=1 and large v
+use the uniform dyadic tail bound for n^14 xi_b and 2p>14. For E>=1
+the spare exponential buffer and n^14 sup |f_n|² ->0 suffice for all
+three terms. Dividing by the norm limit in section 10 proves (13).
+The massive and massless free scalar comparison of section 11 gives
+the same constant in (13), since even n^14 (ar m)^2 tends to zero.
+
+13. The one-fine-tick implementation and the end of the scale estimate
+
+The time-step rounding need not leave unused fine ticks. For this
+statement use centered second differences to discretize the two
+derivatives on phi. At z=x/r write
+D_j phi(z)=r²[phi(z+e_j/r)-2phi(z)+phi(z-e_j/r)] and replace a_1
+by (D_3-D_2)phi, cyclically for a_2,a_3. The three sum to zero. Their
+sup norms and rescaled supports are uniformly bounded. Choose
+
+  r=floor(b^alpha),   0<alpha<1/5280,
+  n=floor(R0 r/p),    h_b=1/r.
+
+Every consecutive fine tick from zero through pn is used by the
+forward filter, within the same radius-R0 time window in units r.
+The norm limit and (12)-(13) still hold, including the ratio 2/39.
+
+For verification the unnormalized heat comparisons with and without
+the angular spatial difference have respective errors
+
+  C[r^8 epsilon_b + r^(-1)(1+t)^(-12)],
+  C[r^8 epsilon_b + r^(-1)(1+t)^(-14)]                              (14)
+
+for 0<=t<=T n. In both cases the Wilson fourth-moment comparison is
+made FIRST with the bounded difference coefficients on phi, as in
+(8); its absolute cost remains C r^8 epsilon_b. The integrations by
+parts below concern only the Gaussian lattice covariance.
+
+Perform the finite spatial summations by parts exactly at the two
+ends. There are now four unit spatial differences on the Wick
+covariance, with coefficient r^4, and the compact samples phi
+remain as the smearing weights. For the spatial loss insert also
+(2-tau_d-tau_(-d))/2 for the rounded shift d, |d|<=Cr, before
+averaging. It factors as (I-tau_d)(I-tau_(-d))/2. Telescoping along
+coordinate paths bounds these two extra differences by C r² terms
+with two additional unit differences. The Wick kernel of the clover
+prices is a finite sum of products of two lattice curl covariances
+with fixed face offsets. For k unit differences its error against
+the same differences of the continuum sample is <=C_k |x|^(-9-k)
+at large displacement x. Indeed for the curl itself the k extra
+Fourier factors exp(i q_j)-1 give an additional 2^(-jk) on the
+dyadic shell |q| comparable to 2^(-j) in section 7. Shifting the
+continuum kernel by fixed face offsets costs one power of |x|^(-1).
+The finite-difference product rule gives the stated squared-kernel
+error. All intermediate offsets keep the same time separation.
+
+At long times these errors after rescaling by r^8 and applying four
+or six differences are respectively O(r^(-1)(1+t)^(-13)) and
+O(r^(-1)(1+t)^(-15)). For bounded t the positive temporal margin
+suffices in the same estimates. In the continuum kernel the scaled
+unit differences are averages of the corresponding spatial derivatives
+over displacements O(1/r). After integration by parts the target
+unsmeared kernels thus decay as (1+t)^(-12) and (1+t)^(-14).
+For the second estimate use the double integral of the Hessian for
+the symmetric translated difference; replacing d/r by the desired
+bounded displacement changes it by O(r^(-1)(1+t)^(-14)).
+Temporal rounding has the same or smaller cost. The Riemann sums
+of the remaining smooth compact phi weights introduce O(1/r)
+times the indicated decays, including terms where one derivative
+falls on a smearing weight. This proves (14) at lattice times;
+the positive difference measure and its positive comparison heat
+allow interpolation between adjacent ticks as in section 12.
+
+Both n^14 r^8 epsilon_b and n^12 r^8 epsilon_b tend to zero because
+22 alpha<1/240. The combined stencil diameter O_T(r²) stays inside
+the b^(1/16) chart. At t=n/x the decaying errors in (14) contribute
+only O(1/r) times the needed cumulative bounds. The previous vague
+limits, tail estimates and Fejer calculations therefore apply with
+n h_b -> R0/p. The physical preparation window is O(ar), and the
+physical duration used to identify the filtered energy distribution
+is O(ar²). Even this implementation, which spends every available
+fine clock on the preparation, has ar² -> 0. Passing to time of order
+one in physical units lies beyond (14) and its Ward input.

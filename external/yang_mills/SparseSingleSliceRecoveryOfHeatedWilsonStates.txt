@@ -1,0 +1,172 @@
+Recovering a physical Wilson state from one sparse addition to its retained record
+
+18 November 2026. All probabilities and Hilbert norms are in the
+original homogeneous finite-spatial-regulator stationary SU(2) Wilson
+law. The estimate concerns a prescribed central time and applies to
+every normalized physical low-energy state, including superpositions.
+It also applies directly to time-smoothed states in their true heat
+norm. The original record alone has not been shown to suffice.
+
+1. Which additional spins are observed
+
+Let M be the stationary physical Perron transfer, H=-log(M)/a, and
+delete any finite set E of spatial-link worldlines with no common
+spatial action face. Xi contains their complete retained exterior
+through time. A cut function f(X_0) uses the actual complete spatial
+slice at time zero. Call a temporal bond on a deleted line bad if it
+fails the field-strength or alignment test of
+ExponentialTemporalScreeningOfAConditionedWilsonLink.txt. Badness is
+measurable in Xi. Let Y_e be the record of the spins on line e at
+both endpoints of all its bad bonds, and Xi'=Xi together with all
+these records. The one-tick maximal-correlation comparison in
+OneTickWilsonScreeningWithSparseObservedSpins.txt, sections 1-3, gives
+
+           E Var(f(X_0) | Xi') <= <f,(1-M)f>/(1-q),                (1)
+
+with fixed q<0.363 on the fine tail. Its averaged two-time left side
+equals the single-time expression here by stationarity of the mask.
+For complex sources use conditional squared modulus about the
+conditional mean; equivalently apply the real assertion twice.
+
+Choose an integer W and let D=D_W(Xi) be the subset of deleted lines
+intersecting at least one bad bond during [-W-1,W+1], counting also
+the bonds incident to the ends of this interval. The fixed extra
+margin affects only constants. Enlarge Xi ONLY by the time-zero
+spin on each line in D:
+
+                  R_0 = (Xi, (s_(e,0): e in D)).
+
+The selection uses no hidden spins. In particular this does not
+provide any additional hidden data at earlier or later times.
+There are absolute constants A,C such that, for
+W=ceil(A log(2+beta)), uniformly in the number of deleted lines,
+
+             E Var(f(X_0) | R_0) <= C <f,(1-M)f>.                  (2)
+
+Both Xi and the masked additions transform covariantly under gauge
+changes; for physical f the conditional variances are invariant.
+
+2. Proof by orthogonal components in the actual conditional product
+
+Fix Xi. The law of the hidden histories factors over the lines.
+This follows at finite spatial cutoff from the original conditional
+action and uniform fixed-beta forgetting of arbitrarily distant
+time walls. Let mu_e be the true usually non-Haar conditional
+time-zero spin law, and let T_e be the regression operator from
+this spin to its record Y_e, with both measures at this same Xi.
+It is a contraction in L2, takes constants to constants and
+centered functions to centered functions.
+
+For e outside D there are no pins near zero. Passing any arbitrary
+left and right boundary weights through the good buffers up to
+the central spin changes the log ratios of their incoming messages
+by at most C beta (0.64)^(W-O(1)) on S3, by the good-bond Hilbert
+diameter bound. This estimate compares any two outer spin values;
+integrating any mixing law for the outer walls preserves the
+normalized density-ratio bound. It applies to the law with the
+full far pin record and to the original law without that record.
+Relative to mu_e its conditional density is between exp(-u_W)
+and exp(u_W), where u_W=C beta (0.64)^(W-O(1)); the constant
+accounts for both sides and subsequent normalization. Thus, on
+the centered subspace,
+
+            ||T_e|| <= delta_W=exp(u_W)-1      for e outside D.   (3)
+
+Indeed each conditional expectation of a centered unit vector
+is the integral of that vector times the density minus one,
+bounded in absolute value by delta_W. On e in D one always has
+the trivial contraction bound 1. Fix A sufficiently large so that
+delta_W<=1/2 throughout the fine tail.
+
+At fixed Xi the cut function is a function of the independent
+spins s_(e,0). Decompose it orthogonally as sum_S f_S over all
+subsets of E: in each factor use constants or the centered
+subspace of L2(mu_e), choosing the centered factors precisely
+for e in S. The empty component is its Xi-conditional mean.
+Projection onto Xi' acts as the product of the T_e. Different
+components remain orthogonal in the product of the record laws.
+For every S containing even one line outside D,
+
+                ||(product_e T_e) f_S|| <= delta_W ||f_S||.
+
+Projection onto R_0 instead keeps exactly the components S
+contained in D. These two facts give the pointwise-in-Xi estimate
+
+  (1-delta_W^2) Var_remaining(R_0 | Xi)
+                         <= Var_remaining(Xi' | Xi),               (4)
+
+where the two terms are respectively the conditional expectations
+given Xi of Var(f | R_0) and Var(f | Xi'). On the left the
+unscaled term is sum_(S not contained in D) ||f_S||^2. On the
+right each such component contributes at least 1-delta_W^2 times
+its squared norm. Taking expectations and using (1) proves (2).
+This argument incurs no union cost in the spatial volume and
+imposes no independence between the chosen mask and Xi.
+
+3. Relative bounds for projected and positive-heat sources
+
+For any unit f=P_[0,Lambda] f, (2) gives a squared prediction error
+<=C(1-exp(-a Lambda))<=C a Lambda even if its spatial momentum or bare
+preparation were unrestricted. Namely the least-squares estimate
+is the actual conditional expectation given R_0. For any cut
+source F and integer n>0 with 0<C_F(2n)<infinity and
+C_F(n)<infinity, define C_F(j)=<F,M^j F> in the original state
+and f=M^n F/sqrt(C_F(2n)). The source may be centered before
+heating. First for L2 F, (2) yields
+
+ E Var(f | R_0) <= C[1-C_F(2n+1)/C_F(2n)]
+                <= (C/n) log[C_F(n)/C_F(2n)].                    (5)
+
+Indeed log C_F is convex since M is positive, so the last one-tick
+log slope is at least the average over [n,2n], and 1-x<=-log x.
+The same bound holds for a prepared limit obtained in the Hilbert
+norm with convergent indicated Grams; conditional expectations
+are contractions. If an= s+o(1)>0 and the ratio of the true Grams
+at these two positive physical times stays bounded, (5) is O(a).
+This statement concerns the normalized continuum preparation and
+has no factor involving its bare norm. No bound of this type on a
+ratio whose physical denominator vanishes has been assumed.
+
+4. How sparse is the central record?
+
+Per deleted line the original probability of membership in D is
+<=C(W+2) exp(-c beta), by the one-bond marked kernel price and
+the union bound. Thus E[|D|/|E|] obeys the same estimate for any
+nonempty family, including a fixed positive fraction of a physical
+slice. The new record can still contain many spins in absolute
+number; its expected fraction tends to zero.
+
+It is sparse also under the positive squared law of an arbitrary
+normalized energy-band state. For an event B that some specified
+line has a failed bond on a forward W+O(1)-step window, the
+Perron-normalized marked kernel has norm <=C(W+2)exp(-c beta).
+For k the length of that window, stationarity and the endpoint
+identity give
+
+ E[1_B (|f_0|^2+|f_k|^2)]/2
+     = E[1_B |f_0-f_k|^2]/2 + Re E[1_B conjugate(f_0)f_k]
+     <= <f,(1-M^k)f>+C(W+2)exp(-c beta).
+
+Use the window backward as well, then sum and divide by |E|.
+Discarding the other positive endpoint terms changes fixed
+constants only. For every such unit state one obtains
+
+ E[|f_0|^2 |D|/|E|] <= C[a(W+2) Lambda + (W+2)exp(-c beta)],     (6)
+
+For the heat-prepared f of (5), the same reasoning and
+1-M^k<=k(1-M) replace a Lambda there by its measured one-step loss.
+
+5. The residual question for the original deletion
+
+The original innovation separates exactly into the error in (2)
+and E|E[f | R_0]-E[f | Xi]|^2. If the proposed a log(beta) lower
+bound for the original innovation holds on a normalized fixed
+energy band, all but an O(1/log(beta)) fraction of that innovation
+must already be visible on this sparse set of central spins.
+In the product decomposition these remaining components are
+supported ENTIRELY on D; merely intersecting D is insufficient.
+The law and bounds above are homogeneous and use no selected
+atypical histories. A sparse random set may nevertheless encode
+a correlated physical quantity. Controlling its explanatory power
+in the true heat norm without revealing those spins is still
+necessary to settle the proposed criterion or the mass gap.

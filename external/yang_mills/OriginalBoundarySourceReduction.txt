@@ -1,0 +1,260 @@
+ORIGINAL WILSON BOUNDARY SOURCES FOR THE COMPLETE SEPARATED SOURCE CORE
+2026-11-16. Twenty-second swarm round, parent derivation.
+Construction granted. Continuum Yang--Mills mass gap UNPROVED.
+
+1. Exact result and its scope
+
+Every original source supported inside a fine cube can be replaced by a
+function of the cube's original external plaquette collar. This replaces
+4(R-1)R^3 interior link variables by a collar with exactly32R^3-24R^2
+links. It preserves all correlations with exterior observables, the
+physical OS vector when the whole halo stays future, and the calibrated
+chessboard budget when the halo stays in one physical cell.
+
+For disjoint source halos the replacements preserve COMPLETE separated
+source-word correlations, not just singleton means. This gives exact
+boundary-shell representatives for the accepted separated smeared source
+core before every continuum limit. No accumulation of cutoff errors or
+extra inverse powers from the smearing sums occurs: the identities hold
+term by term at each sufficiently fine cutoff.
+
+This reduction does not bound the remaining boundary dependence. The
+complete Bayesian RG posterior generally changes; only its mixed OS
+functional on admissible future coarse probes is preserved. A different
+minimizing-branch replacement preserves the whole posterior, but is not
+claimed to have support only on the boundary. These two operations must
+not be conflated.
+
+2. Original conditional integral and exact collar inventory
+
+Use the finite4D SU2 Wilson torus with EVERY original plaquette retained,
+normalized Haar prior and dmu=Z^-1 exp(-beta S)dHaar. Embed an unwrapped
+vertex cube V_R={0,...,R-1}^4, R>=2, far enough from the periodic seams.
+Let E_R contain all positive links with both endpoints in V_R:
+
+                    |E_R|=4(R-1)R^3.
+
+Let P_E be all original plaquettes containing an E_R link. Define the
+external collar D_E as all edges of P_E that are not in E_R. If f depends
+only on E_R, its original conditional expectation is EXACTLY
+
+ b_E(z)=Q_E f(z)
+       = integral f(u) exp[-beta S_E(u,z)] dHaar_E(u)
+         /integral exp[-beta S_E(u,z)] dHaar_E(u),                 (1)
+ S_E=sum_(p in P_E) [1-Re U_p].
+
+The denominator is strictly positive at every boundary configuration.
+All outside action factors cancel from this conditional integral. This
+is the original law, not an assumed effective coarse specification or
+an unweighted Haar regression. Gauge covariance of the conditional law
+makes b_E gauge invariant whenever f is. Compactness makes the integral
+finite for every finite-cutoff calibrated source.
+
+The exact collar consists of two disjoint kinds of original links:
+ - 8R^3 outward crossing links, one layer across each of the eight faces;
+ - 24(R-1)R^2 tangential links one unit outside a face.
+
+Thus
+
+ |D_E|=32R^3-24R^2,    |D_E|/|E_R|=2(4R-3)/[R(R-1)].            (2)
+
+There are6(R-1)^2 R^2 internal plaquettes and24(R-1)R^2 straddling
+plaquettes, totaling6(R-1)R^2(R+3). A straddling plaquette has one
+interior link, two crossing links, and one exterior tangential link.
+No plaquette that crosses two different coordinate faces has an
+interior link. These observations enumerate every original interaction
+without replacing noncommuting face words by their linearization.
+
+Every exterior tangential link belongs to exactly one straddling face.
+A crossing link at a given boundary point belongs to the number of
+nearest neighbors of that point inside the corresponding3D face, hence
+between3 and6. In particular its original boundary incidence is at most6.
+
+3. Exact exterior, OS, and source-budget identities
+
+Set r=f-b_E. The defining conditional identity gives Q_E r=0. For every
+bounded W measurable outside E,
+
+                 E_mu[W f]=E_mu[W b_E].                         (3)
+
+If E and its full original halo lie strictly inside the positive-time
+half, b_E remains a future observable. For any future g, reflection
+invariance and the fact that theta g is outside E give
+
+ B_mu(r,g)=E_mu[conj(r) theta g]=0,
+                         [b_E]=[f].                             (4)
+
+On the torus this uses the nonwrapping window and BOTH reflection-seam
+margins. In the separate stationary infinite-time application it uses
+the actual original local Gibbs specification with the Perron boundary
+weights retained outside the update. It is not a new locality claim for
+the unknown continuum vacuum or the represented intermediate RG law.
+
+When E and its halo lie in one actual chessboard cell, reflect the
+conditional expectation into each cell. All other cell functions are
+outside the refreshed region. Equation(3) therefore removes the updates
+one at a time from the replicated product, BEFORE taking its root:
+
+                     rootTest(b_E)=rootTest(f).                  (5)
+
+This is the original update identity of SwarmPhysicalPropagationLedger,
+now with the explicit area-sized collar. Thus every accepted constructed
+Wcmain budget for f is inherited exactly by b_E. No ordinary uniform
+Lp bound on a renormalized point field is assumed. In particular the
+possibly large pointwise size of f is not a new cost in(5).
+
+4. Complete separated words and the ordered continuum limits
+
+Let f_i be supported in E_i, and suppose the full halos E_i union D_i
+are pairwise disjoint. Put b_i=Q_(E_i)f_i. For W outside every E_i,
+
+ E_mu[W product_i f_i]=E_mu[W product_i b_i].                     (6)
+
+Proof: expand the difference by the exact telescoping identity
+
+ product_i f_i-product_i b_i
+  =sum_i (product_(j<i)b_j)(f_i-b_i)(product_(j>i)f_j).
+
+Every other factor, including W, is outside E_i, so each summand
+integrates to zero by Q_(E_i)(f_i-b_i)=0. This proof retains the actual
+interactions between all the source regions; it does not assume the
+sources or their boundary fields are independent. The disjoint-halo
+condition is a support condition ensuring that the other conditional
+representatives do not read the refreshed variables.
+
+If all source halos are future, the same argument applied to each
+residual against every reflected future test gives
+
+                    [product_i f_i]=[product_i b_i].             (7)
+
+It also preserves their complete mixed OS Gram matrix with ANY admissible
+future test family, even if those tests overlap the source regions.
+The reflected test remains outside each positive E_i. Each singleton
+budget in the original planted source bound is preserved by(5).
+
+The primary original source is literally a bounded local bare section
+at every finite cutoff, with its terminal inverse, a_N^(-d) and threshold
+scaling already present: pinned Source/Insertion.lean77--87 and
+Source/Construction.lean109--115. No factor is removed before applying
+(1). A fixed finite word of such stencils fits in separate cubes once
+the mesh is sufficiently fine compared with its positive physical
+separation and reflection margins.
+
+One may choose shrinking physical collars at least as large as the first
+RG read scale. For example let J_N,L_(N-1) be the actual first-step patch
+parameters and R_N=20(J_N+4)L_(N-1), enlarged if needed to fit the finite
+source stencils. Then a physical diameter bound is
+
+ rho_N=(R_N+2)a_N
+       =20(J_N+4)a_(N-1)+2a_N ->0.                              (8)
+
+The accepted halo estimate in ForwardRGPhysicalTimeBridge supplies this
+limit. For any fixed compact separated smearing domain, there is a
+positive minimum separation between the specified insertion supports,
+and a positive distance from the reflection seams. Therefore(6)--(7)
+hold UNIFORMLY for every placement in its fine Riemann sums for all
+sufficiently large N at each fixed physical period. Finite sums,
+linear combinations and conjugated/reflected words preserve the equality.
+There is no error to multiply by the number of lattice placements.
+
+Consequently the original accepted correlations and these boundary-source
+correlations have the SAME mesh limits, followed by the SAME accepted
+volume limits. Their physical Gram limits agree on the entire separated
+positive-time source core. This identifies alternative representatives
+of those existing states; it does not identify them with forward-pulled
+coarse probes, claim convergence of their pointwise functions, or assume
+uniform moment bounds at coincident insertions. Contact terms lie outside
+the separated-core statement.
+
+5. What is preserved after an actual RG push
+
+Let P be the actual forward observable kernel and C its Euclidean Bayes
+adjoint with the true coarse law. For a complete future word F and the
+boundary representative F_b in(7), the exact mixed identity gives
+
+ B_m(C F_b,g)=B_N(F_b,Pg)=B_N(F,Pg)=B_m(CF,g)                     (9)
+
+for every admissible buffered coarse future g. Their original physical
+norms also agree. Hence their finite-probe Schur defects and optimized
+physical reconstruction errors are identical. If A_S is any finite
+buffered future invariant algebra, testing(9) against all bounded g in
+that algebra gives the almost-everywhere identity
+
+ E_mu_m[theta C F_b | A_S]=E_mu_m[theta C F | A_S].               (10)
+
+The conjugation in B is harmless: take conjugates of the equality of
+the representing linear functionals. This is the local physical mixed
+density controlled in SwarmForcedPhysicalDefect. The GLOBAL posterior
+C F_b need not equal CF, nor is C itself being treated as a physical
+Hilbert-space adjoint. Equation(9) is what is needed in the physical
+reconstruction test.
+
+There is a complementary exact extension of the previous parent note.
+For each disjoint region let H_i and Q_i be its actual minimizing-branch
+event and prediction statistic, and define
+
+ f_i^sharp=f_i-1_(H_i)(f_i-E[f_i|Z_i,Q_i,1_(H_i)]).
+
+Assume their COMPLETE RG read halos are pairwise disjoint. The difference
+r_i has Q_(E_i)r_i=0 and, on H_i, the actual kernel depends only on
+Z_i,Q_i. Every other source or repaired source is Z_i-measurable.
+Thus the same telescoping proof also gives the stronger identity
+
+                   C(product_i f_i^sharp)=C(product_i f_i).      (11)
+
+Later posterior compositions retain it. This keeps every joint marker,
+not a product of singleton posteriors. It is still a local null-state
+repair, NOT the boundary-only replacement b_i, and it does not decrease
+the physical reconstruction error. Shrinking full RG halos make it
+applicable to the same separated core for sufficiently large N.
+
+6. The remaining boundary response is an actual connected correlation
+
+There is an exact differential test for the unproved boundary control.
+Keep f supported inside E. Vary one exterior link z_e by z_e exp(tX),
+with a unit SU2 Lie-algebra generator in quaternion normalization, and
+write dot S_E for the derivative of the full original conditional action.
+Differentiation under the compact conditional integral in(1) gives
+
+ d b_E/dt =-beta (E_E[f dot S_E]-E_E[f] E_E[dot S_E]).           (12)
+
+This bilinear covariance expression, written explicitly for complex f,
+uses the original conditional Wilson law and its full
+positive denominator. Each incident plaquette derivative has absolute
+value at most1. The exact incidences above therefore imply
+
+ |d b_E/dt|<= beta n_e sqrt[Var_(mu_E(.|z))(f)],
+ n_e=1 for exterior tangential links,   n_e<=6 for crossing links. (13)
+
+Here Var(f)=E_E|f-E_E f|^2 is the Euclidean conditional variance at fixed boundary;
+it is not declared a physical energy or uniformly bounded after source
+renormalization. Formula(12) locates the missing estimate: connected
+response between an interior source and a boundary interaction. The
+area-sized support and the exact budget preservation do not make this
+response contractive or exponentially small.
+
+An original-law bound on this response, or a corresponding boundary
+observation/coercivity estimate, would advance the retained physical
+contraction problem. Neither follows from ordinary rare-event probability,
+the disappearance of local OS-null innovations, or the count in(2).
+No common physical exponential or continuum mass gap is proved here.
+
+7. Verification scope
+
+Companion: scripts/probe_yang_mills_original_boundary_source_reduction.py.
+The geometry is enumerated from all original plaquette words. Finite
+conditional probability models test joint-word/exterior/OS identities
+and the distinction between complete posterior and mixed physical data.
+They do not simulate the accepted nonlinear RG or replace the analytic
+original-law proofs. Eleven exact cases and compilation PASS: four
+full4D cube inventories, one21-face conditional patch inventory, three
+coupled two-patch sign-grid word models, and three Q8 complex-source
+boundary-response checks with rational weights. Haar is explicitly
+replaced by a finite grid in the latter probability diagnostics; the
+actual-law assertions are established by the preceding analytic proof.
+
+Full independent analytical reviews by nonflat_measure and
+noncommuting_sources PASS. The latter also passed a separate diagnostic
+code/scope audit. The derivative covariance was written explicitly in
+bilinear form to avoid ambiguity for complex calibrated sources.
+No prior hashed artifact or Lean file is modified.

@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonMagneticInterval
+
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.bracket_floor
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.bracket_slope
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.first_increase
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.second_increase
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.two_channels
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.derivative_difference
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.angle_transfer
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.repeated_charges
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.occupancy_slack
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.weighted_gram
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.weighted_trace
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.rescaled
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.rescaled_root
+#print axioms UnifiedTheory.Audit.WilsonMagneticInterval.ledger

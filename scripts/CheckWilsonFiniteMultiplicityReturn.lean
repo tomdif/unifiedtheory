@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonFiniteMultiplicityReturn
+
+#print axioms UnifiedTheory.Audit.WilsonFiniteMultiplicityReturn.close_moduli
+#print axioms UnifiedTheory.Audit.WilsonFiniteMultiplicityReturn.minimum_energy_step
+#print axioms UnifiedTheory.Audit.WilsonFiniteMultiplicityReturn.phase_cost
+#print axioms UnifiedTheory.Audit.WilsonFiniteMultiplicityReturn.minimum_norm
+#print axioms UnifiedTheory.Audit.WilsonFiniteMultiplicityReturn.sum_energy
+#print axioms UnifiedTheory.Audit.WilsonFiniteMultiplicityReturn.rayleigh_normalization
+#print axioms UnifiedTheory.Audit.WilsonFiniteMultiplicityReturn.trace_absorb
+#print axioms UnifiedTheory.Audit.WilsonFiniteMultiplicityReturn.small_trace_drop
+#print axioms UnifiedTheory.Audit.WilsonFiniteMultiplicityReturn.round_half
+#print axioms UnifiedTheory.Audit.WilsonFiniteMultiplicityReturn.both_clocks
+#print axioms UnifiedTheory.Audit.WilsonFiniteMultiplicityReturn.rank_ceiling

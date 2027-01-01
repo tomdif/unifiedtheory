@@ -1,0 +1,415 @@
+AN INVERSE-SQUARE OVERLAP CRITERION IN THE ACTUAL WILSON CONDITIONAL SPACE
+2026-11-16. Thirteenth swarm round, noncommuting-sources branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+Continuous Hilbert-space proofs and finite diagnostics; no Lean claim.
+
+1. What is new here
+
+There is a direct inverse-square finite-size criterion for the ORIGINAL
+Wilson conditional-refresh operators on L2 of continuous SU2 variables.
+It improves the earlier surface/volume O(1/L) sufficient threshold at
+the level of projection overlap. No finite-dimensional spin theorem is
+silently applied to L2(SU2), and no unknown parent gap is used as input.
+
+Let Y be a finite set of updated spatial links in the product-kinetic
+space-time law, with its original exterior collar fixed. Suppose Y has
+s decompositions Y=A_i union B_i whose overlaps are mutually disjoint.
+Let all conditional gaps on the children A_i,B_i, INCLUDING every
+induced collar value, be at least gamma. Suppose the graph distance
+between Y\A_i and Y\B_i exceeds24k, where k>=1. Set a_s=1+1/s.
+For any0<epsilon<1, the explicit finite condition
+
+ gamma >=[197 a_s/(4k^2(1-epsilon))]
+                                  arcosh(1/epsilon)^2           (1)
+
+implies the actual conditional parent bound
+
+                 gap(H_Y)>=(1-epsilon)gamma/a_s.                (2)
+
+For rectangles split perpendicular to one coordinate, the separation
+requirement improves from24k graph steps to just2k steps in that cut
+coordinate. The same improvement holds for minimum circular coordinate
+distance on an even periodic axis. The14-neighbor constant197 in (1)
+is unchanged. This refinement is proved at the end of section4.
+
+Every operator in (1)-(2) retains the original conditional density and
+all generated dependence. The strict finite-fiber positivity needed
+in the proof follows, for example, from the explicit original cutwidth
+comparison in WilsonPatchCutwidthCoercivity; it is not an unknown
+uniform physical gap. Sections2--4 prove (1)-(2) directly.
+
+An explicit multiscale corollary below reduces a volume-uniform result
+to a FINITE family of rectangles and their collars at one starting
+scale, with deliberately large universal constants. The outstanding
+input is a sufficiently strong lower bound on that family. Existing
+all-input smoothing supplies rigorous finite operator certificates,
+but does not supply their required singular-value margin at weak
+coupling. This distinction is retained throughout.
+
+Primary-source context: Lemm--Lucia, arXiv2409.09685v1, develops the
+inverse-square frustration-free gap strategy, with a logarithmic
+qualification in its general scaling theorem. Its stated local spaces
+are finite dimensional. Their overlap recursion and refined polynomial
+strategy motivate the audit here; the proofs below use bounded
+projections, spectral calculus and the original conditional kernels
+instead of importing that local-dimension assumption.
+https://arxiv.org/html/2409.09685v1
+
+2. Actual conditional operators and the exact collar family
+
+The probability law is the periodic product-kinetic representative
+
+ rho proportional to product_t exp[-beta S_sp(U_t)]
+                 product_(t,e) exp[beta U_(t,e).U_(t+1,e)].       (3)
+
+It restricts to the original physical Wilson transfer on the spatial
+gauge-invariant sector, with the same Perron state. We do not identify
+its full kernel with the separately gauge-integrated kernel. A variable
+has four spatial plaquette interactions and two temporal bonds, with
+14 distinct interaction neighbors on sides at least4.
+
+On a finite conditional region Y, Q_i integrates only i against its
+exact conditional tilted-Haar law, and P_i=I-Q_i. For D subset Y let
+
+ H_D=sum_(i in D)P_i,
+ E_D=conditional expectation given all variables outside D.      (4)
+
+Strict positive density and Fubini imply ker H_D=ran E_D. In fixed
+Haar coordinates the conjugated Q_i is the normalized square-root
+conditional rank-one kernel on i, with its neighbor variables as
+parameters. Nonneighbor Q_i commute. These facts remain true with
+arbitrary original collar fields. Local spaces are infinite dimensional;
+all operators in (4) are bounded and defined on the full L2 space.
+
+The child gap in (1) means a bound on every conditional fiber of H_A
+and H_B inside Y. Thus it requires original conditional laws on the
+children with the variables in Y\A or Y\B ALSO allowed to be arbitrary.
+A gap for one identity collar or for just the largest cube is not this
+input. Neither is the gap of a collective full-patch Metropolis update.
+The updated sets and every touching original interaction must remain
+the ones specified in (4).
+
+At finite beta and finite Y the conditional gap lambda_Y is strictly
+positive. For instance the continuous canonical-path comparison gives
+lambda_Y>=exp[-4beta(w_Y+6)]/|Y|, where w_Y is a factor cutwidth.
+The weaker bounded-density comparison would already suffice for strict
+positivity. Also lambda_Y<=1: a centered test depending on one variable
+has zero P_j energy for every other variable, and its remaining
+projection energy is at most its variance. No useful uniform lower
+bound is inferred from this observation.
+
+3. Overlap recursion in arbitrary Hilbert dimension
+
+For Y=A union B, strict positivity gives
+ran E_A intersect ran E_B=ran E_Y. Define the Friedrichs angle
+
+                       delta=||E_A E_B-E_Y||.                  (5)
+
+On the complement of ran E_Y the two-projection identity gives
+
+ (I-E_A)+(I-E_B)>=(1-delta)(I-E_Y).                            (6)
+
+One proof restricts the projections to this complement and uses
+||E_A+E_B||<=1+||E_AE_B||. This norm inequality follows by applying
+the block map f -> (E_A f,E_B f) and bounding the off-diagonal Gram
+blocks E_AE_B by delta. No eigenbasis or finite dimension is required.
+
+If both children have gap at least gamma, then
+H_A+H_B>=gamma(1-delta)(I-E_Y). Average this over the s decompositions.
+Since H_A+H_B=H_Y+H_(A intersect B), and the s intersections are
+disjoint, sum_i H_(A_i intersect B_i)<=H_Y. Therefore
+
+             lambda_Y>=gamma(1-delta_max)/(1+1/s).               (7)
+
+This is the exact recursion, including the overlap multiplicity cost.
+For an iterated hierarchy with contraction losses delta_j and disjoint
+overlap counts s_j, it gives the product of (1-delta_j)/(1+1/s_j).
+The norm and the collar are the actual conditional ones at each stage.
+
+4. A direct polynomial overlap bound and noncircular elimination
+
+Order the12 proper colors of the interaction graph, and let R_Y be
+one sweep of the Q_i for i in Y. Put S_Y=R_Y^*R_Y. The direct projection
+loss calculation, using at most14 noncommuting neighbors per update,
+gives
+
+        0<=S_Y|_(ker H_Y perpendicular)<=b I,
+                b=196/(196+lambda_Y).                         (8)
+
+For a polynomial p of degree at most k with p(1)=1, the following
+identity is exact whenever24k<dist(Y\A,Y\B):
+
+                      E_A p(S_Y) E_B=E_A E_B.                  (9)
+
+To prove it first take p(x)=x^j. Read the at most24j color layers from
+left to right. A one-site Q_i with center in A can be commuted left and
+absorbed into E_A unless its center neighbors a previously retained
+center. Initially only centers outside A must be retained. Within an
+independent color layer no chain of retained centers can advance by
+more than one graph step. Thus every retained center is within24j
+steps of Y\A. The separation condition puts all retained centers in B,
+so the remaining factors absorb into E_B on the right. This gives
+E_A S_Y^j E_B=E_AE_B. Linearity and p(1)=1 give (9). Neighbor variables
+in a kernel are not confused with its central update variable.
+
+Use the real self-adjoint Chebyshev filter
+
+ p_k(x)=T_k(2x/b-1)/T_k(2/b-1),
+ theta=arcosh(2/b-1)=2 asinh(sqrt(lambda_Y)/14).
+
+It fixes ker H_Y and has centered norm at most sech(k theta).
+Equations (5),(8),(9) therefore imply the dimension-independent bound
+
+             delta<=sech[2k asinh(sqrt(lambda_Y)/14)].          (10)
+
+The lambda_Y in (10) is the UNKNOWN parent gap. Simply substituting a
+desired value would be circular. Instead combine (7) and (10), use
+0<lambda_Y<=1 and asinh(sqrt(lambda_Y)/14)>=sqrt(lambda_Y)/sqrt(197):
+
+ lambda_Y >=(gamma/a_s)
+                  [1-sech(2k sqrt(lambda_Y)/sqrt(197))].        (11)
+
+The function (1-sech(c sqrt(x)))/x is strictly decreasing on x>0.
+Indeed its derivative sign reduces to
+u tanh u <=2(cosh u-1), which follows from tanh u<=u and
+cosh u-1>=u^2/2; the inequality is strict for u>0.
+Put m=(1-epsilon)gamma/a_s. Condition (1) gives
+sech(2k sqrt(m)/sqrt197)<=epsilon. If0<lambda_Y<m, the decreasing
+ratio makes the right side of (11) strictly larger than lambda_Y,
+a contradiction. This proves (2). Strict finite-fiber positivity
+excludes the otherwise possible solution lambda_Y=0.
+
+In particular (1) is a FINITE child-gap test with an inverse-square
+overlap length. It is not a theorem that every positive finite block
+gap propagates. Its explicit constant and the complete child/collar
+family must be checked.
+
+For the rectangular cuts used below there is a stronger exact identity.
+Refine the12 colors by parity of the CUT coordinate, using at most24
+colors, and order the two parities first. Let E and O be the sweeps
+within those parities. They need not be projections. The full sweep
+R=OE still has the14^2 loss (8), independent of its number of colors.
+Its palindrome S=E^*O^*OE has three maximal parity runs; adjacent copies
+merge, so S^k has2k+1 runs. In the left-absorption proof of (9), the
+first run cannot extend the cut-coordinate range of the seeds Y\A:
+same-parity interaction neighbors have ZERO displacement in that
+coordinate, since every edge changes a base coordinate by at most1.
+Each later run can extend that range by at most1. Thus (9)-(11) hold
+whenever the exclusive fringes have coordinate separation greater than
+2k. For an even periodic axis use minimum circular distance from the
+seed interval; the same argument grows its two endpoints by at most1
+per parity change. This refinement concerns aligned cuts, not arbitrary
+sets specified only by their graph distance.
+
+5. An explicit finite-start multiscale consequence
+
+The following deliberately loose constants make the finite-data content
+precise. Suppose L0 is an integer, L0>=10000, and every rectangular
+conditional region with all four side lengths at most L0, all three
+spatial orientations included at each base point, and EVERY original
+collar has heatbath gap at least gamma0>0. If
+
+                         gamma0 L0^2 >=10^13,                  (12)
+
+then all finite rectangular conditional regions obey
+
+                              gap>=e^(-2)gamma0.               (13)
+
+Here is an explicit construction, so (12) is not an appeal to a
+finite-dimensional theorem. Let M0=L0, M_(r+1)=floor(3M_r/2). Increase
+one of the four permitted side lengths in cyclic order at each stage j.
+Before that increase its old bound is M_r, r=floor((j-1)/4).
+Take s_j=(j+1)^2 and epsilon_j=1/[2(j+1)^2]. A parent whose enlarged
+side is between M_r+1 and M_(r+1) has a central interval of length at
+least M_r/2 in which both child endpoints can be placed. Select s_j
+disjoint overlap strips of width w_j=floor(M_r/(4s_j)). Both children
+then belong to the previous family. The exclusive fringes have graph
+distance at least w_j+1 in the cut coordinate. Use the coordinate-parity
+refinement and take k_j=floor(w_j/2).
+
+The following elementary bounds suffice:
+
+ M_r>=(L0/2)(3/2)^r,
+ M_r>=32s_j,
+ k_j>=L0(3/2)^r/(32s_j).                                  (14)
+
+The second follows uniformly in j from L0>=10000. For example with
+x=j+1, r>=(x-5)/4, ln(3/2)>2/5 and (3/2)^(5/4)<2,
+64 s_j/(3/2)^r <=128 x^2 exp(-x/10)<7200.
+
+Iterating (2), the accumulated gap is at least gamma0 times
+product_j (1-epsilon_j)/(1+1/s_j), which exceeds e^(-2). This follows
+from -log(1-epsilon_j)<=4/(7s_j), log(1+1/s_j)<=1/s_j and
+sum_(j>=1)1/(j+1)^2<2/3.
+
+For completeness, (12) ensures the threshold (1) at every stage.
+Its sufficient constant is
+ e^2 sup_j {197(1+1/s_j)(32s_j)^2 arcosh(2s_j)^2
+                   /[4(1-epsilon_j)(3/2)^(2r)]}.
+This is less than10^13: use e^2<8,
+197(1+1/s_j)/[4(1-epsilon_j)]<71,
+arcosh(2x^2)<=2log(2x)<=2sqrt(2x), and
+(3/2)^(-2r)<3 exp(-x/5). The resulting bound is
+8*71*32^2*24 max_(x>0) x^5 exp(-x/5)
+ <8*71*32^2*24*(75/8)^5<10^13.
+The exact supremum constant improves by a factor144 relative to the
+general24-layer smuggling estimate; the rounded displayed constants
+are chosen only for a short rigorous numerical bound.
+The constants are intentionally conservative, not practical numerical
+claims. The required starting input is finite but much stronger than
+the cutwidth lower bound currently available.
+
+Rectangles of different aspect ratios and all their induced collars
+are essential in this statement. A single cube computation does not
+certify the starting family. The flat Gaussian low-mode channel has
+gap of order1/L^2 with a small coefficient and does not automatically
+pass (12), consistently with the preceding upper-witness results.
+
+6. Periodic closure and the physical clock
+
+A uniform open-rectangle bound is not silently identified with a
+periodic-box bound. Close the four coordinate directions one at a time,
+using sufficiently large EVEN periodic lengths. Open child rectangles
+may have arbitrary integer lengths; every already closed axis remains
+even, as required by the12-color sweep and physical parity bridge.
+On a circle of even length N, choose two arcs of length about3N/4 covering
+the circle. Their two overlap strips separate the exclusive fringes by
+at least floor(N/4)-2. Each child is an open arc in that direction and
+has the already established bound in the remaining directions.
+Apply (1)-(2) with s=1, epsilon=1/2. If
+
+ k_N=floor((floor(N/4)-3)/2) >=ceil(20/sqrt(gamma_child)),        (15)
+
+then gamma_child k_N^2>=400, larger than the required
+197 arcosh(2)^2, and the parent gap is at least gamma_child/4.
+After four closures, all sufficiently large even periodic side lengths
+therefore have gap at least e^(-2)gamma0/256. Boundary identifications
+do not create short extra interactions once the omitted arcs have
+width at least2. The finite-size and collar hypotheses for the children
+are exactly those preserved by this construction.
+
+The independently proved parity/Chebyshev physical bridge then yields
+
+ gap(H_phys)>=asinh(sqrt(e^(-2)gamma0/256)/14)/a.                 (16)
+
+It uses the actual Perron limit of periodic trace laws and physical
+time a per original transfer step. Conditional-refresh time and the
+polynomial degree are not substituted for physical time. If a varies,
+the initial conditional certificate must give the corresponding lower
+bound at that beta and cutoff. A fixed positive finite-beta constant
+is not itself a uniform continuum mass estimate.
+
+7. What the angle actually measures; rigorous finite certificates
+
+Fix a parent collar b. Put X=Y\B, Z=Y\A and O=A intersect B. Integrate
+the ORIGINAL conditional density over O, keeping the normalized joint
+marginal p_b(x,z) and its marginals p_X,p_Z. Then delta in (5) is exactly
+the second singular value of the compact positive operator
+
+ C_b(x,z)=p_b(x,z)/sqrt[p_X(x)p_Z(z)]                           (17)
+
+between the two product-Haar L2 spaces. Its singular value1 has the
+known vectors sqrt(p_X),sqrt(p_Z). This is conditional maximal
+correlation of the exclusive fringes after the overlap is integrated.
+All interactions generated by that integration are in p_b. Deleting
+them or replacing p_b by a product would set precisely the unknown
+quantity to zero.
+
+There is an h-independent ALL-INPUT cutoff bound for this specific
+kernel. If X contains b_X links, let D_X be the sum of their round-S3
+Casimirs and F_X=1_[0,Lambda_X](D_X). Each original link force has norm
+at most6, hence
+ |grad_i log p_b(x,z)|<=6beta,
+ |grad_i log p_X(x)|<=6beta.
+Differentiating (17) gives a vector multiplier of norm at most9beta.
+Conditional Cauchy--Schwarz followed by marginal integration proves
+
+ ||(I-F_X)C_b|| <=9beta sqrt(b_X/Lambda_X),
+ ||C_b(I-F_Z)|| <=9beta sqrt(b_Z/Lambda_Z).                     (18)
+
+Every cutoff has finite rank, despite the original infinite-dimensional
+local spaces. Thus, with
+eta=9beta[sqrt(b_X/Lambda_X)+sqrt(b_Z/Lambda_Z)],
+
+ delta(b)<=s_2(F_X C_b F_Z)+eta.                               (19)
+
+The second-singular-value perturbation estimate retains the actual
+changing vacuum. It does not freeze the marginal states at Haar, and
+does not assume that the finite compression is Markov. Entries and
+normalizers in (19) are finite original-action integrals.
+
+Uniform collar coverage can also be certified explicitly. If collar
+links change by at most chord distance h and m is the number of their
+factor occurrences in touching interactions, the unnormalized joint
+weight after overlap integration changes by a factor in
+[exp(-beta m h),exp(beta m h)]. Its unnormalized marginals have the
+same bound; the global normalizer cancels in (17). Therefore
+
+                       ||C_b-C_b'||<=exp(2beta m h)-1.           (20)
+
+Pointwise kernel domination implies this norm bound because ||C_b||=1.
+A finite collar net, rigorous integration errors, (18) and (20) give a
+genuine finite certificate for the required angle. Existing physical
+transfer smoothing constants cannot simply be inserted for C_b; (18)
+is derived in its own conditional norm. It is weaker in beta but keeps
+the exact operator and unknown marginal factors.
+
+Neither finite rank nor a small cutoff tail forces s_2 away from1.
+That retained singular-value margin, or the corresponding child-gap
+certificate used in (1), is the presently unrepaired term. Finite
+smoothing is a way to certify it, not a proof that it has the needed
+size uniformly in collars, scale and continuum cutoff.
+
+8. A directly controlled original overlap, and its area cost
+
+For time-direction cuts with a full fixed spatial cross-section of b
+links, (3) is an exact inhomogeneous column Markov chain. The temporal
+coupling between neighboring columns is exp(beta sum_e q_e.r_e).
+Its rectangular log diameter is at most4beta b; multiplication by any
+positive left/right messages cancels from that diameter. The conditional
+L2 maximal correlation of each edge is consequently at most
+tanh(beta b), by the already proved rectangular-diameter/oscillation
+argument of PhysicalBlockCorrelationBound. Conditional expectations
+along the chain compose as contractions. Hence an overlap of ell full
+columns gives the original-law angle bound
+
+                       delta<=tanh(beta b)^(ell+1).             (21)
+
+This agrees with the independent collective-window branch and retains
+all spatial interactions as column weights. It is uniform in the
+original external fields. For b=3L^3 it requires an overlap of order
+exp(6beta L^3) to make a fixed small contraction at large beta; an
+overlap of order L does not suffice under this estimate. The area cost
+cannot be removed by declaring each individual block refresh to have
+gap1. Spatial-angle control remains a separate problem.
+
+9. Remaining proof obligation
+
+The inverse-square overlap threshold is now a theorem for the actual
+continuous conditional family, with strict positivity, collar norms,
+finite-start data, periodic closure and physical clock all explicit.
+It avoids the earlier O(1/L) surface-loss mismatch. It does not prove
+the required nonlinear child gaps or retained angle margins through
+intermediate coupling. The available cutwidth estimate ensures positive
+finite fibers but is exponentially weaker than the needed inverse-square
+threshold. The flat-mode upper bound does not supply a lower bound.
+
+A useful next certificate is a uniform lower bound on the finite
+rectangle/collar family strong enough to satisfy (1) at a viable seed
+scale, or certified singular-value bounds (19) that propagate through
+the hierarchy with summable losses. The evidence here does not establish
+either at weak coupling. No physical continuum mass gap is claimed.
+
+Diagnostics: scripts/probe_yang_mills_swarm_conditional_overlap.py.
+Finite quaternion/center cubatures and projection matrices check exact
+identities and constants; they do not replace the continuous proofs.
+
+Verification completed:18 high-level cases PASS (6 complete original
+temporal-word conditional path laws,2 original4D cut-parity pruning
+graphs,6 noncircular threshold checks,3 continuous-S3 kernel/cutoff
+quadratures and1 all-stage constant diagnostic). The exact filtered
+conditional identity has maximum error8.33e-15. Compilation PASS.
+Parent and interacting-transfer independent analytical audits PASS;
+the cut-parity improvement was independently checked by both. Four
+previous weighted-collar artifacts rehashed unchanged. The diagnostic
+process has finished; no dependent background process remains.

@@ -1,0 +1,21 @@
+import UnifiedTheory.Audit.WilsonVelocityChecks
+
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.density_derivative
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.exchange_score
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.velocity_balance
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.moving_extension
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.jacobian_term
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.gaussian_response
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.weighted_energy
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.norm_multiplier
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.conditional_gram
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.projected_cost
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.small_moment
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.entropy_shift
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.representative
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.discrete_zero
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.ward_pair
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.dual_price
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.regular_residual
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.gain_budget
+#print axioms UnifiedTheory.Audit.WilsonVelocityChecks.integrated_pair

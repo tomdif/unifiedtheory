@@ -1,0 +1,224 @@
+CENTER LIFTS OF THE FOUR-DIMENSIONAL SU(2) WILSON MEASURE
+18 November 2026. Analytical proof under the pinned construction's finite-lattice
+chessboard input. The continuum mass gap remains open.
+
+1. Statement and input
+
+Let U have the Wilson law on a four-torus of fine side N, with density
+proportional to exp(beta sum_p u_p), where u_p = tr(U_p)/2 is real. Let
+A_e = Ad(U_e). Write W(A) for the density of this marginal relative to
+product SO(3) Haar measure. Two consequences are proved below.
+
+* The expected absolute conditional covariance given the entire adjoint
+  field decays as exp(-c beta R) across a collar of R fine steps for a
+  bounded local source invariant under vertex center gauge.
+* The positive-time source can be replaced, in its original reflected
+  correlation functions, by an explicit function of the adjoint links
+  in its own box with free boundary signs. The error has the same rate.
+
+Constants are uniform in the torus size for beta sufficiently large.
+Boxes are embedded four-dimensional cubical balls with full faces and
+unwrapped collars. Work on the accepted meshes admitting even cell tilings
+of a fixed fine side b>=2. For a fixed inner box T, constants may depend
+on its size. Radius means distance to the boundary up to fixed lattice
+geometry factors. Distinguish this distance in fine steps from physical time.
+
+The input is the original-measure chessboard estimate of
+ChessboardCollarClusters.txt, sections 2-4. At the pinned revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98, YM/Cells/Certificate.lean
+(laws) and YM/Cells/Embedded.lean (planted) give the reflection input.
+For any set S of distinct plaquettes,
+
+  P(u_p < 1/2 for every p in S) <= exp(-c0 beta |S|).                   (1)
+
+Indeed color by base point modulo b and orientation. One class has at
+least |S|/(6 b^4) members. Place its faces inside distinct cells of a
+translated tiling. Each such cell must have internal energy at least 1/2.
+The chessboard bound for k cells is exp[k(-beta/2+b^4 L_beta)], with
+L_beta=6 log beta+4 log 12+48 from the product-cap partition lower bound.
+For large beta one may take c0=1/(24 b^4). No boundary-conditioned
+analogue of (1) is needed.
+
+2. The switch inside the collar
+
+Given all A, take two independent lifts U,V from their actual Wilson
+conditional law. Relative to any chosen section their link signs have
+the finite Gibbs weight exp(beta sum_p z_p c_p), c_p the half-trace of
+the section's plaquette and z_p its link-sign product. Write V_e =
+(-1)^(epsilon_e) U_e and D=d epsilon over F_2. On a disagreeing face
+(D_p=1) the two half-traces are opposite.
+
+In a larger box B join disagreeing faces if they are faces of the same
+elementary three-cube in B. The degree is at most 20. Each connected
+component C, regarded as a face cochain, is closed on B. Every cube
+meets an even number of disagreeing faces and all of those faces belong
+to the same component. Let X be the event that a component meeting a
+face of T also meets a two-face of the boundary of B. Off X, let C be
+the union of components meeting T. It is a relative cocycle, including
+when it is empty. Cubical cohomology of a four-ball gives
+
+  H^2(B, boundary B; F_2)=0,  H^2(B; F_2)=0,  H^1(T; F_2)=0.            (2)
+
+Use the first equality to choose a primitive h of C vanishing on
+boundary edges of B. Choose deterministically from D, e.g. by fixed
+ordered elimination over F_2. Its extension by zero changes no exterior
+plaquette. Multiplying both lifts by (-1)^h leaves A,D and X unchanged
+and preserves their joint weight. Only half-traces on C flip and their
+pairwise sums there are zero. On T, epsilon+h is closed since C=D on T.
+The last equality in (2) makes it a vertex center gauge. Thus the switch
+exchanges F(U),F(V) for every such gauge-invariant F supported in T and
+leaves any source outside B (with boundary links included) unchanged.
+T is filled even if F itself only uses a loop. This avoids any need to
+choose periods or solve a cochain equation on the entire torus.
+
+For a prescribed simple path of k disagreeing faces, assign to each
+face a copy with nonpositive half-trace. Sum over at most 2^k choices.
+Cauchy-Schwarz, (1), and the two original marginals bound its probability
+by 2^k exp(-c0 beta k/2), after averaging over A. A crossing has a path
+of at least c_geom R faces, starting at one of the faces of T. The
+bounded-degree path count therefore gives P(X)<=C_T exp(-c beta R).
+The two-replica covariance formula and the switch give for exterior G
+
+  |Cov(F,G | A)| <= 2 ||F||inf ||G||inf P(X | A),
+  E |Cov(F,G | A)| <= C_T ||F||inf ||G||inf exp(-c beta R).             (3)
+
+For complex correlations conjugate the first variable as appropriate.
+This also holds for bounded A-dependent sources with the same support
+in the sign variables. Estimates in L^p(A) for fixed finite p follow by
+P(X|A)^p<=P(X|A), with the exponent divided by p.
+
+3. A computable, local adjoint source
+
+For A in B choose any lift s on each edge. Define
+
+  f_B(A) = sum_z F(zs) exp(beta sum_(p in B) (zs)_p^tr)
+           / sum_z exp(beta sum_(p in B) (zs)_p^tr),                     (4)
+
+where (zs)_p^tr is its normalized real plaquette trace. Both sums range
+over all link signs in B, freely including the boundary signs. Reindexing
+makes the formula independent of s. It preserves bounds, positivity, and
+gauge invariance of F when present. In particular ||f_B||inf<=||F||inf.
+
+Sample U from the true torus law. Given U, draw V in B from the free
+sign law in (4) with the same A_B. Its marginal need not be Wilson.
+Given U, the weight of epsilon is exp(beta sum_(p in B)(-1)^D_p u_p).
+For any prescribed connected set C of k faces, consider the event it is
+an entire component of D in B. If possible, C is closed. The absolute
+cohomology equality in (2) supplies an unrestricted primitive. Removing
+C by flipping V using this primitive is injective on that event,
+including for components meeting the free boundary. The event thus has
+conditional probability at most min(1,exp(-2 beta sum_(p in C) u_p)).
+If at most k/6 faces have u_p<1/2, that sum is at least k/4. Otherwise
+a union over subsets and (1) bound the host probability by
+2^k exp(-c0 beta k/6). It follows that
+
+  P(C an entire disagreement component)
+       <= exp(-beta k/2) + 2^k exp(-c0 beta k/6).                       (5)
+
+A rooted connected set of k faces can be encoded by a walk of length
+2(k-1) on a spanning tree, giving at most 20^(2(k-1)) choices per root.
+Summing (5) for k>=c_geom R proves P(X)<=C_T exp(-c beta R) also in
+this asymmetric coupling. This second crossing estimate is necessary
+because the free-box replica does not have the original marginal.
+
+Off X use the relative primitive and flip BOTH lifts as in section 2.
+The exterior Wilson action of U stays fixed and the normalizer of the
+free law depends only on A_B. The switch preserves the joint measure
+and exchanges the two source values. Let H be the sigma-field of all A
+and the actual links outside the interior edges of B. For all bounded
+H-measurable tests the switch leaves the test fixed. Given H the mean
+of F(V) is f_B(A_B). Consequently
+
+  |E[F(U)|H] - f_B(A_B)| <= 2 ||F||inf P(X|H)       almost surely.      (6)
+
+In particular its mean absolute value is <= C_T ||F||inf exp(-c beta R).
+This is an averaged estimate in the original measure, with its original
+exterior marginal, valid also for a test depending on all exterior links.
+
+For a fixed calibrated word or compact smearing from the separated,
+buffered core of CalibratedCoreScreeningAndOSRecovery.txt, use one box
+for each stencil, disjoint inside each word, with reflected copies in
+the opposite half. Telescope one insertion at a time in the reflected
+Gram products. All other insertions in a given product are allowable
+tests in (6). Bounds on bare calibrated coefficients and absolute sums
+of smearing weights in the cited note give
+
+  ||[F_N]-[F_N^adj]||_OS^2 <= C_F a^(-K_F) exp(-c beta R).              (7)
+
+Here F_N^adj uses (4) inside the same smearings with reflected boxes
+chosen by reflection, and K_F is a finite exponent for the whole Gram
+product. For beta asymptotic to c_G log(1/a), c_G>0, R=ceil(log(1/a))
+at fixed period pays every fixed inverse power and aR tends to zero.
+The same estimate holds termwise for separated reflected correlations.
+Thus these local observables of the pushed-forward adjoint measure
+recover the dense core granted by the construction. Equation (7) is
+an absolute approximation for each fixed source, not a uniform operator
+estimate on every vector at a varying cutoff.
+
+4. A local specification estimate for the surviving measure
+
+Write W_B for the free-box adjoint density, that is, the denominator in
+(4) up to a constant. Fix an interior edge e with its entire plaquette
+star in T. For a left multiplication on e by a lift g of an adjoint
+rotation, put L_g(U)=exp(beta sum_(p containing e)(u_p(gU)-u_p(U))).
+It is invariant under vertex center gauge and lies between exp(-12 beta)
+and exp(12 beta). Haar invariance and the sign-fiber sum give exactly
+
+  W(Ad(g) A)/W(A) = E[L_g(U)|A],
+  W_B(Ad(g) A_B)/W_B(A_B) = f_B^(L_g)(A_B).                            (8)
+
+Both ratios are independent of the lift g after integration. Inequality
+(6), projected onto A, bounds their difference by 2 exp(12 beta)P(X|A).
+The event X is the same for all g. Take a common full-measure set for
+a countable dense set of g and extend by continuity. The logarithms of
+the ratios differ by at most 2 exp(24 beta)P(X|A). For normalized
+one-link conditional densities use (8) over Haar rotations and divide
+each ratio by its own Haar integral; each integral is at least
+exp(-12 beta). The half-integral triangle inequality for normalized
+densities bounds their total variation distance by the integral of
+the absolute ratio difference divided by the true ratio integral.
+This proves
+
+  E TV(law(A_e|A_except_e), law_free_B(A_e|A_(B except e)))
+               <= C_T exp(24 beta - c beta R).                            (9)
+
+Both conditionals are on the actual SO(3) link. The expectation uses
+the true exterior distribution. For a large fixed fine radius, (9)
+can be made polynomially small in a to any prescribed power. This is
+locality of the specification. It gives no strict contraction for its
+nearby links or for temporal propagation in physical units.
+
+5. The remaining infrared estimate
+
+For centered local sources the exact decomposition is
+
+  Cov(F,G) = E Cov(F,G|A) + Cov(E[F|A], E[G|A]).                        (10)
+
+Equation (3) handles the first term, even at fixed physical separation
+R of order 1/a. Equations (6)-(7) allow the second term to be studied
+with local adjoint observables. It is this second term which carries
+the full continuum source correlations.
+
+At the flat adjoint configuration, write local SU(2) lifts as exp(X_e)
+in the unit-quaternion metric. Every sign lift has vanishing first
+plaquette derivative there. The Hessian of its negative normalized
+half-trace is z_p |(dX)_p|^2 in direction X. Differentiating the finite
+sign sum gives the exact quadratic form
+
+  Hess(-log W)_I[X,X] = beta m_beta sum_p |(dX)_p|^2,                   (11)
+
+where m_beta is the isotropic finite-volume pure Z_2 Wilson mean z_p.
+The conditional covariance of the first derivatives vanishes exactly
+at I. Take X_2(x)=i cos(2 pi x_1/N) with all other components zero.
+It is co-closed and the quotient by sum_e |X_e|^2 is exactly
+4 beta m_beta sin^2(pi/N). It tends to zero on the stated trajectory
+at fixed physical period, and constant flat holonomies even give zero.
+Thus uniform strictly positive fine-link Hessian coercivity fails on
+a transverse mode. This calculation concerns a local Hessian at one
+background, not the spectrum of the interacting physical Hamiltonian.
+
+A gap requires a common m>0 for the centered adjoint source heat
+correlations after taking mesh first and then physical period to
+infinity. No rate in (3), (7), or (9) controls the second term of
+(10). The nonlinear adjoint propagation is still an open step. The
+new arguments in this note have not been formalized in Lean.

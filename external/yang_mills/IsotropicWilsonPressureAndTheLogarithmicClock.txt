@@ -1,0 +1,195 @@
+Isotropic Wilson cubes and the logarithmic physical-clock contrast
+
+1. Exchanging the four cycles
+
+Use normalized link Haar and the raw plaquette factors
+exp[-b(1-Re U_p)], Re=Tr_fund/2, at the SAME bare coupling and mesh
+on all geometries below. Let F_b(n_0,...,n_3) be log partition per
+lattice site and write F_b(n) for the isotropic n^4 cube, n>=3.
+At a fixed physical spatial side P=Na, define Z(s) using that
+spatial torus and a time circumference s/a ticks. A scalar vacuum
+shift per tick cancels from the contrast. The raw four-dimensional
+partition integral in an arbitrary chosen direction is the trace
+of powers of its gauge-invariant positive Wilson transfer in that
+direction. Hence increasing any one integer side decreases F:
+the unnormalized Schatten norm (Tr T^n)^(1/n) is nonincreasing in n.
+
+For u=na, n<=N/2 and aligned half-periods, define
+
+ C(P,u)=[Z(u)Z(P-u)-Z(P/2)^2]/Z(P),
+ delta_b(n,N)= n^4 [F_b(n)-F_b(N)] >=0.
+
+The original homogeneous signed contrast satisfies
+
+ 0<= C(P,u) <= exp{[P/(P-u)](P/u)^3 delta_b(n,N)} - 1.            (1)
+
+Indeed G(s)=log Z(s)-(s/P)log Z(P) is nonnegative on (0,P],
+convex by the positive spectral expansion, and G(P)=0. Interpolation
+with u and P gives G(P-u)<=u G(u)/(P-u). Since G(P/2)>=0, the
+contrast is <=exp(G(u)+G(P-u))-1. The earlier four-axis bound gives
+G(u)=n N^3[F_b(n,N,N,N)-F_b(N)] <= (N/n)^3 delta_b(n,N).
+Log-convexity gives the lower bound in (1). The geometric factor counts
+three spatial dimensions, even though the comparison uses isotropic cubes.
+
+The isotropic difference uses a single physical local measurement.
+Spatial and temporal translations and axis permutations act on every
+plaquette orientation. Since all partitions equal one at zero coupling,
+
+  delta_b(n,N)=6 n^4 int_0^b ( E_(N,v)[1-Re U_p]
+                                    - E_(n,v)[1-Re U_p] ) dv,      (2)
+
+where E_(m,v) is the actual homogeneous m^4 measure. The whole integral
+is nonnegative. No sign is required for the difference at each v.
+If N=2^J n, the left side also equals
+sum_(j<J) 16^(-j) delta_b(2^j n,2^(j+1)n). For general N insert
+isotropic boxes in a telescoping chain, with coefficients given by
+the volume ratios and a final partial doubling. In particular an
+estimate delta_b(n,N)<=poly(u) exp(-m u), uniform in the ordered
+mesh/size limits at the logarithmic clock u=theta log(P/P_ref), would
+make the RHS of (1) of order P^(3-theta m) times powers of log P
+if theta m>3. This is an explicitly isotropic Wilson input sufficient
+for the criterion in OrthogonalSourcesAndThermalWilsonMatchings.txt.
+
+2. Closing the wrap layers without a boundary log b loss
+
+Let Z_open(n) and Z_per(n) refer to the open and periodic n^4 cubes.
+Each root direction i has n^3 wrapping links, with values V_y on its
+open transverse n by n by n grid. Plaquettes wrapping just this one
+direction are in bijection with transverse nonwrapping bonds yy'.
+Conditional on all open links, their scalar parts are V_y dot R_yy' V_y',
+where quaternions are real unit 4-vectors and R_yy' is an SO(4)
+isometry given by the two open boundary transports. The orientation
+of an inverse can be absorbed by invariance of the quaternion scalar
+part. The four sets of wrap links are disjoint. All doubly wrapping
+plaquettes can be dropped for an upper bound because prices are
+nonnegative. With normalized Haar, let
+
+  z_b=int exp[-b(1-Re U)]dU,
+  S_3(n,b)=int prod_(yy' in transverse grid)
+                    exp[-b(1-v_y dot v_y')] prod_y dv_y .
+
+The true periodic integral obeys
+
+  Z_per(n) <= Z_open(n) S_3(n,b)^4
+           <= Z_open(n) z_b^[4(n^3-1)].                            (3)
+
+For the first bound on an individual wrap sheet, expand every exp(b v
+dot R w). Haar on S^3 has zero odd moments, and its even moment tensors
+are positive multiples of sums of Kronecker-delta pairings (obtain
+this by normalizing a standard four-dimensional Gaussian). Each fully
+contracted index circuit is a trace of a product of orthogonal matrices
+or their transposes, with absolute value <=4. For every set of bond
+degrees and local pairings its absolute contribution is at most the
+one at R=I. All power series can be integrated in absolute value
+on this finite graph by bounding each matrix-entry expansion by a
+fixed exponential per bond. This compares the conditional integral
+to S_3 for every original open configuration. For the last inequality
+retain a transverse spanning tree and integrate its leaves, giving
+z_b per edge. The same tree argument with exterior transports also
+proves the second bound directly.
+
+There is a strict surface improvement over that tree estimate at high
+b. Select pairwise vertex-disjoint transverse unit squares, e.g. the
+first two directions grouped into pairs of sites at each height; their
+number is h=n floor(n/2)^2. Keep a connected graph consisting of
+these h squares joined to each other and all unused sites by a tree
+on the contracted components. Such a tree exists by connectivity.
+Integrating from its leaves and fixing one root spin in each square
+gives
+
+  S_3(n,b) <= z_b^(n^3-1) [ z_b k_b^(*4)(I) ]^h,                  (4)
+
+where k_b=exp[-b(1-Re U)]/z_b is the normalized central one-link
+density. The integrated four-cycle gives z_b^4 k_b^(*4)(I), while
+the three-edge tree it replaces would give z_b^3. The conditional
+four-cycle integral is independent of its fixed root. For b->infinity
+the ratio z_b k_b^(*4)(I) tends to 4^(-3/2)=1/8. To check this
+without a large-representation asymptotic, draw three independent
+increments from k_b. In exponential coordinates scaled by sqrt(b)
+each converges to an ordinary N(0,I_3), by Haar's radial sinc-squared
+density and 1-cos(theta)>=2 theta^2/pi^2. Their product has scaled
+log tending to their sum. The ratio in (4) is just the expectation
+of exp[-b(1-Re(product))], a bounded quantity tending to the
+Gaussian expectation E exp[-|N(0,3I_3)|^2/2]=1/8. Thus a fixed
+constant strictly below one per disjoint transverse square is paid
+on the original upper bound (3) at all sufficiently large b.
+
+3. A genuine smaller-box weak-coupling pressure estimate
+
+In an open n^4 box, gauge fixing a spanning tree leaves
+e_n=3n^4-4n^3+1 off-tree links. The open-cube SU(2) leading free
+energy limit stated in SU2WeakCouplingPressureAndHarmonicRemoval.txt,
+secs. 1-2 (the SU(2) adaptation of Chatterjee's open-box argument),
+gives a common constant B with
+
+  log Z_open(n)/n^4 + [3 e_n/(2 n^4)] log(b/2) -> B
+
+as n,b->infinity independently. The same note proves the periodic
+limit at N>=4b^2 going to infinity. One now gets the true periodic
+limit on MUCH smaller cubic regulators:
+
+       F_b(n)+(9/2)log(b/2) -> B
+                   whenever n,b->infinity and log(b)=o(n^4).      (5)
+
+Indeed log z_b=-(3/2)log(b/2)+O(1), by the radial Haar estimate.
+The four wrap trees contribute 4(n^3-1) missing link integrals.
+The exact count e_n+4(n^3-1)=3n^4-3 in (3) leaves only
+(9/(2n^4))log(b/2)+O(1/n) above the open Gaussian-normalized
+pressure. For the lower bound take N>=max(n,4b^2) and use four-axis
+monotonicity F_b(n)>=F_b(N). This proves (5) on the advertised
+joint sequences, including n growing only a little faster than
+(log b)^(1/4). The crude raw bound from deleting every wrapping
+plaquette alone would leave an order-(log b)/n axial rank error.
+
+The actual one-plaquette observable on the same small torus also obeys
+b E_(n,b)[1-Re U_p] -> 3/4 throughout the range in (5). At fixed
+0<theta<1, apply the two convexity secants for F_b(n) at
+(1-theta)b,b,(1+theta)b with n held fixed in each triple. By (5) the
+limits for -b partial_b F are bracketed between (9/2)log(1+theta)/theta
+and -(9/2)log(1-theta)/theta. Let theta decrease to zero and divide
+by the six face orientations. This uses no termwise differentiated
+pressure remainder.
+
+There is a lower bound showing where (5) must fail. Fix a spanning
+tree made entirely of open edges by site gauge transformations. The
+3n^4+1 remaining link variables then have product Haar. Choose one
+root wrapping link in each direction and let its value H_i range
+over the ball of radius b^(-1/4) about I. On all other cotree
+links restrict to a ball of radius b^(-1/2) around the reference
+configuration which is I on open links and H_i on direction-i wrap
+links. Right or left invariance makes these volumes independent
+of H_i. Every reference plaquette with at most one wrap is I, and
+a double wrap has commutator chord <=2|H_i-I||H_j-I|
+<=2b^(-1/2). Perturbing the link word adds at most four such
+b^(-1/2) chords, so b times the whole action is <=C n^4.
+Uniform S^3 cap volumes give, for b>=2,
+
+       F_b(n)+(9/2)log b >= -C + [3 log b]/(2 n^4).               (6)
+
+In fact the four root caps have combined volume >=c^4 b^(-3),
+and the other 3n^4-3 cotree caps contribute
+c^(3n^4-3) b^[-(3/2)(3n^4-3)]. Therefore the Gaussian-normalized
+periodic pressure diverges when n^4=o(log b). These estimates
+separate a global flat-holonomy contribution from the bulk
+pressure without selecting a flat background in the original measure.
+
+4. What these bounds buy at the desired clock
+
+Equation (2) can separate the certified small-coupling region from the
+rest of the coupling interpolation. For a fixed b_*>0 satisfying
+the absolute weighted cluster bound in CenterResolvedWilsonRemoteWindow-
+Counts.txt, sec. 2, the pressure of an m^4 torus differs from its
+infinite 4D volume limit by <=C exp(-c m) per lattice site: rooted
+clusters of size <(m-4)/2 lift in ALL four directions. Hence
+0<=delta_(b_*)(n,N)<=C n^4 exp(-c n) for N>=n sufficiently large.
+This initial part of (2) disappears faster than any mesh power at
+fixed physical u,P with n=u/a. It is the signed difference integrated
+from b_* to the running b that needs additional control. The local
+weak-coupling Ward rate in SU2WeakCouplingPressureAndHarmonicRemoval.txt
+controls each individual expectation for n,N>=4v^2, leaving an
+integrand of order at most v^(-1-1/120) sqrt(log v) once the common
+3/(4v) term cancels. That bound has no factor inverse to the n^4
+in (2). Likewise (5) gives a bulk pressure difference o(1) per site;
+it does not give an exponentially small total cube excess in physical
+u. The original signed logarithmic-clock contrast and the continuum
+mass gap remain open.

@@ -1,0 +1,19 @@
+import UnifiedTheory.Audit.WilsonReturningSourceBounds
+
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.derivative_ratio
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.odd_sources
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.restart_resources
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.retain_power
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.contraction_power
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.extra_visits
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.connector_product
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.insertion_loss
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.reversed_weight
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.shorten_tail
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.odd_detector
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.mixed_lower
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.fixed_overlap
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.remove_prefactor
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.arc_scale
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.low_sector
+#print axioms UnifiedTheory.Audit.WilsonReturningSourceBounds.six_cube

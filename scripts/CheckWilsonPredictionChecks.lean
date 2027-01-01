@@ -1,0 +1,19 @@
+import UnifiedTheory.Audit.WilsonPredictionChecks
+
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.harmonic_bound
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.tangent_identity
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.tangent_bound
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.growth_from_innovation
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.growth_from_future
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.one_step
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.iterate
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.one_step_difference
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.window_average
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.binary_corr
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.binary_remainder
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.coarea_pair
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.median_penalty
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.common_bit
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.common_predictor
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.additive_error
+#print axioms UnifiedTheory.Audit.WilsonPredictionChecks.binary_majority

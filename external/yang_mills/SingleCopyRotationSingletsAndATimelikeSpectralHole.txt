@@ -1,0 +1,471 @@
+One-copy rotation singlets and the exclusion of one timelike mass
+18 November 2026. Analytical results under the granted reconstruction.
+
+1. A lower bound on two ordinary source differences would imply the gap
+
+Work in one nontrivial, local, bosonic Wightman vacuum phase on R^(1+3),
+with a strongly continuous proper Poincare action, forward spectrum,
+unique translation-invariant unit vacuum and cyclic local word vectors.
+Use the usual separable representation for the direct integral in
+section 3. The three-axis result of sections 7 and 9 uses joint
+spectral support directly and does not require that decomposition.
+Use c=1. Let S be the closed support of the joint momentum projection,
+and m the infimum of the strictly positive energies in its support.
+Fix any physical times/distances t,d>0 and any trial mass M>0. Put
+c=exp(-tM). For every unit spatial rotation-singlet source u define
+
+ W(u) = ||(exp(-tH)-c)u||^2 + (1/2)||(I-U_1(d))u||^2.              (1)
+
+The first square uses ordinary heat Grams at 0,t,2t; the second uses
+one ordinary space displacement. Vacuum subtraction is optional. Then
+
+ inf W=0   if and only if   (M,0) belongs to S.                    (2)
+
+In particular, a common lower bound W(u)>=epsilon>0 implies
+
+             m >= -log(c-sqrt(epsilon))/(2t) > M/2.               (3)
+
+It suffices to check a norm-dense family of these singlets. M may be
+chosen inside a prospective hole between two positive masses. One need
+not first show that M lies below every excitation. The quantitative
+Wilson lower bound epsilon on this full source class is open.
+For dM<2pi, the very same statements (1)-(3) hold using just the
+24 proper rotations of a spatial cube. Section 7 gives a version on
+arbitrary, uncentered Wilson preparations with no rotation averaging.
+At t=1/(2M), d=pi t, section 9 computes the infimum exactly as the
+squared distance from exp(-1/2) to the heat values of all rest masses.
+
+2. Adding momenta on the original Hilbert space
+
+For compactly supported local word polynomials A,B, make the one-copy
+vector w_L=A alpha_(L e3)(B) Omega, with spatial unit vector e3. At
+each fixed real spacetime translation x, locality for large L reorders
+its translation matrix element into the vacuum expectation of
+
+            (A* alpha_x(A)) alpha_(L e3)(B* alpha_x(B)).
+
+All products of smeared words are on the common invariant domain.
+Spatial vacuum clustering makes the limit the product of the two
+vacuum expectations. It applies also at x=0, giving the limiting
+norm. One way to see the clustering needed here uses only unique
+vacuum and Lorentz covariance. Off the origin, the p_3 marginal of
+every vector spectral measure is absolutely continuous. For a null
+Lebesgue set N on the p_3 axis, a boost in direction 3 sends each
+fixed nonzero forward p to p'_3=p_3 cosh(v)+E sinh(v), with strictly
+positive derivative E cosh(v)+p_3 sinh(v). For almost all v it thus
+misses N. Fubini applied to the vector spectral measure, covariance,
+and strong continuity of boosted vectors show the original spectral
+projection onto p_3 in N, off the origin, annihilates the vector.
+Polarization and the Riemann-Lebesgue lemma now yield the required
+weak limit of U_3(L) to the vacuum projection.
+
+By the characteristic-function continuity theorem the spectral laws
+of w_L converge weakly to the convolution of the laws of A Omega
+and B Omega (normalize the nonzero vectors if desired). Every law on
+the left is supported in the same closed set S. Approximate arbitrary
+unit wave packets by compact word polynomials acting on the vacuum.
+Hilbert norm convergence implies total variation convergence of their
+spectral laws, by Cauchy-Schwarz. The convolution of the packet laws
+is consequently supported in S. Packets in shrinking neighborhoods
+of any p,q in S give p+q in S. This argument needs no scattering
+completeness, mass-shell eigenvectors or field with a one-particle pole.
+
+Boosts identify m with the lower invariant mass edge off the origin.
+Every supported timelike mass has its full mass hyperboloid in S.
+For two momenta of the same mass mu>0 and opposite spatial momenta,
+the rest sums (2 sqrt(mu^2+k^2),0) fill all masses >=2mu. If m>0,
+take supported masses tending to m and use closedness at the edge.
+If m=0 and positive timelike masses tend to zero, the same argument
+works. In the remaining case a supported punctured null orbit gives
+opposite null momenta with any positive energies and arbitrary rest
+sums. Thus every (M',0) with M'>0 and M'>=2m belongs to S. In the
+gapless case S is the whole closed forward cone.
+
+3. Why rotation averages in one copy still detect these masses
+
+In the timelike direct integral use the massive little group and
+rotationless standard boosts. Rotations act on a momentum wavefunction
+as f(k) -> D(R) f(R^(-1) k). D is a representation of SO(3) since
+the fields are bosonic and the action descends to the ordinary group.
+Every irreducible integer spin has a unit vector v_0 fixed by SO(2)
+about the third axis. For any nonzero square-integrable radial bump h
+at positive radius, set
+
+                f(r n)=h(r) D(R_n) v_0,   R_n e3=n.
+
+The choice of R_n has no effect. This function has invariant norm at
+each direction and is an SO(3) singlet. On a nonzero timelike mass
+interval one can choose a single spin isotype of positive measure,
+a measurable unit multiplicity section there, and a finite-measure
+subsection. This gives the same construction for continuous mass
+spectrum. Use shrinking nonzero radial bands to approach rest. The
+induced-representation input is Wigner's little-group construction,
+https://doi.org/10.2307/1968551 . Only positive timelike fibers were
+used. A massless helicity need not contain a rotation singlet. Section
+2 supplies timelike support at arbitrarily small mass in that case.
+This proves that the lower mass edge in the one-copy singlet sector
+equals m and that every timelike radial support point is detected.
+
+The pinned construction's action, positive-energy projection, field
+domain, spacelike commutation and cyclic vacuum are specified in
+YM/Fields/System.lean, especially Wightman.Realizes. The group is in
+YM/Mink/Poincare.lean. We grant the selected phase of upstream
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98. The spacelike clustering,
+support additivity and singlet construction above are analytical
+arguments. The Lean module UnifiedTheory/Clay/YangMills/RestMassAddition.lean
+checks the rest sums, their closed threshold, and (3) starting with
+the stated spectral hypotheses. RestMassClock.lean checks the
+pointwise compensation and the equivalence of all lower bounds
+in (10) in units of the trial mass.
+
+4. Reading a hole from two positive squares
+
+The momentum law of a singlet has uniform angular conditional measure
+at positive radius r=|p|. Write sinc x=sin(x)/x with sinc 0=1.
+The multiplier of (1) in its quadratic form is
+
+          (exp(-tE)-c)^2 + 1-sinc(d r).                            (4)
+
+Both terms are nonnegative. The second can tend to zero only as r
+tends to zero, since sinc x<1 for every x>0 and tends to zero at
+infinity. The first can tend to zero only at E tending to M. Thus if
+the infimum is zero, normalized spectral measures concentrate in
+every neighborhood of (M,0). Conversely every such supported point
+at M>0 has singlet packets there by section 3. Continuity of (4)
+proves (2). If W>=epsilon, section 2 first gives 2m>M. Testing
+singlets near rest at 2m then gives (c-exp(-2tm))^2>=epsilon.
+In particular sqrt(epsilon)<c, and (3) follows. More generally
+any interval (a,b) of positive invariant masses absent in the
+singlet sector implies m>=b/2.
+
+Example: a free massive real scalar of mass mu has rest masses
+{0,mu} union [2mu,infinity) in the vacuum representation. Choose
+mu<M<2mu. States with ordinary energy M exist. The infimum of (1)
+is nevertheless positive: (4) could vanish in the limit only at the
+missing rest mass M. This example tests the distinction between a
+hole in invariant mass and a hole in the Hamiltonian spectrum.
+
+5. Exact mass from one heated pair at nonzero momentum
+
+For unit singlets set C0=<u,exp(-tH)u> and
+Cd=<u,exp(-tH)U_1(d)u>. At the special physical distance d=pi t,
+Cd is real and
+
+        sup (C0-|Cd|) = exp(-sqrt(1+(tm)^2))                       (5)
+
+over centered unit singlets. Put y=t|p|, z=tm, r(y)=sqrt(y^2+z^2)
+and lambda=1/r(1). Angular averaging gives Cd the spatial multiplier
+sinc(pi y), which satisfies sinc(pi y)>=1-y for y>=0. On [0,1],
+sin x>=x(1-x/pi) for x=pi y: the difference is symmetric about
+pi/2, its derivative is zero at both 0 and pi/2, and its second
+derivative changes sign once from positive to negative on this half
+interval. For y>=1 the Lipschitz bound sin(pi y)>=-pi(y-1)
+gives the claim. Hence
+
+ exp(-tE)(1-lambda sinc(pi y))
+ <= exp(-r(y))(1+lambda(y-1))
+ <= exp(-r(1)).
+
+The last step is convexity of r and 1+v<=exp(v); the first multiplier
+is nonnegative. Since C0-|Cd|<=C0-lambda Cd this proves the upper
+bound. Use section 3 for the lower bound with timelike masses near
+m and radial support near 1/t. Then Cd tends to zero and C0 tends
+to the right side. Four translates at vertices of a regular tetrahedron
+of edge pi t also have (5) as the supremum of their lowest Gram
+eigenvalue: the pair bound is an upper bound by restriction, and
+every off-diagonal tends to zero on the same radial shell.
+
+One may use the fixed positive square D=C0-Cd instead. Its sharp
+constant is max_(y>=0) exp(-r(y))(1-sinc(pi y)). For m=0 it equals
+1/e, and for m>0 it is strictly smaller by continuity and decay at
+infinity. A bound D<=q/e with q<1 gives tm>=sqrt((1+log(1/q))^2-1)
+by testing y=1. Indeed the gapless integrand is at most y exp(-y).
+If D tends to 1/e along a sequence, t|p| tends to 1 and t(E-|p|)
+tends to zero in spectral probability. Uniform angles then force
+ALL its fixed-time/fixed-position heat Grams to converge to
+exp(-s/t) sinc(|x|/t) for s>=0. This conclusion holds for interacting
+states as well and fixes the spacelike profile of a hypothetical
+saturating sequence.
+
+6. Which Wilson sources the tests require
+
+Average complete ordinary sources over spatial SO(3) in the
+reconstructed phase. This is the orthogonal projection onto the
+singlets. The projections of a dense source span are dense there.
+Use finite positive rotation quadratures for each fixed continuum
+source; approximation is in Hilbert norm by strong continuity.
+Represent each rotated source with its actual rotated tests and
+components, then use the construction's ordered Wilson limits for
+the finite list of Grams. The mesh lattice itself has cubic symmetry.
+In (1) the source norm absorbs all its actual preparation factors;
+the target lower bound is relative to this norm squared. In the
+selected phase its Gram uses the selected functional. The raw
+periodic Wilson functions can converge first to a mixture; replacing
+a phase Gram by the mixed Gram requires an independent phase-transfer
+argument (see SwarmContinuumSourceDecay.txt).
+
+In particular, neither a strictly positive smallest value on finitely
+many measured sources nor a hole in finitely many torus levels proves
+(3). The sufficient Wilson result would be a strictly positive lower
+bound for (1) at one t,d,M after the ordered limits, uniform on the
+dense rotation-averaged source class. No such estimate has been obtained.
+
+7. A lattice-symmetric test on the full uncentered source space
+
+With 0<dM<2pi replace the one spatial square in (1) by the mean
+over the three coordinate axes. Use every unit source. The multiplier
+of this positive operator B in the continuum is
+
+ (exp(-tE)-c)^2 + (1/3) sum_j [1-cos(d p_j)].                      (6)
+
+At E=M all allowed |p|<=M. The only reciprocal lattice momentum
+p in (2pi/d) Z^3 in that ball is zero. More generally (6) tends
+to zero along a sequence in the forward cone only if E tends to M
+and p tends to zero: energies near M bound p in a compact ball.
+This proves (2) on the full space by the definition of joint support.
+For (3) use section 2. Formula (6) has the same expectation as (1)
+on cubic-invariant sources. Near any supported timelike rest point
+choose a packet at arbitrarily small generic nonzero momentum, with
+24 disjoint rotated spectral supports. Its normalized orbit sum is
+cubic-invariant and approaches the target in (6). Thus using the
+cubic source class and one displacement is equally sufficient. These
+statements about (6) require no spin decomposition. Taking d=1/M
+meets the required condition for any trial mass in physical units.
+
+In a box containing the momentum window E<=B_0<pi/d the spatial
+term of (6) controls 2 d^2 |p|^2/(3 pi^2), using the chord bound
+for sine. The restriction dM<2pi matters for the converse (2).
+For example a packet with p=(2pi/d,0,0) and E=M would also have
+zero limiting cost if the forward cone and the spectrum allow it.
+
+A sufficient regulator estimate is a common positive lower bound for
+the sum of the true two-boundary squared norms in (6), relative to the
+true uncentered source norm, up to errors vanishing for each fixed
+source at fixed t,d,M in the ordered limits. Each difference translates
+the complete source. On a mixed reconstructed theory such an estimate
+extends from its dense source span to B>=epsilon I. It transfers to
+all selected character phases under the construction's full-support
+barycenter and continuity of finite translation/heat Grams. Indeed,
+for each fixed source test the nonnegative continuous function
+f(b)=max(epsilon-b,0) on the common bounded spectrum of B. The
+mixed expectation of f(B) is zero. Uniform polynomial approximation
+expresses it as the limit of finite sums of Grams of translated and
+heated sources. These Grams disintegrate by the given phase
+barycenter. In each phase the same approximation is uniform, with
+error bounded by the source norm squared times the approximant error;
+those source norms are continuous and bounded on the character space.
+The phase expectations of f(B) are therefore nonnegative continuous
+functions with zero integral. Full support makes each identically
+zero. Density in each selected phase gives the desired operator
+bound. This argument uses the inequality on the whole mixed source
+space and polynomial functional calculus; an inequality for the
+average of a single source expectation need not hold in each phase.
+
+Consequently an estimate of (6) can use just time shifts by t,2t and
+the original three spatial lattice axes. It needs neither a selected
+vacuum subtraction nor rotations unavailable on a spatial lattice.
+The energy-momentum cone and spectral additivity enter only after
+the continuum reconstruction.
+
+8. A uniform positive Wilson bound on a proper class, and its exact cost
+
+The spatial defect estimate of PoissonBianchiCubeDefectsAndTheVacuumClock.txt,
+sections 2-5, gives a test of (6) in the actual stationary Wilson
+transfer, assuming its stated weak-coupling Ward and pressure estimates.
+At a finite spatial regulator write T_s=M_a^floor(s/a), with M_a the
+transfer normalized by its Perron eigenvalue, and P=1_[0,E_a](H_a),
+E_a=a^(-1/2). Use a box of J same-oriented spatial cubes on a cut,
+J beta^(-3/2) -> lambda>0, of physical diameter tending to zero.
+Let Q indicate that all of them have the accepted Bianchi sign, and
+q=exp(-lambda c_*), 0<q<1. The cited compression on this band is
+
+                         ||P Q P-qP|| -> 0.                        (7)
+
+There is a genuine lower bound uniform over EVERY unit cut source w
+supported on that event, with no bound on its preparation amplitude:
+
+        ||(T_t-c)w||^2 >= c^2(1-q)-o(1).                           (8)
+
+Indeed ||P w||^2<=||P Q||^2=||P Q P||<=q+o(1). Off P the multiplier
+T_t is at most exp(-a floor(t/a) E_a), which tends to zero. Discard
+the positive low-band contribution to the norm. All the spatial
+squares in the test are nonnegative, so (8) bounds their sum with
+the time square as well. The class ran Q is a proper subspace at
+each cutoff. Its angle with the physical band accounts for the gain.
+
+One can calculate the full cost of this restriction on the natural
+preparations w=Q u/||Q u|| for arbitrary unit band vectors u. Put B_a
+equal to the operator of (6) in regulator form, using T_t in the time
+square and whole lattice spatial translations at the rounded distance
+d. The cutoff periods must permit the small box and each translate to
+be disjoint. Uniformly on those inputs,
+
+       <w,B_a w> = q <u,B_a u> + (1-q)(1+c^2) + o(1).             (9)
+
+For the temporal terms ||Q u||^2=q+o(1). After any fixed positive
+heat time s, T_s Q u=q T_s u+o(1) in norm, by (7) and the heat
+bound off P. Splitting heat equally between the two endpoints then
+gives <Q u,T_s Q u>=q^2 <u,T_s u>+o(1), including for the two
+positive-time powers in the time square. If an odd tick count is
+split, use the two neighboring integer halves. For a nonzero spatial
+shift U, write Q'=U Q U*. Translation invariance makes U preserve P.
+By the full-position estimate of the cited note, or its empty-box
+count law on the union of the two disjoint sets of J cubes,
+||P Q Q' P-q^2 P||->0. Hence <Q u,U Q u>=q^2<u,U u>+o(1).
+Expanding both squares now proves (9), with the unattenuated diagonal
+contribution 1+c^2. All errors here are absolute operator bounds.
+
+For u in a fixed physical energy band, ||T_s u|| is bounded away
+from zero at any fixed s>0. The unit vectors proportional to T_s Q u
+and T_s u consequently differ by o(1) in norm. Every fixed-band ray
+is in the range of T_s on that band with bounded inverse there.
+The accepted sources after this positive buffer therefore reproduce
+every such ray, including the rays testing (1). Exact finite-cutoff
+centering of an accepted preparation is given in section 5 of the
+defect note. Since B_a is uniformly bounded, the positive offset in
+(9) disappears when evaluated on these normalized buffered rays.
+Thus the actual lower bound (8), including its entire source class,
+does not extend to the preparations needed for (3) by density.
+The conclusion concerns the stationary finite-regulator estimate.
+No identification of a stationary estimate with a selected continuum
+phase or a matched finite-circle inequality is used.
+
+9. Exact distance to the set of invariant masses
+
+Choose t=1/(2M), d=pi t, c=exp(-1/2). Write R={mu>=0:(mu,0) in S},
+including the vacuum mass zero. For the unrestricted three-axis test,
+and equally for its one-axis cubic-invariant version, the sharp result is
+
+       inf_(||u||=1) <u,Bu> = dist(c,{exp(-t mu):mu in R})^2.      (10)
+
+The right side is an upper bound by packets approaching each rest
+point. The vacuum itself gives its term. For the reverse direction
+write b for that squared distance and g(E)=(exp(-tE)-c)^2. If M is
+supported at rest then b=0 and there is nothing to prove. Otherwise
+section 2 gives m>M/2. Consider any point (E,p) in S. If E>=2m
+then E itself is a supported rest mass by section 2 and g(E)>=b.
+The origin gives g(0)>=b as well. All remaining momenta have timelike
+mass mu>=m and mu in R. If mu>=M, g is increasing for E>=mu>=M, so
+g(E)>=g(mu)>=b. It remains to check
+
+               M/2 < m <= mu < M,        E < 2m < 2M.
+
+Here |d p_j|<pi. The spatial part of (6) is at least
+2 d^2 |p|^2/(3 pi^2)=|p|^2/(6 M^2). For x>=M/2 the positive part
+of -g'(x) is bounded by 2t exp(-tM)[1-exp(-tM/2)]. Since
+E-mu=|p|^2/(E+mu)<=|p|^2/M, we obtain
+
+ g(mu)-g(E) <= exp(-1/2)[1-exp(-1/4)] |p|^2/M^2
+             <= |p|^2/(6 M^2).
+
+The last step uses exp(-1/2)<=2/3 and 1-exp(-1/4)<=1/4. The spatial
+penalty covers the entire possible improvement from boosting off rest.
+This proves (10). In particular the finite three-axis, fixed-clock
+experiment has no angular or high-energy alias error in its variational
+value at this calibration. The proof relies on locality through
+spectral additivity, including for gapped spectra with a hole above
+their first mass. No isolation of the first mass is assumed.
+
+There is also a stronger inference when the measured hole is wide.
+For epsilon>0 bounding (10) below, let
+ a_-= -log(c+sqrt(epsilon))/t,   a_+= -log(c-sqrt(epsilon))/t.
+The vacuum ensures a_->=0. All rest masses avoid (a_-,a_+) and
+m>=a_+/2. If a_+>2a_- then also m>=a_+: the positive rest edge
+m is supported and cannot be in that open interval. This optional
+strengthening uses no information on which glueball channel is lightest.
+
+The vacuum supplies the exact upper bound v=(1-c)^2 on the infimum
+in (10). It is an actual minimizer precisely when
+
+             m >= -log(2c-1)/t,       c=exp(-1/2).                 (10a)
+
+Indeed 2c-1>0, and the rest masses with g(mu)<v are exactly
+0<mu<-log(2c-1)/t. A gapless phase has supported positive rest
+masses arbitrarily near zero by section 2. The equality to the
+vacuum value would thus give the explicit bound (10a). Equivalently,
+put T=exp(-tH), U_j=U_j(pi t). For every initial state one would
+have to establish the following comparison of physical differences:
+
+ ||(I-T)u||^2 + (1/6) sum_j ||(I-U_j)u||^2
+                    >= 2(1-c) <u,(I-T)u>.                        (10b)
+
+Expansion shows that this is exactly B>=vI. Both sides vanish on
+the vacuum. A strict positive floor below v is already sufficient by
+(3); demanding equality with the vacuum gives the sharper threshold
+(10a). Neither comparison has been established for all Wilson sources.
+
+At this calibration (9) supplies the quantitative target in the
+accepted sector. A lower bound greater by q epsilon than its known
+offset (1-q)(1+c^2), uniform on the indicated accepted normalized
+band preparations, implies the same epsilon bound before conditioning
+on that band up to o(1). A passage to all physical continuum sources
+would still require the ordered regulator and source comparison.
+On arbitrary accepted initial sources (8) gives c^2(1-q). The
+larger offset (1-q)(1+c^2) follows from (9) on the preparations
+Q u/||Q u|| with u in the stated band. Neither estimate gives a
+strict excess above that larger offset on this latter class.
+
+The elementary multipliers, reciprocal lattice aliases, massive free
+field example and the algebra of the gate offset are checked in
+scripts/probe_yang_mills_timelike_spectral_hole.py. The fixed-box
+bounded-adjoint estimate for (1) and the effect of a positive
+preparation buffer are in BoundedAdjointCostAndQuantitativePhysicalClockDeficits.txt.
+
+10. Averaging accepted sources recovers the original state before any heat
+
+The loss in (8) can disappear even in sums with positive coefficients
+and bounded preparation cost. Take N disjoint translates of the small
+critical box of section 8. Write Q_i for their empty-box indicators
+and A_N=(N q)^(-1) sum_i Q_i. This is a nonnegative bounded cut
+function, with ||A_N||<=1/q. On the same physical band,
+
+       ||(A_N-I)P||^2 <= (1-q)/(N q) + o(1).                      (11)
+
+For each unit band input expand the squared norm as the sum of the
+N^2 expectations of (Q_i-q)(Q_j-q) divided by N^2 q^2. The N
+diagonal terms are q(1-q)+o(1) by (7). All off-diagonal terms are
+o(1), uniformly over disjoint placements, by applying the empty-count
+law to the union of two boxes of size J. This proves (11), even for
+growing N, as only one- and two-box errors occur in that average.
+For example N=floor(beta) boxes of linear side O(sqrt(beta)) can
+be packed within a region of physical diameter O(a beta^(5/6)),
+which tends to zero along this trajectory. Only the multiplying
+gates have that support; the incoming state can depend on the full
+slice. The sum of the preparation norms times their coefficients
+is <=(1+o(1))/sqrt(q), independently of N. Thus even controlling
+that sum does not propagate the lower bound from (8) through these
+superpositions. The statement is about the initial Hilbert norm.
+
+There is also a version using translates of just one prepared source.
+Place the N boxes one physical displacement d apart along an axis,
+with all boxes distinct on the regulator, set V to that lattice
+displacement and Q_i=V^i Q V^(-i), 0<=i<N. For a unit band input u,
+
+ ||(Nq)^(-1) sum_i V^i Q u - u||
+   <= sqrt((1-q)/(Nq)+o(1)) + (N-1)/(2q) ||(V-I)u||.              (12)
+
+The first term is (11). For the second compare V^i Q u to Q_i u
+and telescope V^i-I into i isometric translates of V-I. On a
+hypothetical sequence of near-zero clock costs, the last norm tends
+to zero (its square is at most six times the three-axis cost).
+Take the physical size large enough for each fixed N, then let N
+increase. The normalized positive average of the translates of one
+accepted source reproduces the putative offending ray, while each
+individual translate still satisfies (8). This gives a direct test
+of the missing uniformity when combining conditioned Wilson sources.
+
+There is an exact comparison showing why the leading defect
+statistics alone cannot supply the missing strict excess. Tensor any
+chosen low-energy translation representation with the L2 space of
+independent Bernoulli marks on a finite spatial torus. Let P_1 project
+onto constant functions of the marks, use coordinate permutations for
+spatial shifts, and add K_a(I-P_1) to the energy in the mark factor.
+For K_a>E_a all physical-band vectors have constant mark dependence.
+Empty-box cuts therefore satisfy (7) exactly with their own product
+probability, and disjoint cuts have exactly its square. Positive-time
+mark heat tends to P_1 as K_a tends to infinity. The gate estimates
+(8), (9), (11) and (12) hold with massive or gapless base dynamics. Bernoulli
+probability c_* beta^(-3/2) per elementary mark also gives the
+claimed Poisson limit on critical boxes. This comparison tests the
+logical content of the band compressions; it does not implement the
+SU(2) Wilson action or the non-Abelian local field equations.

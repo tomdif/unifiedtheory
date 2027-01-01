@@ -1,0 +1,313 @@
+Perimeter attenuation for projected transverse smearing in original Wilson source norms
+
+18 November 2026. Isotropic SU(2) on the original finite periodic lattice.
+The conclusion covers a class of genuinely reunitarized spatial smearings.
+No continuum mass gap or estimate for general physical-radius flow is claimed.
+
+1. A conditional bound through the nonlinear projection
+
+Fix an oriented forward spatial direction mu. In one cut between the slices
+of the longitudinal coordinate k and k+1 form the quaternion
+
+  M=sum_i w_i L_i U_i R_i,      Y=M/|M|,      sum_i |w_i|=1.        (1)
+
+There are m distinct crossing edges U_i on this longitudinal plane.
+The transverse transporters L_i,R_i connect the endpoints to those of the
+same target fat link. They can be products along arbitrarily prescribed
+paths lying within their respective longitudinal coordinate slices. An
+inverted U_i also gives an isometry and is allowed when the endpoints
+and transports are changed to match. The usual case needs just the forward
+orientation. The real weights may be fixed, or depend on the conditioned
+complement specified below; proper gauge covariance requires invariant
+weights. The indicated normalization can be imposed by dividing by the
+total absolute weight when it is nonzero. Each retained crossing variable
+enters exactly one term, is not read by the paths or weights, and is absent
+from all the other factors treated as fixed in this conditional integral.
+The estimates are also valid when some terms have zero weight.
+
+On an even periodic torus two-color the transverse lattice of crossing
+edges; two of the same color cannot belong to a common plaquette on this
+plane. In the measured slice this can equivalently be done on the two
+spatial transverse coordinates. If required at a periodic seam use the
+full even periodic coloring. Select a color with at least half the sum
+of squared weights. When weights depend on links, they must already be
+fixed under revealing neither class of candidate crossing edges; after
+choosing the color, condition on all links except the selected variables.
+One may instead use a predetermined independent subset with a known
+lower bound on its squared weight. All selected edges are now independent,
+each with SU(2) conditional density proportional to exp(kappa n_0.q),
+0<=kappa<=6 beta. The other terms of M are fixed.
+
+In the three-plane perpendicular to its mode n_0 in R^4 this spherical law
+has covariance (r_1(kappa)/kappa) times the identity, with limit 1/4 at
+zero and r_1=I_2/I_1. This follows by differentiating the radial log
+normalizer in a direction perpendicular to its field. The recurrence
+I_1/I_2=4/kappa+I_3/I_2 and I_3/I_2<=1 give
+
+              r_1(kappa)/kappa >= 1/(4+kappa).                     (2)
+
+Left and right unit quaternion multiplication (and inversion) preserve
+the Euclidean norm. For any unit n the image tangent three-plane and
+n-perpendicular have intersection dimension at least two. Hence the
+trace of the covariance of each selected L_i U_i R_i on n-perpendicular
+is at least 2/(4+6 beta). Covariances add by conditional independence.
+Also |M|<=1, so pointwise
+
+   1-n.Y >= [1-(n.Y)^2]/2 >= |Proj_(n-perp) M|^2/2.
+
+The event M=0 has conditional probability zero: condition also on every
+selected term except one of positive weight. Its isometric Haar variable
+has no atom. One may define any unit value on this null event. Taking n
+along the conditional mean (or any n if it vanishes) now gives
+
+ |E[Y | complement]| <= 1 - (sum_i w_i^2)/[2(4+6 beta)]
+                      <= 1 - 1/[2m(4+6 beta)].                    (3)
+
+Quaternion norm here is also the fundamental matrix operator norm.
+The estimate holds for signed weights and arbitrary noncommuting
+transverse transporters satisfying the stated private-variable condition.
+
+2. Long smoothed paths and the original reflection-positive source norm
+
+Take a Wilson fundamental ordered product with B distinguished fat factors
+of the form (1) on distinct longitudinal planes along one long side.
+A crossing edge on one such plane and a parallel crossing edge on a
+different longitudinal plane cannot lie on the same plaquette: opposite
+mu edges of any face have identical starting mu-coordinate. In addition
+to section 1 assume no selected edge is read by the transverse paths,
+weights, other fat factors, closing portions, or other insertions in the
+conditional product. These are physical privacy conditions on the actual
+link support. After conditioning the B groups are independent, and each
+conditional product expectation replaces its Y by its own conditional
+mean in the ORIGINAL order. For reversed traversals use its inverse;
+unit quaternion inversion commutes with the real conditional expectation.
+With m_b distinct anchors and s_b=sum_i w_(b,i)^2 on plane b, products
+of the bounds in (3) give
+
+ |E[normalized trace of the product times F]|
+       <= E|F| exp[-sum_b s_b/(2(4+6 beta))],                      (4)
+
+when the sums on the right have deterministic lower bounds, or replace
+the exponential by its integrand inside E|F|. Other fixed Wilson factors
+have norm at most one; F is measurable in the conditioned complement.
+One may in particular use sum_b s_b>=sum_b 1/m_b.
+
+For a gauge-invariant positive-time contour observable W, arrange that
+its reflected contour does not read these private edges. This holds for
+spatial-only smearing on a slice strictly in the positive half, with a
+distinct reflected time slice. If other parts of the same contour or of
+other sources approach the selected side, reserve only the deep planes
+where the stated disjointness holds. For example a rectangular loop with
+a macroscopic transverse separation between its opposite sides and a
+fixed transverse stencil has B comparable to its straight side length
+in fine ticks after discarding the finitely many planes near its corners.
+Taking the reflected W as F in (4) gives the actual unnormalized-state
+bound ||[W]||_OS^2<=exp[-sum_b 1/m_b /(2(4+6 beta))]. The centered
+norm is no larger since centering projects off the unit constant. A
+finite or absolutely summable linear combination of such contours costs
+its sum of absolute coefficients by the OS triangle inequality. Thus
+field-independent continuum position smearing with the actual Riemann
+weights does preserve this null-state estimate. Polynomial coefficient
+growth is paid when the exponent dominates log(1/a).
+
+For a fixed physical side and beta=O(log(1/a)), a sufficient condition
+is beta (max_b m_b) log(1/a)=o(1/a), assuming B>=c/a. One standard
+one-step spatial APE link has its unmodified central link and the four
+transverse spatial staples, each with its own crossing edge, followed
+by exactly the SU(2) projection in (1). Equation (3) works at every
+fixed smearing weight with total absolute coefficients normalized and
+nonzero, including the case of zero central weight. A transverse tree
+average using m distinct anchors and one chosen isometric path pair per
+anchor is another covered example. For a spatial transverse patch of
+radius R ticks with m=O(R^2) and private paths this allows growing R
+with beta R^2 log(1/a)=o(1/a).
+
+At fixed nonzero physical transverse radius a spatial area of anchors
+may instead have order a^(-2) links, with weights of comparable size.
+Then sum_b s_b can be of order a, and (4) gives no vanishing bound.
+Sparse or nonuniform weights can behave differently, as their actual
+squared sums show. Repeated nonlinear APE updates or spatial gradient
+flow can make the weights, paths or barycenters depend on the same
+private crossing variables in other factors, so (3)-(4) do not apply
+without a separate structural estimate. Four-dimensional flow can also
+cross a reflection boundary. These distinctions matter for the actual
+calibrated compact sources; none is identified here with an individual
+thin fundamental loop or its one-step APE smearing. Two separate arguments
+for fixed-depth iterations follow.
+
+3. Fixed-depth APE and a conditional estimate for analytic smearing maps
+
+In a fixed lattice dimension d>=2 take D fixed rounds of APE updates:
+each forward link is replaced by the unit quaternion in the direction
+of (1-alpha) times that link plus alpha/[2(d-1)] times the sum of the
+two transverse staples in every other direction. The raw support of each
+output has uniformly bounded graph radius R_D independent of the mesh.
+Only sites in the chosen smearing directions are used. For spacetime
+smearing keep this entire support in the positive half, with the reflected
+array separated from the private links below. At a zero numerator define
+a gauge-covariant fallback, for example the input link.
+
+Choose one raw parallel link per distinguished longitudinal plane, every
+more than 4R_D+6 ticks deep along the chosen straight side. There are B'
+such positions, comparable to the side length when D is fixed. Make a
+contiguous BLOCK of contour factors around each position, including all
+factors that can read that raw link. No raw selected link occurs outside
+its block, no block sees another selected link, and no elementary face
+contains two of them. Keep the corner and opposite portions sufficiently
+far away, as in section 2. Conditional on the other original links, the
+raw selected variables are independent vMF laws with kappa<=6 beta, the
+block factors are quaternion-valued functions of independent variables,
+and the interleaved remaining matrices are fixed. This grouping addresses
+the cross-factor dependence introduced by iterating the smearing.
+
+For 0<=alpha<1/2, place each selected raw crossing exactly on the original
+straight side. For any fixed exterior c in the finite block stencil its
+block is a real-analytic map F_c:S^3 -> S^3. Indeed each numerator in
+each round has norm at least 1-2 alpha, also when the smearing parameter
+is varied from 0 to alpha. The map at parameter zero is u -> A u B, or
+the inverse traversal, for fixed A,B. The resulting homotopy gives F_c
+degree +1 or -1 on every exterior. In particular none is constant.
+
+For this compact analytic family there exist a finite integer p and c_0>0
+such that at each exterior and each mode v, some derivative of order 1..p
+of z -> F_c(v exp z) at z=0 has Euclidean norm >=c_0. Otherwise compactness
+and continuity of every finite-order derivative give one exterior and
+mode with all positive-order derivatives zero. Analytic continuation on
+the connected sphere forces that particular map to be constant. Uniform
+finite Taylor remainder bounds follow from compactness. On the vMF cap
+u=v exp(r z), |z|<=1, r=(1+kappa)^(-1/2), its measure dominates a fixed
+multiple of Lebesgue dz on the unit ball, by the standard cap bound for
+the normalizer and 1-cos r<=r^2/2. In the polynomial space of degree p
+modulo constants, the L^2 norm modulo constants bounds each nonconstant
+coefficient. Thus the Taylor polynomial of F_c(v exp(r z)) has distance
+>=c r^p from the constants, while the remainder is O(r^(p+1)). For r
+bounded away from zero the same lower estimate follows by compactness and
+nonconstancy on every open ball. Consequently
+
+      1-|E[F_c(u) | exterior]|^2 >= c_(D,alpha) (1+beta)^(-p).
+
+The conditional product bound therefore decays at least as
+exp[-c_(D,alpha) B'/(1+beta)^p] at every exterior. This already pays
+every fixed polynomial source budget on the logarithmically running mesh.
+The jet order and constants need not be uniform as the depth increases.
+
+4. The original weak-coupling measure improves the fixed-depth bound
+
+For an arbitrary fixed 0<=alpha<=1, including pure staples, on the true
+running tori one has the absolute OS estimate
+
+ ||[W]||_OS^2 <= exp[-c_(D,alpha) B'/beta]+C exp[-c'_(D,alpha) beta B']
+                                                                    (5)
+
+for sufficiently large beta and the separated contour placement above.
+The second term pays the actual far-from-flat exteriors. For a bounded
+complementary insertion F, use the analogous right side times ||F||_infty.
+This estimate uses local flatness of fixed stencils and the unconditioned
+Wilson measure rather than a conditional bound at all possible exteriors.
+
+To identify which raw link to reserve, linearize the smearing at the flat
+identity configuration in Lie-algebra coordinates. The unit normalization
+is the identity on the imaginary tangent, and the signed four-edge curl
+shows one round equals I-[alpha/(2(d-1))] d* d on spatial one-cochains
+(on the selected d-dimensional smearing lattice). Equivalently add the
+forward and backward transverse staple differentials and subtract the
+two input differentials for their direction. The derivative of the whole
+affected straight block sums every changed output in the straight line:
+outside the block the derivative in this raw link is zero. In Fourier
+variables this sets the longitudinal momentum to zero. The mu component
+then decouples and one round acts on it by the transverse convolution
+that stays put with probability 1-alpha and moves by each transverse
+unit step with probability alpha/[2(d-1)]. After D rounds choose any
+transverse offset with positive walk probability b_D. Reserve the raw
+mu crossing on that offset in each chosen plane. The entire block's
+derivative in this crossing at the flat configuration is b_D times the
+identity on imaginary quaternions, up to orientation. Such an offset
+exists for every D and alpha; it need not be zero at alpha=1.
+
+Enlarge each block by a finite contractible box containing all its raw
+dependencies and all Wilson faces incident to its private edge. Call its
+conditioned exterior good if some completion of the edge admits a vertex
+gauge in which all links of this box are within a fixed small epsilon of
+identity. This is a condition on the remaining links alone. A sufficiently
+small total plaquette action inside a further fixed box implies goodness:
+use a coordinate tree gauge, fill each fundamental cycle by finitely many
+faces of that box and apply the chord triangle. Constants depend only on
+the fixed stencil. Thus failure implies box action >=delta_D>0 on every
+completion. These enlarged boxes have bounded overlap (enlarge the fixed
+spacing further if desired). The original fixed-cell exponential estimate
+of RectangularWilsonCoversAndPerronSources.txt, section 1, gives
+E exp(c beta sum_box S_box)<=exp(C_D B') by grouping the finite-overlap
+faces by fixed-cell residues and orientation. For large beta, the event
+that more than half the exterior stencils fail has probability at most
+C exp(-c'_D beta B').
+
+In a good-box gauge all six staples of the reserved variable are within
+O(epsilon) of the identity, and its conditional vMF mode is equally close,
+with concentration between 5 beta and 6 beta. In a small fixed ball about
+this mode all APE intermediate normalizers are bounded away from zero for
+every alpha in [0,1], since at the exactly flat point each is one and D
+is fixed. By smooth continuity and the nondegenerate flat derivative, in
+exponential coordinates on this ball the block map has derivative uniformly
+close to a fixed linear isometric embedding times b_D, after reducing
+epsilon and the ball radius. The triangle inequality on a straight segment
+in coordinates implies a uniform lower Lipschitz bound c b_D there.
+Freezing the trial gauge here is legitimate: all quaternion norms and
+conditional covariances are unchanged under the corresponding endpoint
+isometries. The vMF beta^(-1/2) ball has uniformly positive mass with
+its rescaled density bounded below. Two independent draws restricted to
+this ball therefore give
+
+       1-|E F_c(u)|^2 = (1/2) E|F_c(u)-F_c(u')|^2 >= c_D/beta.
+
+Independence of the B' blocks, the fact that every block has norm one,
+and the exceptional probability above prove (5). Applying the positive-
+time OS triangle inequality also covers the previously specified bounded-
+cost linear smears of these loops. This proves that the usual reunitarized
+finite number of APE iterations still loses a fixed-length bare contour.
+It does not let D grow at rate a^(-2) to hold a nonzero physical smoothing
+radius fixed. The stencil size, block spacing, derivative, flatness radius
+and exponential-moment constants in this proof all depend on D.
+
+5. A local smoothed plaquette keeps its microscopic long-distance coefficient
+
+Take a spatial plaquette formed from the APE links after D fixed rounds,
+with fixed 0<=alpha<=1. For each fixed separation d_0 in fine time ticks
+the matched weak-mesh limit of beta times its price is the squared norm
+of its linearly filtered three-color Maxwell curvature, divided by two.
+Here is the justification for applying the linearization to this local
+gauge-invariant test. In tree gauge on a finite box containing both
+stencils each remaining input link is a fixed filled loop and is within
+O_P(beta^(-1/2)) of 1. All derivatives of the finite-round smearing
+are bounded on a fixed neighborhood of this point. Taylor's theorem
+gives the linearization up to o_P(1) after multiplying imaginary parts
+by sqrt(beta). Uniformly high fixed moments follow by the same fixed-
+stencil plaquette exponential bounds: on a smaller flat neighborhood
+the output chord is bounded by the sum of finitely many input chords;
+outside it the probability is exp(-c_D beta) and the output is a unit
+quaternion. Thus joint price moments converge, using the actual
+harmonic-free microscopic law of NeutralPlaquetteMicroscopicWardLimit.txt.
+
+For isotropic four-dimensional smearing write W_4=sum_(i=1)^4 D_i,
+D_i=2-2cos p_i, t=alpha/6. The differential on closed curvature is
+(1-t W_4)^D: the one-form update I-t d* d becomes I-t d d* on its
+curl, and d d* equals the componentwise positive Laplacian on closed
+forms. The smoothed single-color 12 covariance therefore has symbol
+
+             (D_1+D_2) (1-t W_4)^(2D)/W_4.
+
+Subtracting the unsmeared symbol gives a finite trigonometric polynomial,
+since (1-t W_4)^(2D)-1 is divisible by W_4. Its time Fourier support
+is contained in |d_0|<=2D (indeed <=2D-1 for D>=1). Thus at zero
+spatial displacement and |d_0|>2D the two leading curvature covariances
+are EXACTLY equal. Wick contraction gives for the smoothed price a_D
+
+     lim_mesh beta^2 Cov(a_D(0),a_D(d_0))=(3/2)k(d_0)^2,
+
+with the same strictly positive k(d_0)~1/(pi^2 d_0^4) as the unsmeared
+face. For spatial-only smearing, t=alpha/4 and the multiplier instead
+uses W_3=sum_(i<=3)D_i. The time-integrated formula for k(d_0) acquires
+the factor (1-t W_3)^(2D). It is bounded, equals 1+O_D(|p_sp|^2) near
+zero, and gives the same leading k(d_0) as |d_0| grows after the mesh
+limit. These statements test a microscopic local scalar, whereas (5)
+tests a contour with a macroscopic side. The calculation exchanges
+neither the large-distance and mesh limits nor the D and mesh limits.

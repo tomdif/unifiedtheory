@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonLoopConcentration
+
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.axial_mean_bound
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.axial_difference
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.complementary_event
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.scaled_disagreement
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.concave_at_zero
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.bernoulli_disagreement
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.median_event
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.threshold_shift
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.weighted_cell_difference
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.orientation_difference
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.square_count
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.square_cost
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.entropy_cost
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.large_component_charge
+#print axioms UnifiedTheory.Audit.WilsonLoopConcentration.label_cost

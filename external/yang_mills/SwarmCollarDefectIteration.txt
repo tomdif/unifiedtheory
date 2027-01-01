@@ -1,0 +1,401 @@
+FINITE COLLAR FILTERS, AN EXACT ITERATION LEDGER, AND THE PINNED UV SCALE
+2026-11-16. Seventeenth swarm round, noncommuting-sources branch.
+Construction granted. Physical continuum Yang--Mills gap UNPROVED.
+
+1. The actual defect can be filtered without an invariant low band
+
+Use the ORIGINAL periodic product-kinetic Wilson path law and its exact
+single-link conditional projections Q_i. Put P_i=I-Q_i and H=sum_i P_i.
+Let Y=A union B be one of the complete overlapping strip/block families
+already controlled on the invariant good-collar event. Let J be its
+actual exterior interaction collar and E_X the actual conditional
+projection integrating X. Set
+
+ D=E_A E_B-E_Y, H_J=sum_(i in J)P_i, j=|J|,
+ u=exp(-12beta j)p_Haar(epsilon)^r,
+ gamma=exp[-4beta(3j+6)]/j.                               (1)
+
+Here r is the cycle rank of the collapsed STATIC collar multigraph,
+with every time-copy retained as a separate edge. The closed-word good
+event, exact cap mass, geometry and conditional normalizers are those
+in SwarmGaugeCovariantCollarControl. Let q<1 be its proved good-fiber
+overlap bound. Its all-state proof, retaining H_J instead of enlarging
+to H, gives
+
+ D*D <=(1-alpha)I+c H_J,
+ alpha=(1-q^2)u/2,  c=2(1-q^2)/(u gamma).                  (2)
+
+The innovation-weighted bad-collar term was controlled before deriving
+(2); no ordinary bad-event probability is substituted for a state
+weight here. The quantities satisfy0<u<=1,0<alpha<=1/2, and c>0.
+
+We construct an explicit POSITIVE SELF-ADJOINT collar filter F_k, using
+only finitely many original conditional updates, for which
+
+ 0<=F_k<=I,  F_k E_J=E_J,
+ ||D F_k||^2<=1-alpha/2
+       whenever k^2>=392/(u^2 gamma).                    (3)
+
+Products of different filtered errors therefore contract on ALL
+states, even when their collars overlap or the updates leave a low
+spectral band. No commutation of Q_i with1_[0,lambda](H) is needed.
+An exact telescoping formula below states the energy cost of removing
+the filters again. That cost is not silently dropped.
+
+The filters act only on a fixed collar J. Their potentially enormous
+degree is a computational cost, NOT a physical time or spatial range.
+Their exact support stays in J and its original interaction halo,
+independently of degree. The physical scale comparison in section6
+uses the actual lattice spacing and the actual margin, not sweep time.
+
+2. A dimension-independent energy bound for the actual collar sweep
+
+Order the one-link conditional updates in J by the existing proper
+12-color original product-path coloring, omitting all other links.
+Call their product R_J and put S=R_J*R_J. Products within a color
+commute. The restricted interaction graph has degree at most14;
+nonneighbors commute because no original plaquette or temporal bond
+contains both central links. This remains valid with arbitrary fixed
+exterior values and all actual normalized conditional densities.
+
+The direct detectability estimate, with g=14, is
+
+ R_J* H_J R_J <=g^2(I-R_J*R_J).                           (4)
+
+To recall its proof, write the successive update losses as d_i, with
+sum||d_i||^2=||f||^2-||R_Jf||^2. Once i has been refreshed, only its
+later noncommuting neighbors can reintroduce P_i. Thus
+||P_i R_Jf||<=sum_(later neighbors l)||d_l||. Cauchy--Schwarz and
+both incidence counts14 give(4). There is no gap assumption. Apply
+the same argument to the REVERSE sweep R_J* to obtain
+
+ R_J H_J R_J*<=g^2(I-R_J R_J*),
+                 S H_J S<=g^2 S(I-S).                    (5)
+
+The second inequality follows by multiplying the first by R_J* and
+R_J. It is a form inequality; H_J need not commute with S.
+
+Another elementary sweep identity gives
+
+                         I-S<=4 H_J.                     (6)
+
+Indeed let ell=sum||d_i||^2 and z=f-R_Jf=sum d_i. Since d_i lies
+in range P_i,
+ (ell+||z||^2)/2=Re sum<P_i f,d_i>
+                         <=sqrt(<f,H_Jf>)sqrt(ell).
+Dropping the nonnegative ||z||^2 proves(6). This reproduces the
+needed part of SwarmLocalInnovationSweep section2 in the present
+original product-path collar, rather than importing a different
+stationary marginal or an auxiliary continuous-gradient generator.
+
+As a first consequence, for every integer m>=1,
+
+ S^m H_J S^m<=g^2 S^(2m-1)(I-S).                          (7)
+
+Combining(2),(7), scalar functional calculus shows
+||D S^m||^2<=1-alpha once2m(1-alpha)>=c g^2. The scalar polynomial
+s^(2m-1)[(1-alpha)s+c g^2(1-s)] is then increasing on[0,1].
+This already supplies a finite-depth all-state repair. The next
+positive polynomial filter improves its required degree.
+
+3. A positive finite polynomial filter with an exact energy ceiling
+
+Let U_(k-1) be the Chebyshev polynomial of the second kind, defined
+by U_0=1, U_1(x)=2x, U_(n+1)=2x U_n-U_(n-1). Define
+
+ p_k(s)=s U_(k-1)(2s-1)/k,
+ F_k=p_k(S)^2, k>=1.                                     (8)
+
+These are explicit real polynomials; F_k has degree2k in S. For
+2s-1=cos(theta), U_(k-1)(cos theta)=sin(k theta)/sin theta.
+Also |U_(k-1)(x)|<=k on[-1,1], by the finite exponential sum formula.
+Therefore0<=F_k<=S^2<=I, and F_k=1 on the common conditional kernel
+range E_J, where S=1. Positivity here means positivity as a Hilbert
+space operator. Positivity preservation of functions, or a Markov
+interpretation of this polynomial, is not assumed.
+
+Write F_k=S B_k(S), a polynomial factorization. Congruence of(5)
+by B_k(S) is legitimate even though H_J and S do not commute. It gives
+
+ F_k H_J F_k<=g^2 [(1-S)/S] F_k^2
+                              <=g^2/(4k^2) I.            (9)
+
+The quotient denotes its continuous polynomial extension at s=0.
+For the scalar bound, first
+ [(1-s)/s]p_k(s)^2=sin^2(k theta)/(4k^2).
+Then use p_k(s)^2<=1 to bound the same expression with p_k^4.
+The same congruence also gives the useful relative bound
+
+                       F_k H_J F_k<=4g^2 H_J,             (10)
+
+because F_k<=s^2 implies[(1-s)/s]F_k^2<=1-s, and use(6).
+
+Equations(2),(9) now imply
+
+ F_k D*D F_k <=(1-alpha)F_k^2+c g^2/(4k^2) I.
+
+Choosing k=ceil(sqrt(392/(u^2 gamma))) makes its last term at most
+alpha/2. This proves(3) without a spectral projection or an invariant
+low-energy-subspace assumption. All constants are dimension independent
+apart from the displayed actual collar costs u,gamma.
+
+There is also a quantitative approximation statement. Put
+
+                          b_k=(4k^2+2)/3.
+
+Then for every state f,
+
+ ||(I-F_k)f||^2<=4b_k <f,H_Jf>,
+ <f,F_k^2 f>>=||f||^2-8b_k<f,H_Jf>.                      (11)
+
+For a direct proof write U_(k-1)(cos theta)/k as the average of
+exp(i(k-1-2l)theta),0<=l<k. It is real. The integer telescoping
+bound1-cos(m theta)<=m^2(1-cos theta), together with the average
+of(k-1-2l)^2=(k^2-1)/3, gives
+ 1-[U_(k-1)(2s-1)/k]^2<=(4/3)(k^2-1)(1-s).
+Adding1-s^2<=2(1-s) proves I-F_k<=b_k(I-S). Now use(6),
+(I-F_k)^2<=I-F_k and I-F_k^2<=2(I-F_k). Thus the filtered state
+is not silently identified with the original one: its error and
+Gram norm are explicit. A fractional or infinite-depth filter is
+not needed for the construction.
+
+4. Exact iteration, and the ledger needed to remove the filters
+
+Let D_i, J_i, F_i=F_(k_i), alpha_i be any finite sequence of original
+overlap errors and their collar filters satisfying(3). They need not
+commute. Define B_i=D_i F_i and r_i=sqrt(1-alpha_i/2). Then
+
+ ||B_l ... B_1||<=product_i r_i
+                            <=exp[-(sum_i alpha_i)/4].     (12)
+
+This is an iteratable all-state estimate. Output energies need not
+remain small: each new collar filter independently establishes the
+energy ceiling(9) needed by its next overlap error. The actual
+conditional laws and state norms are used at every step.
+
+To compare with the UNFILTERED overlap errors, put f_0=f and
+f_i=D_i f_(i-1). The exact noncommuting telescoping identity is
+
+ D_l...D_1 f-B_l...B_1 f
+  =sum_(i=1)^l B_l...B_(i+1) D_i(I-F_i)f_(i-1).            (13)
+
+Consequently, with w_i=product_(j>i)r_j,
+
+ ||D_l...D_1 f||
+ <=(product_i r_i)||f||
+           +2 sum_i w_i sqrt[b_(k_i)<f_(i-1),H_(J_i)f_(i-1)>].
+                                                               (14)
+
+Weighted Cauchy--Schwarz bounds the second term by
+2sqrt[(sum w_i)(sum w_i b_(k_i)<f_(i-1),H_(J_i)f_(i-1)>)].
+If r_i<=r<1, sum w_i<=1/(1-r). This is the precise energy ledger
+needed when replacing unfiltered overlaps by the filtered sequence.
+It keeps the evolved states f_(i-1), rather than applying an initial
+low-band assumption to them after noncommuting updates.
+
+The original estimates do not yet bound this ledger at a useful
+uniform physical scale. Merely knowing<f,Hf> is small is insufficient
+to replace every later entry by that same number. Nor does the crude
+bound H_(J_i)<=j_i I make(14) small. On one state in a low band H<=lambda,
+(11) controls a filter error if b_k lambda is small, but this does
+not make the band reducing under D_i or Q_i. The all-state result(12)
+and the conditional comparison(14) are distinct statements.
+
+There IS an exact support-based way to remove the ledger. If f is
+measurable outside J, every Q_j for j in J fixes it, hence E_Jf=f
+and F_kf=f. In fact the original direct-integral inequality gives
+the stronger estimate
+
+ ||Df||^2<=[1-(1-q^2)u]||f||^2,  E_Jf=f.                 (14a)
+
+To verify the constant, use D*D<=q^2 I+(1-q^2)w BEFORE applying
+Young's inequality. Since |f|^2 is measurable outside J and the
+actual conditional expectation satisfies E_Jw<=1-u, integrating
+the state weight gives exactly(14a). Neither gamma nor the filter
+degree is needed for this restricted input class.
+
+Suppose a local f_0 is supported inside Y_1. The original conditional
+kernel gives supp(D_i f_(i-1)) contained in Y_i union J_i whenever
+supp(f_(i-1)) is contained in Y_i. Therefore the explicit buffer rule
+
+                  Y_(i+1) contains Y_i union J_i          (14b)
+
+ensures every next input is independent of its new exterior collar.
+The raw and filtered products coincide on that input, and their
+norm is bounded by product_i sqrt[1-(1-q_i^2)u_i]. This is a genuine
+iteratable unfiltered statement with ZERO ledger error. It applies
+whenever each enlarged block has the requisite proved good-fiber
+bound; that requirement is not inferred from buffering.
+
+The exact strip geometry currently prevents using(14b) indefinitely.
+The collar of a strip with its last transverse coordinate z=0 contains
+original edge bases at z=-1 AND z=+1, from the negative and positive
+plaquettes touching a longitudinal free link. It also contains both
+temporal walls. The smallest complete outgoing-link rectangle
+containing Y union J thus already has last transverse width at least3
+and an enlarged time interval. It lies outside all currently proved
+positive thin-strip families, including the wider one-time family.
+
+Even hypothetically supplying their good-fiber bounds would not make
+the displayed probability cost uniform under such growth. For example,
+if j_i>=j_0+i at fixed beta>0, then u_i<=exp[-12beta(j_0+i)] and
+sum_i(1-q_i^2)u_i is finite. The resulting infinite product of the
+CERTIFIED upper factors is positive. It therefore does not force
+decay to zero. This is a limitation of this explicit estimate, not
+a lower bound on the actual raw products or a physical no-gap claim.
+
+There is a corresponding exact norm ledger for a sequence of positive
+filters alone: if h_i=F_i h_(i-1), then
+ sum||h_(i-1)-h_i||^2<=||h_0||^2-||h_l||^2.
+This follows from(I-F_i)^2<=I-F_i^2. It bounds accumulated changes
+by lost norm, but does not identify the losses with the H_(J_i)
+entries of(14) in the opposite direction.
+
+5. Locality, generated sources, and what operator has been bounded
+
+For a conditional Q_i in the original product-path law, only variables
+on its incident original plaquettes and temporal bonds enter its
+kernel. Repeating updates with central variables in the FIXED set J
+cannot propagate beyond J union its one-step interaction halo: newly
+introduced exterior variables are never themselves updated. Thus
+R_J, S, every polynomial F_k, and D F_k have support in the fixed
+union of the block, collar and this halo. Polynomial degree does not
+enlarge that union. If the input also depends on a distant set, that
+preexisting support is retained.
+
+All the conditional block projections are strong limits of their
+original Q_i update algebra. Therefore these filters and D_i preserve
+the already defined reducing generated-source space K_phys. The
+estimates restrict there with no multiplication-closure assumption.
+Static gauge and center invariance are preserved as well.
+
+The operator B_i is an overlap ERROR, not the physical transfer. In
+particular D_i1=0 and B_i1=0, whereas the normalized physical transfer
+fixes its vacuum. No covariance/lightcone identity identifies the
+product in(12) with a physical two-point function. Using it inside an
+overlap or martingale proof must retain the exact comparison(13)--(14),
+or supply a new covariance-preserving construction. Adding a vacuum
+rank-one projector by hand would not be that construction.
+
+6. The construction's ACTUAL coupling-spacing relation
+
+The comparison here is read from the pinned upstream revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98, not guessed from a standard
+beta-function convention. Write P for the local checkout directory
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/.
+The relevant source locations are:
+
+ * P/YM/Lattice/Scale.lean:39--41: denominator_N=product_(i<N)block_i.
+   Lines99,115 define a_N=denominator_N^-1 and s_N=log(1/a_N).
+   Lines117--120 prove s_N tends to infinity.
+ * P/YM/RG/History.lean:79: hatBeta_N=bar+c_G s_N.
+   Lines229--230 define Running: for every epsilon>0, eventually
+   uniformly in N,p with m<=N, |beta_(N,p,m)-hatBeta_m|<=epsilon s_m.
+   Selected.running at line240 supplies it for the accepted history.
+ * P/YM/Source/Construction.lean:38 identifies the actual family bare
+   coupling with beta_(N,p,N), and lines44--45 retain Selected.
+   P/WilsonBridge.lean:20--25 preserves both denominator and beta
+   in the public Wilson family.
+
+Taking m=N in Running and dividing by s_N gives the ACTUAL relation
+
+                  beta_(N,p)/log(1/a_N) -> c_G             (15)
+
+uniformly in the volume index p. This is stronger than just the
+factor-two band in History.lean:218. It concerns the original bare
+endpoint used in our finite-cutoff Wilson inequalities.
+
+Normalization matters. P/YM/Gauge/MatrixGroup.lean:112 defines
+price(U)=1-ReTr(U)/repDim; for the defining SU2 representation this
+is exactly1-Re q used throughout the collar estimates. Physical color
+coordinates have inner product -ReTr(XY)/2 by
+P/YM/Gauge/Colors.lean:7--10. Its lines180--184 define
+C_A=-(sum_i trace(ad(e_i)^2))/dim(g) and c_G=11 C_A/(24pi^2).
+
+The three concrete matrices A,B,C in P/YM/Examples/SU2.lean:16--18
+are orthonormal for that normalized trace, and lines49--51 give
+[A,B]=2C,[B,C]=2A,[C,A]=2B. Each adjoint square has trace -8.
+Thus C_A=8 and, in precisely this submission's Wilson convention,
+
+                        c_SU2=11/(3pi^2).                 (16)
+
+This numerical evaluation is an elementary matrix calculation also
+checked independently in the probe. It is not a new Lean theorem
+or the substitution of the differently normalized conventional
+C_A=2 value. The spacing ratios may be nonconstant and the bar
+arbitrarily delayed; neither changes(15).
+
+7. What the explicit costs imply on that trajectory
+
+Fix a nonempty collar with j links and cycle rank r, and fix M0>0.
+At epsilon=M0/sqrt(beta), the exact Haar cap formula implies
+p_Haar(epsilon)=[2M0^3/(3pi)]beta^(-3/2)[1+O(beta^-1)].
+Hence the explicit constants from(1) have
+
+ log u=-12j beta-(3r/2)log beta+O(1),
+ log gamma=-(12j+24)beta-log j.
+
+The original low-band threshold Lambda=gamma u^2/16 therefore obeys
+
+ log Lambda=-(36j+24)beta-3r log beta+O(1).                 (17)
+
+The finite positive filter chosen in(3) has
+
+ log k=(18j+12)beta+(3r/2)log beta+O(1).                   (18)
+
+Its approximation/Gram window in(11) is correspondingly of order
+Lambda. Thus filtering makes the estimate iteratable on all states,
+but does not improve the scale at which the unfiltered state is
+guaranteed to be preserved.
+
+Even if Lambda were promoted to a uniform global auxiliary gap,
+which has NOT been proved, the existing physical bridge would supply
+only asinh(sqrt(Lambda)/14)/a_N. By(15)--(17) this certified expression
+has scale
+
+ a_N^[c_SU2(18j+12)-1+o(1)] ->0.                          (19)
+
+Indeed c_SU2(18j+12)>1 for every j>=1. For the smallest length2,
+one-time collar in our explicit strip family, j=45 and r=22, the
+exponent before subtracting1 is c_SU2*822, approximately305.38.
+Thus even that optimistic promotion cannot certify a positive
+continuum mass through the present square-root bridge. This is a
+failure of these conservative bounds, not evidence that the actual
+gap vanishes.
+
+Likewise the certified one-step filtered contraction deficit in(3)
+is alpha/2=(1-q^2)u/4. Even hypothetically treating it as a useful
+auxiliary gap would give a square-root physical scale
+a_N^[6j c_SU2-1+o(1)], which also tends to0 for every j>=1.
+No such auxiliary-gap identification is asserted. Polynomial filter
+depth itself is not inserted into the physical clock: its geometric
+support was already shown fixed in section5.
+
+For growing collars these action costs become worse. One cannot
+repair the exponent by postponing the ultraviolet schedule: the
+selected bare coupling still obeys(15). The existing small-beta
+strong-coupling theorem is a different regime and is not applied
+to the large-beta endpoints here. Nor are evolved RG actions
+replaced by a Wilson action with a guessed effective beta.
+
+8. Concrete next requirement
+
+The nonreducing-band problem has a rigorous finite-word repair:
+filtered original overlap errors contract on all states and their
+products have the exact bound(12). The exact cost of returning to
+the desired unfiltered recursion is the state-dependent ledger(14).
+Buffered supports give the exact zero-ledger alternative(14a)--(14b),
+but immediately require a larger geometric family and pay growing
+collar costs. To obtain a physical gap, the ledger needs a uniform,
+sufficiently small bound, the buffered route needs stable quantitative
+enlargements, or a covariance-preserving iteration must use the
+filtered operators directly. Each route must also improve
+the conditional good-collar probability and/or collar relaxation
+cost enough to survive the actual slope(16). The current explicit
+exponential-beta costs fail that scale test.
+
+Diagnostic: scripts/probe_yang_mills_collar_defect_iteration.py.
+Tests check original finite conditional operators, noncommuting
+congruences, positive polynomial filters, exact telescoping, and
+the pinned source/normalization identities. No previous artifact,
+Lean source, external service or physical clock is altered.

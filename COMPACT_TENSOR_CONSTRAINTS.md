@@ -331,3 +331,5 @@ is added or changed in this step.
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 -W error::RuntimeWarning scripts/compact_tensor_constraint_audit.py
 ```
+
+A finite-support matter displacement can also be tested in the source quotient of these rows. This determines the allowed individual hops, the size of a torus dressing, and a finite hopping spectrum. [Matter mobility and local sources](COMPACT_TENSOR_MATTER_MOBILITY.md)

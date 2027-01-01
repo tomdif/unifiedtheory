@@ -1,0 +1,217 @@
+The exact Wilson boundary frame law and its information cost on all eight faces
+20 November 2026. Analytic finite-cutoff calculation.
+
+1. Gluing the two separate orbit records
+
+Use the four-dimensional homogeneous SU(2) Wilson law on a periodic lattice
+with at least three cubes per direction. A contains every positive link
+whose tail is in Q={0,...,H-1}^4, H>=2. E contains the other links. Denote
+the vertex sets incident to the two arrays by V_A,V_E and their intersection
+by S. There are exactly
+
+                  K=|S|=H^4-(H-1)^4+4H^3                           (1)
+
+shared vertices. Inside Q a vertex is shared exactly when at least one
+coordinate is zero, since an incoming link then comes from E. Outside Q
+the four disjoint upper layers with one coordinate H and the rest in
+{0,...,H-1} are precisely the possible heads of outgoing A links.
+
+Given the two separate gauge orbits o=(o_A,o_E), choose a representative
+of each array. Compact metric orbits admit measurable representatives.
+Each conditional marginal is the uniform law on its own orbit. Indeed
+simultaneous full vertex gauge preserves o and the original distribution,
+and on either part its action is transitive on that orbit. Averaging over
+the compact group gives this assertion simultaneously almost everywhere.
+Let Q_o be the independent product of the two uniform orbit laws. With
+v(W)=1-Re W, the true conditional joint law is
+
+           dP_o/dQ_o = exp[-b sum_{mixed p} v(U_p)] / Z(o).          (2)
+
+Under the original product-Haar prior, the arrays and their orbit lifts
+were independent. All unmixed plaquette factors are functions of o alone.
+These two observations establish (2), including its normalizer.
+
+Under Q_o generate the two arrays by independent Haar vertex rotations
+of the representatives. Remove the first array's rotations by applying
+their inverse to both arrays, and undo exterior-exclusive rotations where
+there is no A. Every gauge-invariant reading then depends just on o and
+the relative rotations h_v on S. Before weighting, these are independent
+Haar matrices. In this gauge use the fixed A representative and apply h
+to the E representative at vertices in S, using identity elsewhere.
+The right side of (2) evaluated on these arrays, denoted p_o(h), is the
+true relative-frame density on product Haar. Stabilizers can make these
+coordinates redundant; the averaging construction still gives the exact
+law of every gauge-invariant observable. Even the conditional relative
+entropy agrees exactly, since the log likelihood in (2) is itself such
+a reading. Consequently
+
+       I(A;E | o_A,o_E) = E_o int p_o(h) log p_o(h) dh.              (3)
+
+Here conditional information is averaged over orbit data. The argument
+also gives I(A;E | o_A,o_E)=I(A;E)-I(o_A;o_E) by the chain rule, since
+the conditional marginal of either raw array given both orbits depends
+only on its own. These finite-regulator entropies are finite.
+
+2. A forest test using every boundary vertex
+
+Construct a connected graph on S, each edge supplied by a distinct mixed
+plaquette with exactly one A link or exactly one E link. Write e_i for a
+coordinate step. On a lower face v_i=0 choose j different from i and a
+tangent edge from v to w=v+e_j that stays on the face. The plaquette based
+at v-e_i in directions i,j has ONLY its v-to-w edge in A. On an upper
+face v_i=H, use the same construction for tangent edges staying on the
+face. Now ONLY the v-to-w edge is in E. The lower-face grids are connected
+to each other because their intersections are nonempty. For each upper
+face j choose i different from j and v_i=0, v_j=H-1, with the remaining
+coordinates in the cube. Again the plaquette based at v-e_i has the
+single A edge v to v+e_j. Its ends join lower i to upper j. Thus all the
+vertices counted by (1) are connected. When a lower tangent edge lies
+in two faces, use either supplying plaquette. Each used plaquette has
+a unique minority edge, so the distinct edges of a chosen spanning tree
+are supplied by distinct plaquettes.
+
+Start each chosen plaquette product at its minority edge or at the other
+transition between the two arrays. Up to orientation its real trace is
+that of a word with one A transporter and one E transporter between v,w.
+For instance it has the form Re[a_vw h_w e_wv h_v^{-1}], with fixed
+transporters a,e. All other vertex rotations on the three-edge detour
+cancel, including those at other shared vertices. In the product law
+Q_o, the K-1 resulting group products are independent Haar for every
+fixed pair of representatives. To see this, orient the tree outward
+from one root and reveal each fresh child rotation in turn. Conditional
+on the previously revealed rotations the chosen word is Haar: the new
+rotation enters exactly once between fixed matrices, possibly inverted.
+The order in which a plaquette is based does not affect its price.
+
+Under normalized SU(2) Haar, the density of v=x on [0,2] is
+(2/pi)sqrt(x(2-x)). Thus int exp(-s v) <= C s^(-3/2) for s>=1.
+Apply the entropy variational inequality fiberwise to minus s times the
+sum of these K-1 fixed plaquette prices, then average using (3). If
+u=max_p E_b v(U_p), this proves, for every s>=1,
+
+         I(A;E | o_A,o_E) >= (K-1)[(3/2)log s-C-su].                (4)
+
+No independence of any of these faces in the original Wilson law is
+assumed. Independence under the comparison measure is what (4) uses.
+
+3. A matching upper bound, directly in the relative-frame law
+
+Fix all h except h_v. At each simple plaquette passing through v either
+the rotations there cancel or there is a single h_v or h_v^{-1} inside
+the real trace. The conditional exponent is an affine real-linear
+function of the unit quaternion h_v, whose linear coefficient has
+norm <=24b, the four-dimensional vertex plaquette count times b.
+Thus its Haar density is von Mises-Fisher with concentration t<=24b.
+Its maximum is <=C(1+t)^(3/2): integrate the exponential relative to
+its maximum over a spherical cap of radius (1+t)^(-1/2). Conditioning
+on only the preceding relative frames in any ordering mixes such
+densities, retaining the same upper bound. Multiplying the conditional
+densities and using (3) gives
+
+           I(A;E | o_A,o_E) <= K[(3/2)log(1+b)+C].                   (5)
+
+Both the full frame channel (2) and this upper bound hold at every
+orbit record with its canonical relative-frame specification. The lower
+bound (4) has used the original averaged plaquette price.
+
+For a sharper Wilson input, let T be the largest fine period and V the
+total number of vertices. In spanning-tree gauge there are 3V+1 free
+links. The cap of radius b^(-1/2) has Haar mass >=c b^(-3/2) for b>=1.
+Restricting every free link to this cap gives
+Z_b>=exp(-C V)(c b^(-3/2))^(3V+1): all 6V face costs are <=C/b.
+For the upper bound on Z_(b/2), drop everything but the open chains of
+temporal plaquettes on each transverse spatial link, using the T
+direction as time and omitting the closing time bond. At fixed temporal
+links each chain integrates successively by Haar invariance at cost
+int exp[-b v/2]<=C b^(-3/2) per retained face. Thus
+Z_(b/2)<=(C b^(-3/2))^(3(V-V/T)). Monotonicity of E_t sum_p v(U_p)
+in t gives (b/2)E_b sum_p v(U_p)<= log(Z_(b/2)/Z_b). Each orientation
+has V equally distributed faces, giving
+
+                   b u <= C[1+log(2+b)/T].                           (6)
+
+This is the two-temperature argument used in the appendix to
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt; no marked-face
+estimate is required here. In (4) use s=b/[1+log(2+b)/T] on the large-b
+tail. For T>=c log(2+b), (4)-(6) bound the conditional information between
+(K-1)[(3/2)log b-C_c] and K[(3/2)log b+C]. More generally its ratio to
+(3/2)K log b tends to one as H and b tend to infinity, with no matching
+of their rates. Since K=8H^3+O(H^2), this identifies the leading cost on
+all eight faces including the couplings at their edges.
+
+4. The cost of the final common rotation
+
+There is a sharper average upper bound with the SAME K-1 coefficient as
+the tree lower bound. Fix the A representative in coordinate-order axial
+tree gauge: go from the origin to each vertex in Q by successively moving
+in directions 1,2,3,4. Include the single outgoing A link to each external
+upper-layer leaf in the tree. For every non-tree A link e, the tree-gauge
+link is a closed loop up to conjugation. Slide its final coordinate step
+backward to its position in the ordered path. This uses at most 3(H-1)
+unit plaquettes in Q. The product-of-chords bound and Cauchy-Schwarz give
+E|A_e-1|^2<=C H^2 u; tree links have zero chord. A common residual rotation
+of the tree-gauge representative does not affect these chord bounds.
+
+On every mixed face, the A edges are contiguous around the plaquette: the
+first and last oriented edges of a face at base x both have positive-link
+tail x. Thus the four labels cannot alternate. Let a be the transporter
+along the one A segment (at most three links). It satisfies E|a-1|^2<=
+C H^2 u. Let B be the other transporter in the actually glued frames and
+choose the base point to write the face price as v(aB). Multiplying ALL
+relative frames on the left by k changes B to k B k^{-1}. By cyclic trace
+invariance the new price is v((k^{-1}ak)B). Since |k^{-1}ak-a|<=
+2|k-1||a-1| and v(w)=|w-1|^2/2, the increase of this price is at most
+
+       C |k-1||a-1||aB-1| + C |k-1|^2 |a-1|^2.                    (7)
+
+There are at most 24K mixed plaquettes, since each touches a shared
+vertex. The original Wilson mean of |aB-1|^2 is <=2u. The averaged
+total increase in b times the mixed action, for any |k-1|<=r<=1/H,
+is thus <=C K b r H u. This estimates a genuine change in the action:
+the final common rotation is generally not an exact gauge symmetry.
+
+Fix a shared root and change variables to t=h_root and eta_v=t^{-1} h_v
+for v other than that root. The product Haar prior stays product Haar.
+Given o,eta the posterior density of t is proportional to the original
+mixed weight W. At its ACTUAL value t the negative logarithm of the
+relative normalizer is
+
+     log p(t | o,eta) = -log int W(kt,eta)/W(t,eta) dk.
+
+Restrict the integral to |k-1|<=r, whose Haar volume is >=c r^3, then
+apply Jensen on that cap. By (7), taking the original expectation bounds
+the result by C+3 log(1/r)+C K b r H u. Set r=[K H(1+b u)]^{-1}.
+
+Each eta_v conditional given the previous eta's and t is a mixture of
+left-translates of the single-frame densities in section 3. Forgetting t
+preserves their bound C(1+b)^(3/2). The relative-entropy chain rule,
+revealing all eta's first and t last, therefore gives
+
+   I(A;E | o_A,o_E) <= (K-1)[(3/2)log(1+b)+C]
+                                  + C+3 log[K H(1+b u)].            (8)
+
+Combining (4),(6),(8), at T>=c log(2+b) the information is
+(3/2)(K-1)log b+O_c(K), uniformly in H>=2 and b>=2. Even at fixed finite
+periods and H, its ratio to log b tends to (3/2)(K-1): the additional
+errors in (4) and (8) are at worst O_H(log log(3+b)). Thus on the true
+Wilson distribution the common rotation has lower entropy cost than a
+full independent frame; this conclusion used the Wilson price estimate.
+
+5. What the gluing representation does to late heat
+
+The importance weight (2) is essential. Conditional simulation with its
+normalizer represents every crossing Wilson source and every product of
+such sources. If blocks are whole temporal slabs spanning the spatial
+torus, each gauge-invariant cut reading supported strictly inside one of
+them is already a function of that slab's separate orbit. This applies
+to each heat-prepared physical source P^j f evaluated on such a cut,
+even if it uses all spatial links. Resampling all relative boundary
+frames at fixed slab orbits has exactly zero conditional variance on
+each of these readings for every j. Integrating the frame laws gives
+the mixed-face partition in the orbit marginal, on which the entire
+separated covariance of the two readings remains. For cubical blocks a
+crossing cut reading can genuinely depend on the relative frames; (2)
+specifies its conditional law. The entropy bound by itself establishes
+no loss for its heat-normalized two-time covariance. A uniform physical
+contraction of the compact Wilson shear on the original trajectory
+remains open.

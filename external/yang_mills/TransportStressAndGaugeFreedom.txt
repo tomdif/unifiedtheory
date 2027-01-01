@@ -1,0 +1,188 @@
+EXACT-STATE TRANSPORT STRESS AND THE LIMIT OF GAUGE ADJUSTMENTS
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical identities and finite diagnostics; no Lean verification.
+These are integration-by-parts consequences, not a new mass-gap theorem.
+
+PURPOSE
+The conditional resummation has an exact accumulated field but no
+uniform state-weighted strain estimate. One possible repair is to
+choose a better representative of the transport, or remove gauge
+directions. This note checks precisely what those changes can do.
+They can improve sufficient pointwise estimates. They cannot change
+the exact-state averaged strain at fixed weighted divergence. Pure
+gauge adjustments do not even change the pointwise contraction with
+gradients of gauge-invariant observables.
+
+1. THE STRESS IDENTITY, INCLUDING AN APPROXIMATE-EIGENSTATE DEFECT
+Let mu be any smooth positive density on a compact boundaryless
+Riemannian manifold. Write A=-div_mu grad, Gamma(F)=|dF|^2,
+S(u)=sym nabla u. For a smooth real F, a real number lambda, and a
+smooth vector field u, set
+
+ g_F=Gamma(F)-lambda F^2, h_F=AF-lambda F.
+
+Then exactly
+
+ 2 E S(u)(dF,dF)
+ =E[(div_mu u)g_F]+2 E[h_F u(F)].                    (1)
+
+Proof: integrate one covariant derivative in
+E[(nabla_i u_j)(nabla_i F)(nabla_j F)]. Since
+div_mu grad F=-AF and Hess F(grad F,.)=d Gamma(F)/2,
+this integral equals
+
+ -(1/2)E[u(Gamma(F))]+E[(AF)u(F)]
+ =(1/2)E[(div_mu u)Gamma(F)]
+   -(lambda/2)E[(div_mu u)F^2]+E[h_F u(F)].
+
+This proves (1). In particular, for an EXACT eigenfunction the
+last term vanishes. For an approximate eigenfunction it cannot be
+discarded: its absolute value is bounded only after controlling
+2||h_F||_2 ||u(F)||_2 (or another justified dual pairing).
+
+2. WHAT A CHANGE OF TRANSPORT CAN AND CANNOT CHANGE
+For an exact eigenfunction, two fields with the SAME weighted
+divergence have identical averaged strain on dF. Specifically,
+
+ div_mu z=0 => E S(z)(dF,dF)=0.                       (2)
+
+For the Wilson density exp(beta V), put f_0=V-EV. If
+-div_mu u=f_0-r, then (1) gives
+
+ -2 E S(u)(dF,dF)=E[(f_0-r)g_F],
+ lambda'=-2 E S(u)(dF,dF)+E[r g_F].                  (3)
+
+Here lambda' is the first variation of the corresponding eigenbranch;
+at a degeneracy one diagonalizes the first-variation form. Without
+choosing a branch, E[f_0 g_F] is still its Rayleigh first variation.
+With r=0, every exact transport satisfies
+
+ E S(u)(dF,dF)=-(1/2)lambda'.                        (4)
+
+Consequently existence of an exact finite-volume transport is not an
+independent estimate on lambda'. A transport can still be useful if
+its pointwise or local structure allows a genuinely new upper bound
+on the left side. Equation (2) is NOT a no-go theorem for that tactic.
+It prevents claiming improvement merely from a solenoidal adjustment.
+
+3. THE GAUGE CANCELLATION IS POINTWISE AND DOES NOT NEED AN EIGENSTATE
+The Wilson configuration space is a product of unit S3 link factors.
+Each fixed infinitesimal site-gauge generator K_a is Killing for the
+product metric. Any smooth vertical field can be written locally as
+z=sum_a b_a(U)K_a(U), with smooth coefficients on that local patch.
+For a gauge-invariant smooth F, K_a(F)=0. Thus
+
+ S(z)(dF,dF)
+ =sum_a [(d b_a)(grad F) K_a(F)
+          +b_a S(K_a)(dF,dF)]=0                     (5)
+
+pointwise. Where a vertical field has a smooth such representation,
+the result needs no inverse orbit metric or gauge chart. It applies
+globally to any explicitly smooth sum of gauge generators, including
+at singular orbits. A singular horizontal projection is not silently
+treated as a smooth vector field; on its regular domain (5) applies.
+
+This holds for arbitrary invariant observables, not just exact states,
+and z need not be divergence free. In fact dV(z)=0, but coefficients
+depending on U can make div_mu z nonzero. Nevertheless
+
+ E[(div_mu z)G]=0
+
+for every invariant smooth scalar G, by integration by parts. Since
+g_F is invariant too, the gauge change of the residual in (3) has
+zero pairing with g_F. Both parts of the proposed repair cancel.
+
+Horizontal projection or gauge coordinates may make a sufficient
+bound easier to prove. They cannot directly remove positive strain
+already contracted with an invariant observable's gradient.
+
+4. THE CENTRAL POSITIVE-STRAIN TEST SURVIVES INVARIANT OBSERVABLES
+FlatResidualTransmission.txt proves at an all-negative central
+plaquette field z on an even torus
+
+ S(u)|_z=[1+m(6beta)]K/12, K=d_1^*d_1, max spec K=16,
+
+for the FIRST local conditional transport. The maximal eigendirections
+are transverse to infinitesimal gauge rotations. There is a subtlety:
+at z itself every smooth gauge-invariant scalar has zero gradient,
+because its global SU2 stabilizer rotates all color covectors.
+An arbitrary horizontal tangent there is not automatically dF(z).
+
+The obstruction nevertheless persists for actual invariant gradients
+at nearby configurations. Choose a unit tangent a with Ka=16a and
+U(epsilon)=z exp(epsilon a), with consistent left/right frames.
+The observable V is gauge invariant and its Taylor expansion gives
+
+ grad V(U(epsilon))=16 epsilon a+O(epsilon^2)
+
+after parallel identification of tangent spaces. The constant term
+vanishes because z is stationary. Smoothness of the local field then
+implies
+
+ S(u)(dV,dV)/|dV|^2 at U(epsilon)
+    ->(4/3)[1+m(6beta)] as epsilon->0.               (6)
+
+Thus even a pointwise upper estimate restricted to gradients of
+gauge-invariant observables must have a constant at least8/3 when
+uniform over beta and configurations. Equation (5) preserves this
+test under gauge adjustments. This is NOT a test on exact low
+eigenstates: V is not such a state, and no Gibbs weight near z is
+inferred. A better bound under low-state weight is still possible.
+
+5. THE CONDITIONAL SEMIGROUP HAS A SIGNED CROSS-SPECTRAL TARGET
+Use C=sum_e(I-P_e), f_t=exp(-tC)f_0, and U_T from
+ConditionalResidualResummation.txt. Its exact divergence is
+-div_mu U_T=f_0-f_T. For an exact eigenfunction of A,
+
+ 2 E S(U_T)(dF,dF)=-<f_0-f_T,g_F>.                  (7)
+
+At fixed finite volume let E_C be C's spectral resolution and define
+the finite REAL SIGNED cross measure
+
+ a_F(B)=<E_C(B)f_0,g_F>.
+
+This is not the nonnegative spectral measure of a single vector.
+There is no atom at0 from f_0, since constants are the only kernel
+and f_0 is centered. Formula (7) becomes
+
+ 2 E S(U_T)(dF,dF)
+   =-integral (1-exp(-T kappa)) a_F(d kappa).        (8)
+
+The first residual has exactly
+
+ D_F(R)=integral (1-kappa/4) a_F(d kappa).            (9)
+
+A sufficient condition, without requiring a uniform decay rate for
+f_T, is a bound on the NEGATIVE variation of this cross measure:
+
+ a_F^-(spectrum C)<=2 K(beta)lambda.                 (10)
+
+Indeed 0<=1-exp(-T kappa)<=1, so (8) gives
+E S(U_T)(dF,dF)<=K(beta)lambda. Condition (10) is sufficient, not
+necessary: cancellations between spectral intervals can be useful.
+Neither (10) nor the weaker direct bound in (8) is proved for Wilson.
+
+This formulation identifies the sign information the Gaussian closed
+sector supplied and the compact mean-field comparison lacked. The
+operator inequality C>=0 alone gives no sign for a_F. Cauchy--Schwarz
+only supplies total variation<=||f_0||_2 ||g_F||_2; it does not give
+the required volume-uniform O(lambda) estimate.
+
+NEXT UNRESOLVED STEP
+An actual Wilson proof must bound this cross pairing (or an equivalent
+interacting quantity) using more than compactness, one-link positivity,
+or a gauge change. Locality, the Ward identities, and low-state force
+constraints remain available, but have not supplied that bound with
+the cutoff dependence needed for a positive physical mass.
+
+FOLLOW-UP: BoundarySkeletonDecimation.txt examines a concrete4D
+block route inspired by a new2D all-coupling LSI preprint. It derives
+exact retained curvature and generated boundary interactions, plus
+a conditional two-scale lifting bound. It does not supply the signed
+cross-measure bound here or an alternative physical mass-gap proof.
+
+Diagnostic: scripts/probe_yang_mills_transport_stress.py. It checks
+the exact and residual-corrected stress identity in a compact radial
+model, pointwise gauge cancellation in actual Wilson configurations,
+and the limiting invariant-gradient test (6). It does not construct
+or approximate an actual low Wilson eigenfunction.

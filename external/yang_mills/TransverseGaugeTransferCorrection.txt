@@ -1,0 +1,247 @@
+TRANSVERSE COORDINATES, THE QUOTIENT JACOBIAN, AND A UNIFORM LOCAL BOUND
+2026-11-16. Analytical local-coordinate results and finite-box diagnostics.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. Outcome
+The large individual terms in the previous tree-coordinate calculation
+can be reduced by an exact LOCAL change of quotient coordinates. This
+requires the full orbit Jacobian. Including it reproduces the complete
+first-singlet correction matrices for n=1,...,5 to numerical precision;
+omitting it changes the answer and reverses the computed sign for n=4,5.
+
+There are three analytical results:
+ (i) An explicit quotient-density quadratic form T, satisfying on the
+     transverse slice, for EVERY box size,
+       (1/3)I <= Q^T T Q <= (1+pi sqrt(3)/2)I.          (1)
+ (ii) The exact local gauge-fixing matrix F(X) is positive whenever
+     D^T X=0 and ||X||_2<=1/4, with the box-independent relative bound
+       F(X) >= [1-sqrt(pi sqrt(3))/4-1/32](G tensor I_3).
+                                                               (2)
+     The bracket is positive, approximately 0.386.
+ (iii) In this slice the entire spatial-cubic contribution, including
+     its direct square and both resolvents, combines into a negative
+     semidefinite form with no disconnected vacuum subtraction left.
+
+Equations (1)--(2) concern the quotient measure and a small total-field
+norm. They are not a physical transfer gap. The small-norm region does
+not have uniformly large Gaussian probability in growing boxes. No
+global gauge-fixing claim, global Gribov exclusion, or continuum mass
+lower bound follows.
+
+2. The local slice and its actual measure
+Use the same pinned SU(2) spatial geometry as the preceding notes:
+ E=3n^3 outgoing spatial links,
+ I=(n-1)^3 interior gauge vertices,
+ D: interior vertices -> edges, (Da)_e=a_source-a_target,
+ H=|D|, (Ha)_e=a_source+a_target,
+ G=D^T D, r=E-I.
+Outside gauge variables are zero. Q is an E-by-r orthonormal transverse
+spatial eigenbasis, so D^T Q=0. In this note I_3 denotes the color identity
+and should not be confused with the count of interior vertices.
+
+Represent the slice by U_e=exp(X_e), X=Qy, with X_e in R^3. Near the
+identity, the map
+ (a,y) -> exp(a_source) exp((Qy)_e) exp(-a_target)
+has nonsingular derivative [D tensor I_3,Q tensor I_3]. The inverse
+function theorem therefore gives local quotient coordinates for each
+fixed n. This is sufficient for the fixed-box asymptotic expansion:
+the actual pinned action localizes near its unique quotient minimum.
+It is not an assertion that this slice covers all gauge orbits once.
+
+For X in this local slice, let A(X) be the differential, at a=0, of
+ log(exp(a_source)exp(X_e)exp(-a_target)).
+The local gauge-fixing matrix is F(X)=(D^T tensor I_3)A(X). Haar measure
+and the finite-dimensional orbit change of variables give the quotient
+density, up to its constant value at X=0,
+ j(X)=product_e sinc(|X_e|)^2 * det F(X)/det(G tensor I_3).
+                                                               (3)
+The determinant is positive in the local identity chart. The density
+can equivalently be checked using the full coordinate determinant
+of [Q tensor I_3,A(X)]; its ratio at X and zero equals the determinant
+ratio in (3). Thus no gauge-orbit determinant is silently discarded.
+
+3. Exact logarithmic orbit derivative
+Let C_e be the skew matrix C_e v=X_e cross v, and theta_e=|X_e|.
+The quaternion convention has Lie bracket [X,Y]=2X cross Y. Direct
+differentiation of the exponential/logarithm, or BCH summation, gives
+ A(X)=B(X)(D tensor I_3)-C(X)(H tensor I_3),
+ B_e(X)=I_3+[(1-theta_e cot(theta_e))/theta_e^2] C_e^2,
+ C(X)=diag_e C_e.                                      (4)
+The continuous value of the bracket at theta=0 is 1/3. B_e has
+eigenvalue 1 parallel to X_e and theta_e cot(theta_e) perpendicular.
+The expansion is
+ F=G tensor I_3+F1+F2+O_n(||X||^4),
+ F1=-(D^T tensor I_3) C(X)(H tensor I_3),
+ F2=(1/3)(D^T tensor I_3) C(X)^2(D tensor I_3).          (5)
+There is no cubic term in the matrix F itself; log det F can have one.
+
+For D^T X=0, F1 is symmetric. Its diagonal vertex blocks are zero
+because they equal the cross matrix of the divergence of X. The two
+off-diagonal blocks for an edge transpose into each other. The B term
+in (4) is symmetric as well. This proves symmetry of the exact F on
+the transverse slice without assuming that individual color cross
+matrices are symmetric.
+
+4. Quadratic quotient density and its positive representation
+Let P=D G^(-1)D^T and M=H G^(-1)D^T; empty interior matrices are allowed
+when n=1. Expanding (3), the linear trace vanishes by color alternation.
+Write log j(X)=-sum_color X_color^T T X_color+O_n(||X||^3). Then
+ T=diag_e[(1+2P_ee)/3] - M circ M^T,                    (6)
+where circ is entrywise multiplication, not matrix multiplication.
+
+For a transverse field, a more useful equivalent formula is
+ sum_color X_color^T T X_color
+ =||X||^2/3+(2/3)sum_e P_ee |X_e|^2
+     +(1/2)|| (G^(-1/2) tensor I_3) F1
+                          (G^(-1/2) tensor I_3) ||_HS^2.       (7)
+The first term is the edge Haar density. The second is minus tr G^-1 F2.
+The third is the second-order log determinant term; its sign uses
+transversality and the resulting symmetry of F1. Formula (7) proves
+the lower bound in (1).
+
+5. A dimension-independent upper bound
+G is the nearest-neighbor Dirichlet Laplacian on {1,...,n-1}^3, with
+diagonal 6. Domain monotonicity of its positive Green function gives
+ G^(-1)(v,v) <= g_infinity(0),
+ g_infinity(0)=(2pi)^(-3) integral_[-pi,pi]^3
+                           [4sum_i sin(k_i/2)^2]^(-1) dk.
+The integral is finite in three spatial dimensions. This comparison
+also follows from the variational formula for the inverse quadratic
+form by extending finite-box functions by zero.
+
+Use sin(|k_i|/2)>=|k_i|/pi and contain the cube in the ball of radius
+sqrt(3)pi. Integration of |k|^(-2) over that ball yields
+ g_infinity(0) <= pi sqrt(3)/8.
+Each row h_e of H has at most two unit entries. Positivity and
+Cauchy--Schwarz for G^-1 imply
+ h_e G^(-1) h_e^T <= 4g_infinity(0) <= C_H,
+ C_H=pi sqrt(3)/2.                                    (8)
+
+Since D G^(-1/2) is an isometry, contraction on the left gives
+ ||G^(-1/2) F1 G^(-1/2)||_HS^2
+ <= ||C(X)(H G^(-1/2) tensor I_3)||_HS^2
+ =2sum_e |X_e|^2 h_e G^(-1) h_e^T
+ <=2C_H ||X||^2.                                     (9)
+The omitted color identities in the first line are understood. Also
+0<=P_ee<=1. Substitution into (7) proves (1), with the explicit uniform
+upper constant 1+pi sqrt(3)/2, approximately 3.721. No estimate of
+||G^-1|| by a volume-independent number is used: that norm does grow.
+
+6. A uniform, but small, positive gauge-fixing region
+For 0<=theta<=pi/2,
+ 0<=1-theta cot(theta)<=theta^2/2.
+For example, theta cot(theta)>=cos(theta)>=1-theta^2/2, and
+theta cot(theta)<=1 follows from tan(theta)>=theta.
+Consequently the relative norm of the B-I part in (4) is at most
+max_e |X_e|^2/2. Equation (9) bounds the relative F1 operator norm by
+sqrt(2C_H)||X||_2. Thus, on the transverse slice with ||X||_2<=rho<pi/2,
+ (G^(-1/2) tensor I_3) F(X) (G^(-1/2) tensor I_3)
+ >= [1-sqrt(2C_H)rho-rho^2/2]I.                       (10)
+Taking rho=1/4 proves (2). This is a local positivity statement for the
+actual finite-field matrix. It neither identifies a global fundamental
+domain nor excludes intersections with distant gauge transformations.
+
+Why this does not settle the thermodynamic problem: under the reference
+Gaussian vacuum, an unscaled boundary field has distribution
+ X=beta^(-1/2) Q sqrt(sigma) x,
+where x has 3r independent standard normal components. The spatial
+curl has row and column absolute sums at most 4, so lambda_j<=16 and
+sigma_j=1/(2sqrt(lambda_j+lambda_j^2/4))>=1/(8sqrt(5)). Hence
+ ||X||^2 >= chi_square_(3r)/(8sqrt(5) beta)
+under the same independent-normal realization. If
+ t=8sqrt(5)beta rho^2 < d=3r,
+the elementary Gaussian Chernoff bound gives
+ P(||X||<=rho) <= [(t/d) exp(1-t/d)]^(d/2).             (11)
+It tends to zero when n^3/beta tends to infinity. Thus the proved
+small-total-norm criterion cannot itself cover typical Gaussian fields
+on arbitrary growing scales. Equation (11) is a reference-Gaussian
+statement, not an interchange of the actual Wilson weak-coupling and
+large-volume limits, and not evidence of physical gaplessness.
+
+7. Simplified physical kernel, with the full Jacobian retained
+Let q_j,sigma_j have the definitions of ConnectedCubicTransferCorrection.
+With independent standard Gaussian x,eta,zeta, the slab variables now are
+ u=Q sqrt(sigma)x,
+ v=Q q sqrt(sigma)x+Q sqrt(q)eta,
+ z=G^(-1/2)zeta.                                     (12)
+The temporal gauge field has zero conditional mean and is independent
+of the two boundary fields at Gaussian order. This is where the large
+tree-coordinate lift terms disappear. Boundary Haar factors after the
+unitary change are sqrt(j(u)) and sqrt(j(v)), not product edge sincs.
+Their second-order contribution is
+ J2_transverse=(1/2)sum_color[u^T T u+v^T T v]+||z||^2/3.
+The temporal-gauge Haar term remains present, though its direct mixed
+soft-mode covariance derivative is zero in these coordinates.
+
+On the soft eigenspace, the complete direct Jacobian contribution to
+the energy matrix is
+ D_J(S,Tsoft)=4sigma_* tr[S Tsoft Q_M^T T Q_M].         (13)
+Here Tsoft is the second symmetric source matrix and T is (6).
+Equation (13) includes the orbit determinant, not just the original
+edge Haar density. It is not by itself a uniform energy bound: sigma_*
+increases as the soft frequency approaches zero.
+
+8. Full spatial-cubic cancellation
+Let V(x) be the cubic spatial action in the standardized coordinates
+of (12). It is a sum of determinant Hermite polynomials w_I with
+coefficients v_I. The temporal cubic has conditional mean zero because
+its mean determinant rows have only two nonzero boundary letters;
+internal Gaussian contractions vanish by alternating colors. Therefore
+ K1=-1/2(V K0+K0 V).                                  (14)
+In particular c_I=-(1+ell_I)v_I/2 for the vacuum source and
+ b_S=-(rho+T0)L_S V/sqrt(6),
+using rho=q_*^2 and the notation of the preceding note.
+
+The spatial-cubic part of K2 is exactly
+ (V^2 K0+K0 V^2)/8+V K0 V/4.
+Combine this DIRECT term with the two mixing resolvents. For any
+Hermite component with transfer eigenvalue z, the elementary identity
+ (1+z)/4+(1+z)^2/[4(1-z)]=(1+z)/[2(1-z)]
+combines the vacuum terms; the excited analogue replaces 1 by rho.
+Then use B_S V=0 and [B_S,B_S^*]=6tr(S^2)I+4L_(S^2), as previously.
+All degree-five disconnected terms cancel. The result is
+
+ D_spatial_cubic(S,S)
+ =-(1/3)<V,L_(S^2) (1+T0)/(1-T0) V>
+  -(1/3)<L_S V,(rho+T0)/(rho-T0) L_S V> <=0.           (15)
+
+Equivalently, in determinant coefficients of norm squared 6,
+ -2 v^T L_(S^2) diag[(1+ell_I)/(1-ell_I)]v
+ -2 (L_S v)^T diag[(rho+ell_I)/(rho-ell_I)](L_S v).
+Only triples touching the soft eigenspace remain. Positivity follows
+because the soft-mode operators commute with T0 and ell_I<rho.
+This strengthens the prior mixing-only cancellation by combining the
+direct spatial cubic square as well. It does not determine the sign
+of the temporal cubic-square, quartic, Jacobian and total contributions.
+The algebra is applied to the actual Wilson expansion; no globally
+bounded transfer family with a pure unstable cubic potential is assumed.
+
+9. Verification and remaining work
+The independent check program differentiates actual quaternion gauge
+transformations, compares full orbit-chart and gauge-fixing determinants,
+checks the quadratic density formula, and tests the finite-field bound.
+There are 24 Jacobian cases, 8 chamber cases, and 6 graph-bound cases
+through n=8. They pass. Five complete first-singlet matrices agree with
+the previous tree-coordinate calculation, with largest entry error
+below 7.5e-14. The full spatial-cubic formula (15) agrees with direct
+covariance differentiation plus the separate resolvents for n=1,2,3
+to below 2.3e-16.
+
+For n=5, the largest separate matrix entry falls from about 25.68 in
+tree coordinates to about 1.50 here; the final coefficient remains
+0.165805872089... . If the orbit determinant is incorrectly omitted,
+the corresponding computed coefficient is -0.278993962084... . These
+are floating-point fixed-box coefficient diagnostics, not interval
+certifications or finite-beta Wilson spectra.
+
+Reproduction:
+ python3 scripts/probe_yang_mills_transverse_correction.py --sides 1 2 3 4 5
+ python3 scripts/check_yang_mills_transverse_jacobian.py
+
+The new coordinate choice removes a source of large intermediate terms
+and proves uniform control of the local quadratic quotient density.
+The outstanding mass-gap estimate still requires control of typical
+fields and the complete transfer at growing physical scales, including
+the remainder beyond this finite expansion. Equations (1), (2), and
+(15) do not supply that estimate. This is progress within the active
+goal, not completion or an unsurpassable obstruction.

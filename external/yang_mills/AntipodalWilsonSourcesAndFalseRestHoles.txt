@@ -1,0 +1,468 @@
+Antipodal Wilson sources and a zero rest-clock cost on the matched circle
+18 November 2026
+
+On the original Wilson circle, a uniform positive lower bound for the
+rest-clock cost over ALL two-boundary preparations fails under the granted
+local relativistic reconstruction, even if its nontrivial phases are
+massive. The two sources in the construction occupy fixed-width regions
+near opposite reflection walls. At every fixed separation of those walls
+they use ordinary complete reflected Wilson Grams. Their total temporal
+diameter grows with the period. This quantifier distinguishes the
+obstruction from the physical test on fixed preparations followed by
+their ordered limits.
+
+1. Every finite-volume transition has a literal two-slice representative
+
+At finite regulator let K be the positive gauge-invariant Wilson transfer
+on the spatial gauge quotient. Its powers have continuous strictly
+positive kernels with respect to quotient Haar measure. The spatial
+half-actions are strictly positive, every kinetic density is strictly
+positive, and gauge averaging preserves these properties. For a fixed
+regulator and fixed s>=1, compactness gives min K^s>0. An eigenfunction
+v_i of K at a positive eigenvalue is bounded and continuous since
+v_i=lambda_i^(-1) K v_i. Choose the eigenbasis jointly with the commuting
+spatial torus translations.
+
+Between two interior slices separated by s ticks insert
+   F(x,y)=v_i(x) conjugate(v_j(y))/K^s(x,y).
+It is a bounded gauge-invariant complete two-slice function on the
+original torus. Its transfer block is the matrix unit |i><j|. Any two
+empty collars just multiply this unit by powers of its endpoint
+eigenvalues. Reflected normalization in the exact Hilbert-Schmidt Gram
+cancels these scalars and the original partition function. With the
+orientation giving forward heat exp[-t(E_i-E_j)], its cost equals
+
+ (exp[-t(E_i-E_j)]-c)^2 + (1/3) sum_k (1-cos(d (p_i-p_j)_k)).       (1)
+
+Here t,d denote available lattice translations and both shifts leave
+the source strictly between the reflection cuts. The complex conjugate
+orientation exchanges the energy and momentum signs. Uniform approximation
+by finite products of spatial Wilson measurements on the two compact
+quotients is also possible; continuity of the finite list of translated
+Grams suffices. The finite bound on F can grow steeply with the cutoff,
+even before OS normalization. Spatial averaging projects to equal
+translation characters and does not select the vacuum index. Formula
+(1) alone assumes no availability of prescribed level differences.
+
+2. A uniform midpoint estimate in the actual periodic measure
+
+Use a circle of 2L ticks. A centered insertion A in the following trace
+formula means the LOCATION of its center is fixed, not subtraction of
+its vacuum mean. An ordinary finite local polynomial around that center,
+with its temporal links and normalizations, gives a transfer block A
+of width 2b. Reflection and complex conjugation give its adjoint. Pad
+different widths symmetrically to a common 2b. Use K with its original
+spatial half-actions and Z=Tr K^(2L). In particular
+
+ m_A=Tr[A K^(2L-2b)]/Z,
+ C_AA(r)=Tr[A K^(r-2b) A K^(2L-r-2b)]/Z   for A=A*, 2b<=r<=L.
+
+In the eigenbasis of K the pair of (i,j),(j,i) contributions is a
+positive factor times cosh[(L-r) log(lambda_i/lambda_j)]. Thus
+  0<= C_AA(L) <= C_AA(r).
+The corresponding inequality for A-m_A K^(2b) gives C_AA(L)>=m_A^2.
+At the antipodes the bilinear cross trace Gamma_(a,L)(A,B) is a
+Hilbert-Schmidt inner product after sandwiching each block with the
+same half collar. Cauchy-Schwarz gives its absolute value at most
+sqrt(C_AA(r) C_BB(r)) for Hermitian blocks. These identities include
+the actual return arc. No truncation in an absolute energy index occurs.
+
+For fixed physical r larger than both supports, take the usual ordered
+mesh-then-period limits of the right side. In the raw mixed continuum
+table let eta be the full-support barycenter on its compact character
+space; every character phase has unique heat vacuum. Write a(chi) for
+the ordinary phase mean of A. As r then tends to infinity the ordinary
+continuum reflected correlation tends to integral a(chi)^2 deta for
+Hermitian A. This is the strong heat limit onto the vacuum in each
+phase, followed by dominated convergence using bounded fixed-smearing
+phase norms. Ordinary finite-word/multiword convergence, continuity,
+barycenter and separation assumptions are those in
+SwarmContinuumSourceDecay.txt sections 2-3 and
+SwarmOrderedBoundaryRecovery.txt sections 1-3. Contact collisions
+are avoided by separated placements and a strictly positive collar.
+
+It follows that any joint subsequential antipodal limit obeys
+   |Gamma(A,B)| <= ||a||_(L2 eta) ||b||_(L2 eta).                  (2)
+Initially use Hermitian A,B and then complex linear combinations. The
+marginals are the ordinary phase means. Such a limit exists by taking
+a simultaneous subnet of the bounded finite tests, first along mesh
+at each sufficiently large period and then in period. Each resulting
+assertion about finitely many tests can be realized along an ordinary
+diagonal sequence. In a pure raw continuum phase (2) immediately forces
+Gamma(A,B)=a b. Widely separated Wilson walls factor in this limit
+without a separate Perron-dominance or finite-volume gap hypothesis.
+
+3. Phase coupling in a mixed table
+
+In general the limiting antipodal functional is of the form
+  Gamma(A,B)=integral a(chi) b(xi) d rho(chi,xi),                   (3)
+for a probability coupling of the ordinary phase labels (labels with
+identical finite-word means can be identified). The coupling need not
+be the diagonal or product one. Here are the positivity and continuity
+details needed for this statement.
+
+The uniform closure of the finite local means is a unital self-adjoint
+algebra. To approximate a product, move the two compact sources apart
+by an internal positive time s and reflect the left source with the
+adjoint chosen to give the desired first factor. The resulting mean
+is <f_chi,exp(-sH_chi)g_chi>. Its limit is the product of the means.
+The error is uniform: on each fixed centered source the squared heat
+norm is continuous in chi, monotone in s and tends to zero at each
+chi. Use Dini on integer s and Cauchy-Schwarz. The same argument on
+the uncentered source subtracts its continuous vacuum expectation
+before taking the heat limit. The product word has finite support at
+each s and is moved into the allowed half when used as a source.
+Stone-Weierstrass gives all continuous functions on the compact
+space identified by the means. Continuity (2) extends Gamma there.
+
+For a squared modulus |a|^2 use the positive reflected transfer block
+of a source and its reflected adjoint with an internal heat collar.
+Its phase mean is ||exp(-sH_chi) f_chi||^2, converging uniformly
+to |a(chi)|^2 as above. At the antipodes the trace of two positive
+blocks separated by equal collars is nonnegative (sandwich and
+take the trace). This passes through both limits and proves
+Gamma(|a|^2,|b|^2)>=0. Approximate square roots uniformly to get
+positivity on every positive pair of continuous functions. This
+defines a positive functional on the product space: for a finite
+tensor sum k(chi,xi) approximate the dependence on chi by a partition
+of unity times its values k(chi_i,xi). If k>=0 each resulting term
+is a positive pair. The error in applying Gamma tends to zero by
+uniform approximation of each of the finitely many first factors
+and (2). Normalization at the constant one and Riesz representation
+give (3). Also Gamma(a,a)>=(integral a deta)^2 for real a by applying
+the centered-block midpoint inequality of section 2 and taking limits.
+For a complex local mean, its real and imaginary parts are represented
+by Hermitian slab blocks using reflection. This justifies that last
+inequality on all real continuous central functions.
+
+If at least one phase is nontrivial, some compact local source there
+has positive centered variance. This is an open condition on phase
+labels determined by finite means. A nonnegative continuous function
+supported inside that open set can have strictly positive eta integral
+by full support. The preceding covariance inequality gives its product
+with itself strictly positive rho integral. Hence the support of rho
+contains a pair of nontrivial phases, even if eta also has trivial
+components. When using individual particle orbits below one needs the
+local relativistic vacuum-phase hypotheses of
+SingleCopyRotationSingletsAndATimelikeSpectralHole.txt in BOTH phases.
+Equivalently it suffices to have a positive-eta open set of nontrivial
+phase labels all enjoying those hypotheses. The granted upstream revision
+does provide the all-character field input: EveryPhase/Pack.lean,
+Almanac and almanac, supplies a Wightman actor, field core and
+attachment at every character; EveryPhase/Vacuum.lean, every and
+boundary_realizes, gives unique heat vacuum and realization for each.
+Nontriviality at one selected character gives the required open set by
+continuity of the centered source variance. The primary modules are
+https://github.com/yang-mills-group/YM/blob/55ba9fc36293b3f4d52c6b1f813169a0be76ee98/submissions/openai-20261028/submission/YM/EveryPhase/Pack.lean
+and
+https://github.com/yang-mills-group/YM/blob/55ba9fc36293b3f4d52c6b1f813169a0be76ee98/submissions/openai-20261028/submission/YM/EveryPhase/Vacuum.lean .
+For a different construction granting field realization only at a
+single selected label, the mixed spectral inference would need the
+additional phase condition; the pure-table case and (1)-(3) would remain.
+
+4. The clock on two coherent ordinary sources at opposite walls
+
+Place compact F at the first reflection wall, within the positive half,
+and compact G similarly at the opposite wall with its time orientation
+reversed. Give G a fixed inward heat collar s>t. For two preparations
+of this form the reflected cross trace pairs the local composite
+of F,F' at the first wall with that of G,G' at the second (with the
+adjoint convention at the second wall). These are fixed-width original
+slab operators. Equation (3) gives the limiting Gram of the vectors
+f_chi tensor conjugate(g_xi) integrated against rho. Conjugating the
+second factor is a convention fixed by the reflected source; it makes
+the torus momentum of a matrix unit its momentum difference. A global
+positive shift t adds heat to f and removes heat from g, so the paired
+clock is
+
+     exp(-t H_chi) tensor conjugate(exp(+t H_xi))
+on these prebuffered vectors. It is defined by safe original source
+translations. The positive time collar on G pays the apparent inverse.
+A global spatial shift translates both symbols. Every mixed term of
+the norm squares is a true two-wall cross trace by the same argument.
+
+At a support pair of nontrivial phases from section 3 let m1,m2 be
+their lower mass edges. Choose R>2 max(m1,m2) and fix any M>0. In
+the first phase (R+M,0), and in the second (R,0), belong to the
+physical joint support. This uses spectral additivity from locality
+within each ordinary vacuum phase, including continuous multiparticle
+masses; it assumes no stable particle. For every small delta, choose
+smooth nonnegative energy and spatial momentum windows inside a
+delta-neighborhood of these two respective points, positive at their
+centers. Some compact ordinary sources have strictly positive norm
+after these spectral filters in the respective phases, by source
+density. Their cutoffs permit an extra fixed positive buffer on BOTH
+factors, since such heat has no kernel. The filtered squared norms are
+continuous in the phase labels. For energy functions use polynomials
+in exp(-H) on [0,1]; for smooth compact momentum tests integrate finite
+spatial translates against the integrable inverse Fourier transform.
+Uniform fixed-source phase norm bounds provide dominated convergence
+for continuity. Thus the product of the two filtered squared norms has
+strictly positive rho integral. This proves nonzero norm for a packet
+with both stated energy and momentum supports in the two-wall limit.
+
+These filters really can be approximated by permitted preparations.
+Energy polynomials add only positive time to each wall in its own
+orientation. Spatial Fourier integrals can be approximated by finite
+sums in the mixed two-wall Hilbert norm, by strong continuity and
+dominated integration; operator-norm approximation of translations
+is unnecessary. Their L1 coefficient sums can be kept bounded. To
+check the norm *after* the global positive time shift, first approximate
+on the two original vectors before adding their time buffer s>t.
+Multiplication by the remaining heat is bounded for all tested shifts.
+Normalization uses the strictly positive mixed packet norm above,
+with the approximation at each delta taken to relative accuracy.
+The extent and number of the finite approximants can depend on delta.
+First fix these approximants, then choose large enough original
+circumferences for every shift and apply the true two-wall limits.
+
+On this packet the energy difference is M+O(delta), while each
+momentum difference is O(delta). Consequently the normalized cost
+ (heat at t minus exp(-tM)) squared + mean spatial half-differences
+is O_(t,d,M)(delta^2). It can be made arbitrarily small by normalized
+original Wilson preparations on successively larger matched circles,
+also with any fixed finite set of spatial shifts. This accounts for
+the full coherent norm of the source, including its cross terms.
+Taking an initial supremum over such sources admits these moving
+two-wall preparations. Keeping every compact preparation fixed before
+sending the period to infinity excludes them. No lower mass threshold
+or rate for those latter physical preparations follows from this result.
+
+In fact, write b_(a,P) for the infimum in (1) over all pairs of
+true transfer levels at these rounded shifts. This is precisely the
+infimum over the full admissible two-wall source space at fixed cutoff
+when arbitrary bounded two-slice functions with safe collars are
+allowed: the positive Hilbert-Schmidt spectral expansion gives one
+inequality and section 1 gives the other. Along the accepted cutoffs
+the argument proves
+
+           limsup_(P->infinity) limsup_(a->0) b_(a,P) = 0.           (4)
+
+If the left side were positive, choose offending periods and, for each,
+a mesh subsequence preserving the strict lower bound. Fixed-source row
+convergence is inherited. Extract the antipodal limits on those same
+subsequences and repeat sections 2-4: the sources constructed for their
+coupling contradict the lower bound. Thus the original finite Wilson
+energy differences approximate any specified M>0 with arbitrarily
+small displacement phases in this ordered sense. No zero-momentum
+eigenvalue at exactly that difference or convergence of either
+absolute endpoint energy is asserted by (4).
+
+5. An explicit remote-wall comparison uniform in the near-wall source
+
+The obstruction in (4) uses a remote preparation carrying genuine
+positive energy. There is quantitative control for a different class
+of remote preparations using ordinary time translates. Take any fixed
+compact Wilson source g with phase vectors g_xi and
+K=sup_xi ||g_xi||<infinity. On the remote wall use the literal sum
+of the empty preparation and an inward time difference with a positive
+buffer: in phase xi its vector is Omega_xi+k_xi, where
+  k_xi=exp(-sH_xi)(I-exp(-uH_xi))g_xi,  s>t, u>0.
+The vacuum mean of k_xi vanishes exactly in every phase. Write B(F)
+for the normalized THREE-axis uncentered rest-clock cost of the
+near-wall source alone, in the ordinary raw continuum table. With
+G_s the indicated remote preparation, the true ordered antipodal
+normalized cost satisfies for every nonzero near-wall source F
+
+  B(F)/(1+delta_0^2) <= B_anti(F,G_s)
+        <= B(F) + (delta_t+c delta_0)^2 + 2 delta_0^2,               (5)
+  delta_v=K u/[e(s-v)],    v=0,t;   c=exp(-tM).
+
+Indeed ||exp(vH_xi) k_xi||<=delta_v follows from
+1-exp(-uE)<=uE and sup E exp[-(s-v)E]=1/[e(s-v)]. In (3) the two
+summands in F tensor (Omega+k) remain orthogonal after independent
+heats or translations, since the remote factor stays in its vacuum
+or its orthogonal complement. The vacuum summand has raw norm exactly
+||F|| and raw quadratic cost ||F||^2 B(F), for every coupling rho
+with the prescribed marginals. The other summand costs at most
+delta_0^2 ||F||^2 in squared norm. Its heat-difference norm is at most
+(delta_t+c delta_0)||F|| by the triangle inequality and near-wall heat
+contraction. Each of its half spatial squares is at most
+2 delta_0^2 ||F||^2 by unitarity. Divide by the total norm between
+||F||^2 and (1+delta_0^2)||F||^2 to obtain (5). The bound holds on
+every joint limiting coupling, and therefore as corresponding lower
+and upper ordered limits, for each fixed near-wall preparation.
+
+The constants are independent of its amplitude, number of terms,
+support, cross-correlations, and actual reflected norm. The near-wall
+class is completed after the ordered limits. No placement-dependent
+finite-cutoff error is asserted uniformly over cutoff-varying near-wall
+families. With a fixed s and g, a lower bound for the matched
+preparations greater than the explicit upper error in (5) would
+transfer to the single-wall test. Nothing in (5) supplies that excess.
+
+6. The sharp source cost of a resonant two-boundary transition graph
+
+Use the quarter/half geometry of ThreeCoverThermalCurvatureAndSource-
+DifferenceBands.txt, section 1, with 4r ticks and physical period
+P=4ra. Let T=exp(-aH) be the original Perron-normalized physical
+Wilson transfer, Z=Tr T^(4r), W=T^(2r). In a simultaneous transfer
+and spatial translation eigenbasis the remote-to-near quarter kernel
+is B; the half kernel is T^r B. Write p_j=exp(-P E_j)/Z for each
+individual remote eigenvector (including multiplicity). For any
+set of directed transitions G between remote basis indices j and
+near indices i define
+
+  signal_F(G)=Z^(-1) sum_((j,i) in G) exp(-P E_j/2) |B_ji|^2,
+  D_F^4=Tr[(B B*)^2]/Z,                                            (6)
+  p_*(G)=sup over finite matchings I in G of sum_((j,i) in I) p_j.
+
+In a matching no two edges share a remote or a near index. G can
+test a positive difference-energy window and ANY chosen spatial
+translations simultaneously. The following bound is sharp:
+
+            signal_F(G) <= D_F^2 sqrt(p_*(G)).                       (7)
+
+It applies with any coefficients outside G and with the original
+correlated, signed source kernel. In particular it pays competition
+for a shared near state among distinct eligible remote levels. Just
+counting the total thermal mass of all rows with some resonance
+can give a strictly weaker bound.
+
+For the proof, dualize the Hilbert-Schmidt norm of the matrix of
+entries of W^(1/2) B on G against any unit Hilbert-Schmidt matrix Y
+supported on G. First use finite-support Y. Let Q be the orthogonal
+projection onto ran Y. With Schatten norms,
+  |Tr[(W^(1/2) Y)* B]| <= ||B||_4 ||W^(1/2) Y||_(4/3)
+               <= ||B||_4 ||W^(1/2) Q||_4 ||Y||_2.
+Moreover ||W^(1/2) Q||_4^4=Tr[(Q W Q)^2]<=Tr(Q W^2).
+This last inequality is Hilbert-Schmidt orthogonal projection on the
+left of WQ. Crucially, the range projected here belongs to the DUAL
+matrix Y. Deleting entries outside G in the original B need not
+decrease its Schatten-four norm.
+
+For each set of rows S in the finite active matrix, with row
+projection P_S, sum_(j in S) Q_jj=Tr(P_S Q)<=rank(P_S Y).
+Indeed P_S Q has the same range as P_S Y, is contractive, and
+Tr(P_S Q) is its squared Hilbert-Schmidt norm. Every nonzero square
+minor of P_S Y needs a permutation of allowed positions. Its rank
+is at most the maximum size of a matching from S to the columns.
+Call that integer rank_G(S). Sort the finite rows by decreasing
+p_j. On every prefix the sum of Q_jj is bounded by its rank_G.
+There is a matchable set attaining these prefix ranks simultaneously:
+scan rows in order and adjoin each whenever the resulting set can
+be matched. Matchable row sets have the exchange property: given
+matchings of two independent sets of different sizes, their union
+contains an alternating path starting at a row in the larger set
+outside the smaller and ending at a column unmatched by the smaller
+matching. Toggling it extends the smaller matched row set by one.
+Thus a maximal independent set in any prefix has that prefix's
+maximum rank. Summation by parts in the sorted probabilities gives
+Tr(Q W^2)/Z=sum_j p_j Q_jj <= p_*(G). Taking the supremum over Y
+proves (7) by (6). Finite matrices supported on G are dense in the
+Hilbert-Schmidt test space even for infinitely many eligible levels.
+
+For sharpness choose any finite matching I with mass p_I>0 and use
+  B_(j,i_j)=exp(-P E_j/4) for its matched rows, zero elsewhere.
+Then signal_F(G)=p_I and D_F^4=p_I. Multiplying B by p_I^(-1/2)
+produces an exactly unit OS norm, supported entirely on G, with
+D_F^4=1/p_I. At this finite regulator B is a genuine source block:
+place TWO consecutive interior slices at a prescribed positive
+distance from the near reflection wall in the source quarter. Undo
+the quarter's empty collars on the finitely many eigenvectors, which
+only changes its finitely many scalar coefficients. Divide the
+resulting finite-rank kernel by the positive one-tick kernel as in
+section 1. This gives an actual bounded two-slice Wilson insertion.
+There is room for all fixed shifts at large period. The spatial
+dependence can be global and the coefficients can grow. Taking
+near-optimal finite matchings gives equality in the supremum of
+signal_F(G)/D_F^2 and the infimum unit-signal cost 1/p_*(G) in
+fourth-power units. For one prescribed transition the exact cost
+is 1/p_j. The rank-one near-resonances in (4) can thus also be
+prepared at a fixed positive temporal location with vanishing
+physical temporal diameter when cutoff-dependent spatial shapes
+and their actual costs are allowed.
+
+There is an unmarked counting formula
+ p_*(G) = (P/Z) integral_0^infinity exp(-P r)
+                         rank_G({j:E_j<=r}) dr.                      (8)
+Every prefix is finite at finite spatial regulator by trace class.
+Run the same greedy row selection through increasing energies,
+augmenting the matching as needed. Each finite prefix attains its
+maximum rank. Integrating the prefix counts, or summation by parts
+followed by monotone convergence, proves (8). An infinite match
+realizing all choices is unnecessary: each finite selected prefix
+is itself matchable.
+
+For the actual rest clock take G_eta to consist of indices for
+which the nonnegative multiplier in (1) is <eta. For every unit
+reflected source with budget D_F<=K, (7) yields the finite-regulator
+source-independent lower bound
+         W_clock(F) >= eta max(0,1-K^2 sqrt(p_*(G_eta))).            (9)
+A bound driving p_*(G_eta) to zero for ONE fixed eta>0 would apply
+to all nonzero fixed calibrated sources with their own finite
+normalized four-copy budgets, and would transfer this rest exclusion
+after the accepted limits. Formula (4) proves that the graph is
+nonempty; it does not bound its maximum matched thermal mass from
+above or below by a cutoff-independent positive constant. No such
+decay of (8) has been proved. This isolates a Wilson spectral counting
+problem with the original thermal weights and an exactly sharp
+four-copy cost, without discarding arbitrary coherent sources.
+
+7. Exact sharp cost for every positive transition test
+
+In fact (7) has an exact extension to arbitrary bounded nonnegative
+numbers f_ji, including smooth joint filters in the difference energy
+and momentum. Define signal_F(f) by multiplying each term of the full
+sum (6) by f_ji. Then
+
+  sup_(F:D_F>0) signal_F(f)/D_F^2
+       = sqrt(sup_matchings I sum_((j,i) in I) p_j f_ji^2).          (10)
+
+This assertion concerns the original four-copy cost, also for dense
+off-graph source matrices. Here is a direct proof. First work in a
+finite rectangular matrix. Set a_ji=exp(-P E_j/2) f_ji. Weighted
+bipartite matching duality supplies optimal nonnegative vertex prices
+x_j,y_i with x_j+y_i>=a_ji^2 and sum x+sum y=max_I sum_I a_ji^2.
+For completeness the fractional primal has nonnegative edge variables
+and row/column sums <=1. It is integral: the oriented node-edge
+incidence matrix is totally unimodular, by expanding any square minor
+at a column having at most one nonzero entry, or, when every column
+has two opposite entries, summing rows to see that minor vanishes.
+Changing the sign of the column-vertex constraints gives this oriented
+incidence matrix. Slack identity columns preserve this proof. Finite
+linear-programming duality then gives the stated vertex-price formula.
+
+Put X=diag(x), Y=diag(y). On the Hilbert space of matrices the positive
+operator A=L_X+R_Y acts on entry ji by x_j+y_i. Write a singular-value
+decomposition B=sum_k s_k u_k v_k* and let J map the kth coordinate
+to the orthonormal Hilbert-Schmidt matrix u_k v_k*. Then J* A J is
+diagonal with entries d_k=<u_k,Xu_k>+<v_k,Yv_k>. Indeed in each
+summand the inner product on the unacted factor vanishes when k!=l.
+Compression gives
+  (J* sqrt(A) J)^2 <= J* A J,    J* sqrt(A) J <= sqrt(J* A J);
+the first follows from JJ*<=I and the second from operator monotonicity
+of the positive square root. Thus
+
+  sum_ji a_ji |B_ji|^2 <= <B,sqrt(A) B>_HS
+        <= sum_k s_k^2 sqrt(d_k)
+        <= ||B||_4^2 sqrt(sum x+sum y).
+
+The last step uses scalar Cauchy-Schwarz and orthonormality in each
+singular basis. For the reverse inequality pick a matching, put
+B_ji=sqrt(a_ji) on its edges, zero elsewhere, and use the actual
+two-slice realization. Its nonzero singular values are the listed
+entry magnitudes. For infinite spectra use increasing finite
+rectangles: compressing B by row/column projections does not increase
+its Schatten-four norm, and the nonnegative signals increase to the
+full sum. Finite matched sources then give the reverse supremum.
+Divide by the appropriate powers of Z in (6) to obtain (10).
+
+In particular let b_ji denote the actual rest-clock cost in (1).
+For any unit OS source with D_F<=K and any h>0, applying (10) to
+f_ji=max(h-b_ji,0) gives the original normalized lower bound
+
+ W_clock(F) >= h - K^2 sqrt(sup_matchings I sum_I p_j (h-b_ji)_+^2). (11)
+
+This pays only the amount by which an individual energy-momentum
+transition falls below the tested floor. Unlike the kinematic clock
+calibration, (10)-(11) depend on the physical transfer spectrum, its
+thermal probabilities, and the matching of actual source indices.
+The bound is exact for each nonnegative payoff before subtracting h;
+dropping the unfavorable side of h-b_ji in (11) can lose information.
+
+The standard-library check scripts/probe_yang_mills_thermal_transition_matching.py
+uses only integer arithmetic. It checks 97,281 signed source/payoff
+pairs on two-by-two and two-by-three matrices and exact partial-
+permutation saturation for each of the 145 different payoff matrices.
+The proof of (10) above covers complex matrices of arbitrary dimension.

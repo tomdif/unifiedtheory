@@ -1,0 +1,386 @@
+Confined Wilson paths and the spatial information needed by a slow mode
+19 November 2026
+
+Question. Can one carry a positive lattice gap from strong to weak
+coupling by comparing positive constrained Wilson pressures? There
+is an exact reduction to two ordinary positive path measures, and an
+exclusion for arbitrary cutoff-dependent nodal sets readable in one
+growing spatial box. The spatially unrestricted gap is still open.
+
+1. Two disjoint confined paths
+
+Use a finite periodic spatial torus and infinite time. Write P for the
+stationary Markov transform of the physical Wilson transfer, pi for its
+invariant probability, and r for its first eigenvalue below the simple
+vacuum eigenvalue 1. It is a compact, positivity-improving, positive
+self-adjoint contraction. Gauge-invariant cuts are understood. One
+may restrict throughout to an additional invariant symmetry sector
+containing the constants by requiring the sets below to be invariant
+and the nodal eigenfunction to lie in that sector.
+
+For a measurable cut set D with 0<pi(D)<1, put r_D=norm(1_D P 1_D)
+and eps_D=-log r_D. This is the per-tick pressure cost of remaining in
+D. Its normalized positive Perron function h_D is extended by zero.
+At fixed cutoff the strictly positive continuous kernel on the compact
+link space is bounded above and below, so h_D and its reciprocal on D
+are essentially bounded, with constants allowed to depend on D and the
+regulator. All eps here are dimensionless.
+
+For every partition D,Dc one has
+
+    1-r <= (1-r_D)+(1-r_Dc).
+
+Indeed the two Perron functions are orthonormal. On their span the
+largest Rayleigh quotient of I-P is at most the trace of its positive
+compression, namely the right side. Their span contains a vector
+orthogonal to constants. Conversely choose a real r-eigenfunction f
+and take its sign partition. The positive and negative parts each
+have Rayleigh quotient for P at least r by positivity of the kernel.
+The zero set can be assigned to either side. Thus both eps are at
+most -log r. In particular a uniform lower bound c a on eps_D+eps_Dc
+for every D implies physical gap at least c/2. A fixed regulator
+vacuum that is pure and a thermodynamic continuum calibration must
+still be handled in applying such a bound to the field theory.
+
+This uses the usual ideas of Dirichlet partitions and killed-chain
+Perron transforms. Related finite-state results are in L. Miclo,
+On nodal domains and higher-order Cheeger inequalities of finite
+reversible Markov processes, and P. Diaconis and L. Miclo,
+On quantitative convergence to quasi-stationarity, arXiv:1406.1805.
+
+2. Relative entropy and a whole spatial update
+
+Let Q_D be the stationary path on D with cut law pi_D=h_D^2 pi and
+transition P(x,dy) h_D(y)/(r_D h_D(x)). Put the ordinary conditional
+law of temporal gauge links back on every transition. The relative
+entropy of its first n transitions against the original Wilson path
+STARTED WITH THE SAME pi_D is exactly n eps_D. The log density on
+surviving paths is n eps_D+log h_D(X_n)-log h_D(X_0), whose endpoints
+cancel by stationarity. The ordinary path started there therefore
+stays in D through all n steps with probability at least r_D^n
+(entropy against a law conditioned on survival is nonnegative).
+
+Take 2n steps and omit the links of any chosen spatial block at
+each odd interior slice. Retain the other central links, both
+neighboring full even cuts and all temporal gauge links. Under the
+ordinary law the odd-block conditionals factor across time. Within
+one block its conditional W_y is the exact Wilson Gibbs specification,
+which can include interactions between the updated links. Under Q_D
+it is W_y conditioned to keep the updated central cut in D. This
+follows directly from the telescoping density above. Let p(y) be the
+ordinary conditional probability of D. The entropy chain rule gives
+
+       E_QD[-log p(y)] <= 2 eps_D,      E_QD p(y) >= r_D^2.       (1)
+
+The bound is independent of block size and volume. If one performs
+the ordinary conditional update starting from Q_D, its joint law
+differs in total variation from the previous joint law by E_QD(1-p),
+at most 1-r_D^2. This includes every possible decision rule evaluated
+on the changed cut. Conditional independence of individual spatial
+links is unnecessary. Simply comparing the exterior laws of D and
+Dc would fail, since the retained even cuts reveal membership.
+
+3. Local plaquette energy in either confined path
+
+For the weak-coupling application assume the aligned periodic tori of
+LocalWilsonActionDefectsAndTheTransferEnergy.txt, section 14, (23).
+Only its fixed-cell instance is needed. Uniformly in the position and
+orientation of a single plaquette, a marked slab of a fixed number k
+of ticks, with the mark away from its outer endpoints, has normalized
+operator norm at most C exp(-c u) for the event b s_p>=u. Here b is
+the original Wilson coupling, s_p=1-Re Tr(U_p)/2. Embed the mark in a
+fixed-size allowed cell, use nonnegativity of the other face prices,
+and absorb its fixed volume and the two spatial half-weights into
+C,c. The reference normalization is the full Wilson Perron value.
+
+Removing all the 1_D factors from a marked path increases its positive
+kernel pointwise. Consequently
+
+   Q_D(b s_p>=u) <= r_D^(-k) ||P_marked||,
+   E_QD[b s_p] <= C_0 whenever eps_D<=1.                          (2)
+
+The positive h_D on both ends has norm one. This works also for
+temporal plaquettes, without assigning them to a one-slice cut.
+No homogeneity or translation invariance of Q_D is assumed.
+
+4. A common distribution after updating a growing cube
+
+Let B be the full spatial link graph inside an embedded cubical box
+of side L>=2. It has M<=3L^3 links if L counts sites. All observations
+in this paragraph are invariant under vertex gauges and depend only
+on these links. Fix b>=1. Define a reference law for their gauge
+orbits by assigning to each link independent Haar restricted to the
+ball of radius b^(-1/2) about 1 in SU(2), using the unit-quaternion
+chord distance. Write nu_B for its pushforward to orbit space.
+
+In the observed configuration choose the coordinate spanning tree:
+from a root go first in coordinate 1, then 2, then 3. The gauge given
+by these paths sends each tree link to 1. For a remaining link its
+transformed value is the rooted loop comparing two paths to adjacent
+vertices. Commuting the additional step past at most 2L steps fills
+that loop by at most 2L elementary plaquettes, with conjugations.
+The triangle inequality and Cauchy-Schwarz give
+
+    E_QD b sum_{e in B}|1-U_e^g|^2 <= C M L^2.                     (3)
+
+Indeed |1-U_p|^2=2s_p, and (2) bounds each face in a path by the
+same constant even if it is counted many times. The mean of b times
+the original total incident action of all faces touching B is O(M)
+by (2), including the temporal faces. By Markov's inequality, with
+Q_D probability at least 1/2 the sum of these two costs is <=C L^5.
+
+Fix any such configuration and keep its gauge fixed when proposing
+replacements. In that gauge assign each proposed link independently
+to the stated ball and undo the gauge on the replacement. Each
+incident plaquette changes by at most the sum of chord changes of
+its updated links. Squaring this inequality with the original
+plaquette chord and summing over incident faces, each link occurs
+only a bounded number of times. The new total incident action times
+b is therefore <=C L^5 for EVERY proposed configuration. The map
+from proposals to hidden links preserves product Haar.
+
+The conditional normalizer after factoring out all untouched faces
+is <=z_b^M, with z_b=int exp[-b(1-Re q)]dq<=C b^(-3/2). Keep just
+one upper temporal plaquette for each hidden spatial link and drop
+all other nonnegative prices. These M retained faces are independent
+one-link integrals with fixed surrounding links. The small Haar ball
+has mass >=c b^(-3/2). Dividing by the true conditional normalizer
+therefore gives, on the displayed good configurations and for every
+local orbit event A,
+
+               W_y(updated orbit in A) >= exp(-C L^5) nu_B(A).     (4)
+
+The gauge used to prove (4) can depend on the original hidden links.
+For a fixed exterior admitting a good witness, fix that witness
+during the conditional integral. The orbit event under the proposal
+is invariant under its vertex gauges, so its reference probability
+is exactly the same nu_B(A) for every witness and both banks.
+There is no assertion that the good event is exterior measurable.
+Pointwise implication from a good witness suffices for integration.
+
+5. No physically slow nodal partition can be read in that cube
+
+Let p_B=exp(-C L^5)/2, with a single choice of constants in (4).
+Equations (1) and (4), applied to the actual full spatial update,
+give Q_D(A)>=p_B nu_B(A)-(1-r_D^2) for eps_D<=1. For complementary
+confined paths this yields the testing bound
+
+   Q_D(A^c)+Q_Dc(A) >= p_B-(1-r_D^2)-(1-r_Dc^2).                 (5)
+
+Here A is ANY gauge-invariant decision based on the cubic link graph,
+even one chosen as a function of the mesh and coupling. Each law can
+have a completely different distribution of exterior links. Choosing
+A=D when membership itself is decided by the block gives
+
+          eps_D+eps_Dc >= c exp(-C L^5).                          (6)
+
+If either eps exceeds 1 the claim holds directly. Otherwise use
+1-exp(-2x)<=2x in (5). Thus a real Wilson eigenfunction whose sign
+is decided in this box has dimensionless excitation energy at least
+c exp(-C L^5); apply the nodal bound in section 1 to its eigenvalue.
+For b comparable to log(1/a) and L^5=o(b), this energy divided by a
+diverges. In particular it covers the B3 tube's L=floor(b^(1/1000))
+spatial scale. The proof also works for a disjoint collection of
+vertex-disjoint boxes with total cost sum_i L_i^5 in place of L^5,
+provided the observation depends on their union alone. One can choose
+each tree independently and extend its vertex gauge to the full
+lattice. Neighboring incident plaquettes still have bounded degree.
+
+A local source can have overlap with a slow state whose sign depends
+on the whole cut. Estimate (6) does not exclude that overlap. Applying
+(5) to every cube in a covering also gives no decision on the joint
+record: the conditional bank can be stored in its correlations.
+
+6. Continuing the two positive pressures
+
+Fix D when varying b. For the raw transfer with weight exp(-b S),
+eps_D=log lambda_0-log lambda_D. Differentiating the two simple
+positive Perron values gives
+
+          eps_D' = E_QD S_tick - E_Wilson S_tick,                   (7)
+
+with the two spatial half-weights and all temporal faces included.
+Thus no derivative of an excited eigenfunction or of a moving nodal
+set is needed. For the proposed continuation one may freeze the final
+nodal cut throughout the interpolation at fixed spatial volume.
+The strong-coupling transfer gap at b=1/18 gives eps_D+eps_Dc>=1/2
+there for every D by section 1. For instance, a lower bound
+d log(eps_D+eps_Dc)/db >= d log a/db - w(b) with integrable w>=0
+uniformly in D and volume would carry this seed to physical scales.
+This presupposes a chosen differentiable scale interpolation matching
+the weak trajectory. A more restricted bound only where the rate is
+small would require a separate first-crossing argument.
+
+Part of (7) admits a linear-in-eps estimate up to explicit logarithms.
+Take a noncofacial set of M spatial links on one slice and retain the
+full temporal connectors and neighboring cuts. Under W_y their
+conditionals are independent. The b-weighted sum of their incident
+plaquette prices is, up to an exterior constant, the sum of independent
+Y_i=t_i(1-cos theta_i), with t_i=b times the magnitude of that
+link's staple sum. For t>0 the density of Y is proportional to
+y^(1/2) exp(-y)(1-y/(2t))^(1/2) on (0,2t). At t=0 it is zero
+deterministically after removing the exterior constant. Multiplying this
+density by exp(vy) gives (1-v)Y the same law at (1-v)t when v<1.
+Integrating the derivative of y times the density gives
+E[Y+g(Y)]=3/2 and Var(Y)+Cov(Y,g(Y))=EY, with
+g(y)=y/[2(2t-y)]. The boundary terms vanish and g is increasing.
+Hence the cumulant of the centered Y has second derivative bounded
+by (3/2)/(1-v)^2. Integrating twice gives a two-sided sub-gamma bound.
+For any event of probability p, the absolute conditional shift of the
+sum is at most sqrt(3M log(1/p))+log(1/p), by the entropy inequality.
+
+When p=p_D>=1/2 use that estimate for the deleted complement and
+multiply by (1-p)/p. When p<1/2 use D itself and sqrt(-log p)<=
+(-log p)/sqrt(log 2). Using (1) and concavity of q log(e/q) and
+q sqrt(log(e/q)), q=1-p, the expected absolute difference between
+the constrained and unconstrained conditional means is at most
+
+   C eps_D [sqrt(M log(e/eps_D))+log(e/eps_D)]                     (8)
+
+for 0<eps_D<=1/4. This is a bound for the direct effect of forbidding
+exits at the SAME exterior. To reconstruct (7), divide the links into
+a fixed number of noncofacial colors at each time and sum their star
+scores (each plaquette has four edges, counted over time). Temporal
+link conditionals are exactly unchanged given the spatial cuts. The
+indirect term is the change, under the two exterior laws, in the
+conditional mean of each color score; (8) gives no bound for it.
+
+The sqrt(M) cost in this conditional argument is real. At an identity
+exterior choose M separated spatial plaquettes with private hidden
+links; all t_i=6b. A cut based on their sum of plaquette prices can
+remove its upper fraction q. The central limit theorem at fixed b,q,
+followed by q down to zero, gives a conditional displacement of order
+sqrt(M) q sqrt(log(1/q)) in the total star score. The truncated first
+moments converge by uniform integrability of the standardized sums.
+At each finite regulator strict inequalities persist in an open
+neighborhood of the chosen exterior. This check concerns pointwise
+conditional estimates; it does not model a slow Wilson nodal state.
+
+The restricted geometry in (6) and the uncontrolled exterior response
+in (7) are the precise remaining limitations of this attempt. The
+infinite-volume continuum construction is a separate requirement.
+
+7. A complete sparse spatial array across every fine tick
+
+An extensive family of nonlocal cut observables admits a different
+argument with no factor exp(-C volume). Work on an aligned spatial torus
+with periodic side divisible by 8. Take S edge-disjoint, straight,
+oriented fine-link segments in the three coordinate directions, each
+of length at least H and with no repeated edge. Let Z be the array of
+their ordered SU(2) products and let nu be S independent Haar laws.
+Segments can share vertices, wrap the torus, and include a fine net
+throughout space. The event tested on Z can couple every one of them.
+
+The one-link Fourier estimate and the spatial packing are those of
+CoarseWilsonLinkArraysInEveryPinnedPhysicalBox.txt, section 2.
+Here time is the original Wilson transfer time. At each EVEN interior
+time select private links with site-coordinate sum modulo 8 equal to
+0,2,4 in spatial directions 1,2,3 respectively. At ODD interior times
+use 1,3,5 instead. Restrict to tested segments. No spatial face has
+two selected edges: opposite parallel roots differ in sum by one,
+and perpendicular edges' prescribed residues cannot differ by zero
+or one. No temporal face has two selected edges because consecutive
+times use distinct residues for the same spatial edge. Each segment
+has at least k=floor(H/8) private links at each time.
+
+Conditional on all unselected links and endpoint cuts outside the
+tested times, ALL these variables are independent. The density of
+each is a translate of the central SU(2) density exp(t Re q)/Z(t)
+with 0<=t<=6b. In spin-l/2, l>=1, its multiplier has norm at most
+exp(-c l/(1+b)); fixed intervening links have unitary Fourier matrices.
+For k/(1+b) sufficiently large Fourier inversion bounds the absolute
+deviation of each segment's conditional density from 1 by
+sum_{l>=1}(l+1)^2 exp(-c k l/(1+b)) <= C exp(-c k/(1+b)).
+This holds at rough exteriors. Consequently the true law of the array
+at n consecutive interior ticks, even with an arbitrary starting cut
+law, has density between exp(-n zeta) and exp(n zeta) relative to
+nu^n, with zeta=C S exp(-c k/(1+b)). The statement follows by
+integrating pointwise conditional inequalities. It holds as well for
+distinct straight-segment families at distinct times with corresponding
+product Haar laws, using the same time-parity private-link rule.
+
+For a gauge-invariant set D READABLE FROM THE ARRAY, the actual
+stationary survival probability through n tested cuts lies between
+exp(-n zeta)nu(D)^n and exp(n zeta)nu(D)^n. Its nth root tends to
+r_D by positivity and the compact Perron theorem on D. Thus
+
+                   exp(-zeta)nu(D) <= r_D <= exp(zeta)nu(D).       (9)
+
+This controls even rare cut decisions in relative survival rate. A
+real transfer eigenfunction whose sign partition is decided by this
+whole array has dimensionless energy >=log 2-zeta, since each nodal
+radius bounds its eigenvalue from above and one side has Haar mass
+at most 1/2. This conclusion requires no assumption about the
+relative Perron amplitudes in the two banks.
+
+An arbitrary bank D also has a restriction on what the ENTIRE coarse
+history can disclose about its membership. Run its stationary Doob
+path for n+1 steps. Compare the n interior arrays to the original
+process with the same starting law, and then to Haar. Data processing
+of the path relative entropy in section 2 gives
+
+          KL(Q_D^[Z_1,...,Z_n] || nu^n) <= (n+1)eps_D+n zeta.      (10)
+
+For n=floor(T/a) at fixed physical T, eps_D=o(a), and zeta=o(a),
+Pinsker's inequality gives TV convergence to independent Haar on the
+whole history. Both hypothetical nodal banks of a vanishing physical
+gap satisfy this conclusion. It covers measurable decoders with
+arbitrary regulator-dependent coefficients. For N polynomial in 1/a,
+b comparable to log(1/a), S<=3N^3, one can choose H of order b^2
+with a sufficiently large constant so zeta=o(a) while aH->0. At
+periodic joins choose exact (S,H) compatible with the graph or use
+unwrapped segments ending at the seam. There is no fixed-volume
+tail cost per time step.
+
+The array discards fine information despite becoming dense in physical
+space. A pair of overlapping paths W and W U_e at the same instant
+recovers U_e exactly from (W)^(-1)(W U_e). Thus applying (9)-(10) to
+individual arrays cannot justify applying them to their arbitrary
+same-time union. A gap proof through this method would need to rule
+out disjoint persistent banks stored in the remaining fine-link
+correlations or prove an appropriate physical observability estimate.
+
+8. Combining a fine cube with the full set of long lines
+
+The separate estimates do extend to a particular joint record.
+BufferedWilsonResamplingForLocalNodalPartitions.txt improves (4)-(6)
+by refreshing a 4L-tick buffer. It proves a local common component
+of weight exp(-C L^4)/2 for L<=b^(1/4), at refresh cost at most
+1-exp(-4L eps_D). Thus L^4=o(b) suffices to exclude locally decided
+signs at finite physical energy. FreeSpatialCubeGaugeInSlowWilsonNodalDomains.txt
+gives the alternative one-cut cost exp(-C|S|)/2 for a selected fine
+edge set S inside a cube of side b^eta, eta<1/720, for banks with
+eps_D=O(a^delta), using additional quantitative Ward hypotheses.
+
+For the buffered argument allow, in addition to all the fine cube
+links at time zero, the section 7 arrays at n<=4L-1 tested interior
+ticks. Choose private graph links away from the buffer, so no original
+face touches both a private graph link and a free spatial buffer link.
+It suffices that each straight segment still has at least k private
+links there. A nonrepeating straight segment through the halo of an
+embedded box loses at most O(L) candidates (or omit that segment).
+Segments may have other, nonprivate factors inside the buffer.
+Refresh the buffer and the time-parity private links simultaneously,
+keeping both outer cuts and all temporal links. Under the ordinary
+Wilson conditional law the buffer and private variables factor;
+conditional on a buffer proposal, the joint graph array density
+is still >=exp(-n zeta) relative to product Haar, uniformly in its
+nonprivate factors.
+
+For a joint gauge-invariant test A, integrating it over Haar graph
+values yields a gauge-invariant function of the fine links. Product
+Haar is invariant under the left and right rotations at each vertex,
+including at shared endpoints. The buffered minorization can therefore
+use the witness gauge without fixing a color orientation in the joint
+test. Let nu_ref first choose the ball-product fine links in the central
+cube, then independent Haar values on all segment arrays. The same
+entropy argument with the larger refreshed block yields
+
+ Q_D(A) >= (1/2) exp(-C L^4 - n zeta) nu_ref(A) - (1-exp(-4L eps_D)).
+
+In particular (5) applies with this common reference and the buffered
+errors. For n zeta=o(1) and L^4=o(b), adding all these long lines
+throughout space does not allow a sign readable from the joint record
+to define a finite-energy eigenfunction. Same-time overlapping paths
+with insufficient private links or renormalized physical observables
+on the omitted fine links are outside this result.

@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonShiftKernelChecks
+
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.gaussian_shift
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.two_density
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.unit_rotation
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.center_change
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.angular_cost
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.penalty
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.one_twist
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.ordered_bound
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.radial_laplacian
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.inverse_heat
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.reverse_coefficient
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.averaged_path
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.dyadic_diameter
+#print axioms UnifiedTheory.Audit.WilsonShiftKernelChecks.endpoint_gain

@@ -1,0 +1,21 @@
+import UnifiedTheory.Audit.WilsonFluxAreaBounds
+
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.unit_bound
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.top_from_second_moment
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.remainder_mass
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.mass_squared
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.leading_square
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.probability_after_growth
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.spectator_price
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.spectator_pair
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.spectator_quad
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.spectator_oct
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.spectator_threshold
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.doubling_exponent
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.last_expansions
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.power_loss
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.seed_recurrence
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.physical_conversion
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.projected_energy
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.static_sector_from_flux
+#print axioms UnifiedTheory.Audit.WilsonFluxAreaBounds.complementary_lengths

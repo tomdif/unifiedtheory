@@ -1,0 +1,402 @@
+ACTUAL SOURCE RECOVERY: CARTAN CHANNEL, NYQUIST LOSS, AND THE MISSING NORM
+2026-11-16. Twenty-fourth swarm round. Continuum mass gap UNPROVED.
+
+1. Actual-kernel results and physical limitation
+
+The literal SU2 RG predictor admits an exact nonlinear analysis on a
+family of Cartan fields. It gives BOTH a positive recovery estimate for
+smooth classical curvature and an exact lost microscopic coefficient.
+Every frame choice, tag probability, predictor branch and final noise
+normalizer is retained. No Gaussian law or effective Wilson action is
+substituted.
+
+For a slowly varying Cartan wave of fixed physical amplitude A and
+momentum p (a wave number, not a period index), the actual one-step output,
+after exact final-noise inversion
+on a plaquette polynomial, differs from the unaveraged large plaquette
+by at most
+
+ a_m^2 [J A^2 p^4/24+3 A^4 p^2]                         (1)
+
+AFTER division by the physical curvature-energy factor a_m^4. The
+accepted Gentle schedule makes this tend to zero. This is a deterministic
+actual-kernel estimate on those fields, not a quantum source-norm bound.
+
+At the coarse Nyquist momentum pi/a_m there are arbitrarily small
+nonflat Cartan fields for which EVERY invariant coarse observation has
+exactly the same conditional expectation as at the identity. At twice
+that momentum the whole raw output kernel is identical to its identity
+kernel. These statements are about the actual original predictor on an
+open branch, not a Gaussian surrogate. The original fine plaquette
+energy is nonzero. Neither a physical invisible state nor its energy
+follows from this pointwise family, which has zero ordinary Haar measure.
+
+Together these results identify a concrete missing step in recovery of
+the accepted sources: their physical norm in the oscillatory curvature
+and other discarded channels must be controlled, including the original
+conditional boundary response and complete forced markers. Taylor
+calibration and (1) do not supply that control. The dense accepted source
+space is not yet proved to equal the increasing coarse physical images.
+
+Primary source revision55ba9fc36293b3f4d52c6b1f813169a0be76ee98 under
+ tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/.
+The construction and its Branches/Wcmain receipts are granted. This is
+an analytical argument, not a new Lean proof.
+
+2. Literal patch and a quantitative common branch
+
+Consider the actual step m+1 to m, odd block side L>=3, order J>=4,
+patch radius R=(J+3)L and M=(2R+1)^4 patch points. Write e3 for a unit
+Cartan quaternion generator. On a fine periodic lattice take
+
+ U_1(x)=exp[e3 epsilon sin(k x_2+phi)],   U_2=U_3=U_4=I. (2)
+
+Choose k commensurate with the fine period. A translation of the root
+in direction1 leaves its expanded fine configuration unchanged. All
+links belong to the same Cartan circle. The following uniform smallness
+choice is sufficient for the claims below:
+
+ 0<|epsilon|<epsilon_*:=min{
+ frame_cut/(32R), 1/(256 M^2 R), 1/(4L),
+ sqrt(predictor_cut)/(24 M R), sqrt(predictor_cut)/L}.     (3)
+
+The zero field is included by continuity. These are fixed actual kernel
+cutoffs; no tunable interaction is added. The very small sufficient
+radius is used for a rigorous local theorem, not as a typical-field claim.
+
+Every route between two patch points has length<=8R, and each axial
+root-to-point route has length<=4R. Thus every axial via-loop in usesMin
+has length<=16R. Bi-invariance and the chord triangle inequality give
+chord(via)<=16R|epsilon|<frame_cut. Every site frame is on its ACTUAL
+minimizing branch. The granted Branches receipt makes its anchored
+minimizer unique.
+
+There is an explicit strict Hessian margin as well. At U=I, frame score
+is 1-|M^-1 sum_x h_x|^2, with h_0=I. On the anchored tangent coordinates
+its Hessian is
+
+       H_0=(2/M)I-(2/M^2)11^T,    lambda_min(H_0)=2/M^2. (4)
+
+For (2), every path factor between two points has chord<=8R|epsilon|.
+The identity frame has score<=32R^2 epsilon^2. Minimality and the squared
+chord triangle inequality imply the selected frame has zero-field score
+<=128R^2 epsilon^2. Keeping the ordered pairs with the anchored root gives
+
+ sum_x price(h_x)<=64M^2 R^2 epsilon^2,
+            max_x chord(h_x)<=8sqrt(2) M R|epsilon|.     (5)
+
+Every selected-frame relative quaternion h_x U_route h_y^-1 is therefore
+within32 M R|epsilon| of I. Along arbitrary anchored unit-quaternion
+tangent increments xi, each pair's Hessian changes by at most that
+chord times(|xi_x|+|xi_y|)^2. Average the pairs to obtain
+
+       ||H_selected-H_0||<=128 R|epsilon|.
+
+Equation(3) gives H_selected>=I/M^2. This justifies smooth dependence
+of the unique selected frame near these fields by the ordinary finite-
+dimensional implicit-function theorem. It also prevents an unnoticed
+zero Hessian from entering the branch argument.
+
+Global conjugation by any Cartan element fixes U and preserves the
+frame score and its anchor. Uniqueness therefore forces EVERY selected
+h_x into the Cartan circle. Root translations in direction1 give the
+same h as a function of relative coordinates. Consequently the EXACT
+connector in direction1 is
+
+ h_x exp[e3 L epsilon sin(k x_2+phi)] h_x^-1
+                 =exp[e3 delta sin(k x_2+phi)], delta=L epsilon. (6)
+
+There is no frame linearization in this cancellation.
+
+The direction2 connector is a product of the two Cartan frames; (5)
+bounds its chord from I by24MR|epsilon|. Its identity-trial bond cost
+is at most288M^2R^2 epsilon^2<predictor_cut. Direction1 has identity-
+trial cost<=delta^2/2<predictor_cut; directions3,4 are I. Thus ALL needed
+bonds are on the actual best-predictor branch. Their mean quaternions
+are nonzero. All site and bond tags on these branches are unused uniform
+labels; summing the COMPLETE likelihood gives1. They have not been
+conditioned away or replaced by independent artificial choices.
+
+3. Exact roll distribution and the observed plaquette
+
+Patch.weight is the J-fold convolution of the uniform measure on the
+centered L-block. Its coordinate marginal is the law of
+ X=Z_1+...+Z_J, Z_i uniform on{-(L-1)/2,...,(L-1)/2}.
+It is symmetric, has variance J(L^2-1)/12, and characteristic function
+
+ W(k)=E exp(ikX)=[sin(Lk/2)/(L sin(k/2))]^J,              (7)
+
+with the continuous value1 at multiples of2pi. For other multiples at
+which the numerator vanishes use the original finite sum; no undefined
+0/0 quotient is used. The four coordinate roll marginals are independent.
+In particular X mod L is EXACTLY uniform, already after one roll.
+
+For SU2 the best predictor is the normalized quaternion mean. Therefore
+its direction1 phase at a coarse root of fine phase phi is
+
+ f_delta(phi)=arg z_delta(phi),
+ z_delta(phi)=E exp[i delta sin(kX+phi)].                 (8)
+
+For |delta|<=1/4, Re z>=cos(delta)>=31/32. The argument is its unique
+continuous small branch. Every predictor is Cartan. Direction2 predictions
+are independent of the direction1 coordinate. Thus those two side factors
+cancel from the coarse(1,2) plaquette, whose EXACT phase is
+
+                  gamma=f_delta(phi)-f_delta(phi+kL).    (9)
+
+The unaveraged straight L-by-L original Wilson loop has phase
+                  gamma_0=delta[sin(phi)-sin(phi+kL)].
+This comparison keeps the full original frame geometry; no claim that
+an individual direction2 prediction is I is needed for(9).
+
+The exact first-order amplitude response is
+
+ partial_delta f_0(phi)=W(k)sin(phi),
+      partial_delta gamma|0=W(k)[sin(phi)-sin(phi+kL)].  (10)
+
+Also, from 1-cos(kX)<=k^2X^2/2,
+
+ 0<=1-W(k)<=J(L^2-1)k^2/24.                             (11)
+
+The lower bound uses W=E cos<=1; W need not be positive at arbitrary
+momenta. In the low-momentum use below require the right side<=1, which
+ensures0<=W<=1. This is an actual predictor response, not a free-field
+Hamiltonian or a statement about the physical energy of a mode.
+
+4. A nonlinear dimension-four classical recovery estimate
+
+Here is a direct nonlinear remainder, rather than just a leading Taylor
+symbol. This sharper elementary estimate was supplied by the parent and
+independently checked here. Put X=sin(kX_roll+phi), C=cos(kX_roll+phi),
+c=E C=W(k)cos(phi), and write
+ z=E exp(i delta X)=A0+iB0,
+ E[C exp(i delta X)]=U0+iV0.
+Differentiating with respect to PHASE phi, with delta held fixed, gives
+
+ partial_phi f_delta=delta Re[(U0+iV0)/z],
+ partial_phi f_delta-delta c
+   =delta [A0(U0-cA0)+B0(V0-cB0)]/|z|^2.                (12)
+
+Since E|C-c|<=sqrt(Var C)<=1,
+ |U0-cA0|=|E[(C-c)(cos(delta X)-1)]|<=delta^2/2,
+ |V0-cB0|<=|delta|, |A0|<=1, |B0|<=|delta|.
+Together with |z|>=31/32, this proves
+
+ |partial_phi[f_delta(phi)-delta W(k)sin(phi)]|
+            <=(1536/961)|delta|^3<2|delta|^3.            (13)
+
+The derivative is in phi, not in the wave amplitude delta. Its first-
+order amplitude coefficient was computed separately in(10).
+
+Let q=kL, |q|<=1, theta=delta[sin(phi)-sin(phi+q)]. Equation(13) gives
+ gamma=W(k)theta+r, |r|<=2|delta|^3|q|.
+For 0<=W<=1, integrating the derivative of 1-cos(u theta) in u shows
+ |(1-cos(W theta))-(1-cos theta)|<=(1-W)theta^2.
+The remaining change is bounded by
+ |r||sin(W theta)|+r^2/2
+ <=2delta^4q^2+2delta^6q^2<=3delta^4q^2.
+Thus the exact nonlinear plaquette comparison is
+
+ |(1-cos gamma)-(1-cos gamma_0)|
+        <=delta^2(1-W(k))q^2+3delta^4q^2.                (14)
+
+No expansion in the Wilson coupling, a Gaussian measure, or an unknown
+vacuum density is used. The bound includes a genuinely nonlinear
+amplitude remainder and keeps both actual side-frame factors through(9).
+
+For a fixed smooth physical Cartan background A_1(x)=A sin(px_2+phi),
+put epsilon=a_(m+1) A, k=a_(m+1)p. Then delta=a_m A and q=a_m p.
+Dividing(14) by a_m^4 and using(11) gives exactly(1). On the accepted
+Gentle schedule, log L_m=o(log(1/a_m)), while log J_(m+1)=o(log(1/a_m)).
+Thus(3) holds eventually for these fixed A,p: even the sufficient bound
+1/(256M^2R) has inverse growth exp(o(log(1/a_m))). Also J a_m^2->0.
+This verifies convergence for the actual branch, not just a formal
+small-field calculation whose branch neighborhood might collapse faster
+than the lattice spacing. Commensurate fixed physical p can be chosen
+on each fixed physical torus before the volume limit.
+
+The final output noise does not change this conclusion if it is removed
+in the legitimate finite polynomial manner. With t=kappa beta_(m+1),
+a_1(t)=I_2(t)/I_1(t)>0, define the invariant coarse probe
+
+       g_m(V)=a_m^-4[1-a_1(t)^-4 Re V_(1,2)-plaquette].  (15)
+
+Four distinct link noises multiply the fundamental loop expectation by
+a_1(t)^4. Hence the COMPLETE actual forward step satisfies, on(2),
+
+                 P_step g_m(U)=a_m^-4(1-cos gamma).      (16)
+
+All full normalizers and unused tag sums are present. This is the same
+exact polynomial inverse proved in SwarmCoarseBoundaryObservability.
+Probe(15) is bounded at fixed m but is not positive. It can have a large
+norm and depends on the actual accepted t.
+It is not identified with an accepted renormalized source merely because
+it has the correct classical curvature coefficient. Such an identification
+would require the physical estimate discussed in section7.
+
+5. Exact raw-kernel loss at period L
+
+Now take k=2pi/L and phi=0, with epsilon as in(3). The expanded fine
+field is identical at EVERY coarse root, because it has period L in
+x2 and is constant in the other coordinates. The unique Cartan frames
+therefore coincide. All connectors except direction1 are I. Equation(8)
+and exact uniformity of X mod L give
+
+ z_delta=(1/L)sum_(r=0)^(L-1) exp[i delta sin(2pi r/L)]
+         =(1/L)sum_r cos[delta sin(2pi r/L)]>0.
+
+The best direction1 prediction is I as well. Summing all actual tags,
+the COMPLETE conditional density is consequently
+
+                  k_step(U_epsilon,V)=k_step(I,V)       (17)
+
+for EVERY output V and every actual t>0. No tag was exposed to an
+observer; on this branch predictions are genuinely tag independent.
+
+The fine(1,2) plaquette has phase
+ epsilon[sin(2pi x2/L)-sin(2pi(x2+1)/L)]. Its averaged original Wilson
+price E_L(epsilon) is nonzero for epsilon!=0, and for our small interval
+
+ (2/3)epsilon^2 sin^2(pi/L)<=E_L(epsilon)
+                              <=epsilon^2 sin^2(pi/L).   (18)
+
+Here E_L=epsilon^2 sin^2(pi/L)+O(epsilon^4). The radius of the connector
+mean is also genuinely lost:
+
+ |z_delta|=1-delta^2/4+O(delta^4),
+                  1-|z_delta|^2=delta^2/2+O(delta^4).     (19)
+
+The exact identity E|Y-EY|^2=1-|EY|^2 makes this the connector dispersion,
+not an invented field. Normalizing EY to best(Y) removes its radial
+coefficient. Every fixed output probe, no matter how nonlinear, has
+constant forward expectation along(17). Fine plaquette curvature does
+not. This rules out pointwise recovery of ALL fine curvature polynomials
+from the complete one-step coarse kernel.
+
+6. Exact invariant loss already at the Nyquist wave
+
+A sharper invariant version holds at k=pi/L, phi=0. The fine period is
+2L; accepted coarse sides are even, so it fits the original torus.
+At coarse x2=Ln, the expanded field alternates U_epsilon and U_-epsilon.
+Global conjugation by a unit e1 sends one field to the other. The unique
+anchored frames are Cartan and obey
+
+                       h_odd(x)=h_even(x)^-1.           (20)
+
+For direction1, symmetry of the original roll distribution makes the
+mean of exp[i delta sin(pi X/L)] real positive, independently of parity.
+Thus Q_1=I. The direction2 connectors are h_even(x)^2 and their inverses.
+Their nonzero weighted means have best values u and u^-1. Directions3,4
+are I. The complete predicted coarse field has
+
+ Q_2(n)=u for n even, u^-1 for n odd;   Q_1=Q_3=Q_4=I.   (21)
+
+This is a pure gauge on the even coarse torus. The vertex transformation
+which is I at even x2 and u at odd x2 sends(21) to I. Hence, by exact
+noise gauge covariance and Haar invariance, EVERY invariant coarse g
+obeys
+
+                     P_step g(U_epsilon)=P_step g(I).   (22)
+
+The raw output kernels are gauge related; literal equality is not needed
+and is not asserted in this case. All shared frames, tags, original
+branch conditions and normalized noise factors remain in this identity.
+The fine plaquette energy again satisfies(18), now with sin^2(pi/(2L))
+in place of sin^2(pi/L). In(19) the same quadratic coefficient holds:
+E sin^2(pi X/L)=[1-W(2pi/L)]/2=1/2.
+
+The physical momentum is pi/a_m. This matches the sampling boundary,
+not a proved spectral energy of the interacting Wilson Hamiltonian.
+At this momentum W(pi/L) is nonzero: [1/(L sin(pi/(2L)))]^J>0.
+The loss arises from sampling the sine at coarse roots, together with
+the pure-gauge side channel, not from a zero of W. It must not be
+misreported as the weaker2pi/a_m zero of the roll filter.
+
+7. What this says about the accepted complete sources
+
+Source/Insertion.lean explicitly defines its readout as coefficient
+reading, not fitting a conditional expectation. Its exact recurrence is
+for an INSERTED DENSITY. For a complete physical word I,
+
+ C_(N,m)(product_i O_i)=a_m^-sum(d_i) total_(m,I)/h_m.     (23)
+
+The singleton cap bounds the constant/core/masked regular terms and a
+forced marked gas; the latter is divided by the actual TOTAL vacuum gas.
+Back/front estimates compare finite Taylor-coordinate sizes. PiVanish
+states vanishing on smooth radial test jets through order d. None of
+these statements is a physical norm estimate for the discarded
+oscillatory directions in(17) or(22). Those lattice oscillations are
+not the smooth radial jets used for calibration, so there is no
+contradiction with the accepted readout.
+
+Even the nondegenerate GermGraph.fitting map is for a representation of
+the inserted density on the SAME vacuum/inventory; its primary comment
+explicitly excludes a conditional-quotient or simultaneous-collision
+claim. Its invertible finite coefficient matrix cannot be substituted
+for a lower eigenvalue of the physical observation Gram.
+
+The exact additional quantity needed for a concrete trial g_m is the
+mixed physical residual
+
+ E_(N,p)(F,g_m)=B_N(F,F)-2 Re B_N(F,P_(N,m)g_m)
+                                      +B_N(P_(N,m)g_m,P_(N,m)g_m). (24)
+
+In the joint limits this is ||phi-J_m g_m||^2. The accepted projected
+error is no larger, but equality is not presumed. The mixed term uses
+Y_(m,S;F), which includes ALL of(23), while the probe Gram uses the
+actual reflected coarse law. The classical estimate(14) controls
+neither of these integrals under the actual quantum law. It cannot be
+inserted into(24) without a source-weighted estimate for the complement
+of those smooth fields and for the nonlinear response there.
+
+One exact algebraic coefficient illustrates the difficulty. For a
+singleton F and its reflected conjugate, the full conditional connected
+coefficient is
+
+ Gamma_m=C_m(conj(theta F) F)
+                    -C_m(conj(theta F)) C_m(F).         (25)
+
+The first term is a COMPLETE two-marker push, not a product of primary
+readouts. Its mean is part of the covariance lost by conditional
+projection. Full physical recovery also requires correct future-local
+representatives; (25) alone is not declared the OS reconstruction error.
+The actual lost radial dispersion(19) supplies a nontrivial direction
+whose contribution to such coefficients cannot be dismissed by
+pointwise predictor reconstruction or by Taylor calibration.
+
+The periodic wave family has zero Haar measure. We do NOT infer a
+positive conditional variance, a physical hidden sector, or a lower
+bound on(24) from that family. Original Wilson density is positive on
+its neighborhoods, but exact equality(17)/(22) is not asserted on those
+neighborhoods. Likewise local original Gibbs innovations invisible to
+RG can be OS null: RGInvisibleLocalNullDirections and
+OriginalBoundarySourceReduction remove them while keeping the full
+conditional boundary representative. Its dependence on neighboring
+unobserved links remains to be controlled. No tag-by-tag inverse,
+positive-branch deconvolution, or singleton product is justified here.
+
+8. Next estimate and status
+
+A genuine density proof could now target (24) for complete separated
+calibrated sources with one of the actual coarse trials, after original
+conditional boundary replacement. It needs a physical UV estimate that
+makes their unobserved oscillatory/boundary contribution vanish as
+m->infinity. The precise issue is norm control, not defining a continuous
+predictor, removing final independent noise, or proving a smooth-field
+leading coefficient. The source-conditioned maps and exact complete
+marked recurrence provide the correct objects, but not that estimate.
+
+The companion physical-UV branch studies physical low-band capture and
+keeps its Gaussian sampling calculation separate from the interacting
+law. The parent's monotone physical observation frames identify the
+limiting missed space, but do not prove it empty. All further m, window,
+and inverse-regularization choices remain AFTER the accepted mesh-first,
+then volume, limits unless new uniform estimates are proved.
+
+This round proves (1),(17),(22) for the ORIGINAL kernel, including a
+nonlinear, dimensionally normalized classical recovery remainder.
+It has not proved density of the coarse images on the accepted complete
+source core, a physical reconstruction decay rate, or the mass gap.
+The focused diagnostic checks exact roll/branch/Hessian algebra and
+actual quaternion predictor/loop/noise formulas; it does not approximate
+the whole enormous minimizing-frame problem or sample the accepted law.

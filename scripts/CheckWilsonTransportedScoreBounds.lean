@@ -1,0 +1,20 @@
+import UnifiedTheory.Audit.WilsonTransportedScoreBounds
+
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.cofactor_cross
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.triple_product
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.equal_attenuation
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.matrix_mismatch
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.weighted_variance
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.dominant_option
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.anchor_plateau
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.anchor_retention
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.strip_pair_error
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.packing_exponent
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.force_face_bound
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.gradient_reversal
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.variance_square
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.gain_exponents
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.kernel_tail
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.laplace_split
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.walk_range
+#print axioms UnifiedTheory.Audit.WilsonTransportedScoreBounds.derivative_commutation

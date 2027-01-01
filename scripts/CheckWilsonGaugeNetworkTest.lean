@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonGaugeNetworkTest
+
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.diagonal_time
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.diagonal_space
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.sparse_gap
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.residual_diagonal
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.residual_independent
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.trial_square
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.alternating_gradient
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.alternating_cost
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.paired_difference
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.response_gain
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.response_deficit
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.mixed_cost_order
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.projection_loss
+#print axioms UnifiedTheory.Audit.WilsonGaugeNetworkTest.spectral_multiplier

@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonSmallPlaquetteSources
+
+#print axioms UnifiedTheory.Audit.WilsonSmallPlaquetteSources.ball_image
+#print axioms UnifiedTheory.Audit.WilsonSmallPlaquetteSources.tangent_differential
+#print axioms UnifiedTheory.Audit.WilsonSmallPlaquetteSources.projected_norm
+#print axioms UnifiedTheory.Audit.WilsonSmallPlaquetteSources.tangential_price
+#print axioms UnifiedTheory.Audit.WilsonSmallPlaquetteSources.two_gradients
+#print axioms UnifiedTheory.Audit.WilsonSmallPlaquetteSources.plus_crossing
+#print axioms UnifiedTheory.Audit.WilsonSmallPlaquetteSources.log_price
+#print axioms UnifiedTheory.Audit.WilsonSmallPlaquetteSources.gaussian_price
+#print axioms UnifiedTheory.Audit.WilsonSmallPlaquetteSources.face_price
+#print axioms UnifiedTheory.Audit.WilsonSmallPlaquetteSources.small_source
+#print axioms UnifiedTheory.Audit.WilsonSmallPlaquetteSources.variance_scale

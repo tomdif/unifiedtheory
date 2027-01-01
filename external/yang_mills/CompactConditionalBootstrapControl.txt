@@ -1,0 +1,187 @@
+COMPACT COMPARISON: A HAAR ANCHOR AND UNIFORM LOCAL STRAIN DO NOT CLOSE THE RESIDUAL
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+This is an explicit comparison model, NOT the Wilson gauge measure.
+Analytical proof with finite diagnostics; no Lean verification.
+
+WHY THIS TEST MATTERS
+The Gaussian comparisons in the preceding notes lacked a normalizable
+Haar starting law. This test removes that difference: the state space
+is a product of unit S3 factors, the beta=0 gap is exactly3, every
+conditional law is the same tilted-S3 family used in the Wilson proof,
+and the first conditional transport has a uniform strain bound.
+Nevertheless the interacting gap tends to zero exponentially in the
+number of factors at a fixed finite coupling.
+
+The consequence is precise: those ingredients alone cannot prove a
+volume-independent, integrable lower bound for the signed residual,
+or a uniform bound on the accumulated conditional transport strain.
+Wilson spatial locality and gauge structure would need additional
+estimates. No claim is made that Wilson dynamics behave like this model.
+
+1. THE COMPACT MODEL AND ITS CONDITIONAL LAW
+Take q_i in S3, x_i=q_i^0, i=1,...,n, n>=2. Let Haar be normalized
+product measure and put
+
+ V_n=(1/n)sum_(i<j)x_i x_j
+     =[(sum_i x_i)^2-sum_i x_i^2]/(2n),
+ mu_(n,beta)=Z^(-1)exp(beta V_n)Haar,
+ A_(n,beta)=-Delta-beta grad V_n.grad.                 (1)
+
+The subtraction of sum x_i^2 is ESSENTIAL: it makes the dependence
+on each individual link linear, so its conditional law is exactly
+
+ p_i(q_i|q_(not i)) proportional to exp(beta q_i.W_i),
+ W_i=(1/n)(sum_(j!=i)x_j)e_0, |W_i|<1.                (2)
+
+Every finite-n law is smooth and strictly positive. The generator is
+elliptic on a compact connected manifold; its constant kernel is
+simple and its positive gap alpha_n(beta) exists at every finite beta.
+At beta=0 the product-sphere scalar gap is alpha_n(0)=3.
+
+The model has a global sign symmetry q_i -> -q_i for all i. It does
+NOT have the independent vertex gauge symmetry or finite-range
+plaquette interactions of four-dimensional Wilson theory. Interactions
+are mean field, but their total absolute derivative influence per
+factor is bounded: ||D_j W_i||<=1/n and sum_(j!=i)||D_j W_i||<1.
+
+2. THE FIRST CONDITIONAL TRANSPORT IS UNIFORMLY CONTROLLED
+Let a_i solve
+A_i a_i=s_i-w_i m(beta w_i), s_i=q_i.W_i, w_i=|W_i|.
+The same radial function y of UniformLocalTransportStrain.txt applies:
+grad_i a_i=y(beta w_i,s_i/w_i)P_(q_i)W_i.
+Here sum_i s_i=2V_n, so the correctly normalized local field is
+
+ u_i=(1/2)grad_i a_i,
+ -div_mu u=V_n-R_n,
+ R_n=(1/2)sum_i w_i m(beta w_i), E R_n=E V_n.          (3)
+
+The established single-link estimates give
+
+ Hess_(q_i) a_i <=(2w_i/3)I,
+ ||Hess_(q_i) a_i||<=4w_i/3,
+ ||D_(W_i) grad_i a_i||<=10/3.
+
+Thus the diagonal strain of u is at most1/3 and the off-diagonal
+block norms are at most5/(3n). Row/column sums prove
+
+ S(u)<=2I,             ||nabla u||<=7/3,               (4)
+
+uniformly in n, beta and configuration. Zero and antipodal staples
+are covered by the same smooth continuation as in the Wilson proof.
+This is a concrete instance of a uniformly bounded FIRST transport,
+not an assertion about the resummed field.
+
+3. AN EXPLICIT EXPONENTIAL UPPER BOUND FOR THE ACTUAL GAP
+Let M_n=(1/n)sum_i x_i. On Haar S3, x_i has density
+(2/pi)sqrt(1-x_i^2) on[-1,1]. In particular
+
+ p=P_Haar{x_i>=1/2}=1/3-sqrt(3)/(4pi)>1/10.
+
+A rough proof of the last inequality, without numerical evaluation,
+integrates only x in[1/2,3/4]: p>=sqrt(7)/(8pi)>1/10.
+The latter follows, for example, from pi<22/7 and 7>(88/35)^2.
+
+On the event x_i>=1/2 for every i, all pair products are at least1/4,
+so V_n>=(n-1)/8. Hence
+
+ Z_n(beta)>=p^n exp[beta(n-1)/8].                     (5)
+
+If |M_n|<=1/4, dropping the nonpositive diagonal term in (1) gives
+V_n<=n/32. Dividing its unnormalized probability by (5) yields
+
+ mu_(n,beta){|M_n|<=1/4}
+ <=exp[beta/8-n(3beta/32+log p)].                     (6)
+
+At the FIXED coupling beta=32, log p> -log10 > -5/2, so
+
+ p_mid:=mu_(n,32){|M_n|<=1/4}<=exp(4-n/2).            (7)
+
+For completeness, exp(5/2)>10 already follows from its Taylor
+polynomial through degree4; thus log10<5/2 is an exact elementary
+bound. The true cap probability gives a stronger exponent, which is
+not needed here.
+
+Use the odd Lipschitz observable F=clip(4M_n,-1,1). The global sign
+symmetry makes E F=0, while E F^2>=1-p_mid. Away from the two
+measure-zero corners of the clip function,
+
+ |dF|^2=(16/n^2)1_(|M_n|<1/4)sum_i(1-x_i^2).
+
+This is a valid Sobolev trial function; smooth approximations give
+the same variational bound. Its Dirichlet energy is at most
+(16/n)p_mid. For n>=10, (7) is less than1/2, and therefore
+
+ alpha_n(32)<= (32/n)exp(4-n/2).                      (8)
+
+This is a bound for the actual interacting compact measure (1),
+not a Gaussian asymptotic, a simulation, or a frozen-background
+Hessian. It tends to zero exponentially in n. Finite-n positivity
+of the gap is not contradicted.
+
+4. THE SIGNED RESIDUAL CANNOT HAVE THE PROPOSED UNIFORM CONTROL
+For any exact normalized eigenbranch AF=lambda F, (3) gives
+
+ lambda'=-2 E S(u)(dF,dF)+D_F(R_n),
+ D_F(R_n)=E(R_n-E R_n)[Gamma(F)-lambda F^2].
+
+Suppose there were a nonnegative integrable C(beta), INDEPENDENT OF n,
+on[0,32], such that
+
+ D_F(R_n)>=-C(beta)lambda                            (9)
+
+for every exact eigenfunction with0<lambda<=2. By (4),
+lambda'>=-(4+C(beta))lambda on that range. The same finite-volume
+branch/truncated-gap argument used for Wilson would give
+
+ alpha_n(32)>=2exp[-128-integral_0^32 C(beta)d beta]>0,
+
+uniformly in n, contradicting (8). Thus no such C exists for this
+model. This is a rigorous failure on ACTUAL exact low eigenstates,
+deduced through the eigenvalue continuation theorem. The variational
+trial function in section3 is NOT substituted for an exact eigenstate
+inside the derivative identity.
+
+If C_n is allowed to depend on n, any such continuation bound must pay
+
+ integral_0^32 C_n(beta)d beta
+ >=n/2+log(n/16)-132,                                (10)
+
+whenever its left side is defined and (9) holds with C_n. The estimate
+is useful for large n; a negative right side for small n has no force.
+
+5. THE ACCUMULATED-STRAIN CRITERION ALSO NEEDS NEW INPUT
+The conditional semigroup construction in ConditionalResidualResummation.txt
+applies here verbatim, using the same single-link gap>=3. If
+
+ E S(U_T)(dF,dF)<=K(beta)lambda
+
+held for every n,T and required exact low state with K>=0 integrable
+on[0,32], it would imply alpha_n(32)>=2exp[-2 integral K], again
+contradicting (8). Any n-dependent bound K_n must satisfy
+
+ 2 integral_0^32 K_n(beta)d beta
+ >=n/2+log(n/16)-4.                                 (11)
+
+In this comparison, the bounded first field (4) cannot extend to a
+uniform integrable bound on the accumulated field, even though every
+finite-volume residual tends to zero and the starting gap is3.
+
+6. CONSEQUENCE FOR THE YANG--MILLS ATTEMPT
+The uniform Wilson bound16 remains valid. The exact conditional
+resummation remains valid. What this test rules out is promoting
+those facts to a spectral gap using only compactness, the Haar anchor,
+the tilted-S3 conditional family, and bounded row/column derivative
+influence. All of those properties also hold in the present model.
+
+The genuine Wilson features absent here are finite-range plaquette
+locality and the independent vertex gauge symmetry, together with
+their interacting state-weighted consequences. The preceding Ward
+identities are specific additional information, but have not yet
+provided the missing cumulative or signed estimate. Neither the
+comparison nor the current Wilson notes prove a physical mass gap
+or an unsurpassable obstruction to one.
+
+Diagnostic: scripts/probe_yang_mills_compact_bootstrap_control.py.
+Finite checks validate constants, conditional divergence, full local
+Jacobian bounds, the magnetization gradient, and the explicit upper
+bound sequence. They do not estimate a Wilson spectrum.

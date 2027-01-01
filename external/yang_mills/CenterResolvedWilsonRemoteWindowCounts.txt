@@ -1,0 +1,131 @@
+Which thermal Wilson rows have no upward transition in a physical window?
+
+1. A lower bound from real electric-twist heat traces
+
+At fixed spatial cutoff let H be the original gauge-invariant homogeneous
+Wilson transfer Hamiltonian. Its additive energy origin is common to all
+eight center characters e. At a matched period P=2t write
+Z(P)=Tr exp(-PH), Z_e(s)=Tr Pi_e exp(-sH). On integral mesh clocks,
+Z_e(s) is exactly one eighth of the sum of the eight center-twisted
+Wilson partition functions with coefficients chi_e(z). A contractible
+Wilson source preserves e. Let I=[alpha,b] with 0<alpha<=b, and call a
+row (j,e) nonresonant if NO level i in that same e has E_i-E_j in I.
+For 0<d<t set
+
+ A_e(d)=Z_e(t-d) Z_e(t+d) - Z_e(t)^2,
+ k_I(d)=min_{x in I} exp[-(t-d)x](1-exp(-d x))^2 >0.
+
+Then the actual neutral nonresonant probability and its sum over all
+characters satisfy, respectively,
+
+  Pr(nonresonant and e=0) >= [Z_0(P)-A_0(d)/k_I(d)]_+/Z(P),
+  Pr(nonresonant) >= sum_e [Z_e(P)-A_e(d)/k_I(d)]_+/Z(P).          (1)
+
+Choose aligned ticks when only real Wilson integrals are desired.
+In the homogeneous eigenbasis, pairing the two orders of every unequal
+pair in A_e, with x=E_i-E_j>0, gives the summand
+
+        exp(-P E_j) exp[-(t-d)x](1-exp(-d x))^2.
+
+Equal-energy pairs vanish, including accidental degeneracies. Sum over
+indices with multiplicity. A resonant j has at least one near index
+contributing k_I(d) times its entire unnormalized thermal mass. All
+other summands are nonnegative. This proves (1). The logarithmic
+derivative of the kernel is -(t-d)+2d/(exp(d x)-1), which is strictly
+decreasing in x. Thus the minimum is just the lesser of its values
+at alpha and b. Because every ordinary center twist has a positive
+path integral on these mesh clocks, Z_0(P)>=Z(P)/8. In particular a
+strict margin A_0(d)<=(1-epsilon) k_I(d) Z_0(P) gives a physically
+windowed remote fraction at least epsilon/8. The required comparison
+is between traces at the SAME space and coupling. Additive energy
+shifts multiply A_e and Z_e(P) by the same number.
+
+For exact interval selection, let q be nonnegative smooth with compact
+support inside (0,infinity) and q>=1 on I. For any 0<s<P define
+phi(x)=exp(s x) q(x), and use the Fourier convention
+phi(x)=(2pi)^(-1) int exp(i u x) phihat(u) du. Then
+
+  N_e(q)=sum_{i,j in e} exp(-P E_j) q(E_i-E_j)
+    =(2pi)^(-1) int phihat(u) Z_e(s-i u) Z_e(P-s+i u) du.         (2)
+
+Traces here use ordinary spectral calculus; only the real-time bases
+need be integral lattice clocks for the positive-torus interpretation.
+Absolute convergence follows from the real trace bound and rapid
+Fourier decay. Real parts may be taken on the right. One can replace
+A_e/k_I in (1) by N_e(q). Genuine transitions outside the support
+then cost zero independently of their multiplicity. The remaining
+loss is the number of near eigenvectors above each resonant row.
+For finitely many spectral pairs in a window above a given remote
+energy this is an actual count, rather than a marked-source matrix
+element. Both (1) and (2) apply also when the source never overlaps
+some of the counted pairs, so they are sufficient estimates.
+
+2. True positive fraction on growing homogeneous strong-coupling tori
+
+At unit lattice spacing on the isotropic SU(2) Wilson lattice take
+alpha_*>0 and exp(alpha_*+1)(exp(beta)-1)<1/421. For every spatial
+side N>=6 and time length n>=6 normalize K by its Perron root lambda_N.
+The usual rooted Wilson cluster bound in FractionalCoversAndMarked-
+ColumnRecovery.txt, sec. 3, gives
+
+  0 <= log Tr[(K/lambda_N)^n] <= C N^3 n exp(-alpha_* n/2).        (3)
+
+To supply the vacuum subtraction in (3), compare to the log pressure
+per unit time on the cylinder with EXACTLY this spatial torus and
+unwrapped time. Split each log-partition cluster equally over the
+distinct faces it contains. The weighted absolute sum per rooted face
+is bounded uniformly in these spatial sizes when the stated smallness
+inequality holds. Indeed the plaquette adjacency degree is <=20,
+the number of k-face polymers through a given face is <=20^(2k-2),
+and the Kotecky--Preiss activity budget for incompatible polymers
+is at most 21 |gamma| t_*/(1-400 t_*) with
+t_*=exp(alpha_*+1)(exp(beta)-1). The stated 1/421 makes it <|gamma|.
+The connected coefficients with 2k+4<n lift identically to the
+unwrapped temporal cylinder. The two tails together, on dividing
+by n, have size <=C N^3 exp(-alpha_* n/2). Take n to infinity at
+fixed N. Compact positivity, a simple Perron eigenvalue, and a
+finite positive trace power give lim (log Tr K^n)/n=log lambda_N.
+This identifies the cylinder subtraction. Constants linear in n
+from normalizing the plaquette or link weights cancel. Nonnegativity
+of the left side of (3) follows from the Perron eigenvalue itself.
+
+For any normalized excited energy E at fixed N, exp(-nE) is at most
+Tr[(K/lambda_N)^n]-1. Send n to infinity in (3); every such E is
+at least alpha_*/2, uniformly in N. The spatially center-even Perron
+row is therefore nonresonant for every compact I inside (0,alpha_*/2).
+Its probability on the matched n=N torus yields the explicit bound
+
+ Pr(nonresonant and e=0) >= exp[-C N^4 exp(-alpha_* N/2)].         (4)
+
+This is an estimate for a true nonzero energy window in lattice
+units, including the growing spatial volume. If a fixed physical
+spacing a_0 is used, divide the endpoint alpha_*/2 by a_0 and set
+P=N a_0. The original continuum trajectory has increasing bare beta
+and leaves the proved activity region. No use of (4) at such beta is
+justified without additional renormalization estimates.
+
+3. Neutral thermal population alone does not settle a physical window
+
+There is a concrete obstruction on the original homogeneous Wilson
+transfer with fixed finite spatial regulator and positive coupling.
+Its Perron level belongs to the neutral sector. That sector has
+infinitely many linearly independent elementary-square characters
+(a contractible square has trivial global center flux), and the kinetic
+operator is injective there. Compactness and the simplicity of the
+Perron eigenvalue therefore give a smallest strictly positive neutral
+energy g_0. At this SAME Wilson transfer let the time cover grow.
+All normalized twisted traces Tr(U_z exp(-PH))/Z(P) tend to one,
+uniformly over the finite twist group. If alpha<g_0<b, the neutral
+Perron row is resonant and the entire nonresonant probability is
+at most 1-1/Z(P), tending to zero with Perron energy set to zero.
+If 0<alpha<=b<g_0, that same Perron row is nonresonant and the
+neutral nonresonant probability tends to one. Thus even limiting
+neutral population one does not decide which energy windows are empty.
+This example varies time at fixed spatial regulator, whereas (4)
+is a genuine matched growing-volume bound in its stated regime.
+
+The target on the matched weak-coupling continuum sequence is a
+positive subsequential lower bound on (1), (2), or directly on the
+same-character nonresonant probability. None is obtained here in
+that regime. Wave12StationaryGapAndMatchedPhaseWeight.txt, sec. 5,
+explains its physical meaning for calibrated neutral sources.

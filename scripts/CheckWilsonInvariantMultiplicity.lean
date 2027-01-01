@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonInvariantMultiplicity
+
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.abs_difference_square
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.weighted_dilation
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.discard_second_block
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.bessel_columns
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.lifted_bessel
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.energy_from_high_rows
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.multiplicity_bound
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.quarter_threshold
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.group_index
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.clock_ratio_lower
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.clock_ratio_upper
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.inner_band
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.strict_margin
+#print axioms UnifiedTheory.Audit.WilsonInvariantMultiplicity.long_clock_cost

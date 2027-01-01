@@ -1,0 +1,206 @@
+ACTUAL LOW-STATE GRADIENT EXCLUSION NEAR THE ENTIRE FLAT SECTOR
+2026-11-15. Physical continuum Yang--Mills mass gap remains UNPROVED.
+Fixed-volume analytical proof; not Lean formalized.
+
+FOLLOW-UP: HomogeneousCriticalExclusion.txt combines this flat-sector
+estimate with a classification and negative slice frame for ALL nonflat
+homogeneous critical fields. It excludes low-state gradient weight near
+all configurations admitting a homogeneous gauge representative. The
+remaining inhomogeneous critical set is not classified by that result.
+
+1. Statement
+Use the full periodic N^4 SU(2) Wilson law and unit-S3 metric, for any
+FIXED N>=4. Let M0={S=0} be the entire flat configuration set, including
+all gauge copies, all torons, and its16 singular central orbits.
+There exist fixed connected open neighborhoods U and U' of M0, with
+closure(U') contained in U, and finite positive constants such that
+
+ Var_(mu_beta conditioned on U)(f)
+ <=L_beta E_(mu_beta conditioned on U)|df|^2,
+ L_beta=C_N beta^(5/2)log(beta), beta>=beta_N.              (1)
+
+For an EXACT nonconstant scalar eigenfunction AF=lambda F,
+0<lambda<=2, put nu=|dF|^2 mu_beta/||dF||^2. Then
+
+ nu(U')<=C_N beta^(5/4)sqrt(log(beta))
+                         [sqrt(lambda)+exp(-c_N beta)].   (2)
+
+Thus if lambda<=exp(-sqrt(beta)), the actual normalized gradient weight
+of U' tends to zero, at least as fast as
+              C_N beta^(5/4)sqrt(log(beta))exp(-sqrt(beta)/2).
+Gauge invariance of F is not required. Neither U's covering constants nor
+the threshold beta_N have been computed. No uniformity in N is asserted.
+This does not exclude these eigenvalues globally: other critical sets
+can still carry their state/gradient weight.
+
+2. Radial contraction gives a polynomial bound for a homogeneous potential
+Let P>=0 be homogeneous of degree4 on R^d, d>2. On B_r let
+ dnu=Z^-1 exp(-beta P(x))dx, M=max_(B_r)P,
+ delta=(1+beta M)^(-1/4).
+Then its Neumann Poincare constant is at most
+              C_d r^2(1+beta M)^((d-2)/4).                (3)
+No convexity of P or nonsingularity of its zero set is assumed.
+
+For a smooth f write f_delta(x)=f(delta x). Homogeneity and P>=0 give,
+for delta<=s<=1,
+ integral |x dot grad f(sx)|^2 dnu(x)
+ <=r^2 s^(-d) integral|grad f(u)|^2 dnu(u).
+Indeed change u=sx, use |x|<=r, and retain the favorable density ratio
+ exp[-beta P(u/s)]/exp[-beta P(u)]
+                       =exp[-beta(s^-4-1)P(u)]<=1.
+Minkowski's integral inequality therefore yields
+ ||f-f_delta||_(L2(nu))
+ <=r integral_delta^1 s^(-d/2)ds ||grad f||_(L2(nu))
+ <=[r/(d/2-1)]delta^(1-d/2)||grad f||_(L2(nu)).          (4)
+
+Let c be the unweighted average of f on B_(delta r). Its ordinary ball
+Poincare inequality and a change of variables give
+ integral |f_delta-c|^2 dnu
+ <=delta^-d Z^-1 integral_(B_(delta r))|f-c|^2 du
+ <=C_d r^2 delta^(2-d) Z^-1
+                           integral_(B_(delta r))|grad f|^2 du.
+On this core, beta P(u)<=beta delta^4 M<=1. Consequently the last
+unweighted gradient integral is at most e Z times the full nu energy.
+Adding this bound to (4), using Var_nu(f)<=integral|f-c|^2 dnu, proves(3).
+The normalizer Z cancels; no lower density bound over the original full
+ball and no exponential oscillation comparison is used. Density/closure
+extends the estimate to the form domain.
+
+For the exact constant-link potential P=2V sum|b_mu cross b_nu|^2,
+d=12. Thus each fixed cutoff quartic law has Poincare constant
+                         <=C_N beta^(5/2), beta>=1.       (5)
+This coarse bound is sufficient here; it is not asserted to be sharp.
+
+3. Transfer (5) to actual central and regular chart laws
+FlatQuarticSlowdown.txt sections3-4 construct smooth FULL configuration
+charts near each central flat orbit, with coordinates(g,b,y), and
+exact action
+                   S=2V Q(b)+(1/2)|y|^2.
+The Haar density and coordinate metric are bounded above and below on
+smaller fixed product boxes. Choose the chart domains as images of such
+products of balls. The density is a bounded positive factor times the
+product of an ordinary gauge-coordinate law, a cutoff quartic law in12
+coordinates, and a centered Gaussian in h_N=9(V-1) hard coordinates.
+
+The ordinary ball has a fixed Poincare constant. A Gaussian of curvature
+beta on a convex ball, with the Neumann form domain, has constant<=1/beta;
+the integrated Bochner identity has a nonnegative convex-boundary term
+and gives this inequality. Tensorization and (5), followed by comparison
+with the bounded Haar Jacobian and metric, give
+                   C_P(mu_beta conditioned on U_i)
+                                  <=C_i beta^(5/2)       (6)
+for every such central chart. This is a comparison of actual conditional
+laws using exact coordinates, not an assumed Gaussian Wilson marginal.
+The quartic coordinates have NOT been replaced by Gaussian variables.
+
+On a regular flat chart, the Morse--Bott normal coordinates instead give
+S=|y|^2/2, with fixed tangential coordinates. The same argument has a
+beta-independent Poincare constant for beta>=1. It is in particular
+bounded by the right side of (6).
+
+4. Glue the charts, retaining the small overlap mass
+The full flat set M0 is connected. For example every flat field is a
+gauge transform of a constant commuting-link field; the compact gauge
+group and the four-torus of such link angles are connected, and their
+continuous image is M0. Cover M0 by finitely many central and regular
+chart domains U_1,...,U_K of the preceding kind. Their union U is a
+fixed open neighborhood. Choose a connected intersection graph on M0.
+Every edge intersection contains a small regular-flat patch: if its
+initial common point is central, an open neighborhood of that point
+also contains noncentral flat fields.
+
+By the normal Hessian estimate at that patch, each chosen overlap has
+unnormalized Wilson mass at least c_ij beta^-p_N, p_N=(9V-3)/2.
+The full partition-function upper bound from FlatQuarticSlowdown.txt is
+C_N beta^-p_N log(beta). Therefore, for the normalized conditional
+measure mu_U=mu_beta(.|U), the overlap mass is bounded below by
+                        w_beta=c_N/log(beta).             (7)
+We used Z_U<=Z_N in this lower bound. There is no claimed fixed lower
+overlap mass; the logarithmic loss is retained.
+
+For clarity, the finite-cover Poincare step can be proved directly.
+Write m_i=mu_U(U_i), a_i=E_(mu_U(.|U_i))f and v_i=Var_(mu_U(.|U_i))f.
+On an overlap of mass at least w_beta,
+                |a_i-a_j|^2<=2(m_i v_i+m_j v_j)/w_beta.
+Connect all means to a fixed a_1 along the finite graph and use
+ Var_(mu_U)f<=sum_i integral_(U_i)|f-a_1|^2 dmu_U.
+It follows that
+ Var_(mu_U)f<=C_K w_beta^-1 sum_i m_i v_i
+ <=C_K w_beta^-1 max_i C_P(U_i)
+                              sum_i integral_(U_i)|df|^2 dmu_U.
+The overlap multiplicity is at most K. Equations(6)-(7) prove(1).
+The construction and proof concern the actual measure on U and keep all
+Jacobian, metric, overlap, and multiplicity constants. Boundary smoothness
+of the union is not used; the inequality holds for its Sobolev form domain.
+
+5. A fixed surrounding region with no critical points
+The charts can be taken small enough that every critical point in U is
+flat. In a regular chart this is immediate from S=|y|^2/2. In a central
+chart, a critical point has y=0 and grad Q(b)=0; Euler's homogeneous
+identity b dot grad Q=4Q then gives Q=0, hence S=0. This argument is
+coordinate invariant, so it applies on the union of charts.
+
+Choose a smooth cutoff 0<=chi<=1 supported compactly inside U and equal to1
+on a fixed smaller neighborhood U' of M0. Its derivative support K0
+is a compact subset of U minus M0. A fixed surrounding neighborhood
+K_delta of K0 therefore has |dS|>=g_N>0, and all geometric derivatives
+are bounded there. All these choices are beta independent.
+
+After multiplication by exp(-beta S/2), the weighted one-form form is
+the ordinary rough derivative form plus the potential
+ (beta^2/4)|dS|^2-(beta/2)Delta S+2I+beta Hess S.
+Consequently, for all one-forms supported in K_delta and large beta,
+                         Q1(eta)>=a_N beta^2||eta||^2.   (8)
+The O(beta) terms are bounded on the fixed compact manifold; they are
+paid by the beta^2 force term. No positive Hessian on K_delta is assumed.
+
+For an exact eigenform H1 omega=lambda omega, lambda<=2, use common
+scalar cutoffs of distance to K0 in the identity
+ Q1(h omega)=lambda||h omega||^2+integral|dh|^2|omega|^2.
+After reducing a_N if needed, (8) gives a nested-weight recurrence
+ M(s)<=C_N/(beta^2 h^2) M(s+h) for s+h<delta.
+Choosing h=C'_N/beta gives factor1/2 per step. There are c_N beta steps
+across the fixed width. Since the outer normalized weight is at most1,
+                    nu_omega(K0)<=C_N exp(-c_N beta).     (9)
+This applies in particular to omega=dF. Normalization by ||dF||^2 is
+already included in (9); no scalar-weight substitution is made.
+
+6. Use conditional Poincare to avoid dividing a scalar estimate by lambda
+Normalize ||F||_(L2(mu_beta))=1, so ||dF||^2=lambda, and let
+c=E_(mu_beta(.|U))F. Equation(1) gives directly
+              integral_U |F-c|^2 dmu_beta<=L_beta lambda. (10)
+The conditional normalizing mass cancels from this inequality.
+
+Test the EXACT scalar equation against chi^2(F-c). Integration by parts
+gives
+ integral chi^2|dF|^2
+ =lambda integral chi^2 F(F-c)
+       -2 integral chi(F-c)<dchi,dF>.                    (11)
+Divide by lambda. The first term is at most sqrt(L_beta lambda), by
+||F||=1 and(10). For the boundary term, keep the two normalizations:
+ (2/lambda)|integral chi(F-c)<dchi,dF>|
+ <=2||dchi||_infinity
+        [||F-c||_(L2(U))/sqrt(lambda)]
+        [||dF||_(L2(K0))/sqrt(lambda)]
+ <=C_N sqrt(L_beta) sqrt(nu(K0)).                        (12)
+Equations(9)-(12) prove
+ nu(U')<=sqrt(L_beta lambda)+C_N sqrt(L_beta)exp(-c_N beta),
+which is(2), after absorbing a factor of two into the exponent constant.
+The possible smallness of lambda is harmless in (12). Inserting a
+generic scalar escape estimate into Caccioppoli would not have given
+this cancellation; the conditional Poincare estimate supplies it here.
+
+7. Scope of the advance
+This treats every flat configuration, including its singular central
+orbits. It provides both an actual conditional lower bound and an actual
+low-eigenstate gradient exclusion. Combined with the previous named
+flux-family exclusions, more possible locations of very low states are
+eliminated. The union has not been shown to cover the full critical set.
+No lower bound for the global auxiliary gap, physical-time exponential
+decay, or volume/continuum-uniform positive mass follows yet.
+
+The preceding quartic diagnostic checks exact Wilson identities and
+dimension/radial exponents. The radial contraction, conditional-law
+comparison, finite-cover gluing, force-annulus localization, and final
+eigenstate argument here are analytical proofs, not numerical estimates
+of a low eigenstate and not Lean-verified statements.

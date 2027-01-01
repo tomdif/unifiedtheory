@@ -1,0 +1,19 @@
+import UnifiedTheory.Audit.WilsonPlanarGaugeBounds
+
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.projected_square
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.greedy_capture
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.greedy_stop
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.response_cost
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.first_failure
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.exceptional_count
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.corner_bound
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.four_staples
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.annulus_decay
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.contraction_factor
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.resampling_transfer
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.profile_interval_weight
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.inverse_plateaus
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.charge_interval
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.half_cost
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.full_allowance
+#print axioms UnifiedTheory.Audit.WilsonPlanarGaugeBounds.charge_ratio

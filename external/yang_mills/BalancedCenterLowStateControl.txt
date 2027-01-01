@@ -1,0 +1,288 @@
+FIXED-RADIUS EXCLUSION OF BALANCED CENTRAL PATCHES UNDER LOW-STATE WEIGHT
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical intermediate result, not Lean verified or a novelty claim.
+
+1. THE RESULT
+The full SU(2) response obstruction in ProjectiveStarFiberGap.txt
+has small forces but sits near central plaquettes with three positive
+and three negative signs around each link. Here that class receives
+an ACTUAL low-eigenstate-weight estimate, including gauge copies and
+localization costs. An ordinary Wilson probability is not substituted.
+
+Use the finite4D SU2 Wilson law mu_beta proportional to exp(-beta S)
+times product Haar, S=sum_p(1-Re H_p), with unit-S3 link metric.
+All periodic side lengths are at least4. Let H1 be the weighted
+one-form Hodge operator of the auxiliary Wilson diffusion. Suppose
+
+              H1 omega=lambda omega, lambda<=2, omega!=0, beta>0.
+
+Normalize its component weight by
+ nu_omega(dU,e)=|omega_e(U)|^2 mu_beta(dU)/||omega||_mu^2.
+For an exact scalar eigenfunction A G=lambda G, take omega=dG.
+An arbitrary small scalar Rayleigh quotient is not enough.
+
+A patch B consists of32 distinct vertices, each with a prescribed
+pair of distinct outgoing links. These64 stored links must all be
+distinct, which is automatic for pairs based at distinct vertices.
+Let P_B be ALL plaquettes incident on any of these64 links. There
+are at most384 such plaquettes. Exterior fields are unrestricted.
+
+A sign pattern sigma in{+1,-1}^{P_B} is balanced if
+
+                  sum_(p containing l) sigma_p=0       (1)
+
+for every one of the64 selected links l. All six incident faces
+belong to P_B. Only patches admitting at least one balanced pattern
+are used. Let Sigma_B be the finite set of ALL balanced patterns,
+and define the gauge-invariant distance function
+
+ rho_B(U)=min_(sigma in Sigma_B) max_(p in P_B)|H_p-sigma_p|. (2)
+
+This is2-Lipschitz in the ambient product metric. It is independent
+of a gauge representative and is a distance to a UNION of sign
+patterns. No enumeration cost is charged or discarded below.
+
+For ANY finite catalog of such fixed patches, and ANY fixed map
+b from one-form links to patches in that catalog, we prove
+
+ nu_omega{rho_(b(e))<=1/8} <= d_beta,
+ d_beta=2^(-floor(sqrt(33 beta/512))).                   (3)
+
+The constants do not depend on volume, catalog size, or b. The map
+b is fixed before U is sampled. Equation(3) is NOT a bound on the
+configurationwise union over every patch in the entire lattice.
+For one fixed patch it also bounds its entire configuration event
+under the total gradient weight, by assigning that patch to every e.
+
+The radius1/8 is fixed as beta grows. The decay in(3) is a stretched
+exponential in sqrt(beta), not a physical-time heat-decay estimate.
+This is stronger in this region than the earlier partial-action
+estimate with a neighborhood shrinking as beta^(-1/2).
+
+2. A LOCAL NEGATIVE-FRAME IDENTITY WITHOUT GAUGE FIXING
+For a link l, write s_l=sum_(p containing l) Re H_p. Its diagonal
+action Hessian is exactly Hess_ll S=s_l I. Consider a pair of
+outgoing links e=(x,mu), f=(x,nu), and their elementary plaquette p
+based at x. For a fixed unit imaginary quaternion a, use the frame
+defined by left multiplication exp(t a)U_l. For sigma_p=+1 or-1 set
+
+             E_a=(X_(e,a)+sigma_p X_(f,a))/sqrt(2).
+
+For a= i,j,k these are three orthonormal vector fields. They have
+constant coefficients in the product invariant frame, zero Haar
+divergence, and nabla_(E_a)E_a=0. Fields for disjoint link pairs are
+also orthogonal. Their commutation with each other is not needed.
+
+The exact mixed plaquette derivative on the equal color vectors is
+Hess_ef S(a,a)=-Re H_p. To see it, vary the two outgoing factors in
+the plaquette trace as Re[exp(t a)H_p exp(-u a)]. The mixed action
+derivative is Re[a H_p a]=-Re H_p. Hence, for every Wilson field,
+
+ Hess S(E_a,E_a)=(s_e+s_f)/2-sigma_p Re H_p.             (4)
+
+There is no imaginary-holonomy error term in this equal-color
+identity. Suppose |H_p-sigma_p|<=r on P_B for one balanced pattern.
+The exact central chord identity is
+
+             Re H_p=sigma_p(1-|H_p-sigma_p|^2/2).
+
+Balance(1) therefore gives |s_l|<=3r^2 on each selected link,
+while sigma_p Re H_p>=1-r^2/2. Equation(4) implies
+
+                 Hess S(E_a,E_a)<=-1+(7/2)r^2.          (5)
+
+There are96 orthonormal fields, three for each of32 pairs. Thus
+
+              sum_i Hess S(E_i,E_i)<=-96+336r^2.        (6)
+
+At r=1/4, the right side is-75. These are ambient derivatives,
+not a mechanical horizontal projection. Under a gauge change the
+three color axes at a common source rotate together. The summed
+identity and its hypotheses are gauge invariant. There is no gauge
+net, gauge-volume normalization, or assumption about stabilizer rank.
+
+3. REVERSE THE NEGATIVE FIRST-ORDER FACTORS
+The weighted Weitzenbock form is
+ Q1(eta)=E_mu[|nabla eta|^2+2|eta|^2+beta Hess S(eta,eta)].
+Multiplication by Z^(-1/2)exp(-beta S/2) takes it unitarily to the
+Haar-space form
+
+ K1(psi)=sum_A ||Q_A psi||^2
+                 +integral <psi,(2I+beta Hess S)psi> dHaar,
+ Q_A=nabla_(X_A)+(beta/2)X_A S.                         (7)
+
+For any of the constant-coefficient unit fields E above, its zero
+divergence and geodesic property give exactly
+
+ ||Q_E psi||^2=||Q_E^* psi||^2
+                    -beta integral Hess S(E,E)|psi|^2. (8)
+
+The96 fields are orthonormal, so their derivative squares can be
+selected from the full sum in(7) without counting any twice. The
+global Wilson estimate Hess S>=-24I follows by bounding a four-link
+word's second derivative by (sum of four tangent norms)^2 and
+counting six faces per link. Combining it with(6)-(8) gives
+
+ Q1(eta)>=[2+beta(72-336r^2)]||eta||^2
+
+whenever eta is supported in the indicated patch-pattern region.
+In particular at r=1/4,
+
+                 Q1(eta)>=(2+51beta)||eta||^2.          (9)
+
+This also works COMPONENT BY COMPONENT: given fixed patch assignments
+b(e), if eta_e is supported where rho_(b(e))<=1/4, then(9) holds
+for the whole eta. The product connection preserves each link
+cotangent summand. Reverse the selected96 factors separately in the
+rough-derivative budget of each eta_e, and apply the single global
+Hessian bound-24 to their combined form. No derivative budget is
+shared between different form components.
+
+The union of balanced patterns causes no hidden error. Two different
+patterns have distance2 on at least one face, so their neighborhoods
+of radius1/4 have disjoint closures. A component supported in their
+union splits into pieces on those separated neighborhoods. The
+rough-derivative energies add, and each piece has its own FIXED
+frame from(5). A smooth partition can be constant on these supports;
+its derivatives are outside the support and contribute zero. Form
+closure extends the estimate to the Lipschitz cutoffs used next.
+No configuration-dependent frame is differentiated.
+
+4. KEEP THE NONCOMMUTING MATRIX CUTOFF TERM
+For nonnegative scalar multipliers h_e and an exact eigenform, the
+identity proved in LowStateForceTails.txt reads
+
+ Q1(h omega)=lambda||h omega||^2
+  +E_mu sum_e |d h_e|^2|omega_e|^2
+  -(beta/2)E_mu sum_(e!=f)(h_e-h_f)^2
+                         Re<omega_e,Hess_ef S omega_f>. (10)
+
+The last sum is ordered. Each link has18 cofacial neighbors; each
+mixed block has norm<=1. It cannot be omitted when different form
+components select different patches.
+
+Normalize ||omega||=1. Let M(r) be the supremum of
+E sum_e 1_{rho_(b(e))<=r}|omega_e|^2 over FIXED assignments b. For a
+common nonnegative profile chi, let M_chi be the corresponding
+supremum with chi(rho_(b(e)))^2. These suprema are maxima over finite
+sets; M(r)<=1. They are outside the integral, not an adaptive union.
+
+Using (h_e-h_f)^2<=h_e^2+h_f^2 and
+2|omega_e||omega_f|<=|omega_e|^2+|omega_f|^2 bounds the absolute
+matrix error in(10) by18beta M_chi. For the cross term involving
+h_f^2|omega_e|^2, enumerate the18 neighbors f_j(e); each composition
+b(f_j(e)) is another allowed fixed assignment. This is why the
+supremum closes without a volume or catalog factor.
+
+Take chi=1 up to r, decreasing linearly to0 at r+h, where
+0<=r<r+h<=1/4. The holonomy map and the distance function(2) are
+2-Lipschitz, so |d chi(rho_B)|^2<=4/h^2. Apply(9) to h omega,
+then(10) to an assignment attaining M_chi. Since lambda<=2,
+
+                 33beta M_chi <= (4/h^2) M(r+h).
+
+Since M(r)<=M_chi,
+
+                 M(r)<=4/(33beta h^2) M(r+h).          (11)
+
+The margin33 is51 minus the actual matrix cost18. Taking
+h=sqrt(8/(33beta)) makes the factor1/2. Iterate from r=1/8 for
+n=floor((1/8)/h)=floor(sqrt(33beta/512)) steps. The last radius is
+at most1/4 and its weight at most1. This proves(3), including the
+trivial n=0 case. All estimates hold for the actual Wilson measure.
+
+5. A CONCRETE FIXED PATCH AND THE PREVIOUS RESPONSE FAMILY
+On an even rectangular torus with sides at least4, take32 pair bases
+
+       x+u e_0+v e_2+w e_3, u in{0,1}, v,w in{0,1,2,3},
+
+read periodically, and pair their outgoing directions0 and1.
+They are distinct even on the4^4 lattice. The central link field
+z_(y,mu)=(-1)^[y_mu sum_(nu!=mu)y_nu] has face signs
+sigma_(mu,nu)(y)=(-1)^(y_mu+y_nu). Around any link, the two faces in
+each transverse plane have opposite signs. It supplies a balanced
+pattern, so the patch's catalog is nonempty. Coordinate permutations
+and translations supply analogous patches at any location.
+
+ProjectiveStarFiberGap.txt changes two links e,f of this field by
+exp(-k_axis t). They share no plaquette. Every plaquette therefore
+stays within chord distance at most|t| of its original central sign.
+For the entire gauge orbit of that family, rho_B<=|t|. At
+t=beta^(-3/4), beta>=16, it lies inside the inner radius1/8 in(3).
+The estimate concerns a neighborhood, not the zero-measure family
+alone, and leaves all exterior links outside P_B unrestricted.
+
+Let P be a common SU2 star conditional expectation and O a bounded
+observable, |O|<=1, independent of an exterior probe link l. Its
+outside derivative is exactly
+
+                   d_l(P O)=-beta Cov_orbit(O,d_l S).
+
+The Wilson force satisfies |d_l S|<=6, hence Cauchy--Schwarz gives
+|d_l(P O)|<=6beta uniformly, with all three derivative components
+included. For ANY such responses R_e assigned to one-form component
+indices, (3) consequently gives the actual weighted cost
+
+ E_nu_omega[1_{rho_(b(e))<=1/8}|R_e|^2]
+                   <=36beta^2 2^(-floor(sqrt(33beta/512))). (12)
+
+This tends to zero at large beta, uniformly in volume and fixed
+assignment. At beta65536 the right side is exactly9/2^30<8.4e-9.
+At beta1048576 it is9/2^217<2^(-213). At beta4096 it is9216 and
+is not useful; no uniformly small intermediate-coupling claim is made.
+
+Thus the previously divergent POINTWISE response cannot by itself
+defeat an integrated low-state estimate on this balanced central
+neighborhood. Gauge averaging of the response also obeys(12), by
+Jensen and the same uniform force bound. This does not assert a
+bound on its uncontrolled complement.
+
+6. EXCISING THIS REGION WITH THE ACTUAL CUTOFF ERROR PAID
+For a fixed assignment let zeta_e be0 when rho_(b(e))<=1/16,
+increase linearly to1 at rho_(b(e))=1/8, and be1 thereafter. Then
+
+ ||zeta omega||^2 >=1-d_beta,
+ E sum_e |d zeta_e|^2|omega_e|^2<=1024 d_beta,
+ Q1(zeta omega)<=lambda||zeta omega||^2
+                                  +(1024+18beta)d_beta. (13)
+
+The derivative coefficient is(2/(1/8-1/16))^2=1024. For the matrix
+term use (zeta_e-zeta_f)^2<=1_{rho_(b(e))<1/8}
++1_{rho_(b(f))<1/8}; the fixed-neighbor assignments in section4
+allow the same18beta bound. The exterior covariance is not assumed
+small during this localization step.
+
+If a separate complementary estimate Q1(eta)>=a_beta||eta||^2 were
+proved for forms with each component supported where its assigned
+rho is at least1/16, then, for d_beta<1, (13) would imply
+
+             lambda>=a_beta-(1024+18beta)d_beta/(1-d_beta).
+
+That complementary estimate is UNPROVED. Small force does not imply
+central plaquettes, and central plaquettes do not imply the balance
+condition on the selected links. Nonflat Abelian stationary minima
+and the near-flat collective sector remain outside this theorem.
+
+7. SCOPE AND VERIFICATION
+The previous turn was progress. This turn supplies a fixed-radius,
+gauge-invariant, component-weighted exclusion of a genuine class of
+small-force regions and pays the particular preceding response cost.
+It does not produce a global spectral lower bound, extend the0.32203
+auxiliary coupling window, or prove physical heat decay. The physical
+construction remains granted. The stretched exponential error still
+requires comparison with any claimed cutoff-dependent physical rate.
+
+scripts/probe_yang_mills_balanced_center.py independently checks the
+mixed Hessian identity with quaternion second jets, the patch geometry,
+different balanced sign patterns, arbitrary exterior fields, gauge
+copies, the matrix multiplication cost, and exact iteration constants.
+No eigenstate is sampled or numerically postulated. No Lean theorem
+or physical mass is inferred from the finite checks.
+
+Follow-up: NoncentralStationaryExclusion.txt constructs an exact
+force-zero stationary path leaving the central region, then controls
+it using a mean-staple criterion and a normalized orientation
+partition. It proves a state-weighted tail for J-pair patches,
+including a quantified exp(-a beta) rate when J grows as sqrt(beta).
+That growing-patch event differs from the fixed-radius event here.
+The stable positive-mean flux minimum and global gap remain open.

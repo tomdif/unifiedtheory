@@ -1,0 +1,123 @@
+19 November 2026. A sharp conditional two-link relaxation bound for
+the four-dimensional SU(2) Wilson measure at arbitrary bare coupling.
+
+Freeze everything except two positive links in one common plaquette
+on an ordinary torus without face identifications, or inside the
+pinned box. All other faces meeting a selected link contribute a
+linear field on that quaternion. By separate orthogonal changes of
+the two quaternion coordinates (including inversion if required), the
+conditional probability relative to independent Haar on S^3 x S^3 is
+
+             proportional to exp(H.q + K.d + b q.d).               (1)
+
+The vectors H,K can be arbitrary in the result below. Let p_q and
+p_d be conditional averaging projections that redraw q and d,
+respectively. There is an absolute c>0 such that for every b>=0,
+
+  (I-p_q)+(I-p_d) >= c/(1+b) (I-p_{q,d})                         (2)
+
+as quadratic forms on the original lattice law. Here p_{q,d} is
+the exact joint conditional average. The constant has no dependence
+on the pins, volume, mesh or other couplings producing H,K. In
+particular the correlated pair constructed in the earlier box
+counterexample can cost order b, and no pair costs exponentially
+in b. This is a weak-coupling estimate without Gaussian expansion.
+
+1. A geometry-dependent Poincare bound on the quaternion marginal
+
+Let Z(h)=int exp(h q_1) dHaar(q). The function log Z(sqrt(s)) is
+concave for s>=0. Indeed Z(sqrt(s))=sum_{j>=0}(s/4)^j/[j!(j+1)!]
+by the S^3 even moments. Its logarithmic derivative with respect
+to s equals (1/4) E_s[1/(j+2)] in the probability proportional
+to the summands. Differentiation with respect to log(s) gives
+(1/4) Cov_s(j,1/(j+2))<=0; continuity covers zero.
+
+Choose a two-plane containing H,K (extend their span if necessary).
+Write q=(x,sqrt(1-|x|^2) u) with x in the unit disk in that plane
+and u uniform on S^1. Under Haar the marginal on the disk is uniform.
+After integrating d in (1), the disk density rho is proportional to
+
+     exp(H.x) Z(sqrt(b^2+|K|^2+2b K.x)).
+
+It is log concave. The conditional circle remains uniform. For ANY
+log concave disk density in this construction and any unit q0 in
+the chosen plane, the spherical marginal obeys
+
+        Var(f(q)) <= C E[ |q-q0| |grad_(S^3) f(q)|^2 ].           (3)
+
+Proof. Let x,y be independent with disk density rho, z=(1-t)x+ty,
+v=y-x, D=1-|z|^2, tau=t(1-t), l=sqrt(2(1-z.q0)).
+The density of z is at most 4 rho(z), uniformly in 0<t<1.
+Indeed the change of variable y=(z-(1-t)x)/t has Jacobian t^(-2).
+After division by rho(z), log concavity bounds its density integrand
+by rho(x)^t rho(y)^(1-t). Holder's inequality then gives the factor
+[t^(-t)(1-t)^(-(1-t))]^2 <=4 with the Jacobians included.
+
+The inverse of I-zz^T equals I+zz^T/D. Put
+  A=v^T(I-zz^T)^(-1)v.
+Since D=(1-t)(1-|x|^2)+t(1-|y|^2)+tau|v|^2, one has
+A<=|v|^2/D<=1/tau. Also
+  2 z.v=(1-|x|^2)-(1-|y|^2)+(2t-1)|v|^2,
+so |z.v|<=D/(2tau) and
+A<=D/tau+D/(4tau^2)<=2 l^2/tau^2 since D<=l^2.
+Taking the geometric mean gives A<=sqrt(2) l/tau^(3/2).
+
+For a differentiable disk function F, write F(y)-F(x) as the
+integral of grad F(z).v. By the metric Cauchy--Schwarz inequality,
+the last bound, the density comparison, and Minkowski's integral
+inequality in L^2(x,y),
+
+ sqrt(2 Var F) <= 2*2^(1/4) [int_0^1 [t(1-t)]^(-3/4) dt]
+                        [int l grad F^T(I-zz^T)grad F rho dz]^(1/2).
+
+The displayed one-dimensional integral is finite. Apply this to
+the circle average of f, using Jensen. For the within-circle
+variance use the usual S^1 Poincare inequality. The spherical
+gradient energy in these coordinates is the sum of
+grad_x f^T(I-xx^T)grad_x f and |partial_angle f|^2/(1-|x|^2).
+Since 1-|x|^2<=|q-q0|^2<=2|q-q0|, this proves (3). Smooth
+spherical tests have bounded derivatives on each compact interior
+disk and can be treated directly by the segment inequality; all
+sampled endpoints are interior almost surely.
+
+2. Return to the conditional two-link update
+
+Write Tf(q)=E[f(d)|q]. With h=|K+bq|, the conditional law of d
+is the axial Haar tilt of parameter h. Its total coordinate
+variance satisfies 1-|E[d|q]|^2 <= C/(1+h). For h>=1 use
+1-|Ed|^2<=2 E(1-cos theta); in its Haar radial density
+sin^2(theta) exp(-h(1-cos theta)), the numerator is <=C h^(-5/2)
+and the denominator >=c h^(-3/2), by the usual Gaussian upper
+bound on [0,pi] and lower bound on [0,1/sqrt(h)]. Bounded h is
+immediate. Differentiating the normalized conditional density and
+using Cauchy--Schwarz yields, for real or complex f,
+
+           |grad Tf(q)|^2 <= C b^2/(1+h) Var(f(d)|q).
+
+Choose q0=-K/|K| for K nonzero and any unit vector in the
+chosen plane otherwise. One has b |q-q0|<=2h: by the triangle
+inequality b |q-q0|<=h+||K|-b| and the second term is <=h.
+Thus (3) gives Var(Tf)<=Cb E Var(f|q).
+Total variance implies that the squared maximal correlation of
+the two conditional link readings is at most Cb/(1+Cb).
+For b>0 the derivative argument extends from bounded f by
+truncation (all conditional and marginal densities are positive
+and bounded at each fixed H,K,b). For b=0 the readings are
+independent. On the centered joint space the range of p_q consists
+of centered d functions, and conversely for p_d. The Gram operator
+of the sum map from their two ranges shows
+||p_q+p_d||<=1+sqrt(Cb/(1+Cb)). Therefore (2) holds fiberwise,
+since 1-sqrt(Cb/(1+Cb))>=1/[2(1+Cb)]. Conditional integration
+gives the lattice form (2).
+
+At H=K=0 the conditional expectation of a coordinate is m(b)q_i,
+where m(b) is the axial mean. The sum of q_i and d_i is an
+eigenfunction of the two-link generator with eigenvalue 1-m(b)
+<=C/(1+b). The ten-staple construction in
+FiniteWilsonBoxTestAtFixedPhysicalSide.txt realizes these fields
+in the Wilson specification, and continuity handles neighborhoods
+of that exterior. Thus the order in (2) is sharp for uniform pins.
+The same conditional lower bound tensorizes for arbitrarily many
+separated pairs with their exterior frozen, since their joint laws
+factor. It gives no lower bound yet on the rate of changing that
+exterior or on the gap of a whole box at fixed physical size.

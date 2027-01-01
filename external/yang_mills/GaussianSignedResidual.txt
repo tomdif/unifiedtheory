@@ -1,0 +1,170 @@
+SIGNED RESIDUAL CANCELLATION IN AN EXACT GAUSSIAN COMPARISON
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+This is a comparison calculation, NOT a Wilson low-eigenstate theorem.
+
+FOLLOW-UP: ConditionalResidualResummation.txt computes the full Gaussian
+conditional-source recurrence and bounds its accumulated deformation.
+The recurrence is not powers of the initial one-step ratio. Its
+Wilson counterpart has an exact semigroup representation but no
+proved volume-uniform accumulated deformation bound.
+
+WHY CHECK THIS
+FlatResidualTransmission.txt found a near-unit pointwise quadratic
+residual/action ratio at long wavelengths. Such a ratio does not fix
+the SIGN of the expectation required for coupling continuation. Here
+that distinction is calculated on every exact eigenstate of a Gaussian
+generator, including degenerate eigenspaces mixing polynomial degrees.
+The favorable result does not by itself imply a volume-uniform gap.
+
+1. EXACT SIGN LEMMA
+Let K be a real symmetric positive definite matrix, beta>0, and
+
+ mu_beta=N(0,(beta K)^(-1)),
+ A_G=-Delta+beta Kx.grad.
+
+Let F be any real normalized eigenfunction A_G F=lambda F, lambda>0.
+For a symmetric matrix H put R_G=-x^T H x/2, up to an arbitrary
+constant, and G=E[(grad F)(grad F)^T]. Then
+
+ [G,K]=0, tr G=lambda,
+ D_F(R_G):=E(R_G-E R_G)[|grad F|^2-lambda F^2]
+          =(1/beta)tr(H K^(-1)G).                     (1)
+
+In particular, if 0<=H<=qK in quadratic-form order, then
+
+ 0<=D_F(R_G)<=q lambda/beta.                          (2)
+
+No commutation of H and K is required.
+
+Proof. Work in an orthonormal K eigenbasis with eigenvalues eta_i>0.
+The commutator gives
+
+ A_G(partial_i F)=(lambda-beta eta_i)partial_i F,
+ A_G(partial_i partial_j F)
+       =[lambda-beta(eta_i+eta_j)]partial_i partial_j F.
+
+The generator is self-adjoint in Gaussian L2. Distinct eigenspaces
+are orthogonal, so G_ij=0 if eta_i!=eta_j and
+E[F partial_i partial_j F]=0 for all i,j. Derivatives with a negative
+putative eigenvalue must vanish. The Gaussian eigenfunctions are
+finite linear combinations of tensor Hermite polynomials, so these
+derivatives and integrations lie in their operator/form domains.
+
+Since A_G(F^2)=2lambda F^2-2|grad F|^2, integration by parts gives
+
+ D_F(R_G)=-E[F grad R_G.grad F]=E[F (Hx).grad F].
+
+Gaussian integration by parts in coordinate i now yields
+
+ E[x_i F partial_j F]
+   =[G_ij+E(F partial_i partial_j F)]/(beta eta_i)
+   =G_ij/(beta eta_i).
+
+This proves (1). Because G commutes with K, K^(-1)G is positive
+semidefinite. Taking its trace against 0<=H<=qK proves (2).
+The proof applies to an arbitrary vector in a degenerate eigenspace;
+it does not assume a single Hermite monomial or a fixed total degree.
+
+The elementary Hermite derivative identity used in the diagnostic
+is recorded in DLMF18.9.E27; its weighted counterpart is18.9.E28:
+https://dlmf.nist.gov/18.9.E27
+https://dlmf.nist.gov/18.9.E28
+These references support the Gaussian polynomial identities only.
+
+2. THE MATCHING LOCAL CONDITIONAL FLOW
+Suppose additionally every diagonal K_ii=d>0. Write
+V_G=-x^T K x/2 and epsilon_i=x_i-E[x_i|x_(not i)]=(Kx)_i/d.
+The conditional source and a Poisson solution are
+
+ V_G-P_i V_G=-(d/2)[epsilon_i^2-1/(beta d)],
+ a_i=-[epsilon_i^2-1/(beta d)]/(4beta),
+ A_i a_i=V_G-P_i V_G.
+
+Using the same factor 1/4 as the Wilson local field gives
+
+ u_i=(1/4)partial_i a_i=-(Kx)_i/(8beta d),
+ S(u)=-K/(8beta d)<=0.
+
+Its residual, defined by -div_mu u=V_G-R_G, is
+
+ R_G=-x^T H x/2-tr K/(8beta d),
+ H=K-K^2/(4d).                                       (3)
+
+If K<=4d I, then 0<=H<=K, so (2) shows its signed contribution
+is favorable on EVERY exact Gaussian eigenstate. More precisely,
+
+ D_F(R_G)=lambda/beta-tr(KG)/(4beta d),
+ -2E S(u)(dF,dF)=tr(KG)/(4beta d).
+
+Their sum is lambda/beta, exactly the derivative of the Gaussian
+eigenvalue lambda=beta sum_i n_i eta_i. A near-unit residual/action
+ratio is therefore compatible with a helpful signed residual.
+For d=6 the matrix H=K-K^2/24 has the same form as the large-beta
+flat quadratic Wilson residual, but this does not identify the two
+measures or their eigenfunctions.
+
+3. WHY THIS FAVORABLE SIGN DOES NOT PROVE A MASS GAP
+Take K to be the scalar three-dimensional Dirichlet lattice Laplacian
+on {1,...,N}^3, with K_ii=6. It has
+
+ eta_min=12sin^2[pi/(2(N+1))], 0<K<12I.
+
+Its exact Gaussian gap is alpha_N=beta eta_min, which tends to zero
+as N grows at every fixed beta>0. On the first linear eigenfunction,
+
+ D_F(R_G)=eta_min(1-eta_min/24)>0,
+ D_F(R_G)/(lambda/beta)=1-eta_min/24 ->1.
+
+Thus favorable signed residuals coexist with a vanishing volume gap.
+There is no volume-uniform positive starting gap here: the law at
+beta=0 is not normalizable, and the gap at every positive starting
+beta already tends to zero with N. This does not contradict the
+conditional continuation theorem, whose uniform positive anchor is
+an essential hypothesis. This Gaussian example is not a counterexample
+to a Wilson or physical Yang--Mills mass gap.
+
+4. WHAT TRANSFER TO WILSON WOULD REQUIRE
+The sign proof used the constant-coefficient derivative-lowering
+commutator and exact orthogonality E[F partial_i partial_j F]=0.
+In the interacting compact Wilson model, covariant differentiation
+couples to a configuration-dependent Hessian, curvature, and other
+links. The preceding orthogonality and commutation identities cannot
+simply be retained. Errors must be bounded in the actual Gibbs measure
+on actual exact low eigenstates, uniformly in volume. No such estimate
+has been established here.
+
+There is a concrete necessary condition that the Gaussian replacement
+also misses. For an actual normalized invariant Wilson eigenfunction,
+the product-S3 Weitzenbock identity and the mixed Ward estimate in
+InvariantOneFormLocalization.txt imply
+
+ beta E Hess V(dF,dF)
+   =E||nabla dF||^2+(2-lambda)lambda
+   >=(18/7-lambda)lambda.                            (4)
+
+Here E||nabla dF||^2>=4lambda/7 uses invariance. If 0<lambda<=2,
+the right side is at least 4lambda/7>0. In contrast, the strictly
+flat Taylor Hessian is -K<=0. Thus replacing the state-weighted
+Wilson Hessian everywhere by its flat value is incompatible with a
+hypothetical exact low state. This does not show that such states
+are impossible or that they live far from flat configurations: it
+identifies an interacting, state-weighted contribution that must be
+retained. Its required average is only of order 1/beta after division
+by E|dF|^2, so mere proximity to flat fields does not exclude it.
+
+Nor can the globally nonpositive Gaussian Hessian be imported to a
+nonconstant scalar Poisson solution on a compact connected manifold:
+Hess a<=0 would give Delta a<=0, whose integral is zero, forcing
+Delta a=0 and then a constant. The actual conditional Wilson Hessian
+necessarily has both regimes; UniformLocalTransportStrain.txt instead
+proves the valid global upper bound S(u)<=16I.
+
+The comparison leaves the signed low-Wilson-state estimate OPEN.
+It shows why failure of a fixed pointwise attenuation margin is not
+enough to rule out a sign-sensitive method. It supplies neither the
+needed interacting error bound nor a physical continuum rate.
+
+Diagnostic: scripts/probe_yang_mills_gaussian_signed_residual.py.
+Tensor Gauss--Hermite quadrature checks mixed exact eigenspaces,
+noncommuting H, and the full local-flow identity. The volume sequence
+uses the exact Dirichlet eigenvalue formula, not a Wilson simulation.

@@ -1,0 +1,14 @@
+import UnifiedTheory.Audit.WilsonSlabRegeneration
+
+#print axioms UnifiedTheory.Audit.WilsonSlabRegeneration.endpoint_sum
+#print axioms UnifiedTheory.Audit.WilsonSlabRegeneration.endpoint_variance
+#print axioms UnifiedTheory.Audit.WilsonSlabRegeneration.label_moment
+#print axioms UnifiedTheory.Audit.WilsonSlabRegeneration.trace_error
+#print axioms UnifiedTheory.Audit.WilsonSlabRegeneration.partner_bound
+#print axioms UnifiedTheory.Audit.WilsonSlabRegeneration.two_factors
+#print axioms UnifiedTheory.Audit.WilsonSlabRegeneration.trace_interpolation
+#print axioms UnifiedTheory.Audit.WilsonSlabRegeneration.one_slab_scale
+#print axioms UnifiedTheory.Audit.WilsonSlabRegeneration.collision_charge
+#print axioms UnifiedTheory.Audit.WilsonSlabRegeneration.conditional_triangle
+#print axioms UnifiedTheory.Audit.WilsonSlabRegeneration.two_marginals
+#print axioms UnifiedTheory.Audit.WilsonSlabRegeneration.tv_normalize

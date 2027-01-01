@@ -1,0 +1,217 @@
+Static Wilson susceptibility from staggered Haar variations
+19 November 2026. Original homogeneous four-dimensional SU(2) Wilson law.
+
+1. A bound with only local differential costs
+
+Use the infinite stationary Wilson path at finite spatial volume, with
+Perron-normalized transfer M=exp(-aH) on gauge-invariant cut functions,
+cut law pi=h^2 dHaar, unit-quaternion round metric, and density
+proportional locally to exp(-b S), S=sum_p(1-Re U_p). The torus has
+nondegenerate faces. Let xi be a smooth equivariant spatial vector field
+on a single spatial cut. Its pi-weighted divergence adjoint
+
+       A=div_pi^* xi=-div xi-2 d(log h)[xi]
+
+is a genuine centered singlet of the original cut. In particular,
+xi=grad g gives the positive weighted cut Laplacian A=L_pi g.
+Define chi(A)=sum_(j in Z) <A,M^|j| A>_pi. Then
+
+ chi(A) = <A,coth(aH/2)A>_pi
+        <= E_pi[||nabla xi||_HS^2+(2+20b)|xi|^2].                 (1)
+
+The inverse and coth are on the vacuum complement. Constants do not
+depend on volume or on the number of nonzero link components. Complex
+fields follow by applying the real bound to their real and imaginary
+components. This is the static susceptibility
+of the original unmarked transfer applied to the cut function A.
+
+For the proof, at time t let T_t=-div xi(X_t)+b d_t S[xi(X_t)].
+Only the spatial faces at t and the neighboring temporal faces enter
+d_t S. Condition on all path variables other than the spatial links
+in that cut, retaining temporal links, and integrate by parts on the
+product of spheres. For every smooth test F on the path,
+
+                    E[T_t F]=E[d_t F[xi(X_t)]].
+
+In particular E[T_t|X_t]=A(X_t); the pairing with any function of
+another spatial cut is zero. The T's are orthogonal at lags >=2
+because T_(t+j) then omits every varied link. These identities hold
+for the actual path including both full temporal staples and the full
+spatial action at the middle cut. Conditional density normalization
+has no derivative in this computation.
+
+For a centered real cut test f, apply Cauchy--Schwarz to the two
+staggered sums L^(-1/2)sum_(t=1)^L (-1)^t T_t and the corresponding
+sum of f(X_t). Their cross pairing is exactly <A,f>. As L grows their
+squared norms tend respectively to C0-2C1 and <f,B f>, where
+
+ C0=E T_0^2,   C1=E T_0 T_1,
+ B=(I-M)(I+M)^(-1).
+
+The second assertion follows by the transfer spectral theorem and the
+geometric series. At fixed finite cutoff the strictly positive compact
+transfer has centered spectral radius less than one. Duality in f gives
+
+                   chi(A) <= C0-2C1.                              (2)
+
+Thus the zero-frequency susceptibility of the cut source is bounded
+by a three-cut, alternating-frequency contact measurement of its
+original Haar variation. Replacing T_t by its cut projection before
+forming the two contact moments would change the right-hand side.
+
+For C0 use weighted integration by parts on the spatial-cut product
+of spheres conditional on the rest. The integrated one-form identity
+is ||div^*_rho xi||^2+||d(xi^flat)||^2
+=E_rho[||nabla xi||^2+(Ric+b Hess_tt S)(xi,xi)], where
+rho is this conditional law. This follows by commuting two covariant
+derivatives in the integrated square. Ric=2I. Each spatial face
+contributes at most (sum_(e in p)|xi_e|)^2 to Hess_tt S(xi,xi):
+differentiate its quaternion word twice along product geodesics and
+bound each term by the two tangent lengths. Each spatial edge occurs
+in four spatial faces, contributing at most 16 sum_e|xi_e|^2. Two
+temporal faces per edge give at most 2 sum_e|xi_e|^2 since only one
+of their spatial links is on this cut. Hence
+
+       C0 <= E_pi[||nabla xi||^2+(2+18b)|xi|^2].
+
+One integration by parts gives C1=b E Hess_(0,1)S(xi(X0),xi(X1)).
+Indeed the divergence at time 1 and xi(X1) are constant in the varied
+time-0 links. Only the one temporal face joining each corresponding
+pair of spatial edges contributes. Its mixed derivative is bounded by
+|xi_e(X0)||xi_e(X1)| even with arbitrary temporal transports. By
+stationarity and Cauchy--Schwarz |C1|<=b E_pi|xi|^2. This proves (1).
+The absolute bound needs no sign assumption on a mixed temporal face.
+
+Equivalently any actually normalized low-band f with H<=E satisfies
+
+ |E_pi df[xi]|^2 <= tanh(aE/2) E_pi[||nabla xi||^2+(2+20b)|xi|^2]
+                       ||f||_pi^2.                                (3)
+
+This follows from (2) by the same staggered pairing. Smooth cut tests
+suffice; positive transfer eigenvectors at finite cutoff are smooth.
+
+2. Raw scalar plaquettes at arbitrary spatial momentum
+
+On the aligned weak-coupling schedules with the stationary bound
+E_pi b(1-Re U_p)<=C (RectangularWilsonCoversAndPerronSources.txt),
+let g=sum_p u_p(1-Re U_p) over spatial plaquettes with arbitrary
+real or complex coefficients. Each first derivative at e has norm
+|Im U_p|<=sqrt(2(1-Re U_p)), and each second derivative is bounded
+by a fixed constant. At each edge or edge pair at most a bounded number
+of these four-link terms contribute. Consequently
+
+   E_pi ||grad g||^2 <= C/b sum_p |u_p|^2,
+   E_pi ||Hess g||^2 <= C sum_p |u_p|^2,
+   chi(L_pi g) <= C sum_p |u_p|^2.                               (4)
+
+All spatial translates, including an all-plus zero-momentum sum, may
+be used. This estimates the susceptibility of the divergence of the
+plaquette gradient. The susceptibility of the price sum g itself
+would require separate control. Individual plaquette divergences
+are nonzero since <L_pi g,g>=||dg||_pi^2>0 for nonconstant g.
+
+3. A normalized full-volume example at exactly zero spatial momentum
+
+Let B be the unnormalized cubic magnetic pseudoscalar sum in
+FineZeroMomentumWilsonMagneticPseudoscalar.txt on its stated aligned
+even tori, and V the spatial site count. Sections 3 and 4 there prove
+||B||^2<=CV and E_pi||grad B||^2>=cbV. The second estimate is the
+sum of the positive-density, nonzero single-link variations tested
+there with a fixed transverse curl. Define the second cut source
+
+                             G=L_pi B/b.
+
+It has the same physical spatial symmetry as B since the stationary
+cut density is invariant and the product metric respects the cubic
+group. Then <B,G>=E_pi||grad B||^2/b>=cV gives ||G||^2>=c'V.
+The matching upper susceptibility follows from the fixed stencil.
+There are O(V) nonzero first link derivatives and O(V) nonzero Hessian
+blocks of B, since the two edges in each such block must occur together
+in at least one translate of that stencil. Each b^(-1/2) first
+derivative and each b^(-1) second derivative has bounded L^2 norm:
+the clovers are finite sums of sqrt(b) Im U_p with bounded fixed
+moments, differentiation of a clover costs O(sqrt(b)), and all
+unscaled derivatives of the finitely many short transport factors
+are bounded. Round-sphere frame correction in a repeated-link
+Hessian block adds only a bounded coefficient times a first derivative.
+Thus E_pi||grad B||^2<=CbV and E_pi||Hess B||^2<=Cb^2V. Formula (1)
+gives
+
+         cV <= ||G||^2 <= chi(G) <= CV.                            (5)
+
+In physical units coth(aE/2)>=2/(aE). For u=G/||G|| and t>0,
+
+   <u,H^(-1)u> <= Ca,     ||1_(0,E](H)u||^2 <= CaE,
+   <u,exp(-tH)u> <= Ca/(e t).                                    (6)
+
+These statements keep the actual cut normalization even on the
+extensive zero-momentum sum. The heat bound uses E exp(-tE)<=1/(e t).
+They concern a particular source accessible as the middle-cut
+projection of a three-cut Wilson score; they do not assert that its
+representation as a single-cut multiplication function is local.
+
+4. A bounded primitive in the parity-even, zero-momentum scalar sector
+
+There is also a normalized even scalar on ONE copy of the same Wilson
+law. Write Y=B/sqrt(V). Then E Y^2<=C, E||grad Y||^2>=cb, and
+||L_pi Y||<=Cb by (5). In addition E||grad Y||^4<=Cb^2: each of the
+O(V) unscaled first link derivatives of B has fourth moment <=Cb^2
+by the fixed-stencil bounds above, and the square of their average
+is bounded by the average of their squares. Also
+E||Hess Y||^2<=Cb^2.
+
+To keep the variation visible after passing to an even function,
+write psi_eps(y)=max(-eps,min(y,eps)). The cut integration by parts
+and the Sobolev chain rule give
+
+  E[1_(|Y|<eps) ||grad Y||^2]
+     = <psi_eps(Y), L_pi Y> <= C eps b.
+
+One may also smooth the clip and pass to the limit; gradients on
+any level set of positive measure vanish almost everywhere there.
+At the other end Cauchy--Schwarz and P(|Y|>K)<=C/K^2 give
+E[1_(|Y|>K)||grad Y||^2]<=Cb/K. Choose fixed small eps and large K
+so that the middle interval eps<=|Y|<=K retains derivative energy
+at least cb/2. There exists a fixed bounded smooth even function phi
+with phi'(y)=sign(y) there and both derivatives uniformly bounded:
+smooth the sign to zero inside |y|<eps and outside |y|>K, keeping
+it unchanged on the closed middle interval, and integrate the
+resulting odd smooth cutoff. Then
+
+     E||grad phi(Y)||^2>=c'b,      E||Hess phi(Y)||^2<=Cb^2.
+
+For the Hessian use its exact two terms phi''(Y) grad Y tensor grad Y
+and phi'(Y) Hess Y, together with the fourth-moment estimate. For
+
+                             U=L_pi phi(Y)/b
+
+equation (1) gives chi(U)<=C. Integration by parts gives
+<phi(Y),U>=E||grad phi(Y)||^2/b>=c'; boundedness of the primitive
+forces ||U||>=c''. All constants are independent of cutoff and
+volume on the stated schedules. As a function of the full spatial
+sum, phi(Y) is invariant under every spatial translation and under
+all signed cubic permutations. U retains those symmetries and is
+centered. Thus (6) holds as stated with u=U/||U|| in the actual
+parity-even zero-momentum scalar sector. The construction is a
+nonlinear function of a global spatial sum before applying the
+weighted Laplacian. It does not yield the local plaquette energy
+density or a nonzero lower bound for positive-physical-time heat.
+
+5. What is still needed at physical time
+
+Every smooth centered source at fixed cutoff is a weighted divergence:
+solve L_pi g=f on the compact cut, with pi smooth and strictly positive.
+Gauge averaging permits g to be chosen invariant for invariant f.
+The cost in (1) depends on the solution. Applied to a normalized
+source u, a bound of order 1/a on the right of (1) gives a bounded
+physical inverse-energy moment. A bound with the same constant on
+a dense centered linear space would give an operator norm bound on
+H^(-1) in the limit, provided the matched phase and source limits are
+available. Estimate (5) instead gives that this particular normalized
+raw source has vanishing positive physical heat. For its normalized
+state after heat time s, (6) gives an inverse-energy moment at most
+Ca/<u,exp(-2sH)u>. A positive lower bound of order a on that
+denominator would keep this particular inverse moment bounded at s.
+No such lower bound has been proved here, and one finite inverse moment
+for one state still allows support arbitrarily close to zero.
+A cutoff-independent decay rate for a calibrated total class remains open.

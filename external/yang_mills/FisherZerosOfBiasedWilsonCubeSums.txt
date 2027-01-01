@@ -1,0 +1,126 @@
+Fisher zeros of biased sums over the sixteen Wilson cubes
+18 November 2026
+
+1. Two raw priors and three reduced priors
+
+Z_n(z) is the original homogeneous SU(2) Wilson partition on an n^4
+torus at complex coupling z, with probability Haar. Put A=Z_n^16,
+D=Z_(2n), S_j=A+jD, and B=(A-D)/(A+D), removing common zeros when
+forming ratios. All S_j are positive on the entire real axis for j>0.
+The finite-regulator input is section 1 of
+ComplexCouplingContinuationOfTheWilsonCubeProbability.txt:
+
+   B(z)=96 n^3 (z/4)^(4n)+O_n(z^(4n+1)),             n>=5.        (1)
+
+First suppose S_1 and S_2 have no zeros on a simply connected domain
+containing 0. Put q=2^(1/16). Choose the holomorphic sixteenth root
+in f=Z_n/S_1^(1/16) positive at zero, so f(0)=q^(-1). Then
+
+   2 f^16-1=B,           S_2/S_1=2-f^16.
+
+In particular f omits +q and -q. The function m=(1+f/q)/2 maps
+into the sphere minus 0,1,infinity, with
+
+   m_0=(1+q^(-2))/2,    B=b(m)=2[q(2m-1)]^16-1.                 (2)
+
+This uses only two nonvanishing positive-prior partition sums. A common
+zero of A and D is already a zero of both raw sums.
+
+For an alternative insensitive to ALL common factors, let R=A/D as a
+meromorphic function into the Riemann sphere, with its local common
+orders cancelled. Suppose it omits -1,-2,-3 on the domain. Set
+
+   m=(R+1)/[2(R+2)],     m_0=1/3,     B=b(m)=3-1/m.              (3)
+
+This m again omits 0,1,infinity. The three exceptional values of R
+map respectively to 0,infinity,1. An attained R=-j represents a
+genuine zero of the bias-j pencil after dividing out the common local
+factor. Equations (2) and (3) provide separate sufficient hypotheses.
+Any three distinct negative odds give an analogous Mobius map.
+
+2. An actual nonreal zero inside the disk of radius four
+
+Let U map the unit disk universally onto the sphere minus 0,1,infinity,
+normalized by U(0)=m_0. The modular lambda covering and the lifting
+property give m=U(g) with g holomorphic, |g|<1 and g(0)=0. The two
+models differ only in their functions b and their base points. Write
+C_*=|b'(m_0) U'(0)|, a finite positive constant independent of n.
+If the domain has conformal radius R_0 at zero, pull g back to the
+unit disk by the conformal map with derivative R_0. By (1) the pullback
+has its first nonzero coefficient at degree 4n. Schwarz's lemma
+with multiplicity bounds that coefficient by one, hence
+
+                96 n^3 (R_0/4)^(4n) <= C_*.                       (4)
+
+For completeness the derivative constant can be bounded explicitly.
+Write K(m)=integral_0^(pi/2) (1-m sin^2(t))^(-1/2) dt using the
+PARAMETER m, and h(m)=K(1-m)/K(m). The standard real inverse of the
+modular lambda function is tau=i h(m), 0<m<1. Its derivative has
+modulus pi/[4m(1-m)K(m)^2], by Legendre's relation (equivalently
+the hypergeometric Wronskian). A disk-to-upper-half-plane map sending
+0 to i h(m_0) has derivative modulus 2h(m_0) there. Thus
+
+   |U'(0)|=8m_0(1-m_0)K(m_0)K(1-m_0)/pi.
+
+The integral gives K(m)<=pi/[2sqrt(1-m)]. In (2), b'(m_0)=64 q^(-14)
+and C_*<=128 pi q^(-14) sqrt(m_0(1-m_0))<=64 pi. In (3),
+b'(m_0)=9 and C_*<=18 pi sqrt(2/9)<9 pi. Both constants are far
+below 96 n^3 for every n>=5. The universal covering theorem is also
+given by C. McMullen, Riemann Surfaces, Theorem 2.9
+(https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf).
+For the elliptic identities see https://dlmf.nist.gov/19.7 and
+https://dlmf.nist.gov/23.15 .
+
+Consequently for EVERY n>=5 at least one of S_1,S_2 has an actual
+nonreal zero in |z|<4. Independently, at least one of -1,-2,-3
+is attained by the actual reduced contrast R at a nonreal point of
+that disk. More precisely the nearest such point in each alternative
+has modulus <=4 [C_*/(96 n^3)]^(1/(4n)), by applying (4) on disks
+approaching its distance from zero. These do not locate a zero near
+the positive real physical coupling. For any finite list of k distinct
+positive priors, each triple supplies a fixed derivative constant by
+the same Mobius argument. For all sufficiently large n at least k-2
+distinct reduced biases have a zero in |z|<4. Each attained odds
+value requires a distinct point; conjugate points have the same odds.
+
+3. At a fixed physical side
+
+Suppose either exclusion holds for every required n on the entire
+strip |Im z|<d. The map phi(z)=tanh(pi z/(4d)) takes that strip to
+the disk and sends 0 to 0. Schwarz with multiplicity gives for x>0
+
+   |g(x)|<=phi(x)^(4n)<=exp[-8n exp(-pi x/(2d))].               (5)
+
+On the real axis, 0<=B(x)<1 by the positive transfer. In either model
+m(x) lies in (0,1) and increases as a FUNCTION OF B. The physical
+lift along this interval is the branch tau=i h(m), so that
+|g(x)|=|h(m(x))-h(m_0)|/[h(m(x))+h(m_0)]. No monotonicity in bare
+coupling is required. Put b_*=tanh(8/1500) and take
+
+   m_*=(1+[(1+b_*)/2]^(1/16)/q)/2    in (2),
+   m_*=1/(3-b_*)                       in (3),
+   t_*=[h(m_0)-h(m_*)]/[h(m_0)+h(m_*)]>0.
+
+Because h is strictly decreasing, |g(x)|<=t_* implies B(x)<=b_*.
+In the ordered mesh and large-period limits let M be a uniform upper
+limsup of a exp(pi beta/(2d)). If M is finite, taking n=floor(s/a)
+and any fixed s>(M/8)log(1/t_*) yields the original cube seed, hence
+the conditional mass-gap result with the source and reconstruction
+assumptions of OnePhysicalCubePairAndTheWilsonMassGap.txt. The factors
+log(1/t_*)/8 lie in (1.00719969,1.00719971) for (2) and
+(1.01476643,1.01476646) for (3). They can be enclosed by eight
+arithmetic-geometric mean iterations using
+h(m)=AGM(1,sqrt(1-m))/AGM(1,sqrt(m)); at each step the geometric and
+arithmetic iterates bound the common limit. The exact formulas suffice.
+
+For a fixed channel with an initial neck only the exponent pi/(2d)
+persists, with a domain-dependent constant. Choose a simply connected
+subchannel containing the real strong anchor and the strip tail; take
+the branch in (2) positive on the anchor. On the strong interval B is
+O(exp(-c n)). Lift through the fixed inverse branch near m_0 there,
+which makes |g|=O(exp(-c n)) on that entire interval. The slit
+harmonic-measure computation in the complex-coupling note applies to
+this bounded g. Small |g| makes |B| small by its fixed analytic germ
+b(U(g)) at 0. This argument requires a zero-free access channel at
+the critical physical width. Neither the radius-four results nor the
+local source estimates establish that exclusion.

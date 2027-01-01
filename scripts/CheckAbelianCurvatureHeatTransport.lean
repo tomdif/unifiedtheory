@@ -1,0 +1,16 @@
+import UnifiedTheory.LayerA.AbelianCurvatureHeatTransport
+
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.Regular.nonneg
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.Regular.cont2
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.axialPotential_zero
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.axialPotential_hasDerivAt
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.axialPotential_unique
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.cell_error
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.mem_uIoc_dist
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.riemann_x
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.axialPotential_lipY
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.axialPotential_continuous
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.phase_error
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.norm_exp_I_sub_le
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.transport_eq_exp_sum
+#print axioms UnifiedTheory.LayerA.AbelianCurvatureHeatTransport.wilson_path_error

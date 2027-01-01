@@ -1,0 +1,296 @@
+Temporal color angles relative to the centered Wilson heat
+
+1. The normalized original transfer in each angular harmonic
+
+Work on the stationary original SU(2) Wilson cylinder at finite spatial
+volume, spatial period N≥3, lattice spacing a and coupling b≥1. Write
+K=w C w for the raw temporal-gauge transfer, λ for its Perron root,
+h>0 for its unit Haar-L² Perron vector, and π=h² dU. C is a positive
+product of central Wilson link convolutions. K commutes with all
+vertex gauges. Its Perron vector is gauge invariant by uniqueness.
+M acts on the physical cut space by f↦h^(-1) K(hf)/λ, and H=−log M/a.
+Any scalar normalization used in C divides out of K/λ. The time
+direction here is stationary. A matched finite-circle Gram with a
+second thermal index requires a separate argument.
+
+At a fixed spatial site o pick a based elementary spatial plaquette
+P, and let u=Im P/|Im P|. Its value at a central P can be set
+arbitrarily because this is a π-null set, by Haar absolute continuity and
+the presence of a link occurring only once in P. The unit vector u
+transforms by the adjoint rotation at o. Let T_0n be the genuine bare
+product of the n temporal links from (o,0) to (o,n) with orientation
+transporting the final frame back to the first. The scalar
+
+                 X_n = u_0 · Ad(T_0n) u_n ∈ [−1,1]                  (1)
+
+is gauge invariant. Its normalized plaquette axes are nonlinear Wilson
+observations. They introduce no inverse fluctuation into any norm
+estimate below since each axis has length exactly one almost surely.
+
+Use integer angular momentum j and Legendre polynomial L_j with
+L_j(1)=1. The addition formula gives real unit vectors Y_j(u) in the
+spin-j representation, satisfying Y_j(Ru)=D_j(R)Y_j(u) and
+Y_j(u)·Y_j(v)=L_j(u·v). One may take the orthonormal real degree-j
+spherical harmonics with their common evaluation-vector normalization.
+For f a real centered physical L²(π) source define J_j f=h f Y_j(u).
+This is an isometry into Haar-L² vector-valued cut functions. Its
+vectors transform in spin j at o and trivially at the other sites.
+J_0 f=h f. Restoring the genuine temporal gauge links gives
+
+ E[f(Xcut_0) f(Xcut_n) L_j(X_n)]
+             = ⟨J_j f,(K_j/λ)^n J_j f⟩ ≥ 0,                         (2)
+
+where K_j is K acting componentwise on that equivariant subspace.
+Indeed at one tick the measure for U,V and temporal gauges g contains
+h(U)w(U) C(U,g·V) w(V)h(V)/λ against the three Haar measures.
+Integrating after V↦g·V absorbs D_j(g_o) by equivariance. For n ticks
+make the successive changes by accumulated gauges at the intermediate
+cuts. The intermediate h factors in the stationary Markov law cancel.
+The operator is positive semidefinite because C is positive and the
+same w occurs on both sides. The same argument applies to complex f
+with its first occurrence conjugated. Here Xcut denotes a cut field,
+distinct from the relative angle coordinate X_n in (1).
+
+Put ρ_b=I_2(6b)/I_1(6b)<1. The single charged site gives
+
+                     ||K_j/λ|| ≤ ρ_b^(2j).                          (3)
+
+For fixed U,V and every other temporal gauge, g_o has a von Mises
+law with concentration κ≤6b from its six incident faces. Its spin-j
+Fourier matrix is a unitary times I_(2j+1)(κ)/I_1(κ), with zero
+coefficient at κ=0 for j>0. Log concavity of I_l(κ) in integer order
+bounds this ratio by (I_2(κ)/I_1(κ))^(2j). The latter base increases
+with κ because it is the mean real coordinate in the exponential tilt and
+its derivative is the coordinate variance. Integrating the remaining
+gauges thus bounds the charged kernel's matrix norm pointwise by
+ρ_b^(2j) times the scalar *gauge-projected* kernel. The latter has
+operator norm λ since it is the gauge projection of K and still has
+the Perron vector h. Taking pointwise vector norms and applying this
+positive scalar kernel proves (3), with no spatial-volume factor.
+The Fourier and log-concavity inputs are proved in section 1 of
+OriginalWilsonTemporalHolonomyAndChargedThreshold.txt. In particular
+−log ρ_b ≥ c/b uniformly for b≥1. No neutral gap enters this step.
+
+2. A relative angular law for the signed, heated insertion
+
+Write G_f(n)=⟨f,M^n f⟩. For nonzero f it is positive by injectivity.
+Consider the signed angle measure ν(B)=E[f(Xcut_0) f(Xcut_n)
+1_{X_n∈B}]/G_f(n). Its mass is one. For j≥1 let c_j be its L_j
+moment. Positivity in (2) and (3) give 0≤c_j≤A_n z^j, where
+
+             A_n=||f||²/G_f(n),             z=ρ_b^(2n).
+
+For every n≥1 this measure has a continuous density relative to the
+angle law dx/2 of two independent uniform S² axes. Explicitly
+
+  dν/(dx/2) = 1 + Σ_{j≥1}(2j+1)c_j L_j(x),
+  ||dν/(dx/2)−1||∞ ≤ A_n z(3−z)/(1−z)².                             (4)
+
+Indeed |L_j|≤1, so the series converges absolutely and uniformly.
+Orthogonality for dx/2 identifies all its moments with those of ν.
+Polynomial density on [−1,1] then identifies the finite measures.
+This argument keeps the signed product of the physical sources.
+For unbounded integrable angle tests, applying this same finite-density
+argument to |f| (centering is immaterial for the argument) also bounds
+the angle measure with absolute endpoint weight |f_0 f_n|. All stated
+integrals against L¹ angle weights therefore exist as path integrals.
+
+If ⟨f,Hf⟩≤E||f||², spectral Jensen gives A_n≤exp(anE). Thus (4)
+is a relative bound against G_f(n) for every such source, regardless
+of its bare preparation cost. In particular every Borel angular bin
+B obeys |ν(B)−|B|/2|≤|B| exp(anE) z(3−z)/(2(1−z)²). This also holds
+for shrinking or disconnected bins. On a weak-coupling trajectory
+b=O(log(1/a)), it tends to zero relative to |B|/2 uniformly over
+ALL n≥t_0/a for each fixed t_0>0 and finite E. To see uniformity,
+bound (1−z)^(-2) by its value at the first allowed n and use
+2|log ρ_b|−aE>0. The signed measure has a positive density once the
+error in (4) falls below one. The mass gap remains undetermined.
+
+A centered raw source F can be prepared by k ordinary ticks outside
+each end of the angular segment. Given the two inner cuts,
+independence of past and future from the intervening slab, together
+with reversibility, gives the insertions f=M^k F in (2) exactly.
+The denominator is the true G_F(2k+n). There is no inverse bare norm
+in (4) when the normalized f has controlled physical mean energy.
+Such control follows from two calibrated clocks if available. Write
+G_F(t)=⟨F,exp(−tH)F⟩ for physical t. For 0≤t_0<t_1≤2ak, convexity
+of log G_F gives
+
+       ⟨f,Hf⟩/||f||² ≤ log[G_F(t_0)/G_F(t_1)]/(t_1−t_0).
+
+This requires a uniform upper bound on that receipt on the trajectory
+of interest. It does not assume nontrivial continuum normalization of
+an arbitrary elementary plaquette.
+
+3. What remains after canceling the spatially invariant color tensor
+
+For the nonnegative angular weight 3x²=1+2L_2(x), put D_f(n)=
+3 E[f(Xcut_0) f(Xcut_n) X_n²]. Then the estimates give
+
+       0≤D_f(n)−G_f(n)≤2ρ_b^(4n)||f||².                            (5)
+
+There is also a comparison of late-time ratios. The positive spin-two
+Gram C_2(n) obeys C_2(n+k)≤ρ_b^(4k) C_2(n) by (3). The energy-tilted
+mean of H in f at clock an decreases with n, so Jensen gives
+G_f(n+k)≥exp(−akE)G_f(n). When ρ_b^4 exp(aE)≤1 and k≥1, it follows
+that D_f/G_f=1+2C_2/G_f is nonincreasing and
+
+  [G_f(n+k)/G_f(n)] / [1+2 exp(anE)ρ_b^(4n)]
+             ≤ D_f(n+k)/D_f(n) ≤ G_f(n+k)/G_f(n).                  (6)
+
+This controls the color error in the *relative* vacuum-subtracted
+signal. Section 6 of TwoTemporalFacesAndWilsonColorFrameRecovery.txt
+previously gave the conditional absolute estimate for an aligned
+bilinear and its square. Equations (4)–(6) use charged positivity and
+physical preparation to keep the actual late denominator.
+
+One could subtract the Haar mean of an angular weight w to discard
+the term G_f. For any integrable w with zero dx/2 mean, (4) gives
+
+ |E[f(Xcut_0)f(Xcut_n)w(X_n)]|
+       ≤ ||w||_(L¹(dx/2)) z(3−z)/(1−z)² ||f||².                    (7)
+
+The invariant physical component vanishes because J_j f for j>0
+has zero average under the independent vertex gauge at o, component
+by component. Its representative in the temporal-gauge Hilbert space
+is orthogonal to every invariant cut function. The gauge-invariant
+whole-slab reading still propagates an external spin through the
+empty slab. Its evolution is K_j. This is the reason it can decay
+fast for every input f, even though the mappings J_j are isometries.
+
+In particular suppose the signed angular reading with fixed integrable
+zero-mean w equals the ordinary heat autocorrelation of some physical
+vector g at every sufficiently large integer n (fixed regulator).
+By (7) and the spectral theorem, g has zero weight below physical
+energy −2 log(ρ_b)/a. Positive weight below a strictly smaller
+energy would contradict (7) as n grows. Such readings cannot represent
+a total physical family on a nonzero band below that threshold. For a
+weak-coupling trajectory this threshold diverges. The surviving unit
+coefficient in (4) carries the full centered scalar heat. A strict
+relative bound on that coefficient at fixed positive physical clocks
+is still missing.
+
+4. Reading every temporal transport in observable spatial frames
+
+At each of M_s chosen spatial sites, Gram–Schmidt the imaginary
+parts of its based, positively oriented 12 and 13 plaquettes and
+complete by their oriented cross product to an SO(3) frame O_x.
+The two axes are nonzero and noncollinear almost surely. Each
+plaquette has a link absent from the other, and with the other links
+fixed the joint law of those two links has positive Haar density.
+The exceptional sets for the resulting two quaternion holonomies
+are product-Haar null. This argument also holds on the original
+periodic path. These frames transform at their own vertex by left
+rotation and are invariant under the global electric-center flips.
+
+The complete relative reading is the collection
+
+            R_x=O_(x,0)^(-1) Ad(T_(x,0n)) O_(x,n) ∈ SO(3).
+
+Put G_c=SO(3)^(M_s) with probability Haar ν_H. Denote by σ the
+signed law of this array with weight f_0 f_n/G_f(n). For the product
+irrep with integer spins l_x≥0 let D_l be its matrix representation
+and d_l=Π_x(2l_x+1). The Fourier matrix E_σ D_l(R) is positive
+semidefinite. Indeed, for each vector v, its quadratic form is the
+heat Gram of hf D_l(O)v divided by G_f(n), exactly as in (2).
+This endpoint vector has squared norm ||f||²||v||². On an even torus
+the even and odd spatial sublattices each contain no adjacent pair.
+Condition on all temporal links except those in the heavier sublattice
+for Σ l_x. The selected draws are independent in the fixed one-tick
+bridge, all other D factors are unitary, and (3)'s conditional bound
+gives the full charged transfer norm ≤ρ_b^(Σ l_x). On any periodic
+spatial graph of maximum degree six, a greedy proper seven-coloring
+gives instead ≤ρ_b^((2/7)Σ l_x), with the same proof. In these bounds
+divide all charged transfers by the same physical Perron root λ.
+
+Set z_*=ρ_b^n on an even torus, z_*=ρ_b^(2n/7) otherwise, and
+L(z)=Σ_{j≥1}(2j+1)² z^j = O(z) near zero. By matrix Fourier inversion,
+
+ ||dσ/dν_H−1||∞ ≤ [||f||²/G_f(n)] [(1+L(z_*))^(M_s)−1].         (8)
+
+Each nonconstant Fourier term costs at most d_l² times its operator
+norm. The sum is absolutely convergent at n≥1, and equality of matrix
+coefficients determines the original finite measure on the compact
+product. For every f of mean energy at most E the leading ratio is
+≤exp(anE). On a fixed physical spatial box one can take M_s=N³=O(a^-3).
+For n≥t*/a with fixed t*>0, (8) then tends to zero uniformly over all
+such n, if b=O(log(1/a)) and E stays bounded. Indeed M_s L(z_*) becomes
+small at the first clock, (1+L)^(M_s)−1≤2M_s L there and afterwards,
+and the charged exponent per tick dominates aE. A varying physical
+volume requires its own control of log M_s. For a measurable event B,
+its signed heat is ν_H(B)G_f(n) with relative error at most (8), even
+if it simultaneously constrains all the frames and is extremely rare.
+
+Thus Haar-centering a bounded test of this whole array removes its
+scalar term exactly. For fixed regulator its remaining absolute heat
+is at most ||f||²||w||_(L¹(ν_H))[(1+L(z_*))^(M_s)−1], from the same
+argument as (7). The test at each endpoint uses bare Wilson plaquettes
+and the line in between uses the original fluctuating temporal links.
+
+5. Matched periodic clocks and the second thermal index
+
+Let P now denote the integer number of ticks on the time circle. Use
+the full original periodic Wilson law, including its gauge integrals.
+Take a bounded real cut multiplication B_F centered in that law. Place
+its two copies d=n+2k ticks apart, with k uncharged ticks between each
+copy and the near end of the n-tick angular segment. Assume the remote
+arc r=P−d≥1. Write T=K_phys/λ and Z_P=Tr T^P. The true uncharged
+denominator is
+
+       G_P(d)=Tr[T^r B_F T^d B_F]/Z_P ≥ 0.
+
+At this one circle keep F and its centering fixed as d varies. Call
+its original thermal second moment V_P=Tr[T^P B_F²]/Z_P. The Fourier
+quadratic forms for the array still are nonnegative. For irrep l and
+vector v set J_(l,v) g=g D_l(O)v on the raw physical cut Hilbert space,
+and A=T^k B_F. The unnormalized Fourier quadratic form (before dividing
+by G_P(d)) is exactly
+
+       Tr[(A T^(r/2))* J_(l,v)* T_l^n J_(l,v) (A T^(r/2))]/Z_P.
+
+Here T_l=K_l/λ. The identity follows by time-ordering around the circle
+with the gauge projection on the opposite arc. For l=0, v=1 it gives the
+denominator above. If the HS vector A T^(r/2) has mean forward energy
+E_fwd=||H^(1/2) A T^(r/2)||_HS²/||A T^(r/2)||_HS², Jensen bounds
+the ratio ||A T^(r/2)||_HS²/[Z_P G_P(d)] by exp(an E_fwd). Thus
+(4) or (8) holds with this factor on such a thermal forward-energy
+receipt. A bound only on a difference of the two thermal indices does
+not give this premise.
+
+There is another proof for calibrated raw sources which avoids any
+change to the time circumference. Fix all spatial links. On each tick
+the conditional temporal gauges have exactly the six-staple law used
+in the color argument. Different ticks are conditionally independent.
+The two endpoint frames and both F insertions are fixed. Conditional
+on the spatial history, the norm of the product-irrep matrix mean is
+at most z_*^(Σ l_x). For a single angle use ρ_b^(2jn). Cauchy–Schwarz
+in the original periodic measure then bounds the unnormalized Fourier
+operator norm by V_P z_*^(Σ l_x). Thus (8) is valid on this circle
+with prefactor V_P/G_P(d). Equation (4) holds with the same replacement.
+There is no ratio of partition functions at different periods.
+
+The denominator can be paid using two earlier clocks on this SAME
+circle. For d0<d1≤d with positive readings let
+
+      D=max(0, log[G_P(d0)/G_P(d1)]/[a(d1−d0)]).
+
+The spectral expansion of G_P(d) has terms proportional to
+λ_i^(P−d) λ_j^d |(B_F)_ij|² where here λ_i are the eigenvalues of T.
+Hölder gives log convexity at fixed P, including with both thermal
+indices, hence G_P(d)≥G_P(d1) exp[−aD(d−d1)]. Sufficient conditions
+for relative convergence uniformly on t*/a≤n≤P−2k−1 with d≥d1 are
+
+    b=O(log(1/a)),    D=O(1),    t*>0 fixed,
+    log(1+M_s)+log^+(V_P/G_P(d1))+aD(2k−d1)_+ = o(1/(ab)).
+
+To verify this, use d−d1≤n+(2k−d1)_+ and L(z_*)=O(z_*). The negative
+exponent log z_* is at most −c n/b and dominates both aDn and
+the displayed dimension and preparation costs. For example polynomial
+bare cost at two calibrated earlier positive clocks and fixed physical
+preheat satisfy the size requirement at fixed physical side and period.
+Take the mesh limit at each such physical box and period first. A
+subsequent period/volume limit only inherits statements for whatever
+calibrated functions converge there. A simultaneous growing-period
+assertion needs these bounds uniformly on that sequence. Neither
+receipt, nor nontriviality of a particular continuum F, is supplied
+by the charged transfer estimate itself.

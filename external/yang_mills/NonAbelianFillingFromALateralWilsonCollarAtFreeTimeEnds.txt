@@ -1,0 +1,244 @@
+Filling a Wilson tube from its thick lateral collar with free time ends
+19 November 2026
+
+Let D=[0,R]^3, with integer side R, and I=[0,j], with j/R in a
+fixed compact subinterval of (0,infinity). Prescribe arbitrary SU(2)
+links on the entire lateral cubical collar of D times I, including
+all links tangential to its inner boundary. A width R/3+O(1) is
+sufficient when the patch embeds without periodic identifications.
+Let S_ext sum all four-dimensional Wilson face prices on that collar.
+Both spatial interiors on the end time slices are free. There are
+constants eta_0>0 and C depending only on aspect bounds such that
+
+   S_ext<=eta_0  ==>  inf_(boundary-matched fillings) S_(D times I)
+                                         <= C S_ext.                (1)
+
+There is no Cartan, commutativity, time-independence, or gauge-chart
+hypothesis on the given connection. The two free time ends and the
+entire thick exterior, including its spatial tangential plaquettes,
+matter. The estimate does not impose a common bound on endpoint
+correlation or cover independently fixed end fields.
+
+1. Small surface action on a *two*-dimensional lattice sphere
+
+On the cubical boundary Sigma of a spatial cube of integer side L let
+E=sum_f(1-Re U_f) with all elementary faces oriented outwards and
+Re equal to half the fundamental trace. Use the product of the usual
+SU(2) unit-quaternion Riemannian metrics on the links. Uniformly in L,
+
+    L^2 E <= epsilon_0  ==>  E <= C L^2 ||grad E||^2.              (2)
+
+Here are details of the gauge comparison in (2). Write theta_f for
+the angle in [0,pi] of U_f and delta=sum_f theta_f. There are 6L^2
+faces, so delta<=C L sqrt(E). Choose epsilon_0 small so that
+delta is small. Then sum_f |Im U_f|^2 is between E and 2E.
+At an edge shared by f and g, base both outward face holonomies at
+the same endpoint of the edge. Their imaginary quaternion vectors
+differ by a vector of norm exactly |grad_e E|. Indeed the common
+edge is traversed in opposite directions. Left multiplying that
+edge by exp(t v), the two real-trace derivatives give the two
+imaginary vectors with opposite signs. The other endpoint gives
+the conjugate of the same difference. Moving the base within one
+face along either boundary arc transports its imaginary vector
+exactly: its own holonomy commutes with that vector.
+
+Root all face holonomies at a single spatial vertex using the
+following system of paths. On each of the six large square faces,
+choose rectangular coordinates consistent with its orientation,
+and reach each lower-left small-face corner by first following the
+left column and then its horizontal row. The conjugated small-face
+holonomies, in a suitable order, multiply to the large face holonomy.
+For a direct verification set every row's horizontal edges and the
+left-column vertical edges to I by tree gauge. Along row y the
+small-face words are V_(x+1,y) V_(x,y)^(-1), where V is a vertical
+link; multiplying in descending x telescopes to its rightmost
+vertical link. Multiplying rows in increasing y gives the oriented
+outer boundary word. Before this gauge change the connecting paths
+are precisely the column-and-row paths specified above.
+
+For the six large faces choose paths on the edges of the large
+cube giving the oriented spherical relation: their conjugated words
+in suitable order multiply to I. For example remove one large
+face and express the boundary word of the disk of the other five
+as a product of their conjugated boundary words by cutting the disk
+along a spanning tree of its dual faces. Interior edges cancel in
+inverse pairs, and the outward word of the missing face closes the
+product. This is a fixed six-face construction, so every connecting
+path uses only a bounded number of straight large edges. Composing
+with the row paths gives for each small face a root path with a
+uniformly bounded number of straight grid segments. Denote its
+rooted holonomy by Y_f and vector by w_f=Im Y_f. Crucially, these
+paths give an ordered identity product of *all* Y_f, each once.
+Since sum |Y_f-I|<=delta, multiplying their expansions I+(Y_f-I)
+gives
+
+   |sum_f w_f| <= exp(delta)-1-delta <= C delta^2.                (3)
+
+In particular |sum w_f|^2/(6L^2)<=C delta^2 sum |w_f|^2, since
+delta^2<=C L^2 sum |w_f|^2 under the small-angle bound.
+
+We next bound the variance around that common mean. On one large
+face, or on any two adjacent large faces unfolded to a rectangle,
+connect two elementary faces f,g by the row-then-column Manhattan
+path of *face centers* in the rectangle. This path has length <=3L.
+Successive adjacent-face vector comparisons can be transported at
+the small-face base corners on the actual lattice edges. Along a
+straight run inside a large face the base-corner transport is the
+corresponding straight grid segment: choose the shared-edge endpoint
+at the adjoining corner, using the freedom of either arc within
+one face. At the fold a bounded number of corner links suffices
+through the shared edge. Thus this path between the two base
+vertices also has only a bounded number of straight grid segments
+on the cube. The norm of the difference with this transport is at
+most the sum of |grad_e E| over the crossed dual adjacencies.
+
+The associated contour closed by the two chosen root paths has a
+bounded number of straight segments as well. Its holonomy has angle
+<=C delta. To see this without a perimeter estimate, split these
+segments at crossings and endpoints of collinear overlaps, dropping
+immediate reversals. A uniformly bounded number of segments becomes
+a uniformly bounded number of segments after splitting (work on
+each planar macro face, including its edges). The resulting closed
+walk decomposes into a product of conjugated simple cycles by cutting
+at repeated vertices. A simple grid cycle on the sphere bounds a
+union of elementary faces, each used once. The angle of its holonomy
+is <=delta by the product-of-plaquettes inequality. This proves the
+contour bound, independently of L. Conjugation by such a holonomy
+moves w_g by at most C delta |w_g|. Hence
+
+  |w_f-w_g| <= sum_(e crossed) |grad_e E| + C delta |w_g|.        (4)
+
+For each rectangle each dual edge is used by at most C L^3 ordered
+pairs: on the horizontal part the originating row is prescribed,
+and on the vertical part the destination column is prescribed.
+Squaring (4) by Cauchy-Schwarz, summing over pairs and dividing by
+the rectangle's face count proves the usual centered variance bound
+with terms C L^2 sum |grad_e E|^2 and C delta^2 sum |w_f|^2.
+Apply this within each large face and to each adjacent pair. The
+difference between the two large-face means squared times L^2 is
+bounded by the variance on their unfolded pair. The graph of six
+large faces is connected and has fixed size; summing gives the
+same bound on the global variance. Add the mean estimate (3) and
+absorb C delta^2 sum |w_f|^2. This proves (2).
+
+2. A short path to a flat connection
+
+Run the negative gradient flow of E on the finite compact link
+product of Sigma. Starting at E_0<=epsilon_0/L^2, the hypothesis
+persists since E decreases. As E'=-||grad E||^2, (2) gives
+E(t)<=E_0 exp(-ct/L^2), and the full Riemannian arclength is <=
+C L sqrt(E_0): integrate (-dE)/||grad E|| down to zero. The
+limiting configuration exists by finite length; it is flat. Take
+M comparable to L, and sample this path at M equal arclength
+increments, including its flat limiting endpoint (the E_0=0
+case requires no motion). Define on Sigma times [0,M] the sampled
+spatial surface connections, with all links in the extra direction
+equal to I. The tangential action is <=(M+1) E_0. On each step
+the sum of squared group distances of corresponding links is
+bounded by the squared arclength of that step, <=C L^2 E_0/M^2.
+These distances control the extra-direction plaquette prices.
+Consequently this genuine non-Abelian cylinder has total action
+<=C L E_0, exact initial data, and a pure gauge final surface,
+since Sigma is simply connected.
+
+3. Filling one three-dimensional slice
+
+Choose an integer time tau in the middle third of I whose entire
+spatial collar action E_ext(tau) is <=C S_ext/R by averaging.
+On this slice consider the O(R) disjoint cubical surfaces
+boundary([-h,R+h]^3) for integer R/16<=h<=R/8. Their tangent
+plaquette sets are disjoint. Choose one with surface energy
+<=C E_ext(tau)/R.
+
+Write c=(R/2,R/2,R/2). Reflect the spatial inner annulus between
+boundary D and boundary [h,R-h]^3 to the observed outer annulus
+by c+(2/rho-1)(x-c), rho=2|x-c|_infty/R. This fixes the outer
+boundary of D and carries the inner boundary to the selected
+exterior sphere. It is uniformly bilipschitz on this annulus.
+Use the cubical pullback described below. Its full cost is
+<=C E_ext(tau). On the inner sphere the copied action is <=
+C E_ext(tau)/R, using only plaquettes from the selected surface.
+Writing L=R-2h for its side, L^2 E_0<=C S_ext, small as required.
+
+Fill the next annulus by the cylinder in section 2. Explicitly let
+M=floor(L/8); with r=|x-c|_infty between L/2-M and L/2 map
+
+    x -> (c+(L/2)(x-c)/r, L/2-r) in Sigma times [0,M].
+
+This is uniformly bilipschitz, with inverse (y,t)->c+(1-2t/L)(y-c).
+It fixes the initial boundary and maps the new inner boundary to
+the flat end. The discrete pullback costs <=C L E_0. The final
+boundary connection is flat: each image edge path stays in the
+flat surface and bounds of the inner cube are simply connected.
+Extend its vertex gauge arbitrarily into the innermost cube at zero
+additional action. Thus the whole filled spatial slice costs <=
+C E_ext(tau), with no change at its prescribed boundary.
+
+For the two geometric pullbacks, use section 2 of OneSidedThick-
+WilsonCollarExtensionAndConditionalConcentration.txt: subdivide
+each lattice square sufficiently, round image vertices, connect
+nearby images inside their coordinate cell and fill the resulting
+bounded loops. If the source square lies on a boundary sent to a
+target cube sphere, all rounded points lie inside that sphere's
+coordinate cube and have at least one saturated coordinate. In their
+common unit cell choose the corner directed outward at all saturated
+sides. Snapping coordinates to that corner preserves at least one
+saturated coordinate, so all paths and swept plaquettes stay on
+the sphere. A fixed initial or final extra-coordinate value stays
+fixed under the same procedure. Edges on such a boundary are
+constructed using its target surface. In an annular image, use
+the same outward rule at the excluded inner cube; at any outer
+boundary a coordinate-box path stays inside available bounds.
+The fixed minimum annular width exceeds a little image cell for
+large R. Uniform inverse Lipschitz bounds give bounded action
+multiplicity in the full annulus and separately on the surface.
+Identity boundary maps give the original edge transports exactly.
+All constants above concern sufficiently large R; integer corners
+and half-integer centers are both allowed.
+
+4. Restoring the entire time history
+
+For [tau,j] take as artificial backward cap repeated copies of
+the whole spatial field at tau, now filled on D and equal to the
+true given field on the collar. Use identity temporal transports
+in the artificial cap. Its depth j-tau costs <=C S_ext. On the
+actual interval use the given, possibly time-dependent non-Abelian
+collar. The common time slice agrees exactly, so no seam plaquette
+cost is introduced. The one-sided reflection theorem in the cited
+note now fills the upper half while fixing its entire tau-slice.
+For the lower half do the same after reversing time, with the very
+same tau-slice as fixed cap. Both aspect ratios stay in a compact
+positive interval by the choice of tau. The half-fillings agree on
+that slice. Adding the estimates, even with shared faces counted
+twice in an upper bound, proves (1).
+
+For the finite Wilson law on the free prism links with this lateral
+data and free time ends, the identity-neighborhood argument applied
+at this comparison filling gives
+
+ P(S_Q>=u | exterior) <= exp[-bu+C b S_ext+C R^3(j+1)log(2+b)].   (5)
+
+It applies to the open-slab Gibbs integral, including usual spatial
+endpoint half-prices if these are used consistently. For R comparable
+to b^(1/1000) the last term is o(b). Neither (1) nor (5) controls
+arbitrary messages on the end slices of an embedded slab or supplies
+a strict maximal-correlation constant for its retained histories.
+
+If one end is prescribed, a quantitative version needs the spatial
+action of that entire end field on D and its collar. Freeze this
+field across a past cap and use the one-sided construction directly.
+With the other end free the minimum is at most
+C[S_ext+j E_spatial,prescribed]. This estimate needs no smallness
+assumption: it pulls back actual links on the given extended data.
+
+More precisely, on either of the stated free-link domains with
+minimum E_min, the conditional partition lies between exp(-b E_min)
+and exp[-b E_min-C R^3(j+1)log(2+b)], the latter as a lower bound.
+Indeed restrict every free variable to distance <=1/b of a minimizer.
+The Wilson price is Lipschitz and each free edge occurs only a
+bounded number of times, so b times the action increases by at most
+C R^3(j+1). The Haar cap volume supplies the remaining logarithm.
+Consequently the exponent in the tail can be written as
+-b(u-E_min)+C R^3(j+1)log(2+b), keeping coefficient one on the
+actual conditional minimum. This last fact alone would be ineffective
+without (1) or some other bound on that minimum.

@@ -1,0 +1,485 @@
+FORWARD RG PROBES: ACTUAL OS RECONSTRUCTION, NESTED PHYSICAL IMAGES,
+AND A RELATIVE LOW-ENERGY COMPLETENESS CERTIFICATE
+2026-11-16. Twenty-first swarm round, noncommuting-sources branch.
+Construction granted. Continuum Yang--Mills mass gap UNPROVED.
+
+1. What is proved and what is still needed
+
+The actual forward RG kernel gives more than a collection of unrelated
+coarse probe spaces. In the stationary application at each fixed spatial
+and fine cutoff, their CLOSED physical images are independent of any
+finite time buffer and form a nested family of reducing subspaces. The
+last image, with no RG step, is the entire fine physical Hilbert space.
+These facts do not require a local Bayesian posterior.
+
+For the accepted renormalized sources we derive an exact, measurable
+OS reconstruction defect. It includes the complete posterior, the actual
+vacuum probability and every generated interaction. A joint Gram Schur
+complement measures its best finite-probe version. A relative bound on
+this defect would imply that the coarse image contains EVERY physical
+energy below an explicit constant times 1/a_m. This is a completeness
+criterion; it neither assumes nor asserts a positive physical gap.
+
+The accepted singleton source budgets control a strictly identified part
+of this defect: regular-source localization and the separated regular
+forward-noise covariance. They do NOT control the reflected reconstruction
+residual, the forced-source terms, or full products of source posteriors.
+The remaining inequality is displayed below in original-law quantities.
+In particular, the primary definition called initial is a LOCAL BARE
+section at the fine cutoff, not an already forward-pulled coarse probe.
+
+All primary references below use revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98 under
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/.
+No change to the primary construction or Lean files is made.
+
+2. Three settings, kept separate
+
+(a) On an actual selected finite Wilson torus, let mu_N be the ORIGINAL
+normalized probability, k_(N,m)(U,dV) the accepted composite RG kernel,
+mu_m=mu_N k_(N,m), and
+
+ P g(U)=integral g(V)k_(N,m)(U,dV),
+ C F(V)=E[F(U)|V].                                             (1)
+
+C=P* is the Euclidean-L2 adjoint with the actual Bayes denominator.
+Let theta be linear time reflection and
+ B_j(f,g)=E_mu_j[overline(theta f)g].
+This form is Hermitian on all bounded functions, but it is positive only
+on the appropriate reflection-positive future algebra. On the coarse
+side that algebra has the full dependency halo and opposite-seam margin
+specified in ForwardRGPhysicalTimeBridge. We never apply coarse OS
+positivity to an arbitrary global CF.
+
+(b) There is a SEPARATE infinite-time stationary application at fixed
+finite spatial lattice and fine spacing a_N, using its actual Perron
+vacuum h and normalized Wilson transfer. The finite sequence of local
+RG kernels still defines a path channel. Its buffered coarse Gram
+completion embeds isometrically into the physical fine Hilbert space
+H_N by I_m[g]=[P g]. Denote its closed image K_(m,N), projection Pi_(m,N),
+and fine Hamiltonian H_N>=0. Its one coarse time step is exactly
+e^(-a_m H_N), with a_m/a_N fine steps. No auxiliary update count is used.
+
+(c) The accepted continuum OS space is constructed from its calibrated
+source correlations by MESH FIRST at fixed physical period, followed by
+the accepted volume limit. It is not identified with (b) just by taking
+a diagonal of cutoffs and spatial sizes. Any continuum use of the
+reconstruction inequalities below must preserve this order. The finite
+torus identities in sections4--6 are available before that identification.
+
+3. A positive stationary theorem: buffers disappear and images nest
+
+Fix N and a finite number of RG steps. For any finite s larger than
+the complete physical dependency halo, let K_m(s) be the closed image
+of bounded gauge-invariant coarse cylinders supported at times> s.
+ForwardRGPhysicalTimeBridge proves that this is a reducing subspace
+for T_m=e^(-a_m H_N), and hence for H_N. Its physical translation acts
+by the actual coarse lattice time a_m.
+
+If s'>s, then K_m(s') subset K_m(s). Choose an integer k so large that
+translation by k a_m sends supports after s to supports after s'. Then
+ T_m^k K_m(s) subset K_m(s').
+The restriction T_m^k|K_m(s) is self-adjoint and has zero kernel:
+e^(-k a_m E)>0 at every finite energy. Therefore its range is dense in
+K_m(s), since the orthogonal complement of the range is its kernel.
+Closedness now proves
+
+                         K_m(s')=K_m(s).                         (2)
+
+Thus arbitrarily large FINITE buffering has no effect on the closed
+stationary physical image. This conclusion is not valid for a bounded
+nonwrapping window on a finite time torus; that setting has no unlimited
+translation available.
+
+For m<j<=N, the actual kernel composition is
+ P_(N,m)=P_(N,j) P_(j,m).
+Shift a coarse cylinder sufficiently far into the future that the full
+P_(j,m) dependency cone remains past the required level-j halo. The
+intermediate function is bounded, gauge invariant, and a future cylinder.
+Equation(2) removes the extra shift after taking closed spans. Consequently
+
+ K_(m,N) subset K_(j,N),   Pi_(m,N)Pi_(j,N)=Pi_(m,N),
+ [Pi_(m,N),H_N]=0,        K_(N,N)=H_N.                            (3)
+
+The final equality uses density of the ordinary positive-time cylinder
+algebra in the fixed-cutoff physical space; an additional finite buffer
+is removed by the same dense-range argument. This is genuine physical
+nesting, even though the Euclidean sigma algebras sigma(U_m) are not
+nested and the posterior C need not preserve future support.
+
+For any physical vector phi and m<N, the resulting exact positive ledger is
+
+ ||(I-Pi_m)phi||^2
+      =sum_(j=m)^(N-1) ||(Pi_(j+1)-Pi_j)phi||^2.                  (4)
+
+Every projection difference commutes with the physical heat semigroup.
+Equation(4) therefore also holds with any nonnegative spectral weight,
+for example e^(-tH)(1-e^(-tH)). It does not identify these physical
+increments with the Euclidean posterior innovations of section6.
+
+At fixed N, the last term in(3) proves completeness. Uniform control
+as N tends to infinity BEFORE m tends to infinity is the new obligation;
+the finite-cutoff exhaustion by itself does not supply it.
+
+4. An exact mixed OS identity and the finite-probe Schur certificate
+
+Take any fine future observable F and any admissible buffered coarse
+future observable g. Actual reflection covariance of the kernel gives
+C theta=theta C. Euclidean adjointness in(1), with no support assertion
+about CF, gives the EXACT finite-torus identity
+
+ B_N(F,Pg)=B_m(CF,g).                                           (5)
+
+The forward separated-cone identity also gives
+ B_N(Pg,Ph)=B_m(g,h).
+Hence the genuine physical reconstruction error is
+
+ E(F,g):=B_N(F-Pg,F-Pg)
+       =B_N(F,F)-2 Re B_m(CF,g)+B_m(g,g)>=0.                     (6)
+
+All terms are in the same original law and its exact push. The actual
+finite-N source can depend on N,p through its calibrated terminal inverse.
+This does not change the identity. Finite sums and separately smeared
+source words are allowed. Products must be pushed JOINTLY by C.
+
+In the stationary setting, the physical adjoint I_m* is characterized by
+ <I_m*[F],[g]>_coarse=B_m(CF,g).
+This is a bounded functional on the coarse OS quotient, by (5) and
+Cauchy--Schwarz in H_N. It does NOT state that the generally nonlocal
+function CF is itself a coarse future representative. This is the precise
+distinction between a Bayesian posterior and the physical adjoint.
+
+For finitely many fine sources F_i and coarse probes g_alpha, form
+
+ A_ij=B_N(F_i,F_j),  D_alpha,beta=B_m(g_alpha,g_beta),
+ X_i,alpha=B_N(F_i,Pg_alpha)=B_m(CF_i,g_alpha).
+
+The entire block Gram [[A,X],[X*,D]] is positive. In particular
+X annihilates ker D. Orthogonal projection onto the finite probe span
+has EXACT residual Gram
+
+                  E_finite=A-X D^dagger X* >=0.                  (7)
+
+The pseudoinverse is that of this finite positive Gram matrix, including
+all null states. Equation(7) follows by minimizing the norm of each
+linear combination of F_i minus a linear combination of P g_alpha;
+the Schur formula is not a Schur elimination of the Wilson action.
+Increasing the probe family decreases this error in quadratic-form order.
+Its infimum is the true distance to K_(m,N) in the stationary setting.
+
+Thus there is a fully original-law, finite-matrix route to checking
+source visibility. Knowing only nonzero coefficient readout or only
+ordinary Euclidean C-injectivity would not imply a lower bound in(7).
+
+5. A low-energy completeness theorem with the correct scale
+
+The following is a useful sufficient bound that can be tested through(7).
+Work first in setting(b). Suppose a finite eta_m>0 satisfies, on a dense
+physical source core,
+
+ inf_g E(F,g) <= eta_m B_N(F,(I-tau_(a_m))F).                     (8)
+
+The left side allows all admissible coarse probes; a concrete finite
+family satisfying the inequality is sufficient. On the right,
+tau_(a_m) is ACTUAL physical time translation of the whole fine source,
+so the form is <[F],(I-e^(-a_m H_N))[F]>. Both sides are bounded forms;
+the inequality extends by density to H_N. With Q_m=I-Pi_m it states
+
+                     Q_m <= eta_m (I-e^(-a_m H_N)).              (9)
+
+At fixed cutoff one may use the full bounded gauge-invariant future
+cylinder core for this premise. We do not assert that the particular
+finite-cutoff calibrated primary sections alone are already dense in
+H_N. Their dense-span receipt concerns the accepted CONTINUUM source
+Gram construction. For those sections the theorem applies after a valid
+continuum identification and limit of the inequality, as in section8.
+
+If eta_m>1, then the exact reducing property in(3) forces
+
+ 1_[0,c(eta_m)/a_m)(H_N) Q_m=0,
+ c(eta_m)=-log(1-1/eta_m)>0.                                    (10)
+
+Indeed, a nonzero vector in the missing spectral subspace with energies
+at most Lambda<c(eta_m)/a_m would give
+1<=eta_m(1-e^(-a_m Lambda))<1 after division by its norm. Exhaustion
+over such Lambda gives(10), including the ground space. If eta_m<=1,
+the positivity and injectivity of e^(-a_m H_N) force Q_m=0 altogether.
+No inverse, no posterior locality, and no preexisting physical gap is
+assumed. The endpoint c(eta_m)/a_m need not be captured by the strict argument.
+
+In particular, eta_m bounded by a cutoff-independent constant>1 gives
+capture of a physical band of order1/a_m. A weaker estimate at a time
+tau_m replaces a_m by tau_m; one must retain that clock. If eta_m grows,
+the captured scale is asymptotic to1/(eta_m a_m), not1/a_m.
+
+Equation(8) is stronger than an absolute small error for each source.
+Absolute errors tending to zero on a dense core suffice for eventual
+density, but do not provide a uniform finite-m low-band cutoff. Conversely,
+the norm of Q_m restricted to a nonzero reducing energy band is exactly1;
+an arbitrary bound strictly below1 already proves that band is captured.
+
+This theorem is not a gap theorem. Even if(10) were proved, the retained
+coarse physical dynamics could still have energies arbitrarily near zero.
+Its role would be to justify transferring a separately proved, physical
+coarse gap to all low-energy source states.
+
+6. The exact calibrated-source defect, with no term discarded
+
+The primary definitions are literal:
+
+ F_N=O_(N,p)(v,o)
+ =a_N^(-d) Section.places[scaled(threshold_N^-1)
+                                  terminal_(N,p)^(-1)v](o).
+
+Source/Insertion.lean77--79 defines initial this way; line87 defines
+cylinder by terminal^-1. Source/Local.lean defines the section as a
+polynomial on a FIXED stencil. Source/Construction.localO and continuousO
+make its fine physical support O(a_N). `normalized` in that file reads
+the REFERENCE COEFFICIENT only. It does not identify F_N with P g_m.
+
+For the actual posterior f_j=C_(N,j)F_N, the encode and unnormalized
+identities in Insertion106--110 give exactly
+
+ f_j=a_j^(-d) D_(j,v)/h_j=R_j+L_j,                              (11)
+
+where R_j is the constant/canonical/masked-regular sum, and L_j is the
+complete marked forced gas divided by the actual positive vacuum gas.
+All coefficients depend on the represented history. At fixed reference
+the readout equals v, but the rest of(11) is still present. The PiVanish
+condition for regular coefficients is only asserted on nonwrapping
+supports; it is not an all-field OS error or observability estimate.
+
+Choose ANY buffered local coarse g. Set e_m=f_m-g. By expansion of the
+Hermitian form, equations(5)--(6) give the exact alternative expression
+
+ E(F_N,g)=[B_N(F_N,F_N)-B_m(f_m,f_m)]+B_m(e_m,e_m).                (12)
+
+Neither bracket nor the last form is separately known nonnegative,
+because f_m and e_m need not be future-local. Their SUM is nonnegative.
+This prevents replacing a reflected posterior loss by an ordinary
+Euclidean conditional variance.
+
+At each RG level put P_j=C_j*, f_j=C_j f_(j+1),
+ r_j=f_(j+1)-P_j f_j. The exact Euclidean identity
+ I-P_j C_j=(I-P_j C_j)^2+P_j(I-C_j P_j)C_j, together with reflection
+equivariance, yields
+
+ B_N(F_N,F_N)-B_m(f_m,f_m)
+  =sum_(j=m)^(N-1) {B_(j+1)(r_j,r_j)
+      +E_mu_(j+1) Cov_(k_j(U,.))(theta f_j,f_j)}.                 (13)
+
+The covariance is sesquilinear: its first argument is conjugated.
+Formula(13) is also the reflected version of the exact reverse-Markov
+martingale ledger. It uses the full joint posterior at every level.
+It is NOT the positive physical projection ledger(4).
+
+For a singleton source at positive physical time s, take g=R_(m;R),
+the regular sum truncated to its anchored radius-R supports. For large m
+choose R so its inspected R+2 halo stays strictly beyond H_m and away
+from the opposite torus seam. For example R=floor(s/(4a_m)) works after
+the core and halo fit. The accepted connected-support budget gives
+
+ ||delta R_m||_infinity:=||R_m-R_(m;R)||_infinity
+ <=a_m^(-d)c_m X_m(v) exp[-sigma_m R/(2B_m+1)] =:epsilon_m.       (14)
+
+Here B_m=ceil(log(hatBeta_m)^2), c_m=columns_m and
+X_m(v)=coeffSize(v) product_(j=ref+1)^m c_j. These are exactly the
+quantities in SwarmPosteriorCovarianceDecay. Their accepted schedule
+implies epsilon_m tends to zero faster than any power of a_m, at fixed s.
+This estimate is uniform in fine N>m and admissible period.
+
+Substitute f_j=R_j+L_j and e_m=L_m+delta R_m into(12)--(13). Define
+
+ U_m(F):=sum_j B_(j+1)(r_j,r_j)
+   +sum_j E[Cov_k(theta R_j,L_j)+Cov_k(theta L_j,R_j)
+                                      +Cov_k(theta L_j,L_j)]
+   +B_m(L_m,L_m)+2 Re B_m(L_m,delta R_m).                         (15)
+
+Then, EXACTLY,
+
+ E(F_N,R_(m;R))=U_m(F)
+   +sum_j E Cov_k(theta R_j,R_j)+B_m(delta R_m,delta R_m).         (16)
+
+The last term has absolute value at most epsilon_m^2. The regular-noise
+sum is bounded by the proved actual separated-noise estimate, with the
+physical reflected separation r=2s:
+
+ |sum_j E Cov_k(theta R_j,R_j)|
+ <=2 coeffSize(v)^2 exp[-sigma_* r/{12a_m(2B_m+1)}]              (17)
+
+once m is sufficiently deep for the fixed label and s. All terms in
+U_m are retained with their true denominators and physical normalizations.
+They need not be positive one by one; an UPPER estimate on their total,
+relative to the actual source energy in(8), would suffice.
+
+For example, a uniform bound
+ U_m(F) <= eta B_N(F,(I-tau_(a_m))F)-the two known terms in(16)
+would prove(8) for that family. More realistically one must absorb the
+explicit absolute remainder into a relative energy estimate. An absolute
+exponentially small number alone cannot do so for arbitrary normalized
+vectors with arbitrarily small energy. For density rather than(10), it
+would suffice to prove the ordered-limit positive part of U_m tends to0
+for every finite smeared word, together with the analogous localization.
+
+Products in the dense source core require the JOINT posterior of the
+whole word, not a product of singleton(11). The current singleton receipts
+do not supply that replacement. This is an additional precise obligation,
+not an omitted contact term.
+
+7. Why the existing fixed-level bound does not close(16)
+
+At fixed m and period, SwarmCoarseSourcePropagation proves the actual
+uniform-in-N bound
+
+ ||L_m||_infinity <=a_m^(-d) sqrt(w_m)c_m X_m(v)
+          exp[(A_m+8 tbar_m+w_m)V_m],                            (18)
+
+where V_m=(period/a_m)^4 and tbar_m=2 kappa hatBeta_(m+1)>0.
+It follows from the exact final-noise density ratio and full marked gas,
+not a Gaussian approximation. Thus (14) and (18) give a legitimate but
+unusable estimate 2 epsilon_m ||L_m||_infinity on the cross term in(15).
+The negative exponent in epsilon_m is of order
+ -s/[a_m log(hatBeta_m)^2], whereas the displayed positive exponent
+already contains8 tbar_m V_m, of order beta_m(period/a_m)^4.
+At fixed physical period the latter scale overwhelms the former as m
+increases. The accepted forcedAllowance is
+ exp[-monitor_m^(1/5)], monitor_m=exp[(log log hatBeta_m)^2]
+(RG/History.lean81--85). Thus log(1/sqrt(w_m)) is only
+hatBeta_m^(o(1)); it cannot offset the displayed volume exponential.
+This is a FAILURE OF THIS UPPER-BOUND MECHANISM, not a lower
+bound on the actual cross term or a no-gap conclusion.
+
+The accepted cap/readout identities and regular localization do not bound
+B_m(L_m,L_m), the reflected r_j correlations, or the other forced terms
+in(15). Absolute summability of marked coefficients and an integral
+identity do not remove the gas denominator from products. One integrated
+posterior can cancel one denominator against its law; two such factors
+retain an inverse gas. Nor can a fine-law bad-event probability simply
+replace these source weights: the actual coarse last-noise law has a
+strict local conditional bad-event floor at every fixed m.
+
+The simultaneous SwarmForcedSourceDecay proves a useful improvement for
+ONE forced source tested against a bounded probe G in a separate buffered
+physical cell:
+ |E[L_m G]| <=(A_v+M_m(v))||G||_infinity,
+and an actual-event version with its chessboard probability root. This
+also gives ||E[L_m|the separated local invariant algebra]||_1<=A_v+M_m(v)
+by bounded measurable phase duality. It removes the extensive factor
+for that local dual pairing. It does not
+apply to delta R_m, which is the GLOBAL discarded-support tail, nor to
+the generally nonlocal posterior test C_jP_j R_j in the noise covariance.
+It also does not control the double-forced reflected form in(15). Thus
+the new estimate is compatible with the precise remaining defect here.
+
+Consequently(16)--(18) isolate an actual original-law missing inequality.
+The remaining problem is not the already proved shrinking halo, and it
+is not solved by calling the terminal coefficient map invertible.
+
+There is also a useful exact repair, independent of any posterior norm.
+Let E and its original interaction halo lie strictly in the positive
+half, and Q_E be ORIGINAL Wilson conditional expectation outside E.
+If a future-local residual r satisfies Q_E r=0, then [r]=0 in the
+physical OS space: for every future test g, reflect the identity to the
+negative region theta E and condition there to obtain B_N(r,g)=0.
+Thus genuine Euclidean information loss can be physically null. A local
+representation of a part of(15) by such innovations would remove that
+part exactly; ordinary C r=0 alone is not the required hypothesis. The
+parent's all-minimizing-branch analysis develops this actual-kernel
+possibility separately. No such representation of the entire U_m is
+claimed here.
+
+In particular, for a future cylinder F whose Q_E update stays future,
+ [F]=[Q_E F] and B_m(C Q_E F,g)=B_m(CF,g)
+for every admissible coarse future probe g, by(5). The mixed Gram
+certificate may therefore use this ORIGINAL conditional boundary
+representative before posterior conditioning. Its boundary dependence
+and lack of a coarse-probe representation are still retained; it is not
+declared to be P of a local coarse function.
+
+8. A source-based continuum criterion that avoids a false limit swap
+
+Let F be any element of the accepted dense compactly smeared, separated,
+positive-time source core. Its fine representative F_(N,p) has the exact
+normalizations from section6. For each retained m and fitting N,p choose
+an admissible buffered coarse g_(m,N,p,F), allowed to depend on the actual
+represented history. Define its error by the ORIGINAL finite-torus form
+(6), or use the optimized finite-probe Schur complement(7).
+
+A concrete sufficient approximation requirement is
+
+ lim_(m->infinity) limsup_(p along accepted volume)
+       limsup_(N along accepted mesh at that p)
+            E(F_(N,p),g_(m,N,p,F)) =0.                          (19)
+
+Use m only after the two accepted limits; the inner fine cutoff always
+satisfies N>m. The limsups state a sufficient bound even if the new
+forward probes have not yet been shown to possess their own full limits.
+Apply the same requirement to finite linear combinations and the desired
+translated source tests. No diagonal N=m or arbitrary p=p_N is substituted.
+
+If joint OS Gram limits of these probes with the accepted source class
+are identified in the continuum Hilbert space, (19) proves density of
+their closed physical span. It is enough to verify it on a dense source
+core: each continuum source is approximated in Hilbert norm. If instead
+one only extracts joint finite Gram subsequences, they define an enlarged
+Gram space containing the accepted source space isometrically. Equation
+(19) still says the accepted sources lie in the closure of the forward
+probe span in that enlargement. It does not by itself identify an
+individual fixed-m probe as a vector of the original accepted OS space:
+an additional component orthogonal to all accepted sources could remain.
+
+There is a way to use the criterion without making that last identification
+prematurely. Keep all mixed Gram entries with translated source tests, and
+establish the physical translation operator on the joint limit as well.
+The closed accepted-source subspace is then invariant under the
+self-adjoint heat step and hence reducing. Projecting the joint forward
+probes onto it is legitimate and commutes with that step. A separately
+proved common physical spectral gap on the forward-probe span transfers
+to the dense accepted source space by(19). The construction of that joint
+translation limit is an explicit hypothesis here, not a consequence of
+bounded finite matrices alone. Posterior C is never used as an OS adjoint.
+
+In a continuum theory where reducing K_m have already been identified,
+the relative version(8)--(10) is stronger: a cutoff-uniform eta captures
+all energies below c/a_m. In the mixed accepted table, this includes all
+zero-energy phase vectors. It must not silently replace the ground
+projection by the rank-one empty-word vacuum. Subsequent transfer of a
+positive-band exclusion to every selected phase can use the actual
+full-support barycenter/continuity argument of SwarmContinuumSourceDecay.
+
+Thus a useful next target is the REFLECTED, source-normalized estimate
+(16) on complete smeared words, with either vanishing absolute error(19)
+or the relative energy bound(8). It would solve a genuine completeness
+step. Neither that estimate nor a common retained physical gap has been
+proved by the present note.
+
+9. Receipts and diagnostic scope
+
+Primary receipts: Source/Insertion.lean77--87,90--115; Source/Local.lean
+SectionData/places/Sound; Source/Construction.lean42,66--69,109--115;
+Hilbert/Kolmogorov.lean34--37 and97--102; OS/Schwinger.lean80--82;
+OS/Dynamics.lean58--66; Extraction/Orders.lean47 and61--64. The actual
+forward support and normalization receipts are detailed in the parent
+ForwardRGPhysicalTimeBridge and SwarmPosteriorCovarianceDecay.
+
+The owned script probe_yang_mills_coarse_physical_completeness.py checks
+the exact mixed reflection identity, noncausal posterior distinction,
+Schur minimization with null probes, the reflected reconstruction split,
+and the reducing-band threshold. Its finite center-valued temporal-Wilson
+models are algebra diagnostics, not the accepted nonlinear RG kernel or
+a continuum approximation theorem. All universal statements above have
+the explicit analytical proofs given here. Twelve high-level cases and
+compilation PASS: three complete finite temporal-Wilson/coarse-channel
+laws each check mixed reflection and null-probe reconstruction identities,
+and three exact reducing spectral examples each check nesting/buffering
+and the sharp inverse-a_m band threshold. Two path cases also detect a
+negative reflected posterior loss while the full Schur defect stays PSD.
+
+Independent analytical review: the interacting-transfer branch passed
+sections3--5; the nonflat-measure branch passed sections3--6 and the
+additional original-Q_E null/boundary-representative repair in section7.
+No mathematical correction was required. The verification receipt is
+tmp/ym-coarse-physical-completeness-verification.txt; the diagnostic is
+tmp/ym-coarse-physical-completeness-diagnostic.json. All four owned
+twentieth-round hashes were revalidated unchanged. No dependent process,
+remote job, Lean edit, commit, or push remains.

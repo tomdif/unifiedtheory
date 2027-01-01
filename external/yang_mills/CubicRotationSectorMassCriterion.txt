@@ -1,0 +1,238 @@
+A single cubic rotation channel as a test of the full physical mass gap
+
+17 November 2026. Assume the relativistic SU(2) construction
+ym-20261028 at revision 55ba9fc36293b3f4d52c6b1f813169a0be76ee98,
+including the ordered convergence of the original marked source
+Grams and their mixed-to-selected phase passage. The theorem below
+tests an unmarked rotation probability at the original spatial side,
+coupling and time period. Its decay rate has not been proved for the
+interacting Wilson action. The four-dimensional mass gap remains open.
+
+1. A probability available on the original isotropic Wilson torus
+
+Let G be the 24 proper rotations of the spatial cube, represented by
+the signed 3-by-3 permutation matrices of determinant one. Choose the
+cubic one-dimensional character chi=A2: its value is the sign of the
+permutation induced on the four unoriented body diagonals. It differs
+from inversion parity. At an even time circumference n=P/a use the
+original self-adjoint positive Wilson transfer K and Z=Tr K^n. Its
+spatial gauge-invariant slice carries the exact commuting action of
+G on K, including link reorientation. Define
+
+      Pi_chi = (1/24) sum_{g in G} chi(g) U(g),
+      p_chi(P) = Tr[Pi_chi K^n]/Z.                                (1)
+
+Pi_chi is an orthogonal projection. Each raw trace Tr[U(g)K^n]
+is a positive Wilson path integral with its final temporal cut
+identified through the spatial rotation g. Equivalently it is
+int k_n(u,gu)du up to inversion of g. Grouping by conjugacy classes,
+with R_g the ratio of this integral to the ordinary one, gives
+
+   p_chi = [1 + 8R_body120 + 3R_axis180
+                  - 6R_axis90 - 6R_faceDiagonal180]/24.            (2)
+
+Only five original-geometry integrals, counting the ordinary partition
+function, occur in this expression. Rotation-projected lattice
+partition functions have a multilevel Monte Carlo formulation in
+Della Morte and Giusti, https://doi.org/10.1007/JHEP05(2011)056 .
+Their SU(3) computation concerns a fixed lattice spacing. Here the
+question is a uniform bound on the accepted SU(2) trajectory.
+An exponential upper bound on
+the probability itself would suffice:
+
+   limsup_{P->infinity} P^(-1) log(limsup_mesh p_chi(P)) <= -m
+                     implies 1_(0,m)(H_physical)=0,    m>0.       (3)
+
+No thermal concentration hypothesis in any of the other four cubic
+representations is needed. Equations (1)--(3) use all spatial momenta.
+Projecting onto zero total spatial momentum before selecting A2 would
+discard the argument below.
+
+2. Free orbits of finite spatial momenta
+
+At a fixed regulator diagonalize K together with the finite spatial
+translation group. Write k for a translation character (crystal
+momentum), defined modulo the dual lattice. Rotations carry the
+joint eigenspace at (E,k) to the eigenspace at (E,gk). If the only
+g fixing k is the identity, its orbit has 24 elements. For each
+orthonormal basis vector at (E,k), its 24 images are orthonormal
+and span one copy of the regular representation, all at the same
+energy. In particular exactly 1/24 of the dimension of the orbit
+sum lies in A2. Summing the positive Boltzmann weights proves
+
+   Prob_P(k has trivial rotational stabilizer) <= 24 p_chi(P).    (4)
+
+Taking a different irrep of dimension d replaces 24 by 24/d^2
+for its full isotypic probability. Repeated energies cause no
+problem because the argument uses complete eigenspaces.
+
+The same geometry applies directly to a relativistic continuum
+energy interval with an open interior. If its projection is nonzero,
+find a joint momentum in its interior whose spatial vector has
+trivial stabilizer by a small boost and rotation. Choose a small
+momentum neighborhood with disjoint rotated images, still in the
+interval. Rotating any nonzero vector therein gives a regular
+representation in the interval. Infinitely many disjoint such
+neighborhoods are obtained along the same Lorentz orbit. Thus even
+a finite-rank energy projection in one cubic irrep would exclude
+that interval from the full spectrum. Applying this reasoning to a
+finite thermal trace requires the marked-source step that follows.
+
+3. A fixed finite spatial filter kills all exceptional pairs
+
+For each nonidentity rotation R the rational plane im(R-I) is
+perpendicular to its axis. For two such rotations R,T choose a
+nonzero integer vector w belonging to both integer images
+(R-I)Z^3 and (T-I)Z^3. Indeed their two rational real planes
+intersect in dimension at least one; choose a nonzero rational vector
+in the intersection and clear denominators in its preimages. If k
+is fixed by R as a finite translation character, then k((R-I)v)=1
+for every integral lattice displacement v. This argument uses the
+actual finite character, so it also accounts for momenta at the
+periodic boundary of the Brillouin zone.
+
+An explicit common list uses just 25 directions. The 13 projective
+rotation axes are the primitive unoriented vectors of types 100, 110
+and 111. Cross products of distinct such axes, divided by their gcd
+and taken up to overall sign, have the four types 100, 110, 111 and
+211, with 3,6,4,12 members respectively. For equal axes take their
+cross product with any different axis. For any resulting integral
+normal v and a rotation R of order d around the perpendicular axis,
+
+   (I-R) sum_{j=0}^{d-2}(d-1-j) R^j v = d v.
+
+The orbit sum of v vanishes in the perpendicular plane. Since
+d is 2,3 or 4, taking w=12v ensures membership in both integral
+images. This also gives an enumerator-free choice by using all the
+signed permutations of those four types, up to overall sign.
+
+Fix a nonzero aligned physical displacement L so that L/a is an
+integer along the fine tail. For each admitted source F apply
+on its spatial translates the fixed filter
+
+                G_F = product_w [(I-tau_(Lw))/2] F.              (5)
+
+This is a finite combination of translates of the entire calibrated
+source. It neither changes the time support nor requires a number of
+translations increasing with a or P. All its supports fit in the
+large-period tail. SwarmJointCoarseSourceLimits.txt, section 2,
+records closure of the chosen dense physical core under these
+aligned translations.
+
+In the simultaneous energy/momentum basis its quarter-kernel entry
+is the entry of B_F multiplied by the product of the corresponding
+phase differences (divided by two). Each multiplier has modulus
+at most one. If the remote momentum k_j and the near momentum k_i
+are fixed by nonidentity R and T, respectively, one chosen w lies
+in both integer images. Both characters on Lw equal one, so this
+entry of the filtered source vanishes exactly. The only remaining
+entries have a trivial stabilizer at one or both endpoints.
+
+Use the actual four-quarter bound Tr[(B_F B_F*)^2]<=D_F^4 Z
+and the original positive measure with weights
+exp(-P E_j/2)|(B_F)_ji|^2/Z at omega=E_i-E_j. For I=[eta,lambda]
+contained in (0,infinity), the rows with trivial stabilizer cost
+at most D_F^2 sqrt(Prob_P(trivial stabilizer)), by Hilbert--Schmidt
+Cauchy--Schwarz. For the columns apply the same inequality to B_F*B_F
+and use exp(-PE_j/2)<=exp(P lambda/2)exp(-PE_i/2). By (4),
+
+    mu_(G_F)(I) <= sqrt(24) D_F^2 (1+exp(P lambda/2))
+                                               sqrt(p_chi(P)).    (6)
+
+The quarter-bound input and sign convention are stated in
+ThreeCoverThermalCurvatureAndSourceDifferenceBands.txt, sections
+1--2. Only the usual one-variable convergence of the source
+energy measure for the fixed G_F is needed.
+
+Under (3) all such source measures vanish on (0,m) after the
+ordered limits (use compact continuous tests there). Apply the
+usual phase transfer if starting in the Wilson mixed hierarchy.
+Density then says that the multiplier
+product_w (1-exp(i L w dot p))/2, with one division by two per
+factor, vanishes on the entire joint support in the open soft band.
+Its zero set in spatial momentum is a finite union of families of
+equally spaced planes. The orbit of every nonzero forward momentum
+can be moved, remaining in 0<p0<m, away from all of these planes.
+For a nonzero spatial momentum an open set of small rotations on
+its sphere suffices since no nonempty spherical patch lies in such
+a plane; only finitely many planes meet a bounded sphere. For a
+rest momentum first make a small nonzero boost. Lorentz invariance
+of the joint support now proves (3). The representation inputs are
+YM/Fields/System.lean:92--135, YM/EveryPhase/Pack.lean:123--132
+and YM/Mink/Boost.lean. This step takes place in the continuum.
+
+4. A fixed auxiliary-noise window for measuring this channel
+
+Let Phi(u,v)=k_(n/2)(u,v)/sqrt(Z), a normalized positive vector in
+the L2 of two complete ordinary antipodal Haar cuts. By kernel
+composition, p_chi=||(I tensor Pi_chi)Phi||^2. Simultaneous cubic
+invariance and the real one-dimensional character imply
+
+       Q=(I tensor Pi_chi)Phi=(Pi_chi tensor Pi_chi)Phi.
+
+Independently on every link of both cuts let S_t be round SU(2)=S^3
+heat evolution with generator Laplace/2. It commutes with the cut
+gauges and cubic rotations. On one cut with spatial side N>=4,
+its positive noise generator has spectrum at least 6 on the
+nonconstant gauge-invariant subspace. Indeed its Peter--Weyl
+energies are sum_e ell_e(ell_e+2)/2. A nonzero invariant tensor
+cannot have a single nontrivial leg at any vertex. Its nonempty
+active graph therefore contains a cycle with at least four edges,
+each of cost at least 3/2. Constants do not occur in A2. It follows
+that the two-cut noise energy of Q has support in [12,infinity).
+For every t1>0 exactly,
+
+  (1-exp(-24t1)) p_chi
+      <= int_0^t1 sum_e ||grad_e S_t Q||_2^2 dt
+       = p_chi - ||S_t1 Q||_2^2 <= p_chi.                        (7)
+
+Thus a fixed noise window controls the target with a multiplicative
+volume-independent error bound. The time t here is an auxiliary
+group heat time. The actual physical propagation contained in Phi
+is already half a spatial-box period. At finite cutoff Q is smooth.
+On t in [0,t0], the integral is at most t0 times the total energy
+form sum_e ||grad_e Phi||_2^2: projection and smoothing commute
+with the total Laplacian and contract its form norm. Each of the
+2M endpoint-link scores of Phi is bounded by 3 beta times Phi, from
+the adjacent Wilson temporal factor and the spatial magnetic half
+weight (FourReplicaSeamBitsAndWilsonMassCriterion.txt, section 6).
+Hence this initial interval costs <=18M beta^2 t0. The choice
+t0=a^4 removes that cost at each fixed P before taking P large.
+No bound with the needed physical-period rate on the remaining
+integral in (7) follows from its noise gap.
+
+5. Physical calibrations and limitations
+
+For a massless free scalar in a cubic box of physical side P at
+inverse temperature P, its nonzero Fock momenta 2 pi n/P have
+dimensionless Boltzmann energies 2 pi |n|. The normalized partition
+from those modes is a finite P-independent product. The zero-momentum
+oscillator is spatially invariant and may be regulated separately;
+it factors from both traces in (1). The one-particle momentum orbit
+of n=(1,2,3) has 24 elements, and contains one A2 state of Boltzmann
+weight exp(-2 pi sqrt(14)). This supplies a strictly positive
+P-independent lower bound on p_chi. The criterion thus detects this
+gapless example even though its small fixed spatial shift deficit
+decays as P^(-2), as calculated in SpatialShiftedPartitionMassCriterion.
+
+For a free real scalar with fixed mass mu>0 the unnormalized leading
+excited thermal weight is the one-particle sum
+~(mu/(2 pi))^(3/2) P^(3/2) exp(-mu P). The 13 axis lines have
+only O(sqrt(P)) thermally relevant momenta per line, while the
+full Gaussian momentum packet has order P^(3/2). The high-momentum
+tails are exponentially controlled by the relativistic dispersion;
+two-particle and higher occupation terms are exponentially smaller.
+Thus p_chi is asymptotic to 1/24 times the displayed one-particle
+weight, giving the true mass rate in this calibration.
+
+At an actual gauge-invariant SU(2) slice the A2 sector is already
+present among fundamental elementary plaquette traces. On a
+sufficiently large torus choose a generic translated elementary
+square with 24 distinct rotated unoriented squares. Their trace
+functions are Haar-orthonormal (in a cross term integrate a link
+on just one square). Their signed A2 sum is nonzero and has exact
+single-cut noise energy 6. Under the kinetic-only Wilson transfer
+these traces have eigenvalue (I_2(beta)/I_1(beta))^4. Consequently
+gauge invariance alone does not force A2 to involve a multiparticle
+excitation or additional plaquettes. The magnetic half-weights in the
+actual interacting transfer still determine the physical rate in (3).

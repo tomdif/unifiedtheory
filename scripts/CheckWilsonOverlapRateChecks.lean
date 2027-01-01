@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonOverlapRateChecks
+
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.norm_completion
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.split_inner
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.edge_cost
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.product_norm
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.completion_derivative
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.gradient_sum
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.sparse_constant
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.kinetic_error
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.split_cost
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.absorb_root
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.dissipation
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.multiplicity
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.half_energy
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.n32_multiplicity
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.n32_widest
+#print axioms UnifiedTheory.Audit.WilsonOverlapRateChecks.n32_obstruction

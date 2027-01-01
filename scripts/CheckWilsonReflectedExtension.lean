@@ -1,0 +1,17 @@
+import UnifiedTheory.Clay.YangMills.WilsonReflectedExtension
+
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.extend_dominated
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.limit_dominated
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.build_hierarchy
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.positive_of_match
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.reading_limit
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.first_of_drop
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.midpoint_log_convex
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.initial_step
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.integer_decay
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.decay_of_drop
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.gap_of_drop
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.projected_step
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.drop_of_pairs
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.wilson_gap
+#print axioms UnifiedTheory.Clay.YangMills.WilsonReflectedExtension.wilson_gap_from_rectangles

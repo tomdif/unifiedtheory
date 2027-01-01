@@ -1,0 +1,239 @@
+CONNECTED CUBIC CANCELLATION IN THE PHYSICAL TRANSFER CORRECTION
+2026-11-16. Analytical identities and floating-point fixed-box diagnostics.
+Physical continuum Yang--Mills mass gap UNPROVED. Not Lean formalized.
+
+1. What this establishes
+Continue the actual pinned Wilson transfer expansion of
+PinnedTransferNonlinearCorrection.txt, retaining every spatial and temporal
+plaquette, anchored gauge integration, Haar factor and vacuum correction.
+The new result is an exact cancellation of all disconnected cubic mixing
+in the ENTIRE lowest Gaussian singlet cluster. Its remaining contribution
+to the energy coefficient is a negative semidefinite matrix. This is a
+statement about one contribution to the coefficient, not the full gap.
+
+The coefficient of 1/beta can now be evaluated without constructing the
+degree-five Hermite space or subtracting two extensive cubic resolvents.
+When the lowest spatial mode has multiplicity m, only
+ C(r,3)-C(r-m,3)
+determinant coefficients are needed, where r is the spatial quotient
+dimension. For fixed m this is O(r^2), instead of O(r^3). The direct
+kernel coefficient is computed by mixed covariance derivatives and
+pairwise plaquette determinants, with no polynomial truncation beyond
+the previously justified fixed-box expansion.
+
+Numerically, the full first singlet cluster has dimension three for
+n=2,...,5. The complete lowest energy coefficients are:
+ n   quotient r    Gaussian energy Delta_n^0       d_n (floating point)
+ 1      3          2.633915793849633               -0.068826521696740
+ 2     23          1.694842013662834                0.114273542075924
+ 3     73          1.514578651431112                0.177344207604486
+ 4    165          1.342419098096595                0.178475165045943
+ 5    311          1.193983419155831                0.165805872089106
+
+These approximate the coefficient in
+ Delta_n(beta)=Delta_n^0+d_n/beta+O_n(beta^(-3/2)).       (1)
+They are not finite-beta eigenvalues or interval-certified signs. Only
+the n=1 value has the prior exact radical and rational sign certificate.
+The positivity in the other small boxes does not establish a positive
+mass as n grows. No bound on the n-dependent remainder is supplied here.
+
+2. Standard Gaussian coordinates and the first singlets
+Diagonalize the spatial Hessian on the transverse quotient. For its
+positive eigenvalues lambda_j put
+ alpha_j=1+lambda_j/2, omega_j=sqrt(alpha_j^2-1),
+ q_j=1/(alpha_j+omega_j), sigma_j=1/(2omega_j).
+Write x_j in R^3 for independent standard Gaussian mode coordinates in
+the ground-state representation. The limiting normalized transfer T0
+has Hermite eigenvalue product_j q_j^(N_j). In particular
+ sigma_j(1-q_j^2)=q_j.
+
+Let M be the minimum-frequency spatial subspace, of dimension m, with
+q_j=q_* there. Set rho=q_*^2. For any real symmetric matrix S supported
+on M define
+ P_S(x)=(sum_color x_color^T S x_color-3 tr S)/sqrt(6).
+Then <P_S,P_T>=tr(ST), and T0 P_S=rho P_S. These polynomials span the
+whole first singlet cluster; off-diagonal color contractions cannot be
+dropped when m>1. Real matrices suffice because the kernel is real
+self-adjoint; complexification leaves its extremal eigenvalues unchanged.
+
+Let f0=K1 h0/h0 and f_S=K1(P_S h0)/h0. Write R0=(1-T0)^(-1) and
+Rc=(rho-T0)^(-1) on odd singlets. The cubic mixing part of the energy
+quadratic form is
+ D_mix(S,S)=tr(S^2)<f0,R0 f0> - <f_S,Rc f_S>/rho.       (2)
+The direct part comes from K2. Their sum is the matrix
+ D=a0 I-B_E/rho
+from the preceding note. Thus d_n=lambda_min(D), including degeneracy.
+
+3. A cubic Wilson word is one determinant
+For four signed Lie-algebra vectors a,b,c,d in their ORIGINAL word
+order, quaternion multiplication gives
+ [t^3](1-Re(exp(ta)exp(tb)exp(tc)exp(td)))
+ =det(a,b,c)+det(a,b,d)+det(a,c,d)+det(b,c,d)
+ =det(a+b,b+c,c+d).                                    (3)
+Inverse links are represented by negative vectors. The full slab A3 is
+the sum of (3), with weight 1/2 for each boundary spatial plaquette and
+weight 1 for each temporal plaquette.
+
+Conditional on x, write the three determinant rows as A_p x+N_p eta,
+where the noise is standard Gaussian with the same covariance in each
+color. Every internal Gaussian pair contraction in a determinant is
+zero: it identifies two color indices in an alternating tensor. Hence
+ f0(x)=-sum_p w_p det(A_p x)
+      =sum_(I={i<j<k}) c_I w_I(x),
+ w_I(x)=det(x_i,x_j,x_k),
+ c_I=-sum_p w_p det(A_p[:,I]).                         (4)
+The w_I are orthogonal pure degree-three Hermite polynomials with
+norm squared 6 and eigenvalue ell_I=q_i q_j q_k. No degree-one term
+is concealed in (4).
+
+The output soft coordinate conditional on x is
+ y_M=q_* x_M+sqrt(1-q_*^2) eta_M.
+Gaussian integration by parts, or direct noncentral Wick contraction,
+now gives
+ f_S=rho P_S f0+a Q_S,
+ a=2q_*sqrt(1-q_*^2)/sqrt(6).                           (5)
+For each determinant in -A3, Q_S is the sum of its three determinants
+with one mean row replaced by (N_p[:,M] S)x_M. Every monomial in Q_S
+contains a soft mode. Terms involving two noise contractions into P_S
+vanish because they identify two determinant colors. This proves (5)
+without treating cubic source terms as independent random quantities.
+
+4. Exact cancellation for the entire degenerate cluster
+In Gaussian L2 use annihilation a_jc=partial_jc and creation
+a_jc^*=x_jc-partial_jc. For S supported on M put
+ B_S^*=sum_(ij,c) S_ij a_ic^* a_jc^*,
+ B_S=sum_(ij,c) S_ij a_ic a_jc,
+ L_S=sum_(ij,c) S_ij a_ic^* a_jc.
+Every determinant w_I satisfies B_S w_I=0, again by alternating colors.
+Multiplication by P_S therefore splits f0 into degrees five and three:
+ P_S f0=(B_S^* f0+2L_S f0)/sqrt(6).
+Consequently (5) has the orthogonal decomposition
+ f_S=(rho/sqrt(6))B_S^* f0+b_S,
+ b_S=(2rho/sqrt(6))L_S f0+a Q_S.                       (6)
+
+Because all indices in S have the same q_*,
+ T0 B_S^*=rho B_S^* T0,
+ Rc B_S^*=rho^(-1)B_S^* R0.
+The creation/annihilation commutator is exactly
+ [B_S,B_S^*]=6 tr(S^2) I+4L_(S^2).                    (7)
+Here the factor 6 includes three independent colors. It follows that
+ the degree-five part of <f_S,Rc f_S>/rho
+ =tr(S^2)<f0,R0 f0>+(2/3)<f0,L_(S^2)R0 f0>.
+Substituting into (2) cancels the complete first term, leaving
+
+ D_mix(S,S)=-(2/3)<f0,L_(S^2)R0 f0>
+                         -<b_S,Rc b_S>/rho <=0.       (8)
+
+This is a quadratic-form identity, not just a radial-source inequality.
+L_(S^2) is nonnegative and commutes with R0. Rc is positive because
+ell_I<=q_*^3<rho. These facts justify the sign in (8).
+
+For implementation let L_S also denote the induced action of S on
+wedge^3 of the mode space: replace one index of a determinant by S
+and add the three results, respecting determinant orientation. If b_S
+has coefficient vector b in the w_I basis, (8) becomes
+ D_mix(S,S)=-4 c^T L_(S^2) diag(1/(1-ell_I)) c
+                         -(6/rho)sum_I b_I^2/(rho-ell_I).       (9)
+Polarization gives every matrix entry. The first term is not generally
+obtained by squaring the exterior action L_S: L_(S^2) and (L_S)^2
+are different operators. The implementation uses the former.
+
+L_S and Q_S vanish on triples with no soft mode. Thus these triples
+can be excluded BEFORE computing c. This is the stated O(r^2) reduction.
+For m=1, (9) reduces to
+ -4 sum_(I containing s) c_I^2/(1-ell_I)
+ -(6/rho)sum_(I containing s) b_I^2/(rho-ell_I).
+The cancellation is exact even if the discarded vacuum contribution
+is large. No small denominator is replaced by a uniform constant.
+
+5. Direct K2 term through a mixed covariance derivative
+Under the full Gaussian slab law, including temporal gauge variables,
+set k2=A3^2/2-A4-J2. Tilt this law by
+ exp(s sum_color x_M^T S x_M+t sum_color y_M^T T y_M)
+and let F(s,t) be the normalized tilted expectation of k2. Differentiating
+the tilt normalizer and subtracting the centered quadratics gives
+ <P_S(x) k2 P_T(y)>
+ =rho tr(ST)F(0,0)+(1/6)F_st(0,0).
+The vacuum contribution therefore cancels BEFORE bounding or summing:
+ D_direct(S,T)=-F_st(0,0)/(6rho).                       (10)
+
+For a one-color vector of linear field forms Z with covariance C put
+ U=Cov(Z,x_M), V=Cov(Z,y_M). The required covariance derivatives are
+ C_s=2U S U^T, C_t=2V T V^T,
+ C_st=4q_*[U S T V^T+V T S U^T].                      (11)
+The order of S,T matters when they do not commute.
+
+For two cubic determinant triples p,q, let G_pq be their 3-by-3
+cross-covariance. Alternating colors and Wick pairing give
+ E[det(Z_p)det(Z_q)]=6det(G_pq),
+ E[A3^2]/2=3sum_(p,q) w_p w_q det(G_pq).               (12)
+Using covariance jets in (12) gives its mixed derivative, including
+singular G_pq, without inverses or omitted contractions.
+
+For completeness, the fourth-order real part of a four-letter word is
+ sum_i |a_i|^4/24+sum_(i<j)|a_i|^2|a_j|^2/4
+ +sum_(i<j)(|a_i|^2+|a_j|^2)(a_i.a_j)/6
+ +(1/2)sum_{i,j,k distinct; j<k}|a_i|^2(a_j.a_k)
+ +(a_0.a_1)(a_2.a_3)-(a_0.a_2)(a_1.a_3)
+                                  +(a_0.a_3)(a_1.a_2).
+A4 is minus this quantity, summed with slab weights. For component
+covariances G_ij, its expectation is evaluated using
+ E|a|^4=15G_aa^2,
+ E|a|^2|b|^2=9G_aa G_bb+6G_ab^2,
+ E|a|^2(a.b)=15G_aa G_ab,
+ E|a|^2(b.c)=9G_aa G_bc+6G_ab G_ac,
+ E[four-first terms]=9G_01 G_23-3G_02 G_13+9G_03 G_12.
+Apply (11) to these degree-two covariance polynomials. The expectation
+of J2 is linear in the covariance, with the original tree-coordinate
+weights 1/6 on each boundary edge and 1/3 on each temporal gauge variable,
+multiplied by the three colors. This retains the full Haar correction.
+
+6. Actual pinned geometry: no change of model
+Let D be the anchored gauge incidence matrix, Q an orthonormal transverse
+spatial eigenbasis, and J the insertion of the non-tree edges. Define
+ L=J(Q^T J)^(-1), R=(D^T D)^(-1)D^T L, G=D^T D.
+For independent standard Gaussian x,eta,zeta in each color, the actual
+joint slab variables are
+ u=L sqrt(sigma) x,
+ v=L q sqrt(sigma) x+L sqrt(q) eta,
+ z=R(1-q)sqrt(sigma) x-R sqrt(q) eta+G^(-1/2)zeta.      (13)
+The matrices q,sigma are diagonal. For n=1 the interior gauge part is
+empty. These are the tree-gauge boundary logarithms and temporal gauge
+logarithms of the preceding note, not transverse-coordinate substitutes
+for Haar norms. The maps (13) give both conditional rows in (4)--(5) and
+the full covariances in (10)--(12).
+
+The direct and mixing terms separately depend on coordinate choices.
+Only their sum is the physical coefficient; the negative sign of
+cubic mixing does not determine the sign of that sum. In the computed
+boxes some entries of the separate matrices reach magnitude 25 while
+the final lowest coefficient is about 0.17. Bounding those matrices
+individually by absolute values would lose substantial cancellation.
+
+7. Verification and limits
+Reproduction:
+ python3 scripts/probe_yang_mills_connected_cubic.py --sides 1 2 3 4 5
+ python3 scripts/check_yang_mills_connected_cubic.py
+
+The first program evaluates the full degenerate-cluster matrices. It
+recovers the prior exact one-site value to floating-point precision.
+The second independently expands quaternion words into monomials,
+performs recursive Wick contractions including covariance derivatives,
+checks K1 of radial sources by noncentral conditional Wick contraction,
+and builds complete finite Hermite expansions for comparison with (9).
+It includes triples with no soft index, and tests noncommuting symmetric
+tilt matrices. Full actual-slab checks verify the density maps (13) and
+cubic words against the original quaternion expansion for n=1,2,3.
+
+The numerical eigenvalue multiplicities and coefficient signs for n>1
+have not been interval certified. The exact cancellation proof does
+not depend on those numerical observations: it holds for any genuine
+minimum-frequency eigenspace M in a fixed pinned box.
+
+The outstanding estimate is still nonperturbative and uniform at the
+physical scales needed for the continuum mass gap. Neither positive
+fixed-box coefficients nor removal of disconnected cubic terms supplies
+that estimate. In particular, no exchange of n->infinity with
+beta->infinity, no exponential decay rate uniform in the cutoff, and
+no physical continuum lower mass are asserted. This is intermediate
+progress, not a proof of the mass gap or an unsurpassable obstruction.

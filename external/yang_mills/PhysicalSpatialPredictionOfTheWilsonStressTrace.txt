@@ -1,0 +1,172 @@
+Physical-time prediction from spatial translates of the Wilson stress trace
+20 November 2026
+
+1. Spectral inputs and a physical-clock identity
+
+Assume the scalar positive Källén–Lehmann representation of the vacuum-
+subtracted translation-normalized stress trace Θ in the selected
+continuum phase and the short-distance trace law in
+SeparatedWilsonTraceFlowAndItsInvariantMassShells.txt. That note
+derives N(V)=ρ([0,V]) ~ V³/(16π² log² V) at large V. In particular
+there are infinitely many distinct invariant masses. All statements
+below concern the linear observation space of this scalar source.
+Local fluxes, nonlinear observables and other spin channels can
+enlarge the observation space.
+
+Use s>0 and set Φ_s=exp(-sH/2)Θ(0)Ω (centered), so the point source
+has finite Hilbert norm after the buffer. Let T>0 be a physical time.
+For a positive integer n, project exp(-nTH)Φ_s onto the closed span
+of all spatial translates of exp(-iTH)Φ_s for integers 0<=i<n (i is
+an integer index here). Call H_n(s,T) the squared norm of this
+projection divided by the squared norm of its target. For momentum p set
+
+   K_v(p)= ∫ exp(-v E)/(2E) ρ(dM²),          E=sqrt(|p|²+M²).
+
+At almost every p, let A_ij=K_{s+(i+j)T}, b_i=K_{s+(n+i)T}, and
+c=K_{s+2nT}. Then
+
+    1-H_n(s,T) = ∫ [c-bᵀA⁻¹b] d³p / ∫ c d³p.                       (1)
+
+In the cyclic spectral representation the target is the monomial
+q^n, q=exp(-TE), and the observed polynomials have degrees less than
+n with coefficient functions of p. The direct integral projection
+is measurable. Its optimal coefficient functions can be truncated
+on increasing sets of bounded coefficients, momentum and Gram norms.
+Spatial translates generate each coefficient space by uniqueness
+of the Fourier transform of finite measures. This proves (1), also
+with the usual common (2π)^(-3) measure in both integrals. For p≠0
+the scalar measures are finite after buffering. Their q-support is
+infinite by the high invariant-mass law. The Gram matrices for the
+first n and n+1 monomials are therefore positive definite. In
+particular 0<H_n(s,T)<1 for every finite n at any positive s,T.
+
+The same fraction holds if the translation parameters at each time
+are restricted to any nonempty open spatial ball. For a vector
+orthogonal to those translates, each corresponding spatial matrix
+coefficient is real analytic: the spectrum condition |P|<=H and
+the buffer imply ||exp(r|P|)Φ_s|| <= ||Φ_(s-2r)|| for r<s/2.
+Vanishing on the ball implies vanishing on all of R³, hence equality
+of the closed spans. This is an assertion about unrestricted
+coefficients and closed linear spans. It gives no uniform condition
+number for continuation from a smaller spatial patch. The source
+also has a time buffer. It differs from observing the bare links
+on a single microscopic cut.
+
+2. How much does each clock recover at short physical distances?
+
+Fix τ>0 and put T=τs. Set k=s|p|. For every λ,k>0,
+
+  K_(λs)(k/s)/[s N(s^(-2))] -> 3 exp(-λk) P_λ(k),
+  P_λ(k) = 8k²/λ³ + 24k/λ⁴ + 24/λ⁵.                               (2)
+
+Indeed ρ(d(u/s²))/N(s^(-2)) tends vaguely to 3u²du by regular
+variation. After substituting y=sqrt(k²+u), the limiting integral
+is 3 ∫_k^∞(y²-k²)²exp(-λy)dy. This evaluates to (2).
+The integrated convergence does not assume a density for ρ.
+The rescaled measures put at most one unit on [0,1] and have
+uniform polynomial bounds on dyadic intervals above 1 by regular
+variation. Thus their integrals against exp(-c sqrt(u)) are bounded.
+The integrable radial majorant C k exp(-c k) follows from
+k²/sqrt(k²+u)<=k and sqrt(k²+u)>=(k+sqrt(u))/sqrt(2).
+This also bounds the rescaled residual by the target diagonal.
+
+Set L_ij=P_(1+(i+j)τ)(k), z_i=P_(1+(n+i)τ)(k), P=P_(1+2nτ)(k),
+and w=k²exp(-(1+2nτ)k). The limiting polynomial Gram matrix L
+is positive definite by the continuous limiting measure. Dominated
+convergence in (1) and extraction of the common exponentials give
+
+   lim_(s↓0) H_n(s,τs) = ∫ w zᵀL⁻¹z dk / ∫ w P dk.                 (3)
+
+For τ=1, numerical evaluations of this one-dimensional formula give
+
+    clocks n     retained squared norm     missed squared norm
+       1            0.2872927830               0.7127072170
+       2            0.8076656064               0.1923343936
+       3            0.9648912346               0.0351087654
+
+The integrals are the exact result. For the decimals, use the
+rational polynomial det(L_extended)/det(L) for P-zᵀL⁻¹z and
+48-digit quadrature on [0,1] and [1,infinity). Each row predicts
+the next clock after its own n observations. For n=1 there are
+also sharp pointwise bounds independent of quadrature,
+
+  243/1024 <= P_2(k)^2 / [P_1(k)P_3(k)] <= 27/64.                   (4)
+
+Multiply the lower inequality by 1024 P_1P_3 and the upper by
+64 P_1P_3. The respective differences are exactly
+64 k²(7k²+12k+3) and (4/3)(48k³+124k²+84k+21). Equality in the
+first bound occurs at k=0; the second is approached at infinity.
+All these UV fractions are shared by spectra with arbitrarily
+different infrared behavior if their high-mass law agrees.
+
+3. Late time and what spatial prediction can discriminate
+
+With fixed T>0 and any fixed n the retained fraction tends to one
+as s→∞, whether or not the scalar has a positive lower mass edge M_*.
+Already the span contains Φ_s. Squared correlation of that one vector
+with the target is C(s+nT)^2/[C(s)C(s+2nT)], with C(v)=∫K_v d³p up
+to normalization. Its limit is one because the positive heat ratios
+C(s+b)/C(s) tend to exp(-b M_*) for each b>0. The tilt concentrates
+at its spectral infimum: bound the mass above M_*+ε by a fixed
+earlier heat times an exponential and lower-bound by any positive
+subthreshold interval ending at M_*+ε/2.
+
+The optimal one-clock multiplier retains information lost in its
+integrated fraction. At each fixed momentum modulus q>0 it is
+F_s(q)=K_(s+T)(q)/K_s(q). The same concentration on the invariant
+mass shells gives F_s(q)→exp(-T sqrt(q²+M_*²)). Therefore
+
+ lim_(q↓0) lim_(s→∞) -log[F_s(2q)/F_s(q)]/(Tq)
+       = 1 if M_*=0, and 0 if M_*>0.                                 (5)
+
+The two positive momenta avoid a possible singularity at q=0.
+A Wilson-specific strict upper bound below one for this ordered
+quantity would exclude massless scalar support. Inferring the full
+physical gap from a scalar channel would require separate spectral
+coverage. Neither the ultraviolet fractions nor near-perfect
+late spatial prediction furnish that bound.
+
+4. A spatial locality obstruction for the actual short-distance law
+
+Write a_(s,T)(x) for the inverse spatial Fourier transform, with
+measure d³p/(2π)³, of the optimal one-clock multiplier F_s(|p|).
+It exists as a bounded continuous function since 0<F_s(q)<=exp(-Tq).
+Take T=τs. Equation (2) and this upper bound show by dominated
+convergence in L¹(d³k) that, uniformly in y in R³,
+
+ s³ a_(s,τs)(sy) -> a_τ(y) = Fourier⁻¹[A_τ](y),
+ A_τ(k)=exp(-τk) P_(1+τ)(k)/P_1(k),   k=|k_vector|.                 (6)
+
+The limiting convolution kernel has a positive algebraic tail with
+an explicit coefficient,
+
+ a_τ(y) = [8(1-(1+τ)^(-5))/π²] |y|^(-8) + O_τ(|y|^(-10)).         (7)
+
+To verify (7), write L_v(k)=v^(-5) exp(-vk)[(vk)²+3vk+3].
+Then A_τ=L_(1+τ)/L_1. The Taylor series of exp(-x)(x²+3x+3)
+starts 3-x²/2+x⁴/8-x⁵/15+O(x⁶). Odd powers one and three vanish,
+and the coefficient of k⁵ in A_τ is -(1-(1+τ)^(-5))/45.
+All derivatives of kA_τ(k) decay exponentially at infinity and
+are integrable. The radial inverse Fourier formula is
+
+ a_τ(r) = (2π² r)^(-1) ∫_0^∞ k A_τ(k) sin(kr) dk.
+
+Repeated integration by parts leaves the first nonzero boundary
+term -[k A_τ(k)]^(6)(0)/(2π² r⁸). The next possible term is
+O(r^(-10)). This gives (7) including its sign.
+
+It follows for every τ>0 that
+
+ lim_(s↓0) ∫ (|x|/s)^5 |a_(s,τs)(x)| d³x = +infinity.              (8)
+
+For each fixed upper radius L in rescaled coordinates, (6) gives
+convergence of the truncated integral to that for a_τ. By (7) these
+truncated limiting integrals grow as
+[32(1-(1+τ)^(-5))/π] log L + O_τ(1). Let L grow AFTER taking the
+lower limit in s. No bound uniform on a growing y-window was assumed.
+In particular a normalized exponential locality estimate on the time
+scale s, with bounded integral prefactor and positive rate in x/s,
+is incompatible even with the genuine ultraviolet spectral input.
+This does not exclude a physical exponential locality length remaining
+strictly positive as s tends to zero. Thin low-mass tails and positive
+mass edges have identical predictions in (6)-(8) under the same UV law.

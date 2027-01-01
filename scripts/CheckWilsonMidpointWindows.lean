@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonMidpointWindows
+
+#print axioms UnifiedTheory.Audit.WilsonMidpointWindows.envelope_order
+#print axioms UnifiedTheory.Audit.WilsonMidpointWindows.trace_loss
+#print axioms UnifiedTheory.Audit.WilsonMidpointWindows.lower_normalizer
+#print axioms UnifiedTheory.Audit.WilsonMidpointWindows.recenter
+#print axioms UnifiedTheory.Audit.WilsonMidpointWindows.weighted_normalization
+#print axioms UnifiedTheory.Audit.WilsonMidpointWindows.iid_loss
+#print axioms UnifiedTheory.Audit.WilsonMidpointWindows.moment_ratio
+#print axioms UnifiedTheory.Audit.WilsonMidpointWindows.tail_exponent
+#print axioms UnifiedTheory.Audit.WilsonMidpointWindows.window_cost
+#print axioms UnifiedTheory.Audit.WilsonMidpointWindows.entropy_modulus

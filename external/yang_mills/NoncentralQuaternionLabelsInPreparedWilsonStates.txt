@@ -1,0 +1,126 @@
+Discarding noncentral quaternion labels in a physical Wilson preparation
+19 November 2026
+
+1. Physical approximation and which variables it retains
+
+Use the Wilson transfer P=exp(-aH), original pi=h^2 dHaar, and the same
+aligned spatial erasure estimate as LowCenterSignDegreeAfterPhysicalWilsonHeat.txt.
+Choose M spatial links J no two of which touch the same spatial face.
+There is a gauge-invariant version of the following observation. Retain
+all links outside J. For each e in J retain its orbit under eight
+left rotations in a frame determined by the outside links. The group
+is Q8={1,-1,i,-i,j,-j,k,-k} of unit quaternions. The eight possibilities
+on each orbit are its labels. Let B_K be the closed span of readings
+using these retained data and inspecting labels of at most K links
+at a time. The Hilbert norm and orthogonal projection Pi are the
+actual stationary-cut ones, including the gauge-invariant restriction.
+Then for absolute positive c,C, b sufficiently large and
+
+             C(1+M exp(-b/10)) <= K < M,
+
+                       ||(I-Pi) P^(1/2)|| <= 2 exp(-c K).             (1)
+
+At K=M the error is zero. For H<=E multiply the right side by e^(aE/2).
+For the normalized preparation g=exp(-sH/2)F/sqrt(G(s)), s>=a, multiply
+by sqrt(G(s-a)/G(s)), G(s)=<F,exp(-sH)F>. The error is relative to the
+norm of this very preparation. The constants can be enlarged to give
+any fixed power of a by adding the corresponding multiple of log(1/a)
+to K for the operator estimate, and for preparations with a uniformly
+bounded heat ratio. A polynomially growing ratio costs an additional
+multiple of log(1/a). The six noncentral rotations have angle pi/2 and do change the
+adjoint link. The retained orbit is still a continuous variable.
+
+One covariant choice of frame works as follows. The graph of retained
+links is connected, since a missing edge can be replaced by the other
+three sides of a square, all retained. Choose a retained spanning tree.
+Use two distinct retained chords and their tree-based holonomies at a
+root. On the even tori of side >=4 these chords exist: at most 3V/4
+edges are selected out of 3V. Their imaginary vectors are nonzero and
+noncollinear except on a Haar-null set, since for fixed tree links they
+are independently Haar before imposing the positive Wilson density.
+Orthonormalize the two vectors and take their oriented cross product.
+Transport the axes by the tree to each tail. This defines Q8 at that
+tail, covariantly under vertex gauges. Each left action preserves Haar,
+fixes all retained outside links and leaves all the frames unchanged.
+Its product action is free. Conditional Haar averaging over the finite
+orbit gives independent uniform labels. A section is only a choice of
+origins; the space of functions of any subset of labels is intrinsic.
+
+2. Cost of rotations at a favorable link
+
+Let S_e denote the sum of the four spatial prices at e, and set t=1/10.
+Call e clean at x if S_e<=t. After a left rotation of angle theta,
+the loss in the sum of the four real plaquette traces is at least
+
+       (4-t)(1-cos theta)-sqrt(8t) |sin theta|.
+
+Indeed on each face the real part of the rotated holonomy has form
+cos(theta) Re U_p plus a term bounded by |sin(theta)| |Im U_p|.
+Inversion, moving the basepoint, and conjugation preserve this bound.
+Sum and use |Im U_p|^2<=2(1-Re U_p). In one kinetic link the log
+density can increase by at most 2b sin(theta/2) by the quaternion
+chordal triangle inequality. Hence the positive Perron equation gives
+a suppression factor exp[-b delta(theta)] in h(rot x)/h(x), where
+
+  delta(theta)=(4-t)(1-cos theta)/2
+                          -sqrt(2t)|sin theta|-2 sin(theta/2).
+
+For theta=pi one has delta=2-t. For theta=pi/2 it is
+2-1/20-sqrt(1/5)-sqrt(2)>1/20. For example sqrt(1/5)<9/20 and
+sqrt(2)<17/12. Write delta for the smaller of these two values, so
+2 delta>1/10. Every nonidentity rotation at a clean link makes the
+link unclean: the spatial action increase there is at least
+2(delta+2sin(theta/2))>t. The other selected links' prices are
+unchanged because their incident face sets are disjoint. A simultaneous
+rotation at j distinct clean links therefore has Perron ratio
+<=exp(-delta b j) and creates precisely j new unclean links.
+
+3. Product-orbit extrapolation and the physical error
+
+For v perpendicular to B_K let W=h^2 v. Pairing against arbitrary
+retained data shows that on almost every product orbit W has zero
+uniform-label conditional mean given any subset of <=K labels. This
+follows from Haar orthogonality exactly as for the binary-sign case.
+In the product decomposition by mean-zero coordinates, each term has
+more than K active labels. Freeze at most l=floor(K/2) unclean ones
+at a good x; each remaining term has >s=K-l active labels.
+
+For a subset D of the n clean coordinates, form F(D) as the SUM of
+the values of W at all patterns that move exactly D by nonidentity
+rotations. Every Boolean Fourier coefficient of F of degree <=s
+vanishes. Indeed for a Boolean test depending on <=s support flags,
+summing F times the test over subsets is exactly summing W over all
+label patterns times a test of <=s labels. The restricted zero
+conditional means make this sum zero. Thus the exact Boolean identity
+from LowCenterSignDegreeAfterPhysicalWilsonHeat.txt equation (4)
+applies to F, with F(empty)=W(x). It uses subsets of sizes j>s
+and coefficients of absolute value binom(j-1,s).
+
+For the contribution from a fixed size j apply pointwise Cauchy to
+the sum of at most binom(M,j) 7^j moves. Upon changing variables by
+each Haar-preserving move, its inverse can contribute only when the
+image has between j and j+l unclean links, with D among those links.
+There are at most binom(j+l,j) 7^j inverse choices at an image. Using
+the Perron ratio above before changing variables gives the upper bound
+on the good-set norm of v, divided by ||v||,
+
+   sum_(j>s) binom(j-1,s) [7 exp(-delta b)]^j
+                       sqrt[binom(M,j)binom(j+l,j)].                  (2)
+
+When j>s we have l<=j; use binom(j-1,s)<=2^j,
+binom(j+l,j)<=4^j and binom(M,j)<=(eM/j)^j. The jth term is at most
+[28 exp(-delta b) sqrt(eM/j)]^j. Thus (2) is <=exp(-cK) for
+K>=C(1+M exp(-2 delta b)), with suitably absolute constants.
+
+For the bad-set physical operator the proof uses only S_e. Magnetic
+erasure on any d=l+1 selected stars and a union bound give
+||1_bad P^(1/2)||<=[binom(M,d) exp((-bt+C_1)d)]^(1/2).
+This is <=exp(-cK) for K>=C(1+M exp(-bt)). Since t=1/10<2 delta,
+this proves (1), by splitting v and taking adjoints. All rotations
+and comparisons are on the original Wilson measure.
+
+Data from different choices of frames or different sets J have different
+orthogonal projections. A bound on each does not establish a bound on
+the projection to their intersection. In particular (1) controls the
+specified discrete noncentral labels, while the phase information in the
+remaining continuous orbit variables can still carry a slow state.

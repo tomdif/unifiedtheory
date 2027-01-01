@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonJointFlowBounds
+
+#print axioms UnifiedTheory.Audit.WilsonJointFlowBounds.swapped_contraction
+#print axioms UnifiedTheory.Audit.WilsonJointFlowBounds.differentiated_slot
+#print axioms UnifiedTheory.Audit.WilsonJointFlowBounds.derivative_cross
+#print axioms UnifiedTheory.Audit.WilsonJointFlowBounds.normalized_heat
+#print axioms UnifiedTheory.Audit.WilsonJointFlowBounds.heat_action
+#print axioms UnifiedTheory.Audit.WilsonJointFlowBounds.polarize_bracket
+#print axioms UnifiedTheory.Audit.WilsonJointFlowBounds.lift_wedge
+#print axioms UnifiedTheory.Audit.WilsonJointFlowBounds.lift_adjugate
+#print axioms UnifiedTheory.Audit.WilsonJointFlowBounds.connected_degree
+#print axioms UnifiedTheory.Audit.WilsonJointFlowBounds.positive_split

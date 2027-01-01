@@ -1,0 +1,323 @@
+JOINT FORWARD-PROBE LIMITS WITH THE ACCEPTED PHYSICAL TIME
+2026-11-16. Twenty-third swarm round. Continuum mass gap UNPROVED.
+
+1. Result and scope
+
+The ordered joint Gram limits in SwarmJointCoarseSourceLimits admit a
+single positive-energy, strongly continuous physical time semigroup.
+It agrees exactly with the accepted source semigroup on a closed
+reducing subspace. Orthogonally projecting the limiting coarse probes
+into that subspace therefore gives genuine states of the accepted
+continuum theory, with their correct aligned physical clock a_m.
+
+This uses the original finite-torus Wilson reflection identities,
+the actual complete forward kernels, and a refinement of the accepted
+MESH-FIRST, THEN VOLUME order. It does not import the distinct stationary
+finite-spatial-cutoff chain used in earlier notes. No effective Wilson
+action, predictor injectivity, or posterior-as-physical-adjoint claim
+is used. All selected branches, shared tags and output normalizers stay
+in the forward kernels.
+
+There is also an actual nesting theorem for the CLOSED raw probe images
+after these limits. It needs only uniform continuity in the finite noise
+parameter vector, not continuity of a minimizing predictor in its input.
+Together with the exact halo inequality this removes a possible kernel
+of the joint time step. This strengthens a merely discrete time-space
+construction to a common strongly continuous semigroup.
+
+Neither coarse completeness in the accepted source space, subsequence
+independence, nor an exponential physical decay estimate follows. The
+joint Hilbert space can have a sector orthogonal to all accepted sources.
+
+Primary source revision55ba9fc36293b3f4d52c6b1f813169a0be76ee98 under
+ tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/.
+Relevant receipts: Cells/Cut.lean21-26,60-62 (site/link reflections);
+Cells/Certificate.lean15-23 (positivity for EVERY cut);
+OS/Flow.lean21,52-92 (symmetry, bounded translates and OS contraction);
+RG/History.lean202-247 (fixed calendar and actual beta band);
+RG/Block.lean (parameter-independent tags/prediction and final noise);
+Extraction/Orders.lean (one common mesh sequence and Order.refine).
+ForwardRGPhysicalTimeBridge proves the original forward Gram and halo
+identities. SwarmJointCoarseSourceLimits supplies the joint extraction.
+The present proofs are analytical; no Lean theorem is asserted.
+
+2. One joint Gram, with both seams and the original order
+
+Let S be the accepted mixed-hierarchy source Hilbert space and
+E_S(t)=exp(-t H_S) its accepted positive-energy semigroup. Use the
+countable dense positive-time separated smeared source core from the
+companion note, including the vacuum and all shifts in
+D=union_m a_m Z. Its fine representatives are the complete calibrated
+source words, including every physical normalization and smear weight.
+
+At each retained level j use the countable invariant representation
+polynomials q on every finite link support whose full VERTEX support
+is strictly beyond the halo H_j in the positive time direction. Their
+fine representatives are the complete forward pullbacks P_(N,j)q.
+Include all allowed lattice placements. Set R_q=||q||_infinity.
+
+The mixed and cross-level Grams are EXACT fine reflected expressions
+
+ B_(N,p)(F_N,P_(N,j)q),
+ B_(N,p)(P_(N,j)q,P_(N,k)r),
+ B(F,G)=integral conj(theta F)G dmu.                    (1)
+
+In particular the second line is not replaced by an arbitrary product
+of observations in a same-half multilevel RG chain. Each entry in(1)
+is included among the scalar coordinates of the common extraction.
+The companion note first refines the mesh sequence SIMULTANEOUSLY for
+all periods, then refines the accepted volume sequence. Source-source
+entries retain exactly their accepted values.
+
+Every finite label/shift family eventually fits both torus seams. If
+all original fine supports lie at 0<t<=M and every shift is at most s,
+a common sufficient period condition is P>2(M+s), in addition to the
+positive halo margins. The special pairing reflected about s/2 needs
+only P>2M+s; we use the larger bound when also taking translated norms
+against the original plane. One never asks a finite torus to contain arbitrarily
+large shifts. Identities hold on admissible tails, then pass through the
+two successive limits. Nonlocal periodic transport is not discarded.
+
+Every limiting finite Gram is positive semidefinite. Its null quotient
+and completion define J. The unchanged dense source Gram embeds S
+isometrically as a CLOSED subspace of J. Write u_j(q) for the joint
+coarse vector. For any bounded local invariant q on its admissible
+support, polynomial approximation extends this notation and gives
+
+             ||u_j(q)||_J <= ||q||_(L2(mu_j)).           (2)
+
+Indeed the same-level original forward Gram equals the coarse reflected
+Gram, whose absolute value is bounded by ordinary L2 using reflection
+invariance. The companion's strictly positive limiting local densities
+make this extension unambiguous.
+
+3. Aligned shifts are positive self-adjoint contractions
+
+Initially fix m and let J_m be the closed span of S and the probes at
+levels j>=m. Translation by a_m is integral on every such grid. On the
+formal source/probe labels let tau_n translate forward by n a_m.
+Exact original translation and reflection symmetry give, after limits,
+
+       <tau_n X,tau_k Y> = <X,tau_(n+k)Y>.              (3)
+
+No boundedness or well-definedness on null classes is assumed here.
+For a finite linear combination X, its translated norms have a bound
+M_X independent of the nonnegative integer n. A source term has its
+accepted norm ||E_S(n a_m)Phi||<=||Phi||; a coarse term has norm<=R_q
+at every translate by the sup norm contraction of its actual kernel.
+The finite-sum bound follows from the triangle inequality of the PSD
+Gram. Uniform reflected source budgets also bound the corresponding
+finite-cutoff expressions on each admissible tail.
+
+Put d_n=||tau_n X||. Equation(3) and Gram Cauchy--Schwarz imply
+
+ d_n^2 <= d_0 d_(2n),
+ d_n <= d_0^(1-2^(-r)) M_X^(2^(-r)).                    (4)
+
+If d_0=0 the first inequality already gives d_n=0. Otherwise let r grow.
+Thus tau_n respects null classes and contracts their norm. It extends
+to a contraction T_m^n on J_m. Equation(3) makes T_m self-adjoint.
+
+For positivity use the ORIGINAL LINK reflection, not positivity of
+pointwise kernels. Set s=a_m. The fine integer s/a_N is odd because all
+blocking factors are odd. Reflection about s/2 is consequently a link
+seam. With theta_c reflection about c, theta_(s/2)tau_s F=theta_0 F, so
+
+ <X,T_m X>
+   =lim integral conj(theta_(s/2)(tau_s F_N))tau_s F_N dmu_N
+   >=0.                                                (5)
+
+All translated source/probe cones lie strictly on the positive side
+of this cut and inside its other seam for sufficiently large period.
+Cells.Certificate.laws supplies positivity for both site and link cuts.
+Hence 0<=T_m<=I. Its restriction to S is exactly E_S(a_m). As a bounded
+self-adjoint operator with invariant S, it reduces S.
+
+At this stage T_m could in principle have a kernel outside S. A generic
+positive discrete contraction need not be a continuous physical heat
+step. Sections4-5 remove that kernel using the actual forward locality.
+
+4. Actual raw image nesting survives the ordered limits
+
+Use the safe physical halos
+
+ h_j=(J_(j+1)+4)a_j,
+ H_j=a_j[(3/2)(J_(j+1)+4)+3/4].                         (6)
+
+The exact scale relations a_(j+1)<=a_j/3 and
+J_(j+2)<=J_(j+1)+1 give
+
+ H_j-h_j=a_j[(1/2)J_(j+1)+11/4] >= H_(j+1).
+ Thus H_j >= sum_(i=j)^(k-1)h_i + H_k.                  (7)
+
+Suppose q is supported at times greater than H_j+delta with delta>0.
+For j<k the ACTUAL finite-step pullback r_t=P_(k,j)q is supported on
+a fixed finite unwrapped set at times greater than H_k+delta. It is
+bounded by R_q and invariant. Its finite parameter vector consists of
+the accepted noise parameters at levels j,...,k-1. These range over
+fixed compact intervals by History.Conv.band. The calendar, tag tests,
+tag probabilities and predictions at these fixed levels do not depend
+on those noise parameters.
+
+For the normalized SU2 output noise n_t(vQ^-1),
+
+ partial_t log n_t=Re(vQ^-1)-E_(n_t)Re,
+ sup_U ||k_t(U,.)-k_s(U,.)||_1 <=2b|t-s|,               (8)
+
+on b required output links. Differentiate the normalized product,
+integrate its absolute derivative, then take its complete tag mixture.
+The result is uniform in U, even across input-dependent branch jumps.
+Markov contraction and finite-step telescoping show that t->r_t is
+uniformly continuous into the SUPREMUM norm on its finite input set.
+Thus {r_t} is compact in that norm. No Feller assumption is used.
+
+At level k, the actual marginal on a finite set E has a uniform Haar
+density ceiling exp(2 tbar_k |E|), for all N>k and admissible periods.
+Choose a finite parameter net. Approximate each of its bounded invariant
+r_t by a fixed invariant representation polynomial in Haar L2 on E.
+Such approximation follows from compact-group polynomial density and
+gauge averaging; rational coefficients in fixed invariant bases suffice.
+The density ceiling makes the error uniform in actual marginal L2.
+The finite parameter net makes it uniform for ALL accepted parameters.
+Therefore, for each epsilon>0, finitely many fixed polynomials q_l at
+level k, all on E, obey
+
+ min_l ||P_(N,j)q-P_(N,k)q_l||_(fine OS) <=epsilon        (9)
+
+uniformly on admissible N,p tails. To prove(9), use exact composition
+P_(N,j)=P_(N,k)P_(k,j), Jensen for the actual pushed probabilities,
+and fine OS norm<=ordinary fine L2. All normalizers remain present.
+
+Each of the finitely many squared distances in(9) has a joint Gram
+limit; finite minimum commutes with both successive limits. Consequently
+u_j(q) belongs to the closed span Khat_k of level-k probes. Hence
+
+                      Khat_j subset Khat_k, j<k.       (10)
+
+This proof does not use inverse Gram matrices, a limiting predictor's
+injectivity, or any input-field continuity. It also avoids selecting a
+different parameter-dependent polynomial AFTER each cutoff limit.
+It uses only finite fixed approximating families. Arbitrarily large
+support-dependent density constants are harmless for this CLOSED-RANGE
+statement; they would not be harmless for a stable inverse estimate.
+
+5. Common space, compatible roots, and absence of an instantaneous kernel
+
+By(10) the closed span of S and union_(j>=m)Khat_j is the same J for
+every m. Thus all T_m act on J. On the dense generators at levels
+j>=k>=m, the exact shift identities imply
+
+           T_m=T_k^(a_m/a_k).                           (11)
+
+All operators are positive contractions. Uniqueness of positive roots
+in functional calculus gives T_k=T_0^(a_k/a_0); in particular all their
+kernels coincide. These identities do not assume a continuous time
+semigroup in advance.
+
+Let u_j(q) have the excess margin delta used above. Choose k>j with
+a_k<delta. The level-k approximating polynomials in(9) are supported
+strictly after H_k+delta. Shift each BACK by a_k; its support is still
+strictly beyond H_k, so it is another legitimate level-k label. Every
+approximant therefore belongs to range(T_k). It is orthogonal to the
+common kernel, and its norm limit u_j(q) is orthogonal as well. Every
+source vector is also orthogonal to this kernel: S reduces T_0 and
+T_0|S=exp(-a_0 H_S) is injective. These source/probe generators are dense
+in J by definition. The common kernel is consequently zero.
+
+The spectral logarithm now defines a densely defined nonnegative
+self-adjoint operator on J,
+
+ H_J=-(1/a_0)log T_0,
+ E_J(t)=exp(-t H_J),   E_J(a_m)=T_m.                     (12)
+
+Injectivity, not a spectral gap away from zero for T_0, is what makes
+this logarithm densely defined and E_J strongly continuous at t=0.
+Equation(12) agrees with every original aligned translation. S reduces
+H_J and E_J(t), with H_J|S=H_S. The clock is PHYSICAL time t; neither
+the RG index nor the number of conditional updates is substituted for it.
+No finite-spatial stationary chain has entered this proof.
+
+6. Genuine accepted coarse probes and finite-buffer independence
+
+Let Pi_S be the orthogonal projection in J. Define the accepted vector
+
+                  psi_j(q)=Pi_S u_j(q).                 (13)
+
+Its pairings with the dense source core are exactly the ordered limits
+of the original mixed source/probe Grams. It satisfies ||psi_j(q)||<=R_q
+and, for every integer n>=0,
+
+ E_S(n a_j)psi_j(q)=psi_j(tau_(n a_j)q).                 (14)
+
+For arbitrary real t its physical heat evolution is E_S(t)psi_j(q).
+Only aligned times are identified with literal coarse lattice shifts.
+The companion's limiting mixed density Y represents the same pairing;
+no Euclidean posterior C is declared to be the physical adjoint.
+
+Khat_j is invariant under T_j by forward translations, hence reducing.
+Because T_j is an injective function of H_J, Khat_j reduces the full
+physical semigroup. Its accepted projected image need not itself be
+closed; define K_j=closure(Pi_S Khat_j). Commutation of Pi_S with E_J
+shows that K_j is reducing for H_S, and(10) gives K_j subset K_k.
+
+An arbitrarily large FIXED extra future buffer does not change Khat_j
+or K_j. Indeed the restricted T_j is positive self-adjoint and injective,
+so each T_j^n has dense range on either reducing subspace. Translating
+by n a_j places all probes beyond the extra buffer, and their images
+span that dense range. The reverse containment is automatic. This is
+a closed-span assertion without a uniform backward-heat estimate.
+
+7. Reconstruction distances, extra sectors, and the remaining gap input
+
+For Phi in S and any joint probe combination u,
+
+ ||Phi-u||_J^2
+   =||Phi-Pi_S u||_S^2+||(I-Pi_S)u||_J^2.               (15)
+
+Thus finite-cutoff regularized Gram errors that converge to the LEFT
+side give valid upper bounds for accepted reconstruction error. They
+need not converge to the projected error itself. In R^2 with S=span(e1)
+and raw probe span=span(e1+e2), the distance of e1 to the raw span is
+1/sqrt(2), whereas its distance to the projected span is zero. Possible
+extra joint components cannot be silently removed from a Gram inverse.
+
+Conversely an actual raw physical estimate passes to projected probes
+when it is an estimate of a positive function of H_J. For example
+
+ <psi,(E_S(t)-E_S(2t))psi>
+       <= <u,(E_J(t)-E_J(2t))u>,   psi=Pi_Su.            (16)
+
+The dyadic difference is positive for H>=0 and removes the entire
+zero-energy space, including a possible nontrivial mixed-hierarchy
+vacuum sector. A common exponential bound on the right would exclude
+the corresponding positive-energy interval on closure(union_j K_j).
+There is currently no such bound through the nonperturbative crossover.
+
+Nor is closure(union_j K_j)=S proved. The existence of this precise
+accepted physical observation family closes the JOINT-LIMIT/CLOCK
+identification issue, not the remaining lower observation or relative
+reconstruction estimate on all low-energy source states. The actual
+ordinary/mixed compactness estimates are upper bounds, not that lower
+bound. No physical mass gap follows from the present theorem.
+
+8. Verification scope
+
+The companion probe checks exact reflection/translation Gram algebra,
+the null-vector issue, compatible positive roots and physical clocks,
+halo inheritance and preserved excess margin, actual SU2 normalized
+noise parameter continuity, and projected versus joint reconstruction.
+Finite models are explicitly algebra diagnostics, not simulations of
+the accepted nonlinear predictors or numerical proof of the continuum
+theorem. The original-law and limiting assertions are proved above.
+The verification receipt records the completed diagnostics, analytical
+reviews and hashes. No prior artifact, Lean file or manifest is changed.
+
+Seventeen high-level cases and Python compilation PASS:4 exact halo/
+odd-clock cases,4 rational cyclic-transfer reflection/null/translation
+cases,3 actual normalized SU2 noise-mixture continuity cases,3 compatible
+root and projected-clock cases,1 common-kernel safeguard, and2 joint
+versus projected reconstruction examples. Parent full analytical review
+sections1-7 PASS; both independent peer reviews sections3-7 PASS. The
+common safe period bound was clarified to P>2(M+s), and the diagnostic
+was rerun after that clarification. Prior owned four artifact hashes
+were revalidated unchanged; no dependent background process remains.

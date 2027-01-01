@@ -1,0 +1,200 @@
+Positive center averages at the two cut slices
+
+The eight-twist scalar in ElectricFluxSectorReplicaMassCriterion.txt
+has an exact probability representation using ordinary Wilson samples.
+A second estimate bounds the second level of each electric sector by
+the spectral gap in the center-invariant sector. It yields a sufficient
+criterion using only neutral-sector purity at a shorter time on the same
+spatial torus. The decay required of that purity remains open.
+
+1. A positive experiment with ordinary Wilson endpoint pairs
+
+Let n be even, Z=Tr K^n, and A=K^(n/2)/sqrt(Z). The original antipodal
+cut law has density A(x,y)^2 on probability Haar. Write d=8 and G for
+the group of spatial center transformations. For two pairs define
+
+ L(X,Y)=average_g A(x1,g y1) A(x2,g y2),
+ H(X,Y)=average_g A(x1,g y1)^2 A(x2,g y2)^2.
+
+Write Ls,Hs for the same functions after swapping the two right ports.
+The kernel L is the positive pointwise kernel of M(A tensor A), where
+M=average_g U_g tensor U_g projects onto matching electric characters.
+The swap S commutes with M and A tensor A, and (I-S)^2=2(I-S).
+Thus with rho=A^2 and b=Tr[(rho tensor rho)M(I-S)],
+
+                       b=(1/2) integral (L-Ls)^2.                  (1)
+
+Sample two independent ordinary endpoint pairs, flip both right ports
+by ONE uniform g, then swap the right ports with independent probability
+1/2. The output density is (H+Hs)/2. Accept with probability
+
+                     (L-Ls)^2/(H+Hs).                             (2)
+
+The ratio lies in [0,1] since L,Ls are nonnegative and L^2<=H,
+Ls^2<=Hs. Zero-density points can be assigned acceptance zero. The
+overall probability of acceptance is exactly b. This uses no changed
+thermal normalization. Evaluating (2) still requires the original
+half-bridge amplitudes at alternative endpoints or their ratios.
+
+The corresponding single-pair experiment for the trivial character is
+particularly simple. Put A0=average_g A(x,g y), H1=average_g A(x,g y)^2.
+An ordinary endpoint pair followed by a uniform right flip has density
+H1. Accept with probability A0^2/H1. Since all entries are nonnegative,
+
+              1/d <= A0^2/H1 <= 1,       int A0^2 = p_triv.        (3)
+
+The accepted density is exactly nu0=A0^2/p_triv. In operator terms
+A0 is the projected kernel Pi_triv A Pi_triv. The left and right
+averages reduce to a single average by simultaneous center invariance.
+For two independent nu0 endpoint pairs, the Hellinger affinity of their
+joint law and its right-port swap is exactly the neutral thermal purity
+R0=Tr[(Pi_triv rho)^2]/p_triv^2, by multiplying the four positive
+kernels. Thus 1-R0 is a positive squared Hellinger distance divided
+by two. It too can be sampled as a probability: randomly swap the two
+right ports with probability one half; on the resulting mixture of
+densities p and q accept with probability (sqrt(p)-sqrt(q))^2/(p+q).
+This representation, and the lower threshold in (3), hold at any even
+circumference. In contrast, merely taking both endpoints modulo G
+gives the orbital density H1. The factor in (3) is part of the exact
+projection even for a neutral observable. In sector language a neutral
+insertion commutes with G and may act inside every electric sector.
+
+2. A Wilson action estimate for the boundary flips
+
+Let N_s=P/a be the number of sites on a spatial side. In a Wilson
+half-bridge (x,y), apply the chosen spatial seam flips to all spatial
+slices above one internal time step, preserving the integrations by
+Haar invariance and transforming the upper boundary to g y. Precisely
+one sheet of N_s^2 kinetic plaquettes changes sign per active spatial
+direction. Magnetic plaquettes and all other kinetic words keep their
+weights. With Re u=(1/2)Tr u for SU(2), the exact conditional ratio is
+
+  A(x,g y)/A(x,y) = E_(x,y) exp[-2 beta sum_(p in sheet_g) Re U_p]. (4)
+
+Thus |log[A(x,g y)/A(x,y)]| <= 2 beta |g| N_s^2, where |g| counts
+the flipped directions. Equation (4) holds at any intermediate time
+layer and for parallel representatives of each seam, the latter by a
+vertex gauge at the boundaries. This bounds the distortion by area.
+It gives no mesh-uniform smallness of (1).
+
+For identity endpoint links, no pointwise comparison using only center
+link flips can reduce that area power on the identity path. Fix a
+flipped direction and the two transverse spatial coordinates. In the
+resulting spatial-circle/time-strip the product of all transformed
+center plaquettes is -I: interior signs cancel and the lower and upper
+spatial winding holonomies have opposite signs. At least one plaquette
+on every such strip therefore costs 2 beta in the transformed Wilson
+action. The N_s^2 strips are disjoint. Different spatial directions
+use distinct kinetic plaquette orientations. Ordinary SU(2) vertex
+gauges leave all plaquette traces invariant. This count applies to
+pointwise maps by center signs and gauges; (4) involves a full thermal
+average, to which the pointwise lower-cost obstruction does not apply.
+
+3. A comparison of the actual electric-sector energy levels
+
+Let lambda be the Perron eigenvalue of K and h its positive normalized
+Perron vector. Its simplicity and the spatial center symmetry make h
+center invariant. The Doob transform T f=K(h f)/(lambda h) is a real
+reversible Markov contraction on h^2 dx. Its Dirichlet form is
+
+ E(v)=(1/2) int h(x) K(x,y) h(y) |v(x)-v(y)|^2 dx dy/lambda.
+
+Let gamma0 be the spectral gap of I-T on center-invariant functions
+orthogonal to constants, and let lambda_e,1 be the second largest
+eigenvalue in any real electric character, counting multiplicities.
+The following inequality is independent of the number of lattice sites:
+
+        1-lambda_e,1/lambda >= c gamma0,    c=1-8/pi^2.             (5)
+
+For a sector of dimension at least two, take real orthonormal f,g from
+its top two states for T. Each v=cos(theta) f+sin(theta) g has norm one
+and E(v)<=1-lambda_e,1/lambda. Since the character is real and scalar,
+|v| is center invariant. Kernel positivity gives E(|v|)<=E(v). Averaging
+the mean of |v| over theta gives (2/pi) int sqrt(f^2+g^2) h^2 dx,
+which is at most 2 sqrt(2)/pi. Some theta thus has Var(|v|)>=c.
+The neutral Poincare inequality gives (5). One-dimensional sectors
+have no second state. This proof applies to the paired separator kernel
+when its Perron function is positive, simple and invariant.
+
+At any integer n0>=2 the actual traces satisfy Z_e(n0)<=Z_triv(n0).
+Indeed their character Fourier formulas use the same nonnegative terms
+Tr U_g K^n0, which are integrals of K^n0(x,g x). These two comparisons
+let a neutral estimate at shorter time imply the full condition (1).
+Suppose along the original spatial regulators at side P we have even
+integers n0<n, n0/n->theta in (0,1) in each mesh row. Assume the neutral
+sector impurity at that SHORTER circumference has, for all large P,
+
+      limsup_(a->0) [1-R0(n0)] <= C exp(-mu theta P),    mu>0.     (6)
+
+Here the spatial side stays P also for the shorter-time measurement.
+This is a rectangular-torus hypothesis at specified aspect ratio.
+It does not follow from measuring an isotropic smaller torus.
+Let eps=C' exp(-mu theta P) with C'>C, so the eventual mesh row obeys
+1-R0(n0)<=eps. The leading thermal weight inside the neutral sector
+is at least 1-eps and its second weight is at most eps. In particular
+
+ Z_triv(n0)/lambda^n0 <= 1/(1-eps),
+ lambda_triv,1/lambda <= exp(-a m0),
+ m0=log[(1-eps)/eps]/(a n0).
+
+By (5), all eigenvalues beyond the first in each electric sector
+satisfy lambda_e,j/lambda <= exp(-a m1) with
+m1=-log[1-c(1-exp(-a m0))]/a. At fixed P the mesh limit of m1
+is c log[(1-eps)/eps]/(theta P), which tends to c mu as P grows.
+Per sector, the tail normalized by the GLOBAL Perron eigenvalue obeys
+
+  sum_(j>=1) (lambda_e,j/lambda)^n
+    <= exp[-a(n-n0)m1] Z_e(n0)/lambda^n0
+    <= exp[-a(n-n0)m1]/(1-eps).                                 (7)
+
+The full normalization Z(n)/lambda^n is at least one. If p_e is the
+sector weight at n and t_e its normalized total weight below its top,
+then p_e^2(1-R_e)<=p_e^2-(p_e-t_e)^2<=2t_e. Summing (7) proves
+
+       b(n) <= 2d exp[-a(n-n0)m1]/(1-eps).                       (8)
+
+The ordered rate in (8) is at least (1-theta)c mu. The previous note
+therefore gives a gap at least this large on the OS domain under the
+same construction and source assumptions. One can first use any rate
+strictly smaller and take its supremum in the spectral conclusion.
+The positivity of (2)--(4) and the area estimate have not proved (6).
+
+4. Why quotienting the sampled endpoints alone loses information
+
+Here is a reversible positive-semidefinite kernel for which the mutual
+information of the two endpoint orbits tends to zero, the neutral
+impurity at that SAME period tends to zero, and b tends to 1/25.
+The example tests one sampled half-period kernel and its square. It
+asserts no Wilson realization or positive roots at finer time steps.
+
+Take q=2^m and write tr for the field trace F_q -> F_2. Index q^3
+real unit vectors by i=(u,b,c) in F_q^3. On the q^2 coordinates x,y
+their entries are q^(-1)(-1)^tr(u x y+b x+c y). For fixed u they form
+an orthonormal basis. If u differs, summing the product first in y
+vanishes except at one x, giving inner product +1/q or -1/q. The
+union is a tight frame with frame operator q I.
+
+Use states (i,s), s=+1 or -1, and uniform probability measure; the
+group Z/2 flips s. Define the raw half-kernel by
+
+  A((i,s),(j,t)) = A0(i,j)+s t C(i,j),
+  A0(i,j)=2+q 1_(i=j),       C(i,j)=q <v_i,v_j>.
+
+It is strictly positive entrywise. Its two sector operators A0 and C
+are positive semidefinite. The constant row sum makes a scalar multiple
+a reversible Markov operator. With D=q^3, A0's eigenvalues are 2+q/D
+and q/D with multiplicity D-1. C has eigenvalue 1/q with multiplicity
+q^2 and is otherwise zero. Hence Tr A0^2=4+O(1/q), Tr C^2=1, the
+neutral-sector purity tends to one and the other purity equals 1/q^2.
+The other sector has thermal weight tending to 1/5, so b tends to 1/25.
+
+The two orbital endpoints under A^2's antipodal law have density
+proportional to A0(i,j)^2+C(i,j)^2 on uniform i,j. This equals 5 for
+different u, 4 within one basis off the diagonal, and (2+q)^2+q^2 on
+the diagonal. Both marginals are uniform. The same-basis set has raw
+uniform mass 1/q, and the diagonal mass after normalization is O(1/q).
+Its log density is O(log q), so the orbital mutual information is
+O(log q/q). This proves the claimed separation. To use eight center
+elements one can tensor with uniform transitions on a regular action of
+(Z/2)^2; only its invariant sector has positive thermal weight. The
+example leaves the shorter-time assumption in (6) untouched.

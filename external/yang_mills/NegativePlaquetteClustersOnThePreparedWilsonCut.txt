@@ -1,0 +1,175 @@
+Negative fundamental traces on the complete physically prepared Wilson cut
+19 November 2026
+
+1. A full-cut probability bound with physical endpoints
+
+Consider the stationary unmodified isotropic four-dimensional SU(2)
+Wilson lattice at b>=1 with normalized trace Re=Tr/2 and price
+s_p=1-Re U_p. Use the usual aligned even spatial tori with sides >=8;
+take the infinite-time Perron limit at each spatial cutoff. Let P=exp(-aH)
+be its vacuum-normalized physical Markov transfer on L2(pi). On the
+complete central spatial cut with M=3V elementary faces put
+
+        w(x)=number of spatial faces p with Re U_p(x)<0,
+        delta=1+21(1-cos(pi/10))=2.0278131578... .
+
+There are numerical C,c>0 such that, with r=4 and D an integer satisfying
+
+          D>=C(1+M (2+b)^C exp(-delta b)),  b sufficiently large,
+
+     || P^r [9^w 1_{w>D}] P^r || <= C exp(-c D).                      (1)
+
+The brackets denote multiplication on the original cut. The result is
+uniform in spatial volume. For E>=0 the expectation on every unit
+vector with spectral support in [0,E] is bounded by the right side
+times exp(2raE). At time s>=2ra the same bound for a normalized heat
+preparation has factor G(s-2ra)/G(s), for the ordinary connected heat
+of the same source. No boundedness or fourth moment of the input
+wavefunction is needed. Increasing D by a multiple of log(1/a) pays
+any prescribed polynomial accuracy when this ratio is bounded.
+
+2. An action cost exceeding two for an isolated negative trace
+
+For a plaquette angle theta=arccos(Re U_p), 0<=theta<=pi, the five other
+faces of any 3-cube containing p have angles whose sum is at least
+theta. In fact the product of their appropriately transported, oriented
+holonomies equals that of p. Angular distance is bi-invariant and
+satisfies the triangle inequality. Their total price is at least
+5(1-cos(theta/5)): reduce individual angles until they sum to theta,
+then average pairs. For angles summing to at most pi, replacing a pair
+by its average decreases the sum of the two prices, by the half-angle
+identity for the cosine.
+
+A selected spatial plaquette belongs to four different elementary
+3-cubes in four-dimensional spacetime. Their other five faces, the
+twenty wings, are distinct. For a negative trace theta>=pi/2, their
+price therefore totals at least 20(1-cos(pi/10)). The following second
+shell raises the lower bound strictly above two.
+
+For each wing choose another 3-cube which meets the initial collection
+of 21 faces only in that wing. To see this identify the central face
+with the unit square in the first two directions at transverse
+coordinates zero. Each of the four original cubes is extruded in a
+positive or negative transverse direction. For its parallel opposite
+wing extend the cube once more in the same transverse direction.
+For each of its four side wings, extend the cube across that side
+away from the central square, in the other in-plane coordinate. Every
+other face of the new cube is outside the initial collection. In the
+two extra dimensions this construction uses only the single transverse
+axis defining that original cube. All new cubes are distinct.
+
+The five other faces of each new cube have price at least one fifth
+of its wing price: chordal distance obeys the same triangle inequality
+and its square is twice the price, so Cauchy applies to the five
+chords. Each newly counted face lies in at most four distinct 3-cubes.
+The extra sum of prices is therefore at least 1/20 of the initial
+wing sum. Adding the central price >=1 proves a cost at least delta
+on a fixed halo of at most 121 faces. It reaches at most two time
+ticks away from the central cut. The inequality delta>2 also follows
+from 1-cos x>=x^2/2-x^4/24 at x=pi/10.
+
+3. Simultaneous anchors, component counting and marked transfers
+
+Join candidate spatial faces if their fixed halos share a face.
+This graph has bounded degree independent of spatial volume. For a
+specified set J of j faces with c connected components in this graph,
+its union H_J of halos contains at most 121j faces. When all anchors
+are negative, the Wilson price on H_J obeys
+
+               sum_(p in H_J) s_p >= delta c + (j-c)/10.               (2)
+
+A singleton gives delta by section 2. For a component of size two,
+choose a 3-cube of its first anchor omitting the other anchor. Of the
+four cubes meeting one face at most one can also contain a specified
+other distinct face (their wing sets are disjoint). Its five other
+faces give at least 5(1-cos(pi/10)) in addition to the two anchor
+prices. This exceeds delta+1/10. For m>=3 the anchor prices alone
+give m>=delta+(m-1)/10. Different components have disjoint halos.
+
+For any specified collection of h complete spacetime prices strictly
+inside the path [-r,r], the 2r-step kernel with insertion exp(b sum s_p)
+has norm <=(2+b)^(C h) after original Perron normalization. Here is
+the partition estimate used. On a closed aligned even time cover,
+deletion of h plaquette prices increases the Wilson partition by a
+factor at most (2+b)^(C h). Apply the unit-cell site-plane reflection
+inequality of PartialCenterTwistPhysicalTimeAndContactCost.txt section 2
+in all four directions. Split shared prices by their cell incidences.
+At most 4h cells are affected; their disseminated patterns have
+nonnegative actions and normalized partition <=1. The homogeneous
+partition on a four-volume L is >=exp[-C L log(2+b)] by restricting
+all links to chordal caps of radius b^(-1/2) about identity. All
+unaffected copies are the original partition. Taking the geometric
+mean proves the deletion estimate, for mixed spatial and temporal
+faces. See also WhichWilsonLoopSignsCanAdjointDataRecover.txt section 1.
+
+For the inserted transfer K, use the even closed covers computing
+Tr[(K^* K)^n]/Tr(P^(4rn)); each forward or reflected insertion deletes
+h distinct prices in its block. The block endpoints are unmarked.
+The trace ratio is at most (2+b)^(2Cnh). Its 2n-th root bounds the
+operator norm in the limit n->infinity at fixed spatial cutoff:
+the denominator has root tending to one, and the numerator root
+tends to ||K||. All kernels before inserting physical Hilbert-space
+test functions are nonnegative. Thus pointwise domination and a
+test against absolute values also proves the same upper estimate
+for any smaller nonnegative marked kernel. In particular (2) gives
+
+   ||P^r [1_{all J negative}] P^r||
+            <= (2+b)^(Cj) exp[-b(delta c + (j-c)/10)].                (3)
+
+There are at most binom(M,c) C^j choices of J with c components.
+Choose the first vertex of each component, sort those c roots, sum
+over compositions of j, and describe each connected component by
+a traversal of a spanning tree of length <=2 times its size in a
+bounded-degree graph. Overcounting does not matter. Pointwise,
+9^w 1_{w>D} <= sum_(j>D) 9^j sum_(|J|=j)1_{all J negative},
+by taking j=w when w>D. For sufficiently large b put
+z=C(2+b)^C exp(-delta b), y=C(2+b)^C exp(-b/10)
+with constants large enough to include the factor 9 and the counting.
+Taking norms using (3) gives at most
+
+   sum_(c>=1,n>=0,c+n>D) binom(M,c) z^c y^n
+       <= exp(-D)(1+e z)^M/(1-e y).
+
+For ey<=1/2 and D>=2eMz this is <=2exp(-D/2), proving (1). For
+1<=b below that numerical threshold we make no small-density claim.
+
+4. Simultaneous all-color approximation of bounded cut operators
+
+Let F be any bounded gauge-invariant reading of the ENTIRE cut and
+assume it is invariant under all flat spatial center twists. Retain
+all adjoint links. For each retained configuration the negative-trace
+pattern on all plaquettes determines F: any two lifts producing the
+same signs differ by a center cochain with zero face coboundary, hence
+by vertex center gauges and flat winding twists. Zero traces are a
+null set. If F is charged, retain also three independent fixed winding
+lift signs. These statements compare lifts of the same adjoints.
+
+On each adjoint fiber let F(T) be the value associated to the defect
+subset T when realizable, zero otherwise. These values admit measurable
+representatives by finite enumeration of lifts. Put
+
+  F_D(x) = sum_(|S|<=D) [prod_(p in S) 1_{Re U_p(x)<0}]
+                          sum_(T subset S)(-1)^(|S|-|T|)F(T).
+
+This is the all-color interpolation of AllSpatialCenterSignsForBoundedWilsonReadings.txt.
+Inclusion-exclusion shows F_D=F when w<=D. At weight w its magnitude
+is <=3^w||F||_infinity, since each coefficient is <=2^|S| ||F||_infinity.
+Each defect bit is affine in a product of four raw link signs on its
+adjoint fiber; the total degree in all raw signs is therefore <=4D
+for neutral F. Directional placement of the four links may vary across
+terms. The winding observations can instead be priced as three additional
+fixed cycle lengths in the charged case.
+
+Combining |F-F_D|^2<=4||F||_infinity^2 9^w 1_{w>D} with (1) gives
+
+   || (M_F-M_(F_D)) P^r || <= C ||F||_infinity exp(-cD/2).            (4)
+
+This is a uniform estimate on the action of EVERY bounded cut reading
+on a physically prepared input. In particular no L-infinity/spectral
+norm ratio of the input state occurs. The constants depend on no
+specific F. The estimate on an actual low-energy vector multiplies
+by exp(raE), and normalized heat has the ratio specified in section 1
+under a square root. Unrestricted continuous adjoint dependence in
+the coefficients is essential to the scope of this result. The estimate
+does not give an approximation of an unbounded multiplier at bounded
+operator cost, or control the time decay of the surviving adjoint data.

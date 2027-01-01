@@ -1,0 +1,254 @@
+A LOCAL NEUTRAL SOURCE WITH REFERENCE CURVATURE AT THE WILSON THERMAL SCALE
+
+18 November 2026. This strengthens the conditioning test in
+LocalNeutralRotorOnWeaklyCurvedWilsonSheets.txt. The local source now
+uses two consecutive spatial links. It has conditional variance of
+order beta^(-2), and a prescribed fraction of that variance lies in a
+positive energy band whose upper endpoint vanishes at fixed spatial
+period. This is a result for the Wilson transfer with a specified
+complementary history. The original unconditioned gap is open.
+
+1. Geometry and observable
+
+Use the same N^3 torus, spacing a=P/N, beta comparable to log N.
+When conditioning on every direction other than mu, mark one bond
+in layer k=0 and its translate in layer k=2 by u=cos(delta)+i sin(delta),
+constantly in time. Leave all other retained links identity, including
+layer k=1. Choose corresponding transverse spatial elementary
+plaquettes p0,p2 each beginning with its marked bond. The two mu-links
+e0,e1 connecting their base vertices are consecutive. Write
+
+ F= Im U_p0 dot [ (U_e0 U_e1) Im U_p2 (U_e0 U_e1)^* ].
+ delta=kappa/sqrt(beta),         0<kappa<=1.                         (1)
+
+This single polynomial is bounded, supported on a fixed contractible
+set on one spatial slice, invariant under all site gauge rotations
+and electric center seams. The two observed sheets are independent
+under the conditional measure. Each sheet is an S^3 nearest-neighbor
+model with just one twisted spatial bond per time slice. Its twist
+is multiplication by u or u^* on ONE side only. Common rotations
+on the other side therefore give an exact SU(2) symmetry. Each
+single spin is Haar even in the perturbed stationary law, and also
+on finite time circles. With f=i dot ((s0 s1) i (s0 s1)^*) for the two
+spins at the observed site, E f=0 and E f^2=1/3, since s0,s1 are
+independent and their product is Haar. On our exterior F=sin(delta)^2 f.
+Its variance is EXACTLY sin(delta)^4/3.
+
+2. A quadratic comparison cost for the twist
+
+Let E_0 denote the flat single-sheet periodic measure for even T>=N.
+If V is the difference of the twisted and flat log weights, then
+
+        E_0 exp(V)>=exp(-C beta delta^2 T),
+        E_0 exp(2V)<=exp(C beta delta^2 T).                         (2)
+
+For the lower bound, the flat expectation of the skew part of the
+twisted interaction vanishes by O(4) invariance. The symmetric part
+of one-sided multiplication is cos(delta) I. Thus E_0 V>=
+-beta(1-cos(delta))T and Jensen applies. For the upper bound observe
+that 2R-I for one-sided rotation R is a scalar times an orthogonal
+matrix, with scalar sqrt(5-4cos(delta))<=1+C delta^2. Replacing
+this scalar by one costs at most exp(C beta delta^2 T).
+
+The partition function with unit orthogonal bond rotations is at most
+the untwisted one. Here is a proof for the sphere measure. Expand each
+bond exponential in powers and integrate products at each site. Odd
+moments vanish; each even moment is a positive scalar times the sum
+over pairings of products of Kronecker deltas (from a normalized radial
+Gaussian). With a fixed choice of powers and pairings the contractions
+are disjoint circuits. Each contributes the trace of a product of the
+bond orthogonal matrices or their transposes, of absolute value <=4.
+When all rotations are identity the very same circuits each contribute
+4. The exponential series converges absolutely on this finite graph,
+which proves the partition comparison and (2).
+
+3. Perturbing the infrared estimates over the entire time circle
+
+Write M=N^(-2) sum_y s_y. For the flat sheet let X_t=s_y(t)-M(t)
+at the observed y and Y_t=M(t+1)-M(t). Flat space-time Gaussian
+domination applies to every linear test of these sequences by their
+zero-mode cancellation. If B is the corresponding Gaussian covariance
+majorant, then for s<=1/(4||B||) the Hubbard--Stratonovich identity
+gives log E_0 exp(s sum_t |X_t|^2)<=2s Tr B; similarly for Y.
+Indeed use an independent standard Gaussian test and integrate its
+moment generating function; -log(1-2s b)<=4s b for eigenvalues b of B.
+
+For X the time Fourier symbol per component is
+(beta N^2)^(-1) sum_(k!=0) 1/(D(k)+D(l)), where D is the positive
+nearest-neighbor Laplacian symbol and l the time frequency. Its
+maximum is O(log N/beta), and Tr B/T<=C/beta as in section 2 of
+the one-link note. For Y the symbol is <=1/(beta N^2) since
+the temporal difference cancels D(l) on k=0, so both ||B|| and
+Tr B/T are <=4/(beta N^2). Use Cauchy--Schwarz on
+E_0 exp(V+s sum_t |X_t|^2), divide by E_0 exp(V), then use (2)
+and Jensen in the perturbed measure. Time translation invariance gives
+
+ E_delta |s_y-M|^2 <= C/beta + C kappa^2 log N/beta,
+ E_delta |M(t+1)-M(t)|^2 <= C(1+kappa^2)/(beta N^2).              (3)
+
+These estimates are uniform in even T>=N. For a time displacement
+d<=T/2, the Y symbol for the d-step difference is instead bounded
+by d^2/(beta N^2); its per-time trace is at most 4d/(beta N^2)
+by the one-dimensional Fourier sum. The same argument gives
+E_delta |M(t+d)-M(t)|^2<=C(d+kappa^2 d^2)/(beta N^2).
+
+4. Stationary energies and the matched circle
+
+At fixed regulator send T to infinity for each of the two sheets.
+The positive magnetic half-weights and positive-semidefinite time
+kernel give a simple positive Perron eigenvector h for their tensor
+product, normalized to unit norm. Let L be the transfer normalized by
+its Perron value. The estimates (3) hold in this stationary law. Let
+g=i dot [(M0 M1) i (M0 M1)^*]. This map of the two means is jointly
+Lipschitz on their unit balls by multiplication and the triangle
+inequality. In particular
+
+ ||(f-g)h||^2 <= C (1+kappa^2 log N)/beta,
+ <gh,(1-L)gh> = (1/2) E|g(t+1)-g(t)|^2 <= C(1+kappa^2)/(beta N^2).
+
+The same global symmetry which centers f centers g, although only
+the first centering is needed here. With H=-a^(-1)log L, spectral
+projection and the triangle inequality give, for E>0,
+
+ ||1_(H>E) f h||^2 / ||fh||^2
+    <= C(1+kappa^2 log N)/beta
+       + C(1+kappa^2)/[(beta N^2)(1-exp(-aE))].                    (4)
+
+The same ratio holds for the actual local polynomial F. Its zero
+energy weight vanishes by the simple Perron eigenvalue and centering.
+At E_N=1/(a N^2 sqrt(beta)), (4) implies the following: for any
+prescribed fraction 1-epsilon<1, choose a FIXED positive kappa
+sufficiently small (depending on epsilon and sup(log N/beta)).
+For all sufficiently fine meshes, at least that fraction of the
+conditional variance of F lies in (0,E_N]. E_N=a/(P^2 sqrt(beta))
+tends to zero. The raw conditional variance of beta F tends to
+kappa^4/3, a NONZERO number. In particular the conclusion survives
+normalization at any fixed positive physical heat time. No shrinking
+power of N nor exponentially weak color reference is needed.
+
+Directly on the matched time circle T=N, the d-step bound after (3)
+and the two Lipschitz estimates give
+
+ Cov(F(t),F(t+d))/Var F
+    >=1-C(1+kappa^2 log N)/beta-C(d+kappa^2 d^2)/(beta N^2),
+
+simultaneously for 0<=d<=N/2. This step avoids any identification of
+the finite time-circle transfer with its vacuum. Strict finite-period
+inequalities persist on open finite-lattice neighborhoods by continuity.
+The exterior is otherwise flat, and is atypical in the original measure
+even though the marked curvatures are at natural weak-coupling size.
+TypicalCurvatureMismatchOnConditionedWilsonSheets.txt bounds the cost
+of excluding its nearly flat neighborhoods from a full Wilson slab.
+No lower bound on their mass in a continuum physical source follows.
+
+5. Fixed physical loops, fixed holonomy, and near-unit low spectral weight
+
+The total square of the individual twists controls the preceding
+argument. In each outer layer let the reference be a simple square
+loop of perimeter L rather than a plaquette. Set its successive
+oriented retained bonds to exp(i delta/L), with inverse value on a
+backwards coordinate edge. All remaining retained bonds are identity.
+The two loops can have distinct transverse base sites x and y, chosen
+at a fixed positive physical separation. Use the connecting path
+e0(x), a retained spatial path from x to y in the flat middle layer,
+and e1(y). The contraction in (1) with these two loop holonomies and
+this connector is a legitimate gauge-invariant, center-even spatial
+Wilson observable. Its restriction is still exactly sin(delta)^2 f,
+now using s0(x) and s1(y). Their independent Haar marginals give the
+same variance. Spatial uniformity of the flat X estimate allows the
+two different specified sites.
+
+In the single-sheet weight replace one twist by these L twists.
+The skew part at each bond still has zero flat expectation, and the
+loop expansion in (2) applies to ALL bonds simultaneously. Hence the
+per-time logarithmic cost is at most C beta L(delta/L)^2=
+C beta delta^2/L. All spectral and matched-circle conclusions follow
+with kappa^2 replaced by beta delta^2/L. In particular (4) becomes
+
+   spectral fraction above E_N
+       <= C/beta + C delta^2 log(N)/L
+          + C(1+beta delta^2/L)/sqrt(beta).                        (5)
+
+Choose delta=pi/4 and fixed physical square side ell in (0,P/8),
+using L=4 floor(ell/a). Choose disjoint transverse squares and a
+connector of fixed physical length within a contractible spatial
+region. The two outer-layer loops then approach specified contours
+under mesh refinement. For the unrescaled Wilson observable F,
+
+       Var(F)=1/12,  E_N=a/(P^2 sqrt(beta)),
+       conditional centered spectral fraction in (0,E_N] -> 1.     (6)
+
+The centered heat correlation divided by 1/12 tends to one at every
+fixed positive stationary time. On the original matched time circle
+with this prescribed exterior it tends to one uniformly over all
+separations <=N/2, by the d-step bound in section 4. Alternatively
+one may take log N << L << N for reference loops of shrinking physical
+diameter and the same conclusion. All statements condition on special
+retained link histories. The small class-angle discrepancies across
+every transverse square in these backgrounds place them in the
+exceptional set of TypicalCurvatureMismatchOnConditionedWilsonSheets.txt.
+Though the observable in (6) has order-one strength and support of
+fixed physical extent, we have no positive lower bound on its weight
+on these histories under the unconditioned physical measure.
+
+6. The very same fixed-physical Wilson observable in the FULL measure
+
+For the square-loop choice L comparable to N in section 5 the full
+four-dimensional Wilson law gives, on the matched torus,
+
+  Var_W(F)=3/16+O(exp(-c L/(1+beta))),
+  |Cov_W(F(0),F(d))| <= C exp(-c L/(1+beta)),  2<=d<=N/2.         (7)
+
+This also holds for the stationary finite-spatial-volume Wilson
+transfer. The right side depends on the spatial perimeter, independent
+of d over the indicated range. Here are details including centering.
+
+On a straight side of EACH square leave open a fixed fraction of its
+L collinear links. None occurs in a common elementary Wilson plaquette
+with another such link: distinct collinear edges on the same line
+cannot share a square, and the two contours are in separated layers.
+The middle connector and its two short end links use none of them.
+Given the complement their conditional laws are independent von
+Mises--Fisher tilts on S^3 with strengths <=6 beta. All remaining
+factors in each contour and the connector are fixed. In any fixed
+nontrivial SU(2) representation of spin j the expectation of the
+matrix of each open link or inverse has operator norm
+I_(2j+1)(h)/I_1(h)<=1-c_j/(1+beta). This is the character integral
+and first-ratio bound in PolynomialReferenceStrengthForConditionalWilsonSheet.txt,
+section 3 (or the heat-bath calculation in
+SignedReplicaGaugeEliminationAndAdjointResponse.txt, sections 2-4).
+Products around each contour therefore have exponentially small
+conditional Fourier matrices for j=1/2 and j=1. Their scalar and
+degree-two quaternion moments differ from the Haar ones by
+O(exp(-c L/(1+beta))) uniformly in this complement. More explicitly
+the first-degree coefficients have spin 1/2; products of pairs decompose
+as the constant plus spin 1 by the tensor product rule. Independence
+of the two loops conditional on the complement then gives uniformly
+|E(F|complement)|<=C exp(-c L/(1+beta)), and
+E(F^2|complement)=3/16+O(exp(-c L/(1+beta))). Indeed the two independent
+Haar imaginary parts each have covariance I_3/4, and conjugation by
+the connector is an orthogonal rotation.
+
+For times at periodic distance at least two, use these same private
+families in both slices. No elementary action plaquette contains a
+selected link from both times. Given the rest, the two source
+readouts are independent and both conditional means have the stated
+uniform smallness. This proves the centered estimate (7) with an
+adjustment of constants. It works on arbitrarily long even time
+circles at fixed spatial regulator and hence passes to the stationary
+transfer. Positivity there gives in particular, for its centered
+source spectral measure nu_F and any E>0,
+
+    nu_F((0,E]) <= exp(2aE) C exp(-c L/(1+beta)).                  (8)
+
+Thus even below a suitable positive multiple of L/[a(1+beta)] the
+fraction in the full measure is exponentially small. The conditional
+and full results concern the same gauge-invariant function at every
+mesh. In (6) its order-one variance is carried almost entirely at
+energies tending to zero; in the full law (8) excludes an appreciable
+fraction even in a growing low-energy window relative to the bare
+source norm. It does not exclude arbitrarily small nonzero spectral
+weight at arbitrarily small energies. Dividing by the already small
+heat correlation at a fixed positive physical reference time may
+remove the entire gain in (7). A rate for that relative signal, on
+a dense family with a common positive mass, remains unproved.

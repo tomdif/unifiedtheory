@@ -1,0 +1,151 @@
+Wilson replica boundary flow and the actual Perron surface price
+19 November 2026. The physical Yang--Mills mass gap remains unproved.
+
+1. The original innovation is a boundary flow, with all normalizers kept
+
+Use the stationary finite-regulator Wilson slab, its full left cut X,
+stationary law pi=h^2 Haar, and the actual retained separator xi. A random
+choice of translated packing can be included as part of xi. Sample X'
+from the original conditional law of X given that SAME xi, independently
+of X conditional on xi. The induced reversible Markov kernel is
+
+ R(x,dx') = integral Pr(dxi|X=x) Pr(dx'|xi),
+ I(f) = E Var(f(X)|xi) = (1/2) E |f(X)-f(X')|^2
+      = <f,(I-R)f>_pi.                                             (1)
+
+Here R=J*J, where Jf=E[f(X)|xi]; it is positive semidefinite. This is
+the actual path observation, including the vacuum weights and the
+conditional tube partitions. It is not an instantaneous independent
+link refresh. The same formulas hold for a true heated source f=M^n F.
+
+For a measurable cut A with p=pi(A) in (0,1), let p_xi=Pr(A|xi), and
+let nu_A,nu_Ac be the two separator laws conditioned on A and its
+complement. With nu=p nu_A+(1-p)nu_Ac, the exact normalized flow is
+
+ kappa(A) := I(1_A)/[p(1-p)]
+   = integral [dnu_A dnu_Ac / dnu]
+   = E[p_xi(1-p_xi)]/[p(1-p)].                                    (2)
+
+For any common dominating measure the middle integral has density
+a b/[p a+(1-p)b]. Cauchy--Schwarz, using integral dnu=1, gives
+
+ kappa(A) >= (integral sqrt(dnu_A dnu_Ac))^2
+          >= exp[-KL(nu_A || nu_Ac)].                              (3)
+
+The last inequality applies when that relative entropy is finite;
+otherwise its right side is zero. It follows from Jensen applied to
+the affinity integral under nu_A. Also kappa(A)>=1-TV(nu_A,nu_Ac),
+since a b/[p a+(1-p)b]>=min(a,b). Thus the relevant information bound
+is inability of the actual separator to distinguish the two source
+levels. Accurate reconstruction of the source from that separator
+instead makes the innovation small. If A is already measurable in xi,
+the two separator laws are mutually singular and (2) is exactly zero.
+
+In unnormalized path notation, let Z_xi(A) and Z_xi(Ac) be the true
+conditional integrals with the respective left-cut restrictions. Then
+the flow numerator is the integral of
+
+          Z_xi(A) Z_xi(Ac) / [Z Z_xi],
+             Z_xi=Z_xi(A)+Z_xi(Ac).                               (4)
+
+The reference measure on xi and all exterior-only weight factors are
+the same as in the original partition Z. The division by Z_xi cannot
+be dropped when applying an action estimate to the two replicas.
+
+2. A genuine Wilson action bound for a local endpoint interchange
+
+Take a nondegenerate spatial cubic lattice and
+
+ K(U,V)=w(U) C_beta(U,V) w(V),
+ w(U)=exp[-(beta/2) sum_(spatial p) (1-Re U_p)],  Kh=lambda h.
+
+C_beta includes the temporal site-gauge integration. If U,U' differ
+only on a set D of spatial links, put d=sum_(e in D)|U_e-U'_e| in the
+Euclidean quaternion chord metric. Telescoping each plaquette product,
+and using the four spatial plaquettes incident to each spatial link,
+proves |log(w(U')/w(U))|<=2 beta d. At each fixed temporal gauge tuple,
+the kinetic exponent changes by at most beta d. Integration preserves
+this two-sided bound, uniformly in V. The positive Perron equation
+therefore proves the original, volume-independent local estimate
+
+              |log(h(U')/h(U))| <= 3 beta d.                       (5)
+
+Now take two entire paths independently conditional on the same xi.
+Interchange all their free variables in the prefix of ONE deleted
+tube, including its left spatial port, ending at an interior temporal
+seam. Work in the raw Haar variables; this is a measure-preserving
+involution preserving xi. Guards must ensure that every face other
+than a temporal seam face either undergoes a complete replica
+interchange or has identical shared exterior variables in the two
+copies. Adjacent unshared tubes would require additional interface
+faces and are excluded from this count.
+
+Write U,V for the two complete left cuts, and U^D,V^D for these cuts
+after interchanging their m free port links. The exact conditional
+density ratio is
+
+ exp[-beta Delta S] h(U^D)h(V^D)/[h(U)h(V)].                        (6)
+
+The common conditional partition cancels from this ratio because xi
+is unchanged. The right endpoint weights are unchanged. S includes
+the original magnetic half-weights at the left boundary. All fully
+interchanged face pairs cancel from Delta S. If b_D is the number of
+remaining interface faces, |Delta S|<=4 b_D: a sum of the two prices
+lies between zero and four, and half-weighted faces cost no more.
+Equation (5) gives
+
+ |log[h(U^D)h(V^D)/(h(U)h(V))]| <=6 beta d<=12 beta m.              (7)
+
+Consequently the exact Metropolis acceptance for this involution is
+at least exp[-beta(4 b_D+12m)]. For an R-cube tube prefix with the
+stated guards, b_D+m=O(R^3), independently of the prefix's length.
+This supplies a genuine finite-cutoff floor exp[-C beta R^3]. It is
+a lower bound, not an estimate asserting that the actual acceptance
+is small. For R=floor(beta^(1/1000)) and beta comparable to log(1/a),
+this particular guaranteed floor is o(a^p) for every fixed p>0. It
+therefore supplies no innovation floor of order aR.
+
+The endpoint factor in (6) cancels identically for interchange of
+the ENTIRE left cut. A partial port interchange generally retains
+it. Such a whole-cut construction instead has a seam of spatial
+volume order. Good bulk tube mixing alone does not remove either
+cost. Equations (5)-(7) concern the true stationary Perron endpoints,
+not arbitrary signed endpoint vectors.
+
+3. What would actually close the flow argument
+
+Even improved interchange acceptance does not establish (2). An
+interchange redistributes values already sampled in the conditional
+fiber; it cannot show that the fiber puts substantial mass on both
+sides of a level set of the heated source. The source-conditioned
+overlap in (3), or an equivalent two-level flow estimate, remains an
+additional task on the homogeneous Wilson law.
+
+There is also a scale loss in a purely one-level argument. If (2)
+were >=kappa uniformly over every measurable A, the conductance
+Phi=inf_A flow(A,Ac)/min(pi(A),pi(Ac)) would be >=kappa/2. The ordinary
+reversible Cheeger inequality then only gives
+
+                    gap(I-R)>=kappa^2/8.                          (8)
+
+For completeness, a nonnegative g supported on a set of pi-mass at
+most one half has integral |g(x)^2-g(y)^2| dpi(x)R(x,dy) at least
+2 Phi ||g||^2 by the layer-cake formula. Cauchy--Schwarz bounds it
+above by sqrt(8 <g,(I-R)g>) ||g||. Apply this to the positive and
+negative parts of f about a median and add their form inequalities;
+their summed squared norms dominate Var_pi(f). This proves (8).
+
+Using that bound to certify innovation of order aR would require a
+conductance estimate of order sqrt(aR). A lower bound merely of
+order aR loses a power through (8). This is a limitation of that
+sufficient estimate, not a necessary scaling law for the true
+conductance. For an individual binary source (2) has no squaring
+loss. General sources can instead be handled by their two-threshold
+replica flows, but controlling those flows has not been proved here.
+
+Independent read-only audit by real_transfer_attack checked the
+3 beta d Perron constant, the four-Perron-factor bound, the shared
+conditional normalizer, and the guarded prefix geometry. Sections
+1 and 3 follow directly from disintegration, Cauchy--Schwarz/Jensen,
+and the stated reversible conductance inequality. No mass-gap or
+regulator-uniform neutral source overlap is assumed as a conclusion.

@@ -1,0 +1,179 @@
+The physical-scale cost of finite Wilson loop-equation certificates
+19 November 2026. Exact finite-regulator statements.
+
+This note tests a proposed use of finite local Markov or loop-equation
+certificates to prove a uniform physical gap. The laws below use the
+original homogeneous SU(2) Wilson kernels. No exceptional exterior is
+fixed or removed. The conclusions delimit two particular certificate
+classes; they do not preclude a boundary-sensitive loop hierarchy or a
+physical-scale proof. The mass gap remains unproved.
+
+1. Positive original Wilson bridges with a non-vacuum middle law
+
+At a finite spatial regulator let P be the actual Perron-normalized
+one-tick Markov transfer on L2(pi), with pi its vacuum law. Work in the
+gauge-invariant, center-neutral sector if desired. P is self-adjoint,
+positive semidefinite, injective, positivity preserving and P1=1. Put
+H=-log(P)/a. Take a real unit vector f of finite physical mean energy
+E=<f,Hf>; f need not be positive. Set u=|f| and delta=<u,(1-P)u>.
+Kernel positivity and 1-exp(-aH)<=aH give
+
+                 0<=delta<=<f,(1-P)f><=aE.                       (1)
+
+For an integer n>=1 write alpha=||P^n u|| and v=P^n u/alpha. Spectral
+calculus on 0<=P<=1 proves
+
+ alpha^2>=1-2n delta,
+ ||P^n u-u||^2<=n delta,
+ TV(v^2 pi,u^2 pi)<=2 sqrt(n delta),
+ <v,Hv><=E/(1-2naE),                       if 2naE<1.             (2)
+
+For the total variation bound, normalized nonnegative L2 functions
+have TV between their squared laws at most their L2 distance, and
+||v-u||<=(1-alpha)+||P^n u-u||<=2||P^n u-u||. The energy estimate
+uses x exp(-2nx)<=1-exp(-x) for x>=0 and n>=1. Thus
+<P^n u,H P^n u><=delta/a. It does not assume that |f| itself is in
+the form domain of -log P.
+
+Give the ordinary stationary Wilson path on [-n,n] the nonnegative
+endpoint weight u(X_-n)u(X_n), divided by alpha^2. Its middle-cut law
+is exactly v^2 pi, because the conditional past and future messages
+at that cut are both P^n u. Restore the original temporal connectors
+by their true Wilson conditional distributions. This is an actual
+positive Wilson slab with boundary sources; no conditional normalizer
+has been replaced. Every strictly interior link still has its exact
+Wilson conditional law, including all six staples.
+
+Consequently EVERY interior integration-by-parts identity holds
+exactly in this slab. For example, with a right-invariant SU(2) field
+X_e and the full conditional Wilson action S,
+
+          E[ X_e F - F X_e S ]=0                                 (3)
+
+for bounded smooth F and any link e off the two temporal endpoints.
+F may involve all other slab links. The corresponding conditional
+heat-bath identity E[F-Q_e F]=0 is also exact. These statements remain
+true for arbitrary finite combinations and all loop degrees. They
+follow by integrating the actual conditional Haar fiber, so unbounded
+L2 endpoint weights cause no difficulty.
+
+There are such bridges whose middle law stays a fixed distance from
+the vacuum. Given a real unit centered psi of mean energy E_* let
+x=int |psi| dpi. The three unit choices
+
+          psi,   (1+psi)/sqrt(2),   (1-psi)/sqrt(2)
+
+have energies E_*, E_*/2, E_*/2. The first squared law has TV from pi
+at least 1-x; the last two squared laws have mutual TV equal to x.
+Thus one choice f has TV(f^2 pi,pi)>=max(1-x,x/2)>=1/3. Its bridge
+in (2) obeys
+
+        TV(v^2 pi,pi)>=1/3-2 sqrt(naE_*).                         (4)
+
+For instance naE_*<=1/576 leaves TV>=1/4. This example stays in the
+same gauge and center sector and has uniformly bounded mean physical
+energy. It applies along any cutoff sequence with a surviving
+finite-energy centered state, even if its continuum theory is massive.
+It does not claim that the boundary-weighted bridge is stationary.
+
+2. What an endpoint-uniform bulk Ward certificate would imply
+
+Let A be a bounded real gauge-invariant middle-cut multiplier. Suppose
+a bulk identity or positivity argument claims
+
+          P^n M_A P^n >= c P^(2n)                               (5)
+
+in physical operator order, uniformly over signed or complex endpoint
+vectors. Since P^n has dense range, (5) is equivalent to M_A>=cI
+on the chosen physical Hilbert space. In particular it implies
+A>=c pi-almost everywhere when A is a multiplier on the chosen
+gauge/center quotient. Positive heat does not improve this exact
+relative operator lower bound. Absolute bounds, low-band compressions
+and inequalities with an additional physical energy term are different
+claims and are not covered by this observation.
+
+For example, if a finite sum of interior divergences as in (3) were
+pointwise equal to A(X_0), integration at fixed endpoints would give
+P^n M_A P^n=0. Injectivity and dense range then force A=0. A nonzero
+cut observable cannot be eliminated by bulk loop equations alone:
+there must be an endpoint contribution, a remainder or a genuinely
+nonlocal estimate. The endpoint dependence in (4) is an explicit
+positive Wilson witness of this distinction.
+
+3. A quantitative loss for robust finite conditional certificates
+
+For a stationary cut law mu define the original Wilson occupation cost
+
+ I_P(mu)=inf_{Gamma_1=Gamma_2=mu} D(Gamma || mu(dx)P(x,dy)).
+
+StationaryWilsonOccupationCostForExactLowEnergyDensities.txt proves
+I_P(f^2 pi)<=a<f,Hf>, including signed f, and constructs a reversible
+stationary optimizer Q with exactly this one-cut law. Lift its steps
+using the ORIGINAL conditional temporal connectors. For a noncofacial
+color of spatial middle-cut links, let Y retain both neighboring cuts,
+the temporal connectors and all other middle-cut links. Denote by
+W_Y the product of the exact conditional Wilson vMF laws of the
+hidden links. The same two-step entropy identity gives
+
+ K_color(Q):=E_Q D(Q(hidden|Y)||W_Y)<=2 I_P(mu)<=2aE.               (6)
+
+The entire color, with arbitrarily many spatial links, occurs inside
+one divergence in (6). Its conditional normalizers and the actual
+exterior marginal Q_Y are retained. No volume factor or tail exclusion
+is needed. The optimizer is generally not the unmodified Wilson path;
+(6) quantifies exactly its conditional discrepancy from that path.
+
+Suppose a proposed certificate, applicable to these stationary laws,
+uses c fixed noncofacial colors and asserts
+
+       TV(mu,pi)^2 <= C_(a,b,V) sum_colors K_color(Q).             (7)
+
+Apply it to the f selected in section 1. Equations (4)'s initial
+TV>=1/3 and (6) force the necessary inequality
+
+                   C_(a,b,V) >= 1/(18 c a E_*).                  (8)
+
+Thus no uniform constant polynomial in b can prove (7) on the
+weak-coupling trajectory b comparable to log(1/a), in any nontrivial
+continuum with a surviving finite-energy state. This is not evidence
+against a physical mass gap: a massive state also forces (8). The
+loss is the conversion from a single fine-tick conditional response
+to a physical-time statement.
+
+There is an analogous bounded loop-residual version. For any bounded
+test F with ||F||infinity<=1, possibly depending on all the retained
+links and the entire hidden color, Pinsker and (6) give
+
+             |E_Q[F-W_Y F]|<=2 sqrt(aE).                         (9)
+
+For a finite family with linear coefficients a_j, the absolute
+response is at most 2 sqrt(aE) sum_j |a_j|. A local differential
+loop test is included by taking its exact conditional Stein residual
+and paying its actual sup norm. For a fixed-degree Wilson polynomial
+that norm is bounded by a polynomial in b and its finite stencil
+size. Therefore a robust certificate demanding a fixed nonzero
+response on all TV>=1/3 laws must have total tested sup-norm budget
+at least of order a^(-1/2), or use an amount of time/local data that
+grows correspondingly. This assertion concerns stable bounded tests;
+it is not a prohibition on exact identities with singular coefficients.
+
+4. Consequence for the growing heat determinant
+
+UniformWilsonMarksForHeatWeightedDerivativeEnsembles.txt constructs
+positive mixtures of genuine heat-prepared Wilson vectors with mean
+physical energy bounded at every polynomial order. That result makes
+local marked estimates usable uniformly; it does not remove the
+physical clock price (8). On a window of physical duration T, the
+stationary optimizer's full path entropy is at most T E, so extending
+the test window is legitimate but does not by itself create a positive
+energy floor. The required new estimate would have to control the
+boundary or retained collective channel on that physical window.
+
+These arguments do not construct an alternative Wilson action and do
+not assert that finite interval heat readings are insufficient when
+their exact order tends to infinity. They identify a narrower failed
+step: using a finite collection of unweighted bulk loop equations or
+poly(b)-stable one-tick conditional comparisons as the missing
+order-uniform infrared estimate. Such comparisons already permit the
+explicit positive bridges (4), and the robust stationary versions
+must pay at least (8). No determinant rate or mass gap is proved.

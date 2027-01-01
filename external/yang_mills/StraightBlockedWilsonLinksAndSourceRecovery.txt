@@ -1,0 +1,553 @@
+Straight blocked Wilson links, Dobrushin influence, and physical source recovery
+
+18 November 2026. This note concerns literal ordered products along
+straight lattice segments in the original SU(2) Wilson law. It gives
+a decreasing Dobrushin row sum and an obstruction to recovering
+physical states from that particular observation. The upstream RG
+predictor also has averaging, branch choices and noise; identifying
+it with the map here would require a separate argument. The continuum
+mass gap remains open.
+
+1. The conditional law of all straight blocked links
+
+On an aligned four-dimensional periodic grid take as each coarse edge
+Y_e the ordered product of B consecutive fine links between neighboring
+coarse vertices. Assume B>=6, B divides the side N and the coarse
+side N/B is at least three. Write M=4(N/B)^4. The same result holds
+for disjoint rectangular grid paths with the corresponding lower
+bound on their lengths. In particular divisibility is unnecessary
+if each coordinate circle is partitioned into intervals of lengths
+between B and 2B and each straight coarse edge spans one interval.
+
+On each such segment omit its first and last fine edge and any
+fine edges belonging to a designated set S of at most m edges.
+Condition on every fine link EXCEPT the remaining private edges.
+No elementary plaquette contains two private edges. Collinear edges
+cannot be two sides of one elementary plaquette, parallel lines of
+the grid are separated by at least B, and the perpendicular segments
+have their incident endpoint edges removed. This argument includes
+the periodic seams. At most m+2 positions per segment have been lost.
+The conditional laws of all selected edges are independent spherical
+Wilson laws of concentration at most 6 beta. Their spin-l/2 Fourier
+matrices have norm <=exp(-c l/beta), as proved in
+OriginalWilsonTemporalHolonomyAndChargedThreshold.txt, section 1.
+Frozen factors between them are unitary. Thus at fixed complement
+the Y_e are independent, and every single Y_e has density within
+
+     delta = sum_(l>=1)(l+1)^2 exp[-c l(B-2-m)/beta]
+
+of one in sup norm relative to Haar. Whenever B-2-m>=C beta we have
+delta<=C' exp[-c(B-2-m)/beta]. The conditional density of the ENTIRE
+coarse field relative to product Haar is between (1-delta)^M and
+(1+delta)^M whenever delta<1. Write eta=exp(M delta)-1. It follows
+that its absolute deviation from one is at most eta. The same bounds
+hold after conditioning only on the links of S.
+
+With S empty, even conditional on the other blocked links, the
+single-link density remains within delta of Haar, by conditioning
+first on the fine complement. The maximum change in total variation
+from changing one other blocked link is therefore <=delta. The
+Dobrushin row sum of this marginal specification is <=(M-1)delta
+(using the continuous positive versions of the conditional densities).
+For B/(beta log N) tending to infinity it tends to zero faster than
+every inverse power of N, even if the physical blocking distance aB
+shrinks to zero. This is a statement about the actual marginal of the
+straight products. A small unweighted row sum alone gives no spatial
+range bound on the induced interactions.
+
+2. A quantitative obstruction in the physical source inner product
+
+For any integrable cylinder f measurable on S, let y denote the entire
+raw coarse field. If eta<1, the preceding density bound, with its
+pointwise normalization, gives
+
+    ||E[f-Ef | Y=y]||_infty <= 2 eta E|f|/(1-eta).                 (1)
+
+Indeed integrate (f-Ef) times the conditional density minus one and
+divide by the unconditional density. This applies to complex f.
+Let F_a be a fixed word of calibrated primaries or a compact separated
+smearing from CalibratedCoreScreeningAndOSRecovery.txt. Each placed
+word uses a fixed finite stencil per insertion and a fixed number of
+insertions, so m above is independent of the mesh for EACH summand.
+The sums of its original absolute coefficient costs times the
+per-placement bounds are O_F(a^(-K)) by sections 1--2 of that note.
+Use (1) independently for each placement, with possibly different
+private-link sets in the proof, and sum. One obtains
+
+    ||E[F_a-E F_a | Y]||_infty <= C_F a^(-K) eta/(1-eta).          (2)
+
+In particular the best ordinary L2 conditional prediction of a fixed
+centered source from the whole coarse history vanishes in this limit.
+There is a stronger test in the genuine reflection-positive source
+norm. Reflect and conjugate F_a and use the same stencil/absolute-cost
+bound. For ANY positive-half coarse function g=g(Y_+) in L1 on the
+original law for which the OS Gram is defined,
+
+  |<Phi(F_a-E F_a),Phi(g)>_OS|
+             <= C_F a^(-K) eta ||g||_(L1(Wilson))/(1-eta).         (3)
+
+These are finite-period Grams with the original vacuum subtraction.
+A fixed source with centered OS norm at least v>0 along the regulator
+sequence cannot be approximated within v/2 in OS norm unless
+
+     ||g||_1 >= v^2 (1-eta) a^K/(2 C_F eta).                      (4)
+
+The lower bound follows by taking the inner product with the source
+itself. At fixed physical period with beta=O(log N), B=ceil((log N)^3)
+using the rectangular grid, (4) exceeds every power of 1/a. The bound
+also applies to physical-size blocks with an increasing number of fine
+links. A candidate observer with no cost restriction is not excluded
+by (4). For a nontrivial centered continuum source take periods and
+meshes on which its original norm stays positive, in the assigned
+order of limits. A posterior retaining original forced-source markers
+need not be a function of these raw products.
+
+3. Paths sharing an interior can retain the curvature exactly
+
+At the start of each of four coarse links of a coarse square choose a
+fine plaquette P_e based there (for reversed use, invert the modified
+forward edge as usual). Along with Y_e keep the second transporter
+Y'_e=P_e Y_e. The endpoints and the gauge transformation law agree.
+The relative holonomy Y'_e Y_e^(-1)=P_e recovers the original
+plaquette exactly, on every history. The loops use only finitely many
+fine links per marked position. For this finite collection of markers
+the proof of section 1, reserving their links, gives a joint density
+comparison for (Y,(P_e)) relative to product Haar in Y times the
+ORIGINAL joint Wilson law of the P_e, with relative error <=eta.
+The original dependence among the marks remains present. At a different
+base one can first tether a loop by a parallel transport; this extension
+needs a new private-link count for the chosen tethers. A polynomial
+number of nearby parallel observations with disjoint sufficiently long
+private segments is still covered by section 1 with its actual M.
+
+This exact recovery has a price in a model that refreshes one observed
+path coordinate at a time. Let W=Re(product around the coarse square)
+using its four reference Y_e's. The coarse marginal is within eta of
+product Haar, so W has variance tending to 1/4: under product Haar the
+product is Haar and its scalar quaternion coordinate has that variance.
+W is invariant under the spatially dependent coarse vertex gauge group.
+In the joint marked law let E_i refresh a single observed path conditional
+on all the other observed coordinates. For each of the four reference
+links, replacing it in W by Y'_e or its inverse gives an estimator
+measurable without that reference link. Chord telescoping gives
+
+       E Var_i W <= E|W-W_with_mark|^2
+                         <= E |1-P_e|^2 = 2 E a(P_e) <= C/beta.
+
+All other coordinate updates fix W. Thus the Rayleigh quotient for
+sum_i(I-E_i), already on a nonconstant gauge-INVARIANT function, is
+O(1/beta). The original strict-cell bound supplies the plaquette mean.
+This rules out a positive size- and coupling-independent gap in ticks
+for these particular separate coordinate refreshes. It neither bounds
+the physical Hamiltonian gap nor prevents updating each pair jointly.
+
+In coordinates (Y,Y'Y^(-1)) the nearly independent reference transport
+can instead be integrated out, and for local gauge-invariant functions
+of the recovered marks the remaining expectations are exactly the
+original Wilson correlations. Thus straight blocking exhibits a
+small-influence marginal and a precise failure of physical observation
+recovery. Adding a shared-path observation restores actual curvature
+and leaves its spatial and temporal correlations to be bounded. No
+exponential bound on those connected neutral correlations follows from
+the near-Haar reference distribution.
+
+4. The attenuation of a fundamental path in the actual isotropic law
+
+There is a quantitative distinction between the surviving staple
+directions and the lost amplitude. Conditional on the retained fine
+links in section 1, the mean of a straight fundamental transporter is
+
+             E[Y | retained]=A Y_staple,
+       A=prod_(e private) r_1(beta (6-L_e)),                       (5)
+
+where L_e=6-|sum of the six staples at e|. Here Y_staple replaces
+each private link by the unit quaternion in the direction of its
+staple sum, retaining the ordered product and every fixed link.
+Zero staple sums have probability zero by the cap argument below.
+Conditional independence gives (5) exactly. In particular the
+amplitude is a product of positive scalars even for noncommuting
+staple directions.
+
+For a straight segment with q private consecutive interior links and
+q tending to infinity on the matched isotropic tori, the attenuation
+satisfies the following L2 limit in the ORIGINAL Wilson measure:
+
+       (beta^2/q)[-log A-q/(4 beta)]  ->  7/48.                   (6)
+
+Deleting a fixed number of arbitrary interior links preserves (6)
+when q counts the remaining links. The first coefficient is set by
+single-link noise and the second uses the interacting plaquette
+pressure. Here is the calculation.
+
+At one edge put D=sum_(p incident to e) a(P_p). Then 0<=L_e<=D since
+aligning the link with its staples gives the least D. The strict-cell
+estimate gives E exp(c beta D)<=C for fixed c,C. Conditional
+integration of that one link gives the exact mean relation
+
+    E D= E [ L_e+(6-L_e)(1-r_1(beta(6-L_e))) ].
+
+On the isotropic sequence beta E D -> 6(3/4) by the plaquette pressure
+asymptotic in SU2WeakCouplingPressureAndHarmonicRemoval.txt. On
+L_e<=3, the Bessel expansion r_1(z)=1-3/(2z)+3/(8z^2)+O(z^(-3))
+gives beta(6-L_e)(1-r_1)->3/2 uniformly. On the complement the
+unscaled quantity is bounded and its probability exponentially small.
+Hence beta E L_e ->3.
+
+For clarity, the Bessel expansion here follows by Laplace's method
+in the one-link integral. With u=1-cos(theta), Haar has density
+(2/pi)sqrt(u(2-u)) on [0,2]. Thus 1-r_1(z) is the ratio of its
+u-weighted Laplace transform to its unweighted transform. Expand
+sqrt(1-u/2)=1-u/4+O(u^2) at zero; integrating each term with the
+Gamma integral gives 3/(2z)-3/(8z^2)+O(z^(-3)). The tail u>=1
+is exponentially small and the Taylor remainders on u<=1 are uniform.
+
+Writing T_e=-log r_1(beta(6-L_e)), we get uniformly on L_e<=3,
+
+  beta^2[T_e-1/(4 beta)] = beta L_e/24 + 1/48
+                                   + O(beta L_e^2+L_e+1/beta).    (7)
+
+The remainder is O(1/beta) in L2 there by the exponential moment of
+beta D. The exceptional log singularity is integrable. Conditioning
+on one opposite parallel fine edge in one staple, its quaternion enters
+that staple isometrically and occurs in none of the other five. Its
+conditional Haar density is <=C beta^(3/2). An extrinsic radius-d
+ball intersects S^3 in Haar volume <=C d^3 uniformly in the center
+for 0<d<1/4. Therefore
+
+             Pr[beta(6-L_e)<z] <= C beta^(-3/2) z^3,   0<z<1/4.
+
+Since r_1(z) is comparable to z near zero and bounded below for z
+bounded away from zero (its derivative is a variance), the distribution
+of T_e has an exponential upper tail for large T_e. Combine this cap
+bound with Pr(L_e>3)<=C exp(-c beta), for example by taking their
+geometric mean in the layer-cake integral of T_e^2 on L_e>3.
+Its contribution to (7) in L2 is exponentially small after all fixed
+beta powers. Thus (7) holds in L2 with an O(1/beta) error overall.
+
+It remains necessary to justify spatial averaging at growing q.
+For a fixed stencil root let h_i be the six incident staples multiplied
+by the inverse of the actual edge so their real prices sum to D.
+They are the actual oriented plaquette holonomies at a common root,
+up to the specified orientations. Then
+
+   beta L_e=beta D-
+    |sum_i sqrt(beta) Im h_i|^2/[|sum_i h_i|+(6-D)].
+
+Use this equality wherever the denominator is positive (it tends to
+12 in probability). The fixed-stencil rooted curvature limit in
+NeutralPlaquetteMicroscopicWardLimit.txt identifies the joint limits
+of beta L_e as stationary local quadratics in the three-color lattice
+Maxwell field. Concretely the local limiting polynomial is
+sum_i |B_i|^2/2-|sum_i B_i|^2/12, with the induced orientation signs.
+Moment convergence follows from 0<=beta L_e<=beta D and uniform
+integrability. Its mean is 3 as determined above. The Maxwell covariance
+is the Fourier multiplier of an orthogonal curl projection with no
+harmonic atom. Its entries are bounded Fourier symbols, whose
+coefficients tend to zero along the segment. Wick's formula therefore
+gives a covariance tending to zero for these local quadratic variables.
+
+Fix a block length k first. Partition the q links into consecutive
+groups of k and a remainder. Stationarity and Minkowski bound the L2
+error of their full average from 3 by the error of one k-average plus
+O(k/q). Let the mesh tend to zero, using the joint fixed-stencil
+moment limit. Then send k to infinity; the limit variance of the
+k-average tends to zero by the Cesaro mean of its covariances. This
+argument uses no uniform physical-distance clustering assumption.
+Deleting a bounded number of links costs O(1/q) in L2. Now (7)
+gives (6) since 3/24+1/48=7/48.
+
+For q/beta^2 tending to infinity, compensating (5) by exp(q/(4 beta))
+still leaves an amplitude tending to zero in probability at the
+rate in (6). This result prices the conditional path amplitude. The
+separate product of the staple directions remains random; (6) does
+not give the expectation of a Wilson loop or a continuum energy.
+
+5. A second integration and the physical norm of the compensated loop
+
+Consider a simple coarse grid square supported in the positive half.
+Its reflected copy is separated from it by at least six fine steps.
+Use normalized fundamental trace, the real part of a unit quaternion.
+Shave six fine positions from both ends of every straight side. At
+each remaining position in direction mu select the central link u and
+its six parallel translates w_i by the positive and negative unit
+vectors in the three transverse directions. Call these seven links
+one star. Let q be the total number of stars in ONE copy of the loop.
+Only sufficiently long sides and coarse grids of side at least three
+are used here. Fine edges outside the stars are retained.
+
+No Wilson face contains selected links from two stars. For a parallel
+pair of selected mu-links in one face their longitudinal coordinate
+must agree and transverse coordinates must be neighbors. Distinct
+longitudinal levels therefore do not interact. Parallel coarse lines
+are at least a full coarse interval apart, and the corner shaves
+separate stars on perpendicular edges. Within a star the transverse
+neighbor graph is a center with six leaves. Exactly six faces connect
+u to one w_i and another 30 connect a leaf to the outside. Every
+remaining face is constant under changes of the seven links.
+
+Write s_i=A_i w_i B_i^(-1) for the six open staples, with fixed
+transporters A_i,B_i along the short transverse edges. Orient them
+to have the same endpoints as u. Take H=s_1, s_i=H omega_i with
+omega_1=1, and u=H v. This Haar change of variables has Jacobian one.
+Condition also on the five relative omega_i in each star. The six
+central plaquette terms have scalar parts Re(v^(-1)omega_i). Each
+of the 30 remaining terms depends on exactly one leaf and is a
+linear functional of H of Euclidean norm one on quaternion space.
+Consequently H and v have independent conditional spherical Wilson
+laws with concentrations at most 30 beta and 6 beta respectively.
+Different stars also remain independent. This is an exact integration
+in the original Wilson measure for arbitrary retained data.
+
+Put h(beta)=r_1(6 beta) r_1(30 beta). If W is the normalized trace
+around the original loop, the conditional mean of every selected
+matrix u (or its inverse) has operator norm at most h(beta). Each
+occurs once, and all intervening matrices have norm one. The same
+bound applies to the reflected loop independently at fixed retained
+data. By reflection positivity,
+
+       ||Phi(W)||_OS^2 = E[(Theta W) W] <= h(beta)^(2q).           (8)
+
+It also bounds the norm after subtracting the vacuum component.
+The same argument for the staple-direction loop W_staple in (5)
+uses the unit factor H (sum_i omega_i)/|sum_i omega_i| at each
+selected position. It gives ||Phi(W_staple)||_OS <= r_1(30 beta)^q.
+In particular the additional attenuation survives the first exact
+single-link conditional mean. The expansion in section 4 gives
+
+             -log h(beta)=3/(10 beta)+O(beta^(-2)).                (9)
+
+A scalar normalization yielding a positive lower bound v for the
+norm of this square thus has modulus >= v h(beta)^(-q). This is a
+necessary normalization for this observable. It does not assert that
+any scalar normalization suffices for a nonzero physical state.
+
+For comparison, choose B of order beta log N on the matched schedules
+log N of order beta. Now q is of order beta^2. With
+
+             R_q=exp(q/(4 beta)+7q/(48 beta^2)),
+
+(6), applied side by side, gives R_q A -> 1 in probability. It
+also converges in every finite Lp since A <= r_1(6 beta)^q and
+q/beta^2 is bounded. Conditional on all data except the center
+links in the two copies, E[W_+]=A_+ W_staple,+ and independently
+E[W_-]=A_- W_staple,-, in conditional expectation notation.
+Expansion of the reflected Gram gives
+
+ ||Phi(R_q W-W_staple)||_OS^2
+   = E[(R_q A_- -1)(R_q A_+ -1) W_staple,- W_staple,+] -> 0.
+
+Thus the calculated compensation does recover the staple loop in
+the physical norm. But (8)-(9) show that both norms themselves go
+to zero when q/beta tends to infinity and q=O(beta^2). The leading
+extra loss is at least q/(20 beta) in the logarithm. This argument
+uses single loops with disjoint reflected supports. It does not
+exclude general calibrated sums, larger perimeter counterterms, or
+observations that share a path and record its relative curvature.
+
+The same star integration sharpens section 1. In spin l/2 the two
+mean matrices have product norm <= h(beta)^l. Freeze all the fine
+links outside the stars and the relative coordinates of all stars.
+Reference paths then have independent conditional laws with Haar
+density errors at most sum_(l>=1)(l+1)^2 h(beta)^(l q_min), where
+q_min>=B-12-m per coarse edge after omitting stars meeting S. A
+transverse link of a staple is already among the frozen links. The
+arguments in sections 1-2 apply with this delta. In particular, at
+B=(C+o(1)) beta log N with C>40/3 and beta tending to infinity, the
+Dobrushin row sum of the raw marginal is <=N^(4-3C/10+o(1)) and
+tends to zero. The critical-length estimates at fixed C are only
+polynomial in the cutoff. Even here the explicit first compensation
+above leaves the tested loop with vanishing physical norm. No
+decay in the physical time separation of neutral sources is used
+or derived in (8).
+
+6. A bound for arbitrary neutral functions of positive-half paths
+
+Let E be any subgraph of the straight coarse grid, with M edges,
+maximum degree d<=8, and girth at least four. It may grow with the
+mesh. For instance take a coarse spatial slice, or a positive-half
+grid inside the reflection planes at fine distance at least six.
+In the latter applications the reflected stars must be disjoint
+and have no Wilson face in common with the positive stars. Take
+T=h(beta)^q_min, where q_min counts the least number of bulk
+stars per reference edge. Let m_H be product Haar on the edge
+variables. Write P_G for averaging over independent gauge
+transformations at every coarse vertex, including the boundary.
+
+At each value of the retained star data the conditional density is
+p=product_e (1+z_e), with each z_e having integral zero. Plancherel
+on SU(2) and the spin estimate in section 5 give
+
+            ||z_e||_2^2 <= s(T)=sum_(l>=1)(l+1)^2 T^(2l).
+
+The products z_S=product_(e in S) z_e for distinct S are orthogonal
+in L2(m_H). Each supported mean-zero tensor subspace is preserved
+by the vertex gauge action and by its averaging projection. When a
+vertex has degree one in S, its independent gauge integral annihilates
+z_S by one-sided Haar invariance. Consequently
+
+ ||P_G p-1||_2^2 <= sum_(S nonempty, no occupied leaf) s(T)^|S|.   (10)
+
+Every connected component of such an edge set contains at least four
+edges. The number of connected k-edge sets is <=2M d^(2k): starting
+at an incident vertex, record a walk of length 2k traversing every
+edge of the doubled connected graph. Bound the sum over compatible
+components by the unrestricted unordered product over all connected
+pieces. Thus whenever d^2 s(T)<1 the right hand side of (10) is at
+most
+
+     eps_G^2 := exp[2M (d^2 s(T))^4/(1-d^2 s(T))]-1.             (11)
+
+These estimates are uniform in the retained data, including the
+relative star coordinates. In the original Wilson law the FULL
+unconditioned coarse marginal is invariant at all its vertices;
+gauge transformations there extend by any fixed transformation at
+the other fine sites. Its density is the average of the conditional
+p's and equals its own gauge projection. Its L2(m_H) distance from
+one is therefore <=eps_G, which also controls total variation. In
+particular, on the four-dimensional grid with M<=4N^4 and coarse
+side at least four, this error tends to zero already at
+B=(C+o(1)) beta log N for C>5/3: here s(T)=O(T^2) and
+sqrt(M) T^4 <= N^(2-6C/5+o(1)). This is a marginal-distance
+estimate. A norm estimate on the joint law alone does not bound
+every single-site conditional influence at the same threshold.
+
+For any fully gauge-invariant g in L2(m_H) of the positive graph,
+write g0=g-integral(g dm_H). At fixed retained data,
+|E(g0 | data)|<=eps_G ||g0||_2 by (10) and Cauchy--Schwarz.
+Apply this independently to g0 and its reflection after fixing the
+joint complement and relative coordinates of both families of stars.
+The physical bound for ALL these observables is
+
+             ||Phi(g-E_Wilson g)||_OS <= eps_G ||g0||_2.           (12)
+
+Indeed the reflected Gram of g0 is at most eps_G^2 ||g0||_2^2;
+subtracting its Wilson mean removes the projection onto constants.
+With fixed physical period and an entire positive spatial slice,
+M<=3N^3, beta of order log N and the other hypotheses above, (12)
+tends to zero relative to the Haar norm for any C>5/4. Polynomials
+of the loop coordinates of arbitrary degree, arbitrary correlated
+path sums, and cutoff-dependent observers all obey the same estimate.
+If a fixed centered physical source of norm >=v is approximated in
+OS norm to error <=v/2 by such a g, then ||g0||_2>=v/(2 eps_G).
+For B/(beta log N) tending to infinity, this exceeds every fixed
+power of 1/a. For fixed C above the stated thresholds, (12) instead
+imposes a polynomial cost. Densely marked observers, or sequences
+whose bare norms can pay this price, are outside this exclusion.
+
+7. Which physical transfer energies these observations can carry
+
+For a coarse spatial slice the same argument measures actual energy
+differences of the original periodic transfer. It permits normalization
+by the true equal-time Wilson variance and holds uniformly over every
+gauge-invariant function g of the raw spatial paths. Write d<=6,
+M<=3N^3 in this section. To compare the equal-time norms, use the
+sup-norm version of the leaf argument. One has
+
+ ||z_e||_infty <= u(T)=sum_(l>=1)(l+1)^2 T^l.
+
+Apply the triangle inequality after gauge projection to the product
+expansion in section 6. Each term with a leaf vanishes, and gauge
+averaging does not increase the sup norm. The same connected-component
+count now shows that the unconditional coarse density p_c satisfies
+
+ ||p_c-1||_infty <= eta_c=exp[2M(d^2 u(T))^4/(1-d^2 u(T))]-1
+
+when d^2 u(T)<1. In particular eta_c tends to zero for
+B=(C+o(1)) beta log N with C>5/2. Taking the infimum over constant
+shifts gives Var_Wilson g >= (1-eta_c) ||g0||_2^2.
+
+Let the physical transfer eigenvalues be exp(-a E_i), with vacuum
+energy set to zero. Let n be the time period in fine steps and let
+f=g-E_Wilson g act by multiplication on the physical spatial slice.
+Define its positive thermal energy-difference measure by
+
+ nu_f = Z^(-1) sum_(i,k) exp(-naE_i) |f_ki|^2 delta_(E_k-E_i).
+
+Its total mass is Var_Wilson g. The finite-torus reflection Gram
+of the slice observable at j fine steps from a site reflection
+plane equals the integral of exp(-2ja omega) against nu_f. This
+follows by inserting the physical transfer eigenbasis into the
+two separated multiplication operators; for complex f the other
+operator is its adjoint. One can first take bounded g and then
+pass to L2 by the equal-time norm comparison and Cauchy--Schwarz
+for the reflected correlation. Take j=6 and n>=36 so that the
+stars for the two slices are separated also around the periodic
+seam. Equations (11)-(12) imply, for any real cutoff Lambda,
+
+   nu_f(( -infinity,Lambda ])/Var_Wilson g
+          <= exp(12a Lambda) eps_G^2/(1-eta_c).                   (13)
+
+This statement takes the supremum over all nonconstant g. All
+quantities are at the same finite regulator and period. In particular
+it covers the sum over final indices E_k<=Lambda since E_i>=0.
+It does not require first sending the time period to infinity.
+
+At fixed physical period and C>5/2 the right hand side tends to zero
+even at Lambda=(alpha/a) log N for any fixed positive alpha with
+12 alpha < 12C/5-3. Indeed eps_G^2<=N^(3-12C/5+o(1)) and eta_c=o(1).
+Thus every centered raw spatial observation, even after normalizing
+to unit true equal-time variance, asymptotically puts vanishing
+thermal spectral weight below this growing energy-difference cutoff.
+This includes arbitrarily nonlinear functions of the entire slice.
+The conclusion is loss of sensitivity of this space of observations.
+A fixed vector with positive-time smearing may have a bare representative
+of unbounded equal-time norm. Equation (13) neither excludes its physical
+low-energy projection nor proves any interval empty for the full
+gauge-invariant Yang--Mills Hamiltonian.
+
+8. Best approximation of a buffered physical source from one raw cut
+
+There is a cost-independent conclusion when the replacement must act
+by multiplication on a SINGLE spatial boundary slice. It uses the
+actual two-boundary Gram, not the product Haar norm. At even period n
+let V_g=Z^(-1/2) M_(g-Eg) T_op^(n/2), with T_op=exp(-aH). Work in
+the Hilbert--Schmidt space of the physical transfer. The squared norm
+of V_g is the true equal-time variance, and it represents the bare
+cut insertion. Let O be the closed linear span of all such V_g for
+the raw spatial grid. Let Q project matrix entries onto energy
+differences E_k-E_i<=Lambda. By (13) and linearity in g,
+
+        ||Q P_O||=||P_O Q|| <= [exp(12a Lambda)
+                                      eps_G^2/(1-eta_c)]^(1/2).
+
+Consider any centered insertion A representing a positive-half source
+at this same period, with an unused time buffer s>0 adjoining the
+target cut on the side in the displayed identity below. Move the
+source toward the cut by s, retaining its full remaining half-period
+on the other side, and denote its normalized insertion matrix by A'.
+One can take s a mesh multiple bounded below by a positive constant.
+Precisely the needed buffer identity is
+
+                A_ki=exp[-s(E_k-E_i)] A'_ki.
+
+It follows by moving the specified power of T_op from the right edge
+of the half-period kernel to its left edge. It also applies after
+subtracting the identity-source matrix T_op^(n/2)/sqrt(Z), since
+that matrix is diagonal. No continuum or infinite-period vacuum
+identification enters this equality. Thus
+
+   ||P_O A|| <= [exp(12a Lambda) eps_G^2/(1-eta_c)]^(1/2) ||A||
+                                                + exp(-s Lambda) ||A'||. (14)
+
+In (13) take C>5/2 and a positive alpha in the stated range.
+For a sequence with ||A|| bounded above and below by positive
+constants and with ||A'|| growing at most as a fixed power of 1/a,
+(14) tends to zero. The infimum distance of A from all centered
+raw one-slice representatives therefore satisfies
+
+                   dist(A,O)/||A|| -> 1.                           (15)
+
+More generally it suffices that exp(-s Lambda)||A'||/||A|| goes to
+zero. This version does not require separate bounds on ||A||.
+
+Allowing a constant in the approximant does not change this result
+for centered A. There is no restriction on the coefficients of g
+or on its complexity. The restriction is the location and type of
+the replacement: it must multiply on one unsmeared raw spatial cut.
+For true complete source insertions with fixed positive buffers,
+the norm hypothesis can be checked on the original and translated
+physical source Grams at that same period. The estimate concerns
+any such nonvanishing source sequence. A function of a temporal
+history, a further heat evolution of a cut observable, or a posterior
+with forced source variables need not belong to O. Recovering the
+neutral low-energy states with those observations is still open.

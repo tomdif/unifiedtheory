@@ -1,0 +1,285 @@
+A nonzero subleading color cumulant on an actual Wilson cube
+18 November 2026. Original stationary four-dimensional SU(2) Wilson law.
+
+There is a local cubic statistic whose linear Maxwell value vanishes
+identically, but whose first nonzero coefficient has a definite sign
+and can be computed. The calculation combines the exact group-valued
+cube identity with the state-uniform Wilson price moments. It gives a
+relative spectral exclusion for the opposite sign, including for
+arbitrarily singular functions supported on that side.
+
+1. Six exact based faces and the first nonlinear term
+
+On one spatial unit cube at a single time, let g_ijk be the ordered
+positive-link path from the origin to the opposite corner, stepping
+first in coordinate i, then j, then k. List the six permutations
+ 123, 213, 231, 321, 312, 132
+cyclically. Write g_i for the corresponding six path holonomies in
+THIS ORDER and P_i=g_i g_(i+1)^(-1). Neighboring paths differ by an
+adjacent swap. Cancel their common suffix: P_i is the appropriate
+oriented elementary face transported along their common prefix back
+to the origin. Their underlying planes are 12 bottom, 13 top in y,
+23 bottom in x, 12 top in z, 13 bottom in y, 23 top in x. Opposite
+faces have opposite orientation. In particular every P_i transforms
+by the same root conjugation and the six face words satisfy EXACTLY
+
+                            P_1 P_2 ... P_6 = 1.
+
+For beta the Wilson inverse coupling put B_i=sqrt(beta) Im P_i,
+s_i=1-Re P_i, and define real scalar D and real color vector C by
+ C=sum_(i<j) B_i cross B_j,   D=sum_(i<j<k) B_i.(B_j cross B_k).
+Then D=(sum_i B_i).C: for each increasing triple the three scalar
+triple products in that expansion have signs +,-,+.
+
+Use the positive path law with the true central-cut weight |psi|^2
+in Perron coordinates, for any normalized physical band state.
+At every fixed moment order the quantities beta s_i and |B_i| have
+uniformly bounded norms. This is the state-weighted price estimate in
+LocalMagneticWilsonAlgebraInEverySlowState.txt section 2, including
+the transfer from its exterior time cut back to the middle: moments
+of bounded polynomial-size marks cost O(poly(beta) sqrt(a E_b R))
+for R=O(beta^(1/16)). It holds for every fixed band and for energy
+ceilings E_b satisfying a E_b=o(beta^(-M)) for each fixed M.
+
+Expand the exact ordered product using delta_i=P_i-1=-s_i+B_i/sqrt(beta)
+in quaternions and take its imaginary part times beta. The linear term
+is sqrt(beta) sum_i B_i. Each quadratic term contributes B_i cross B_j;
+the other terms there, involving one s_i and one imaginary part, cost
+O_Lp(beta^(-1/2)). Every product of at least three deltas has the same
+or smaller cost after multiplication by beta. There are only six
+factors, and Holder uses the fixed-order prices above. Consequently
+for each fixed finite p, uniformly in the stated band,
+
+ sqrt(beta) sum_i B_i = -C + O_Lp(beta^(-1/2)),
+       sqrt(beta) D   = -|C|^2 + O_Lp(beta^(-1/2)).                  (1)
+
+These signs use (a b)_imag=a_0 b_im+b_0 a_im+a_im cross b_im.
+No logarithm chart or assumption of positive Re P_i was used.
+
+2. The missing linear covariance and the explicit nonlinear coefficient
+
+The rooted local Ward law of the same note, section 3 after equation
+(5), gives joint convergence of the six B_i to three independent
+Maxwell colors, in all fixed moments uniformly over normalized band
+inputs. Their finite-dimensional Gaussian law is determined by those
+moments. Conjugations by the actual prefixes are the prescribed
+root paths for that estimate; a face inverse changes the sign of
+its imaginary part. Thus for each color the covariance Sigma is the
+restriction of the ordinary infinite unit-lattice exact-form projector
+Pi to the six ORIENTED faces.
+
+Its only null vector is (1,1,1,1,1,1). Indeed a linear combination
+u of these face cochains is orthogonal to every exact curl precisely
+when d* u=0. Each cube edge meets two of the faces with opposite
+boundary orientations, forcing the coefficients on every adjacent
+pair to agree. The face adjacency graph is connected. This also
+proves that the limiting three-color Gaussian has full support on
+the subspace sum_i b_i=0. On that subspace C(b)=sum_(i<j)b_i cross b_j
+is nonzero as a polynomial: b=(e_1,e_2,-e_1,-e_2,0,0) gives C=2 e_3.
+Thus |C(b)|^2 is positive almost surely with strictly positive variance.
+
+Here its mean can be evaluated up to a single known Maxwell covariance.
+Put v=1/2 and k=k(1), the one-tick 12-to-12 covariance of
+GrowingDistanceNeutralPlaquetteEstimate.txt equation (1).
+The three diagonal spatial axes and the fourth axis are symmetric
+in the lattice Maxwell comparison, so k is also the covariance
+of matching 12-faces one step apart in direction 3. It is positive
+by the spatial Fourier formula with multiplier exp(-theta).
+Cube symmetry gives Sigma_ii=v, Sigma_(i,i+3)=-k, and every remaining
+off-diagonal entry w=-(v-k)/4 by the null-vector relation. Indices
+are cyclic; a spatial cube symmetry changes all boundary orientations
+together, preserving these two-face covariances.
+
+Let K_ij=1 if i<j, -1 if i>j, and zero on the diagonal. Each component
+of C(b) is X^T K Y for two independent colors with covariance Sigma.
+With P the projection off the constant six-vector, PKP is circulant:
+subtracting the row and column means gives cyclic first-row entries
+1-2j/6 at offsets 1<=j<=5. Its nonconstant Fourier eigenvalues have
+moduli |cot(pi j/6)|. The eigenvalues of Sigma on odd modes are v+k
+and those on the two nonconstant even modes are 3(v-k)/2. Thus
+
+ C_cube=E_Max |C(b)|^2=3||Sigma^(1/2) K Sigma^(1/2)||_F^2
+       =18(1/2+k)^2+(9/2)(1/2-k)^2 >=45/8.                         (2)
+
+Equations (1)-(2) give the true subleading sum rule
+    sqrt(beta) E_psi sum_(i<j<k) B_i.(B_j cross B_k) -> -C_cube.    (3)
+This limit is uniform over all the indicated physical inputs. Root
+gauge invariance makes each single color component's mean zero, so
+the three-component expectations contracted in (3) are actual third
+cumulants. Evaluating the linear Maxwell limit alone would give zero
+for D, since its sum of the six fluxes vanishes. Equation (1) supplies
+the missing order without dividing the ordinary Wick error by a small
+quantity.
+
+3. Relative price of the wrong sign and transmission of soft inputs
+
+In fact sqrt(beta)D converges in distribution and moments, uniformly
+along band input sequences, to -|C(b)|^2. Equation (1), finite
+Gaussian moment convergence and uniform integrability give this by
+the continuous mapping theorem. There is no limiting mass at zero.
+If W_beta is the cut multiplication projection 1_(D>=0), then
+
+                 ||W_beta P_(E_b)|| = ||P_(E_b) W_beta|| -> 0.       (4)
+
+Indeed its square is the supremum of the wrong-sign probability
+over all unit vectors in the band. This proves a TRUE relative
+bound even for a cutoff-dependent source with arbitrarily large
+amplitude supported on the wrong-sign event. It holds up to the
+diverging energy a^(-1+eta) for every fixed 0<eta<1 (in fixed
+physical units). The event is genuine at finite cutoff: prescribe
+(P_1,...,P_6)=(i,j,k,-1,1,1) in quaternion units, so the product is
+one and D>0. Set the three root spokes and three opposite-corner
+spokes to one; each g_i is now its own private middle edge. Set
+g_1=1 and g_(i+1)=P_i^(-1) g_i. These choices realize the word
+exactly; an open set has D>0 and positive Wilson probability.
+
+The right sign is shared by all bounded-energy states including the
+vacuum, and its projection tends uniformly to the identity on them.
+There is a corresponding statement for the cubic observable itself.
+Put J=-sqrt(beta)D. By (1)-(3) and bounded eight-curvature moments,
+||P_K(J-C_cube I)P_K||->0 for every fixed K and ||J P_E||<=C_E for
+every fixed E, uniformly on the fine tail. The former follows by the
+self-adjoint quadratic form, the latter by the second moment. For
+every fixed physical s>0 split the output at K>=E. The tail is bounded
+by C'_E exp(-sK), so taking the mesh limit then K to infinity gives
+
+                ||exp(-sH)(J-C_cube I)P_E|| -> 0.                   (5)
+
+Thus an insertion genuinely sensitive to the first non-Abelian correction
+still transmits every soft input up to a known scalar after fixed
+positive heat. Normalization is uniform since ||exp(-sH)psi||>=exp(-sE)
+on the unit band. The wrong-sign exclusion does not establish an empty
+interval in the physical spectrum.
+
+4. A quantitative physical-band price for the opposite sign
+
+For every eps>0, uniformly over the preceding unit energy-band states,
+
+ Pr_psi(D>=0) <= C_eps beta^(-3/2+eps),
+ ||1_(D>=0) P_(E_b)|| <= C_eps beta^(-3/4+eps).                     (6)
+
+This upper bound does not assert a matching lower power. Here are
+the coordinate density and small-volume estimates, without assuming
+any rate for total-variation convergence to the Maxwell law.
+
+Take the spanning tree consisting of the six spokes and the middle
+edge of g_1. The six spokes alone form two stars; that middle edge
+joins them. Keep all links except the other five middle edges fixed,
+and use as coordinates W_i=g_i g_1^(-1), 2<=i<=6. Set W_1=W_7=1.
+For each frozen value of the rest this replaces each private edge
+by its own left/right Haar translates, independent of the other four
+private spins. In particular P_i=W_i W_(i+1)^(-1) exactly. The
+rest-dependent translations preserve product Haar and commute with
+each selected bi-invariant Casimir as a direct-integral coordinate
+change. This is needed before taking a supremum in W.
+
+Let Psi be the actual normalized band wavefunction in spatial Haar
+coordinates, INCLUDING the Perron factor if the state is initially
+specified in L2(pi). Regard the transformed Psi as a function of
+the five W variables with values in the L2 space of the rest.
+The single-edge spin envelope of WeakElectricRotationsAndPhysical-
+AdjointPlaquetteExcitations.txt, equation (1), gives
+ E_Psi [(D_e/beta)^10]<=C exp(2aE_b) for every selected link.
+Indeed D_e=l(l+2) and the envelope has Gaussian decay up to l~beta,
+followed by exponential decay. The five Casimirs commute. The scalar
+power-sum inequality for their joint spectral measure consequently
+gives E[(1+sum D_e/beta)^10]<=C, with no joint independence.
+
+For a tuple l of five harmonic degrees, point evaluation of the
+vector-valued projector Pi_l Psi costs at most product_i(l_i+1)
+times its entire L2 norm: the diagonal of the single-degree S^3
+reproducing kernel in probability Haar is (l_i+1)^2. Apply triangle
+and weighted Cauchy-Schwarz over tuples to obtain
+ sup_W ||Psi(W)||_(L2(rest))^2 <= C beta^(15/2).
+In fact the remaining numerical sum of product_i(l_i+1)^2 divided by
+(1+sum_i D_i/beta)^10 is <= product_i sum_l (l+1)^2/(1+D_l/beta)^2
+<= C beta^(15/2). The summability also justifies point evaluation
+via spectral truncations. In scaled log coordinates
+ Y_i=sqrt(beta) log W_i, the principal chart in each variable is
+|Y_i|<pi sqrt(beta); its Haar Jacobian is <=C beta^(-3/2). The cut
+locus has zero Haar measure. Multiplying the five Jacobians shows
+that the ENTIRE 15-dimensional Lebesgue density of Y is bounded by
+C uniformly in the band input. No derivatives of the Perron-coordinate
+ratio or of the marginal square root are required. For every fixed n,
+Pr(max_i |Y_i|>R)<=C_n R^(-n): W_i is a product of at most five
+transported P_j or their inverses, so the principal angle is at most
+the sum of their angles. The moments of each scaled angle follow
+from angle^2<=C s_j and the true price bound of section 1.
+
+On max|Y_i|<=R, 1<=R<<sqrt(beta), put Y_1=Y_7=0. Ordinary quaternion
+Taylor expansion yields B_i=Y_i-Y_(i+1)+O(R^2/sqrt(beta)) and
+s_i=O(R^2/beta). The ordered-product expansion in (1) now gives
+|sqrt(beta) sum_i B_i+C|<=C_0 R^3/sqrt(beta) pointwise. If D>=0
+then |C|^2<=C.(sqrt(beta) sum B_i+C), hence |C|<=C_0 R^3/sqrt(beta).
+Replacing B_i by its linear expression in C changes it by this same
+order. Telescoping the linear face vectors yields the necessary condition
+
+ |sum_i Y_i cross Y_(i+1)| <= d,         d=C_1 R^3/sqrt(beta).       (7)
+
+To bound its volume write the sum as X cross S+V cross T, with
+X=Y_2-Y_4, S=Y_3, V=Y_4-Y_6, T=Y_5. The fifth variable is Y_4;
+this linear change has determinant of absolute value one and the
+new variables are bounded by 2R. For fixed nonparallel S,T the map
+from (X,V) to X cross S+V cross T has three-dimensional Jacobian
+  sqrt(|S|^2+|T|^2) |S cross T|.
+Indeed its matrix times its transpose is
+(|S|^2+|T|^2)I-SS^T-TT^T. On the bounded six-dimensional domain,
+every affine kernel section has three-volume <=C R^3. Coarea, or
+singular-value coordinates, bounds the allowed (X,V) volume by
+C R^3 d^3 divided by that Jacobian. The parallel pairs have Lebesgue
+measure zero. The integral of the inverse Jacobian in dS dT is <=C R^3:
+polar coordinates cancel the angular sine and leave a constant times
+int_0^(2R) int_0^(2R) u v /sqrt(u^2+v^2) du dv. The unused Y_4 costs
+C R^3. Thus (7) has total volume <=C R^9 d^3<=C R^18 beta^(-3/2).
+Use the uniform density and add the tail C_n R^(-n). Taking R=beta^delta
+with 18delta<eps, then fixed n sufficiently large, proves (6).
+
+A standard-library exact-arithmetic probe is supplied in
+scripts/probe_yang_mills_bianchi_cubic.py relative to the repository
+root. It checks the word and orientation identities, rank, quadratic
+coefficient, covariance contraction and the finite-cutoff example.
+
+5. Opposite-sign cube densities in a physical spatial volume
+
+For any fixed m and m elementary spatial cubes with disjoint link
+sets at the same cut, the joint probability that all have D>=0 is
+at most C_(m,eps) beta^(-3m/2+eps), uniformly in positions and in
+the preceding physical band states. The joint law is the original
+Wilson law under the single common state weight.
+
+Indeed use all 5m private middle edges, holding their complementary
+links fixed. The rest-dependent tree transports of every cube involve
+none of these private edges outside their own coordinate. Each
+coordinate change therefore commutes with its corresponding Casimir
+exactly as in section 4. Use power 10m for the sum of the 5m commuting
+Casimirs divided by beta. Its expectation is bounded by the sum of
+single-edge moments at that fixed order, with a constant depending on
+m. The evaluation-kernel sum with inverse power 10m is bounded by
+the product of 5m numerical single-coordinate sums each with inverse
+power two. Therefore the joint scaled log density is bounded by C_m
+on the whole chart, with no joint spin-independence assumption.
+On the box of radius R in each coordinate the necessary volume
+constraints (7) use disjoint blocks, so their Lebesgue volumes multiply.
+This costs (C R^18 beta^(-3/2))^m. The complementary tail is at most
+C_(n,m)R^(-n) by a union bound and single-loop price moments. Choose
+R=beta^delta with 18m delta<eps, then n large depending on m,eps.
+
+For a spatial box of fixed nonzero physical side take the fraction
+F_bad of its J elementary cubes with D>=0, J comparable to a^(-3).
+For every fixed delta>0 and M>0,
+
+         Pr_psi(F_bad >= beta^(-3/2+delta)) <= C_(delta,M) beta^(-M)  (8)
+
+on the fine tail (for delta>3/2 it is immediate). To prove this expand
+E F_bad^m as a sum over m-tuples. Tuples with a repeated or touching
+cube account for at most C_m/J, because each cube has only boundedly
+many such neighbours. Every remaining tuple obeys the joint estimate.
+Markov's inequality at the indicated threshold gives
+ C_(m,eps) beta^(-m delta+eps) + C_m beta^((3/2-delta)m)/J.
+The second term is smaller than every inverse power of beta on the
+matched trajectory. Choose fixed m large compared with M/delta and
+then a fixed eps<m delta-M. This yields (8) without factorizing any
+interacting probability. Since the estimate is uniform in the input,
+the multiplication projection onto this excess-density event has
+vanishing relative physical-band overlap to every inverse power of beta.
+This spatial support constraint is shared with the vacuum.

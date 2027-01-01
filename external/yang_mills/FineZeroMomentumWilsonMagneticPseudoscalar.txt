@@ -1,0 +1,402 @@
+A zero-spatial-momentum magnetic pseudoscalar of the homogeneous Wilson lattice
+19 November 2026
+
+1. The observable and the spectral bound
+
+Use the stationary four-dimensional SU(2) Wilson path, lattice spacing a,
+bare coupling b comparable to log(1/a), and even spatial period N on
+the aligned weak-coupling schedules. V=N^3. We use the strict-cell
+plaquette moments of RectangularWilsonCoversAndPerronSources.txt and
+the finite-support Haar variations and cube Bianchi identity used in
+GrowingDistanceNeutralPlaquetteEstimate.txt and
+MicroscopicWilsonForceTailInThePhysicalSourceNorm.txt. The constants
+below do not depend on N or b on these schedules. The spatial cubes
+must have room for the boxes of radius O(b^(1/8)).
+
+At vertex x of one time slice form the color clover B_ij(x), defined
+as sqrt(b)/4 times the sum over s,t in {+1,-1} of st Im U_square, where
+the based square follows s e_i,t e_j,-s e_i,-t e_j. Thus B_ji=-B_ij.
+Let T_j transport a color at x+e_j back to x by Ad U_(x,j), and use
+the inverse shift for x-e_j. Define L_j=T_j+T_j^(-1)-2 and
+D_j=(T_j-T_j^(-1))/2. For distinct spatial axes set
+
+   A_ijk(x)=(L_j B_ij)(x) dot (D_j L_j B_jk)(x),
+   h(x)=(1/2) sum_(permutations i,j,k of 1,2,3) sgn(i,j,k) A_ijk(x),
+   A=sum_(all fine spatial vertices x) h(x),        f=A/||A||_2.
+
+This is a gauge-invariant real cut function. Each coordinate flip
+reverses h: the two clovers and the odd shift contribute the product
+of all three axis signs. Permuting the three axes contributes the
+permutation sign. Hence h transforms as a cubic pseudoscalar and has
+mean zero. The sum A is exactly invariant under every fine spatial
+translation. No sites are omitted, and no spatially oscillating weight
+is used. The variance is genuinely extensive:
+
+                  c V <= E A^2 <= C V.                             (1)
+
+For the original physical transfer M=exp(-a H), put S=floor(b^(1/8))
+and j=ceil(C_0 S) with a sufficiently large fixed C_0. Then
+
+      ||M^j f||_2 <= C b^(-1/16),
+      ||1_[0,E](H) f||_2 <= C exp(ajE) b^(-1/16).                 (2)
+
+The normalized squared spectral weight below fixed physical E therefore
+vanishes as O(b^(-1/8)). Even for E_b=log(b)/(32aj), which tends to
+infinity, the projection norm is O(b^(-1/32)). This is an estimate on
+the original equal-time normalized source. Heat-preparing it at a fixed
+physical time and renormalizing by the resulting possibly small norm is
+a different operation. In particular (2) does not exclude a physical
+pseudoscalar glueball.
+
+2. A local conditional estimate with two moment cancellations
+
+Let K_x contain all original links outside a four-dimensional coordinate
+box of radius C S about (0,x). The finite-range Gibbs law implies the
+canonical version of E[h(x)|K_x] only uses the box's boundary links.
+We claim
+
+        ||E[h(x)|K_x]||_2 <= C delta,     delta=S^(-2)+S^2/sqrt(b). (3)
+
+Consider one color component in one product A_ijk. Under the linear
+curl, its first clover combination is a fixed finite two-form u, with
+coefficient multiplier (2 cos p_j-2) on the ij clover. It vanishes to
+second order at zero. The second combination has stencil v with another
+factor i sin p_j and uses the jk clover. Negative orientations and
+different base corners in a clover can be rewritten as the corresponding
+positively oriented faces on short paths, by loop reversal and conjugacy.
+
+On Z^4 take w=(dd*+d*d)^(-1) u with the componentwise lattice Laplacian.
+Its symbol has order zero at small momentum: derivatives of order n on
+a dyadic annulus of radius r are O(r^(-n)). Multiplying by l spatial or
+temporal difference factors changes this to O(r^(l-n)). Integrating by
+parts in each annulus, then summing geometric tails, gives
+|nabla^l w(y)|<=C_l(1+|y|)^(-4-l), l=0,1,2. To see the sum, use the
+annulus bound C_m r^(4+l)(1+r|y|)^(-m) with m>4+l and treat smooth high
+frequencies separately. Choose a smooth coordinate cutoff chi equal to
+one within S/4 and zero beyond S/2 about x. The one-form eta=d*(chi w)
+and three-form zeta=d(chi w) satisfy
+
+ u=d eta+d* zeta+e,  ||e||_1<=C S^(-2),  ||eta||_1+||zeta||_1<=C.
+
+The annular commutator costs O(S^(-6)) per site. The first differences
+of w are summable in four dimensions. Throughout the support of v we
+have d eta=Pi u exactly, where Pi is the infinite-lattice projection
+onto exact two-forms. These two cancellations allow the subsequent sum
+over every fine spatial translation.
+
+For completeness, choose a common root, use the normalized left Haar
+variations with axes parallel transported along paths avoiding their own
+varied edge, and sum them with coefficients eta. Call this variation V_c
+for color c; it has zero product-Haar divergence. If X_c,Y_c are the
+ACTUAL rooted fields in the two factors and S_W is the dimensionless
+Wilson action, the local estimates, in the stationary law, are
+
+   ||X_c - V_c S_W||_4 <= C delta,
+   ||V_c Y_c - <Pi u,v>||_2 <= C S^2/sqrt(b),     ||Y_c||_4<=C.
+
+Indeed the e term costs its l1 norm times the bounded local curvature
+moment. Pair the d*zeta term with the signed coboundary of the curvature,
+which costs C S^2/sqrt(b) per cube by its ordered Bianchi product and
+frame comparison. Comparing any two reference paths or the actual
+clover and shift paths costs at most the sum of angles in an O(S^2)
+filling. Each angle has fixed L^p size O(b^(-1/2)); products with the
+finitely many normalized curvature factors are bounded by Holder.
+For the d eta term the one-edge action derivative equals the signed
+curl pairing up to that same frame error, summed with ||eta||_1<=C.
+Directly differentiating the ACTUAL second clover combination returns
+the constant curl contraction and the frame error; the paths in that
+combination have bounded length. These are the local estimates (2)-(4)
+of the growing-distance plaquette note with the above compact primitive.
+They use moments of fixed order only.
+
+The constant <Pi u,v> is zero: a reflection of axis i about the source
+center reverses the linear ij clover while fixing the jk clover and
+both j shifts. The cochain projection commutes with the reflection.
+Interior Haar integration by parts conditional on K_x gives
+E[(V_c S_W)Y_c|K_x]=E[V_c Y_c|K_x]. Conditional contraction and
+Holder bound the residuals by C delta in L^2. Sum over the three colors
+and the six permutations to obtain (3).
+
+3. Signed cancellation and the sum over every fine site
+
+Partition each spatial cycle into O(S) classes of sites of the same
+integer parity, separated cyclically by more than the diameter of the
+variation box and its boundary. For example take the two half intervals,
+color by residue modulo a sufficiently large even number comparable to
+S, and keep the halves as separate colors. Take Cartesian products of
+these classes in the three directions. There are at most C S^3 subarrays.
+No divisibility of N by a power of b is required. For a subarray I the
+common exterior K_I gives the same local boundary predictor hbar_x as
+in (3) for every x in I. The remaining subbox interiors factor.
+
+The boundary predictors are spatial translates of a fixed local function
+odd in each axis. Reflection about the site midplane between two parallel
+layers of I maps the layer sum of hbar to minus the other layer sum.
+Supports are disjoint from the two reflection planes. Ordinary Wilson
+site reflection positivity in this spatial direction therefore makes
+the covariance of the sums nonpositive. Drop these cross terms and
+repeat within the remaining planes and lines. Irregular gaps between
+successive layers are allowed since each reflected pair has the same
+transverse coordinate set. This proves E|sum_(x in I) hbar_x|^2 <=
+|I| C delta^2. A full spatial cut at tick j lies outside every variation
+box, so the tower property and the reversible Wilson Markov law yield
+
+       ||M^j A||_2 <= sum_I C sqrt(|I|) delta
+                    <= C sqrt(V) S^(3/2) delta.
+
+Here S^(3/2) delta=S^(-1/2)+S^(7/2)/sqrt(b)=O(b^(-1/16)). Applying
+the same spatial reflection argument directly to h(x), whose support
+radius is FIXED and whose L^2 norm is bounded, gives E A^2<=C V with
+only a fixed number of residue classes. It remains to bound the true
+normalization from below.
+
+4. A nonzero variance in the fine zero-momentum sector
+
+Use a positive-density set J of mutually separated direction-1 links
+in the source slice; a fixed separation suffices. At each e use the
+three left generators V_(e,c) normalized by 1/sqrt(b), with the tail
+of e as the local root. Define the real test
+
+   Q_e=sum_c [(V_(e,c) S_W)(V_(e,c) A) - V_(e,c)^2 A].
+
+It depends only on a FIXED neighborhood of e: only boundedly many
+summands of A use that link. In the true Wilson law ||Q_e||_2<=C.
+In detail, the score contains at most six bounded-moment normalized
+plaquette imaginary parts. Differentiating their paths or factors in
+A once or twice with normalized generators gives finitely many terms
+with bounded fixed moments, by the same one-face estimates. Haar
+integration at this link yields E[Q_e|all links except e]=0 and
+E[A Q_e]=sum_c E[(V_(e,c) A)^2]. The tests Q_e for e in J are pairwise
+orthogonal since the support of one omits the varied link of another.
+
+Here is an explicit check that the last derivative energy stays positive.
+In the tail frame, linearizing only the DERIVATIVE gives
+V_(e,c) A=B^c(g_e)+O_(L^2)(b^(-1/2)), where g_e is the fixed finite
+two-form obtained by differentiating one of the two curls in each
+bilinear summand and keeping the other. Each first variation of a rooted
+clover is its signed incidence plus the bounded fixed-frame error; a
+derivative of a parallel transport contributes a normalized curvature
+divided by sqrt(b). The estimate follows by summing the finite stencil.
+The symbol of this bilinear derivative can be tested with a deterministic
+one-form eta supported near e. Take e based at the origin. In a fixed
+neighborhood large enough for the test, let eta have only its direction-3
+component equal to sin(pi x_2/2), and set it to zero outside a larger
+fixed neighborhood. Then |<g_e,d eta>|=4 with the above normalizations.
+
+To verify the number, first work at the linear curl with unit link
+potentials. At momentum depending only on coordinate 2 the 12 clover
+on a direction-1 potential equals -D_2 a_1 and the 23 clover on a
+direction-3 potential equals D_2 a_3, where the shifts here are ordinary
+translations. A derivative at one direction-1 link of the summed
+bilinear form paired with a_3 therefore has symbol L_2^2 D_2^3 on
+this trial. The half-link averages in transverse directions have symbol
+one at their zero momenta. At x_2=0, D_2^3 sin(pi x_2/2)=-1 and
+L_2^2 supplies the factor 4. Terms with central axis j unequal to 2
+vanish on this Fourier test because the symbol contains L_j^2 D_j.
+For the reversed order of (1,2,3) the sign in the spatially summed
+bilinear form changes: B_ji=-B_ij and D_j is skew-adjoint under the
+sum over all vertices (Ad transport is an isometry). This cancels
+the permutation sign. The paired terms and the prefactor 1/2 in h
+therefore keep the nonzero magnitude 4. Cutting off the trial outside
+the fixed stencil leaves this derivative pairing exactly the same.
+
+Fixed-support Haar integration by parts with deterministic primitive eta
+now gives E[B^c(d eta) B^c(g_e)]=<d eta,g_e>+O(b^(-1/2)). In this
+identity the rooted-axis variation is applied to the second linear
+stencil, using the same local score/curl comparison as in section 2.
+Also ||B^c(d eta)||_2<=C by the strict-cell moments. Cauchy-Schwarz gives
+E[(V_(e,c) A)^2]>=c>0 for sufficiently large b. Thus E[A sum_J Q_e]
+>=c |J|, while ||sum_J Q_e||_2<=C sqrt(|J|). Since |J|>=c' V this
+proves the lower bound in (1). Dividing section 3 by the true norm and
+using the spectral theorem for M proves (2).
+
+The variance witness uses only finitely many links, even though A is
+the complete spatial sum. The result controls one real, cubic-rotation
+invariant, parity-odd source of exact total momentum zero. The scalar
+parity-even response and the physical energies left after normalizing
+heat-prepared states remain outside this estimate. No continuum mass
+threshold is inferred.
+
+5. What happens to the same derivative observable after heat preparation?
+
+This check uses the free massless Maxwell law only. It keeps the same
+cubic pseudoscalar and zero spatial momentum, to test inference from
+the bare-source result to a physical mass. Replace L_j by its leading
+continuum derivative partial_j^2 and D_j by partial_j. Write the spatial
+field strengths as the components of the magnetic pseudovector. At
+spatial momentum k the cross-time magnetic covariance is a positive
+constant times |k| P_k exp(-t|k|), where P_k projects onto the plane
+orthogonal to k. This follows by taking a spatial curl in both arguments
+of the transverse free potential covariance exp(-t|k|)/(2|k|).
+
+At total spatial momentum zero the quadratic insertion pairs k and -k.
+Its antisymmetric polarization matrix is, up to an overall nonzero
+constant and the Fourier factor i, cross product with n=(k_1^5,k_2^5,
+k_3^5). This follows by moving both second derivatives to the same
+side of the spatial pairing and using the cyclic clover orientation.
+On k-perpendicular polarizations the projected cross product is a
+quarter-turn times khat dot n. Wick contraction of the two centered
+quadratic insertions thus gives the following heat per spatial volume
+at every strictly positive physical separation t:
+
+   C(t)=c integral_R3 (sum_j k_j^6)^2 exp(-2t|k|) d^3k
+       =c' t^(-15),       c,c'>0.                                 (3)
+
+The integral converges at zero and infinity; the angular factor is
+nonzero. The per-volume interpretation can also be obtained from finite
+spatial Fourier sums before the thermodynamic limit. Coincident-time
+contact terms are absent at positive separation. At fixed positive
+reference time s the ratio C(s+t)/C(s) equals (s/(s+t))^15. Thus even
+for this exact symmetry and derivative content the heat-prepared signal
+can have spectrum reaching zero. Equation (3) is a comparison with a
+different theory and gives no value for the Wilson heat-prepared ratio.
+
+6. The actual Wilson heat at increasing fine-lattice time
+
+Define G_b(n)=V^(-1) E[A(0) A(n)] on the stationary Wilson path,
+and G_M(n) by the same clovers and ordinary shifts in the infinite
+unit-spacing three-color Maxwell lattice law (its curvature covariance
+is the exact two-form projection Pi). There is a uniform comparison
+
+           |G_b(n)-G_M(n)| <= C b^(-1/16),
+                    0<=n<=floor(b^(1/16)).                         (4)
+
+This controls a signed sum over the ENTIRE spatial cut, with no volume
+factor. To see why the sum can be compared locally, choose an auxiliary
+radius W=floor(b^(1/16)) in section 2, and write hbar_x=E[h(x)|K_x]
+for the individual box predictor. Set delta_W=W^(-2)+W^2/sqrt(b).
+The sparse reflection argument in section 3 applies to these boundary
+functions on every residue subarray, hence
+
+          ||sum_x hbar_x||_2 <= C sqrt(V) W^(3/2) delta_W.
+
+This bound holds at every translated time cut. If y is outside a spatial
+cube B_W of radius C W about 0, choose C large enough that both variation
+boxes have disjoint interiors and boundary collars. Condition on their
+common exterior. The two interiors factor and each predictor is its own
+local boundary function, so E[h(0,0)h(y,n)]=E[hbar_0(0)hbar_y(n)]
+exactly. Hence the omitted signed spatial tail equals
+
+    V^(-1) E[(sum_x hbar_x(0))(sum_y hbar_y(n))]
+                            - sum_(y in B_W) E[hbar_0(0) hbar_y(n)].
+
+The first term costs C W^3 delta_W^2 by Cauchy-Schwarz on the two full
+sums above. Each of O(W^3) individual terms in the second costs at most
+C delta_W^2 by (3). This uniform truncation estimate uses no assumption
+about the signs of the individual two-point functions.
+
+Use a DIFFERENT, larger Ward radius R=floor(b^(1/8)) to compare each
+remaining pair with its Maxwell value. All the at most four constituent
+color stencils, including their two roots and a connecting path for the
+calculation, fit in the core of each R-box because W=o(R) and n<=W.
+Bringing the two colors of either dot product together to a common root
+preserves the dot product exactly. The individual stencils have bounded
+absolute coefficient sum and a zero of order at least two at momentum
+zero. For one component X_1 do the compact replacement of section 2
+and test against X_2 X_3 X_4. After Haar integration by parts the three
+chain-rule terms are the corresponding Kronecker color contractions
+<Pi u_1,u_l> times the two-point expectations of the remaining factors.
+All errors are O(R^(-2)+R^2/sqrt(b)): the compact contraction is exact
+at every tested face and the fixed-order products of rooted curvatures
+have bounded moments. The possibly longer connecting path stays of
+length O(W) and its frame discrepancy fits the O(R^2) filling estimate;
+its directly varied links also fit that error. Apply the same identity
+to each remaining pair. This proves Wick comparison for the actual two
+dot products at absolute error O(b^(-1/4)) per offset, uniformly on the
+stated box. Summing costs O(W^3 b^(-1/4)).
+
+For the Gaussian spatial tail, a two-point function of differentiated
+clover factors with m and l differences (2 or 3) is bounded by
+C(1+|y|+n)^(-4-m-l). Use the Pi Fourier symbol, smooth off the origin
+and of order zero there, and the same four-dimensional dyadic annulus
+estimate as in section 2. The two cross pairings of the products thus
+cost C(1+|y|+n)^(-18); the same-insertion contractions vanish by parity.
+The absolute spatial tail in Maxwell is O(W^(-15)). Together the three
+costs W^3 delta_W^2, W^3 b^(-1/4) and W^(-15) prove (4).
+
+At large integer n, G_M(n)~c_lat n^(-15) for c_lat>0. To check this
+directly in the lattice conventions, use midpoint Fourier phases and
+s_i=2 sin(k_i/2), theta=2 asinh(|s|/2). The spatial magnetic covariance
+between the two time cuts is exp(-n theta) times
+
+  [|s|^2/(2 sinh theta)] C(k) [I-shat shat^T] C(k),
+
+where C(k) is diagonal with entries cos(k_i/2)cos(k_j/2) on the
+component dual to the ij clover. The denominator and time exponential
+are the one-dimensional Fourier transform of the temporal propagator.
+The summed quadratic vertex is proportional to i times cross product
+with components s_j^4 sin(k_j). Consequently Wick's rule has a
+nonnegative bounded Brillouin-zone integrand times exp(-2n theta).
+Near zero its weight is asymptotic, with a strictly positive overall
+normalization, to (sum_j k_j^6)^2 as in section 5. Away from zero the
+time exponential decays geometrically. Scale k by 1/n near zero and
+use dominated convergence to get the stated asymptotic.
+
+More explicitly write c_i=cos(k_i/2) and r=|s|. In the above clover
+normalization the weight multiplying exp(-2n theta) in the integral
+with dk/(2pi)^3 is
+
+   (3/4) (product_i c_i)^2 (sum_i c_i^2 s_i^6)^2 / (1+r^2/4).
+
+Indeed for any symmetric three-by-three G the trace of the product of
+two i-cross-product matrices with two G factors is 2 nvec^T adj(G)nvec.
+Use G=C(k)(r^2 I-ss^T)C(k), nvec_i=s_i^4 sin(k_i), and the one-half
+in the symmetric quadratic form. The two Gaussian contractions and the
+three SU(2) colors give the stated prefactor. The angular average of
+(sum omega_i^6)^2 on the unit two-sphere is 3/13+6(5/3003)=241/1001.
+Consequently c_lat=(3/(8 pi^2))(241/1001)14!/2^15>0.
+
+In particular in the ORIGINAL INTERACTING theory, if n->infinity with
+n^15 b^(-1/16)->0, then, for every fixed lambda>0,
+
+     G_b(n) ~ c_lat n^(-15),
+     G_b(floor(lambda n))/G_b(n) -> lambda^(-15).                  (5)
+
+For instance n=floor(b^(1/300)) satisfies the conditions. Both times
+in this ratio grow in fine ticks and shrink to zero in physical units.
+The remaining mass question concerns the ratio when the reference time
+and its increment instead have fixed positive physical lengths. Neither
+the additive error in (4) nor the projection estimate in (2) controls
+that ratio.
+
+The spectral content of this result can also be recovered without
+assuming that the lattice excitations are discrete. Let mu_b be the
+spectral measure of the one-tick energy aH for A/sqrt(V), and sample
+an energy from the probability measure proportional to exp(-n aH)dmu_b
+(that is, with scalar weight exp(-n e) at energy e). The law of n e
+then tends weakly to Gamma(shape 15, rate 1): its Laplace transform at
+s>=0 is G_b((1+s)n)/G_b(n), which tends to (1+s)^(-15) by (5).
+Monotonicity sandwiches real time arguments between adjacent integers.
+Equivalently for 0<alpha<beta'<infinity,
+
+  n^15 mu_b([alpha/n,beta'/n]) -> c_lat [(beta')^15-alpha^15]/15!.
+
+Undo the exponential tilt on this bounded interval and use the gamma
+density, which has no endpoint atoms. These are positive spectral weights
+of the actual interacting source at lattice energies of order 1/n;
+their corresponding PHYSICAL energies are of order 1/(an), tending to
+infinity along this window.
+
+7. Resolving a physical threshold needs a different accuracy scale here
+
+For an explicit test use the positive Maxwell spectral measure nu on
+one-tick energies e=2 theta(k) with the weight in section 6. Its mass
+below x is asymptotic to c_lat x^15/15! as x decreases to zero, by the
+positive angular asymptotic and the radial change of variables. At a
+fine spacing a fix a positive candidate physical mass m. Make a second
+positive measure by moving nu on (0,am) to a single atom at 2am and
+leaving the rest in place. The two measures have the same total mass,
+have zero vacuum atom, and their heat differs at EVERY fine time by at
+most nu((0,am))=O((am)^15). Yet one has spectrum arbitrarily close
+to zero and the other has physical threshold precisely m, since nu
+charges intervals immediately above am for sufficiently small a.
+
+At n=t/a with t>0 fixed the unmodified heat itself is of order a^15.
+After division by a^15 its limit is c_lat t^(-15). With the excision,
+the corresponding limiting measure has support above m (and the stated
+atom at 2m). At each strictly positive reference time the latter has
+an exponential bound on subsequent heat with rate m. Both measures
+obey the comparison accuracy in (4) and the asymptotic in (5). This
+does not construct another Wilson dynamics. It shows quantitatively
+what the measured heat and positivity alone cannot distinguish, even
+when the lattice variance and the ultraviolet exponent are known.

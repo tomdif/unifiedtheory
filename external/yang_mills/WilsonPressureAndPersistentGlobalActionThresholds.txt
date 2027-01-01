@@ -1,0 +1,215 @@
+Coupling dependence of persistent thresholds for the full Wilson action
+19 November 2026
+
+Use the original homogeneous SU(2) Wilson transfer at a fixed spatial
+torus of V sites, even side N>=4, and take time infinite at each chosen
+cutoff. Use probability Haar and the price 1-Re Tr(U_p)/2. The raw
+one-tick action S is the sum of all temporal faces and the two spatial
+half-sums on its endpoints. It is the actual path price before
+integration of the temporal links. Put F(b)=log lambda_0(b).
+
+For each real threshold u keep only the portion of the raw one-tick
+kernel with S>=u or with S<=u, respectively. These nonnegative kernels
+are symmetric because the raw price is invariant under time reflection.
+Write lambda_+,lambda_- for their Perron values and
+eps_+=log(lambda_0/lambda_+), eps_-=log(lambda_0/lambda_-), with cost
+infinite for zero radius. The two threshold costs concern persistence
+at every tick. There exist absolute B_0,C,eta_0>0 such that for
+B>=B_0, 0<eta<=eta_0, the set
+
+  {b in [B,2B]: some u has eps_+(b,u)<=eta AND eps_-(b,u)<=eta}
+
+has outer length at most C B eta, uniformly in V. Thresholds can be
+chosen after seeing b and V. In particular the macroscopic volume has
+cancelled from this measure estimate. It does not rule out an exceptional
+prescribed b or a slow mode carrying information other than total price.
+
+1. Vacuum and constrained pressure tangents
+
+Uniformly for b>=1 one has |F(b)/V+(9/2)log b|<=C. For the upper
+bound on an n-tick trace drop spatial faces and one time join per
+spatial-edge chain. The remaining open temporal chains integrate to
+z_b^(3V(n-1)), z_b=int exp[-b(1-Re q)]dq<=C b^(-3/2).
+For the lower bound choose a maximal tree on the periodic spacetime
+lattice, fix its links to identity by Haar gauge invariance, and
+restrict the 3Vn+1 remaining links to balls of radius b^(-1/2).
+Their Haar volumes are >=c b^(-3/2), and the cost per face is O(1/b).
+Take the nth root with V fixed. These are the same raw partition
+bounds used in LocalWilsonActionDefectsAndTheTransferEnergy.txt, (23).
+F is decreasing and convex, being the supremum over positive unit
+endpoint functions of the logarithms of their positive Laplace
+integrals. Hence every slope on [B/2,3B] has absolute value <=C V/B,
+using the chord from b/2 for the lower slope bound.
+
+For either threshold event E with finite cost take a unit nonnegative
+top eigenfunction h of its compressed kernel. Compactness and symmetry
+give such an eigenfunction: replacing a vector by its absolute value
+can only increase the Rayleigh quotient in comparison with its absolute
+value for a kernel with nonnegative entries. Positive semidefiniteness,
+simple spectrum, and a derivative of h are unnecessary. Let Q be its
+one-step path law with density h(X_0)exp(-bS)1_E h(X_1)/lambda_E.
+With the mark removed and the same endpoints h, call the normalized
+law W. Then Q=W conditioned on E and
+
+    TV(Q,W) <= 1-exp(-eps_E).
+
+For any real d with b+d>0, a single positive Rayleigh test and Jensen
+give the tangent inequality
+
+    F(b+d) >= F(b)-eps_E-d E_Q S.                                  (1)
+
+Indeed its raw value is at least lambda_E E_Q exp(-dS). With d=-b/2
+it follows that E_Q S<=CV/B when b in [B,2B] and eps_E<=1.
+
+2. A price fluctuation that remains in the constrained ensemble
+
+Condition on all but a fixed parity class of temporal links in this
+tick; its size M=V/2. A temporal face meets at most one of them.
+Given the retained variables y under W the M links are independent
+S^3 variables with axial tilts t_i=b|staple_i|<=6b. The endpoint h
+weights affect the retained law only. The conditional b S is a
+constant plus the sum of independent Y_i=t_i(1-cos theta_i).
+Their moments through order four are bounded uniformly in t_i:
+for t>0 their densities are Gamma(3/2,1) times a decreasing factor
+(1-y/(2t))_+^(1/2), renormalized. Dominated convergence gives
+Var(Y_i)->3/2 as t_i->infinity. For t_i=0 take Y_i=0.
+
+For every actual path, sum_i (6-t_i/b)<=S, since the six temporal
+prices incident on link i sum to at least 6-|staple_i| and the face
+families are disjoint. Under Q the expected number with t_i<3b is
+at most CV/B. Thus, for large B, with probability at least 3/4 the
+exterior has at least M/2 high-tilt sites. It has probability at
+least 3/4-eta under W when eps_E<=eta. On any such exterior the
+conditional mean-square difference of two independent draws of b S
+is >=cV and their fourth difference moment is <=C V^2. These follow
+by independence; the possibly large conditional constant cancels.
+Paley-Zygmund on the squared difference gives a uniform positive
+probability that its absolute value exceeds c_1 sqrt(V). Consequently
+any interval of length c_1 sqrt(V)/2 misses probability at least c_2>0
+under W, including after averaging its exterior. The TV bound transfers
+this result, with c_2/2, to Q when eta_0 is sufficiently small.
+
+If both confined laws are inexpensive, one is supported above u and
+the other below u. Apply the interval bound on the occupied side
+adjacent to b u under each law. Their respective expectations obey
+
+               E_(Q_+) S - E_(Q_-) S >= c sqrt(V)/B.                (2)
+
+The inequality uses their exact half-line support in addition to a
+conditional fluctuation bound. Variance alone would not give (2).
+
+3. How much of a coupling interval can support both laws
+
+Use (1) at b-d with the high-price law and at b+d with the low-price
+law. Whenever both costs are <=eta, it gives
+
+    F(b+d)+F(b-d)-2F(b) >= c d sqrt(V)/B - 2 eta.
+
+Choose d=K B eta/sqrt(V) for fixed K so the right side is >=2 eta.
+Choose eta_0 small enough that [B-d,2B+d] stays in [B/2,3B].
+For any decreasing convex F obeying the slope bounds in section 1,
+
+  int_B^(2B) [F(b+d)+F(b-d)-2F(b)]db <= C V d^2/B.
+
+The second difference is the convolution of the nonnegative curvature
+measure F'' with the triangular function (d-|z|)_+, which integrates
+to d^2. The curvature mass on the enlarged interval is bounded by
+the change of slope there. The exceptional couplings are contained
+in the measurable superlevel set of this single second difference,
+even when u varies. Division by 2 eta proves the claimed O(B eta).
+Only fixed-volume real positive path integrals enter this proof.
+
+At a single prescribed coupling one can see the exact missing
+specific-heat input. If F''<=K on the neighboring interval then the
+second difference is <=K d^2. For a mean separation A, (1) forces
+eta>=(d A-K d^2)/2, hence eta>=A^2/(8K) if d=A/(2K) is permitted;
+one may use any smaller known lower bound for A in this optimization.
+Thus a uniform bound K<=C V/B^2 on a suitable neighborhood would
+give a pointwise positive floor for this class of thresholds.
+A fixed-stencil short-distance correlation estimate with an additive
+cutoff error does not control this full infinite-time susceptibility.
+
+4. Relation to nodal banks and to spatial-only decisions
+
+If the sign banks D,Dc from ConfinedWilsonPathsAndLocalNodalPartitions.txt
+have small costs and the same global action threshold decodes their
+labels on one tick, the result also bounds the permissible decoding
+accuracy. For either bank with unit positive killed Perron function
+h, the corresponding threshold compression has Rayleigh value >=
+lambda_D Q_D(E) using h at both ends (here the lambdas are raw).
+Thus eps_E<=eps_D-log Q_D(E). Outside a coupling set of length C B eta,
+the two banks cannot both have such costs <=eta after including the
+decoding penalty. This implication permits small classification errors
+without assuming that their tails have small action expectation.
+
+There is a separate spatial-action version. Give spatial faces coupling
+s and temporal faces fixed coupling t in [B,2B]. Test opposite sides
+of a threshold for the full one-cut sum S_sp of spatial plaquette
+prices. Use the killed CUT banks for these two sets. The same
+O(B eta) outer-length bound holds on the s interval [B,2B], uniformly
+in t,V. It is a bound on each fixed-t fiber, so it gives no exceptional
+length estimate for this spatial-only test on the diagonal s=t.
+
+For detail, monotonicity of the raw weights bounds the anisotropic
+pressure between the isotropic pressures at the smaller/larger coupling.
+For s,t comparable to B the difference across fixed coupling factors
+is O(V). The tangents in s yield O(V/B) slopes. Lowering both couplings
+by a fixed factor in a positive constrained Rayleigh test bounds E_Q
+of the total tick price by CV/B. Refresh a fixed noncofacial color of
+at least cV spatial links on one cut while keeping both neighboring
+full cuts and their raw temporal connectors. Choose, for instance,
+one link direction with a fixed parity of the two transverse
+coordinates. Under the ordinary conditional these links are independent.
+By (1) of the confined-path note the actual refreshed and killed laws
+have TV difference <=1-exp(-2eta).
+
+A positive fraction of the chosen links have all six staple unit
+vectors within K/sqrt(B) of a common unit vector, with probability
+>=3/4 in the killed law for sufficiently large fixed K. Indeed a
+sample for which B times its six incident prices sum to O(K^2)
+witnesses this condition for its staples; the expected sum over sites
+is O(V). The condition is measurable without the refreshed color.
+Write S_i and T_i for the sums of the four spatial and two temporal
+staple vectors and h_i=s S_i+t T_i. On those sites |h_i| is comparable
+to B, the component of S_i along h_i/|h_i| is >=3 for large B, and
+the perpendicular component is O(K/sqrt(B)). Conditional on the
+other sites, independent good sites contribute -s S_i.q_i to s S_sp.
+Its variance is bounded below by a positive constant from the
+radial variance Var(cos theta_i) >= c/|h_i|^2. The mixed radial-
+tangent covariance is zero by axial symmetry. The fourth centered
+moment is O_K(1) by the bounded moments of Y_i and the inequality
+|q_i,perp|<=sqrt(2Y_i/|h_i|). Condition on the other, possibly bad,
+sites as well. The independent-copy argument of section 2 is uniform
+in the resulting shift, and transfer by TV proves separation of
+the two spatial expectations as in (2). Now vary only s in (1)
+and repeat section 3. The means of the two spatial half-actions
+in the tick equal the corresponding one-cut mean by stationarity.
+
+These bounds exclude one physically extensive way to distinguish
+slow states, at most couplings in the specified intervals. The gap
+could still close without a persistent threshold in the Wilson
+action, and isolated prescribed couplings are not controlled.
+
+There is an exact obstruction for action-only decoding in the actual
+Wilson spectrum. Translation by half an even spatial period is an
+involution U commuting with the transfer and leaving every full
+S_tick invariant. Its odd subspace contains center-neutral singlets:
+subtract an elementary plaquette trace at the translated site from
+the original one. This function is nonzero for distinct plaquettes.
+The positive, injective, compact Wilson transfer restricted to this
+subspace has a real eigenfunction f. Its strict positive and negative
+sets are interchanged by U; their killed Perron processes are translates
+of one another. They therefore have IDENTICAL joint laws for any list
+of global action readings, even a full time history. A classifier based
+only on these readings has sum of the two sign errors equal to one.
+Both sign sets have killed radius at least the eigenvalue of f by the
+positive/negative-part Rayleigh test. This argument says nothing about
+the numerical energy of f. It explains why even a proof excluding
+persistent action thresholds at every b would leave genuine physical
+symmetry sectors to control.
+
+The pressure tangent and integrated-increment estimates are formalized
+in UnifiedTheory/Clay/YangMills/WilsonConfinedPathComparison.lean.
+The integrated estimate can equivalently be obtained by putting
+g(x)=F(x)-F(x-d). The integral of g(x+d)-g(x) telescopes to two
+boundary intervals of length d on which -CVd/B<=g<=0.

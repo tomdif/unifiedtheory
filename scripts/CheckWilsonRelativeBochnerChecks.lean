@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonRelativeBochnerChecks
+
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.free_ends
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.product_change
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.deleted_normal
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.trace_average
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.projection_identity
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.second_projection
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.divergence_correction
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.retained_directions
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.relative_sine
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.exchanged_coefficient
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.trace_budget
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.spectral_band_sum
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.cutoff_balance
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.heat_multiplier
+#print axioms UnifiedTheory.Audit.WilsonRelativeBochnerChecks.heat_energy

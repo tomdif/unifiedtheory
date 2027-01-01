@@ -1,0 +1,346 @@
+GROUPED ORIGINAL-WILSON CANCELLATION IN THE CONDITIONAL HARD SECTOR
+2026-11-16. Second swarm round: interacting-transfer branch.
+Analytical derivation and independent numerical checks; not Lean formalized.
+Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Result and the operator to which it applies
+The order-n connected spatial-cubic cost found in
+SwarmInteractingTransferRemainder.txt has a matching cancellation
+when the OTHER original Wilson terms are retained. Define D_cond(n)
+as the normalized radial-singlet cluster quadratic form in the local
+conditional hard-kernel expansion described in section2. Then
+
+                         lim_(n->infinity) D_cond(n)/n=0.          (1)
+
+In particular, the positive sum of the remaining leading coefficients
+equals c0/(2pi), canceling the spatial-cubic value -c0/(2pi) from the
+previous note. This is derived from the original spatial and temporal
+plaquettes and the quotient measure. It is not obtained by identifying
+the nonzero-momentum excitation with a constant-holonomy Hessian.
+
+The cancellation occurs after keeping five contributions together:
+ connected spatial cubic (mixing PLUS direct cubic square), spatial
+ quartic, temporal cubic square, temporal quartic, and quotient density.
+Their complete leading loop integrand is a momentum Laplacian:
+
+ (4/(3pi)) Delta_p f(lambda(p)),
+ lambda(p)=4 sum_i sin^2(p_i/2), f(lambda)=2asinh(sqrt(lambda)/2).   (2)
+
+Its Brillouin-zone integral is zero. Gauge-dependent terms cancel
+pointwise before this final periodic divergence is integrated.
+
+Important scope: BOTH boundary constant-field coordinates are fixed
+at the identity in this conditional construction. The nine constant
+fields are retained in the coordinate Jacobian, but their dynamics
+is not integrated into this operator. The full periodic physical
+vacuum includes their quartic dynamics with a different beta scaling.
+Consequently D_cond is NOT asserted to be a coefficient of the full
+periodic physical spectrum. It is also a quadratic-form value on the
+specified cluster vector, not an eigenvalue of a split full cluster.
+
+Equation(1) removes the previously proved linear growth of one
+isolated term. No quantitative rate sharper than o(n), and no
+uniform finite-beta transfer remainder, is proved here. The complete
+physical same-vacuum comparison remains unproved.
+
+2. A precise conditional construction, including global gauge directions
+Use the local chart of FlatWilsonQuotientGeometry.txt and
+SwarmNonflatQuotientMeasure.txt:
+ U_(x,mu)=g_x C_mu exp(A_(x,mu))g_(x+mu)^(-1),
+ E_C={A:mean A=0, D_C^*A=0}, with all nine C coordinates.
+At C=I, restrict both boundary arguments to A,B in E_I. Take the
+original Wilson slab kernel, including the complete temporal gauge
+integral, and the two boundary factors sqrt(J(I,A))sqrt(J(I,B)).
+Its local Taylor/Laplace expansion, with A=u/sqrt(beta) and
+B=v/sqrt(beta), defines the conditional hard coefficients below.
+A fixed-n local cutoff inside the nonsingular chart can be used to
+make this an ordinary local integral-kernel expansion. No such
+cutoff is asserted to capture the full physical vacuum uniformly.
+
+The global constant temporal gauge group must not be inverted by a
+massless gauge Laplacian. Instead, write the temporal gauge field
+locally modulo right multiplication by a constant SU(2) element h.
+In matrix elements between global-color singlets, change the second
+boundary by B -> h B h^(-1). This preserves C=I, E_I, the boundary
+density, the radial singlet, and the Gaussian vacuum. The h integral
+therefore factors out exactly. Mean-zero Lie-algebra fields z provide
+a local section of the remaining gauge quotient near its identity.
+
+The section's Haar density has no linear term by global color
+invariance. Its quadratic term depends on z alone. At Gaussian order,
+z is independent of u,v, so that quadratic contribution is a scalar
+multiple of K0. It cancels in the same-vacuum excitation coefficient.
+Thus using the mean-zero inverse gauge Laplacian for the computations
+below neither deletes a small positive eigenvalue nor assumes a
+vanishing boundary-dependent gauge correction.
+
+The Gaussian slab law in each color has Fourier covariances
+ E[u(p)u(p)^*]=E[v(p)v(p)^*]=sigma(p)P(p),
+ E[u(p)v(p)^*]=sigma(p)q(p)P(p), E[z(p)z(p)^*]=1/lambda(p),
+ E[u z^*]=E[v z^*]=0, with every p=0 field block absent.
+Here
+ d_i=1-exp(ip_i), P=I-dd^*/lambda,
+ omega=sqrt(lambda+lambda^2/4), sigma=1/(2omega)=f'(lambda),
+ q=exp(-f(lambda)).
+Only the gauge p=0 block is removed by the global-gauge reduction;
+the exclusion of the nine boundary p=0 field coordinates is the
+explicit conditioning stated above.
+
+Let M be the complete lowest nonzero spatial-frequency subspace,
+m=12 for n>=3 and m=6 at n2. Let S=P_M/sqrt(m), tr S^2=1, and
+rho=q_*^2. The normalized radial singlet is the centered quadratic
+color contraction P_S from ConnectedCubicTransferCorrection.txt.
+
+3. Same-vacuum subtraction and executable finite-n formulas
+In the standard Gaussian coordinates x,y for the boundary modes,
+tilt the slab by exp(s sum_color x^T S x+t sum_color y^T S y).
+If F(s,t) is the NORMALIZED tilted expectation of a direct kernel
+coefficient, its excitation-minus-vacuum contribution is
+
+                              -F_st(0,0)/(6rho).                  (3)
+
+This identity cancels the extensive vacuum piece before estimates.
+For any linear field forms, write U=Cov(field,x_M), V=Cov(field,y_M).
+Their covariance jets are
+ C_s=2UU^*/sqrt(m), C_t=2VV^*/sqrt(m),
+ C_st=4q_*[UV^*+VU^*]/m.                                           (4)
+At a soft Fourier momentum,
+ U=sqrt(sigma_*)[P,q_*P,0]^T,
+ V=sqrt(sigma_*)[q_*P,P,0]^T
+in the field order (u,v,z). Outside M these derivatives vanish.
+
+For the original signed four-letter word w=(a,b,c,d), its cubic
+coefficient is det(a+b,b+c,c+d). With three independent Gaussian
+colors,
+ E[det(L_p)det(L_q)]=6det Cov(L_p,L_q).                             (5)
+For the quartic coefficient use the complete fourth real part of
+the quaternion word, not a selected positive monomial. Its Gaussian
+expectation is the explicit covariance polynomial already given in
+ConnectedCubicTransferCorrection.txt and implemented independently
+in real_fourth_moment.
+
+The spatial cubic contributes the combined connected formula from
+the preceding swarm note. The temporal cubic has zero conditional
+mean given u,v. Hence K1_temporal=0, and the spatial/temporal cubic
+cross expectation is zero under every tilt in(4). Its only surviving
+contribution at this order is its DIRECT square in K2.
+If G_mu,nu(r) denotes the four covariance jets between temporal
+cubic triples at sites separated by r, then
+
+ D_T3= -N/(2rho) sum_(r,mu,nu) [det G_mu,nu(r)]_st.                (6)
+
+Both quartic terms are computed by(3) from their original word
+covariances. The two spatial boundary weights are each1/2, while
+the temporal words have weight1. These weights are retained.
+
+The implementation evaluates (4)--(6) by Fourier covariance and
+inverse FFT. A separate real-mode calculation constructs every
+original slab word and uses the prior dense direct/mixing formulas;
+the two calculations agree at n2 and n3.
+
+4. The complete moving-constant Jacobian at finite n
+The additional nine constant-coordinate blocks of the local Haar
+Jacobian affect the coefficient even though C is conditioned to I.
+Expand log[J(I,A)/J(I,0)]=-Q(A)+O(||A||^3), on E_I.
+From the exact augmented matrix of SwarmNonflatQuotientMeasure.txt,
+
+ Q(A)=||A||^2/3-tr(V^*C(A)^2 V)/3+||R(A)||_HS^2/2.                (7)
+
+At the central background the scalar spatial Fourier metric in(7) is
+ T_aug(k)=b_N I+T_gg(k)+T_gc(k),
+ b_N=5/9+4/(9N),
+ T_gg(k)=(1/N)sum_(q!=0,q+k!=0) r(q,k)^* r(q,k)
+                                      /[lambda(q+k)lambda(q)],
+ r_i(q,k)=conj(d_i(q+k))h_i(q), h_i(q)=1+exp(iq_i),
+ T_gc(k)=diag_i[2|h_i(k)|^2/(Nlambda(k))].                        (8)
+In r^*r, r is a row vector. The momentum k is a nonzero field
+momentum; no zero gauge denominator is used.
+
+Define tau_n=(1/m)sum_(k in M)tr[P(k)T_aug(k)]. Then
+                              D_J=4sigma_* tau_n.                 (9)
+Independent direct augmented-matrix evaluations on all real soft
+polarizations agree with (8)--(9) at n2 and n3.
+
+For comparison, dropping the moving-constant columns would change
+the coefficient by the exact amount
+
+ Delta_J(n)=4sigma_*[2/(3N)+8/(Nlambda_*)],
+                         lim_(n->infinity)Delta_J(n)=2/pi^3.      (10)
+
+This O(1) contribution is retained in every reported D_cond value.
+It cannot be dismissed as a vacuum scalar: it changes the excited
+quadratic form. Nor does its positive limit prove a physical mass;
+the constant-coordinate dynamics absent from this conditional
+operator remains to be restored.
+
+5. Original-vertex identities for the leading loop terms
+For loop momentum p write
+ a_i=4sin^2(p_i/2), lambda=sum_i a_i,
+ A2=sum_i a_i^2, B2=sum_(i<j)a_i a_j,
+ s2=sum_i sin^2(p_i)=lambda-A2/4.
+The previous connected spatial-cubic result gives its limiting
+integrand, after multiplying by pi,
+
+                         L_S3=(16/3)s2 f''(lambda).                (11)
+
+For transparency, the other original-vertex responses can be derived
+without inferring them from gauge invariance. Give u and v the same
+constant infinitesimal shift Y. For a spatial plaquette, the signed
+shift rows are (Y_mu,Y_nu,-Y_mu,-Y_nu). Differentiating the complete
+Gaussian fourth-word polynomial in the covariance of Y and then
+summing the three spatial orientations gives
+
+                     Q_S4=sigma[-48+14lambda-6B2/lambda].         (12)
+
+For a temporal plaquette the signed rows are
+ (z_x,v_mu,-z_(x+mu),-u_mu),
+and the constant shift rows are (0,Y_mu,0,-Y_mu). The same original
+quartic calculation gives
+
+                     Q_T4=6-36/lambda+4sigma(1-q).                (13)
+
+The complete temporal cubic admits the useful exact identity
+ V_T3=det(z_x,z_(x+mu),u_mu+v_mu)
+                         +det(z_x+z_(x+mu),u_mu,v_mu).
+Its part linear in the common Y is therefore
+
+ det(Y_mu,z_x+z_(x+mu),u_mu-v_mu)
+                             +2det(Y_mu,z_x,z_(x+mu)).            (14)
+
+The two terms in(14) have zero cross expectation because z is
+independent of the centered u-v. Summing their squared source over
+the three colors and spatial orientations, per site, gives
+
+ Q_T3=12sigma(1-q)[8-lambda+A2/lambda]/lambda
+                                              +48s2/lambda^2.   (15)
+
+For example, the first summand follows from
+ Var(u-v)=2sigma(1-q)P and the six nonzero alternating color entries.
+The second uses the antisymmetrized gauge vertex -2i sin(p_mu),
+with both Gaussian Wick pairings retained. Thus its factor48 is
+not a replacement of two correlated gauge variables by independent
+ones.
+
+The limiting Jacobian metric from(8) is
+
+                         L_J=5/9+4s2/(3lambda^2).                 (16)
+
+Every identity(12)--(15) is also checked directly against the ordered
+word covariance polynomial or determinant contractions at forty
+generic loop momenta. This is independent of the simplification below.
+
+6. The leading cancellation
+Combining the source normalization (4), same-vacuum formula(3),
+sigma_*/n ->1/(4pi), and the twelve real soft polarizations gives
+the following five limiting integrands, with common prefactor1/pi:
+
+ L_S3,  -Q_S4/9,  -Q_T3/18,  -Q_T4/9,  L_J.                      (17)
+
+The identities
+ sigma=f'(lambda), sigma(1-q)=(1-lambda sigma)/2,
+ B2=(lambda^2-A2)/2, s2=lambda-A2/4
+now give the exact pointwise simplification
+
+ L_S3-Q_S4/9-Q_T3/18-Q_T4/9+L_J
+       =(4/3)[(6-lambda)f'(lambda)+4s2 f''(lambda)]
+       =(4/3)Delta_p f(lambda(p)).                               (18)
+
+In particular all terms involving bare gauge inverse powers cancel
+pointwise. No separate absolute estimate is taken before (18).
+
+The momentum function f(lambda(p)) is periodic. Near p=0 it behaves
+as |p|, its gradient is bounded, and its Laplacian is O(1/|p|).
+Integrating on the torus with a radius-epsilon ball removed gives
+zero outer-boundary flux by periodicity; the inner flux tends to0
+because its area is O(epsilon^2). Hence
+
+                    integral_BZ Delta_p f(lambda(p)) dp=0.        (19)
+
+This proves the cancellation of the leading coefficient, once the
+limits implicit in (17) are justified. Those limits are controlled
+as follows; taking p=0 inside an unbounded discrete propagator is
+not assumed.
+
+7. Control of the leading limits and multiple-soft sources
+The spatial-cubic limit and its uniform-integrability argument are
+proved in SwarmInteractingTransferRemainder.txt. The other terms
+use only the following lattice estimates and finite mode counting.
+
+For an external minimum momentum k and internal nonzero p,p+k,
+the phase triangle inequality and minimality of lambda(k) imply
+ sqrt(lambda(p))/2<=sqrt(lambda(p+k))<=2sqrt(lambda(p)).
+Thus the shifted gauge and hard propagators have comparable scales.
+Their potentially singular loop terms are bounded by C/lambda(p)
+or by C/sqrt(lambda(p)), independently of n. The centered-shell
+estimate bounds the normalized sum of1/lambda over |p|<=epsilon
+by C epsilon+C/n, and the sum of1/sqrt(lambda) by
+C epsilon^2+C/n^2. Off such a ball all symbols converge uniformly.
+These estimates justify the single-source Riemann limits in (17).
+
+For the temporal cubic, the z^2(u+v) vertex antisymmetrizes the two
+gauge legs, producing a numerator bounded by
+C[sqrt(lambda(p))+sqrt(lambda(p+k))]. Its squared propagator
+contraction is therefore bounded by C/lambda(p).
+For the z u v vertex, the boundary source leaves a combination such
+as q_*u-v. Its mixed covariance with u-q_*v is
+ sigma(p)[2q_*-(1+q_*^2)q(p)].
+Use sigma(p)(1-q(p))<=1/2 and
+(1-q_*)^2 sigma(p)<=C/n on nonzero hard modes. This yields the same
+integrable C/lambda bound after the gauge propagator is included.
+
+The products of C_s and C_t in a local quartic covariance derivative
+are O(sigma_*^2/N)=O(1/n) after summing sites. They cannot contribute
+to D_cond/n. Temporal cubic squares require an additional check:
+two external soft boundary legs might leave a gauge denominator
+of order n^2. Their apparent enhancement is canceled algebraically.
+An x-source gives boundary components (xi,q_*xi), and a y-source
+gives (q_*eta,eta). In det(z_x+z_(x+mu),u,v), their mixed wedge is
+ (1-q_*^2)xi cross eta.
+Both cubic vertices therefore supply the factor(1-q_*^2)^2=O(n^-2).
+There are only m^2 possible soft pairs, their surviving gauge inverse
+is at most Cn^2, and the coefficient is bounded by
+ C(sigma_*^2/N)n^2(1-q_*^2)^2=O(1/n).
+If the gauge momentum is exactly zero, it is absent by the global
+gauge reduction in section2, rather than assigned an inverse.
+
+Finally the moving-constant correction (10) is O(1), and b_N differs
+from5/9 by O(N^-1). The remaining Jacobian loop in(8) is bounded by
+C/lambda(p) and obeys the same Riemann argument. These observations
+prove that all five limits in (17) hold for the finite-n coefficient
+actually computed here. Equations(18)--(19) then prove (1).
+
+8. Verification, surviving terms, and what remains missing
+Reproduction:
+ python3 scripts/probe_yang_mills_swarm_grouped_cancellation.py
+
+The script retains all signed original words and all five terms.
+Its finite-n covariance-jet evaluation is compared at n2,n3 with a
+separate real-eigenmode construction and the existing full-slab
+direct/mixing formulas. It also compares the Fourier Jacobian metric
+with the exact augmented moving-slice matrix, checks the original
+leading word responses, and verifies the pointwise identity(18).
+
+Representative CONDITIONAL cluster-form values:
+ n4  -0.03358731392541181
+ n8   0.02260764633786971
+ n16  0.04479283743919771
+ n32  0.06697713298434227
+These floating-point values are not physical gaps or certified signs.
+The diagnostic separates the O(1) moving-constant term(10) and the
+double-soft temporal-cubic contribution, rather than hiding them
+in the total. The diagnostic is
+ tmp/ym-swarm-grouped-cancellation-diagnostic.json.
+
+The proved residual statement is D_cond=o(n). The chart term(10)
+has the exact nonzero limit2/pi^3, but the full residual asymptotic
+is not determined here. Finite-n data are not promoted to an O(1),
+O(log n/n), or positive-mass theorem.
+
+The next necessary work is a quantitative bound on the GROUPED
+finite-momentum remainder, followed by inclusion of the nine quantum
+constant modes, transport between their backgrounds, and the actual
+interacting vacuum. A bound on the omitted higher orders uniform
+in the coupled volume/beta limit is also missing. This leading
+original-action cancellation is progress beyond separately bounding
+the cubic term, but it does not cross the uncontrolled nonperturbative
+regime or establish the requested common-rate heat decay.

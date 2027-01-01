@@ -1,0 +1,200 @@
+AVERAGED BOUNDARY INFORMATION AND LOCAL FORCED-GAS COMPARISON
+2026-11-17. User: "keep trying, think outside the box".
+
+STATUS
+The physical continuum Yang--Mills mass gap remains UNPROVED. Three agents
+and the parent continued the two-cover program along alternative routes:
+averaged original-law boundary information; normalized local coarse
+densities; and source-replica bootstrapping. The construction at revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98 remains GRANTED, not independently
+replayed. These are analytical derivations, not new Lean certificates.
+
+This pass obtains a limited relative forced-tail estimate, with a fixed
+coarse block and a flag-free exterior, and an exact information-theoretic
+upper bound on the unmarked purity defect. Neither establishes the
+required uniform physical exponential decay. The source-replica branch
+identifies why additional copies and log-convexity do not supply it.
+
+1. AN AVERAGED ORIGINAL-LAW TARGET
+
+Full proof: BoundaryInformationPurityAttack.txt.
+Use the actual real positive physical Wilson transfer K, including its
+spatial halfweights, temporal gauge integrals and periodic holonomy. For
+an even original temporal circumference n set
+ A=K^(n/2), Z_n=Tr K^n,
+ nu(x,y)=A(x,y)^2/Z_n.
+This is a probability density on two actual spatial boundaries, with
+respect to the original product Haar measures. All scalar normalizers
+remain present; no Perron eigenfunction has to be inserted in nu.
+
+On two copies write
+ p=nu(x1,y1)nu(x2,y2), q=nu(x1,y2)nu(x2,y1).
+The exact swap affinity is
+ R_n=Tr K^(2n)/(Tr K^n)^2=integral sqrt(p q).
+Consequently the purity defect is a classical Hellinger comparison under
+the full positive original law, with every neutral channel included.
+
+Let I_n=D(nu || nu_X tensor nu_Y) be the ordinary boundary mutual
+information. There is the exact sufficient inequality
+                         -log R_n <= 2 I_n.                 (1)
+Indeed, sqrt(nu) is a unit bipartite amplitude. Its overlap t with the
+unit product amplitude sqrt(nu_X nu_Y) satisfies t>=exp(-I_n/2) by
+Jensen. Its largest squared Schmidt coefficient is at least t^2, and
+its reduced purity equals R_n and is at least t^4. This proves (1).
+
+An upper bound I_(N,p)<=C tau_p^d exp(-mu tau_p), uniform in cutoff,
+would therefore imply the required purity estimate and could use the
+already-proved quarter-source bridge. This is an AVERAGED sufficient
+target, not a claim of a dimension-uniform converse or an estimate that
+has been obtained for the Wilson law.
+
+Actual RG observation does not give that upper bound for free. For any
+fixed normalized observation kernel, the relative-entropy chain rule
+splits I_n into the observed relative entropy PLUS a nonnegative
+conditional-posterior remainder. When two separate endpoint channels
+are justified, the latter is
+ I(X:W|V)+I(V:Y|W)+I(X:Y|V,W).
+Without their full read collars, even that endpoint factorization may
+not be used. Discarding the remainder reverses the useful inequality.
+
+2. A LOCAL DENOMINATOR BOUND AT A FIXED COARSE SCALE
+
+Full proof and explicit path constants: CoarseConditionalGasFiniteEnergy.txt.
+At a FIXED level m<N the final noise in the actual RG step has parameter
+ t=kappa beta_(N,p,m+1)<=tbar_m=2 kappa hatBeta_(m+1).
+It is a product of normalized positive group noises conditional on the
+complete finer input and physical site/bond tags. All earlier kernels,
+shared tags, predictors and fallback branches are retained in the mix.
+
+Let D be any finite set of POSITIVE OUTPUT LINK VARIABLES. If v and v'
+agree off D, each same-latent summand has likelihood ratio between
+exp(-2t|D|) and exp(2t|D|), because each Wilson price is in [0,2].
+Positive mixing preserves this bound. Thus the actual complete coarse
+density f obeys
+       exp(-2tbar_m|D|)<=f(v)/f(v')<=exp(2tbar_m|D|).       (2)
+Conditioning on all exterior outputs cancels the same marginal. The
+conditional density relative to Haar on D also lies between those
+bounds. Arbitrary nonnegative exterior weights are allowed if their
+normalizer is finite and nonzero. Signed source weights are not.
+
+This has no fine-cutoff or total-volume cost at fixed m,D. It is not a
+physical-time contraction: it is a local change-of-field bound for the
+actual represented coarse law.
+
+Write f proportional to exp(-H_m) G_m, with H_m the full represented
+path action plus masked regular sum and G_m the ENTIRE forced gas.
+The actual path-length and regular covering-number budgets give
+              |H_m(v)-H_m(v')|<=L_m |D|,                  (3)
+where L_m is finite and independent of N,p at fixed m. The proof retains
+the enlarged flag reads and the finite read radius of the kept predicate.
+Combining (2) and (3) gives, with C_m=2tbar_m+L_m,
+       exp(-C_m|D|)<=G_m(v)/G_m(v')<=exp(C_m|D|).         (4)
+Strict positivity follows from the actual last-noise representation.
+Equation (4) concerns two values of the FULL gas, not a signed partial
+inventory sum. That distinction is essential.
+
+3. A RELATIVE FORCED-TAIL ESTIMATE WITH A FLAG-FREE EXTERIOR
+
+For one fixed represented stage, let B_U be the number of actual flagged
+sites. Every nonzero forced label has a nonempty inventory contained in
+those flags. Rooting its KBound majorant b_i at a flag therefore gives
+ sum_(i:K_i(U) nonzero) b_i<=B_U w.
+For labels with inspected physical diameter at least R, it gives
+ sum_(long i:K_i(U) nonzero) b_i<=B_U w zeta_R,
+ zeta_R=exp[-mu_stage(R-2a)_+], mu_stage=s/[a(2B+1)].
+Here B is the native covering radius, a the stage spacing, s the support
+exponent, and w the forced allowance.
+
+Delete gas configurations containing at least one such long label,
+retaining the original admissibility, coefficients and field U in every
+other term. Distinguish one long label and sum the remaining absolute
+products. The resulting rigorous pointwise estimate is
+                  |G_m-G_(m,short)|<=B_U w exp(B_U w) zeta_R. (5)
+This replaces the earlier total-volume majorant by the actual flag count.
+
+Now suppose U equals the identity off D. An affected positive link lies
+in at most six unoriented plaquettes, each with at most four vertices,
+so B_U<=24|D|. Since G_m(1)=1, (4) gives G_m(U)>=exp(-C_m|D|).
+Therefore
+ |G_m(U)-G_(m,short)(U)|/G_m(U)
+       <=B_U w exp(B_Uw+C_m|D|) zeta_R=:epsilon_R.        (6)
+At fixed m,D, this is a relative exponential range bound uniform in fine
+cutoff and period. If a uniform right side is less than one, the
+truncated gas is positive on this pinned family and its log ratio is
+bounded by epsilon_R/(1-epsilon_R). The same pointwise comparison can
+be integrated with any nonnegative weight supported on that family.
+
+More generally one may compare with any ACTUALLY GIVEN globally
+flag-free reference agreeing with U off D. The existence of such an
+extension for arbitrary exterior links is not assumed.
+
+This is a real improvement in a restricted geometry. It does not prove
+an arbitrary-exterior completion bound. Removing a signed label is not
+the same operation as changing the local field. Other labels can read
+through inspection halos, and resetting flags can alter their eligibility
+and exact-cover inventory. Even a justified reset would incur a volume
+cost for its modified support; no inequality showing that the actual
+support exponent defeats that cost has been proved. This pass does not
+transfer these estimates to a new rectangular represented history.
+
+4. TWO SHORTCUTS THAT THE NEW ATTEMPT RULED OUT
+
+The actual final group noise is not a dimension-independent information
+contraction for arbitrary correlated latent fields. One can encode a
+shared bit in many disjoint adjoint plaquette traces of a gauge-averaged
+input. Each trace retains a nonzero contrast through the exact noise;
+averaging many of them recovers the bit with error exponentially small
+in their number. The observables are even under center link flips.
+This is a counterexample to the NOISE-ONLY inference, not to the actual
+Wilson law, its construction, or a Yang--Mills gap. The actual law must
+provide the collective correlation estimate absent from that inference.
+
+Source replication also does not create a decay rate. As proved in
+ReplicaMomentBootstrapLimits.txt, on any admissible 2k-copy geometry,
+ ||Q_h A_F||_HS^2/Z<=D_(F,k)^2[(Z-1)/Z]^(1-1/k).
+More copies improve the power but leave the excited thermal fraction.
+The existing schedule and source receipts also retain divisibility,
+arity, placement and mesh-threshold qualifications. Reflection positivity
+gives C(t)^2<=C(0)C(2t), the wrong direction for an upper contraction.
+The explicit gapless measure E exp(-E)dE realizes C(t)=(1+t)^(-2).
+These spectral tests refute the proposed implication only; they do not
+model all four-dimensional Wilson assumptions.
+
+5. DIRECT SEAM INTERPOLATION: CANCELLATION IS EXACT BUT UNESTIMATED
+
+On the common two-copy fine-variable space let V be sewn minus unsewn
+action and let mu_s be the positive interpolation with action S_0+sV.
+Differentiating its finite partition integral gives exactly
+ -log R=beta E_0 V
+          -beta^2 integral_0^1 (1-s) Var_(mu_s)(V) ds.    (7)
+For any fixed actual normalized RG kernel, the pushed normalized score
+is -beta(E_s[V|outputs]-E_sV), and its Fisher information is at most
+beta^2 Var_(mu_s)(V). This keeps regular and forced contributions together
+as a genuine positive-law conditional expectation, without dividing a
+signed label series term by term.
+
+The interpolation need not have a Selected represented history. The
+posterior score can depend on distant outputs even though the forward
+kernel is local. Current seam bounds control (7) by seam size, not by
+temporal separation, and do not prove the nearly complete cancellation
+needed for exponential decay. No interpolated history budget is assumed.
+
+6. CURRENT RESULT
+
+The new relative forced-tail estimate is established only for a fixed
+coarse block with an actual flag-free exterior/reference. The exact
+boundary information formulation avoids demanding worst-case attachment
+contraction at the starting point, but its averaged decay is still open.
+The next unresolved mathematical step is to control arbitrary-exterior
+forced completions or the actual long-bridge boundary information,
+including the conditional information discarded by coarse observation.
+No uniform positive physical mass or strict collective margin was proved.
+
+Independent agent reviews checked the local density constant, complete
+action oscillation constants, flag incidence and relative tail, as well
+as the boundary information identities, posterior remainders, neutral
+noise example, seam interpolation and analytical spectral tests. The
+parent separately checked the displayed derivations and their scopes.
+
+No new numerical diagnostic, Lean edit, frozen-artifact change, remote
+job, commit, push, external message or goal-status change was made.

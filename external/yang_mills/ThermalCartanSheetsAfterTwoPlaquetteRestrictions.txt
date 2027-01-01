@@ -1,0 +1,373 @@
+A neutral Wilson correlation across a thermally curved conditional sheet
+19 November 2026
+
+The two plaquette tests of SpacetimePlaquetteCutsAndNeutralWilsonSheet.txt
+control rough connected spacetime sets and unusually flat spatial patches.
+Here a local center-neutral observable on a specified Wilson sheet retains
+correlation arbitrarily close to one across diverging physical times even
+after BOTH tests. Each conditional law used in the example is the genuine
+Wilson law at its own prescribed exterior. We use a separate probability
+on exteriors to prove they exist. Section 6 estimates the weight of the
+relevant matching condition in the homogeneous Wilson theory.
+
+1. Exterior fields and a local source
+
+Take a periodic spatial N^3 box, N even on the aligned fine schedule,
+aN=P fixed, b comparable to log N. Time has an even period T which
+is a multiple of N and bounded by a fixed power of N. Free all x-links
+q_v crossing x=0 to x=1, v=(y,z,t). On the two bounding planes prescribe
+exactly the SAME tangential link exp(i theta_e) on each corresponding
+y,z,t bond. Angles are bounded by d=1/sqrt(b). The exact conditional
+spin action on S^3 has one bond s_e=1-q_v.(R_e q_w), where R_e is
+conjugation by exp(i theta_e), with transpose for reversing a bond.
+In quaternion coordinates write z=(q_0,q_i), w=(q_j,q_k), using z as
+a two-component spin in the formulas below. R_e is identity on z and
+a rotation of angle +/-2 theta_e on w.
+
+Give all other fixed links independent scalar Cartan angles of size
+at most d, except for a fixed number per time slice reserved for the
+observable. At one transverse observation site use the planes x=-1
+and x=2 for references. In each plane choose two elementary spatial
+yz plaquettes based at the reference vertex and in opposite quadrants,
+with disjoint edges. Fix one edge of each and set the other three to
+identity so their holonomies are exp(j d) and exp(k d), with signs
+chosen for the paths. Fix the two outward x connectors at this site
+to identity. All these edges are disjoint from faces touching the
+hidden variables. Every fixed plaquette in the entire lattice has
+price <=8/b by the SU(2) angular triangle inequality.
+
+Use the straight three-link connector W through the sheet and let
+     F = (1/2) sum_(u=j,k) (Im P_u^-).(W (Im P_u^+) W^*).
+It is a fixed-stencil contractible spatial observable, gauge invariant
+and even under all electric-center transformations. With the stated
+pin values, W=q and
+
+              f := F/sin(d)^2 = q_0^2-q_i^2 = Re[(z_1+i z_2)^2],   (1)
+
+where the right side means the real part of the complex square.
+Indeed (Ad(q)_{jj}+Ad(q)_{kk})/2=q_0^2-q_i^2. At all fixed angle
+records the sheet admits the global rotation z -> exp(i phi) z,
+w -> w. Every plaquette price and both tests are invariant under this
+rotation. Consequently f has zero conditional mean, even after
+conditioning on passing the tests whenever the normalization is positive.
+
+2. Uniform single-site variance at each fixed exterior before the tests
+
+For all fixed matched Cartan angle histories,
+
+       E_theta |z_x|^2 >= 1/2,    E_theta f_x^2
+                     = E_theta |z_x|^4/2 >= 1/8.                   (2)
+
+Expand every exp(b q_v.R_e q_w) in its absolutely convergent power
+series and integrate products of coordinates against unit S^3 Haar.
+Odd moments vanish. Each even moment is a positive scalar times the
+sum over pairings of Kronecker deltas (the spherical Gaussian moment
+identity). Each resulting closed index line contributes the trace
+of an ordered product of R_e and their transposes, namely
+2+2 cos(phi)>=0. Insert |z_x|^2 or |w_x|^2 using one extra edge at x
+with the projection onto the corresponding plane. The distinguished
+line then contributes 2 or 2 cos(phi); the same other line factors
+are nonnegative. Termwise comparison proves E_theta |z_x|^2 >=
+E_theta |w_x|^2. All expansions are legitimate at each finite lattice
+and b (absolute bounds follow also by expanding indices first).
+The fixed-exterior rotation and Jensen give the last two claims.
+The quaternion identity in (1), center evenness and the implication
+from plane weight and fourth-moment symmetry to the 1/8 bound are
+checked in UnifiedTheory/Clay/YangMills/WilsonCartanSheetReadout.lean.
+The loop expansion and spacetime estimates here are analytical.
+
+3. Infrared estimate for the annealed sheet with its true normalizers
+
+Choose each theta independently under a reference triangular law rho
+on [-d,d], the difference of two independent uniform variables on
+[-d/2,d/2]. Weight their product distribution by the conditional
+sheet partition Z(theta) and normalize. Given theta sample the true
+normalized Wilson sheet. The factors Z(theta) cancel when one
+integrates out theta. The resulting spin bond kernel, in price units,
+is the product
+
+  exp(-b|z-z'|^2/2)  integral exp(-b|w-rot(2theta) w'|^2/2) d rho.
+
+It is a positive definite kernel on the full ambient two planes.
+For the second factor realize the ordinary Gaussian kernel as a
+Gram inner product, with rotations represented by unitaries. The
+integral of these unitaries for the difference law has the form
+V V*, V the average unitary for one uniform variable. The tensor
+product with the z-Gaussian is therefore another Gram kernel K.
+All feature maps can be taken real with bounded norm.
+
+Replace z_v at each vertex by z_v+h_v in the bond kernels. Its
+partition is at most the one with all h_v=0. Here are details for
+unequal rectangular periods. Disseminate one axis at a time. At a
+slice with a prescribed transverse pattern of h, integrate the
+rank-one operator |Phi><Phi| times the positive product of its
+internal bond weights over that slice's spins. Phi is the tensor
+product of the Gram feature vectors of (z_v+h_v,w_v). This yields
+a positive trace-class slice operator. Tracing their cyclic product
+gives exactly the partition, one Gram pairing for each crossing
+bond. Schatten Hölder bounds it by the geometric mean of partitions
+obtained by repeating each individual slice pattern along the axis.
+Apply the same inequality to the other axes. A spatially and
+temporally constant h leaves the z differences unchanged. This
+proves the claimed domination for arbitrary finite real h. Expanding
+the z squares, replacing h by a real multiple and differentiating at
+zero gives covariance <=(1/b) Delta^+ on mean-zero tests of each
+z component, where Delta is the nearest-neighbor graph Laplacian
+on the three-dimensional spin torus. This uses the annealed sheet.
+
+As in equation (4) of SpacetimePlaquetteCutsAndNeutralWilsonSheet.txt,
+separating zero spatial momentum and summing the two-dimensional
+nonzero sector gives, for m_t the spatial average of z on slice t,
+
+ E |z_(v,t)-m_t|^2 <= C/b,     E |m_t-m_0|^2 <= C t/(b N^2).
+
+Since the real part of the complex square is 2-Lipschitz on the unit
+disk, these estimates give the following for the local readout:
+
+     E |f_t-f_0|^2 <= eta_N := C(1/b+t/(b N^2)).                  (3)
+
+Set T=N times an even integer comparable to sqrt(N), and t=T/2.
+The physical time at grows like P sqrt(N) while eta_N tends to zero.
+
+4. Price and lower-angle tests in the joint witness ensemble
+
+Use the all-translates version of the spacetime test: the total price
+of any connected set of at most k=ceil(b log(2+b)) faces must be
+<=A k/b. This implies each coarse-slab test with the same threshold.
+As in the earlier note take A a sufficiently large absolute constant.
+For each spatial orientation and plane the additional cold test uses
+fixed-stride separated plaquettes in every square patch of side
+ceil(sqrt(k)). A patch fails if at least half the sampled angles are
+<=u/sqrt(b), with fixed sufficiently small u>0. Write G for passing
+all tests on the entire T-circle. Then
+
+                      Pr(G^c) <= poly(N,T,k) exp(-c k).            (4)
+
+For the rough estimate all fixed faces already have price <=8/b.
+For the hidden sheet bonds, at a fixed reference width d form the
+partition with coefficient b/2 as well as b. Their pressure
+difference obeys log(Z_(b/2)/Z_b)/V<=C.
+For the lower bound restrict spins to a common identity cap of size
+b^(-1/2): each bond price is O(1/b). For the upper bound integrate
+the leaves of a spanning tree for each fixed angle record before
+averaging. Orthogonal transports preserve the one-bond upper bound
+C b^(-3/2) per leaf. These give the three-dimensional pressure
+estimate of the preceding note. For strict cubic cell-interior
+energy marks, integrate the independent theta bonds. Both the
+unmodified and any whole-cell tilted local bond kernels are
+reflection symmetric, since rho is even. The strict-cell Schatten
+dissemination and finite residue splitting used for equation (1) in
+the preceding note now bound the exponential moment of ANY specified
+collection E of distinct sheet bonds by
+
+                 E exp(alpha b sum_(e in E) s_e) <= exp(C |E|).
+
+This argument permits the latent angle to enter s_e itself. The
+prior rho is kept identical in both temperatures. Counting connected
+shapes and applying exponential Markov gives the rough part of (4).
+
+For the cold test, a yz-patch in either one of the two special planes
+uses m>=c k separated squares, each with its own private angle theta_e.
+Given all sheet spins, the theta_e are independent, with their
+one-bond posterior proportional to exp(-b s_e) rho(d theta_e).
+If |q_v-q_w|<=H/sqrt(b) then the range of b s_e as theta_e varies
+is at most C(H+2)^2. Here H is a fixed large constant. The posterior
+density relative to the triangular prior is then <=exp(C(H+2)^2).
+With the other three bonds fixed, the angle test has prior probability
+<=C u: a circle arc of length O(u/sqrt(b)) under a density <=C sqrt(b).
+Choose u small after choosing H, so the posterior probability on
+these good edges is below 2^(-12).
+
+If at least m/4 private edges have |q_v-q_w|>H/sqrt(b), the sum of
+the actual prices on the private edges is >=m(H-2)^2/(8b), since
+|R_e q_w-q_w|<=2/sqrt(b). The just-proved exponential moment bounds
+this event by exp(-c m) for H large. Otherwise a cold patch requires
+success on at least m/4 good private edges. Conditional on q and
+on the nonprivate angles, a subset union bound costs <=2^m 2^(-3m).
+Matched angles on the other bounding plane do not need to be
+resampled or counted as independent tests.
+
+For the other fixed links choose the same triangular angle law
+independently of the annealed sheet. In any ordinary yz-patch, at
+most O(1) of the sampled faces touch the reserved readout edges.
+In an xy or xz patch at most O(sqrt(k)) meet any of the exceptional
+x layers, including the free spins. Away from these faces one
+private scalar link per sampled square gives conditional cap
+probability <=C u and independent tests. A half-count failure thus
+still costs exp(-c k). Union over the polynomial number of patches,
+times, and orientations finishes (4). The constants in the two
+guards can be chosen once to work for both this example and the
+full homogeneous Wilson estimates of the earlier note.
+
+5. Extracting actual prescribed exteriors
+
+The random exterior includes the tilted angles and the passive
+spectator noise. By (3), (4) and Markov's inequality there are
+exteriors for which simultaneously
+
+      Pr_theta(G^c) <= sqrt(Pr(G^c)),
+      E_theta |f_t-f_0|^2 <= sqrt(eta_N).
+
+Their probability tends to one in the witness exterior marginal.
+On G the squared-increment expectation is at most the latter bound
+divided by Pr_theta(G). Conditional means still vanish on G. At
+each endpoint its conditional variance is at least
+(1/8-Pr_theta(G^c))/Pr_theta(G), by (2) and |f|<=1. Thus the
+conditional correlation coefficient for the two readings tends to
+one. For unequal endpoint variances use
+1-Corr <= E|f_t-f_0|^2/[2 sqrt(Var f_0 Var f_t)] at zero means.
+The same result holds for the unscaled polynomial F. These are
+finite-circle statements about time-dependent pin records. This
+calculation does not identify a stationary eigenstate at those
+records. At a fixed regulator one may choose the exteriors away
+from deterministic threshold equalities in (4) (or choose the
+thresholds generically). Strict finite-circle correlation bounds
+then persist in small open neighborhoods by dominated convergence
+of the genuine conditional spin integrals and their normalizers.
+
+6. What the original Wilson measure still integrates
+
+In the example every corresponding yz plaquette on planes 0 and 1
+has IDENTICAL class angle, including away from the readout. In the
+original Wilson measure a fixed such pair has conditional probability
+<=C v to have class angles within v/sqrt(b), upon resampling a
+private interior link of its left plaquette with its true conditional
+law. The angular density estimate of TypicalCurvatureMismatchOn-
+ConditionedWilsonSheets.txt is uniform in the right angle and in
+the other links. Use disjoint private links on a stride grid in a
+patch, with no action face touching two. For small fixed v, the
+probability of matches on at least half of its m>=c k sampled
+plaquette pairs is <=exp(-c k), including conditionally on the
+two neighboring time cuts. A union over all patch placements and
+planes, the interior marked-kernel estimate and the endpoint
+square-root bound of section 4 of the preceding note give a third
+hard restriction at superpolynomially small physical spectral cost.
+It excludes the angle-matched exteriors used here.
+
+One can implement all three tests directly on the matched Wilson
+circles as well. Impose the rough test on every translate and impose
+the cold and neighboring-angle tests on every spatial cut. For an
+ordinary periodic time length s=N, 2N or 3N, the proofs above for
+the original law give failure probability p_s<=poly(N,k) exp(-c k).
+For the rough test use the original finite-torus pressure moment
+before taking any long-cover limit. For either patch test condition
+on the nonprivate links and sum over placements. If Z_s^G denotes
+the actual restricted partition, Z_s^G/Z_s=1-p_s. Thus, for all
+sufficiently fine meshes, replacing Z by Z^G changes the signed
+three-period combination log Z_N+log Z_(3N)-2 log Z_(2N) by at most
+2(p_N+p_(3N)+2p_(2N)). This vanishes faster than every power of a
+at fixed physical period. For a marked observable O the corresponding
+normalized expectation changes by at most 2||O||_infty p_s.
+This also applies to joint source insertions with polynomially
+growing supremum norm. It transfers any existing mesh-first limits
+of such data. It leaves the physical-period asymptotic of the
+restricted three-period combination to be established.
+
+The two price tests alone therefore permit arbitrarily slow conditional
+neutral correlations even at thermal plaquette angles. The calculation
+gives a reason to retain information about relative holonomy across
+neighboring layers. It does not show conditional contraction for all
+remaining fields or control the variance of their conditional means.
+The full unpinned SU(2) continuum energy threshold remains open.
+
+7. A log-free relative adjoint estimate between physical cuts
+
+There is a positive estimate for this mechanism on the full Wilson
+measure. Across two adjacent planes on a spatial slice transport a
+real 3 by 3 matrix at a transverse bond uv by
+
+                 T_uv M = Ad(A_uv) M Ad(B_uv)^T.
+
+Use the Frobenius norm. For each desired power p>0 there is c_p>0
+such that, after excluding a spatial cut event B_p whose two-tick
+marked operator satisfies ||M_W 1_(B_p) M_W||<=a^p on the fine tail,
+the following holds on every retained cut, for every plane and field:
+
+ sum_(uv) |F_u-T_uv F_v|^2 >= c_p/(1+b) sum_v |F_v|^2.            (6)
+
+Here M_W is the original normalized physical transfer. This improves
+the c_p/[b log(2+b)] estimate of CovariantWilsonSheetWardAndJoint-
+AdjointCoercivity.txt, equation (10). The price of hot patches below
+is a marked operator estimate, so (6) is asserted in that sense.
+
+Partition a transverse plane into squares or rectangles with side
+lengths in [R,2R], R=ceil(sqrt(L(1+b))). In each pack n comparable
+to R^2 fixed-size disjoint subpatches with margins. The constants
+in this comparison can depend on the fixed microscopic subpatch
+size. In each use m separated transverse squares with corresponding
+left and right holonomies based at one root by paths of bounded
+length avoiding all private edges. Use one private left link in
+each square. A rectangular mesh and a fixed-stride interior grid
+permit this construction for every fixed m: a crossed private edge
+in a connecting path can be bypassed on its three-edge plaquette
+detour away from the other private edges. Make the spacing large
+enough that no action face contains two private edges across any
+of the subpatches. Fix m large as specified below. The path lengths,
+congestions and subpatch dimensions are then constants independent
+of b, N and L.
+
+Call a subpatch hot if any selected left or right plaquette angle
+exceeds K/sqrt(1+b). The angle is unaffected by its basing path.
+Having at least n/4 hot subpatches forces actual total price at
+least c K^2 n/(1+b) among the 2mn distinct faces, by
+1-cos(theta)>=2 theta^2/pi^2. The original marked moment therefore
+gives normalized two-tick norm <=exp[(C m-c'K^2)n]. Use K=K_0 m
+for a sufficiently large fixed K_0.
+
+For a nonhot subpatch write T_j for its based left/right loop action.
+Each ||I-T_j||_op<=C K/sqrt(1+b). If some unit matrix F misses every
+loop, in the sense max_j |(I-T_j)F|<kappa/sqrt(1+b), the same bound
+with 2 kappa holds for a point of a kappa/(C K)-net of the unit
+sphere in R^9. The net has size <=(C' K/kappa)^9 INDEPENDENT of b.
+For each fixed net vector and loop the conditional chance of this
+small mismatch is <=C'' kappa^2. This is the private-link disk
+estimate in section 2 of the earlier joint-adjoint note, valid
+with all other factors fixed. Indeed choose a column of F Ad(B_j)^T
+of norm at least 1/sqrt(3); the left holonomy contains exactly
+its own private link once. The tested disk for its adjoint action
+has radius O(kappa/sqrt(1+b)). Given the complement of the private
+links, the tests for specified net vectors use independent coordinates
+and the based right holonomies are fixed.
+
+Choose kappa small for per-loop bound below 1/16. Then m can be
+fixed large enough that the net cost times (1/16)^m is below
+2^(-12), while (C m-c'K^2)<-1. Jointly for any specified failing
+and nonhot subpatches use one net vector per subpatch, and multiply
+the independent bounds before summing over those choices. A union
+over n/4 or more such subpatches costs <=2^n 2^(-3n). This step
+does not condition private links on the event of a thermal angle
+upper bound. Nonhot failure merely implies the indicated net event.
+The bound is pointwise conditional on prior cut endpoints since
+the private links lie on the interior slice.
+
+Outside these two exceptions at least n/2 roots are good, and
+for every matrix at each such root there is a bounded-length
+based loop with |(I-T_j)F|>=kappa |F|/sqrt(1+b). Telescope the
+covariant edge differences around that loop. Using all m loops
+as an upper bound, finite congestion of the disjoint subpatches
+gives sum_(good roots) |F_v|^2 <= C_m(1+b) sum_(uv) |F_u-T_uv F_v|^2
+within the large rectangle. The good roots occupy a fixed positive
+fraction of it. Apply the ordinary rectangular Neumann Poincaré
+inequality to |F_v|, with |d|F||<=|D_T F| on every edge. Comparison
+of its average to its values on that positive fraction bounds the
+full sum of |F_v|^2 by C_m(1+b+R^2) times the edge energy. Summing
+the disjoint rectangles proves (6). The total exceptional two-tick
+norm is <=C N^3 exp(-c_m R^2), including the finitely many plane
+orientations. Choosing L large at the prescribed p pays for the
+volume factor. Keeping this single-cut restriction at every tick
+costs o(1) in near-top physical energies by taking p>1 in the
+spatial compression estimate of StoppingAtRareWilsonGuardsInThe-
+PhysicalHeatDefect.txt, section 5.
+
+For a concrete consequence use F_v=Ad(q_v) for ANY choice of sheet
+spins over a good exterior. Since |Ad(q)|_F^2=3 and
+|Ad(q)-Ad(r)|_F^2=8[1-(q.r)^2], (6) gives an extensive unavoidable
+angular mismatch, of order at least the sheet area divided by b,
+even after optimizing all hidden spins. The same quadratic estimate
+also controls general variable-length relative color fields. On
+fixed-length spins, subtracting a scalar multiple of the identity
+from the covariant Laplacian adds only a constant to the quadratic
+action. The derivative of that constant cannot restore a physical
+singlet toward equilibrium. Equation (6) therefore supplies a
+relative-color estimate; passing from it to the needed conditional
+variance of an actual physical cut observable is still open.

@@ -1,0 +1,355 @@
+The local magnetic Wilson algebra in arbitrary low-energy states
+
+18 November 2026. Work on the finite spatial SU(2) Wilson torus of fixed
+physical side P=Na on the matched trajectory beta~c_G log(1/a). Let
+lambda and h>0 be the Perron eigenvalue and normalized eigenfunction
+of its actual physical transfer K, L=K/lambda, H=-log(L)/a. Write P_b
+for the spectral projector H<=E_b. The results apply at any fixed physical
+energy ceiling and also at E_b=a^(-1+eta) in fixed physical units for
+any fixed 0<eta<1. More generally require aE_b=o(beta^(-k)) for each
+fixed k. There is NO input spatial momentum or translation restriction.
+The microscopic Ward and SU(2) pressure inputs are those in
+GrowingDistanceNeutralPlaquetteEstimate.txt and
+SU2WeakCouplingPressureAndHarmonicRemoval.txt. The source-level
+conclusions below are analytical, without new Lean certification.
+
+For a fixed connected finite spatial graph Gamma choose a root and
+a spanning tree. Each off-tree edge gives a fundamental cycle holonomy
+W_i at the root. Every gauge-invariant function of links on Gamma is a
+function of this tuple. Put Y_i=sqrt(beta) log W_i in the principal
+unit-quaternion coordinates. Then for EVERY unit psi in ran P_b the
+joint law of the Y_i in its spatial probability |psi|^2 dHaar tends
+in TOTAL VARIATION to a common nondegenerate three-color lattice
+Maxwell Gaussian, uniformly in psi. For any normalized phi in ran P_b
+and any complex measurable gauge-invariant F on Gamma with finite
+variance in its true probability, let v=(F-E_phi F)phi. Then
+
+             ||P_b v|| <= epsilon_Gamma(beta) ||v||,
+                        epsilon_Gamma(beta) -> 0.                       (1)
+
+The rate in (1) is qualitative. Functions, inputs and output states
+may all change with the mesh. In particular an arbitrarily large
+amplitude on a very rare plaquette outcome does not escape this
+relative bound. A fixed graph here has a fixed number of fine edges.
+This result is not asserted on a graph of fixed positive physical size.
+
+1. A single reflected cell without averaging its spatial position
+
+Write s_p=1-Tr U_p/2. In one closed elementary four-cube c at time
+[t,t+1] put T_c=(beta/4) sum_(24 faces p of c) s_p. Each face of the
+lattice belongs to four such cubes, including at temporal joins. Let
+K_F insert a one-tick real mark F at this cell in the original one-tick
+kernel, including all temporal integrations. For fixed 0<t_0<1,
+
+ ||K_exp(t T_c)||/lambda <= exp[p_N((1-t)beta)-p_N(beta)],  |t|<=t_0, (2)
+ p_N(b)=lim_(q->infinity,q even cover) (qN^3)^(-1) log Z_(N,N,N,q)(b).
+
+Use the unnormalized price convention consistently in numerator and
+denominator; a coupling-independent per-step normalization cancels.
+For the proof repeat the marked spatial cell at every step on a long
+even time cover. Its kernel is self-adjoint by reflection at the time
+midpoint and has a nonnegative integral kernel. Decompose the original
+action from the outset into its local cell factors exp(-T_c) and
+attach exp(tT_c) wholly to the marked cells. The chamber inequality
+of PartialCenterTwistPhysicalTimeAndContactCost.txt, section 2, now
+acts on these decorated chamber factors. In particular do not
+redistribute the decoration among adjacent chambers after assembling
+the inhomogeneous plaquette coefficients. Reflection of the marked
+unit cube gives the same marked cube, with all 24 equal incidence
+shares. All four coordinates disseminated yield either the original
+partition or the uniform (1-t)beta partition. There are q marked
+cubes out of qN^3. Take q-th roots of the resulting trace inequality
+and use even powers to obtain (2).
+
+On q=kN covers, cutting into k separate periodic hypercubes changes
+at most C k N^3 bounded plaquette words, by replacing closing temporal
+endpoints in the shared product Haar coordinates. Thus the difference
+of the per-site pressures is O(beta/N), uniformly in k. With the
+quantitative pressure remainder of the cited SU(2) note, uniformly
+for |t|<=t_0,
+ p_N((1-t)beta)-p_N(beta)=-(9/2)log(1-t)
+                         + O(beta^(-1/60)log beta+beta/N).             (3)
+This uses the scalar isotropic pressure. It requires no perturbative
+pressure for a general inhomogeneous magnetic defect.
+
+2. Using the bound with the actual wavefunction as exterior data
+
+Use the original stationary path at this spatial cutoff. Its slice law
+is h^2 dHaar and its Markov kernel on invariant tests is the Perron
+transform of L. For a unit psi in ran P_b let g=psi/h, possibly complex.
+The one-sided positive law dP_g=|g(X_D)|^2 dP_stat is normalized.
+Place D outside the Ward box, at a temporal distance at most C R
+from all test slices, R=floor(beta^(1/16)), with a large fixed constant
+and buffer. For slices within this range,
+   ||g(X_i)-g(X_j)||_2 <= sqrt(2a E_b |i-j|).
+This follows from the spectral theorem and 1-exp(-v)<=v. Replacing
+the product conjugate(g(X_t))g(X_(t+1)) by |g(X_D)|^2 against a bounded
+path mark of norm M therefore costs <=C M sqrt(a E_b R). The endpoint
+integral of that product with a one-step mark F is <psi,K_F psi>/lambda.
+
+All single-face moments of beta s_p under P_g in this box are bounded
+at every fixed order uniformly in psi and placement, including temporal
+plaquettes. Indeed (beta s_p)^k<=C_k exp(t_0 T_c) for any cell containing
+p. Nonnegative kernel domination and (2)-(3) bound the norm of its inserted
+transfer by C_k lambda; the endpoint replacement costs at most
+C_k beta^k sqrt(a E_b R)=o(1). A positive quadratic-form order between
+kernels is not needed. Products use Holder in the same positive P_g law.
+
+For the SHARP mean, dominate the kernel for 1+tT_c by that for
+exp(tT_c), t>0. Equations (2)-(3), <psi,L psi>>=exp(-aE_b) and the
+endpoint replacement for the bounded mark T_c (of size O(beta)) yield
+ E_g T_c <= [exp(-(9/2)log(1-t)+O(delta))-exp(-aE_b)]/t
+                + O(beta sqrt(a E_b R)),
+       delta=beta^(-1/60)log beta+beta/N.
+With t of order sqrt(delta) this is
+       E_g T_c <= 9/2 + O(beta^(-1/120) sqrt(log beta)).              (4)
+This holds for an individual cell even when psi is an inhomogeneous
+superposition of spatial momenta. The finite-regulator local stationary
+law used for its Ward identities follows from the original time-cover
+limits and their local Wilson conditional distributions. The extra
+factor |g(X_D)|^2 is outside every varied edge. All error estimates
+below use moments under the positive P_g law itself, without any
+assumption on the fourth moment of g.
+
+3. Every local curvature component has the Maxwell limit
+
+Use the rooted fields B_p=sqrt(beta) Ad(path) Im U_p and the ordinary
+infinite-lattice exact two-form projection Pi. For each specified
+color and face u=delta_p use the compact exact stencil h_u=d eta of
+GrowingDistanceNeutralPlaquetteEstimate.txt, section 2, with radius R.
+Its coefficient sums are O(R), it differs from Pi u in squared norm
+by O(R^(-2)), and its coordinates differ from Pi u by O(R^(-2)).
+The local variation and cube estimates apply in P_g: the variation
+never differentiates its external mark, and all finite products have
+the required uniform moments by section 2. Frames on paths of length
+O(R) have discrepancies O_k(R^2/sqrt(beta)) by filling the paths and
+using the face moments in P_g. Thus for each of the three colors A,
+ E_g |B_p^A-B^A(h_u)|^2
+       = E_g (B_p^A)^2 - 1/2 + O(R^(-2)+R^4/sqrt(beta)).             (5)
+For detail, integrate by parts first against B_p^A and then B^A(h_u)
+to obtain the cross covariance h_u(p) and exact-stencil variance
+||h_u||^2 with the stated errors. Their combination
+2 h_u(p)-||h_u||^2 equals ||Pi u||^2-||Pi u-h_u||^2. The isotropic
+lattice gives ||Pi u||^2=1/2.
+
+In a single cube sum (5) over ALL 24 faces and three colors. By
+|Im U|^2<=2s, the sum of the 72 target squares is <=8 E_g T_c.
+The constant terms sum to 36. Equation (4) therefore pays the sum
+of all the nonnegative left sides up to O(beta^(-1/120)sqrt(log beta)).
+Every individual replacement has L2 error O(epsilon), where
+epsilon=beta^(-1/240)(log beta)^(1/4). This argument works at each
+target in a chart of diameter O(R), using a large enough common
+exterior time D. It uses no average over the position of that target.
+
+In a fixed-degree product replace its first factor by its compact
+exact stencil using this L2 bound and Holder on the remaining factors.
+Integrate by parts in the same positive law, pairing its formal
+derivative with all remaining factors of the same color. Replacing
+the stencil coordinates by those of Pi costs O(R^(-2)). Repeat on
+the shorter products. All fixed-degree joint moments therefore agree
+with those of three independent Maxwell fields of covariance Pi up
+to O_degree(epsilon) for any such tuple. This is the same local Ward
+recursion as in the growing-distance note, now with uniformity over
+all coherent low-energy inputs.
+
+In particular take Q=(beta/8)(3-Tr_ad U_p)-3/4, or subtract its true
+vacuum mean instead (the mean correction is O(epsilon)). For j=0,...,R,
+      ||P_b Q L^j Q P_b -(3/2)k(j)^2 P_b|| <= C epsilon,              (6)
+where k(j) is the tangential 12-to-12 Maxwell covariance at temporal
+distance j. For the quadratic forms replace |g(X_D)|^2 by the two
+actual endpoints in <Q psi,L^j Q psi>. The error is O(beta^2
+sqrt(a E_b R)), negligible here. The difference between the two
+center conventions in the two-point estimate is O(epsilon) by the
+uniform second moments. Equation (6) identifies the full fixed-tick
+marked law. For example, with J=floor(beta^(1/2000)) the same Laplace
+and spectral-projection argument as in BoundaryUniformMesoscopicWilsonPlaquettes.txt,
+section 6, gives for every fixed z>0
+ ||J^8 P_b Q 1_[0,z](aJH) Q P_b - 3 z^8/(2 pi^4 8!) P_b|| -> 0.    (7)
+This removes the earlier momentum hypothesis. The energy scale 1/(aJ)
+diverges. The fixed-z asymptotic cannot be evaluated at z=aJm to
+infer a physical mass threshold.
+
+4. From local moments to total variation of all fixed-graph holonomies
+
+Fix tree paths and finite plaquette fillings for the fundamental loops.
+The ordered plaquette product or ordinary finite tree-gauge expansion
+gives Y_i=B(u_i)+o(1) in probability, where u_i is an oriented finite
+two-chain with boundary the i-th fundamental cycle. For this statement
+choose a fixed contractible chart containing paths, surfaces and graph;
+all coordinate changes in the finite products have errors O_k(beta^(-1/2))
+after scaling, on an event where the product logarithm uses its identity
+chart. Bad-branch events have vanishing probability by the face moments.
+Alternatively the deterministic angle bound for a loop by the sum of
+its filling angles gives uniform moments of |Y_i| at every fixed order.
+Section 3 gives convergence in law under P_g to a centered Gaussian
+of covariance <Pi u_i,Pi u_j> in each of three colors. For bounded
+slice tests the original |psi|^2 measure differs on this tuple from
+P_g by O(sqrt(aE_b R)). Thus it has the same weak limit. The covariance
+matrix is positive definite: Pi u=0 implies d^*u=0; the fundamental
+cycles d^*u_i are linearly independent because each contains exactly
+one distinguished off-tree edge. All estimates hold along arbitrary
+choices of band vectors.
+
+To upgrade weak convergence we use the one-link Casimir estimate
+<D_e>_psi<=C beta uniform on the band, proved by the Fourier envelope
+in WeakElectricRotationsAndPhysicalAdjointPlaquetteExcitations.txt,
+sections 2-3. Its prefactor exp(2aE_b) is bounded here. Fix all links
+except the distinguished off-tree edges. Changing each such edge to
+its cycle variable W_i uses only left and right tree transports (and
+possibly inversion), so the change is a separate Haar isometry in
+each edge. In the scaled log chart the probability density q_psi(Y)
+is the square of the L2 norm over the remaining links of psi times
+sqrt(J_beta(Y)), with J_beta the product Haar Jacobian. On every fixed
+compact ball the pullback of a Y derivative costs O(1/sqrt(beta))
+times the corresponding group gradient and |grad log J_beta|=O(1/beta).
+For instance each single-link Jacobian is proportional to
+ beta^(-3/2) [sin(|Y|/sqrt(beta))/(|Y|/sqrt(beta))]^2.
+The derivative of a Hilbert-space norm is bounded by the norm of the
+derivative. Consequently sqrt(q_psi) is uniformly bounded in H^1 on
+each fixed ball. This argument first applies to smooth wavefunctions
+and extends by the Casimir form-domain approximation. Larger and
+larger coordinate balls fit in the chart since the cut locus has
+radius pi sqrt(beta).
+
+Local Rellich compactness gives strong L2 subsequences of these square
+roots on each ball. Tightness follows from the weak convergence above.
+The strong local limit is the square root of the unique Gaussian
+density. Hence the densities converge in L1 globally. If uniformity
+over psi failed, a violating sequence of psi would have the same
+compactness and identical limit. Write d_b for the supremum of this
+L1 error, so d_b -> 0. Functions of the local links invariant under
+the vertex gauges factor through W_i up to simultaneous conjugation,
+by tree gauge. The argument gives the law even for the rooted tuple
+before passing to the invariant functions.
+
+5. Rare observations, the true transfer norm, and the finite-period limit
+
+Let phi and u be orthogonal unit vectors of ran P_b, with outcome
+densities q_phi,q_u on the Y tuple; let q_(u,phi) be the complex
+density of their off-diagonal matrix elements. Polarizing the
+probabilities of (phi ± u)/sqrt(2) and (phi ± i u)/sqrt(2) gives
+||q_(u,phi)||_1<=C d_b. Pointwise Cauchy-Schwarz also gives
+ |q_(u,phi)|^2<=q_u q_phi.
+On the region q_u<=2q_phi the integral of |q_(u,phi)|^2/q_phi is
+at most sqrt(2)||q_(u,phi)||_1. On its complement the integral is
+<=int q_u<=2||q_u-q_phi||_1. Terms at q_phi=0 are regarded as zero.
+It follows that this whole integral is O(d_b). It bounds the square
+of |<u,F phi>|/||F phi|| for every square-integrable function F of
+these outcomes. Apply this to F-E_phi F and take the supremum over u
+perpendicular to phi to prove (1), with epsilon_Gamma<=C sqrt(d_b).
+Mixed states obtained by tracing out a reference have convex mixtures
+of the same outcome distributions; the polarization argument also
+applies to orthogonal vectors in ran P_b tensored with that reference.
+No density lower bound for rare outcomes and no ratio of signed
+partition functions is assumed.
+
+For the vacuum, (1) implies for every t>0 and every unit centered
+v of this type that <v,exp(-tH)v><=epsilon_Gamma^2+exp(-t E_b).
+Choosing E_b=a^(-1/2) makes both terms vanish. For every fixed graph
+this is uniform over its entire magnetic observable algebra in the
+vacuum-normalized source norm.
+
+For the original n-tick thermal Hilbert-Schmidt vector
+Omega=exp(-naH/2)/sqrt(Tr exp(-naH)), set Delta=H_left-H_right.
+For any F on the graph, any D>=0, and positive output difference
+ceiling e with D+e<=E_b,
+ ||1_(0,e](Delta) F Omega||^2
+    <= epsilon_Gamma^2 ||F Omega||^2
+          + ||1_(D,infinity)(H_right) F Omega||^2.                    (8)
+Indeed on the right band <=D the truncated thermal vector belongs
+to the left band <=D and is annihilated by the strict-positive
+difference projection. On that right band Delta<=e forces the left
+energy to be <=D+e. Apply (1) to the normalized truncated input,
+allowing a right reference space, and then use orthogonality to the
+untruncated high-right part. This argument never interchanges the
+period and continuum limits.
+
+The obstruction left by (1), (6) and (8) is quite specific. Physical
+sources can involve growing numbers of spatial links, spatial and
+temporal smearings, and normalization AFTER a positive amount of
+physical heat. For example (1) gives no relative bound after dividing
+exp(-sH) Qh by its own vanishing norm. A gap would require exclusion
+of (0,m) on a dense family with those physical norms and a common
+m>0. The microscopic disappearance of the entire fixed-graph algebra
+at its equal-time norm is consistent with either infrared behavior.
+
+6. An absolute one-step estimate for spatial smearings of any size
+
+A separate part of the calculation does reach a whole physical spatial
+region. Let F(X)=sum_p w_p Q_p(X) on one slice, summing distinct spatial
+plaquettes of any orientations with arbitrary complex weights, where
+Q_p is the adjoint price in (6). For n>=4 even, in the original periodic
+law write C_F(j)=E[conjugate(F(X_0)) F(X_j)]. Uniformly in volume, beta
+sufficiently large, the weights, and any constant subtracted from F,
+
+             C_F(0)-C_F(2) >= c sum_p |w_p|^2.                        (9)
+
+In the true finite-spatial-cutoff vacuum this also gives
+ int (1-exp(-2aE)) dmu_(Fh)(E) >= c sum_p |w_p|^2.
+In particular spatial interference cannot cancel all the one-step loss
+by spreading a single adjoint observation over a fixed physical region.
+The bound is absolute in the coefficients, rather than a bound relative
+to the full norm of a general smearing.
+
+Choose two opposite parallel edges on each marked face. Use a bounded
+number of colors so that no plaquette, including a temporal plaquette,
+meets selected edges from two distinct faces of the same color, and
+the selected pairs are disjoint. A conflict graph has uniformly bounded
+degree on tori of side >=4. Some color accounts for a fixed fraction of
+the sum of squared weights. Condition on every space-time link except
+the edge pairs of that color at time zero. Their conditional laws now
+factor in the actual Wilson integral. For each pair the only face
+containing both its edges is p, hence its part of F has the form
+w_p Q_p(x,y)+f(x)+g(y), up to a constant. The following two-link
+lower bound holds uniformly in the conditioned exterior:
+     inf_(f,g) E_mu |Q_p(x,y)-f(x)-g(y)|^2 >= c.                     (10)
+
+Here is a proof retaining the two-link Wilson normalizer. The conditional
+density is exp(beta V)/Z on the two SU(2) variables. Only a fixed number
+of smooth plaquette traces enter, so its log Hessian and absolute log
+Laplacian are bounded by C beta in the product round metric. Haar
+integration by parts gives E_mu |grad log mu|^2=-E_mu Delta log mu<=C beta
+with Delta the Laplace-Beltrami operator of nonpositive spectrum.
+At least half of the centers thus satisfy |grad log mu|<=C' sqrt(beta).
+In product Haar balls of radius beta^(-1/2) about any such center the
+density differs from its value at the center by at most universal
+multiplicative constants, by Taylor's theorem. For a nonnegative test H,
+its mu integral consequently dominates a fixed multiple of the integral
+over these good centers (under mu) of its uniform product-ball average.
+Indeed interchange the integration variables; for each point in the
+averages all eligible centers lie in an equal-volume product ball, and
+their densities are bounded by a fixed multiple of the point's density.
+
+On a product ball use the two independent Lie-algebra displacements X,Y.
+Each has mean zero and covariance bounded below by c/beta times I.
+The constant, linear and single-variable quadratic terms of the Taylor
+expansion of Q_p disappear under the orthogonal product projection
+(I-average_X)(I-average_Y). The mixed term is beta X^T A Y with
+||A||_F>=c uniformly. To verify this, the two quaternion edge variables
+enter the plaquette as independent left and right multiplications up
+to isometries and the other fixed links. For the adjoint character its
+mixed second derivatives are, up to a fixed nonzero normalization and
+independent orthogonal frame changes, Tr(J_i R J_j) with R=Ad U_p and
+J_i the generators of 3D cross products. The identity
+ J_j J_i=e_i e_j^T-delta_ij I
+gives squared Frobenius sum 3+(Tr R)^2>=3. The remaining third-order
+error of the scaled price is O(beta^(-1/2)) uniformly on the product
+balls. The mixed term has L2 norm bounded below independently of the
+center. The product projection kills arbitrary additive f,g exactly.
+This proves (10) on the product balls and hence in the conditional law.
+
+Conditional variances of the independent pair contributions add, so
+the expected conditional variance of F is at least the right side of
+(9). The sigma algebra just conditioned on includes both spatial slices
+X_1 and X_(1+n/2), and all plaquettes use the ordinary action. Reflection
+in those two slices and independence of the two half paths conditional
+on them give C_F(2)=||E[F(X_0)|X_1,X_(1+n/2)]||_2^2, with complex
+conjugation on reflection. The law of total variance proves (9).
+Alternatively in the vacuum use the reversible stationary process and
+||E[F(X_0)|X_1]||^2=<Fh,L^2Fh>. For canonical weights
+w_p=a^3 a^(-4) f(x_p) of a fixed nonzero smooth spatial smearing of
+one orientation, sum |w_p|^2 grows as a^(-5) times its continuum
+squared L2 norm. This explicitly locates a divergent contact cost
+even after spatial smearing. It is compatible with a finite positive-
+physical-time heat Gram. Suppression of its much smaller low-energy
+part still requires a physical-time estimate.

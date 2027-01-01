@@ -1,0 +1,311 @@
+Physical heat loss for two plaquettes and their relative color angle
+19 November 2026
+
+1. What is estimated
+
+Consider the stationary, isotropic, four-dimensional SU(2) Wilson path
+at a finite spatial cutoff with all sides at least four. The unscaled
+price of a face is 1-Re U_p with Re=Tr/2, the coefficient is b, and
+P=exp(-aH) is the physical Perron Markov transfer with law pi on a cut.
+On the same spatial cut take two elementary plaquettes, with disjoint
+edge sets and no external action face incident to both sets. Compare
+their holonomies at a common root using spatial parallel transports
+that avoid all eight edges. There is no upper bound on the length of
+these retained transports. Write U,V for the two based holonomies. For
+EVERY square-integrable function f of their simultaneous SU(2) conjugacy
+class, centered in pi, the true physical transfer satisfies at b>=2
+
+ ||f||^2-||P f||^2 >= c b^(-24) exp[-(8/3)b] ||f||^2.             (1)
+
+Examples include arbitrary functions of Re U, Re V and Re(UV); the
+last reading measures their relative color orientation. The constant
+is independent of the function, lattice volume, separation and
+choice of retained transports. For functions of just the two separate
+traces, the exponent improves to 2 kappa b, where kappa<1.182. For
+one trace the estimate is c b^(-12) exp(-kappa b). Section 5 sharpens (1) to the same exponent 2 kappa b for the full
+simultaneous conjugacy class, including the relative color orientation.
+The joint bound in (1) beats one physical lattice time step if
+limsup b/log(1/a)<3/8, including 11/(3 pi^2). This pins down the
+normalization under which the physical-scale comparison is made.
+
+2. Moving a full plaquette from any minimizer
+
+Freeze all variables except the four oriented links of one plaquette,
+including temporal links above and below. Its conditional density is
+proportional to exp(-bS) against four Haar factors, with S the sum of
+21 touching face prices. Each of the 20 neighboring faces is linear
+in exactly one changing link through its real trace. Choose any minimum
+(q_1,...,q_4) and write U_0=q_1...q_4. With h_i=q_1...q_i and h_0=1,
+use the geodesic variation
+
+ q_i(t)=h_(i-1)^(-1) exp(t n) h_(i-1) q_i,       |n|=1 imaginary.
+
+Its central holonomy is exp(4t n) U_0. Each of the twenty external
+traces is u_i cos(t)+v_i sin(t), and |u_i|<=1. Differentiating the
+FULL price at the minimum gives sum_i v_i=4 n.Im U_0. This first
+variation is essential: it controls rotations toward a specified
+target, including ones that change the direction of the holonomy.
+Let V_0=exp(delta n) U_0 be such a target, with delta in [0,pi),
+and write u=Re U_0, v=Re V_0, t=cos(delta), x=cos(delta/4),
+B=x cos(delta/2). With the continuous convention for delta=0,
+the increase in S at displacement delta/4 is bounded above by
+
+ D(u,v,t)=u-v+20(1-x)-(u t-v)/B.                                 (2)
+
+Indeed n.Im U_0=(u cos(delta)-v)/sin(delta), and
+4 sin(delta/4)/sin(delta)=1/B. This extends the four-link surgery
+in EquatorialWilsonPlaquettesOnPhysicalBlockBoundaries.txt, which
+reaches the equator with a symmetric pair of rotations.
+
+First prescribe just the trace v=1/2, keeping the original axis.
+Let U_0=exp(phi n), theta=pi/3, alpha=(theta-phi)/4; signed angles
+are permitted, and n is arbitrary at the center. Formula (2) becomes
+
+ cos(phi)-1/2 +20(1-cos(alpha))-4 sin(phi)sin(alpha).
+
+Its derivative in phi is
+-sin(phi)(1-cos(alpha))-(5+4cos(phi))sin(alpha).
+This is <=0 on phi<=theta. For phi>=theta, writing z=|alpha|<=pi/6,
+the derivative is sin(z)[5+4cos(phi)-sin(phi)tan(z/2)]>=0.
+The maximum is thus
+
+ kappa=max{1/2+20(1-cos(pi/12)), -3/2+20(1-cos(pi/6))}<1.182.   (3)
+
+The first endpoint is the larger one and is attained as a minimum
+cost for the all-identity exterior. There S consists of the central
+price plus five times the individual price of each edge. The four
+edge angles sum to at least pi/3 by the spherical triangle inequality.
+If any angle is >=pi/2 its cost alone exceeds the displayed candidate;
+otherwise convexity of 1-cos on [0,pi/2] gives the lower bound by
+Jensen, attained by four equal rotations along one axis.
+
+3. Simultaneously prescribing the relative color orientation
+
+For the two minimizing holonomies choose unit imaginary axes A_1,A_2
+at the common root, arbitrary for central holonomies. There exist
+orthogonal unit vectors N_1,N_2 with A_i.N_i>=1/sqrt(2) for both i.
+In their common plane change the subtended angle gamma to pi/2 by
+rotating each of the two axes by half the necessary angle, at most
+pi/4. At parallel or antiparallel axes choose any containing plane.
+Use targets V_i=cos(theta)+N_i sin(theta), theta=pi/3; transporting
+the axes back to the plaquette roots does not change their dot products.
+
+Here is an explicit uniform bound on the cost (2) for either target.
+It suffices to prove D(u,1/2,t)<=4/3. The angle condition gives
+
+ t >= u/2 + sqrt(3/8) sqrt(1-u^2) = h(u),   -1<=u<=1.
+
+The function h is concave. It equals -1/2 at -1 and 1/2 at -1/5
+and 1, so t>=-1/2. If t<1/2, concavity on the two subintervals
+gives u<=-1/5 and u<=(4t-3)/5. Also B>=t: for t>=0,
+cos(delta/4)>=cos(delta/2) and cos^2(delta/2)>=(cos delta);
+for t<0 it follows from B>0.
+
+On t>=1/2, x>=cos(pi/12)>0.965 and B>5/6.
+Thus u(1-t/B)<=1/2, (1/B-1)/2<=1/10 and
+20(1-x)<7/10, which already gives D<4/3.
+On -1/2<=t<1/2, insert the upper bound (4t-3)/5 for u, since its
+coefficient 1-t/B is nonnegative. Multiply 4/3 minus the resulting
+upper bound by 30 B. It is
+
+ 40 B -600 B(1-x)-15(1-B)-6(4t-3)(B-t),
+
+with t=8x^4-8x^2+1 and B=x(2x^2-1). This polynomial is nonnegative
+on 4/5<=x<=1, which includes our interval x>=cos(pi/6). The exact
+certificate in WilsonPairedOrientationCost.lean expands it in the
+nonnegative bases (x-l)^i (r-x)^(8-i) on [4/5,9/10] and [9/10,1].
+This proves the sum of the two costs is at most 8/3, including
+arbitrarily noncommuting exterior links.
+
+4. The common conditional measure and the physical inequality
+
+Let Y be the entire spacetime exterior of the eight chosen links.
+Given Y the two four-link blocks are independent; the geometric
+separation excludes a shared Wilson action face. Their conditional
+normalizer for the touching action S is <=exp(-b min S) with Haar
+probability on the blocks. Use the displaced minimizing configurations
+constructed above. Within each group of four restrict the first three
+links to balls of radius c_0/b about their targets (total Haar factor
+>=c b^-18 for both groups). Replace the fourth link of each block by
+its holonomy transported to the fixed root, a Haar isometry for fixed
+first three links. In coordinates V_i=u_i+sqrt(1-u_i^2)n_i their joint
+Haar measure is a constant times the product of sqrt(1-u_i^2)du_i and
+the area measures of the two unit axis spheres. Set z=n_1.n_2.
+
+Let J_b be the product of intervals of half-width c_0/b about
+(u_1,u_2,z)=(1/2,1/2,0). For EVERY measurable subset of J_b one can
+restrict n_1 to a c_0/b cap about N_1 and the azimuth of n_2 about
+n_1 to a c_0/b arc about the projection of N_2. In spherical coordinates
+about n_1 the area on n_2 is a constant times dz times azimuth. These
+directions supply an additional >=c b^-3 factor uniformly over J_b.
+All eight original links then differ from their constructed values by
+O(1/b), including the recovered fourth links. Each of the finitely many
+touching prices is uniformly Lipschitz there. The conditional density on J_b is therefore bounded below relative
+to Lebesgue measure by c b^-21 exp[-(8/3)b], giving
+
+ Law((u_1,u_2,z)|Y) >= alpha_b Uniform(J_b),
+ alpha_b=c b^-24 exp[-(8/3)b].                                    (4)
+
+All constants include the fixed angular and normalizing factors. The coordinates (u_1,u_2,z) determine the
+simultaneous conjugacy class off the Haar-null central points. Using
+only one trace in the same argument costs nine powers for the first
+three links, two angular powers and one normalized trace-interval power,
+giving c b^-12 exp(-kappa b) with (3). The product gives the two-trace
+statement.
+
+To see why a small common region suffices for ALL square-integrable
+readings f, write the conditional distribution as alpha_b nu_*+
+(1-alpha_b)nu'_Y. The variance of its conditional mean as Y varies
+is (1-alpha_b)^2 Var_Y(E_{nu'_Y}f). By total variance this is
+<= (1-alpha_b) Var_pi(f), including complex f. Hence
+E Var(f|Y)>=alpha_b Var_pi(f). The preceding whole cut X_- lies in
+Y, so the original one-step loss E Var(f(X_0)|X_-)=||f||^2-||P f||^2
+satisfies (1). Since Y contains both neighboring cuts, the optimal
+two-neighbor linear predictor in TwoNeighborRegressionForActualWilsonColorRefresh.txt,
+section 1, also gives <f,tanh(aH)f> >= alpha_b ||f||^2 on the centered
+class subspace. In particular <f,Hf> >= alpha_b ||f||^2/a whenever the
+energy expectation is finite.
+
+At b/log(1/a)->11/(3 pi^2), alpha_b/a diverges since 88/(9 pi^2)<1.
+Consequently no nonzero centered state in a fixed physical energy band
+can at the same time be a function only of the two observed based
+holonomies up to simultaneous conjugacy, once the mesh is sufficiently
+fine. This is a bound on actual states of the original Wilson transfer,
+with no spin or amplitude cutoff on the reading. The subspace need not
+be invariant under heat evolution. A small low-energy component of a
+bare source can survive and dominate after late normalization, with
+the prepared state observing many links. Inequality (1) does not yet
+bound that component's decay rate or prove the continuum mass gap.
+
+5. Sharpening the two-color cost to the same sharp cost as separate traces
+
+In fact controlling the relative angle has NO additional worst-case
+action cost for the reset at the chosen output. For t>=1/2, the
+coefficient of u in (2) is nonnegative, and inserting u=1 gives
+D<=1/2+20(1-x)+(1/2-t)/B<=kappa. For t<1/2, the lower bound h(u)<=t
+and u<=-1/5 give the sharper estimate
+
+ u <= (4t-sqrt(15-24t^2))/5.
+
+Indeed squaring the nonnegative inequality
+t-u/2>=sqrt(3/8)sqrt(1-u^2) gives a quadratic with these two roots
+of opposite sign on [-1/2,1/2]; the root with a plus sign is positive
+since sqrt(15-24t^2)>=3. Lower-bound sqrt(15-24t^2), a concave function,
+by its piecewise-linear interpolant through lower endpoint values
+
+ t       -1/2    -1/4      0      1/4     1/2
+ lower     3      11/3    27/7    11/3     3.
+
+The squares of all five entries are at most 15-24t^2 at their nodes.
+On each interval write m t+d for the interpolant. To verify D<=59/50
+it is sufficient to check
+
+ (59/50) B -20B(1-x) -(1-B)/2 -[(4-m)t-d](B-t)/5 >=0.
+
+The four exact polynomial calculations are secant_1 through secant_4
+in WilsonPairedOrientationCost.lean. For transparency their respective
+rational x intervals are [.86602,.89788], [.89787,.92388],
+[.92387,.94620], [.94619,.96593]. They cover the four t intervals:
+substituting the two x endpoints into 8x^4-8x^2+1 brackets the
+corresponding t endpoints, and this polynomial is increasing on
+[4/5,1]. Each Bernstein certificate is strictly positive even on
+its slightly enlarged rational interval. Since 59/50<kappa, the
+sum of the two costs is at most 2 kappa. Equality as a minimum
+price at this output is attained at the all-identity exterior for
+both independent plaquettes; their rotation axes can be orthogonal
+while each group attains equality in the flat-pin calculation.
+
+Thus the stronger version of (1), including relative color and ANY
+retained spatial connector, is
+
+ ||f||^2-||P f||^2 >= alpha ||f||^2,
+ alpha=c b^(-24) exp(-2 kappa b),   kappa=1/2+20(1-cos(pi/12)).    (5)
+
+For b/log(1/a)->11/(3 pi^2), alpha=a^(0.877868...+o(1)), so alpha/a
+diverges with a strict power margin before logarithmic prefactors.
+If a normalized centered g has physical spectrum in [0,E_*], and d
+is its L^2(pi) distance from the closed space of the two-holonomy
+functions, orthogonally project onto that space and apply (5). Since
+the square root of I-P^2 is a contraction, this gives
+
+ sqrt(alpha) sqrt(1-d^2) <= d + sqrt(1-exp(-2aE_*)).              (6)
+
+In particular the squared approximation error must be at least a
+fixed multiple of alpha at fine mesh, larger than the O(a) loss
+of a bounded-energy state. This quantifies the failure of fitting a
+whole low state by the two-holonomy record at one-tick energy accuracy.
+
+For M separated pairs with no shared touching action face and with all
+their connecting paths avoiding all private edges, the conditional
+laws of the eight-edge blocks are independent. Given the exterior
+the variances of an additive sum F=sum_i f_i(W_i) add. Each individual
+averaged conditional variance is >=alpha Var_pi(f_i) by (4)-(5);
+no lower bound on Var under the small common box is required. Hence
+
+ ||F-EF||^2-||P(F-EF)||^2 >= alpha sum_i Var_pi(f_i)
+                            >= (alpha/M) Var_pi(F).                (7)
+
+The second step uses Cauchy-Schwarz and permits arbitrary signed
+correlations among the pairs. Thus even an additive bank growing with
+the cutoff has a superphysical one-tick floor if M=o(alpha/a).
+There is no volume-independent upper bound on Var_pi(F) in terms of
+the separate variances assumed in (7).
+
+6. Why simply adding a third arbitrary block costs too much
+
+There is a near-matching obstruction to using a SINGLE exterior-independent
+common component for many plaquettes. This concerns that proof mechanism
+and puts no upper bound on the actual unconditioned physical gap.
+Use sufficiently spaced blocks on a nondegenerate torus so that even
+the one-face collars of distinct blocks are disjoint. For each block
+one can fix exterior links so that each of its four oriented edges
+has a prescribed preferred center sign sigma_i. In fact in each of
+the 20 exterior action faces assign the opposite parallel link the
+required center sign and take the connecting edges to be identity.
+The 20 opposite links are distinct and are not transverse connectors
+of another touching face. All other exterior links may be filled
+arbitrarily. The sum of the local conditional prices is exactly the
+central price plus 5 sum_i(1-sigma_i Re q_i). These valid Wilson
+exteriors can be chosen independently in the separated blocks.
+
+If the product of preferred signs is +1 the minimum is zero. For
+product -1 it is two: in sign-corrected variables the decrease of
+the central price is at most 4 times the sum of the four individual
+prices, by the quaternion chord triangle inequality and Cauchy-Schwarz.
+With the observed angle fixed at phi, the exact excesses above these
+two minima are
+
+ B_+(phi)=1-cos(phi)+20(1-cos(phi/4)),
+ B_-(phi)=-1-cos(phi)+20(1-cos((pi-phi)/4)).
+
+For either sign, the four sign-corrected edge angles have sum at
+least the corresponding distance d=phi or pi-phi. Decrease their
+lengths to total d, which only reduces price. When s+t<=pi, replacing
+s,t by their average increases cos(s)+cos(t), by the cosine addition
+formula. Pairwise averaging gives total individual price at least
+4(1-cos(d/4)), achieved on four equal rotations. This also proves
+the formulas for constrained minima without a choice of coordinates.
+
+B_+ increases and B_- decreases, since sin(phi)=sin(pi-phi)<=
+4 sin((pi-phi)/4). On the two sides of theta=pi/3 at least one
+excess is >=kappa_-=-3/2+20(1-cos(pi/6))>1.179. Each conditional
+partition function has a lower bound c b^-12 exp(-b min S) from
+balls of radius 1/b about the minimizing edges. Thus the overlap
+mass int min(dmu_+,dmu_-) of the two trace laws is at most
+C b^12 exp(-kappa_- b), by splitting at theta. With M independently
+chosen signs in disjoint blocks, the density common to all 2^M
+product laws is bounded by the product of these pointwise minima.
+Its total mass is at most [C b^12 exp(-kappa_- b)]^M. This upper
+also limits any common component for a richer record containing
+those M individual traces, by projecting it onto the traces.
+Exact pins of zero unconditioned measure cause no loophole if a
+minorization is requested almost surely: conditional distributions
+vary continuously with the finite exterior, all open neighborhoods
+of the pins have positive Wilson probability, and closed measure
+domination passes to the limiting pins.
+
+At the 11/(3 pi^2) scaling even three such blocks already force
+this common mass to be o(a). Typical-exterior estimates, multiple
+conditional comparisons, or additional structure of the physical
+source would be needed to extend (5) by that route. No universal
+obstruction to a mass proof follows.

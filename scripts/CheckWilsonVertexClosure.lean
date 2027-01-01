@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonVertexClosure
+
+#print axioms UnifiedTheory.Audit.WilsonVertexClosure.block_inequality
+#print axioms UnifiedTheory.Audit.WilsonVertexClosure.finite_leaves
+#print axioms UnifiedTheory.Audit.WilsonVertexClosure.leaves_monotone
+#print axioms UnifiedTheory.Audit.WilsonVertexClosure.all_leaves
+#print axioms UnifiedTheory.Audit.WilsonVertexClosure.remaining_factor
+#print axioms UnifiedTheory.Audit.WilsonVertexClosure.individual_mode
+#print axioms UnifiedTheory.Audit.WilsonVertexClosure.two_period_control
+#print axioms UnifiedTheory.Audit.WilsonVertexClosure.spectral_ratio
+#print axioms UnifiedTheory.Audit.WilsonVertexClosure.quantitative_rate
+#print axioms UnifiedTheory.Audit.WilsonVertexClosure.heat_kernel_integer_rate
+#print axioms UnifiedTheory.Audit.WilsonVertexClosure.wilson_integer_rate

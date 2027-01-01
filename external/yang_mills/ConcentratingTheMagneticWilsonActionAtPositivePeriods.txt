@@ -1,0 +1,227 @@
+Concentrating the magnetic Wilson action at positive periods
+19 November 2026
+
+Consider the original homogeneous Wilson kinetic convolution C on
+the physical spatial N^3 torus, V=N^3, normalized to preserve constants.
+Let F be the sum of the spatial plaquette prices, M=exp(-bF/2), and
+K=M C M. Raw kinetic scalar factors cancel in all doubled-period
+contrasts below. Put Z_r=Tr_phys K^r and
+
+   Q_r=Tr_phys [exp(-rb F/2) C^r exp(-rb F/2)].
+
+1. An exact positive-period comparison, and the price after subtraction
+
+At every b>0 and integer r>=1 one has Z_r<=Q_r. Indeed the positive
+pure kinetic loop law, with gauge projection at the seam, is invariant
+under cyclic shifts on gauge-invariant observations. Pointwise the
+product of the r magnetic weights is their geometric mean when each
+is raised to power r. Bound it by the arithmetic mean and integrate.
+The result places all magnetic action on one slice without changing
+any of the temporal kernels. Both partitions are genuine positive
+path integrals on the same inventory. The comparison holds separately
+at each period.
+
+Take the physical box N=2m and b comparable to log m with constant
+ratios bounded above and below, and let r=m or 2m. Then
+
+  log Q_r = -3V log(rb) + c_3 V + o(V),
+  b partial_b log Q_r = -3V+o(V).                                 (1)
+
+The same holds uniformly over fixed multiplicative coupling
+intervals, with every derivative at its specified fixed geometry.
+Writing H_m=2 log Z_m-log Z_(2m), define the discrepancy between
+the two positive trace upper estimates after bulk cancellation by
+
+  D_m = 2 log(Q_m/Z_m)-log(Q_(2m)/Z_(2m)).
+
+The true finite-volume shift is
+
+   D_m = -3V log(mb)+O(V).                                        (2)
+
+Indeed 0<=H_m<=2 log Tr T<=CV+O(log b), where T is the actual
+Perron-normalized transfer. The first inequality follows from
+thermal purity and the upper bound follows from Tr T^m<=Tr T,
+Tr T^(2m)>=1 and the one-tick physical trace estimate of
+AdjacentWilsonPartitionRatiosFromTheOneTickPhysicalTrace.txt.
+Equation (2) follows by subtraction in (1). It identifies an
+extensive logarithmic error even though every scalar linear in
+the period cancels identically. The signed bare-coupling response
+of the two upper estimates themselves is -3V/b+o(V/b).
+
+There is also a comparison to the actual response after integration.
+For any sufficiently large but fixed k>1 and b comparable to log m,
+
+ [D_m(kb)-D_m(b)]/log k <= -2V for all sufficiently large m.       (3)
+
+To see this, integrate the derivative in (1) in log b. The exact
+entropy change H_m(kb)-H_m(b) has absolute value at most C V
+with C independent of k once m is sufficiently large for that fixed
+k, by the preceding Perron bound. Choose log k>2C and absorb the
+o(V) error. Thus a real logarithmic coupling average still sees an
+order-V discrepancy. Formula (3) makes no claim about the sign of
+the homogeneous response at an individual coupling.
+
+2. Derivation of the two physical-clock estimates
+
+Write k_r(G) for the normalized r-fold single-link electric convolution.
+Its character coefficient at label l>=0 is (l+1)c_l^r, with
+c_l=I_(l+1)(b)/I_1(b). The Riccati bound in
+TwoComplementaryWilsonPlanesInTheOneTickPhysicalTrace.txt gives
+-log c_l>=c min(l^2/b,l)>=c l/b for b>=1. The Wilson derivative
+bound b partial_b log c_l<=2(-log c_l), nonnegative, is proved
+in ChangingTheBareCouplingInTheWilsonCubeCriterion.txt. Since
+x exp(-x)<=C exp(-x/2), termwise absolute convergence gives
+
+ sup_G (|k_r(G)-1|+|b partial_b k_r(G)|) <= C exp(-c' r/b)
+
+for r/b>=1, with adjusted absolute constants. In the gauge-projected
+trace the correction to the spatial Wilson measure of coupling t=rb
+is the integral over gauge sites of the product of 3V such kernels
+at arguments g_x U_e g_y^(-1) U_e^(-1). This integral is uniformly
+1+O(V exp(-c'r/b)) in U on the schedule above, and its logarithmic
+bare derivative is bounded by C V exp(-c'r/b). Because F<=6V,
+replacing its expectation by the unperturbed 3D one in the score
+rb E F/V costs at most C rb V exp(-c'r/b)=o(1).
+
+For clarity, the 3D spatial pressure used at t=rb has t/N of order b.
+A periodic-to-open error O(t/N) would not justify its asymptotic.
+Instead, in three dimensions use the open-box expansion in section
+1 of SU2WeakCouplingPressureAndHarmonicRemoval.txt:
+
+  V^(-1) log Z_open(N,t)= -(3 e_N/(2V))log(t/2)+c_open+o(1),
+  e_N=2N^3-3N^2+1.
+
+This expansion takes N,t to infinity jointly. The periodic pressure
+is at most its open-box value by dropping the wrapping faces. It is
+at least the infinite-volume pressure p_inf(t), since increasing one
+coordinate of the periodic torus decreases normalized log partition
+by the transfer Schatten inequality. The bulk weak-coupling asymptotic
+p_inf(t)=-3 log t+c_3+o(1) with c_3=c_open+3 log 2 follows from
+the same open-box expansion: at each fixed t the free and periodic
+thermodynamic pressures coincide by the bounded interface price,
+and one may choose successively larger boxes with t/N small and
+pressure arbitrarily close to p_inf(t). Since (log t)/N->0 on the
+physical schedule, the upper and lower bounds agree to o(1) per
+site. This proves the 3D pressure assertion at t and also (1+-h)t
+for each fixed 0<h<1. Convex secants at fixed N bound t E F/V
+between numbers tending to 3log(1+h)/h and -3log(1-h)/h.
+Let h decrease after taking the limit. This proves (1) pointwise
+without differentiating a remainder.
+
+3. What changes if both periods use one common anisotropic step
+
+Let L_m=exp(-mbF/2) C^m exp(-mbF/2) on the physical space.
+The gauge-projected kernel is within a relative epsilon=
+O(V exp(-c'm/b)) of the positive rank-one outer product of
+exp(-mbF/2) with itself, uniformly before taking its traces.
+Thus
+
+  0<=2 log Tr L_m-log Tr L_m^2<=C epsilon
+
+on the same trajectory. The upper bound follows directly by
+bounding both diagonal kernels and the double integral of their
+products; all integrands are positive. The common-step procedure
+has a near-pure heat on its own two periods. Its long-period
+partition differs greatly from Q_(2m):
+
+    log[Q_(2m)/Tr L_m^2] = 3V log(mb)+O(V).
+
+Hence even the choice of magnetic placement between two legitimate
+positive 2m-tick anisotropic comparison laws changes the shared-bulk
+contrast by order V log(mb). Neither single-period upper bound gives
+an ordering of the original normalized purities. An estimate on
+the actual homogeneous low-energy response is still required.
+
+4. The common-bulk cancellation for adjacent periods m and m+1
+
+Keep the same N=2m torus and compare periods differing by a single
+tick. The combinations with canceling linear-in-period terms are
+
+   H_adj=(1+1/m)log Z_m-log Z_(m+1),    H_adj^Q defined using Q.
+
+The endpoint estimate of section 2 for Q_(m+1)/Z_3D((m+1)b) has
+logarithmic error O(V exp(-c'm/b))=o(V/m), as it does at m. On the
+intervening 3D interval t in [mb,(m+1)b], t E F/V=3+o(1) uniformly,
+since the secant argument applies to any sequence in the interval.
+Integrating in log t gives
+
+ log Q_(m+1)-log Q_m=-3V log(1+1/m)+o(V/m),
+ H_adj^Q=-(3V/m)log(mb)+(c_3+3)V/m+o(V/m).                       (4)
+
+For the actual homogeneous transfer H_adj=-log sum_i p_i^(1+1/m)
+where p_i=lambda_i^m/Z_m. Jensen gives 0<=H_adj<=S(p)/m, with
+S(p) the von Neumann entropy. If e_i=-log(lambda_i/lambda_0),
+then (m-1) E_p e_i<=log Tr T by Jensen applied to exp((m-1)e_i);
+therefore
+
+ S(p)=log Tr T^m+m E_p e_i<=3 log Tr T,           m>=2.
+
+In particular the adjacent discrepancy H_adj^Q-H_adj has leading
+term -(3V/m)log(mb), with O(V/m) remainder. On any fixed ratio of
+couplings the additive constant in (4) cancels, giving
+
+  [H_adj^Q(kb)-H_adj^Q(b)]/log k=-3V/m+o(V/m).
+
+The corresponding discrepancy with the original averaged response is
+at most -2V/m for sufficiently large fixed k, because the two true
+endpoint H_adj values lie in [0,CV/m] with C independent of k
+at large m. For the homogeneous law partial_b H_adj is precisely
+(m+1) times the difference in mean one-tick logarithmic transfer
+scores between the two nearby periods. Thus the obstruction after
+common-bulk cancellation is already visible at one-tick separation.
+
+5. A volume-independent integrated bound for the original neighboring scores
+
+Let u_r(b)=r^(-1) partial_b log Z_r(b), the actual mean one-tick
+logarithmic score. Consider any two bare couplings u<v on the same
+finite spatial box at which the m-tick Perron excitation odds are
+each <=x_*<=0.026. This includes any two couplings at or below the
+first H_m=0.05 crossing. Then the original neighboring-period
+contrast at the longer clock obeys
+
+ |integral_u^v [u_(2m)(b)-u_(2m+1)(b)] db|
+    <= x_*^2 [1+2 log(1/x_*)]/[2m(2m+1)].                         (5)
+
+At either endpoint write a_i=(lambda_i/lambda_0)^m for i>0, with
+sum a_i=x<=x_*. At clock 2m the relative weights are a_i^2.
+As y log(1/y) increases on [0,x_*], their thermal entropy satisfies
+
+   S(rho_(2m)) <= x_*^2+2 sum_i a_i [a_i log(1/a_i)]
+               <= x_*^2 [1+2 log(1/x_*)]<0.00562.
+
+By the first inequality of section 4 at clock 2m its adjacent-period
+entropy lies between zero and this number divided by 2m. Its bare
+derivative is (2m+1)(u_(2m)-u_(2m+1)); subtract the endpoint
+values to prove (5). For u=0 the signed integral is nonnegative,
+by the rank-one strong endpoint. If only the one-tick physical trace
+bound is available, the same argument gives O(V/m^2) instead of
+O(1/m^2) on the physical boxes. Equation (5) controls an integrated
+signed homogeneous action difference at finite positive clocks. An
+upper bound on its absolute integral or on the one-sided response
+that drives a failed step does not follow from the two endpoint
+conditions.
+
+There is a stronger estimate if the *whole* interval lies in the
+odds strip. For this step use the raw path normalization for u_j;
+the additive change to all u_j is identical and hence their contrast
+does not change. Write r=2m, g=u_r-u_(r+1),
+P=H_adj(r)/(r+1), and E_*=x_*^2(1+2log(1/x_*))/(r(r+1)).
+Thus P'=g and P lies in [0,E_*]. Each ordinary u_j is nonpositive
+and increasing: u_j'=Var(S_tot)/j in its positive path measure.
+With mean gbar=(P(v)-P(u))/(v-u), subtract the affine interpolant
+from P to get P_0 zero at both endpoints and |P_0|<=E_*. Therefore
+
+ integral_u^v (g-gbar)^2 db=-integral_u^v P_0 d g
+   <= E_* [u_r(v)-u_r(u)+u_(r+1)(v)-u_(r+1)(u)].                 (6)
+
+For example on [B,kB] with k>1 fixed, in the weak physical regime
+B comparable to log m, |u_j|<=C_k V/B on both rectangular boxes.
+This follows either from the positive-measure pressure estimate of
+WilsonActionResponseAtTheFirstRectangleCrossing.txt, or directly by
+convex secants of the ordinary 4D pressure on these boxes. Thus
+integral g^2 db <= C_k E_* V/B+E_*^2/((k-1)B). The mean absolute
+contrast is at most C_k sqrt(E_* V)/B+E_*/((k-1)B). The monotonic
+quantities are the two individual raw scores; (6) requires no
+monotonicity of their difference. This is a genuine absolute-slope
+estimate in the ordinary model when the strip persists, although
+its volume and clock factors still fall short of the physical seed.

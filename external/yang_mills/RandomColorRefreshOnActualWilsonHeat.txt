@@ -1,0 +1,157 @@
+19 November 2026. An exact color-refresh estimate and a counterexample
+to uniform use of the two resampling moments in the Wilson law.
+
+1. A single random refresh of the original cut amplitude
+
+Use the finite-volume stationary homogeneous SU(2) Wilson measure at
+positive coupling b, its physical one-step Markov transfer M=exp(-aH),
+and a K-coloring of the spatial links of cut 0 such that no action
+plaquette meets two of a color. All other spacetime links constitute
+the complement when treating one color. Conditional on it the links
+of the selected color are independent with their true six-staple laws.
+Choose the color uniformly and redraw each of its links with probability
+t, independently, using these laws. Call the resulting cut X'. Put
+
+   R_t(g) = (1/2) E |g(X)-g(X')|^2,       0 < t <= 1.
+
+This is one paired experiment, with any square-integrable cut g.
+There is no sum of pairs of links. If D_c is the expected conditional
+variance given the complement of color c, then
+
+   (t/K) sum_c D_c <= R_t(g) <= (1/K) sum_c D_c
+                             <= <g,(1-M^2)g>.                     (1)
+
+In the product-coordinate orthogonal decomposition for color c, a
+component on m>=1 links has expectation multiplier (1-t)^m under
+the refresh. Its squared norm contributes with weight 1-(1-t)^m,
+between t and 1; the constant component drops out. Integrate and
+average. The last inequality is conditional variance monotonicity,
+since the complement includes the entire preceding spatial cut.
+Thus for any fixed positive t this experiment sees a fixed fraction
+of the full color variance at *every* interaction order. Also
+
+   |sqrt(R_t(g))-sqrt(R_t(h))| <= ||g-h||_pi                     (2)
+
+by the triangle inequality in the pair law and (1) applied to g-h.
+Neither constant depends on the number of spatial links. In
+particular an approximation of a late g to o(sqrt(a)) ||g|| in the
+actual cut norm preserves a lower bound R_t(g) >= ca ||g||^2
+with asymptotically the same coefficient. If only the bare input is
+available, the two-independent-continuations identity in section 3
+of UnmarkedHeatFromSingleAndDoubleWilsonResampling.txt evaluates
+R_t of a heat-prepared g using two independent continuations of the
+original central pair; one must not reuse its original future.
+
+2. The two moments can lose the entire physical scale in SU(2)
+
+Write S_1 and S_2 for the single-link and ordered same-color
+double-link moments of the preceding note. For every b>0 and any
+sufficiently large spatial torus take n+1 edge-disjoint spatial
+plaquettes, with n proportional to N^3 if desired. There are smooth
+gauge-invariant electric-center-neutral centered cut functions g_n with
+
+   1/2 <= ||g_n||^2 <= 4,        <g_n,(1-M^2)g_n> >= 1/2,
+   R_t(g_n) >= t/(2K),           S_1(g_n) <= 8,
+   S_2(g_n) >= c_K n.                                             (3)
+
+Constants in (3) are independent of b. The functions may depend on b.
+In particular S_1^2/[K(S_1+S_2)] can be O(1/n) even when the true
+one-tick heat loss is bounded below by a fixed constant.
+
+Proof. On a selected plaquette p use the phase
+
+            w_p = exp(i k Re U_p),       |w_p|=1,
+
+where Re denotes the scalar part, half the defining trace. For
+every private edge e of p the one-link conditional mean of w_p
+given the rest of spacetime has modulus at most 1/4, uniformly for
+k >= C(1+b). In fact for b>=1 a single fixed high frequency tau
+of the thermal plaquette price B_p=b(1-Re U_p) suffices at every
+cutoff: exp(-i tau B_p) differs only by a constant phase.
+
+Here is the uniform Fourier estimate. Re U_p reads one unit
+coordinate x of the quaternion of e, including a reversed edge.
+Resolve the true staple tilt (length h<=6b) into component u along
+this reading and transverse length v, so u^2+v^2=h^2. Put
+r=sqrt(1-x^2). From Haar disintegration and the S^2 angular
+integral its marginal density on [-1,1] is proportional to
+exp(u x) sinh(vr)/v (with r in place of sinh(vr)/v for v=0).
+It is log concave: r is concave in x, log sinh(vr) is increasing
+and concave in r>0, and the same statement holds for log r at v=0.
+It therefore rises and falls once and vanishes at the two endpoints.
+Its total variation is twice its maximum.
+
+The normalizing Haar integral of exp(h q_1) is >=c exp(h)/(1+h)^(3/2)
+from an angular cap of radius (1+h)^(-1/2). Using
+sinh(z)/z <= C exp(z)/(1+z) shows for h>=1 that the normalized
+density is at most
+
+ C h^(3/2) [r/(1+v r)] exp(-(h/2)(r-v/h)^2).
+
+Indeed h-ux-vr=(h/2)[(x-u/h)^2+(r-v/h)^2]. With y=sqrt(h) r
+and w=v/sqrt(h) the last bound is C h times
+y exp(-(y-w)^2/2)/(1+wy), uniformly bounded: for w>=1 use
+y/(1+wy)<=1; for w<=1 use y<=1+|y-w|. For h<=1 bounded density
+follows from comparison with Haar. Thus the density has total
+variation <=C(1+h). Integrating exp(i k x) against it by parts
+gives a modulus <=C(1+h)/|k|. This proves the uniform conditional
+phase estimate, on ordinary as well as unusual exteriors.
+
+Let p_0 be the first plaquette and put
+
+   U=w_(p_0),      W=product_(i=1)^n w_(p_i),
+   g_n=U+n^(-1/2)W - E[U+n^(-1/2)W].
+
+For an edge of p_0, the W term is fixed, and its conditional
+variance contribution from U is >=15/16. The same conditional
+variance is bounded above by the true one-tick heat loss and by
+D_c for the color containing this edge. This proves the first
+two lower bounds and the R_t lower bound by (1). The centered
+norm is <=1+1/sqrt(n). At most four one-link variances of size <=1
+come from U and at most 4n of size <=1/n from W. Hence S_1<=8.
+
+Choose one edge from each tail plaquette. At least n/K of those
+edges have one color. For each ordered distinct pair e,d among
+them, given the rest, their laws are independent, the two phases
+depend separately on e and d, and the other phases have modulus
+one. The squared mixed-difference moment, with its factor 1/4,
+is exactly n^(-1) times the product of the two conditional phase
+variances, averaged over the complement. It is >=(15/16)^2/n.
+Summing over at least (n/K)(n/K-1) ordered pairs proves (3) for
+n>=2K. In particular the large pair count persists after exact
+conditional integration in the interacting Wilson theory.
+
+The added term has centered cut norm <=1/sqrt(n). On a fixed
+physical torus with n comparable to a^(-3) this perturbation is
+o(sqrt(a)). Yet the two-moment lower bound divided by a tends to
+zero. The color refresh retains its uniform positive value. The
+example is about loss in an estimator and has no small excitation
+energy. Its phases are legitimate complex contractible observables;
+the physical Hilbert space includes their complex linear span.
+
+At each finite cutoff the example can moreover be approximated to
+arbitrary accuracy by g=M^l h for any prescribed finite l, however
+large, with a centered gauge-invariant, electric-center-neutral h.
+The Wilson transfer on this sector is self-adjoint and injective
+at b>0: the electric convolution has strictly positive Peter--Weyl
+multipliers and the magnetic and Perron multipliers are invertible
+at fixed cutoff. Thus the range of M^l is dense there. Each of the
+finitely many resampling experiments, including each mixed one, is
+continuous in cut L^2 by stationarity of its marginals. Choosing
+the approximation tolerance after fixing n,b,l preserves (3) with
+weaker absolute constants. This gives no uniform bound on the norm
+of the preparing h and does not yield a counterexample for a fixed,
+calibrated low-energy source.
+
+3. What suffices for the mass gap on a constructed continuum limit
+
+For a vacuum-subtracted source let g_s=exp(-sH/2)f. If a common
+m>0 bounds R_t(g_s)/(2a ||g_s||^2) below along cofinally late
+calibrated preparations for a total family, (1) and the secant
+argument in LateWilsonBlockInnovationAndThePhysicalHeatRatio.txt
+give continuum connected heat decay with exponent at least m.
+Equivalently one can use the full one-color variance R_1 at a cost
+of at most t in rate. Equations (1)--(3) remove the high-order-pair
+obstruction to that test. They give no lower bound on R_1(g_s)
+relative to a ||g_s||^2 for those low-energy Wilson sources; that
+is the physical inequality still required by this route.

@@ -1,0 +1,218 @@
+POSITIVE TRIAL VACUA: NONCIRCULAR GAP AND RESIDUAL CERTIFICATES
+2026-11-16. Tenth swarm round. Pure SU(2) Wilson fields only.
+Construction granted. Physical continuum mass gap UNPROVED.
+
+1. Setup and a certificate that does not assume the unknown vacuum
+Let K be the ACTUAL finite-volume positive semidefinite Wilson transfer,
+with strictly positive kernel, Haar-normalized Perron vacuum h and top
+eigenvalue lambda0. Work in the same gauge-invariant sector throughout;
+an additional center-sector restriction is allowed only if all displayed
+operators preserve it. Choose an explicit, strictly positive, continuous,
+gauge-invariant trial wavefunctional phi with integral phi^2=1. It adds
+no scalar, fermion, or other dynamical field to Yang--Mills theory.
+
+Define computable trial data
+ r(U)=(Kphi)(U)/phi(U), a=inf r>0, b=sup r,
+ nu(dU)=phi(U)^2dU, q=integral r dnu=<phi,Kphi>,
+ sigma^2=integral(r-q)^2dnu=||(K-q)phi||^2.                  (1)
+
+The trial row-normalized Markov kernel is
+
+ R_phi(U,dV)=K(U,V)phi(V)/[r(U)phi(U)] dV.                  (2)
+
+Its invariant probability is NOT generally nu. It is
+
+ mu_phi(dU)=r(U)phi(U)^2dU/q,
+ mu_phi(dU)R_phi(U,dV)=K(U,V)phi(U)phi(V)dUdV/q.             (3)
+
+Thus R_phi is reversible. Its Haar symmetric representative is
+ S_phi=M_(r^(-1/2)) K M_(r^(-1/2)),
+whose normalized top vector is sqrt(r)phi/sqrt(q) and whose top
+eigenvalue is1. It is positive semidefinite. Suppose a proved lower
+bound delta>0 is available for its Markov gap, in the SAME sector.
+Set Lambda=b(1-delta). Then
+
+ lambda1(K)<=Lambda, lambda0(K)>=q,
+ q>Lambda => gap(K/lambda0)>=1-Lambda/q.                    (4)
+
+Here lambda1 is the largest nonvacuum eigenvalue. Equation(4) is a
+noncircular a posteriori certificate: it requires no approximation
+to h as an input. The reference gap and the trial row data must,
+however, actually be proved. For lattice time step a_time and0<Lambda<q,
+the physical Hamiltonian gap obeys
+ m>=log(q/Lambda)/a_time.
+No choice of phi satisfying a useful uniform continuum certificate
+is established in this note.
+
+2. Spectral proof and actual vacuum estimates
+Collatz bounds follow directly from positivity:
+ a<=lambda0<=b. The Rayleigh principle strengthens the lower bound
+to q. For the second eigenvalue, put D=M_sqrt(r). Then K=D S_phi D.
+The nonzero spectra of D S_phi D and S_phi^(1/2)D^2 S_phi^(1/2)
+coincide, and the latter is at most b S_phi in quadratic-form order.
+Min--max proves lambda1(K)<=b(1-delta). We do NOT assert the false
+noncommuting Loewner inequality K<=b S_phi in the original coordinates.
+
+If q>Lambda, the same data also certify the actual vacuum:
+
+ 0<=lambda0-q<=sigma^2/(q-Lambda),
+ 1-|<h,phi>|^2<=sigma^2/(q-Lambda)^2.                        (5)
+
+For the first estimate, the spectral polynomial
+ (K-Lambda)(K-lambda0)
+is nonnegative: it vanishes on h, and both factors are nonpositive
+on every other eigenvector. Taking its expectation in phi gives
+sigma^2>=(lambda0-q)(q-Lambda). For the second, expand
+||(K-q)phi||^2 in the actual eigenbasis. Every nonvacuum contribution
+has |lambda_j-q|>=q-Lambda. The use of h here proves a conclusion;
+h is not an input to the certificate.
+
+The residual variance alone does not locate the vacuum or guarantee
+a gap. The separation q>Lambda is essential to(5). Nor does its L2
+angle bound imply a pointwise lower bound on h/phi.
+
+3. Exact ground-transform form and the residual potential
+For any smooth f, the actual form, with vacuum subtraction retained,
+is exactly
+
+ <phi f,(lambda0-K)phi f>
+ = (1/2)integral K(U,V)phi(U)phi(V)|f(U)-f(V)|^2 dUdV
+                      +integral(lambda0-r)|f|^2dnu.        (6)
+
+The first term is q times the Dirichlet form of R_phi in mu_phi.
+The second term has no fixed sign in general. The true zero mode
+in these variables is h/phi, not the constant1. Setting lambda0=q
+or deleting the potential would change both the form and its vacuum.
+
+The honest reference operator with vacuum phi is
+ H0=M_r-K>=0, H0 phi=0.
+Its form is precisely the first term of(6). In particular, if the
+reference Markov gap is delta, then
+
+ H0>=a delta Q_phi, Q_phi=I-|phi><phi|.                     (7)
+
+Indeed q Var_mu f=min_c integral r|f-c|^2dnu
+ >=a Var_nu f. This also records the change of measure between
+nu and mu; silently treating(2) as stationary in phi^2 is incorrect.
+
+The computable centered residual is r-q. Adding a scalar vacuum
+energy changes no comparison ratio, but does not make this function
+constant. Uniform row oscillation is a sufficient way to control it;
+it can be far too costly when many local terms contribute extensively.
+
+4. A relative-form certificate that can avoid global oscillation
+There is an alternative input that retains the residual rather than
+bounding it everywhere by its supremum. Suppose a proved g0>0 obeys
+ H0>=g0 Q_phi.
+For every nu-centered f, suppose the ONE-SIDED residual form satisfies
+
+ integral(r-q)|f|^2dnu
+ <=theta <phi f,H0 phi f>+b0||f||_nu^2,
+                 0<=theta<1, b0>=0.                       (8)
+
+If g=(1-theta)g0-b0>0, then
+
+ Q_phi(q-K)Q_phi>=g Q_phi,
+ lambda1(K)<=q-g,
+ gap(K/lambda0)>=g/q.                                      (9)
+
+The first inequality is(8) subtracted from the exact reference form.
+The second follows by min--max on the codimension-one subspace phi^perp.
+The third uses lambda0>=q. Since K is PSD, a nontrivial excited sector
+forces g<=q; g=q is the rank-one endpoint. This certificate is also
+noncircular: H0, phi, q and the residual form are all known from K,phi.
+For0<g<q the physical lower bound is
+ m>=-log(1-g/q)/a_time.
+Proving(8) through order-one effective coupling remains a substantive
+Yang--Mills obligation, not a restatement that it already holds.
+
+There is a controlled off-diagonal vacuum correction. Write
+ v=(q-r)phi, H_Q=Q_phi(q-K)Q_phi, s=lambda0-q>=0.
+The block form in phi plus phi^perp is [0,v^*;v,H_Q]. The actual
+ground equation gives
+
+ s=<v,(H_Q+s)^(-1)v>,
+ 0<=s<=[sqrt(g^2+4sigma^2)-g]/2,
+ 1-|<h,phi>|^2<=sigma^2/(g^2+sigma^2).                     (10)
+
+Here <h,phi>>0 by positivity. The proof uses
+||(H_Q+s)^(-1)||<=1/(g+s), not an invalid inverse-square ordering
+between noncommuting operators. The off-diagonal residual is retained
+exactly. It can lower the ground energy of q-K; it cannot lower its
+second eigenvalue below the certified Q_phi coercivity.
+
+Condition(8) is a multiplicative FORM defect on the mean-zero trial
+space, with an explicit additive remainder b0. It is not supplied by
+a small variance sigma^2, a stationary Fisher bound, or a pointwise
+row normalization. A large positive residual on a low-mass region can
+still be large on an L2-normalized test function supported there.
+
+5. Conductance comparison requires the right stationary laws
+For reference, the actual ground-state Markov kernel P_h has
+conductance K(U,V)h(U)h(V)/lambda0 and stationary law h^2 Haar.
+The trial reference has conductance in(3) and stationary mu_phi.
+If EXTRA proved pointwise bounds l<=h/phi<=u are available, then
+
+ gap(P_h)>=(a/lambda0)(l/u)^2 gap(R_phi)
+                         >=(a/b)(l/u)^2 gap(R_phi).         (11)
+
+Indeed the actual conductance is at least(q/lambda0)l^2 times the
+trial conductance, while h^2/mu_phi<=q u^2/a bounds the variance
+comparison. This is a valid sufficient comparison, but it requires
+the extra pointwise information. Neither(5) nor(10) permits those
+bounds to be inferred from an L2 angle. Certificate(4), or(8)--(9),
+avoids presupposing such a comparison with the unknown h.
+
+6. Exact test: a good trial energy and fast reference need not give a gap
+This strictly positive two-state kernel is an INFORMATION-ONLY test,
+not a Wilson counterexample. For0<kappa<=1/4 put t=kappa^2 and
+
+ K=[[1,t],[t,1-kappa]], phi=(1,t)/sqrt(1+t^2).               (12)
+
+K is PSD with strictly positive entries. Its exact row ratios are
+ r1=1+t^2, r2=2-kappa,
+ q=[1+(3-kappa)t^2]/(1+t^2),
+ sigma^2=t^2(1-kappa-t^2)^2/(1+t^2)^2.                     (13)
+
+The reference chain has off-diagonal probabilities
+ R12=t^2/(1+t^2), R21=1/(2-kappa),
+so its gap tends to1/2. The reference H0 is
+ [[t^2,-t],[-t,1]], with gap1+t^2. Nevertheless the actual normalized
+gap tends to zero:
+
+ lambda_+/-=[2-kappa +/- sqrt(kappa^2+4t^2)]/2,
+ gap(K/lambda_+)=sqrt(kappa^2+4t^2)/lambda_+ ~kappa.          (14)
+
+Thus sigma tends to zero and BOTH natural reference gaps stay bounded
+away from zero, while the true gap closes. The residual on the
+low-probability second state is of order1. The optimal relative-form
+theta with b0=0 tends to1; it is not a small perturbation in(8).
+The correct certificate(4) tracks the small scale: q-b(1-delta)
+equals[kappa+(4-kappa)t^2]/(1+t^2), of order kappa. It does not
+mistake the fast row-normalized reference for the physical dynamics.
+
+7. Status and verification
+The positive-trial approach yields actual, noncircular sufficient
+certificates, including exact stationary normalization, true vacuum
+subtraction, residual source bounds, and a relative-form alternative
+to global row oscillation. It does not prove that an explicit pure
+Wilson trial satisfies a useful volume/continuum-uniform certificate.
+The unknown infrared coercivity has not been replaced by an assumed
+fast trial chain or a claim that self-consistency alone creates mass.
+
+The companion diagnostics test exact transforms, both certificates,
+vacuum estimates, conductance comparison and the two-state failure
+mode on labeled finite positive kernels. They do not compute or
+certify the Wilson continuum spectrum. No prior artifact, Lean,
+remote job, commit or push is modified.
+
+Reproduce with python3 scripts/probe_yang_mills_trial_vacuum.py.
+All16 high-level cases pass: twelve finite positive-kernel tests of
+the transforms, spectral and relative-form certificates, true vacuum
+estimates, exact residual potential and conductance comparison; and
+four rare-state tests of the explicit failure mode and its correctly
+vanishing certified margin. Python compilation passes. Parent full
+analytical review: PASS. Independent interacting_transfer review of
+sections1--6: PASS. Not Lean formalized. Diagnostic and verification
+records are tmp/ym-trial-vacuum-comparison-diagnostic.json and
+tmp/ym-trial-vacuum-comparison-verification.json.

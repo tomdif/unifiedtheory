@@ -1,0 +1,8 @@
+import UnifiedTheory.Audit.WilsonCoarseFrameBounds
+
+#print axioms UnifiedTheory.Audit.WilsonCoarseFrameBounds.step_error
+#print axioms UnifiedTheory.Audit.WilsonCoarseFrameBounds.square_moves
+#print axioms UnifiedTheory.Audit.WilsonCoarseFrameBounds.shared_frame
+#print axioms UnifiedTheory.Audit.WilsonCoarseFrameBounds.partition_diff
+#print axioms UnifiedTheory.Audit.WilsonCoarseFrameBounds.bounded_average
+#print axioms UnifiedTheory.Audit.WilsonCoarseFrameBounds.nonzero_norm

@@ -1,0 +1,431 @@
+Complex coupling for the heat correlation of a calibrated Wilson source
+18 November 2026
+
+1. Positive marked partitions on the original time circle
+
+Take an actual matched periodic Wilson torus of circumference T=4r in
+fine steps and spatial side T>=5. Use the unnormalized homogeneous
+one-step transfer L and Z=Tr L^T. Fix a complete physical source F
+of the form F_0-tau_h F_0 inside the reference quarter, with both
+translates in the safe interior. Let B be its genuine r-step marked
+kernel, including its temporal transports, marks and calibration.
+When varying the bare coupling z, freeze the two source functions at
+their actual cutoff coefficients and vary the Wilson action uniformly.
+The two translates use the same frozen coefficients. Complex sources
+use the reflected conjugate mark B^sharp(z)=B(conjugate z)^*.
+
+For an integer k with 0<k<=r put u=2r-k, l=k, and define
+
+   J=Tr[L^u B L^l B^sharp],      W=Tr[(B B^sharp)^2],
+   X=J^2/(W Z).                                                     (1)
+
+All raw traces in (1) are entire finite lattice integrals by boundedness
+of the action and the fixed cutoff marks. Use meromorphic continuation
+at simultaneous zeros. If B vanishes identically, its source heat is
+zero and the ratio is unnecessary. On the positive real axis J/Z is
+exactly the translated, reflected source Gram at time a k, and the
+original separated four-source receipt is W/Z<=D_F^4. These are the
+same quarter placements as ThreeCoverThermalCurvatureAndSourceDifference-
+Bands.txt, equations (1)-(2a). In particular
+
+                  0<=J/Z<=D_F^2 sqrt(X).                           (2)
+
+At a real point with W=0, B vanishes and the heat is zero. The real
+quantity X is in [0,1] wherever initially defined: apply Schatten
+Holder with exponents T/u,4,T/l,4 in (1). For even k the positive
+weights of the pencil J^2+jWZ, j>0, even have representations by
+real squared boundary kernels and ordinary Wilson integrations:
+
+   J=||L^(u/2) B L^(l/2)||_HS^2,     W=||B B^*||_HS^2.
+
+Reflection integrates each marked half before squaring its kernel.
+There is no assertion that a signed source word evaluates positively
+on individual complete paths. Even k approximate every fixed time.
+Both terms of the pencil contain two copies' worth of T Wilson
+steps. Under tensoring by ANY decoupled unmarked transfer L_s,
+B becomes B tensor L_s^r, and J,W,Z each acquire exactly the factor
+Tr L_s^T. Thus (1), as a meromorphic function, loses this spectator
+factor identically, including its zeros. This applies to the local
+three-form spectator of the Wilson cube example.
+
+2. Removing an arbitrarily small source norm at the strong anchor
+
+At real coupling b>0 take a unit Perron vector and write Q for its
+excited complement. In this basis B_00=0. Indeed a time translate of
+the same inserted kernel within the r-step quarter only redistributes
+empty steps between its ends, leaving its Perron-to-Perron matrix
+element unchanged. The difference therefore vanishes exactly. This
+works at every b, also if calibration makes other entries very small.
+
+Every contributing pair in J has an excited row or an excited column,
+and its weight is nonnegative. Bound the corresponding row part by
+Holder applied to (Q L^u) B L^l B^*, again with T/u,4,T/l,4. The
+column part uses Q L^l instead. With p=Tr(Q L^T)/Z this proves
+
+          J/sqrt(W Z) <= p^(u/T)+p^(l/T).                         (3)
+
+No lower bound for W and no change of time or spatial period enters.
+The n=4 strong-coupling seed in OnePhysicalCubePairAndTheWilsonMassGap
+gives p<=exp(-cT) uniformly on a fixed interval of real couplings
+inside (1/4000,1/2000) and on all matched T>=8. Thus X<=4 exp(-2ck)
+there. At zero, on each fixed volume, p=O_T(b^(4T)): the first
+nonconstant gauge-invariant kinetic spin network has at least four
+fundamental units, and the transfer min-max and tail estimates apply
+as in (1a) of ComplexCouplingContinuationOfTheWilsonCubeProbability.
+Equation (3) shows that the meromorphic ratio has a removable zero
+at the origin of order at least 8k (or is identically zero). The
+constant in this last asymptotic need not be uniform in the lattice
+or the source. No domain-wide bound on any raw complex partition
+is asserted.
+
+3. A local sufficient Fisher exclusion and the physical exponent
+
+Here is the missing dynamical hypothesis. For each fixed original
+source difference, at all required meshes, periods and translations,
+suppose X omits the three fixed values -1,-2,-3 on |Im z|<d, with
+the same d>0 for a dense source core. Equivalently the corresponding
+three marked pencils have no zero there after exact common local
+factors are cancelled. This statement concerns the calibrated mark
+itself. It makes no assumption about unmarked finite-volume traces
+at the physical coupling.
+
+Set m=(X+1)/(2(X+2)). It omits 0,1,infinity and m(0)=1/4.
+Lifting to the unit disk cover U of the thrice-punctured sphere gives
+m=U(g), g(0)=0, |g|<1. At zero the covering is locally invertible,
+so ord_0 g>=8k. Schwarz's lemma with multiplicity on the full strip
+via phi(z)=tanh(pi z/(4d)) gives for b>0
+
+          |g(b)|<=phi(b)^(8k)<=exp[-16k exp(-pi b/(2d))].         (4)
+
+There is a universal C with X(b)<=C |g(b)| on the positive real
+axis. In fact as X ranges in [0,1], m ranges in [1/4,1/3], and
+the physical lift follows one fixed inverse branch along this real
+interval. The ratio X/|g| has a finite positive limit at X=0 by
+the nonzero derivatives, and is continuous elsewhere on the compact
+interval. Combining with (2) yields the physical regulator estimate
+
+          J/Z <= sqrt(C) D_F^2 exp[-8k exp(-pi b/(2d))].          (5)
+
+Conversely, a single physical readout X(b)>0 bounds the possible
+width for this particular source. Evaluate y=|g(b)| from that readout
+by the fixed inverse along [1/4,1/3]. The first inequality of (4)
+gives d<=pi b/[4 atanh(y^(1/(8k)))]. Any wider full strip therefore
+contains a reduced zero for at least one of the three positive priors.
+
+For M a positive finite ordered upper limsup of a exp(pi b/(2d)),
+the admitted mesh-then-period source convergence at k a->t gives the
+same exponential bound with rate 8/M for every such fixed difference.
+The spectral theorem eliminates its positive energy below 8/M. Since
+the source is (1-exp(-h H))psi in the reconstructed theory, that
+factor is strictly positive at every E>0. Density of the original
+core eliminates the same interval in the full physical Hilbert
+space, allowing any zero-energy sector. If M=0, all positive
+finite-energy support would disappear. If only a common short neck
+connects the fixed strong anchor to the strip tail, lift via the
+inverse near m=1/4 on the anchor and use (3) and slit harmonic
+measure. This retains a positive, domain-dependent numerator in
+the physical rate for finite M, in place of the explicit 8.
+
+The verified finite-volume statements are (1)-(3) and the origin
+order. The exclusion used in (4) is unproved for the physical Wilson
+sources. Bounding individual raw complex partition magnitudes or
+continuing an unmarked spectator-sensitive cube ratio does not verify
+it.
+
+4. A two-prior variant that still cancels every decoupled spectator
+
+Let D=WZ. In the two pencils D+J^2 and D+2J^2, at each point discard
+the common squared factor of order 2 floor(v/2), where
+v=min(ord D,2 ord J). Suppose both pencils are zero-free after this
+local cancellation. This condition is invariant under the spectator
+above, since tensoring adds 2 ord Z_s to v. Nor is it automatically
+violated at zero: if B has first nonzero kernel coefficient at order
+h there, W has order 4h with positive coefficient ||B_h B_h^*||_HS^2,
+and ord J>=2h+4k by (3). Thus v=4h at the anchor.
+
+The two-prior hypothesis implies v is everywhere even and X omits
+-1 and -1/2. The function X/(1+X) is holomorphic (value 1 at a pole
+of X). All its zeros have even order: at a zero of X the order is
+2 ord J-ord D, with v=ord D. On the simply connected channel take
+its holomorphic square root f. It omits i and -i, and at zero has
+order at least 4k. Its disk lift based at f=0 obeys (4) with 8k
+in the exponent in place of 16k. On the real axis f stays in the
+compact interval [-1/sqrt(2),1/sqrt(2)] and sqrt(X)<=sqrt(2)|f|.
+The same local-inverse bound therefore gives (5), up to a universal
+prefactor. An odd-order common cancellation away from zero can
+invalidate this two-prior hypothesis even where the three fully
+reduced exclusions hold.
+
+5. Actual Wilson zeros can approach an unchanged physical source
+
+There is an obstruction to demanding this exclusion for all local
+representatives of a physical vector. On a fixed matched torus with
+a sufficiently long quarter, fix ANY real coupling b_0>0 and 0<k<r.
+There are local real source differences with exactly the same marked
+quarter kernel at b_0 for which the reduced pencils have nonreal
+zeros arbitrarily close to b_0. This concerns genuine Wilson links.
+
+First choose a real nonconstant spatial plaquette function g with
+multiplication operator G, and positive integer buffers a>b>=2 with
+a+b+h=r and h>=1. The two placements of g give the time difference
+
+        A_0=L^a (L^h G-G L^h) L^b.
+
+Its reflected source has kernel C=A_0^* at b_0 (a reversed difference
+is an allowed signed forward difference). W(C)=W(A_0) and
+J(A_0)>J(C) at b_0. Indeed in an eigenbasis of L, for each unordered
+pair with lambda_i>lambda_j, their contribution to the difference is
+
+ (lambda_i^u lambda_j^l-lambda_j^u lambda_i^l)
+ (lambda_i^(2a) lambda_j^(2b)-lambda_j^(2a) lambda_i^(2b))
+ (lambda_i^h-lambda_j^h)^2 |G_ij|^2 .
+
+This is positive whenever G_ij is nonzero. The actual gauge-invariant
+Wilson transfer is injective at b_0>0 (its convolution multipliers are
+strictly positive and its spatial factors bounded below). Its Perron
+vector is strictly positive. Multiplication by the nonconstant g sends
+that vector outside its span, supplying a strict pair. All terms are
+summable by the positive-time buffers. Thus X(A_0) differs from X(C).
+
+A private score gives a physically null direction with a chosen
+coupling derivative. Choose a link e outside the support of g whose
+entire star is inside the quarter, also after translating the mark.
+Write s_e for the sum of its six incident prices, H for its staple
+norm, and mu,v for the conditional mean and variance of s_e given
+all other links in the real b_0 Wilson law. These are local gauge-
+invariant data. For delta>0 use the bounded fixed observable
+
+        R=g 1_{H>=delta} (mu-s_e)/v,
+
+set to zero off the indicated event. On H>=delta compactness and
+the strictly positive conditional SU(2) density bound v away from
+zero. Integrating e at b_0 gives exactly zero at each exterior. At
+z=b_0 its conditional-mean derivative is g 1_{H>=delta}, since the
+tilt derivative is minus covariance with s_e. Equivalently take the
+derivative of the UNNORMALIZED integral: the original zero kills
+every exterior-action term and leaves the same mark times its normalizer.
+Use this R at the same two placements and with the same coefficients
+as in A_0. Its r-step kernel K_R(b_0)=0, and K_R'(b_0)=A_delta is
+the kernel of that time difference decorated by 1_{H>=delta} in each
+placement. As delta decreases to zero, A_delta tends to A_0 in
+Hilbert-Schmidt norm. The staple length vanishes on a product-Haar
+null set: its squared length is real analytic and is positive at
+the identity. Bounded convergence of the finite path integrals and
+their squared boundary kernels suffices. Fix delta small enough that
+X(A_delta) still differs from X(C).
+
+Add the frozen residual difference divided by epsilon to the physical
+source C. Its b_0 quarter kernel remains EXACTLY C. At z=b_0+epsilon w
+its kernel tends on compact w-sets to C+w A_delta as epsilon tends
+to zero, by Taylor's theorem for the finite path integral in HS norm.
+Its reflected holomorphic kernel tends to C^*+w A_delta^*. The other
+Wilson transfers tend to L(b_0). Thus the numerator and denominator
+of (1) converge separately to polynomials of degree at most four in
+w, with ratio X_0(w). This rational function has different values
+X(C) and X(A_delta) at zero and infinity. Every fixed negative odds
+-j is therefore attained at a finite point w_j. On the real w-axis
+the ratio is in [0,1] by Holder (also at removable points), so w_j is
+nonreal. Surround it by a small circle avoiding all limiting numerator
+and denominator zeros on the circle and containing no pole of the
+reduced X_0. There X+ j converges uniformly to X_0+j. The latter has
+positive winding about zero; the argument principle forces a genuine
+zero of X+j inside even if the limiting raw polynomials shared zeros.
+This locates a reduced marked zero within O_j(epsilon) of b_0, for
+each of any fixed finite list of positive priors and small enough
+epsilon. At b_0 the original source heat AND its four-copy receipt
+remain unchanged for all epsilon. A claim about the particular
+frozen calibrated source functions requires information beyond the
+physical OS equivalence class; the example does not alter those
+prescribed functions.
+
+6. Fixing a representative with a physical Wilson bridge
+
+Write K_s(z;x,y) for the kernel of s empty Wilson steps on full
+spatial cut slices. For b_0 real it is smooth and strictly positive
+everywhere on the compact pair of slices. Place the original complete
+mark in an inner slab of m>=1 steps and denote its actual b_0 kernel
+by A. Use the endpoint observable A(x,y)/K_m(b_0;x,y) and the new
+holomorphic inner kernel
+
+   A(z;x,y) = A(x,y) K_m(z;x,y)/K_m(b_0;x,y).                    (6)
+
+The ratio defining the observable is the true conditional mean of
+the original mark given both walls. It is gauge invariant and bounded
+by the original supremum for bounded marks. Translate the same new
+inner kernel to both allowed placements. This preserves the physical
+quarter difference L^a[L^h,A]L^b exactly, while its Perron diagonal
+vanishes at all real couplings by the commutator. Every private score
+residual in section 5 disappears if its full star is inside this inner
+slab. An independent spectator with positive bridges cancels pointwise
+from the endpoint observable, then supplies its ordinary empty steps
+at every z. With a constrained spectator the same prescription is
+obtained by extending the quotient as independent of the spectator
+on its zero-weight boundary pairs.
+
+Equality of physical *differences* can leave a commuting component in
+A even if a specific inner geometry is fixed. To remove it, one may
+first use A_off=A-sum_alpha P_alpha A P_alpha, where P_alpha are the
+energy eigenspace projections at b_0. The pinching converges in HS
+norm. Equality of the quarter kernels is equivalent to equality of
+A_off: positive powers of the injective transfer have dense range,
+and commuting with L^h means preserving every L eigenspace. This
+replacement leaves the original difference intact. Pinching also
+respects A tensor L_spectator^m since its nonzero spectator matrix
+elements have the same positive eigenvalue at both ends. A_off
+need only be HS; dividing by the finite-regulator positive minimum
+of K_m(b_0) gives an L^2 endpoint mark, sufficient for the traces.
+
+These endpoints are entire spatial slices, even if the original
+insertion was local. An alternative that retains microscopic spatial
+locality is to condition the original mark on the boundary links of
+a finite space-time block containing its support, then use that fixed
+conditional mean. The plaquette Markov property preserves its b_0
+integrals against anything outside the block, and kills an interior
+private score at each boundary configuration. This version is canonical
+for equality on the chosen full block boundary; equality after the
+remaining spatial variables have been integrated is weaker.
+
+7. Source-uniform zero exclusion on each finite regulator
+
+There is an extension determined by the physical quarter kernel alone,
+with a zero-free neighborhood independent of its size or effective rank.
+For a given possibly complex quarter kernel B_0 at b_0, use (6) on
+the full r steps to get D_z, then take the following centered source on
+two independent original copies, with empty transfer L_2=L tensor L:
+
+        B_2(z)=D_z tensor L_z^r - L_z^r tensor D_z.               (7)
+
+Its Perron diagonal vanishes at every positive real b whatever D_b is.
+At b_0, direct expansion of its two-copy heat gives
+
+   J_2/Z^2 = 2 [J/Z - |Tr(L^(3r)B_0)/Z|^2].
+
+In particular this equals twice the original translated heat for any
+time difference, and otherwise twice its connected heat. Schatten's
+triangle inequality and ||L^r||_4^4=Z show W_2/Z^2<=16 W/Z. The
+original heat and its calibrated bound are thus recovered at b_0.
+Decoupled spectators still cancel from the normalized ratio exactly.
+The excited thermal probability entering (3) on the two-copy model
+is 1-(1-p)^2<=2p. Both the strong anchor and the 8k order survive.
+
+Crucially B_2(z) equals the pointwise product of B_2(b) with the TWO-
+COPY empty r-step bridge ratio from b to z, for EVERY real b on the
+continuation, even if b differs from the original b_0. This follows
+by cancellation in (6) separately on each tensor factor of (7).
+The two-copy kernel at any real b is nonzero provided it is nonzero
+at b_0, since the multiplying kernel is everywhere strictly positive.
+If it vanishes at b_0 the connected physical heat is zero already.
+
+At a fixed finite regulator and fixed compact real interval I there
+is an eta>0 such that for ALL these centered source kernels and
+1<=k<=r the raw pencils J_2^2+j W_2 Z^2 have no zeros at distance
+<eta from I, for every j>=1. Here eta need not be independent of the
+regulator or I. To see the source uniformity, work with the fixed
+two-copy compact spatial slice and let H_s(z;b) be its s-step empty
+bridge ratio. As z approaches b in I, H_s(z;b)-1 converges uniformly
+to zero in every fixed C^v norm on the pair of slices. Indeed Wilson
+weights are smooth in the boundary links and entire in z; the real
+empty kernel has a positive minimum uniformly on I at this regulator.
+
+Pointwise multiplication of integral kernels by a smooth function h
+of their two arguments has norm at most C||h||_(C^v) on every
+Schatten class 1<=p<=infinity, for some finite v depending on the
+dimension. In a finite smooth atlas use product cutoffs and extend
+the supported chart functions to periodic rectangles. Sufficiently
+many integrations by parts give an absolutely summable double Fourier
+series bounded in sum by C||h||_(C^v). Each separated Fourier term
+acts by bounded multiplication on the two sides of an operator, with
+the same norm bound on every Schatten class. Extra cutoffs equal to
+one on the chart supports extend these multipliers to the whole slice.
+Summing finitely many charts proves the assertion. Restriction to the
+gauge-invariant kernels preserves the quoted bounds.
+
+Choose eta so all required H_s(z;b)-1 have multiplier norm <=1/100,
+including the conjugate-reflected kernels; only finitely many s occur.
+Thus B_2(z) differs from B_2(b) by <=1/100 of its OWN S4 norm and the
+empty propagation factors have the corresponding relative bound in
+their OWN Schatten T/s norm. Put v=(1+1/100)^4-1<0.05 and use the
+same four-factor Holder estimates as in section 2. At a point within
+eta of b, J_2,W_2 and Z_2=Z^2 change by at most v times, respectively,
+sqrt(W_2(b) Z_2(b)), W_2(b), and Z_2(b). For the unmarked partition
+use its four equal r-step factors. The resulting change of a pencil
+is <=(1+j)(2v+v^2) W_2(b) Z_2(b), strictly less than its positive
+real value for j>=1. This proves the stated nonvanishing, without
+an infimum over calibrated source norms, a finite spin cutoff, or
+an input spectral gap. If I extends to negative b, the empty transfer
+is still self-adjoint, T is divisible by four, and ||L^s||_(T/s)
+equals (Tr L^T)^(s/T). The spectral sum J is real, hence its square
+is nonnegative. These facts suffice for the same pencil estimate.
+Extending this finite-regulator neighborhood to
+the width and length required in section 3 remains open.
+
+The multiplier-smallness proof itself already loses spatial volume
+at the real origin. For a single empty slab let V=N^3 and M(x) be the
+sum of Re Tr(U_p)/2 over the 3V spatial plaquettes on slice x. Under
+the zero-coupling bridge the remaining links are independent Haar, so
+
+   E_0[S_s | x,y] = 6sV-[M(x)+M(y)]/2 .
+
+Indeed the endpoint magnetic faces have half weights and every other
+plaquette has a free Haar link appearing once. Changing one free link
+changes S_s by at most 12, and there are O(sV) such links. Applying
+the bounded-differences exponential estimate (successive conditional
+Hoeffding bounds) to these independent coordinates and Jensen gives,
+uniformly in the endpoints, for real c>0,
+
+ log K_s(c/V;x,y) = -(c/V) E_0[S_s | x,y] + O(c^2 s/V).
+
+On an even grid take x=y=I, or x=y equal to the central spatial field
+U_i(t)=(-1)^(sum_(j<i)t_j) I. These two endpoint choices have every
+spatial plaquette respectively +I or -I. The ratio of their kernels
+tends to exp(6c) for fixed c and s<=N. Since K_s(0)=1, even after any
+scalar pressure adjustment the supremum error of that bridge ratio
+from 1 is at least tanh(3c)-o(1). The Schur norm dominates the
+supremum for continuous kernels: test rank-one functions supported
+in small neighborhoods of the two relevant endpoint arguments and
+take their matching rank-one matrix element. Thus this small-multiplier
+certificate cannot traverse even a uniform initial interval by one
+step. The example identifies endpoint magnetic weights as a source
+of the loss. It does not put a zero of a centered pencil at c/V.
+
+For one fine step a further loss survives arbitrary separate endpoint
+factors. Use the same two central slices I,Z on even N>=6. Their
+endpoint-gauge-invariant four-point ratio is
+
+   K_1(I,I)K_1(Z,Z) / [K_1(I,Z)K_1(Z,I)]
+           = [Z_spin(all+)/Z_spin(frustrated)]^2.
+
+Indeed all spatial half-actions and scalar shifts cancel. The remaining
+temporal links are independent Haar quaternions v_x integrated with
+weight exp[delta sum_(edges xy) sigma_xy (v_x dot v_y)], where
+sigma is the product of the two endpoint signs on that edge. Equal
+central endpoints give sigma=1; unequal ones give the sign field
+whose product is -1 on every elementary spatial square.
+
+The log ratio equals (3/16) V delta^4+O(V |delta|^5), uniformly on
+a sufficiently small fixed disk. To verify the remainder, expand each
+edge as 1+[exp(delta sigma_xy v_x dot v_y)-1]; each activity on a
+vertex-connected set of j edges is at most (exp(|delta|)-1)^j and
+disjoint vertex components factor. The line graph has bounded degree.
+There are at most C^j connected j-edge sets through any fixed edge by
+a depth-first spanning-tree walk. For |delta| sufficiently small the
+sum of activities times exp(j) over polymers touching a fixed vertex
+is below 1/2, so the hard-core polymer convergence criterion with size
+j bounds |log Z_spin| by C V throughout that disk. Cauchy's estimate
+on a smaller disk gives the stated extensive Taylor remainder.
+For the coefficient, invariance under v_x -> -v_x requires the edges
+with odd multiplicity in a nonzero moment to have even vertex degrees.
+Through degree four the only sign-sensitive possibility is one
+elementary square with its four edges once each. All proper submoments
+of this square vanish, so its connected coefficient is exactly its
+moment, Tr[(I_4/4)^4]=1/64. There are 3V such squares, each contributes
+twice that coefficient to the log difference between the two signs,
+and the displayed four-point ratio takes that difference twice.
+
+At delta=c V^(-1/4) the ratio tends to exp(3c^4/16). If all four
+bridge entries after multiplication by arbitrary endpoint factors
+a(x)b(y) were within epsilon<1 of 1, the unchanged ratio could be at
+most [(1+epsilon)/(1-epsilon)]^2 in modulus. Thus the supremum error
+has lower limit >=tanh(3c^4/64). This last obstruction concerns a
+single fine step and does not extend by itself to macroscopic step
+counts after reweighting the endpoints.

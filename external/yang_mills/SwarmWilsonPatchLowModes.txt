@@ -1,0 +1,303 @@
+ACTUAL WILSON PATCH LOW MODES AND THE UNWEIGHTED BOUNDARY LOSS
+2026-11-16. Twelfth swarm round. Continuum mass gap UNPROVED.
+
+1. Result for the CURRENT product-kinetic patch
+Use precisely the conditional patch in SwarmWilsonFiniteSizeGap.txt:
+three spatial link orientations at every base point of a side-L
+four-dimensional cube, with every exterior collar link fixed. The
+conditional law retains all spatial plaquettes and temporal bilinear
+bonds from the original product-kinetic representative. Let nu_L(beta)
+be the infimum over collars of the gap of the single-link heatbath sum.
+This is an auxiliary conditional gap, not the physical Hamiltonian.
+
+For each fixed L>=3, a genuinely gauge-invariant observable proves
+
+ limsup_(beta->infinity) nu_L(beta)<=B_L,
+ B_L=L(L+2)/[18 sum_(j=1)^L(s_L+lambda_j)^(-2)],
+ s_L=4sin^2(pi/L)(5/3-1/L),
+ lambda_j=4sin^2(pi j/[2(L+1)]).                            (1)
+
+For L>=14, B_L<=166(1+2/L)/L^2, strictly below14/L-2/L^2.
+For2<=L<=13 an exact gauge-invariant boundary-plaquette witness gives
+nu_L<=1<14/L-2/L^2. Therefore every FIXED patch size eventually fails
+the current sufficient condition
+ nu_L>kappa(beta)(14/L-2/L^2), kappa(beta)->1.
+This says the stated sufficient criterion fails, not that Yang--Mills
+is gapless.
+
+The actual Rayleigh witness has a quantitative remainder, with a
+universal finite constant C and sufficiently large beta:
+
+ |Q_(L,beta)-R_L|
+ <=C L^21(log beta)^(7/2)/sqrt(beta)+C beta^(-50),
+                    3<=L<=beta^(1/50), R_L<=B_L.           (2)
+
+Thus the same criterion fails throughout2<=L<=beta^(1/50) eventually.
+Any successful size choice for THIS unweighted criterion must escape
+that window. The constant and the eventual beta threshold are not
+claimed numerically practical. Larger growing patches and different
+weighted boundary comparisons are not excluded.
+
+2. Flat collar: unique minimum without gauge reduction
+Fix all exterior variables to I. At each spatial time slice the free
+links have spatial bases in C_L={0,...,L-1}^3. Let H_sp be the curl
+Gram matrix on these3L^3 links, including every touching boundary face.
+Let L_t be the L-by-L tridiagonal matrix with diagonal2 and off-diagonal
+-1. Temporal bonds to the two fixed exterior slices are both retained.
+
+The complete action has a UNIQUE zero: temporal bonds alone force every
+free time chain to equal its exterior value I. Its Hessian at I is
+
+ H=H_sp tensor I_t+I_sp tensor L_t,
+ H_ee=4+2=6, H>=lambda_1 I>0.                              (3)
+
+There are no tree-gauge zero modes to quotient in this temporal-gauge
+patch. The spatial matrix H_sp can have gradient zero modes, but the
+Dirichlet temporal matrix removes them. No gauge orbit volume, determinant
+or chart multiplicity is discarded.
+
+This is different from a full4D Wilson block with temporal link variables.
+It is the exact product-kinetic conditional law used by the current
+finite-size criterion. The physical gauge-invariant sector remains the
+same as in that criterion; no claim about a separately gauge-averaged
+conditional kernel is substituted.
+
+3. A Gauss-invariant test retaining time correlations
+On the full integer line set w(j)=sin^2(pi(j+1)/L) for0<=j<=L-2,
+zero otherwise. On spatial faces set f_12(x)=product_(a=1)^3 w(x_a),
+with all other components zero, and ell=d_sp^* f. This cochain is
+compactly supported in the free spatial links and divergence free on
+the FULL zero-extended lattice. All zero-extension boundary terms are
+retained.
+
+At each time t choose positive spatial paths from the root0 to the
+face bases. With their transporters W_(p,t), define
+
+ F_L(U)=sum_(t=0)^(L-1)
+       |sum_p f_p Im(W_(p,t) U_(p,t) W_(p,t)^(-1))|^2.     (4)
+
+Each squared norm is invariant even under independent vertex gauge
+transformations at that time, so the sum is a genuine Gauss-invariant
+observable. It is center neutral. No color vectors at different times
+are added without transport. All three colors fluctuate, and every
+one of the3L^4 original link updates is counted in its Dirichlet form.
+
+At U=exp(xi/sqrt(beta)),
+ beta F_L -> G(xi)=sum_t |sum_e ell_e xi_(e,t)|^2.
+The actual rescaled law tends to the three-color Gaussian with
+covariance H^(-1). This is a finite-dimensional Laplace consequence
+of the unique minimum(3), not an identification of the full spectrum.
+
+Put c_j=ell^T(H_sp+lambda_j I)^(-1)ell. Time diagonalization gives
+ Var(G)=6 sum_j c_j^2.
+The normalized actual one-link resampling pair tends to the Gaussian
+heatbath pair, whose cross covariance is H^(-1)-E_ee/6 per color.
+Consequently the ACTUAL Wilson Rayleigh quotient tends to
+
+ R_L=[(||ell||^2/3)sum_j c_j
+                -(L/36)sum_e ell_e^4]/sum_j c_j^2.         (5)
+
+Both the conditional normalizer and all updated links are included.
+The pair convergence is justified quantitatively in section5.
+
+4. Exact profile and the strict comparison with the boundary loss
+The one-dimensional zero-extension identities are
+ N0=sum w^2=3L/8,
+ m1=<w,Delta w>/N0=4sin^2(pi/L)/3,
+ m2=||Delta w||^2/N0=16sin^4(pi/L)(L-1)/(3L).
+Discrete Hodge and tensor identities give
+ ||ell||^2=2m1 N0^3=(9/64)L^3sin^2(pi/L),
+ ell^T H_sp ell/||ell||^2=m2/m1+2m1=s_L.                  (6)
+
+Spectral Jensen and positivity yield
+ c_j>=||ell||^2/(s_L+lambda_j),
+ c_j<=||ell||^2/lambda_j,
+ sum_j lambda_j^(-1)=L(L+2)/6.
+Insert these bounds in(5), dropping only its negative last numerator
+term, to prove(1).
+
+For L>=14, use s_L<=(20/3)pi^2/L^2 and
+lambda_j<=pi^2 j^2/L^2. The first five denominator terms give
+ B_L<=C5(1+2/L)/L^2,
+ C5=pi^4/[18 sum_(j=1)^5(j^2+20/3)^(-2)]<166.              (7)
+The last strict inequality follows by replacing pi by22/7 and exact
+rational arithmetic; the resulting rational is
+365558701082773299200/2213458633389939201<166.
+Moreover
+ 14/L-2/L^2-166(1+2/L)/L^2
+                 >=(30/7)/L^2, L>=14.                    (8)
+Indeed multiplying by L^2 gives14L-168-332/L, increasing in L,
+and equal to30/7 at14.
+
+For L<=13 choose a spatial boundary plaquette with exactly ONE free
+link and three collar links. Its real trace is a full gauge-invariant
+observable and, on the conditional fiber, depends on only that link.
+Its heatbath quotient is at most1 at every beta and every collar.
+The threshold14/L-2/L^2 is greater than1 for2<=L<=13.
+
+The actual kappa(beta) of the finite-size criterion equals
+beta/sqrt(beta^2+4) once beta is large, so1-kappa<=2/beta^2.
+Equations(2),(8) therefore prove the growing-window failure stated
+in section1. For the finitely many small sizes, kappa times the
+threshold is already greater than1 for beta>=6.
+
+5. Quantitative actual-law and resampling-pair remainder
+Here are details ensuring that the Gaussian witness is not promoted
+to a nonlinear theorem without an error. Constants C,c below are
+absolute and may change between inequalities. Write A_e for principal
+logarithms and xi=sqrt(beta)A, with D=9L^4 real coordinates.
+
+Temporal bonds alone give a GLOBAL action bound. Along each time chain,
+the scalar distances a_t=d_S3(I,U_t) have zero exterior endpoints and
+|a_t-a_(t-1)|<=d_S3(U_t,U_(t-1)). Since1-cos(theta)>=2theta^2/pi^2,
+
+ S(U)>=(2/pi^2)lambda_1 sum_e |A_e|^2
+                              >=c L^(-2)||A||^2.           (9)
+
+Restricting every link angle to beta^(-1/2) gives the normalizer lower
+bound Z>=exp[-(D/2)log beta-C D]. Each variable occurs in six interactions,
+all words have length at most4, and the local action Taylor bound is
+
+ |beta S(exp(xi/sqrt(beta)))-(1/2)xi^T H xi|
+                              <=C||xi||^3/sqrt(beta).      (10)
+
+The constant has no hidden L factor: sum over face-word third derivatives
+is bounded by a fixed incidence constant times sum_e|xi_e|^3.
+The product Haar logarithmic Jacobian costs at most C||xi||^2/beta
+on a small principal-angle ball.
+
+Choose r=K L^3 sqrt(log beta), with a sufficiently large fixed K.
+Equations(9) and the normalizer bound make the actual probability of
+||xi||>r smaller than beta^(-200), uniformly in the stated window.
+The Gaussian has covariance norm<=C L^2 and dimension9L^4; its norm
+tail has the same bound after increasing K. Inside the ball the
+normalized density ratio is1+O(r^3/sqrt(beta)). This tends to1
+uniformly for L<=beta^(1/50).
+
+The same statement holds for every normalized one-link resampling pair.
+Near I the four spatial and two temporal staples have resultant near6.
+Its conditional tangent covariance is I/6 and its mean is
+ xi_e-(Hxi)_e/6. The joint Gaussian is obtained by adjoining independent
+three-color noise through a linear map of uniformly bounded norm and
+inverse norm, so its least precision is at least c/L^2. The single-link
+tilted-Haar normalizer and Taylor remainder are uniform while the
+resultant w is bounded below by5. Explicitly,
+ z(beta w)=sqrt(2/pi) exp(beta w)(beta w)^(-3/2)
+                                      [1+O(beta^(-1))],
+uniformly for5<=w<=6. Its logarithm cancels the conditional peak
+beta w and retains the Gaussian normalization and the small prefactor
+variation. A pair outside the joint radius-r ball
+requires either an old field outside a fixed fraction of that ball,
+or a conditional deviation of angle at least c r/sqrt(beta); the latter
+has probability at most C beta^(3/2)exp(-c r^2). These bounds prove
+the claimed normalized pair ratio and tails, uniformly over all links.
+
+The rooted words in(4) have length at most C L. Summing their second
+derivatives over at most L^3 faces per slice gives
+ |sqrt(beta) X_t-ell xi_t|<=C L^5||xi_t||^2/sqrt(beta),
+where X_t is the color vector inside its squared norm. Since
+ cL<=||ell||^2<=CL, putting g=beta F_L yields, on the ball,
+
+ |g|+|G|<=C L r^2,
+ |g-G|<=C L^(11/2)r^3/sqrt(beta),
+ |g^2-G^2|<=C L^(13/2)r^5/sqrt(beta).                      (11)
+
+The quadratic remainder is absorbed here because
+L^(9/2)r/sqrt(beta)->0 uniformly in the stated window.
+The density error dominates the last expression, since r^2>=cL^6.
+Thus the variance error is at most
+ C L^2 r^7/sqrt(beta)+C beta^(-100).
+The same per-pair numerator error, summed over ALL3L^4 updates, is
+at most C L^6 r^7/sqrt(beta)+C beta^(-100).
+There is no small-denominator omission: (6) and the j1 contribution
+give Var(G)>=c L^6. The relative denominator error is therefore
+O(L^17(log beta)^(7/2)/sqrt(beta)), tending to zero uniformly.
+
+Globally F_L<=L^7. This polynomial bound and the chosen tails pay the
+factors beta^2 in squared observables and the number of updates; Gaussian
+polynomial tails are controlled similarly. Dividing the two error
+estimates by Var(G), retaining the variance correction, proves(2).
+In particular L^2 times its main error is at most
+C beta^(-1/25)(log beta)^(7/2), which tends to zero.
+
+6. Actual nonflat collars near the flat channel
+The witness is not confined to a single boundary point. In the patch
+there are exactly24L^3 exterior-factor occurrences in touched spatial
+faces and6L^3 in the two temporal boundary walls. If every collar link
+changes from I by chord distance at most eta, telescoping quaternion
+words gives
+ sup|S_collar-S_identity|<=30L^3 eta,
+ osc log(dmu_collar/dmu_identity)<=60beta L^3 eta.
+
+For any fixed test F, conditional variances are infima over functions
+of the other variables. Comparing the maximum and minimum density
+ratios therefore gives the SINGLE-factor comparison
+
+ Q_collar(F)<=exp(60beta L^3 eta) Q_identity(F).             (12)
+
+The numerator and denominator normalization must not be counted as
+two separate oscillation losses. The observable(4) uses only free
+links, so it is the same test throughout this neighborhood. Static
+spatial gauge copies are included by Haar isometry of the product
+representative. This is a genuine open nonflat-collar upper witness
+on radii of order1/(beta L^3), not a claim about the actual probability
+of those collars. The flat extension has zero force, so a bound that
+only discards high-force star barriers cannot discard this channel.
+
+7. Which exact updates can remove the mode?
+For ANY single-link conditional-stationary Markov update R_e, its
+symmetric real Dirichlet form obeys
+ Re<f,(I-R_e)f> <=2 E Var_e(f).                             (13)
+Subtract the exact conditional mean; conditional contraction and
+Cauchy--Schwarz give the bound. It applies to conditional microcanonical
+overrelaxation as well as randomized reversible mixtures. Thus bounded-
+rate reversible single-link modifications cannot improve this Rayleigh
+scaling by more than a factor2. Nonreversible lifted or sequential
+algorithms require their own operator/time analysis; (13) is not a
+claim about all possible mixing algorithms.
+
+For collective conditional refreshes of blocks contained in at most
+R consecutive time slices,
+suppose their fixed, state-independent nonnegative rates sum to at most1
+at every updated link.
+At the actual fixed-L weak limit, a block has Gaussian conditional
+covariance H_B^(-1)<=lambda_R^(-1)I, where
+lambda_R=4sin^2(pi/[2(R+1)]). The resampling cross covariance is
+H^(-1)-D_B, D_B the embedded H_B^(-1). The rate-weighted sum obeys
+sum rate_B D_B<=lambda_R^(-1)I. The same quadratic calculation as(5)
+therefore gives
+
+ limsup heatbath_block_quotient
+       <=6lambda_R^(-1)B_L<=(3/2)(R+1)^2 B_L.              (14)
+
+Other conditional-stationary block updates pay at most another factor2
+by the block version of(13). Consequently fixed-range, bounded per-link
+rate updates still see an O(R^2/L^2) collective mode. A complete patch
+refresh has conditional gap1 and can jump an internal star barrier,
+but its support grows with the patch and its overlap/physical-time
+comparison must be re-proved. Conditional update time is not physical
+imaginary time in any of these statements.
+
+8. Consequence for the next proof attempt
+The present boundary loss is of order1/L, while the actual flat-channel
+heatbath witness is of order1/L^2. This is a scale mismatch of the
+current unweighted sufficient condition in the controlled window.
+It points toward a weighted boundary estimate of matching order, or
+toward retaining/updating the collective patch modes with a new bridge.
+It neither supplies that lower bound nor rules out nonperturbative
+behavior at larger L(beta). The uniform-collar and actual-state-weighted
+problems remain different, and no physical continuum mass is proved.
+
+9. Reproduction and independent review
+Run python3 scripts/probe_yang_mills_wilson_patch_modes.py. The saved
+tmp/ym-wilson-patch-low-modes-diagnostic.json records17 passing cases:
+three original-geometry checks, five exact Gaussian-algebra cases, and
+nine threshold/remainder checks. The script also passes Python compile.
+These finite checks do not replace the analytical compact-group limit,
+certify a numerical beta threshold, or prove a physical mass gap.
+
+The parent independently reviewed the main derivation and normalized
+Laplace remainder. Independent reviews by interacting_transfer of
+sections2--7 and by noncommuting_sources of section5 both PASS. No Lean
+formalization is claimed. The companion verification JSON records the
+final source, script, and diagnostic SHA256 hashes and the exact scope.

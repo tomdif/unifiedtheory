@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonBlockDissipationChecks
+
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.finite_gram
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.coefficient_limit
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.weak_dissipation
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.missed_cost
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.variance_log
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.bounded_cov
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.gap_disjoint
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.tensor_term
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.regular_split
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.power_convex
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.shell_low
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.hermite_step
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.rate_generators
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.rate_sum
+#print axioms UnifiedTheory.Audit.WilsonBlockDissipationChecks.heat_absorption

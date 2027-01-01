@@ -1,0 +1,269 @@
+COLLECTIVE BLOCKS: AN ACTUAL WILSON UPPER WITNESS AT WEAK COUPLING
+
+FOLLOW-UP: GrowingBlockWeakLimit.txt now supplies a quantitative
+remainder in the limited window 3<=n<=beta^(1/100). This note proves
+the fixed-n foundation; statements below about its lack of a uniform
+remainder describe this note alone. The follow-up does not prove the
+physical mass gap or control larger growing blocks.
+
+STATUS AND SCOPE
+The physical continuum mass gap remains UNPROVED. The construction is
+granted. This note proves a limitation of the particular weighted
+finite-block certificate in tmp/ym-next-weighted-block-plan.txt.
+
+For every FIXED block side n>=3, the actual conditional Wilson gap
+gamma_n(beta), uniform over exterior configurations, satisfies
+
+ limsup_(beta->infinity) gamma_n(beta)
+ <= B_n := (4/3)*(2-1/n)*sin(pi/n)^2.                    (1)
+
+Here gamma_n is the gap of the single-link heatbath sum, not the
+physical Hamiltonian. A genuinely gauge-invariant test observable
+proves (1). It is not a gauge-dependent Maxwell test substituted for
+the Wilson law. The finite-n limit is established after an exact
+Haar-preserving gauge reduction of the actual conditional measure.
+
+Moreover B_n is strictly BELOW the old sufficient block threshold t_n
+for every n>=3. Thus every fixed n eventually fails that certificate
+at large beta. No estimate uniform in growing n is claimed. The
+inequality is an upper bound, not an identification of the true gap
+with a Gaussian eigenvalue. It does not prove physical gaplessness.
+
+1. CONDITIONAL BLOCK AND ALL ITS BOUNDARY PLAQUETTES
+Work on a periodic four-dimensional lattice with every side at least
+2*n+3. Let C_n={0,...,n-1}^4 and B_n^links={(x,mu):x in C_n,mu=0..3}.
+Fix every exterior link to the identity. The conditional law is
+
+ dmu_(n,beta) = Z^-1 exp(-beta*S_n) product_(e in B_n^links) dU_e,
+ S_n = sum_(p touching B_n^links) (1-Re H_p).
+
+Quaternions have unit S^3 normalization. There are 4*n^4 target links,
+6*n^4 plaquettes based in C_n, and 12*n^3 further boundary plaquettes.
+The latter have exactly one target link; none is dropped. Every link
+occurs in six plaquettes.
+
+Let C be the signed face-edge incidence matrix, including all these
+faces and only the target-edge columns, and H=C^T C. At the identity,
+for U_e=exp(t*xi_e),
+
+ S_n(U) = (t^2/2) sum_(color=1)^3 xi_color^T H xi_color + O_n(t^3).
+
+Let E_e be the actual conditional expectation resampling link e and
+K_n=sum_e(I-E_e). Its Dirichlet form is sum_e E Var_e(F). For any
+nonconstant F, gap(K_n)<=sum_e E Var_e(F)/Var(F). The uniform-exterior
+gap gamma_n is no greater than this identity-exterior Rayleigh
+quotient. At each finite beta the quotient is continuous in the
+exterior links, so the same bound applies if the uniform gap means
+the essential infimum rather than the pointwise infimum.
+
+2. EXACT ANCHORED TREE REDUCTION; NO GAUGE VOLUME APPROXIMATION
+The vertices all of whose incident links are in B_n^links are
+I_n={1,...,n-1}^4. They carry a free interior gauge action. Set gauges
+at every other vertex to the identity. For each v in I_n take the
+tree edge (v-e_0,0). These form disjoint chains anchored on x_0=0.
+
+Given any U, define successively
+ g_anchor=I, g_v=g_(v-e_0)*U_(v-e_0,0),
+ V_(x,mu)=g_x U_(x,mu) g_(x+e_mu)^-1.
+
+All selected tree links of V equal I. The map from tree U's to the
+g_v's is triangular and preserves product Haar measure. Conditional
+on these variables, each remaining edge is changed by a left and
+right multiplication, also preserving Haar. Thus, for the action and
+any gauge-invariant integrand, integration over the tree variables is
+EXACTLY a factor of one. The reduced law has 4*n^4-(n-1)^4 independent
+Haar variables, with the tree links set to I. There is no determinant
+or chart multiplicity to discard in this reduction.
+
+The only minimum of the reduced action is V=I. To see this, zero
+action makes every touched plaquette flat; all untouched plaquettes
+are already flat. Each fundamental torus cycle has a representative
+wholly outside the block and has identity holonomy. Flatness then
+makes the full connection pure gauge. The exterior-edge graph is
+connected on the noninterior vertices, so its gauge can be set to I
+there. The anchored tree forces each remaining interior gauge to I.
+
+The linear version gives ker(H)=range(D), where
+ (D a)_(x,mu)=a_x-a_(x+e_mu), a=0 outside I_n.
+Indeed a curl-free cochain extended by zero outside the block has zero
+periods and is a gradient; the exterior graph fixes its potential to
+zero off I_n. Restricting to the non-tree coordinates therefore makes
+the Hessian strictly positive. This verifies the hypothesis needed
+for finite-dimensional Laplace asymptotics instead of assuming it.
+
+For context, maximal-tree gauge reduction is standard; see Burbano
+and Bauer, arXiv:2409.13812v2, sections III.1 and C.3.2:
+https://arxiv.org/html/2409.13812v2 . The anchored-boundary argument and
+measure calculation needed here have been supplied explicitly above;
+no Hamiltonian gap theorem from that paper is imported.
+
+3. A ROOTED, GAUGE-INVARIANT COLLECTIVE TEST
+Assume n>=3. On the full one-dimensional integer lattice put
+
+ w(j)=sin^2(pi*(j+1)/n) for 0<=j<=n-2, and w(j)=0 otherwise.
+
+Let the face cochain f have only a 01 component,
+ f_01(x)=product_(a=0)^3 w(x_a), with all other components zero,
+and set ell=C^T f. Its support and all adjacent faces lie in the
+conditional block geometry. Extended by zero, ell=d^*f is divergence
+free on the FULL lattice. In particular ell annihilates range(D).
+
+For each face in the support of f, choose a positive-coordinate
+Manhattan path from the common root 0 to its base x. Write W_p for
+its transporter, and define
+
+ F_n(U) = |sum_p f_p Im(W_p H_p W_p^-1)|^2.              (2)
+
+All paths and face edges in (2) are target links. Under arbitrary
+vertex gauge transformations every summand is conjugated at root 0.
+The squared norm makes F_n gauge invariant, including before an
+exterior is fixed. The transporters have no effect on its leading
+small-field term:
+
+ F_n(exp(t*xi))=t^2 |sum_e ell_e xi_e|^2+O_n(t^3).
+
+In tree gauge, finite-dimensional Laplace convergence consequently
+gives beta*F_n -> |X|^2 in all fixed moments, where the three colors
+of X are independent centered Gaussians with common variance
+
+ sigma^2 = ell^T H^+ ell > 0.                           (3)
+
+H^+ denotes the Moore-Penrose inverse. Though the tree-coordinate
+covariance is not itself H^+, its value on linear forms annihilating
+range(D) is precisely (3). This follows equivalently by integrating
+the Gaussian on the quotient or by solving H u=ell modulo range(D).
+
+4. LIMIT OF THE ACTUAL CONDITIONAL HEATBATH FORM
+The moment assertion must also hold for resampling pairs; a covariance
+calculation under a reference Gaussian alone would not suffice.
+
+Start U in the actual Wilson law, put U in the exact tree gauge, and
+resample e using its actual one-link conditional law. Near I its six
+staples have a resultant of norm close to 6. That conditional law has
+a unique local peak; its rescaled tangent noise tends to a centered
+three-color Gaussian of covariance I/6. Its normalizer is included.
+With xi=sqrt(beta)*log U, the leading coordinate increment is
+
+ new xi_e - old xi_e = -(H xi)_e/6 + z_e,
+                  z_e ~ N(0,I/6).                     (4)
+
+If e is a tree edge, regauging adds a range(D) term. It has no effect
+on ell*xi. No tree-edge heatbath contribution is omitted.
+
+For completeness, the use of a local expansion here is legitimate
+for this FIXED n. In the compact reduced configuration space there
+is a unique minimum and a positive action difference off every small
+neighborhood of it. Laplace lower bounds on Z make its complement
+exponentially unlikely, with a fixed-dimensional polynomial factor.
+On that neighborhood the one-link conditional peak and its Hessian
+stay uniformly nondegenerate. Conditional probability outside a
+slightly larger coordinate neighborhood is exponentially small as
+well. Taylor expansions and Gaussian domination inside, together
+with boundedness of F_n outside, prove convergence of the required
+resampling-pair moments. These constants may depend on n.
+
+Let X' denote the limiting value after the e update. The reduced
+Gaussian covariance Sigma obeys H Sigma H=H and H Sigma ell=ell.
+Consequently (4) gives, for each color,
+
+ Var(X)=Var(X')=sigma^2,
+ Cov(X,X')=sigma^2-delta_e,  delta_e=ell_e^2/6.
+
+Wick's formula in three colors yields
+ Var(|X|^2)=6*sigma^4,
+ Cov(|X|^2,|X'|^2)=6*(sigma^2-delta_e)^2.
+
+Since E Var_e(F)=E[F(U)^2-F(U)F(U')], the ACTUAL Wilson quotient of
+F_n has the limit
+
+ R_n = 2*sum_e delta_e/sigma^2 - sum_e delta_e^2/sigma^4
+     = ||ell||^2/(3*sigma^2) - sum_e ell_e^4/(36*sigma^4)
+     <= ||ell||^2/(3*sigma^2)
+     <= (ell^T H ell)/(3*||ell||^2).                   (5)
+
+The last step is the spectral Cauchy-Schwarz inequality
+ (ell^T H^+ell)*(ell^T H ell)>=||ell||^4.
+Thus gamma_n(beta)<=R_n+o_n(1). Only convergence for fixed n is used;
+no uniform perturbative remainder or true-gap convergence is asserted.
+
+5. EXACT PROFILE COMPUTATION, INCLUDING ZERO-EXTENSION TERMS
+Let L be the scalar Laplacian on Z and set
+
+ N0=sum_j w(j)^2=3*n/8, lambda=4*sin(pi/n)^2,
+ m1=<w,Lw>/N0=lambda/3,
+ m2=||Lw||^2/N0=lambda^2*(n-1)/(3*n).
+
+The last norm includes (Lw)(-1)=(Lw)(n-1)=-sin(pi/n)^2.
+Omitting these endpoint terms would change the calculation.
+
+The discrete Hodge identity on the full lattice applies because
+ell=d^*f has zero divergence. Direct tensor products give
+
+ ||ell||^2=2*m1*N0^4,
+ ell^T H ell=2*(m2+3*m1^2)*N0^4.
+
+Their ratio equals lambda*(2-1/n). Substitution in (5) proves (1).
+In particular n^2 B_n -> 8*pi^2/3, approximately 26.3189451.
+
+The accompanying deterministic solves give these witness quotients:
+ n=3: R_n about 1.54065604, B_n=1.66666667;
+ n=4: R_n about 1.04397901, B_n=1.16666667;
+ n=5: R_n about 0.730360244, B_n=0.829179607.
+They are witness quotients, not true gaps. A quotient above 1 causes
+no contradiction with other tests that bound the full gap by 1.
+
+6. CONSEQUENCE FOR THE PREVIOUS SUFFICIENT CERTIFICATE
+The previously derived weighted criterion is gamma_n(beta)>t_n with
+
+ theta=pi/(n+1), rho=cos(theta),
+ eta_n=[2*cot(theta/2)^2/(n*(n+1))]^4<=1,
+ delta_n=3*(1-rho)*(5+rho), t_n=delta_n/eta_n.
+
+Its limiting coefficient is n^2*t_n ->9*pi^10/4096, about205.769636.
+There is a strict comparison at EVERY n>=3, not merely asymptotically.
+For 0<=theta<=pi/2, concavity of sin on [0,pi/4] gives
+1-cos(theta)=2*sin(theta/2)^2>=4*theta^2/pi^2. Hence, for n>=3,
+
+ delta_n>=60/(n+1)^2>=135/(4*n^2),
+ B_n<=8*pi^2/(3*n^2)<135/(4*n^2)<=delta_n<=t_n.
+
+For n=1,2 the full block gap is at most 1 (use a nonconstant function
+of one target link), while t_1=15 and t_2=33/4. They never pass.
+For each other fixed n, convergence of the actual witness quotient
+and the strict margin give a finite beta_n after which it also fails.
+For a finite collection of n's take the maximum of their beta_n's.
+
+Therefore any block-size choice that certifies this criterion along
+beta->infinity must leave every fixed finite set of sizes. This is
+stronger than the previous observation that our crude LOWER bound
+exp(-12*beta*n^4) failed: it is now an UPPER witness for the actual
+block gap. The order of limits remains essential. It gives neither a
+growth rate for n(beta) nor an obstruction to growing blocks.
+
+7. WHAT REMAINS TO TRY
+A growing-block proof must control the actual nonlinear Wilson law
+on those growing blocks, including its boundary dependence. A fixed-n
+Laplace remainder cannot be silently promoted to that statement.
+Alternatively one can seek a different criterion, for example one
+that integrates boundary errors against actual low states instead of
+taking their worst-case conditional gap. Neither route is supplied
+by (1), and neither has been proved here. Optimizing this test's
+profile alone supplies no lower bound.
+
+The ultimate required physical imaginary-time contraction is still
+unproved. Local heatbath updates are a comparison tool, not imaginary
+time evolution of the physical Yang--Mills Hamiltonian.
+
+VERIFICATION
+scripts/probe_yang_mills_collective_block_limit.py checks actual block
+face counts, exact integer curl/gauge identities, full divergence,
+the reduced-curl rank modulo 101 at n=3, exact profile formulas,
+sparse quotient-covariance solves at n=3,4,5, gauge invariance on
+arbitrary fields, identity-exterior tree reduction, actual Wilson
+Hessian jets, exact one-link tilted-Haar conditional moments at
+prescribed small fields (including tree edges), and the threshold
+comparisons. Those prescribed fields are not samples from the block
+law; their check concerns the local resampling formula only.
+Numerical tests support
+the algebra and geometry; the limiting and all-n claims are proved
+above, not inferred from simulations. No Lean verification is claimed.

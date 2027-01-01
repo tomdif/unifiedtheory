@@ -1,0 +1,188 @@
+Temporal innovation of a spatially averaged Wilson plaquette pair
+19 November 2026
+
+1. An absolute bound on all spatial and temporal profiles
+
+Take the original four-dimensional periodic SU(2) Wilson measure,
+with action b sum_p s_p, s_p=1-Re U_p. Assume sides at least four
+fine ticks. Write V for the number of spatial sites, usually N^3.
+P_23(x,t) is the spatial plaquette rooted at x and traversed first
+in positive direction 2, then 3. Define the bounded real cylinder
+
+ f_(x,t)= Im P_23(x,t) dot Ad(U_1(x,t)) Im P_23(x+e_1,t).
+
+Here the adjoint transports from x+e_1 to x. For every finite
+complex coefficient array on the torus, there is a numerical c>0
+independent of N, temporal circumference and coupling b>=0 such that
+
+       Var(sum w_(x,t) f_(x,t)) >= c/(1+b)^2 sum |w_(x,t)|^2.    (1)
+
+Complex variance is the centered mean squared absolute value. The
+same argument holds in the stationary cylinder for finite support:
+condition on the remaining Wilson links around an interior time
+interval or send the periodic circumference to infinity at fixed
+spatial regulator. For arrays bounded away from a pinned boundary,
+the conditional proof applies with all exterior links prescribed.
+
+For a base (x,t) select the two spatial edges e=(x,2) and
+g=(x+e_1,3) at that time. They belong to different 23 planes and
+share no action plaquette. In a plaquette appearing in the reading,
+e can occur only at 23 bases x,x-e_3 and g only at x+e_1 or
+x+e_1-e_2. Neither is a direction-1 connector. Thus the only
+reading anywhere containing BOTH is f_(x,t). Conditional on other
+links it takes the form q^T M r for the two unit quaternions on e,g.
+Multiplication on either side by fixed unit quaternions and inversion
+are orthogonal maps of R^4. The imaginary-part map to R^3 has three
+singular values equal to one, and Ad(U_1) is orthogonal in R^3.
+Hence M is an R^4 partial isometry with rank three and all three
+nonzero singular values equal to one.
+
+Color the bases so that for every color the selected pairs are
+disjoint and no Wilson plaquette meets two selected pairs. One may
+also require no f reading to touch two selected pairs, as used in
+section 3. A proper coloring of the bounded-range conflict graph
+uses an absolute number Q of colors even on odd tori: every
+violation places the two bases within a fixed number of fine steps,
+so the maximum degree and greedy color count are bounded. Choose a
+color carrying at least sum |w|^2 / Q. Conditional on its exterior
+the selected coordinates are independent one-link tilted Haar
+laws, each density proportional to exp(h dot q) with |h|<=6b.
+
+For such a law its quaternion covariance on the three directions
+transverse to h is at least c/(1+b) times the identity. Indeed
+for t=|h|>0 each transverse variance equals m(t)/t with
+m(t)=E(q_parallel), by differentiating the rotation-invariant
+log partition radially. m(1)>0 and m is increasing since its
+derivative is a variance. At t=0 the continuous transverse
+variance is 1/4. The case h=0 allows any transverse hyperplane.
+If P_1,P_2 are these orthogonal projections in the two coordinates,
+then ||P_1 M P_2||_HS>=1: in the three-dimensional initial space
+of M, both transverse requirements remove at most two dimensions
+in total. A unit vector satisfying both is carried to a unit vector.
+The squared double-centered conditional norm therefore obeys
+
+   E |(q-Eq)^T M (r-Er)|^2
+      = Tr(Cov(q) M Cov(r) M^T) >= c/(1+b)^2.                    (2)
+
+For each pair project the entire weighted sum onto the product of
+the centered one-link spaces of that pair and constants in the other
+selected coordinates. These are mutually orthogonal conditional
+subspaces. Their projections are exactly w_(x,t) times the centered
+bilinear expressions in (2): every other reading misses at least
+one of these two variables. Sum the lower estimates and average the
+exterior. This proves (1), with no appeal to perturbation theory.
+
+2. Physical one-step energy and the equal-time susceptibility
+
+At stationarity write P for the vacuum-transformed positive transfer
+on the true cut probability, a for its physical step. At spatial
+momentum k set
+
+ u_k=V^(-1/2) sum_x exp(i k.x)(f_(x,0)-E f_(x,0)),
+ chi(k)=||u_k||^2,      D(k)=<u_k,(1-P)u_k>.
+
+The matched two-cut version of D is half the expected squared
+one-tick increment. In the stationary law this is exactly D(k).
+At any k, (1) on the two ticks gives
+
+          D(k)>=c/(1+b)^2,     D(k)/chi(k)>=c/[(1+b)^2 chi(k)]. (3)
+
+For the spatial average V^-1 sum_x f the absolute energy thus has
+an extra factor V^-1. The ratio is unaltered by this normalization.
+Since 1-exp(-aH)<=aH, the normalized mean physical energy is
+at least D(k)/(a chi(k)) when that energy is finite. The joint
+covariance floor (1) holds at all Matsubara
+frequencies on the periodic torus, testing the full temporal Fourier
+profile with unit norm. It also holds if subtracting ANY linear
+predictor made from readings off the tested spacetime support, with
+the additional predictor coefficient squares on the right.
+
+The single-site moment E f^2<=C/(1+b)^2 follows from the homogeneous
+unit-cell marked pressure bound of section 1 and the appendix of
+NeutralPlaquetteResponseInTheGaussianWilsonChannel.txt: each
+b s_p has bounded second moment at stationarity, and
+|f|^2<=(2s_P)(2s_Q). At b<=1 use |f|<=1. Parseval gives
+V^-1 sum_k chi(k)=Var(f_(0,0))<=C/(1+b)^2. Outside a fraction
+epsilon of all spatial momenta, (3) consequently gives
+
+                         D(k)/chi(k)>=c epsilon.                   (4)
+
+This controls most momenta, with the spatially constant one allowed
+to be exceptional. A polynomial upper bound on chi(0) would give
+the requested volume-independent power bound on that centered
+one-tick ratio. Local second moments alone bound the spatial
+average of chi, and (1) supplies a lower bound on it at each k.
+Neither estimate supplies the required upper bound at k=0. For
+example, the algebraic covariance matrices I+M times the constant
+spatial projection have a uniform floor and bounded mean diagonal
+when M is of order V, but eigenvalue 1+M on the constant vector.
+This observation concerns the estimates, not a claimed Wilson law.
+
+3. A zero-spatial-momentum estimate at most nearby source couplings
+
+Add h sum_(x,t) f_(x,t) to the log density, with a single real h,
+|h|<=1. This is a local gauge-invariant magnetic source in the
+actual positive Wilson integral. Splitting its equal-time factor
+between adjacent steps gives a positive self-adjoint transfer.
+The isotropic homogeneous model is specifically h=0.
+
+For every h in this interval (1)-(3) persist with an absolute
+constant. Choose the separated pair color including the extra
+reading-exclusion requirement in section 1. Given its exterior
+the pairs are independent of each other. Within each pair its law
+is a bounded tilt of the product of the two original one-link
+laws: only a fixed number of readings involve either edge and
+each |f|<=1. The density relative to that product is bounded below
+by exp(-C|h|), uniformly in all pins. The weighted sum separates
+over the pairs. For each pair its conditional variance, the squared
+distance to constants, is bounded below by exp(-C|h|) times the
+product-law variance. Its double-centered product-law component
+is still the same w_(x,t) times (2). This proves the claim without
+assuming a Ward estimate at shifted h.
+
+Let chi_h(0) be the stationary equal-time susceptibility at this
+coupling. For b large and any 0<h0<=1,
+
+                  int_(-h0)^(h0) chi_h(0) dh <= C/b.              (5)
+
+To see this at finite time length n write p_n(b,h)=(nV)^-1 log Z_n.
+Its second h derivative is the spacetime variance of the total
+reading divided by nV. Its time covariances after spatial summation
+are nonnegative: for the centered real spatial sum A use
+Tr(A K^d A K^(n-d))=||K^(d/2) A K^((n-d)/2)||_HS^2.
+Thus p_n''(b,h)>=chi_(h,n)(0), including the equal-time term.
+Furthermore |sum f|<=2 sum s_23<=2 S, S the total Wilson price.
+Convexity in the actual b tilt gives
+
+   (b/2) E_(b,h) S/(nV)
+    <= p_n(b/2,h)-p_n(b,h)
+    <= p_n(b/2-2,0)-p_n(b+2,0).
+
+The right side in the infinite-temporal-cylinder limit is bounded
+by a numerical constant independent of spatial volume and large b.
+Explicitly use the tree-gauge cap lower bound on Z at b+2 and
+retain the open temporal chains for the upper bound at b/2-2.
+The proof of (6) in the appendix cited above gives
+O(1)+O(log(2+b)/n)+O(log(2+b)/(nV)) before the cylinder limit:
+the two couplings have bounded ratio for b>=8. Hence
+limsup_n |partial_h p_n(b,h)|<=C/b at both interval endpoints,
+because |sum f|<=2S. Integrate p_n'', take those endpoint bounds,
+and apply Fatou to the nonnegative convergent equal-time
+susceptibilities at each fixed finite spatial regulator. This
+proves (5).
+
+By (3),(5), except on a subset of [-h0,h0] of relative length at
+most epsilon the stationary centered zero-momentum ratio satisfies
+
+                D_h(0)/chi_h(0)>=c epsilon h0/b.                   (6)
+
+Choosing h0=b^-j for any fixed j>0 gives a power law for most
+arbitrarily close magnetic-source perturbations, uniform in N.
+The good h can depend on N and b. Pointwise h=0 control does not
+follow from (5); narrow susceptibility peaks can survive an
+integral bound. All energy assertions concern the specified raw
+centered observable. Positive-time preparation e^(-sH/2) changes
+its spectral weights, and its resulting observable generally no
+longer has the local two-edge projection used in (1). Even a
+positive one-tick Rayleigh ratio for this unprepared source would
+not imply a uniform late-time mass gap.

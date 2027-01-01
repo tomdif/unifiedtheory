@@ -1,0 +1,13 @@
+import UnifiedTheory.Audit.WilsonMixedFaceProducts
+
+#print axioms UnifiedTheory.Audit.WilsonMixedFaceProducts.log_budget
+#print axioms UnifiedTheory.Audit.WilsonMixedFaceProducts.class_endpoint
+#print axioms UnifiedTheory.Audit.WilsonMixedFaceProducts.shc_argument
+#print axioms UnifiedTheory.Audit.WilsonMixedFaceProducts.edge_numbers
+#print axioms UnifiedTheory.Audit.WilsonMixedFaceProducts.vertex_numbers
+#print axioms UnifiedTheory.Audit.WilsonMixedFaceProducts.animal_denominators
+#print axioms UnifiedTheory.Audit.WilsonMixedFaceProducts.edge_path
+#print axioms UnifiedTheory.Audit.WilsonMixedFaceProducts.vertex_path
+#print axioms UnifiedTheory.Audit.WilsonMixedFaceProducts.edge_animals
+#print axioms UnifiedTheory.Audit.WilsonMixedFaceProducts.vertex_animals
+#print axioms UnifiedTheory.Audit.WilsonMixedFaceProducts.eight

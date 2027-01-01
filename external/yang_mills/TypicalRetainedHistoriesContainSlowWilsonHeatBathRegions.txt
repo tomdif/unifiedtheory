@@ -1,0 +1,160 @@
+Almost every stationary Wilson exterior contains slow heat-bath regions
+
+18 November 2026. At a fixed finite spatial regulator, condition on
+the complete retained history after deleting one spatial-link worldline
+or a separated set of such worldlines. For almost every actual exterior
+the single-site heat-bath dynamics on one entire deleted line has gap
+
+     gap_Xi <= (1-r)^2/(1+r^2),     r=I_2(beta)/I_1(beta).         (1)
+
+In particular the upper bound is (9/8+o(1)) beta^(-2). This rules out
+a uniform whole-history Poincare bound obtained by deleting a null set
+of original exteriors. The test functions occur at remote times chosen
+using the retained history. They are not bounded-physical-energy states
+at the prescribed central slice, which is the innovation question in
+section 5 of ExponentialTemporalScreeningOfAConditionedWilsonLink.txt.
+
+1. A rare finite Wilson cylinder occurs in almost every infinite history
+
+Work at positive finite beta in the actual stationary Perron path law
+at finite spatial size with sufficient transverse margins. Conditional
+on the retained links the deleted line consists of S3 spins with log
+weight beta times the sum of h_t.s_t and s_t.R_t s_(t+1). Here h_t is
+the sum of its four spatial opposite staples and R_t is the SO(4)
+rotation from its two temporal side links. The other deleted lines, if
+present, have no spatial action face in common with the chosen line.
+Thus all the coordinates of these h_t and R_t are retained. At fixed
+regulator the infinite conditional line exists and forgets both remote
+walls by the one-dimensional positive-kernel argument of the cited note.
+
+For any fixed number M of consecutive ticks, the retained cylinder
+
+          max_t |h_t|<delta,       max_t ||R_t-I||<delta             (2)
+
+has strictly positive probability for every delta>0. Indeed set the
+four opposite parallel spatial links in the respective spatial
+staples to two +I and two -I and all transverse side links to I at
+each tested tick. Set both temporal transports to I for each tested
+bond. The four opposite links are distinct, all choices are on the
+retained set, and different times are compatible. A neighborhood of
+this finite prescription satisfies (2). Every nonempty open cylinder
+has positive probability under the strictly positive finite-volume
+Wilson law in stationarity: the Perron slice density and the original
+transition and prescribed finite-interior weights are positive.
+
+The stationary finite-spatial-regulator process is ergodic in time.
+For example its Gauss-projected one-step kernel in full spatial-link
+coordinates is continuous and strictly positive on a compact space;
+the normalized Perron transform has a positive lower density at this
+fixed regulator. The intermediate temporal-link variables can be drawn
+from their actual conditional law on each step, independently across
+steps once the spatial slices are fixed. These additional variables
+preserve mixing for finite cylinder records. Consequently almost every
+retained history sees infinitely many time translates of (2). This
+assertion holds simultaneously on any countable list of choices
+(M,delta). No lower bound uniform in M, beta, or delta is required.
+The tolerance and the cylinder location in (2) use fixed gauge
+coordinates; a gauge change acts by isometries on the individual spins
+and preserves the gap conclusion.
+
+2. The free-rotor limit on long cores at fixed regulator
+
+The comparison chain on S3 has stationary Haar measure and transition
+
+         C(s,t)=exp(beta s.t)/z(beta),  z(beta)=int exp(beta s.t)dt.
+
+Its first coordinate functions have eigenvalue r in (1), by the
+central quaternion integral. For a unit real vector v in R4, write
+u_t=v.s_t. Then E u_t=0 and E[u_t u_j]=r^|t-j|/4. The variance of
+the sum f_n=sum_(t=1)^n u_t satisfies
+
+      Var(f_n)/n -> (1+r)/[4(1-r)]                         (n->infty).
+
+Use the two-neighbor predictor p_t=r(u_(t-1)+u_(t+1))/(1+r^2).
+In this stationary comparison law
+
+              E |u_t-p_t|^2=(1-r^2)/[4(1+r^2)].                   (3)
+
+These are exact second-moment identities. The true conditional mean
+need not be the chosen linear predictor.
+
+For each n take the n test sites and their two immediate outside
+neighbors as the core of a longer interval with b_n guard steps on
+both ends. In the comparison model at fixed beta the kernel C^b
+tends to density 1 uniformly. One elementary proof uses the positive
+minorization of C by Haar, then a final convolution with its bounded
+density to pass from total variation to a uniform density bound.
+For specified outer end spins, the core bridge density relative to
+the stationary core density is proportional to C^b evaluated at
+each of the two ends. Hence it converges uniformly to 1 as b grows,
+independently of the outer end values and the core length n.
+
+At this fixed beta first choose b_n large enough to make these two
+end errors smaller than n^(-4)/10. Let M_n be the length of the
+guarded interval. Choose delta_n so small that C beta M_n delta_n
+is also smaller than n^(-4)/10, enlarging the fixed numerical C
+if necessary. For any history satisfying (2), the complete conditional
+log weights on this interval differ from the comparison weights by
+at most C beta M_n delta_n uniformly in all free spins and fixed
+walls. This includes each varying temporal bond; factors on fixed
+outer spins cancel when normalized. The conditional core law thus
+differs from the stationary free-rotor core by O(n^(-4)) in total
+variation. Integrating any conditional distribution of its two outer
+walls preserves this estimate. By section 1 there are such guarded
+intervals for every n in almost every single retained history.
+
+3. The actual quenched Dirichlet quotient
+
+For that history evaluate f_n in one of its selected cores and center
+in the actual conditional line law. The continuous-time single-spin
+heat bath updates each coordinate at rate one. Its Dirichlet form is
+the sum of the expected one-spin conditional variances over all times.
+Only the n tested sites contribute. At one such site all other terms
+in the sum f_n are fixed and p_t is measurable with respect to the
+other spins. Its update term is therefore at most E_Xi|u_t-p_t|^2.
+Formula (3) transfers to all n terms with error O(n^(-4)) per term.
+The denominator Var_Xi(f_n) differs from the comparison variance by
+O(n^(-2)) since |f_n|<=n. Thus
+
+   limsup Dirichlet_Xi(f_n)/Var_Xi(f_n)
+        <= [(1-r^2)/(1+r^2)] [(1-r)/(1+r)]
+         = (1-r)^2/(1+r^2).
+
+This proves (1) by the variational definition of the gap on cylinder
+functions. Functions depending on a single line give the same bound
+when all missing lines are updated synchronously on each time slice.
+The Bessel asymptotic r=1-3/(2beta)+O(beta^(-2)) gives the stated
+large-beta coefficient. The proof takes the long-core limit at
+FIXED beta inside the infinite stationary history before using
+this cutoff-level upper bound along the trajectory.
+
+4. Transfer of other finite-period, forced local obstructions
+
+The same occurrence argument applies to a realizable periodic field
+pattern with fixed period k. At each fixed beta a full-period kernel
+of the corresponding single line is continuous and strictly positive.
+Its positive Perron eigenfunction and eigenmeasure give the unique
+periodic stationary core law; sufficiently long guards wash out both
+outer walls uniformly. An arbitrarily accurate retained cylinder near
+that field pattern approximates the law of any fixed number of core
+periods in almost every original retained history. The length and
+precision can depend on beta and the requested accuracy.
+
+For example, if B_0 and B_1 are phase labels in {-1,1} read from two
+disjoint consecutive k-spin cells of that stationary forced line,
+suppose Var(B_0)>=v>0 and Pr(B_0!=B_1)<=p. For each of the at most
+k updates acting on B_0, the other label B_1 is an available test
+given the remaining coordinates. The conditional variance is bounded
+by the mean squared prediction error, at most 4p. Taking guarded
+cores of arbitrarily high accuracy proves the rigorous typical-history
+upper bound 4kp/v on the whole-line heat-bath gap. Establishing the
+two probability estimates under a proposed forced line is a separate
+input. Positive probability of a balanced configuration on one finite
+ring alone need not imply a balanced stationary forced law.
+
+Conversely the original innovation question fixes the times in advance,
+uses the stationary average over retained fields, and projects the
+source onto a physical energy band. Inequality (1) is about a
+different quantifier and a different generator. It identifies a false
+intermediate uniform-gap premise without deciding the physical
+threshold or the proposed a log(beta) variance lower bound.

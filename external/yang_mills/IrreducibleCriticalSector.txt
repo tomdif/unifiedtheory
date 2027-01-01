@@ -1,0 +1,234 @@
+AN IRREDUCIBLE SMALL-CURVATURE CRITICAL SECTOR EXISTS
+2026-11-15. Analytical finite-lattice existence proof, with an exact
+interval trial-action certificate. Physical Yang--Mills mass gap UNPROVED.
+
+Result
+On the periodic8^4 SU(2) Wilson lattice there exists a stationary field
+which is irreducible, is not gauge equivalent to a homogeneous field,
+and satisfies Re H_p>=25/48>1/2 on every plaquette. Its total bare
+Wilson action is at most46. The critical field is obtained by compact
+symmetry minimization; its individual links and Morse index are not
+certified by the computation. The interval computation certifies a
+specific TRIAL field and supplies the strict bound needed in the proof.
+
+There is also such an irreducible stationary field on every even N^4
+with N>=2048. Its action is bounded by108 pi^4 independently of N,
+and its maximum plaquette angle tends to zero as N grows. These are
+classical configurations, not quantum states or a physical mass bound.
+
+1. A reflection combined with a gauge transformation
+First work in three dimensions on the periodic N^3 lattice, N even.
+Write x in (Z/NZ)^3 and r(x)=-x. Define, with t_j=2pi x_j/N,
+ q(x)=(-2+cos t_1+cos t_2+cos t_3, sin t_1,sin t_2,sin t_3),
+                         g(x)=q(x)/|q(x)|.                       (1)
+The squared norm, expressed in c_j=cos t_j, is
+ |q|^2=7+2(c_1c_2+c_1c_3+c_2c_3)-4(c_1+c_2+c_3).
+It is multi-affine on[-1,1]^3, so its minimum occurs at a vertex.
+The vertex values are1,1,9,25, according to the number of minus signs.
+Thus |q|>=1, and g is a smooth periodic SU(2)-valued function.
+Moreover g(-x)=g(x)^-1.
+
+For a link field U, define the isometry
+ (K U)_(x,mu)=g(x) U_(-x-e_mu,mu)^-1 g(x+e_mu)^-1.              (2)
+Reflection reverses the oriented link. Equation(1) gives K^2=I.
+Both reflection and site gauge transformations preserve the full Wilson
+action, so K preserves S_3=sum_p(1-Re H_p).
+
+The eight reflection-fixed sites are v=(N/2)b, b in{0,1}^3. At them,
+             g(v)=sigma_b I,  sigma_000=+1,
+             sigma_b=-1 for the other seven b.
+In particular product_b sigma_b=-1. This odd sign parity is the key
+obstruction; no continuum winding-number claim is needed.
+
+2. Add cubic symmetry, keeping a nonempty compact fixed set
+Let R be a proper signed coordinate permutation in SO(3,Z), and choose
+a_R in SU(2) with adjoint action R. Equation(1) is equivariant:
+g(Rx)=a_R g(x)a_R^-1. Combine pullback by R with the compensating
+constant gauge conjugation a_R to get an action L_R on link fields.
+The choice of sign of a_R is immaterial. These24 isometries preserve S_3,
+commute with K, and generate with K a group of48 isometries. On gauge-
+invariant plaquette energies, this group acts by all signed coordinate
+permutations, including improper ones.
+
+The simultaneous fixed set X is closed in the compact product(SU2)^(3N^3).
+It is nonempty. Indeed, put P_(x,mu)=g(x)g(x+e_mu)^-1, a pure gauge field,
+and let U^trial_(x,mu) be its principal group square root. For N>=4,
+adjacent g values have distance<=2pi/N<pi, so the square root is smooth
+and unambiguous. Principal square roots commute with conjugation and
+inversion, proving L_R U^trial=U^trial. Directly from(2),
+g(x)[g(x+e_mu)^-1 g(x)]^(-1/2)g(x+e_mu)^-1
+                         =P_(x,mu)^(1/2),
+so K U^trial=U^trial as well.
+
+The action attains its minimum on X, say at U*. This is a critical point
+of the FULL action, not just a solution of restricted equations. At U*,
+the full gradient is fixed by the differential of every group element,
+because the action is invariant. Isometries commute with the Riemannian
+exponential map, so exp_(U*)(t grad S_3) remains in X. Differentiating
+the minimizing property along this curve gives |grad S_3(U*)|^2=0.
+This argument needs neither a gauge slice nor a regular quotient.
+
+3. A bound on the maximum plaquette angle from cubic orbits
+Every unoriented plaquette has an orbit of at least12 elements under
+the signed-coordinate-permutation group, for even N>=4. There are three
+choices of its coordinate plane. In any fixed plane, independently
+reflecting the two in-plane coordinates gives four different plaquette
+centers: those coordinates are half-integers, and no half-integer is
+fixed by sign reversal modulo an even N. The three planes are distinct.
+
+The plaquette energies of U* are constant on these orbits and nonnegative.
+Consequently
+                    1-Re H_p(U*) <= S_3(U*)/12.                 (3)
+In particular any trial in X with action<6 forces all plaquette angles
+of U* to be strictly less than pi/3.
+
+For N=8 the field specified in(1)-(2) uses only rational operations and
+positive square roots, starting with sqrt(2)/2. The exact outward-integer
+interval calculation in probe_yang_mills_reflection_certificate.py gives
+ 5.6749249411766589 < S_3(U^trial) < 23/4 <6.
+Only the rational upper bound23/4 is used. All interval operations are
+directed at scale10^40; no numerical optimizer enters this certificate.
+Equations(3) and minimality imply
+                   Re H_p(U*) >=1-(23/4)/12=25/48.              (4)
+
+4. Reducibility would contradict the eight fixed-site signs
+Suppose a K-fixed stationary field U has every plaquette angle<pi/3
+and is reducible: it has a covariantly constant unit color section n_x.
+The section obtained by reflecting n and applying Ad g is also parallel.
+It agrees with n at the origin, because g(0)=I. Parallel transport on
+the connected lattice determines a section from its value at one site,
+so the two sections agree everywhere.
+
+Choose site gauges h_x that align n_x with k. The transformed links are
+Abelian, and the transformed reflection gauge
+                 f_x=h_x^-1 g(x) h_(-x)
+also lies in that U(1). At a reflection-fixed site it is still exactly
+sigma_b I. This uses no continuous choice of h over configuration space.
+
+The reducible classification extends verbatim from four to three spatial
+dimensions. In detail: signed principal Abelian plaquette angles theta
+with |theta|<pi/3 have real cube closure, since the six-angle signed sum
+is in2pi Z and has absolute value<2pi. Write theta=h+d a, with harmonic
+h_(mu,nu)=2pi m_(mu,nu)/N^2. Abelian stationarity is d* sin(theta)=0.
+Since d* sin(h)=0 and cosine is>=1/2 on the relevant interval,
+ (1/2)||theta-h||^2
+ <=<theta-h,sin(theta)-sin(h)>
+ =<a,d* sin(theta)>=0.
+Thus theta=h: a reducible stationary field in this angle range has
+constant Abelian curvature.
+
+Let P_mu(v) be the full winding holonomy in direction mu through a
+reflection-fixed vertex v. The positive half-circle from v to
+v+(N/2)e_mu is reflected to the inverse of the other half-circle.
+Applying(2) to that half-path and using its central endpoint gauges gives
+                  P_mu(v)=sigma_b sigma_(b+e_mu).              (5)
+For a constant Abelian curvature theta_(mu,nu), translating that winding
+line by (N/2)e_nu multiplies it by
+       exp(+-i theta_(mu,nu) N^2/2)=(-1)^m_(mu,nu).
+Combining this with(5), the product of the four sigma values around any
+face of the eight-vertex sign cube is (-1)^m_(mu,nu). The opposite face
+has the SAME product. Multiplying both faces therefore gives
+                         product_b sigma_b=+1,
+contradicting the product-1 from(1). Such a reducible critical field
+cannot exist. This applies also to a flat field: periodic flat SU(2)
+connections are reducible because their commuting winding holonomies
+have a common invariant color axis.
+
+The minimizer U* from sections2-3 is consequently nonflat and irreducible.
+
+5. An entirely analytical bound for growing even lattices
+The normalization in(1) gives |partial_j g|<=2pi. Hence every principal
+half link has group distance at most pi/N from1, and chord distance at
+most delta=pi/N. Around a face, denote the four oriented half links by
+w_1,...,w_4, and H=w_1w_2w_3w_4. Their squares are the corresponding
+pure gauge links, so w_1^2 w_2^2 w_3^2 w_4^2=1.
+
+For unit quaternions within chord distance delta of1,
+ |uv-vu|=|(u-1)(v-1)-(v-1)(u-1)|<=2delta^2.
+Six adjacent swaps reorder H^2 into the product of the four squares,
+giving |H^2-1|<=12delta^2. Also d(1,H)<=4pi/N, so Re H>=0 for N>=8.
+Quaternion norms are multiplicative, and |H+1|>=sqrt(2); therefore
+                1-Re H=|H-1|^2/2<=36delta^4.
+There are3N^3 faces, whence
+                    S_3(U^trial)<=108 pi^4/N.                  (6)
+For every even N>=2048 this is<6, verified conservatively with pi<22/7.
+The same symmetry minimization and parity proof therefore give an
+irreducible critical field for every such N. Equation(3) further gives
+                 max_p |Im H_p(U*)|<=sqrt(18 pi^4/N).          (7)
+
+6. Static extension to four dimensions and its Hessian
+Add a periodic time coordinate, repeat U* on every time slice, and put
+all temporal links equal to1. Temporal plaquettes have holonomy1. All
+temporal forces vanish, and each spatial force is the original3D force.
+The resulting4D field is stationary. A parallel color section in4D
+would restrict to one in3D, so it remains irreducible. Taking N time
+slices gives S_4=N S_3, proving the action bounds46 at N=8 and108 pi^4
+for the general construction. All plaquette-angle bounds persist.
+
+It cannot be gauge equivalent to a homogeneous critical field. The
+homogeneous classification in HomogeneousCriticalExclusion.txt implies
+that every NONFLAT homogeneous critical field in4D has some plaquette
+with Re H<=1/3. Our fields have Re H>1/2 everywhere, a gauge-invariant
+contradiction.
+
+There is an exact static Hessian identity useful for the next attack.
+Let H_3 be the full real spatial Hessian and D_3 the adjoint gauge map.
+For temporal Fourier momentum k, delta_k=4sin^2(pi k/N_t),
+ H_4+D_4D_4* = [H_3+D_3D_3*+delta_k I]
+                            direct_sum[D_3*D_3+delta_k I].     (8)
+Indeed, every temporal plaquette contributes precisely the covariant
+curl square |D_t h_spatial-D_3 h_time|^2. Its mixed blocks cancel those
+from D_4D_4*, since the time shift commutes with the static spatial maps.
+No temporal plaquette or vector polarization is discarded.
+
+At stationarity H_3D_3=0 and H_4D_4=0. Adding D D* therefore changes only
+the gauge zero space and leaves the negative spectrum unchanged. If
+lambda_j are the negative eigenvalues of H_3 counted over the reals,
+                 index(H_4)=sum_j #{k: lambda_j+delta_k<0}.     (9)
+In particular a3D field with exactly one negative eigenvalue-a has a
+4D extension of index one whenever a<4sin^2(pi/N_t). This is a conditional
+identity, NOT a certification that our compact minimizer has index one.
+
+The full word-jet checks in probe_yang_mills_static_extension.py verify
+(8) on random, flat, homogeneous-critical, and approximately critical
+irreducible full fields, keeping all four-dimensional plaquettes.
+
+7. A uniform negative-curvature margin cannot be assumed
+The ordered-insertion formula for a general plaquette is
+ Re H_p |sum_j b_j|^2+2 Im H_p dot sum_(j<l)(b_j cross b_l).
+For Re H_p>=0 this is bounded below by
+                    -3|Im H_p| sum_(e in p)|h_e|^2.
+Each spatial link belongs to four spatial plaquettes; temporal faces
+have zero imaginary holonomy and give nonnegative curl squares. Thus
+the4D static fields from(6) satisfy
+                   Hess S_4>=-12 sqrt(18 pi^4/N) I.            (10)
+Their negative eigenvalues, if any, therefore approach zero in bare
+lattice units. A fixed positive instability margin for EVERY nonflat
+critical field at EVERY N is impossible: such a margin contradicts(10),
+whether these particular fields are stable or unstable.
+This does not preclude a physical mass gap; a lattice rate of order a
+is compatible with a positive physical rate after division by a.
+
+8. What was and was not computed
+The N=8 interval certificate and the parity/orbit arithmetic are exact.
+Existence and irreducibility follow analytically from them. Numerical
+symmetry-preserving relaxation on4^3 also found fields with force norm
+below2e-9, action about6.455059, and a positive adjoint-color Laplacian.
+Their sampled Hessians have nine negative directions. These are useful
+diagnostics, not interval-certified critical points or Morse indices.
+They are not identified with the compact minimizer in the existence proof.
+
+For context only, Garcia Perez and van Baal, hep-lat/9403026, report
+numerical pure-SU(2) periodic sphalerons with one negative direction
+(section5 and tableIII). The normalization and raw critical link fields
+have not been independently certified here. That paper is motivation
+for treating index one seriously, not an input to the existence proof.
+https://arxiv.org/abs/hep-lat/9403026
+The relevant PDF table was inspected visually.
+
+The remaining sector is consequently real, not removable by assuming
+that small-curvature stationary fields must be reducible. The companion
+LowMorseIndexConfinement.txt excludes all uniformly index-at-least-two
+regions under actual low-state weight. Index-zero/index-one critical
+fields and degeneracies need further global transport or mixing estimates.
+The continuum exponential correlation bound remains UNPROVED.

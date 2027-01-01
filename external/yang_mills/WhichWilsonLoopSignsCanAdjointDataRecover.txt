@@ -1,0 +1,251 @@
+Which Wilson loop signs can the adjoint links recover on a physical grid?
+
+18 November 2026. On an even periodic four-dimensional homogeneous SU(2)
+Wilson lattice, write u_p=Tr U_p/2, A_e=Ad U_e, and beta for the
+inverse bare coupling. The actual center signs left over after observing
+A are distributed with the Wilson weight. The claims below concern this
+law, including its normalizers. On the matched meshes N=P/a with fixed
+physical P, beta/log(1/a)->c_G=11/(3 pi^2). These are analytical
+recovery estimates. A mass gap for the surviving adjoint field is open.
+
+1. The posterior sign error has exponential coefficient six
+
+For M distinct elementary plaquettes, from the adjoints in fixed fine
+neighborhoods of them one can predict all M signs of u_p with error at
+most C M exp[-6 beta+C log(2+beta)]. Even given the ENTIRE adjoint
+history, the joint probability of correctly predicting every sign is
+at most (1-p_beta)^(cM), where
+
+    p_beta ~ sqrt(12 beta/pi) exp(-6 beta).
+
+Constants are independent of placement, M and volume for sufficiently
+large sides. Thus on a fixed physical two-dimensional sheet the entire
+sign record can be recovered with probability tending to one, including
+its bounded functions. On a whole physical spatial slice some sign
+information necessarily remains hidden. The critical power of the
+number of faces is 6c_G=22/pi^2. No claim at equality of leading powers
+is needed.
+
+Here is the improved estimate for a disagreement component. In a
+contractible rectangular box B draw a lift V of the true adjoints from
+the free-boundary Wilson sign law, with all edge signs summed. For U
+from the original torus, the relative edge signs have plaquette
+disagreement D=d epsilon mod 2. Connect two disagreeing faces if they
+belong to one elementary three-cube. Each whole connected component C
+is closed on B. Since H^2(B;F_2)=0 it is a coboundary there. Flipping
+V by such a primitive removes C, injectively on the event it is an
+entire component, with conditional weight ratio exp(-2beta sum_C u_p).
+In particular the conditional probability is at most the smaller of
+this quantity and one. This is the free-box switch of
+CenterLiftSwitchingAndAdjointWilsonRecovery.txt, section 3. Taking its
+square-root exponential upper bound before averaging over the true U
+gives, for any specified C of k faces,
+
+ P(C is a whole component) <= E exp(-beta sum_C u_p)
+               <= exp[-(beta-C_0 log(2+beta)) k].                      (1)
+
+The middle expression is exp(-beta k) times the ratio of the partition
+with those k complete prices 1-u_p deleted to the original partition.
+For that ratio apply the site-cut chamber inequality proved in
+PartialCenterTwistPhysicalTimeAndContactCost.txt, section 2, with unit
+chambers in all four axes. Split boundary-face prices by their incidence
+fraction. Every disseminated deletion pattern has nonnegative action
+and partition <=1 in price convention. Tree gauge and beta^(-1/2)
+caps for the remaining 3V+1 links bound log(1/Z_0)<=C V log(2+beta),
+where V is four-volume in sites. Only at most 4k out of V unit chambers
+are affected. Taking the geometric mean gives (1). It applies to
+arbitrary sets of faces in any orientations and to long time covers.
+
+There are at most C_1^k candidate connected k-face sets containing
+a given face, by bounded-degree enumeration of a tree traversal.
+An interior component supported away from the box boundary has at
+least six faces. Under four-dimensional lattice duality it is a
+compact dual two-cycle: for each edge of one of its squares there
+must be a second square, and these four squares are distinct. Its
+total area is even because a compact two-cycle in the infinite
+cubulation is a finite boundary of three-cubes, each with six faces.
+This gives at least six. Components reaching the boundary from the
+target in a sufficiently thick fixed collar are already bigger.
+Summing (1) therefore bounds single-face error of the random free
+lift by exp(-6 beta+O(log beta)). Choose the more probable sign under
+that free-box law for a deterministic decoder. Whenever that choice
+is wrong, a fresh draw is wrong with conditional probability at least
+1/2 given U. A union bound proves the upper assertion for M faces.
+
+For the converse select at least c M target faces separated by a
+fixed number of steps, using bounded incidence, and choose one edge
+of each. Reveal every fundamental link except those edges, as well
+as all the adjoints. No action plaquette meets two unrevealed edges.
+Before revealing their adjoints, conditional on the other links they
+are independent with one-link densities proportional to exp(t x)
+relative to SU(2) Haar, x the coordinate along the normalized staple
+axis, 0<=t<=6 beta. At fixed adjoint the two choices q,-q have opposite
+sign for the target plaquette, except on null sets. The average
+single-link minimum classification error, conditional on the other
+fundamental links, is
+ p(t)=int_(-1)^0 exp(tx) sqrt(1-x^2)dx / int_(-1)^1 exp(tx) sqrt(1-x^2)dx.
+This is the less-favored mass in the two possible lifts averaged over
+their observations. Its derivative is Cov_t(1_(x<0),x)<=0. Endpoint
+Laplace asymptotics give p(6 beta)~sqrt(12 beta/pi)exp(-6 beta).
+The independent binary posteriors maximize joint success by picking
+their separate more likely choices. Their adjoint observations also
+factor given the oracle's other links. This proves the upper bound on
+success, even with the oracle. Equivalently the Shannon entropy of
+the M signs given the adjoints lies between c M p_beta and
+C M exp[-6 beta+C log(2+beta)]: condition on the oracle for the lower
+bound, use binary entropy >=2 log(2) times its smaller probability,
+and sum the single-bit entropy bounds for the upper bound.
+
+2. A perimeter bound for a coarse Wilson loop
+
+Consider a square coordinate loop of l by l fine steps with tiled
+spanning disk Sigma. Only adjoints in an enclosing rectangular box
+with fixed fine margin about the disk in all four directions are
+needed. Predict the sign of its fundamental normalized Wilson trace
+by the more probable sign for the free lift in that box. For an
+embedded box on the physical schedule the probability of error is
+at most
+ C l exp[-6 beta+C log(2+beta)] + C l^2 exp[-24 beta+C log(2+beta)].   (2)
+
+To check the perimeter factor, for a free lift V the relative trace
+sign is (-1)^<D,Sigma> by the link-sign Stokes identity. A nonzero
+intersection mod 2 requires some entire component with odd pairing.
+For components of size k<24 choose the collar sufficiently thick
+(an absolute fixed number of steps). Any such component meeting
+Sigma extends by zero to a compact closed cochain on Z^4. It fits
+in a box of diameter O(k+1) there with support strictly in its
+interior. If its support is further than C(k+1) from the loop,
+this box can be taken disjoint from the loop. Relative H^2 of the
+four-ball is zero, so the component is the differential of an
+edge-sign cochain supported in that box, also after zero extension.
+Its pairing with the disk then equals its primitive's pairing with
+the loop, zero. Thus the possible small contributing components
+must touch a fixed-width neighborhood of the perimeter. The number
+of candidate roots is O(l) for these bounded k. Their minimum size
+is six, as in section 1. Components of size >=24 have a root on
+one of the O(l^2) faces of the disk. Summing (1) with each count
+and using the deterministic more-probable choice proves (2).
+The argument avoids assigning independent signs to the small faces.
+The second term is negligible relative to the first on this schedule
+since l<=N and 18c_G>1. A rectangular loop of bounded aspect uses
+the same estimates with its perimeter and area. Exact zero traces
+are Haar-null on the finite Wilson law.
+
+3. Simultaneous reconstruction on an increasingly fine physical grid
+
+Take a D-dimensional coordinate box of fixed physical side in the
+space-time lattice, with D=3 (spatial) or 4. Inside it take a regular
+coarse grid of physical spacing of order a^alpha, 0<alpha<1; its
+edge lengths in fine steps are comparable to l=a^(alpha-1). One
+may trim the outer box to fit, or use intervals with bounded aspect.
+For a full torus the statements about all Wilson words below are
+restricted to cycles trivial in mod-2 ambient homology, unless the
+D missing winding lift signs have been specified. A global flat center
+change can change a winding loop at no cost and leaves all A fixed.
+
+Apply the per-loop decoder of section 2 to every elementary coarse
+face. Given the adjoint data on the coarse edges choose reference
+lifts there. The decoded trace signs give the relative sign products
+around every coarse face by comparison with the reference traces.
+On the event that they are all correct the corresponding coboundary
+equations are consistent. Solve these finite linear equations over
+F_2; use any choice on the failure event. On a box any two solutions
+are related by a vertex center gauge, since H^1=0. Thus the resulting
+coarse link field agrees with the true fundamental coarse links up
+to such a gauge simultaneously on the entire graph, for the same
+choice of reference adjoint frames. In particular ALL gauge-invariant
+bounded Wilson loop functions of that graph agree on this event. On
+the torus the remaining differences are flat winding changes.
+
+The union bound in (2) runs over O(a^(-D alpha)) coarse faces. The
+leading count is their total fine perimeter, O(a^(-1-(D-1)alpha)).
+Consequently the failure probability is at most
+             a^[6 c_G-1-(D-1)alpha+o(1)].                             (3)
+The adjoint information used is confined to the union of fixed-width
+fine neighborhoods of the filled coarse faces. When D=3, only a fixed
+number of time layers is required. The probability tends to zero for
+alpha<(6 c_G-1)/(D-1), approximately 0.61453 for a spatial grid and
+0.40969 for a space-time grid.
+
+These exponents are sharp away from the equality case for the claim
+of recovering EVERY bounded loop test on the grid in sample L2.
+Inside the same box choose c a^(-D alpha) separated coarse face loops
+from a sparse subgrid, with disjoint edge sets. Join them at a base
+point by arbitrary connecting paths, traversing each connecting path
+and its inverse in each excursion. Trace the resulting single Wilson
+word and take its sign W in {+1,-1}. The mod-2 incidence on the graph
+is the union of the chosen face perimeters. From these choose
+M >= c a^(-1-(D-1)alpha) mutually noncofacial fine edges, by a
+bounded-degree packing. Each occurs oddly in the word. Grant all other
+fundamental links and all adjoints. Changing the sign of any one
+unrevealed link reverses W regardless of the values of the others,
+by centrality. Zeros of the trace are null since this analytic word
+is nonzero at identity. As in section 1, the average absolute bias of
+each remaining binary choice is 1-2p(t)<=1-2p(6 beta). Thus
+
+ E |E[W | all A]| <= [1-2p(6 beta)]^M.                               (4)
+
+Here one first conditions on all oracle links AND observed adjoints,
+then integrates the independent adjoint observations, and finally uses
+conditional contraction to remove the oracle. When alpha exceeds the
+critical power, M p(6 beta) diverges. Then the optimal squared
+prediction error from all adjoints tends to one as E W^2=1. The
+adversarial word uses a growing number of loops. This obstruction
+does not assert loss of any fixed continuum Wilson word.
+
+4. A spatial slice estimate in the actual transfer norm
+
+For a spatial grid in a contractible box, use reflected, equal time
+margins for the free-box decoder on each disk. The binary rule acts
+on the trace sign and uses time-reflection-invariant tie breaking.
+Let E be the event of some wrong coarse-face sign. Its guarded block
+transfer K_E is self-adjoint with a nonnegative integral kernel. Take
+the guard of a fixed even thickness h in ticks, with disjoint blocks'
+free boxes separated by a margin. For q blocks on a qh-period torus,
+sample independent auxiliary free signs for the selected faces, given
+the original U. If all q event tests fail to decode correctly, choose
+one wrong face in each block. For that choice fresh sign draws are
+wrong in all q with conditional probability >=2^(-q). For prescribed
+components C_1,...,C_q responsible for these discrepancies, conditional
+independence of draws and the switch bound used in (1) give the upper
+bound exp(-beta sum_{p in union C_i} u_p) before averaging, with no
+repeated faces. The common erasure bound applies to their total size.
+Summing the choices separately in each block gives
+
+ Tr[K_E^q]/Tr[K^(qh)] <= [epsilon_grid]^q,
+ epsilon_grid <= C (# coarse faces) [l exp(-6 beta+C log(2+beta))
+                                  + l^2 exp(-24 beta+C log(2+beta))].
+Even q suffices. Taking q-th roots and then q to infinity at fixed
+cutoff proves ||K_E||/lambda^h<=epsilon_grid, where lambda=||K||.
+This also works for all elementary signs on an arbitrary spatial
+M-face sheet using fixed boxes per face and just the first cost in
+section 1, giving C M exp(-6 beta+C log(2+beta)).
+
+For every bounded gauge-invariant F of the spatial coarse field one
+can thus use a function of nearby adjoints whose normalized h-tick
+insertion differs in operator norm by <=2||F|| epsilon_grid from the
+original insertion. On success the reconstructed fine-sign class
+gives the same F. For a gauge-independent convention on failure,
+use zero for inconsistent signs and, for winding-invariant F, take
+any compatible flat lift on success of the equations. The decoded
+relative sign equations and trace-based decisions respect site gauges;
+a choice of reference lifts does not affect such F. The absolute
+kernel difference is dominated by the event kernel times the amplitude
+bound. Positivity gives the norm result. The same reflection-counting
+argument gives the failure probability directly at the original
+matched circumference; using time covers for the norm does not
+exchange continuum and period limits.
+
+5. What this establishes about the mass-gap path
+
+This controls the passage from fundamental to adjoint data for a
+growing physical network, including signs of an entire sheet and
+arbitrary bounded measurements on the admissible grid. It retains
+the original normalized law. It does not estimate the correlation
+between the two reconstructed ADJOINT measurements at separated
+physical times. Pointwise agreement at the stated probability need
+not even control arbitrarily renormalized continuum sources whose
+amplitudes exceed its inverse. The existing reflected-core argument
+in CenterLiftSwitchingAndAdjointWilsonRecovery.txt uses conditional
+cancellation for those fixed calibrated sources. Neither type of
+reconstruction contracts the surviving adjoint heat transfer.

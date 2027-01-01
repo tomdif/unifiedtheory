@@ -1,0 +1,18 @@
+import UnifiedTheory.Audit.WilsonClockMassBounds
+
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.mass_nonneg
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.normalized_axial
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.normalized_diagonal
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.spectator_mass_match
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.signed_lift_even
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.signed_lift_odd
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.squared_moment
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.boost_parameter
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.mass_from_parameter
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.null_identity
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.strict_overlap
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.mass_preserved_after_shift
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.three_axis_chain
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.positive_witness
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.lightlike_iff
+#print axioms UnifiedTheory.Audit.WilsonClockMassBounds.common_mass_bound

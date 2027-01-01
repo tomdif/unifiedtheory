@@ -1,0 +1,160 @@
+Neutral endpoint weights on a growing Wilson tube with flat exterior
+19 November 2026
+
+Even with exactly identity exterior and arbitrarily small total action,
+the original compact SU(2) tube at temporal length j=AR can have centered
+endpoint maximal correlation arbitrarily close to one after positive
+reweighting of its two ports. The endpoint observables and weights can be
+gauge invariant and global-color singlets. This is an obstruction to a
+worst-case endpoint-weight argument for the homogeneous Wilson mass gap.
+The weights in this construction are chosen explicitly through the port
+kernel and can differ from the Perron weights of the original law.
+
+1. Physical pinned tube and its linear boundary problem
+
+Take the pinned geometry of PinnedPhysicalCollectiveMode.txt, sections
+1-3. The spatial free links are the three forward links from each vertex
+of {0,...,R-1}^3; all other spatial links are I. Integrate the temporal
+links at the interior vertices {1,...,R-1}^3 and fix the rest to I. Let
+H_j(X,Y) denote the original unnormalized Wilson j-step density of spatial
+walls X,Y, including half the spatial action on each end. Write b for the
+bare coupling, R=floor(b^(1/1000)), j=A R for any fixed positive integer A.
+D is the gradient from interior anchored vertex fields, C the spatial
+curl on all touching plaquettes, and Pi the projection onto ker D* in the
+real one-color link space. Since C D=0, C*C preserves ker D*. Choose a REAL
+unit eigenvector v in this transverse space with lowest eigenvalue lambda.
+By the zero-extended curl kernel and the explicit transverse variational
+test in PinnedPhysicalCollectiveMode.txt, sections 3 and 6,
+
+                  0 < lambda <= C/R^2.                               (1)
+
+Use the two walls X(x)_e=exp(i sigma_3 x v_e), x=0 or s, where s=R^(-20).
+They are distinct even after anchored gauge and color rotation. Indeed
+Cv is nonzero, and the tiny abelian plaquette angles s(Cv)_p cannot be
+nonzero multiples of 2pi. The walls tend uniformly to identity.
+
+In the linear problem the magnetic quadratic is ||C X_t||^2/2, with
+half endpoint weights. Minimizing the temporal quadratic over the temporal
+gauge variables gives ||Pi(X_(t+1)-X_t)||^2/2. Therefore the scalar
+modal solution with walls x v,y v has minimum
+
+ Q_*(x,y)=(d/2)(x^2+y^2)-k x y,
+ d=sinh(theta)coth(j theta), k=sinh(theta)/sinh(j theta),
+                 theta=arcosh(1+lambda/2).                          (2)
+
+Derive this from the interior recurrence with diagonal 2+lambda and
+off-diagonal -1, as in LocalWilsonActionDefectsAndTheTransferEnergy.txt,
+section 10. All other modes have nonnegative action with zero endpoints.
+Since j theta is bounded in terms of A, k>=c_A/R. Linear interpolation
+already gives Q_*(x,y)<=C_A s^2/R for these walls. The scalar minimizing
+profile itself is admissible as a compact Cartan history with identity
+temporal links. Its price is <=Q_* by 1-cos(w)<=w^2/2, with these exact
+walls and without any gauge fixing of its integrated variables.
+
+2. Uniform lower comparison for unrestricted non-Abelian competitors
+
+Let S_* be the minimum compact Wilson price for these walls. Then
+
+        Q_*(x,y)-C_A R^10 s^3 <= S_* <= Q_*(x,y).                   (3)
+
+To prove the lower bound it is enough to consider a minimizer with
+S<=C_A s^2 by the trial history. At each time fix all incoming 1-links
+of the interior vertices to I, by the anchored forest based at x_1=0.
+Every remaining spatial link in this representative has class angle
+<=C R^2 sqrt(S). For clarity, connect its ends to a common external
+root along fixed exterior and anchored tree links. The closed word has
+length O(R). Reordering coordinate steps and cancelling them fills it
+with at most C R^2 plaquettes, possibly repeated. Bi-invariance bounds
+the angle of its product by C R^2 times the largest face angle, which
+is <=C sqrt(S), including the spatial endpoint half-weights. The exterior
+of a spatial slice can be extended by identity for this argument. Every
+transformed temporal link also has angle <=C R sqrt(S): telescope its
+chain of temporal plaquettes to the identity temporal link at the
+anchoring plane using the tree links equal to identity at both times.
+These gauge transformations preserve action and may alter each end wall
+only within its anchored orbit. For the Cartan walls the transformation
+is Cartan itself; the logarithms of their new spatial links differ from
+x v and y v only by anchored gradients, since no angles wrap at these
+amplitudes. Their transverse projections remain exactly x v and y v.
+
+Take principal Lie algebra logs on the entire gauged history. For any
+plaquette containing at most four links of log norm <=h sufficiently
+small, 1-Re(product) differs from half the squared norm of the signed
+additive curl by at most C h^3. This is Taylor's theorem at identity,
+with a universal remainder for these fixed word lengths. Here h<=C_A R^2 s
+and there are <=C_A R^4 faces. Thus the discrepancy between the actual
+action and the full linear quadratic (keeping temporal log variables)
+is <=C_A R^10 s^3. Projection removes only the nonnegative longitudinal
+and unused-mode quadratics. The projected endpoints are those of (2).
+This proves (3), uniformly over all the compact gauge competitors.
+
+3. Positive Haar integration and orbit averaging
+
+Write H_j^sng(X,Y)=int_SU(2) H_j(X,hYh^(-1)) dh for the global
+color-singlet port kernel, i.e. compression to invariant functions under
+simultaneous conjugation of all spatial links. The pinned kernel is
+invariant under anchored gauge at each endpoint and simultaneous color
+rotation of both endpoints. Therefore H_j^sng is invariant separately
+at both endpoints, is symmetric, and has the same integrals as H_j on
+invariant endpoint tests. Let H_xy denote its value at X(x),X(y).
+Using (3) and Haar measure of total mass one gives
+
+     log H_0s = log H_s0 <= -b Q_*(0,s)+C_A b R^10 s^3.           (4)
+
+The zero end is invariant under color rotation, so the orbit integration
+introduces no extra error. For H_00 and H_ss take caps of radius b^(-2)
+about each integrated link in the abelian trial history, and about the
+identity in the additional global conjugation integral. Each cap has
+mass >=c b^(-6). There are O_A(R^4) variables. Each plaquette price is
+Lipschitz in its at most four entries in geodesic distance. Perturbing
+a wall by the indicated single color rotation also costs O(b^(-2)) per
+link. Therefore
+
+     log H_xx >= -b Q_*(x,x)-C_A R^4 log b,      x=0,s.              (5)
+
+Taking the signed four-wall difference and using 2Q_*(0,s)-Q_*(s,s)-
+Q_*(0,0)=k s^2 yields
+
+ log [H_00 H_ss/(H_0s H_s0)]
+     >= b k s^2-C_A b R^10 s^3-C_A R^4 log b
+     >= c'_A b R^(-41)  -> infinity.                              (6)
+
+In the last step R^11 s ->0 and R^45 log b=o(b). One may also insert
+a continuous nonincreasing cutoff of the TOTAL tube action which equals
+one below eta/2 and vanishes above eta, for ANY fixed eta>0. Bounds (4)
+only decrease on the mixed kernel; (5) is unchanged for large b because
+the entire caps have action O_A(s^2+R^4 b^(-2))=o(1). For even a cutoff
+at the vanishing threshold eta_R=R^(-30), those caps are still admitted.
+The mixed kernels remain positive by the same Cartan interpolation. Thus
+the four-wall obstruction persists among very small-action histories.
+
+4. Centered observables for two actual positively weighted ports
+
+Choose arbitrarily narrow neighborhoods of the two orbits in the spatial
+orbit space; their Haar preimages have positive measure. Continuous
+nonnegative bump weights normalized to mass one approximate each orbit
+for purposes of the continuous invariant kernel. Use the same positive
+mixture weights at both ends. In the limit of narrow neighborhoods,
+choosing the orbital mixture amplitudes in ratio w_0/w_s=sqrt(H_ss/H_00)
+equalizes the two diagonal table entries. The symmetric two-point table
+then has unbiased binary marginals, and its sign correlation is
+
+      (sqrt(chi)-1)/(sqrt(chi)+1),   chi=H_00 H_ss/(H_0s H_s0).
+
+By (6) this tends to one. For each regulator take sufficiently narrow
+neighborhoods, then add an arbitrarily small positive constant to the
+port weights and use continuity of the normalized integral. This gives
+strictly positive finite-regulator weights and neutral endpoint observables
+with squared-integrable centered correlation tending to one. The weights
+are applied separately at the two ends; no shared extra binary label
+has been introduced. The global singlet projection eliminates a pure
+color-orientation interpretation of this result.
+
+This calculation concerns the original pinned Wilson kernel at the
+specified growing cutoff scale. It rules out a uniform contraction over
+all independent positive boundary weights even with flat exterior and
+even after discarding histories of large total action. A stationary
+Perron gap is a statement about a specified pair of endpoint weights.
+For the full Wilson construction one must use the actual endpoint law
+or an averaged estimate controlling its departure from a tractable law.
+No counterexample to a physical mass gap follows from (6).

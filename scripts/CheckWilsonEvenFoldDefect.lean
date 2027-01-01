@@ -1,0 +1,16 @@
+import UnifiedTheory.Audit.WilsonEvenFoldDefect
+
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.one_character
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.finite_characters
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.restores_tail
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.weighted_square
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.sum_square
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.exponential_cancels
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.difference_decomposes
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.ignore_mid_odd
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.symmetric_tolerance
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.average_defect
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.transport_odd
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.transport_zero
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.monotone_ratio
+#print axioms UnifiedTheory.Audit.WilsonEvenFoldDefect.upper_cost

@@ -1,0 +1,183 @@
+SPATIAL SEPARATORS FOR CALIBRATED POSITIVE-TIME SOURCES
+
+At fixed physical period, a fixed calibrated positive-time Wilson source
+can be represented up to a vanishing original OS norm error by a source
+on the gaps between disjoint microscopic spatial boxes. This argument
+integrates temporal links at the interior gauge vertices as well as
+spatial links in the boxes. The source construction and its coupling
+schedule are granted. This is an analytical derivation.
+
+1. Scope of the approximation
+
+Choose an interval I containing the complete temporal footprint of F_a,
+strictly inside the positive half. Include its full stencil. Choose
+a larger interval J still strictly inside that half. At each end there
+are L_a fine steps of empty buffer. It suffices that L_a is bounded
+below by a positive multiple of a^(-s) for a fixed s in (0,1].
+When s<1 the buffer can shrink in physical units. Suppose
+||F_a||_infty <= C a^(-K), as derived for the admitted fixed primary
+words and compact smearings in CalibratedCoreScreeningAndOSRecovery.txt.
+The constants may depend on the source and fixed physical period.
+
+Pack the spatial torus with fixed R by R by R site boxes separated by
+two unused root layers. In each box keep as variables to be integrated
+all outgoing spatial links with roots in the box, and all temporal
+links at vertices whose six incident spatial links are in that box.
+Integrate every such temporal bond between consecutive slices of J,
+including the two wall-adjacent steps. For the actual conditional law
+the two endpoint spatial slices are held fixed. One can use any
+polynomial number of the boxes. The rest of the links are the separator
+data. The guard layers ensure that every Wilson plaquette containing
+integrated variables involves just one box. The original conditional
+law factorizes over boxes given these data and both endpoint slices.
+
+There exists a bounded gauge-invariant positive-half source F_sep for
+gauge-invariant F_a supported as above. Within J it reads only the
+separator links, even at its two endpoints (the box spatial coordinates
+at both endpoints are integrated in constructing F_sep). It obeys, for
+each fixed R, fixed period and every power p>0,
+
+                       ||[F_a]-[F_sep]||_OS = o(a^p).                  (1)
+
+Any original source dependence outside the selected boxes is carried
+through. Constants can depend on R. The theorem concerns actual spatial
+separators and does not identify them with a prescribed renormalization
+group observation.
+
+2. Source-free transfer after integrating interior temporal links
+
+Consider one empty block of m time steps. Let Q be its interior vertices
+with six free incident spatial links. For one step, fixing the interior
+temporal links to I gives a positive spatial kernel K_j with the actual
+conditioned external spatial and temporal links. If h is a simultaneous
+spatial gauge at Q and I elsewhere, then K_j(h x,h y)=K_j(x,y).
+Every fixed spatial letter has both endpoints outside Q. Every kinetic
+word incident to Q contains only its two slice arguments and the two
+endpoint temporal letters. These facts give the simultaneous covariance
+directly, also when exterior temporal transports vary with time.
+
+In the original law the temporal variables at Q are integrated with
+probability Haar. On a source-free step they act by an independent
+gauge rotation of the output slice at Q. Thus the actual kernel is
+K_j Pi, with Pi the group average at Q. It commutes with K_j. An entire
+empty block gives (K_1 ... K_m) Pi. An average over independent changes
+of the input to a positive operator cannot increase its projective
+image diameter. This proves the same block screening estimates for the
+integrated kernel. Within I, where a source may contain temporal links,
+the original full source law is used without this source-free reduction.
+
+3. Arbitrarily small block rectangle coefficient, for each fixed R
+
+Sections 7 and 8 of FixedSpatialTubeTemporalTransfer.txt prove that for
+every d>0 one can choose a finite m and then a positive eta such that a
+good block has kernel rectangle diameter at most beta*d for all large
+beta. Good means some collar gauge puts its conditioned letters within
+eta of I. For the integrated case these are the exterior spatial and
+exterior temporal letters. Once the exterior is in this gauge, the
+interior temporal integrals allow setting their fixed-kernel arguments
+to I and applying Pi as above.
+
+Here is why the arbitrary fixed R used in (1) is allowed. Extend a slice
+by I to the surrounding spatial lattice. If its complete touching
+spatial plaquette action V vanishes, path transport is independent of
+path by elementary plaquette moves. A flat slice is therefore h dot I,
+where h is I at every vertex connected to the exterior by fixed spatial
+edges. Those vertices include all vertices outside Q: at a vertex with
+a zero root coordinate there is an incoming fixed edge to the exterior,
+and a vertex at an upper external face has an exterior path of fixed
+edges. At h dot I one can interpolate h to I in k equally spaced steps,
+staying spatially flat, with total kinetic cost at most C_R/k.
+
+For the identity transfer let p_j(x) be the least j-step action from x
+to I. Padding makes p_j decrease to p. The functions have a uniform
+Lipschitz constant at the first endpoint for j>=1, so p is continuous
+and convergence is uniform by compactness. In particular p vanishes on
+all spatially flat configurations, and sup_{V(x)<=epsilon}p(x)->0.
+An m-step optimal path from x to y costs at most C_R by passing through
+I. It has an internal slice with V<=C_R/(m-1). Cutting there gives a
+lower bound p(x)+p(y)-o(1), uniformly as m tends to infinity. Passing
+through I at the middle step gives the matching upper bound. The
+resulting separated cost has zero rectangle. The fixed-block perturbation
+and Haar cap estimates in the companion note give the asserted beta*d
+diameter for any fixed R. The choices are made in the order R,d,m,eta,beta.
+
+For each buffer the probability that fewer than half its m-step blocks
+are good is <= exp(-c_R beta floor(L_a/m)) eventually. This follows
+from the spatial tree filling, original full Wilson reflection bound
+and exponential Markov calculation in TemporalThicknessActionAndExteriorCost.txt
+section 4 and FixedSpatialTubeTemporalTransfer.txt section 8. When interior
+temporal links are integrated the good condition involves fewer fixed
+letters, so the same probability upper bound applies. Alternatively
+use the original full trial gauge on all letters and restrict it to
+the exterior. All constants here remain fixed with respect to a.
+
+4. Positive-half source with independent Haar endpoints
+
+First condition in the ORIGINAL measure on the separator, on the two
+endpoint slices of J, and on all data outside J. Denote the conditional
+mean by QF_a. Locality makes it positive-half measurable and actual
+tower conditioning at the two reflection boundaries gives [QF_a]=[F_a].
+
+To define F_sep use the same Wilson words and original weights inside
+J and the same source, but integrate the endpoint spatial links of
+each box with independent Haar priors. Include the corresponding endpoint
+magnetic half-actions as in the slab kernel, and divide by its exact
+normalizer, for each given separator. Each endpoint magnetic half-action
+occurs once and cancels when that endpoint is fixed. The comparison requires positive
+endpoint messages and works for this choice. Gauge-invariant sources
+give gauge-invariant functions of the remaining links by a Haar change
+of variables, including independent changes at the endpoints. No
+nonlinear function of the source is taken. The supremum is at most
+||F_a||_infty. The observable can require the entire separator and
+every relevant time slice of J.
+
+For one box, compare the two laws on its FULL interior window I.
+Its two endpoint messages have propagated through the left and right
+buffers. The first good block bounds the Hilbert distance by beta*d
+even for an initial fixed endpoint. Every further good block multiplies
+it by at most tanh(beta*d/4). All other blocks are nonexpanding.
+Thus, on the good-count event, the log oscillation of the window
+density ratio is at most
+
+              2 beta*d [tanh(beta*d/4)]^(floor(L_a/(2m))-2).
+
+This uses both messages, normalizes both laws, and leaves the entire
+joint path density inside the window unchanged, including its temporal
+variables. Fixed Dirac endpoints can be treated by columns of the
+first positive kernel. The conditional product over boxes adds their
+log oscillations, even for sources depending jointly on many boxes.
+
+On the granted SU(2) trajectory beta=(c_G+o(1))log(1/a), choose d
+so c_G*d/2<s. Since log tanh(beta*d/4)<=-2 exp(-beta*d/2), the summed
+oscillation tends to zero faster than every mesh power, including a
+polynomial box count. The union probability of the bad-count events
+does likewise by section 3. On typical data the pointwise difference
+|QF_a-F_sep| is at most (exp(summed oscillation)-1)||F_a||_infty.
+On exceptional data use 2||F_a||_infty and integrate its square against
+the ORIGINAL exterior marginal. This gives o(a^p) for every p in the
+Euclidean L2 norm of the difference. Reflection Cauchy-Schwarz bounds
+the OS seminorm by this Euclidean L2 norm and proves (1).
+
+5. Density of the remaining data and the physical open question
+
+At fixed R and small mesh the uncovered spatial-root fraction is
+1-(R/(R+2))^3 plus the torus packing remainder O(R a / period).
+Only an additional boundary layer of temporal vertices per box stays
+unintegrated. Thus the retained fraction is O(1/R) as R grows after
+the mesh limit. For each prescribed sequence of integer R values one
+can choose a diagonal R(a) increasing sufficiently slowly that (1)
+holds for a fixed source (or a prescribed countable list by successive
+thresholds), with R(a)a->0. No explicit uniform rate in R is used.
+Density refers to variables within J. The separator is still spatially
+dense at any fixed physical resolution.
+
+For two fixed reflected or translated positive-time source vectors with
+the original bounded OS norms, (1) and Hilbert-space Cauchy-Schwarz
+transfer their mixed Gram form at each admissible fixed separation.
+The missing quantity is the large-physical-separation covariance of
+these separator observables in their actual induced Wilson law. They
+are not independent from one cell boundary to another. Reapplying the
+same conditional estimate after deleting those boundaries would require
+a new estimate for their induced action or a comparison to physical
+heat. Equation (1) alone imposes no positive lower threshold on the
+spectrum of that surviving evolution.

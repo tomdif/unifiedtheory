@@ -1,0 +1,102 @@
+Coordinate sheets and disjoint temporal rings in the one-tick Wilson trace
+19 November 2026. These are bounds on the original finite Wilson transfer.
+
+Let the spatial lengths be L1,L2,L3>=3, V=L1 L2 L3. Write
+z=int exp(-b(1-Re g))dg, h(g)=exp(-b(1-Re g))/z, and h_n=h^{*n}
+for Haar convolution. The maximum of h_n is at identity, by the
+nonnegative character expansion. Normalize the electric transfer
+by z for each spatial link and keep both Wilson magnetic half-weights.
+With Haar gauge projection the one-tick trace satisfies
+
+ Tr_phys K <= z^3 prod_i h_(Li)(1) prod_(i<j) h_(Li Lj)(1).       (1)
+
+For equal even spatial sides there is an independent short-ring bound
+
+ Tr_phys K <= z^(-3) [z h_4(1)]^(V/4)
+            <= z^(-3) [z_(2b)/z_b]^(V/4).                        (2)
+
+Here K has its electric normalization, before division by the Perron
+eigenvalue. In (2) the ratio is uniformly below one for b>=1 by
+continuity, strict inequality and its limit 2^(-3/2). This gains an
+exponential in volume in an upper bound on the *raw* one-tick trace.
+It also enters the entropy bound after subtracting the actual vacuum
+energy, as in RareWilsonLevelsAndTheSignedEntropyResponse.txt.
+
+Start with equation (2) of AdjacentWilsonPartitionRatiosFromTheOne-
+TickPhysicalTrace.txt: apart from z^(-3V), integrate the magnetic
+plaquette factors and one temporal factor
+exp[-b(1-Re(g_x U_e g_y^(-1) U_e^(-1)))] for each spatial edge e=xy.
+The single temporal layer has one site variable g_x at every vertex.
+
+For (1), retain the three coordinate circuits through the origin in
+the temporal-factor graph on spatial sites. They share only that
+vertex. Complete their union to a connected spanning graph by tree
+edges to the remaining sites. It has V+2 edges. Drop the remaining
+temporal factors, all <=1. Integrating the tree leaves gives one z
+per edge. With the root g and all spatial links held fixed, gauge
+along each circuit to its last spatial holonomy H. The integral of
+the remaining circuit of length L is z^L h_L(g H g^(-1) H^(-1)),
+up to inversion/conjugation, by repeated central convolution. It is
+at most z^L h_L(1). The three sets of integrated g variables are
+disjoint. This leaves an upper temporal factor z^(V+2) prod h_L(1).
+
+For the spatial integral, use the axial gauge tree of the earlier
+note. It fixes the nonwrapping x links, the nonwrapping y links in
+x=0, and the nonwrapping z links on x=y=0. Set aside the three
+axis windings based at the origin. Retain all three full coordinate
+planes x=0, y=0, z=0 in their respective two orientations. Outside
+these planes retain the elementary pivot faces needed as follows.
+In a forward ordering first resolve, inside each plane, all its
+non-tree, non-axis links using its ordinary two-dimensional axial
+pivots. In yz these propagate the z links across nonwrapping y
+steps, then the wrapping y links along z. In xy they propagate y
+links across x, then wrapping x links along y. In xz they propagate
+z links across x, then wrapping x links along z. The three plane
+interiors use different pivot links. The sole intersections of
+distinct planes are their already specified axis cycles.
+
+Next propagate the remaining y and z links through the nonwrapping x
+steps from x=0, using xy and xz faces with fixed x edges. Finally
+resolve the remaining wrapping x links on their transverse array
+from its two axes, for example along increasing y for each z>0.
+All other edges in each pivot face are earlier. Every non-tree,
+non-axis link occurs as the new link once; their number is 2V-2.
+Compared with the pivot-only bound there is one extra closing
+plaquette on each coordinate plane. Integrate the off-plane pivots
+in reverse order; each gives z and none occurs in a retained plane.
+At fixed axis data the three planar integrals now factor. Cutting a
+plane along its two given cycles produces a disk with fixed boundary.
+Gluing central plaquette kernels across interior edges gives
+z^A h_A(boundary holonomy) for its A faces. Equivalently, undo the
+planar axial tree at interior vertices and contract a dual spanning
+tree; the other interior vertex gauges have probability mass one.
+The boundary holonomy is the commutator of the two axis windings
+up to orientation. Each normalized result is at most h_A(1).
+The retained magnetic face count 2V+1 therefore gives
+z^(2V+1) prod h_A(1). Combining with the temporal factor proves (1).
+
+For (2), tile each xy layer by disjoint elementary circuits of four
+vertices, at both base coordinates even, and connect the V/4 circuit
+components by a tree of V/4-1 edges. At a leaf component hold its
+attachment vertex fixed. Its three remaining g variables integrate
+to a factor <=z^4 h_4(1); the connecting edge then gives z.
+Iteration including the last component gives an upper temporal
+factor z^(V-1)[z h_4(1)]^(V/4). Retain just the magnetic pivot
+faces, with integral z^(2V-2). Since all electric multipliers are
+in [0,1], h_4(1)<=h_2(1)=z_(2b)/z_b^2. This proves (2).
+
+The gains can be combined. Delete from the tiling any square touching
+the three coordinate circuits of (1). At most L1+L2+L3-2 squares
+are deleted. Keep these three circuits and every remaining square,
+and connect the resulting disjoint components and isolated sites
+by a tree. Remove leaf components as above, bounding their circuit
+integrals with their one attachment vertex fixed. This multiplies
+the right side of (1) by [z h_4(1)]^k, where
+k>=max(0,V/4-L1-L2-L3+2), whenever L1 and L2 are even.
+
+In (1) h_n(1)=sum_(l>=0)(l+1)^2 c_l^n. For lengths much larger
+than b, this tends to one at weak coupling: the adjacent Bessel
+ratios are decreasing with the order (the usual Turan inequality),
+so c_l<=(I_2(b)/I_1(b))^l and the base is 1-3/(2b)+O(b^-2).
+The bounds price a finite thermal trace. A positive physical mass
+still requires control of the relative low-energy spectrum.

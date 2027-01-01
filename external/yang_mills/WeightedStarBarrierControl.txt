@@ -1,0 +1,324 @@
+THE ACTUAL CONDITIONAL STAR BARRIER UNDER LOW-STATE WEIGHTS
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical intermediate estimates; no Lean or novelty claim.
+
+WHAT IS CONTROLLED
+ConditionalPairAndStar.txt constructed an actual four-link Wilson
+conditional with a two-peak barrier and a very small conditional gap.
+Its exterior-uniform pair tensorization cost exceeds2^59 at beta4096.
+Here we retain the FULL Wilson measure and the gradient weight of a
+hypothetical low eigenstate. A fixed-radius neighborhood of that
+boundary assignment, including all its gauge copies and translations,
+has an exponentially small WEIGHTED INVERSE CONDITIONAL GAP cost.
+
+The mechanism is explicit. Three outside links have force at least4
+at the reference boundary, regardless of the four free links. A
+stronger summation of the force-moment recurrence supplies enough
+exponential suppression to pay a proved inverse-gap upper bound.
+This controls the specific previous barrier family, not every bad
+boundary, the full4D covariance, or the physical continuum gap.
+
+1. MODEL, BLOCKS, AND THE PRECISE WEIGHTED STATEMENT
+Use the actual periodic4D SU2 Wilson law on sides at least6,
+
+ S=sum_p(1-Re H_p), mu_beta=Z^-1 exp(-beta S) product Haar,
+ A=-Delta+beta grad S.grad,
+
+with the product unit-S3 metric. Let H1 be its weighted Hodge
+operator on one-forms. Suppose H1 omega=lambda omega, omega!=0,
+lambda<=2. Write
+
+ dnu_omega(U,e)=|omega_e(U)|^2 dmu_beta(U)/||omega||^2. (1)
+
+In particular omega=dF is allowed for an exact scalar eigenfunction
+AF=lambda F. A small scalar Rayleigh quotient alone is NOT enough.
+The construction/existence premise remains granted.
+
+For each translated/direction-permuted copy B of the four-link star
+in ConditionalPairAndStar.txt, let gamma_B(out)>0 be its ACTUAL
+conditional product-gradient gap. Let N_B be the exterior neighborhood
+defined in section4, with fixed chord radius delta=1/256. This is a
+gauge-invariant, exterior-measurable event. For ANY fixed assignment
+b:e->B of a star to each link component, and beta>=4, we prove
+
+ E_nu_omega[1_(N_b(e))/gamma_b(e)(out)] <= C_beta,      (2)
+
+ C_beta=(2 exp(16)/3)
+   *[1+(1+beta^2/4)12^3 exp(3/2+sqrt(3))(1+2beta)^(9/2)]
+   *exp(-3beta/4).                                   (3)
+
+The constants do not depend on lattice volume or the assignment b.
+At beta4096, an elementary rational certificate gives C_beta<2^-2941.
+This is an inverse-gap expectation with the state weight actually
+required by conditional Poincare comparisons. It is not an unweighted
+probability substituted into a low-state calculation.
+
+2. SUM THE FORCE RECURRENCE WITHOUT A FACTORIAL MAJORANT LOSS
+An elementary generating-function lemma will be useful. Suppose
+X_0=1, X_1<=a, and nonnegative moments satisfy
+
+ X_(p+1)<=a X_p+216p^2 X_(p-1), p>=1.                (4)
+
+For moments of the bounded forces below, F(t)=sum X_p t^p/p! and its
+derivative converge for every finite t. Summing (4), including the
+p0 inequality, gives
+
+ (1-216t^2)F'(t)<=(a+216t)F(t).
+
+Therefore, for0<=t<1/sqrt(216),
+
+ F(t)<=G_a(t):=(1-216t^2)^(-1/2)
+          *exp[(a/sqrt(216))artanh(sqrt(216)t)].       (5)
+
+This follows by integrating the logarithmic differential inequality
+from F(0)=1. It is an all-moment argument, not an extrapolation from
+a finite list of moments. At t=1/24, using artanh(z)/z<=1/(1-z^2),
+
+                   G_a(1/24)<=2 exp(a/15).           (6)
+
+As an immediate improvement of LowStateForceTails.txt, its existing
+arbitrary-target recurrence has a168 and X_1<=96. Consequently that
+theorem's exponential-moment range improves from t<1/96 to
+t<1/sqrt(216), with bound G_168(t). In particular, for any fixed
+target map T,
+
+ E_nu_omega exp(beta r_(T(e))^2/24)<=2 exp(56/5),
+ r_l=|grad_l S|.                                    (7)
+
+The larger prefactor is explicit. The original bounds remain valid.
+The improvement is in summing their already proved recurrence.
+
+3. THREE SELECTED FORCES, WITH LINK-COMPONENT DEPENDENCE RETAINED
+For the star based at0 with direction0, its free links are based at
+0,e1,e2,e3. Its three outside anchor links l_j are based at2e_j,
+also in direction0. Let
+
+                 R_B^2=sum_(j=1)^3 r_(l_j)^2.
+
+Each r_l depends on l and the18 other links sharing a plaquette
+with it. The three19-link supports are disjoint on sides>=6. Indeed
+their transverse base coordinates lie within distance1 of2e_j,
+whereas the three anchor bases have pairwise transverse distance4.
+The same holds after translation and direction permutation.
+
+The established local derivative bound |d r_l|^2<=54 therefore gives
+
+                         |d R_B|^2<=54.             (8)
+
+Here disjoint coordinate supports remove cross terms; multiplying54
+by three is unnecessary. The statement is Lipschitz at zeros.
+
+GradientForceControl.txt, equation(6), retains all mixed derivatives
+and gives, for any one-form eta,
+
+ Q1(eta)>=(2-15beta)||eta||^2
+   +(beta^2/4)E sum_e r_e^2|eta_e|^2
+   +E sum_(f!=e)||nabla_f eta_e||^2.
+
+For each component e and each of its assigned three anchors l!=e,
+complete the covariant square in the derivative nabla_l eta_e.
+It contributes beta^2 r_l^2/4 and loses at most9beta because
+Delta_l S=3 sum_(p containing l)Re H_p<=18. If an anchor equals e,
+use the existing same-link force term. No derivative entry is used
+twice in one component row. Hence, for EVERY fixed assignment b,
+
+ Q1(eta)>=(2-42beta)||eta||^2
+           +(beta^2/4)E sum_e R_b(e)^2|eta_e|^2.      (9)
+
+Normalize ||omega||=1 and define M_p as the supremum of
+E sum_e R_b(e)^(2p)|omega_e|^2 over all fixed assignments b. This
+is a supremum over a finite family of maps, not a configurationwise
+maximum. Equation(9) gives M_1<=168/beta.
+
+Use the component multipliers h_e=R_b(e)^p. The exact multiplication
+identity from LowStateForceTails.txt includes the necessary matrix
+term
+
+ Q1(h omega)=lambda||h omega||^2+E sum_e |dh_e|^2|omega_e|^2
+ -(beta/2)E sum_(e!=f)(h_e-h_f)^2
+                         Re<omega_e,Hess_(ef)S omega_f>.
+
+Equation(8) bounds the derivative term by54p^2 M_(p-1). The matrix
+term is at most18beta M_p in absolute value: there are18 neighboring
+links per component, each mixed Hessian block has norm<=1, and
+b(f_j(e)) is another allowed fixed assignment. Thus (9) yields
+
+ M_(p+1)<=(240/beta)M_p+(216p^2/beta^2)M_(p-1).
+
+For X_p=beta^p M_p, apply (5) with a240. In particular,
+
+ E_nu_omega exp(beta R_b(e)^2/24)<=2 exp(16).          (10)
+
+Smooth regularization of the force norms, then form convergence,
+justifies the multipliers at zeros. Compactness bounds every moment;
+no unproved spectral concentration theorem is used.
+
+There is also an ordinary Gibbs-probability version, without a low
+state. For a fixed B and a scalar u, completing the three selected
+squares gives
+Dir_mu(u)>=beta^2 E[R_B^2 u^2]/4-27beta E u^2.
+Put u=R_B^p and use(8). The same recurrence has a108, so
+
+                  E_mu exp(beta R_B^2/24)<=2exp(36/5). (11)
+
+Equation(11) is recorded separately; the proof of (2) uses(10).
+
+4. A ROBUST, GAUGE-INVARIANT EXTERIOR NEIGHBORHOOD
+Take the exact beta-dependent boundary assignment from
+ConditionalPairAndStar.txt. Its anchors are U_(l_j)=i,j,k. Five of
+each anchor's incident plaquettes contain no free star link and
+have their positively oriented, anchor-based holonomy equal to that
+same imaginary unit. Only the sixth face involves the free leaf u_j.
+
+Let D_B be the exterior links appearing in either a plaquette touching
+the free star or a plaquette touching one of its anchors. There are
+57 exterior links in the first set and102 in their union. In
+particular every one of the five fixed anchor faces lies in D_B.
+
+Define N_B as follows: there exists a vertex gauge transformation
+after which every link in D_B is within chord distance delta=1/256
+of its reference value. This event depends only on exterior links.
+It includes all gauge copies without a union bound over the gauge
+group. The infimum distance is attained because the relevant gauge
+group is compact. For each fixed exterior any such gauge induces
+separate Haar-preserving isometries on the four free links.
+
+On N_B, each of the five fixed anchor holonomies is within4delta of
+one common unit imaginary quaternion n_j, in a common anchor frame.
+For unit quaternions h,n_j,
+n_j.Im h=1-|h-n_j|^2/2. Consequently the sum of the five imaginary
+parts has component at least5-40delta^2 in direction n_j. The sixth
+face can subtract at most1. Since the force is the sum of these six
+consistently based imaginary parts,
+
+ r_(l_j)>=4-40delta^2>127/32,
+ R_B^2>=3(127/32)^2 on N_B, for EVERY free-star field. (12)
+
+Thus (10) bounds the low-state-weighted probability by
+2exp(16) exp[-(16129/8192)beta]. Equation(11) similarly gives the
+unweighted probability bound with prefactor2exp(36/5). These are
+volume uniform for each fixed assignment/location; no union over
+all lattice sites is silently taken.
+
+The local form estimate is already strong: if each eta_e is supported
+where N_b(e) holds, (9) gives
+
+ Q1(eta)>=[2-42beta+(48387/4096)beta^2]||eta||^2.      (13)
+
+For beta>=4 this coefficient exceeds2. The small conditional gap
+therefore does not produce a low form supported near its boundary
+when derivatives in all original links are counted. The exponential
+estimate controls partial concentration, not merely full support.
+
+5. A LOWER CONDITIONAL GAP, SO THE INVERSE COST IS REALLY CONTROLLED
+Rarity alone would not pay an unknown inverse gap. We now bound it.
+For the REFERENCE star, integrate the three leaves exactly. Write
+
+ H_beta(y)=-beta c_beta sum_j y_j
+                +sum_j log z(beta sqrt(2+2y_j)), |y|<=1,
+ c_beta=m(sqrt(2)beta)/sqrt(2), m=I_2/I_1.
+
+It is concave in y and maximized at0, as proved in the preceding note.
+For F(y)=sum_j[sqrt(2+2y_j)-y_j/sqrt(2)], the exact identity
+
+ sqrt(2)+t/sqrt(2)-sqrt(2+2t)
+       =t^2/[sqrt(2)(1+sqrt(1+t))^2]<=t^2/sqrt(2)
+
+gives 3sqrt(2)-1/sqrt(2)<=F(y)<=3sqrt(2). The earlier cap bound
+on log z and the comparison m(k)>=1-2/k imply
+
+ osc(H_beta)<=K_beta,
+ K_beta=beta/sqrt(2)+3/2+sqrt(3)+3log12
+                                    +(9/2)log(1+2beta). (14)
+
+Indeed H_beta(0)<=3sqrt(2)beta, whereas
+H_beta(y)>=beta F(y)-3/2-3log12-(9/2)log(1+2beta)-sqrt(3).
+Haar comparison therefore bounds the central marginal gap by
+a_beta>=3exp(-K_beta).
+
+Given the center, the three leaves are independent tilted Haar laws,
+with product gap3 and covariance of their sum at most3I/4. Their
+exact response to the center is beta times that sum. Total variance
+therefore gives, with D_I the leaf energy and D_q the central energy,
+
+ Var F<=D_I/3+(1/a_beta)(sqrt(D_q)+(beta/2)sqrt(D_I))^2.
+
+Bounding the largest eigenvalue of this positive2-by-2 form by its
+trace proves the REFERENCE four-link lower bound
+
+ gamma_ref >=3/[1+(1+beta^2/4)exp(K_beta)].            (15)
+
+Both (15) and the previous exponentially small upper witness can
+hold: (15) is smaller and is not an identification of the true gap.
+
+For an exterior in N_B, compare the complete conditional action to
+the reference after its chosen gauge transformation. There are three
+internal faces with two exterior factors, and18 other touched faces
+with three exterior factors:60 exterior factor occurrences total.
+The telescoping unit-quaternion product bound gives a pointwise log
+density difference at most60beta delta in absolute value. Its
+oscillation is at most120beta delta. Normalization constants do not
+affect that oscillation. Thus
+
+ 1/gamma_B(out)<=exp(120beta delta)
+                  *[1+(1+beta^2/4)exp(K_beta)]/3      (16)
+
+on N_B. Every surrounding plaquette that affects the conditional law
+has been counted; outside-only faces cancel as constants.
+
+6. PAY THE INVERSE GAP WITH THE ACTUAL STATE WEIGHT
+Multiply (16) by the weighted probability estimate from(10)-(12).
+Use120delta=15/32 and1/sqrt(2)<3/4. The exact arithmetic margin is
+
+ 16129/8192-15/32-3/4=6145/8192>3/4.                 (17)
+
+The term without exp(K_beta) has a still larger margin. This proves
+(2)-(3). In particular no comparison of a rare-event upper bound
+with an inverse-gap LOWER bound has been made: (16) is the needed
+UPPER bound on the inverse gap.
+
+At beta4096, the bracketed second term of(3) is less than2^104:
+12^3<2^11, exp(3/2+sqrt(3))<3^4<2^7,
+1+beta^2/4<2^23, and(1+2beta)^(9/2)<2^63.
+The full bracket is less than2^105; 2exp(16)/3<3^16<2^26;
+exp(-3beta/4)=exp(-3072)<2^-3072. Hence C_beta<2^-2941.
+This is an exact inequality. Floating-point underflow is not treated
+as an exact zero.
+
+There is a direct block-form consequence. Include all translated
+stars in all four directions, and let P_B be actual conditional
+resampling of its four links. Each original link belongs to exactly
+four such blocks. For an exact scalar eigenfunction with lambda<=2,
+conditional Poincare, exterior measurability of N_B, and(2) imply
+
+ sum_B E[1_(N_B) Var_B F]<=4 C_beta E|dF|^2.          (18)
+
+The factor4 is retained. This controls the contribution of these
+particular bad boundaries to the conditional-variance comparison.
+It does not give a lower bound on the complete block-resampling gap.
+
+7. REMAINING OBLIGATION
+The specific previous conditional barrier now has a controlled
+inverse-gap cost under the true low-state gradient weight, even on a
+fixed-radius neighborhood and including its gauge copies. This is a
+repair of that obstruction to a weighted argument, not a claim that
+all unfavorable boundary configurations have this high-force feature.
+
+Small-force configurations, including nonflat stationary examples
+already recorded in StableFluxHolonomy.txt, are not excluded. There
+is no covering theorem reducing every bad block to N_B or another
+controlled event. The complementary global coercivity, exterior
+covariance, and required physical cutoff rate remain unproved.
+The explicit exp(-3beta/4) error must be compared with any eventual
+continuum target; being exponentially small alone does not certify
+the required physical scale. The earlier0.32203 auxiliary window is
+unchanged. No overall unsurpassable obstruction has been established.
+
+Validation: scripts/probe_yang_mills_weighted_star_barrier.py.
+All identities are derived from the original action and the established
+local form identities in GradientForceControl.txt/LowStateForceTails.txt.
+Diagnostics check the new generating function, exact margins, actual
+boundary and force geometry, perturbations, and the cost comparisons.
+They do not construct a low eigenstate or certify a physical spectrum.
+The modified-Bessel identities underlying the reused one-spin bounds
+were checked in NIST DLMF10.29: https://dlmf.nist.gov/10.29 .

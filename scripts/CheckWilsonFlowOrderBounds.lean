@@ -1,0 +1,11 @@
+import UnifiedTheory.Audit.WilsonFlowOrderBounds
+
+#print axioms UnifiedTheory.Audit.WilsonFlowOrderBounds.product_order
+#print axioms UnifiedTheory.Audit.WilsonFlowOrderBounds.force_slots
+#print axioms UnifiedTheory.Audit.WilsonFlowOrderBounds.mark_slots
+#print axioms UnifiedTheory.Audit.WilsonFlowOrderBounds.input_power
+#print axioms UnifiedTheory.Audit.WilsonFlowOrderBounds.time_depth
+#print axioms UnifiedTheory.Audit.WilsonFlowOrderBounds.enlargement
+#print axioms UnifiedTheory.Audit.WilsonFlowOrderBounds.room_for_restriction
+#print axioms UnifiedTheory.Audit.WilsonFlowOrderBounds.oscillation_margin
+#print axioms UnifiedTheory.Audit.WilsonFlowOrderBounds.predicted_price

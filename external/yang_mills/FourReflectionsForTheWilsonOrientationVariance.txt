@@ -1,0 +1,157 @@
+Four successive reflection estimates for orientation fluctuations
+19 November 2026
+
+1. A result for one Euclidean probability law
+
+Suppose a single translation-invariant Euclidean random field on Z^4
+(or R^4) is reflection positive for all translated planes with normals
+e_i-e_j and e_i+e_j used below. For complex positive-side tests F the
+reflection includes complex conjugation and E[(theta F)F]>=0. Assume
+four real square-integrable local readings B_i(x), translated from the
+origin, covariant as axis labels: under either of these coordinate
+reflections about its own center, B_i and B_j are interchanged and the
+other labels fixed. Individual signs of coordinate axes do not change
+these labels. For B_ij=B_i-B_j put sigma^2=max_ij E|B_ij(0)|^2.
+The readings have common support radius R in the coordinate max norm.
+Reflection invariance gives centered B_ij.
+
+On any translated grid x0+D Z^4, with D>2R, any finitely supported
+complex coefficient profile w satisfies
+
+       E|sum_x w_x B_ij(x)|^2 <= 4096 sigma^2 sum_x |w_x|^2.       (1)
+
+Here D is integral in lattice units. The hypotheses concern the *same*
+law in every step. In the continuum they apply, for example, to a
+Euclidean probability field with ordinary OS reflection positivity,
+rotational covariance transporting that positivity to the needed
+mirrors, and suitably covariant compactly smeared L^2 readings. A
+diagonal component of a polar rank-two tensor transforms in the stated
+way for these signed coordinate permutations. Ordinary covariance
+positivity in the underlying probability space is used as well as OS
+positivity. No continuum identification of Wilson stress fields is
+assumed here.
+
+2. One reflection and arbitrary transverse weights
+
+Take a local real reading Y odd under a reflection through its center
+with root normal r=e_i+e_j or e_i-e_j. In integer grid coordinates
+write z=r.x. Separate the two parity classes of z. On either class,
+the lattice is a translate of H+Zr, H={x in Z^4:r.x=0}. This follows
+from r.r=2: at even z subtract (z/2)r, and for the other class use a
+fixed offset with odd z. The physical normal translation is Dr and
+advances z by 2 in grid coordinates. Write x=x_ref+y+n r, y in H;
+for finite h on H let Y_n(h)=sum_y h_y Y(x0+D(x_ref+y+nr)).
+
+Let C_j(h,g)=E[conj(Y_0(h)) Y_j(g)]; C_0 is positive semidefinite.
+For j>=1, reflecting in the plane halfway between layers 0 and j
+leaves the tangential displacement y fixed. Its equation in physical
+coordinates is r.(x-x0-D x_ref)=Dj. The support of Y_0(h) is on one
+side since |r.(x-x_center)|<=2R<D. That reflection takes the mark
+to its negative in layer j. Thus C_j(h,h) is real and nonpositive.
+By polarization, Q_j=-C_j is a positive semidefinite sesquilinear
+form; stationarity gives C_(-j)=C_j^*=C_j. This step is valid for
+complex and spatially varying tangential profiles.
+
+Ordinary variance positivity applied to L consecutive copies of a
+single h gives the Fejer inequality
+
+  2 sum_(1<=j<L) (1-j/L) Q_j(h,h) <= C_0(h,h).
+  Hence 2 sum_(j>=1) Q_j(h,h) <= C_0(h,h)                         (2)
+
+by monotone convergence. This step uses an unbounded normal lattice.
+For general finitely many different profiles h_n, bound each off-diagonal
+term using |Q_j(f,g)| <= [Q_j(f,f)+Q_j(g,g)]/2. Stationarity and
+(2) show that the sum of the absolute off-diagonal terms is at most
+sum_n C_0(h_n,h_n). The diagonal gives the same sum. Recombining the
+two original parity classes by squared triangle/Cauchy-Schwarz yields
+
+ E|sum_x w_x Y_x|^2
+       <= 4 sum_z E|sum_(x:r.x=z) w_x Y_x|^2.                    (3)
+
+The argument does not translate the profiles themselves when using
+(2). It applies when they are supported in a slice left by an earlier
+reflection or when their signs and spatial phases vary between layers.
+
+3. Two changes of orientation
+
+It is enough to prove (1) for B_12. Apply (3) first with e_1-e_2 and
+then with e_1+e_2. Every remaining coefficient profile is supported on
+fixed x_1,x_2, since their sum and difference are now fixed. The cost
+is at most 16. It is important to use the *linear* identities between
+the actual local readings before the subsequent estimates.
+
+On each remaining profile write B_12=B_13-B_23. The squared norm is at
+most twice the sum of the two squared norms. For B_i3, i=1 or 2, apply
+(3) with normal e_i-e_3. Its level sets fix x_3 since x_i is already
+fixed. On each resulting profile write B_i3=B_i4-B_34. Again use the
+squared triangle inequality. For each B_j4 in this decomposition, j
+has fixed coordinate, so (3) with e_j-e_4 now fixes x_4. The remaining
+variance at each individual site is bounded by sigma^2 |w_x|^2.
+Four uses of (3) and two two-branch decompositions give 4^4 4^2=4096.
+The argument neither bounds the covariance of two arbitrary different
+orientations by zero nor requires it to have a sign.
+
+For the entire fine lattice at fixed D, split into D^4 residue grids
+and use squared Cauchy-Schwarz, paying at most an extra factor D^4.
+For compact continuum test functions f in L^2, write the integral
+as the integral over x0 in [0,D)^4 of the sampled sums and use
+Cauchy-Schwarz in x0. This proves the continuum fluctuation bound
+
+  E|integral f(x) B_ij(x) dx|^2
+                  <= 4096 sigma^2 D^4 integral |f(x)|^2 dx.       (4)
+
+Local L^2 integrability and measurability justify the integrals. In
+particular a smeared tensor orientation difference in such a law has
+bounded covariance spectral density in Euclidean spacetime. This
+allows positive spectral support arbitrarily close to zero.
+
+4. The lattice plaquette interpretation and the geometry restriction
+
+For the SU(2) Wilson action use b(1-Re U_p) for a plaquette price.
+Take P_ij(x) to be one quarter of the sum of the four prices in the
+ij-plane on plaquettes having x as a corner. This symmetrization
+respects both signed-swapping reflections at x; summing over a complete
+torus counts each original plaquette once. Set B_i(x)=sum P_kl(x)
+over k<l not equal to i. All supports fit in fixed R and these local
+definitions obey the exact identities used above. In particular
+
+          2(P_12-P_34)=(B_3-B_1)+(B_4-B_2).
+
+For any common hypercubic region with equal orientation variances A
+and complementary covariance C, Var(sum_x(P_12-P_34))=2(A-C).
+Consequently (1) would bound A-C by a constant times the four-volume
+and the local second moment whenever the single-law simultaneous
+reflection hypotheses hold. A uniform one-plaquette second moment
+for the scaled price suffices to keep sigma^2 uniform in b. For this
+conditional statement the torus is not necessary; centered sums of
+the local readings over an infinite-lattice cube have no ambiguity
+at its boundary.
+
+The ordinary periodic N^4 torus cannot be inserted in the four-step
+proof. For r=e_1-e_2, the far layer r.x=N/2 is mapped by the diagonal
+reflection through the origin to its translate by (N/2,N/2) in those
+coordinates, not fixed pointwise (even N). A tilted torus can be chosen
+for a given orthogonal pair of normals, but switching laws mid-proof
+does not preserve the variance. More generally, if a full period
+lattice Gamma splits orthogonally along each of two nonorthogonal
+roots r,s with |r.s|=1, both orthogonal projections onto their lines
+map Gamma into itself. Starting with a nonzero period along r,
+successive projection onto s then r would produce periods shrinking
+by 1/4, contrary to discreteness. This explains the simultaneous
+geometry constraint.
+
+A sequence of centered free hypercubes supplies the origin-plane
+reflections. Its translated reflection properties require an additional
+argument, for example convergence to a unique translation-invariant
+state independently of boundary convention if such convergence has
+been proved. Convergence of the pressure per unit volume alone does
+not identify the differently normalized local or integrated second
+moments. For the direct versus diagonal torus issue and the distinct
+use of shape-independent pressure in a chessboard bound, see
+M. Biskup, Reflection Positivity and Phase Transitions in Lattice
+Spin Models, Lemma 5.10 and Section 5.5,
+https://www.math.ucla.edu/~biskup/PDFs/private/2008-2010/Biskup-LNM08.pdf .
+
+The estimate proved here is for a common reflection-positive law. It
+does not provide a matched-finite-torus shear susceptibility bound or
+a physical mass threshold for homogeneous four-dimensional Yang-Mills.

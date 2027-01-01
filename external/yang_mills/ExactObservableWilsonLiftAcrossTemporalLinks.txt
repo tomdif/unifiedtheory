@@ -1,0 +1,310 @@
+An exact observable Wilson lift across one temporal layer
+
+18 November 2026. A slice observable has an exactly unbiased
+representative in the retained record augmented by the spins at BOTH
+endpoints of failed worldline bonds. The reconstruction preserves
+physical reflected inner products and separated heat correlations
+without dividing by a preparation norm. Its cost in ordinary path L2
+is explicit and can be large. We also prove obstructions to the same
+conditional-unbiased construction with the original unaugmented record.
+All measures below are the homogeneous finite-regulator SU(2) Wilson
+measures in original link coordinates, with temporal links integrated.
+
+1. Independent temporal links and local failure events
+
+Take an even periodic cubic spatial lattice, N>=4, with either
+stationary infinite time or a matched time circle with distinct
+adjacent layers. Fix a separated set c of spatial-link worldlines:
+no two of its spatial links occur in one spatial action plaquette.
+Let Xi retain the other spatial histories and all temporal links.
+For e=(v,w) write s_(e,t) for its spatial link, h_(e,t) for the sum
+of its four opposite spatial staples (without beta), and q_(v,t) for
+the temporal link from (v,t) to (v,t+1). A good bond on the deleted
+line has |h_(e,t)|,|h_(e,t+1)|>=3.9 and, with u=h/|h|,
+
+ angle(u_(e,t), q_(v,t) u_(e,t+1) q_(w,t)^*) <= theta=pi/18.       (1)
+
+The angles in (1) are round S3 angles. Separation makes each of the
+two h's computable without any deleted spatial link. Xi' is Xi with
+the actual hidden spins at BOTH endpoints of every failed bond, as in
+OneTickWilsonScreeningWithSparseObservedSpins.txt. Pinning an arbitrary
+single endpoint of each bad bond need not reveal the data used below.
+
+Use the even sublattice of spatial vertices. Conditional on the full
+spatial path and all odd-vertex temporal links, all the remaining
+q_(v,t) are independent, also across different ticks. In fact each
+original temporal plaquette contains two neighboring temporal links,
+one at an even vertex and one at an odd vertex, at the same tick.
+The law of a free q at a specified even vertex and tick is precisely
+
+      p(dq)=exp(beta b.q) dq / int exp(beta b.q') dq',  |b|<=6,    (2)
+
+where dq is probability Haar. Its six staples use the incident
+spatial links at t and t+1 and their neighboring odd temporal links.
+Spatial magnetic weights cancel under this conditioning. On the
+stationary path the same statement follows by disintegrating each
+original bridge conditional on its two spatial slices.
+
+For each selected even vertex v, A_(v,t) requires that ALL incident
+deleted links fail (1) on that tick, including those outside the
+support of an eventual observable. If either field at one such
+link has insufficient magnitude, it contributes no forbidden q's.
+Otherwise its good set is a round ball of angular radius theta in
+q-space: multiplying on the left or right by a fixed unit quaternion
+and inversion are sphere isometries. The other temporal endpoint is
+odd and already fixed. Hence A_(v,t) excludes a known union of caps.
+It depends on Xi alone. Its conditional probability p_(v,t) under
+(2) uses the full field b and normally requires missing spatial links.
+ON A_(v,t) all six incident spatial edges at BOTH times are either
+retained or have been pinned. Thus p_(v,t) is computable from Xi'
+on that event. All these formulas use the true conditional normalizer.
+
+2. A quantitative inclusion probability
+
+The volume of a round S3 ball of radius R is
+V(R)=(R-sin(R)cos(R))/pi. There are at most six incident spatial
+links. If n is a mode of (2), the part of its radius-R ball outside
+the forbidden caps has volume at least V(R)-6V(theta), and density
+at least exp[-6 beta(1-cos R)] there. This follows by bounding the
+normalizing integral above by exp(beta|b|). For R=.36 the volume
+difference is greater than .00291 and the exponent coefficient is
+less than .38462. This already gives a positive uniform lower bound
+p_* for p_(v,t).
+
+Separation improves this bound. Two perpendicular links incident to
+v belong to a common elementary spatial plaquette, whichever of
+their orientations is incoming. Hence at most two deleted links
+are incident to v, and if there are two they are opposite collinear
+links. In the three-dimensional tangent space at n choose a unit
+vector y orthogonal to the tangent projections of the at most two
+cap centers z_i. If b=0 use any n. For small fixed delta>0 and
+R'=theta+delta, the point q=cos(R') n+sin(R') y has
+q.z_i=cos(R') n.z_i<=cos(R'). Its ball of radius delta/2 is outside
+every forbidden cap and within theta+2 delta of n. In particular
+one may use
+
+   p_* = V(delta/2) exp[-6 beta(1-cos(theta+2 delta))].           (3)
+
+The exponential coefficient approaches 6(1-cos(theta))=0.0911535...
+as the FIXED delta decreases; the volume prefactor also decreases.
+The auxiliary tangent choice proves the bound only. No extra
+reference direction is needed in the observable or its algorithm.
+
+3. The lift and its exact reflected Gram
+
+Let F be a square-integrable physical slice observable at time t,
+with specified spatial link support B (the entire finite slice is
+allowed). Select the even endpoint of each edge in B belonging to c,
+and let V_B denote the set of distinct selected vertices. With
+A=intersection_(v in V_B) A_(v,t), define
+
+       Fhat_t^+ = 1_A F(X_t) / product_(v in V_B) p_(v,t).         (4)
+
+On the complement define Fhat as zero. On A, every missing edge of
+B is pinned at t, F can be evaluated and all denominator factors
+are known by section 1. This proves actual Xi'-measurability, not
+just the existence of a version computable from the missing path.
+For an empty V_B use the original retained F. The definition is
+invariant for a physical scalar under site gauges: these act on a
+temporal q by a Haar isometry, transport its vMF field and good caps
+together, and preserve numerator, inclusion and probability. Genuine
+electric center symmetries likewise preserve the admissible tests
+and temporal action; the lift transforms as its slice source under
+such symmetries. No symmetry under arbitrary individual magnetic
+link sign changes is required.
+
+Let H_ret record all spatial paths and all odd temporal links. This
+is an auxiliary conditioning for proving identities, not a record
+used to evaluate (4). Conditional independence gives exactly
+
+     E[Fhat_t^+ | H_ret]=F(X_t),
+     E[|Fhat_t^+|^2 | H_ret]=|F(X_t)|^2/product_v p_(v,t).         (5)
+
+In particular ||Fhat_t^+||_2<=p_*^(-|V_B|/2)||F||_2. Construct
+Fhat_t^- from the incoming tick t-1 instead, again demanding failures
+at both endpoints. Time reflection through t sends q to its inverse
+and reverses the comparison in (1), leaving the failure test
+unchanged after that reversal. The true normalized conditional
+probability is pushed forward by the same isometry. Thus the reflected
+positive lift is the negative lift, with complex conjugation in the
+OS pairing. Conditional on H_ret the sets of temporal variables
+used by the two lifts are independent. For any two such sources,
+
+            E[conjugate(Fhat_t^-) Ghat_t^+]
+                    = E[conjugate(F(X_t)) G(X_t)].                 (6)
+
+In fact Fhat_t^+-F(X_t) is OS-null at that plane: use (6), (5) for
+the two cross-terms with F, and reflection. Thus (4) represents the
+same physical cut vector. Positive lifts at any two different ticks,
+or any choice of signs using disjoint temporal layers, likewise
+give the exact unmarked cross-correlation. The true means coincide,
+so the same is true for centered heat signals and their ratios.
+These identities hold before continuum or infinite-period limits.
+The bare squared error in (5) is positive in general. In particular
+OS equivalence does not give zero pathwise conditional variance of
+F(X_t) given Xi'.
+
+4. Spatially local noise and smearing in physical time
+
+Use the positive lift at all times. The difference eta_(x,t)=
+Fhat_(x,t)^+-F_(x,t) has zero mean conditional on H_ret. It is
+orthogonal to every square-integrable spatial-path observable and
+to noise on distinct time layers. For local sources on the same
+layer the errors are also conditionally orthogonal when their
+selected even-vertex sets are disjoint. All even temporal variables
+were left independent in the common conditioning, not conditioned
+in a different, incompatible fashion for different local summands.
+
+Take finitely many sources, with at most m selected centers per
+source. Suppose each center set overlaps at most D other source
+sets on its tick; translated fixed-support local sources satisfy
+this bound uniformly in lattice size. For arbitrary coefficients b,
+Cauchy-Schwarz on overlapping terms, or 2|xy|<=|x|^2+|y|^2, gives
+
+ E |sum_(x,t) b_(x,t) eta_(x,t)|^2
+   <= (D+1)(p_*^(-m)-1) sum_(x,t) |b_(x,t)|^2 E|F_(x,t)|^2.      (7)
+
+Thus lifting a linear spatial smearing term by term, including
+a Fourier component, need not pay for every edge in the union of
+the spatial supports simultaneously. For a single bounded source
+translated over time and coefficients b_t=a phi(at), with phi a
+bounded compactly supported test, the right hand side is at most
+C_phi a(p_*^(-m)-1)||F||_2^2. A single spatial plaquette has at
+most ONE deleted edge for each separated class, so m<=1. On the
+matched trajectory beta=(c_G+o(1))log(1/a), c_G=11/(3pi^2), the
+fixed-delta exponent loss in this bound can be chosen arbitrarily
+close to .0911535 c_G, about .034. For bounded second moment this
+is a vanishing absolute ordinary-path error on a fixed physical
+time smoothing. Use the actual norm of the smeared source before
+asserting any relative error, especially after physical rescaling.
+
+5. An obstruction on any finite open window with the original Xi
+
+There is a structural difference if none of the failed spins is
+revealed. On a finite open time window, suppose an integrable
+original-Xi function G of retained spatial links and temporal links
+were conditionally unbiased for a cut source under the FULL spatial
+history, as in (5) after integrating the odd temporal links:
+
+                     E[G | spatial history]=F(X_t).                (8)
+
+Then F must already be independent of the deleted links at t, up
+to Haar null sets at fixed retained spatial configuration. This
+includes adjoint as well as fundamental slice sources. It is a
+statement about the strong conditional identity (8). No assertion
+of impossibility for weaker reflected identities follows from it.
+
+To prove this, fix the retained spatial history on the finite
+window, and denote the hidden spatial arrays at time i by s_i.
+At given full spatial slices the exact conditional law of each
+whole temporal layer q_i, including its interactions on that layer,
+has likelihood L_i(q_i;s_i,s_(i+1))/Z_i(s_i,s_(i+1)) against
+product Haar. The layers are independent. The numerator is the
+product of all original temporal plaquette weights on that tick,
+and Z_i is its integral in q_i. Magnetic spatial factors and
+spatial endpoint weights cancel under the conditioning. At this
+finite regulator the spatial marginal has positive density on every
+finite set of free link coordinates. Consequently (8), if true
+almost surely, holds for Haar-almost-every choice of the hidden
+spatial path for almost every retained spatial path. Work in that
+finite-coordinate identity, not with a purported invariance of the
+original magnetic law.
+
+Multiply (8) by the product of its actual Z_i. Integrate every
+hidden spatial slice except s_t against auxiliary product Haar,
+starting at the two ends of the open interval and moving inward.
+For each leaf hidden link, its variable occurs just once, in its
+own temporal plaquette. Its integral in that Boltzmann factor is
+the constant z(beta)=int exp(beta Re q)dq (up to the fixed scalar if
+using 1-Re q prices), independently of q_i and the inside hidden
+spin. The Xi-readable G uses no such variable. Thus the integrated
+left side is independent of s_t. Integrating the product of the
+Z_i on the right gives a strictly positive coefficient also
+independent of s_t, by the very same computation before integrating
+q_i. Hence F(X_t) is constant in s_t. For fixed finite windows,
+all these positive weights and their inverses are bounded, so the
+required Fubini operations follow from the assumed integrability.
+
+The argument works when t is at an end, or in the middle, for any
+choice of missing spatial links. It also applies to temporal data
+in a proper nonwrapping arc of a matched circle. It does not
+integrate an auxiliary infinite product in place of an original
+stationary infinite-time conditional law.
+
+6. A full-circle obstruction for an odd deleted edge
+
+On the full finite matched time circle, multiply every time copy of
+one deleted spatial edge by -I and keep every retained spatial link
+fixed. Every temporal plaquette is unchanged: a plaquette for that
+spatial edge contains its two consecutive copies. Thus the law of
+ALL temporal links conditional on the full spatial history, including
+every normalizer, is identical for the two inputs. Every original-Xi
+function in (8) has the same conditional expectation on both.
+Finite-volume spatial densities are strictly positive, so this
+forces F to be even under the selected edge sign. For example the
+fundamental trace of a simple contractible spatial loop is odd
+under the sign of any single edge it traverses once, despite its
+neutrality under topological electric center symmetries. If that
+edge is deleted, it has no original-Xi lift satisfying (8) even
+with all the temporal links around the circle. The magnetic action
+can and usually does change in this comparison: only the
+CONDITIONAL temporal experiment is being compared. For an adjoint
+source this particular full-circle parity test gives no obstruction.
+
+7. A single representative in all the pin-augmented records
+
+There is a finite-volume construction independent of the chosen
+deletion class c. Use EVERY even spatial vertex at the tick t, and
+at each v require failures of (1) on ALL six incident spatial links,
+regardless of which class could delete them. Here the test (1) is
+evaluated in the full underlying configuration. Let A_all be the
+intersection. There are at most six forbidden caps per even q. The
+first estimate of section 2 supplies the uniform positive bound
+
+         p_6=[V(.36)-6V(theta)] exp[-6 beta(1-cos(.36))].
+
+The sharper two-cap bound (3) is not invoked. The spatial periodic
+graph has even side N>=4, so the even vertices are an independent
+set, every spatial link has one and only one even endpoint, and
+there are N^3/2 selected temporal variables. For a rectangular
+periodic spatial lattice the same argument requires even length on
+each periodic axis. It does not assume such a bipartition exists
+on an odd periodic cycle. With the full spatial paths and all odd
+temporal links fixed, the all-edge inclusion probabilities p_v^all
+factor exactly as before, each at least p_6.
+
+To see simultaneous observability, fix ANY separated color c and
+first check only the failures on its own deleted links at the outgoing
+tick. This preliminary test is Xi-measurable using just the two
+spatial cuts and that temporal layer, since the four spatial staples
+of a c-link involve no other c-link. If the preliminary fails,
+A_all is false. If it passes, Xi'_c records both endpoints of EVERY
+deleted link on this tick. Thus all spatial links at t,t+1 and
+all their joining temporal links are available in that record.
+The failure test for a non-c edge uses only its four spatial staples
+on each of THESE two cuts and its two temporal side links. The
+denominator for an even vertex likewise uses only these spatial
+data and the odd temporal variables. Hence Xi'_c can evaluate
+A_all and its denominator wherever needed. This test uses no
+failure information from a tick preceding t.
+
+It follows that the SAME function
+
+         Fhat_all^+=1_(A_all) F(X_t) / product_v p_v^all           (9)
+
+is measurable in the intersection of all the separated-class
+pin-augmented records. It is a positive-half, one-temporal-layer
+representative of F. Equation (5), the physical reflected Gram
+identity (6) and the separated heat identities apply to (9) with
+the same proof, using its reflected incoming counterpart. Thus all
+square-integrable physical cut vectors have representatives from
+this common record at every stated finite regulator. A bare-norm
+bound is ||Fhat_all^+||_2^2<=p_6^(-N^3/2)||F||_2^2, which can
+grow exponentially in the spatial volume. In particular common
+physical Hilbert-space representation does not imply accurate
+ordinary-path reconstruction from this intersection at time zero.
+
+These estimates distinguish exact Hilbert-space representation in
+the pin-augmented observations, its statistical path cost, and
+conditional-unbiased inference in the original retained record.
+They do not supply a positive homogeneous continuum mass threshold.

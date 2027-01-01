@@ -1,0 +1,362 @@
+AN ACTUAL-VACUUM LOCAL FAST-CHANNEL BOUND FOR THE WILSON TRANSFER
+2026-11-16. Sixth swarm round, interacting-transfer branch.
+Construction granted. Physical continuum Yang--Mills mass gap UNPROVED.
+
+1. Exact finite-beta result, independent of the ambient volume
+Let P be the Doob transform of the ACTUAL normalized positive Wilson
+transfer on a finite spatial lattice, with its ACTUAL stationary vacuum
+law pi. For any fixed nonempty set B of b spatial links, let E_B be conditional
+expectation in L2(pi) given the links outside B, and Q_B=I-E_B. Then
+
+ epsilon_B=exp(-4beta b),
+ ||P Q_B|| <=1-epsilon_B,
+       Q_B(I-P)Q_B >=epsilon_B Q_B.                           (1)
+
+There is also a comparison on the entire physical form domain:
+
+                     I-P >=(epsilon_B/2) Q_B.                 (2)
+
+In particular, for the actual spectral projector Pi_delta of I-P,
+
+                    ||Q_B Pi_delta||^2<=2delta/epsilon_B.      (3)
+
+These are inequalities for physical transfer and its true vacuum,
+not for a heatbath generator or a Gaussian reference operator.
+They are exact at every finite beta and include every nonlinear Wilson
+word. Their constants depend on b and beta, but not the total spatial
+volume, the values of exterior links, or a chosen logarithmic chart.
+They apply to general noncommuting fields and all nine constant-field
+directions; no constant endpoint or midpoint is frozen to I.
+
+The bound is weak: for a block with3n^3 links it gives only
+epsilon_B=exp(-12beta n^3). It is useful as a genuine eliminated-channel
+input, not as the desired natural-scale or continuum mass bound.
+The retained channel has not been controlled. Multiple blocks cannot
+be eliminated as independent copies without further estimates.
+
+The independent PhysicalBlockCorrelationBound.txt sharpens (1)--(3)
+by retaining the conditional correlation of the same actual two-slice
+law. It proves ||P Q_B||<=tanh(beta b), compressed fast gap at least
+1-tanh(beta b), and the global form I-P>=sech^2(beta b)Q_B/2.
+Those better constants may replace the elementary ones below. The
+minorization proof here remains a separate exact verification that
+uses only normalized conditional densities and stationary kernels.
+
+2. What changes from the earlier perturbative and conditional routes
+InteractingVacuumDressingNorm.txt proves that the first Gaussian-vacuum
+corrector has norm squared of order total volume. Therefore its global
+Hilbert norm cannot supply the requested uniform weak-coupling comparison.
+The present argument does not truncate or approximate that vacuum.
+
+The earlier ConditionalSweepAndPhysicalBoundary.txt obtained an
+auxiliary single-link/sweep comparison and explained why positive-time
+interior innovations can be OS-null. BoundaryProjectiveDiameter.txt
+proved an extensive diameter for the unrestricted physical boundary
+kernel. Neither result is contradicted here. We condition an actual
+physical output on its outside links, use the true h^2 law, and bound
+the actual physical transfer on that precise conditional fast channel.
+
+The crucial cancellation is exact: the endpoint spatial action drops
+out of the ratio of the physical conditional output law to the physical
+vacuum conditional law. Only b temporal plaquettes remain in its
+oscillation estimate. No extensive vacuum normalization or spatial
+action bound is substituted for this local conditional ratio.
+
+3. Full original transfer and the exact vacuum ratio
+Let U,V denote complete spatial configurations and G the temporal links.
+Use normalized product Haar, S=sum(1-Re holonomy), Re=Tr/2, and
+
+ w(U)=exp[-beta S_sp(U)/2],
+ C_beta(U,V)=integral exp[-beta tau(U,V,G)]dG,
+ tau=sum_(spatial e=(x,mu))
+          [1-Re(G_x V_e G_(x+mu)^(-1) U_e^(-1))],
+                    K_beta(U,V)=w(U) C_beta(U,V) w(V).        (4)
+
+Every spatial boundary word and temporal word is retained in (4).
+The same proof works in the identity-exterior pinned geometry with
+the prescribed temporal gauges fixed outside its interior. More
+generally it applies to any such reflection-positive stationary slab.
+It even allows an arbitrary strictly positive endpoint weight w;
+no bound on the size or curvature of S_sp is needed below.
+
+At finite volume, K is a continuous strictly positive kernel on a
+compact space and a positive self-adjoint operator. Its top eigenvalue
+lambda_0 is simple and has a strictly positive continuous eigenfunction h.
+Normalize ||h||_L2(Haar)=1. The physical normalized transfer is K/lambda_0;
+its unitarily equivalent Markov representation is
+
+ P(U,dV)=K(U,V)h(V)dV/[lambda_0 h(U)], pi(dU)=h(U)^2 dU.       (5)
+
+The unitary map from L2(pi) to physical L2 is f->h f. Thus its
+vacuum is the same h, represented by the constant1; no new vacuum is
+chosen. We prove the inequalities on the full space before restriction
+to the gauge-invariant physical subspace.
+
+Define the exact remainder r=h/w. The Perron equation gives
+
+ r(U)=lambda_0^(-1)integral C_beta(U,V) w(V)h(V)dV.            (6)
+
+If U and U' differ only on B, then for every V,G,
+ |tau(U,V,G)-tau(U',V,G)|<=2b.
+There is one temporal plaquette for each changed spatial link, and each
+normalized real trace lies in[-1,1]. Positive integration preserves the
+resulting inequalities. Consequently
+
+ e^(-2beta b)<=C_beta(U,V)/C_beta(U',V)<=e^(2beta b),
+                 e^(-2beta b)<=r(U)/r(U')<=e^(2beta b).        (7)
+
+The second inequality follows directly by integrating (6). No estimate
+of lambda_0, total partition function, or the global norm of h is used.
+Symmetry gives the same temporal bound when only the second endpoint
+changes. These are local oscillation bounds on the TRUE vacuum ratio.
+
+4. Conditional output minorization, with the spatial action canceled
+Fix an input U and an output exterior y=V_(B^c). Write x=V_B. The
+conditional transition density in x is proportional to
+
+ C_beta(U,(x,y)) w(x,y)h(x,y).
+
+The true stationary conditional pi_B(dx|y) is proportional to h(x,y)^2.
+Their density ratio, including its conditional normalization, is
+
+ dP_B(.|U,y)/d pi_B(.|y)
+    =L_(U,y)(x)/E_(pi_B(.|y))L_(U,y),
+ L_(U,y)(x)=C_beta(U,(x,y))/r(x,y).                            (8)
+
+This is where BOTH copies of the original endpoint action cancel.
+Equation(7) implies osc_x log L<=4beta b, uniformly in U and y.
+Therefore
+
+               P_B(dx|U,y)>=epsilon_B pi_B(dx|y).             (9)
+
+All measures in (8)--(9) are normalized actual conditional measures.
+The statement is valid for every exterior at finite volume because
+their continuous densities are strictly positive. It does not assume
+that the interacting vacuum factors over B and B^c.
+
+5. A stationary residual proves the physical fast-channel estimate
+Let E=E_B and define the Markov kernel R=P E. It first takes the true
+physical time step and then resamples the output block from pi_B given
+its output exterior. Its kernel is
+
+ R(U,dx dy)=P_(B^c)(U,dy) pi_B(dx|y).
+
+Equation(9) is precisely P>=epsilon_B R as NONNEGATIVE KERNELS.
+Both P and E preserve pi, hence so does R. For beta>0 set
+
+                 Ptilde=(P-epsilon_B R)/(1-epsilon_B).        (10)
+
+It is a nonnegative Markov kernel preserving pi. Jensen's inequality
+therefore makes Ptilde a contraction on L2(pi); reversibility of
+Ptilde is not required. Since E Q_B=0,
+
+                 P Q_B=(1-epsilon_B)Ptilde Q_B.               (11)
+
+This proves the norm bound in (1). For f=Q_B f,
+ <f,(I-P)f>>=||f||^2-||f|| ||Pf||>=epsilon_B||f||^2,
+which proves the compressed physical form bound. At beta=0 the transfer
+is rank one (also for a separately specified endpoint w), so (1) holds
+directly with epsilon_B=1; division by zero in (10) is unnecessary.
+
+For completeness, the full form statement (2) uses more than compression.
+Every stationary Markov kernel M, reversible or not, satisfies
+ Re<f,(I-M)f>=(1/2)integral pi(dU)M(U,dV)|f(U)-f(V)|^2.
+Use the kernel minorization and condition the R integral on U,y.
+The conditional variance decomposition gives
+
+ E_(pi_B(.|y))|f(U)-f(x,y)|^2
+   =|f(U)-(E f)(y)|^2+Var_(pi_B(.|y))f.
+
+The first term is nonnegative. The y marginal after the stationary P
+step is pi_(B^c), so the second integrates to||Q_B f||^2. This proves
+(2) also for complex f. Applying it on the physical spectral band
+0<=I-P<=delta proves (3), and the adjoint bound follows as well.
+
+6. Gauge invariance, the physical sector, and noncentral soft fields
+The finite-volume Perron vacuum h is invariant under every site gauge
+transformation: the original transfer commutes with that action and its
+positive top eigenspace is one-dimensional. Hence pi is gauge invariant.
+For any fixed site gauge transformation, the sigma algebra generated by
+the outside-B coordinates is mapped onto itself: each outside edge is
+only multiplied by its fixed source/target group matrices. Invariance
+of pi and uniqueness of conditional expectation imply
+
+                          E_B U_g=U_g E_B.                   (12)
+
+Thus E_B,Q_B preserve the gauge-invariant subspace and its vacuum.
+The same argument applies to simultaneous global color and the usual
+center-plane symmetries. A fixed B does not generally preserve an
+individual momentum sector; no such restriction is made here.
+Under the unitary f->h f, E_B is a genuine physical orthogonal
+projection whose retained subspace contains the actual vacuum.
+
+No rooted or mean-zero logarithmic gauge fixing occurs in this proof.
+No Gribov chamber, constant-coordinate frame, good-set cutoff, or
+Gaussian soft state is introduced. Equations(7)--(12) hold for arbitrary
+noncentral and noncommuting field values in the original compact
+configuration space. They therefore include the nine constant modes
+without asserting that those modes have a gap or are all eliminated
+by the chosen local projection.
+
+7. An exact fast resolvent and induced norm, not a new reference kernel
+On ran Q_B, define the actual fast block
+
+ D=Q_B(I-P)Q_B=I_fast-Q_B P Q_B.
+
+Equation(1) implies the norm-convergent original-operator expansion
+
+ D^(-1)=sum_(k=0)^infinity(Q_B P Q_B)^k,
+ ||D^(-1)||<=epsilon_B^(-1)=exp(4beta b).                       (13)
+
+The tail after k=L is at most(1-epsilon_B)^(L+1)/epsilon_B.
+Every factor retains the true vacuum and physical temporal transfer.
+This sums arbitrarily many excursions inside the conditional fast
+channel; it is not a Taylor series in the extensive cubic interaction.
+
+In the orthogonal decomposition E_B plus Q_B, put
+ A=I-P, A00=E_B A E_B, B0=E_B A Q_B.
+The exact retained Schur form and its induced physical norm are
+
+ S=A00-B0 D^(-1)B0^*,
+ Z=I+B0 D^(-2)B0^*,                    I<=Z<=epsilon_B^(-1)I. (14)
+
+The last bound follows from0<=A<=I and A^2<=A, exactly as in
+SwarmInfraredBridge.txt. Its vacuum remains the true constant1.
+The bridge now has an ACTUAL fast-channel lower bound mu=epsilon_B,
+not merely a conditional assumption. If m is the retained gap in Z,
+then its exact conclusion is
+ (m^(-1)+epsilon_B^(-1))^(-1)<=gap(A)<=m.
+No positive bound on m has been proved here.
+
+Neither Q_B nor the norm-whitening in (14) is a Markov resampling
+operation. The generated S is not asserted to be a nearest-neighbor
+Wilson action. Subsequent block projections and estimates must be
+proved in the new induced norm. Reusing (1) there as if S were the
+original kernel would omit precisely the generated interactions and
+metric that the infrared bridge retains.
+
+There is a stronger source consequence of the GLOBAL form(2).
+For any g with E_B g=0, define the full inverse quadratic form by
+its variational supremum, without assuming a uniform physical gap.
+Cauchy--Schwarz and(2) give
+
+ |<g,f>|^2=|<g,Q_B f>|^2<=2epsilon_B^(-1)||g||^2<f,Af>,
+              <g,A^(-1)g><=2epsilon_B^(-1)||g||^2.             (14a)
+
+This is the FULL physical inverse form, not merely D^(-1) on a
+compressed channel. The parent's stronger global comparison improves
+its right side to2cosh^2(beta b)||g||^2. At finite volume the same
+quantity equals sum_(k>=0)<g,P^k g>. Thus the actual connected
+correlation of this conditional innovation is summable with the stated
+volume-independent constant. Summability is not an exponential bound.
+One must NOT iterate inverse powers in(14a): A^(-1)g need not remain
+conditionally centered, and its retained component may be slow.
+
+For a nontrivial gauge-invariant example, take the original normalized
+spatial plaquette observable W_p and put g=Q_B W_p, where B contains
+at least one of that plaquette's links. Then g is gauge invariant,
+orthogonal to the same physical vacuum, and ||g||^2<=1. For a
+nondegenerate plaquette it is nonzero because the positive conditional
+density has full support and W_p varies in that link. Therefore (14a)
+controls an actual physical boundary excitation, not an interior
+equation-of-motion/OS-null observable. With b=1 its bound is2exp(4beta),
+or2cosh^2(beta) using the sharper comparison. No sum over all such
+innovations with a uniform decomposition constant has been proved.
+The conditional subtraction E_B W_p may depend on the entire exterior
+through the actual vacuum. Thus g is not claimed to remain a strictly
+local observable after this subtraction.
+
+If H_phys=-log(P)/a on the physical centered sector, spectral calculus
+gives H_phys>=(I-P)/a. Consequently its inverse-form source bound is
+at most a times(14a). This retains the physical lattice spacing a;
+it does not turn the finite-block estimate into a continuum mass.
+
+8. A useful exact description of the true vacuum's local derivatives
+Equation(6) also has an elementary local Laplace-transform structure.
+Holding every U link except U_e=q fixed, absorb all other factors into
+a positive measure nu_e on the transformed temporal neighbor s in S3.
+Then, up to a q-independent factor,
+
+                  r(q)=integral_(S3) exp(beta q dot s)dnu_e(s). (15)
+
+This is an exact positive mixture, not a claim that nu_e is uniform,
+concentrated, or known. On the unit S3, with tangent projection P_q,
+
+ ||grad_e log r||<=beta,
+ Hess_e log r=-beta(q dot E s)g+beta^2 Cov(P_q s),
+                 -beta g<=Hess_e log r<=(beta+beta^2)g.        (16)
+
+The corresponding full product-space Hessian has a positive covariance
+part and a diagonal geometric part bounded below by-beta I.
+This supplies local derivative information about the actual vacuum,
+but not its inverse-generator energy or a convexity bound on pi.
+Indeed pi=e^(-beta S_sp)r^2; the unknown positive mixture in r^2
+must remain. For a spatial link its conditional pi law is a positive
+mixture of von Mises--Fisher fields beta(W_sp+s+s'), with
+|W_sp|<=4 and |s+s'|<=2. A mixture is not a single linear tilt and
+does not inherit a single-tilt Poincare bound without another proof.
+
+The independent ActualVacuumCoordinateFisher.txt strengthens the
+pointwise derivative estimate to a normalized actual-vacuum moment.
+For a fixed product right-Lie flow X_a on a finite set B of links,
+the full probability score sigma_a=X_a log pi=2X_a log h satisfies
+
+ E_B sigma_a=0, ||sigma_a||_L2(pi)^2<=18beta sum_e|a_e|^2.
+
+Conditional centering follows because the flow preserves Haar in B.
+Combining that theorem with(14a) bounds the FULL transfer inverse form
+of this coordinate score by36beta exp(4beta b)sum_e|a_e|^2, or by
+36beta cosh^2(beta b)sum_e|a_e|^2 using the sharper global constant.
+This coordinate score need not be gauge invariant: a fixed right-Lie
+field can leave the physical gauge-invariant subspace, and its gauge
+average can even vanish. It is not automatically a nonzero physical
+excitation or a moving-quotient vacuum source. The gauge-invariant
+plaquette innovation above and the general invariant case of(14a)
+are separate physical statements. A global coherent flow also has
+global support; its source bound cannot use a one-link epsilon_B.
+
+9. Why this is not yet a mass gap
+A one-block conditional fast bound can coexist with an arbitrarily
+slow retained channel. For example take a product of a two-state
+fast chain with nontrivial eigenvalue1/2 and a two-state slow chain
+with eigenvalue1-delta. Integrating the fast coordinate gives a
+compressed physical fast gap1/2 for every delta>0, while the full
+gap is delta. No amount of repeating the unchanged local estimate
+controls that retained eigenvalue.
+
+Likewise, using B as the entire spatial lattice gives b=3N and
+restores an exponential ambient-volume loss. Distinct physical blocks
+have interacting actual conditional measures; their E_B need not
+commute. Equations(1)--(3) cannot be summed with a volume-independent
+constant or iterated with a reset norm without additional analysis.
+For a fixed b, the elementary fast bound is exponentially small in
+beta. It does not supply the natural-scale estimates needed through
+g_eff^2=O(1), nor a cutoff-uniform positive physical decay rate.
+
+The result advances the comparison by proving an explicit actual
+eliminated-channel estimate with the same vacuum and no total-volume
+remainder. It leaves the strengthened scale dependence and the
+nonperturbative retained/coarse comparison as separate open tasks.
+
+10. Diagnostic scope
+scripts/probe_yang_mills_swarm_connected_physical.py evaluates the
+complete one-site pinned Wilson action, including all nine spatial
+plaquettes and all three temporal plaquettes, on a positive eight-node
+S3 cubature in each link. It computes the actual positive Perron vector
+of each512-state matrix, its Doob law, and its actual block conditionals.
+The quaternion nodes include the noncommuting i,j,k directions.
+
+Twelve cases vary beta, the endpoint magnetic weight, and one-/two-link
+blocks. They check the conditional density ratio, stationary residual,
+full fast norm, compressed fast spectrum, global form inequality,
+inverse fast block, induced coarse norm, exact gap bracket, and full
+inverse forms of conditional sources and plaquette innovations.
+Three product examples retain a slow channel with gap tending to zero.
+These are finite positive-quadrature algebra audits, not interval
+certificates of continuous SU(2) eigenvalues. The continuous theorem
+is the analytical kernel argument above and uses no cubature limit.
+
+Run:
+ python3 scripts/probe_yang_mills_swarm_connected_physical.py
+ python3 -m py_compile scripts/probe_yang_mills_swarm_connected_physical.py
+Results: tmp/ym-swarm-connected-physical-diagnostic.json.

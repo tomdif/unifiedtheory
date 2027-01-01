@@ -1,0 +1,243 @@
+UNIFORM DISTORTION OF THE ACTUAL CONDITIONAL WILSON TRANSPORT
+2026-11-15. Physical continuum Yang--Mills mass gap UNPROVED.
+Analytical argument with finite diagnostics; no Lean verification.
+
+FOLLOW-UP: ConditionalResidualResummation.txt gives an exact continuous
+conditional-update representation of the remaining source. It proves
+a bounded accumulated strain in a transitive Gaussian comparison,
+even without a uniform residual-decay rate, and identifies the missing
+state-weighted Wilson bound. The bound16 below controls only the first
+source and is not asserted for the resummed transport.
+
+RESULT AND SCOPE
+On the periodic four-dimensional SU2 Wilson lattice, with each side
+at least 4 and the unit-S3 link metric, use the conditional field
+from CouplingTransportContinuation.txt:
+
+ u_e=(1/4) grad_e a_e,
+ A_e a_e=s_e-w_e m(beta w_e),
+ s_e=q_e.W_e, w_e=|W_e|<=6, m(k)=I2(k)/I1(k).
+
+At EVERY beta>=0 and EVERY configuration, its symmetric covariant
+derivative S(u) and full covariant derivative satisfy
+
+ S(u)<=16 I,                 ||nabla u||_op<=17.       (1)
+
+Both constants are independent of volume AND coupling. These replace
+the growing bounds in LocalTransportStrain.txt. Small or zero staples,
+antipodal links, and gauge-chart boundaries are not excluded.
+
+The field is an APPROXIMATE coupling transport: its exact divergence
+is -div_mu u=V-R, where R=(1/4)sum_e w_e m(beta w_e) and E R=E V.
+The residual R-E R has not been eliminated or bounded on low states.
+In particular, (1) does NOT assert transport of the actual Gibbs law
+by this local field and does NOT prove a spectral or physical mass gap.
+
+1. CONVEXITY OF THE SINGLE-LINK RADIAL RESPONSE
+Write w=|W|, k=beta w, x=q.W/w when w>0, P_q=I-qq^T, and
+
+ v(q,W)=grad_q a=y(k,x)P_q W.
+
+LocalTransportStrain.txt derived the smooth response equation
+
+ -(1-x^2)y_x+[3x-k(1-x^2)]y=x-m(k),                   (2)
+ y(k,-1)=(1+m)/3=:y_-, y(k,1)=(1-m)/3,
+ 0<y<=y_-<=2/3, y_x<=0.
+
+The y_x sign followed from a maximum principle after conjugating
+
+ L2 y_x=-2k y,
+ L2=-(1-x^2)partial_x^2+[7x-k(1-x^2)]partial_x+8+4kx
+
+by exp(-4kx/7). Differentiate that equation once more:
+
+ L3 y_xx=-6k y_x>=0,
+ L3=-(1-x^2)partial_x^2+[9x-k(1-x^2)]partial_x+15+6kx.
+
+For psi=exp(-2kx/3), direct calculation gives
+
+ L3 psi/psi=15+(2/9)k^2(1-x^2)>0.                    (3)
+
+The differential part of L3 is a smooth tilted radial Laplacian on
+the auxiliary unit sphere S9. Conjugation by psi gives a smooth
+elliptic drift operator with positive zero-order coefficient. If
+y_xx/psi had a negative minimum, the left side there would be negative,
+contradicting its nonnegative right side. Thus y_xx>=0. The physical
+link remains S3; S9 is only a compact maximum-principle device.
+Smooth zonal functions here are smooth functions of x up to both
+endpoints, so the lifted functions are regular at the auxiliary poles.
+
+Convexity gives y_x(x)>=[y(x)-y_-]/(x+1). Multiplying by
+-(1-x^2) and using y_x<=0 yields
+
+ 0<=-(1-x^2)y_x<=(1-x)(y_--y).                        (4)
+
+Endpoint values follow by continuity. This is uniform in k; unlike
+the older estimate, it has no k(1-x^2) term.
+
+2. A UNIFORM LOGARITHMIC PARAMETER-DERIVATIVE BOUND
+Let rho_0(s)=sqrt(1-s^2) and Z(k)=integral_-1^1 rho_0(s)e^(ks)ds.
+The positive double-integral identity from the preceding note is
+
+ y=[Z(k)(1-x^2)^(3/2)]^(-1)
+   integral_(s<=x<=t) (t-s)rho_0(s)rho_0(t)e^[k(s+t-x)] ds dt.
+
+Normalize this integrand to a probability law for (s,t). Then
+
+ y_k/y=E_pair(s+t-x)-m.                               (5)
+
+For -1<x<1 put A=1+x, B=1-x, u=x-s in[0,A], v=1-t in[0,B].
+The variable s+t-x equals 1-u-v. Up to a constant the pair density is
+
+ p(u,v)=g(u,v)e^[-k(u+v)],
+ g=(B+u-v)sqrt[(B+u)(A-u)]sqrt[v(2-v)].
+
+Its Euler logarithmic derivative in the rectangle interior is
+
+ (u partial_u+v partial_v)log g
+  =(u-v)/(B+u-v)+u/[2(B+u)]-u/[2(A-u)]
+     +1/2-v/[2(2-v)]
+  <=1+1/2+1/2=2.                                    (6)
+
+Integrate partial_u(u p)+partial_v(v p) over the rectangle.
+Flux at u=0 and v=0 is zero; at u=A it is zero since g vanishes.
+Flux at v=B is NONNEGATIVE and need not vanish. Dividing the divergence
+identity by integral p therefore gives
+
+ k E_pair(u+v)<=2+E_pair[(u partial_u+v partial_v)log g]<=4. (7)
+
+The singular logarithmic derivatives are integrable against p.
+For fixed interior x, truncate the rectangle, integrate by parts,
+and let the cutoffs approach the edges; the displayed boundary fluxes
+are the limits. This also handles the zero of B+u-v at a corner.
+
+Independently, z=1-t under the ordinary tilted S3 law has density
+proportional to z^(1/2)(2-z)^(1/2)e^(-kz), 0<=z<=2. Integrating the
+derivative of z times that density, with zero flux at both ends, gives
+
+ k(1-m)=3/2-(1/2)E[z/(2-z)]<=3/2.                     (8)
+
+It is also nonnegative. Equations (5)-(8) imply
+
+ -4 <= k y_k/y = k(1-m)-k E_pair(u+v) <=3/2,
+ |k y_k|<=4y.                                       (9)
+
+At k=0 this is immediate. At x=+/-1 it follows by continuity from
+the interior, using the smooth conditional solution. No large-k
+series, finite-k extrapolation, or discarded boundary flux is used.
+
+3. A UNIFORM EXTERIOR-PARAMETER JACOBIAN
+For w>0 set h=W/w and t=sqrt(1-x^2). Exact differentiation gives
+
+ D_W v=yP_q+(P_q W) tensor [beta y_k h+(y_x/w)(q-xh)].
+
+Consequently, by (4) and (9),
+
+ ||D_W v|| <= y+t|k y_k|+(1-x^2)|y_x|
+            <=(1-x)y_-+(x+4t)y.                      (10)
+
+If x+4t>=0, use y<=y_-: (10)<=(1+4t)y_-<=10/3.
+If x+4t<0, use y>=0: (10)<=(1-x)y_-<=4/3. Hence
+
+ ||D_W v||_op<=10/3.                                (11)
+
+At W=0, v=0 and D_Wv=P_q/3 by smooth continuation, so (11) holds
+there as well. This avoids a division-by-small-staple loss entirely.
+
+4. BOTH SIDES OF THE SELF-LINK HESSIAN
+The intrinsic Hessian eigenvalues, divided by w, are
+
+ -xy (twice), b=(1-x^2)y_x-xy.
+
+As before, y_x<=0 implies the upper bound 2/3. For the lower bound
+on the radial eigenvalue, (4) gives
+
+ b>=-(1-x)y_-+(1-2x)y.
+
+For x<=1/2 this is at least -(1-x)y_->=-4/3. For x>=1/2,
+the coefficient of y is nonpositive, so substituting y<=y_- gives
+b>=-x y_->=-2/3. The transverse eigenvalues have absolute value
+at most 2/3. Therefore
+
+ Hess_q a <=(2w/3)I,        ||Hess_q a||_op<=4w/3.    (12)
+
+At W=0 the Hessian is zero. This is now an absolute Hessian bound,
+in addition to the smaller one-sided upper bound used for the gap.
+
+5. ASSEMBLE THE FULL WILSON FIELD WITHOUT A VOLUME FACTOR
+Each link belongs to six plaquettes. Its staple W_e depends on
+18 distinct exterior links; each exterior link occurs in one staple.
+The derivative of that unit-quaternion product with respect to a
+unit link tangent has operator norm 1. This neighbor relation is
+symmetric, and every row and column has 18 neighbors.
+
+After restoring the factor 1/4, (11)-(12) give
+
+ nabla_e u_e <=(w_e/6)I<=I,
+ ||nabla_e u_e||_op<=w_e/3<=2,
+ ||nabla_f u_e||_op<=5/6 for f neighboring e.          (13)
+
+For any product tangent vector omega, its quadratic form under nabla u
+equals that under S(u). The directed adjacency inequality
+
+ sum_(e~f)|omega_e||omega_f|<=18 sum_e |omega_e|^2
+
+then gives S(u)<= [1+18*(5/6)]I=16I. The matrix of block norms has
+row and column sums at most 2+18*(5/6)=17. The Schur bound gives
+||nabla u||_op<=17, proving (1). Gauge invariance of omega is not
+required. The field is gauge equivariant; no gauge fixing was used.
+
+The all-negative central background of FlatResidualTransmission.txt
+has largest strain approaching 8/3. Thus a uniform pointwise upper
+constant must be at least 8/3. The proved constant 16 is not claimed
+sharp, and no average over actual low eigenstates was needed for it.
+
+6. EXACT CONSEQUENCE AND THE REMAINING UNPROVED ESTIMATE
+Let AF=lambda F be an actual normalized real eigenfunction. The exact
+approximate-transport identity is
+
+ lambda'=-2 E S(u)(dF,dF)+D_F(R),
+ D_F(R)=E (R-E R)[Gamma(F)-lambda F^2].
+
+Since E Gamma(F)=lambda, (1) proves
+
+ lambda'>=-32lambda+D_F(R).                          (14)
+
+The deformation bound applies to every positive eigenvalue, not only
+lambda<=2. To continue the gap, it would suffice to prove, uniformly
+in volume on exact invariant eigenfunctions with 0<lambda<=2,
+
+ D_F(R)>=-C(beta)lambda,                             (15)
+
+for a nonnegative locally integrable C with suitable large-beta growth.
+THIS ESTIMATE REMAINS UNPROVED. If it held, finite-volume spectral
+continuation and truncation at 2 would give the conditional estimate
+
+ alpha_N(beta)>=min(2,alpha_N(b))
+    *exp[-32(beta-b)-integral_b^beta C(s)ds].           (16)
+
+Use (14) on each lowest eigenbranch below 2. The truncated gap is
+locally Lipschitz, the inequality holds almost everywhere through
+crossings, and integration gives (16). An auxiliary positive gap at
+a strong-coupling b is already available in the preceding notes.
+
+The earlier deformation loss grew like beta^(3/2); this proof reduces
+that part to 32beta. A bound exponential in beta has the relevant
+order for an exponentially small lattice spacing, but its COEFFICIENT,
+the missing residual, and the physical transfer/cutoff hypotheses
+still matter. Neither (15) nor a positive continuum mass follows from
+the improvement. The physical Hamiltonian is distinct from A_beta.
+
+FOLLOW-UP: CompactConditionalBootstrapControl.txt gives a compact
+comparison with the same single-link family, a Haar starting gap and
+uniform first strain, but an exponentially collapsing volume gap.
+It proves that these shared facts alone cannot discharge (15).
+The comparison lacks Wilson locality and vertex gauge symmetry;
+it does not disprove the Wilson estimate or change the bound16.
+
+Diagnostic: scripts/probe_yang_mills_uniform_transport_strain.py.
+It checks the differentiated operator and barrier, positive-integral
+moment identities including boundary flux, the uniform scalar estimates,
+and the actual Wilson exterior derivatives against the new constants.
+These finite checks support the analytical proof; they do not replace
+the maximum principle or prove the missing low-state residual estimate.

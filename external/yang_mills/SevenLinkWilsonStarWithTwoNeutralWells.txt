@@ -1,0 +1,323 @@
+19 November 2026. The uniform polynomial pinned-plaquette estimate
+does not extend to even one seven-link star of the same Wilson law.
+
+1. A realizable conditional system
+
+Take one positively oriented mu-link q and the six parallel links
+d_i at bases shifted by +/-e_nu for the three transverse directions.
+Use an interior patch with no periodic identifications. These leaves
+are pairwise non-coplaquette. Freeze everything else. On the six
+central plaquettes set the two transverse transports to identity,
+giving precisely b Re(q d_i^(-1))=b q.d_i on each face.
+
+The other five faces of each leaf give its external field K_i.
+Arbitrary choices of each of the thirty unit staples on these
+other faces are possible. Set all parallel links two transverse
+steps from the central root to 1. A remaining face corresponds
+to an adjacency between a transverse neighbor of the center and
+a distance-two site. Its transverse link in the root plane is
+private to that adjacency among these thirty faces. Set its axial
+translate to 1 and use the root-plane link to realize the desired
+unit staple, with inversion as required. A distance-two site may
+be shared by two leaves; the root-plane edges leading to it are
+distinct. No central transverse transport is changed.
+
+Take six leaf fields K_i/b equal to +/-i, +/-j, +/-k, where i,j,k
+are the three imaginary quaternion axes. For one leaf take its
+radially outgoing staple to be 1. The other four unit vectors can
+sum to K_i/b-1: any vector of length <=4 is a sum of four unit
+vectors in R^4. All other target fields are sums of five unit
+vectors as well. This fixes an all-identity exterior detour for q:
+move transversely twice in this radial direction, cross the fixed
+parallel link there, and return by the two translated transverse
+edges. Thus the sign of Re(q) in these pins is exactly the sign
+of the normalized trace of a contractible Wilson loop. The test
+can be defined gauge-invariantly before pinning.
+
+2. Two wells with an exponential single-link bottleneck
+
+For q=(q_1,q_2,q_3,q_4) take q_4=Re(q). Independently integrating
+the six leaves in the true conditional measure gives a q marginal
+with density proportional to
+
+    product_(j=1)^3 Z(b sqrt(2+2q_j)) Z(b sqrt(2-2q_j)),
+
+where Z is the S^3 Haar axial integral. This is even in q_4.
+Log concavity of log Z(sqrt(s)) in s (strict at b>0 from the
+power series) shows its maximum is attained at both q=+1 and -1.
+For the equatorial band E={|q_4|<=1/(1+b)}, b>=1, one has
+
+         Pr(E) <= C(1+b)^12 exp[-(sqrt(2)/4)b].                  (1)
+
+Indeed Z(h)<=exp(h) and
+sqrt(2+2x)+sqrt(2-2x)<=2 sqrt(2)-(sqrt(2)/4)x^2.
+Square the sum of sqrt(1+x) and sqrt(1-x) and use concavity of
+the square root twice. On E, sum q_j^2>=1-1/(1+b)^2. Near +1,
+on a chord cap of radius 1/(1+b), the sum of these six square
+roots is at least 6 sqrt(2)-C/(1+b). Each Z(h)>=c exp(h)/(1+h)^(3/2)
+from its polar angular integral. The six factors cost at most a
+power 9 and the Haar cap a further power 3 in the lower bound
+on the normalizing integral. This proves (1).
+
+Let f=sign(q_4). This centered neutral loop reading has variance 1.
+Redrawing a leaf does not change f. Given the leaves, q is vMF
+with tilt V=b sum_i d_i and |V|<=6b. Write p and 1-p for its two
+hemisphere probabilities. The less favored side in the direction
+of V_4 has unnormalized probability at most exp(|V_perp|).
+A cap of radius 1/(1+6b) about the equatorial maximizer of V.q
+lies inside E; throughout that cap the exponent is >=|V_perp|-1.
+Its Haar mass is >=c(1+b)^(-3), including when V_perp=0.
+Consequently min(p,1-p)<=C(1+b)^3 Pr(E | leaves). This argument
+allows the central heat bath to jump directly between the wells.
+Its expected conditional sign variance is 4 E[p(1-p)], so the gap
+of the unweighted sum of the seven single-link Dirichlet forms is
+
+             <= C(1+b)^15 exp[-(sqrt(2)/4)b].                     (2)
+
+At fixed b continuity of bounded conditional integrals gives
+arbitrarily close Rayleigh quotients on neighborhoods of these
+pins. Changing the loop's detour continuously preserves this
+statement (the trace-zero surface has conditional Haar measure
+zero). Unlike the polynomially mixing one-plaquette problem,
+the marginal here depends on three independent imaginary axes:
+the remaining unit directions at zero projection are two points.
+
+3. Cost of this mechanism under the unpinned Wilson law
+
+If each leaf field has norm <=(1+xi)b, the combined plaquette
+price 1-Re U_p over its five external faces is >=5-(1+xi).
+The thirty faces are distinct, and this price does not depend on
+any favorable choice of the seven links. Hence the total is at
+least 24-6xi. On homogeneous finite tori aligned with a fixed
+reflection cell surrounding the patch, the local Wilson chessboard
+estimate gives E exp(b sum_D (1-Re U_p))<=C(1+b)^C for these
+thirty faces D. To recall its normalization, dominate by the
+strict-interior cell price, reflect the marked cell across the
+torus, and erase the resulting disjoint marked plaquettes: their
+partition is <=1 in the exp(-b price) normalization. The lower
+partition bound using radius (1+b)^(-1/2) Haar caps costs only
+a power of (1+b) per cell after taking the chessboard root. This
+is the rectangular argument in GaussStarSpinCutoffForThePhysicalWilsonPurity.txt.
+Thus the probability of any one such small-field star is at most
+
+                   C(1+b)^C exp[-(24-6xi)b].                      (3)
+
+For a fixed physical four-volume of O(a^(-4)) candidate roots,
+their union probability tends to zero if
+(24-6xi) liminf b/log(1/a)>4. This is a probability bound in
+the homogeneous path law. It neither bounds that event in an
+arbitrary source-weighted law nor pins thirty faces of a full
+physical box for free. Estimate (2) concerns a seven-link
+conditional dynamics; the rest of a physical box can move. It
+does not disprove the reflected-box mass-gap criterion.
+
+4. Erasing these environments between two actual physical sources
+
+The estimate can also be made in operator norm, which does not
+require bounded endpoint functions. For fixed microscopic d large
+enough to contain the tested star and its thirty faces strictly
+between the two outer time cuts, let M_A^(d) be the original
+Perron-normalized d-tick Wilson kernel with the indicator of the
+small-field event A inserted. For every spatial torus aligned with
+a fixed spatial reflection cell containing these faces strictly
+in its interior, with an even number of cells on each spatial
+axis, one has
+
+             ||M_A^(d)|| <= C_d(1+b)^C_d exp[-(24-6xi)b].         (4)
+
+Proof. Work before the unitary Perron transform in the Haar cut
+space, and write K for the original one-tick kernel, with Perron
+value lambda_0. Write K_D for the d-tick kernel inserting
+exp(b sum_{p in D} price_p) for the thirty faces. The pointwise
+kernel inequality for the event costs exp[-(24-6xi)b], so it
+suffices to bound ||K_D||/lambda_0^d. This inference about
+operator norms follows by applying the positive kernel to |f|;
+no spectral-order assertion is needed. As n tends to infinity,
+
+  [Tr((K_D K_D^*)^n)/Tr(K^(2dn))]^(1/(2n))
+                         -> ||K_D||/lambda_0^d .
+
+The numerator has alternating original and time-reflected
+insertions on a periodic time cover. The marked plaquettes are
+strictly interior in their time slabs and are never counted twice.
+Dominate the inserted exponent by the whole strict-interior price
+in its one spatial column over all times. The latter is invariant
+under each column midplane reflection. The spatial-axis chessboard
+argument bounds the trace ratio by (1/Z)^(1/M), where M is the
+number of congruent spatial cells tiling the torus and Z is the
+normalized-Haar partition of the unmodified time cover in the
+exp(-b price) convention. Indeed disseminating the marked column
+deletes at most all plaquette prices. Taking every link in a cap
+of radius (1+b)^(-1/2) gives log(1/Z)<=C (2dn) V log(2+b)
+for spatial volume V in lattice units. The ratio V/M is the
+fixed spatial cell volume. Taking the root proves (4), also for
+arbitrary signed or complex source amplitudes on the two cuts.
+
+For a J-tick physical heat matrix element with J>=d, omit every
+path containing one of these events in the interior, leaving
+the fixed d-tick end margins untested when necessary. The change
+of its normalized kernel has operator norm at most
+
+                C J V (1+b)^C exp[-(24-6xi)b].                    (5)
+
+Use the pointwise union bound on the lost kernel and sandwich
+each inserted event by the remaining ordinary transfer powers,
+which are contractions after normalization. Count all orientations
+and spatial translates with a fixed multiplicative constant.
+Supports may overlap. With JV=O(a^(-4)) at fixed physical volume
+and time, the right side tends to zero under the strict exponent
+condition after (3). For example the estimate applies relative
+to ||g||^2 when g is any normalized or heat-prepared cut amplitude
+at both outer endpoints; no lower bound on its bare source norm
+is used. This controls a bilinear heat matrix element. It does
+not remove the event from an arbitrary squared source-weighted
+measure taken at an interior time, nor establish exponential decay
+for the remaining paths.
+
+5. Stronger opposed fields and a Bianchi cost on the two end planes
+
+The three-axis construction also admits K_s/b=h u_s with h in
+[1,5] and u_s the six signed imaginary axes, labeled so the two
+opposite leaves have opposite axes. Work in the common root and
+head frames obtained by parallel transport along the two central
+transverse connectors (both identity in the explicit construction).
+The marginal then has factors Z(b sqrt(1+h^2 +/- 2h q_j)).
+It is again maximized at q=+/-1, with a strictly positive barrier
+coefficient at every such h by strict concavity of the square root.
+The radial staple of each leaf can be taken to be u_s, since the
+other four can sum to (h-1)u_s. Combining the exterior detours
+P_i,P_j,P_k along the three positive axes gives the neutral loop
+Re(q P_i^(-1) P_j P_k^(-1)) equal to -Re(q) at these pins.
+At h=5 the small-field cost (3) no longer applies.
+
+Let c_st be the actual leaf staple at transverse position s going
+toward s+t, for perpendicular signed coordinate directions s,t.
+Transport it back to the two central frames. There is a partner
+c_ts using the same parallel link at s+t but the reversed order
+of the two transverse steps. On each of the two mu end planes
+the paths differ by an elementary transverse plaquette. The
+bi-invariant chord triangle inequality gives
+
+  |c_st-c_ts| <= |1-P_st^(lower)|+|1-P_st^(upper)|.
+
+The 12 unordered perpendicular pairs use 24 distinct transverse
+plaquettes, disjoint from the 36 faces containing a selected link.
+Their total price is at least (1/4) sum_(s,t) |c_st-c_ts|^2 over
+these 12 pairs. For each leaf the five unit staples with sum h u_s
+satisfy sum |c-u_s|^2=2(5-h). Since |u_s-u_t|^2=2 on these
+pairs, the Euclidean triangle inequality on the 12-vector array
+gives
+
+  [sum |c_st-c_ts|^2]^(1/2) >= sqrt(24) (1-sqrt(5-h))_+ .
+
+Indeed the squared difference error is bounded by twice the sum
+of all 24 participating squared staple deviations, <=24(5-h).
+On the 36 selected-link faces the minimum price is
+36-6 sqrt(1+h^2): after minimizing in the leaves, concavity of
+the square root makes the sum of the six resultant lengths largest
+at q=+/-1. Hence the combined sixty-face deterministic price is
+
+      >= 36-6 sqrt(1+h^2)+6(1-sqrt(5-h))_+^2 >= 33/4.            (6)
+
+For h<=4 the first term alone suffices. For h in [4,5] use
+sqrt(1+h^2)<=h+1/8 and put v=sqrt(5-h); the resulting bound is
+33/4+12(v-1/2)^2. At h=5 the sharper left side equals
+42-6 sqrt(26)>11.4. These price bounds concern arbitrary pins
+satisfying the stated resultant conditions, and arbitrary values
+of the seven links. The strict inequalities with a fixed smaller
+cost persist in neighborhoods by compactness and continuity.
+
+Applying the same marked-slab operator argument, this entire
+family can be discarded at *one* tested time throughout a growing
+spatial cut with o(1) operator error whenever
+(33/4) liminf b/log(1/a)>3 at fixed physical spatial volume.
+For the convention b/log(1/a)->11/(3 pi^2) this strict test passes.
+At h=5 the sharper cost even exceeds the corresponding threshold
+4/(11/(3 pi^2)) for all spacetime translates in a fixed physical
+four-volume. Equation (6) alone does not meet this latter
+four-dimensional threshold uniformly in h.
+
+6. A lower bound above the physical scale for EVERY pinned star
+
+Although (2) rules out a polynomial pinned star gap, the physical
+box threshold needs a much weaker local rate. For any exterior at
+all, the gap of the seven-link sum with unit update rates satisfies
+
+        delta_star >= c (1+b)^(-19/2) exp[-(5/2)b].                (7)
+
+In particular no isolated pinned star can itself fall to order
+L^(-2) at any of the positive box rates w>=1/L on a trajectory
+with limsup b/log(1/a)<2/5 and aL->R>0. Indeed L times the right
+side of (7) then tends to infinity. The condition holds for
+b/log(1/a)->11/(3 pi^2) in the scalar-part Wilson convention of
+the earlier heat estimates. This statement includes the worst
+possible frustrated pins, without requiring (3) or a favorable
+choice of updated collective moves.
+
+Proof. As before rotate the six leaves into the central frame.
+Their external fields K_i of lengths <=5b are arbitrary. Given
+q they are independent vMF variables with tilts K_i+bq, and
+q has marginal proportional to prod_i Z(|K_i+bq|). A further
+linear field on q, e.g. from freezing some leaves, is harmless.
+Keep ONE of the six Z factors exactly. For each of the remaining
+five let A=max(|K_i|,b), B=min(|K_i|,b), x=q.(K_i/|K_i|), ignoring
+the choice of axis if K_i=0. With r=|K_i+bq| one has uniformly
+
+       0 <= r-(A+Bx) <= B^2/(2A) <= b/2.                         (8)
+
+The zero case is immediate. For the lower bound square both sides.
+For the upper bound the square of A+Bx+B^2/(2A) minus r^2 equals
+(Bx+B^2/(2A))^2. All quantities being squared are nonnegative.
+Together with c(1+r)^(-3/2)exp(r)<=Z(r)<=exp(r), this compares
+each discarded Z factor to exp(A+Bx) with density-ratio spread
+at most C(1+b)^(3/2) exp(b/2).
+
+Their five affine log weights combine to a *single* linear field.
+The resulting reference law on q therefore has density of the
+form exp(H.q) Z(|K+bq|). Section 1 of UniformTwoLinkRelaxationForAllWilsonPins.txt
+proves its unweighted spherical Poincare constant is absolute,
+uniform in both fields, by projecting on their common two-plane.
+For the true marginal the comparison of variance and gradient
+Dirichlet form costs at most the product of the five spreads,
+not its square. It thus has Poincare constant at most
+C(1+b)^(15/2) exp(5b/2).
+
+For a function f of the entire six-leaf array the derivative of
+E[f|q] is its conditional covariance with b times the tangent
+projection of the sum of the six leaves. Conditional independence
+makes the trace of the sum's covariance <=6. Therefore
+
+ Var(E[f|q]) <= C b^2(1+b)^(15/2) exp(5b/2) E Var(f|q).
+
+The two-block maximal correlation argument of the pair theorem
+now gives (7) for the sum of the central and joint-leaf refresh
+forms. Individual leaf refreshes dominate the joint-leaf form
+given q by product variance tensorization. Weighting all active
+links by at least 1/L preserves (7) with that extra factor.
+The same proof covers partial stars: freeze any unused leaves
+and put their fields on q, keeping one nonlinear factor and
+paying for at most five comparators.
+
+The numerical cutoff in (7) matters. Paying the uniform b/2
+for all six leaves would give the exponent 3b, whose coefficient
+3 exceeds log(1/a)/b -> 3 pi^2/11 on the stated normalization. Keeping the
+one nonlinear factor is what makes the local conclusion possible.
+The estimate is for conditional fluctuations inside the star. To
+deduce the physical gap one would still have to control how
+the conditional means change as the stars' shared exterior moves.
+
+The conclusion about an isolated pocket holds simultaneously on a
+positive-density packing. In one orientation choose a transverse
+residue class of centers modulo 5 and take all their complete
+stars lying in the box, on all axial planes. Distinct selected
+stars have no Wilson face connecting their free links. On the
+complement of their union the star laws tensorize, with arbitrary
+outer box pins. Thus the weighted single-link sum of the full
+box bounds c(1+b)^(-19/2) exp(-5b/2)/L times the fluctuation
+projection for jointly redrawing this entire packing. A unit box
+test with weighted energy <=D/L^2 therefore has mean conditional
+variance <= C D (1+b)^(19/2) exp(5b/2)/L after these links are
+hidden. This tends to zero on the trajectory above, uniformly
+over translated packings and pins. The retained exterior can carry
+a collective observable, so this is a constraint on any low
+box mode and not a lower bound on that mode's total energy.

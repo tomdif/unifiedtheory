@@ -1,0 +1,226 @@
+SIGNED REPLICA GAUGE ELIMINATION AND THE EXACT ADJOINT RESPONSE
+
+18 November 2026. Analytical derivation for the original finite four-
+dimensional SU(2) Wilson probability law. The continuum mass gap remains
+unproved. This note retains the signed sources and all change-of-law
+normalizers after relative-gauge integration. It derives an explicit
+source-normalized local Wilson bound and explains why it does not yet
+iterate to a physical-distance estimate.
+
+1. THE SIGNED SWAP SECTOR WITH ITS FULL NORMALIZER
+
+Let mu be the original Wilson law and U,V independent samples. For a
+fixed link set S, let R_S exchange the two replicas on S. Write A for
+the positive Wilson exponent beta sum_p Re U_p and set
+
+ w_S(U,V)=exp[A(R_S(U,V))-A(U)-A(V)],
+
+where A on a pair means the sum of its two exponents. Product Haar is
+preserved by R_S. Therefore for every integrable pair observable H,
+
+ E_(mu x mu)[w_S H(R_S(U,V))]=E_(mu x mu)H(U,V),
+ E_(mu x mu)w_S=1.                                      (1)
+
+The signed-constraint expansion of ReplicaSignedConstraintsAndConditional-
+Elimination.txt, section 3, gives the same identity after summing its
+occupied variables within a fixed swap sector. A vMF formula below is
+for this COMPLETE sector, not for an individual occupied-factor term.
+The latter contains absolute values and constraints and need not have
+a linear gauge exponent.
+
+Choose a vertex x and gauge-transform V there by g in SU(2). The original
+two-copy exponent is unchanged. A mixed plaquette after R_S contains
+either no g, a cancelling adjacent pair, or exactly one g or g^(-1).
+Its real trace is consequently constant or real-linear in the four
+quaternion coordinates of g. Thus exactly
+
+ w_S(U,V^g)=exp[c+Re(H^*g)],  h=|H|,
+ int w_S(U,V^g) dg = exp(c) z(h),
+ z(h)=2 I_1(h)/h,  z(0)=1.                              (2)
+
+There are 24 simple plaquettes incident to a four-dimensional vertex,
+and at most two terms of magnitude beta from each, so h<=48 beta.
+For the useful choice S={e}, with x an endpoint of e, just the six
+plaquettes containing e can switch; hence h<=12 beta.
+
+Put n=H/h when h>0. The normalized conditional gauge measure in (2) is
+
+       dnu_H(g)=z(h)^(-1) exp[h Re(n^*g)] dg.             (3)
+
+The factor exp(c)z(h) stays in the outer measure. Its original-product
+expectation is exactly one by (1) and independent gauge invariance.
+Discarding it would change the original replica law.
+
+2. EXACT SIGNED SOURCE RESPONSE
+
+Let D^j be the spin-j representation, d_j=2j+1, and chi_j its character.
+Central integration and the elementary SU(2) character integral give
+
+ int D^j(g) dnu_H(g)=r_j(h)D^j(n),
+ r_j(h)=I_(2j+1)(h)/I_1(h),   j>0.                      (4)
+
+At h=0 set r_j=0. For an inverse g, replace n by n^(-1). Any switched
+simple plaquette through x has character chi_j(a g^(+/-1) b), so it is
+a pure degree-2j spherical harmonic on S^3. In particular, if
+
+ f(g)=chi_j(R_S(U,V^g)_p^(first))
+                       -chi_j(R_S(U,V^g)_p^(second)),
+
+and p switches at x, then
+
+                       int f(g)dnu_H(g)=r_j(h)f(n).      (5)
+
+The bare Haar average is zero, but the CORRECT tilted average need not
+be. Healthy fields can give h of order beta, so r_1(h)=1-4/h+O(h^(-2))
+approaches one. For example, if both original configurations are flat,
+every switching face contributes 2 beta Re g, and h=2 beta times their
+number. Perturbing a physical holonomy makes the signed source nonzero
+without changing this large-field conclusion.
+
+For S={e}, an additional V site gauge after the swap restores all V
+links other than e. Thus any gauge-invariant G independent of e has
+delta G(R_S(U,V^g))=delta G(U,V). The other signed mark is f(g).
+Equations (1)-(5) give an exact covariance formula with outer probability
+measure dnu_S=exp(c)z(h)d(mu x mu):
+
+ Cov_mu(chi_j(U_p),G)
+          = (1/2) E_(nu_S)[r_j(h) f(n) delta G].          (6)
+
+This formula has integrated a relative gauge frame while preserving the
+actual signed insertion and all Wilson normalizers.
+
+3. A SOURCE-NORMALIZED ADJOINT BOUND
+
+Write r_1=I_3/I_1 and r_2=I_5/I_1. For EVERY real degree-two spherical
+harmonic f on S^3, not just a character, the exact sharp bound is
+
+ (int f dnu_H)^2 <= q(h) int f^2 dnu_H,
+ q(h)=9 r_1(h)^2/[1+3r_1(h)+5r_2(h)] < 1.               (7)
+
+Proof: write g=n k. Average f(n k) under conjugation of k. Centrality
+preserves its mean and decreases its second moment. The conjugation
+average of a degree-two harmonic is [f(n)/3] chi_1(k), by Schur
+orthogonality. Its mean is f(n)r_1(h). Finally chi_1^2=1+chi_1+chi_2,
+whose expectation is 1+3r_1+5r_2. Equality is attained by the corresponding
+zonal character. Strict inequality follows because this nonconstant
+character has positive variance under the positive density (3).
+
+Define Q(B)=max_(0<=h<=B) q(h). Then Q(B)<1 for each finite B. In (6),
+conditional Cauchy-Schwarz using (7), then outer Cauchy-Schwarz, gives
+
+ |Cov_mu(F,G)| <= sqrt(Q(12 beta)) sqrt(Var_mu F Var_mu G),
+             F=chi_1(U_p), e in p, G independent of e.   (8)
+
+Indeed both complete conditional second moments, integrated against
+nu_S, are EXACTLY their original replica moments by (1):
+E(delta F)^2=2 Var_mu F and similarly for G. No norm under an arbitrary
+replacement marginal appears in (8).
+
+There is a stronger, simpler original-law corollary. Conditional on all
+links other than e, the original Wilson one-link density itself is vMF
+with parameter at most6 beta. The function chi_1(U_p), as a function of
+U_e, is again a degree-two harmonic. For m=E[F|all links except e],
+equation (7) directly gives
+
+ E m^2 <= Q(6 beta) E F^2,
+ Var(m) <= Q(6 beta) Var(F) -(1-Q(6 beta))(E F)^2.        (9)
+
+The right side is necessarily nonnegative. For every square-integrable
+G measurable outside e, Cauchy-Schwarz bounds |Cov(F,G)| by the square
+root of the right side of (9) times sqrt(Var(G)). Equation (9) is a paid
+local Wilson inequality; it is also stronger than the replica estimate.
+
+The margin is explicit asymptotically. For h large, the imaginary part
+of g under (3), multiplied by sqrt(h), tends to three independent unit
+Gaussians. Since chi_1(g)=3-4 theta^2+O(theta^4),
+
+ Var_(nu_h)(chi_1)=96 h^(-2)+O(h^(-3)),
+ 1-q(h)=32/(3h^2)+O(h^(-3)),
+ 1-Q(B)=(32/3+o(1))/B^2 as B tends to infinity.           (10)
+
+The last conclusion needs no monotonicity assertion: use the uniform
+large-h expansion and the positive gap on each compact h interval.
+Thus 1-Q(6 beta)=(8/27+o(1)) beta^(-2). Aligned six-staple exterior
+fields attain h=6 beta, so a beta-independent margin in (7) cannot be
+deduced merely from healthy plaquettes.
+
+4. EXACT MULTI-LINK TENSORIZATION AND A PERIMETER BOUND
+
+Let E be a set of m links, no two of which occur in the same elementary
+plaquette. Conditional on every other link, the ORIGINAL Wilson law on
+E is a product of its one-link vMF laws, each with parameter <=6 beta.
+Suppose F, as a function of these links, lies in the tensor product of
+the degree-two harmonic spaces, with arbitrary square-integrable
+coefficients depending on the complete exterior. The functional norm
+in (7) tensorizes on precisely this space. Consequently, with Q=Q(6 beta),
+
+ ||E[F|E^c]||_2^2 <= Q^m ||F||_2^2,
+ Var(E[F|E^c]) <= Q^m VarF -(1-Q^m)(EF)^2.                (11)
+
+For every G measurable outside E this gives
+
+              |Cov(F,G)| <= Q^(m/2) sqrt(VarF VarG).      (12)
+
+All norms and variances in these statements are in the original Wilson
+law. There is no assumption that its unconditional links are independent.
+
+A simple adjoint Wilson loop F=chi_1(U_C), traversing L distinct links,
+belongs to this multihomogeneous space for any subset of its links.
+Each link shares its six elementary plaquettes with at most18 other
+links. The resulting conflict graph has maximum degree at most18,
+so it contains an independent subset E with m>=L/19. Equation (12)
+therefore supplies a genuine normalized exterior-correlation bound
+
+ |Cov(chi_1(U_C),G)|/sqrt(Var(chi_1(U_C)) VarG)
+       <= exp[-(4/513+o(1)) L/beta^2],                  (13)
+
+whenever G is independent of those selected links. Zero variances are
+interpreted by the undivided inequality (12). This applies, for example,
+to a second spatial loop on a different time slice. It is uniform in
+the surrounding volume.
+
+For a loop of fixed positive physical perimeter, L is of order1/a,
+so (13) is very small on the matched trajectory. This measures the
+loss of the bare loop's variance under an exterior conditional mean.
+It is NOT a decay rate as a function of temporal separation. Passing
+from the bare source norm in (13) to a fixed-positive-time physical heat
+norm requires control of the latter's denominator, which (13) does not
+provide. Nor does (11) cover a general source with lower-degree or
+constant components in any of the selected variables.
+
+5. THE COMPLETE NEUTRAL CHANNEL STILL HAS NORM ONE
+
+Let R(g)=Ad(g) on R^3. On R^3 tensor R^3 let P_0, P_1, P_2 be the
+orthogonal projections onto the scalar, antisymmetric, and symmetric
+traceless subspaces. The same exact integral gives
+
+ int R(g) tensor R(g) dnu_H(g)
+ = [R(n) tensor R(n)] [P_0+r_1(h)P_1+r_2(h)P_2].         (14)
+
+The scalar vector sum_i e_i tensor e_i is fixed POINTWISE by every
+R(g) tensor R(g), including when H depends on other gauge variables.
+Hence (14) has an exact singlet eigenvalue one and operator norm one
+for every H, even H=0. For real color vectors a,b, equivalently,
+
+ int (a dot R(g)b)^2 dnu_H(g)
+ = |a|^2|b|^2/3
+   +r_2(h)[(a dot R(n)b)^2-|a|^2|b|^2/3].              (15)
+
+This is the local two-strand contraction that appears once multiple
+signed adjoint marks or their second moments are retained. Pure Haar
+integration kills one charged strand but leaves the scalar channel of
+two strands untouched. If the amplitudes depend on the exterior, global
+vacuum subtraction still leaves their connected scalar-amplitude
+correlation; it does not remove that channel pointwise.
+
+Equations (7)-(9) therefore do not iterate automatically along a physical
+path. After one conditional projection the source is a nonlinear
+environment-dependent Bessel response, not a fixed degree-two harmonic
+on the next link. For complete tensor-valued propagation the channel
+(14) has no strict margin at all. Any proof of exponential physical
+decay through this representation must bound the remaining interacting
+singlet amplitudes, using more than relative gauge integration.
+
+The linear gauge field, its counting constant, the character response,
+and the two-strand decomposition were independently checked analytically.
+No formal Lean verification or physical mass-gap proof is claimed.

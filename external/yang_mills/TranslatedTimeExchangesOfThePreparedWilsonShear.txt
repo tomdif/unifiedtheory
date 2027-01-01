@@ -1,0 +1,153 @@
+Translated time exchanges in the norm of the prepared Wilson shear
+
+1. What can be summed on the actual Wilson path
+
+Use the homogeneous stationary Wilson path on a finite spatial torus,
+with the positive self-adjoint normalized transfer P, stationary cut law
+pi and commuting spatial translations U(x). Work on gauge-invariant,
+electric-center-neutral cuts. For the standard transfer construction see
+M. Luescher, https://bib-pubdb1.desy.de/record/396349 . Use a buffered
+cut source v_a with uniformly bounded L2(pi) norm along the cutoff
+sequence in question. An initial buffer can always be included in v_a
+when the corresponding fixed-clock calibrated heat stays bounded.
+
+Choose a real smooth compactly supported spatial function phi with
+nonzero integral. For the physical shear take it radial. Set
+
+ Q_a v = a^3 sum_(x in a Z^3) phi(x) U(x)v .
+
+The sum can be periodized on each finite torus. Its purpose is to make
+spatial derivatives of the same compact physical source accessible:
+Q_a already forms part of a compact shear test, or can be applied to an
+existing calibrated compact source. Let g_k=P^(j+k) Q_a v_a and n>=1.
+Use the two endpoints X_(2k),X_(2k+2) of the kth two-tick interval.
+For its unshifted difference set d_k=g_k(X_(2k))-g_k(X_(2k+2)).
+Stationarity gives exactly
+
+  (1/2) sum_(k<n) E |d_k|^2 = ||g_0||^2-||P^n g_0||^2 = D_a.       (1)
+
+Intervals need not be independent. Choose any weight 0<=w_k<=1, either
+orientation, and a separate spatial displacement at each endpoint of
+length <=r_a. All choices may depend on the complete path and extra
+randomness. To keep the experiment physical take gauge-invariant choices.
+Write d'_k for the oriented difference using the displaced cut readings,
+and put J'_a=(1/2)sum E w_k |d'_k|^2, J_a=(1/2)sum E w_k |d_k|^2.
+This formulation includes a matching-dependent acceptance probability.
+It concerns evaluations on the original path. A changed path law or an
+unbounded likelihood reweighting would need its own comparison.
+
+For D_i Q_a formed with the coefficient -partial_i phi, and r_a<=1,
+there is a uniform bound
+
+ |sqrt(J'_a)-sqrt(J_a)|
+   <= C r_a [sum_(k<n,i) ||P^(j+k) D_i Q_a v_a||^2]^(1/2)
+                 + C_phi r_a^2 sqrt(n) ||v_a||.                       (2)
+
+Indeed translating the kernel shifts phi(x) to phi(x-z). For every
+permitted z simultaneously the linear term is z_i D_i Q_a applied to
+P^(j+k)v_a. The absolute remainder is bounded pointwise by r_a^2
+times the positive convolution of |P^(j+k)v_a| with a^3 times the local
+unit-ball supremum of the norm of Hess phi. The l1 norm of these
+coefficients is bounded uniformly in small a because phi is smooth and
+compactly supported. Minkowski in L2 and stationarity control this
+remainder, even for field-dependent z and even after selecting the
+orientation. The pointwise maximum of the linear term is bounded by
+r_a (sum_i |D_i Q_a P^(j+k)v_a|^2)^(1/2). Apply the triangle inequality
+in the direct sum of the endpoint L2 spaces, with sqrt(w_k)<=1. This
+proves (2). The same proof with no Taylor linear term separated yields
+the simpler bound C_phi r_a sqrt(n)||v_a||.
+
+For exactly adjacent one-tick exchanges take g_k=P^(j+k/2)Q_a v_a,
+use cuts X_k,X_(k+1), and replace the last norm in (1) with
+||P^(n/2)g_0||. Fractional powers exist by positivity and define
+genuine L2 cut readings. The two-tick version uses integer-time
+preparation at every intermediate stage.
+
+2. Comparison with the physical loss through the diffusion scale
+
+Take the ordered physical limits for the calibrated, nonzero spin-two
+source and its three derivative smearings. Specifically, require their
+fixed-clock Wilson norms to converge to their reconstructed Gram norms,
+including their continuum spatial-translation dictionary. The following
+statements can be taken along any regulator sequence giving those limits.
+They do not establish the continuum construction. Fix s,T>0, put
+2aj -> s, 2an -> T and write, with the actual source spectral measure,
+
+ K(s)=int exp(-sE) dmu(E,p),    D(s,T)=K(s)-K(s+T)>0,
+ K_grad(s)=int |p|^2 exp(-sE) dmu(E,p).
+
+The initial buffer is already in mu. The fixed nonzero radial spatial
+smearing preserves the spin-two mass edge m2: its multiplier is nonzero
+near p=0 and the compact diagonal shear has positive angular weight at
+arbitrarily small nonzero |p| on every timelike mass shell in its measure.
+These are the shell hypotheses in CompactDiagonalStressTestForTheWilsonGap.txt
+and ParabolicZeroOfTheCompactWilsonShear.txt, (3). In particular the
+energy edge also equals m2, on positive energies E^2>=m2^2+|p|^2.
+
+Monotonicity of the three derivative heat norms and pointwise fixed-clock
+convergence imply convergence of their Riemann sums, by squeezing between
+fixed clock partitions. The limit of 2a times the sum in (2) is
+int_s^(s+T) K_grad(u) du. Put B=limsup_(a->0) r_a^2/a < infinity.
+The second term in (2) tends to zero. Consequently, uniformly over all
+allowed choices at each cutoff,
+
+  limsup_a |sqrt(J'_a)-sqrt(J_a)| / sqrt(D_a)
+                    <= C sqrt(B R(s,T)),                              (3)
+  R(s,T)= [int exp(-sE)(1-exp(-TE)) |p|^2/E dmu] / D(s,T).
+
+For r_a=o(sqrt(a)) the discrepancy already vanishes at each fixed s,T.
+This holds for O(1/a) different exchanges at one fixed physical clock.
+For bounded B the right-hand side of (3) tends to zero as s tends to
+infinity even relative to the vanishing, vacuum-subtracted true loss.
+In fact, as |p|^2/E <= (E-m2)(1+m2/E) <= 2(E-m2),
+
+          R(s,T) <= 2[-partial_s log D(s,T)-m2] -> 0.                (4)
+
+If m2=0 the factor two can be replaced by one. The measure for the
+logarithmic derivative has density (1-exp(-TE))dmu before the late
+tilt. It has the same positive-energy lower edge and finite moments
+after any fixed buffer. Elementary exponential tilting gives the limit
+in (4), including when masses accumulate at zero with arbitrarily small
+weights. First take the physical limits at fixed s,T, then take large s.
+
+Since J_a<=D_a and J_a=D_a when every weight is one, all accepted
+translated exchanges together have at most (1+o(1)) D in this late,
+relative sense. Taking all of them attains (1+o(1)) D. In particular a
+late positive lower bound divided by K(s) for any such selection would
+imply a positive physical edge; one cannot obtain that lower bound from
+the displacements or from the number of exchanged slices. This conclusion
+does not use an overlap of full gauge-field likelihoods or assume uniform
+fourth moments of the heat-prepared state.
+
+3. At the diffusion scale the fixed-time surplus is actually present
+
+Choose w_k=1. Translate only the second endpoint by one of the six
+vectors +-l_a e_i, with equal probabilities independent of the Wilson
+path, with l_a on the lattice and l_a/sqrt(a)->sigma>0. At each k
+replace the reoriented difference by the normal orientation. With
+S_a=(1/6) sum_i (U(l_a e_i)+U(-l_a e_i)), the exact surplus is
+
+   J'_a-D_a
+     = sum_(k<n) <P g_k, (I-S_a)P g_k>
+     = (1/6)sum_(k<n,i) ||(U(l_a e_i)-I)P g_k||^2 .                 (5)
+
+Only the individual orientations need the displayed uniform law.
+The Taylor remainder above bounds the difference between each squared
+norm and l_a^2 ||D_i Q_a P^(j+k+1)v_a||^2 by C_phi l_a^3 ||v_a||^2.
+The total error tends to zero. Hence at every fixed s,T,
+
+     lim_a (J'_a-D_a) = (sigma^2/12) int_s^(s+T) K_grad(u) du.       (6)
+
+It is strictly positive for the nonzero compact shear. Dividing by D,
+its value is sigma^2 R(s,T)/12, which vanishes at late preparation by
+(4). This separates the real spatial contribution at finite preparation
+from the still unknown strictly positive lower mass edge of the
+homogeneous Wilson source.
+
+More generally if l_a->0 and l_a^2/a->infinity, multiply (5) by
+a/l_a^2. The scaled Taylor error is O(l_a) and the limit equals
+(1/12) int_s^(s+T) K_grad(u)du. Thus the unscaled exchange sum can
+actually diverge at every fixed physical preparation, even in a
+gapless positive spin-two spectral model. In this regime a positive
+numerical lower bound on the shifted sum is not a bound on the
+original heat loss. Statements (5)-(6) use two-tick intervals.

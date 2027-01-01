@@ -1,0 +1,17 @@
+import UnifiedTheory.Audit.WilsonIntegratedRingResponse
+
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.derivative_recovery
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.sign_band
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.level_upper
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.level_lower
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.positive_area
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.both_areas
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.band_cost
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.upper_shift
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.lower_shift
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.middle_range
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.cover_mass
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.ring_scale
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.paired_eigenvalues
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.fourth_response
+#print axioms UnifiedTheory.Audit.WilsonIntegratedRingResponse.interior_obstruction

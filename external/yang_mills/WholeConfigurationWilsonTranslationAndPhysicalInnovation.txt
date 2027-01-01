@@ -1,0 +1,152 @@
+Actual Wilson translation, two-replica innovation, and its volume cost
+18 November 2026. No positive continuum mass is proved here.
+
+This gives an exact momentum-sensitive estimate for the UNMODIFIED
+physical transfer, then shows that its particular whole-configuration
+likelihood coefficient is too small even under the actual annealed law.
+The small coefficient is not an upper bound on the true innovation.
+
+1. The true transfer row and a gauge-transported spatial translation
+
+Use an isotropic SU(2) Wilson lattice with spatial side N, V=N^3,
+spacing a, and plaquette weight exp(beta Re U_p), beta>=1. Take
+nondegenerate periods, N>=6, so the elementary plaquettes and the
+sparse edge packing below have the ordinary incidences. On the physical
+gauge-invariant spatial Hilbert space write
+
+ K(U,W)=w(U) C_beta(U,W) w(W),   Kh=lambda h,   h>0,
+ P(U,dW)=K(U,W)h(W)/(lambda h(U)) dW,    pi(dU)=h(U)^2 dU.
+
+Normalize h in L2(Haar). The magnetic factor w and the true Perron
+function h are invariant under spatial translations. C_beta is the
+product temporal kernel with the site gauge projection. Its exponent
+is beta times the sum of scalar products on the 3V spatial links.
+Scalar normalizations of C_beta cancel throughout this argument.
+The Wilson positive physical transfer is the one established by
+Osterwalder--Seiler, https://doi.org/10.1016/0003-4916(78)90039-8 .
+
+Fix a spatial coordinate nu, and let tau translate by one fine tick.
+Let s_(nu,mu)(x)=1-Re U_(nu,mu)(x). Define the gauge-invariant number
+
+ D_nu(U)=sum_(x, mu!=nu) sqrt(2 s_(nu,mu)(x)),    0<=D_nu<=4V.       (1)
+
+To compare U with its translate, apply at site x the gauge factor
+U_nu(x). The gauge-transported translated mu-link is
+
+ U_nu(x) U_mu(x+nu) U_nu(x+mu)^(-1).
+
+For mu=nu this is exactly U_nu(x). For mu!=nu its chord distance
+from U_mu(x) is sqrt(2 s_(nu,mu)(x)). The negative translation uses
+the translated inverse plaquettes and gives the same summed bound.
+The scalar product with any unit quaternion is 1-Lipschitz. Apply this
+to the temporal exponent before integrating the site gauges. Separate
+gauge invariance of C_beta and C_beta(U,tau W)=C_beta(tau^(-1)U,W)
+therefore give the exact likelihood bound
+
+ R_U(W)=p_U(tau W)/p_U(W) in [exp(-beta D_nu(U)), exp(beta D_nu(U))]. (2)
+
+Here p_U is the density of the FULL Doob row P(U,.). Both w(W) and
+h(W) are translation invariant, so they cancel in (2); lambda and
+the input normalizer also cancel. In particular E_(P(U,.)) R_U=1.
+No kinetic-only replacement or removal of spatial plaquettes occurs.
+
+2. Exact two-replica coercivity on a momentum sector
+
+Let f be a complex physical function in a nontrivial translation
+character: f(tau U)=exp(i theta)f(U), theta not a multiple of 2pi.
+The same property holds for every P^n f. Write
+
+ A_theta=sin^2(theta/2),   S(U)=sinh^2(beta D_nu(U)/2),
+ epsilon(U)=A_theta/(A_theta+S(U)).
+
+If a random variable R lies in [m,M] and has mean one, then
+E(R-1)^2 <=(M-1)(1-m), by averaging (R-m)(M-R)>=0. Applying
+this to (2) gives E(R_U-1)^2<=4S(U). Translation of the row changes
+its f-mean from Pf(U) to exp(-i theta)Pf(U). Centered Cauchy--Schwarz
+therefore proves
+
+ A_theta |Pf(U)|^2 <= S(U) Var_(P(U,.))(f).                        (3)
+
+This is valid as stated also when D_nu(U)=0. Rearranging (3) gives
+|Pf|^2 <=(1-epsilon)P|f|^2. Integrate and use reversibility:
+
+ ||f||_pi^2-||Pf||_pi^2 >= integral (P epsilon)(U)|f(U)|^2 dpi(U).  (4)
+
+The left side is exactly E_pi Var(f(W)|U), or
+(1/2)E|f(W)-f(W')|^2, with W,W' independent TRUE Wilson next
+slices conditional on U. Thus (4) is an original-law two-replica
+estimate and applies directly to unmodified heated sources P^n f.
+
+The uniform consequence of D_nu<=4V is
+
+ ||P restricted to theta|| <=[1+A_theta/sinh^2(2 beta V)]^(-1/2),
+ E_min(theta)>=(2a)^(-1) log[1+A_theta/sinh^2(2 beta V)].            (5)
+
+For a physical momentum p with theta=ap, beta=O(log(1/a)) and a
+fixed positive physical spatial side, V grows like a^(-3). The lower
+rate furnished by (5) tends to zero. This is not a dispersion bound
+uniform in the continuum regulator.
+
+3. The same overlap coefficient is small on typical Wilson slices
+
+The volume loss is not only a worst-boundary artefact. Pack m>=cV
+distinct nu-mu faces on the chosen time slice, leaving one private
+mu-link on each face. A fixed-spacing packing makes every elementary
+four-dimensional plaquette contain at most one private link, and
+every chosen face contain only its own private link.
+
+Condition on all other spacetime links on any sufficiently long
+ordinary Wilson time circle. The private links are then independent
+spherical exponential variables on S^3, with fields of length at
+most 6 beta. Their Haar densities are bounded above by C beta^(3/2),
+uniformly in every conditioned link. This follows directly by bounding
+the normalization below on an angular cap of radius (1+h)^(-1/2)
+about the field direction. A Haar cap with 1-Re(qC*)<=delta/beta
+has measure at most C(delta/beta)^(3/2), uniformly in C. Hence
+
+ Pr(beta s_p<=delta | all other links)<=C delta^(3/2)<=1/4           (6)
+
+for a fixed sufficiently small delta>0. A conditional Chernoff bound
+shows that at least m/2 chosen faces have beta s_p>delta except
+with probability exp(-cm). Each such face contributes at least
+sqrt(2delta/beta) to (1). Averaging all exterior links, then taking
+the temporal Perron limit at fixed spatial regulator, proves
+
+ pi[D_nu<cV/sqrt(beta)] <= exp(-cV).                               (7)
+
+Constants are independent of the temporal circumference and beta>=1;
+the spatial packing only changes them. Consequently
+
+ E_pi epsilon <= exp(-cV)+C A_theta exp(-c sqrt(beta)V).             (8)
+
+For every bounded original physical function f, Markov contraction,
+stationarity and (8) give, uniformly in n>=0,
+
+ integral (P epsilon)|P^n f|^2 dpi
+   <=||f||_infinity^2 [exp(-cV)+C A_theta exp(-c sqrt(beta)V)].       (9)
+
+If the raw sup norm divided by the actual heated L2 norm grows only
+polynomially in the cutoff, (9), divided by that heated norm squared,
+is smaller than every power of a at fixed physical spatial volume.
+Thus this particular certificate in (4) cannot yield a positive
+physical innovation rate on that class. Equation (9) bounds the
+certificate, NOT the full left side of (4). It does not demonstrate
+a soft physical mode or contradict a possible Yang--Mills gap.
+
+4. What a fixed momentum wavepacket supplies after reconstruction
+
+In the granted relativistic reconstructed phase the forward spectrum
+condition gives H>=|P_space|. A nonzero source u with spatial momentum
+support |p|>=p_* therefore satisfies the original, unmodified ratio
+
+ <u,exp(-(t+T)H)u>/<u,exp(-tH)u> <= exp(-p_* T),   t,T>=0.          (10)
+
+This is a kinetic threshold. It holds in massless theories too, and
+the uniform rate tends to zero as p_* tends to zero. To force a
+positive invariant mass from a narrow packet at |p|=p_0 requires a
+uniform improvement of its energy edge above p_0 on the full source
+class, not just the rejection of momenta near zero. The exact Wilson
+estimate (4) has not supplied that improvement. A useful local
+two-replica comparison would have to avoid distinguishing the entire
+translated UV configuration, whose statistical price is quantified
+by (7)--(9).

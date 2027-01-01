@@ -1,0 +1,124 @@
+The physical cost of repeated Wilson guard projections
+19 November 2026. No positive continuum mass is proved.
+
+1. A bound for every sequence of actual observation projections
+
+Put all records on ONE stationary Wilson path probability space. Let
+Q_i be conditional expectation onto its i-th actual record, allowing
+translated packings, different radii, and the legal disclosures used
+in NormalizedWilsonTubeKernelsWithMovingBoundaryFields.txt. Different
+record marginals are never replaced by independent measures. For a
+unit vector f in this path L2 space set
+
+ f_0=f,  f_i=Q_i f_(i-1),  d_i=f_(i-1)-f_i,
+ delta_i=||(I-Q_i)f||^2,  D=sum_(i=1)^k delta_i.
+
+Then the following estimate is exact, with no commutation assumption:
+
+             ||Q_k ... Q_1 f||^2 >= 1-4D.                         (1)
+
+Indeed orthogonality of each projection gives
+L:=sum_i||d_i||^2=1-||f_k||^2. Also d_i is perpendicular to the
+range of Q_i, so <d_i,f>=<d_i,(I-Q_i)f>. Since sum_i d_i=f-f_k,
+
+ (L+||f-f_k||^2)/2=Re sum_i <d_i,f>
+                  <=sqrt(L sum_i delta_i).
+
+For L>0 division gives L<=4D; for L=0 the result is immediate.
+Complex vectors are allowed. The estimate uses the errors of the
+ORIGINAL vector f, not errors of the intermediate f_i. In particular
+it does not presume that the projected intermediates remain physical
+low-energy states.
+
+2. Apply the actual short-clock bridge estimate
+
+Now take f=f(X_0) to be a centered unit physical slice state. Write
+M=exp(-aH) for the true Perron transfer and assume its mean energy
+E_f=<f,Hf> is finite. The i-th guard record Y_i has central cuts at
+0 and j_i, with physical separation tau_i=a j_i. Suppose its proved
+conditional HGR bound is q_i<1, exactly as in equation (3) of the
+normalized-tube note. That identity gives
+
+ (1-q_i)/2 [ E Var(f(X_0)|Y_i)+E Var(f(X_(j_i))|Y_i) ]
+    <=1-<f,M^(j_i)f><=tau_i E_f.
+
+Consequently delta_i<=2 tau_i E_f/(1-q_i). Combining with (1),
+
+ ||Q_k ... Q_1 f||^2 >=1-8 E_f sum_i tau_i/(1-q_i).                (2)
+
+If the record design is invariant under reversal exchanging the two
+central cuts, the two errors agree and the constant eight improves
+to four. One may instead use any separately established recovery
+bound delta_i<=c_i tau_i E_f+epsilon_i, in which case the right
+side of (1) is 1-4 sum_i(c_i tau_i E_f+epsilon_i).
+
+The records may include the distant buffers and the revealed histories
+of failing tubes required by the source-uniform conditional theorem.
+Their widths must be included in their definitions; the clock tau_i
+in (2) is the actual CENTRAL heat separation in that theorem. No
+relabeling of conditional-refresh iterations as physical time occurs.
+
+This proves a quantitative restriction on translated and multiscale
+sweeps under the original Wilson law. If q_i<=q_*<1 and
+sum_i tau_i=o(1), every sequence of unit states with bounded mean
+physical energy retains norm tending to one. Repeating one sweep r
+times gives the same statement with its clock sum multiplied by r.
+For a geometric sequence R_i up to R_max and central j_i=A R_i,
+the sum is O(a R_max). Thus finitely many dyadic levels ending at
+R_max polynomial in b cannot erase a finite-energy state along
+b comparable to log(1/a). A contraction derived from their repetition
+has to pay an order-one total physical clock budget. This conclusion
+would also hold in a nontrivial theory with a positive physical gap;
+it is not evidence that Wilson theory is gapless.
+
+The same result applies to normalized true heat-prepared sources,
+using their ACTUAL mean energy E_f. It does not estimate that energy
+by an unnormalized ultraviolet source norm.
+
+3. The geometric point where the product of tubes is lost
+
+Consider base-vertex guard grids of spatial period P with bands of
+fixed width, and two translates whose bands are disjoint in each
+coordinate. For a given grid retain all outgoing links based in its
+guard set, namely vertices having at least one coordinate in its
+bands. This is a conservative enlarged record compatible with guards
+several links wide. The analogous direction-restricted skeleton in
+BoundarySkeletonDecimation.txt has at most this retained set.
+
+Choose y,y+1 and z outside the bands of BOTH grids; this is possible
+when P is sufficiently larger than the fixed guard widths. For every
+x around the whole spatial torus, a vertex (x,y,z) or (x,y+1,z) can
+belong to at most one guard grid: only its x coordinate could place
+it in a guard, and the two x-band sets are disjoint. Therefore NONE
+of the links of the elementary 12-plaquettes based at (x,y,z)
+belongs to the intersection of the two retained link sets.
+
+These plaquettes form a periodic strip. Neighboring faces share a
+hidden 2-link. In the true Wilson conditional interaction graph,
+whose vertices are hidden links and whose factors are the original
+plaquettes, this is a connected component extending around the entire
+spatial torus. Hence at positive coupling the former factorization
+into independent bounded spatial cubes is no longer supplied by the
+plaquette incidence. This is an exact geometric
+fact, rather than a rare-boundary
+effect. The common record may still contain nonconstant neutral loops,
+as identified in OverlapOfTwoActualWilsonSeparatorRecords.txt.
+
+For strictly positive finite Wilson densities, the intersection of
+coordinate record sigma fields is the sigma field of their common
+coordinates (modulo null sets), by equivalence to product Haar and
+Fubini. Thus replacing successive noncommuting projections by projection
+onto their common record changes the required conditional dynamics.
+The new connected hidden integral cannot inherit the former product
+bridge estimate by conditional tensorization. Further exact integration
+also generates the explicit positive mixed interaction beta m(6beta)/6
+in BoundarySkeletonDecimation.txt, section 4.
+An alternative choice of coordinates or a new integration theorem could
+still control this integral; the graph statement does not rule that out.
+
+Nested coarser guard grids avoid this particular intersection operation
+but retain complete guard planes at the final mesh scale. Their shielded
+links still have the bare marginal curvature from that note, section 2.
+Eliminating those remaining records requires another estimate. Neither
+nesting nor translating supplies the missing normalized innovation floor
+without pricing the new conditional dynamics and the clock sum in (2).

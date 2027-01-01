@@ -1,0 +1,231 @@
+Rare spectral slope populations from a tilted Wilson transfer
+
+1. A thermal strip inequality for every subset of actual levels
+
+Let m>=8 be even and use the raw SU(2) Wilson transfer K_b on the
+physical gauge-invariant space on a spatial torus of V sites. The
+raw one-step density is exp(-b S) with both spatial half-weights
+and all temporal site integrations. Write
+
+ Z_m=Tr K_b^m,  F(b)=m^(-1)log Z_m,   p_i=lambda_i^m/Z_m,
+ d_i=K'_(ii)/lambda_i,                u=sum p_i d_i=F'(b).
+
+Choose the basis at b to diagonalize the derivative on each spectral
+cluster. At fixed b one may choose ANY spectral weights 0<=a_i<=1,
+with w=sum a_i p_i>0 and d_a=sum a_i p_i d_i/w. No hypothesis on
+the number, energies or gauge-invariant spin labels of these levels
+is needed. Fix 0<r<b and let L be the affine chord of F on b+-r.
+Set theta=L(b)-F(b)>=0 and e=log(1/w)/m. Then
+
+     |d_a-u| <= [theta + (pi/2) sinh(theta+e)]/r.                 (1)
+
+For the proof define the fixed operator D=diag(a_i) at the center b.
+For complex z the Wilson kernel satisfies |K_z(x,y)|<=K_(Re z)(x,y).
+As m is even, ||K_z||_(S_m)^m=Tr[(K_z^*K_z)^(m/2)] is an integral
+around an original closed circle whose absolute integrand is bounded
+by the corresponding product of real Wilson kernels. Consequently
+||K_z||_(S_m)<=Z_m(Re z)^(1/m). This is why no volume or Hilbert-space
+dimension factor precedes the population estimate. Holder on the
+two Schatten classes and a_i^(m/(m-1))<=a_i now give
+
+ |J(z)|=|Tr(D K_b^(m-1) K_z)|
+       <= (w Z_m(b))^(1-1/m) Z_m(Re z)^(1/m).
+
+The trace is entire at fixed finite geometry by integration against
+the bounded Wilson action, or Hilbert-Schmidt kernel analyticity.
+F is convex by the positive periodic raw path integral. Thus dividing
+J(z) by (w Z_m(b))^(1-1/m) exp(L(z)) gives a holomorphic disk-valued
+function on |Re z-b|<r whose value at b is exp(-e-theta). Moreover
+J'(b)/J(b)=d_a; no spectral weights were differentiated. The strip
+map tan(pi(z-b)/(4r)) and the Schwarz-Pick derivative bound give
+|d_a-L'|<=pi sinh(e+theta)/(2r). Convexity at both endpoints gives
+|F'(b)-L'|<=theta/r. This proves (1), including w=1 by continuity.
+
+Unlike a one-state Rayleigh estimate, (1) charges the entropy cost
+log(1/w)/m of the whole thermally populated subset. Even a very
+large multiplicity causes no extra price. An overall b-dependent
+normalizing scalar changes all d_i equally. The pressure chord used
+above is specifically that of the raw positive Wilson path measure.
+
+2. Curvature spikes on a prescribed small physical coupling interval
+
+Fix a bare interval I=[b0,b0+Delta] at this same clock and assume
+b0>Delta. Let I+=[b0-Delta,b0+2Delta], W=int_(I+) F''(s)ds. For
+the raw Wilson action 0<=S_tot<=12mV, hence -12V<=F'<=0 and W<=12V
+for every box, coupling and interval. If the smallest period on I+
+is at least a sufficiently large constant times b0^2 and b0 is large
+with Delta<=b0/4, the weak-coupling pressure estimate improves this to
+
+ W <= C V [Delta/b0^2 + nu_(b0)/b0],  nu_b=b^(-1/120)sqrt(log b). (2)
+
+Indeed directional pressure monotonicity squeezes each rectangle
+between its minimum-side cube and the bulk as in ChangingTheBare-
+CouplingInTheWilsonCubeCriterion.txt, section 5. Both normalized raw
+pressures equal -(9/2)log b+const+O(b^(-1/60)log b). The convex
+secant estimates at b(1+-nu_b) yield b F'(b)/V=-9/2+O(nu_b).
+Taking the difference of the two endpoint slopes gives (2).
+
+At every s in the interval independently let J(s) be an arbitrary
+measurable set of excited levels. Write H=-log R, R=sum p_i^2. Only
+include s in the crossing strip H<=0.05. There p0>=1/1.026 and
+0<=1-p_i/R<=1 for excited i. Let
+
+  h_J(s)=2m sum_(i in J) p_i(1-p_i/R)(d_i-d_0),
+
+the exact contribution of J to the signed entropy derivative.
+Set h_J=0 outside the included set and suppose the included
+populations sum_(i in J)p_i are at most w_* on I. For
+2<=ell=log(1/w_*)<=m/2 there is the unconditional estimate
+
+   int_I |h_J(s)| ds <= C w_* [ell + sqrt(m ell Delta W)].        (3)
+
+In particular no generic-coupling hypothesis, pointwise heat capacity
+bound or independence of the chosen levels across s is needed.
+
+For details let M(s) be the centered Hardy-Littlewood maximal function
+of 1_(I+) F'' on the line. For 0<r<=Delta the pressure chord defect
+at s is one half int (r-|y-s|)_+ F''(y)dy <= r^2 M(s). Choose
+r=min(Delta,sqrt(ell/[m M(s)])), taking Delta if M(s)=0. This ensures
+theta<=ell/m. Use (1) for a_i=1_(i in J)(1-p_i/R), of actual mass
+w<=w_*, and separately for the single Perron eigenvector. For fixed
+theta and w<=w_*, the function w sinh(theta+log(1/w)/m) increases
+with w: its derivative has the sign of tanh(theta+log(1/w)/m)-1/m,
+positive since ell>=2 and m>=8. Thus the arbitrarily tiny masses
+cost at most C w_* ell/(m r) after multiplying (1) by w. The case
+w=0 gives zero. For the Perron term log(1/p0)<=log(1.026)<=ell,
+and its slope bound is multiplied by the same w. It follows that
+
+ |h_J(s)| <= C w_* [ell/Delta + sqrt(m ell M(s))].
+
+For completeness the weak (1,1) maximal estimate gives
+|{s in I:M(s)>y}|<=min(Delta,C W/y). This follows by the usual
+disjoint interval selection and covering by their triple expansions.
+Integration at y=t^2 yields int_I sqrt(M)<=C sqrt(Delta W).
+It proves (3) even if the pressure curvature concentrates in a
+very short portion of this specific interval.
+
+3. Consequence for the physical crossing
+
+Consider a failed child step m=n+2 under the assumptions of section 2
+of RareWilsonLevelsAndTheSignedEntropyResponse.txt: the parent passes,
+the child reaches entropy h in (0,0.05], and the matching bare width
+Delta=t_m-t_n is bounded by c_+ log(m/n). Put d=log(1/h)-2.9>0. A
+last ascent rises from h(m/n)^(-d) to h, costing at least c_h/m.
+Fix gamma>0 sufficiently small depending on h,d,c_+. The levels
+outside J={i>0: m(d_i-d_0)>gamma/(4h)} contribute at most gamma/2
+per unit coupling since 1-p0<=h. Hence the integrated contribution
+of J over the last ascent is at least c'_h/m. Apply (3) with this
+ascent as the included set in the full coupling interval I. In the
+prescribed spatial geometry V=(2m)^3, Delta<=C/m and W<=12V. It
+follows, with a positive constant depending on h and the step bound,
+that some coupling in the ascent satisfies
+
+     sum_(i in J) p_i >= c/[m sqrt(V log m)].                      (4)
+
+Indeed assuming the displayed threshold as a uniform upper with a
+sufficiently small c gives ell=O(log m) in (3), and contradicts the
+required rise. A strict inequality follows after decreasing c. This
+improves the previous order m^(-4) necessary peak population to
+order m^(-5/2)/sqrt(log m) using only the bounded raw action and
+the actual physical Schatten trace. With b0 comparable to log m,
+(2) improves the right side of (4) to
+
+              c sqrt[b0/(nu_(b0) log m)]/[m sqrt(V)].             (5)
+
+There is a second benefit if the local heat capacity really is
+known. At any center b with all centered averages of F'' out to r0
+bounded by M0, choose r=min(r0,sqrt(ell/[m M0])). The pointwise
+bound on |h_J| is C w_*[ell/r0+sqrt(m ell M0)]. In particular M0
+of order V/b^2 would give a square-root-volume estimate also at the
+specified b, whenever r0 is large enough. Formula (3) does not assume
+this extra input. Neither (4) nor (5) bounds the actual probability
+of the indicated positive-slope event from above. Such an upper
+estimate on one physical trajectory, together with the starting
+entropy and phase/source transfer, could effect the continuation.
+
+4. A separate gain for the mean population on a prescribed step
+
+The same matched pressure estimate gives theta<=CV[(r/b)^2+nu_b r/b]
+pointwise on r<=b/4 by integrating the slope differences. For the
+actual excited population w_J set v=max(w_J,exp(-m/2)), ell=log(1/v).
+On the crossing strip w_J<=1-p0<0.026, so 2<=ell<=m/2. Choose
+
+     r=c b min(sqrt[ell/(mV)], ell/[mV nu_b]),
+
+with an absolute c small enough that r<=b/4 and theta<=ell/m. The
+monotonicity argument after (3) for weights no larger than v proves
+
+ |h_J| <= (C/b)[sqrt(mV) v sqrt(log(1/v)) + mV nu_b v].           (6)
+
+Here truncation by exp(-m/2) only adds an exponentially small error
+on the large matched boxes. Average over the chosen physical step,
+putting w_J=0 outside the included child entropy strip. The function
+v sqrt(log(1/v)) is increasing and concave on the range in question,
+so the same estimate holds for the mean of |h_J| with v replaced by
+the mean of w_J plus exp(-m/2), and b by its comparable left value.
+A failed step requires an averaged contribution bounded below by a
+positive constant since its rise is >=c_h/m and Delta<=C/m. With
+b0 comparable to log m and V=(2m)^3, this implies
+
+           mean_I w_J >= c b0/[m V nu_(b0)].                      (7)
+
+Indeed at that proposed upper scale with a small constant c, the
+second term of (6) is O(c) and the first tends to zero because
+sqrt(log m)/(sqrt(mV) nu_(b0)) tends to zero. This improves the
+previous mean lower bound of order b0/(mV). Equations (4)-(5) give
+a stronger peak condition by averaging physical pressure curvature.
+
+5. A real exponential-moment bound from two anisotropic Wilson tori
+
+Use a tilde for the convention exp[b(1+Re U_p)] per plaquette.
+It multiplies the original homogeneous transfer by exp(12bV) and
+leaves all p_i unchanged. Let Ztilde(b_M,b_E) be the full positive
+physical partition on the same circle with spatial and temporal
+couplings b_M,b_E respectively. For every real t, exactly
+
+ sum_i p_i exp[t m b(d_i-u)] <= exp[-t m b(u+12V)]
+    sqrt[Ztilde(b exp(2t),b) Ztilde(b,b exp(2t))]/Ztilde(b,b).   (8)
+
+Both anisotropic tilts are homogeneous within their orientations
+and preserve all gauge integrations. The right side equals one at
+t=0 and its logarithm has zero first derivative there. This controls
+all individual score tails by Chernoff and all subset mean slopes by
+Jensen at cost log(1/w), without truncating any high electric spin.
+
+Write the tilde transfer as M C M with M positive spatial half-weight
+and C unnormalized product temporal convolution. Let psi_i be the
+right eigenvectors and phi_i=C^(1/2) M psi_i/sqrt(lambdatilde_i)
+their left polar partners. Y=b sum_spatial(1+Re U_p) is a bounded
+positive multiplication operator and X=b C'/C is diagonal on the
+electric spin basis. The derivative is exactly
+
+ b(d_i+12V)=<psi_i,Y psi_i>+<phi_i,X phi_i>.
+
+For the magnetic term take Ktilde^(1/2) exp(rY) Ktilde^(1/2).
+Its diagonal entry in psi_i is lambdatilde_i times the expectation
+of exp(rY), at least lambdatilde_i exp(r <Y>_i). The convex power m
+and summation of diagonal entries therefore bound the corresponding
+p-weighted exponential moment by this operator's m-th trace divided
+by Ztilde. Its nonzero spectrum is that of C^(1/2) M^2 exp(rY) C^(1/2).
+The multiplier M^2 exp(rY) is at most M(b exp r)^2 since exp(r)>=1+r
+and Y>=0. Min-max gives the magnetic tilt Ztilde(b exp r,b).
+
+For the electric term use the same argument in the polar space for
+C^(1/2)M^2 C^(1/2) and the phi_i. The resulting nonzero spectrum
+uses M C exp(rX) M. Each one-link tilde eigenvalue at integer spin
+label l>=0 equals c_l(b)=exp(b) 2I_(l+1)(b)/b, a positive power
+series in b. Consequently log c_l(exp s) is convex in s (its
+second derivative is the variance of the power index under those
+weights). The tangent bound gives c_l(b) exp[r b c_l'(b)/c_l(b)]
+<=c_l(b exp r). Multiplication over links yields C exp(rX)<=C(b exp r)
+and hence the electric tilt Ztilde(b,b exp r). For r>0 one may first
+truncate exp(rX) from above in the quadratic forms and pass by
+monotone convergence; the displayed spin bound makes the dominating
+positive m-th trace finite. Each spectral first moment exists, by
+the nearby positive exponential bound. Cauchy-Schwarz over the
+probabilities p_i with r=2t combines these two estimates into (8).
+
+The two comparison partitions in (8) are genuine Wilson integrals.
+Using only the homogeneous isotropic pressure in their place would
+require an additional comparison of the anisotropic responses. The
+crossing bounds (3)-(7) above do not rely on such a comparison.

@@ -1,0 +1,239 @@
+Electric representations on the low-energy Wilson transfer band
+18 November 2026
+
+1. A comparison valid on the entire physical Hilbert space
+
+On a cubic spatial N^3 torus write V=N^3, r=2V+1, and take any
+spatial spanning tree. Its complement has r edges. Let P_A select
+any event A in the r integer spin labels of those chord edges. On
+the physical Haar space it commutes with the kinetic convolution C.
+Use K=M C M with M=exp(-b S_sp/2), lambda_0 its Perron eigenvalue,
+T=K/lambda_0, and D_A=M C P_A M/lambda_0. This is the positive
+piece of the true transfer that uses A on one interface. Then
+
+     Tr D_A <= [ Z_sp(b)/(lambda_0 z_b^r) ] p_b^(tensor r)(A),    (1)
+
+where Z_sp=int M^2 is the original three-dimensional spatial
+partition, z_b=int exp[-b(1-Re q)]dq, and the independent reference
+label has law p_b(l)=z_b (l+1)^2 I_(l+1)(b)/I_1(b).
+
+Fix tree gauge in the Haar trace. The physical Hilbert space is the
+simultaneous-conjugation-invariant subspace of L^2(SU(2)^r).
+Changing a chord alters its own tree-gauge coordinate by fixed
+left/right rotations independent of that chord. Its Haar Casimir
+and spectral projections therefore become the usual one-coordinate
+Casimir and projections. The remaining tree-edge kinetic factors
+commute with the chord factors, are positive contractions, and
+can be dropped for an upper bound in quadratic-form order. The
+chord-only convolution and M preserve the residual invariants.
+Extending the trace to the full chord space increases it. The
+diagonal kernel on that space of the product chord convolution
+restricted to A is exactly z_b^(-r) p_b^(tensor r)(A); each
+fixed-degree projection contributes the constant diagonal (l+1)^2.
+Integration against M^2 proves (1). This argument retains the
+physical gauge projection when comparing with the original transfer.
+
+For b>=1 and N at least a fixed multiple of log(2+b), the prefactor
+in (1) is <=exp(C V) for an absolute C. First lambda_0>=exp(-C V)
+by the cap Rayleigh test and Perron gauge invariance of section 5
+of ChangingTheBareCouplingInTheWilsonCubeCriterion.txt. Second,
+retain in Z_sp only the xy and xz plaquettes between x=0,...,N-2
+and x+1. Conditional on all x links, the y,z link chains in the
+x direction are open; leaves integrate to z_b regardless of the
+fixed left/right transports. Thus Z_sp<=z_b^(2N^2(N-1)).
+Since z_b>=c(1+b)^(-3/2), the leftover factor costs only
+O(N^2 log(2+b)). In particular the comparison holds on the actual
+logarithmic Wilson trajectory.
+
+2. Typical chord spins are of order sqrt(b), even on slow states
+
+Take any fixed epsilon in (0,1) and any rate A_0>0. There exist
+0<d<D<infinity, independent of volume, such that for large b the
+piece D_bad with at least epsilon r chord labels outside
+[d sqrt(b),D sqrt(b)] satisfies
+
+                         Tr D_bad <= exp(-A_0 V).                   (2)
+
+Indeed the reference probability below d sqrt(b) is at most
+C(d+b^(-1/2))^3 by c_l<=1 and z_b<=C b^(-3/2). Above D sqrt(b)
+it is at most 3/D^2: under p_b the exact mean l(l+2) is 3b,
+by applying the negative round-sphere Laplacian to k_b and
+evaluating at identity. If the total single-coordinate bad
+probability is p, the product tail is <=2^r p^(epsilon r).
+Make p small enough for (1) to give (2). For all labels zero a
+stronger bound follows immediately from (1):
+
+         Tr D_zero <= exp(C V) z_b^r
+                    =exp[-(3+o(1)) V log b] as N,b increase.       (3)
+
+Here D_zero selects trivial spins on all chords, so its physical
+space is the constant kinetic state. Consequently a complete
+electric vacuum reset occurs with very small weight.
+
+If T psi=lambda psi with ||psi||=1, lambda>0, the actual normalized
+interface vector is v=C^(1/2)M psi/sqrt(lambda lambda_0).
+It has ||P_bad v||^2<=exp(-A_0 V)/lambda. On an entire spectral
+subspace with T>=lambda_* one obtains the operator-norm squared
+bound exp(-A_0 V)/lambda_* by the same form comparison, applying
+the interface map to T^(-1/2) on that subspace. Thus (2) applies
+uniformly to physical low-energy preparations, including the
+vacuum, rather than only to a thermal average.
+
+In T_good=T-D_bad every band in (2) is compared to the same
+unmodified vacuum normalization. Both T_good,T are positive
+contractions, and telescoping their k-th powers gives trace-norm
+error <=k exp(-A_0 V). The same telescoping among fixed bounded
+slice multipliers costs at most the product of their operator
+norms times this error; use absolute trace duality at each term.
+The original periodic denominator Tr(T^k)>=1. At physical k=O(N)
+this controls the absolute error even in the trace for local
+insertions, without using a bound on the number of thermal rows.
+
+3. An extensive two-sided kinetic-energy window
+
+Let W_el=-log C, the sum of -log c_l over ALL original spatial
+links in their simultaneous electric spectral representation.
+For each fixed A_0>0 there exist 0<c<C'<infinity such that
+the transfer with W_el outside [c V,C' V] has normalized trace
+at most exp(-A_0 V) on the same fine tail (enlarge the input
+rate in the separate estimates to absorb their sum).
+
+For the lower cutoff apply (2) with epsilon=1/2. The reference
+Bessel integral, or section 2 of ElectricSpinMeasurementsAnd-
+PuncturedWilsonPlaquettes.txt, gives c_floor(d sqrt(b))->exp(-d^2/2).
+The multipliers decrease in l (the adjacent I-ratios are <1).
+Thus a positive fraction of the chord factors each contributes
+a positive lower bound to W_el outside the exceptional event.
+For the upper cutoff use
+
+ C 1_{W_el>C' V} <= exp(-C' V/2) C^(1/2).
+
+The chord proof of (1) gives
+Tr(M C^(1/2) M)/lambda_0 <= [Z_sp/lambda_0] Q^(r),
+where Q=sum (l+1)^2 sqrt(c_l). Here Q<=C/z_b uniformly. For
+detail put L_l=l(l+2). The radial Laplacian on functions of
+u=Re q is (1-u^2) f''-3u f'. Applying it twice to k_b at u=1
+gives E_(p_b) L_l^2=15b^2+9b. Cauchy-Schwarz now gives
+
+ Q^2 <= [sum (l+1)^2/(1+L_l/b)^2]
+                [z_b^(-1) E_(p_b)(1+L_l/b)^2] <= C b^3.
+
+For the first sum split at sqrt(b) and use a b^2/l^2 tail.
+For the second use the displayed moments and the radial bounds
+on z_b. This proves the requested upper tail by increasing C'.
+These microscopic electric energies are dimensionless and
+extensive even in the vacuum. The mass question concerns
+differences of transfer energies after subtracting the vacuum;
+the width of this window does not bound those differences.
+
+4. The specific kinetic energy has the SAME sharp value on the full
+   physical low band
+
+Use the aligned matched spatial tori and the band P and electric
+interface unitary U of section 5 of ElectricSpinMeasurementsAnd-
+PuncturedWilsonPlaquettes.txt. Here U is written separately from
+the number V of spatial sites. Without assuming spatial translation
+invariance of the state, one has the vector-norm limit
+
+        ||(W_el/V-9/4) U P||_op -> 0.                              (4)
+
+The magnetic quantity in the original cut representation also has
+||(b S_sp/V-9/4)P||_op -> 0. These statements concentrate the
+intensive energies even in arbitrary coherent band superpositions.
+They require no clustering estimate at physical distances.
+
+For details take a fixed finite list of temporal faces on one
+interface. The electric Laplace-transform argument in section 3
+of the cited electric note works on EVERY vector U psi with
+psi in P, uniformly in its placement. Indeed the small positive
+tilt of that list has a one-tick operator moment bound strictly
+above the exponent used: on a list of m terms, convexity bounds
+exp(sum_i t_i b E_i) by the average of exp(m t_i b E_i). Choose
+all t_i sufficiently small and use the single-face operator bound.
+For a bounded truncation use the stationary endpoint comparison
+and local Ward convergence of that note's section 5; remove the
+truncation by the operator moment estimate and use T^(-1/2) on P.
+The resulting joint rescaled electric radii therefore have the
+Gaussian limit of covariance I-Sigma, even on a complete gauge
+star. Only weak convergence is used in this step.
+
+This convergence also computes joint second moments of
+w_l=-log c_l. The Bessel recurrence gives
+c_(v-1)/c_v=2(v+1)/b+I_(v+2)/I_(v+1)<=1+2(v+1)/b for v>=1. Thus
+w_l<=(l^2+3l)/b. Uniformly on l/sqrt(b) in compacts, w_l tends
+to (l+1)^2/(2b) up to o(1) by the Bessel integral. Single-site
+band probabilities are <=C p_b(l); their fourth w_l moments
+are uniformly bounded since E_(p_b)((l(l+2))^4)=O(b^4). To see
+this apply the radial Laplacian four times to exp(bu) at u=1:
+in the price coordinate x=1-u the operator is
+(2x-x^2)partial_x^2+3(1-x)partial_x. Each application lowers the
+degree of a Taylor monomial at zero by at most one. Consequently
+only the first four derivatives of exp(-bx) enter, proving the
+bound with no asymptotic differentiation. Uniform integrability
+and Cauchy-Schwarz handle products on any fixed finite list.
+
+For a finite block of m edges, take A=I-Sigma on that list.
+It is a positive contraction with diagonal 1/2. In the limiting
+three-color Gaussian the sum of the m individual |X_i|^2/2 has
+mean 3m/4 and variance (3/2)Tr(A^2)<=(3/4)m. Hence the squared
+error of its per-edge average is <=3/(4m) in the limit, uniformly
+in the band input and the placement of the fixed block. Choose
+an equal number of edges of each orientation and average the
+block mean over all spatial translations. The resulting operator
+is W_el/(3V) exactly; the convex squared Hilbert norm bounds its
+error by the average of the squared block errors, regardless of
+correlations between blocks. Take the mesh limit at fixed m and
+then m to infinity, proving (4). The same reasoning with b E_p
+on spatial plaquettes in the original cut uses the local Ward
+law of covariance Sigma and its fixed-order moment estimates.
+Here b E_p tends to |Y_p|^2/2 in moments. The same trace bound
+applies to Sigma and proves the magnetic assertion.
+
+There is an implication for real-coupling interpolation. Replace
+w_l in (4) by h_l=b partial_b log c_l. On compact scaled labels
+h_l=(l+1)^2/(2b)+o(1). Indeed in the cosine Bessel integral,
+b(1-cos theta) converges to x^2/2 at x=sqrt(b) theta.
+The Gaussian Fourier integral of x^2 divided by that of 1 is
+1-s^2 for s=(l+1)/sqrt(b); subtract the denominator I_1 result.
+Gaussian domination justifies this uniformly on compact s, where
+the limiting denominator is bounded away from zero. All labels
+satisfy 0<=h_l<=2 w_l by the logarithmic speed estimate in
+ChangingTheBareCouplingInTheWilsonCubeCriterion.txt. Thus the
+same concentration holds for sum_e h_(l_e)/V.
+
+The cancellation holds in operator norm even before projecting
+the output back onto the band. Put X=C^(1/2)M/sqrt(lambda_0),
+so X=U T^(1/2) and ||X||=1. Direct differentiation gives
+
+   b K'/lambda_0 = -(b S_sp T+T b S_sp)/2 + X^* (sum_e h_(l_e)) X.
+
+In each term subtract (9/4)V from its energy insertion. The
+subtracted scalars cancel exactly because X^*X=T. The two
+concentration estimates, T P=P T and ||T||<=1 then give
+||b K' P/(lambda_0 V)||_op -> 0. This concerns the derivative
+of the raw transfer evaluated with its true current normalization.
+
+On an eigenvector of K the logarithmic bare energy response
+b partial_b(-log lambda_j) is exactly the expectation of b S_sp
+minus the interface expectation of sum h_(l_e), including
+directional eigenvalue derivatives at crossings. The leading
+9V/4 cancels between kinetic and magnetic terms on EVERY
+physical low state, uniformly. The result leaves o(V), with no
+estimate of order one physical energy for a difference of two
+responses. It cannot transfer a physical gap through a fixed
+coupling step by itself.
+
+There is also an application at a positive physical reference
+time. For the normalized well-separated Wilson word correlations
+of PhysicalWilsonWordHeatLowerBoundOnTheMatchedCircle.txt with
+M=O(N) and variance bounded below there, their actual positive
+signal is at least exp[-C(N+N^2/sqrt(b))] at the matched periods
+and physical separations of that result (fixed cover multiplier).
+The telescope following (3) is O(N exp(-A_0 N^3)) for bounded
+insertions. Thus the two-sided window in section 3 suffices with
+vanishing RELATIVE error for these positive-time signals and
+their ratios; keep their original vacuum centering and transfer
+normalization throughout. The exponentially accurate window is
+essential here. The qualitative shrinking relative width in (4)
+alone cannot make this relative-error comparison. No physical
+decay estimate inside the extensive window has been obtained.

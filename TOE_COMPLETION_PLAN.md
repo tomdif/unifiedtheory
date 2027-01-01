@@ -7,6 +7,66 @@ unproved.
 
 ## Yang–Mills spectral and continuum control
 
+The [pinned external October construction](external/yang_mills/README.md) now
+provides a separate integration route. Its 17 specification-to-local-field
+adapter endpoints are checked on Lean 4.32.0. A full upstream source, review,
+Comparator and construction-adapter replay was moved to the supplied RunPod.
+The source build, all 43 review modules, and a separate construction-adapter
+compile with its two standard-axiom checks have passed. The four Comparator
+controls and public-submission Comparator check passed. The acceptance build
+hit the persistent-volume disk quota; acceptance passed on separate scratch
+storage, and OPE passed too. All three targets passed across these runs. A
+fresh constructed replay and 20 `Excitation`, `EnergyWindow`, and `HeatGap`
+checks passed. The same selected phase supplies a non-vacuum local field word
+and a nonzero packet in `(delta,R]` with two-sided heat-correlation bounds.
+The packet-dependent `delta>0` does not exclude other states near zero.
+For the actual PVM, `HeatGap.gap_iff_one_time` reduces the gap exactly to
+one common contraction at one positive time; `no_low_energy_of_heat_bound`
+then excludes `(0,(1-q)/(t+1)]`. Derive this common `q<1` from the dynamics.
+The criterion itself supplies no such bound. Complete the Poincaré/spectrum
+conversions and any required identification with our RG candidate separately.
+The mass gap and local `FiniteExcitation` interface remain open.
+
+The [new mass-gap attack](external/yang_mills/README.md#mass-gap-obstruction-attack-2026-11-11)
+replaces the shell estimate's support-volume cost by the actual spatial L1
+commutator norm; its integrability is now proved for compactly supported word
+observables. Prove `ExternalInfrared.CommutatorLocalization` at one fixed
+positive energy in an actual constructed phase: approximate every hypothetical
+low-energy state within one quarter of its norm while bounding the commutator
+integral at the stated threshold. The implication to an empty energy band is
+checked; the dynamical approximation estimate remains open. A positive common
+exponential decay rate for a dense observable family is another sufficient
+route, even with observable-dependent prefactors (`OSPhysicalDecay`).
+
+The existing finite-volume minorization estimate cannot close this step by
+batching time slices: `WilsonSlabRateObstruction` proves that its cap tends to
+one at fixed physical time as the spacing shrinks. The pinned RG calibration
+also stops at a reference coupling above one, without supplying further
+infrared blocking into a controlled strong-coupling regime. A replacement
+physical slab estimate must avoid the spatial-volume penalty, or the
+commutator route must prove the stated normalized approximation bound.
+
+`WilsonSlowModeEnergy`, `WilsonLowFieldCompression`, and `WilsonLowFieldIteration`
+now supply actual-model progress on the slab route. High total action density
+can be cut out with squared error `4 k² β^(-N_links)` after `k` steps, in the
+same ground norm. The error vanishes at one fixed physical time, uniformly
+over spatial boxes with physical side at least one, for the proved scaling.
+`WilsonVacuumCompression` now removes the actual vacuum exactly and retains
+the same error with variance replacing the raw squared norm. Next prove a
+strict uniform bound for `Pi (LPL)^k Pi` along a physically calibrated
+coupling/spacing trajectory and over growing physical volume. Its cutoff
+bounds average density, not each plaquette. The unprojected compression need
+not preserve the vacuum. Preserve the nonlinear interactions and ground
+law; neither a Gaussian approximation nor this small error supplies the missing
+centered contraction. Identification with the external construction is separate.
+
+`WilsonClusterCompression` now controls removal of large high-defect
+clusters at all spatial roots, including inputs concentrated on rare sets.
+The squared error is `8 N/(2 beta+5) * 2^(-(m-1))`, with the same coefficient
+after vacuum subtraction. Pay the explicit root count as the volume grows;
+then prove a strict contraction for the retained dynamics. Suppression of
+large clusters alone does not give this contraction.
+
 Follow the [band program](UnifiedTheory/Clay/YangMills/GAP_BAND_STATEMENT.md)
 and the [twelve-requirement ledger](data/yang_mills_requirements.json).
 For the current flux-bootstrap route:
@@ -21,9 +81,15 @@ For the current flux-bootstrap route:
    [SectorTraceMatrix](UnifiedTheory/Clay/YangMills/Twisted/SectorTraceMatrix.lean)
    now proves the finite matrix inequality, and
    [KernelDoubling](UnifiedTheory/Clay/YangMills/Twisted/KernelDoubling.lean)
-   supplies an integral-kernel alternative at even time. For that alternative,
-   identify the actual Wilson partition functions with the formal kernel traces
-   and verify the symmetry, measurability, boundedness, and involution hypotheses.
+   supplies an integral-kernel alternative at even time.
+   [WilsonTransferKernel](UnifiedTheory/Clay/YangMills/Twisted/WilsonTransferKernel.lean)
+   now identifies the lattice partition functions with the kernel traces and
+   verifies the symmetry, measurability, boundedness, and involution hypotheses
+   for a general lattice gauge model with plaquette-product slice weights.
+   [WilsonFiniteGroup](UnifiedTheory/Clay/YangMills/Twisted/WilsonFiniteGroup.lean)
+   instantiates it for finite gauge groups and
+   [WilsonCubicLattice](UnifiedTheory/Clay/YangMills/Twisted/WilsonCubicLattice.lean)
+   for the periodic cubic lattice with a plane twist. Still to supply: the SU(2) Haar instance.
 3. Control both bounds and the onset scale along the renormalization trajectory.
 4. Construct and identify one nontrivial continuum theory, its physical fields,
    quantum-field axioms, and positive finite excitation scale. Finite-volume
@@ -83,10 +149,26 @@ Finite algebraic identities, canonical metric coordinates, and conditional
 Einstein implications must be connected to a controlled physical sector of
 the original microscopic dynamics.
 
+The [physics-gap attack](PHYSICS_GAPS_ATTACK_2026-11-09.md) records what a gauge-selection
+principle must exclude (in particular a 14-fermion two-colour theory) and the
+Planck-scale coupling values a boundary principle must produce.
+
 Supply physical fields and observables, their symmetries and constraints,
 interaction dynamics, a common regulator/continuum limit, and an explicit
 identification with the Standard Model and gravitational observables.
 Parameter fits and legacy formula names do not replace those constructions.
+The [November 10 coupling obstruction](UnifiedTheory/LayerA/GaugeUnificationObstruction.lean)
+rules out repairing equal-boundary, one-loop SM running by changing the common
+coupling or scale alone. A replacement mechanism must supply explicit nonuniversal
+corrections, altered running, or different boundary conditions, and demonstrate
+their physical origin. For the stated broad electroweak box, corrections must have
+spread at least `265/111` in inverse-alpha units; no physical correction bound is
+assumed or derived. The `g0²=1`, 39-e-fold nonabelian branch also crosses a one-loop
+pole, as now consistently recorded in both coupling modules.
+The [conditional two-loop obstruction](UnifiedTheory/LayerA/TwoLoopGaugeUnificationObstruction.lean)
+extends the mismatch to supplied bounded perturbative trajectories up to 40
+logarithmic scale units. Proving that the trajectory remains in that region is
+still a separate obligation; numerical sampling does not establish it.
 The [current attack report](OPEN_OBLIGATIONS_ATTACK.md) supplies a finite heat-ODE
 formalization, a complete finite chiral-phase diagnostic, and a requirement-by-
 requirement account of the physical inputs still absent. The heat model's

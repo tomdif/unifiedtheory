@@ -1,0 +1,146 @@
+Two-ended thermal covers at an off-midpoint Wilson reference
+18 November 2026
+
+1. The two energy marginals and positive cover certificates
+
+Use the symmetrized positive second difference of section 4 of
+ThreeMidpointValuesOfTheWilsonHeat.txt. Write P for the physical
+time circumference, w for the physical width of each of the two
+marks, s for their empty forward separation, h for the positive
+second-difference width, and L=P-2w-2s>0. All lengths are aligned
+in fine ticks. Energies are physical, with their Perron level zero.
+On an ordered pair (j,i), j at the remote end and i at the near end,
+the unnormalized reference weight is
+
+    v_j H_ji,       v_j=exp(-L E_j),
+    H_ji=exp[-s(E_i+E_j)] (cosh(h(E_i-E_j))-1)
+                              (|B_ji|^2+|B_ij|^2)/2.              (1)
+
+Indeed v_j times the first exponential is exactly the product of
+the two empty-arc eigenvalues. H is a symmetric nonnegative matrix.
+Normalize the weights by A=sum_(ji) v_j H_ji=Z_P G_P(s;h)>0.
+Extra empty time t at the remote end gives A E[exp(-t E_j)]; extra
+time at the near end gives A E[exp(-t E_i)]. Both experiments have
+the SAME extended period P+t with the original spatial torus and
+the original coupling. To convert a normalized correlation on that
+period to the raw moment, retain its factor Z_(P+t). The formulas
+make no identification of a finite-period law with a Perron law.
+
+For every increasing test f for which the expectations exist,
+
+   E[f(E_i)-f(E_j)]
+     = E[ (f(E_high)-f(E_low)) tanh(L omega/2)] >=0,              (2)
+
+where omega=|E_i-E_j| and both expectations use the same normalized
+reference. This follows by combining the two orientations of each
+unordered pair. The near marginal therefore dominates the remote one
+in the ordinary stochastic order. Their 1-Wasserstein distance is
+
+ W_1 = integral_0^infty [F_remote(x)-F_near(x)] dx
+     = E[E_i-E_j]=E[omega tanh(L omega/2)].                      (3)
+
+The integral is a sum of positive deficits. The increasing quantile
+coupling attains their difference of means; every coupling costs at
+least that difference. At each finite regulator both first moments
+exist by the positive empty time buffers and trace summability.
+Taking the difference of the two cover log-derivatives at zero yields
+the same W_1. It is invariant under a common additive energy shift.
+An independent unmarked spectator adds the same random energy to
+the two endpoints; stochastic order persists and W_1 is unchanged.
+
+No derivative or noninteger covers are essential. Fix any positive
+aligned physical u. A monotone sequence of finite lower certificates is
+
+  W_1^(K)=sum_(k=1)^K [ E(1-exp(-u E_i))^k
+                         -E(1-exp(-u E_j))^k ]/(u k)  <= W_1.     (4)
+
+Every bracket is nonnegative by (2) and can be evaluated by the
+binomial expansion using near and remote covers of lengths 0,u,...,ku.
+The expectation in each term is of the kth POWER of its displayed
+variable. Summing -log x=sum_(k>=1)(1-x)^k/k at x=exp(-u E)
+proves convergence to (3). There is no uniform truncation claim for
+unbounded absolute endpoint energies.
+
+2. A second moment at increasing physical times at the true normalization
+
+For the countable physical mixture in the cited note, sample the
+source label proportional to its actual normalized contribution to
+S(s), then its positive ordered pair as in (1). Conditional stochastic
+order survives mixing, so (3) applies with the appropriate L for
+each label on its last side. Let L_min be the least such L. Pairwise,
+0<=omega[1-tanh(L omega/2)]<=2/(e L_min). Thus
+
+      0<=E_s omega-W_1<=2/(e L_min).                               (5)
+
+Take the fixed physical time step t>0 of the reference grid (with
+its common fine rounding). At s>=s_0+t before any midpoint,
+
+  E_s exp(t omega) <= 2 S(s-t)/S(s)
+                    <= 2 S(s_0)/S(s_0+t).                         (6)
+
+The first bound follows for each pair from
+cosh((L/2+t)omega)/cosh(L omega/2)>=exp(t omega)/2. For the
+second, S is a positive exponential mixture and hence log convex.
+The same finite source list and weights are used throughout (6).
+The right side is uniformly bounded on the ordered diagonal from the
+cited note, by convergence at the two fixed clocks and positivity of
+the limiting denominator. In particular E_s omega^2<=K for a common
+finite K on that diagonal, since y^2<=2 exp(y) for y>=0.
+
+This gives the following relative test using ONLY the two endpoint
+marginals. If their W_1>=v>0, then
+
+        Pr_s(omega>=v/2) >= v^2/(4K)
+
+by (5) and Cauchy-Schwarz on the upper tail. Conversely if
+Pr_s(omega>=E_0)>=c, then W_1>=c E_0 tanh(L_min E_0/2).
+Thus a uniform strictly positive lower bound for the two-ended
+distance, or even a uniform positive partial sum in (4), suffices
+for the physical gap criterion on the growing references s=o(P).
+Equation (6) rules out a large mean caused only by vanishing
+probability at arbitrarily high frequencies. No uniform positive
+lower bound in (3) or (4) is proved here for the calibrated Wilson
+core. The two actual endpoint distributions, or separate covers
+measuring them, are additional information.
+
+3. A whole family of remote covers misses the distinction exactly
+
+On an actual finite SU(2) Wilson regulator take b outside the
+countable exceptional set in NearbyExcitedWilsonLevelsAndTheMidpoint-
+Curvature.txt. There are four distinct neutral excited energies in
+two pairs: each within-pair spacing can be <epsilon, and the two
+pairs can be separated by >E_0>epsilon. Indeed the close-pair
+construction works above any prescribed energy. Make one symmetric
+table H have unit entries on the two within-pair edges, and another
+on the two crossing edges of a perfect matching. Everything else
+is zero. Both tables have exactly the same row sums.
+
+These are realizable at ANY prescribed finite off-midpoint s,h>0
+with a true one-step Wilson source. For each selected edge choose a
+real symmetric B_ji=B_ij with squared modulus
+exp[s(E_i+E_j)]/[cosh(h(E_i-E_j))-1]. The finite-rank one-step
+kernel is realized by its bounded continuous ratio to the strictly
+positive empty Wilson kernel at that regulator, as in the preceding
+close-pair note. A common rescaling and addition of constants makes
+both source observations take values in [1/4,3/4]; scaling multiplies
+both tables by the same factor, and constants have zero frequency.
+
+For every remote extension t>=0 the actual integral is exactly
+sum_j exp[-(L+t)E_j] sum_i H_ji in both cases. All normalized marked
+remote-cover second differences and all unmarked partition data thus
+agree, including ALL integer cover lengths. Their positive-frequency
+fractions at the reference are respectively zero and one. If a
+nonzero identical vacuum signal is required, add to both tables the
+same edge from the Perron state to a fifth level above E_0, choosing
+its common weight arbitrarily small compared with the original
+reference. The two stationary vacuum second-difference signals
+then agree at every time and are nonzero, and the two fractions are
+as close to zero and one as prescribed. The positive-frequency
+vacuum spectra coincide since the only vacuum-coupled edge is common.
+Possible constant offsets have no effect on these difference signals.
+
+The sources may depend on the target reference and may use the entire
+spatial boundaries. This is an obstruction on the original Wilson
+transfer to an inference from remote covers alone at one reference,
+even given its true vacuum signal. It does not exhibit a failing
+fixed spatially compact continuum source or contradict (2)-(6).

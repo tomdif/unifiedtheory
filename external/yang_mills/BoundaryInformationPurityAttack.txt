@@ -1,0 +1,341 @@
+BOUNDARY INFORMATION, REPLICA PURITY, AND EXACT SEAM INTERPOLATION
+2026-11-17. Direct attack on the unmarked two-cover estimate.
+
+STATUS
+The physical continuum Yang--Mills mass gap remains UNPROVED. This note
+derives exact positive-law identities and an unconditional bound
+                         -log R <= 2 I(X:Y)
+for the ACTUAL finite Wilson two-boundary law. No decay estimate for that
+mutual information is proved. The note also identifies the exact information
+remainder under RG, rejects a noise-only tensorization shortcut, and records
+an original-action variance cancellation that retains all forced terms.
+These are analytical derivations, not new Lean theorems or diagnostics.
+
+The construction is granted at revision
+55ba9fc36293b3f4d52c6b1f813169a0be76ee98. Primary paths below are relative to
+tmp/ym-20261028-upstream/submissions/openai-20261028/submission/YM/.
+No frozen artifact is modified. This is a new note.
+
+1. EXACT REGULATOR, LAW, AND CLOCK
+
+Fix one original finite spatial lattice, cutoff a, and its bare beta>0.
+Let K be the original real, positive, gauge-integrated Wilson transfer,
+including BOTH spatial half-action factors and temporal gauge integrations.
+Use probability Haar on the spatial link configuration space X. Traces
+are on the gauge-invariant Hilbert space; equivalently use the gauge-
+projected extension to full Haar space, whose additional eigenvalues are
+zero. At this finite regulator the kernel is continuous and strictly
+positive, and the positive powers used below are trace class.
+
+Take an even temporal circumference n fine steps, physical time tau=n a.
+The accepted original circumferences are divisible by four, so this
+condition introduces no new source geometry. Set
+
+ A=K^(n/2),   Z_n=Tr K^n=integral A(x,y)^2 dx dy,
+ Z_2n=Tr K^(2n),   R=Z_2n/Z_n^2,   F=-log R.
+
+The time-doubled cover uses the SAME spatial lattice and bare coupling.
+Neither the spatial period nor beta is doubled or retuned. Replacing K
+by K/lambda0 changes none of R or the probability laws below. The physical
+clock remains n a, not the number of RG operations.
+
+The actual half-torus two-boundary probability is
+
+              nu(dx dy)=A(x,y)^2 dx dy/Z_n.                 (1)
+
+This is the same complete two-boundary law used for the source Hilbert--
+Schmidt norm. It is not a coarse output distribution and not a trial
+vacuum law. Write nu_L,nu_R for its marginals and pi=nu_L tensor nu_R.
+All logarithms use natural units. At fixed regulator these densities and
+their marginals are positive and bounded above and below on compact
+configuration spaces, so the information quantities below are finite.
+
+2. PURITY IS A POSITIVE ENDPOINT-SWAP AFFINITY
+
+On two independent copies of (1), define
+
+ p(x1,y1,x2,y2)=nu(x1,y1) nu(x2,y2),
+ q(x1,y1,x2,y2)=nu(x1,y2) nu(x2,y1).
+
+Both are normalized probability densities. The second is obtained from
+the first by exchanging the two right endpoints, not by dropping any
+bulk integrations. Symmetry and positivity of A give exactly
+
+ integral sqrt(p q)
+  =Z_n^(-2) integral A(x1,y1)A(x2,y2)A(x1,y2)A(x2,y1)
+  =Tr A^4/(Tr A^2)^2
+  =R.                                                       (2)
+
+Thus, with the explicit convention Hsq(p,q)=integral(sqrt p-sqrt q)^2,
+
+                         1-R=Hsq(p,q)/2.                    (3)
+
+There is no signed spin sum in this identity. Every representation,
+intertwiner, gauge constraint and neutral sector is already retained in
+the original positive kernels. All Perron scalars cancel.
+
+3. AN AVERAGED UPPER BOUND WITHOUT REVERSE KL
+
+Let I=I_nu(X:Y)=D(nu||pi). In L2(dx dy), put
+
+ u(x,y)=sqrt(nu(x,y))=A(x,y)/sqrt(Z_n),
+ v(x,y)=sqrt(nu_L(x)) sqrt(nu_R(y)),
+ t=<u,v>=integral sqrt(nu pi).
+
+Both vectors have norm1, and v is a product vector. If alpha_max is the
+largest squared Schmidt coefficient of u, the variational definition of
+the largest singular value gives alpha_max>=t^2. The reduced purity of u
+is exactly R, so
+
+                        R>=alpha_max^2>=t^4.                (4)
+
+Jensen's inequality in the probability nu gives
+
+ log t=log E_nu sqrt(pi/nu)>=-(1/2)D(nu||pi).
+
+Combining this with (4) proves the unconditional actual-law inequality
+
+                         0<=F<=2 I_nu(X:Y).                 (5)
+
+This uses no chosen vacuum, no source supremum norm, no observer
+completeness, and no prior mass gap. An averaged information estimate
+could therefore replace worst-case port contraction in the scalar route.
+No exponentially small upper bound on the right side is obtained here.
+This is a sufficient target, not an equivalent reformulation of the gap:
+no dimension-uniform converse is claimed. A small purity defect can coexist
+with information carried by many rare modes.
+
+For comparison, direct algebra also gives
+
+ D(p||q)=2[D(nu||pi)+D(pi||nu)].                             (6)
+
+Indeed its two numerator expectations are under nu and its two crossed
+expectations are under pi; the one-port logarithms cancel. The usual
+Jensen bound -2log integral sqrt(pq)<=D(p||q) consequently gives
+F<=D(nu||pi)+D(pi||nu). Equation(5) avoids needing the reverse divergence.
+
+4. EXACT INFORMATION LEFT BEHIND BY ACTUAL RG OBSERVATION
+
+Let k(dv|x,y) be ANY fixed normalized observation kernel. It can be formed
+from the actual RG kernels by retaining the needed fine bridges, site
+tags, bond tags and noise, and then integrating them conditionally on the
+two boundary fields. Apply this SAME kernel to nu and to pi. The latter
+is a reference experiment, not another original Wilson measure.
+
+The relative-entropy chain rule is exactly
+
+ I_nu(X:Y)
+  =D(nu k||pi k)
+   +E_(nu k) D(nu(dxdy|v)||pi(dxdy|v)).                      (7)
+
+The posterior term is nonnegative. A small divergence of observed outputs
+does not bound the fine boundary information from above. In particular
+the regular/noise estimates cannot be used in the opposite direction.
+If k is a joint endpoint kernel, pi k need not factor and the first term
+must not be called the mutual information of two coarse endpoints.
+
+When genuinely separate kernels X->V and Y->W are available, there is
+the more explicit identity
+
+ I(X:Y)=I(V:W)+I(X:W|V)+I(V:Y|W)+I(X:Y|V,W).                (8)
+
+For actual buffered RG one must first retain disjoint COMPLETE read
+collars and establish the two conditional kernels. Endpoint coordinates
+alone do not supply that factorization. If the enlarged collar variables
+are X,Y, their mutual information only upper-bounds that of the original
+endpoint variables. No unproved observer factorization is used here.
+
+The regular physical-range ledger controls explicit long-support regular
+coefficients and bounded positive tilts. It does not control the posterior
+term in (7) or the three conditional terms in (8). A chain of short-range
+interactions can transmit long-distance information even when every
+explicit long-range coefficient vanishes. Keeping every boundary variable
+avoids deleting this information, but does not make it small.
+
+5. THE ACTUAL FINAL NOISE DOES NOT GIVE DIMENSION-FREE SDPI BY ITSELF
+
+In RG/Block.lean the normalized independent output noise, conditional on
+the whole prediction Q and all choices, is the product over edges of
+
+ n_b(V_e Q_e^(-1)),
+ n_b(g)=exp(b Re g)/z_b,   z_b=2 I_1(b)/b,
+ b=beta*KernelChoices.penalty>0,   Re g=Tr(g)/2.              (9)
+
+The price-action factor exp(-b) cancels from its normalization. This is
+the original noise, not a substituted Gaussian. It has a strictly positive
+one-edge lower density exp(-b)/z_b. Nevertheless that lower bound alone
+does not yield a dimension-free strong data-processing inequality for
+arbitrary correlated input fields.
+
+Here is an exact channel-level obstruction using strictly center-even
+observables. Choose M pairwise edge-disjoint plaquettes on a sufficiently
+large lattice. Choose two input link configurations Q^+ and Q^- whose
+selected plaquette holonomies are respectively I and u0, where Re u0=0.
+For example Q^+ is identity, while Q^- assigns u0 (or its inverse according
+to orientation) to one distinct edge of each chosen plaquette and identity
+elsewhere. Other plaquettes are unconstrained and remain part of the
+configuration. Gauge-average each of these two input laws. A fair shared
+bit B selects the law; its value is recoverable from the input plaquette
+characters, so I(B:Q)=log2.
+
+For the adjoint character chi_1(g)=4(Re g)^2-1, define
+
+ X_p=chi_1(V_p)/3 in [-1/3,1],
+ eta(b)=I_3(b)/I_1(b)>0.
+
+Centrality of n_b gives E D_1(noise)=eta I in the adjoint representation,
+also for inverse links. Independence of the four distinct edges therefore
+gives the exact normalized expectations
+
+ E[X_p|B=+]=eta^4,
+ E[X_p|B=-]=-eta^4/3.                                      (10)
+
+These observables are gauge invariant and invariant under every individual
+link sign flip. They do not rely on a center-charged Wilson line.
+The M observables are independent conditional on the bit. Gauge averaging
+does not change their joint law: gauge covariance of (9) and class-noise
+invariance preserve that law for each gauge transformation.
+
+Thresholding their empirical average at eta^4/3 decodes B with error
+
+                    e_M<=exp(-M eta^8/2).                  (11)
+
+This follows directly from Hoeffding's bound for range width4/3 and mean
+distance2eta^4/3 from the threshold. Binary conditional entropy then gives
+I(B:V)>=log2-h_2(e_M) for all sufficiently large M, and hence
+
+                  I(B:V)/I(B:Q) ->1.                       (12)
+
+Thus no universal factor strictly below1, independent of the number of
+ports, follows from the one-edge lower density. Tensorization statements
+requiring a product reference input cannot be applied to this correlated
+input without an additional theorem about the actual input law.
+
+SCOPE: these are legitimate gauge-invariant input laws for the exact
+noise channel. They are NOT asserted to be the distribution of predictors
+generated by the original Wilson construction. The example rejects only
+the noise-only deduction. Controlling the actual latent correlations is
+the missing extra information; it is not supplied by (9).
+
+6. ORIGINAL-ACTION INTERPOLATION CANCELS THE COMBINED FORCED SCORE
+
+Put both sewn and unsewn path integrals on the SAME two-copy fine-variable
+space, with probability Haar on every original link variable. Let S0,S1
+be their dimensionless original Wilson price actions, each with its
+original temporal gauge links and spatial terms. A seam rewires exactly
+2M temporal plaquettes, where M is the number of spatial links. Thus for
+V=S1-S0, |V|<=4M. All endpoints and normalized measures are retained.
+
+For 0<=s<=1 define the positive finite interpolation
+
+ Z_s=integral exp[-beta(S0+sV)],
+ mu_s=exp[-beta(S0+sV)]/Z_s.
+
+This interpolation is an auxiliary positive family on a common variable
+space; it is not asserted to be a Selected represented history or to have
+the existing activity receipts. At its endpoints Z_0=Z_n^2, Z_1=Z_2n.
+Bounded V justifies differentiation at each finite regulator. Exactly,
+
+ (log Z_s)'=-beta E_s V,
+ (log Z_s)''=beta^2 Var_s V,
+
+ F=beta E_0 V-beta^2 integral_0^1 (1-s) Var_s V ds.           (13)
+
+For distinct spatial-link endpoints, independence of the two original
+copies and the borrowed link's Haar marginal give E_0 V<=2M. Dropping
+the nonnegative variance subtraction recovers only F<=2beta M. Equation
+(13) exhibits the cancellation that this Jensen estimate discards. The
+needed near-complete cancellation as temporal separation grows is not
+proved by positivity or the existing moment bounds.
+
+There is also an exact combined-score identity after ANY fixed normalized
+actual RG kernel k(dy|omega), including a fully augmented kernel retaining
+every tag. The kernel is held independent of s. Its normalized output
+law p_s has score
+
+ partial_s log p_s(y)
+       =-beta [E_s(V|Y=y)-E_s V],                           (14)
+
+and its Fisher information obeys
+
+ J_s^out=beta^2 Var_s[E_s(V|Y)]
+                       <=beta^2 Var_s V<=16beta^2 M^2.     (15)
+
+The last bound uses oscillation(V)<=8M. These statements follow from
+differentiating the original positive integral and conditional variance.
+They require no separate bound on an inverse exact-cover gas.
+
+If a differentiable representation of the UNNORMALIZED output density
+as exp(E_s)G_s is available, its COMBINED logarithmic derivative satisfies
+partial_s E_s+(partial_s G_s)/G_s=-beta E_s(V|Y).
+This is an identity for the total density, not a bound on the forced term
+alone, and not a claim that such represented histories have been proved
+for the interpolants. The normalized score additionally subtracts the
+partition derivative, as in (14).
+
+Fixed normalized kernels can augment either endpoint integral and every
+interpolant without changing its partition. This algebraic fact does not
+transport the isotropic represented-history budgets to a rectangle or to
+intermediate s. The posterior in (14) can retain long-range dependence.
+The achieved estimate (15) grows quadratically with seam size and has no
+useful decay in tau.
+
+7. TESTS AGAINST MASSLESS AND FREE COMPACT ANALOGUES
+
+The new identities must not be mistaken for a generic positivity proof
+of a mass gap. Two exact analytical tests expose the missing input.
+
+First, a free oscillator of frequency omega with vacuum energy removed has
+Z(tau)=(1-exp(-tau omega))^(-1), so
+
+                  F(tau)=log coth(tau omega/2).             (16)
+
+Its positive Mehler half-kernel gives a Gaussian two-boundary law (1)
+whose correlation is sech(tau omega/2). Its classical mutual information
+is therefore -log tanh(tau omega/2), exactly F(tau). Thus (5) holds but
+does not manufacture a rate absent from the oscillator spectrum.
+
+For the nonzero modes of a free massless scalar on a spatial three-torus
+of side L, omega_k=2pi|k|/L. At the isotropic time tau=L, with the usual
+independent real-mode multiplicities,
+
+               F_L(L)=sum_(k!=0) log coth(pi|k|).           (17)
+
+The ultraviolet limit of this sum is finite and strictly positive,
+independent of L. The zero mode is omitted here solely to make the thermal
+trace finite; including a compact zero mode does not repair the estimate.
+This local free theory does not have an exponentially vanishing isotropic
+purity defect. Locality and positive exact integrations alone cannot
+establish the proposed Yang--Mills bound.
+
+Second, a free compact U(1) rotor with moment of inertia J has
+H_J=-(1/(2J)) d^2/dtheta^2 and
+Z(tau)=sum_(k in Z) exp[-tau k^2/(2J)]. As J/tau->infinity, the elementary
+Gaussian sum asymptotics give
+
+ Z(tau)~sqrt(2pi J/tau),
+ R(tau)~sqrt[tau/(4pi J)],
+ F(tau)~(1/2)log(4pi J/tau).                                (18)
+
+Its state space is compact, its transfer kernel is strictly positive,
+and bounded-source quarter moment bounds hold, but its gap1/(2J) tends
+to zero. These are analytical checks of proposed mechanisms, not claims
+that the Wilson construction equals either free model or satisfies only
+their hypotheses.
+
+8. EXACT PROGRESS AND REMAINING WORK
+
+The achieved unconditional statements are the swap-affinity identity
+(2), the averaged information bound (5), the RG remainder (7), and the
+original-law combined-score and variance identities (13)--(15). They
+retain the original normalizers, neutral channels and physical clock.
+
+The existing quarter-source theorem would still convert a uniform
+original-period purity estimate into the required physical heat statement.
+Neither the current source receipts nor the regular-activity range ledger
+prove the needed decay of the actual boundary information or the needed
+variance cancellation. Final-noise lower bounds do not supply that decay
+by dimension-free tensorization. No strict physical mass has been obtained.
+
+No numerical tests, remote jobs, Lean edits, frozen-artifact changes,
+commits, pushes or external messages were performed for this note.

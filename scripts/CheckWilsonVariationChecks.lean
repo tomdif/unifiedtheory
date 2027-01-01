@@ -1,0 +1,12 @@
+import UnifiedTheory.Audit.WilsonVariationChecks
+
+#print axioms UnifiedTheory.Audit.WilsonVariationChecks.common_exterior
+#print axioms UnifiedTheory.Audit.WilsonVariationChecks.split_positive
+#print axioms UnifiedTheory.Audit.WilsonVariationChecks.conditional_pair
+#print axioms UnifiedTheory.Audit.WilsonVariationChecks.conditional_triangle
+#print axioms UnifiedTheory.Audit.WilsonVariationChecks.min_square
+#print axioms UnifiedTheory.Audit.WilsonVariationChecks.variance_projection
+#print axioms UnifiedTheory.Audit.WilsonVariationChecks.variance_chain
+#print axioms UnifiedTheory.Audit.WilsonVariationChecks.accumulated_gain
+#print axioms UnifiedTheory.Audit.WilsonVariationChecks.inverse_weight
+#print axioms UnifiedTheory.Audit.WilsonVariationChecks.absorbed_exponent

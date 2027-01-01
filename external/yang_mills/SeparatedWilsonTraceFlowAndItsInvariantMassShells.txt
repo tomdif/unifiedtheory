@@ -1,0 +1,203 @@
+Separated Wilson trace correlations, their scale dependence and their
+invariant-mass shells
+20 November 2026
+
+Take a continuum phase with the translation-normalized centered scalar
+stress trace and the spectral and short-distance hypotheses specified in
+PhysicalStressTraceInverseSixthMoment.txt and
+PhysicalTracePressureMatchingAcrossWilsonPhases.txt. Write s=E^2 for
+squared invariant mass and use Euclidean point separation r>0. With an
+arbitrary fixed physical reference scale in the logarithm, the inputs are
+
+  C(r) = int G_E(r) rho(ds),            G_E(r)=E K1(Er)/(4 pi^2 r),
+  C(r) ~ A/[r^8 log^2(1/r)] at zero,   A=9/pi^4 for SU(2),
+  rho>=0,   rho({0})=0,                 int_(0,1) rho(ds)/s^2<infinity.
+
+The phase and UV coefficient are inputs to this analysis. Its spectral
+flow uses only strictly separated times; there is no insertion at t=0.
+
+1. How much scalar spectral weight lies in a high invariant-mass shell?
+
+Let J(t)=int_R^3 C(sqrt(t^2+|x|^2)) d^3x. The scalar mass representation
+gives J(t)=int e^(-tE)nu(dE), where nu is the pushforward of rho/(2E).
+These spatial integrals exist by the low-mass bound and temperateness.
+At small t,
+
+             J(t) ~ c/[t^5 log^2(1/t)],      c=A pi^2/8.              (1)
+
+Indeed rescale x=t y in |x|<=sqrt(t). The short-distance logarithms are
+comparable there, giving an integrable majorant C(1+|y|^2)^(-4) and
+the spatial integral pi^2/8 in the limit. For sqrt(t)<|x|<r0 a bound
+by C |x|^(-8) gives O(t^(-5/2)). On |x|>=r0 monotonicity of the shell
+kernel bounds the integrand by C(|x|); this is spatially integrable
+outside the ball by the infrared bound. The compact spatial smear
+version of (1) already occurs in PhysicalTracePressureMatchingAcrossWilsonPhases.txt.
+
+The positive measure therefore satisfies
+
+   nu((0,E]) ~ A pi^2 E^5/[960 log^2 E],
+   rho((0,S]) ~ A pi^2 S^3/[144 log^2 S] = S^3/[16 pi^2 log^2 S]      (2)
+
+in the SU(2) normalization in the last expression. For an elementary
+Tauberian proof set nu_R(B)=R^(-5)log^2(R)nu(RB). Its Laplace transforms
+converge at every z>0 to c/z^5 by (1). After tilting by exp(-x) the
+measures are tight, using their bounded transform at 1/2. Uniqueness of
+the Laplace transform gives vague convergence of nu_R to c x^4 dx/24,
+and convergence on [0,1] since neither endpoint is an atom. For the
+second formula use rho((0,E^2])=2 int_(0,E] u nu(du), or integrate
+2x against the same rescaled measures on [0,1], and put E=sqrt(S).
+In particular for every fixed lambda>1 the measure of (S,lambda S] is
+asymptotic to (lambda^3-1) S^3/(16 pi^2 log^2 S). This is a statement
+about actual scalar invariant-mass intervals, with no density assumption.
+
+2. A contact-free running quantity and its short-distance coefficient
+
+For a positive physical parameter mu define
+
+   B(mu) = (1/96) int_0^infty t^4 exp(-mu t) J(t) dt
+         = (1/8) int rho(ds)/[E(E+mu)^5].                            (3)
+
+Tonelli and the elementary fourth moment of an exponential prove the
+identity. Equation (1) makes the t=0 endpoint integrable; temperateness
+and the positive mu control the other endpoint. Every derivative of B
+on mu>0 is obtained under the integral. B is strictly decreasing and
+completely monotone. In the ultraviolet,
+
+  B(mu) ~ b/log(mu),  -mu B'(mu) ~ b/log^2(mu),
+  b=c/96 = A pi^2/768 = 3/(256 pi^2) for SU(2).                     (4)
+
+For the derivative substitute u=mu t and use (1); on t<=1/sqrt(mu)
+the logarithm is at least half log(mu) and exp(-u) dominates. The rest
+is exponentially small at large mu. Since B(infinity)=0, integrating
+this derivative in log(mu) gives the first equivalence. In particular
+any fixed multiplicative step lambda>1 satisfies
+B(mu)-B(lambda mu) ~ b log(lambda)/log^2(mu). This physical flow is
+defined by the trace measurement and does not identify mu with a
+gradient-flow smoothing time or assume a nonperturbative bare beta function.
+
+3. What the total flow and the higher derivatives resolve
+
+Always, possibly with an infinite value,
+
+                  B(0+)=(1/8) int rho(ds)/s^3.                       (5)
+
+The same integral equals (1/1536) int d^4x |x|^4 C(|x|). Indeed the
+angular integration for a single mass gives 192/E^6, using
+int_0^infty u^6 K1(u)du=384. For flows satisfying the two-endpoint and
+anomalous Ward hypotheses, this is the difference of the Box-R Weyl
+anomaly in the normalization of V. Prochazka and R. Zwicky, Flow of
+the Box R Weyl anomaly, Physical Review D 96 (2017), 045011,
+https://doi.org/10.1103/PhysRevD.96.045011 . Convergence at the
+ultraviolet endpoint follows here from the assumed Wilson trace law.
+An appropriate infrared endpoint or a finite infrared fourth moment
+has not been established for the homogeneous Wilson measure by this
+argument.
+
+If B(0+)<infinity, dominated convergence in rho/E^6 gives
+
+                   t^5 J(t) -> 0,     r^8 C(r) -> 0                  (6)
+
+at late physical times and large spacetime separations. The multipliers
+are (Et)^5 exp(-Et)/2 and (Er)^7 K1(Er)/(4 pi^2), respectively, both
+bounded and tending to zero at large argument. Without (5) being
+finite the input int_0^1 rho/s^2 still yields mu^2 B(mu)->0 as mu->0:
+on E<=1 multiply that measure by mu^2 E^3/(E+mu)^5 and use dominated
+convergence; E>1 is harmless by (2).
+
+At fixed mu>0 put X=(E+mu)^(-1), and let brackets denote probability
+normalized from the integrand in (3). For the scalar edge m_Theta,
+
+   M(mu)=5B(mu)/[-B'(mu)]-mu >= m_Theta,
+   dM/dmu = 6 Var(X)/<X>^2.                                         (7)
+
+Indeed -B'/B=5<X> and d<X>/dmu=-6<X^2>+5<X>^2. The upper bound is
+strict for the trace law in (2), since it has unbounded support.
+More generally I_n=(-1)^n B^(n)/(5)_n, with (5)_0=1, is the nth moment
+of X against the unnormalized positive measure in (3). Log convexity
+implies I_n/I_(n+1)-mu decreases to m_Theta as n->infinity. To see
+the limit, the ratios I_(n+1)/I_n increase and their geometric means
+tend to the essential supremum of X. In particular the Taylor series
+of B around any fixed positive mu has radius exactly mu+m_Theta,
+using (5)_n/n!=binom(n+4,4). Every finite reading of (7) gives an
+upper bound. A uniform larger-than-mu analytic radius would prove a
+positive scalar threshold.
+
+4. An endpoint with the same anomaly and arbitrarily light scalar weight
+
+The following comparison tests what can be inferred from (2)--(6).
+Choose a common massive ultraviolet tail above S0>1 with the cumulative
+asymptotics (2), for example with density 3s^2/(16 pi^2 log^2 s) above
+S0>e. This tail has finite (5). Add a positive unit atom at s=1 in
+the first law. In the second add epsilon exp(-1/s) ds on 0<s<1/2,
+and reduce the atom at 1 by epsilon int_0^(1/2) exp(-1/s) ds/s^3.
+For epsilon sufficiently small both laws are positive and have identical
+B(0+), identical ultraviolet tails and all inverse moments finite at
+the infrared endpoint. The second law has weight at arbitrarily small
+masses. Both retain (4) with the same constant: equivalently their
+common tail yields (1) by direct scaling, or note that a compact
+low-energy modification of B is O(mu^(-5)) here.
+
+Both flows even have the same unit critical exponent in the elementary
+endpoint test -mu B'(mu)/(B(0+)-B(mu))->1, since each has a finite
+strictly negative first derivative at the endpoint. The massless
+law gives a smooth one-sided endpoint function whose Taylor series
+there has zero radius. These are positive scalar spectral comparison
+laws; no realization as the translation trace of the pure interacting
+Yang--Mills theory is asserted. The actual remaining infrared step is
+an all-orders bound such as the radius in (7), or independent dynamical
+information which excludes an arbitrarily light spectral tail.
+
+5. A single factor-two physical step and its infrared regularity
+
+Assume B0=B(0+)<infinity and set u(mu)=B0-B(mu). This is strictly
+increasing, strictly concave and vanishes at mu=0. Define the step map
+on the positive side of its endpoint by s(u(mu))=u(2mu), with s(0)=0.
+For this one physical observable there is an exact criterion
+
+  m_Theta>0  iff  s is real analytic at 0 and s'(0)=2.                (8)
+
+For the forward implication a positive lower spectral edge gives B a
+convergent Taylor series at zero, with negative finite first derivative.
+The analytic inverse of u therefore exists. Composition with doubling
+gives the asserted analytic s and its multiplier 2.
+
+Conversely suppose the stated real analytic germ exists. Let phi be
+the holomorphic local inverse of s, with phi'(0)=1/2. On a sufficiently
+small disk choose 1/2<q<1/sqrt(2) so |phi(z)|<=q|z| there. Write
+phi(z)=z/2+O(z^2). Then L_n(z)=2^n phi^(iter n)(z) has successive
+differences at most C(2q^2)^n |z|^2. The limit L is holomorphic,
+real on the real interval, has L'(0)=1, and satisfies L(s(v))=2L(v)
+for sufficiently small v. Hence w(mu)=L(u(mu))/mu obeys w(2mu)=w(mu)
+on its small positive domain. It is bounded above and bounded away
+from zero by its extrema on one compact multiplicative interval.
+
+Concavity makes u(mu)/mu nonincreasing as mu increases; it therefore
+has a limit at zero. Since L(v)/v->1 and w is bounded and bounded
+away from zero, this limit is finite and positive. Dyadic invariance
+now makes w constant. It follows that u(mu)=L^(-1)(c mu) is analytic
+at zero. Positivity precludes infrared spectral cancellations: if B is
+analytic at zero, monotone convergence identifies each Taylor
+coefficient there with binom(n+4,4) times the nth moment of 1/E against
+rho(ds)/(8E^6), up to the alternating sign. A positive radius of
+convergence bounds the essential supremum of 1/E, proving m_Theta>0.
+This proves the reverse implication without initially assuming B'(0)
+is finite or that the infrared measure has a density.
+
+There is a continuous version. Put F(u(mu))=mu u'(mu). With finite B0,
+a real analytic endpoint germ of F with F'(0)=1 and F(0)=0 implies a
+positive mass edge. Explicitly
+
+       L(v)=v exp(int_0^v [1/F(z)-1/z] dz)
+
+has a regular integrand and L'(0)=1. Since F L'=L, differentiation
+gives L(u(mu))=c mu. Conversely a positive mass edge gives such an
+analytic F by inversion of u.
+
+For a single mass E0, u=B0[1-(1+mu/E0)^(-5)] and the analytic
+linearizer is L(v)=5B0[(1-v/B0)^(-1/5)-1]. Both spectral examples in
+section 4 have a smooth one-sided step map with s'(0)=2, by positivity
+and their finite nonzero endpoint derivatives. For the example with
+support reaching zero, (8) guarantees that the smooth map is
+nonanalytic. Thus even all finite orders of differentiability together
+with the exact linear step multiplier leave a distinct analyticity
+estimate to be proved for the homogeneous Wilson flow.

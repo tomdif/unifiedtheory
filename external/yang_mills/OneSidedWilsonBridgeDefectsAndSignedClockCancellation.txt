@@ -1,0 +1,337 @@
+One-sided Wilson bridge defects and the signed change of boundary density
+18 November 2026. Analytical finite-regulator results.
+
+1. Three extensions of the same physical source
+
+Let T be the Perron-normalized, temporal-gauge-integrated SU(2) Wilson
+transfer on a finite nondegenerate spatial torus at beta>0. Its real
+strictly positive symmetric kernels are p_j for j>=1, its positive
+unit vacuum is h, and S_n=Tr T^n. Fix integers L,d>=1. Write S=S_(2L)
+and S'=S_(2L+2d). Let A be a physical Hilbert--Schmidt source kernel,
+u(x,y)=A(x,y)/p_L(x,y), and nu_j(dx dy)=p_j(x,y)^2 dx dy/S_(2j).
+All unmarked coordinate differentials below are normalized product Haar.
+Kernels and h are bounded above and strictly below zero at fixed cutoff.
+
+Define three normalized energy defects
+
+ D_l=(||A||_HS^2-||T^d A||_HS^2)/S,
+ D_r=(||A||_HS^2-||A T^d||_HS^2)/S,
+ D_b=(||A||_HS^2-Re <A,T^d A T^d>_HS)/S.
+
+All three contain the same signed marginal change
+
+ g(x,y)=p_(L+2d)(x,y)/p_L(x,y),
+ C=int |u|^2(1-g) dnu_L.
+
+The positive remainders J_l,J_r,J_b are as follows. For J_r, take the
+normalized triangular marginal Q_r at the original period 2L+2d with
+density p_L(x,y)p_(2d)(y,z)p_L(z,x)/S'. Set
+
+ J_r=S'/(2S) E_(Q_r) |u(x,y)-u(x,z)|^2.
+
+For J_l keep y fixed instead, use the density
+p_L(y,x)p_(2d)(x,z)p_L(z,y)/S', and square u(x,y)-u(z,y).
+For J_b the four successive fields x,v,w,y have segment lengths
+d,L,d,L and the square is |u(x,y)-u(v,w)|^2 with the same S'/(2S).
+Direct kernel multiplication gives the exact identities
+
+                 D_l=J_l+C,  D_r=J_r+C,  D_b=J_b+C.              (1)
+
+For instance each diagonal term of J_r has marginal p_L p_(L+2d)/S'.
+Its cross term cancels the two long kernels in the product and gives
+Tr(A^* A T^(2d))/S'. Thus (1) accounts for every partition factor.
+It proves the one-sided bound C<=min(D_l,D_r). In particular if the
+right index has E_j<=Lambda, then C<= (1-exp(-2ad Lambda))||A||^2/S.
+This controls its positive part as a scalar correction. The absolute
+value can be larger.
+
+The differences in (1) remove the signed correction exactly. With
+T e_i=exp(-a E_i)e_i and physical time t=ad,
+
+ J_l-J_r=D_l-D_r
+   =sum_ij |A_ij|^2 [exp(-2t E_j)-exp(-2t E_i)]/S.                (2)
+
+On positive differences E_i>E_j the integrand is
+exp(-2t E_j)(1-exp(-2t(E_i-E_j))). Negative differences have the
+opposite sign. Formula (2) holds on the positive-frequency projection
+if that projection is made explicitly. For unrestricted real or complex
+sources it gives the signed sum. It does not by itself bound the
+positive-frequency contribution from below.
+
+There is also a nonnegative difference test. Take the two conditional
+means on the same (L+d)-tick bridge from x to y,
+
+ b_l(x,y)=int p_d(x,v)p_L(v,y) u(v,y) dv / p_(L+d)(x,y),
+ b_r(x,y)=int p_L(x,v)p_d(v,y) u(x,v) dv / p_(L+d)(x,y).
+
+Their squared difference is an actual boundary observable at period
+2L+2d and satisfies
+
+ 2J_b-J_l-J_r = ||T^d A-A T^d||_HS^2/S
+               = S'/S int |b_l-b_r|^2 dnu_(L+d).                  (3)
+
+Indeed the two numerators are the kernels of T^d A and A T^d.
+Equivalently the spectral weight is (exp(-t E_i)-exp(-t E_j))^2.
+Equation (3) separates unequal energies but includes damping by their
+absolute levels. The two conditional means agree identically for any
+kernel commuting with T, including the nonconstant clock source of
+TwoWallLocalVarianceOnTheMatchedWilsonCircle.txt.
+
+2. Strict negative correction on one-sided physical excitations
+
+Set pi(dx)=h(x)^2 dx, P^k(y,dz)=p_k(y,z)h(z)dz/h(y),
+r_x(y)=p_L(x,y)/(h(x)h(y)), alpha(x,y)=A(x,y)/(h(x)h(y)).
+The probability pi is reversible for P. The fiber identity underlying
+(1) is g=(P^(2d)r_x)/r_x. In these variables
+
+ S(D_r-C)=(1/2) int pi(dx)pi(dy)P^(2d)(y,dz)
+        r_x(y)r_x(z)|alpha(x,y)/r_x(y)-alpha(x,z)/r_x(z)|^2.     (4)
+
+This follows by expanding the square and using reversibility in y,z.
+For every one-sided excitation A=|psi><h| the right energy is zero.
+Writing f=psi/h reduces (4) to
+
+ -S C=(1/2) int pi(dx)|f(x)|^2 int pi(dy)P^(2d)(y,dz)
+               [r_x(y)-r_x(z)]^2/[r_x(y)r_x(z)].                 (5)
+
+This expression is strictly positive whenever psi is nonzero. To see
+the strictness, let E be the gauge-invariant set of x for which r_x
+is constant in y almost everywhere. The constant must be one since
+P^L preserves constants. If E had positive Haar measure, one could
+choose a nonzero physical function v supported there with <h,v>=0.
+For instance bisect E using the trace of a nondegenerate spatial
+plaquette under h times Haar. This trace has no atoms under Haar,
+as one can integrate a single edge, hence none after conditioning on
+E or weighting by h. Symmetry and the rank-one rows on E would give
+T^L v=0. The product kinetic convolution has strictly positive
+Peter--Weyl multipliers at beta>0 and the magnetic halfweights are
+strictly positive, so T is injective on the physical Hilbert space.
+This excludes positive measure for E. The strictly positive P^(2d)
+kernel then gives the assertion. In particular (5) applies to a
+fixed single-plaquette function times h after positive physical
+heat and subtraction of its vacuum mean, provided it is nonzero.
+
+3. A strictly buffered Wilson-polynomial time-difference witness
+
+For an original half-source primitive with m ticks of internal width
+and kernel B, leave l>=1 empty ticks on the left and r>=d+1 on the
+right, L=l+m+r. The difference of its original and d-tick translated
+placements has kernel
+
+         A_F=T^l B T^r - T^(l+d) B T^(r-d).                       (6)
+
+Its equal-energy blocks all vanish exactly at finite regulator.
+In particular the product-ground representative alpha is centered
+under pi times pi for every such difference without any partition
+loss. The same is true when B is an actual fixed calibrated primary
+word or smearing admitting the two placements. Complete centered
+thermal sources without the difference need not have this property.
+
+At each fixed finite cutoff with the indicated room and m>=1, C is
+strictly negative for some actual time-difference source whose primitive
+uses Wilson polynomials on just two interior slices. Start with A_0
+=|psi><h|, choosing any real nonzero excited psi perpendicular to h.
+One may take psi=(b-<b>_pi)h with b a single real plaquette trace.
+By (5), C(A_0)<0. Approximate psi by a finite sum of real excited
+eigenvectors. On |e_i><h|, (6) multiplies the coefficient of B by
+lambda_i^l(1-lambda_i^d), with 0<lambda_i<1. Invert these finitely
+many scalars to obtain a finite-rank kernel B. Both end buffers
+survive the translation.
+
+Finite sums of kernels f(x)p_m(x,y)g(y) approximate B in HS norm,
+where f,g are real gauge-invariant Wilson-loop polynomials on their
+individual spatial slices. Indeed p_m and its inverse are bounded
+at fixed cutoff and products of the two slice algebras are dense.
+For SU(2) the required slice density follows by fixing a spanning
+tree. The residual simultaneous conjugation of the remaining loop
+quaternions is an SO(3) rotation of their vector parts. Traces of
+single, double and triple based-loop products determine the scalar
+parts, all vector Gram entries and all oriented triple products,
+which separate these compact orbits, including configurations of
+rank less than three. Real Stone--Weierstrass gives the density.
+The approximating kernels are precisely the insertions f(X_0)g(X_m)
+summed with their coefficients. Equation (6) is HS-continuous and
+C(A) is a bounded quadratic form at fixed cutoff. A sufficiently
+accurate finite approximation therefore retains C(A_F)<0.
+
+Thus removing every equal-energy block and requiring genuine
+two-slice Wilson observables with buffers still permits negative
+signed boundary correction. The finite approximation may require
+regulator-dependent loop support and large coefficients. It proves
+no lower rate for the correction on a fixed calibrated continuum
+source. Equations (1)--(3) supply observable comparisons at the
+physical clock t=ad. No lower bound on their physical low-frequency
+weight uniform in the mesh and period has been proved here.
+
+4. The complete physical heat decrement at the original period
+
+Suppose the actual source F has at least d empty ticks at the right
+end of its L-tick half at the original circumference 2L. Put n=L-d>=1.
+Let B be the actual insertion on the n remaining ticks and v=B/p_n.
+Then A=B T^d, and the translated source has A'=T^d B. This removes
+the absolute-energy damping in the preceding tests. It only trims
+empty pieces of the original path, so inverse heat operators and
+cutoff-dependent source recalibrations are unnecessary.
+
+Apply (1)--(3) to B at length n. Their extended circumference is
+exactly the original 2L. In particular, on one original L-tick bridge
+let b_l,b_r be the means of v after adding d empty ticks on the left
+or on the right. Directly at the matched Gram one obtains
+
+ int |b_l-b_r|^2 dnu_L=||A'-A||^2/S
+     =sum_ij |A_ij|^2 (1-exp(-t(E_i-E_j)))^2/S.                   (7)
+
+Take the original triangular marginal Q with successive cuts Y,X,Z
+and arc lengths n,2d,n. Its density is
+p_n(y,x)p_(2d)(x,z)p_n(z,y)/S. Define v_l(x,y)=v(x,y) and
+v_r(x,y)=v(y,x). The latter exchanges the two source endpoints.
+The signed physical decrement has the exact formula
+
+ (||A||^2-||A'||^2)/S
+   =sum_ij |A_ij|^2 (1-exp(-2t(E_i-E_j)))/S
+   = 1/2 E_Q[ |v_l(X,Y)-v_l(Z,Y)|^2
+                     -|v_r(X,Y)-v_r(Z,Y)|^2 ].                   (8)
+
+To check orientation, the first square keeps the right endpoint Y
+fixed and therefore computes the left energy form. The subtracted
+square keeps the left endpoint fixed. The triangular diagonal terms
+in their difference cancel upon integration: the law of (X,Y) is
+symmetric with density p_n(x,y)p_(n+2d)(x,y)/S, and (Z,Y) has the
+same law. Thus only the two oriented cross terms survive.
+
+Use the periodic noisy record W of one separated Wilson-link class
+from OneTickWilsonScreeningWithNoisyPins.txt and extend Q by these
+observations on the same original circle. Set
+
+     m_j^X=E[v_j(X,Y)|W,Y],  m_j^Z=E[v_j(Z,Y)|W,Y],  j=l,r.
+
+The one-wall conditional-mean comparison on the sufficiently fine
+tail is
+
+ | (||A||^2-||A'||^2)/S
+       - Re E[conj(m_r^X)m_r^Z-conj(m_l^X)m_l^Z] |
+           <= 2 q^(2d) E_Q |v(X,Y)|^2
+           <= 2 q^(2d) ||F||_infinity^2,    q<0.362.             (9)
+
+Indeed fixing W and the entire apex Y opens each hidden line into
+one inhomogeneous bridge with prescribed ends. The conditional
+centered L2 norm from X to Z is at most q^(2d), by uniform one-step
+screening for fixed external endpoints, Markov composition, and
+tensorization across independent lines. All remaining spatial
+coordinates in X and Z are already given by W. Each of the two
+conditional covariances in the expanded (8) therefore costs at most
+q^(2d) times the geometric mean of its two conditional variances.
+Cauchy--Schwarz over (W,Y) and the symmetric marginals bound each
+cost by q^(2d) E_Q |v(X,Y)|^2. Finally v is the actual conditional
+expectation of the original primitive given its n-tick endpoints,
+so |v|<=||F||_infinity. No independence between W and the apex
+has been used.
+
+For fixed t>0 and d a tending to t, the existing polynomial
+supremum estimate in CalibratedCoreScreeningAndOSRecovery.txt makes
+the error in (9) smaller than every power of a on every fixed
+admissible source with the required buffer. The ordered limit of the
+left physical decrement in (8) is the actual difference of squared
+norms ||[F]||^2-||exp(-tH)[F]||^2 whenever the two original Grams
+have their accepted limits. Thus the oriented difference of the
+two conditional-mean products in (9) has that same limit. A common
+positive lower bound for this difference relative to the initial
+Gram on the centered dense physical core would give a fixed-time
+contraction. The comparison supplies the error rate, while that
+lower bound on the two conditional means remains open.
+
+5. A purely local failure for unrestricted matched-period placements
+
+Choose n=L-d even, k>=1 with k<n/2, and a single nonconstant real
+spatial plaquette trace f. On the n-tick primitive take the fixed
+second time difference f(X_(n/2-k))+f(X_(n/2+k))-2f(X_(n/2)).
+Its kernel B is self-adjoint by reflection about n/2. Its ij entries
+are the multiplication matrix entries of f times
+
+        2(lambda_i lambda_j)^(n/2)
+           [cosh(k log(lambda_i/lambda_j))-1].
+
+All equal-energy blocks vanish. Some other entry is nonzero: commutation
+of M_f with T would force (f(x)-f(y))p_1(x,y)=0 almost everywhere,
+contradicting strict positivity and nonconstancy. Appending the d empty
+ticks yields A=B T^d and A'=T^d B=A^*. Consequently (7) is strictly
+positive while the signed decrement (8) is exactly zero. Here the two
+conditional-mean products in (9) agree even before averaging, since
+v(x,y)=v(y,x).
+
+With a further e>=1 empty ticks available on the right of the primitive,
+shift it e ticks to the right inside the n-tick interval, retaining
+its buffers. The same physical decrement is then strictly negative.
+Indeed if B^0 is the preceding symmetric kernel, the contribution of
+an unordered pair of distinct eigenvalues to the squared norm of the
+half-source at offset s is proportional to
+cosh((2s-d)log(lambda_i/lambda_j)), with nonnegative coefficient
+2|B^0_ij|^2(lambda_i lambda_j)^d. At s=e+d this is larger than at s=e
+on each active pair. These comparisons use the permitted translated
+insertions, without any negative transfer powers on a Hilbert space.
+
+Thus even finite sums of three strictly local, gauge-invariant plaquette
+readings with coefficients (1,-2,1) cannot have a uniform positive
+matched-period signed decrement over all buffered placements. Their
+distance from the near reflection cut here grows with the period.
+The example leaves (9) and an eventual lower bound for fixed near-cut
+source placements in the ordered physical limit consistent.
+
+6. Quantitative positive-frequency recovery on the fixed calibrated core
+
+Write an actual near-placed half-source as A=T^l C_0 T^r where C_0
+is its occupied primitive and D=r-l>d. Place the reflected-adjoint
+primitive between those same buffers: A_sharp=T^l C_0^* T^r. This
+uses reflection of the occupied primitive only. The occupied interval
+has fixed physical width on the calibrated core. Symmetries of the
+primitive itself are optional.
+
+Write omega=a(E_i-E_j)>0 when E_i>E_j. Transposition of the matrix
+entries gives the exact identity
+
+             |A_ji|^2=exp(-2D omega)|(A_sharp)_ij|^2.
+
+Let U_d(A)=sum |A_ij|^2(1-exp(-2ad|E_i-E_j|))/S. The difference
+between this positive absolute-frequency filter and the signed
+decrement H_d(A)=(||A||^2-||A'||^2)/S from (8) is nonnegative.
+Precisely,
+
+ U_d(A)-H_d(A)=sum_(E_i>E_j) |(A_sharp)_ij|^2
+          exp(-2D omega)(exp(2d omega)-exp(-2d omega))/S
+         <= [2d/(e(D-d))] ||A_sharp||^2/S.                      (10)
+
+Use exp(x)-exp(-x)<=2x exp(x) for x>=0 and optimize
+omega exp(-2(D-d)omega). In the special case C_0^*=+/-C_0 the
+signed decrement per pair, after dividing by its two-entry weight,
+equals (1-exp(-2d omega))(1-exp(-2(D-d)omega))/(1+exp(-2D omega)).
+Thus it is already nonnegative for these near placements.
+
+The power of D improves on the entire fixed time-difference core.
+Starting from a primitive G with A_G=T^l C_0 T^r, take the n-th
+forward difference F=(1-tau_k)^n G with integer k>=1, n>=1,
+and assume r>=d+nk, D>d+nk. Enough room must remain for every
+shift, including the d ticks of the physical translation. Then
+
+ 0<=U_d(A_F)-H_d(A_F)
+  <=4d k^(2n) [(2n+1)/(2e(D-d-nk))]^(2n+1) ||A_(G,sharp)||^2/S. (11)
+
+Indeed (A_F)_ij=(1-exp(-ak(E_i-E_j)))^n (A_G)_ij. In the sum over
+reflected entries in (10) this inserts the factor (exp(k omega)-1)^(2n).
+Bound it by (k omega)^(2n) exp(2nk omega), and maximize the resulting
+power times the decaying exponential. This establishes (11) without
+inverse powers or an estimate on any absolute thermal energy.
+
+With ak,ad and the source's near position fixed, aD grows linearly
+in the physical circumference P=2La. The normalized reflected
+primitive Grams ||A_(G,sharp)||^2/S obey the same fixed-source
+receipt as the other orientation, as in OneCutThermalTestingAndPhysicalSpectrum.txt.
+Together with (9), this gives an O(1/P) error on general fixed
+sources and O_n(P^(-2n-1)) on their n-th time differences, in
+recovering U_d from the conditional-mean difference. In addition
+there is the displayed superpolynomial mesh error. These rates are
+absolute; division by a source norm requires its positive limiting
+Gram. They concern the replacement inside the matched finite-period
+measure, without supplying a convergence rate for the initial Grams
+themselves. The remaining unknown sign and uniform size are those of
+the oriented conditional-mean products in (9) on normalized
+low-energy families.
